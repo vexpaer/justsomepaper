@@ -5,8 +5,8 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 unzip -q "$root/original/oeis-a375948-lean.zip" -d "$tmp/source"
 mapfile -t sources < <(find "$tmp/source" -type f -name '375948.lean')
-test "{#sources[@]}" -eq 1
-source="{sources[0]}"
+test "${#sources[@]}" -eq 1
+source="${sources[0]}"
 python3 - "$source" "$root/FormalConjectures/OEIS/375948.lean" <<'PY'
 import pathlib, sys
 def normalize(p):

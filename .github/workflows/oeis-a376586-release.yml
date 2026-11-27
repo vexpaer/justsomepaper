@@ -1,0 +1,37 @@
+name: Publish OEIS A376586 release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/oeis-a376586-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: oeis-a376586-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and publish archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=oeis-a376586
+          tag="$id-v1.0.0"
+          dir="papers/$id"
+          pdf="$dir/paper/oeis_a376586_paper.pdf"
+          tex="$dir/paper/oeis_a376586_paper.tex"
+          test -s "$pdf"
+          test -s "$tex"
+          test -s "$dir/FormalConjectures/OEIS/376586.lean"
+          unzip -tq "$dir/original/oeis-a376586-lean.zip"
+          git archive --format=zip --prefix="$id/" -o "$RUNNER_TEMP/$tag.zip" "HEAD:$dir"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; not modifying it."
+            exit 0
+          fi
+          gh release create "$tag" "$pdf" "$tex" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "OEIS A376586 v1.0.0 — Five conjectures and Lean 4 formalization" --notes-file "$dir/RELEASE_NOTES.md" --latest=false

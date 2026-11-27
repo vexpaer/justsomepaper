@@ -31,6 +31,10 @@ $R \le \alpha$ and $a \le (\Delta - 1)\alpha$.
 - $R \le \alpha$ (Favaron–Mahéo–Saclé): proved from scratch via Triesch's theorem that the
   residue is monotone under the dominance order on elimination sequences.
 
+## Attribution and verification status
+
+The formalization was developed with substantial generative-AI assistance; see [Palomar provenance](palomar/formalization.yaml). No claim of priority, independent review or registry acceptance is made. The original build reports are retained; a new build is separate from migration. The accompanying paper is revised to match this scope.
+
 ## Reproducing the build
 
 | | |
@@ -42,8 +46,8 @@ $R \le \alpha$ and $a \le (\Delta - 1)\alpha$.
 With [elan](https://github.com/leanprover/elan) installed:
 
 ```bash
-git clone https://github.com/vexpaer/txgraffiti-conjecture-1
-cd txgraffiti-conjecture-1
+git clone https://github.com/vexpaer/justsomepaper
+cd justsomepaper/papers/txgraffiti-conjecture-1
 lake exe cache get   # download prebuilt Mathlib oleans
 lake build
 ```

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the archived version of this work."
-title: "Parity and Evenness of a Hanna Power Series: A Complete Proof and Lean 4 Formalization of OEIS A326602"
+title: "Parity and Evenness of a Hanna Power Series: A Lean 4 Formalization of OEIS A326602"
 authors:
   - family-names: Wang
     given-names: Ximing
@@ -13,7 +13,7 @@ keywords:
   - Lean 4
 preferred-citation:
   type: unpublished
-  title: "Parity and Evenness of a Hanna Power Series: A Complete Proof and Lean 4 Formalization of OEIS A326602"
+  title: "Parity and Evenness of a Hanna Power Series: A Lean 4 Formalization of OEIS A326602"
   authors:
     - family-names: Wang
       given-names: Ximing

@@ -41,9 +41,9 @@ We present a complete, self-contained, machine-checked Lean~4 formalization of T
 \[
   \alpha(G) \;\ge\; \frac{a(G) + R(G)}{\Delta(G)},
 \]
-where $\alpha(G)$, $a(G)$, and $R(G)$ denote the independence number, annihilation number, and Havel--Hakimi residue of $G$, respectively. While informal proofs were recently established by Gupta~\cite{Gupta26} and independently by Kadrawi and Levit~\cite{KL26}, no formal verification had previously been submitted to \texttt{formal-conjectures}. Our Lean~4 formalization compiles with zero \texttt{sorry} placeholders and depends solely on the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+where $\alpha(G)$, $a(G)$, and $R(G)$ denote the independence number, annihilation number, and Havel--Hakimi residue of $G$, respectively. While informal proofs were recently established by Gupta~\cite{Gupta26} and independently by Kadrawi and Levit~\cite{KL26}, the pinned upstream declaration still has a \texttt{sorry} placeholder. We claim no priority for formalization. Our Lean~4 formalization compiles with zero \texttt{sorry} placeholders and depends solely on the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 
-A major technical component of the formalization is the first self-contained Lean~4 proof of the classical Favaron--Mah\'eo--Sacl\'e / Griggs--Kleitman / Triesch inequality $R(G) \le \alpha(G)$. To avoid fragile index-chasing in Triesch's elimination-sequence dominance theorem, we introduce an algebraic \emph{excess} characterization of dominance order together with a structural invariant (\texttt{GoodPlusTwo}) that governs the propagation and exit of a two-increment perturbation under iterated Havel--Hakimi steps. Combined with formalizations of the Caro--Wei bound, Gupta's annihilation-number Caro--Wei bound $a(G) \le \frac{\Delta+1}{2} W(G)$, and a $1$-degenerate graph argument for the $\Delta(G) = 2$ boundary case, this yields a complete machine-verified proof of TxGraffiti Conjecture~1.
+A major technical component of the formalization is a self-contained Lean~4 proof of the classical Favaron--Mah\'eo--Sacl\'e / Griggs--Kleitman / Triesch inequality $R(G) \le \alpha(G)$. To avoid fragile index-chasing in Triesch's elimination-sequence dominance theorem, we introduce an algebraic \emph{excess} characterization of dominance order together with a structural invariant (\texttt{GoodPlusTwo}) that governs the propagation and exit of a two-increment perturbation under iterated Havel--Hakimi steps. Combined with formalizations of the Caro--Wei bound, Gupta's annihilation-number Caro--Wei bound $a(G) \le \frac{\Delta+1}{2} W(G)$, and a $1$-degenerate graph argument for the $\Delta(G) = 2$ boundary case, this yields a complete machine-verified proof of TxGraffiti Conjecture~1.
 \end{abstract}
 
 \section{Introduction}
@@ -63,7 +63,7 @@ Informal proofs of Theorem~\ref{thm:main} were recently given by Gupta~\cite{Gup
 \end{equation}
 originally proved by Favaron, Mah\'eo, and Sacl\'e~\cite{FMS91} and subsequently given shorter proofs by Griggs and Kleitman~\cite{GK94} and Triesch~\cite{Triesch96}.
 
-In the \texttt{google-deepmind/formal-conjectures} repository, Theorem~\ref{thm:main} is formalized as \texttt{Arxiv.«2507.17780».tx\_graffiti\_conjecture\_1} in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean}. At the time of this work, the problem had zero open pull requests and no formal proof in Mathlib4 or \texttt{formal-conjectures}---in particular, neither the Caro--Wei theorem nor the residue bound~\eqref{eq:residue} was available in the repository.
+In the \texttt{google-deepmind/formal-conjectures} repository, Theorem~\ref{thm:main} is formalized as \texttt{Arxiv.«2507.17780».tx\_graffiti\_conjecture\_1} in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean}. In the pinned upstream snapshot, this declaration has a proof placeholder. The accompanying project checks its proof against the unmodified upstream declaration type.
 
 \subsection{Contributions}
 
@@ -241,11 +241,11 @@ Since $\elim(\pi)$ has $|\pi| - R(\pi)$ strictly positive entries followed by $R
 
 \section{Formal Verification Summary}
 
-All proofs are implemented in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean} against Lean~4~v4.33.1 and Mathlib4. Table~\ref{tab:verification} summarizes the key components and verification results.
+The proofs are implemented in \texttt{TxGraffitiConjecture1/Proof.lean}, with an upstream statement and axiom check in \texttt{TxGraffitiConjecture1/Upstream.lean}, against Lean~4~v4.33.1 and Mathlib4. Table~\ref{tab:verification} summarizes the key components and verification results.
 
 \begin{table}[h]
 \centering
-\caption{Main lemmas formalized in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean}.}
+\caption{Main lemmas formalized in the accompanying Lean project.}
 \label{tab:verification}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -266,11 +266,14 @@ All proofs are implemented in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean}
 \end{tabular}
 \end{table}
 
-Building the module with \texttt{lake build FormalConjectures.Arxiv.«2507.17780».«1»} succeeds with zero errors, zero warnings, and zero \texttt{sorry} occurrences. Auditing the final theorem via
+The supplied project build report records successful compilation using \texttt{lake build}, with no proof placeholders in the submitted proof. The imported upstream theorem remains a placeholder, but the new theorem is checked against its type and audited independently of that placeholder. Auditing the new theorem via
 \begin{verbatim}
-#print axioms Arxiv.«2507.17780».tx_graffiti_conjecture_1
+#print axioms TxGraffitiConjecture1.upstream_tx_graffiti_conjecture_1
 \end{verbatim}
 confirms that it depends solely on the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\section*{Attribution, AI use and verification}
+The mathematical results are due to the cited authors; this contribution formalizes Gupta's proof and the classical residue bound. The Lean proof was developed with substantial generative-AI assistance under the author's direction, and AI assistants also helped package, document and prepare the project. Detailed provenance is recorded in the accompanying \texttt{palomar/formalization.yaml}. No claim of first formalization, independent review or registry acceptance is made.
 
 \begin{thebibliography}{9}
 

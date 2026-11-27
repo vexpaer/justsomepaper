@@ -1,4 +1,4 @@
-# OEIS A326602 — Proof and Lean 4 formalization
+# OEIS A326602 — Lean 4 formalization
 
 **Author:** Ximing Wang · 27 November 2026
 
@@ -23,6 +23,10 @@ bash scripts/verify.sh
 ```
 
 The script checks out Formal Conjectures at `f606af160664c5a10952e9a957b100a1cd45bbeb` (Lean 4.33.1), builds the module and prints the axioms of the five central theorems and four initial-value checks. No changes are pushed to upstream.
+
+## Prior proof and attribution
+
+The mathematical argument was publicly recorded on November 1, 2026 in [trureturing Issue #25051](https://github.com/the-omega-institute/trureturing/issues/25051), including the same multinomial expansion and involution. This project is a separately developed Lean formalization, with no mathematical or formalization priority claim. Generative AI was used substantially in proof development, Lean implementation, manuscript drafting and literature review. The original ZIP is retained as historical provenance; use the revised manuscript outside that ZIP for citation.
 
 ## Related work and citation
 

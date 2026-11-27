@@ -1,0 +1,115 @@
+name: Publish three paper releases
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-paper-collection.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-paper-collection
+  cancel-in-progress: false
+jobs:
+  publish-f19:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Publish existing verified F19 draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/releases/460838912"
+          release=$(gh api "$endpoint")
+          test "$(jq -r .tag_name <<< "$release")" = f19-v1.0.0
+          test "$(jq -r .target_commitish <<< "$release")" = 0ba5e43c6aeda41ce8c7d10485e43a462e12779e
+          jq -e '.assets | any(.name == "f19-v1.0.0.zip" and .size > 0)' <<< "$release"
+          jq -e '.assets | any(.name == "manuscript.pdf" and .size > 0)' <<< "$release"
+          if [ "$(jq -r .draft <<< "$release")" = true ]; then
+            gh api -X PATCH "$endpoint" -F draft=false --jq '{tag_name,draft,published_at,html_url}'
+          fi
+  publish-revised:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install TeX and PDF utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended poppler-utils
+      - name: Build revised PDFs and check attribution
+        run: |
+          set -euo pipefail
+          for id in oeis-a326602 txgraffiti-conjecture-1; do
+            (
+              cd "papers/$id/paper"
+              tex=$(find . -maxdepth 1 -name '*.tex' -print -quit)
+              test -n "$tex"
+              pdflatex -halt-on-error -interaction=nonstopmode "$tex"
+              pdflatex -halt-on-error -interaction=nonstopmode "$tex"
+              pdf="$(basename "$tex" .tex).pdf"
+              test -s "$pdf"
+              pdfinfo "$pdf"
+              pdftotext "$pdf" "$RUNNER_TEMP/$id.txt"
+              pdftoppm -f 1 -l 1 -r 100 -png "$pdf" "$RUNNER_TEMP/$id"
+            )
+          done
+          grep -qi 'trureturing' "$RUNNER_TEMP/oeis-a326602.txt"
+          grep -qi '25051' "$RUNNER_TEMP/oeis-a326602.txt"
+          grep -qi 'Attribution, AI use' "$RUNNER_TEMP/txgraffiti-conjecture-1.txt"
+      - name: Commit revised PDFs
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add papers/oeis-a326602/paper/oeis_a326602_paper.pdf papers/txgraffiti-conjecture-1/paper/txgraffiti_conjecture_1_paper.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Compile attributed A326602 and TxGraffiti manuscripts"
+            git push origin HEAD:main
+          fi
+      - name: Refresh paper-only archives and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+          for id in oeis-a326602 txgraffiti-conjecture-1; do
+            tag="$id-v1.0.0"
+            dir="papers/$id"
+            pdf=$(find "$dir/paper" -maxdepth 1 -name '*.pdf' -print -quit)
+            test -s "$pdf"
+            if [ "$id" = oeis-a326602 ]; then
+              title="OEIS A326602 v1.0.0 — Lean 4 formalization"
+            else
+              title="TxGraffiti Conjecture 1 v1.0.0 — Lean 4 formalization"
+            fi
+            endpoint="repos/$GITHUB_REPOSITORY/releases"
+            release_id=$(gh api --paginate "$endpoint?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id")
+            if [ -n "$release_id" ]; then
+              draft=$(gh api "$endpoint/$release_id" --jq .draft)
+              if [ "$draft" = false ]; then
+                echo "$tag already published; not modifying it."
+                continue
+              fi
+            else
+              release_id=$(gh api -X POST "$endpoint" -f tag_name="$tag" -f target_commitish="$head" -f name="$title" -f body="$(cat "$dir/RELEASE_NOTES.md")" -F draft=true --jq .id)
+            fi
+            git archive --format=zip --prefix="$id/" -o "$RUNNER_TEMP/$tag.zip" "$head:$dir"
+            unzip -tq "$RUNNER_TEMP/$tag.zip"
+            for file in "$RUNNER_TEMP/$tag.zip" "$pdf"; do
+              name=$(basename "$file")
+              old=$(gh api "$endpoint/$release_id/assets" --jq ".[] | select(.name == \"$name\") | .id")
+              if [ -n "$old" ]; then
+                gh api -X DELETE "$endpoint/assets/$old"
+              fi
+              mime=application/zip
+              case "$name" in *.pdf) mime=application/pdf;; esac
+              curl --fail-with-body --silent --show-error \
+                -X POST -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Content-Type: $mime" \
+                --data-binary @"$file" \
+                "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$name" \
+                | jq -e --arg name "$name" '.name == $name and .state == "uploaded" and .size > 0'
+            done
+            gh api -X PATCH "$endpoint/$release_id" -f target_commitish="$head" -f name="$title" -f body="$(cat "$dir/RELEASE_NOTES.md")" -F draft=false --jq '{tag_name,draft,published_at,html_url}'
+          done

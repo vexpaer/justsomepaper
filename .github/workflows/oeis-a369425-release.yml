@@ -1,0 +1,35 @@
+name: Publish OEIS A369425 release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/oeis-a369425-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: oeis-a369425-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate archive and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=oeis-a369425
+          tag="$id-v1.0.0"
+          dir="papers/$id"
+          pdf="$dir/paper/oeis_a369425_paper.pdf"
+          test -s "$pdf"
+          test -s "$dir/FormalConjectures/OEIS/369425.lean"
+          unzip -tq "$dir/original/oeis-a369425-lean.zip"
+          git archive --format=zip --prefix="$id/" -o "$RUNNER_TEMP/$tag.zip" "HEAD:$dir"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; not modifying it."
+            exit 0
+          fi
+          gh release create "$tag" "$pdf" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "OEIS A369425 v1.0.0 — Kurkov convolution identity" --notes-file "$dir/RELEASE_NOTES.md" --latest=false

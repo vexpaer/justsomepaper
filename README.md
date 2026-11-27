@@ -13,6 +13,8 @@ Each paper has its own directory, citation metadata, license, verification instr
 | [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Lean formalization of Gupta's graph inequality; no mathematical or formalization priority claimed | `txgraffiti-conjecture-1-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
 | [OEIS A375948](papers/oeis-a375948/) | Kurkov's coupled recurrence, general parameter family and algebraic EGFs | `oeis-a375948-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml) |
 
+| [OEIS A369425](papers/oeis-a369425/) | Kurkov's convolution identity and general threshold theorem | `oeis-a369425-v1.x.x` | Supplied build report; independent replay pending |
+
 ## Ongoing research
 
 - [F19 general pure-state research and historical snapshots](research/f19/): unfinished, excluded from the paper-specific archive.

@@ -1,0 +1,26 @@
+name: F19 — Build manuscript
+on:
+  push:
+    branches: [main]
+    paths: ['papers/f19/paper/manuscript.tex', '.github/workflows/f19-paper.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manuscript:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra
+      - name: Compile PDF
+        working-directory: papers/f19/paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+          pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f19-manuscript
+          path: papers/f19/paper/manuscript.pdf

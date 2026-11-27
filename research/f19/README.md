@@ -1,0 +1,10 @@
+# F19 — research workspace (not part of the stable paper release)
+
+The stable result lives in [papers/f19](../../papers/f19/). This directory preserves source snapshots from the previous repository.
+
+- [pure-state](pure-state/): full tree of PR #4 at `9a9189cbc35c7bfaccf61e372a26b677088ca15f`. Prior CI failed; the finite-superposition and general pure-state inequality remain unresolved. Research notes and code are retained as work in progress.
+- [history/lean-ci-audit](history/lean-ci-audit/): PR #1 snapshot, `f412525fe163f66bdc215663b28d0e7a2cd81d2b`.
+- [history/release-v0.1.0](history/release-v0.1.0/): PR #3 snapshot, `cdbcb72734d551d189832d1fc475b66aceecfb18`.
+- [history/diagonal-ci](history/diagonal-ci/): verified baseline snapshot, `ddeab5edf826752e1588932ac238f204d472ae57`.
+
+Nested historical workflows are preserved only as files; they do not execute as GitHub Actions. Continue research on a separate branch or in this workspace. Move results into the stable paper only after verification.

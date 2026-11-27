@@ -1,11 +1,13 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \usepackage[hidelinks,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \theoremstyle{plain}
@@ -34,11 +36,12 @@
 \date{November 2026}
 
 \begin{document}
+\setlength{\emergencystretch}{3em}
 
 \maketitle
 
 \begin{abstract}
-We present a complete, self-contained, machine-checked Lean~4 formalization of TxGraffiti Conjecture~1 from the \texttt{google-deepmind/formal-conjectures} benchmark (\texttt{FormalConjectures/Arxiv/2507.17780/1.lean}), originally posed by Davila, Brimkov, and Pepper~\cite{DBP25}. The theorem states that for every nontrivial connected finite simple graph $G$ with maximum degree $\Delta(G) \ge 2$,
+We present a complete, self-contained, machine-checked Lean~4 formalization of TxGraffiti Conjecture~1 from the \path{google-deepmind/formal-conjectures} benchmark (\path{FormalConjectures/Arxiv/2507.17780/1.lean}), originally posed by Davila, Brimkov, and Pepper~\cite{DBP25}. The theorem states that for every nontrivial connected finite simple graph $G$ with maximum degree $\Delta(G) \ge 2$,
 \[
   \alpha(G) \;\ge\; \frac{a(G) + R(G)}{\Delta(G)},
 \]
@@ -64,7 +67,7 @@ Informal proofs of Theorem~\ref{thm:main} were recently given by Gupta~\cite{Gup
 \end{equation}
 originally proved by Favaron, Mah\'eo, and Sacl\'e~\cite{FMS91} and subsequently given shorter proofs by Griggs and Kleitman~\cite{GK94} and Triesch~\cite{Triesch96}.
 
-In the \texttt{google-deepmind/formal-conjectures} repository, Theorem~\ref{thm:main} is formalized as \texttt{Arxiv.«2507.17780».tx\_graffiti\_conjecture\_1} in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean}. In the pinned upstream snapshot, this declaration has a proof placeholder. The accompanying project checks its proof against the unmodified upstream declaration type.
+In the \path{google-deepmind/formal-conjectures} repository, Theorem~\ref{thm:main} is formalized as \texttt{Arxiv.«2507.17780».tx\_graffiti\_conjecture\_1} in \path{FormalConjectures/Arxiv/2507.17780/1.lean}. In the pinned upstream snapshot, this declaration has a proof placeholder. The accompanying project checks its proof against the unmodified upstream declaration type.
 
 \subsection{Contributions}
 
@@ -78,7 +81,7 @@ Our contribution is a complete, self-contained Lean~4 formalization of Theorem~\
 
 \section{Preliminaries and Formal Definitions}
 
-We follow the exact definitions in \texttt{FormalConjecturesForMathlib} so that the main theorem statement in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean} is preserved verbatim.
+We follow the exact definitions in \texttt{FormalConjecturesForMathlib} so that the main theorem statement in \path{FormalConjectures/Arxiv/2507.17780/1.lean} is preserved verbatim.
 
 \begin{definition}[Annihilation number]
 For a finite simple graph $G = (V, E)$ with degree multiset $D(G) = \{d(v) : v \in V\}$ and edge count $m(G) = |E|$, the \emph{annihilation number} is
@@ -242,12 +245,13 @@ Since $\elim(\pi)$ has $|\pi| - R(\pi)$ strictly positive entries followed by $R
 
 \section{Formal Verification Summary}
 
-The proofs are implemented in \texttt{TxGraffitiConjecture1/Proof.lean}, with an upstream statement and axiom check in \texttt{TxGraffitiConjecture1/Upstream.lean}, against Lean~4~v4.33.1 and Mathlib4. Table~\ref{tab:verification} summarizes the key components and verification results.
+The proofs are implemented in \path{TxGraffitiConjecture1/Proof.lean}, with an upstream statement and axiom check in \path{TxGraffitiConjecture1/Upstream.lean}, against Lean~4~v4.33.1 and Mathlib4. Table~\ref{tab:verification} summarizes the key components and verification results.
 
 \begin{table}[h]
 \centering
 \caption{Main lemmas formalized in the accompanying Lean project.}
 \label{tab:verification}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Lean Identifier} & \textbf{Mathematical Statement} & \textbf{Status} \\
@@ -264,7 +268,8 @@ The proofs are implemented in \texttt{TxGraffitiConjecture1/Proof.lean}, with an
 \texttt{residue\_le\_indepNum} & $R(G) \le \alpha(G)$ & Verified \\
 \texttt{tx\_graffiti\_conjecture\_1} & $(a(G) + R(G)) / \Delta(G) \le \alpha(G)$ & Verified \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 The supplied project build report records successful compilation using \texttt{lake build}, with no proof placeholders in the submitted proof. The imported upstream theorem remains a placeholder, but the new theorem is checked against its type and audited independently of that placeholder. Auditing the new theorem via

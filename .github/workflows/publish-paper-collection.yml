@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [oeis-a326602, txgraffiti-conjecture-1]
+        id: [txgraffiti-conjecture-1]
     env:
       PAPER_ID: ${{ matrix.id }}
       GH_TOKEN: ${{ github.token }}
@@ -26,7 +26,7 @@ jobs:
       - name: Install TeX and PDF utilities
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended poppler-utils
+          sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
       - name: Build revised PDF and check attribution
         run: |
           set -euo pipefail
@@ -44,6 +44,7 @@ jobs:
             grep -qi 25051 "$RUNNER_TEMP/$PAPER_ID.txt"
           else
             grep -qi 'Attribution, AI use' "$RUNNER_TEMP/$PAPER_ID.txt"
+            grep -qi 'substantial generative' "$RUNNER_TEMP/$PAPER_ID.txt"
           fi
       - name: Commit revised PDF
         run: |

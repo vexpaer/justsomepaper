@@ -1,0 +1,33 @@
+{
+  "title": "Coupled Binomial Recurrences for the Multifactorial Stirling Family: Resolution of Kurkov's Conjecture on OEIS A375948",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wang, Ximing"
+    }
+  ],
+  "description": "Proof of the coupled binomial recurrence on OEIS A375948 and its generalization to a natural-number parameter family, with Lean 4 source. Existing generating functions are credited; no global priority is asserted. Independent replay and review are pending.",
+  "keywords": [
+    "OEIS A375948",
+    "Stirling numbers",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://oeis.org/A375948",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://oeis.org/A305404",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://oeis.org/A375949",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

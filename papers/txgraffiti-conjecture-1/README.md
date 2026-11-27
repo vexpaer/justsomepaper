@@ -35,6 +35,10 @@ $R \le \alpha$ and $a \le (\Delta - 1)\alpha$.
 
 The formalization was developed with substantial generative-AI assistance; see [Palomar provenance](palomar/formalization.yaml). No claim of priority, independent review or registry acceptance is made. The original build reports are retained; a new build is separate from migration. The accompanying paper is revised to match this scope.
 
+[![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml)
+
+The collection CI builds both pinned projects and audits the actual solution declarations. The upstream type check is included in the main project; the Palomar challenge placeholder is not the submitted proof.
+
 ## Reproducing the build
 
 | | |

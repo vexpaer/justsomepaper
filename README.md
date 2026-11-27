@@ -8,10 +8,10 @@ Each paper has its own directory, citation metadata, license, verification instr
 
 | Paper | Scope | Release series | Verification |
 | --- | --- | --- | --- |
-| [OEIS A326602](papers/oeis-a326602/) | Hanna's square-index parity conjecture and evenness of its generating series | `oeis-a326602-v1.x.x` | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) |
-| [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Sharp bound for arbitrary countable phase-invariant single-mode mixtures | `f19-v1.x.x` | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml) | 
-| [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Lean formalization of Gupta's graph inequality; no mathematical or formalization priority claimed | `txgraffiti-conjecture-1-v1.x.x` | [Reproduction and provenance](papers/txgraffiti-conjecture-1/MIGRATION.md) |
-| [OEIS A375948](papers/oeis-a375948/) | Kurkov's coupled recurrence, general parameter family and algebraic EGFs | `oeis-a375948-v1.x.x` | [Reported Lean verification and replay instructions](papers/oeis-a375948/README.md) |
+| [OEIS A326602](papers/oeis-a326602/) | Hanna's square-index parity conjecture and evenness of its generating series | `oeis-a326602-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) |
+| [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Sharp bound for arbitrary countable phase-invariant single-mode mixtures | `f19-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml) | 
+| [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Lean formalization of Gupta's graph inequality; no mathematical or formalization priority claimed | `txgraffiti-conjecture-1-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
+| [OEIS A375948](papers/oeis-a375948/) | Kurkov's coupled recurrence, general parameter family and algebraic EGFs | `oeis-a375948-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml) |
 
 ## Ongoing research
 

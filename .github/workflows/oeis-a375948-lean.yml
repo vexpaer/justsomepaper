@@ -1,0 +1,27 @@
+name: OEIS A375948 — Verify Lean proof
+on:
+  push:
+    branches: [main]
+    paths: ['papers/oeis-a375948/**', '.github/workflows/oeis-a375948-lean.yml']
+  pull_request:
+    paths: ['papers/oeis-a375948/**', '.github/workflows/oeis-a375948-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reproduce and audit original Lean source
+        run: bash papers/oeis-a375948/scripts/verify.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a375948-lean-axioms
+          path: papers/oeis-a375948/lean-axioms.txt

@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "TxGraffiti Conjecture 1: independence number, annihilation number and residue"
+  description: >-
+    TxGraffiti Conjecture 1 (Davila, Brimkov and Pepper, arXiv:2507.17780) asserts that every
+    nontrivial connected finite simple graph G with maximum degree Δ ≥ 2 satisfies
+    α(G) ≥ (a(G) + R(G)) / Δ(G), where α is the independence number, a the annihilation number
+    and R the Havel–Hakimi residue. Chakshu Gupta proved it (arXiv:2606.29553, Theorem 3.1).
+    This package formalizes Gupta's argument in Lean 4: the Caro–Wei bound, Gupta's
+    annihilation-number Caro–Wei bound, the connected Δ = 2 case, and a self-contained proof of
+    R(G) ≤ α(G) via Triesch's dominance theorem for Havel–Hakimi elimination sequences.
+  authors:
+    - "Ximing Wang"
+  responsible_maintainers:
+    - "Ximing Wang"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C07"]
+
+sources:
+  - title: "An annihilation-number Caro-Wei bound: a TxGraffiti conjecture and an independence-number bracket"
+    authors: ["Chakshu Gupta"]
+    id: "arXiv:2606.29553"
+    type: "paper"
+    location: "https://arxiv.org/abs/2606.29553, Theorem 2.1 and Theorem 3.1"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "Annihilation, Independence, and Residue: Sharp Matching Bounds for the Annihilation Gap and a TxGraffiti Application"
+    authors: ["Ohr Kadrawi", "Vadim E. Levit"]
+    id: "arXiv:2607.01438"
+    type: "paper"
+    location: "https://arxiv.org/abs/2607.01438"
+    relationship: "background"
+    note: "Gives an independent proof of the same inequality; this formalization follows Gupta's proof instead."
+    author_endorsement: "not-contacted"
+  - title: "In Reverie Together: Ten Years of Mathematical Discovery with a Machine Collaborator"
+    authors: ["Randy Davila", "Boris Brimkov", "Ryan Pepper"]
+    id: "arXiv:2507.17780"
+    type: "paper"
+    location: "https://arxiv.org/abs/2507.17780, Conjecture 1"
+    relationship: "background"
+    note: "Records the conjecture."
+    author_endorsement: "not-contacted"
+  - title: "On the residue of a graph"
+    authors: ["Odile Favaron", "Maryvonne Mahéo", "Jean-François Saclé"]
+    id: "doi:10.1002/jgt.3190150107"
+    type: "article"
+    location: "J. Graph Theory 15(1) (1991), 39–64"
+    relationship: "background"
+    note: "The inequality R(G) ≤ α(G)."
+    author_endorsement: "n/a"
+  - title: "Degree sequences of graphs and dominance order"
+    authors: ["Eberhard Triesch"]
+    type: "article"
+    location: "J. Graph Theory 22(1) (1996), 89–93"
+    relationship: "background"
+    note: "Monotonicity of the residue under the dominance order, used to prove R(G) ≤ α(G)."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8cabe3a7dd21e0bbe41cf19121fb55b36541e15c/FormalConjectures/Arxiv/2507.17780/1.lean"
+    relationship: "builds-on"
+    note: >-
+      Formal Conjectures (The Formal Conjectures Authors). The Challenge copies the statement and
+      the definitions it uses from this file and from FormalConjecturesForMathlib at commit 8cabe3a.
+      The upstream declaration is `sorry`. The repository root of this submission checks the same
+      proof against the unmodified upstream statement on Lean v4.33.1.
+  - id: "https://botnet.com/topics/93831a3c-501b-4b25-85b0-13b1048c54d6"
+    relationship: "other"
+    note: >-
+      A partial Lean formalization of the same statement was posted on Botnet in November 2026
+      (Gupta's annihilation-number bound and related lemmas); it is listed for reference only.
+
+status:
+  scope: >-
+    The selected theorem is TxGraffitiConjecture1.tx_graffiti_conjecture_1, the formal-conjectures
+    statement with the namespace renamed. Nothing is weakened; the hypothesis Δ ≥ 2 is the
+    upstream one.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "TxGraffitiConjecture1.tx_graffiti_conjecture_1"
+      file: "palomar/TxGraffitiConjecture1/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 (neon)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        The Lean proof was produced with Google Antigravity (agentic IDE) using the model
+        Gemini 4 (neon), under the direction of Ximing Wang.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: []
+      framework: "Grok Bot"
+      tool_setup: >-
+        An AI assistant packaged the existing proof as Lake projects (this Palomar package and
+        the Lean v4.33.1 project at the repository root), copied the upstream definitions into the
+        Challenge and ran the builds. It did not change the proof.
+      cost:
+        wall_time: "about 2 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud VM"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance was material: the Lean proof was written by an AI agent (Antigravity with
+    Gemini 4 (neon)) directed by Ximing Wang, who reviewed the result and is responsible for it.
+    The mathematics is due to the authors listed under sources.
+
+fidelity:
+  divergences: >-
+    The namespace Arxiv.«2507.17780» is renamed TxGraffitiConjecture1 (Palomar requires plain
+    identifier components). The trailing `omega` in the termination proof of residueAux is
+    dropped because `rw` closes the goal on Lean v4.35.0, and the `grind` proof of
+    havelHakimiStep_length_cons is replaced by an explicit simp/rw proof so that the Challenge and
+    Solution copies are identical for Comparator; the definitions themselves are unchanged. Otherwise
+    the Challenge copies the formal-conjectures statement and definitions verbatim; imports,
+    attributes and some comments differ.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Ximing Wang"]
+  notes: >-
+    The author, Ximing Wang, reviewed the formalization and is responsible for it. Mechanical
+    checks: the proof builds without sorry on Lean v4.35.0 in this package and on Lean v4.33.1
+    against the unmodified formal-conjectures statement (type_of% check in
+    TxGraffitiConjecture1/Upstream.lean at the repository root); #print axioms reports only
+    propext, Classical.choice and Quot.sound. No independent review is claimed.
+
+alignment:
+  namespace: "TxGraffitiConjecture1"
+  statements:
+    - source: >-
+        Every nontrivial connected graph G with Δ(G) ≥ 2 satisfies α(G) ≥ (a(G) + R(G)) / Δ(G)
+        (TxGraffiti Conjecture 1; Gupta, arXiv:2606.29553, Theorem 3.1).
+      lean: "TxGraffitiConjecture1.tx_graffiti_conjecture_1"
+      module: "Solution"
+      status: "proved"

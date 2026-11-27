@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the formalization and its original mathematical sources."
+title: "TxGraffiti Conjecture 1: a Lean 4 formalization"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+repository-code: https://github.com/vexpaer/justsomepaper
+url: https://github.com/vexpaer/justsomepaper/tree/main/papers/txgraffiti-conjecture-1
+license: Apache-2.0
+type: software
+keywords:
+  - Lean 4
+  - graph theory
+  - TxGraffiti
+  - formal verification

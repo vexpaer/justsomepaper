@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dom}{\succeq}
+\newcommand{\hh}{\operatorname{HH}}
+\newcommand{\decTop}{\operatorname{decTop}}
+\newcommand{\incVal}{\operatorname{incVal}}
+\newcommand{\decVal}{\operatorname{decVal}}
+\newcommand{\elim}{\operatorname{elim}}
+\newcommand{\ex}{\operatorname{ex}}
+
+\title{\textbf{A Machine-Checked Lean 4 Formalization of TxGraffiti Conjecture 1 and the Havel--Hakimi Residue Bound}}
+\author{Ximing Wang\\\texttt{vexpaer@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained, machine-checked Lean~4 formalization of TxGraffiti Conjecture~1 from the \texttt{google-deepmind/formal-conjectures} benchmark (\texttt{FormalConjectures/Arxiv/2507.17780/1.lean}), originally posed by Davila, Brimkov, and Pepper~\cite{DBP25}. The theorem states that for every nontrivial connected finite simple graph $G$ with maximum degree $\Delta(G) \ge 2$,
+\[
+  \alpha(G) \;\ge\; \frac{a(G) + R(G)}{\Delta(G)},
+\]
+where $\alpha(G)$, $a(G)$, and $R(G)$ denote the independence number, annihilation number, and Havel--Hakimi residue of $G$, respectively. While informal proofs were recently established by Gupta~\cite{Gupta26} and independently by Kadrawi and Levit~\cite{KL26}, no formal verification had previously been submitted to \texttt{formal-conjectures}. Our Lean~4 formalization compiles with zero \texttt{sorry} placeholders and depends solely on the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+A major technical component of the formalization is the first self-contained Lean~4 proof of the classical Favaron--Mah\'eo--Sacl\'e / Griggs--Kleitman / Triesch inequality $R(G) \le \alpha(G)$. To avoid fragile index-chasing in Triesch's elimination-sequence dominance theorem, we introduce an algebraic \emph{excess} characterization of dominance order together with a structural invariant (\texttt{GoodPlusTwo}) that governs the propagation and exit of a two-increment perturbation under iterated Havel--Hakimi steps. Combined with formalizations of the Caro--Wei bound, Gupta's annihilation-number Caro--Wei bound $a(G) \le \frac{\Delta+1}{2} W(G)$, and a $1$-degenerate graph argument for the $\Delta(G) = 2$ boundary case, this yields a complete machine-verified proof of TxGraffiti Conjecture~1.
+\end{abstract}
+
+\section{Introduction}
+
+Automated conjecturing systems such as \textsc{TxGraffiti}~\cite{Davila24} have generated numerous sharp inequalities linking graph invariants. In their retrospective survey, Davila, Brimkov, and Pepper~\cite{DBP25} highlighted several open conjectures concerning the independence number $\alpha(G)$, the annihilation number $a(G)$ (the maximum number of smallest vertex degrees whose sum is at most the number of edges $m(G)$), and the Havel--Hakimi residue $R(G)$ (the number of zeros remaining after iterating the Havel--Hakimi reduction on the degree sequence of $G$). Conjecture~1 of~\cite{DBP25} asserts the following bound.
+
+\begin{theorem}[TxGraffiti Conjecture~1~\cite{DBP25}]\label{thm:main}
+Let $G = (V, E)$ be a finite connected simple graph with maximum degree $\Delta(G) \ge 2$. Then
+\begin{equation}\label{eq:main}
+  \frac{a(G) + R(G)}{\Delta(G)} \;\le\; \alpha(G).
+\end{equation}
+\end{theorem}
+
+Informal proofs of Theorem~\ref{thm:main} were recently given by Gupta~\cite{Gupta26} (who established the stronger intermediate inequality $a(G) \le \frac{\Delta(G)+1}{2} W(G)$ in terms of the Caro--Wei sum $W(G) = \sum_{v \in V} \frac{1}{d(v)+1}$) and independently by Kadrawi and Levit~\cite{KL26}. Both proofs combine an upper bound of the form $a(G) \le (\Delta(G) - 1)\alpha(G)$ with the celebrated residue inequality
+\begin{equation}\label{eq:residue}
+  R(G) \;\le\; \alpha(G),
+\end{equation}
+originally proved by Favaron, Mah\'eo, and Sacl\'e~\cite{FMS91} and subsequently given shorter proofs by Griggs and Kleitman~\cite{GK94} and Triesch~\cite{Triesch96}.
+
+In the \texttt{google-deepmind/formal-conjectures} repository, Theorem~\ref{thm:main} is formalized as \texttt{Arxiv.«2507.17780».tx\_graffiti\_conjecture\_1} in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean}. At the time of this work, the problem had zero open pull requests and no formal proof in Mathlib4 or \texttt{formal-conjectures}---in particular, neither the Caro--Wei theorem nor the residue bound~\eqref{eq:residue} was available in the repository.
+
+\subsection{Contributions}
+
+Our contribution is a complete, self-contained Lean~4 formalization of Theorem~\ref{thm:main} (approximately 3,800 lines of Lean~4, built against Lean~v4.33.1 and Mathlib4):
+\begin{enumerate}
+  \item \textbf{Caro--Wei theorem (\texttt{caro\_wei}):} A self-contained deterministic induction proof of $\alpha(G) \ge \sum_{v \in V} \frac{1}{d(v)+1}$ via minimum-degree closed-neighborhood deletion.
+  \item \textbf{Gupta's annihilation-number Caro--Wei bound (\texttt{annihilation\_le\_caro\_wei}):} A formalization of Gupta's~\cite[Theorem~2.1]{Gupta26} algebraic identity showing $a(G) \le \frac{\Delta(G)+1}{2} W(G)$ for every finite graph with $\Delta(G) \ge 1$.
+  \item \textbf{Boundary case $\Delta(G) = 2$ (\texttt{annihilationNumber\_le\_indepNum\_of\_maxDegree\_two}):} A clean proof that $a(G) \le \alpha(G)$ for connected graphs with $\Delta(G) = 2$, factored through a general lemma on $1$-degenerate subgraphs (paths and cycles).
+  \item \textbf{Triesch's dominance theorem and $R(G) \le \alpha(G)$ (\texttt{triesch\_dom}, \texttt{residue\_le\_indepNum}):} A complete formalization of Havel--Hakimi realizability, an \emph{excess} characterization of dominance order on sorted sequences, Muirhead decomposition into Robin Hood transfers, and a new structural invariant (\texttt{GoodPlusTwo}) that makes Triesch's elimination-sequence dominance theorem cleanly formalizable by well-founded induction.
+\end{enumerate}
+
+\section{Preliminaries and Formal Definitions}
+
+We follow the exact definitions in \texttt{FormalConjecturesForMathlib} so that the main theorem statement in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean} is preserved verbatim.
+
+\begin{definition}[Annihilation number]
+For a finite simple graph $G = (V, E)$ with degree multiset $D(G) = \{d(v) : v \in V\}$ and edge count $m(G) = |E|$, the \emph{annihilation number} is
+\[
+  a(G) \;=\; \max\bigl\{\,|S| \;:\; S \subseteq D(G),\; \sum_{x \in S} x \le m(G)\,\bigr\}.
+\]
+\end{definition}
+
+\begin{definition}[Havel--Hakimi step and residue]
+For a list of natural numbers, the \emph{Havel--Hakimi step} $\hh$ maps the empty list to itself and maps $d :: \mathit{rest}$ to $\decTop(d, \mathit{rest})$, obtained by subtracting $1$ from the first $d$ entries of $\mathit{rest}$ and sorting the resulting list in non-increasing order. The \emph{residue} $R(\pi)$ of a non-increasing list $\pi$ is defined recursively by
+\[
+  R([]) = 0, \qquad R(0 :: s) = |s| + 1, \qquad R((d+1) :: \mathit{rest}) = R(\hh((d+1) :: \mathit{rest})).
+\]
+For a finite simple graph $G$, its residue $R(G)$ is $R(\pi(G))$, where $\pi(G)$ is the degree multiset $D(G)$ sorted in non-increasing order.
+\end{definition}
+
+\begin{definition}[Elimination sequence and dominance order]
+The \emph{elimination sequence} $\elim(\pi)$ of a non-increasing list $\pi$ records the head removed at each Havel--Hakimi step:
+\[
+  \elim([]) = [], \qquad \elim(0 :: s) = 0 :: s, \qquad \elim((d+1) :: \mathit{rest}) = (d+1) :: \elim(\hh((d+1) :: \mathit{rest})).
+\]
+For two non-increasing lists $\pi, \sigma$ of natural numbers, we say $\pi$ \emph{dominates} $\sigma$, written $\pi \dom \sigma$ (\texttt{Dom}), if $|\pi| = |\sigma|$, $\sum \pi = \sum \sigma$, and for every $k \in \N$,
+\[
+  \sum_{i < k} \sigma_i \;\le\; \sum_{i < k} \pi_i.
+\]
+\end{definition}
+
+\section{Overview of the Proof Architecture}
+
+Given Theorem~\ref{thm:main}, it suffices to prove
+\[
+  a(G) + R(G) \;\le\; \Delta(G)\,\alpha(G).
+\]
+This splits cleanly into two independent inequalities:
+\begin{align}
+  R(G) &\;\le\; \alpha(G), \label{eq:part-res}\\
+  a(G) &\;\le\; (\Delta(G) - 1)\,\alpha(G). \label{eq:part-ann}
+\end{align}
+For $\Delta(G) \ge 3$, inequality~\eqref{eq:part-ann} follows immediately from Gupta's bound~\cite{Gupta26} and the Caro--Wei theorem:
+\[
+  a(G) \;\le\; \frac{\Delta(G) + 1}{2}\, W(G) \;\le\; \frac{\Delta(G) + 1}{2}\,\alpha(G) \;\le\; (\Delta(G) - 1)\,\alpha(G),
+\]
+since $\frac{\Delta + 1}{2} \le \Delta - 1$ for all $\Delta \ge 3$. For $\Delta(G) = 2$, we prove $a(G) \le \alpha(G)$ directly.
+
+\section{Caro--Wei, Gupta's Bound, and the $\Delta = 2$ Case}
+
+\subsection{Caro--Wei Theorem}
+
+\begin{lemma}[Caro--Wei]\label{lem:caro-wei}
+For every finite simple graph $G = (V, E)$,
+\[
+  W(G) \;:=\; \sum_{v \in V} \frac{1}{d(v) + 1} \;\le\; \alpha(G).
+\]
+\end{lemma}
+
+We formalize Lemma~\ref{lem:caro-wei} by strong induction on $|V|$ without probabilistic machinery. If $V \neq \emptyset$, pick a vertex $v_0 \in V$ of minimum degree and let $G' = G - N[v_0]$ be the induced subgraph on $V \setminus (\{v_0\} \cup N(v_0))$. Adding $v_0$ to a maximum independent set of $G'$ yields $\alpha(G) \ge 1 + \alpha(G')$. Moreover, for every $u \in N[v_0]$ we have $d_G(u) \ge d_G(v_0)$, so
+\[
+  \sum_{u \in N[v_0]} \frac{1}{d_G(u) + 1} \;\le\; \frac{|N[v_0]|}{d_G(v_0) + 1} \;=\; 1,
+\]
+and for every $w \in V(G')$ we have $d_{G'}(w) \le d_G(w)$, hence $\frac{1}{d_G(w)+1} \le \frac{1}{d_{G'}(w)+1}$. Summing and applying the inductive hypothesis gives $W(G) \le 1 + W(G') \le 1 + \alpha(G') \le \alpha(G)$.
+
+\subsection{Gupta's Annihilation-Number Caro--Wei Bound}
+
+\begin{lemma}[Gupta~\cite{Gupta26}, Theorem~2.1]\label{lem:gupta}
+Let $G = (V, E)$ be a finite simple graph with $\Delta = \Delta(G) \ge 1$. Then
+\[
+  a(G) \;\le\; \frac{\Delta + 1}{2}\, W(G).
+\]
+\end{lemma}
+
+\begin{proof}[Proof outline (formalized in \texttt{annihilation\_le\_caro\_wei})]
+Let $S \subseteq D(G)$ achieve $|S| = a(G)$ with $\sum_{x \in S} x \le m = |E|$. By the handshaking lemma, the remaining $n - a(G)$ degrees sum to $2m - \sum_{x \in S} x \ge m$, while each is at most $\Delta$. Hence $m \le (n - a(G))\Delta$, giving $a(G) \le n - m/\Delta$. On the other hand, writing $2m = \sum_{v \in V} d(v)$, a direct algebraic rearrangement yields
+\[
+  \frac{\Delta + 1}{2}\, W(G) - \Bigl(n - \frac{m}{\Delta}\Bigr)
+  \;=\; \frac{1}{2\Delta} \sum_{v \in V} \frac{(\Delta - d(v))(\Delta - d(v) - 1)}{d(v) + 1} \;\ge\; 0,
+\]
+since every vertex satisfies $d(v) \in \{0, 1, \dots, \Delta\}$, so $(\Delta - d(v))(\Delta - d(v) - 1) \ge 0$ term by term.
+\end{proof}
+
+\subsection{The $\Delta(G) = 2$ Boundary Case}
+
+When $\Delta(G) = 2$ and $G$ is connected, $G$ is either a path $P_n$ ($n \ge 3$) or a cycle $C_n$ ($n \ge 3$). Rather than classifying paths and cycles via graph isomorphisms in Lean, we formalize a short structural lemma for $1$-degenerate graphs: any finite graph in which every nonempty induced subgraph contains a vertex of degree at most $1$ satisfies $2\alpha(H) \ge |V(H)|$ and $|E(H)| \le |V(H)| - 1$.
+
+If $G$ has a vertex of degree $1$, connectivity forces $G$ itself to be $1$-degenerate, so $m \le n - 1$; because $a(G)$ degrees sum to at most $m \le n - 1$ while every vertex has degree at least $1$, the remaining $n - a(G)$ vertices have degree at most $2$, yielding $a(G) \le \lceil n/2 \rceil \le \alpha(G)$ via $2\alpha(G) \ge n$ (with careful parity handling when $n$ is odd and $m = n - 1$). If instead $G$ is $2$-regular, then $m = n$, so $a(G) = \lfloor n/2 \rfloor$; deleting any vertex $v_0$ leaves a $1$-degenerate subgraph $G - v_0$ on $n - 1$ vertices, whence $2\alpha(G) \ge 2\alpha(G - v_0) \ge n - 1$ and therefore $\alpha(G) \ge \lfloor n/2 \rfloor = a(G)$.
+
+\section{Formalizing Triesch's Dominance Theorem and $R(G) \le \alpha(G)$}
+
+The most substantial part of the formalization is proving $R(G) \le \alpha(G)$ from scratch. We follow Triesch's~\cite{Triesch96} dominance-order proof (see also Hiller~\cite{Hiller22}), introducing two formalization devices that make the Lean~4 proof modular and completely free of brittle index arithmetic: the \emph{excess function} and the \emph{\texttt{GoodPlusTwo} invariant}.
+
+\subsection{Excess Characterization of Dominance Order}
+
+For any list $s$ of natural numbers and threshold $t \in \N$, define the \emph{excess}
+\[
+  \ex(s, t) \;:=\; \sum_{x \in s} (x - t),
+\]
+using truncated subtraction on $\N$.
+
+\begin{lemma}[Excess criterion, \texttt{dom\_of\_excess}]\label{lem:excess}
+Let $\pi, \sigma$ be lists of natural numbers with $\pi$ sorted non-increasingly, $|\pi| = |\sigma|$, and $\sum \pi = \sum \sigma$. If $\ex(\sigma, t) \le \ex(\pi, t)$ for all $t \in \N$, then $\pi \dom \sigma$.
+\end{lemma}
+
+\begin{proof}
+For any $k \le |\pi|$, set $t = \pi_k$ if $k < |\pi|$ and $t = 0$ otherwise. Because $\pi$ is non-increasing, every entry in $\pi[0..k)$ is at least $t$ and every entry in $\pi[k..|\pi|)$ is at most $t$, so $\sum_{i < k} \pi_i = \ex(\pi, t) + kt$. Conversely, for any list $\sigma$, $x \le (x - t) + t$ gives $\sum_{i < k} \sigma_i \le \ex(\sigma, t) + kt \le \ex(\pi, t) + kt = \sum_{i < k} \pi_i$.
+\end{proof}
+
+Lemma~\ref{lem:excess} makes multiset-level dominance proofs effortless. For any sorted list $s$ and $v \in s$, let $\incVal(s, v)$ denote the sorted list obtained by replacing one occurrence of $v$ with $v + 1$ (and symmetrically $\decVal(s, u)$ for $u \mapsto u - 1$). Since $\ex(\incVal(s, v), t) = \ex(s, t) + \mathbf{1}_{t \le v}$, we immediately obtain:
+\begin{itemize}
+  \item $\incVal(s, a) \dom \incVal(s, b)$ whenever $a, b \in s$ and $b \le a$ (\texttt{dom\_incVal\_of\_le});
+  \item $s \dom \incVal(\decVal(s, u), v)$ for any Robin Hood transfer $u \ge v + 2$ (\texttt{dom\_of\_robin\_hood});
+  \item $\pi(G - v_0) \dom \hh(\pi(G))$ for any maximum-degree vertex $v_0$ of $G$ (\texttt{excess\_decTop\_le\_of\_sub}), because decrementing any $d$-element submultiset $N$ of degrees reduces $\ex(\cdot, t)$ by $|\{x \in N : x > t\}|$, which is bounded above by the reduction from decrementing the $d$ largest degrees.
+\end{itemize}
+
+\subsection{Muirhead Decomposition and Graphic Realizability}
+
+Using the standard Havel--Hakimi realization lemma (\texttt{exists\_hh\_realization}) and a direct graph-rewiring argument (\texttt{isGraphic\_robin\_hood}), we show that if $\pi$ is graphic and $\tau$ is obtained from $\pi$ by a Robin Hood transfer $u \mapsto u - 1$, $v \mapsto v + 1$ with $u \ge v + 2$, then $\tau$ is also graphic. Moreover, if $\pi \dom \sigma$ and $\pi \neq \sigma$, a canonical Muirhead decomposition (\texttt{dom\_decomp}) finds indices $i < j$ such that:
+\begin{enumerate}
+  \item $\pi_i \ge \pi_j + 2$, and $i$ is the \emph{last} index with value $\pi_i$ (so $\pi_k < \pi_i$ for all $k > i$);
+  \item $\tau = \incVal(\decVal(\pi, \pi_i), \pi_j)$ satisfies $\pi \dom \tau \dom \sigma$ and strictly decreases the sum of squares $\sum_{x} x^2$.
+\end{enumerate}
+
+\subsection{The \texttt{GoodPlusTwo} Invariant for Triesch's Theorem}
+
+To prove Triesch's theorem ($\pi \dom \sigma \implies \elim(\pi) \dom \elim(\sigma)$ for graphic $\pi, \sigma$), by Muirhead decomposition it suffices to consider a single canonical Robin Hood step $\pi \to \tau$ at indices $i < j$.
+\begin{itemize}
+  \item \textbf{Case~1 ($i > 0$):} Both $\pi$ and $\tau$ share the same head $d = \pi_0$. Two applications of the commutation identity between $\decTop$ and $\incVal$ (\texttt{decTop\_incVal}) together with \texttt{dom\_incVal\_of\_le} give $\hh(\pi) \dom \hh(\tau)$ (\texttt{dom\_hh\_step\_of\_case1}), and outer induction on $|\pi|$ finishes this case.
+  \item \textbf{Case~2 ($i = 0$):} Here $\pi = d :: \mathit{rest}$ with $\pi_k < d$ for all $k > 0$, and $\tau = (d - 1) :: \incVal(\mathit{rest}, z)$ with $z \le d - 2$. Because the head drops by $1$, we need
+  \begin{equation}\label{eq:plus-one}
+    \sum_{r < k} \elim(\hh(\tau))_r \;\le\; 1 + \sum_{r < k} \elim(\hh(\pi))_r \qquad \forall k \in \N.
+  \end{equation}
+\end{itemize}
+
+To establish~\eqref{eq:plus-one} cleanly by induction on list length, we introduce the following invariant.
+
+\begin{definition}[\texttt{GoodPlusTwo}]\label{def:goodplustwo}
+Two graphic non-increasing lists $A, B$ satisfy $\mathsf{GoodPlusTwo}(A, B)$ if there exist $x \in A$ and $y \in \incVal(A, x)$ such that:
+\begin{enumerate}
+  \item $B = \incVal(\incVal(A, x), y)$ (note that this permits both incrementing two distinct entries by $1$ and incrementing a single entry by $2$);
+  \item $A$ is nonempty, $B_0 \le A_0 + 1$, $A_0 + 1 < |A|$, and $\min(x, y) \le A_{A_0 + 1}$.
+\end{enumerate}
+\end{definition}
+
+Note that the condition $A_0 + 1 < |A|$ and $\min(x, y) \le A_{A_0 + 1}$ is strictly necessary: for the graphic pair $A = [4, 2, 2, 2, 2]$ and $B = [4, 4, 2, 2, 2]$ (where $A_0 + 1 = 5 = |A|$), $\elim(A) = [4, 1, 1, 0, 0]$ and $\elim(B) = [4, 3, 0, 0, 0]$, which violates~\eqref{eq:plus-one} at $k = 2$ ($4 + 3 = 7 > 1 + 4 + 1 = 6$). With Definition~\ref{def:goodplustwo}, Case~2 decomposes into three self-contained lemmas:
+\begin{enumerate}
+  \item \textbf{Entry (\texttt{goodPlusTwo\_of\_case2}):} For any Case~2 Robin Hood step $\pi \to \tau$, $\mathsf{GoodPlusTwo}(\hh(\pi), \hh(\tau))$ holds.
+  \item \textbf{Propagation (\texttt{goodPlusTwo\_hh\_step}):} If $\mathsf{GoodPlusTwo}(A, B)$ and $B_0 = A_0$, then $\mathsf{GoodPlusTwo}(\hh(A), \hh(B))$ holds.
+  \item \textbf{Exit (\texttt{dom\_hh\_step\_of\_goodPlusTwo\_exit}):} If $\mathsf{GoodPlusTwo}(A, B)$ and $B_0 = A_0 + 1$ with $A_0 > 0$, then $\hh(A) \dom \hh(B)$.
+\end{enumerate}
+
+When $A_0 = 0$, $A$ is all zeros and $\sum B = 2$, so $2 \sum \elim(B) = \sum B = 2$ implies $\sum \elim(B) = 1$, making~\eqref{eq:plus-one} immediate. When $A_0 > 0$, either $B_0 = A_0$ (apply Propagation and inner induction) or $B_0 = A_0 + 1$ (apply Exit and outer induction on $|\hh(A)| < |\pi|$). This proves Triesch's theorem (\texttt{triesch\_dom}).
+
+\subsection{Completing $R(G) \le \alpha(G)$}
+
+Since $\elim(\pi)$ has $|\pi| - R(\pi)$ strictly positive entries followed by $R(\pi)$ zeros, $\elim(\pi) \dom \elim(\sigma)$ implies $R(\sigma) \le R(\pi)$ (\texttt{dom\_elimSeq\_implies\_residue\_le}). By strong induction on $|V|$:
+\begin{itemize}
+  \item If $\Delta(G) = 0$, then $G$ is edgeless and $R(G) \le |V| = \alpha(G)$.
+  \item If $\Delta(G) > 0$, choose a maximum-degree vertex $v_0$. By \texttt{excess\_decTop\_le\_of\_sub}, $\pi(G - v_0) \dom \hh(\pi(G))$. Applying \texttt{triesch\_dom} and \texttt{dom\_elimSeq\_implies\_residue\_le} gives
+  \[
+    R(G) \;=\; R(\hh(\pi(G))) \;\le\; R(G - v_0) \;\le\; \alpha(G - v_0) \;\le\; \alpha(G).
+  \]
+\end{itemize}
+
+\section{Formal Verification Summary}
+
+All proofs are implemented in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean} against Lean~4~v4.33.1 and Mathlib4. Table~\ref{tab:verification} summarizes the key components and verification results.
+
+\begin{table}[h]
+\centering
+\caption{Main lemmas formalized in \texttt{FormalConjectures/Arxiv/2507.17780/1.lean}.}
+\label{tab:verification}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Lean Identifier} & \textbf{Mathematical Statement} & \textbf{Status} \\
+\midrule
+\texttt{caro\_wei} & $\sum_{v \in V} \frac{1}{d(v)+1} \le \alpha(G)$ & Verified \\
+\texttt{annihilation\_le\_caro\_wei} & $a(G) \le \frac{\Delta(G)+1}{2} W(G)$ ($\Delta \ge 1$) & Verified \\
+\texttt{annihilationNumber\_le\_indepNum\_of\_maxDegree\_two} & $a(G) \le \alpha(G)$ (connected, $\Delta = 2$) & Verified \\
+\texttt{isGraphic\_robin\_hood} & Graphicness preserved under Robin Hood step & Verified \\
+\texttt{dom\_decomp} & Muirhead decomposition of $\pi \dom \sigma$ & Verified \\
+\texttt{goodPlusTwo\_of\_case2} & Entry into \texttt{GoodPlusTwo} invariant & Verified \\
+\texttt{goodPlusTwo\_hh\_step} & Propagation of \texttt{GoodPlusTwo} under $\hh$ & Verified \\
+\texttt{dom\_hh\_step\_of\_goodPlusTwo\_exit} & Exit from \texttt{GoodPlusTwo} to $\hh(A) \dom \hh(B)$ & Verified \\
+\texttt{triesch\_dom} & $\pi \dom \sigma \implies \elim(\pi) \dom \elim(\sigma)$ & Verified \\
+\texttt{residue\_le\_indepNum} & $R(G) \le \alpha(G)$ & Verified \\
+\texttt{tx\_graffiti\_conjecture\_1} & $(a(G) + R(G)) / \Delta(G) \le \alpha(G)$ & Verified \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Building the module with \texttt{lake build FormalConjectures.Arxiv.«2507.17780».«1»} succeeds with zero errors, zero warnings, and zero \texttt{sorry} occurrences. Auditing the final theorem via
+\begin{verbatim}
+#print axioms Arxiv.«2507.17780».tx_graffiti_conjecture_1
+\end{verbatim}
+confirms that it depends solely on the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{9}
+
+\bibitem{Davila24}
+R.~Davila,
+\emph{Automated conjecturing with TxGraffiti},
+arXiv:2409.19379, 2024.
+\url{https://arxiv.org/pdf/2409.19379}
+
+\bibitem{DBP25}
+R.~Davila, B.~Brimkov, and R.~Pepper,
+\emph{In Reverie Together: Ten Years of Mathematical Discovery with a Machine Collaborator},
+arXiv:2507.17780, 2025.
+\url{https://arxiv.org/abs/2507.17780}
+
+\bibitem{FMS91}
+O.~Favaron, M.~Mah\'eo, and J.-F.~Sacl\'e,
+\emph{On the residue of a graph},
+Journal of Graph Theory \textbf{15}(1) (1991), 39--64.
+\url{https://doi.org/10.1002/jgt.3190150107}
+
+\bibitem{GK94}
+J.~R.~Griggs and D.~J.~Kleitman,
+\emph{Independence and the Havel--Hakimi residue},
+Discrete Mathematics \textbf{127} (1994), 209--212.
+
+\bibitem{Gupta26}
+C.~Gupta,
+\emph{An annihilation-number Caro--Wei bound: a TxGraffiti conjecture and an independence-number bracket},
+arXiv:2606.29553v2, November 2026.
+\url{https://arxiv.org/pdf/2606.29553}
+
+\bibitem{Hiller22}
+M.~Hiller,
+\emph{On the Domination Order among Elimination Sequences},
+arXiv:2206.05820v1, 2022.
+\url{https://arxiv.org/html/2206.05820v1}
+
+\bibitem{KL26}
+O.~Kadrawi and V.~E.~Levit,
+\emph{Annihilation, independence, and residue: Sharp matching bounds for the annihilation gap and a TxGraffiti application},
+arXiv:2607.01438v1, 2026.
+\url{https://arxiv.org/pdf/2607.01438}
+
+\bibitem{Triesch96}
+E.~Triesch,
+\emph{Degree sequences of graphs and dominance order},
+Journal of Graph Theory \textbf{22}(1) (1996), 89--93.
+
+\end{thebibliography}
+
+\end{document}

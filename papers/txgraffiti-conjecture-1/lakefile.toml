@@ -1,0 +1,19 @@
+name = "txgraffiti_conjecture_1"
+version = "1.1.0"
+keywords = ["math", "graph-theory", "formal-conjectures"]
+defaultTargets = ["TxGraffitiConjecture1"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Upstream statement and definitions (residue, annihilationNumber, ...),
+# pinned to the exact commit the proof was checked against.
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "8cabe3a7dd21e0bbe41cf19121fb55b36541e15c"
+
+[[lean_lib]]
+name = "TxGraffitiConjecture1"

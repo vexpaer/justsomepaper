@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{F}
+\newcommand{\Qmat}{Q}
+
+\title{\textbf{A 5-adic Proof and Lean 4 Formalization of Jianing Song's Conjecture 2 on Iterated Fibonacci Periods (OEIS A395523)}}
+\author{Ximing Wang\\\texttt{vexpaer@gmail.com}}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\F : \Z \to \Z$ denote the bilateral Fibonacci sequence ($\F(0) = 0$, $\F(1) = 1$, $\F(k+2) = \F(k+1) + \F(k)$), and for $m \ge 0$ let $\F^{(m)}$ denote its $m$-fold iterate. In OEIS~A395523 (April 2026), Jianing Song defined $a(n)$ as the minimal positive eventual period of the sequence of residue functions $\{\F^{(m)} \bmod n\}_{m \ge 1}$ from $\Z$ to $\Z/n\Z$, observed that $4 \cdot 5^{e-1} \mid a(d \cdot 5^e)$ whenever $d \mid 24$ and $e \ge 1$, and conjectured that $a(d \cdot 5^e) = 4 \cdot 5^{e-1}$ for all such $d$ and $e$ (Conjecture~2 of OEIS~A395523).
+
+To the best of our knowledge, this paper provides the first explicit proof and Lean~4 formalization of Conjecture~2 of OEIS~A395523. Writing $M_e = 24 \cdot 5^e$, we establish a 5-adic matrix lifting theorem $\Qmat^{M_e} = I + 5^e B_e$ with $B_e \equiv \bigl(\begin{smallmatrix} 4 & 3 \\ 3 & 1 \end{smallmatrix}\bigr) \pmod{5}$ for all $e \ge 1$, deduce an exact affine fiber formula for $\F$ modulo $M_{e+1}$, and show that after four iterations every orbit enters the mod-$24$ attractor $\{0, 1, 5, 13, 17\}$, on whose $5$-element fibers $\F^{(4 \cdot 5^{e-1})}$ acts as a pure translation. This yields the sharp upper bound $\F^{(4 + 4 \cdot 5^{e-1})}(x) \equiv \F^{(4)}(x) \pmod{M_e}$ for all $x \in \Z$ and $e \ge 1$. For the matching lower bound, we give a self-contained 5-adic proof of translation persistence along the witness orbit $x = 24$, showing $\F^{(4 \cdot 5^{e-1})}(24) \equiv 24 + M_e \pmod{5^{e+1}}$ for all $e \ge 1$ via exact linearity modulo $5^{e+2}$ ($e \ge 2$). We also formally verify the companion $e = 0$ classification for all $d \mid 24$ ($a(d) = 1$ for $d \in \{1,2,4\}$ and $a(d) = 2$ for $d \in \{3,6,8,12,24\}$). All theorems are machine-checked in Lean~4 (both on $\N$ and bilaterally on $\Z$) with zero \texttt{sorry} and only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\F(k)$ ($k \in \Z$) be the bilateral Fibonacci sequence (\href{https://oeis.org/A000045}{OEIS~A000045}), determined by $\F(0) = 0$, $\F(1) = 1$, and $\F(k+2) = \F(k+1) + \F(k)$ for all $k \in \Z$ (so $\F(-n) = (-1)^{n+1}\F(n)$ for $n \ge 1$). For any integer $n \ge 1$, the Fibonacci sequence modulo $n$ is purely periodic with Pisano period $\pi(n)$ (\href{https://oeis.org/A001175}{OEIS~A001175}). In a classical paper, Fulton and Morris~\cite{FultonMorris1969} showed that the fixed points of $\pi$—the integers satisfying $\pi(n) = n$ (\href{https://oeis.org/A235249}{OEIS~A235249})—are precisely the numbers $n = 24 \cdot 5^e$ for $e \ge 0$ (together with $n = 1$).
+
+In April 2026, Jianing Song introduced \href{https://oeis.org/A395523}{OEIS~A395523}, studying the dynamical system obtained by iterating $\F$ itself modulo $n$.
+
+\begin{definition}[Eventual period of iterated Fibonacci maps]
+For integers $n \ge 1$ and $p \ge 0$, we say that $p$ is an \emph{eventual period} of $\{\F^{(m)} \bmod n\}$ on $\Z$ (written $\mathrm{isEventualPeriodZ}(n, p)$) if there exists $m_0 \in \N$ such that
+\[
+  \F^{(m + p)}(x) \equiv \F^{(m)}(x) \pmod{n}
+  \qquad \text{for all } m \ge m_0 \text{ and all } x \in \Z.
+\]
+We write $\mathrm{isEventualPeriod}(n, p)$ for the analogous condition restricted to $x \in \N$. The sequence $a(n)$ of OEIS~A395523 is the smallest positive integer $p$ satisfying $\mathrm{isEventualPeriodZ}(n, p)$.
+\end{definition}
+
+In the comments of OEIS~A395523, Song observed that for every modulus of the form $n = d \cdot 5^e$ with $d \mid 24$ and $e \ge 1$, the divisibility $4 \cdot 5^{e-1} \mid a(n)$ holds because $\F$ induces a bijection on the set $\{s \in \Z/(24 \cdot 5^e)\Z : 24 \mid s,\; 5 \nmid s\}$ of cardinality $4 \cdot 5^{e-1}$ (which is a single cycle containing $\F(12) = 144 \equiv 24 \cdot 6$), and formulated the following conjecture:
+
+\medskip
+\noindent\textbf{Conjecture 2 (Jianing Song, OEIS~A395523, April 27, 2026).}
+\emph{For every divisor $d \mid 24$ and every integer $e \ge 1$, one has $a(d \cdot 5^e) = 4 \cdot 5^{e-1}$.}
+\medskip
+
+Our main result completely resolves this conjecture and characterizes all eventual periods for $n = d \cdot 5^e$ ($d \mid 24$, $e \ge 0$).
+
+\begin{theorem}[Resolution of Conjecture 2 of OEIS~A395523]\label{thm:main}
+Let $d \mid 24$ and $e \ge 1$. For every $p \in \N$,
+\[
+  \mathrm{isEventualPeriodZ}(d \cdot 5^e, p)
+  \;\Longleftrightarrow\;
+  \mathrm{isEventualPeriod}(d \cdot 5^e, p)
+  \;\Longleftrightarrow\;
+  4 \cdot 5^{e-1} \mid p.
+\]
+In particular, $a(d \cdot 5^e) = 4 \cdot 5^{e-1}$, with uniform preperiod $m_0 = 4$ (that is, $\F^{(m + 4 \cdot 5^{e-1})}(x) \equiv \F^{(m)}(x) \pmod{d \cdot 5^e}$ for all $m \ge 4$ and all $x \in \Z$).
+\end{theorem}
+
+\begin{theorem}[Companion $e = 0$ classification]\label{thm:e0}
+Let $d \mid 24$. For every $p \in \N$,
+\[
+  \mathrm{isEventualPeriodZ}(d, p)
+  \;\Longleftrightarrow\;
+  \mathrm{isEventualPeriod}(d, p)
+  \;\Longleftrightarrow\;
+  \bigl(d \mid 4 \;\lor\; 2 \mid p\bigr).
+\]
+In particular, $a(d) = 1$ for $d \in \{1, 2, 4\}$ and $a(d) = 2$ for $d \in \{3, 6, 8, 12, 24\}$, matching the published initial terms of OEIS~A395523.
+\end{theorem}
+
+\begin{remark}[Attribution and scope]
+Song's OEIS~A395523 entry already observed the lower-bound divisibility $4 \cdot 5^{e-1} \mid a(d \cdot 5^e)$ via the cycle of length $4 \cdot 5^{e-1}$ on $\{s : 24 \mid s,\, 5 \nmid s\}$, and the $e = 0$ values appear in the published data of OEIS~A395523. Our 5-adic lower-bound proof in Section~\ref{sec:lower} (using the witness orbit $x = 24$) and Theorem~\ref{thm:e0} provide self-contained, machine-checked formal verifications of these facts, while the matching upper bound in Section~\ref{sec:upper} completes the proof of Conjecture~2. Conjecture~1 of OEIS~A395523 ($a(n) = a(\pi(n))$ for all $n \neq 2, 4$) remains open in general, though Theorems~\ref{thm:main} and~\ref{thm:e0} verify it along the infinite family $n = 24 \cdot 5^e$ where $\pi(n) = n$.
+\end{remark}
+
+\section{Fibonacci Matrix Lifting and Exact Affine Fiber Dynamics}\label{sec:lifting}
+
+Throughout the paper, set
+\[
+  M_e := 24 \cdot 5^e \quad (e \ge 0), \qquad
+  \Qmat := \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  A_5 := \begin{pmatrix} 4 & 3 \\ 3 & 1 \end{pmatrix}.
+\]
+By induction on $n \ge 1$, the Fibonacci matrix identity holds:
+\[
+  \Qmat^n = \begin{pmatrix} \F(n+1) & \F(n) \\ \F(n) & \F(n-1) \end{pmatrix},
+\]
+and for all $n \ge 0$, $(\Qmat^n)_{1,1} = \F(n+1)$ and $(\Qmat^n)_{1,2} = \F(n)$.
+
+\begin{lemma}[5-adic matrix lifting]\label{lem:lift}
+For every integer $e \ge 0$, $\Qmat^{M_e} \equiv I \pmod{24}$. Moreover, for every $e \ge 1$, there exists an integer matrix $B_e \in M_2(\Z)$ such that
+\[
+  \Qmat^{M_e} = I + 5^e B_e
+  \qquad\text{and}\qquad
+  B_e \equiv A_5 = \begin{pmatrix} 4 & 3 \\ 3 & 1 \end{pmatrix} \pmod{5}.
+\]
+\end{lemma}
+
+\begin{proof}
+Direct modular exponentiation gives $\Qmat^{24} \equiv I \pmod{24}$, whence $\Qmat^{M_e} = (\Qmat^{24})^{5^e} \equiv I \pmod{24}$ for all $e \ge 0$.
+
+For the 5-adic lift, we induct on $e \ge 1$. For the base case $e = 1$ ($M_1 = 120$), binary modular matrix exponentiation yields
+\[
+  \Qmat^{120} \equiv \begin{pmatrix} 21 & 15 \\ 15 & 6 \end{pmatrix}
+  = I + 5 \begin{pmatrix} 4 & 3 \\ 3 & 1 \end{pmatrix} \pmod{25},
+\]
+so $\Qmat^{120} = I + 5 B_1$ with $B_1 \equiv A_5 \pmod{5}$.
+
+For the inductive step $e \to e + 1$ ($e \ge 1$), write $\Qmat^{M_e} = I + k B_e$ with $k = 5^e$ and $B_e \equiv A_5 \pmod{5}$. Since $M_{e+1} = 5 M_e$, the binomial expansion gives
+\[
+  \Qmat^{M_{e+1}} = (I + k B_e)^5
+  = I + 5k B_e + 10 k^2 B_e^2 + 10 k^3 B_e^3 + 5 k^4 B_e^4 + k^5 B_e^5.
+\]
+Since $e \ge 1$, we have $k = 5 \cdot 5^{e-1}$, so $k^5 = (5k) \cdot (5^{e-1} k^3)$ and $5 \mid k$. Setting
+\[
+  B_{e+1} := B_e + 2k B_e^2 + 2k^2 B_e^3 + k^3 B_e^4 + 5^{e-1} k^3 B_e^5,
+\]
+we obtain $\Qmat^{M_{e+1}} = I + 5^{e+1} B_{e+1}$ and $B_{e+1} \equiv B_e \equiv A_5 \pmod{5}$.
+\end{proof}
+
+\begin{corollary}[Periodicity modulo $M_e$]\label{cor:periodic}
+For all $e \ge 0$ and all $x \in \Z$, $\F(x + M_e) \equiv \F(x) \pmod{M_e}$. Consequently, for every $m \ge 0$ and $x \in \Z$,
+\[
+  \F^{(m)}(x) \equiv \F^{(m)}(x \bmod M_e) \pmod{M_e},
+\]
+where $x \bmod M_e \in \{0, 1, \dots, M_e - 1\}$.
+\end{corollary}
+
+\begin{proof}
+For $x \in \N$, Lemma~\ref{lem:lift} gives $\Qmat^{x + M_e} = \Qmat^x \Qmat^{M_e} \equiv \Qmat^x$ modulo both $24$ and $5^e$. Since $\gcd(24, 5^e) = 1$, taking the $(1,2)$-entry yields $\F(x + M_e) \equiv \F(x) \pmod{M_e}$. Because $x \mapsto \F(x + M_e)$ and $x \mapsto \F(x)$ both satisfy the two-term Fibonacci recurrence in both directions on $\Z$ and agree modulo $M_e$ at $x = 0, 1$, they agree modulo $M_e$ for all $x \in \Z$. Iterating gives the second assertion.
+\end{proof}
+
+\begin{lemma}[Linearization modulo $k^2$]\label{lem:linear}
+For any $k \in \Z$, $B \in M_2(\Z)$, and $t \in \N$,
+\[
+  (I + k B)^t \equiv I + t k B \pmod{k^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Immediate by induction on $t$: $(I + tkB)(I + kB) = I + (t+1)kB + tk^2 B^2 \equiv I + (t+1)kB \pmod{k^2}$.
+\end{proof}
+
+\begin{lemma}[4-periodicity of the fiber multiplier]\label{lem:eigenvector}
+For every $y \in \N$,
+\[
+  3\F(y+5) + \F(y+4) \equiv 3\F(y+1) + \F(y) \pmod{5}.
+\]
+In particular, $3\F(y+1) + \F(y) \equiv 3 \pmod{5}$ whenever $y \equiv 0 \pmod{4}$, and $3\F(y+1) + \F(y) \equiv 4 \pmod{5}$ whenever $y \equiv 1 \pmod{4}$.
+\end{lemma}
+
+\begin{proof}
+Applying the Fibonacci recurrence four times yields $\F(y+4) = 3\F(y+1) + 2\F(y)$ and $\F(y+5) = 5\F(y+1) + 3\F(y)$, whence
+\[
+  3\F(y+5) + \F(y+4) = 18\F(y+1) + 11\F(y) \equiv 3\F(y+1) + \F(y) \pmod{5}.
+\]
+Evaluating at $y = 0$ gives $3\F(1) + \F(0) = 3$, and at $y = 1$ gives $3\F(2) + \F(1) = 4$.
+\end{proof}
+
+\begin{proposition}[Exact affine fiber formula modulo $M_{e+1}$]\label{prop:fiber}
+Let $e \ge 1$ and $y, t \in \N$.
+\begin{enumerate}
+  \item If $y \equiv 0 \pmod{4}$, then $\F(y + t M_e) \equiv \F(y) + 2 t M_e \pmod{M_{e+1}}$.
+  \item If $y \equiv 1 \pmod{4}$, then $\F(y + t M_e) \equiv \F(y) + t M_e \pmod{M_{e+1}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $M_{e+1} = 24 \cdot 5^{e+1}$ and $\gcd(24, 5^{e+1}) = 1$, we check modulo $24$ and modulo $5^{e+1}$ separately. Modulo $24$, Corollary~\ref{cor:periodic} gives $\F(y + t M_e) \equiv \F(y) \pmod{24}$ and $24 \mid M_e$.
+
+Modulo $5^{e+1}$, write $\Qmat^{M_e} = I + 5^e B_e$ with $B_e \equiv A_5 \pmod{5}$ by Lemma~\ref{lem:lift}. Because $e \ge 1$ implies $5^{e+1} \mid (5^e)^2$, Lemma~\ref{lem:linear} gives
+\[
+  \Qmat^{y + t M_e} = \Qmat^y (I + 5^e B_e)^t \equiv \Qmat^y + t \cdot 5^e \Qmat^y B_e \pmod{5^{e+1}}.
+\]
+Taking the $(1,2)$-entry and using $(B_e)_{1,2} \equiv 3 \pmod{5}$ and $(B_e)_{2,2} \equiv 1 \pmod{5}$, we obtain
+\[
+  \F(y + t M_e) \equiv \F(y) + t \cdot 5^e \bigl(3\F(y+1) + \F(y)\bigr) \pmod{5^{e+1}}.
+\]
+Since $M_e = 24 \cdot 5^e \equiv -5^e \pmod{5^{e+1}}$, we have $5^e \cdot 3 \equiv 2 M_e \pmod{5^{e+1}}$ and $5^e \cdot 4 \equiv M_e \pmod{5^{e+1}}$. Applying Lemma~\ref{lem:eigenvector} yields both congruences.
+\end{proof}
+
+\section{The Upper Bound via Fiber Translation}\label{sec:upper}
+
+We first determine the mod-$24$ attractor after four iterations.
+
+\begin{lemma}[Mod-$24$ attractor and base cases]\label{lem:base}
+For every $x \in \N$:
+\begin{enumerate}
+  \item $\F^{(4)}(x) \bmod 24 \in \{0, 1, 5, 13, 17\}$;
+  \item $\F^{(5)}(x) \equiv \F^{(4)}(x) \pmod{4}$ and $\F^{(6)}(x) \equiv \F^{(4)}(x) \pmod{24}$;
+  \item $\F^{(8)}(x) \equiv \F^{(4)}(x) \pmod{120}$.
+\end{enumerate}
+Moreover, the subsets $\{y \in \N : y \equiv 0 \pmod{24}\}$ and $\{y \in \N : y \bmod 24 \in \{1, 5, 13, 17\}\}$ are each invariant under $\F$.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:periodic}, assertions (1) and (2) depend only on $x \bmod 24$ (24 cases), and assertion (3) reduces via (1) to checking $\F^{(4)}(y) \equiv y \pmod{120}$ on the $25$ residues $y \in \Z/120\Z$ with $y \bmod 24 \in \{0, 1, 5, 13, 17\}$; all are verified directly (and checked by kernel reduction in Lean~4). Invariance follows from $\F(0) = 0$, $\F(1) = 1$, $\F(5) = 5$, $\F(13) = 233 \equiv 17 \pmod{24}$, and $\F(17) = 1597 \equiv 13 \pmod{24}$.
+\end{proof}
+
+\begin{theorem}[Uniform upper bound]\label{thm:upper}
+For every integer $e \ge 1$ and every $x \in \N$,
+\[
+  \F^{(4 + 4 \cdot 5^{e-1})}(x) \equiv \F^{(4)}(x) \pmod{M_e}.
+\]
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $e \ge 1$. The base case $e = 1$ ($M_1 = 120$, $4 \cdot 5^0 = 4$) is Lemma~\ref{lem:base}(3).
+
+Suppose the result holds for $e \ge 1$, and set $L := 4 \cdot 5^{e-1}$ and $y := \F^{(4)}(x)$. By Lemma~\ref{lem:base}(1) and invariance, iterating Proposition~\ref{prop:fiber} $k$ times yields:
+\begin{itemize}
+  \item if $y \equiv 0 \pmod{24}$, then $\F^{(k)}(y + t M_e) \equiv \F^{(k)}(y) + 2^k t M_e \pmod{M_{e+1}}$ for all $k, t \in \N$;
+  \item if $y \bmod 24 \in \{1, 5, 13, 17\}$, then $\F^{(k)}(y + t M_e) \equiv \F^{(k)}(y) + t M_e \pmod{M_{e+1}}$ for all $k, t \in \N$.
+\end{itemize}
+Because $4 \mid L$, we have $2^L = 16^{5^{e-1}} \equiv 1 \pmod{5}$, hence $2^L t M_e \equiv t M_e \pmod{M_{e+1}}$. Thus, in both cases, $\F^{(L)}$ acts on the $5$-element fiber above $y \bmod M_e$ as a pure translation:
+\[
+  \F^{(L)}(y + t M_e) \equiv \F^{(L)}(y) + t M_e \pmod{M_{e+1}}
+  \qquad (\forall t \in \N).
+\]
+By the induction hypothesis, $\F^{(L)}(y) \equiv y \pmod{M_e}$, so there exists $c \in \N$ such that $\F^{(L)}(y) \equiv y + c M_e \pmod{M_{e+1}}$. By induction on $r \ge 0$,
+\[
+  \F^{(rL)}(y) \equiv y + r c M_e \pmod{M_{e+1}}.
+\]
+Setting $r = 5$ gives $\F^{(5L)}(y) \equiv y + 5 c M_e = y + c M_{e+1} \equiv y \pmod{M_{e+1}}$. Since $5L = 4 \cdot 5^e$, this completes the induction.
+\end{proof}
+
+\section{The Exact Lower Bound via 5-adic Translation Persistence}\label{sec:lower}
+
+To prove that no proper divisor of $4 \cdot 5^{e-1}$ is an eventual period modulo $5^e$, we track the orbit of the witness $x = 24$ modulo $5^{e+1}$. Notice that $24 \mid \F^{(k)}(24)$ for every $k \ge 0$ by Lemma~\ref{lem:base}.
+
+\begin{lemma}[Exact linearity modulo $5^{e+2}$]\label{lem:linear-sq}
+Let $e \ge 2$.
+\begin{enumerate}
+  \item For every $y \in \N$ with $4 \mid y$, there exists $\mu \in \Z$ with $\mu \equiv 2 \pmod{5}$ such that
+  \[
+    \F(y + t M_e) \equiv \F(y) + t \mu M_e \pmod{5^{e+2}} \qquad (\forall t \in \N).
+  \]
+  \item For every $k \in \N$, there exists $\mu_k \in \Z$ with $\mu_k \equiv 2^k \pmod{5}$ such that
+  \[
+    \F^{(k)}(24 + t M_e) \equiv \F^{(k)}(24) + t \mu_k M_e \pmod{5^{e+2}} \qquad (\forall t \in \N).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $e \ge 2$, we have $2e \ge e + 2$, so $5^{e+2} \mid (5^e)^2$. Writing $\Qmat^{M_e} = I + 5^e B_e$ (Lemma~\ref{lem:lift}) and applying Lemma~\ref{lem:linear} modulo $5^{e+2}$ yields
+\[
+  \F(y + t M_e) \equiv \F(y) + t \cdot 5^e \beta \pmod{5^{e+2}},
+  \qquad \beta := \F(y+1)(B_e)_{1,2} + \F(y)(B_e)_{2,2}.
+\]
+Because $24^2 = 576 \equiv 1 \pmod{25}$, we have $5^e \equiv 24 M_e \pmod{5^{e+2}}$. Setting $\mu := 24\beta$ gives $\F(y + t M_e) \equiv \F(y) + t \mu M_e \pmod{5^{e+2}}$. Moreover, $\beta \equiv 3\F(y+1) + \F(y) \equiv 3 \pmod{5}$ by Lemma~\ref{lem:eigenvector}, so $\mu = 24\beta \equiv 4 \cdot 3 \equiv 2 \pmod{5}$.
+
+(2) We induct on $k$. The case $k = 0$ holds with $\mu_0 = 1$. For $k \to k + 1$, let $t' := (t \mu_k) \bmod 25 \in \{0, \dots, 24\}$. By the induction hypothesis and invariance of $24 \mid \cdot$, we have $\F^{(k)}(24 + t M_e) \equiv \F^{(k)}(24) + t' M_e \pmod{M_{e+2}}$. Applying Corollary~\ref{cor:periodic} (for $M_{e+2}$) and part~(1) at $y = \F^{(k)}(24)$ produces $\mu' \equiv 2 \pmod{5}$ such that
+\[
+  \F^{(k+1)}(24 + t M_e) \equiv \F^{(k+1)}(24) + t' \mu' M_e \equiv \F^{(k+1)}(24) + t (\mu_k \mu') M_e \pmod{5^{e+2}},
+\]
+since $t' \equiv t \mu_k \pmod{25}$ and $25 M_e = 24 \cdot 5^{e+2}$. Thus $\mu_{k+1} = \mu_k \mu' \equiv 2^{k+1} \pmod{5}$.
+\end{proof}
+
+\begin{theorem}[5-adic translation persistence along the orbit of $24$]\label{thm:shift}
+For every integer $e \ge 1$,
+\[
+  \F^{(4 \cdot 5^{e-1})}(24) \equiv 24 + M_e \pmod{5^{e+1}}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $e = 1$ ($L = 4$), direct modular evaluation modulo $M_2 = 600$ gives $\F^{(4)}(24) \equiv 144 = 24 + M_1 \pmod{25}$. For $e = 2$ ($L = 20$), iterating $\F \bmod 3000$ ($M_3 = 3000$) twenty times starting from $24$ yields the sequence
+\begin{align*}
+  &24 \to 1368 \to 2616 \to 312 \to 744 \to 1008 \to 1896 \to 672 \to 1464 \to 648 \to 1176 \\
+  &\to 1032 \to 2184 \to 288 \to 456 \to 1392 \to 2904 \to 2928 \to 2736 \to 1752 \to 624,
+\end{align*}
+so $\F^{(20)}(24) \equiv 624 = 24 + M_2 \pmod{125}$.
+
+Now induct on $e \ge 2$. Let $L = 4 \cdot 5^{e-1}$. By the induction hypothesis, $\F^{(L)}(24) \equiv 24 + M_e \pmod{5^{e+1}}$; combined with $24 \mid \F^{(L)}(24)$, this gives $\F^{(L)}(24) = 24 + c M_e$ for an integer $c \equiv 1 \pmod{5}$. By Lemma~\ref{lem:linear-sq}(2), there exists $\mu \in \Z$ with $\mu \equiv 2^L \equiv 1 \pmod{5}$ such that
+\[
+  \F^{(L)}(24 + t M_e) \equiv 24 + (c + t \mu) M_e \pmod{5^{e+2}} \qquad (\forall t \in \N).
+\]
+Iterating five times modulo $M_{e+2}$ yields
+\[
+  \F^{(5L)}(24) \equiv 24 + c(1 + \mu + \mu^2 + \mu^3 + \mu^4) M_e \pmod{5^{e+2}}.
+\]
+Writing $\mu = 1 - 5u$, a direct expansion gives
+\[
+  1 + \mu + \mu^2 + \mu^3 + \mu^4 = 5 - 25(2u - 10u^2 + 25u^3 - 25u^4) \equiv 5 \pmod{25}.
+\]
+Since $c \equiv 1 \pmod{5}$, we have $c(1 + \mu + \mu^2 + \mu^3 + \mu^4) \equiv 5 \pmod{25}$, whence
+\[
+  \F^{(5L)}(24) \equiv 24 + 5 M_e = 24 + M_{e+1} \pmod{5^{e+2}}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Exact lower bound modulo $5^e$]\label{prop:lower}
+Let $e \ge 1$ and $p \in \N$. If $\mathrm{isEventualPeriod}(5^e, p)$, then $4 \cdot 5^{e-1} \mid p$.
+\end{proposition}
+
+\begin{proof}
+Set $L := 4 \cdot 5^{e-1}$. By Theorem~\ref{thm:shift} and $24 \mid \F^{(L)}(24)$, we have $\F^{(L)}(24) \equiv 24 \pmod{M_e}$, so $\F^{(kL)}(24) \equiv 24 \pmod{M_e}$ for all $k \in \N$. Choose $m_0$ from $\mathrm{isEventualPeriod}(5^e, p)$; since $m_0 L \ge m_0$, we obtain
+\[
+  \F^{(p)}(24) \equiv \F^{(m_0 L + p)}(24) \equiv \F^{(m_0 L)}(24) \equiv 24 \pmod{5^e}.
+\]
+Because $24 \mid \F^{(p)}(24)$, this strengthens to $\F^{(p)}(24) \equiv 24 \pmod{M_e}$.
+
+By Corollary~\ref{cor:periodic}, the set $S := \{n \in \N : \F^{(n)}(24) \equiv 24 \pmod{M_e}\}$ is closed under addition and under subtraction ($a, b \in S$ with $a \le b \implies b - a \in S$), hence $g := \gcd(p, L) \in S$. Suppose for contradiction that $L \nmid p$. Since $g \mid L = 4 \cdot 5^{e-1}$ and $g < L$, either $4 \nmid g$ or $5^{e-1} \nmid g$:
+\begin{itemize}
+  \item If $4 \nmid g$, then $g \mid 2 \cdot 5^{e-1}$, so $2 \cdot 5^{e-1} \in S$. Reducing modulo $M_1 = 120$ and using $2 \cdot 5^{e-1} \equiv 2 \pmod{4}$ together with $\F^{(4)}(24) \equiv 24 \pmod{120}$ gives $\F^{(2)}(24) \equiv 24 \pmod{5}$. However, $\F(24) \equiv 48 \pmod{120}$, so $\F^{(2)}(24) \equiv 96 \equiv 1 \not\equiv 4 \equiv 24 \pmod{5}$, a contradiction.
+  \item If $5^{e-1} \nmid g$, then necessarily $e \ge 2$ and $g \mid 4 \cdot 5^{e-2}$, so $4 \cdot 5^{e-2} \in S$. In particular, $\F^{(4 \cdot 5^{e-2})}(24) \equiv 24 \pmod{5^e}$. On the other hand, Theorem~\ref{thm:shift} for $e - 1$ yields $\F^{(4 \cdot 5^{e-2})}(24) \equiv 24 + M_{e-1} \pmod{5^e}$, forcing $5^e \mid 24 \cdot 5^{e-1}$ and hence $5 \mid 24$, a contradiction.
+\end{itemize}
+Therefore $L \mid p$.
+\end{proof}
+
+\section{Proofs of the Main Theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First, since $d \cdot 5^e \mid M_e$, Corollary~\ref{cor:periodic} implies that $\F^{(m)}(x) \equiv \F^{(m)}(x \bmod M_e) \pmod{d \cdot 5^e}$ for all $x \in \Z$ and $m \ge 0$, hence $\mathrm{isEventualPeriodZ}(d \cdot 5^e, p)$ is equivalent to $\mathrm{isEventualPeriod}(d \cdot 5^e, p)$.
+
+If $\mathrm{isEventualPeriod}(d \cdot 5^e, p)$ holds, reducing modulo $5^e$ gives $\mathrm{isEventualPeriod}(5^e, p)$, whence $4 \cdot 5^{e-1} \mid p$ by Proposition~\ref{prop:lower}. Conversely, if $p = k \cdot 4 \cdot 5^{e-1}$, iterating Theorem~\ref{thm:upper} $k$ times yields $\F^{(m + p)}(x) \equiv \F^{(m)}(x) \pmod{M_e}$ (and hence modulo $d \cdot 5^e$) for all $m \ge 4$ and all $x \in \N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:e0}]
+As above, $d \mid M_0 = 24$ implies that $\mathrm{isEventualPeriodZ}(d, p)$ is equivalent to $\mathrm{isEventualPeriod}(d, p)$. If $d \mid 4$, iterating Lemma~\ref{lem:base}(2) ($\F^{(5)}(x) \equiv \F^{(4)}(x) \pmod{4}$) shows that every $p \in \N$ is an eventual period with $m_0 = 4$. If $2 \mid p$, iterating $\F^{(6)}(x) \equiv \F^{(4)}(x) \pmod{24}$ shows that $p$ is an eventual period modulo $d$ with $m_0 = 4$.
+
+Conversely, suppose $\mathrm{isEventualPeriod}(d, p)$ holds and $d \nmid 4$. Since $\F(13) = 233 \equiv 17 \pmod{24}$ and $\F(17) = 1597 \equiv 13 \pmod{24}$, the orbit of $x = 13$ alternates $13, 17, 13, 17 \pmod{24}$. If $p$ were odd, then evaluating at $m = 2 m_0$ would yield $17 \equiv \F^{(2m_0 + p)}(13) \equiv \F^{(2m_0)}(13) \equiv 13 \pmod{d}$, forcing $d \mid 4$, a contradiction. Thus $2 \mid p$.
+\end{proof}
+
+\section{Lean 4 Formalization Summary}\label{sec:lean}
+
+The entire proof is formalized in Lean~4 (with Mathlib) in the self-contained module \path{FormalConjectures/OEIS/395523.lean} inside namespace \texttt{OEIS395523}. Running \texttt{lake build} on \texttt{FormalConjectures.OEIS.«395523»} succeeds with zero errors, zero warnings, and zero \texttt{sorry}. Table~\ref{tab:lean} summarizes the correspondence between the paper and the Lean~4 formalization.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Correspondence between paper results and Lean~4 declarations in \texttt{395523.lean}. All listed theorems depend only on the three standard Lean~4 axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).}
+\label{tab:lean}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper Result & Lean~4 Declaration (\texttt{OEIS395523.*}) \\
+\midrule
+Lemma~\ref{lem:lift} (5-adic matrix lift) & \texttt{Q\_pow\_M\_lift} \\
+Corollary~\ref{cor:periodic} (periodicity mod $M_e$) & \texttt{fib\_add\_M\_modEq}, \texttt{fibZ\_periodic\_M} \\
+Proposition~\ref{prop:fiber} (affine fiber formula) & \texttt{fib\_add\_M\_mod\_next\_zero}, \texttt{fib\_add\_M\_mod\_next\_one} \\
+Theorem~\ref{thm:upper} (uniform upper bound) & \texttt{fibIter\_upper\_bound} \\
+Theorem~\ref{thm:shift} (5-adic shift persistence) & \texttt{fibIter\_24\_exact\_shift} \\
+Proposition~\ref{prop:lower} (exact lower bound) & \texttt{period\_dvd\_of\_5\_pow} \\
+Theorem~\ref{thm:main} (Conjecture 2, on $\N$) & \texttt{conjecture2\_A395523}, \texttt{conjecture2\_A395523\_minimal} \\
+Theorem~\ref{thm:main} (Conjecture 2, on $\Z$) & \texttt{conjecture2\_A395523\_Z} \\
+Theorem~\ref{thm:e0} ($e = 0$ classification) & \texttt{period\_div\_24}, \texttt{period\_div\_24\_Z} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{OEIS-A395523}
+J.~Song, \emph{OEIS Sequence A395523: Period of $\{F^{(m)} \bmod n\}$}, The On-Line Encyclopedia of Integer Sequences, April 27, 2026. \url{https://oeis.org/A395523}.
+
+\bibitem{OEIS-A000045}
+N.~J.~A.~Sloane, \emph{OEIS Sequence A000045: Fibonacci numbers}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A000045}.
+
+\bibitem{OEIS-A001175}
+N.~J.~A.~Sloane, \emph{OEIS Sequence A001175: Pisano periods}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A001175}.
+
+\bibitem{OEIS-A235249}
+J.~D.~Fulton and W.~L.~Morris (referenced in \emph{OEIS Sequence A235249}), The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A235249}.
+
+\bibitem{FultonMorris1969}
+J.~D.~Fulton and W.~L.~Morris, \emph{On arithmetical functions related to the Fibonacci numbers}, Acta Arithmetica \textbf{16} (1969), 105--110.
+\end{thebibliography}
+
+\end{document}

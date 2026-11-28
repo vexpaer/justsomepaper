@@ -6,7 +6,6 @@ on:
       - 'papers/sparse-perfect-pebbling/sparse_perfect_pebbling.pdf'
       - 'papers/sparse-perfect-pebbling/sparse_perfect_pebbling.tex'
       - 'papers/sparse-perfect-pebbling/SparsePerfectPebbling.lean'
-      - '.github/workflows/sparse-perfect-pebbling-release.yml'
   workflow_dispatch:
 permissions:
   contents: write

@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**9 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**12 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Papers
 
@@ -16,9 +16,16 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 | [A369425](papers/oeis-a369425/) | Kurkov's convolution identity and general threshold theorem | Provisional | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a369425-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a369425-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a369425-lean.yml) |
 | [A375948](papers/oeis-a375948/) | Coupled binomial recurrences, a general parameter family, and algebraic EGFs | No global priority claimed | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a375948-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml) |
 | [A376586](papers/oeis-a376586/) | Five conjectures via a master bivariate generating function, including column rationality and a recurrence threshold | Provisional; prior Fibonacci-column triage recorded | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a376586-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a376586-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a376586-lean.yml) |
+| [A380179](papers/oeis-a380179/) | Exact r-Stirling decomposition of Kurkov's row-sum conjecture | Provisional; Broder r-Stirling, Mező r-Bell, and the A108087 r-Bell summation credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a380179-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a380179-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a380179-lean.yml) |
 | [A386970](papers/oeis-a386970/) | Exact Langton's ant period `96n + 16` on the `(3n + 1) × 3` torus for `n ≥ 2`, under both turn conventions | Not established | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a386970-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a386970-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a386970-lean.yml) |
 | [A395454 / A395452](papers/oeis-a395454/) | Alexandersson's differential recurrence and a unified parameterized extension for transformed second-order Eulerian polynomials | Provisional; classical identities credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a395454-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a395454-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a395454-lean.yml) |
 | [A395523](papers/oeis-a395523/) | Exact eventual period `a(d·5^e) = 4·5^(e−1)` for divisors `d` of 24 and `e ≥ 1`, on natural and bilateral integer domains | Provisional; known lower bound and base cases credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a395523-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a395523-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a395523-lean.yml) |
+
+### Dynamical systems
+
+| Paper | Main result | Priority | Release | Lean verification |
+| --- | --- | --- | --- | --- |
+| [Langton's ant on the 3 × n torus](papers/langton-torus-3xn/) | Exact minimal period and first all-white return `6n+4` for every `n ≥ 2`, under both turn conventions | Provisional; formula discovery and finite-n numerics credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/langton-torus-3xn-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/langton-torus-3xn-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/langton-torus-3xn-lean.yml) |
 
 ### Mathematical physics
 
@@ -30,6 +37,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Priority | Release | Lean verification |
 | --- | --- | --- | --- | --- |
+| [f-exclusive $K_{1,2}$ extremal bounds](papers/edge-mappings-p3/) | Refutation of Caro–Patkós–Tuza–Vizer Proposition 21, and the sharp bound `s(n,K_{1,2}) ≤ p(n,K_{1,2}) ≤ 2n` with the $K_5$ extremal characterization | Provisional; definitions and original star bounds credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/edge-mappings-p3-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/edge-mappings-p3-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/edge-mappings-p3-lean.yml) |
 | [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Formalization of Gupta's independence-number inequality against the upstream Formal Conjectures statement | Existing mathematical proof; no priority claimed | [Release publication](https://github.com/vexpaer/justsomepaper/actions/workflows/publish-paper-collection.yml) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
 
 ## Verification and research status

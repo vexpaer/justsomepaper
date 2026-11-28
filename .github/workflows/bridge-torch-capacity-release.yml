@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: bridge-torch-capacity-release
+  group: bridge-torch-capacity-release-v2
   cancel-in-progress: true
 jobs:
   publish:

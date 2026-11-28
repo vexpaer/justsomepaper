@@ -25,7 +25,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check gdown
           mkdir -p papers/sparse-perfect-pebbling/original
-          gdown --fuzzy 'https://drive.google.com/file/d/15OmprZ1TVEJtD96B1oa9ef5PT0oBVZXG/view?usp=drivesdk' -O /tmp/sparse-perfect-pebbling-lean.zip
+          gdown '15OmprZ1TVEJtD96B1oa9ef5PT0oBVZXG' -O /tmp/sparse-perfect-pebbling-lean.zip
           unzip -t /tmp/sparse-perfect-pebbling-lean.zip
           cp /tmp/sparse-perfect-pebbling-lean.zip papers/sparse-perfect-pebbling/original/
           mkdir -p /tmp/spp-original

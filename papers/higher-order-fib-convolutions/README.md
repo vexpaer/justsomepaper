@@ -12,30 +12,33 @@ This work addresses the third and fourth open problems in Section 7 of Antonín 
    e_{2k}^{(m)}-o_{2k}^{(m)}
    =\sum_{j=0}^{k}t_{k-j}^{(\lfloor m/2\rfloor)}t_{2j}^{(m)}.
    \]
-   The case \(m=3\) resolves Slavík's Tribonacci walk-parity conjecture.
+   The case \(m=3\) resolves Slavík's Tribonacci walk-parity conjecture. For every odd length, \(e_{2k+1}^{(m)}=o_{2k+1}^{(m)}\).
 2. **Discriminant-scaled self-convolution:** explicit integer Bézout polynomials \(U_m,V_m\) satisfying
    \[
    U_mQ_m+V_mQ_m'=-|\Delta_m|,
    \]
-   yielding an integer-coefficient self-convolution identity for every \(m\ge2\).
-3. **Odd-order reduction and denominator:** divisibility by \(2^{m-2}\) for odd orders and a reduced coefficient coprimality result, with the proposed exact denominator values including \(D_{\min}(6)=205937\) and \(D_{\min}(7)=168446\).
+   yielding an integer-coefficient self-convolution identity for every \(m\ge 2\). Here \(|\Delta_m|\) is the discriminant magnitude recorded as OEIS A106273.
+3. **Odd-order reduction and denominator:** divisibility by \(2^{m-2}\) for odd orders, and a reduced coefficient coprimality result, with the proposed exact denominator values including \(D_{\min}(6)=205937\) and \(D_{\min}(7)=168446\). The values \(5,22,563,1198\) for \(m=2,3,4,5\) recover denominators already given by Slavík.
 
-## Source artifacts
+## Files
 
-The original source archive contains the PDF, LaTeX source, Lean 4 source (HigherOrderFibConvolutions.lean), and the author's README:
+- `higher_order_fib_convolutions.pdf` — original 9-page manuscript PDF.
+- `higher_order_fib_convolutions.tex` — original LaTeX source.
+- `HigherOrderFibConvolutions.lean` — original Lean 4 formalization.
+- `source/README.md` — README included in the original source archive.
+- `original/higher-order-fib-convolutions-lean.zip` — byte-for-byte original uploaded ZIP.
 
-- [Original ZIP archive on Google Drive](https://drive.google.com/file/d/1qPDecvXT3luWduy5Z7llvHOZHZHKz2TW/view?usp=drivesdk)
+## Verification
 
-The ZIP was supplied directly in the originating conversation. The repository entry currently records the source location; the binary PDF and the .tex / .lean source files have not yet been copied into this Git repository.
+The Lean CI uses the repository's shared `.github/scripts/verify-fc-module.sh` script and the pinned Lean 4.33.1 / Mathlib environment from the Formal Conjectures project. It builds the module and audits the named main theorems for unexpected axioms.
 
-## Formalization scope
-
-The supplied Lean module reports Lean 4.33.1 with Mathlib, 1,852 lines, and thirteen main declarations. Its stated scope includes the parity identities and bijection, the discriminant-scaled convolution identity, odd-order divisibility, the reduced identity, and coefficient coprimality.
-
-The current archive does not include a standalone lakefile.lean or lean-toolchain. A repository CI build and an independent axiom audit have not yet been run for this entry.
+The workflow is `.github/workflows/higher-order-fib-convolutions-lean.yml`. Its build and axiom-audit artifact is available from the corresponding GitHub Actions run.
 
 ## Prior work and priority
 
 The paper credits Slavík's \(m=2\) walk-parity result and the explicit low-order self-convolution formulas and denominators for \(m=2,3,4,5\). Those cases are not claimed as new. The paper's priority claim concerns the general-order walk-parity formula and bijection, the Tribonacci walk-parity conjecture, and the general discriminant Bézout and denominator results.
 
-See the manuscript and its bibliography for the precise statements, proofs, and attribution.
+See the manuscript and its bibliography for the precise statements, proofs, and attribution. Priority claims remain provisional and subject to the scope of the cited literature and subsequent independent verification.
+
+- Antonín Slavík, *Walks in Tiled Rectangles and Self-Convolutions of Higher-Order Fibonacci Numbers*, Journal of Integer Sequences 29 (2026). [PDF](https://cs.uwaterloo.ca/journals/JIS/VOL29/Slavik/slavik4.pdf)
+- OEIS [A106273](https://oeis.org/A106273), [A001629](https://oeis.org/A001629), [A073778](https://oeis.org/A073778), [A118898](https://oeis.org/A118898)

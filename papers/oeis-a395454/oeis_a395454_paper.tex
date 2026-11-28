@@ -1,0 +1,318 @@
+﻿\documentclass[11pt,a4paper]{article}
+
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title{\textbf{A Parametric Differential Recurrence for Binomial-Transformed Second-Order Eulerian Polynomials:\\
+Resolution and Lean 4 Formalization of Alexandersson's Conjecture in OEIS A395454}}
+
+
+\author{Ximing Wang\\
+\texttt{vexpaer@gmail.com}}
+
+
+\date{November 27, 2026}
+
+
+\begin{document}
+
+
+\maketitle
+
+
+\begin{abstract}
+We resolve the open differential-recurrence conjecture posed by Per W.~Alexandersson (June 27, 2026) in \href{https://oeis.org/A395454}{OEIS A395454} (Peter Luschny, April 23, 2026), and embed it into a one-parameter family of binomial-transformed second-order Eulerian polynomials over $\mathbb{Z}[\lambda, t]$. For any integer parameter $\lambda$, define the triangle
+\[
+T^{(\lambda)}(n,k) = \sum_{j=0}^{n} \lambda^{n-j}\binom{n}{j} E_2(j, n-k) \qquad (0 \le k \le n),
+\]
+where $E_2(j,m)$ denotes the second-order Eulerian triangle (\href{https://oeis.org/A201637}{OEIS A201637}), and let $P_n^{(\lambda)}(t) = \sum_{k=0}^{n} T^{(\lambda)}(n,k)\, t^k$. We prove the master two-step differential recurrence
+\[
+P_n^{(\lambda)}(t) = \bigl((n-1) + (n+\lambda)t\bigr) P_{n-1}^{(\lambda)}(t) + (t - t^2)\frac{d}{dt} P_{n-1}^{(\lambda)}(t) - 2\lambda(n-1)t\, P_{n-2}^{(\lambda)}(t) \qquad (n \ge 2).
+\]
+Specializing to $\lambda = -1$ yields Alexandersson's conjectured recurrence for \href{https://oeis.org/A395454}{OEIS A395454} (explicitly noting the 1-based row indexing $Q(n) = P_{n-1}^{(-1)}(t)$ in the OEIS statement), while $\lambda = +1$ yields the companion recurrence for \href{https://oeis.org/A395452}{OEIS A395452} and $\lambda = 0$ recovers the classical one-step differential recurrence for reversed second-order Eulerian polynomials. Extracting coefficients at $\lambda = -1$ produces a positive-coefficient four-term recurrence, which immediately implies nonnegativity $T(n,k) \ge 0$ (not obvious from the alternating binomial definition), closed-form boundary evaluations $T(n,1) = n!$ and $T(n,n-1) = 2$ for $n \ge 2$, and the row-sum identity $\sum_{k=0}^{n} T(n,k) = \mathrm{A053871}(n)$ (\href{https://oeis.org/A053871}{OEIS A053871}). To the best of our knowledge, this work provides the first proof and complete Lean~4 formalization of Alexandersson's conjecture and its $\lambda$-parametric generalization.
+\end{abstract}
+
+
+\section{Introduction and Main Results}
+
+
+Let $E_2(n,m)$ denote the second-order Eulerian numbers in the indexing of Graham, Knuth, and Patashnik (\href{https://oeis.org/A201637}{OEIS A201637}), defined for $n, m \ge 0$ by $E_2(0,0) = 1$, $E_2(0,m) = 0$ for $m \ge 1$, $E_2(n,0) = 1$ for $n \ge 0$, and
+\begin{equation}\label{eq:E2-rec}
+E_2(n,m) = (m+1)\, E_2(n-1,m) + (2n - 1 - m)\, E_2(n-1,m-1) \qquad (n \ge 1,\; m \ge 1).
+\end{equation}
+In April 2026, Peter Luschny introduced the pair of integer triangles \href{https://oeis.org/A395454}{OEIS A395454} and \href{https://oeis.org/A395452}{OEIS A395452} via negative-argument binomial transforms of $E_2$:
+\[
+T_{\mathrm{A395454}}(n,k) = \sum_{j=0}^{n} \binom{-j-1}{-n-1} E_2(j, n-k), \qquad
+T_{\mathrm{A395452}}(n,k) = \sum_{j=0}^{n} (-1)^{n-j}\binom{-j-1}{-n-1} E_2(j, n-k).
+\]
+Since $\binom{-j-1}{-n-1} = (-1)^{n-j}\binom{n}{j}$ for $0 \le j \le n$, both triangles are specializations ($\lambda = -1$ and $\lambda = +1$, respectively) of a single one-parameter family.
+
+
+\begin{definition}[Parametric Binomial-Eulerian Triangle and Polynomials]
+For any integer $\lambda \in \mathbb{Z}$ and integers $n, k \ge 0$, define
+\begin{equation}\label{eq:T-param}
+T^{(\lambda)}(n,k) = \begin{cases}
+\displaystyle\sum_{j=0}^{n} \lambda^{n-j} \binom{n}{j} E_2(j, n-k), & 0 \le k \le n, \\[8pt]
+0, & k > n,
+\end{cases}
+\end{equation}
+and define the $n$-th row generating polynomial $P_n^{(\lambda)}(t) = \sum_{k=0}^{n} T^{(\lambda)}(n,k)\, t^k \in \mathbb{Z}[t]$.
+\end{definition}
+
+
+For $\lambda = -1$ (\href{https://oeis.org/A395454}{OEIS A395454}), the first seven rows are:
+\[
+\begin{array}{l}
+n=0: \; 1 \\
+n=1: \; 0, 0 \\
+n=2: \; 0, 2, 0 \\
+n=3: \; 0, 6, 2, 0 \\
+n=4: \; 0, 24, 34, 2, 0 \\
+n=5: \; 0, 120, 324, 98, 2, 0 \\
+n=6: \; 0, 720, 2988, 2096, 234, 2, 0.
+\end{array}
+\]
+In June 2026, Per W.~Alexandersson stated the following conjecture in \href{https://oeis.org/A395454}{OEIS A395454}: letting $Q(n)$ be the row generating polynomial (using 1-based row indexing $Q(1) = 1$, $Q(2) = 0$, $Q(3) = 2t$, $Q(4) = 6t + 2t^2$, \dots, i.e., $Q(n) = P_{n-1}^{(-1)}(t)$),
+\begin{equation}\label{eq:alex}
+Q(n) = (n - 2t + nt - 2)\, Q(n-1) + (t - t^2)\, Q'(n-1) + t(2n - 4)\, Q(n-2) \qquad (n \ge 3).
+\end{equation}
+Our main theorem establishes this identity for all $\lambda \in \mathbb{Z}$ simultaneously.
+
+
+\begin{theorem}[Master Parametric Differential Recurrence]\label{thm:master}
+For every $\lambda \in \mathbb{Z}$ and every integer $n \ge 2$,
+\begin{equation}\label{eq:master}
+P_n^{(\lambda)}(t) = \bigl((n-1) + (n+\lambda)t\bigr)\, P_{n-1}^{(\lambda)}(t) + (t - t^2)\frac{d}{dt} P_{n-1}^{(\lambda)}(t) - 2\lambda(n-1)t\, P_{n-2}^{(\lambda)}(t).
+\end{equation}
+\end{theorem}
+
+
+\begin{corollary}[Resolution of Alexandersson's Conjecture and Companion A395452]\label{cor:alex}
+\leavevmode
+\begin{enumerate}
+\item Setting $\lambda = -1$ in Theorem~\ref{thm:master} gives, for all $n \ge 2$,
+\[
+P_n^{(-1)}(t) = (n-1)(1+t)\, P_{n-1}^{(-1)}(t) + (t-t^2)\frac{d}{dt} P_{n-1}^{(-1)}(t) + 2(n-1)t\, P_{n-2}^{(-1)}(t).
+\]
+In 1-based row indexing $Q(n) := P_{n-1}^{(-1)}(t)$, this is precisely \eqref{eq:alex} for all $n \ge 3$.
+\item Setting $\lambda = +1$ in Theorem~\ref{thm:master} gives the companion recurrence for \href{https://oeis.org/A395452}{OEIS A395452}: for all $n \ge 2$,
+\[
+P_n^{(1)}(t) = \bigl((n-1) + (n+1)t\bigr)\, P_{n-1}^{(1)}(t) + (t-t^2)\frac{d}{dt} P_{n-1}^{(1)}(t) - 2(n-1)t\, P_{n-2}^{(1)}(t).
+\]
+\end{enumerate}
+\end{corollary}
+
+
+\begin{remark}[Relation to Prior Work]
+The second-order Eulerian triangle $E_2(n,m)$ and its one-step differential recurrence are classical (see Graham, Knuth, and Patashnik \cite{GKP} and \href{https://oeis.org/A201637}{OEIS A201637}), and the row-sum sequence \href{https://oeis.org/A053871}{OEIS A053871} (subfactorials of odd double factorials / deranged matchings) has been studied by Margolius \cite{Margolius2001} and others. Notice that $P_n^{(\lambda)}(t)$ is neither a Riordan array nor a single-step Dominici nested-derivative flow: the binomial shift introduces a genuine two-step term $-2\lambda(n-1)t P_{n-2}^{(\lambda)}(t)$.
+\end{remark}
+
+
+\section{Proof of Theorem~\ref{thm:master}}
+
+
+For each $j \ge 0$, define the reversed second-order Eulerian polynomial
+\[
+\widetilde{A}_j(t) = \sum_{m=0}^{j} E_2(j,m)\, t^{j-m} \in \mathbb{Z}[t].
+\]
+Note that $E_2(j,m) = 0$ for all $m \ge j$ whenever $j \ge 1$ (immediate by induction on $j$ from \eqref{eq:E2-rec}).
+
+
+\begin{lemma}[One-Step Differential Recurrence for $\widetilde{A}_j$]\label{lem:Arev}
+For every integer $j \ge 0$,
+\begin{equation}\label{eq:Arev-rec}
+\widetilde{A}_{j+1}(t) = \bigl(j + (j+1)t\bigr)\, \widetilde{A}_j(t) + (t - t^2)\frac{d}{dt}\widetilde{A}_j(t).
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+For any polynomial $p(t) \in \mathbb{Z}[t]$ and any $k \ge 0$, the coefficient of $t^k$ in $(t - t^2)p'(t)$ is
+\begin{equation}\label{eq:deriv-coeff}
+[t^k]\bigl((t - t^2)p'(t)\bigr) = k\,[t^k]p(t) - [k \ge 1]\,(k-1)\,[t^{k-1}]p(t).
+\end{equation}
+Applying \eqref{eq:deriv-coeff} to $\widetilde{A}_j(t)$ (whose $t^k$-coefficient is $E_2(j, j-k)$ for $0 \le k \le j$ and $0$ for $k > j$), we compare coefficients of $t^k$ on both sides of \eqref{eq:Arev-rec}:
+\begin{itemize}
+\item For $k = 0$: the left-hand side is $E_2(j+1, j+1) = 0$, and the right-hand side is $j\,E_2(j,j) = 0$ (as $j=0$ gives $0\cdot 1 = 0$ and $j \ge 1$ gives $E_2(j,j) = 0$).
+\item For $k = j + 1$: the left-hand side is $E_2(j+1, 0) = 1$, and the right-hand side is $(j+1)E_2(j,0) - j E_2(j,0) = E_2(j,0) = 1$.
+\item For $1 \le k \le j$: setting $m = j + 1 - k \in \{1, \dots, j\}$, the right-hand side equals
+\[
+(j + k)\, E_2(j, j - k) + \bigl((j + 1) - (k - 1)\bigr)\, E_2(j, j - (k - 1)) = (2j + 1 - m)\, E_2(j, m - 1) + (m + 1)\, E_2(j, m),
+\]
+which equals $E_2(j+1, m) = [t^k]\widetilde{A}_{j+1}(t)$ by \eqref{eq:E2-rec}.
+\item For $k > j + 1$: both sides vanish. \qedhere
+\end{itemize}
+\end{proof}
+
+
+\begin{lemma}[Binomial-Shift Representation]\label{lem:binom-sum}
+For every $\lambda \in \mathbb{Z}$ and $n \ge 0$,
+\begin{equation}\label{eq:binom-sum}
+P_n^{(\lambda)}(t) = \sum_{j=0}^{n} \binom{n}{j} (\lambda t)^{n-j}\, \widetilde{A}_j(t).
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+For any $k \ge 0$, the coefficient of $t^k$ on the right-hand side is
+\[
+\sum_{\substack{0 \le j \le n \\ n-j \le k \le n}} \binom{n}{j} \lambda^{n-j} E_2\bigl(j, j - (k - (n - j))\bigr)
+= \sum_{\substack{0 \le j \le n \\ n-j \le k \le n}} \lambda^{n-j} \binom{n}{j} E_2(j, n-k).
+\]
+For $k > n$, this sum is empty and equals $0 = T^{(\lambda)}(n,k)$. For $0 \le k \le n$, any term with $n - j > k$ has $j < n - k$, so $E_2(j, n-k) = 0$; hence the sum coincides with $T^{(\lambda)}(n,k) = [t^k]P_n^{(\lambda)}(t)$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+Write $n = m + 2$ ($m \ge 0$) and set $D := (t - t^2)\frac{d}{dt}$. By Lemma~\ref{lem:binom-sum},
+\[
+P_{m+1}^{(\lambda)}(t) = \sum_{j=0}^{m+1} \binom{m+1}{j} (\lambda t)^{m+1-j}\, \widetilde{A}_j(t).
+\]
+For each $0 \le j \le m + 1$, the product rule gives
+\[
+D\bigl((\lambda t)^{m+1-j} \widetilde{A}_j(t)\bigr) = (m+1-j)(1-t)\,(\lambda t)^{m+1-j} \widetilde{A}_j(t) + (\lambda t)^{m+1-j} D\widetilde{A}_j(t).
+\]
+Adding $\bigl((m+1) + (m+2+\lambda)t\bigr)(\lambda t)^{m+1-j}\widetilde{A}_j(t)$ and using the algebraic identity
+\[
+(m+1) + (m+2+\lambda)t + (m+1-j)(1-t) = \bigl(j + (j+1)t\bigr) + \lambda t + 2(m+1-j),
+\]
+we apply Lemma~\ref{lem:Arev} to obtain
+\begin{align*}
+\bigl((m+1) + (m+2+\lambda)t + D\bigr)\Bigl((\lambda t)^{m+1-j}\widetilde{A}_j(t)\Bigr)
+&= (\lambda t)^{m+1-j}\widetilde{A}_{j+1}(t) + (\lambda t)^{m+2-j}\widetilde{A}_j(t) \\
+&\quad + 2(m+1-j)(\lambda t)^{m+1-j}\widetilde{A}_j(t).
+\end{align*}
+Multiplying by $\binom{m+1}{j}$ and summing over $j = 0, \dots, m+1$ splits the right-hand side into three sums:
+\begin{enumerate}
+\item By Pascal's identity $\binom{m+1}{k-1} + \binom{m+1}{k} = \binom{m+2}{k}$, the first two sums combine to
+\[
+\sum_{j=0}^{m+1} \binom{m+1}{j}(\lambda t)^{m+1-j}\widetilde{A}_{j+1}(t)
++ \sum_{j=0}^{m+1} \binom{m+1}{j}(\lambda t)^{m+2-j}\widetilde{A}_j(t)
+= \sum_{k=0}^{m+2} \binom{m+2}{k}(\lambda t)^{m+2-k}\widetilde{A}_k(t)
+= P_{m+2}^{(\lambda)}(t).
+\]
+\item For the third sum, the $j = m+1$ term vanishes, and the absorption identity $(m+1-j)\binom{m+1}{j} = (m+1)\binom{m}{j}$ for $0 \le j \le m$ yields
+\[
+\sum_{j=0}^{m+1} 2(m+1-j)\binom{m+1}{j}(\lambda t)^{m+1-j}\widetilde{A}_j(t)
+= 2\lambda(m+1)t \sum_{j=0}^{m} \binom{m}{j}(\lambda t)^{m-j}\widetilde{A}_j(t)
+= 2\lambda(m+1)t\, P_m^{(\lambda)}(t).
+\]
+\end{enumerate}
+Rearranging gives \eqref{eq:master} for $n = m + 2$.
+\end{proof}
+
+
+\section{Structural Consequences for OEIS A395454}
+
+
+Write $T(n,k) := T^{(-1)}(n,k)$ for the entries of \href{https://oeis.org/A395454}{OEIS A395454}.
+
+
+\begin{theorem}[Four-Term Recurrence and Positivity]\label{thm:coeff-rec}
+For all integers $n \ge 2$ and $k \ge 1$,
+\begin{equation}\label{eq:T-rec}
+T(n,k) = (n - 1 + k)\, T(n-1, k) + (n - k)\, T(n-1, k-1) + 2(n-1)\, T(n-2, k-1).
+\end{equation}
+Consequently, $T(n,k) \ge 0$ for all $n, k \ge 0$.
+\end{theorem}
+
+
+\begin{proof}
+Extracting $[t^k]$ from Corollary~\ref{cor:alex}(1) via \eqref{eq:deriv-coeff} immediately gives \eqref{eq:T-rec} for all $n \ge 2$ and $k \ge 1$. For nonnegativity, we induct strongly on $n$: the base rows $n=0$ ($T(0,0)=1$, $T(0,k)=0$ for $k \ge 1$) and $n=1$ ($T(1,k)=0$ for all $k$) are nonnegative. For $n \ge 2$, we have $T(n,0) = \sum_{j=0}^{n} (-1)^{n-j}\binom{n}{j}E_2(j,n) = 0$ (since $E_2(j,n) = 0$ for $j \le n$ when $n \ge 1$) and $T(n,k) = 0$ for $k > n$. For $1 \le k \le n$, every coefficient in \eqref{eq:T-rec} satisfies $n-1+k \ge 0$, $n-k \ge 0$, and $2(n-1) \ge 0$, so $T(n,k) \ge 0$ by the inductive hypothesis.
+\end{proof}
+
+
+\begin{corollary}[Boundary Values and Row Sums to \href{https://oeis.org/A053871}{OEIS A053871}]\label{cor:boundaries}
+\leavevmode
+\begin{enumerate}
+\item For all $n \ge 1$, $T(n,0) = 0$ and $T(n,n) = 0$.
+\item For all $n \ge 2$, $T(n,1) = n!$ and $T(n,n-1) = 2$.
+\item For all $n \ge 0$, the $n$-th row sum $\sum_{k=0}^{n} T(n,k) = P_n^{(-1)}(1)$ equals $\mathrm{A053871}(n)$, the sequence defined by $a(0)=1$, $a(1)=0$, and $a(n) = 2(n-1)(a(n-1) + a(n-2))$ for $n \ge 2$.
+\end{enumerate}
+\end{corollary}
+
+
+\begin{proof}
+(1) $T(n,0) = 0$ was shown above; for $k = n$, $E_2(j,0) = 1$ for all $j \ge 0$, so $T(n,n) = \sum_{j=0}^{n} (-1)^{n-j}\binom{n}{j} = (1-1)^n = 0$ for $n \ge 1$.
+
+
+(2) For $n = 2$, $T(2,1) = 2 = 2!$. For $n \ge 3$, \eqref{eq:T-rec} at $k = 1$ gives $T(n,1) = n\, T(n-1, 1) + (n-1)\,T(n-1,0) + 2(n-1)\,T(n-2,0) = n\, T(n-1, 1)$, so $T(n,1) = n!$. Similarly, at $k = n - 1$ for $n \ge 3$, $T(n-1, n-1) = T(n-2, n-2) = 0$ reduces \eqref{eq:T-rec} to $T(n, n-1) = T(n-1, n-2) = \dots = T(2,1) = 2$.
+
+
+(3) Evaluating Corollary~\ref{cor:alex}(1) at $t = 1$ annihilates $(t-t^2)\frac{d}{dt}P_{n-1}^{(-1)}(t)$ and gives $P_n^{(-1)}(1) = 2(n-1)\bigl(P_{n-1}^{(-1)}(1) + P_{n-2}^{(-1)}(1)\bigr)$ for $n \ge 2$, with $P_0^{(-1)}(1) = 1$ and $P_1^{(-1)}(1) = 0$.
+\end{proof}
+
+
+\section{Lean 4 Formalization and Verification}
+
+
+All results in this paper have been formalized and machine-checked in Lean~4 (\texttt{v4.33.1}) with Mathlib in the standalone module \texttt{FormalConjectures/OEIS/395454.lean} (678 lines). The file builds cleanly via \texttt{lake build FormalConjectures.OEIS.«395454»} with zero errors, zero warnings, and zero \texttt{sorry}. Every main theorem listed in Table~\ref{tab:lean} was audited via \texttt{\#print axioms} and depends strictly on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+
+\begin{table}[ht]
+\centering
+\caption{Verified Lean~4 declarations in namespace \texttt{OEIS395454}.}
+\label{tab:lean}
+\begin{tabular}{lll}
+\toprule
+Mathematical Result & Lean~4 Declaration & Axioms \\
+\midrule
+Lemma~\ref{lem:Arev} ($\widetilde{A}_j$ recurrence) & \texttt{OEIS395454.A\_rev\_succ} & Standard \\
+Theorem~\ref{thm:master} (Master $\lambda$-recurrence) & \texttt{OEIS395454.P\_param\_recurrence} & Standard \\
+Corollary~\ref{cor:alex}(1) (Alexandersson's Conjecture) & \texttt{OEIS395454.alexandersson\_conjecture\_A395454} & Standard \\
+Corollary~\ref{cor:alex}(2) (Companion A395452) & \texttt{OEIS395454.recurrence\_A395452} & Standard \\
+Theorem~\ref{thm:coeff-rec} (4-term recurrence) & \texttt{OEIS395454.T\_A395454\_recurrence} & Standard \\
+Theorem~\ref{thm:coeff-rec} (Nonnegativity) & \texttt{OEIS395454.T\_A395454\_nonneg} & Standard \\
+Corollary~\ref{cor:boundaries}(2) ($T(n,1)=n!$) & \texttt{OEIS395454.T\_A395454\_col1} & Standard \\
+Corollary~\ref{cor:boundaries}(2) ($T(n,n-1)=2$) & \texttt{OEIS395454.T\_A395454\_subdiag} & Standard \\
+Corollary~\ref{cor:boundaries}(3) (Row sums = A053871) & \texttt{OEIS395454.rowSum\_A395454\_eq\_A053871} & Standard \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{thebibliography}{9}
+
+
+\bibitem{A395454}
+P.~Luschny, \emph{OEIS A395454: Triangle read by rows: $T(n,k) = \sum_{j=0}^n \binom{-j-1}{-n-1} E_2(j, n-k)$}, The On-Line Encyclopedia of Integer Sequences, Apr.~23, 2026 (conjecture by P.~W.~Alexandersson, Jun.~27, 2026), \url{https://oeis.org/A395454}.
+
+
+\bibitem{A395452}
+P.~Luschny, \emph{OEIS A395452: Triangle read by rows: $T(n,k) = \sum_{j=0}^n (-1)^{n-j}\binom{-j-1}{-n-1} E_2(j, n-k)$}, The On-Line Encyclopedia of Integer Sequences, Apr.~23, 2026, \url{https://oeis.org/A395452}.
+
+
+\bibitem{A201637}
+P.~Luschny, \emph{OEIS A201637: Triangle of second-order Eulerian numbers}, The On-Line Encyclopedia of Integer Sequences, Nov.~11, 2012, \url{https://oeis.org/A201637}.
+
+
+\bibitem{A053871}
+N.~J.~A.~Sloane, \emph{OEIS A053871: $a(n) = 2(n-1)(a(n-1) + a(n-2))$, starting $a(0)=1$, $a(1)=0$}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A053871}.
+
+
+\bibitem{GKP}
+R.~L.~Graham, D.~E.~Knuth, and O.~Patashnik, \emph{Concrete Mathematics: A Foundation for Computer Science}, 2nd ed., Addison-Wesley, 1994.
+
+
+\bibitem{Margolius2001}
+B.~H.~Margolius, \emph{Avoiding your spouse at a bridge party}, Math.~Mag.~\textbf{74} (2001), 33--41.
+
+
+\end{thebibliography}
+
+
+\end{document}

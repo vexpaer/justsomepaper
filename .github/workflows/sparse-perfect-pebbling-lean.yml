@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'papers/sparse-perfect-pebbling/**'
+      - 'papers/sparse-perfect-pebbling/SparsePerfectPebbling.lean'
       - '.github/workflows/sparse-perfect-pebbling-lean.yml'
       - '.github/scripts/verify-fc-module.sh'
   pull_request:
@@ -16,7 +16,6 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: hashFiles('papers/sparse-perfect-pebbling/SparsePerfectPebbling.lean') != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:

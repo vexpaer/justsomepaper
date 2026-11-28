@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cost}{\operatorname{cost}}
+
+\title{Universal Dual Bounds and Exact Closed-Form Formulas\\
+for the Capacity-$c$ Bridge and Torch Problem}
+
+\author{Ximing Wang\\
+\texttt{vexpaer@gmail.com}}
+
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the generalized Bridge and Torch problem for $n$ people with consecutive crossing times $\{1, 2, \dots, n\}$ and arbitrary bridge capacity $c \ge 3$, where $T_c(n)$ denotes the minimum total crossing time. Recently, Thang Pang Ern and Gerard Sayson (\emph{Journal of Integer Sequences} \textbf{29} (2026), Article 26.5.6; \href{https://arxiv.org/abs/2608.05190}{arXiv:2608.05190}) established the period-$6$ closed-form formula for $c = 3$ (OEIS \href{https://oeis.org/A392834}{A392834}) via a linear-programming dual weight system and conjectured that short closed-form formulas or bounded-order recurrences exist for larger small capacities $c \ge 4$.
+
+In this paper, we uncover the universal mechanism behind the problem for all capacities $c \ge 3$: regardless of how large $c$ is, the optimal fast shuttle group has size $3$ (namely $\{1,2,3\}$), yielding a universal progress price $\lambda = 9/2$. Constructing an explicit $6$-piece integer-scaled dual weight sequence $\tilde{d}_c(i) = 2c(y_c(i) - i)$ valid for every $c \ge 3$, we prove the universal lower bound
+\[
+  T_c(n) \;\ge\; \left\lceil \frac{n^2 + (c + 9)n - 17c + 18}{2c} \right\rceil
+  \qquad (c \ge 3,\; n \ge 3c - 2)
+\]
+for arbitrary schedules with unrestricted return sizes, together with the universal period-$2c$ block reduction $T_c(n) \le T_c(n - 2c) + 2n + 9 - c$ for all $n \ge 2c + 3$. By exhibiting explicit optimal base schedules over a single period of length $2c$, we prove that the ceiling bound is attained with equality for every capacity $c \in \{3, 4, 5, 6, 7, 8\}$ and all $n \ge N_0(c)$ (where $N_0(3) = 7$ and $N_0(c) = 5c - 5$ for $4 \le c \le 8$), establishing both the exact closed-form formula
+\[
+  T_c(n) \;=\; \left\lceil \frac{n^2 + (c + 9)n - 17c + 18}{2c} \right\rceil
+  \qquad (c \in \{3,4,5,6,7,8\},\; n \ge N_0(c))
+\]
+and the bounded-order recurrence $T_c(n) = T_c(n - 2c) + 2n + 9 - c$ for all $n \ge N_0(c) + 2c$. In particular, for $c = 4$ this yields $T_4(n) = \lceil (n^2 + 13n - 50)/8 \rceil$ for all $n \ge 15$ and $T_4(n) = T_4(n - 8) + 2n + 5$ for all $n \ge 23$. We also identify why $c = 8$ is the exact sharpness barrier of the $6$-piece dual: at $c = 9$, mandatory dual slack prevents attaining the integer lower bound when $n \equiv 9 \pmod{18}$. Every main theorem is machine-checked in Lean~4 (1,348 lines, zero \texttt{sorry}, zero warnings, standard axioms only).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In the classical Bridge and Torch problem, $n$ people with positive crossing times $t_1 < t_2 < \dots < t_n$ begin on the left bank of a bridge with a single torch. Each move sends a non-empty group $A$ of at most $c$ people across the bridge with the torch in time $\max_{i \in A} t_i$, and the torch must accompany every crossing until all $n$ people reach the right bank. Let $T_c(n)$ denote the minimum total crossing time for the consecutive instance $t_i = i$ ($1 \le i \le n$).
+
+For arbitrary crossing times, Rote~\cite{Rote2002} solved the classical capacity-$2$ problem via a multigraph optimization method, and Backhouse~\cite{Backhouse2023} and Backhouse--Truong~\cite{BackhouseTruong2024} developed $O(n^2)$ dynamic programming algorithms for arbitrary capacity $c$. For the consecutive family $t_i = i$, the capacity-$2$ sequence (OEIS \href{https://oeis.org/A078476}{A078476}) satisfies
+\[
+  T_2(n) = \frac{n^2}{4} + 3n - 5 + \frac{(-1)^n - 1}{8} = \left\lfloor \frac{n^2 + 12n - 20}{4} \right\rfloor \qquad (n \ge 2).
+\]
+Recently, Ern and Sayson~\cite{ErnSayson2026} (\href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Ern/ern6.pdf}{JIS 29 (2026), Article 26.5.6}; \href{https://arxiv.org/abs/2608.05190}{arXiv:2608.05190}) solved the capacity-$3$ case (OEIS \href{https://oeis.org/A392834}{A392834}), proving that for all $n \ge 7$,
+\[
+  T_3(n) = \frac{n^2}{6} + 2n - \frac{181}{36} + \frac{(-1)^n}{4} - \frac{2}{9}\cos\!\left(\frac{2n\pi}{3}\right)
+  = \left\lceil \frac{n^2 + 12n - 33}{6} \right\rceil,
+\]
+with period-$6$ recurrence $T_3(n) = T_3(n - 6) + 2n + 6$ for $n \ge 13$. They computed $T_4(1), \dots, T_4(20)$ by exhaustive search and conjectured~\cite[Section~3.2]{ErnSayson2026} that a short closed-form formula or bounded-order recurrence exists for each small capacity $c \ge 4$, remarking that the admissible-bag dual framework extends to any capacity once suitable weights are found.
+
+\subsection{Why the Optimal Shuttle Size Is Always \texorpdfstring{$3$}{3}}
+
+At first sight, one might expect a bridge of capacity $c \ge 4$ to use $\{1, 2, \dots, c\}$ as its fast shuttle group. However, sending $\{1, \dots, k\}$ forward (cost $k$) and returning $1, \dots, k$ one by one (cost $k(k+1)/2$) enables $k - 1$ slow forward crossings of size $c$, at an amortized overhead per slow crossing of
+\[
+  f(k) \;=\; \frac{k + \frac{k(k+1)}{2}}{k - 1} \;=\; \frac{k(k+3)}{2(k-1)} \;=\; \frac{k - 1}{2} + \frac{5}{2} + \frac{2}{k - 1}.
+\]
+Over all integers $k \ge 2$, this function achieves its unique global minimum at $k = 3$, where $f(3) = 9/2$ (compared to $f(2) = 5$, $f(4) = 14/3$, $f(5) = 5$, and strictly increasing for $k \ge 3$). Consequently, \emph{even for arbitrary capacity $c \ge 3$}, the asymptotically optimal progress price is universally $\lambda = 9/2$, and each optimal shuttle round uses $\{1, 2, 3\}$ (while opportunistically filling its $c - 3$ spare seats with the smallest remaining non-shuttle people during the base phase).
+
+\subsection{Statement of Main Results}
+
+Define the universal quadratic lower-bound function and its ceiling for $c \ge 3$ by
+\[
+  V_c(n) \;:=\; \frac{n^2 + (c + 9)n - 17c + 18}{2c},
+  \qquad
+  \widehat{V}_c(n) \;:=\; \left\lceil V_c(n) \right\rceil.
+\]
+Our first two theorems hold for \emph{every} capacity $c \ge 3$.
+
+\begin{theorem}[Universal Dual Lower Bound]\label{thm:lower}
+For every capacity $c \ge 3$, every $n \ge 3c - 2$, and every valid bridge-and-torch schedule $\sigma$ for $\{1, \dots, n\}$ (with no restriction on the sizes of return moves),
+\[
+  2c \cdot \cost(\sigma) \;\ge\; n^2 + (c + 9)n - 17c + 18.
+\]
+In particular, $T_c(n) \ge \widehat{V}_c(n)$ for all $c \ge 3$ and all $n \ge 3c - 2$.
+\end{theorem}
+
+\begin{theorem}[Universal Period-$2c$ Block Reduction]\label{thm:block}
+For every capacity $c \ge 3$ and every $n \ge 2c + 3$,
+\[
+  T_c(n) \;\le\; T_c(n - 2c) + 2n + 9 - c.
+\]
+\end{theorem}
+
+Combining Theorems~\ref{thm:lower} and~\ref{thm:block} with explicit optimal base schedules over a single period of length $2c$, we resolve Ern and Sayson's conjecture in exact closed form for every capacity $c \in \{3, 4, 5, 6, 7, 8\}$.
+
+\begin{theorem}[Exact Closed-Form Formula and Recurrence for $3 \le c \le 8$]\label{thm:exact}
+Define the threshold $N_0(3) := 7$ and $N_0(c) := 5c - 5$ for $c \in \{4, 5, 6, 7, 8\}$. Then for every $c \in \{3, 4, 5, 6, 7, 8\}$ and every integer $n \ge N_0(c)$,
+\[
+  T_c(n) \;=\; \left\lceil \frac{n^2 + (c + 9)n - 17c + 18}{2c} \right\rceil.
+\]
+Consequently, for every $c \in \{3, 4, 5, 6, 7, 8\}$ and every $n \ge N_0(c) + 2c$,
+\[
+  T_c(n) \;=\; T_c(n - 2c) + 2n + 9 - c.
+\]
+\end{theorem}
+
+\begin{corollary}[Capacity $c = 4$]\label{cor:c4}
+For all $n \ge 15$,
+\[
+  T_4(n) \;=\; \left\lceil \frac{n^2 + 13n - 50}{8} \right\rceil,
+\]
+and for all $n \ge 23$, $T_4(n) = T_4(n - 8) + 2n + 5$.
+\end{corollary}
+
+To the best of our knowledge, Theorems~\ref{thm:lower}--\ref{thm:exact} and Corollary~\ref{cor:c4} provide the first explicit closed-form formulas and bounded-order recurrences for $T_c(n)$ at capacities $c \in \{4, 5, 6, 7, 8\}$, as well as the first universal dual lower bound for all $c \ge 3$ and the first machine-checked Lean~4 formalization of the capacity-$c$ Bridge and Torch problem. At $c = 3$, Theorem~\ref{thm:exact} recovers Theorem~20 and Corollary~21 of Ern and Sayson~\cite{ErnSayson2026}.
+
+\section{Formal Model and Parity-Balance Identities}
+
+Fix integers $c \ge 3$ and $n \ge 1$, and write $P_n := \{1, 2, \dots, n\}$. A \emph{state} is a pair $(L, b)$ with $L \subseteq P_n$ (the people currently on the left bank) and $b \in \{\mathrm{L}, \mathrm{R}\}$ (the bank holding the torch). A move $A \subseteq P_n$ is valid from $(L, b)$ if $1 \le |A| \le c$ and either $b = \mathrm{L}$ and $A \subseteq L$ (yielding next state $(L \setminus A, \mathrm{R})$), or $b = \mathrm{R}$ and $A \subseteq P_n \setminus L$ (yielding $(L \cup A, \mathrm{L})$). The cost of $A$ is $\max A$. A \emph{valid schedule} $\sigma = (M_1, \dots, M_\ell)$ is a sequence of valid moves from $(P_n, \mathrm{L})$ to $(\emptyset, \mathrm{R})$, with total cost $\cost(\sigma) = \sum_{j=1}^{\ell} \max M_j$.
+
+Since the torch alternates banks at every step and begins on $\mathrm{L}$ and ends on $\mathrm{R}$, the schedule length $\ell = 2f - 1$ is odd, consisting of $f$ forward moves $T_1, \dots, T_f$ (odd indices) and $f - 1$ return moves $R_1, \dots, R_{f-1}$ (even indices). Note that we impose \emph{no} restriction on $|R_j|$; returns may carry up to $c$ people.
+
+\begin{lemma}[Parity-Balance Identities]\label{lem:balance}
+Let $\sigma$ be any valid schedule for $(c, n)$ with forward moves $T_1, \dots, T_f$ and returns $R_1, \dots, R_{f-1}$. For each $i \in P_n$, let $d_i$ and $b_i$ denote the numbers of forward moves and returns containing $i$. Then:
+\begin{enumerate}
+  \item $d_i - b_i = 1$ for every $i \in P_n$;
+  \item $\sum_{u=1}^{f} (|T_u| - 1) - \sum_{j=1}^{f-1} (|R_j| - 1) = n - 1$;
+  \item for any function $w : P_n \to \Z$,
+  \[
+    \sum_{u=1}^{f} \sum_{i \in T_u} w(i) \;-\; \sum_{j=1}^{f-1} \sum_{i \in R_j} w(i) \;=\; \sum_{i=1}^{n} w(i).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each move containing $i$ toggles the bank of $i$; since $i$ starts on $\mathrm{L}$ and ends on $\mathrm{R}$, we have $d_i = b_i + 1$, giving~(1). Summing $d_i - b_i = 1$ over $i \in P_n$ gives $\sum_u |T_u| - \sum_j |R_j| = n$, and subtracting $f - (f - 1) = 1$ gives~(2). Identity~(3) follows immediately from~(1) by exchanging the order of summation.
+\end{proof}
+
+\section{The Universal 6-Piece Dual Weight System}
+
+To eliminate rational denominators and simplify both algebraic verification and formalization, we scale the Ern--Sayson dual weights $y_c(i) - i$ by $2c$.
+
+\begin{definition}[Integer-Scaled Dual Weights]\label{def:dscaled}
+For any capacity $c \ge 3$ and any integer $i \ge 1$, define $\tilde{d}_c(i) \in \Z$ by
+\[
+  \tilde{d}_c(i) \;:=\;
+  \begin{cases}
+    -2ci, & 1 \le i \le 3,\\
+    -7c, & 4 \le i \le c,\\
+    -5c, & c + 1 \le i \le 2c - 3,\\
+    -4c, & i = 2c - 2,\\
+    -3c, & 2c - 1 \le i \le 3c - 5,\\
+    -2c, & 3c - 4 \le i \le 3c - 3,\\
+    2i - 8c + 8, & i \ge 3c - 2.
+  \end{cases}
+\]
+(When $c = 3$, the intervals $[4, c]$, $[c+1, 2c-3]$, and $[2c-1, 3c-5]$ are empty, recovering Ern and Sayson's weights $y_3(i) = i + \tilde{d}_3(i)/6$ verbatim.)
+\end{definition}
+
+Observe three immediate properties of $\tilde{d}_c$ for all $c \ge 3$:
+\begin{enumerate}
+  \item \textbf{Uniform lower bound:} $\tilde{d}_c(i) \ge -7c$ for all $i \ge 1$.
+  \item \textbf{Non-negativity of $y_c(i)$:} $\tilde{d}_c(i) + 2ci \ge 0$ for all $i \ge 1$.
+  \item \textbf{Monotonicity on $i \ge 4$:} $\tilde{d}_c(i) \le \tilde{d}_c(j)$ whenever $4 \le i \le j$ (since $-7c < -5c < -4c < -3c < -2c < 2(3c-2) - 8c + 8 = -2c + 4$, and $2i - 8c + 8$ is strictly increasing).
+\end{enumerate}
+
+\begin{lemma}[Universal Return Inequality]\label{lem:ret}
+For every $c \ge 3$ and every non-empty finite set $R \subseteq \N_{\ge 1}$,
+\[
+  9c(|R| - 1) + 2c \max R + \sum_{i \in R} \tilde{d}_c(i) \;\ge\; 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $m = \max R \in R$. Using property~(2) on $m$ and property~(1) on each of the $|R| - 1$ elements of $R \setminus \{m\}$, we obtain
+\[
+  9c(|R| - 1) + (2cm + \tilde{d}_c(m)) + \sum_{i \in R \setminus \{m\}} \tilde{d}_c(i)
+  \;\ge\; 9c(|R| - 1) + 0 + (|R| - 1)(-7c) \;=\; 2c(|R| - 1) \;\ge\; 0.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Prefix Sum Evaluation]\label{lem:prefix}
+For every $c \ge 3$ and every $n \ge 3c - 2$,
+\[
+  \sum_{i=1}^{n} \tilde{d}_c(i) + 9c(n - 1) \;=\; n^2 + (c + 9)n - 17c + 18.
+\]
+\end{lemma}
+
+\begin{proof}
+Summing over the constant pieces of Definition~\ref{def:dscaled} for $1 \le i \le 3c - 3$ yields
+\begin{align*}
+  \sum_{i=1}^{3c-3} \tilde{d}_c(i)
+  &= (-2c - 4c - 6c) + (c - 3)(-7c - 5c - 3c) + (-4c) + 2(-2c)\\
+  &= -20c - 15c(c - 3) \;=\; (-15c + 25)c.
+\end{align*}
+Over the linear tail $3c - 2 \le i \le n$, the arithmetic progression has sum
+\[
+  \sum_{i=3c-2}^{n} (2i - 8c + 8)
+  \;=\; (n - 3c + 3)(n + 3c - 2 - 8c + 8)
+  \;=\; (n - 3c + 3)(n - 5c + 6).
+\]
+Adding $(-15c + 25)c + (n - 3c + 3)(n - 5c + 6) + 9c(n - 1)$ simplifies directly to $n^2 + (c + 9)n - 17c + 18$.
+\end{proof}
+
+\begin{lemma}[Universal Local Forward Inequality]\label{lem:local}
+For every $c \ge 3$ and every non-empty finite set $T \subseteq \N_{\ge 1}$ with $|T| \le c$,
+\[
+  \sum_{i \in T} \tilde{d}_c(i) + 9c(|T| - 1) \;\le\; 2c \max T.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $m = \max T$ and $S = T \setminus \{m\} \subseteq \{1, \dots, m - 1\}$, so $|S| \le c - 1$. If $m \le 3$, then $S \subseteq \{1, \dots, m - 1\} \subseteq \{1, 2, 3\}$ and $\tilde{d}_c(i) = -2ci$ on $T$, which is checked directly for $m \in \{1, 2, 3\}$.
+
+Assume now $m \ge 4$. Partition $S = S_1 \sqcup S_2$ with $S_1 = S \cap \{1, 2, 3\}$ and $S_2 = S \cap \{4, \dots, m - 1\}$, and write $k = |S_1| \in \{0, 1, 2, 3\}$ and $r' = |S_2| \le \min(c - 1 - k, m - 4)$.
+For $S_1$, since $\tilde{d}_c(1) = -2c > \tilde{d}_c(2) = -4c > \tilde{d}_c(3) = -6c$, we have $\sum_{i \in S_1} \tilde{d}_c(i) \le -c k(k + 1)$.
+For $S_2$, by property~(3) ($\tilde{d}_c$ is non-decreasing on $\{4, 5, \dots\}$), replacing $S_2$ with the $r'$ largest elements of $\{4, \dots, m - 1\}$ only increases the sum:
+\[
+  \sum_{i \in S_2} \tilde{d}_c(i) \;\le\; \sum_{j = m - r'}^{m - 1} \tilde{d}_c(j).
+\]
+Furthermore, increasing $r'$ by $1$ adds $9c + \tilde{d}_c(m - r' - 1) \ge 9c - 7c = 2c > 0$ by property~(1). Therefore the left-hand side is maximized at $r_{\max} = \min(c - 1 - k, m - 4)$, reducing the claim to
+\[
+  -ck(k + 1) + 9c(k + r_{\max}) + \sum_{j = m - r_{\max}}^{m} \tilde{d}_c(j) \;\le\; 2cm.
+\]
+Evaluating the prefix sum $P_c(x) := \sum_{i=4}^{x} \tilde{d}_c(i)$ on each of the six intervals of Definition~\ref{def:dscaled} reduces this to elementary quadratic inequalities in $(c, m)$ for each $k \in \{0, 1, 2, 3\}$. For illustration, in the pure-tail regime $m - r_{\max} \ge 3c - 2$ (where $r_{\max} = c - 1 - k$ and $m \ge 4c - 3 - k$),
+\begin{align*}
+  &-ck(k+1) + 9c(c-1) + (c - k)(2m - 9c + k + 9) - 2cm \\
+  &\quad = -2k\bigl(m - (4c - 3 - k)\bigr) - k(k - 1)c - k(k + 1) \;\le\; 0,
+\end{align*}
+with equality precisely at $k = 0$. All remaining boundary intervals ($m \le c$, $c+1 \le m \le 2c-3$, $m = 2c-2$, $2c-1 \le m \le 3c-5$, $m \in \{3c-4, 3c-3\}$, and the straddling region $3c-2 \le m \le 4c-4-k$) reduce similarly to non-positive quadratics and are completely machine-verified in Lean~4 (\texttt{window\_max\_ineq\_left}, \texttt{window\_max\_ineq\_right\_mid}, \texttt{window\_max\_ineq\_right\_tail}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $\sigma$ be any valid schedule for $(c, n)$ with forward moves $T_1, \dots, T_f$ and returns $R_1, \dots, R_{f-1}$. Summing Lemma~\ref{lem:local} over all $T_u$ and Lemma~\ref{lem:ret} over all $R_j$ gives
+\begin{align*}
+  2c \sum_{u=1}^{f} \max T_u &\;\ge\; \sum_{u=1}^{f} \sum_{i \in T_u} \tilde{d}_c(i) + 9c \sum_{u=1}^{f} (|T_u| - 1),\\
+  2c \sum_{j=1}^{f-1} \max R_j &\;\ge\; -\sum_{j=1}^{f-1} \sum_{i \in R_j} \tilde{d}_c(i) - 9c \sum_{j=1}^{f-1} (|R_j| - 1).
+\end{align*}
+Adding these two inequalities and applying Lemma~\ref{lem:balance}(2)--(3) and Lemma~\ref{lem:prefix} yields
+\[
+  2c \cdot \cost(\sigma) \;\ge\; \sum_{i=1}^{n} \tilde{d}_c(i) + 9c(n - 1) \;=\; n^2 + (c + 9)n - 17c + 18.
+\]
+Since $\cost(\sigma) \in \Z$, dividing by $2c$ and taking the ceiling gives $\cost(\sigma) \ge \widehat{V}_c(n)$.
+\end{proof}
+
+\section{Universal Period-\texorpdfstring{$2c$}{2c} Block Reduction and Master Induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:block}]
+Fix $c \ge 3$ and $n \ge 2c + 3$, and let $\sigma'$ be any valid schedule for $(c, n - 2c)$. Starting from $(P_n, \mathrm{L})$, execute the six valid moves
+\begin{align*}
+  \{1,2,3\} &\xrightarrow{\;3\;} \mathrm{R}, &
+  \{1\} &\xrightarrow{\;1\;} \mathrm{L}, &
+  \{n-c+1,\dots,n\} &\xrightarrow{\;n\;} \mathrm{R}, \\
+  \{2\} &\xrightarrow{\;2\;} \mathrm{L}, &
+  \{n-2c+1,\dots,n-c\} &\xrightarrow{\;n-c\;} \mathrm{R}, &
+  \{3\} &\xrightarrow{\;3\;} \mathrm{L}.
+\end{align*}
+Because $n - 2c \ge 3$, the two slow blocks $\{n-c+1,\dots,n\}$ and $\{n-2c+1,\dots,n-c\}$ are disjoint from $\{1, 2, 3\}$ and each has cardinality $c$. After these six moves, the state is $(P_{n-2c}, \mathrm{L})$, and the cost incurred is $3 + 1 + n + 2 + (n - c) + 3 = 2n + 9 - c$. Appending $\sigma'$ (which remains valid in $P_n$ because $P_{n-2c} \setminus L \subseteq P_n \setminus L$ for all $L \subseteq P_{n-2c}$) yields a valid schedule $\sigma$ for $(c, n)$ of total cost $\cost(\sigma') + 2n + 9 - c$.
+\end{proof}
+
+A direct algebraic check shows that the universal ceiling bound shifts by the exact same increment over a period of length $2c$:
+\begin{equation}\label{eq:vshift}
+  V_c(n + 2c) - V_c(n) \;=\; 2(n + 2c) + 9 - c \in \Z,
+  \quad\text{so}\quad
+  \widehat{V}_c(n + 2c) \;=\; \widehat{V}_c(n) + 2(n + 2c) + 9 - c.
+\end{equation}
+Combining Theorem~\ref{thm:lower}, Theorem~\ref{thm:block}, and~\eqref{eq:vshift} immediately gives the following master induction principle.
+
+\begin{proposition}[Master Period-Induction Principle]\label{prop:master}
+Fix $c \ge 3$ and $N_0 \ge 3c - 2$. If for every integer $n \in [N_0, N_0 + 2c - 1]$ there exists a valid schedule for $(c, n)$ of cost $\widehat{V}_c(n)$, then
+\begin{align*}
+  T_c(n) &= \widehat{V}_c(n) && (n \ge N_0), \\
+  T_c(n) &= T_c(n - 2c) + 2n + 9 - c && (n \ge N_0 + 2c).
+\end{align*}
+\end{proposition}
+
+\section{Exact Closed-Form Formulas for Capacities \texorpdfstring{$c \in \{3, 4, 5, 6, 7, 8\}$}{c in {3,4,5,6,7,8}}}
+
+To apply Proposition~\ref{prop:master} for $c \in \{3, 4, 5, 6, 7, 8\}$, we construct optimal base schedules over a single period $[N_0(c), N_0(c) + 2c - 1]$ using a uniform family of single-return schedules whose only returners lie in $\{1, 2, 3\}$. Each schedule consists of:
+\begin{itemize}
+  \item $s$ full slow crossings of size $c$ carrying $\{n - sc + 1, \dots, n\}$ in $s$ contiguous blocks;
+  \item $\lfloor s/2 \rfloor$ full $\{1,2,3\}$-shuttle rounds (plus one half $\{1,2,3\}$-round when $s$ is odd, or an initial $\{1,2\}$-shuttle when helpful), each filling its $c - 3$ spare seats with contiguous small people;
+  \item a tail of $t \ge 0$ one-person shuttle trips $\{1\} \cup C_j$ (capacity $c - 1$, returning $1$) and a final trip $\{1, 2\} \cup B$ (capacity $c - 2$) or $\{1, 2, 3\} \cup A$ (capacity $c - 3$).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$c$ & $N_0(c)$ & Closed-form formula $T_c(n)$ ($n \ge N_0(c)$) & Period & Recurrence ($n \ge N_0(c) + 2c$) & $\max(T_c - V_c)$ \\
+\midrule
+$3$ & $7$  & $\lceil (n^2 + 12n - 33)/6 \rceil$   & $6$  & $T_3(n) = T_3(n - 6) + 2n + 6$  & $5/6$ \\
+$4$ & $15$ & $\lceil (n^2 + 13n - 50)/8 \rceil$   & $8$  & $T_4(n) = T_4(n - 8) + 2n + 5$  & $3/4$ \\
+$5$ & $20$ & $\lceil (n^2 + 14n - 67)/10 \rceil$  & $10$ & $T_5(n) = T_5(n - 10) + 2n + 4$ & $7/10$ \\
+$6$ & $25$ & $\lceil (n^2 + 15n - 84)/12 \rceil$  & $12$ & $T_6(n) = T_6(n - 12) + 2n + 3$ & $2/3$ \\
+$7$ & $30$ & $\lceil (n^2 + 16n - 101)/14 \rceil$ & $14$ & $T_7(n) = T_7(n - 14) + 2n + 2$ & $11/14$ \\
+$8$ & $35$ & $\lceil (n^2 + 17n - 118)/16 \rceil$ & $16$ & $T_8(n) = T_8(n - 16) + 2n + 1$ & $7/8$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact closed-form formulas, thresholds $N_0(c)$, bounded-order recurrences, and maximum dual gaps $\max_{n \ge N_0(c)} (T_c(n) - V_c(n))$ for capacities $c \in \{3, 4, 5, 6, 7, 8\}$.}
+\label{tab:summary}
+\end{table}
+
+Table~\ref{tab:summary} summarizes the resulting closed-form formulas and recurrences for $c \in \{3, 4, 5, 6, 7, 8\}$. For the primary open case $c = 4$, Table~\ref{tab:c4base} displays the eight explicit optimal base schedules for $n = 15, \dots, 22$; for $n = 15, \dots, 20$, their costs $47, 52, 58, 64, 70, 77$ match the exhaustive-search values reported in~\cite[Example~23]{ErnSayson2026} verbatim. All $6 + 8 + 10 + 12 + 14 + 16 = 66$ base schedules for $c \in \{3, 4, 5, 6, 7, 8\}$ are explicitly encoded and kernel-verified in our Lean~4 formalization, completing the proof of Theorem~\ref{thm:exact} and Corollary~\ref{cor:c4}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$n$ & $V_4(n)$ & $T_4(n)$ & Optimal schedule (forward moves and returns) \\
+\midrule
+$15$ & $185/4$ & $47$ & $\{1,2,3\}, 1, \{12..15\}, 2, \{1,6..8\}, 1, \{1,9..11\}, 1, \{1,2,4,5\}$ \\
+$16$ & $207/4$ & $52$ & $\{1,2,3,4\}, 1, \{13..16\}, 2, \{1,7..9\}, 1, \{1,10..12\}, 1, \{1,2,5,6\}$ \\
+$17$ & $115/2$ & $58$ & $\{1,2\}, 1, \{14..17\}, 2, \{1,2,3,4\}, 1, \{10..13\}, 2, \{1,7..9\}, 1, \{1,2,5,6\}$ \\
+$18$ & $127/2$ & $64$ & $\{1,2,3\}, 1, \{15..18\}, 2, \{1,2,4,5\}, 1, \{11..14\}, 2, \{1,8..10\}, 1, \{1,2,6,7\}$ \\
+$19$ & $279/4$ & $70$ & $\{1,2,3,4\}, 1, \{16..19\}, 2, \{1,2,5,6\}, 1, \{12..15\}, 2, \{1,9..11\}, 1, \{1,2,7,8\}$ \\
+$20$ & $305/4$ & $77$ & $\{1,2\}, 1, \{17..20\}, 2, \{1,2,3,4\}, 1, \{13..16\}, 2, \{1,7..9\}, 1, \{1,10..12\}, 1, \{1,2,5,6\}$ \\
+$21$ & $83$    & $83$ & $\{1,2,3\}, 1, \{18..21\}, 2, \{14..17\}, 3, \{1,2,3,4\}, 1, \{10..13\}, 2, \{1,7..9\}, 1, \{1,2,5,6\}$ \\
+$22$ & $90$    & $90$ & $\{1,2,3,4\}, 1, \{19..22\}, 2, \{15..18\}, 3, \{1,2,3,5\}, 1, \{11..14\}, 2, \{1,8..10\}, 1, \{1,2,6,7\}$ \\
+\bottomrule
+\end{tabular}
+\caption{Explicit optimal base schedules for capacity $c = 4$ over the full period $n \in [15, 22]$. Here $\{a..b\}$ abbreviates $\{a, a+1, \dots, b\}$, and singletons denote returns.}
+\label{tab:c4base}
+\end{table}
+
+\begin{remark}[Sharpness of the Threshold $N_0(c)$]
+For $c = 3$, $T_3(6) = 14 > 13 = \widehat{V}_3(6)$, so $N_0(3) = 7$ is sharp. For $c = 4$, $T_4(14) = 42 > 41 = \widehat{V}_4(14)$ (by Ern and Sayson's exhaustive search~\cite[Example~23]{ErnSayson2026}), so $N_0(4) = 15$ is sharp. Likewise, direct state-space search gives $T_5(19) = 57 > 56 = \widehat{V}_5(19)$ and $T_6(24) = 72 > 71 = \widehat{V}_6(24)$, matching the formula $N_0(c) = 5c - 5$ at $c = 4, 5, 6$.
+\end{remark}
+
+\section{The Ceiling-Tightness Barrier at \texorpdfstring{$c = 9$}{c = 9}}
+
+Why does Theorem~\ref{thm:exact} stop at $c = 8$? The answer lies in complementary slackness of the $6$-piece dual weight sequence $\tilde{d}_c(i)$. For $i = 2c - 1$, Definition~\ref{def:dscaled} assigns $\tilde{d}_c(2c-1) = -3c$ (corresponding to $d_c = -3/2$), whereas the linear tail formula $2i - 8c + 8$ evaluated at $i = 2c - 1$ gives $-4c + 6$ (corresponding to $-2 + 3/c$). As $c$ grows past $6$, the piecewise constant plateau $-3c$ sits progressively higher above the linear continuation, creating unavoidable local slack on intermediate maxima.
+
+Concretely, at $c = 9$ and $n = 45$ (and more generally $n = 18k + 9$), the lower bound $V_9(n) = (n^2 + 18n - 135)/18$ is an exact integer ($V_9(45) = 150$, $V_9(63) = 276$, $V_9(81) = 438$). Yet for any non-empty $T \subseteq \{1, \dots, 27\}$ with $|T| \le 9$ and $\max T = 27$, the eight largest values of $d_9(i) = \tilde{d}_9(i)/18$ for $i < 27$ are $d_9(26) = -6/9$, $d_9(25) = -7/9$, $d_9(24) = d_9(23) = d_9(1) = -1$, and $d_9(22) = d_9(21) = d_9(20) = -3/2$, giving
+\[
+  d_9(27) + \sum_{i \in T \setminus \{27\}} d_9(i) + \frac{9}{2}(|T| - 1)
+  \;\le\; -\frac{5}{9} - \frac{6}{9} - \frac{7}{9} - 3 - \frac{9}{2} + 36
+  \;=\; \frac{53}{2} \;<\; 27.
+\]
+Hence every forward move with maximum $27$ incurs dual slack at least $1/2$. Meanwhile, our explicit schedule family achieves cost $151 = V_9(45) + 1$, $277 = V_9(63) + 1$, and $439 = V_9(81) + 1$, indicating that for $c \ge 9$ the exact formula requires a refined dual (or a small residue-class correction above $\widehat{V}_c(n)$). Investigating exact closed-form formulas for $c \ge 9$ remains an attractive open direction.
+
+\section{Machine-Checked Lean 4 Formalization}
+
+All definitions, lemmas, and main theorems of this paper have been formally verified in Lean~4 (version~4.33.1 with Mathlib) in the standalone module \texttt{BridgeTorchCapacity.lean} (1,348 lines, under \texttt{FormalConjectures/}). The module compiles cleanly via \texttt{lake build} with zero errors, zero warnings, zero \texttt{sorry}s, and zero \texttt{native\_decide}s; running \texttt{\#print axioms} confirms that every theorem depends exclusively on the standard Lean~4 axioms \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean} maps the paper's results to their formal Lean~4 counterparts.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper Result & Lean~4 Identifier (\texttt{BridgeTorchCapacity.*}) \\
+\midrule
+Lemma~\ref{lem:balance} (Parity balance) & \texttt{occCount\_validFrom}, \texttt{length\_even\_odd\_validFrom} \\
+Lemma~\ref{lem:ret} (Return inequality) & \texttt{return\_ineq} \\
+Lemma~\ref{lem:prefix} (Prefix sum) & \texttt{sum\_dScaled\_prefix} \\
+Lemma~\ref{lem:local} (Local inequality) & \texttt{local\_ineq} \\
+Theorem~\ref{thm:lower} (Universal lower bound) & \texttt{universal\_lower\_bound\_int}, \texttt{universal\_lower\_bound} \\
+Theorem~\ref{thm:block} (Block reduction) & \texttt{block\_reduction} \\
+Proposition~\ref{prop:master} (Period induction) & \texttt{exact\_from\_period\_base} \\
+Theorem~\ref{thm:exact} ($c = 3, \dots, 8$ exact) & \texttt{bridge\_torch\_c3}--\texttt{bridge\_torch\_c8}, \texttt{bridge\_torch\_exact\_c3\_to\_c8} \\
+Theorem~\ref{thm:exact} (Period-$2c$ recurrence) & \texttt{bridge\_torch\_recurrence} \\
+Corollary~\ref{cor:c4} ($c = 4$ recurrence) & \texttt{bridge\_torch\_c4\_recurrence} \\
+\bottomrule
+\end{tabular}
+\caption{One-to-one correspondence between results in this paper and verified Lean~4 theorems.}
+\label{tab:lean}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{Backhouse2023}
+R.~Backhouse,
+\emph{The capacity-$C$ torch problem},
+Science of Computer Programming \textbf{228} (2023), 102948.
+
+\bibitem{BackhouseTruong2024}
+R.~Backhouse and H.~Truong,
+\emph{The capacity-$C$ torch problem via dynamic programming},
+Technical Report, University of Nottingham (2024).
+
+\bibitem{ErnSayson2026}
+T.~P.~Ern and G.~Sayson,
+\emph{Some generalizations of the bridge and torch problem},
+Journal of Integer Sequences \textbf{29} (2026), Article 26.5.6;
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Ern/ern6.pdf}{JIS PDF},
+\href{https://arxiv.org/abs/2608.05190}{arXiv:2608.05190}.
+
+\bibitem{OEIS}
+OEIS Foundation Inc.,
+\emph{The On-Line Encyclopedia of Integer Sequences},
+sequences \href{https://oeis.org/A078476}{A078476} and \href{https://oeis.org/A392834}{A392834} (2026).
+
+\bibitem{Rote2002}
+G.~Rote,
+\emph{Crossing the bridge at night},
+Bulletin of the EATCS \textbf{78} (2002), 241--246.
+
+\bibitem{Sniedovich2003}
+M.~Sniedovich,
+\emph{The joy of solving the bridge and torch problem},
+INFORMS Transactions on Education \textbf{4} (2003), 1--15.
+
+\end{thebibliography}
+
+\end{document}

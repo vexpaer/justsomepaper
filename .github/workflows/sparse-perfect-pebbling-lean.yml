@@ -4,7 +4,6 @@ on:
     branches: [main]
     paths:
       - 'papers/sparse-perfect-pebbling/SparsePerfectPebbling.lean'
-      - '.github/workflows/sparse-perfect-pebbling-lean.yml'
       - '.github/scripts/verify-fc-module.sh'
   pull_request:
     paths:

@@ -1,23 +1,49 @@
 # justsomepaper
 
-Research manuscripts and reproducible proof artifacts by Ximing Wang.
+Research manuscripts and reproducible formal proof artifacts by Ximing Wang.
 
-Each paper has its own directory, citation metadata, license, verification instructions and release series.
+This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
+
+**9 paper directories · 8 published paper releases**
 
 ## Papers
 
-| Paper | Scope | Release series | Verification |
-| --- | --- | --- | --- |
-| [OEIS A326602](papers/oeis-a326602/) | Hanna's square-index parity conjecture and evenness of its generating series | `oeis-a326602-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) |
-| [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Sharp bound for arbitrary countable phase-invariant single-mode mixtures | `f19-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml) | 
-| [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Lean formalization of Gupta's graph inequality; no mathematical or formalization priority claimed | `txgraffiti-conjecture-1-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
-| [OEIS A375948](papers/oeis-a375948/) | Kurkov's coupled recurrence, general parameter family and algebraic EGFs | `oeis-a375948-v1.x.x` | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml) |
+### OEIS conjectures
 
-| [OEIS A369425](papers/oeis-a369425/) | Kurkov's convolution identity and general threshold theorem | `oeis-a369425-v1.x.x` | Supplied build report; independent replay pending |
+| Paper | Main result | Priority | Release | Lean verification |
+| --- | --- | --- | --- | --- |
+| [A326602](papers/oeis-a326602/) | Hanna's square-index parity conjecture and evenness of the generating series | Prior mathematical proof; no priority claimed | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a326602-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) |
+| [A369425](papers/oeis-a369425/) | Kurkov's convolution identity and general threshold theorem | Provisional | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a369425-v1.0.0) | Reported build; replay pending |
+| [A375948](papers/oeis-a375948/) | Coupled binomial recurrences, a general parameter family, and algebraic EGFs | No global priority claimed | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a375948-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml) |
+| [A376586](papers/oeis-a376586/) | Five conjectures via a master bivariate generating function, including column rationality and a recurrence threshold | Provisional; prior Fibonacci-column triage recorded | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a376586-v1.0.0) | Reported build; replay pending |
+| [A386970](papers/oeis-a386970/) | Exact Langton's ant period `96n + 16` on the `(3n + 1) × 3` torus for `n ≥ 2`, under both turn conventions | Not established | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a386970-v1.0.0) | Source supplied; build and axiom audit pending replay |
+| [A395454 / A395452](papers/oeis-a395454/) | Alexandersson's differential recurrence and a unified parameterized extension for transformed second-order Eulerian polynomials | Provisional; classical identities credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a395454-v1.0.0) | Reported build; replay pending |
+| [A395523](papers/oeis-a395523/) | Exact eventual period `a(d·5^e) = 4·5^(e−1)` for divisors `d` of 24 and `e ≥ 1`, on natural and bilateral integer domains | Provisional; known lower bound and base cases credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a395523-v1.0.0) | Reported build; replay pending |
+
+### Mathematical physics
+
+| Paper | Main result | Release | Lean verification |
+| --- | --- | --- | --- |
+| [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Sharp inequality for arbitrary countable phase-invariant single-mode mixtures; general F19 remains open | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/f19-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml) — explicit planar series inequality; operator identification remains in the manuscript |
+
+### Graph theory
+
+| Paper | Main result | Priority | Release | Lean verification |
+| --- | --- | --- | --- | --- |
+| [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Formalization of Gupta's independence-number inequality against the upstream Formal Conjectures statement | Existing mathematical proof; no priority claimed | Not yet published | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
+
+## Verification and research status
+
+- **Lean CI:** a linked workflow allows readers to inspect actual build and axiom-audit results and their associated commits. A passing build covers the formal statements checked by that workflow.
+- **Reported build:** verification is described in the supplied artifacts, but a pinned replay in this collection has not yet been confirmed.
+- **Provisional priority:** no earlier equivalent proof was identified in the available searches documented for that paper. This is not a certification of global priority.
+- Mathematical proof scope, formalization scope, prior work, and AI assistance are documented in the paper-specific files. A Lean build or GitHub release does not by itself establish novelty, peer review, or journal acceptance.
+
+See the [GitHub Actions dashboard](https://github.com/vexpaer/justsomepaper/actions) for live verification status and [all releases](https://github.com/vexpaer/justsomepaper/releases) for versioned archives.
 
 ## Ongoing research
 
-- [F19 general pure-state research and historical snapshots](research/f19/): unfinished, excluded from the paper-specific archive.
+- [F19 general pure-state research and historical snapshots](research/f19/): unfinished; excluded from the paper-specific release archive.
 
 ## Organization
 
@@ -25,23 +51,27 @@ Each paper has its own directory, citation metadata, license, verification instr
 papers/
   <paper-id>/
     README.md
-    CITATION.cff
-    .zenodo.json
-    LICENSE
-    paper/
-    proof or FormalConjectures/
-    scripts/
-    RELEASE_NOTES.md
+    paper/                  # manuscript PDF and TeX, where organized separately
+    FormalConjectures/      # or a standalone Lean project
+    scripts/                # reproduction scripts, where available
+    CITATION.cff            # where available
+    .zenodo.json            # where available
+    LICENSE                 # paper-specific terms, where provided
 research/
   <paper-id>/
 .github/workflows/
-  <paper-id>-lean.yml
 ```
 
-Use descriptive paper IDs and paper-specific tags such as `oeis-a326602-v1.0.0`. Each GitHub release should include a ZIP containing only the corresponding paper directory and its PDF. The GitHub-generated source archives still contain the entire tagged repository.
+Directory layouts vary across imported artifacts. Each paper's README is the entry point for its mathematical statement, source files, attribution and reproduction instructions.
 
-## Publication
+## Releases and citation
 
-See [PUBLICATION.md](PUBLICATION.md) for the separate DOI workflow. Paper-specific metadata belongs inside each paper directory, rather than a single root `.zenodo.json`. Existing published DOI records should be updated through their own Zenodo version history, not replaced by a repository-wide record.
+Use paper-specific tags, for example `oeis-a395523-v1.0.0`. Paper release assets contain the manuscript and proof bundle; a standalone TeX attachment is provided where available. GitHub-generated source archives contain the entire tagged repository, so use the attached paper-specific archive for reproducibility and citation.
 
-Licenses are specified per paper and per artifact. AI-assisted contributions, verification scope and review status are recorded in each paper's README.
+See [PUBLICATION.md](PUBLICATION.md) for the separate DOI workflow. Paper-specific metadata belongs inside each paper directory rather than a single root `.zenodo.json`. Existing published DOI records should be updated through their own Zenodo version history, not replaced by a repository-wide record.
+
+## Attribution and licenses
+
+Prior mathematical results are credited in the corresponding paper documentation. This collection uses generative AI in research, proof development, formalization, and manuscript preparation; paper-specific disclosures describe the scope where documented.
+
+Licenses are specified per paper and artifact. Third-party dependencies retain their respective licenses.

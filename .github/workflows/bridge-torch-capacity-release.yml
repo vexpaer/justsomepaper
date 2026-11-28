@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: bridge-torch-capacity-release-v2
   cancel-in-progress: true
@@ -54,7 +55,7 @@ jobs:
           gh workflow run bridge-torch-capacity-lean.yml --ref main
           run_id=""
           for attempt in $(seq 1 60); do
-            run_id="$(gh run list --workflow bridge-torch-capacity-lean.yml --commit "$SOURCE_COMMIT" --json databaseId,headSha --jq '.[] | select(.headSha == env.SOURCE_COMMIT) | .databaseId' | head -n 1)"
+            run_id="$(gh run list --workflow bridge-torch-capacity-lean.yml --event workflow_dispatch --branch main --json databaseId --jq '.[0].databaseId // empty' | head -n 1)"
             if [ -n "$run_id" ]; then break; fi
             sleep 5
           done

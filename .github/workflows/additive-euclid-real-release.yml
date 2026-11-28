@@ -1,0 +1,66 @@
+name: Publish additive Euclid real dynamics release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/additive-euclid-real/additive_euclid_real.pdf'
+      - 'papers/additive-euclid-real/additive_euclid_real.tex'
+      - 'papers/additive-euclid-real/AdditiveEuclidReal.lean'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: additive-euclid-real-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify source files and prepare Lean archive
+        run: |
+          test -s papers/additive-euclid-real/additive_euclid_real.pdf
+          test -s papers/additive-euclid-real/additive_euclid_real.tex
+          test -s papers/additive-euclid-real/AdditiveEuclidReal.lean
+          (cd papers/additive-euclid-real && zip -j -FS additive-euclid-real-lean.zip AdditiveEuclidReal.lean lean-toolchain README.md)
+      - name: Create GitHub Release and upload assets
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const tag = 'additive-euclid-real-v1.0.0';
+            const head = (await github.rest.repos.getBranch({owner, repo, branch: 'main'})).data.commit.sha;
+            let release;
+            try {
+              release = (await github.rest.repos.getReleaseByTag({owner, repo, tag})).data;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              release = (await github.rest.repos.createRelease({
+                owner, repo, tag_name: tag, target_commitish: head,
+                name: 'Real dynamics in Hidas additive Euclid v1.0.0',
+                draft: false, prerelease: false,
+                body: 'Provisional priority is limited to the real-dynamics and sequence-realizability results actually proved in the paper (affine characterization, measure-zero/density dichotomy, non-injectivity and unboundedness of associated sequences, selected uncountable realizable fibers, and the continued-fraction conservation law). Rational termination and weak monotonicity of associated sequences are credited to Hida, INTEGERS 26 (2026) #G5. Finite-board game-length and optimal-play questions from that paper Section 4 are outside the scope of this work. See papers/additive-euclid-real/README.md.'
+              })).data;
+            }
+            const assets = [
+              ['additive_euclid_real.pdf', 'application/pdf'],
+              ['additive_euclid_real.tex', 'text/x-tex'],
+              ['additive-euclid-real-lean.zip', 'application/zip']
+            ];
+            for (const [name, contentType] of assets) {
+              if (release.assets.some(asset => asset.name === name)) continue;
+              const path = name.endsWith('.zip')
+                ? 'papers/additive-euclid-real/additive-euclid-real-lean.zip'
+                : 'papers/additive-euclid-real/' + name;
+              const data = fs.readFileSync(path);
+              await github.rest.repos.uploadReleaseAsset({
+                owner, repo, release_id: release.id, name, data,
+                headers: {'content-type': contentType, 'content-length': data.length}
+              });
+            }
+            core.info('Release published: ' + release.html_url);

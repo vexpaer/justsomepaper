@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**19 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**21 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Papers
 
@@ -27,6 +27,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 | Paper | Main result | Priority | Release | Lean verification |
 | --- | --- | --- | --- | --- |
 | [Langton's ant on the 3 × n torus](papers/langton-torus-3xn/) | Exact minimal period and first all-white return `6n+4` for every `n ≥ 2`, under both turn conventions | Provisional; formula discovery and finite-n numerics credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/langton-torus-3xn-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/langton-torus-3xn-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/langton-torus-3xn-lean.yml) |
+| [Real dynamics in Hida's additive Euclid](papers/additive-euclid-real/) | Affine characterization, measure-zero/density dichotomy, and sequence realizability for the terminating set in Hida's additive variant of Euclid on real positions | Provisional for these real-dynamics and sequence-realizability results; rational termination and weak monotonicity of associated sequences credited to Hida ([INTEGERS 26 (2026) #G5](https://math.colgate.edu/~integers/aag5/aag5.pdf)). Finite $X_n$ game-length and optimal-play questions are outside the scope of this paper | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/additive-euclid-real-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/additive-euclid-real-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/additive-euclid-real-lean.yml) |
 
 ### Mathematical physics
 

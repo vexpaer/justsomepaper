@@ -3,13 +3,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'README.md'
-      - 'papers/sparse-perfect-pebbling/README.md'
+      - 'papers/sparse-perfect-pebbling/sparse_perfect_pebbling.pdf'
+      - 'papers/sparse-perfect-pebbling/sparse_perfect_pebbling.tex'
+      - 'papers/sparse-perfect-pebbling/SparsePerfectPebbling.lean'
       - '.github/workflows/sparse-perfect-pebbling-release.yml'
   workflow_dispatch:
 permissions:
   contents: write
-  actions: write
 concurrency:
   group: sparse-perfect-pebbling-release
   cancel-in-progress: false
@@ -21,32 +21,13 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Download and unpack the original source archive
+      - name: Verify source files and prepare Lean archive
         run: |
-          python -m pip install --disable-pip-version-check gdown
-          mkdir -p papers/sparse-perfect-pebbling/original
-          gdown '15OmprZ1TVEJtD96B1oa9ef5PT0oBVZXG' -O /tmp/sparse-perfect-pebbling-lean.zip
-          unzip -t /tmp/sparse-perfect-pebbling-lean.zip
-          cp /tmp/sparse-perfect-pebbling-lean.zip papers/sparse-perfect-pebbling/original/
-          mkdir -p /tmp/spp-original
-          unzip -o /tmp/sparse-perfect-pebbling-lean.zip -d /tmp/spp-original
-          cp /tmp/spp-original/sparse_perfect_pebbling.pdf papers/sparse-perfect-pebbling/
-          cp /tmp/spp-original/sparse_perfect_pebbling.tex papers/sparse-perfect-pebbling/
-          cp /tmp/spp-original/SparsePerfectPebbling.lean papers/sparse-perfect-pebbling/
-          cp /tmp/spp-original/README.md papers/sparse-perfect-pebbling/original/README.md
-          (cd papers/sparse-perfect-pebbling && zip -j sparse-perfect-pebbling-lean.zip SparsePerfectPebbling.lean)
-      - name: Commit original source files without rewriting their bytes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add papers/sparse-perfect-pebbling/
-          if ! git diff --cached --quiet; then
-            git commit -m 'Add sparse perfect pebbling paper and Lean source'
-            git push origin HEAD:main
-          fi
-      - name: Create GitHub Release and upload original assets
+          test -s papers/sparse-perfect-pebbling/sparse_perfect_pebbling.pdf
+          test -s papers/sparse-perfect-pebbling/sparse_perfect_pebbling.tex
+          test -s papers/sparse-perfect-pebbling/SparsePerfectPebbling.lean
+          (cd papers/sparse-perfect-pebbling && zip -j -FS sparse-perfect-pebbling-lean.zip SparsePerfectPebbling.lean)
+      - name: Create GitHub Release and upload assets
         uses: actions/github-script@v7
         with:
           script: |
@@ -84,13 +65,3 @@ jobs:
               });
             }
             core.info('Release published: ' + release.html_url);
-      - name: Dispatch the Lean verification workflow
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.actions.createWorkflowDispatch({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: 'sparse-perfect-pebbling-lean.yml',
-              ref: 'main'
-            });

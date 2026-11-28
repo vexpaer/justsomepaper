@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**12 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**13 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Papers
 
@@ -39,6 +39,12 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 | --- | --- | --- | --- | --- |
 | [f-exclusive $K_{1,2}$ extremal bounds](papers/edge-mappings-p3/) | Refutation of Caro–Patkós–Tuza–Vizer Proposition 21, and the sharp bound `s(n,K_{1,2}) ≤ p(n,K_{1,2}) ≤ 2n` with the $K_5$ extremal characterization | Provisional; definitions and original star bounds credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/edge-mappings-p3-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/edge-mappings-p3-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/edge-mappings-p3-lean.yml) |
 | [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Formalization of Gupta's independence-number inequality against the upstream Formal Conjectures statement | Existing mathematical proof; no priority claimed | [Release publication](https://github.com/vexpaer/justsomepaper/actions/workflows/publish-paper-collection.yml) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
+
+### Discrete optimization
+
+| Paper | Main result | Priority | Release | Lean verification |
+| --- | --- | --- | --- | --- |
+| [Capacity-c Bridge and Torch](papers/bridge-torch-capacity/) | Universal dual lower bound and period-2c block reduction for c ≥ 3; exact closed forms and recurrences for capacities 3–8 | Provisional; Ern–Sayson capacity-three results and earlier algorithmic work credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bridge-torch-capacity-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/bridge-torch-capacity-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/bridge-torch-capacity-lean.yml) |
 
 ### Combinatorics
 

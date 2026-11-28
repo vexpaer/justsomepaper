@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Exact Quadratic Periodicity of Langton's Ant on the 3 x n Torus},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\bc}{\mathrm{blackCount}}
+
+\title{\textbf{Exact Quadratic Periodicity of Langton's Ant\\on the $3 \times n$ Torus}}
+\author{Ximing Wang\\\texttt{vexpaer@gmail.com}}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the exact quadratic periodicity law for Langton's ant on the $3 \times n$ torus
+(width~$3$, height~$n \ge 2$, starting on the all-white grid facing vertically along the
+variable height-$n$ axis), previously recorded as an unproved numerical observation on
+\href{https://langtonsant.es/results.php?lang=en}{\texttt{langtonsant.es}}.
+Specifically, we prove that for every integer $n \ge 2$:
+(i) the first return to the all-white grid occurs at exactly $6n + 4$ steps, with the ant
+translated vertically by $(n - 2) \bmod n$ rows and restored to its initial heading;
+(ii) the number of black cells never exceeds $8$ at any time $t \ge 0$ (and never exceeds
+$5$ when $n = 2$), hence remains strictly below $3n$; and
+(iii) the exact minimal full-state period is
+\[
+  P(n) =
+  \begin{cases}
+    n(3n + 2)  & \text{if } n \text{ is even},\\
+    2n(3n + 2) & \text{if } n \text{ is odd},
+  \end{cases}
+\]
+under both the standard (turn right on white) and mirror (turn left on white) conventions.
+Our proof decomposes each $6n+4$-step reset block for $n \ge 3$ into three local-window
+phases---a $10$-step startup, $n - 3$ identical $6$-step downward glider cycles, and a
+$12$-step annihilation reset---and combines this with vertical translation conjugacy.
+To the best of our knowledge, this work provides the first complete proof and the first
+Lean~4 formalization of the $3 \times n$ torus periodicity conjecture.
+\end{abstract}
+
+\section{Introduction}
+
+Langton's ant, introduced by C.~G.~Langton~\cite{Langton1986}, is a two-dimensional
+reversible Turing machine on a square grid of white and black cells. On an infinite plane
+its long-term behavior famously transitions after roughly $10^4$ steps into a periodic
+$104$-step ``highway'' diagonal glider. On a finite $W \times H$ torus $\Z_W \times \Z_H$,
+reversibility forces every trajectory from any initial configuration to be purely periodic,
+yet the exact period as a function of the dimensions $(W, H)$ is highly sensitive to both
+width and initial orientation.
+
+In particular, on a torus with one fixed dimension~$3$ and one variable dimension~$n$, the
+two orthogonal starting orientations exhibit sharply different asymptotic regimes:
+\begin{itemize}
+  \item When the ant starts facing along the \emph{fixed} dimension~$3$ (equivalently, on an
+  $n \times 3$ torus starting North along height~$3$), the trajectory wraps rapidly and has
+  \emph{linear} period $96k + 16$ for $n = 3k + 1$ ($k \ge 2$), recorded as
+  \href{https://oeis.org/A386970}{OEIS A386970}~\cite{OEIS_A386970}.
+  \item When the ant starts facing along the \emph{variable} dimension~$n$ (on a $3 \times n$
+  torus starting North along height~$n$), the online torus-period compendium
+  \href{https://langtonsant.es/results.php?lang=en}{\texttt{langtonsant.es}}~\cite{LangtonsAntES}
+  records the numerical observation:
+  \begin{quote}
+    \emph{Size $3 \times n$ ($n > 1$) has period $n(3n+2)$ if $n$ is even and $2n(3n+2)$
+    if $n$ is odd.}
+  \end{quote}
+\end{itemize}
+Related finite-domain problems---such as the square $n \times n$ torus sequence
+\href{https://oeis.org/A309251}{OEIS A309251}~\cite{OEIS_A309251} and escape times from
+bounded regions~\cite{ArxivEscape2026}---exhibit irregular or chaotic growth. By contrast,
+the $3 \times n$ vertical-axis family admits a completely explicit algebraic description.
+
+To the best of our knowledge, no complete mathematical proof or machine-checked
+formalization of this $3 \times n$ quadratic periodicity law has previously appeared in the
+literature, on OEIS, or in formal mathematics repositories. In this paper we give a
+self-contained proof of the full law, together with exact grid-reset periods, sharp global
+black-cell bounds, and invariance under the mirror turn convention, and we formalize every
+theorem one-to-one in Lean~4 without \texttt{sorry} or custom axioms.
+
+\section{Formal Model and Main Results}
+
+Fix an integer $n \ge 1$. We index the $3 \times n$ torus by horizontal coordinate
+$x \in \Z_3 = \{0, 1, 2\}$ and vertical coordinate $y \in \Z_n = \{0, 1, \dots, n-1\}$.
+Directions are indexed by $d \in \Z_4 = \{0, 1, 2, 3\}$ corresponding to
+North ($0$: $\Delta y = -1$), East ($1$: $\Delta x = +1$), South ($2$: $\Delta y = +1$),
+and West ($3$: $\Delta x = -1$).
+
+\begin{definition}[Toroidal Langton's Ant]
+A \emph{state} on the $3 \times n$ torus is a quadruple $S = (g, x, y, d)$ where
+$g : \Z_n \times \Z_3 \to \{\mathrm{false}, \mathrm{true}\}$ encodes the cell colors
+($\mathrm{false} = \text{white}$, $\mathrm{true} = \text{black}$), $(x,y) \in \Z_3 \times \Z_n$
+is the ant's position, and $d \in \Z_4$ is its heading. Under the \emph{standard rule}
+$\mathrm{step}$, given $c = g(y, x)$:
+\begin{enumerate}
+  \item update the heading to $d' = (d + 1) \bmod 4$ if $c = \mathrm{false}$ (turn right on white)
+  and $d' = (d + 3) \bmod 4$ if $c = \mathrm{true}$ (turn left on black);
+  \item flip the color at $(y, x)$ to $\neg c$, leaving all other cells unchanged;
+  \item advance one cell in direction $d'$ modulo $(3, n)$.
+\end{enumerate}
+Under the \emph{mirror rule} $\mathrm{stepMirror}$, step~1 instead sets
+$d' = (d + 3) \bmod 4$ on white and $d' = (d + 1) \bmod 4$ on black.
+The initial state is $S_0 = (g_0, 0, 0, 0)$ with $g_0 \equiv \mathrm{false}$.
+We write $\bc(S) = |\{(y,x) \in \Z_n \times \Z_3 : g(y,x) = \mathrm{true}\}|$.
+\end{definition}
+
+For any shift $s \in \N$, define the vertical translation $\tau_s$ on states by
+\[
+  \tau_s(g, x, y, d) = \bigl(g^{(s)},\; x,\; (y + s) \bmod n,\; d\bigr),
+  \qquad g^{(s)}(r, c) = g\bigl((r - s) \bmod n,\, c\bigr).
+\]
+Because the transition rule is translation-invariant in $y$, $\tau_s$ commutes with
+$\mathrm{step}$ and preserves $\bc$.
+
+\begin{lemma}[Vertical Translation Conjugacy]\label{lem:trans}
+For all $n \ge 1$, $s, t \in \N$, and every state $S$ on the $3 \times n$ torus:
+\[
+  \tau_s(\mathrm{step}^t(S)) = \mathrm{step}^t(\tau_s(S)), \quad
+  \tau_{s_1}(\tau_{s_2}(S)) = \tau_{s_1 + s_2}(S), \quad
+  \bc(\tau_s(S)) = \bc(S).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $r \mapsto (r + s) \bmod n$ is a bijection on $\Z_n$ commuting with vertical steps
+$y \mapsto (y \pm 1) \bmod n$ and preserving horizontal steps and turns, a direct
+one-step check gives $\tau_s(\mathrm{step}(S)) = \mathrm{step}(\tau_s(S))$.
+Induction on $t$ yields the iterate identity, and the bijection preserves the sum of
+row black-cell counts.
+\end{proof}
+
+Define the target period function
+\[
+  P(n) =
+  \begin{cases}
+    n(3n + 2)  & \text{if } n \text{ is even},\\
+    2n(3n + 2) & \text{if } n \text{ is odd}.
+  \end{cases}
+\]
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every integer $n \ge 2$, the trajectory $S_t = \mathrm{step}^t(S_0)$ on the $3 \times n$
+torus satisfies:
+\begin{enumerate}
+  \item \textbf{First grid reset:} $S_{6n+4} = \tau_{n-2}(S_0)$, and for every
+  $1 \le t < 6n + 4$, $1 \le \bc(S_t) \le 8$ (with $\bc(S_t) \le 5$ when $n = 2$).
+  \item \textbf{Global black-cell bound:} For every $t \in \N$,
+  $\bc(S_t) \le 8$ and $\bc(S_t) < 3n$. In particular, the all-black grid is never reached.
+  \item \textbf{Exact minimal full-state period:} $S_{P(n)} = S_0$, and $S_t \neq S_0$ for all
+  $1 \le t < P(n)$.
+  \item \textbf{Mirror convention:} All three statements above hold identically for the
+  mirror trajectory $\widetilde{S}_t = \mathrm{stepMirror}^t(S_0)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Local-Window Simulation Framework}
+
+To establish Theorem~\ref{thm:main}(1) uniformly for all $n \ge 3$, we isolate the ant inside
+a vertical strip of $H \in \{2, 3\}$ consecutive rows.
+
+\begin{definition}[Local $3 \times H$ Window]
+A \emph{window state} of height $H \ge 1$ is a quadruple $w = (g_w, x_w, y_w, d_w)$ with
+$g_w : \{0, \dots, H-1\} \times \Z_3 \to \{\mathrm{false}, \mathrm{true}\}$,
+$x_w \in \Z_3$, $y_w \in \{0, \dots, H-1\}$, and $d_w \in \Z_4$.
+The partial step map $\mathrm{winStep}(w)$ applies the standard Langton rule inside the strip
+and returns $\mathrm{none}$ if a North step is taken from $y_w = 0$ or a South step is taken
+from $y_w = H - 1$; otherwise it returns $\mathrm{some}(w')$.
+We say a global state $S$ on the $3 \times n$ torus \emph{matches} $w$ at base row
+$\mathrm{base} \in \N$, written $\mathrm{WinMatch}(\mathrm{base}, S, w)$, if
+$S.x = w.x$, $S.y \equiv \mathrm{base} + w.y \pmod n$, $S.d = w.d$, and
+$S.g((\mathrm{base} + i) \bmod n, c) = w.g(i, c)$ for all $0 \le i < H$ and $c \in \Z_3$.
+\end{definition}
+
+\begin{proposition}[Window Soundness and Black-Cell Decomposition]\label{prop:win}
+Suppose $H \le n$, $\mathrm{WinMatch}(\mathrm{base}, S, w)$, and iterating $\mathrm{winStep}$
+for $K$ steps from $w$ succeeds without exiting the window, producing states $w_1, \dots, w_K$.
+Let $B_{\mathrm{out}}$ be the number of black cells of $S$ strictly outside the $H$ rows
+$\{(\mathrm{base} + i) \bmod n : 0 \le i < H\}$. Then:
+\begin{enumerate}
+  \item For every $1 \le t \le K$, $\mathrm{WinMatch}(\mathrm{base}, \mathrm{step}^t(S), w_t)$;
+  \item Every cell outside those $H$ rows is unchanged across all $K$ steps;
+  \item For every $1 \le t \le K$, $\bc(\mathrm{step}^t(S)) = \bc(w_t) + B_{\mathrm{out}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $H \le n$, the map $i \mapsto (\mathrm{base} + i) \bmod n$ is injective on
+$\{0, \dots, H-1\}$. Because $\mathrm{winStep}$ never exits $\{0, \dots, H-1\}$ vertically,
+each flip occurs at a row inside the window and leaves all exterior rows untouched.
+The injectivity of the row embedding guarantees both exact agreement of cell flips inside
+the window and the disjoint partition $\bc(S_t) = \bc(w_t) + B_{\mathrm{out}}$.
+Induction on $K$ completes the proof.
+\end{proof}
+
+\section{Three-Phase Reset Proof}
+
+We represent a row $(g(r,0), g(r,1), g(r,2))$ as a $3$-bit string in $\{0,1\}^3$, writing
+$\mathtt{000} = (0,0,0)$, $\mathtt{101} = (1,0,1)$, and $\mathtt{110} = (1,1,0)$.
+
+\subsection{Base Case \texorpdfstring{$n = 2$}{n = 2}}
+On the $3 \times 2$ torus, direct $16$-step evaluation from $S_0$ shows
+$\mathrm{step}^{16}(S_0) = S_0 = \tau_0(S_0)$ and $1 \le \bc(S_t) \le 5 < 6$ for all
+$1 \le t \le 15$. Since $6 \cdot 2 + 4 = 16 = 2(3 \cdot 2 + 2)$, parts~(1)--(3) of
+Theorem~\ref{thm:main} hold immediately for $n = 2$.
+
+\subsection{Three-Phase Decomposition for \texorpdfstring{$n \ge 3$}{n >= 3}}
+For $n \ge 3$ and $1 \le r \le n - 2$, define the \emph{glider state} $G_n(r)$ on the
+$3 \times n$ torus to have ant at $(x, y, d) = (2, r, 2)$ (facing South) and non-zero rows
+\[
+  \text{row } (n-1) = \mathtt{101}, \qquad
+  \text{row } 0 = \mathtt{110}, \qquad
+  \text{row } r = \mathtt{110},
+\]
+with all other rows equal to $\mathtt{000}$. Notice that when $r \in \{1, \dots, n-2\}$ the
+three indices $0, r, n-1$ are pairwise distinct, so $G_n(r)$ has exactly $2 + 2 + 2 = 6$
+black cells.
+
+\begin{lemma}[Three-Phase Window Runs]\label{lem:phases}
+The following three finite local-window executions succeed without exiting their windows:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Phase & $H$ & $K$ & Initial window & Final window & $\bc(w_t)$ & $B_{\mathrm{out}}$ \\
+\midrule
+1 (startup) & $3$ & $10$ &
+  $[\mathtt{000},\mathtt{000},\mathtt{000}],(0,1,0)$ &
+  $[\mathtt{101},\mathtt{110},\mathtt{110}],(2,2,2)$ &
+  $[1,7]$ & $0$ \\
+2 (glider) & $2$ & $6$ &
+  $[\mathtt{110},\mathtt{000}],(2,0,2)$ &
+  $[\mathtt{000},\mathtt{110}],(2,1,2)$ &
+  $[2,4]$ & $4$ \\
+3 (reset) & $3$ & $12$ &
+  $[\mathtt{110},\mathtt{101},\mathtt{110}],(2,0,2)$ &
+  $[\mathtt{000},\mathtt{000},\mathtt{000}],(0,0,0)$ &
+  $[1,7]$ ($t{<}12$), $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+Each phase is a fixed finite computation of $10$, $6$, and $12$ steps respectively on a
+$3 \times 3$ or $3 \times 2$ window, independent of $n$. In our Lean~4 formalization, all
+three executions and their step-by-step black-cell bounds are verified directly by kernel
+reduction (\texttt{decide}) in \texttt{phase1\_win}, \texttt{phase2\_win}, and
+\texttt{phase3\_win}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+For $n = 2$ this is the base case above. For $n \ge 3$, apply Proposition~\ref{prop:win} to
+the three phases of Lemma~\ref{lem:phases}:
+\begin{enumerate}
+  \item \textbf{Phase~1 ($t = 0 \to 10$):} Embed $w_1$ at $\mathrm{base} = n - 1$ (covering
+  rows $n-1, 0, 1$). Since $S_0$ has $B_{\mathrm{out}} = 0$, we obtain
+  $\mathrm{step}^{10}(S_0) = G_n(1)$ and $1 \le \bc(S_t) \le 7 \le 8$ for $1 \le t \le 10$.
+  \item \textbf{Phase~2 ($t = 10 \to 6n - 8$):} For each $r \in \{1, \dots, n-3\}$ (empty when
+  $n = 3$), embed $w_2$ at $\mathrm{base} = r$ (covering rows $r, r+1$). The exterior rows
+  contain exactly row $n-1 = \mathtt{101}$ and row $0 = \mathtt{110}$, giving
+  $B_{\mathrm{out}} = 4$. Thus $\mathrm{step}^6(G_n(r)) = G_n(r+1)$ with
+  $6 \le \bc(S_t) \le 8$ throughout the $6$ steps. Iterating $n - 3$ times yields
+  $\mathrm{step}^{6n - 8}(S_0) = G_n(n - 2)$ with $1 \le \bc(S_t) \le 8$ for
+  $10 < t \le 6n - 8$.
+  \item \textbf{Phase~3 ($t = 6n - 8 \to 6n + 4$):} Embed $w_3$ at $\mathrm{base} = n - 2$
+  (covering rows $n-2, n-1, 0$). All exterior rows of $G_n(n-2)$ are $\mathtt{000}$, so
+  $B_{\mathrm{out}} = 0$. After $12$ steps the grid is all-white and the ant stands at
+  $(0, n-2, 0)$, which is precisely $\tau_{n-2}(S_0)$, with $1 \le \bc(S_t) \le 7 \le 8$ for
+  all $1 \le t' \le 11$.
+\end{enumerate}
+Summing the phase lengths gives $10 + 6(n - 3) + 12 = 6n + 4$.
+\end{proof}
+
+\section{Exact Full-State Period, Global Bounds, and Mirror Symmetry}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2) and (3)]
+By Lemma~\ref{lem:trans} and Theorem~\ref{thm:main}(1), induction on $q \in \N$ yields
+\begin{equation}\label{eq:block}
+  \mathrm{step}^{q(6n+4)}(S_0) = \tau_{q(n-2)}(S_0)
+  = \bigl(g_0,\; 0,\; (q(n-2)) \bmod n,\; 0\bigr).
+\end{equation}
+For any $t \in \N$, write $t = q(6n+4) + r$ with $0 \le r < 6n + 4$. By
+Lemma~\ref{lem:trans} and~\eqref{eq:block},
+\begin{align*}
+  \bc(S_t) &= \bc\bigl(\mathrm{step}^r(\tau_{q(n-2)}(S_0))\bigr) \\
+           &= \bc\bigl(\tau_{q(n-2)}(\mathrm{step}^r(S_0))\bigr) = \bc(S_r).
+\end{align*}
+If $r = 0$, then $\bc(S_t) = 0$. If $1 \le r < 6n + 4$, then Theorem~\ref{thm:main}(1) gives
+$1 \le \bc(S_t) \le 5 < 6$ when $n = 2$ and $1 \le \bc(S_t) \le 8 < 9 \le 3n$ when $n \ge 3$.
+This proves Theorem~\ref{thm:main}(2).
+
+For minimality of the full-state period, set
+\[
+  q_0 =
+  \begin{cases}
+    n/2 & \text{if } n \text{ is even},\\
+    n   & \text{if } n \text{ is odd},
+  \end{cases}
+  \qquad\text{so that}\qquad
+  P(n) = q_0(6n + 4).
+\]
+If $n = 2m$ is even, then $q_0(n - 2) = m(2m - 2) = (m - 1)n \equiv 0 \pmod n$; if $n$ is
+odd, then $q_0(n - 2) = n(n - 2) \equiv 0 \pmod n$. Hence~\eqref{eq:block} gives
+$S_{P(n)} = S_0$.
+
+Conversely, suppose $1 \le t < P(n)$ satisfies $S_t = S_0$, and write $t = q(6n+4) + r$ with
+$0 \le r < 6n + 4$. Since $\bc(S_r) = \bc(S_t) = \bc(S_0) = 0$, Theorem~\ref{thm:main}(1)
+forces $r = 0$, whence $1 \le q < q_0$. Comparing the $y$-coordinates of
+$S_{q(6n+4)} = \tau_{q(n-2)}(S_0)$ and $S_0$ gives $n \mid q(n - 2)$, and since
+$q(n - 2) + 2q = qn$, we obtain $n \mid 2q$.
+\begin{itemize}
+  \item If $n$ is even, then $q < n/2$ implies $0 < 2q < n$, contradicting $n \mid 2q$.
+  \item If $n$ is odd, then $\gcd(n, 2) = 1$ implies $n \mid q$, contradicting $1 \le q < n$.
+\end{itemize}
+Therefore $P(n)$ is the exact minimal full-state period of $S_t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(4)]
+Define the horizontal reflection $\Phi(g, x, y, d) = ((r, c) \mapsto g(r, (-c) \bmod 3),\;
+(-x) \bmod 3,\; y,\; (-d) \bmod 4)$. A direct check on $\Z_3 \times \Z_4$ shows that
+$\Phi$ is an involution fixing $S_0$, preserving $\bc$, and conjugating the standard step
+to the mirror step: $\Phi(\mathrm{step}(S)) = \mathrm{stepMirror}(\Phi(S))$.
+Hence $\widetilde{S}_t = \Phi(S_t)$ for all $t \in \N$, transferring all three properties
+directly from $S_t$ to $\widetilde{S}_t$.
+\end{proof}
+
+\section{Small Values and Lean~4 Formalization}
+
+Table~\ref{tab:values} compares our theorem against the tabulated values on
+\href{https://langtonsant.es/results.php?lang=en}{\texttt{langtonsant.es}}~\cite{LangtonsAntES}
+for $2 \le n \le 12$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrr|rrrrr@{}}
+\toprule
+$n$ & $6n+4$ & $\max_t \bc$ & $q_0$ & $P(n)$ & $n$ & $6n+4$ & $\max_t \bc$ & $q_0$ & $P(n)$ \\
+\midrule
+$2$ & $16$ & $5$ & $1$ & $16$  & $8$  & $52$ & $8$ & $4$  & $208$ \\
+$3$ & $22$ & $7$ & $3$ & $66$  & $9$  & $58$ & $8$ & $9$  & $522$ \\
+$4$ & $28$ & $8$ & $2$ & $56$  & $10$ & $64$ & $8$ & $5$  & $320$ \\
+$5$ & $34$ & $8$ & $5$ & $170$ & $11$ & $70$ & $8$ & $11$ & $770$ \\
+$6$ & $40$ & $8$ & $3$ & $120$ & $12$ & $76$ & $8$ & $6$  & $456$ \\
+$7$ & $46$ & $8$ & $7$ & $322$ &      &      &     &      &       \\
+\bottomrule
+\end{tabular}
+\caption{Grid-reset period $6n+4$, peak black-cell count, block multiplier $q_0 = n/\gcd(n,2)$,
+and exact full-state period $P(n)$ for $2 \le n \le 12$, matching
+\href{https://langtonsant.es/results.php?lang=en}{\texttt{langtonsant.es}}.}
+\label{tab:values}
+\end{table}
+
+Every claim in Theorem~\ref{thm:main} has been formally verified in Lean~4 (file
+\texttt{LangtonTorus3xn.lean}, $1{,}200$ lines, Mathlib~v4.33.1) with zero \texttt{sorry}
+and zero compiler warnings. Table~\ref{tab:lean} summarizes the one-to-one correspondence
+between the paper and the Lean~4 module; \texttt{\#print axioms} confirms that all four
+exported theorems depend solely on the standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Paper Result & Lean~4 Theorem(s) & Verified Statement \\
+\midrule
+Lemma~\ref{lem:trans} & \texttt{transState\_iter}, \texttt{blackCount\_transState} &
+  Vertical translation conjugacy and $\bc$ invariance \\
+Prop.~\ref{prop:win} & \texttt{runWin\_sound}, \texttt{winCheckBounds\_sound} &
+  $3 \times H$ window embedding and black-cell split \\
+Thm.~\ref{thm:main}(1) & \texttt{first\_reset\_3xn} &
+  $S_{6n+4} = \tau_{n-2}(S_0)$ and $1 \le \bc(S_t) \le 8$ ($1 \le t < 6n+4$) \\
+Thm.~\ref{thm:main}(2) & \texttt{blackCount\_le\_8} &
+  $\bc(S_t) \le 8$ and $\bc(S_t) < 3n$ for all $n \ge 2, t \in \N$ \\
+Thm.~\ref{thm:main}(3) & \texttt{period\_3xn} &
+  Exact minimal full-state period $P(n)$ under \texttt{step} \\
+Thm.~\ref{thm:main}(4) & \texttt{period\_3xn\_mirror} &
+  Exact reset, bound, and minimal period under \texttt{stepMirror} \\
+\bottomrule
+\end{tabular}
+\caption{One-to-one correspondence between paper results and Lean~4 theorems in
+\texttt{LangtonTorus3xn.lean}.}
+\label{tab:lean}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{Langton1986}
+C.~G.~Langton,
+\emph{Studying artificial life with cellular automata},
+Physica D: Nonlinear Phenomena \textbf{22} (1986), no.~1--3, 120--149.
+\href{https://doi.org/10.1016/0167-2789(86)90237-X}{doi:10.1016/0167-2789(86)90237-X}.
+
+\bibitem{LangtonsAntES}
+Langton's Ant Torus Periodicity Results,
+\href{https://langtonsant.es/results.php?lang=en}{\texttt{https://langtonsant.es/results.php?lang=en}},
+accessed November~2026.
+
+\bibitem{OEIS_A386970}
+OEIS Foundation Inc.,
+\emph{Entry A386970: Period of Langton's ant on an $n \times 3$ torus},
+The On-Line Encyclopedia of Integer Sequences,
+\href{https://oeis.org/A386970}{\texttt{https://oeis.org/A386970}}.
+
+\bibitem{OEIS_A309251}
+OEIS Foundation Inc.,
+\emph{Entry A309251: Period of Langton's ant on an $n \times n$ torus},
+The On-Line Encyclopedia of Integer Sequences,
+\href{https://oeis.org/A309251}{\texttt{https://oeis.org/A309251}}.
+
+\bibitem{ArxivEscape2026}
+On the escape time of Langton's ant on bounded grids,
+\href{https://arxiv.org/abs/2606.26677}{\texttt{arXiv:2606.26677}} (2026).
+
+\end{thebibliography}
+
+\end{document}

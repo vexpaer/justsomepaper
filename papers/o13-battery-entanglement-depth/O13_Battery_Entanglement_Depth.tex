@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title{Complete Proof and Lean~4 Formalization of the Entanglement-Depth Speed Frontier for Complete Quantum Battery Charging (Open Quantum Problem O13)}
+\author{Ximing Wang\\\texttt{vexpaer@gmail.com}}
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We provide a complete, self-contained mathematical proof and a zero-\texttt{sorry} Lean~4 formalization settling Open Quantum Problem~O13 from the catalog \emph{Open Problems in Quantum Mechanics for AI Agents}: the universal entanglement-depth lower bound $\Ent[U] \ge \lceil N \eta^2 \rceil$ for complete charging of an $N$-qubit quantum battery under a time-independent Hamiltonian, conjectured by Shi, Gan, Zhang, Wang, and Yang (\href{https://arxiv.org/abs/2503.02667}{arXiv:2503.02667}, Eq.~(6)), together with the exact integer staircase frontier $\eta_{\max}(k) = \lceil N/k \rceil^{-1/2}$ and $\Ent[U] \ge \lceil N / \lfloor \eta^{-2} \rfloor \rceil$ announced by Sun, Lu, and Jin (\href{https://arxiv.org/abs/2605.16935v1}{arXiv:2605.16935v1}). In particular, we supply complete, publicly verifiable proofs of both steps left to unpublished supplemental material in Sun--Lu--Jin: (i) the fixed-partition reduction for time-independent unitary orbits, proved via a block-swap $2\times 2$ minor characterization and the identity theorem for entire exponential sums; and (ii) the spectral product factorization theorem, which proves that any analytic product orbit has pairwise orthogonal block eigencomponents, yielding exact additivity of both the cyclic-subspace Margolus--Levitin energy and the energy variance, and hence $\tau_{\mathrm{ML}}/T \le 1/m \le 1/\sqrt{m}$ and $\tau_{\mathrm{MT}}/T \le 1/\sqrt{m}$ for $m \ge \lceil N/k \rceil$ blocks. We also formalize the balanced cluster-flip sharpness construction attaining $\eta = \lceil N/k \rceil^{-1/2}$ for all $1 \le k \le N$. All theorems are machine-checked in Lean~4.33.1 with Mathlib (commit \texttt{0df444a360ea}), using only the standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{abstract}
+
+\section{Problem Statement and Literature Placement}
+
+\subsection{Official Target (Open Quantum Problem O13)}
+Consider a closed $N$-qubit quantum battery ($N \ge 1$) with Hilbert space $\mathcal{H} = (\mathbb{C}^2)^{\otimes N}$ and battery Hamiltonian $H_b = \sum_{j=1}^N \sigma_j^z$, initialized in the empty state $\ket{\psi(0)} = \ket{\downarrow}^{\otimes N}$. A time-independent Hermitian charging Hamiltonian $H_c$ on $\mathcal{H}$ generates the unitary orbit
+\[
+\ket{\psi(t)} = e^{-i H_c t} \ket{\psi(0)}, \qquad t \in \mathbb{R},
+\]
+which achieves \emph{complete charging} at time $T > 0$ if
+\[
+\ket{\psi(T)} = e^{i\theta} \ket{\uparrow}^{\otimes N} \qquad \text{for some } \theta \in \mathbb{R}.
+\]
+Let $E_0 := \min \spec(H_c)$ be the global ground-state energy of $H_c$, let
+\[
+E_c := \bra{\psi(0)} (H_c - E_0 I) \ket{\psi(0)}
+\]
+be the initial energy above $E_0$, and let $\Delta H_c := \sqrt{\bra{\psi(0)} H_c^2 \ket{\psi(0)} - \bra{\psi(0)} H_c \ket{\psi(0)}^2}$ be the initial energy standard deviation. The unified quantum speed limit (QSL) time and normalized charging rate are
+\[
+\tau_{\mathrm{QSL}} := \max\left\{ \frac{\pi}{2 \Delta H_c},\; \frac{\pi}{2 E_c} \right\}, \qquad \eta := \frac{\tau_{\mathrm{QSL}}}{T}.
+\]
+A pure $N$-qubit state $\ket{\psi}$ has \emph{entanglement depth} at most $k$ ($\Ent(\ket{\psi}) \le k$, following S\o{}rensen and M\o{}lmer~\cite{SorensenMolmer2001}) if there exists a partition $\Pi = \{B_1, \dots, B_m\}$ of $\{1,\dots,N\}$ into nonempty pairwise-disjoint blocks with $|B_\alpha| \le k$ for every $\alpha \in \{1,\dots,m\}$ such that $\ket{\psi} = \bigotimes_{\alpha=1}^m \ket{\phi_\alpha}_{B_\alpha}$. The trajectory entanglement depth is $\Ent[U] := \max_{0 \le t \le T} \Ent(\ket{\psi(t)})$.
+
+\medskip
+\noindent\textbf{Conjecture (Open Quantum Problem O13; Shi et al.~\cite{Shi2025}, Eq.~(6)).}
+\emph{For every $N \ge 1$ and every time-independent Hermitian Hamiltonian $H_c$ achieving complete charging at time $T > 0$,}
+\begin{equation}\label{eq:o13}
+\Ent[U] \ge \lceil N \eta^2 \rceil.
+\end{equation}
+
+\subsection{Relation to Prior Work and Literature Audit}
+Shi, Gan, Zhang, Wang, and Yang~\cite{Shi2025} proposed \eqref{eq:o13} and proved it in three regimes: QSL-saturating evolutions ($\eta = 1 \Rightarrow \Ent[U] = N$), fully parallel charging, and $\mathrm{SU}(2)$ charging schemes (where $\lceil N/d \rceil$ at $\eta = 1/\sqrt{d}$ is tight).
+
+Subsequently, Sun, Lu, and Jin~\cite{SunLuJin2026} (v1, May~16, 2026) introduced the cyclic-subspace Margolus--Levitin energy
+\[
+E_{\mathcal{K}} := \bra{\psi(0)} (H_c - E_{\min}^{\mathcal{K}} I) \ket{\psi(0)}, \qquad E_{\min}^{\mathcal{K}} := \min \spec(H_c|_{\mathcal{K}}),
+\]
+where $\mathcal{K} = \operatorname{span}\{e^{-i H_c t}\ket{\psi(0)} : t \in \mathbb{R}\}$ is the cyclic subspace generated by the orbit, yielding the sharper rate $\eta_{\mathcal{K}} := \max\{\pi/(2\Delta H_c), \pi/(2 E_{\mathcal{K}})\}/T \ge \eta$. They announced the exact integer staircase frontier
+\begin{equation}\label{eq:frontier}
+\eta_{\mathcal{K},\max}(k) = \frac{1}{\sqrt{\lceil N/k \rceil}}, \qquad \Ent[U] \ge \left\lceil \frac{N}{\lfloor \eta_{\mathcal{K}}^{-2} \rfloor} \right\rceil \ge \lceil N \eta_{\mathcal{K}}^2 \rceil \ge \lceil N \eta^2 \rceil,
+\end{equation}
+saturated by balanced cluster-flip evolutions. However, as recorded on the official O13 catalog page (\href{https://openquantumproblems.com/p/O13}{openquantumproblems.com/p/O13}, reviewed 2026-11-16), the five-page v1 arXiv posting of~\cite{SunLuJin2026} provides only a proof sketch and defers both the fixed-partition lemma and the Margolus--Levitin branch bound $\tau_{\mathrm{ML}}^{\mathcal{K}}/T \le 1/m$ to a Supplemental Material that is not publicly available on arXiv. Consequently, O13 remained open as a publicly checkable result.
+
+\medskip
+\noindent\textbf{Literature Search Scope.} Before finalizing this work (November~28, 2026), we audited: (1) the official O13 problem page (\url{https://openquantumproblems.com/p/O13}) and full catalog repository \texttt{jpbruneton/open\_quantum\_problems}; (2) all 32 open and closed GitHub issues and pull requests (\#1--\#33) and all dated review logs in \texttt{docs/reviews/} through \texttt{2026-11-27-literature-update.md}; (3) arXiv, Zenodo, GitHub, and MathDB for \texttt{2503.02667}, \texttt{2605.16935}, and related quantum battery speed-limit formalizations. No other complete public proof or Lean~4 formalization of O13 was found. \emph{To the best of our knowledge, this work provides the first publicly verifiable, self-contained proof and complete Lean~4 formalization of Open Quantum Problem~O13 and the exact entanglement-depth speed frontier \eqref{eq:frontier}.}
+
+\section{Overview of the Proof}
+Rather than relying on Baire category theory, Fubini--Study Riemannian geometry, or Minkowski's integral inequality, our proof is completely algebraic and elementary:
+\begin{enumerate}
+    \item \textbf{Block-Swap Minor Characterization (Lemma~\ref{lem:swap}):} A nonzero $N$-qubit state $\ket{\psi}$ is a product state across a partition $\Pi = \{B_1,\dots,B_m\}$ ($m \ge 1$) if and only if all block-swap $2\times 2$ minors $\psi(x)\psi(y) - \psi(\mathrm{swap}_\alpha(x,y))\psi(\mathrm{swap}_\alpha(y,x))$ vanish.
+    \item \textbf{Fixed-Partition and Lowest-Eigencomponent Product Theorem (Theorem~\ref{thm:fixed}):} Because there are finitely many partitions of $\{1,\dots,N\}$ into blocks of size $\le k$ and $[0,T]$ is infinite, one partition $\Pi$ holds on an infinite subset $A \subseteq [0,T]$. Each block-swap minor is an entire exponential sum; by Bolzano--Weierstrass and the identity theorem, it vanishes on all of $\mathbb{C}$. Thus $\ket{\psi(t)}$ is product across $\Pi$ for all $t \in \mathbb{R}$, and taking $z = -i\tau$ with $\tau \to +\infty$ forces the lowest populated eigencomponent $\ket{v_{\min}}$ to be product across $\Pi$ as well.
+    \item \textbf{Spectral Product Factorization (Theorem~\ref{thm:factor}):} Contracting $\ket{\psi(t)}$ against the complementary factors of $\ket{v_{\min}}$ produces explicit block exponential sums $f_\alpha(t) = \sum_{\lambda \in S} e^{-i(\lambda - \lambda_{\min}) t} w_{\alpha,\lambda}$ whose tensor product is $p_1^{m-1} e^{i\lambda_{\min} t} \ket{\psi(t)}$. Hence $\prod_{\alpha=1}^m \braket{f_\alpha(t)}{f_\alpha(t+s)}$ is independent of $t$. For small $|s|$, an asymptotic frequency-extremum argument (Lemma~\ref{lem:prodconst}) forces every factor $\braket{f_\alpha(t)}{f_\alpha(t+s)}$ to be independent of $t$, which by linear independence of exponentials forces $\braket{w_{\alpha,\lambda}}{w_{\alpha,\lambda'}} = 0$ for all $\lambda \ne \lambda'$.
+    \item \textbf{Exact Additivity and Scalar QSLs (Theorems~\ref{thm:cyclic}--\ref{thm:global}):} Normalizing $q_\alpha(\lambda) := \|w_{\alpha,\lambda}\|^2 / \sum_{\lambda'} \|w_{\alpha,\lambda'}\|^2$ yields $m$ probability distributions on the nonnegative shifted spectrum $\omega_\lambda = \lambda - \lambda_{\min} \ge 0$ whose product of characteristic functions equals the global survival amplitude $\braket{\psi(0)}{e^{-i(H_c - \lambda_{\min} I)s}\psi(0)}$. Differentiating once and twice at $s=0$ yields exact additivity of both $E_{\mathcal{K}}$ and $(\Delta H_c)^2$. Complete charging forces $\sum_{\lambda \in S} q_\alpha(\lambda) e^{-i\omega_\lambda T} = 0$ on every block $\alpha$; applying elementary discrete Margolus--Levitin and Mandelstam--Tamm bounds (Proposition~\ref{prop:qsl}) to each block yields $E_{\mathcal{K}} \ge m\pi/(2T)$ and $(\Delta H_c)^2 \ge m(\pi/(2T))^2$, completing the proof.
+    \item \textbf{Sharpness (Theorem~\ref{thm:sharp}):} Partitioning $\{1,\dots,N\}$ into $m = \lceil N/k \rceil$ blocks via $i \mapsto i \bmod m$ and applying $H_m = \frac{\pi}{2T} \sum_{\alpha=1}^m X_\alpha$ achieves $\eta = \eta_{\mathcal{K}} = 1/\sqrt{m}$ with $\Ent[U] \le k$, verified via ODE uniqueness for the Schr\"odinger equation.
+\end{enumerate}
+
+\section{Complete Mathematical Proofs}
+
+\subsection{Discrete Scalar Quantum Speed Limits}
+
+\begin{lemma}[Margolus--Levitin Trigonometric Inequality; Lean: \texttt{cos\_ge\_margolus\_levitin}]\label{lem:mltrig}
+For all $x \ge 0$,
+\[
+\cos x \ge 1 - \frac{2}{\pi}(x + \sin x).
+\]
+\end{lemma}
+\begin{proof}
+We split $[0,\infty)$ into three intervals.
+\begin{itemize}
+    \item For $x \ge \pi$: the function $t \mapsto t + \sin t$ has derivative $1 + \cos t \ge 0$, so $x + \sin x \ge \pi + \sin \pi = \pi$, whence $1 - \frac{2}{\pi}(x + \sin x) \le -1 \le \cos x$.
+    \item For $x \in [0, \pi/2]$: let $f(t) = \cos t - 1 + \frac{2}{\pi}(t + \sin t)$. Then $f''(t) = -\cos t - \frac{2}{\pi}\sin t \le 0$ on $[0,\pi/2]$, so $f$ is concave on $[0,\pi/2]$. Since $f(0) = 0$ and $f(\pi/2) = 2/\pi > 0$, $f(x) \ge 0$.
+    \item For $x \in (\pi/2, \pi)$: set $u = \pi - x \in (0, \pi/2)$ and $k(u) = f(\pi - u) = 1 - \cos u + \frac{2}{\pi}(\sin u - u)$. Using $\sin u = 2\sin(u/2)\cos(u/2)$ and $1 - \cos u = 2\sin^2(u/2)$, we have
+    \[
+    k'(u) = 2\sin(u/2)\left(\cos(u/2) - \frac{2}{\pi}\sin(u/2)\right) \ge 0
+    \]
+    on $[0,\pi/2]$, because $0 \le u/2 \le \pi/4$ implies $0 \le \sin(u/2) \le \cos(u/2)$ and $2/\pi \le 1$. Thus $k(u) \ge k(0) = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Discrete QSL Bounds; Lean: \texttt{margolus\_levitin\_discrete}, \texttt{mandelstam\_tamm\_discrete}]\label{prop:qsl}
+Let $\iota$ be a finite index set, $q : \iota \to [0,\infty)$ with $\sum_{i \in \iota} q_i = 1$, $\omega : \iota \to \mathbb{R}$, and $T > 0$ such that $\sum_{i \in \iota} q_i e^{-i \omega_i T} = 0$.
+\begin{enumerate}
+    \item[(a)] If $\omega_i \ge 0$ for all $i \in \iota$, then $\sum_{i \in \iota} q_i \omega_i \ge \frac{\pi}{2T}$.
+    \item[(b)] With $\mu := \sum_{i \in \iota} q_i \omega_i$, we have $\sum_{i \in \iota} q_i (\omega_i - \mu)^2 \ge \left(\frac{\pi}{2T}\right)^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Taking real and imaginary parts of $\sum_i q_i e^{-i\omega_i T} = 0$ gives $\sum_i q_i \cos(\omega_i T) = 0$ and $\sum_i q_i \sin(\omega_i T) = 0$. Summing $q_i \cos(\omega_i T) \ge q_i \big(1 - \frac{2}{\pi}(\omega_i T + \sin(\omega_i T))\big)$ (Lemma~\ref{lem:mltrig}) over $i$ yields $0 \ge 1 - \frac{2T}{\pi}\sum_i q_i \omega_i$.
+
+(b) Let $a(t) := \sum_i q_i e^{-i\omega_i t}$, $p(t) := |a(t)|^2$, and $\sigma := \sqrt{\sum_i q_i (\omega_i - \mu)^2}$. Then $p(0)=1$, $p(T)=0$, and $p'(t) = 2\operatorname{Re}(\overline{a(t)} a'(t))$. Since $\operatorname{Re}(\overline{a(t)} (-i\mu a(t))) = 0$ and $\sum_i q_i (\omega_i - \mu) = 0$, we have
+\[
+p'(t) = 2\operatorname{Re}\!\left(\overline{a(t)} \cdot (-i) \sum_i q_i (\omega_i - \mu)\big(e^{-i\omega_i t} - a(t)\big)\right).
+\]
+Since $\sum_i q_i |e^{-i\omega_i t} - a(t)|^2 = 1 - |a(t)|^2 = 1 - p(t)$, Cauchy--Schwarz gives $|p'(t)| \le 2\sigma \sqrt{p(t)(1 - p(t))}$. For any $\varepsilon \in (0, 1/4)$, let $t_2 := \inf\{t \in [0,T] : p(t) \le \varepsilon\}$ and $t_1 := \sup\{t \in [0, t_2] : p(t) \ge 1 - \varepsilon\}$. Then $0 \le t_1 < t_2 \le T$, $p(t_1) = 1 - \varepsilon$, $p(t_2) = \varepsilon$, and $\varepsilon < p(t) < 1 - \varepsilon$ on $(t_1, t_2)$. Applying the mean value theorem to $g(t) := \arccos(2p(t) - 1)$ on $[t_1, t_2]$ gives
+\[
+\arccos(2\varepsilon - 1) - \arccos(1 - 2\varepsilon) = g(t_2) - g(t_1) = \frac{-2 p'(c)}{\sqrt{1 - (2p(c)-1)^2}}(t_2 - t_1) \le 2\sigma (t_2 - t_1) \le 2\sigma T.
+\]
+Letting $\varepsilon \to 0^+$ yields $\pi \le 2\sigma T$, hence $\sigma^2 \ge (\pi/(2T))^2$.
+\end{proof}
+
+\subsection{Exponential Polynomials and Fixed-Partition Theorem}
+
+\begin{lemma}[Product of Exponential Polynomials; Lean: \texttt{exp\_poly\_prod\_const\_implies\_card\_eq\_one}]\label{lem:prodconst}
+Let $F_1,\dots,F_m \subset \mathbb{R}$ be finite sets and $a_{\alpha,\nu} \in \mathbb{C} \setminus \{0\}$ for $\nu \in F_\alpha$. If $\prod_{\alpha=1}^m \big(\sum_{\nu \in F_\alpha} a_{\alpha,\nu} e^{i\nu t}\big) = C \ne 0$ for all $t \in \mathbb{R}$, then $|F_\alpha| = 1$ for every $\alpha \in \{1,\dots,m\}$.
+\end{lemma}
+\begin{proof}
+Each $F_\alpha$ is nonempty since $C \ne 0$. By the identity theorem for entire functions, the identity extends to all $z \in \mathbb{C}$. Let $\nu_\alpha^+ := \max F_\alpha$ and $\nu_\alpha^- := \min F_\alpha$. Setting $z = -i\tau$ ($\tau \to +\infty$), we have $e^{-\nu_\alpha^+ \tau} \sum_{\nu \in F_\alpha} a_{\alpha,\nu} e^{\nu \tau} \to a_{\alpha,\nu_\alpha^+} \ne 0$, so
+\[
+e^{-\left(\sum_\alpha \nu_\alpha^+\right)\tau} C \xrightarrow{\tau \to +\infty} \prod_{\alpha=1}^m a_{\alpha,\nu_\alpha^+} \ne 0,
+\]
+forcing $\sum_\alpha \nu_\alpha^+ = 0$. Similarly, setting $z = +i\tau$ ($\tau \to +\infty$) forces $\sum_\alpha \nu_\alpha^- = 0$. Thus $\sum_\alpha (\nu_\alpha^+ - \nu_\alpha^-) = 0$ with each term nonnegative, so $\nu_\alpha^+ = \nu_\alpha^-$ and $|F_\alpha| = 1$ for all $\alpha$.
+\end{proof}
+
+For a partition $\Pi = \{B_1,\dots,B_m\}$ of $\{1,\dots,N\}$ and computational basis bitstrings $x, y \in \{0,1\}^N$, let $\mathrm{swap}_\alpha(x,y) \in \{0,1\}^N$ agree with $x$ on $B_\alpha$ and with $y$ outside $B_\alpha$.
+
+\begin{lemma}[Block-Swap Minor Characterization; Lean: \texttt{isProductAcross\_of\_swap\_minor}]\label{lem:swap}
+Let $\Pi = \{B_1,\dots,B_m\}$ ($m \ge 1$) be a partition of $\{1,\dots,N\}$ and $\psi \in (\mathbb{C}^2)^{\otimes N}$ be nonzero. Then $\psi$ is a product state across $\Pi$ if and only if
+\[
+\psi(x)\psi(y) - \psi(\mathrm{swap}_\alpha(x,y))\psi(\mathrm{swap}_\alpha(y,x)) = 0 \qquad \forall \alpha \in \{1,\dots,m\},\; \forall x, y \in \{0,1\}^N.
+\]
+\end{lemma}
+\begin{proof}
+Necessity is immediate from factoring the product over blocks. Conversely, fix $x_0$ with $\psi(x_0) \ne 0$. For any $x \in \{0,1\}^N$ and $0 \le r \le m$, define the hybrid string $h_r(x)$ agreeing with $x$ on $\bigcup_{\alpha < r} B_\alpha$ and with $x_0$ elsewhere. Induction on $r$ using the minor relation at block $r$ for $(h_{r+1}(x), x_0)$ yields
+\[
+\psi(x) \psi(x_0)^m = \psi(x_0) \prod_{\alpha=1}^m \psi(\mathrm{swap}_\alpha(x, x_0)).
+\]
+Since $\mathrm{swap}_\alpha(x, x_0)$ depends only on $x|_{B_\alpha}$ and $\psi(x_0) \ne 0$, dividing by $\psi(x_0)^m$ exhibits $\psi$ as a product state across $\Pi$.
+\end{proof}
+
+\begin{theorem}[Fixed-Partition and Lowest-Eigencomponent Product Theorem; Lean: \texttt{fixed\_partition\_and\_lowest\_product}]\label{thm:fixed}
+Let $N \ge 1$, $k \ge 1$, $T > 0$, and $\psi(t) = \sum_{\lambda \in S} e^{-i\lambda t} v_\lambda$ be a finite exponential-sum orbit with $S \subset \mathbb{R}$ finite nonempty, $\psi(t) \ne 0$ for all $t \in \mathbb{R}$, and $v_{\lambda_{\min}} \ne 0$ at $\lambda_{\min} = \min S$. If $\Ent(\psi(t)) \le k$ for all $t \in [0,T]$, then there exists a single partition $\Pi = \{B_1,\dots,B_m\}$ with $1 \le m \le N$ and $|B_\alpha| \le k$ (hence $m \ge \lceil N/k \rceil$) such that:
+\begin{enumerate}
+    \item $\psi(t)$ is a product state across $\Pi$ for all $t \in \mathbb{R}$;
+    \item $v_{\lambda_{\min}}$ is a product state across $\Pi$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+There are finitely many partitions of $\{1,\dots,N\}$ into nonempty blocks of size $\le k$, whereas $[0,T]$ is infinite. By the pigeonhole principle, some fixed partition $\Pi$ supports $\psi(t)$ on an infinite subset $A \subseteq [0,T]$. For each $\alpha, x, y$, the block-swap minor $M_{\alpha,x,y}(z) := \psi(z)(x)\psi(z)(y) - \psi(z)(\mathrm{swap}_\alpha(x,y))\psi(z)(\mathrm{swap}_\alpha(y,x))$ is an entire exponential sum vanishing on $A$. By compactness of $[0,T]$, $A$ has an accumulation point in $[0,T]$, so by the identity theorem $M_{\alpha,x,y}(z) = 0$ for all $z \in \mathbb{C}$. Evaluating at $z = t \in \mathbb{R}$ and applying Lemma~\ref{lem:swap} gives (1). Evaluating $e^{2\lambda_{\min}\tau} M_{\alpha,x,y}(-i\tau) = 0$ and taking $\tau \to +\infty$ (where $e^{\lambda_{\min}\tau} \psi(-i\tau) \to v_{\lambda_{\min}}$) shows that $v_{\lambda_{\min}}$ satisfies all block-swap minor equations; since $v_{\lambda_{\min}} \ne 0$, Lemma~\ref{lem:swap} gives (2).
+\end{proof}
+
+\subsection{Spectral Product Factorization and Main Theorems}
+
+\begin{theorem}[Spectral Product Factorization; Lean: \texttt{spectral\_product\_factorization}]\label{thm:factor}
+Under the hypotheses of Theorem~\ref{thm:fixed}, suppose further that $\{v_\lambda\}_{\lambda \in S}$ are pairwise orthogonal with $\sum_{\lambda \in S} \|v_\lambda\|^2 = 1$, $\psi(0) = \ket{\downarrow}^{\otimes N}$, and $\psi(T) = e^{i\theta} \ket{\uparrow}^{\otimes N}$. Set $\omega_\lambda := \lambda - \lambda_{\min} \ge 0$. Then there exist block probability distributions $q_\alpha : S \to [0,\infty)$ ($\alpha = 1,\dots,m$) with $\sum_{\lambda \in S} q_\alpha(\lambda) = 1$ such that:
+\begin{enumerate}
+    \item $\sum_{\lambda \in S} \|v_\lambda\|^2 \omega_\lambda = \sum_{\alpha=1}^m \sum_{\lambda \in S} q_\alpha(\lambda) \omega_\lambda$;
+    \item $\Var(\|v_\cdot\|^2, \omega) = \sum_{\alpha=1}^m \Var(q_\alpha, \omega)$;
+    \item $\sum_{\lambda \in S} q_\alpha(\lambda) e^{-i \omega_\lambda T} = 0$ for every $\alpha \in \{1,\dots,m\}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:fixed}(2), $v_{\lambda_{\min}} = \bigotimes_{\alpha=1}^m u_\alpha$, with $p_1 := \|v_{\lambda_{\min}}\|^2 > 0$. For each $\alpha \in \{1,\dots,m\}$ and $\lambda \in S$, define the partial contraction $w_{\alpha,\lambda} := \bra{\bigotimes_{\beta \ne \alpha} u_\beta} v_\lambda\rangle \in \mathcal{H}_{B_\alpha}$ and set $f_\alpha(t) := \sum_{\lambda \in S} e^{-i \omega_\lambda t} w_{\alpha,\lambda}$. For any $t \in \mathbb{R}$, writing $\psi(t) = \bigotimes_{\alpha=1}^m \phi_\alpha(t)$ gives $\prod_{\alpha=1}^m \braket{u_\alpha}{\phi_\alpha(t)} = \braket{v_{\lambda_{\min}}}{\psi(t)} = p_1 e^{-i\lambda_{\min} t} \ne 0$, whence $f_\alpha(t) = \frac{p_1}{\braket{u_\alpha}{\phi_\alpha(t)}} \phi_\alpha(t)$ and
+\[
+\bigotimes_{\alpha=1}^m f_\alpha(t) = p_1^{m-1} e^{i\lambda_{\min} t} \psi(t).
+\]
+Consequently, with $R := p_1^{m-1} > 0$ and $\Phi(s) := \sum_{\lambda \in S} \|v_\lambda\|^2 e^{-i\omega_\lambda s}$, we obtain for all $t, s \in \mathbb{R}$:
+\begin{equation}\label{eq:prod_inner}
+\prod_{\alpha=1}^m \braket{f_\alpha(t)}{f_\alpha(t+s)} = R^2 \Phi(s).
+\end{equation}
+Expanding each factor in $t$ over $\Delta := \{\omega_\lambda - \omega_{\lambda'} : \lambda, \lambda' \in S\}$ gives $\braket{f_\alpha(t)}{f_\alpha(t+s)} = \sum_{\nu \in \Delta} c_{\alpha,\nu}(s) e^{i\nu t}$, where
+\[
+c_{\alpha,\nu}(s) = \sum_{\substack{\lambda,\lambda' \in S \\ \omega_\lambda - \omega_{\lambda'} = \nu}} e^{-i\omega_{\lambda'} s} \braket{w_{\alpha,\lambda}}{w_{\alpha,\lambda'}}.
+\]
+At $s = 0$, $\Phi(0) = 1$, so Lemma~\ref{lem:prodconst} implies each $\braket{f_\alpha(t)}{f_\alpha(t)} = \|f_\alpha(t)\|^2 > 0$ has a single frequency $\nu_0$; because $\|f_\alpha(t)\|^2 > 0$ is strictly positive on $\mathbb{R}$, $\nu_0 = 0$, hence $c_{\alpha,0}(0) \ne 0$. By continuity at $s = 0$, there exists $\delta > 0$ such that $\Phi(s) \ne 0$ and $c_{\alpha,0}(s) \ne 0$ for all $|s| \le \delta/2$ and all $\alpha$. Applying Lemma~\ref{lem:prodconst} to \eqref{eq:prod_inner} for each $s \in [-\delta/2, \delta/2]$ forces the support of $t \mapsto \braket{f_\alpha(t)}{f_\alpha(t+s)}$ to be $\{0\}$, so $c_{\alpha,\nu}(s) = 0$ for every $\nu \in \Delta \setminus \{0\}$ and every $s \in [-\delta/2, \delta/2]$. Since $c_{\alpha,\nu}(s)$ is a finite exponential sum in $s$ with distinct frequencies $-\omega_{\lambda'}$, the identity theorem and linear independence of exponentials force $\braket{w_{\alpha,\lambda}}{w_{\alpha,\lambda'}} = 0$ for all $\lambda \ne \lambda'$ in $S$.
+
+Setting $C_\alpha := \sum_{\lambda \in S} \|w_{\alpha,\lambda}\|^2 > 0$ and $q_\alpha(\lambda) := \|w_{\alpha,\lambda}\|^2 / C_\alpha$, we have $\prod_{\alpha=1}^m C_\alpha = R^2$ and
+\[
+\Phi(s) = \prod_{\alpha=1}^m \left(\sum_{\lambda \in S} q_\alpha(\lambda) e^{-i\omega_\lambda s}\right) \qquad \forall s \in \mathbb{R}.
+\]
+Differentiating once and twice at $s = 0$ gives (1) and (2). Finally, since $\psi(0) = \ket{\downarrow}^{\otimes N}$ and $\psi(T) = e^{i\theta}\ket{\uparrow}^{\otimes N}$, the tensor factorization shows that $f_\alpha(0)$ is supported solely on the all-down string of $B_\alpha$ and $f_\alpha(T)$ solely on the all-up string of $B_\alpha$. Because $B_\alpha \ne \emptyset$, $\braket{f_\alpha(0)}{f_\alpha(T)} = 0$, which divides by $C_\alpha$ to yield (3).
+\end{proof}
+
+\begin{theorem}[Exact Staircase Frontier and Resolution of O13; Lean: \texttt{o13\_cyclic\_frontier}, \texttt{o13\_global\_conjecture}]\label{thm:global}
+Let $N \ge 1$, $k \ge 1$, $T > 0$, and let $H_c$ be a Hermitian operator on $(\mathbb{C}^2)^{\otimes N}$ such that $e^{-i H_c T}\ket{\downarrow}^{\otimes N} = e^{i\theta}\ket{\uparrow}^{\otimes N}$ and $\Ent(e^{-i H_c t}\ket{\downarrow}^{\otimes N}) \le k$ for all $t \in [0,T]$. Let $m_0 := \lceil N/k \rceil$. Then:
+\begin{enumerate}
+    \item $\Delta H_c > 0$, $E_c \ge E_{\mathcal{K}} > 0$, and
+    \[
+    \frac{\tau_{\mathrm{MT}}}{T} = \frac{\pi}{2 \Delta H_c T} \le \frac{1}{\sqrt{m_0}}, \qquad
+    \frac{\tau_{\mathrm{ML}}}{T} \le \frac{\tau_{\mathrm{ML}}^{\mathcal{K}}}{T} = \frac{\pi}{2 E_{\mathcal{K}} T} \le \frac{1}{m_0} \le \frac{1}{\sqrt{m_0}}.
+    \]
+    \item Consequently, $\eta \le \eta_{\mathcal{K}} \le \frac{1}{\sqrt{\lceil N/k \rceil}}$, and
+    \[
+    k \ge \left\lceil \frac{N}{\lfloor \eta^{-2} \rfloor} \right\rceil \ge \lceil N \eta^2 \rceil.
+    \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Grouping the spectral decomposition of $H_c$ by distinct populated eigenvalues $S$ (with $\lambda_{\min} = \min S = E_{\min}^{\mathcal{K}} \ge E_0 = \min\spec(H_c)$) produces pairwise orthogonal eigencomponents $\{v_\lambda\}_{\lambda \in S}$ satisfying the hypotheses of Theorems~\ref{thm:fixed} and~\ref{thm:factor} with $m \ge m_0 = \lceil N/k \rceil$ blocks. Applying Proposition~\ref{prop:qsl}(a)--(b) to each block distribution $q_\alpha$ and summing over $\alpha = 1,\dots,m$ yields
+\[
+E_{\mathcal{K}} = \sum_{\alpha=1}^m \sum_{\lambda \in S} q_\alpha(\lambda)\omega_\lambda \ge m \frac{\pi}{2T} \ge m_0 \frac{\pi}{2T},
+\qquad
+(\Delta H_c)^2 = \sum_{\alpha=1}^m \Var(q_\alpha, \omega) \ge m \left(\frac{\pi}{2T}\right)^2 \ge m_0 \left(\frac{\pi}{2T}\right)^2.
+\]
+Thus $\eta \le \eta_{\mathcal{K}} \le 1/\sqrt{m_0}$, which rearranges to $m_0 \le \eta^{-2}$, hence $m_0 \le \lfloor \eta^{-2} \rfloor \le \eta^{-2}$ and therefore $k \ge N/m_0 \ge N/\lfloor \eta^{-2} \rfloor \ge N\eta^2$. Taking ceilings yields $k \ge \lceil N / \lfloor \eta^{-2} \rfloor \rceil \ge \lceil N \eta^2 \rceil$.
+\end{proof}
+
+\begin{theorem}[Sharpness via Balanced Cluster-Flip Hamiltonians; Lean: \texttt{o13\_sharpness\_cluster\_flip}]\label{thm:sharp}
+For every $N \ge 1$, $1 \le k \le N$, and $T > 0$, there exists a time-independent Hermitian Hamiltonian $H_m$ on $(\mathbb{C}^2)^{\otimes N}$ achieving complete charging at time $T$ with $\Ent(e^{-i H_m t}\ket{\downarrow}^{\otimes N}) \le k$ for all $t \in [0,T]$ and $\eta = \eta_{\mathcal{K}} = 1/\sqrt{\lceil N/k \rceil}$.
+\end{theorem}
+\begin{proof}
+Set $m := \lceil N/k \rceil$ ($1 \le m \le N$) and partition $\{0,\dots,N-1\}$ into $m$ nonempty blocks $B_\alpha := \{i : i \equiv \alpha \pmod m\}$, each of size at most $k$. Let $g := \pi/(2T)$ and $H_m := g \sum_{\alpha=1}^m X_\alpha$, where $X_\alpha = \ket{U_\alpha}\bra{D_\alpha} + \ket{D_\alpha}\bra{U_\alpha}$ flips between all-down and all-up on $B_\alpha$ tensored with identity elsewhere. The explicit product curve $\phi(t) := \bigotimes_{\alpha=1}^m \big(\cos(gt)\ket{D_\alpha} - i\sin(gt)\ket{U_\alpha}\big)$ satisfies $\phi(0) = \ket{\downarrow}^{\otimes N}$ and $\frac{d}{dt}\phi(t) = -i H_m \phi(t)$; by norm-conservation uniqueness for the Hermitian Schr\"odinger equation, $\phi(t) = e^{-i H_m t}\ket{\downarrow}^{\otimes N}$ for all $t$. At $t = T$, $\phi(T) = (-i)^m \ket{\uparrow}^{\otimes N}$; for all $t$, $\Ent(\phi(t)) \le k$. Direct evaluation gives $\bra{\psi(0)}H_m\ket{\psi(0)} = 0$ and $\|H_m \ket{\psi(0)}\|^2 = m g^2$, so $\Delta H_m = g\sqrt{m}$ and $\tau_{\mathrm{MT}}/T = 1/\sqrt{m}$. Combined with Theorem~\ref{thm:global}, $\eta = \eta_{\mathcal{K}} = 1/\sqrt{m}$.
+\end{proof}
+
+\section{Lean~4 Formalization and Verification Summary}
+
+All results in this paper are completely formalized in Lean~4 without any \texttt{sorry}, \texttt{admit}, or custom axioms:
+\begin{itemize}
+    \item \textbf{Toolchain:} Lean~4.33.1 (\texttt{leanprover/lean4:v4.33.1}, Lake~5.0.0) with Mathlib commit \texttt{0df444a360ea}.
+    \item \textbf{Build status:} \texttt{lake build O13Battery} succeeds with 0 errors, 0 warnings, and 0 \texttt{sorry}.
+    \item \textbf{Axiom audit:} \texttt{\#print axioms} confirms that every theorem depends solely on \texttt{[propext, Classical.choice, Quot.sound]}.
+    \item \textbf{Scope boundary:} The formalization covers the complete statement of O13 (closed, pure, exact complete charging under any finite-dimensional time-independent Hermitian Hamiltonian, both global and cyclic-subspace QSL conventions, and sharpness for all $N \ge 1, 1 \le k \le N$). Extensions outside O13's stated domain (approximate/partial charging, mixed states, open dynamics, time-dependent controls) remain open as noted in~\cite{SunLuJin2026} and on the O13 page.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Module} & \textbf{Lean~4 Declaration} \\
+\midrule
+Lemma~\ref{lem:mltrig} (ML trig inequality) & \texttt{O13Battery/QSL.lean} & \texttt{cos\_ge\_margolus\_levitin} \\
+Proposition~\ref{prop:qsl}(a) (Discrete ML) & \texttt{O13Battery/QSL.lean} & \texttt{margolus\_levitin\_discrete} \\
+Proposition~\ref{prop:qsl}(b) (Discrete MT) & \texttt{O13Battery/QSL.lean} & \texttt{mandelstam\_tamm\_discrete} \\
+Lemma~\ref{lem:prodconst} (Exp-poly product) & \texttt{O13Battery/ExpPoly.lean} & \texttt{exp\_poly\_prod\_const\_implies\_card\_eq\_one} \\
+Lemma~\ref{lem:swap} (Swap-minor criterion) & \texttt{O13Battery/FixedPartition.lean} & \texttt{isProductAcross\_of\_swap\_minor} \\
+Theorem~\ref{thm:fixed} (Fixed partition) & \texttt{O13Battery/FixedPartition.lean} & \texttt{fixed\_partition\_and\_lowest\_product} \\
+Theorem~\ref{thm:factor} (Spectral factorization) & \texttt{O13Battery/SpectralFactorization.lean} & \texttt{spectral\_product\_factorization} \\
+Schr\"odinger ODE verification & \texttt{O13Battery/MainTheorem.lean} & \texttt{unitaryEvolution\_hasDerivAt} \\
+Theorem~\ref{thm:global} (Cyclic frontier) & \texttt{O13Battery/MainTheorem.lean} & \texttt{o13\_cyclic\_frontier} \\
+Theorem~\ref{thm:global} (Official O13 target) & \texttt{O13Battery/MainTheorem.lean} & \texttt{o13\_global\_conjecture} \\
+Theorem~\ref{thm:sharp} (Sharpness) & \texttt{O13Battery/Sharpness.lean} & \texttt{o13\_sharpness\_cluster\_flip} \\
+\bottomrule
+\end{tabular}
+\caption{One-to-one alignment between manuscript results and machine-checked Lean~4 theorems.}
+\end{table}
+
+\section{AI Tools Disclosure}
+This research was conducted with the assistance of a Gemini AI research agent, which performed literature and catalog verification, developed the algebraic fixed-partition and spectral-product-factorization proofs, authored the Lean~4 formalization and Python numerical sanity checks, and drafted this manuscript. All mathematical claims in Theorems~\ref{thm:fixed}--\ref{thm:sharp} are independently machine-checked by the Lean~4.33.1 kernel.
+
+\begin{thebibliography}{9}
+\bibitem{SorensenMolmer2001}
+A.~S.~S\o{}rensen and K.~M\o{}lmer, \emph{Entanglement and Extreme Spin Squeezing}, Phys.\ Rev.\ Lett.\ \textbf{86}, 4431 (2001), \href{https://arxiv.org/abs/quant-ph/0011035}{arXiv:quant-ph/0011035}.
+
+\bibitem{MargolusLevitin1998}
+N.~Margolus and L.~B.~Levitin, \emph{The maximum speed of dynamical evolution}, Physica D \textbf{120}, 188--195 (1998), \href{https://arxiv.org/abs/quant-ph/9710043}{arXiv:quant-ph/9710043}.
+
+\bibitem{Shi2025}
+H.-L.~Shi, L.~Gan, K.~Zhang, X.-H.~Wang, and W.-L.~Yang, \emph{Quantum Charging Advantage from Multipartite Entanglement}, \href{https://arxiv.org/abs/2503.02667}{arXiv:2503.02667v1} (March 2025).
+
+\bibitem{SunLuJin2026}
+W.~Sun, G.~Lu, and Y.~Jin, \emph{Exact Entanglement-Depth Speed Frontier for Complete Quantum Charging}, \href{https://arxiv.org/abs/2605.16935v1}{arXiv:2605.16935v1} (May 2026).
+
+\bibitem{OQP}
+J.-P.~Bruneton, \emph{Open Problems in Quantum Mechanics for AI Agents}, Entry O13, \url{https://openquantumproblems.com/p/O13} (accessed November 28, 2026).
+\end{thebibliography}
+
+\end{document}

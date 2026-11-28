@@ -1,0 +1,28 @@
+name: Edge mappings P3 — Verify Lean proof
+on:
+  push:
+    branches: [main]
+    paths: ['papers/edge-mappings-p3/**', '.github/workflows/edge-mappings-p3-lean.yml', '.github/scripts/verify-fc-module.sh']
+  pull_request:
+    paths: ['papers/edge-mappings-p3/**', '.github/workflows/edge-mappings-p3-lean.yml', '.github/scripts/verify-fc-module.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit named theorems
+        run: bash .github/scripts/verify-fc-module.sh papers/edge-mappings-p3 EdgeMappingsP3.lean EdgeMappingsP3.lean FormalConjectures.EdgeMappingsP3 EdgeMappingsP3 master_P3_inequality deg_defect_and_edge_bound_P3 edge_bound_P3 equality_characterization_P3 no_five_regular_avoids_P3 K6_not_avoids_P3 sP3_le_pP3 pP3_le_two_mul sP3_le_two_mul pP3_not_five_mul sP3_not_five_mul sP3_ge_ten_mul_div sP3_five_mul sP3_four disproof_prop21 asymptotic_sandwich
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edge-mappings-p3-lean-axioms
+          path: papers/edge-mappings-p3/lean-axioms.txt
+          if-no-files-found: warn

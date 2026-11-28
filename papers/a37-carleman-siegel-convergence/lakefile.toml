@@ -1,0 +1,11 @@
+name = "A37Carleman"
+version = "0.1.0"
+defaultTargets = ["A37Carleman"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360ea"
+
+[[lean_lib]]
+name = "A37Carleman"

@@ -42,7 +42,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           theorems = [
-              "siegel_tree_denom_bound",
+              "LabeledTree.siegel_tree_denom_bound",
               "majorantBlock_le",
               "carleman_propagator_sum_le",
               "colSparse_decomp",
@@ -67,7 +67,7 @@ jobs:
           s = pathlib.Path("lean-axioms.txt").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           theorems = [
-              "siegel_tree_denom_bound",
+              "LabeledTree.siegel_tree_denom_bound",
               "majorantBlock_le",
               "carleman_propagator_sum_le",
               "colSparse_decomp",

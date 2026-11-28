@@ -1,0 +1,48 @@
+# Trapezoidal Wave Dynamics and Exact Stable Blocks for $m$-Term Forbidden-Sum Complementary Sequences
+
+**Author:** Ximing Wang  
+**Date:** November 28, 2026
+
+## Main results
+
+This work studies the unique complementary pair of strictly increasing sequences \((a_n)\) and \((b_k)\) partitioning the positive integers and satisfying
+\[ b_k = \sum_{j=0}^{m-1} a_{k+j} \qquad (m \ge 3,\ k \ge 1). \]
+The case \(m = 3\) is OEIS [A394576](https://oeis.org/A394576) and the case \(m = 4\) is OEIS [A394676](https://oeis.org/A394676), both introduced by Hoang Xuan Thanh in May 2026. A394676 stated two open conjectures: an envelope bound \(a_n \le \lfloor(5n-1)/4\rfloor\), and exact lengths \(L(k) = 16^{k-1}+3\) for the equality runs.
+
+For every integer \(m \ge 3\) the paper proves:
+
+1. **Existence, uniqueness, and an exact Echo Law.** The offset \(e(k) = b_k-(m+1)k\) is a global trapezoidal wave oscillating between \(0\) and \(M(m)=(m+1)(m-2)/2\), with explicit phase spacings and plateau lengths.
+2. **Sharp universal envelope bounds.** For all \(n \ge 1\),
+   \[ 0 \le \bigl\lfloor ((m+1)n-1)/m \bigr\rfloor - a_n \le \lfloor m/2 \rfloor, \]
+   and the upper bound is attained infinitely often.
+3. **Exact maximal stable blocks.** The \(k\)-th run of equality has length \(L_m(k)=m^{2(k-1)}+m-1\) and closed-form endpoints \(S_m(k)\), \(E_m(k)\).
+4. **Resolution of OEIS A394676.** Specializing to \(m=4\) proves Conjectures 1 and 2, and corrects an off-by-one starting-index typo in the OEIS comment for \(k \ge 3\). The first five stable blocks are \([1,4]\), \([22,40]\), \([358,616]\), \([5734,9832]\), and \([91750,157288]\).
+
+Specializing to \(m=3\) also recovers Conjectures 1 and 2 of OEIS A394576; those mathematical statements are not claimed as new (see below).
+
+## Files
+
+- `forbidden_sum_complementary.pdf` — original manuscript PDF.
+- `forbidden_sum_complementary.tex` — original LaTeX source.
+- `ForbiddenSumComplementary.lean` — original Lean 4 formalization.
+- `source/README.md` — README included in the original source archive.
+- `original/forbidden-sum-complementary-lean.zip` — byte-for-byte original uploaded ZIP.
+
+## Verification
+
+The Lean CI uses the repository's shared `.github/scripts/verify-fc-module.sh` script and the pinned Lean 4.33.1 / Mathlib environment from the Formal Conjectures project. It builds the module and audits the named main theorems for unexpected axioms.
+
+The workflow is `.github/workflows/forbidden-sum-complementary-lean.yml`. Its build and axiom-audit artifact is available from the corresponding GitHub Actions run.
+
+## Prior work and priority
+
+The mathematical analysis of the \(m=3\) case (OEIS A394576) already appeared on [EulerSolve Problem 1017](https://eulersolve.org/problem/1017/). A Lean formalization of A394576 Conjecture 1 was previously given by Dev D. Goyal in [dvgyl/oeis-proofs](https://github.com/dvgyl/oeis-proofs) (commit [2ba1361](https://github.com/dvgyl/oeis-proofs/commit/2ba1361b4424fa42c7e531dac98afc5ad7b80499), 2026-10-24). Those results are not claimed as new. Thanh's OEIS entries and the Zenodo computational script ([doi:10.5281/zenodo.22674326](https://doi.org/10.5281/zenodo.22674326)) are also prior records of the problem and of an algorithm, not of the general theorems proved here.
+
+The paper's priority claim concerns the unified theory for all \(m \ge 3\) (existence and uniqueness, the Echo Law, the sharp envelope bounds, and the exact stable-block formulas) and the complete resolution of OEIS A394676 Conjectures 1 and 2, together with their Lean 4 formalizations. Priority claims remain provisional and subject to the scope of the cited literature and subsequent independent verification.
+
+- Hoang Xuan Thanh, OEIS [A394576](https://oeis.org/A394576) and [A394676](https://oeis.org/A394676), May--September 2026.
+- Hoang Xuan Thanh, *Algorithm for OEIS A394576, A394676 and Generalized Forbidden Sums*, Zenodo, September 2026, [doi:10.5281/zenodo.22674326](https://doi.org/10.5281/zenodo.22674326).
+- EulerSolve, [Problem 1017 — Complementary Sequences](https://eulersolve.org/problem/1017/).
+- Dev D. Goyal, Lean formalization of OEIS A394576, [dvgyl/oeis-proofs](https://github.com/dvgyl/oeis-proofs), 2026-10-24.
+- C. Kimberling, Complementary equations, *Journal of Integer Sequences* 10 (2007), Article 07.1.4.
+- J. Lambek and L. Moser, Inverse and complementary sequences of natural numbers, *Amer. Math. Monthly* 61 (1954), 454--458.

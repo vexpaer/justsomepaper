@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Trapezoidal Wave Dynamics and Exact Stable Blocks for m-Term Forbidden-Sum Complementary Sequences},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{\textbf{Trapezoidal Wave Dynamics and Exact Stable Blocks for\\$m$-Term Forbidden-Sum Complementary Sequences}}
+\author{Ximing Wang\\\texttt{vexpaer@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For each integer $m \ge 3$, consider the unique pair of strictly increasing complementary sequences $(a_n)_{n \ge 1}$ and $(b_k)_{k \ge 1}$ partitioning $\Z_{>0}$ such that
+\[
+b_k = \sum_{j=0}^{m-1} a_{k+j} \qquad (k \ge 1).
+\]
+Equivalently, $a_1 = 1$ and $a_{n+1}$ is the least integer greater than $a_n$ avoiding all $m$-term consecutive sums of earlier terms. The cases $m = 3$ and $m = 4$ were introduced by Hoang Xuan Thanh in May~2026 as OEIS~\href{https://oeis.org/A394576}{A394576} and OEIS~\href{https://oeis.org/A394676}{A394676}. For $m = 4$ (A394676), Thanh conjectured that $a_n \le \lfloor (5n-1)/4 \rfloor$ for all $n \ge 1$ (Conjecture~1) and that the consecutive runs where equality holds have exact lengths $L(k) = 16^{k-1} + 3$ (Conjecture~2).
+
+We solve the complete family for every integer $m \ge 3$ by proving an exact self-referential \emph{Echo Law} for the offset $e(k) = b_k - (m+1)k = p(k) - mk$, where $p(k) = b_k - k$ counts $a$-terms below $b_k$. We prove that $e(k)$ is a global trapezoidal wave oscillating between $0$ and $M(m) = \frac{(m+1)(m-2)}{2}$ with alternating descents and ascents of exactly $M(m)$ unit steps at constant arithmetic-progression spacing $\Delta_t(m) = \frac{m^{t+1} + (-1)^t}{m+1}$, separated by zero-plateaus of length $m^{2j+1}$ and $M(m)$-plateaus of length $m^{2j+2}$. As immediate consequences we establish:
+\begin{enumerate}
+\item \emph{Existence, uniqueness, and exact global characterization} of $(a_n, b_k)$ for all $m \ge 3$;
+\item \emph{Sharp universal envelope bounds:} $0 \le \lfloor ((m+1)n - 1)/m \rfloor - a_n \le \lfloor m/2 \rfloor$ for all $n \ge 1$, with the upper bound $\lfloor m/2 \rfloor$ attained infinitely often;
+\item \emph{Exact maximal stable blocks:} the $k$-th stable block where $a_n = \lfloor ((m+1)n - 1)/m \rfloor$ has exact length $L_m(k) = m^{2(k-1)} + m - 1$ and explicit closed-form endpoints $S_m(k), E_m(k)$ for all $k \ge 1$.
+\end{enumerate}
+Specializing to $m = 4$ resolves Conjectures~1 and~2 of OEIS~\href{https://oeis.org/A394676}{A394676} and corrects an off-by-one starting-index typo in the OEIS comment for $k \ge 3$ (the true blocks are $[358, 616]$, $[5734, 9832]$, $[91750, 157288]$ rather than $[359, 617]$, $[5735, 9833]$, $[91751, 157289]$). Specializing to $m = 3$ also recovers and formally verifies Conjectures~1 and~2 of OEIS~\href{https://oeis.org/A394576}{A394576}. All twelve principal theorems are formally verified in Lean~4 (\texttt{ForbiddenSumComplementary.lean}, 1{,}460 lines) with zero \texttt{sorry}, zero warnings, and strictly standard axioms.
+\end{abstract}
+
+\section{Introduction}
+
+Complementary equations---functional relations linking two strictly increasing sequences $(a_n)_{n \ge 1}$ and $(b_k)_{k \ge 1}$ that partition the positive integers $\Z_{>0}$---have a long history stemming from Beatty's theorem, the Lambek--Moser duality theorem~\cite{LambekMoser1954}, and Kimberling's systematic study of complementary equations~\cite{Kimberling2007}.
+
+In May~2026, Hoang Xuan Thanh introduced a family of greedy forbidden-sum sequences on the On-Line Encyclopedia of Integer Sequences (OEIS)~\cite{OEIS}, together with a computational script archived on Zenodo~\cite{ThanhZenodo2026}. Fix an integer $m \ge 3$, and define $(a_n)_{n \ge 1}$ greedily by $a_1 = 1$ and letting $a_{n+1}$ be the smallest integer strictly greater than $a_n$ that does not equal any $m$-term consecutive sum $b_k \coloneqq \sum_{j=0}^{m-1} a_{k+j}$ ($k \ge 1$). Because $(a_n)$ is strictly increasing and $m \ge 3$, we have $b_k > a_{k+m-1}$ for every $k \ge 1$, so the forbidden sums form a strictly increasing sequence $(b_k)_{k \ge 1}$ complementary to $(a_n)_{n \ge 1}$ in $\Z_{>0}$.
+
+\begin{itemize}
+\item For $m = 3$, this is OEIS~\href{https://oeis.org/A394576}{A394576} (also posed as Project Euler Problem~1017), beginning $1, 2, 3, 4, 5, 7, 8, 10, 11, 13, 14, 15, \dots$. An offset-based echo analysis for the $m = 3$ case appeared on EulerSolve~\cite{EulerSolve1017}.
+\item For $m = 4$, this is OEIS~\href{https://oeis.org/A394676}{A394676}, beginning $1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 15, 16, 17, \dots$, where Thanh stated two open conjectures:
+\begin{enumerate}
+\item \textbf{Conjecture~1 (A394676).} $a_n \le \lfloor (5n - 1)/4 \rfloor$ for all $n \ge 1$.
+\item \textbf{Conjecture~2 (A394676).} The consecutive runs of indices where $a_n = \lfloor (5n - 1)/4 \rfloor$ have exact lengths $L(k) = 16^{k-1} + 3$ ($k = 1, 2, 3, \dots$).
+\end{enumerate}
+\end{itemize}
+
+To the best of our knowledge, this work provides the first explicit proof and Lean~4 formalization of the general $m \ge 3$ wave theorem, the sharp universal envelope bounds, and Conjectures~1 and~2 of OEIS~\href{https://oeis.org/A394676}{A394676} ($m = 4$), while also providing a complete Lean~4 formal verification of Conjectures~1 and~2 of OEIS~\href{https://oeis.org/A394576}{A394576} ($m = 3$).
+
+\subsection{Overview of Results}
+
+Fix an integer $m \ge 3$ and set
+\[
+M = M(m) \coloneqq \frac{(m+1)(m-2)}{2} = \binom{m}{2} - 1 \ge 2.
+\]
+Define recursively the step spacings $\Delta_t = \Delta_t(m)$ and phase start indices $u_t = u_t(m)$ for $t \ge 0$ by
+\begin{align}
+\Delta_0 &= 1, & \Delta_{t+1} &= \begin{cases} m\Delta_t - 1 & \text{if } t \text{ is even}, \\ m\Delta_t + 1 & \text{if } t \text{ is odd}, \end{cases} \label{eq:delta-rec} \\
+u_0 &= 1, & u_{t+1} &= \begin{cases} m u_t + M & \text{if } t \text{ is even}, \\ m u_t + 1 & \text{if } t \text{ is odd}, \end{cases} \label{eq:u-rec}
+\end{align}
+and set $v_t \coloneqq u_t + (M - 1)\Delta_t$. In Section~\ref{sec:params} we prove that $u_{t+1} - v_t = m^{t+1}$ for every $t \ge 0$, so $(u_t)_{t \ge 0}$ is strictly increasing with $u_t \le v_t < u_{t+1}$, and we derive exact closed forms for $\Delta_t$, $u_{2j}$, and $u_{2j+1} + 1$.
+
+For every integer $k \ge 1$, let $t = \operatorname{phase}(k) \ge 0$ be the unique index with $u_t \le k < u_{t+1}$, and define the explicit trapezoidal wave
+\begin{equation}\label{eq:estar}
+e^*(m,k) \coloneqq \begin{cases}
+M - \min\!\left(M,\; \left\lfloor \dfrac{k - u_t + \Delta_t - 1}{\Delta_t} \right\rfloor\right) & \text{if } t \text{ is even}, \\[10pt]
+\min\!\left(M,\; \left\lfloor \dfrac{k - u_t + \Delta_t - 1}{\Delta_t} \right\rfloor\right) & \text{if } t \text{ is odd}.
+\end{cases}
+\end{equation}
+Set $p^*(m,k) \coloneqq m k + e^*(m,k)$, $b^*(m,k) \coloneqq p^*(m,k) + k = (m+1)k + e^*(m,k)$, $g^*(m,n) \coloneqq \#\{k \ge 1 : p^*(m,k) < n\}$, and $a^*(m,n) \coloneqq n + g^*(m,n)$.
+
+\begin{theorem}[Existence, Uniqueness, and Global Wave Characterization]\label{thm:wave}
+For every integer $m \ge 3$, there exists a unique pair of strictly increasing sequences $(a_n)_{n \ge 1}, (b_k)_{k \ge 1}$ partitioning $\Z_{>0}$ such that $b_k = \sum_{j=0}^{m-1} a_{k+j}$ for all $k \ge 1$, and it is given explicitly by
+\[
+b_k = (m+1)k + e^*(m,k), \qquad a_n = n + \#\{k \ge 1 : m k + e^*(m,k) < n\} \qquad (k, n \ge 1).
+\]
+\end{theorem}
+
+\begin{theorem}[Sharp Universal Envelope Bounds]\label{thm:envelope}
+For every integer $m \ge 3$ and every $n \ge 1$, the defect $d_m(n) \coloneqq \lfloor ((m+1)n - 1)/m \rfloor - a_n$ satisfies
+\[
+0 \le d_m(n) \le \left\lfloor \frac{m}{2} \right\rfloor.
+\]
+Moreover, the upper bound $d_m(n) = \lfloor m/2 \rfloor$ is attained infinitely often; specifically, for every $j \ge 0$ it is attained at $n = m\, u_{2j+2}(m) + M(m)$.
+\end{theorem}
+
+\begin{theorem}[Exact Maximal Stable Blocks]\label{thm:blocks}
+For every integer $m \ge 3$ and every $k \ge 1$, define
+\[
+S_m(k) \coloneqq \begin{cases} 1 & \text{if } k = 1, \\ m\, v_{2k-4}(m) + 2 & \text{if } k \ge 2, \end{cases}
+\qquad
+E_m(k) \coloneqq \begin{cases} m & \text{if } k = 1, \\ m\bigl(u_{2k-3}(m) + 1\bigr) & \text{if } k \ge 2. \end{cases}
+\]
+Then:
+\begin{enumerate}
+\item For every $k \ge 1$, $a_n = \lfloor ((m+1)n - 1)/m \rfloor$ for all $n \in [S_m(k), E_m(k)]$, and this interval is maximal: $d_m(E_m(k)+1) \ge 1$, and for $k \ge 2$, $d_m(S_m(k)-1) \ge 1$.
+\item For every $k \ge 1$, the block length is $L_m(k) = E_m(k) - S_m(k) + 1 = m^{2(k-1)} + m - 1$.
+\item For every $k \ge 2$, the endpoints satisfy the exact closed forms
+\begin{equation}\label{eq:endpoints}
+E_m(k) = \frac{m(m+2)\, m^{2(k-1)} + m^2}{2(m+1)}, \qquad
+S_m(k) = \frac{(m^2 - 2)\, m^{2(k-1)} - m^2 + 2m + 4}{2(m+1)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Complete Resolution of OEIS~\href{https://oeis.org/A394676}{A394676}]\label{cor:a394676}
+For $m = 4$ (OEIS~\href{https://oeis.org/A394676}{A394676}):
+\begin{enumerate}
+\item $0 \le \lfloor (5n - 1)/4 \rfloor - a_n \le 2$ for all $n \ge 1$, with defect $2$ attained infinitely often (proving Conjecture~1 of A394676).
+\item For every $k \ge 1$, the $k$-th maximal stable block $[S_4(k), E_4(k)]$ has exact length $16^{k-1} + 3$ (proving Conjecture~2 of A394676), with closed-form endpoints for all $k \ge 2$:
+\[
+S_4(k) = \frac{7 \cdot 16^{k-1} - 2}{5}, \qquad E_4(k) = \frac{12 \cdot 16^{k-1} + 8}{5}.
+\]
+\item The first five maximal stable blocks are $[1, 4]$, $[22, 40]$, $[358, 616]$, $[5734, 9832]$, and $[91750, 157288]$, correcting the off-by-one shift for $k \ge 3$ in the OEIS A394676 comment.
+\end{enumerate}
+\end{corollary}
+
+\section{Wave Parameters and Closed-Form Identities}\label{sec:params}
+
+Throughout, let $m \ge 3$. Since $m + 1$ and $m - 2$ have opposite parity, $(m+1)(m-2)$ is always even, so $2 M = (m+1)(m-2) \ge 4$ and $M \ge 2$.
+
+\begin{lemma}[Closed Forms for $\Delta_t$, $u_t$, and Plateau Lengths]\label{lem:params}
+For all $m \ge 3$:
+\begin{enumerate}
+\item $\Delta_t \ge 1$ for all $t \ge 0$, and for every $j \ge 0$:
+\[
+(m+1)\Delta_{2j} = m^{2j+1} + 1, \qquad (m+1)\Delta_{2j+1} = m^{2j+2} - 1.
+\]
+\item For every $t \ge 0$, $u_{t+1} - v_t = m^{t+1}$. In particular, $u_t \le v_t < u_{t+1}$, so $(u_t)_{t \ge 0}$ is strictly increasing with $u_t > t$.
+\item For every $j \ge 0$:
+\begin{align*}
+2(m+1) u_{2j} &= m(m+2) m^{2j} - (m^2 - 2), \\
+2(m+1)(u_{2j+1} + 1) &= m(m+2) m^{2j+1} + m.
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Induct on $j$: for $j = 0$, $(m+1)\Delta_0 = m+1$. From~\eqref{eq:delta-rec}, $(m+1)\Delta_{2j+1} = m(m+1)\Delta_{2j} - (m+1) = m(m^{2j+1}+1) - (m+1) = m^{2j+2} - 1$, and then $(m+1)\Delta_{2j+2} = m(m^{2j+2}-1) + (m+1) = m^{2j+3} + 1$.
+
+(2) Induct on $t$. For $t = 0$, $v_0 = 1 + (M - 1) \cdot 1 = M$ and $u_1 = m + M$, so $u_1 - v_0 = m^1$. For the step $t \to t+1$, if $t = 2j$ is even then $u_{2j+1} = m u_{2j} + M$, $u_{2j+2} = m u_{2j+1} + 1$, and $\Delta_{2j+1} = m\Delta_{2j} - 1$, whence
+\begin{align*}
+u_{2j+2} - v_{2j+1} &= m u_{2j+1} + 1 - u_{2j+1} - (M-1)(m\Delta_{2j} - 1) \\
+&= (m-1)u_{2j+1} + M - m(M-1)\Delta_{2j} \\
+&= m\bigl(u_{2j+1} - u_{2j} - (M-1)\Delta_{2j}\bigr) + \bigl(m u_{2j} + M - u_{2j+1}\bigr) \\
+&= m(u_{2j+1} - v_{2j}) = m^{2j+2}.
+\end{align*}
+If $t = 2j+1$ is odd, then $u_{2j+2} = m u_{2j+1} + 1$, $u_{2j+3} = m u_{2j+2} + M$, and $\Delta_{2j+2} = m\Delta_{2j+1} + 1$, giving
+\begin{align*}
+u_{2j+3} - v_{2j+2} &= m u_{2j+2} + M - u_{2j+2} - (M-1)(m\Delta_{2j+1} + 1) \\
+&= (m-1)u_{2j+2} + 1 - m(M-1)\Delta_{2j+1} \\
+&= m\bigl(u_{2j+2} - u_{2j+1} - (M-1)\Delta_{2j+1}\bigr) + \bigl(m u_{2j+1} + 1 - u_{2j+2}\bigr) \\
+&= m(u_{2j+2} - v_{2j+1}) = m^{2j+3}.
+\end{align*}
+
+(3) From~\eqref{eq:u-rec}, $u_{2j+2} = m^2 u_{2j} + m M + 1$. For $j = 0$, $2(m+1)u_0 + (m^2 - 2) = m^2 + 2m = m(m+2)$. In the induction step $j \to j+1$, multiplying by $m^2$ and using $2M = (m+1)(m-2)$ yields
+\begin{align*}
+2(m+1)u_{2j+2} + (m^2 - 2) &= m^2\bigl(2(m+1)u_{2j} + (m^2 - 2)\bigr) - m^2(m^2 - 2) \\
+&\quad + 2(m+1)(mM + 1) + (m^2 - 2) = m(m+2)m^{2j+2},
+\end{align*}
+since $2(m+1)(mM+1) = m(m+1)^2(m-2) + 2(m+1) = m^4 - 3m^2 + 2$. Finally, substituting $u_{2j+1} = m u_{2j} + M$ gives $2(m+1)(u_{2j+1} + 1) = m(m+2)m^{2j+1} + m$.
+\end{proof}
+
+\section{Step Structure, Complementarity, and the Exact Echo Law}\label{sec:echo}
+
+We now analyze the explicit wave $e^*(m,k)$ defined in~\eqref{eq:estar}. By construction, $0 \le e^*(m,k) \le M$ for all $k \ge 1$. Moreover, on Phase $t$ ($u_t \le k < u_{t+1}$), the ceiling-quotient $\min(M, \lfloor (k - u_t + \Delta_t - 1)/\Delta_t \rfloor)$ increments by $1$ as $k$ transitions to $k + 1$ precisely when $k = u_t + i\Delta_t$ for some $0 \le i < M$, and remains constant otherwise. At the plateau boundary $k = u_{t+1} - 1$, Lemma~\ref{lem:params}(2) gives $k \ge v_t + 2$, so both $k$ and $k + 1 = u_{t+1}$ lie on the same plateau ($e^* = 0$ for even $t$, $e^* = M$ for odd $t$). This establishes:
+
+\begin{lemma}[Exact Step and Plateau Characterization]\label{lem:steps}
+For all $m \ge 3$ and $k \ge 1$:
+\begin{enumerate}
+\item $e^*(m, k+1) - e^*(m, k) = -1$ if and only if $k = u_{2j} + i\Delta_{2j}$ for some $j \ge 0$ and $0 \le i < M$; at such $k$, $e^*(m,k) = M - i$.
+\item $e^*(m, k+1) - e^*(m, k) = +1$ if and only if $k = u_{2j+1} + i\Delta_{2j+1}$ for some $j \ge 0$ and $0 \le i < M$; at such $k$, $e^*(m,k) = i$.
+\item $e^*(m, k+1) = e^*(m, k)$ in all other cases.
+\item $e^*(m,k) = 0$ if and only if $v_{2j} + 1 \le k \le u_{2j+1}$ for some $j \ge 0$ (zero-plateaus of length $m^{2j+1}$), and $e^*(m,k) = M$ on every $M$-plateau $v_{2j+1} + 1 \le k \le u_{2j+2}$ (length $m^{2j+2}$).
+\end{enumerate}
+\end{lemma}
+
+From Lemma~\ref{lem:steps}, the sequence $p^*(m,k) = m k + e^*(m,k)$ satisfies
+\[
+p^*(m,k+1) - p^*(m,k) = m + \bigl(e^*(m,k+1) - e^*(m,k)\bigr) \in \{m - 1,\, m,\, m + 1\}.
+\]
+Since $m \ge 3$, $p^*(m,\cdot)$ is strictly increasing with gap at least $2$, and $p^*(m,k) \ge m k > k$. Hence $b^*(m,k) = p^*(m,k) + k$ is strictly increasing, $g^*(m,n) = \#\{k \ge 1 : p^*(m,k) < n\}$ satisfies $p^*(m,k) < n \iff k \le g^*(m,n)$ for all $k \ge 1$, and $a^*(m,n) = n + g^*(m,n)$ is strictly increasing. By the Lambek--Moser duality argument~\cite{LambekMoser1954}, $(a^*(m,\cdot), b^*(m,\cdot))$ partitions $\Z_{>0}$: $a^*(m,n) = b^*(m,k)$ is impossible because $p^*(m,k) < n \implies k \le g^*(m,n) \implies b^*(m,k) < a^*(m,n)$ while $p^*(m,k) \ge n \implies k > g^*(m,n) \implies b^*(m,k) > a^*(m,n)$; conversely, if $x \ge 1$ is not of the form $b^*(m,k)$ and $K = \#\{k \ge 1 : b^*(m,k) < x\}$, then $g^*(m, x - K) = K$ and $a^*(m, x - K) = x$.
+
+The heart of our proof is the exact algebraic alignment between the step positions of consecutive phases under the map $r \mapsto p^*(m,r)$:
+
+\begin{lemma}[Step-Echo Identities]\label{lem:step-echo}
+For all $m \ge 3$, $j \ge 0$, and $0 \le i < M$:
+\begin{align}
+p^*(m,\, u_{2j} + i\Delta_{2j}) &= u_{2j+1} + i\Delta_{2j+1}, \label{eq:echo-even} \\
+p^*(m,\, u_{2j+1} + i\Delta_{2j+1}) + 1 &= u_{2j+2} + i\Delta_{2j+2}. \label{eq:echo-odd}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:steps}(1) and~\eqref{eq:delta-rec}--\eqref{eq:u-rec},
+\[
+p^*(m,\, u_{2j} + i\Delta_{2j}) = m(u_{2j} + i\Delta_{2j}) + (M - i) = (m u_{2j} + M) + i(m\Delta_{2j} - 1) = u_{2j+1} + i\Delta_{2j+1}.
+\]
+Similarly, by Lemma~\ref{lem:steps}(2) and~\eqref{eq:delta-rec}--\eqref{eq:u-rec},
+\begin{align*}
+p^*(m,\, u_{2j+1} + i\Delta_{2j+1}) + 1 &= m(u_{2j+1} + i\Delta_{2j+1}) + i + 1 \\
+&= (m u_{2j+1} + 1) + i(m\Delta_{2j+1} + 1) = u_{2j+2} + i\Delta_{2j+2}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[The Exact Echo Law]\label{thm:echo}
+For every integer $m \ge 3$ and every $k \ge 1$,
+\begin{equation}\label{eq:echo-law}
+g^*(m, k + m) - g^*(m, k) = 1 + \bigl(e^*(m, k + 1) - e^*(m, k)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Notice that $g^*(m, k+m) - g^*(m, k) = \#\{r \ge 1 : k \le p^*(m, r) < k + m\}$. We verify~\eqref{eq:echo-law} in the three cases of Lemma~\ref{lem:steps}:
+\begin{itemize}
+\item \emph{Down-step ($k = u_{2j} + i\Delta_{2j}$, $0 \le i < M$):} If $j = 0$, then $k = 1 + i \le M$, so $k + m \le M + m = p^*(m,1)$ and the interval $[k, k+m)$ contains $0$ values of $p^*$. If $j \ge 1$, write $r = u_{2j-1} + i\Delta_{2j-1}$; by~\eqref{eq:echo-odd}, $p^*(m,r) = k - 1$, and since $r$ is an up-step, $p^*(m, r+1) = p^*(m,r) + m + 1 = k + m$. Again $[k, k+m)$ contains $0 = 1 + (-1)$ values of $p^*$.
+\item \emph{Up-step ($k = u_{2j+1} + i\Delta_{2j+1}$, $0 \le i < M$):} Write $r = u_{2j} + i\Delta_{2j}$; by~\eqref{eq:echo-even}, $p^*(m,r) = k$. Since $r$ is a down-step, $p^*(m, r+1) = k + m - 1 < k + m$, while $p^*(m, r+2) \ge p^*(m, r+1) + (m - 1) = k + 2m - 2 \ge k + m$ (as $m \ge 3$). Hence $[k, k+m)$ contains exactly $2 = 1 + (+1)$ values of $p^*$.
+\item \emph{Flat step (all other $k \ge 1$):} Since $1 \le k \le M$ are Phase-$0$ down-steps, we have $k \ge M + 1$. Set $r = g^*(m,k)$, so $p^*(m, r+1) \ge k$. If $p^*(m, r+1) \ge k + m$, then $r \ge 1$ (since $p^*(m,1) = m + M < k + m$) and $p^*(m,r) \le k - 1$ forces $p^*(m,r) = k - 1$ and $p^*(m, r+1) = p^*(m,r) + m + 1$, making $r$ an up-step and $k = p^*(m,r) + 1$ a down-step by~\eqref{eq:echo-odd}, contradiction. Likewise, if $p^*(m, r+2) < k + m$, then $p^*(m, r+1) = k$ and $p^*(m, r+2) = p^*(m, r+1) + m - 1$, making $r + 1$ a down-step and $k = p^*(m, r+1)$ an up-step by~\eqref{eq:echo-even}, contradiction. Thus $k \le p^*(m, r+1) < k + m \le p^*(m, r+2)$, so $[k, k+m)$ contains exactly $1 = 1 + 0$ value of $p^*$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proofs of the Main Theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wave}]
+\emph{Existence.} We already proved that $(a^*, b^*)$ is a strictly increasing complementary partition of $\Z_{>0}$. We prove $b^*(m,k) = \sum_{j=0}^{m-1} a^*(m, k+j)$ by induction on $k \ge 1$. For $k = 1$, since $p^*(m,1) = m + M \ge m + 2 > m$, we have $g^*(m, n) = 0$ and $a^*(m,n) = n$ for all $1 \le n \le m$, so
+\[
+\sum_{j=0}^{m-1} a^*(m, 1+j) = \frac{m(m+1)}{2} = (m+1) + \frac{(m+1)(m-2)}{2} = (m+1) + M = b^*(m,1).
+\]
+For the induction step $k \to k + 1$, telescoping the sum and applying Theorem~\ref{thm:echo} gives
+\begin{align*}
+\sum_{j=0}^{m-1} a^*(m, k+1+j) - \sum_{j=0}^{m-1} a^*(m, k+j)
+&= a^*(m, k+m) - a^*(m, k) \\
+&= m + \bigl(g^*(m, k+m) - g^*(m, k)\bigr) \\
+&= (m + 1) + \bigl(e^*(m, k+1) - e^*(m, k)\bigr) \\
+&= b^*(m, k+1) - b^*(m, k).
+\end{align*}
+
+\emph{Uniqueness.} Suppose $(a, b)$ is any strictly increasing complementary partition of $\Z_{>0}$ with $b_k = \sum_{j=0}^{m-1} a_{k+j}$. We prove $a_n = a^*(m,n)$ by strong induction on $n \ge 1$. Assuming $a_i = a^*(m,i)$ for all $1 \le i < n$, we have $b_k = b^*(m,k)$ whenever $k + m - 1 < n$. On the other hand, whenever $k + m - 1 \ge n$, strict monotonicity and $m \ge 3$ imply $b_k \ge a_k + a_{k+m-1} \ge 1 + a_n > a_n$ and similarly $b^*(m,k) > a^*(m,n)$. If $a_n < a^*(m,n)$, then $a_n$ cannot appear in $(a^*(m,r))_{r \ge 1}$ (all $r < n$ agree with $a_r < a_n$, and all $r \ge n$ are $\ge a^*(m,n) > a_n$), so by complementarity $a_n = b^*(m,k)$ for some $k \ge 1$. We cannot have $k + m - 1 \ge n$ (else $b^*(m,k) > a^*(m,n) > a_n$), so $k + m - 1 < n$ and hence $a_n = b^*(m,k) = b_k$, contradicting complementarity of $(a, b)$. The symmetric argument rules out $a^*(m,n) < a_n$. Hence $a_n = a^*(m,n)$ for all $n \ge 1$, and therefore $b_k = b^*(m,k)$ for all $k \ge 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:envelope}]
+By Theorem~\ref{thm:wave}, $a_n = n + g^*(m,n)$, while $\lfloor ((m+1)n - 1)/m \rfloor = n + \lfloor (n - 1)/m \rfloor$. Hence $d_m(n) = \lfloor (n - 1)/m \rfloor - g^*(m,n)$.
+
+For the lower bound $d_m(n) \ge 0$: if $g^*(m,n) = 0$ this is trivial; if $g^*(m,n) \ge 1$, then $m g^*(m,n) \le p^*(m, g^*(m,n)) \le n - 1$, so $g^*(m,n) \le \lfloor (n-1)/m \rfloor$.
+
+For the upper bound $d_m(n) \le \lfloor m/2 \rfloor$: let $q = \lfloor (n-1)/m \rfloor$. If $q \le \lfloor m/2 \rfloor$ we are done. Otherwise set $k = q - \lfloor m/2 \rfloor \ge 1$. One checks immediately for both even $m = 2r$ ($M = 2r^2 - r - 1 \le 2r^2 = m\lfloor m/2 \rfloor$) and odd $m = 2r+1$ ($M = 2r^2 + r - 1 \le 2r^2 + r = m\lfloor m/2 \rfloor$) that $M \le m \lfloor m/2 \rfloor$. Hence
+\[
+p^*(m,k) = m k + e^*(m,k) \le m k + M \le m k + m \lfloor m/2 \rfloor = m q \le n - 1 < n,
+\]
+so $k \le g^*(m,n)$ and thus $q - g^*(m,n) \le \lfloor m/2 \rfloor$.
+
+For sharpness: for any $j \ge 0$, take $k_0 = u_{2j+2}(m)$ (the right endpoint of the $j$-th $M$-plateau, where $e^*(m, k_0) = M$) and set $n = m k_0 + M = p^*(m, k_0)$. Then $g^*(m, n) = k_0 - 1$. Furthermore, for $m = 2r$ ($r \ge 2$), $M - 1 = (2r)(r-1) + (r-2)$ with $0 \le r - 2 < 2r$, and for $m = 2r+1$ ($r \ge 1$), $M - 1 = (2r+1)(r-1) + (2r-1)$ with $0 \le 2r - 1 < 2r + 1$; in both parities $\lfloor (M - 1)/m \rfloor = \lfloor m/2 \rfloor - 1$. Therefore
+\[
+\left\lfloor \frac{n - 1}{m} \right\rfloor = k_0 + \left\lfloor \frac{M - 1}{m} \right\rfloor = k_0 + \left\lfloor \frac{m}{2} \right\rfloor - 1,
+\]
+so $d_m(n) = (k_0 + \lfloor m/2 \rfloor - 1) - (k_0 - 1) = \lfloor m/2 \rfloor$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blocks}]
+For $k = 1$, $S_m(1) = 1$, $E_m(1) = m$, and $L_m(1) = m = m^0 + m - 1$. Since $p^*(m,1) = m + M \ge m + 2$, we have $g^*(m,n) = 0 = \lfloor (n-1)/m \rfloor$ for $1 \le n \le m$, whereas at $n = m + 1$, $g^*(m, m+1) = 0 < 1 = \lfloor m/m \rfloor$.
+
+For $k \ge 2$, set $j = k - 2 \ge 0$, so $S_m(k) = m v_{2j} + 2$ and $E_m(k) = m(u_{2j+1} + 1)$. By Lemma~\ref{lem:params}(2),
+\[
+L_m(k) = E_m(k) - S_m(k) + 1 = m(u_{2j+1} - v_{2j}) + m - 1 = m \cdot m^{2j+1} + m - 1 = m^{2(k-1)} + m - 1.
+\]
+The closed forms~\eqref{eq:endpoints} follow immediately from Lemma~\ref{lem:params}(3) by multiplying $2(m+1)(u_{2j+1} + 1) = m(m+2)m^{2j+1} + m$ by $m$ and subtracting $L_m(k) - 1 = m^{2(k-1)} + m - 2$.
+
+Now let $n \in [m v_{2j} + 2,\, m(u_{2j+1} + 1)]$ and set $q = \lfloor (n-1)/m \rfloor$; then $v_{2j} \le q \le u_{2j+1}$. If $q = v_{2j}$, then $e^*(m, v_{2j}) = 1$ by Lemma~\ref{lem:steps}(1) (with $i = M - 1$), so $p^*(m, q) = m v_{2j} + 1 < n$. If $v_{2j} + 1 \le q \le u_{2j+1}$, then $e^*(m, q) = 0$ by Lemma~\ref{lem:steps}(4), so $p^*(m, q) = m q \le n - 1 < n$. In both cases $q \le g^*(m,n)$, and combining with $g^*(m,n) \le q$ yields $d_m(n) = 0$.
+
+For left maximality at $n = S_m(k) - 1 = m v_{2j} + 1$: $\lfloor (n-1)/m \rfloor = v_{2j}$, while $p^*(m, v_{2j}) = m v_{2j} + 1 = n$, so $g^*(m,n) < v_{2j}$ and $d_m(n) \ge 1$. For right maximality at $n = E_m(k) + 1 = m(u_{2j+1} + 1) + 1$: $\lfloor (n-1)/m \rfloor = u_{2j+1} + 1$, while $e^*(m, u_{2j+1} + 1) = 1$ (since $u_{2j+1}$ is the first up-step of Phase $2j+1$), so $p^*(m, u_{2j+1} + 1) = n$ and hence $g^*(m,n) < u_{2j+1} + 1$, giving $d_m(n) \ge 1$.
+\end{proof}
+
+\section{Explicit Specializations (\texorpdfstring{$m = 3, 4, 5, 6$}{m = 3, 4, 5, 6}) and Lean~4 Verification}\label{sec:tables}
+
+Setting $m = 4$ in Theorems~\ref{thm:envelope} and~\ref{thm:blocks} immediately proves Corollary~\ref{cor:a394676} (OEIS~\href{https://oeis.org/A394676}{A394676}), while setting $m = 3$ recovers Conjectures~1 and~2 of OEIS~\href{https://oeis.org/A394576}{A394576}: $S_3(k) = (7 \cdot 9^{k-1} + 1)/8$, $E_3(k) = (15 \cdot 9^{k-1} + 9)/8$, $L_3(k) = 9^{k-1} + 2$, and gap length $G_3(k) = S_3(k) - E_3(k-1) - 1 = 6 \cdot 9^{k-2} - 2$ for all $k \ge 2$. Table~\ref{tab:blocks} summarizes the exact wave parameters and first four maximal stable blocks for $m = 3, 4, 5, 6$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact wave amplitude $M(m)$, maximum defect $\lfloor m/2 \rfloor$, and first four maximal stable blocks $[S_m(k), E_m(k)]$ of length $L_m(k) = m^{2(k-1)} + m - 1$ for $m = 3, 4, 5, 6$.}
+\label{tab:blocks}
+\medskip
+\small
+\begin{tabular}{@{}ccccllll@{}}
+\toprule
+$m$ & $M(m)$ & $\max d_m$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ \\
+\midrule
+$3$ & $2$ & $1$ & $[1, 3]$ ($3$) & $[8, 18]$ ($11$) & $[71, 153]$ ($83$) & $[638, 1368]$ ($731$) \\
+$4$ & $5$ & $2$ & $[1, 4]$ ($4$) & $[22, 40]$ ($19$) & $[358, 616]$ ($259$) & $[5734, 9832]$ ($4099$) \\
+$5$ & $9$ & $2$ & $[1, 5]$ ($5$) & $[47, 75]$ ($29$) & $[1197, 1825]$ ($629$) & $[29947, 45575]$ ($15629$) \\
+$6$ & $14$ & $3$ & $[1, 6]$ ($6$) & $[86, 126]$ ($41$) & $[3146, 4446]$ ($1301$) & $[113306, 159966]$ ($46661$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All results in this paper are formalized in Lean~4 (v4.33.1 with Mathlib) in the self-contained module \texttt{ForbiddenSumComplementary.lean} (1{,}460 lines). The module compiles via \texttt{lake build FormalConjectures.ForbiddenSumComplementary} with \textbf{0 errors}, \textbf{0 warnings}, \textbf{0 \texttt{sorry}}, and \textbf{0 \texttt{native\_decide}}. Running \texttt{\#print axioms} on all twelve principal theorems confirms that every result depends strictly on the three standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Table~\ref{tab:lean} records the exact correspondence between the paper and the formalization.
+
+\begin{table}[ht]
+\centering
+\caption{Correspondence between mathematical results and verified Lean~4 theorems in \texttt{ForbiddenSumComplementary.lean}.}
+\label{tab:lean}
+\medskip
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper Result & Lean 4 Theorem (\texttt{ForbiddenSumComplementary.*}) \\
+\midrule
+Lemma~\ref{lem:params}(3) & \texttt{u\_even\_closed\_form}, \texttt{u\_odd\_succ\_closed\_form} \\
+Theorem~\ref{thm:echo} & \texttt{echo\_law} \\
+Theorem~\ref{thm:wave} (Sum identity) & \texttt{b\_star\_eq\_sum\_a\_star} \\
+Theorem~\ref{thm:wave} (Existence) & \texttt{forbidden\_sum\_pair\_exists} \\
+Theorem~\ref{thm:wave} (Uniqueness) & \texttt{forbidden\_sum\_pair\_unique} \\
+Theorem~\ref{thm:envelope} & \texttt{universal\_envelope\_bounds} \\
+Theorem~\ref{thm:blocks}(2) & \texttt{stable\_block\_length} \\
+Theorem~\ref{thm:blocks}(3) & \texttt{stable\_block\_endpoints\_closed\_form} \\
+Theorem~\ref{thm:blocks}(1) & \texttt{stable\_blocks\_exact} \\
+Corollary~\ref{cor:a394676} (OEIS A394676) & \texttt{a394676\_complete\_resolution} \\
+Section~\ref{sec:tables} (OEIS A394576) & \texttt{a394576\_conjectures\_1\_2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{EulerSolve1017}
+EulerSolve, Problem 1017---Complementary Sequences (analysis of the $m=3$ case, OEIS A394576), \url{https://eulersolve.org/problem/1017/}.
+
+\bibitem{Kimberling2007}
+C.~Kimberling, Complementary equations, \emph{J. Integer Seq.} \textbf{10} (2007), Article 07.1.4.
+
+\bibitem{LambekMoser1954}
+J.~Lambek and L.~Moser, Inverse and complementary sequences of natural numbers, \emph{Amer. Math. Monthly} \textbf{61} (1954), 454--458.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entries \href{https://oeis.org/A394576}{A394576} and \href{https://oeis.org/A394676}{A394676} (Hoang Xuan Thanh, May--September 2026).
+
+\bibitem{ThanhZenodo2026}
+H.~X. Thanh, Algorithm for OEIS A394576, A394676 and Generalized Forbidden Sums, Zenodo, September 2026, \href{https://doi.org/10.5281/zenodo.22674326}{doi:10.5281/zenodo.22674326}.
+
+\end{thebibliography}
+
+\end{document}

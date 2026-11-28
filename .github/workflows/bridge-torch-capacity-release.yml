@@ -46,14 +46,15 @@ jobs:
             sleep 3
           done
           echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Wait for Lean CI
+      - name: Dispatch and wait for Lean CI
         env:
           SOURCE_COMMIT: ${{ steps.extract.outputs.source_commit }}
         run: |
           set -euo pipefail
+          gh workflow run bridge-torch-capacity-lean.yml --ref main
           run_id=""
           for attempt in $(seq 1 60); do
-            run_id="$(gh run list --workflow bridge-torch-capacity-lean.yml --commit "$SOURCE_COMMIT" --json databaseId --jq '.[0].databaseId // empty')"
+            run_id="$(gh run list --workflow bridge-torch-capacity-lean.yml --commit "$SOURCE_COMMIT" --json databaseId,headSha --jq '.[] | select(.headSha == env.SOURCE_COMMIT) | .databaseId' | head -n 1)"
             if [ -n "$run_id" ]; then break; fi
             sleep 5
           done

@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**18 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**19 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Papers
 
@@ -42,6 +42,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 | --- | --- | --- | --- | --- |
 | [f-exclusive $K_{1,2}$ extremal bounds](papers/edge-mappings-p3/) | Refutation of Caro–Patkós–Tuza–Vizer Proposition 21, and the sharp bound `s(n,K_{1,2}) ≤ p(n,K_{1,2}) ≤ 2n` with the $K_5$ extremal characterization | Provisional; definitions and original star bounds credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/edge-mappings-p3-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/edge-mappings-p3-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/edge-mappings-p3-lean.yml) |
 | [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Formalization of Gupta's independence-number inequality against the upstream Formal Conjectures statement | Existing mathematical proof; no priority claimed | [Release publication](https://github.com/vexpaer/justsomepaper/actions/workflows/publish-paper-collection.yml) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
+| [Unconditional Linear-Edge Perfectly Pebblable Graphs](papers/sparse-perfect-pebbling/) | Unconditional existence of linear-edge perfectly pebblable graphs; the family `K₁ ∨ Cₖ²` with `|E| = 3|V| − 3`; an unconditional universal-hub path-cover criterion and unconditional block-wheel result | Provisional for these unconditional results; the pebbling framework, complete-graph result, ASH-based sparse existence, and ASH-based block-wheel result are credited to Csernák–Soukup ([2604.22341](https://arxiv.org/abs/2604.22341), [2610.09650](https://arxiv.org/abs/2610.09650), Theorems 6.9, 6.11, 6.13) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sparse-perfect-pebbling-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/sparse-perfect-pebbling-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/sparse-perfect-pebbling-lean.yml) |
 
 ### Discrete optimization
 

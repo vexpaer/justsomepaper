@@ -1,0 +1,96 @@
+name: Publish sparse perfect pebbling release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'papers/sparse-perfect-pebbling/README.md'
+      - '.github/workflows/sparse-perfect-pebbling-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: sparse-perfect-pebbling-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and unpack the original source archive
+        run: |
+          python -m pip install --disable-pip-version-check gdown
+          mkdir -p papers/sparse-perfect-pebbling/original
+          gdown --fuzzy 'https://drive.google.com/file/d/15OmprZ1TVEJtD96B1oa9ef5PT0oBVZXG/view?usp=drivesdk' -O /tmp/sparse-perfect-pebbling-lean.zip
+          unzip -t /tmp/sparse-perfect-pebbling-lean.zip
+          cp /tmp/sparse-perfect-pebbling-lean.zip papers/sparse-perfect-pebbling/original/
+          mkdir -p /tmp/spp-original
+          unzip -o /tmp/sparse-perfect-pebbling-lean.zip -d /tmp/spp-original
+          cp /tmp/spp-original/sparse_perfect_pebbling.pdf papers/sparse-perfect-pebbling/
+          cp /tmp/spp-original/sparse_perfect_pebbling.tex papers/sparse-perfect-pebbling/
+          cp /tmp/spp-original/SparsePerfectPebbling.lean papers/sparse-perfect-pebbling/
+          cp /tmp/spp-original/README.md papers/sparse-perfect-pebbling/original/README.md
+          (cd papers/sparse-perfect-pebbling && zip -j sparse-perfect-pebbling-lean.zip SparsePerfectPebbling.lean)
+      - name: Commit original source files without rewriting their bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add papers/sparse-perfect-pebbling/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add sparse perfect pebbling paper and Lean source'
+            git push origin HEAD:main
+          fi
+      - name: Create GitHub Release and upload original assets
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const tag = 'sparse-perfect-pebbling-v1.0.0';
+            const head = (await github.rest.repos.getBranch({owner, repo, branch: 'main'})).data.commit.sha;
+            let release;
+            try {
+              release = (await github.rest.repos.getReleaseByTag({owner, repo, tag})).data;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              release = (await github.rest.repos.createRelease({
+                owner, repo, tag_name: tag, target_commitish: head,
+                name: 'Unconditional Linear-Edge Perfectly Pebblable Graphs v1.0.0',
+                draft: false, prerelease: false,
+                body: 'Provisional priority is limited to the unconditional linear-edge existence theorem, the new family K₁ ∨ Cₖ², the unconditional universal-hub path-cover criterion, and the unconditional Wₖ result. The perfectly pebblable framework, complete-graph result, ASH-based sparse existence, ASH-dependent path-cover criterion, and ASH-based Wₖ theorem are credited to Csernák and Soukup (arXiv:2604.22341; arXiv:2610.09650, Theorems 6.9, 6.11, 6.13). See papers/sparse-perfect-pebbling/README.md for the full scope and references.'
+              })).data;
+            }
+            const assets = [
+              ['sparse_perfect_pebbling.pdf', 'application/pdf'],
+              ['sparse_perfect_pebbling.tex', 'text/x-tex'],
+              ['sparse-perfect-pebbling-lean.zip', 'application/zip']
+            ];
+            for (const [name, contentType] of assets) {
+              if (release.assets.some(asset => asset.name === name)) continue;
+              const path = name.endsWith('.zip')
+                ? 'papers/sparse-perfect-pebbling/sparse-perfect-pebbling-lean.zip'
+                : 'papers/sparse-perfect-pebbling/' + name;
+              const data = fs.readFileSync(path);
+              await github.rest.repos.uploadReleaseAsset({
+                owner, repo, release_id: release.id, name, data,
+                headers: {'content-type': contentType, 'content-length': data.length}
+              });
+            }
+            core.info('Release published: ' + release.html_url);
+      - name: Dispatch the Lean verification workflow
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'sparse-perfect-pebbling-lean.yml',
+              ref: 'main'
+            });

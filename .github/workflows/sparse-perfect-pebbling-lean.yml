@@ -1,0 +1,35 @@
+name: Sparse perfect pebbling — Verify Lean proof
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/sparse-perfect-pebbling/**'
+      - '.github/workflows/sparse-perfect-pebbling-lean.yml'
+      - '.github/scripts/verify-fc-module.sh'
+  pull_request:
+    paths:
+      - 'papers/sparse-perfect-pebbling/**'
+      - '.github/workflows/sparse-perfect-pebbling-lean.yml'
+      - '.github/scripts/verify-fc-module.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit named theorems
+        run: |
+          bash .github/scripts/verify-fc-module.sh papers/sparse-perfect-pebbling SparsePerfectPebbling.lean SparsePerfectPebbling.lean FormalConjectures.SparsePerfectPebbling SparsePerfectPebbling allOnes_not_stackable clearable_imp_stackable triangle_stack_clearable universal_hub_perfectly_pebblable coneCycleSq_card coneCycleSq_edge_card coneCycleSq_perfectly_pebblable blockWheel_card blockWheel_edge_card blockWheel_perfectly_pebblable
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sparse-perfect-pebbling-lean-axioms
+          path: papers/sparse-perfect-pebbling/lean-axioms.txt
+          if-no-files-found: warn

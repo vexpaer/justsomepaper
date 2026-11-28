@@ -20,7 +20,11 @@ The main existence claim is therefore witnessed by graphs satisfying
 
 ## Files
 
-**Publication status:** the original archive has been inspected in this conversation, but its binary/source files have not yet been committed to this repository. The GitHub Actions runner cannot download the private Drive file using an unauthenticated link. The following original artifacts are pending upload: `sparse_perfect_pebbling.pdf`, `sparse_perfect_pebbling.tex`, `SparsePerfectPebbling.lean`, and `original/sparse-perfect-pebbling-lean.zip`. The original archive's `README.md` will be preserved as `original/README.md`. CI output will be added as `lean-axioms.txt` after the Lean source is uploaded.
+- `sparse_perfect_pebbling.pdf` — original manuscript PDF.
+- `sparse_perfect_pebbling.tex` — original LaTeX source.
+- `SparsePerfectPebbling.lean` — original Lean 4 formalization.
+- `source/README.md` — README included in the original source archive.
+- `original/sparse-perfect-pebbling-lean.zip` — byte-for-byte original uploaded ZIP.
 
 ## Verification
 

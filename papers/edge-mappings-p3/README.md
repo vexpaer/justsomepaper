@@ -10,3 +10,7 @@ The definitions of $s(n,G)$ and $p(n,G)$, f-exclusive copies, the relation $s \l
 - [TeX](paper/edge_mappings_p3_paper.tex)
 - [Original ZIP](original/edge-mappings-p3-lean.zip)
 - Lean source: EdgeMappingsP3.lean, extracted without conversion from the original ZIP.
+
+## Citation
+
+Cite the version-specific Zenodo DOI [10.5281/zenodo.24625815](https://doi.org/10.5281/zenodo.24625815) ([record 24625815](https://zenodo.org/records/24625815); published 2026-11-28; CC BY 4.0). The concept DOI for all versions is [10.5281/zenodo.24625814](https://doi.org/10.5281/zenodo.24625814). Citation metadata is in [CITATION.cff](CITATION.cff). The paper-specific release tag is `edge-mappings-p3-v1.0.0`.

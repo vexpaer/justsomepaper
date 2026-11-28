@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the version-specific Zenodo DOI."
+title: "Global Optimality of Shift-and-Reverse Permutations for Odd-Power Displacement Sums"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.0.0
+date-released: "2026-11-28"
+doi: 10.5281/zenodo.24625736
+repository-code: https://github.com/vexpaer/justsomepaper/tree/main/papers/odd-power-perm-max
+license: CC-BY-4.0
+keywords:
+  - permutations
+  - displacement sums
+  - odd powers
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: unpublished
+  title: "Global Optimality of Shift-and-Reverse Permutations for Odd-Power Displacement Sums"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026
+  date-published: "2026-11-28"
+  doi: 10.5281/zenodo.24625736
+  url: https://doi.org/10.5281/zenodo.24625736

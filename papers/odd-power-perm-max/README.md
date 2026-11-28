@@ -10,3 +10,7 @@ The shift-and-reverse family, the candidate sum $G_{q,n}(s)$, the $q=3$ asymptot
 - [TeX](paper/odd_power_perm_max_paper.tex)
 - [Original ZIP](original/odd-power-perm-max-lean.zip)
 - Lean source: OddPowerPermMax.lean, extracted without conversion from the original ZIP.
+
+## Citation
+
+Cite the version-specific Zenodo DOI [10.5281/zenodo.24625736](https://doi.org/10.5281/zenodo.24625736) ([record 24625736](https://zenodo.org/records/24625736); published 2026-11-28; CC BY 4.0). The concept DOI for all versions is [10.5281/zenodo.24625735](https://doi.org/10.5281/zenodo.24625735). Citation metadata is in [CITATION.cff](CITATION.cff). The paper-specific release tag is `odd-power-perm-max-v1.0.0`.

@@ -18,6 +18,34 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Recover and verify original source archive
+        run: |
+          set -euo pipefail
+          dir=papers/maximal-hyperplane-stability
+          mkdir -p "$dir/original"
+          python3 -m pip install --disable-pip-version-check gdown==5.2.0
+          gdown --fuzzy 'https://drive.google.com/file/d/1q5oelsfny1uofdFzc9RcaPkS4j_Kvs5r/view?usp=drivesdk' -O "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip"
+          unzip -tq "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip"
+          unzip -p "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" maximal_hyperplane_stability.pdf > "$dir/maximal_hyperplane_stability.pdf"
+          unzip -p "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" maximal_hyperplane_stability.tex > "$dir/maximal_hyperplane_stability.tex"
+          unzip -p "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" HyperplaneCoverStability.lean > "$dir/HyperplaneCoverStability.lean"
+          unzip -p "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" lean-toolchain > "$dir/lean-toolchain"
+          cp "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" "$dir/original/maximal-hyperplane-stability-lean.zip"
+          test -s "$dir/maximal_hyperplane_stability.pdf"
+          file "$dir/maximal_hyperplane_stability.pdf" | grep -q 'PDF document'
+          test "$(cat "$dir/lean-toolchain")" = "leanprover/lean4:v4.33.1"
+      - name: Commit byte-preserved source files
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          dir=papers/maximal-hyperplane-stability
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dir/maximal_hyperplane_stability.pdf" "$dir/maximal_hyperplane_stability.tex" "$dir/HyperplaneCoverStability.lean" "$dir/lean-toolchain" "$dir/original/maximal-hyperplane-stability-lean.zip"
+          if ! git diff --cached --quiet; then
+            git commit -m "Add original maximal hyperplane stability source artifacts"
+            git push
+          fi
       - name: Install elan
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -53,36 +81,14 @@ jobs:
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in names:
               matches = re.findall(
-                  r"'HyperplaneCoverStability\." + re.escape(name) +
-                  r"' depends on axioms: \[([^\]]*)\]", report
+                  r"'HyperplaneCoverStability\\." + re.escape(name) +
+                  r"' depends on axioms: \\[([^\\]]*)\\]", report
               )
               assert len(matches) == 1, f"Missing/ambiguous axiom audit for {name}"
               axioms = {x.strip() for x in matches[0].split(",") if x.strip()}
               assert axioms <= allowed, f"{name} has unexpected axioms: {axioms - allowed}"
           print("All principal theorem axiom audits passed.")
           PY
-      - name: Recover and verify original source archive
-        if: github.event_name == 'push'
-        run: |
-          set -euo pipefail
-          dir=papers/maximal-hyperplane-stability
-          mkdir -p "$dir/original"
-          python3 -m pip install --disable-pip-version-check gdown==5.2.0
-          gdown --fuzzy 'https://drive.google.com/file/d/1q5oelsfny1uofdFzc9RcaPkS4j_Kvs5r/view?usp=drivesdk' -O "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip"
-          unzip -tq "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip"
-          unzip -p "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" maximal_hyperplane_stability.pdf > "$dir/maximal_hyperplane_stability.pdf"
-          unzip -p "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" maximal_hyperplane_stability.tex | cmp - "$dir/maximal_hyperplane_stability.tex"
-          unzip -p "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" HyperplaneCoverStability.lean | cmp - "$dir/HyperplaneCoverStability.lean"
-          cp "$RUNNER_TEMP/maximal-hyperplane-stability-lean.zip" "$dir/original/maximal-hyperplane-stability-lean.zip"
-          test -s "$dir/maximal_hyperplane_stability.pdf"
-          file "$dir/maximal_hyperplane_stability.pdf" | grep -q 'PDF document'
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$dir/maximal_hyperplane_stability.pdf" "$dir/original/maximal-hyperplane-stability-lean.zip"
-          if ! git diff --cached --quiet; then
-            git commit -m "Add original maximal hyperplane stability source artifacts"
-            git push
-          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

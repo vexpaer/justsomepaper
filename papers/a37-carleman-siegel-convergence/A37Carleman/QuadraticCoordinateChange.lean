@@ -99,7 +99,7 @@ theorem sum_quadratic_insertion_fiber {j : ℕ}
   · intro a ha
     refine ⟨(Function.update (collapseWord w r) r a, splitPair w r), ?_, ?_⟩
     · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (expandSlot_reconstruct w r a).symm⟩
-    · exact Function.update_self r a _
+    · simp
   · intro p hp
     have he := expandSlot_recover w r p.1 p.2 ((Finset.mem_filter.mp hp).2.symm)
     exact congrArg₂ H he.2 he.1
@@ -136,7 +136,7 @@ theorem quadraticBlock_coordinateChange
     ring
   rw [hl, Matrix.mul_apply]
   simp only [quadraticBlock, Finset.mul_sum]
-  rw [Finset.sum_comm]
+  conv_rhs => rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro r _
   have hr :

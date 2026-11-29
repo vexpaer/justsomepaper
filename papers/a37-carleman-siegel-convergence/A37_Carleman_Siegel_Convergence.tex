@@ -28,14 +28,14 @@
 
 \title{Geometric Convergence of Carleman Linearization for Nonresonant Quadratic Systems in the Siegel Domain}
 \author{Ximing Wang \\ \texttt{vexpaer@gmail.com}}
-\date{November 28, 2026}
+\date{November 28, 2026; revised November 29, 2026 (v2.0.0)}
 
 \sloppy
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We resolve Open Quantum Problem A37 from the official catalog \emph{Open Problems in Quantum Mechanics for AI Agents} (\url{https://openquantumproblems.com/p/A37}), posed by Jennings, Korzekwa, Lostaglio, Sornborger, Subasi, and Wang (\emph{Quantum} 10, 2233, 2026). For an autonomous quadratic ODE $\dot{x} = F_1 x + F_2 x^{\otimes 2}$ on $\C^N$ whose linear part $F_1 = Q\operatorname{diag}(\lambda_1,\dots,\lambda_N)Q^{-1}$ satisfies $\operatorname{Re}\lambda_i \le 0$ and is nonresonant of Diophantine type $(\Delta,\nu)$ in the Siegel domain ($0 \in \operatorname{conv}\{\lambda_i\}$), we prove that the order-$k$ truncated Carleman embedding converges uniformly and geometrically on $[0,T]$ whenever
+We give a claimed resolution of Open Quantum Problem A37 from the official catalog \emph{Open Problems in Quantum Mechanics for AI Agents} (\url{https://openquantumproblems.com/p/A37}), posed by Jennings, Korzekwa, Lostaglio, Sornborger, Subasi, and Wang (\emph{Quantum} 10, 2233, 2026). For an autonomous quadratic ODE $\dot{x} = F_1 x + F_2 x^{\otimes 2}$ on $\C^N$ whose linear part $F_1 = Q\operatorname{diag}(\lambda_1,\dots,\lambda_N)Q^{-1}$ satisfies $\operatorname{Re}\lambda_i \le 0$ and is nonresonant of Diophantine type $(\Delta,\nu)$ in the Siegel domain ($0 \in \operatorname{conv}\{\lambda_i\}$), we prove that the order-$k$ truncated Carleman embedding converges uniformly and geometrically on $[0,T]$ whenever
 \[
   R_{\mathrm{Siegel}} := \frac{3 \cdot 2^{3\nu + 4}\, s\,\norm{Q^{-1}F_2 Q^{\otimes 2}} \sup_{t \in [0,T]} \norm{Q^{-1}x(t)}}{\Delta} < 1,
 \]
@@ -43,7 +43,7 @@ where $s$ is the column sparsity of $\tilde F_2 = Q^{-1} F_2 Q^{\otimes 2}$. Spe
 \[
   \sup_{t \in [0,T]} \norm{x(t) - y_k^{[1]}(t)} \le 2 k T \norm{Q} \norm{\tilde F_2} \Bigl(\sup_{t \in [0,T]}\norm{Q^{-1}x(t)}\Bigr)^2 R_{\mathrm{Siegel}}^{k-1},
 \]
-so a truncation order $k = O(\log(T/\varepsilon))$ suffices to achieve uniform error $\varepsilon$. Unlike the naive per-level bound of Jennings et al.\ (Theorem~I.5), which introduces a super-exponential factor $k!\,\Xi_\nu(k-1)$, our proof is completely dimension-free and factorial-free. It combines three ingredients: (i) a Siegel--P\"oschel dyadic small-denominator counting lemma on full binary trees yielding $\prod_{u \in V_I(\mathbf t)} \delta(u)^{-1} \le (2^{3\nu+1}/\Delta)^{m-1}$; (ii) a $1$-column-sparse decomposition of $\tilde F_2$ paired with an orthogonal-row Hadamard spectral norm bound; and (iii) a direct scalar-majorant functional inversion for the inverse Carleman matrix $\tilde W_k = \tilde V_k^{-1}$ that eliminates both factorial and binomial overhead. All core combinatorial, majorant, operator-norm, propagator, convergence, and logarithmic-truncation theorems are formally verified in Lean~4.33.1 (Mathlib, zero \texttt{sorry}, standard axioms only), accompanied by a reproducible Python verification script.
+so a truncation order $k = O(\log(T/\varepsilon))$ suffices to achieve uniform error $\varepsilon$. Unlike the naive per-level bound of Jennings et al.\ (Theorem~I.5), which introduces a super-exponential factor $k!\,\Xi_\nu(k-1)$, our proof is completely dimension-free and factorial-free. It combines three ingredients: (i) a Siegel--P\"oschel dyadic small-denominator counting lemma on full binary trees yielding $\prod_{u \in V_I(\mathbf t)} \delta(u)^{-1} \le (2^{3\nu+1}/\Delta)^{m-1}$; (ii) a $1$-column-sparse decomposition of $\tilde F_2$ paired with an orthogonal-row Hadamard spectral norm bound; and (iii) a direct scalar-majorant functional inversion for the inverse Carleman matrix $\tilde W_k = \tilde V_k^{-1}$ that eliminates both factorial and binomial overhead. The full original-coordinate error bound, uniform convergence, and logarithmic truncation theorem are machine-checked in Lean~4.33.1 (Mathlib, zero \texttt{sorry}, standard axioms only), including the finite matrix identities and ODE error integral. A reproducible Python verification script is also provided.
 \end{abstract}
 
 \section{Introduction and Problem Statement}
@@ -73,7 +73,7 @@ the per-level estimates of Jennings et al.\ (Lemmas~I.3--I.4 and Theorem~I.5 of~
 
 \medskip
 \noindent\textbf{Main result and priority statement.}
-We answer A37 affirmatively in full generality, including the stronger logarithmic scaling $k = O(\log(T/\varepsilon))$. To the best of our knowledge, this work provides the first complete proof of Carleman convergence for general coupled nonresonant quadratic systems in the Siegel domain under~\eqref{eq:diophantine}, as well as the first Lean~4 formalization of the result. Our proof adapts the classical Siegel--P\"oschel small-denominator tree-cancellation argument~\cite{Siegel1942,Poschel1986} to matrix-valued Carleman operators via $1$-column-sparse orthogonal-row decomposition and replaces the tree-factor inverse estimate of~\cite{Jennings2026} with a direct scalar-majorant functional inversion.
+We answer A37 affirmatively in full generality, including the stronger logarithmic scaling $k = O(\log(T/\varepsilon))$. To the best of our knowledge, this work provides the first complete proof of Carleman convergence for general coupled nonresonant quadratic systems in the Siegel domain under~\eqref{eq:diophantine}, as well as a complete Lean~4 formalization of the result. Priority and the official catalogue classification remain subject to independent review. Our proof adapts the classical Siegel--P\"oschel small-denominator tree-cancellation argument~\cite{Siegel1942,Poschel1986} to matrix-valued Carleman operators via $1$-column-sparse orthogonal-row decomposition and replaces the tree-factor inverse estimate of~\cite{Jennings2026} with a direct scalar-majorant functional inversion.
 
 \begin{theorem}[Main Theorem --- Resolution of A37]\label{thm:main}
 Let $x : [0,T] \to \C^N$ solve~\eqref{eq:ode} with $F_1 = Q \operatorname{diag}(\lambda_1,\dots,\lambda_N) Q^{-1}$, $\operatorname{Re}\lambda_i \le 0$ for all $i \in [N]$, and spectrum $(\lambda_1,\dots,\lambda_N)$ satisfying the Diophantine condition~\eqref{eq:diophantine} of type $(\Delta, \nu)$ with $\Delta, \nu > 0$. Let $\tilde F_2 := Q^{-1} F_2 Q^{\otimes 2}$ have column sparsity at most $s \ge 1$, and let $M := \sup_{t \in [0,T]} \norm{Q^{-1} x(t)}_2$. Define
@@ -307,38 +307,36 @@ For (i), $k R_{\mathrm{Siegel}}^{k-1} \to 0$ as $k \to \infty$ whenever $0 \le R
 
 \section{Lean 4 Formalization and Numerical Verification}
 
-\subsection{Lean 4 Formalization Summary}
-The proof is formalized in Lean~4.33.1 (\texttt{leanprover/lean4:v4.33.1}) with Mathlib (commit \texttt{0df444a360ea}) as the library \texttt{A37Carleman}, compiling with zero errors, zero warnings, zero \texttt{sorry}, and depending exclusively on the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean} maps each manuscript result to its Lean~4 theorem.
+\subsection{End-to-end Lean 4 Formalization}
+The revised proof is formalized in Lean~4.33.1 with Mathlib pinned to commit \texttt{0df444a360ea}. At the fixed source commit \href{https://github.com/vexpaer/justsomepaper/commit/53c0fbf4dbca2c7f96aa0aa8d9287723247a5185}{\texttt{53c0fbf4}}, \href{https://github.com/vexpaer/justsomepaper/actions/runs/46239305733}{CI run 127} completed the build and the mandatory axiom audit of 121 named theorems. The four original-coordinate main theorems depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no unfinished proof or custom axiom was accepted.
 
-\begin{table}[h]
+The formalization constructs the actual finite tensor hierarchy, the Sylvester coefficients, the binary-tree expansion, and the forward and inverse substitution matrices. Ordered-word convolution and finite substitution establish the exact identities $C_kV_k=V_kD_k$ and $V_kW_k=W_kV_k=I$. The fundamental theorem of calculus gives the concrete variation-of-constants error integral. Explicit tensor-power coordinate changes transfer the estimate to arbitrary diagonalizable $F_1$, with $Q^{-1}F_2Q^{\otimes2}$ as the transformed quadratic coefficient. The error integral, matrix identities and propagator bound are derived, not hypotheses of the main theorems.
+
+\begin{table}[htbp]
 \centering
-\scriptsize
-\begin{tabular}{@{}lll@{}}
+\small
+\begin{tabular}{@{}p{0.29\linewidth}p{0.65\linewidth}@{}}
 \toprule
-Manuscript Result & Lean 4 Module & Formalized Theorem Name \\
+Result & Lean theorem (namespace \texttt{A37Carleman})\\
 \midrule
-Catalan bound $C_n \le 4^n$ & \texttt{SiegelTree.lean} & \texttt{catalan\_le\_four\_pow} \\
-Lemma~\ref{lem:sep} (descendant separation) & \texttt{SiegelTree.lean} & \texttt{LabeledTree.descendant\_denom\_sum\_ge} \\
-Lemma~\ref{lem:count} (Siegel--P\"oschel count) & \texttt{SiegelTree.lean} & \texttt{LabeledTree.smallNodeCount\_le} \\
-Theorem~\ref{thm:siegel_tree} (Siegel tree bound) & \texttt{SiegelTree.lean} & \texttt{LabeledTree.siegel\_tree\_denom\_bound} \\
-Proposition~\ref{prop:inv} (majorant block bound) & \texttt{Majorant.lean} & \texttt{majorantBlock\_le} \\
-Propagator series bound & \texttt{Majorant.lean} & \texttt{carleman\_propagator\_sum\_le} \\
-Lemma~\ref{lem:1cs}(a) ($1$-col-sparse decomp.) & \texttt{Operators.lean} & \texttt{colSparse\_decomp} \\
-Lemma~\ref{lem:1cs}(b) (dominated Hadamard) & \texttt{Operators.lean} & \texttt{oneColSparse\_dominated\_opNorm\_le} \\
-Proposition~\ref{prop:psi} (tree + sum bound) & \texttt{Operators.lean} & \texttt{weightedTreeOp\_opNorm\_le}, \texttt{psi\_tree\_sum\_bound} \\
-Inverse block induction & \texttt{Operators.lean} & \texttt{inverse\_carleman\_block\_bound} \\
-Semigroup contraction $\norm{e^{\tilde A_j \tau}} \le 1$ & \texttt{MainTheorem.lean} & \texttt{exp\_diag\_opNorm\_le\_one} \\
-Propagator block $\norm{(e^{\tilde C_k \tau})_{1,k}} \le 2(6R)^{k-1}$ & \texttt{MainTheorem.lean} & \texttt{carleman\_propagator\_block\_bound} \\
-Theorem~\ref{thm:main} (error bound) & \texttt{MainTheorem.lean} & \texttt{a37\_siegel\_carleman\_error\_bound} \\
-Theorem~\ref{thm:main}(i) (convergence) & \texttt{MainTheorem.lean} & \texttt{a37\_siegel\_carleman\_convergence} \\
-Theorem~\ref{thm:main}(ii) ($k = O(\log(T/\varepsilon))$) & \texttt{MainTheorem.lean} & \texttt{a37\_logarithmic\_truncation\_order} \\
+Small denominators & \texttt{LabeledTree.siegel\_tree\_denom\_bound}\\
+Actual tree expansion & \texttt{psiCoefficient\_eq\_treeCoefficient}\\
+Concrete coefficient norm & \texttt{psiCoefficient\_norm\_le}\\
+Inverse block bound & \texttt{concreteInverseBlock\_norm\_le}\\
+Matrix intertwining & \texttt{truncatedForward\_intertwining}\\
+Two-sided inverse & \texttt{truncatedForwardInverse\_identity}, \texttt{truncatedInverseForward\_identity}\\
+ODE error integral & \texttt{concrete\_error\_eq\_integral}\\
+Original-coordinate error & \texttt{a37\_original\_error\_bound}\\
+Uniform supremum bound & \texttt{a37\_original\_sup\_error\_bound}\\
+Uniform convergence & \texttt{a37\_original\_uniform\_convergence}\\
+Logarithmic order & \texttt{a37\_original\_logarithmic\_order}\\
 \bottomrule
 \end{tabular}
-\caption{One-to-one alignment between manuscript results and Lean~4.33.1 theorems in \texttt{A37Carleman}.}\label{tab:lean}
+\caption{Selected machine-checked results in the revised project.}\label{tab:lean}
 \end{table}
 
-\begin{remark}[Scope of Formalization]
-Every analytic, combinatorial, majorant, operator-norm, propagator, variation-of-constants integral, geometric convergence, and logarithmic-truncation inequality in Sections~2--4 is formally proved in Lean~4. The two standard finite-dimensional algebraic identities---block intertwining $\tilde C_k \tilde V_k = \tilde V_k \tilde D_k$ and block inversion $\tilde V_k \tilde W_k = I$---as well as the standard ODE variation-of-constants identity for $\tilde\eta_k$ are proved in full in Sections~3--4 and independently verified to machine precision ($\le 10^{-18}$) in \texttt{verify\_a37.py}.
+\begin{remark}[Scope and reproducibility]
+The original-coordinate statements quantify over solutions of the actual nonlinear and truncated differential equations with the lifted initial condition. The amplitude $M$ may be any nonnegative uniform upper bound for $\|Q^{-1}x(t)\|_2$. The Diophantine hypothesis subsumes nonresonance, and the proof does not need the convex-hull restriction, so it applies in particular to the stated Siegel case. The logarithmic-order statement uses $0<R_{\mathrm{Siegel}}<1$; the quantitative and convergence statements include zero nonlinearity. To reproduce the audited proof, check out the fixed commit above and run \texttt{lake update}, \texttt{lake exe cache get}, and \texttt{lake build A37Carleman} in the paper directory. The CI additionally checks the output of \texttt{\#print axioms}. An official Lean Verified assessment has been requested in \href{https://github.com/jpbruneton/open_quantum_problems/issues/35\#issuecomment-7252703699}{A37 issue 35}; the catalogue's decision is independent of repository CI.
 \end{remark}
 
 \subsection{Numerical Verification}
@@ -351,11 +349,11 @@ The accompanying script \texttt{verify\_a37.py} verifies all intermediate and fi
 \section{Literature Audit and AI Tools Disclosure}
 
 \noindent\textbf{Literature search scope.}
-Prior to claiming resolution of A37, we audited: (1) the official catalog entry \url{https://openquantumproblems.com/p/A37} (last reviewed 2026-11-16, status \emph{Open}, horizon \emph{Sharp}); (2) all open and closed issues, pull requests, and review logs in \url{https://github.com/jpbruneton/open_quantum_problems} through 2026-11-28 (zero mentions of A37); and (3) arXiv, Zenodo, GitHub, and MathDB searches for Siegel-domain Carleman convergence (confirming that Jennings et al.~\cite{Jennings2026} and Boreale--Collodi~\cite{BorealeCollodi2026} leave the general Siegel domain open).
+Prior to claiming resolution of A37, we audited: (1) the official catalog entry \url{https://openquantumproblems.com/p/A37} (last reviewed 2026-11-16, status \emph{Open}, horizon \emph{Sharp}); (2) all open and closed issues, pull requests, and review logs in \url{https://github.com/jpbruneton/open_quantum_problems} through 2026-11-28 (no earlier complete solution identified); and (3) arXiv, Zenodo, GitHub, and MathDB searches for Siegel-domain Carleman convergence (confirming that Jennings et al.~\cite{Jennings2026} and Boreale--Collodi~\cite{BorealeCollodi2026} leave the general Siegel domain open).
 
 \medskip
 \noindent\textbf{AI tools used.}
-Proof discovery, LaTeX drafting, Lean~4 formalization, and Python verification scripts were developed with Gemini in an autonomous research workflow, with all Lean~4 theorems machine-checked by the Lean~4.33.1 kernel and all numerical checks executed in Python~3 (NumPy/SciPy).
+Gemini assisted with the original proof discovery, LaTeX drafting, partial Lean~4 formalization, and Python verification scripts. ChatGPT developed the subsequent end-to-end Lean extension, including the concrete matrix identities, ODE error integral, coordinate changes, CI repairs, and revised documentation. The verification evidence is the successful kernel build and axiom audit; independent mathematical and priority review is requested.
 
 \begin{thebibliography}{9}
 \bibitem{Jennings2026}

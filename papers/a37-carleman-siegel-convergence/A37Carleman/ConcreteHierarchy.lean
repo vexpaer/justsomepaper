@@ -113,7 +113,7 @@ theorem spectralBlock_apply_mulVec (lam : Fin N → ℂ) (j : ℕ)
     (v : (Fin j → Fin N) → ℂ) (i : Fin j → Fin N) :
     (spectralBlock lam j).mulVec v i = (∑ r : Fin j, lam (i r)) * v i := by
   classical
-  simp [spectralBlock, Matrix.mulVec, dotProduct, Matrix.diagonal_apply, ite_mul]
+  exact Matrix.mulVec_diagonal _ _ _
 
 /-- The linear contribution of the product rule is precisely the diagonal block. -/
 theorem spectralBlock_tensorPower (lam : Fin N → ℂ) (x : Fin N → ℂ)

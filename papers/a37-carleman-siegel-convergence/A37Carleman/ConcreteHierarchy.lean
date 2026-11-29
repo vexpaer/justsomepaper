@@ -132,6 +132,7 @@ theorem spectralBlock_tensorPower (lam : Fin N → ℂ) (x : Fin N → ℂ)
 /-- Exact degree-by-degree Carleman equation for a solution of the quadratic ODE.
 The derivative is obtained from the original coordinate ODE, rather than assumed
 for the lifted variables. -/
+set_option maxHeartbeats 2000000 in
 theorem tensorPower_hasDerivAt_carleman (lam : Fin N → ℂ)
     (F : Matrix (Fin N) (Fin N × Fin N) ℂ) (x : ℝ → Fin N → ℂ)
     (t : ℝ) (j : ℕ) (i : Fin j → Fin N)
@@ -142,6 +143,7 @@ theorem tensorPower_hasDerivAt_carleman (lam : Fin N → ℂ)
         (quadraticBlock F j).mulVec (tensorPower (x t) (j + 1)) i) t := by
   rw [spectralBlock_tensorPower, quadraticBlock_tensorPower, ← Finset.sum_add_distrib]
   simp only [← mul_add]
-  exact tensorPower_hasDerivAt x _ t j i hx
+  exact tensorPower_hasDerivAt (N := N) x
+    (fun a => lam a * x t a + ∑ q : Fin N × Fin N, F a q * (x t q.1 * x t q.2)) t j i hx
 
 end A37Carleman

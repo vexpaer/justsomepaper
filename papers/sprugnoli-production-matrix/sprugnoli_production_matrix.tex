@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\coeff}[1]{[x^{#1}]}
+
+\title{\textbf{Production Matrix Characterization of Sprugnoli Arrays: Resolution of Barry's Conjecture}}
+\author{Ximing Wang\\ \texttt{vexpaer@gmail.com}}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In his recent paper introducing the Sprugnoli group in the Riordan family of matrix groups (\emph{Electron.\ J.\ Combin.}\ \textbf{33}(4) (2026), \#P4.29), Paul Barry proved that every Sprugnoli array $(g, f_1, f_2)$ has a two-striped production matrix $P(Z, A, B)$ satisfying the parity condition that $A(x) + B(x)$ is an even formal power series, and conjectured that this condition is also sufficient (Conjecture~38). We settle Conjecture~38 in the affirmative over any integral domain $R$ of arbitrary characteristic, including characteristic~$2$.
+
+More precisely, we establish an exact correspondence between invertible lower-triangular matrices with two-striped production matrices $P(Z, A, B)$ and generalized Sprugnoli arrays $(g, f_1, u)$ with column generating functions $g u^m$ and $g f_1 u^m$ ($g \in \F_0$, $f_1 \in \F_1$, $u \in \F_2$). Eliminating $f_1$ from the coupled bisection recurrences yields a division-free master functional equation
+\[
+u(x) = x\bigl(A^o(u(x)) + B^o(u(x))\bigr)u(x) + x^2\Bigl(A^e(u(x))B^e(u(x)) - A^o(u(x))B^o(u(x))u(x)\Bigr),
+\]
+together with explicit division-free formulas recovering $f_1$ and $g$. When $A(x)+B(x)$ is even, the odd-degree driving term vanishes identically, forcing $u(x) \in x^2 R[[x^2]]$ and hence $f_2(x) = u(x)/x \in x R[[x^2]]$. Conversely, if $r_0 \ge 0$ is the smallest index with $a_{2r_0+1}+b_{2r_0+1} \neq 0$, we prove the exact leading-obstruction formula
+\[
+\coeff{2r_0+3} u(x) = (a_0 b_0)^{r_0+1}(a_{2r_0+1} + b_{2r_0+1}),
+\]
+which simultaneously yields a characteristic-free proof of necessity and quantifies the sharp failure of the Sprugnoli property when parity is violated. As a corollary, integer two-striped production matrices with nonzero diagonal and $A+B$ even automatically yield Sprugnoli triples in $\Z[[x]]^3$. All sixteen main theorems are formally verified in Lean~4 with zero \texttt{sorry}s and only standard axioms.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Sprugnoli group, Riordan array, production matrix, formal power series, bisection, Lean~4 formalization.
+
+\noindent\textbf{MSC 2020:} 15B36, 05A15, 11B83, 20H25.
+
+\section{Introduction}
+
+The Riordan group, introduced by Shapiro, Getu, Woan, and Woodson~\cite{Shapiro1991}, admits a classical characterization in terms of its \emph{production matrix} (or Stieltjes matrix) $P = M^{-1}\overline{M}$, where $\overline{M}$ denotes the matrix $M$ with its top row removed~\cite{Deutsch2005,Deutsch2009}: an invertible lower-triangular matrix is a Riordan array if and only if its production matrix has a $Z$-sequence in column~$0$ and a single shifted $A$-sequence in all subsequent columns.
+
+In a recent paper in \emph{The Electronic Journal of Combinatorics}, Paul Barry~\cite{Barry2026} introduced the \emph{Sprugnoli group} as a new generalization of both the ordinary Riordan group and the double Riordan group~\cite{Davenport2012}. An element of the Sprugnoli group is specified by a triple $(g, f_1, f_2)$ of formal power series over a ring $R$ with $g \in \F_0$, $f_1 \in \F_1$, and $f_2 \in \F_1$ an \emph{odd} power series (Barry~\cite[Definition~3]{Barry2026}), represented by the lower-triangular matrix $M = (t_{n,k})_{n,k \ge 0}$ whose column generating functions alternate according to
+\[
+C_{2m}(x) = g(x)\bigl(x f_2(x)\bigr)^m, \qquad C_{2m+1}(x) = g(x) f_1(x)\bigl(x f_2(x)\bigr)^m \qquad (m \ge 0).
+\]
+In Section~7 of~\cite{Barry2026}, Barry proved that the production matrix $P = M^{-1}\overline{M}$ of any Sprugnoli array has a \emph{two-striped} form~\cite[Equation~(10)]{Barry2026}:
+\begin{equation}\label{eq:two-striped}
+P = P(Z, A, B) =
+\begin{pmatrix}
+z_0 & a_0 & 0 & 0 & 0 & 0 & \cdots \\
+z_1 & a_1 & b_0 & 0 & 0 & 0 & \cdots \\
+z_2 & a_2 & b_1 & a_0 & 0 & 0 & \cdots \\
+z_3 & a_3 & b_2 & a_1 & b_0 & 0 & \cdots \\
+z_4 & a_4 & b_3 & a_2 & b_1 & a_0 & \cdots \\
+\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots
+\end{pmatrix},
+\end{equation}
+where $Z(x) = \sum_{i \ge 0} z_i x^i$, $A(x) = \sum_{i \ge 0} a_i x^i$, and $B(x) = \sum_{i \ge 0} b_i x^i$ generate the zeroth column, the odd-column stripe, and the even-column stripe, respectively. Moreover, Barry proved~\cite[Proposition~35]{Barry2026} that for every Sprugnoli array, the sum $A(x) + B(x)$ is an even power series. Unable to establish the converse, he posed the following open problem~\cite[Conjecture~38]{Barry2026}:
+
+\begin{quote}
+\textbf{Conjecture 38 (Barry~\cite{Barry2026}).} \emph{If a lower-triangular matrix has a two-striped production matrix of the form~\eqref{eq:two-striped}, with $A(x) + B(x)$ even, then it is a Sprugnoli matrix.}
+\end{quote}
+
+\subsection{Contributions and Prior-Work Attribution}
+
+We clarify the boundary between Barry's prior results and our contributions:
+\begin{itemize}
+\item \textbf{Prior work (Barry~\cite{Barry2026}).} Barry defined Sprugnoli arrays (Definition~3), established the group structure, derived explicit formulas for $Z, A, B$ in terms of the inverse array (Proposition~31, Corollary~32, Proposition~33, Lemma~34), and proved the \emph{necessity} of the two-striped form~\eqref{eq:two-striped} and of the parity condition that $A(x)+B(x)$ is even over a field of characteristic~$0$ (Proposition~35).
+\item \textbf{New results in this paper.}
+  \begin{enumerate}
+  \item \emph{Resolution of Conjecture~38} (Theorem~\ref{thm:conjecture38}): We prove that every lower-triangular matrix over an integral domain $R$ with nonzero diagonal entries and a two-striped production matrix $P(Z, A, B)$ satisfying $A(x)+B(x)$ even is a Sprugnoli array $(g, f_1, f_2) \in R[[x]]^3$.
+  \item \emph{Generalized Sprugnoli classification and explicit division-free inversion} (Theorems~\ref{thm:master-solution} and~\ref{thm:gen-sprugnoli}): Without assuming $A+B$ is even, any lower-triangular matrix with nonzero diagonal and production matrix $P(Z, A, B)$ has column generating functions $g u^m$ and $g f_1 u^m$ ($g \in \F_0$, $f_1 \in \F_1$, $u \in \F_2$), uniquely determined by explicit division-free functional equations over any commutative ring $R$.
+  \item \emph{Sharpness and exact first-obstruction formula} (Theorem~\ref{thm:obstruction}): When $A+B$ is not even and $r_0 \ge 0$ is minimal with $a_{2r_0+1}+b_{2r_0+1} \neq 0$, all odd coefficients $\coeff{2r+1}u(x)$ vanish for $r \le r_0$ while $\coeff{2r_0+3}u(x) = (a_0 b_0)^{r_0+1}(a_{2r_0+1}+b_{2r_0+1}) \neq 0$.
+  \item \emph{Characteristic-free necessity and complete equivalence} (Theorems~\ref{thm:necessity} and~\ref{thm:iff}): Using the first-obstruction formula, we obtain a direct algebraic proof of necessity valid over any integral domain $R$, including characteristic~$2$ (where $A(x)+B(x)$ even means $a_{2r+1}+b_{2r+1}=0$ for all $r \ge 0$, avoiding division by~$2$).
+  \item \emph{Automatic integrality over $\Z$} (Corollary~\ref{cor:integrality}): Because our recurrence formulas use no ring division, integer lower-triangular matrices with nonzero diagonal and integer $P(Z,A,B)$ ($A+B$ even) automatically yield integer power series $g, f_1, f_2 \in \Z[[x]]$.
+  \item \emph{Machine-checked Lean~4 formalization} (Section~\ref{sec:lean}): All sixteen main theorems are formalized and verified in Lean~4 with zero \texttt{sorry}s, zero warnings, and standard axioms only.
+  \end{enumerate}
+\end{itemize}
+
+\section{Preliminaries and Production Matrix Recurrences}
+
+Throughout, let $R$ be a commutative ring with unity (later specialized to an integral domain when non-zero-divisor cancellation is required). For $r \in \N$, set
+\[
+\F_r(R) := \Bigl\{ \sum_{n=r}^{\infty} c_n x^n \in R[[x]] : c_r \neq 0 \Bigr\}.
+\]
+We say that $f = \sum_{n \ge 0} c_n x^n \in R[[x]]$ is \emph{even} if $c_{2k+1} = 0$ for all $k \ge 0$, and \emph{odd} if $c_{2k} = 0$ for all $k \ge 0$. Notice that this coefficientwise definition avoids division by~$2$ and remains meaningful in every characteristic; clearly $f$ is odd if and only if $x f(x)$ is even.
+
+\begin{definition}[Bisection Compositions]
+For a sequence $c = (c_n)_{n \ge 0}$ in $R$ and a formal power series $u \in R[[x]]$ with $\coeff{0} u = 0$, we define the even and odd bisection compositions
+\[
+c^e(u) := \sum_{r=0}^{\infty} c_{2r} u^r, \qquad c^o(u) := \sum_{r=0}^{\infty} c_{2r+1} u^r.
+\]
+Since $\coeff{0} u = 0$, we have $\coeff{n}(u^r) = 0$ for all $r > n$, so the $n$-th coefficient of $c^e(u)$ (resp.\ $c^o(u)$) is the finite sum $\sum_{r=0}^{n} c_{2r}\coeff{n}(u^r)$ (resp.\ $\sum_{r=0}^{n} c_{2r+1}\coeff{n}(u^r)$).
+\end{definition}
+
+For an infinite lower-triangular matrix $M = (t_{n,k})_{n,k \ge 0}$ over $R$ (meaning $t_{n,k} = 0$ whenever $n < k$), let $C_k(x) := \sum_{n \ge 0} t_{n,k} x^n \in R[[x]]$ denote the generating function of column~$k$. Saying that $M$ has production matrix $P = (p_{i,k})_{i,k \ge 0}$ (written $MP = \overline{M}$) means that for all $n, k \ge 0$,
+\begin{equation}\label{eq:prod-rel}
+t_{n+1, k} = \sum_{i=0}^{n} t_{n,i} p_{i,k}.
+\end{equation}
+For the two-striped matrix $P = P(Z, A, B)$ of~\eqref{eq:two-striped}, the entries are
+\[
+p_{i,0} = z_i, \qquad
+p_{i,2m+1} = \begin{cases} a_{i-2m}, & i \ge 2m,\\ 0, & i < 2m, \end{cases} \qquad
+p_{i,2m+2} = \begin{cases} b_{i-2m-1}, & i \ge 2m+1,\\ 0, & i < 2m+1. \end{cases}
+\]
+
+\begin{lemma}[Uniqueness and Diagonal Closed Forms]\label{lem:diag}
+Let $M$ and $N$ be lower-triangular matrices over $R$.
+\begin{enumerate}
+\item If $M$ and $N$ share the same production matrix $P$ and satisfy $t_{0,0}(M) = t_{0,0}(N)$, then $M = N$.
+\item If $M$ has two-striped production matrix $P(Z, A, B)$, then for every $m \ge 0$,
+\[
+t_{2m, 2m} = t_{0,0}(a_0 b_0)^m, \qquad t_{2m+1, 2m+1} = t_{0,0} a_0 (a_0 b_0)^m.
+\]
+In particular, if $t_{n,n} \neq 0$ for all $n \ge 0$, then $t_{0,0} \neq 0$, $a_0 \neq 0$, and $b_0 \neq 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows immediately by induction on the row index $n$: row~$0$ is $(t_{0,0}, 0, 0, \dots)$ by lower-triangularity, and~\eqref{eq:prod-rel} uniquely determines row~$n+1$ from row~$n$.
+
+For part~(2), evaluating~\eqref{eq:prod-rel} at $(n, k) = (2m, 2m+1)$ gives $t_{2m+1, 2m+1} = t_{2m, 2m} a_0$ because $p_{i, 2m+1} = 0$ for all $i < 2m$. Similarly, evaluating at $(2m+1, 2m+2)$ gives $t_{2m+2, 2m+2} = t_{2m+1, 2m+1} b_0$. Induction on $m$ yields both closed forms. Setting $m = 0$ and $m = 1$ shows that $t_{0,0} \neq 0$, $t_{1,1} = t_{0,0}a_0 \neq 0$, and $t_{2,2} = t_{0,0}a_0 b_0 \neq 0$, forcing $a_0 \neq 0$ and $b_0 \neq 0$.
+\end{proof}
+
+\begin{definition}[Generalized Sprugnoli and Sprugnoli Arrays]
+A lower-triangular matrix $M$ over $R$ is a \emph{generalized Sprugnoli array} associated with $(g, f_1, u) \in \F_0(R) \times \F_1(R) \times \F_2(R)$ if
+\[
+C_{2m}(x) = g(x) u(x)^m \quad\text{and}\quad C_{2m+1}(x) = g(x) f_1(x) u(x)^m \qquad (\forall m \ge 0).
+\]
+It is a \emph{Sprugnoli array} associated with $(g, f_1, f_2)$ (Barry~\cite[Definition~3]{Barry2026}) if $g \in \F_0(R)$, $f_1 \in \F_1(R)$, $f_2 \in \F_1(R)$ is odd, and $M$ is the generalized Sprugnoli array $(g, f_1, x f_2)$.
+\end{definition}
+
+Clearly, a matrix $M$ is a Sprugnoli array $(g, f_1, f_2)$ if and only if it is a generalized Sprugnoli array $(g, f_1, u)$ for which $u(x)$ is even (via $u(x) = x f_2(x)$).
+
+\section{Coupled Bisection Equations and Constructive Inversion}
+
+The heart of our proof is the exact translation of the two-striped production recurrence $MP = \overline{M}$ into three coupled functional equations in $R[[x]]$.
+
+\begin{theorem}[Sufficiency of the Functional Equations]\label{thm:fe-to-prod}
+Let $R$ be a commutative ring, let $t_{0,0} \in R$, and let $z, a, b : \N \to R$. Suppose $g, f_1, u \in R[[x]]$ satisfy $\coeff{0} f_1 = 0$, $\coeff{0} u = \coeff{1} u = 0$, and the three functional equations
+\begin{align}
+g &= t_{0,0} + x g \bigl(z^e(u) + f_1 z^o(u)\bigr), \label{eq:E0}\\
+f_1 &= x \bigl(a^e(u) + f_1 a^o(u)\bigr), \label{eq:E1}\\
+u &= x \bigl(f_1 b^e(u) + u b^o(u)\bigr). \label{eq:E2}
+\end{align}
+Then the matrix $M$ with column generating functions $C_{2m} = g u^m$ and $C_{2m+1} = g f_1 u^m$ is lower-triangular with $t_{0,0}(M) = t_{0,0}$ and has two-striped production matrix $P(Z, A, B)$.
+\end{theorem}
+
+\begin{proof}
+Since $\coeff{0} f_1 = 0$ and $\coeff{0} u = \coeff{1} u = 0$, the series $u^m$ has order at least $2m$ and $f_1 u^m$ has order at least $2m+1$, so $M$ is lower-triangular. Moreover, $\coeff{0} g = t_{0,0}$ by~\eqref{eq:E0}.
+
+For any $h \in R[[x]]$, sequence $c : \N \to R$, and $N > n$, expanding the Cauchy product gives
+\begin{equation}\label{eq:cauchy-bisect}
+\coeff{n}\bigl(h \cdot c^e(u)\bigr) = \sum_{r=0}^{N-1} c_{2r} \coeff{n}(h u^r), \qquad
+\coeff{n}\bigl(h \cdot c^o(u)\bigr) = \sum_{r=0}^{N-1} c_{2r+1} \coeff{n}(h u^r).
+\end{equation}
+We verify~\eqref{eq:prod-rel} for each column $k$ by taking $N = n + 1$ (so the upper limit $2N = 2(n+1)$ covers all nonzero entries $t_{n,i}$):
+\begin{itemize}
+\item \emph{Column $k = 0$:} Extracting $\coeff{n+1}$ from~\eqref{eq:E0} and applying~\eqref{eq:cauchy-bisect} gives
+\[
+t_{n+1, 0} = \coeff{n}\bigl(g z^e(u) + g f_1 z^o(u)\bigr) = \sum_{r=0}^{n} \bigl(t_{n, 2r} z_{2r} + t_{n, 2r+1} z_{2r+1}\bigr) = \sum_{i=0}^{n} t_{n,i} z_i.
+\]
+\item \emph{Odd column $k = 2m+1$:} Multiplying~\eqref{eq:E1} by $g u^m$ yields
+\[
+C_{2m+1} = g f_1 u^m = x \bigl((g u^m) a^e(u) + (g f_1 u^m) a^o(u)\bigr).
+\]
+Extracting $\coeff{n+1}$ and applying~\eqref{eq:cauchy-bisect} gives
+\[
+t_{n+1, 2m+1} = \sum_{r=0}^{n} \bigl(t_{n, 2m+2r} a_{2r} + t_{n, 2m+2r+1} a_{2r+1}\bigr) = \sum_{j=0}^{2n+1} t_{n, 2m+j} a_j = \sum_{i=0}^{n} t_{n,i} p_{i, 2m+1}.
+\]
+\item \emph{Even column $k = 2m+2$:} Multiplying~\eqref{eq:E2} by $g u^m$ yields
+\[
+C_{2m+2} = g u^{m+1} = x \bigl((g f_1 u^m) b^e(u) + (g u^{m+1}) b^o(u)\bigr).
+\]
+Extracting $\coeff{n+1}$ and applying~\eqref{eq:cauchy-bisect} gives
+\[
+t_{n+1, 2m+2} = \sum_{r=0}^{n} \bigl(t_{n, 2m+1+2r} b_{2r} + t_{n, 2m+2+2r} b_{2r+1}\bigr) = \sum_{i=0}^{n} t_{n,i} p_{i, 2m+2}.
+\]
+\end{itemize}
+Thus $MP = \overline{M}$.
+\end{proof}
+
+Next, we eliminate $f_1$ from~\eqref{eq:E1}--\eqref{eq:E2} and solve the system \emph{constructively and without any division in $R$}.
+
+\begin{theorem}[Division-Free Constructive Existence]\label{thm:master-solution}
+Let $R$ be any commutative ring, $t_{0,0} \in R$, and $z, a, b : \N \to R$. There exist formal power series $u, f_1, g \in R[[x]]$ with $\coeff{0} u = \coeff{1} u = 0$, $\coeff{2} u = a_0 b_0$, $\coeff{0} f_1 = 0$, $\coeff{1} f_1 = a_0$, and $\coeff{0} g = t_{0,0}$, satisfying~\eqref{eq:E0}, \eqref{eq:E1}, \eqref{eq:E2}, and the master equation
+\begin{equation}\label{eq:master}
+u = x\bigl(a^o(u) + b^o(u)\bigr)u + x^2\Bigl(a^e(u)b^e(u) - a^o(u)b^o(u)u\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We define the coefficients $u_n = \coeff{n} u$ by strong recursion on $n$: set $u_0 = u_1 = 0$, and for $n = m + 2 \ge 2$, set
+\begin{align*}
+u_{m+2} &:= \coeff{m+1}\bigl((a^o(u_{< m+2}) + b^o(u_{< m+2})) u_{< m+2}\bigr) \\
+&\qquad + \coeff{m}\bigl(a^e(u_{< m+2})b^e(u_{< m+2}) - a^o(u_{< m+2})b^o(u_{< m+2})u_{< m+2}\bigr),
+\end{align*}
+where $u_{< N} := \sum_{k=0}^{N-1} u_k x^k$. Because the $k$-th coefficient of any power $u^r$ or product depends only on $u_0, \dots, u_k$, replacing $u_{< m+2}$ by $u$ does not change the $\coeff{m+1}$ or $\coeff{m}$ terms, so $u$ satisfies~\eqref{eq:master} identically. Extracting $\coeff{2}$ from~\eqref{eq:master} gives $u_2 = a_0 b_0$ since $u_0 = u_1 = 0$.
+
+Similarly, we define $f_1 = \sum_{n \ge 0} (f_1)_n x^n$ and $g = \sum_{n \ge 0} g_n x^n$ by setting $(f_1)_0 = 0$, $g_0 = t_{0,0}$, and for $m \ge 0$,
+\[
+(f_1)_{m+1} := \coeff{m}\bigl(a^e(u) + (f_1)_{< m+1} a^o(u)\bigr), \qquad
+g_{m+1} := \coeff{m}\bigl(g_{< m+1}(z^e(u) + f_1 z^o(u))\bigr),
+\]
+so that $f_1$ satisfies~\eqref{eq:E1} with $(f_1)_1 = a_0$, and $g$ satisfies~\eqref{eq:E0}.
+
+It remains to verify~\eqref{eq:E2}. Set $D := u - x(f_1 b^e(u) + u b^o(u))$. From~\eqref{eq:E1} we have $(1 - x a^o(u)) f_1 = x a^e(u)$. Multiplying $D$ by $1 - x a^o(u)$ and substituting this identity gives
+\begin{align*}
+\bigl(1 - x a^o(u)\bigr) D
+&= \bigl(1 - x a^o(u)\bigr) u - x^2 a^e(u) b^e(u) - \bigl(1 - x a^o(u)\bigr) x u b^o(u) \\
+&= u - \Bigl[x\bigl(a^o(u) + b^o(u)\bigr)u + x^2\bigl(a^e(u)b^e(u) - a^o(u)b^o(u)u\bigr)\Bigr] = 0
+\end{align*}
+by~\eqref{eq:master}. Since $\coeff{0}(1 - x a^o(u)) = 1$, strong induction on $n$ shows $\coeff{n} D = 0$ for all $n \ge 0$. Hence $D = 0$, proving~\eqref{eq:E2}.
+\end{proof}
+
+\begin{remark}
+In a formal power series ring where $(1 - x a^o(u))^{-1}$ and $(1 - x z^e(u) - x f_1 z^o(u))^{-1}$ are written as fractions, equations~\eqref{eq:E1} and~\eqref{eq:E0} take the explicit closed forms
+\[
+f_1(x) = \frac{x a^e(u(x))}{1 - x a^o(u(x))}, \qquad
+g(x) = \frac{t_{0,0}}{1 - x z^e(u(x)) - x f_1(x) z^o(u(x))}.
+\]
+Because the denominators have constant term~$1$, their inverses lie in $R[[x]]$ for every commutative ring $R$, with no field assumption needed.
+\end{remark}
+
+Combining Lemma~\ref{lem:diag}, Theorem~\ref{thm:fe-to-prod}, and Theorem~\ref{thm:master-solution} yields the complete classification of matrices with two-striped production matrices.
+
+\begin{theorem}[Generalized Sprugnoli Representation]\label{thm:gen-sprugnoli}
+Let $R$ be an integral domain and let $M$ be a lower-triangular matrix over $R$ with nonzero diagonal entries ($t_{n,n} \neq 0$ for all $n \ge 0$) and two-striped production matrix $P(Z, A, B)$. Then $M$ is the generalized Sprugnoli array $(g, f_1, u)$ constructed in Theorem~\ref{thm:master-solution}.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:diag}(2), $t_{0,0} \neq 0$, $a_0 \neq 0$, and $b_0 \neq 0$. Since $R$ is an integral domain, $\coeff{2} u = a_0 b_0 \neq 0$, while $\coeff{0} g = t_{0,0} \neq 0$ and $\coeff{1} f_1 = a_0 \neq 0$. By Theorem~\ref{thm:fe-to-prod}, the generalized Sprugnoli matrix $M'$ of $(g, f_1, u)$ is lower-triangular, shares $t_{0,0}(M') = t_{0,0}(M)$, and has production matrix $P(Z, A, B)$. By Lemma~\ref{lem:diag}(1), $M = M'$.
+\end{proof}
+
+\section{Resolution of Conjecture 38 and Exact Obstruction Theorem}
+
+We now show that the parity condition ``$A(x) + B(x)$ is even'' is precisely the condition that forces the series $u(x)$ in Theorem~\ref{thm:master-solution} to be even, thereby settling Conjecture~38 and establishing its sharp converse.
+
+\begin{theorem}[Parity Sufficiency and Resolution of Conjecture 38]\label{thm:conjecture38}
+Let $R$ be an integral domain, and let $M$ be a lower-triangular matrix over $R$ with nonzero diagonal entries and a two-striped production matrix $P(Z, A, B)$ such that $A(x) + B(x)$ is even (i.e., $a_{2r+1} + b_{2r+1} = 0$ for all $r \ge 0$). Then $M$ is a Sprugnoli matrix $(g, f_1, f_2)$ over $R$, where $u(x) = x f_2(x)$ is the unique even solution of
+\[
+u(x) = x^2\Bigl(a^e(u(x))b^e(u(x)) + u(x)\bigl(a^o(u(x))\bigr)^2\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $(g, f_1, u)$ be the generalized Sprugnoli representation of $M$ from Theorem~\ref{thm:gen-sprugnoli}. Since $a_{2r+1} + b_{2r+1} = 0$ for all $r \ge 0$, we have $a^o(u) + b^o(u) = 0$, so the master equation~\eqref{eq:master} simplifies to
+\begin{equation}\label{eq:even-master}
+u = x^2\Bigl(a^e(u)b^e(u) - a^o(u)b^o(u)u\Bigr) = x^2\Bigl(a^e(u)b^e(u) + u\bigl(a^o(u)\bigr)^2\Bigr).
+\end{equation}
+We prove $\coeff{2k+1} u = 0$ for all $k \ge 0$ by strong induction on $k$. For $k = 0$, $\coeff{1} u = 0$. For $k = k' + 1$, extracting $\coeff{2k'+3}$ from~\eqref{eq:even-master} gives
+\[
+\coeff{2k'+3} u = \coeff{2k'+1}\Bigl(a^e(u)b^e(u) - a^o(u)b^o(u)u\Bigr).
+\]
+This coefficient depends only on $\coeff{n} u$ for $n < 2k' + 2$. By the induction hypothesis, all odd coefficients $\coeff{2j+1} u$ with $j \le k'$ vanish, so $u$ agrees below degree $2k'+2$ with the even power series $v := \sum_{j \ge 0} (\coeff{2j} u) x^{2j}$. Since products and bisection compositions of even power series are even,
+\[
+\coeff{2k'+3} u = \coeff{2k'+1}\Bigl(a^e(v)b^e(v) - a^o(v)b^o(v)v\Bigr) = 0.
+\]
+Thus $u$ is even. Setting $f_2(x) := u(x)/x = \sum_{n \ge 0} (\coeff{n+1} u) x^n \in \F_1(R)$ gives an odd series with $x f_2 = u$, so $M$ is the Sprugnoli matrix $(g, f_1, f_2)$.
+\end{proof}
+
+When $A(x) + B(x)$ is \emph{not} even, the master equation~\eqref{eq:master} reveals the exact degree and coefficient of the first odd term obstructing the Sprugnoli property.
+
+\begin{theorem}[Exact First-Obstruction Formula]\label{thm:obstruction}
+Let $R$ be any commutative ring, let $a, b : \N \to R$, and let $u \in R[[x]]$ be the series of Theorem~\ref{thm:master-solution}. Suppose $r_0 \ge 0$ satisfies $a_{2r+1} + b_{2r+1} = 0$ for all $r < r_0$. Then:
+\begin{enumerate}
+\item $\coeff{2r+1} u = 0$ for every $0 \le r \le r_0$; and
+\item $\coeff{2r_0+3} u = (a_0 b_0)^{r_0+1}(a_{2r_0+1} + b_{2r_0+1})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $a_{2r+1} + b_{2r+1} = 0$ for $r < r_0$ and $u$ has order at least~$2$, the series $a^o(u) + b^o(u) = \sum_{r \ge r_0} (a_{2r+1} + b_{2r+1}) u^r$ has order at least $2 r_0$, with
+\[
+\coeff{2r_0}\bigl(a^o(u) + b^o(u)\bigr) = (a_{2r_0+1} + b_{2r_0+1}) (\coeff{2} u)^{r_0} = (a_{2r_0+1} + b_{2r_0+1})(a_0 b_0)^{r_0}.
+\]
+Hence the first term $x(a^o(u) + b^o(u))u$ on the right-hand side of~\eqref{eq:master} has order at least $1 + 2r_0 + 2 = 2r_0 + 3$, with
+\[
+\coeff{2r_0+3}\Bigl(x\bigl(a^o(u) + b^o(u)\bigr)u\Bigr) = \coeff{2r_0}\bigl(a^o(u) + b^o(u)\bigr) \cdot \coeff{2} u = (a_0 b_0)^{r_0+1}(a_{2r_0+1} + b_{2r_0+1}).
+\]
+For $r \le r_0$, the exact same strong induction as in Theorem~\ref{thm:conjecture38} shows $\coeff{2r+1} u = 0$, because the first term of~\eqref{eq:master} contributes~$0$ at every degree $< 2r_0 + 3$. In particular, $u$ agrees below degree $2r_0 + 2$ with an even power series $v$, so the second term $x^2(a^e(u)b^e(u) - a^o(u)b^o(u)u)$ contributes
+\[
+\coeff{2r_0+1}\bigl(a^e(u)b^e(u) - a^o(u)b^o(u)u\bigr) = \coeff{2r_0+1}\bigl(a^e(v)b^e(v) - a^o(v)b^o(v)v\bigr) = 0
+\]
+to $\coeff{2r_0+3} u$. Combining both terms in~\eqref{eq:master} proves~(2).
+\end{proof}
+
+\begin{theorem}[Characteristic-Free Necessity]\label{thm:necessity}
+Let $R$ be an integral domain of arbitrary characteristic. If a Sprugnoli matrix $M = (g, f_1, f_2)$ over $R$ has nonzero diagonal and two-striped production matrix $P(Z, A, B)$, then $a_{2r+1} + b_{2r+1} = 0$ for all $r \ge 0$ (i.e., $A(x) + B(x)$ is even).
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:gen-sprugnoli}, $M$ is the generalized Sprugnoli array $(g', f_1', u)$ constructed in Theorem~\ref{thm:master-solution}. Comparing column~$0$ gives $g' = g \neq 0$, and cancelling $g$ in the domain $R[[x]]$ in column~$2$ gives $u = x f_2$. Since $f_2$ is odd, $u$ is even. We prove $a_{2r+1} + b_{2r+1} = 0$ by strong induction on $r$: assuming it holds for all $j < r$, Theorem~\ref{thm:obstruction}(2) gives
+\[
+0 = \coeff{2r+3} u = (a_0 b_0)^{r+1}(a_{2r+1} + b_{2r+1}).
+\]
+By Lemma~\ref{lem:diag}(2), $a_0 \neq 0$ and $b_0 \neq 0$, so $(a_0 b_0)^{r+1} \neq 0$ in the domain $R$, forcing $a_{2r+1} + b_{2r+1} = 0$.
+\end{proof}
+
+\begin{theorem}[Complete Production Matrix Characterization]\label{thm:iff}
+Let $R$ be an integral domain and let $M$ be a lower-triangular matrix over $R$ with nonzero diagonal and two-striped production matrix $P(Z, A, B)$. Then $M$ is a Sprugnoli matrix over $R$ if and only if $A(x) + B(x)$ is even.
+\end{theorem}
+
+\begin{proof}
+Immediate from Theorems~\ref{thm:conjecture38} and~\ref{thm:necessity}.
+\end{proof}
+
+\begin{corollary}[Automatic Integrality over \texorpdfstring{$\Z$}{Z}]\label{cor:integrality}
+If an integer lower-triangular matrix $M = (t_{n,k})_{n,k \ge 0}$ over $\Z$ has nonzero diagonal and an integer two-striped production matrix $P(Z, A, B)$ with $A(x) + B(x)$ even, then $M$ is a Sprugnoli matrix $(g, f_1, f_2)$ with $g, f_1, f_2 \in \Z[[x]]$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:conjecture38} with $R = \Z$.
+\end{proof}
+
+\begin{example}[Barry's Example 37 and OEIS A055879]\label{ex:barry37}
+In~\cite[Example~37]{Barry2026}, Barry studies the orthogonal polynomial family $P_n(x) = (x + (-1)^n) P_{n-1}(x) - P_{n-2}(x)$, whose inverse coefficient matrix has the integer two-striped production matrix with $Z(x) = 1 + x$, $A(x) = 1 - x + x^2$, and $B(x) = 1 + x + x^2$. Here $A(x) + B(x) = 2 + 2x^2$ is even, and $t_{0,0} = a_0 = b_0 = 1$. Corollary~\ref{cor:integrality} immediately confirms that this matrix is an integer Sprugnoli array $(g, f_1, f_2) \in \Z[[x]]^3$. Moreover, the even master equation~\eqref{eq:even-master} with $a^e(u) = b^e(u) = 1 + u$ and $a^o(u) = -1$ becomes
+\[
+u(x) = x^2\bigl((1 + u(x))^2 + u(x)\bigr) = x^2\bigl(1 + 3u(x) + u(x)^2\bigr),
+\]
+whose unique formal power series solution is
+\[
+u(x) = \frac{1 - 3x^2 - \sqrt{(1 - x^2)(1 - 5x^2)}}{2x^2} = x^2 + 3x^4 + 10x^6 + 36x^8 + \cdots,
+\]
+recovering Barry's exact formula $f_2(x) = u(x)/x$ directly from the production matrix without computing matrix inverses.
+\end{example}
+
+\section{Lean 4 Formalization}\label{sec:lean}
+
+The entire proof has been formalized in Lean~4 (\texttt{leanprover/lean4:v4.33.1}) using Mathlib's \texttt{PowerSeries} library in the self-contained module \texttt{SprugnoliProductionMatrix.lean} (under \texttt{FormalConjectures/}). The module compiles via \texttt{lake build} with zero errors, zero warnings, zero \texttt{sorry}s, and zero \texttt{native\_decide} calls. Axiom verification via \texttt{\#print axioms} confirms that all sixteen exported theorems depend strictly on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\ttfamily}l l@{}}
+\toprule
+\normalfont\textbf{Lean 4 Declaration} & \textbf{Paper Result} \\
+\midrule
+matrix\_eq\_of\_production & Lemma~\ref{lem:diag}(1) (matrix uniqueness) \\
+diag\_even, diag\_odd & Lemma~\ref{lem:diag}(2) (diagonal closed forms) \\
+genSprugnoli\_hasProduction & Theorem~\ref{thm:fe-to-prod} (functional equations $\Rightarrow P(Z,A,B)$) \\
+uSeries\_master\_eq, f1Series\_eq & Theorem~\ref{thm:master-solution} (constructive $u, f_1$) \\
+uSeries\_eq\_E2, gSeries\_eq & Theorem~\ref{thm:master-solution} (equations~\eqref{eq:E2} and~\eqref{eq:E0}) \\
+genSprugnoli\_of\_twoStriped & Theorem~\ref{thm:gen-sprugnoli} (generalized Sprugnoli form) \\
+uSeries\_even\_of\_parity & Theorem~\ref{thm:conjecture38} ($A+B$ even $\Rightarrow u$ even) \\
+conjecture\_38 & Theorem~\ref{thm:conjecture38} (resolution of Conjecture~38) \\
+first\_odd\_obstruction & Theorem~\ref{thm:obstruction} (exact first-obstruction formula) \\
+sprugnoli\_parity\_necessity & Theorem~\ref{thm:necessity} (characteristic-free necessity) \\
+sprugnoli\_iff\_twoStriped\_even & Theorem~\ref{thm:iff} (complete iff characterization) \\
+integer\_sprugnoli\_of\_twoStriped & Corollary~\ref{cor:integrality} (automatic integrality over $\Z$) \\
+barry\_example\_37\_sprugnoli & Example~\ref{ex:barry37} (Barry's Example~37 / A055879) \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the sixteen Lean~4 theorems in \texttt{SprugnoliProductionMatrix.lean} and the results of this paper.}
+\label{tab:lean-map}
+\end{table}
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Barry2026}
+P.~Barry, \emph{A new group in the Riordan family of matrix groups: the Sprugnoli group}, Electron.\ J.\ Combin.\ \textbf{33}(4) (2026), \#P4.29, \url{https://doi.org/10.37236/15613} (preprint arXiv:2605.16633).
+
+\bibitem{Davenport2012}
+D.~E.~Davenport, L.~W.~Shapiro, and L.~C.~Woodson, \emph{The double Riordan group}, Electron.\ J.\ Combin.\ \textbf{18}(2) (2012), \#P33.
+
+\bibitem{Deutsch2005}
+E.~Deutsch, L.~Ferrari, and S.~Rinaldi, \emph{Production matrices}, Adv.\ in Appl.\ Math.\ \textbf{34}(1) (2005), 101--122.
+
+\bibitem{Deutsch2009}
+E.~Deutsch, L.~Ferrari, and S.~Rinaldi, \emph{Production matrices and Riordan arrays}, Ann.\ Comb.\ \textbf{13}(1) (2009), 65--85.
+
+\bibitem{Shapiro1991}
+L.~W.~Shapiro, S.~Getu, W.-J.~Woan, and L.~C.~Woodson, \emph{The Riordan group}, Discrete Appl.\ Math.\ \textbf{34}(1--3) (1991), 229--239.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,50 @@
+name: Publish Sprugnoli production matrix release
+on:
+  workflow_run:
+    workflows: ["Sprugnoli production matrix — Verify Lean proof"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: sprugnoli-production-matrix-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify source files and prepare Lean archive
+        run: |
+          set -euo pipefail
+          dir=papers/sprugnoli-production-matrix
+          test -s "$dir/sprugnoli_production_matrix.pdf"
+          test -s "$dir/sprugnoli_production_matrix.tex"
+          test -s "$dir/SprugnoliProductionMatrix.lean"
+          test -s "$dir/lean-toolchain"
+          (cd "$dir" && zip -j -FS sprugnoli-production-matrix-lean.zip SprugnoliProductionMatrix.lean lean-toolchain README.md)
+          unzip -tq "$dir/sprugnoli-production-matrix-lean.zip"
+      - name: Create GitHub Release and upload assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=sprugnoli-production-matrix-v1.0.0
+          dir=papers/sprugnoli-production-matrix
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$dir/sprugnoli_production_matrix.pdf" "$dir/sprugnoli_production_matrix.tex" "$dir/sprugnoli-production-matrix-lean.zip" --clobber
+            gh release edit "$tag" --draft=false --latest=false
+          else
+            gh release create "$tag" "$dir/sprugnoli_production_matrix.pdf" "$dir/sprugnoli_production_matrix.tex" "$dir/sprugnoli-production-matrix-lean.zip" --target "$(git rev-parse HEAD)" --title "Production Matrix Characterization of Sprugnoli Arrays: Resolution of Barry's Conjecture v1.0.0" --notes-file "$dir/README.md" --latest=false
+          fi
+          gh release view "$tag" --json isDraft,assets,url | jq -e '
+            .isDraft == false and
+            ([.assets[] | select(.size > 0) | .name] as $names |
+             ($names | index("sprugnoli_production_matrix.pdf")) != null and
+             ($names | index("sprugnoli_production_matrix.tex")) != null and
+             ($names | index("sprugnoli-production-matrix-lean.zip")) != null)'
+          gh release view "$tag" --json url --jq .url

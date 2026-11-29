@@ -2,9 +2,9 @@ name: TxGraffiti 1 — Lean verification
 on:
   push:
     branches: [main]
-    paths: ['papers/txgraffiti-conjecture-1/**', '.github/workflows/txgraffiti-conjecture-1-lean.yml']
+    paths: ['formalizations/txgraffiti-conjecture-1/**', '.github/workflows/txgraffiti-conjecture-1-lean.yml']
   pull_request:
-    paths: ['papers/txgraffiti-conjecture-1/**', '.github/workflows/txgraffiti-conjecture-1-lean.yml']
+    paths: ['formalizations/txgraffiti-conjecture-1/**', '.github/workflows/txgraffiti-conjecture-1-lean.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,11 +17,11 @@ jobs:
       matrix:
         include:
           - variant: upstream
-            directory: papers/txgraffiti-conjecture-1
+            directory: formalizations/txgraffiti-conjecture-1
             module: TxGraffitiConjecture1
             theorem: TxGraffitiConjecture1.upstream_tx_graffiti_conjecture_1
           - variant: palomar
-            directory: papers/txgraffiti-conjecture-1/palomar
+            directory: formalizations/txgraffiti-conjecture-1/palomar
             module: Solution
             theorem: TxGraffitiConjecture1.tx_graffiti_conjecture_1
     defaults:

@@ -51,7 +51,7 @@ With [elan](https://github.com/leanprover/elan) installed:
 
 ```bash
 git clone https://github.com/vexpaer/justsomepaper
-cd justsomepaper/papers/txgraffiti-conjecture-1
+cd justsomepaper/formalizations/txgraffiti-conjecture-1
 lake exe cache get   # download prebuilt Mathlib oleans
 lake build
 ```

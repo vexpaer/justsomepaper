@@ -4,15 +4,14 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**26 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**24 research paper directories · [6 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
-## Papers
+## Original research
 
 ### OEIS conjectures
 
 | Paper | Main result | Priority | Release | Lean verification |
 | --- | --- | --- | --- | --- |
-| [A326602](papers/oeis-a326602/) | Hanna's square-index parity conjecture and evenness of the generating series | Prior mathematical proof; no priority claimed | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a326602-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) |
 | [A369425](papers/oeis-a369425/) | Kurkov's convolution identity and general threshold theorem | Provisional | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a369425-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a369425-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a369425-lean.yml) |
 | [A375948](papers/oeis-a375948/) | Coupled binomial recurrences, a general parameter family, and algebraic EGFs | No global priority claimed | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a375948-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml) |
 | [A376586](papers/oeis-a376586/) | Five conjectures via a master bivariate generating function, including column rationality and a recurrence threshold | Provisional; prior Fibonacci-column triage recorded | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a376586-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a376586-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a376586-lean.yml) |
@@ -43,7 +42,6 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 | Paper | Main result | Priority | Release | Lean verification |
 | --- | --- | --- | --- | --- |
 | [f-exclusive K₁,₂ extremal bounds](papers/edge-mappings-p3/) | Refutation of Caro–Patkós–Tuza–Vizer Proposition 21, and the sharp bound `s(n,K₁,₂) ≤ p(n,K₁,₂) ≤ 2n` with the K₅ extremal characterization | Provisional; definitions and original star bounds credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/edge-mappings-p3-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/edge-mappings-p3-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/edge-mappings-p3-lean.yml) |
-| [TxGraffiti Conjecture 1](papers/txgraffiti-conjecture-1/) | Formalization of Gupta's independence-number inequality against the upstream Formal Conjectures statement | Existing mathematical proof; no priority claimed | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/txgraffiti-conjecture-1-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
 | [Unconditional Linear-Edge Perfectly Pebblable Graphs](papers/sparse-perfect-pebbling/) | Unconditional existence of linear-edge perfectly pebblable graphs; the family `K₁ ∨ Cₖ²` with `\|E\| = 3\|V\| − 3`; an unconditional universal-hub path-cover criterion and unconditional block-wheel result | Provisional for these unconditional results; the pebbling framework, complete-graph result, ASH-based sparse existence, and ASH-based block-wheel result are credited to Csernák–Soukup ([2604.22341](https://arxiv.org/abs/2604.22341), [2610.09650](https://arxiv.org/abs/2610.09650), Theorems 6.9, 6.11, 6.13) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sparse-perfect-pebbling-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/sparse-perfect-pebbling-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/sparse-perfect-pebbling-lean.yml) |
 
 ### Discrete optimization
@@ -63,6 +61,19 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 | [Higher-order Fibonacci walk parities and discriminant-scaled self-convolutions](papers/higher-order-fib-convolutions/) | All-order walk-parity difference and bijection; discriminant Bézout identity and reduced denominator results | Provisional; Slavík's m=2 parity case and m=2–5 convolution formulas credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/higher-order-fib-convolutions-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/higher-order-fib-convolutions-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/higher-order-fib-convolutions-lean.yml) |
 | [Odd-power displacement sums](papers/odd-power-perm-max/) | Global optimality of shift-and-reverse permutations for odd-power displacement sums (Pain, INTEGERS 26 #A125), with exact $q=3$ and $q=5$ closed forms | Provisional; definitions, candidate sum, and the $27/256$ asymptotic credited to Pain | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/odd-power-perm-max-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/odd-power-perm-max-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/odd-power-perm-max-lean.yml) |
 | [Flatten P-position enumeration](papers/flatten-ppositions/) | Exact counts for all and fixed-part-count P-positions; fixed-$k$ limits $L_k=c_{k+1}^{k-1}$, super-exponential decay, and global $O(1/n)$ density bound | Provisional for Q1a–Q1e and their Lean formalization; Hida's P-position criterion (Theorem 1) and the $k=2$ limit (Corollary 2) are credited to Hida, *INTEGERS* 26 (2026) #G6 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/flatten-ppositions-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/flatten-ppositions-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/flatten-ppositions-lean.yml) |
+
+## Formalizations
+
+Previously established mathematical results with independently developed Lean 4 proof artifacts. See the [formalizations index](formalizations/README.md) for attribution, build instructions, and priority status.
+
+| Formalization | Mathematical priority | Lean priority | Verification |
+| --- | --- | --- | --- |
+| [A379458](formalizations/oeis-a379458/) | Prior mathematical result | Provisional candidate | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) — replay pending |
+| [A371798](formalizations/oeis-a371798/) | Prior mathematical result | Provisional candidate | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) — replay pending |
+| [A383410](formalizations/oeis-a383410/) | Prior mathematical result | Provisional candidate | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) — replay pending |
+| [F12 — Reversible correlating dynamics](formalizations/f12-reversible-correlating/) | Prior mathematical results credited; catalogue scope caveat | Provisional candidate | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) — replay pending |
+| [A326602](formalizations/oeis-a326602/) | Prior mathematical proof | Not established | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) · [existing release](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a326602-v1.0.0) |
+| [TxGraffiti Conjecture 1](formalizations/txgraffiti-conjecture-1/) | Prior mathematical proof | Not established | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) · [existing release](https://github.com/vexpaer/justsomepaper/releases/tag/txgraffiti-conjecture-1-v1.0.0) |
 
 ## Verification and research status
 
@@ -89,10 +100,16 @@ papers/
     CITATION.cff            # where available
     .zenodo.json            # where available
     LICENSE                 # paper-specific terms, where provided
+formalizations/
+  <formalization-id>/       # previously established mathematics; separate Lean contribution
+    README.md
+    <Lean source files>
 research/
   <paper-id>/
 .github/workflows/
 ```
+
+The original research section includes provisional and partial results with their scope marked. Formalization-only contributions are indexed separately; existing release tags remain unchanged after migration.
 
 Directory layouts vary across imported artifacts. Each paper's README is the entry point for its mathematical statement, source files, attribution and reproduction instructions.
 

@@ -2,9 +2,9 @@ name: OEIS A326602 — Verify Lean proof
 on:
   push:
     branches: [main]
-    paths: ['papers/oeis-a326602/**', '.github/workflows/oeis-a326602-lean.yml']
+    paths: ['formalizations/oeis-a326602/**', '.github/workflows/oeis-a326602-lean.yml']
   pull_request:
-    paths: ['papers/oeis-a326602/**', '.github/workflows/oeis-a326602-lean.yml']
+    paths: ['formalizations/oeis-a326602/**', '.github/workflows/oeis-a326602-lean.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,9 +19,9 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Reproduce and audit the supplied proof
-        run: bash papers/oeis-a326602/scripts/verify.sh
+        run: bash formalizations/oeis-a326602/scripts/verify.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lean-axiom-report
-          path: papers/oeis-a326602/lean-axioms.txt
+          path: formalizations/oeis-a326602/lean-axioms.txt

@@ -1,0 +1,5 @@
+import F12Counterexample
+
+#print axioms F12Counterexample.no_quantum_embedding_of_square_gadget
+#print axioms F12Counterexample.f12_minimal_counterexample
+#print axioms F12Counterexample.f12_symmetric_nonclassical_counterexample

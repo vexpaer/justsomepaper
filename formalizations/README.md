@@ -1,0 +1,27 @@
+# Formalizations
+
+Lean 4 formal proof artifacts by Vexpaer & many AI for results with prior mathematical proofs. Mathematical priority is credited separately from formalization priority. The initial priority assessments are provisional and based on archived literature searches dated 27–28 November 2026; they do not certify global novelty. Newly imported sources were checked against the original Drive files or ZIP contents by Git blob SHA. Build and axiom-audit status must be checked against the actual CI run.
+
+## Candidate novel formalizations
+
+| Result | Scope | Lean priority | Collection replay |
+| --- | --- | --- | --- |
+| [A379458](oeis-a379458/) | Kurkov's factorial-weighted recurrence | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
+| [A371798](oeis-a371798/) | Spezia's algebraic generating function | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
+| [A383410](oeis-a383410/) | Kurkov's binomial array and Stirling-number closed form | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
+| [F12](f12-reversible-correlating/) | Explicit finite-dimensional reversible correlating counterexamples and square-state quantum non-embeddability obstruction | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
+
+[![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml)
+
+## Previously published formalizations (priority not established)
+
+These two existing projects are retained with their original release tags and attribution. Neither is presented as a first mathematical proof or a first Lean formalization.
+
+| Result | Prior mathematics | Release | CI |
+| --- | --- | --- | --- |
+| [A326602](oeis-a326602/) | [trureturing #25051](https://github.com/the-omega-institute/trureturing/issues/25051) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a326602-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) |
+| [TxGraffiti 1](txgraffiti-conjecture-1/) | Gupta and Kadrawi–Levit | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/txgraffiti-conjecture-1-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) |
+
+## Admission policy
+
+New entries require a documented priority search, explicit attribution to the original mathematical results, complete statement coverage, a reproducible build and an axiom audit. Entries awaiting independent replay remain candidates, not verified claims. Mathematical improvements belong in [papers](../papers/); projects already there are not duplicated here. Generative AI was used substantially in proof development and formalization. Individual source notices apply.

@@ -1,0 +1,11 @@
+name = "F12Counterexample"
+version = "0.1.0"
+defaultTargets = ["F12Counterexample"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "F12Counterexample"

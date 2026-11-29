@@ -23,3 +23,5 @@ import A37Carleman.CompositionSplit
 import A37Carleman.DiagonalBlocks
 import A37Carleman.UnitSubstitution
 import A37Carleman.FactorizedProjection
+import A37Carleman.FiniteInverseFirst
+import A37Carleman.TensorComposition

@@ -43,9 +43,7 @@ theorem canonicalSpectralTruncation_hasDerivAt
   have hz (j : TruncatedIndex N k) : HasDerivAt (fun u => z u j) (d j) t := by
     have h := ((((hasDerivAt_id' t).ofReal_comp.const_mul
       (truncatedEigenvalue lam j)).cexp).mul_const (W.mulVec v j))
-    convert h using 1
-    dsimp [d,z]
-    ring
+    convert h using 1 <;> (try dsimp [d,z]) <;> ring
   have h := matrix_mulVec_hasDerivAt V z d t hz i
   have hd : d = (truncatedSpectralMatrix lam k).mulVec (z t) := by
     funext j
@@ -155,7 +153,10 @@ theorem a37_canonical_sup_convergence
   have hshift : Filter.Tendsto (fun n : ℕ => C*((n+1 : ℕ) : ℝ)*ρ^n)
       Filter.atTop (nhds 0) := by
     have h := hlim.comp (Filter.tendsto_add_atTop_nat 1)
-    simpa only [Function.comp_apply, Nat.add_sub_cancel] using h
+    refine h.congr ?_
+    intro n
+    change C*((n+1 : ℕ) : ℝ)*ρ^((n+1)-1) = C*((n+1 : ℕ) : ℝ)*ρ^n
+    rw [Nat.add_sub_cancel]
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hshift hn hb
 
 end A37Carleman

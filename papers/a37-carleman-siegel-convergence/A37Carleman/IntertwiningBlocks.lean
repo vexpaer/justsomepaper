@@ -106,7 +106,7 @@ theorem spectralDifference_forward_one {lam : Fin N → ℂ} {Δ ν : ℝ}
       change psiSource F (psiCoefficient lam F) n (i 0) w =
         -((quadraticBlock F 1 * compositionBlock (psiCoefficient lam F) 2 (n+2)) i w)
       unfold psiSource
-      rw [Matrix.neg_apply, neg_inj]
+      rw [neg_inj]
       change (∑ r : Fin (n+1), ∑ q : Fin N × Fin N, F (i 0) q *
         (psiCoefficient lam F (r.val+1) q.1 (leftSplitWord r w) *
          psiCoefficient lam F (n+1-r.val) q.2 (rightSplitWord r w))) = _

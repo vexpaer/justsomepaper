@@ -90,6 +90,9 @@ jobs:
               "compositionBlock_norm_le",
               "compositionBlock_majorant_le",
               "truncatedCarleman_offBand",
+              "assembleBlocks_mul_apply",
+              "truncatedCarleman_mul_apply",
+              "truncated_intertwining_iff",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -150,6 +153,9 @@ jobs:
               "compositionBlock_norm_le",
               "compositionBlock_majorant_le",
               "truncatedCarleman_offBand",
+              "assembleBlocks_mul_apply",
+              "truncatedCarleman_mul_apply",
+              "truncated_intertwining_iff",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

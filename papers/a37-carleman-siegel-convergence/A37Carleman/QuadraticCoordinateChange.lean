@@ -155,7 +155,7 @@ theorem quadraticBlock_coordinateChange
       _ = _ := by
         rw [sum_quadratic_insertion_fiber]
         simp
-  rw [hr, Finset.mul_sum]
+  rw [hr]
   apply Finset.sum_congr rfl
   intro a _
   have hu : tensorPowerMatrix Q j i (Function.update (collapseWord w r) r a) =

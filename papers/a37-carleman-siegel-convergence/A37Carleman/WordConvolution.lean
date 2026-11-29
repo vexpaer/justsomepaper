@@ -236,4 +236,42 @@ theorem wordForest_spectral_intertwining [Fintype α]
         wordInsertionSum F (fun t => wordForest P (a :: t) w) v)
     ring
 
+/-- The recursive convolution equals the finite sum over every cut. -/
+theorem wordConv_eq_range (f g : List α → ℂ) (w : List α) :
+    wordConv f g w = ((List.range (w.length+1)).map fun r =>
+      f (w.take r) * g (w.drop r)).sum := by
+  induction w generalizing f with
+  | nil => simp [wordConv]
+  | cons a w ih =>
+    rw [wordConv]
+    rw [ih]
+    rw [List.length_cons, List.sum_range_succ']
+    simp only [List.take_zero, List.drop_zero, Nat.succ_eq_add_one,
+      List.take_succ_cons, List.drop_succ_cons]
+
+theorem wordForest_empty (P : α → List α → ℂ)
+    (hP : ∀ a, P a [] = 0) (a : α) (v : List α) :
+    wordForest P (a :: v) [] = 0 := by
+  simp [wordForest, wordConv, hP]
+
+/-- When both inputs have zero constant coefficient, only strictly interior
+cuts contribute. This is the exact enumeration used in the matrix forests. -/
+theorem wordConv_positive_cuts (f g : List α → ℂ)
+    (hf : f [] = 0) (hg : g [] = 0) (w : List α) :
+    wordConv f g w =
+      ((List.range w.length).map fun j =>
+        if j+1 < w.length then f (w.take (j+1)) * g (w.drop (j+1))
+        else 0).sum := by
+  rw [wordConv_eq_range, List.sum_range_succ']
+  simp only [List.take_zero, List.drop_zero, hf, zero_mul, zero_add]
+  congr 1
+  apply List.map_congr_left
+  intro j hj
+  by_cases h : j+1 < w.length
+  · simp [h, Nat.succ_eq_add_one]
+  · have hlen : j+1 = w.length := by
+      have := List.mem_range.mp hj
+      omega
+    simp [h, Nat.succ_eq_add_one, hlen, hg]
+
 end A37Carleman

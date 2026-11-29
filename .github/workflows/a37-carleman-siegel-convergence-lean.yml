@@ -99,6 +99,9 @@ jobs:
               "compositionBlock_zero_of_lt",
               "compositionBlock_one_apply",
               "truncatedForwardMatrix_first",
+              "truncatedCarleman_mulVec_apply",
+              "truncatedTensorState_hasDerivAt",
+              "truncatedError_hasDerivAt",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -168,6 +171,9 @@ jobs:
               "compositionBlock_zero_of_lt",
               "compositionBlock_one_apply",
               "truncatedForwardMatrix_first",
+              "truncatedCarleman_mulVec_apply",
+              "truncatedTensorState_hasDerivAt",
+              "truncatedError_hasDerivAt",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

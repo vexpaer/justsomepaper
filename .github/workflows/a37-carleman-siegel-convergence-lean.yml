@@ -116,6 +116,9 @@ jobs:
               "diagonalized_forced_solution_original",
               "forestTerm_cons_split",
               "compositionBlock_first_split",
+              "compositions_self",
+              "compositionBlock_diagonal_identity",
+              "forwardBlock_diagonal",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -202,6 +205,9 @@ jobs:
               "diagonalized_forced_solution_original",
               "forestTerm_cons_split",
               "compositionBlock_first_split",
+              "compositions_self",
+              "compositionBlock_diagonal_identity",
+              "forwardBlock_diagonal",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

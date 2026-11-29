@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Restore Lean toolchain
         id: lean-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/.elan
           key: a37-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('papers/a37-carleman-siegel-convergence/lean-toolchain') }}
@@ -34,9 +34,15 @@ jobs:
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
+      - name: Save Lean toolchain
+        if: steps.lean-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.elan
+          key: ${{ steps.lean-cache.outputs.cache-primary-key }}
       - name: Restore pinned Mathlib dependencies
         id: mathlib-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             papers/a37-carleman-siegel-convergence/.lake/packages
@@ -49,6 +55,14 @@ jobs:
             lake update
             lake exe cache get
           fi
+      - name: Save Mathlib dependencies
+        if: steps.mathlib-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            papers/a37-carleman-siegel-convergence/.lake/packages
+            papers/a37-carleman-siegel-convergence/lake-manifest.json
+          key: ${{ steps.mathlib-cache.outputs.cache-primary-key }}
       - name: Reject unfinished proofs and custom axioms
         run: |
           if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' A37Carleman.lean A37Carleman/*.lean; then

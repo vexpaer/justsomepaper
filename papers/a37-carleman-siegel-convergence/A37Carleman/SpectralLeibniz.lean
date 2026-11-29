@@ -92,4 +92,45 @@ theorem spectralDifference_psiEntry {lam : Fin N → ℂ} {Δ ν : ℝ}
     psiCoefficient lam F (n + 2) (i 0) w = _
   simpa [wordEigenvalue, Fin.sum_univ_one] using h
 
+/-- The commutator respects canonical degree transport. -/
+theorem spectralDifference_transportBlock (lam : Fin N → ℂ)
+    {a b c d : ℕ} (ha : a = c) (hb : b = d)
+    (A : Matrix (Fin a → Fin N) (Fin b → Fin N) ℂ) :
+    spectralDifference lam (transportBlock ha hb A) =
+      transportBlock ha hb (spectralDifference lam A) := by
+  subst c
+  subst d
+  ext i j
+  rfl
+
+/-- The commutator of a nonempty forest is the sum of the root contribution
+and the commutator of the tail, with canonical degree transport. -/
+theorem spectralDifference_forest_cons (lam : Fin N → ℂ)
+    (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ)
+    (m : ℕ) (c : List ℕ) :
+    spectralDifference lam (forestBlock P (m :: c)) =
+      transportBlock (by omega : 1 + c.length = c.length + 1)
+        (rfl : m + c.sum = m + c.sum)
+        (tensorMat (spectralDifference lam (oneOutputBlock (P m))) (forestBlock P c) +
+         tensorMat (oneOutputBlock (P m)) (spectralDifference lam (forestBlock P c))) := by
+  change spectralDifference lam
+      (transportBlock (by omega : 1 + c.length = c.length + 1)
+        (rfl : m + c.sum = m + c.sum)
+        (tensorMat (oneOutputBlock (P m)) (forestBlock P c))) = _
+  rw [spectralDifference_transportBlock, spectralDifference_tensorMat]
+
+/-- The linear coefficient has zero spectral commutator. -/
+theorem spectralDifference_psiOne (lam : Fin N → ℂ)
+    (F : Matrix (Fin N) (Fin N × Fin N) ℂ) :
+    spectralDifference lam (oneOutputBlock (psiCoefficient lam F 1)) = 0 := by
+  classical
+  ext i w
+  change (wordEigenvalue lam i - wordEigenvalue lam w) *
+    psiCoefficient lam F 1 (i 0) w = 0
+  rw [psiCoefficient_one]
+  simp only [wordEigenvalue, Fin.sum_univ_one]
+  split_ifs with h
+  · rw [h, sub_self, zero_mul]
+  · exact mul_zero _
+
 end A37Carleman

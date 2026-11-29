@@ -12,6 +12,8 @@ namespace A37Carleman
 
 open scoped BigOperators Classical Matrix
 
+set_option maxHeartbeats 2000000
+
 variable {N : ℕ}
 
 /-- Reindex a rectangular tensor matrix by canonical equalities of its degrees. -/
@@ -38,7 +40,7 @@ theorem oneOutputBlock_norm {m : ℕ} (P : Matrix (Fin N) (Fin m → Fin N) ℂ)
 /-- Tensor product of the coefficient matrices specified by an ordered forest. -/
 def forestBlock (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ) :
     (c : List ℕ) → Matrix (Fin c.length → Fin N) (Fin c.sum → Fin N) ℂ
-  | [] => 1
+  | [] => (1 : Matrix (Fin 0 → Fin N) (Fin 0 → Fin N) ℂ)
   | m :: c =>
     transportBlock (by simp [Nat.add_comm]) (by simp [List.sum_cons])
       (tensorMat (oneOutputBlock (P m)) (forestBlock P c))
@@ -52,7 +54,8 @@ theorem forestBlock_norm_le (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) 
     change matOpNorm (1 : Matrix (Fin 0 → Fin N) (Fin 0 → Fin N) ℂ) ≤ 1
     exact matOpNorm_one_le
   | cons m c ih =>
-    simp only [forestBlock, transportBlock_norm, listProd, List.map_cons, List.prod_cons]
+    simp only [forestBlock, listProd, List.map_cons, List.prod_cons]
+    rw [transportBlock_norm]
     calc
       _ ≤ matOpNorm (oneOutputBlock (P m)) * matOpNorm (forestBlock P c) :=
         matOpNorm_tensorMat_le _ _
@@ -96,7 +99,9 @@ theorem listMatrixSum_norm_le {a b : ℕ}
   | nil => simp [matOpNorm_zero]
   | cons M L ih =>
     simp only [List.sum_cons, List.map_cons]
-    exact le_trans (matOpNorm_add_le M L.sum) (add_le_add_left ih _)
+    calc
+      matOpNorm (M + L.sum) ≤ matOpNorm M + matOpNorm L.sum := matOpNorm_add_le M L.sum
+      _ ≤ matOpNorm M + (L.map matOpNorm).sum := add_le_add_left ih _
 
 theorem compositionBlock_norm_le
     (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ)

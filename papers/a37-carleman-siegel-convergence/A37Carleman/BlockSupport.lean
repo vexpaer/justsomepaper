@@ -76,7 +76,7 @@ theorem forestTerm_single_apply
   have he : ∀ (x y : Fin 0 → Fin N), x = y := fun x y => funext fun z => Fin.elim0 z
   simp only [Matrix.one_apply]
   split_ifs with h
-  · rw [mul_one]
+  · simp only [mul_one]
     congr 1
     funext z
     congr 1

@@ -308,7 +308,7 @@ For (i), $k R_{\mathrm{Siegel}}^{k-1} \to 0$ as $k \to \infty$ whenever $0 \le R
 \section{Lean 4 Formalization and Numerical Verification}
 
 \subsection{End-to-end Lean 4 Formalization}
-The revised proof is formalized in Lean~4.33.1 with Mathlib pinned to commit \texttt{0df444a360ea}. At the fixed source commit \href{https://github.com/vexpaer/justsomepaper/commit/53c0fbf4dbca2c7f96aa0aa8d9287723247a5185}{\texttt{53c0fbf4}}, \href{https://github.com/vexpaer/justsomepaper/actions/runs/46239305733}{CI run 127} completed the build and the mandatory axiom audit of 121 named theorems. The four original-coordinate main theorems depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no unfinished proof or custom axiom was accepted.
+The revised proof is formalized in Lean~4.33.1 with Mathlib pinned to commit \texttt{0df444a360ea}. At the fixed source commit \href{https://github.com/vexpaer/justsomepaper/commit/53c0fbf4dbca2c7f96aa0aa8d9287723247a5185}{\texttt{53c0fbf4}}, \href{https://github.com/vexpaer/justsomepaper/actions/runs/46239305733}{CI run 127} completed the build and the mandatory axiom audit of 121 named theorems. The additional canonical finite solution construction and literal supremum-limit theorem passed \href{https://github.com/vexpaer/justsomepaper/actions/runs/46239963762}{CI run 133}, at commit \texttt{4ae18db7}, with 126 named theorem checks. The four original-coordinate main theorems depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no unfinished proof or custom axiom was accepted.
 
 The formalization constructs the actual finite tensor hierarchy, the Sylvester coefficients, the binary-tree expansion, and the forward and inverse substitution matrices. Ordered-word convolution and finite substitution establish the exact identities $C_kV_k=V_kD_k$ and $V_kW_k=W_kV_k=I$. The fundamental theorem of calculus gives the concrete variation-of-constants error integral. Explicit tensor-power coordinate changes transfer the estimate to arbitrary diagonalizable $F_1$, with $Q^{-1}F_2Q^{\otimes2}$ as the transformed quadratic coefficient. The error integral, matrix identities and propagator bound are derived, not hypotheses of the main theorems.
 
@@ -330,6 +330,8 @@ Original-coordinate error & \texttt{a37\_original\_error\_bound}\\
 Uniform supremum bound & \texttt{a37\_original\_sup\_error\_bound}\\
 Uniform convergence & \texttt{a37\_original\_uniform\_convergence}\\
 Logarithmic order & \texttt{a37\_original\_logarithmic\_order}\\
+Explicit finite solution & \texttt{canonicalOriginalTruncation\_hasDerivAt}\\
+Supremum limit & \texttt{a37\_canonical\_sup\_convergence}\\
 \bottomrule
 \end{tabular}
 \caption{Selected machine-checked results in the revised project.}\label{tab:lean}

@@ -76,6 +76,8 @@ jobs:
               "treeChoices_card",
               "weightedTreeOp_sum_choices",
               "weightedTreeOp_colSparse_norm_le",
+              "treeCoefficient_norm_le",
+              "transportDegree_norm",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -122,6 +124,8 @@ jobs:
               "treeChoices_card",
               "weightedTreeOp_sum_choices",
               "weightedTreeOp_colSparse_norm_le",
+              "treeCoefficient_norm_le",
+              "transportDegree_norm",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

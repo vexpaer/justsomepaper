@@ -76,7 +76,8 @@ theorem psiCoefficient_sylvester {lam : Fin N → ℂ} {Δ ν : ℝ}
           (psiSource F (psiCoefficient lam F) n) -
         solveSpectralSylvester lam (n + 2) (psiSource F (psiCoefficient lam F) n) *
           spectralBlock lam (n + 2) := by
-            congr 1 <;> congr 1 <;> exact psiCoefficient_step lam F n
+            exact congrArg (fun X => Matrix.diagonal lam * X - X * spectralBlock lam (n + 2))
+              (psiCoefficient_step lam F n)
     _ = _ := solveSpectralSylvester_spec hD (by omega) _
 
 end A37Carleman

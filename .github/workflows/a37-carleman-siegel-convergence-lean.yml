@@ -106,6 +106,8 @@ jobs:
               "spectralDifference_tensorMat",
               "spectralDifference_listSum",
               "spectralDifference_psiEntry",
+              "spectralDifference_forest_cons",
+              "spectralDifference_psiOne",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -182,6 +184,8 @@ jobs:
               "spectralDifference_tensorMat",
               "spectralDifference_listSum",
               "spectralDifference_psiEntry",
+              "spectralDifference_forest_cons",
+              "spectralDifference_psiOne",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

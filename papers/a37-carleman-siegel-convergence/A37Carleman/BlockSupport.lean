@@ -74,7 +74,15 @@ theorem forestTerm_single_apply
     Equiv.refl_apply, Equiv.symm_symm, Function.comp_apply, Matrix.kroneckerMap_apply,
     tupleSplitEquiv, tupleOneEquiv]
   have he : ∀ (x y : Fin 0 → Fin N), x = y := fun x y => funext fun z => Fin.elim0 z
-  simp [Matrix.one_apply, he, Fin.ext_iff]
+  simp only [Matrix.one_apply]
+  split_ifs with h
+  · rw [mul_one]
+    congr 1
+    funext z
+    congr 1
+    apply Fin.ext
+    rfl
+  · exact False.elim (h (he _ _))
 
 /-- Exact first row block of the composition matrix. -/
 theorem compositionBlock_one_apply

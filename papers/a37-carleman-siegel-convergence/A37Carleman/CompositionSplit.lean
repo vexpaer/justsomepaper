@@ -173,7 +173,7 @@ theorem attachBlock_cons_entry {a b r : ℕ} (h : r ≤ b)
         ((Equiv.arrowCongr (finCongr (by omega : 1+a = a+1))
           (Equiv.refl (Fin N))).symm (Fin.cons i v))).2 = v := by
     funext j
-    change Fin.cons i v (Fin.cast (by omega : 1 + a = a + 1) (Fin.natAdd 1 j)) = v j
+    change Fin.cons (α := fun _ : Fin (a+1) => Fin N) i v (Fin.cast (by omega : 1 + a = a + 1) (Fin.natAdd 1 j)) = v j
     have hj : Fin.cast (by omega : 1 + a = a + 1) (Fin.natAdd 1 j) = j.succ := by
       apply Fin.ext
       simp [Nat.add_comm]

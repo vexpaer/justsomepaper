@@ -135,7 +135,7 @@ theorem forestBlock_replicate_identity
           (by simp [c] : (List.replicate (a + 1) (1 : ℕ)).sum = a + 1)
           (forestBlock P (List.replicate (a + 1) 1)) := by
       unfold forestTerm
-      rw [dif_pos (by simp [c]), dif_pos (by simp [c])]
+      rw [dif_pos (by simp [c]), dif_pos (by simp [c, Nat.add_comm])]
       simp only [List.replicate_succ, c] <;> omega
     rw [← hleft, hsplit]
     have hdeg : a = a + 1 - 1 := by omega

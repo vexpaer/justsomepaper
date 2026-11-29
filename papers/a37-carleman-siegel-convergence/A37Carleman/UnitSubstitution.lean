@@ -29,8 +29,7 @@ theorem assembled_substitution_sameDegree
   change compositionBlock P (a.val + 1) (a.val + 1) i j = _
   rw [compositionBlock_diagonal_identity P hP]
   simp only [Matrix.one_apply]
-  congr 1
-  simp
+  congr 1 <;> simp
 
 theorem assembled_substitution_sub_one_zero
     (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ)
@@ -106,8 +105,7 @@ theorem inverseCoefficient_one_apply
     (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ)
     (i : Fin N) (w : Fin 1 → Fin N) :
     inverseCoefficient P 1 i w = if i = w 0 then 1 else 0 := by
-  rw [inverseCoefficient]
-  rfl
+  rw [inverseCoefficient] <;> rfl
 
 theorem truncatedInverseMatrix_isUnit (lam : Fin N → ℂ)
     (F : Matrix (Fin N) (Fin N × Fin N) ℂ) (k : ℕ) :

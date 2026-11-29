@@ -2,6 +2,7 @@
 
 The stable result lives in [papers/f19](../../papers/f19/). This directory preserves source snapshots from the previous repository.
 
+- [non-diagonal-operator-bridge](non-diagonal-operator-bridge/): v4.1 operator-level sharp constant-one advance for two non-diagonal infinite families (arbitrarily squeezed single-photon states and vacuum–Fock two-level states with n≥46, including arbitrary Weyl displacements), with Lean 4 formalization. This is a scoped local advance, not a solution of general F19, and it does not replace the frozen baseline in [papers/f19](../../papers/f19/). Independent review accepted the main theorems and manuscript Proposition 2.1; a complete `lake exe cache get` build log is still pending.
 - [pure-state](pure-state/): full tree of PR #4 at `9a9189cbc35c7bfaccf61e372a26b677088ca15f`. Prior CI failed; the finite-superposition and general pure-state inequality remain unresolved. Research notes and code are retained as work in progress.
 - [history/lean-ci-audit](history/lean-ci-audit/): PR #1 snapshot, `f412525fe163f66bdc215663b28d0e7a2cd81d2b`.
 - [history/release-v0.1.0](history/release-v0.1.0/): PR #3 snapshot, `cdbcb72734d551d189832d1fc475b66aceecfb18`.

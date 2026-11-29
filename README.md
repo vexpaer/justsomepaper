@@ -89,6 +89,7 @@ See the [GitHub Actions dashboard](https://github.com/vexpaer/justsomepaper/acti
 ## Ongoing research
 
 - [F19 general pure-state research and historical snapshots](research/f19/): unfinished; excluded from the paper-specific release archive.
+- [F19 non-diagonal operator-bridge (v4.1)](research/f19/non-diagonal-operator-bridge/): sharp constant-one local advance for two non-diagonal infinite families, with Lean 4 formalization. Not a solution of general F19; the frozen phase-invariant baseline remains in [papers/f19](papers/f19/).
 
 ## Organization
 

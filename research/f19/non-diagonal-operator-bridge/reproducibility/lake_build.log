@@ -1,0 +1,138 @@
+=== F19 v4.1 Clean Build Provenance ===
+Date (UTC): 2026-11-29T15:52:51Z
+Host: Linux 6.12.105+ x86_64
+Toolchain (lean-toolchain): leanprover/lean4:v4.33.1
+Lean version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version: Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Mathlib rev (lake-manifest.json): 0df444a360eaa60ab8c11dca51a86af692955474
+=== Pre-build Clean Step ===
+$ rm -rf .lake/build
+Verified: project .lake/build directory removed (0 cached project .olean files).
+Note on job numbering: Lake tracks 3582 total dependency graph jobs (3451 cached Mathlib/upstream dependency jobs in .lake/packages/*/.lake/build + all 9 local F19 targets). Lake prints only executed jobs; all 9 local F19 targets are compiled from scratch below ('Built', 0 'Replayed').
+=== Command: lake build ===
+ℹ [3458/3464] Built F19.SqueezedOnePhoton (37s)
+info: F19/SqueezedOnePhoton.lean:388:0: 'F19.squeezedOnePhotonFactor_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/SqueezedOnePhoton.lean:389:0: 'F19.squeezedOnePhotonFactor_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/SqueezedOnePhoton.lean:390:0: 'F19.onePhotonWignerNorm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/SqueezedOnePhoton.lean:391:0: 'F19.squeezedOnePhoton_sharp_f19' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/SqueezedOnePhoton.lean:392:0: 'F19.squeezedOnePhoton_husimi_strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3461/3515] Built F19.DiagonalCertificate (55s)
+info: F19/DiagonalCertificate.lean:75:0: 'F19.moment_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:76:0: 'F19.moment_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:77:0: 'F19.gamma_ratio_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:78:0: 'F19.fock_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:249:0: 'F19.gamma_midpoint_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:250:0: 'F19.gammaRatio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:251:0: 'F19.gammaRatio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:252:0: 'F19.gammaRatio_shift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:253:0: 'F19.shifted_poly_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:254:0: 'F19.gamma_moment_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:255:0: 'F19.fock_comparison_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:299:0: 'F19.husimi_gamma_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:300:0: 'F19.gammaRatio_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:301:0: 'F19.fock_comparison_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:380:0: 'F19.integral_cauchy_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:381:0: 'F19.optimized_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:472:0: 'F19.weighted_cauchy_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:473:0: 'F19.radial_moment_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:610:0: 'F19.quarticPrimitive_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:611:0: 'F19.quarticPrimitive_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:612:0: 'F19.quarticWeight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:613:0: 'F19.quarticWeight_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:731:0: 'F19.signed_binomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:732:0: 'F19.exp_monomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:733:0: 'F19.exp_monomial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:734:0: 'F19.laguerre_monomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:735:0: 'F19.laguerre_monomial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:838:0: 'F19.laguerre_product_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:839:0: 'F19.laguerre_product_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:840:0: 'F19.laguerre_norm_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:841:0: 'F19.laguerre_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:923:0: 'F19.factorial_add_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:924:0: 'F19.fourth_moment_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:925:0: 'F19.laguerre_fourth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:1152:0: 'F19.radialFock_eighth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:1153:0: 'F19.two_mul_gammaRatio_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/DiagonalCertificate.lean:1154:0: 'F19.radialHusimi_eighth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3570/3582] Built F19.AngularBounds (20s)
+info: F19/AngularBounds.lean:942:0: 'F19.angular_husimi_bessel_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/AngularBounds.lean:943:0: 'F19.angular_husimi_psi_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/AngularBounds.lean:944:0: 'F19.angular_wigner_triangle_ub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/AngularBounds.lean:945:0: 'F19.ftc_gamma_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/AngularBounds.lean:946:0: 'F19.incomplete_gamma_series6_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/AngularBounds.lean:947:0: 'F19.factorial_stirling_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/AngularBounds.lean:948:0: 'F19.factorial_stirling_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3573/3582] Built F19.FockBargmann (8.1s)
+info: F19/FockBargmann.lean:407:0: 'F19.fockState_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/FockBargmann.lean:408:0: 'F19.coherentState_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/FockBargmann.lean:409:0: 'F19.coherentState_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/FockBargmann.lean:410:0: 'F19.inner_coherentState_eq_bargmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/FockBargmann.lean:411:0: 'F19.husimiArea_eq_sqrt_eight_pi_mul_bargmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/FockBargmann.lean:412:0: 'F19.husimiBound_eq_bargmann_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/FockBargmann.lean:413:0: 'F19.parityOp_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/FockBargmann.lean:414:0: 'F19.bargmann_parityOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3575/3582] Built F19.WeylDisplacement (24s)
+info: F19/WeylDisplacement.lean:1074:0: 'F19.bargmannMonomial_integral_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1075:0: 'F19.bargmannMonomial_orthonormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1076:0: 'F19.bargmannIso_apply_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1077:0: 'F19.inner_eq_bargmann_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1078:0: 'F19.coherentState_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1079:0: 'F19.weylDisplacement_coherentState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1080:0: 'F19.weylDisplacement_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1081:0: 'F19.bargmann_weylDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1082:0: 'F19.husimiQ_weylDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1083:0: 'F19.husimiArea_weylDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/WeylDisplacement.lean:1084:0: 'F19.husimiBound_weylDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3578/3582] Built F19.TwoLevelHighOrder (83s)
+info: F19/TwoLevelHighOrder.lean:1784:0: 'F19.twoLevelWigner_integrableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/TwoLevelHighOrder.lean:1785:0: 'F19.diagonal_ratio_le_19_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/TwoLevelHighOrder.lean:1786:0: 'F19.B_n_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/TwoLevelHighOrder.lean:1787:0: 'F19.twoLevel_highOrder_sharp_f19' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/TwoLevelHighOrder.lean:1788:0: 'F19.laguerre_diagonal_ratio_le_19_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/TwoLevelHighOrder.lean:1789:0: 'F19.twoLevel_laguerre_sharp_f19' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3579/3582] Built F19.OperatorWigner (16s)
+info: F19/OperatorWigner.lean:1357:0: 'F19.wignerInner_self_im_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1358:0: 'F19.wignerW_weylDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1359:0: 'F19.wignerL1Norm_weylDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1360:0: 'F19.bargmann_wignerOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1361:0: 'F19.wignerInner_eq_bargmann_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1362:0: 'F19.bargmann_squeezedOnePhoton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1363:0: 'F19.squeezedOnePhoton_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1364:0: 'F19.wignerW_squeezedOnePhoton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1365:0: 'F19.wignerL1Norm_squeezedOnePhoton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1366:0: 'F19.bargmannHusimi_squeezedOnePhoton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1367:0: 'F19.operator_displaced_squeezedOnePhoton_sharp_f19' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1368:0: 'F19.wignerL1NormENNReal_weylDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1369:0: 'F19.wignerL1NormENNReal_eq_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1370:0: 'F19.wignerW_weylDisplacement_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1371:0: 'F19.wignerW_squeezedOnePhoton_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorWigner.lean:1372:0: 'F19.wignerW_displaced_squeezedOnePhoton_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3580/3582] Built F19.OperatorTwoLevel (16s)
+info: F19/OperatorTwoLevel.lean:1165:0: 'F19.wignerOp_fockState_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1166:0: 'F19.wignerInner_fockState_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1167:0: 'F19.wignerInner_zero_fockState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1168:0: 'F19.wignerInner_fockState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1169:0: 'F19.wignerW_fockState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1170:0: 'F19.wignerL1Norm_twoLevel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1171:0: 'F19.bargmannHusimi_twoLevel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1172:0: 'F19.operator_displaced_twoLevel_sharp_f19' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1173:0: 'F19.wignerW_twoLevel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F19/OperatorTwoLevel.lean:1174:0: 'F19.wignerW_displaced_twoLevel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3581/3582] Built F19 (2.5s)
+Build completed successfully (3582 jobs).
+=== Build Exit Code: 0 ===
+=== Source Hygiene Scan: grep -rn "sorry\|admit\|^axiom " F19.lean F19/ ===
+(0 matches)
+=== SHA-256 Checksums of All Project Source & Config Files ===
+960c9c3f4997f1aff5aebef0ed4d88455dcad34378ac42172f434159ddc94ada  F19.lean
+bac36920823b49bec88441624d11aa01df3e4acfedb004eba60d15959cf1ed93  F19/AngularBounds.lean
+9735607982391ff5271b6cbcf4158bb23aa69ee1739a771a833744cbf92e7655  F19/DiagonalCertificate.lean
+7d31479179ec37297e58c69f3634a930ff9204db50b7ea6ed1e9767f27902e07  F19/FockBargmann.lean
+a9c8c1fd0a718ab4a5dc08026e23228987fd13b41f594fa970e979f9f584c03c  F19/OperatorTwoLevel.lean
+935ccdf20dd86b3e07be7d7852d9b7c9b30122d9b3d50538d2f28d7fd0e21137  F19/OperatorWigner.lean
+aa5e042a7cdf99fa3d583f32f1e2d8c9f55fa4bc2738973fcf86b9735cebeea8  F19/SqueezedOnePhoton.lean
+5d6b9bf4dee2eaad2532dba2f410ade6206ab59f107359d088bdb6fac2dd049b  F19/TwoLevelHighOrder.lean
+19a46e943c3f97345d2e7998ed17fa6cff0e821a4a606f1e1ff0eed5061590c5  F19/WeylDisplacement.lean
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+24f9030b7a8de8dbd54e3c9370f3e3310f29b6ddbc65e2dd8fc3fc6ad1ddda43  lakefile.toml
+958b8208ecf666b04e0340cf20cb9bd32d496fd7d0da367efffde2198d2fcf7b  lake-manifest.json

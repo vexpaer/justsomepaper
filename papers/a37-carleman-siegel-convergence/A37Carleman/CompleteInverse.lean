@@ -25,8 +25,8 @@ theorem wordConv_letterDelta (a b : Fin N) (f : List (Fin N) → ℂ)
       if a = b then wordUnit else fun _ => 0 := by
     funext v
     cases v <;> by_cases h : a = b <;> simp [wordLetterDelta, wordUnit, h, eq_comm]
-  rw [wordConv, hs]
-  simp only [wordLetterDelta, List.nil_ne_cons, if_false, zero_mul, zero_add]
+  have hz : wordLetterDelta a [] = 0 := by simp [wordLetterDelta]
+  rw [wordConv, hz, zero_mul, zero_add, hs]
   split_ifs with h
   · exact wordConv_unit_left f w
   · exact wordConv_zero_left f w
@@ -137,7 +137,7 @@ theorem wordSubstitute_inverse_letter
   cases w with
   | nil =>
     unfold wordSubstitute wordLetterDelta
-    rw [if_neg List.nil_ne_cons]
+    rw [if_neg (by simp : ([] : List (Fin N)) ≠ [a])]
     apply Finset.sum_eq_zero
     intro v hv
     cases v with
@@ -153,7 +153,11 @@ theorem wordSubstitute_inverse_letter
     let j : TruncatedIndex N (n+1) := ⟨r,v⟩
     have hv : truncatedIndexWord j = b :: w := by
       change List.ofFn v = b :: w
-      exact List.ofFn_getElem
+      apply List.ext_getElem
+      · simp [r]
+      · intro l hl hl'
+        simp only [List.getElem_ofFn]
+        rfl
     have hprod := wordSubstitute_matrix_product P Q hP hQ (firstTensorIndex n a) j
     change wordSubstitute (n+1) (wordCoefficient Q)
       (wordForest (wordCoefficient P) (truncatedIndexWord (firstTensorIndex n a)))

@@ -72,7 +72,7 @@ theorem solveSpectralSylvester_spec {lam : Fin N → ℂ} {Δ ν : ℝ}
   rw [spectralSylvester_entry]
   unfold solveSpectralSylvester
   have hn := wordDenominator_ne_zero hD hj a w
-  field_simp
+  field_simp [hn]
 
 /-- Uniqueness: the equation determines every coefficient. -/
 theorem solveSpectralSylvester_unique {lam : Fin N → ℂ} {Δ ν : ℝ}

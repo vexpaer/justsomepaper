@@ -174,4 +174,56 @@ theorem a37_end_to_end_uniform_convergence
     _ = C*((n+1 : ℕ) : ℝ)*R^((n+1)-1) := by rw [Nat.add_sub_cancel]; dsimp [C]; ring
     _ ≤ ε := (hK (n+1) (by omega)).le
 
+/-- Explicit logarithmic truncation order for the actual finite ODE, uniform
+in time. The scalar logarithmic estimate is applied to the concrete error. -/
+theorem a37_end_to_end_logarithmic_order
+    {lam : Fin N → ℂ} {Δ ν : ℝ} (hD : IsDiophantine lam Δ ν)
+    (hre : ∀ a, (lam a).re ≤ 0)
+    {s : ℕ} (hs : 1 ≤ s)
+    {F : Matrix (Fin N) (Fin N × Fin N) ℂ} (hF : IsColSparse s F)
+    {M T ε : ℝ} (hM : 0 ≤ M) (hT : 0 ≤ T) (hε : 0 < ε)
+    (Q : Matrix (Fin N) (Fin N) ℂ)
+    (x : ℝ → EuclideanSpace ℂ (Fin N))
+    (n : ℕ) (y : ℝ → TruncatedIndex N (n+1) → ℂ)
+    (hx : ∀ u ∈ Set.Icc 0 T, ∀ a, HasDerivAt (fun v => x v a)
+      (lam a * x u a + ∑ q : Fin N × Fin N, F a q * (x u q.1 * x u q.2)) u)
+    (hy : ∀ u ∈ Set.Icc 0 T, ∀ j,
+      HasDerivAt (fun v => y v j) ((truncatedCarlemanMatrix lam F (n+1)).mulVec (y u) j) u)
+    (hinit : y 0 = truncatedTensorState (fun i => x 0 i) (n+1))
+    (hbound : ∀ u ∈ Set.Icc 0 T, ‖x u‖ ≤ M)
+    (hR0 : 0 < R_Siegel Δ ν (matOpNorm F) M s)
+    (hR1 : R_Siegel Δ ν (matOpNorm F) M s < 1)
+    (horder : let R := R_Siegel Δ ν (matOpNorm F) M s
+              let C := 2*T*matOpNorm Q*matOpNorm F*M^2
+              ((n+1 : ℕ) : ℝ) ≥
+                1 + (2 / (-Real.log R)) * Real.log (max 1 (2*C / ((-Real.log R)*ε))) +
+                2 / (-Real.log R)) :
+    ∀ t ∈ Set.Icc 0 T, ‖matToEuclidCLM Q (x t - firstApproximation n (y t))‖ ≤ ε := by
+  let R := R_Siegel Δ ν (matOpNorm F) M s
+  let C := 2*T*matOpNorm Q*matOpNorm F*M^2
+  have hC : 0 ≤ C := by
+    dsimp only [C]
+    have := matOpNorm_nonneg Q
+    have := matOpNorm_nonneg F
+    positivity
+  have hscalar := a37_logarithmic_truncation_order hC hR0 hR1 hε (k := n+1)
+    (by omega) horder
+  intro t ht
+  have hsub : Set.Icc 0 t ⊆ Set.Icc 0 T := fun u hu => ⟨hu.1, hu.2.trans ht.2⟩
+  have herr := a37_end_to_end_error_bound hD hre hs hF n hM ht.1 Q x y
+    (fun u hu => hx u (hsub hu)) (fun u hu => hy u (hsub hu)) hinit
+    (fun u hu => hbound u (hsub hu))
+  refine le_trans herr ?_
+  have hnn : 0 ≤ 2*((n+1 : ℕ) : ℝ)*matOpNorm Q*matOpNorm F*M^2*R^n := by
+    have := matOpNorm_nonneg Q
+    have := matOpNorm_nonneg F
+    have : 0 ≤ R := hR0.le
+    positivity
+  calc
+    _ = t*(2*((n+1 : ℕ) : ℝ)*matOpNorm Q*matOpNorm F*M^2*R^n) := by dsimp [R]; ring
+    _ ≤ T*(2*((n+1 : ℕ) : ℝ)*matOpNorm Q*matOpNorm F*M^2*R^n) :=
+      mul_le_mul_of_nonneg_right ht.2 hnn
+    _ = C*((n+1 : ℕ) : ℝ)*R^((n+1)-1) := by rw [Nat.add_sub_cancel]; dsimp [C]; ring
+    _ ≤ ε := hscalar
+
 end A37Carleman

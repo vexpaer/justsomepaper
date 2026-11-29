@@ -195,6 +195,7 @@ jobs:
               "a37_original_error_bound",
               "a37_original_uniform_convergence",
               "a37_original_logarithmic_order",
+              "a37_original_sup_error_bound",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:

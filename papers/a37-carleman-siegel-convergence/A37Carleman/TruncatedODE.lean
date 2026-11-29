@@ -90,6 +90,11 @@ theorem truncatedError_hasDerivAt
         (truncatedCarlemanMatrix lam F k).mulVec (y t) i := by
     simp only [Matrix.mulVec, dotProduct, mul_sub, Finset.sum_sub_distrib]
   rw [he]
-  convert h using 1 <;> ring
+  have hd : (truncatedCarlemanMatrix lam F k).mulVec (truncatedTensorState (x t) k) i +
+      truncatedDefect F (x t) k i - (truncatedCarlemanMatrix lam F k).mulVec (y t) i =
+      (truncatedCarlemanMatrix lam F k).mulVec (truncatedTensorState (x t) k) i -
+      (truncatedCarlemanMatrix lam F k).mulVec (y t) i + truncatedDefect F (x t) k i := by ring
+  rw [hd] at h
+  exact h
 
 end A37Carleman

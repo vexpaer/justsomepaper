@@ -177,8 +177,8 @@ theorem truncatedCarleman_offBand (lam : Fin N → ℂ)
     truncatedCarlemanMatrix lam F k i j = 0 := by
   classical
   have hij : i ≠ j := fun h => hd (congrArg Sigma.fst h)
-  simp [truncatedCarlemanMatrix, truncatedSpectralMatrix, Matrix.add_apply,
-    Matrix.diagonal_apply, hij, hs]
+  have hs' : i.1.val + 1 ≠ j.1.val := by omega
+  simp [truncatedCarlemanMatrix, truncatedSpectralMatrix, Matrix.add_apply, hij, hs']
 
 /-- The exact lifted initial condition, in the same coordinates as the finite matrix. -/
 def truncatedTensorState (x : Fin N → ℂ) (k : ℕ) : TruncatedIndex N k → ℂ :=

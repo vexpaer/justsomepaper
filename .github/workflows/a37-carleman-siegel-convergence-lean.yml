@@ -196,6 +196,11 @@ jobs:
               "a37_original_uniform_convergence",
               "a37_original_logarithmic_order",
               "a37_original_sup_error_bound",
+              "canonicalSpectralTruncation_zero",
+              "canonicalSpectralTruncation_hasDerivAt",
+              "canonicalOriginalTruncation_zero",
+              "canonicalOriginalTruncation_hasDerivAt",
+              "a37_canonical_sup_convergence",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -329,6 +334,11 @@ jobs:
               "a37_original_uniform_convergence",
               "a37_original_logarithmic_order",
               "a37_original_sup_error_bound",
+              "canonicalSpectralTruncation_zero",
+              "canonicalSpectralTruncation_hasDerivAt",
+              "canonicalOriginalTruncation_zero",
+              "canonicalOriginalTruncation_hasDerivAt",
+              "a37_canonical_sup_convergence",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

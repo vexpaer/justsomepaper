@@ -93,6 +93,9 @@ jobs:
               "assembleBlocks_mul_apply",
               "truncatedCarleman_mul_apply",
               "truncated_intertwining_iff",
+              "inverseCoefficient_rec",
+              "inverseCoefficient_majorant",
+              "concreteInverseBlock_norm_le",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -156,6 +159,9 @@ jobs:
               "assembleBlocks_mul_apply",
               "truncatedCarleman_mul_apply",
               "truncated_intertwining_iff",
+              "inverseCoefficient_rec",
+              "inverseCoefficient_majorant",
+              "concreteInverseBlock_norm_le",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

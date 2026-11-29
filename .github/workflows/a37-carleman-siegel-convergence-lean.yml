@@ -82,6 +82,10 @@ jobs:
               "degreeTreeTerm_apply_of_nodes",
               "cast_split_left",
               "cast_split_right",
+              "degreeTreeTerm_node",
+              "treeCoefficient_step",
+              "psiCoefficient_eq_treeCoefficient",
+              "psiCoefficient_norm_le",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -134,6 +138,10 @@ jobs:
               "degreeTreeTerm_apply_of_nodes",
               "cast_split_left",
               "cast_split_right",
+              "degreeTreeTerm_node",
+              "treeCoefficient_step",
+              "psiCoefficient_eq_treeCoefficient",
+              "psiCoefficient_norm_le",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

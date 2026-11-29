@@ -202,10 +202,21 @@ theorem wordSubstitute_conv (k : ℕ) (Q : α → List α → ℂ)
   rw [hfilter, wordConv_eq_finset_range, Finset.sum_product]
   simp only [H, wordForest_append]
   simp_rw [wordConv_eq_finset_range, Finset.mul_sum]
-  rw [Finset.sum_comm]
+  have hswap : (∑ v ∈ wordsUpTo k, ∑ u ∈ wordsUpTo k,
+      ∑ r ∈ Finset.range (w.length+1), f v * g u *
+        (wordForest Q v (w.take r) * wordForest Q u (w.drop r))) =
+      ∑ r ∈ Finset.range (w.length+1), ∑ v ∈ wordsUpTo k, ∑ u ∈ wordsUpTo k,
+        f v * g u * (wordForest Q v (w.take r) * wordForest Q u (w.drop r)) := by
+    calc
+      _ = ∑ v ∈ wordsUpTo k, ∑ r ∈ Finset.range (w.length+1), ∑ u ∈ wordsUpTo k,
+          f v * g u * (wordForest Q v (w.take r) * wordForest Q u (w.drop r)) := by
+        apply Finset.sum_congr rfl
+        intro v _
+        exact Finset.sum_comm
+      _ = _ := Finset.sum_comm
+  rw [hswap]
   apply Finset.sum_congr rfl
   intro r hr
-  rw [Finset.sum_comm]
   unfold wordSubstitute
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl

@@ -89,6 +89,7 @@ jobs:
               "forestBlock_norm_le",
               "compositionBlock_norm_le",
               "compositionBlock_majorant_le",
+              "truncatedCarleman_offBand",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -148,6 +149,7 @@ jobs:
               "forestBlock_norm_le",
               "compositionBlock_norm_le",
               "compositionBlock_majorant_le",
+              "truncatedCarleman_offBand",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

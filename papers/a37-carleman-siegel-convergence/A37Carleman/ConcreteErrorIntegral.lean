@@ -113,11 +113,13 @@ theorem concrete_first_error_integral
     (truncatedForwardMatrix lam F (n + 1)) (truncatedInverseMatrix lam F (n + 1))
     (truncatedEigenvalue lam) hCV hVW hWV z g ht hz hg h0 (firstTensorIndex n i)
   have hfirst : z t (firstTensorIndex n i) = x t i - y t (firstTensorIndex n i) := by
-    simp [z, truncatedTensorState, firstTensorIndex, tensorPower, Fin.prod_univ_one]
+    change (∏ p : Fin 1, x t i) - y t (firstTensorIndex n i) = _
+    rw [Fin.prod_univ_one]
   rw [hfirst] at hh
   rw [hh]
   apply intervalIntegral.integral_congr
   intro u _
+  dsimp only
   rw [← truncatedFactorizedMatrix_mulVec lam F (n+1) (t-u) (g u) (firstTensorIndex n i)]
   change (truncatedFactorizedMatrix lam F (n+1) (t-u)).mulVec
     (truncatedDefect F (fun a => x u a) (n+1)) (firstTensorIndex n i) = _

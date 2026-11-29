@@ -32,13 +32,9 @@ for \(n\ge3\) whenever at least three coefficients are non-integral. This theore
 
 ## Contents
 
-- `maximal_hyperplane_stability.pdf` — manuscript PDF.
-- `maximal_hyperplane_stability.tex` — complete LaTeX source.
-- `HyperplaneCoverStability.lean` — Lean 4 formalization.
+- `lakefile.toml` — pinned Mathlib project configuration.
 - `lean-toolchain` — `leanprover/lean4:v4.33.1`.
-- `lakefile.toml` — pinned Mathlib project configuration for reproducible builds.
-- `original/maximal-hyperplane-stability-lean.zip` — byte-preserved source archive supplied for this publication.
-- [Release v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/maximal-hyperplane-stability-v1.0.0).
+- PDF, TeX, Lean source, original ZIP, and Release v1.0.0 are pending successful source-archive transfer. The GitHub Actions job currently cannot download the supplied Drive file because Google Drive reports that the file is not publicly accessible to the runner.
 
 ## Reproduction
 
@@ -50,7 +46,7 @@ lake exe cache get
 lake build
 ```
 
-The GitHub Actions workflow builds the Lean library and audits the axioms of the principal declarations. It uses Lean 4.33.1 and the Mathlib revision pinned in `lakefile.toml`. The CI run also checks that the manuscript and Lean source extracted from the original supplied archive match the committed files.
+The GitHub Actions workflow is configured to retrieve the original archive, restore the manuscript and Lean source, build the Lean library, and audit the principal declarations. The first run is currently blocked at the archive-download step: the supplied Drive link is not accessible to the GitHub Actions runner. No successful Lean build or release is claimed yet.
 
 ## Formalization scope
 
@@ -63,4 +59,4 @@ The principal declaration is `HyperplaneCoverStability.question12_maximal_hyperp
 
 The original paper's Clifton–Huang LYM-weight framework, the weight-one characterization and general \(1/n\) stability result of Das et al., and the sharpness examples are prior results and are credited in the manuscript. Das et al. also remarked that some special cases of Question 12 could be handled by an argument whose details were omitted; the present manuscript supplies a complete public proof of the full question.
 
-The source archive reports zero `sorry`, zero `admit`, and the standard Lean axioms. The repository CI provides the reproducible build and axiom-audit record. Priority statements remain provisional and should be assessed against the cited prior work; a GitHub release or Lean build alone does not certify novelty or peer review.
+The supplied archive's README reports zero `sorry`, zero `admit`, and the standard Lean axioms. These remain submitter-reported until the repository CI can retrieve and build the source. Priority statements remain provisional and should be assessed against the cited prior work; a GitHub release or Lean build alone does not certify novelty or peer review.

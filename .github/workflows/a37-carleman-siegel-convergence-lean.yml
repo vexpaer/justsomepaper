@@ -63,6 +63,9 @@ jobs:
               "wordDenominator_ne_zero",
               "solveSpectralSylvester_spec",
               "solveSpectralSylvester_unique",
+              "psiCoefficient_one",
+              "psiCoefficient_step",
+              "psiCoefficient_sylvester",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -96,6 +99,9 @@ jobs:
               "wordDenominator_ne_zero",
               "solveSpectralSylvester_spec",
               "solveSpectralSylvester_unique",
+              "psiCoefficient_one",
+              "psiCoefficient_step",
+              "psiCoefficient_sylvester",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

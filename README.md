@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**22 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**23 paper directories · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Papers
 
@@ -55,6 +55,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Priority | Release | Lean verification |
 | --- | --- | --- | --- | --- |
+| [Maximal hyperplane stability](papers/maximal-hyperplane-stability/) | Complete resolution of Question 12 for maximal hyperplane covers of the hypercube; unconditional \(1-\frac{3}{2n}\) bound with at least three non-integral coefficients | Provisional; Clifton–Huang's LYM framework, Das et al.'s weight-one characterization and general \(1/n\) gap, and the sharpness examples credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/maximal-hyperplane-stability-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/maximal-hyperplane-stability-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/maximal-hyperplane-stability-lean.yml) |
 | [Metallic-mean Beatty minimality](papers/metallic-beatty-minimality/) | Least first occurrence $Q_{4v-5}(c)$ in metallic-mean Beatty arrays, plus a sharp logarithmic upper bound | Provisional for the full $c\ge 1$ theorem; Ashburn's $c=1$ Conjecture 15 (trureturing PR #14808, 2026-10-09) and Noppakaew–Kanwarunyu–Wanitchatchawan 2023 credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/metallic-beatty-minimality-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/metallic-beatty-minimality-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/metallic-beatty-minimality-lean.yml) |
 | [Higher-order Fibonacci walk parities and discriminant-scaled self-convolutions](papers/higher-order-fib-convolutions/) | All-order walk-parity difference and bijection; discriminant Bézout identity and reduced denominator results | Provisional; Slavík's m=2 parity case and m=2–5 convolution formulas credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/higher-order-fib-convolutions-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/higher-order-fib-convolutions-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/higher-order-fib-convolutions-lean.yml) |
 | [Odd-power displacement sums](papers/odd-power-perm-max/) | Global optimality of shift-and-reverse permutations for odd-power displacement sums (Pain, INTEGERS 26 #A125), with exact $q=3$ and $q=5$ closed forms | Provisional; definitions, candidate sum, and the $27/256$ asymptotic credited to Pain | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/odd-power-perm-max-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/odd-power-perm-max-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/odd-power-perm-max-lean.yml) |

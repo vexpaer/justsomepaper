@@ -78,10 +78,6 @@ theorem forestTerm_single_apply
   split_ifs with h
   · simp only [mul_one]
     congr 1
-    funext z
-    congr 1
-    apply Fin.ext
-    rfl
   · exact False.elim (h (he _ _))
 
 /-- Exact first row block of the composition matrix. -/

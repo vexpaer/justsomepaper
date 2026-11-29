@@ -44,7 +44,7 @@ theorem forwardInverse_first_sum
       psiCoefficient lam F (l.val + 1) i v at hf
     rw [hf]
     rfl
-  rw [he, sum_fin_positive_degrees]
+  rw [he, sum_fin_positive_degrees (n + 1) (fun r => H r i j.2)]
   simp only [Matrix.sum_apply]
   change (∑ r ∈ Finset.Icc 1 (n + 1), H r i j.2) =
     ∑ r ∈ Finset.Icc 1 (j.1.val + 1), H r i j.2
@@ -97,7 +97,7 @@ theorem truncatedForwardInverse_first_identity
       constructor
       · intro h
         have hw : (fun _ : Fin 1 => i) = w := by
-          simpa [firstTensorIndex] using h
+          exact eq_of_heq (Sigma.mk.inj_iff.mp h).2
         exact congrFun hw 0
       · intro h
         have hw : (fun _ : Fin 1 => i) = w := by
@@ -106,7 +106,9 @@ theorem truncatedForwardInverse_first_identity
           simpa [hp] using h
         unfold firstTensorIndex
         rw [hw]
-    rw [h]
+    by_cases hi : i = w 0
+    · simp [hi, h.mpr hi]
+    · simp [hi, fun e => hi (h.mp e)]
   · have hpos : 0 < r.val := by omega
     rw [truncatedForwardInverse_first_nonlinear lam F n i ⟨r,w⟩ hpos]
     have hne : firstTensorIndex n i ≠ (⟨r,w⟩ : TruncatedIndex N (n + 1)) := by

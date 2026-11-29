@@ -46,7 +46,9 @@ theorem sum_fin_positive_degrees {A : Type*} [AddCommMonoid A]
     exact Fin.ext (by omega)
   · intro j hj
     have h := Finset.mem_Icc.mp hj
-    exact ⟨⟨j - 1, by omega⟩, Finset.mem_univ _, by omega⟩
+    refine ⟨⟨j - 1, by omega⟩, Finset.mem_univ _, ?_⟩
+    change j - 1 + 1 = j
+    omega
   · intro j _
     rfl
 
@@ -72,7 +74,10 @@ theorem truncatedFactorizedMatrix_first_last
   simp only [expDiagBlock, Matrix.mul_diagonal]
   apply Finset.sum_congr rfl
   intro v _
-  rw [truncatedForwardMatrix_first lam F (Nat.zero_lt_succ n)]
+  have hf := truncatedForwardMatrix_first lam F (Nat.zero_lt_succ n)
+    (fun _ : Fin 1 => i) (⟨j, v⟩ : TruncatedIndex N (n + 1))
+  change truncatedForwardMatrix lam F (n + 1) (firstTensorIndex n i) ⟨j, v⟩ = _ at hf
+  rw [hf]
   rfl
 
 /-- Embed a top-degree forcing vector in the finite index space. -/

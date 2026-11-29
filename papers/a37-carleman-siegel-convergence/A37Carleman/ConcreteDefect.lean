@@ -34,7 +34,8 @@ theorem mixedTensor_norm {j : ℕ} (v : Fin j → EuclideanSpace ℂ (Fin N)) :
       _ = ∏ p : Fin j, ∑ a : Fin N, ‖v p a‖ ^ 2 :=
         (Fintype.prod_sum (fun p : Fin j => fun a : Fin N => ‖v p a‖ ^ 2)).symm
       _ = (∏ p : Fin j, ‖v p‖) ^ 2 := by
-        simp only [← euclid_norm_sq, pow_two, Finset.prod_mul_distrib]
+        simp_rw [← euclid_norm_sq]
+        simp only [pow_two, Finset.prod_mul_distrib]
   have hp : 0 ≤ ∏ p : Fin j, ‖v p‖ :=
     Finset.prod_nonneg fun _ _ => norm_nonneg _
   nlinarith [norm_nonneg (mixedTensor v)]
@@ -102,8 +103,8 @@ theorem oneSlotTensor_norm {j : ℕ} (r : Fin j)
     apply Finset.prod_congr rfl
     intro p hp
     rw [if_neg (Finset.mem_erase.mp hp).1]
-  rw [hprod, Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ r)]
-  simp
+  simp only [hprod, Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ r),
+    Finset.card_univ, Fintype.card_fin]
 
 /-- Actual top-degree defect: the sum of quadratic insertions into all slots. -/
 noncomputable def topDegreeDefect (F : Matrix (Fin N) (Fin N × Fin N) ℂ)

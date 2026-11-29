@@ -114,6 +114,8 @@ jobs:
               "scalar_variation_of_constants",
               "diagonalized_forced_solution",
               "diagonalized_forced_solution_original",
+              "forestTerm_cons_split",
+              "compositionBlock_first_split",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -198,6 +200,8 @@ jobs:
               "scalar_variation_of_constants",
               "diagonalized_forced_solution",
               "diagonalized_forced_solution_original",
+              "forestTerm_cons_split",
+              "compositionBlock_first_split",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

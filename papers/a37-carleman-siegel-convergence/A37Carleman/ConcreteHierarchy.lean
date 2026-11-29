@@ -50,7 +50,7 @@ theorem tensorPower_expandSlot {j : ℕ} (x : Fin N → ℂ)
   ring
 
 /-- Diagonal degree-j block of the linearized system in spectral coordinates. -/
-def spectralBlock (lam : Fin N → ℂ) (j : ℕ) :
+noncomputable def spectralBlock (lam : Fin N → ℂ) (j : ℕ) :
     Matrix (Fin j → Fin N) (Fin j → Fin N) ℂ :=
   Matrix.diagonal fun i => ∑ r : Fin j, lam (i r)
 
@@ -104,7 +104,9 @@ theorem tensorPower_hasDerivAt (x : ℝ → Fin N → ℂ) (v : Fin N → ℂ)
         v (i r)) t := by
   simpa only [tensorPower, smul_eq_mul] using
     (HasDerivAt.fun_finsetProd
-      (u := (Finset.univ : Finset (Fin j))) (fun r _ => hx (i r)))
+      (u := (Finset.univ : Finset (Fin j)))
+      (f := fun r u => x u (i r)) (f' := fun r => v (i r))
+      (fun r _ => hx (i r)))
 
 /-- Coordinate action of the diagonal block. -/
 theorem spectralBlock_apply_mulVec (lam : Fin N → ℂ) (j : ℕ)

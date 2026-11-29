@@ -29,7 +29,7 @@ theorem positiveList_eq_replicate_one (c : List ℕ)
     have hx1 : x = 1 := by omega
     have hs' : xs.sum = xs.length := by omega
     rw [hx1, ih ht hs']
-    simp
+    simp [List.replicate_succ]
 
 /-- The defining enumeration has exactly one composition on the diagonal. -/
 theorem compositions_self (a : ℕ) :
@@ -62,7 +62,7 @@ theorem compositions_self (a : ℕ) :
         exact List.not_mem_nil hx
       have hrange : List.range (a + 2) = 0 :: (List.range (a + 1)).map Nat.succ := by
         exact List.range_succ_eq_map
-      rw [compositions, hrange]
+      rw [compositions, hrange] <;> try omega
       simp only [List.flatMap_cons]
       have hlt : (0 : ℕ) + 1 < a + 2 := by omega
       rw [if_pos hlt, hflat, List.append_nil]
@@ -136,14 +136,19 @@ theorem forestBlock_replicate_identity
           (forestBlock P (List.replicate (a + 1) 1)) := by
       unfold forestTerm
       rw [dif_pos (by simp [c]), dif_pos (by simp [c])]
-      simp only [List.replicate_succ, c]
+      simp only [List.replicate_succ, c] <;> omega
     rw [← hleft, hsplit]
-    have htail : forestTerm P a (a + 1 - 1) c = 1 := by
-      simpa only [Nat.add_sub_cancel, forestTerm, dif_pos hlen, dif_pos hsum] using ht
+    have hdeg : a = a + 1 - 1 := by omega
+    have htail : forestTerm P a (a + 1 - 1) c =
+        transportBlock (rfl : a = a) hdeg (1 : Matrix (Fin a → Fin N) (Fin a → Fin N) ℂ) := by
+      have hcLen : c.length = a := hlen
+      have hcSum : c.sum = a + 1 - 1 := hsum.trans hdeg
+      unfold forestTerm
+      rw [dif_pos hcLen, dif_pos hcSum, ← ht, transportBlock_trans]
     rw [htail]
     change transportBlock _ _ (tensorMat (oneOutputBlock (P 1))
-      (1 : Matrix (Fin a → Fin N) (Fin a → Fin N) ℂ)) = _
-    rw [oneOutputBlock_identity _ hP, tensorMat_one, transportBlock_identity]
+      (transportBlock (rfl : a = a) hdeg (1 : Matrix (Fin a → Fin N) (Fin a → Fin N) ℂ))) = _
+    rw [oneOutputBlock_identity _ hP, tensorMat_transportRight, transportBlock_trans, tensorMat_one, transportBlock_identity]
 
 theorem compositionBlock_diagonal_identity
     (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ)

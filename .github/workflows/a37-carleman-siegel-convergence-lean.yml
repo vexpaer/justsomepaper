@@ -111,6 +111,9 @@ jobs:
               "factorizedPropagatorBlock_norm_le",
               "concrete_factorized_integral_bound",
               "forwardInverse_first_nonlinear_zero",
+              "scalar_variation_of_constants",
+              "diagonalized_forced_solution",
+              "diagonalized_forced_solution_original",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -192,6 +195,9 @@ jobs:
               "factorizedPropagatorBlock_norm_le",
               "concrete_factorized_integral_bound",
               "forwardInverse_first_nonlinear_zero",
+              "scalar_variation_of_constants",
+              "diagonalized_forced_solution",
+              "diagonalized_forced_solution_original",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

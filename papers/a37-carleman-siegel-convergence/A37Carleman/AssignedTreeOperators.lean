@@ -14,12 +14,12 @@ open scoped BigOperators Classical Matrix
 
 variable {N : ℕ}
 
-def assignedUnassignedWeightedTreeOp (F2 : List Bool → Matrix (Fin N) (Fin N × Fin N) ℂ) :
+def assignedUnweightedTreeOp (F2 : List Bool → Matrix (Fin N) (Fin N × Fin N) ℂ) :
     (t : BinTree) → Matrix (Fin N) (Fin t.leaves → Fin N) ℂ
   | .leaf => Matrix.of fun i j => if i = j ⟨0, by decide⟩ then 1 else 0
   | .node l r =>
     Matrix.reindex (Equiv.refl (Fin N)) (tupleSplitEquiv l.leaves r.leaves).symm
-      (F2 [] * Matrix.kroneckerMap (· * ·) (assignedUnassignedWeightedTreeOp F2 l) (assignedUnassignedWeightedTreeOp F2 r))
+      (F2 [] * Matrix.kroneckerMap (· * ·) (assignedUnweightedTreeOp (fun p => F2 (false :: p)) l) (assignedUnweightedTreeOp (fun p => F2 (true :: p)) r))
 
 /-- Weighted (Siegel-divided) binary-tree operator for `t : BinTree`, spectrum `lam`, and `F2`. -/
 noncomputable def assignedWeightedTreeOp (lam : Fin N → ℂ) (F2 : List Bool → Matrix (Fin N) (Fin N × Fin N) ℂ) :
@@ -32,13 +32,13 @@ noncomputable def assignedWeightedTreeOp (lam : Fin N → ℂ) (F2 : List Bool �
     Matrix.of fun i j =>
       -(raw i j) / (lam i - ∑ p : Fin (l.leaves + r.leaves), lam (j p))
 
-lemma assignedUnassignedWeightedTreeOp_oneColSparse {F2 : Matrix (Fin N) (Fin N × Fin N) ℂ}
-    (hF2 : IsOneColSparse F2) (t : BinTree) :
-    IsOneColSparse (assignedUnassignedWeightedTreeOp F2 t) := by
+lemma assignedUnweightedTreeOp_oneColSparse {F2 : List Bool → Matrix (Fin N) (Fin N × Fin N) ℂ}
+    (hF2 : ∀ p, IsOneColSparse (F2 p)) (t : BinTree) :
+    IsOneColSparse (assignedUnweightedTreeOp F2 t) := by
   induction t generalizing F2 with
   | leaf =>
     intro c i₁ i₂ h1 h2
-    simp only [assignedUnassignedWeightedTreeOp, Matrix.of_apply] at h1 h2
+    simp only [assignedUnweightedTreeOp, Matrix.of_apply] at h1 h2
     split_ifs at h1 with e1
     · split_ifs at h2 with e2
       · rw [e1, e2]
@@ -92,7 +92,7 @@ lemma assignedWeightedTreeOp_entry_bound {lam : Fin N → ℂ}
         τ.leaves = t.leaves ∧
         τ.rootLabel = i ∧
         τ.leafSum lam = ∑ p : Fin t.leaves, lam (j p) ∧
-        ‖assignedWeightedTreeOp lam F2 t i j‖ = ‖assignedUnassignedWeightedTreeOp F2 t i j‖ * τ.treeInvDenomProd lam := by
+        ‖assignedWeightedTreeOp lam F2 t i j‖ = ‖assignedUnweightedTreeOp F2 t i j‖ * τ.treeInvDenomProd lam := by
   induction t generalizing F2 with
   | leaf =>
     intro i j hne
@@ -107,7 +107,7 @@ lemma assignedWeightedTreeOp_entry_bound {lam : Fin N → ℂ}
         exact congrArg lam hij
       · intro b _ hb; simp [Pi.single_eq_of_ne hb]
       · intro h; exact False.elim (h (Finset.mem_univ i))
-    · simp [assignedWeightedTreeOp, assignedUnassignedWeightedTreeOp, LabeledTree.treeInvDenomProd, hij]
+    · simp [assignedWeightedTreeOp, assignedUnweightedTreeOp, LabeledTree.treeInvDenomProd, hij]
   | node l r ihl ihr =>
     have ihL := ihl (F2 := fun p => F2 (false :: p)) (fun p => hF2 (false :: p))
     have ihR := ihr (F2 := fun p => F2 (true :: p)) (fun p => hF2 (true :: p))
@@ -125,11 +125,11 @@ lemma assignedWeightedTreeOp_entry_bound {lam : Fin N → ℂ}
         (lam i - ∑ p : Fin (l.leaves + r.leaves), lam (j' p)) = _
       simp [Matrix.mul_apply, Matrix.kroneckerMap_apply, jl, jr]
     have hraw_u :
-        assignedUnassignedWeightedTreeOp F2 (.node l r) i j' =
+        assignedUnweightedTreeOp F2 (.node l r) i j' =
           ∑ x : Fin N × Fin N, F2 [] i x *
-              (assignedUnassignedWeightedTreeOp F2 l x.1 jl * assignedUnassignedWeightedTreeOp F2 r x.2 jr) := by
+              (assignedUnweightedTreeOp (fun p => F2 (false :: p)) l x.1 jl * assignedUnweightedTreeOp (fun p => F2 (true :: p)) r x.2 jr) := by
       change (Matrix.reindex (Equiv.refl (Fin N)) (tupleSplitEquiv l.leaves r.leaves).symm
-          (F2 [] * Matrix.kroneckerMap (· * ·) (assignedUnassignedWeightedTreeOp F2 l) (assignedUnassignedWeightedTreeOp F2 r))) i j' = _
+          (F2 [] * Matrix.kroneckerMap (· * ·) (assignedUnweightedTreeOp (fun p => F2 (false :: p)) l) (assignedUnweightedTreeOp (fun p => F2 (true :: p)) r))) i j' = _
       simp [Matrix.mul_apply, Matrix.kroneckerMap_apply, jl, jr]
     have hne' : assignedWeightedTreeOp lam F2 (.node l r) i j' ≠ 0 := hne
     rw [hraw_w] at hne'
@@ -152,28 +152,28 @@ lemma assignedWeightedTreeOp_entry_bound {lam : Fin N → ℂ}
       have hb_ne := right_ne_zero_of_mul (right_ne_zero_of_mul hnz)
       rcases ihL a jl ha_ne with ⟨_, _, _, _, han⟩
       rcases ihR b jr hb_ne with ⟨_, _, _, _, hbn⟩
-      have hul1 : assignedUnassignedWeightedTreeOp F2 l k₁ jl ≠ 0 := by
+      have hul1 : assignedUnweightedTreeOp (fun p => F2 (false :: p)) l k₁ jl ≠ 0 := by
         intro hz; rw [hz, norm_zero, zero_mul] at hτl_n; exact hwl_ne (norm_eq_zero.mp hτl_n)
-      have hul2 : assignedUnassignedWeightedTreeOp F2 l a jl ≠ 0 := by
+      have hul2 : assignedUnweightedTreeOp (fun p => F2 (false :: p)) l a jl ≠ 0 := by
         intro hz; rw [hz, norm_zero, zero_mul] at han; exact ha_ne (norm_eq_zero.mp han)
-      have hur1 : assignedUnassignedWeightedTreeOp F2 r k₂ jr ≠ 0 := by
+      have hur1 : assignedUnweightedTreeOp (fun p => F2 (true :: p)) r k₂ jr ≠ 0 := by
         intro hz; rw [hz, norm_zero, zero_mul] at hτr_n; exact hwr_ne (norm_eq_zero.mp hτr_n)
-      have hur2 : assignedUnassignedWeightedTreeOp F2 r b jr ≠ 0 := by
+      have hur2 : assignedUnweightedTreeOp (fun p => F2 (true :: p)) r b jr ≠ 0 := by
         intro hz; rw [hz, norm_zero, zero_mul] at hbn; exact hb_ne (norm_eq_zero.mp hbn)
-      have ha_eq : a = k₁ := assignedUnassignedWeightedTreeOp_oneColSparse hF2 l jl a k₁ hul2 hul1
-      have hb_eq : b = k₂ := assignedUnassignedWeightedTreeOp_oneColSparse hF2 r jr b k₂ hur2 hur1
+      have ha_eq : a = k₁ := assignedUnweightedTreeOp_oneColSparse (fun p => hF2 (false :: p)) l jl a k₁ hul2 hul1
+      have hb_eq : b = k₂ := assignedUnweightedTreeOp_oneColSparse (fun p => hF2 (true :: p)) r jr b k₂ hur2 hur1
       exact hab (Prod.ext ha_eq hb_eq)
     have hunique_u : ∀ x : Fin N × Fin N, x ≠ (k₁, k₂) →
-        F2 [] i x * (assignedUnassignedWeightedTreeOp F2 l x.1 jl * assignedUnassignedWeightedTreeOp F2 r x.2 jr) = 0 := by
+        F2 [] i x * (assignedUnweightedTreeOp (fun p => F2 (false :: p)) l x.1 jl * assignedUnweightedTreeOp (fun p => F2 (true :: p)) r x.2 jr) = 0 := by
       intro ⟨a, b⟩ hab
       by_contra hnz
-      have hul1 : assignedUnassignedWeightedTreeOp F2 l k₁ jl ≠ 0 := by
+      have hul1 : assignedUnweightedTreeOp (fun p => F2 (false :: p)) l k₁ jl ≠ 0 := by
         intro hz; rw [hz, norm_zero, zero_mul] at hτl_n; exact hwl_ne (norm_eq_zero.mp hτl_n)
-      have hur1 : assignedUnassignedWeightedTreeOp F2 r k₂ jr ≠ 0 := by
+      have hur1 : assignedUnweightedTreeOp (fun p => F2 (true :: p)) r k₂ jr ≠ 0 := by
         intro hz; rw [hz, norm_zero, zero_mul] at hτr_n; exact hwr_ne (norm_eq_zero.mp hτr_n)
-      have ha_eq := assignedUnassignedWeightedTreeOp_oneColSparse hF2 l jl a k₁
+      have ha_eq := assignedUnweightedTreeOp_oneColSparse (fun p => hF2 (false :: p)) l jl a k₁
         (left_ne_zero_of_mul (right_ne_zero_of_mul hnz)) hul1
-      have hb_eq := assignedUnassignedWeightedTreeOp_oneColSparse hF2 r jr b k₂
+      have hb_eq := assignedUnweightedTreeOp_oneColSparse (fun p => hF2 (true :: p)) r jr b k₂
         (right_ne_zero_of_mul (right_ne_zero_of_mul hnz)) hur1
       exact hab (Prod.ext ha_eq hb_eq)
     refine ⟨LabeledTree.node i τl τr, ?_, rfl, ?_, ?_⟩
@@ -187,7 +187,7 @@ lemma assignedWeightedTreeOp_entry_bound {lam : Fin N → ℂ}
         rw [LabeledTree.leafSum_node, hτl_s, hτr_s]
         exact Fin.sum_univ_add (fun p => lam (j' p))
       change ‖assignedWeightedTreeOp lam F2 (.node l r) i j'‖ =
-        ‖assignedUnassignedWeightedTreeOp F2 (.node l r) i j'‖ * (LabeledTree.node i τl τr).treeInvDenomProd lam
+        ‖assignedUnweightedTreeOp F2 (.node l r) i j'‖ * (LabeledTree.node i τl τr).treeInvDenomProd lam
       rw [hraw_w, hraw_u]
       rw [Finset.sum_eq_single (k₁, k₂) (fun x _ hx => hunique_w x hx) (fun h => False.elim (h (Finset.mem_univ _))),
           Finset.sum_eq_single (k₁, k₂) (fun x _ hx => hunique_u x hx) (fun h => False.elim (h (Finset.mem_univ _)))]
@@ -204,7 +204,7 @@ theorem assignedWeightedTreeOp_opNorm_le {lam : Fin N → ℂ} {Δ ν : ℝ} (hD
   have hC : 0 ≤ C := by
     have : 0 ≤ (2 : ℝ) ^ (3 * ν + 1) / Δ := div_nonneg (by positivity) hD.1.le
     positivity
-  have hdom : ∀ i j, ‖assignedWeightedTreeOp lam F2 t i j‖ ≤ C * ‖assignedUnassignedWeightedTreeOp F2 t i j‖ := by
+  have hdom : ∀ i j, ‖assignedWeightedTreeOp lam F2 t i j‖ ≤ C * ‖assignedUnweightedTreeOp F2 t i j‖ := by
     intro i j
     by_cases h0 : assignedWeightedTreeOp lam F2 t i j = 0
     · rw [h0, norm_zero]; exact mul_nonneg hC (norm_nonneg _)
@@ -213,13 +213,13 @@ theorem assignedWeightedTreeOp_opNorm_le {lam : Fin N → ℂ} {Δ ν : ℝ} (hD
       have hbd := LabeledTree.siegel_tree_denom_bound hD τ
       rw [hτl] at hbd
       exact mul_le_mul_of_nonneg_right hbd (norm_nonneg _)
-  have h1 := (oneColSparse_dominated_opNorm_le (assignedUnassignedWeightedTreeOp_oneColSparse hF2 t) hC hdom).2
-  have h2 := assignedUnassignedWeightedTreeOp_opNorm_le F2 t
+  have h1 := (oneColSparse_dominated_opNorm_le (assignedUnweightedTreeOp_oneColSparse hF2 t) hC hdom).2
+  have h2 := assignedUnweightedTreeOp_opNorm_le hB F2 hF t
   have hint : t.internalCount = t.leaves - 1 := by
     have := t.internalCount_add_one; omega
   rw [hint] at h2
   calc matOpNorm (assignedWeightedTreeOp lam F2 t)
-      ≤ C * matOpNorm (assignedUnassignedWeightedTreeOp F2 t) := h1
+      ≤ C * matOpNorm (assignedUnweightedTreeOp F2 t) := h1
     _ ≤ C * (B) ^ (t.leaves - 1) := mul_le_mul_of_nonneg_left h2 hC
     _ = (((2 : ℝ) ^ (3 * ν + 1) / Δ) * B) ^ (t.leaves - 1) := by
         simp only [C, mul_pow]

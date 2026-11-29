@@ -12,7 +12,7 @@ Paper title: *Geometric Convergence of Carleman Linearization for Nonresonant Qu
 
 ## Contents
 
-- `A37_Carleman_Siegel_Convergence.pdf` / `.tex` — English manuscript (9 pages).
+- `A37_Carleman_Siegel_Convergence.pdf` / `.tex` — English manuscript, revised November 29, 2026.
 - `A37Carleman.lean` and `A37Carleman/*.lean` — Lean 4 formalization of the actual ODE and all estimates:
   - `SiegelTree.lean`: Siegel–Pöschel tree-cancellation lemma (`siegel_tree_denom_bound`) and Catalan bound
   - `Majorant.lean`: scalar majorant inversion (`majorantBlock_le`) and propagator geometric-series bound (`carleman_propagator_sum_le`)
@@ -47,7 +47,12 @@ The original-coordinate extension in `OriginalCoordinates.lean` uses the explici
 | `a37_original_uniform_convergence` | Actual truncated ODE solutions converge uniformly under the explicit smallness condition |
 | `a37_original_logarithmic_order` | Explicit logarithmic sufficient truncation order for a requested tolerance |
 
-The amplitude parameter M is any nonnegative uniform bound on the transformed exact solution. The theorem does not require the Siegel convex-hull condition because it proves the more general Diophantine case, which includes the official Siegel target. The only ODE solution hypotheses are the actual coordinate derivatives and exact lifted initial conditions. An explicit canonical finite solution construction is being added separately. The official Open Quantum Problems Lean Verified designation is a separate maintainer decision; see the [formal badge request on issue #35](https://github.com/jpbruneton/open_quantum_problems/issues/35#issuecomment-7252703699).
+The amplitude parameter M is any nonnegative uniform bound on the transformed exact solution. The theorem does not require the Siegel convex-hull condition because it proves the more general Diophantine case, which includes the official Siegel target. The only ODE solution hypotheses are the actual coordinate derivatives and exact lifted initial conditions. The explicit canonical finite solution construction is also verified: [CI #133](https://github.com/vexpaer/justsomepaper/actions/runs/46239963762), [commit 4ae18db7](https://github.com/vexpaer/justsomepaper/commit/4ae18db7965f0f2b739bce0675db925607a0e476), passed all 126 named axiom checks. `CanonicalTruncation.lean` constructs the finite approximant and proves its initial condition and ODE, and `a37_canonical_sup_convergence` establishes the literal supremum limit. The official Open Quantum Problems Lean Verified designation is a separate maintainer decision; see the [formal badge request on issue #35](https://github.com/jpbruneton/open_quantum_problems/issues/35#issuecomment-7252703699).
+
+## Releases
+
+- [v2.0.0 — end-to-end Lean formalization](https://github.com/vexpaer/justsomepaper/releases/tag/a37-carleman-siegel-convergence-v2.0.0)
+- [v1.0.0 — original partial formalization](https://github.com/vexpaer/justsomepaper/releases/tag/a37-carleman-siegel-convergence-v1.0.0)
 
 ## Reproduction
 

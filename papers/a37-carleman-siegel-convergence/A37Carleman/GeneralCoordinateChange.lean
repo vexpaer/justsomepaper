@@ -76,7 +76,6 @@ theorem tensorCoordinateMap_first (Q : Matrix (Fin N) (Fin N) ℂ)
       Q a (v 0) * y ⟨⟨0,Nat.zero_lt_succ n⟩,fun _ => v 0⟩
     rw [hv]
   rw [h, tupleOneEquiv.bijective.sum_comp f]
-  rfl
 
 /-- The concrete finite spectral matrix has precisely its diagonal and
 successor-degree action on every coordinate. -/
@@ -120,7 +119,6 @@ theorem generalTruncatedAction_coordinateChange
       funext w
       rw [truncatedCarleman_action_blocks]
       rw [dif_pos hi]
-      rfl
     change (linearInsertionBlock A a).mulVec ((tensorPowerMatrix Q a).mulVec v) i.2 +
       (if h : i.1.val+1 < k then
         (quadraticBlock F a).mulVec (fun w =>
@@ -136,7 +134,6 @@ theorem generalTruncatedAction_coordinateChange
         (spectralBlock lam a).mulVec v := by
       funext w
       rw [truncatedCarleman_action_blocks, dif_neg hi, add_zero]
-      rfl
     unfold generalTruncatedAction
     rw [dif_neg hi, add_zero]
     change (linearInsertionBlock A a).mulVec ((tensorPowerMatrix Q a).mulVec v) i.2 =

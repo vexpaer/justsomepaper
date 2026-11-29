@@ -165,6 +165,9 @@ jobs:
               "compositionBlock_cons_entry",
               "truncatedDefect_eq_embedLast",
               "concrete_first_error_integral",
+              "compositionBlock_two_entry",
+              "spectralDifference_forward_one",
+              "truncatedForward_intertwining_of_blocks",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -267,6 +270,9 @@ jobs:
               "compositionBlock_cons_entry",
               "truncatedDefect_eq_embedLast",
               "concrete_first_error_integral",
+              "compositionBlock_two_entry",
+              "spectralDifference_forward_one",
+              "truncatedForward_intertwining_of_blocks",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

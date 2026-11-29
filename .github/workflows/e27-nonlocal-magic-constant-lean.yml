@@ -1,0 +1,117 @@
+name: E27 nonlocal magic constant — Verify Lean formalization
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/e27-nonlocal-magic-constant/**'
+      - '.github/workflows/e27-nonlocal-magic-constant-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/e27-nonlocal-magic-constant/**'
+      - '.github/workflows/e27-nonlocal-magic-constant-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: papers/e27-nonlocal-magic-constant
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Reject unfinished proofs and custom axioms
+        run: |
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' E27NonlocalMagic.lean E27NonlocalMagic/*.lean; then
+            exit 1
+          fi
+      - name: Build and audit named theorems
+        run: |
+          set -o pipefail
+          lake build E27NonlocalMagic
+          python3 - <<'PY'
+          from pathlib import Path
+          theorems = [
+              "E27NonlocalMagic.eighth_root_subadd_core",
+              "E27NonlocalMagic.G_mat_diag_eq_F_CB",
+              "E27NonlocalMagic.F_CB_zeroPad_eq",
+              "E27NonlocalMagic.G4_eq_pauli_sum",
+              "E27NonlocalMagic.G_mat_eighth_root_subadd",
+              "E27NonlocalMagic.F_star_eighth_root_subadd",
+              "E27NonlocalMagic.F_star_perm_eq",
+              "E27NonlocalMagic.G_mat_kronId",
+              "E27NonlocalMagic.F_star_inflate_ge",
+              "E27NonlocalMagic.F_CB_superadd",
+              "E27NonlocalMagic.F_CB_tensor_ones",
+              "E27NonlocalMagic.F_CB_flat_9_eq",
+              "E27NonlocalMagic.F_CB_flat_16_eq",
+              "E27NonlocalMagic.F_CB_head_lower_bound",
+              "E27NonlocalMagic.F_CB_channel_sum_le",
+              "E27NonlocalMagic.flat_rational_cert",
+              "E27NonlocalMagic.flat_spectrum_universal_bound",
+              "E27NonlocalMagic.flat_c1_strictly_lt_four",
+              "E27NonlocalMagic.universal_rational_cert",
+              "E27NonlocalMagic.universal_tradeoff_core",
+              "E27NonlocalMagic.F_CB_eighth_root_subadd",
+              "E27NonlocalMagic.universal_constant_strict_reduction",
+              "E27NonlocalMagic.universal_c1_strictly_lt_four",
+          ]
+          lines = ["import E27NonlocalMagic"]
+          for t in theorems:
+              lines.append(f"#print axioms {t}")
+          Path("Audit.lean").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          theorems = [
+              "E27NonlocalMagic.eighth_root_subadd_core",
+              "E27NonlocalMagic.G_mat_diag_eq_F_CB",
+              "E27NonlocalMagic.F_CB_zeroPad_eq",
+              "E27NonlocalMagic.G4_eq_pauli_sum",
+              "E27NonlocalMagic.G_mat_eighth_root_subadd",
+              "E27NonlocalMagic.F_star_eighth_root_subadd",
+              "E27NonlocalMagic.F_star_perm_eq",
+              "E27NonlocalMagic.G_mat_kronId",
+              "E27NonlocalMagic.F_star_inflate_ge",
+              "E27NonlocalMagic.F_CB_superadd",
+              "E27NonlocalMagic.F_CB_tensor_ones",
+              "E27NonlocalMagic.F_CB_flat_9_eq",
+              "E27NonlocalMagic.F_CB_flat_16_eq",
+              "E27NonlocalMagic.F_CB_head_lower_bound",
+              "E27NonlocalMagic.F_CB_channel_sum_le",
+              "E27NonlocalMagic.flat_rational_cert",
+              "E27NonlocalMagic.flat_spectrum_universal_bound",
+              "E27NonlocalMagic.flat_c1_strictly_lt_four",
+              "E27NonlocalMagic.universal_rational_cert",
+              "E27NonlocalMagic.universal_tradeoff_core",
+              "E27NonlocalMagic.F_CB_eighth_root_subadd",
+              "E27NonlocalMagic.universal_constant_strict_reduction",
+              "E27NonlocalMagic.universal_c1_strictly_lt_four",
+          ]
+          for name in theorems:
+              pattern = r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+              matches = re.findall(pattern, s)
+              assert len(matches) == 1, f"Missing or ambiguous audit: {name}\n{s}"
+              axioms = {x.strip() for x in matches[0].split(",") if x.strip()}
+              assert axioms <= allowed, f"{name}: unexpected axioms {axioms - allowed}"
+          print("All requested theorem axiom checks passed.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e27-nonlocal-magic-constant-lean-axioms
+          path: papers/e27-nonlocal-magic-constant/lean-axioms.txt
+          if-no-files-found: warn

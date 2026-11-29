@@ -1,0 +1,44 @@
+﻿=== E27NonlocalMagic v2.1 Build & Axiom Audit Log ===
+Timestamp (UTC): Sun Nov 29 20:46:00 UTC 2026
+Lean toolchain: leanprover/lean4:v4.33.1
+
+
+=== 1. lake build ===
+✔ [3007/3015] Built E27NonlocalMagic.Subadditivity (38s)
+✔ [3012/3045] Built E27NonlocalMagic.ComputationalBasis (14s)
+✔ [3084/3089] Built E27NonlocalMagic.ShellChannelBound (71s)
+✔ [3085/3089] Built E27NonlocalMagic.PauliFunctional (34s)
+✔ [3086/3089] Built E27NonlocalMagic.FlatSpectrum (6.3s)
+✔ [3087/3089] Built E27NonlocalMagic.MainTheorems (19s)
+✔ [3088/3089] Built E27NonlocalMagic (2.5s)
+Build completed successfully (3089 jobs).
+
+
+=== 2. sorry check ===
+ZERO sorry found across all 6 modules.
+
+
+=== 3. #print axioms audit (all 23 exported theorems) ===
+'E27NonlocalMagic.eighth_root_subadd_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.G_mat_diag_eq_F_CB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_CB_zeroPad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.G4_eq_pauli_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.G_mat_eighth_root_subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_star_eighth_root_subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_star_perm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.G_mat_kronId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_star_inflate_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_CB_superadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_CB_tensor_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_CB_flat_9_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_CB_flat_16_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_CB_head_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_CB_channel_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.flat_rational_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.flat_spectrum_universal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.flat_c1_strictly_lt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.universal_rational_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.universal_tradeoff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.F_CB_eighth_root_subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.universal_constant_strict_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E27NonlocalMagic.universal_c1_strictly_lt_four' depends on axioms: [propext, Classical.choice, Quot.sound]

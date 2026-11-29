@@ -66,7 +66,9 @@ theorem degreeTreeTerm_norm_le {lam : Fin N → ℂ} {Δ ν : ℝ}
   split_ifs with h
   · rw [transportDegree_norm]
     have hb := weightedTreeOp_colSparse_norm_le hD hF (fromMathlibTree t)
-    rwa [h] at hb
+    calc
+      _ ≤ ((s : ℝ) * ((2 : ℝ) ^ (3 * ν + 1) / Δ) * matOpNorm F) ^ ((fromMathlibTree t).leaves - 1) := hb
+      _ = _ := congrArg (fun k : ℕ => ((s : ℝ) * ((2 : ℝ) ^ (3 * ν + 1) / Δ) * matOpNorm F) ^ (k - 1)) h
   · rw [matOpNorm_zero]
     have h0 : 0 ≤ (2 : ℝ) ^ (3 * ν + 1) / Δ :=
       div_nonneg (by positivity) hD.1.le

@@ -144,4 +144,78 @@ theorem compositionBlock_first_split
       exact forestTerm_cons_split P (le_of_lt h) hc
     · rfl
 
+/-- Initial and terminal consecutive subwords for any cut of a word. -/
+def prefixWord {b r : ℕ} (h : r ≤ b) (w : Fin b → Fin N) : Fin r → Fin N :=
+  fun j => w ⟨j.val, by have := j.isLt; omega⟩
+
+def suffixWord {b r : ℕ} (h : r ≤ b) (w : Fin b → Fin N) : Fin (b-r) → Fin N :=
+  fun j => w ⟨r + j.val, by have := j.isLt; omega⟩
+
+/-- Entrywise form of the first-factor tensor attachment. -/
+theorem attachBlock_cons_entry {a b r : ℕ} (h : r ≤ b)
+    (A : Matrix (Fin N) (Fin r → Fin N) ℂ)
+    (B : Matrix (Fin a → Fin N) (Fin (b-r) → Fin N) ℂ)
+    (i : Fin N) (v : Fin a → Fin N) (w : Fin b → Fin N) :
+    attachBlock h A B (Fin.cons i v) w =
+      A i (prefixWord h w) * B v (suffixWord h w) := by
+  unfold attachBlock
+  change transportBlock _ _ (tensorMat (oneOutputBlock A) B) (Fin.cons i v) w = _
+  unfold transportBlock
+  simp only [Matrix.reindex_apply, Matrix.submatrix_apply]
+  rw [tensorMat_entry]
+  have hrow :
+      (tupleSplitEquiv 1 a
+        ((Equiv.arrowCongr (finCongr (by omega : 1+a = a+1))
+          (Equiv.refl (Fin N))).symm (Fin.cons i v))).1 0 = i := by
+    rfl
+  have htail :
+      (tupleSplitEquiv 1 a
+        ((Equiv.arrowCongr (finCongr (by omega : 1+a = a+1))
+          (Equiv.refl (Fin N))).symm (Fin.cons i v))).2 = v := by
+    funext j
+    rfl
+  have hpre :
+      (tupleSplitEquiv r (b-r)
+        ((Equiv.arrowCongr (finCongr (by omega : r+(b-r) = b))
+          (Equiv.refl (Fin N))).symm w)).1 = prefixWord h w := by
+    funext j
+    rfl
+  have hsuf :
+      (tupleSplitEquiv r (b-r)
+        ((Equiv.arrowCongr (finCongr (by omega : r+(b-r) = b))
+          (Equiv.refl (Fin N))).symm w)).2 = suffixWord h w := by
+    funext j
+    rfl
+  change A _ _ * B _ _ = _
+  rw [hrow, htail, hpre, hsuf]
+
+/-- Evaluation of a list sum of rectangular matrices commutes with addition. -/
+theorem listMatrixSum_apply {a b : ℕ}
+    (L : List (Matrix (Fin a → Fin N) (Fin b → Fin N) ℂ))
+    (i : Fin a → Fin N) (w : Fin b → Fin N) :
+    L.sum i w = (L.map fun A => A i w).sum := by
+  induction L with
+  | nil => rfl
+  | cons A L ih => simp only [List.sum_cons, List.map_cons, Matrix.add_apply, ih]
+
+/-- Concrete entrywise convolution recurrence, without tensor casts in the
+coefficient factors. -/
+theorem compositionBlock_cons_entry
+    (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ)
+    (a b : ℕ) (i : Fin N) (v : Fin (a+1) → Fin N) (w : Fin b → Fin N) :
+    compositionBlock P (a+2) b (Fin.cons i v) w =
+      ((List.range b).map fun j =>
+        if h : j+1 < b then
+          P (j+1) i (prefixWord (le_of_lt h) w) *
+            compositionBlock P (a+1) (b-(j+1)) v (suffixWord (le_of_lt h) w)
+        else 0).sum := by
+  rw [compositionBlock_first_split, listMatrixSum_apply, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro j _
+  simp only [Function.comp_apply]
+  split_ifs with h
+  · exact attachBlock_cons_entry (le_of_lt h) _ _ _ _ _
+  · rfl
+
 end A37Carleman

@@ -102,6 +102,10 @@ jobs:
               "truncatedCarleman_mulVec_apply",
               "truncatedTensorState_hasDerivAt",
               "truncatedError_hasDerivAt",
+              "spectralDifference_eq",
+              "spectralDifference_tensorMat",
+              "spectralDifference_listSum",
+              "spectralDifference_psiEntry",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -174,6 +178,10 @@ jobs:
               "truncatedCarleman_mulVec_apply",
               "truncatedTensorState_hasDerivAt",
               "truncatedError_hasDerivAt",
+              "spectralDifference_eq",
+              "spectralDifference_tensorMat",
+              "spectralDifference_listSum",
+              "spectralDifference_psiEntry",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

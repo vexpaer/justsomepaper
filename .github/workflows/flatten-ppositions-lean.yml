@@ -5,6 +5,7 @@ on:
     paths:
       - 'papers/flatten-ppositions/FlattenGame.lean'
       - 'papers/flatten-ppositions/lean-toolchain'
+      - '.github/workflows/flatten-ppositions-lean.yml'
       - '.github/scripts/verify-fc-module.sh'
   pull_request:
     paths:

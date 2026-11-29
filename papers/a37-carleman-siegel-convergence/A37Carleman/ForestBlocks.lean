@@ -132,4 +132,50 @@ theorem compositionBlock_majorant_le
   le_trans (compositionBlock_norm_le P _ (majorantCoeff_nonneg hR.le) hP a b)
     (majorantBlock_le hR ha hab)
 
+/-- Positive degree and its word jointly index the finite truncation. -/
+abbrev TruncatedIndex (N k : ℕ) := Σ j : Fin k, Fin (j.val + 1) → Fin N
+
+/-- Assemble a dependent family of rectangular blocks into the actual finite matrix. -/
+def assembleBlocks {k : ℕ}
+    (P : (a b : ℕ) → Matrix (Fin a → Fin N) (Fin b → Fin N) ℂ) :
+    Matrix (TruncatedIndex N k) (TruncatedIndex N k) ℂ :=
+  fun i j => P (i.1.val + 1) (j.1.val + 1) i.2 j.2
+
+/-- Spectral diagonal blocks of the truncated linearized ODE. -/
+noncomputable def truncatedSpectralMatrix (lam : Fin N → ℂ) (k : ℕ) :
+    Matrix (TruncatedIndex N k) (TruncatedIndex N k) ℂ :=
+  Matrix.diagonal (fun i => ∑ r : Fin (i.1.val + 1), lam (i.2 r))
+
+/-- The actual finite Carleman matrix in eigen-coordinates. -/
+noncomputable def truncatedCarlemanMatrix (lam : Fin N → ℂ)
+    (F : Matrix (Fin N) (Fin N × Fin N) ℂ) (k : ℕ) :
+    Matrix (TruncatedIndex N k) (TruncatedIndex N k) ℂ :=
+  truncatedSpectralMatrix lam k + fun i j =>
+    if h : i.1.val + 2 = j.1.val + 1 then
+      quadraticBlock F (i.1.val + 1) i.2 (fun r => j.2 (Fin.cast h r))
+    else 0
+
+/-- The forward change of coordinates, with all blocks computed from the
+Sylvester recurrence. -/
+noncomputable def truncatedForwardMatrix (lam : Fin N → ℂ)
+    (F : Matrix (Fin N) (Fin N × Fin N) ℂ) (k : ℕ) :
+    Matrix (TruncatedIndex N k) (TruncatedIndex N k) ℂ :=
+  assembleBlocks (forwardBlock lam F)
+
+/-- A matrix entry outside the diagonal and immediate superdiagonal is zero. -/
+theorem truncatedCarleman_offBand (lam : Fin N → ℂ)
+    (F : Matrix (Fin N) (Fin N × Fin N) ℂ) (k : ℕ)
+    (i j : TruncatedIndex N k)
+    (hd : i.1 ≠ j.1) (hs : i.1.val + 2 ≠ j.1.val + 1) :
+    truncatedCarlemanMatrix lam F k i j = 0 := by
+  classical
+  have hij : i ≠ j := fun h => hd (congrArg Sigma.fst h)
+  simp [truncatedCarlemanMatrix, truncatedSpectralMatrix, Matrix.add_apply,
+    Matrix.diagonal_apply, hij, hs]
+
+/-- The exact lifted initial condition, in the same coordinates as the finite matrix. -/
+def truncatedTensorState (x : Fin N → ℂ) (k : ℕ) : TruncatedIndex N k → ℂ :=
+  fun i => tensorPower x (i.1.val + 1) i.2
+
+
 end A37Carleman

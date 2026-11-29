@@ -1,0 +1,50 @@
+name: Publish Maximal Hyperplane Stability release
+on:
+  workflow_run:
+    workflows: ["Maximal Hyperplane Stability — Verify Lean"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: maximal-hyperplane-stability-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify files and prepare Lean archive
+        run: |
+          set -euo pipefail
+          dir=papers/maximal-hyperplane-stability
+          test -s "$dir/maximal_hyperplane_stability.pdf"
+          test -s "$dir/maximal_hyperplane_stability.tex"
+          test -s "$dir/HyperplaneCoverStability.lean"
+          test -s "$dir/lean-toolchain"
+          (cd "$dir" && zip -j -FS maximal-hyperplane-stability-lean.zip HyperplaneCoverStability.lean lean-toolchain lakefile.toml README.md)
+          unzip -tq "$dir/maximal-hyperplane-stability-lean.zip"
+      - name: Create GitHub Release and upload assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=maximal-hyperplane-stability-v1.0.0
+          dir=papers/maximal-hyperplane-stability
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$dir/maximal_hyperplane_stability.pdf" "$dir/maximal_hyperplane_stability.tex" "$dir/maximal-hyperplane-stability-lean.zip" --clobber
+            gh release edit "$tag" --draft=false --latest=false
+          else
+            gh release create "$tag" "$dir/maximal_hyperplane_stability.pdf" "$dir/maximal_hyperplane_stability.tex" "$dir/maximal-hyperplane-stability-lean.zip" --target "$(git rev-parse HEAD)" --title "Sharp Stability for Maximal Hyperplane Covers of the Hypercube v1.0.0" --notes-file "$dir/README.md" --latest=false
+          fi
+          gh release view "$tag" --json isDraft,assets,url | jq -e '
+            .isDraft == false and
+            ([.assets[] | select(.size > 0) | .name] as $names |
+             ($names | index("maximal_hyperplane_stability.pdf")) != null and
+             ($names | index("maximal_hyperplane_stability.tex")) != null and
+             ($names | index("maximal-hyperplane-stability-lean.zip")) != null)'
+          gh release view "$tag" --json url --jq .url

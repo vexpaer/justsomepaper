@@ -66,8 +66,8 @@ theorem wordCoefficient_psi_base {lam : Fin N → ℂ} {Δ ν : ℝ}
     simp [wordEigenvalue, Fin.sum_univ_one]
   rw [hweight] at hs
   rw [hs]
-  rw [Matrix.neg_apply]
-  congr 1
+  rw [neg_inj]
+
   change (quadraticBlock F 1).mulVec (fun j => compositionBlock P 2 w.length j v)
     (fun _ => a) = _
   rw [quadraticBlock_mulVec, Fin.sum_univ_one]

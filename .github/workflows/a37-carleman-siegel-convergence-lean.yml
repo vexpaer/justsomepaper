@@ -327,6 +327,8 @@ jobs:
               "generalTruncatedAction_coordinateChange",
               "a37_original_error_bound",
               "a37_original_uniform_convergence",
+              "a37_original_logarithmic_order",
+              "a37_original_sup_error_bound",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

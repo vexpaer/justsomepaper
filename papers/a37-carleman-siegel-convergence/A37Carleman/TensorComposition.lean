@@ -85,8 +85,8 @@ theorem expandSlot_cons_succ {a : ℕ} (i : Fin N) (v : Fin a → Fin N)
     apply Fin.ext
     rfl
   rw [hc]
-  have hu : Function.update (Fin.cons i v) r.succ q.2 =
-      Fin.cons i (Function.update v r q.2) := by
+  have hu : Function.update (β := fun _ : Fin (a+1) => Fin N) (Fin.cons i v) r.succ q.2 =
+      Fin.cons i (Function.update (β := fun _ : Fin a => Fin N) v r q.2) := by
     funext j
     refine Fin.cases ?_ (fun p => ?_) j
     · rw [Function.update_of_ne (Ne.symm (Fin.succ_ne_zero r))]

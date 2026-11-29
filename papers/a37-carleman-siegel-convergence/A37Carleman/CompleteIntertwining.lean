@@ -28,8 +28,11 @@ theorem wordInsertionSum_ofFn
       · simp
       · simp [tail]
     -- Fix the output word while changing only the summation indices.
-    conv_lhs => rw [List.ofFn_succ]
-    rw [wordInsertionSum]
+    have hl : List.ofFn v = v 0 :: List.ofFn tail := by
+      exact List.ofFn_succ
+    rw [hl]
+    change (∑ q : Fin N × Fin N, F (v 0) q * H (q.1 :: q.2 :: List.ofFn tail)) +
+      wordInsertionSum F (fun u => H (v 0 :: u)) (List.ofFn tail) = _
     conv_rhs => rw [← hv, Fin.sum_univ_succ]
     simp only [Fin.cons_zero, Fin.cons_succ, expandSlot_cons_zero,
       expandSlot_cons_succ, List.ofFn_cons]

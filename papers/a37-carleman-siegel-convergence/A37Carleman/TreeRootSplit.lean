@@ -25,6 +25,8 @@ theorem sum_trees_root_split {A : Type*} [AddCommMonoid A]
   classical
   rw [BinaryTree.treesOfNumNodesEq_succ, Finset.sum_biUnion]
   · simp only [BinaryTree.pairwiseNode, Finset.sum_map, Finset.sum_product]
+    change (∑ ij ∈ Finset.antidiagonal n, ∑ l ∈ BinaryTree.treesOfNumNodesEq ij.1,
+      ∑ q ∈ BinaryTree.treesOfNumNodesEq ij.2, f (.node () l q)) = _
     rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ
       (fun a b => ∑ l ∈ BinaryTree.treesOfNumNodesEq a,
         ∑ q ∈ BinaryTree.treesOfNumNodesEq b, f (.node () l q)) n, Finset.sum_range]

@@ -177,6 +177,9 @@ jobs:
               "wordInsertionSum_ofFn",
               "spectralDifference_forward_all",
               "truncatedForward_intertwining",
+              "sum_word_cuts",
+              "wordSubstitute_conv",
+              "wordSubstitute_forest",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -291,6 +294,9 @@ jobs:
               "wordInsertionSum_ofFn",
               "spectralDifference_forward_all",
               "truncatedForward_intertwining",
+              "sum_word_cuts",
+              "wordSubstitute_conv",
+              "wordSubstitute_forest",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

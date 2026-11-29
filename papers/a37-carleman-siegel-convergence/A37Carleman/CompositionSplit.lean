@@ -173,7 +173,11 @@ theorem attachBlock_cons_entry {a b r : ℕ} (h : r ≤ b)
         ((Equiv.arrowCongr (finCongr (by omega : 1+a = a+1))
           (Equiv.refl (Fin N))).symm (Fin.cons i v))).2 = v := by
     funext j
-    rfl
+    change Fin.cons i v (Fin.cast (by omega : 1 + a = a + 1) (Fin.natAdd 1 j)) = v j
+    have hj : Fin.cast (by omega : 1 + a = a + 1) (Fin.natAdd 1 j) = j.succ := by
+      apply Fin.ext
+      simp [Nat.add_comm]
+    rw [hj, Fin.cons_succ]
   have hpre :
       (tupleSplitEquiv r (b-r)
         ((Equiv.arrowCongr (finCongr (by omega : r+(b-r) = b))
@@ -186,7 +190,12 @@ theorem attachBlock_cons_entry {a b r : ℕ} (h : r ≤ b)
           (Equiv.refl (Fin N))).symm w)).2 = suffixWord h w := by
     funext j
     rfl
-  change A _ _ * B _ _ = _
+  change A ((tupleSplitEquiv 1 a
+    ((Equiv.arrowCongr (finCongr (by omega : 1+a = a+1))
+      (Equiv.refl (Fin N))).symm (Fin.cons i v))).1 0)
+    ((tupleSplitEquiv r (b-r)
+      ((Equiv.arrowCongr (finCongr (by omega : r+(b-r) = b))
+        (Equiv.refl (Fin N))).symm w)).1) * B _ _ = _
   rw [hrow, htail, hpre, hsuf]
 
 /-- Evaluation of a list sum of rectangular matrices commutes with addition. -/

@@ -55,6 +55,11 @@ jobs:
               "a37_siegel_carleman_error_bound",
               "a37_siegel_carleman_convergence",
               "a37_logarithmic_truncation_order",
+              "tensorPower_expandSlot",
+              "quadraticBlock_mulVec",
+              "quadraticBlock_tensorPower",
+              "spectralBlock_tensorPower",
+              "tensorPower_hasDerivAt_carleman",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -80,6 +85,11 @@ jobs:
               "a37_siegel_carleman_error_bound",
               "a37_siegel_carleman_convergence",
               "a37_logarithmic_truncation_order",
+              "tensorPower_expandSlot",
+              "quadraticBlock_mulVec",
+              "quadraticBlock_tensorPower",
+              "spectralBlock_tensorPower",
+              "tensorPower_hasDerivAt_carleman",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

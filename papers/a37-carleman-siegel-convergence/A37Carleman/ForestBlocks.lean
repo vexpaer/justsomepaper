@@ -103,7 +103,7 @@ theorem listMatrixSum_norm_le {I J : Type*} [Fintype I] [Fintype J] [DecidableEq
     simp only [List.sum_cons, List.map_cons]
     calc
       matOpNorm (M + L.sum) ≤ matOpNorm M + matOpNorm L.sum := matOpNorm_add_le M L.sum
-      _ ≤ matOpNorm M + (L.map matOpNorm).sum := add_le_add_left ih _
+      _ ≤ matOpNorm M + (L.map matOpNorm).sum := add_le_add_right ih _
 
 theorem compositionBlock_norm_le
     (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ)
@@ -157,10 +157,10 @@ noncomputable def truncatedSpectralMatrix (lam : Fin N → ℂ) (k : ℕ) :
 noncomputable def truncatedCarlemanMatrix (lam : Fin N → ℂ)
     (F : Matrix (Fin N) (Fin N × Fin N) ℂ) (k : ℕ) :
     Matrix (TruncatedIndex N k) (TruncatedIndex N k) ℂ :=
-  truncatedSpectralMatrix lam k + (fun (i j : TruncatedIndex N k) =>
+  truncatedSpectralMatrix lam k + Matrix.of (fun (i j : TruncatedIndex N k) =>
     if h : i.1.val + 2 = j.1.val + 1 then
       quadraticBlock F (i.1.val + 1) i.2 (fun r => j.2 (Fin.cast h r))
-    else 0 : Matrix (TruncatedIndex N k) (TruncatedIndex N k) ℂ)
+    else 0)
 
 /-- The forward change of coordinates, with all blocks computed from the
 Sylvester recurrence. -/

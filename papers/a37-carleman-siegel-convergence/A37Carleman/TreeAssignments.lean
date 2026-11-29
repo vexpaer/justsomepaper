@@ -135,17 +135,21 @@ theorem weightedTreeOp_sum_choices {s : ℕ}
           (weightedTreeOp lam (∑ b : Fin s, B b) l)
           (weightedTreeOp lam (∑ b : Fin s, B b) r))) a w) / d = _
       rw [ihl, ihr]
-      simp [Matrix.submatrix_apply, Matrix.mul_apply, Matrix.kroneckerMap_apply, Matrix.sum_apply, wl, wr, L, R]
+      change -(((∑ b : Fin s, B b) * Matrix.kroneckerMap (· * ·)
+        (∑ c : TreeChoices s l, L c) (∑ c : TreeChoices s r, R c)) a (wl, wr)) / d = _
+      simp only [Matrix.mul_apply, Matrix.kroneckerMap_apply, Matrix.sum_apply]
     have hright (c : TreeChoices s (.node l r)) :
         assignedWeightedTreeOp lam (choiceKernel B (.node l r) c) (.node l r) a w =
         -(∑ q : Fin N × Fin N, B c.1 a q *
           (L c.2.1 q.1 wl * R c.2.2 q.2 wr)) / d := by
       change -((Matrix.reindex (Equiv.refl (Fin N)) (tupleSplitEquiv l.leaves r.leaves).symm
         (B c.1 * Matrix.kroneckerMap (· * ·) (L c.2.1) (R c.2.2))) a w) / d = _
-      simp [Matrix.submatrix_apply, Matrix.mul_apply, Matrix.kroneckerMap_apply, wl, wr]
+      change -((B c.1 * Matrix.kroneckerMap (· * ·) (L c.2.1) (R c.2.2)) a (wl, wr)) / d = _
+      simp only [Matrix.mul_apply, Matrix.kroneckerMap_apply]
     rw [hleft, Matrix.sum_apply]
     simp_rw [hright]
-    rw [← Finset.sum_div, ← Finset.sum_neg_distrib]
+    rw [← Finset.sum_div]
+    simp only [Finset.sum_neg_distrib]
     apply congrArg (fun z : ℂ => -z / d)
     calc
       _ = ∑ c : Fin s × (TreeChoices s l × TreeChoices s r),

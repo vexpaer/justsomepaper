@@ -152,6 +152,10 @@ jobs:
               "compositions_self",
               "compositionBlock_diagonal_identity",
               "forwardBlock_diagonal",
+              "strictly_degreeIncreasing_nilpotent",
+              "truncatedForwardMatrix_isUnit",
+              "truncatedInverseMatrix_isUnit",
+              "truncated_inverse_left_of_right",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -241,6 +245,10 @@ jobs:
               "compositions_self",
               "compositionBlock_diagonal_identity",
               "forwardBlock_diagonal",
+              "strictly_degreeIncreasing_nilpotent",
+              "truncatedForwardMatrix_isUnit",
+              "truncatedInverseMatrix_isUnit",
+              "truncated_inverse_left_of_right",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

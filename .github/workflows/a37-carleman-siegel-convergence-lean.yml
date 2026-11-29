@@ -375,7 +375,9 @@ jobs:
           pdfinfo "$pdf"
           pdftotext "$pdf" "$RUNNER_TEMP/a37-paper/paper.txt"
           grep -F 'v2.0.0' "$RUNNER_TEMP/a37-paper/paper.txt"
-          grep -F 'a37_original_uniform_convergence' "$RUNNER_TEMP/a37-paper/paper.txt"
+          grep -F 'Uniform convergence' "$RUNNER_TEMP/a37-paper/paper.txt"
+          grep -F 'a37\_original\_uniform\_convergence' A37_Carleman_Siegel_Convergence.tex
+          grep -F 'a37\_canonical\_sup\_convergence' A37_Carleman_Siegel_Convergence.tex
       - uses: actions/upload-artifact@v4
         with:
           name: a37-v2-manuscript

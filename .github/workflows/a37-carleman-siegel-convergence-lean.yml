@@ -168,6 +168,8 @@ jobs:
               "compositionBlock_two_entry",
               "spectralDifference_forward_one",
               "truncatedForward_intertwining_of_blocks",
+              "wordConv_assoc",
+              "wordDifference_conv",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -273,6 +275,8 @@ jobs:
               "compositionBlock_two_entry",
               "spectralDifference_forward_one",
               "truncatedForward_intertwining_of_blocks",
+              "wordConv_assoc",
+              "wordDifference_conv",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

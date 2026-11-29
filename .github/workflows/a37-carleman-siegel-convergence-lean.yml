@@ -60,6 +60,9 @@ jobs:
               "quadraticBlock_tensorPower",
               "spectralBlock_tensorPower",
               "tensorPower_hasDerivAt_carleman",
+              "wordDenominator_ne_zero",
+              "solveSpectralSylvester_spec",
+              "solveSpectralSylvester_unique",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -90,6 +93,9 @@ jobs:
               "quadraticBlock_tensorPower",
               "spectralBlock_tensorPower",
               "tensorPower_hasDerivAt_carleman",
+              "wordDenominator_ne_zero",
+              "solveSpectralSylvester_spec",
+              "solveSpectralSylvester_unique",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

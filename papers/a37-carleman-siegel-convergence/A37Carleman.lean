@@ -8,3 +8,4 @@ import A37Carleman.ConcreteCoefficients
 import A37Carleman.ConcreteDefect
 import A37Carleman.AssignedTreeOperators
 import A37Carleman.TreeAssignments
+import A37Carleman.TreeCoefficients

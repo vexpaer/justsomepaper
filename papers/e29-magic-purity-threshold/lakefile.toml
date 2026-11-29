@@ -1,0 +1,11 @@
+name = "E29MagicPurity"
+version = "0.1.0"
+defaultTargets = ["E29MagicPurity"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360ea"
+
+[[lean_lib]]
+name = "E29MagicPurity"

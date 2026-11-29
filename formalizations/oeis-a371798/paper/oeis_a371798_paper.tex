@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={A q-Parametric Generating Function for Shifted Central Binomial Sums and a Formal Resolution of Spezia's Conjecture on OEIS A371798},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\A}[1]{\href{https://oeis.org/#1}{\textup{#1}}}
+
+\title{\textbf{A $q$-Parametric Generating Function for Shifted Central Binomial Sums\\and a Formal Resolution of Spezia's Conjecture on OEIS A371798}}
+
+\author{Ximing Wang\\\small\texttt{vexpaer@gmail.com}}
+
+\date{November 27, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We resolve an open conjecture of Stefano Spezia (December 27, 2024) on \A{A371798}, contributed by Seiichi Manyama (April 6, 2024), which is defined by $a(0) = 1$ and
+\[
+a(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} (-1)^k \binom{2n - 2k - 1}{n - 2k} \qquad (n \ge 1).
+\]
+Spezia conjectured that the ordinary generating function $A(x) = \sum_{n=0}^{\infty} a(n)\,x^n$ coincides with the algebraic generating function
+\[
+1 + \frac{x(4 - 10x + 8x^2)}{2 - 11x + 14x^2 - 8x^3 + (2 - 3x)\sqrt{1 - 4x}}
+\]
+arising in the enumeration of interval-closed sets by Elizalde, Lafreni\`ere, Lewis, McNicholas, Striker, and Welch (\href{https://arxiv.org/abs/2412.16368}{\texttt{arXiv:2412.16368}}, p.~13). We embed \A{A371798} into the one-parameter family $a_q(0) = 1$, $a_q(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} q^k \binom{2n - 2k - 1}{n - 2k}$ ($q \in \Q$) and prove that in the formal power series ring $\Q[[x]]$,
+\[
+\Bigl(q(1 - 4x) + (2 - q + 2qx)\,S(x)\Bigr) A_q(x) = 1 + S(x),
+\]
+where $S(x) = 1 - 2x\,C(x) = \sqrt{1 - 4x}$ is the unique formal square root of $1 - 4x$ with constant term $1$ and $C(x)$ is the Catalan generating function. Specializing to $q = -1$ immediately establishes Spezia's conjectured generating function as well as the rationalized linear relation $2(1 - 4x)(2 - 2x + x^2)A(x) = (2 - 9x + 4x^2) + (2 - 3x)S(x)$. All results---including self-contained reproofs of the classical Catalan and shifted central binomial series identities---have been formally verified in Lean~4 without \texttt{sorry}, depending solely on the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\end{abstract}
+
+\section{Introduction}
+
+The integer sequence \A{A371798}, contributed to the Online Encyclopedia of Integer Sequences by Seiichi Manyama on April 6, 2024, is defined by $a(0) = 1$ and the alternating binomial sum
+\begin{equation}\label{eq:A371798-def}
+a(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} (-1)^k \binom{2n - 2k - 1}{n - 2k} \qquad (n \ge 1),
+\end{equation}
+whose initial terms ($n = 0, 1, \dots, 12$) are
+\[
+1, 1, 2, 7, 26, 96, 356, 1331, 5014, 19006, 72412, 277058, 1063856, \dots
+\]
+On December 27, 2024, Stefano Spezia observed that these initial terms match the power series expansion of an algebraic generating function derived by Elizalde, Lafreni\`ere, Lewis, McNicholas, Striker, and Welch~\cite{Elizalde2024} (p.~13) in their study of interval-closed sets, and recorded the following open conjecture in the \textup{FORMULA} section of \A{A371798}:
+\begin{equation}\label{eq:spezia-conj}
+\sum_{n=0}^{\infty} a(n)\,x^n
+= 1 + \frac{x(4 - 10x + 8x^2)}{2 - 11x + 14x^2 - 8x^3 + (2 - 3x)\sqrt{1 - 4x}}.
+\end{equation}
+Elizalde et al.~\cite{Elizalde2024} derived the right-hand side of \eqref{eq:spezia-conj} via a bijection to bicolored Motzkin paths, without connecting it to Manyama's binomial sum \eqref{eq:A371798-def}.
+
+In this paper we prove \eqref{eq:spezia-conj} purely algebraically in the formal power series ring $\Q[[x]]$ by generalizing the alternating sign $(-1)^k$ to an arbitrary parameter $q \in \Q$.
+
+Let $C(x) = \sum_{n=0}^{\infty} C_n x^n \in \Q[[x]]$ denote the ordinary generating function of the Catalan numbers $C_n = \frac{1}{n+1}\binom{2n}{n}$ (\A{A000108}), and define
+\begin{equation}\label{eq:S-def}
+S(x) := 1 - 2x\,C(x) \in \Q[[x]].
+\end{equation}
+Because $C(x) = 1 + x\,C(x)^2$, the series $S(x)$ satisfies $S(x)^2 = 1 - 4x$ and $S(0) = 1$, so $S(x)$ is the canonical formal power series representation of $\sqrt{1 - 4x}$ in $\Q[[x]]$.
+
+\begin{theorem}[General $q$-Parametric Generating Function]\label{thm:main}
+For any $q \in \Q$, define the sequence $a_q(0) = 1$ and
+\[
+a_q(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} q^k \binom{2n - 2k - 1}{n - 2k} \qquad (n \ge 1),
+\]
+with ordinary generating function $A_q(x) = \sum_{n=0}^{\infty} a_q(n)\,x^n \in \Q[[x]]$. Then
+\begin{equation}\label{eq:main-linear}
+\Bigl(q(1 - 4x) + (2 - q + 2qx)\,S(x)\Bigr) A_q(x) = 1 + S(x)
+\end{equation}
+in $\Q[[x]]$.
+\end{theorem}
+
+\begin{corollary}[Resolution of Spezia's Conjecture on \A{A371798}]\label{cor:spezia}
+Setting $q = -1$ in Theorem~\ref{thm:main}, the ordinary generating function $A(x) = A_{-1}(x)$ of \A{A371798} satisfies:
+\begin{enumerate}
+  \item the simplified linear relation $\bigl((4x - 1) + (3 - 2x)S(x)\bigr) A(x) = 1 + S(x)$;
+  \item Spezia's exact conjectured identity \eqref{eq:spezia-conj} in $\Q[[x]]$:
+  \begin{equation}\label{eq:spezia-exact}
+  \bigl(A(x) - 1\bigr)\Bigl((2 - 11x + 14x^2 - 8x^3) + (2 - 3x)\,S(x)\Bigr) = x(4 - 10x + 8x^2);
+  \end{equation}
+  \item the rationalized linear relation (eliminating $S(x)$ from the coefficient of $A(x)$):
+  \begin{equation}\label{eq:rationalized}
+  2(1 - 4x)(2 - 2x + x^2)\,A(x) = (2 - 9x + 4x^2) + (2 - 3x)\,S(x).
+  \end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}
+Because the denominator $(2 - 11x + 14x^2 - 8x^3) + (2 - 3x)S(x)$ has constant term $4 \ne 0$, it is a unit in $\Q[[x]]$, so \eqref{eq:spezia-exact} is strictly equivalent to \eqref{eq:spezia-conj} in $\Q[[x]]$. Likewise, \eqref{eq:rationalized} immediately explains the asymptotic formula $a(n) \sim 2^{2n+1}/(5\sqrt{\pi n})$ noted by Vaclav Kotesovec on \A{A371798}, since the dominant singularity is $x = 1/4$ where $2 - 2(1/4) + (1/4)^2 = 25/16$ and $(2 - 9/4 + 4/16) = 0$ while $2 - 3(1/4) = 5/4$.
+\end{remark}
+
+\section{Shifted Central Binomial Series (Self-Contained Reproofs)}
+
+For each $k \in \N$, define the shifted central binomial series
+\[
+B_k(x) := \sum_{m=0}^{\infty} \binom{2m + k}{m} x^m \in \Q[[x]].
+\]
+The classical generating functions $S(x)\,B_0(x) = 1$ and $B_k(x) = B_0(x)\,C(x)^k$ are well known in enumerative combinatorics; we record short, purely algebraic proofs over $\Q[[x]]$ (matching our Lean~4 formalization) so that the proof of Theorem~\ref{thm:main} is completely self-contained.
+
+\begin{lemma}[Catalan and Central Binomial Identities]\label{lem:classical}
+In $\Q[[x]]$:
+\begin{enumerate}
+  \item $C(x) = 1 + x\,C(x)^2$ and $S(x)^2 = 1 - 4x$.
+  \item $S(x)\,B_0(x) = 1$.
+  \item $B_k(x) = B_0(x)\,C(x)^k$ for every $k \in \N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The identity $C(x) = 1 + x\,C(x)^2$ is the standard Catalan convolution recurrence $C_{n+1} = \sum_{i=0}^{n} C_i C_{n-i}$. Substituting $x\,C(x)^2 = C(x) - 1$ into $S(x)^2 = (1 - 2x\,C(x))^2 = 1 - 4x\,C(x) + 4x(x\,C(x)^2)$ immediately yields $S(x)^2 = 1 - 4x$.
+
+(2) Using the formal derivative operator $f'(x) = \sum_{n=0}^{\infty} (n + 1)[x^{n+1}]f(x)\,x^n$ on $\Q[[x]]$, differentiating $S(x)^2 = 1 - 4x$ gives $2 S(x) S'(x) = -4$, hence $S(x) S'(x) = -2$. On the other hand, the central binomial identity $(n + 1)\binom{2n+2}{n+1} = (4n + 2)\binom{2n}{n}$ implies $(1 - 4x)\,B_0'(x) = 2 B_0(x)$. Therefore,
+\[
+S(x)\,(S(x)\,B_0(x))'
+= S(x) S'(x) B_0(x) + S(x)^2 B_0'(x)
+= -2 B_0(x) + (1 - 4x) B_0'(x) = 0.
+\]
+Since $\Q[[x]]$ is an integral domain of characteristic $0$ and $S(0) = 1 \ne 0$, we obtain $(S(x)\,B_0(x))' = 0$, so $S(x)\,B_0(x)$ equals its constant term $S(0)\,B_0(0) = 1$.
+
+(3) We prove $B_k(x) = B_0(x)\,C(x)^k$ by two-step induction on $k$. The case $k = 0$ is trivial. For $k = 1$, the binomial symmetry $2\binom{2n+1}{n} = \binom{2n+2}{n+1}$ gives $2x\,B_1(x) = B_0(x) - 1$. Meanwhile, expanding $(1 - 2x\,C(x)) B_0(x) = 1$ gives $2x\,(B_0(x)\,C(x)) = B_0(x) - 1$, and cancelling the nonzero factor $2x$ yields $B_1(x) = B_0(x)\,C(x)$.
+
+For the inductive step $k \mapsto k + 2$, Pascal's identity $\binom{2(n+1)+k+1}{n+1} = \binom{2(n+1)+k}{n} + \binom{2(n+1)+k}{n+1}$ translates directly into
+\[
+x\,B_{k+2}(x) = B_{k+1}(x) - B_k(x).
+\]
+By the induction hypotheses and $C(x) - 1 = x\,C(x)^2$,
+\[
+x\,B_{k+2}(x) = B_0(x)\,C(x)^k\bigl(C(x) - 1\bigr) = x\bigl(B_0(x)\,C(x)^{k+2}\bigr),
+\]
+and cancelling $x \ne 0$ gives $B_{k+2}(x) = B_0(x)\,C(x)^{k+2}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:spezia}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $q \in \Q$. Separate the $k = 0$ summand from the $k \ge 1$ summands in the definition of $a_q(n)$. For $n \ge 1$, the $k = 0$ term is $\binom{2n-1}{n} = \frac{1}{2}\binom{2n}{n} = \frac{1}{2}[x^n]\,B_0(x)$. For $k \ge 1$, writing $k = j + 1$ ($0 \le j < \lfloor n/2 \rfloor$), we have $2n - 2(j + 1) - 1 = 2(n - 2(j + 1)) + (2j + 1)$, so the $k$-th summand equals $q^{j+1}[x^{n - 2(j+1)}]\,B_{2j+1}(x)$. Defining the tail series
+\[
+T_q(x) := \sum_{n=0}^{\infty} \left(\sum_{j=0}^{\lfloor n/2 \rfloor - 1} q^{j+1}\,[x^{n - 2(j+1)}]\,B_{2j+1}(x)\right) x^n \in \Q[[x]],
+\]
+we have the exact series decomposition (checking $n = 0$ directly: $2 \cdot 1 = 1 + 1 + 0$)
+\begin{equation}\label{eq:2A-decomp}
+2\,A_q(x) = 1 + B_0(x) + 2\,T_q(x).
+\end{equation}
+
+We next prove the exact telescoping identity
+\begin{equation}\label{eq:tail-eq}
+T_q(x)\bigl(1 - q x^2 C(x)^2\bigr) = q x^2 B_1(x).
+\end{equation}
+To verify \eqref{eq:tail-eq} finitarily at each degree $n \in \N$, consider the finite partial sum
+\[
+T_{q, N}(x) := \sum_{j=0}^{N-1} q^{j+1} x^{2(j+1)} B_{2j+1}(x) \in \Q[[x]].
+\]
+Because $x^{2(j+1)} B_{2j+1}(x)$ has zero coefficients in all degrees $< 2(j+1)$, $T_q(x)$ and $T_{q, n+1}(x)$ agree on all degrees $i \le n$, and therefore $T_q(x)(1 - q x^2 C(x)^2)$ and $T_{q, n+1}(x)(1 - q x^2 C(x)^2)$ have the same coefficient of $x^n$. By Lemma~\ref{lem:classical}\,(3), $B_{2j+1}(x)\,C(x)^2 = B_{2(j+1)+1}(x)$, so multiplying $T_{q, n+1}(x)$ by $1 - q x^2 C(x)^2$ telescopes to
+\[
+T_{q, n+1}(x)\bigl(1 - q x^2 C(x)^2\bigr)
+= q x^2 B_1(x) - q^{n+2} x^{2(n+2)} B_{2n+3}(x).
+\]
+Since $2(n+2) > n$, the trailing term has zero coefficient of $x^n$, establishing \eqref{eq:tail-eq} at every degree $n$.
+
+Finally, observe that $x\,C(x)^2 = C(x) - 1$ and $2x\,C(x) = 1 - S(x)$ give
+\begin{equation}\label{eq:M-id}
+2\bigl(1 - q x^2 C(x)^2\bigr)
+= 2 - q\bigl(2x\,C(x) - 2x\bigr)
+= (2 - q + 2qx) + q\,S(x).
+\end{equation}
+Multiplying \eqref{eq:2A-decomp} by $2 S(x)(1 - q x^2 C(x)^2)$ and substituting $S(x) B_0(x) = 1$, $S(x) B_1(x) = C(x)$ (from Lemma~\ref{lem:classical}), and \eqref{eq:tail-eq} yields
+\[
+2 S(x)\bigl(1 - q x^2 C(x)^2\bigr)\bigl(2 A_q(x)\bigr)
+= 2(1 + S(x))\bigl(1 - q x^2 C(x)^2\bigr) + 4 q x^2 C(x).
+\]
+Substituting \eqref{eq:M-id}, $2x\,C(x) = 1 - S(x)$, and $S(x)^2 = 1 - 4x$:
+\begin{align*}
+\text{LHS}
+&= 2 S(x)\bigl((2 - q + 2qx) + q S(x)\bigr) A_q(x)
+= 2\Bigl(q(1 - 4x) + (2 - q + 2qx) S(x)\Bigr) A_q(x), \\
+\text{RHS}
+&= (1 + S(x))\bigl((2 - q + 2qx) + q S(x)\bigr) + 2qx(1 - S(x)) \\
+&= 2 + 2 S(x) - q + q(1 - 4x) + 4qx = 2(1 + S(x)).
+\end{align*}
+Cancelling the factor $2$ in $\Q[[x]]$ gives \eqref{eq:main-linear}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:spezia}]
+Setting $q = -1$ in \eqref{eq:main-linear} immediately yields
+\[
+P(x)\,A(x) = 1 + S(x), \qquad P(x) := (4x - 1) + (3 - 2x)\,S(x).
+\]
+Notice that $P(0) = -1 + 3 = 2 \ne 0$, so $P(x)$ is nonzero in the integral domain $\Q[[x]]$.
+
+For \eqref{eq:spezia-exact}, write $P(x)(A(x) - 1) = (1 + S(x)) - P(x) = (2 - 4x) + (2x - 2)S(x)$. Multiplying the left-hand side of \eqref{eq:spezia-exact} by $P(x)$ and reducing $S(x)^2 = 1 - 4x$ produces
+\begin{align*}
+&P(x)\bigl(A(x) - 1\bigr)\Bigl((2 - 11x + 14x^2 - 8x^3) + (2 - 3x)S(x)\Bigr) \\
+&\quad= \bigl((2 - 4x) + (2x - 2)S(x)\bigr)\Bigl((2 - 11x + 14x^2 - 8x^3) + (2 - 3x)S(x)\Bigr) \\
+&\quad= \bigl((4x - 1) + (3 - 2x)S(x)\bigr)\,x(4 - 10x + 8x^2)
+= P(x)\,x(4 - 10x + 8x^2),
+\end{align*}
+as verified by direct polynomial expansion. Cancelling $P(x) \ne 0$ gives \eqref{eq:spezia-exact}.
+
+For \eqref{eq:rationalized}, multiply $P(x) A(x) = 1 + S(x)$ by the conjugate $(3 - 2x)S(x) - (4x - 1)$ and use $S(x)^2 = 1 - 4x$:
+\begin{align*}
+\bigl((3 - 2x)^2(1 - 4x) - (4x - 1)^2\bigr) A(x)
+&= (3 - 2x)(1 - 4x) - (4x - 1) + (4 - 6x)S(x),
+\end{align*}
+which simplifies to $4(1 - 4x)(2 - 2x + x^2)A(x) = 2\bigl((2 - 9x + 4x^2) + (2 - 3x)S(x)\bigr)$. Dividing by $2$ yields \eqref{eq:rationalized}.
+\end{proof}
+
+\section{Numerical Verification and Lean 4 Formalization}
+
+Table~\ref{tab:values} compares the first ten terms of $a(n) = \A{A371798}(n)$ from \eqref{eq:A371798-def} with the series expansion of Spezia's conjectured generating function \eqref{eq:spezia-conj}. All terms match identically and are verified in Lean~4 by \texttt{a371798\_initial}.
+
+\begin{table}[ht]
+\centering
+\caption{Initial terms of \A{A371798}$(n)$ for $0 \le n \le 9$.}
+\label{tab:values}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ \\
+\midrule
+\A{A371798}$(n)$ & $1$ & $1$ & $2$ & $7$ & $26$ & $96$ & $356$ & $1331$ & $5014$ & $19006$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The entire proof is formalized in Lean~4 (\texttt{FormalConjectures/OEIS/371798.lean}, 666 lines) inside the \href{https://github.com/google-deepmind/formal-conjectures}{\texttt{formal-conjectures}} / Mathlib environment with zero errors, zero warnings, and zero \texttt{sorry}. Table~\ref{tab:lean} summarizes the nine public theorems exported by the module; running \texttt{\#print axioms} confirms that every theorem depends exclusively on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[ht]
+\centering
+\caption{Public theorems verified in \texttt{FormalConjectures/OEIS/371798.lean}.}
+\label{tab:lean}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean 4 Declaration & Mathematical Statement \\
+\midrule
+\texttt{catSeries\_eq} & Reproof \& formalization of $C(x) = 1 + x C(x)^2$ (Lem.~\ref{lem:classical}\,(1)) \\
+\texttt{sqrtSeries\_sq} & $S(x)^2 = 1 - 4x$ for $S(x) = 1 - 2x C(x)$ (Lem.~\ref{lem:classical}\,(1)) \\
+\texttt{sqrtSeries\_mul\_binomSeries\_zero} & Reproof \& formalization of $S(x) B_0(x) = 1$ (Lem.~\ref{lem:classical}\,(2)) \\
+\texttt{binomSeries\_eq} & Reproof \& formalization of $B_k(x) = B_0(x) C(x)^k$ (Lem.~\ref{lem:classical}\,(3)) \\
+\texttt{aSeries\_linear\_eq} & General $q$-parametric identity \eqref{eq:main-linear} (Thm.~\ref{thm:main}) \\
+\texttt{a371798\_linear\_eq} & Simplified linear equation at $q = -1$ (Cor.~\ref{cor:spezia}\,(1)) \\
+\texttt{conjecture\_spezia\_a371798} & Spezia's conjectured g.f.\ \eqref{eq:spezia-exact} for \A{A371798} (Cor.~\ref{cor:spezia}\,(2)) \\
+\texttt{a371798\_rationalized\_eq} & Rationalized linear equation \eqref{eq:rationalized} (Cor.~\ref{cor:spezia}\,(3)) \\
+\texttt{a371798\_initial} & Exact evaluation of $\A{A371798}(n)$ for $n = 0, \dots, 9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{A371798}
+S.~Manyama, \emph{$a(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} (-1)^k \binom{2n-2k-1}{n-2k}$}, Entry \A{A371798} in The On-Line Encyclopedia of Integer Sequences, Apr.~6, 2024; conjectured generating function added by S.~Spezia, Dec.~27, 2024.
+
+\bibitem{Elizalde2024}
+S.~Elizalde, N.~Lafreni\`ere, J.~B.~Lewis, E.~McNicholas, J.~Striker, and A.~Welch, \emph{Enumeration of interval-closed sets via Motzkin paths and quarter-plane walks}, \href{https://arxiv.org/abs/2412.16368}{\texttt{arXiv:2412.16368}} [math.CO], Dec.~2024, p.~13.
+
+\bibitem{A000108}
+N.~J.~A.~Sloane, \emph{Catalan numbers}, Entry \A{A000108} in The On-Line Encyclopedia of Integer Sequences.
+
+\bibitem{FormalConjectures}
+Google DeepMind, \emph{Formal Conjectures}, GitHub repository, \url{https://github.com/google-deepmind/formal-conjectures}.
+
+\end{thebibliography}
+
+\end{document}

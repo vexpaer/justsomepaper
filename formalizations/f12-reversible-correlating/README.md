@@ -21,3 +21,10 @@ lake env lean Audit.lean
 ```
 
 Audit checks the three main declarations: `no_quantum_embedding_of_square_gadget`, `f12_minimal_counterexample`, and `f12_symmetric_nonclassical_counterexample`. See [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml). The exact mathematical scope is given by the statements in the source.
+
+## Archived manuscript
+
+- [Original PDF](paper/F12_Reversible_Correlating_Counterexample.pdf)
+- [Original LaTeX source](paper/F12_Reversible_Correlating_Counterexample.tex)
+
+These files are preserved byte-for-byte from the original Drive archive as historical research and proof-exposition artifacts. The manuscript predates the priority review; the attribution, priority assessment and verification scope in this README govern how this contribution should be described. No new mathematical priority or official problem resolution is claimed by preserving the manuscript.

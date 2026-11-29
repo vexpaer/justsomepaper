@@ -19,3 +19,10 @@ bash .github/scripts/verify-formalization-oeis.sh 379458 FormalConjectures/OEIS/
 The script pins Formal Conjectures at `f606af160664c5a10952e9a957b100a1cd45bbeb` (Lean v4.33.1) and audits the named declarations. See the [CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml). The pinned replay is a new verification attempt, not a previously demonstrated build.
 
 [Lean source](FormalConjectures/OEIS/379458.lean). Apache-2.0 as stated in the original source header.
+
+## Archived manuscript
+
+- [Original PDF](paper/oeis_a379458_paper.pdf)
+- [Original LaTeX source](paper/oeis_a379458_paper.tex)
+
+These files are preserved byte-for-byte from the original Drive archive as historical research and proof-exposition artifacts. The manuscript predates the priority review; the attribution, priority assessment and verification scope in this README govern how this contribution should be described. No new mathematical priority or official problem resolution is claimed by preserving the manuscript.

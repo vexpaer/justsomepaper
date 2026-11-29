@@ -25,3 +25,7 @@ These two existing projects are retained with their original release tags and at
 ## Admission policy
 
 New entries require a documented priority search, explicit attribution to the original mathematical results, complete statement coverage, a reproducible build and an axiom audit. Entries awaiting independent replay remain candidates, not verified claims. Mathematical improvements belong in [papers](../papers/); projects already there are not duplicated here. Generative AI was used substantially in proof development and formalization. Individual source notices apply.
+
+## Manuscript preservation
+
+When available, preserve the original PDF and LaTeX manuscript in each project's `paper/` directory, even when mathematical priority is not claimed. Link both from the project README and distinguish historical manuscript statements from the current priority and verification assessment. Retain original source bytes; do not silently rewrite historical manuscripts.

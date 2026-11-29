@@ -132,7 +132,7 @@ theorem wordDifference_conv (lam : α → ℂ) (c d : ℂ)
       ring
     rw [hshift]
     simp only [listEigenvalue, List.map_nil, List.sum_nil, sub_zero] at *
-    linear_combination -htail
+    linear_combination htail
 
 theorem wordConv_zero_right (f : List α → ℂ) (w : List α) :
     wordConv f (fun _ => 0) w = 0 := by
@@ -245,7 +245,9 @@ theorem wordConv_eq_range (f g : List α → ℂ) (w : List α) :
   | cons a w ih =>
     rw [wordConv]
     rw [ih]
-    rw [List.length_cons, List.sum_range_succ']
+    rw [List.length_cons]
+    rw [show w.length + 1 + 1 = (w.length+1).succ by rfl]
+    conv_rhs => rw [List.sum_range_succ']
     simp only [List.take_zero, List.drop_zero, Nat.succ_eq_add_one,
       List.take_succ_cons, List.drop_succ_cons]
 

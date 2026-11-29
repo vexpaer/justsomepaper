@@ -148,8 +148,9 @@ theorem diagonalized_forced_solution_original
       unfold Matrix.mulVec dotProduct
       apply Finset.sum_congr rfl
       intro j _
-      rw [diagonalized_forced_solution C V W l hCV hVW hWV z g ht hz hg h0 j]
-      rfl
+      change V i j * W.mulVec (z t) j = V i j * (∫ u in (0 : ℝ)..t, f j u)
+      exact congrArg (fun v : ℂ => V i j * v)
+        (diagonalized_forced_solution C V W l hCV hVW hWV z g ht hz hg h0 j)
     _ = ∑ j : I, ∫ u in (0 : ℝ)..t, V i j * f j u := by
       apply Finset.sum_congr rfl
       intro j _

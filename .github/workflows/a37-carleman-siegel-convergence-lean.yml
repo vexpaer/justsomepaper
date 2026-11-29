@@ -355,3 +355,82 @@ jobs:
           name: a37-carleman-siegel-convergence-lean-axioms
           path: papers/a37-carleman-siegel-convergence/lean-axioms.txt
           if-no-files-found: warn
+  paper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and check revised manuscript
+        working-directory: papers/a37-carleman-siegel-convergence
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-extra poppler-utils
+          mkdir -p "$RUNNER_TEMP/a37-paper"
+          for pass in 1 2; do
+            pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$RUNNER_TEMP/a37-paper" A37_Carleman_Siegel_Convergence.tex > "$RUNNER_TEMP/a37-paper/pdflatex-$pass.log" || { cat "$RUNNER_TEMP/a37-paper/pdflatex-$pass.log"; exit 1; }
+          done
+          pdf="$RUNNER_TEMP/a37-paper/A37_Carleman_Siegel_Convergence.pdf"
+          test -s "$pdf"
+          pdfinfo "$pdf"
+          pdftotext "$pdf" "$RUNNER_TEMP/a37-paper/paper.txt"
+          grep -F 'v2.0.0' "$RUNNER_TEMP/a37-paper/paper.txt"
+          grep -F 'a37_original_uniform_convergence' "$RUNNER_TEMP/a37-paper/paper.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a37-v2-manuscript
+          path: ${{ runner.temp }}/a37-paper/A37_Carleman_Siegel_Convergence.pdf
+          if-no-files-found: error
+  publish_v2:
+    needs: [verify, paper]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: a37-v2-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: a37-v2-manuscript
+          path: ${{ runner.temp }}/a37-paper
+      - uses: actions/download-artifact@v4
+        with:
+          name: a37-carleman-siegel-convergence-lean-axioms
+          path: ${{ runner.temp }}/a37-audit
+      - name: Commit revised PDF and publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir=papers/a37-carleman-siegel-convergence
+          tag=a37-carleman-siegel-convergence-v2.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Version already published; leaving it unchanged."
+            exit 0
+          fi
+          # Allow unrelated repository changes, but require exact audited paper/proof sources.
+          git diff --exit-code "$GITHUB_SHA" HEAD -- "$dir" .github/workflows/a37-carleman-siegel-convergence-lean.yml
+          cp "$RUNNER_TEMP/a37-paper/A37_Carleman_Siegel_Convergence.pdf" "$dir/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$dir/A37_Carleman_Siegel_Convergence.pdf"
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish compiled A37 v2.0.0 manuscript"
+            git push origin HEAD:main
+          fi
+          target="$(git rev-parse HEAD)"
+          git diff --exit-code "$GITHUB_SHA" "$target" -- "$dir/A37Carleman" "$dir/A37Carleman.lean" "$dir/lean-toolchain" "$dir/lakefile.toml"
+          zipfile="$RUNNER_TEMP/a37-carleman-siegel-convergence-lean-v2.0.0.zip"
+          (cd "$dir" && zip -q -r "$zipfile" A37Carleman.lean A37Carleman lean-toolchain lakefile.toml README.md verify_a37.py RELEASE_NOTES_V2.md)
+          unzip -tq "$zipfile"
+          test -s "$RUNNER_TEMP/a37-audit/lean-axioms.txt"
+          cp "$dir/RELEASE_NOTES_V2.md" "$RUNNER_TEMP/release-notes.md"
+          printf '\nExact merged-source CI: https://github.com/%s/actions/runs/%s\n\nRelease source commit: %s\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$target" >> "$RUNNER_TEMP/release-notes.md"
+          gh release create "$tag" --target "$target" --title "A37 v2.0.0 — End-to-end Lean formalization" --notes-file "$RUNNER_TEMP/release-notes.md" --latest=false "$dir/A37_Carleman_Siegel_Convergence.pdf" "$dir/A37_Carleman_Siegel_Convergence.tex" "$zipfile" "$RUNNER_TEMP/a37-audit/lean-axioms.txt"
+          gh release view "$tag" --json isDraft,assets,url | jq -e '.isDraft == false and ([.assets[] | select(.size > 0)] | length == 4)'

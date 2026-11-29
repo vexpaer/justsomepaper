@@ -1,0 +1,58 @@
+name: Bootstrap original Flatten P-positions sources
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/flatten-ppositions-bootstrap.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: flatten-ppositions-bootstrap
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and verify the original uploaded ZIP
+        run: |
+          set -euo pipefail
+          id='1MRvDZqiL32lRzppcjc164r3IVGeNqnPR'
+          archive=/tmp/flatten-ppositions-lean.zip
+          curl -fsSL --retry 3 -c /tmp/gdrive-cookies "https://drive.google.com/uc?export=download&id=$id" -o /tmp/gdrive-response
+          if ! unzip -tq /tmp/gdrive-response >/dev/null 2>&1; then
+            token="$(grep -oE 'confirm=[0-9A-Za-z_-]+' /tmp/gdrive-response | head -n1 | cut -d= -f2 || true)"
+            test -n "$token"
+            curl -fsSL --retry 3 -b /tmp/gdrive-cookies "https://drive.google.com/uc?export=download&confirm=$token&id=$id" -o "$archive"
+          else
+            cp /tmp/gdrive-response "$archive"
+          fi
+          test -s "$archive"
+          echo '2d54554e27ff4c91e72be03302bdf0019eb20d6fc9134d3fb6e892e71c635774  '"$archive" | sha256sum -c -
+          unzip -tq "$archive"
+          dir=papers/flatten-ppositions
+          mkdir -p "$dir/original"
+          cp "$archive" "$dir/original/flatten-ppositions-lean.zip"
+          unzip -p "$archive" flatten_ppositions.pdf > "$dir/flatten_ppositions.pdf"
+          unzip -p "$archive" flatten_ppositions.tex > "$dir/flatten_ppositions.tex"
+          unzip -p "$archive" FlattenGame.lean > "$dir/FlattenGame.lean"
+          unzip -p "$archive" lean-toolchain > "$dir/lean-toolchain"
+          test -s "$dir/flatten_ppositions.pdf"
+          test -s "$dir/flatten_ppositions.tex"
+          test -s "$dir/FlattenGame.lean"
+          test "$(cat "$dir/lean-toolchain")" = 'leanprover/lean4:v4.33.1'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$dir/flatten_ppositions.pdf" "$dir/flatten_ppositions.tex" "$dir/FlattenGame.lean" "$dir/lean-toolchain" "$dir/original/flatten-ppositions-lean.zip"
+          if ! git diff --cached --quiet; then git commit -m 'Add original Flatten P-positions manuscript and Lean sources'; fi
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1

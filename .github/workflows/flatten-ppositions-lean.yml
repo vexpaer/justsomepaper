@@ -1,0 +1,36 @@
+name: Flatten P-positions — Verify Lean proof
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/flatten-ppositions/FlattenGame.lean'
+      - 'papers/flatten-ppositions/lean-toolchain'
+      - '.github/scripts/verify-fc-module.sh'
+      - '.github/workflows/flatten-ppositions-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/flatten-ppositions/**'
+      - '.github/workflows/flatten-ppositions-lean.yml'
+      - '.github/scripts/verify-fc-module.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and audit named theorems
+        run: |
+          bash .github/scripts/verify-fc-module.sh papers/flatten-ppositions FlattenGame.lean FlattenGame.lean FormalConjectures.FlattenGame FlattenGame \
+            cThresh_rec cThresh_bounds cThresh_irrational validMove_wf flatten_isPPos_iff \
+            card_partsEq_minPart_ge card_ppos_partsEq card_ppos_partsLe card_ppos_partsAll \
+            partsLe_card_bounds partsLe_asymptotic prob_partsEq_tendsto prob_partsLe_tendsto \
+            limit_k_bounds limit_k_tendsto_zero partsAll_card_ge_triples prob_partsAll_tendsto_zero
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flatten-ppositions-lean-axioms
+          path: papers/flatten-ppositions/lean-axioms.txt
+          if-no-files-found: warn

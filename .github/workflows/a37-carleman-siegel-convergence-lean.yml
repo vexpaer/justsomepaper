@@ -71,6 +71,8 @@ jobs:
               "pairTensor_norm",
               "topDegreeDefect_norm_le",
               "topDegreeDefect_eq_block",
+              "assignedWeightedTreeOp_entry_bound",
+              "assignedWeightedTreeOp_opNorm_le",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -112,6 +114,8 @@ jobs:
               "pairTensor_norm",
               "topDegreeDefect_norm_le",
               "topDegreeDefect_eq_block",
+              "assignedWeightedTreeOp_entry_bound",
+              "assignedWeightedTreeOp_opNorm_le",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

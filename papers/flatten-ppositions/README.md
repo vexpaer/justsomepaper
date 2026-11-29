@@ -35,7 +35,7 @@ This paper addresses only the first family of open problems in Section 4. The re
 - `FlattenGame.lean` — Original Lean 4 source (2,543 lines; 17 named main theorems).
 - `lean-toolchain` — `leanprover/lean4:v4.33.1`.
 - `original/flatten-ppositions-lean.zip` — Byte-preserved original uploaded archive.
-- `lean-axioms.txt` — Generated theorem axiom audit from CI.
+The CI run uploads the generated axiom report as the workflow artifact `flatten-ppositions-lean-axioms`.
 
 ## Reproduction
 

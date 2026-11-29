@@ -25,7 +25,7 @@ jobs:
           archive=/tmp/flatten-ppositions-lean.zip
           python3 -m pip install --user gdown
           export PATH="$HOME/.local/bin:$PATH"
-          gdown --fuzzy "https://drive.google.com/file/d/$id/view" --output "$archive"
+          gdown "https://drive.google.com/uc?id=$id" --output "$archive"
           test -s "$archive"
           echo '2d54554e27ff4c91e72be03302bdf0019eb20d6fc9134d3fb6e892e71c635774  '"$archive" | sha256sum -c -
           unzip -tq "$archive"

@@ -1,0 +1,11 @@
+name = "enumerative_chromatic_choosability"
+version = "0.1.0"
+defaultTargets = ["EnumerativeChromaticChoosability"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360ea"
+
+[[lean_lib]]
+name = "EnumerativeChromaticChoosability"

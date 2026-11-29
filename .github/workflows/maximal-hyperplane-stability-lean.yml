@@ -81,8 +81,8 @@ jobs:
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in names:
               matches = re.findall(
-                  r"'HyperplaneCoverStability\\." + re.escape(name) +
-                  r"' depends on axioms: \\[([^\\]]*)\\]", report
+                  r"'HyperplaneCoverStability\." + re.escape(name) +
+                  r"' depends on axioms: \[([^\]]*)\]", report
               )
               assert len(matches) == 1, f"Missing/ambiguous axiom audit for {name}"
               axioms = {x.strip() for x in matches[0].split(",") if x.strip()}

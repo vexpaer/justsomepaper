@@ -170,6 +170,10 @@ jobs:
               "truncatedForward_intertwining_of_blocks",
               "wordConv_assoc",
               "wordDifference_conv",
+              "wordForest_spectral_intertwining",
+              "wordConv_positive_cuts",
+              "compositionBlock_eq_wordForest",
+              "listEigenvalue_ofFn",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -277,6 +281,10 @@ jobs:
               "truncatedForward_intertwining_of_blocks",
               "wordConv_assoc",
               "wordDifference_conv",
+              "wordForest_spectral_intertwining",
+              "wordConv_positive_cuts",
+              "compositionBlock_eq_wordForest",
+              "listEigenvalue_ofFn",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

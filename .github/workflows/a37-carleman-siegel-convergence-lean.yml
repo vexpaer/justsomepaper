@@ -156,6 +156,8 @@ jobs:
               "truncatedForwardMatrix_isUnit",
               "truncatedInverseMatrix_isUnit",
               "truncated_inverse_left_of_right",
+              "truncatedFactorizedMatrix_first_last",
+              "truncatedFactorizedMatrix_mulVec_last",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -249,6 +251,8 @@ jobs:
               "truncatedForwardMatrix_isUnit",
               "truncatedInverseMatrix_isUnit",
               "truncated_inverse_left_of_right",
+              "truncatedFactorizedMatrix_first_last",
+              "truncatedFactorizedMatrix_mulVec_last",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

@@ -25,13 +25,11 @@ block products over the intermediate positive degree. -/
 theorem assembleBlocks_mul_apply
     (P Q : (a b : ℕ) → Matrix (Fin a → Fin N) (Fin b → Fin N) ℂ)
     (i j : TruncatedIndex N k) :
-    (assembleBlocks (k := k) P * assembleBlocks Q) i j =
+    (assembleBlocks (k := k) P * assembleBlocks (k := k) Q) i j =
       ∑ l : Fin k, (P (i.1.val + 1) (l.val + 1) *
         Q (l.val + 1) (j.1.val + 1)) i.2 j.2 := by
   classical
   rw [Matrix.mul_apply, Fintype.sum_sigma]
-  apply Finset.sum_congr rfl
-  intro l _
   rfl
 
 /-- The upper diagonal part of a product has only one possibly nonzero

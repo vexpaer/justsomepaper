@@ -163,6 +163,8 @@ jobs:
               "quadraticBlock_mulVec_cons",
               "attachBlock_cons_entry",
               "compositionBlock_cons_entry",
+              "truncatedDefect_eq_embedLast",
+              "concrete_first_error_integral",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -263,6 +265,8 @@ jobs:
               "quadraticBlock_mulVec_cons",
               "attachBlock_cons_entry",
               "compositionBlock_cons_entry",
+              "truncatedDefect_eq_embedLast",
+              "concrete_first_error_integral",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

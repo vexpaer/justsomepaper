@@ -56,7 +56,7 @@ theorem concreteErrorKernel_continuousOn
       exact truncatedDefect_continuousOn F (fun u a => x u a) hx n q
   have hp : ContinuousOn (fun u => fun i : Fin N => concreteErrorKernel lam F n x t u i)
       (Set.Icc 0 t) := continuousOn_pi.mpr hcoord
-  exact (PiLp.continuous_toLp 2).comp_continuousOn hp
+  exact (PiLp.continuous_toLp 2 (fun _ : Fin N => ℂ)).comp_continuousOn hp
 
 /-- The actual first-block error is the vector integral of the independently
 bounded kernel. Both finite algebraic identities are now supplied by proofs. -/
@@ -74,7 +74,8 @@ theorem concrete_error_eq_integral
       ∫ u in (0 : ℝ)..t, concreteErrorKernel lam F n x t u := by
   have hc := concreteErrorKernel_continuousOn lam F n x t
     (fun a => fun u hu => (hx u hu a).continuousAt.continuousWithinAt)
-  have hint := hc.intervalIntegrable_of_Icc ht
+  have hint : IntervalIntegrable (concreteErrorKernel lam F n x t) MeasureTheory.volume 0 t :=
+    hc.intervalIntegrable_of_Icc ht
   ext i
   let pr : EuclideanSpace ℂ (Fin N) →L[ℂ] ℂ :=
     PiLp.proj 2 (fun _ : Fin N => ℂ) i

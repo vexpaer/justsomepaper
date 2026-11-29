@@ -103,6 +103,7 @@ theorem sum_wordsUpTo {M : Type*} [AddCommMonoid M]
   rw [Finset.sum_biUnion]
   · simp_rw [sum_wordsExact]
   · intro a ha b hb hab
+    change Disjoint (wordsExact (α := α) a) (wordsExact b)
     rw [Finset.disjoint_left]
     intro v hva hvb
     exact hab ((mem_wordsExact.mp hva).symm.trans (mem_wordsExact.mp hvb))
@@ -199,7 +200,9 @@ theorem wordSubstitute_conv (k : ℕ) (Q : α → List α → ℂ)
       simp only [List.length_append]
       omega
     simp [H, wordForest_zero_of_length_lt Q hQ _ _ hlen]
-  rw [hfilter, wordConv_eq_finset_range, Finset.sum_product]
+  rw [hfilter, wordConv_eq_finset_range]
+  change (∑ p ∈ (wordsUpTo (α := α) k) ×ˢ (wordsUpTo (α := α) k), H p.1 p.2) = _
+  rw [Finset.sum_product]
   simp only [H, wordForest_append]
   simp_rw [wordConv_eq_finset_range, Finset.mul_sum]
   have hswap : (∑ v ∈ wordsUpTo k, ∑ u ∈ wordsUpTo k,

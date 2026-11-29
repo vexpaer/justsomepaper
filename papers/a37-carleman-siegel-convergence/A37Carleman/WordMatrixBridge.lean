@@ -88,7 +88,8 @@ theorem compositionBlock_eq_wordForest
     rw [hlist]
     change compositionBlock P (a+2) b i w =
       wordConv (wordCoefficient P (i 0)) (wordForest (wordCoefficient P) (List.ofFn v)) (List.ofFn w)
-    rw [← hi, compositionBlock_cons_entry, wordConv_positive_cuts _ _ hf hg]
+    conv_lhs => rw [← hi, compositionBlock_cons_entry]
+    rw [wordConv_positive_cuts _ _ hf hg]
     simp only [List.length_ofFn, Fin.cons_zero]
     congr 1
     apply List.map_congr_left

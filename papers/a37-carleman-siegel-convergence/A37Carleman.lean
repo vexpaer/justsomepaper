@@ -26,3 +26,4 @@ import A37Carleman.FactorizedProjection
 import A37Carleman.FiniteInverseFirst
 import A37Carleman.TensorComposition
 import A37Carleman.ConcreteErrorIntegral
+import A37Carleman.IntertwiningBlocks

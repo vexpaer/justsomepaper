@@ -1,4 +1,4 @@
-import A37Carleman.CompositionSplit
+import A37Carleman.MainTheorem
 
 /-!
 # Ordered word convolution
@@ -132,6 +132,108 @@ theorem wordDifference_conv (lam : α → ℂ) (c d : ℂ)
       ring
     rw [hshift, ← htail]
     simp only [listEigenvalue, List.map_nil, List.sum_nil, sub_zero]
+    ring
+
+theorem wordConv_zero_right (f : List α → ℂ) (w : List α) :
+    wordConv f (fun _ => 0) w = 0 := by
+  induction w generalizing f with
+  | nil => simp [wordConv]
+  | cons a w ih => simp [wordConv, ih]
+
+theorem wordConv_sum_right {ι : Type*} (s : Finset ι)
+    (f : List α → ℂ) (g : ι → List α → ℂ) (w : List α) :
+    wordConv f (fun v => ∑ i ∈ s, g i v) w = ∑ i ∈ s, wordConv f (g i) w := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [wordConv_zero_right]
+  | insert i s hi ih =>
+    simp only [Finset.sum_insert hi, wordConv_add_right, ih]
+
+theorem wordConv_neg_left (f g : List α → ℂ) (w : List α) :
+    wordConv (fun v => -f v) g w = -wordConv f g w := by
+  simpa only [neg_one_mul] using wordConv_const_mul_left (-1) f g w
+
+theorem wordConv_neg_right (f g : List α → ℂ) (w : List α) :
+    wordConv f (fun v => -g v) w = -wordConv f g w := by
+  simpa only [neg_one_mul] using wordConv_const_mul_right (-1) f g w
+
+theorem wordDifference_unit (lam : α → ℂ) (w : List α) :
+    wordDifference lam 0 wordUnit w = 0 := by
+  cases w <;> simp [wordDifference, wordUnit, listEigenvalue]
+
+/-- Ordered product of the one-output coefficient functions. -/
+def wordForest (P : α → List α → ℂ) : List α → List α → ℂ
+  | [] => wordUnit
+  | a :: v => wordConv (P a) (wordForest P v)
+
+/-- Explicitly sum the replacement of each output letter by an ordered pair. -/
+noncomputable def wordInsertionSum [Fintype α]
+    (F : α → α × α → ℂ) (H : List α → ℂ) : List α → ℂ
+  | [] => 0
+  | a :: v => (∑ q : α × α, F a q * H (q.1 :: q.2 :: v)) +
+      wordInsertionSum F (fun u => H (a :: u)) v
+
+/-- Convolution commutes with the finite sum of all tail replacements. -/
+theorem wordConv_insertion_right [Fintype α]
+    (F : α → α × α → ℂ) (f : List α → ℂ)
+    (H : List α → List α → ℂ) (v w : List α) :
+    wordConv f (fun u => wordInsertionSum F (fun t => H t u) v) w =
+      wordInsertionSum F (fun t => wordConv f (H t) w) v := by
+  induction v generalizing H with
+  | nil => simp [wordInsertionSum, wordConv_zero_right]
+  | cons a v ih =>
+    simp only [wordInsertionSum]
+    rw [wordConv_add_right, wordConv_sum_right, ih]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro q _
+    exact wordConv_const_mul_right (F a q) f (H (q.1 :: q.2 :: v)) w
+
+/-- The first-slot contribution uses exactly the one-output quadratic law;
+associativity attaches the entire unchanged tail. -/
+theorem wordConv_quadratic_left [Fintype α]
+    (P : α → List α → ℂ) (F : α → α × α → ℂ)
+    (a : α) (v w : List α) :
+    wordConv (fun u => ∑ q : α × α, F a q * wordConv (P q.1) (P q.2) u)
+      (wordForest P v) w =
+      ∑ q : α × α, F a q * wordForest P (q.1 :: q.2 :: v) w := by
+  rw [wordConv_sum_left]
+  apply Finset.sum_congr rfl
+  intro q _
+  rw [wordConv_const_mul_left, wordConv_assoc]
+  rfl
+
+/-- All-output spectral intertwining in the ordered-word basis. The premise
+is the single-letter Sylvester law; the higher-order relation is derived by
+induction, not assumed for the forest blocks. -/
+theorem wordForest_spectral_intertwining [Fintype α]
+    (lam : α → ℂ) (P : α → List α → ℂ) (F : α → α × α → ℂ)
+    (hbase : ∀ a w, wordDifference lam (lam a) (P a) w =
+      -(∑ q : α × α, F a q * wordConv (P q.1) (P q.2) w))
+    (v w : List α) :
+    wordDifference lam (listEigenvalue lam v) (wordForest P v) w =
+      -wordInsertionSum F (fun t => wordForest P t w) v := by
+  induction v generalizing w with
+  | nil =>
+    change wordDifference lam 0 wordUnit w = -(0 : ℂ)
+    rw [wordDifference_unit, neg_zero]
+  | cons a v ih =>
+    rw [listEigenvalue_cons]
+    change wordDifference lam (lam a + listEigenvalue lam v)
+      (wordConv (P a) (wordForest P v)) w = _
+    rw [wordDifference_conv]
+    have hfirst : wordDifference lam (lam a) (P a) =
+        fun u => -(∑ q : α × α, F a q * wordConv (P q.1) (P q.2) u) :=
+      funext (hbase a)
+    have htail : wordDifference lam (listEigenvalue lam v) (wordForest P v) =
+        fun u => -wordInsertionSum F (fun t => wordForest P t u) v :=
+      funext ih
+    rw [hfirst, htail, wordConv_neg_left, wordConv_neg_right,
+      wordConv_quadratic_left, wordConv_insertion_right]
+    change -(∑ q : α × α, F a q * wordForest P (q.1 :: q.2 :: v) w) +
+      -wordInsertionSum F (fun t => wordForest P (a :: t) w) v =
+      -(∑ q : α × α, F a q * wordForest P (q.1 :: q.2 :: v) w +
+        wordInsertionSum F (fun t => wordForest P (a :: t) w) v)
     ring
 
 end A37Carleman

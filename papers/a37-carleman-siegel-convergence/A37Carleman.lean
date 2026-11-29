@@ -31,3 +31,4 @@ import A37Carleman.WordConvolution
 import A37Carleman.WordMatrixBridge
 import A37Carleman.CompleteIntertwining
 import A37Carleman.WordSubstitution
+import A37Carleman.CompleteInverse

@@ -27,8 +27,7 @@ theorem generalQuadraticRhs_coordinateChange
   unfold generalQuadraticRhs
   rw [← pairCoordinateMatrix_mulVec, mulVec_add_pointwise]
   funext a
-  rw [Matrix.mulVec_mulVec, hA, ← Matrix.mulVec_mulVec]
-  rw [Matrix.mulVec_mulVec, hF, ← Matrix.mulVec_mulVec]
+  simp only [Matrix.mulVec_mulVec, hA, hF]
 
 noncomputable def spectralizedSolution (R : Matrix (Fin N) (Fin N) ℂ)
     (x : ℝ → EuclideanSpace ℂ (Fin N)) (t : ℝ) : EuclideanSpace ℂ (Fin N) :=

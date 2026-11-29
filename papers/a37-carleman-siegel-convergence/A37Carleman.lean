@@ -7,3 +7,4 @@ import A37Carleman.ConcreteSylvester
 import A37Carleman.ConcreteCoefficients
 import A37Carleman.ConcreteDefect
 import A37Carleman.AssignedTreeOperators
+import A37Carleman.TreeAssignments

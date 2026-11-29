@@ -1,10 +1,10 @@
 # Open Quantum Problem A37: Geometric Carleman Convergence in the Siegel Domain
 
-This package contains a complete mathematical proof, an end-to-end Lean 4 formalization in eigen-coordinates, and a reproducible numerical check for [Open Quantum Problem A37](https://openquantumproblems.com/p/A37): Carleman convergence for nonresonant spectra in the Siegel domain.
+This package contains a complete mathematical proof, an end-to-end Lean 4 formalization in the original coordinates, and a reproducible numerical check for [Open Quantum Problem A37](https://openquantumproblems.com/p/A37): Carleman convergence for nonresonant spectra in the Siegel domain.
 
 The official catalog, checked on 28–29 November 2026, still marks A37 as Open (Sharp), not Claimed solved, and has no Lean-verified badge. Jennings, Korzekwa, Lostaglio, Sornborger, Subasi, and Wang ([Quantum 10, 2233 (2026)](https://doi.org/10.22331/q-2026-10-08-2233), [arXiv:2509.07155](https://arxiv.org/abs/2509.07155)) proved geometric convergence in the Poincaré domain, and in the Siegel domain only under a decoupling assumption (Theorem 5.12) or for time-oscillating (F_2) (Theorem 5.13). Their general Siegel error bound contains a super-exponential factor (k!\,\Xi_\nu(k-1)) and does not imply convergence. Boreale and Collodi ([arXiv:2606.24473v1](https://arxiv.org/abs/2606.24473), 23 June 2026) gave degree-aware finite-horizon Carleman bounds; they do not treat the Siegel/Diophantine case. A literature, catalog, and GitHub check of [jpbruneton/open_quantum_problems](https://github.com/jpbruneton/open_quantum_problems) (including closed issues and `docs/reviews`) found no earlier complete public proof of the official general coupled Siegel target.
 
-This manuscript proves a dimension-free smallness condition (R_{\mathrm{Siegel}}<1), depending only on the Diophantine exponent (\nu), the column sparsity (s), and (\|Q^{-1}F_2 Q^{\otimes 2}\|\sup_t\|Q^{-1}x(t)\|/\Delta), under which the first-block truncation error converges geometrically and (k=O(\log(T/\varepsilon))) suffices. The stated theorem does not assume Jennings' decoupling or oscillating-(F_2) restrictions, and it includes the purely imaginary coupled nondegenerate case highlighted in the official residual. This package is a first public complete proof in that sense. It is not a claim that the official catalog has already marked the problem Solved, See the verification scope below for the exact machine-checked theorem and the original-coordinate extension.
+This manuscript proves a dimension-free smallness condition (R_{\mathrm{Siegel}}<1), depending only on the Diophantine exponent (\nu), the column sparsity (s), and (\|Q^{-1}F_2 Q^{\otimes 2}\|\sup_t\|Q^{-1}x(t)\|/\Delta), under which the first-block truncation error converges geometrically and (k=O(\log(T/\varepsilon))) suffices. The stated theorem does not assume Jennings' decoupling or oscillating-(F_2) restrictions, and it includes the purely imaginary coupled nondegenerate case highlighted in the official residual. The priority assessment remains provisional pending independent literature and mathematical review. It is not a claim that the official catalog has already marked the problem Solved, See the verification scope below for the exact machine-checked theorems.
 
 Author: Ximing Wang, vexpaer@gmail.com. Date: 28 November 2026.
 
@@ -23,7 +23,7 @@ Paper title: *Geometric Convergence of Carleman Linearization for Nonresonant Qu
 
 ## Lean verification scope
 
-The original v1.0.0 release formalized the core estimates only. The development branch now constructs the actual finite tensor hierarchy, the forward and inverse homogeneous coefficient families, and their concrete finite matrices. At the independently reproducible [CI #114 checkpoint](https://github.com/vexpaer/justsomepaper/actions/runs/46238146398) ([commit 53e80904](https://github.com/vexpaer/justsomepaper/commit/53e80904ae77fa83ad2c59f1e7b6ece7f3c081c6)), the entire imported project compiled and the named theorem axiom audit passed.
+The original v1.0.0 release formalized the core estimates only. The development branch now constructs the actual finite tensor hierarchy, the forward and inverse homogeneous coefficient families, and their concrete finite matrices. At the reproducible [CI #127 checkpoint](https://github.com/vexpaer/justsomepaper/actions/runs/46239305733) ([commit 53c0fbf4](https://github.com/vexpaer/justsomepaper/commit/53c0fbf4dbca2c7f96aa0aa8d9287723247a5185)), the entire imported project compiled and all 121 named theorem axiom checks passed.
 
 | Machine-checked theorem | Scope |
 | --- | --- |
@@ -32,11 +32,20 @@ The original v1.0.0 release formalized the core estimates only. The development 
 | `concrete_error_eq_integral` | Actual truncated ODE error as the concrete variation-of-constants integral |
 | `a37_end_to_end_error_bound` | Actual quantitative first-block error in eigen-coordinates, mapped by Q |
 | `a37_end_to_end_uniform_convergence` | Uniform convergence of the actual finite ODE family under the paper's smallness condition |
-| `a37_end_to_end_logarithmic_order` | Explicit logarithmic accuracy bound in eigen-coordinates (compiled at #114; named audit added subsequently) |
+| `a37_end_to_end_logarithmic_order` | Explicit logarithmic accuracy bound in eigen-coordinates |
 
-The audited theorems at #114 depend only on `propext`, `Classical.choice`, and `Quot.sound`. No matrix intertwining, inverse identity, propagator estimate, or error integral is an additional hypothesis of the end-to-end theorem. The zero-nonlinearity case is included.
+The audited theorems at #127 depend only on `propext`, `Classical.choice`, and `Quot.sound`. No matrix intertwining, inverse identity, propagator estimate, or error integral is an additional hypothesis of the end-to-end theorem. The zero-nonlinearity case is included.
 
-The original-coordinate extension in `OriginalCoordinates.lean` uses the explicit tensor-power coordinate change from `TensorCoordinateChange.lean`, `QuadraticCoordinateChange.lean`, and `GeneralCoordinateChange.lean`. It is undergoing build and audit checks. The official Open Quantum Problems Lean Verified designation is a separate maintainer decision; see [issue #35](https://github.com/jpbruneton/open_quantum_problems/issues/35).
+The original-coordinate extension in `OriginalCoordinates.lean` uses the explicit tensor-power coordinate change from `TensorCoordinateChange.lean`, `QuadraticCoordinateChange.lean`, and `GeneralCoordinateChange.lean`. All four original-coordinate theorems compiled and passed the mandatory axiom whitelist check at #127:
+
+| Theorem | Scope |
+| --- | --- |
+| `a37_original_error_bound` | Quantitative first-block error for arbitrary diagonalizable linear part |
+| `a37_original_sup_error_bound` | Uniform supremum error bound on the compact time interval |
+| `a37_original_uniform_convergence` | Actual truncated ODE solutions converge uniformly under the explicit smallness condition |
+| `a37_original_logarithmic_order` | Explicit logarithmic sufficient truncation order for a requested tolerance |
+
+The amplitude parameter M is any nonnegative uniform bound on the transformed exact solution. The theorem does not require the Siegel convex-hull condition because it proves the more general Diophantine case, which includes the official Siegel target. The only ODE solution hypotheses are the actual coordinate derivatives and exact lifted initial conditions. An explicit canonical finite solution construction is being added separately. The official Open Quantum Problems Lean Verified designation is a separate maintainer decision; see [issue #35](https://github.com/jpbruneton/open_quantum_problems/issues/35).
 
 ## Reproduction
 

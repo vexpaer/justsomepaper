@@ -194,6 +194,7 @@ jobs:
               "generalTruncatedAction_coordinateChange",
               "a37_original_error_bound",
               "a37_original_uniform_convergence",
+              "a37_original_logarithmic_order",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:

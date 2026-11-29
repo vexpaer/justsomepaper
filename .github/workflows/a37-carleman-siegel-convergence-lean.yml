@@ -66,6 +66,11 @@ jobs:
               "psiCoefficient_one",
               "psiCoefficient_step",
               "psiCoefficient_sylvester",
+              "mixedTensor_norm",
+              "tensorPower_norm",
+              "pairTensor_norm",
+              "topDegreeDefect_norm_le",
+              "topDegreeDefect_eq_block",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -102,6 +107,11 @@ jobs:
               "psiCoefficient_one",
               "psiCoefficient_step",
               "psiCoefficient_sylvester",
+              "mixedTensor_norm",
+              "tensorPower_norm",
+              "pairTensor_norm",
+              "topDegreeDefect_norm_le",
+              "topDegreeDefect_eq_block",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

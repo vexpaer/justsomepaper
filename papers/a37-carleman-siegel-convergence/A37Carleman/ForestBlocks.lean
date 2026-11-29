@@ -54,7 +54,9 @@ theorem forestBlock_norm_le (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) 
     change matOpNorm (1 : Matrix (Fin 0 → Fin N) (Fin 0 → Fin N) ℂ) ≤ 1
     exact matOpNorm_one_le
   | cons m c ih =>
-    simp only [forestBlock, listProd, List.map_cons, List.prod_cons]
+    change matOpNorm (transportBlock (by omega : 1 + c.length = c.length + 1)
+      (rfl : m + c.sum = m + c.sum)
+      (tensorMat (oneOutputBlock (P m)) (forestBlock P c))) ≤ f m * listProd f c
     rw [transportBlock_norm]
     calc
       _ ≤ matOpNorm (oneOutputBlock (P m)) * matOpNorm (forestBlock P c) :=
@@ -92,8 +94,8 @@ theorem forestTerm_norm_le
     rw [matOpNorm_zero]
     exact listProd_nonneg hf c
 
-theorem listMatrixSum_norm_le {a b : ℕ}
-    (L : List (Matrix (Fin a → Fin N) (Fin b → Fin N) ℂ)) :
+theorem listMatrixSum_norm_le {I J : Type*} [Fintype I] [Fintype J] [DecidableEq J]
+    (L : List (Matrix I J ℂ)) :
     matOpNorm L.sum ≤ (L.map matOpNorm).sum := by
   induction L with
   | nil => simp [matOpNorm_zero]
@@ -155,10 +157,10 @@ noncomputable def truncatedSpectralMatrix (lam : Fin N → ℂ) (k : ℕ) :
 noncomputable def truncatedCarlemanMatrix (lam : Fin N → ℂ)
     (F : Matrix (Fin N) (Fin N × Fin N) ℂ) (k : ℕ) :
     Matrix (TruncatedIndex N k) (TruncatedIndex N k) ℂ :=
-  truncatedSpectralMatrix lam k + fun i j =>
+  truncatedSpectralMatrix lam k + (fun (i j : TruncatedIndex N k) =>
     if h : i.1.val + 2 = j.1.val + 1 then
       quadraticBlock F (i.1.val + 1) i.2 (fun r => j.2 (Fin.cast h r))
-    else 0
+    else 0 : Matrix (TruncatedIndex N k) (TruncatedIndex N k) ℂ)
 
 /-- The forward change of coordinates, with all blocks computed from the
 Sylvester recurrence. -/

@@ -1,4 +1,5 @@
 import A37Carleman.TreeCoefficients
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
 
 /-!
 # Root splitting and degree transport for the concrete tree expansion
@@ -24,7 +25,7 @@ theorem sum_trees_root_split {A : Type*} [AddCommMonoid A]
   classical
   rw [BinaryTree.treesOfNumNodesEq_succ, Finset.sum_biUnion]
   · simp only [BinaryTree.pairwiseNode, Finset.sum_map, Finset.sum_product]
-    rw [Nat.sum_antidiagonal_eq_sum_range_succ
+    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ
       (fun a b => ∑ l ∈ BinaryTree.treesOfNumNodesEq a,
         ∑ q ∈ BinaryTree.treesOfNumNodesEq b, f (.node () l q)) n, Finset.sum_range]
   · simp_rw [Set.PairwiseDisjoint, Set.Pairwise, Finset.disjoint_left]
@@ -60,8 +61,6 @@ theorem cast_split_left {n : ℕ} (r : Fin (n + 1))
       fun p : Fin a => leftSplitWord r w (Fin.cast ha p) := by
   funext p
   congr 1
-  apply Fin.ext
-  rfl
 
 theorem cast_split_right {n : ℕ} (r : Fin (n + 1))
     (a b : ℕ) (ha : a = r.val + 1) (hb : b = n + 1 - r.val)

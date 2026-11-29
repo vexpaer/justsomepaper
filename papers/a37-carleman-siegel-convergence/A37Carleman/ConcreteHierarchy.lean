@@ -129,10 +129,10 @@ theorem spectralBlock_tensorPower (lam : Fin N → ℂ) (x : Fin N → ℂ)
     (Finset.mem_univ r)]
   ring
 
+set_option maxHeartbeats 2000000 in
 /-- Exact degree-by-degree Carleman equation for a solution of the quadratic ODE.
 The derivative is obtained from the original coordinate ODE, rather than assumed
 for the lifted variables. -/
-set_option maxHeartbeats 2000000 in
 theorem tensorPower_hasDerivAt_carleman (lam : Fin N → ℂ)
     (F : Matrix (Fin N) (Fin N × Fin N) ℂ) (x : ℝ → Fin N → ℂ)
     (t : ℝ) (j : ℕ) (i : Fin j → Fin N)

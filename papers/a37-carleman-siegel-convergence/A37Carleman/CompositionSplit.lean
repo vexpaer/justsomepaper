@@ -90,13 +90,15 @@ theorem forestTerm_cons_split
   have hsum' : (r :: c).sum = b := by simp only [List.sum_cons, hsum]; omega
   unfold forestTerm
   rw [dif_pos hlen', dif_pos hsum', dif_pos hlen, dif_pos hsum]
-  change transportBlock hlen' hsum'
+  have hlen'' : c.length + 1 = a + 1 := hlen'
+  have hsum'' : r + c.sum = b := hsum'
+  change transportBlock hlen'' hsum''
     (transportBlock (by omega : 1 + c.length = c.length + 1)
       (rfl : r + c.sum = r + c.sum)
       (tensorMat (oneOutputBlock (P r)) (forestBlock P c))) =
     transportBlock (by omega : 1 + a = a + 1) (by omega : r + (b-r) = b)
       (tensorMat (oneOutputBlock (P r)) (transportBlock hlen hsum (forestBlock P c)))
-  rw [tensorMat_transportRight, transportBlock_trans, transportBlock_trans]
+  simp only [tensorMat_transportRight, transportBlock_trans]
 
 /-- Distribute a list sum over a flatMap without any assumption of distinctness. -/
 theorem sum_map_flatMap_local {α β M : Type*} [AddMonoid M]
@@ -125,7 +127,7 @@ theorem compositionBlock_first_split
   | zero => simp [compositionBlock, compositions]
   | succ b =>
     conv_lhs => unfold compositionBlock
-    rw [compositions, sum_map_flatMap_local]
+    rw [compositions, sum_map_flatMap_local] <;> try omega
     congr 1
     apply List.map_congr_left
     intro i hi

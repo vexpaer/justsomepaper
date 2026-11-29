@@ -1,0 +1,8 @@
+import LuckySpotsParkingFunctions
+
+#print axioms LuckySpotsParkingFunctions.luckySpotCount_master_formula
+#print axioms LuckySpotsParkingFunctions.conjecture_13_polynomial_form
+#print axioms LuckySpotsParkingFunctions.conjecture_13_asymptotics
+#print axioms LuckySpotsParkingFunctions.question_15_dual_formula
+#print axioms LuckySpotsParkingFunctions.question_15_penultimate_closed_form
+#print axioms LuckySpotsParkingFunctions.question_15_asymptotics

@@ -10,6 +10,7 @@ Lean 4 formal proof artifacts by Vexpaer & many AI for results with prior mathem
 | [A371798](oeis-a371798/) | Spezia's algebraic generating function | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
 | [A383410](oeis-a383410/) | Kurkov's binomial array and Stirling-number closed form | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
 | [F12](f12-reversible-correlating/) | Explicit finite-dimensional reversible correlating counterexamples and square-state quantum non-embeddability obstruction | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
+| [Lucky Spots in Parking Functions](lucky-spots-parking-functions/) | Conjecture 13, Question 15, closed forms and asymptotics | Provisional; no earlier equivalent Lean proof identified in archived review | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/lucky-spots-parking-functions-lean.yml) — pending |
 
 [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml)
 

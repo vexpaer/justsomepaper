@@ -71,6 +71,6 @@ theorem concrete_factorized_integral_bound
       _ ≤ _ := by
         apply mul_le_mul_of_nonneg_left
         · exact pow_le_pow_left₀ (norm_nonneg _) (hx τ hτ) _
-        · positivity
+        · exact mul_nonneg (Nat.cast_nonneg k) (matOpNorm_nonneg F)
 
 end A37Carleman

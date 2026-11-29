@@ -54,7 +54,8 @@ theorem scalar_variation_of_constants
   have hEt : E t = 1 := by simp [E]
   have hE0 : E 0 = Complex.exp (l * (t : ℂ)) := by simp [E]
   rw [hEt, hE0, one_mul] at hFTC
-  exact (eq_add_of_sub_eq' hFTC.symm)
+  change z t = Complex.exp (l * (t : ℂ)) * z 0 + ∫ u in (0 : ℝ)..t, E u * g u
+  linear_combination -hFTC
 
 /-- A fixed finite matrix acts on coordinate derivatives by a finite sum. -/
 theorem matrix_mulVec_hasDerivAt (A : Matrix I I ℂ)
@@ -112,5 +113,47 @@ theorem diagonalized_forced_solution
     (fun u => W.mulVec (g u) i) ht hder hgc
   rw [h0, Matrix.mulVec_zero, Pi.zero_apply, mul_zero, zero_add] at h
   exact h
+
+/-- Transform the integrated spectral coordinates back to the original basis.
+All time-dependent factors are continuous on the interval, justifying the
+exchange of the finite matrix sum and the integral. -/
+theorem diagonalized_forced_solution_original
+    (C V W : Matrix I I ℂ) (l : I → ℂ)
+    (hCV : C * V = V * Matrix.diagonal l)
+    (hVW : V * W = 1) (hWV : W * V = 1)
+    (z g : ℝ → I → ℂ) {t : ℝ} (ht : 0 ≤ t)
+    (hz : ∀ u ∈ Set.Icc 0 t, ∀ i,
+      HasDerivAt (fun v => z v i) (C.mulVec (z u) i + g u i) u)
+    (hg : ∀ i, ContinuousOn (fun u => g u i) (Set.Icc 0 t))
+    (h0 : z 0 = 0) (i : I) :
+    z t i = ∫ u in (0 : ℝ)..t,
+      ∑ j : I, V i j * (Complex.exp (l j * (↑(t - u) : ℂ)) * W.mulVec (g u) j) := by
+  classical
+  let f := fun (j : I) (u : ℝ) =>
+    Complex.exp (l j * (↑(t - u) : ℂ)) * W.mulVec (g u) j
+  have hcont (j : I) : ContinuousOn (f j) (Set.Icc 0 t) := by
+    unfold f
+    apply ContinuousOn.mul
+    · apply Continuous.continuousOn
+      fun_prop
+    · simp only [Matrix.mulVec, dotProduct]
+      exact continuousOn_finset_sum _ (fun q _ => continuousOn_const.mul (hg q))
+  have hint (j : I) : IntervalIntegrable (fun u => V i j * f j u) MeasureTheory.volume 0 t :=
+    (continuousOn_const.mul (hcont j)).intervalIntegrable_of_Icc ht
+  have hback : V.mulVec (W.mulVec (z t)) i = z t i := by
+    rw [Matrix.mulVec_mulVec, hVW, Matrix.one_mulVec]
+  calc
+    z t i = V.mulVec (W.mulVec (z t)) i := hback.symm
+    _ = ∑ j : I, V i j * (∫ u in (0 : ℝ)..t, f j u) := by
+      unfold Matrix.mulVec dotProduct
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [diagonalized_forced_solution C V W l hCV hVW hWV z g ht hz hg h0 j]
+      rfl
+    _ = ∑ j : I, ∫ u in (0 : ℝ)..t, V i j * f j u := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [intervalIntegral.integral_const_mul]
+    _ = _ := (intervalIntegral.integral_finsetSum (fun j _ => hint j)).symm
 
 end A37Carleman

@@ -180,6 +180,10 @@ jobs:
               "sum_word_cuts",
               "wordSubstitute_conv",
               "wordSubstitute_forest",
+              "wordSubstitute_matrix_product",
+              "wordSubstitute_inverse_letter",
+              "truncatedForwardInverse_identity",
+              "truncatedInverseForward_identity",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -297,6 +301,10 @@ jobs:
               "sum_word_cuts",
               "wordSubstitute_conv",
               "wordSubstitute_forest",
+              "wordSubstitute_matrix_product",
+              "wordSubstitute_inverse_letter",
+              "truncatedForwardInverse_identity",
+              "truncatedInverseForward_identity",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

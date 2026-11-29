@@ -1,4 +1,4 @@
-import A37Carleman.CompositionSplit
+import A37Carleman.WordMatrixBridge
 import A37Carleman.TruncatedMultiplication
 import A37Carleman.DiagonalBlocks
 
@@ -35,21 +35,28 @@ theorem compositionBlock_two_entry
   simp only [dif_neg hn, add_zero]
   apply Finset.sum_congr rfl
   intro r _
-  have hr : r.castSucc.val + 1 < n+2 := by have := r.isLt; omega
+  have hr : r.castSucc.val + 1 < n+2 := by have := r.isLt; change r.val + 1 < n+2; omega
   rw [dif_pos hr, compositionBlock_one_apply P (by omega)]
-  have hdeg : n+2-(r.castSucc.val+1) = n+1-r.val := by omega
+  have hdeg : n+2-(r.castSucc.val+1) = n+1-r.val := by
+    change n+2-(r.val+1) = n+1-r.val
+    omega
   have hpre : prefixWord (le_of_lt hr) w = leftSplitWord r w := by rfl
   have htail :
       P (n+2-(r.castSucc.val+1)) q.2 (suffixWord (le_of_lt hr) w) =
         P (n+1-r.val) q.2 (rightSplitWord r w) := by
     -- Compare the input words after transporting their equal lengths.
-    generalize hh : n+2-(r.castSucc.val+1) = d
-    have hd : d = n+1-r.val := hh.symm.trans hdeg
-    subst d
-    congr 1
-    funext j
-    rfl
+    have he : (⟨n+2-(r.castSucc.val+1), suffixWord (le_of_lt hr) w⟩ : Σ m, Fin m → Fin N) =
+        ⟨n+1-r.val, rightSplitWord r w⟩ := by
+      apply List.ofFn_inj'.mp
+      rw [ofFn_suffixWord]
+      apply List.ext_getElem
+      · simp [hdeg]
+      · intro j hj hj'
+        simp only [List.getElem_drop, List.getElem_ofFn]
+        rfl
+    exact congrArg (fun z : Σ m, Fin m → Fin N => P z.1 q.2 z.2) he
   rw [hpre, htail]
+  rfl
 
 theorem expandSlot_one (i : Fin 1 → Fin N) (q : Fin N × Fin N) :
     expandSlot i 0 q = Fin.cons q.1 (fun _ : Fin 1 => q.2) := by
@@ -98,7 +105,8 @@ theorem spectralDifference_forward_one {lam : Fin N → ℂ} {Δ ν : ℝ}
       rw [hs]
       change psiSource F (psiCoefficient lam F) n (i 0) w =
         -((quadraticBlock F 1 * compositionBlock (psiCoefficient lam F) 2 (n+2)) i w)
-      congr 1
+      unfold psiSource
+      rw [Matrix.neg_apply, neg_inj]
       change (∑ r : Fin (n+1), ∑ q : Fin N × Fin N, F (i 0) q *
         (psiCoefficient lam F (r.val+1) q.1 (leftSplitWord r w) *
          psiCoefficient lam F (n+1-r.val) q.2 (rightSplitWord r w))) = _

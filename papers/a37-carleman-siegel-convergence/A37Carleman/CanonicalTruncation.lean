@@ -43,7 +43,7 @@ theorem canonicalSpectralTruncation_hasDerivAt
   have hz (j : TruncatedIndex N k) : HasDerivAt (fun u => z u j) (d j) t := by
     have h := ((((hasDerivAt_id' t).ofReal_comp.const_mul
       (truncatedEigenvalue lam j)).cexp).mul_const (W.mulVec v j))
-    convert h using 1 <;> (try dsimp [d,z]) <;> ring
+    convert h using 1 <;> (try dsimp [d,z]) <;> (first | rfl | ring)
   have h := matrix_mulVec_hasDerivAt V z d t hz i
   have hd : d = (truncatedSpectralMatrix lam k).mulVec (z t) := by
     funext j

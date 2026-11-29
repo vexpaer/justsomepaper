@@ -107,8 +107,8 @@ theorem truncatedForwardInverse_first_identity
         unfold firstTensorIndex
         rw [hw]
     by_cases hi : i = w 0
-    · simp [hi, h.mpr hi]
-    · simp [hi, fun e => hi (h.mp e)]
+    · rw [if_pos hi, if_pos (h.mpr hi)]
+    · rw [if_neg hi, if_neg (fun e => hi (h.mp e))]
   · have hpos : 0 < r.val := by omega
     rw [truncatedForwardInverse_first_nonlinear lam F n i ⟨r,w⟩ hpos]
     have hne : firstTensorIndex n i ≠ (⟨r,w⟩ : TruncatedIndex N (n + 1)) := by

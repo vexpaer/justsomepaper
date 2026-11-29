@@ -78,6 +78,10 @@ jobs:
               "weightedTreeOp_colSparse_norm_le",
               "treeCoefficient_norm_le",
               "transportDegree_norm",
+              "sum_trees_root_split",
+              "degreeTreeTerm_apply_of_nodes",
+              "cast_split_left",
+              "cast_split_right",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -126,6 +130,10 @@ jobs:
               "weightedTreeOp_colSparse_norm_le",
               "treeCoefficient_norm_le",
               "transportDegree_norm",
+              "sum_trees_root_split",
+              "degreeTreeTerm_apply_of_nodes",
+              "cast_split_left",
+              "cast_split_right",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

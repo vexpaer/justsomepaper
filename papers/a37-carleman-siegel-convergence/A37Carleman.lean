@@ -29,3 +29,4 @@ import A37Carleman.ConcreteErrorIntegral
 import A37Carleman.IntertwiningBlocks
 import A37Carleman.WordConvolution
 import A37Carleman.WordMatrixBridge
+import A37Carleman.CompleteIntertwining

@@ -41,9 +41,18 @@ The supplied source declares Lean 4.33.1 and Mathlib and lists ten main theorems
 - `blockWheel_edge_card`
 - `blockWheel_perfectly_pebblable`
 
-The repository CI builds the source in the pinned Lean 4.33.1 / Mathlib environment used by the collection's existing Lean workflows and audits these ten declarations for unexpected axioms. The workflow is [`sparse-perfect-pebbling-lean.yml`](../../.github/workflows/sparse-perfect-pebbling-lean.yml). Its build and axiom-audit output is uploaded as a GitHub Actions artifact.
+### Standalone reproduction
 
-The source archive itself does not contain a standalone `lakefile` or `lean-toolchain`; the repository workflow follows the collection's established shared Formal Conjectures build environment rather than introducing a separate, unpinned Lake project.
+Install [elan](https://github.com/leanprover/elan), Git and Python 3. From this directory (or the extracted standalone ZIP), run:
+
+```bash
+lake exe cache get
+bash verify.sh
+```
+
+The project pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, with transitive dependency revisions in `lake-manifest.json`, inherited from the previously successful Formal Conjectures checkpoint. Keep the lockfile unchanged; `lake update` is not needed. The script builds the original proof, runs `Audit.lean`, writes `lean-axioms.txt`, and rejects dependencies outside `propext`, `Classical.choice`, and `Quot.sound` for all ten declarations. The repository [Lean CI](../../.github/workflows/sparse-perfect-pebbling-lean.yml) runs this exact standalone procedure.
+
+The original uploaded archive remains preserved unchanged in `original/`. The v1.0.1 reproducibility patch adds project files, a lockfile, and audit instructions; it does not alter the manuscript or mathematical proof.
 
 ## Prior work and priority
 

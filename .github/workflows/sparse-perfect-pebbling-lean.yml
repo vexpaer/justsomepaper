@@ -3,13 +3,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'papers/sparse-perfect-pebbling/SparsePerfectPebbling.lean'
-      - '.github/scripts/verify-fc-module.sh'
+      - 'papers/sparse-perfect-pebbling/**'
+      - '.github/workflows/sparse-perfect-pebbling-lean.yml'
   pull_request:
     paths:
       - 'papers/sparse-perfect-pebbling/**'
       - '.github/workflows/sparse-perfect-pebbling-lean.yml'
-      - '.github/scripts/verify-fc-module.sh'
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,18 +16,46 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: papers/sparse-perfect-pebbling
     steps:
       - uses: actions/checkout@v4
       - name: Install elan
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build and audit named theorems
-        run: |
-          bash .github/scripts/verify-fc-module.sh papers/sparse-perfect-pebbling SparsePerfectPebbling.lean SparsePerfectPebbling.lean FormalConjectures.SparsePerfectPebbling SparsePerfectPebbling allOnes_not_stackable clearable_imp_stackable triangle_stack_clearable universal_hub_perfectly_pebblable coneCycleSq_card coneCycleSq_edge_card coneCycleSq_perfectly_pebblable blockWheel_card blockWheel_edge_card blockWheel_perfectly_pebblable
+      - name: Fetch pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build and audit standalone project
+        run: bash verify.sh
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: sparse-perfect-pebbling-lean-axioms
           path: papers/sparse-perfect-pebbling/lean-axioms.txt
-          if-no-files-found: warn
+          if-no-files-found: error
+  publish_reproducibility_release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sparse-perfect-pebbling-lean-axioms
+          path: papers/sparse-perfect-pebbling
+      - name: Publish immutable reproducibility patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: papers/sparse-perfect-pebbling
+        run: |
+          set -euo pipefail
+          tag=sparse-perfect-pebbling-v1.0.1
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          zip sparse-perfect-pebbling-lean-v1.0.1.zip SparsePerfectPebbling.lean Audit.lean lakefile.toml lake-manifest.json lean-toolchain verify.sh README.md lean-axioms.txt
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Unconditional Linear-Edge Perfectly Pebblable Graphs v1.0.1" --notes "Reproducibility-only patch: unchanged manuscript and proof, standalone pinned Lean/Mathlib project and ten-theorem axiom audit. Mathematical priority remains provisional. CI: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" sparse-perfect-pebbling-lean-v1.0.1.zip sparse_perfect_pebbling.pdf sparse_perfect_pebbling.tex lean-axioms.txt

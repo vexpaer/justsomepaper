@@ -124,7 +124,7 @@ theorem transformedQuadratic_spec (Q R : Matrix (Fin N) (Fin N) ℂ)
     (hQR : Q*R = 1) (F : Matrix (Fin N) (Fin N × Fin N) ℂ) :
     F * pairCoordinateMatrix Q = Q * transformedQuadratic R Q F := by
   unfold transformedQuadratic
-  rw [← mul_assoc, ← mul_assoc, hQR, one_mul]
+  rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hQR, Matrix.one_mul]
 
 /-- Quantitative A37 theorem in the original coordinates, for all
 positive truncation orders n+1 and actual solutions of both ODEs. -/
@@ -190,6 +190,44 @@ theorem a37_original_uniform_convergence
   intro n hn t ht
   have he := hK n hn t ht
   rw [spectralizedError_original Q R hQR x n (y n) t] at he
+  exact he
+
+/-- Logarithmic truncation order in the original coordinates, with the
+amplitude measured after the inverse linear change of basis. -/
+theorem a37_original_logarithmic_order
+    (A Q R : Matrix (Fin N) (Fin N) ℂ) (lam : Fin N → ℂ)
+    (hQR : Q*R = 1) (hRQ : R*Q = 1)
+    (hA : A*Q = Q*Matrix.diagonal lam)
+    (F : Matrix (Fin N) (Fin N × Fin N) ℂ)
+    {Δ ν : ℝ} (hD : IsDiophantine lam Δ ν) (hre : ∀ a, (lam a).re ≤ 0)
+    {s : ℕ} (hs : 1 ≤ s) (hF : IsColSparse s (transformedQuadratic R Q F))
+    {M T ε : ℝ} (hM : 0 ≤ M) (hT : 0 ≤ T) (hε : 0 < ε)
+    (x : ℝ → EuclideanSpace ℂ (Fin N))
+    (n : ℕ) (y : ℝ → TruncatedIndex N (n+1) → ℂ)
+    (hx : ∀ u ∈ Set.Icc 0 T, ∀ a,
+      HasDerivAt (fun v => x v a) (generalQuadraticRhs A F (fun b => x u b) a) u)
+    (hy : ∀ u ∈ Set.Icc 0 T, ∀ j,
+      HasDerivAt (fun v => y v j) (generalTruncatedAction A F (y u) j) u)
+    (hinit : y 0 = truncatedTensorState (fun i => x 0 i) (n+1))
+    (hbound : ∀ u ∈ Set.Icc 0 T, ‖spectralizedSolution R x u‖ ≤ M)
+    (hR0 : 0 < R_Siegel Δ ν (matOpNorm (transformedQuadratic R Q F)) M s)
+    (hR1 : R_Siegel Δ ν (matOpNorm (transformedQuadratic R Q F)) M s < 1)
+    (horder : let ρ := R_Siegel Δ ν (matOpNorm (transformedQuadratic R Q F)) M s
+              let C := 2*T*matOpNorm Q*matOpNorm (transformedQuadratic R Q F)*M^2
+              ((n+1 : ℕ) : ℝ) ≥
+                1 + (2 / (-Real.log ρ)) * Real.log (max 1 (2*C / ((-Real.log ρ)*ε))) +
+                2 / (-Real.log ρ)) :
+    ∀ t ∈ Set.Icc 0 T, ‖x t - firstApproximation n (y t)‖ ≤ ε := by
+  let G := transformedQuadratic R Q F
+  have hg := transformedQuadratic_spec Q R hQR F
+  have h := a37_end_to_end_logarithmic_order hD hre hs hF hM hT hε Q
+    (spectralizedSolution R x) n (fun u => tensorCoordinateMap R (y u))
+    (fun u hu => spectralizedSolution_hasDerivAt A Q R lam F G hQR hRQ hA hg x u (hx u hu))
+    (fun u hu => spectralizedTruncation_hasDerivAt A Q R lam F G hQR hRQ hA hg y u (hy u hu))
+    (spectralizedTruncation_init R x y hinit) hbound hR0 hR1 horder
+  intro t ht
+  have he := h t ht
+  rw [spectralizedError_original Q R hQR x n y t] at he
   exact he
 
 end A37Carleman

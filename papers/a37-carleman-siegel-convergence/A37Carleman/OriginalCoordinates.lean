@@ -230,4 +230,47 @@ theorem a37_original_logarithmic_order
   rw [spectralizedError_original Q R hQR x n y t] at he
   exact he
 
+/-- The paper's uniform supremum error bound, expressed with the actual
+original-coordinate solution and all points of the compact interval. -/
+theorem a37_original_sup_error_bound
+    (A Q R : Matrix (Fin N) (Fin N) ℂ) (lam : Fin N → ℂ)
+    (hQR : Q*R = 1) (hRQ : R*Q = 1)
+    (hA : A*Q = Q*Matrix.diagonal lam)
+    (F : Matrix (Fin N) (Fin N × Fin N) ℂ)
+    {Δ ν : ℝ} (hD : IsDiophantine lam Δ ν) (hre : ∀ a, (lam a).re ≤ 0)
+    {s : ℕ} (hs : 1 ≤ s) (hF : IsColSparse s (transformedQuadratic R Q F))
+    (n : ℕ) {M T : ℝ} (hM : 0 ≤ M) (hT : 0 ≤ T)
+    (x : ℝ → EuclideanSpace ℂ (Fin N)) (y : ℝ → TruncatedIndex N (n+1) → ℂ)
+    (hx : ∀ u ∈ Set.Icc 0 T, ∀ a,
+      HasDerivAt (fun v => x v a) (generalQuadraticRhs A F (fun b => x u b) a) u)
+    (hy : ∀ u ∈ Set.Icc 0 T, ∀ j,
+      HasDerivAt (fun v => y v j) (generalTruncatedAction A F (y u) j) u)
+    (hinit : y 0 = truncatedTensorState (fun i => x 0 i) (n+1))
+    (hbound : ∀ u ∈ Set.Icc 0 T, ‖spectralizedSolution R x u‖ ≤ M) :
+    sSup ((fun t => ‖x t - firstApproximation n (y t)‖) '' Set.Icc 0 T) ≤
+      2*((n+1 : ℕ) : ℝ)*T*matOpNorm Q*matOpNorm (transformedQuadratic R Q F)*M^2*
+        (R_Siegel Δ ν (matOpNorm (transformedQuadratic R Q F)) M s)^n := by
+  let G := transformedQuadratic R Q F
+  let ρ := R_Siegel Δ ν (matOpNorm G) M s
+  have hρ : 0 ≤ ρ := by
+    unfold ρ R_Siegel
+    exact div_nonneg (by have := matOpNorm_nonneg G; positivity) hD.1.le
+  apply csSup_le
+  · exact ⟨_, 0, ⟨le_rfl,hT⟩, rfl⟩
+  · rintro z ⟨t,ht,rfl⟩
+    have hsub : Set.Icc 0 t ⊆ Set.Icc 0 T := fun u hu => ⟨hu.1,hu.2.trans ht.2⟩
+    have he := a37_original_error_bound A Q R lam hQR hRQ hA F hD hre hs hF n hM ht.1 x y
+      (fun u hu => hx u (hsub hu)) (fun u hu => hy u (hsub hu)) hinit
+      (fun u hu => hbound u (hsub hu))
+    apply le_trans he
+    have hnn : 0 ≤ 2*((n+1 : ℕ) : ℝ)*matOpNorm Q*matOpNorm G*M^2*ρ^n := by
+      have := matOpNorm_nonneg Q
+      have := matOpNorm_nonneg G
+      positivity
+    calc
+      _ = t*(2*((n+1 : ℕ) : ℝ)*matOpNorm Q*matOpNorm G*M^2*ρ^n) := by dsimp [G,ρ]; ring
+      _ ≤ T*(2*((n+1 : ℕ) : ℝ)*matOpNorm Q*matOpNorm G*M^2*ρ^n) :=
+        mul_le_mul_of_nonneg_right ht.2 hnn
+      _ = _ := by dsimp [G,ρ]; ring
+
 end A37Carleman

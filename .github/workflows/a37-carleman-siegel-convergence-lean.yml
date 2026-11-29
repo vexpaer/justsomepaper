@@ -110,6 +110,7 @@ jobs:
               "spectralDifference_psiOne",
               "factorizedPropagatorBlock_norm_le",
               "concrete_factorized_integral_bound",
+              "forwardInverse_first_nonlinear_zero",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -190,6 +191,7 @@ jobs:
               "spectralDifference_psiOne",
               "factorizedPropagatorBlock_norm_le",
               "concrete_factorized_integral_bound",
+              "forwardInverse_first_nonlinear_zero",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

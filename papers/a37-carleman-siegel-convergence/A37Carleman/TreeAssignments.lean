@@ -34,15 +34,19 @@ theorem treeChoices_card (s : ℕ) (t : BinTree) :
     Fintype.card (TreeChoices s t) = s ^ t.internalCount := by
   induction t with
   | leaf =>
-    have h := Fintype.card_congr (Equiv.refl Unit :
-      TreeChoices s BinTree.leaf ≃ Unit)
-    simpa [BinTree.internalCount] using h
+    change @Fintype.card Unit (treeChoicesFintype s .leaf) = s ^ 0
+    rw [pow_zero]
+    exact Fintype.card_unique
   | node l r ihl ihr =>
-    have h := Fintype.card_congr (Equiv.refl (Fin s × (TreeChoices s l × TreeChoices s r)) :
-      TreeChoices s (.node l r) ≃ Fin s × (TreeChoices s l × TreeChoices s r))
-    rw [h, Fintype.card_prod, Fintype.card_prod, Fintype.card_fin, ihl, ihr]
-    simp only [BinTree.internalCount, pow_add, pow_one]
-    ring
+    let e : TreeChoices s (.node l r) ≃ Fin s × (TreeChoices s l × TreeChoices s r) :=
+      { toFun := fun x => x, invFun := fun x => x, left_inv := fun _ => rfl, right_inv := fun _ => rfl }
+    calc
+      Fintype.card (TreeChoices s (.node l r)) = Fintype.card (Fin s × (TreeChoices s l × TreeChoices s r)) :=
+        Fintype.card_congr e
+      _ = _ := by
+        rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_fin, ihl, ihr]
+        simp only [BinTree.internalCount, pow_add, pow_one]
+        ring
 
 /-- Extend a finite assignment to a path-indexed family; invalid paths use zero. -/
 def choiceKernel {s : ℕ} (B : Fin s → Matrix (Fin N) (Fin N × Fin N) ℂ) :
@@ -110,7 +114,7 @@ theorem weightedTreeOp_sum_choices {s : ℕ}
   induction t with
   | leaf =>
     ext a w
-    change (if a = w 0 then (1 : ℂ) else 0) =
+    change (if a = w ⟨0, by decide⟩ then (1 : ℂ) else 0) =
       (∑ c : TreeChoices s BinTree.leaf, assignedWeightedTreeOp lam
         (choiceKernel B BinTree.leaf c) BinTree.leaf) a w
     simp only [Matrix.sum_apply, assignedWeightedTreeOp, Matrix.of_apply]
@@ -131,21 +135,27 @@ theorem weightedTreeOp_sum_choices {s : ℕ}
           (weightedTreeOp lam (∑ b : Fin s, B b) l)
           (weightedTreeOp lam (∑ b : Fin s, B b) r))) a w) / d = _
       rw [ihl, ihr]
-      simp [Matrix.mul_apply, Matrix.kroneckerMap_apply, Matrix.sum_apply, wl, wr, L, R]
+      simp [Matrix.submatrix_apply, Matrix.mul_apply, Matrix.kroneckerMap_apply, Matrix.sum_apply, wl, wr, L, R]
     have hright (c : TreeChoices s (.node l r)) :
         assignedWeightedTreeOp lam (choiceKernel B (.node l r) c) (.node l r) a w =
         -(∑ q : Fin N × Fin N, B c.1 a q *
           (L c.2.1 q.1 wl * R c.2.2 q.2 wr)) / d := by
       change -((Matrix.reindex (Equiv.refl (Fin N)) (tupleSplitEquiv l.leaves r.leaves).symm
         (B c.1 * Matrix.kroneckerMap (· * ·) (L c.2.1) (R c.2.2))) a w) / d = _
-      simp [Matrix.mul_apply, Matrix.kroneckerMap_apply, wl, wr]
+      simp [Matrix.submatrix_apply, Matrix.mul_apply, Matrix.kroneckerMap_apply, wl, wr]
     rw [hleft, Matrix.sum_apply]
     simp_rw [hright]
     rw [← Finset.sum_div, ← Finset.sum_neg_distrib]
-    congr 2
-    -- The assignment type is definitionally the product of root, left and right choices.
-    exact sum_three_assignments (fun b q => B b a q)
-      (fun c q => L c q.1 wl) (fun c q => R c q.2 wr)
+    apply congrArg (fun z : ℂ => -z / d)
+    calc
+      _ = ∑ c : Fin s × (TreeChoices s l × TreeChoices s r),
+          ∑ q : Fin N × Fin N, B c.1 a q * (L c.2.1 q.1 wl * R c.2.2 q.2 wr) :=
+        sum_three_assignments (fun b q => B b a q)
+          (fun c q => L c q.1 wl) (fun c q => R c q.2 wr)
+      _ = _ := by
+        let e : (Fin s × (TreeChoices s l × TreeChoices s r)) ≃ TreeChoices s (.node l r) :=
+          { toFun := fun x => x, invFun := fun x => x, left_inv := fun _ => rfl, right_inv := fun _ => rfl }
+        exact Fintype.sum_equiv e _ _ (fun _ => rfl)
 
 /-- Norm estimate for the full tree of a column-sparse matrix, after expanding
 each internal node independently. This removes the same-component restriction. -/

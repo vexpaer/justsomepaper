@@ -59,7 +59,7 @@ theorem wordConv_assoc (f g h : List α → ℂ) (w : List α) :
     simp only [wordConv]
     have he : (fun v => wordConv f g (a :: v)) =
         fun v => f [] * g (a :: v) + wordConv (fun u => f (a :: u)) g v := rfl
-    rw [he, wordConv_add_left, wordConv_const_mul_left, ih]
+    rw [wordConv_add_left, wordConv_const_mul_left, ih]
     ring
 
 def wordUnit : List α → ℂ
@@ -130,9 +130,9 @@ theorem wordDifference_conv (lam : α → ℂ) (c d : ℂ)
       funext v
       simp only [wordDifference]
       ring
-    rw [hshift, ← htail]
-    simp only [listEigenvalue, List.map_nil, List.sum_nil, sub_zero]
-    ring
+    rw [hshift]
+    simp only [listEigenvalue, List.map_nil, List.sum_nil, sub_zero] at *
+    linear_combination -htail
 
 theorem wordConv_zero_right (f : List α → ℂ) (w : List α) :
     wordConv f (fun _ => 0) w = 0 := by

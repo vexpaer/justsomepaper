@@ -184,6 +184,9 @@ jobs:
               "wordSubstitute_inverse_letter",
               "truncatedForwardInverse_identity",
               "truncatedInverseForward_identity",
+              "concrete_error_eq_integral",
+              "a37_end_to_end_error_bound",
+              "a37_end_to_end_uniform_convergence",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -305,6 +308,9 @@ jobs:
               "wordSubstitute_inverse_letter",
               "truncatedForwardInverse_identity",
               "truncatedInverseForward_identity",
+              "concrete_error_eq_integral",
+              "a37_end_to_end_error_bound",
+              "a37_end_to_end_uniform_convergence",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

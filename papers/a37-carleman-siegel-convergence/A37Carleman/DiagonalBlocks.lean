@@ -1,4 +1,4 @@
-import A37Carleman.BlockSupport
+import A37Carleman.CompositionSplit
 import A37Carleman.ConcreteInverse
 import A37Carleman.SpectralLeibniz
 
@@ -122,22 +122,28 @@ theorem forestBlock_replicate_identity
   | succ a ih =>
     have hlen : (List.replicate a (1 : ℕ)).length = a := by simp
     have hsum : (List.replicate a (1 : ℕ)).sum = a := by simp
-    have h : (List.replicate a (1 : ℕ)).length = (List.replicate a (1 : ℕ)).sum :=
-      hlen.trans hsum.symm
-    -- Align the tail's row and column degrees before taking the tensor product.
-    have ht : transportBlock hlen hsum (forestBlock P (List.replicate a 1)) = 1 := ih
-    have he : forestBlock P (List.replicate a 1) =
-        transportBlock hlen.symm hsum.symm (1 : Matrix (Fin a → Fin N) (Fin a → Fin N) ℂ) := by
-      have hh := congrArg (transportBlock hlen.symm hsum.symm) ht
-      cases hlen
-      cases hsum
-      exact hh
-    simp only [List.replicate_succ, forestBlock]
-    rw [he, oneOutputBlock_identity _ hP]
-    -- All transports here are equalities of finite ordinals.
-    simp only [List.length_replicate, List.sum_replicate, nsmul_eq_mul, mul_one] at *
-    rw [tensorMat_one]
-    simp [transportBlock_identity]
+    let c := List.replicate a (1 : ℕ)
+    have ht : transportBlock hlen hsum (forestBlock P c) = 1 := ih
+    change transportBlock (by simp : (List.replicate (a + 1) (1 : ℕ)).length = a + 1)
+      (by simp : (List.replicate (a + 1) (1 : ℕ)).sum = a + 1)
+      (forestBlock P (List.replicate (a + 1) 1)) = _
+    have hc : c ∈ compositions a a := by rw [compositions_self]; simp [c]
+    have hsplit := forestTerm_cons_split P (a := a) (b := a + 1) (r := 1)
+      (by omega) (c := c) (by simpa using hc)
+    have hleft : forestTerm P (a + 1) (a + 1) (1 :: c) =
+        transportBlock (by simp [c] : (List.replicate (a + 1) (1 : ℕ)).length = a + 1)
+          (by simp [c] : (List.replicate (a + 1) (1 : ℕ)).sum = a + 1)
+          (forestBlock P (List.replicate (a + 1) 1)) := by
+      unfold forestTerm
+      rw [dif_pos (by simp [c]), dif_pos (by simp [c])]
+      simp only [List.replicate_succ, c]
+    rw [← hleft, hsplit]
+    have htail : forestTerm P a (a + 1 - 1) c = 1 := by
+      simpa only [Nat.add_sub_cancel, forestTerm, dif_pos hlen, dif_pos hsum] using ht
+    rw [htail]
+    change transportBlock _ _ (tensorMat (oneOutputBlock (P 1))
+      (1 : Matrix (Fin a → Fin N) (Fin a → Fin N) ℂ)) = _
+    rw [oneOutputBlock_identity _ hP, tensorMat_one, transportBlock_identity]
 
 theorem compositionBlock_diagonal_identity
     (P : (m : ℕ) → Matrix (Fin N) (Fin m → Fin N) ℂ)

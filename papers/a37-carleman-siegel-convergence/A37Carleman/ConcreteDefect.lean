@@ -43,8 +43,9 @@ theorem mixedTensor_norm {j : ℕ} (v : Fin j → EuclideanSpace ℂ (Fin N)) :
 theorem tensorPower_norm (x : EuclideanSpace ℂ (Fin N)) (j : ℕ) :
     ‖(WithLp.toLp 2 (tensorPower (fun a => x a) j) :
       EuclideanSpace ℂ (Fin j → Fin N))‖ = ‖x‖ ^ j := by
-  simpa [mixedTensor, tensorPower] using
-    (mixedTensor_norm (fun _ : Fin j => x))
+  change ‖mixedTensor (fun _ : Fin j => x)‖ = ‖x‖ ^ j
+  rw [mixedTensor_norm]
+  simp
 
 /-- Two-letter tensor, using the pair indexing of the original quadratic term. -/
 noncomputable def pairTensor (x : EuclideanSpace ℂ (Fin N)) :
@@ -56,8 +57,9 @@ theorem pairTensor_norm (x : EuclideanSpace ℂ (Fin N)) :
   have hs : ‖pairTensor x‖ ^ 2 = (‖x‖ ^ 2) ^ 2 := by
     rw [euclid_norm_sq, euclid_norm_sq x]
     change (∑ q : Fin N × Fin N, ‖x q.1 * x q.2‖ ^ 2) = _
-    simp only [norm_mul, mul_pow, Fintype.sum_prod_type, ← Finset.mul_sum,
-      ← Finset.sum_mul, pow_two]
+    simp only [norm_mul, mul_pow, Fintype.sum_prod_type]
+    simp_rw [← Finset.mul_sum]
+    rw [← Finset.sum_mul, pow_two]
   nlinarith [norm_nonneg (pairTensor x), sq_nonneg ‖x‖]
 
 noncomputable def quadraticEval (F : Matrix (Fin N) (Fin N × Fin N) ℂ)
@@ -83,7 +85,7 @@ theorem oneSlotTensor_apply {j : ℕ} (r : Fin j)
   change (∏ p : Fin j, (if p = r then g else x) (i p)) = _
   rw [← Finset.prod_erase_mul Finset.univ (fun p : Fin j => (if p = r then g else x) (i p))
     (Finset.mem_univ r)]
-  simp only [if_pos rfl]
+  simp only [if_true, eq_self]
   congr 1
   apply Finset.prod_congr rfl
   intro p hp
@@ -97,7 +99,7 @@ theorem oneSlotTensor_norm {j : ℕ} (r : Fin j)
   rw [mixedTensor_norm]
   rw [← Finset.prod_erase_mul Finset.univ
     (fun p : Fin j => ‖if p = r then g else x‖) (Finset.mem_univ r)]
-  simp only [if_pos rfl]
+  simp only [if_true, eq_self]
   have hprod : (∏ p ∈ (Finset.univ : Finset (Fin j)).erase r,
       ‖if p = r then g else x‖) = ∏ _p ∈ (Finset.univ : Finset (Fin j)).erase r, ‖x‖ := by
     apply Finset.prod_congr rfl

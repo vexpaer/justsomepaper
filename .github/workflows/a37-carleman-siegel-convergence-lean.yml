@@ -158,6 +158,9 @@ jobs:
               "truncated_inverse_left_of_right",
               "truncatedFactorizedMatrix_first_last",
               "truncatedFactorizedMatrix_mulVec_last",
+              "truncatedForwardInverse_first_identity",
+              "tensorMat_mul_tensorMat",
+              "quadraticBlock_mulVec_cons",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -253,6 +256,9 @@ jobs:
               "truncated_inverse_left_of_right",
               "truncatedFactorizedMatrix_first_last",
               "truncatedFactorizedMatrix_mulVec_last",
+              "truncatedForwardInverse_first_identity",
+              "tensorMat_mul_tensorMat",
+              "quadraticBlock_mulVec_cons",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

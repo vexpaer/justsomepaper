@@ -1,0 +1,43 @@
+name: Modularity Edit Distance — Verify Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/modularity-edit-distance/ModularityEditDistance.lean'
+      - 'papers/modularity-edit-distance/lean-toolchain'
+      - 'papers/modularity-edit-distance/lakefile.toml'
+      - 'papers/modularity-edit-distance/README.md'
+      - '.github/workflows/modularity-edit-distance-release.yml'
+      - '.github/workflows/modularity-edit-distance-lean.yml'
+      - '.github/scripts/verify-fc-module.sh'
+  pull_request:
+    paths:
+      - 'papers/modularity-edit-distance/**'
+      - '.github/workflows/modularity-edit-distance-lean.yml'
+      - '.github/scripts/verify-fc-module.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit named theorems
+        run: |
+          bash .github/scripts/verify-fc-module.sh papers/modularity-edit-distance ModularityEditDistance.lean ModularityEditDistance.lean FormalConjectures.ModularityEditDistance ModularityEditDistance \
+            twoPartMod_pos_iff posMod_of_zero_cut delete_cut_edges_score \
+            sum_cutEdges_balanced sum_vol_mul_balanced balanced_cut_double_count \
+            degree_sum_bound_at_most_one_leaf pure_deletion_bound_at_most_one_leaf \
+            twoK2_posMod modularity_edit_bound_four two_leaves_edit_bound mcDiarmid_skerman_question_4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modularity-edit-distance-lean-axioms
+          path: papers/modularity-edit-distance/lean-axioms.txt
+          if-no-files-found: warn

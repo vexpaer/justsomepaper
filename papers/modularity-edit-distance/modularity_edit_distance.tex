@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{\textbf{Complete Graphs Maximize Modularity Edit Distance:\\ Resolution of McDiarmid and Skerman's Question}}
+\author{Ximing Wang\\ \texttt{vexpaer@gmail.com}}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite simple graph $H$, let $\delta(H)$ denote the minimum number of edge edits (additions or deletions) required to transform $H$ into a graph with strictly positive Newman--Girvan modularity $q^*(H') > 0$, and let $\delta^-(H)$ denote the corresponding minimum when only edge deletions are permitted. In their recent paper (\emph{Electron.\ J.\ Combin.}\ \textbf{33}(3) (2026), \#P3.51), Colin McDiarmid and Fiona Skerman proved that $\delta(K_n) = \delta^-(K_n) = \lfloor n/2 \rfloor + 1$ for all $n \ge 4$, and asked whether $\delta(H) \le \delta(K_n)$ holds for every $n$-vertex graph $H$ with $n \ge 4$ (Question~4).
+
+We answer Question~4 in the affirmative for all $n \ge 4$: every simple graph $H$ on $n \ge 4$ vertices satisfies $\delta(H) \le \lfloor n/2 \rfloor + 1$. In fact, we prove a stronger pure-deletion theorem for graphs without isolated vertices and with at most one vertex of degree~$1$ (in particular, every graph with minimum degree at least~$2$) when $n \ge 5$: such graphs satisfy $\delta^-(H) \le \lfloor n/2 \rfloor + 1$. The proof relies on an exact quadratic update identity for deleting $k$ edges across a bipartition $(A, A^c)$, combined with an exact integer double-counting identity over all balanced cuts $|A| = \lceil n/2 \rceil$:
+\begin{align*}
+&a b \sum_{|A|=a} \Bigl(\vol(A)\vol(A^c) - 2m\, e(A, A^c) + k\bigl(2 e(A, A^c) - k\bigr)\Bigr) \\
+&\qquad = \binom{n-2}{a-1}\left(a b \sum_{v \in V} d_v(2k - d_v) - n(n-1)k^2\right).
+\end{align*}
+Isolated vertices are handled by induction on $n$, graphs with at least two degree-$1$ vertices require at most~$3$ edits, and the base case $n = 4$ follows by averaging edit distance over the three edge-disjoint perfect matchings of $K_4$. All twelve main theorems are formally verified in Lean~4 with zero \texttt{sorry}s and standard axioms only.
+\end{abstract}
+
+\noindent\textbf{Keywords:} graph modularity, Newman--Girvan modularity, edge edit distance, balanced cut, double counting, Lean~4 formalization.
+
+\noindent\textbf{MSC 2020:} 05C35, 05C82, 05C07.
+
+\section{Introduction}
+
+Introduced by Newman and Girvan~\cite{NewmanGirvan2004}, the \emph{modularity} $q^*(G)$ of a finite simple graph $G = (V, E)$ measures the extent to which $G$ admits a community partition with more internal edges than expected under a degree-preserving null model. If $m = |E| = 0$, we set $q^*(G) = 0$. If $m > 0$, the modularity of a vertex partition $\mathcal{A}$ of $V$ is
+\[
+q_{\mathcal{A}}(G) := \frac{1}{m}\sum_{A \in \mathcal{A}} e_G(A) - \frac{1}{4m^2}\sum_{A \in \mathcal{A}} \vol_G(A)^2,
+\]
+where $e_G(A)$ is the number of edges with both endpoints in $A$ and $\vol_G(A) := \sum_{v \in A} d_G(v)$ is the volume of $A$. The modularity of $G$ is $q^*(G) := \max_{\mathcal{A}} q_{\mathcal{A}}(G) \in [0, 1)$.
+
+Complete graphs $K_n$ and complete multipartite graphs are well known to have modularity zero~\cite{Brandes2008,McDiarmidSkerman2026}. In their recent paper in \emph{The Electronic Journal of Combinatorics}, McDiarmid and Skerman~\cite{McDiarmidSkerman2026} studied how robustly a graph can remain at modularity zero under edge modifications. For a graph $H$, let $\delta^-(H)$ (resp.\ $\delta^+(H)$, $\delta(H)$) denote the minimum number of edge deletions (resp.\ edge additions, arbitrary edge edits) needed to obtain a graph $H'$ on the same vertex set with $q^*(H') > 0$ (with value $\infty$ if no such $H'$ exists, e.g., when $|V| \le 3$).
+
+McDiarmid and Skerman proved~\cite[Theorem~1]{McDiarmidSkerman2026} that for all $n \ge 4$,
+\[
+\delta(K_n) = \delta^-(K_n) = \left\lfloor \frac{n}{2} \right\rfloor + 1,
+\]
+and determined $\delta^-(K_{s,t})$, $\delta^+(K_{s,t})$, and $\delta(K_{s,t})$ for all complete bipartite graphs~\cite[Theorem~3]{McDiarmidSkerman2026}. Motivated by these results, they posed the following open problem~\cite[Question~4]{McDiarmidSkerman2026}:
+
+\begin{quote}
+\textbf{Question 4 (McDiarmid--Skerman~\cite{McDiarmidSkerman2026}).} \emph{Is it true that, for each graph $H$ with $n \ge 4$ vertices, we have $\delta(H) \le \delta(K_n)$?}
+\end{quote}
+
+\subsection{Contributions and Prior-Work Attribution}
+
+We state clearly what is due to prior work and what is established in this paper:
+\begin{itemize}
+\item \textbf{Prior work (McDiarmid--Skerman~\cite{McDiarmidSkerman2026}).} McDiarmid and Skerman proved $\delta(K_n) = \delta^-(K_n) = \lfloor n/2 \rfloor + 1$ for $n \ge 4$ (Theorem~1), characterized the extremal graphs for $K_n$ (Proposition~2), resolved all complete bipartite graphs $K_{s,t}$ (Theorem~3), and posed Question~4.
+\item \textbf{New results in this paper.}
+  \begin{enumerate}
+  \item \emph{Affirmative resolution of Question~4} (Theorem~\ref{thm:main}): Every simple graph $H$ on $n \ge 4$ vertices satisfies $\delta(H) \le \lfloor n/2 \rfloor + 1 = \delta(K_n)$.
+  \item \emph{Stronger pure-deletion bound} (Theorem~\ref{thm:pure-deletion}): Every simple graph $H$ on $n \ge 5$ vertices with no isolated vertices and at most one vertex of degree~$1$ (in particular, every graph with minimum degree at least~$2$) satisfies the stronger pure-deletion bound $\delta^-(H) \le \lfloor n/2 \rfloor + 1$.
+  \item \emph{Exact balanced-cut double-counting identity} (Theorem~\ref{thm:double-count}): An exact integer identity relating the sum of $k$-edge deletion scores over all balanced cuts $|A| = \lceil n/2 \rceil$ to the concave degree functional $\sum_{v \in V} d_v(2k - d_v)$.
+  \item \emph{Machine-checked Lean~4 formalization} (Section~\ref{sec:lean}): All twelve main theorems are formalized and verified in Lean~4 with zero \texttt{sorry}s, zero warnings, and standard axioms only.
+  \end{enumerate}
+\end{itemize}
+
+\section{Two-Partition Modularity and Cut-Deletion Identity}
+
+Throughout, let $G = (V, E)$ be a finite simple graph with $n = |V|$ vertices and $m = |E|$ edges. For any subset $A \subseteq V$, let $A^c := V \setminus A$, let $e_G(A, A^c)$ denote the number of edges with one endpoint in $A$ and one in $A^c$, and define the integer score
+\[
+f(G, A) := \vol_G(A)\vol_G(A^c) - 2m\, e_G(A, A^c).
+\]
+
+\begin{lemma}[Two-Partition Modularity Criterion]\label{lem:2part}
+For any finite simple graph $G$ and any $A \subseteq V$,
+\[
+q_{\{A, A^c\}}(G) > 0 \iff f(G, A) > 0.
+\]
+In particular, if $f(G, A) > 0$ for some $A \subseteq V$, then $q^*(G) > 0$. Moreover, if $e_G(A, A^c) = 0$ with $\vol_G(A) > 0$ and $\vol_G(A^c) > 0$, then $q^*(G) > 0$.
+\end{lemma}
+
+\begin{proof}
+If $m = 0$, both sides are false since $q_{\{A, A^c\}}(G) = 0$ and $f(G, A) = 0$. For $m > 0$, we have $e_G(A) + e_G(A^c) = m - e_G(A, A^c)$ and $\vol_G(A) + \vol_G(A^c) = 2m$, so $\vol_G(A)^2 + \vol_G(A^c)^2 = 4m^2 - 2\vol_G(A)\vol_G(A^c)$. Substituting into the definition of $q_{\{A, A^c\}}(G)$ yields
+\[
+q_{\{A, A^c\}}(G)
+= \frac{m - e_G(A, A^c)}{m} - \frac{4m^2 - 2\vol_G(A)\vol_G(A^c)}{4m^2}
+= \frac{2\vol_G(A)\vol_G(A^c) - 4m\, e_G(A, A^c)}{4m^2}
+= \frac{f(G, A)}{2m^2}.
+\]
+Since $2m^2 > 0$, $q_{\{A, A^c\}}(G) > 0 \iff f(G, A) > 0$. The remaining claims follow immediately.
+\end{proof}
+
+\begin{lemma}[Exact Cut-Deletion Update]\label{lem:delete-update}
+Let $A \subseteq V$ and let $F \subseteq E_G(A, A^c)$ be any subset of $k = |F|$ crossing edges. Write $H := G - F$. Then
+\[
+f(H, A) = f(G, A) + k\bigl(2 e_G(A, A^c) - k\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Deleting $k$ edges from $E_G(A, A^c)$ decreases each of $m$, $e_G(A, A^c)$, $\vol_G(A)$, and $\vol_G(A^c)$ by exactly $k$. Using $\vol_G(A) + \vol_G(A^c) = 2m$, we compute
+\begin{align*}
+f(H, A)
+&= (\vol_G(A) - k)(\vol_G(A^c) - k) - 2(m - k)(e_G(A, A^c) - k) \\
+&= \bigl(\vol_G(A)\vol_G(A^c) - 2mk + k^2\bigr) - \bigl(2m\,e_G(A, A^c) - 2(m + e_G(A, A^c))k + 2k^2\bigr) \\
+&= f(G, A) + k\bigl(2 e_G(A, A^c) - k\bigr). \qedhere
+\end{align*}
+\end{proof}
+
+\section{Balanced-Cut Double Counting and Pure Deletion Bound}
+
+We now average the shifted score $f(G, A) + k(2e_G(A, A^c) - k)$ over all $a$-element subsets $A \subseteq V$ without any floating-point or rational denominators.
+
+\begin{theorem}[Balanced-Cut Double-Counting Identity]\label{thm:double-count}
+Let $G = (V, E)$ be a simple graph on $n \ge 2$ vertices, let $1 \le a \le n - 1$, let $b := n - a$, and let $k \in \N$. Then
+\begin{align*}
+&a b \sum_{\substack{A \subseteq V \\ |A| = a}}
+  \Bigl(f(G, A) + k\bigl(2 e_G(A, A^c) - k\bigr)\Bigr) \\
+&\qquad = \binom{n-2}{a-1}\left(a b \sum_{v \in V} d_G(v)\bigl(2k - d_G(v)\bigr) - n(n-1)k^2\right).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+For any ordered pair of distinct vertices $(u, v) \in V^2$, the number of $a$-element subsets $A \subseteq V$ satisfying $u \in A$ and $v \notin A$ is $\binom{n-2}{a-1}$ (obtained by choosing the remaining $a-1$ elements of $A$ from $V \setminus \{u, v\}$).
+
+Summing $e_G(A, A^c) = \sum_{u \in V} \sum_{v \in N_G(u)} \mathbf{1}[u \in A, v \notin A]$ over all $A \in \binom{V}{a}$ and interchanging sums gives
+\[
+\sum_{|A| = a} e_G(A, A^c) = \binom{n-2}{a-1} \sum_{u \in V} d_G(u) = 2m \binom{n-2}{a-1}.
+\]
+Similarly, expanding $\vol_G(A)\vol_G(A^c) = \sum_{u \neq v} d_G(u) d_G(v)\mathbf{1}[u \in A, v \notin A]$ and interchanging sums gives
+\[
+\sum_{|A| = a} \vol_G(A)\vol_G(A^c)
+= \binom{n-2}{a-1} \sum_{u \neq v} d_G(u) d_G(v)
+= \binom{n-2}{a-1}\left(4m^2 - \sum_{v \in V} d_G(v)^2\right).
+\]
+Combining these two identities, the $4m^2$ terms cancel identically:
+\begin{align*}
+\sum_{|A|=a} \Bigl(f(G, A) + k\bigl(2 e_G(A, A^c) - k\bigr)\Bigr)
+&= \binom{n-2}{a-1}\left(4km - \sum_{v \in V} d_G(v)^2\right) - \binom{n}{a} k^2 \\
+&= \binom{n-2}{a-1} \sum_{v \in V} d_G(v)\bigl(2k - d_G(v)\bigr) - \binom{n}{a} k^2.
+\end{align*}
+Finally, multiplying both sides by $a b$ and substituting the binomial identity $a(n-a)\binom{n}{a} = n(n-1)\binom{n-2}{a-1}$ yields the theorem.
+\end{proof}
+
+\begin{lemma}[Degree-Sum Lower Bound]\label{lem:deg-sum}
+Let $G$ be a simple graph on $n \ge 5$ vertices with no isolated vertices ($d_G(v) \ge 1$ for all $v \in V$) and at most one vertex of degree~$1$. Set $b := \lfloor n/2 \rfloor$, $a := n - b = \lceil n/2 \rceil$, and $k := b + 1$. Then
+\[
+a b \sum_{v \in V} d_G(v)\bigl(2k - d_G(v)\bigr) > n(n - 1)k^2.
+\]
+\end{lemma}
+
+\begin{proof}
+For any integer $d$ with $2 \le d \le n - 1$, we have $d \le 2b$, so $(d - 2)(2b - d) \ge 0$, which rearranges to
+\[
+d(2k - d) = d(2b + 2 - d) = 4b + (d - 2)(2b - d) \ge 4b.
+\]
+A vertex of degree~$1$ contributes $1 \cdot (2k - 1) = 2b + 1 < 4b$ (since $b \ge 2$). Since at most one vertex has degree~$1$ and the remaining at least $n - 1$ vertices have degree in $[2, n-1]$, we obtain
+\[
+\sum_{v \in V} d_G(v)\bigl(2k - d_G(v)\bigr) \ge (2b + 1) + 4b(n - 1).
+\]
+We now verify $ab\bigl((2b+1) + 4b(n-1)\bigr) > n(n-1)k^2$ by parity of $n$:
+\begin{itemize}
+\item If $n = 2m$ ($m \ge 3$), then $a = b = m$ and $k = m + 1$, so
+\[
+m^2\bigl(2m + 1 + 4m(2m - 1)\bigr) - 2m(2m - 1)(m + 1)^2 = m\bigl(4m^2(m - 2) + m + 2\bigr) > 0.
+\]
+\item If $n = 2m + 1$ ($m \ge 2$), then $a = m + 1$, $b = m$, and $k = m + 1$, so
+\[
+(m + 1)m\bigl(2m + 1 + 8m^2\bigr) - (2m + 1)(2m)(m + 1)^2 = m(m + 1)\bigl(4m(m - 1) - 1\bigr) > 0.
+\]
+\end{itemize}
+This completes the proof.
+\end{proof}
+
+\begin{theorem}[Stronger Pure-Deletion Bound]\label{thm:pure-deletion}
+Let $G$ be a simple graph on $n \ge 5$ vertices with no isolated vertices and at most one vertex of degree~$1$. Then $\delta^-(G) \le \lfloor n/2 \rfloor + 1$; that is, $G$ contains a spanning subgraph $H \subseteq G$ with $q^*(H) > 0$ obtained by deleting at most $\lfloor n/2 \rfloor + 1$ edges.
+\end{theorem}
+
+\begin{proof}
+Set $b := \lfloor n/2 \rfloor$, $a := n - b$, and $k := b + 1$. Since $n \ge 5$, we have $a \ge 3$, $b \ge 2$, and $\binom{n-2}{a-1} > 0$. By Theorem~\ref{thm:double-count} and Lemma~\ref{lem:deg-sum},
+\[
+\sum_{|A| = a} \Bigl(f(G, A) + k\bigl(2 e_G(A, A^c) - k\bigr)\Bigr) > 0,
+\]
+so there exists a subset $A \subseteq V$ with $|A| = a$ such that $f(G, A) + k(2 e_G(A, A^c) - k) > 0$.
+
+\emph{Case 1: $e_G(A, A^c) \ge k$.} Choose any $k$-edge subset $F \subseteq E_G(A, A^c)$ and set $H := G - F$. By Lemma~\ref{lem:delete-update},
+\[
+f(H, A) = f(G, A) + k\bigl(2 e_G(A, A^c) - k\bigr) > 0,
+\]
+so $q^*(H) > 0$ by Lemma~\ref{lem:2part}, with $|F| = k = \lfloor n/2 \rfloor + 1$ edge deletions.
+
+\emph{Case 2: $e_G(A, A^c) \le b$.} Set $F := E_G(A, A^c)$ and $H := G - F$, deleting at most $b < \lfloor n/2 \rfloor + 1$ edges. Then $e_H(A, A^c) = 0$. For any $X \in \{A, A^c\}$, we have $|X| \ge b \ge 2$ and at most one vertex of $X$ has degree~$1$ in $G$, while all other vertices have degree at least~$2$. Thus
+\[
+\vol_G(X) \ge 2|X| - 1 \ge 2b - 1 > b \ge e_G(A, A^c).
+\]
+Hence both $A$ and $A^c$ must contain at least one internal edge of $G$ (otherwise $\vol_G(X) = e_G(A, A^c)$, a contradiction). These internal edges survive in $H$, so $\vol_H(A) > 0$ and $\vol_H(A^c) > 0$. By Lemma~\ref{lem:2part}, $q^*(H) > 0$.
+\end{proof}
+
+\section{Resolution of McDiarmid and Skerman's Question 4}
+
+To handle the remaining cases ($n = 4$, isolated vertices, and graphs with at least two leaves), we record two elementary lemmas.
+
+\begin{lemma}[Base Case $n = 4$]\label{lem:n4}
+Every simple graph $G$ on $4$ vertices satisfies $\delta(G) \le 3 = \delta(K_4)$.
+\end{lemma}
+
+\begin{proof}
+The $6$ edges of $K_4$ partition into three pairwise edge-disjoint perfect matchings $M_1, M_2, M_3$, each isomorphic to $2K_2$ and hence having $q^*(2K_2) = 1/2 > 0$ by Lemma~\ref{lem:2part}. For each $i \in \{1, 2, 3\}$,
+\[
+|E(G) \triangle M_i| = |E(G)| + 2 - 2|E(G) \cap M_i|.
+\]
+Summing over $i = 1, 2, 3$ yields $\sum_{i=1}^3 |E(G) \triangle M_i| = |E(G)| + 6$. If $|E(G)| \le 5$, then this sum is at most $11$, so at least one $M_i$ satisfies $|E(G) \triangle M_i| \le 3$. If $|E(G)| = 6$ (i.e., $G = K_4$), deleting $3$ edges to leave the path $P_4$ on vertices $v_0, v_1, v_2, v_3$ gives $f(P_4, \{v_0, v_1\}) = 3 \cdot 3 - 2 \cdot 3 \cdot 1 = 3 > 0$, so $q^*(P_4) > 0$.
+\end{proof}
+
+\begin{lemma}[Graphs with at Least Two Degree-$1$ Vertices]\label{lem:two-leaves}
+Every simple graph $G$ on $n \ge 4$ vertices having at least two vertices of degree~$1$ satisfies $\delta(G) \le 3$.
+\end{lemma}
+
+\begin{proof}
+Let $u \neq w$ be two vertices of degree~$1$, with unique neighbors $x$ and $y$, respectively.
+\begin{itemize}
+\item If $uw \in E(G)$, then $\{u, w\}$ is an isolated $K_2$ component. If $V \setminus \{u, w\}$ contains at least one edge, then $q^*(G) > 0$ by Lemma~\ref{lem:2part} ($\delta(G) = 0$). Otherwise $E(G) = \{uw\}$, and adding one edge inside $V \setminus \{u, w\}$ (which has size $n - 2 \ge 2$) produces $2K_2$ in $1$ edit.
+\item If $uw \notin E(G)$, suppose first that $G$ has an edge $e_0$ with $u, w \notin e_0$. Deleting $ux$ and $wy$ and adding $uw$ (at most $3$ edits) makes $\{u, w\}$ an isolated $K_2$ component while preserving $e_0$ in $V \setminus \{u, w\}$, giving $q^*(H) > 0$. Otherwise $E(G) = \{ux, wy\}$. If $x \neq y$, then $G$ is already $2K_2$ ($\delta(G) = 0$). If $x = y$, pick $z \in V \setminus \{u, w, x\}$ (which exists since $n \ge 4$), delete $ux$, and add $uz$ ($2$ edits) to obtain $2K_2$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Affirmative Resolution of Question 4]\label{thm:main}
+For every integer $n \ge 4$ and every simple graph $G$ on $n$ vertices,
+\[
+\delta(G) \le \left\lfloor \frac{n}{2} \right\rfloor + 1 = \delta(K_n).
+\]
+\end{theorem}
+
+\begin{proof}
+We proceed by strong induction on $n \ge 4$. The base case $n = 4$ is Lemma~\ref{lem:n4}. Now assume $n \ge 5$ and the claim holds for $n - 1$.
+\begin{itemize}
+\item \emph{Case 1: $G$ has an isolated vertex $u$.} By the induction hypothesis applied to $G - u$ on $n - 1 \ge 4$ vertices, there is a graph $H_0$ on $V \setminus \{u\}$ with $q^*(H_0) > 0$ at edit distance at most $\lfloor (n-1)/2 \rfloor + 1 \le \lfloor n/2 \rfloor + 1$ from $G - u$. Adding $u$ back as an isolated vertex gives $H := H_0 \sqcup \{u\}$ with the same edit distance from $G$ and $q^*(H) \ge q^*(H_0) > 0$.
+\item \emph{Case 2: $G$ has at least two vertices of degree~$1$.} By Lemma~\ref{lem:two-leaves}, $\delta(G) \le 3 \le \lfloor n/2 \rfloor + 1$.
+\item \emph{Case 3: $G$ has no isolated vertices and at most one vertex of degree~$1$.} By Theorem~\ref{thm:pure-deletion}, $\delta(G) \le \delta^-(G) \le \lfloor n/2 \rfloor + 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Lean 4 Formalization}\label{sec:lean}
+
+The complete proof has been formalized in Lean~4 (\texttt{leanprover/lean4:v4.33.1}) using Mathlib's \texttt{SimpleGraph} library in the module \texttt{ModularityEditDistance.lean} (under \texttt{FormalConjectures/}). The file builds via \texttt{lake build} with zero errors, zero warnings, zero \texttt{sorry}s, and zero \texttt{native\_decide} calls; \texttt{\#print axioms} confirms that all twelve main theorems depend strictly on the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\ttfamily}l l@{}}
+\toprule
+\normalfont\textbf{Lean 4 Declaration} & \textbf{Paper Result} \\
+\midrule
+twoPartMod\_pos\_iff & Lemma~\ref{lem:2part} (2-partition criterion) \\
+posMod\_of\_zero\_cut & Lemma~\ref{lem:2part} (zero-cut sufficiency) \\
+delete\_cut\_edges\_score & Lemma~\ref{lem:delete-update} (cut-deletion update) \\
+sum\_cutEdges\_balanced & Theorem~\ref{thm:double-count} (cut-edge sum) \\
+sum\_vol\_mul\_balanced & Theorem~\ref{thm:double-count} (volume-product sum) \\
+balanced\_cut\_double\_count & Theorem~\ref{thm:double-count} (master double count) \\
+degree\_sum\_bound\_at\_most\_one\_leaf & Lemma~\ref{lem:deg-sum} (degree-sum inequality) \\
+pure\_deletion\_bound\_at\_most\_one\_leaf & Theorem~\ref{thm:pure-deletion} (pure-deletion bound) \\
+twoK2\_posMod & Lemma~\ref{lem:n4} ($2K_2$ positivity) \\
+modularity\_edit\_bound\_four & Lemma~\ref{lem:n4} (base case $n = 4$) \\
+two\_leaves\_edit\_bound & Lemma~\ref{lem:two-leaves} ($\ge 2$ degree-$1$ vertices) \\
+mcDiarmid\_skerman\_question\_4 & Theorem~\ref{thm:main} (Question~4 resolution) \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the twelve Lean~4 theorems in \texttt{ModularityEditDistance.lean} and the results of this paper.}
+\label{tab:lean-map}
+\end{table}
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Brandes2008}
+U.~Brandes, D.~Delling, M.~Gaertler, R.~G\"orke, M.~Hoefer, Z.~Nikoloski, and D.~Wagner, \emph{On modularity clustering}, IEEE Trans.\ Knowledge Data Eng.\ \textbf{20}(2) (2008), 172--188.
+
+\bibitem{McDiarmidSkerman2026}
+C.~McDiarmid and F.~Skerman, \emph{On graphs with modularity zero or near-zero}, Electron.\ J.\ Combin.\ \textbf{33}(3) (2026), \#P3.51, \url{https://doi.org/10.37236/12644} (preprint arXiv:2311.06875).
+
+\bibitem{NewmanGirvan2004}
+M.~E.~J.~Newman and M.~Girvan, \emph{Finding and evaluating community structure in networks}, Phys.\ Rev.\ E \textbf{69}(2) (2004), 026113.
+
+\end{thebibliography}
+
+\end{document}

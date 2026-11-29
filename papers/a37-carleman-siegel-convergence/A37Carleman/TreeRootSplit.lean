@@ -121,8 +121,7 @@ theorem degreeTreeTerm_node (lam : Fin N → ℂ)
   rw [hsum]
   simp only [Matrix.mul_apply, Matrix.kroneckerMap_apply, hleft, hright]
   simp_rw [degreeTreeTerm_apply_of_nodes lam F l hL,
-    degreeTreeTerm_apply_of_nodes lam F q hR]
-  rfl
+    degreeTreeTerm_apply_of_nodes lam F q hR] <;> rfl
 
 /-- Elementary finite distributivity used to sum independent child trees. -/
 theorem sum_child_tree_products {A B Q : Type*} [Fintype Q]
@@ -164,8 +163,7 @@ theorem treeCoefficient_step (lam : Fin N → ℂ)
   change _ = -(∑ r : Fin (n + 1), ∑ p : Fin N × Fin N, F i p *
     ((treeCoefficient lam F (r.val + 1)) p.1 (leftSplitWord r w) *
      (treeCoefficient lam F (n + 1 - r.val)) p.2 (rightSplitWord r w))) / d
-  rw [Finset.sum_div]
-  simp only [← Finset.sum_neg_distrib]
+  rw [← Finset.sum_neg_distrib, Finset.sum_div]
   apply Finset.sum_congr rfl
   intro r _
   let S := BinaryTree.treesOfNumNodesEq r.val

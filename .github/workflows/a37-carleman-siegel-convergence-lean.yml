@@ -96,6 +96,9 @@ jobs:
               "inverseCoefficient_rec",
               "inverseCoefficient_majorant",
               "concreteInverseBlock_norm_le",
+              "compositionBlock_zero_of_lt",
+              "compositionBlock_one_apply",
+              "truncatedForwardMatrix_first",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -162,6 +165,9 @@ jobs:
               "inverseCoefficient_rec",
               "inverseCoefficient_majorant",
               "concreteInverseBlock_norm_le",
+              "compositionBlock_zero_of_lt",
+              "compositionBlock_one_apply",
+              "truncatedForwardMatrix_first",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

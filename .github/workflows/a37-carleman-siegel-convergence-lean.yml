@@ -108,6 +108,8 @@ jobs:
               "spectralDifference_psiEntry",
               "spectralDifference_forest_cons",
               "spectralDifference_psiOne",
+              "factorizedPropagatorBlock_norm_le",
+              "concrete_factorized_integral_bound",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -186,6 +188,8 @@ jobs:
               "spectralDifference_psiEntry",
               "spectralDifference_forest_cons",
               "spectralDifference_psiOne",
+              "factorizedPropagatorBlock_norm_le",
+              "concrete_factorized_integral_bound",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

@@ -23,14 +23,7 @@ jobs:
           set -euo pipefail
           id='1MRvDZqiL32lRzppcjc164r3IVGeNqnPR'
           archive=/tmp/flatten-ppositions-lean.zip
-          curl -fsSL --retry 3 -c /tmp/gdrive-cookies "https://drive.google.com/uc?export=download&id=$id" -o /tmp/gdrive-response
-          if ! unzip -tq /tmp/gdrive-response >/dev/null 2>&1; then
-            token="$(grep -oE 'confirm=[0-9A-Za-z_-]+' /tmp/gdrive-response | head -n1 | cut -d= -f2 || true)"
-            test -n "$token"
-            curl -fsSL --retry 3 -b /tmp/gdrive-cookies "https://drive.google.com/uc?export=download&confirm=$token&id=$id" -o "$archive"
-          else
-            cp /tmp/gdrive-response "$archive"
-          fi
+          curl -fsSL --retry 3 "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" -o "$archive"
           test -s "$archive"
           echo '2d54554e27ff4c91e72be03302bdf0019eb20d6fc9134d3fb6e892e71c635774  '"$archive" | sha256sum -c -
           unzip -tq "$archive"

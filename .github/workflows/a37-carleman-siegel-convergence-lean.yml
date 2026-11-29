@@ -73,6 +73,9 @@ jobs:
               "topDegreeDefect_eq_block",
               "assignedWeightedTreeOp_entry_bound",
               "assignedWeightedTreeOp_opNorm_le",
+              "treeChoices_card",
+              "weightedTreeOp_sum_choices",
+              "weightedTreeOp_colSparse_norm_le",
           ]
           lines = ["import A37Carleman"]
           for t in theorems:
@@ -116,6 +119,9 @@ jobs:
               "topDegreeDefect_eq_block",
               "assignedWeightedTreeOp_entry_bound",
               "assignedWeightedTreeOp_opNorm_le",
+              "treeChoices_card",
+              "weightedTreeOp_sum_choices",
+              "weightedTreeOp_colSparse_norm_le",
           ]
           for theorem in theorems:
               name = "A37Carleman." + theorem

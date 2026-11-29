@@ -21,15 +21,34 @@ jobs:
         working-directory: papers/a37-carleman-siegel-convergence
     steps:
       - uses: actions/checkout@v4
-      - name: Install elan
+      - name: Restore Lean toolchain
+        id: lean-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: a37-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('papers/a37-carleman-siegel-convergence/lean-toolchain') }}
+      - name: Install elan and select toolchain
         run: |
-          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Restore pinned Mathlib dependencies
+        id: mathlib-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            papers/a37-carleman-siegel-convergence/.lake/packages
+            papers/a37-carleman-siegel-convergence/lake-manifest.json
+          key: a37-mathlib-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('papers/a37-carleman-siegel-convergence/lean-toolchain', 'papers/a37-carleman-siegel-convergence/lakefile.toml', 'papers/a37-carleman-siegel-convergence/lake-manifest.json') }}
       - name: Resolve dependencies
         run: |
           lean --version
-          lake update
-          lake exe cache get
+          if [ "${{ steps.mathlib-cache.outputs.cache-hit }}" != "true" ] || [ ! -f lake-manifest.json ]; then
+            lake update
+            lake exe cache get
+          fi
       - name: Reject unfinished proofs and custom axioms
         run: |
           if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' A37Carleman.lean A37Carleman/*.lean; then

@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**34 research paper directories · [7 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**35 research paper directories · [7 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Original research
 
@@ -69,6 +69,12 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 | [Flatten P-position enumeration](papers/flatten-ppositions/) | Exact counts for all and fixed-part-count P-positions; fixed-$k$ limits $L_k=c_{k+1}^{k-1}$, super-exponential decay, and global $O(1/n)$ density bound | Provisional for Q1a–Q1e and their Lean formalization; Hida's P-position criterion (Theorem 1) and the $k=2$ limit (Corollary 2) are credited to Hida, *INTEGERS* 26 (2026) #G6 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/flatten-ppositions-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/flatten-ppositions-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/flatten-ppositions-lean.yml) | — |
 
 | [Full character spectra of projective systems](papers/rfcs-projective-systems/) | Complete resolution of Li–Li–Luo Conjecture 1 / Problem 5.1 (arXiv:2610.42006v1, 2026-10-30); sharp boosted covering bound over arbitrary fields | Provisional (mathematical proof and Lean formalization); finite-field sufficiency, Alderson's r=1 theorem, and the original special and conditional cases credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/rfcs-projective-systems-v1.0.0) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/november-30-research-lean.yml) — five main theorems; [independent Lean replay and axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46440250286/job/141923028602) | — |
+
+### Number theory
+
+| Paper | Main result | Priority | Release | Lean verification | Zenodo DOI |
+| --- | --- | --- | --- | --- | --- |
+| [Off-line Artin holomorphy, CM-core rigidity, and $\mathrm{PSL}_2(\mathbb{F}_q)$ zero multiplicities](papers/erh-off-line-artin-monomial-cones/) | CM-core meromorphic rigidity for non-CM Dedekind zeta functions, quotients, and Hecke $L$-functions; unconditional off-line Artin holomorphy for $S_5$, $S_5\times A$, and $8/11$ of $S_6$; strict monomial $L^2$-bound with $\mathcal{C}_{\mathrm{cyc}}^+$ counterexample; complete CFSG-free characteristic trichotomy for $\mathrm{PSL}_2(\mathbb{F}_q)$ and universal degree-$4$ minimal Heilbronn characters $\Theta_p$ ($p \ge 11$) | Provisional (no prior proof found); Alpöge–Claude (2026), Axiom Math (`2611.01389v1`), Baiying Liu (`2611.01371`), Foote–Murty (1989), Foote–Wales (1990), Rhoades (1993), Booker (2006), Ginsberg (2011, 2013), and Foote–Ginsberg–Murty (2015) credited; AI-assisted research | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/erh-off-line-artin-monomial-cones-v1.0.0) | — (pure mathematical proof; standalone Python verification and 9-point audit) | — |
 
 ## November 30 research imports
 

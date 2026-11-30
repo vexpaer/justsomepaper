@@ -1,5 +1,7 @@
 # Chromatic-Choosable Graphs That Are Not Weakly Enumeratively Chromatic-Choosable for Every Chromatic Number
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24670768.svg)](https://doi.org/10.5281/zenodo.24670768)
+
 **Author:** Ximing Wang (`vexpaer@gmail.com`)
 **Date:** November 2026
 
@@ -40,3 +42,7 @@ The CI run uploads the generated axiom report as the workflow artifact `enumerat
 The repository workflow builds the module against the pinned Mathlib snapshot used by the collection and audits the principal theorems listed above. The allowed foundational axioms are `propext`, `Classical.choice`, and `Quot.sound`. See [Enumerative chromatic choosability Lean CI](../../.github/workflows/enumerative-chromatic-choosability-lean.yml).
 
 The release [enumerative-chromatic-choosability-v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/enumerative-chromatic-choosability-v1.0.0) is intended to contain the PDF, TeX source, and a Lean source/toolchain ZIP.
+
+## Citation
+
+Wang, Ximing (2026). *Chromatic-Choosable Graphs That Are Not Weakly Enumeratively Chromatic-Choosable for Every Chromatic Number* (Version 1.0.0) [Preprint]. Zenodo. [10.5281/zenodo.24670768](https://doi.org/10.5281/zenodo.24670768). See [CITATION.cff](CITATION.cff) for machine-readable citation metadata. The [concept DOI](https://doi.org/10.5281/zenodo.24670767) resolves to the latest archived version.

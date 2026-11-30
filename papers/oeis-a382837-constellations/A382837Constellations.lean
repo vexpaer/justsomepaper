@@ -175,8 +175,8 @@ theorem mul_sub_alternatingDivisorSum_ge {k p : ℕ} (hk : 2 ≤ k) (hp : p.Prim
           · have : p = 1 := List.mem_singleton.mp h
             exact False.elim (hp.ne_one this)
         have hchi : alternatingDivisorSum k = (k : ℤ) - 1 := by
-          simp only [alternatingDivisorSum, hL_eq, htail_eq, hrest_eq, hd1_eq,
-            List.map_cons, List.map_nil, altSum, sub_zero]
+          change altSum (L.map Int.ofNat) = (k : ℤ) - 1
+          rw [hL_eq, htail_eq, hrest_eq, hd1_eq]
           rfl
         rw [hchi, hp_eq_k]
         have hk_int : (2 : ℤ) ≤ (k : ℤ) := by exact_mod_cast hk
@@ -250,13 +250,19 @@ theorem mul_sub_alternatingDivisorSum_ge {k p : ℕ} (hk : 2 ≤ k) (hp : p.Prim
             _ = k := Nat.div_mul_cancel hd2_dvd
         -- Apply `altSum_le_three` and `altSum_le_head`.
         have hchi_le_k : alternatingDivisorSum k ≤ (k : ℤ) := by
-          unfold alternatingDivisorSum
-          rw [hL_full] at hL_int_pair hL_int_nonneg ⊢
-          exact altSum_le_head hL_int_pair hL_int_nonneg
+          change altSum (L.map Int.ofNat) ≤ (k : ℤ)
+          rw [hL_full]
+          have hpair := hL_int_pair
+          have hnonneg := hL_int_nonneg
+          rw [hL_full] at hpair hnonneg
+          exact altSum_le_head hpair hnonneg
         have hchi_le3 : alternatingDivisorSum k ≤ (k : ℤ) - (d1 : ℤ) + (d2 : ℤ) := by
-          unfold alternatingDivisorSum
-          rw [hL_full] at hL_int_pair hL_int_nonneg ⊢
-          exact altSum_le_three hL_int_pair hL_int_nonneg
+          change altSum (L.map Int.ofNat) ≤ (k : ℤ) - (d1 : ℤ) + (d2 : ℤ)
+          rw [hL_full]
+          have hpair := hL_int_pair
+          have hnonneg := hL_int_nonneg
+          rw [hL_full] at hpair hnonneg
+          exact altSum_le_three hpair hnonneg
         -- Combine in `ℤ`.
         have hqd1_z : (q : ℤ) * (d1 : ℤ) = (k : ℤ) := by exact_mod_cast hqd1_eq_k
         have hq1d2_z : ((q : ℤ) + 1) * (d2 : ℤ) ≤ (k : ℤ) := by exact_mod_cast hq1d2_le_k
@@ -298,9 +304,10 @@ lemma totient_mul_le (M q : ℕ) : Nat.totient (M * q) ≤ Nat.totient M * q := 
       change (x % M, x / M) ∈ ((Finset.range M).filter (Nat.Coprime M)) ×ˢ (Finset.range q)
       rw [Finset.mem_filter, Finset.mem_range] at hx
       rw [Finset.mem_product, Finset.mem_filter, Finset.mem_range, Finset.mem_range]
-      refine ⟨⟨Nat.mod_lt x hM_pos, ?_⟩, Nat.div_lt_of_lt_mul (by rwa [mul_comm])⟩
+      refine ⟨⟨Nat.mod_lt x hM_pos, ?_⟩, Nat.div_lt_of_lt_mul (by simpa [Nat.mul_comm] using hx.1)⟩
       have hcopM : Nat.Coprime M x := hx.2.coprime_mul_right
-      exact (Nat.coprime_mod_left_iff.mpr hcopM.symm).symm
+      rw [Nat.Coprime, Nat.gcd_comm M, ← Nat.gcd_rec]
+      exact hcopM
     · intro x _ y _ hxy
       simp only [Prod.mk.injEq] at hxy
       have hx' := Nat.mod_add_div x M
@@ -360,19 +367,19 @@ lemma harmonic_two_pow_ge (j : ℕ) :
   | succ j ih =>
     have hpow : 2 ^ j ≤ 2 ^ (j + 1) := Nat.pow_le_pow_right (by norm_num) (Nat.le_succ j)
     have hsplit : Finset.Icc 1 (2 ^ (j + 1)) =
-        Finset.Icc 1 (2 ^ j) ∪ Finset.Icc (2 ^ j + 1) (2 ^ (j + 1)) := by
+        Finset.Icc 1 (2 ^ j) ∪ Finset.Icc (2 ^ j + 1 : ℕ) (2 ^ (j + 1)) := by
       ext x
       simp only [Finset.mem_Icc, Finset.mem_union]
       have : 1 ≤ 2 ^ j := Nat.one_le_pow j 2 (by norm_num)
       omega
-    have hdisj : Disjoint (Finset.Icc 1 (2 ^ j)) (Finset.Icc (2 ^ j + 1) (2 ^ (j + 1))) := by
+    have hdisj : Disjoint (Finset.Icc 1 (2 ^ j)) (Finset.Icc (2 ^ j + 1 : ℕ) (2 ^ (j + 1))) := by
       rw [Finset.disjoint_left]
       intro x hx1 hx2
       simp only [Finset.mem_Icc] at hx1 hx2
       omega
     rw [hsplit, Finset.sum_union hdisj]
-    have htail : (1 : ℚ) / 2 ≤ ∑ m ∈ Finset.Icc (2 ^ j + 1) (2 ^ (j + 1)), (1 : ℚ) / (m : ℚ) := by
-      have hle : ∀ m ∈ Finset.Icc (2 ^ j + 1) (2 ^ (j + 1)),
+    have htail : (1 : ℚ) / 2 ≤ ∑ m ∈ Finset.Icc (2 ^ j + 1 : ℕ) (2 ^ (j + 1)), (1 : ℚ) / (m : ℚ) := by
+      have hle : ∀ m ∈ Finset.Icc (2 ^ j + 1 : ℕ) (2 ^ (j + 1)),
           (1 : ℚ) / (2 ^ (j + 1) : ℚ) ≤ (1 : ℚ) / (m : ℚ) := by
         intro m hm
         simp only [Finset.mem_Icc] at hm
@@ -382,15 +389,15 @@ lemma harmonic_two_pow_ge (j : ℕ) :
       calc (1 : ℚ) / 2
           = (2 ^ j : ℚ) * ((1 : ℚ) / (2 ^ (j + 1) : ℚ)) := by
             rw [pow_succ]; field_simp
-        _ = ∑ _m ∈ Finset.Icc (2 ^ j + 1) (2 ^ (j + 1)), (1 : ℚ) / (2 ^ (j + 1) : ℚ) := by
+        _ = ∑ _m ∈ Finset.Icc (2 ^ j + 1 : ℕ) (2 ^ (j + 1)), (1 : ℚ) / (2 ^ (j + 1) : ℚ) := by
             rw [Finset.sum_const, nsmul_eq_mul]
-            have hcard : (Finset.Icc (2 ^ j + 1) (2 ^ (j + 1))).card = 2 ^ j := by
+            have hcard : (Finset.Icc (2 ^ j + 1 : ℕ) (2 ^ (j + 1))).card = 2 ^ j := by
               rw [Nat.card_Icc]
               have : 2 ^ (j + 1) = 2 ^ j + 2 ^ j := by ring
               omega
             rw [hcard]
             norm_cast
-        _ ≤ ∑ m ∈ Finset.Icc (2 ^ j + 1) (2 ^ (j + 1)), (1 : ℚ) / (m : ℚ) :=
+        _ ≤ ∑ m ∈ Finset.Icc (2 ^ j + 1 : ℕ) (2 ^ (j + 1)), (1 : ℚ) / (m : ℚ) :=
             Finset.sum_le_sum hle
     push_cast
     linarith
@@ -542,14 +549,34 @@ theorem exists_disjoint_primes_totient_ratio_lt (S : Finset ℕ) (B : ℕ) :
       have hS : q ∈ S := (Finset.mem_filter.mp (Finset.mem_inter.mp h1).2).1
       exact (Finset.mem_sdiff.mp h2).2 hS
     have hQS_le_CS : ∏ q ∈ Q ∩ S', (q : ℚ) / ((q - 1 : ℕ) : ℚ) ≤ CS := by
-      apply Finset.prod_le_prod_of_subset_of_one_le Finset.inter_subset_right
-      intro q hq _
-      have hqp : q.Prime := (Finset.mem_filter.mp hq).2
-      have hq1_pos : (0 : ℚ) < ((q - 1 : ℕ) : ℚ) := by
-        have := hqp.two_le; exact_mod_cast (by omega : 0 < q - 1)
-      rw [one_le_div hq1_pos]
-      have : q - 1 ≤ q := Nat.sub_le q 1
-      exact_mod_cast this
+      have hrat : ∀ q ∈ S', 1 ≤ (q : ℚ) / ((q - 1 : ℕ) : ℚ) := by
+        intro q hq
+        have hqp : q.Prime := (Finset.mem_filter.mp hq).2
+        have hq1_pos : (0 : ℚ) < ((q - 1 : ℕ) : ℚ) := by
+          have := hqp.two_le; exact_mod_cast (by omega : 0 < q - 1)
+        rw [one_le_div hq1_pos]
+        exact_mod_cast Nat.sub_le q 1
+      let f : ℕ → ℚ := fun q => (q : ℚ) / ((q - 1 : ℕ) : ℚ)
+      have hsub : Q ∩ S' ⊆ S' := Finset.inter_subset_right
+      have hprod1 : ∀ T : Finset ℕ, T ⊆ S' → 1 ≤ ∏ q ∈ T, f q := by
+        intro T
+        induction T using Finset.induction_on with
+        | empty => simp
+        | insert q T hq ih =>
+          intro hT
+          rw [Finset.prod_insert hq]
+          have hq1 : 1 ≤ f q := hrat q (hT (Finset.mem_insert_self q T))
+          have ht1 : 1 ≤ ∏ i ∈ T, f i := ih (fun i hi => hT (Finset.mem_insert_of_mem hi))
+          exact one_le_mul_of_one_le_of_one_le hq1 ht1
+      have hdiff : 1 ≤ ∏ q ∈ S' \ (Q ∩ S'), f q := hprod1 _ (by
+        intro q hq
+        exact (Finset.mem_sdiff.mp hq).1)
+      have hnonneg : 0 ≤ ∏ q ∈ Q ∩ S', f q := le_trans (by norm_num) (hprod1 _ hsub)
+      have heq : (∏ q ∈ S' \ (Q ∩ S'), f q) * (∏ q ∈ Q ∩ S', f q) = ∏ q ∈ S', f q :=
+        Finset.prod_sdiff hsub
+      change (∏ q ∈ Q ∩ S', f q) ≤ ∏ q ∈ S', f q
+      rw [← heq]
+      simpa using mul_le_mul_of_nonneg_right hdiff hnonneg
     have hP_nonneg : 0 ≤ ∏ q ∈ P, (q : ℚ) / ((q - 1 : ℕ) : ℚ) := by
       apply Finset.prod_nonneg
       intro q hq
@@ -562,11 +589,11 @@ theorem exists_disjoint_primes_totient_ratio_lt (S : Finset ℕ) (B : ℕ) :
         _ ≤ ∏ q ∈ Q, (q : ℚ) / ((q - 1 : ℕ) : ℚ) := harmonic_le_prime_prod N
         _ = (∏ q ∈ Q ∩ S', (q : ℚ) / ((q - 1 : ℕ) : ℚ)) *
             (∏ q ∈ P, (q : ℚ) / ((q - 1 : ℕ) : ℚ)) := by
-            rw [hQ_eq, Finset.prod_union hdisj_QS]
+            conv_lhs => rw [hQ_eq, Finset.prod_union hdisj_QS]
         _ ≤ CS * ∏ q ∈ P, (q : ℚ) / ((q - 1 : ℕ) : ℚ) :=
             mul_le_mul_of_nonneg_right hQS_le_CS hP_nonneg
     have hB_lt : (B : ℚ) < ∏ q ∈ P, (q : ℚ) / ((q - 1 : ℕ) : ℚ) :=
-      lt_of_mul_lt_mul_left hprod_ge (le_of_lt hCS_pos)
+      lt_of_mul_lt_mul_left (by simpa [mul_comm (B : ℚ) CS] using hprod_ge) (le_of_lt hCS_pos)
     rw [Finset.prod_div_distrib] at hB_lt
     have hden_pos : (0 : ℚ) < ∏ q ∈ P, ((q - 1 : ℕ) : ℚ) := by
       apply Finset.prod_pos
@@ -724,6 +751,7 @@ theorem exists_constellation_arithmetic_progression (hs : List ℕ) (S : Finset 
               have hlt : h % M₂ < M₂ := Nat.mod_lt h hM₂_pos
               have hdiv : M₂ * (h / M₂) + h % M₂ = h := Nat.div_add_mod h M₂
               simp only [r₂]
+              rw [Nat.mul_comm (h / M₂) M₂]
               omega
             rw [hr2h, Nat.add_mul_mod_self_right, Nat.mod_self]
           exact Nat.dvd_of_mod_eq_zero hmod

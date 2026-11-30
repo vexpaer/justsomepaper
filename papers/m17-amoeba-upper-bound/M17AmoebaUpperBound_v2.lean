@@ -28,6 +28,7 @@ import Mathlib
 
 
 open Matrix Complex
+open scoped ComplexOrder
 
 set_option maxHeartbeats 2000000
 
@@ -69,12 +70,12 @@ noncomputable def diagScaleInv (pos : Λ → Fin d → ℤ) (μ : Fin d → ℝ)
 lemma diagScale_mul_inv (pos : Λ → Fin d → ℤ) (μ : Fin d → ℝ) :
     diagScale pos μ * diagScaleInv pos μ = 1 := by
   ext x y
-  simp only [diagScale, diagScaleInv, Matrix.diagonal_mul_diagonal, Matrix.one_apply]
-  split_ifs with h
-  · subst h
-    norm_cast
-    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-  · rfl
+  by_cases h : x = y
+  · subst y
+    simp only [diagScale, diagScaleInv, Matrix.diagonal_mul_diagonal, Matrix.diagonal_apply_eq,
+      Matrix.one_apply_eq]
+    rw [← Complex.ofReal_mul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, Complex.ofReal_one]
+  · simp [diagScale, diagScaleInv, Matrix.diagonal_mul_diagonal, Matrix.diagonal_apply_ne, Matrix.one_apply, h]
 
 
 /-- Shifted symbol coefficients c_m = exp(μ · m) * a_m. -/
@@ -90,10 +91,12 @@ theorem diagSim_toeplitz_entry (pos : Λ → Fin d → ℤ) (μ : Fin d → ℝ)
   ext x y
   simp only [diagScale, diagScaleInv, toeplitzSection, shiftedCoeff,
     Matrix.diagonal_mul, Matrix.mul_diagonal]
-  rw [mul_comm (a _) _, ← mul_assoc]
-  congr 1
-  norm_cast
-  rw [← Real.exp_add, ← sub_eq_add_neg, ← latticeDot_sub]
+  rw [latticeDot_sub]
+  have hexp : (↑(Real.exp (latticeDot μ (pos x))) : ℂ) *
+      ↑(Real.exp (-latticeDot μ (pos y))) = ↑(Real.exp (latticeDot μ (pos x) - latticeDot μ (pos y))) := by
+    rw [← Complex.ofReal_mul, ← Real.exp_add, sub_eq_add_neg]
+  rw [← hexp]
+  ring
 
 
 /-- Step 1 (Determinant invariance): det(T_L(a)) = det(T_L(shiftedCoeff μ a)). -/
@@ -129,23 +132,23 @@ theorem normSq_det_le_det_conjTranspose_mul_add_eps
   have hShift :
       Aᴴ * A + ((ε ^ 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) =
         U * Matrix.diagonal (fun i => ((hH.eigenvalues i + ε ^ 2 : ℝ) : ℂ)) * Uᴴ := by
-    rw [hU_spec]
+    conv_lhs => rw [hU_spec]
     have h1 : ((ε ^ 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) =
         U * Matrix.diagonal (fun _ => ((ε ^ 2 : ℝ) : ℂ)) * Uᴴ := by
       rw [Matrix.diagonal_const_smul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hU_mul]
     rw [h1, ← Matrix.mul_add, ← Matrix.add_mul, Matrix.diagonal_add]
     congr 2; ext i; simp [Complex.ofReal_add]
   have hDetA : (Aᴴ * A).det = ∏ i : n, ((hH.eigenvalues i : ℝ) : ℂ) := by
-    rw [hU_spec, Matrix.det_mul, Matrix.det_mul, mul_assoc, mul_comm (Matrix.diagonal _).det,
-      ← mul_assoc, ← Matrix.det_mul, hU_mul, Matrix.det_one, one_mul, Matrix.det_diagonal]
-    simp
+    exact hH.det_eq_prod_eigenvalues
   have hDetShift :
       (Aᴴ * A + ((ε ^ 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ)).det =
         ∏ i : n, ((hH.eigenvalues i + ε ^ 2 : ℝ) : ℂ) := by
     rw [hShift, Matrix.det_mul, Matrix.det_mul, mul_assoc, mul_comm (Matrix.diagonal _).det,
       ← mul_assoc, ← Matrix.det_mul, hU_mul, Matrix.det_one, one_mul, Matrix.det_diagonal]
   have hNormSq : (Complex.normSq A.det : ℂ) = (Aᴴ * A).det := by
-    rw [Matrix.det_mul, Matrix.det_conjTranspose, mul_comm, Complex.mul_conj]
+    rw [Matrix.det_mul, Matrix.det_conjTranspose]
+    change (Complex.normSq A.det : ℂ) = starRingEnd ℂ A.det * A.det
+    rw [mul_comm, Complex.mul_conj]
   have hL : Complex.normSq A.det = ∏ i : n, hH.eigenvalues i := by
     have := congrArg Complex.re (hNormSq.trans hDetA)
     simpa [← Complex.ofReal_prod] using this
@@ -153,7 +156,7 @@ theorem normSq_det_le_det_conjTranspose_mul_add_eps
       ∏ i : n, (hH.eigenvalues i + ε ^ 2) := by
     rw [hDetShift, ← Complex.ofReal_prod, Complex.ofReal_re]
   rw [hL, hR]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro i _
     exact hPSD.eigenvalues_nonneg i
   · intro i _

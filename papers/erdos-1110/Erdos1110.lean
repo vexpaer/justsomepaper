@@ -227,7 +227,9 @@ lemma euclidSeq_mod {M : ℕ} (hM : 3 ≤ M) : ∀ m, euclidSeq M m % M = M - 1
       Finset.one_le_prod' fun i _ => le_trans (by omega) (euclidSeq_ge_two hM i)
     have hrewrite : M * P - 1 = M * (P - 1) + (M - 1) := by
       have : M * (P - 1) + M = M * P := by
-        rw [← Nat.mul_add, Nat.sub_add_cancel hP]
+        calc
+          M * (P - 1) + M = M * ((P - 1) + 1) := by ring
+          _ = M * P := by rw [Nat.sub_add_cancel hP]
       omega
     rw [euclidSeq_succ]
     change (M * P - 1) % M = M - 1
@@ -275,7 +277,7 @@ lemma euclidSeq_pairwise_coprime {M : ℕ} (hM : 3 ≤ M) :
       have : 1 ≤ M * P := by nlinarith
       omega
     rw [← hsub]
-    exact Nat.dvd_sub' hgMP hg2
+    exact Nat.dvd_sub hgMP hg2
   exact Nat.eq_one_of_dvd_one hg_one
 
 /-- For `(p, q) = (4, 3)`, no integer `n ≡ 2 [MOD 3]` is `(4, 3)`-representable. -/
@@ -288,7 +290,7 @@ theorem not_representable_4_3_of_mod_3 {n : ℕ} (hn : n % 3 = 2) :
     clear hk
     induction k with
     | zero => rfl
-    | succ k ih => rw [pow_succ, Nat.mul_mod, ih]; norm_num
+    | succ k ih => rw [pow_succ, Nat.mul_mod, ih]
   rw [Nat.ModEq, hn, hpow] at hk
   omega
 

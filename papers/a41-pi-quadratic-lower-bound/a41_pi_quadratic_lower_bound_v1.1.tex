@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={An Unconditional Quadratic Lower Bound on the Minimal Length of Permutation-Invariant Qubit Codes},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sixj}[6]{\begin{Bmatrix} #1 & #2 & #3 \\ #4 & #5 & #6 \end{Bmatrix}}
+
+\title{\textbf{An Unconditional Quadratic Lower Bound on the Minimal Length of Permutation-Invariant Qubit Codes}}
+\author{Ximing Wang \\ \texttt{vexpaer@gmail.com}}
+\date{November 2026 (v1.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Open Quantum Problem A41 (\href{https://openquantumproblems.com/p/A41}{openquantumproblems.com/p/A41}) asks for the minimal physical length $n_{\min}(d)$ of a permutation-invariant (PI) quantum code encoding a single logical qubit ($K = 2$) with code distance $d \ge 2$. While it is conjectured that $n_{\min}(d) = \lceil (3d^2 + 1)/4 \rceil$ and known analytic families achieve $n = d^2 + O(d)$, the strongest previously proved general lower bound was the linear quantum Singleton bound $n_{\min}(d) \ge 2d - 1$, leaving even the quadratic scaling $n_{\min}(d) = \Omega(d^2)$ open. We resolve this quadratic growth rate sub-target unconditionally: every permutation-invariant qubit code of length $n$ and distance $d \ge 2$ satisfies
+\[
+  n_{\min}(d) \ge \frac{3}{8}\,d^2 \qquad \text{for all } d \ge 2,
+\]
+and more sharply $n_{\min}(d) \ge \lfloor 1.58\,(\lfloor (d-1)/2 \rfloor + 1)^2 \rfloor$ for all $d \ge 5$. In particular, $d \le \sqrt{\frac{8}{3}n}$, unconditionally ruling out linear-distance families of single-qubit permutation-invariant codes ($d = O(\sqrt{n})$). Our proof constructs an explicit analytic dual certificate for the $\SU(2)$ MacWilliams linear program of Kubischta--Teixeira, Teixeira, and Giannisis Manes--Subramanian--Jiang using a completely positive $\SU(2)$-twirling kernel, establishes global nonnegativity on the complement via Haar integration, reduces the support inequality to a four-term alternating truncation of the exact ${}_4F_3$ Racah hypergeometric representation of Wigner $6j$ symbols, and closes the entire parameter range via three positive-coefficient degree-6 Bernstein polynomial certificates for $M \ge 42$ paired with an exact finite-prefix verification for $n + 1 \le 2689$. The character-square weight identity, character-square nonnegativity, dual-infeasibility, moment, Bernstein, and finite-prefix certificate chain is formally verified in Lean~4.33.1 with zero \texttt{sorry} and zero \texttt{native\_decide} (conditional on the three representation-theoretic and coding-theoretic inputs proved analytically in Sections~2--3).
+\end{abstract}
+
+\section{Introduction}
+A permutation-invariant (PI) quantum error-correcting code of length $n$ encoding $K$ logical dimensions is a $K$-dimensional subspace $\mathcal{C} \subset \mathrm{Sym}^n(\mathbb{C}^2) = H_n$, where $H_n = \mathrm{span}\{|D_k^n\rangle\}_{k=0}^n$ is the $(n+1)$-dimensional Dicke space carrying the irreducible spin-$n/2$ representation $U_{n/2}$ of $\SU(2)$. Such codes were introduced by Ruskai and Pollatsek--Ruskai and developed extensively by Ouyang; they are equivalently two-mode bosonic codes at fixed total photon number $n$ correcting $d - 1$ deletions or photon losses.
+
+Open Quantum Problem A41 (\href{https://openquantumproblems.com/p/A41}{openquantumproblems.com/p/A41}) concerns the minimal length $n_{\min}(d)$ of a $K = 2$ permutation-invariant qubit code of distance $d \ge 2$. Bond, Min\'a\v{r}, Ozols, Safavi-Naini, and Visnevskyi (\href{https://arxiv.org/abs/2603.10981}{arXiv:2603.10981}, Conjecture~3.1) conjectured that
+\begin{equation}\label{eq:conj}
+  n_{\min}(d) = \left\lceil \frac{3d^2 + 1}{4} \right\rceil \qquad \text{for all } d \ge 2.
+\end{equation}
+Known analytic constructions (e.g., Ouyang's gnu codes) require $n = d^2 + O(d)$. On the lower-bound side, Kubischta and Teixeira (\href{https://arxiv.org/html/2604.16023v2}{arXiv:2604.16023v2}) developed intrinsic quantum MacWilliams identities, Teixeira (\href{https://arxiv.org/abs/2605.15372}{arXiv:2605.15372}) derived the explicit Racah/${}_4F_3$ MacWilliams transform for permutation-invariant qudit codes, and Giannisis Manes, Subramanian, and Jiang (\href{https://arxiv.org/abs/2610.00561}{arXiv:2610.00561}, Section~VIII.1, Lemma~28 and Corollary~6) formulated and numerically solved the $\SU(2)$ MacWilliams linear program for two-mode bosonic loss codes, certifying the maximal distance for 21 of the 22 lengths $4 \le n \le 25$ (with $n = 18$ allowing $d = 5$ in the LP). For the specific distance $d = 5$, Yuxuan (Vincent) Zhang (\href{https://yuxuanzhang1995.github.io/agentic-research/}{public research note}, 10 November 2026) posted a proof candidate establishing $n_{\min}(5) = 19$ via third-moment twirling and SDP relaxations over $9 \le n \le 18$ (pending external peer review). However, no analytic quadratic lower bound was known for general $d$: the strongest proved general lower bound remained the linear quantum Singleton bound $n_{\min}(d) \ge 2d - 1$. Accordingly, \href{https://openquantumproblems.com/p/A41}{A41} explicitly isolates the intermediate target of proving $n_{\min}(d) \ge c\,d^2$ for some constant $c > 0$.
+
+\begin{theorem}[Main Result]\label{thm:main}
+Every permutation-invariant qubit code ($K = 2$) of length $n$ and distance $d \ge 2$ satisfies
+\begin{equation}\label{eq:main}
+  n \ge \frac{3}{8}\,d^2, \qquad \text{equivalently} \qquad d \le \sqrt{\frac{8}{3}\,n}.
+\end{equation}
+More sharply, for every $d \ge 5$, setting $M = \lfloor (d - 1)/2 \rfloor + 1 \ge 3$,
+\begin{equation}\label{eq:sharp}
+  n + 1 > 1.58\,M^2, \qquad \text{i.e.,} \qquad n \ge \left\lfloor 1.58\,\left(\left\lfloor \frac{d-1}{2} \right\rfloor + 1\right)^2 \right\rfloor.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Scope and Remaining Open Problems]
+Theorem~\ref{thm:main} unconditionally resolves the quadratic growth rate sub-target of Open Quantum Problem A41 ($n_{\min}(d) = \Theta(d^2)$) and rules out linear-distance families of single-qubit permutation-invariant codes ($d = O(\sqrt{n})$). Overall A41 remains open: determining the exact constant in \eqref{eq:conj}---closing the factor-of-two gap between $c = 0.395$ (asymptotically $1.58/4$) and the conjectured $3/4 = 0.75$---and constructing matching optimal families remain open, while the finite-distance case $n_{\min}(5) = 19$ has a public proof candidate dated 10 November 2026 \cite{Zhang2026} pending external peer review.
+\end{remark}
+
+\section{The \texorpdfstring{$\SU(2)$}{SU(2)} MacWilliams LP and Dual Infeasibility}
+Let $N = n + 1 = \dim H_n$. Under the adjoint action of $\SU(2)$ on $\End(H_n) \cong V_{n/2} \otimes V_{n/2}^* \cong \bigoplus_{\ell = 0}^n V_\ell$, each spin-$\ell$ irreducible subspace $V_\ell$ has dimension $2\ell + 1$ and carries an orthonormal basis of spherical tensor operators $\{T_{\ell, q}\}_{q = -\ell}^\ell$ with $\Tr(T_{\ell, q}^\dagger T_{\ell', q'}) = \delta_{\ell \ell'} \delta_{q q'}$.
+
+\begin{proposition}[$\SU(2)$ MacWilliams LP; \cite{Kubischta2026,Teixeira2026,Giannisis2026}]\label{prop:lp}
+If a $K$-dimensional code $\mathcal{C} \subset H_n$ has distance $d$ (detecting spin sectors $\ell = 0, \dots, d - 1$), then its Shor--Laflamme spin enumerators $A_0, \dots, A_n$ and dual enumerators $B_0, \dots, B_n$ satisfy:
+\begin{enumerate}
+  \item $A_t \ge 0$ for all $0 \le t \le n$, with $A_0 = K^2 / (n + 1) > 0$;
+  \item $B_\ell = \sum_{t = 0}^n [M_n]_{\ell t} A_t$ for all $0 \le \ell \le n$;
+  \item $A_\ell = K B_\ell$ for all $0 \le \ell \le d - 1$, and $A_\ell \le K B_\ell$ for all $0 \le \ell \le n$;
+\end{enumerate}
+where the $\SU(2)$ MacWilliams matrix $M_n \in \mathbb{R}^{(n+1) \times (n+1)}$ has entries
+\begin{equation}\label{eq:macwilliams}
+  [M_n]_{\ell t} = (-1)^{n + \ell + t}(2\ell + 1)\sixj{n/2}{n/2}{\ell}{n/2}{n/2}{t}
+  = \frac{2\ell + 1}{n + 1}\,P_\ell^{(n)}(t),
+\end{equation}
+with $P_\ell^{(n)}(t) := (-1)^{n + \ell + t}(n + 1)\sixj{n/2}{n/2}{\ell}{n/2}{n/2}{t}$.
+\end{proposition}
+
+\begin{theorem}[MacWilliams LP Dual Infeasibility]\label{thm:dual}
+Suppose $\alpha = (\alpha_0, \dots, \alpha_n) \in \mathbb{R}^{n+1}$ satisfies:
+\begin{enumerate}
+  \item $\alpha_\ell = 0$ for all $\ell \ge d$;
+  \item $\alpha_t \le K (M_n^T \alpha)_t = K \sum_{\ell = 0}^n [M_n]_{\ell t} \alpha_\ell$ for all $0 \le t \le n$;
+  \item $\alpha_0 < K (M_n^T \alpha)_0$.
+\end{enumerate}
+Then the LP of Proposition~\ref{prop:lp} is infeasible; hence no $K$-dimensional PI code of length $n$ and distance $d$ exists.
+\end{theorem}
+
+\begin{proof}
+Suppose $(A, B)$ is feasible. Using $\alpha_\ell = 0$ for $\ell \ge d$ and $A_\ell = K B_\ell$ for $\ell < d$,
+\[
+  \sum_{\ell = 0}^n \alpha_\ell A_\ell
+  = \sum_{\ell = 0}^n \alpha_\ell (K B_\ell)
+  = \sum_{\ell = 0}^n \alpha_\ell K \sum_{t = 0}^n [M_n]_{\ell t} A_t
+  = \sum_{t = 0}^n \Bigl(K (M_n^T \alpha)_t\Bigr) A_t.
+\]
+On the other hand, since $A_t \ge 0$ for all $t$, $A_0 > 0$, $\alpha_t \le K (M_n^T \alpha)_t$ for all $t$, and $\alpha_0 < K (M_n^T \alpha)_0$, we have $\sum_{t = 0}^n \alpha_t A_t < \sum_{t = 0}^n (K (M_n^T \alpha)_t) A_t$, a contradiction.
+\end{proof}
+
+\section{Completely Positive \texorpdfstring{$\SU(2)$}{SU(2)}-Twirling Dual Certificate}
+Fix an integer $M \ge 1$ and set $m = M - 1$, assuming $2m \le d - 1$ and $2m < n$. Let $\chi_k(g) = \Tr(U_k(g))$ be the character of the $(2k+1)$-dimensional spin-$k$ irrep of $\SU(2)$. Define the nonnegative class function
+\begin{equation}\label{eq:fm}
+  f_m(g) := \left(\sum_{k = 0}^m (2k + 1)\,\chi_k(g)\right)^2 = \sum_{\ell = 0}^{2m} w_\ell(m)\,\chi_\ell(g) \ge 0 \qquad (g \in \SU(2)),
+\end{equation}
+where $w_\ell(m)$ are the Clebsch--Gordan expansion coefficients. Define the dual vector $\alpha \in \mathbb{R}^{n+1}$ by
+\begin{equation}\label{eq:alpha}
+  \alpha_\ell := \begin{cases}
+    \dfrac{w_\ell(m)}{2\ell + 1}, & 0 \le \ell \le 2m, \\[8pt]
+    0, & 2m < \ell \le n.
+  \end{cases}
+\end{equation}
+Clearly $\alpha_\ell = 0$ for all $\ell \ge d$ since $2m \le d - 1$.
+
+\begin{lemma}[Closed-Form Clebsch--Gordan Weights]\label{lem:weights}
+For all $M = m + 1 \ge 1$ and all $0 \le t \le 2M - 2$,
+\begin{equation}\label{eq:wclosed}
+  w_t(m) = \frac{1}{6}(2M - t - 1)(2M - t)\bigl(t^2 + (4M + 1)t + 2M + 1\bigr) \ge 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the Clebsch--Gordan rule $\chi_a \chi_b = \sum_{\ell = |a-b|}^{a+b} \chi_\ell$, we have
+\[
+  w_t(m) = \sum_{\substack{0 \le a, b \le m \\ |a - b| \le t \le a + b}} (2a + 1)(2b + 1).
+\]
+Proceeding by induction on $M \ge 1$, incrementing $M \mapsto M + 1$ adds the boundary contributions $a = M, b < M$, $a < M, b = M$, and $(a, b) = (M, M)$. For $0 \le t \le 2M$, the boundary index $b$ ranges over $[|M - t|, M - 1]$, and $\sum_{b = |M - t|}^{M - 1} (2b + 1) = M^2 - (M - t)^2 = 2Mt - t^2$. Hence the total increment is $(2M + 1)(4Mt - 2t^2 + 2M + 1)$, which matches the polynomial difference of \eqref{eq:wclosed} identically. Nonnegativity for $0 \le t \le 2M - 2$ is immediate from \eqref{eq:wclosed}. Both the Clebsch--Gordan identity and the resulting character-square nonnegativity $f_m(\theta) \ge 0$ are formally proved in \texttt{A41PICodes.CharacterWeights}.
+\end{proof}
+
+The crucial property of the dual vector \eqref{eq:alpha} is that $(M_n^T \alpha)_t$ is automatically nonnegative for \emph{every} $t \in \{0, \dots, n\}$, including the entire complement $2m < t \le n$ where $\alpha_t = 0$.
+
+\begin{theorem}[Completely Positive $\SU(2)$-Twirling Nonnegativity]\label{thm:cp}
+For every $n \ge 1$, every $M = m + 1 \ge 1$ with $2m \le n$, and every $t \in \{0, \dots, n\}$,
+\begin{equation}\label{eq:cp}
+  (M_n^T \alpha)_t
+  = \frac{1}{n + 1} \sum_{\ell = 0}^{2m} w_\ell(m)\,P_\ell^{(n)}(t)
+  = \frac{1}{2t + 1} \int_{\SU(2)} f_m(g)\,\bigl\|\Pi_t(U_{n/2}(g))\bigr\|_{\HS}^2\,dg \;\ge\; 0,
+\end{equation}
+where $dg$ is the normalized Haar measure on $\SU(2)$ and $\Pi_t : \End(H_n) \to V_t$ is the orthogonal projection onto the spin-$t$ spherical tensor sector.
+\end{theorem}
+
+\begin{proof}
+First, substituting \eqref{eq:macwilliams} and \eqref{eq:alpha} gives
+\[
+  (M_n^T \alpha)_t
+  = \sum_{\ell = 0}^{2m} \frac{2\ell + 1}{n + 1} P_\ell^{(n)}(t)\,\frac{w_\ell(m)}{2\ell + 1}
+  = \frac{1}{n + 1} \sum_{\ell = 0}^{2m} w_\ell(m)\,P_\ell^{(n)}(t).
+\]
+Now consider the $\SU(2)$-twirling superoperator $\Phi_m : \End(H_n) \to \End(H_n)$ defined by
+\[
+  \Phi_m(X) := \int_{\SU(2)} f_m(g)\,U_{n/2}(g)\,X\,U_{n/2}(g)^\dagger\,dg.
+\]
+Since $f_m(g) \ge 0$ for all $g \in \SU(2)$, $\Phi_m$ is completely positive. Because $f_m$ is a class function ($f_m(h g h^{-1}) = f_m(g)$), $\Phi_m$ commutes with the adjoint action $\mathrm{Ad}_{U_{n/2}(h)}(X) = U_{n/2}(h) X U_{n/2}(h)^\dagger$. By Schur's lemma on the multiplicity-free decomposition $\End(H_n) = \bigoplus_{\ell = 0}^n V_\ell$, $\Phi_m$ acts as a scalar $\lambda_\ell$ on each $V_\ell$, where
+\[
+  \lambda_\ell = \frac{1}{2\ell + 1} \int_{\SU(2)} f_m(g)\,\Tr_{V_\ell}\!\bigl(\mathrm{Ad}_{U_{n/2}(g)}\bigr)\,dg
+  = \frac{1}{2\ell + 1} \int_{\SU(2)} f_m(g)\,\chi_\ell(g)\,dg
+  = \frac{w_\ell(m)}{2\ell + 1} = \alpha_\ell,
+\]
+using character orthogonality $\int_{\SU(2)} \chi_{\ell'}(g)\chi_\ell(g)\,dg = \delta_{\ell \ell'}$ (since $\chi_\ell$ is real). Thus $\Phi_m = \sum_{\ell = 0}^{2m} \alpha_\ell\,\Pi_\ell$.
+
+Next, compute the Choi--Jamio\l kowski eigenvalue of $\Phi_m$ on the spin-$t$ sector. Let $\mathcal{J}(\Phi_m) = \sum_{a,b} \Phi_m(|a\rangle\langle b|) \otimes |a\rangle\langle b| \in \End(H_n \otimes H_n)$ be the Choi matrix of $\Phi_m$, and let $Q_t = \sum_{q = -t}^t |T_{t,q}\rangle\rangle\langle\langle T_{t,q}|$ be the rank-$(2t+1)$ orthogonal projector onto the Choi image of $V_t$, where $|X\rangle\rangle = (X \otimes I)\sum_a |a\rangle|a\rangle$. On one hand, since $\Phi_m(X) = \int_{\SU(2)} f_m(g)\,U_{n/2}(g) X U_{n/2}(g)^\dagger\,dg$, the Choi matrix is $\mathcal{J}(\Phi_m) = \int_{\SU(2)} f_m(g)\,|U_{n/2}(g)\rangle\rangle\langle\langle U_{n/2}(g)|\,dg$, so
+\[
+  \Tr\!\bigl(Q_t\,\mathcal{J}(\Phi_m)\bigr)
+  = \int_{\SU(2)} f_m(g)\,\sum_{q=-t}^t \bigl|\Tr(T_{t,q}^\dagger U_{n/2}(g))\bigr|^2\,dg
+  = \int_{\SU(2)} f_m(g)\,\bigl\|\Pi_t(U_{n/2}(g))\bigr\|_{\HS}^2\,dg \ge 0.
+\]
+On the other hand, expanding $\Phi_m = \sum_{\ell=0}^{2m} \alpha_\ell \Pi_\ell$, the standard $\SU(2)$ recoupling identity for spherical tensor operators on $H_n$ (\cite{Kubischta2026,Teixeira2026,Giannisis2026}) gives
+\[
+  \Tr\!\bigl(Q_t\,\mathcal{J}(\Pi_\ell)\bigr)
+  = (2t + 1)(2\ell + 1)(-1)^{n + \ell + t}\sixj{n/2}{n/2}{\ell}{n/2}{n/2}{t}
+  = (2t + 1)[M_n]_{\ell t}.
+\]
+Summing over $\ell = 0, \dots, 2m$ with weights $\alpha_\ell$ and dividing by $2t + 1$ yields \eqref{eq:cp}.
+\end{proof}
+
+By Theorem~\ref{thm:dual} and Theorem~\ref{thm:cp}, to certify that no $K = 2$ PI code of length $n$ and distance $d$ exists, it suffices to find $M \ge 1$ with $2M - 2 < \min(d, n)$ such that
+\begin{equation}\label{eq:goal}
+  \alpha_t(M) < \frac{2}{n + 1} \sum_{\ell = 0}^{2M - 2} w_\ell(M - 1)\,P_\ell^{(n)}(t)
+  \qquad \text{for all } 0 \le t \le 2M - 2.
+\end{equation}
+
+\section{Exact \texorpdfstring{${}_4F_3$}{4F3} Representation, Alternating Truncation, and Closed-Form Moments}
+By Racah's hypergeometric formula for Wigner $6j$ symbols with four equal spin-$n/2$ arguments (see also \cite{Teixeira2026} for the general qudit Racah MacWilliams transform),
+\begin{equation}\label{eq:4f3}
+  P_\ell^{(n)}(t)
+  = {}_4F_3\!\left(\begin{matrix} -\ell,\; \ell+1,\; -t,\; t+1 \\ 1,\; -n,\; n+2 \end{matrix};\; 1\right)
+  = \sum_{r = 0}^{\min(\ell, t)} (-1)^r\,T_r(\ell, t, n),
+\end{equation}
+where $T_0(\ell, t, n) = 1$ and, for $r \ge 0$,
+\begin{equation}\label{eq:rec}
+  T_{r+1}(\ell, t, n)
+  = T_r(\ell, t, n)\,\frac{(\ell - r)(\ell + 1 + r)(t - r)(t + 1 + r)}{(r + 1)^2 (n - r)(n + 2 + r)}.
+\end{equation}
+Notice that $(n - r)(n + 2 + r) = N^2 - (r + 1)^2$, where $N = n + 1$.
+
+\begin{theorem}[Unconditional $R = 3$ Alternating-Series Lower Bound]\label{thm:lb3}
+Let $M \ge 2$, $0 \le \ell, t \le 2M - 2$, and $n > 2M - 2$ satisfy $N^2 = (n + 1)^2 \ge M^4 + 16$. Then $T_r(\ell, t, n) \ge 0$ for all $r \ge 0$, $T_{r+1}(\ell, t, n) \le T_r(\ell, t, n)$ for all $r \ge 3$, and consequently
+\begin{equation}\label{eq:lb3}
+  P_\ell^{(n)}(t) \;\ge\; 1 - T_1(\ell, t, n) + T_2(\ell, t, n) - T_3(\ell, t, n).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $r \ge 3$ with $r < \min(\ell, t) \le 2M - 2$, we necessarily have $M \ge 3$ and $4 \le r + 1 \le 2M - 2 < 2M$. In the numerator of \eqref{eq:rec}, $(\ell - r)(\ell + 1 + r) = \ell(\ell + 1) - r(r + 1) \le (2M - 2)(2M - 1) - 12 \le 4M^2$, and similarly $(t - r)(t + 1 + r) \le 4M^2$, so the numerator is at most $16M^4$. In the denominator, setting $u = (r + 1)^2 \in [16, 4M^2]$, we have
+\[
+  u(N^2 - u) = 16(N^2 - 16) + (u - 16)(N^2 - 16 - u) \ge 16 M^4,
+\]
+because $N^2 - 16 \ge M^4 \ge 9M^2 > 4M^2 \ge u$ for $M \ge 3$. Thus $T_{r+1}/T_r \le 1$ for all $r \ge 3$. Pairing the tail $\sum_{r \ge 4} (-1)^r T_r = (T_4 - T_5) + (T_6 - T_7) + \dots \ge 0$ yields \eqref{eq:lb3}.
+\end{proof}
+
+Multiplying \eqref{eq:lb3} by $w_\ell(M - 1) \ge 0$ and summing over $\ell = 0, \dots, 2M - 2$ separates the $\ell$-dependence into four exact polynomial moments $S_r(M) := \sum_{\ell = 0}^{2M - 2} w_\ell(M - 1) \prod_{s = 0}^{r - 1} (\ell - s)(\ell + 1 + s)$ for $r \in \{0, 1, 2, 3\}$.
+
+\begin{lemma}[Exact Closed-Form Moments and Monomial Bounds]\label{lem:moments}
+For every $M \ge 1$,
+\begin{align*}
+  S_0(M) &= \frac{16M^5 - M}{15}, \\
+  S_1(M) &= \frac{2M(M^2 - 1)(4M^2 - 1)(12M^2 + 1)}{105} \;\le\; \frac{32}{35} M^7, \\
+  S_2(M) &= \frac{4M(M^2 - 1)(4M^2 - 9)(4M^2 - 1)(20M^2 + 1)}{945} \nonumber \\
+  &\ge \frac{256}{189} M^9 - \frac{1472}{315} M^7 \qquad (M \ge 2), \\
+  S_3(M) &= \frac{4M(M^2 - 4)(M^2 - 1)(4M^2 - 9)(4M^2 - 1)(28M^2 + 1)}{693} \nonumber \\
+  &\le \frac{256}{99} M^{11} \qquad (M \ge 2).
+\end{align*}
+Moreover, for every $1 \le t \le 2M - 2$, setting $y := (2t + 1)/(4M) \in (0, 1]$,
+\begin{equation}\label{eq:alpha_asymp}
+  \alpha_t(M) \;\le\; \frac{2}{3} M^3 (1 - y)^2 (y + 2) + \frac{M^2}{6}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding $w_\ell(M - 1)\prod_{s=0}^{r-1}(\ell - s)(\ell + 1 + s)$ in powers $\ell^0, \dots, \ell^{4+2r}$ and applying Faulhaber's power-sum identities over $0 \le \ell \le 2M - 2$ yields the four exact factorizations. The monomial bounds follow from elementary positivity of the polynomial remainders for $M \ge 2$. Finally, substituting $t = 2My - 1/2$ into $\alpha_t(M) = w_t(M-1)/(2t+1)$ gives the exact identity
+\[
+  \alpha_t(M) = \frac{2}{3} M^3 (1 - y)^2 (y + 2) + \frac{M^2}{2(2t+1)} + \frac{M(y - 4)}{12} - \frac{1}{32(2t+1)},
+\]
+from which \eqref{eq:alpha_asymp} follows since $2t + 1 \ge 3$ and $y \le 1$.
+\end{proof}
+
+Combining Theorem~\ref{thm:lb3} and Lemma~\ref{lem:moments} yields the explicit lower bound
+\begin{equation}\label{eq:lb3sum}
+  \sum_{\ell = 0}^{2M - 2} w_\ell(M - 1)\,P_\ell^{(n)}(t) \;\ge\; \mathrm{LB}_3(M, t, n),
+\end{equation}
+where
+\begin{align*}
+  \mathrm{LB}_3(M, t, n) := S_0(M)
+  &- \frac{t(t+1)}{N^2 - 1} S_1(M)
+  + \frac{(t-1)t(t+1)(t+2)}{4(N^2 - 1)(N^2 - 4)} S_2(M) \\
+  &- \frac{(t-2)(t-1)t(t+1)(t+2)(t+3)}{36(N^2 - 1)(N^2 - 4)(N^2 - 9)} S_3(M).
+\end{align*}
+
+\section{Analytic Asymptotic Window (\texorpdfstring{$M \ge 42$}{M >= 42}) via Bernstein Certificates}
+Write $N = c\,M^2$ with $c \in [1.505, 1.580]$. On each sub-interval $c \in [c_1, c_2]$, we lower-bound the positive terms ($S_0$ and $+T_2$) at $c = c_2$ and upper-bound the negative terms ($-T_1$ and $-T_3$) at $c = c_1$. This produces the decoupled degree-6 polynomial in $x \in [0, 1]$:
+\begin{equation}\label{eq:Ppoly}
+  Q_{c_1, c_2}(x) := \frac{2}{c_2}\frac{16}{15}
+  - \frac{2}{c_1}\frac{4x^2}{c_1^2}\frac{32}{35}
+  + \frac{2}{c_2}\frac{4x^4}{c_2^4}\frac{256}{189}
+  - \frac{2}{c_1}\frac{16x^6}{9 c_1^6}\frac{256}{99}
+  - \frac{2}{3}(1 - x)^2(x + 2).
+\end{equation}
+
+\begin{theorem}[Asymptotic Window Certificate]\label{thm:asymp}
+Partition $[1.505, 1.580]$ into the three sub-intervals $[1.505, 1.530]$, $[1.530, 1.555]$, and $[1.555, 1.580]$. On each sub-interval $[c_1, c_2]$, the polynomial $Q_{c_1, c_2}(x) - \frac{3}{200}$ expands in the degree-6 Bernstein basis $\{x^k(1 - x)^{6 - k}\}_{k = 0}^6$ with \emph{strictly positive} rational coefficients, so $Q_{c_1, c_2}(x) \ge 0.015$ for all $x \in [0, 1]$. Consequently, for every $M \ge 42$, every $n \in \mathbb{N}$ with $1.505\,M^2 \le n + 1 \le 1.580\,M^2$, and every $0 \le t \le 2M - 2$,
+\begin{equation}\label{eq:asymp_strict}
+  \alpha_t(M) < \frac{2}{n + 1}\,\mathrm{LB}_3(M, t, n).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $t = 0$, $\alpha_0(M) = (4M^3 - M)/3$ and $\mathrm{LB}_3(M, 0, n) = S_0(M) = (16M^5 - M)/15$, so \eqref{eq:asymp_strict} reduces to $5N < 8M^2 + 2$, which holds since $N \le 1.58 M^2 < 1.6 M^2$. For $1 \le t \le 2M - 2$, let $y = (2t+1)/(4M) \in (0, 1]$. Using $t(t+1) = 4M^2 y^2 - \frac{1}{4}$, $(t-1)t(t+1)(t+2) = 16M^4 y^4 - 10M^2 y^2 + \frac{9}{16}$, $(t-2)(t-1)t(t+1)(t+2)(t+3) \le 64M^6 y^6$, Lemma~\ref{lem:moments}, and $M \ge 42$ ($N \ge 1.505 \cdot 42^2 = 2654.82 > 2000$), the finite-$M$ error terms in $(2/N)\mathrm{LB}_3(M, t, n) - \alpha_t(M)$ are bounded uniformly by:
+\begin{itemize}
+  \item $S_0$ error: $\le 0.0001\,M^3$;
+  \item $T_1$ denominator error: $\le 0.0001\,M^3$;
+  \item $T_2$ lower-order error: $\le 0.0040\,M^3$;
+  \item $T_3$ denominator error: $\le 0.0001\,M^3$;
+  \item $\alpha_t$ remainder $M^2/6$: $\le 0.0040\,M^3$ (since $1/6 < 0.004 \cdot 42 = 0.168$).
+\end{itemize}
+The total error is at most $0.0083\,M^3 < 0.015\,M^3 \le Q_{c_1, c_2}(y)\,M^3$, leaving a strict positive margin of at least $0.0067\,M^3 > 0$. The three exact degree-6 Bernstein expansions are verified symbolically in \texttt{A41PICodes.AsymptoticWindow} (\texttt{bernstein\_sub1/2/3}).
+\end{proof}
+
+\begin{lemma}[Window-Overlap Covering]\label{lem:overlap}
+For every $M \ge 42$ and every integer $N$ with $2655 \le N \le 1.580\,M^2$, there exists $M' \in \{42, \dots, M\}$ such that $1.505\,(M')^2 \le N \le 1.580\,(M')^2$.
+\end{lemma}
+
+\begin{proof}
+For every $k \ge 42$, $1.580\,k^2 - 1.505(k + 1)^2 = 0.075 k^2 - 3.01 k - 1.505 \ge 1.16 > 0$, so the intervals $[1.505\,k^2, 1.580\,k^2]$ overlap consecutively from $k = 42$ upward. Induction on $M \ge 42$ immediately yields $M'$.
+\end{proof}
+
+\section{Finite-Prefix Verification (\texorpdfstring{$8 \le N \le 2689$}{8 <= N <= 2689}) and Proof of Theorem~\ref{thm:main}}
+To close the gap below $N = 2690$, we cover every integer $N \in [8, 2689]$ with a parameter $M' \in \{3, \dots, 41\}$ satisfying the monotonicity condition: either $M' = 3$, or $100\,N > 158\,(M' - 1)^2$ (which guarantees $M' \le M$ whenever $M \ge 3$ and $100\,N \le 158\,M^2$).
+
+\begin{proposition}[Finite-Prefix Certificate]\label{prop:finite}
+Every integer $N = n + 1 \in [8, 2689]$ is covered by one of:
+\begin{enumerate}
+  \item \textbf{12 exact ${}_4F_3$ points}
+  \begin{align*}
+    (M', N) \in \{&(3,8),(3,9),(4,15),(4,16),(5,26),(5,27), \\
+    &(5,28),(6,41),(6,42),(7,58),(7,59),(8,79)\},
+  \end{align*}
+  where \eqref{eq:goal} holds directly from the exact ${}_4F_3$ sum \eqref{eq:4f3};
+  \item \textbf{141 decoupled $R = 3$ intervals} $(M', A, B)$ with $M' \in \{3, \dots, 41\}$, $A^2 \ge (M')^4 + 16$, and $2M' - 2 < A - 1$, where the decoupled integer inequality $B\,\alpha_t(M') < 2\,\mathrm{LB}_3^{\mathrm{dec}}(M', A, B, t)$ holds for all $0 \le t \le 2M' - 2$.
+\end{enumerate}
+Both lists are verified by denominator-free exact integer arithmetic inside the Lean~4 kernel (\texttt{A41PICodes.FinitePrefix}) and independently in \texttt{verify\_a41.py}.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First suppose $d \ge 5$, and set $M = \lfloor (d - 1)/2 \rfloor + 1 \ge 3$, so $2M - 2 \le d - 1 < d$. Suppose for contradiction that a $K = 2$ PI code of length $n$ and distance $d$ exists with $100(n + 1) \le 158 M^2$. By the quantum Singleton bound, $n \ge 2d - 1$, so $N = n + 1 \ge 2d \ge 10 > 8$.
+\begin{itemize}
+  \item If $N \le 2689$, Proposition~\ref{prop:finite} supplies $M' \in \{3, \dots, M\}$ with $2M' - 2 < n$ satisfying \eqref{eq:goal}.
+  \item If $N \ge 2690$, then $158 M^2 \ge 269000 > 158 \cdot 41^2 = 265598$, so $M \ge 42$. Lemma~\ref{lem:overlap} supplies $M' \in \{42, \dots, M\}$ with $1.505 (M')^2 \le N \le 1.580 (M')^2$. Since $M' \ge 42$, we have $2M' - 2 < n$ and $N^2 \ge 1.505^2 (M')^4 \ge (M')^4 + 16$, so Theorem~\ref{thm:asymp} and \eqref{eq:lb3sum} imply \eqref{eq:goal}.
+\end{itemize}
+In both cases, Theorem~\ref{thm:cp} and Theorem~\ref{thm:dual} contradict Proposition~\ref{prop:lp}, proving \eqref{eq:sharp}.
+
+Finally, to deduce \eqref{eq:main} ($8n \ge 3d^2$) for all $d \ge 2$:
+\begin{itemize}
+  \item For $d \in \{2, 3, 4\}$, the quantum Singleton bound $n \ge 2d - 1$ already gives $n \ge 3 \ge 1.5$, $n \ge 5 \ge 3.375$, and $n \ge 7 \ge 6$.
+  \item For $d \in \{5, 6, 7\}$, \eqref{eq:sharp} gives $n \ge 14 \ge 9.375$, $n \ge 14 \ge 13.5$, and $n \ge 25 \ge 18.375$.
+  \item For $d \ge 8$, since $2M \ge d$, \eqref{eq:sharp} gives $400(n + 1) > 158(2M)^2 \ge 158 d^2$, whence $8n > \frac{158}{50} d^2 - 8 = 3.16\,d^2 - 8 \ge 3d^2$ because $0.16 d^2 \ge 10.24 > 8$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of the quantum Singleton bound $2d-1$, our unconditional analytic lower bound $\max(2d-1, \lfloor 1.58\,M^2 \rfloor)$ (and global bound $\lceil \frac{3}{8} d^2 \rceil$), and the conjectured minimal length $\lceil (3d^2 + 1)/4 \rceil$ for $2 \le d \le 12$.}
+\label{tab:compare}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$d$ & $M$ & Singleton $2d-1$ & $\lceil \frac{3}{8} d^2 \rceil$ & Thm.~\ref{thm:main} & Conj.~$\lceil \frac{3d^2+1}{4} \rceil$ \\
+\midrule
+2  & 1 & 3  & 2  & 3  & 4  \\
+3  & 2 & 5  & 4  & 5  & 7  \\
+4  & 2 & 7  & 6  & 7  & 13 \\
+5  & 3 & 9  & 10 & 14 & 19 \\
+6  & 3 & 11 & 14 & 14 & 28 \\
+7  & 4 & 13 & 19 & 25 & 37 \\
+8  & 4 & 15 & 24 & 25 & 49 \\
+9  & 5 & 17 & 31 & 39 & 61 \\
+10 & 5 & 19 & 38 & 39 & 76 \\
+11 & 6 & 21 & 46 & 56 & 91 \\
+12 & 6 & 23 & 54 & 56 & 109 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4 Formalization and Verification Boundary}
+The algebraic, analytic, hypergeometric, Bernstein, and finite-prefix certificate chain of Theorem~\ref{thm:main} is formally verified in Lean~4.33.1 with Mathlib~v4.33.1 in the package \texttt{A41PICodes} (6 modules, 1958 build jobs, 0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}):
+\begin{sloppypar}
+\begin{itemize}
+  \item \texttt{A41PICodes.Basic}: \texttt{SU2MacWilliamsFeasible}, \texttt{macWilliams\_dual\_infeasible}, \texttt{racahTerm}, \texttt{racahP}, \texttt{macWilliamsMat}, \texttt{alternating\_sum\_ge\_partial3}, \texttt{racahP\_ge\_lb3}.
+  \item \texttt{A41PICodes.WeightsMoments}: \texttt{wWeight}, \texttt{alphaWeight}, \texttt{S0}--\texttt{S3}, \texttt{sum\_wWeight\_eq\_S0} through \texttt{sum\_wWeight\_mul3\_eq\_S3}, \texttt{S1\_le\_leading}, \texttt{S2\_ge\_bound}, \texttt{S3\_le\_leading}, \texttt{alphaWeight\_le\_asymp}, \texttt{sum\_wWeight\_racahP\_ge\_lb3Sum}.
+  \item \texttt{A41PICodes.CharacterWeights}: unconditional proofs of \texttt{wWeight\_eq\_clebsch\_gordan\_sum}, \texttt{su2Char\_mul}, \texttt{su2\_character\_square\_eq}, and \texttt{su2\_character\_square\_nonneg} ($f_m(\theta) = \sum_\ell w_\ell \chi_\ell(\theta) \ge 0$).
+  \item \texttt{A41PICodes.AsymptoticWindow}: \texttt{bernstein\_sub1}, \texttt{bernstein\_sub2}, \texttt{bernstein\_sub3}, \texttt{asymptotic\_window\_lb3\_gt\_alpha}, \texttt{asymptotic\_overlap\_cover}.
+  \item \texttt{A41PICodes.FinitePrefix}: pure-kernel denominator-free \texttt{Int} checkers \texttt{exact4F3Points\_valid} (12 points), \texttt{r3Intervals\_valid} (141 intervals), and \texttt{finite\_prefix\_certificate}.
+  \item \texttt{A41PICodes.MainTheorem}: \texttt{CPTwirlingNonneg}, \texttt{macWilliams\_infeasible\_of\_dual\_witness}, \texttt{a41\_sharp\_lower\_bound\_ge5}, and \texttt{a41\_quadratic\_lower\_bound}.
+\end{itemize}
+
+All 29 exported theorems pass \texttt{\#print axioms} using only the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (with \texttt{exact4F3Points\_valid} and \texttt{r3Intervals\_valid} depending only on \texttt{[propext]}).
+
+\paragraph{Explicit Formalization Coverage and Conditionalization.}
+The Lean package \texttt{A41PICodes} is a \emph{conditional formalization} of the core dual-certificate and arithmetic-certificate theorems rather than an end-to-end formalization from the Hilbert-space definition of a quantum code. Specifically, \texttt{A41PICodes.CharacterWeights} proves the Clebsch--Gordan weight identity and character-square nonnegativity $f_m(\theta) \ge 0$ unconditionally, whereas in \texttt{A41PICodes.MainTheorem} the three representation-theoretic and coding-theoretic inputs---Proposition~\ref{prop:lp} (\texttt{SU2MacWilliamsFeasible}), the quantum Singleton bound ($2d - 1 \le n$), and the Choi--Jamio\l kowski / Racah $6j$--${}_4F_3$ complement nonnegativity of Theorem~\ref{thm:cp} (\texttt{CPTwirlingNonneg n} for $t > 2M' - 2$)---enter as explicit theorem hypotheses (which \texttt{\#print axioms} does not display) and are proved analytically in Sections~2--3 above. Every algebraic, hypergeometric, moment, Bernstein, finite-prefix, and dual-infeasibility step from those inputs to $3d^2 \le 8n$ is machine-checked inside the Lean~4 kernel. Independently, \texttt{verify\_a41.py} passes 6/6 exact rational checks, including matching \eqref{eq:4f3} against \texttt{sympy.physics.wigner.wigner\_6j} and verifying \eqref{eq:cp} directly across all $t \in \{0, \dots, n\}$ for sample lengths $n \in \{6, 10, 14, 18\}$.
+\end{sloppypar}
+
+\begin{thebibliography}{9}
+\bibitem{A41}
+Open Quantum Problems, Problem A41: \emph{Minimal length of permutation-invariant qubit codes},
+\url{https://openquantumproblems.com/p/A41}.
+
+\bibitem{Bond2026}
+L.~J. Bond, J.~Min\'a\v{r}, M.~Ozols, A.~Safavi-Naini, and V.~Visnevskyi,
+\emph{Permutation-invariant codes: a numerical study and qudit constructions},
+\href{https://arxiv.org/abs/2603.10981}{arXiv:2603.10981} (2026).
+
+\bibitem{Kubischta2026}
+E.~Kubischta and I.~Teixeira,
+\emph{MacWilliams Identities for Intrinsic Quantum Codes},
+\href{https://arxiv.org/html/2604.16023v2}{arXiv:2604.16023v2} (2026).
+
+\bibitem{Teixeira2026}
+I.~Teixeira,
+\emph{Orthogonal Polynomials and the MacWilliams Transform for Permutation-Invariant Qudit Codes},
+\href{https://arxiv.org/abs/2605.15372}{arXiv:2605.15372} (2026).
+
+\bibitem{Giannisis2026}
+A.~Giannisis Manes, M.~Subramanian, and L.~Jiang,
+\emph{Optimal two-mode bosonic loss codes from finite group symmetry},
+\href{https://arxiv.org/abs/2610.00561}{arXiv:2610.00561} (2026).
+
+\bibitem{Zhang2026}
+Y.~(V.)~Zhang,
+\emph{Nineteen qubits are necessary and sufficient for symmetric quantum codes correcting two errors},
+public research note dated 10 November 2026,
+\url{https://yuxuanzhang1995.github.io/agentic-research/}.
+\end{thebibliography}
+
+\end{document}

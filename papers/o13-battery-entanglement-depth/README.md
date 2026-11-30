@@ -1,5 +1,7 @@
 # Open Quantum Problem O13: Complete Proof and Lean 4 Formalization
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648757.svg)](https://doi.org/10.5281/zenodo.24648757)
+
 This package contains a complete, self-contained mathematical proof, a machine-checked Lean 4 formalization (zero `sorry`), and a reproducible numerical check for [Open Quantum Problem O13](https://openquantumproblems.com/p/O13): entanglement depth forced by fast complete battery charging.
 
 The official catalog currently marks O13 as Improved, not Claimed solved. Shi, Gan, Zhang, Wang, and Yang ([arXiv:2503.02667](https://arxiv.org/abs/2503.02667), 4 March 2025) posed the conjecture Ent[U] ≥ ⌈N η²⌉ and proved three special cases. Sun, Lu, and Jin ([arXiv:2605.16935v1](https://arxiv.org/abs/2605.16935), 16 May 2026) announced the exact staircase frontier and a balanced cluster-flip sharpness construction, but deferred the fixed-partition lemma and the cyclic-subspace Margolus–Levitin branch bound to Supplemental Material that is not part of the public arXiv posting. This package supplies independently developed, fully explicit public proofs of those missing steps, and formalizes the resulting global and cyclic-subspace bounds together with their sharpness construction. It is not a first announcement of the exact frontier or of the cluster-flip construction.
@@ -35,3 +37,7 @@ The submitter reports that this builds with Lean 4.33.1, Lake 5.0.0, and Mathlib
 ```bash
 python3 verify_o13.py
 ```
+
+## Citation
+
+Wang, Ximing (2026). *Complete Proof and Lean 4 Formalization of the Entanglement-Depth Speed Frontier for Complete Quantum Battery Charging (Open Quantum Problem O13)* (Version 1.0.0) [Preprint]. Zenodo. [10.5281/zenodo.24648757](https://doi.org/10.5281/zenodo.24648757) ([record 24648757](https://zenodo.org/records/24648757)). See [CITATION.cff](CITATION.cff) for machine-readable citation metadata.

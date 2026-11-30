@@ -1,5 +1,7 @@
 # Complete Graphs Maximize Modularity Edit Distance
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24655260.svg)](https://doi.org/10.5281/zenodo.24655260)
+
 **Author:** Ximing Wang. **Priority:** Provisional (mathematical proof and Lean formalization). The literature and public-code search of 2026-11-29 identified no earlier equivalent proof or formalization; global priority is not certified.
 
 ## Results
@@ -20,8 +22,12 @@ The PDF, TeX, Lean file and toolchain retain the supplied original bytes. README
 
 - Lean v4.33.1; mathlib pinned to 0df444a360eaa60ab8c11dca51a86af692955474.
 - Repository CI uses the existing verify-fc-module.sh and its pinned formal-conjectures checkout f606af160664c5a10952e9a957b100a1cd45bbeb.
-- Independent replay and axiom audit were pending at ingestion. Consult [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/modularity-edit-distance-lean.yml) for actual results. Release is gated on a successful replay of all twelve named theorems.
+- Independent replay passed on 2026-11-29 at commit `42cc330fad6309232a52d4057024c47f2a487a13`: [Lean CI run](https://github.com/vexpaer/justsomepaper/actions/runs/46276098841), all twelve named theorem axiom checks passed (only `propext`, `Classical.choice`, `Quot.sound`). The [release workflow](https://github.com/vexpaer/justsomepaper/actions/runs/46276296530) also succeeded.
 - Standalone: run `lake update`, `lake exe cache get`, and `lake build` from this directory.
 - Repository audit: run the command in the Lean workflow from the repository root.
 
 No new license file is supplied.
+
+## Citation
+
+Wang, Ximing (2026). *Complete Graphs Maximize Modularity Edit Distance: Resolution of McDiarmid and Skerman's Question* (Version 1.0.0) [Preprint]. Zenodo. [10.5281/zenodo.24655260](https://doi.org/10.5281/zenodo.24655260) ([record 24655260](https://zenodo.org/records/24655260)). See [CITATION.cff](CITATION.cff) for machine-readable citation metadata.

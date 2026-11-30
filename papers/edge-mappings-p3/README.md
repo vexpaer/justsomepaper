@@ -1,5 +1,7 @@
 # Sharp Extremal Bounds and Refutation of the 5n/2 Claim for f-Exclusive K_{1,2}
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24625815.svg)](https://doi.org/10.5281/zenodo.24625815)
+
 Manuscript dated November 27, 2026, by Ximing Wang. AI-assisted research and formalization.
 
 The manuscript refutes Proposition 21 of Caro, Patkós, Tuza, and Vizer, *Edge mappings of graphs: Turán type parameters*, [arXiv:2402.01006](https://arxiv.org/abs/2402.01006), *European Journal of Combinatorics* 127 (2025) 104140, which claimed $s(n, K_{1,2}) = 5n/2$ whenever $6 \mid n$. It proves the sharp bounds $s(n, K_{1,2}) \le p(n, K_{1,2}) \le 2n$ for $n \ge 4$, with equality $|E(H)| = 2n$ if and only if $H \cong (n/5) K_5$ (hence $5 \mid n$), together with the associated defect inequality and the exact values $s(5k, K_{1,2}) = p(5k, K_{1,2}) = 10k$.

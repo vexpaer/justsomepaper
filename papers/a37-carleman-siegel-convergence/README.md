@@ -1,5 +1,7 @@
 # Open Quantum Problem A37: Geometric Carleman Convergence in the Siegel Domain
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648732.svg)](https://doi.org/10.5281/zenodo.24648732)
+
 This package contains a complete mathematical proof, an end-to-end Lean 4 formalization in the original coordinates, and a reproducible numerical check for [Open Quantum Problem A37](https://openquantumproblems.com/p/A37): Carleman convergence for nonresonant spectra in the Siegel domain.
 
 The official catalog, checked on 28–29 November 2026, still marks A37 as Open (Sharp), not Claimed solved, and has no Lean-verified badge. Jennings, Korzekwa, Lostaglio, Sornborger, Subasi, and Wang ([Quantum 10, 2233 (2026)](https://doi.org/10.22331/q-2026-10-08-2233), [arXiv:2509.07155](https://arxiv.org/abs/2509.07155)) proved geometric convergence in the Poincaré domain, and in the Siegel domain only under a decoupling assumption (Theorem 5.12) or for time-oscillating (F_2) (Theorem 5.13). Their general Siegel error bound contains a super-exponential factor (k!\,\Xi_\nu(k-1)) and does not imply convergence. Boreale and Collodi ([arXiv:2606.24473v1](https://arxiv.org/abs/2606.24473), 23 June 2026) gave degree-aware finite-horizon Carleman bounds; they do not treat the Siegel/Diophantine case. A literature, catalog, and GitHub check of [jpbruneton/open_quantum_problems](https://github.com/jpbruneton/open_quantum_problems) (including closed issues and `docs/reviews`) found no earlier complete public proof of the official general coupled Siegel target.
@@ -69,3 +71,7 @@ lake build A37Carleman
 ```bash
 python3 verify_a37.py
 ```
+
+## Citation
+
+Wang, Ximing (2026). *Geometric Convergence of Carleman Linearization for Nonresonant Quadratic Systems in the Siegel Domain* (Version 2.0.0) [Preprint]. Zenodo. [10.5281/zenodo.24648732](https://doi.org/10.5281/zenodo.24648732) ([record 24648732](https://zenodo.org/records/24648732)). See [CITATION.cff](CITATION.cff) for machine-readable citation metadata.

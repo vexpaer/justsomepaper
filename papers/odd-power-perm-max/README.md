@@ -1,5 +1,7 @@
 # Global Optimality of Shift-and-Reverse Permutations for Odd-Power Displacement Sums
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24625736.svg)](https://doi.org/10.5281/zenodo.24625736)
+
 Manuscript dated November 27, 2026, by Ximing Wang. AI-assisted research and formalization.
 
 The manuscript proves Jean-Christophe Pain's conjecture in *Maxima of Partial Sums over the Symmetric Group*, [INTEGERS 26 (2026), #A125](https://math.colgate.edu/~integers/aa125/aa125.pdf) ([DOI](https://doi.org/10.5281/zenodo.24472869)): for every $n \ge 1$ and every odd exponent $q = 2r+1 \ge 3$, the global maximum of $F_{q,n}(\sigma) = \sum_{k=1}^{n}(k-\sigma(k))^q$ over $\sigma \in S_n$ is attained by a shift-and-reverse permutation. The proof uses an explicit symmetric linear-programming dual potential. It also gives the exact closed-form maximum and the non-asymptotic sandwich bound $27n^4-120n^2 \le 256\max F_{3,n} \le 27n^4$ for $q=3$, and a finite closed form for $q=5$.

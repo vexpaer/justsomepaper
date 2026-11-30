@@ -1,5 +1,7 @@
 # Unconditional Linear-Edge Perfectly Pebblable Graphs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648755.svg)](https://doi.org/10.5281/zenodo.24648755)
+
 **Author:** Ximing Wang (`vexpaer`)  
 **Date:** November 28, 2026  
 **Priority status:** Provisional
@@ -86,3 +88,7 @@ The search conducted for this work did not identify an earlier proof or Lean 4 f
 
 - [GitHub Release: sparse-perfect-pebbling-v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sparse-perfect-pebbling-v1.0.0)
 - Release assets: manuscript PDF, TeX source, and a ZIP containing the Lean source.
+
+## Citation
+
+Wang, Ximing (2026). *Unconditional Linear-Edge Perfectly Pebblable Graphs* (Version 1.0.1) [Preprint]. Zenodo. [10.5281/zenodo.24648755](https://doi.org/10.5281/zenodo.24648755) ([record 24648755](https://zenodo.org/records/24648755)). See [CITATION.cff](CITATION.cff) for machine-readable citation metadata.

@@ -1,5 +1,7 @@
 # Sharp Stability for Maximal Hyperplane Covers of the Hypercube
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648754.svg)](https://doi.org/10.5281/zenodo.24648754)
+
 **Author:** Ximing Wang (`vexpaer@gmail.com`)  
 **Date:** November 2026
 
@@ -36,3 +38,7 @@ The CI run uploads the generated axiom report as the workflow artifact `maximal-
 The repository workflow builds the module against the pinned Mathlib snapshot used by the collection and audits the principal theorems listed above. The allowed foundational axioms are `propext`, `Classical.choice`, and `Quot.sound`. See [Maximal hyperplane stability Lean CI](../../.github/workflows/maximal-hyperplane-stability-lean.yml).
 
 The release [maximal-hyperplane-stability-v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/maximal-hyperplane-stability-v1.0.0) is intended to contain the PDF, TeX source, and a Lean source/toolchain ZIP.
+
+## Citation
+
+Wang, Ximing (2026). *Sharp Stability for Maximal Hyperplane Covers of the Hypercube* (Version 1.0.0) [Preprint]. Zenodo. [10.5281/zenodo.24648754](https://doi.org/10.5281/zenodo.24648754) ([record 24648754](https://zenodo.org/records/24648754)). See [CITATION.cff](CITATION.cff) for machine-readable citation metadata.

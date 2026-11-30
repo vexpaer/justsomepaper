@@ -24,16 +24,12 @@
 -/
 
 
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.Basic
+import Mathlib
 
 
 open Matrix Complex
+
+set_option maxHeartbeats 2000000
 
 
 namespace OQP_M17

@@ -34,6 +34,8 @@ due to container environment limitations.
 open Finset BigOperators
 
 
+set_option maxHeartbeats 2000000
+
 namespace OEISA382837
 
 
@@ -68,7 +70,7 @@ lemma altSum_nonneg :
     exact hnonneg x (List.mem_singleton_self x)
   | x :: y :: rest, hpair, hnonneg => by
     simp only [altSum]
-    have hxy : y ≤ x := List.rel_of_pairwise_cons hpair (List.mem_cons_self y rest)
+    have hxy : y ≤ x := List.rel_of_pairwise_cons hpair (List.mem_cons_self)
     have hrest_pair : rest.Pairwise (· ≥ ·) := (List.pairwise_cons.mp (List.pairwise_cons.mp hpair).2).2
     have hrest_nonneg : ∀ z ∈ rest, 0 ≤ z := fun z hz =>
       hnonneg z (List.mem_cons_of_mem x (List.mem_cons_of_mem y hz))
@@ -100,6 +102,7 @@ lemma altSum_le_three {a b c : ℤ} {rest : List ℤ}
   have htail_nonneg : ∀ z ∈ c :: rest, 0 ≤ z := fun z hz =>
     hnonneg z (List.mem_cons_of_mem a (List.mem_cons_of_mem b hz))
   have hc : altSum (c :: rest) ≤ c := altSum_le_head htail_pair htail_nonneg
+  simp only [altSum] at hc
   linarith
 
 
@@ -119,7 +122,7 @@ theorem mul_sub_alternatingDivisorSum_ge {k p : ℕ} (hk : 2 ≤ k) (hp : p.Prim
   have hk_pos : 0 < k := by omega
   have hk_ne : k ≠ 0 := by omega
   set L : List ℕ := k.divisors.sort (· ≥ ·)
-  have hL_pair : L.Pairwise (· ≥ ·) := Finset.pairwise_sort k.divisors (· ≥ ·)
+  have hL_pair : L.Pairwise (· ≥ ·) := Finset.sort_sorted (· ≥ ·) k.divisors
   have hL_nodup : L.Nodup := Finset.sort_nodup (· ≥ ·) k.divisors
   have hL_mem : ∀ d, d ∈ L ↔ d ∣ k := by
     intro d
@@ -138,7 +141,7 @@ theorem mul_sub_alternatingDivisorSum_ge {k p : ℕ} (hk : 2 ≤ k) (hp : p.Prim
     rw [hL_eq] at hk_in
     exact False.elim (List.not_mem_nil hk_in)
   | cons d0 tail =>
-    have hd0_dvd : d0 ∣ k := (hL_mem d0).mp (by rw [hL_eq]; exact List.mem_cons_self d0 tail)
+    have hd0_dvd : d0 ∣ k := (hL_mem d0).mp (by rw [hL_eq]; exact List.mem_cons_self)
     have hd0_le : d0 ≤ k := Nat.le_of_dvd hk_pos hd0_dvd
     have hk_le_d0 : k ≤ d0 := by
       rw [hL_eq] at hk_in hL_pair
@@ -146,7 +149,7 @@ theorem mul_sub_alternatingDivisorSum_ge {k p : ℕ} (hk : 2 ≤ k) (hp : p.Prim
       · exact le_refl k
       · exact List.rel_of_pairwise_cons hL_pair hmem
     have hd0_eq : d0 = k := le_antisymm hd0_le hk_le_d0
-    subst hd0_eq
+    subst d0
     -- `1 ∈ tail`, so `tail` is nonempty.
     have h1_tail : 1 ∈ tail := by
       rw [hL_eq] at h1_in
@@ -192,11 +195,11 @@ theorem mul_sub_alternatingDivisorSum_ge {k p : ℕ} (hk : 2 ≤ k) (hp : p.Prim
         have hd1_dvd : d1 ∣ k := (hL_mem d1).mp (by rw [hL_full]; simp)
         have hd1_lt_k : d1 < k := by
           rw [hL_full] at hL_pair hL_nodup
-          have hle : d1 ≤ k := List.rel_of_pairwise_cons hL_pair (List.mem_cons_self d1 _)
+          have hle : d1 ≤ k := List.rel_of_pairwise_cons hL_pair (List.mem_cons_self)
           have hne : k ≠ d1 := fun h => by
             have := (List.nodup_cons.mp hL_nodup).1
             rw [h] at this
-            exact this (List.mem_cons_self d1 _)
+            exact this (List.mem_cons_self)
           omega
         have hd1_pos : 0 < d1 := Nat.pos_of_dvd_of_pos hd1_dvd hk_pos
         have hkd1_dvd : k / d1 ∣ k := Nat.div_dvd_of_dvd hd1_dvd
@@ -233,11 +236,11 @@ theorem mul_sub_alternatingDivisorSum_ge {k p : ℕ} (hk : 2 ≤ k) (hp : p.Prim
           rw [hL_full] at hL_pair hL_nodup
           have htail_pair := (List.pairwise_cons.mp hL_pair).2
           have htail_nodup := (List.nodup_cons.mp hL_nodup).2
-          have hle : d2 ≤ d1 := List.rel_of_pairwise_cons htail_pair (List.mem_cons_self d2 _)
+          have hle : d2 ≤ d1 := List.rel_of_pairwise_cons htail_pair (List.mem_cons_self)
           have hne : d1 ≠ d2 := fun h => by
             have := (List.nodup_cons.mp htail_nodup).1
             rw [h] at this
-            exact this (List.mem_cons_self d2 _)
+            exact this (List.mem_cons_self)
           omega
         have hkd2_gt_q : q < k / d2 := by
           have hmul : (k / d2) * d2 = k := Nat.div_mul_cancel hd2_dvd
@@ -291,16 +294,19 @@ lemma totient_mul_le (M q : ℕ) : Nat.totient (M * q) ≤ Nat.totient M * q := 
   have hcard : A.card ≤ B.card := by
     apply Finset.card_le_card_of_injOn (fun x => (x % M, x / M))
     · intro x hx
-      simp only [A, B, Finset.mem_filter, Finset.mem_range, Finset.mem_product] at hx ⊢
+      change x ∈ (Finset.range (M * q)).filter (Nat.Coprime (M * q)) at hx
+      change (x % M, x / M) ∈ ((Finset.range M).filter (Nat.Coprime M)) ×ˢ (Finset.range q)
+      rw [Finset.mem_filter, Finset.mem_range] at hx
+      rw [Finset.mem_product, Finset.mem_filter, Finset.mem_range, Finset.mem_range]
       refine ⟨⟨Nat.mod_lt x hM_pos, ?_⟩, Nat.div_lt_of_lt_mul (by rwa [mul_comm])⟩
       have hcopM : Nat.Coprime M x := hx.2.coprime_mul_right
-      exact (Nat.coprime_self_add_right.mp ?_)
-        |> fun _ => (Nat.Coprime.symm ((Nat.coprime_mod_left_iff).mpr hcopM.symm))
+      exact (Nat.coprime_mod_left_iff.mpr hcopM.symm).symm
     · intro x _ y _ hxy
       simp only [Prod.mk.injEq] at hxy
       have hx' := Nat.mod_add_div x M
       have hy' := Nat.mod_add_div y M
-      omega
+      rw [hxy.1, hxy.2] at hx'
+      exact hx'.symm.trans hy'
   simpa [B, Finset.card_product] using hcard
 
 
@@ -348,7 +354,7 @@ theorem inA382837_of_dvd {M k p : ℕ} (hk : 2 ≤ k) (hMk : M ∣ k) (hp : p.Pr
 
 /-- Harmonic partial sum lower bound: `1 + j / 2 ≤ ∑_{m=1}^{2^j} 1 / m`. -/
 lemma harmonic_two_pow_ge (j : ℕ) :
-    (1 : ℚ) + (j : ℚ) / 2 ≤ ∑ m ∈ Finset.Icc 1 (2 ^ j), (1 : ℚ) / (m : ℚ) := by
+    (1 : ℚ) + (j : ℚ) / 2 ≤ ∑ m ∈ Finset.Icc (1 : ℕ) (2 ^ j), (1 : ℚ) / (m : ℚ) := by
   induction j with
   | zero => simp
   | succ j ih =>
@@ -435,6 +441,7 @@ lemma harmonic_le_prime_prod (N : ℕ) :
       have hpow_dvd : p ^ (m.factorization p) ∣ m := Nat.ordProj_dvd m p
       have hpow_le : p ^ (m.factorization p) ≤ m := Nat.le_of_dvd hm_pos hpow_dvd
       have hlt_pow : m.factorization p < 2 ^ (m.factorization p) := Nat.lt_two_pow_self
+      change m.factorization p < N + 1
       have h2_le : 2 ^ (m.factorization p) ≤ p ^ (m.factorization p) :=
         Nat.pow_le_pow_left hp.two_le _
       omega
@@ -520,11 +527,13 @@ theorem exists_disjoint_primes_totient_ratio_lt (S : Finset ℕ) (B : ℕ) :
     exact (Finset.mem_filter.mp (Finset.mem_sdiff.mp hq).1).2
   · have hQ_eq : Q = (Q ∩ S') ∪ P := by
       ext q
-      simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff, S', Finset.mem_filter]
+      rw [Finset.mem_union, Finset.mem_inter]
+      change q ∈ Q ↔ (q ∈ Q ∧ q ∈ S') ∨ q ∈ Q \ S
+      rw [Finset.mem_sdiff]
       constructor
       · intro hq
         by_cases hS : q ∈ S
-        · exact Or.inl ⟨hq, hS, (Finset.mem_filter.mp hq).2⟩
+        · exact Or.inl ⟨hq, Finset.mem_filter.mpr ⟨hS, (Finset.mem_filter.mp hq).2⟩⟩
         · exact Or.inr ⟨hq, hS⟩
       · rintro (⟨hq, _⟩ | ⟨hq, _⟩) <;> exact hq
     have hdisj_QS : Disjoint (Q ∩ S') P := by
@@ -533,7 +542,7 @@ theorem exists_disjoint_primes_totient_ratio_lt (S : Finset ℕ) (B : ℕ) :
       have hS : q ∈ S := (Finset.mem_filter.mp (Finset.mem_inter.mp h1).2).1
       exact (Finset.mem_sdiff.mp h2).2 hS
     have hQS_le_CS : ∏ q ∈ Q ∩ S', (q : ℚ) / ((q - 1 : ℕ) : ℚ) ≤ CS := by
-      apply Finset.prod_le_prod_of_subset_of_one_le' Finset.inter_subset_right
+      apply Finset.prod_le_prod_of_subset_of_one_le Finset.inter_subset_right
       intro q hq _
       have hqp : q.Prime := (Finset.mem_filter.mp hq).2
       have hq1_pos : (0 : ℚ) < ((q - 1 : ℕ) : ℚ) := by
@@ -700,8 +709,9 @@ theorem exists_constellation_arithmetic_progression (hs : List ℕ) (S : Finset 
       omega
     · intro t h' hh'
       rw [hM_eq]
-      rcases List.mem_cons.mp hh' with rfl | hmem_rest
-      · -- Case `h' = h`: show `M₂ ∣ k₀ + t * M + h`.
+      rcases List.mem_cons.mp hh' with heq | hmem_rest
+      · subst h'
+        -- Case `h' = h`: show `M₂ ∣ k₀ + t * M + h`.
         have hM₂_dvd : M₂ ∣ k₀ + t * M + h := by
           have hmod : (k₀ + t * M + h) % M₂ = 0 := by
             have h1 : k₀ + t * M + h = (x + h) + (M₁ * (k₁ + 2 + t)) * M₂ := by
@@ -761,7 +771,7 @@ theorem jaiswal_conjecture_strong (n : ℕ) :
   set M := ∏ q ∈ U, q
   refine Set.infinite_of_injective_forall_mem (f := fun t : ℕ => k₀ + t * M) ?_ ?_
   · intro t₁ t₂ h
-    have hmul : t₁ * M = t₂ * M := by omega
+    have hmul : t₁ * M = t₂ * M := Nat.add_left_cancel h
     exact Nat.eq_of_mul_eq_mul_right hM_pos hmul
   · intro t
     refine ⟨?_, ?_⟩
@@ -801,7 +811,7 @@ theorem exists_odd_even_constellation (hs : List ℕ) (heven : ∀ h ∈ hs, Eve
     refine ⟨?_, ?_⟩
     · rcases hk₁_odd with ⟨a, ha⟩
       rcases heven h hh with ⟨b, hb⟩
-      refine ⟨a + t * M + b, ?_⟩; omega
+      refine ⟨a + t * M + b, ?_⟩; rw [ha, hb]; ring
     · have : k₁ + t * (2 * M) + h = k₁ + (2 * t) * M + h := by ring
       rw [this]
       exact hprop (2 * t) h hh
@@ -812,7 +822,7 @@ theorem exists_odd_even_constellation (hs : List ℕ) (heven : ∀ h ∈ hs, Eve
     refine ⟨?_, ?_⟩
     · rcases hk₀_odd with ⟨a, ha⟩
       rcases heven h hh with ⟨b, hb⟩
-      refine ⟨a + t * M + b, ?_⟩; omega
+      refine ⟨a + t * M + b, ?_⟩; rw [ha, hb]; ring
     · have : k₁ + M + t * (2 * M) + h = k₁ + (2 * t + 1) * M + h := by ring
       rw [this]
       exact hprop (2 * t + 1) h hh
@@ -827,7 +837,7 @@ theorem infinitely_many_odd_inA382837 :
     rcases hM_odd with ⟨a, rfl⟩; omega
   refine Set.infinite_of_injective_forall_mem (f := fun t : ℕ => k₀ + t * (2 * M)) ?_ ?_
   · intro t₁ t₂ h
-    have hmul : t₁ * (2 * M) = t₂ * (2 * M) := by omega
+    have hmul : t₁ * (2 * M) = t₂ * (2 * M) := Nat.add_left_cancel h
     exact Nat.eq_of_mul_eq_mul_right hM_pos hmul
   · intro t
     simpa using hprop t 0 (by simp)

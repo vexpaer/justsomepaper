@@ -193,28 +193,46 @@ theorem mod_p_of_representable {p q n : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q) (hcop
 `a 0 = M - 1`, `a (m + 1) = M * (∏ i ∈ range (m + 1), a i) - 1`. -/
 def euclidSeq (M : ℕ) : ℕ → ℕ
   | 0 => M - 1
-  | m + 1 => M * (∏ i ∈ Finset.range (m + 1), euclidSeq M i) - 1
+  | m + 1 => M * (∏ i ∈ Finset.range (m + 1), if h : i < m + 1 then euclidSeq M i else 1) - 1
+termination_by m => m
+decreasing_by omega
 
-lemma euclidSeq_ge_two {M : ℕ} (hM : 3 ≤ M) : ∀ m, 2 ≤ euclidSeq M m
-  | 0 => by simp [euclidSeq]; omega
-  | m + 1 => by
-    have hprod : 1 ≤ ∏ i ∈ Finset.range (m + 1), euclidSeq M i :=
-      Finset.one_le_prod' fun i _ => le_trans (by omega) (euclidSeq_ge_two hM i)
-    simp only [euclidSeq]
-    omega
+lemma euclidSeq_succ (M m : ℕ) :
+    euclidSeq M (m + 1) = M * (∏ i ∈ Finset.range (m + 1), euclidSeq M i) - 1 := by
+  rw [euclidSeq]
+  congr 2
+  apply Finset.prod_congr rfl
+  intro i hi
+  rw [dif_pos (Finset.mem_range.mp hi)]
+
+lemma euclidSeq_ge_two {M : ℕ} (hM : 3 ≤ M) : ∀ m, 2 ≤ euclidSeq M m := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    cases m with
+    | zero => rw [euclidSeq]; omega
+    | succ m =>
+      have hprod : 1 ≤ ∏ i ∈ Finset.range (m + 1), euclidSeq M i :=
+        Finset.one_le_prod' fun i hi => le_trans (by omega) (ih i (Finset.mem_range.mp hi))
+      rw [euclidSeq_succ]
+      have hmul : M ≤ M * (∏ i ∈ Finset.range (m + 1), euclidSeq M i) := by
+        simpa using Nat.mul_le_mul_left M hprod
+      omega
 
 lemma euclidSeq_mod {M : ℕ} (hM : 3 ≤ M) : ∀ m, euclidSeq M m % M = M - 1
-  | 0 => Nat.mod_eq_of_lt (by omega)
+  | 0 => by rw [euclidSeq, Nat.mod_eq_of_lt (by omega)]
   | m + 1 => by
     set P := ∏ i ∈ Finset.range (m + 1), euclidSeq M i
     have hP : 1 ≤ P :=
       Finset.one_le_prod' fun i _ => le_trans (by omega) (euclidSeq_ge_two hM i)
     have hrewrite : M * P - 1 = M * (P - 1) + (M - 1) := by
       have : M * (P - 1) + M = M * P := by
-        rw [← Nat.mul_succ, Nat.sub_add_cancel hP]
+        rw [← Nat.mul_add, Nat.sub_add_cancel hP]
       omega
-    simp only [euclidSeq]
-    rw [hrewrite, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
+    rw [euclidSeq_succ]
+    change (M * P - 1) % M = M - 1
+    rw [hrewrite]
+    simp [Nat.add_mod, Nat.mod_eq_of_lt (show M - 1 < M by omega)]
 
 lemma euclidSeq_strictMono {M : ℕ} (hM : 3 ≤ M) : StrictMono (euclidSeq M) := by
   refine strictMono_nat_of_lt_succ fun m => ?_
@@ -226,8 +244,9 @@ lemma euclidSeq_strictMono {M : ℕ} (hM : 3 ≤ M) : StrictMono (euclidSeq M) :
   have hle : euclidSeq M m ≤ ∏ i ∈ Finset.range (m + 1), euclidSeq M i :=
     Nat.le_of_dvd hprod_pos hdiv
   have hge2 : 2 ≤ euclidSeq M m := euclidSeq_ge_two hM m
-  simp only [euclidSeq]
-  nlinarith
+  rw [euclidSeq_succ]
+  have hmul : 3 * (∏ i ∈ Finset.range (m + 1), euclidSeq M i) ≤ M * (∏ i ∈ Finset.range (m + 1), euclidSeq M i) := Nat.mul_le_mul_right _ hM
+  omega
 
 lemma euclidSeq_pairwise_coprime {M : ℕ} (hM : 3 ≤ M) :
     ∀ i j, i ≠ j → (euclidSeq M i).Coprime (euclidSeq M j) := by
@@ -246,7 +265,10 @@ lemma euclidSeq_pairwise_coprime {M : ℕ} (hM : 3 ≤ M) :
   rw [Nat.coprime_iff_gcd_eq_one]
   set g := Nat.gcd (euclidSeq M i) (euclidSeq M (m + 1))
   have hg1 : g ∣ euclidSeq M i := Nat.gcd_dvd_left _ _
-  have hg2 : g ∣ M * P - 1 := Nat.gcd_dvd_right _ _
+  have hg2 : g ∣ M * P - 1 := by
+    have hd : g ∣ euclidSeq M (m + 1) := Nat.gcd_dvd_right _ _
+    rw [euclidSeq_succ] at hd
+    exact hd
   have hgMP : g ∣ M * P := dvd_mul_of_dvd_right (dvd_trans hg1 hdivP) M
   have hg_one : g ∣ 1 := by
     have hsub : M * P - (M * P - 1) = 1 := by
@@ -263,6 +285,7 @@ theorem not_representable_4_3_of_mod_3 {n : ℕ} (hn : n % 3 = 2) :
   have hndvd : ¬ (3 ∣ n) := by omega
   obtain ⟨k, hk⟩ := mod_q_of_representable (by omega) (by omega) (by decide) hrep hndvd
   have hpow : 4 ^ k % 3 = 1 := by
+    clear hk
     induction k with
     | zero => rfl
     | succ k ih => rw [pow_succ, Nat.mul_mod, ih]; norm_num
@@ -285,11 +308,13 @@ theorem not_representable_7_2_of_mod_7 {n : ℕ} (hn : n % 7 = 6) :
   have hndvd : ¬ (7 ∣ n) := by omega
   obtain ⟨l, hl⟩ := mod_p_of_representable (by omega) (by omega) (by decide) hrep hndvd
   have hpow : 2 ^ l % 7 ∈ ({1, 2, 4} : Finset ℕ) := by
+    clear hl
     induction l with
     | zero => simp
     | succ l ih =>
+      simp only [Finset.mem_insert, Finset.mem_singleton] at ih ⊢
       rw [pow_succ, Nat.mul_mod]
-      fin_cases ih <;> decide
+      rcases ih with h | h | h <;> rw [h] <;> norm_num
   rw [Nat.ModEq, hn] at hl
   rw [← hl] at hpow
   simp at hpow
@@ -370,7 +395,7 @@ lemma choose_le_inv_pow_mul {a b : ℕ} {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
   have hmul : ((Nat.choose (a + b) a : ℕ) : ℝ) ≤ 1 / (t ^ a * (1 - t) ^ b) := by
     rw [le_div_iff₀ (mul_pos hpos1 hpos2)]
     linarith
-  simpa [div_eq_mul_inv, mul_inv] using hmul
+  simpa [div_eq_mul_inv, mul_inv, mul_comm] using hmul
 
 /-! ### 6. Theorem 4: Explicit Entropy Regimes & Complete Classification -/
 
@@ -411,7 +436,11 @@ theorem classification_of_pairs (p q : ℕ) (hq : 2 ≤ q) (hpq : q < p) (hcop :
   · have hq23 : q = 2 ∨ q = 3 := by omega
     rcases hq23 with rfl | rfl
     · have hp_odd : p % 2 = 1 := by
-        have := hcop.gcd_eq_one
+        have hndvd : ¬ 2 ∣ p := by
+          intro hd
+          have hg : 2 ∣ Nat.gcd p 2 := Nat.dvd_gcd hd dvd_rfl
+          rw [hcop.gcd_eq_one] at hg
+          omega
         omega
       by_cases hp11 : 11 ≤ p
       · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨le_rfl, hp11⟩)))

@@ -71,10 +71,10 @@ where $\mathcal{K} = \operatorname{span}\{e^{-i H_c t}\ket{\psi(0)} : t \in \mat
 \begin{equation}\label{eq:frontier}
 \eta_{\mathcal{K},\max}(k) = \frac{1}{\sqrt{\lceil N/k \rceil}}, \qquad \Ent[U] \ge \left\lceil \frac{N}{\lfloor \eta_{\mathcal{K}}^{-2} \rfloor} \right\rceil \ge \lceil N \eta_{\mathcal{K}}^2 \rceil \ge \lceil N \eta^2 \rceil,
 \end{equation}
-saturated by balanced cluster-flip evolutions. However, as recorded on the official O13 catalog page (\href{https://openquantumproblems.com/p/O13}{openquantumproblems.com/p/O13}, reviewed 2026-11-16), the five-page v1 arXiv posting of~\cite{SunLuJin2026} provides only a proof sketch and defers both the fixed-partition lemma and the Margolus--Levitin branch bound $\tau_{\mathrm{ML}}^{\mathcal{K}}/T \le 1/m$ to a Supplemental Material that is not publicly available on arXiv. Consequently, O13 remained open as a publicly checkable result.
+saturated by balanced cluster-flip evolutions. However, as recorded on the official O13 catalog page (\href{https://openquantumproblems.com/p/O13}{openquantumproblems.com/p/O13}, reviewed 2026-11-16), the five-page v1 arXiv posting of~\cite{SunLuJin2026} provides only a proof sketch and defers both the fixed-partition lemma and the Margolus--Levitin branch bound $\tau_{\mathrm{ML}}^{\mathcal{K}}/T \le 1/m$ to a Supplemental Material that is not publicly available on arXiv. Consequently, O13 remained open as a publicly checkable result. The fixed-partition reduction and the variance-based bound were also independently established in the earlier report of Chain.Ren~\cite{ChainRen2026}.
 
 \medskip
-\noindent\textbf{Literature Search Scope.} Before finalizing this work (November~28, 2026), we audited: (1) the official O13 problem page (\url{https://openquantumproblems.com/p/O13}) and full catalog repository \texttt{jpbruneton/open\_quantum\_problems}; (2) all 32 open and closed GitHub issues and pull requests (\#1--\#33) and all dated review logs in \texttt{docs/reviews/} through \texttt{2026-11-27-literature-update.md}; (3) arXiv, Zenodo, GitHub, and MathDB for \texttt{2503.02667}, \texttt{2605.16935}, and related quantum battery speed-limit formalizations. No other complete public proof or Lean~4 formalization of O13 was found. \emph{To the best of our knowledge, this work provides the first publicly verifiable, self-contained proof and complete Lean~4 formalization of Open Quantum Problem~O13 and the exact entanglement-depth speed frontier \eqref{eq:frontier}.}
+\noindent\textbf{Literature Search Scope.} Before finalizing this work (November~28, 2026), we audited: (1) the official O13 problem page (\url{https://openquantumproblems.com/p/O13}) and full catalog repository \texttt{jpbruneton/open\_quantum\_problems}; (2) all 32 open and closed GitHub issues and pull requests (\#1--\#33) and all dated review logs in \texttt{docs/reviews/} through \texttt{2026-11-27-literature-update.md}; (3) arXiv, Zenodo, GitHub, and MathDB for \texttt{2503.02667}, \texttt{2605.16935}, and related quantum battery speed-limit formalizations. No other complete public proof or Lean~4 formalization of O13 was found. \emph{To the best of our knowledge, this work provides the first publicly verifiable, self-contained proof of the full combined-QSL bound and complete Lean~4 formalization of Open Quantum Problem~O13 and the exact entanglement-depth speed frontier \eqref{eq:frontier}.}
 
 \section{Overview of the Proof}
 Rather than relying on Baire category theory, Fubini--Study Riemannian geometry, or Minkowski's integral inequality, our proof is completely algebraic and elementary:
@@ -240,7 +240,7 @@ All results in this paper are completely formalized in Lean~4 without any \textt
     \item \textbf{Toolchain:} Lean~4.33.1 (\texttt{leanprover/lean4:v4.33.1}, Lake~5.0.0) with Mathlib commit \texttt{0df444a360ea}.
     \item \textbf{Build status:} \texttt{lake build O13Battery} succeeds with 0 errors, 0 warnings, and 0 \texttt{sorry}.
     \item \textbf{Axiom audit:} \texttt{\#print axioms} confirms that every theorem depends solely on \texttt{[propext, Classical.choice, Quot.sound]}.
-    \item \textbf{Scope boundary:} The formalization covers the complete statement of O13 (closed, pure, exact complete charging under any finite-dimensional time-independent Hermitian Hamiltonian, both global and cyclic-subspace QSL conventions, and sharpness for all $N \ge 1, 1 \le k \le N$). Extensions outside O13's stated domain (approximate/partial charging, mixed states, open dynamics, time-dependent controls) remain open as noted in~\cite{SunLuJin2026} and on the O13 page.
+    \item \textbf{Scope boundary:} The formalization covers the complete statement of O13 (closed, pure, exact complete charging under any finite-dimensional time-independent Hermitian Hamiltonian, both global and cyclic-subspace QSL conventions, and sharpness for all $N \ge 1, 1 \le k \le N$). Extensions outside O13's stated domain (approximate/partial charging, mixed states, open dynamics, time-dependent controls) are not treated here; see~\cite{SunLuJin2026,ChainRen2026} and the O13 page.
 \end{itemize}
 
 \begin{table}[h]
@@ -281,6 +281,9 @@ H.-L.~Shi, L.~Gan, K.~Zhang, X.-H.~Wang, and W.-L.~Yang, \emph{Quantum Charging 
 
 \bibitem{SunLuJin2026}
 W.~Sun, G.~Lu, and Y.~Jin, \emph{Exact Entanglement-Depth Speed Frontier for Complete Quantum Charging}, \href{https://arxiv.org/abs/2605.16935v1}{arXiv:2605.16935v1} (May 2026).
+
+\bibitem{ChainRen2026}
+Chain.Ren, \emph{Exact variance-budget frontiers for partial charging at bounded entanglement depth}, version 1.0.1 (2026), \href{https://github.com/Asakitan/partial-quantum-battery-depth-frontiers/blob/proof-v1.0.1/PROOF.md}{versioned public report}.
 
 \bibitem{OQP}
 J.-P.~Bruneton, \emph{Open Problems in Quantum Mechanics for AI Agents}, Entry O13, \url{https://openquantumproblems.com/p/O13} (accessed November 28, 2026).

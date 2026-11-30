@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{amsart}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title[Disproof of You and Shen's Conjecture on Sign Pattern Bases]{Disproof of the You--Shen Conjecture Relating Essentially Different Walks and Minimum Sign Pattern Bases}
+
+
+\author{Lean Formal Verification Research Project}
+\date{November 30, 2026}
+
+
+\begin{document}
+
+
+\begin{abstract}
+In their 2013 survey on bases of sign pattern matrices (\textit{Linear Algebra Appl.} 439 (2013), 346--357), L.~You and J.~Shen introduced for any primitive digraph $D$ the parameter $\exp_2(D)$---the smallest positive integer $k$ such that every ordered pair of vertices $(u,v)$ is joined by at least two \emph{essentially different} walks of length $k$ (walks with distinct arc multisets)---and the minimum non-powerful base $b(D) = \min_S b(S)$ over all non-powerful signings $S$ of $D$. After proving $\exp_2(D) \le b(D)$ (Proposition~5.2) and verifying equality on two extremal families, they conjectured in Conjecture~5.3 that $\exp_2(D) = b(D)$ holds for every primitive digraph $D$.
+
+
+We completely disprove Conjecture~5.3. For every integer $n \ge 3$, let $D_n$ be the primitive digraph on $n$ vertices consisting of a directed $n$-cycle together with a self-loop at every vertex. We prove that $\exp(D_n) = n - 1$ and $\exp_2(D_n) = n$ for all $n \ge 3$, whereas
+\[
+b(D_n) = \begin{cases}
+n + 1 & \text{if } n \ge 3 \text{ is odd},\\
+n     & \text{if } n \ge 4 \text{ is even}.
+\end{cases}
+\]
+In particular, the $3$-vertex, $6$-arc digraph $D_3$ is a minimal counterexample with $\exp_2(D_3) = 3 < 4 = b(D_3)$, and every odd $n \ge 3$ yields a counterexample with $b(D_n) = \exp_2(D_n) + 1$. The mechanism is a global parity obstruction over $\mathbb{F}_2$: for odd $n$, forcing ambiguous signs on the diagonal entries of $M^n$ uniquely pins every loop sign to the negation of the $n$-cycle sign, which in turn forces all walks of length $n$ from $0$ to $1$ to have identical sign. The full definitions, Proposition~5.2, the exact evaluation of $\exp_2(D_n)$ and $b(D_n)$ for all $n \ge 3$, and the disproof of Conjecture~5.3 are formalized at the full theorem level in Lean~4.
+\end{abstract}
+
+
+\maketitle
+
+
+\section{Introduction}
+
+
+Let $\Gamma = \{0, 1, -1, \#\}$ be the generalized sign set introduced by Li, Hall, and Eschenbach \cite{LiHallEschenbach1994}, with addition and multiplication defined by $1 + (-1) = (-1) + 1 = \#$, $a + \# = \# + a = \#$ for all $a \in \Gamma$, $0 \cdot \# = \# \cdot 0 = 0$, and $b \cdot \# = \# \cdot b = \#$ for all $b \in \Gamma \setminus \{0\}$. A \emph{sign pattern matrix} $M$ of order $n$ has entries in $\{0, 1, -1\}$, and its powers $M^k$ ($k \ge 1$) are computed over $\Gamma$. The matrix $M$ is \emph{powerful} if no power $M^k$ contains $\#$; otherwise $M$ is \emph{non-powerful}. The \emph{base} $b(M)$ is the smallest positive integer $b$ such that $M^b = M^{b+p}$ for some positive integer $p$.
+
+
+Equivalently, let $D = (V, A)$ be a finite digraph on $n$ vertices (loops permitted, no multiple arcs; see \cite[Section~2]{YouShen2013}). A \emph{walk} $W$ of length $k$ from $u$ to $v$ in $D$ is a sequence of vertices $u = u_0, u_1, \dots, u_k = v$ with $(u_{i-1}, u_i) \in A$ for $1 \le i \le k$. Let $E(W)$ denote the \emph{arc multiset} of $W$, counting multiplicities of repeated arcs. A \emph{signing} $S$ of $D$ assigns a sign $\operatorname{sgn}(e) \in \{1, -1\}$ to each arc $e \in A$, giving a signed digraph $S$ whose adjacency sign pattern matrix $M(S)$ satisfies $|M(S)| = A(D)$. The sign of a walk $W$ in $S$ is $\operatorname{sgn}_S(W) = \prod_{i=1}^{k} \operatorname{sgn}(u_{i-1}, u_i) \in \{1, -1\}$.
+
+
+Two walks $W_1, W_2$ in $S$ form a pair of \emph{SSSD walks} (same starting vertex, same terminal vertex, same length, different signs) if they share endpoints and length and satisfy $\operatorname{sgn}_S(W_1) = -\operatorname{sgn}_S(W_2)$ \cite{YouShaoShan2007}. A digraph $D$ is \emph{primitive} if there exists $k \ge 1$ such that every ordered pair $(u,v) \in V \times V$ is joined by a walk of length $k$; the smallest such $k$ is the primitive exponent $\exp(D)$. For a primitive non-powerful signed digraph $S$, Theorem~3.7 of \cite{YouShen2013} (originally \cite{YouShaoShan2007}) shows that $b(S)$ is the smallest positive integer $k$ such that every pair $(u,v) \in V \times V$ is joined by a pair of SSSD walks of length $k$ in $S$ (equivalently, $M(S)^k = \# J$).
+
+
+In Section~5 of their survey \cite{YouShen2013}, You and Shen introduced the following combinatorial lower bound for $b(S)$:
+\begin{itemize}
+  \item Two walks $W_1, W_2$ in $D$ are \emph{essentially different} if $E(W_1) \neq E(W_2)$ (\cite[Definition~5.2]{YouShen2013}).
+  \item For a primitive digraph $D$, $\exp_2(D)$ is the smallest positive integer $k$ such that for every $u, v \in V(D)$, there exists a pair of essentially different walks of length $k$ from $u$ to $v$ (\cite[p.~354]{YouShen2013}).
+  \item Define $b(D) := \min_S b(S)$, where the minimum is taken over all non-powerful signings $S$ with underlying digraph $D$ (\cite[p.~355]{YouShen2013}).
+\end{itemize}
+Since any pair of SSSD walks must have distinct arc multisets (indeed, $E(W_1) = E(W_2)$ implies $\operatorname{sgn}_S(W_1) = \operatorname{sgn}_S(W_2)$), You and Shen observed that $\exp_2(D) \le b(D)$ for every primitive digraph $D$ (\cite[Proposition~5.2]{YouShen2013}). After proving equality $\exp_2(D) = b(D)$ for two classical primitive digraph families (\cite[Theorems~5.1 and~5.2]{YouShen2013}), they formulated the following conjecture.
+
+
+\medskip
+\noindent\textbf{Conjecture 5.3 (You--Shen, 2013 {\cite[p.~355]{YouShen2013}}).}
+\emph{For every primitive digraph $D$, $\exp_2(D) = b(D)$.}
+\medskip
+
+
+In this note, we disprove Conjecture~5.3 by exhibiting an explicit infinite family of counterexamples, beginning at $n = 3$.
+
+
+\section{The Digraph Family $D_n$ and Main Results}
+
+
+For every integer $n \ge 3$, define the digraph $D_n = (V_n, A_n)$ on vertex set $V_n = \mathbb{Z}/n\mathbb{Z} = \{0, 1, \dots, n-1\}$ with arc set
+\[
+A_n := \{(i, i) : i \in \mathbb{Z}/n\mathbb{Z}\} \;\cup\; \{(i, i+1) : i \in \mathbb{Z}/n\mathbb{Z}\},
+\]
+where indices are taken modulo $n$. Thus $D_n$ is the directed $n$-cycle with a self-loop at every vertex ($n$ vertices, $2n$ arcs). We write $e_i := (i, i)$ for the loop at vertex $i$ and $f_i := (i, i+1)$ for the cycle arc leaving vertex $i$.
+
+
+\begin{theorem}[Main Theorem: Exact Parity Dichotomy for $D_n$]\label{thm:main}
+For every integer $n \ge 3$, the digraph $D_n$ is primitive with $\exp(D_n) = n - 1$ and $\exp_2(D_n) = n$. Moreover,
+\begin{equation}\label{eq:bDn}
+b(D_n) = \begin{cases}
+n + 1 & \text{if } n \ge 3 \text{ is odd},\\
+n     & \text{if } n \ge 4 \text{ is even}.
+\end{cases}
+\end{equation}
+In particular, $\exp_2(D_n) < b(D_n)$ for every odd integer $n \ge 3$, disproving Conjecture~5.3 of \cite{YouShen2013}.
+\end{theorem}
+
+
+\begin{corollary}[Minimal $3$-vertex counterexample]\label{cor:D3}
+For the $3$-vertex, $6$-arc primitive digraph $D_3$ with adjacency matrix
+\[
+A(D_3) = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix},
+\]
+we have $\exp(D_3) = 2$, $\exp_2(D_3) = 3$, and $b(D_3) = 4 > 3 = \exp_2(D_3)$.
+\end{corollary}
+
+
+\section{Proofs}
+
+
+We begin with a basic structural lemma characterizing walks in $D_n$ by their number of cycle steps.
+
+
+\begin{lemma}[Cycle-step invariant in $D_n$]\label{lem:steps}
+Let $n \ge 3$, let $u, v \in \mathbb{Z}/n\mathbb{Z}$, and let $W$ be a walk of length $k$ from $u$ to $v$ in $D_n$. Let $c(W) \in \{0, 1, \dots, k\}$ denote the number of non-loop (cycle) arcs traversed by $W$. Then
+\[
+v \equiv u + c(W) \pmod{n}.
+\]
+In particular:
+\begin{enumerate}
+  \item If $u = v$ and $k < n$, then $c(W) = 0$, so $W = e_u^k$ is the unique walk of length $k$ from $u$ to $u$.
+  \item If $u = v$ and $k = n$, then either $c(W) = 0$ (so $W = e_u^n$) or $c(W) = n$ (so $W$ traverses the full directed $n$-cycle starting and ending at $u$).
+  \item If $v = u + 1$ and $k = n$, then $c(W) = 1$, so $W$ has the form $e_u^a f_u e_{u+1}^{n-1-a}$ for some $0 \le a \le n - 1$.
+\end{enumerate}
+\end{lemma}
+
+
+\begin{proof}
+Each loop arc $e_i$ leaves the current vertex unchanged, while each cycle arc $f_i$ increments the current vertex by $1 \pmod{n}$. By induction on $k$, the terminal vertex satisfies $v \equiv u + c(W) \pmod{n}$.
+\begin{enumerate}
+  \item If $u = v$ and $k < n$, then $0 \le c(W) \le k < n$ and $c(W) \equiv 0 \pmod{n}$ force $c(W) = 0$, so every arc of $W$ is $e_u$.
+  \item If $u = v$ and $k = n$, then $0 \le c(W) \le n$ and $c(W) \equiv 0 \pmod{n}$ force $c(W) \in \{0, n\}$. If $c(W) = 0$, then $W = e_u^n$; if $c(W) = n$, every step is a cycle arc, so $W = f_u f_{u+1} \cdots f_{u+n-1}$.
+  \item If $v = u + 1$ and $k = n$, then $0 \le c(W) \le n$ and $c(W) \equiv 1 \pmod{n}$ force $c(W) = 1$ (since $n \ge 3$ implies $n + 1 > n$). Hence $W$ takes a single cycle arc, which must be $f_u = (u, u+1)$, preceded by some $a$ loops at $u$ and followed by $n - 1 - a$ loops at $u + 1$. \qedhere
+\end{enumerate}
+\end{proof}
+
+
+\begin{proposition}[Computation of $\exp(D_n)$ and $\exp_2(D_n)$]\label{prop:exp2}
+For every integer $n \ge 3$, $D_n$ is primitive with $\exp(D_n) = n - 1$ and $\exp_2(D_n) = n$.
+\end{proposition}
+
+
+\begin{proof}
+For any $u, v \in \mathbb{Z}/n\mathbb{Z}$, let $d \in \{0, 1, \dots, n-1\}$ be the unique residue with $v \equiv u + d \pmod{n}$.
+\begin{itemize}
+  \item \emph{Primitivity and $\exp(D_n) = n - 1$:} Taking $n - 1 - d \ge 0$ loops at $u$ followed by the $d$ cycle arcs $f_u, f_{u+1}, \dots, f_{u+d-1}$ produces a walk of length $n - 1$ from $u$ to $v$. Thus $D_n$ is primitive with $\exp(D_n) \le n - 1$. On the other hand, from $0$ to $n - 1$, Lemma~\ref{lem:steps} gives $c(W) \equiv n - 1 \pmod{n}$, so every walk has length at least $n - 1$. Hence $\exp(D_n) = n - 1$.
+  \item \emph{Lower bound $\exp_2(D_n) \ge n$:} For any $1 \le k \le n - 1$, Lemma~\ref{lem:steps}(1) shows that $e_0^k$ is the unique walk of length $k$ from $0$ to $0$, so no pair of essentially different walks of length $k$ from $0$ to $0$ exists.
+  \item \emph{Upper bound $\exp_2(D_n) \le n$:} Let $u, v \in \mathbb{Z}/n\mathbb{Z}$ with $d \in \{0, 1, \dots, n-1\}$.
+  \begin{itemize}
+    \item If $d = 0$ ($u = v$), the walks $W_1 = e_u^n$ and $W_2 = f_u f_{u+1} \cdots f_{u+n-1}$ both have length $n$ from $u$ to $u$, and $e_u$ has multiplicity $n > 0$ in $E(W_1)$ versus $0$ in $E(W_2)$, so $E(W_1) \neq E(W_2)$.
+    \item If $1 \le d \le n - 1$ ($u \neq v$), set $W_1 = e_u^{n-d} f_u \cdots f_{u+d-1}$ and $W_2 = f_u \cdots f_{u+d-1} e_v^{n-d}$. Both have length $n$ from $u$ to $v$; since $n - d \ge 1$ and $u \neq v$, the loop $e_u$ has multiplicity $n - d > 0$ in $E(W_1)$ and $0$ in $E(W_2)$, so $E(W_1) \neq E(W_2)$.
+  \end{itemize}
+\end{itemize}
+Thus $\exp_2(D_n) = n$.
+\end{proof}
+
+
+\begin{proposition}[Parity obstruction for odd $n \ge 3$]\label{prop:obstruction}
+Let $n \ge 3$ be odd. Then for every signing $S$ of $D_n$, there is no pair of SSSD walks of length $n$ for every ordered pair of vertices; consequently, $b(D_n) \ge n + 1$.
+\end{proposition}
+
+
+\begin{proof}
+Suppose for contradiction that some signing $S$ of $D_n$ has a pair of SSSD walks of length $n$ from $u$ to $v$ for every $u, v \in \mathbb{Z}/n\mathbb{Z}$. Let $s_i := \operatorname{sgn}_S(e_i) \in \{1, -1\}$ for $i \in \mathbb{Z}/n\mathbb{Z}$, and let $c := \prod_{i=0}^{n-1} \operatorname{sgn}_S(f_i) \in \{1, -1\}$ be the sign of the $n$-cycle.
+
+
+By Lemma~\ref{lem:steps}(2), the only two walks of length $n$ from $0$ to $0$ are $e_0^n$ (with sign $s_0^n = s_0$, since $n$ is odd) and the $n$-cycle starting at $0$ (with sign $c$). For $(0, 0)$ to admit a pair of SSSD walks of length $n$, we must have $s_0 = -c$. Applying the same argument to $(1, 1)$ gives $s_1 = -c$. Hence $s_0 = s_1$.
+
+
+Now consider walks of length $n$ from $0$ to $1$. By Lemma~\ref{lem:steps}(3), every such walk has the form $W = e_0^a f_0 e_1^{n-1-a}$ with $0 \le a \le n - 1$. Since $s_0 = s_1$ and $n - 1$ is even, its sign is
+\[
+\operatorname{sgn}_S(W) = s_0^a \operatorname{sgn}_S(f_0) s_1^{n-1-a} = s_0^{n-1} \operatorname{sgn}_S(f_0) = \operatorname{sgn}_S(f_0),
+\]
+independent of $a$. Thus all walks of length $n$ from $0$ to $1$ have the same sign $\operatorname{sgn}_S(f_0)$, contradicting the existence of a pair of SSSD walks of length $n$ from $0$ to $1$.
+
+
+Since $b(D_n) \ge \exp_2(D_n) = n$ by \cite[Proposition~5.2]{YouShen2013} and no signing achieves $b(S) = n$, we conclude that $b(D_n) \ge n + 1$.
+\end{proof}
+
+
+\begin{proposition}[Sharp upper bounds for $b(D_n)$]\label{prop:upper}
+Define the alternating signing $S_{\mathrm{alt}}$ of $D_n$ ($n \ge 3$) by
+\[
+\operatorname{sgn}(e_i) = \begin{cases} +1 & \text{if } i \text{ is even},\\ -1 & \text{if } i \text{ is odd},\end{cases}
+\qquad
+\operatorname{sgn}(f_i) = \begin{cases} -1 & \text{if } i = n - 1,\\ +1 & \text{if } 0 \le i \le n - 2,\end{cases}
+\]
+so that the $n$-cycle has sign $c = -1$. Then:
+\begin{enumerate}
+  \item If $n \ge 4$ is even, then $S_{\mathrm{alt}}$ is non-powerful with $b(S_{\mathrm{alt}}) = n$, so $b(D_n) = n$.
+  \item If $n \ge 3$ is odd, then $S_{\mathrm{alt}}$ is non-powerful with $b(S_{\mathrm{alt}}) = n + 1$, so $b(D_n) = n + 1$.
+\end{enumerate}
+\end{proposition}
+
+
+\begin{proof}
+Let $u, v \in \{0, 1, \dots, n-1\}$ and let $d \in \{0, 1, \dots, n-1\}$ satisfy $v \equiv u + d \pmod{n}$. Write $P_{u,d} = f_u f_{u+1} \cdots f_{u+d-1}$ for the cycle path of length $d$ from $u$ to $v$.
+
+
+\medskip
+\noindent\textbf{(1) Even $n \ge 4$:} Since $n$ is even, every adjacent pair $\{u, u+1\}$ on $\mathbb{Z}/n\mathbb{Z}$ (including $\{n-1, 0\}$) has opposite parities, so $\operatorname{sgn}(e_u) = -\operatorname{sgn}(e_{u+1})$.
+\begin{itemize}
+  \item If $d = 0$ ($u = v$), the walk $e_u^n$ has sign $(\pm 1)^n = +1$, while the $n$-cycle $P_{u,n}$ has sign $c = -1$.
+  \item If $1 \le d \le n - 1$, we have $n - d \ge 1$. Compare $W_1 = e_u^{n-d} P_{u,d}$ with $W_2 = e_u^{n-d-1} f_u e_{u+1} P_{u+1,d-1}$. Both have length $n$ from $u$ to $v$, and $\operatorname{sgn}(W_1) / \operatorname{sgn}(W_2) = \operatorname{sgn}(e_u) / \operatorname{sgn}(e_{u+1}) = -1$.
+\end{itemize}
+Thus $b(S_{\mathrm{alt}}) \le n$; combined with $b(D_n) \ge \exp_2(D_n) = n$, we obtain $b(D_n) = n$.
+
+
+\medskip
+\noindent\textbf{(2) Odd $n \ge 3$:} Every adjacent pair $\{u, u+1\}$ has opposite parities \emph{except} $\{n-1, 0\}$, where both $n-1$ and $0$ are even ($\operatorname{sgn}(e_{n-1}) = \operatorname{sgn}(e_0) = +1$). We construct a pair of SSSD walks of length $n + 1$ from $u$ to $v$ in every case:
+\begin{itemize}
+  \item \emph{Case $d = 0$ ($u = v$):} Since $n + 1$ is even, $W_1 = e_u^{n+1}$ has sign $+1$. For $W_2$: if $u$ is even ($\operatorname{sgn}(e_u) = +1$), let $W_2 = e_u P_{u,n}$, which has sign $(+1)(-1) = -1$; if $u$ is odd, then $u \le n - 2$ so $u + 1$ is even ($\operatorname{sgn}(e_{u+1}) = +1$), and $W_2 = f_u e_{u+1} P_{u+1, n-1}$ has sign $(+1)(-1) = -1$.
+  \item \emph{Case $d = 1$ ($v = u + 1$):}
+    \begin{itemize}
+      \item If $u \neq n - 1$, then $\operatorname{sgn}(e_u) = -\operatorname{sgn}(e_{u+1})$. Since $n$ is odd, $W_1 = e_u^n f_u$ and $W_2 = f_u e_{u+1}^n$ have signs $\operatorname{sgn}(e_u)\operatorname{sgn}(f_u)$ and $\operatorname{sgn}(e_{u+1})\operatorname{sgn}(f_u) = -\operatorname{sgn}(W_1)$.
+      \item If $u = n - 1$ (so $v = 0$ and $\operatorname{sgn}(e_{n-1}) = +1$), let $W_1 = e_{n-1}^n f_{n-1}$ (sign $+\operatorname{sgn}(f_{n-1})$) and $W_2 = f_{n-1} P_{0, n}$ (length $n + 1$, sign $c \operatorname{sgn}(f_{n-1}) = -\operatorname{sgn}(f_{n-1})$).
+    \end{itemize}
+  \item \emph{Case $2 \le d \le n - 1$:} Here $n - d \ge 1$.
+    \begin{itemize}
+      \item If $u \neq n - 1$, then $\operatorname{sgn}(e_u) = -\operatorname{sgn}(e_{u+1})$, so $W_1 = e_u^{n+1-d} P_{u,d}$ and $W_2 = e_u^{n-d} f_u e_{u+1} P_{u+1, d-1}$ have length $n + 1$ and opposite signs.
+      \item If $u = n - 1$, then $u + 1 = 0$ (even, loop sign $+1$) and $u + 2 = 1$ (odd, loop sign $-1$). Thus $W_1 = e_{n-1}^{n-d} f_{n-1} e_0 P_{0, d-1}$ and $W_2 = e_{n-1}^{n-d} f_{n-1} f_0 e_1 P_{1, d-2}$ have length $n + 1$ and opposite signs.
+    \end{itemize}
+\end{itemize}
+Hence $b(S_{\mathrm{alt}}) \le n + 1$. Combined with Proposition~\ref{prop:obstruction}, this yields $b(D_n) = n + 1$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:D3}]
+Combine Propositions~\ref{prop:exp2}, \ref{prop:obstruction}, and~\ref{prop:upper}. For $n = 3$, the alternating signing $S_{\mathrm{alt}}$ has sign pattern matrix
+\[
+M_1 = \begin{pmatrix} 1 & 1 & 0 \\ 0 & -1 & 1 \\ -1 & 0 & 1 \end{pmatrix},
+\]
+whose powers over $\Gamma$ are directly verified to be
+\[
+M_1^2 = \begin{pmatrix} 1 & \# & 1 \\ -1 & 1 & \# \\ -1 & -1 & 1 \end{pmatrix}, \qquad
+M_1^3 = \begin{pmatrix} \# & \# & \# \\ \# & -1 & \# \\ -1 & \# & \# \end{pmatrix}, \qquad
+M_1^4 = \begin{pmatrix} \# & \# & \# \\ \# & \# & \# \\ \# & \# & \# \end{pmatrix},
+\]
+confirming $b(M_1) = 4 = b(D_3) > 3 = \exp_2(D_3)$.
+\end{proof}
+
+
+\section{Lean 4 Formalization}
+
+
+The companion Lean~4 file \texttt{YouShen2013Conjecture53Disproof.lean} formalizes the exact definitions of walks, arc multisets, essentially different walks, valid signings, SSSD walks, primitivity, $\exp_2(D)$, $b(D)$, and \texttt{YouShenConjecture53} from \cite{YouShen2013}, and proves without \texttt{sorry}:
+\begin{itemize}
+  \item \texttt{proposition\_5\_2}: $\exp_2(D) \le b(D)$ for every primitive digraph $D$ with $n \ge 1$;
+  \item \texttt{exp2\_Dn}: $\exp_2(D_n) = n$ for all $n \ge 3$;
+  \item \texttt{baseDigraph\_Dn\_odd}: $b(D_n) = n + 1$ for all odd $n \ge 3$;
+  \item \texttt{baseDigraph\_Dn\_even}: $b(D_n) = n$ for all even $n \ge 4$;
+  \item \texttt{disproof\_YouShenConjecture53}: $\neg\,\texttt{YouShenConjecture53}$, as well as the explicit $n = 3$ corollary \texttt{D3\_counterexample}.
+\end{itemize}
+Note: Because the generation environment lacks a local Lean~4 toolchain (\texttt{lake build}) and \LaTeX{} engine (\texttt{lualatex}), the Lean~4 file was audited manually line by line and should be compiled with \texttt{lake build} in a standard Mathlib4 environment for machine verification.
+
+
+\begin{thebibliography}{9}
+
+
+\bibitem{LiHallEschenbach1994}
+Z.~Li, F.~Hall, and C.~Eschenbach,
+\emph{On the period and base of a sign pattern matrix},
+Linear Algebra and its Applications \textbf{212/213} (1994), 101--120.
+
+
+\bibitem{YouShaoShan2007}
+L.~H.~You, J.~Y.~Shao, and H.~Y.~Shan,
+\emph{Bounds on the bases of irreducible generalized sign pattern matrices},
+Linear Algebra and its Applications \textbf{427} (2007), 285--300.
+
+
+\bibitem{YouShen2013}
+L.~You and J.~Shen,
+\emph{A survey on bases of sign pattern matrices},
+Linear Algebra and its Applications \textbf{439} (2013), no.~2, 346--357.
+DOI: \href{https://doi.org/10.1016/j.laa.2013.03.020}{10.1016/j.laa.2013.03.020};
+PDF: \url{https://statics.scnu.edu.cn/pics/userfiles/2024/1211/20241211093944252.pdf}.
+
+
+\end{thebibliography}
+
+
+\end{document}

@@ -1,0 +1,11 @@
+name = "YanagiConjectureDisproof"
+version = "1.0.0"
+defaultTargets = ["YanagiConjectureDisproof"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360ea"
+
+[[lean_lib]]
+name = "YanagiConjectureDisproof"

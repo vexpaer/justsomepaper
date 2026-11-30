@@ -1,7 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the archived preprint using the version-specific DOI."
 title: "Complete Graphs Maximize Modularity Edit Distance: Resolution of McDiarmid and Skerman's Question"
-type: article
 authors:
   - family-names: Wang
     given-names: Ximing
@@ -9,3 +8,12 @@ version: "1.0.0"
 doi: "10.5281/zenodo.24655260"
 url: "https://doi.org/10.5281/zenodo.24655260"
 repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/modularity-edit-distance"
+preferred-citation:
+  type: unpublished
+  title: "Complete Graphs Maximize Modularity Edit Distance: Resolution of McDiarmid and Skerman's Question"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026
+  doi: "10.5281/zenodo.24655260"
+  url: "https://doi.org/10.5281/zenodo.24655260"

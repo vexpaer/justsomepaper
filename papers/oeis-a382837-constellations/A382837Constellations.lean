@@ -603,7 +603,10 @@ theorem exists_disjoint_primes_totient_ratio_lt (S : Finset ℕ) (B : ℕ) :
       exact_mod_cast this
     have hmul_q : (B : ℚ) * (∏ q ∈ P, ((q - 1 : ℕ) : ℚ)) < ∏ q ∈ P, (q : ℚ) :=
       (lt_div_iff₀ hden_pos).mp hB_lt
-    exact_mod_cast hmul_q
+    have hcast : ((B * ∏ q ∈ P, (q - 1) : ℕ) : ℚ) <
+        ((∏ q ∈ P, q : ℕ) : ℚ) := by
+      simpa only [Nat.cast_mul, Nat.cast_prod] using hmul_q
+    exact Nat.cast_lt.mp hcast
 
 
 /-! ### Section 6: Totient of a Product of Distinct Primes & Main Constellation Theorem -/

@@ -135,9 +135,23 @@ theorem normSq_det_le_det_conjTranspose_mul_add_eps
     conv_lhs => rw [hU_spec]
     have h1 : ((ε ^ 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) =
         U * Matrix.diagonal (fun _ => ((ε ^ 2 : ℝ) : ℂ)) * Uᴴ := by
-      rw [Matrix.diagonal_const_smul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hU_mul]
-    rw [h1, ← Matrix.mul_add, ← Matrix.add_mul, Matrix.diagonal_add]
-    congr 2; ext i; simp [Complex.ofReal_add]
+      have hdiag : Matrix.diagonal (fun _ : n => ((ε ^ 2 : ℝ) : ℂ)) =
+          ((ε ^ 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) := by
+        ext i j
+        by_cases hij : i = j
+        · subst j
+          simp [Matrix.diagonal_apply_eq, Matrix.one_apply_eq]
+        · simp [Matrix.diagonal_apply_ne, Matrix.one_apply, hij]
+      rw [hdiag, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hU_mul]
+    have hadd : Matrix.diagonal (RCLike.ofReal ∘ hH.eigenvalues : n → ℂ) +
+        Matrix.diagonal (fun _ : n => ((ε ^ 2 : ℝ) : ℂ)) =
+        Matrix.diagonal (fun i => ((hH.eigenvalues i + ε ^ 2 : ℝ) : ℂ)) := by
+      ext i j
+      by_cases hij : i = j
+      · subst j
+        simp [Matrix.diagonal_apply_eq, Complex.ofReal_add, Function.comp_apply]
+      · simp [Matrix.diagonal_apply_ne, hij]
+    rw [h1, ← Matrix.add_mul, ← Matrix.mul_add, hadd]
   have hDetA : (Aᴴ * A).det = ∏ i : n, ((hH.eigenvalues i : ℝ) : ℂ) := by
     exact hH.det_eq_prod_eigenvalues
   have hDetShift :

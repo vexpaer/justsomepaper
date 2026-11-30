@@ -1,0 +1,138 @@
+name: A41 PI quadratic lower bound — Verify Lean formalization
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/a41-pi-quadratic-lower-bound/**'
+      - '.github/workflows/a41-pi-quadratic-lower-bound-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/a41-pi-quadratic-lower-bound/**'
+      - '.github/workflows/a41-pi-quadratic-lower-bound-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: papers/a41-pi-quadratic-lower-bound
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Reject unfinished proofs and custom axioms
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          files = [Path("A41PICodes.lean"), *sorted(Path("A41PICodes").glob("*.lean"))]
+          # Strip block and line comments before scanning, so documentation
+          # mentions of "sorry" (e.g. FinitePrefix.lean) are not false positives.
+          block = re.compile(r"/-.*?-/", re.S)
+          line = re.compile(r"--.*")
+          token = re.compile(r"\b(sorry|admit)\b")
+          failed = False
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              stripped = line.sub("", block.sub("", text))
+              if token.search(stripped) or re.search(r"(?m)^[ \t]*(axiom|opaque)[ \t]", stripped):
+                  print(f"forbidden token in {path}")
+                  failed = True
+          if failed:
+              raise SystemExit(1)
+          print("No unfinished proofs or custom axioms in Lean sources.")
+          PY
+      - name: Build and audit named theorems
+        run: |
+          set -o pipefail
+          lake build A41PICodes
+          python3 - <<'PY'
+          from pathlib import Path
+          theorems = [
+              "A41PICodes.macWilliams_dual_infeasible",
+              "A41PICodes.alternating_sum_ge_partial3",
+              "A41PICodes.racahTerm_nonneg_and_zero",
+              "A41PICodes.racahP_ge_lb3",
+              "A41PICodes.wWeight_nonneg",
+              "A41PICodes.sum_wWeight_eq_S0",
+              "A41PICodes.sum_wWeight_mul1_eq_S1",
+              "A41PICodes.sum_wWeight_mul2_eq_S2",
+              "A41PICodes.sum_wWeight_mul3_eq_S3",
+              "A41PICodes.S1_le_leading",
+              "A41PICodes.S2_ge_bound",
+              "A41PICodes.S3_le_leading",
+              "A41PICodes.alphaWeight_le_asymp",
+              "A41PICodes.sum_wWeight_racahP_ge_lb3Sum",
+              "A41PICodes.bernstein_sub1",
+              "A41PICodes.bernstein_sub2",
+              "A41PICodes.bernstein_sub3",
+              "A41PICodes.asymptotic_window_lb3_gt_alpha",
+              "A41PICodes.asymptotic_overlap_cover",
+              "A41PICodes.exact4F3Points_valid",
+              "A41PICodes.r3Intervals_valid",
+              "A41PICodes.finite_prefix_certificate",
+              "A41PICodes.macWilliams_infeasible_of_dual_witness",
+              "A41PICodes.a41_sharp_lower_bound_ge5",
+              "A41PICodes.a41_quadratic_lower_bound"
+          ]
+          lines = ["import A41PICodes"]
+          for t in theorems:
+              lines.append(f"#print axioms {t}")
+          Path("Audit.lean").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          theorems = [
+              "A41PICodes.macWilliams_dual_infeasible",
+              "A41PICodes.alternating_sum_ge_partial3",
+              "A41PICodes.racahTerm_nonneg_and_zero",
+              "A41PICodes.racahP_ge_lb3",
+              "A41PICodes.wWeight_nonneg",
+              "A41PICodes.sum_wWeight_eq_S0",
+              "A41PICodes.sum_wWeight_mul1_eq_S1",
+              "A41PICodes.sum_wWeight_mul2_eq_S2",
+              "A41PICodes.sum_wWeight_mul3_eq_S3",
+              "A41PICodes.S1_le_leading",
+              "A41PICodes.S2_ge_bound",
+              "A41PICodes.S3_le_leading",
+              "A41PICodes.alphaWeight_le_asymp",
+              "A41PICodes.sum_wWeight_racahP_ge_lb3Sum",
+              "A41PICodes.bernstein_sub1",
+              "A41PICodes.bernstein_sub2",
+              "A41PICodes.bernstein_sub3",
+              "A41PICodes.asymptotic_window_lb3_gt_alpha",
+              "A41PICodes.asymptotic_overlap_cover",
+              "A41PICodes.exact4F3Points_valid",
+              "A41PICodes.r3Intervals_valid",
+              "A41PICodes.finite_prefix_certificate",
+              "A41PICodes.macWilliams_infeasible_of_dual_witness",
+              "A41PICodes.a41_sharp_lower_bound_ge5",
+              "A41PICodes.a41_quadratic_lower_bound"
+          ]
+          for name in theorems:
+              pattern = r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+              matches = re.findall(pattern, s)
+              assert len(matches) == 1, f"Missing or ambiguous audit: {name}\n{s}"
+              axioms = {x.strip() for x in matches[0].split(",") if x.strip()}
+              assert axioms <= allowed, f"{name}: unexpected axioms {axioms - allowed}"
+          print("All requested theorem axiom checks passed.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a41-pi-quadratic-lower-bound-lean-axioms
+          path: papers/a41-pi-quadratic-lower-bound/lean-axioms.txt
+          if-no-files-found: warn

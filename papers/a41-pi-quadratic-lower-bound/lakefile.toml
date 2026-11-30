@@ -1,0 +1,16 @@
+name = "a41_pi_codes"
+version = "0.1.0"
+defaultTargets = ["A41PICodes"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "A41PICodes"

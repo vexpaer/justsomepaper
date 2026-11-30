@@ -9,3 +9,11 @@ The stable result lives in [papers/f19](../../papers/f19/). This directory prese
 - [history/diagonal-ci](history/diagonal-ci/): verified baseline snapshot, `ddeab5edf826752e1588932ac238f204d472ae57`.
 
 Nested historical workflows are preserved only as files; they do not execute as GitHub Actions. Continue research on a separate branch or in this workspace. Move results into the stable paper only after verification.
+
+## Research snapshot v1.1.0
+
+See [release scope and limitations](RELEASE_NOTES_v1.1.0.md).
+
+- [Degree-one Poisson–Gamma manuscript v3.1](poisson-gamma-bridge/n1_poisson_gamma_sharp_f19_proof_v3.1.md): reviewed manuscript; Lean pending.
+- [Vacuum–two-photon manuscript v3.1](vacuum-two-photon/n2_vacuum_two_photon_v3.1.md): analytic endpoints and previously independently checked rational certificate; fresh reproducibility artifacts and Lean pending.
+- [Lacunary multilevel v1.2.2](lacunary-multilevel/): reviewed v1.2.1 core, follow-up revision pending review; partial uncompiled Lean draft with three sorrys.

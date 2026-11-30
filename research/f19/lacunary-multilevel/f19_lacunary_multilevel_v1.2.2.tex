@@ -1,0 +1,588 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\geometry{margin=1in}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{\textbf{A Constant-One Wigner--Husimi Inequality\\for Arbitrary-Level Lacunary Fock Superpositions (v1.2.2)}}
+\author{Research Draft --- Open Quantum Problem F19 Advancement}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the conjectured constant-one Wigner--Husimi inequality of C.~N.~Gagatsos (Open Quantum Problem F19, \href{https://arxiv.org/abs/2611.30969}{arXiv:2611.30969}, Conjecture~1),
+\[
+\|W_\rho\|_{L^1(\R^2)} \;\le\; \frac{1}{8\pi}\left(\int_{\R^2}\sqrt{Q_\rho(\mathbf{r})}\dd^2\mathbf{r}\right)^2 \;=:\; B(\rho),
+\]
+for a class of arbitrary-level lacunary Fock superpositions, obtaining a uniform improvement to the factor $\frac{1520}{1521} < 1$ on this restricted sector (Corollary~\ref{cor:uniform-gap}). Specifically, for any nonempty finite or countable subset $S \subset \N_{\ge 8}$ satisfying the unified pairwise radial-overlap condition $\delta(S) \le \frac{1}{40}$ (in particular, any sequence with $n_1 \ge 10$, $n_{j+1} \ge 6 n_j$, or $n_1 \ge 8$, $n_{j+1} \ge 7 n_j$), every nonzero displaced superposition $\psi_\alpha = \hat D(\alpha)\sum_{n\in S} c_n |n\rangle$ with completely arbitrary complex amplitudes, arbitrary relative phases, arbitrary number of active Fock levels (no degree cap and no participation-ratio constraint), and arbitrary Weyl displacement $\alpha\in\C$ satisfies $\|W_{\psi_\alpha}\|_{L^1(\R^2)} \le \frac{1520}{1521} H(\psi_\alpha)^2 < H(\psi_\alpha)^2$ whenever $H(\psi_\alpha) < \infty$.
+
+Restricting the core theorems to $S \subset \N_{\ge 8}$ keeps the entire proof quadrature-free by relying solely on the already-certified fourth-moment diagonal bound $A_n \le \frac{19}{20}B_n$ ($n \ge 8$). The proof combines: (i)~a \textbf{centered second-moment cross-Wigner bound} (Lemma~\ref{lem:cross-bound}) giving $I_{m,n} < \sqrt{2}\sqrt{B_m B_n}$ for all $0 \le m < n$ and uniform paired cross-term coefficient $\frac{4\sqrt{2}}{\pi} < 2$; (ii)~a \textbf{Cauchy--Schwarz Gamma overlap bound} (Lemma~\ref{lem:gamma-overlap}) with hand-checkable rational arithmetic certificates for all tail sums and for $\pi > \frac{314159}{100000}$ via Machin's identity (Lemmas~\ref{lem:rational-tail}--\ref{lem:machin-pi}); and (iii)~standalone finite and countable Husimi lower bounds (Lemmas~\ref{lem:husimi-finite-lb}--\ref{lem:husimi-countable-lb}) together with a \textbf{Fej\'er automatic-summability lemma} (Lemma~\ref{lem:fejer-sigma}) and Fatou's lemma for countable support (Theorem~\ref{thm:countable-main}). We also record the standard convexity extension to mixtures with coherent states (Corollary~\ref{cor:mix}, with equality characterized under $B(\rho) < \infty$) and an independent conditional proposition covering vacuum-included lacunary superpositions ($0 \in S$) under $D/\Sigma^2 \le 7/10$ (Proposition~\ref{prop:vac-included}).
+
+\emph{Honest scope and verification status:} General F19 remains open; this work proves a restricted lacunary multi-level pure-state sector (where constant~$1$ is not optimal and is uniformly improved to $\frac{1520}{1521}$), not general F19. The companion Lean~4 file \texttt{F19\_\allowbreak LacunaryMultiLevel.lean} is a \textbf{Lean~4 Formalization Draft --- M1 Partial, 3 \texttt{sorry}, Uncompiled}; no Lean verification claim is made until a clean \texttt{lake build} and \texttt{\#print axioms} audit succeed.
+\end{abstract}
+
+\section{Introduction, Coordinate Conventions, and Scope}
+
+Set $\hbar = 1$, write physical phase-space coordinates $\mathbf{r} = (x,p) \in \R^2$, and set the coherent amplitude $\alpha = (x+ip)/\sqrt{2} \in \C$. For a single-mode density operator $\rho$, the normalized Wigner and Husimi functions are
+\[
+W_\rho(\mathbf{r}) = \frac{1}{\pi}\Tr\bigl[\rho\,\hat D(\alpha)\hat\Pi\hat D(\alpha)^\dagger\bigr], \qquad
+Q_\rho(\mathbf{r}) = \frac{1}{2\pi}\langle\alpha|\rho|\alpha\rangle,
+\]
+where $\hat D(\alpha) = \exp(\alpha\hat a^\dagger - \bar\alpha\hat a)$ is the Weyl displacement operator and $\hat\Pi = (-1)^{\hat n}$ is photon-number parity. Put $M(\rho) := \int_{\R^2}\sqrt{Q_\rho(\mathbf{r})}\dd^2\mathbf{r}$ and $B(\rho) := M(\rho)^2/(8\pi)$. Conjecture~1 of Gagatsos~\cite{gagatsos2026} (Open Quantum Problem F19) asserts
+\begin{equation}\label{eq:f19}
+\|W_\rho\|_{L^1(\R^2)} \;\le\; B(\rho),
+\end{equation}
+with equality if and only if $\rho$ is a pure coherent state. Throughout this paper, references to ``constant~$1$'' or ``the conjectured constant~$1$'' refer to the \emph{global} conjectured constant of~\eqref{eq:f19} (saturated on coherent states); on the restricted lacunary sector $S \subset \N_{\ge 8}$ proved here, constant~$1$ is not optimal and is uniformly sharpened to $\frac{1520}{1521} < 1$ (Corollary~\ref{cor:uniform-gap}), while the global conjecture and its global sharpness remain open.
+
+\paragraph{Explicit coordinate conventions (Wigner vs.\ Bargmann/Husimi).}
+We keep two distinct radial variables throughout:
+\begin{itemize}
+  \item \emph{Physical phase-space radius squared} $u := x^2 + p^2 = 2|\alpha|^2 \ge 0$, with polar angle $\phi \in [0,2\pi)$ so that $\mathbf{r} = \sqrt{u}(\cos\phi,\sin\phi)$, $\alpha = \sqrt{u/2}\,e^{i\phi}$, $2\alpha = \sqrt{2u}\,e^{i\phi}$, and planar area element $\dd^2\mathbf{r} = \frac{1}{2}\dd u\dd\phi$.
+  \item \emph{Bargmann complex coordinate} $z \in \C$ with Gaussian probability measure $\dd\gamma(z) := \frac{1}{2\pi}e^{-|z|^2/2}\dd^2 z$. In polar coordinates $z = \sqrt{2s}\,e^{i\theta}$ ($s := |z|^2/2 \ge 0$, $\theta\in[0,2\pi)$), the area element is $\dd^2 z = \dd s\dd\theta$, so $\dd\gamma(z) = e^{-s}\dd s\,\frac{\dd\theta}{2\pi}$.
+\end{itemize}
+For a (possibly unnormalized) pure vector $\psi = \sum_{n=0}^\infty c_n |n\rangle \in \mathcal{H} = \ell^2(\N,\C)$ with Bargmann entire function $F_\psi(z) := \sum_{n=0}^\infty c_n z^n/\sqrt{n!}$, define the homogeneous functionals
+\begin{align*}
+W_\psi(\mathbf{r}) &:= \frac{1}{\pi}\langle\psi|\hat D(\alpha)\hat\Pi\hat D(\alpha)^\dagger|\psi\rangle, \\
+H(\psi) &:= \int_{\C} |F_\psi(z)|\dd\gamma(z) = \int_0^\infty e^{-s}\left(\frac{1}{2\pi}\int_0^{2\pi}\bigl|F_\psi(\sqrt{2s}\,e^{i\theta})\bigr|\dd\theta\right)\dd s.
+\end{align*}
+For any unit vector $\psi \in \mathcal{H}$ ($\|\psi\|=1$) with associated rank-one density operator $\rho = |\psi\rangle\langle\psi|$, we have $W_\rho = W_\psi$, $Q_\rho(\mathbf{r}) = \frac{1}{2\pi}e^{-|\alpha|^2}|F_\psi(\bar\alpha)|^2$, $M(\rho) = \sqrt{8\pi}\,H(\psi)$, and $B(\rho) = H(\psi)^2$. Both $\|W_\psi\|_1$ and $H(\psi)^2$ are positively homogeneous of degree $2$ in $\psi$. For the Fock state $|n\rangle$, setting $X_n(s) := (2s)^{n/2}/\sqrt{n!}$, we have
+\begin{align*}
+A_n &:= \|W_{|n\rangle}\|_1 = \int_0^\infty e^{-u}|L_n(2u)|\dd u, \\
+\sqrt{B_n} &:= H(|n\rangle) = \int_0^\infty e^{-s} X_n(s)\dd s = \frac{2^{n/2}\Gamma(n/2+1)}{\sqrt{n!}},
+\end{align*}
+so $B_n = \frac{2^n\Gamma(n/2+1)^2}{n!} = \sqrt{\pi}\,\frac{\Gamma((n+2)/2)}{\Gamma((n+1)/2)}$.
+
+\paragraph{Relation to frozen baseline and prior archives.}
+The frozen phase-invariant baseline~\cite{wang2026diag} proved and Lean-verified \eqref{eq:f19} on all Fock-diagonal mixtures $\rho = \sum_n p_n |n\rangle\langle n|$ via the fourth-moment certificate $A_n^8 \le \pi^4 P(n)/1728$ and $B_n^8 \ge \pi^4(n+\frac{1}{2})^4/16$, where $P(n) = 70n^4 + 140n^3 + 170n^2 + 100n + 24$. Subsequent work~\cite{wang2026bridge} (v4.1) established an operator-level Hilbert-space bridge in Lean~4 for two non-diagonal infinite families: displaced squeezed single-photon states $\hat D(\alpha)\psi_{1,r}$ and displaced high-order two-level vacuum--Fock superpositions $\hat D(\alpha)(c_0|0\rangle + c_n|n\rangle)$ for $n \ge 46$. Exploratory notes~\cite{wang2026purenotes} studied Fej\'er polynomial reduction, local stability near $|0\rangle$, an analytic Poisson--Gamma proof for $n=1$ (not yet Lean-formalized end-to-end), separated coherent constellations ($|\alpha_i-\alpha_j|\ge 7$, $D/S^2 \le 1/2$), and weaker non-sharp global bounds ($< 1.300$, which do not resolve F19). Neither the frozen baseline nor the prior archives are modified here.
+
+\section{Elementary Analytic Building Blocks and Rational Certificates}
+
+\subsection{Exact Cross-Wigner Angular Integral}
+
+\begin{lemma}[Cross-Wigner Radial--Angular $L^1$ Identity]\label{lem:cross-angular}
+Let $0 \le m < n$ and $c_m, c_n \in \C$. Define the paired cross-Wigner density
+\[
+W_{mn}^{\mathrm{pair}}(\mathbf{r}) \;:=\; \frac{2}{\pi}\operatorname{Re}\!\left(c_m\bar c_n \langle n|\hat D(\alpha)\hat\Pi\hat D(\alpha)^\dagger|m\rangle\right), \qquad \alpha = \frac{x+ip}{\sqrt{2}}.
+\]
+Then $W_{mn}^{\mathrm{pair}} \in L^1(\R^2)$ and
+\begin{equation}\label{eq:cross-l1}
+\int_{\R^2}\bigl|W_{mn}^{\mathrm{pair}}(\mathbf{r})\bigr|\dd^2\mathbf{r} \;=\; \frac{4}{\pi}\,|c_m c_n|\,I_{m,n},
+\end{equation}
+where, with $L_m^{(\alpha)}(v) = \sum_{j=0}^m (-1)^j \binom{m+\alpha}{m-j}\frac{v^j}{j!}$ the generalized Laguerre polynomial,
+\[
+g_{m,n}(u) \;:=\; e^{-u}\sqrt{\frac{m!}{n!}}\,(2u)^{(n-m)/2} L_m^{(n-m)}(2u), \qquad
+I_{m,n} \;:=\; \int_0^\infty |g_{m,n}(u)|\dd u \;<\; \infty.
+\]
+\end{lemma}
+\begin{proof}
+Since $\hat D(\alpha)\hat\Pi\hat D(\alpha)^\dagger = \hat D(2\alpha)\hat\Pi$ and $\hat\Pi|m\rangle = (-1)^m|m\rangle$, the Cahill--Glauber normal-ordered displacement matrix element~\cite{cahill1969} for $n \ge m$ gives
+\[
+\langle n|\hat D(2\alpha)|m\rangle \;=\; \sqrt{\frac{m!}{n!}}\,(2\alpha)^{n-m} e^{-2|\alpha|^2} L_m^{(n-m)}(4|\alpha|^2).
+\]
+In physical polar coordinates $\mathbf{r} = \sqrt{u}(\cos\phi,\sin\phi)$ ($u>0$, $\phi\in[0,2\pi)$, $\dd^2\mathbf{r} = \frac{1}{2}\dd u\dd\phi$), we have $2\alpha = \sqrt{2u}\,e^{i\phi}$ and $4|\alpha|^2 = 2u$. Writing $(-1)^m c_m\bar c_n = |c_m c_n|e^{i\theta_{mn}}$ gives
+\[
+W_{mn}^{\mathrm{pair}}(\mathbf{r}) \;=\; \frac{2}{\pi}\,|c_m c_n|\,g_{m,n}(u)\cos\bigl((n-m)\phi + \theta_{mn}\bigr).
+\]
+\emph{Absolute integrability:} Because $L_m^{(n-m)}(2u)$ is a polynomial of degree $m$, there exists a constant $C_{m,n} > 0$ such that $|g_{m,n}(u)| \le C_{m,n} e^{-u}(1 + u)^{(m+n)/2}$ for all $u \ge 0$. Since $\int_0^\infty e^{-u} u^k \dd u = \Gamma(k+1) < \infty$ for every real $k \ge 0$, it follows that $g_{m,n} \in L^1((0,\infty))$ (i.e.\ $I_{m,n} < \infty$). As $|\cos((n-m)\phi+\theta_{mn})| \le 1$, the continuous function $|W_{mn}^{\mathrm{pair}}|$ is dominated on $\R^2$ by the integrable radial function $\frac{2}{\pi}|c_m c_n||g_{m,n}(x^2+p^2)|$, so $W_{mn}^{\mathrm{pair}} \in L^1(\R^2)$.
+
+Because $n - m \ge 1$ is a positive integer, periodicity of $|\cos|$ yields $\int_0^{2\pi}|\cos((n-m)\phi + \theta_{mn})|\dd\phi = 4$ independently of $\theta_{mn}$. Applying Tonelli's theorem with $\dd^2\mathbf{r} = \frac{1}{2}\dd u\dd\phi$ gives
+\begin{align*}
+\int_{\R^2}\bigl|W_{mn}^{\mathrm{pair}}(\mathbf{r})\bigr|\dd^2\mathbf{r}
+&\;=\; |c_m c_n|\int_0^\infty |g_{m,n}(u)|\left(\frac{1}{\pi}\int_0^{2\pi}\bigl|\cos\bigl((n-m)\phi+\theta_{mn}\bigr)\bigr|\dd\phi\right)\dd u \\
+&\;=\; \frac{4}{\pi}|c_m c_n|\,I_{m,n}. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Centered Second-Moment Cross-Wigner Bound}
+
+\begin{lemma}[Centered Second-Moment Off-Diagonal Bound]\label{lem:cross-bound}
+For all integers $0 \le m < n$,
+\begin{equation}\label{eq:cross-ub}
+I_{m,n} \;<\; \sqrt{2}\,\sqrt{B_m B_n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $m = 0$, then $L_0^{(n)}(2u) \equiv 1$, so $I_{0,n} = \int_0^\infty e^{-u} X_n(u)\dd u = \sqrt{B_n} = \sqrt{B_0 B_n} < \sqrt{2}\sqrt{B_0 B_n}$.
+
+Now assume $1 \le m < n$ and set $\alpha := n - m \ge 1$. The generalized Laguerre polynomials satisfy the orthogonality relation
+\[
+\int_0^\infty e^{-v} v^\alpha L_j^{(\alpha)}(v) L_k^{(\alpha)}(v)\dd v \;=\; \frac{(k+\alpha)!}{k!}\,\delta_{jk}
+\]
+and the three-term recurrence (with $L_{-1}^{(\alpha)} \equiv 0$)
+\[
+v L_m^{(\alpha)}(v) \;=\; (2m + \alpha + 1)L_m^{(\alpha)}(v) - (m+1)L_{m+1}^{(\alpha)}(v) - (m+\alpha)L_{m-1}^{(\alpha)}(v).
+\]
+Since $2m+\alpha+1 = m+n+1$ and $m+\alpha = n$, substituting $v = 2u$ ($\dd u = \frac{1}{2}\dd v$) and setting $u_0 := (m+n+1)/2$ yields the exact zeroth and centered second moments:
+\begin{align*}
+\int_0^\infty g_{m,n}(u)^2\dd u &= \frac{1}{2}\frac{m!}{n!}\cdot\frac{n!}{m!} \;=\; \frac{1}{2}, \\
+\int_0^\infty (u - u_0)^2 g_{m,n}(u)^2\dd u &= \frac{1}{4}\cdot\frac{1}{2}\frac{m!}{n!}\left[(m+1)^2\frac{(n+1)!}{(m+1)!} + n^2\frac{(n-1)!}{(m-1)!}\right] \;=\; \frac{2mn + m + n + 1}{8}.
+\end{align*}
+For all integers $1 \le m < n$, we have $n \ge 2$ and hence
+\[
+4mn - (2mn + m + n + 1) \;=\; (m-1)(2n-1) + (n-2) \;\ge\; 0,
+\]
+so $\int_0^\infty (u - u_0)^2 g_{m,n}(u)^2\dd u \le \frac{mn}{2}$. Applying Cauchy--Schwarz on $(0,\infty)$ with weight $w(u) = 1 + (u-u_0)^2/a^2$ and $a := \sqrt{mn} > 0$, we obtain
+\begin{align*}
+I_{m,n}^2
+&\;\le\; \left(\int_0^\infty \left(1 + \frac{(u-u_0)^2}{a^2}\right)g_{m,n}(u)^2\dd u\right)\left(\int_0^\infty \frac{\dd u}{1 + (u-u_0)^2/a^2}\right) \\
+&\;<\; \left(\frac{1}{2} + \frac{mn}{2a^2}\right)\cdot\pi a \;=\; \pi\sqrt{mn},
+\end{align*}
+where the strict inequality holds because $\int_{-\infty}^0 \frac{\dd u}{1+(u-u_0)^2/a^2} > 0$. By the Gamma lower bound $B_k^2 \ge \frac{\pi}{2}(k+\frac{1}{2}) > \frac{\pi}{2}k$ for all $k \ge 1$ (proved and Lean-verified in~\cite{wang2026diag,wang2026bridge}), we have $B_m B_n > \frac{\pi}{2}\sqrt{mn}$, whence $I_{m,n}^2 < \pi\sqrt{mn} < 2 B_m B_n$. Taking square roots yields~\eqref{eq:cross-ub}.
+\end{proof}
+
+\subsection{Unified Overlap Parameter \texorpdfstring{$\delta(S)$}{delta(S)} and Rational Certificates}
+
+\begin{definition}[Radial Bargmann Overlap $\rho(m,n)$ and Row-Sum Supremum $\delta(S)$]\label{def:delta}
+For all $m, n \in \N$, define the dimensionless radial Bargmann geometric-mean overlap
+\[
+\rho(m, n) \;:=\; \frac{\int_0^\infty e^{-s}\sqrt{X_m(s)X_n(s)}\dd s}{(B_m B_n)^{1/4}} \;=\; \frac{\Gamma\!\left(\frac{m+n}{4} + 1\right)}{\sqrt{\Gamma\!\left(\frac{m}{2} + 1\right)\Gamma\!\left(\frac{n}{2} + 1\right)}}.
+\]
+For any finite or countable subset $S \subset \N$ (possibly empty, possibly containing $0$), define the row-sum supremum
+\[
+\delta(S) \;:=\;
+\begin{cases}
+0, & S = \emptyset,\\
+\displaystyle\sup_{m \in S} \sum_{n \in S \setminus \{m\}} \rho(m, n), & S \neq \emptyset,
+\end{cases}
+\]
+in $[0, \infty]$, with the convention that an empty sum equals $0$ (so $\delta(\{m\}) = 0$). Clearly $\delta(S') \le \delta(S)$ whenever $S' \subset S$.
+\end{definition}
+
+\begin{lemma}[Cauchy--Schwarz Gamma Overlap Estimate]\label{lem:gamma-overlap}
+For all real $a, b > 0$ with $c = (a+b)/2$,
+\begin{equation}\label{eq:gamma-cs}
+\frac{\Gamma(c)}{\sqrt{\Gamma(a)\Gamma(b)}} \;\le\; \frac{c^c}{a^{a/2} b^{b/2}}.
+\end{equation}
+Consequently, for $0 \le m < n$ with $a = m/2 + 1$, $b = n/2 + 1$, and $r = b/a > 1$,
+\begin{equation}\label{eq:rho-phi}
+\rho(m, n) \;\le\; \exp\bigl(-a\,\phi(r)\bigr), \qquad \phi(r) := \frac{r}{2}\ln r - \frac{1+r}{2}\ln\!\left(\frac{1+r}{2}\right),
+\end{equation}
+or equivalently, in purely algebraic form without logarithms,
+\begin{equation}\label{eq:rho-alg}
+\exp\bigl(-2\phi(r)\bigr) \;=\; \frac{\left(\frac{1+r}{2}\right)^{1+r}}{r^r} \;=\; \frac{1+r}{2}\left(\frac{1+r}{2r}\right)^r.
+\end{equation}
+Moreover, $\phi$ is strictly increasing and strictly convex on $[1,\infty)$ with $\phi(1)=0$, $\phi'(r) = \frac{1}{2}\ln\frac{2r}{1+r} > 0$ for $r>1$, and $\phi''(r) = \frac{1}{2r(1+r)} > 0$.
+\end{lemma}
+\begin{proof}
+For any $x > 0$, substituting $t = xs$ into $\Gamma(x) = \int_0^\infty t^{x-1} e^{-t}\dd t$ gives $x^{-x}\Gamma(x) = \int_0^\infty s^{x-1} e^{-xs}\dd s$. Writing $s^{c-1} e^{-cs} = \bigl(s^{(a-1)/2} e^{-as/2}\bigr)\bigl(s^{(b-1)/2} e^{-bs/2}\bigr)$ and applying Cauchy--Schwarz on $(0,\infty)$ yields $c^{-c}\Gamma(c) \le \sqrt{a^{-a}\Gamma(a)}\,\sqrt{b^{-b}\Gamma(b)}$, which rearranges to~\eqref{eq:gamma-cs}. Setting $b = ra$ and $c = \frac{1+r}{2}a$ yields~\eqref{eq:rho-phi} and~\eqref{eq:rho-alg}. Direct differentiation gives $\phi'(r) = \frac{1}{2}\ln\frac{2r}{1+r}$ and $\phi''(r) = \frac{1}{2r(1+r)}$.
+\end{proof}
+
+We now record fully rational, hand-checkable certificates for the exponential tail of $\exp(-2\phi(r))$, for $\delta(S)$ on two explicit lacunary families, and for $\pi > \frac{314159}{100000}$.
+
+\begin{lemma}[Rational Tail Bound for $\exp(-2\phi(r))$]\label{lem:rational-tail}
+\begin{enumerate}
+  \item[(a)] For every real $r \ge 25$,
+  \[
+  \exp\bigl(-2\phi(r)\bigr) \;\le\; \left(\frac{13}{20}\right)^r \;<\; \left(\frac{1}{2}\right)^{r/2}.
+  \]
+  \item[(b)] For every integer $k \ge 2$ and every real $a \ge 5$,
+  \[
+  \exp\bigl(-2\phi(5^k)\bigr) \;<\; \frac{1}{64^k}, \qquad
+  \sum_{k=2}^\infty \exp\bigl(-a\,\phi(5^k)\bigr) \;<\; \frac{1}{10^7}.
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $r \ge 25$, we have $\frac{1+r}{2} \le r$ and $\frac{1+r}{2r} \le \frac{26}{50} = \frac{13}{25}$ (since $25(1+r) \le 26r \iff r \ge 25$). Moreover, $r \le (\frac{5}{4})^r$ for all $r \ge 25$: at $r=25$, the binomial expansion gives $(\frac{5}{4})^{25} = (1+\frac{1}{4})^{25} > 1 + \frac{25}{4} + \frac{300}{16} = 26 > 25$; for $r \ge 25$, setting $f(r) := (\frac{5}{4})^r - r$ and using $\ln\frac{5}{4} = \ln(1+\frac{1}{4}) > \frac{1/4}{1+1/4} = \frac{1}{5}$ gives $f'(r) = (\frac{5}{4})^r\ln\frac{5}{4} - 1 > 26\cdot\frac{1}{5} - 1 > 0$. Substituting into~\eqref{eq:rho-alg} gives
+\[
+\exp\bigl(-2\phi(r)\bigr) \;\le\; r\left(\frac{13}{25}\right)^r \;\le\; \left(\frac{5}{4}\cdot\frac{13}{25}\right)^r \;=\; \left(\frac{13}{20}\right)^r.
+\]
+Since $(\frac{13}{20})^2 = \frac{169}{400} < \frac{1}{2}$, we obtain $(\frac{13}{20})^r < (\frac{1}{2})^{r/2}$.
+
+(b) For every integer $k \ge 2$, induction gives $5^k \ge 12k$ (base $k=2$: $25 \ge 24$; step: $5^{k+1} \ge 60k \ge 12(k+1)$). By part~(a),
+\[
+\exp\bigl(-2\phi(5^k)\bigr) \;<\; \left(\frac{1}{2}\right)^{5^k / 2} \;\le\; \left(\frac{1}{2}\right)^{6k} \;=\; \frac{1}{64^k}.
+\]
+For $a \ge 5 > 4$, monotonicity of $x \mapsto e^{-x}$ yields $\exp(-a\,\phi(5^k)) \le (\exp(-2\phi(5^k)))^2 < \frac{1}{64^{2k}} = \frac{1}{4096^k}$. Summing the geometric series gives
+\[
+\sum_{k=2}^\infty \exp\bigl(-a\,\phi(5^k)\bigr) \;<\; \sum_{k=2}^\infty \frac{1}{4096^k} \;=\; \frac{1}{4096 \cdot 4095} \;=\; \frac{1}{16{,}773{,}120} \;<\; \frac{1}{10^7}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Explicit Rational Lacunary Overlap Sum Bounds]\label{lem:lacunary-delta}
+Let $S = \{n_1 < n_2 < \dots\} \subset \N_{\ge 8}$ be a nonempty finite or countable strictly increasing sequence of integers. Then $\delta(S) < \frac{1}{40}$ in each of the following two cases:
+\begin{enumerate}
+  \item[(i)] $n_1 \ge 10$ and $n_{j+1} \ge 6 n_j$ for all $j$;
+  \item[(ii)] $n_1 \ge 8$ and $n_{j+1} \ge 7 n_j$ for all $j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set $a_j := n_j/2 + 1$.
+
+\medskip\noindent\textbf{Case~(i): $n_1 \ge 10$ and $n_{j+1} \ge 6 n_j$.}
+Here $a_1 \ge 6$ and $a_j \ge 31$ for all $j \ge 2$ (as $n_2 \ge 60$). For every $j \ge 1$ and $k \ge 1$, induction on $k$ gives $n_{j+k} + 2 \ge 5^k(n_j + 2)$: for $k=1$, $6n_j + 2 \ge 5n_j + 10$ since $n_j \ge 8$; for the step, $6\cdot 5^k(n_j+2) - 10 \ge 5^{k+1}(n_j+2)$ since $5^k(n_j+2) \ge 50 > 10$. Thus $a_{j+k}/a_j \ge 5^k$. By~\eqref{eq:rho-alg},
+\[
+\exp\bigl(-2\phi(5)\bigr) \;=\; \frac{3^6}{5^5} \;=\; \frac{729}{3125} \;<\; \frac{7}{30}
+\qquad (\text{as } 729 \cdot 30 = 21{,}870 < 21{,}875 = 7 \cdot 3125),
+\]
+and also $\frac{729}{3125} < \frac{1}{4}$ ($4\cdot 729 = 2916 < 3125$). Using Lemma~\ref{lem:gamma-overlap} and Lemma~\ref{lem:rational-tail}(b):
+\begin{itemize}
+  \item Nearest-neighbor term ($k=1$, smaller parameter $a \ge 6$):
+  \[
+  \rho(n_l, n_{l+1}) \;\le\; \exp\bigl(-6\phi(5)\bigr) \;=\; \left(\frac{729}{3125}\right)^3 \;<\; \left(\frac{7}{30}\right)^3 \;=\; \frac{343}{27{,}000} \;<\; \frac{13}{1000}
+  \]
+  (as $343{,}000 < 351{,}000 = 13 \cdot 27{,}000$).
+  \item Distant tail ($k \ge 2$, smaller parameter $a \ge 6 > 5$): $\sum_{k=2}^\infty \exp(-6\phi(5^k)) < \frac{1}{10^7}$.
+  \item Successor sum when $j \ge 2$ (here $a_j \ge 31 > 30$):
+  \[
+  \sum_{k=1}^\infty \exp\bigl(-31\phi(5^k)\bigr) \;<\; \left(\frac{729}{3125}\right)^{15} + \frac{1}{10^7} \;<\; \frac{1}{4^{15}} + \frac{1}{10^7} \;=\; \frac{1}{1{,}073{,}741{,}824} + \frac{1}{10^7} \;<\; \frac{2}{10^7}.
+  \]
+\end{itemize}
+Hence for every $j \ge 1$, the row sum $\sum_{k\ne j}\rho(n_j, n_k)$ is strictly bounded by $\frac{13}{1000} + \frac{1}{10^7} + \frac{2}{10^7} < \frac{14}{1000} < \frac{1}{40}$.
+
+\medskip\noindent\textbf{Case~(ii): $n_1 \ge 8$ and $n_{j+1} \ge 7 n_j$.}
+Here $a_1 \ge 5$ and $a_j \ge 29$ for all $j \ge 2$ (as $n_2 \ge 56$). For $k=1$, $7n_j + 2 \ge \frac{29}{5}(n_j + 2)$ holds because $35n_j + 10 - (29n_j + 58) = 6(n_j - 8) \ge 0$, so $a_{j+1}/a_j \ge \frac{29}{5} > \frac{11}{2}$. For $k \ge 2$, induction gives $n_{j+k} + 2 \ge 6^k(n_j + 2)$ (base $k=2$: $49n_j + 2 - (36n_j + 72) = 13n_j - 70 \ge 34 > 0$; step: $7\cdot 6^k(n_j+2) - 12 \ge 6^{k+1}(n_j+2)$ since $6^k(n_j+2) \ge 360 > 12$), so $a_{j+k}/a_j \ge 6^k > 5^k$.
+
+By~\eqref{eq:rho-alg} squared at $r = \frac{11}{2}$ (using $\frac{13}{22} < \frac{3}{5}$, since $65 < 66$):
+\[
+\exp\bigl(-4\phi(11/2)\bigr) \;=\; \frac{169}{16}\left(\frac{13}{22}\right)^{11} \;<\; \frac{169}{16}\left(\frac{3}{5}\right)^{11}.
+\]
+Because $(\frac{3}{5})^5 = \frac{243}{3125} < \frac{78}{1000}$ ($243{,}000 < 243{,}750$), we have $(\frac{3}{5})^{10} < \frac{6084}{10^6}$, $(\frac{3}{5})^{11} < \frac{36{,}504}{10^7}$, and $\frac{169}{16}\cdot\frac{36{,}504}{10^7} = \frac{385{,}573.5}{10^7} < \frac{39}{1000}$. Thus $\exp(-4\phi(11/2)) < \frac{39}{1000}$. Since $39^5 = 90{,}224{,}199 < 10^8$, we have $(\frac{39}{1000})^5 < \frac{10^8}{10^{15}} = \frac{10}{10^8} < \frac{16}{10^8} = (\frac{1}{50})^4$, whence taking fourth roots gives
+\[
+\exp\bigl(-5\phi(11/2)\bigr) \;=\; \Bigl(\exp\bigl(-4\phi(11/2)\bigr)\Bigr)^{5/4} \;<\; \frac{1}{50} \;=\; \frac{20}{1000}.
+\]
+Using Lemma~\ref{lem:gamma-overlap}, monotonicity of $\phi$, and Lemma~\ref{lem:rational-tail}(b):
+\begin{itemize}
+  \item Nearest-neighbor term ($k=1$, smaller parameter $a \ge 5$): $\rho(n_l, n_{l+1}) \le \exp(-5\phi(11/2)) < \frac{1}{50}$.
+  \item Distant tail ($k \ge 2$, smaller parameter $a \ge 5$): $\sum_{k=2}^\infty \exp(-5\phi(6^k)) \le \sum_{k=2}^\infty \exp(-5\phi(5^k))$, which is $< \frac{1}{10^7}$.
+  \item Successor sum when $j \ge 2$ (here $a_j \ge 29 > 28 = 4\cdot 7$):
+  \begin{align*}
+  \sum_{k=1}^\infty \exp\bigl(-29\phi(a_{j+k}/a_j)\bigr)
+  &\;<\; \left(\frac{39}{1000}\right)^7 + \frac{1}{10^7} \;<\; \left(\frac{1}{25}\right)^7 + \frac{1}{10^7} \\
+  &\;=\; \frac{1}{6{,}103{,}515{,}625} + \frac{1}{10^7} \;<\; \frac{2}{10^7}.
+  \end{align*}
+\end{itemize}
+Hence for every $j \ge 1$, the row sum $\sum_{k\ne j}\rho(n_j, n_k)$ is strictly bounded by $\frac{1}{50} + \frac{1}{10^7} + \frac{2}{10^7} < \frac{21}{1000} < \frac{1}{40}$.
+\end{proof}
+
+\begin{lemma}[Machin Rational Certificate for $\pi > 3.14159$]\label{lem:machin-pi}
+\[
+\pi \;>\; \frac{1{,}231{,}847{,}548}{392{,}109{,}375} \;>\; \frac{314{,}159}{100{,}000} \;>\; \frac{314}{100}.
+\]
+\end{lemma}
+\begin{proof}
+Direct complex multiplication gives $(5+i)^2 = 24+10i$, $(5+i)^4 = 476+480i = 2(238+240i)$, and
+\[
+(5+i)^4(239-i) \;=\; 2\bigl((238\cdot 239 + 240) + (240\cdot 239 - 238)i\bigr) \;=\; 114{,}244\,(1+i).
+\]
+Since $0 < \arctan x < x$ for $x > 0$, we have $4\arctan\frac{1}{5} - \arctan\frac{1}{239} \in (0, \frac{4}{5}) \subset (0,\frac{\pi}{2})$, so taking arguments yields Machin's identity $\frac{\pi}{4} = 4\arctan\frac{1}{5} - \arctan\frac{1}{239}$. For any $x \in (0,1]$, the alternating Taylor series $\arctan x = \sum_{k=0}^\infty (-1)^k \frac{x^{2k+1}}{2k+1}$ obeys the alternating-series truncation bounds
+\[
+\arctan\frac{1}{5} \;>\; \frac{1}{5} - \frac{1}{3\cdot 5^3} + \frac{1}{5\cdot 5^5} - \frac{1}{7\cdot 5^7} \;=\; \frac{323{,}852}{1{,}640{,}625}, \qquad
+\arctan\frac{1}{239} \;<\; \frac{1}{239}.
+\]
+Therefore
+\[
+\pi \;>\; 4\left(4\cdot\frac{323{,}852}{1{,}640{,}625} - \frac{1}{239}\right) \;=\; \frac{1{,}231{,}847{,}548}{392{,}109{,}375} \;>\; \frac{314{,}159}{100{,}000},
+\]
+where the final strict inequality is verified by exact integer multiplication:
+\[
+100{,}000 \cdot 1{,}231{,}847{,}548 = 123{,}184{,}754{,}800{,}000 \;>\; 123{,}184{,}689{,}140{,}625 = 314{,}159 \cdot 392{,}109{,}375. \qedhere
+\]
+\end{proof}
+
+\subsection{Certified Diagonal Deficit on \texorpdfstring{$\N_{\ge 8}$}{N >= 8}}
+
+\begin{lemma}[Certified Diagonal Deficit for $n \ge 8$]\label{lem:diag-ge8}
+For every integer $n \ge 8$,
+\[
+A_n \;\le\; \frac{19}{20}\,B_n.
+\]
+\end{lemma}
+\begin{proof}
+This is proved analytically (and verified in Lean~4 as \texttt{F19.laguerre\_\allowbreak diagonal\_\allowbreak ratio\_\allowbreak le\_\allowbreak 19\_\allowbreak 20}) in~\cite[Lemma~3.5(a)]{wang2026bridge} from the fourth-moment Laguerre certificate $A_n^8 \le \pi^4 P(n)/1728$ and $B_n^8 \ge \pi^4(n+\frac{1}{2})^4/16$ of~\cite{wang2026diag}, via $71(n+\frac{1}{2})^4 - P(n) = (n-8)(n^3+10n^2+\frac{33}{2}n+\frac{135}{2}) + \frac{8327}{16} > 0$ ($n \ge 8$) and $\frac{71}{108} \le (\frac{19}{20})^8$.
+\end{proof}
+
+\begin{remark}[Low-level extension $1 \le n \le 7$]
+Numerical evaluation gives $A_n/B_n \in [0.79, 0.908] < \frac{19}{20}$ for $1 \le n \le 7$, yet we do not replace rigorous certificates with numerical quadrature. Theorems~\ref{thm:finite-main} and~\ref{thm:countable-main} are therefore restricted to $S \subset \N_{\ge 8}$, which contains both lacunary families of Lemma~\ref{lem:lacunary-delta}. Extending to $S \subset \N_{\ge 1}$ requires only finite rational interval certificates for those seven ratios.
+\end{remark}
+
+\section{Main Theorems: Finite and Countable Lacunary Fock Superpositions}
+
+\subsection{General Finite- and Countable-Support Husimi Lower Bounds}
+
+\begin{lemma}[Finite-Support Husimi Lower Bound]\label{lem:husimi-finite-lb}
+Let $S \subset \N$ be any finite set (possibly empty, possibly containing $0$) and let $c : S \to \C$ be arbitrary (possibly identically zero). Set $\psi := \sum_{n\in S} c_n |n\rangle$ and $\Sigma := \sum_{n\in S}|c_n|\sqrt{B_n}$. Then
+\begin{equation}\label{eq:H-lb-general}
+H(\psi) \;\ge\; \bigl(1 - \delta(S)\bigr)\Sigma.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $S = \emptyset$ or $c \equiv 0$, then $\psi = 0$, $H(\psi) = 0$, and $\Sigma = 0$, so~\eqref{eq:H-lb-general} holds as $0 \ge 0$ (with $\delta(\emptyset) = 0$ by Definition~\ref{def:delta}). Assume $S \ne \emptyset$. Set $\alpha_n := |c_n|\sqrt{B_n} \ge 0$, and for each $z\in\C$ set $v_n(z) := c_n z^n/\sqrt{n!}$, so $|v_n(\sqrt{2s}\,e^{i\theta})| = |c_n|X_n(s)$. Choosing an index $n^*(z) \in S$ maximizing $|v_n(z)|$, the reverse triangle inequality gives
+\[
+\left|\sum_{n\in S} v_n(z)\right| \;\ge\; |v_{n^*}(z)| - \sum_{n\in S\setminus\{n^*\}}|v_n(z)| \;=\; \sum_{n\in S}|v_n(z)| - 2\sum_{n\in S\setminus\{n^*\}}|v_n(z)|.
+\]
+For every $n \in S\setminus\{n^*\}$, $|v_n(z)| = \min(|v_n(z)|, |v_{n^*}(z)|)$ appears once among the unordered pairs $\{m,k\} \subset S$ ($m < k$), whence
+\[
+\left|\sum_{n\in S} v_n(z)\right| \;\ge\; \sum_{n\in S}|v_n(z)| - 2\sum_{\substack{m,n\in S\\m<n}}\min\bigl(|v_m(z)|,|v_n(z)|\bigr) \;\ge\; \sum_{n\in S}|v_n(z)| - 2\sum_{\substack{m,n\in S\\m<n}}\sqrt{|v_m(z)v_n(z)|}.
+\]
+Integrating against $\dd\gamma(z) = e^{-s}\dd s\,\frac{\dd\theta}{2\pi}$ and applying AM--GM ($2\sqrt{\alpha_m\alpha_n}\le \alpha_m + \alpha_n$) together with symmetry $\rho(m,n)=\rho(n,m)$ gives
+\[
+H(\psi) \;\ge\; \sum_{n\in S}\alpha_n - 2\sum_{\substack{m,n\in S\\m<n}}\sqrt{\alpha_m\alpha_n}\,\rho(m,n) \;\ge\; \Sigma - \sum_{m\in S}\alpha_m\sum_{n\in S\setminus\{m\}}\rho(m,n) \;\ge\; \bigl(1 - \delta(S)\bigr)\Sigma. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Countable-Support Husimi Lower Bound for General $S \subset \N$]\label{lem:husimi-countable-lb}
+Let $S \subset \N$ be any finite or countable set (possibly empty, possibly containing $0$) with $\delta(S) < \infty$, and let $\psi = \sum_{n\in S} c_n |n\rangle \in \ell^2(\N,\C)$ satisfy $\Sigma := \sum_{n\in S}|c_n|\sqrt{B_n} < \infty$. Then $H(\psi) \le \Sigma < \infty$ and
+\begin{equation}\label{eq:H-lb-countable}
+H(\psi) \;\ge\; \bigl(1 - \delta(S)\bigr)\Sigma.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $S$ is finite, this is Lemma~\ref{lem:husimi-finite-lb}. Assume $S$ is countably infinite, and set $\alpha_n := |c_n|\sqrt{B_n}$, $v_n(z) := c_n z^n/\sqrt{n!}$, and $G(z) := \sum_{n\in S}|v_n(z)| \in [0,\infty]$. By Tonelli's theorem,
+\[
+\int_{\C} G(z)\dd\gamma(z) \;=\; \sum_{n\in S}\int_{\C}|v_n(z)|\dd\gamma(z) \;=\; \sum_{n\in S}|c_n|\sqrt{B_n} \;=\; \Sigma \;<\; \infty,
+\]
+so $G \in L^1(\C,\gamma)$ (hence $H(\psi) \le \Sigma < \infty$) and $G(z) < \infty$ on a full-measure set $\Omega_0 \subset \C$ ($\gamma(\C\setminus\Omega_0) = 0$). For every $z \in \Omega_0$:
+\begin{itemize}
+  \item If $G(z) = 0$, then $v_n(z) = 0$ for all $n\in S$, so $|\sum_{n\in S}v_n(z)| \ge G(z) - 2\sum_{m<n}\sqrt{|v_m(z)v_n(z)|}$ holds trivially as $0 \ge 0$.
+  \item If $G(z) > 0$, pick any $n_0 \in S$ with $|v_{n_0}(z)| > 0$. Because $\sum_{n\in S}|v_n(z)| = G(z) < \infty$, the set $\{n \in S : |v_n(z)| \ge |v_{n_0}(z)|\}$ is finite and nonempty, so it attains its maximum at some $n^*(z) \in S$, which maximizes $|v_n(z)|$ over all $n \in S$.
+\end{itemize}
+At every $z \in \Omega_0$ with $G(z) > 0$, the reverse triangle inequality and $\min(x,y) \le \sqrt{xy}$ give
+\[
+\left|\sum_{n\in S} v_n(z)\right| \;\ge\; G(z) - 2\sum_{n\in S\setminus\{n^*\}}|v_n(z)| \;\ge\; G(z) - E(z), \qquad
+E(z) \;:=\; 2\sum_{\substack{m,n\in S\\m<n}}\sqrt{|v_m(z)v_n(z)|}.
+\]
+By Tonelli's theorem for the nonnegative measurable series $E(z)$, Definition~\ref{def:delta}, and AM--GM,
+\[
+\int_{\C} E(z)\dd\gamma(z) \;=\; 2\sum_{\substack{m,n\in S\\m<n}}\sqrt{\alpha_m\alpha_n}\,\rho(m,n) \;\le\; \sum_{m\in S}\alpha_m\sum_{n\in S\setminus\{m\}}\rho(m,n) \;\le\; \delta(S)\,\Sigma \;<\; \infty,
+\]
+so $E \in L^1(\C,\gamma)$ as well. Since both $G$ and $E$ lie in $L^1(\C,\gamma)$, integrating $|\sum_{n\in S} v_n(z)| \ge G(z) - E(z)$ over $\Omega_0$ yields~\eqref{eq:H-lb-countable}.
+\end{proof}
+
+\subsection{Finite-Support Core Theorem (Frozen M1 Scope) and Uniform Gap}
+
+\begin{theorem}[Wigner--Husimi Bound at Constant One for Finite Lacunary Superpositions]\label{thm:finite-main}
+Let $S \subset \N_{\ge 8}$ be a nonempty finite set satisfying $\delta(S) \le \frac{1}{40}$ (in particular, any nonempty finite subset of a sequence from Lemma~\ref{lem:lacunary-delta}). Let $\psi = \sum_{n\in S} c_n |n\rangle \in \mathcal{H} = \ell^2(\N,\C)$ be any nonzero vector, and let $\alpha \in \C$ be arbitrary. Then the displaced state $\psi_\alpha := \hat D(\alpha)\psi$ satisfies $W_{\psi_\alpha} \in L^1(\R^2)$ and
+\begin{equation}\label{eq:main-strict}
+\|W_{\psi_\alpha}\|_{L^1(\R^2)} \;\le\; \frac{1520}{1521}\,H(\psi_\alpha)^2 \;<\; H(\psi_\alpha)^2.
+\end{equation}
+In particular, if $\|\psi\| = 1$, then the rank-one density operator $\rho = |\psi_\alpha\rangle\langle\psi_\alpha|$ satisfies $\|W_\rho\|_{L^1(\R^2)} \le \frac{1520}{1521}\,B(\rho) < B(\rho)$.
+\end{theorem}
+\begin{proof}
+By unitary Weyl displacement covariance ($\|W_{\hat D(\alpha)\psi}\|_1 = \|W_\psi\|_1$ and $H(\hat D(\alpha)\psi) = H(\psi)$, cf.~\cite{wang2026bridge}), we reduce to $\alpha = 0$.
+
+Set $\alpha_n := |c_n|\sqrt{B_n} \ge 0$, $\Sigma := \sum_{n\in S} \alpha_n > 0$, and $D := \sum_{n\in S} \alpha_n^2 > 0$ (since $\psi \ne 0$). By Lemma~\ref{lem:husimi-finite-lb} and $1 - \delta(S) \ge \frac{39}{40} > 0$,
+\begin{equation}\label{eq:H2-lb}
+H(\psi)^2 \;\ge\; \bigl(1-\delta(S)\bigr)^2\left(D + 2\sum_{\substack{m,n\in S\\m<n}}\alpha_m\alpha_n\right)
+\;\ge\; \frac{1521}{1600}\left(D + 2\sum_{\substack{m,n\in S\\m<n}}\alpha_m\alpha_n\right).
+\end{equation}
+On the Wigner side, expanding $W_\psi$ into diagonal and paired off-diagonal terms,
+\[
+W_\psi(\mathbf{r}) \;=\; \sum_{n\in S}|c_n|^2 W_{|n\rangle}(\mathbf{r}) + \sum_{\substack{m,n\in S\\m<n}} W_{mn}^{\mathrm{pair}}(\mathbf{r}),
+\]
+each summand belongs to $L^1(\R^2)$ (by Lemma~\ref{lem:cross-angular} and $A_n < \infty$), so $W_\psi \in L^1(\R^2)$. By the triangle inequality, Lemma~\ref{lem:cross-angular}, Lemma~\ref{lem:cross-bound}, and Lemma~\ref{lem:diag-ge8},
+\begin{equation}\label{eq:W-ub}
+\|W_\psi\|_{L^1(\R^2)} \;\le\; \sum_{n\in S}|c_n|^2 A_n + \frac{4}{\pi}\sum_{\substack{m,n\in S\\m<n}}|c_m c_n|\,I_{m,n} \;\le\; \frac{19}{20}D + \frac{4\sqrt{2}}{\pi}\sum_{\substack{m,n\in S\\m<n}}\alpha_m\alpha_n.
+\end{equation}
+Using $\sqrt{2} < \frac{1415}{1000}$ ($1415^2 = 2{,}002{,}225 > 2\cdot 10^6$) and $\pi > \frac{314}{100}$ (Lemma~\ref{lem:machin-pi}), we have the exact rational certificates
+\[
+\frac{19}{20} \;=\; \frac{1520}{1521}\cdot\frac{1521}{1600}, \qquad
+\frac{4\sqrt{2}}{\pi} \;<\; \frac{566}{314} \;<\; \frac{19}{10} \;=\; \frac{1520}{1521}\cdot\frac{1521}{800}
+\]
+(as $566\cdot 10 = 5660 < 5966 = 19\cdot 314$). Combining~\eqref{eq:W-ub} with~\eqref{eq:H2-lb} and using $H(\psi)^2 > 0$ yields~\eqref{eq:main-strict}.
+\end{proof}
+
+\begin{corollary}[Uniform Quantitative Gap $\frac{1520}{1521}$]\label{cor:uniform-gap}
+For every displaced finite or countable lacunary Fock superposition $\psi_\alpha = \hat D(\alpha)\sum_{n\in S} c_n |n\rangle$ covered by Theorem~\ref{thm:finite-main} or Theorem~\ref{thm:countable-main} (with $S \subset \N_{\ge 8}$, $\delta(S) \le \frac{1}{40}$, $\psi \ne 0$, and $H(\psi_\alpha) < \infty$),
+\[
+\frac{\|W_{\psi_\alpha}\|_{L^1(\R^2)}}{H(\psi_\alpha)^2} \;\le\; \frac{1520}{1521} \;<\; 1,
+\]
+uniformly in the support size $|S|$, the Fock degrees, the complex amplitudes, the relative phases, and the displacement $\alpha\in\C$.
+\end{corollary}
+\begin{proof}
+Immediate from~\eqref{eq:main-strict} in Theorem~\ref{thm:finite-main} and the identical coefficient comparison in Theorem~\ref{thm:countable-main} below.
+\end{proof}
+
+\subsection{Standalone Fej\'er Automatic-Summability Lemma and Countable Extension}
+
+\begin{lemma}[Fej\'er Automatic Summability on Countable Lacunary Support]\label{lem:fejer-sigma}
+Let $S \subset \N$ be any finite or countable set with $\delta(S) < 1$, and let $\psi = \sum_{n\in S} c_n |n\rangle \in \ell^2(\N,\C)$. If $H(\psi) < \infty$, then
+\[
+\Sigma \;:=\; \sum_{n\in S} |c_n|\sqrt{B_n} \;\le\; \frac{1}{1 - \delta(S)}\,H(\psi) \;<\; \infty.
+\]
+In particular, when $\delta(S) \le \frac{1}{40}$, we have $\Sigma \le \frac{40}{39}H(\psi) < \infty$.
+\end{lemma}
+\begin{proof}
+For each integer $K \ge 0$, set $S_K := \{n \in S : n \le K\}$ (finite, possibly empty) and define the $K$-th Fej\'er polynomial and vector
+\[
+F_K(z) \;:=\; \sum_{n \in S_K} \left(1 - \frac{n}{K+1}\right) c_n \frac{z^n}{\sqrt{n!}}, \qquad
+\psi_K^{\mathrm{Fej}} \;:=\; \sum_{n \in S_K} \left(1 - \frac{n}{K+1}\right) c_n |n\rangle.
+\]
+Let $K_K(\theta) := \sum_{|j|\le K}(1 - \frac{|j|}{K+1})e^{-ij\theta} \ge 0$ be the nonnegative Fej\'er kernel with $\frac{1}{2\pi}\int_0^{2\pi} K_K(\theta)\dd\theta = 1$. Since $F_\psi(e^{i\theta}z) = \sum_{n\in S} c_n e^{in\theta} z^n/\sqrt{n!}$ converges uniformly on compact subsets of $\C$ (by Cauchy--Schwarz in $\ell^2$), termwise integration over $\theta\in[0,2\pi]$ gives
+\[
+F_K(z) \;=\; \frac{1}{2\pi}\int_0^{2\pi} K_K(\theta)\,F_\psi(e^{i\theta}z)\dd\theta \qquad (\forall\, z\in\C).
+\]
+By the triangle inequality, Tonelli's theorem, and rotational invariance of $\dd\gamma$, we have $H(\psi_K^{\mathrm{Fej}}) \le H(\psi)$ for every $K \ge 0$ (including when $S_K = \emptyset$ or $F_K \equiv 0$, where $H(\psi_K^{\mathrm{Fej}}) = 0 \le H(\psi)$).
+
+Now apply Lemma~\ref{lem:husimi-finite-lb} to the finite set $S_K \subset S$. Since $\delta(S_K) \le \delta(S) < 1$ (including $\delta(\emptyset) = 0$ by Definition~\ref{def:delta}), we obtain for every $K \ge 0$:
+\begin{align*}
+\bigl(1 - \delta(S)\bigr)\sum_{n\in S} \max\!\left(0,\,1 - \frac{n}{K+1}\right)|c_n|\sqrt{B_n}
+&\;\le\; \bigl(1 - \delta(S_K)\bigr)\sum_{n\in S_K}\left(1 - \frac{n}{K+1}\right)|c_n|\sqrt{B_n} \\
+&\;\le\; H(\psi_K^{\mathrm{Fej}}) \;\le\; H(\psi).
+\end{align*}
+As $K \to \infty$, the nonnegative summands $\max(0, 1 - \frac{n}{K+1})|c_n|\sqrt{B_n}$ increase monotonically to $|c_n|\sqrt{B_n}$ for each $n \in S$. By the monotone convergence theorem, $(1 - \delta(S))\Sigma \le H(\psi) < \infty$.
+\end{proof}
+
+\begin{theorem}[Countable Lacunary Support Extension]\label{thm:countable-main}
+Let $S \subset \N_{\ge 8}$ be nonempty and countable with $\delta(S) \le \frac{1}{40}$, let $\psi = \sum_{n\in S} c_n |n\rangle \in \ell^2(\N,\C)$ be nonzero, and let $\alpha \in \C$. Set $\psi_\alpha := \hat D(\alpha)\psi$ and $\Sigma := \sum_{n\in S}|c_n|\sqrt{B_n}$.
+\begin{enumerate}
+  \item[(a)] \textbf{(Finite $\Sigma$)} If $\Sigma < \infty$, then $W_{\psi_\alpha} \in L^1(\R^2)$, $H(\psi_\alpha) < \infty$, and $\|W_{\psi_\alpha}\|_1 \le \frac{1520}{1521}H(\psi_\alpha)^2 < H(\psi_\alpha)^2$.
+  \item[(b)] \textbf{(Finite Husimi area)} If $H(\psi_\alpha) < \infty$, then $\Sigma < \infty$ automatically by Lemma~\ref{lem:fejer-sigma}, so part~(a) applies and $\|W_{\psi_\alpha}\|_1 \le \frac{1520}{1521}H(\psi_\alpha)^2 < H(\psi_\alpha)^2$ holds strictly in $\R$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By displacement covariance we set $\alpha = 0$. Part~(b) follows immediately from Lemma~\ref{lem:fejer-sigma} and part~(a). Assume $\Sigma < \infty$, and put $\alpha_n := |c_n|\sqrt{B_n}$ and $D := \sum_{n\in S}\alpha_n^2 > 0$.
+
+Let $\psi_N := \sum_{n\in S,\, n\le N} c_n |n\rangle$ be the finite partial sums. Because $\psi_N \to \psi$ in $\mathcal{H}$ and $\hat D(\beta)\hat\Pi\hat D(\beta)^\dagger$ is bounded of norm $1$, we have $W_{\psi_N}(\mathbf{r}) \to W_\psi(\mathbf{r})$ pointwise for every $\mathbf{r} \in \R^2$. Applying~\eqref{eq:W-ub} to each $\psi_N$ and invoking \textbf{Fatou's lemma} (no dominating function is needed) yields
+\[
+\|W_\psi\|_{L^1(\R^2)} \;\le\; \liminf_{N\to\infty} \|W_{\psi_N}\|_{L^1(\R^2)} \;\le\; \frac{19}{20}D + \frac{4\sqrt{2}}{\pi}\sum_{\substack{m,n\in S\\m<n}}\alpha_m\alpha_n \;<\; \infty,
+\]
+proving $W_\psi \in L^1(\R^2)$. By Lemma~\ref{lem:husimi-countable-lb}, $H(\psi) \le \Sigma < \infty$ and $H(\psi) \ge (1 - \delta(S))\Sigma \ge \frac{39}{40}\Sigma$. Comparing the squared lower bound with the Fatou Wigner upper bound using the exact rational certificates of Theorem~\ref{thm:finite-main} gives $\|W_\psi\|_1 \le \frac{1520}{1521}H(\psi)^2 < H(\psi)^2$.
+\end{proof}
+
+\begin{remark}[Infinite Husimi area]
+When $H(\psi_\alpha) = \infty$, the extended-real inequality $\|W_{\psi_\alpha}\|_1 \le \infty = H(\psi_\alpha)^2$ holds trivially; we do not count this as a substantive result.
+\end{remark}
+
+\section{Convex Mixtures and Vacuum-Included Lacunary States}
+
+\begin{corollary}[Convex Mixtures with Coherent States; Standard Extension]\label{cor:mix}
+Let $\{\rho_k\}_{k\ge 1}$ be a finite or countable family of pure rank-one density operators $\rho_k = |\phi_k\rangle\langle\phi_k|$ ($\|\phi_k\|=1$) in which each unit vector $\phi_k$ is either a coherent state $|\beta_k\rangle$ or a normalized displaced lacunary Fock superposition $\hat D(\alpha_k)\psi_k/\|\psi_k\|$ covered by Theorem~\ref{thm:finite-main} or Theorem~\ref{thm:countable-main}. Let $\rho = \sum_k p_k \rho_k$ ($p_k \ge 0$, $\sum_k p_k = 1$, converging in trace norm). Then:
+\begin{enumerate}
+  \item[(a)] $\|W_\rho\|_1 \le B(\rho)$ holds unconditionally in $[0,\infty]$.
+  \item[(b)] Assuming $B(\rho) < \infty$ (equivalently $M(\rho) < \infty$), equality $\|W_\rho\|_1 = B(\rho)$ holds if and only if $\rho$ is a single pure coherent state $|\beta\rangle\langle\beta|$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+This is the standard convexity/concavity extension of Theorems~\ref{thm:finite-main}--\ref{thm:countable-main} via Gagatsos's Proposition~1~\cite{gagatsos2026} (convexity of $\|W_\rho\|_1$ and concavity of $M(\rho)^2$, transferred to countable mixtures by Tonelli's theorem and $\ell^2$ Minkowski as in~\cite{wang2026diag,wang2026bridge}). When $B(\rho) < \infty$, every positive-weight component satisfies $B(\rho_k) < \infty$, and equality in $M(\rho)^2 \ge \sum_k p_k M(\rho_k)^2$ forces $Q_{\rho_k} = Q_\rho$ a.e., hence $\rho_k = \rho$ for all positive-weight $k$; strictness of Theorems~\ref{thm:finite-main}--\ref{thm:countable-main} then rules out any lacunary component. (When $B(\rho) = \infty$, we do not claim strictness because $\|W_{\rho_k}\|_1$ is not uniformly bounded across arbitrary lacunary supports.)
+\end{proof}
+
+\begin{proposition}[Independent Conditional Vacuum-Included Lacunary Bound]\label{prop:vac-included}
+Let $S = \{0\} \cup S_+$ with $S_+ \subset \N_{\ge 8}$ nonempty finite or countable and $\delta(S) \le \frac{3}{200}$. Let $\psi = \hat D(\alpha)\sum_{n\in S} c_n |n\rangle \in \ell^2(\N,\C)$ be nonzero with $\Sigma := \sum_{n\in S}|c_n|\sqrt{B_n} < \infty$ and $D := \sum_{n\in S}|c_n|^2 B_n$. Whenever
+\[
+\frac{D}{\Sigma^2} \;\le\; \frac{7}{10},
+\]
+the state $\psi$ satisfies $W_\psi \in L^1(\R^2)$ and strict F19: $\|W_\psi\|_1 < H(\psi)^2$.
+
+In particular, every sequence $S = \{0, n_1, n_2, \dots\}$ with $n_1 \ge 32$ and $n_{j+1} \ge 6 n_j$ ($j \ge 1$) satisfies $\delta(S) < \frac{142}{10000} < \frac{3}{200}$.
+\end{proposition}
+\begin{proof}
+This conditional proposition (requiring $D/\Sigma^2 \le 7/10$, not covering arbitrary vacuum-dominated states) is proved directly from Lemmas~\ref{lem:cross-angular}--\ref{lem:diag-ge8} together with the general Husimi lower bounds of Lemma~\ref{lem:husimi-finite-lb} (finite $S$) and Lemma~\ref{lem:husimi-countable-lb} (countable $S$, both of which allow $0 \in S$), rather than as a corollary of Theorem~\ref{thm:finite-main} or Theorem~\ref{thm:countable-main}.
+
+By displacement covariance set $\alpha = 0$. Since $A_0 = B_0 = 1$ and $A_n \le \frac{19}{20}B_n < B_n$ for $n\in S_+$, Fatou's lemma applied to the finite partial sums gives
+\[
+\|W_\psi\|_1 \;\le\; D + \frac{4\sqrt{2}}{\pi}\sum_{\substack{m,n\in S\\m<n}}\alpha_m\alpha_n \;=\; \frac{2\sqrt{2}}{\pi}\Sigma^2 + \left(1 - \frac{2\sqrt{2}}{\pi}\right)D.
+\]
+Using $\sqrt{2} < \frac{141422}{100000}$ ($141422^2 = 20{,}000{,}182{,}084 > 2\cdot 10^{10}$) and $\pi > \frac{314159}{100000}$ (certified in Lemma~\ref{lem:machin-pi}), we have
+\[
+\frac{2\sqrt{2}}{\pi} \;<\; \frac{282{,}844}{314{,}159} \;<\; \frac{9004}{10{,}000}
+\qquad (\text{as } 2{,}828{,}440{,}000 < 2{,}828{,}687{,}636 = 9004 \cdot 314{,}159).
+\]
+Meanwhile, Lemma~\ref{lem:husimi-countable-lb} gives $H(\psi)^2 \ge (1 - \frac{3}{200})^2\Sigma^2 = \frac{38{,}809}{40{,}000}\Sigma^2 = 0.970225\,\Sigma^2$. With $D/\Sigma^2 \le \frac{7}{10}$,
+\[
+\frac{\|W_\psi\|_1}{\Sigma^2} \;<\; 0.9004 + 0.7(1 - 0.9004) \;=\; 0.97012 \;<\; 0.970225 \;\le\; \frac{H(\psi)^2}{\Sigma^2}.
+\]
+
+\medskip\noindent\emph{Complete rational overlap certificate for $n_0 = 0$, $n_1 \ge 32$, $n_{j+1} \ge 6 n_j$.}
+Set $a_0 := 1$ and $a_j := n_j/2 + 1$ ($j \ge 1$), so $a_1 \ge 17$. As in Lemma~\ref{lem:lacunary-delta}, $a_{j+k}/a_j \ge 5^k$ for all $j, k \ge 1$, and $a_k \ge 17\cdot 5^{k-1}$ for all $k \ge 1$.
+\begin{itemize}
+  \item \emph{Certificate for $\exp(-\phi(17))$:} By~\eqref{eq:rho-alg}, $\exp(-2\phi(17)) = 9(\frac{9}{17})^{17}$. Using $\frac{9}{17} < \frac{53}{100}$ ($900 < 901$), successive squaring gives $(\frac{53}{100})^2 = \frac{2809}{10^4} < \frac{281}{10^3}$, $(\frac{281}{10^3})^2 = \frac{78{,}961}{10^6} < \frac{79}{10^3}$, and $(\frac{79}{10^3})^2 = \frac{6241}{10^6} < \frac{625}{10^5} = \frac{1}{160}$. Hence $(\frac{53}{100})^{16} < \frac{1}{25{,}600}$, so
+  \[
+  \exp\bigl(-2\phi(17)\bigr) \;<\; \frac{9 \cdot 53}{2{,}560{,}000} \;=\; \frac{477}{2{,}560{,}000} \;<\; \frac{19}{100{,}000} \;<\; \frac{196}{10^6} \;=\; \left(\frac{14}{1000}\right)^2
+  \]
+  (as $477\cdot 10^5 = 47{,}700{,}000 < 48{,}640{,}000 = 19\cdot 2{,}560{,}000$). Taking square roots gives $\exp(-\phi(17)) < \frac{14}{1000}$.
+  \item \emph{Distant vacuum tail ($m=0$, $k \ge 2$):} For $k \ge 2$, induction gives $a_k \ge 17\cdot 5^{k-1} \ge 40k$ (base $k=2$: $85 \ge 80$; step: $5\cdot 40k = 200k \ge 40(k+1)$). Since $a_k \ge 85 > 25$, Lemma~\ref{lem:rational-tail}(a) gives $\exp(-\phi(a_k)) < (\frac{1}{2})^{a_k/4} \le (\frac{1}{2})^{10k} = \frac{1}{1024^k}$, so
+  \[
+  \sum_{k=2}^\infty \rho(0, n_k) \;<\; \sum_{k=2}^\infty \frac{1}{1024^k} \;=\; \frac{1}{1024 \cdot 1023} \;<\; \frac{1}{10^6}.
+  \]
+  \item \emph{Non-vacuum pairwise overlaps ($m = n_j$, $n_k \in S_+ \setminus \{n_j\}$):} Here the smaller parameter satisfies $a \ge 17 > 16$, and the ratio is $\ge 5^{|k-j|}$. For $|k-j|=1$, $\exp(-17\phi(5)) < (\frac{729}{3125})^8 < \frac{1}{4^8} = \frac{1}{65{,}536} < \frac{2}{10^5}$; for $|k-j| \ge 2$, Lemma~\ref{lem:rational-tail}(b) gives tail $< \frac{1}{10^7}$. Counting both predecessors and successors gives at most $2(\frac{2}{10^5} + \frac{1}{10^7}) < \frac{1}{10^4}$.
+\end{itemize}
+Combining the cases $m = 0$ and $m = n_j$ ($j \ge 1$), every row sum is strictly bounded by $\frac{14}{1000} + \frac{1}{10^6} + \frac{1}{10^4} = \frac{14{,}101}{10^6} < \frac{142}{10{,}000} < \frac{3}{200}$.
+\end{proof}
+
+\section{Lean 4 Status and Limitations of Current Proof Strategies Toward General F19}\label{sec:boundary}
+
+{\raggedright\paragraph{Lean 4 formalization status (Lean~4 Formalization Draft --- M1 Partial, 3 \texttt{sorry}, Uncompiled).}
+The companion file \texttt{F19\_\allowbreak LacunaryMultiLevel.lean} targets \emph{only} the M1 finite-support theorem (Theorem~\ref{thm:finite-main}: finite $S \subset \N_{\ge 8}$ with explicit hypothesis $\sum_{n\in S\setminus\{m\}}\rho(m,n) \le 1/40$), on top of the v4.1 operator-bridge modules (\texttt{F19.DiagonalCertificate}, \texttt{F19.TwoLevelHighOrder}, \texttt{F19.FockBargmann}, \texttt{F19.WeylDisplacement}, \texttt{F19.OperatorWigner}, \texttt{F19.OperatorTwoLevel}). In v1.2.2, \texttt{lacunary\_\allowbreak constants\_\allowbreak comparison\_\allowbreak quantitative} (0~\texttt{sorry}) and the main M1 signature \texttt{operator\_\allowbreak displaced\_\allowbreak lacunary\_\allowbreak multilevel\_\allowbreak gap\_\allowbreak f19} are aligned directly with Theorem~\ref{thm:finite-main}'s quantitative bound $\frac{1520}{1521}$, alongside explicit Wigner integrability (\texttt{Integrable (wignerW $\psi$) volume}). Step~1 (\texttt{norm\_\allowbreak sum\_\allowbreak ge\_\allowbreak sum\_\allowbreak norm\_\allowbreak sub\_\allowbreak two\_\allowbreak min}) has a complete proof body (0~\texttt{sorry}), while three theorems remain \texttt{sorry}: \texttt{crossWignerL1\_\allowbreak lt\_\allowbreak sqrt\_\allowbreak two\_\allowbreak mul\_\allowbreak B}, \texttt{wignerW\_\allowbreak displaced\_\allowbreak finiteFockSuperposition\_\allowbreak integrable}, and \texttt{operator\_\allowbreak displaced\_\allowbreak lacunary\_\allowbreak multilevel\_\allowbreak gap\_\allowbreak f19}. No \texttt{lake build} or \texttt{\#print axioms} audit has been run yet, and \textbf{no Lean verification claim is made}.\par}
+
+\paragraph{Limitations of current proof strategies toward general F19.}
+General F19 (arbitrary pure states, general coherent superpositions, and degree-independent bounds at constant~$1$ for dense finite Fock polynomials) remains open. The following points record \emph{limitations of current proof strategies}---not general impossibility theorems:
+\begin{enumerate}
+  \item \textbf{Limitation of termwise triangle-inequality and radial-separation strategies:} For adjacent Fock levels $(m, m+1)$, setting $c := m/2 + 5/4$ and $h := 1/4$ in $g(x) := \ln\Gamma(x)$ (which satisfies $g''(x) = \psi'(x) = \frac{1}{x} + O(x^{-2})$) gives $\frac{1}{2}(g(c-h)+g(c+h)) - g(c) = \frac{h^2}{2}g''(c) + O(c^{-2}) = \frac{1}{32c} + O(c^{-2}) = \frac{1}{16m} + O(m^{-2})$, whence
+  \[
+  \rho(m, m+1) \;=\; \exp\!\left(-\frac{1}{16m} + O(m^{-2})\right) \;=\; 1 - \frac{1}{16m} + O(m^{-2}) \;\longrightarrow\; 1
+  \]
+  as $m \to \infty$, so reverse-triangle Husimi lower bounds collapse on dense blocks. Moreover, even if $H(\psi)$ is kept exact, pulling $|\cdot|$ inside the Fock expansion of $W_\psi$ has \emph{no uniform upper bound} over coherent states $|\alpha\rangle$: for each fixed finite $\alpha \in \C$, the Poisson-weighted sum $\sum_{n=0}^\infty e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!} A_n$ is finite, yet as $|\alpha|\to\infty$ it grows as $\Theta(|\alpha|)$ (since $A_n \sim c\sqrt{n}$ and the Poisson weights concentrate around $n \approx |\alpha|^2$), whereas $H(|\alpha\rangle) \equiv 1$. Any proof covering dense Fock polynomials must retain inter-term cancellation inside $W_\psi(\mathbf{r})$ before taking absolute values.
+  \item \textbf{Known obstructions to existing global pure-state strategies:}
+  \begin{itemize}
+    \item \emph{Generic two-mode wavefunction strategy} (\cite{gagatsos2026}): treating $\Xi = (\hat 1\otimes\hat F)\hat B(|\bar\psi\rangle\otimes|\psi\rangle)$ as an arbitrary two-mode wavefunction cannot improve constant $2$ (product of squeezed vacua).
+    \item \emph{Uncoupled beam-splitter smoothing / conditional Wehrl strategy} (\cite{wang2026purenotes}): gives $A/B = \sqrt{2}/(SE)$, where opposite-squeezed cross-Wigner rules out $SE \ge \sqrt{2}$ for distinct inputs, and uncoupled heat-flow ($S$) plus even-state hole-flux ($E$) estimates stall near $1.300$ (at $J=1$, the uncoupled heat bound still gives $A^2 \le 2 - 27/32 > 1$).
+    \item \emph{Attenuation-flow monotonicity and $Q$-majorization strategies} (\cite{gagatsos2026,wang2026purenotes}): attenuation-flow monotonicity and quasiconvexity are ruled out by 3-lump coherent superpositions. On the $Q$-majorization side, the explicit fixed dilute cat state $|\psi\rangle \propto |0\rangle + 0.2|3\sqrt{2}\rangle$ in~\cite[Sec.~V]{gagatsos2026} violates the analogous inequality at R\'enyi orders $\alpha \in \{1, 2, \infty\}$ (ruling out majorization by a dilated vacuum $g_\lambda$ with $\lambda = \|W\|_1$); in~\cite[Sec.~VII]{gagatsos2026}, an asymptotic scaling heuristic as $t \to 0$ with growing separation further suggests failure for every $\alpha > 1/2$ (and high-Fock scaling suggests failure for $\alpha \lesssim 0.17$), though those full-range statements are heuristic rather than proved by a single fixed state.
+    \item \emph{Bargmann Gaussian-expectation reformulation} (\cite{wang2026purenotes}): Let $Z = X + iY$ with $X,Y\stackrel{\mathrm{iid}}{\sim}\mathcal{N}(0,1)$ (so $\E|Z|^2 = 2$, $\E[Z^2] = 0$, density $\dd\gamma$) and independently $U = U_1 + iU_2$ with $U_1,U_2\stackrel{\mathrm{iid}}{\sim}\mathcal{N}(0,\tfrac{1}{2})$ (so $\E|U|^2 = 1$, $\E[U^2]=0$, $\E[U^j\bar U^k]=\delta_{jk}k!$). For any polynomial $P(z) = \sum_{n=0}^N c_n z^n/\sqrt{n!}$, Taylor expansion gives $\E_U[P(z+U)\overline{P(z-U)}] = \sum_{k=0}^N \frac{(-1)^k}{k!}|P^{(k)}(z)|^2$, so F19 on finite polynomials reads
+    \[
+    \E_Z\bigl|\E_U\bigl[P(Z+U)\overline{P(Z-U)}\bigr]\bigr| \;\le\; \bigl(\E_Z|P(Z)|\bigr)^2.
+    \]
+    For comparison, with a rescaled midpoint $W_\pm := \frac{1}{\sqrt{2}}Z \pm U$, direct covariance calculation gives $\operatorname{Var}(\operatorname{Re} W_\pm) = \frac{1}{2}(1) + \frac{1}{2} = 1$, $\operatorname{Var}(\operatorname{Im} W_\pm) = 1$, and $\operatorname{Cov}(\operatorname{Re} W_+, \operatorname{Re} W_-) = \frac{1}{2} - \frac{1}{2} = 0$ (likewise for imaginary parts). Thus $W_+, W_- \stackrel{\mathrm{iid}}{\sim}\mathcal{N}_{\C}(0,2)$ have the same law as $Z$, and the rescaled inequality
+    \[
+    \E_Z\Bigl|\E_U\bigl[P(W_+)\overline{P(W_-)}\bigr]\Bigr|
+    \;\le\; \E_{Z,U}\bigl[|P(W_+)||P(W_-)|\bigr]
+    \;=\; \bigl(\E_Z|P(Z)|\bigr)^2
+    \]
+    follows immediately from the triangle inequality. In the actual F19 target (unscaled $Z$), $\E|Z\pm U|^2 = 3$ and $\E[(Z+U)\overline{(Z-U)}] = 1 \ne 0$, so pulling $|\cdot|$ inside $\E_U$ loses all phase cancellation (growing as $e^{|a|^2}$ on $P(z)=e^{az}$). Bridging this variance mismatch requires exploiting the holomorphic structure of $P$.
+  \end{itemize}
+  \item \textbf{Concrete next targets:} (i)~complete Lean~4 compilation of M1 in an environment with $\ge 5$\,GB reliable local disk space for `XDG\_CACHE\_HOME`, then certify $1 \le n \le 7$ (M2) and formalize Lemma~\ref{lem:fejer-sigma} (M3); (ii)~close the remaining intermediate two-level vacuum--Fock window $2 \le n \le 45$ (noting that $n=1$ already has an analytic Poisson--Gamma proof in~\cite{wang2026purenotes}, Section~6, which remains to be formalized end-to-end in Lean~4); (iii)~study dense degree-$2$ superpositions $\operatorname{span}\{|0\rangle,|1\rangle,|2\rangle\}$ as the minimal testbed for multi-level phase cancellation, alongside coupled $SE \ge \sqrt{2}$ or holomorphic Bargmann-space estimates.
+\end{enumerate}
+
+{\raggedright\begin{thebibliography}{9}
+\bibitem{gagatsos2026}
+C.~N.~Gagatsos,
+\emph{Wigner negativity costs phase-space area: A conjectured refinement of the Lieb--Solovej inequality at R\'enyi order one half},
+\href{https://arxiv.org/abs/2611.30969}{arXiv:2611.30969} (2026).
+
+\bibitem{cahill1969}
+K.~E.~Cahill and R.~J.~Glauber,
+Ordered expansions in boson amplitude operators,
+\emph{Physical Review} \textbf{177}, 1857--1881 (1969).
+\href{https://doi.org/10.1103/PhysRev.177.1857}{doi:10.1103/PhysRev.177.1857}.
+
+\bibitem{wang2026diag}
+X.~Wang,
+\emph{A sharp Wigner--Husimi inequality for phase-invariant bosonic states},
+GitHub: \href{https://github.com/vexpaer/f19-wigner-phase-area}{\texttt{vexpaer/f19-wigner-phase-area}} and \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/f19}{\texttt{justsomepaper/papers/f19}} (2026).
+
+\bibitem{wang2026bridge}
+X.~Wang,
+\emph{A sharp constant-one advance for Open Quantum Problem F19 on two non-diagonal infinite families (v4.1)},
+GitHub: \href{https://github.com/vexpaer/justsomepaper/tree/main/research/f19/non-diagonal-operator-bridge}{\texttt{justsomepaper/research/f19/non-diagonal-operator-bridge}} (2026).
+
+\bibitem{wang2026purenotes}
+X.~Wang,
+\emph{Exploratory research notes on pure-state F19 (PR \#4)},
+GitHub: \href{https://github.com/vexpaer/justsomepaper/tree/main/research/f19/pure-state}{\texttt{justsomepaper/research/f19/pure-state}} (2026).
+\end{thebibliography}}
+
+\end{document}

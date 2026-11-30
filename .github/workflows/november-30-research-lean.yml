@@ -7,6 +7,7 @@ on:
       - 'papers/m17-amoeba-upper-bound/**'
       - 'papers/erdos-1110/**'
       - 'papers/oeis-a382837-constellations/**'
+      - 'papers/rfcs-projective-systems/**'
       - '.github/workflows/november-30-research-lean.yml'
   pull_request:
     paths:
@@ -14,6 +15,7 @@ on:
       - 'papers/m17-amoeba-upper-bound/**'
       - 'papers/erdos-1110/**'
       - 'papers/oeis-a382837-constellations/**'
+      - 'papers/rfcs-projective-systems/**'
       - '.github/workflows/november-30-research-lean.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +38,9 @@ jobs:
           - dir: oeis-a382837-constellations
             module: A382837Constellations
             audit: OEISA382837.exists_constellation_arithmetic_progression OEISA382837.jaiswal_conjecture_strong
+          - dir: rfcs-projective-systems
+            module: RFCSProjectiveSystems
+            audit: RFCS.boosted_covering_bound RFCS.boosted_covering_sharp RFCS.rfcs_necessity RFCS.rfcs_sufficiency RFCS.conjecture1_full_characterization
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:
@@ -54,7 +59,7 @@ jobs:
         run: |
           lean --version
           if [ ! -f lake-manifest.json ]; then lake update; fi
-          lake exe cache get
+          if [ "${{ matrix.dir }}" != 'rfcs-projective-systems' ]; then lake exe cache get; fi
       - name: Build and reject sorry warnings
         run: |
           set -o pipefail
@@ -89,6 +94,23 @@ jobs:
       - name: Replay E24 witness checks
         if: matrix.dir == 'e24-lc3-graph-states'
         run: python3 verify_e24.py
+      - name: Replay RFCS Python certificate without modifying original source
+        if: matrix.dir == 'rfcs-projective-systems'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import tempfile
+          with tempfile.TemporaryDirectory() as tmp:
+              source = Path("verify_rfcs_bound.py").read_text()
+              old = "/working_dir/c_59d942dce8039963/artifacts/rfcs_item5/verification_certificate.txt"
+              new = str(Path(tmp) / "verification_certificate.txt")
+              assert source.count(old) == 1
+              namespace = {"__name__": "rfcs_replay"}
+              exec(compile(source.replace(old, new), "verify_rfcs_bound.py", "exec"), namespace)
+              assert namespace["main"]() == 0
+              assert Path(new).read_bytes() == Path("verification_certificate.txt").read_bytes()
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -97,3 +119,38 @@ jobs:
             papers/${{ matrix.dir }}/build.log
             papers/${{ matrix.dir }}/lean-axioms.txt
           if-no-files-found: warn
+
+  publish-rfcs:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: rfcs-projective-systems-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish immutable RFCS v1.0.0 after successful Lean replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=rfcs-projective-systems-v1.0.0
+          dir=papers/rfcs-projective-systems
+          test -s "$dir/RFCSProjectiveSystems.lean"
+          test -s "$dir/Li_Li_Luo_Conjecture1_rFCS_Proof.tex"
+          test -s "$dir/verify_rfcs_bound.py"
+          unzip -tq "$dir/rfcs_lean4_and_python_bundle.zip"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Existing version is immutable; checking its assets without overwriting."
+          else
+            gh release create "$tag" "$dir/Li_Li_Luo_Conjecture1_rFCS_Proof.tex" "$dir/RFCSProjectiveSystems.lean" "$dir/verify_rfcs_bound.py" "$dir/rfcs_lean4_and_python_bundle.zip" "$dir/README.original.md" "$dir/verification_certificate.txt" --target "$(git rev-parse HEAD)" --title "Full Character Spectra of Projective Systems v1.0.0" --notes-file "$dir/RELEASE_NOTES.md" --latest=false
+          fi
+          gh release view "$tag" --json isDraft,assets,url | jq -e '
+            .isDraft == false and
+            ([.assets[] | select(.size > 0) | .name] as $names |
+             (["Li_Li_Luo_Conjecture1_rFCS_Proof.tex","RFCSProjectiveSystems.lean","verify_rfcs_bound.py","rfcs_lean4_and_python_bundle.zip","README.original.md","verification_certificate.txt"] - $names | length) == 0)'
+          gh release view "$tag" --json url --jq .url

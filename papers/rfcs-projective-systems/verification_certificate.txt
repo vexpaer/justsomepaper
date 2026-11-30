@@ -1,0 +1,39 @@
+{
+  "sharpness_dyadic": {
+    "dyadic_sharpness_cases_passed": 24,
+    "d_range": "0..5",
+    "a_range": "0..3"
+  },
+  "exhaustive_boosted_boundary_PG_d_minus_1_over_F2": {
+    "d=1,a=0,N=3": {
+      "num_points_PG": 1,
+      "multisets_checked": 1,
+      "any_covering_found": false
+    },
+    "d=1,a=1,N=4": {
+      "num_points_PG": 1,
+      "multisets_checked": 1,
+      "any_covering_found": false
+    },
+    "d=2,a=0,N=7": {
+      "num_points_PG": 3,
+      "multisets_checked": 36,
+      "any_covering_found": false
+    },
+    "d=2,a=1,N=10": {
+      "num_points_PG": 3,
+      "multisets_checked": 66,
+      "any_covering_found": false
+    }
+  },
+  "sufficiency_construction_full_subspace_enumeration": {
+    "F_2_up_to_k=5": {
+      "parameter_triples_verified": 79,
+      "all_exact_rFCS": true
+    },
+    "F_3_up_to_k=4": {
+      "parameter_triples_verified": 32,
+      "all_exact_rFCS": true
+    }
+  }
+}

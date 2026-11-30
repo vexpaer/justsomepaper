@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\Char}{\operatorname{Char}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\spanF}{\operatorname{span}}
+
+\title{Complete Resolution of the $r$-Full Character Spectrum Conjecture for Projective Systems}
+\author{Lean Formal Verification Research Project}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Conjecture~1 (Problem~5.1) of Shitao Li, Yang Li, and Gaojun Luo, \emph{Extremal character spectra of finite projective systems} (\href{https://arxiv.org/html/2610.42006v1}{arXiv:2610.42006v1}, October 30, 2026). Let $\F$ be any field (in particular any finite field $\F_q$), let $1 \le r \le k \le n$, and let $\mathcal{M}$ be a projective $[n, k]$ system in $\PG(k-1, \F)$ whose codimension-$r$ flats attain all possible character values $\{0, 1, \dots, n - r\}$ (an \emph{$r$-FCS} system). We prove that an $r$-FCS projective $[n, k]$ system exists if and only if
+\[
+  n - r + 1 < 2^{k - r + 1}.
+\]
+The sufficiency direction was established by Li--Li--Luo (Theorem~1.2(i)), while the necessity direction remained open in the entire intermediate range $2 \le r \le k - 2$ (apart from the single case $(k, r) = (4, 2)$ in Remark~3.4 and a conditional result under a common-flat hypothesis in Proposition~3.3). Our proof of necessity reduces any $r$-FCS system in $\F^k$ to a purely intrinsic \emph{boosted covering} condition on a $(k-r)$-dimensional subspace $U_0$ of character $n - r$, and establishes the sharp general bound $N \le (2^d - 1)(a + 2)$ for $(d, a)$-boosted coverings by induction on $d$ via a hyperplane-lifting lemma. The proof requires no finiteness assumption on $\F$, reproves Alderson's $r = 1$ theorem ($n < 2^k$) as a special case, and settles the corresponding support-weight spectrum characterization for linear codes. Every theorem in this manuscript---including the complete underlying linear algebra from field axioms through the Steinitz exchange lemma, the boosted covering bound and its exact sharpness, necessity, sufficiency, and the full biconditional---has been formally verified in Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+Let $\F$ be a field (in the coding-theoretic setting, $\F = \F_q$ for a prime power $q$), let $V = \F^k$ with $k \ge 1$, and let $\Pi = \PG(V) = \PG(k-1, \F)$ denote the projective space of $1$-dimensional subspaces of $V$. Following Li, Li, and Luo~\cite{LLL2026} (\href{https://arxiv.org/html/2610.42006v1}{arXiv:2610.42006v1}), a \emph{projective $[n, k]$ system} $\mathcal{M} = (M, m)$ in $\Pi$ is a finitely supported multiplicity function $m : \Pi \to \mathbb{Z}_{\ge 0}$ whose support $M = \{P \in \Pi : m(P) \ge 1\}$ spans $V$ and whose total weight is $|\mathcal{M}| = \sum_{P \in \Pi} m(P) = n$. For any subspace $U \le V$, its \emph{character} is
+\[
+  \Char_{\mathcal{M}}(U) := \sum_{P \in \Pi,\, P \subseteq U} m(P).
+\]
+For $1 \le r \le k$, let $\mathcal{F}_r(\Pi)$ be the collection of codimension-$r$ flats of $\Pi$, corresponding to $(k-r)$-dimensional subspaces $U \le V$. The \emph{codimension-$r$ character spectrum} and \emph{complementary spectrum} of $\mathcal{M}$ are
+\[
+  \Sigma_r(\mathcal{M}) := \{\Char_{\mathcal{M}}(U) : U \le V,\, \dim U = k - r\} \subseteq \{0, 1, \dots, n - r\},
+\]
+\[
+  \Omega_r(\mathcal{M}) := \{n - \Char_{\mathcal{M}}(U) : U \le V,\, \dim U = k - r\} \subseteq \{r, r+1, \dots, n\}.
+\]
+The system $\mathcal{M}$ is called \emph{$r$-FCS} ($r$-full character spectrum) if $\Sigma_r(\mathcal{M}) = \{0, 1, \dots, n - r\}$, equivalently $\Omega_r(\mathcal{M}) = \{r, r+1, \dots, n\}$. By Proposition~2.1 of~\cite{LLL2026}, when $\F = \F_q$, $\Omega_r(\mathcal{M})$ equals the set of support weights $\{\wt(D) : D \le C_{\mathcal{M}},\, \dim D = r\}$ of $r$-dimensional subcodes of the associated nondegenerate $[n, k]_q$ linear code $C_{\mathcal{M}}$.
+
+For $r = 1$, Alderson~\cite{Alderson2019} proved that a $1$-FCS projective $[n, k]$ system exists if and only if $n < 2^k$. In~\cite{LLL2026}, Li, Li, and Luo established:
+\begin{itemize}
+  \item \textbf{Theorem~1.2(i) (Sufficiency):} If $n - r + 1 < 2^{k - r + 1}$, then an $r$-FCS projective $[n, k]$ system exists.
+  \item \textbf{Theorem~1.2(ii) ($r = k - 1$):} For $k \ge 2$, a $(k-1)$-FCS projective $[n, k]$ system exists if and only if $n \in \{k, k+1\}$, i.e., $n - (k-1) + 1 < 4$.
+  \item \textbf{Proposition~3.3 (Conditional necessity):} Necessity holds under a common-flat hypothesis asserting that some $(k-r+1)$-dimensional subspace of weight $n - r + 1$ realizes all values in $\{r, \dots, n\}$ via its hyperplanes.
+  \item \textbf{Remark~3.4:} Necessity holds unconditionally for $(k, r) = (4, 2)$ (i.e., $n \le 8$).
+\end{itemize}
+They formulated the following conjecture and highlighted it as Open Problem~5.1 of~\cite{LLL2026}:
+
+\begin{quote}
+\textbf{Conjecture~1 / Problem~5.1 (\cite{LLL2026}).} \emph{Let $1 \le r \le k \le n$. An $r$-FCS projective $[n, k]$ system exists if and only if $n - r + 1 < 2^{k - r + 1}$.}
+\end{quote}
+
+\section{Main Results}
+
+We prove Conjecture~1 in full generality over arbitrary fields $\F$ by isolating a sharp extremal bound for boosted subspace coverings.
+
+\begin{theorem}[Boosted Covering Bound and Exact Sharpness]\label{thm:boosted}
+Let $\F$ be a field, let $d, a \in \mathbb{Z}_{\ge 0}$, let $V$ be a $d$-dimensional vector space over $\F$, and let $\mathcal{M}$ be a finitely supported non-negative integer weight function on $\PG(V)$ with total weight $N = \Char_{\mathcal{M}}(V)$. Suppose that for every integer $x \in \{0, 1, \dots, N - 1\}$, there exists a proper subspace $W < V$ such that
+\begin{equation}\label{eq:boosted}
+  \Char_{\mathcal{M}}(W) \le x \le \Char_{\mathcal{M}}(W) + (d - \dim W) + a.
+\end{equation}
+Then
+\[
+  N \le (2^d - 1)(a + 2).
+\]
+Moreover, this bound is sharp for every $d, a \in \mathbb{Z}_{\ge 0}$ and every field $\F$: placing weights $m(\spanF(e_j)) = 2^{j-1}(a + 2)$ on the $d$ standard basis points $e_1, \dots, e_d$ of $\F^d$ achieves $N = (2^d - 1)(a + 2)$ while satisfying~\eqref{eq:boosted}.
+\end{theorem}
+
+\begin{theorem}[Full Characterization of $r$-FCS Projective Systems]\label{thm:main}
+Let $\F$ be any field and let $1 \le r \le k \le n$. An $r$-FCS projective $[n, k]$ system over $\F$ exists if and only if
+\[
+  n - r + 1 < 2^{k - r + 1}.
+\]
+\end{theorem}
+
+\begin{corollary}[Coding-Theoretic Characterization]\label{cor:coding}
+Let $q$ be a prime power and $1 \le r \le k \le n$. There exists a nondegenerate $[n, k]_q$ linear code $C$ whose $r$-dimensional subcodes attain every support weight in $\{r, r+1, \dots, n\}$ if and only if $n - r + 1 < 2^{k - r + 1}$.
+\end{corollary}
+
+\section{Proof of Theorem~\ref{thm:boosted}}
+
+We first establish a hyperplane-lifting lemma showing that any proper subspace $W < V$ can be enlarged to a hyperplane without losing its codimension-boosted character, unless some hyperplane already captures the entire weight of $\mathcal{M}$.
+
+\begin{lemma}[Hyperplane Lifting]\label{lem:lift}
+Let $V$ be a $d$-dimensional vector space over $\F$ with $d \ge 1$, let $\mathcal{M}$ be a finitely supported weight function on $\PG(V)$ with $N = \Char_{\mathcal{M}}(V)$, and let $W < V$ be a proper subspace. Then there exists a hyperplane $H < V$ ($\dim H = d - 1$) containing $W$ such that either
+\[
+  \Char_{\mathcal{M}}(H) = N \qquad \text{or} \qquad \Char_{\mathcal{M}}(W) + (d - \dim W) \le \Char_{\mathcal{M}}(H) + 1.
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on the codimension $c := d - \dim W \ge 1$.
+If $\Char_{\mathcal{M}}(W) = N$, extend $W$ to any hyperplane $H < V$ containing $W$; then $N = \Char_{\mathcal{M}}(W) \le \Char_{\mathcal{M}}(H) \le N$, so $\Char_{\mathcal{M}}(H) = N$.
+Otherwise, $\Char_{\mathcal{M}}(W) < N$. If $c = 1$, then $W$ itself is a hyperplane and we take $H = W$, giving $\Char_{\mathcal{M}}(W) + 1 = \Char_{\mathcal{M}}(H) + 1$.
+If $c \ge 2$, then because $\Char_{\mathcal{M}}(W) < N$, there exists a projective point $P \in \operatorname{supp}(\mathcal{M})$ with $P \not\subseteq W$ and $m(P) \ge 1$. Set $W' := W + P$. Then $\dim W' = \dim W + 1 < d$ (since $c \ge 2$), so $W' < V$ is a proper subspace with $d - \dim W' = c - 1 \ge 1$, and
+\[
+  \Char_{\mathcal{M}}(W') \ge \Char_{\mathcal{M}}(W) + m(P) \ge \Char_{\mathcal{M}}(W) + 1.
+\]
+Applying the induction hypothesis to $W'$ yields a hyperplane $H \supseteq W' \supseteq W$ such that either $\Char_{\mathcal{M}}(H) = N$ or
+\[
+  \Char_{\mathcal{M}}(H) + 1 \ge \Char_{\mathcal{M}}(W') + (c - 1) \ge \Char_{\mathcal{M}}(W) + c. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boosted}]
+\textbf{Upper bound.} We induct on $d \ge 0$. For $d = 0$, $V = \{0\}$ has no proper subspace $W < V$. If $N \ge 1$, then $x = 0$ cannot satisfy~\eqref{eq:boosted}, a contradiction; hence $N = 0 = (2^0 - 1)(a + 2)$.
+
+Now let $d \ge 1$ and assume the bound holds for dimension $d - 1$ and every $a' \ge 0$. If $N = 0$, the bound is trivial, so assume $N \ge 1$. Since the set of hyperplanes of $V$ is nonempty and $\{\Char_{\mathcal{M}}(H) : H < V,\, \dim H = d - 1\} \subseteq \{0, 1, \dots, N\}$ is finite, there exists a hyperplane $H < V$ maximizing $M := \Char_{\mathcal{M}}(H)$. Put $t := N - M \ge 0$.
+
+\emph{Step 1: $t \le a + 2$.}
+This is trivial if $t = 0$. If $t \ge 1$ (so $M < N$), apply~\eqref{eq:boosted} to $x = N - 1$ to obtain a proper subspace $W < V$ with $N - 1 \le \Char_{\mathcal{M}}(W) + (d - \dim W) + a$. By Lemma~\ref{lem:lift}, there exists a hyperplane $H' < V$ such that either $\Char_{\mathcal{M}}(H') = N$ or $\Char_{\mathcal{M}}(W) + (d - \dim W) \le \Char_{\mathcal{M}}(H') + 1$. Since $\Char_{\mathcal{M}}(H') \le M < N$, the first case cannot occur. Therefore
+\[
+  N - 1 \le \Char_{\mathcal{M}}(H') + 1 + a \le M + 1 + a,
+\]
+whence $t = N - M \le a + 2$.
+
+\emph{Step 2: Induced covering on $H$.}
+Let $\mathcal{M}_H$ be the restriction of $\mathcal{M}$ to $\PG(H)$, so $\Char_{\mathcal{M}_H}(H) = M$, and set $a' := a + \max(1, t)$. For any integer $x \in \{0, 1, \dots, M - 1\}$, we have $x < N$, so~\eqref{eq:boosted} provides a proper subspace $W < V$ with $\Char_{\mathcal{M}}(W) \le x \le \Char_{\mathcal{M}}(W) + (d - \dim W) + a$. Set $U := W \cap H \le H$. Note that $U \neq H$: otherwise $H \subseteq W$, which implies $\Char_{\mathcal{M}}(W) \ge \Char_{\mathcal{M}}(H) = M > x$, contradicting $\Char_{\mathcal{M}}(W) \le x$. Thus $U < H$ is a proper subspace of $H$, and $\Char_{\mathcal{M}_H}(U) = \Char_{\mathcal{M}}(U) \le \Char_{\mathcal{M}}(W) \le x$. For the upper bound on $x$, we consider two cases:
+\begin{itemize}
+  \item \emph{Case 1: $W \subseteq H$.} Then $U = W$, so $\Char_{\mathcal{M}_H}(U) = \Char_{\mathcal{M}}(W)$ and $(d - 1) - \dim U = (d - \dim W) - 1$. Hence
+  \[
+    x \le \Char_{\mathcal{M}}(W) + (d - \dim W) + a = \Char_{\mathcal{M}_H}(U) + ((d - 1) - \dim U) + (a + 1) \le \Char_{\mathcal{M}_H}(U) + ((d - 1) - \dim U) + a'.
+  \]
+  \item \emph{Case 2: $W \not\subseteq H$.} Since $H$ is a hyperplane of $V$ and $W \not\subseteq H$, we have $W + H = V$, so $\dim U = \dim(W \cap H) = \dim W - 1$ and $(d - 1) - \dim U = d - \dim W$. Moreover, every point $P \subseteq W$ either satisfies $P \subseteq W \cap H = U$ or $P \not\subseteq H$, so
+  \[
+    \Char_{\mathcal{M}}(W) \le \Char_{\mathcal{M}}(U) + \bigl(\Char_{\mathcal{M}}(V) - \Char_{\mathcal{M}}(H)\bigr) = \Char_{\mathcal{M}_H}(U) + t.
+  \]
+  Consequently,
+  \[
+    x \le \Char_{\mathcal{M}}(W) + (d - \dim W) + a \le \Char_{\mathcal{M}_H}(U) + ((d - 1) - \dim U) + (a + t) \le \Char_{\mathcal{M}_H}(U) + ((d - 1) - \dim U) + a'.
+  \]
+\end{itemize}
+
+\emph{Step 3: Induction conclusion.}
+Applying the induction hypothesis to $(H, \mathcal{M}_H)$ (dimension $d - 1$, parameter $a'$) gives $M \le (2^{d-1} - 1)(a' + 2)$.
+\begin{itemize}
+  \item If $t = 0$, then $a' = a + 1$ and $N = M$, so
+  \[
+    N \le (2^{d-1} - 1)(a + 3) \le (2^d - 1)(a + 2),
+  \]
+  since $(2^d - 1)(a + 2) - (2^{d-1} - 1)(a + 3) = 2^{d-1}(a + 1) + 1 > 0$.
+  \item If $t \ge 1$, then $a' = a + t$ and $N = M + t$, so using $t \le a + 2$,
+  \[
+    N \le (2^{d-1} - 1)(a + t + 2) + t = (2^{d-1} - 1)(a + 2) + 2^{d-1} t \le (2^{d-1} - 1)(a + 2) + 2^{d-1}(a + 2) = (2^d - 1)(a + 2).
+  \]
+\end{itemize}
+
+\textbf{Sharpness.} Let $e_1, \dots, e_d$ be the standard basis of $\F^d$, and place multiplicity $2^{j-1}(a + 2)$ at $P_j = \spanF(e_j)$ for $1 \le j \le d$. The total weight is $N = \sum_{j=1}^d 2^{j-1}(a + 2) = (2^d - 1)(a + 2)$. For any $x \in \{0, 1, \dots, N - 1\}$, write $q = \lfloor x / (a + 2) \rfloor \in \{0, 1, \dots, 2^d - 2\}$, and let $S \subsetneq \{1, \dots, d\}$ be the binary support of $q$ (so $\sum_{j \in S} 2^{j-1} = q$). The coordinate subspace $W = \spanF\{e_j : j \in S\}$ is proper ($|S| \le d - 1$, hence $d - \dim W \ge 1$) and satisfies $\Char_{\mathcal{M}}(W) = q(a + 2)$. Since $q(a + 2) \le x \le q(a + 2) + (a + 1) \le \Char_{\mathcal{M}}(W) + (d - \dim W) + a$, condition~\eqref{eq:boosted} holds.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Necessity]
+Let $\mathcal{M}$ be an $r$-FCS projective $[n, k]$ system in $V = \F^k$ with $1 \le r \le k \le n$. Since $n - r \in \Sigma_r(\mathcal{M})$, there exists a $(k-r)$-dimensional subspace $U_0 \le V$ with $\Char_{\mathcal{M}}(U_0) = n - r$. Let $S_{\mathrm{out}} := \{P \in \operatorname{supp}(\mathcal{M}) : P \not\subseteq U_0\}$. Then
+\[
+  \sum_{P \in S_{\mathrm{out}}} m(P) = n - (n - r) = r.
+\]
+Since $m(P) \ge 1$ for every $P \in S_{\mathrm{out}}$, we have $|S_{\mathrm{out}}| \le r$. On the other hand, $\operatorname{supp}(\mathcal{M})$ spans $V$, so $U_0 + \spanF(S_{\mathrm{out}}) = V$, which forces $k = \dim V \le \dim U_0 + |S_{\mathrm{out}}| = (k - r) + |S_{\mathrm{out}}|$, hence $|S_{\mathrm{out}}| \ge r$. Therefore:
+\begin{enumerate}
+  \item $|S_{\mathrm{out}}| = r$, say $S_{\mathrm{out}} = \{R_1, \dots, R_r\}$;
+  \item $m(R_j) = 1$ for every $1 \le j \le r$;
+  \item $V = U_0 \oplus R_1 \oplus \dots \oplus R_r$ is an internal direct sum (a spanning list of length $k$ in $\F^k$ is linearly independent).
+\end{enumerate}
+
+Let $\mathcal{M}_0$ be the restriction of $\mathcal{M}$ to $\PG(U_0)$, so $\dim U_0 = k - r$ and $\Char_{\mathcal{M}_0}(U_0) = n - r$. For any integer $x \in \{0, 1, \dots, n - r - 1\}$, since $\mathcal{M}$ is $r$-FCS, there exists a $(k-r)$-dimensional subspace $U \le V$ with $\Char_{\mathcal{M}}(U) = x$. Set $W := U \cap U_0 \le U_0$ and $J := \{j \in \{1, \dots, r\} : R_j \subseteq U\}$.
+First, $W < U_0$ is a proper subspace of $U_0$: if $W = U_0$, then $U_0 \subseteq U$ and $\dim U = \dim U_0$ imply $U = U_0$, contradicting $\Char_{\mathcal{M}}(U) = x < n - r = \Char_{\mathcal{M}}(U_0)$.
+Second, partitioning the support points in $U$ into those inside $U_0$ and those in $S_{\mathrm{out}}$ yields
+\[
+  x = \Char_{\mathcal{M}}(U) = \Char_{\mathcal{M}_0}(W) + |J|.
+\]
+Third, because $V = U_0 \oplus R_1 \oplus \dots \oplus R_r$ is a direct sum and $W \le U_0$, the sum $W + \sum_{j \in J} R_j$ is direct and contained in $U$. Taking dimensions gives
+\[
+  \dim W + |J| \le \dim U = k - r, \qquad \text{so} \qquad 0 \le |J| \le (k - r) - \dim W.
+\]
+Hence $\Char_{\mathcal{M}_0}(W) \le x \le \Char_{\mathcal{M}_0}(W) + ((k - r) - \dim W)$. Applying Theorem~\ref{thm:boosted} to $(U_0, \mathcal{M}_0)$ with $d = k - r$ and $a = 0$ yields
+\[
+  n - r = \Char_{\mathcal{M}_0}(U_0) \le (2^{k-r} - 1) \cdot 2 = 2^{k - r + 1} - 2,
+\]
+that is, $n - r + 1 < 2^{k - r + 1}$.
+\end{proof}
+
+\begin{proof}[Proof of Sufficiency]
+For completeness over any field $\F$ (including $\F_2$ and infinite fields), assume $1 \le r \le k \le n$ and $N := n - r + 1 < 2^{k_0}$, where $k_0 := k - r + 1 \ge 1$. Since $k_0 \le N < 2^{k_0}$, a standard greedy recursion $w_{k_0} := \min(\lceil N/2 \rceil, N - (k_0 - 1))$ produces positive integers $w_1, \dots, w_{k_0} \ge 1$ summing to $N$ whose subset sums cover all of $\{0, 1, \dots, N\}$.
+
+Define $\mathcal{M}$ on the $k$ standard basis points $P_i = \spanF(e_i)$ ($1 \le i \le k$) of $\F^k$ with multiplicities $m(P_i) = w_i$ for $1 \le i \le k_0$ and $m(P_i) = 1$ for $k_0 < i \le k$. Then $|\mathcal{M}| = N + (r - 1) = n$ and $\operatorname{supp}(\mathcal{M})$ spans $\F^k$. Any $(k-r)$-dimensional subspace $U \le \F^k$ contains at most $k - r$ of the $k$ linearly independent basis vectors, so at least $r$ basis points (each of weight $\ge 1$) lie outside $U$, giving $\Char_{\mathcal{M}}(U) \le n - r$.
+
+Conversely, for any $x \in \{0, 1, \dots, n - r\}$, choose $S \subseteq \{1, \dots, k_0\}$ with $\sum_{i \in S} w_i = x$. Since $x \le N - 1 < N = \sum_{i=1}^{k_0} w_i$, the complement $T := \{1, \dots, k_0\} \setminus S$ is nonempty; fix $j_0 \in T$. Define
+\[
+  U_S := \spanF\bigl(\{e_i : i \in S\} \cup \{e_i - e_{j_0} : i \in T \setminus \{j_0\}\}\bigr).
+\]
+The $|S| + (|T| - 1) = k_0 - 1 = k - r$ generators are linearly independent (each has a unique pivot coordinate $i \neq j_0$), so $\dim U_S = k - r$. Every $v \in U_S$ satisfies $v_i = 0$ for all $i > k_0$ and $\sum_{i \in T} v_i = 0$; hence $e_i \in U_S$ if and only if $i \in S$. Therefore $\Char_{\mathcal{M}}(U_S) = \sum_{i \in S} w_i = x$, proving that $\mathcal{M}$ is $r$-FCS.
+\end{proof}
+
+\section{Literature Search, Formal Verification, and Computational Checks}
+
+\subsection{Literature and Novelty Search}
+Prior to formalization, we searched arXiv (\href{https://arxiv.org/html/2610.42006v1}{arXiv:2610.42006v1}, verifying v1 dated October 30, 2026 is the sole version), GitHub (including \texttt{google-deepmind/formal-conjectures}, \texttt{the-omega-institute/trureturing}, \texttt{lefttosolve2/open-math-agents}, and \texttt{mathesis-papers}), Zenodo, Hexagon, and Palomar for \texttt{"2610.42006"}, \texttt{"r-FCS"}, and \texttt{"full character spectrum"} in projective systems. No prior proof, counterexample, Lean formalization, or open/merged registration was found.
+
+\subsection{Lean 4 Formalization}
+The complete proof has been formalized in a single self-contained file \texttt{RFCSProjectiveSystems.lean} (2,725 lines) under \texttt{leanprover/lean4:v4.36.0} with \textbf{zero external dependencies} (no Mathlib required; fields, vector spaces, linear combinations, Steinitz exchange, subspace dimension, hyperplane lifting, projective points, and weighted systems are all constructed from scratch). Running \texttt{lake build} completed with exit code~0 in 7.1~seconds, zero errors, zero warnings, and zero \texttt{sorry}. The \texttt{\#print axioms} audit confirmed that every main theorem depends exclusively on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}
+  \item \texttt{RFCS.boosted\_covering\_bound} (Theorem~\ref{thm:boosted}, upper bound);
+  \item \texttt{RFCS.boosted\_covering\_sharp} (Theorem~\ref{thm:boosted}, exact sharpness);
+  \item \texttt{RFCS.rfcs\_necessity} (Theorem~\ref{thm:main}, necessity / Problem~5.1);
+  \item \texttt{RFCS.rfcs\_sufficiency} (Theorem~\ref{thm:main}, sufficiency over arbitrary fields);
+  \item \texttt{RFCS.conjecture1\_full\_characterization} (Theorem~\ref{thm:main}, full biconditional).
+\end{itemize}
+Corollary~\ref{cor:coding} follows directly from Theorem~\ref{thm:main} via Proposition~2.1 of~\cite{LLL2026} and is not separately formalized.
+
+\subsection{Independent Computational Verification}
+The accompanying script \texttt{verify\_rfcs\_bound.py} (Python~3.11.2) independently verified:
+\begin{enumerate}
+  \item Dyadic sharpness of Theorem~\ref{thm:boosted} for all $0 \le d \le 5$ and $0 \le a \le 3$ (24 cases);
+  \item Exhaustive non-existence of $(d, a)$-coverings at $N = (2^d - 1)(a + 2) + 1$ on $\PG(d-1, 2)$ for $(d, a) \in \{(1, 0), (1, 1), (2, 0), (2, 1)\}$ (including all 36 multisets of weight $7$ on $\PG(1, 2)$ and all 66 multisets of weight $10$ on $\PG(1, 2)$);
+  \item Exact $r$-FCS spectrum $\Sigma_r(\mathcal{M}) = \{0, 1, \dots, n - r\}$ by full enumeration of all $(k-r)$-dimensional subspaces for the sufficiency construction over $\F_2$ ($1 \le r \le k \le 5$, 79 parameter triples) and $\F_3$ ($1 \le r \le k \le 4$, 32 parameter triples).
+\end{enumerate}
+
+\subsection{AI Tools Disclosure}
+Problem selection, literature search, mathematical discovery, manuscript drafting, Lean~4 formalization, and Python verification were conducted autonomously by Gemini (operating in task mode) using web search, a local Lean~4.36.0 toolchain (\texttt{lake build}), and Python~3.11.2.
+
+\begin{thebibliography}{9}
+\bibitem{Alderson2019}
+T.~L. Alderson, \emph{A note on full weight spectrum codes}, Trans. Comb. \textbf{8} (2019), no.~3, 15--22.
+
+\bibitem{LLL2026}
+S.~Li, Y.~Li, and G.~Luo, \emph{Extremal character spectra of finite projective systems}, \href{https://arxiv.org/html/2610.42006v1}{arXiv:2610.42006v1} [math.CO], October 30, 2026.
+\end{thebibliography}
+
+\end{document}

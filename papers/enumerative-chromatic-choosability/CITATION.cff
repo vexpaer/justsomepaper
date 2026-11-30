@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the archived preprint using the version-specific DOI."
+title: "Chromatic-Choosable Graphs That Are Not Weakly Enumeratively Chromatic-Choosable for Every Chromatic Number"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: "1.0.0"
+doi: "10.5281/zenodo.24670768"
+url: "https://doi.org/10.5281/zenodo.24670768"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/enumerative-chromatic-choosability"
+preferred-citation:
+  type: unpublished
+  title: "Chromatic-Choosable Graphs That Are Not Weakly Enumeratively Chromatic-Choosable for Every Chromatic Number"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026
+  doi: "10.5281/zenodo.24670768"
+  url: "https://doi.org/10.5281/zenodo.24670768"

@@ -1,0 +1,6 @@
+name = "UnstableAsymmetricCycles"
+version = "0.1.0"
+defaultTargets = ["UnstableAsymmetricCycles"]
+
+[[lean_lib]]
+name = "UnstableAsymmetricCycles"

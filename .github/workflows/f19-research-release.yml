@@ -1,0 +1,31 @@
+name: F19 research snapshot release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/f19-research-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: f19-research-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package and publish restricted research snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=f19-research-v1.1.0
+          zip="$RUNNER_TEMP/$tag.zip"
+          git archive --format=zip --prefix=f19/ -o "$zip" HEAD:research/f19 README.md RELEASE_NOTES_v1.1.0.md non-diagonal-operator-bridge poisson-gamma-bridge vacuum-two-photon lacunary-multilevel
+          unzip -tq "$zip"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Existing release left unchanged."
+          else
+            gh release create "$tag" "$zip" --target "$GITHUB_SHA" --title "F19 research v1.1.0 — Restricted-sector Wigner–Husimi advances" --notes-file research/f19/RELEASE_NOTES_v1.1.0.md --prerelease --latest=false
+          fi
+          gh release view "$tag" --json isDraft,isPrerelease,assets,url

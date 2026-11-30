@@ -1,0 +1,99 @@
+name: November 30 research — Lean replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/e24-lc3-graph-states/**'
+      - 'papers/m17-amoeba-upper-bound/**'
+      - 'papers/erdos-1110/**'
+      - 'papers/oeis-a382837-constellations/**'
+      - '.github/workflows/november-30-research-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/e24-lc3-graph-states/**'
+      - 'papers/m17-amoeba-upper-bound/**'
+      - 'papers/erdos-1110/**'
+      - 'papers/oeis-a382837-constellations/**'
+      - '.github/workflows/november-30-research-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: e24-lc3-graph-states
+            module: E24GraphStates
+            audit: E24GraphStates.witness158_main_theorem
+          - dir: m17-amoeba-upper-bound
+            module: M17AmoebaUpperBound_v2
+            audit: OQP_M17.diagSim_toeplitz_entry OQP_M17.det_diagSim_toeplitz OQP_M17.normSq_det_le_det_conjTranspose_mul_add_eps OQP_M17.toeplitz_halfPlane_blockTriangular
+          - dir: erdos-1110
+            module: Erdos1110
+            audit: Erdos1110.erdos_1110_4_3 Erdos1110.erdos_1110_7_2 Erdos1110.classification_of_pairs
+          - dir: oeis-a382837-constellations
+            module: A382837Constellations
+            audit: OEISA382837.exists_constellation_arithmetic_progression OEISA382837.jaiswal_conjecture_strong
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: papers/${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack E24 source
+        if: matrix.dir == 'e24-lc3-graph-states'
+        run: tar -xzf e24_lean_formalization.tar.gz
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: |
+          lean --version
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
+      - name: Build and reject sorry warnings
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -E "declaration uses.*sorry" build.log; then exit 1; fi
+      - name: Audit selected declarations
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          LEAN_AUDIT: ${{ matrix.audit }}
+        run: |
+          set -o pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          names = os.environ["LEAN_AUDIT"].split()
+          Path("Audit.lean").write_text("import " + os.environ["LEAN_MODULE"] + "\n" + "\n".join("#print axioms " + name for name in names) + "\n")
+          PY
+          lake env lean Audit.lean 2>&1 | tee lean-axioms.txt
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          report = Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in os.environ["LEAN_AUDIT"].split():
+              pattern = r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+              matches = re.findall(pattern, report)
+              assert len(matches) == 1, f"Missing or ambiguous audit: {name}"
+              axioms = {a.strip() for a in matches[0].split(",") if a.strip()}
+              assert axioms <= allowed, f"Unexpected axioms: {name}: {axioms - allowed}"
+          print("Selected declaration axiom checks passed.")
+          PY
+      - name: Replay E24 witness checks
+        if: matrix.dir == 'e24-lc3-graph-states'
+        run: python3 verify_e24.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.dir }}-lean-replay
+          path: |
+            papers/${{ matrix.dir }}/build.log
+            papers/${{ matrix.dir }}/lean-axioms.txt
+          if-no-files-found: warn

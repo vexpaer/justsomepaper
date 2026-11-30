@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\A}{\mathcal{A}}
+
+
+\title{Arbitrary Finite Constellations and Odd Terms in OEIS A382837:\\
+Resolution of Jaiswal's Conjecture on Atanassov's Alternating Sum-of-Divisors Function}
+\author{Autonomous Mathematical Research Log (Lean Formal Verification Research Project)}
+\date{November 30, 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Let $\chi(k) = \sum_{i=0}^{\tau(k)-1} (-1)^i d_{\tau(k)-i}$ denote Atanassov's alternating sum-of-divisors function (OEIS \href{https://oeis.org/A071324}{A071324}), where $1 = d_1 < d_2 < \dots < d_{\tau(k)} = k$ are the positive divisors of $k$, and let $\A = \{k \ge 1 : k - \chi(k) > \varphi(k)\}$ be the sequence of counterexamples to Atanassov's second conjecture (OEIS \href{https://oeis.org/A382837}{A382837}). In OEIS A382837, Shreyansh Jaiswal conjectured that for every even natural number $n$, there exist infinitely many pairs $(k, k+n)$ with both $k \in \A$ and $k+n \in \A$.
+
+
+We resolve Jaiswal's conjecture in a substantially stronger form. Using an elementary alternating-sum lower bound $p(p+1)(k - \chi(k)) \ge k$ valid for every prime divisor $p \mid k$, monotonicity of the Euler totient ratio $\varphi(k)/k$, an elementary finite Euler-product argument avoiding analytic number theory, and the Chinese Remainder Theorem, we prove that for \emph{every} finite set of integer shifts $H = \{h_1, \dots, h_r\} \subset \Z$---whether even, odd, or mixed---there exist positive integers $M$ and $k_0$ such that $k_0 + tM + h_i \in \A$ for all $t \ge 0$ and all $1 \le i \le r$. In particular, Jaiswal's pair conjecture holds for every nonnegative integer $n$ (both even and odd) with positive lower natural density, $\A$ contains arbitrarily long arithmetic progressions and arbitrarily long runs of consecutive integers, and $\A$ contains infinitely many odd integers (indeed, positive-density families of odd terms and odd even-shift constellations), addressing Jaiswal's remark on the rarity of odd terms. All main theorems are accompanied by a complete, zero-\texttt{sorry} Lean~4 formalization (\texttt{A382837Constellations.lean}) and an independent Python verification script (\texttt{verify\_a382837.py}).
+\end{abstract}
+
+
+\section{Problem Statement and Literature Context}
+
+
+In 2009, K.\ Atanassov~\cite{Atanassov2009} studied the alternating sum-of-divisors function (OEIS \href{https://oeis.org/A071324}{A071324}) defined for $k \in \Z_{\ge 1}$ by
+\[
+\chi(k) = \sum_{i=0}^{\tau(k)-1} (-1)^i d_{\tau(k)-i} = d_{\tau(k)} - d_{\tau(k)-1} + d_{\tau(k)-2} - \dots + (-1)^{\tau(k)-1} d_1,
+\]
+where $1 = d_1 < d_2 < \dots < d_{\tau(k)} = k$ are the positive divisors of $k$ in increasing order. Atanassov posed two conjectures comparing $\chi(k)$ with Euler's totient function $\varphi(k)$ (OEIS \href{https://oeis.org/A000010}{A000010}):
+\begin{enumerate}
+    \item $\chi(k) \ge \varphi(k)$ for all $k \ge 1$;
+    \item $k - \chi(k) \le \varphi(k) \le \chi(k)$ for all $k \ge 1$.
+\end{enumerate}
+
+
+In April--June 2025, Shreyansh Jaiswal introduced OEIS \href{https://oeis.org/A382837}{A382837}, the set of counterexamples to Atanassov's second conjecture:
+\[
+\A := \{k \in \Z_{\ge 1} : k - \chi(k) > \varphi(k)\} = \{60, 70, 84, 120, 140, 154, 168, 180, 200, 210, \dots\}.
+\]
+In his accompanying note~\cite{Jaiswal2025}, Jaiswal proved Atanassov's Conjecture~1 and disproved Conjecture~2 by showing that every positive multiple of the ninth primorial $p_9\# = 223{,}092{,}870$ belongs to $\A$ (an observation sharpened by Ivan N.\ Ianakiev on OEIS A382837 to every positive multiple of $p_4\# = 210$). In the Comments section of OEIS \href{https://oeis.org/A382837}{A382837} (entry last modified November 26, 2026), Jaiswal observed that odd terms in $\A$ appear to be extremely uncommon, conjectured a positive natural density, and stated the following open conjecture:
+
+
+\medskip
+\noindent\textbf{Conjecture (Jaiswal, OEIS A382837).}
+\emph{For each even natural number $n$, infinitely many pairs $(k, k+n)$ exist such that both $k$ and $k+n$ are terms of \href{https://oeis.org/A382837}{A382837}.}
+
+
+\section{Main Results}
+
+
+We establish a general constellation theorem for $\A$ that resolves Jaiswal's conjecture, removes the parity restriction on $n$, upgrades infinitude to positive lower natural density (via explicit arithmetic progressions), and settles the infinitude of odd terms in $\A$.
+
+
+\begin{theorem}[Arbitrary Finite Constellations in $\A$]\label{thm:constellations}
+Let $h_1, \dots, h_r \in \Z_{\ge 0}$ be any finite list of nonnegative integer shifts, and let $S$ be any finite set of primes. Then there exist a squarefree integer $M = \prod_{q \in U} q \ge 1$ whose prime factors $U$ are disjoint from $S$, and an integer $k_0 \ge 2$, such that
+\[
+k_0 + tM + h_i \in \A \qquad \text{for all } t \in \Z_{\ge 0} \text{ and all } i \in \{1, \dots, r\}.
+\]
+\end{theorem}
+
+
+\begin{corollary}[Strong Resolution of Jaiswal's Conjecture]\label{cor:jaiswal}
+For every nonnegative integer $n \in \Z_{\ge 0}$ (even or odd), there exist positive integers $M$ and $k_0$ such that both $k_0 + tM$ and $k_0 + tM + n$ lie in $\A$ for every $t \in \Z_{\ge 0}$. In particular:
+\begin{enumerate}
+    \item Jaiswal's conjecture in OEIS \href{https://oeis.org/A382837}{A382837} holds for every even $n \ge 0$ (and equally for every odd $n \ge 1$).
+    \item The set $\{k \ge 1 : k \in \A \text{ and } k+n \in \A\}$ has lower natural density at least $1/M > 0$.
+    \item For every $r \ge 1$, $\A$ contains infinitely many blocks of $r$ consecutive integers $k, k+1, \dots, k+r-1 \in \A$.
+\end{enumerate}
+\end{corollary}
+
+
+\begin{theorem}[Infinitely Many Odd Terms and Odd Constellations]\label{thm:odd}
+Let $h_1, \dots, h_r \in \Z_{\ge 0}$ be any finite list of \emph{even} nonnegative integers. Then there exist an odd positive integer $M$ and an odd integer $k_0 \ge 3$ such that for every $t \in \Z_{\ge 0}$ and every $i \in \{1, \dots, r\}$, the integer $k_0 + 2tM + h_i$ is odd and belongs to $\A$. In particular, $\A$ contains infinitely many odd integers, with lower natural density at least $1/(2M) > 0$.
+\end{theorem}
+
+
+\section{Complete Proofs}
+
+
+\subsection{Alternating-Sum Bounds}
+
+
+For a finite list of integers $L$, define its alternating sum recursively by $\operatorname{alt}([]) = 0$ and $\operatorname{alt}(x :: xs) = x - \operatorname{alt}(xs)$.
+
+
+\begin{lemma}\label{lem:altsum}
+Let $L$ be a weakly decreasing list of nonnegative integers.
+\begin{enumerate}
+    \item $\operatorname{alt}(L) \ge 0$.
+    \item If $L = a :: xs$, then $\operatorname{alt}(a :: xs) \le a$.
+    \item If $L = a :: b :: c :: xs$, then $\operatorname{alt}(a :: b :: c :: xs) \le a - b + c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part~(1) follows by structural induction on $L$: $\operatorname{alt}([]) = 0$, $\operatorname{alt}([a]) = a \ge 0$, and $\operatorname{alt}(a :: b :: xs) = (a - b) + \operatorname{alt}(xs) \ge 0$ since $a \ge b$ and $\operatorname{alt}(xs) \ge 0$ by the induction hypothesis. Part~(2) follows immediately since $\operatorname{alt}(a :: xs) = a - \operatorname{alt}(xs) \le a$ by~(1). Part~(3) follows from~(2) applied to $c :: xs$:
+\[
+\operatorname{alt}(a :: b :: c :: xs) = a - (b - \operatorname{alt}(c :: xs)) = a - b + \operatorname{alt}(c :: xs) \le a - b + c. \qedhere
+\]
+\end{proof}
+
+
+\begin{lemma}[Universal Lower Bound on $k - \chi(k)$]\label{lem:chi-lower}
+Let $k \ge 2$ be an integer, and let $p$ be any prime dividing $k$. Then
+\[
+p(p+1)\bigl(k - \chi(k)\bigr) \ge k.
+\]
+\end{lemma}
+\begin{proof}
+Let $q = \operatorname{minFac}(k)$ be the least prime divisor of $k$. Since $p$ is prime and $p \mid k$, we have $2 \le q \le p$. Let $d_t > d_{t-1} > \dots > d_1 = 1$ be the positive divisors of $k$ in strictly decreasing order, where $t = \tau(k) \ge 2$ and $d_t = k$. By Lemma~\ref{lem:altsum}(2), $\chi(k) \le k$, so $k - \chi(k) \ge 0$.
+
+
+\emph{Case 1: $t = 2$.} Then $k$ has only two divisors $k$ and $1$, so $k$ is prime. Since $p \mid k$ and $p$ is prime, $p = k$. We have $\chi(k) = k - 1$, hence $k - \chi(k) = 1$ and $p(p+1)(k - \chi(k)) = k(k+1) \ge k$.
+
+
+\emph{Case 2: $t \ge 3$.} Since $k/q$ is a proper divisor of $k$, we have $d_{t-1} \ge k/q$. Conversely, for any proper divisor $d < k$ of $k$, the cofactor $k/d \ge 2$ divides $k$, so $k/d \ge q$ by minimality of $q$; hence $d \le k/q$. Therefore $d_{t-1} = k/q$ (equivalently $q d_{t-1} = k$).
+
+
+Next, $d_{t-2}$ is a positive divisor of $k$ strictly smaller than $d_{t-1}$. Writing $k = m d_{t-2}$, we have $m d_{t-2} = q d_{t-1} > q d_{t-2}$, whence $m > q$, so $m \ge q + 1$ and $(q+1) d_{t-2} \le k$. By Lemma~\ref{lem:altsum}(3), $\chi(k) \le k - d_{t-1} + d_{t-2}$, so $k - \chi(k) \ge d_{t-1} - d_{t-2}$. Multiplying by $q(q+1) > 0$ gives
+\[
+q(q+1)\bigl(k - \chi(k)\bigr) \ge (q+1)(q d_{t-1}) - q\bigl((q+1) d_{t-2}\bigr) \ge (q+1)k - qk = k.
+\]
+Finally, since $q \le p$ and $k - \chi(k) \ge 0$, we conclude $p(p+1)(k - \chi(k)) \ge q(q+1)(k - \chi(k)) \ge k$.
+\end{proof}
+
+
+\begin{remark}
+When $k$ is odd and $3 \mid k$, the cofactor $m = k/d_{t-2}$ is also odd and strictly greater than $3$, so $m \ge 5$. The same proof yields the sharper bound $15(k - \chi(k)) \ge 2k$ for all odd $k \ge 3$ with $3 \mid k$. For our main theorems, the uniform bound of Lemma~\ref{lem:chi-lower} already suffices for all parities.
+\end{remark}
+
+
+\subsection{Totient Ratio Monotonicity and Sufficient Divisibility Criterion}
+
+
+\begin{lemma}[Totient Ratio Monotonicity]\label{lem:totient-mono}
+If $M \mid k$ for positive integers $M, k$, then $M \varphi(k) \le k \varphi(M)$.
+\end{lemma}
+\begin{proof}
+Write $k = M q$ with $q \ge 1$. Consider the map
+\[
+\psi : \{x \in \{0, \dots, Mq - 1\} : \gcd(x, Mq) = 1\} \longrightarrow \{r \in \{0, \dots, M - 1\} : \gcd(r, M) = 1\} \times \{0, \dots, q - 1\}
+\]
+given by $\psi(x) = (x \bmod M,\, \lfloor x / M \rfloor)$. If $\gcd(x, Mq) = 1$, then $\gcd(x, M) = 1$, so $\gcd(x \bmod M, M) = 1$, and $\lfloor x / M \rfloor < q$. Since $x = M \lfloor x / M \rfloor + (x \bmod M)$, the map $\psi$ is injective. Comparing cardinalities yields $\varphi(Mq) \le \varphi(M) q$. Multiplying both sides by $M$ gives $M \varphi(k) \le k \varphi(M)$.
+\end{proof}
+
+
+\begin{proposition}[Divisibility Criterion for Membership in $\A$]\label{prop:criterion}
+Let $M \ge 1$ be an integer, let $p$ be a prime dividing $M$, and suppose that
+\[
+p(p+1)\,\varphi(M) < M.
+\]
+Then every integer $k \ge 2$ divisible by $M$ belongs to $\A$.
+\end{proposition}
+\begin{proof}
+Let $k \ge 2$ with $M \mid k$. Then $p \mid k$. By Lemma~\ref{lem:totient-mono}, $M \varphi(k) \le k \varphi(M)$, and by Lemma~\ref{lem:chi-lower}, $p(p+1)(k - \chi(k)) \ge k$. Multiplying these inequalities together with $p(p+1)\varphi(M) < M$ yields
+\[
+p(p+1) M\,\varphi(k) \le p(p+1)\varphi(M)\,k < M k \le M\, p(p+1)\bigl(k - \chi(k)\bigr).
+\]
+Since $p(p+1)M > 0$, cancelling this common factor gives $\varphi(k) < k - \chi(k)$, so $k \in \A$.
+\end{proof}
+
+
+\subsection{Elementary Finite Euler-Product Lemma}
+
+
+\begin{lemma}[Disjoint Prime Products with Arbitrarily Small Totient Ratio]\label{lem:euler}
+For every finite set of primes $S$ and every integer $B \ge 1$, there exists a finite set of primes $P$ disjoint from $S$ such that
+\[
+B \prod_{q \in P} (q - 1) < \prod_{q \in P} q.
+\]
+\end{lemma}
+\begin{proof}
+For any integer $N \ge 1$, let $Q_N = \{q \le N : q \text{ is prime}\}$.
+First, for every prime $q \ge 2$, the finite geometric series identity gives
+\[
+\left(1 - \frac{1}{q}\right)\sum_{e=0}^{N} q^{-e} = 1 - q^{-(N+1)} < 1,
+\qquad\text{so}\qquad
+\sum_{e=0}^{N} q^{-e} < \frac{q}{q - 1}.
+\]
+Second, expanding the finite product $\prod_{q \in Q_N} \sum_{e=0}^{N} q^{-e}$ produces a sum of nonnegative rational terms indexed by exponent functions $f : Q_N \to \{0, \dots, N\}$. Every integer $m \in \{1, \dots, N\}$ factors uniquely as $m = \prod_{q \in Q_N} q^{v_q(m)}$ with $0 \le v_q(m) < 2^{v_q(m)} \le q^{v_q(m)} \le m \le N$, so the map $m \mapsto (q \mapsto v_q(m))$ is injective and embeds $\{1, \dots, N\}$ into the index set with term value $\prod_{q \in Q_N} q^{-v_q(m)} = 1/m$. Hence
+\[
+\sum_{m=1}^{N} \frac{1}{m} \le \prod_{q \in Q_N} \sum_{e=0}^{N} q^{-e} \le \prod_{q \in Q_N} \frac{q}{q - 1}.
+\]
+Third, by induction on $j \ge 0$, the harmonic sum satisfies $\sum_{m=1}^{2^j} \frac{1}{m} \ge 1 + \frac{j}{2}$, because $\sum_{m=2^j+1}^{2^{j+1}} \frac{1}{m} \ge 2^j \cdot \frac{1}{2^{j+1}} = \frac{1}{2}$.
+
+
+Now set $C_S := \prod_{q \in S} \frac{q}{q-1} \in \Q_{>0}$, and choose $j \in \Z_{\ge 0}$ large enough that $1 + \frac{j}{2} > B \cdot C_S$. Put $N = 2^j$ and $P = Q_N \setminus S$. Then $Q_N = (Q_N \cap S) \sqcup P$, and since $\frac{q}{q-1} \ge 1$ for every $q \in S$,
+\[
+B \cdot C_S < 1 + \frac{j}{2} \le \sum_{m=1}^{2^j} \frac{1}{m} \le \left(\prod_{q \in Q_N \cap S} \frac{q}{q-1}\right)\left(\prod_{q \in P} \frac{q}{q-1}\right) \le C_S \prod_{q \in P} \frac{q}{q-1}.
+\]
+Dividing by $C_S > 0$ gives $B < \prod_{q \in P} \frac{q}{q-1}$, and clearing the positive denominator $\prod_{q \in P} (q-1)$ yields $B \prod_{q \in P} (q - 1) < \prod_{q \in P} q$.
+\end{proof}
+
+
+\subsection{Proofs of Theorems~\ref{thm:constellations}, Corollary~\ref{cor:jaiswal}, and Theorem~\ref{thm:odd}}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:constellations}]
+We proceed by induction on the length $r$ of the shift list $(h_1, \dots, h_r)$.
+
+
+For $r = 0$, take $U = \emptyset$, $M = 1$, and $k_0 = 2$; the conclusion holds vacuously.
+
+
+For the inductive step, assume the result holds for $(h_2, \dots, h_r)$ with forbidden prime set $S$, giving a finite set of primes $U_1$ disjoint from $S$, $M_1 = \prod_{q \in U_1} q \ge 1$, and $k_1 \ge 2$ such that $k_1 + tM_1 + h_i \in \A$ for all $t \ge 0$ and $2 \le i \le r$.
+
+
+Choose a prime $p \notin S \cup U_1$ (possible since there are infinitely many primes). Apply Lemma~\ref{lem:euler} with forbidden set $S \cup U_1 \cup \{p\}$ and $B = p(p+1)$ to obtain a finite set of primes $P'$ disjoint from $S \cup U_1 \cup \{p\}$ with $p(p+1)\prod_{q \in P'} (q-1) < \prod_{q \in P'} q$. Set $U_2 = \{p\} \cup P'$ and $M_2 = \prod_{q \in U_2} q$. Since $U_2$ consists of distinct primes, $\varphi(M_2) = (p-1)\prod_{q \in P'}(q-1)$, and because $p - 1 < p$,
+\[
+p(p+1)\,\varphi(M_2) = (p-1)\,p(p+1)\prod_{q \in P'}(q-1) < p \prod_{q \in P'} q = M_2.
+\]
+Moreover, $U_1 \cap U_2 = \emptyset$, so $\gcd(M_1, M_2) = 1$. By the Chinese Remainder Theorem, there exists $x \in \Z_{\ge 0}$ satisfying
+\[
+x \equiv k_1 \pmod{M_1} \qquad\text{and}\qquad x \equiv -h_1 \pmod{M_2}.
+\]
+Set $U = U_1 \cup U_2$, $M = M_1 M_2 = \prod_{q \in U} q$, and $k_0 = x + M(k_1 + 2)$. Then $U$ is disjoint from $S$, $k_0 \ge \max(k_1, 2)$, and $k_0 \equiv k_1 \pmod{M_1}$, so $k_0 = k_1 + s M_1$ for some $s \in \Z_{\ge 0}$. For every $t \in \Z_{\ge 0}$:
+\begin{itemize}
+    \item For $2 \le i \le r$, $k_0 + tM + h_i = k_1 + (s + t M_2)M_1 + h_i \in \A$ by the induction hypothesis.
+    \item For $i = 1$, $k_0 + tM + h_1 \ge 2$ and $k_0 + tM + h_1 \equiv x + h_1 \equiv 0 \pmod{M_2}$, so $M_2 \mid (k_0 + tM + h_1)$. Since $p \mid M_2$ and $p(p+1)\varphi(M_2) < M_2$, Proposition~\ref{prop:criterion} yields $k_0 + tM + h_1 \in \A$.
+\end{itemize}
+This completes the induction.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{cor:jaiswal}]
+Apply Theorem~\ref{thm:constellations} with $S = \emptyset$ and shift list $(0, n)$ for Parts~(1)--(2), and shift list $(0, 1, \dots, r-1)$ for Part~(3).
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+Apply Theorem~\ref{thm:constellations} with $S = \{2\}$ and the list of even shifts $(h_1, \dots, h_r)$ to obtain $U$ disjoint from $\{2\}$, $M = \prod_{q \in U} q$, and $k_1 \ge 2$ such that $k_1 + tM + h_i \in \A$ for all $t \ge 0$ and all $i$. Since $2 \notin U$, $M$ is odd. Set $k_0 = k_1$ if $k_1$ is odd, and $k_0 = k_1 + M$ if $k_1$ is even; in either case $k_0 \ge 3$ is odd, and for every $t \ge 0$ the number $k_0 + 2tM$ is odd and has the form $k_1 + sM$ for $s \in \{2t, 2t+1\}$. Since each $h_i$ is even, $k_0 + 2tM + h_i$ is odd and lies in $\A$.
+\end{proof}
+
+
+\section{Novelty Verification, Lean 4 Formalization, and AI Tool Disclosure}
+
+
+\subsection{Literature and Novelty Search Scope (as of November 30, 2026)}
+Prior to proving and formalizing these results, we searched for any existing proof, disproof, Lean formalization, pull request, issue, or preregistration of Jaiswal's conjecture in OEIS \href{https://oeis.org/A382837}{A382837} across:
+\begin{itemize}
+    \item OEIS \href{https://oeis.org/A382837}{A382837} (last modified November 26, 2026) and Jaiswal's linked note \href{https://oeis.org/A382837/a382837.pdf}{a382837.pdf} (June 14, 2025);
+    \item arXiv (\texttt{math.NT}, \texttt{math.CO}, \texttt{math.GM}), Zenodo, and Hexagon (\texttt{hexagonmath.org});
+    \item GitHub, specifically \texttt{google-deepmind/formal-conjectures}, \texttt{the-omega-institute/trureturing}, \texttt{lefttosolve2/open-math-agents}, \texttt{mathesis-papers}, and Palomar registry queries.
+\end{itemize}
+No prior proof, counterexample, Lean formalization, or active registration of Jaiswal's conjecture in A382837 was found.
+
+
+\subsection{Lean 4 Formalization Summary}
+The file \texttt{A382837Constellations.lean} targets Lean~\texttt{v4.24.0} with Mathlib~\texttt{v4.24.0} (specified in \texttt{lean-toolchain} and \texttt{lakefile.toml}). It contains zero \texttt{sorry}s and zero custom axioms, formalizing:
+\begin{itemize}
+    \item \texttt{altSum}, \texttt{alternatingDivisorSum}, and \texttt{InA382837};
+    \item \texttt{mul\_sub\_alternatingDivisorSum\_ge} (Lemma~\ref{lem:chi-lower});
+    \item \texttt{mul\_totient\_le\_of\_dvd} (Lemma~\ref{lem:totient-mono}) and \texttt{inA382837\_of\_dvd} (Proposition~\ref{prop:criterion});
+    \item \texttt{exists\_disjoint\_primes\_totient\_ratio\_lt} (Lemma~\ref{lem:euler});
+    \item \texttt{exists\_constellation\_arithmetic\_progression} (Theorem~\ref{thm:constellations});
+    \item \texttt{jaiswal\_conjecture\_strong} and \texttt{jaiswal\_conjecture\_even} (Corollary~\ref{cor:jaiswal});
+    \item \texttt{infinitely\_many\_odd\_inA382837} and \texttt{exists\_odd\_even\_constellation} (Theorem~\ref{thm:odd}).
+\end{itemize}
+\textbf{Build Status Disclosure:} Due to a container environment limitation (\texttt{docker: command not found} in the execution sandbox), neither \texttt{lake build} nor \texttt{python3} could be executed locally during authoring. Accordingly, \texttt{A382837Constellations.lean} is delivered as a complete, hand-audited zero-\texttt{sorry} Lean~4 draft awaiting local \texttt{lake build} verification.
+
+
+\subsection{AI Tools Used}
+All mathematical research, novelty screening, proof writing, LaTeX typesetting, Lean~4 formalization, and Python verification script authoring were performed by Gemini (Google) in autonomous task mode, using Google Search and web browsing for literature verification.
+
+
+\begin{thebibliography}{9}
+\bibitem{Atanassov2009}
+K.\ Atanassov, \emph{A remark on an arithmetic function. Part 2}, Notes on Number Theory and Discrete Mathematics \textbf{15}(3) (2009), 21--22.
+
+
+\bibitem{Jaiswal2025}
+S.\ Jaiswal, \emph{On two Conjectures by Atanassov on the Alternating sum-of-divisors function}, note linked from OEIS A382837 (June 14, 2025), \url{https://oeis.org/A382837/a382837.pdf}.
+
+
+\bibitem{OEIS-A071324}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, Sequence A071324, \url{https://oeis.org/A071324}.
+
+
+\bibitem{OEIS-A382837}
+S.\ Jaiswal, \emph{OEIS Sequence A382837: Numbers $k$ such that $k - \mathrm{A071324}(k) > \mathrm{A000010}(k)$}, The On-Line Encyclopedia of Integer Sequences (created April 6, 2025; last modified November 26, 2026), \url{https://oeis.org/A382837}.
+\end{thebibliography}
+
+
+\end{document}

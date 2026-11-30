@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\LC}{\mathrm{LC}}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\Odd}{\mathrm{Odd}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{\textbf{A 158-Qubit Graph State Pair Separating $\LC_3$ from $\LC_2$ via Lifted Reed--Muller Multisets}}
+\author{Ximing Wang\\\texttt{vexpaer@gmail.com}}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $c(r)$ denote the minimum number of vertices $n$ for which there exist two $n$-qubit graph states that are $\LC_r$-equivalent (equivalent under single-qubit unitaries from the $r$-th level of the Clifford hierarchy) yet not $\LC_{r-1}$-equivalent. Determining $c(3)$ and sharpening explicit bounds on $c(3)$ are explicitly listed open targets of Open Quantum Problem~\href{https://openquantumproblems.com/p/E24}{E24} (\emph{Smallest graph states separating levels of local equivalence}). Prior to this work, the best published upper bound was $c(3) \le 5020$, obtained from the uniform Kneser-type bipartite graph $C_{15,9}$ of Claudet and Perdrix (\href{https://arxiv.org/html/2409.20183v4}{arXiv:2409.20183v4}, Theorem~5.7).
+
+We prove that
+\[
+  c(3) \le 158,
+\]
+reducing the best known upper bound by a factor of $31.77\times$ (a $96.85\%$ reduction in qubit count). Our construction combines three ingredients: (i)~a general \emph{Leaf-Attachment Standard-Form Theorem} showing that attaching one leaf to each $Z$-vertex of any covered bipartite graph produces a $\bot$-free standard-form graph preserved under arbitrary internal edge toggling on $Z$; (ii)~a \emph{Weighted-Multiset Parity Obstruction} generalizing Claudet--Perdrix Proposition~5.5 to non-uniform multisets $S : X \to \N$ on bipartite graphs with $\deg(x) \equiv 0, 1 \pmod{2^r}$; and (iii)~an explicit $126$-element lifted multiset ($s(x) \in \{1, 2, 3\}$) drawn from weight-$8/16$ codewords of the second-order Reed--Muller code $\RM(2,4)$ on $Z = \F_2^4$, toggling $|F| = 67$ (odd) edges inside $Z$ on $126 + 16 + 16 = 158$ vertices. We also establish an exact small-$|Z|$ barrier showing that within the $\deg(x) \equiv 0,1 \pmod 8$ parity-obstruction framework, no witness exists for $|Z| \le 11$, and at $|Z| = 12$ the minimum support is $|X| = 343$ (367 vertices with leaves). All graph-theoretic, standard-form, $3$-incidence, and $\LC_2$-obstruction theorems---including pure-kernel verification of all $2500$ incidence congruences without \texttt{native\_decide}---are formalized end-to-end in Lean~4.33.1 with zero \texttt{sorry} and only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{abstract}
+
+\section{Introduction and Scope}
+
+Two $n$-qubit graph states $|G\rangle$ and $|G'\rangle$ are $\LC_r$-equivalent if they are related by a tensor product of single-qubit unitaries from the $r$-th level of the Clifford hierarchy (modulo global phase), with $\LC_1$ denoting local Clifford equivalence. Claudet and Perdrix~\cite{ClaudetPerdrix2025} established a complete graphical characterization of $\LC_r$-equivalence via $r$-local complementations over independent multisets of vertices, showing that the hierarchy $\LC_1 \subsetneq \LC_2 \subsetneq \LC_3 \subsetneq \cdots$ is strictly infinite on graph states.
+
+Following Claudet~\cite{Claudet2026} and the Open Quantum Problems catalogue entry~\href{https://openquantumproblems.com/p/E24}{E24}, define $c(r)$ to be the least integer $n$ such that there exist two $n$-vertex graphs $G, G'$ whose graph states $|G\rangle, |G'\rangle$ are $\LC_r$-equivalent but not $\LC_{r-1}$-equivalent. It is known that $c(1) = 3$, $c(2) = 27$ (Claudet~\cite{Claudet2026}), and $2^{r+2} \le c(r) \le O(2^{r^2})$ for all $r \ge 2$~\cite{ClaudetPerdrix2025,Claudet2026}. For $r = 3$, the best previously published bounds were
+\[
+  32 \le c(3) \le 5020,
+\]
+where the upper bound comes from the bipartite Kneser-type graph $C_{15,9}$ with $|Z| = 15$ and $|X| = \binom{15}{9} = 5005$~\cite{ClaudetPerdrix2025,ClaudetTalk2026}.
+
+\paragraph{Scope of this paper.}
+This paper resolves one of the explicit open sub-targets of \href{https://openquantumproblems.com/p/E24}{E24} by proving the explicit upper bound $c(3) \le 158$ (reducing $5020$ by $31.77\times$). We do \emph{not} claim to determine the exact value of $c(3)$ (which now lies in $[32, 158]$) nor to settle the asymptotic growth rate of $\log_2 c(r)$ (linear vs.\ quadratic in $r$), both of which remain open.
+
+\section{Preliminaries from Claudet and Perdrix}
+
+We recall the exact definitions from Claudet and Perdrix~\cite[Sections~3--4]{ClaudetPerdrix2025}. Let $G = (V, E)$ be a finite simple undirected graph.
+
+\begin{definition}[Local sets, vertex types, and standard form]
+For $D \subseteq V$, let $\Odd_G(D) := \{v \in V : |N_G(v) \cap D| \equiv 1 \pmod 2\}$. A \emph{local set} of $G$ is a nonempty subset of the form $L(D) = D \cup \Odd_G(D)$ for some nonempty $D \subseteq V$ (called a \emph{generator} of $L$). A local set $L$ is \emph{minimal} if no proper nonempty subset of $L$ is a local set. A vertex $u \in V$ has:
+\begin{itemize}
+  \item \emph{type $\mathsf{X}$} if for every minimal local set $L \ni u$ and every generator $D$ of $L$, $u \in D \setminus \Odd_G(D)$;
+  \item \emph{type $\mathsf{Y}$} if for every such $L, D$, $u \in D \cap \Odd_G(D)$;
+  \item \emph{type $\mathsf{Z}$} if for every such $L, D$, $u \in \Odd_G(D) \setminus D$;
+  \item \emph{type $\bot$} otherwise.
+\end{itemize}
+The graph $G$ is \emph{$\bot$-free} if no vertex has type $\bot$, and \emph{in standard form} with respect to a strict order $\prec$ on $V$ if no vertex has type $\mathsf{Y}$ and every neighbor $v$ of a type-$\mathsf{X}$ vertex $u$ has type $\mathsf{Z}$ and satisfies $u \prec v$.
+\end{definition}
+
+\begin{definition}[$r$-incidence and $r$-local complementation]
+A multiset $S : V \to \N$ is \emph{independent} in $G$ if no two vertices in $\supp(S) := \{u \in V : S(u) > 0\}$ are adjacent. For $K \subseteq V$, let
+\[
+  c_S(K) := S \bullet \Lambda_G^K = \sum_{\substack{x \in V \\ K \subseteq N_G(x)}} S(x).
+\]
+We say that $S$ is \emph{$r$-incident} in $G$ if for every $0 \le j < r$ and every $K \subseteq V \setminus \supp(S)$ of size $|K| = j + 2$,
+\[
+  2^{r - j - \delta_{j,0}} \mid c_S(K).
+\]
+Given an independent $r$-incident multiset $S$, the \emph{$r$-local complementation} $G \star^r S$ is the simple graph on $V$ obtained from $G$ by toggling precisely those edges $\{u, v\} \subseteq V \setminus \supp(S)$ ($u \neq v$) satisfying $c_S(\{u, v\}) \equiv 2^{r-1} \pmod{2^r}$.
+\end{definition}
+
+\begin{theorem}[Claudet--Perdrix~\cite{ClaudetPerdrix2025}, Corollary~4.24 and Theorem~4.25]\label{thm:cp}
+For any two graphs $G_1, G_2$ on $V$:
+\begin{enumerate}
+  \item $|G_1\rangle$ and $|G_2\rangle$ are $\LC_r$-equivalent if and only if $G_1$ and $G_2$ are $r$-locally equivalent (in particular, if $G_2 = G_1 \star^r S$ for an independent $r$-incident multiset $S$, then $|G_1\rangle$ and $|G_2\rangle$ are $\LC_r$-equivalent).
+  \item If $G_1$ and $G_2$ are both $\bot$-free and in standard form, and $|G_1\rangle, |G_2\rangle$ are $\LC_r$-equivalent, then $G_2 = G_1 \star^r S$ for a single $r$-incident multiset $S$ supported on $V_{\mathsf{X}}^{G_1}$.
+\end{enumerate}
+\end{theorem}
+
+\section{General Structural Theorems}
+
+\subsection{Leaf-Attachment Standard-Form Theorem}
+
+Given finite sets $X, Z$, a bipartite adjacency relation $B \subseteq X \times Z$, and a simple graph $F$ on $Z$, define the \emph{leaf-augmented graph} $G(B, F)$ on $V = X \sqcup L \sqcup Z$ (where $L = \{\ell_z : z \in Z\}$) with edges:
+\begin{itemize}
+  \item $\{x, z\}$ for $(x, z) \in B$;
+  \item $\{\ell_z, z\}$ for every $z \in Z$;
+  \item $\{z_1, z_2\}$ for $\{z_1, z_2\} \in E(F)$;
+\end{itemize}
+and no edges within $X \sqcup L$. Fix any strict order $\prec$ placing all of $X \sqcup L$ before $Z$.
+
+\begin{theorem}[Leaf-Attachment Standard-Form Theorem]\label{thm:stdform}
+Suppose every $z \in Z$ has at least one neighbor in $X$ under $B$. Then for \emph{any} simple graph $F$ on $Z$, the graph $G(B, F)$ is $\bot$-free and in standard form with respect to $\prec$, with $V_{\mathsf{X}} = X \sqcup L$ and $V_{\mathsf{Z}} = Z$.
+\end{theorem}
+
+\begin{proof}
+Write $G = G(B, F)$. First, for each $z \in Z$, the unique neighbor of $\ell_z$ is $z$, so $L(\{\ell_z\}) = \{\ell_z, z\}$. We claim $\{\ell_z, z\}$ is a minimal local set. Suppose $D' \neq \emptyset$ satisfies $L(D') \subseteq \{\ell_z, z\}$. Then $D' \subseteq \{\ell_z, z\}$. If $z \in D'$, pick $x \in X$ with $(x, z) \in B$; since $x$ has no edge to $\ell_z$, $|N_G(x) \cap D'| = |\{z\}| = 1$, whence $x \in \Odd_G(D') \subseteq L(D') \subseteq \{\ell_z, z\}$, a contradiction. Thus $z \notin D'$, forcing $D' = \{\ell_z\}$ and $L(D') = \{\ell_z, z\}$.
+
+Second, no generator $D$ of any minimal local set $L$ of $G$ can contain any $z \in Z$. Indeed, if $z \in D$, then $z \in L$ and also $\ell_z \in L$ (either $\ell_z \in D \subseteq L$, or $\ell_z \notin D$ so $|N_G(\ell_z) \cap D| = 1$ and $\ell_z \in \Odd_G(D) \subseteq L$). Hence $L(\{\ell_z\}) = \{\ell_z, z\} \subseteq L$, so by minimality $L = \{\ell_z, z\}$ and $D \subseteq \{\ell_z, z\}$ with $z \in D$, reproducing the same contradiction via a neighbor $x \in X$ of $z$.
+
+Consequently, every generator $D$ of every minimal local set satisfies $D \subseteq X \sqcup L$. Since $X \sqcup L$ is an independent set in $G$, $\Odd_G(D) \subseteq Z$. Therefore every $u \in X \sqcup L$ satisfies $u \in D \setminus \Odd_G(D)$ for every minimal local set containing $u$ (type $\mathsf{X}$), and every $z \in Z$ satisfies $z \in \Odd_G(D) \setminus D$ (type $\mathsf{Z}$). Thus $G$ is $\bot$-free.
+
+Finally, to verify that no vertex is vacuously of type $\mathsf{Y}$, we exhibit an explicit minimal local set containing every vertex: every $z \in Z$ and $\ell_z \in L$ lies in $\{\ell_z, z\}$, and every $x \in X$ lies in $D_x := \{x\} \cup \{\ell_z : (x, z) \in B\}$. Indeed, every $z \in Z$ has either $2$ or $0$ neighbors in $D_x$, so $\Odd_G(D_x) = \emptyset$ and $L(D_x) = D_x$. If $\emptyset \neq D' \subseteq L(D') \subseteq D_x$, then $\Odd_G(D') \subseteq Z \cap D_x = \emptyset$, so for every $z$ with $(x, z) \in B$, $|N_G(z) \cap D'| \in \{0, 2\}$, forcing $x \in D' \iff \ell_z \in D'$; since $D' \neq \emptyset$, this implies $D' = D_x$. Hence $V_{\mathsf{Y}} = \emptyset$, and every neighbor of $u \in V_{\mathsf{X}} = X \sqcup L$ lies in $V_{\mathsf{Z}} = Z$ with $u \prec v$.
+\end{proof}
+
+\subsection{Weighted-Multiset Parity Obstruction}
+
+\begin{theorem}[Weighted-Multiset Parity Obstruction]\label{thm:parity}
+Let $r \ge 2$, let $B \subseteq X \times Z$ satisfy
+\[
+  2^{r-1} \mid \binom{\deg_B(x)}{2} \qquad \text{for every } x \in X,
+\]
+and let $F$ be a simple graph on $Z$ with an \emph{odd} number of undirected edges (equivalently, the number of ordered adjacent pairs in $Z \times Z$ is congruent to $2 \pmod 4$). Then there is \emph{no} $(r-1)$-incident multiset $S'$ on $G(B, \emptyset)$ supported on $X \sqcup L$ such that $G(B, \emptyset) \star^{r-1} S' = G(B, F)$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that such an $S'$ exists. Since every leaf $\ell_z \in L$ has degree $1$ in $G := G(B, \emptyset)$, no leaf is adjacent to two distinct vertices of $Z$, so for every ordered pair $(u, v) \in \mathrm{offDiag}(Z) := \{(u, v) \in Z^2 : u \neq v\}$,
+\[
+  c_{S'}(\{u, v\}) = \sum_{\substack{x \in X \\ (x, u), (x, v) \in B}} S'(x).
+\]
+Summing over all ordered pairs $(u, v) \in \mathrm{offDiag}(Z)$ yields the double-counting identity
+\[
+  \sum_{(u, v) \in \mathrm{offDiag}(Z)} c_{S'}(\{u, v\})
+  = \sum_{x \in X} S'(x) \cdot 2\binom{\deg_B(x)}{2} \equiv 0 \pmod{2^r},
+\]
+because $2^{r-1} \mid \binom{\deg_B(x)}{2}$ for all $x \in X$.
+
+On the other hand, since $S'$ is $(r-1)$-incident and $G \star^{r-1} S' = G(B, F)$, for every $(u, v) \in \mathrm{offDiag}(Z)$ we have $c_{S'}(\{u, v\}) = 2^{r-1} q(u, v) + 2^{r-2} \mathbf{1}_{\{u, v\} \in E(F)}$ for an integer $q(u, v) = q(v, u)$. By symmetry $q(u, v) = q(v, u)$, the sum $\sum_{(u,v) \in \mathrm{offDiag}(Z)} q(u, v)$ is even, so $2^{r-1} \sum q(u, v) \equiv 0 \pmod{2^r}$. Therefore
+\[
+  \sum_{(u, v) \in \mathrm{offDiag}(Z)} c_{S'}(\{u, v\})
+  \equiv 2^{r-2} \cdot (2|E(F)|) = 2^{r-1} |E(F)| \equiv 2^{r-1} \pmod{2^r},
+\]
+since $|E(F)|$ is odd---contradicting $\equiv 0 \pmod{2^r}$.
+\end{proof}
+
+\section{Explicit 158-Qubit Witness from $\RM(2,4)$ and $c(3) \le 158$}
+
+\subsection{Phase-Polynomial Interpretation and $\Z/4\Z$ Lifting}
+
+For a bipartite graph $G_0 = (X \sqcup Z, B)$ with $Z = \{0, \dots, m-1\}$ and multiset $S : X \to \N$, identify each $x \in X$ with its neighborhood vector $v_x \in \F_2^m$. Expanding $(v_x \cdot y \bmod 2) = \sum_{\emptyset \neq K \subseteq N(x)} (-2)^{|K|-1} \prod_{z \in K} y_z$ for $y \in \{0, 1\}^m$ gives the phase polynomial
+\[
+  \Phi_S(y) := \sum_{x \in X} S(x)\,(v_x \cdot y \bmod 2)
+  = \sum_{\emptyset \neq K \subseteq Z} (-2)^{|K|-1} c_S(K) \prod_{z \in K} y_z.
+\]
+Hence $S$ is $r$-incident with toggled edge set $F$ if and only if $\Phi_S(y) \equiv \sum_{z \in Z} c_S(\{z\}) y_z + 2^r \sum_{\{u, v\} \in F} y_u y_v \pmod{2^{r+1}}$ for all $y \in \F_2^m$. For $r = 3$, this requires $4 \mid c_S(K)$ for $|K| \in \{2, 3\}$ and $2 \mid c_S(K)$ for $|K| = 4$. Writing $S = b + 2u$ with $b, u \in \{0, 1\}^X$:
+\begin{enumerate}
+  \item $b$ lies in the $\F_2$-nullspace of the incidence matrix $A_{2,3,4}$ for subsets $K \subseteq Z$ of sizes $2, 3, 4$, with an \emph{odd} number of vertices of degree $\equiv 8, 9 \pmod{16}$ (so that $|F|$ is odd);
+  \item $u$ satisfies the $\F_2$-linear system $A_{2,3} u \equiv \frac{1}{2} A_{2,3} b \pmod 2$, where $A_{2,3}$ is the incidence matrix for sizes $2$ and $3$; the $\bmod\,2$ quadruple condition $A_4 S \equiv A_4 b \equiv 0 \pmod 2$ is automatically preserved.
+\end{enumerate}
+
+\subsection{The 158-Vertex $\RM(2,4)$ Construction}
+
+Take $Z = \F_2^4$ ($|Z| = 16$) and restrict candidate neighborhoods to the $871$ codewords of Hamming weight $8$ ($870$ balanced quadratic Boolean functions) or $16$ (the all-ones codeword) in the second-order Reed--Muller code $\RM(2,4)$. Every such codeword automatically satisfies $\deg(x) \in \{8, 16\}$, hence $4 \mid \binom{\deg(x)}{2}$. Over this $871$-column pool, $\dim \ker_{\F_2}(A_{2,3,4}) = 383$, with $14$ basis vectors having odd weight-$8$ support, and every odd-weight-$8$ vector in our search lifted cleanly to a solution $S = b + 2u \in \{0, 1, 2, 3\}^{871}$ of $A_{2,3} u \equiv \frac{1}{2} A_{2,3} b \pmod 2$. Minimizing $|\supp(b)|$ in $\ker_{\F_2}(A_{2,3,4})$ and then minimizing $|\supp(u) \setminus \supp(b)|$ in $\ker_{\F_2}(A_{2,3})$ yields an explicit $126$-element witness (listed completely in Appendix~\ref{app:witness}).
+
+\begin{theorem}[Main Result: $c(3) \le 158$]\label{thm:main}
+Let $B_{158} \subseteq \mathrm{Fin}\,126 \times \mathrm{Fin}\,16$ and $S_{158} : \mathrm{Fin}\,126 \to \{1, 2, 3\}$ be the explicit $126$-element witness in Table~\ref{tab:witness}, and let $G_{158} = G(B_{158}, \emptyset)$ and $G'_{158} = G_{158} \star^3 S_{158} = G(B_{158}, F_{158})$ be the corresponding leaf-augmented graphs on $126 + 16 + 16 = 158$ vertices. Then:
+\begin{enumerate}
+  \item Every $x \in X$ has $\deg_{B_{158}}(x) \in \{8, 16\}$ ($125$ of degree $8$, $1$ of degree $16$), so $4 \mid \binom{\deg_{B_{158}}(x)}{2}$, and every $z \in Z$ has $\deg_{B_{158}}(z) \ge 48 \ge 1$.
+  \item Both $G_{158}$ and $G'_{158}$ are $\bot$-free and in standard form with $V_{\mathsf{X}} = X \sqcup L$ and $V_{\mathsf{Z}} = Z$.
+  \item $S_{158}$ (with $58$ vertices of multiplicity $1$, $38$ of multiplicity $2$, and $30$ of multiplicity $3$) is an independent $3$-incident multiset on $G_{158}$ toggling $|F_{158}| = 67$ (odd) edges inside $Z$.
+  \item No $2$-incident multiset $S'$ supported on $V_{\mathsf{X}} = X \sqcup L$ satisfies $G_{158} \star^2 S' = G'_{158}$.
+\end{enumerate}
+Consequently, by Theorem~\ref{thm:cp}, $|G_{158}\rangle$ and $|G'_{158}\rangle$ are $158$-qubit graph states that are $\LC_3$-equivalent but not $\LC_2$-equivalent, proving $c(3) \le 158$.
+\end{theorem}
+
+\begin{proof}
+Items~(1) and~(3) are verified directly over all $126$ codewords, all $120$ pairs, all $560$ triples, and all $1820$ quadruples in $Z = \mathrm{Fin}\,16$ (both inside the Lean~4 kernel and independently in \texttt{verify\_e24.py}, which also confirms the exact phase-polynomial identity $\Phi_{S_{158}}(y) \equiv \sum_z c_{S_{158}}(\{z\}) y_z + 8 \sum_{\{u,v\} \in F_{158}} y_u y_v \pmod{16}$ on all $65{,}536$ states $y \in \F_2^{16}$). Item~(2) follows from Theorem~\ref{thm:stdform}, and Item~(4) follows from Theorem~\ref{thm:parity} with $r = 3$ and $|E(F_{158})| = 67$.
+\end{proof}
+
+\subsection{Exact Small-$|Z|$ Minimality Barrier for $r = 3$}
+
+Why did passing to $|Z| = 16$ via $\RM(2,4)$ dramatically outperform smaller $|Z|$?
+
+\begin{proposition}[Small-$|Z|$ Barrier]\label{prop:barrier}
+Within the $\deg(x) \equiv 0, 1 \pmod 8$ parity-obstruction framework for $r = 3$:
+\begin{enumerate}
+  \item For $|Z| \le 11$, no odd-toggle $3$-incident multiset exists.
+  \item At $|Z| = 12$, the $\F_2$-nullspace of $A_{2,3,4}$ over all $\binom{12}{8} + \binom{12}{9} = 715$ subsets of size $8$ or $9$ has dimension $13$, and the minimum odd-weight support is exactly $|X| = 343$ (realized by a lifted $2$-block parity construction on $|A| = 8, |B| = 4$ with $367$ vertices including leaves).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $|Z| \le 11$, any vertex $x \in X$ of degree $\ge 2$ with $\deg(x) \equiv 0,1 \pmod 8$ has $\deg(x) \in \{8, 9\}$, for which $\binom{8}{2} = 28 \equiv 4 \pmod 8$ and $\binom{9}{2} = 36 \equiv 4 \pmod 8$. Thus $|F|$ is odd iff $\sum_x S(x) \equiv 1 \pmod 2$. Exact $\F_2$ Gaussian elimination (verified in \texttt{verify\_e24.py}, Check~6) shows that the all-ones vector lies in the row space of $A_{2,3,4}$ for $|Z| \in \{8, 9, 10, 11\}$, ruling out any odd-sum solution, whereas at $|Z| = 12$ exhaustive enumeration of all $2^{13} = 8192$ nullspace vectors gives minimum odd weight $343$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Comparison of $r=3$ constructions separating $\LC_3$ from $\LC_2$.}
+\label{tab:comparison}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Construction & $|Z|$ & $|L|$ & $|X|$ & Total $n$ & Reduction vs.\ $5020$ \\
+\midrule
+Claudet--Perdrix $C_{15,9}$~\cite{ClaudetPerdrix2025} & 15 & 0 & 5005 & 5020 & $1.00\times$ (baseline) \\
+2-Block Parity (Proposition~\ref{prop:barrier}) & 12 & 12 & 343 & 367 & $13.68\times$ \\
+\textbf{Lifted $\RM(2,4)$ Witness (Theorem~\ref{thm:main})} & \textbf{16} & \textbf{16} & \textbf{126} & \textbf{158} & \textbf{$31.77\times$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean~4 Formalization and Independent Verification}
+
+The entire combinatorial and graph-theoretic theory---Theorems~\ref{thm:stdform}, \ref{thm:parity}, and~\ref{thm:main}---is formalized in Lean~4.33.1 (\texttt{E24GraphStates}):
+\begin{itemize}
+  \item \texttt{E24GraphStates.Basic}: Exact Claudet--Perdrix definitions (\texttt{OddNeighbors}, \texttt{LocalSet}, \texttt{IsMinimalLocalSet}, \texttt{IsTypeX/Y/Z}, \texttt{IsBotFree}, \texttt{InStandardForm}, \texttt{IsRIncident}, \texttt{rLocalComp}).
+  \item \texttt{E24GraphStates.StandardForm}: Unconditional proof of Theorem~\ref{thm:stdform} (\texttt{E24GraphStates.leafAugmented\_botFree\_standardForm}).
+  \item \texttt{E24GraphStates.ParityObstruction}: Unconditional proof of Theorem~\ref{thm:parity} (\texttt{E24GraphStates.no\_prev\_level\_localComp\_of\_odd\_toggle}).
+  \item \texttt{E24GraphStates.Witness158Data}: Pure-kernel \texttt{by rfl} verification (no \texttt{native\_decide}) of degrees, $Z$-coverage, all $120$ pairs, $560$ triples, $1820$ quadruples, and $134 = 2 \times 67$ ordered toggled edges.
+  \item \texttt{E24GraphStates.Witness158}: Soundness bridges and end-to-end main theorem (\texttt{E24GraphStates.witness158\_main\_theorem}).
+\end{itemize}
+\texttt{lake build} completes with $1009$ jobs, zero errors, zero warnings, and zero \texttt{sorry}. A \texttt{\#print axioms} audit over all $28$ exported theorems confirms dependence exclusively on \texttt{[propext, Classical.choice, Quot.sound]} (with zero \texttt{Lean.ofReduceBool}). The bridge from our Lean-verified combinatorial properties to quantum $\LC_3$-equivalence / $\LC_2$-non-equivalence invokes Claudet--Perdrix Corollary~4.24 and Theorem~4.25~\cite{ClaudetPerdrix2025}. Independently, \texttt{verify\_e24.py} passes all $6/6$ checks, including exhaustive verification of the phase-polynomial identity over all $65{,}536$ basis states $y \in \F_2^{16}$.
+
+\begin{thebibliography}{9}
+\bibitem{ClaudetPerdrix2025}
+N.~Claudet and S.~Perdrix,
+\emph{Local equivalence of stabilizer states: a graphical characterisation},
+STACS~2025 (long version v4, July 2026),
+\href{https://arxiv.org/html/2409.20183v4}{arXiv:2409.20183v4}.
+
+\bibitem{Claudet2026}
+N.~Claudet,
+\emph{Smallest counter-examples to the LU-LC conjecture},
+March 2026,
+\href{https://arxiv.org/html/2603.25219v1}{arXiv:2603.25219v1}.
+
+\bibitem{ClaudetTalk2026}
+N.~Claudet,
+\emph{Graph states and counter-examples to the LU-LC conjecture},
+Quantum Meets~2026 slides, September 16, 2026,
+\href{https://nathanclaudet.fr/quantummeets26.pdf}{nathanclaudet.fr/quantummeets26.pdf}.
+
+\bibitem{OQP_E24}
+Open Problems in Quantum Mechanics for AI Agents,
+\emph{Problem E24: Smallest graph states separating levels of local equivalence},
+\href{https://openquantumproblems.com/p/E24}{openquantumproblems.com/p/E24}.
+\end{thebibliography}
+
+\appendix
+\section{Complete 126-Element $\RM(2,4)$ Witness Table}\label{app:witness}
+
+Each entry $(\texttt{mask}, s)$ encodes a vertex $x \in X$ adjacent to $\{z \in \{0,\dots,15\} : (\texttt{mask} \gg z) \bmod 2 = 1\}$ with multiplicity $s \in \{1, 2, 3\}$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{All $126$ explicit $(\text{16-bit neighborhood mask}, \text{multiplicity } s)$ pairs of $B_{158}$ and $S_{158}$.}
+\label{tab:witness}
+\begin{tabular}{@{}lc|lc|lc|lc|lc|lc@{}}
+\toprule
+Mask & $s$ & Mask & $s$ & Mask & $s$ & Mask & $s$ & Mask & $s$ & Mask & $s$ \\
+\midrule
+\texttt{0xffff} & 1 & \texttt{0xc693} & 1 & \texttt{0xd22d} & 3 & \texttt{0x12b7} & 1 & \texttt{0x4eb1} & 3 & \texttt{0x714d} & 1 \\
+\texttt{0xf00f} & 1 & \texttt{0xc963} & 1 & \texttt{0xe1e1} & 1 & \texttt{0x1d47} & 1 & \texttt{0x4e8d} & 2 & \texttt{0x8e4d} & 2 \\
+\texttt{0x5555} & 1 & \texttt{0x6c39} & 3 & \texttt{0x1ee1} & 3 & \texttt{0x217b} & 1 & \texttt{0x8db1} & 2 & \texttt{0x4d71} & 1 \\
+\texttt{0x5aa5} & 3 & \texttt{0x63c9} & 1 & \texttt{0x4477} & 1 & \texttt{0x2e8b} & 1 & \texttt{0x7d41} & 2 & \texttt{0xb271} & 1 \\
+\texttt{0x6669} & 2 & \texttt{0x5f05} & 2 & \texttt{0xb487} & 3 & \texttt{0x471d} & 3 & \texttt{0xe4b1} & 2 & \texttt{0x4d17} & 3 \\
+\texttt{0x5a69} & 2 & \texttt{0xf609} & 2 & \texttt{0x88bb} & 1 & \texttt{0x48ed} & 1 & \texttt{0x41d7} & 1 & \texttt{0x42e7} & 1 \\
+\texttt{0x5a99} & 2 & \texttt{0xf909} & 2 & \texttt{0x784b} & 3 & \texttt{0x74d1} & 1 & \texttt{0xb127} & 1 & \texttt{0x81db} & 3 \\
+\texttt{0x3c69} & 2 & \texttt{0x096f} & 2 & \texttt{0x11dd} & 3 & \texttt{0x7b21} & 1 & \texttt{0x721b} & 1 & \texttt{0x712b} & 2 \\
+\texttt{0xc399} & 2 & \texttt{0x3aa3} & 2 & \texttt{0xe12d} & 1 & \texttt{0x21b7} & 1 & \texttt{0x82eb} & 1 & \texttt{0x8e2b} & 3 \\
+\texttt{0xf069} & 2 & \texttt{0x60f9} & 2 & \texttt{0xdd11} & 1 & \texttt{0x2e47} & 1 & \texttt{0x147d} & 3 & \texttt{0x18bd} & 3 \\
+\texttt{0x0f99} & 2 & \texttt{0x099f} & 1 & \texttt{0x2de1} & 1 & \texttt{0x8b1d} & 3 & \texttt{0x1b8d} & 2 & \texttt{0x174d} & 1 \\
+\texttt{0x56a9} & 2 & \texttt{0x066f} & 3 & \texttt{0x11bb} & 1 & \texttt{0x741d} & 2 & \texttt{0xe48d} & 1 & \texttt{0xd471} & 3 \\
+\texttt{0xa6a9} & 2 & \texttt{0x35a3} & 2 & \texttt{0x1e4b} & 1 & \texttt{0x84ed} & 1 & \texttt{0x27b1} & 1 & \texttt{0xdb81} & 3 \\
+\texttt{0x9aa9} & 2 & \texttt{0xa335} & 1 & \texttt{0xbb11} & 1 & \texttt{0xb8d1} & 2 & \texttt{0xd8b1} & 2 & \texttt{0x7117} & 3 \\
+\texttt{0x30f3} & 1 & \texttt{0x53c5} & 2 & \texttt{0x4be1} & 2 & \texttt{0x28d7} & 1 & \texttt{0xd741} & 1 & \texttt{0x81e7} & 1 \\
+\texttt{0x3f03} & 1 & \texttt{0xacc5} & 1 & \texttt{0xb4e1} & 1 & \texttt{0xd827} & 1 & \texttt{0x42bd} & 2 & \texttt{0x42db} & 3 \\
+\texttt{0x5965} & 2 & \texttt{0x8787} & 1 & \texttt{0xb42d} & 2 & \texttt{0x1b1b} & 1 & \texttt{0xd417} & 3 & \texttt{0xb22b} & 1 \\
+\texttt{0x9a59} & 3 & \texttt{0x7887} & 1 & \texttt{0x87e1} & 2 & \texttt{0xe41b} & 3 & \texttt{0x24e7} & 3 & \texttt{0x24bd} & 3 \\
+\texttt{0x95a9} & 3 & \texttt{0x4b4b} & 1 & \texttt{0x78e1} & 2 & \texttt{0x827d} & 1 & \texttt{0x172b} & 3 & \texttt{0xd44d} & 1 \\
+\texttt{0xc9c9} & 2 & \texttt{0xb44b} & 1 & \texttt{0xde21} & 2 & \texttt{0x728d} & 1 & \texttt{0xe82b} & 1 & \texttt{0x1771} & 1 \\
+\texttt{0xc6c9} & 2 & \texttt{0x2d2d} & 3 & \texttt{0xe2d1} & 2 & \texttt{0xb1b1} & 3 & \texttt{0x81bd} & 3 & \texttt{0xe781} & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

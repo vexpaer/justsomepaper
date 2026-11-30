@@ -1,0 +1,41 @@
+=== LEAN VERSION ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+
+=== GREP FOR sorry / axiom / native_decide IN E24GraphStates ===
+E24GraphStates/Witness158Data.lean:7:(`by rfl`), with zero `native_decide`, zero `sorry`, and zero custom axioms.
+
+
+=== LAKE BUILD ===
+Build completed successfully (1009 jobs).
+
+
+=== #print axioms AUDIT (28 EXPORTED THEOREMS) ===
+'E24GraphStates.not_isTypeY_of_isTypeX_of_mem_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.not_isTypeY_of_isTypeZ_of_mem_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.togglesPair_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.leafAug_isMinimalLocalSet_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.leafAug_minimal_gen_disjoint_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.leafAug_isTypeX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.leafAug_isTypeZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.leafAug_isMinimalLocalSet_xStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.leafAugmented_botFree_standardForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.double_counting_ordered_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.no_prev_level_localComp_of_odd_toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158Data_length' does not depend on any axioms
+'E24GraphStates.checkDegrees158_ok' depends on axioms: [propext]
+'E24GraphStates.checkZCov158_ok' depends on axioms: [propext]
+'E24GraphStates.checkPairs158_ok' depends on axioms: [propext]
+'E24GraphStates.checkTriples158_ok' depends on axioms: [propext]
+'E24GraphStates.checkQuads158_ok' depends on axioms: [propext]
+'E24GraphStates.countOrderedToggled158_eq' depends on axioms: [propext]
+'E24GraphStates.witness158_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158_deg_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158_z_cov' depends on axioms: [propext, Quot.sound]
+'E24GraphStates.witness158_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158_rLocalComp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158_toggled_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158_is_3_incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158_standardForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158_not_2_localComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E24GraphStates.witness158_main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]

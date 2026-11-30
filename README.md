@@ -68,14 +68,14 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 ## November 30 research imports
 
-Newly imported papers; the [independent Lean replay](https://github.com/vexpaer/justsomepaper/actions/workflows/november-30-research-lean.yml) covers the selected formal statements. Mathematical priority and formal proof coverage are recorded separately.
+All four imported projects passed the [independent Lean replay and selected-declaration axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175) on 2026-11-30. Mathematical priority and formal proof coverage are recorded separately.
 
 | Paper | Scope | Verification |
 | --- | --- | --- |
-| [E24 — 158-qubit LC₃/LC₂ separation](papers/e24-lc3-graph-states/) | Claimed improved upper bound c(3) ≤ 158; exact value open | Python 6/6 independently replayed; supplied Lean log; repository CI |
-| [M17 — Amoeba upper bound](papers/m17-amoeba-upper-bound/) | Upper bound and restricted convergence; general M17 open | Lean finite-dimensional lemmas; repository CI |
-| [Erdős #1110](papers/erdos-1110/) | Partial parameter classification and nonrepresentability results | Imported Lean source; repository CI |
-| [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | Imported Lean source; repository CI |
+| [E24 — 158-qubit LC₃/LC₂ separation](papers/e24-lc3-graph-states/) | Claimed improved upper bound c(3) ≤ 158; exact value open | [Lean CI + axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550321); Python 6/6 |
+| [M17 — Amoeba upper bound](papers/m17-amoeba-upper-bound/) | Upper bound and restricted convergence; general M17 open | [Lean CI + axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849549915); four finite-dimensional lemmas |
+| [Erdős #1110](papers/erdos-1110/) | Partial parameter classification and nonrepresentability results | [Lean CI + axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550405); three selected theorems |
+| [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [Lean CI + axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648); main constellation and gap theorems |
 
 ## Formalizations
 

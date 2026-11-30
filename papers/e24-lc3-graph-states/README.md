@@ -7,7 +7,7 @@ Imported 2026-11-30 from the author's research archive. The manuscript establish
 - [Witness JSON](rm24_witness.json) · [Python verifier](verify_e24.py)
 - [Original submission documentation](SUBMISSION_README.md)
 
-Independent Python replay on 2026-11-30 passed all six checks, including 65,536 phase-polynomial evaluations. Submitted Lean log is not an independent replay. The graphical witness theorem is the formal target; the translation to quantum LC equivalence invokes prior literature. See [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/november-30-research-lean.yml) for the independent build and main theorem axiom audit.
+Independent GitHub Actions replay on 2026-11-30 at commit [`849ff0aaac`](https://github.com/vexpaer/justsomepaper/commit/849ff0aaacd7e6743a8c4c52bb9b5942add11b32) **passed**: Lean 4.33.1, successful `lake build`, no `sorry` warnings, and [selected-declaration axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550321) passed. Audited declarations: `E24GraphStates.witness158_main_theorem`. Their dependencies are limited to the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` (or a subset). Python verification also passed all six checks, including 65,536 phase-polynomial evaluations. The graphical witness theorem is the formal target; the translation to quantum LC equivalence invokes prior literature.
 
 ```sh
 python3 verify_e24.py

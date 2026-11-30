@@ -6,7 +6,9 @@ Imported 2026-11-30. The original even-gap conjecture has an earlier proof and L
 - [Original prose manuscript](Jaiswal_OEIS_A382837_Manuscript.md) (retained for provenance; earlier review identified inconsistencies, so prefer the TeX)
 - [Lean source](A382837Constellations.lean) · [Python script](verify_a382837.py) · [Submission documentation](SUBMISSION_README.md)
 
-The Lean source and Lake configuration are the original native-document text exports. The original review did not execute lake build; the source includes a tactic placeholder that must elaborate successfully. Independent [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/november-30-research-lean.yml) checks the actual build and selected main declarations. No claim of complete Lean verification or global priority is made before the relevant checks.
+The Lean source was imported from a native Google Doc and its proof scripts subsequently repaired without weakening the audited main theorem statements.
+
+Independent GitHub Actions replay on 2026-11-30 at commit [`849ff0aaac`](https://github.com/vexpaer/justsomepaper/commit/849ff0aaacd7e6743a8c4c52bb9b5942add11b32) **passed**: Lean 4.24.0, successful `lake build`, no `sorry` warnings, and [selected-declaration axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) passed. Audited declarations: `OEISA382837.exists_constellation_arithmetic_progression`, `OEISA382837.jaiswal_conjecture_strong`. Their dependencies are limited to the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` (or a subset). Mathematical priority of the strengthenings remains unconfirmed.
 
 ```sh
 lake update

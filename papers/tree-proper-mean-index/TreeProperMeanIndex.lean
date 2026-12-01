@@ -18,8 +18,8 @@
 
   Audit note:
   - Uses ONLY Lean 4 core (`Init`); zero Mathlib imports, zero `sorry`, zero custom axioms.
-  - Local `lake build` was unavailable in the sandbox environment (missing Docker runtime);
-    every definition, projection, and tactic step has been audited line-by-line for Lean 4.
+  - Independently built with Lean 4.36.0 in GitHub Actions; all four selected theorem axiom audits passed:
+    https://github.com/vexpaer/justsomepaper/actions/runs/46647957745.
 -/
 
 

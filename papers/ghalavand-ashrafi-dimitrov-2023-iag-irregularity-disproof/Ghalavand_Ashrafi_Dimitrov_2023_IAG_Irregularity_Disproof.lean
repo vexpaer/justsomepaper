@@ -128,6 +128,7 @@ lemma pineapple_degree_zero (n k : ℕ) (hn : 1 ≤ n) :
   have hnb : (pineapple n k).neighborFinset z = Finset.univ.erase z := by
     rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     change ((pineapple n k).Adj z u) ↔ u ≠ z
     simp [pineapple, z, ne_comm]
   rw [SimpleGraph.degree, hnb, Finset.card_erase_of_mem (Finset.mem_univ z),
@@ -142,6 +143,7 @@ lemma pineapple_degree_clique (n k : ℕ) (hkn : k ≤ n) (v : Fin n)
         (Finset.univ.filter (fun u : Fin n => u.val < k)).erase v := by
     rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase]
     change ((pineapple n k).Adj v u) ↔ (u ≠ v ∧ u.val < k)
     simp only [pineapple]
     constructor
@@ -164,6 +166,7 @@ lemma pineapple_degree_pendant (n k : ℕ) (hn : 1 ≤ n) (v : Fin n) (hvk : k �
   have hnb : (pineapple n k).neighborFinset v = {z} := by
     rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
     change ((pineapple n k).Adj v u) ↔ u = z
     simp only [pineapple]
     constructor
@@ -364,7 +367,12 @@ theorem star_IAG (n : ℕ) (hn : 2 ≤ n) (r : ℝ) :
     have : ((2 : ℝ) - 1 + r) = 1 + r := by ring
     rw [this, show 2 - 1 = 1 by rfl, ← pow_add, hexp]
   have hden : (r + 2) * (n : ℝ) + (2 : ℝ) ^ 2 - 3 * (2 : ℝ) = (r + 2) * (n : ℝ) - 2 := by ring
-  rw [← mul_assoc, hmul, hden]
+  have hnum : ((n : ℝ) - 1 + r) * ((2 : ℝ) - 1 + r) ^ (2 - 1) * (1 + r) ^ (n - 2) =
+      ((n : ℝ) - 1 + r) * (1 + r) ^ (n - 1) := by
+    calc
+      _ = ((n : ℝ) - 1 + r) * (((2 : ℝ) - 1 + r) ^ (2 - 1) * (1 + r) ^ (n - 2)) := by ring
+      _ = ((n : ℝ) - 1 + r) * (1 + r) ^ (n - 1) := by rw [hmul]
+  rw [hnum, hden]
 
 
 /-- Exact algebraic criterion for `I_AG^r(S_n) < I_AG^r(P(n, k))`. -/
@@ -567,7 +575,7 @@ lemma two_pow_sub_one_ge (t : ℕ) : (t + 2) * (t + 5) ≤ 2 ^ (t + 4) - 1 := by
       have hpow : 2 ^ (t + 1 + 4) = 2 * 2 ^ (t + 4) := by
         rw [show t + 1 + 4 = (t + 4) + 1 by omega, pow_succ']
       have hstep : (t + 3) * (t + 6) ≤ 2 * ((t + 2) * (t + 5)) - 1 := by
-        nlinarith
+        nlinarith [Nat.zero_le t]
       omega
 
 

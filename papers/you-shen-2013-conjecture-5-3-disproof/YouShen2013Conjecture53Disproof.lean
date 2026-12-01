@@ -777,7 +777,11 @@ lemma walk_sign_adjacent_eq {n : ℕ} (hn : 3 ≤ n) {u : Fin n}
         rw [Nat.mod_eq_of_lt hsum1, Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hm
         omega
     · have hu : u.val + 1 = n := by omega
-      have hge : n ≤ u.val + (cycleSteps w).card := by omega
+      have hge : n ≤ u.val + (cycleSteps w).card := by
+        by_contra hnot
+        have hlt : u.val + (cycleSteps w).card < n := by omega
+        rw [hu, Nat.mod_self, Nat.mod_eq_of_lt hlt] at hm
+        omega
       have hlt' : u.val + (cycleSteps w).card - n < n := by omega
       rw [hu, Nat.mod_self, Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hm
       have hcard : (cycleSteps w).card = 1 := by omega

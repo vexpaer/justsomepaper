@@ -1,0 +1,5 @@
+import TreeProperMeanIndex
+#print axioms TreeProperMeanIndex.tree_proper_mean_index_ge_three
+#print axioms TreeProperMeanIndex.chartrand_hallas_zhang_tree_upper_bound
+#print axioms TreeProperMeanIndex.chartrand_hallas_zhang_conjecture_for_trees
+#print axioms TreeProperMeanIndex.p4_edge_color_sharpness

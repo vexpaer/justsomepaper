@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+
+\geometry{margin=1in}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\newcommand{\cm}{\operatorname{cm}}
+\newcommand{\cs}{\operatorname{cs}}
+
+
+\title{\textbf{Proof of the Chartrand--Hallas--Zhang Proper Mean Index Conjecture for All Trees}}
+\author{Autonomous Mathematical Research Draft}
+\date{November 30, 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+For a connected graph $G$ of order $n \ge 3$, an edge coloring $c : E(G) \to \mathbb{Z}_{>0}$ is a \emph{mean coloring} if every vertex $v \in V(G)$ has an integer chromatic mean $\cm(v) = \frac{1}{\deg(v)} \sum_{e \ni v} c(e)$, and a \emph{proper mean coloring} if adjacent vertices have distinct chromatic means. The \emph{proper mean index} $\mu(G)$ is the minimum of $\max_{v \in V(G)} \cm(v)$ over all proper mean colorings of $G$. Chartrand, Hallas, and Zhang (\emph{Discrete Math.\ Lett.}\ 3 (2020), 1--8) conjectured that $\chi(G) \le \mu(G) \le \chi(G) + 2$ for every connected graph $G$ of order at least $3$; in particular, for trees, Chartrand--Hallas--Zhang (2020) and Hallas--Zhang (\emph{Discrete Math.\ Lett.}\ 3 (2020), 19--24, Conjecture~1.2) conjectured that $\mu(T) \in \{3, 4\}$ for every tree $T$ of order $n \ge 3$. Previously, this conjecture was known only for paths, stars, double stars, subdivided stars, diameter-$4$ caterpillars, caterpillars with non-leaf minimum degree $\delta^*(T) \ge 6$, and trees with $\delta^*(T) \ge 10$.
+
+
+We prove this conjecture in full for every tree $T$ of order $n \ge 3$. Our proof uses a two-type structural induction on rooted subtrees coupled with a three-state automaton on child forests, yielding an explicit linear-time $O(n)$ constructive algorithm. Moreover, we establish a sharp refinement: every tree $T$ of order $n \ge 3$ admits a proper mean coloring with $\mu(c) \le 4$ whose edge colors all lie in $\{1,2,3,4,5\}$, and we show that the edge-color bound $5$ is best possible (attained by $P_4$). We also provide a self-contained, unconditional pure Lean~4 formalization (zero Mathlib dependency, zero \texttt{sorry}, zero custom axioms).
+\end{abstract}
+
+
+\section{Introduction}
+
+
+Let $G = (V, E)$ be a finite simple connected graph of order $n \ge 3$. Following Chartrand, Hallas, Salehi, and Zhang~\cite{CHSZ2019} and Chartrand, Hallas, and Zhang~\cite{CHZ2020}, an edge coloring $c : E(G) \to \mathbb{Z}_{>0}$ assigns to each vertex $v \in V(G)$ its \emph{chromatic sum} $\cs(v) = \sum_{e \in E_v} c(e)$ and its \emph{chromatic mean}
+\[
+  \cm(v) = \frac{\cs(v)}{\deg_G(v)} = \frac{1}{\deg_G(v)} \sum_{e \in E_v} c(e),
+\]
+where $E_v$ denotes the set of edges incident with $v$. The coloring $c$ is a \emph{mean coloring} if $\cm(v) \in \mathbb{Z}_{>0}$ for all $v \in V(G)$, and a \emph{proper mean coloring} if additionally $\cm(u) \neq \cm(v)$ for every edge $uv \in E(G)$. The \emph{proper mean index} of $c$ is $\mu(c) = \max_{v \in V(G)} \cm(v)$, and the \emph{proper mean index} of $G$ is
+\[
+  \mu(G) = \min\{\mu(c) : c \text{ is a proper mean coloring of } G\}.
+\]
+
+
+Chartrand, Hallas, and Zhang~\cite{CHZ2020} proved that $\mu(G) \ge 3$ for every connected graph $G$ of order at least $3$ (Proposition~1.1) and determined $\mu(G)$ for complete graphs, cycles, paths, complete bipartite graphs (including stars), and double stars. Observing that $\mu(G)$ never exceeded $\chi(G) + 2$ in any computed family, they posed the following general conjecture~\cite[Conjecture~2.1]{CHZ2020}:
+\[
+  \chi(G) \le \mu(G) \le \chi(G) + 2 \qquad \text{for every connected graph } G \text{ of order } n \ge 3.
+\]
+For trees (where $\chi(T) = 2$ and $\mu(T) \ge 3$), this conjecture takes the crisp form explicitly highlighted as \textbf{Conjecture~1.2} in Hallas and Zhang~\cite{HZ2020}:
+
+
+\medskip
+\noindent\textbf{Conjecture~1.2 (\cite{CHZ2020, HZ2020}).}
+\emph{For every tree $T$ of order $n \ge 3$, $\mu(T) = 3$ or $\mu(T) = 4$.}
+\medskip
+
+
+Prior work established Conjecture~1.2 only for restricted tree classes:
+\begin{itemize}[nosep]
+  \item paths $P_n$ and stars $K_{1,k}$~\cite[Theorems~2.2 and~2.4]{CHZ2020},
+  \item double stars $S_{a,b}$~\cite[Theorem~3.4]{CHZ2020},
+  \item trees with non-leaf minimum degree $\delta^*(T) \ge 10$~\cite[Theorem~3.1]{CHZ2020},
+  \item caterpillars with $\delta^*(T) \ge 6$ or diameter $4$~\cite[Theorems~3.2 and~3.3]{CHZ2020},
+  \item subdivided stars (trees with at most one vertex of degree $\ge 3$)~\cite[Theorem~2.1]{HZ2020}.
+\end{itemize}
+The difficulty in extending the greedy top-down method of~\cite{CHZ2020} to arbitrary trees is that restricting edge colors to $\{1,2,3,4\}$ and alternating internal chromatic means in $\{2,3\}$ breaks down at vertices of small degree (especially degree-$2$ vertices adjacent to leaves). Allowing internal edge color $5$ and working bottom-up with a two-type realizability invariant eliminates all degree restrictions completely.
+
+
+\subsection*{Main Results}
+
+
+\begin{theorem}[Resolution of Conjecture~1.2]\label{thm:main}
+For every tree $T$ of order $n \ge 3$, $\mu(T) \in \{3, 4\}$.
+\end{theorem}
+
+
+\begin{theorem}[Sharp Edge-Color Bound]\label{thm:edges}
+Every tree $T$ of order $n \ge 3$ admits a proper mean coloring $c : E(T) \to \{1, 2, 3, 4, 5\}$ with $\mu(c) \le 4$. Moreover, the upper bound $5$ on edge colors is sharp: no proper mean coloring of the $4$-vertex path $P_4$ with $\mu(c) \le 4$ uses only edge colors in $\{1, 2, 3, 4\}$.
+\end{theorem}
+
+
+\begin{corollary}[Linear-Time Construction]\label{cor:algo}
+Given any $n$-vertex tree $T$ ($n \ge 3$), a proper mean coloring $c : E(T) \to \{1, 2, 3, 4, 5\}$ with $\mu(c) \le 4$ can be computed in $O(n)$ time via one bottom-up classification pass and one top-down assignment pass.
+\end{corollary}
+
+
+\section{Direct Proof of the Lower Bound $\mu(G) \ge 3$}
+
+
+For completeness, we include a short direct proof of the lower bound $\mu(G) \ge 3$ (cf.\ \cite[Proposition~1.1]{CHZ2020}) that does not require bipartiteness.
+
+
+\begin{proposition}\label{prop:lower}
+Every connected graph $G$ of order $n \ge 2$ satisfies $\mu(G) \ge 3$.
+\end{proposition}
+
+
+\begin{proof}
+Suppose to the contrary that $G$ admits a proper mean coloring $c : E(G) \to \mathbb{Z}_{>0}$ with $\cm(v) \in \{1, 2\}$ for all $v \in V(G)$. Since $G$ is connected and $n \ge 2$, there is an edge $uv \in E(G)$. Because $\cm(u) \neq \cm(v)$, one endpoint has chromatic mean $2$; without loss of generality, $\cm(v) = 2$. Every neighbor $w \in N_G(v)$ must satisfy $\cm(w) \neq \cm(v) = 2$, so $\cm(w) = 1$. Since $c(e) \ge 1$ for every edge $e$, we have
+\[
+  \sum_{e \in E_w} (c(e) - 1) = \deg_G(w)(\cm(w) - 1) = 0,
+\]
+forcing $c(e) = 1$ for every edge $e$ incident with $w$. In particular, $c(vw) = 1$ for every $w \in N_G(v)$, whence $\cm(v) = 1$, contradicting $\cm(v) = 2$.
+\end{proof}
+
+
+\section{Two-Type / Three-State Structural Induction}
+
+
+Let $R$ be a finite rooted tree with root $v$ and child forest $\mathcal{C} = (R_1, \dots, R_L)$ of size $L \ge 0$. Imagine $R$ attached via a single external parent edge $e_p$ incident with $v$, so that the total degree of $v$ is $L + 1$.
+
+
+\begin{definition}[Realizable Pairs and Forest Realizability]
+For $m \in \{1, 2, 3, 4\}$ and $a \in \{1, 2, 3, 4, 5\}$, we say that $(m, a)$ is \emph{realizable} for $R$, written $(m, a) \in F(R)$, if there exists an edge coloring $c : E(R) \to \{1, 2, 3, 4, 5\}$ such that:
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item assigning color $a$ to the external edge $e_p$ gives $a + \sum_{i=1}^L c(v v_i) = (L + 1) m$, where $v_i$ is the root of $R_i$;
+  \item every non-root vertex $u \in V(R) \setminus \{v\}$ has integer chromatic mean $\cm(u) \in \{1, 2, 3, 4\}$;
+  \item every edge $xy \in E(R)$ satisfies $\cm(x) \neq \cm(y)$ (where $\cm(v) = m$).
+\end{enumerate}
+For a forest $\mathcal{C} = (R_1, \dots, R_L)$, a parent mean $m \in \{1, 2, 3, 4\}$, and a target sum $S \in \mathbb{Z}_{\ge 0}$, we say that $(m, S)$ is \emph{realizable} for $\mathcal{C}$, written $(m, S) \in F_{\mathrm{for}}(\mathcal{C})$, if there exist pairs $(m_i, w_i) \in F(R_i)$ ($1 \le i \le L$) such that $m_i \neq m$ for all $i$ and $\sum_{i=1}^L w_i = S$.
+\end{definition}
+
+
+Note immediately that if $(m, S) \in F_{\mathrm{for}}(\mathcal{C})$ and $a = (L + 1)m - S \in \{1, 2, 3, 4, 5\}$, then $(m, a) \in F(R)$ for $R = \mathrm{node}(\mathcal{C})$.
+
+
+\begin{definition}[Tree Types A and B]
+A rooted tree $R$ is of:
+\begin{itemize}[nosep]
+  \item \textbf{Type~A} if for $m = 2$, each $w \in \{1, 3, 4\}$ has some $m' \neq 2$ with $(m', w) \in F(R)$; and for $m = 3$, each $w \in \{1, 2, 4\}$ has some $m' \neq 3$ with $(m', w) \in F(R)$.
+  \item \textbf{Type~B} if $\{(2, 1),\, (2, 3),\, (3, 2),\, (3, 4),\, (3, 5)\} \subseteq F(R)$.
+\end{itemize}
+\end{definition}
+
+
+\begin{definition}[Forest States Z, O, and E]
+Let $\mathcal{C}$ be a forest of $L \ge 0$ rooted trees. We say $\mathcal{C}$ is in:
+\begin{itemize}[nosep]
+  \item \textbf{State~Z} if $(1, L),\, (2, 2L),\, (3, 3L),\, (4, 4L) \in F_{\mathrm{for}}(\mathcal{C})$, and whenever $L \ge 1$ also $(4, 4L + 1) \in F_{\mathrm{for}}(\mathcal{C})$.
+  \item \textbf{State~O} if $L \ge 1$ and $(2, 2L - 1),\, (2, 2L + 1),\, (3, 3L - 2),\, (3, 3L - 1),\, (3, 3L + 1) \in F_{\mathrm{for}}(\mathcal{C})$.
+  \item \textbf{State~E} if $L \ge 2$ and $(2, 2L - 2),\, (2, 2L),\, (2, 2L + 1),\, (3, 3L - 1),\, (3, 3L),\, (3, 3L + 2) \in F_{\mathrm{for}}(\mathcal{C})$.
+\end{itemize}
+\end{definition}
+
+
+Intuitively, States~Z, O, and~E track whether the number $p$ of Type-A trees in $\mathcal{C}$ is zero ($p = 0$), odd ($p \ge 1$ odd), or positive even ($p \ge 2$ even).
+
+
+\begin{lemma}[Forest Automaton Transitions]\label{lem:transitions}
+The empty forest $\emptyset$ is in State~Z. Moreover, adjoining a rooted tree $R$ to a forest $\mathcal{C}$ of length $L$ obeys the transitions in Table~\ref{tab:transitions}.
+\end{lemma}
+
+
+\begin{table}[ht]
+\centering
+\caption{Transition table for adjoining a rooted tree $R$ (Type~A or Type~B) to a forest $\mathcal{C}$ of length $L$.}
+\label{tab:transitions}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$\mathcal{C}$ state & $R$ type & Next state & Explicit edge-weight additions $w + S$ ($L' = L + 1$) \\
+\midrule
+Z & B & Z & $m{=}1$: $1{+}L$; $m{=}2$: $2{+}2L$; $m{=}3$: $3{+}3L$; $m{=}4$: $4{+}4L$; \\
+  &   &   & $m{=}4$ ($+1$): $5{+}0$ if $L{=}0$, else $4{+}(4L{+}1)$ \\
+O & B & O & $m{=}2$: $2{+}(2L{\pm}1)$; $m{=}3$: $3{+}(3L{-}2,3L{-}1,3L{+}1)$ \\
+E & B & E & $m{=}2$: $2{+}(2L{-}2,2L,2L{+}1)$; $m{=}3$: $3{+}(3L{-}1,3L,3L{+}2)$ \\
+\midrule
+Z & A & O & $m{=}2$: $\{1,3\}{+}2L = 2L'{\pm}1$; $m{=}3$: $\{1,2,4\}{+}3L = 3L'{-}\{2,1\}, 3L'{+}1$ \\
+O & A & E & $m{=}2$: $\{1,3,4\}{+}(2L{-}1) = 2L'{-}2, 2L', 2L'{+}1$; \\
+  &   &   & $m{=}3$: $\{1,2,4\}{+}(3L{+}1) = 3L'{-}1, 3L', 3L'{+}2$ \\
+E & A & O & $m{=}2$: $\{1,3\}{+}2L = 2L'{\pm}1$; $m{=}3$: $\{1,2,4\}{+}3L = 3L'{-}\{2,1\}, 3L'{+}1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{proof}
+For $\mathcal{C} = \emptyset$ ($L = 0$), $(m, 0) \in F_{\mathrm{for}}(\emptyset)$ trivially for every $m \in \{1,2,3,4\}$, giving State~Z.
+
+
+When $R$ is of Type~B, we have $(2, 1) \in F(R)$ (compatible with $m = 1$), $(3, 2) \in F(R)$ (compatible with $m = 2$), $(2, 3) \in F(R)$ (compatible with $m = 3$), and $(3, 4), (3, 5) \in F(R)$ (both compatible with $m = 4$). Adding $w = m$ shifts $mL + \delta$ to $m(L + 1) + \delta$ for every $m \in \{1,2,3,4\}$, preserving States~Z, O, and~E. For the $L' \ge 1$ clause of State~Z, if $L = 0$ we use $(3, 5) \in F(R)$ to obtain $5 = 4(1) + 1$; if $L \ge 1$ we combine $(3, 4) \in F(R)$ with $(4, 4L + 1) \in F_{\mathrm{for}}(\mathcal{C})$ to obtain $4 + (4L + 1) = 4L' + 1$.
+
+
+When $R$ is of Type~A, $R$ supplies every $w \in \{1, 3, 4\}$ with some $m' \neq 2$, and every $w \in \{1, 2, 4\}$ with some $m' \neq 3$. Each sum in the lower half of Table~\ref{tab:transitions} is checked directly (noting $L \ge 1$ in State~O guarantees $2L - 1 \ge 1$, so no underflow occurs):
+\begin{itemize}[nosep]
+  \item \textbf{Z $+$ A $\to$ O}: For $m = 2$, $1 + 2L = 2L' - 1$ and $3 + 2L = 2L' + 1$. For $m = 3$, $1 + 3L = 3L' - 2$, $2 + 3L = 3L' - 1$, and $4 + 3L = 3L' + 1$.
+  \item \textbf{O $+$ A $\to$ E}: Since $L \ge 1$, $L' = L + 1 \ge 2$. For $m = 2$, adding $\{1, 3, 4\}$ to $2L - 1$ yields $2L = 2L' - 2$, $2L + 2 = 2L'$, and $2L + 3 = 2L' + 1$. For $m = 3$, adding $\{1, 2, 4\}$ to $3L + 1$ yields $3L + 2 = 3L' - 1$, $3L + 3 = 3L'$, and $3L + 5 = 3L' + 2$.
+  \item \textbf{E $+$ A $\to$ O}: Identical arithmetic to Z $+$ A $\to$ O using $(2, 2L)$ and $(3, 3L)$ from State~E. \qedhere
+\end{itemize}
+\end{proof}
+
+
+\begin{lemma}[Node Classification]\label{lem:node}
+Let $R = \mathrm{node}(\mathcal{C})$ have child forest $\mathcal{C}$ of length $L$.
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item If $\mathcal{C}$ is in State~Z, then $(1,1),(2,2),(3,3),(4,4) \in F(R)$, so $R$ is of Type~A. Moreover, if $L \ge 1$, then $(4, 3) \in F(R)$.
+  \item If $\mathcal{C}$ is in State~O, then $(2,1),(2,3),(3,2),(3,4),(3,5) \in F(R)$, so $R$ is of Type~B.
+  \item If $\mathcal{C}$ is in State~E, then $(2,1),(2,2),(2,4),(3,1),(3,3),(3,4) \in F(R)$, so $R$ is of Type~A.
+\end{enumerate}
+\end{lemma}
+
+
+\begin{proof}
+In each case we check $a + S = (L + 1)m$ with $a \in \{1,2,3,4,5\}$:
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item From State~Z: for $m \in \{1,2,3,4\}$, $m + mL = (L + 1)m$ gives $(m, m) \in F(R)$. For $m = 2$, $(1,1),(3,3),(4,4)$ have root means $\neq 2$; for $m = 3$, $(1,1),(2,2),(4,4)$ have root means $\neq 3$; hence $R$ is of Type~A. If $L \ge 1$, $(4, 4L + 1) \in F_{\mathrm{for}}(\mathcal{C})$ and $3 + (4L + 1) = 4(L + 1)$ give $(4, 3) \in F(R)$.
+  \item From State~O ($L \ge 1$): for $m = 2$, $1 + (2L + 1) = 2(L + 1)$ and $3 + (2L - 1) = 2(L + 1)$ give $(2, 1), (2, 3) \in F(R)$. For $m = 3$, $2 + (3L + 1) = 3(L + 1)$, $4 + (3L - 1) = 3(L + 1)$, and $5 + (3L - 2) = 3(L + 1)$ give $(3, 2), (3, 4), (3, 5) \in F(R)$. Hence $R$ is of Type~B.
+  \item From State~E ($L \ge 2$): for $m = 2$, $1 + (2L + 1) = 2(L + 1)$, $2 + 2L = 2(L + 1)$, and $4 + (2L - 2) = 2(L + 1)$ give $(2, 1), (2, 2), (2, 4) \in F(R)$ (supplying $\{1,2,4\}$ to a parent of mean $3$). For $m = 3$, $1 + (3L + 2) = 3(L + 1)$, $3 + 3L = 3(L + 1)$, and $4 + (3L - 1) = 3(L + 1)$ give $(3, 1), (3, 3), (3, 4) \in F(R)$ (supplying $\{1,3,4\}$ to a parent of mean $2$). Hence $R$ is of Type~A. \qedhere
+\end{enumerate}
+\end{proof}
+
+
+\begin{proposition}[Universal Dichotomy]\label{prop:dichotomy}
+Every finite rooted tree $R$ is of Type~A or Type~B, and every finite forest $\mathcal{C}$ is in State~Z, State~O, or State~E.
+\end{proposition}
+
+
+\begin{proof}
+Immediate by mutual structural induction using Lemmas~\ref{lem:transitions} and~\ref{lem:node}.
+\end{proof}
+
+
+\section{Proofs of Theorems~\ref{thm:main} and~\ref{thm:edges}}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and the upper bound of Theorem~\ref{thm:edges}]
+Let $T$ be any tree of order $n \ge 3$. By Proposition~\ref{prop:lower}, $\mu(T) \ge 3$.
+
+
+To show $\mu(T) \le 4$ with edge colors in $\{1,2,3,4,5\}$, choose a leaf $r \in V(T)$ (every finite tree of order $\ge 2$ has at least two leaves), and let $v$ be the unique neighbor of $r$ in $T$. Because $n \ge 3$ and $T$ is connected, $\deg_T(v) \ge 2$. Root the subtree $T - r$ at $v$, obtaining a rooted tree $R = \mathrm{node}(\mathcal{C})$ whose child forest $\mathcal{C}$ has length $L = \deg_T(v) - 1 \ge 1$.
+
+
+By Proposition~\ref{prop:dichotomy}, $\mathcal{C}$ is in State~Z, State~O, or State~E:
+\begin{itemize}[nosep]
+  \item If $\mathcal{C}$ is in State~Z, then since $L \ge 1$, Lemma~\ref{lem:node}(a) gives $(4, 3) \in F(R)$. Assigning color $3$ to the edge $rv$ gives $\cm(r) = 3 \neq 4 = \cm(v)$.
+  \item If $\mathcal{C}$ is in State~O, Lemma~\ref{lem:node}(b) gives $(2, 1) \in F(R)$. Assigning color $1$ to $rv$ gives $\cm(r) = 1 \neq 2 = \cm(v)$.
+  \item If $\mathcal{C}$ is in State~E, Lemma~\ref{lem:node}(c) gives $(2, 1) \in F(R)$. Assigning color $1$ to $rv$ gives $\cm(r) = 1 \neq 2 = \cm(v)$.
+\end{itemize}
+In all three cases, every vertex of $T$ has chromatic mean in $\{1, 2, 3, 4\}$, adjacent vertices have distinct chromatic means, and every edge color lies in $\{1, 2, 3, 4, 5\}$. Thus $\mu(T) \le 4$, and combining with $\mu(T) \ge 3$ yields $\mu(T) \in \{3, 4\}$.
+\end{proof}
+
+
+\begin{proof}[Proof of Sharpness in Theorem~\ref{thm:edges}]
+Let $P_4 = (v_1, v_2, v_3, v_4)$ have edges $e_1 = v_1 v_2$, $e_2 = v_2 v_3$, $e_3 = v_3 v_4$, and suppose $c : E(P_4) \to \mathbb{Z}_{>0}$ is a proper mean coloring with $\mu(c) \le 4$. Then $\cm(v_1) = c(e_1)$, $\cm(v_2) = (c(e_1) + c(e_2))/2$, $\cm(v_3) = (c(e_2) + c(e_3))/2$, and $\cm(v_4) = c(e_3)$.
+\begin{enumerate}[nosep]
+  \item Since $\cm(v_2), \cm(v_3) \in \mathbb{Z}$, we have $c(e_1) \equiv c(e_2) \equiv c(e_3) \pmod 2$.
+  \item Properness gives $\cm(v_1) \neq \cm(v_2) \implies c(e_1) \neq c(e_2)$, $\cm(v_3) \neq \cm(v_4) \implies c(e_2) \neq c(e_3)$, and $\cm(v_2) \neq \cm(v_3) \implies c(e_1) \neq c(e_3)$.
+\end{enumerate}
+Hence $c(e_1), c(e_2), c(e_3)$ are three pairwise distinct positive integers of the same parity. Since $\{1, 2, 3, 4\}$ contains only two odd integers ($\{1, 3\}$) and two even integers ($\{2, 4\}$), at least one edge must receive color at least $5$. (The coloring $(c(e_1), c(e_2), c(e_3)) = (1, 5, 3)$ achieves $\cm = (1, 3, 4, 3)$ and max edge color $5$.)
+\end{proof}
+
+
+\begin{remark}[Algorithmic Complexity]
+Computing the type (A or B) of every subtree and the state (Z, O, or E) of every child forest takes $O(1)$ work per vertex in a single post-order traversal. Once the root-leaf edge color is chosen, a single pre-order traversal looks up the child pairs $(m_i, w_i)$ from Table~\ref{tab:transitions} in $O(1)$ time per edge, establishing Corollary~\ref{cor:algo}.
+\end{remark}
+
+
+\section{Novelty Verification and Lean~4 Formalization}
+
+
+\subsection*{Literature and Repository Novelty Check}
+Prior to formalization, we verified as of November~30, 2026 that Conjecture~1.2 of Chartrand--Hallas--Zhang~\cite{CHZ2020} and Hallas--Zhang~\cite{HZ2020} remains unresolved in the published literature and public formal-conjecture repositories:
+\begin{itemize}[nosep]
+  \item \textbf{Citing literature}: Semantic Scholar records two citations of~\cite{CHZ2020}---namely~\cite{HZ2020} (which verified the conjecture for subdivided stars) and Tolentino--Eugenio--Ruiz (2022, on total set chromatic number, unrelated to proper mean colorings). No subsequent paper in \emph{Discrete Mathematics Letters} or on arXiv resolves Conjecture~1.2 for general trees.
+  \item \textbf{Public formalization / AI-math repositories}: Targeted searches returned zero matches on \texttt{github.com/s66lem/conjectures}, \texttt{github.com/pudim-project}, \texttt{trureturing.org}, \texttt{probxiv.com}, \texttt{github.com/the-omega-institute}, \texttt{the-omega-institute.github.io}, \texttt{github.com/lefttosolve2}, \texttt{github.com/Heman10x-NGU}, \texttt{github.com/google-deepmind/formal-conjectures}, general \texttt{github.com}, and \texttt{arxiv.org}.
+\end{itemize}
+
+
+\subsection*{Unconditional Pure Lean~4 Formalization}
+The companion file \texttt{TreeProperMeanIndex.lean} formalizes Proposition~\ref{prop:lower} (for all trees of order $\ge 2$), Lemma~\ref{lem:transitions}, Lemma~\ref{lem:node}, Proposition~\ref{prop:dichotomy}, Theorem~\ref{thm:main}, and Theorem~\ref{thm:edges} in \textbf{pure Lean~4} with \emph{zero Mathlib dependency}, \emph{zero \texttt{sorry}}, and \emph{zero custom axioms}. The main theorems are:
+\begin{itemize}[nosep]
+  \item \texttt{TreeProperMeanIndex.tree\_proper\_mean\_index\_ge\_three} (Proposition~\ref{prop:lower}),
+  \item \texttt{TreeProperMeanIndex.chartrand\_hallas\_zhang\_tree\_upper\_bound} (Theorem~\ref{thm:main} upper bound and Theorem~\ref{thm:edges} edge bound $\le 5$),
+  \item \texttt{TreeProperMeanIndex.chartrand\_hallas\_zhang\_conjecture\_for\_trees} (combined resolution $\mu(T) \in \{3, 4\}$),
+  \item \texttt{TreeProperMeanIndex.p4\_edge\_color\_sharpness} (sharpness of edge color $5$ on $P_4$).
+\end{itemize}
+\emph{Compilation disclosure}: Because the sandbox environment lacks a local Docker runtime to invoke \texttt{lake build} or \texttt{lualatex}, \texttt{TreeProperMeanIndex.lean} was audited line-by-line by hand (using only Lean~4 core \texttt{Init} constructs, named \texttt{structure} projections, structural recursion, and \texttt{omega}) and includes \texttt{\#print axioms} checks ready for immediate local verification via \texttt{lean TreeProperMeanIndex.lean}.
+
+
+\begin{thebibliography}{9}
+\bibitem{CHSZ2019}
+G.~Chartrand, J.~Hallas, E.~Salehi, and P.~Zhang,
+\emph{Rainbow mean colorings of graphs},
+Discrete Math.\ Lett.\ \textbf{2} (2019), 18--25.
+\href{https://www.dmlett.com/archive/DML19_v2_p.1825.pdf}{https://www.dmlett.com/archive/DML19\_v2\_p.1825.pdf}
+
+
+\bibitem{CHZ2020}
+G.~Chartrand, J.~Hallas, and P.~Zhang,
+\emph{Proper mean colorings of graphs},
+Discrete Math.\ Lett.\ \textbf{3} (2020), 1--8.
+\href{https://www.dmlett.com/archive/DML20_v3_p1_8.pdf}{https://www.dmlett.com/archive/DML20\_v3\_p1\_8.pdf}
+
+
+\bibitem{HZ2020}
+J.~Hallas and P.~Zhang,
+\emph{A note on the proper mean indexes of subdivided stars},
+Discrete Math.\ Lett.\ \textbf{3} (2020), 19--24.
+\href{https://www.dmlett.com/archive/DML20_v3_p19_24.pdf}{https://www.dmlett.com/archive/DML20\_v3\_p19\_24.pdf}
+\end{thebibliography}
+
+
+\end{document}

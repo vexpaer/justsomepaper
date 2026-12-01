@@ -1,0 +1,71 @@
+name: Chartrand–Hallas–Zhang tree proper mean index — Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/tree-proper-mean-index/**'
+      - '.github/workflows/tree-proper-mean-index-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/tree-proper-mean-index/**'
+      - '.github/workflows/tree-proper-mean-index-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: papers/tree-proper-mean-index
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reject unfinished proofs and custom axioms
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = Path("TreeProperMeanIndex.lean").read_text(encoding="utf-8")
+          no_block = re.sub(r"/-.*?-/", " ", text, flags=re.S)
+          no_line = re.sub(r"--.*", "", no_block)
+          if re.search(r"\b(sorry|admit)\b", no_line):
+              raise SystemExit("found sorry/admit in Lean code")
+          if re.search(r"(?m)^[ \t]*(axiom|opaque)[ \t]", no_line):
+              raise SystemExit("found custom axiom/opaque")
+          print("No sorry/admit/axiom/opaque in Lean code.")
+          PY
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lake build
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          names = [
+              "TreeProperMeanIndex.tree_proper_mean_index_ge_three",
+              "TreeProperMeanIndex.chartrand_hallas_zhang_tree_upper_bound",
+              "TreeProperMeanIndex.chartrand_hallas_zhang_conjecture_for_trees",
+              "TreeProperMeanIndex.p4_edge_color_sharpness",
+          ]
+          for name in names:
+              pattern = r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+              matches = re.findall(pattern, s)
+              assert len(matches) == 1, f"Missing or ambiguous audit: {name}\n{s}"
+              axioms = {x.strip() for x in matches[0].split(",") if x.strip()}
+              assert axioms <= allowed, f"{name}: unexpected axioms {axioms - allowed}"
+          print("All requested theorem axiom checks passed.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tree-proper-mean-index-lean-axioms
+          path: papers/tree-proper-mean-index/lean-axioms.txt
+          if-no-files-found: warn

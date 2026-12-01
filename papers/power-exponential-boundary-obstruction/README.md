@@ -13,4 +13,4 @@ The source contains additional rational examples and non-original results. Its L
 
 ## Lean 4 verification status
 
-The shared [scoped Lean replay](https://github.com/vexpaer/justsomepaper/actions/runs/46648916332/job/142647479890) is now configured for this export (Lean 4.33.1 / Mathlib). The current build fails at multiple real-power rewrites, witness-product calculations, and asymptotic bounds; the four advertised disproof declarations still depend on `sorryAx` in Lean's error-recovery output. The export contains no literal `sorry`, but it is not kernel-verified and no Lean result is claimed.
+The shared [scoped Lean replay](https://github.com/vexpaer/justsomepaper/actions/runs/46651156740/job/142655397921) is now configured for this export (Lean 4.33.1 / Mathlib). The current build fails at multiple real-power rewrites, witness-product calculations, and asymptotic bounds; the four advertised disproof declarations still depend on `sorryAx` in Lean's error-recovery output. The export contains no literal `sorry`, but it is not kernel-verified and no Lean result is claimed.

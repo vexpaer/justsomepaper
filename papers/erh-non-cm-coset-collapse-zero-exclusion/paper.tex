@@ -1,0 +1,969 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumerate}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\numberwithin{equation}{section}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\HERH}{\mathcal{H}_{F}^{\mathrm{ERH}}}
+\newcommand{\HERHk}{\mathcal{H}_{k}^{\mathrm{ERH}}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\thetaG}{\theta_G}
+
+\hypersetup{
+  pdftitle={CM-Coset Collapse, Signature-Squaring, and Unconditional Zero-Exclusion for Non-CM Number Fields Across the Unresolved Critical Strip},
+  pdfauthor={Ximing Wang}
+}
+
+\title[CM-Coset Collapse and Zero-Exclusion for Non-CM Fields]{CM-Coset Collapse, Signature-Squaring, and Unconditional Zero-Exclusion for Non-CM Number Fields Across the Unresolved Critical Strip}
+
+\author{Ximing Wang}
+\date{December 1, 2026}
+
+\subjclass[2020]{Primary 11M26, 11R42; Secondary 11F66, 11M41, 11N35, 11R44.}
+\keywords{Extended Riemann Hypothesis, non-CM number fields, CM-coset collapse, signature-squaring, zero-density estimates, Hal\'asz--Montgomery inequality, quadratic large sieve, degree-two $L$-functions, prime ideal theorem, least splitting prime.}
+
+\begin{document}
+
+\begin{abstract}
+Following the November 2026 proofs of RH and Dirichlet GRH (Alp\"oge--Claude) and ERH for all totally real and CM number fields (Axiom Math; Baiying Liu), every number field $K$ that is neither totally real nor CM remains unconditionally open throughout the unresolved strip $\frac{1}{2} < \RePart s \le \thetaG = 0.8733326\dots$ beneath Baiying Liu's universal quasi-Riemann barrier. We introduce the \emph{CM-coset collapse mechanism} and \emph{signature-squaring}, establishing positive unconditional zero-exclusion and sub-Density-Hypothesis zero-density bounds for non-CM Dedekind zeta functions, mixed-signature Hecke $L$-functions, and arbitrary-level $\GL_2$ and Artin $L$-functions across all of $(\frac{1}{2}, \thetaG]$.
+
+Although a mixed-signature finite-order Hecke character over a totally real field $k$ lies outside the ERH-proved subgroup $\HERHk$, every pairwise quotient $(\psi_1\overline{\psi_2})_{\prim}$ within a single coset collapses into $\HERHk$, where ERH holds unconditionally. Combining a self-contained Selberg--Soundararajan sub-polynomial Lindel\"of bound (Proposition~\ref{prop:lindelof}) with a Hal\'asz--Montgomery $\ell^2$ inequality weighted by $w(y)=ye^{-y}$ yields a master CM-coset zero-density theorem (Theorem~\ref{thm:master}): $\sum_{\psi\in\mathcal{S}} N_F(\sigma,T;\psi) \ll_F (Q^{1/2}T^{d/2})^{2(1-\sigma)}\exp\bigl(\frac{C_F}{\sigma-3/4}\frac{\log(QT+16)}{\log\log(QT+16)}\bigr)$ for all $\sigma\in(\frac{3}{4},1]$.
+
+We deduce four classes of non-CM consequences: (i) for every totally real $k$ of degree $d\ge 2$ and mixed signature $\mathbf{s}$, the family $\mathcal{K}(k,\mathbf{s};X)$ of non-CM degree-$2d$ extensions ($100\%$ non-CM $D_4$-quartics of signature $(2,1)$ when $d=2$) obeys $X^{1-\sigma}T^{d(1-\sigma)}e^{o(\log XT)}$ on $(\frac{3}{4},1]$---twice as sharp in $X$ as the Density Hypothesis---and, via Goldmakher--Louvel, $(XT)^\varepsilon T(X^{\frac{4(1-\sigma)}{3-2\sigma}}+X^{1-\sigma}T^{d(1-\sigma)})$ on $(\frac{1}{2},\frac{3}{4}]$, giving $100\%$ zero-exclusion to positive polynomial height $D_K^{c_d(\sigma)-\delta}$ at \emph{every} $\sigma>\frac{1}{2}$ (Theorem~\ref{thm:mixed}); (ii) using \emph{only} Alp\"oge--Claude, rational twists of arbitrary degree-$m$ non-CM fields penetrate $\thetaG$ for all $m\le 15$ ($(\frac{3}{4},1]$ for $m\le 7$), sharpening to $m_{\mathrm{eff}}=2$ for holomorphic $\GL_2$ forms and $m_{\mathrm{eff}}=3$ for $A_4$/$S_4$-quartics, and yielding the full Density Hypothesis for the explicit non-CM $D_4$ family $K_d=\QQ((2d^2)^{1/4})$ (Theorem~\ref{thm:dirichlet-twists}, Corollary~\ref{cor:Kd}); (iii) for any fixed holomorphic newform $f\in S_k(\Gamma_0(N),\xi)$---including $K_{23}=\QQ(\alpha^3-\alpha-1)$ and $K_1=\QQ(2^{1/4})$---Alp\"oge--Claude RH plus Pearce-Crump's sixth moment give $N_f(\sigma,T)\ll_{f,\sigma,\varepsilon} T^{\frac{4(1-\sigma)}{4\sigma-1}+\varepsilon}$ throughout $(\frac{3}{4},\thetaG]$, strictly beating both Cossaboom and the Density Hypothesis (Theorem~\ref{thm:gl2-t}); and (iv) for $100\%$ of $K\in\mathcal{K}(k,\mathbf{s};X)$, $\psi_K(x)=x+O_{k,\varepsilon}(x^{\frac{3}{4}+\frac{\varepsilon}{2}}(\log D_K)^2)$ up to $D_K^{\frac{12}{d}-\varepsilon}$, and the least unramified degree-$1$ split prime ideal satisfies $\Norm(\mathfrak{p}_{\min})\ll_{k,\eta}(\log D_K)^{2+\eta}$ outside $O_{k,\eta}(X^{1-\frac{\eta}{4(2+\eta)}})$ fields (Theorem~\ref{thm:arithmetic}).
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ==============================================================================
+
+\subsection{The post-November 2026 non-CM frontier and CM-coset collapse}
+In November 2026, Levent Alp\"oge and Claude \cite{AlpogeClaude2026} established the Riemann Hypothesis (RH) and the Generalized Riemann Hypothesis (GRH) for all Dirichlet $L$-functions. Within ten days, two independent works extended the arithmetic-determinant and theta-lift framework from $\QQ$ to all totally real and CM number fields: Axiom Math \cite{AxiomMath2026} proved the Extended Riemann Hypothesis (ERH) for the Dedekind zeta functions of all totally real and CM number fields (as well as all uniform-sign finite-order Hecke characters over totally real fields), and Baiying Liu \cite{Liu2026GRH} established GRH for totally real and CM fields; earlier in November 2026, Manvir Jaswal \cite{Jaswal2026} treated a non-abelian totally real cubic field of discriminant $148$.
+
+For any number field $K$ that is neither totally real nor CM---for instance, the mixed-signature $S_3$-cubic field $K_{23}=\QQ(\alpha)$ ($\alpha^3-\alpha-1=0$, $D_{K_{23}}=-23$), the mixed-signature $D_4$-quartic field $K_1=\QQ(2^{1/4})$ ($D_{K_1}=-2048$), or non-CM $S_4$-quartic and $S_5$-quintic fields---full ERH remains open. Unconditionally, general Dedekind zeta functions are currently known to be zero-free only in the quasi-Riemann half-planes $\RePart s > 31/32$ (Cureton--Thorner \cite{CuretonThorner2026}), $\RePart s > 7/8$ (Boyang Hu \cite{Hu2026}), and
+\begin{equation}\label{eq:thetaG}
+  \RePart s > \thetaG = 0.873332637445905\dots
+\end{equation}
+(Baiying Liu \cite[Theorem~7.33]{Liu2026QRH}). Thus the unresolved critical strip for non-CM number fields is precisely $\frac{1}{2} < \RePart s \le \thetaG$.
+
+In two companion papers \cite{Wang2026Artin,Wang2026NonCM}, we analyzed why the November 2026 theorems cannot transfer directly to individual non-CM Dedekind zeta functions by purely meromorphic, representation-theoretic, or unitary-frame means: no non-CM Dedekind zeta function lies in the multiplicative group generated by complex translates of CM/totally real Artin $L$-functions \cite{Wang2026Artin}, and every positive-definite Galois-equivariant frame or trace-resolution construction encounters exact Frobenius-rigidity, Sylvester-inertia, and Fischer--Hadamard obstructions \cite{Wang2026NonCM}.
+
+The purpose of the present paper is to move decisively into \emph{positive territory}: rather than attempting to force a single non-CM $L$-function into the CM world, we exploit the \emph{group structure} of the ERH-proved characters to attack non-CM $L$-functions in families and in $t$-aspect across the entire unresolved strip $(\frac{1}{2},\thetaG]$.
+
+The key observation is an elementary algebraic phenomenon we call \emph{CM-coset collapse}. Let $F$ be a totally real or CM number field of degree $d=[F:\QQ]$, and let
+\begin{equation}\label{eq:HERH-def}
+  \HERH := \bigl\{\eta \text{ primitive finite-order Hecke char.\ of } F : F_\eta \text{ is totally real or CM}\bigr\}.
+\end{equation}
+Because the class of totally real and CM fields is closed under composita and subfields (Lemma~\ref{lem:subgroup}), $\HERH$ is a \emph{subgroup} under primitive multiplication $(\eta_1,\eta_2)\mapsto (\eta_1\eta_2)_{\prim}$, and every $\eta\in\HERH$ unconditionally satisfies GRH by \cite{AxiomMath2026,Liu2026GRH} (and by \cite{AlpogeClaude2026} alone when $F=\QQ$). When $F=k$ is totally real, $\HERHk$ consists precisely of all primitive finite-order Hecke characters of $k$ having \emph{uniform} archimedean signature $(+1,\dots,+1)$ or $(-1,\dots,-1)$.
+
+Now take a family $\mathcal{S}$ of \emph{non-CM} primitive Hecke characters lying in a single coset of $\HERH$---for example, all mixed-signature Hecke characters of $k$ having a fixed signature $\pm\mathbf{s}\notin\{+\mathbf{1},-\mathbf{1}\}$, or all quadratic characters $\chi_{K/k}$ attached to mixed-signature quadratic extensions $K/k$. Although no individual $\psi\in\mathcal{S}$ belongs to $\HERH$, \emph{every pairwise quotient} $(\psi_1\overline{\psi_2})_{\prim}$ collapses back into $\HERH$! In particular, for two mixed-signature quadratic extensions $K_1, K_2$ of $k$ having the same mixed signature $\mathbf{s}$, the product character $\chi_{K_1/k}\chi_{K_2/k}$ has \emph{totally even} signature $(+1,\dots,+1)$, so its splitting field $K_{12}$ is \emph{totally real} (\emph{signature-squaring}).
+
+When we inject a family $\mathcal{S}$ with the CM-coset collapse property into the Hal\'asz--Montgomery duality machine, every single off-diagonal entry is governed by an $L$-function $L_F(s,\eta_{r,k})$ with $\eta_{r,k}=(\psi_r\overline{\psi_k})_{\prim}\in\HERH$---for which ERH is \emph{proved}! By the Selberg--Soundararajan explicit-formula method, ERH yields an unconditional sub-polynomial Lindel\"of bound on the critical line for every off-diagonal pair, collapsing the large-value matrix norm down to $N + R N^{1/2}\exp(O_F(\frac{\log(QT)}{\log\log(QT)}))$ and unlocking unconditional zero-density and zero-exclusion theorems strictly beyond both the Density Hypothesis and universal QRH across the entire unresolved strip $(\frac{1}{2},\thetaG]$.
+
+\subsection{Statement of main results}
+Throughout this paper, for a Hecke character $\psi$ of a number field $F$ (resp.\ a number field $K$, or a primitive holomorphic cusp form $f$), $N_F(\sigma,T;\psi)$ (resp.\ $N_K(\sigma,T)$, $N_f(\sigma,T)$) denotes the number of nontrivial zeros $\rho=\beta+i\gamma$ of $L_F(s,\psi)$ (resp.\ $\zeta_K(s)$, $L(s,f)$) with $\beta\ge\sigma$ and $|\gamma|\le T$, counted with multiplicity. We denote by $D_K=|\operatorname{disc}(K/\QQ)|$ the absolute discriminant of $K$, by $\Norm(\mathfrak{a})=\Norm_{F/\QQ}(\mathfrak{a})$ the absolute ideal norm, and by $\mathfrak{f}_\psi$ the finite conductor of a primitive Hecke character $\psi$.
+
+Our first result is a completely self-contained, unconditional sub-polynomial Lindel\"of bound on the critical line for every character in $\HERH$, together with an elementary bound on imprimitive bad Euler factors.
+
+\begin{proposition}[Sub-polynomial Lindel\"of under proved CM/totally real ERH]
+\label{prop:lindelof}
+Let $F$ be a totally real or CM number field of degree $d=[F:\QQ]$ and absolute discriminant $D_F$. There exist constants $C_F, C_F'>0$ depending only on $F$ such that:
+\begin{enumerate}[(i)]
+\item For every $\eta\in\HERH$ (including $\eta=\mathbf{1}_F$) and every $t\in\RR$, setting $A(\eta,t):=D_F\Norm(\mathfrak{f}_\eta)(|t|+16)^d\ge 16$,
+\begin{equation}\label{eq:lindelof}
+  \left|L_F\!\left(\tfrac{1}{2}+it,\eta\right)\right| \ll_F \exp\!\left(C_F\frac{\log A(\eta,t)}{\log\log A(\eta,t)}\right).
+\end{equation}
+When $F=\QQ$, \eqref{eq:lindelof} relies solely on Alp\"oge--Claude \cite{AlpogeClaude2026}; for general totally real or CM $F$, it relies on Axiom Math \cite{AxiomMath2026} and Baiying Liu \cite{Liu2026GRH}.
+\item For every $Q\ge 1$, every integral ideal $\mathfrak{a}\subset\OO_F$ with $\Norm(\mathfrak{a})\le Q^2$, every $\eta\in\HERH$, and every $t\in\RR$,
+\begin{equation}\label{eq:bad-euler}
+  \prod_{\mathfrak{p}\mid\mathfrak{a}} \left|1 - \eta(\mathfrak{p})\Norm(\mathfrak{p})^{-1/2-it}\right| \le \prod_{\mathfrak{p}\mid\mathfrak{a}}\left(1+\Norm(\mathfrak{p})^{-1/2}\right) \ll_F \exp\!\left(C_F'\frac{\sqrt{\log(Q+16)}}{\log\log(Q+16)}\right).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Feeding Proposition~\ref{prop:lindelof} into the Hal\'asz--Montgomery $\ell^2$ duality inequality with the exponential weight $w(y)=ye^{-y}$ yields our master zero-density theorem for arbitrary CM-coset families.
+
+\begin{theorem}[Master CM-coset collapse zero-density theorem]
+\label{thm:master}
+Let $F$ be a totally real or CM number field of degree $d=[F:\QQ]$. Let $Q\ge 1$ and $T\ge 2$, and let $\mathcal{S}$ be any finite set of primitive finite-order Hecke characters of $F$ with $\Norm(\mathfrak{f}_\psi)\le Q$ for all $\psi\in\mathcal{S}$ satisfying the \emph{CM-coset collapse property}:
+\begin{equation}\label{eq:coset-collapse}
+  (\psi_1\overline{\psi_2})_{\prim} \in \HERH \qquad \text{for all } \psi_1,\psi_2\in\mathcal{S}.
+\end{equation}
+Then there exists a constant $C_F>0$ depending only on $F$ such that for every $\sigma\in(\frac{3}{4},1]$,
+\begin{equation}\label{eq:master-zd}
+  \sum_{\psi\in\mathcal{S}} N_F(\sigma,T;\psi) \ll_F \bigl(Q^{1/2} T^{d/2}\bigr)^{2(1-\sigma)} \exp\!\left(\frac{C_F}{\sigma-3/4}\frac{\log(QT+16)}{\log\log(QT+16)}\right).
+\end{equation}
+\end{theorem}
+
+Specializing Theorem~\ref{thm:master} to mixed-signature characters over a totally real base field $k$ and complementing it in the lower half $\frac{1}{2}<\sigma\le\frac{3}{4}$ via the Goldmakher--Louvel quadratic large sieve \cite{GoldmakherLouvel2013} gives our main family theorem for non-CM number fields across the \emph{entire} unresolved strip $(\frac{1}{2},\thetaG]$.
+
+\begin{theorem}[Non-CM mixed-signature extensions across the entire strip {$(\frac{1}{2},\thetaG]$}]
+\label{thm:mixed}
+Let $k$ be a totally real number field of degree $d=[k:\QQ]\ge 2$, and let $\mathbf{s}\in\{\pm 1\}^d\setminus\{+\mathbf{1},-\mathbf{1}\}$ be any mixed archimedean signature with $m_+\ge 1$ positive and $m_-\ge 1$ negative entries ($m_++m_-=d$). Denote by:
+\begin{itemize}
+\item $\mathcal{X}(k,\pm\mathbf{s};Q)$ the set of all primitive finite-order Hecke characters of $k$ with conductor norm $\Norm(\mathfrak{f}_\psi)\le Q$ and archimedean signature in $\{\mathbf{s},-\mathbf{s}\}$;
+\item $\mathcal{K}(k,\mathbf{s};X)$ the set of all quadratic extensions $K/k$ (up to $k$-isomorphism) whose quadratic Hecke character $\chi_{K/k}$ has signature $\mathbf{s}$ and conductor norm $\Norm(\mathfrak{f}_{K/k})\le X$.
+\end{itemize}
+Then every field $K\in\mathcal{K}(k,\mathbf{s};X)$ has degree $2d$, signature $(2m_+,m_-)$, and is simultaneously non-totally-real and non-CM; when $d=2$, $100\%$ of $K\in\mathcal{K}(k,\mathbf{s};X)$ with zero exceptions are non-CM $D_4$-quartic fields of signature $(2,1)$. Moreover, $|\mathcal{K}(k,\mathbf{s};X)|\asymp_k X$ and $|\mathcal{X}(k,\pm\mathbf{s};Q)|\ge |\mathcal{K}(k,\mathbf{s};Q)|\asymp_k Q$, and the following unconditional estimates hold:
+\begin{enumerate}[(i)]
+\item \emph{Mixed-signature Hecke characters ($\sigma>\frac{3}{4}$):} For all $Q\ge 1$, $T\ge 2$, and $\sigma\in(\frac{3}{4},1]$,
+\begin{equation}\label{eq:mixed-hecke}
+  \sum_{\psi\in\mathcal{X}(k,\pm\mathbf{s};Q)} N_k(\sigma,T;\psi) \ll_k Q^{1-\sigma} T^{d(1-\sigma)} \exp\!\left(\frac{C_k}{\sigma-3/4}\frac{\log(QT+16)}{\log\log(QT+16)}\right).
+\end{equation}
+Consequently, for every fixed $\sigma\in(\frac{3}{4},1)$ and $\delta>0$, $100\%$ of characters $\psi\in\mathcal{X}(k,\pm\mathbf{s};Q)$ have no zero of $L_k(s,\psi)$ in $\RePart s\ge\sigma$, $|t|\le Q^{\frac{\sigma}{d(1-\sigma)}-\delta}$.
+\item \emph{Non-CM Dedekind zeta functions in the upper half ($\sigma>\frac{3}{4}$):} For all $X\ge 2$, $T\ge 2$, and $\sigma\in(\frac{3}{4},1]$,
+\begin{equation}\label{eq:mixed-upper}
+  \sum_{K\in\mathcal{K}(k,\mathbf{s};X)} N_K(\sigma,T) \ll_k X^{1-\sigma} T^{d(1-\sigma)} \exp\!\left(\frac{C_k}{\sigma-3/4}\frac{\log(XT+16)}{\log\log(XT+16)}\right).
+\end{equation}
+In particular, \eqref{eq:mixed-upper} is twice as sharp in $X$ as the Density Hypothesis $X^{2(1-\sigma)}$ and strictly beats Heath-Brown's quadratic exponent $X^{\frac{3(1-\sigma)}{2-\sigma}}$ \cite{HeathBrown1995} for every $\sigma\in(\frac{3}{4},1)$; for every fixed $\sigma\in(\frac{3}{4},1)$ and $\delta>0$, $100\%$ of non-CM fields $K\in\mathcal{K}(k,\mathbf{s};X)$ satisfy $\zeta_K(s)\neq 0$ throughout $\RePart s\ge\sigma$, $|t|\le D_K^{\frac{\sigma}{d(1-\sigma)}-\delta}$.
+\item \emph{Non-CM Dedekind zeta functions in the lower half ($\frac{1}{2}<\sigma\le\frac{3}{4}$):} For every fixed $\sigma\in(\frac{1}{2},\frac{3}{4}]$, every $\varepsilon>0$, and all $X\ge 2$, $T\ge 2$,
+\begin{equation}\label{eq:mixed-lower}
+  \sum_{K\in\mathcal{K}(k,\mathbf{s};X)} N_K(\sigma,T) \ll_{k,\sigma,\varepsilon} (XT)^\varepsilon T\left(X^{\frac{4(1-\sigma)}{3-2\sigma}} + X^{1-\sigma} T^{d(1-\sigma)}\right).
+\end{equation}
+Consequently, for \emph{every} fixed $\sigma\in(\frac{1}{2},\frac{3}{4}]$ and $\delta>0$, $100\%$ of non-CM fields $K\in\mathcal{K}(k,\mathbf{s};X)$ satisfy $\zeta_K(s)\neq 0$ throughout $\RePart s\ge\sigma$, $|t|\le D_K^{c_d(\sigma)-\delta}$, where
+\begin{equation}\label{eq:cd-sigma}
+  c_d(\sigma) := \min\!\left(\frac{2\sigma-1}{3-2\sigma},\; \frac{\sigma}{1+d(1-\sigma)}\right) > 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Next, we show that even for an \emph{arbitrary} non-CM number field $K$---including $S_3$-cubic, $D_4$-, $A_4$-, and $S_4$-quartic, and $S_5$-quintic fields---Dirichlet twists along the rational norm map admit CM-coset collapse over $\QQ$ using \emph{only} Alp\"oge--Claude Dirichlet GRH \cite{AlpogeClaude2026} (without invoking Axiom Math \cite{AxiomMath2026} or Baiying Liu \cite{Liu2026GRH} at all).
+
+\begin{theorem}[Arbitrary non-CM number fields and effective-degree reductions via Alp\"oge--Claude alone]
+\label{thm:dirichlet-twists}
+The following hold unconditionally using only Alp\"oge--Claude \cite{AlpogeClaude2026}:
+\begin{enumerate}[(i)]
+\item \emph{Arbitrary number fields:} Let $K/\QQ$ be any number field of degree $m=[K:\QQ]\ge 2$ and absolute discriminant $D_K$. For every $Q\ge 2$, $T\ge 2$, and $\sigma\in(\frac{3}{4},1]$,
+\begin{equation}\label{eq:arb-twist}
+  \sum_{\substack{1<q\le Q \\ \gcd(q,D_K)=1}} \sideset{}{^*}\sum_{\chi\bmod q} N_K(\sigma,T;\,\chi\circ\Norm_{K/\QQ}) \ll_K (QT)^{m(1-\sigma)} \exp\!\left(\frac{C_K}{\sigma-3/4}\frac{\log(QT+16)}{\log\log(QT+16)}\right),
+\end{equation}
+where $\sum^*$ restricts to primitive Dirichlet characters $\chi\bmod q$. Since the family size is $\asymp_K Q^2$, for every $m\le 7$ and every $\sigma\in(\frac{3}{4},1)$, $100\%$ of these twists are zero-free in $\RePart s\ge\sigma$, $|t|\le Q^{\frac{2-m(1-\sigma)}{m(1-\sigma)}-\delta}$; for every $m\le 15$, $100\%$ of twists strictly penetrate $\thetaG$ down to $\sigma > 1-\frac{2}{m} \le \frac{13}{15} < \thetaG$.
+\item \emph{Effective-degree reductions ($m_{\mathrm{eff}}=2$ and $m_{\mathrm{eff}}=3$):}
+\begin{itemize}
+\item For any primitive holomorphic cuspidal newform $f\in S_k(\Gamma_0(N),\xi)$ of arbitrary weight $k\ge 1$, level $N\ge 1$, and nebentypus $\xi$ (in particular, the weight-$1$ dihedral newform of any mixed-signature $S_3$-cubic field or signature-$(2,1)$ $D_4$-quartic field, or the weight-$2$ newform of any elliptic curve over $\QQ$),
+\begin{equation}\label{eq:gl2-twist}
+  \sum_{\substack{q\le Q \\ \gcd(q,N)=1}} \sideset{}{^*}\sum_{\chi\bmod q} N(\sigma,T;\; f\otimes\chi) \ll_f (QT)^{2(1-\sigma)} \exp\!\left(\frac{C_f}{\sigma-3/4}\frac{\log(QT+16)}{\log\log(QT+16)}\right)
+\end{equation}
+for all $Q\ge 1$, $T\ge 2$, and $\sigma\in(\frac{3}{4},1]$.
+\item For any $A_4$-quartic or $S_4$-quartic field $K$ with standard $3$-dimensional Artin representation $\rho_3$ (so $\zeta_K(s)=\zeta(s)L(s,\rho_3)$), $L(s,\rho_3\otimes\chi)$ is unconditionally entire for every primitive $\chi\bmod q$ ($\gcd(q,D_K)=1$) via monomial induction over the cubic resolvent $K_3$, and
+\begin{equation}\label{eq:a4s4-twist}
+  \sum_{\substack{q\le Q \\ \gcd(q,D_K)=1}} \sideset{}{^*}\sum_{\chi\bmod q} N_K(\sigma,T;\,\chi\circ\Norm_{K/\QQ}) \ll_K (QT)^{3(1-\sigma)} \exp\!\left(\frac{C_K}{\sigma-3/4}\frac{\log(QT+16)}{\log\log(QT+16)}\right),
+\end{equation}
+sharpening the generic $m=4$ exponent $(QT)^{4(1-\sigma)}$ to $(QT)^{3(1-\sigma)}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:dirichlet-twists}(ii) immediately produces an explicit one-parameter infinite family of non-CM $D_4$-quartic Dedekind zeta functions achieving the full Density Hypothesis using \emph{only} Alp\"oge--Claude Dirichlet GRH.
+
+\begin{corollary}[Explicit one-parameter non-CM $D_4$-quartic family via Alp\"oge--Claude alone]
+\label{cor:Kd}
+For each odd squarefree integer $d\ge 1$, let $K_d := \QQ\bigl((2d^2)^{1/4}\bigr)$. Then every $K_d$ is a non-CM $D_4$-quartic field of signature $(2,1)$ and exact discriminant $D_{K_d} = -2048 d^2$, satisfying $\zeta_{K_d}(s) = \zeta(s) L(s,\chi_8) L(s, f_0\otimes\chi_{d^*})$, where $d^* := (-1)^{(d-1)/2}d$ and $f_0\in S_1(\Gamma_0(256),\chi_{-4})$ is the weight-$1$ dihedral newform of $K_1=\QQ(2^{1/4})$. Relying solely on Alp\"oge--Claude \cite{AlpogeClaude2026}, for all $X\ge 2$, $T\ge 2$, and $\sigma\in(\frac{3}{4},1]$,
+\begin{equation}\label{eq:Kd-zd}
+  \sum_{\substack{1\le d\le X \\ d \text{ odd squarefree}}} N_{K_d}(\sigma,T) \ll (XT)^{2(1-\sigma)} \exp\!\left(\frac{C}{\sigma-3/4}\frac{\log(XT+16)}{\log\log(XT+16)}\right).
+\end{equation}
+Consequently, for every fixed $\sigma\in(\frac{3}{4},1)$ and $\delta>0$, $100\%$ of these non-CM $D_4$-quartic fields $K_d$ ($1\le d\le X$) have no zero of $\zeta_{K_d}(s)$ in $\RePart s\ge\sigma$, $|t|\le D_{K_d}^{\frac{2\sigma-1}{4(1-\sigma)}-\delta}$.
+\end{corollary}
+
+Setting $Q=1$ in Theorem~\ref{thm:dirichlet-twists}(ii) applies to a \emph{single fixed} non-CM field (such as $K_{23}=\QQ(\alpha^3-\alpha-1)$ or $K_1=\QQ(2^{1/4})$) in the $t$-aspect using only classical RH for $\zeta(s)$. Remarkably, combining our Alp\"oge--Claude RH Type~I estimate with Pearce-Crump's recent arbitrary-level sixth moment \cite[Theorem~1.1]{PearceCrump2026} yields a strictly sub-Density-Hypothesis bound throughout the entire upper unresolved strip $(\frac{3}{4},\thetaG]$.
+
+\begin{theorem}[Fixed non-CM $S_3$/$D_4$ fields and arbitrary-level $\GL_2$ cusp forms in $t$-aspect]
+\label{thm:gl2-t}
+Let $f\in S_k(\Gamma_0(N),\xi)$ be any primitive holomorphic cuspidal newform of arbitrary weight $k\ge 1$, level $N\ge 1$, and nebentypus $\xi$. (In particular, $N_f(\sigma,T) = N_K(\sigma,T)$ for every fixed mixed-signature $S_3$-cubic field $K$ such as $K_{23}=\QQ(\alpha^3-\alpha-1)$ and every fixed signature-$(2,1)$ $D_4$-quartic field $K$ containing a real quadratic subfield such as $K_1=\QQ(2^{1/4})$.) Then for all $T\ge 2$ and $\sigma\in(\frac{3}{4},1]$:
+\begin{enumerate}[(i)]
+\item \emph{Standalone sub-polynomial Density Hypothesis (Alp\"oge--Claude RH alone):}
+\begin{equation}\label{eq:gl2-dh}
+  N_f(\sigma,T) \ll_f T^{2(1-\sigma)} \exp\!\left(\frac{C_f}{\sigma-3/4}\frac{\log(T+16)}{\log\log(T+16)}\right).
+\end{equation}
+\item \emph{Sub-Density-Hypothesis bound across $(\frac{3}{4},\thetaG]$ (Alp\"oge--Claude RH $+$ Pearce-Crump \cite{PearceCrump2026}):} For every fixed $\sigma\in(\frac{3}{4},1]$ and every $\varepsilon>0$,
+\begin{equation}\label{eq:gl2-subdh}
+  N_f(\sigma,T) \ll_{f,\sigma,\varepsilon} T^{\frac{4(1-\sigma)}{4\sigma-1}+\varepsilon}.
+\end{equation}
+\end{enumerate}
+In particular, writing $N_f(\sigma,T)\ll T^{A(\sigma)(1-\sigma)+\varepsilon}$, Theorem~\ref{thm:gl2-t}(ii) gives $A(\sigma)=\frac{4}{4\sigma-1} < 2 < \frac{5}{2}$ throughout the entire unresolved strip $(\frac{3}{4},\thetaG]$, extending the sharpest branch of Pearce-Crump \cite[Theorem~1.5]{PearceCrump2026} from $\sigma\ge\frac{147}{155}\approx 0.9484$ (and sub-Density-Hypothesis threshold $\frac{63}{71}\approx 0.8873$, both strictly outside $\thetaG$) all the way down to $\sigma > \frac{3}{4}$, and strictly improving both Cossaboom \cite{Cossaboom2026} ($\frac{5}{2}(1-\sigma)$) and the Density Hypothesis ($2(1-\sigma)$) everywhere on $(\frac{3}{4},\thetaG]$.
+\end{theorem}
+
+Finally, Theorem~\ref{thm:mixed} yields sharp unconditional arithmetic consequences for $100\%$ of the non-CM fields in $\mathcal{K}(k,\mathbf{s};X)$ that penetrate far past universal QRH and approach full ERH precision.
+
+\begin{theorem}[Arithmetic consequences for non-CM fields in $\mathcal{K}(k,\mathbf{s};X)$]
+\label{thm:arithmetic}
+Let $k$ be a totally real number field of degree $d\ge 2$ and $\mathbf{s}\in\{\pm 1\}^d\setminus\{+\mathbf{1},-\mathbf{1}\}$ a mixed signature.
+\begin{enumerate}[(i)]
+\item \emph{Almost-all Prime Ideal Theorem:} For every $\varepsilon\in(0,\frac{1}{8})$, for all but $O_{k,\varepsilon}(X^{1-\varepsilon})$ non-CM fields $K\in\mathcal{K}(k,\mathbf{s};X)$, the Chebyshev prime-ideal counting function $\psi_K(x)=\sum_{\Norm(\mathfrak{n})\le x}\Lambda_K(\mathfrak{n})$ satisfies
+\begin{equation}\label{eq:pit}
+  \psi_K(x) = x + O_{k,\varepsilon}\!\left(x^{\frac{3}{4}+\frac{\varepsilon}{2}}(\log D_K)^2\right) \qquad \text{uniformly for all } 2\le x\le D_K^{\frac{12}{d}-\varepsilon}.
+\end{equation}
+In particular, $\psi_K(x)=x+O_{k,\varepsilon}(x^{\frac{3}{4}+\varepsilon})$ uniformly for $(\log D_K)^{4/\varepsilon}\le x\le D_K^{\frac{12}{d}-\varepsilon}$, and for every $\delta\in(0,1)$, $\psi_K(x)=(1+o_{k,\delta}(1))x$ uniformly across $(\log D_K)^{8+\delta}\le x\le D_K^{\frac{12}{d}-\delta}$ outside $O_{k,\delta}(X^{1-\delta/32})$ fields.
+\item \emph{Least unramified degree-$1$ splitting prime ideal:} Denote by $\mathfrak{p}_{\min}(K/k)$ an unramified degree-$1$ prime ideal of $k$ of minimal norm splitting in $K/k$ (so $\Norm_{k/\QQ}(\mathfrak{p}_{\min})$ is prime and $\chi_{K/k}(\mathfrak{p}_{\min})=+1$).
+\begin{enumerate}[(a)]
+\item For every $\varepsilon>0$, $\Norm_{k/\QQ}(\mathfrak{p}_{\min}(K/k)) \ll_{k,\varepsilon} (\log D_K)^{4+\varepsilon}$ for all but $O_{k,\varepsilon}(X^{1/4})$ non-CM fields $K\in\mathcal{K}(k,\mathbf{s};X)$.
+\item For every $\eta\in(0,1]$, $\Norm_{k/\QQ}(\mathfrak{p}_{\min}(K/k)) \ll_{k,\eta} (\log D_K)^{2+\eta}$ for all but $O_{k,\eta}\bigl(X^{1-\frac{\eta}{4(2+\eta)}}\bigr)$ non-CM fields $K\in\mathcal{K}(k,\mathbf{s};X)$---matching the full ERH exponent $(\log D_K)^2$ arbitrarily closely, compared to $(\log D_K)^{1/(1-\thetaG)}=(\log D_K)^{7.8947\dots}$ from universal QRH.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:overview} summarizes our main results across the unresolved critical strip $(\frac{1}{2},\thetaG]$.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of unconditional non-CM zero-density and zero-exclusion bounds established in this paper across the unresolved critical strip $(\frac{1}{2},\thetaG]$.}
+\label{tab:overview}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\toprule
+Result & Non-CM target & Strip & Bound / $100\%$ zero-free height \\
+\midrule
+Thm~\ref{thm:mixed}(ii) & $\mathcal{K}(k,\mathbf{s};X)$ (deg $2d$) & $(\frac{3}{4},\thetaG]$ & $X^{1-\sigma}T^{d(1-\sigma)}e^{o(\log XT)}$;\; $|t|\le D_K^{\frac{\sigma}{d(1-\sigma)}-\delta}$ \\
+Thm~\ref{thm:mixed}(iii) & $\mathcal{K}(k,\mathbf{s};X)$ (deg $2d$) & $(\frac{1}{2},\frac{3}{4}]$ & $(XT)^\varepsilon T(X^{\frac{4(1-\sigma)}{3-2\sigma}}+X^{1-\sigma}T^{d(1-\sigma)})$;\; $|t|\le D_K^{c_d(\sigma)-\delta}$ \\
+Thm~\ref{thm:dirichlet-twists}(i) & Any $K$ (deg $m$), twists $\chi$ & $(\frac{3}{4},\thetaG]$ & $(QT)^{m(1-\sigma)}e^{o(\log QT)}$;\; $100\%$ on $(\frac{3}{4},1]$ ($m\le 7$), $<\thetaG$ ($m\le 15$) \\
+Thm~\ref{thm:dirichlet-twists}(ii) & $\GL_2$/$S_3$/$D_4$ ($2$), $A_4$/$S_4$ ($3$) & $(\frac{3}{4},\thetaG]$ & $(QT)^{m_{\mathrm{eff}}(1-\sigma)}e^{o(\log QT)}$ (Alp\"oge--Claude alone) \\
+Cor~\ref{cor:Kd} & $K_d=\QQ((2d^2)^{1/4})$ ($D_4$) & $(\frac{3}{4},\thetaG]$ & $(XT)^{2(1-\sigma)}e^{o(\log XT)}$;\; $|t|\le D_{K_d}^{\frac{2\sigma-1}{4(1-\sigma)}-\delta}$ (AC alone) \\
+Thm~\ref{thm:gl2-t}(i) & Fixed $K_{23}$, $K_1$, $\GL_2$ $f$ & $(\frac{3}{4},\thetaG]$ & $N_f(\sigma,T)\ll_f T^{2(1-\sigma)}e^{o(\log T)}$ (RH alone) \\
+Thm~\ref{thm:gl2-t}(ii) & Fixed $K_{23}$, $K_1$, $\GL_2$ $f$ & $(\frac{3}{4},\thetaG]$ & $N_f(\sigma,T)\ll_{f,\sigma,\varepsilon} T^{\frac{4(1-\sigma)}{4\sigma-1}+\varepsilon}$ (beats DH \& Cossaboom) \\
+Thm~\ref{thm:arithmetic} & $\psi_K(x)$, $\mathfrak{p}_{\min}$ on $\mathcal{K}(k,\mathbf{s};X)$ & $(\frac{1}{2},\thetaG]$ & PIT to $D_K^{\frac{12}{d}-\varepsilon}$;\; $\Norm(\mathfrak{p}_{\min})\ll (\log D_K)^{2+\eta}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Subgroup Closure of \texorpdfstring{$\HERH$}{H\_F\textasciicircum ERH} and Proof of Proposition~\ref{prop:lindelof}}
+\label{sec:lindelof}
+% ==============================================================================
+
+We first verify the algebraic closure and unconditional ERH status of the subgroup $\HERH$ defined in \eqref{eq:HERH-def}.
+
+\begin{lemma}[Closure and unconditional GRH for $\HERH$]
+\label{lem:subgroup}
+Let $F$ be a totally real or CM number field of degree $d=[F:\QQ]$.
+\begin{enumerate}[(a)]
+\item The class of number fields that are totally real or CM is closed under composita and under passing to subfields. Consequently, $\HERH$ is a group under primitive multiplication $(\eta_1,\eta_2)\mapsto (\eta_1\eta_2)_{\prim}$ and inversion $\eta\mapsto\overline{\eta}$.
+\item Every $\eta\in\HERH$ unconditionally satisfies GRH: all nontrivial zeros of $L_F(s,\eta)$ lie on $\RePart s=\frac{1}{2}$.
+\item When $F=k$ is totally real, $\HERHk$ coincides with the set of all primitive finite-order Hecke characters of $k$ having uniform archimedean signature $(+1,\dots,+1)$ or $(-1,\dots,-1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Recall that a number field $L$ is totally real or CM if and only if complex conjugation $c$ on its Galois closure $\widetilde{L}\subset\CC$ lies in the center of $\Gal(\widetilde{L}/\QQ)$ (giving $c|_L=\mathrm{id}$ when $L$ is totally real, and giving a canonical order-$2$ automorphism $c|_L$ agreeing with complex conjugation under every embedding $L\hookrightarrow\CC$ when $L$ is CM). If $L_1, L_2$ both have central complex conjugation in their Galois closures, then $c$ acts centrally on $\widetilde{L_1}\widetilde{L_2}\supseteq\widetilde{L_1 L_2}$, so $L_1 L_2$ is totally real or CM; similarly, if $E\subseteq L$ then $c$ preserves $E$ because it commutes with $\Gal(\widetilde{L}/\QQ)$, so $E$ is totally real or CM. For any $\eta_1,\eta_2\in\HERH$, the splitting field of $(\eta_1\eta_2)_{\prim}$ lies inside $F_{\eta_1} F_{\eta_2}$, and $F_{\overline{\eta}}=F_\eta$, proving group closure.
+
+(b) Let $\eta\in\HERH$, with cyclic Galois group $G=\Gal(F_\eta/F)$ generated by the Artin image of $\eta$. By Artin--Hecke factorization,
+\[
+  \zeta_{F_\eta}(s) = \zeta_F(s) \prod_{\substack{\chi\in\widehat{G}\\ \chi\neq\mathbf{1}_F}} L_F(s,\chi).
+\]
+Since $F_\eta$ is totally real or CM, $\zeta_{F_\eta}(s)$ satisfies ERH by Axiom Math \cite{AxiomMath2026} and Baiying Liu \cite{Liu2026GRH} (and by Alp\"oge--Claude \cite{AlpogeClaude2026} when $F=\QQ$). Every factor $L_F(s,\chi)$ ($\chi\neq\mathbf{1}_F$) is entire and nonvanishing at $s=1$, while $\zeta_F(s)$ is holomorphic on $\CC\setminus\{1\}$ with a simple pole at $s=1$. Hence no factor can cancel a zero of $L_F(s,\eta)$ in $\RePart s > \frac{1}{2}$; by the functional equation, all nontrivial zeros of $L_F(s,\eta)$ satisfy $\RePart\rho=\frac{1}{2}$.
+
+(c) Suppose $F=k$ is totally real and $\eta$ is a primitive finite-order Hecke character of $k$. If $\mathbf{s}(\eta)=(+1,\dots,+1)$, every infinite place of $k$ splits completely in $F_\eta$, so $F_\eta$ is totally real. If $\mathbf{s}(\eta)=(-1,\dots,-1)$, every embedding $\tau:F_\eta\hookrightarrow\CC$ restricts to a real place $v$ of $k$, so $\tau^{-1}\circ c_\CC\circ\tau$ lies in $\Gal(F_\eta/k)$ and is mapped by the faithful character $\eta:\Gal(F_\eta/k)\hookrightarrow\CC^\times$ to $\eta_v(-1)=-1$; since a cyclic group has a unique element of order $2$, $\tau^{-1}\circ c_\CC\circ\tau$ is independent of $\tau$, so $F_\eta$ is CM. Conversely, if $F_\eta$ is totally real then every infinite place of $k$ splits ($\mathbf{s}(\eta)=+\mathbf{1}$), whereas if $F_\eta$ is CM then $k$ lies in the maximal totally real subfield $F_\eta^+$ and every infinite place of $k$ ramifies in $F_\eta$, forcing $\eta_v(-1)=-1$ for all $v\mid\infty$ ($\mathbf{s}(\eta)=-\mathbf{1}$).
+\end{proof}
+
+We now give a self-contained proof of Proposition~\ref{prop:lindelof}, adapting Soundararajan's explicit-formula method \cite[Lemma~1]{Soundararajan2009} to Hecke $L$-functions over $F$ with a clean integral-form cancellation at $\lambda=1$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:lindelof}]
+We begin with (ii). Let $\mathfrak{a}\subset\OO_F$ be an integral ideal with $\Norm(\mathfrak{a})\le Q^2$, and set $M:=Q^2+16\ge 16$ and $y:=\log M \ge \log 16 > 2.77$. Splitting the prime divisors $\mathfrak{p}\mid\mathfrak{a}$ at $\Norm(\mathfrak{p})\le y$ and $\Norm(\mathfrak{p})>y$, we obtain
+\[
+  \sum_{\mathfrak{p}\mid\mathfrak{a}} \log\bigl(1+\Norm(\mathfrak{p})^{-1/2}\bigr) \le \sum_{\Norm(\mathfrak{p})\le y} \Norm(\mathfrak{p})^{-1/2} + \sum_{\substack{\mathfrak{p}\mid\mathfrak{a}\\ \Norm(\mathfrak{p})>y}} y^{-1/2}.
+\]
+The first sum is bounded by $d\sum_{p\le y} p^{-1/2} \ll_F y^{1/2}/\log y$. For the second sum, $\prod_{\mathfrak{p}\mid\mathfrak{a},\,\Norm(\mathfrak{p})>y} \Norm(\mathfrak{p}) \le \Norm(\mathfrak{a})\le M$ implies that there are at most $\frac{\log M}{\log y}$ such prime ideals, contributing at most $\frac{\log M}{y^{1/2}\log y}$. Substituting $y=\log M$ yields $\ll_F \frac{\sqrt{\log M}}{\log\log M} \ll_F \frac{\sqrt{\log(Q+16)}}{\log\log(Q+16)}$, proving \eqref{eq:bad-euler}.
+
+We now prove (i). Let $\eta\in\HERH$ and $t\in\RR$, and write $A:=A(\eta,t)=D_F\Norm(\mathfrak{f}_\eta)(|t|+16)^d\ge 16$. If $L_F(\frac{1}{2}+it,\eta)=0$, then \eqref{eq:lindelof} is trivial. If $\eta=\mathbf{1}_F$ and $|t|\le 2$, then $\frac{1}{2}+it$ lies in a compact subset of $\CC\setminus\{1\}$, so $|\zeta_F(\frac{1}{2}+it)|\ll_F 1$. We therefore assume $L_F(\frac{1}{2}+it,\eta)\neq 0$ and that either $\eta\neq\mathbf{1}_F$ or $|t|>2$. Set $\delta_\eta:=1$ if $\eta=\mathbf{1}_F$ and $\delta_\eta:=0$ otherwise; whenever $\delta_\eta=1$, we have $|t|>2$, so $|\frac{1}{s-1}+\frac{1}{s}|\le \frac{2}{|t|}\le 1$ uniformly for all $\RePart s\ge\frac{1}{2}$.
+
+Let $\Lambda_F(s,\eta)=(D_F\Norm(\mathfrak{f}_\eta))^{s/2}\gamma_F(s,\eta)L_F(s,\eta)$ be the completed Hecke $L$-function, where $\gamma_F(s,\eta)$ is the standard product of $\Gamma_\RR(s+\kappa_v)$ ($\kappa_v\in\{0,1\}$) and $\Gamma_\CC(s)$ over the infinite places of $F$. By the Hadamard product formula \cite[Proposition~5.7(3)]{IwaniecKowalski2004} and Lemma~\ref{lem:subgroup}(b) (so every nontrivial zero satisfies $\rho=\frac{1}{2}+i\gamma$), for all $s=\sigma+it$ with $\sigma>\frac{1}{2}$,
+\begin{equation}\label{eq:hadamard}
+  -\RePart\frac{L_F'}{L_F}(s,\eta) = \frac{1}{2}\log(D_F\Norm(\mathfrak{f}_\eta)) + \RePart\frac{\gamma_F'}{\gamma_F}(s,\eta) + \delta_\eta\RePart\!\left(\frac{1}{s-1}+\frac{1}{s}\right) - F(\sigma,t),
+\end{equation}
+where
+\[
+  F(\sigma,t) := \sum_{\rho=\frac{1}{2}+i\gamma} \RePart\frac{1}{\sigma+it-\rho} = \sum_{\rho=\frac{1}{2}+i\gamma} \frac{\sigma-\frac{1}{2}}{(\sigma-\frac{1}{2})^2+(t-\gamma)^2} \ge 0.
+\]
+By Stirling's formula, for $\sigma\in[\frac{1}{2},2]$ and all $t\in\RR$,
+\begin{equation}\label{eq:stirling-logderiv}
+  \frac{1}{2}\log(D_F\Norm(\mathfrak{f}_\eta)) + \RePart\frac{\gamma_F'}{\gamma_F}(\sigma+it,\eta) + \delta_\eta\RePart\!\left(\frac{1}{\sigma-1+it}+\frac{1}{\sigma+it}\right) = \frac{1}{2}\log A + O_F(1).
+\end{equation}
+
+Let $x\ge e^2$ be a parameter to be chosen shortly, and set $\sigma_0 := \frac{1}{2}+\frac{1}{\log x} \in (\frac{1}{2},1]$.
+
+\emph{Step A (From $\frac{1}{2}$ to $\sigma_0$).} Integrating $-\RePart\frac{L_F'}{L_F}(\sigma+it,\eta)$ over $\sigma\in(\frac{1}{2},\sigma_0]$, dropping $-F(\sigma,t)\le 0$ in \eqref{eq:hadamard}, and applying \eqref{eq:stirling-logderiv} with $\sigma_0-\frac{1}{2}=\frac{1}{\log x}$ yields
+\begin{equation}\label{eq:stepA}
+  \log\left|L_F\!\left(\tfrac{1}{2}+it,\eta\right)\right| - \log\left|L_F(\sigma_0+it,\eta)\right| \le \frac{\log A}{2\log x} + O_F\!\left(\frac{1}{\log x}\right).
+\end{equation}
+
+\emph{Step B (Upper bound at $\sigma_0$).} For any $\sigma\ge\sigma_0$ and $s=\sigma+it$, define the finite Dirichlet sum
+\[
+  \Psi(s) := \sum_{\Norm(\mathfrak{n})\le x} \frac{\Lambda_F(\mathfrak{n})\eta(\mathfrak{n})}{\Norm(\mathfrak{n})^s} \log\frac{x}{\Norm(\mathfrak{n})} = \frac{1}{2\pi i}\int_{(2)} \left(-\frac{L_F'}{L_F}(s+u,\eta)\right)\frac{x^u}{u^2}\,du.
+\]
+Notice that because $\sigma\ge\sigma_0>\frac{1}{2}$ (and $|t|>2$ if $\delta_\eta=1$), $s=\sigma+it$ avoids all zeros and poles of $L_F(\cdot,\eta)$. Shifting the $u$-contour to $\RePart u = -\infty$ through a sequence of vertical lines avoiding the trivial zeros (exactly as in \cite[Lemma~1]{Soundararajan2009}) collects:
+\begin{itemize}
+\item the double pole at $u=0$, with residue $-\frac{L_F'}{L_F}(s,\eta)\log x - (\frac{L_F'}{L_F})'(s,\eta)$;
+\item the simple pole at $u=1-s$ (if $\delta_\eta=1$), with residue $+\frac{x^{1-s}}{(1-s)^2}$;
+\item the simple poles at $u=\rho-s$ (nontrivial zeros $\rho$) and $u=\rho_{\mathrm{triv}}-s$ (trivial zeros $\rho_{\mathrm{triv}}\in\ZZ_{\le 0}$, each of multiplicity at most $d$), with residues $-\frac{x^{\rho-s}}{(\rho-s)^2}$ and $-\frac{x^{\rho_{\mathrm{triv}}-s}}{(\rho_{\mathrm{triv}}-s)^2}$.
+\end{itemize}
+Thus, for every $\sigma\ge\sigma_0$,
+\begin{equation}\label{eq:selberg-pt}
+  -\frac{L_F'}{L_F}(s,\eta)\log x - \left(\frac{L_F'}{L_F}\right)'(s,\eta) = \Psi(s) - \delta_\eta\frac{x^{1-s}}{(1-s)^2} + \sum_{\rho}\frac{x^{\rho-s}}{(\rho-s)^2} + \sum_{\rho_{\mathrm{triv}}}\frac{x^{\rho_{\mathrm{triv}}-s}}{(\rho_{\mathrm{triv}}-s)^2}.
+\end{equation}
+We now integrate \eqref{eq:selberg-pt} with respect to $\sigma$ from $\sigma_0$ to $\infty$. On the left-hand side, since $\log L_F(\sigma+it,\eta)\to 0$ and $\frac{L_F'}{L_F}(\sigma+it,\eta)\to 0$ as $\sigma\to\infty$, the integral equals $(\log x)\log L_F(\sigma_0+it,\eta) + \frac{L_F'}{L_F}(\sigma_0+it,\eta)$. On the right-hand side, each term is absolutely integrable and summable:
+\begin{itemize}
+\item For the finite sum $\Psi(\sigma+it)$ (all terms have $\Norm(\mathfrak{n})\ge 2$),
+\begin{align*}
+  \frac{1}{\log x}\left|\int_{\sigma_0}^\infty \Psi(\sigma+it)\,d\sigma\right| &= \frac{1}{\log x}\left|\sum_{\Norm(\mathfrak{n})\le x} \frac{\Lambda_F(\mathfrak{n})\eta(\mathfrak{n})}{\Norm(\mathfrak{n})^{\sigma_0+it}\log\Norm(\mathfrak{n})}\log\frac{x}{\Norm(\mathfrak{n})}\right| \\
+  &\le \sum_{\Norm(\mathfrak{p}^k)\le x}\frac{1}{k\Norm(\mathfrak{p})^{k/2}} \ll_F \frac{x^{1/2}}{\log x}.
+\end{align*}
+\item For the pole term (only when $\delta_\eta=1$, where $|t|>2$),
+\[
+  \frac{1}{\log x}\int_{\sigma_0}^\infty \frac{x^{1-\sigma}}{(\sigma-1)^2+t^2}\,d\sigma \le \frac{1}{4\log x}\int_{\sigma_0}^\infty x^{1-\sigma}\,d\sigma = \frac{x^{1-\sigma_0}}{4(\log x)^2} \le \frac{x^{1/2}}{4(\log x)^2}.
+\]
+\item For the trivial zeros $\rho_{\mathrm{triv}}=-m$ ($m\ge 0$, multiplicity $\le d$), $|\rho_{\mathrm{triv}}-\sigma-it|\ge m+\frac{1}{2}$ yields
+\[
+  \frac{1}{\log x}\sum_{\rho_{\mathrm{triv}}}\int_{\sigma_0}^\infty \left|\frac{x^{\rho_{\mathrm{triv}}-\sigma-it}}{(\rho_{\mathrm{triv}}-\sigma-it)^2}\right|d\sigma \le \frac{d x^{-1/2}}{(\log x)^2}\sum_{m=0}^\infty \frac{1}{(m+\frac{1}{2})^2} \ll_F 1.
+\]
+\item For the nontrivial zeros $\rho=\frac{1}{2}+i\gamma$, since $(\sigma-\frac{1}{2})^2+(t-\gamma)^2\ge (\sigma_0-\frac{1}{2})^2+(t-\gamma)^2$ for $\sigma\ge\sigma_0$, Fubini--Tonelli gives
+\[
+  \sum_{\rho}\int_{\sigma_0}^\infty \left|\frac{x^{\rho-\sigma-it}}{(\rho-\sigma-it)^2}\right|d\sigma \le \sum_{\rho}\frac{1}{(\sigma_0-\frac{1}{2})^2+(t-\gamma)^2}\int_{\sigma_0}^\infty x^{\frac{1}{2}-\sigma}\,d\sigma = \frac{x^{\frac{1}{2}-\sigma_0}}{(\sigma_0-\frac{1}{2})\log x}\, F(\sigma_0,t).
+\]
+Because $\sigma_0-\frac{1}{2}=\frac{1}{\log x}$, we have $x^{\frac{1}{2}-\sigma_0}=e^{-1}$ and $(\sigma_0-\frac{1}{2})\log x = 1$, so dividing by $\log x$ bounds the nontrivial-zero contribution by $+\frac{e^{-1}}{\log x} F(\sigma_0,t)$.
+\end{itemize}
+Taking real parts of the integrated identity \eqref{eq:selberg-pt}, dividing by $\log x$, and inserting \eqref{eq:hadamard}--\eqref{eq:stirling-logderiv} for $-\frac{1}{\log x}\RePart\frac{L_F'}{L_F}(\sigma_0+it,\eta)$, we obtain
+\begin{align*}
+  \log\left|L_F(\sigma_0+it,\eta)\right| &\le -\frac{1}{\log x}\RePart\frac{L_F'}{L_F}(\sigma_0+it,\eta) + \frac{e^{-1}}{\log x} F(\sigma_0,t) + O_F\!\left(\frac{x^{1/2}}{\log x}\right) \\
+  &= \frac{\log A}{2\log x} + \frac{e^{-1}-1}{\log x} F(\sigma_0,t) + O_F\!\left(\frac{x^{1/2}}{\log x}\right).
+\end{align*}
+Since $e^{-1}-1 = -0.63212055\dots < 0$ and $F(\sigma_0,t)\ge 0$, the zero sum drops out with a strictly negative sign! Combining this with \eqref{eq:stepA} gives
+\[
+  \log\left|L_F\!\left(\tfrac{1}{2}+it,\eta\right)\right| \le \frac{\log A}{\log x} + O_F\!\left(\frac{x^{1/2}}{\log x}\right).
+\]
+Finally, choosing $x := (\log A)^2 + e^2$ gives $\log x \asymp \log\log A$ and $x^{1/2}\ll \log A$, yielding \eqref{eq:lindelof}.
+\end{proof}
+
+% ==============================================================================
+\section{CM-Coset Hal\'asz--Montgomery Inequality and Proof of Theorem~\ref{thm:master}}
+\label{sec:master}
+% ==============================================================================
+
+We now establish the two analytic engines behind Theorem~\ref{thm:master}: an $\ell^2$ Hal\'asz--Montgomery large-value inequality for CM-coset families (using the exponential weight $w(y)=ye^{-y}$ to achieve super-polynomial pole suppression) and a discrete second-moment bound via the approximate functional equation. Throughout this section, $F$ is a fixed totally real or CM field of degree $d=[F:\QQ]$, $Q\ge 1$, $T\ge 2$, and we set
+\[
+  L := \log(QT+16) \ge \log 18 > 2.89.
+\]
+
+\begin{lemma}[CM-coset Hal\'asz--Montgomery $\ell^2$ inequality]
+\label{lem:hm}
+Let $\mathcal{S}$ be a finite set of primitive finite-order Hecke characters of $F$ with $\Norm(\mathfrak{f}_\psi)\le Q$ satisfying the CM-coset collapse property \eqref{eq:coset-collapse}. Let $\{(\psi_r, t_r)\}_{r=1}^R$ be pairs with $\psi_r\in\mathcal{S}$ and $t_r\in\RR$ such that:
+\begin{enumerate}[(a)]
+\item $|t_r - t_k| \le 2T + 4L^2$ for all $1\le r,k\le R$, and
+\item $|t_r - t_k| \ge 2L^2 + 1$ whenever $r\neq k$ and $\psi_r=\psi_k$.
+\end{enumerate}
+Let $N\ge 2$ satisfy $\log N \le A_0 L$ for a fixed constant $A_0=A_0(F)>0$. Then there exists a constant $C_1'=C_1'(F,A_0)>0$ such that for all complex numbers $\{b(\mathfrak{n})\}$ supported on integral ideals $\mathfrak{n}\subset\OO_F$ with $\frac{N}{2}<\Norm(\mathfrak{n})\le 2N$,
+\begin{equation}\label{eq:hm}
+  \sum_{r=1}^R \left|\sum_{\frac{N}{2}<\Norm(\mathfrak{n})\le 2N} b(\mathfrak{n})\psi_r(\mathfrak{n})\Norm(\mathfrak{n})^{-it_r}\right|^2 \ll_{F,A_0} \bigl(N + R N^{1/2}\mathcal{E}_1\bigr) \sum_{\frac{N}{2}<\Norm(\mathfrak{n})\le 2N} |b(\mathfrak{n})|^2,
+\end{equation}
+where $\mathcal{E}_1 := \exp\!\left(C_1'\frac{L}{\log L}\right)$.
+\end{lemma}
+
+\begin{proof}
+Define the positive weight $w(y):=y e^{-y}$ for $y>0$. On $y\in[\frac{1}{2},2]$, $w(y)$ is concave on $[\frac{1}{2},2]$ (or directly $w'(y)=(1-y)e^{-y}$ vanishes at $y=1$), so its minimum occurs at the endpoint $y=2$:
+\[
+  \min_{y\in[1/2,2]} w(y) = 2e^{-2} = 0.2706705\dots > \frac{1}{4}.
+\]
+By the Hal\'asz--Montgomery duality lemma (\cite[Lemma~1.7]{Montgomery1971}, \cite[Lemma~9.2]{IwaniecKowalski2004}) applied to the Hermitian Gram matrix $S(r,k) := \sum_{\mathfrak{n}} w(\Norm(\mathfrak{n})/N)(\psi_r\overline{\psi_k})(\mathfrak{n})\Norm(\mathfrak{n})^{-i(t_r-t_k)}$, since $w(\Norm(\mathfrak{n})/N)^{-1} < 4$ on the support of $b$, it suffices to prove that for every fixed $r\in\{1,\dots,R\}$,
+\begin{equation}\label{eq:hm-row}
+  \sum_{k=1}^R |S(r,k)| \ll_{F,A_0} N + R N^{1/2}\mathcal{E}_1.
+\end{equation}
+Since $w(y)=ye^{-y}=\frac{1}{2\pi i}\int_{(2)}\Gamma(u+1)y^{-u}\,du$, Mellin inversion gives
+\[
+  S(r,k) = \frac{1}{2\pi i}\int_{(2)} L_F\!\bigl(u + i(t_r-t_k),\,\psi_r\overline{\psi_k}\bigr)\Gamma(u+1) N^u\,du.
+\]
+We shift the contour to $\RePart u=\frac{1}{2}$ (note that $\Gamma(u+1)$ is holomorphic on $\RePart u > -1$) in three cases:
+
+\emph{Case 1: Diagonal ($k=r$).} Here $\psi_r\overline{\psi_r}=\mathbf{1}_{\mathfrak{f}_{\psi_r}}$ and $t_r-t_k=0$. Shifting to $\RePart u=\frac{1}{2}$ crosses a single simple pole at $u=1$, whose residue is
+\[
+  \Gamma(2)\, N \Res_{s=1}\zeta_F(s)\prod_{\mathfrak{p}\mid\mathfrak{f}_{\psi_r}}\bigl(1-\Norm(\mathfrak{p})^{-1}\bigr) \ll_F N.
+\]
+On $\RePart u=\frac{1}{2}$, write $u=\frac{1}{2}+iv$; Proposition~\ref{prop:lindelof}(i)--(ii) applied to $\mathbf{1}_F\in\HERH$ and $\mathfrak{a}=\mathfrak{f}_{\psi_r}$ (with $|\Gamma(\frac{3}{2}+iv)|\ll (1+|v|)e^{-\frac{\pi}{2}|v|}$) yields $|S(r,r)|\ll_F N + N^{1/2}\mathcal{E}_1$.
+
+\emph{Case 2: Off-diagonal same character ($k\neq r$, $\psi_k=\psi_r$).} Again $\psi_r\overline{\psi_k}=\mathbf{1}_{\mathfrak{f}_{\psi_r}}$, and by hypothesis (b) we have $|t_r-t_k|\ge 2L^2+1$. Shifting to $\RePart u=\frac{1}{2}$ crosses the simple pole at $u=1-i(t_r-t_k)$, whose residue satisfies
+\begin{align*}
+  \left|\Res_{u=1-i(t_r-t_k)}\right| &\ll_F N\bigl|\Gamma(2-i(t_r-t_k))\bigr| \ll_F N\bigl(1+|t_r-t_k|\bigr)^{3/2} e^{-\frac{\pi}{2}|t_r-t_k|} \\
+  &\ll_F e^{A_0 L} (T+L^2)^{3/2} e^{-\pi L^2} \ll_{F,A_0} 1.
+\end{align*}
+(Here the exponential decay $e^{-\pi L^2}$ of $\Gamma(u+1)$ completely crushes $N\le e^{A_0 L}$ and $(T+L^2)^{3/2}$.) On $\RePart u=\frac{1}{2}$, we have $|t_r-t_k+v|\le 2T+4L^2+|v|\ll (T+16)(1+|v|)$, so Proposition~\ref{prop:lindelof} gives
+\[
+  \left|L_F\!\left(\tfrac{1}{2}+i(t_r-t_k+v),\,\mathbf{1}_{\mathfrak{f}_{\psi_r}}\right)\right| \ll_F \exp\!\left(C_F''\frac{L+\log(|v|+16)}{\log(L+\log(|v|+16))}\right).
+\]
+Integrating against $|\Gamma(\frac{3}{2}+iv)|\ll (1+|v|)e^{-\frac{\pi}{2}|v|}$ (splitting at $|v|\le e^L$ and $|v|>e^L$, where the tail is $O_F(1)$) yields $|S(r,k)|\ll_{F,A_0} N^{1/2}\mathcal{E}_1$.
+
+\emph{Case 3: Off-diagonal distinct characters ($\psi_k\neq\psi_r$).} Since $\psi_r$ and $\psi_k$ are distinct primitive characters, $\eta_{r,k}:=(\psi_r\overline{\psi_k})_{\prim}$ is nontrivial, and by the CM-coset collapse hypothesis \eqref{eq:coset-collapse}, $\eta_{r,k}\in\HERH$ with conductor $\mathfrak{f}_{\eta_{r,k}}\mid\mathfrak{f}_{\psi_r}\mathfrak{f}_{\psi_k}$ (hence $\Norm(\mathfrak{f}_{\eta_{r,k}})\le Q^2$). Moreover,
+\[
+  L_F(s,\psi_r\overline{\psi_k}) = L_F(s,\eta_{r,k}) \prod_{\substack{\mathfrak{p}\mid\mathfrak{f}_{\psi_r}\mathfrak{f}_{\psi_k}\\ \mathfrak{p}\nmid\mathfrak{f}_{\eta_{r,k}}}} \bigl(1-\eta_{r,k}(\mathfrak{p})\Norm(\mathfrak{p})^{-s}\bigr)
+\]
+is \emph{entire}, so shifting $\RePart u=2$ to $\RePart u=\frac{1}{2}$ encounters \emph{no pole at all}. Applying Proposition~\ref{prop:lindelof}(i)--(ii) with $\Norm(\mathfrak{f}_{\eta_{r,k}})\le Q^2$ and $\Norm(\mathfrak{f}_{\psi_r}\mathfrak{f}_{\psi_k})\le Q^2$, and integrating over $v\in\RR$ against $|\Gamma(\frac{3}{2}+iv)|$ as in Case~2, yields $|S(r,k)|\ll_{F,A_0} N^{1/2}\mathcal{E}_1$.
+
+Summing Cases 1--3 over $k=1,\dots,R$ proves \eqref{eq:hm-row} and hence \eqref{eq:hm}.
+\end{proof}
+
+\begin{lemma}[Discrete CM-coset second moment]
+\label{lem:second-moment}
+Under the hypotheses of Lemma~\ref{lem:hm}, assume further that $\mathbf{1}_F\notin\mathcal{S}$ and $|t_r|\le T+L^2$ for all $1\le r\le R$. Set
+\begin{equation}\label{eq:Z-def}
+  Z := C_F^*\, Q^{1/2}\bigl(T+L^2+16\bigr)^{d/2} e^{3\sqrt{(d+10)L}},
+\end{equation}
+where $C_F^*=C_F^*(F)\ge 1$ is sufficiently large. Then
+\begin{equation}\label{eq:second-moment}
+  \sum_{r=1}^R \left|L_F\!\left(\tfrac{1}{2}+it_r,\psi_r\right)\right|^2 \ll_F L(\log L)^2 \bigl(Z + R Z^{1/2}\mathcal{E}_1\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since each $\psi_r\in\mathcal{S}$ is primitive and nontrivial, the approximate functional equation \cite[Theorem~5.3]{IwaniecKowalski2004} with $G(u)=e^{u^2}$ gives
+\begin{equation}\label{eq:afe}
+  L_F\!\left(\tfrac{1}{2}+it_r,\psi_r\right) = \sum_{\mathfrak{n}} \frac{\psi_r(\mathfrak{n})}{\Norm(\mathfrak{n})^{1/2+it_r}} V_{\psi_r,t_r}\!\left(\frac{\Norm(\mathfrak{n})}{q_r^{1/2}}\right) + \varepsilon_r \sum_{\mathfrak{n}} \frac{\overline{\psi_r}(\mathfrak{n})}{\Norm(\mathfrak{n})^{1/2-it_r}} \widetilde{V}_{\psi_r,t_r}\!\left(\frac{\Norm(\mathfrak{n})}{q_r^{1/2}}\right),
+\end{equation}
+where $q_r := D_F\Norm(\mathfrak{f}_{\psi_r})\le D_F Q$, $|\varepsilon_r|=1$, and
+\[
+  V_{\psi,t}(y) = \frac{1}{2\pi i}\int_{(c)} y^{-u} e^{u^2} \frac{\gamma_F(\frac{1}{2}+it+u,\psi)}{\gamma_F(\frac{1}{2}+it,\psi)} \frac{du}{u} \qquad (c>0),
+\]
+with $\widetilde{V}_{\psi,t}$ defined identically using $\overline{\psi}$ and $-t$. Note that $\overline{\mathcal{S}}:=\{\overline{\psi}:\psi\in\mathcal{S}\}$ also satisfies \eqref{eq:coset-collapse} and $\{-t_r\}$ has identical pairwise differences, so it suffices to bound the first sum in \eqref{eq:afe}.
+
+\emph{Tail truncation ($\Norm(\mathfrak{n})>Z$).} Choose $c := \sqrt{(d+10)L} + 1$. By Stirling's formula, for $u=c+iw$ and $|t|\le T+L^2$,
+\[
+  \left|\frac{\gamma_F(\frac{1}{2}+it+c+iw,\psi)}{\gamma_F(\frac{1}{2}+it,\psi)}\right| \ll_F \bigl(C_F^\dagger(T+L^2+c+|w|)\bigr)^{dc/2} e^{\frac{\pi d}{4}|w|}.
+\]
+Since $\int_{-\infty}^\infty (1+|w|)^{dc/2} e^{\frac{\pi d}{4}|w|-w^2}\,dw \ll_F e^{O_F(c\log c)} \ll_F e^{c^2}$ and $y=\Norm(\mathfrak{n})/q_r^{1/2} \ge \Norm(\mathfrak{n})/\sqrt{D_F Q}$, choosing $C_F^*$ sufficiently large in \eqref{eq:Z-def} ensures that for all $\Norm(\mathfrak{n})>Z$,
+\[
+  \left|V_{\psi_r,t_r}\!\left(\frac{\Norm(\mathfrak{n})}{q_r^{1/2}}\right)\right| \ll_F \left(\frac{Z}{\Norm(\mathfrak{n})}\right)^c e^{-c^2} \le \left(\frac{Z}{\Norm(\mathfrak{n})}\right) e^{-(d+10)L}.
+\]
+Summing $\Norm(\mathfrak{n})^{-1/2}|V|$ over $\Norm(\mathfrak{n})>Z$ gives $\ll_F Z^{1/2} e^{-(d+10)L} \ll_F (QT+16)^{-5}$.
+
+\emph{Main sum ($\Norm(\mathfrak{n})\le Z$).} Shift the contour in $V_{\psi_r,t_r}$ to $\RePart u = \frac{1}{L}$ (crossing no poles):
+\begin{align*}
+  &\sum_{\Norm(\mathfrak{n})\le Z} \frac{\psi_r(\mathfrak{n})}{\Norm(\mathfrak{n})^{1/2+it_r}} V_{\psi_r,t_r}\!\left(\frac{\Norm(\mathfrak{n})}{q_r^{1/2}}\right) \\
+  &\qquad = \frac{1}{2\pi i}\int_{(1/L)} q_r^{u/2} e^{u^2}\frac{\gamma_F(\frac{1}{2}+it_r+u,\psi_r)}{\gamma_F(\frac{1}{2}+it_r,\psi_r)} \left(\sum_{\Norm(\mathfrak{n})\le Z}\frac{\psi_r(\mathfrak{n})}{\Norm(\mathfrak{n})^{\frac{1}{2}+u+it_r}}\right)\frac{du}{u}.
+\end{align*}
+Write $u=\frac{1}{L}+iw$. Then $|q_r^{u/2}|\ll_F Q^{1/(2L)}\ll_F 1$, and by Stirling's formula together with the elementary ratio inequality $\frac{1}{1+|w|}\le \frac{1+|t_r+w|}{1+|t_r|}\le 1+|w|$,
+\[
+  \left|\frac{\gamma_F(\frac{1}{2}+\frac{1}{L}+i(t_r+w),\psi_r)}{\gamma_F(\frac{1}{2}+it_r,\psi_r)}\right| \ll_F (1+|t_r|)^{\frac{d}{2L}} (1+|w|)^d e^{\frac{\pi d}{4}|w|} \ll_F (1+|w|)^d e^{\frac{\pi d}{4}|w|},
+\]
+since $(1+|t_r|)^{1/L}\le (T+L^2+1)^{1/L}\ll 1$. Define the integrable weight $W(w):=\frac{(1+|w|)^d e^{\frac{\pi d}{4}|w|-w^2}}{\sqrt{L^{-2}+w^2}}$, which satisfies $\int_{-\infty}^\infty W(w)\,dw \ll_F \operatorname{arsinh}(L)+1 \ll_F \log L$. By Cauchy--Schwarz in $w$,
+\[
+  \sum_{r=1}^R \left|\sum_{\Norm(\mathfrak{n})\le Z} \frac{\psi_r(\mathfrak{n})}{\Norm(\mathfrak{n})^{1/2+it_r}} V_{\psi_r,t_r}\!\left(\frac{\Norm(\mathfrak{n})}{q_r^{1/2}}\right)\right|^2 \ll_F (\log L) \int_{-\infty}^\infty W(w) \sum_{r=1}^R \left|\sum_{\Norm(\mathfrak{n})\le Z}\frac{\psi_r(\mathfrak{n})}{\Norm(\mathfrak{n})^{\frac{1}{2}+\frac{1}{L}+i(t_r+w)}}\right|^2 dw.
+\]
+For each fixed $w\in\RR$, the shifted frequencies $\tilde{t}_r := t_r + w$ have the \emph{exact same} pairwise differences $\tilde{t}_r - \tilde{t}_k = t_r - t_k$, so Lemma~\ref{lem:hm} applies uniformly in $w$! Splitting $1\le\Norm(\mathfrak{n})\le Z$ into the single ideal $\mathfrak{n}=\OO_F$ (contributing $R$) and $O_F(L)$ dyadic blocks $\frac{N}{2}<\Norm(\mathfrak{n})\le N$ ($2\le N\le 2Z$, noting $\log Z \ll_F L$), Cauchy--Schwarz across the blocks and Lemma~\ref{lem:hm} with $b(\mathfrak{n})=\Norm(\mathfrak{n})^{-1/2-1/L}$ (so $\sum_{\frac{N}{2}<\Norm(\mathfrak{n})\le N}|b(\mathfrak{n})|^2\ll_F 1$) give
+\[
+  \sum_{r=1}^R \left|\sum_{\Norm(\mathfrak{n})\le Z}\frac{\psi_r(\mathfrak{n})}{\Norm(\mathfrak{n})^{\frac{1}{2}+\frac{1}{L}+i(t_r+w)}}\right|^2 \ll_F L\left(R + \sum_{\substack{N=2^j\\ 2\le N\le 2Z}} (N + R N^{1/2}\mathcal{E}_1)\right) \ll_F L\bigl(Z + R Z^{1/2}\mathcal{E}_1\bigr).
+\]
+Integrating against $W(w)\,dw$ multiplies by another factor of $\log L$, and combining with the tail error $O_F(R(QT+16)^{-10})$ yields \eqref{eq:second-moment}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+If $\mathbf{1}_F\in\mathcal{S}$, then $N_F(\sigma,T;\mathbf{1}_F)=0$ by Lemma~\ref{lem:subgroup}(b), so we remove $\mathbf{1}_F$ from $\mathcal{S}$. Let $L:=\log(QT+16)$. We may assume $L\ge L_0(F)$ is sufficiently large, else the theorem holds trivially by adjusting the implied constant.
+
+First observe that for every integral ideal $\mathfrak{q}\subset\OO_F$ with $\Norm(\mathfrak{q})\le Q$, $|\Cl_F^+(\mathfrak{q})|\le 2^d h_F \Norm(\mathfrak{q})\ll_F Q$, so $|\mathcal{S}|\ll_F Q^2$. By the Riemann--von Mangoldt formula \cite[Theorem~5.8]{IwaniecKowalski2004}, $N_F(\sigma,T;\psi)\ll_F T L$ for each $\psi\in\mathcal{S}$, yielding the trivial bound
+\[
+  \sum_{\psi\in\mathcal{S}} N_F(\sigma,T;\psi) \ll_F Q^2 T L \ll_F (QT+16)^4 = e^{4L}.
+\]
+Let $C_2=C_2(F)\ge 10$ be a large constant to be fixed below. If $\sigma-\frac{3}{4}\le \frac{C_2}{\log L}$, then $\frac{4C_2}{\sigma-3/4}\frac{L}{\log L}\ge 4L$, so the trivial bound $e^{4L}$ already implies \eqref{eq:master-zd} (for $C_F\ge 4C_2$). We therefore assume $\sigma-\frac{3}{4}>\frac{C_2}{\log L}$ and define
+\begin{equation}\label{eq:X-choice}
+  X := \exp\!\left(\frac{C_2}{\sigma-3/4}\frac{L}{\log L}\right).
+\end{equation}
+Notice that $\sigma-\frac{3}{4}>\frac{C_2}{\log L}$ guarantees $2\le X \le e^L = QT+16$. Let $Z$ be as in \eqref{eq:Z-def}, and set
+\begin{equation}\label{eq:Y-choice}
+  Y := Z X^2 \mathcal{E}_2, \qquad \mathcal{E}_2 := \exp\!\left(C_3\frac{L}{\log L}\right),
+\end{equation}
+with $C_3=C_3(F)$ chosen large enough below. Note that $Y\ge X\ge 2$ and $\log Y \ll_F L$ (since $\log Z\ll_F L$, $\log X\le L$, and $\log\mathcal{E}_2\ll_F L$).
+
+\emph{Zero detection.} For each $\psi\in\mathcal{S}$, define the mollifier $M_\psi(s):=\sum_{\Norm(\mathfrak{n})\le X}\mu_F(\mathfrak{n})\psi(\mathfrak{n})\Norm(\mathfrak{n})^{-s}$, so that
+\[
+  L_F(s,\psi)M_\psi(s) = 1 + \sum_{\Norm(\mathfrak{n})>X} a_F(\mathfrak{n})\psi(\mathfrak{n})\Norm(\mathfrak{n})^{-s} \qquad (\RePart s>1),
+\]
+where $|a_F(\mathfrak{n})|\le \tau_F(\mathfrak{n})$. For any zero $\rho=\beta+i\gamma$ of $L_F(s,\psi)$ with $\beta\ge\sigma$ and $|\gamma|\le T$, Mellin inversion of $e^{-u}$ gives
+\[
+  e^{-1/Y} + \sum_{\Norm(\mathfrak{n})>X} a_F(\mathfrak{n})\psi(\mathfrak{n})\Norm(\mathfrak{n})^{-\rho} e^{-\Norm(\mathfrak{n})/Y} = \frac{1}{2\pi i}\int_{(2)} L_F(\rho+w,\psi) M_\psi(\rho+w) Y^w \Gamma(w)\,dw.
+\]
+Shift the contour to $\RePart w=\frac{1}{2}-\beta$. Because $\psi\neq\mathbf{1}_F$, $L_F(\cdot,\psi)$ is entire, and its zero at $\rho$ cancels the simple pole of $\Gamma(w)$ at $w=0$, so no pole is crossed. On the left, the tail $\Norm(\mathfrak{n})>Y L^2$ is $\ll_F e^{-L^2/2}\le \frac{1}{10}$. On the right, for $\RePart w=\frac{1}{2}-\beta$ and $|\ImPart w|>L^2$, the convexity bound $|L_F(\frac{1}{2}+i(\gamma+v),\psi)|\ll_F (Q(T+|v|+2)^d)^{1/2}$, the bound $|M_\psi(\frac{1}{2}+i(\gamma+v))|\ll_F X^{1/2}\le (QT+16)^{1/2}$, and $|\Gamma(\frac{1}{2}-\beta+iv)|\ll e^{-\frac{\pi}{2}|v|}$ (since $\frac{1}{2}-\beta\in[-\frac{1}{2},-\frac{1}{4}]$ stays bounded away from the poles of $\Gamma$) make the tail $|v|>L^2$ bounded by $\ll_F (QT+16)^{d+2} e^{-\frac{\pi}{2}L^2}\le \frac{1}{10}$. Since $e^{-1/Y}\ge\frac{9}{10}$, every zero $\rho=\beta+i\gamma$ satisfies at least one of:
+\begin{align}
+  &\text{(Type I)} & &\left|\sum_{X<\Norm(\mathfrak{n})\le Y L^2} a_F(\mathfrak{n})\psi(\mathfrak{n})\Norm(\mathfrak{n})^{-\rho} e^{-\Norm(\mathfrak{n})/Y}\right| \ge \frac{1}{4}, \label{eq:type1-det}\\
+  &\text{(Type II)} & &\left|\frac{1}{2\pi i}\int_{\substack{\RePart w=\frac{1}{2}-\beta\\ |\ImPart w|\le L^2}} L_F(\rho+w,\psi) M_\psi(\rho+w) Y^w \Gamma(w)\,dw\right| \ge \frac{1}{4}. \label{eq:type2-det}
+\end{align}
+
+\emph{Spacing reduction.} Because each $L_F(s,\psi)$ has $O_F(L)$ zeros in any unit vertical strip of $[-T,T]$, partitioning $[-T,T]$ into unit intervals and taking congruence classes modulo $\lceil 4L^2+2\rceil$ decomposes all counted zeros into $O_F(L^3)$ subsets $\mathcal{R}$ such that distinct pairs $(\psi_r,\rho_r),(\psi_k,\rho_k)\in\mathcal{R}$ with $\psi_r=\psi_k$ satisfy $|\gamma_r-\gamma_k|\ge 4L^2+1$. Fix one such subset $\mathcal{R}=\mathcal{R}_1\cup\mathcal{R}_2$ (Type~I and Type~II zeros, of sizes $R_1=|\mathcal{R}_1|$ and $R_2=|\mathcal{R}_2|$).
+
+\emph{Bounding $R_1$ (Type~I).} Split $X<\Norm(\mathfrak{n})\le Y L^2$ into $O_F(L)$ dyadic blocks $(N,2N]$. By pigeonhole, some block $(N,2N]$ with $X\le N\le Y L^2$ contains a subset $\mathcal{R}_1'\subseteq\mathcal{R}_1$ of size $R_1'\gg_F R_1/L$ on which
+\[
+  \left|\sum_{N<\Norm(\mathfrak{n})\le 2N} a_F(\mathfrak{n})\psi_r(\mathfrak{n})\Norm(\mathfrak{n})^{-\beta_r-i\gamma_r} e^{-\Norm(\mathfrak{n})/Y}\right| \ge \frac{1}{C_0 L}.
+\]
+To remove the $r$-dependent real part $\beta_r\in[\sigma,1]$, set $\delta_r:=\beta_r-\sigma\in[0,\frac{1}{4}]$ and write $\Norm(\mathfrak{n})^{-\beta_r} = N^{-\delta_r}\Norm(\mathfrak{n})^{-\sigma}(\Norm(\mathfrak{n})/N)^{-\delta_r}$; for $1<\Norm(\mathfrak{n})/N\le 2$,
+\[
+  \left(\frac{\Norm(\mathfrak{n})}{N}\right)^{-\delta_r} = \sum_{j=0}^\infty \frac{(-\delta_r)^j}{j!}\left(\log\frac{\Norm(\mathfrak{n})}{N}\right)^j.
+\]
+Since $|\frac{(-\delta_r)^j}{j!}|\le \frac{1}{2^j j!}$ and $\sum_{j=0}^\infty \frac{1}{2^j j!}=e^{1/2}<2$, Cauchy--Schwarz in $j$ gives
+\begin{align*}
+  &\left|\sum_{N<\Norm(\mathfrak{n})\le 2N} b(\mathfrak{n})\psi_r(\mathfrak{n})\Norm(\mathfrak{n})^{-\delta_r-i\gamma_r}\right|^2 \\
+  &\qquad \le e^{1/2}\sum_{j=0}^\infty \frac{1}{2^j j!}\left|\sum_{N<\Norm(\mathfrak{n})\le 2N} b(\mathfrak{n})\!\left(\log\frac{\Norm(\mathfrak{n})}{N}\right)^j \psi_r(\mathfrak{n})\Norm(\mathfrak{n})^{-i\gamma_r}\right|^2,
+\end{align*}
+where $b(\mathfrak{n}):=a_F(\mathfrak{n})\Norm(\mathfrak{n})^{-\sigma} e^{-\Norm(\mathfrak{n})/Y}$. Note that $0\le (\log(\Norm(\mathfrak{n})/N))^j \le (\log 2)^j \le 1$, and
+\[
+  \sum_{N<\Norm(\mathfrak{n})\le 2N} |b(\mathfrak{n})|^2 \le e^{-2N/Y} N^{-2\sigma} \sum_{\Norm(\mathfrak{n})\le 2N} \tau_F(\mathfrak{n})^2 \ll_F e^{-2N/Y} N^{1-2\sigma} L^3
+\]
+(using $\sum_{\mathfrak{n}}\tau_F(\mathfrak{n})^2\Norm(\mathfrak{n})^{-s}=\zeta_F(s)^4/\zeta_F(2s)$). Applying Lemma~\ref{lem:hm} to each $j\ge 0$ and summing over $r\in\mathcal{R}_1'$ and $j\ge 0$ yields
+\[
+  \frac{R_1}{L^3} \ll_F \bigl(N + R_1 N^{1/2}\mathcal{E}_1\bigr) e^{-2N/Y} N^{1-2\sigma} L^3,
+\]
+i.e.,
+\[
+  R_1 \le C_F^{(1)} L^6 N^{2-2\sigma} e^{-2N/Y} + C_F^{(1)} L^6 N^{\frac{3}{2}-2\sigma}\mathcal{E}_1\cdot R_1.
+\]
+Since $N\ge X$ and $2\sigma-\frac{3}{2}=2(\sigma-\frac{3}{4})>0$, choosing $C_2=C_2(F)$ in \eqref{eq:X-choice} sufficiently large ensures $C_F^{(1)} L^6 X^{-2(\sigma-3/4)}\mathcal{E}_1 \le \frac{1}{2}$. Moreover, for $0\le 2-2\sigma\le\frac{1}{2}$, $\max_{u>0} u^{2-2\sigma}e^{-2u/Y}\le Y^{2(1-\sigma)}$. Absorbing the $R_1$ term therefore gives
+\begin{equation}\label{eq:R1-bound}
+  R_1 \ll_F L^6 Y^{2(1-\sigma)}.
+\end{equation}
+
+\emph{Bounding $R_2$ (Type~II).} For each $r\in\mathcal{R}_2$, we have $\frac{1}{2}-\beta_r\in[-\frac{1}{2},-\frac{1}{4}]$, so $|\Gamma(\frac{1}{2}-\beta_r+iv)|\ll e^{-\frac{\pi}{2}|v|}$, $Y^{\frac{1}{2}-\beta_r}\le Y^{\frac{1}{2}-\sigma}$, and $|M_{\psi_r}(\frac{1}{2}+i(\gamma_r+v))|\ll_F X^{1/2}$. Applying Cauchy--Schwarz in $v\in[-L^2,L^2]$ with weight $e^{-\frac{\pi}{2}|v|}$ to \eqref{eq:type2-det} and summing over $r\in\mathcal{R}_2$ gives
+\[
+  R_2 \ll_F Y^{1-2\sigma} X \int_{-L^2}^{L^2} \left(\sum_{r\in\mathcal{R}_2}\left|L_F\!\left(\tfrac{1}{2}+i(\gamma_r+v),\psi_r\right)\right|^2\right) e^{-\frac{\pi}{2}|v|}\,dv.
+\]
+For every fixed $v\in[-L^2,L^2]$, the shifted ordinates $t_r:=\gamma_r+v$ satisfy $|t_r|\le T+L^2$ and $|t_r-t_k|=|\gamma_r-\gamma_k|\ge 4L^2+1$ when $\psi_r=\psi_k$, $r\neq k$. Lemma~\ref{lem:second-moment} therefore applies uniformly in $v$, yielding
+\[
+  R_2 \le C_F^{(2)} Y^{1-2\sigma} X L(\log L)^2 \bigl(Z + R_2 Z^{1/2}\mathcal{E}_1\bigr).
+\]
+Substitute $Y = Z X^2 \mathcal{E}_2$ from \eqref{eq:Y-choice}. Since $\sigma>\frac{3}{4}$ implies $2\sigma-1>\frac{1}{2}$, $\frac{3}{2}-2\sigma<0$, and $3-4\sigma<0$, the coefficient of $R_2$ on the right-hand side is
+\[
+  C_F^{(2)} L(\log L)^2 \mathcal{E}_1 \cdot Z^{\frac{3}{2}-2\sigma} X^{3-4\sigma} \mathcal{E}_2^{-(2\sigma-1)} \le C_F^{(2)} L(\log L)^2 \mathcal{E}_1 \mathcal{E}_2^{-1/2} \le \frac{1}{2}
+\]
+for $C_3=C_3(F)$ sufficiently large! Absorbing this term gives
+\begin{equation}\label{eq:R2-bound}
+  R_2 \ll_F Y^{1-2\sigma} X L(\log L)^2 Z = Z^{2(1-\sigma)} X^{3-4\sigma} \mathcal{E}_2^{1-2\sigma} L(\log L)^2 \le Z^{2(1-\sigma)} L(\log L)^2.
+\end{equation}
+
+\emph{Conclusion.} Inserting $Y=Z X^2\mathcal{E}_2$ into \eqref{eq:R1-bound} (noting $2(1-\sigma)\le\frac{1}{2}$, so $(X^2\mathcal{E}_2)^{2(1-\sigma)}\le X\mathcal{E}_2^{1/2}$), combining with \eqref{eq:R2-bound}, and multiplying by $O_F(L^3)$ from the spacing partition, we obtain
+\[
+  \sum_{\psi\in\mathcal{S}} N_F(\sigma,T;\psi) \ll_F L^9 Z^{2(1-\sigma)} X \mathcal{E}_2^{1/2} \ll_F \bigl(Q^{1/2} T^{d/2}\bigr)^{2(1-\sigma)} \exp\!\left(\frac{C_F}{\sigma-3/4}\frac{L}{\log L}\right),
+\]
+since $(T+L^2+16)^{d/2}\ll_F T^{d/2} L^d$ and $e^{3\sqrt{(d+10)L}}\ll_F \exp(O_F(L/\log L))$.
+\end{proof}
+
+% ==============================================================================
+\section{Signature-Squaring, Family Cardinalities, and Proof of Theorem~\ref{thm:mixed}}
+\label{sec:mixed}
+% ==============================================================================
+
+We now apply Theorem~\ref{thm:master} to mixed-signature extensions over a totally real field $k$ of degree $d\ge 2$, and then establish the lower-half bound \eqref{eq:mixed-lower} via the Goldmakher--Louvel quadratic large sieve \cite{GoldmakherLouvel2013}.
+
+\begin{lemma}[Structure and cardinality of $\mathcal{K}(k,\mathbf{s};X)$]
+\label{lem:K-card}
+Let $k$ be a totally real number field of degree $d\ge 2$ and $\mathbf{s}\in\{\pm 1\}^d\setminus\{+\mathbf{1},-\mathbf{1}\}$ a mixed signature with $m_+\ge 1$ positive and $m_-\ge 1$ negative entries.
+\begin{enumerate}[(a)]
+\item Every $K\in\mathcal{K}(k,\mathbf{s};X)$ has degree $2d$ and signature $(r_1(K),r_2(K))=(2m_+,m_-)$, so $r_1(K)\ge 2$ and $r_2(K)\ge 1$; hence $K$ is neither totally real nor CM. When $d=2$, every $K\in\mathcal{K}(k,\mathbf{s};X)$ has signature $(2,1)$ and Galois closure group $D_4$.
+\item We have $|\mathcal{K}(k,\mathbf{s};X)| \asymp_k X$ for all sufficiently large $X$, and $|\mathcal{X}(k,\pm\mathbf{s};Q)|\ge |\mathcal{K}(k,\mathbf{s};Q)|\asymp_k Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Each real place $v$ of $k$ with $s_v=+1$ splits into two real places of $K$, while each $v$ with $s_v=-1$ ramifies into one complex place of $K$, giving $(r_1(K),r_2(K))=(2m_+,m_-)$. Since $r_2(K)=m_->0$, $K$ is not totally real; since $r_1(K)=2m_+>0$, $K$ is not totally imaginary and hence not CM. When $d=2$, $K$ is a quartic extension containing the real quadratic subfield $k$, so $\Gal(\widetilde{K}/\QQ)$ embeds into $C_2\wr C_2\cong D_4$, whose only transitive subgroups of $S_4$ are $C_4$, $V_4$, and $D_4$. Any Galois quartic extension ($C_4$ or $V_4$) is either totally real or totally imaginary, whereas $K$ has signature $(2,1)$; thus $\Gal(\widetilde{K}/\QQ)\cong D_4$.
+
+(b) \emph{Upper bound:} For any prime ideal $\mathfrak{p}\mid 2$ of $\OO_k$ with ramification index $e_{\mathfrak{p}}\ge 1$, Hensel's lemma implies $1+\mathfrak{p}^{2e_{\mathfrak{p}}+1}\subseteq (k_{\mathfrak{p}}^\times)^2$. Since $3e_{\mathfrak{p}}\ge 2e_{\mathfrak{p}}+1$, the $2$-part of the conductor of every quadratic character $\chi$ of $k$ divides $8\OO_k$. At every odd prime $\mathfrak{p}$, $\OO_{k,\mathfrak{p}}^\times/(\OO_{k,\mathfrak{p}}^\times)^2\cong C_2$ has a unique nontrivial quadratic character. Hence if two fields $K_1,K_2\in\mathcal{K}(k,\mathbf{s};X)$ share the same odd squarefree conductor part $\mathfrak{f}_{\mathrm{odd}}$, then $\chi_{K_1/k}\chi_{K_2/k}$ is unramified at all odd primes and therefore belongs to the finite group $\widehat{\Cl_k^+(8\OO_k)}[2]$ of order $O_k(1)$. Summing over squarefree odd ideals $\mathfrak{f}_{\mathrm{odd}}$ with $\Norm(\mathfrak{f}_{\mathrm{odd}})\le X$ gives $|\mathcal{K}(k,\mathbf{s};X)|\ll_k X$.
+
+\emph{Lower bound:} Since $8\OO_k$ is a full-rank lattice in $k\otimes_\QQ\RR\cong\RR^d$, the coset $1+8\OO_k$ intersects every orthant of $\RR^d$. Choose a fixed $\alpha_0\in 1+8\OO_k$ having exact archimedean signs $\mathbf{s}$, and let $\mathfrak{f}_0 := \prod_{\mathfrak{p}\text{ odd},\,2\nmid v_{\mathfrak{p}}(\alpha_0)}\mathfrak{p}$. Let $\mathcal{B}(Y)$ denote the set of squarefree integral ideals $\mathfrak{b}\subset\OO_k$ coprime to $2\alpha_0$ with $\Norm(\mathfrak{b})\le Y$ that lie in the trivial narrow ray class of $\Cl_k^+(8\OO_k)$. By M\"obius inversion $\mu_k^2(\mathfrak{b})=\sum_{\mathfrak{r}^2\mid\mathfrak{b}}\mu_k(\mathfrak{r})$ and Weber's ideal-counting theorem in narrow ray classes \cite[Ch.~VI, \S3]{Neukirch1999} (counting ideals coprime to $2\alpha_0$ of norm $\le U$ in any class of $\Cl_k^+(8\OO_k)$ as $c_0 U + O_k(U^{1-1/d})$ with $c_0>0$),
+\[
+  |\mathcal{B}(Y)| = \sum_{\substack{\Norm(\mathfrak{r})\le Y^{1/2}\\ (\mathfrak{r},2\alpha_0)=1}} \mu_k(\mathfrak{r})\left(c_0\frac{Y}{\Norm(\mathfrak{r})^2} + O_k\!\left(\left(\frac{Y}{\Norm(\mathfrak{r})^2}\right)^{1-1/d}\right)\right) = c_1 Y + O_k\bigl(Y^{1/2}\log Y\bigr),
+\]
+where $c_1 := c_0\,\zeta_k(2)^{-1}\prod_{\mathfrak{p}\mid 2\alpha_0}(1-\Norm(\mathfrak{p})^{-2})^{-1}>0$ (for $d=2$, $\sum_{\Norm(\mathfrak{r})\le Y^{1/2}}\Norm(\mathfrak{r})^{-1}\ll_k \log Y$; for $d\ge 3$, $\sum_{\Norm(\mathfrak{r})\le Y^{1/2}}\Norm(\mathfrak{r})^{-2+2/d}\ll_k Y^{-1/2+1/d}$, giving $O_k(Y^{1/2})$).
+
+For each $\mathfrak{b}\in\mathcal{B}(X/\Norm(\mathfrak{f}_0))$, write $\mathfrak{b}=(\beta)$ with $\beta\in\OO_k$ totally positive and $\beta\equiv 1\pmod{8\OO_k}$, and set $K_{\mathfrak{b}} := k(\sqrt{\alpha_0\beta})$. Then $\alpha_0\beta$ has exact signs $\mathbf{s}$ and satisfies $\alpha_0\beta\equiv 1\pmod{8\OO_k}$, so $K_{\mathfrak{b}}/k$ is unramified at all primes $\mathfrak{p}\mid 2$ (by Hensel's lemma) and has exact conductor $\mathfrak{f}_{K_{\mathfrak{b}}/k} = \mathfrak{f}_0\mathfrak{b}$ of norm $\Norm(\mathfrak{f}_0)\Norm(\mathfrak{b})\le X$. Because $\mathfrak{f}_{K_{\mathfrak{b}}/k}=\mathfrak{f}_0\mathfrak{b}$ uniquely recovers $\mathfrak{b}$, distinct $\mathfrak{b}\in\mathcal{B}(X/\Norm(\mathfrak{f}_0))$ produce distinct fields $K_{\mathfrak{b}}\in\mathcal{K}(k,\mathbf{s};X)$, proving $|\mathcal{K}(k,\mathbf{s};X)|\gg_k X$. Finally, the map $K\mapsto\chi_{K/k}$ injects $\mathcal{K}(k,\mathbf{s};Q)$ into $\mathcal{X}(k,\pm\mathbf{s};Q)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}(i)--(ii)]
+(i) For any two characters $\psi_1,\psi_2\in\mathcal{X}(k,\pm\mathbf{s};Q)$, their archimedean signatures satisfy $\mathbf{s}(\psi_1),\mathbf{s}(\psi_2)\in\{\mathbf{s},-\mathbf{s}\}$, hence $\mathbf{s}(\psi_1\overline{\psi_2})\in\{+\mathbf{1},-\mathbf{1}\}$ is uniform. By Lemma~\ref{lem:subgroup}(c), $(\psi_1\overline{\psi_2})_{\prim}\in\HERHk$, so $\mathcal{X}(k,\pm\mathbf{s};Q)$ satisfies the CM-coset collapse property \eqref{eq:coset-collapse}. Theorem~\ref{thm:master} immediately yields \eqref{eq:mixed-hecke}. Since $|\mathcal{X}(k,\pm\mathbf{s};Q)|\gg_k Q$ by Lemma~\ref{lem:K-card}(b), taking $T=Q^{\frac{\sigma}{d(1-\sigma)}-\delta}$ makes the right-hand side of \eqref{eq:mixed-hecke} bounded by $O_{k,\sigma,\delta}(Q^{1-\frac{1}{2}d(1-\sigma)\delta}) = o(|\mathcal{X}(k,\pm\mathbf{s};Q)|)$, establishing $100\%$ zero-exclusion.
+
+(ii) For every $K\in\mathcal{K}(k,\mathbf{s};X)$, $\zeta_K(s)=\zeta_k(s)L_k(s,\chi_{K/k})$. Since $k$ is totally real, $\zeta_k(s)$ satisfies ERH unconditionally by Axiom Math \cite{AxiomMath2026} and Baiying Liu \cite{Liu2026GRH}, so $N_K(\sigma,T)=N_k(\sigma,T;\chi_{K/k})$ for all $\sigma>\frac{1}{2}$. Because $\{\chi_{K/k}:K\in\mathcal{K}(k,\mathbf{s};X)\}\subseteq\mathcal{X}(k,\pm\mathbf{s};X)$ (indeed, pairwise products $\chi_{K_1/k}\chi_{K_2/k}$ have totally even signature $+\mathbf{1}$, corresponding to totally real fields---signature-squaring), \eqref{eq:mixed-upper} follows immediately from \eqref{eq:mixed-hecke}. Since $D_K = D_k^2\Norm(\mathfrak{f}_{K/k})\le D_k^2 X$ for every $K\in\mathcal{K}(k,\mathbf{s};X)$ and $|\mathcal{K}(k,\mathbf{s};X)|\asymp_k X$, taking $T=(D_k^2 X)^{\frac{\sigma}{d(1-\sigma)}-\delta}$ gives $\sum_{K\in\mathcal{K}(k,\mathbf{s};X)} N_K(\sigma,T) = o(|\mathcal{K}(k,\mathbf{s};X)|)$, which implies $\zeta_K(s)\neq 0$ for $\RePart s\ge\sigma$, $|t|\le D_K^{\frac{\sigma}{d(1-\sigma)}-\delta}$ for $100\%$ of $K\in\mathcal{K}(k,\mathbf{s};X)$.
+\end{proof}
+
+\begin{remark}[Unit-order suppression of $|\mathcal{X}(k,\pm\mathbf{s};Q)|$]
+\label{rem:unit-order}
+Over $\QQ$ ($d=1$), the number of primitive Dirichlet characters of conductor $\le Q$ is $\asymp Q^2$. One must \emph{not} assume the same quadratic growth $|\mathcal{X}(k,\pm\mathbf{s};Q)|\asymp_k Q^2$ over a totally real field $k$ of degree $d\ge 2$: because the totally positive unit group $\OO_k^{\times,+}$ has rank $d-1\ge 1$, the exact order $|\Cl_k^+(\mathfrak{q})| = h_k^+\,\varphi_k(\mathfrak{q})/[\OO_k^{\times,+}:\OO_k^{\times,+}(\mathfrak{q})]$ is suppressed by the multiplicative order of fundamental totally positive units modulo $\mathfrak{q}$. Exact computation on $k=\QQ(\sqrt{2})$ (with fundamental totally positive unit $\varepsilon^2=3+2\sqrt{2}$) in \texttt{verification.py} gives $\sum_{\Norm(\mathfrak{q})\le Q}|\Cl_k^+(\mathfrak{q})| = 236$ at $Q=100$, $2216$ at $Q=500$, and $5936$ at $Q=1000$, with the ratio to $Q^2$ falling steadily from $0.0236$ to $0.00594$. For this reason Theorem~\ref{thm:mixed}(i) relies strictly on the unconditionally proved lower bound $|\mathcal{X}(k,\pm\mathbf{s};Q)|\ge |\mathcal{K}(k,\mathbf{s};Q)|\asymp_k Q$.
+\end{remark}
+
+To prove Theorem~\ref{thm:mixed}(iii) across the lower half $\frac{1}{2}<\sigma\le\frac{3}{4}$, we first extend the Goldmakher--Louvel quadratic large sieve \cite[Theorem~1.1]{GoldmakherLouvel2013} to the full non-CM family $\mathcal{K}(k,\mathbf{s};X)$ with arbitrary (not necessarily squarefree or coprime-to-$\mathfrak{c}$) ideal sums whose coefficients satisfy a uniform pointwise bound.
+
+\begin{lemma}[Integrated quadratic large sieve for $\mathcal{K}(k,\mathbf{s};X)$]
+\label{lem:gl-integrated}
+Let $k$ be a totally real number field of degree $d\ge 2$ and $\mathbf{s}$ a mixed signature. Let $X\ge 2$, $M\ge 1$, $U\ge 2$, and suppose that for each $K\in\mathcal{K}(k,\mathbf{s};X)$ we are given a finite set of $1$-well-spaced real points $\{t_{K,r}\}_{r=1}^{R(K)}\subset[-U,U]$ ($|t_{K,r}-t_{K,r'}|\ge 1$ for $r\neq r'$). Let $\{\lambda_{\mathfrak{n}}\}$ be complex numbers supported on $M<\Norm(\mathfrak{n})\le 2M$ satisfying $|\lambda_{\mathfrak{n}}|\le B$ for all $\mathfrak{n}$. Then for every $\varepsilon>0$,
+\begin{equation}\label{eq:gl-integrated}
+  \sum_{K\in\mathcal{K}(k,\mathbf{s};X)} \sum_{r=1}^{R(K)} \left|\sum_{M<\Norm(\mathfrak{n})\le 2M} \lambda_{\mathfrak{n}}\chi_K(\mathfrak{n})\Norm(\mathfrak{n})^{-it_{K,r}}\right|^2 \ll_{k,\varepsilon} (XM)^\varepsilon U (X+M) M B^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak{c}\subset\OO_k$ be the fixed Fisher--Friedberg modulus of Goldmakher--Louvel \cite[\S2]{GoldmakherLouvel2013} (divisible by $8\OO_k$) with its quadratic Hecke family $\{\chi_{\mathfrak{a}}:\mathfrak{a}\in I(\mathfrak{c})\}$ of Hecke characters modulo $\mathfrak{c}\mathfrak{a}$. By \cite[Theorem~1.1 and Definition~1(2)]{GoldmakherLouvel2013} (splitting $\mathfrak{a},\mathfrak{b}\in I(\mathfrak{c})$ into the finitely many classes of the reciprocity group $G$ to swap $\chi_{\mathfrak{b}}(\mathfrak{a})$ and $\chi_{\mathfrak{a}}(\mathfrak{b})$), for all $M_1, N_1\ge 1$ and arbitrary complex numbers $\mu_{\mathfrak{b}}$,
+\begin{equation}\label{eq:gl-dual}
+  \sideset{}{^*}\sum_{\Norm(\mathfrak{a})\le M_1} \left|\sideset{}{^*}\sum_{\Norm(\mathfrak{b})\le N_1} \mu_{\mathfrak{b}}\chi_{\mathfrak{a}}(\mathfrak{b})\right|^2 \ll_{k,\mathfrak{c},\varepsilon} (M_1 N_1)^\varepsilon (M_1 + N_1) \sideset{}{^*}\sum_{\Norm(\mathfrak{b})\le N_1} |\mu_{\mathfrak{b}}|^2,
+\end{equation}
+where $\sum^*$ restricts to squarefree ideals in $I(\mathfrak{c})$.
+
+\emph{Step 1: Finite-coset decomposition of $\mathcal{K}(k,\mathbf{s};X)$.} For each $K\in\mathcal{K}(k,\mathbf{s};X)$, factor the conductor of $\chi_K:=\chi_{K/k}$ as $\mathfrak{f}_K=\mathfrak{f}_{K,\mathfrak{c}}\mathfrak{a}_K$ with $\mathfrak{a}_K\in I(\mathfrak{c})$ and $\mathfrak{f}_{K,\mathfrak{c}}$ supported on primes dividing $\mathfrak{c}$. Since $8\OO_k\mid\mathfrak{c}$, every prime $\mathfrak{p}\nmid\mathfrak{c}$ is odd, so $\mathfrak{a}_K$ is squarefree with $\Norm(\mathfrak{a}_K)\le X$. Comparing local components at every prime $\mathfrak{p}\nmid\mathfrak{c}$ (where $\OO_{k,\mathfrak{p}}^\times/(\OO_{k,\mathfrak{p}}^\times)^2\cong C_2$ has a unique quadratic character), the primitive character $\psi_K:=(\chi_K\chi_{\mathfrak{a}_K})_{\prim}$ is unramified outside $\mathfrak{c}$ and therefore belongs to the finite group $\Psi_0:=\Cl_k^+(\mathfrak{c}_0)^\vee[2]$ (with $\mathfrak{c}_0:=8\prod_{\mathfrak{p}\mid\mathfrak{c}}\mathfrak{p}$) of cardinality $O_k(1)$. Moreover, the pair $(\psi_K,\mathfrak{a}_K)$ determines $\chi_K=(\psi_K\chi_{\mathfrak{a}_K})_{\prim}$ uniquely, and $\chi_K(\mathfrak{b})=\psi_K(\mathfrak{b})\chi_{\mathfrak{a}_K}(\mathfrak{b})$ for all $\mathfrak{b}\in I(\mathfrak{c})$.
+
+\emph{Step 2: Pointwise-in-$t$ bound removing $\mathfrak{c}$-factors and squares.} Fix any $t\in\RR$ and $\psi\in\Psi_0$, and write $\lambda_{\mathfrak{n}}(t):=\lambda_{\mathfrak{n}}\Norm(\mathfrak{n})^{-it}$ (so $|\lambda_{\mathfrak{n}}(t)|\le B$). Every integral ideal $\mathfrak{n}$ factors uniquely as $\mathfrak{n}=\mathfrak{n}_0\mathfrak{r}^2\mathfrak{b}'$, where $\mathfrak{n}_0\mid\mathfrak{c}^\infty$ (supported on primes dividing $\mathfrak{c}$), $\mathfrak{r}\in I(\mathfrak{c})$, and $\mathfrak{b}'\in I(\mathfrak{c})$ is squarefree. For any $K$ with $\psi_K=\psi$,
+\[
+  \chi_K(\mathfrak{n}_0\mathfrak{r}^2\mathfrak{b}') = \chi_K(\mathfrak{n}_0)\mathbf{1}_{(\mathfrak{r},\mathfrak{a}_K)=1}\,\psi(\mathfrak{b}')\chi_{\mathfrak{a}_K}(\mathfrak{b}').
+\]
+Applying Cauchy--Schwarz over the pair $(\mathfrak{n}_0,\mathfrak{r})$ with positive weights $w(\mathfrak{n}_0,\mathfrak{r}):=\Norm(\mathfrak{n}_0)^{-1/2}\Norm(\mathfrak{r})^{-1}$ and dropping $|\chi_K(\mathfrak{n}_0)\mathbf{1}_{(\mathfrak{r},\mathfrak{a}_K)=1}|^2\le 1$, we obtain
+\begin{align*}
+  &\sum_{\substack{K\in\mathcal{K}(k,\mathbf{s};X)\\ \psi_K=\psi}} \left|\sum_{M<\Norm(\mathfrak{n})\le 2M}\lambda_{\mathfrak{n}}(t)\chi_K(\mathfrak{n})\right|^2 \\
+  &\quad \le \left(\sum_{\substack{\mathfrak{n}_0\mid\mathfrak{c}^\infty\\ \Norm(\mathfrak{n}_0)\le 2M}}\Norm(\mathfrak{n}_0)^{-1/2} \sum_{\Norm(\mathfrak{r})\le\sqrt{2M}}\Norm(\mathfrak{r})^{-1}\right) \\
+  &\qquad \times \sum_{\substack{\mathfrak{n}_0\mid\mathfrak{c}^\infty\\ \Norm(\mathfrak{n}_0)\le 2M}}\Norm(\mathfrak{n}_0)^{1/2} \sum_{\substack{\mathfrak{r}\in I(\mathfrak{c})\\ \Norm(\mathfrak{r})^2\le 2M/\Norm(\mathfrak{n}_0)}}\Norm(\mathfrak{r}) \sideset{}{^*}\sum_{\Norm(\mathfrak{a})\le X} \left|\sideset{}{^*}\sum_{\Norm(\mathfrak{b}')\le\frac{2M}{\Norm(\mathfrak{n}_0)\Norm(\mathfrak{r})^2}} \lambda_{\mathfrak{n}_0\mathfrak{r}^2\mathfrak{b}'}(t)\psi(\mathfrak{b}')\chi_{\mathfrak{a}}(\mathfrak{b}')\right|^2.
+\end{align*}
+The first parenthetical factor is $\ll_k \log(2M)$ because $\sum_{\mathfrak{n}_0\mid\mathfrak{c}^\infty}\Norm(\mathfrak{n}_0)^{-1/2}=\prod_{\mathfrak{p}\mid\mathfrak{c}}(1-\Norm(\mathfrak{p})^{-1/2})^{-1}=O_k(1)$. For each fixed $(\mathfrak{n}_0,\mathfrak{r})$, applying \eqref{eq:gl-dual} with $M_1=X$, $N_1=\frac{2M}{\Norm(\mathfrak{n}_0)\Norm(\mathfrak{r})^2}$, and $|\lambda_{\mathfrak{n}_0\mathfrak{r}^2\mathfrak{b}'}(t)\psi(\mathfrak{b}')|\le B$ bounds the inner double sum by
+\[
+  \ll_{k,\varepsilon} (XM)^\varepsilon \left(X + \frac{M}{\Norm(\mathfrak{n}_0)\Norm(\mathfrak{r})^2}\right) \frac{M B^2}{\Norm(\mathfrak{n}_0)\Norm(\mathfrak{r})^2}.
+\]
+Multiplying by $\Norm(\mathfrak{n}_0)^{1/2}\Norm(\mathfrak{r})$ and summing over $\mathfrak{n}_0\mid\mathfrak{c}^\infty$ and $\Norm(\mathfrak{r})\le\sqrt{2M}$ yields
+\begin{align*}
+  &(XM)^\varepsilon B^2\left(XM\sum_{\mathfrak{n}_0\mid\mathfrak{c}^\infty}\Norm(\mathfrak{n}_0)^{-1/2}\sum_{\Norm(\mathfrak{r})\le\sqrt{2M}}\Norm(\mathfrak{r})^{-1} + M^2\sum_{\mathfrak{n}_0\mid\mathfrak{c}^\infty}\Norm(\mathfrak{n}_0)^{-3/2}\sum_{\Norm(\mathfrak{r})\le\sqrt{2M}}\Norm(\mathfrak{r})^{-3}\right) \\
+  &\qquad \ll_{k,\varepsilon} (XM)^\varepsilon (X+M) M B^2 \log(2M).
+\end{align*}
+Summing over the $O_k(1)$ cosets $\psi\in\Psi_0$ gives, uniformly for every $t\in\RR$,
+\begin{equation}\label{eq:gl-fixed-t}
+  \sum_{K\in\mathcal{K}(k,\mathbf{s};X)} \left|\sum_{M<\Norm(\mathfrak{n})\le 2M}\lambda_{\mathfrak{n}}\chi_K(\mathfrak{n})\Norm(\mathfrak{n})^{-it}\right|^2 \ll_{k,\varepsilon} (XM)^\varepsilon (X+M) M B^2.
+\end{equation}
+
+\emph{Step 3: Gallagher $t$-integration.} Set $f_K(t):=\sum_{M<\Norm(\mathfrak{n})\le 2M}\lambda_{\mathfrak{n}}\chi_K(\mathfrak{n})\Norm(\mathfrak{n})^{-it}$. By Gallagher's Sobolev inequality \cite[Lemma~1.1]{Montgomery1971} applied to the $1$-well-spaced set $\{t_{K,r}\}\subset[-U,U]$ and Cauchy--Schwarz in $K$,
+\begin{align*}
+  \sum_{K}\sum_{r=1}^{R(K)} |f_K(t_{K,r})|^2 &\le \int_{-U-1}^{U+1}\sum_K |f_K(t)|^2\,dt \\
+  &\quad + 2\left(\int_{-U-1}^{U+1}\sum_K |f_K(t)|^2\,dt\right)^{1/2}\left(\int_{-U-1}^{U+1}\sum_K |f_K'(t)|^2\,dt\right)^{1/2}.
+\end{align*}
+Applying \eqref{eq:gl-fixed-t} to both $f_K(t)$ (with bound $B$) and $f_K'(t)$ (with bound $B\log(2M)$) and integrating over $t\in[-U-1,U+1]$ gives \eqref{eq:gl-integrated}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}(iii)]
+Fix $\sigma\in(\frac{1}{2},\frac{3}{4}]$ and $\varepsilon\in(0,\frac{1}{2})$. As in the proof of Theorem~\ref{thm:mixed}(ii), ERH for $\zeta_k(s)$ \cite{AxiomMath2026,Liu2026GRH} gives $N_K(\sigma,T)=N_k(\sigma,T;\chi_K)$. Set $L:=\log(XT+16)$, choose the mollifier length $X_0:=X^{\eta}$ with $\eta:=\frac{\varepsilon}{10}$, and choose the zero-detection parameter
+\begin{equation}\label{eq:Y-lower}
+  Y := X + X^{1/2} T^{d/2}.
+\end{equation}
+Without loss of generality $X$ is sufficiently large in terms of $k,\sigma,\varepsilon$ (else $X\ll_{k,\sigma,\varepsilon} 1$ and the trivial bound $O_k(XT\log(XT))$ suffices). Using the exact same zero-detection setup as in Theorem~\ref{thm:master} (note that $\frac{1}{2}-\beta_r\in[-\frac{1}{2},\frac{1}{2}-\sigma]$ remains at fixed distance $\sigma-\frac{1}{2}>0$ from the pole of $\Gamma$ at $0$, so $|\Gamma(\frac{1}{2}-\beta_r+iv)|\ll_\sigma e^{-\frac{\pi}{2}|v|}$), partition the counted zeros into $O_k(L)$ subsets $\mathcal{R}=\mathcal{R}_1\cup\mathcal{R}_2$ that are $1$-well-spaced per $K$ ($|\gamma_{K,r}-\gamma_{K,r'}|\ge 1$ for $r\neq r'$).
+
+\emph{Type~I bound.} Split $X_0<\Norm(\mathfrak{n})\le Y L^2$ into $O_k(L)$ dyadic blocks $(N,2N]$. By pigeonhole, some block $(N,2N]$ with $N\ge X_0=X^\eta$ detects $\gg_k R_1/L$ zeros, each satisfying
+\[
+  \left|\sum_{N<\Norm(\mathfrak{n})\le 2N} a_k(\mathfrak{n})\chi_K(\mathfrak{n})\Norm(\mathfrak{n})^{-\beta_r-i\gamma_r} e^{-\Norm(\mathfrak{n})/Y}\right|\gg L^{-1}.
+\]
+\begin{itemize}
+\item \emph{Case A ($X^\eta\le N\le X$):} Write $N=X^\theta$ with $\theta\in[\eta,1]$, and let $m:=\lfloor 1/\theta\rfloor \in [1,\lfloor 1/\eta\rfloor]$ (so $\theta\in(\frac{1}{m+1},\frac{1}{m}]$ and $m\le 10/\varepsilon=O_\varepsilon(1)$). Define the integer power
+\[
+  p := \begin{cases} m+1 & \text{if } \theta\le \frac{1}{m+2-2\sigma}, \\ m & \text{if } \theta > \frac{1}{m+2-2\sigma}. \end{cases}
+\]
+Raise the dyadic polynomial to the $p$-th power, obtaining a sum over $N^p<\Norm(\mathfrak{m})\le (2N)^p$ whose coefficients $\lambda_{\mathfrak{m}}^{(p)}$ satisfy $|\lambda_{\mathfrak{m}}^{(p)}|\ll_{k,\varepsilon} M^{-\sigma+\varepsilon/4}$ (since $p\le 10/\varepsilon+1$ is bounded in terms of $\varepsilon$, where $M:=N^p=X^{p\theta}$). Split $(M,2^p M]$ into $p$ dyadic sub-blocks, remove $\beta_r\in[\sigma,1]$ on each sub-block via the Taylor-series Cauchy--Schwarz identity (valid since $\beta_r-\sigma\in[0,\frac{1}{2}]$ and $\sum_{j\ge 0}\frac{1}{2^j j!}=e^{1/2}<2$), and apply Lemma~\ref{lem:gl-integrated} with $U=T$ and $B\ll_{k,\varepsilon} M^{-\sigma+\varepsilon/4}$. This gives
+\[
+  R_1 \ll_{k,\varepsilon} (XT)^{\varepsilon/2} T (X + M) M^{1-2\sigma} = (XT)^{\varepsilon/2} T\bigl(X^{1+p\theta(1-2\sigma)} + X^{p\theta(2-2\sigma)}\bigr).
+\]
+Check the exponent $e_p(\theta):=\max(1+p\theta(1-2\sigma),\,p\theta(2-2\sigma))$:
+\begin{itemize}
+\item If $\theta\le\frac{1}{m+2-2\sigma}$, then $p=m+1$, $p\theta>1$, and $1-2\sigma<0$, so $1+p\theta(1-2\sigma)<p\theta(2-2\sigma)\le \frac{(m+1)(2-2\sigma)}{m+2-2\sigma}$.
+\item If $\theta>\frac{1}{m+2-2\sigma}$, then $p=m$, $p\theta\le 1$, so $p\theta(2-2\sigma)\le 1+p\theta(1-2\sigma)<1+\frac{m(1-2\sigma)}{m+2-2\sigma}=\frac{(m+1)(2-2\sigma)}{m+2-2\sigma}$.
+\end{itemize}
+Because $m\mapsto \frac{(m+1)(2-2\sigma)}{m+2-2\sigma} = (2-2\sigma)\bigl(1+\frac{2\sigma-1}{m+2-2\sigma}\bigr)$ is strictly decreasing in $m\ge 1$ (since $2\sigma-1>0$), its maximum occurs at $m=1$, giving $e_p(\theta)\le \frac{4(1-\sigma)}{3-2\sigma}$ for all $\theta\in[\eta,1]$.
+\item \emph{Case B ($X<N\le Y L^2$):} Take $p=1$, remove $\beta_r$ via the Taylor trick, and apply Lemma~\ref{lem:gl-integrated} with $M=N>X$ and $B\ll_{k,\varepsilon} e^{-N/Y} N^{-\sigma+\varepsilon/4}$:
+\[
+  R_1 \ll_{k,\varepsilon} (XT)^{\varepsilon/2} T\cdot N\cdot N^{1-2\sigma} e^{-2N/Y} \le (XT)^{\varepsilon/2} T Y^{2(1-\sigma)}.
+\]
+By \eqref{eq:Y-lower}, $Y^{2(1-\sigma)}\ll X^{2(1-\sigma)}+X^{1-\sigma}T^{d(1-\sigma)}$, and since $3-2\sigma<2$ we have $2(1-\sigma)<\frac{4(1-\sigma)}{3-2\sigma}$ on $(\frac{1}{2},1)$.
+\end{itemize}
+Thus in both cases $R_1 \ll_{k,\varepsilon} (XT)^{\varepsilon/2} T\bigl(X^{\frac{4(1-\sigma)}{3-2\sigma}}+X^{1-\sigma}T^{d(1-\sigma)}\bigr)$.
+
+\emph{Type~II bound.} By Cauchy--Schwarz in $v\in[-L^2,L^2]$ with weight $e^{-\frac{\pi}{2}|v|}$ and $|M_{\chi_K}(\frac{1}{2}+i(\gamma+v))|\ll_k X_0^{1/2}=X^{\varepsilon/20}$,
+\[
+  R_2 \ll_{k,\sigma} Y^{1-2\sigma} X^{\varepsilon/10} \int_{-L^2}^{L^2} \left(\sum_{K}\sum_{r=1}^{R_2(K)} \left|L_k\!\left(\tfrac{1}{2}+i(\gamma_{K,r}+v),\chi_K\right)\right|^2\right) e^{-\frac{\pi}{2}|v|}\,dv.
+\]
+Expanding $L_k(\frac{1}{2}+i(\gamma_{K,r}+v),\chi_K)$ by the approximate functional equation of length $Z_0 = X^{1/2}(T+L^2+16)^{d/2} e^{3\sqrt{(d+10)L}}$ (exactly as in Lemma~\ref{lem:second-moment}) and applying Lemma~\ref{lem:gl-integrated} with $U=T+L^2$ and $B=M^{-1/2}$ on dyadic blocks up to $Z_0$ gives
+\[
+  \sum_{K}\sum_{r=1}^{R_2(K)} \left|L_k\!\left(\tfrac{1}{2}+i(\gamma_{K,r}+v),\chi_K\right)\right|^2 \ll_{k,\varepsilon} (XT)^{\varepsilon/4} T (X + Z_0) \ll_{k,\varepsilon} (XT)^{\varepsilon/2} T Y.
+\]
+Hence $R_2 \ll_{k,\sigma,\varepsilon} (XT)^{3\varepsilon/4} T Y^{2-2\sigma} \ll_{k,\sigma,\varepsilon} (XT)^{3\varepsilon/4} T\bigl(X^{\frac{4(1-\sigma)}{3-2\sigma}}+X^{1-\sigma}T^{d(1-\sigma)}\bigr)$.
+
+Combining $R_1$ and $R_2$ and multiplying by $O_k(L)$ proves \eqref{eq:mixed-lower}. Finally, for fixed $\sigma\in(\frac{1}{2},\frac{3}{4}]$ and $\delta>0$, taking $T=(D_k^2 X)^{c_d(\sigma)-\delta}$ with $c_d(\sigma)$ as in \eqref{eq:cd-sigma} ensures both $T X^{\frac{4(1-\sigma)}{3-2\sigma}}\ll X^{1-\delta}$ and $T^{1+d(1-\sigma)}X^{1-\sigma}\ll X^{1-(1+d(1-\sigma))\delta}$, so choosing $\varepsilon$ sufficiently small yields $\sum_{K\in\mathcal{K}(k,\mathbf{s};X)} N_K(\sigma,T)=o(X)=o(|\mathcal{K}(k,\mathbf{s};X)|)$.
+\end{proof}
+
+% ==============================================================================
+\section{Rational Dirichlet Twists, Effective-Degree Reduction, and Proofs of Theorem~\ref{thm:dirichlet-twists} and Corollary~\ref{cor:Kd}}
+\label{sec:twists}
+% ==============================================================================
+
+We now turn to rational Dirichlet twists of arbitrary non-CM number fields, holomorphic $\GL_2$ cusp forms, and $A_4$/$S_4$ Artin $L$-functions, where CM-coset collapse occurs over $\QQ$ and relies \emph{exclusively} on Alp\"oge--Claude Dirichlet GRH \cite{AlpogeClaude2026}.
+
+\begin{lemma}[Exact conductor and rational Dirichlet inverse of norm pullbacks]
+\label{lem:norm-pullback}
+Let $K/\QQ$ be any number field of degree $m=[K:\QQ]\ge 2$ and absolute discriminant $D_K$, and let $\zeta_K(s)=\sum_{n=1}^\infty r_K(n)n^{-s}$ ($\RePart s>1$).
+\begin{enumerate}[(a)]
+\item For every primitive Dirichlet character $\chi\bmod q$ with $q>1$ and $\gcd(q,D_K)=1$, the Hecke character $\psi:=\chi\circ\Norm_{K/\QQ}$ of $K$ is nontrivial and primitive of exact conductor $\mathfrak{f}_\psi = q\OO_K$ (norm $\Norm(\mathfrak{f}_\psi)=q^m$). Consequently, $L_K(s,\psi)$ is entire and coincides with $\sum_{n=1}^\infty r_K(n)\chi(n)n^{-s}$ at all primes with zero missing Euler factors.
+\item Writing $\zeta_K(s)^{-1}=\sum_{n=1}^\infty \mu_K^{\mathrm{rat}}(n)n^{-s}$ ($\RePart s>1$), both $r_K(n)$ and $\mu_K^{\mathrm{rat}}(n)$ satisfy $|r_K(n)|\le \tau_m(n)$ and $|\mu_K^{\mathrm{rat}}(n)|\le \tau_m(n)$ for all $n\ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $p^e\parallel q$ ($e\ge 1$). Since $\gcd(q,D_K)=1$, every prime ideal $\mathfrak{p}\mid p$ of $\OO_K$ is unramified over $\QQ_p$, so $K_{\mathfrak{p}}/\QQ_p$ is a finite unramified local extension with uniformizer $p$. By local class field theory \cite[Ch.~V, Prop.~1.4]{Neukirch1999} (or directly via surjectivity of the residue trace $\Tr:\OO_{K,\mathfrak{p}}\twoheadrightarrow\ZZ_p$ and Hensel's lemma on $\Norm(1+p^a x)\equiv 1+p^a\Tr(x)\pmod{p^{a+1}}$), the local norm map satisfies $\Norm_{K_{\mathfrak{p}}/\QQ_p}(\OO_{K,\mathfrak{p}}^\times)=\ZZ_p^\times$ and $\Norm_{K_{\mathfrak{p}}/\QQ_p}(1+\mathfrak{p}^a)=1+p^a\ZZ_p$ for every $a\ge 1$. Since $\chi_p$ has exact conductor $p^e$, the local component $\psi_{\mathfrak{p}}=\chi_p\circ\Norm_{K_{\mathfrak{p}}/\QQ_p}$ is trivial on $1+\mathfrak{p}^e$ and nontrivial on $1+\mathfrak{p}^{e-1}$ (resp.\ $\OO_{K,\mathfrak{p}}^\times$ if $e=1$). Thus $\mathfrak{f}_\psi = \prod_{p^e\parallel q}\prod_{\mathfrak{p}\mid p}\mathfrak{p}^e = q\OO_K$. Because $q>1$, $\psi\neq\mathbf{1}_K$, so $L_K(s,\psi)$ is entire, and at every $\mathfrak{p}\mid q$ both $\psi(\mathfrak{p})=0$ and $\chi(\Norm(\mathfrak{p}))=0$, giving exact equality of Euler products.
+
+(b) At each prime $p$, $\zeta_{K,p}(s)=\prod_{\mathfrak{p}\mid p}(1-p^{-f_{\mathfrak{p}}s})^{-1}$ with $\sum f_{\mathfrak{p}}=m$, which is majorized termwise by $(1-p^{-s})^{-m}=\sum_{k\ge 0}\tau_m(p^k)p^{-ks}$, giving $0\le r_K(n)\le\tau_m(n)$. Similarly, $\zeta_{K,p}(s)^{-1}=\prod_{\mathfrak{p}\mid p}(1-p^{-f_{\mathfrak{p}}s})=\sum_{k=0}^m c_p(k)p^{-ks}$ satisfies $|c_p(k)|\le\binom{m}{k}\le\binom{k+m-1}{k}=\tau_m(p^k)$ for every $0\le k\le m$ and $c_p(k)=0$ for $k>m$, giving $|\mu_K^{\mathrm{rat}}(n)|\le\tau_m(n)$ by multiplicativity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dirichlet-twists}]
+All three bounds \eqref{eq:arb-twist}--\eqref{eq:a4s4-twist} follow from the exact same rational Hal\'asz--Montgomery template over $F=\QQ$ (Lemma~\ref{lem:hm} for $F=\QQ$, which invokes Proposition~\ref{prop:lindelof} solely for Dirichlet $L$-functions and hence relies \emph{exclusively} on Alp\"oge--Claude \cite{AlpogeClaude2026}).
+
+(i) For each primitive $\chi\bmod q$ with $1<q\le Q$ and $\gcd(q,D_K)=1$, Lemma~\ref{lem:norm-pullback}(a) shows that $L_K(s,\chi\circ\Norm_{K/\QQ})=\sum_{n=1}^\infty r_K(n)\chi(n)n^{-s}$ is entire of analytic conductor $D_K q^m(|t|+16)^m \ll_K (Q(|t|+16))^m$. Define the rational Dirichlet mollifier $M_K(s,\chi):=\sum_{n\le X}\mu_K^{\mathrm{rat}}(n)\chi(n)n^{-s}$; by Lemma~\ref{lem:norm-pullback}(b), $L_K(s,\chi\circ\Norm_{K/\QQ})M_K(s,\chi)=1+\sum_{n>X}a_K(n)\chi(n)n^{-s}$ with $|a_K(n)|\le\tau_{2m}(n)$, $|M_K(\frac{1}{2}+it,\chi)|\ll_K X^{1/2} L^m$, $\sum_{n\le 2N}|a_K(n)|^2\ll_K N L^{4m^2-1}$, and $\sum_{n\le 2N}r_K(n)^2\ll_K N L^{m^2-1}$.
+
+Repeating the proof of Theorem~\ref{thm:master} verbatim over $F=\QQ$ with $Z_K := C_K^* (Q(T+L^2+16))^{m/2} e^{3\sqrt{(m+10)L}}$, $X=\exp(\frac{C_2}{\sigma-3/4}\frac{L}{\log L})$, and $Y=Z_K X^2\mathcal{E}_2$ absorbs both the Type~I and Type~II $R$-terms unconditionally for $\sigma>\frac{3}{4}$ and yields \eqref{eq:arb-twist} (the fixed powers of $L$ from $\tau_m,\tau_{2m}$ are absorbed into $\exp(\frac{C_K}{\sigma-3/4}\frac{L}{\log L})$).
+
+By M\"obius inversion on $\varphi(q)=\sum_{d\mid q}\varphi^*(d)$, the number of primitive Dirichlet characters with $1<q\le Q$ and $\gcd(q,D_K)=1$ is
+\[
+  \sum_{\substack{1<q\le Q\\ \gcd(q,D_K)=1}} \varphi^*(q) = \frac{18}{\pi^4}\prod_{p\mid D_K}\frac{p^3}{(p-1)(p+1)^2}\cdot Q^2 + O_K\bigl(Q(\log Q)^2\bigr) \asymp_K Q^2.
+\]
+Thus $(QT)^{m(1-\sigma)} = o(Q^2)$ for $T=Q^{\frac{2-m(1-\sigma)}{m(1-\sigma)}-\delta}$ whenever $m(1-\sigma)<2$, i.e.\ $\sigma>1-\frac{2}{m}$. Since $1-\frac{2}{m}<\frac{3}{4}$ for $m\le 7$ and $1-\frac{2}{m}\le\frac{13}{15}=0.8666\dots<\thetaG$ for $m\le 15$, all stated zero-free ranges follow immediately.
+
+(ii) \emph{Holomorphic $\GL_2$ cusp forms ($m_{\mathrm{eff}}=2$):} Let $f\in S_k(\Gamma_0(N),\xi)$ be a primitive newform ($k\ge 1$), with $L(s,f)=\sum_{n=1}^\infty\lambda_f(n)n^{-s}$ normalized to center $\frac{1}{2}$. By Deligne \cite{Deligne1974} (for $k\ge 2$) and Deligne--Serre \cite{DeligneSerre1974} (for $k=1$), $|\lambda_f(n)|\le\tau(n)$, and the Dirichlet inverse $L(s,f)^{-1}=\sum_{n=1}^\infty\mu_f(n)n^{-s}$ satisfies $|\mu_f(n)|\le\tau(n)$ (since $L_p(s,f)^{-1}=1-\lambda_f(p)p^{-s}+\xi(p)p^{-2s}$). For every primitive $\chi\bmod q$ with $\gcd(q,N)=1$, Atkin--Li \cite[Theorem~3.1]{AtkinLi1978} proves that $f\otimes\chi$ is a primitive newform of exact level $Nq^2$, so $L(s,f\otimes\chi)=\sum_{n=1}^\infty\lambda_f(n)\chi(n)n^{-s}$ is entire of analytic conductor $\asymp_f q^2(|t|+16)^2$ ($m_{\mathrm{eff}}=2$). Running the rational Hal\'asz--Montgomery argument of part~(i) with $Z_f = C_f^* Q(T+L^2+16)e^{3\sqrt{12L}}$ yields \eqref{eq:gl2-twist}.
+
+For any mixed-signature $S_3$-cubic field $K$, $\zeta_K(s)=\zeta(s)L(s,f_K)$ where $f_K\in S_1(\Gamma_0(|D_K|),\chi_{D_K})$ is the weight-$1$ dihedral newform of the odd $2$-dimensional irrep of $S_3$. Likewise, for any signature-$(2,1)$ $D_4$-quartic field $K$ containing a real quadratic subfield $k$, $\zeta_K(s)=\zeta_k(s)L(s,\rho_2)$ where $\rho_2=\Ind_{\Gal(\widetilde{K}/k)}^{\Gal(\widetilde{K}/\QQ)}(\chi_{K/k})$ has complex-conjugation trace $r_1(K)-r_1(k)=2-2=0$ and hence $\det\rho_2(c)=-1$; thus $\rho_2$ is an odd dihedral representation corresponding to a primitive weight-$1$ cusp form $f_K\in S_1(\Gamma_0(|D_K|/D_k),\det\rho_2)$.
+
+\emph{$A_4$-quartic and $S_4$-quartic fields ($m_{\mathrm{eff}}=3$):} Let $K/\QQ$ have Galois closure group $G\in\{A_4,S_4\}$, so $\zeta_K(s)=\zeta(s)L(s,\rho_3)$ where $\rho_3$ is the standard $3$-dimensional irreducible representation of $G$. Let $K_3$ be the cubic resolvent of $K$ (fixed field of $D_4\subset S_4$ or $V_4\subset A_4$). In $S_4$, letting $\psi_{\mathrm{swap}}:D_4\to\{\pm 1\}$ be the quadratic character sending a partition-preserving element of $D_4=\operatorname{Stab}_{S_4}(\{\{1,2\},\{3,4\}\})$ to $+1$ and a block-swapping element to $-1$, Frobenius reciprocity directly verifies $\Ind_{D_4}^{S_4}(\psi_{\mathrm{swap}})=\rho_3$ (and its restriction to $A_4$ gives $\Ind_{V_4}^{A_4}(\psi_{V_4})=\rho_3$). Therefore, writing $\psi$ for the corresponding nontrivial quadratic Hecke character of $K_3$, we have $L(s,\rho_3)=L_{K_3}(s,\psi)$ and, for every primitive $\chi\bmod q$ with $\gcd(q,D_K)=1$ (so $\gcd(q,D_{K_3}\Norm(\mathfrak{f}_\psi))=1$ since $|D_K|=\operatorname{cond}(\rho_3)=|D_{K_3}|\Norm(\mathfrak{f}_\psi)$),
+\[
+  L(s,\rho_3\otimes\chi) = L_{K_3}\!\bigl(s,\;\psi\cdot(\chi\circ\Norm_{K_3/\QQ})\bigr).
+\]
+By Lemma~\ref{lem:norm-pullback}(a) applied to $K_3$, $\psi\cdot(\chi\circ\Norm_{K_3/\QQ})$ is nontrivial and primitive of exact conductor $\mathfrak{f}_\psi\cdot q\OO_{K_3}$, so $L(s,\rho_3\otimes\chi)$ is unconditionally entire of analytic conductor $|D_K|q^3(|t|+16)^3$ ($m_{\mathrm{eff}}=3$), with Dirichlet coefficients and inverse coefficients bounded by $\tau_3(n)$. Since $L_K(s,\chi\circ\Norm_{K/\QQ})=L(s,\chi)L(s,\rho_3\otimes\chi)$ and $L(s,\chi)$ satisfies GRH by \cite{AlpogeClaude2026}, we have $N(\sigma,T;L_K(\cdot,\chi\circ\Norm_{K/\QQ}))=N(\sigma,T;\rho_3\otimes\chi)$ for all $\sigma>\frac{1}{2}$, and the rational Hal\'asz--Montgomery argument with $Z = C_K^*(Q(T+L^2+16))^{3/2}e^{3\sqrt{13L}}$ gives \eqref{eq:a4s4-twist}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:Kd}]
+Let $k=\QQ(\sqrt{2})$, and put $K_d:=\QQ((2d^2)^{1/4})=k(\sqrt{d\sqrt{2}})$ for each odd squarefree integer $d\ge 1$. Since $d\sqrt{2}>0$ and $-d\sqrt{2}<0$, $K_d/k$ has mixed signature $(+1,-1)$, so $K_d$ is a non-CM $D_4$-quartic field of signature $(2,1)$ by Lemma~\ref{lem:K-card}(a). Let $\rho_2 := \Ind_k^\QQ(\chi_{K_1/k})$ be the irreducible $2$-dimensional dihedral Artin representation of $K_1=\QQ(2^{1/4})$, with splitting field $\widetilde{K_1}=\QQ(2^{1/4},i)$ and Galois group $D_4$. Evaluating $\det(\rho_2)=\chi_8\cdot(\chi_{K_1/k}|_{\mathbb{A}_\QQ^\times})$ at odd primes $p$ gives $\det(\rho_2)(p)=\chi_{-4}(p)$: if $p\equiv\pm 1\pmod 8$ splits as $\mathfrak{p}_1\mathfrak{p}_2$, then $\chi_{K_1/k}(\mathfrak{p}_1\mathfrak{p}_2)=(\frac{-2}{p})=\chi_{-4}(p)$; if $p\equiv 3,5\pmod 8$ is inert, then $(\sqrt{2})^{(p^2-1)/2}=(-1)^{(p+1)/2}$, hence $\chi_8(p)(-1)^{(p+1)/2}=(-1)^{(p-1)/2}=\chi_{-4}(p)$. Thus $L(s,\rho_2)=L(s,f_0)$ for a primitive weight-$1$ cusp form $f_0\in S_1(\Gamma_0(256),\chi_{-4})$ of level $|D_{K_1}|/D_k = 2048/8 = 256$.
+
+Crucially, because $\QQ(i)\subset\widetilde{K_1}$, the character $\chi_{-4}$ factors through $D_4=\Gal(\widetilde{K_1}/\QQ)$ and takes value $+1$ on the center $Z(D_4)$ (which fixes $\QQ(\sqrt{2},i)$), whereas $\Tr(\rho_2)$ vanishes identically on $D_4\setminus Z(D_4)$; hence $\rho_2\otimes\chi_{-4}\cong\rho_2$. Now for any odd squarefree $d\ge 1$ and $d^*:=(-1)^{(d-1)/2}d$, we have $\chi_{K_d/k} = \chi_{K_1/k}\cdot(\chi_{k(\sqrt{d})/k})$, where $\chi_{k(\sqrt{d})/k}$ equals $\chi_{d^*}\circ\Norm_{k/\QQ}$ if $d\equiv 1\pmod 4$ and $(\chi_{d^*}\chi_{-4})\circ\Norm_{k/\QQ}$ if $d\equiv 3\pmod 4$. By the projection formula and $\rho_2\otimes\chi_{-4}\cong\rho_2$,
+\[
+  \Ind_k^\QQ(\chi_{K_d/k}) \cong \rho_2\otimes\chi_{d^*} \qquad \text{for every odd squarefree } d\ge 1.
+\]
+Since $\gcd(d,256)=1$, Atkin--Li \cite[Theorem~3.1]{AtkinLi1978} shows that $f_0\otimes\chi_{d^*}$ is a primitive newform of exact level $256d^2$, so $\zeta_{K_d}(s)=\zeta_k(s)L(s,f_0\otimes\chi_{d^*})=\zeta(s)L(s,\chi_8)L(s,f_0\otimes\chi_{d^*})$ and $|D_{K_d}|=D_k\cdot 256d^2 = 2048 d^2$ (with negative sign because $r_2(K_d)=1$).
+
+Because $\zeta(s)L(s,\chi_8)$ satisfies ERH by Alp\"oge--Claude \cite{AlpogeClaude2026} alone, $N_{K_d}(\sigma,T)=N(\sigma,T;f_0\otimes\chi_{d^*})$ for all $\sigma>\frac{1}{2}$, and \eqref{eq:Kd-zd} follows immediately from \eqref{eq:gl2-twist} (restricting the sum over $q\le X$, $\gcd(q,256)=1$ to the quadratic characters $\chi_{d^*}$). Since there are $\sim\frac{4}{\pi^2}X$ odd squarefree integers $d\le X$ and $D_{K_d}=2048d^2\le 2048 X^2$, setting $T=X^{\frac{2\sigma-1}{2(1-\sigma)}-2\delta}$ makes $(XT)^{2(1-\sigma)}=X^{1-4\delta(1-\sigma)}=o(X)$ and covers $|t|\le D_{K_d}^{\frac{2\sigma-1}{4(1-\sigma)}-\delta}$ for $100\%$ of $K_d$.
+\end{proof}
+
+% ==============================================================================
+\section{Fixed Non-CM Fields and Arbitrary-Level \texorpdfstring{$\GL_2$ $t$}{GL2 t}-Aspect: Proof of Theorem~\ref{thm:gl2-t}}
+\label{sec:gl2-t}
+% ==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:gl2-t}]
+Let $f\in S_k(\Gamma_0(N),\xi)$ be a primitive holomorphic cuspidal newform ($k\ge 1$). For any fixed mixed-signature $S_3$-cubic field $K$ (so $\zeta_K(s)=\zeta(s)L(s,f_K)$) or fixed signature-$(2,1)$ $D_4$-quartic field $K$ containing a real quadratic subfield $k$ (so $\zeta_K(s)=\zeta_k(s)L(s,f_K)$ with $\zeta_k(s)=\zeta(s)L(s,\chi_{D_k})$), both $\zeta(s)$ and $\zeta_k(s)$ satisfy ERH unconditionally by Alp\"oge--Claude \cite{AlpogeClaude2026} alone, hence $N_K(\sigma,T)=N_{f_K}(\sigma,T)$ for all $\sigma>\frac{1}{2}$.
+
+(i) Take $Q=1$ and $\mathcal{S}=\{\mathbf{1}_\QQ\}$ in Theorem~\ref{thm:dirichlet-twists}(ii). Because the only character present is $\mathbf{1}_\QQ$, every off-diagonal product $\chi_r\overline{\chi_k}$ in Lemma~\ref{lem:hm} is $\mathbf{1}_\QQ$, so Proposition~\ref{prop:lindelof} is invoked \emph{solely} for the Riemann zeta function $\zeta(s)$ (Alp\"oge--Claude RH alone). Equation \eqref{eq:gl2-twist} at $Q=1$ immediately gives \eqref{eq:gl2-dh}.
+
+(ii) Fix $\sigma\in(\frac{3}{4},1]$ and $\varepsilon>0$, and let $L:=\log(T+16)$. We use the exact zero-detection setup of Theorem~\ref{thm:master} (with $F=\QQ$ and $\mathcal{S}=\{\mathbf{1}_\QQ\}$, mollifier $M_f(s)=\sum_{n\le X}\mu_f(n)n^{-s}$ of length $X:=\exp(\frac{C_2}{\sigma-3/4}\frac{L}{\log L})\ll_{f,\sigma,\varepsilon} T^{\varepsilon/20}$, and a parameter $Y\ge X$ to be chosen below). Partition the zeros of $L(s,f)$ in $\beta\ge\sigma$, $|\gamma|\le T$ into $O_f(L^3)$ subsets $\mathcal{R}=\mathcal{R}_1\cup\mathcal{R}_2$ with $|\gamma_r-\gamma_k|\ge 4L^2+1$ for distinct $r,k$.
+
+For the Type~I zeros $\mathcal{R}_1$, the proof of \eqref{eq:R1-bound} in Theorem~\ref{thm:master} uses \emph{only} $N\ge X$ and $Y\ge X$ (with no restriction on $Y$ beyond $\log Y\ll_f L$), so Alp\"oge--Claude RH alone gives
+\begin{equation}\label{eq:gl2-R1}
+  R_1 \ll_f L^6 Y^{2(1-\sigma)} \ll_{f,\sigma,\varepsilon} Y^{2(1-\sigma)} T^{\varepsilon/2}
+\end{equation}
+for \emph{every} $Y\in[X,T^2]$.
+
+For the Type~II zeros $\mathcal{R}_2$, every $r\in\mathcal{R}_2$ satisfies \eqref{eq:type2-det}. Since $|M_f(\frac{1}{2}+i(\gamma_r+v))|\ll_f X^{1/2} L$ and $|\Gamma(\frac{1}{2}-\beta_r+iv)|\ll e^{-\frac{\pi}{2}|v|}$, applying H\"older's inequality with conjugate exponents $(6,\frac{6}{5})$ against the weight $e^{-\frac{\pi}{2}|v|}$ gives
+\[
+  1 \ll_f Y^{3-6\sigma} X^3 L^6 \int_{-L^2}^{L^2} \left|L\!\left(\tfrac{1}{2}+i(\gamma_r+v),f\right)\right|^6 e^{-\frac{\pi}{2}|v|}\,dv.
+\]
+Summing over $r\in\mathcal{R}_2$ and substituting $t=\gamma_r+v$,
+\[
+  R_2 \ll_f Y^{3-6\sigma} X^3 L^6 \int_{-T-L^2}^{T+L^2} \left|L\!\left(\tfrac{1}{2}+it,f\right)\right|^6 \left(\sum_{r\in\mathcal{R}_2} e^{-\frac{\pi}{2}|t-\gamma_r|}\right) dt.
+\]
+Because the ordinates $\{\gamma_r\}$ are at least $1$-well-spaced, $\sum_{r\in\mathcal{R}_2} e^{-\frac{\pi}{2}|t-\gamma_r|} \le 2\sum_{n=0}^\infty e^{-\frac{\pi}{2}n} < 3$ uniformly for all $t\in\RR$. Moreover, $\overline{L(\frac{1}{2}-it,f)}=L(\frac{1}{2}+it,\overline{f})$ where $\overline{f}\in S_k(\Gamma_0(N),\overline{\xi})$ is also a primitive holomorphic cusp form. Applying Pearce-Crump's arbitrary-level sixth moment \cite[Theorem~1.1]{PearceCrump2026} (extending Jutila's level-one theorem \cite[Theorem~4.7]{Jutila1987}; cf.\ Good \cite{Good1982} and M\"uller \cite{Mueller1992} for mean squares) to both $f$ and $\overline{f}$ yields
+\[
+  \int_{-T-L^2}^{T+L^2} \left|L\!\left(\tfrac{1}{2}+it,f\right)\right|^6 dt \ll_{f,\varepsilon} T^{2+\varepsilon/4},
+\]
+and hence (since $X^3 L^6\ll_{f,\sigma,\varepsilon} T^{\varepsilon/4}$)
+\begin{equation}\label{eq:gl2-R2}
+  R_2 \ll_{f,\sigma,\varepsilon} Y^{3-6\sigma} T^{2+\varepsilon/2}.
+\end{equation}
+Balancing \eqref{eq:gl2-R1} and \eqref{eq:gl2-R2} by choosing $Y := T^{\frac{2}{4\sigma-1}}$ (which satisfies $Y\ge T^{2/3}\ge X$ for all large $T$, since $\sigma\in(\frac{3}{4},1]$) gives $Y^{2(1-\sigma)} = Y^{3-6\sigma}T^2 = T^{\frac{4(1-\sigma)}{4\sigma-1}}$, and multiplying by $O_f(L^3)$ yields \eqref{eq:gl2-subdh}.
+\end{proof}
+
+Table~\ref{tab:gl2-compare} illustrates the quantitative gain of Theorem~\ref{thm:gl2-t}(ii) across the upper unresolved strip $(\frac{3}{4},\thetaG]$ for any fixed primitive holomorphic cusp form $f$ (including $K_{23}=\QQ(\alpha^3-\alpha-1)$ and $K_1=\QQ(2^{1/4})$).
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of the $t$-aspect zero-density exponent $E(\sigma)$ in $N_f(\sigma,T)\ll T^{E(\sigma)+\varepsilon}$ for fixed arbitrary-level $\GL_2$ cusp forms (including $K_{23}$ and $K_1$) across $(\frac{3}{4},\thetaG]$. Pearce-Crump \cite[Theorem~1.5]{PearceCrump2026} applies only for $\sigma\ge\frac{63}{71}\approx 0.8873 > \thetaG$.}
+\label{tab:gl2-compare}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\sigma$ & Thm~\ref{thm:gl2-t}(ii): $\frac{4(1-\sigma)}{4\sigma-1}$ & Density Hyp.: $2(1-\sigma)$ & Cossaboom \cite{Cossaboom2026}: $\frac{5}{2}(1-\sigma)$ & $A(\sigma)=\frac{4}{4\sigma-1}$ \\
+\midrule
+$0.76$ & $0.470588$ & $0.480000$ & $0.600000$ & $1.960784$ \\
+$0.78$ & $0.415094$ & $0.440000$ & $0.550000$ & $1.886792$ \\
+$0.80$ & $0.363636$ & $0.400000$ & $0.500000$ & $1.818182$ \\
+$0.82$ & $0.315789$ & $0.360000$ & $0.450000$ & $1.754386$ \\
+$0.85$ & $0.250000$ & $0.300000$ & $0.375000$ & $1.666667$ \\
+$\thetaG\approx 0.87333$ & $0.203210$ & $0.253335$ & $0.316668$ & $1.604280$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Arithmetic Consequences: Proof of Theorem~\ref{thm:arithmetic}}
+\label{sec:arithmetic}
+% ==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:arithmetic}]
+(i) Fix $\varepsilon\in(0,\frac{1}{8})$, and set $\sigma_0:=\frac{3}{4}+\frac{\varepsilon}{2}$ and $T_1:=(D_k^2 X)^{3/d}$. Applying Theorem~\ref{thm:mixed}(ii) at $(\sigma_0,T_1)$, we obtain
+\begin{align*}
+  \sum_{K\in\mathcal{K}(k,\mathbf{s};X)} N_K(\sigma_0,T_1) &\ll_k X^{1-\sigma_0} T_1^{d(1-\sigma_0)}\exp\!\left(O_{k,\varepsilon}\!\left(\frac{\log X}{\log\log X}\right)\right) \\
+  &\ll_k X^{4(1-\sigma_0)}\exp\!\left(O_{k,\varepsilon}\!\left(\frac{\log X}{\log\log X}\right)\right).
+\end{align*}
+Since $4(1-\sigma_0)=4(\frac{1}{4}-\frac{\varepsilon}{2})=1-2\varepsilon$, the sub-polynomial factor is $\ll_{k,\varepsilon} X^\varepsilon$, so at most $O_{k,\varepsilon}(X^{1-\varepsilon})$ fields $K\in\mathcal{K}(k,\mathbf{s};X)$ have a zero of $\zeta_K(s)$ in $\RePart s\ge\sigma_0$, $|\gamma|\le T_1$.
+
+Let $K\in\mathcal{K}(k,\mathbf{s};X)$ be any non-exceptional field. Because $\zeta_K(s)$ is self-dual, the functional equation maps $\rho\mapsto 1-\rho$ while preserving $|\gamma|\le T_1$; therefore \emph{every} nontrivial zero $\rho=\beta+i\gamma$ of $\zeta_K(s)$ with $|\gamma|\le T_1$ satisfies
+\[
+  \tfrac{1}{8} < 1-\sigma_0 < \beta < \sigma_0 = \tfrac{3}{4}+\tfrac{\varepsilon}{2}.
+\]
+In particular, $\zeta_K(s)$ has neither Siegel zeros nor zeros near $s=0$, so $|\rho|\ge\max(\frac{1}{8},|\gamma|)$ for all $|\gamma|\le T_1$. Now let $2\le x\le D_K^{\frac{12}{d}-\varepsilon}$ and set $T_0:=\min(x,T_1)$. By the explicit formula for $\zeta_K(s)$ \cite[Theorem~5.13]{IwaniecKowalski2004} (cf.\ \cite{LagariasOdlyzko1977}),
+\[
+  \psi_K(x) = x - \sum_{\substack{\rho=\beta+i\gamma\\ |\gamma|\le T_0}} \frac{x^\rho}{\rho} + O_k\!\left(\frac{x(\log(xD_K))^2}{T_0} + (\log x)(\log D_K)\right).
+\]
+Since $T_0\le x\le D_K^{12/d}$, we have $\log(xD_K)\ll_k \log D_K$ and $\log T_0\ll_k \log D_K$. Splitting the zero sum into $|\gamma|\le 1$ (where there are $O_k(\log D_K)$ zeros with $|\rho|\ge\frac{1}{8}$) and unit intervals $n\le |\gamma|<n+1$ ($1\le n\le T_0$, each containing $O_k(\log(D_K(n+2)))$ zeros with $|\rho|\ge n$) gives
+\[
+  \left|\sum_{|\gamma|\le T_0}\frac{x^\rho}{\rho}\right| \le x^{\sigma_0}\sum_{|\gamma|\le T_0}\frac{1}{|\rho|} \ll_k x^{\frac{3}{4}+\frac{\varepsilon}{2}}(\log D_K)^2.
+\]
+For the Perron error term: if $x\le T_1$, then $T_0=x$ and $\frac{x(\log(xD_K))^2}{T_0}\ll_k (\log D_K)^2$; if $T_1<x\le D_K^{\frac{12}{d}-\varepsilon}$, then $T_0=T_1=(D_k^2 X)^{3/d}\ge D_K^{3/d}$ (since $D_K\le D_k^2 X$), so
+\[
+  \frac{x}{T_0} \le x^{3/4}\frac{x^{1/4}}{D_K^{3/d}} \le x^{3/4} D_K^{-\varepsilon/4} \le x^{3/4}.
+\]
+Thus \eqref{eq:pit} holds uniformly for all $2\le x\le D_K^{\frac{12}{d}-\varepsilon}$. When $x\ge (\log D_K)^{4/\varepsilon}$, $(\log D_K)^2\le x^{\varepsilon/2}$, giving $\psi_K(x)=x+O_{k,\varepsilon}(x^{\frac{3}{4}+\varepsilon})$. Finally, for any $\delta\in(0,1)$, applying \eqref{eq:pit} with $\varepsilon:=\delta/32$ gives $(\log D_K)^2 x^{\frac{3}{4}+\frac{\varepsilon}{2}}/x = (\log D_K)^2 x^{-\frac{1}{4}+\frac{\delta}{64}} \to 0$ uniformly for $(\log D_K)^{8+\delta}\le x\le D_K^{\frac{12}{d}-\delta}$ (since $(8+\delta)(\frac{1}{4}-\frac{\delta}{64}) > 2$ for $\delta\in(0,8)$), outside $O_{k,\delta}(X^{1-\delta/32})$ fields.
+
+(ii) Fix a smooth nonnegative bump function $\phi\in C_c^\infty([\frac{1}{2},1])$ with $\int_0^\infty\phi(u)\,du=1$, and let $\Phi(s):=\int_0^\infty\phi(u)u^{s-1}\,du$ (entire, $\Phi(1)=1$, and $|\Phi(\sigma+it)|\ll_A (1+|t|)^{-A}$ uniformly on compact $\sigma$-strips for every $A>0$). For $K\in\mathcal{K}(k,\mathbf{s};X)$ and $P\ge 4$, define
+\[
+  S_K(P) := \sum_{\mathfrak{n}} \Lambda_k(\mathfrak{n})\bigl(1+\chi_{K/k}(\mathfrak{n})\bigr)\phi\!\left(\frac{\Norm(\mathfrak{n})}{P}\right) = \frac{1}{2\pi i}\int_{(2)}\left(-\frac{\zeta_k'}{\zeta_k}(s)-\frac{L_k'}{L_k}(s,\chi_{K/k})\right)P^s\Phi(s)\,ds.
+\]
+Set $T_2:=(\log(D_k^2 X))^2$ and suppose that $K$ satisfies $N_k(\sigma_1,T_2;\chi_{K/k})=0$ for a threshold $\sigma_1\in(\frac{1}{2},1)$. Shifting the contour to $\RePart s=-\frac{1}{2}$ picks up:
+\begin{itemize}
+\item the simple pole of $-\zeta_k'/\zeta_k$ at $s=1$, contributing $P\Phi(1)=P$ (while $L_k(s,\chi_{K/k})$ is entire and nonvanishing at $s=1$);
+\item the nontrivial zeros of $\zeta_k(s)$, all lying on $\RePart\rho=\frac{1}{2}$ by Axiom Math \cite{AxiomMath2026} and Baiying Liu \cite{Liu2026GRH}, contributing $O_k(P^{1/2})$;
+\item the nontrivial zeros of $L_k(s,\chi_{K/k})$ with $|\gamma|\le T_2$ (all having $\beta<\sigma_1$), contributing $\ll_k P^{\sigma_1}\sum_{n\ge 0}(1+n)^{-3}\log(D_K(n+2))$, hence $O_k(P^{\sigma_1}\log D_K)$;
+\item the nontrivial zeros of $L_k(s,\chi_{K/k})$ with $|\gamma|>T_2$, giving $\ll_k P\sum_{n\ge T_2}n^{-4}\log(D_K(n+2))$, hence $O_k(P(\log D_K)^{-5})$;
+\item the pole at $s=0$ and the line $\RePart s=-\frac{1}{2}$, contributing $O_k(\log D_K)$.
+\end{itemize}
+Hence $S_K(P) = P + O_k\bigl(P^{\sigma_1}\log D_K + P(\log D_K)^{-5} + P^{1/2} + \log D_K\bigr)$. On the other hand, in the sum defining $S_K(P)$:
+\begin{itemize}
+\item prime powers $\mathfrak{p}^m$ ($m\ge 2$) and higher-degree primes ($\Norm(\mathfrak{p})=p^f$, $f\ge 2$) contribute $O_k(P^{1/2})$;
+\item ramified primes $\mathfrak{p}\mid\mathfrak{f}_{K/k}$ (where $1+\chi_{K/k}(\mathfrak{p})=1$) contribute at most $\|\phi\|_\infty \sum_{\mathfrak{p}\mid\mathfrak{f}_{K/k}} \log\Norm(\mathfrak{p})$, which is $\le \|\phi\|_\infty \log\Norm(\mathfrak{f}_{K/k}) \ll \log D_K$;
+\item inert primes ($\chi_{K/k}(\mathfrak{p})=-1$) contribute $0$.
+\end{itemize}
+Therefore, choosing $P = C_1(k,\sigma_1)(\log D_K)^{\frac{1}{1-\sigma_1}}$ with $C_1(k,\sigma_1)$ sufficiently large ensures that for all $K$ with $D_K\ge D_0(k,\sigma_1)$ and $N_k(\sigma_1,T_2;\chi_{K/k})=0$, the remaining sum over unramified degree-$1$ split prime ideals $\mathfrak{p}$ with $\Norm(\mathfrak{p})\le P$ is $\ge \frac{1}{2}P > 0$, proving $\Norm(\mathfrak{p}_{\min}(K/k))\le P$. (The finitely many fields with $D_K<D_0(k,\sigma_1)$ are absorbed into the implied constant.)
+
+\emph{Proof of (a):} Given $\varepsilon>0$, choose $\sigma_1:=\frac{3}{4}+\delta$ with $\delta:=\frac{\varepsilon}{4(4+\varepsilon)}$, so $\frac{1}{1-\sigma_1}=4+\varepsilon$. By Theorem~\ref{thm:mixed}(ii) at $(\sigma_1,T_2)$, the number of exceptional fields is at most
+\[
+  \sum_{K\in\mathcal{K}(k,\mathbf{s};X)} N_K(\sigma_1,T_2) \ll_k X^{\frac{1}{4}-\delta} T_2^{d/4}\exp\!\left(O_{k,\varepsilon}\!\left(\frac{\log X}{\log\log X}\right)\right) \ll_{k,\varepsilon} X^{1/4}.
+\]
+
+\emph{Proof of (b):} Given $\eta\in(0,1]$, choose $\sigma_1:=\frac{1}{2}+\delta$ with $\delta:=\frac{\eta}{2(2+\eta)}$, so $\frac{1}{1-\sigma_1}=2+\eta$ and $\frac{4(1-\sigma_1)}{3-2\sigma_1}=1-\frac{\delta}{1-\delta} < 1-\delta$. By Theorem~\ref{thm:mixed}(iii) with $\varepsilon':=\frac{\eta}{8(2+\eta)}$ at $(\sigma_1,T_2)$, the number of exceptional fields is at most
+\[
+  \sum_{K\in\mathcal{K}(k,\mathbf{s};X)} N_K(\sigma_1,T_2) \ll_{k,\eta} (X T_2)^{\varepsilon'} T_2 \left(X^{1-\frac{\delta}{1-\delta}} + X^{\frac{1}{2}-\delta} T_2^{d/2}\right) \ll_{k,\eta} X^{1-\frac{\eta}{4(2+\eta)}},
+\]
+since $\frac{\delta}{1-\delta} > \delta = \frac{\eta}{2(2+\eta)}$ and $(XT_2)^{\varepsilon'}T_2 \ll_{k,\eta} X^{\frac{\eta}{4(2+\eta)}}$.
+\end{proof}
+
+% ==============================================================================
+\section{Concrete Non-CM Showcase Fields and Computational Verification}
+\label{sec:showcase}
+% ==============================================================================
+
+To anchor the general theorems in explicit non-CM arithmetic, we record five concrete showcase examples certified both algebraically and by exact computation in \texttt{verification.py} (pure Python~3 standard library) and PARI/GP.
+
+\begin{example}[Explicit signature-squaring triple over $k=\QQ(\sqrt{2})$]
+Take $k=\QQ(\sqrt{2})$ ($d=2$, $D_k=8$) and mixed signature $\mathbf{s}=(+1,-1)$:
+\begin{itemize}
+\item $K_1 = \QQ(2^{1/4}) = k(\sqrt{\sqrt{2}})$, minimal polynomial $x^4-2$, $D_{K_1}=-2048$, signature $(2,1)$, non-CM $D_4$-quartic ($\Norm(\mathfrak{f}_{K_1/k})=32$);
+\item $K_2 = \QQ(\sqrt{1+2\sqrt{2}}) = k(\sqrt{1+2\sqrt{2}})$, minimal polynomial $x^4-2x^2-7$, $D_{K_2}=-1792$, signature $(2,1)$, non-CM $D_4$-quartic ($\Norm(\mathfrak{f}_{K_2/k})=28$).
+\end{itemize}
+Neither $K_1$ nor $K_2$ is totally real or CM, yet their product $\alpha_1\alpha_2 = \sqrt{2}(1+2\sqrt{2}) = 4+\sqrt{2}$ is \emph{totally positive} ($4\pm\sqrt{2}>0$), so the third quadratic subextension of $K_1 K_2/k$ is
+\[
+  K_{12} = \QQ\bigl(\sqrt{4+\sqrt{2}}\bigr), \qquad x^4-8x^2+14=0, \qquad D_{K_{12}}=+14336, \qquad \text{signature } (4,0),
+\]
+a \emph{totally real} quartic field whose Dedekind zeta function satisfies ERH unconditionally by \cite{AxiomMath2026,Liu2026GRH}. Every off-diagonal pair in $\mathcal{K}(\QQ(\sqrt{2}),(+1,-1);X)$ undergoes this exact collapse.
+\end{example}
+
+\begin{example}[Explicit non-CM $D_4$ family $K_d$, and fixed $S_3$, $S_4$, $S_5$ fields]
+Table~\ref{tab:showcase} lists exact verified invariants and unconditional zero-exclusion results for our one-parameter non-CM $D_4$-quartic family $K_d=\QQ((2d^2)^{1/4})$ and three canonical fixed non-CM fields of Galois groups $S_3$, $S_4$, and $S_5$:
+\begin{itemize}
+\item $K_{23}=\QQ(\alpha)$ ($\alpha^3-\alpha-1=0$, $D=-23$, signature $(1,1)$, $S_3$): Theorem~\ref{thm:gl2-t}(ii) gives $N_{K_{23}}(\sigma,T)\ll_{\sigma,\varepsilon} T^{\frac{4(1-\sigma)}{4\sigma-1}+\varepsilon}$ throughout $(\frac{3}{4},\thetaG]$ (improving both the Density Hypothesis and Cossaboom), while Theorem~\ref{thm:dirichlet-twists}(ii) gives $(QT)^{2(1-\sigma)}e^{o(\log QT)}$ for its rational twists.
+\item $K_{283}=\QQ(\alpha)$ ($\alpha^4-\alpha-1=0$, $D=-283$ prime, signature $(2,1)$, full Galois group $S_4$ witnessed by Frobenius cycle types $(4)$, $(1,3)$, $(1,1,2)$ modulo primes $p\le 100$): Theorem~\ref{thm:dirichlet-twists}(ii) reduces the twist exponent from $4(1-\sigma)$ to $3(1-\sigma)$ via $\Ind_{D_4}^{S_4}(\psi_{\mathrm{swap}})=\rho_3$, yielding $100\%$ zero-free Dirichlet twists throughout $(\frac{3}{4},1]$ up to $|t|\le Q^{\frac{3\sigma-1}{3(1-\sigma)}-\delta}$.
+\item $K_{2869}=\QQ(\beta)$ ($\beta^5-\beta-1=0$, $D=2869=19\cdot 151$, signature $(1,2)$, full Galois group $S_5$ witnessed by a $5$-cycle $(5)$ and transposition $(1,1,1,2)$ modulo primes $p\le 300$): Theorem~\ref{thm:dirichlet-twists}(i) with $m=5\le 7$ gives $(QT)^{5(1-\sigma)}e^{o(\log QT)}$ and $100\%$ zero-free twists throughout the \emph{entire} upper strip $(\frac{3}{4},1]$ using only Alp\"oge--Claude Dirichlet GRH.
+\end{itemize}
+\end{example}
+
+\begin{table}[htbp]
+\centering
+\caption{Concrete verified non-CM showcase fields and unconditional zero-exclusion consequences.}
+\label{tab:showcase}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Field & Polynomial & $D_K$ & Sig. & $\Gal$ & Unconditional bound on $(\frac{3}{4},\thetaG]$ \\
+\midrule
+$K_1$ & $x^4-2$ & $-2048$ & $(2,1)$ & $D_4$ & $N_{K_1}(\sigma,T)\ll T^{\frac{4(1-\sigma)}{4\sigma-1}+\varepsilon}$ (Thm~\ref{thm:gl2-t}(ii)) \\
+$K_d$ ($d$ odd sqfree) & $x^4-2d^2$ & $-2048d^2$ & $(2,1)$ & $D_4$ & $100\%$ zero-free to $D_{K_d}^{\frac{2\sigma-1}{4(1-\sigma)}-\delta}$ (Cor~\ref{cor:Kd}) \\
+$K_{23}$ & $x^3-x-1$ & $-23$ & $(1,1)$ & $S_3$ & $N_{K_{23}}(\sigma,T)\ll T^{\frac{4(1-\sigma)}{4\sigma-1}+\varepsilon}$ (Thm~\ref{thm:gl2-t}(ii)) \\
+$K_{283}$ & $x^4-x-1$ & $-283$ & $(2,1)$ & $S_4$ & Twists: $(QT)^{3(1-\sigma)}e^{o(\log QT)}$ (Thm~\ref{thm:dirichlet-twists}(ii)) \\
+$K_{2869}$ & $x^5-x-1$ & $2869$ & $(1,2)$ & $S_5$ & Twists: $(QT)^{5(1-\sigma)}e^{o(\log QT)}$ (Thm~\ref{thm:dirichlet-twists}(i)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent computational verification and scope}
+The accompanying standalone Python~3 script \texttt{verification.py} (using only the Python standard library; zero external dependencies) independently verifies six test suites in under one second:
+\begin{enumerate}[(1)]
+\item Exact signature-squaring and CM-coset closure for $d=2,3,4,5$;
+\item Exact finite-group character and monomial induction identities for $S_3$, $D_4$, $A_4$, and $S_4$ (including $\Ind_{D_4}^{S_4}(\psi_{\mathrm{swap}})=\rho_3$, $\Ind_{V_4}^{A_4}(\psi_{V_4})=\rho_3$, and $\rho_2\otimes\chi=\rho_2$ for all four linear characters of $D_4$);
+\item Analytic constants in Proposition~\ref{prop:lindelof} ($e^{-1}-1=-0.632121<0$), the Stirling triangle ratio, the Hal\'asz weight minimum $\min_{[1/2,2]}ye^{-y}=2e^{-2}=0.270671>\frac{1}{4}$, and Taylor $\beta_r$-removal convergence ($e^{1/2}<2$);
+\item Dense-grid checks of all zero-density exponents, the $m$-power Type~I optimization of Theorem~\ref{thm:mixed}(iii), and strict dominance of Theorem~\ref{thm:gl2-t}(ii) over both Cossaboom and the Density Hypothesis across $(\frac{3}{4},\thetaG]$;
+\item Exact narrow ray-class character sums on $\QQ(\sqrt{2})$ up to $Q=1000$ illustrating Remark~\ref{rem:unit-order};
+\item Exact discriminants, root signatures, Frobenius cycle types, and twist Euler-factor checks ($a_p(K_d)-a_p(\QQ(\sqrt{2}))=(a_p(K_1)-a_p(\QQ(\sqrt{2})))(d^*/p)$ for all odd squarefree $d\le 25$ and unramified primes $p\le 200$, cross-checked in PARI/GP including ramified primes and exact field discriminants $-2048d^2$).
+\end{enumerate}
+
+\emph{Scope and disclosure.} None of the theorems in this paper proves full ERH ($\RePart s=\frac{1}{2}$) unconditionally for an individual non-CM number field; rather, they establish unconditional zero-exclusion for $100\%$ of non-CM fields in natural families across the entire unresolved strip $(\frac{1}{2},\thetaG]$ and strictly sub-Density-Hypothesis bounds for fixed non-CM $S_3$/$D_4$ fields and arbitrary-level $\GL_2$ cusp forms on $(\frac{3}{4},\thetaG]$. Literature synthesis, proof development, computational verification, adversarial auditing, and manuscript preparation were conducted in an AI-assisted mathematical research loop.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -77,6 +77,7 @@ This register preserves the repository's recorded priority assessments and attri
 | --- | --- |
 | [Off-line Artin holomorphy, CM-core rigidity, and $\mathrm{PSL}_2(\mathbb{F}_q)$ zero multiplicities](papers/erh-off-line-artin-monomial-cones/) | Provisional (no prior proof found); Alpöge–Claude (2026), Axiom Math (`2611.01389v1`), Baiying Liu (`2611.01371`), Foote–Murty (1989), Foote–Wales (1990), Rhoades (1993), Booker (2006), Ginsberg (2011, 2013), and Foote–Ginsberg–Murty (2015) credited; AI-assisted research |
 | [Linear-algebraic obstructions, Hadamard–inertia defects, and two-cutoff reductions for non-CM ERH](papers/erh-non-cm-obstructions-reductions/) | Provisional (no prior proof found); Alpöge–Claude (2026), Axiom Math (`2611.01389v1`, §6.4), Baiying Liu (`2611.01371v3`), Weil (1956), Fischer (1908), Deligne (1979), Stark (1974), Lagarias–Odlyzko (1977), Heath-Brown (1995), and Landau (1905) credited; AI-assisted research |
+| [CM-coset collapse, signature-squaring, and unconditional zero-exclusion for non-CM number fields](papers/erh-non-cm-coset-collapse-zero-exclusion/) | Provisional (no prior proof found); Alpöge–Claude (2026), Axiom Math (`2611.01389v1`), Baiying Liu (`2611.01371v3`, `2611.00741v1`), Pearce-Crump (`2609.39706v2`), Cossaboom (`2609.27715v1`), Goldmakher–Louvel (2013), Soundararajan (2009), Heath-Brown (1995), and Jutila (1987) credited; AI-assisted research |
 
 ### Scoped extensions and quantitative improvements
 

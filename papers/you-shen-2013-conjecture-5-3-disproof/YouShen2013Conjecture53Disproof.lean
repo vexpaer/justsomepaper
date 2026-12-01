@@ -653,7 +653,7 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
 theorem exp2_Dn {n : ℕ} (hn : 3 ≤ n) : exp2 (Dn n) = n := by
   apply le_antisymm
   · exact Nat.sInf_le ⟨by omega, hasEssDiffWalks_Dn_n hn⟩
-   · apply le_csInf ⟨n, ⟨by omega, hasEssDiffWalks_Dn_n hn⟩⟩
+  · apply le_csInf ⟨n, ⟨by omega, hasEssDiffWalks_Dn_n hn⟩⟩
     intro k ⟨hk0, hk⟩
     by_contra hlt
     push_neg at hlt
@@ -818,9 +818,9 @@ lemma walk_sign_adjacent_eq {n : ℕ} (hn : 3 ≤ n) {u : Fin n}
         have hmem : i ∈ cycleSteps w := by simp [cycleSteps, hne]
         rw [hi₀, Finset.mem_singleton] at hmem
         exact hmem
-       · intro hEq
-         subst i
-         have hmem : i₀ ∈ cycleSteps w := by rw [hi₀]; exact Finset.mem_singleton_self i₀
+      · intro hEq
+        subst i
+        have hmem : i₀ ∈ cycleSteps w := by rw [hi₀]; exact Finset.mem_singleton_self i₀
         simp only [cycleSteps, Finset.mem_filter, Finset.mem_univ, true_and] at hmem
         exact ⟨hj, hmem⟩
     rw [hsing, Finset.card_singleton] at hv
@@ -870,16 +870,16 @@ theorem not_hasSSSDWalks_Dn_odd {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n)
       · left
         rw [walk_sign_loop_closed hn0 w s h0, sign_pow_odd hs u u hodd]
       · right
-         have hmod := end_val_mod_eq hn0 w
- have hfull : (cycleSteps w).card = n := by
- by_cases hsum : u.val + (cycleSteps w).card < n
- · rw [Nat.mod_eq_of_lt hsum] at hmod
- omega
- · have hge : n ≤ u.val + (cycleSteps w).card := by omega
- have hlt' : u.val + (cycleSteps w).card - n < n := by omega
- rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hmod
-             omega
-         exact walk_sign_full_cycle hn0 w s hfull
+        have hmod := end_val_mod_eq hn0 w
+        have hfull : (cycleSteps w).card = n := by
+          by_cases hsum : u.val + (cycleSteps w).card < n
+          · rw [Nat.mod_eq_of_lt hsum] at hmod
+            omega
+          · have hge : n ≤ u.val + (cycleSteps w).card := by omega
+            have hlt' : u.val + (cycleSteps w).card - n < n := by omega
+            rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hmod
+            omega
+        exact walk_sign_full_cycle hn0 w s hfull
     have hsuu_ne : s u u ≠ cycleSign hn0 s := by
       intro heq
       apply hne
@@ -981,7 +981,8 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
         _ = s u u ^ a := by simp
     · apply Finset.prod_congr rfl
       intro i _
-      dsimp only [twoLoopWalk, Fin.castAdd, Fin.natAdd, Fin.castSucc, Fin.succ]
+      dsimp only [twoLoopWalk]
+      simp only [Fin.val_castAdd, Fin.val_natAdd, Fin.val_castSucc, Fin.val_succ]
       by_cases hi0 : i.val = 0
       · have hle1 : a + i.val ≤ a := by omega
         have hgt2 : ¬ (a + i.val + 1 ≤ a) := by omega
@@ -1011,7 +1012,7 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
           have h1 : a + 0 + i.val ≤ a := by omega
           have h2 : ¬ (a + 0 + i.val + 1 ≤ a) := by omega
           have h3 : ¬ (a + 0 + i.val + 1 ≤ a + 0) := by omega
-          simp [h1, h2, h3, shiftVertex_zero]
+          simp [hi0, h2, h3, shiftVertex_zero]
         · have h1 : ¬ (a + b + i.val ≤ a) := by omega
           have h2 : a + b + i.val ≤ a + b := by omega
           have h3 : ¬ (a + b + i.val + 1 ≤ a) := by omega
@@ -1069,7 +1070,8 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       ∏ i : Fin r, s (shiftVertex hn u i.val) (shiftVertex hn u (i.val + 1)) := by
     apply Finset.prod_congr rfl
     intro i _
-    dsimp only [insertLoopWalk, Fin.castAdd, Fin.natAdd, Fin.castSucc, Fin.succ]
+    dsimp only [insertLoopWalk]
+    simp only [Fin.val_castAdd, Fin.val_natAdd, Fin.val_castSucc, Fin.val_succ]
     by_cases hi0 : i.val = 0
     · have h1 : a + i.val ≤ a := by omega
       have h2 : ¬ (a + i.val + 1 ≤ a) := by omega
@@ -1091,7 +1093,8 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
         ((insertLoopWalk hn u a r b).vertices (Fin.castAdd b (Fin.natAdd (a + r) i)).succ)) =
       s (shiftVertex hn u r) (shiftVertex hn u r) := by
     rw [Fin.prod_univ_one]
-    dsimp only [insertLoopWalk, Fin.castAdd, Fin.natAdd, Fin.castSucc, Fin.succ]
+    dsimp only [insertLoopWalk]
+    simp only [Fin.val_castAdd, Fin.val_natAdd, Fin.val_castSucc, Fin.val_succ]
     by_cases hr0 : r = 0
     · subst hr0
       have h1 : a + 0 + 0 ≤ a := by omega

@@ -134,7 +134,7 @@ noncomputable def baseDigraph {n : ℕ} (D : Fin n → Fin n → Bool) : ℕ :=
 theorem proposition_5_2 {n : ℕ} (D : Fin n → Fin n → Bool)
     (hne : {k : ℕ | 0 < k ∧ ∃ s : Fin n → Fin n → ℤ, IsValidSigning s ∧ HasSSSDWalks D s k}.Nonempty) :
     exp2 D ≤ baseDigraph D := by
-  apply le_csInf hne
+   · apply le_csInf ⟨n, ⟨by omega, hasEssDiffWalks_Dn_n hn⟩⟩
   intro k ⟨hk, s, _, hsssd⟩
   apply Nat.sInf_le
   refine ⟨hk, fun u v => ?_⟩
@@ -818,7 +818,8 @@ lemma walk_sign_adjacent_eq {n : ℕ} (hn : 3 ≤ n) {u : Fin n}
         have hmem : i ∈ cycleSteps w := by simp [cycleSteps, hne]
         rw [hi₀, Finset.mem_singleton] at hmem
         exact hmem
-      · rintro rfl
+       · intro hEq
+         subst i
         have hmem : i₀ ∈ cycleSteps w := by rw [hi₀]; exact Finset.mem_singleton_self i₀
         simp only [cycleSteps, Finset.mem_filter, Finset.mem_univ, true_and] at hmem
         exact ⟨hj, hmem⟩
@@ -869,8 +870,16 @@ theorem not_hasSSSDWalks_Dn_odd {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n)
       · left
         rw [walk_sign_loop_closed hn0 w s h0, sign_pow_odd hs u u hodd]
       · right
-        have hfull : (cycleSteps w).card = n := by omega
-        exact walk_sign_full_cycle hn0 w s hfull
+         have hmod := end_val_mod_eq hn0 w
+         have hfull : (cycleSteps w).card = n := by
+           by_cases hsum : u.val + (cycleSteps w).card < n
+           · rw [Nat.mod_eq_of_lt hsum] at hmod
+             omega
+           · have hge : n ≤ u.val + (cycleSteps w).card := by omega
+             have hlt' : u.val + (cycleSteps w).card - n < n := by omega
+             rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hmod
+             omega
+         exact walk_sign_full_cycle hn0 w s hfull
     have hsuu_ne : s u u ≠ cycleSign hn0 s := by
       intro heq
       apply hne
@@ -957,7 +966,7 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
             ((twoLoopWalk hn u a b c).vertices (Fin.castAdd c (Fin.castAdd b i)).succ) = s u u := by
         intro i
         dsimp only [twoLoopWalk]
-          simp only [Fin.val_castAdd, Fin.val_castSucc, Fin.val_succ]
+        simp only [Fin.val_castAdd, Fin.val_castSucc, Fin.val_succ]
         have hi1 : i.val ≤ a := by omega
         have hi2 : i.val + 1 ≤ a := by omega
         simp [hi1, hi2]
@@ -1041,7 +1050,7 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
           ((insertLoopWalk hn u a r b).vertices (Fin.castAdd b (Fin.castAdd 1 (Fin.castAdd r i))).succ) = s u u := by
       intro i
       dsimp only [insertLoopWalk]
-    simp only [Fin.val_castAdd, Fin.val_castSucc, Fin.val_succ]
+      simp only [Fin.val_castAdd, Fin.val_castSucc, Fin.val_succ]
       have h1 : i.val ≤ a := by omega
       have h2 : i.val + 1 ≤ a := by omega
       simp [h1, h2]

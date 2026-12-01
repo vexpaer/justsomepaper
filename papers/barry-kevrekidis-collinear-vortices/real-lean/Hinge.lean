@@ -99,9 +99,9 @@ def posDiff (a b : ℝ) : ℝ := max (b-a) 0
 /-- Clipping the highest occupied level down to the next highest level
 splits the positive-difference kernel into a smaller one and one cut. -/
 theorem clip_identity (a b m M : ℝ) (hm : m < M)
-    (ha : a=M ∨ a≤m) (hb : b=M ∨ b≤m) :
+    (ha : a = M ∨ a ≤ m) (hb : b = M ∨ b ≤ m) :
     posDiff a b = posDiff (min a m) (min b m) +
-      (M-m)*cutKernel (decide (m<a)) (decide (m<b)) := by
+      (M-m)*cutKernel (decide (m < a)) (decide (m < b)) := by
   rcases ha with rfl | ha <;> rcases hb with rfl | hb
   · simp [posDiff, cutKernel, min_eq_right hm.le, hm]
   · simp [posDiff, cutKernel, min_eq_right hm.le, min_eq_left hb,
@@ -130,8 +130,8 @@ theorem score_posDiff_nonneg_of_mem (s : Finset ℝ) (xs : List ℝ)
         have hmM : m < M := by
           have hne : m ≠ M := (Finset.mem_erase.mp hm).1
           exact lt_of_le_of_ne (s.le_max' m (Finset.mem_erase.mp hm).2) hne
-        have hclass (a : ℝ) (ha : a ∈ s) : a=M ∨ a≤m := by
-          by_cases h : a=M
+        have hclass (a : ℝ) (ha : a ∈ s) : a = M ∨ a ≤ m := by
+          by_cases h : a = M
           · exact Or.inl h
           · exact Or.inr (t.le_max' a (Finset.mem_erase.mpr ⟨h,ha⟩))
         have hclip (a : ℝ) (ha : a ∈ s) : min a m ∈ t := by
@@ -139,24 +139,24 @@ theorem score_posDiff_nonneg_of_mem (s : Finset ℝ) (xs : List ℝ)
           · rw [h, min_eq_right hmM.le]
             exact hm
           · rw [min_eq_left h]
-            exact Finset.mem_erase.mpr ⟨fun he => (not_lt_of_ge h) (he ▸ hmM),ha⟩
+            exact Finset.mem_erase.mpr ⟨fun he => by subst a; exact (not_lt_of_ge h) hmM, ha⟩
         have hsmall := ih t (Finset.erase_ssubset hM) (xs.map (fun a => min a m))
           (by
             intro a ha
             obtain ⟨b,hb,rfl⟩ := List.mem_map.mp ha
             exact hclip b (hxs b hb))
-        have hcut : 0 ≤ score cutKernel (xs.map (fun a => decide (m<a))) := by
+        have hcut : 0 ≤ score cutKernel (xs.map (fun a => decide (m < a))) := by
           rw [score_cut]
-          exact_mod_cast directedCut_nonneg (xs.map (fun a => decide (m<a)))
+          exact_mod_cast directedCut_nonneg (xs.map (fun a => decide (m < a)))
         have hid : score posDiff xs =
           score (fun a b => posDiff (min a m) (min b m) +
-            (M-m)*cutKernel (decide (m<a)) (decide (m<b))) xs :=
+            (M-m)*cutKernel (decide (m < a)) (decide (m < b))) xs :=
           score_congr _ _ xs (fun a ha b hb => clip_identity a b m M hmM
             (hclass a (hxs a ha)) (hclass b (hxs b hb)))
         rw [hid, score_add, score_smul, ← score_map posDiff (fun a => min a m),
-          ← score_map cutKernel (fun a => decide (m<a))]
+          ← score_map cutKernel (fun a => decide (m < a))]
         exact add_nonneg hsmall (mul_nonneg (sub_nonneg.mpr hmM.le) hcut)
-      · have hall (a : ℝ) (ha : a ∈ s) : a=M := by
+      · have hall (a : ℝ) (ha : a ∈ s) : a = M := by
           by_contra h
           exact ht ⟨a, Finset.mem_erase.mpr ⟨h,ha⟩⟩
         have he : score posDiff xs = score (fun _ _ => 0) xs :=

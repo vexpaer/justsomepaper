@@ -10,3 +10,7 @@ Proof: b(d) tends to b0=(1-a/c)/2+a alpha>0. For h=log g, h'(0)=psi(b(d))-psi(d)
 The source Lean addresses other results, not this theorem; no full Lean verification or priority is claimed. AI-assisted research (Gemini) and scoped review (ChatGPT).
 
 [Original Drive archive](https://drive.google.com/drive/folders/1gqHsOe6ARtU8FbB7ITwF6jTFjU4KFsRu).
+
+## Lean 4 verification
+
+The source export now passes the [scoped Lean replay and selected-declaration axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46648916332/job/142647479577) on Lean 4.33.1. The audited declarations cover the previously formalized polynomial-family counterexamples and general concavity-growth lemmas. The new distinct-parameter boundary obstruction proved in this manuscript is **not** formalized by that Lean source.

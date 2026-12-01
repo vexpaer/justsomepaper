@@ -1,0 +1,64 @@
+name: E17 antisymmetric convergence — scoped Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths: ['papers/e17-antisymmetric-convergence/**', '.github/workflows/e17-antisymmetric-convergence-lean.yml']
+  pull_request:
+    paths: ['papers/e17-antisymmetric-convergence/**', '.github/workflows/e17-antisymmetric-convergence-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/e17-antisymmetric-convergence
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit the scoped formalization
+        run: |
+          set -euo pipefail
+          lean --version
+          lean E17_Antisymmetric_Convergence_Verified.lean 2>&1 | tee lean-axioms.txt
+          if grep -E 'sorryAx|declaration uses .sorry.' lean-axioms.txt; then exit 1; fi
+          grep -q 'e17_antisymmetric_d_ED_converges' lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          names = ["block_prob_conservation","cross_block_12_is_product","cross_block_21_is_product","diag_block_22_is_pas","superadditive_mul","fekete_superadditive_convergence","e17_antisymmetric_d_ED_converges","e17_even_lower_bound","e17_odd_lower_bound"]
+          for name in names:
+              matches = re.findall(r"'[^']*\b" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(matches) == 1, (name, matches)
+              assert {x.strip() for x in matches[0].split(",") if x.strip()} <= allowed, (name, matches)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e17-antisymmetric-convergence-lean-axioms
+          path: papers/e17-antisymmetric-convergence/lean-axioms.txt
+          if-no-files-found: warn
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish scoped research archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=e17-antisymmetric-convergence-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=e17-antisymmetric-convergence/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:papers/e17-antisymmetric-convergence"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" "papers/e17-antisymmetric-convergence/E17_Antisymmetric_Convergence_Manuscript.md" "papers/e17-antisymmetric-convergence/E17_Antisymmetric_Convergence_Verified.lean" "papers/e17-antisymmetric-convergence/verify_e17_antisymmetric_convergence.py" --target "$(git rev-parse HEAD)" --title "E17 antisymmetric-state convergence v1.0.0 (scoped)" --notes "Provisional convergence subproblem only; full E17 and exact limit value remain open. Lean verifies entrywise identities and conditional convergence, not the operational LOCC bridge." --latest=false

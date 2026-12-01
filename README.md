@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**51 research paper directories · [10 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**52 research paper directories · [10 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -34,6 +34,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Release | Lean verification |
 | --- | --- | --- | --- |
+| [E17 — Convergence of rescaled antisymmetric-state distillable entanglement](papers/e17-antisymmetric-convergence/) | Provisional proof that $d E_D(\rho_{\mathrm{as}}^{(d)})$ converges; E17 exact finite-d rates and limit value remain open (Improved only) | CI publication pending | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/e17-antisymmetric-convergence-lean.yml) — entrywise identities and conditional convergence; LOCC operational bridge and upper bound not formalized |
 | [Barry–Kevrekidis collinear vortex equilibria](papers/barry-kevrekidis-collinear-vortices/) | Claimed all-N existence, uniqueness and reflection symmetry (Conjecture 4.5); Conjecture 4.6 partial only | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v1.0.0) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/barry-kevrekidis-collinear-vortices-lean.yml) — algebraic core only; actual real analytic proof incomplete |
 | [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Sharp inequality for arbitrary countable phase-invariant single-mode mixtures; general F19 remains open | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/f19-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml) — explicit planar series inequality; operator identification remains in the manuscript |
 | [O13 — Entanglement-depth speed frontier for complete quantum battery charging](papers/o13-battery-entanglement-depth/) | First publicly checkable self-contained proof and Lean 4 formalization of official O13 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/o13-battery-entanglement-depth-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/o13-battery-entanglement-depth-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/o13-battery-entanglement-depth-lean.yml) |

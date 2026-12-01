@@ -30,6 +30,7 @@ This register preserves the repository's recorded priority assessments and attri
 
 | Paper | Recorded priority and prior work |
 | --- | --- |
+| [E17 — Antisymmetric-state convergence](papers/e17-antisymmetric-convergence/) | Provisional for limit existence and the specialized conditional Lean theorem; prior bounds by [Christandl–Schuch–Winter](https://arxiv.org/abs/0910.4151), [Rains](https://arxiv.org/abs/quant-ph/0008047), and [Vidal–Werner](https://arxiv.org/abs/quant-ph/0102117); Fekete's lemma already in [mathlib](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Analysis/Subadditive.lean). Full E17 open. |
 | [Barry–Kevrekidis collinear vortex equilibria](papers/barry-kevrekidis-collinear-vortices/) | Provisional for all-N Conjecture 4.5 existence/uniqueness/symmetry; [original 2013 paper](https://arxiv.org/abs/1306.1545); 4.6 incomplete, formalization partial; adjacent polygon Conjecture 4.4 excluded |
 | [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Partial result; general F19 remains open |
 | [O13 — Entanglement-depth speed frontier for complete quantum battery charging](papers/o13-battery-entanglement-depth/) | Provisional; exact staircase frontier and cluster-flip sharpness announced by Sun, Lu, and Jin (arXiv:2605.16935v1); original conjecture and three special cases due to Shi et al. (arXiv:2503.02667) |

@@ -128,7 +128,7 @@ lemma pineapple_degree_zero (n k : ℕ) (hn : 1 ≤ n) :
   have hnb : (pineapple n k).neighborFinset z = Finset.univ.erase z := by
     rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [Finset.mem_filter, Finset.mem_univ, Finset.mem_erase, true_and]
     change ((pineapple n k).Adj z u) ↔ u ≠ z
     simp [pineapple, z, ne_comm]
   rw [SimpleGraph.degree, hnb, Finset.card_erase_of_mem (Finset.mem_univ z),
@@ -205,7 +205,7 @@ lemma card_filter_mid (n k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n) :
       apply Fin.ext
       omega
   have hzmem : z ∈ Finset.univ.filter (fun v : Fin n => v.val < k) := by
-    simp [z, hk]
+    simpa [z] using (show (0 : ℕ) < k by omega)
   rw [hEq, Finset.card_erase_of_mem hzmem, card_filter_lt n k hkn]
 
 
@@ -372,7 +372,13 @@ theorem star_IAG (n : ℕ) (hn : 2 ≤ n) (r : ℝ) :
     calc
       _ = ((n : ℝ) - 1 + r) * (((2 : ℝ) - 1 + r) ^ (2 - 1) * (1 + r) ^ (n - 2)) := by ring
       _ = ((n : ℝ) - 1 + r) * (1 + r) ^ (n - 1) := by rw [hmul]
-  rw [hnum, hden]
+  have hnum' : ((n : ℝ) - 1 + r) * ((↑(2 : ℕ) : ℝ) - 1 + r) ^ (2 - 1) * (1 + r) ^ (n - 2) =
+      ((n : ℝ) - 1 + r) * (1 + r) ^ (n - 1) := by
+    simpa only [Nat.cast_ofNat] using hnum
+  have hden' : (r + 2) * (n : ℝ) + (↑(2 : ℕ) : ℝ) ^ 2 - 3 * (↑(2 : ℕ) : ℝ) =
+      (r + 2) * (n : ℝ) - 2 := by
+    simpa only [Nat.cast_ofNat] using hden
+  rw [hnum', hden']
 
 
 /-- Exact algebraic criterion for `I_AG^r(S_n) < I_AG^r(P(n, k))`. -/
@@ -525,7 +531,11 @@ theorem disproof_conjecture1_all_ge_15 (n : ℕ) (hn : 15 ≤ n) :
     have h3 : (0 + 2) * (n : ℝ) - 2 = 2 * ((n : ℝ) - 1) := by ring
     have h4 : (0 + 2) * (n : ℝ) + (8 : ℝ) ^ 2 - 3 * (8 : ℝ) = 2 * ((n : ℝ) + 20) := by ring
     rw [h1, h2, h3, h4, one_mul]
-  rw [hclean]
+  have hclean' : ((↑(8 : ℕ) : ℝ) - 1 + 0) ^ (8 - 1) * ((0 + 2) * (n : ℝ) - 2) ^ n <
+      (1 + 0) ^ (8 - 1) * ((0 + 2) * (n : ℝ) + (↑(8 : ℕ) : ℝ) ^ 2 - 3 * (↑(8 : ℕ) : ℝ)) ^ n ↔
+      (7 : ℝ) ^ 7 * (2 * ((n : ℝ) - 1)) ^ n < (2 * ((n : ℝ) + 20)) ^ n := by
+    simpa only [Nat.cast_ofNat] using hclean
+  rw [hclean']
   by_cases h15 : n = 15
   · subst h15; norm_num
   by_cases h16 : n = 16
@@ -574,7 +584,7 @@ lemma two_pow_sub_one_ge (t : ℕ) : (t + 2) * (t + 5) ≤ 2 ^ (t + 4) - 1 := by
       have hpos : 1 ≤ 2 ^ (t + 4) := Nat.one_le_pow _ _ (by norm_num)
       have hpow : 2 ^ (t + 1 + 4) = 2 * 2 ^ (t + 4) := by
         rw [show t + 1 + 4 = (t + 4) + 1 by omega, pow_succ']
-      have hstep : (t + 3) * (t + 6) ≤ 2 * ((t + 2) * (t + 5)) - 1 := by
+      have hpoly : (t + 3) * (t + 6) + 1 ≤ 2 * ((t + 2) * (t + 5)) := by
         nlinarith [Nat.zero_le t]
       omega
 
@@ -613,8 +623,7 @@ theorem disproof_general_r (r : ℝ) (hr : 0 ≤ r) :
         _ ≤ ((2 ^ j - 1 : ℕ) : ℝ) := hbound_real
     have h2j_nn : (0 : ℝ) ≤ ((2 ^ j : ℕ) : ℝ) := by positivity
     have hmul2 := mul_le_mul_of_nonneg_left hmul1 h2j_nn
-    push_cast
-    linarith
+    convert hmul2 using 1 <;> push_cast <;> ring
   have hc_nn : 0 ≤ c := by
     have : (0 : ℝ) ≤ ((j * 2 ^ j + 2 ^ j : ℕ) : ℝ) := by positivity
     linarith
@@ -779,7 +788,7 @@ theorem superexponential_residual_separation (r : ℝ) (hr : 0 ≤ r) (n : ℕ) 
   have hfrac_le : ((k : ℝ) - 1 + r) / (1 + r) ≤ (n : ℝ) := by
     rw [div_le_iff₀ h1r_pos]
     have hkn_real : (k : ℝ) ≤ (n : ℝ) := by exact_mod_cast hkn
-    nlinarith
+    nlinarith [hr, hkn_real]
   have h2k_le : 2 * (k - 1) ≤ n := by omega
   have hsq_le :
       ((((k : ℝ) - 1 + r) / (1 + r)) ^ (k - 1)) ^ 2 ≤ (n : ℝ) ^ n := by
@@ -802,8 +811,9 @@ theorem superexponential_residual_separation (r : ℝ) (hr : 0 ≤ r) (n : ℕ) 
       rw [← pow_mul, mul_comm n 2, pow_mul, Real.sq_sqrt hn_pos.le]
     nlinarith [hsq_le, hRHS_sq]
   have hLHS_pos : 0 < (((k : ℝ) - 1 + r) / (1 + r)) ^ (k - 1) := by
-    have : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk2
-    positivity
+    have hkR : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk2
+    apply pow_pos
+    apply div_pos <;> linarith
   have hRHS_base_pos : 0 < (12 * (r + 2) / (n : ℝ)) ^ n := by positivity
   calc
     (((k : ℝ) - 1 + r) / (1 + r)) ^ (k - 1) *

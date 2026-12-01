@@ -1,0 +1,11 @@
+# Barry–Kevrekidis collinear alternating-sign point vortices
+
+Original research manuscript (2026-12-01). **Provisional priority** for Conjecture 4.5: existence, uniqueness in the ordered chamber and reflection symmetry for all N ≥ 2. Conjecture 4.6 is partial progress only (general spectral gap remains open).
+
+Source: [Barry & Kevrekidis (2013), §4.2](https://arxiv.org/abs/1306.1545), [DOI](https://doi.org/10.1088/1751-8113/46/44/445001). [Adjacent Conjecture 4.4 formalization](https://github.com/the-omega-institute/trureturing/blob/ade158c23f4b7e84e7820c21f47b3a61b5e1e036/Problems/barry-kevrekidis-2013-alternating-vortex-polygon-spectrum.md) excludes collinear questions.
+
+## Verification scope
+
+Gemini reports zero sorry in the algebraic core; no end-to-end Lean proof of the actual equilibrium existence theorem yet. The continuous Cauchy determinant/Hessian identification, boundary compactness, and the spectral-inertia bridge remain paper proofs. CI checks the submitted source, not those missing analytic steps. The sign in the printed complex ODE must be reconciled with the Cartesian field and the equilibrium equation before publication. See [formalization roadmap](FORMALIZATION.md).
+
+[Original Drive archive](https://drive.google.com/drive/folders/16ac_WXAIa0EaZTO4Dks7UrW1V2Ih5Tji).

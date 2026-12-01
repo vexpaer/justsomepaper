@@ -7,19 +7,36 @@ This file formalizes the definitions of walks, arc multisets, signings,
 essentially-different walks, SSSD walks, exp₂, and b(D), and proves a
 fully explicit three-vertex counterexample.
 
-A signing is represented by a Boolean choice on each arc.  The Boolean
+A signing is represented by a Boolean choice on each arc. The Boolean
 value encodes +1 or -1, so this is exactly the finite data of a signing
 of the digraph; non-arcs have no signing value.
 -/
 
 namespace YouShen2013
 
-/-- A walk of length k from u to v in a digraph D on Fin n. -/
-structure Walk {n : ℕ} (D : Fin n → Fin n → Bool) (u v : Fin n) (k : ℕ) where
-  vertices : Fin (k + 1) → Fin n
-  start_eq : vertices 0 = u
-  end_eq : vertices (Fin.last k) = v
-  valid : ∀ i : Fin k, D (vertices i.castSucc) (vertices i.succ) = true
+/-- A walk is a vertex sequence satisfying the endpoint and arc conditions. -/
+def Walk {n : ℕ} (D : Fin n → Fin n → Bool) (u v : Fin n) (k : ℕ) :=
+  {vertices : Fin (k + 1) → Fin n //
+    vertices 0 = u ∧
+    vertices (Fin.last k) = v ∧
+    ∀ i : Fin k, D (vertices i.castSucc) (vertices i.succ) = true}
+
+namespace Walk
+
+def vertices {n : ℕ} {D : Fin n → Fin n → Bool} {u v : Fin n} {k : ℕ}
+    (w : Walk D u v k) : Fin (k + 1) → Fin n := w.val
+
+def start_eq {n : ℕ} {D : Fin n → Fin n → Bool} {u v : Fin n} {k : ℕ}
+    (w : Walk D u v k) : w.vertices 0 = u := w.property.1
+
+def end_eq {n : ℕ} {D : Fin n → Fin n → Bool} {u v : Fin n} {k : ℕ}
+    (w : Walk D u v k) : w.vertices (Fin.last k) = v := w.property.2.1
+
+def valid {n : ℕ} {D : Fin n → Fin n → Bool} {u v : Fin n} {k : ℕ}
+    (w : Walk D u v k) (i : Fin k) :
+    D (w.vertices i.castSucc) (w.vertices i.succ) = true := w.property.2.2 i
+
+end Walk
 
 /-- The subtype of arcs of a digraph. -/
 abbrev Arc {n : ℕ} (D : Fin n → Fin n → Bool) :=
@@ -132,15 +149,22 @@ theorem exp2_D3 : exp2 (Dn 3) = 3 := by
   unfold exp2
   apply le_antisymm
   · exact Nat.sInf_le ⟨by decide, hasEssDiff_D3_3⟩
-  · apply le_csInf ⟨3, ⟨by decide, hasEssDiff_D3_3⟩⟩
+  · have hmem : 3 ∈ {k : ℕ | 0 < k ∧ HasEssDiffWalks (Dn 3) k} :=
+      ⟨by decide, hasEssDiff_D3_3⟩
+    apply le_csInf ⟨3, hmem⟩
     intro k hk
     rcases hk with ⟨hkpos, hess⟩
     by_contra hnot
-    have hklt : k < 3 := by omega
-    interval_cases k
-    · omega
-    · exact False.elim (noEssDiff_D3_1 hess)
-    · exact False.elim (noEssDiff_D3_2 hess)
+    have hklt : k < 3 := Nat.lt_of_not_ge hnot
+    by_cases hk1 : k = 1
+    · subst k
+      exact False.elim (noEssDiff_D3_1 hess)
+    · by_cases hk2 : k = 2
+      · subst k
+        exact False.elim (noEssDiff_D3_2 hess)
+      · have hk0 : k = 0 := by omega
+        subst k
+        omega
 
 /-- No signing of D₃ gives SSSD walks for every pair at length three. -/
 theorem noSSSD_D3_3 :

@@ -13,4 +13,4 @@ The source Lean addresses other results, not this theorem; no full Lean verifica
 
 ## Lean 4 verification
 
-The source export now passes the [scoped Lean replay and selected-declaration axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46648916332/job/142647479577) on Lean 4.33.1. The audited declarations cover the previously formalized polynomial-family counterexamples and general concavity-growth lemmas. The new distinct-parameter boundary obstruction proved in this manuscript is **not** formalized by that Lean source.
+The source export now passes the [scoped Lean replay and selected-declaration axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46651156740/job/142655397553) on Lean 4.33.1. The audited declarations cover the previously formalized polynomial-family counterexamples and general concavity-growth lemmas. The new distinct-parameter boundary obstruction proved in this manuscript is **not** formalized by that Lean source.

@@ -1,5 +1,8 @@
 import Mathlib
 
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+
 /-!
 # Kernel-checked counterexample to You--Shen Conjecture 5.3
 
@@ -167,27 +170,19 @@ def alternatingSigningD3 : Signing (Dn 3) :=
     else decide (e.val.1.val ≠ 2)
 
 /-- D₃ is primitive: every ordered pair is joined by a walk of length two. -/
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
 theorem isPrimitive_D3 : IsPrimitive (Dn 3) := by
   refine ⟨2, by decide, ?_⟩
   decide
 
 /-- At length three, every pair in D₃ has essentially different walks. -/
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
 theorem hasEssDiff_D3_3 : HasEssDiffWalks (Dn 3) 3 := by
   decide
 
 /-- Length one is too short for essentially different walks on every pair. -/
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
 theorem noEssDiff_D3_1 : ¬ HasEssDiffWalks (Dn 3) 1 := by
   decide
 
 /-- Length two is too short for essentially different walks on every pair. -/
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
 theorem noEssDiff_D3_2 : ¬ HasEssDiffWalks (Dn 3) 2 := by
   decide
 
@@ -214,16 +209,12 @@ theorem exp2_D3 : exp2 (Dn 3) = 3 := by
         omega
 
 /-- No signing of D₃ gives SSSD walks for every pair at length three. -/
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
 theorem noSSSD_D3_3 :
     ¬ ∃ s : Signing (Dn 3),
       IsValidSigning s ∧ HasSSSDWalks (Dn 3) s 3 := by
   decide
 
 /-- The alternating signing gives SSSD walks for every pair at length four. -/
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
 theorem hasSSSD_D3_4 :
     ∃ s : Signing (Dn 3),
       IsValidSigning s ∧ HasSSSDWalks (Dn 3) s 4 := by

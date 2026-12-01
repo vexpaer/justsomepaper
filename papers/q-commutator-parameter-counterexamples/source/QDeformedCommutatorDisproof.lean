@@ -223,9 +223,9 @@ lemma qCommutator_matA_matB_apply (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) (i j : 
           · simp [matA, hk0, hk1, h02]
       simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       by_cases hj0 : j = i0 hn
-      · subst hj0; simp [matB, h01] <;> push_cast <;> ring
+      · subst hj0; simp [matB, h01] <;> push_cast <;> ring_nf
       · by_cases hj1 : j = i1 hn
-        · subst hj1; simp [matB, hj0, h01] <;> push_cast <;> ring
+        · subst hj1; simp [matB, hj0, h01] <;> push_cast <;> ring_nf
         · simp [matB, hj0, hj1]
     · have hzero : ∀ k : Fin n, matA n hn s i k * matB n hn q s d k j = 0 := by
         intro k
@@ -256,7 +256,7 @@ lemma qCommutator_matA_matB_apply (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) (i j : 
       by_cases hj0 : j = i0 hn
       · subst hj0; simp [matA, h01]
       · by_cases hj1 : j = i1 hn
-        · subst hj1; simp [matA, hj0] <;> push_cast <;> ring
+        · subst hj1; simp [matA, hj0] <;> push_cast <;> ring_nf
         · simp [matA, hj0, hj1, h02]
     · by_cases hi1 : i = i1 hn
       · subst hi1
@@ -276,7 +276,7 @@ lemma qCommutator_matA_matB_apply (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) (i j : 
         by_cases hj0 : j = i0 hn
         · subst hj0; simp [matA, hi0, h01]
         · by_cases hj1 : j = i1 hn
-          · subst hj1; simp [matA, hi0, hj0] <;> push_cast <;> ring
+          · subst hj1; simp [matA, hi0, hj0] <;> push_cast <;> ring_nf
           · simp [matA, hi0, hj0, hj1, h02]
       · have hzero : ∀ k : Fin n, matB n hn q s d i k * matA n hn s k j = 0 := by
           intro k; simp [matB, hi0, hi1]
@@ -373,8 +373,7 @@ theorem disprove_one_plus_q_sq (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq0 : q ≠ 0
   have hid := master_identity n hn q s d
   have hcoeff : 2 * q * (q - 1) * d - (2 + q ^ 2) = 1 := by
     dsimp [d]
-    field_simp [hden] <;> ring
-    ring
+    field_simp [hden] <;> ring_nf
   have hs_gt : s ^ 2 > d ^ 2 * (2 * (1 + q ^ 2) ^ 2 - q ^ 2 * (1 - q) ^ 2) := by
     have h1 : 0 ≤ |d| * Real.sqrt 2 * (1 + q ^ 2) := by positivity
     have hsq2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
@@ -382,8 +381,10 @@ theorem disprove_one_plus_q_sq (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq0 : q ≠ 0
     have hnonneg : 0 ≤ d ^ 2 * (q ^ 2 * (1 - q) ^ 2) := by positivity
     have hexp : s ^ 2 = 2 * (1 + q ^ 2) ^ 2 * d ^ 2 + 2 * (|d| * Real.sqrt 2 * (1 + q ^ 2)) + 1 := by
       dsimp [s]
-      nlinarith [hsq2, hsqd]
-    linarith
+      rw [mul_pow, hsq2, hsqd]
+      ring_nf
+    rw [hexp]
+    nlinarith [h1, hnonneg]
   linarith
 
 /-- Theorem 2.2: Complete disproof of Conjecture 1 of CKOS (2022) for all `n ≥ 3` and `q > 0, q ≠ 1`. -/
@@ -432,9 +433,9 @@ lemma frobNormSq_matADiag (n : ℕ) (hn : 3 ≤ n) :
       by_cases hji : j = i
       · subst hji
         by_cases hi0 : j = i0 hn
-        · simp [matADiag, hi0, Complex.normSq_ofReal] <;> push_cast <;> ring
-        · simp [matADiag, hi0]
-      · simp [matADiag, Ne.symm hji]
+        · push_cast; simp [matADiag, hi0, Complex.normSq_ofReal] <;> ring_nf
+        · push_cast; simp [matADiag, hi0, Complex.normSq_ofReal] <;> ring_nf
+      · push_cast; simp [matADiag, Ne.symm hji, Complex.normSq_ofReal] <;> ring_nf
     simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     by_cases hi0 : i = i0 hn <;> simp [hi0]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
@@ -453,7 +454,6 @@ lemma frobNormSq_matE00 (n : ℕ) (hn : 3 ≤ n) :
           Complex.normSq (matE00 n hn (i0 hn) j) = if j = i0 hn then 1 else 0 := by
         intro j; by_cases hj0 : j = i0 hn <;> simp [matE00, hj0]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      simp
     · simp [matE00, hi0]
   simp_rw [hrow, Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
@@ -523,7 +523,7 @@ theorem disprove_conjecture2 (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq : q < 0) :
     have hprod : g n * (1 - q) ^ 2 * ((n : ℝ) * ((n : ℝ) - 1)) * 1 =
         ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 := by
       unfold g
-      field_simp [hden] <;> ring
+      field_simp [hden] <;> ring_nf <;> ring
     rw [hprod]
     have hdiff : (1 - q) ^ 2 * ((n : ℝ) - 1) ^ 2 - ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 =
         ((n : ℝ) - 2) * (1 - q) ^ 2 := by ring
@@ -566,7 +566,10 @@ lemma card_ge3 (n : ℕ) (hn : 4 ≤ n) :
       rw [Finset.disjoint_filter]; intro i _ h1 h2; omega
     have hunion : Finset.univ.filter (fun i : Fin n => i.val < 3) ∪
         Finset.univ.filter (fun i : Fin n => 3 ≤ i.val) = Finset.univ := by
-      ext i; simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]; omega
+      ext i
+      have hi := i.isLt
+      simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
+      omega
     rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ, Fintype.card_fin]
   omega
 

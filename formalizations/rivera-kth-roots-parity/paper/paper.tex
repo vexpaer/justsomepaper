@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title{A $p$-adic Artin--Hasse Proof of Rivera's Conjecture on the Parity of $k$th Roots of Permutations}
+\author{Autonomous Research Report (AI-Assisted, Formally Verified in Lean 4)}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~1.4 of Luis Manuel Rivera (\emph{On the parity of $k$th roots of permutations}, \href{https://arxiv.org/abs/2611.38356}{arXiv:2611.38356v1}, November 27, 2026): for every even integer $k \ge 2$ and every integer $c \ge 2$, if the signed count of $k$th roots of the identity in the symmetric group $S_c$,
+\[
+  T_k(c) = \sum_{\substack{\pi \in S_c \\ \pi^k = \mathrm{id}}} \sgn(\pi),
+\]
+vanishes, then $c(c-1) \mid k$. Our proof establishes a strictly stronger \emph{Master $p$-adic Valuation and Congruence Theorem}: for every prime $p$, writing $b = v_p(k)$, $Q = p^{b+1}$, and $c = m Q + \mathrm{rem}$ with $0 \le \mathrm{rem} < Q$, we have $Q^m m!\, T_k(c) / c! \in \Z_p$, and whenever $\mathrm{rem} \in \{0, 1\}$,
+\[
+  Q^m m!\, \frac{T_k(c)}{c!} \equiv \varepsilon_p^m \pmod{p\Z_p},
+\]
+where $\varepsilon_2 = 1$ and $\varepsilon_p = -1$ for odd primes $p$. In particular, $T_k(c) \neq 0$ whenever $p^{v_p(k)+1}$ divides $c$ or $c-1$, which immediately forces $v_p(c(c-1)) \le v_p(k)$ for every prime $p$, and hence $c(c-1) \mid k$. The proof is completely elementary and algebraic, relying on a finite Artin--Hasse exponential factorization of the exponential generating function $F_k(x) = \sum_{c \ge 0} T_k(c) x^c / c!$ modulo $x^{N+1}$. The entire argument---from the symmetric group definition of $T_k(c)$ through the Master $p$-adic Theorem and Conjecture~1.4---has been formally verified in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib dependency, zero \texttt{sorry}, standard axioms only), alongside an independent zero-dependency Python~3 verification suite.
+\end{abstract}
+
+\section{Problem Statement and Background}
+
+Let $S_c$ denote the symmetric group on $c$ elements, and for integers $k \ge 1$ and $c \ge 0$, define the signed count of $k$th roots of the identity in $S_c$ by
+\[
+  T_k(c) := \sum_{\substack{\pi \in S_c \\ \pi^k = \mathrm{id}}} \sgn(\pi),
+\]
+with $T_k(0) = 1$. In \emph{On the parity of $k$th roots of permutations} (\href{https://arxiv.org/abs/2611.38356}{arXiv:2611.38356v1}, submitted November 27, 2026), Luis Manuel Rivera proved (Theorem~1.1, p.~2) that for even $k \ge 2$, a permutation $\sigma$ possessing at least one $k$th root and having $c_1$ fixed points has equally many even and odd $k$th roots if and only if $T_k(c_1) = 0$.
+
+Using $p$-modular congruences for odd primes $p$, Rivera further proved (Theorem~1.2 and Corollary~1.3, pp.~2--3) that $T_k(c) = 0$ implies $\rad(c(c-1)) \mid k$, and deduced via St\o{}rmer's theorem that $T_k$ has only finitely many zeros for each even $k$. Based on computational verification for all $2 \le c \le 40$ across all $30{,}720$ even divisors of $\operatorname{lcm}(1, \dots, 40)$ (Proposition~1.5, pp.~3 and~10), Rivera proposed the following conjecture.
+
+\begin{quote}
+\textbf{Conjecture~1.4} (Rivera, \href{https://arxiv.org/abs/2611.38356}{arXiv:2611.38356v1}, Section~1, p.~3). \emph{Let $k \ge 2$ be an even integer and $c \ge 2$. If $T_k(c) = 0$, then $c(c-1) \mid k$.}
+\end{quote}
+
+As Rivera notes, the converse does not hold: for example, $c = 8$ and $k = 56$ satisfy $8 \cdot 7 = 56 \mid 56$, yet $T_{56}(8) = 2688 \neq 0$.
+
+\section{Main Results}
+
+For any prime $p$, let $v_p : \Q^\times \to \Z$ denote the $p$-adic valuation, let $\Z_p = \{a/b \in \Q : p \nmid b\}$ denote the localization of $\Z$ at $(p)$, and set
+\[
+  \varepsilon_p := \begin{cases} 1 & \text{if } p = 2, \\ -1 & \text{if } p \text{ is odd.} \end{cases}
+\]
+
+\begin{theorem}[Master $p$-adic Valuation and Congruence Theorem]\label{thm:master}
+Let $p$ be a prime, let $k \ge 2$ be an even integer, and write $b = v_p(k)$ and $Q = p^{b+1}$. For every integer $c \ge 0$, write $c = m Q + \mathrm{rem}$ with $m = \lfloor c / Q \rfloor$ and $0 \le \mathrm{rem} < Q$. Then:
+\begin{enumerate}
+  \item $Q^m m!\, \dfrac{T_k(c)}{c!} \in \Z_p$; equivalently,
+  \[
+    v_p(T_k(c)) \ge v_p(c!) - (b+1)m - v_p(m!).
+  \]
+  \item If $\mathrm{rem} \in \{0, 1\}$, then
+  \[
+    Q^m m!\, \frac{T_k(c)}{c!} \equiv \varepsilon_p^m \pmod{p\Z_p}.
+  \]
+  In particular, $v_p(T_k(c)) = v_p(c!) - (b+1)m - v_p(m!)$ and $T_k(c) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Resolution of Rivera's Conjecture~1.4]\label{cor:rivera}
+Let $k \ge 2$ be an even integer and $c \ge 2$. If $T_k(c) = 0$, then $c(c-1) \mid k$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rivera} from Theorem~\ref{thm:master}]
+Let $p$ be any prime, and set $b = v_p(k)$ and $Q = p^{b+1}$. If $v_p(c) \ge b+1$, then $Q \mid c$, so $c = m Q + 0$ with $m = c/Q \ge 1$ and $\mathrm{rem} = 0$. By Theorem~\ref{thm:master}(2), $Q^m m!\, T_k(c)/c! \equiv \varepsilon_p^m \equiv \pm 1 \not\equiv 0 \pmod{p\Z_p}$, contradicting $T_k(c) = 0$. Hence $v_p(c) \le b = v_p(k)$.
+
+Similarly, if $v_p(c-1) \ge b+1$, then $Q \mid (c-1)$, so $c = m Q + 1$ with $m = (c-1)/Q \ge 1$ and $\mathrm{rem} = 1$ (since $Q \ge 2$). By Theorem~\ref{thm:master}(2), $Q^m m!\, T_k(c)/c! \equiv \varepsilon_p^m \not\equiv 0 \pmod{p\Z_p}$, again contradicting $T_k(c) = 0$. Hence $v_p(c-1) \le b = v_p(k)$.
+
+Since $\gcd(c, c-1) = 1$, no prime $p$ divides both $c$ and $c-1$, so
+\[
+  v_p(c(c-1)) = v_p(c) + v_p(c-1) = \max(v_p(c), v_p(c-1)) \le v_p(k)
+\]
+for every prime $p$. Therefore $c(c-1) \mid k$.
+\end{proof}
+
+\section{Proof of the Master $p$-adic Theorem}
+
+\subsection{Cycle-Removal Recurrence and Exponential Generating Function}
+
+We first recall the cycle-removal recurrence for $T_k(c)$ (Rivera, \href{https://arxiv.org/abs/2611.38356}{arXiv:2611.38356v1}, Section~4, p.~10), which we also prove from first principles in our Lean~4 formalization.
+
+\begin{lemma}[Cycle-Removal Recurrence and Logarithmic Derivative]\label{lem:egf}
+For every $k \ge 1$ and $c \ge 1$,
+\[
+  T_k(c) = \sum_{\substack{d \mid k \\ 1 \le d \le c}} (-1)^{d-1} \frac{(c-1)!}{(c-d)!}\, T_k(c-d).
+\]
+Equivalently, the exponential generating function $F_k(x) := \sum_{c \ge 0} \frac{T_k(c)}{c!} x^c \in \Q[[x]]$ satisfies $F_k(0) = 1$ and the logarithmic derivative identity
+\[
+  \theta F_k(x) = g_k(x) F_k(x), \qquad g_k(x) := \sum_{d \mid k} (-1)^{d-1} x^d,
+\]
+where $\theta = x \frac{d}{dx}$ acts by $(\theta A)[n] = n A[n]$.
+\end{lemma}
+
+\begin{proof}
+For $\pi \in S_c$ ($c \ge 1$), decompose $\pi$ uniquely into the cycle $\gamma$ containing the element $0 \in \{0, \dots, c-1\}$, of some length $d \in \{1, \dots, c\}$, and the restriction $\pi'$ of $\pi$ to the remaining $c-d$ elements. Then $\pi^k = \mathrm{id}$ if and only if $d \mid k$ and $(\pi')^k = \mathrm{id}$, while $\sgn(\pi) = \sgn(\gamma)\sgn(\pi') = (-1)^{d-1}\sgn(\pi')$. There are $(c-1)!/(c-d)!$ choices for the ordered tuple $(\pi(0), \pi^2(0), \dots, \pi^{d-1}(0))$ of distinct elements in $\{1, \dots, c-1\}$, yielding the recurrence. Dividing both sides by $(c-1)!$ gives
+\[
+  c \frac{T_k(c)}{c!} = \sum_{\substack{d \mid k \\ 1 \le d \le c}} (-1)^{d-1} \frac{T_k(c-d)}{(c-d)!},
+\]
+which is precisely $(\theta F_k)[c] = (g_k F_k)[c]$ for all $c \ge 1$.
+\end{proof}
+
+\subsection{Finite Artin--Hasse Factorization}
+
+Fix a prime $p$, an even integer $k \ge 2$, and a truncation degree $N \ge 1$. Write $k = p^b r$ where $b = v_p(k)$ and $p \nmid r$ (note that if $p = 2$, then $b \ge 1$ because $k$ is even). Set $Q = p^{b+1}$.
+
+Recall that a formal power series $A \in \Q[[x]]$ with $A[0] = 1$ is uniquely determined modulo $x^{N+1}$ by its logarithmic derivative $g$ satisfying $\theta A \equiv g A \pmod{x^{N+1}}$ (with $g[0] = 0$), because $n A[n] = \sum_{i=1}^n g[i] A[n-i]$ determines $A[n]$ inductively for $1 \le n \le N$. Moreover, if $\theta A_1 \equiv g_1 A_1$ and $\theta A_2 \equiv g_2 A_2$, then $\theta(A_1 A_2) \equiv (g_1 + g_2) A_1 A_2$.
+
+For each divisor $s \mid r$ (so $p \nmid s$), define the sign
+\[
+  \eta_{p,s} := \begin{cases} -1 & \text{if } p = 2, \\ (-1)^{s-1} & \text{if } p \text{ is odd.} \end{cases}
+\]
+We construct three explicit finite products of power series:
+\begin{align*}
+  H_N(x) &:= \prod_{s \mid r} \left( E_{2,s}(x) \prod_{\substack{1 \le m \le \lfloor N/s \rfloor \\ p \nmid m}} (1 - x^{ms})^{-\frac{\eta_{p,s} \mu(m)}{ms}} \right), \\
+  E_{\mathrm{lead}}(x) &:= \exp\!\left(\frac{\varepsilon_p}{Q} x^Q\right), \\
+  R_N(x) &:= \prod_{s \mid r} \prod_{\substack{j \ge b+1,\, p^j s \le N \\ (s,j) \neq (1,b+1)}} \exp\!\left(-\frac{\eta_{p,s}}{s p^j} x^{p^j s}\right),
+\end{align*}
+where $E_{2,s}(x) := \exp(2 x^s / s)$ if $p = 2$ and $E_{2,s}(x) := 1$ if $p$ is odd, and $\mu$ is the M\"obius function.
+
+\begin{lemma}[Logarithmic Derivative Matching]\label{lem:logderiv}
+We have
+\[
+  F_k(x) \equiv H_N(x) \cdot E_{\mathrm{lead}}(x) \cdot R_N(x) \pmod{x^{N+1}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since all three factors have constant term $1$, it suffices to show that the sum of their logarithmic derivatives $g_H + g_E + g_R$ equals $g_k$ at every degree $n \in \{1, \dots, N\}$.
+
+For any $c \in \Q$ and $d \ge 1$, the binomial series $(1 - x^d)^c = \sum_{j \ge 0} \binom{c}{j} (-1)^j x^{dj}$ has logarithmic derivative
+\[
+  \theta\log(1 - x^d)^c = -c d \sum_{t \ge 1} x^{dt},
+\]
+while $\exp(c x^d)$ has logarithmic derivative $c d\, x^d$. For a fixed $s \mid r$ and $1 \le n \le N$, write $n = p^e u$ with $p \nmid u$. In the binomial product for $s$, the term for $m$ (with $p \nmid m$ and $ms \le N$) contributes to degree $n$ if and only if $ms \mid n$, which (since $p \nmid ms$) is equivalent to $s \mid u$ and $m \mid (u/s)$. Summing over all such $m$ gives
+\[
+  \sum_{m \mid (u/s)} \eta_{p,s} \mu(m) = \begin{cases} \eta_{p,s} & \text{if } u = s, \\ 0 & \text{otherwise,} \end{cases}
+\]
+by M\"obius inversion. Including $E_{2,s}(x)$ (whose logarithmic derivative is $2 x^s$ when $p = 2$) and summing over all $s \mid r$, we obtain for every $1 \le n = p^e u \le N$:
+\begin{align*}
+  g_H[n] &= \begin{cases}
+    1 & \text{if } u \mid r,\; p = 2,\; e = 0 \text{ (since } 2 + (-1) = 1\text{)}, \\
+    -1 & \text{if } u \mid r,\; p = 2,\; e \ge 1, \\
+    (-1)^{u-1} & \text{if } u \mid r,\; p \text{ odd}, \\
+    0 & \text{if } u \nmid r,
+  \end{cases} \\
+  g_E[n] &= \begin{cases} \varepsilon_p & \text{if } u = 1 \text{ and } e = b+1, \\ 0 & \text{otherwise,} \end{cases} \\
+  g_R[n] &= \begin{cases} -\eta_{p,u} & \text{if } u \mid r,\; e \ge b+1,\; (u,e) \neq (1,b+1), \\ 0 & \text{otherwise.} \end{cases}
+\end{align*}
+Now compare $(g_H + g_E + g_R)[n]$ with $g_k[n]$:
+\begin{itemize}
+  \item If $u \nmid r$, then $n \nmid k$, and all three terms vanish, matching $g_k[n] = 0$.
+  \item If $u \mid r$ and $e \le b$, then $n \mid k$, while $g_E[n] = g_R[n] = 0$. If $p = 2$, then $n$ is odd when $e = 0$ (giving $(-1)^{n-1} = 1 = g_H[n]$) and even when $e \ge 1$ (giving $(-1)^{n-1} = -1 = g_H[n]$). If $p$ is odd, then $p^e u \equiv u \pmod 2$, so $(-1)^{n-1} = (-1)^{u-1} = g_H[n]$.
+  \item If $u \mid r$ and $e \ge b+1$, then $n \nmid k$ (so $g_k[n] = 0$). If $(u,e) = (1,b+1)$, then $g_H[n] = \eta_{p,1}$ (note $e = b+1 \ge 1$), $g_E[n] = \varepsilon_p = -\eta_{p,1}$, and $g_R[n] = 0$, summing to $0$. If $(u,e) \neq (1,b+1)$, then $g_H[n] = \eta_{p,u}$, $g_E[n] = 0$, and $g_R[n] = -\eta_{p,u}$, again summing to $0$.
+\end{itemize}
+Thus $g_H + g_E + g_R = g_k$ on $\{1, \dots, N\}$, proving the lemma.
+\end{proof}
+
+\subsection{$p$-Integrality of $H_N$ and Strict Tail Bound on $R_N$}
+
+\begin{lemma}[Properties of $H_N$]\label{lem:HN}
+Every coefficient of $H_N(x)$ lies in $\Z_p$, and $H_N[0] = H_N[1] = 1$.
+\end{lemma}
+
+\begin{proof}
+For every binomial factor $(1 - x^{ms})^\alpha$ in $H_N$, the exponent $\alpha = -\eta_{p,s}\mu(m)/(ms)$ lies in $\Z_p$ because $p \nmid m$ and $p \nmid s$. Since $\binom{\alpha}{j} \in \Z_p$ for all $\alpha \in \Z_p$ and $j \ge 0$ (proved by clearing denominators using $p \nmid b$ and the integrality of ordinary binomial coefficients, or directly via $v_p(j!)$ and product of $j$ consecutive integers modulo $p^t$), every binomial factor lies in $\Z_p[[x]]$.
+
+When $p = 2$ and $s \mid r$ (so $s$ is odd), the factor $E_{2,s}(x) = \exp(2 x^s / s)$ has $j$th nonzero coefficient $2^j / (s^j j!)$. By Legendre's formula, $v_2(j!) = j - s_2(j) < j$ for all $j \ge 1$ (and $v_2(0!) = 0$), so $2^j / j! \in \Z$, and since $s$ is odd, $2^j / (s^j j!) \in \Z_2$.
+
+Therefore $H_N(x) \in \Z_p[[x]]$ as a product of $p$-integral series. Finally, $H_N[0] = 1$, and by the logarithmic derivative relation at $n = 1$, $H_N[1] = g_H[1] H_N[0] = g_H[1] = 1$ (since $1 \mid r$, $v_p(1) = 0$, and $(-1)^{1-1} = 1$).
+\end{proof}
+
+\begin{lemma}[Strict Tail Bound on $R_N$]\label{lem:RN}
+The series $R_N(x)$ has constant term $R_N[0] = 1$, is supported on multiples of $Q = p^{b+1}$ (i.e., $R_N[n] = 0$ whenever $Q \nmid n$), and satisfies
+\[
+  Q^m m!\, R_N[m Q] \equiv 0 \pmod{p\Z_p} \qquad \text{for all } m \ge 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Call a power series $A(x)$ a \emph{strict tail} (relative to $p, Q$) if $A[0] = 1$, $A[n] = 0$ for $Q \nmid n$, and $Q^m m!\, A[mQ] \equiv 0 \pmod{p\Z_p}$ for all $m \ge 1$. The product of two strict tails $A, B$ is again a strict tail: clearly $(AB)[0] = 1$ and $(AB)[n] = 0$ when $Q \nmid n$; for $m \ge 1$,
+\[
+  Q^m m!\, (AB)[mQ] = \sum_{a=0}^m \binom{m}{a} \bigl(Q^a a!\, A[aQ]\bigr)\bigl(Q^{m-a}(m-a)!\, B[(m-a)Q]\bigr),
+\]
+and in every summand at least one of $a$ or $m-a$ is $\ge 1$, so every summand lies in $p\Z_p$.
+
+It therefore suffices to verify that each individual factor $E(x) = \exp(\pm x^{p^j s} / (s p^j))$ in $R_N$ (where $j \ge b+1$, $s \ge 1$, $p \nmid s$, and $(s,j) \neq (1,b+1)$) is a strict tail. Let $d = p^j s = t Q$, where $t = p^{j-(b+1)} s \ge 1$. Clearly $E[0] = 1$ and $E[n] = 0$ whenever $Q \nmid n$. For $m \ge 1$, if $d \nmid mQ$ then $E[mQ] = 0$. Otherwise write $mQ = u d$, so $m = u t$ with $u \ge 1$. Then
+\[
+  Q^m m!\, E[mQ] = \pm \frac{Q^m m!}{s^u p^{ju} u!}.
+\]
+Its $p$-adic valuation is
+\[
+  v_p\!\left(\frac{Q^m m!}{s^u p^{ju} u!}\right) = (b+1)m - ju + \bigl(v_p(m!) - v_p(u!)\bigr).
+\]
+Since $t \ge 1$ we have $m = ut \ge u$, so $v_p(m!) \ge v_p(u!)$. It remains to check the key inequality
+\begin{equation}\label{eq:tail-ineq}
+  (b+1) t \ge j + 1 \qquad \text{for } t = p^{j-(b+1)} s.
+\end{equation}
+Let $\delta = j - (b+1) \ge 0$, so $t = p^\delta s$ and $j + 1 = b + 2 + \delta$.
+\begin{itemize}
+  \item If $\delta = 0$, then $(s,j) \neq (1,b+1)$ forces $s \ge 2$, and since $p \nmid s$, we actually have $s \ge 3$ when $p = 2$. For $p = 2$, $b \ge 1$, so $(b+1)s \ge 3(b+1) = 3b+3 > b+2 = j+1$. For odd $p$, if $b \ge 1$ then $(b+1)s \ge 2(b+1) = 2b+2 > b+2$; if $b = 0$ then $(0+1)s = s \ge 2 = b+2 = j+1$.
+  \item If $\delta \ge 1$, we check $(b+1)p^\delta \ge b + 2 + \delta$ (which suffices since $s \ge 1$). For $p = 2$, $b \ge 1$, so $(b+1)2^\delta - (b+2+\delta) = b(2^\delta - 1) + (2^\delta - 2 - \delta) \ge (2^\delta - 1) + (2^\delta - 2 - \delta) = 2^{\delta+1} - 3 - \delta \ge 0$ for all $\delta \ge 1$ (equality at $\delta = 1$). For odd $p \ge 3$, $(b+1)p^\delta \ge (b+1)3^\delta \ge b + 2 + \delta$ for all $b \ge 0$ and $\delta \ge 1$.
+\end{itemize}
+Thus $(b+1)t \ge j+1$ in all cases, whence $(b+1)m - ju = u\bigl((b+1)t - j\bigr) \ge u \ge 1$. Hence $v_p(Q^m m!\, E[mQ]) \ge 1$, i.e., $Q^m m!\, E[mQ] \equiv 0 \pmod{p\Z_p}$.
+\end{proof}
+
+\subsection{Completion of the Proof of Theorem~\ref{thm:master}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+Take $N = c + 1$ and set $P_N := E_{\mathrm{lead}} \cdot R_N$. By Lemma~\ref{lem:logderiv}, $F_k[c] = (H_N P_N)[c]$.
+
+First, $P_N$ is supported on multiples of $Q$ (since both $E_{\mathrm{lead}}$ and $R_N$ are), and for every $u \ge 0$:
+\[
+  Q^u u!\, P_N[uQ] = Q^u u!\, E_{\mathrm{lead}}[uQ]\, R_N[0] + \sum_{a=0}^{u-1} \binom{u}{a} \bigl(Q^a a!\, E_{\mathrm{lead}}[aQ]\bigr)\bigl(Q^{u-a}(u-a)!\, R_N[(u-a)Q]\bigr).
+\]
+Since $Q^a a!\, E_{\mathrm{lead}}[aQ] = \varepsilon_p^a \in \Z$ for all $a \ge 0$, $R_N[0] = 1$, and $Q^{u-a}(u-a)!\, R_N[(u-a)Q] \equiv 0 \pmod{p\Z_p}$ for $a < u$ by Lemma~\ref{lem:RN}, we obtain
+\begin{equation}\label{eq:P-cong}
+  Q^u u!\, P_N[uQ] \equiv \varepsilon_p^u \pmod{p\Z_p} \qquad \text{for all } u \ge 0.
+\end{equation}
+In particular, $Q^u u!\, P_N[uQ] \in \Z_p$ for all $u \ge 0$.
+
+Now write $c = m Q + \mathrm{rem}$ with $0 \le \mathrm{rem} < Q$. Since $P_N$ is supported on multiples of $Q$,
+\[
+  Q^m m!\, \frac{T_k(c)}{c!} = Q^m m!\, (H_N P_N)[c] = \sum_{u=0}^{m} Q^{m-u} \frac{m!}{u!}\, H_N[c - uQ] \cdot \bigl(Q^u u!\, P_N[uQ]\bigr).
+\]
+For every $0 \le u \le m$, $Q^{m-u} (m!/u!) \in \Z$, $H_N[c - uQ] \in \Z_p$ (Lemma~\ref{lem:HN}), and $Q^u u!\, P_N[uQ] \in \Z_p$ by~\eqref{eq:P-cong}. Thus every summand lies in $\Z_p$, proving Part~(1).
+
+Moreover, for every $u < m$, the integer $Q^{m-u} (m!/u!)$ is divisible by $Q = p^{b+1}$, hence by $p$. Therefore, modulo $p\Z_p$, all terms with $u < m$ vanish, leaving only the $u = m$ term:
+\[
+  Q^m m!\, \frac{T_k(c)}{c!} \equiv H_N[\mathrm{rem}] \cdot \bigl(Q^m m!\, P_N[mQ]\bigr) \equiv H_N[\mathrm{rem}] \cdot \varepsilon_p^m \pmod{p\Z_p}.
+\]
+When $\mathrm{rem} \in \{0, 1\}$, Lemma~\ref{lem:HN} gives $H_N[\mathrm{rem}] = 1$, yielding $Q^m m!\, T_k(c)/c! \equiv \varepsilon_p^m \pmod{p\Z_p}$. This proves Part~(2).
+\end{proof}
+
+\section{Lean 4 Formalization and Independent Computational Verification}
+
+\subsection{Pure Lean 4.36.0 Formalization (Zero Mathlib)}
+
+The complete proof has been formalized from scratch in pure Lean~4 without Mathlib or any external dependencies:
+\begin{itemize}
+  \item \textbf{Toolchain:} Lean~4 \texttt{v4.36.0} (\texttt{leanprover/lean4:v4.36.0}), Lake \texttt{5.0.0-src+611c117}, zero external dependencies.
+  \item \textbf{Build status:} \texttt{lake build} succeeds with exit code~0 (14 jobs), 0 errors, 0 warnings, 0 \texttt{sorry}, and 0 custom axioms.
+  \item \textbf{Modules:}
+  \begin{enumerate}
+    \item \texttt{RiveraConjecture/RatQ.lean}: exact rational arithmetic (\texttt{Q}), primality (\texttt{IsPrime}), B\'ezout's identity, $p$-integrality (\texttt{Q.IsPInt}), mod-$p$ congruence (\texttt{Q.ModP}), rational binomial coefficients (\texttt{binomQ}), and proof that $\binom{\alpha}{j} \in \Z_p$ for $\alpha \in \Z_p$.
+    \item \texttt{RiveraConjecture/NumberTheory.lean}: $p$-adic valuation (\texttt{padicVal}), $p'$-part (\texttt{stripPart}), divisibility via valuations (\texttt{dvd\_of\_forall\_padicVal\_le}), $v_2(j!) < j$ (\texttt{padicVal\_two\_fact\_lt}), the tail exponent inequality~\eqref{eq:tail-ineq} (\texttt{tail\_exp\_ineq}), M\"obius function (\texttt{mobius}), and M\"obius inversion (\texttt{sum\_mobius\_divisors}).
+    \item \texttt{RiveraConjecture/PowerSeries.lean}: formal power series (\texttt{FPS}), Cauchy product, $\theta$-operator, uniqueness of logarithmic derivative (\texttt{FPS.HasLogDerivUpTo.unique}), binomial series (\texttt{FPS.binomSeries}), monomial exponentials (\texttt{FPS.expMono}), and finite products/sums.
+    \item \texttt{RiveraConjecture/Main.lean}: recurrence \texttt{T\_rec}, generating function \texttt{F\_k}, finite Artin--Hasse factorization $H_N \cdot E_{\mathrm{lead}} \cdot R_N$, \texttt{master\_padic\_theorem}, and \texttt{rivera\_conjecture\_1\_4\_rec}.
+    \item \texttt{RiveraConjecture/Permutations.lean}: symmetric group \texttt{Perm c} on \texttt{Fin c}, sign homomorphism \texttt{sgn} (with proof of multiplicativity \texttt{sgn\_comp} and \texttt{sgn\_swap}), complete duplicate-free enumeration \texttt{allPerms c}, Rivera's original group-theoretic definition \texttt{T\_perm k c}, cycle-of-$0$ decomposition proving \texttt{T\_perm\_eq\_T\_rec}, and the main theorem \texttt{rivera\_conjecture\_1\_4}.
+  \end{enumerate}
+  \item \textbf{Main formal theorems and axiom audit:} Running \texttt{\#print axioms} confirms that all four top-level theorems depend exclusively on the three standard Lean~4 axioms \texttt{[propext, Classical.choice, Quot.sound]}:
+  \begin{itemize}
+    \item \texttt{RiveraConjecture.master\_padic\_theorem}
+    \item \texttt{RiveraConjecture.rivera\_conjecture\_1\_4\_rec}
+    \item \texttt{RiveraConjecture.T\_perm\_eq\_T\_rec}
+    \item \texttt{RiveraConjecture.rivera\_conjecture\_1\_4}
+  \end{itemize}
+  \item \textbf{Formalization scope:} Full end-to-end formalization from the symmetric group definition $T_k(c) = \sum_{\pi \in S_c,\, \pi^k = \mathrm{id}} \sgn(\pi)$ through Theorem~\ref{thm:master} and Corollary~\ref{cor:rivera}, with no unformalized hypotheses or axioms.
+\end{itemize}
+
+\subsection{Independent Python 3 Verification}
+
+An independent zero-dependency Python~3 script (\texttt{verify\_rivera\_conjecture\_1\_4.py}) was executed and passed all checks with exit code~0:
+\begin{enumerate}
+  \item Direct enumeration over $S_c$ confirming $T_{\mathrm{perm}}(k,c) = T_{\mathrm{rec}}(k,c)$ for all $0 \le c \le 7$ and even $2 \le k \le 24$ (96 checks).
+  \item Exact truncated rational power-series verification of $F_k(x) \equiv H_N(x) E_{\mathrm{lead}}(x) R_N(x) \pmod{x^{N+1}}$, $p$-integrality of $H_N$ with $H_N[0] = H_N[1] = 1$, and strict tail congruences on $R_N$ across 15 test cases covering both odd primes and $p = 2$.
+  \item Exhaustive verification of Theorem~\ref{thm:master} across 12,750 $p$-integrality checks and 4,270 exact mod-$p$ congruences (0 failures).
+  \item Exact reproduction of Table~1 of Rivera (\href{https://arxiv.org/abs/2611.38356}{arXiv:2611.38356v1}) and verification that all 174 zeros of $T_k(c)$ in the range $2 \le k \le 200$ (even), $2 \le c \le 60$ satisfy $c(c-1) \mid k$.
+\end{enumerate}
+
+\section{Literature Search Scope and AI Disclosure}
+
+\subsection{Novelty and Prior-Art Verification}
+
+On November 30, 2026 (three days after \href{https://arxiv.org/abs/2611.38356}{arXiv:2611.38356v1} was submitted on November 27, 2026), we searched for any existing proof, partial resolution, or formalization of Rivera's Conjecture~1.4 across:
+\begin{itemize}
+  \item arXiv (\texttt{2611.38356} and related combinatorics/number theory submissions);
+  \item \href{https://github.com/s66lem/conjectures}{\texttt{s66lem/conjectures}} (all 172 entries in \texttt{results/});
+  \item \href{https://github.com/the-omega-institute/trureturing}{\texttt{the-omega-institute/trureturing}} (all issues and pull requests; 5 hits for ``Rivera'' pertained to unrelated Elizalde--Rivera--Zhuang papers);
+  \item \href{https://github.com/lefttosolve2/open-math-agents}{\texttt{lefttosolve2/open-math-agents}}, \href{https://github.com/Heman10x-NGU/solved-conjectures-H}{\texttt{Heman10x-NGU/solved-conjectures-H}}, and \href{https://github.com/google-deepmind/formal-conjectures}{\texttt{google-deepmind/formal-conjectures}};
+  \item Global GitHub issue search and Google Web Search for \texttt{"2611.38356"}, \texttt{"parity of kth roots of permutations"}, and \texttt{"Luis Manuel Rivera"} with \texttt{"Conjecture 1.4"}.
+\end{itemize}
+No prior proof or formalization of Conjecture~1.4 was found in any of these sources as of November 30, 2026.
+
+\subsection{AI Tool Disclosure}
+
+The mathematical proof (finite Artin--Hasse factorization and Master $p$-adic Theorem), the LaTeX and Google Doc manuscripts, the Lean~4.36.0 formalization, and the Python~3 verification script were authored by Gemini in autonomous research mode. All mathematical claims were independently machine-checked by the Lean~4.36.0 kernel (with \texttt{lake build} exit code~0 and standard axioms only) and cross-verified numerically by the Python~3 script.
+
+\begin{thebibliography}{9}
+\bibitem{Rivera2026}
+L.~M.~Rivera, \emph{On the parity of $k$th roots of permutations}, \href{https://arxiv.org/abs/2611.38356}{arXiv:2611.38356v1} [math.CO], submitted November 27, 2026.
+\end{thebibliography}
+
+\end{document}

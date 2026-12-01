@@ -1,0 +1,6 @@
+name = "RiveraConjecture"
+version = "0.1.0"
+defaultTargets = ["RiveraConjecture"]
+
+[[lean_lib]]
+name = "RiveraConjecture"

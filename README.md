@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**45 research paper directories · [8 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**45 research paper directories · [9 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Original research
 
@@ -102,6 +102,7 @@ Previously established mathematical results with independently developed Lean 4 
 | [F12 — Reversible correlating dynamics](formalizations/f12-reversible-correlating/) | Prior mathematical results credited; catalogue scope caveat | Provisional candidate | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) — replay pending |
 | [Lucky Spots in Parking Functions](formalizations/lucky-spots-parking-functions/) | Prior mathematical results; additional novelty unconfirmed | Provisional candidate | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/lucky-spots-parking-functions-lean.yml) — replay pending |
 | [Mizzi unstable asymmetric graph cycles](formalizations/mizzi-unstable-asymmetric-graph-cycles/) | Prior mathematical proof: [trureturing #24285](https://github.com/the-omega-institute/trureturing/issues/24285) (2026-10-30) | Provisional candidate | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mizzi-unstable-asymmetric-graph-cycles-lean.yml) · [release](https://github.com/vexpaer/justsomepaper/releases/tag/mizzi-unstable-asymmetric-graph-cycles-v1.0.0) |
+| [Rivera kth-roots parity (Conjecture 1.4)](formalizations/rivera-kth-roots-parity/) | Prior mathematical theorem: Krattenthaler–Müller 2015, Corollary 4, [arXiv:1412.7014](https://arxiv.org/abs/1412.7014) | Provisional candidate | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/rivera-kth-roots-parity-lean.yml) · [release](https://github.com/vexpaer/justsomepaper/releases/tag/rivera-kth-roots-parity-v1.0.0) |
 | [A326602](formalizations/oeis-a326602/) | Prior mathematical proof | Not established | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) · [existing release](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a326602-v1.0.0) |
 | [TxGraffiti Conjecture 1](formalizations/txgraffiti-conjecture-1/) | Prior mathematical proof | Not established | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) · [existing release](https://github.com/vexpaer/justsomepaper/releases/tag/txgraffiti-conjecture-1-v1.0.0) |
 

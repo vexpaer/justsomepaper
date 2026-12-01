@@ -1,0 +1,120 @@
+# Priority and prior work
+
+[Back to the research index](README.md)
+
+This register preserves the repository's recorded priority assessments and attribution. **Provisional** means no earlier equivalent result was identified in the documented searches; it does not certify worldwide priority. Mathematical novelty and Lean formalization priority are distinct; a successful build, GitHub release, or Zenodo deposit does not establish priority or peer review. Where a paper's original entry does not explicitly distinguish them, consult its paper-specific review rather than inferring Lean priority from mathematical priority.
+
+## Original research and scoped advances
+
+### OEIS conjectures
+
+| Paper | Recorded priority and prior work |
+| --- | --- |
+| [A369425](papers/oeis-a369425/) | Provisional |
+| [A375948](papers/oeis-a375948/) | No global priority claimed |
+| [A376586](papers/oeis-a376586/) | Provisional; prior Fibonacci-column triage recorded |
+| [A380179](papers/oeis-a380179/) | Provisional; Broder r-Stirling, Mező r-Bell, and the A108087 r-Bell summation credited |
+| [A386970](papers/oeis-a386970/) | Not established |
+| [A394676 / forbidden-sum complementary sequences](papers/forbidden-sum-complementary/) | Provisional; EulerSolve m=3 / A394576 and Goyal's A394576 Conjecture 1 Lean formalization credited |
+| [A395454 / A395452](papers/oeis-a395454/) | Provisional; classical identities credited |
+| [A395523](papers/oeis-a395523/) | Provisional; known lower bound and base cases credited |
+
+### Dynamical systems
+
+| Paper | Recorded priority and prior work |
+| --- | --- |
+| [Langton's ant on the 3 × n torus](papers/langton-torus-3xn/) | Provisional; formula discovery and finite-n numerics credited |
+| [Real dynamics in Hida's additive Euclid](papers/additive-euclid-real/) | Provisional for these real-dynamics and sequence-realizability results; rational termination and weak monotonicity of associated sequences credited to Hida ([INTEGERS 26 (2026) #G5](https://math.colgate.edu/~integers/aag5/aag5.pdf)). Finite $X_n$ game-length and optimal-play questions are outside the scope of this paper |
+
+### Mathematical physics
+
+| Paper | Recorded priority and prior work |
+| --- | --- |
+| [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Partial result; general F19 remains open |
+| [O13 — Entanglement-depth speed frontier for complete quantum battery charging](papers/o13-battery-entanglement-depth/) | Provisional; exact staircase frontier and cluster-flip sharpness announced by Sun, Lu, and Jin (arXiv:2605.16935v1); original conjecture and three special cases due to Shi et al. (arXiv:2503.02667) |
+| [A37 — Geometric Carleman convergence in the Siegel domain](papers/a37-carleman-siegel-convergence/) | Provisional; Jennings et al. (Quantum 10, 2233, 2026; arXiv:2509.07155) Poincaré and Siegel special cases, and Boreale–Collodi finite-horizon bounds (arXiv:2606.24473v1), credited. [Official review requested](https://github.com/jpbruneton/open_quantum_problems/issues/35#issuecomment-7252703699) |
+| [E29 — Uniform improvements on the multiqubit magic purity threshold](papers/e29-magic-purity-threshold/) | Provisional; not a solution of official E29. Liu–Liu second-moment recursion and $a^*\approx 0.458327$ (arXiv:2609.03944v3), Zurel–Davis $L_4=(1+\sqrt{3})/2$ and $Q_4=2$ (arXiv:2602.22336), and the Triangle Criterion bound $p^*\le 1/(d-1/2)$ (Liu, Haug, Ye, Liu, and Roth, PRX Quantum 7, 033016, 2026) credited |
+| [E27 — Strict reduction of the universal constant in nonlocal stabilizer entropy](papers/e27-nonlocal-magic-constant/) | Provisional; intermediate-target advance, not a solution of E27. Sierant (arXiv:2609.13106v2: Conjecture 1, staircase optimality, monotonicity, shell-channel identity, constant $4$), Qian–Wang (PRA 111, 052443, 2025), Torre–Franchini–Giampaolo (arXiv:2607.07808), Liu–Cui (arXiv:2609.01993), and Franchini–Giampaolo (arXiv:2608.02745) credited; AI-assisted research |
+| [A41 — Quadratic lower bound for permutation-invariant qubit codes](papers/a41-pi-quadratic-lower-bound/) | Partial advance (Improved target); global priority not independently established; prior work and Zhang's $d=5$ candidate credited in v1.1 |
+| [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Provisional; Yanagi 2018 Remark 2.1(2) and 2024 Remark 2.5(3) credited; 2020 IntechOpen examples are not density-matrix counterexamples |
+| [E28 — Exponent-dichotomy refutation of the Liu–Low–Yin maximal SRE formula](papers/e28-liu-low-yin-sre-disproof/) | Provisional; not a complete solution of official E28. Odd-$n$ Pauli two-valued-spectrum / MUB-fiducial nonexistence (Theorem 1) is due to Zhaoting Ye (GitHub/Zenodo, 2026-11-26; [issue #26](https://github.com/jpbruneton/open_quantum_problems/issues/26)). Even $n\ge 4$ formula disproof needs a bridging lemma |
+
+### Graph theory
+
+| Paper | Recorded priority and prior work |
+| --- | --- |
+| [Chartrand–Hallas–Zhang tree proper mean index](papers/tree-proper-mean-index/) | Provisional; no earlier general-tree proof found in the first-publication review. Special-tree cases and the $P_4$ color-5 sharpness are already in Chartrand–Hallas–Zhang / Hallas–Zhang 2020 |
+| [Ghalavand–Ashrafi–Dimitrov (2023) IAG irregularity](papers/ghalavand-ashrafi-dimitrov-2023-iag-irregularity-disproof/) | Provisional; no earlier public disproof found in the first-publication review. Related work on other irregularity indices is distinct |
+| [You–Shen (2013) Conjecture 5.3 on sign pattern bases](papers/you-shen-2013-conjecture-5-3-disproof/) | Provisional; the cycle-with-loops family appears in Chen–You (2009); Proposition 5.2 is due to You–Shen (2013). A 5-arc 3-vertex counterexample found in review is not in the manuscript |
+| [f-exclusive K₁,₂ extremal bounds](papers/edge-mappings-p3/) | Provisional; definitions and original star bounds credited |
+| [Unconditional Linear-Edge Perfectly Pebblable Graphs](papers/sparse-perfect-pebbling/) | Provisional for these unconditional results; the pebbling framework, complete-graph result, ASH-based sparse existence, and ASH-based block-wheel result are credited to Csernák–Soukup ([2604.22341](https://arxiv.org/abs/2604.22341), [2610.09650](https://arxiv.org/abs/2610.09650), Theorems 6.9, 6.11, 6.13) |
+| [Samuel–Joseph upper domatic conjecture disproof](papers/samuel-joseph-upper-domatic/) | Provisional for recognition and infinite family; Samuel–Joseph Figure 8(a) and prior clique-order bound credited |
+
+### Discrete optimization
+
+| Paper | Recorded priority and prior work |
+| --- | --- |
+| [Capacity-c Bridge and Torch](papers/bridge-torch-capacity/) | Provisional; Ern–Sayson capacity-three results and earlier algorithmic work credited |
+
+### Combinatorics
+
+| Paper | Recorded priority and prior work |
+| --- | --- |
+| [Brualdi–Cao–Goldwasser permutation forcing Conjecture 3.1](papers/brualdi-cao-goldwasser-permutation-forcing-disproof/) | Provisional; no earlier public disproof found in the first-publication review. The conjecture is due to Brualdi, Cao, and Goldwasser ([AJC 95(2) (2026)](https://ajc.maths.uq.edu.au/pdf/95/ajc_v95_p201.pdf)). A manuscript remark on sharpness of the range $n\ge k+2$ is stronger than the arguments establish and does not affect the Conjecture 3.1 disproof |
+| [Complete graphs maximize modularity edit distance](papers/modularity-edit-distance/) | Provisional (mathematical proof and Lean formalization); [McDiarmid–Skerman](https://doi.org/10.37236/12644) Theorem 1, Proposition 2, Theorem 3, complete and complete multipartite zero modularity, Lemma 7 and the equation (1.2)/Lemma 13 update credited |
+| [Production matrix characterization of Sprugnoli arrays](papers/sprugnoli-production-matrix/) | Provisional for the sufficiency of Conjecture 38, the first-obstruction formula, the characteristic-free characterization, and the division-free inversion; Barry's definitions, the two-striped form, Proposition 35 (necessity over characteristic 0), and Example 37 / OEIS A055879 are credited |
+| [Enumerative chromatic choosability](papers/enumerative-chromatic-choosability/) | Provisional for the complete $k\ge 4$ resolution and the exact $G_k$ count; the $k=2$ and $k=3$ existence results and Gravier–Maffray choosability are credited |
+| [Maximal hyperplane stability](papers/maximal-hyperplane-stability/) | Provisional; Clifton–Huang's LYM framework, Das et al.'s weight-one characterization and general $1/n$ gap, and the sharpness examples credited |
+| [Metallic-mean Beatty minimality](papers/metallic-beatty-minimality/) | Provisional for the full $c\ge 1$ theorem; Ashburn's $c=1$ Conjecture 15 (trureturing PR #14808, 2026-10-09) and Noppakaew–Kanwarunyu–Wanitchatchawan 2023 credited |
+| [Higher-order Fibonacci walk parities and discriminant-scaled self-convolutions](papers/higher-order-fib-convolutions/) | Provisional; Slavík's m=2 parity case and m=2–5 convolution formulas credited |
+| [Odd-power displacement sums](papers/odd-power-perm-max/) | Provisional; definitions, candidate sum, and the $27/256$ asymptotic credited to Pain |
+| [Flatten P-position enumeration](papers/flatten-ppositions/) | Provisional for Q1a–Q1e and their Lean formalization; Hida's P-position criterion (Theorem 1) and the $k=2$ limit (Corollary 2) are credited to Hida, *INTEGERS* 26 (2026) #G6 |
+| [Full character spectra of projective systems](papers/rfcs-projective-systems/) | Provisional (mathematical proof and Lean formalization); finite-field sufficiency, Alderson's r=1 theorem, and the original special and conditional cases credited |
+
+### Number theory
+
+| Paper | Recorded priority and prior work |
+| --- | --- |
+| [Off-line Artin holomorphy, CM-core rigidity, and $\mathrm{PSL}_2(\mathbb{F}_q)$ zero multiplicities](papers/erh-off-line-artin-monomial-cones/) | Provisional (no prior proof found); Alpöge–Claude (2026), Axiom Math (`2611.01389v1`), Baiying Liu (`2611.01371`), Foote–Murty (1989), Foote–Wales (1990), Rhoades (1993), Booker (2006), Ginsberg (2011, 2013), and Foote–Ginsberg–Murty (2015) credited; AI-assisted research |
+| [Linear-algebraic obstructions, Hadamard–inertia defects, and two-cutoff reductions for non-CM ERH](papers/erh-non-cm-obstructions-reductions/) | Provisional (no prior proof found); Alpöge–Claude (2026), Axiom Math (`2611.01389v1`, §6.4), Baiying Liu (`2611.01371v3`), Weil (1956), Fischer (1908), Deligne (1979), Stark (1974), Lagarias–Odlyzko (1977), Heath-Brown (1995), and Landau (1905) credited; AI-assisted research |
+
+### Scoped extensions and quantitative improvements
+
+| Paper | Recorded priority and prior work |
+| --- | --- |
+| [N21 — Subspace POVM steering bounds](papers/n21-povm-subspace-bounds/) | Provisional for improved analytic bounds |
+| [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | Provisional for extensions; original disproofs prior |
+| [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Provisional for boundary obstruction; earlier counterexamples credited |
+| [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Provisional boundary theorem; original refutation prior |
+| [M14 — equality in the (4,3) refined BMV inequality](papers/m14-43-equality/) | Provisional for equality refinement; original inequality and Lean prior |
+| [Powers of two tiles — exponential counting lower bound](papers/powers-of-two-tiles-counting/) | Provisional quantitative bound; size spectrum prior |
+| [Erdős #879 — uniform elementary bound](papers/erdos-879-uniform-elementary-bound/) | Provisional all-n elementary bound; Part II refutation prior |
+
+## November 30 research imports
+
+These projects had no separate priority column in the previous root index; the following scope notes are preserved without adding a priority claim. See each project for its detailed assessment.
+
+| Paper | Recorded scope |
+| --- | --- |
+| [E24 — 158-qubit LC₃/LC₂ separation](papers/e24-lc3-graph-states/) | Claimed improved upper bound c(3) ≤ 158; exact value open |
+| [M17 — Amoeba upper bound](papers/m17-amoeba-upper-bound/) | Upper bound and restricted convergence; general M17 open |
+| [Erdős #1110](papers/erdos-1110/) | Partial parameter classification and nonrepresentability results |
+| [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited |
+
+## Independent formalizations
+
+| Formalization | Mathematical priority | Lean priority |
+| --- | --- | --- |
+| [A379458](formalizations/oeis-a379458/) | Prior mathematical result | Provisional candidate |
+| [A371798](formalizations/oeis-a371798/) | Prior mathematical result | Provisional candidate |
+| [A383410](formalizations/oeis-a383410/) | Prior mathematical result | Provisional candidate |
+| [F12 — Reversible correlating dynamics](formalizations/f12-reversible-correlating/) | Prior mathematical results credited; catalogue scope caveat | Provisional candidate |
+| [Lucky Spots in Parking Functions](formalizations/lucky-spots-parking-functions/) | Prior mathematical results; additional novelty unconfirmed | Provisional candidate |
+| [Mizzi unstable asymmetric graph cycles](formalizations/mizzi-unstable-asymmetric-graph-cycles/) | Prior mathematical proof: [trureturing #24285](https://github.com/the-omega-institute/trureturing/issues/24285) (2026-10-30) | Provisional candidate |
+| [Rivera kth-roots parity (Conjecture 1.4)](formalizations/rivera-kth-roots-parity/) | Prior mathematical theorem: Krattenthaler–Müller 2015, Corollary 4, [arXiv:1412.7014](https://arxiv.org/abs/1412.7014) | Provisional candidate |
+| [A326602](formalizations/oeis-a326602/) | Prior mathematical proof | Not established |
+| [TxGraffiti Conjecture 1](formalizations/txgraffiti-conjecture-1/) | Prior mathematical proof | Not established |
+
+## Maintenance
+
+Update this register when adding a paper or formalization, revising a priority assessment, or documenting new prior work. Preserve citations and scope distinctions; record mathematical and Lean priority separately whenever assessed. Keep the root README focused on results, releases, and verification.

@@ -807,6 +807,7 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
                   (((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ)) := by
                 simp [matBTraceless, i0, i1, hi0', hi1', hi3]
               rw [hentry, Complex.normSq_ofReal]
+              simp only [if_true]
               ring_nf
             · have hentry : matBTraceless n hn q s d i j = 0 := by
                 simp [matBTraceless, i0, i1, hi0', hi1', hi3, Ne.symm hji]

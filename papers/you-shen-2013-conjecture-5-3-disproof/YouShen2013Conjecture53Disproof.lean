@@ -957,11 +957,19 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
             ((twoLoopWalk hn u a b c).vertices (Fin.castAdd c (Fin.castAdd b i)).succ) = s u u := by
         intro i
         dsimp only [twoLoopWalk]
-    simp only [Fin.val_castAdd, Fin.val_castSucc, Fin.val_succ]
+          simp only [Fin.val_castAdd, Fin.val_castSucc, Fin.val_succ]
         have hi1 : i.val ≤ a := by omega
         have hi2 : i.val + 1 ≤ a := by omega
         simp [hi1, hi2]
-      simp [ha]
+      calc
+        (∏ i : Fin a,
+          s ((twoLoopWalk hn u a b c).vertices (Fin.castAdd c (Fin.castAdd b i)).castSucc)
+            ((twoLoopWalk hn u a b c).vertices (Fin.castAdd c (Fin.castAdd b i)).succ)) =
+            ∏ i : Fin a, s u u := by
+              apply Finset.prod_congr rfl
+              intro i _
+              exact ha i
+        _ = s u u ^ a := by simp
     · apply Finset.prod_congr rfl
       intro i _
       dsimp only [twoLoopWalk, Fin.castAdd, Fin.natAdd, Fin.castSucc, Fin.succ]
@@ -987,7 +995,7 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
           s (shiftVertex hn u b) (shiftVertex hn u b) := by
       intro i
       dsimp only [twoLoopWalk]
-    simp only [Fin.val_natAdd, Fin.val_castSucc, Fin.val_succ]
+      simp only [Fin.val_natAdd, Fin.val_castSucc, Fin.val_succ]
       by_cases hi0 : i.val = 0
       · by_cases hb0 : b = 0
         · subst hb0
@@ -1007,7 +1015,15 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
         have h3 : ¬ (a + b + i.val + 1 ≤ a) := by omega
         have h4 : ¬ (a + b + i.val + 1 ≤ a + b) := by omega
         simp [h1, h2, h3, h4]
-    simp [hc]
+    calc
+      (∏ i : Fin c,
+        s ((twoLoopWalk hn u a b c).vertices (Fin.natAdd (a + b) i).castSucc)
+          ((twoLoopWalk hn u a b c).vertices (Fin.natAdd (a + b) i).succ)) =
+          ∏ i : Fin c, s (shiftVertex hn u b) (shiftVertex hn u b) := by
+            apply Finset.prod_congr rfl
+            intro i _
+            exact hc i
+      _ = s (shiftVertex hn u b) (shiftVertex hn u b) ^ c := by simp
 
 
 lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
@@ -1029,7 +1045,15 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       have h1 : i.val ≤ a := by omega
       have h2 : i.val + 1 ≤ a := by omega
       simp [h1, h2]
-    simp [h]
+    calc
+      (∏ i : Fin a,
+        s ((insertLoopWalk hn u a r b).vertices (Fin.castAdd b (Fin.castAdd 1 (Fin.castAdd r i))).castSucc)
+          ((insertLoopWalk hn u a r b).vertices (Fin.castAdd b (Fin.castAdd 1 (Fin.castAdd r i))).succ)) =
+          ∏ i : Fin a, s u u := by
+            apply Finset.prod_congr rfl
+            intro i _
+            exact h i
+      _ = s u u ^ a := by simp
   have hr : (∏ i : Fin r,
       s ((insertLoopWalk hn u a r b).vertices (Fin.castAdd b (Fin.castAdd 1 (Fin.natAdd a i))).castSucc)
         ((insertLoopWalk hn u a r b).vertices (Fin.castAdd b (Fin.castAdd 1 (Fin.natAdd a i))).succ)) =
@@ -1149,6 +1173,7 @@ lemma pathSign_add {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ) (u : Fin
   congr 1
   apply Finset.prod_congr rfl
   intro j _
+  simp only [Fin.val_natAdd]
   have h1 : shiftVertex hn u (a + j.val) = shiftVertex hn (shiftVertex hn u a) j.val := by
     ext; simp [shiftVertex, Nat.mod_add_mod, add_assoc]
   have h2 : shiftVertex hn u (a + j.val + 1) = shiftVertex hn (shiftVertex hn u a) (j.val + 1) := by

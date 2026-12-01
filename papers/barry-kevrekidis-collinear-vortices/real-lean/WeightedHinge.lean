@@ -47,19 +47,19 @@ theorem reciprocalPrefix_mixed_nonneg (N : ℕ) (x : ℕ → ℝ)
     by_cases hc : c = 0
     · subst c
       simp [mixed, reciprocalPrefix, b]
-      exact one_div_nonneg.mpr hd.le
+      exact sub_nonneg.mp (by simpa [b] using hd.le)
     · have hbc : N-c = b+1 := by dsimp [b]; omega
       have hb1 : b+1 < N := by omega
       have hq := hx b (b+1) (by omega) hb1
       have hle : x b-x 0 ≤ x (b+1)-x 0 := by linarith
       simp [mixed, reciprocalPrefix, hc, hbc, ← show N-(c+1) = b from rfl]
-      exact sub_nonneg.mpr (one_div_le_one_div_of_le hd hle)
+      simpa [one_div, b] using (one_div_le_one_div_of_le hd hle)
   · have hp : 0 < x a-x (a-1) := sub_pos.mpr (hx (a-1) a (by omega) (by omega))
     by_cases hc : c = 0
     · subst c
       have hle : x b-x a ≤ x b-x (a-1) := by linarith
       simp [mixed, reciprocalPrefix, ha, b]
-      exact sub_nonneg.mpr (one_div_le_one_div_of_le hd hle)
+      simpa [one_div, b] using (one_div_le_one_div_of_le hd hle)
     · have hbc : N-c = b+1 := by dsimp [b]; omega
       have hb1 : b+1 < N := by omega
       have hq : 0 < x (b+1)-x b := sub_pos.mpr (hx b (b+1) (by omega) hb1)
@@ -158,19 +158,22 @@ theorem block_hinge_nonneg (N : ℕ) (u : ℕ → ℝ) (a c : ℕ) :
       ∑ i, ∑ j, upperKernel posDiff v i j := by
     unfold s
     simp_rw [sum_Ico_eq_sum_range]
-    rw [Fin.sum_univ_eq_sum_range]
+    have hconv : (∑ i : Fin m, ∑ j : Fin m, K (a+i.val) (a+j.val)) =
+        ∑ i ∈ range m, ∑ j ∈ range m, K (a+i) (a+j) := by
+      simp_rw [Fin.sum_univ_eq_sum_range]
+    change (∑ i ∈ range m, ∑ j ∈ range m, K (a+i) (a+j)) = _
+    rw [← hconv]
     apply sum_congr rfl
     intro i hi
-    rw [Fin.sum_univ_eq_sum_range]
     apply sum_congr rfl
     intro j hj
     simp only [K, upperKernel, v, Fin.lt_def]
-    have hpow : (-1:ℝ)^((a+i)+(a+j)+1) = (-1:ℝ)^(i+j+1) := by
-      rw [show (a+i)+(a+j)+1 = i+j+1+2*a by omega,pow_add,pow_mul]
+    have horder : a+i.val < a+j.val ↔ i.val < j.val := by omega
+    rw [if_congr horder (fun _ => rfl) (fun _ => rfl)]
+    have hpow : (-1:ℝ)^((a+i.val)+(a+j.val)+1) = (-1:ℝ)^(i.val+j.val+1) := by
+      rw [show (a+i.val)+(a+j.val)+1 = i.val+j.val+1+2*a by omega,pow_add,pow_mul]
       norm_num
-    by_cases hij : i < j
-    · simp [hij,hpow]
-    · simp [hij]
+    rw [hpow]
   rw [hsum]
   exact hscore
 

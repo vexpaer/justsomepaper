@@ -137,8 +137,10 @@ theorem dichotomy_case2_strict_gt (d xstar : ℝ) (hd : 1 < d) (hxstar : 1 / d <
   have hexp_lt : d * (d - 1) < (d * xstar) ^ α := by
     have h1 := Real.exp_lt_exp.mpr hmul_lt
     rw [Real.exp_log (mul_pos hd_pos hd1_pos)] at h1
-    rw [Real.rpow_def_of_pos (by linarith), mul_comm]
-    exact h1
+    rw [Real.rpow_def_of_pos (by linarith)]
+    calc
+      d * (d - 1) < Real.exp (α * Real.log (d * xstar)) := h1
+      _ = Real.exp (Real.log (d * xstar) * α) := by congr 1; ring
   have hxstar_pos : 0 < xstar := lt_trans (div_pos one_pos hd_pos) hxstar
   have hpow_lt : (d - 1) * d ^ (1 - α) < xstar ^ α := by
     rw [Real.mul_rpow (le_of_lt hd_pos) (le_of_lt hxstar_pos)] at hexp_lt

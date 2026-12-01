@@ -37,6 +37,8 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
+set_option maxRecDepth 10000
+
 open scoped BigOperators
 open Matrix
 
@@ -320,11 +322,13 @@ lemma frobNormSq_qCommutator_matA_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
         rw [qCommutator_matA_matB_apply]
         by_cases hj0 : j = i0 hn
         · subst hj0
+          simp [h01]
           push_cast
           rw [Complex.normSq_ofReal]
           ring_nf
         · by_cases hj1 : j = i1 hn
           · subst hj1
+            simp [hj0, h01]
             push_cast
             rw [Complex.normSq_ofReal]
             ring_nf
@@ -343,6 +347,7 @@ lemma frobNormSq_qCommutator_matA_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
           · subst hj0; simp [hi0, h01, Complex.normSq_ofReal]; ring
           · by_cases hj1 : j = i1 hn
             · subst hj1
+              simp [hi0, h01]
               push_cast
               rw [Complex.normSq_ofReal]
               ring_nf
@@ -397,6 +402,7 @@ theorem disprove_one_plus_q_sq (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq0 : q ≠ 0
       nlinarith [ha2]
     rw [hexp]
     nlinarith [h1, hnonneg]
+  rw [hcoeff] at hid
   linarith
 
 /-- Theorem 2.2: Complete disproof of Conjecture 1 of CKOS (2022) for all `n ≥ 3` and `q > 0, q ≠ 1`. -/
@@ -445,9 +451,14 @@ lemma frobNormSq_matADiag (n : ℕ) (hn : 3 ≤ n) :
       by_cases hji : j = i
       · subst hji
         by_cases hi0 : j = i0 hn
+        · simp [matADiag, hi0]
+          push_cast
+          rw [Complex.normSq_ofReal]
+          ring_nf
         · push_cast; simp [matADiag, hi0, Complex.normSq_ofReal] <;> ring_nf
-        · push_cast; simp [matADiag, hi0, Complex.normSq_ofReal] <;> ring_nf
-      · push_cast; simp [matADiag, Ne.symm hji, Complex.normSq_ofReal] <;> ring_nf
+      · simp [matADiag, hji]
+          push_cast
+          simp [Complex.normSq_ofReal] <;> ring_nf
     simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     by_cases hi0 : i = i0 hn <;> simp [hi0]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
@@ -509,7 +520,7 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
             if j = i0 hn then ((1 - q) * ((n : ℝ) - 1)) ^ 2 else 0 := by
         intro j; rw [hentry]
         by_cases hj0 : j = i0 hn
-        · subst hj0; simp [Complex.normSq_ofReal] <;> push_cast <;> ring
+        · subst hj0; push_cast; simp [Complex.normSq_ofReal] <;> ring_nf
         · simp [hj0]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp
@@ -535,7 +546,7 @@ theorem disprove_conjecture2 (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq : q < 0) :
     have hprod : g n * (1 - q) ^ 2 * ((n : ℝ) * ((n : ℝ) - 1)) * 1 =
         ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 := by
       unfold g
-      field_simp [hden] <;> ring <;> ring
+      field_simp [hden] <;> ring_nf
     rw [hprod]
     have hdiff : (1 - q) ^ 2 * ((n : ℝ) - 1) ^ 2 - ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 =
         ((n : ℝ) - 2) * (1 - q) ^ 2 := by ring
@@ -716,8 +727,16 @@ lemma qCommutator_matA_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
             omega
           simp [matBTraceless, hi0, hi1, hik]
         have hB2 : matB n (by omega) q s d i k = 0 := by
-          have hi0 : i ≠ i0 (by omega) := by intro h; subst h; simp [i0] at hi3
-          have hi1 : i ≠ i1 (by omega) := by intro h; subst h; simp [i1] at hi3
+          have hi0 : i ≠ i0 (by omega) := by
+            intro h
+            have hv := congrArg Fin.val h
+            simp [i0] at hv
+            omega
+          have hi1 : i ≠ i1 (by omega) := by
+            intro h
+            have hv := congrArg Fin.val h
+            simp [i1] at hv
+            omega
           simp [matB, hi0, hi1]
         simp [hB1, hB2]
       · congr 1; simp [matBTraceless, matB, hi3]

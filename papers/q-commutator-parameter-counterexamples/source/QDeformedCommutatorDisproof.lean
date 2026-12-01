@@ -562,7 +562,12 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         intro j; rw [hentry]
         by_cases hj0 : j = i0 hn
         · subst hj0
-          simpa [pow_two] using (Complex.normSq_ofReal ((1 - q) * ((n : ℝ) - 1)))
+          have hqnorm : Complex.normSq (1 - (q : ℂ)) = (1 - q) ^ 2 := by
+            convert Complex.normSq_ofReal (1 - q) using 1 <;> push_cast <;> ring
+          have hnnorm : Complex.normSq ((n : ℂ) - 1) = ((n : ℝ) - 1) ^ 2 := by
+            convert Complex.normSq_ofReal ((n : ℝ) - 1) using 1 <;> push_cast <;> ring
+          rw [hqnorm, hnnorm]
+          ring
         · simp [hj0]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     · have hj : ∀ j : Fin n,
@@ -686,12 +691,8 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
       · subst hi1
         simp [i0, i1, hi0, h01, h10]
       · by_cases hi3 : 3 ≤ i.val
-        · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
-          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
-          simp [hi0', hi1', hi3]
-        · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
-          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
-          simp [hi0', hi1', hi3]
+        · simp [i0, i1, hi0, hi1, hi3]
+        · simp [i0, i1, hi0, hi1, hi3]
   simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
   have hcast : ((n - 3 : ℕ) : ℂ) = (((n : ℝ) - 3 : ℝ) : ℂ) := by
@@ -728,7 +729,8 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
         · subst hj0
           simp [matBTraceless, i0, i1, h01, h10, Complex.normSq_ofReal]
           ring
-        · simp [matBTraceless, i0, i1, hj0, h01, h10, Complex.normSq_ofReal]
+        · have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hj0
+          simp [matBTraceless, i0, i1, hj0', Complex.normSq_ofReal]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp [i0, i1, h01, h10]
     · by_cases hi1 : i = i1 hn3N
@@ -745,7 +747,7 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
           · by_cases hj1 : j = i1 hn3N
             · subst hj1
               have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hj0
-          simp [matBTraceless, i0, i1, hj0', Complex.normSq_ofReal]
+              simp [matBTraceless, i0, i1, hj0', Complex.normSq_ofReal]
               ring
             · have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hj0
               have hj1' : j ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hj1
@@ -759,7 +761,9 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
             intro j
             by_cases hji : j = i
             · subst hji
-              simp [matBTraceless, i0, i1, hi0, hi1, hi3, Complex.normSq_ofReal]
+              have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
+              have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
+              simp [matBTraceless, i0, i1, hi0', hi1', hi3, Complex.normSq_ofReal]
               ring_nf
             · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
               have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1

@@ -1,3 +1,5 @@
+import Lean
+
 /-
   UpperDomaticCounterexample.lean
   Unconditional Pure Lean 4 Formalization (Zero Mathlib Dependency)
@@ -521,15 +523,8 @@ def GstarPart (v : Fin 8) : Fin 5 :=
 
 
 theorem Gstar_upper_domatic_five : UpperDomaticPartition Gstar GstarPart := by
-  constructor
-  · intro c
-    fin_cases c
-    · exact ⟨⟨0, by omega⟩, rfl⟩
-    · exact ⟨⟨1, by omega⟩, rfl⟩
-    · exact ⟨⟨5, by omega⟩, rfl⟩
-    · exact ⟨⟨2, by omega⟩, rfl⟩
-    · exact ⟨⟨3, by omega⟩, rfl⟩
-  · decide
+  unfold UpperDomaticPartition PartDominates
+  decide
 
 
 /-- Theorem 1 (Smallest Regular Counterexample to Samuel & Joseph's Conjecture):

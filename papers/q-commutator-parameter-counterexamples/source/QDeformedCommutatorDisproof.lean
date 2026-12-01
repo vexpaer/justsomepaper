@@ -757,7 +757,7 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
         by_cases hj0 : j = i0 hn3N
         · subst j
           simp [matBTraceless, i0, i1, h01, h10, Complex.normSq_ofReal, pow_two]
-           ring_nf
+          ring_nf
         · have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by
             intro h
             exact hj0 (h.trans i0_eq.symm)
@@ -842,7 +842,7 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
                   (if i = i1 hn3N then s ^ 2 + d ^ 2 else 0) +
                   (if 3 ≤ i.val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0) := by
                     simp only [if_neg hi0, if_neg hi1, if_pos hi3]
-                     ring_nf
+                    ring_nf
         · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by
             intro h
             exact hi0 (h.trans i0_eq.symm)

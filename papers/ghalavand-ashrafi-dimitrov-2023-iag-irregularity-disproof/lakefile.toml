@@ -5,7 +5,7 @@ defaultTargets = ["Ghalavand_Ashrafi_Dimitrov_2023_IAG_Irregularity_Disproof"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.33.1"
 
 [[lean_lib]]
 name = "Ghalavand_Ashrafi_Dimitrov_2023_IAG_Irregularity_Disproof"

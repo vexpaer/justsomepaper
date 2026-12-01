@@ -110,7 +110,9 @@ lemma poly_midpoint_gap {d : ℝ} (hd : 0 < d) :
     set A := ∏ j ∈ Finset.range m, (1 + d + (j : ℝ))
     set B := ∏ j ∈ Finset.range m, (2 + d + (j : ℝ))
     set C := ∏ j ∈ Finset.range m, (3 + d + (j : ℝ))
-    have hu : (2 : ℝ) < 2 + d + (m : ℝ) := by positivity
+    have hu : (2 : ℝ) < 2 + d + (m : ℝ) := by
+      have hm_nonneg : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
+      linarith
     have h1 : 1 + d + (m : ℝ) = (2 + d + (m : ℝ)) - 1 := by ring
     have h3 : 3 + d + (m : ℝ) = (2 + d + (m : ℝ)) + 1 := by ring
     rw [h1, h3]
@@ -305,7 +307,8 @@ theorem concaveOn_Ioi_linear_upper_bound {g : ℝ → ℝ}
       field_simp [ne_of_gt hx1]
       ring
     have h := hc.2 (by norm_num : (1 : ℝ) ∈ Set.Ioi (0 : ℝ))
-      (by linarith : x ∈ Set.Ioi (0 : ℝ)) ht0 hs0 hts
+      (show x ∈ Set.Ioi (0 : ℝ) from
+        Set.mem_Ioi.mpr (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hx)) ht0 hs0 hts
     simp only [smul_eq_mul] at h
     rw [hcomb] at h
     have hmul : ((x - 2) / (x - 1) * g 1 + 1 / (x - 1) * g x) * (x - 1) ≤ g 2 * (x - 1) :=

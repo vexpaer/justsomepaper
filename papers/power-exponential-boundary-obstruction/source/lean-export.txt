@@ -300,10 +300,10 @@ private lemma diagSum_sub_cyclicSum_pad_one {n : ℕ} (hn : 0 < n) (r : ℝ)
       have hc2 : (cyclicNext hn i).val = 0 := by
         simp [cyclicNext, hlast]
       have hLHS : y (cyclicNext (Nat.succ_pos n) i.succ) = 1 := by
-        change (if h : (cyclicNext (Nat.succ_pos n) i.succ).val = 0 then 1
-          else x ⟨(cyclicNext (Nat.succ_pos n) i.succ).val - 1, by omega⟩) = 1
-        rw [hc1]
-        simp
+        have hidx : cyclicNext (Nat.succ_pos n) i.succ = (0 : Fin (n + 1)) :=
+          Fin.ext hc1
+        rw [hidx]
+        simp [y]
       have hidx : cyclicNext hn i = (⟨0, hn⟩ : Fin n) := Fin.ext hc2
       have hRHS : x (cyclicNext hn i) = 1 := by
         rw [hidx]
@@ -572,7 +572,6 @@ private lemma exp3_dominates (n : ℕ) (hn : 2 ≤ n) :
       _ ≤ 3 * 3 ^ (k + 6) := Nat.mul_le_mul_left 3 ih
       _ = 3 ^ (k + 1 + 6) := by
         rw [show k + 1 + 6 = (k + 5) + 2 by omega, pow_succ, pow_succ]
-        ring
 
 
 /-- Witness vector for Conjecture 3.3 of length `n ≥ 2`: `(3⁻¹, 3⁻(n+6), ..., 3⁻(n+6))`. -/
@@ -727,7 +726,6 @@ private lemma exp2_dominates (n : ℕ) (hn : 4 ≤ n) :
       _ ≤ 2 * 2 ^ (k + 5) := Nat.mul_le_mul_left 2 ih
       _ = 2 ^ (k + 1 + 5) := by
         rw [show k + 1 + 5 = (k + 4) + 2 by omega, pow_succ, pow_succ]
-        ring
 
 
 /-- Witness vector for Theorem 1.4 (`r = 1`) of length `n ≥ 4`: `(2⁻¹, 2⁻(n+5), ..., 2⁻(n+5))`. -/

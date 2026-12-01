@@ -120,7 +120,7 @@ theorem energy_continuousOn (n : ℕ) :
     intro i hi
     apply continuousOn_finsetSum
     intro j hj
-    by_cases h : i=j
+    by_cases h : i = j
     · subst j
       simp only [pairEnergy_self]
       exact continuousOn_const
@@ -137,7 +137,7 @@ theorem energy_continuousOn (n : ℕ) :
 
 def separatedBox (n : ℕ) (R d : ℝ) : Set (Fin n → ℝ) :=
   (Set.pi Set.univ (fun _ => Set.Icc (-R) R)) ∩
-  (⋂ i : Fin n, ⋂ j : Fin n, ⋂ _ : i<j, {x | d ≤ x j-x i})
+  (⋂ i : Fin n, ⋂ j : Fin n, ⋂ _ : i < j, {x | d ≤ x j-x i})
 
 theorem separatedBox_compact (n : ℕ) (R d : ℝ) : IsCompact (separatedBox n R d) := by
   unfold separatedBox
@@ -179,7 +179,7 @@ theorem energy_global_min (n : ℕ) :
   let x0 : Fin (n+2) → ℝ := fun i => i.val
   have hx0 : StrictMono x0 := by
     intro i j hij
-    exact_mod_cast (show i.val<j.val from hij)
+    exact_mod_cast (show i.val < j.val from hij)
   let M := energy x0
   let K := separatedBox (n+2) (radius n M) (minGap n M)
   have hx0K : x0 ∈ K := sublevel_mem_box n x0 hx0 M le_rfl
@@ -215,7 +215,7 @@ theorem equilibrium_of_global_min {n : ℕ} (x : Fin n → ℝ) (hx : StrictMono
 /-- Unconditional all-dimensional existence, independent of uniqueness. -/
 theorem equilibrium_exists (n : ℕ) (hn : 2 ≤ n) :
     ∃ x : Fin n → ℝ, Equilibrium x := by
-  obtain ⟨k,rfl⟩ : ∃ k : ℕ, n=k+2 := ⟨n-2,by omega⟩
+  obtain ⟨k,rfl⟩ : ∃ k : ℕ, n = k+2 := ⟨n-2,by omega⟩
   obtain ⟨x,hx,hm⟩ := energy_global_min k
   exact ⟨x,equilibrium_of_global_min x hx hm⟩
 

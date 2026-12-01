@@ -15,3 +15,7 @@ Gemini reports zero sorry in the algebraic core; no end-to-end Lean proof of the
 The separate [Mathlib project](real-lean/) defines the actual finite-dimensional real equilibrium equations, the universal Conjecture 4.5 proposition, and candidate proof declarations for exact cancellation of pair interactions, zero coordinate sum, conditional uniqueness under force antimonotonicity, and the explicit two-vortex existence/uniqueness case. The latter is a previously known base case, not a novelty claim. Compilation and axiom audit of these new declarations are pending CI. No all-dimensional existence proof is claimed in Lean.
 
 The original LaTeX and Python are preserved; PDF and original ZIP remain in the Drive archive. The workflow produces a versioned source release only after both projects pass.
+
+## End-to-end proof work (December 1)
+
+The baseline real-model CI passed ([run 46684990521](https://github.com/vexpaer/justsomepaper/actions/runs/46684990521)); v1.0.0 was published. An expanded 12-declaration real-model audit passed ([run 46687470212](https://github.com/vexpaer/justsomepaper/actions/runs/46687470212)). A finite directed-cut proof of force antimonotonicity and an explicit collision barrier are documented in [ALTERNATIVE-PROOF.md](ALTERNATIVE-PROOF.md). The full candidate theorem is in [Main.lean](real-lean/Main.lean), with all-dimensional existence and uniqueness as intermediate declarations. It is **not yet Lean verified** until the complete build and final axiom audit pass. The new v2.0.0 release is gated on that verification.

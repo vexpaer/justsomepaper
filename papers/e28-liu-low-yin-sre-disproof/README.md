@@ -18,11 +18,17 @@ The original conjecture appears in Liu, Low, and Yin, “Maximal Magic for Two-q
 
 A ChatGPT Plus first-publication review (primary account, High model, 2026-12-01, [conversation](https://chatgpt.com/c/6b0dbb91-fce0-83e9-9844-7950529660d8)) judged Theorem 2 and the odd-$n\ge 5$ formula refutation mathematically correct and provisionally first in a public literature and code search, and confirmed that Theorem 1 and its Lean arithmetic core are not first. Official E28 remains open for the exact maximum.
 
+## Lean 4 verification
+
+[![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/e28-liu-low-yin-sre-disproof-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/e28-liu-low-yin-sre-disproof-lean.yml) · [successful Lean 4.36.0 build and axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46650328300).
+
+The CI checks `odd_pauli_mub_obstruction`, `dichotomy_case1_strict_lt`, `dichotomy_case2_strict_gt`, and `liu_low_yin_refutation`; all four compile and depend only on `propext`, `Classical.choice`, and `Quot.sound`. The source contains no `sorry`, `admit`, or custom axioms. The formalization covers the odd-$n$ arithmetic obstruction and an abstract power-sum/minimax dichotomy. The passage from actual quantum Pauli spectra to the abstract hypotheses, including minimax attainment, remains assumed; this is not a formalization of the full E28 quantum argument. The arithmetic obstruction was previously proved by Ye and is not claimed as new Lean priority.
+
 ## Files
 
 - `E28_LiuLowYin_Disproof_Manuscript.md` — English manuscript
 - `verify_e28_dichotomy.py` — numerical consistency script (original Drive bytes; not a proof of the global extremum)
-- `E28Disproof.lean` — Lean 4 draft formalizing the arithmetic core and an abstract dichotomy; **not independently compiled**, and not a complete formalization of the quantum Pauli-spectrum argument (minimax existence and the passage from Pauli spectra to the abstract theorem remain hypotheses)
+- `E28Disproof.lean` — Lean 4 formalization of the arithmetic core and abstract dichotomy; compiled and audited by the pinned CI. It does not formalize the quantum Pauli-spectrum bridge or minimax-attainment hypotheses
 
 Proof, manuscript, Lean draft, and script were produced with Gemini. Because of a sandbox outage, `lake build` and the Python script were not run by the authoring session. The Python script was later executed in the ChatGPT review and passed its local checks; that is not a substitute for a kernel-checked Lean build.
 

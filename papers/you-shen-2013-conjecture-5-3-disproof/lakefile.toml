@@ -5,7 +5,7 @@ defaultTargets = ["YouShen2013Conjecture53Disproof"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.33.1"
 
 [[lean_lib]]
 name = "YouShen2013Conjecture53Disproof"

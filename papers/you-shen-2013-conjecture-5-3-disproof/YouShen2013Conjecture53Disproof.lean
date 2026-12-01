@@ -134,7 +134,7 @@ noncomputable def baseDigraph {n : ℕ} (D : Fin n → Fin n → Bool) : ℕ :=
 theorem proposition_5_2 {n : ℕ} (D : Fin n → Fin n → Bool)
     (hne : {k : ℕ | 0 < k ∧ ∃ s : Fin n → Fin n → ℤ, IsValidSigning s ∧ HasSSSDWalks D s k}.Nonempty) :
     exp2 D ≤ baseDigraph D := by
-   · apply le_csInf ⟨n, ⟨by omega, hasEssDiffWalks_Dn_n hn⟩⟩
+  apply le_csInf hne
   intro k ⟨hk, s, _, hsssd⟩
   apply Nat.sInf_le
   refine ⟨hk, fun u v => ?_⟩
@@ -653,7 +653,7 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
 theorem exp2_Dn {n : ℕ} (hn : 3 ≤ n) : exp2 (Dn n) = n := by
   apply le_antisymm
   · exact Nat.sInf_le ⟨by omega, hasEssDiffWalks_Dn_n hn⟩
-  · apply le_csInf ⟨n, by omega, hasEssDiffWalks_Dn_n hn⟩
+   · apply le_csInf ⟨n, ⟨by omega, hasEssDiffWalks_Dn_n hn⟩⟩
     intro k ⟨hk0, hk⟩
     by_contra hlt
     push_neg at hlt
@@ -820,7 +820,7 @@ lemma walk_sign_adjacent_eq {n : ℕ} (hn : 3 ≤ n) {u : Fin n}
         exact hmem
        · intro hEq
          subst i
-        have hmem : i₀ ∈ cycleSteps w := by rw [hi₀]; exact Finset.mem_singleton_self i₀
+         have hmem : i₀ ∈ cycleSteps w := by rw [hi₀]; exact Finset.mem_singleton_self i₀
         simp only [cycleSteps, Finset.mem_filter, Finset.mem_univ, true_and] at hmem
         exact ⟨hj, hmem⟩
     rw [hsing, Finset.card_singleton] at hv
@@ -871,13 +871,13 @@ theorem not_hasSSSDWalks_Dn_odd {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n)
         rw [walk_sign_loop_closed hn0 w s h0, sign_pow_odd hs u u hodd]
       · right
          have hmod := end_val_mod_eq hn0 w
-         have hfull : (cycleSteps w).card = n := by
-           by_cases hsum : u.val + (cycleSteps w).card < n
-           · rw [Nat.mod_eq_of_lt hsum] at hmod
-             omega
-           · have hge : n ≤ u.val + (cycleSteps w).card := by omega
-             have hlt' : u.val + (cycleSteps w).card - n < n := by omega
-             rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hmod
+ have hfull : (cycleSteps w).card = n := by
+ by_cases hsum : u.val + (cycleSteps w).card < n
+ · rw [Nat.mod_eq_of_lt hsum] at hmod
+ omega
+ · have hge : n ≤ u.val + (cycleSteps w).card := by omega
+ have hlt' : u.val + (cycleSteps w).card - n < n := by omega
+ rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hmod
              omega
          exact walk_sign_full_cycle hn0 w s hfull
     have hsuu_ne : s u u ≠ cycleSign hn0 s := by

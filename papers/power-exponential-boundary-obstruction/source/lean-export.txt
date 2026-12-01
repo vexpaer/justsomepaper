@@ -258,7 +258,7 @@ theorem disproof_conjecture_3_1_six :
   -- Combine `2 * 2^(-4/3) = 2^(-1/3)`
   have hcombine : (2 : ℝ) ^ (-(4 / 3 : ℝ)) + (2 : ℝ) ^ (-(4 / 3 : ℝ)) = (2 : ℝ) ^ (-(1 / 3 : ℝ)) := by
     have hmul : (2 : ℝ) * (2 : ℝ) ^ (-(4 / 3 : ℝ)) = (2 : ℝ) ^ (-(1 / 3 : ℝ)) := by
-      conv_lhs => rw [← Real.rpow_one (2 : ℝ)]
+      conv_lhs => arg 1; rw [← Real.rpow_one (2 : ℝ)]
       rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
       norm_num
     linarith
@@ -299,8 +299,10 @@ private lemma diagSum_sub_cyclicSum_pad_one {n : ℕ} (hn : 0 < n) (r : ℝ)
         simp [cyclicNext, hlast]
       have hLHS : y (cyclicNext (Nat.succ_pos n) i.succ) = 1 := by
         simp [y, hc1]
+      have hidx : cyclicNext hn i = 0 := Fin.ext hc2
       have hRHS : x (cyclicNext hn i) = 1 := by
-        convert hx0 using 2; exact Fin.ext hc2
+        rw [hidx]
+        exact hx0
       rw [hLHS, hRHS]
     · have hlt : i.val + 1 < n := by omega
       have hc1 : (cyclicNext (Nat.succ_pos n) i.succ).val = i.val + 2 := by
@@ -310,7 +312,10 @@ private lemma diagSum_sub_cyclicSum_pad_one {n : ℕ} (hn : 0 < n) (r : ℝ)
       simp only [y, hc1]
       have hne : i.val + 2 ≠ 0 := by omega
       simp only [hne, dite_false]
-      congr 1; exact Fin.ext (by omega)
+      congr 1
+      apply Fin.ext
+      rw [hc2]
+      omega
   simp_rw [hy0, hyn0, Real.one_rpow, hysucc, hy_next_succ]
   ring
 

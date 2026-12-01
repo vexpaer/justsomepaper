@@ -24,6 +24,12 @@ def Walk.IsValid {n : ℕ} (D : Fin n → Fin n → Bool) (u v : Fin n)
   w 0 = u ∧ w (Fin.last k) = v ∧
     ∀ i : Fin k, D (w i.castSucc) (w i.succ) = true
 
+instance instDecidableWalkIsValid {n : ℕ} (D : Fin n → Fin n → Bool)
+    (u v : Fin n) (k : ℕ) (w : Walk D u v k) :
+    Decidable (Walk.IsValid D u v k w) := by
+  unfold Walk.IsValid
+  infer_instance
+
 /-- The arc multiset of a walk, counting repeated arcs with multiplicity. -/
 def Walk.edgeMultiset {n : ℕ} {D : Fin n → Fin n → Bool}
     {u v : Fin n} {k : ℕ} (w : Walk D u v k) :
@@ -77,6 +83,20 @@ def HasSSSDWalks {n : ℕ} (D : Fin n → Fin n → Bool)
       Walk.IsValid D u v k w₁ ∧ Walk.IsValid D u v k w₂ ∧
         w₁.sign s ≠ w₂.sign s
 
+instance instDecidableAllPairsHaveWalks {n : ℕ} (D : Fin n → Fin n → Bool) (k : ℕ) :
+    Decidable (∀ u v : Fin n, ∃ w : Walk D u v k, Walk.IsValid D u v k w) := by
+  infer_instance
+
+instance instDecidableHasEssDiffWalks {n : ℕ} (D : Fin n → Fin n → Bool) (k : ℕ) :
+    Decidable (HasEssDiffWalks D k) := by
+  unfold HasEssDiffWalks
+  infer_instance
+
+instance instDecidableHasSSSDWalks {n : ℕ} (D : Fin n → Fin n → Bool)
+    (s : Signing n) (k : ℕ) : Decidable (HasSSSDWalks D s k) := by
+  unfold HasSSSDWalks
+  infer_instance
+
 /-- The least length at which every pair has essentially different walks. -/
 noncomputable def exp2 {n : ℕ} (D : Fin n → Fin n → Bool) : ℕ :=
   sInf {k : ℕ | 0 < k ∧ HasEssDiffWalks D k}
@@ -117,22 +137,18 @@ def alternatingSigningD3 : Signing 3 :=
 /-- D₃ is primitive: every pair is connected by a walk of length two. -/
 theorem isPrimitive_D3 : IsPrimitive (Dn 3) := by
   refine ⟨2, by decide, ?_⟩
-  classical
   native_decide
 
 /-- At length three, every pair in D₃ has essentially different walks. -/
 theorem hasEssDiff_D3_3 : HasEssDiffWalks (Dn 3) 3 := by
-  classical
   native_decide
 
 /-- Length one is too short for essentially different walks on every pair. -/
 theorem noEssDiff_D3_1 : ¬ HasEssDiffWalks (Dn 3) 1 := by
-  classical
   native_decide
 
 /-- Length two is too short for essentially different walks on every pair. -/
 theorem noEssDiff_D3_2 : ¬ HasEssDiffWalks (Dn 3) 2 := by
-  classical
   native_decide
 
 /-- Exact computation of exp₂(D₃). -/
@@ -161,7 +177,6 @@ theorem exp2_D3 : exp2 (Dn 3) = 3 := by
 theorem noSSSD_D3_3 :
     ¬ ∃ s : Signing 3,
       IsValidSigning s ∧ HasSSSDWalks (Dn 3) s 3 := by
-  classical
   native_decide
 
 /-- The alternating signing gives SSSD walks for every pair at length four. -/
@@ -169,7 +184,6 @@ theorem hasSSSD_D3_4 :
     ∃ s : Signing 3,
       IsValidSigning s ∧ HasSSSDWalks (Dn 3) s 4 := by
   refine ⟨alternatingSigningD3, trivial, ?_⟩
-  classical
   native_decide
 
 /-- Exact computation of the minimum SSSD base b(D₃). -/

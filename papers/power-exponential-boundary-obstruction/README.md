@@ -10,3 +10,7 @@ Proof: take x_1=e^(-1), x_2=...=x_n=t in (0,1). As t tends to zero, the left sid
 The source contains additional rational examples and non-original results. Its Lean export was not independently compiled; no Lean priority claim for the full boundary theorem. AI-assisted research (Gemini) and scoped review (ChatGPT).
 
 [Original Drive archive](https://drive.google.com/drive/folders/1r-Erc0efYYCBf7xxT24FNOVbre910D-w).
+
+## Lean 4 verification status
+
+The shared [scoped Lean replay](https://github.com/vexpaer/justsomepaper/actions/runs/46648916332/job/142647479890) is now configured for this export (Lean 4.33.1 / Mathlib). The current build fails at multiple real-power rewrites, witness-product calculations, and asymptotic bounds; the four advertised disproof declarations still depend on `sorryAx` in Lean's error-recovery output. The export contains no literal `sorry`, but it is not kernel-verified and no Lean result is claimed.

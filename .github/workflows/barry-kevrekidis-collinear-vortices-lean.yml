@@ -43,6 +43,19 @@ jobs:
           lake build
           printf 'import Main\n#print axioms BarryKevrekidis.RealModel.sum_force_zero\n#print axioms BarryKevrekidis.RealModel.equilibrium_centered\n#print axioms BarryKevrekidis.RealModel.equilibrium_unique_of_antimonotone\n#print axioms BarryKevrekidis.RealModel.dipole_existsUnique\n#print axioms BarryKevrekidis.RealModel.force_reflect\n#print axioms BarryKevrekidis.RealModel.equilibrium_symmetric_of_unique\n#print axioms BarryKevrekidis.RealModel.conjecture45_of_uniqueEquilibria\n#print axioms BarryKevrekidis.Boundary.logPotential_gap_lower\n#print axioms BarryKevrekidis.RealModel.energy_line_deriv\n#print axioms BarryKevrekidis.RealModel.equilibrium_of_line_minimum\n#print axioms BarryKevrekidis.Cuts.directedCut_nonneg\n#print axioms BarryKevrekidis.Cuts.reciprocal_mixed_nonneg\n#print axioms BarryKevrekidis.Cuts.score_posDiff_nonneg\n#print axioms BarryKevrekidis.RealModel.energy_gap_lower\n#print axioms BarryKevrekidis.RealModel.energy_global_min\n#print axioms BarryKevrekidis.RealModel.equilibrium_exists\n#print axioms BarryKevrekidis.Cuts.reciprocal_hinge_nonneg\n#print axioms BarryKevrekidis.RealModel.force_antimonotone\n#print axioms BarryKevrekidis.RealModel.uniqueEquilibria_proved\n#print axioms BarryKevrekidis.RealModel.conjecture45_proved\n' | lake env lean --stdin | tee axioms.txt
           if grep -E 'sorryAx' axioms.txt; then exit 1; fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ('equilibrium_exists', 'force_antimonotone', 'uniqueEquilibria_proved', 'conjecture45_proved'):
+              full = 'BarryKevrekidis.RealModel.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", s)
+              assert m or f"'{full}' does not depend on any axioms" in s, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          PY
   publish:
     needs: [verify, real_model]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

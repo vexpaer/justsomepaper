@@ -202,17 +202,17 @@ def twoLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a b c : ℕ) :
     · exact Dn_loop u
     · have hi : i.val = a := by omega
       have hsub : i.val + 1 - a = 1 := by omega
-      rw [hsub, show shiftVertex hn u 1 = nextVertex hn u from by
+      rw [hsucc, hsub, show shiftVertex hn u 1 = nextVertex hn u from by
         rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]]
       exact Dn_step hn u
     · omega
     · omega
     · have hsub : i.val + 1 - a = (i.val - a) + 1 := by omega
-      rw [hsub, shiftVertex_succ]
+      rw [hcast, hsucc, hsub, shiftVertex_succ]
       exact Dn_step hn _
     · have hi : i.val = a + b := by omega
       have hsub : i.val - a = b := by omega
-      rw [hsub]
+      rw [hcast, hsub]
       exact Dn_loop _
     · omega
     · omega
@@ -245,7 +245,7 @@ def insertLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a r b : ℕ) :
     · exact Dn_loop u
     · have hi : i.val = a := by omega
       have hsub : i.val + 1 - a = 1 := by omega
-      rw [hsub, show shiftVertex hn u 1 = nextVertex hn u from by
+      rw [hsucc, hsub, show shiftVertex hn u 1 = nextVertex hn u from by
         rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]]
       exact Dn_step hn u
     · have hi : i.val = a := by omega
@@ -256,11 +256,11 @@ def insertLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a r b : ℕ) :
     · omega
     · omega
     · have hsub : i.val + 1 - a = (i.val - a) + 1 := by omega
-      rw [hsub, shiftVertex_succ]
+      rw [hcast, hsucc, hsub, shiftVertex_succ]
       exact Dn_step hn _
     · have hi : i.val = a + r := by omega
       have hsub : i.val - a = r := by omega
-      rw [hsub]
+      rw [hcast, hsub]
       exact Dn_loop _
     · omega
     · omega
@@ -268,13 +268,13 @@ def insertLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a r b : ℕ) :
     · omega
     · have hi : i.val = a + r + 1 := by omega
       have hsub : i.val + 1 - a - 1 = r + 1 := by omega
-      rw [hsub, shiftVertex_succ]
+      rw [hsucc, hsub, shiftVertex_succ]
       exact Dn_step hn _
     · omega
     · omega
     · omega
     · have hsub : i.val + 1 - a - 1 = (i.val - a - 1) + 1 := by omega
-      rw [hsub, shiftVertex_succ]
+      rw [hcast, hsucc, hsub, shiftVertex_succ]
       exact Dn_step hn _
 
 

@@ -175,7 +175,8 @@ lemma frobNormSq_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
         by_cases hj0 : j = i0 hn
         · subst hj0; simp [matB, Complex.normSq_ofReal]; ring
         · simp [matB, hj0, h01]
-      simp [hj] [h01]
+      simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp [h01]
     · by_cases hi1 : i = i1 hn
       · subst hi1
         have hj : ∀ j : Fin n,
@@ -563,11 +564,10 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         · subst hj0
           have hqcast : (1 - (q : ℂ)) = ((1 - q : ℝ) : ℂ) := by push_cast; ring
           have hncast : ((n : ℂ) - 1) = (((n : ℝ) - 1 : ℝ) : ℂ) := by push_cast; ring
-          rw [hqcast, hncast, Complex.normSq_ofReal, Complex.normSq_ofReal]
-          ring
+          rw [hqcast, hncast]
+          simp [Complex.normSq_ofReal]
         · simp [hj0]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      simp
     · have hj : ∀ j : Fin n,
           Complex.normSq (qCommutator q (matADiag n hn) (matE00 n hn) i j) = 0 := by
         intro j; rw [hentry]; simp [hi0]

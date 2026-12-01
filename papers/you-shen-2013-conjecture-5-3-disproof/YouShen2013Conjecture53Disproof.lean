@@ -90,7 +90,7 @@ def Walk.castEndLength {n : ℕ} {D : Fin n → Fin n → Bool}
   cast (congrArg (fun m => Walk D u v' m) hk)
     (cast (congrArg (fun z => Walk D u z k) hv) w)
 
-lemma Walk.edgeMultiset_castEndLength {n : ℕ} {D : Fin n → Fin n → Bool}
+@[simp] lemma Walk.edgeMultiset_castEndLength {n : ℕ} {D : Fin n → Fin n → Bool}
     {u v v' : Fin n} {k k' : ℕ} (hv : v = v') (hk : k = k')
     (w : Walk D u v k) :
     (Walk.castEndLength hv hk w).edgeMultiset = w.edgeMultiset := by
@@ -98,6 +98,12 @@ lemma Walk.edgeMultiset_castEndLength {n : ℕ} {D : Fin n → Fin n → Bool}
   cases hk
   rfl
 
+@[simp] lemma Walk.sign_castEndLength {n : ℕ} {D : Fin n → Fin n → Bool}
+    {u v v' : Fin n} {k k' : ℕ} {s : Fin n → Fin n → ℤ}
+    (hv : v = v') (hk : k = k') (w : Walk D u v k) :
+    (Walk.castEndLength hv hk w).sign s = w.sign s := by
+  rw [Walk.sign_eq_multiset_prod, Walk.sign_eq_multiset_prod,
+    Walk.edgeMultiset_castEndLength]
 
 /-- A digraph `D` is primitive if there exists `k > 0` with a walk of length `k` between all pairs. -/
 def IsPrimitive {n : ℕ} (D : Fin n → Fin n → Bool) : Prop :=
@@ -1189,8 +1195,8 @@ theorem hasSSSDWalks_Dn_even {n : ℕ} (hn : 4 ≤ n) (heven : Even n) :
       ext; simp [shiftVertex, Nat.add_mod_right, Nat.mod_eq_of_lt u.isLt]
     have hlen1 : n + 0 + 0 = n := by omega
     have hlen2 : 0 + n + 0 = n := by omega
-    let w₁ : Walk (Dn n) u u n := hlen1 ▸ (shiftVertex_zero hn0 u) ▸ twoLoopWalk hn0 u n 0 0
-    let w₂ : Walk (Dn n) u u n := hlen2 ▸ hshift_n ▸ twoLoopWalk hn0 u 0 n 0
+    let w₁ : Walk (Dn n) u u n := Walk.castEndLength (shiftVertex_zero hn0 u) hlen1 (twoLoopWalk hn0 u n 0 0)
+    let w₂ : Walk (Dn n) u u n := Walk.castEndLength hshift_n hlen2 (twoLoopWalk hn0 u 0 n 0)
     refine ⟨w₁, w₂, ?_⟩
     have hs1 : w₁.sign (sAlt n) = 1 := by
       have h := twoLoopWalk_sign hn0 (sAlt n) u n 0 0
@@ -1208,10 +1214,8 @@ theorem hasSSSDWalks_Dn_even {n : ℕ} (hn : 4 ≤ n) (heven : Even n) :
     have hlen1 : (n - d) + d + 0 = n := by omega
     have hlen2 : (n - d - 1) + 1 + 1 + (d - 1) = n := by omega
     have hsum : 1 + (d - 1) = d := by omega
-    let w₁ : Walk (Dn n) u v n := by
-      simpa only [hlen1, hv_eq] using twoLoopWalk hn0 u (n - d) d 0
-    let w₂ : Walk (Dn n) u v n := by
-      simpa only [hlen2, hsum, hv_eq] using insertLoopWalk hn0 u (n - d - 1) 1 (d - 1)
+    let w₁ : Walk (Dn n) u v n := Walk.castEndLength hv_eq hlen1 (twoLoopWalk hn0 u (n - d) d 0)
+    let w₂ : Walk (Dn n) u v n := Walk.castEndLength hv_eq hlen2 (insertLoopWalk hn0 u (n - d - 1) 1 (d - 1))
     refine ⟨w₁, w₂, ?_⟩
     have hs1 : w₁.sign (sAlt n) = sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d := by
       have h := twoLoopWalk_sign hn0 (sAlt n) u (n - d) d 0

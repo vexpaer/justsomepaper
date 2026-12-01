@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**45 research paper directories · [9 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**46 research paper directories · [9 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Original research
 
@@ -78,6 +78,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 | Paper | Main result | Priority | Release | Lean verification | Zenodo DOI |
 | --- | --- | --- | --- | --- | --- |
 | [Off-line Artin holomorphy, CM-core rigidity, and $\mathrm{PSL}_2(\mathbb{F}_q)$ zero multiplicities](papers/erh-off-line-artin-monomial-cones/) | CM-core meromorphic rigidity for non-CM Dedekind zeta functions, quotients, and Hecke $L$-functions; unconditional off-line Artin holomorphy for $S_5$, $S_5\times A$, and $8/11$ of $S_6$; strict monomial $L^2$-bound with $\mathcal{C}_{\mathrm{cyc}}^+$ counterexample; complete CFSG-free characteristic trichotomy for $\mathrm{PSL}_2(\mathbb{F}_q)$ and universal degree-$4$ minimal Heilbronn characters $\Theta_p$ ($p \ge 11$) | Provisional (no prior proof found); Alpöge–Claude (2026), Axiom Math (`2611.01389v1`), Baiying Liu (`2611.01371`), Foote–Murty (1989), Foote–Wales (1990), Rhoades (1993), Booker (2006), Ginsberg (2011, 2013), and Foote–Ginsberg–Murty (2015) credited; AI-assisted research | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/erh-off-line-artin-monomial-cones-v1.0.0) | — (pure mathematical proof; standalone Python verification and 9-point audit) | — |
+| [Linear-algebraic obstructions, Hadamard–inertia defects, and two-cutoff reductions for non-CM ERH](papers/erh-non-cm-obstructions-reductions/) | Unitary-frame and non-unitary $M$-monomial $1$-cocycle Frobenius rigidity (CM factorization); exact signature classification of all involution-compatible trace forms $q_{\sigma,\beta}$, Sylvester inertia obstruction, and Three-Way Complexification Trap; sharp $\tfrac{1}{2}\log 2$ Fischer–Hadamard defect bound (sharp over $K$) vs. zero-defect rational complexified frames; Schur–Deligne criticality dichotomy, two-cutoff bypass of $\gamma_K$, and exact algebraic Ramanujan–Lucas Maass–Shimura audit of $f_{23}$ (summable $2/(p^2-1)$ supersingular slope); unconditional $\gamma_K$-free two-cutoff analytic reduction for arbitrary non-CM number fields & mixed-signature $S_3$/$D_4$ specializations. Does not prove unconditional non-CM ERH | Provisional (no prior proof found); Alpöge–Claude (2026), Axiom Math (`2611.01389v1`, §6.4), Baiying Liu (`2611.01371v3`), Weil (1956), Fischer (1908), Deligne (1979), Stark (1974), Lagarias–Odlyzko (1977), Heath-Brown (1995), and Landau (1905) credited; AI-assisted research | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/erh-non-cm-obstructions-reductions-v1.0.0) | — (pure mathematical proof; standalone Python verification and 9-point audit) | — |
 
 ## November 30 research imports
 

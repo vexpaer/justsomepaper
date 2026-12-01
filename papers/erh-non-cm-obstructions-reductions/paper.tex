@@ -1,0 +1,955 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumerate}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Ugrp}{\operatorname{U}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\DHad}{\mathcal{D}_{\mathrm{Had}}}
+\newcommand{\Ninf}{\mathcal{N}}
+\newcommand{\Garch}{G_{\mathrm{arch}}}
+\newcommand{\cL}{c_L}
+\newcommand{\cK}{c_K}
+\newcommand{\ckz}{c_{k_0}}
+
+\hypersetup{
+  pdftitle={Linear-Algebraic Obstructions, Hadamard-Inertia Defects, and Two-Cutoff Analytic Reductions for the Extended Riemann Hypothesis over Non-CM Number Fields},
+  pdfauthor={Ximing Wang}
+}
+
+\title[Obstructions and Reductions for Non-CM ERH]{Linear-Algebraic Obstructions, Hadamard--Inertia Defects, and Two-Cutoff Analytic Reductions for the Extended Riemann Hypothesis over Non-CM Number Fields}
+
+\author{Ximing Wang}
+\date{December 1, 2026}
+
+\subjclass[2020]{Primary 11R42, 11M26; Secondary 11F11, 11E12, 11L40, 15A45.}
+\keywords{Extended Riemann Hypothesis, non-CM number fields, Frobenius rigidity, trace-form inertia, Fischer--Hadamard inequality, Deligne critical values, Maass--Shimura derivatives, quadratic large sieve, Landau Mellin criterion.}
+
+\begin{document}
+
+\begin{abstract}
+Following the November 2026 proofs of the Riemann Hypothesis for Dirichlet $L$-functions (Alp\"oge--Claude) and the Extended Riemann Hypothesis (ERH) for totally real and CM number fields (Axiom Math; Baiying Liu), every number field that is neither totally real nor CM remains unconditionally open beyond the quasi-Riemann barrier $\RePart s > 0.8733326$. We establish a sharp, self-contained suite of linear-algebraic obstructions, quantitative archimedean defect bounds, modular-arithmetic audits, and unconditional analytic reductions that precisely delimit the non-CM frontier.
+
+First, we prove a \emph{Unitary-Frame and Monomial-Cocycle Frobenius Rigidity Theorem}: over any finite Galois extension $M \subset \CC$ containing an imaginary quadratic field $k_0$, any frame $U \in M_{N\times r}(M)$ with positive-definite Hermitian Gram matrix $c(U)^T U = G_0 \in \GL_r(k_0)$ transforming under $H = \Gal(M/k_0)$ by an arbitrary $k_0$-linear representation $P : H \to \GL_r(k_0)$---without assuming unitarity or field-multiplication compatibility---forces $P(c\gamma c\gamma^{-1}) = I_r$ for all $\gamma \in H$, so $P$ factors through the maximal CM subfield $M^{\mathrm{CM}}$. The same CM-factorization persists for the permutation part of an arbitrary non-unitary $M$-valued monomial $1$-cocycle with positive rational diagonal Gram matrix.
+
+Second, we classify the exact Sylvester signature $(n_+, n_-)$ of every involution-compatible trace form $q_{\sigma,\beta}(x,y) = \Tr_{K/\QQ}(\beta x \sigma(y))$ ($\sigma \in \Aut(K)$, $\sigma^2 = \mathrm{id}$, $\beta \in (K^{\langle\sigma\rangle})^\times$), deducing a universal inertia obstruction to integral trace-resolution identities for every non-CM field $K$, and proving a \emph{Three-Way Complexification Trap}: attempting to flip the $r_2(K)$ negative eigenvalues by inserting $i = \sqrt{-1}$ into theta linear forms fails in all three algebraically possible placements of $i$ ($i \in E_0\setminus k_0$, external constant $i \notin k_0$, or $i \in k_0 = \QQ(i)$) because the $p^e$-Frobenius pairing collapses the sign back to $+1$ at odd inert primes.
+
+Third, we quantify the archimedean determinant defect of non-CM frames into a sharp \emph{Fischer--Hadamard Trichotomy}: full algebraic orthogonality $c_{k_0}(U)^T U = I_n$ with Galois equivariance is strictly impossible whenever $r_2(K) \ge 1$; relaxing to diagonal normalization $c_{k_0}(u_\tau)^T u_\tau = 1$ forces the universal trade-off $\Ninf(U) + \tfrac{1}{2}\DHad(U) \ge r_2(K)\log 2$ and $\max(\tfrac{1}{r_2}\Ninf(U), \tfrac{1}{2r_2}\DHad(U)) \ge \tfrac{1}{2}\log 2$, which we prove is sharp over $K$ via stereographic approximation; whereas complexified rational trace-orthogonal frames satisfy $\det(\Garch) = 1$ and $\inf \DHad(U) = 0$, proving that their failure is strictly finite-place rather than archimedean.
+
+Fourth, we prove via Schur's lemma that an irreducible Artin $L$-function admits a Deligne-critical integer value if and only if its splitting field is totally real or CM, show that the resulting second-order constants $L''(0,\rho)/(2L'(0,\rho))$ in $\gamma_K$ are \emph{not} an obstruction because two-cutoff differencing eliminates $\gamma_K$, and conduct an exact algebraic Maass--Shimura valuation audit of the weight-$1$ cusp form $f_{23}(z) = \eta(z)\eta(23z)$ at the class-number-$1$ Heegner point $\tau_0 = (-19+\sqrt{-7})/46$. Via an exact Ramanujan--Lucas recurrence, we prove unconditionally that the canonically normalized derivatives $Q_m$ lie in $\QQ$ for all $m \ge 0$, certify $Q_0,\dots,Q_{110} \in \ZZ$, and demonstrate that at supersingular inert primes $p \in \{3,5,13,17,19\}$ of $\QQ(\sqrt{-7})$, $v_p(Q_m)$ fails linear $m/p$ growth (with $v_3(Q_8)=v_5(Q_{24})=v_{13}(Q_{60})=v_{17}(Q_{60})=v_{19}(Q_{60})=0$ and lower envelope $2\sum_{j\ge 1}\lfloor m/p^{2j}\rfloor$), whose prime sum $\sum_p 2(\log p)/(p^2-1) < \infty$ converges.
+
+Finally, we prove an \emph{unconditional $\gamma_K$-free two-cutoff analytic reduction} valid for \emph{every} number field $K$ (CM or non-CM): combining Stark's Siegel-zero exclusion, the Lagarias--Odlyzko effective prime ideal theorem, Heath-Brown's quadratic large sieve, the multiplicative large sieve, and Landau's one-sided Mellin criterion, ERH for $\zeta_K(s)$ reduces to a single one-sided two-cutoff upper bound $\Delta_{K,d}(x,x_1) \le x^{-1/2+\varepsilon}$ for one admissible prime $d \in \mathcal{G}_K(x)$ at each large scale $x$. Combined with the November 2026 CM/totally real ERH, this isolates mixed-signature $S_3$-cubic fields purely to split-$\ker(\psi_3)$ primes of $\QQ(\sqrt{D_K})$ and mixed-signature $D_4$-quartics purely to quadratic Hecke twists over totally real quadratic subfields.
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ==============================================================================
+
+\subsection{The November 2026 ERH frontier and the non-CM barrier}
+In November 2026, Levent Alp\"oge and Claude announced and formally verified a proof of the Riemann Hypothesis (RH) and the Generalized Riemann Hypothesis (GRH) for all Dirichlet $L$-functions \cite{AlpogeClaude2026}. Within ten days, two independent breakthroughs extended this arithmetic-determinant and theta-lift framework from $\QQ$ to all totally real and CM number fields: Axiom Math \cite{AxiomMath2026} established the Extended Riemann Hypothesis (ERH) for the Dedekind zeta functions of all totally real and CM fields (as well as uniform-sign finite-order Hecke characters over totally real fields, conditionally on three published external theorems: the averaged Colmez conjecture \cite{YuanZhang2018} and the Brumer--Stark theorems \cite{DasguptaKakde2023,DKSW2023}), while Baiying Liu \cite{Liu2026GRH} established GRH for totally real and CM fields via an integral trace decomposition and projected Poincar\'e moment comparison. Earlier in November 2026, Manvir Jaswal \cite{Jaswal2026} had also treated a non-abelian totally real cubic field of discriminant $148$.
+
+For an arbitrary number field $K$ that is neither totally real nor CM---the simplest example being the mixed-signature $S_3$-cubic field $K_{23} = \QQ(\alpha)$ with $\alpha^3 - \alpha - 1 = 0$ and discriminant $D_{K_{23}} = -23$---the Extended Riemann Hypothesis remains completely open. Unconditionally, general Dedekind zeta functions are known to be zero-free only in the quasi-Riemann half-planes $\RePart s > 31/32$ (Cureton--Thorner \cite{CuretonThorner2026}), $\RePart s > 7/8$ (Boyang Hu \cite{Hu2026}), and $\RePart s > \theta_G \approx 0.8733326$ (Baiying Liu \cite{Liu2026QRH}). In a companion paper \cite{Wang2026Artin}, we proved that no non-CM Dedekind zeta function, no proper quotient $\zeta_K(s)/\zeta_{K_0}(s)$ with $K$ non-CM, and no finite-order Hecke $L$-function with non-CM splitting field can lie in the multiplicative group generated by complex translates of CM or totally real Artin $L$-functions and finite Euler factors, ruling out purely character-theoretic or meromorphic-factorization transfers of the November 2026 theorems to non-CM fields.
+
+In Section~6.4 of \cite{AxiomMath2026}, Axiom Math gave a qualitative explanation of why the known theta-function constructions stop at totally real and CM fields: any quadratic form compatible with multiplication by a non-CM field $K$ has at least $r_2(K)$ negative eigenvalues, non-orthogonal frames incur an uncomputed determinant defect, and Weil's theorem \cite{Weil1956} restricts algebraic Hecke characters to the maximal CM subfield. The purpose of the present paper is to move from qualitative diagnosis to \emph{exact, quantitative, and completely rigorous structural theorems}:
+\begin{enumerate}[(a)]
+  \item We determine precisely how broadly the linear-algebraic, quadratic-form, archimedean-defect, and modular-derivative obstructions extend---ruling out not only field-compatible forms, but also arbitrary $k_0$-linear changes of basis, non-unitary monomial $1$-cocycles, involution-twisted trace forms, complexified rational bases, and weight-$1$ Maass--Shimura derivatives at supersingular CM points.
+  \item Equally importantly, we separate \emph{genuine} obstructions from \emph{apparent non-barriers}---showing rigorously that neither the archimedean Hadamard defect of complexified rational frames, nor the non-criticality of Euler--Kronecker constants $\gamma_K$, nor the analytic prime-selection and Landau Mellin machinery blocks non-CM fields.
+  \item We establish a completely self-contained, unconditional $\gamma_K$-free two-cutoff analytic reduction valid for \emph{every} number field $K$, isolating the single remaining arithmetic inequality required to prove ERH for a non-CM field.
+\end{enumerate}
+
+\subsection{Statements of the main theorems}
+
+Our first theorem establishes a linear-algebraic rigidity counterpart to Weil's 1956 theorem on algebraic Hecke characters \cite{Weil1956}. It explains why the Frobenius-independence mechanism at the heart of \cite[Proposition~6.1]{Liu2026GRH} cannot be extended beyond the maximal CM subfield by \emph{any} $k_0$-linear change of basis or non-unitary monomial rescaling.
+
+\begin{theorem}[Unitary-frame and monomial-cocycle Frobenius rigidity]
+\label{thm:rigidity}
+Let $M \subset \CC$ be a finite Galois extension of $\QQ$ containing an imaginary quadratic field $k_0 = \QQ(\sqrt{-d})$, let $J = \Gal(M/\QQ)$, $H = \Gal(M/k_0)$, and let $c \in J \setminus H$ denote the restriction of complex conjugation. Define the subgroup
+\[
+  N_c := \bigl\langle c\gamma c\gamma^{-1} : \gamma \in H \bigr\rangle \subseteq H.
+\]
+Then $N_c$ is a normal subgroup of $J$, and its fixed field $M^{N_c}$ is the unique maximal CM subfield $M^{\mathrm{CM}}$ of $M$. Moreover:
+\begin{enumerate}[\rm(1)]
+  \item \emph{(Constant-matrix linear rigidity.)} Let $U \in M_{N\times r}(M)$ satisfy $c(U)^T U = G_0$ for an arbitrary positive-definite Hermitian matrix $G_0 \in \GL_r(k_0)$. Suppose that for every $\gamma \in H$ there exists a matrix $P(\gamma) \in \GL_r(k_0)$---not assumed unitary, permutation, or monomial---such that $\gamma(U) = U P(\gamma)$. Then $P : H \to \GL_r(k_0)$ is a group homomorphism satisfying
+  \[
+    P(c\gamma c\gamma^{-1}) = I_r \qquad \text{and} \qquad P(\gamma)^* G_0 P(\gamma) = G_0 \qquad (\forall\, \gamma \in H).
+  \]
+  In particular, $N_c \subseteq \ker(P)$, so $P$ factors through $\Gal(M^{\mathrm{CM}}/k_0)$.
+  \item \emph{(Non-unitary $M$-valued monomial $1$-cocycle rigidity.)} Let $U \in M_{N\times r}(M)$ satisfy $c(U)^T U = G_0 = \diag(d_1,\dots,d_r)$ with $d_j \in \QQ_{>0}$. Suppose that for every $\gamma \in H$ there exists an invertible monomial matrix $P(\gamma) = \Lambda(\gamma)\Pi(\gamma) \in \GL_r(M)$---with $\Lambda(\gamma) \in \GL_r(M)$ arbitrary invertible diagonal and $\Pi(\gamma) \in S_r \subset \GL_r(\{0,1\})$ a permutation matrix---such that $\gamma(U) = U P(\gamma)$. Then $\Pi : H \to S_r$ is a group homomorphism satisfying $\Pi(c\gamma c) = \Pi(\gamma)$ for all $\gamma \in H$, so $N_c \subseteq \ker(\Pi)$ and $\Pi$ factors through $\Gal(M^{\mathrm{CM}}/k_0)$.
+\end{enumerate}
+\end{theorem}
+
+Our second theorem gives the exact inertia classification of all involution-compatible trace forms over an arbitrary number field, proves the resulting obstruction to the integral trace-resolution identity of \cite{Liu2026GRH}, and closes the natural complexification loophole of inserting $i = \sqrt{-1}$ along the negative eigenspaces.
+
+\begin{theorem}[Involution-compatible trace signatures, Sylvester inertia obstruction, and the Three-Way Complexification Trap]
+\label{thm:inertia}
+Let $K$ be a number field of degree $n = r_1 + 2r_2$, let $\sigma \in \Aut(K)$ satisfy $\sigma^2 = \mathrm{id}$, let $K_+ := K^{\langle\sigma\rangle}$, and let $\beta \in K_+^\times$. Consider the symmetric $\QQ$-bilinear trace form
+\[
+  q_{\sigma,\beta}(x,y) := \Tr_{K/\QQ}\bigl(\beta\,x\,\sigma(y)\bigr) \qquad (x,y \in K).
+\]
+\begin{enumerate}[\rm(1)]
+  \item \emph{(Exact signature classification.)} The negative inertia index $n_-(q_{\sigma,\beta})$ is given by
+  \begin{align*}
+    n_-(q_{\mathrm{id},\beta}) &= r_2(K) + \#\{v \in \Sigma_{\RR}(K) : v(\beta) < 0\} \;\ge\; r_2(K), \\
+    n_-(q_{\sigma,\beta}) &= \tfrac{1}{2}r_1(K) + 2r_2(K_+) + 2\,\#\{w \in \Sigma_{\RR,\mathrm{ram}}(K_+) : w(\beta) < 0\} \\
+    &\ge\; \tfrac{1}{2}r_1(K) + 2r_2(K_+) \qquad (\sigma \neq \mathrm{id}),
+  \end{align*}
+  where $\Sigma_{\RR,\mathrm{ram}}(K_+)$ is the set of real places of $K_+$ that ramify in $K/K_+$. Consequently, $q_{\sigma,\beta}$ is positive definite if and only if either ($K$ is totally real, $\sigma = \mathrm{id}$, and $\beta \gg 0$) or ($K$ is CM, $\sigma = \cK$ is complex conjugation, and $\beta \gg 0$ in $K_+$).
+  \item \emph{(Sylvester inertia obstruction to integral trace resolutions.)} Let $k_0 = \QQ(\sqrt{-d})$ be an imaginary quadratic field, and equip the $k_0$-algebra $A := K \otimes_{\QQ} k_0$ (equal to $K k_0$ whenever $K \cap k_0 = \QQ$) with the involution $\sigma \otimes \ckz$. If $K$ is neither totally real nor CM, then for every $\sigma \in \Aut(K)$ with $\sigma^2 = \mathrm{id}$ and every $\beta \in K_+^\times$, there exists \emph{no} finite family $v_1,\dots,v_N \in A$ satisfying the trace-resolution identity
+  \[
+    \sum_{\ell=1}^{N} \Tr_{A/k_0}\bigl(\beta\, x\, (\sigma \otimes \ckz)(v_\ell)\bigr)\,v_\ell = x \qquad (\forall\, x \in A).
+  \]
+  \item \emph{(Three-Way Complexification Trap.)} Let $K$ be non-CM ($r_2 \ge 1$), let $\{e_1,\dots,e_n\}$ be a $\QQ$-basis of $K$ orthogonalizing $q_{\mathrm{id},1}$ with $\Tr_{K/\QQ}(e_j e_k) = \varepsilon_j t_j \delta_{jk}$ ($t_j \in \QQ_{>0}$, $\varepsilon_j \in \{\pm 1\}$, $r_2$ signs equal to $-1$), and let $E_0 = k_0(\zeta_M)$ be an abelian CM auxiliary field. Attempting to flip the $r_2$ negative eigenvalues to $+t_j$ by multiplying the corresponding theta linear forms by $i = \sqrt{-1}$ fails at finite inert primes in all three algebraically possible placements of $i$:
+  \begin{enumerate}[\rm(i)]
+    \item \emph{($i \in E_0 \setminus k_0$, acted on by $\sigma \in \Hom_{k_0}(E_0,\CC)$.)} For every odd prime $p$ unramified in $E_0$ and inert in $k_0$, and every odd integer $e \ge 1$, the Frobenius-conjugation pairing $s_e = c g_p^e \in \Gal(E_0/k_0)$ yields
+    \[
+      \sigma(i)^{p^e}\cdot (c g_p^e \sigma)(i) = +1,
+    \]
+    universally annihilating the sign flip at \emph{all} odd inert primes $p$.
+    \item \emph{(External constant $i \notin k_0$, independent of $\sigma$.)} The linear forms fail $\OO_{k_0}$-period lattice integrality $L_\ell(\OO_{E_0}^n) \subset \OO_{k_0}$; moreover, even modulo primes $p$, at every inert prime $p \equiv 3 \pmod 4$ (Dirichlet density $1/4$) and odd $e \ge 1$, the $p^e$-Frobenius pairing satisfies $i^{p^e}\cdot i = (-i)i = +1$.
+    \item \emph{($i \in k_0$, i.e., $k_0 = \QQ(i)$.)} Every prime $p$ inert in $k_0 = \QQ(i)$ satisfies $p \equiv 3 \pmod 4$, so both the archimedean Hermitian norm $|i|^2 = \ckz(i)i = +1$ and the algebraic $p^e$-Frobenius pairing $i^{p^e}\cdot i = (-i)i = +1$ (for every odd $e \ge 1$) evaluate to $+1$ at \emph{all} inert primes $p$ of $k_0$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Our third theorem quantifies the archimedean determinant defect mentioned qualitatively in \cite[\S6.4]{AxiomMath2026}, proving a sharp universal $\tfrac{1}{2}\log 2$ lower bound under Galois equivariance and diagonal algebraic normalization, while simultaneously demonstrating that complexified rational trace-orthogonal frames suffer \emph{zero} archimedean Hadamard defect.
+
+\begin{theorem}[Sharp quantitative Fischer--Hadamard defect trichotomy]
+\label{thm:fischer}
+Let $K$ be a number field of degree $n = r_1 + 2r_2$ with $r_2 \ge 1$, Galois closure $L \subset \CC$, complex conjugation $\cL \in \Gal(L/\QQ)$, $k_0 = \QQ(\sqrt{-d})$ linearly disjoint from $L$, and $M = L k_0$ (so $\Gal(M/k_0) \cong \Gal(L/\QQ)$ and $c = \cL\ckz$). For any column frame $U = [u_\tau]_{\tau \in \Hom(K,\CC)} \in M_{N\times n}(M)$ with linearly independent columns, let $\Garch := c(U)^T U$ be its positive-definite Hermitian Gram matrix, and define the logarithmic norm inflation and Hadamard defect by
+\[
+  \Ninf(U) := \frac{1}{2}\sum_{\tau \in \Hom(K,\CC)} \log \|u_\tau\|_2^2, \qquad
+  \DHad(U) := \log\frac{\prod_{\tau \in \Hom(K,\CC)} \|u_\tau\|_2^2}{\det(\Garch)} \;\ge\; 0.
+\]
+\begin{enumerate}[\rm(1)]
+  \item \emph{(Impossibility of full algebraic orthogonality.)} There exists \emph{no} matrix $U \in M_{N\times n}(M)$ satisfying both Galois equivariance $\gamma(u_\tau) = u_{\gamma\tau}$ ($\forall\, \gamma \in \Gal(L/\QQ)$) and $c_{k_0}(U)^T U = I_n$.
+  \item \emph{(Sharp universal Fischer--Hadamard trade-off.)} Suppose $U \in M_{N\times n}(M)$ has linearly independent columns and satisfies Galois equivariance $\gamma(u_\tau) = u_{\gamma\tau}$ ($\forall\, \gamma \in \Gal(L/\QQ)$) together with diagonal algebraic normalization $c_{k_0}(u_\tau)^T u_\tau = 1$ ($\forall\, \tau \in \Hom(K,\CC)$). Then $\|u_\rho\|_2^2 = 1$ at every real embedding $\rho$, while at every complex conjugate pair $\{\tau, \cL\tau\}$ one has $(\Garch)_{\cL\tau,\tau} = 1$ and $\mu_\tau := \|u_\tau\|_2\|u_{\cL\tau}\|_2 > 1$. Moreover,
+  \begin{equation}
+  \label{eq:fischer-main}
+    \DHad(U) \;\ge\; \sum_{\{\tau,\cL\tau\}} \log\frac{\mu_\tau^2}{\mu_\tau^2 - 1} \;>\; 0,
+  \end{equation}
+  \begin{equation}
+  \label{eq:fischer-tradeoff}
+    \Ninf(U) + \frac{1}{2}\DHad(U) \;\ge\; r_2(K)\log 2, \qquad
+    \max\!\left(\frac{\Ninf(U)}{r_2(K)},\; \frac{\DHad(U)}{2r_2(K)}\right) \;\ge\; \frac{1}{2}\log 2.
+  \end{equation}
+  Both inequalities in \eqref{eq:fischer-tradeoff} are \emph{sharp over $K$}: for $N = n+1$ and every $\varepsilon > 0$, there exists $v \in K^{n+1}$ with $\sum_{j=1}^{n+1} v_j^2 = 1$ whose equivariant frame $U = [\tau(v)]_\tau \in M_{(n+1)\times n}(L)$ satisfies $\Ninf(U) < (\tfrac{1}{2}\log 2 + \varepsilon)r_2(K)$ and $\DHad(U) < (\log 2 + \varepsilon)r_2(K)$.
+  \item \emph{(Vanishing archimedean defect of complexified rational frames.)} By contrast, for any rational trace-orthogonal basis $\{e_1,\dots,e_n\}$ of $K$ ($\Tr_{K/\QQ}(e_j e_k) = \varepsilon_j t_j \delta_{jk}$, $t_j \in \QQ_{>0}$), the $n \times n$ complexified frame $U = (i^{(1-\varepsilon_j)/2} t_j^{-1/2} \tau(e_j))_{j,\tau}$ satisfies $U^T U = I_n$ and $\det(\Garch) = 1$ identically, and over all rational trace-orthogonal bases of $K$ one has
+  \[
+    \inf_{\{e_1,\dots,e_n\}} \DHad(U) = 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Our fourth theorem analyzes the special-value and modular-form side of the non-CM frontier: we prove the exact Schur--Deligne criticality dichotomy for Artin $L$-functions, prove that non-critical second-order constants in $\gamma_K$ are \emph{not} a barrier because two-cutoff differencing cancels $\gamma_K$, and execute a completely algebraic Maass--Shimura valuation audit of the weight-$1$ non-CM cusp form $f_{23}(z) = \eta(z)\eta(23z)$ attached to $K_{23} = \QQ(\alpha^3-\alpha-1)$.
+
+\begin{theorem}[Schur--Deligne criticality dichotomy, bypass of $\gamma_K$, and exact Ramanujan--Lucas audit of $f_{23}$]
+\label{thm:criticality-ms}
+\leavevmode
+\begin{enumerate}[\rm(1)]
+  \item \emph{(Schur--Deligne criticality dichotomy.)} Let $\rho : G_{\QQ} \to \GL_d(\CC)$ be an irreducible Artin representation with splitting field $L_\rho \subset \CC$. Then $L(s,\rho)$ admits a Deligne-critical integer value if and only if $L_\rho$ is totally real ($\rho(c) = +I_d$) or CM ($\rho(c) = -I_d$). Consequently, a number field $K$ is totally real or CM if and only if every irreducible Artin factor of $\zeta_K(s)$ admits a Deligne-critical integer value.
+  \item \emph{(Second-order constants are not the obstruction.)} Let $\rho$ be a self-dual irreducible Artin representation with $a_\rho = b_\rho = 1$ and Artin conductor $N_\rho$ (such as the $2$-dimensional representation attached to $K_{23} = \QQ(\alpha^3-\alpha-1)$, where $N_\rho = 23$). Then
+  \begin{equation}
+  \label{eq:second-order}
+    \frac{L'(1,\rho)}{L(1,\rho)} = -\frac{L''(0,\rho)}{2L'(0,\rho)} + 2\gamma - 2\log\frac{\sqrt{N_\rho}}{2\pi}.
+  \end{equation}
+  However, the same second-order ratio $-L''(0,\chi)/(2L'(0,\chi))$ already enters $\gamma_K$ for every totally real field $K \neq \QQ$ (for example, $\frac{L'(1,\chi_8)}{L(1,\chi_8)} = -\frac{L''(0,\chi_8)}{2L'(0,\chi_8)} + \gamma - \log\frac{4}{\pi}$ for $\QQ(\sqrt{2})$), and $\gamma_K$ cancels identically in the two-cutoff difference $\Delta_{K,d}(x,x_1)$ of Theorem~\ref{thm:reduction}.
+  \item \emph{(Exact algebraic Maass--Shimura audit of $f_{23}$ at $\tau_0 = (-19+\sqrt{-7})/46$.)} Let $f_{23}(z) = \eta(z)\eta(23z) \in S_1(\Gamma_0(23),\chi_{-23})$ (so $\zeta_{K_{23}}(s) = \zeta(s)L(s,f_{23})$), let $\tau_1 = \frac{1+\sqrt{-7}}{2}$ and $\tau_0 = \frac{-19+\sqrt{-7}}{46}$, and let $\delta_k = \frac{1}{2\pi i}\frac{\partial}{\partial z} - \frac{k}{4\pi y}$ be the Maass--Shimura raising operator, with $\delta^m f_{23} := \delta_{2m-1}\cdots\delta_1 f_{23}$. Define the canonical positive real period scale $W_{\mathrm{can}} := \frac{1}{3}E_2^*(\tau_1) = \frac{5}{63}\frac{E_6(\tau_1)}{E_4(\tau_1)} = (\omega_1/(2\pi))^2 > 0$ (where $\omega_1 > 0$ is the real N\'eron period of the minimal CM elliptic curve $E : y^2 + xy = x^3 - x^2 - 2x - 1$ of $j$-invariant $-3375$) and $W_{\mathrm{int}} := (4-\sqrt{-7})W_{\mathrm{can}}$. Then $f_{23}(\tau_0) \neq 0$, and for \emph{every} $m \ge 0$, the normalized derivative
+  \[
+    Q_m := \frac{(\delta^m f_{23})(\tau_0)}{f_{23}(\tau_0)\,W_{\mathrm{int}}^m}
+  \]
+  lies in $\QQ$ and is given by the exact rational Ramanujan--Lucas recurrence
+  \begin{equation}
+  \label{eq:ram-lucas}
+    Q_0 = 1, \qquad Q_{m+1} = \sum_{k=0}^{m} \binom{m}{k}\frac{L_{k+1}\,\alpha_k}{24}\,Q_{m-k},
+  \end{equation}
+  where $L_n = (4-\sqrt{-7})^n + (4+\sqrt{-7})^n$ ($L_0 = 2$, $L_1 = 8$, $L_n = 8L_{n-1}-23L_{n-2}$) and $(\alpha_k, x_k, y_k)$ is the Taylor sequence of the Ramanujan differential system starting at $(\alpha_0, x_0, y_0) = (3, 105, 1323)$. Evaluating \eqref{eq:ram-lucas} exactly certifies $Q_m \in \ZZ$ for all $0 \le m \le 110$, with:
+  \begin{itemize}
+    \item $v_p(Q_m) = 0$ for all $0 \le m \le 60$ at the split (ordinary) primes $p \in \{2, 11, 23\}$ of $\QQ(\sqrt{-7})$;
+    \item $v_7(Q_m) = v_7(m!)$ for all $0 \le m \le 80$ at the ramified prime $p = 7$;
+    \item failure of linear $m/p$ divisibility at every supersingular inert prime $p \in \{3, 5, 13, 17, 19\}$: explicitly $v_3(Q_8) = 0$, $v_5(Q_{24}) = 0$, and $v_{13}(Q_{60}) = v_{17}(Q_{60}) = v_{19}(Q_{60}) = 0$, while for $p = 3$ ($m \le 110$) and $p = 5$ ($m \le 80$) the sharp lower envelope is only $2\sum_{j\ge 1}\lfloor m/p^{2j}\rfloor$ (e.g.\ $v_3(Q_{80}) = 16$, $v_3(Q_{107}) = 24$, $v_5(Q_{79}) = 6$).
+  \end{itemize}
+  In particular, the prime sum $\sum_{p \text{ inert}} \frac{2\log p}{p^2 - 1} < \infty$ of this supersingular modular-curve slope converges, failing to supply the divergent $\Theta(\log x)$ local divisibility required by an Alp\"oge--Claude determinant comparison.
+\end{enumerate}
+\end{theorem}
+
+Our fifth theorem proves that the \emph{entire analytic front end} of the November 2026 proofs---quadratic-prime selection, Siegel-zero avoidance, large-sieve cancellation of the twisted prime sum, elimination of $\gamma_K$ and $L'_{K,d}(1)/L_{K,d}(1)$ by two-cutoff differencing, and Landau's one-sided Mellin criterion---works \emph{unconditionally for every number field $K$}, with no totally real or CM hypothesis whatsoever.
+
+For any number field $K$, write $-\frac{\zeta_K'(s)}{\zeta_K(s)} = \sum_{m=1}^{\infty} a_K(m) m^{-s}$ ($\RePart s > 1$), let $\gamma_K := \lim_{s \to 1}\bigl(\frac{\zeta_K'(s)}{\zeta_K(s)} + \frac{1}{s-1}\bigr)$ be the Euler--Kronecker constant of $K$, and define for $x \ge 1$ and any prime $d \equiv 7 \pmod 8$ with $d \nmid D_K$ (so $\chi_{-d}(m) = (\frac{-d}{m}) = (\frac{m}{d})$ is primitive of conductor $d$ and $L_{K,d}(s) := L_K(s, \chi_{-d} \circ \Norm_{K/\QQ})$ is entire):
+\begin{align}
+  R_K(x) &:= \sum_{m \le x} a_K(m)\left(\frac{1}{m} - \frac{1}{x}\right) - \log x + (1 + \gamma_K), \label{eq:def-RK} \\
+  S_{K,d}(x) &:= \sum_{m \le x} a_K(m)\chi_{-d}(m)\left(\frac{1}{m} - \frac{1}{x}\right) + \frac{L'_{K,d}(1)}{L_{K,d}(1)}, \label{eq:def-SKd} \\
+  R_K^{\chi_{-d}}(x) &:= R_K(x) - S_{K,d}(x), \qquad \Delta_{K,d}(x, x_1) := R_K^{\chi_{-d}}(x) - R_K^{\chi_{-d}}(x_1). \label{eq:def-Delta}
+\end{align}
+Observe that both $\gamma_K$ and $L'_{K,d}(1)/L_{K,d}(1)$ cancel identically in $\Delta_{K,d}(x, x_1)$:
+\begin{equation}
+\label{eq:Delta-explicit}
+  \Delta_{K,d}(x, x_1) = \sum_{m \le x_1} a_K(m)\bigl(1 - \chi_{-d}(m)\bigr)\!\left[\left(\frac{1}{m}-\frac{1}{x}\right)_+ - \left(\frac{1}{m}-\frac{1}{x_1}\right)_+\right] + \log\frac{x_1}{x}.
+\end{equation}
+
+\begin{theorem}[Unconditional $\gamma_K$-free two-cutoff reduction for arbitrary number fields]
+\label{thm:reduction}
+Let $K$ be \emph{any} algebraic number field (CM or non-CM) of degree $n$ and discriminant $D_K$. Fix an integer $q_0 \ge 1$ with $16 \mid q_0$ and $\rad(D_K) \mid q_0$, and set $Y(x) := \exp((\log x)^3)$ and $\mathcal{P}_x := \{d \in [x/2, x] : d \text{ prime},\; d \equiv q_0/2 - 1 \pmod{q_0}\}$.
+\begin{enumerate}[\rm(1)]
+  \item \emph{(Unconditional admissible quadratic-prime selection.)} For every $\eta \in (0, 1/4)$, there exist constants $c_K > 0$ and $C_{K,q_0,\eta} > 0$ such that the subset $\mathcal{G}_K(x; \eta) \subseteq \mathcal{P}_x$ of primes $d$ satisfying simultaneously
+  \begin{equation}
+  \label{eq:good-primes}
+  \begin{aligned}
+    |S_{K,d}(x)| &\le C_{K,q_0,\eta}\, x^{-1/2+\eta}, \qquad
+    \left|\frac{L'_{K,d}(1)}{L_{K,d}(1)}\right| \le C_{K,q_0,\eta}\,\log x, \\
+    |S_{K,d}(y)| &\le C_{K,q_0,\eta}\, e^{-c_K\sqrt{\log y}} \qquad (\forall\, y \ge Y(x))
+  \end{aligned}
+  \end{equation}
+  contains all but $o_{K,q_0,\eta}(x/\log x)$ primes in $\mathcal{P}_x$ as $x \to \infty$ (in particular, $|\mathcal{G}_K(x;\eta)| \sim \frac{x}{2\varphi(q_0)\log x}$).
+  \item \emph{(Unconditional $\gamma_K$-free two-cutoff ERH criterion.)} Suppose that for every $\varepsilon > 0$ and every sufficiently large integer $x$, there exist an admissible prime $d \in \mathcal{G}_K(x; \varepsilon/2)$ and a second cutoff $x_1 \ge Y(x)$ (for instance, $x_1 = \lfloor Y(x)\rfloor$ or $x_1 = \lfloor e^{x^{\delta/6}}\rfloor$) such that
+  \begin{equation}
+  \label{eq:two-cutoff-hyp}
+    \Delta_{K,d}(x, x_1) \;\le\; x^{-1/2+\varepsilon}.
+  \end{equation}
+  Then the Extended Riemann Hypothesis holds for $\zeta_K(s)$.
+  \item \emph{(Sharp specializations to mixed-signature $S_3$-cubic and $D_4$-quartic fields via November 2026 CM/totally real ERH.)}
+  \begin{enumerate}[\rm(a)]
+    \item Let $K$ be a mixed-signature non-Galois cubic field ($r_1 = r_2 = 1$, $D_K < 0$) with Galois closure $L$ ($\Gal(L/\QQ) \cong S_3$) and imaginary quadratic subfield $F_0 = \QQ(\sqrt{D_K})$, so that $\zeta_K(s) = \zeta(s)L_{F_0}(s,\psi_3)$ and $\zeta_L(s) = \zeta_{F_0}(s)L_{F_0}(s,\psi_3)^2$. Using the November 2026 ERH for $\zeta_{F_0}(s)$ \cite{AxiomMath2026,Liu2026GRH}, one has $|R_{F_0}(x)| \ll_{F_0} x^{-1/2}(\log x)^2$ unconditionally, and ERH for $\zeta_K(s)$, $\zeta_L(s)$, and $L_{F_0}(s,\psi_3)$ holds if and only if \eqref{eq:two-cutoff-hyp} holds for $L$ (with $a_L(p) = 6\log p\cdot \mathbf{1}_{p=\mathfrak{p}\bar{\mathfrak{p}},\,\psi_3(\mathfrak{p})=1}$ for $p \nmid D_K$; when $L$ is the Hilbert class field of $F_0$, as for $K_{23}$, $\psi_3(\mathfrak{p}) = 1 \iff [\mathfrak{p}] = 1 \in \Cl(F_0)$).
+    \item Let $K/k$ be a mixed-signature quadratic extension of a totally real field $k$ (including the $D_4$-quartics $\QQ(2^{1/4})$ and $\QQ(\sqrt{1+\sqrt{2}})$ over $k = \QQ(\sqrt{2})$), with $\zeta_K(s) = \zeta_k(s)L_k(s,\chi_{K/k})$. Using the November 2026 ERH for $\zeta_k(s)$ \cite{AxiomMath2026,Liu2026GRH}, $|R_k(x)| \ll_k x^{-1/2}(\log x)^2$, and ERH for $\zeta_K(s)$ and the mixed-sign Hecke $L$-function $L_k(s,\chi_{K/k})$ holds if and only if \eqref{eq:two-cutoff-hyp} holds for $K$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Architectural map of the non-CM frontier}
+Table~\ref{tab:frontier} summarizes the sharp division established in this paper between genuine structural barriers and apparent non-barriers for non-CM ERH.
+
+\begin{table}[ht]
+\centering
+\caption{Sharp separation of genuine obstructions vs.\ bypassed non-barriers for non-CM ERH.}
+\label{tab:frontier}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Mechanism / Ingredient & Status for non-CM $K$ & Result in this paper \\
+\midrule
+Frobenius-invariant unitary / monomial frame over $M = Lk_0$ & \textbf{Blocked} (factors through $M^{\mathrm{CM}}$) & Theorem~\ref{thm:rigidity} (linear \& $M$-monomial cocycles) \\
+Involution-compatible trace resolution over $K \otimes_{\QQ} k_0$ & \textbf{Blocked} ($n_- \ge \min(r_2, \tfrac{r_1}{2}+2r_2(K_+)) \ge 1$) & Theorem~\ref{thm:inertia}(1)--(2) (exact signature classification) \\
+$i$-complexification of rational trace-orthogonal forms & \textbf{Blocked at finite inert primes} (sign collapses to $+1$) & Theorem~\ref{thm:inertia}(3) (Three-Way Complexification Trap) \\
+Galois-equivariant frame with $c_{k_0}(u_\tau)^T u_\tau = 1$ & \textbf{Blocked} (sharp $\frac{1}{2}\log 2$ archimedean trade-off) & Theorem~\ref{thm:fischer}(1)--(2) (Fischer--Hadamard bound) \\
+Archimedean defect of rational complexified frames & \emph{Not an obstruction} ($\det \Garch = 1$, $\inf \DHad = 0$) & Theorem~\ref{thm:fischer}(3) (failure is purely finite-place) \\
+Deligne criticality of Artin factors of $\zeta_K(s)$ & \textbf{Zero critical integers} for every non-CM factor & Theorem~\ref{thm:criticality-ms}(1) (Schur--Deligne dichotomy) \\
+Second-order constants $L''(0)/2L'(0)$ in $\gamma_K$ & \emph{Not an obstruction} (eliminated by two cutoffs) & Theorem~\ref{thm:criticality-ms}(2) \& Theorem~\ref{thm:reduction}(2) \\
+Weight-$1$ Maass--Shimura derivatives at supersingular CM & \textbf{Blocked} (quadratic $2/(p^2-1)$ slope, summable) & Theorem~\ref{thm:criticality-ms}(3) (exact Ramanujan--Lucas audit of $f_{23}$) \\
+Quadratic-prime selection, large sieve, Landau Mellin & \emph{Unconditionally valid} for \emph{every} number field $K$ & Theorem~\ref{thm:reduction}(1)--(3) ($\gamma_K$-free two-cutoff reduction) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope, status, and reproducibility}
+We emphasize that this paper does \emph{not} prove ERH unconditionally for any non-CM number field. Theorems~\ref{thm:rigidity}, \ref{thm:inertia}, \ref{thm:fischer}, \ref{thm:criticality-ms}, and \ref{thm:reduction}(1)--(2) are completely unconditional mathematical theorems (with Theorem~\ref{thm:reduction}(3) additionally invoking the November 2026 CM/totally real ERH theorems \cite{AxiomMath2026,Liu2026GRH} to isolate the non-CM factor). No Lean formalization is claimed or included. Every finite algebraic, signature, stereographic-sharpness, Ramanujan--Lucas, $q$-series, and Artin prime-splitting computation in the paper is independently certified by the accompanying pure-Python standard-library script \texttt{verification.py} (zero external dependencies; runtime under $1\text{ s}$).
+
+% ==============================================================================
+\section{Unitary-Frame and Monomial-Cocycle Frobenius Rigidity}
+\label{sec:rigidity}
+% ==============================================================================
+
+We first establish the group-theoretic structure of the commutator subgroup $N_c$ and its fixed field $M^{N_c}$.
+
+\begin{lemma}
+\label{lem:Nc-CM}
+Let $M \subset \CC$ be a finite Galois extension of $\QQ$ containing an imaginary quadratic field $k_0$, with $J = \Gal(M/\QQ)$, $H = \Gal(M/k_0)$, and complex conjugation $c \in J \setminus H$. Let $N_c := \langle c\gamma c\gamma^{-1} : \gamma \in H \rangle$. Then:
+\begin{enumerate}[\rm(a)]
+  \item $N_c$ is a normal subgroup of $J$ contained in $H$.
+  \item The fixed field $M^{N_c}$ is the unique maximal CM subfield $M^{\mathrm{CM}}$ of $M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $H = \Gal(M/k_0)$ has index $2$ in $J$, $H$ is normal in $J$ and $J = H \cup cH$. For any $\gamma \in H$, $c\gamma c \in H$, hence $[c,\gamma] := c\gamma c\gamma^{-1} \in H$, so $N_c \subseteq H$. To verify normality in $J$, observe that for all $h, \gamma \in H$,
+\[
+  c\,[c,\gamma]\,c = c(c\gamma c\gamma^{-1})c = \gamma c\gamma^{-1} c = (c\gamma c\gamma^{-1})^{-1} = [c,\gamma]^{-1} \in N_c,
+\]
+and
+\[
+  h\,[c,\gamma]\,h^{-1} = (h c h^{-1} c)(c h \gamma c \gamma^{-1} h^{-1}) = [c, h]^{-1}\,[c, h\gamma] \in N_c.
+\]
+Since $J$ is generated by $H$ and $c$, $N_c \trianglelefteq J$, proving (a).
+
+For (b), set $F := M^{N_c}$. Because $N_c \trianglelefteq J$, $F/\QQ$ is Galois with $\Gal(F/\QQ) \cong J/N_c$. Since $N_c \subseteq H$, we have $k_0 \subseteq F$, so $c|_F \neq \mathrm{id}_F$. Moreover, for every $\gamma \in H$, $c\gamma c\gamma^{-1} \in N_c$, and $[c, c] = 1 \in N_c$, so $c N_c$ lies in the center of $J/N_c$. Hence the fixed field $F^+ := F^{\langle c|_F \rangle}$ is preserved by every $\tau \in \Gal(F/\QQ)$ (as $c(\tau(x)) = \tau(c(x)) = \tau(x)$ for $x \in F^+$), meaning $\tau(F^+) \subset \RR$ for all embeddings $\tau$. Thus $F^+$ is totally real and $F/F^+$ is a totally imaginary quadratic extension; i.e., $F$ is a CM field. Conversely, if $E \subseteq M$ is any CM subfield, its Galois closure $\widetilde{E} \subseteq M$ over $\QQ$ is a compositum of CM fields, hence again CM, so complex conjugation acts centrally on $\Gal(\widetilde{E}/\QQ)$. Thus every commutator $c\gamma c\gamma^{-1}$ ($\gamma \in H$) acts trivially on $\widetilde{E}$, whence $E \subseteq \widetilde{E} \subseteq M^{N_c}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+The assertions on $N_c$ and $M^{N_c} = M^{\mathrm{CM}}$ are Lemma~\ref{lem:Nc-CM}.
+
+\medskip
+\noindent\emph{Proof of \textup{(1)}.}
+Since $c(U)^T U = G_0 \in \GL_r(k_0)$ is invertible, $U$ has full column rank $r$. For any $\gamma_1, \gamma_2 \in H = \Gal(M/k_0)$, the entries of $P(\gamma_2) \in \GL_r(k_0)$ are fixed by $\gamma_1$, so
+\[
+  U P(\gamma_1\gamma_2) = (\gamma_1\gamma_2)(U) = \gamma_1\bigl(U P(\gamma_2)\bigr) = \gamma_1(U) P(\gamma_2) = U P(\gamma_1) P(\gamma_2).
+\]
+By left-invertibility of $U$, $P(\gamma_1\gamma_2) = P(\gamma_1)P(\gamma_2)$, so $P : H \to \GL_r(k_0)$ is a group homomorphism.
+
+Next, fix $\gamma \in H$ and apply $\gamma$ entrywise to $c(U)^T U = G_0$. Since $G_0$ has entries in $k_0$, $\gamma(G_0) = G_0$, giving $\gamma(c(U))^T \gamma(U) = G_0$. Writing $\gamma c = c(c\gamma c)$ with $c\gamma c \in H$ yields
+\[
+  \gamma(c(U)) = c\bigl((c\gamma c)(U)\bigr) = c\bigl(U P(c\gamma c)\bigr) = c(U)\,c\bigl(P(c\gamma c)\bigr).
+\]
+Substituting into $\gamma(c(U))^T \gamma(U) = G_0$ and writing $A^* := c(A)^T$ for the conjugate transpose, we obtain
+\begin{equation}
+\label{eq:P-herm}
+  P(c\gamma c)^*\, G_0\, P(\gamma) = c\bigl(P(c\gamma c)\bigr)^T\, c(U)^T U\, P(\gamma) = G_0.
+\end{equation}
+Because $G_0 \in \GL_r(k_0) \subset \GL_r(\CC)$ is positive-definite Hermitian, it has a unique positive-definite Hermitian square root $G_0^{1/2} \in \GL_r(\CC)$. Setting $\widetilde{P}(\sigma) := G_0^{1/2} P(\sigma) G_0^{-1/2}$, the map $\widetilde{P} : H \to \GL_r(\CC)$ is a group homomorphism and \eqref{eq:P-herm} becomes
+\[
+  \widetilde{P}(c\gamma c)^*\,\widetilde{P}(\gamma) = I_r \implies \widetilde{P}(c\gamma c) = \bigl(\widetilde{P}(\gamma)^*\bigr)^{-1}.
+\]
+Multiplying on the right by $\widetilde{P}(\gamma)^{-1}$ gives the key spectral identity
+\begin{equation}
+\label{eq:spectral-rigidity}
+  \widetilde{P}(c\gamma c\gamma^{-1}) = \widetilde{P}(c\gamma c)\,\widetilde{P}(\gamma)^{-1} = \bigl(\widetilde{P}(\gamma)\widetilde{P}(\gamma)^*\bigr)^{-1}.
+\end{equation}
+Now compare the spectra of both sides of \eqref{eq:spectral-rigidity}:
+\begin{itemize}
+  \item Because $H$ is finite, the element $c\gamma c\gamma^{-1} \in H$ has finite order, so $\widetilde{P}(c\gamma c\gamma^{-1})$ has finite order in $\GL_r(\CC)$; every eigenvalue of the left-hand side is therefore a root of unity, lying on the unit circle $S^1$.
+  \item Because $\widetilde{P}(\gamma) \in \GL_r(\CC)$ is invertible, $\widetilde{P}(\gamma)\widetilde{P}(\gamma)^*$ is strictly positive-definite Hermitian, and hence its inverse on the right-hand side is strictly positive-definite Hermitian; every eigenvalue lies in $\RR_{>0}$.
+\end{itemize}
+Since $S^1 \cap \RR_{>0} = \{1\}$ and a Hermitian matrix whose eigenvalues are all $1$ must equal $I_r$, we conclude that
+\[
+  \widetilde{P}(c\gamma c\gamma^{-1}) = I_r \qquad \text{and} \qquad \widetilde{P}(\gamma)\widetilde{P}(\gamma)^* = I_r.
+\]
+Conjugating back by $G_0^{-1/2}$ gives $P(c\gamma c\gamma^{-1}) = I_r$ and $P(\gamma)^* G_0 P(\gamma) = G_0$ for all $\gamma \in H$. Hence $N_c \subseteq \ker(P)$, and $P$ factors through $H/N_c = \Gal(M^{\mathrm{CM}}/k_0)$.
+
+\medskip
+\noindent\emph{Proof of \textup{(2)}.}
+Again $c(U)^T U = G_0 = \diag(d_1,\dots,d_r)$ ($d_j \in \QQ_{>0}$) is invertible, so $U$ has full column rank $r$. For $\gamma_1, \gamma_2 \in H$,
+\[
+  U P(\gamma_1\gamma_2) = \gamma_1\bigl(U P(\gamma_2)\bigr) = U P(\gamma_1)\,\gamma_1\bigl(P(\gamma_2)\bigr),
+\]
+yielding the $1$-cocycle identity $P(\gamma_1\gamma_2) = P(\gamma_1)\,\gamma_1(P(\gamma_2))$. Writing $P(\sigma) = \Lambda(\sigma)\Pi(\sigma)$ and noting that $\gamma_1(\Pi(\gamma_2)) = \Pi(\gamma_2)$ (entries in $\{0,1\}$) while $\gamma_1(\Lambda(\gamma_2))$ remains diagonal, we have
+\[
+  \Lambda(\gamma_1\gamma_2)\Pi(\gamma_1\gamma_2)
+  = \Bigl(\Lambda(\gamma_1)\cdot \Pi(\gamma_1)\,\gamma_1\bigl(\Lambda(\gamma_2)\bigr)\,\Pi(\gamma_1)^{-1}\Bigr)\cdot \Pi(\gamma_1)\Pi(\gamma_2).
+\]
+By uniqueness of the diagonal-times-permutation factorization in the monomial subgroup $\GL_r(M)_{\mathrm{diag}} \rtimes S_r$, we obtain $\Pi(\gamma_1\gamma_2) = \Pi(\gamma_1)\Pi(\gamma_2)$, so $\Pi : H \to S_r$ is a group homomorphism.
+
+Applying $\gamma \in H$ to $c(U)^T U = G_0$ (which is fixed by $\gamma$ as $G_0 \in M_r(\QQ)$) and repeating the computation $\gamma(c(U)) = c(U)\,c(P(c\gamma c))$ gives
+\[
+  G_0 = c\bigl(P(c\gamma c)\bigr)^T G_0 P(\gamma) = \Pi(c\gamma c)^T \, c\bigl(\Lambda(c\gamma c)\bigr)\, G_0\, \Lambda(\gamma)\,\Pi(\gamma).
+\]
+Set $D_\gamma := c(\Lambda(c\gamma c)) G_0 \Lambda(\gamma) \in \GL_r(M)_{\mathrm{diag}}$. Since $\Pi(c\gamma c)^T = \Pi(c\gamma c)^{-1}$, we can rewrite this as
+\[
+  \Bigl(\Pi(c\gamma c)^{-1} D_\gamma \Pi(c\gamma c)\Bigr)\cdot \bigl(\Pi(c\gamma c)^{-1}\Pi(\gamma)\bigr) = G_0.
+\]
+Here $\Pi(c\gamma c)^{-1} D_\gamma \Pi(c\gamma c)$ and $G_0$ are both invertible diagonal matrices, while $\Pi(c\gamma c)^{-1}\Pi(\gamma) \in S_r$. Uniqueness of the monomial factorization forces $\Pi(c\gamma c)^{-1}\Pi(\gamma) = I_r$, i.e., $\Pi(c\gamma c) = \Pi(\gamma)$. Since $\Pi$ is a homomorphism, $\Pi(c\gamma c\gamma^{-1}) = I_r$ for all $\gamma \in H$, hence $N_c \subseteq \ker(\Pi)$ and $\Pi$ factors through $\Gal(M^{\mathrm{CM}}/k_0)$.
+\end{proof}
+
+\begin{example}[Non-CM $S_3$-cubic and $D_4$-quartic closures]
+\label{ex:s3-d4}
+\begin{enumerate}[\rm(a)]
+  \item For $K_{23} = \QQ(\alpha)$ ($\alpha^3-\alpha-1=0$), its Galois closure $L$ has $\Gal(L/\QQ) \cong S_3$ with complex conjugation $\cL$ a transposition. For $k_0 = \QQ(\sqrt{-d})$ disjoint from $L$ and $M = Lk_0$, one has $H \cong S_3$, $N_c = A_3$ of order $3$, and $M^{\mathrm{CM}} = \QQ(\sqrt{-23}, \sqrt{-d})$. Every $k_0$-linear representation $P$ or monomial cocycle permutation $\Pi$ satisfying Theorem~\ref{thm:rigidity} must kill $A_3$, erasing the $2$-dimensional non-CM Artin representation $\rho_2$ of $S_3$.
+  \item For $K = \QQ(2^{1/4})$, its Galois closure $L = \QQ(2^{1/4}, i)$ has $\Gal(L/\QQ) \cong D_4 = \langle r, s \mid r^4 = s^2 = 1,\, srs = r^{-1}\rangle$ with $\cL = s$. Here $N_c = \langle r^2 \rangle = Z(D_4)$ of order $2$, and $M^{\mathrm{CM}} = \QQ(\sqrt{2}, i, \sqrt{-d})$. Thus Theorem~\ref{thm:rigidity} kills the faithful $2$-dimensional representation of $D_4$ attached to $\zeta_{\QQ(2^{1/4})}(s)/\zeta_{\QQ(\sqrt{2})}(s)$.
+\end{enumerate}
+\end{example}
+
+\begin{remark}[Relation to \cite{Liu2026GRH} and Weil's theorem]
+In \cite[Proposition~6.1]{Liu2026GRH}, independence of the local divisibility sums from the choice of Frobenius representative relies on complex conjugation $c$ being central in $J = \Gal(E/\QQ)$, which holds precisely when $E$ is CM. Theorem~\ref{thm:rigidity} shows that even if one abandons field-automorphism actions in favor of arbitrary $k_0$-linear frames or non-unitary $M$-valued monomial cocycles, preserving a positive-definite $k_0$-rational Hermitian Gram matrix automatically forces the action back into $\Gal(M^{\mathrm{CM}}/k_0)$.
+\end{remark}
+
+% ==============================================================================
+\section{Involution-Compatible Trace Forms and the Three-Way Complexification Trap}
+\label{sec:inertia}
+% ==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:inertia}]
+\emph{Part \textup{(1)}.}
+Extending scalars to $\RR$, the trace form $q_{\sigma,\beta}$ decomposes orthogonally over the infinite places $w \in \Sigma_\infty(K_+)$ of $K_+ = K^{\langle\sigma\rangle}$:
+\[
+  (K \otimes_{\QQ} \RR,\; q_{\sigma,\beta}) \;\cong\; \bigoplus_{w \in \Sigma_\infty(K_+)} \bigl(K \otimes_{K_+} K_{+,w},\; q_w\bigr),
+\]
+where $q_w(x,y) := \Tr_{A_w/\RR}(w(\beta)\, x\,\sigma(y))$ on $A_w := K \otimes_{K_+} K_{+,w}$. We compute the exact real signature $(n_+(q_w), n_-(q_w))$ of every local summand.
+
+\smallskip
+\emph{Case 1: $\sigma = \mathrm{id}$, so $K_+ = K$.}
+\begin{itemize}
+  \item At a real place $v \in \Sigma_{\RR}(K)$, $K_v \cong \RR$ and $q_v(x,x) = v(\beta)x^2$, which has signature $(1,0)$ if $v(\beta) > 0$ and $(0,1)$ if $v(\beta) < 0$.
+  \item At a complex place $v \in \Sigma_{\CC}(K)$, $K_v \cong \CC$ and $q_v(z,z) = \Tr_{\CC/\RR}(v(\beta) z^2) = 2\RePart(v(\beta) z^2)$. Writing $v(\beta) = \rho e^{i\theta}$ ($\rho > 0$) and changing real coordinates to $u + iv' := e^{i\theta/2}z$, we obtain $q_v(z,z) = 2\rho((u)^2 - (v')^2)$, which has exact signature $(1,1)$ regardless of $v(\beta) \in \CC^\times$.
+\end{itemize}
+Summing over all $r_1$ real and $r_2$ complex places yields $n_-(q_{\mathrm{id},\beta}) = r_2(K) + \#\{v \in \Sigma_{\RR}(K) : v(\beta) < 0\} \ge r_2(K)$.
+
+\smallskip
+\emph{Case 2: $\sigma \neq \mathrm{id}$, so $[K : K_+] = 2$.}
+Every infinite place $w$ of $K_+$ falls into one of three disjoint classes:
+\begin{itemize}
+  \item \emph{$w$ real and ramified in $K/K_+$} ($w \in \Sigma_{\RR,\mathrm{ram}}(K_+)$): $K \otimes_{K_+} \RR \cong \CC$ with $\sigma(z) = \bar{z}$, so $q_w(z,z) = \Tr_{\CC/\RR}(w(\beta)|z|^2) = 2w(\beta)(x^2 + y^2)$, of signature $(2,0)$ if $w(\beta) > 0$ and $(0,2)$ if $w(\beta) < 0$.
+  \item \emph{$w$ real and split in $K/K_+$} ($w \in \Sigma_{\RR,\mathrm{split}}(K_+)$): $K \otimes_{K_+} \RR \cong \RR \times \RR$ with $\sigma(a,b) = (b,a)$, so $q_w((a,b),(a,b)) = 2w(\beta)ab = \frac{w(\beta)}{2}((a+b)^2 - (a-b)^2)$, which has exact signature $(1,1)$ regardless of the sign of $w(\beta) \in \RR^\times$. Every real place of $K$ lies over a unique place in $\Sigma_{\RR,\mathrm{split}}(K_+)$ in pairs, so $\#\Sigma_{\RR,\mathrm{split}}(K_+) = \frac{1}{2}r_1(K)$.
+  \item \emph{$w$ complex of $K_+$} ($w \in \Sigma_{\CC}(K_+)$): $K \otimes_{K_+} \CC \cong \CC \times \CC$ with $\sigma(z_1, z_2) = (z_2, z_1)$, so $q_w((z_1,z_2),(z_1,z_2)) = \Tr_{\CC/\RR}(2w(\beta) z_1 z_2) = 4\RePart(w(\beta) z_1 z_2)$. Setting $u = x_1 + i y_1 := w(\beta)z_1$ and $z_2 = x_2 + i y_2$, we get $q_w = 4(x_1 x_2 - y_1 y_2)$, a direct sum of two hyperbolic planes, of exact signature $(2,2)$ regardless of $w(\beta) \in \CC^\times$.
+\end{itemize}
+Summing gives
+\[
+  n_-(q_{\sigma,\beta}) = \tfrac{1}{2}r_1(K) + 2r_2(K_+) + 2\,\#\{w \in \Sigma_{\RR,\mathrm{ram}}(K_+) : w(\beta) < 0\} \;\ge\; \tfrac{1}{2}r_1(K) + 2r_2(K_+).
+\]
+Consequently, $n_-(q_{\sigma,\beta}) = 0$ holds with $\sigma = \mathrm{id}$ if and only if $r_2(K) = 0$ and $\beta \gg 0$ ($K$ totally real), and with $\sigma \neq \mathrm{id}$ if and only if $r_1(K) = 0$, $r_2(K_+) = 0$ (meaning $K_+$ is totally real and $K/K_+$ is totally imaginary quadratic, so $K$ is CM and $\sigma = \cK$), and $\beta \gg 0$ in $K_+$.
+
+\medskip
+\noindent\emph{Part \textup{(2)}.}
+Fix a $\QQ$-basis $\{b_1,\dots,b_n\}$ of $K$, which is simultaneously a $k_0$-basis of $A = K \otimes_{\QQ} k_0$. Let $Q = (q_{\sigma,\beta}(b_i, b_j))_{1 \le i,j \le n} \in \GL_n(\QQ)$ be the symmetric real matrix of $q_{\sigma,\beta}$. Given $v_1,\dots,v_N \in A$, write $v_\ell = \sum_{j=1}^n w_{\ell,j} b_j$ with column vector $w_\ell = (w_{\ell,1},\dots,w_{\ell,n})^T \in k_0^n$. Then for any $x = \sum_{i=1}^n x_i b_i \in A$ (coordinate vector $\mathbf{x} \in k_0^n$),
+\[
+  \Tr_{A/k_0}\bigl(\beta\,x\,(\sigma\otimes \ckz)(v_\ell)\bigr)
+  = \sum_{i,j=1}^{n} x_i\,\overline{w_{\ell,j}}\,\Tr_{K/\QQ}\bigl(\beta\,b_i\,\sigma(b_j)\bigr)
+  = w_\ell^* Q \mathbf{x},
+\]
+where $w_\ell^* = \ckz(w_\ell)^T$. Thus the trace-resolution identity $\sum_{\ell=1}^N \Tr_{A/k_0}(\beta x (\sigma\otimes\ckz)(v_\ell)) v_\ell = x$ for all $x \in A$ is equivalent to the matrix equation
+\[
+  \left(\sum_{\ell=1}^{N} w_\ell w_\ell^*\right) Q = I_n \;\Longleftrightarrow\; \sum_{\ell=1}^{N} w_\ell w_\ell^* = Q^{-1}.
+\]
+The left-hand side is positive semidefinite Hermitian (all eigenvalues in $\RR_{\ge 0}$), whereas $Q^{-1}$ is congruent to $Q$ ($Q^{-1} = Q^{-1} Q Q^{-1}$) and therefore has the same Sylvester inertia $(n_+, n_-)$ as $Q$. When $K$ is non-CM, Part~(1) guarantees $n_- \ge 1$, so $Q^{-1}$ has at least one strictly negative eigenvalue, a contradiction.
+
+\medskip
+\noindent\emph{Part \textup{(3)}.}
+In an elliptic theta construction over $k_0$ with auxiliary abelian CM field $E_0 = k_0(\zeta_M)$, the local $p^e$-Frobenius congruence (for an odd prime $p$ unramified in $E_0$ and inert in $k_0$, and odd $e \ge 1$) pairs $\sigma(L_\ell(y))^{p^e}$ with $(c g_p^e \sigma)(L_\ell(y))$ for $\sigma \in \Hom_{k_0}(E_0,\CC)$, where $s_e := c g_p^e \in \Gal(E_0/k_0)$ fixes $k_0$ pointwise while the $p^e$-th power acts on $\OO_{k_0}/(p) \cong \FF_{p^2}$ as $\ckz$. We examine the multiplicative factor contributed by $i = \sqrt{-1}$ in each of the three exhaustive placements:
+\begin{enumerate}[\rm(i)]
+  \item \emph{$i \in E_0 \setminus k_0$ (evaluated via $\sigma \in \Hom_{k_0}(E_0,\CC)$).} Since $\QQ(i) \subseteq E_0$ is abelian over $\QQ$, the Frobenius $g_p$ at an odd unramified prime $p$ acts on $\sigma(i) \in \{\pm i\}$ by $g_p(\sigma(i)) = \sigma(i)^p = \chi_{-4}(p)\sigma(i)$, where $\chi_{-4}(p) = (-1)^{(p-1)/2}$. Because $e$ is odd and $c(\sigma(i)) = -\sigma(i)$, we have
+  \[
+    \sigma(i)^{p^e}\cdot (c g_p^e \sigma)(i)
+    = \bigl(\chi_{-4}(p)\sigma(i)\bigr)\cdot\bigl(-\chi_{-4}(p)\sigma(i)\bigr)
+    = -\chi_{-4}(p)^2\,\sigma(i)^2 = -(-1) = +1
+  \]
+  at \emph{every} odd unramified prime $p$ inert in $k_0$ (both $p \equiv 1$ and $p \equiv 3 \pmod 4$).
+  \item \emph{External constant $i \notin k_0$ (not acted on by $\sigma$).} First, multiplying a nonzero rational linear form by $i \notin k_0$ sends $\OO_{E_0}^n$ outside $\OO_{k_0}$, violating the period-lattice integrality $L_\ell(\OO_{E_0}^n) \subset \OO_{k_0}$ needed to evaluate elliptic functions of $E_{k_0} = \CC/\OO_{k_0}\Omega$. Second, even reducing formally modulo inert primes $p$ of $k_0$, for every inert prime $p \equiv 3 \pmod 4$ (a set of Dirichlet density $1/4$ when $k_0 \neq \QQ(i)$) and every odd $e \ge 1$, $p^e \equiv 3 \pmod 4$, so $i^{p^e}\cdot i = (-i)i = +1$.
+  \item \emph{$i \in k_0$, i.e., $k_0 = \QQ(i)$.} Every prime $p$ inert in $\QQ(i)$ satisfies $p \equiv 3 \pmod 4$. Hence for every odd $e \ge 1$, the algebraic $p^e$-Frobenius pairing satisfies $i^{p^e}\cdot i = (-i)i = +1$ at \emph{all} inert primes of $k_0$, matching the archimedean Hermitian norm $|i|^2 = \ckz(i)i = +1$.
+\end{enumerate}
+In all three cases, the intended sign flip $i^2 = -1$ is destroyed at inert primes, restoring the indefinite coupling matrix.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact Sylvester signatures $(n_+, n_-)$ of $q_{\sigma,\beta}(x,y) = \Tr_{K/\QQ}(\beta x \sigma(y))$ across benchmark fields (certified in exact $\QQ$-arithmetic by \texttt{verification.py}).}
+\label{tab:signatures}
+\small
+\begin{tabular}{@{}llllcc@{}}
+\toprule
+Field $K$ & Defining polynomial ($D_K$) & $(r_1, r_2)$ & Involution $\sigma$, $\beta$ & $(n_+, n_-)$ & Def.? \\
+\midrule
+$\QQ(\alpha)$ (non-CM $S_3$) & $x^3-x-1$ ($-23$) & $(1,1)$ & $\mathrm{id},\, 1$ & $(2,1)$ & Indef. \\
+$\QQ(2^{1/3})$ (non-CM $S_3$) & $x^3-2$ ($-108$) & $(1,1)$ & $\mathrm{id},\, 1$ & $(2,1)$ & Indef. \\
+$\QQ(2^{1/4})$ (non-CM $D_4$) & $x^4-2$ ($-2048$) & $(2,1)$ & $\mathrm{id},\, 1$ & $(3,1)$ & Indef. \\
+$\QQ(2^{1/4})$ (non-CM $D_4$) & $x^4-2$ ($-2048$) & $(2,1)$ & $\alpha \mapsto -\alpha,\, 1$ & $(3,1)$ & Indef. \\
+$\QQ(2^{1/4})$ (non-CM $D_4$) & $x^4-2$ ($-2048$) & $(2,1)$ & $\alpha \mapsto -\alpha,\, \sqrt{2}$ & $(1,3)$ & Indef. \\
+$\QQ(\sqrt{1+\sqrt{2}})$ ($D_4$) & $x^4-2x^2-1$ ($-1024$) & $(2,1)$ & $\mathrm{id},\, 1$ & $(3,1)$ & Indef. \\
+$L_{23}=\QQ(\alpha,\sqrt{-23})$ & non-CM tot.\ imag.\ sextic & $(0,3)$ & $\mathrm{id},\, 1$ & $(3,3)$ & Indef. \\
+$L_{23}=\QQ(\alpha,\sqrt{-23})$ & non-CM tot.\ imag.\ sextic & $(0,3)$ & $\cL,\, 1$ ($K_+ = K_{23}$) & $(4,2)$ & Indef. \\
+$\QQ(\cos\frac{2\pi}{7})$ (tot.\ real) & $x^3+x^2-2x-1$ ($49$) & $(3,0)$ & $\mathrm{id},\, 1$ & $(3,0)$ & \textbf{Pos.\ def.} \\
+$\QQ(\zeta_5)$ (CM) & $x^4+x^3+x^2+x+1$ ($125$) & $(0,2)$ & $\cK,\, 1$ & $(4,0)$ & \textbf{Pos.\ def.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Explicit complexification collapse on $K_{23} = \QQ(\alpha^3-\alpha-1)$]
+Applying exact rational Gram--Schmidt orthogonalization to $\{1,\alpha,\alpha^2\}$ for $q_{\mathrm{id},1}$ on $K_{23}$ yields the trace-orthogonal basis $e_1 = 1$, $e_2 = \alpha$, $e_3 = \alpha^2 - \frac{3}{2}\alpha - \frac{2}{3}$, with exact trace norms $\Tr(e_1^2) = 3$, $\Tr(e_2^2) = 2$, $\Tr(e_3^2) = -\frac{23}{6}$. Forming the $3\times 3$ complexified frame $U = (e_1/\sqrt{3},\; e_2/\sqrt{2},\; i\,e_3/\sqrt{23/6})^T$ across the three embeddings $\{\tau_0,\tau_1,\bar{\tau}_1\}$ yields $U^T U = I_3$ and $\det(\Garch) = 1$, yet when the third row loses its minus sign at an inert prime (replacing $U^T U$ by $U^T \diag(1,1,-1) U$), one obtains the exact identity
+\[
+  U^T \diag(1,1,-1) U = P(\cL)\,\Garch,
+\]
+where $P(\cL)$ swaps $\tau_1 \leftrightarrow \bar{\tau}_1$ and $\Garch = U^* U$ is strictly non-diagonal (with off-diagonal entries of magnitude up to $0.7741$).
+\end{example}
+
+% ==============================================================================
+\section{The Quantitative Fischer--Hadamard Defect Trichotomy}
+\label{sec:fischer}
+% ==============================================================================
+
+We now prove Theorem~\ref{thm:fischer}, establishing the exact universal $\frac{1}{2}\log 2$ trade-off bound and its sharpness over $K$, together with the contrasting zero-defect theorem for rational complexified frames.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fischer}]
+Since $L \cap k_0 = \QQ$, we identify $\Gal(M/k_0) \cong \Gal(L/\QQ)$ and $\Gal(M/L) = \{1,\ckz\}$, so complex conjugation $c$ on $M \subset \CC$ factors as $c = \cL\ckz = \ckz\cL$. Whenever a frame $U = [u_\tau]_{\tau \in \Hom(K,\CC)} \in M_{N\times n}(M)$ satisfies Galois equivariance $\gamma(u_\tau) = u_{\gamma\tau}$ for all $\gamma \in \Gal(L/\QQ)$, we have in particular $\cL(u_\sigma) = u_{\cL\sigma}$, and therefore
+\begin{equation}
+\label{eq:Garch-shift}
+  (\Garch)_{\sigma,\tau} = c(u_\sigma)^T u_\tau = \ckz\bigl(\cL(u_\sigma)\bigr)^T u_\tau = \ckz(u_{\cL\sigma})^T u_\tau \qquad (\forall\, \sigma,\tau \in \Hom(K,\CC)).
+\end{equation}
+
+\medskip
+\noindent\emph{Proof of \textup{(1)}.}
+If $U$ also satisfies $\ckz(U)^T U = I_n$, then \eqref{eq:Garch-shift} evaluates to $(\Garch)_{\sigma,\tau} = \delta_{\cL\sigma, \tau}$. Since $r_2(K) \ge 1$, there exists a complex embedding $\tau$ with $\cL\tau \neq \tau$; evaluating on the diagonal $\sigma = \tau$ gives
+\[
+  \|u_\tau\|_2^2 = (\Garch)_{\tau,\tau} = \delta_{\cL\tau,\tau} = 0 \implies u_\tau = 0,
+\]
+contradicting $\ckz(u_\tau)^T u_\tau = 1$.
+
+\medskip
+\noindent\emph{Proof of \textup{(2)}.}
+Assume now that $U$ has linearly independent columns (so $\Garch = c(U)^T U$ is strictly positive-definite Hermitian), is Galois-equivariant, and satisfies the diagonal normalization $\ckz(u_\tau)^T u_\tau = 1$ for all $\tau \in \Hom(K,\CC)$.
+\begin{itemize}
+  \item At every real embedding $\rho$ ($\cL\rho = \rho$), \eqref{eq:Garch-shift} immediately gives $\|u_\rho\|_2^2 = (\Garch)_{\rho,\rho} = \ckz(u_\rho)^T u_\rho = 1$.
+  \item At every complex conjugate pair $\{\tau, \cL\tau\}$, \eqref{eq:Garch-shift} gives
+  \[
+    (\Garch)_{\cL\tau, \tau} = \ckz(u_\tau)^T u_\tau = 1, \qquad (\Garch)_{\tau, \cL\tau} = \ckz(u_{\cL\tau})^T u_{\cL\tau} = 1.
+  \]
+  Hence the $2\times 2$ principal submatrix $B_\tau$ of $\Garch$ indexed by $(\tau, \cL\tau)$ is
+  \[
+    B_\tau = \begin{pmatrix} \|u_\tau\|_2^2 & 1 \\ 1 & \|u_{\cL\tau}\|_2^2 \end{pmatrix}.
+  \]
+  Since $\Garch$ is strictly positive definite, $\det(B_\tau) = \|u_\tau\|_2^2\|u_{\cL\tau}\|_2^2 - 1 > 0$, so $\mu_\tau := \|u_\tau\|_2\|u_{\cL\tau}\|_2 > 1$.
+\end{itemize}
+Partition the $n$ indices $\Hom(K,\CC)$ into the $r_1$ singleton blocks $\{\rho\}$ and the $r_2$ conjugate-pair blocks $\{\tau,\cL\tau\}$. By Fischer's inequality \cite{Fischer1908} (see \cite[Theorem~7.8.5]{HornJohnson2013}) for the positive-definite Hermitian matrix $\Garch$,
+\[
+  \det(\Garch) \;\le\; \left(\prod_{\rho \in \Sigma_{\RR}(K)} \|u_\rho\|_2^2\right)\!\prod_{\{\tau,\cL\tau\}} \det(B_\tau) = \prod_{\{\tau,\cL\tau\}} (\mu_\tau^2 - 1).
+\]
+Since $\prod_{\tau \in \Hom(K,\CC)} \|u_\tau\|_2^2 = \prod_{\{\tau,\cL\tau\}} \mu_\tau^2$, dividing by $\det(\Garch)$ and taking logarithms gives \eqref{eq:fischer-main}:
+\[
+  \DHad(U) = \log\frac{\prod_\tau \|u_\tau\|_2^2}{\det(\Garch)} \;\ge\; \sum_{\{\tau,\cL\tau\}} \log\frac{\mu_\tau^2}{\mu_\tau^2 - 1} \;>\; 0.
+\]
+Moreover, $\Ninf(U) = \frac{1}{2}\sum_\tau \log\|u_\tau\|_2^2 = \sum_{\{\tau,\cL\tau\}} \log\mu_\tau$. For every real $t = \mu^2 > 1$, AM--GM yields
+\[
+  \frac{t^2}{t - 1} = (t - 1) + 2 + \frac{1}{t - 1} \;\ge\; 2\sqrt{1} + 2 = 4,
+\]
+with strict equality if and only if $t = 2$, i.e., $\mu = \sqrt{2}$. Hence for every complex conjugate pair $\{\tau,\cL\tau\}$,
+\[
+  \log\mu_\tau + \frac{1}{2}\log\frac{\mu_\tau^2}{\mu_\tau^2 - 1} = \frac{1}{2}\log\frac{\mu_\tau^4}{\mu_\tau^2 - 1} \;\ge\; \frac{1}{2}\log 4 = \log 2.
+\]
+Summing over all $r_2(K)$ complex conjugate pairs proves the first inequality in \eqref{eq:fischer-tradeoff}, and dividing by $r_2(K)$ yields $\frac{\Ninf(U)}{r_2(K)} + \frac{\DHad(U)}{2r_2(K)} \ge \log 2$, whence $\max\bigl(\frac{\Ninf(U)}{r_2(K)}, \frac{\DHad(U)}{2r_2(K)}\bigr) \ge \frac{1}{2}\log 2$.
+
+To prove sharpness over $K$ with $N = n + 1$, identify $(K \otimes_{\QQ} \RR)^{n+1} \cong (\RR^{n+1})^{r_1} \times (\CC^{n+1})^{r_2}$ and construct an ideal vector $w = (0, w_2, \dots, w_{n+1}) \in (K \otimes_{\QQ} \RR)^{n+1}$ as follows. Partition the $n$ coordinates $\{2,\dots,n+1\}$ into $r_1$ singletons and $r_2$ disjoint pairs:
+\begin{itemize}
+  \item At each real place $\rho$, place $1$ in its assigned singleton coordinate and $0$ elsewhere.
+  \item At each complex place $\{\tau,\cL\tau\}$, place $\sqrt{\frac{\sqrt{2}+1}{2}}$ in the first coordinate of its assigned pair, $i\sqrt{\frac{\sqrt{2}-1}{2}}$ in the second coordinate, and $0$ elsewhere.
+\end{itemize}
+At every place of $K$, one checks directly that $\sum_{j=2}^{n+1} w_j^2 = 1$ (since $\frac{\sqrt{2}+1}{2} - \frac{\sqrt{2}-1}{2} = 1$), so $1 + \sum_{j=2}^{n+1} w_j^2 = 2 \neq 0$ at every place. Moreover, the Hermitian Gram matrix of $w$ across $\Hom(K,\CC)$ is block-diagonal with $1\times 1$ blocks $(1)$ and $r_2$ identical $2\times 2$ blocks $\bigl(\begin{smallmatrix}\sqrt{2} & 1 \\ 1 & \sqrt{2}\end{smallmatrix}\bigr)$, attaining exact equality $\Ninf(w) = \frac{r_2}{2}\log 2$ and $\DHad(w) = r_2\log 2$.
+
+Now consider the rational stereographic parameterization of the affine sphere $\sum_{j=1}^{n+1} v_j^2 = 1$:
+\[
+  v_1(t) = \frac{1 - \sum_{j=2}^{n+1} t_j^2}{1 + \sum_{j=2}^{n+1} t_j^2}, \qquad
+  v_j(t) = \frac{2t_j}{1 + \sum_{j=2}^{n+1} t_j^2} \quad (2 \le j \le n+1).
+\]
+At $t^\infty = (w_2,\dots,w_{n+1}) \in (K \otimes_{\QQ} \RR)^n$, the denominator equals $2$ at every archimedean place and $v(t^\infty) = (0, w_2,\dots,w_{n+1}) = w$. By density of $K$ in $K \otimes_{\QQ} \RR$ (weak approximation), there exists a sequence $t^{(m)} \in K^n$ converging to $t^\infty$ in $(K \otimes_{\QQ} \RR)^n$. For all sufficiently large $m$, $1 + \sum_{j=2}^{n+1} (t_j^{(m)})^2 \in K^\times$ is nonzero at every place, so $v^{(m)} := v(t^{(m)}) \in K^{n+1}$ satisfies $\sum_{j=1}^{n+1} (v_j^{(m)})^2 = 1$ identically in $K$. Its equivariant frame $U^{(m)} = [\tau(v^{(m)})]_\tau \in M_{(n+1)\times n}(L)$ satisfies $\gamma(u_\tau^{(m)}) = u_{\gamma\tau}^{(m)}$ and $\ckz(u_\tau^{(m)})^T u_\tau^{(m)} = \tau(\sum_j (v_j^{(m)})^2) = 1$, while $U^{(m)} \to w$ in $M_{(n+1)\times n}(\CC)$, so $\Ninf(U^{(m)}) \to \frac{r_2}{2}\log 2$ and $\DHad(U^{(m)}) \to r_2\log 2$.
+
+\medskip
+\noindent\emph{Proof of \textup{(3)}.}
+Let $\{e_1,\dots,e_n\}$ be any $\QQ$-basis of $K$ with $\Tr_{K/\QQ}(e_j e_k) = \varepsilon_j t_j \delta_{jk}$ ($t_j \in \QQ_{>0}$, $\varepsilon_j \in \{\pm 1\}$), and let $U \in M_{n\times n}(\CC)$ have $(j,\tau)$-entry $i^{(1-\varepsilon_j)/2} t_j^{-1/2}\tau(e_j)$. Then
+\[
+  (U U^T)_{j,k} = i^{(1-\varepsilon_j)/2 + (1-\varepsilon_k)/2} (t_j t_k)^{-1/2} \sum_{\tau \in \Hom(K,\CC)} \tau(e_j)\tau(e_k)
+  = i^{1-\varepsilon_j} t_j^{-1}\varepsilon_j t_j\,\delta_{jk} = \delta_{jk},
+\]
+so $U U^T = I_n$. Because $U$ is square, $U^T U = I_n$ and $\det(U) = \pm 1$, whence $\det(\Garch) = \det(U^* U) = |\det(U)|^2 = 1$ identically.
+
+To prove $\inf \DHad(U) = 0$, construct an ideal real trace-orthogonal basis $\{e_1^\infty,\dots,e_n^\infty\}$ of $K \otimes_{\QQ} \RR \cong \RR^{r_1} \times \CC^{r_2}$ by taking the unit element $1_\rho$ in each real factor $\RR$ (with trace $+1$), and at each complex factor $\CC$ (corresponding to $\{\tau,\bar{\tau}\}$) the two elements $a_\tau^\infty := \frac{1}{\sqrt{2}}\cdot 1_\tau$ and $b_\tau^\infty := \frac{i}{\sqrt{2}}\cdot 1_\tau$. Direct evaluation gives $\Tr((a_\tau^\infty)^2) = +1$, $\Tr((b_\tau^\infty)^2) = -1$, and $\Tr(a_\tau^\infty b_\tau^\infty) = 0$, while the complexified frame $U^\infty$ has $2\times 2$ blocks
+\[
+  \begin{pmatrix} 1/\sqrt{2} & 1/\sqrt{2} \\ -1/\sqrt{2} & 1/\sqrt{2} \end{pmatrix}
+\]
+at each complex place and $1\times 1$ blocks $(1)$ at each real place. Thus $U^\infty$ is unitary, so $\Garch^\infty = (U^\infty)^* U^\infty = I_n$ and $\DHad(U^\infty) = 0$.
+
+By density of $K$ in $K \otimes_{\QQ} \RR$, choose rational approximations $\tilde{e}_1^{(m)},\dots,\tilde{e}_n^{(m)} \in K$ converging to $e_1^\infty,\dots,e_n^\infty$ in $K \otimes_{\QQ} \RR$. For all sufficiently large $m$, every leading principal minor of the rational trace Gram matrix $(\Tr_{K/\QQ}(\tilde{e}_j^{(m)}\tilde{e}_k^{(m)}))_{j,k}$ is close to the corresponding leading principal minor of $\diag(\varepsilon_1^\infty,\dots,\varepsilon_n^\infty) \in \{\pm 1\}$ and hence nonzero. Consequently, Gram--Schmidt orthogonalization over $\QQ$ with respect to $q_{\mathrm{id},1}$ terminates without division by zero and depends continuously on $(\tilde{e}_1^{(m)},\dots,\tilde{e}_n^{(m)})$ near $(e_1^\infty,\dots,e_n^\infty)$, producing an exact rational trace-orthogonal basis $\{e_1^{(m)},\dots,e_n^{(m)}\} \subset K$ converging to $\{e_j^\infty\}$ with $\varepsilon_j^{(m)} = \varepsilon_j^\infty$ and $t_j^{(m)} \to 1$. Hence $\Garch^{(m)} \to I_n$ and $\DHad(U^{(m)}) \to 0$.
+\end{proof}
+
+\begin{remark}[Why CM fields escape Theorem~\ref{thm:fischer}(1)--(2)]
+For a CM field $K$, complex conjugation $\cK$ is an intrinsic automorphism of $K$, so the algebraic pairing uses $\cK\ckz = c$ directly rather than $\ckz$ alone. Thus \eqref{eq:Garch-shift} reads $(\Garch)_{\sigma,\tau} = c(u_\sigma)^T u_\tau = \delta_{\sigma,\tau}$, with no permutation shift $\cL$ separating the diagonal from the complex-conjugate off-diagonal.
+\end{remark}
+
+% ==============================================================================
+\section{Criticality, Second-Order Constants, and Exact Maass--Shimura Audit of \texorpdfstring{$f_{23}$}{f\_23}}
+\label{sec:criticality-ms}
+% ==============================================================================
+
+We now prove all three parts of Theorem~\ref{thm:criticality-ms}.
+
+\subsection{Schur--Deligne criticality dichotomy and bypass of \texorpdfstring{$\gamma_K$}{gamma\_K}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criticality-ms}\textup{(1)--(2)}]
+\emph{Part \textup{(1)}.}
+Let $\rho : G_{\QQ} \to \GL_d(\CC)$ be an irreducible Artin representation with splitting field $L_\rho \subset \CC$, so $\rho$ induces a faithful irreducible representation of $\Gal(L_\rho/\QQ)$. Let $a_\rho := \dim \ker(\rho(c) - I_d)$ and $b_\rho := \dim \ker(\rho(c) + I_d)$ ($a_\rho + b_\rho = d$). Its archimedean Gamma factor is $\Gamma_\rho(s) = \Gamma_{\RR}(s)^{a_\rho}\Gamma_{\RR}(s+1)^{b_\rho}$, where $\Gamma_{\RR}(s) = \pi^{-s/2}\Gamma(s/2)$. Because $\rho(c)$ has eigenvalues in $\{\pm 1\}$, the contragredient $\rho^\vee$ satisfies $a_{\rho^\vee} = a_\rho$ and $b_{\rho^\vee} = b_\rho$, so $\Gamma_{\rho^\vee}(1-s) = \Gamma_\rho(1-s)$.
+
+By Deligne's definition \cite[\S1.3]{Deligne1979}, an integer $m \in \ZZ$ is critical for $L(s,\rho)$ if and only if neither $\Gamma_\rho(s)$ nor $\Gamma_\rho(1-s)$ has a pole at $s = m$. The poles of $\Gamma_{\RR}(s)$ lie at $2\ZZ_{\le 0}$, while those of $\Gamma_{\RR}(s+1)$ lie at $2\ZZ_{\le 0} - 1$. Therefore:
+\begin{itemize}
+  \item If $a_\rho \ge 1$ and $b_\rho \ge 1$, then $\Gamma_\rho(s)$ has poles at $2\ZZ_{\le 0} \cup (2\ZZ_{\le 0}-1) = \ZZ_{\le 0}$, while $\Gamma_\rho(1-s)$ has poles at $\{m \in \ZZ : 1 - m \le 0\} = \ZZ_{\ge 1}$. Their union is all of $\ZZ$, so $L(s,\rho)$ has \emph{no} critical integers.
+  \item If $b_\rho = 0$ (i.e.\ $\rho(c) = +I_d$), then $\Gamma_\rho(s)$ has poles only at $2\ZZ_{\le 0}$ and $\Gamma_\rho(1-s)$ only at $2\ZZ_{\ge 0} + 1$, so every $m \in (2\ZZ_{<0}+1) \cup 2\ZZ_{>0}$ is critical.
+  \item If $a_\rho = 0$ (i.e.\ $\rho(c) = -I_d$), then $\Gamma_\rho(s)$ has poles only at $2\ZZ_{\le 0}-1$ and $\Gamma_\rho(1-s)$ only at $2\ZZ_{>0}$, so every $m \in 2\ZZ_{\le 0} \cup (2\ZZ_{\ge 0}+1)$ is critical.
+\end{itemize}
+Since $\rho$ is irreducible and faithful on $\Gal(L_\rho/\QQ)$: $\rho(c) = +I_d$ holds iff $c|_{L_\rho} = \mathrm{id}$, i.e.\ $L_\rho$ is totally real; and by Schur's lemma, $\rho(c) = -I_d$ holds iff $c|_{L_\rho}$ is nontrivial and central in $\Gal(L_\rho/\QQ)$, i.e.\ $L_\rho$ is CM. This proves the first claim.
+
+For a number field $K$, decompose $\Ind_{G_K}^{G_{\QQ}} \mathbf{1} = \bigoplus_\rho m_\rho \rho$, so $\zeta_K(s) = \prod_\rho L(s,\rho)^{m_\rho}$. The compositum of the splitting fields $L_\rho$ with $m_\rho > 0$ equals the Galois closure $\widetilde{K}$ of $K$, because $\bigcap_{m_\rho > 0} \ker\rho = \ker(\Ind_{G_K}^{G_{\QQ}}\mathbf{1}) = \bigcap_{g \in G_{\QQ}} g G_K g^{-1} = G_{\widetilde{K}}$. If $K$ is totally real or CM, then so is $\widetilde{K}$ and every subfield $L_\rho \subseteq \widetilde{K}$, so every factor $L(s,\rho)$ has critical integers. Conversely, if every $L_\rho$ ($m_\rho > 0$) is totally real or CM, then their compositum $\widetilde{K}$ is totally real or CM, hence its subfield $K \subseteq \widetilde{K}$ is totally real or CM.
+
+\medskip
+\noindent\emph{Part \textup{(2)}.}
+Let $\rho$ be self-dual with $a_\rho = b_\rho = 1$ and Artin conductor $N_\rho$. By Legendre's duplication formula $\Gamma_{\RR}(s)\Gamma_{\RR}(s+1) = 2(2\pi)^{-s}\Gamma(s)$, the completed $L$-function $\Lambda(s,\rho) = 2 A^s \Gamma(s) L(s,\rho)$ ($A := \sqrt{N_\rho}/(2\pi)$) satisfies $\Lambda(s,\rho) = \varepsilon_\rho \Lambda(1-s,\rho)$. Since $L(1,\rho) \neq 0$ (by the nonvanishing of Artin $L$-functions on $\RePart s = 1$, or directly from $\zeta_{K_{23}}(s) = \zeta(s)L(s,\rho)$), $\Lambda(1,\rho)$ is finite and nonzero, so the simple pole of $\Gamma(s)$ at $s = 0$ forces $L(0,\rho) = 0$ and $L'(0,\rho) \neq 0$. Expanding $\frac{\Lambda'(1-u)}{\Lambda(1-u)} = -\frac{\Lambda'(u)}{\Lambda(u)}$ as $u \to 0$ using $\frac{\Gamma'(1)}{\Gamma(1)} = -\gamma$, $\frac{\Gamma'(u)}{\Gamma(u)} = -\frac{1}{u} - \gamma + O(u)$, and $\frac{L'(u,\rho)}{L(u,\rho)} = \frac{1}{u} + \frac{L''(0,\rho)}{2L'(0,\rho)} + O(u)$ gives
+\[
+  \log A - \gamma + \frac{L'(1,\rho)}{L(1,\rho)} = -\log A + \gamma - \frac{L''(0,\rho)}{2L'(0,\rho)},
+\]
+which rearranges to \eqref{eq:second-order}. For the totally real even quadratic character $\chi_8$ of $\QQ(\sqrt{2})$, the functional equation $(8/\pi)^{s/2}\Gamma(s/2)L(s,\chi_8) = (8/\pi)^{(1-s)/2}\Gamma((1-s)/2)L(1-s,\chi_8)$ together with $\frac{\Gamma'(1/2)}{\Gamma(1/2)} = -\gamma - 2\log 2$ similarly gives
+\[
+  \frac{L'(1,\chi_8)}{L(1,\chi_8)} = -\frac{L''(0,\chi_8)}{2L'(0,\chi_8)} + \gamma - \log\frac{4}{\pi},
+\]
+confirming that the identical second-order derivative ratio already appears in $\gamma_{\QQ(\sqrt{2})} = \gamma + L'(1,\chi_8)/L(1,\chi_8)$, yet $\gamma_K$ cancels identically in \eqref{eq:Delta-explicit}.
+\end{proof}
+
+\subsection{Exact algebraic Ramanujan--Lucas evaluation of Maass--Shimura derivatives of \texorpdfstring{$f_{23}$}{f\_23}}
+
+We next give a completely self-contained, elementary algebraic proof of Theorem~\ref{thm:criticality-ms}(3), avoiding any reliance on floating-point approximation or general Shimura algebraicity theorems to establish $Q_m \in \QQ$.
+
+\begin{lemma}[Exact $\Gamma_0(2)$ evaluation at $\tau_1 = \frac{1+\sqrt{-7}}{2}$]
+\label{lem:tau1-exact}
+Let $\tau_1 := \frac{1+\sqrt{-7}}{2}$, and let $E_2^*(z) := E_2(z) - \frac{3}{\pi \ImPart z}$, $E_4(z)$, $E_6(z)$ be the standard normalized Eisenstein series on $\SL_2(\ZZ)$. Then $E_2^*(\tau_1) > 0$,
+\[
+  E_4(\tau_1) = \frac{35}{3}\,E_2^*(\tau_1)^2, \qquad E_6(\tau_1) = 49\,E_2^*(\tau_1)^3, \qquad j(\tau_1) = -3375,
+\]
+and setting $W_{\mathrm{can}} := \frac{1}{3}E_2^*(\tau_1) = \frac{5}{63}\frac{E_6(\tau_1)}{E_4(\tau_1)} > 0$, we have
+\[
+  \left(\frac{E_2^*(\tau_1)}{W_{\mathrm{can}}},\; \frac{E_4(\tau_1)}{W_{\mathrm{can}}^2},\; \frac{E_6(\tau_1)}{W_{\mathrm{can}}^3}\right) = (3,\; 105,\; 1323).
+\]
+Moreover, $W_{\mathrm{can}} = (\omega_1/(2\pi))^2$, where $\omega_1 > 0$ is the real N\'eron period of the minimal elliptic curve $E : y^2 + xy = x^3 - x^2 - 2x - 1$ (which has $c_4(E) = 105$, $c_6(E) = 1323$, $\Delta(E) = -343$, $j(E) = -3375$, and CM by $\OO_{\QQ(\sqrt{-7})}$).
+\end{lemma}
+
+\begin{proof}
+Consider the holomorphic modular form $F_2(z) := 2E_2(2z) - E_2(z) = 2E_2^*(2z) - E_2^*(z) \in M_2(\Gamma_0(2))$. By the standard dimension formula for $\Gamma_0(2)$ ($\dim M_{2k}(\Gamma_0(2)) = \lfloor k/2\rfloor + 1$ for $k \ge 0$; see \cite{Zagier2008}), both $M_4(\Gamma_0(2))$ and $M_6(\Gamma_0(2))$ have dimension $2$, spanned respectively by $\{E_4(z), E_4(2z)\}$ and $\{E_6(z), E_6(2z)\}$. Comparing the $q^0$ and $q^1$ coefficients of $F_2(z) = 1 + 24q + O(q^2)$, $E_4(z) = 1 + 240q + O(q^2)$, and $E_6(z) = 1 - 504q + O(q^2)$ yields the exact identities on $\HH$:
+\begin{equation}
+\label{eq:gamma0-2-ids}
+  F_2(z)^2 = \frac{1}{5}E_4(z) + \frac{4}{5}E_4(2z), \qquad F_2(z)^3 = -\frac{1}{7}E_6(z) + \frac{8}{7}E_6(2z).
+\end{equation}
+Now evaluate \eqref{eq:gamma0-2-ids} at $z_0 := \frac{\tau_1}{2} = \frac{1+\sqrt{-7}}{4}$. One verifies directly that $2z_0 = \tau_1$ and $-\frac{1}{z_0} = \frac{-4}{1+\sqrt{-7}} = \frac{-1+\sqrt{-7}}{2} = \tau_1 - 1$. By $\SL_2(\ZZ)$-modularity of $E_2^*, E_4, E_6$,
+\[
+  E_2^*(z_0) = z_0^{-2}E_2^*(\tau_1), \qquad E_4(z_0) = z_0^{-4}E_4(\tau_1), \qquad E_6(z_0) = z_0^{-6}E_6(\tau_1).
+\]
+In $\QQ(\sqrt{-7})$, $z_0^{-1} = \frac{1-\sqrt{-7}}{2}$, whence $z_0^{-2} = \frac{-3-\sqrt{-7}}{2}$, $z_0^{-4} = \frac{1+3\sqrt{-7}}{2}$, and $z_0^{-6} = \frac{9-5\sqrt{-7}}{2}$. Substituting into \eqref{eq:gamma0-2-ids}:
+\begin{itemize}
+  \item $2 - z_0^{-2} = \frac{7+\sqrt{-7}}{2}$, so $(2 - z_0^{-2})^2 = \frac{7(3+\sqrt{-7})}{2}$, while $4 + z_0^{-4} = \frac{3(3+\sqrt{-7})}{2}$. Cancelling the nonzero factor $\frac{3+\sqrt{-7}}{2}$ gives $7 E_2^*(\tau_1)^2 = \frac{3}{5}E_4(\tau_1)$, i.e.\ $E_4(\tau_1) = \frac{35}{3}E_2^*(\tau_1)^2$.
+  \item $(2 - z_0^{-2})^3 = \frac{7(7+5\sqrt{-7})}{2}$, while $8 - z_0^{-6} = \frac{7+5\sqrt{-7}}{2}$. Cancelling $\frac{7+5\sqrt{-7}}{2}$ gives $7 E_2^*(\tau_1)^3 = \frac{1}{7}E_6(\tau_1)$, i.e.\ $E_6(\tau_1) = 49 E_2^*(\tau_1)^3$.
+\end{itemize}
+For positivity, at $\tau_1 = \frac{1+\sqrt{-7}}{2}$ we have $q_1 = e^{2\pi i \tau_1} = -e^{-\pi\sqrt{7}}$ with $|q_1| < 2.5\times 10^{-4}$, so $|E_2(\tau_1) - 1| \le 24\sum_{n\ge 1} n^2 |q_1|^n < 0.01$ and $\frac{3}{\pi \ImPart\tau_1} = \frac{6}{\pi\sqrt{7}} < 0.73$, giving $E_2^*(\tau_1) > 0.26 > 0$. Setting $W_{\mathrm{can}} := \frac{1}{3}E_2^*(\tau_1) > 0$ yields $E_4(\tau_1) = 105 W_{\mathrm{can}}^2$, $E_6(\tau_1) = 1323 W_{\mathrm{can}}^3$, $W_{\mathrm{can}} = \frac{5}{63}\frac{E_6(\tau_1)}{E_4(\tau_1)}$, and $j(\tau_1) = \frac{1728\cdot 105^3}{105^3 - 1323^2} = -3375$. Finally, the minimal Weierstrass curve $E : y^2 + xy = x^3 - x^2 - 2x - 1$ has invariants $c_4(E) = 105$, $c_6(E) = 1323$, $\Delta(E) = -343$, and period lattice $\omega_1(\ZZ + \ZZ\tau_1)$, so $E_4(\tau_1) = c_4(E)(\omega_1/(2\pi))^4$ and $E_6(\tau_1) = c_6(E)(\omega_1/(2\pi))^6$, giving $W_{\mathrm{can}} = (\omega_1/(2\pi))^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criticality-ms}\textup{(3)}]
+Since $\eta(z)$ has no zeros on $\HH$, $f_{23}(\tau_0) = \eta(\tau_0)\eta(23\tau_0) \neq 0$. Recall that $\theta := q\frac{d}{dq} = \frac{1}{2\pi i}\frac{\partial}{\partial z}$ satisfies $\frac{\theta\eta(z)}{\eta(z)} = \frac{1}{24}E_2(z)$. Applying $\delta_1 = \theta - \frac{1}{4\pi y}$ to $f_{23}(z) = \eta(z)\eta(23z)$ gives
+\[
+  \frac{\delta_1 f_{23}(z)}{f_{23}(z)}
+  = \frac{1}{24}\!\left(E_2(z) + 23 E_2(23z) - \frac{6}{\pi y}\right)
+  = \frac{1}{24}\Bigl(E_2^*(z) + 23 E_2^*(23z)\Bigr) =: h(z),
+\]
+because $23\cdot\frac{3}{\pi(23y)} = \frac{3}{\pi y}$. For any smooth functions $A, B$ of modular weights $k_1, k_2$, $\delta_{k_1+k_2}(AB) = (\delta_{k_1} A) B + A(\delta_{k_2} B)$, so the Maass--Shimura operator $\delta$ acts as a graded derivation on smooth modular forms. By induction on $m \ge 0$, the Leibniz rule applied to $\delta^{m+1} f_{23} = \delta^m(h\cdot f_{23})$ gives
+\begin{equation}
+\label{eq:ms-leibniz}
+  \frac{\delta^{m+1} f_{23}(z)}{f_{23}(z)} = \sum_{k=0}^{m} \binom{m}{k}\,(\delta^k h)(z)\,\frac{\delta^{m-k} f_{23}(z)}{f_{23}(z)}.
+\end{equation}
+Moreover, the Ramanujan differential identities extend directly to the real-analytic weight-graded ring $\QQ[E_2^*, E_4, E_6]$ under $\delta$:
+\begin{equation}
+\label{eq:ramanujan-delta}
+  \delta_2(E_2^*) = \frac{(E_2^*)^2 - E_4}{12}, \qquad
+  \delta_4(E_4) = \frac{E_2^* E_4 - E_6}{3}, \qquad
+  \delta_6(E_6) = \frac{E_2^* E_6 - E_4^2}{2}.
+\end{equation}
+(For $\delta_2(E_2^*)$, note that $\frac{1}{2\pi i}\frac{\partial}{\partial z}(-\frac{3}{\pi y}) = -\frac{3}{4\pi^2 y^2}$, so $\delta_2(E_2^*) = \frac{E_2^2 - E_4}{12} - \frac{3}{4\pi^2 y^2} - \frac{1}{2\pi y}(E_2 - \frac{3}{\pi y}) = \frac{(E_2^*)^2 - E_4}{12}$; the other two identities follow identically from $\theta E_4 = \frac{E_2 E_4 - E_6}{3}$ and $\theta E_6 = \frac{E_2 E_6 - E_4^2}{2}$.) Setting
+\[
+  \alpha_k := \frac{(\delta^k E_2^*)(\tau_1)}{W_{\mathrm{can}}^{k+1}}, \qquad
+  x_k := \frac{(\delta^k E_4)(\tau_1)}{W_{\mathrm{can}}^{k+2}}, \qquad
+  y_k := \frac{(\delta^k E_6)(\tau_1)}{W_{\mathrm{can}}^{k+3}},
+\]
+Lemma~\ref{lem:tau1-exact} supplies the initial values $(\alpha_0, x_0, y_0) = (3, 105, 1323)$, and applying $\delta^k$ to \eqref{eq:ramanujan-delta} via the Leibniz rule determines $(\alpha_k, x_k, y_k) \in \QQ^3$ recursively for all $k \ge 0$:
+\begin{align*}
+  \alpha_{k+1} &= \frac{1}{12}\!\left(\sum_{j=0}^{k}\binom{k}{j}\alpha_j\alpha_{k-j} - x_k\right), \qquad
+  x_{k+1} = \frac{1}{3}\!\left(\sum_{j=0}^{k}\binom{k}{j}\alpha_j x_{k-j} - y_k\right), \\
+  y_{k+1} &= \frac{1}{2}\!\left(\sum_{j=0}^{k}\binom{k}{j}\alpha_j y_{k-j} - \sum_{j=0}^{k}\binom{k}{j}x_j x_{k-j}\right).
+\end{align*}
+
+Now evaluate $(\delta^k h)(\tau_0)$ at $\tau_0 = \frac{-19+\sqrt{-7}}{46}$. Observe two exact modular relations linking $\tau_0$ to $\tau_1 = \frac{1+\sqrt{-7}}{2}$:
+\begin{enumerate}[\rm(a)]
+  \item $23\tau_0 = \frac{-19+\sqrt{-7}}{2} = \tau_1 - 10$. Since $\delta^k(E_2^*(23z)) = 23^k (\delta^k E_2^*)(23z)$ and $\delta^k E_2^*$ is $\ZZ$-periodic, we have $\delta^k(23 E_2^*(23z))\big|_{z=\tau_0} = 23^{k+1}(\delta^k E_2^*)(\tau_1)$.
+  \item For $A = \bigl(\begin{smallmatrix}-5 & -2 \\ -2 & -1\end{smallmatrix}\bigr) \in \SL_2(\ZZ)$, direct arithmetic gives $A\tau_0 = \tau_1$ with automorphy factor
+  \[
+    -2\tau_0 - 1 = -\frac{4+\sqrt{-7}}{23} = -\frac{1}{4-\sqrt{-7}},
+  \]
+  where $\pi := 4 - \sqrt{-7}$ and $\bar{\pi} := 4 + \sqrt{-7}$ satisfy $\pi\bar{\pi} = 23$. Since $\delta^k E_2^*$ transforms with weight $2k+2$ on $\SL_2(\ZZ)$,
+  \[
+    (\delta^k E_2^*)(\tau_0) = (-2\tau_0 - 1)^{-(2k+2)}(\delta^k E_2^*)(\tau_1) = \pi^{2k+2}(\delta^k E_2^*)(\tau_1).
+  \]
+\end{enumerate}
+Dividing $(\delta^k h)(\tau_0) = \frac{1}{24}(\pi^{2k+2} + (\pi\bar{\pi})^{k+1})(\delta^k E_2^*)(\tau_1)$ by $W_{\mathrm{int}}^{k+1} = \pi^{k+1} W_{\mathrm{can}}^{k+1}$ gives
+\[
+  \frac{(\delta^k h)(\tau_0)}{W_{\mathrm{int}}^{k+1}}
+  = \frac{\pi^{k+1} + \bar{\pi}^{k+1}}{24}\,\frac{(\delta^k E_2^*)(\tau_1)}{W_{\mathrm{can}}^{k+1}}
+  = \frac{L_{k+1}\,\alpha_k}{24} \in \QQ,
+\]
+where $L_n := \pi^n + \bar{\pi}^n \in \ZZ$ satisfies $L_0 = 2$, $L_1 = 8$, and $L_n = 8L_{n-1} - 23L_{n-2}$. Dividing \eqref{eq:ms-leibniz} at $z = \tau_0$ by $W_{\mathrm{int}}^{m+1}$ immediately yields the exact rational recurrence \eqref{eq:ram-lucas}, proving $Q_m \in \QQ$ for every $m \ge 0$.
+
+Exact evaluation of \eqref{eq:ram-lucas} in \texttt{verification.py} (and independently cross-checked directly from the $q$-series of $f_{23}$ at $\tau_0$ via the closed operator formula $\delta^m f = \sum_{j=0}^m \binom{m}{j}\frac{m!}{(m-j)!} v^j \theta^{m-j} f$ with $v = -\frac{1}{4\pi y}$, matching $Q_0,\dots,Q_6$ to $< 2\times 10^{-38}$ in pure-Python 55-digit decimal arithmetic and $Q_0,\dots,Q_{21}$ to $< 10^{-114}$ in PARI/GP) certifies all listed integer values and $p$-adic valuations (summarized in Table~\ref{tab:ms-audit}). Since $\sum_{p \text{ inert}} \frac{2\log p}{p^2 - 1} < 2\sum_{n\ge 2}\frac{\log n}{n^2-1} < \infty$, the quadratic supersingular slope $2/(p^2-1)$ cannot supply the divergent $\Theta(\log x)$ local divisibility across inert primes $p \le x$ required by the Alp\"oge--Claude / Axiom Math determinant balance.
+\end{proof}
+
+\begin{remark}[Geometric origin of $Q_m \in \RR$]
+Independently of the Ramanujan--Lucas recurrence, the reality $Q_m = \overline{Q_m}$ is explained geometrically by the anti-holomorphic Atkin--Lehner involution $\iota(z) := \gamma_0(W_{23}(-\bar{z})) = \frac{-23\bar{z}-11}{46\bar{z}+23}$ ($\gamma_0 = \bigl(\begin{smallmatrix}-11 & -1 \\ 23 & 2\end{smallmatrix}\bigr) \in \Gamma_0(23)$), which fixes $\tau_0$. Since $\chi_{-23}(2) = +1$, $f_{23}(W_{23}(z)) = -i\sqrt{23}\,z f_{23}(z)$, and $\delta^m$ commutes with slash actions and $g \mapsto \overline{g(-\bar{z})}$, one obtains $\frac{\delta^m f_{23}(\tau_0)}{f_{23}(\tau_0)} = (\pi/\bar{\pi})^m \overline{\bigl(\frac{\delta^m f_{23}(\tau_0)}{f_{23}(\tau_0)}\bigr)}$, which directly cancels $\overline{W_{\mathrm{int}}} = (\bar{\pi}/\pi) W_{\mathrm{int}}$.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Exact values and $p$-adic valuations of the normalized Maass--Shimura derivatives $Q_m = \frac{(\delta^m f_{23})(\tau_0)}{f_{23}(\tau_0) W_{\mathrm{int}}^m} \in \ZZ$ at $\tau_0 = \frac{-19+\sqrt{-7}}{46}$. Split primes $p \in \{2,11,23\}$ have $v_p(Q_m) = 0$ identically; ramified $p=7$ has $v_7(Q_m) = v_7(m!)$; supersingular inert primes $p \in \{3,5,13,17,19\}$ fail $v_p(Q_m) \ge \lfloor m/p\rfloor$.}
+\label{tab:ms-audit}
+\footnotesize
+\begin{tabular}{@{}rrccccccccc@{}}
+\toprule
+$m$ & Exact integer $Q_m$ (for $m \le 10$) & $v_2$ & $v_3$ & $v_5$ & $v_7$ & $v_{11}$ & $v_{13}$ & $v_{17}$ & $v_{19}$ & $v_{23}$ \\
+\midrule
+$0$  & $1$             & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$1$  & $1$             & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$2$  & $-5$            & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$3$  & $-57$           & $0$ & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+$4$  & $647$           & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$5$  & $-58225$        & $0$ & $0$ & $2$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$6$  & $-26937$        & $0$ & $2$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$7$  & $3300927$       & $0$ & $1$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+$8$  & $152958295$     & $0$ & $\mathbf{0}$  & $1$          & $1$  & $0$ & $0$          & $0$          & $0$          & $0$ \\
+$9$  & $-3966291441$   & $0$ & $6$           & $0$          & $1$  & $0$ & $0$          & $0$          & $0$          & $0$ \\
+$10$ & $95604567975$   & $0$ & $3$           & $2$          & $1$  & $0$ & $0$          & $0$          & $0$          & $0$ \\
+$18$ & (25 digits)     & $0$ & $6$           & $\mathbf{0}$ & $2$  & $0$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & $0$ \\
+$24$ & (35 digits)     & $0$ & $4$           & $\mathbf{0}$ & $3$  & $0$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & $0$ \\
+$49$ & (87 digits)     & $0$ & $10$          & $\mathbf{2}$ & $8$  & $0$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & $0$ \\
+$60$ & (111 digits)    & $0$ & $14$          & $\mathbf{4}$ & $9$  & $0$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & $0$ \\
+$79$ & (155 digits)    & $0$ & $17$          & $\mathbf{6}$ & $12$ & $0$ & $\mathbf{2}$ & $\mathbf{0}$ & $3$          & $0$ \\
+$80$ & (157 digits)    & $0$ & $\mathbf{16}$ & $9$          & $12$ & $0$ & $\mathbf{2}$ & $\mathbf{0}$ & $\mathbf{0}$ & $0$ \\
+$107$& (224 digits)    & $0$ & $\mathbf{24}$ & $10$         & $17$ & $0$ & $\mathbf{2}$ & $\mathbf{2}$ & $\mathbf{1}$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Unconditional \texorpdfstring{$\gamma_K$}{gamma\_K}-Free Two-Cutoff Analytic Reduction}
+\label{sec:reduction}
+% ==============================================================================
+
+Throughout this section, $K$ is an \emph{arbitrary} algebraic number field of degree $n = [K:\QQ]$ and discriminant $D_K$, with no totally real or CM hypothesis. Fix $q_0 \ge 1$ with $16 \mid q_0$ and $\rad(D_K) \mid q_0$, and let $\mathcal{P}_x := \{d \in [x/2, x] : d \text{ prime},\; d \equiv q_0/2 - 1 \pmod{q_0}\}$. By Dirichlet's theorem on primes in arithmetic progressions, $|\mathcal{P}_x| \sim \frac{x}{2\varphi(q_0)\log x}$.
+
+\subsection{Exact reciprocity, Dirichlet series, and integral representations}
+
+\begin{lemma}
+\label{lem:reciprocity-dirichlet}
+For every prime $d \in \mathcal{P}_x$:
+\begin{enumerate}[\rm(a)]
+  \item $d \equiv 7 \pmod 8$, $-d \equiv 1 \pmod 8$ is a fundamental discriminant, the Kronecker character $\chi_{-d}(m) := \left(\frac{-d}{m}\right)$ is primitive of conductor $d$, and for \emph{every} integer $m \ge 1$,
+  \[
+    \chi_{-d}(m) = \left(\frac{m}{d}\right)
+  \]
+  (the Legendre symbol extended multiplicatively to $\ZZ_{\ge 1}$).
+  \item The quadratic field $k_d := \QQ(\sqrt{-d})$ satisfies $K \cap k_d = \QQ$, the compositum $K_d := K k_d$ has degree $2n$ and discriminant $|D_{K_d}| = |D_K|^2 d^n$, and $\zeta_{K_d}(s) = \zeta_K(s)\,L_{K,d}(s)$ where $L_{K,d}(s) := L_K(s, \chi_{-d} \circ \Norm_{K/\QQ})$ is an entire Hecke $L$-function with $L_{K,d}(1) \neq 0$.
+  \item For $\RePart s > 1$, the logarithmic derivative of $L_{K,d}(s)$ has the \emph{exact} Dirichlet series
+  \[
+    -\frac{L'_{K,d}(s)}{L_{K,d}(s)} = \sum_{m=1}^{\infty} a_K(m)\,\chi_{-d}(m)\,m^{-s},
+  \]
+  with no discrepancy at primes dividing $d$ or $D_K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $16 \mid q_0$, $q_0/2 \equiv 0 \pmod 8$, so $d \equiv q_0/2 - 1 \equiv 7 \pmod 8$ and $-d \equiv 1 \pmod 8$. Thus $\chi_{-d}(2) = (\frac{-d}{2}) = +1 = (\frac{2}{d})$. For every odd prime $p \neq d$, quadratic reciprocity gives
+\[
+  \chi_{-d}(p) = \left(\frac{-1}{p}\right)\left(\frac{d}{p}\right)
+  = (-1)^{\frac{p-1}{2}}\cdot (-1)^{\frac{p-1}{2}\cdot\frac{d-1}{2}}\left(\frac{p}{d}\right)
+  = \left(\frac{p}{d}\right)
+\]
+because $(d-1)/2$ is odd. At $p = d$, both sides vanish, so complete multiplicativity gives (a).
+
+For (b), since $\rad(D_K) \mid q_0$ and $\gcd(d, q_0) = 1$, $d \nmid D_K$, so $d$ is unramified in $K$ and ramified in $k_d$. Hence $k_d \not\subset K$, $K \cap k_d = \QQ$, and because $\gcd(D_K, -d) = 1$, standard discriminant composition gives $|D_{K_d}| = |D_K|^2 |-d|^n = |D_K|^2 d^n$. The quadratic abelian extension $K_d/K$ is cut out by the nontrivial Hecke character $\chi_d := \chi_{-d} \circ \Norm_{K/\QQ}$, so $\zeta_{K_d}(s) = \zeta_K(s)L_{K,d}(s)$ with $L_{K,d}(s)$ entire; since both $\zeta_{K_d}(s)$ and $\zeta_K(s)$ have simple poles at $s = 1$, $L_{K,d}(1) \neq 0$.
+
+For (c), at every prime ideal $\mathfrak{p}$ of $K$ lying over $p \neq d$, $\chi_{-d}$ is unramified at $p$, so $\chi_d$ is unramified at $\mathfrak{p}$ with $\chi_d(\mathfrak{p}) = \chi_{-d}(\Norm(\mathfrak{p}))$. At any prime ideal $\mathfrak{p} \mid d$, since $d \nmid D_K$, the completion $K_{\mathfrak{p}}/\QQ_d$ is unramified, so the local norm $\Norm_{K_{\mathfrak{p}}/\QQ_d} : \OO_{K_{\mathfrak{p}}}^\times \to \ZZ_d^\times$ is surjective \cite[Chapter~V, Proposition~1.4]{Neukirch1999}. As $\chi_{-d}$ is nontrivial on $\ZZ_d^\times$, $\chi_d$ is ramified at $\mathfrak{p}$, so its Euler factor at $\mathfrak{p}$ is $1 = (1 - \chi_{-d}(\Norm(\mathfrak{p}))\Norm(\mathfrak{p})^{-s})^{-1}$ (as $d \mid \Norm(\mathfrak{p}) \implies \chi_{-d}(\Norm(\mathfrak{p})) = 0$). Taking logarithmic derivatives yields (c).
+\end{proof}
+
+\begin{lemma}[Exact Stieltjes integral identities]
+\label{lem:integral-rep}
+Let $\Psi_K(t) := \sum_{m \le t} a_K(m)$ and $\Psi_{K,d}(t) := \sum_{m \le t} a_K(m)\chi_{-d}(m)$. Then for every real $y \ge 1$ and every $d \in \mathcal{P}_x$,
+\begin{equation}
+\label{eq:RK-SKd-int}
+  R_K(y) = -\int_{y}^{\infty} \frac{\Psi_K(t) - t}{t^2}\,dt, \qquad
+  S_{K,d}(y) = -\int_{y}^{\infty} \frac{\Psi_{K,d}(t)}{t^2}\,dt.
+\end{equation}
+In particular, for all $1 \le x < Y$,
+\begin{equation}
+\label{eq:SKd-diff}
+  S_{K,d}(Y) - S_{K,d}(x) = \sum_{x < m \le Y} a_K(m)\chi_{-d}(m)\left(\frac{1}{m}-\frac{1}{Y}\right) + \left(\frac{1}{x}-\frac{1}{Y}\right)\sum_{m \le x} a_K(m)\chi_{-d}(m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the classical zero-free region for $\zeta_K(s)$ and $L_{K,d}(s)$, both $\Psi_K(t) - t$ and $\Psi_{K,d}(t)$ are $O_{K,d}(t\,e^{-c\sqrt{\log t}})$ as $t \to \infty$, so both integrals in \eqref{eq:RK-SKd-int} converge absolutely. For $Y > y \ge 1$, summation by parts gives
+\[
+  \sum_{y < m \le Y} \frac{a_K(m)\chi_{-d}(m)}{m} = \frac{\Psi_{K,d}(Y)}{Y} - \frac{\Psi_{K,d}(y)}{y} + \int_{y}^{Y} \frac{\Psi_{K,d}(t)}{t^2}\,dt.
+\]
+Letting $Y \to \infty$ and using $\sum_{m=1}^\infty a_K(m)\chi_{-d}(m)m^{-1} = -L'_{K,d}(1)/L_{K,d}(1)$ (convergent by the prime ideal theorem for $L_{K,d}$) yields
+\[
+  S_{K,d}(y) = -\sum_{m > y} \frac{a_K(m)\chi_{-d}(m)}{m} - \frac{\Psi_{K,d}(y)}{y} = -\int_{y}^{\infty} \frac{\Psi_{K,d}(t)}{t^2}\,dt,
+\]
+with exact cancellation of the boundary term $\Psi_{K,d}(y)/y$. The identical partial summation applied to $\Psi_K(t) - t$ (using $\int_y^Y t^{-1}\,dt = \log(Y/y)$ and $R_K(Y) \to 0$ as $Y \to \infty$, since by Mertens's theorem for $K$ one has $\sum_{m\le Y} a_K(m)(m^{-1}-Y^{-1}) = \log Y - 1 - \gamma_K + o(1)$) yields $R_K(y) = -\int_y^\infty (\Psi_K(t) - t)t^{-2}\,dt$. Finally, \eqref{eq:SKd-diff} is obtained directly by subtracting \eqref{eq:def-SKd} at $x$ from \eqref{eq:def-SKd} at $Y$.
+\end{proof}
+
+\subsection{Siegel-zero exclusion, effective PNT tail, and large-sieve cancellation}
+
+\begin{lemma}[Stark Siegel-zero exclusion and Lagarias--Odlyzko tail]
+\label{lem:lo-tail}
+There exist effective constants $c_1(K), c_2(K), C_1(K) > 0$ depending only on $K$ such that for all sufficiently large $x$, at most \emph{one} prime $d \in \mathcal{P}_x$ can fail the uniform tail bound
+\begin{equation}
+\label{eq:lo-tail}
+  |S_{K,d}(y)| \;\le\; C_1(K)\,e^{-c_2(K)\sqrt{\log y}} \qquad \bigl(\forall\, y \ge Y(x) = \exp((\log x)^3)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Stark's zero-free region \cite[Lemma~8]{Stark1974} (see also \cite{LagariasOdlyzko1977}), there exists an absolute constant $c_0 > 0$ such that for any number field $E$, $\zeta_E(s)$ has at most one zero (which must be real and simple) in the region
+\[
+  \RePart s \;\ge\; 1 - \frac{c_0}{\log\bigl(|D_E|(|t|+2)^{[E:\QQ]}\bigr)}.
+\]
+Suppose two distinct primes $d_1, d_2 \in \mathcal{P}_x$ had real zeros $\beta_1, \beta_2$ of $L_{K,d_1}(s)$ and $L_{K,d_2}(s)$ satisfying $\beta_j \ge 1 - \frac{c_0}{8\log(|D_K| x^{n})}$. Consider the biquadratic compositum $E := K(\sqrt{-d_1}, \sqrt{-d_2})$, which has degree $[E:\QQ] = 4n$ and discriminant $|D_E| = |D_K|^4 (d_1 d_2)^{2n} \le |D_K|^4 x^{4n}$. Its Dedekind zeta function factors as $\zeta_E(s) = \zeta_K(s) L_{K,d_1}(s) L_{K,d_2}(s) L_K(s, \chi_{-d_1}\chi_{-d_2}\circ\Norm_{K/\QQ})$, where all four factors are holomorphic on $(0,1)$, so $\zeta_E(s)$ would have two zeros (counted with multiplicity) in $\RePart s \ge 1 - \frac{c_0}{2\log(|D_E| \cdot 2^{4n})}$, contradicting Stark's theorem for large $x$.
+
+Thus at most one exceptional prime $d_{\mathrm{exc}} \in \mathcal{P}_x$ can have a real zero in this region. For every remaining prime $d \in \mathcal{P}_x \setminus \{d_{\mathrm{exc}}\}$, $\zeta_{K_d}(s)$ has no zero with $\RePart s \ge 1 - \frac{c_3(K)}{\log(x(|t|+2))}$ (since $|D_{K_d}| = |D_K|^2 d^n \le |D_K|^2 x^n$ and $\zeta_K(s)$ has no zero in $1 - \frac{c'(K)}{\log(|t|+2)}$). By the standard explicit formula / Perron contour shift for $\Psi_{K,d}(t) = \Psi_{K_d}(t) - \Psi_K(t)$ (cf.\ \cite[Theorem~1.3]{LagariasOdlyzko1977} and \cite[Theorem~5.13]{IwaniecKowalski2004}), optimizing the truncation height at $\log T \asymp \sqrt{\log t}$ gives, uniformly for all $t \ge \exp(C_0(K)(\log x)^2)$ (where $\log(xT) \asymp \sqrt{\log t}$),
+\[
+  |\Psi_{K,d}(t)| \;\ll_K\; t\,e^{-2c_2(K)\sqrt{\log t}}.
+\]
+For $x$ sufficiently large, $\log Y(x) = (\log x)^3 \ge C_0(K)(\log x)^2$, so Lemma~\ref{lem:integral-rep} yields for every $y \ge Y(x)$,
+\[
+  |S_{K,d}(y)| \;\le\; \int_y^\infty \frac{|\Psi_{K,d}(t)|}{t^2}\,dt \;\ll_K\; \int_y^\infty \frac{e^{-2c_2(K)\sqrt{\log t}}}{t}\,dt \;\ll_K\; e^{-c_2(K)\sqrt{\log y}}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}\textup{(1)}]
+Fix $\eta \in (0, 1/4)$ and put $\varepsilon := \eta/4$. Let $\mathcal{P}_x^{\circ} := \mathcal{P}_x \setminus \{d_{\mathrm{exc}}\}$ be the primes satisfying \eqref{eq:lo-tail}. For every $d \in \mathcal{P}_x^{\circ}$ and $Y = Y(x) = \exp((\log x)^3)$, Lemma~\ref{lem:lo-tail} gives $|S_{K,d}(Y)| \ll_K e^{-c_2(K)(\log x)^{3/2}} \ll_K x^{-1}$, so it suffices to bound $|S_{K,d}(Y) - S_{K,d}(x)|$ in mean square over $d \in \mathcal{P}_x$.
+
+First isolate all prime powers $m = p^k$ with $k \ge 2$ (including all perfect squares, where $(\frac{m}{d}) = +1$ does not oscillate!) as well as $m = 2$ in \eqref{eq:SKd-diff}. Since $0 \le a_K(p^k) \le n\log p$, their total contribution to $|S_{K,d}(Y) - S_{K,d}(x)|$ is bounded deterministically for \emph{every} $d \in \mathcal{P}_x$ by
+\[
+  \frac{n\log 2}{x} + \frac{1}{x}\sum_{\substack{p^k \le x \\ k \ge 2}} n\log p + \sum_{\substack{p^k > x \\ k \ge 2}} \frac{n\log p}{p^k}
+  \;\ll_K\; x^{-1/2}\log x,
+\]
+because $\#\{p^k \le t : k \ge 2\} \ll t^{1/2}/\log t$.
+
+The remaining sum in \eqref{eq:SKd-diff} runs exclusively over \emph{odd primes} $p$ (which are odd and squarefree), with $\chi_{-d}(p) = (\frac{p}{d})$ by Lemma~\ref{lem:reciprocity-dirichlet}(a):
+\[
+  S_{K,d}^{\mathrm{prime}} := \underbrace{\left(\frac{1}{x}-\frac{1}{Y}\right)\sum_{3 \le p \le x} a_K(p)\left(\frac{p}{d}\right)}_{T_0(d)} + \sum_{x < p \le Y} a_K(p)\left(\frac{1}{p}-\frac{1}{Y}\right)\left(\frac{p}{d}\right).
+\]
+Partition $(x, Y]$ into $J = \lceil \log_2(Y/x)\rceil \ll (\log x)^3$ dyadic intervals $I_j := (M_j, \min(2M_j, Y)]$ with $M_j = 2^j x$ ($0 \le j < J$), and denote by $T_j(d)$ the corresponding partial sum over odd primes $p \in I_j$. Note that for every $j$,
+\[
+  \sum_{p \in I_j} \left|a_K(p)\left(\frac{1}{p}-\frac{1}{Y}\right)\right|^2 \;\le\; \sum_{M_j < p \le 2M_j} \frac{n^2(\log p)^2}{p^2} \;\ll_K\; \frac{\log M_j}{M_j},
+\]
+while for $T_0(d)$, $\sum_{3 \le p \le x} |a_K(p)(x^{-1}-Y^{-1})|^2 \ll_K x^{-1}\log x$.
+
+We bound $\sum_{d \in \mathcal{P}_x} |T_j(d)|^2$ in three ranges:
+\begin{enumerate}[\rm(a)]
+  \item \emph{Term $T_0(d)$ ($3 \le p \le x$).} Since both $d \in \mathcal{P}_x \subset [x/2, x]$ and the odd primes $p \le x$ are odd and squarefree, Heath-Brown's quadratic large sieve \cite[Theorem~1]{HeathBrown1995} yields
+  \[
+    \sum_{d \in \mathcal{P}_x} |T_0(d)|^2 \;\ll_\varepsilon\; (x\cdot x)^\varepsilon (x + x) \cdot x^{-1}\log x \;\ll_{K,\varepsilon}\; x^{2\varepsilon}\log x.
+  \]
+  \item \emph{Medium dyadic blocks ($x \le M_j < x^2$; at most $O(\log x)$ blocks).} Again by Heath-Brown's quadratic large sieve \cite[Theorem~1]{HeathBrown1995}, since $M_j \ge x$,
+  \[
+    \sum_{d \in \mathcal{P}_x} |T_j(d)|^2 \;\ll_\varepsilon\; (x\cdot 2M_j)^\varepsilon (x + 2M_j)\frac{\log M_j}{M_j} \;\ll_{K,\varepsilon}\; x^{3\varepsilon}\log x.
+  \]
+  \item \emph{Long dyadic blocks ($x^2 \le M_j < Y$; at most $O((\log x)^3)$ blocks).} Because $\chi_{-d}$ ($d \in \mathcal{P}_x$) are distinct primitive Dirichlet characters of moduli $d \le x$, the classical multiplicative large sieve \cite[Theorem~7.13]{IwaniecKowalski2004} (see also \cite[Theorem~9.7]{MontgomeryVaughan2007}) avoids any $(x M_j)^\varepsilon$ factor and yields, since $x^2 \le M_j$,
+  \[
+    \sum_{d \in \mathcal{P}_x} |T_j(d)|^2 \;\le\; (x^2 + M_j)\sum_{p \in I_j} \left|a_K(p)\left(\frac{1}{p}-\frac{1}{Y}\right)\right|^2 \;\ll_K\; 2M_j\cdot \frac{\log M_j}{M_j} \;\ll_K\; (\log x)^3.
+  \]
+\end{enumerate}
+Applying Cauchy--Schwarz across $T_0$ and all $J \ll (\log x)^3$ dyadic blocks gives
+\begin{align*}
+  \sum_{d \in \mathcal{P}_x} |S_{K,d}^{\mathrm{prime}}|^2
+  &\;\le\; (J+1)\!\left(\sum_{d \in \mathcal{P}_x} |T_0(d)|^2 + \sum_{j=0}^{J-1}\sum_{d \in \mathcal{P}_x} |T_j(d)|^2\right) \\
+  &\;\ll_{K,\varepsilon}\; (\log x)^3\bigl(x^{3\varepsilon}(\log x)^2 + (\log x)^6\bigr) \;\ll_{K,\varepsilon}\; x^{4\varepsilon} = x^{\eta}.
+\end{align*}
+By Chebyshev's inequality, the count of primes $d \in \mathcal{P}_x$ with $|S_{K,d}^{\mathrm{prime}}| > x^{-1/2+\eta}$ is at most
+\[
+  O_{K,\eta}\!\left(\frac{x^\eta}{x^{-1+2\eta}}\right) = O_{K,\eta}(x^{1-\eta}) = o_{K,q_0,\eta}\!\left(\frac{x}{\log x}\right).
+\]
+For every remaining $d \in \mathcal{P}_x^\circ$, we have $|S_{K,d}(x)| \ll_{K,q_0,\eta} x^{-1/2+\eta}$, and directly from \eqref{eq:def-SKd} and Mertens's bound $\sum_{m \le x} a_K(m)/m = \log x + O_K(1)$,
+\[
+  \left|\frac{L'_{K,d}(1)}{L_{K,d}(1)}\right| \;\le\; |S_{K,d}(x)| + \sum_{m \le x} \frac{a_K(m)}{m} \;\ll_{K,q_0,\eta}\; \log x. \qedhere
+\]
+\end{proof}
+
+\subsection{Landau's one-sided Mellin criterion and mixed-signature specializations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}\textup{(2)--(3)}]
+\emph{Part \textup{(2)}.}
+Fix $\varepsilon \in (0, 1/4)$. By hypothesis, for every sufficiently large integer $x \ge x_0(\varepsilon)$, there exist $d \in \mathcal{G}_K(x; \varepsilon/2)$ and $x_1 \ge Y(x) = \exp((\log x)^3)$ with $\Delta_{K,d}(x, x_1) \le x^{-1/2+\varepsilon}$. By \eqref{eq:def-Delta},
+\[
+  R_K(x) = \Delta_{K,d}(x, x_1) + S_{K,d}(x) + R_K(x_1) - S_{K,d}(x_1).
+\]
+By Theorem~\ref{thm:reduction}(1), $|S_{K,d}(x)| \ll_{K,q_0,\varepsilon} x^{-1/2+\varepsilon/2}$ and $|S_{K,d}(x_1)| \ll_{K,q_0,\varepsilon} e^{-c_K(\log x)^{3/2}}$. By the unconditional prime ideal theorem for $K$ and Lemma~\ref{lem:integral-rep}, $|R_K(x_1)| \ll_K e^{-c'_K(\log x)^{3/2}}$. Thus $R_K(x) \le 2 x^{-1/2+\varepsilon}$ for all sufficiently large integers $x$.
+
+To extend from integers to all real $u \ge u_0$, put $x := \lfloor u \rfloor$; since $\sum_{m \le u} a_K(m) = \sum_{m \le x} a_K(m) = O_K(x)$, we have
+\[
+  |R_K(u) - R_K(x)| = \left|\left(\frac{1}{x} - \frac{1}{u}\right)\sum_{m \le x} a_K(m) - \log\frac{u}{x}\right| \;\ll_K\; \frac{1}{x},
+\]
+so $R_K(u) \le 3 u^{-1/2+\varepsilon}$ for all real $u \ge u_0$.
+
+Now apply Landau's theorem \cite{Landau1905} to the nonnegative function $f(u) := 3 u^{-1/2+\varepsilon} - R_K(u) \ge 0$ ($u \ge u_0$). For $\RePart s > 1$, the elementary identity $\int_m^\infty (m^{-1} - u^{-1})u^{-s}\,du = \frac{m^{-s}}{s(s-1)}$ yields
+\[
+  M_K(s) := \int_{1}^{\infty} R_K(u)\,u^{-s}\,du
+  = \frac{1}{s(s-1)}\!\left(-\frac{\zeta_K'(s)}{\zeta_K(s)} - \frac{1}{s-1} + (s-1) + \gamma_K s\right).
+\]
+Since $-\frac{\zeta_K'(s)}{\zeta_K(s)} = \frac{1}{s-1} - \gamma_K + O(s-1)$ near $s = 1$, the bracket vanishes at $s = 1$, cancelling the factor $(s-1)$ in the denominator; hence $M_K(s)$ is holomorphic at $s = 1$. Its only singularities in the half-plane $\RePart s > \frac{1}{2}$ are simple poles at the zeros $\rho$ of $\zeta_K(s)$, with residue $-\frac{\ord_\rho(\zeta_K)}{\rho(\rho-1)}$.
+
+For $\RePart s > 1$, the Mellin transform of $f$ satisfies
+\[
+  F(s) := \int_{u_0}^{\infty} f(u)\,u^{-s}\,du = \frac{3\,u_0^{1/2+\varepsilon-s}}{s - (1/2+\varepsilon)} - M_K(s) + \int_{1}^{u_0} R_K(u)\,u^{-s}\,du.
+\]
+Here $\int_1^{u_0} R_K(u) u^{-s}\,du$ is entire and the first term is holomorphic on $\RePart s > \frac{1}{2}+\varepsilon$. Because $f(u) \ge 0$, Landau's theorem asserts that the abscissa of convergence $\sigma_c$ of $F(s)$ must be a singularity of $F(s)$ on the real axis. Suppose for contradiction that $\sigma_c > \frac{1}{2} + \varepsilon$. Since $F(s)$ is holomorphic on $\RePart s \ge 1$, we must have $\sigma_c = \beta \in (\frac{1}{2}+\varepsilon, 1)$ where $\beta$ is a real zero of $\zeta_K(s)$ of multiplicity $m_\beta \ge 1$. Near $s = \beta$,
+\[
+  -M_K(s) = \frac{m_\beta}{\beta(\beta-1)(s-\beta)} + O(1) = -\frac{m_\beta}{\beta(1-\beta)(s-\beta)} + O(1).
+\]
+Because $\beta \in (\frac{1}{2}, 1)$, we have $\beta(1-\beta) > 0$, so $F(s) \to -\infty$ as $s \to \beta^+$. This contradicts $F(s) = \int_{u_0}^\infty f(u) u^{-s}\,du \ge 0$ for all real $s > \beta$. Therefore $\sigma_c \le \frac{1}{2}+\varepsilon$, so $F(s)$ and $M_K(s)$ are holomorphic on $\RePart s > \frac{1}{2}+\varepsilon$, excluding all zeros of $\zeta_K(s)$ in $\RePart s > \frac{1}{2}+\varepsilon$. Letting $\varepsilon \to 0^+$ and applying the functional equation of $\zeta_K(s)$ completes the proof of ERH for $\zeta_K(s)$.
+
+\medskip
+\noindent\emph{Part \textup{(3)}.}
+In (a), the standard Artin decomposition of an $S_3$-cubic field $K$ with Galois closure $L$ and quadratic discriminant field $F_0 = \QQ(\sqrt{D_K})$ gives $\zeta_K(s) = \zeta(s)L_{F_0}(s,\psi_3)$ and $\zeta_L(s) = \zeta_{F_0}(s)L_{F_0}(s,\psi_3)^2$, where $\psi_3$ is a nontrivial cubic Hecke character of $F_0$ cutting out the cyclic cubic extension $L/F_0$. By the November 2026 ERH for the CM field $F_0$ \cite{AxiomMath2026,Liu2026GRH}, $\Psi_{F_0}(t) - t \ll_{F_0} t^{1/2}(\log t)^2$, so Lemma~\ref{lem:integral-rep} gives $|R_{F_0}(x)| \ll_{F_0} \int_x^\infty t^{-3/2}(\log t)^2\,dt \ll_{F_0} x^{-1/2}(\log x)^2$. Because $\zeta(s)$ and $\zeta_{F_0}(s)$ are zero-free off $\RePart s = 1/2$, ERH holds for $\zeta_K$, $\zeta_L$, and $L_{F_0}(\cdot,\psi_3)$ simultaneously. Sufficiency of \eqref{eq:two-cutoff-hyp} for $L$ is Part~(2); conversely, if ERH holds for $\zeta_L$, then $|R_L(x)| \ll_L x^{-1/2}(\log x)^2$, whence $|\Delta_{L,d}(x,x_1)| \le |R_L(x)| + |S_{L,d}(x)| + |R_L(x_1)| + |S_{L,d}(x_1)| \ll_{L,q_0,\varepsilon} x^{-1/2+\varepsilon/2} \le x^{-1/2+\varepsilon}$ for all large $x$ and any $d \in \mathcal{G}_L(x;\varepsilon/2)$. Finally, for every unramified prime $p \nmid D_K$, $p$ splits into degree-$1$ primes in $L$ if and only if $p$ splits completely in $L$, i.e.\ $p = \mathfrak{p}\bar{\mathfrak{p}}$ splits in $F_0$ and $\psi_3(\mathfrak{p}) = 1$, giving $a_L(p) = 6\log p\cdot \mathbf{1}_{p=\mathfrak{p}\bar{\mathfrak{p}},\,\psi_3(\mathfrak{p})=1}$. When $L$ is the Hilbert class field of $F_0$ (as for $K_{23}$, where $h(-23) = 3$), $\psi_3(\mathfrak{p}) = 1 \iff [\mathfrak{p}] = 1 \in \Cl(F_0)$ (equivalently $4p = x^2 + 23y^2$).
+
+In (b), $\zeta_K(s) = \zeta_k(s)L_k(s,\chi_{K/k})$, where $k$ is totally real, so the November 2026 ERH for $\zeta_k(s)$ \cite{AxiomMath2026,Liu2026GRH} yields $|R_k(x)| \ll_k x^{-1/2}(\log x)^2$, and the identical equivalence reduces ERH for $\zeta_K(s)$ and the mixed-sign Hecke $L$-function $L_k(s,\chi_{K/k})$ to \eqref{eq:two-cutoff-hyp} for $K$.
+\end{proof}
+
+% ==============================================================================
+\section{Concluding Remarks: Exact Target for a Non-CM ERH Breakthrough}
+\label{sec:conclusion}
+% ==============================================================================
+
+Taken together, Theorems~\ref{thm:rigidity}--\ref{thm:reduction} isolate the exact mathematical challenge separating non-CM number fields from the Extended Riemann Hypothesis. On the analytic side, Theorem~\ref{thm:reduction} shows that nothing beyond the single one-sided $\gamma_K$-free two-cutoff inequality $\Delta_{K,d}(x, x_1) \le x^{-1/2+\varepsilon}$ is needed---and for the benchmark non-CM cubic field $K_{23}$ (via its Galois closure $L_{23}$), $\Delta_{L_{23},d}(x,x_1)$ depends, up to $O(x^{-1/2}\log x)$, exclusively on the split-principal primes $4p = x^2 + 23y^2$ that remain inert in $k_d = \QQ(\sqrt{-d})$.
+
+On the arithmetic-geometric side, however, Theorems~\ref{thm:rigidity}--\ref{thm:criticality-ms} rule out every linear-algebraic, trace-form, complexification, and weight-$1$ Maass--Shimura perturbation of the existing elliptic theta-lift paradigm:
+\begin{itemize}
+  \item No positive-definite Hermitian Gram matrix over $k_0$ can transform faithfully under a non-CM Galois group, even via non-unitary $k_0$-linear representations or $M$-valued monomial cocycles (Theorem~\ref{thm:rigidity}).
+  \item No involution-compatible trace form is positive definite (Theorem~\ref{thm:inertia}(1)--(2)), and $i$-complexification destroys the sign flip at inert primes (Theorem~\ref{thm:inertia}(3)).
+  \item Any Galois-equivariant frame preserving diagonal algebraic normalization incurs at least $\frac{1}{2}\log 2$ per complex place in norm inflation or Hadamard defect (Theorem~\ref{thm:fischer}(2)), whereas any rational complexified frame with zero archimedean defect (Theorem~\ref{thm:fischer}(3)) runs straight into the finite-place complexification trap.
+  \item Weight-$1$ Maass--Shimura derivatives at supersingular CM points produce exact rational invariants whose supersingular $p$-adic growth has only a summable quadratic slope $2/(p^2-1)$ rather than the divergent linear $1/(p-1)$ height-$2$ formal-group slope (Theorem~\ref{thm:criticality-ms}(3)).
+\end{itemize}
+Consequently, an unconditional proof of ERH for even a single non-CM field such as $K_{23} = \QQ(\alpha^3-\alpha-1)$ will require a genuinely new arithmetic mechanism---one that either bypasses positive-definite elliptic theta kernels altogether (producing a non-theta family of integral invariants whose height and $\Theta(\log x)$ local divisibility match $\Delta_{L_{23},d}(x,x_1)$ without error in the main term) or extracts exact cancellation of the Fischer--Hadamard defect directly at the level of non-unitary automorphic periods.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -33,8 +33,19 @@ instance instDecidableWalkIsValid {n : ℕ} (D : Fin n → Fin n → Bool)
 abbrev Arc {n : ℕ} (D : Fin n → Fin n → Bool) :=
   {e : Fin n × Fin n // D e.1 e.2 = true}
 
+/-- A computable finite enumeration of the arcs. -/
+instance instFintypeArc {n : ℕ} (D : Fin n → Fin n → Bool) : Fintype (Arc D) := by
+  unfold Arc
+  infer_instance
+
 /-- A signing assigns one of the two signs to every arc. -/
 abbrev Signing {n : ℕ} (D : Fin n → Fin n → Bool) := Arc D → Bool
+
+/-- The finite space of signings is enumerable. -/
+instance instFintypeSigning {n : ℕ} (D : Fin n → Fin n → Bool) :
+    Fintype (Signing D) := by
+  unfold Signing
+  infer_instance
 
 /-- Every Boolean arc assignment encodes a valid ±1 signing. -/
 def IsValidSigning {n : ℕ} {D : Fin n → Fin n → Bool} (_s : Signing D) : Prop := True

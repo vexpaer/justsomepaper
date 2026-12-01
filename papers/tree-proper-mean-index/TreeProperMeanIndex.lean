@@ -171,6 +171,8 @@ theorem validForest_two_edgeSum_eq_length :
           simp only [ColoredTree.rootMean] at hne
           rcases hvalid with ⟨hw_ge1, hm'_ge1, hm'_le2, hsum, hcf'⟩
           have hlen_le : cf'.length ≤ cf'.edgeSum := validForest_length_le_edgeSum hcf'
+          have hm'_eq : m' = 1 := by omega
+          rw [hm'_eq] at hsum
           omega
       simp only [ColoredForest.edgeSum, ColoredForest.length]
       omega

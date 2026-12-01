@@ -10,3 +10,7 @@ Proof: embed A=[[1,s,0],[0,0,0],[0,0,-1]], B=[[qd,0,0],[-s,-d,0],[0,0,0]]. Direc
 Full original TeX and Lean source are retained. The Lean draft has not been independently built or axiom-audited; no verified Lean priority claim. AI-assisted research (Gemini) and scoped review (ChatGPT).
 
 [Original Drive archive](https://drive.google.com/drive/folders/1ROlgXaDYhtyPL0S97roQvO-ZquWeYmqB).
+
+## Lean 4 verification status
+
+The shared [scoped Lean replay](https://github.com/vexpaer/justsomepaper/actions/runs/46648916332/job/142647479746) is now configured for this draft (Lean 4.33.1 / Mathlib). The current build fails at multiple matrix-entry, norm-square, and trace obligations; the three advertised conjecture-disproof declarations still depend on `sorryAx` in Lean's error-recovery output. The source contains no literal `sorry`, but the file is not kernel-verified and no Lean result is claimed.

@@ -9,3 +9,9 @@ Source: [Barry & Kevrekidis (2013), §4.2](https://arxiv.org/abs/1306.1545), [DO
 Gemini reports zero sorry in the algebraic core; no end-to-end Lean proof of the actual equilibrium existence theorem yet. The continuous Cauchy determinant/Hessian identification, boundary compactness, and the spectral-inertia bridge remain paper proofs. CI checks the submitted source, not those missing analytic steps. The sign in the printed complex ODE must be reconciled with the Cartesian field and the equilibrium equation before publication. See [formalization roadmap](FORMALIZATION.md).
 
 [Original Drive archive](https://drive.google.com/drive/folders/16ac_WXAIa0EaZTO4Dks7UrW1V2Ih5Tji).
+
+## Real-model extension (submitted to CI)
+
+The separate [Mathlib project](real-lean/) defines the actual finite-dimensional real equilibrium equations, the universal Conjecture 4.5 proposition, and candidate proof declarations for exact cancellation of pair interactions, zero coordinate sum, conditional uniqueness under force antimonotonicity, and the explicit two-vortex existence/uniqueness case. The latter is a previously known base case, not a novelty claim. Compilation and axiom audit of these new declarations are pending CI. No all-dimensional existence proof is claimed in Lean.
+
+The original LaTeX and Python are preserved; PDF and original ZIP remain in the Drive archive. The workflow produces a versioned source release only after both projects pass.

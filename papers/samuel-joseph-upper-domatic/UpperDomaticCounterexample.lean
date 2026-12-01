@@ -501,7 +501,10 @@ theorem Gstar_clique_le_three : CliqueNumberLe Gstar 3 := by
       ¬ (f = true ∧ h = true) → ¬ (g = true ∧ h = true) →
       (if h then 1 else 0) + ((if g then 1 else 0) + ((if f then 1 else 0) +
       ((if e then 1 else 0) + ((if d then 1 else 0) + ((if c then 1 else 0) +
-      ((if b then 1 else 0) + ((if a then 1 else 0) + 0))))))) ≤ 3 := by decide
+      ((if b then 1 else 0) + ((if a then 1 else 0) + 0))))))) ≤ 3 := by
+    intro a b c d e f g h
+    cases a <;> cases b <;> cases c <;> cases d <;> cases e <;>
+      cases f <;> cases g <;> cases h <;> decide
   simp only [countFin]
   exact cert (S 0) (S 1) (S 2) (S 3) (S 4) (S 5) (S 6) (S 7)
     h02 h03 h13 h14 h24 h56 h57 h67
@@ -691,17 +694,34 @@ theorem countFin_div_eq : ∀ (m r b : Nat), 1 ≤ r →
           have h2 : m / r < b + 1 := Nat.div_lt_of_lt_mul (by
             simpa [Nat.mul_comm] using hhi)
           omega
-      simp only [hdiv, decide_eq_true_eq, hm]
-      split <;> split <;> split <;> (try split) <;> omega
+      change (if m / r = b then 1 else 0) +
+        (if m ≤ b * r then 0 else if m ≤ (b + 1) * r then m - b * r else r) =
+        (if m + 1 ≤ b * r then 0 else if m + 1 ≤ (b + 1) * r then m + 1 - b * r else r)
+      simp only [hdiv, hm]
+      by_cases ha : m < b * r
+      · have h1 : ¬ b * r ≤ m := by omega
+        have h2 : m ≤ b * r := by omega
+        have h3 : m + 1 ≤ b * r := by omega
+        simp [h1, h2, h3]
+      · by_cases hb : m < b * r + r
+        · have h1 : b * r ≤ m := by omega
+          have h2 : ¬ m + 1 ≤ b * r := by omega
+          have h3 : m + 1 ≤ b * r + r := by omega
+          have h4 : m ≤ b * r + r := by omega
+          simp [h1, hb, h2, h3, h4]
+          split <;> omega
+        · have h1 : ¬ m ≤ b * r := by omega
+          have h2 : ¬ m + 1 ≤ b * r := by omega
+          have h3 : ¬ m + 1 ≤ b * r + r := by omega
+          simp [hb, h1, h2, h3]
+          split <;> omega
 
 theorem countFin_bag_eq (r : Nat) (hr : 1 ≤ r) (b : Fin 10) :
     countFin (10 * r) (fun v => decide (vBagId r hr v = b)) = r := by
   have heq :
       countFin (10 * r) (fun v => decide (vBagId r hr v = b)) =
       countFin (10 * r) (fun v => decide (v.val / r = b.val)) := by
-    congr 1
-    funext v
-    simp [vBagId, Fin.ext_iff]
+    rfl
   rw [heq, countFin_div_eq (10 * r) r b.val hr]
   have hb := b.isLt
   have hlo : b.val * r < 10 * r := Nat.mul_lt_mul_of_pos_right hb (by omega)
@@ -789,6 +809,7 @@ theorem Gfam_clique_le_4r (r : Nat) (hr : 1 ≤ r) : CliqueNumberLe (Gfam r) (4 
           · exact False.elim (hno ⟨v, hSv, hvb⟩)
           · simp only [Bool.true_and, decide_eq_false hvb]
       have hz := countFin_eq_zero_of_all_false hall
+      change c b = 0 at hz
       omega
     rcases hex b1 hp1 with ⟨u, hSu, hub1⟩
     rcases hex b2 hp2 with ⟨v, hSv, hvb2⟩
@@ -812,17 +833,16 @@ theorem Gfam_clique_le_4r (r : Nat) (hr : 1 ≤ r) : CliqueNumberLe (Gfam r) (4 
     have hsame : vSide r u = vSide r v := by omega
     simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hsame, bne_self_eq_false,
       hbu_bag, hbv_bag, hc5, Bool.not_true] at hadj
-    cases hadj
-  have h01 := hnoPair ⟨0, by omega⟩ ⟨1, by omega⟩ (by decide) (by decide)
-  have h12 := hnoPair ⟨1, by omega⟩ ⟨2, by omega⟩ (by decide) (by decide)
-  have h23 := hnoPair ⟨2, by omega⟩ ⟨3, by omega⟩ (by decide) (by decide)
-  have h34 := hnoPair ⟨3, by omega⟩ ⟨4, by omega⟩ (by decide) (by decide)
-  have h40 := hnoPair ⟨4, by omega⟩ ⟨0, by omega⟩ (by decide) (by decide)
-  have h56 := hnoPair ⟨5, by omega⟩ ⟨6, by omega⟩ (by decide) (by decide)
-  have h67 := hnoPair ⟨6, by omega⟩ ⟨7, by omega⟩ (by decide) (by decide)
-  have h78 := hnoPair ⟨7, by omega⟩ ⟨8, by omega⟩ (by decide) (by decide)
-  have h89 := hnoPair ⟨8, by omega⟩ ⟨9, by omega⟩ (by decide) (by decide)
-  have h95 := hnoPair ⟨9, by omega⟩ ⟨5, by omega⟩ (by decide) (by decide)
+  have h01 := hnoPair (0 : Fin 10) (1 : Fin 10) (by decide) (by decide)
+  have h12 := hnoPair (1 : Fin 10) (2 : Fin 10) (by decide) (by decide)
+  have h23 := hnoPair (2 : Fin 10) (3 : Fin 10) (by decide) (by decide)
+  have h34 := hnoPair (3 : Fin 10) (4 : Fin 10) (by decide) (by decide)
+  have h40 := hnoPair (4 : Fin 10) (0 : Fin 10) (by decide) (by decide)
+  have h56 := hnoPair (5 : Fin 10) (6 : Fin 10) (by decide) (by decide)
+  have h67 := hnoPair (6 : Fin 10) (7 : Fin 10) (by decide) (by decide)
+  have h78 := hnoPair (7 : Fin 10) (8 : Fin 10) (by decide) (by decide)
+  have h89 := hnoPair (8 : Fin 10) (9 : Fin 10) (by decide) (by decide)
+  have h95 := hnoPair (9 : Fin 10) (5 : Fin 10) (by decide) (by decide)
   have l0 := hc_le ⟨0, by omega⟩; have l1 := hc_le ⟨1, by omega⟩
   have l2 := hc_le ⟨2, by omega⟩; have l3 := hc_le ⟨3, by omega⟩
   have l4 := hc_le ⟨4, by omega⟩; have l5 := hc_le ⟨5, by omega⟩
@@ -860,7 +880,7 @@ theorem rectPack_Q (m r : Nat) (hr : 1 ≤ r) (q : Fin m) (i : Fin r) :
   have h1 : q.val ≤ (q.val * r + i.val) / r :=
     (Nat.le_div_iff_mul_le (by omega)).mpr (by omega)
   have h2 : (q.val * r + i.val) / r < q.val + 1 :=
-    Nat.div_lt_of_lt_mul (by rw [Nat.add_mul, Nat.one_mul]; omega)
+    Nat.div_lt_of_lt_mul (by rw [Nat.mul_add, Nat.mul_one, Nat.mul_comm r q.val]; omega)
   omega
 
 theorem rectPack_I (m r : Nat) (hr : 1 ≤ r) (q : Fin m) (i : Fin r) :
@@ -1052,8 +1072,37 @@ theorem Gfam_regular (r : Nat) (hr : 1 ≤ r) (u : Fin (10 * r)) :
   have hq := q.isLt
   have hcases : q.val = 0 ∨ q.val = 1 ∨ q.val = 2 ∨ q.val = 3 ∨ q.val = 4 ∨
       q.val = 5 ∨ q.val = 6 ∨ q.val = 7 ∨ q.val = 8 ∨ q.val = 9 := by omega
-  rcases hcases with h | h | h | h | h | h | h | h | h | h <;>
-    simp [sumFin, Fin.ext_iff, h, c5Adj] <;> omega
+  rcases hcases with h | h | h | h | h | h | h | h | h | h
+  · have hq' : q = (0 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (1 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (2 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (3 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (4 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (5 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (6 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (7 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (8 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
+  · have hq' : q = (9 : Fin 10) := Fin.ext h
+    rw [hq']
+    simp (config := { decide := true }) [sumFin, c5Adj] <;> omega
 
 
 /-- Theorem 2 (Infinite Regular `G_{3,2}`-Free Family with Unbounded Linear Deficit):

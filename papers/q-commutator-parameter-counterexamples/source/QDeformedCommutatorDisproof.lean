@@ -323,15 +323,19 @@ lemma frobNormSq_qCommutator_matA_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
         by_cases hj0 : j = i0 hn
         · subst hj0
           simp [i0, i1, h01]
-          push_cast
-          rw [Complex.normSq_ofReal]
-          ring_nf
+          have hnorm : Complex.normSq
+              (↑q * (1 - ↑q) * ↑d - ↑s ^ 2) =
+                (q * (1 - q) * d - s ^ 2) ^ 2 := by
+            convert Complex.normSq_ofReal (q * (1 - q) * d - s ^ 2) using 1 <;>
+              push_cast <;> ring
+          exact hnorm
         · by_cases hj1 : j = i1 hn
           · subst hj1
             simp [i0, i1, hj0, h01]
-            push_cast
-            rw [Complex.normSq_ofReal]
-            ring_nf
+            have hnorm : Complex.normSq (-↑q ^ 2 + -1) = (-(q ^ 2) - 1) ^ 2 := by
+              convert Complex.normSq_ofReal (-(q ^ 2) - 1) using 1 <;> push_cast <;> ring
+            rw [hnorm]
+            ring
           · simp [hj0, hj1, h01]
       simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp [h01]
@@ -346,15 +350,11 @@ lemma frobNormSq_qCommutator_matA_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
           by_cases hj0 : j = i0 hn
           · subst hj0
             simp [i0, i1, hi0, h01]
-            push_cast
-            rw [Complex.normSq_ofReal]
-            ring_nf
+            ring
           · by_cases hj1 : j = i1 hn
             · subst hj1
               simp [i0, i1, hi0, h01]
-              push_cast
-              rw [Complex.normSq_ofReal]
-              ring_nf
+              ring
             · simp [hi0, hj0, hj1]
         simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
         simp [hi0]
@@ -455,14 +455,10 @@ lemma frobNormSq_matADiag (n : ℕ) (hn : 3 ≤ n) :
       by_cases hji : j = i
       · subst hji
         by_cases hi0 : j = i0 hn
-        · simp [matADiag, hi0]
-          push_cast
-          rw [Complex.normSq_ofReal]
-          ring_nf
-        · simp [matADiag, hi0]
-          push_cast
-          rw [Complex.normSq_ofReal]
-          ring_nf
+        · simp [matADiag, hi0, Complex.normSq_ofReal]
+          ring
+        · simp [matADiag, hi0, Complex.normSq_ofReal]
+          ring
       · simp [matADiag, Ne.symm hji]
     simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     by_cases hi0 : i = i0 hn <;> simp [hi0]
@@ -554,7 +550,7 @@ theorem disprove_conjecture2 (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq : q < 0) :
     have hprod : g n * (1 - q) ^ 2 * ((n : ℝ) * ((n : ℝ) - 1)) * 1 =
         ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 := by
       unfold g
-      field_simp [hden] <;> ring_nf
+      field_simp [hden] <;> ring
     rw [hprod]
     have hdiff : (1 - q) ^ 2 * ((n : ℝ) - 1) ^ 2 - ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 =
         ((n : ℝ) - 2) * (1 - q) ^ 2 := by ring
@@ -600,7 +596,7 @@ lemma card_ge3 (n : ℕ) (hn : 4 ≤ n) :
       ext i
       have hi := i.isLt
       simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-      exact Nat.lt_or_ge _ _
+      omega
     rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ, Fintype.card_fin]
   omega
 
@@ -625,7 +621,7 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     · subst hi0; simp [i0, h01]
     · by_cases hi1 : i = i1 (by omega)
       · subst hi1
-        simp [matBTraceless, i0, i1, hi0, h01]
+        simp [matBTraceless, i0, i1, hi0, Ne.symm h01]
       · by_cases hi3 : 3 ≤ i.val <;> simp [matBTraceless, hi0, hi1, hi3]
   simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
@@ -705,9 +701,21 @@ lemma qCommutator_matA_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     by_cases hk3 : 3 ≤ k.val
     · have hA : matA n (by omega) s i k = 0 := by
         simp only [matA, Matrix.of_apply]
-        have hk0 : k ≠ i0 (by omega) := by intro h; subst h; simp [i0] at hk3
-        have hk1 : k ≠ i1 (by omega) := by intro h; subst h; simp [i1] at hk3
-        have hk2 : k ≠ i2 (by omega) := by intro h; subst h; simp [i2] at hk3
+        have hk0 : k ≠ i0 (by omega) := by
+          intro h
+          have hv := congrArg Fin.val h
+          simp [i0] at hv
+          omega
+        have hk1 : k ≠ i1 (by omega) := by
+          intro h
+          have hv := congrArg Fin.val h
+          simp [i1] at hv
+          omega
+        have hk2 : k ≠ i2 (by omega) := by
+          intro h
+          have hv := congrArg Fin.val h
+          simp [i2] at hv
+          omega
         simp [hk0, hk1, hk2]
       simp [hA]
     · congr 1; simp [matBTraceless, matB, hk3]
@@ -716,8 +724,16 @@ lemma qCommutator_matA_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     by_cases hk3 : 3 ≤ k.val
     · have hA : matA n (by omega) s k j = 0 := by
         simp only [matA, Matrix.of_apply]
-        have hk0 : k ≠ i0 (by omega) := by intro h; subst h; simp [i0] at hk3
-        have hk2 : k ≠ i2 (by omega) := by intro h; subst h; simp [i2] at hk3
+        have hk0 : k ≠ i0 (by omega) := by
+          intro h
+          have hv := congrArg Fin.val h
+          simp [i0] at hv
+          omega
+        have hk2 : k ≠ i2 (by omega) := by
+          intro h
+          have hv := congrArg Fin.val h
+          simp [i2] at hv
+          omega
         simp [hk0, hk2]
       simp [hA]
     · by_cases hi3 : 3 ≤ i.val

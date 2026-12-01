@@ -14,6 +14,8 @@ Lean 4 formal proof artifacts by Vexpaer & many AI for results with prior mathem
 | [Mizzi unstable asymmetric graph cycles](mizzi-unstable-asymmetric-graph-cycles/) | Mizzi's revised unstable-asymmetric C_k and C_{2k} conjecture, with a vertex-disjoint strengthening | Provisional; no earlier equivalent Lean proof identified in the 2026-12-01 review | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mizzi-unstable-asymmetric-graph-cycles-lean.yml) |
 | [Rivera kth-roots parity (Conjecture 1.4)](rivera-kth-roots-parity/) | Rivera's 2026 Conjecture 1.4, as a specialization of Krattenthaler–Müller 2015 Corollary 4 | Provisional; no earlier equivalent Lean proof identified in the 2026-12-01 review | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/rivera-kth-roots-parity-lean.yml) |
 
+| [Bartier et al. Question 4.1](bartier-deterministic-zombies-pendant/) | Single-pendant strict decrease, explicit 10-vertex base graph; prior 59-vertex counterexample | Provisional; no earlier equivalent Lean proof identified in 2026-12-01 search | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/bartier-deterministic-zombies-pendant-lean.yml) · [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/bartier-deterministic-zombies-pendant-v1.0.0) |
+
 [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml)
 
 ## Previously published formalizations (priority not established)

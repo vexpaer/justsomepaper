@@ -1132,7 +1132,7 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       rw [hs, hi0, add_zero]
       have h1' : ¬ (a + r + 1 ≤ a) := by omega
       have h2' : ¬ (a + r + 1 ≤ a + r) := by omega
-      simp only [h1', h2']
+      simp only [h1', h2', if_false]
     · have h1 : ¬ (a + r + 1 + i.val ≤ a) := by omega
       have h2 : ¬ (a + r + 1 + i.val ≤ a + r) := by omega
       have h3 : a + r + 1 + i.val ≠ a + r + 1 := by omega
@@ -1349,6 +1349,7 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
           rw [hsum, pathSign_n_eq_cycleSign', cycleSign_sAlt hn]
         simp only [pow_zero, one_mul] at h
         rw [hpath] at h
+        norm_num at h
         have hult : u.val + 1 < n := by
           rcases hodd with ⟨r, hr⟩
           omega
@@ -1388,6 +1389,7 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
                 pathSign hn0 (sAlt n) (shiftVertex hn0 u 1) n := by
             rw [show n + 1 = 1 + n by omega, pathSign_add]
           rw [hpath_add, pathSign_n_eq_cycleSign', cycleSign_sAlt hn] at h
+          ring_nf at h
           simpa only [w₂, Walk.sign_castEndLength] using h
         rw [hs1, hs2]
         have hne := pathSign_ne_zero hn0 hvalid u 1

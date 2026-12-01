@@ -116,24 +116,24 @@ theorem energy_continuousOn (n : ℕ) :
   unfold energy
   apply ContinuousOn.add
   · apply continuousOn_const.mul
-    apply continuousOn_finsetSum
-    intro i hi
-    apply continuousOn_finsetSum
-    intro j hj
-    by_cases h : i = j
-    · subst j
-      simp only [pairEnergy_self]
-      exact continuousOn_const
-    · unfold pairEnergy
-      apply continuousOn_const.mul
-      apply ContinuousOn.log
-      · exact ((continuous_apply j).sub (continuous_apply i)).continuousOn
-      · intro x hx
-        exact sub_ne_zero.mpr (fun he => h ((hx : StrictMono x).injective he).symm)
+    exact continuousOn_finsetSum Finset.univ (f := fun i x => ∑ j, pairEnergy x i j) (by
+      intro i hi
+      apply continuousOn_finsetSum Finset.univ (f := fun j x => pairEnergy x i j)
+      intro j hj
+      by_cases h : i = j
+      · subst j
+        simp only [pairEnergy_self]
+        exact continuousOn_const
+      · unfold pairEnergy
+        apply continuousOn_const.mul
+        apply ContinuousOn.log
+        · exact ((continuous_apply j).sub (continuous_apply i)).continuousOn
+        · intro x hx
+          exact sub_ne_zero.mpr (fun he => h ((hx : StrictMono x).injective he).symm))
   · apply continuousOn_const.mul
-    apply continuousOn_finsetSum
-    intro i hi
-    exact ((continuous_apply i).pow 2).continuousOn
+    exact continuousOn_finsetSum Finset.univ (f := fun i x => (x i)^2) (by
+      intro i hi
+      exact ((continuous_apply i).pow 2).continuousOn)
 
 def separatedBox (n : ℕ) (R d : ℝ) : Set (Fin n → ℝ) :=
   (Set.pi Set.univ (fun _ => Set.Icc (-R) R)) ∩
@@ -179,6 +179,7 @@ theorem energy_global_min (n : ℕ) :
   let x0 : Fin (n+2) → ℝ := fun i => i.val
   have hx0 : StrictMono x0 := by
     intro i j hij
+    change (i.val : ℝ) < (j.val : ℝ)
     exact_mod_cast (show i.val < j.val from hij)
   let M := energy x0
   let K := separatedBox (n+2) (radius n M) (minGap n M)
@@ -196,7 +197,7 @@ theorem energy_global_min (n : ℕ) :
 
 /-- A global chamber minimum is a local minimum along every line, hence an equilibrium. -/
 theorem equilibrium_of_global_min {n : ℕ} (x : Fin n → ℝ) (hx : StrictMono x)
-    (hmin : ∀ y, StrictMono y → energy x ≤ energy y) :
+    (hmin : ∀ y : Fin n → ℝ, StrictMono y → energy x ≤ energy y) :
     Equilibrium x := by
   apply equilibrium_of_line_minimum x hx
   intro v

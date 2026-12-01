@@ -186,7 +186,7 @@ private lemma rpow_two_thm14_bound :
 
 /-- Witness vector for Conjecture 3.1 & Lemma 3.1 of length `n ≥ 6`:
     `(1, ..., 1, 1/2, 1/4, 1/8, 1/16, 1/512)`. -/
-def witness31 (n : ℕ) (i : Fin n) : ℝ :=
+noncomputable def witness31 (n : ℕ) (i : Fin n) : ℝ :=
   if i.val + 5 = n then 1 / 2
   else if i.val + 4 = n then 1 / 4
   else if i.val + 3 = n then 1 / 8
@@ -435,7 +435,7 @@ theorem disproof_conjecture_3_1_all (n : ℕ) (hn6 : 6 ≤ n) :
 
 
 /-- Witness vector for Conjecture 3.2 of length `n ≥ 3`: `(1, ..., 1, 1/2, 1/4)`. -/
-def witness32 (n : ℕ) (i : Fin n) : ℝ :=
+noncomputable def witness32 (n : ℕ) (i : Fin n) : ℝ :=
   if i.val + 2 = n then 1 / 2
   else if i.val + 1 = n then 1 / 4
   else 1
@@ -600,7 +600,7 @@ private lemma exp3_dominates (n : ℕ) (hn : 2 ≤ n) :
 
 
 /-- Witness vector for Conjecture 3.3 of length `n ≥ 2`: `(3⁻¹, 3⁻(n+6), ..., 3⁻(n+6))`. -/
-def witness33 (n : ℕ) (i : Fin n) : ℝ :=
+noncomputable def witness33 (n : ℕ) (i : Fin n) : ℝ :=
   if i.val = 0 then (3 : ℝ)⁻¹ else ((3 : ℝ) ^ (n + 6))⁻¹
 
 
@@ -748,7 +748,7 @@ private lemma exp2_dominates (n : ℕ) (hn : 4 ≤ n) :
 
 
 /-- Witness vector for Theorem 1.4 (`r = 1`) of length `n ≥ 4`: `(2⁻¹, 2⁻(n+5), ..., 2⁻(n+5))`. -/
-def witness14 (n : ℕ) (i : Fin n) : ℝ :=
+noncomputable def witness14 (n : ℕ) (i : Fin n) : ℝ :=
   if i.val = 0 then (2 : ℝ)⁻¹ else ((2 : ℝ) ^ (n + 5))⁻¹
 
 

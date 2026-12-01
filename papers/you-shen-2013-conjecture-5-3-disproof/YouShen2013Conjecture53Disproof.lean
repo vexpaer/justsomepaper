@@ -205,7 +205,10 @@ def twoLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a b c : ℕ) :
       rw [hsucc, hsub, show shiftVertex hn u 1 = nextVertex hn u from by
         rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]]
       exact Dn_step hn u
-    · omega
+    · have hb : b = 0 := by omega
+      subst b
+      rw [shiftVertex_zero]
+      exact Dn_loop u
     · omega
     · have hsub : i.val + 1 - a = (i.val - a) + 1 := by omega
       rw [hcast, hsucc, hsub, shiftVertex_succ]
@@ -402,7 +405,7 @@ lemma vertices_val_mod_eq {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
         have hnotmem : i₀ ∉ Finset.univ.filter (fun i : Fin k =>
             i.val < m ∧ w.vertices i.succ ≠ w.vertices i.castSucc) := by
           simp [i₀]
-        rw [hfilt, Finset.card_insert_of_not_mem hnotmem, hstep, ih']
+        rw [hfilt, Finset.card_insert_of_notMem hnotmem, hstep, ih']
         rw [Nat.mod_add_mod, add_assoc]
 
 
@@ -503,6 +506,9 @@ lemma twoLoopWalk_not_mem_loop_left {n : ℕ} (hn : 2 ≤ n) (u : Fin n) (b c : 
   have h1 := congrArg Prod.fst hi
   have h2 := congrArg Prod.snd hi
   dsimp only [twoLoopWalk] at h1 h2
+  have hcast : i.castSucc.val = i.val := rfl
+  have hsucc : i.succ.val = i.val + 1 := by simp
+  simp only [hcast, hsucc] at h1 h2
   split_ifs at h1 h2 with c1 c2 c3 c4 c5 c6
   · omega
   · have : shiftVertex hn0 u 1 = u := by
@@ -544,6 +550,9 @@ lemma twoLoopWalk_cycle_not_mem_loop {n : ℕ} (hn : 2 ≤ n) (u : Fin n) :
   have h1 := congrArg Prod.fst hi
   have h2 := congrArg Prod.snd hi
   dsimp only [twoLoopWalk] at h1 h2
+  have hcast : i.castSucc.val = i.val := rfl
+  have hsucc : i.succ.val = i.val + 1 := by simp
+  simp only [hcast, hsucc] at h1 h2
   split_ifs at h1 h2 with c1 c2 c3 c4 c5 c6
   · omega
   · have hi0 : i.val = 0 := by omega
@@ -599,8 +608,10 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
   · have hd_pos : 0 < d := Nat.pos_of_ne_zero hd0
     have hlen1 : (n - d) + d + 0 = n := by omega
     have hlen2 : 0 + d + (n - d) = n := by omega
-    let w₁ : Walk (Dn n) u v n := hlen1 ▸ hv_eq ▸ twoLoopWalk hn0 u (n - d) d 0
-    let w₂ : Walk (Dn n) u v n := hlen2 ▸ hv_eq ▸ twoLoopWalk hn0 u 0 d (n - d)
+    let w₁ : Walk (Dn n) u v n := by
+      simpa only [hlen1, hv_eq] using twoLoopWalk hn0 u (n - d) d 0
+    let w₂ : Walk (Dn n) u v n := by
+      simpa only [hlen2, hv_eq] using twoLoopWalk hn0 u 0 d (n - d)
     refine ⟨w₁, w₂, ?_⟩
     intro heq
     have hmem : (u, u) ∈ w₁.edgeMultiset := by

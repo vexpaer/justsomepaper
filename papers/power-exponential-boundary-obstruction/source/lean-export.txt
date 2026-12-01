@@ -672,7 +672,11 @@ theorem disproof_conjecture_3_3_all (n : ℕ) (hn : 2 ≤ n) :
         exact_mod_cast exp3_dominates n hn
       have h3m_pos : (0 : ℝ) < (3 : ℝ) ^ m := by positivity
       have hdiv : ((1 + (n - 1) * m : ℕ) : ℝ) * (2 * ((3 : ℝ) ^ m)⁻¹) ≤ 1 / 48 := by
-        rw [div_le_iff₀ h3m_pos]
+        have hrewrite :
+            ((1 + (n - 1) * m : ℕ) : ℝ) * (2 * ((3 : ℝ) ^ m)⁻¹) =
+              (((1 + (n - 1) * m : ℕ) : ℝ) * 2) / (3 : ℝ) ^ m := by
+          field_simp
+        rw [hrewrite, div_le_iff₀ h3m_pos]
         have hscaled := mul_le_mul_of_nonneg_right hdom (by norm_num : (0 : ℝ) ≤ 1 / 48)
         nlinarith [hscaled]
       linarith

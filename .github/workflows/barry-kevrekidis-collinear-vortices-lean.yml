@@ -41,7 +41,7 @@ jobs:
           lake update
           lake exe cache get
           lake build
-          printf 'import Reflection\nimport Boundary\n#print axioms BarryKevrekidis.RealModel.sum_force_zero\n#print axioms BarryKevrekidis.RealModel.equilibrium_centered\n#print axioms BarryKevrekidis.RealModel.equilibrium_unique_of_antimonotone\n#print axioms BarryKevrekidis.RealModel.dipole_existsUnique\n#print axioms BarryKevrekidis.RealModel.force_reflect\n#print axioms BarryKevrekidis.RealModel.equilibrium_symmetric_of_unique\n#print axioms BarryKevrekidis.RealModel.conjecture45_of_uniqueEquilibria\n#print axioms BarryKevrekidis.Boundary.logPotential_gap_lower\n' | lake env lean --stdin | tee axioms.txt
+          printf 'import Energy\n#print axioms BarryKevrekidis.RealModel.sum_force_zero\n#print axioms BarryKevrekidis.RealModel.equilibrium_centered\n#print axioms BarryKevrekidis.RealModel.equilibrium_unique_of_antimonotone\n#print axioms BarryKevrekidis.RealModel.dipole_existsUnique\n#print axioms BarryKevrekidis.RealModel.force_reflect\n#print axioms BarryKevrekidis.RealModel.equilibrium_symmetric_of_unique\n#print axioms BarryKevrekidis.RealModel.conjecture45_of_uniqueEquilibria\n#print axioms BarryKevrekidis.Boundary.logPotential_gap_lower\n#print axioms BarryKevrekidis.RealModel.energy_line_deriv\n#print axioms BarryKevrekidis.RealModel.equilibrium_of_line_minimum\n' | lake env lean --stdin | tee axioms.txt
           if grep -E 'sorryAx' axioms.txt; then exit 1; fi
   publish:
     needs: [verify, real_model]

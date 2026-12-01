@@ -18,7 +18,7 @@ theorem row_lower (k : ℕ) (y : ℕ → ℝ) (B : ℝ) (hB : 0 ≤ B)
     (hm : ∀ i j, i ≤ j → j < k → y i ≤ y j)
     (hb : ∀ i, i < k → y i ≤ B) : -B ≤ row k y := by
   induction k using Nat.strong_induction_on generalizing y with
-  | h k ih =>
+  | ind k ih =>
     cases k with
     | zero => simpa [row] using neg_nonpos.mpr hB
     | succ k =>

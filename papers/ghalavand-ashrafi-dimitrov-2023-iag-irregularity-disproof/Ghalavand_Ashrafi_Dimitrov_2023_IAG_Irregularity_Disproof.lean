@@ -129,7 +129,6 @@ lemma pineapple_degree_zero (n k : ℕ) (hn : 1 ≤ n) :
     rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
     simp only [Finset.mem_filter, Finset.mem_univ, Finset.mem_erase, true_and]
-    change ((pineapple n k).Adj z u) ↔ u ≠ z
     simp [pineapple, z, ne_comm]
   rw [SimpleGraph.degree, hnb, Finset.card_erase_of_mem (Finset.mem_univ z),
       Finset.card_univ, Fintype.card_fin]
@@ -551,7 +550,7 @@ theorem disproof_conjecture1_all_ge_15 (n : ℕ) (hn : 15 ≤ n) :
   have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast (show 0 < m by omega)
   have h17_lt : (7 : ℝ) ^ 7 < (1 + (21 : ℝ) / (17 : ℝ)) ^ 17 := by norm_num
   have hmono : (1 + (21 : ℝ) / (17 : ℝ)) ^ 17 ≤ (1 + (21 : ℝ) / (m : ℝ)) ^ m :=
-    one_add_div_pow_le_of_le (by norm_num) (by omega) hm17
+    one_add_div_pow_le_of_le (by norm_num) (by exact_mod_cast hm17) hm17
   have hbase_gt : (1 : ℝ) < 1 + (21 : ℝ) / (m : ℝ) := by
     have : (0 : ℝ) < 21 / (m : ℝ) := by positivity
     linarith
@@ -566,7 +565,7 @@ theorem disproof_conjecture1_all_ge_15 (n : ℕ) (hn : 15 ≤ n) :
   have hrew : 1 + (21 : ℝ) / (m : ℝ) = (2 * ((n : ℝ) + 20)) / (2 * ((n : ℝ) - 1)) := by
     rw [hn_eq]
     field_simp
-    ring
+    ring_nf
   rw [hrew, div_pow] at hlt
   have hden_pos : (0 : ℝ) < (2 * ((n : ℝ) - 1)) ^ n := by
     have : (0 : ℝ) < 2 * ((n : ℝ) - 1) := by rw [hn_eq]; linarith
@@ -586,6 +585,7 @@ lemma two_pow_sub_one_ge (t : ℕ) : (t + 2) * (t + 5) ≤ 2 ^ (t + 4) - 1 := by
         rw [show t + 1 + 4 = (t + 4) + 1 by omega, pow_succ']
       have hpoly : (t + 3) * (t + 6) + 1 ≤ 2 * ((t + 2) * (t + 5)) := by
         nlinarith [Nat.zero_le t]
+      have hd : (t + 1 + 2) * (t + 1 + 5) = (t + 3) * (t + 6) := by ring
       omega
 
 
@@ -653,8 +653,10 @@ theorem disproof_general_r (r : ℝ) (hr : 0 ≤ r) :
   have hpow_le1 :
       (((k : ℝ) - 1 + r) / (1 + r)) ^ (k - 1) ≤ (2 : ℝ) ^ (j * 2 ^ j) := by
     have hnn : 0 ≤ ((k : ℝ) - 1 + r) / (1 + r) := by
-      have : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk2
-      positivity
+      apply div_nonneg
+      · have hkR : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk2
+        linarith
+      · linarith
     calc
       (((k : ℝ) - 1 + r) / (1 + r)) ^ (k - 1)
           ≤ ((k : ℝ) - 1) ^ (k - 1) := pow_le_pow_left₀ hnn hfrac_le (k - 1)
@@ -788,7 +790,8 @@ theorem superexponential_residual_separation (r : ℝ) (hr : 0 ≤ r) (n : ℕ) 
   have hfrac_le : ((k : ℝ) - 1 + r) / (1 + r) ≤ (n : ℝ) := by
     rw [div_le_iff₀ h1r_pos]
     have hkn_real : (k : ℝ) ≤ (n : ℝ) := by exact_mod_cast hkn
-    nlinarith [hr, hkn_real]
+    have hnr : 0 ≤ ((n : ℝ) - 1) * r := mul_nonneg (by linarith) hr
+    nlinarith [hnr, hkn_real]
   have h2k_le : 2 * (k - 1) ≤ n := by omega
   have hsq_le :
       ((((k : ℝ) - 1 + r) / (1 + r)) ^ (k - 1)) ^ 2 ≤ (n : ℝ) ^ n := by
@@ -804,8 +807,7 @@ theorem superexponential_residual_separation (r : ℝ) (hr : 0 ≤ r) (n : ℕ) 
   have hsqrt_le :
       (((k : ℝ) - 1 + r) / (1 + r)) ^ (k - 1) ≤ (Real.sqrt (n : ℝ)) ^ n := by
     have hLHS_nn : 0 ≤ (((k : ℝ) - 1 + r) / (1 + r)) ^ (k - 1) := by
-      have : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk2
-      positivity
+      exact pow_nonneg hnn (k - 1)
     have hRHS_nn : 0 ≤ (Real.sqrt (n : ℝ)) ^ n := by positivity
     have hRHS_sq : ((Real.sqrt (n : ℝ)) ^ n) ^ 2 = (n : ℝ) ^ n := by
       rw [← pow_mul, mul_comm n 2, pow_mul, Real.sq_sqrt hn_pos.le]

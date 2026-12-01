@@ -196,6 +196,8 @@ def twoLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a b c : ℕ) :
       rw [hsub]
     · rfl
   valid i := by
+    have hsucc : i.succ.val = i.val + 1 := by simp
+    have hcast : i.castSucc.val = i.val := rfl
     split_ifs with h1 h2 h3 h4 h5 h6
     · exact Dn_loop u
     · have hi : i.val = a := by omega
@@ -237,6 +239,8 @@ def insertLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a r b : ℕ) :
     · have hsub : a + r + 1 + b - a - 1 = r + b := by omega
       rw [hsub]
   valid i := by
+    have hsucc : i.succ.val = i.val + 1 := by simp
+    have hcast : i.castSucc.val = i.val := rfl
     split_ifs with h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
     · exact Dn_loop u
     · have hi : i.val = a := by omega
@@ -381,10 +385,14 @@ lemma vertices_val_mod_eq {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
           · rintro ⟨hlt, hne⟩
             by_cases hlt' : i.val < m
             · exact Or.inr ⟨hlt', hne⟩
-            · left; ext; omega
-          · rintro (rfl | ⟨hlt', hne⟩)
-            · exact ⟨by simp [i₀], heq⟩
-            · exact ⟨by omega, hne⟩
+            · have hval : i.val = m := by omega
+              exact Or.inl (Fin.ext (by simpa [i₀] using hval))
+          · intro hmem
+            rcases Finset.mem_insert.mp hmem with hmem | hmem
+            · have hi : i = i₀ := hmem
+              subst i
+              exact ⟨by simp [i₀], heq⟩
+            · exact ⟨by omega, hmem.2⟩
         have hnotmem : i₀ ∉ Finset.univ.filter (fun i : Fin k =>
             i.val < m ∧ w.vertices i.succ ≠ w.vertices i.castSucc) := by
           simp [i₀]
@@ -414,7 +422,7 @@ lemma walk_all_loops_of_card_zero {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
   have hsub : (Finset.univ.filter fun i : Fin k =>
       i.val < j.val ∧ w.vertices i.succ ≠ w.vertices i.castSucc) = ∅ := by
     ext i
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty]
     rintro ⟨_, hne⟩
     have hmem : i ∈ cycleSteps w := by simp [cycleSteps, hne]
     rw [hempty] at hmem

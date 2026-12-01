@@ -576,8 +576,10 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
       simp [shiftVertex, Nat.add_mod_right, Nat.mod_eq_of_lt u.isLt]
     have hlen1 : n + 0 + 0 = n := by omega
     have hlen2 : 0 + n + 0 = n := by omega
-    let w₁ : Walk (Dn n) u u n := hlen1 ▸ (shiftVertex_zero hn0 u) ▸ twoLoopWalk hn0 u n 0 0
-    let w₂ : Walk (Dn n) u u n := hlen2 ▸ hshift_n ▸ twoLoopWalk hn0 u 0 n 0
+    let w₁ : Walk (Dn n) u u n := by
+      simpa only [Nat.add_zero, shiftVertex_zero] using twoLoopWalk hn0 u n 0 0
+    let w₂ : Walk (Dn n) u u n := by
+      simpa only [Nat.zero_add, Nat.add_zero, hshift_n] using twoLoopWalk hn0 u 0 n 0
     refine ⟨w₁, w₂, ?_⟩
     intro heq
     have hmem : (u, u) ∈ w₁.edgeMultiset := by
@@ -1150,8 +1152,10 @@ theorem hasSSSDWalks_Dn_even {n : ℕ} (hn : 4 ≤ n) (heven : Even n) :
     have hlen1 : (n - d) + d + 0 = n := by omega
     have hlen2 : (n - d - 1) + 1 + 1 + (d - 1) = n := by omega
     have hsum : 1 + (d - 1) = d := by omega
-    let w₁ : Walk (Dn n) u v n := hlen1 ▸ hv_eq ▸ twoLoopWalk hn0 u (n - d) d 0
-    let w₂ : Walk (Dn n) u v n := hlen2 ▸ (hsum ▸ hv_eq) ▸ insertLoopWalk hn0 u (n - d - 1) 1 (d - 1)
+    let w₁ : Walk (Dn n) u v n := by
+      simpa only [hlen1, hv_eq] using twoLoopWalk hn0 u (n - d) d 0
+    let w₂ : Walk (Dn n) u v n := by
+      simpa only [hlen2, hsum, hv_eq] using insertLoopWalk hn0 u (n - d - 1) 1 (d - 1)
     refine ⟨w₁, w₂, ?_⟩
     have hs1 : w₁.sign (sAlt n) = sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d := by
       have h := twoLoopWalk_sign hn0 (sAlt n) u (n - d) d 0
@@ -1161,9 +1165,11 @@ theorem hasSSSDWalks_Dn_even {n : ℕ} (hn : 4 ≤ n) (heven : Even n) :
         sAlt n u u ^ (n - d - 1) * pathSign hn0 (sAlt n) u d *
         sAlt n (nextVertex hn0 u) (nextVertex hn0 u) := by
       have h := insertLoopWalk_sign hn0 (sAlt n) u (n - d - 1) 1 (d - 1)
-      rw [hsum, show shiftVertex hn0 u 1 = nextVertex hn0 u from by
-        rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]] at h
-      simpa [w₂] using h
+      have hpath : pathSign hn0 (sAlt n) u (1 + (d - 1)) =
+          pathSign hn0 (sAlt n) u d := by rw [hsum]
+      have hshift : shiftVertex hn0 u 1 = nextVertex hn0 u := by
+        rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]
+      simpa [w₂, hpath, hshift] using h
     have hpow : sAlt n u u ^ (n - d) = sAlt n u u ^ (n - d - 1) * sAlt n u u := by
       rw [← pow_succ, show n - d - 1 + 1 = n - d by omega]
     have hne_adj : sAlt n u u ≠ sAlt n (nextVertex hn0 u) (nextVertex hn0 u) := by
@@ -1207,7 +1213,8 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
     have hshift_n : shiftVertex hn0 u n = u := by
       ext; simp [shiftVertex, Nat.add_mod_right, Nat.mod_eq_of_lt u.isLt]
     have hlen1 : (n + 1) + 0 + 0 = n + 1 := by omega
-    let w₁ : Walk (Dn n) u u (n + 1) := hlen1 ▸ (shiftVertex_zero hn0 u) ▸ twoLoopWalk hn0 u (n + 1) 0 0
+    let w₁ : Walk (Dn n) u u (n + 1) := by
+      simpa only [Nat.add_zero, shiftVertex_zero] using twoLoopWalk hn0 u (n + 1) 0 0
     have hs1 : w₁.sign (sAlt n) = 1 := by
       have h := twoLoopWalk_sign hn0 (sAlt n) u (n + 1) 0 0
       simp only [pathSign, Fin.prod_univ_zero, pow_zero, mul_one] at h
@@ -1216,7 +1223,8 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
       simpa [w₁] using h
     by_cases hueven : u.val % 2 = 0
     · have hlen2 : 1 + n + 0 = n + 1 := by omega
-      let w₂ : Walk (Dn n) u u (n + 1) := hlen2 ▸ hshift_n ▸ twoLoopWalk hn0 u 1 n 0
+      let w₂ : Walk (Dn n) u u (n + 1) := by
+        simpa only [Nat.add_zero, Nat.zero_add, hshift_n] using twoLoopWalk hn0 u 1 n 0
       refine ⟨w₁, w₂, ?_⟩
       have hs2 : w₂.sign (sAlt n) = -1 := by
         have h := twoLoopWalk_sign hn0 (sAlt n) u 1 n 0
@@ -1227,11 +1235,15 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
       rw [hs1, hs2]; norm_num
     · have hlen2 : 0 + 1 + 1 + (n - 1) = n + 1 := by omega
       have hsum : 1 + (n - 1) = n := by omega
-      let w₂ : Walk (Dn n) u u (n + 1) := hlen2 ▸ (hsum ▸ hshift_n) ▸ insertLoopWalk hn0 u 0 1 (n - 1)
+      let w₂ : Walk (Dn n) u u (n + 1) := by
+        simpa only [hlen2, hsum, hshift_n] using insertLoopWalk hn0 u 0 1 (n - 1)
       refine ⟨w₁, w₂, ?_⟩
       have hs2 : w₂.sign (sAlt n) = -1 := by
         have h := insertLoopWalk_sign hn0 (sAlt n) u 0 1 (n - 1)
-        rw [pow_zero, one_mul, hsum, pathSign_n_eq_cycleSign', cycleSign_sAlt hn] at h
+        have hpath : pathSign hn0 (sAlt n) u (1 + (n - 1)) = -1 := by
+          rw [hsum, pathSign_n_eq_cycleSign', cycleSign_sAlt hn]
+        simp only [pow_zero, one_mul] at h
+        rw [hpath] at h
         have hult : u.val + 1 < n := by
           rcases hodd with ⟨r, hr⟩
           omega
@@ -1249,8 +1261,10 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
         have hlen2 : 0 + (n + 1) + 0 = n + 1 := by omega
         have hshift_n1 : shiftVertex hn0 u (n + 1) = v := by
           rw [← hv1]; ext; simp [shiftVertex, Nat.add_mod, Nat.mod_self]
-        let w₁ : Walk (Dn n) u v (n + 1) := hlen1 ▸ hv1 ▸ twoLoopWalk hn0 u n 1 0
-        let w₂ : Walk (Dn n) u v (n + 1) := hlen2 ▸ hshift_n1 ▸ twoLoopWalk hn0 u 0 (n + 1) 0
+        let w₁ : Walk (Dn n) u v (n + 1) := by
+          simpa only [Nat.add_zero, hv1] using twoLoopWalk hn0 u n 1 0
+        let w₂ : Walk (Dn n) u v (n + 1) := by
+          simpa only [Nat.zero_add, Nat.add_zero, hshift_n1] using twoLoopWalk hn0 u 0 (n + 1) 0
         refine ⟨w₁, w₂, ?_⟩
         have hs1 : w₁.sign (sAlt n) = pathSign hn0 (sAlt n) u 1 := by
           have h := twoLoopWalk_sign hn0 (sAlt n) u n 1 0
@@ -1271,8 +1285,10 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
         omega
       · have hlen1 : n + 1 + 0 = n + 1 := by omega
         have hlen2 : 0 + 1 + n = n + 1 := by omega
-        let w₁ : Walk (Dn n) u v (n + 1) := hlen1 ▸ hv1 ▸ twoLoopWalk hn0 u n 1 0
-        let w₂ : Walk (Dn n) u v (n + 1) := hlen2 ▸ hv1 ▸ twoLoopWalk hn0 u 0 1 n
+        let w₁ : Walk (Dn n) u v (n + 1) := by
+          simpa only [Nat.add_zero, hv1] using twoLoopWalk hn0 u n 1 0
+        let w₂ : Walk (Dn n) u v (n + 1) := by
+          simpa only [Nat.zero_add, Nat.add_assoc, hv1] using twoLoopWalk hn0 u 0 1 n
         refine ⟨w₁, w₂, ?_⟩
         have hs1 : w₁.sign (sAlt n) = sAlt n u u * pathSign hn0 (sAlt n) u 1 := by
           have h := twoLoopWalk_sign hn0 (sAlt n) u n 1 0
@@ -1281,11 +1297,10 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
         have hs2 : w₂.sign (sAlt n) =
             pathSign hn0 (sAlt n) u 1 * sAlt n (nextVertex hn0 u) (nextVertex hn0 u) := by
           have h := twoLoopWalk_sign hn0 (sAlt n) u 0 1 n
-          rw [pow_zero, one_mul,
-              show shiftVertex hn0 u 1 = nextVertex hn0 u from by
-                rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero],
-              sign_pow_odd hvalid _ _ hodd] at h
-          simpa [w₂] using h
+          have hshift : shiftVertex hn0 u 1 = nextVertex hn0 u := by
+            rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]
+          simp only [pow_zero, one_mul, sign_pow_odd hvalid _ _ hodd] at h
+          simpa [w₂, hshift] using h
         rw [hs1, hs2]
         have hne_adj := sAlt_loop_adj_ne hn u hu
         have hne_p := pathSign_ne_zero hn0 hvalid u 1
@@ -1297,23 +1312,25 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
         have hlen2 : (n - d) + 2 + 1 + (d - 2) = n + 1 := by omega
         have hsum1 : 1 + (d - 1) = d := by omega
         have hsum2 : 2 + (d - 2) = d := by omega
-        let w₁ : Walk (Dn n) u v (n + 1) :=
-          hlen1 ▸ (hsum1 ▸ hv_eq) ▸ insertLoopWalk hn0 u (n - d) 1 (d - 1)
-        let w₂ : Walk (Dn n) u v (n + 1) :=
-          hlen2 ▸ (hsum2 ▸ hv_eq) ▸ insertLoopWalk hn0 u (n - d) 2 (d - 2)
+        let w₁ : Walk (Dn n) u v (n + 1) := by
+          simpa only [hlen1, hsum1, hv_eq] using insertLoopWalk hn0 u (n - d) 1 (d - 1)
+        let w₂ : Walk (Dn n) u v (n + 1) := by
+          simpa only [hlen2, hsum2, hv_eq] using insertLoopWalk hn0 u (n - d) 2 (d - 2)
         refine ⟨w₁, w₂, ?_⟩
         have hs1 : w₁.sign (sAlt n) =
             sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d *
             sAlt n (shiftVertex hn0 u 1) (shiftVertex hn0 u 1) := by
           have h := insertLoopWalk_sign hn0 (sAlt n) u (n - d) 1 (d - 1)
-          rw [hsum1] at h
-          simpa [w₁] using h
+          have hpath : pathSign hn0 (sAlt n) u (1 + (d - 1)) =
+              pathSign hn0 (sAlt n) u d := by rw [hsum1]
+          simpa [w₁, hpath] using h
         have hs2 : w₂.sign (sAlt n) =
             sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d *
             sAlt n (shiftVertex hn0 u 2) (shiftVertex hn0 u 2) := by
           have h := insertLoopWalk_sign hn0 (sAlt n) u (n - d) 2 (d - 2)
-          rw [hsum2] at h
-          simpa [w₂] using h
+          have hpath : pathSign hn0 (sAlt n) u (2 + (d - 2)) =
+              pathSign hn0 (sAlt n) u d := by rw [hsum2]
+          simpa [w₂, hpath] using h
         have hv1 : (shiftVertex hn0 u 1).val = 0 := by
           simp [shiftVertex, hu, show n - 1 + 1 = n by omega]
         have hv2 : (shiftVertex hn0 u 2).val = 1 := by
@@ -1333,9 +1350,10 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
       · have hlen1 : (n + 1 - d) + d + 0 = n + 1 := by omega
         have hlen2 : (n - d) + 1 + 1 + (d - 1) = n + 1 := by omega
         have hsum : 1 + (d - 1) = d := by omega
-        let w₁ : Walk (Dn n) u v (n + 1) := hlen1 ▸ hv_eq ▸ twoLoopWalk hn0 u (n + 1 - d) d 0
-        let w₂ : Walk (Dn n) u v (n + 1) :=
-          hlen2 ▸ (hsum ▸ hv_eq) ▸ insertLoopWalk hn0 u (n - d) 1 (d - 1)
+        let w₁ : Walk (Dn n) u v (n + 1) := by
+          simpa only [hlen1, hv_eq] using twoLoopWalk hn0 u (n + 1 - d) d 0
+        let w₂ : Walk (Dn n) u v (n + 1) := by
+          simpa only [hlen2, hsum, hv_eq] using insertLoopWalk hn0 u (n - d) 1 (d - 1)
         refine ⟨w₁, w₂, ?_⟩
         have hs1 : w₁.sign (sAlt n) =
             sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d * sAlt n u u := by
@@ -1349,9 +1367,11 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
             sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d *
             sAlt n (nextVertex hn0 u) (nextVertex hn0 u) := by
           have h := insertLoopWalk_sign hn0 (sAlt n) u (n - d) 1 (d - 1)
-          rw [hsum, show shiftVertex hn0 u 1 = nextVertex hn0 u from by
-            rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]] at h
-          simpa [w₂] using h
+          have hpath : pathSign hn0 (sAlt n) u (1 + (d - 1)) =
+              pathSign hn0 (sAlt n) u d := by rw [hsum]
+          have hshift : shiftVertex hn0 u 1 = nextVertex hn0 u := by
+            rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]
+          simpa [w₂, hpath, hshift] using h
         rw [hs1, hs2]
         have hne1 : sAlt n u u ^ (n - d) ≠ 0 := by
           apply pow_ne_zero

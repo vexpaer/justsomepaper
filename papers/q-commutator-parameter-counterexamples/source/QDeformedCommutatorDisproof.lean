@@ -457,9 +457,9 @@ lemma frobNormSq_matADiag (n : ℕ) (hn : 3 ≤ n) :
         by_cases hi0 : j = i0 hn
         · simp [matADiag, hi0]
           convert Complex.normSq_ofReal ((n : ℝ) - 1) using 1 <;> push_cast <;> ring
-        · simp [matADiag, hi0]
-          convert Complex.normSq_ofReal (-1 : ℝ) using 1 <;> norm_num
-      · simp [matADiag, hji]
+        · simpa [matADiag, hi0] using (Complex.normSq_ofReal (-1 : ℝ))
+      · have hij : i ≠ j := Ne.symm hji
+        simp [matADiag, hij]
     simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     by_cases hi0 : i = i0 hn <;> simp [hi0]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
@@ -477,7 +477,7 @@ lemma frobNormSq_matE00 (n : ℕ) (hn : 3 ≤ n) :
       have hj : ∀ j : Fin n,
           Complex.normSq (matE00 n hn (i0 hn) j) = if j = i0 hn then 1 else 0 := by
         intro j; by_cases hj0 : j = i0 hn <;> simp [matE00, hj0]
-      simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp [hj]
     · simp [matE00, hi0]
   simp_rw [hrow, Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
@@ -510,7 +510,7 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
               simp
         _ = if i = i0 hn ∧ j = i0 hn then (((n : ℝ) - 1 : ℝ) : ℂ) else 0 := by
               by_cases hi0 : i = i0 hn <;> by_cases hj0 : j = i0 hn <;>
-                simp [matADiag, matE00, hi0, hj0]
+                simp [matADiag, matE00, hi0, hj0, Ne.symm hj0]
     have h2 : ∑ k : Fin n, matE00 n hn i k * matADiag n hn k j =
         if i = i0 hn ∧ j = i0 hn then (((n : ℝ) - 1 : ℝ) : ℂ) else 0 := by
       have hk : ∀ k : Fin n,
@@ -550,9 +550,7 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         intro j; rw [hentry]
         by_cases hj0 : j = i0 hn
         · subst hj0
-          push_cast
-          rw [Complex.normSq_ofReal, Complex.normSq_ofReal]
-          ring_nf
+          simp [Complex.normSq_ofReal]
         · simp [hj0]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp
@@ -578,7 +576,9 @@ theorem disprove_conjecture2 (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq : q < 0) :
     have hprod : g n * (1 - q) ^ 2 * ((n : ℝ) * ((n : ℝ) - 1)) * 1 =
         ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 := by
       unfold g
-      field_simp [hden] <;> ring_nf
+      have hn0 : (n : ℝ) ≠ 0 := by linarith
+      have hn1 : (n : ℝ) - 1 ≠ 0 := by linarith
+      field_simp [hn0, hn1] <;> ring_nf
     rw [hprod]
     have hdiff : (1 - q) ^ 2 * ((n : ℝ) - 1) ^ 2 - ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 =
         ((n : ℝ) - 2) * (1 - q) ^ 2 := by ring

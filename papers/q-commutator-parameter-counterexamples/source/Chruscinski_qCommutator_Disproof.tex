@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\geometry{margin=1in}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+
+\title{Complete Disproof of Two Conjectures of Chru\'sci\'nski, Kimura, Ohno, and Singal on the Frobenius Norm of $q$-Deformed Commutators}
+\author{Formalized Mathematical Research Report}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n \times n$ complex matrices $A, B \in M_n(\mathbb{C})$ and a real parameter $q \in \mathbb{R}$, the $q$-deformed commutator is defined by $[A, B]_q := AB - qBA$. In 2022, Chru\'sci\'nski, Kimura, Ohno, and Singal (\emph{Linear Algebra Appl.} 646, 95--106) generalized the B\"ottcher--Wenzel inequality to $[A, B]_q$, proved sharp Frobenius-norm bounds for $n = 2$ and for normal matrices, and posed two conjectures for matrices in which at least one factor is traceless ($\Tr(A) = 0$ or $\Tr(B) = 0$):
+\begin{itemize}
+  \item \textbf{Conjecture 1 ($q > 0$):} $\|[A, B]_q\|_F^2 \le (1 + q^2)\|A\|_F^2 \|B\|_F^2$.
+  \item \textbf{Conjecture 2 ($q \le 0$):} $\|[A, B]_q\|_F^2 \le \max\!\bigl[g(n)(1 - q)^2,\ 1 + q^2\bigr] \|A\|_F^2 \|B\|_F^2$, where $g(n) = \frac{n^2 - 3n + 3}{n(n-1)}$.
+\end{itemize}
+In this paper, we completely refute \textbf{both} conjectures for every dimension $n \ge 3$ and every nontrivial parameter value:
+\begin{enumerate}
+  \item \textbf{Refutation of Conjecture 1 (Theorem~\ref{thm:conj1}):} For every $n \ge 3$ and every $q > 0$ with $q \ne 1$, an explicit two-parameter real $3 \times 3$ block family $(A(s), B(s, d))$ with $\Tr(A(s)) = 0$ satisfies the exact polynomial identity
+  \[
+    \|[A(s), B(s, d)]_q\|_F^2 - (1 + q^2)\|A(s)\|_F^2 \|B(s, d)\|_F^2
+    = \bigl(2q(q - 1)d - (2 + q^2)\bigr) s^2 - d^2\bigl(2(1 + q^2)^2 - q^2(1 - q)^2\bigr),
+  \]
+  which is strictly positive for suitable $d, s \in \mathbb{R}$. In particular, at $n = 3$ and $q = 2$, the integer matrices
+  $A = \begin{pmatrix} 1 & 10 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$ and $B = \begin{pmatrix} 4 & 0 & 0 \\ -10 & -2 & 0 \\ 0 & 0 & 0 \end{pmatrix}$
+  give $\|[A, B]_2\|_F^2 = 61216 > 61200 = 5\|A\|_F^2 \|B\|_F^2$.
+  \item \textbf{Refutation of Conjecture 2 (Theorem~\ref{thm:conj2}):} For every $n \ge 3$ and every $q < 0$, Conjecture 2 fails: whenever $1 + q^2 > g(n)(1 - q)^2$ (including all $q < 0$ for $n = 3$), the same family $(A(s), B(s, d))$ violates the bound; whenever $g(n)(1 - q)^2 \ge 1 + q^2$, the diagonal pair $A = \diag(n-1, -1, \dots, -1)$ and $B = E_{11}$ yields $\|[A, B]_q\|_F^2 / (\|A\|_F^2 \|B\|_F^2) = \frac{n-1}{n}(1 - q)^2 > g(n)(1 - q)^2$.
+  \item \textbf{Failure Even When Both Matrices Are Traceless (Theorem~\ref{thm:both-traceless}):} For every $q > 0$ with $q \ne 1$ and every $n > 3 + \frac{(1+q^2)(2+q^2)}{q^2}$ (e.g., $n \ge 11$ at $q = 2$), Conjecture 1 fails even under the stronger hypothesis $\Tr(A) = \Tr(B) = 0$.
+\end{enumerate}
+All three theorems are formally verified at the full complex-matrix theorem level in the accompanying Lean~4 file \texttt{QDeformedCommutatorDisproof.lean}.
+\end{abstract}
+
+\section{Introduction and Background}
+
+Let $M_n(\mathbb{C})$ denote the algebra of $n \times n$ complex matrices equipped with the Hilbert--Schmidt inner product $\langle X, Y \rangle = \Tr(X^* Y)$ and Frobenius norm $\|X\|_F = \sqrt{\Tr(X^* X)} = \bigl(\sum_{i,j=1}^n |X_{ij}|^2\bigr)^{1/2}$. The classical B\"ottcher--Wenzel inequality \cite{BW2005,BW2008,VongJin2008,Audenaert2010} states that for all $A, B \in M_n(\mathbb{C})$,
+\begin{equation}\label{eq:BW}
+  \|AB - BA\|_F^2 \le 2\|A\|_F^2 \|B\|_F^2,
+\end{equation}
+where the constant $2$ is sharp for every $n \ge 2$. Since $[A, B] = AB - BA$ is invariant under adding scalar multiples of the identity to $A$ or $B$, the extremal behavior of \eqref{eq:BW} is governed by traceless matrices.
+
+Motivated by $q$-deformed commutation relations and universal relaxation-rate constraints in open quantum systems, Chru\'sci\'nski, Kimura, Ohno, and Singal \cite{CKOS2022} introduced the $q$-deformed commutator
+\[
+  [A, B]_q := AB - qBA \qquad (q \in \mathbb{R}),
+\]
+and investigated sharp upper bounds of the form $\|[A, B]_q\|_F^2 \le c(n, q) \|A\|_F^2 \|B\|_F^2$. They proved:
+\begin{itemize}
+  \item For $q \le 0$ and arbitrary $A, B \in M_n(\mathbb{C})$, the sharp bound is $\|[A, B]_q\|_F^2 \le (1 - q)^2 \|A\|_F^2 \|B\|_F^2$.
+  \item For $q > 0$, if either $A$ or $B$ is normal, the sharp bound is
+  \begin{equation}\label{eq:normal-bound}
+    \|[A, B]_q\|_F^2 \le (1 + q^2)\|A\|_F^2 \|B\|_F^2.
+  \end{equation}
+  \item For general non-normal $2 \times 2$ matrices and $q > 0$, $q \ne 1$, \eqref{eq:normal-bound} can fail (for example, $A = \begin{pmatrix} 2 & 8 \\ 0 & -1 \end{pmatrix}$, $B = \begin{pmatrix} 2 & 0 \\ -8 & -1 \end{pmatrix}$ at $q = 2$).
+  \item When $n = 2$ and $\Tr(A) = 0$ (or $\Tr(B) = 0$), inequality \eqref{eq:normal-bound} holds and is sharp for \emph{every} $q \in \mathbb{R}$ \cite[Proposition~3]{CKOS2022}.
+\end{itemize}
+Supported by numerical optimizations up to $n = 10$ (for $q > 0$) and $n = 4$ (for $q \le 0$), Chru\'sci\'nski et al.\ \cite[Section~3]{CKOS2022} formulated two conjectures for the traceless regime:
+
+\begin{quote}
+\textbf{Conjecture 1 (\cite{CKOS2022}).} \emph{For any $q > 0$, if $A \in M_n(\mathbb{C})$ or $B \in M_n(\mathbb{C})$ is traceless, then $\|[A, B]_q\|_F^2 \le (1 + q^2)\|A\|_F^2 \|B\|_F^2$ holds and is sharp.}
+\end{quote}
+
+\begin{quote}
+\textbf{Conjecture 2 (\cite{CKOS2022}).} \emph{For any $q \le 0$, if $A \in M_n(\mathbb{C})$ or $B \in M_n(\mathbb{C})$ is traceless, then the sharp bound is}
+\[
+  \|[A, B]_q\|_F^2 \le \max\!\bigl[g(n)(1 - q)^2,\ 1 + q^2\bigr] \|A\|_F^2 \|B\|_F^2,
+  \qquad g(n) := \frac{n^2 - 3n + 3}{n(n - 1)}.
+\]
+\end{quote}
+
+Subsequent work by Nobori \cite{Nobori2026} established new upper bounds for $\|[A, B]_q\|_F^2$ ($q \ge 0$) on general matrices without settling the traceless conjectures. In this paper, we show that both Conjecture 1 and Conjecture 2 are false for every $n \ge 3$ and every nontrivial $q$ ($q \in (0, \infty) \setminus \{1\}$ for Conjecture 1; all $q < 0$ for Conjecture 2), and that Conjecture 1 remains false even when \emph{both} $A$ and $B$ are traceless once $n > 3 + (1 + q^2)(2 + q^2)/q^2$.
+
+\section{The Master $3 \times 3$ Polynomial Identity and Refutation of Conjecture 1}
+
+For any integer $n \ge 3$ and real parameters $q, s, d \in \mathbb{R}$, define $A_n(s), B_n(q, s, d) \in M_n(\mathbb{C})$ by embedding the following $3 \times 3$ real matrices in the upper-left corner and padding all remaining entries with zeros:
+\begin{equation}\label{eq:master-AB}
+  A_n(s) := \begin{pmatrix} 1 & s & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix} \oplus 0_{n-3},
+  \qquad
+  B_n(q, s, d) := \begin{pmatrix} qd & 0 & 0 \\ -s & -d & 0 \\ 0 & 0 & 0 \end{pmatrix} \oplus 0_{n-3}.
+\end{equation}
+
+\begin{lemma}[Master Identity]\label{lem:master}
+For every $n \ge 3$ and all $q, s, d \in \mathbb{R}$, we have $\Tr(A_n(s)) = 0$ and
+\begin{align}\label{eq:master-id}
+  &\bigl\|[A_n(s), B_n(q, s, d)]_q\bigr\|_F^2 - (1 + q^2)\|A_n(s)\|_F^2 \|B_n(q, s, d)\|_F^2 \nonumber\\
+  &\qquad = \bigl(2q(q - 1)d - (2 + q^2)\bigr) s^2 - d^2\bigl(2(1 + q^2)^2 - q^2(1 - q)^2\bigr).
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Clearly $\Tr(A_n(s)) = 1 + 0 + (-1) = 0$. The squared Frobenius norms are
+\[
+  \|A_n(s)\|_F^2 = s^2 + 2, \qquad
+  \|B_n(q, s, d)\|_F^2 = s^2 + (1 + q^2)d^2,
+\]
+so
+\begin{equation}\label{eq:rhs-expand}
+  (1 + q^2)\|A_n(s)\|_F^2 \|B_n(q, s, d)\|_F^2
+  = (1 + q^2)s^4 + (1 + q^2)\bigl(2 + (1 + q^2)d^2\bigr)s^2 + 2(1 + q^2)^2 d^2.
+\end{equation}
+On the upper-left $3 \times 3$ block, direct matrix multiplication gives
+\[
+  A_n(s) B_n(q, s, d) = \begin{pmatrix} qd - s^2 & -sd & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \oplus 0_{n-3},
+  \qquad
+  B_n(q, s, d) A_n(s) = \begin{pmatrix} qd & qds & 0 \\ -s & -s^2 & 0 \\ 0 & 0 & 0 \end{pmatrix} \oplus 0_{n-3},
+\]
+and therefore
+\[
+  [A_n(s), B_n(q, s, d)]_q = \begin{pmatrix} q(1 - q)d - s^2 & -(1 + q^2)ds & 0 \\ qs & qs^2 & 0 \\ 0 & 0 & 0 \end{pmatrix} \oplus 0_{n-3}.
+\]
+Summing the squares of all four nonzero entries yields
+\begin{align}\label{eq:lhs-expand}
+  \bigl\|[A_n(s), B_n(q, s, d)]_q\bigr\|_F^2
+  &= \bigl(q(1 - q)d - s^2\bigr)^2 + (1 + q^2)^2 d^2 s^2 + q^2 s^2 + q^2 s^4 \nonumber\\
+  &= (1 + q^2)s^4 + \bigl((1 + q^2)^2 d^2 + q^2 - 2q(1 - q)d\bigr)s^2 + q^2(1 - q)^2 d^2.
+\end{align}
+Subtracting \eqref{eq:rhs-expand} from \eqref{eq:lhs-expand} cancels both the $s^4$ term and the $(1 + q^2)^2 d^2 s^2$ term, leaving \eqref{eq:master-id}.
+\end{proof}
+
+\begin{theorem}[Complete Refutation of Conjecture 1]\label{thm:conj1}
+For every integer $n \ge 3$ and every real number $q \in \mathbb{R} \setminus \{0, 1\}$ (in particular, every $q > 0$ with $q \ne 1$), there exist real matrices $A, B \in M_n(\mathbb{C})$ with $\Tr(A) = 0$ such that
+\[
+  \|[A, B]_q\|_F^2 > (1 + q^2)\|A\|_F^2 \|B\|_F^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $q \notin \{0, 1\}$, we have $2q(q - 1) \ne 0$. Set
+\[
+  d := \frac{q^2 + 3}{2q(q - 1)}, \qquad
+  s := |d|\sqrt{2}\,(1 + q^2) + 1.
+\]
+Then $2q(q - 1)d - (2 + q^2) = 1$, while $s^2 > 2(1 + q^2)^2 d^2 \ge d^2\bigl(2(1 + q^2)^2 - q^2(1 - q)^2\bigr)$. By Lemma~\ref{lem:master},
+\[
+  \bigl\|[A_n(s), B_n(q, s, d)]_q\bigr\|_F^2 - (1 + q^2)\|A_n(s)\|_F^2 \|B_n(q, s, d)\|_F^2
+  = s^2 - d^2\bigl(2(1 + q^2)^2 - q^2(1 - q)^2\bigr) > 0. \qedhere
+\]
+\end{proof}
+
+\begin{example}[Explicit Integer Witness for $n = 3$, $q = 2$]\label{ex:q2}
+Setting $n = 3$, $q = 2$, $d = 2$, and $s = 10$ in \eqref{eq:master-AB} gives
+\[
+  A = \begin{pmatrix} 1 & 10 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}, \qquad
+  B = \begin{pmatrix} 4 & 0 & 0 \\ -10 & -2 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+  [A, B]_2 = \begin{pmatrix} -104 & -100 & 0 \\ 20 & 200 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+\]
+Here $\Tr(A) = 0$, $\|A\|_F^2 = 102$, $\|B\|_F^2 = 120$, so $(1 + 2^2)\|A\|_F^2 \|B\|_F^2 = 5 \cdot 102 \cdot 120 = 61200$, whereas
+\[
+  \|[A, B]_2\|_F^2 = 104^2 + 100^2 + 20^2 + 200^2 = 10816 + 10000 + 400 + 40000 = 61216 > 61200.
+\]
+\end{example}
+
+\begin{remark}[Why Numerical Optimization in \cite{CKOS2022} Missed the Violation]
+For fixed $q$, the relative violation of \eqref{eq:master-id} is $\frac{\|[A, B]_q\|_F^2}{\|A\|_F^2 \|B\|_F^2} - (1 + q^2) = O(s^{-2})$ as $s \to \infty$ (for Example~\ref{ex:q2}, the ratio is $61216/12240 \approx 5.00131$ versus $5$, a relative excess of $0.026\%$), occurring in a narrow, highly non-normal direction with large off-diagonal entries relative to the diagonal. Standard random-restart local optimizers on unit-norm matrices easily settle into the normal/rank-one local maximum $1 + q^2$.
+\end{remark}
+
+\section{Complete Refutation of Conjecture 2 for All $n \ge 3$ and $q < 0$}
+
+Recall from \cite{CKOS2022} that $g(n) = \frac{n^2 - 3n + 3}{n(n - 1)}$.
+
+\begin{theorem}[Complete Refutation of Conjecture 2]\label{thm:conj2}
+For every integer $n \ge 3$ and every real number $q < 0$, there exist real matrices $A, B \in M_n(\mathbb{C})$ with $\Tr(A) = 0$ such that
+\begin{equation}\label{eq:conj2-violation}
+  \|[A, B]_q\|_F^2 > \max\!\bigl[g(n)(1 - q)^2,\ 1 + q^2\bigr] \|A\|_F^2 \|B\|_F^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We consider two complementary cases depending on which term attains the maximum.
+
+\paragraph{Case 1: $g(n)(1 - q)^2 < 1 + q^2$.}
+Then $\max[g(n)(1 - q)^2, 1 + q^2] = 1 + q^2$. Since $q < 0$ implies $q \notin \{0, 1\}$, Theorem~\ref{thm:conj1} immediately provides real matrices $A, B \in M_n(\mathbb{C})$ with $\Tr(A) = 0$ satisfying $\|[A, B]_q\|_F^2 > (1 + q^2)\|A\|_F^2 \|B\|_F^2$.
+
+\paragraph{Case 2: $1 + q^2 \le g(n)(1 - q)^2$.}
+Then $\max[g(n)(1 - q)^2, 1 + q^2] = g(n)(1 - q)^2$. Define the diagonal matrices
+\[
+  A := \diag(n - 1, \underbrace{-1, \dots, -1}_{n - 1}), \qquad
+  B := E_{11} = \diag(1, 0, \dots, 0).
+\]
+Then $\Tr(A) = (n - 1) - (n - 1) = 0$, $\|A\|_F^2 = (n - 1)^2 + (n - 1) = n(n - 1)$, and $\|B\|_F^2 = 1$. Moreover, $AB = BA = (n - 1)E_{11}$, so $[A, B]_q = (1 - q)(n - 1)E_{11}$ and $\|[A, B]_q\|_F^2 = (1 - q)^2 (n - 1)^2$. Comparing with $g(n)(1 - q)^2 \|A\|_F^2 \|B\|_F^2 = (n^2 - 3n + 3)(1 - q)^2$ gives
+\[
+  \|[A, B]_q\|_F^2 - g(n)(1 - q)^2 \|A\|_F^2 \|B\|_F^2
+  = \bigl((n - 1)^2 - (n^2 - 3n + 3)\bigr)(1 - q)^2
+  = (n - 2)(1 - q)^2 > 0,
+\]
+since $n \ge 3$ and $1 - q > 1 > 0$.
+\end{proof}
+
+\begin{example}[Two Anti-Commutator Counterexamples at $n = 3$, $q = -1$]
+At $n = 3$, $g(3) = \frac{1}{2}$, so $\max[g(3)(1 - q)^2, 1 + q^2] = 1 + q^2$ for all $q \le 0$. At $q = -1$ (the anti-commutator $AB + BA$), Conjecture 2 asserts $\|AB + BA\|_F^2 \le 2\|A\|_F^2 \|B\|_F^2$ whenever $\Tr(A) = 0$.
+\begin{enumerate}
+  \item \textbf{Diagonal witness:} $A = \diag(2, -1, -1)$ ($\Tr(A) = 0$, $\|A\|_F^2 = 6$) and $B = \diag(1, 0, 0)$ ($\|B\|_F^2 = 1$) give $\|AB + BA\|_F^2 = 16 > 12 = 2\|A\|_F^2 \|B\|_F^2$ (ratio $8/3 \approx 2.6667$).
+  \item \textbf{Non-normal witness:} Taking $d = 1$, $s = 3$ in \eqref{eq:master-AB} gives $A = \begin{pmatrix} 1 & 3 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$ and $B = \begin{pmatrix} -1 & 0 & 0 \\ -3 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ with $\|A\|_F^2 = \|B\|_F^2 = 11$ and $\|AB + BA\|_F^2 = 247 > 242 = 2 \cdot 11^2$.
+\end{enumerate}
+\end{example}
+
+\section{Failure of Conjecture 1 Even When Both Matrices Are Traceless}
+
+In the counterexamples of Theorem~\ref{thm:conj1}, $A_n(s)$ is traceless while $\Tr(B_n(q, s, d)) = (q - 1)d \ne 0$. It is natural to ask whether Conjecture 1 can be salvaged by requiring \emph{both} $\Tr(A) = 0$ and $\Tr(B) = 0$. We show that the answer is still negative for every $q > 0$, $q \ne 1$, once $n$ is moderately large.
+
+\begin{theorem}[Disproof with Both Matrices Traceless]\label{thm:both-traceless}
+Let $q \in \mathbb{R} \setminus \{0, 1\}$, and let $n \ge 4$ be an integer satisfying
+\begin{equation}\label{eq:both-threshold}
+  (n - 3)\,q^2 > (1 + q^2)(2 + q^2).
+\end{equation}
+Then there exist real matrices $A, B \in M_n(\mathbb{C})$ with $\Tr(A) = 0$ and $\Tr(B) = 0$ such that
+\[
+  \|[A, B]_q\|_F^2 > (1 + q^2)\|A\|_F^2 \|B\|_F^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $m := n - 3 \ge 1$. Keep $A = A_n(s)$ from \eqref{eq:master-AB}, and modify $B_n(q, s, d)$ by placing $-\frac{(q - 1)d}{m}$ on the last $m$ diagonal entries:
+\[
+  \widetilde{B}_n(q, s, d) := \begin{pmatrix} qd & 0 & 0 \\ -s & -d & 0 \\ 0 & 0 & 0 \end{pmatrix} \oplus \left(-\frac{(q - 1)d}{m}\,I_m\right).
+\]
+Then $\Tr(A) = 0$ and $\Tr(\widetilde{B}_n) = qd - d + m\bigl(-\frac{(q-1)d}{m}\bigr) = 0$. Because $A$ vanishes outside the top-left $3 \times 3$ block and $\widetilde{B}_n$ is block diagonal with respect to the $3 + m$ partition, $[A, \widetilde{B}_n]_q = [A_n(s), B_n(q, s, d)]_q$ is unchanged, while
+\[
+  \|\widetilde{B}_n(q, s, d)\|_F^2 = s^2 + \left(1 + q^2 + \frac{(q - 1)^2}{m}\right) d^2.
+\]
+By Lemma~\ref{lem:master}, subtracting $(1 + q^2)\|A\|_F^2 \|\widetilde{B}_n\|_F^2$ from $\|[A, \widetilde{B}_n]_q\|_F^2$ gives
+\[
+  \|[A, \widetilde{B}_n]_q\|_F^2 - (1 + q^2)\|A\|_F^2 \|\widetilde{B}_n\|_F^2 = C(q, d, m)\,s^2 + K(q, d, m),
+\]
+where
+\[
+  C(q, d, m) := 2q(q - 1)d - (2 + q^2) - \frac{(1 + q^2)(q - 1)^2}{m}\,d^2
+\]
+and $K(q, d, m) := q^2(1 - q)^2 d^2 - 2(1 + q^2)\bigl(1 + q^2 + \frac{(q - 1)^2}{m}\bigr)d^2$. Choosing $d := \frac{mq}{(1 + q^2)(q - 1)}$ simplifies the $s^2$-coefficient to
+\[
+  C(q, d, m) = \frac{2mq^2}{1 + q^2} - (2 + q^2) - \frac{mq^2}{1 + q^2}
+  = \frac{mq^2 - (1 + q^2)(2 + q^2)}{1 + q^2} > 0
+\]
+by \eqref{eq:both-threshold}. Finally, choosing $s := \sqrt{\frac{|K(q, d, m)| + 1}{C(q, d, m)}}$ yields $C s^2 + K \ge 1 > 0$.
+\end{proof}
+
+\begin{remark}
+For $q = 2$, condition \eqref{eq:both-threshold} reads $4(n - 3) > 5 \cdot 6 = 30$, i.e., $n \ge 11$. For $q = 1/2$, it reads $\frac{1}{4}(n - 3) > \frac{5}{4} \cdot \frac{9}{4} = \frac{45}{16}$, i.e., $n \ge 15$.
+\end{remark}
+
+\section{Lean 4 Formalization}
+
+The accompanying Lean~4 file \texttt{QDeformedCommutatorDisproof.lean} formalizes the exact complex-matrix definitions
+\[
+  \texttt{qCommutator q A B := A * B - (q : ℂ) • (B * A)}, \qquad
+  \texttt{frobNormSq X := ∑ i, ∑ j, Complex.normSq (X i j)},
+\]
+together with proofs that \texttt{frobNormSq X = ∑ i, ∑ j, ‖X i j‖ \textasciicircum{} 2}, and proves the full complex-matrix theorem statements of Lemma~\ref{lem:master}, Theorem~\ref{thm:conj1} (\texttt{disprove\_conjecture1}), Theorem~\ref{thm:conj2} (\texttt{disprove\_conjecture2}), Theorem~\ref{thm:both-traceless} (\texttt{disprove\_both\_traceless}), and the concrete $3 \times 3$ integer witnesses (Example~\ref{ex:q2} and $q = -1$) without any \texttt{sorry}.
+
+\begin{thebibliography}{9}
+
+\bibitem{Audenaert2010}
+K.~M.~R. Audenaert,
+\emph{Variance bounds, with an application to norm bounds for commutators},
+Linear Algebra Appl.\ \textbf{432} (2010), 1126--1143.
+
+\bibitem{BW2005}
+A.~B\"ottcher and D.~Wenzel,
+\emph{How big can the commutator of two matrices be and how big is it typically?},
+Linear Algebra Appl.\ \textbf{403} (2005), 216--228.
+
+\bibitem{BW2008}
+A.~B\"ottcher and D.~Wenzel,
+\emph{The Frobenius norm and the commutator},
+Linear Algebra Appl.\ \textbf{429} (2008), 1864--1885.
+
+\bibitem{CKOS2022}
+D.~Chru\'sci\'nski, G.~Kimura, H.~Ohno, and T.~Singal,
+\emph{Bounding the Frobenius norm of a $q$-deformed commutator},
+Linear Algebra Appl.\ \textbf{646} (2022), 95--106.
+\href{https://arxiv.org/html/2202.11520v2}{arXiv:2202.11520v2}
+
+\bibitem{Nobori2026}
+M.~Nobori,
+\emph{A note on some upper bounds for the Frobenius norm of the $q$-deformed commutator},
+Linear Algebra Appl.\ \textbf{751} (2026).
+\href{https://arxiv.org/html/2608.03897v2}{arXiv:2608.03897v2}
+
+\bibitem{VongJin2008}
+S.~W. Vong and X.~Q. Jin,
+\emph{Proof of B\"ottcher and Wenzel's conjecture},
+Oper.\ Matrices \textbf{2} (2008), 435--442.
+
+\end{thebibliography}
+
+\end{document}

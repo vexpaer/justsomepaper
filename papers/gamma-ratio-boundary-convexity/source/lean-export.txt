@@ -1,0 +1,343 @@
+﻿import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Tactic
+
+
+/-!
+# Disproof of the Burić–Elezović (2011) Gamma-Ratio Concavity Conjecture
+
+
+In T. Burić and N. Elezović, *Some completely monotonic functions related to the psi function*,
+Mathematical Inequalities & Applications 14 (2011), no. 3, 679–691
+(https://files.ele-math.com/articles/mia-14-57.pdf, DOI: 10.7153/mia-14-57),
+Corollary 3 shows that for positive reals `a, b, c, d` with `a ≤ c` and
+`a * (2 * d - 1) ≤ c * (2 * b - 1)`, the function
+```
+  f(x) = Γ(c * x + d) ^ (1 / c) / Γ(a * x + b) ^ (1 / a) * (a / c) ^ x
+```
+is completely monotonic on `(0, ∞)`, and conjectures that `1 / f` is concave on `(0, ∞)`.
+
+
+This file formalizes the exact conjecture (`BuricElezovicConjecture`) using Mathlib's
+`Real.Gamma` and `ConcaveOn ℝ (Set.Ioi 0)` and proves without `sorry`:
+1. `disproof_buricElezovicConjecture`: `¬ BuricElezovicConjecture` via `(a, b, c, d) = (1, 3, 1, 1)`.
+2. `not_concave_poly_family`: for every `d > 0` and integer `m ≥ 2`, `1 / f` with
+   `(a, b, c, d) = (1, d + m, 1, d)` equals `∏ j ∈ Finset.range m, (x + d + j)` and is not
+   concave on `(0, ∞)`.
+3. `not_concave_distinct_scaling_1_3_2_1`: an explicit counterexample with strictly distinct
+   scaling `0 < a < c` (`a = 1, b = 3, c = 2, d = 1`) and strict inequality `1 < 10`.
+4. `concaveOn_Ioi_linear_upper_bound` and `not_concaveOn_Ioi_of_superlinear`: the general
+   linear growth bound for concave functions on `(0, ∞)` underlying the asymptotic obstruction
+   `α > 1`.
+-/
+
+
+noncomputable section
+
+
+namespace BuricElezovic2011
+
+
+/-- The function `f(x)` from Corollary 3 of Burić–Elezović (2011). -/
+def buricElezovicF (a b c d x : ℝ) : ℝ :=
+  (Real.Gamma (c * x + d)) ^ (1 / c) / (Real.Gamma (a * x + b)) ^ (1 / a) * (a / c) ^ x
+
+
+/-- The reciprocal `g(x) = 1 / f(x)` conjectured to be concave on `(0, ∞)`. -/
+def buricElezovicInvF (a b c d x : ℝ) : ℝ :=
+  1 / buricElezovicF a b c d x
+
+
+/-- Exact statement of the Burić–Elezović (2011) Corollary 3 concavity conjecture. -/
+def BuricElezovicConjecture : Prop :=
+  ∀ (a b c d : ℝ),
+    0 < a → 0 < b → 0 < c → 0 < d →
+    a ≤ c →
+    a * (2 * d - 1) ≤ c * (2 * b - 1) →
+    ConcaveOn ℝ (Set.Ioi (0 : ℝ)) (buricElezovicInvF a b c d)
+
+
+/-! ## Section 1: Equal-scaling polynomial counterexample family (`a = c = 1`) -/
+
+
+lemma gamma_add_nat_div {t : ℝ} (ht : 0 < t) :
+    ∀ m : ℕ, Real.Gamma (t + (m : ℝ)) / Real.Gamma t =
+      ∏ j ∈ Finset.range m, (t + (j : ℝ)) := by
+  intro m
+  induction m with
+  | zero =>
+    have hpos : 0 < Real.Gamma t := Real.Gamma_pos_of_pos ht
+    simp [ne_of_gt hpos]
+  | succ m ih =>
+    have hadd : t + ((m + 1 : ℕ) : ℝ) = (t + (m : ℝ)) + 1 := by
+      push_cast
+      ring
+    have hne : t + (m : ℝ) ≠ 0 := by positivity
+    rw [hadd, Real.Gamma_add_one hne, mul_div_assoc, ih, Finset.prod_range_succ, mul_comm]
+
+
+theorem buricElezovicInvF_poly_family {d : ℝ} (hd : 0 < d) (m : ℕ) {x : ℝ} (hx : 0 < x) :
+    buricElezovicInvF 1 (d + (m : ℝ)) 1 d x =
+      ∏ j ∈ Finset.range m, (x + d + (j : ℝ)) := by
+  unfold buricElezovicInvF buricElezovicF
+  simp only [one_mul, div_one, Real.rpow_one, Real.one_rpow, mul_one]
+  rw [one_div_div]
+  have harg : x + (d + (m : ℝ)) = (x + d) + (m : ℝ) := by ring
+  rw [harg]
+  exact gamma_add_nat_div (by linarith) m
+
+
+lemma poly_midpoint_gap {d : ℝ} (hd : 0 < d) :
+    ∀ m : ℕ, 2 ≤ m →
+      (2 * ∏ j ∈ Finset.range m, (2 + d + (j : ℝ)) <
+        (∏ j ∈ Finset.range m, (1 + d + (j : ℝ))) +
+        (∏ j ∈ Finset.range m, (3 + d + (j : ℝ)))) ∧
+      (∏ j ∈ Finset.range m, (1 + d + (j : ℝ)) <
+        ∏ j ∈ Finset.range m, (3 + d + (j : ℝ))) := by
+  intro m hm
+  induction m, hm using Nat.le_induction with
+  | base =>
+    simp only [Finset.prod_range_succ, Finset.range_zero, Finset.prod_empty, one_mul,
+      Nat.cast_zero, Nat.cast_one]
+    constructor <;> nlinarith
+  | succ m hm ih =>
+    rcases ih with ⟨hgap, hlt⟩
+    have hApos : 0 < ∏ j ∈ Finset.range m, (1 + d + (j : ℝ)) :=
+      Finset.prod_pos fun j _ => by positivity
+    have hCpos : 0 < ∏ j ∈ Finset.range m, (3 + d + (j : ℝ)) :=
+      Finset.prod_pos fun j _ => by positivity
+    simp only [Finset.prod_range_succ]
+    set A := ∏ j ∈ Finset.range m, (1 + d + (j : ℝ))
+    set B := ∏ j ∈ Finset.range m, (2 + d + (j : ℝ))
+    set C := ∏ j ∈ Finset.range m, (3 + d + (j : ℝ))
+    have hu : (2 : ℝ) < 2 + d + (m : ℝ) := by positivity
+    have h1 : 1 + d + (m : ℝ) = (2 + d + (m : ℝ)) - 1 := by ring
+    have h3 : 3 + d + (m : ℝ) = (2 + d + (m : ℝ)) + 1 := by ring
+    rw [h1, h3]
+    constructor <;> nlinarith
+
+
+theorem not_concave_poly_family {d : ℝ} (hd : 0 < d) {m : ℕ} (hm : 2 ≤ m) :
+    ¬ ConcaveOn ℝ (Set.Ioi (0 : ℝ)) (buricElezovicInvF 1 (d + (m : ℝ)) 1 d) := by
+  intro hc
+  have hmid := hc.2 (by norm_num : (1 : ℝ) ∈ Set.Ioi (0 : ℝ))
+    (by norm_num : (3 : ℝ) ∈ Set.Ioi (0 : ℝ))
+    (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
+  simp only [smul_eq_mul] at hmid
+  have hpt : (1 / 2 : ℝ) * 1 + 1 / 2 * 3 = 2 := by norm_num
+  rw [hpt,
+      buricElezovicInvF_poly_family hd m (by norm_num : (0 : ℝ) < 1),
+      buricElezovicInvF_poly_family hd m (by norm_num : (0 : ℝ) < 3),
+      buricElezovicInvF_poly_family hd m (by norm_num : (0 : ℝ) < 2)] at hmid
+  have hgap := (poly_midpoint_gap hd m hm).1
+  linarith
+
+
+theorem buricElezovicInvF_1_3_1_1 {x : ℝ} (hx : 0 < x) :
+    buricElezovicInvF 1 3 1 1 x = (x + 1) * (x + 2) := by
+  have h := buricElezovicInvF_poly_family (by norm_num : (0 : ℝ) < 1) 2 hx
+  have h3 : (1 : ℝ) + ((2 : ℕ) : ℝ) = 3 := by norm_num
+  rw [h3] at h
+  rw [h]
+  simp only [Finset.prod_range_succ, Finset.range_zero, Finset.prod_empty, one_mul,
+    Nat.cast_zero, Nat.cast_one]
+  ring
+
+
+theorem not_concave_1_3_1_1 :
+    ¬ ConcaveOn ℝ (Set.Ioi (0 : ℝ)) (buricElezovicInvF 1 3 1 1) := by
+  have h := not_concave_poly_family (by norm_num : (0 : ℝ) < 1) (le_refl 2)
+  have h3 : (1 : ℝ) + ((2 : ℕ) : ℝ) = 3 := by norm_num
+  rw [h3] at h
+  exact h
+
+
+/-- Main Theorem: Complete disproof of the Burić–Elezović (2011) Corollary 3 Conjecture. -/
+theorem disproof_buricElezovicConjecture : ¬ BuricElezovicConjecture := by
+  intro hconj
+  have hc := hconj 1 3 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  exact not_concave_1_3_1_1 hc
+
+
+/-! ## Section 2: Explicit counterexample with strictly distinct scaling (`a = 1 < 2 = c`) -/
+
+
+private lemma gamma_two : Real.Gamma 2 = 1 := by
+  rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.Gamma_add_one (by norm_num), Real.Gamma_one]
+  norm_num
+
+
+private lemma gamma_three : Real.Gamma 3 = 2 := by
+  rw [show (3 : ℝ) = 2 + 1 by norm_num, Real.Gamma_add_one (by norm_num), gamma_two]
+  norm_num
+
+
+private lemma gamma_four : Real.Gamma 4 = 6 := by
+  rw [show (4 : ℝ) = 3 + 1 by norm_num, Real.Gamma_add_one (by norm_num), gamma_three]
+  norm_num
+
+
+private lemma gamma_five : Real.Gamma 5 = 24 := by
+  rw [show (5 : ℝ) = 4 + 1 by norm_num, Real.Gamma_add_one (by norm_num), gamma_four]
+  norm_num
+
+
+private lemma gamma_six : Real.Gamma 6 = 120 := by
+  rw [show (6 : ℝ) = 5 + 1 by norm_num, Real.Gamma_add_one (by norm_num), gamma_five]
+  norm_num
+
+
+private lemma gamma_seven : Real.Gamma 7 = 720 := by
+  rw [show (7 : ℝ) = 6 + 1 by norm_num, Real.Gamma_add_one (by norm_num), gamma_six]
+  norm_num
+
+
+private lemma invF_1_3_2_1_at_1 :
+    buricElezovicInvF 1 3 2 1 1 = 12 / Real.sqrt 2 := by
+  unfold buricElezovicInvF buricElezovicF
+  have h1 : (2 : ℝ) * 1 + 1 = 3 := by norm_num
+  have h2 : (1 : ℝ) * 1 + 3 = 4 := by norm_num
+  rw [h1, h2, div_one, Real.rpow_one, Real.rpow_one, ← Real.sqrt_eq_rpow,
+      gamma_three, gamma_four]
+  have hs : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+  field_simp [hs]
+  ring
+
+
+private lemma invF_1_3_2_1_at_2 :
+    buricElezovicInvF 1 3 2 1 2 = 96 / Real.sqrt 24 := by
+  unfold buricElezovicInvF buricElezovicF
+  have h1 : (2 : ℝ) * 2 + 1 = 5 := by norm_num
+  have h2 : (1 : ℝ) * 2 + 3 = 5 := by norm_num
+  have hpow : (1 / 2 : ℝ) ^ (2 : ℝ) = 1 / 4 := by
+    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    norm_num
+  rw [h1, h2, div_one, Real.rpow_one, ← Real.sqrt_eq_rpow, gamma_five, hpow]
+  have hs : Real.sqrt 24 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+  field_simp [hs]
+  ring
+
+
+private lemma invF_1_3_2_1_at_3 :
+    buricElezovicInvF 1 3 2 1 3 = 960 / Real.sqrt 720 := by
+  unfold buricElezovicInvF buricElezovicF
+  have h1 : (2 : ℝ) * 3 + 1 = 7 := by norm_num
+  have h2 : (1 : ℝ) * 3 + 3 = 6 := by norm_num
+  have hpow : (1 / 2 : ℝ) ^ (3 : ℝ) = 1 / 8 := by
+    rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    norm_num
+  rw [h1, h2, div_one, Real.rpow_one, ← Real.sqrt_eq_rpow, gamma_seven, gamma_six, hpow]
+  have hs : Real.sqrt 720 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+  field_simp [hs]
+  ring
+
+
+/-- Counterexample with strictly distinct scaling `0 < a < c` (`a = 1, b = 3, c = 2, d = 1`). -/
+theorem not_concave_distinct_scaling_1_3_2_1 :
+    ¬ ConcaveOn ℝ (Set.Ioi (0 : ℝ)) (buricElezovicInvF 1 3 2 1) := by
+  intro hc
+  have hmid := hc.2 (by norm_num : (1 : ℝ) ∈ Set.Ioi (0 : ℝ))
+    (by norm_num : (3 : ℝ) ∈ Set.Ioi (0 : ℝ))
+    (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
+  simp only [smul_eq_mul] at hmid
+  have hpt : (1 / 2 : ℝ) * 1 + 1 / 2 * 3 = 2 := by norm_num
+  rw [hpt, invF_1_3_2_1_at_1, invF_1_3_2_1_at_2, invF_1_3_2_1_at_3] at hmid
+  have hsqrt2_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hsqrt24_pos : 0 < Real.sqrt 24 := Real.sqrt_pos.mpr (by norm_num)
+  have hsqrt720_pos : 0 < Real.sqrt 720 := Real.sqrt_pos.mpr (by norm_num)
+  have hsqrt2_lt : Real.sqrt 2 < 3 / 2 := by
+    by_contra h
+    push_neg at h
+    have hsq : (3 / 2 : ℝ) ^ 2 ≤ (Real.sqrt 2) ^ 2 := by nlinarith
+    rw [Real.sq_sqrt (by norm_num)] at hsq
+    norm_num at hsq
+  have hsqrt720_lt : Real.sqrt 720 < 27 := by
+    by_contra h
+    push_neg at h
+    have hsq : (27 : ℝ) ^ 2 ≤ (Real.sqrt 720) ^ 2 := by nlinarith
+    rw [Real.sq_sqrt (by norm_num)] at hsq
+    norm_num at hsq
+  have hsqrt24_gt : (24 / 5 : ℝ) < Real.sqrt 24 := by
+    by_contra h
+    push_neg at h
+    have hnn : 0 ≤ Real.sqrt 24 := Real.sqrt_nonneg 24
+    have hsq : (Real.sqrt 24) ^ 2 ≤ (24 / 5 : ℝ) ^ 2 := by nlinarith
+    rw [Real.sq_sqrt (by norm_num)] at hsq
+    norm_num at hsq
+  have hg1 : (8 : ℝ) < 12 / Real.sqrt 2 := by
+    have h : 8 * Real.sqrt 2 < 12 := by linarith
+    calc (8 : ℝ) = (8 * Real.sqrt 2) / Real.sqrt 2 := by
+          field_simp [ne_of_gt hsqrt2_pos]
+      _ < 12 / Real.sqrt 2 := div_lt_div_of_pos_right h hsqrt2_pos
+  have hg3 : (320 / 9 : ℝ) < 960 / Real.sqrt 720 := by
+    have h : (320 / 9 : ℝ) * Real.sqrt 720 < 960 := by linarith
+    calc (320 / 9 : ℝ) = ((320 / 9 : ℝ) * Real.sqrt 720) / Real.sqrt 720 := by
+          field_simp [ne_of_gt hsqrt720_pos]
+      _ < 960 / Real.sqrt 720 := div_lt_div_of_pos_right h hsqrt720_pos
+  have hg2 : 96 / Real.sqrt 24 < (20 : ℝ) := by
+    have h : (96 : ℝ) < 20 * Real.sqrt 24 := by linarith
+    calc 96 / Real.sqrt 24 < (20 * Real.sqrt 24) / Real.sqrt 24 :=
+          div_lt_div_of_pos_right h hsqrt24_pos
+      _ = 20 := by field_simp [ne_of_gt hsqrt24_pos]
+  linarith
+
+
+/-! ## Section 3: General linear growth bound for concave functions on `(0, ∞)` -/
+
+
+theorem concaveOn_Ioi_linear_upper_bound {g : ℝ → ℝ}
+    (hc : ConcaveOn ℝ (Set.Ioi (0 : ℝ)) g) :
+    ∀ x : ℝ, 2 ≤ x → g x ≤ (g 2 - g 1) * x + (2 * g 1 - g 2) := by
+  intro x hx
+  rcases eq_or_lt_of_le hx with rfl | hlt
+  · linarith
+  · have hx1 : 0 < x - 1 := by linarith
+    have ht0 : 0 ≤ (x - 2) / (x - 1) := div_nonneg (by linarith) (le_of_lt hx1)
+    have hs0 : 0 ≤ 1 / (x - 1) := div_nonneg (by norm_num) (le_of_lt hx1)
+    have hts : (x - 2) / (x - 1) + 1 / (x - 1) = 1 := by
+      field_simp [ne_of_gt hx1]
+      ring
+    have hcomb : (x - 2) / (x - 1) * 1 + 1 / (x - 1) * x = 2 := by
+      field_simp [ne_of_gt hx1]
+      ring
+    have h := hc.2 (by norm_num : (1 : ℝ) ∈ Set.Ioi (0 : ℝ))
+      (by linarith : x ∈ Set.Ioi (0 : ℝ)) ht0 hs0 hts
+    simp only [smul_eq_mul] at h
+    rw [hcomb] at h
+    have hmul : ((x - 2) / (x - 1) * g 1 + 1 / (x - 1) * g x) * (x - 1) ≤ g 2 * (x - 1) :=
+      mul_le_mul_of_nonneg_right h (le_of_lt hx1)
+    have hsimp : ((x - 2) / (x - 1) * g 1 + 1 / (x - 1) * g x) * (x - 1) =
+        (x - 2) * g 1 + g x := by
+      field_simp [ne_of_gt hx1]
+    rw [hsimp] at hmul
+    linarith
+
+
+theorem not_concaveOn_Ioi_of_superlinear {g : ℝ → ℝ}
+    (hsuper : ∀ M : ℝ, ∃ x : ℝ, 2 ≤ x ∧ M * x < g x) :
+    ¬ ConcaveOn ℝ (Set.Ioi (0 : ℝ)) g := by
+  intro hc
+  let M : ℝ := |g 2 - g 1| + |2 * g 1 - g 2| + 1
+  rcases hsuper M with ⟨x, hx2, hMx⟩
+  have hlin := concaveOn_Ioi_linear_upper_bound hc x hx2
+  have h1 : g 2 - g 1 ≤ |g 2 - g 1| := le_abs_self _
+  have h2 : 2 * g 1 - g 2 ≤ |2 * g 1 - g 2| := le_abs_self _
+  have h3 : (g 2 - g 1) * x + (2 * g 1 - g 2) ≤ M * x := by
+    have hxpos : 0 < x := by linarith
+    have habs2 : 0 ≤ |2 * g 1 - g 2| := abs_nonneg _
+    nlinarith
+  linarith
+
+
+end BuricElezovic2011
+
+
+#print axioms BuricElezovic2011.disproof_buricElezovicConjecture
+#print axioms BuricElezovic2011.not_concave_poly_family
+#print axioms BuricElezovic2011.not_concave_distinct_scaling_1_3_2_1
+#print axioms BuricElezovic2011.concaveOn_Ioi_linear_upper_bound
+#print axioms BuricElezovic2011.not_concaveOn_Ioi_of_superlinear

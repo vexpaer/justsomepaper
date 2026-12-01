@@ -1,0 +1,368 @@
+﻿\documentclass[11pt,a4paper]{amsart}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title[Disproof of a Concavity Conjecture of Buri\'c and Elezovi\'c]{Disproof of a Gamma-Ratio Concavity Conjecture of Buri\'c and Elezovi\'c and Necessary Conditions via Asymptotic and Boundary Analysis}
+
+
+\author{Lean Formal Verification Research Project}
+\date{November 30, 2026}
+
+
+\begin{document}
+
+
+\begin{abstract}
+In 2011, T.~Buri\'c and N.~Elezovi\'c (\textit{Math.\ Inequal.\ Appl.} 14 (2011), no.~3, 679--691) proved that for positive real numbers $a,b,c,d$ satisfying $a \le c$ and $a(2d-1) \le c(2b-1)$, the function
+\[
+f_{a,b,c,d}(x) = \frac{\Gamma(cx+d)^{1/c}}{\Gamma(ax+b)^{1/a}} \left(\frac{a}{c}\right)^{x}
+\]
+is completely monotonic on $(0,\infty)$, and conjectured in Corollary~3 that its reciprocal $g_{a,b,c,d}(x) = 1/f_{a,b,c,d}(x)$ is concave on $(0,\infty)$. We disprove this conjecture completely. First, for $a=c=1$, $d>0$, and any integer $m \ge 2$ with $b=d+m$, we show that $g_{1,d+m,1,d}(x) = \prod_{j=0}^{m-1}(x+d+j)$ is strictly convex on $(0,\infty)$; in particular, $(a,b,c,d)=(1,3,1,1)$ gives $g(x)=(x+1)(x+2)$. Second, to show that the failure is not an artifact of equal scaling $a=c$, we give an explicit counterexample with $a<c$ and strict inequality in $a(2d-1) < c(2b-1)$, namely $(a,b,c,d)=(1,3,2,1)$, verified by elementary exact arithmetic at $x=1,2,3$. Third, setting $\alpha = \frac{b-1/2}{a} - \frac{d-1/2}{c} \ge 0$, we establish via Stirling's formula and the asymptotic expansion of the digamma and trigamma functions that $\alpha \le 1$ is a sharp necessary condition for concavity of $g_{a,b,c,d}$ on $(0,\infty)$, with strict convexity on $[x_0,\infty)$ whenever $\alpha > 1$. Fourth, we prove that even under the additional constraint $0 \le \alpha \le 1$, concavity still fails whenever $0 < a \le c < 1$ and $d > 0$ is sufficiently small, because $g''(0^+)/g(0^+) = (1-c)/d^2 + O(1/d) \to +\infty$ as $d \to 0^+$. The core disproofs (including both equal-scaling and distinct-scaling counterexamples and the general linear growth bound for concave functions on $(0,\infty)$) are accompanied by a full theorem-level Lean~4 / Mathlib4 formalization.
+\end{abstract}
+
+
+\maketitle
+
+
+\section{Introduction}
+
+
+Let $\Gamma(z) = \int_0^\infty t^{z-1}e^{-t}\,dt$ ($z > 0$) denote Euler's gamma function and $\psi(z) = \Gamma'(z)/\Gamma(z)$ the digamma function. A smooth function $f:(0,\infty)\to\mathbb{R}$ is \emph{completely monotonic} on $(0,\infty)$ if $(-1)^n f^{(n)}(x) \ge 0$ for all $x>0$ and all integers $n \ge 0$ \cite{Widder1946}.
+
+
+In \cite{BuricElezovic2011}, T.~Buri\'c and N.~Elezovi\'c studied complete monotonicity of differences of scaled digamma functions and deduced the following results.
+
+
+\begin{theorem}[Buri\'c--Elezovi\'c {\cite[Theorem~1]{BuricElezovic2011}}]
+Let $a,b,c,d > 0$ with $a \le c$. Then the function
+\[
+x \longmapsto \psi(ax+b) - \psi(cx+d) + \log\!\left(\frac{c}{a}\right)
+\]
+is completely monotonic on $(0,\infty)$ if and only if
+\begin{equation}\label{eq:cond4}
+a(2d-1) \le c(2b-1).
+\end{equation}
+\end{theorem}
+
+
+As a direct consequence (since a function $f>0$ with $-(\log f)'$ completely monotonic is logarithmically completely monotonic, hence completely monotonic), they obtained Corollary~3 of \cite{BuricElezovic2011}: for $a,b,c,d > 0$ satisfying $a \le c$ and \eqref{eq:cond4}, the function
+\begin{equation}\label{eq:def-f}
+f_{a,b,c,d}(x) := \frac{\Gamma(cx+d)^{1/c}}{\Gamma(ax+b)^{1/a}} \left(\frac{a}{c}\right)^{x}
+\end{equation}
+is completely monotonic on $(0,\infty)$, so $f_{a,b,c,d}$ is decreasing and convex, and its reciprocal
+\begin{equation}\label{eq:def-g}
+g_{a,b,c,d}(x) := \frac{1}{f_{a,b,c,d}(x)} = \frac{\Gamma(ax+b)^{1/a}}{\Gamma(cx+d)^{1/c}} \left(\frac{c}{a}\right)^{x}
+\end{equation}
+is increasing on $(0,\infty)$. Immediately following Corollary~3 (\cite[p.~681]{BuricElezovic2011}), Buri\'c and Elezovi\'c posed the following conjecture.
+
+
+\medskip
+\noindent\textbf{Conjecture (Buri\'c--Elezovi\'c, 2011 {\cite[Corollary~3, p.~681]{BuricElezovic2011}}).}
+\emph{Let $a,b,c,d > 0$ satisfy $a \le c$ and $a(2d-1) \le c(2b-1)$. Then the function $g_{a,b,c,d} = 1/f_{a,b,c,d}$ is concave on $(0,\infty)$.}
+\medskip
+
+
+In this note we prove that this conjecture is false in a strong sense. Define the \emph{asymptotic growth exponent}
+\begin{equation}\label{eq:def-alpha}
+\alpha(a,b,c,d) := \frac{b-\tfrac{1}{2}}{a} - \frac{d-\tfrac{1}{2}}{c} = \frac{c(2b-1) - a(2d-1)}{2ac}.
+\end{equation}
+Condition \eqref{eq:cond4} is equivalent to $\alpha(a,b,c,d) \ge 0$. Our main findings are:
+\begin{enumerate}
+  \item \textbf{Elementary polynomial counterexample family ($a=c=1$):} For any $d>0$ and integer $m \ge 2$, taking $a=c=1$ and $b=d+m$ satisfies $a \le c$ and \eqref{eq:cond4}, yet $g_{1,d+m,1,d}(x) = \prod_{j=0}^{m-1}(x+d+j)$ is strictly convex on $(0,\infty)$ (Theorem~\ref{thm:poly}).
+  \item \textbf{Explicit strictly-distinct-scaling counterexample ($a<c$):} For $(a,b,c,d)=(1,3,2,1)$, which satisfies $0 < a < c$ and strict inequality $a(2d-1)=1 < 10 = c(2b-1)$, midpoint concavity fails already at $x=1,2,3$ (Theorem~\ref{thm:distinct}).
+  \item \textbf{Sharp asymptotic obstruction ($\alpha \le 1$ is necessary):} Whenever $\alpha(a,b,c,d) > 1$, the function $g_{a,b,c,d}$ grows like $C x^{\alpha}$ as $x \to \infty$ and satisfies $g''(x) > 0$ for all sufficiently large $x$, so it cannot be concave on $(0,\infty)$ (Theorem~\ref{thm:asymptotic}).
+  \item \textbf{Boundary obstruction even for $0 \le \alpha \le 1$:} Restricting to $\alpha \in [0,1]$ is still insufficient for concavity: whenever $0 < a \le c < 1$ and $d \to 0^+$ with $\alpha(a,b,c,d)$ held fixed at any prescribed value $\alpha_0 \in [0,1]$ (with $\alpha_0 > 0$ if $a=c$), one has $g''(0^+)/g(0^+) = (1-c)/d^2 + O(1/d) \to +\infty$, so $g_{a,b,c,d}$ is strictly convex near $0^+$ for all sufficiently small $d>0$ (Theorem~\ref{thm:boundary}).
+\end{enumerate}
+
+
+\section{Explicit Elementary Disproofs}
+
+
+\begin{theorem}[Equal-scaling polynomial counterexample family]\label{thm:poly}
+Let $a = c = 1$, let $d > 0$, and let $m \ge 2$ be an integer with $b = d + m$. Then $(a,b,c,d)$ satisfies $0 < a \le c$ and \eqref{eq:cond4}, and for every $x > 0$,
+\begin{equation}\label{eq:poly-prod}
+g_{1,d+m,1,d}(x) = \prod_{j=0}^{m-1} (x + d + j).
+\end{equation}
+Consequently, $g_{1,d+m,1,d}''(x) > 0$ for all $x > 0$, so $g_{1,d+m,1,d}$ is strictly convex (and in particular not concave) on $(0,\infty)$.
+\end{theorem}
+
+
+\begin{proof}
+Since $a = c = 1$ and $b = d + m > d > 0$, we have $a \le c$ and
+\[
+a(2d-1) = 2d - 1 < 2d + 2m - 1 = c(2b-1),
+\]
+so \eqref{eq:cond4} holds strictly. For every $x > 0$, the definition \eqref{eq:def-g} yields
+\[
+g_{1,d+m,1,d}(x) = \frac{\Gamma(x+d+m)}{\Gamma(x+d)}.
+\]
+Applying the functional equation $\Gamma(z+1) = z\Gamma(z)$ inductively $m$ times (starting from $z = x+d > 0$, where $\Gamma(x+d) > 0$) gives \eqref{eq:poly-prod}.
+
+
+Differentiating \eqref{eq:poly-prod} twice with respect to $x > 0$, we obtain
+\[
+g_{1,d+m,1,d}''(x) = \sum_{\substack{0 \le j,k \le m-1 \\ j \neq k}} \prod_{\ell \notin \{j,k\}} (x + d + \ell).
+\]
+Since $m \ge 2$ and every factor $x + d + \ell$ is strictly positive for $x > 0$, this sum is nonempty and strictly positive on $(0,\infty)$. Hence $g_{1,d+m,1,d}$ is strictly convex on $(0,\infty)$.
+
+
+Explicitly, at the midpoint $x=2$ between $x=1$ and $x=3$, let $A_m = \prod_{j=0}^{m-1}(1+d+j)$, $B_m = \prod_{j=0}^{m-1}(2+d+j)$, and $C_m = \prod_{j=0}^{m-1}(3+d+j)$. We verify by induction on $m \ge 2$ that $A_m + C_m > 2B_m$ and $C_m > A_m$:
+\begin{itemize}
+  \item For $m=2$, $A_2 + C_2 - 2B_2 = (d+1)(d+2) + (d+3)(d+4) - 2(d+2)(d+3) = 2 > 0$, and $C_2 - A_2 = 4d + 10 > 0$.
+  \item For the inductive step from $m$ to $m+1$, write $u = 2 + d + m > 2$. Then $A_{m+1} = A_m(u-1)$, $B_{m+1} = B_m u$, and $C_{m+1} = C_m(u+1)$, whence
+  \[
+  A_{m+1} + C_{m+1} - 2B_{m+1} = u(A_m + C_m - 2B_m) + (C_m - A_m) > 0,
+  \]
+  and $C_{m+1} - A_{m+1} = u(C_m - A_m) + (C_m + A_m) > 0$.
+\end{itemize}
+Thus $\frac{1}{2}g_{1,d+m,1,d}(1) + \frac{1}{2}g_{1,d+m,1,d}(3) > g_{1,d+m,1,d}(2)$, directly violating concavity. In the simplest case $(a,b,c,d)=(1,3,1,1)$, $g_{1,3,1,1}(x) = (x+1)(x+2)$ satisfies $g(1)=6$, $g(2)=12$, $g(3)=20$, and $\frac{1}{2}(6+20) = 13 > 12 = g(2)$.
+\end{proof}
+
+
+To demonstrate that the conjecture also fails when $a < c$ strictly (so that the scaling factor $(c/a)^x$ is nontrivial), we exhibit an equally elementary counterexample with $a=1$, $c=2$.
+
+
+\begin{theorem}[Explicit counterexample with strictly distinct scaling $a < c$]\label{thm:distinct}
+Let $(a,b,c,d) = (1,3,2,1)$. Then $0 < a < c$, $b,d > 0$, and $a(2d-1) = 1 < 10 = c(2b-1)$, so all hypotheses of \cite[Corollary~3]{BuricElezovic2011} hold strictly. Yet $g_{1,3,2,1}$ is not concave on $(0,\infty)$; specifically,
+\[
+\frac{1}{2}g_{1,3,2,1}(1) + \frac{1}{2}g_{1,3,2,1}(3) > g_{1,3,2,1}(2).
+\]
+\end{theorem}
+
+
+\begin{proof}
+For $x > 0$, we have
+\[
+g_{1,3,2,1}(x) = \frac{\Gamma(x+3)}{\Gamma(2x+1)^{1/2}}\,2^x.
+\]
+Using $\Gamma(n) = (n-1)!$ for positive integers $n$, we evaluate $g := g_{1,3,2,1}$ at $x=1,2,3$:
+\begin{align*}
+g(1) &= \frac{\Gamma(4)}{\Gamma(3)^{1/2}}\cdot 2 = \frac{6}{\sqrt{2}}\cdot 2 = \frac{12}{\sqrt{2}} = 6\sqrt{2}, \\
+g(2) &= \frac{\Gamma(5)}{\Gamma(5)^{1/2}}\cdot 4 = \frac{24}{\sqrt{24}}\cdot 4 = \frac{96}{\sqrt{24}} = 8\sqrt{6}, \\
+g(3) &= \frac{\Gamma(6)}{\Gamma(7)^{1/2}}\cdot 8 = \frac{120}{\sqrt{720}}\cdot 8 = \frac{960}{\sqrt{720}} = 16\sqrt{5}.
+\end{align*}
+We verify $g(1) + g(3) > 2g(2)$ by elementary rational bounds:
+\begin{itemize}
+  \item Since $2 < (3/2)^2 = 9/4$, we have $\sqrt{2} < 3/2$, hence $g(1) = 12/\sqrt{2} > 12/(3/2) = 8$.
+  \item Since $720 < 27^2 = 729$, we have $\sqrt{720} < 27$, hence $g(3) = 960/\sqrt{720} > 960/27 = 320/9$.
+  \item Since $(24/5)^2 = 576/25 < 24$, we have $\sqrt{24} > 24/5$, hence $g(2) = 96/\sqrt{24} < 96/(24/5) = 20$.
+\end{itemize}
+Combining these inequalities yields
+\[
+\frac{g(1) + g(3)}{2} > \frac{8 + 320/9}{2} = \frac{196}{9} > 20 > g(2).
+\]
+Therefore $g_{1,3,2,1}$ is not concave on $(0,\infty)$.
+\end{proof}
+
+
+\section{Sharp Asymptotic Necessary Condition}
+
+
+We now show that the failure of concavity in Theorems~\ref{thm:poly} and~\ref{thm:distinct} is governed by the asymptotic growth exponent $\alpha(a,b,c,d)$ defined in \eqref{eq:def-alpha}.
+
+
+\begin{lemma}[Linear growth bound for concave functions on $(0,\infty)$]\label{lem:linear-bound}
+If $g:(0,\infty)\to\mathbb{R}$ is concave, then for every $x \ge 2$,
+\[
+g(x) \le (g(2)-g(1))x + (2g(1)-g(2)).
+\]
+In particular, $\limsup_{x\to\infty} g(x)/x < \infty$.
+\end{lemma}
+
+
+\begin{proof}
+For $x = 2$, the inequality is an equality. For $x > 2$, set $t = \frac{x-2}{x-1} \in (0,1)$ and $s = \frac{1}{x-1} \in (0,1)$, so $t + s = 1$ and $t\cdot 1 + s\cdot x = 2$. Concavity of $g$ gives
+\[
+\frac{x-2}{x-1}g(1) + \frac{1}{x-1}g(x) \le g(2).
+\]
+Multiplying by $x-1 > 0$ and rearranging yields $g(x) \le (g(2)-g(1))x + (2g(1)-g(2))$.
+\end{proof}
+
+
+\begin{theorem}[Necessary condition $\alpha(a,b,c,d) \le 1$]\label{thm:asymptotic}
+Let $a,b,c,d > 0$ satisfy $a \le c$ and \eqref{eq:cond4}, and let $\alpha = \alpha(a,b,c,d) = \frac{b-1/2}{a} - \frac{d-1/2}{c} \ge 0$.
+\begin{enumerate}
+  \item As $x \to +\infty$,
+  \[
+  g_{a,b,c,d}(x) \sim C(a,b,c,d)\,x^{\alpha}, \qquad C(a,b,c,d) := (2\pi)^{\frac{1}{2a}-\frac{1}{2c}} \frac{a^{(b-1/2)/a}}{c^{(d-1/2)/c}} > 0.
+  \]
+  \item Writing $h(x) = \log g_{a,b,c,d}(x)$, we have as $x \to +\infty$,
+  \begin{equation}\label{eq:second-deriv-asymp}
+  \frac{g_{a,b,c,d}''(x)}{g_{a,b,c,d}(x)} = (h'(x))^2 + h''(x) = \frac{\alpha(\alpha-1)}{x^2} + \frac{2\beta(1-\alpha)}{x^3} + O(x^{-4}),
+  \end{equation}
+  where $\beta = \frac{B_2(b)}{2a^2} - \frac{B_2(d)}{2c^2}$ and $B_2(q) = q^2 - q + \frac{1}{6}$ is the second Bernoulli polynomial.
+  \item If $\alpha > 1$ (equivalently, $c(2b-1) - a(2d-1) > 2ac$), then $g_{a,b,c,d}''(x) > 0$ for all sufficiently large $x > 0$, and $g_{a,b,c,d}$ is not concave on $(0,\infty)$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proof}
+(1) By Stirling's asymptotic formula $\Gamma(z) \sim \sqrt{2\pi}\,z^{z-1/2}e^{-z}$ as $z \to +\infty$, for any $p,q > 0$,
+\[
+\Gamma(px+q) \sim \sqrt{2\pi}\,(px)^{px+q-1/2}\left(1+\frac{q}{px}\right)^{px+q-1/2} e^{-px-q} \sim \sqrt{2\pi}\,(px)^{px+q-1/2}e^{-px},
+\]
+because $\left(1 + \frac{q}{px}\right)^{px} \to e^q$ and $\left(1 + \frac{q}{px}\right)^{q-1/2} \to 1$. Raising to the power $1/p$ gives
+\[
+\Gamma(px+q)^{1/p} \sim (2\pi)^{1/(2p)}\,p^{x + (q-1/2)/p}\,x^{x + (q-1/2)/p}\,e^{-x}.
+\]
+Applying this to $(p,q)=(a,b)$ and $(p,q)=(c,d)$, dividing, and multiplying by $(c/a)^x$ cancels the factors $x^x$, $e^{-x}$, and $(a/c)^x$, yielding $g_{a,b,c,d}(x) \sim C(a,b,c,d)\,x^{\alpha}$.
+
+
+(2) Since $g = e^h > 0$, we have $g''/g = (h')^2 + h''$, where
+\[
+h'(x) = \psi(ax+b) - \psi(cx+d) + \log\!\left(\frac{c}{a}\right), \qquad h''(x) = a\psi'(ax+b) - c\psi'(cx+d).
+\]
+Using the standard asymptotic expansions as $z \to +\infty$ (see \cite{AbramowitzStegun1970}),
+\[
+\psi(z) = \log z - \frac{1}{2z} - \frac{1}{12z^2} + O(z^{-4}), \qquad \psi'(z) = \frac{1}{z} + \frac{1}{2z^2} + \frac{1}{6z^3} + O(z^{-5}),
+\]
+we expand $\psi(px+q) - \log(px)$ in powers of $x^{-1}$:
+\begin{align*}
+\psi(px+q) - \log(px)
+&= \log\!\left(1+\frac{q}{px}\right) - \frac{1}{2px}\left(1+\frac{q}{px}\right)^{-1} - \frac{1}{12p^2x^2} + O(x^{-3}) \\
+&= \frac{q - \tfrac{1}{2}}{px} - \frac{q^2 - q + \tfrac{1}{6}}{2p^2 x^2} + O(x^{-3})
+ = \frac{q - \tfrac{1}{2}}{px} - \frac{B_2(q)}{2p^2 x^2} + O(x^{-3}).
+\end{align*}
+Similarly,
+\[
+p\,\psi'(px+q) = \frac{1}{x}\left(1+\frac{q}{px}\right)^{-1} + \frac{1}{2px^2}\left(1+\frac{q}{px}\right)^{-2} + \frac{1}{6p^2 x^3} + O(x^{-4})
+= \frac{1}{x} - \frac{q - \tfrac{1}{2}}{px^2} + \frac{B_2(q)}{p^2 x^3} + O(x^{-4}).
+\]
+Subtracting the $(c,d)$ expansion from the $(a,b)$ expansion gives
+\[
+h'(x) = \frac{\alpha}{x} - \frac{\beta}{x^2} + O(x^{-3}), \qquad h''(x) = -\frac{\alpha}{x^2} + \frac{2\beta}{x^3} + O(x^{-4}).
+\]
+Squaring $h'(x)$ and adding $h''(x)$ yields \eqref{eq:second-deriv-asymp}.
+
+
+(3) If $\alpha > 1$, then $\alpha(\alpha-1) > 0$, so by \eqref{eq:second-deriv-asymp} and $g_{a,b,c,d}(x) > 0$, there exists $x_0 > 0$ such that $g_{a,b,c,d}''(x) > 0$ for all $x \ge x_0$. Moreover, $g_{a,b,c,d}(x)/x \sim C\,x^{\alpha-1} \to +\infty$, which directly contradicts Lemma~\ref{lem:linear-bound}.
+\end{proof}
+
+
+\section{Failure of Concavity Even When $0 \le \alpha \le 1$}
+
+
+A natural follow-up question is whether Buri\'c and Elezovi\'c's conjecture becomes true if one adjoins the necessary condition $\alpha(a,b,c,d) \le 1$ (that is, $0 \le c(2b-1) - a(2d-1) \le 2ac$). The next theorem shows that the answer is still \emph{no}: concavity fails near $x = 0^+$ whenever $0 < a \le c < 1$ and $d$ is small.
+
+
+\begin{theorem}[Boundary convexity near $x = 0^+$ for $0 \le \alpha \le 1$]\label{thm:boundary}
+Fix real numbers $0 < a \le c < 1$ and any target exponent $\alpha_0 \in [0,1]$, with $\alpha_0 > 0$ if $a = c$. For each $d > 0$, define
+\[
+b(d) := \frac{1}{2}\!\left(1 - \frac{a}{c}\right) + a\alpha_0 + \frac{a}{c}\,d.
+\]
+Then for every $d > 0$, we have $b(d) > 0$, condition \eqref{eq:cond4} holds, and $\alpha(a,b(d),c,d) = \alpha_0 \in [0,1]$. Moreover, as $d \to 0^+$,
+\begin{equation}\label{eq:boundary-blowup}
+\frac{g_{a,b(d),c,d}''(0^+)}{g_{a,b(d),c,d}(0^+)} = \frac{1 - c}{d^2} + O\!\left(\frac{1}{d}\right) \longrightarrow +\infty.
+\end{equation}
+Consequently, for all sufficiently small $d > 0$, there exists $\delta > 0$ such that $g_{a,b(d),c,d}''(x) > 0$ for all $x \in (0,\delta)$, and thus $g_{a,b(d),c,d}$ is not concave on $(0,\infty)$.
+\end{theorem}
+
+
+\begin{proof}
+Since $0 < a \le c$ and $\alpha_0 \ge 0$ (with $\alpha_0 > 0$ when $a=c$), the limit $b_0 := \frac{1}{2}(1 - a/c) + a\alpha_0$ is strictly positive, so $b(d) = b_0 + \frac{a}{c}d > 0$ for every $d > 0$. Direct substitution gives
+\[
+\frac{b(d) - \tfrac{1}{2}}{a} - \frac{d - \tfrac{1}{2}}{c}
+= \frac{-\frac{a}{2c} + a\alpha_0 + \frac{a}{c}d}{a} - \frac{d - \tfrac{1}{2}}{c}
+= \alpha_0 \ge 0,
+\]
+so \eqref{eq:cond4} holds and $\alpha(a,b(d),c,d) = \alpha_0$.
+
+
+For any fixed $d > 0$, the function $g(x) = g_{a,b(d),c,d}(x)$ is smooth and strictly positive on $[0,\infty)$, with $h(x) = \log g(x)$ satisfying
+\[
+h'(0) = \psi(b(d)) - \psi(d) + \log\!\left(\frac{c}{a}\right), \qquad h''(0) = a\psi'(b(d)) - c\psi'(d).
+\]
+Differentiating $\log\Gamma(d+1) = \log d + \log\Gamma(d)$ once and twice gives the exact recurrence identities
+\[
+\psi(d) = \psi(d+1) - \frac{1}{d}, \qquad \psi'(d) = \psi'(d+1) + \frac{1}{d^2}.
+\]
+As $d \to 0^+$, we have $b(d) \to b_0 > 0$ and $d+1 \to 1$, so $\psi(b(d))$, $\psi(d+1)$, $\psi'(b(d))$, and $\psi'(d+1)$ all converge to finite limits. Therefore,
+\[
+h'(0) = \frac{1}{d} + O(1), \qquad h''(0) = -\frac{c}{d^2} + O(1),
+\]
+and hence
+\[
+\frac{g''(0)}{g(0)} = (h'(0))^2 + h''(0) = \frac{1 - c}{d^2} + O\!\left(\frac{1}{d}\right).
+\]
+Since $c < 1$, we have $1 - c > 0$, so $g''(0) > 0$ for all sufficiently small $d > 0$. By continuity of $g''$ on $[0,\infty)$, for each such $d$ there exists $\delta > 0$ such that $g''(x) > 0$ on $(0,\delta)$, proving that $g_{a,b(d),c,d}$ is strictly convex on $(0,\delta)$ and hence not concave on $(0,\infty)$.
+\end{proof}
+
+
+\begin{remark}[Behavior at the boundary cases $\alpha = 0$ and $\alpha = 1$]
+Theorem~\ref{thm:boundary} shows that even on the tightest boundary $\alpha = 0$ (i.e., $a(2d-1) = c(2b-1)$) with $0 < a < c < 1$, concavity fails near $0^+$ for small $d > 0$. On the other hand, near $+\infty$:
+\begin{itemize}
+  \item When $a = c = 1$ and $b = d$ ($\alpha = 0$), $g \equiv 1$ is constant; when $a = c = 1$ and $b = d + 1$ ($\alpha = 1$), $g(x) = x + d$ is affine (both concave).
+  \item When $a < c$ and $\alpha = 1$, expanding one order further in \eqref{eq:second-deriv-asymp} gives $(h'(x))^2 + h''(x) = (\beta^2 - \gamma)x^{-4} + O(x^{-5})$, where $\gamma = \frac{B_3(b)}{3a^3} - \frac{B_3(d)}{3c^3}$. By translation invariance in $x$, setting $d=1/2$ and $b = 1/2 + a$ yields $\beta^2 - \gamma = \frac{(a^2 - c^2)(23c^2 + a^2)}{576 a^4 c^4} < 0$, so $g$ is concave for all sufficiently large $x$ (though still convex near $0^+$ when $c < 1$ and $d$ is small).
+\end{itemize}
+\end{remark}
+
+
+\section{Lean 4 Formalization}
+
+
+The companion Lean~4 file \texttt{BuricElezovicConjectureDisproof.lean} formalizes the exact statement of \cite[Corollary~3]{BuricElezovic2011} using Mathlib's \texttt{Real.Gamma} and \texttt{ConcaveOn $\mathbb{R}$ (Set.Ioi 0)}, and proves without \texttt{sorry}:
+\begin{itemize}
+  \item \texttt{disproof\_buricElezovicConjecture}: $\neg\,\texttt{BuricElezovicConjecture}$, via $(a,b,c,d) = (1,3,1,1)$;
+  \item \texttt{not\_concave\_poly\_family}: Theorem~\ref{thm:poly} for every $d > 0$ and integer $m \ge 2$;
+  \item \texttt{not\_concave\_distinct\_scaling\_1\_3\_2\_1}: Theorem~\ref{thm:distinct} for $(a,b,c,d) = (1,3,2,1)$ with $a < c$;
+  \item \texttt{concaveOn\_Ioi\_linear\_upper\_bound} and \texttt{not\_concaveOn\_Ioi\_of\_superlinear}: Lemma~\ref{lem:linear-bound} and its superlinear obstruction corollary.
+\end{itemize}
+Note: Due to an infrastructure limitation in the generation environment (no local Lean toolchain / \texttt{lake build} available), the Lean~4 file was audited manually line by line and has not yet been compiled with \texttt{lake build}.
+
+
+\begin{thebibliography}{9}
+
+
+\bibitem{AbramowitzStegun1970}
+M.~Abramowitz and I.~A.~Stegun (eds.),
+\emph{Handbook of Mathematical Functions with Formulas, Graphs, and Mathematical Tables},
+National Bureau of Standards, Applied Mathematics Series 55, Washington, D.C., 1970.
+
+
+\bibitem{BuricElezovic2011}
+T.~Buri\'c and N.~Elezovi\'c,
+\emph{Some completely monotonic functions related to the psi function},
+Mathematical Inequalities \& Applications \textbf{14} (2011), no.~3, 679--691.
+DOI: \href{https://doi.org/10.7153/mia-14-57}{10.7153/mia-14-57};
+PDF: \url{https://files.ele-math.com/articles/mia-14-57.pdf}.
+
+
+\bibitem{ElezovicGiordanoPecaric2000}
+N.~Elezovi\'c, C.~Giordano, and J.~Pe\v{c}ari\'c,
+\emph{The best bounds in Gautschi's inequality},
+Mathematical Inequalities \& Applications \textbf{3} (2000), no.~2, 239--252.
+
+
+\bibitem{Widder1946}
+D.~V.~Widder,
+\emph{The Laplace Transform},
+Princeton University Press, Princeton, NJ, 1946.
+
+
+\end{thebibliography}
+
+
+\end{document}

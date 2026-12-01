@@ -1,0 +1,204 @@
+﻿Improved POVM Unsteerability Thresholds for Two-Qutrit and Two-Qudit Isotropic and Werner States via Two-Dimensional Subspace Reduction
+Catalog Target: Open Quantum Problem N21 (POVM steering threshold of two-qutrit isotropic and Werner states, horizon: Sharp, status as of 2026-11-30: Open).
+Status Claim: Partial Progress (Improved) — strict analytical improvements over the best known POVM local hidden-state (LHS) bounds for both two-qutrit isotropic and two-qutrit Werner states (and all $d \ge 3$ isotropic states, plus $d = 4$ Werner states), exceeding the explicit $\eta = 0.35$ benchmark in the N21 residual and refuting a recent numerical conjecture. The full N21 question (whether POVMs ever beat projective measurements on these states) remains open on the narrowed gaps $[\frac{8275}{23328}, \frac{5}{12}]$ (isotropic) and $[\frac{7}{16}, \frac{2}{3}]$ (Werner).
+Date: 2026-11-30
+Formal Verification: Lean 4 (v4.36.0, zero sorry, zero custom axioms, zero warnings) in N21_Subspace_LHS_Verified.lean; independent symbolic and Monte Carlo verification in verify_n21_subspace_lhs.py.
+AI Disclosure: Developed and formally verified with AI assistance (Gemini); all algebraic identities, integrals, and inequalities are machine-checked in Lean 4 and SymPy/NumPy.
+
+
+________________
+
+
+Abstract
+We establish strictly improved analytical local hidden-state (LHS) models for arbitrary positive operator-valued measures (POVMs) on two-qudit isotropic states $\rho^{\mathrm{iso}}\eta(d)$ and Werner states $\rho^{\mathrm{W}}\eta(d)$ by reducing $d$-dimensional POVMs to two-dimensional subspaces and invoking the exact two-qubit POVM steering theorem of Zhang–Chitambar (2024) and Renner (2024).
+
+
+1. Discrete 2-Design Subspace Reduction (Theorem 1): Averaging the qubit LHS model over any complex projective 2-design of rank-2 subspaces in $\mathbb{C}^d$ — in $d = 3$, just the 9 orthogonal complements of the Hesse SIC-POVM — proves POVM unsteerability of:
+
+
+   * $\rho^{\mathrm{iso}}_\eta(d)$ for all $\eta \le \frac{5d - 4}{4(d^2 - 1)}$ (for $d = 3$: $\eta \le \frac{11}{32} = 0.34375 > \frac{8}{27} \approx 0.29630$), strictly improving the Barrett (2002) / Almeida et al. (2007) bound $\frac{(3d-1)(d-1)^{d-1}}{(d+1)d^d}$ in every dimension $d \ge 2$;
+   * $\rho^{\mathrm{W}}_\eta(d)$ for all $\eta \le \frac{d + 4}{4(d + 1)}$ (for $d = 3$: $\eta \le \frac{7}{16} = 0.43750 > \frac{43}{108} \approx 0.39815$; for $d = 4$: $\eta \le \frac{2}{5} = 0.40000 > \frac{499}{1280} \approx 0.38984$), strictly improving the Nguyen–Gühne (2020) bound for both $d = 3$ and $d = 4$.
+
+
+2. Thresholded Grassmannian Subspace Reduction (Theorem 2): On the Grassmannian $\mathrm{Gr}(2, \mathbb{C}^d)$, discarding rank-1 POVM effects whose subspace overlap $\langle \psi_a | Q | \psi_a \rangle$ falls below the Neyman–Pearson-optimal threshold $x_0 = \frac{4}{3d}$ and routing the remainder to a dummy outcome post-processed uniformly proves POVM unsteerability of $\rho^{\mathrm{iso}}\eta(d)$ for all $$\eta \le \eta{\mathrm{iso}}^{\mathrm{th}}(d) := \frac{(59 d^2 - 72 d + 16),(3d - 4)^{d - 1}}{4,(d^2 - 1),(3d)^d}.$$ For $d = 3$, this gives $$\eta^{\mathrm{POVM}}{\mathrm{iso}}(3) \ge \frac{8275}{23328} \approx 0.354724 > 0.35,$$ surpassing the explicit $\eta = 0.35$ sub-target in N21 and rigorously refuting the recent numerical conjecture $\eta^{\mathrm{POVM}}{\mathrm{iso}}(3) \approx 0.3$ of Jia, Guo, Li, Dong, and Gao (2026). Asymptotically, $\lim_{d \to \infty} d,\eta_{\mathrm{iso}}^{\mathrm{th}}(d) = \frac{59}{12} e^{-4/3} \approx 1.296019$, improving both the unthresholded $5/4 = 1.25$ and Barrett–Almeida's $3/e \approx 1.103638$.
+
+
+3. Neyman–Pearson Optimality (Theorem 3): Among all measurable overlap weightings $f:[0,1]\to[0,1]$ in the 2D-subspace reduction, $f^(x) = \mathbf{1}[x \ge \frac{4}{3d}]$ uniquely maximizes $\eta_{\mathrm{iso}}$ for all $d \ge 3$, whereas $f^(x) \equiv 1$ uniquely maximizes $\eta_{\mathrm{W}}$ for $d \in {2, 3, 4}$.
+
+
+________________
+
+
+1. Setup and Background
+Let $\mathcal{H} = \mathbb{C}^d$ ($d \ge 2$). The two-qudit isotropic state and Werner state of visibility $\eta \in [0, 1]$ are $$\rho^{\mathrm{iso}}\eta(d) = \eta,|\Phi_d\rangle\langle\Phi_d| + (1 - \eta),\frac{I{d^2}}{d^2}, \qquad \rho^{\mathrm{W}}\eta(d) = \eta,\frac{P{\mathrm{as}}}{\binom{d}{2}} + (1 - \eta),\frac{I_{d^2}}{d^2},$$ where $|\Phi_d\rangle = \frac{1}{\sqrt{d}}\sum_{i=0}^{d-1}|ii\rangle$ and $P_{\mathrm{as}} = \frac{1}{2}(I_{d^2} - \mathbb{F})$ is the projector onto the antisymmetric subspace of $\mathbb{C}^d \otimes \mathbb{C}^d$ ($\mathbb{F}$ being the swap operator).
+
+
+When Alice performs a POVM $\mathbf{E} = {E_a}{a=1}^m$ ($E_a \ge 0$, $\sum{a=1}^m E_a = I_d$), Bob's unnormalized steered assemblages are $$\sigma_a^{\mathrm{iso}}(\eta) = \mathrm{Tr}A!\left[(E_a \otimes I_d)\rho^{\mathrm{iso}}\eta(d)\right] = \frac{1}{d}!\left(\eta E_a^T + (1 - \eta)\frac{\mathrm{Tr}(E_a)}{d} I_d\right),$$ $$\sigma_a^{\mathrm{W}}(\eta) = \mathrm{Tr}A!\left[(E_a \otimes I_d)\rho^{\mathrm{W}}\eta(d)\right] = \frac{1}{d}!\left(\eta \frac{\mathrm{Tr}(E_a) I_d - E_a}{d - 1} + (1 - \eta)\frac{\mathrm{Tr}(E_a)}{d} I_d\right).$$ A state $\rho_{AB}$ is POVM-unsteerable (from Alice to Bob) if there exist a probability space $(\Lambda, \nu)$, Bob hidden states ${\rho_\lambda}{\lambda \in \Lambda} \subset \mathcal{D}(\mathbb{C}^d)$ independent of $\mathbf{E}$, and response functions $p(a \mid \mathbf{E}, \lambda) \ge 0$ with $\sum{a=1}^m p(a \mid \mathbf{E}, \lambda) = 1$ such that $\sigma_a = \int_\Lambda p(a \mid \mathbf{E}, \lambda),\rho_\lambda,d\nu(\lambda)$ for every POVM $\mathbf{E}$ and outcome $a$.
+
+
+For $d = 2$, Zhang and Chitambar (PRL 132, 250201 (2024)) and Renner (PRL 132, 250202 (2024)) closed the two-qubit POVM steering problem, proving that $\rho^{\mathrm{W}}{1/2}(2)$ (and hence $\rho^{\mathrm{iso}}{1/2}(2)$) is POVM-unsteerable:
+
+
+Lemma 1 (Exact Two-Qubit POVM LHS Theorem; Zhang–Chitambar 2024, Renner 2024).
+Let $V \subset \mathbb{C}^d$ be any 2-dimensional subspace with orthogonal projector $Q$. For every POVM $\mathbf{F} = {F_a}{a=1}^m$ on $V$ ($F_a \ge 0$, $\sum{a=1}^m F_a = Q$), there exist a probability space $(\Lambda_V, \nu_V)$, hidden states ${\rho_{V,\mu}} \subset \mathcal{D}(V) \subset \mathcal{D}(\mathbb{C}^d)$, and valid response functions $q_{\mathrm{iso}}(a \mid \mathbf{F}, \mu)$ and $q_{\mathrm{W}}(a \mid \mathbf{F}, \mu)$ such that for all $a = 1, \dots, m$: $$\int_{\Lambda_V} q_{\mathrm{iso}}(a \mid \mathbf{F}, \mu),\rho_{V,\mu},d\nu_V(\mu) = \frac{1}{4} F_a + \frac{1}{8}\mathrm{Tr}(F_a),Q,$$ $$\int_{\Lambda_V} q_{\mathrm{W}}(a \mid \mathbf{F}, \mu),\rho_{V,\mu},d\nu_V(\mu) = \frac{3}{8}\mathrm{Tr}(F_a),Q - \frac{1}{4} F_a.$$
+
+
+(Proof of Lemma 1: Apply the exact $\eta_2 = 1/2$ two-qubit LHS theorem on $V \cong \mathbb{C}^2$ to $\mathbf{F}^T$ for the isotropic equation—using $\sigma_a^{\mathrm{iso}}(1/2) = \frac{1}{2}(\frac{1}{2} F_a + \frac{1}{4}\mathrm{Tr}(F_a)Q)$—and directly to $\mathbf{F}$ for the Werner equation—using $\sigma_a^{\mathrm{W}}(1/2) = \frac{1}{2}(\frac{1}{2}(\mathrm{Tr}(F_a)Q - F_a) + \frac{1}{4}\mathrm{Tr}(F_a)Q) = \frac{3}{8}\mathrm{Tr}(F_a)Q - \frac{1}{4}F_a$.)
+
+
+For $d = 3$ (Open Quantum Problem N21), the projective thresholds are $\eta^{\mathrm{PVM}}{\mathrm{iso}}(3) = \frac{5}{12} \approx 0.416667$ and $\eta^{\mathrm{PVM}}{\mathrm{W}}(3) = \frac{2}{3} \approx 0.666667$, whereas the best previously known analytical POVM LHS lower bounds were $\frac{8}{27} \approx 0.296296$ (Barrett 2002; Almeida et al. 2007) and $\frac{43}{108} \approx 0.398148$ (Nguyen–Gühne 2020).
+
+
+________________
+
+
+2. Theorem 1: Unthresholded 2D-Subspace & Discrete 2-Design Reduction
+Theorem 1 (Unthresholded 2D-Subspace POVM LHS Bounds for All $d \ge 2$).
+For every dimension $d \ge 2$:
+
+
+1. The two-qudit isotropic state $\rho^{\mathrm{iso}}_\eta(d)$ is POVM-unsteerable for all $$\eta \le \eta_{\mathrm{iso}}^{\mathrm{un}}(d) := \frac{5d - 4}{4(d^2 - 1)}.$$ For every $d \ge 2$, this strictly improves the Barrett–Almeida bound: $$\frac{5d - 4}{4(d^2 - 1)} > \frac{(3d - 1)(d - 1)^{d - 1}}{(d + 1) d^d}.$$
+2. The two-qudit Werner state $\rho^{\mathrm{W}}_\eta(d)$ is POVM-unsteerable for all $$\eta \le \eta_{\mathrm{W}}^{\mathrm{un}}(d) := \frac{d + 4}{4(d + 1)}.$$ For $d = 3$ ($\frac{7}{16} = 0.4375 > \frac{43}{108} \approx 0.39815$) and $d = 4$ ($\frac{2}{5} = 0.4000 > \frac{499}{1280} \approx 0.38984$), this strictly improves the Nguyen–Gühne bound.
+3. In $d = 3$, the Haar average over $\mathrm{Gr}(2, \mathbb{C}^3)$ can be replaced by the uniform discrete average over just the 9 rank-2 orthogonal complements $Q_j = I_3 - |u_j\rangle\langle u_j|$ of the Hesse SIC-POVM.
+Proof of Theorem 1
+Let $\mathbf{E} = {E_a}_{a=1}^m$ be an arbitrary POVM on $\mathbb{C}^d$. For the isotropic case, replace $\mathbf{E}$ by $\mathbf{E}^T = {E_a^T}$ (which is also a valid POVM on $\mathbb{C}^d$); thus it suffices to reproduce $\frac{1}{d}(\eta E_a + (1 - \eta)\frac{\mathrm{Tr}(E_a)}{d} I_d)$ without transpose.
+
+
+Sample a Haar-random rank-2 orthogonal projector $Q$ on $\mathbb{C}^d$ (equivalently, a Haar-random 2-dimensional subspace $V = \mathrm{range}(Q) \in \mathrm{Gr}(2, \mathbb{C}^d)$). Define the compressed operators $$F_a^{(Q)} := Q E_a Q \qquad (a = 1, \dots, m).$$ Since $E_a \ge 0$ and $\sum_{a=1}^m E_a = I_d$, we have $F_a^{(Q)} \ge 0$ and $\sum_{a=1}^m F_a^{(Q)} = Q I_d Q = Q$, so $\mathbf{F}^{(Q)}$ is a valid POVM on $V \cong \mathbb{C}^2$.
+
+
+Define the composite hidden variable $\lambda = (Q, \mu)$ where $Q$ is Haar-random on $\mathrm{Gr}(2, \mathbb{C}^d)$ and $\mu \sim \nu_{\mathrm{range}(Q)}$ from Lemma 1, with hidden state $\rho_{Q, \mu} \in \mathcal{D}(\mathrm{range}(Q)) \subset \mathcal{D}(\mathbb{C}^d)$ and response function $p(a \mid \mathbf{E}, Q, \mu) := q_{\mathrm{iso}}(a \mid \mathbf{F}^{(Q)}, \mu)$ (or $q_{\mathrm{W}}$ for the Werner state). By Lemma 1, the resulting assemblage is $$\sigma_a^{\mathrm{iso}} = \mathbb{E}_Q!\left[\frac{1}{4} Q E_a Q + \frac{1}{8}\mathrm{Tr}(Q E_a Q),Q\right], \qquad \sigma_a^{\mathrm{W}} = \mathbb{E}_Q!\left[\frac{3}{8}\mathrm{Tr}(Q E_a Q),Q - \frac{1}{4} Q E_a Q\right].$$
+
+
+By linearity in $E_a$ and $U(d)$-invariance of the Haar measure on $\mathrm{Gr}(2, \mathbb{C}^d)$, it suffices to evaluate both expectations on a rank-1 projector $P = |\psi\rangle\langle\psi|$. Let $X := \langle\psi | Q | \psi\rangle = \mathrm{Tr}(Q P Q) \in [0, 1]$. Under the Haar distribution on $\mathrm{Gr}(2, \mathbb{C}^d)$, $X$ is the squared norm of the projection of a fixed unit vector onto a Haar-random 2-plane in $\mathbb{C}^d$, hence $X \sim \mathrm{Beta}(2, d - 2)$ (for $d \ge 3$, and $X \equiv 1$ for $d = 2$), with exact first two moments $$\mathbb{E}[X] = \frac{2}{d}, \qquad \mathbb{E}[X^2] = \frac{2 \cdot 3}{d(d + 1)} = \frac{6}{d(d + 1)}.$$ For any rank-1 $P = |\psi\rangle\langle\psi|$, we have $\mathrm{Tr}(Q P Q) = X$, $\langle\psi | Q P Q | \psi\rangle = X^2$, and $\langle\psi | \mathrm{Tr}(Q P Q) Q | \psi\rangle = X^2$. By $U(d)$-covariance, any map $P \mapsto \mathcal{L}(P) = a P + b I_d$ is uniquely determined by $I_{\mathrm{tr}} = \mathrm{Tr}(\mathcal{L}(P)) = a + d b$ and $I_\psi = \langle\psi|\mathcal{L}(P)|\psi\rangle = a + b$, giving $a = \frac{d I_\psi - I_{\mathrm{tr}}}{d - 1}$ and $b = \frac{I_{\mathrm{tr}} - I_\psi}{d - 1}$.
+
+
+* Isotropic case: $I_{\mathrm{tr}} = \frac{1}{2}\mathbb{E}[X] = \frac{1}{d}$ and $I_\psi = (\frac{1}{4} + \frac{1}{8})\mathbb{E}[X^2] = \frac{3}{8} \cdot \frac{6}{d(d+1)} = \frac{9}{4 d(d+1)}$. Therefore $$a = \frac{1}{d - 1}!\left(\frac{9}{4(d + 1)} - \frac{1}{d}\right) = \frac{5d - 4}{4 d(d^2 - 1)}, \qquad \eta_{\mathrm{iso}}^{\mathrm{un}}(d) = d \cdot a = \frac{5d - 4}{4(d^2 - 1)}.$$
+* Werner case: $I_{\mathrm{tr}} = \frac{1}{2}\mathbb{E}[X] = \frac{1}{d}$ and $I_\psi = (\frac{3}{8} - \frac{1}{4})\mathbb{E}[X^2] = \frac{1}{8} \cdot \frac{6}{d(d+1)} = \frac{3}{4 d(d+1)}$. Matching $I_\psi = \langle\psi|\sigma^{\mathrm{W}}(P)|\psi\rangle = \frac{1 - \eta}{d^2}$ yields $$1 - \eta = \frac{3d}{4(d + 1)} \implies \eta_{\mathrm{W}}^{\mathrm{un}}(d) = \frac{d + 4}{4(d + 1)}.$$
+
+
+Proof of strict superiority over Barrett–Almeida for all $d \ge 2$: Clearing the positive denominators $4(d - 1)(d + 1) d^d$, the inequality $\frac{5d - 4}{4(d^2 - 1)} > \frac{(3d - 1)(d - 1)^{d - 1}}{(d + 1) d^d}$ is equivalent to $$(5d - 4) d^d > 4(3d - 1)(d - 1)^d.$$ Writing $m = d - 1 \ge 1$ and retaining the first three terms of the binomial expansion $(m + 1)^d = \sum_{j=0}^d \binom{d}{j} m^{d-j}$ gives $$2 d^d = 2(m + 1)^d \ge \bigl(2 m^2 + 2 d m + d(d - 1)\bigr) m^{d - 2} = (5d - 2)(d - 1)^{d - 1}.$$ Multiplying by $(5d - 4) > 0$ yields $$2(5d - 4) d^d \ge (5d - 4)(5d - 2)(d - 1)^{d - 1} = \bigl(8(3d - 1)(d - 1) + d^2 + 2d\bigr)(d - 1)^{d - 1} > 8(3d - 1)(d - 1)^d,$$ and dividing by $2$ completes the proof for all $d \ge 2$. (Formally verified in Lean 4 as unthresholded_beats_barrett_all_d.)
+
+
+Discrete 2-design reduction in $d = 3$: Because both $Q E Q$ and $\mathrm{Tr}(Q E Q) Q$ are degree-2 polynomials in $Q = I_3 - |u\rangle\langle u|$, averaging over any complex projective 2-design ${|u_j\rangle}{j=1}^M \subset \mathbb{C}^3$ reproduces the exact Haar averages. Taking the 9 Hesse SIC vectors $|u_j\rangle = \frac{1}{\sqrt{2}} v_j$ with $v_j \in \mathbb{Z}[\omega]^3$ ($\omega = e^{2\pi i/3}$): $$v_1, v_2, v_3 = (0, 1, -1), (0, 1, -\omega), (0, 1, -\omega^2), \quad v_4, v_5, v_6 = (-1, 0, 1), (-\omega, 0, 1), (-\omega^2, 0, 1),$$ $$v_7, v_8, v_9 = (1, -1, 0), (1, -\omega, 0), (1, -\omega^2, 0),$$ direct exact arithmetic over $M_3(\mathbb{Z}[\omega])$ (formally verified in Lean 4 as hesse_2design_QEQ, hesse_2design_trQEQ_Q, qutrit_isotropic_11_32, and qutrit_werner_7_16) gives for every $3 \times 3$ matrix $E$: $$\frac{1}{9}\sum{j=1}^9 Q_j E Q_j = \frac{5}{12} E + \frac{1}{12}\mathrm{Tr}(E) I_3, \qquad \frac{1}{9}\sum_{j=1}^9 \mathrm{Tr}(Q_j E Q_j),Q_j = \frac{1}{12} E + \frac{5}{12}\mathrm{Tr}(E) I_3.$$ Substituting into $\sigma_a^{\mathrm{iso}}$ and $\sigma_a^{\mathrm{W}}$ recovers $\eta_{\mathrm{iso}}^{\mathrm{un}}(3) = \frac{11}{32}$ and $\eta_{\mathrm{W}}^{\mathrm{un}}(3) = \frac{7}{16}$ identically with only 9 subspaces. $\square$
+
+
+________________
+
+
+3. Theorem 2 & Theorem 3: Thresholded 2D-Subspace Reduction and Optimality
+Theorem 2 (Thresholded 2D-Subspace Isotropic Bound, All $d \ge 2$).
+For every integer $d \ge 2$, the two-qudit isotropic state $\rho^{\mathrm{iso}}_\eta(d)$ is POVM-unsteerable for all $$\eta \le \eta_{\mathrm{iso}}^{\mathrm{th}}(d) := \frac{(59 d^2 - 72 d + 16),(3d - 4)^{d - 1}}{4,(d^2 - 1),(3d)^d}.$$ In particular, for $d = 3$: $$\eta^{\mathrm{POVM}}{\mathrm{iso}}(3) \ge \frac{8275}{23328} \approx 0.354724 > 0.35 > \frac{11}{32} > \frac{8}{27},$$ *and for $d = 4$, $\eta^{\mathrm{POVM}}{\mathrm{iso}}(4) \ge \frac{112}{405} \approx 0.276543 > \frac{4}{15} > \frac{297}{1280}$. Asymptotically, $\lim_{d \to \infty} d,\eta_{\mathrm{iso}}^{\mathrm{th}}(d) = \frac{59}{12} e^{-4/3} \approx 1.296019$.*
+
+
+Theorem 3 (Neyman–Pearson Optimality within the 2D-Subspace Family).
+Among all measurable weightings $f:[0, 1] \to [0, 1]$ applied to rank-1 projected effects $G_a^{(Q)} = f(\langle\psi_a|Q|\psi_a\rangle) Q E_a Q$ with dummy-outcome uniform post-processing, $f^(x) = \mathbf{1}[x \ge \frac{4}{3d}]$ uniquely (a.e.) maximizes the isotropic visibility (achieving $\eta_{\mathrm{iso}}^{\mathrm{th}}(d)$), while $f^(x) \equiv 1$ uniquely (a.e.) maximizes the Werner visibility for $d \in {2, 3, 4}$ (achieving $\frac{d+4}{4(d+1)}$).
+Proof of Theorems 2 and 3
+By spectral decomposition of each $E_a$ into rank-1 operators followed by classical post-processing (coarse-graining), it suffices to construct the LHS model for an arbitrary rank-1 POVM $\mathbf{E} = {\alpha_a P_a}_{a=1}^m$ ($P_a = |\psi_a\rangle\langle\psi_a|$, $\alpha_a > 0$, $\sum_a \alpha_a P_a = I_d$, $\sum_a \alpha_a = d$).
+
+
+Fix a measurable weighting function $f: [0, 1] \to [0, 1]$. For each Haar-random rank-2 projector $Q \in \mathrm{Gr}(2, \mathbb{C}^d)$, define the $(m + 1)$-outcome POVM $\mathbf{G}^{(Q)} = {G_1^{(Q)}, \dots, G_m^{(Q)}, G_0^{(Q)}}$ on $\mathrm{range}(Q) \cong \mathbb{C}^2$ by $$G_a^{(Q)} := f(\langle\psi_a | Q | \psi_a\rangle),Q E_a Q \quad (a = 1, \dots, m), \qquad G_0^{(Q)} := Q - \sum_{a=1}^m G_a^{(Q)}.$$ Since $0 \le f \le 1$, we have $0 \le G_a^{(Q)} \le Q E_a Q$ and $G_0^{(Q)} = \sum_{a=1}^m (1 - f(\langle\psi_a|Q|\psi_a\rangle)) Q E_a Q \ge 0$, with $\sum_{a=1}^m G_a^{(Q)} + G_0^{(Q)} = Q$.
+
+
+Apply Lemma 1 to $\mathbf{G}^{(Q)}$ on $\mathrm{range}(Q)$, obtaining response functions $q_{\mathrm{iso}}(a \mid \mathbf{G}^{(Q)}, \mu)$ for $a \in {0, 1, \dots, m}$. Define Alice's response function on ${1, \dots, m}$ by uniformly post-processing the dummy outcome $0$: $$p(a \mid \mathbf{E}, Q, \mu) := q_{\mathrm{iso}}(a \mid \mathbf{G}^{(Q)}, \mu) + \frac{\alpha_a}{d},q_{\mathrm{iso}}(0 \mid \mathbf{G}^{(Q)}, \mu).$$ Clearly $p(a \mid \mathbf{E}, Q, \mu) \ge 0$ and $\sum_{a=1}^m p(a \mid \mathbf{E}, Q, \mu) = 1 - q_{\mathrm{iso}}(0) + (\sum_{a=1}^m \frac{\alpha_a}{d}) q_{\mathrm{iso}}(0) = 1$.
+
+
+For any rank-1 projector $P = |\psi\rangle\langle\psi|$, $U(d)$-invariance gives $$\mathcal{T}f(P) := \mathbb{E}Q!\left[f(\langle\psi|Q|\psi\rangle)!\left(\frac{1}{4} Q P Q + \frac{1}{8}\mathrm{Tr}(Q P Q),Q\right)\right] = A(f),P + B(f),I_d,$$ where, setting $X = \langle\psi|Q|\psi\rangle \sim \mathrm{Beta}(2, d - 2)$: $$I{\mathrm{tr}}(f) = A(f) + d B(f) = \mathbb{E}!\left[\frac{1}{2} X f(X)\right], \qquad I\psi(f) = A(f) + B(f) = \mathbb{E}!\left[\frac{3}{8} X^2 f(X)\right],$$ so $A(f) = \frac{d I_\psi(f) - I_{\mathrm{tr}}(f)}{d - 1}$.
+
+
+For the dummy outcome $0$, linearity and the POVM identities $\sum_{b=1}^m \alpha_b P_b = I_d$ and $\sum_{b=1}^m \alpha_b = d$ give $$\mathbb{E}Q[\sigma{0, Q}] = \sum_{b=1}^m \alpha_b \bigl(\mathcal{T}1(P_b) - \mathcal{T}f(P_b)\bigr) = \Bigl((A(1) - A(f)) + d(B(1) - B(f))\Bigr) I_d = \left(\frac{1}{d} - I{\mathrm{tr}}(f)\right) I_d.$$ Therefore, Bob's averaged assemblage is $$\sigma_a^{\mathrm{LHS}} = \alpha_a \mathcal{T}f(P_a) + \frac{\alpha_a}{d}\left(\frac{1}{d} - I{\mathrm{tr}}(f)\right) I_d = \alpha_a!\left(A(f) P_a + \frac{1 - d A(f)}{d^2} I_d\right) = \frac{1}{d}!\left(\eta(f),E_a + (1 - \eta(f))\frac{\mathrm{Tr}(E_a)}{d} I_d\right),$$ with exact isotropic visibility $$\eta(f) = d,A(f) = \frac{d}{d - 1}\bigl(d I\psi(f) - I_{\mathrm{tr}}(f)\bigr) = \frac{d}{8(d - 1)},\mathbb{E}!\left[f(X),X,(3 d X - 4)\right].$$
+
+
+Since $X \ge 0$ and the $\mathrm{Beta}(2, d - 2)$ density $\rho_d(x) = (d - 1)(d - 2) x(1 - x)^{d - 3}$ is strictly positive on $(0, 1)$, the integrand $X(3dX - 4)\rho_d(X)$ is strictly positive for $X > \frac{4}{3d}$ and strictly negative for $0 < X < \frac{4}{3d}$. Hence $\eta(f)$ is uniquely (a.e.) maximized over $f: [0, 1] \to [0, 1]$ by $f^*(x) = \mathbf{1}[x \ge \frac{4}{3d}]$. Evaluating the resulting elementary polynomial integral via $u = 1 - x$ ($u_0 = 1 - \frac{4}{3d} = \frac{3d - 4}{3d}$): $$\eta_{\mathrm{iso}}^{\mathrm{th}}(d) = \frac{d(d - 2)}{8} \int_0^{u_0} u^{d - 3}(1 - u)^2\bigl(3d(1 - u) - 4\bigr),du = \frac{(59 d^2 - 72 d + 16),(3d - 4)^{d - 1}}{4,(d^2 - 1),(3d)^d}.$$ At $d = 3$, this evaluates to $\frac{331 \cdot 25}{4 \cdot 8 \cdot 729} = \frac{8275}{23328} \approx 0.354724 > 0.35$.
+
+
+For the Werner state, the identical calculation with $I_\psi^{\mathrm{W}}(f) = \mathbb{E}[\frac{1}{8} X^2 f(X)]$ yields $$\eta_{\mathrm{W}}(f) = d\bigl(I_{\mathrm{tr}}(f) - d I_\psi^{\mathrm{W}}(f)\bigr) = \frac{d}{8},\mathbb{E}!\left[f(X),X,(4 - d X)\right].$$ For $d \in {2, 3, 4}$, $4 - d X \ge 0$ on all of $[0, 1]$ (strictly positive on $(0, 1)$), so $f^*(x) \equiv 1$ uniquely (a.e.) maximizes $\eta_{\mathrm{W}}(f)$, yielding $\eta_{\mathrm{W}}^{\mathrm{un}}(d) = \frac{d + 4}{4(d + 1)}$. $\square$
+
+
+________________
+
+
+4. Quantitative Comparison Table
+Dimension $d$
+	Threshold $x_0 = \frac{4}{3d}$
+	Our $\eta_{\mathrm{iso}}^{\mathrm{th}}(d)$
+	Our $\eta_{\mathrm{iso}}^{\mathrm{un}}(d)$
+	Barrett–Almeida (2002/07)
+	Our $\eta_{\mathrm{W}}^{\mathrm{un}}(d)$
+	Nguyen–Gühne (2020)
+	$2$
+	$2/3$
+	$1/2$ ($0.500000$)
+	$1/2$ ($0.500000$)
+	$5/12$ ($0.416667$)
+	$1/2$ ($0.500000$)
+	$5/12$ ($0.416667$)
+	$3$
+	$4/9$
+	$8275/23328$ ($0.354724$)
+	$11/32$ ($0.343750$)
+	$8/27$ ($0.296296$)
+	$7/16$ ($0.437500$)
+	$43/108$ ($0.398148$)
+	$4$
+	$1/3$
+	$112/405$ ($0.276543$)
+	$4/15$ ($0.266667$)
+	$297/1280$ ($0.232031$)
+	$2/5$ ($0.400000$)
+	$499/1280$ ($0.389844$)
+	$5$
+	$4/15$
+	$0.227146$
+	$7/32$ ($0.218750$)
+	$0.191147$
+	$3/8$ ($0.375000$)
+	$0.385120$
+	$6$
+	$2/9$
+	$0.192915$
+	$13/70$ ($0.185714$)
+	$0.162665$
+	$5/14$ ($0.357143$)
+	$0.382070$
+	$d \to \infty$
+	$4/(3d)$
+	$\frac{59}{12}e^{-4/3}/d \approx 1.2960/d$
+	$1.2500/d$
+	$3/(e d) \approx 1.1036/d$
+	$0.2500$
+	$1/(e d) + 1/d \to 0$*
+	
+
+(Note: For $d \ge 5$, Nguyen–Gühne's Werner bound $\frac{1 + (d-1)^{d+1} d^{-d}}{d + 1}$ remains above our 2D-subspace Werner bound; for $d = 3$ and $d = 4$, our $\frac{7}{16}$ and $\frac{2}{5}$ strictly improve Nguyen–Gühne.)
+
+
+________________
+
+
+5. Formal Verification & Reproducibility
+1. Lean 4 (N21_Subspace_LHS_Verified.lean, compiled with Lean v4.36.0, zero sorry, zero warnings, zero custom axioms):
+
+
+   * Formally verifies idempotency, trace, and the exact 2-design identities (hesse_2design_QEQ, hesse_2design_trQEQ_Q) for all symbolic $3 \times 3$ matrices over the Eisenstein ring $\mathbb{Z}[\omega]$, yielding the exact $d = 3$ isotropic ($\frac{11}{32}$) and Werner ($\frac{7}{16}$) assemblage identities (qutrit_isotropic_11_32, qutrit_werner_7_16).
+   * Formally verifies the exact polynomial integral $\eta_{\mathrm{iso}}^{\mathrm{th}}(3) = \frac{8275}{23328}$ (qutrit_thresholded_integral_exact), the closed-form evaluations at $d = 2, 3, 4$, all rational superiority inequalities (qutrit_iso_th_beats_035, qutrit_werner_beats_ng, ququart_werner_beats_ng, ququart_iso_beats_barrett), the full inductive proof for all $d \ge 2$ (unthresholded_beats_barrett_all_d), and the Neyman–Pearson sign lemmas (isotropic_integrand_sign, werner_integrand_nonneg_d234).
+   * Formalization boundary: Lemma 1 (the published 2024 Zhang–Chitambar / Renner two-qubit theorem) and standard continuous Grassmannian Haar integration are cited in the manuscript rather than re-formalized from measure-theoretic foundations in Lean 4; the discrete 9-subspace reduction in $d = 3$ requires no measure theory and is verified algebraically in full.
+
+
+2. Independent Python Verification (verify_n21_subspace_lhs.py):
+
+
+   * Independently confirms the symbolic $3 \times 3$ Hesse SIC 2-design identities in SymPy, checks all exact integrals for $d = 2, \dots, 10$ against the closed-form formula, and runs a $50{,}000$-sample Monte Carlo simulation of the thresholded 2D-subspace LHS model on the 9-outcome Hesse SIC-POVM (max Frobenius error $2.8 \times 10^{-4}$ vs. $\eta = \frac{8275}{23328}$).
+
+
+________________
+
+
+References
+* Open Quantum Problem N21: POVM steering threshold of two-qutrit isotropic and Werner states.
+* J. Barrett, Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality, Phys. Rev. A 65, 042302 (2002), arXiv:quant-ph/0107045.
+* M. L. Almeida, S. Pironio, J. Barrett, G. Tóth, and A. Acín, Noise robustness of the nonlocality of entangled quantum states, Phys. Rev. Lett. 99, 040403 (2007), arXiv:0703018.
+* R. Uola, A. C. S. Costa, H. C. Nguyen, and O. Gühne, Quantum steering, Rev. Mod. Phys. 92, 015001 (2020), arXiv:1903.06663.
+* Y. Zhang and E. Chitambar, Exact Steering Bound for Two-Qubit Werner States, Phys. Rev. Lett. 132, 250201 (2024), arXiv:2309.09960.
+* M. J. Renner, Compatibility of Generalized Noisy Qubit Measurements, Phys. Rev. Lett. 132, 250202 (2024), arXiv:2309.12290.
+* X. Jia, Y. Guo, Z. Li, H. Dong, and F. Gao, A General Physics-Informed Machine Learning Method for Constructing Local Hidden-State Models, arXiv:2512.21848v2 (October 2026).

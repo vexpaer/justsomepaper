@@ -1,0 +1,12 @@
+# Boundary convexity of scaled gamma ratios
+
+The original Burić–Elezović conjecture ([2011](https://doi.org/10.7153/mia-14-57)) is already refuted by [Qi–Luo (2013), Remark 18](https://doi.org/10.1186/1029-242X-2013-542). Provisional priority is limited to this distinct-parameter boundary obstruction.
+
+## Theorem
+Fix 0<a<=c<1 and alpha in [0,1], excluding alpha=0 when a=c. Put b(d)=(1-a/c)/2+a alpha+(a/c)d, d>0. Then b(d)>0 and (b(d)-1/2)/a-(d-1/2)/c=alpha. Nonetheless g(x)=Gamma(ax+b(d))^(1/a)/Gamma(cx+d)^(1/c)*(c/a)^x is strictly convex on an interval immediately right of zero for sufficiently small d>0.
+
+Proof: b(d) tends to b0=(1-a/c)/2+a alpha>0. For h=log g, h'(0)=psi(b(d))-psi(d)+log(c/a), h''(0)=a psi'(b(d))-c psi'(d). The gamma recurrence gives psi(d)=psi(d+1)-1/d, psi'(d)=psi'(d+1)+1/d^2. Smoothness at b0 and 1 implies h'(0)=1/d+O(1), h''(0)=-c/d^2+O(1). Therefore g''(0)/g(0)=(1-c)/d^2+O(1/d)>0 for sufficiently small d. Continuity proves the theorem, which defeats the added growth restriction alpha<=1.
+
+The source Lean addresses other results, not this theorem; no full Lean verification or priority is claimed. AI-assisted research (Gemini) and scoped review (ChatGPT).
+
+[Original Drive archive](https://drive.google.com/drive/folders/1gqHsOe6ARtU8FbB7ITwF6jTFjU4KFsRu).

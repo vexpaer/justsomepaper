@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**38 research paper directories · [8 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**42 research paper directories · [8 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Original research
 
@@ -113,6 +113,15 @@ Previously established mathematical results with independently developed Lean 4 
 - Mathematical proof scope, formalization scope, prior work, and AI assistance are documented in the paper-specific files. A Lean build or GitHub release does not by itself establish novelty, peer review, or journal acceptance.
 
 See the [GitHub Actions dashboard](https://github.com/vexpaer/justsomepaper/actions) for live verification status and [all releases](https://github.com/vexpaer/justsomepaper/releases) for versioned archives.
+
+### Scoped extensions and quantitative improvements
+
+| Paper | Main result | Priority | Release | Lean verification | Zenodo DOI |
+| --- | --- | --- | --- | --- | --- |
+| [N21 — Subspace POVM steering bounds](papers/n21-povm-subspace-bounds/) | Analytic isotropic lower bound 8275/23328 > 0.35 and Werner bound 7/16 for qutrits; exact threshold open | Provisional for improved analytic bounds | — | Independent Lean replay pending or out of scope | — |
+| [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | Provisional for extensions; original disproofs prior | — | Independent Lean replay pending or out of scope | — |
+| [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | Provisional for boundary obstruction; earlier counterexamples credited | — | Independent Lean replay pending or out of scope | — |
+| [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Failure of concavity even under growth exponent 0<=alpha<=1 | Provisional boundary theorem; original refutation prior | — | Independent Lean replay pending or out of scope | — |
 
 ## Ongoing research
 

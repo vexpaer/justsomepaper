@@ -673,7 +673,7 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
   have hn3 : ((n : ℝ) - 3) ≠ 0 := by
     have : (4 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     linarith
-  simp only [Matrix.trace, Matrix.diag, matBTraceless, Matrix.of_apply]
+  simp only [Matrix.trace, Matrix.diag, matBTraceless, Matrix.of_apply, and_self, and_true]
   have hterm : ∀ i : Fin n,
       (if i = i0 hn3N ∧ i = i0 hn3N then ((q * d : ℝ) : ℂ)
        else if i = i1 hn3N ∧ i = i0 hn3N then ((-s : ℝ) : ℂ)
@@ -704,7 +704,7 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
         (if i = i0 hn3N ∧ i = i0 hn3N then ((q * d : ℝ) : ℂ)
          else if i = i1 hn3N ∧ i = i0 hn3N then ((-s : ℝ) : ℂ)
          else if i = i1 hn3N ∧ i = i1 hn3N then ((-d : ℝ) : ℂ)
-         else if 3 ≤ i.val ∧ i = i then ((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ)
+         else if 3 ≤ i.val then ((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ)
          else 0)) =
       ∑ i : Fin n,
         ((if i = i0 hn3N then ((q * d : ℝ) : ℂ) else 0) +

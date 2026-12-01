@@ -135,10 +135,8 @@ theorem exp2_D3 : exp2 (Dn 3) = 3 := by
   · apply le_csInf ⟨3, ⟨by decide, hasEssDiff_D3_3⟩⟩
     intro k hk
     rcases hk with ⟨hkpos, hess⟩
-    have hklt : k < 3 := by
-      by_contra hnot
-      have hge : 3 ≤ k := by omega
-      exact (show False from by omega)
+    by_contra hnot
+    have hklt : k < 3 := by omega
     interval_cases k
     · omega
     · exact False.elim (noEssDiff_D3_1 hess)

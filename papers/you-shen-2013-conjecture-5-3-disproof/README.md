@@ -33,24 +33,22 @@ The same review also found, by independent finite enumeration, a 3-vertex 5-arc 
 
 ## Lean verification
 
-<badge>CI passed</badge>
-
-The Lean 4.33.1 / Mathlib workflow now builds successfully. It verifies the general implication in Proposition 5.2 and the explicit counterexample on the three-vertex digraph (D_3).
+**CI passed.** The Lean 4.33.1 / Mathlib workflow builds successfully. It verifies Proposition 5.2 and the explicit counterexample on the three-vertex digraph D₃.
 
 The formalized results are:
 
-- `proposition_5_2): (exp_2(D) le b(D))
-- `isPrimitive_D3): (D_3) is primitive
-- `exp2_D3): (exp_2(D_3)=3)
-- `noSSSD_D3_3): no signing gives SSSD walks for every pair at length 3
-- `hasSSSD_D3_4): an explicit signing gives SSSD walks for every pair at length 4
-- `baseDigraph_D3): (b(D_3)=4)
-- `D3_counterexample) and `disproof_YouShenConjecture53): the conjecture is false
+- **proposition_5_2:** exp₂(D) ≤ b(D)
+- **isPrimitive_D3:** D₃ is primitive
+- **exp2_D3:** exp₂(D₃) = 3
+- **noSSSD_D3_3:** no signing gives SSSD walks for every pair at length 3
+- **hasSSSD_D3_4:** an explicit signing gives SSSD walks for every pair at length 4
+- **baseDigraph_D3:** b(D₃) = 4
+- **D3_counterexample** and **disproof_YouShenConjecture53:** the conjecture is false
 
-The signing is encoded by a Boolean assignment to actual arcs, with the two Boolean values representing (+1) and (-1). The finite walk and signing checks use kernel-reduced `decide` proofs. The CI audit checks 13 declarations; their only axioms are Lean's standard `propext`, `Classical.choice`, and `Quot.sound`. No `sorryAx`, custom axioms, or native-evaluation axioms remain.
+A signing is encoded by a Boolean assignment to actual arcs, with the two Boolean values representing +1 and −1. The finite walk and signing checks use kernel-reduced Lean `decide` proofs. The CI audit checks 13 declarations; their only axioms are Lean's standard `propext`, `Classical.choice`, and `Quot.sound`. No `sorryAx`, custom axioms, or native-evaluation axioms remain.
 
-**Formalization scope:** the infinite family (D_n) and the exact odd/even formula for (b(D_n)) are proved in the manuscript, but are not claimed as Lean-formalized. The Lean file formally verifies the (D_3) counterexample that is sufficient to refute Conjecture 5.3.
+**Formalization scope:** the infinite family Dₙ and the exact odd/even formula for b(Dₙ) are proved in the manuscript, but are not claimed as Lean-formalized. The Lean file formally verifies the D₃ counterexample, which is sufficient to refute Conjecture 5.3.
 
 [Successful GitHub Actions run](https://github.com/vexpaer/justsomepaper/actions/runs/46705125982).
 
-Priority for the disproof of Conjecture 5.3 and the parity classification of (b(D_n)) remains provisional.
+Priority for the disproof of Conjecture 5.3 and the parity classification of b(Dₙ) remains provisional.

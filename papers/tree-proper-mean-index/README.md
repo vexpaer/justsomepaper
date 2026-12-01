@@ -35,7 +35,7 @@ Caveats from that review:
 
 [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/tree-proper-mean-index-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/tree-proper-mean-index-lean.yml)
 
-The first CI replay exposed a failed `omega` step in `validForest_two_edgeSum_eq_length`. The proof now explicitly derives that each child root mean is 1 before using the edge-sum identity. The subsequent [Lean 4.36.0 CI run passed](https://github.com/vexpaer/justsomepaper/actions/runs/46647957745): `lake build`, the audit file, and all four selected-declaration axiom checks succeeded. The audited declarations depend only on standard axioms (`propext`, `Classical.choice`, `Quot.sound`); no `sorry`, `admit`, custom axioms, or opaque declarations are used.
+The first CI replay exposed a failed `omega` step in `validForest_two_edgeSum_eq_length`. The proof now explicitly derives that each child root mean is 1 before using the edge-sum identity. The subsequent [Lean 4.36.0 CI run passed](https://github.com/vexpaer/justsomepaper/actions/runs/46651639706): `lake build`, the audit file, and all four selected-declaration axiom checks succeeded. The audited declarations depend only on standard axioms (`propext`, `Classical.choice`, `Quot.sound`); no `sorry`, `admit`, custom axioms, or opaque declarations are used.
 
 ```bash
 lake build

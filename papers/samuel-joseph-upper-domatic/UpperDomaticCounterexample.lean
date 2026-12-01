@@ -715,7 +715,8 @@ theorem countFin_div_eq : ∀ (m r b : Nat), 1 ≤ r →
           have h2 : ¬ m + 1 ≤ b * r := by omega
           have h3 : ¬ m + 1 ≤ b * r + r := by omega
           simp [hb, h1, h2, h3]
-          split <;> omega
+          intro h
+          omega
 
 theorem countFin_bag_eq (r : Nat) (hr : 1 ≤ r) (b : Fin 10) :
     countFin (10 * r) (fun v => decide (vBagId r hr v = b)) = r := by

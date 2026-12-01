@@ -722,73 +722,120 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
         (if 3 ≤ i.val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0) := by
     intro i
     by_cases hi0 : i = i0 hn3N
-    · subst hi0
+    · subst i
       have hj : ∀ j : Fin n,
           Complex.normSq (matBTraceless n hn q s d (i0 hn3N) j) =
             if j = i0 hn3N then (q * d) ^ 2 else 0 := by
         intro j
         by_cases hj0 : j = i0 hn3N
-        · subst hj0
-          simp [matBTraceless, h01, h10, Complex.normSq_ofReal]
-          ring
-        · have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hj0
-          simp [matBTraceless, hj0, Complex.normSq_ofReal]
-      simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      simp [i0, i1, h01, h10]
+        · subst j
+          simp [matBTraceless, i0, i1, h01, h10, Complex.normSq_ofReal, pow_two]
+        · have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by
+            intro h
+            exact hj0 (h.trans i0_eq.symm)
+          simp [matBTraceless, i0, i1, hj0', h01, h10, Complex.normSq_ofReal]
+      calc
+        (∑ j : Fin n, Complex.normSq (matBTraceless n hn q s d (i0 hn3N) j)) =
+            ∑ j : Fin n, if j = i0 hn3N then (q * d) ^ 2 else 0 := by
+              apply Finset.sum_congr rfl
+              intro j _
+              exact hj j
+        _ = (q * d) ^ 2 := by simp
+        _ = (if i0 hn3N = i0 hn3N then (q * d) ^ 2 else 0) +
+              (if i0 hn3N = i1 hn3N then s ^ 2 + d ^ 2 else 0) +
+              (if 3 ≤ (i0 hn3N).val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0) := by
+                simp [i0, i1, h01, h10]
     · by_cases hi1 : i = i1 hn3N
-      · subst hi1
+      · subst i
         have hj : ∀ j : Fin n,
             Complex.normSq (matBTraceless n hn q s d (i1 hn3N) j) =
               (if j = i0 hn3N then s ^ 2 else 0) +
               (if j = i1 hn3N then d ^ 2 else 0) := by
           intro j
           by_cases hj0 : j = i0 hn3N
-          · subst hj0
-            simp [matBTraceless, h01, h10, Complex.normSq_ofReal]
-            ring
+          · subst j
+            simp [matBTraceless, i0, i1, h01, h10, Complex.normSq_ofReal, pow_two]
           · by_cases hj1 : j = i1 hn3N
-            · subst hj1
-              simp [matBTraceless, hj0, h01, h10, Complex.normSq_ofReal]
-              ring
-            · have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hj0
-              have hj1' : j ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hj1
-              simp [matBTraceless, i0, i1, hi0, hj0', hj1', Complex.normSq_ofReal]
-        simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-        simp [i0, i1, hi0, h01, h10]
+            · subst j
+              simp [matBTraceless, i0, i1, hj0, h01, h10, Complex.normSq_ofReal, pow_two]
+            · have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by
+                intro h
+                exact hj0 (h.trans i0_eq.symm)
+              have hj1' : j ≠ (⟨1, by omega⟩ : Fin n) := by
+                intro h
+                exact hj1 (h.trans i1_eq.symm)
+              simp [matBTraceless, i0, i1, hj0', hj1', h01, h10, Complex.normSq_ofReal]
+        calc
+          (∑ j : Fin n, Complex.normSq (matBTraceless n hn q s d (i1 hn3N) j)) =
+              ∑ j : Fin n,
+                ((if j = i0 hn3N then s ^ 2 else 0) +
+                 (if j = i1 hn3N then d ^ 2 else 0)) := by
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  exact hj j
+          _ = (∑ j : Fin n, if j = i0 hn3N then s ^ 2 else 0) +
+                ∑ j : Fin n, if j = i1 hn3N then d ^ 2 else 0 := by
+                  rw [Finset.sum_add_distrib]
+          _ = s ^ 2 + d ^ 2 := by simp
+          _ = (if i1 hn3N = i0 hn3N then (q * d) ^ 2 else 0) +
+                (if i1 hn3N = i1 hn3N then s ^ 2 + d ^ 2 else 0) +
+                (if 3 ≤ (i1 hn3N).val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0) := by
+                  simp [i0, i1, h01, h10]
       · by_cases hi3 : 3 ≤ i.val
-        · have hj : ∀ j : Fin n,
-              Complex.normSq (matBTraceless n hn q s d i j) =
-                if j = i then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0 := by
-            intro j
-            by_cases hji : j = i
-            · subst hji
-              simp [matBTraceless, hi0, hi1, hi3, Complex.normSq_ofReal]
-              ring_nf
-            · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
-              have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
-              simp [matBTraceless, i0, i1, hi0', hi1', Ne.symm hji, Complex.normSq_ofReal]
-          simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-          have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by
+        · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by
             intro h
             exact hi0 (h.trans i0_eq.symm)
           have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by
             intro h
             exact hi1 (h.trans i1_eq.symm)
-          simp [matBTraceless, i0, i1, hi0', hi1', hi3]
-        · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
-          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
-          simp [matBTraceless, hi0', hi1', hi3]
-  simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
+          have hj : ∀ j : Fin n,
+              Complex.normSq (matBTraceless n hn q s d i j) =
+                if j = i then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0 := by
+            intro j
+            by_cases hji : j = i
+            · subst j
+              simp [matBTraceless, i0, i1, hi0', hi1', hi3,
+                Complex.normSq_ofReal, pow_two]
+            · simp [matBTraceless, i0, i1, hi0', hi1', hi3,
+                Ne.symm hji, Complex.normSq_ofReal]
+          calc
+            (∑ j : Fin n, Complex.normSq (matBTraceless n hn q s d i j)) =
+                ∑ j : Fin n, if j = i then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0 := by
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  exact hj j
+            _ = (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 := by simp
+            _ = (if i = i0 hn3N then (q * d) ^ 2 else 0) +
+                  (if i = i1 hn3N then s ^ 2 + d ^ 2 else 0) +
+                  (if 3 ≤ i.val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0) := by
+                    simp [i0, i1, hi0, hi1, hi3]
+        · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by
+            intro h
+            exact hi0 (h.trans i0_eq.symm)
+          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by
+            intro h
+            exact hi1 (h.trans i1_eq.symm)
+          have hzero : ∀ j : Fin n, matBTraceless n hn q s d i j = 0 := by
+            intro j
+            simp [matBTraceless, i0, i1, hi0', hi1', hi3]
+          simp [hzero, hi0, hi1, hi3]
+  have hsum : (∑ i : Fin n, ∑ j : Fin n,
+      Complex.normSq (matBTraceless n hn q s d i j)) =
+      ∑ i : Fin n,
+        ((if i = i0 hn3N then (q * d) ^ 2 else 0) +
+         (if i = i1 hn3N then s ^ 2 + d ^ 2 else 0) +
+         (if 3 ≤ i.val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0)) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    exact hrow i
+  rw [hsum, Finset.sum_add_distrib, Finset.sum_add_distrib]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
+    card_ge3 n hn, nsmul_eq_mul]
   have hcast : ((n - 3 : ℕ) : ℝ) = (n : ℝ) - 3 := by
-    rw [Nat.cast_sub (by omega : 3 ≤ n)]; push_cast; rfl
-  rw [hcast]
-  field_simp [hn3]
-  ringceless, hi0', hi1', hi3]
-  simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
-  have hcast : ((n - 3 : ℕ) : ℝ) = (n : ℝ) - 3 := by
-    rw [Nat.cast_sub (by omega : 3 ≤ n)]; push_cast; rfl
+    rw [Nat.cast_sub (by omega : 3 ≤ n)]
+    push_cast
+    rfl
   rw [hcast]
   field_simp [hn3]
   ring

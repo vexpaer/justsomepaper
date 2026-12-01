@@ -126,14 +126,9 @@ lemma pineapple_degree_zero (n k : ℕ) (hn : 1 ≤ n) :
     (pineapple n k).degree ⟨0, hn⟩ = n - 1 := by
   let z : Fin n := ⟨0, hn⟩
   have hnb : (pineapple n k).neighborFinset z = Finset.univ.erase z := by
+    rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
-    simp only [SimpleGraph.mem_neighborFinset, pineapple, Finset.mem_erase,
-      Finset.mem_univ, and_true]
-    constructor
-    · rintro ⟨hne, _⟩
-      exact hne.symm
-    · intro hne
-      exact ⟨hne.symm, Or.inl rfl⟩
+    simp [pineapple, z]
   rw [SimpleGraph.degree, hnb, Finset.card_erase_of_mem (Finset.mem_univ z),
       Finset.card_univ, Fintype.card_fin]
 
@@ -144,12 +139,13 @@ lemma pineapple_degree_clique (n k : ℕ) (hkn : k ≤ n) (v : Fin n)
   have hnb :
       (pineapple n k).neighborFinset v =
         (Finset.univ.filter (fun u : Fin n => u.val < k)).erase v := by
+    rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
-    simp only [SimpleGraph.mem_neighborFinset, pineapple, Finset.mem_erase,
-      Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and, pineapple]
     constructor
     · rintro ⟨hne, h | h | ⟨_, hu⟩⟩
-      · omega
+      · have hv0 : v.val ≠ 0 := by omega
+        exact (False.elim (hv0 hvk0))
       · exact ⟨hne.symm, by omega⟩
       · exact ⟨hne.symm, hu⟩
     · rintro ⟨hne, hu⟩
@@ -164,24 +160,16 @@ lemma pineapple_degree_pendant (n k : ℕ) (hn : 1 ≤ n) (v : Fin n) (hvk : k �
     (pineapple n k).degree v = 1 := by
   let z : Fin n := ⟨0, hn⟩
   have hnb : (pineapple n k).neighborFinset v = {z} := by
+    rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
-    simp only [SimpleGraph.mem_neighborFinset, pineapple, Finset.mem_singleton]
-    constructor
-    · rintro ⟨hne, h | h | ⟨hvlt, _⟩⟩
-      · omega
-      · exact Fin.ext h
-      · omega
-    · rintro rfl
-      refine ⟨?_, Or.inr (Or.inl rfl)⟩
-      intro heq
-      have : v.val = 0 := congrArg Fin.val heq
-      omega
+    simp [pineapple, z]
   rw [SimpleGraph.degree, hnb, Finset.card_singleton]
 
 
 lemma card_filter_mid (n k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n) :
     (Finset.univ.filter (fun v : Fin n => 0 < v.val ∧ v.val < k)).card = k - 1 := by
   let z : Fin n := ⟨0, lt_of_lt_of_le (by omega) hkn⟩
+  have hz : z.val = 0 := rfl
   have hEq :
       Finset.univ.filter (fun v : Fin n => 0 < v.val ∧ v.val < k) =
         (Finset.univ.filter (fun v : Fin n => v.val < k)).erase z := by
@@ -189,11 +177,13 @@ lemma card_filter_mid (n k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n) :
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase]
     constructor
     · rintro ⟨h1, h2⟩
-      exact ⟨fun heq => by have := congrArg Fin.val heq; omega, h2⟩
+      exact ⟨fun heq => by have hv := congrArg Fin.val heq; omega, h2⟩
     · rintro ⟨hne, h2⟩
       refine ⟨?_, h2⟩
       by_contra h0
-      exact hne (Fin.ext (by omega))
+      apply hne
+      apply Fin.ext
+      omega
   have hzmem : z ∈ Finset.univ.filter (fun v : Fin n => v.val < k) := by
     simp [z, hk]
   rw [hEq, Finset.card_erase_of_mem hzmem, card_filter_lt n k hkn]
@@ -207,7 +197,7 @@ lemma card_filter_ge (n k : ℕ) (hkn : k ≤ n) :
     ext v
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sdiff]
     omega
-  rw [hcompl, Finset.card_sdiff (Finset.filter_subset _ _),
+  rw [hcompl, Finset.card_sdiff_of_subset (Finset.filter_subset _ _),
       Finset.card_univ, Fintype.card_fin, card_filter_lt n k hkn]
 
 
@@ -357,7 +347,7 @@ theorem star_IAG (n : ℕ) (hn : 2 ≤ n) (r : ℝ) :
     have : ((2 : ℝ) - 1 + r) = 1 + r := by ring
     rw [this, show 2 - 1 = 1 by rfl, ← pow_add, hexp]
   have hden : (r + 2) * (n : ℝ) + (2 : ℝ) ^ 2 - 3 * (2 : ℝ) = (r + 2) * (n : ℝ) - 2 := by ring
-  rw [mul_assoc, hmul, hden]
+  rw [hmul, hden]
 
 
 /-- Exact algebraic criterion for `I_AG^r(S_n) < I_AG^r(P(n, k))`. -/
@@ -510,7 +500,6 @@ theorem disproof_conjecture1_all_ge_15 (n : ℕ) (hn : 15 ≤ n) :
     have h3 : (0 + 2) * (n : ℝ) - 2 = 2 * ((n : ℝ) - 1) := by ring
     have h4 : (0 + 2) * (n : ℝ) + (8 : ℝ) ^ 2 - 3 * (8 : ℝ) = 2 * ((n : ℝ) + 20) := by ring
     rw [h1, h2, h3, h4, one_mul]
-    rfl
   rw [hclean]
   by_cases h15 : n = 15
   · subst h15; norm_num
@@ -560,6 +549,8 @@ lemma two_pow_sub_one_ge (t : ℕ) : (t + 2) * (t + 5) ≤ 2 ^ (t + 4) - 1 := by
       have hpos : 1 ≤ 2 ^ (t + 4) := Nat.one_le_pow _ _ (by norm_num)
       have hpow : 2 ^ (t + 1 + 4) = 2 * 2 ^ (t + 4) := by
         rw [show t + 1 + 4 = (t + 4) + 1 by omega, pow_succ']
+      have hstep : (t + 3) * (t + 6) ≤ 2 * ((t + 2) * (t + 5)) - 1 := by
+        nlinarith
       omega
 
 
@@ -687,7 +678,8 @@ theorem disproof_general_r (r : ℝ) (hr : 0 ≤ r) :
   rw [div_pow, div_pow] at hfinal_div
   have h1r_pow_pos : (0 : ℝ) < (1 + r) ^ (k - 1) := pow_pos h1r_pos (k - 1)
   have hden_pow_pos : (0 : ℝ) < ((r + 2) * (n : ℝ) - 2) ^ n := pow_pos hden_pos n
-  exact (div_lt_div_iff₀ h1r_pow_pos hden_pow_pos).1 hfinal_div
+  have hfinal' := (div_lt_div_iff₀ h1r_pow_pos hden_pow_pos).1 hfinal_div
+  nlinarith [hfinal']
 
 
 /-! ### 6. Theorem 3: Super-exponential residual separation -/

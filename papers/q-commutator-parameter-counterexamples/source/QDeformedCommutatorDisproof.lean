@@ -727,8 +727,8 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     have h : (n : ℂ) - 3 ≠ 0 := by exact_mod_cast hn3
     simpa [sub_eq_add_neg, add_comm] using h
   push_cast
-  field_simp [hn3C, hn3C']
-  ring
+  field_simp [hn3C']
+  <;> ring
 
 lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     frobNormSq (matBTraceless n hn q s d) =

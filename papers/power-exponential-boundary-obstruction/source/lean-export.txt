@@ -166,8 +166,9 @@ private lemma rpow_two_thm14_bound :
     exact lt_of_pow_lt_pow_left₀ 6 (by norm_num) hpow
   have hpow2 : ((4 / 3 : ℝ) * (2 : ℝ) ^ (-(1 / 2 : ℝ))) ^ (2 : ℕ) <
       ((2 : ℝ) ^ (-(1 / 12 : ℝ))) ^ (2 : ℕ) := by
-    rw [mul_pow, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
-        ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+    rw [mul_pow]
+    conv_lhs => enter [2]; rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+    conv_rhs => rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
     have hL : (4 / 3 : ℝ) ^ (2 : ℕ) * (2 : ℝ) ^ (-(1 / 2 : ℝ) * (2 : ℕ)) = 8 / 9 := by
       have hexp : -(1 / 2 : ℝ) * (2 : ℕ) = (-1 : ℝ) := by norm_num
       rw [hexp, Real.rpow_neg_one]
@@ -299,7 +300,10 @@ private lemma diagSum_sub_cyclicSum_pad_one {n : ℕ} (hn : 0 < n) (r : ℝ)
       have hc2 : (cyclicNext hn i).val = 0 := by
         simp [cyclicNext, hlast]
       have hLHS : y (cyclicNext (Nat.succ_pos n) i.succ) = 1 := by
-        simp [y, hc1]
+        change (if h : (cyclicNext (Nat.succ_pos n) i.succ).val = 0 then 1
+          else x ⟨(cyclicNext (Nat.succ_pos n) i.succ).val - 1, by omega⟩) = 1
+        rw [hc1]
+        simp
       have hidx : cyclicNext hn i = (⟨0, hn⟩ : Fin n) := Fin.ext hc2
       have hRHS : x (cyclicNext hn i) = 1 := by
         rw [hidx]
@@ -363,10 +367,7 @@ theorem disproof_conjecture_3_1_all (n : ℕ) (hn6 : 6 ≤ n) :
         have hl2 : (1 / 4 : ℝ) ^ ((8 / 3 : ℝ) * (1 / 4)) = (2 : ℝ) ^ (-(4 / 3 : ℝ)) := by
           convert inv_pow2_rpow 2 ((8 / 3 : ℝ) * (1 / 4)) using 1 <;> norm_num
         have hl3 : (1 / 8 : ℝ) ^ ((8 / 3 : ℝ) * (1 / 8)) = (1 / 2 : ℝ) := by
-          have h' := inv_pow2_rpow 3 ((8 / 3 : ℝ) * (1 / 8))
-          have hbase : (1 / 8 : ℝ) = 1 / (2 : ℝ) ^ (3 : ℕ) := by norm_num
-          have hexp : -(3 : ℝ) * ((8 / 3 : ℝ) * (1 / 8)) = (-1 : ℝ) := by norm_num
-          rw [hbase, h', hexp, Real.rpow_neg_one]; norm_num
+          convert inv_pow2_rpow 3 ((8 / 3 : ℝ) * (1 / 8)) using 1 <;> norm_num
         have hl4 : (1 / 16 : ℝ) ^ ((8 / 3 : ℝ) * (1 / 16)) = (2 : ℝ) ^ (-(2 / 3 : ℝ)) := by
           convert inv_pow2_rpow 4 ((8 / 3 : ℝ) * (1 / 16)) using 1 <;> norm_num
         have hl5 : (1 / 512 : ℝ) ^ ((8 / 3 : ℝ) * (1 / 512)) < 1 :=
@@ -383,9 +384,12 @@ theorem disproof_conjecture_3_1_all (n : ℕ) (hn6 : 6 ≤ n) :
           Real.rpow_pos_of_pos (by norm_num) _
         have hcombine : (2 : ℝ) ^ (-(4 / 3 : ℝ)) + (2 : ℝ) ^ (-(4 / 3 : ℝ)) = (2 : ℝ) ^ (-(1 / 3 : ℝ)) := by
           have hmul : (2 : ℝ) * (2 : ℝ) ^ (-(4 / 3 : ℝ)) = (2 : ℝ) ^ (-(1 / 3 : ℝ)) := by
-            conv_lhs => rw [← Real.rpow_one (2 : ℝ)]
-            rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
-            norm_num
+            calc
+              (2 : ℝ) * (2 : ℝ) ^ (-(4 / 3 : ℝ))
+                  = (2 : ℝ) ^ (1 : ℝ) * (2 : ℝ) ^ (-(4 / 3 : ℝ)) := by norm_num [Real.rpow_one]
+              _ = (2 : ℝ) ^ ((1 : ℝ) + (-(4 / 3 : ℝ))) :=
+                (Real.rpow_add (by norm_num : (0 : ℝ) < 2) _ _).symm
+              _ = (2 : ℝ) ^ (-(1 / 3 : ℝ)) := by norm_num
           linarith
         rw [hl1, hl2, hl3, hl4, hr1, hr2, hr3, hr4]
         linarith [rpow_two_neg_one_third_lt, rpow_two_neg_two_thirds_gt,
@@ -397,8 +401,10 @@ theorem disproof_conjecture_3_1_all (n : ℕ) (hn6 : 6 ≤ n) :
         refine ⟨y, by simp [y], ?_, ?_⟩
         · intro i
           by_cases hi : i.val = 0
-          · simp [y, hi]
-          · simp only [y, hi, dite_false]; exact hxmem _
+          · have hi0 : i = 0 := Fin.ext hi
+            simp [y, hi0]
+          · simp only [y, hi, dite_false]
+            exact hxmem ⟨i.val - 1, by omega⟩
         · have hpad := diagSum_sub_cyclicSum_pad_one (by omega : 0 < j) (8 / 3) x hx0
           linarith
     obtain ⟨x, _, hxmem, hxlt⟩ := h_aux (k + 1) (by omega)
@@ -443,7 +449,7 @@ private lemma diagProd_witness32 (n : ℕ) (hn : 3 ≤ n) :
       have h1 : j.val + 2 ≠ n := fun h => hj1 (Fin.ext (by dsimp [i1]; omega))
       have h2 : j.val + 1 ≠ n := fun h => hj2 (Fin.ext (by dsimp [i2]; omega))
       simp [witness32, h1, h2]
-    rw [hrest, mul_one, mul_assoc]
+    rw [hrest, mul_one]
   rw [hprod]
   have hw1 : witness32 n i1 = 1 / 2 := by
     have h1 : i1.val + 2 = n := by dsimp [i1]; omega
@@ -560,11 +566,13 @@ private lemma exp3_dominates (n : ℕ) (hn : 2 ≤ n) :
         simp only [Nat.add_sub_cancel]
         nlinarith
     calc 96 * (1 + (k + 1 - 1) * (k + 1 + 6))
-        = 96 * (1 + k * (k + 7)) := by omega
+        = 96 * (1 + k * (k + 7)) := by simp; ring
       _ ≤ 96 * (3 * (1 + (k - 1) * (k + 6))) := Nat.mul_le_mul_left 96 hstep
       _ = 3 * (96 * (1 + (k - 1) * (k + 6))) := by ring
       _ ≤ 3 * 3 ^ (k + 6) := Nat.mul_le_mul_left 3 ih
-      _ = 3 ^ (k + 1 + 6) := by rw [show k + 1 + 6 = (k + 6) + 1 by omega, pow_succ']
+      _ = 3 ^ (k + 1 + 6) := by
+        rw [show k + 1 + 6 = (k + 5) + 2 by omega, pow_succ, pow_succ]
+        ring
 
 
 /-- Witness vector for Conjecture 3.3 of length `n ≥ 2`: `(3⁻¹, 3⁻(n+6), ..., 3⁻(n+6))`. -/
@@ -664,8 +672,9 @@ theorem disproof_conjecture_3_3_all (n : ℕ) (hn : 2 ≤ n) :
         exact_mod_cast exp3_dominates n hn
       have h3m_pos : (0 : ℝ) < (3 : ℝ) ^ m := by positivity
       have hdiv : ((1 + (n - 1) * m : ℕ) : ℝ) * (2 * ((3 : ℝ) ^ m)⁻¹) ≤ 1 / 48 := by
-        rw [mul_comm (2 : ℝ), ← mul_assoc, ← div_eq_mul_inv, div_le_div_iff₀ h3m_pos (by norm_num)]
-        linarith
+        rw [div_le_iff₀ h3m_pos]
+        have hscaled := mul_le_mul_of_nonneg_right hdom (by norm_num : (0 : ℝ) ≤ 1 / 48)
+        nlinarith [hscaled]
       linarith
     have hrpow_le : (3 : ℝ) ^ (-(1 / 48 : ℝ)) ≤
         (3 : ℝ) ^ (-((1 + (n - 1) * m : ℕ) : ℝ) * (2 * eps)) :=
@@ -708,11 +717,13 @@ private lemma exp2_dominates (n : ℕ) (hn : 4 ≤ n) :
         simp only [Nat.add_sub_cancel]
         nlinarith
     calc 12 * (1 + (k + 1 - 1) * (k + 1 + 5))
-        = 12 * (1 + k * (k + 6)) := by omega
+        = 12 * (1 + k * (k + 6)) := by simp; ring
       _ ≤ 12 * (2 * (1 + (k - 1) * (k + 5))) := Nat.mul_le_mul_left 12 hstep
       _ = 2 * (12 * (1 + (k - 1) * (k + 5))) := by ring
       _ ≤ 2 * 2 ^ (k + 5) := Nat.mul_le_mul_left 2 ih
-      _ = 2 ^ (k + 1 + 5) := by rw [show k + 1 + 5 = (k + 5) + 1 by omega, pow_succ']
+      _ = 2 ^ (k + 1 + 5) := by
+        rw [show k + 1 + 5 = (k + 4) + 2 by omega, pow_succ, pow_succ]
+        ring
 
 
 /-- Witness vector for Theorem 1.4 (`r = 1`) of length `n ≥ 4`: `(2⁻¹, 2⁻(n+5), ..., 2⁻(n+5))`. -/

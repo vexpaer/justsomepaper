@@ -1379,7 +1379,7 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
             have : (n - 1) % 2 = 0 := by omega
             simp [this]
           rw [hsu, one_pow, one_mul, pow_zero, mul_one] at h
-          simpa [w₁] using h
+          simpa only [w₁, Walk.sign_castEndLength] using h
         have hs2 : w₂.sign (sAlt n) = - pathSign hn0 (sAlt n) u 1 := by
           have h := twoLoopWalk_sign hn0 (sAlt n) u 0 (n + 1) 0
           rw [pow_zero, one_mul, pow_zero, mul_one] at h

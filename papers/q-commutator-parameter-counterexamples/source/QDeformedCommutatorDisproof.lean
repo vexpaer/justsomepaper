@@ -607,8 +607,25 @@ lemma card_ge3 (n : ℕ) (hn : 4 ≤ n) :
         {i0 (by omega), i1 (by omega), i2 (by omega)} := by
       ext i
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
-        Finset.mem_singleton, Fin.ext_iff, i0, i1, i2]
-      omega
+        Finset.mem_singleton]
+      constructor
+      · intro hi
+        have hcases : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 := by omega
+        rcases hcases with h0 | h1 | h2
+        · exact Or.inl (Fin.ext (by simpa [i0] using h0))
+        · exact Or.inr (Or.inl (Fin.ext (by simpa [i1] using h1)))
+        · exact Or.inr (Or.inr (Fin.ext (by simpa [i2] using h2)))
+      · intro h
+        rcases h with h | h | h
+        · have hv := congrArg Fin.val h
+          simp [i0] at hv
+          omega
+        · have hv := congrArg Fin.val h
+          simp [i1] at hv
+          omega
+        · have hv := congrArg Fin.val h
+          simp [i2] at hv
+          omega
     rw [heq]
     have h01 := i0_ne_i1 (n := n) (by omega)
     have h02 := i0_ne_i2 (n := n) (by omega)
@@ -657,8 +674,8 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
       · subst hi1
         simp [i0, i1, hi0, h01, h10]
       · by_cases hi3 : 3 ≤ i.val
-        · simp [i0, i1, hi0, hi1, hi3, h01, h10]
-        · simp [i0, i1, hi0, hi1, hi3, h01, h10]
+        · simp [i0, i1, hi0, hi1, hi3]
+        · simp [i0, i1, hi0, hi1, hi3]
   simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
   have hcast : ((n - 3 : ℕ) : ℂ) = (((n : ℝ) - 3 : ℝ) : ℂ) := by
@@ -693,7 +710,8 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
         by_cases hj0 : j = i0 (by omega)
         · subst hj0
           simp [matBTraceless, i0, i1, h01, h10, Complex.normSq_ofReal]
-        · simp [matBTraceless, i0, i1, hj0, h01, h10]
+          ring
+        · simp [matBTraceless, i0, i1, hj0, h01, h10, Complex.normSq_ofReal]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp [i0, i1, h01, h10]
     · by_cases hi1 : i = i1 (by omega)
@@ -706,10 +724,12 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
           by_cases hj0 : j = i0 (by omega)
           · subst hj0
             simp [matBTraceless, i0, i1, h01, h10, Complex.normSq_ofReal]
+            ring
           · by_cases hj1 : j = i1 (by omega)
             · subst hj1
               simp [matBTraceless, i0, i1, hj0, h01, h10, Complex.normSq_ofReal]
-            · simp [matBTraceless, i0, i1, hi0, hj0, hj1, h01, h10]
+              ring
+            · simp [matBTraceless, i0, i1, hi0, hj0, hj1, h01, h10, Complex.normSq_ofReal]
         simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
         simp [i0, i1, hi0, h01, h10]
       · by_cases hi3 : 3 ≤ i.val
@@ -720,7 +740,8 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
             by_cases hji : j = i
             · subst hji
               simp [matBTraceless, i0, i1, hi0, hi1, hi3, h01, h10, Complex.normSq_ofReal]
-            · simp [matBTraceless, i0, i1, hi0, hi1, hi3, Ne.symm hji, h01, h10]
+              ring_nf
+            · simp [matBTraceless, i0, i1, hi0, hi1, hi3, Ne.symm hji, h01, h10, Complex.normSq_ofReal]
           simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
           simp [i0, i1, hi0, hi1, hi3, h01, h10]
         · simp [matBTraceless, i0, i1, hi0, hi1, hi3, h01, h10]

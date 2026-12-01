@@ -653,11 +653,12 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
 theorem exp2_Dn {n : ℕ} (hn : 3 ≤ n) : exp2 (Dn n) = n := by
   apply le_antisymm
   · exact Nat.sInf_le ⟨by omega, hasEssDiffWalks_Dn_n hn⟩
-  · apply le_csInf ⟨n, ⟨by omega, hasEssDiffWalks_Dn_n hn⟩⟩
-    intro k ⟨hk0, hk⟩
+  · apply le_csInf (s := {k : ℕ | 0 < k ∧ HasEssDiffWalks (Dn n) k})
+      ⟨n, ⟨by omega, hasEssDiffWalks_Dn_n hn⟩⟩
+    intro k hk
     by_contra hlt
-    push_neg at hlt
-    exact not_hasEssDiffWalks_Dn_lt hn hk0 hlt hk
+    have hklt : k < n := by omega
+    exact not_hasEssDiffWalks_Dn_lt hn hk.1 hklt hk.2
 
 
 /-! ## Section 4: Global Parity Obstruction for Odd `n ≥ 3` -/
@@ -1101,7 +1102,7 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       have h2 : ¬ (a + 0 + 0 + 1 ≤ a) := by omega
       have h3 : ¬ (a + 0 + 0 + 1 ≤ a + 0) := by omega
       have h4 : a + 0 + 0 + 1 = a + 0 + 1 := by omega
-      simp [h1, h2, h3, h4, shiftVertex_zero]
+      simp [hr0, shiftVertex_zero]
     · have h1 : ¬ (a + r + 0 ≤ a) := by omega
       have h2 : a + r + 0 ≤ a + r := by omega
       have h3 : ¬ (a + r + 0 + 1 ≤ a) := by omega

@@ -34,7 +34,7 @@ theorem score_ofFn {α : Type*} {n : ℕ} (h : α → α → ℝ) (x : Fin n →
       simp only [upperKernel, Fin.lt_irrefl, if_false, zero_add]
       apply Finset.sum_congr rfl
       intro j hj
-      simp only [show (0 : Fin (n+1)) < j.succ by omega, if_true, Fin.val_zero, Fin.val_succ, zero_add]
+      simp only [show (0 : Fin (n+1)) < j.succ by change 0 < j.val+1; omega, if_true, Fin.val_zero, Fin.val_succ, zero_add]
       rw [show j.val+1+1 = j.val+2 by omega, pow_add]
       norm_num
     · apply Finset.sum_congr rfl

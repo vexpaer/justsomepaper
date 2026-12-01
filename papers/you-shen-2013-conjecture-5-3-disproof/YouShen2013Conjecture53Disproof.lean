@@ -84,6 +84,15 @@ lemma Walk.edgeMultiset_ne_of_sign_ne {n : ℕ} {D : Fin n → Fin n → Bool} {
   rw [Walk.sign_eq_multiset_prod, Walk.sign_eq_multiset_prod, heq]
 
 
+lemma Walk.edgeMultiset_cast_end_length {n : ℕ} {D : Fin n → Fin n → Bool}
+    {u v v' : Fin n} {k k' : ℕ} (hv : v = v') (hk : k = k')
+    (w : Walk D u v k) :
+    (hk ▸ hv ▸ w).edgeMultiset = w.edgeMultiset := by
+  cases hk
+  cases hv
+  rfl
+
+
 /-- A digraph `D` is primitive if there exists `k > 0` with a walk of length `k` between all pairs. -/
 def IsPrimitive {n : ℕ} (D : Fin n → Fin n → Bool) : Prop :=
   ∃ k : ℕ, 0 < k ∧ ∀ u v : Fin n, Nonempty (Walk D u v k)
@@ -596,33 +605,34 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
       simp [shiftVertex, Nat.add_mod_right, Nat.mod_eq_of_lt u.isLt]
     have hlen1 : n + 0 + 0 = n := by omega
     have hlen2 : 0 + n + 0 = n := by omega
-    let w₁ : Walk (Dn n) u u n := by
-      simpa only [Nat.add_zero, shiftVertex_zero] using twoLoopWalk hn0 u n 0 0
-    let w₂ : Walk (Dn n) u u n := by
-      simpa only [Nat.zero_add, Nat.add_zero, hshift_n] using twoLoopWalk hn0 u 0 n 0
+    have hzero : shiftVertex hn0 u 0 = u := shiftVertex_zero hn0 u
+    let w₁ : Walk (Dn n) u u n := hlen1 ▸ hzero ▸ twoLoopWalk hn0 u n 0 0
+    let w₂ : Walk (Dn n) u u n := hlen2 ▸ hshift_n ▸ twoLoopWalk hn0 u 0 n 0
     refine ⟨w₁, w₂, ?_⟩
     intro heq
     have hmem : (u, u) ∈ w₁.edgeMultiset := by
-      change (u, u) ∈ (twoLoopWalk hn0 u n 0 0).edgeMultiset
+      change (u, u) ∈ (hlen1 ▸ hzero ▸ twoLoopWalk hn0 u n 0 0).edgeMultiset
+      rw [Walk.edgeMultiset_cast_end_length hzero hlen1]
       exact twoLoopWalk_mem_loop_iff hn2 u n 0 0 hn0
     have hnotmem : (u, u) ∉ w₂.edgeMultiset := by
-      change (u, u) ∉ (twoLoopWalk hn0 u 0 n 0).edgeMultiset
+      change (u, u) ∉ (hlen2 ▸ hshift_n ▸ twoLoopWalk hn0 u 0 n 0).edgeMultiset
+      rw [Walk.edgeMultiset_cast_end_length hshift_n hlen2]
       exact twoLoopWalk_cycle_not_mem_loop hn2 u
     exact hnotmem (heq ▸ hmem)
   · have hd_pos : 0 < d := Nat.pos_of_ne_zero hd0
     have hlen1 : (n - d) + d + 0 = n := by omega
     have hlen2 : 0 + d + (n - d) = n := by omega
-    let w₁ : Walk (Dn n) u v n := by
-      simpa only [hlen1, hv_eq] using twoLoopWalk hn0 u (n - d) d 0
-    let w₂ : Walk (Dn n) u v n := by
-      simpa only [hlen2, hv_eq] using twoLoopWalk hn0 u 0 d (n - d)
+    let w₁ : Walk (Dn n) u v n := hlen1 ▸ hv_eq ▸ twoLoopWalk hn0 u (n - d) d 0
+    let w₂ : Walk (Dn n) u v n := hlen2 ▸ hv_eq ▸ twoLoopWalk hn0 u 0 d (n - d)
     refine ⟨w₁, w₂, ?_⟩
     intro heq
     have hmem : (u, u) ∈ w₁.edgeMultiset := by
-      change (u, u) ∈ (twoLoopWalk hn0 u (n - d) d 0).edgeMultiset
+      change (u, u) ∈ (hlen1 ▸ hv_eq ▸ twoLoopWalk hn0 u (n - d) d 0).edgeMultiset
+      rw [Walk.edgeMultiset_cast_end_length hv_eq hlen1]
       exact twoLoopWalk_mem_loop_iff hn2 u (n - d) d 0 (by omega)
     have hnotmem : (u, u) ∉ w₂.edgeMultiset := by
-      change (u, u) ∉ (twoLoopWalk hn0 u 0 d (n - d)).edgeMultiset
+      change (u, u) ∉ (hlen2 ▸ hv_eq ▸ twoLoopWalk hn0 u 0 d (n - d)).edgeMultiset
+      rw [Walk.edgeMultiset_cast_end_length hv_eq hlen2]
       exact twoLoopWalk_not_mem_loop_left hn2 u d (n - d) hd_pos hd_lt
     exact hnotmem (heq ▸ hmem)
 

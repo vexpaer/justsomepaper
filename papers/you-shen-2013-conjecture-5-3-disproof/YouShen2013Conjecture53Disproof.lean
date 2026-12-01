@@ -1126,7 +1126,7 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       have h5 : ¬ (a + r + 1 + i.val + 1 ≤ a + r) := by omega
       have h6 : a + r + 1 + i.val + 1 ≠ a + r + 1 := by omega
       simp only [h1, ↓reduceIte, h2, h3, h4, h5, h6]
-      have hs : a + r + 1 + i.val + 1 - a - 1 = r + i.val + 1 := by omega
+      have hs : a + r + 1 + 1 - a - 1 = r + 1 := by omega
       rw [hs, hi0, add_zero]
     · have h1 : ¬ (a + r + 1 + i.val ≤ a) := by omega
       have h2 : ¬ (a + r + 1 + i.val ≤ a + r) := by omega

@@ -1,5 +1,8 @@
 import Lean
 
+set_option maxRecDepth 4096
+set_option maxHeartbeats 2000000
+
 /-
   UpperDomaticCounterexample.lean
   Unconditional Pure Lean 4 Formalization (Zero Mathlib Dependency)
@@ -116,14 +119,7 @@ theorem sumFin_zero : ∀ (k : Nat), sumFin k (fun _ => 0) = 0
 
 
 theorem sumFin_congr {k : Nat} {g h : Fin k → Nat} (heq : ∀ i, g i = h i) :
-    sumFin k g = sumFin k h := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    simp only [sumFin, heq]
-    have htail := ih (fun i => heq ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
-    omega
-
+    sumFin k g = sumFin k h := congrArg (sumFin k) (funext heq)
 
 theorem sumFin_add : ∀ (k : Nat) (g h : Fin k → Nat),
     sumFin k (fun i => g i + h i) = sumFin k g + sumFin k h
@@ -150,8 +146,8 @@ theorem sumFin_indicator : ∀ (k : Nat) (x : Fin k),
             have hne : x ≠ ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩ := by
               intro h; have := congrArg Fin.val h; dsimp at this; omega
             simp only [hne, ↓reduceIte]
-        simp only [hxeq, ↓reduceIte]
-        omega
+        rw [htail]
+        simp [hxeq]
       · have hlt : x.val < k := by omega
         have hne : x ≠ ⟨k, Nat.lt_succ_self k⟩ := by
           intro h; have := congrArg Fin.val h; dsimp at this; omega
@@ -274,11 +270,12 @@ theorem countFin_eq_one_unique : ∀ {n : Nat} {p : Fin n → Bool},
           have : (⟨v.val, Nat.lt_succ_of_lt (by omega)⟩ : Fin (n + 1)) = v := Fin.ext rfl
           rw [this]; exact hv
         have heq := countFin_eq_one_unique h1 ⟨u.val, by omega⟩ ⟨v.val, by omega⟩ hu' hv'
-        exact Fin.ext (congrArg Fin.val heq)
+        exact Fin.ext (congrArg (fun z : Fin n => z.val) heq)
       · simp only [htop, ↓reduceIte] at h1
         have hrest0 : countFin n (fun i => p ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) = 0 := by omega
         have hun : u.val = n := by
-          by_contra hne
+          apply Classical.byContradiction
+          intro hne
           have hlt : u.val < n := by omega
           have hpos := countFin_pos_of_exists
             (p := fun i : Fin n => p ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
@@ -287,7 +284,8 @@ theorem countFin_eq_one_unique : ∀ {n : Nat} {p : Fin n → Bool},
               rw [this]; exact hu⟩
           omega
         have hvn : v.val = n := by
-          by_contra hne
+          apply Classical.byContradiction
+          intro hne
           have hlt : v.val < n := by omega
           have hpos := countFin_pos_of_exists
             (p := fun i : Fin n => p ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
@@ -335,6 +333,7 @@ theorem upper_domatic_clique_bound {n k ω : Nat} (G : SimpleGraph n)
     intro c
     by_cases h1 : cnt c = 1
     · simp only [h1, decide_true, ↓reduceIte]
+      exact h1.symm
     · simp only [decide_eq_false h1, Bool.false_eq_true, ↓reduceIte]
   have hclique : IsCliquePred G S := by
     intro u v hu hv huv
@@ -495,12 +494,17 @@ theorem Gstar_clique_le_three : CliqueNumberLe Gstar 3 := by
   have h56 := noEdge ⟨5, by omega⟩ ⟨6, by omega⟩ (by decide) (by decide)
   have h57 := noEdge ⟨5, by omega⟩ ⟨7, by omega⟩ (by decide) (by decide)
   have h67 := noEdge ⟨6, by omega⟩ ⟨7, by omega⟩ (by decide) (by decide)
+  have cert : ∀ a b c d e f g h : Bool,
+      ¬ (a = true ∧ c = true) → ¬ (a = true ∧ d = true) →
+      ¬ (b = true ∧ d = true) → ¬ (b = true ∧ e = true) →
+      ¬ (c = true ∧ e = true) → ¬ (f = true ∧ g = true) →
+      ¬ (f = true ∧ h = true) → ¬ (g = true ∧ h = true) →
+      (if h then 1 else 0) + ((if g then 1 else 0) + ((if f then 1 else 0) +
+      ((if e then 1 else 0) + ((if d then 1 else 0) + ((if c then 1 else 0) +
+      ((if b then 1 else 0) + ((if a then 1 else 0) + 0))))))) ≤ 3 := by decide
   simp only [countFin]
-  cases h0 : S ⟨0, by omega⟩ <;> cases h1 : S ⟨1, by omega⟩ <;>
-  cases h2 : S ⟨2, by omega⟩ <;> cases h3 : S ⟨3, by omega⟩ <;>
-  cases h4 : S ⟨4, by omega⟩ <;> cases h5 : S ⟨5, by omega⟩ <;>
-  cases h6 : S ⟨6, by omega⟩ <;> cases h7 : S ⟨7, by omega⟩ <;>
-  simp_all
+  exact cert (S 0) (S 1) (S 2) (S 3) (S 4) (S 5) (S 6) (S 7)
+    h02 h03 h13 h14 h24 h56 h57 h67
 
 
 /-- No upper domatic partition of `G*` has size `≥ 6`, so `D(G*) ≤ 5 < 6 = δ(G*) + 1`. -/
@@ -543,11 +547,11 @@ theorem samuel_joseph_counterexample_order_8 :
 
 
 /-- Side `∈ {0, 1}` of vertex `v : Fin (10 * r)`. -/
-def vSide (r : Nat) (v : Fin (10 * r)) : Nat := v.val / (5 * r)
+def vSide (r : Nat) (v : Fin (10 * r)) : Nat := (v.val / r) / 5
 
 
 /-- Bag `∈ {0, 1, 2, 3, 4}` within its side of vertex `v : Fin (10 * r)`. -/
-def vBag (r : Nat) (v : Fin (10 * r)) : Nat := (v.val % (5 * r)) / r
+def vBag (r : Nat) (v : Fin (10 * r)) : Nat := (v.val / r) % 5
 
 
 /-- Index `∈ {0, ..., r - 1}` within its bag of vertex `v : Fin (10 * r)`. -/
@@ -609,11 +613,14 @@ theorem Gfam_K222_free (r : Nat) (hr : 1 ≤ r) : IsK222Free (Gfam r) := by
     eac11, eac12, eac21, eac22,
     ebc11, ebc12, ebc21, ebc22⟩
   have side_lt2 : ∀ u : Fin (10 * r), vSide r u < 2 := by
-    intro u; unfold vSide; have := u.isLt; exact Nat.div_lt_of_lt_mul (by omega)
+    intro u
+    have h := (vBagId r hr u).isLt
+    change u.val / r < 10 at h
+    unfold vSide
+    omega
   have bag_lt5 : ∀ u : Fin (10 * r), vBag r u < 5 := by
-    intro u; unfold vBag
-    have hmod : u.val % (5 * r) < 5 * r := Nat.mod_lt _ (by omega)
-    exact Nat.div_lt_of_lt_mul (by omega)
+    intro u
+    exact Nat.mod_lt _ (by omega)
   have nonEdge_info : ∀ u v : Fin (10 * r), u ≠ v → (Gfam r).adj u v = false →
       vSide r u = vSide r v ∧ c5Adj (vBag r u) (vBag r v) = true := by
     intro u v hne hadj
@@ -666,71 +673,26 @@ theorem Gfam_K222_free (r : Nat) (hr : 1 ≤ r) : IsK222Free (Gfam r) := by
 theorem countFin_div_eq : ∀ (m r b : Nat), 1 ≤ r →
     countFin m (fun v => decide (v.val / r = b)) =
       if m ≤ b * r then 0 else if m ≤ (b + 1) * r then m - b * r else r
-  | 0, r, b, _ => by
-      simp only [countFin]
-      have : 0 ≤ b * r := Nat.zero_le _
-      simp only [this, ↓reduceIte]
+  | 0, r, b, _ => by simp [countFin]
   | m + 1, r, b, hr => by
       simp only [countFin]
       rw [countFin_div_eq m r b hr]
-      have hdiv_iff : m / r = b ↔ b * r ≤ m ∧ m < (b + 1) * r := by
+      have hm : (b + 1) * r = b * r + r := by simp [Nat.add_mul]
+      have hdiv : m / r = b ↔ b * r ≤ m ∧ m < (b + 1) * r := by
         constructor
         · intro h
-          have h1 : b * r ≤ m := by
-            have := Nat.div_mul_le_self m r; rw [h] at this; exact this
-          have h2 : m < (b + 1) * r := by
-            have := Nat.lt_div_mul_add (a := m) (b := r) (by omega)
-            rw [h] at this
-            have : b * r + r = (b + 1) * r := by
-              rw [Nat.add_mul, Nat.one_mul]
-            omega
-          exact ⟨h1, h2⟩
-        · intro ⟨h1, h2⟩
-          have hlo : b ≤ m / r := (Nat.le_div_iff_mul_le (by omega)).mpr h1
-          have hhi : m / r < b + 1 := Nat.div_lt_of_lt_mul (by
-            have : r * (b + 1) = (b + 1) * r := Nat.mul_comm r (b + 1)
-            omega)
+          have hlo := Nat.div_mul_le_self m r
+          rw [h] at hlo
+          have hhi := Nat.lt_div_mul_add (a := m) (b := r) (by omega)
+          rw [h] at hhi
+          exact ⟨hlo, by omega⟩
+        · intro ⟨hlo, hhi⟩
+          have h1 : b ≤ m / r := (Nat.le_div_iff_mul_le (by omega)).mpr hlo
+          have h2 : m / r < b + 1 := Nat.div_lt_of_lt_mul (by
+            simpa [Nat.mul_comm] using hhi)
           omega
-      by_cases h1 : m < b * r
-      · have hne : m / r ≠ b := by intro h; have := hdiv_iff.mp h; omega
-        simp only [decide_eq_false hne, Bool.false_eq_true, ↓reduceIte]
-        have hm1 : m ≤ b * r := by omega
-        have hm2 : m + 1 ≤ b * r := by omega
-        simp only [hm1, hm2, ↓reduceIte]
-      · by_cases h2 : m < (b + 1) * r
-        · have heq : m / r = b := hdiv_iff.mpr ⟨by omega, h2⟩
-          simp only [heq, decide_true, ↓reduceIte]
-          have hn1 : ¬ (m + 1 ≤ b * r) := by omega
-          have hm2 : m + 1 ≤ (b + 1) * r := by omega
-          simp only [hn1, hm2, ↓reduceIte]
-          by_cases h0 : m ≤ b * r
-          · simp only [h0, ↓reduceIte]; omega
-          · have hm3 : m ≤ (b + 1) * r := by omega
-            simp only [h0, hm3, ↓reduceIte]; omega
-        · have hne : m / r ≠ b := by intro h; have := hdiv_iff.mp h; omega
-          simp only [decide_eq_false hne, Bool.false_eq_true, ↓reduceIte]
-          have hn1 : ¬ (m ≤ b * r) := by omega
-          have hn2 : ¬ (m ≤ (b + 1) * r) := by
-            intro hle
-            have : m = (b + 1) * r := by omega
-            have hn3 : ¬ (m + 1 ≤ b * r) := by omega
-            have hn4 : ¬ (m + 1 ≤ (b + 1) * r) := by omega
-            -- handled below
-            omega
-          have hn3 : ¬ (m + 1 ≤ b * r) := by omega
-          have hn4 : ¬ (m + 1 ≤ (b + 1) * r) := by omega
-          by_cases heqm : m = (b + 1) * r
-          · simp only [heqm, Nat.le_refl, ↓reduceIte]
-            have : ¬ ((b + 1) * r ≤ b * r) := by
-              rw [Nat.add_mul, Nat.one_mul]; omega
-            have : ¬ ((b + 1) * r + 1 ≤ b * r) := by
-              rw [Nat.add_mul, Nat.one_mul]; omega
-            have : ¬ ((b + 1) * r + 1 ≤ (b + 1) * r) := by omega
-            simp only [*, ↓reduceIte]
-            rw [Nat.add_mul, Nat.one_mul]; omega
-          · have hgt : ¬ (m ≤ (b + 1) * r) := by omega
-            simp only [hn1, hgt, hn3, hn4, ↓reduceIte]; omega
-
+      simp only [hdiv, decide_eq_true_eq, hm]
+      split <;> split <;> split <;> (try split) <;> omega
 
 theorem countFin_bag_eq (r : Nat) (hr : 1 ≤ r) (b : Fin 10) :
     countFin (10 * r) (fun v => decide (vBagId r hr v = b)) = r := by
@@ -739,22 +701,14 @@ theorem countFin_bag_eq (r : Nat) (hr : 1 ≤ r) (b : Fin 10) :
       countFin (10 * r) (fun v => decide (v.val / r = b.val)) := by
     congr 1
     funext v
-    simp only [vBagId, Fin.ext_iff]
+    simp [vBagId, Fin.ext_iff]
   rw [heq, countFin_div_eq (10 * r) r b.val hr]
   have hb := b.isLt
-  have h1 : ¬ (10 * r ≤ b.val * r) := by
-    have : b.val * r < 10 * r := Nat.mul_lt_mul_of_pos_right hb (by omega)
-    omega
-  by_cases h2 : 10 * r ≤ (b.val + 1) * r
-  · have hb9 : b.val = 9 := by
-      have : b.val + 1 ≥ 10 := by
-        by_contra hlt
-        have : (b.val + 1) * r < 10 * r := Nat.mul_lt_mul_of_pos_right (by omega) (by omega)
-        omega
-      omega
-    simp only [h1, h2, ↓reduceIte, hb9]; omega
-  · simp only [h1, h2, ↓reduceIte]
-
+  have hlo : b.val * r < 10 * r := Nat.mul_lt_mul_of_pos_right hb (by omega)
+  have hhi : (b.val + 1) * r ≤ 10 * r := Nat.mul_le_mul_right r (by omega)
+  have hm : (b.val + 1) * r = b.val * r + r := by simp [Nat.add_mul]
+  split <;> try omega
+  split <;> omega
 
 theorem countFin_mono : ∀ {n : Nat} {p q : Fin n → Bool},
     (∀ i, p i = true → q i = true) → countFin n p ≤ countFin n q
@@ -776,7 +730,7 @@ theorem countFin_eq_zero_of_all_false : ∀ {n : Nat} {p : Fin n → Bool},
   | 0, _, _ => rfl
   | n + 1, p, h => by
       simp only [countFin, h ⟨n, Nat.lt_succ_self n⟩, Bool.false_eq_true, ↓reduceIte, Nat.zero_add]
-      exact countFin_eq_zero_of_all_false (fun i => h ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
+      try exact countFin_eq_zero_of_all_false (fun i => h ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
 
 
 theorem countFin_sum_by_partition (n k : Nat) (f : Fin n → Fin k) (S : Fin n → Bool) :
@@ -819,12 +773,14 @@ theorem Gfam_clique_le_4r (r : Nat) (hr : 1 ≤ r) : CliqueNumberLe (Gfam r) (4 
       b1.val / 5 = b2.val / 5 → c5Adj (b1.val % 5) (b2.val % 5) = true →
       c b1 = 0 ∨ c b2 = 0 := by
     intro b1 b2 hside hc5
-    by_contra hboth
+    apply Classical.byContradiction
+    intro hboth
     have hp1 : 1 ≤ c b1 := by omega
     have hp2 : 1 ≤ c b2 := by omega
     have hex : ∀ b : Fin 10, 1 ≤ c b → ∃ v : Fin (10 * r), S v = true ∧ vBagId r hr v = b := by
       intro b hpb
-      by_contra hno
+      apply Classical.byContradiction
+      intro hno
       have hall : ∀ v : Fin (10 * r), (S v && decide (vBagId r hr v = b)) = false := by
         intro v
         cases hSv : S v
@@ -836,61 +792,14 @@ theorem Gfam_clique_le_4r (r : Nat) (hr : 1 ≤ r) : CliqueNumberLe (Gfam r) (4 
       omega
     rcases hex b1 hp1 with ⟨u, hSu, hub1⟩
     rcases hex b2 hp2 with ⟨v, hSv, hvb2⟩
-    have hbu_side : vSide r u = b1.val / 5 := by
-      unfold vSide
-      have h1 : u.val / r = b1.val := congrArg Fin.val hub1
-      rw [← h1, Nat.div_div_eq_div_mul, Nat.mul_comm]
-    have hbv_side : vSide r v = b2.val / 5 := by
-      unfold vSide
-      have h1 : v.val / r = b2.val := congrArg Fin.val hvb2
-      rw [← h1, Nat.div_div_eq_div_mul, Nat.mul_comm]
-    have hbu_bag : vBag r u = b1.val % 5 := by
-      unfold vBag
-      have h1 : u.val / r = b1.val := congrArg Fin.val hub1
-      have hmod : u.val % (5 * r) = (b1.val % 5) * r + u.val % r := by
-        have hdiv := Nat.div_add_mod u.val r
-        have hdiv5 := Nat.div_add_mod b1.val 5
-        have hlt : (b1.val % 5) * r + u.val % r < 5 * r := by
-          have : b1.val % 5 < 5 := Nat.mod_lt _ (by omega)
-          have : u.val % r < r := Nat.mod_lt _ (by omega)
-          have : (b1.val % 5 + 1) * r ≤ 5 * r := Nat.mul_le_mul_right r (by omega)
-          rw [Nat.add_mul, Nat.one_mul] at this
-          omega
-        have huval : u.val = (5 * r) * (b1.val / 5) + ((b1.val % 5) * r + u.val % r) := by
-          rw [← hdiv, h1]
-          have : r * b1.val = r * (5 * (b1.val / 5) + b1.val % 5) := congrArg (r * ·) hdiv5.symm
-          rw [Nat.mul_add] at this
-          have hcomm1 : r * (5 * (b1.val / 5)) = 5 * r * (b1.val / 5) := by
-            rw [← Nat.mul_assoc, Nat.mul_comm r 5]
-          have hcomm2 : r * (b1.val % 5) = b1.val % 5 * r := Nat.mul_comm _ _
-          omega
-        rw [huval, Nat.mul_add_mod, Nat.mod_eq_of_lt hlt]
-      rw [hmod, Nat.mul_add_div (by omega), Nat.div_eq_of_lt (Nat.mod_lt _ (by omega)), Nat.add_zero]
-    have hbv_bag : vBag r v = b2.val % 5 := by
-      unfold vBag
-      have h1 : v.val / r = b2.val := congrArg Fin.val hvb2
-      have hmod : v.val % (5 * r) = (b2.val % 5) * r + v.val % r := by
-        have hdiv := Nat.div_add_mod v.val r
-        have hdiv5 := Nat.div_add_mod b2.val 5
-        have hlt : (b2.val % 5) * r + v.val % r < 5 * r := by
-          have : b2.val % 5 < 5 := Nat.mod_lt _ (by omega)
-          have : v.val % r < r := Nat.mod_lt _ (by omega)
-          have : (b2.val % 5 + 1) * r ≤ 5 * r := Nat.mul_le_mul_right r (by omega)
-          rw [Nat.add_mul, Nat.one_mul] at this
-          omega
-        have hvval : v.val = (5 * r) * (b2.val / 5) + ((b2.val % 5) * r + v.val % r) := by
-          rw [← hdiv, h1]
-          have : r * b2.val = r * (5 * (b2.val / 5) + b2.val % 5) := congrArg (r * ·) hdiv5.symm
-          rw [Nat.mul_add] at this
-          have hcomm1 : r * (5 * (b2.val / 5)) = 5 * r * (b2.val / 5) := by
-            rw [← Nat.mul_assoc, Nat.mul_comm r 5]
-          have hcomm2 : r * (b2.val % 5) = b2.val % 5 * r := Nat.mul_comm _ _
-          omega
-        rw [hvval, Nat.mul_add_mod, Nat.mod_eq_of_lt hlt]
-      rw [hmod, Nat.mul_add_div (by omega), Nat.div_eq_of_lt (Nat.mod_lt _ (by omega)), Nat.add_zero]
+    have h1 : u.val / r = b1.val := congrArg Fin.val hub1
+    have h2 : v.val / r = b2.val := congrArg Fin.val hvb2
+    have hbu_side : vSide r u = b1.val / 5 := by simp [vSide, h1]
+    have hbv_side : vSide r v = b2.val / 5 := by simp [vSide, h2]
+    have hbu_bag : vBag r u = b1.val % 5 := by simp [vBag, h1]
+    have hbv_bag : vBag r v = b2.val % 5 := by simp [vBag, h2]
     have huv : u ≠ v := by
       intro heq; subst heq
-      rw [hbu_bag] at hc5
       have : b1.val % 5 < 5 := Nat.mod_lt _ (by omega)
       have hb_eq : b1.val = b2.val := by
         have := congrArg Fin.val (hub1.symm.trans hvb2); exact this
@@ -931,311 +840,129 @@ theorem Gfam_upper_domatic_le_7r (r : Nat) (hr : 1 ≤ r) {k : Nat}
   omega
 
 
-/-- Explicit upper domatic partition of `G_r` of size `7 * r`, witnessing `D(G_r) = 7 * r`. -/
-def GfamPart (r : Nat) (hr : 1 ≤ r) (v : Fin (10 * r)) : Fin (7 * r) :=
-  let s := vSide r v
-  let b := vBag r v
-  let j := vIdx r v
-  have hj : j < r := Nat.mod_lt _ (by omega)
-  if s = 0 then
-    if b = 0 then ⟨j, by omega⟩
-    else if b = 2 then ⟨r + j, by omega⟩
-    else if b = 1 then ⟨6 * r + j, by omega⟩
-    else ⟨4 * r + j, by omega⟩
-  else
-    if b = 0 then ⟨2 * r + j, by omega⟩
-    else if b = 2 then ⟨3 * r + j, by omega⟩
-    else if b = 1 then ⟨6 * r + j, by omega⟩
-    else ⟨5 * r + j, by omega⟩
+/-- Generic quotient and remainder coordinates for a finite rectangular vertex set. -/
+def rectQ (m r : Nat) (hr : 1 ≤ r) (x : Fin (m * r)) : Fin m :=
+  ⟨x.val / r, Nat.div_lt_of_lt_mul (by simpa [Nat.mul_comm] using x.isLt)⟩
 
+def rectI (m r : Nat) (hr : 1 ≤ r) (x : Fin (m * r)) : Fin r :=
+  ⟨x.val % r, Nat.mod_lt _ (by omega)⟩
 
-/-- Helper: construct vertex `(s, b, j)` in `Fin (10 * r)`. -/
-def mkVert (r : Nat) (hr : 1 ≤ r) (s b j : Nat) (hs : s < 2) (hb : b < 5) (hj : j < r) :
-    Fin (10 * r) :=
-  ⟨(5 * s + b) * r + j, by
-    have : 5 * s + b + 1 ≤ 10 := by omega
-    have hmul : (5 * s + b + 1) * r ≤ 10 * r := Nat.mul_le_mul_right r this
-    rw [Nat.add_mul, Nat.one_mul] at hmul
+def rectPack (m r : Nat) (q : Fin m) (i : Fin r) : Fin (m * r) :=
+  ⟨q.val * r + i.val, by
+    have h : (q.val + 1) * r ≤ m * r := Nat.mul_le_mul_right r (by omega)
+    rw [Nat.add_mul, Nat.one_mul] at h
     omega⟩
 
+theorem rectPack_Q (m r : Nat) (hr : 1 ≤ r) (q : Fin m) (i : Fin r) :
+    rectQ m r hr (rectPack m r q i) = q := by
+  apply Fin.ext
+  change (q.val * r + i.val) / r = q.val
+  have h1 : q.val ≤ (q.val * r + i.val) / r :=
+    (Nat.le_div_iff_mul_le (by omega)).mpr (by omega)
+  have h2 : (q.val * r + i.val) / r < q.val + 1 :=
+    Nat.div_lt_of_lt_mul (by rw [Nat.add_mul, Nat.one_mul]; omega)
+  omega
 
-theorem mkVert_coords (r : Nat) (hr : 1 ≤ r) (s b j : Nat)
-    (hs : s < 2) (hb : b < 5) (hj : j < r) :
-    vSide r (mkVert r hr s b j hs hb hj) = s ∧
-    vBag r (mkVert r hr s b j hs hb hj) = b ∧
-    vIdx r (mkVert r hr s b j hs hb hj) = j := by
-  have hlt5 : b * r + j < 5 * r := by
-    have h1 : (b + 1) * r ≤ 5 * r := Nat.mul_le_mul_right r (by omega)
-    rw [Nat.add_mul, Nat.one_mul] at h1; omega
-  have hval : (mkVert r hr s b j hs hb hj).val = (5 * r) * s + (b * r + j) := by
-    simp only [mkVert]
-    rw [Nat.add_mul, Nat.mul_assoc, Nat.mul_comm s r, ← Nat.mul_assoc]
-    omega
-  refine ⟨?_, ?_, ?_⟩
-  · unfold vSide
-    rw [hval, Nat.mul_add_div (by omega), Nat.div_eq_of_lt hlt5, Nat.add_zero]
-  · unfold vBag
-    rw [hval, Nat.mul_add_mod, Nat.mod_eq_of_lt hlt5,
-        Nat.mul_add_div (by omega), Nat.div_eq_of_lt hj, Nat.add_zero]
-  · unfold vIdx
-    simp only [mkVert]
-    rw [Nat.mul_add_mod_of_lt hj]
+theorem rectPack_I (m r : Nat) (hr : 1 ≤ r) (q : Fin m) (i : Fin r) :
+    rectI m r hr (rectPack m r q i) = i := by
+  apply Fin.ext
+  change (q.val * r + i.val) % r = i.val
+  rw [Nat.mul_comm q.val r, Nat.mul_add_mod, Nat.mod_eq_of_lt i.isLt]
 
+theorem rectPack_QI (m r : Nat) (hr : 1 ≤ r) (x : Fin (m * r)) :
+    rectPack m r (rectQ m r hr x) (rectI m r hr x) = x := by
+  apply Fin.ext
+  change (x.val / r) * r + x.val % r = x.val
+  rw [Nat.mul_comm, Nat.div_add_mod]
+
+def bagPart (b : Fin 10) : Fin 7 :=
+  match b.val with
+  | 0 => 0
+  | 1 => 6
+  | 2 => 1
+  | 3 => 4
+  | 4 => 4
+  | 5 => 2
+  | 6 => 6
+  | 7 => 3
+  | 8 => 5
+  | _ => 5
+
+def bagBlocked (b c : Fin 10) : Bool :=
+  (b.val / 5 == c.val / 5) && c5Adj (b.val % 5) (c.val % 5)
+
+def bagDominates (a b : Fin 7) : Prop :=
+  ∀ v : Fin 10, bagPart v = b → ∃ u : Fin 10, bagPart u = a ∧ bagBlocked u v = false
+
+theorem bagPart_surjective : ∀ c : Fin 7, ∃ b : Fin 10, bagPart b = c := by decide
+
+theorem bagPart_upper : ∀ a b : Fin 7, bagDominates a b ∨ bagDominates b a := by
+  unfold bagDominates
+  decide
+
+/-- Partition into four singleton-bag groups and three paired-bag groups. -/
+def GfamPart (r : Nat) (hr : 1 ≤ r) (v : Fin (10 * r)) : Fin (7 * r) :=
+  rectPack 7 r (bagPart (rectQ 10 r hr v)) (rectI 10 r hr v)
+
+theorem GfamPart_pack (r : Nat) (hr : 1 ≤ r) (q : Fin 10) (i : Fin r) :
+    GfamPart r hr (rectPack 10 r q i) = rectPack 7 r (bagPart q) i := by
+  simp only [GfamPart, rectPack_Q, rectPack_I]
+
+theorem Gfam_adj_of_unblocked (r : Nat) (hr : 1 ≤ r) (u v : Fin (10 * r))
+    (hne : u ≠ v) (hb : bagBlocked (rectQ 10 r hr u) (rectQ 10 r hr v) = false) :
+    (Gfam r).adj u v = true := by
+  change GfamAdj r u v = true
+  have hbeq : (u == v) = false := beq_false_of_ne hne
+  simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte]
+  change ((vSide r u == vSide r v) && c5Adj (vBag r u) (vBag r v)) = false at hb
+  by_cases hs : vSide r u = vSide r v
+  · simp [hs] at hb
+    simp [hs, hb]
+  · have h : (vSide r u != vSide r v) = true := bne_iff_ne.mpr hs
+    simp [h]
 
 theorem Gfam_upper_domatic_7r (r : Nat) (hr : 1 ≤ r) :
     UpperDomaticPartition (Gfam r) (GfamPart r hr) := by
   constructor
   · intro c
-    let q := c.val / r
-    let j := c.val % r
-    have hj : j < r := Nat.mod_lt _ (by omega)
-    have hq : q < 7 := Nat.div_lt_of_lt_mul (by
-      have := c.isLt; rw [Nat.mul_comm]; exact this)
-    have hcj : c.val = q * r + j := by
-      have := Nat.div_add_mod c.val r; rw [Nat.mul_comm] at this; exact this.symm
-    by_cases hq0 : q = 0
-    · refine ⟨mkVert r hr 0 0 j (by omega) (by omega) hj, Fin.ext ?_⟩
-      have ⟨hs, hb, hi⟩ := mkVert_coords r hr 0 0 j (by omega) (by omega) hj
-      simp only [GfamPart, hs, hb, hi, ↓reduceIte]; omega
-    · by_cases hq1 : q = 1
-      · refine ⟨mkVert r hr 0 2 j (by omega) (by omega) hj, Fin.ext ?_⟩
-        have ⟨hs, hb, hi⟩ := mkVert_coords r hr 0 2 j (by omega) (by omega) hj
-        simp only [GfamPart, hs, hb, hi, ↓reduceIte]; omega
-      · by_cases hq2 : q = 2
-        · refine ⟨mkVert r hr 1 0 j (by omega) (by omega) hj, Fin.ext ?_⟩
-          have ⟨hs, hb, hi⟩ := mkVert_coords r hr 1 0 j (by omega) (by omega) hj
-          simp only [GfamPart, hs, hb, hi, ↓reduceIte]; omega
-        · by_cases hq3 : q = 3
-          · refine ⟨mkVert r hr 1 2 j (by omega) (by omega) hj, Fin.ext ?_⟩
-            have ⟨hs, hb, hi⟩ := mkVert_coords r hr 1 2 j (by omega) (by omega) hj
-            simp only [GfamPart, hs, hb, hi, ↓reduceIte]; omega
-          · by_cases hq4 : q = 4
-            · refine ⟨mkVert r hr 0 3 j (by omega) (by omega) hj, Fin.ext ?_⟩
-              have ⟨hs, hb, hi⟩ := mkVert_coords r hr 0 3 j (by omega) (by omega) hj
-              simp only [GfamPart, hs, hb, hi, ↓reduceIte]; omega
-            · by_cases hq5 : q = 5
-              · refine ⟨mkVert r hr 1 3 j (by omega) (by omega) hj, Fin.ext ?_⟩
-                have ⟨hs, hb, hi⟩ := mkVert_coords r hr 1 3 j (by omega) (by omega) hj
-                simp only [GfamPart, hs, hb, hi, ↓reduceIte]; omega
-              · have hq6 : q = 6 := by omega
-                refine ⟨mkVert r hr 0 1 j (by omega) (by omega) hj, Fin.ext ?_⟩
-                have ⟨hs, hb, hi⟩ := mkVert_coords r hr 0 1 j (by omega) (by omega) hj
-                simp only [GfamPart, hs, hb, hi, ↓reduceIte]; omega
-  · -- Dominating property for every c1 ≠ c2 : Fin (7 * r)
-    have dom_of_ge4r : ∀ c1 c2 : Fin (7 * r), c1 ≠ c2 → 4 * r ≤ c1.val →
-        PartDominates (Gfam r) (GfamPart r hr) c1 c2 := by
-      intro c1 c2 hne hc1 v hv
-      let j := c1.val % r
-      have hj : j < r := Nat.mod_lt _ (by omega)
-      have hne_v : ∀ u : Fin (10 * r), GfamPart r hr u = c1 → u ≠ v := by
-        intro u hu heq; subst heq; exact hne (hu.symm.trans hv)
-      by_cases h45 : c1.val < 5 * r
-      · -- c1 = 4*r + j: pair {mkVert 0 3 j, mkVert 0 4 j} dominates everything
-        have hc1eq : c1.val = 4 * r + j := by
-          have hq : c1.val / r = 4 := by
-            have hlo : 4 ≤ c1.val / r := (Nat.le_div_iff_mul_le (by omega)).mpr hc1
-            have hhi : c1.val / r < 5 := Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm]; exact h45)
-            omega
-          have hdm := Nat.div_add_mod c1.val r; rw [hq, Nat.mul_comm] at hdm; exact hdm.symm
-        let u3 := mkVert r hr 0 3 j (by omega) (by omega) hj
-        let u4 := mkVert r hr 0 4 j (by omega) (by omega) hj
-        have ⟨hs3, hb3, hi3⟩ := mkVert_coords r hr 0 3 j (by omega) (by omega) hj
-        have ⟨hs4, hb4, hi4⟩ := mkVert_coords r hr 0 4 j (by omega) (by omega) hj
-        have hf3 : GfamPart r hr u3 = c1 := Fin.ext (by
-          simp only [GfamPart, hs3, hb3, hi3, ↓reduceIte]; omega)
-        have hf4 : GfamPart r hr u4 = c1 := Fin.ext (by
-          simp only [GfamPart, hs4, hb4, hi4, ↓reduceIte]; omega)
-        by_cases hsv : vSide r v = 0
-        · by_cases hbv : vBag r v = 2
-          · refine ⟨u4, hf4, ?_⟩
-            have huv : u4 ≠ v := hne_v u4 hf4
-            have hbeq : (u4 == v) = false := beq_false_of_ne huv
-            change GfamAdj r u4 v = true
-            simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs4, hsv,
-              bne_self_eq_false, hb4, hbv, c5Adj]; rfl
-          · by_cases hbv4 : vBag r v = 4
-            · refine ⟨u4, hf4, ?_⟩
-              have huv : u4 ≠ v := hne_v u4 hf4
-              have hbeq : (u4 == v) = false := beq_false_of_ne huv
-              change GfamAdj r u4 v = true
-              simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs4, hsv,
-                bne_self_eq_false, hb4, hbv4, c5Adj]; rfl
-            · refine ⟨u3, hf3, ?_⟩
-              have huv : u3 ≠ v := hne_v u3 hf3
-              have hbeq : (u3 == v) = false := beq_false_of_ne huv
-              have hblt : vBag r v < 5 := by
-                unfold vBag; exact Nat.div_lt_of_lt_mul (by
-                  have := Nat.mod_lt v.val (show 0 < 5 * r by omega); omega)
-              change GfamAdj r u3 v = true
-              simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs3, hsv,
-                bne_self_eq_false, hb3, c5Adj, Bool.not_eq_true', Bool.or_eq_false_iff,
-                beq_eq_false_iff_ne]
-              omega
-        · refine ⟨u3, hf3, ?_⟩
-          have huv : u3 ≠ v := hne_v u3 hf3
-          have hbeq : (u3 == v) = false := beq_false_of_ne huv
-          have hne_s : (0 != vSide r v) = true := bne_iff_ne.mpr (Ne.symm hsv)
-          change GfamAdj r u3 v = true
-          simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs3, hne_s]
-      · by_cases h56 : c1.val < 6 * r
-        · -- c1 = 5*r + j: pair {mkVert 1 3 j, mkVert 1 4 j} dominates everything
-          have hc1eq : c1.val = 5 * r + j := by
-            have hq : c1.val / r = 5 := by
-              have hlo : 5 ≤ c1.val / r := (Nat.le_div_iff_mul_le (by omega)).mpr (by omega)
-              have hhi : c1.val / r < 6 := Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm]; exact h56)
-              omega
-            have hdm := Nat.div_add_mod c1.val r; rw [hq, Nat.mul_comm] at hdm; exact hdm.symm
-          let u3 := mkVert r hr 1 3 j (by omega) (by omega) hj
-          let u4 := mkVert r hr 1 4 j (by omega) (by omega) hj
-          have ⟨hs3, hb3, hi3⟩ := mkVert_coords r hr 1 3 j (by omega) (by omega) hj
-          have ⟨hs4, hb4, hi4⟩ := mkVert_coords r hr 1 4 j (by omega) (by omega) hj
-          have hf3 : GfamPart r hr u3 = c1 := Fin.ext (by
-            simp only [GfamPart, hs3, hb3, hi3, ↓reduceIte]; omega)
-          have hf4 : GfamPart r hr u4 = c1 := Fin.ext (by
-            simp only [GfamPart, hs4, hb4, hi4, ↓reduceIte]; omega)
-          by_cases hsv : vSide r v = 1
-          · by_cases hbv : vBag r v = 2
-            · refine ⟨u4, hf4, ?_⟩
-              have huv : u4 ≠ v := hne_v u4 hf4
-              have hbeq : (u4 == v) = false := beq_false_of_ne huv
-              change GfamAdj r u4 v = true
-              simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs4, hsv,
-                bne_self_eq_false, hb4, hbv, c5Adj]; rfl
-            · by_cases hbv4 : vBag r v = 4
-              · refine ⟨u4, hf4, ?_⟩
-                have huv : u4 ≠ v := hne_v u4 hf4
-                have hbeq : (u4 == v) = false := beq_false_of_ne huv
-                change GfamAdj r u4 v = true
-                simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs4, hsv,
-                  bne_self_eq_false, hb4, hbv4, c5Adj]; rfl
-              · refine ⟨u3, hf3, ?_⟩
-                have huv : u3 ≠ v := hne_v u3 hf3
-                have hbeq : (u3 == v) = false := beq_false_of_ne huv
-                have hblt : vBag r v < 5 := by
-                  unfold vBag; exact Nat.div_lt_of_lt_mul (by
-                    have := Nat.mod_lt v.val (show 0 < 5 * r by omega); omega)
-                change GfamAdj r u3 v = true
-                simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs3, hsv,
-                  bne_self_eq_false, hb3, c5Adj, Bool.not_eq_true', Bool.or_eq_false_iff,
-                  beq_eq_false_iff_ne]
-                omega
-          · refine ⟨u3, hf3, ?_⟩
-            have huv : u3 ≠ v := hne_v u3 hf3
-            have hbeq : (u3 == v) = false := beq_false_of_ne huv
-            have hne_s : (1 != vSide r v) = true := bne_iff_ne.mpr (Ne.symm hsv)
-            change GfamAdj r u3 v = true
-            simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs3, hne_s]
-        · -- c1 = 6*r + j: cross-pair {mkVert 0 1 j, mkVert 1 1 j} dominates everything
-          have hc1eq : c1.val = 6 * r + j := by
-            have hq : c1.val / r = 6 := by
-              have hlo : 6 ≤ c1.val / r := (Nat.le_div_iff_mul_le (by omega)).mpr (by omega)
-              have hhi : c1.val / r < 7 := Nat.div_lt_of_lt_mul (by
-                have := c1.isLt; rw [Nat.mul_comm]; exact this)
-              omega
-            have hdm := Nat.div_add_mod c1.val r; rw [hq, Nat.mul_comm] at hdm; exact hdm.symm
-          let u0 := mkVert r hr 0 1 j (by omega) (by omega) hj
-          let u1 := mkVert r hr 1 1 j (by omega) (by omega) hj
-          have ⟨hs0, hb0, hi0⟩ := mkVert_coords r hr 0 1 j (by omega) (by omega) hj
-          have ⟨hs1, hb1, hi1⟩ := mkVert_coords r hr 1 1 j (by omega) (by omega) hj
-          have hf0 : GfamPart r hr u0 = c1 := Fin.ext (by
-            simp only [GfamPart, hs0, hb0, hi0, ↓reduceIte]; omega)
-          have hf1 : GfamPart r hr u1 = c1 := Fin.ext (by
-            simp only [GfamPart, hs1, hb1, hi1, ↓reduceIte]; omega)
-          by_cases hsv : vSide r v = 0
-          · refine ⟨u1, hf1, ?_⟩
-            have huv : u1 ≠ v := hne_v u1 hf1
-            have hbeq : (u1 == v) = false := beq_false_of_ne huv
-            change GfamAdj r u1 v = true
-            simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs1, hsv]; rfl
-          · refine ⟨u0, hf0, ?_⟩
-            have huv : u0 ≠ v := hne_v u0 hf0
-            have hbeq : (u0 == v) = false := beq_false_of_ne huv
-            have hne_s : (0 != vSide r v) = true := bne_iff_ne.mpr (Ne.symm hsv)
-            change GfamAdj r u0 v = true
-            simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hs0, hne_s]
-    intro c1 c2 hne
-    by_cases h1 : 4 * r ≤ c1.val
-    · exact .inl (dom_of_ge4r c1 c2 hne h1)
-    · by_cases h2 : 4 * r ≤ c2.val
-      · exact .inr (dom_of_ge4r c2 c1 (Ne.symm hne) h2)
-      · -- Both c1, c2 < 4*r: singletons in the 4r-clique A0 ∪ A2 ∪ B0 ∪ B2
-        left
-        intro v hv
-        -- Find a vertex u with GfamPart r hr u = c1
-        have hbag_v : vBag r v = 0 ∨ vBag r v = 2 := by
-          have hvval : (GfamPart r hr v).val < 4 * r := by rw [hv]; omega
-          simp only [GfamPart] at hvval
-          have hjv : vIdx r v < r := Nat.mod_lt _ (by omega)
-          split at hvval <;> split at hvval <;> try (left; assumption)
-          · split at hvval <;> try (right; assumption)
-            · split at hvval <;> omega
-          · split at hvval <;> try (right; assumption)
-            · split at hvval <;> omega
-        let q1 := c1.val / r
-        let j1 := c1.val % r
-        have hj1 : j1 < r := Nat.mod_lt _ (by omega)
-        have hq1 : q1 < 4 := Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm]; omega)
-        have hc1j : c1.val = q1 * r + j1 := by
-          have := Nat.div_add_mod c1.val r; rw [Nat.mul_comm] at this; exact this.symm
-        let s1 := if q1 < 2 then 0 else 1
-        let b1 := if q1 % 2 = 0 then 0 else 2
-        let u := mkVert r hr s1 b1 j1 (by dsimp [s1]; split <;> omega)
-                                      (by dsimp [b1]; split <;> omega) hj1
-        have ⟨hsu, hbu, hiu⟩ := mkVert_coords r hr s1 b1 j1
-          (by dsimp [s1]; split <;> omega) (by dsimp [b1]; split <;> omega) hj1
-        have hfu : GfamPart r hr u = c1 := Fin.ext (by
-          simp only [GfamPart, hsu, hbu, hiu]
-          dsimp [s1, b1]
-          have : q1 = 0 ∨ q1 = 1 ∨ q1 = 2 ∨ q1 = 3 := by omega
-          rcases this with rfl | rfl | rfl | rfl <;> simp <;> omega)
-        refine ⟨u, hfu, ?_⟩
-        have huv : u ≠ v := by intro heq; subst heq; exact hne (hfu.symm.trans hv)
-        have hbeq : (u == v) = false := beq_false_of_ne huv
-        change GfamAdj r u v = true
-        simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte]
-        by_cases hss : vSide r u = vSide r v
-        · simp only [hss, bne_self_eq_false, Bool.false_eq_true, ↓reduceIte, hbu]
-          have hb1_02 : b1 = 0 ∨ b1 = 2 := by dsimp [b1]; split <;> [left; right] <;> rfl
-          rcases hb1_02 with h0 | h2 <;> rcases hbag_v with hv0 | hv2 <;>
-            simp [h0, h2, hv0, hv2, c5Adj]
-        · have hne_s : (vSide r u != vSide r v) = true := bne_iff_ne.mpr hss
-          simp only [hne_s, ↓reduceIte]
-
+    obtain ⟨b, hb⟩ := bagPart_surjective (rectQ 7 r hr c)
+    refine ⟨rectPack 10 r b (rectI 7 r hr c), ?_⟩
+    rw [GfamPart_pack, hb, rectPack_QI]
+  · intro c1 c2 hne
+    have liftDom : ∀ a b : Fin (7 * r), a ≠ b →
+        bagDominates (rectQ 7 r hr a) (rectQ 7 r hr b) →
+        PartDominates (Gfam r) (GfamPart r hr) a b := by
+      intro a b hab hdom v hv
+      have hbag : bagPart (rectQ 10 r hr v) = rectQ 7 r hr b := by
+        rw [← hv]
+        unfold GfamPart
+        rw [rectPack_Q]
+      obtain ⟨q, hq, hblock⟩ := hdom (rectQ 10 r hr v) hbag
+      let u := rectPack 10 r q (rectI 7 r hr a)
+      have hu : GfamPart r hr u = a := by
+        change GfamPart r hr (rectPack 10 r q (rectI 7 r hr a)) = a
+        rw [GfamPart_pack, hq, rectPack_QI]
+      refine ⟨u, hu, Gfam_adj_of_unblocked r hr u v ?_ ?_⟩
+      · intro he
+        have heq : GfamPart r hr u = GfamPart r hr v := congrArg (GfamPart r hr) he
+        exact hab (hu.symm.trans (heq.trans hv))
+      · dsimp only [u]
+        rw [rectPack_Q]
+        exact hblock
+    rcases bagPart_upper (rectQ 7 r hr c1) (rectQ 7 r hr c2) with h | h
+    · exact Or.inl (liftDom c1 c2 hne h)
+    · exact Or.inr (liftDom c2 c1 (Ne.symm hne) h)
 
 /-- Every vertex of `G_r` (`r ≥ 1`) has degree `8 * r - 1` (so `δ(G_r) + 1 = 8 * r`). -/
 theorem Gfam_regular (r : Nat) (hr : 1 ≤ r) (u : Fin (10 * r)) :
     degree (Gfam r) u = 8 * r - 1 := by
   unfold degree
   rw [← countFin_sum_by_partition (10 * r) 10 (vBagId r hr) (fun v => (Gfam r).adj u v)]
-  have hsu_lt : vSide r u < 2 := by
-    unfold vSide; exact Nat.div_lt_of_lt_mul (by have := u.isLt; omega)
-  have hbu_lt : vBag r u < 5 := by
-    unfold vBag; exact Nat.div_lt_of_lt_mul (by
-      have := Nat.mod_lt u.val (show 0 < 5 * r by omega); omega)
   have hv_coords : ∀ v : Fin (10 * r), ∀ b : Fin 10, vBagId r hr v = b →
       vSide r v = b.val / 5 ∧ vBag r v = b.val % 5 := by
     intro v b hvb
     have h1 : v.val / r = b.val := congrArg Fin.val hvb
-    constructor
-    · unfold vSide; rw [← h1, Nat.div_div_eq_div_mul, Nat.mul_comm]
-    · unfold vBag
-      have hdiv := Nat.div_add_mod v.val r
-      have hdiv5 := Nat.div_add_mod b.val 5
-      have hlt : (b.val % 5) * r + v.val % r < 5 * r := by
-        have : b.val % 5 < 5 := Nat.mod_lt _ (by omega)
-        have : v.val % r < r := Nat.mod_lt _ (by omega)
-        have : (b.val % 5 + 1) * r ≤ 5 * r := Nat.mul_le_mul_right r (by omega)
-        rw [Nat.add_mul, Nat.one_mul] at this; omega
-      have hvval : v.val = (5 * r) * (b.val / 5) + ((b.val % 5) * r + v.val % r) := by
-        rw [← hdiv, h1]
-        have : r * b.val = r * (5 * (b.val / 5) + b.val % 5) := congrArg (r * ·) hdiv5.symm
-        rw [Nat.mul_add] at this
-        have hcomm1 : r * (5 * (b.val / 5)) = 5 * r * (b.val / 5) := by
-          rw [← Nat.mul_assoc, Nat.mul_comm r 5]
-        have hcomm2 : r * (b.val % 5) = b.val % 5 * r := Nat.mul_comm _ _
-        omega
-      rw [hvval, Nat.mul_add_mod, Nat.mod_eq_of_lt hlt,
-          Nat.mul_add_div (by omega), Nat.div_eq_of_lt (Nat.mod_lt _ (by omega)), Nat.add_zero]
+    simp [vSide, vBag, h1]
   have hbag_cnt : ∀ b : Fin 10,
       countFin (10 * r) (fun v => (Gfam r).adj u v && decide (vBagId r hr v = b)) =
         if vBagId r hr u = b then r - 1
@@ -1317,18 +1044,16 @@ theorem Gfam_regular (r : Nat) (hr : 1 ≤ r) (u : Fin (10 * r)) :
         rw [heq, countFin_bag_eq r hr b]
   rw [sumFin_congr hbag_cnt]
   have ⟨hsu, hbu⟩ := hv_coords u (vBagId r hr u) rfl
-  have hid_lt := (vBagId r hr u).isLt
-  simp only [sumFin, hsu, hbu]
-  -- Evaluate the 10-term sum by splitting on (vBagId r hr u).val ∈ {0..9}
-  have hcases :
-      (vBagId r hr u).val = 0 ∨ (vBagId r hr u).val = 1 ∨ (vBagId r hr u).val = 2 ∨
-      (vBagId r hr u).val = 3 ∨ (vBagId r hr u).val = 4 ∨ (vBagId r hr u).val = 5 ∨
-      (vBagId r hr u).val = 6 ∨ (vBagId r hr u).val = 7 ∨ (vBagId r hr u).val = 8 ∨
-      (vBagId r hr u).val = 9 := by omega
+  rw [hsu, hbu]
+  let q := vBagId r hr u
+  change sumFin 10 (fun b => if q = b then r - 1
+    else if q.val / 5 = b.val / 5 ∧ c5Adj (q.val % 5) (b.val % 5) = true then 0
+    else r) = 8 * r - 1
+  have hq := q.isLt
+  have hcases : q.val = 0 ∨ q.val = 1 ∨ q.val = 2 ∨ q.val = 3 ∨ q.val = 4 ∨
+      q.val = 5 ∨ q.val = 6 ∨ q.val = 7 ∨ q.val = 8 ∨ q.val = 9 := by omega
   rcases hcases with h | h | h | h | h | h | h | h | h | h <;>
-  · have hfin : vBagId r hr u = ⟨_, by omega⟩ := Fin.ext h
-    simp only [hfin, c5Adj]
-    omega
+    simp [sumFin, Fin.ext_iff, h, c5Adj] <;> omega
 
 
 /-- Theorem 2 (Infinite Regular `G_{3,2}`-Free Family with Unbounded Linear Deficit):

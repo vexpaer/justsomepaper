@@ -168,12 +168,14 @@ theorem block_hinge_nonneg (N : ℕ) (u : ℕ → ℝ) (a c : ℕ) :
     apply sum_congr rfl
     intro j hj
     simp only [K, upperKernel, v, Fin.lt_def]
-    have horder : a+i.val < a+j.val ↔ i.val < j.val := by omega
-    rw [if_congr horder (fun _ => rfl) (fun _ => rfl)]
     have hpow : (-1:ℝ)^((a+i.val)+(a+j.val)+1) = (-1:ℝ)^(i.val+j.val+1) := by
       rw [show (a+i.val)+(a+j.val)+1 = i.val+j.val+1+2*a by omega,pow_add,pow_mul]
       norm_num
-    rw [hpow]
+    by_cases hij : i.val < j.val
+    · have h' : a+i.val < a+j.val := by omega
+      simp [hij,h',hpow]
+    · have h' : ¬ a+i.val < a+j.val := by omega
+      simp [hij,h']
   rw [hsum]
   exact hscore
 

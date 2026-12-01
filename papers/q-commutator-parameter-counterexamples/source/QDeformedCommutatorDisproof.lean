@@ -559,16 +559,11 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
       have hj : ∀ j : Fin n,
           Complex.normSq (qCommutator q (matADiag n hn) (matE00 n hn) (i0 hn) j) =
             if j = i0 hn then ((1 - q) * ((n : ℝ) - 1)) ^ 2 else 0 := by
-        intro j; rw [hentry]
+        intro j
         by_cases hj0 : j = i0 hn
-        · subst hj0
-          have hprod : (1 - (q : ℂ)) * ((n : ℂ) - 1) =
-              ((((1 - q) * ((n : ℝ) - 1) : ℝ) : ℂ)) := by
-            push_cast
-            ring
-          rw [hprod, Complex.normSq_ofReal]
-          ring
-        · simp [hj0]
+        · subst j
+          simp [hentry, Complex.normSq_ofReal]
+        · simp [hentry, hj0]
       simp [hj]
     · have hj : ∀ j : Fin n,
           Complex.normSq (qCommutator q (matADiag n hn) (matE00 n hn) i j) = 0 := by
@@ -691,8 +686,8 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
       · subst hi1
         simp [i0, i1, hi0, h01, h10]
       · by_cases hi3 : 3 ≤ i.val
-        · simp [hi0, hi1, hi3]
-        · simp [hi0, hi1, hi3]
+        · simp [i0, i1, hi0, hi1, hi3, h01, h10]
+        · simp [i0, i1, hi0, hi1, hi3, h01, h10]
   simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
     card_ge3 n hn, nsmul_eq_mul]
@@ -797,10 +792,14 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
             intro j
             by_cases hji : j = i
             · subst j
-              simp [matBTraceless, i0, i1, hi0', hi1', hi3,
-                Complex.normSq_ofReal, pow_two]
-            · simp [matBTraceless, i0, i1, hi0', hi1', hi3,
-                Ne.symm hji, Complex.normSq_ofReal]
+              have hentry : matBTraceless n hn q s d i i =
+                  (((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ)) := by
+                simp [matBTraceless, i0, i1, hi0', hi1', hi3]
+              rw [hentry, Complex.normSq_ofReal]
+              ring
+            · have hentry : matBTraceless n hn q s d i j = 0 := by
+                simp [matBTraceless, i0, i1, hi0', hi1', hi3, Ne.symm hji]
+              simp [hentry]
           calc
             (∑ j : Fin n, Complex.normSq (matBTraceless n hn q s d i j)) =
                 ∑ j : Fin n, if j = i then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0 := by
@@ -811,7 +810,7 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
             _ = (if i = i0 hn3N then (q * d) ^ 2 else 0) +
                   (if i = i1 hn3N then s ^ 2 + d ^ 2 else 0) +
                   (if 3 ≤ i.val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0) := by
-                    simp [i0, i1, hi0, hi1, hi3]
+                    simp only [if_neg hi0, if_neg hi1, if_pos hi3]
         · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by
             intro h
             exact hi0 (h.trans i0_eq.symm)

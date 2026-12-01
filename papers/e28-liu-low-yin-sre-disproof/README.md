@@ -20,7 +20,7 @@ A ChatGPT Plus first-publication review (primary account, High model, 2026-12-01
 
 ## Lean 4 verification
 
-[![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/e28-liu-low-yin-sre-disproof-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/e28-liu-low-yin-sre-disproof-lean.yml) · [successful Lean 4.36.0 build and axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46651066096).
+[![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/e28-liu-low-yin-sre-disproof-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/e28-liu-low-yin-sre-disproof-lean.yml) · [successful Lean 4.36.0 build and axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46652042247).
 
 The CI checks `odd_pauli_mub_obstruction`, `dichotomy_case1_strict_lt`, `dichotomy_case2_strict_gt`, and `liu_low_yin_refutation`; all four compile and depend only on `propext`, `Classical.choice`, and `Quot.sound`. The source contains no `sorry`, `admit`, or custom axioms. The formalization covers the odd-$n$ arithmetic obstruction and an abstract power-sum/minimax dichotomy. The passage from actual quantum Pauli spectra to the abstract hypotheses, including minimax attainment, remains assumed; this is not a formalization of the full E28 quantum argument. The arithmetic obstruction was previously proved by Ye and is not claimed as new Lean priority.
 

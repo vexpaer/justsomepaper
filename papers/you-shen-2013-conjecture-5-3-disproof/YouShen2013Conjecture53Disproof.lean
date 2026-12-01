@@ -1,17 +1,13 @@
 import Mathlib
 
-set_option maxRecDepth 1000000
-set_option maxHeartbeats 0
-
 /-!
 # Kernel-checked counterexample to You--Shen Conjecture 5.3
 
-This file formalizes walks, arc multisets, signings, essentially-different
-walks, SSSD walks, exp₂, and b(D), and proves an explicit three-vertex
-counterexample.
-
-A signing is represented by a Boolean choice on each actual arc. The
-Boolean values encode +1 and -1.
+Walks are represented by finite vertex sequences together with a proof
+that every consecutive pair is an arc.  Signings are Boolean functions
+on the actual arcs (Bool encodes the two signs).  The finite graph D₃
+below has three vertices, one loop at each vertex, and the directed
+3-cycle.  Its exact parameters are exp₂(D₃) = 3 and b(D₃) = 4.
 -/
 
 namespace YouShen2013
@@ -36,91 +32,83 @@ instance instDecidableWalkIsValid {n : ℕ} (D : Fin n → Fin n → Bool)
 abbrev Arc {n : ℕ} (D : Fin n → Fin n → Bool) :=
   {e : Fin n × Fin n // D e.1 e.2 = true}
 
-/-- A computable finite enumeration of the arcs. -/
-instance instFintypeArc {n : ℕ} (D : Fin n → Fin n → Bool) : Fintype (Arc D) := by
+/-- The finite set of arcs can be enumerated. -/
+instance instFintypeArc {n : ℕ} (D : Fin n → Fin n → Bool) :
+    Fintype (Arc D) := by
   unfold Arc
   infer_instance
 
 /-- A signing assigns one of the two signs to every arc. -/
 abbrev Signing {n : ℕ} (D : Fin n → Fin n → Bool) := Arc D → Bool
 
-/-- The finite space of signings is enumerable. -/
+/-- The finite space of signings can be enumerated. -/
 instance instFintypeSigning {n : ℕ} (D : Fin n → Fin n → Bool) :
     Fintype (Signing D) := by
   unfold Signing
   infer_instance
 
 /-- Every Boolean arc assignment encodes a valid ±1 signing. -/
-def IsValidSigning {n : ℕ} {D : Fin n → Fin n → Bool} (_s : Signing D) : Prop := True
+def IsValidSigning {n : ℕ} {D : Fin n → Fin n → Bool}
+    (_s : Signing D) : Prop := True
+
+/-- The subtype of valid length-k walks from u to v. -/
+abbrev ValidWalk {n : ℕ} (D : Fin n → Fin n → Bool)
+    (u v : Fin n) (k : ℕ) :=
+  {w : Walk D u v k // Walk.IsValid D u v k w}
+
+/-- Valid walks form a finite type, so finite graph assertions are decidable. -/
+instance instFintypeValidWalk {n : ℕ} (D : Fin n → Fin n → Bool)
+    (u v : Fin n) (k : ℕ) : Fintype (ValidWalk D u v k) := by
+  unfold ValidWalk
+  infer_instance
 
 /-- The arc multiset of a valid walk, counting repeated arcs with multiplicity. -/
-def Walk.edgeMultiset {n : ℕ} {D : Fin n → Fin n → Bool}
-    {u v : Fin n} {k : ℕ} (w : Walk D u v k)
-    (hw : Walk.IsValid D u v k w) : Multiset (Arc D) :=
+def ValidWalk.edgeMultiset {n : ℕ} {D : Fin n → Fin n → Bool}
+    {u v : Fin n} {k : ℕ} (w : ValidWalk D u v k) : Multiset (Arc D) :=
   (Finset.univ : Finset (Fin k)).val.map fun i =>
-    (⟨(w i.castSucc, w i.succ), hw.2.2 i⟩ : Arc D)
+    (⟨(w.val i.castSucc, w.val i.succ), w.property.2.2 i⟩ : Arc D)
 
-/-- The sign of a valid walk: the product of the signs of its traversed arcs. -/
-def Walk.sign {n : ℕ} {D : Fin n → Fin n → Bool}
-    {u v : Fin n} {k : ℕ} (s : Signing D) (w : Walk D u v k)
-    (hw : Walk.IsValid D u v k w) : ℤ :=
+/-- The sign of a valid walk: the product of its traversed arc signs. -/
+def ValidWalk.sign {n : ℕ} {D : Fin n → Fin n → Bool}
+    {u v : Fin n} {k : ℕ} (s : Signing D) (w : ValidWalk D u v k) : ℤ :=
   ∏ i : Fin k,
-    (if s (⟨(w i.castSucc, w i.succ), hw.2.2 i⟩ : Arc D)
+    (if s (⟨(w.val i.castSucc, w.val i.succ), w.property.2.2 i⟩ : Arc D)
       then (1 : ℤ) else -1)
 
-lemma Walk.sign_eq_multiset_prod {n : ℕ} {D : Fin n → Fin n → Bool}
-    {u v : Fin n} {k : ℕ} (s : Signing D) (w : Walk D u v k)
-    (hw : Walk.IsValid D u v k w) :
-    w.sign s hw =
-      ((w.edgeMultiset hw).map fun a => if s a then (1 : ℤ) else -1).prod := by
-  unfold Walk.sign Walk.edgeMultiset
+lemma ValidWalk.sign_eq_multiset_prod {n : ℕ} {D : Fin n → Fin n → Bool}
+    {u v : Fin n} {k : ℕ} (s : Signing D) (w : ValidWalk D u v k) :
+    w.sign s =
+      ((w.edgeMultiset).map fun a => if s a then (1 : ℤ) else -1).prod := by
+  unfold ValidWalk.sign ValidWalk.edgeMultiset
   rw [Multiset.map_map, Finset.prod_eq_multiset_prod]
   rfl
 
-lemma Walk.edgeMultiset_ne_of_sign_ne {n : ℕ} {D : Fin n → Fin n → Bool}
-    {u v : Fin n} {k : ℕ} {s : Signing D} {w₁ w₂ : Walk D u v k}
-    {hw₁ : Walk.IsValid D u v k w₁} {hw₂ : Walk.IsValid D u v k w₂}
-    (h : w₁.sign s hw₁ ≠ w₂.sign s hw₂) :
-    w₁.edgeMultiset hw₁ ≠ w₂.edgeMultiset hw₂ := by
+lemma ValidWalk.edgeMultiset_ne_of_sign_ne {n : ℕ} {D : Fin n → Fin n → Bool}
+    {u v : Fin n} {k : ℕ} {s : Signing D}
+    {w₁ w₂ : ValidWalk D u v k}
+    (h : w₁.sign s ≠ w₂.sign s) :
+    w₁.edgeMultiset ≠ w₂.edgeMultiset := by
   intro heq
   apply h
-  rw [Walk.sign_eq_multiset_prod, Walk.sign_eq_multiset_prod, heq]
+  rw [ValidWalk.sign_eq_multiset_prod, ValidWalk.sign_eq_multiset_prod, heq]
 
 /-- A digraph is primitive if some positive length connects every ordered pair. -/
 def IsPrimitive {n : ℕ} (D : Fin n → Fin n → Bool) : Prop :=
   ∃ k : ℕ, 0 < k ∧
-    ∀ u v : Fin n, ∃ w : Walk D u v k, Walk.IsValid D u v k w
+    ∀ u v : Fin n, ∃ _w : ValidWalk D u v k, True
 
 /-- Every ordered pair has two valid walks with different arc multisets. -/
 def HasEssDiffWalks {n : ℕ} (D : Fin n → Fin n → Bool) (k : ℕ) : Prop :=
   ∀ u v : Fin n,
-    ∃ w₁ w₂ : Walk D u v k,
-      ∃ hw₁ : Walk.IsValid D u v k w₁,
-      ∃ hw₂ : Walk.IsValid D u v k w₂,
-        w₁.edgeMultiset hw₁ ≠ w₂.edgeMultiset hw₂
+    ∃ w₁ w₂ : ValidWalk D u v k,
+      w₁.edgeMultiset ≠ w₂.edgeMultiset
 
 /-- Every ordered pair has two valid same-length walks with different signs. -/
 def HasSSSDWalks {n : ℕ} (D : Fin n → Fin n → Bool)
     (s : Signing D) (k : ℕ) : Prop :=
   ∀ u v : Fin n,
-    ∃ w₁ w₂ : Walk D u v k,
-      ∃ hw₁ : Walk.IsValid D u v k w₁,
-      ∃ hw₂ : Walk.IsValid D u v k w₂,
-        w₁.sign s hw₁ ≠ w₂.sign s hw₂
-
-instance instDecidableAllPairsHaveWalks {n : ℕ} (D : Fin n → Fin n → Bool) (k : ℕ) :
-    Decidable (∀ u v : Fin n, ∃ w : Walk D u v k, Walk.IsValid D u v k w) := by
-  infer_instance
-
-instance instDecidableHasEssDiffWalks {n : ℕ} (D : Fin n → Fin n → Bool) (k : ℕ) :
-    Decidable (HasEssDiffWalks D k) := by
-  unfold HasEssDiffWalks
-  infer_instance
-
-instance instDecidableHasSSSDWalks {n : ℕ} (D : Fin n → Fin n → Bool)
-    (s : Signing D) (k : ℕ) : Decidable (HasSSSDWalks D s k) := by
-  unfold HasSSSDWalks
-  infer_instance
+    ∃ w₁ w₂ : ValidWalk D u v k,
+      w₁.sign s ≠ w₂.sign s
 
 /-- The least length at which every pair has essentially different walks. -/
 noncomputable def exp2 {n : ℕ} (D : Fin n → Fin n → Bool) : ℕ :=
@@ -146,8 +134,8 @@ theorem proposition_5_2 {n : ℕ} (D : Fin n → Fin n → Bool)
   rcases hk with ⟨hkpos, s, hs, hsssd⟩
   apply Nat.sInf_le
   refine ⟨hkpos, fun u v => ?_⟩
-  rcases hsssd u v with ⟨w₁, w₂, hw₁, hw₂, hneq⟩
-  exact ⟨w₁, w₂, hw₁, hw₂, Walk.edgeMultiset_ne_of_sign_ne hneq⟩
+  rcases hsssd u v with ⟨w₁, w₂, hneq⟩
+  exact ⟨w₁, w₂, ValidWalk.edgeMultiset_ne_of_sign_ne hneq⟩
 
 /-- The directed n-cycle with one loop at every vertex. -/
 def Dn (n : ℕ) (u v : Fin n) : Bool :=
@@ -159,20 +147,28 @@ def alternatingSigningD3 : Signing (Dn 3) :=
     if e.val.1 = e.val.2 then decide (e.val.1.val % 2 = 0)
     else decide (e.val.1.val ≠ 2)
 
-/-- D₃ is primitive: every pair is connected by a walk of length two. -/
+/-- D₃ is primitive: every ordered pair is joined by a walk of length two. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem isPrimitive_D3 : IsPrimitive (Dn 3) := by
   refine ⟨2, by decide, ?_⟩
   decide
 
 /-- At length three, every pair in D₃ has essentially different walks. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem hasEssDiff_D3_3 : HasEssDiffWalks (Dn 3) 3 := by
   decide
 
 /-- Length one is too short for essentially different walks on every pair. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem noEssDiff_D3_1 : ¬ HasEssDiffWalks (Dn 3) 1 := by
   decide
 
 /-- Length two is too short for essentially different walks on every pair. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem noEssDiff_D3_2 : ¬ HasEssDiffWalks (Dn 3) 2 := by
   decide
 
@@ -199,12 +195,16 @@ theorem exp2_D3 : exp2 (Dn 3) = 3 := by
         omega
 
 /-- No signing of D₃ gives SSSD walks for every pair at length three. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem noSSSD_D3_3 :
     ¬ ∃ s : Signing (Dn 3),
       IsValidSigning s ∧ HasSSSDWalks (Dn 3) s 3 := by
   decide
 
 /-- The alternating signing gives SSSD walks for every pair at length four. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem hasSSSD_D3_4 :
     ∃ s : Signing (Dn 3),
       IsValidSigning s ∧ HasSSSDWalks (Dn 3) s 4 := by
@@ -224,8 +224,8 @@ theorem baseDigraph_D3 : baseDigraph (Dn 3) = 4 := by
     rcases hk with ⟨hkpos, s, hs, hsssd⟩
     have hess : HasEssDiffWalks (Dn 3) k := by
       intro u v
-      rcases hsssd u v with ⟨w₁, w₂, hw₁, hw₂, hneq⟩
-      exact ⟨w₁, w₂, hw₁, hw₂, Walk.edgeMultiset_ne_of_sign_ne hneq⟩
+      rcases hsssd u v with ⟨w₁, w₂, hneq⟩
+      exact ⟨w₁, w₂, ValidWalk.edgeMultiset_ne_of_sign_ne hneq⟩
     have hmin : exp2 (Dn 3) ≤ k := Nat.sInf_le ⟨hkpos, hess⟩
     rw [exp2_D3] at hmin
     by_contra hnot
@@ -251,10 +251,3 @@ theorem disproof_YouShenConjecture53 : ¬ YouShenConjecture53 := by
   omega
 
 end YouShen2013
-
-#print axioms YouShen2013.proposition_5_2
-#print axioms YouShen2013.isPrimitive_D3
-#print axioms YouShen2013.exp2_D3
-#print axioms YouShen2013.baseDigraph_D3
-#print axioms YouShen2013.D3_counterexample
-#print axioms YouShen2013.disproof_YouShenConjecture53

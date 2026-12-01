@@ -5,6 +5,8 @@ namespace BarryKevrekidis.RealModel
 
 open BigOperators
 
+set_option maxHeartbeats 2000000
+
 noncomputable section
 
 /-- True logarithmic energy, expressed as a symmetric double sum.
@@ -32,13 +34,12 @@ theorem pairEnergy_line_deriv {n : ℕ} (x v : Fin n → ℝ) (hx : StrictMono x
     have hb : HasDerivAt (fun t : ℝ => line x v t j-line x v t i) (v j-v i) 0 :=
       (ha j).sub (ha i)
     have h0 : line x v 0 j-line x v 0 i = x j-x i := by simp [line]
-    have hc := (Real.hasDerivAt_log (show line x v 0 j-line x v 0 i ≠ 0 by rwa [h0])).comp 0 hb
+    have hd0 : line x v 0 j-line x v 0 i ≠ 0 := by rwa [h0]
+    have hlog : HasDerivAt Real.log (line x v 0 j-line x v 0 i)⁻¹ (line x v 0 j-line x v 0 i) :=
+      Real.hasDerivAt_log hd0
+    have hc := hlog.comp 0 hb
     have hd := hc.const_mul ((-1:ℝ)^(i.val+j.val))
-    convert hd using 1
-    · rfl
-    · rw [h0]
-      unfold pairTerm
-      ring
+    simpa only [Function.comp_def, h0, pairEnergy, pairTerm, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hd
 
 theorem pairEnergy_deriv_sum {n : ℕ} (x v : Fin n → ℝ) :
     (∑ i, ∑ j, (v j-v i)*pairTerm x i j) =
@@ -53,9 +54,11 @@ theorem pairEnergy_deriv_sum {n : ℕ} (x v : Fin n → ℝ) :
     intro j hj
     rw [pairTerm_swap x j i, mul_neg]
   simp_rw [sub_mul, Finset.sum_sub_distrib]
-  rw [hswap]
-  unfold force
-  simp_rw [Finset.mul_sum]
+  have hfactor : (∑ i, ∑ j, v i * pairTerm x i j) = ∑ i, v i * force x i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [force, Finset.mul_sum]
+  rw [hswap, hfactor]
   ring
 
 /-- Exact derivative of the genuine energy along any real vector. -/
@@ -64,14 +67,14 @@ theorem energy_line_deriv {n : ℕ} (x v : Fin n → ℝ) (hx : StrictMono x) :
       (∑ i, v i*(x i-force x i)) 0 := by
   have hpot : HasDerivAt (fun t => ∑ i, ∑ j, pairEnergy (line x v t) i j)
       (∑ i, ∑ j, (v j-v i)*pairTerm x i j) 0 := by
-    apply HasDerivAt.sum
+    apply HasDerivAt.fun_sum
     intro i hi
-    apply HasDerivAt.sum
+    apply HasDerivAt.fun_sum
     intro j hj
     exact pairEnergy_line_deriv x v hx i j
   have hquad : HasDerivAt (fun t => ∑ i, (line x v t i)^2)
       (∑ i, 2*x i*v i) 0 := by
-    apply HasDerivAt.sum
+    apply HasDerivAt.fun_sum
     intro i hi
     have ha : HasDerivAt (fun t : ℝ => x i+t*v i) (v i) 0 := by
       simpa using ((hasDerivAt_id (0:ℝ)).mul_const (v i)).const_add (x i)

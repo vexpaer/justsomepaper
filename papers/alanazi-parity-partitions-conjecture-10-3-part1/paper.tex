@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{An Elementary Proof and Pure Lean 4 Formalization of Conjecture 10.3 (Part 1) and Remark 10.4 of Alanazi--Kalita--Mahanta--Saikia}
+\author{Formal Verification Research Project (Round 15)}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve \textbf{Conjecture 10.3 (Part 1)} and the stronger inequality of \textbf{Remark 10.4} posed by Abdulaziz M.\ Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P.\ Saikia in \emph{Inequalities and Parity Biases involving Partitions with Parts Separated by Parity} (\href{https://arxiv.org/abs/2611.38934}{arXiv:2611.38934v1}, November 28, 2026). Specifically, under their Convention~(A) for non-unitary partitions with parts separated by parity, we prove that for every integer $m \ge 1$,
+\[
+p(m) > 4\, q_{od}^{eu,\mathrm{(A)}}(2m),
+\]
+and consequently, for every even integer $n = 2m \ge 2$,
+\[
+q_{eu}^{od,\mathrm{(A)}}(2m) > 5\, q_{od}^{eu,\mathrm{(A)}}(2m).
+\]
+Our proof is completely elementary and avoids analytic asymptotics (such as the Hardy--Ramanujan formula). It combines: (i) a staircase transfer injection recovering $q_{eu}^{od,\mathrm{(A)}}(2m) \ge q_{od}^{eu,\mathrm{(A)}}(2m) + p(m)$; (ii) a diagonal-shift injection yielding $q_{od}^{eu,\mathrm{(A)}}(2m) \le \sum_{t \ge 1,\, 2t(t-1) \le m} p_{\ge 2}(m - 2t(t-1))$ (and $2t(t+1) \le m$ for non-emptiness); (iii) Euler's divisor-sum recurrence for $p_{\ge 2}(m)$ to establish the quadratic lower bound $p_{\ge 2}(k) \ge 364{,}130\,(k+1)^2$ for $k \ge 160$ and the ratio bound $8\,p_{\ge 2}(m) \le 9\,p_{\ge 2}(m-1)$ for $m \ge 94$; (iv) a 12-term unused-offset packing argument closing all $m \ge 114$; and (v) an exact kernel-verified finite check covering $1 \le m \le 113$. The entire proof is formalized end-to-end in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib dependencies, 4,968 lines across 7 files, 0 \texttt{sorry}, 0 \texttt{native\_decide}, standard axioms only), accompanied by an independent zero-dependency Python~3 verification script.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+In \cite{AKMS2026} (\href{https://arxiv.org/abs/2611.38934}{arXiv:2611.38934v1}; \href{https://arxiv.org/html/2611.38934v1}{HTML version}), Alanazi, Kalita, Mahanta, and Saikia study integer partitions whose parts are separated by parity, building on Andrews's work on parity-separated partitions. Under \textbf{Convention~(A)} of \cite{AKMS2026}:
+\begin{itemize}
+    \item Every partition in $Q_{od}^{eu,\mathrm{(A)}}(n)$ is a non-unitary partition of $n$ (all parts $\ge 2$) whose odd parts are distinct and strictly smaller than all even parts (even parts are unrestricted), with the requirement that \emph{at least one odd part is present} (purely even partitions are excluded). Let $q_{od}^{eu,\mathrm{(A)}}(n) = |Q_{od}^{eu,\mathrm{(A)}}(n)|$.
+    \item Every partition in $Q_{eu}^{od,\mathrm{(A)}}(n)$ is a non-unitary partition of $n$ (all parts $\ge 2$) whose even parts are unrestricted and strictly smaller than all odd parts (odd parts are distinct), where the even class \emph{may be empty} (so both purely even partitions into parts $\ge 2$ and partitions into distinct odd parts $\ge 3$ are included). Let $q_{eu}^{od,\mathrm{(A)}}(n) = |Q_{eu}^{od,\mathrm{(A)}}(n)|$.
+\end{itemize}
+
+In Section~10 of \cite{AKMS2026}, the authors formulate Conjecture~10.3 (with two parts: Part~1 for even $n$ and Part~2 for odd $n$) and Remark~10.4. Part~2 (the odd-$n$ inequality) was previously resolved in \href{https://raw.githubusercontent.com/vexpaer/justsomepaper/main/papers/alanazi-parity-partitions-conjecture-10-3-part2/README.md}{\texttt{vexpaer/justsomepaper}} (which explicitly notes that it addresses Part~2 only and leaves Part~1 open). In this paper we resolve \textbf{Part~1} and the stronger inequality of \textbf{Remark~10.4} completely.
+
+\begin{theorem}[Remark~10.4 of \cite{AKMS2026}]\label{thm:remark104}
+For every integer $m \ge 1$,
+\[
+4\, q_{od}^{eu,\mathrm{(A)}}(2m) < p(m),
+\]
+where $p(m)$ denotes the unrestricted integer partition function.
+\end{theorem}
+
+\begin{theorem}[Conjecture~10.3, Part~1 of \cite{AKMS2026}]\label{thm:conj103p1}
+For every integer $m \ge 1$ (equivalently, every even integer $n = 2m \ge 2$),
+\[
+5\, q_{od}^{eu,\mathrm{(A)}}(2m) < q_{eu}^{od,\mathrm{(A)}}(2m).
+\]
+\end{theorem}
+
+\section{Combinatorial Injections}
+
+\subsection{Theorem A: Staircase Transfer Injection}
+
+Let $\mathcal{P}_{\mathrm{even}}(2m)$ be the set of partitions of $2m$ into even parts $\ge 2$; halving every part gives a bijection $\mathcal{P}_{\mathrm{even}}(2m) \cong \mathcal{P}(m)$, so $|\mathcal{P}_{\mathrm{even}}(2m)| = p(m)$. Moreover, $\mathcal{P}_{\mathrm{even}}(2m) \subseteq Q_{eu}^{od,\mathrm{(A)}}(2m)$ because the odd class may be empty in $Q_{eu}^{od,\mathrm{(A)}}(2m)$.
+
+\begin{proposition}[Staircase Transfer; cf.\ Theorem~1.7 and Remark~10.4 of \cite{AKMS2026}]\label{prop:thmA}
+For every $m \ge 0$,
+\[
+q_{eu}^{od,\mathrm{(A)}}(2m) \ge q_{od}^{eu,\mathrm{(A)}}(2m) + p(m).
+\]
+\end{proposition}
+
+\begin{proof}
+Given $\lambda \in Q_{od}^{eu,\mathrm{(A)}}(2m)$, write its even parts in weakly decreasing order as $e_1 \ge \dots \ge e_\ell \ge 2$ and its distinct odd parts in strictly decreasing order as $o_1 > \dots > o_k \ge 3$, with $o_1 < e_\ell$ whenever $\ell \ge 1$. Let $r = \min(\ell, k)$.
+\begin{itemize}
+    \item If $r = 0$, then $\ell = 0$ (since $k \ge 1$), so $\lambda$ consists solely of distinct odd parts $\ge 3$, which already lies in $Q_{eu}^{od,\mathrm{(A)}}(2m) \setminus \mathcal{P}_{\mathrm{even}}(2m)$; set $\psi(\lambda) = \lambda$.
+    \item If $r \ge 1$, define the odd staircase $s_i = 2(r - i) + 1$ for $1 \le i \le r$ (i.e., $2r-1, 2r-3, \dots, 1$). Since the $r$ smallest odd parts $v_i = o_{k - r + i}$ are strictly decreasing odd integers $\ge 3$, we have $v_i \ge s_i + 2$ for every $1 \le i \le r$. Define
+    \[
+    \text{newOdd} = (e_1 + s_1, \dots, e_r + s_r, o_1, \dots, o_{k-r}), \qquad
+    \text{newEven} = (e_{r+1}, \dots, e_\ell, v_1 - s_1, \dots, v_r - s_r),
+    \]
+    and set $\psi(\lambda) = \text{newOdd} \mathbin{\Vert} \text{newEven}$.
+\end{itemize}
+The total sum is preserved because $\sum_{i=1}^r s_i$ is added to the first $r$ even parts and subtracted from the last $r$ odd parts. All entries of $\text{newOdd}$ are strictly decreasing odd integers $\ge 3$, all entries of $\text{newEven}$ are weakly decreasing even integers $\ge 2$, and every element of $\text{newEven}$ is strictly smaller than every element of $\text{newOdd}$ (noting that at least one of $k - r$ and $\ell - r$ vanishes). Since $\text{newOdd}$ is non-empty, $\psi(\lambda) \in Q_{eu}^{od,\mathrm{(A)}}(2m) \setminus \mathcal{P}_{\mathrm{even}}(2m)$.
+
+Because $|\text{newOdd}| = k$ and $|\text{newEven}| = \ell$, the parameter $r = \min(|\text{newEven}|, |\text{newOdd}|)$ is recovered from $\psi(\lambda)$, and subtracting $s_i$ from the $r$ largest odd parts while adding $s_i$ to the $r$ smallest even parts recovers $\lambda$ uniquely. Hence $\psi$ is an injection into $Q_{eu}^{od,\mathrm{(A)}}(2m) \setminus \mathcal{P}_{\mathrm{even}}(2m)$, giving $q_{eu}^{od,\mathrm{(A)}}(2m) \ge q_{od}^{eu,\mathrm{(A)}}(2m) + p(m)$.
+\end{proof}
+
+Proposition~\ref{prop:thmA} shows immediately that Theorem~\ref{thm:remark104} implies Theorem~\ref{thm:conj103p1}.
+
+\subsection{Theorem B: Diagonal-Shift Injection}
+
+Let $p_{\ge 2}(n) = |\mathcal{P}_{\ge 2}(n)|$ denote the number of non-unitary partitions of $n$ (all parts $\ge 2$), with $p_{\ge 2}(0) = 1$ and $p_{\ge 2}(1) = 0$.
+
+\begin{proposition}[Diagonal-Shift Bound]\label{prop:thmB}
+For every $m \ge 0$,
+\[
+q_{od}^{eu,\mathrm{(A)}}(2m) \le \sum_{\substack{1 \le t \le m \\ 2t(t-1) \le m}} p_{\ge 2}\!\big(m - 2t(t-1)\big).
+\]
+Moreover, every $\lambda \in Q_{od}^{eu,\mathrm{(A)}}(2m)$ with $2t$ odd parts satisfies $2t(t+1) \le m$.
+\end{proposition}
+
+\begin{proof}
+Since the sum of parts of $\lambda \in Q_{od}^{eu,\mathrm{(A)}}(2m)$ is even, the number of odd parts of $\lambda$ is even and positive; write it as $2t$ with $t \ge 1$. Express the distinct odd parts in increasing order as $o_i = 2a_i + 1$ with $1 \le a_1 < a_2 < \dots < a_{2t}$, and the even parts in weakly decreasing order as $e_j = 2b_j$ with $b_j \ge a_{2t} + 1$. Then
+\[
+\sum_j b_j + \sum_{i=1}^{2t} a_i + t = m.
+\]
+Since $a_i \ge i$, we have $\sum_{i=1}^{2t} a_i \ge t(2t+1)$, whence $m \ge t(2t+1) + t = 2t(t+1)$.
+
+Now define the diagonally shifted parts $d_i = a_i + 1 - (i - 1)$ for $1 \le i \le 2t$. Because $a_{i+1} \ge a_i + 1$, we obtain $2 \le d_1 \le d_2 \le \dots \le d_{2t} \le a_{2t} < b_j$ for all $j$, and
+\[
+\sum_j b_j + \sum_{i=1}^{2t} d_i = m - t + 2t - \frac{2t(2t-1)}{2} = m - 2t(t-1).
+\]
+Thus $\phi(\lambda) = (b_1, \dots, b_\ell, d_{2t}, \dots, d_1)$ lies in $\mathcal{P}_{\ge 2}(m - 2t(t-1))$. For fixed $t$, the last $2t$ parts of $\phi(\lambda)$ are precisely $(d_{2t}, \dots, d_1)$, from which $a_i = d_i + (i - 1) - 1$ and hence all odd and even parts of $\lambda$ are uniquely recovered. Therefore $\phi$ is injective on each slice $Q_{od,t}^{eu,\mathrm{(A)}}(2m)$, yielding the stated sum bound.
+\end{proof}
+
+\section{Euler's Recurrence, Quadratic Growth, and Ratio Bound for $p_{\ge 2}$}
+
+For every $m \ge 0$, stripping the parts equal to $1$ from an unrestricted partition of $m$ yields the exact identity
+\begin{equation}\label{eq:p_sum_p2}
+p(m) = \sum_{c=0}^{m} p_{\ge 2}(m - c), \qquad p(m+1) = p(m) + p_{\ge 2}(m+1).
+\end{equation}
+Moreover, incrementing the largest part of any non-empty partition in $\mathcal{P}_{\ge 2}(k)$ gives an injection $\mathcal{P}_{\ge 2}(k) \hookrightarrow \mathcal{P}_{\ge 2}(k+1)$, so $p_{\ge 2}(k) \le p_{\ge 2}(k+1)$ for all $k \ge 1$.
+
+Define the restricted divisor sum $\sigma_{\ge 2}(d) = \sum_{j \mid d,\, j \ge 2} j$. Clearly $d \le \sigma_{\ge 2}(d) \le d^2$ for all $d \ge 2$ (and $\sigma_{\ge 2}(1) = 0$). Double-counting part multiplicities over $\mathcal{P}_{\ge 2}(m)$ via the bijection $\{ \lambda \in \mathcal{P}_{\ge 2}(m) : \mathrm{mult}_j(\lambda) \ge r \} \cong \mathcal{P}_{\ge 2}(m - rj)$ gives Euler's recurrence:
+\begin{equation}\label{eq:euler}
+m\, p_{\ge 2}(m) = \sum_{d=1}^{m} \sigma_{\ge 2}(d)\, p_{\ge 2}(m - d) \qquad (m \ge 1).
+\end{equation}
+
+\begin{lemma}[Quadratic Lower Bound]\label{lem:quad}
+For every integer $k \ge 160$,
+\[
+p_{\ge 2}(k) \ge A\,(k+1)^2, \qquad A = 364{,}130.
+\]
+\end{lemma}
+
+\begin{proof}
+For $160 \le k \le 319$, the inequality is verified directly from exact values of $p_{\ge 2}(k)$ computed via \eqref{eq:euler}. For $k \ge 320$, proceed by strong induction on $k$. Let $L = \lfloor k/2 \rfloor \ge 160$. Retaining only $2 \le d \le L$ in \eqref{eq:euler} and using $\sigma_{\ge 2}(d) \ge d$ and $k - d \ge L \ge 160$, we get
+\[
+k\, p_{\ge 2}(k) \ge \left(\sum_{d=2}^{L} d\right) A\,(L+1)^2 = \frac{L(L+1) - 2}{2}\, A\,(L+1)^2.
+\]
+Since $L \ge 160$ and $k \le 2L + 1$, we have $\frac{L(L+1)-2}{2} \ge 4k$ and $4(L+1)^2 = (2L+2)^2 \ge (k+1)^2$, whence $k\,p_{\ge 2}(k) \ge k\, A\,(k+1)^2$, completing the induction.
+\end{proof}
+
+\begin{lemma}[Exponential Ratio Bound]\label{lem:ratio}
+For every integer $m \ge 94$,
+\[
+8\, p_{\ge 2}(m) \le 9\, p_{\ge 2}(m - 1).
+\]
+\end{lemma}
+
+\begin{proof}
+For $94 \le m \le 160$, the bound is verified directly from exact values of $p_{\ge 2}$. For $m \ge 161$, proceed by strong induction on $m$. By \eqref{eq:euler} applied at $m$ and $m - 1$,
+\[
+m\cdot 8\, p_{\ge 2}(m) = 8\,\sigma_{\ge 2}(m) + \sum_{d=1}^{m-1} \sigma_{\ge 2}(d)\cdot 8\, p_{\ge 2}(m - d),
+\]
+\[
+m\cdot 9\, p_{\ge 2}(m - 1) = 9\, p_{\ge 2}(m - 1) + \sum_{d=1}^{m-1} \sigma_{\ge 2}(d)\cdot 9\, p_{\ge 2}(m - 1 - d).
+\]
+For every $1 \le d \le m - 1$, write $8\,p_{\ge 2}(m-d) \le 9\,p_{\ge 2}(m-1-d) + \max\big(0,\, 8\,p_{\ge 2}(m-d) - 9\,p_{\ge 2}(m-1-d)\big)$. When $m - d \ge 94$, the induction hypothesis makes the excess term vanish. When $k = m - d \le 93$, we bound $\sigma_{\ge 2}(d) \le d^2 \le m^2$. Using $\sigma_{\ge 2}(m) \le m^2$ and the exact finite constant
+\[
+D_{\mathrm{const}} = 8 + \sum_{k=1}^{93} \max\!\big(0,\, 8\,p_{\ge 2}(k) - 9\,p_{\ge 2}(k-1)\big) = 3{,}277{,}169,
+\]
+the total excess is at most $D_{\mathrm{const}}\, m^2 = 3{,}277{,}169\, m^2$. On the other hand, since $m - 1 \ge 160$, Lemma~\ref{lem:quad} gives
+\[
+9\, p_{\ge 2}(m - 1) \ge 9A\, m^2 = 3{,}277{,}170\, m^2 \ge D_{\mathrm{const}}\, m^2.
+\]
+Hence $m \cdot 8\, p_{\ge 2}(m) \le m \cdot 9\, p_{\ge 2}(m - 1)$, and cancelling $m > 0$ completes the induction.
+\end{proof}
+
+Iterating Lemma~\ref{lem:ratio} yields $8^c\, p_{\ge 2}(m) \le 9^c\, p_{\ge 2}(m - c)$ whenever $m \ge 94 + c$.
+
+\section{Proof of Main Theorems}
+
+\subsection{The Infinite Range $m \ge 114$: 12-Term Unused-Offset Packing}
+
+For each $t \ge 2$ with $b_t := 2t(t-1) \le m$, define the 4-element block
+\[
+B_t = \{ b_t - 3,\, b_t - 2,\, b_t - 1,\, b_t \} \subseteq \{1, \dots, m\}.
+\]
+Because $b_{t+1} - b_t = 4t \ge 8$ for $t \ge 2$, the blocks $B_t$ are pairwise disjoint. Moreover, $B_2 = \{1,2,3,4\}$, $B_3 = \{9,10,11,12\}$, $B_4 = \{21,22,23,24\}$, and $\min B_t \ge 37$ for $t \ge 5$, so every $B_t$ is disjoint from the 12-element unused offset set
+\[
+U_{12} = \{5, 6, 7, 8, 13, 14, 15, 16, 17, 18, 19, 20\}.
+\]
+Within each block $B_t$:
+\begin{itemize}
+    \item If $b_t < m$, then $m - b_t \ge 1$, so monotonicity of $p_{\ge 2}$ on $[1, \infty)$ gives $\sum_{c \in B_t} p_{\ge 2}(m - c) \ge 4\, p_{\ge 2}(m - b_t)$.
+    \item If $b_t = m$ (which occurs for at most one $t \ge 2$), then $\sum_{c \in B_t} p_{\ge 2}(m - c) = p_{\ge 2}(3) + p_{\ge 2}(2) + p_{\ge 2}(1) + p_{\ge 2}(0) = 1 + 1 + 0 + 1 = 3 = 4\, p_{\ge 2}(0) - 1$.
+\end{itemize}
+Summing over all $t \ge 2$ with $b_t \le m$,
+\[
+4 \sum_{\substack{2 \le t \le m \\ b_t \le m}} p_{\ge 2}(m - b_t) \le \sum_{\substack{2 \le t \le m \\ b_t \le m}} \sum_{c \in B_t} p_{\ge 2}(m - c) + 1.
+\]
+For the $t = 1$ term ($b_1 = 0$), we need $3\, p_{\ge 2}(m) + 1 < \sum_{c \in U_{12}} p_{\ge 2}(m - c)$. Since $m \ge 114$ implies $m - c \ge 94$ for all $c \in U_{12}$, iterating Lemma~\ref{lem:ratio} gives $8^c\, 9^{20-c}\, p_{\ge 2}(m) \le 9^{20}\, p_{\ge 2}(m - c)$ for each $c \in U_{12}$. Exact integer arithmetic verifies
+\[
+\sum_{c \in U_{12}} 8^c\, 9^{20-c} = 37{,}254{,}527{,}943{,}434{,}076{,}160 = 3 \cdot 9^{20} + 781{,}531{,}566{,}263{,}289{,}757.
+\]
+Furthermore, $p_{\ge 2}(m) \ge p_{\ge 2}(114) = 100{,}674{,}037$, and
+\[
+781{,}531{,}566{,}263{,}289{,}757 \times 100{,}674{,}037 > 12{,}157{,}665{,}459{,}056{,}928{,}801 = 9^{20}.
+\]
+Therefore $9^{20}(3\, p_{\ge 2}(m) + 1) < 9^{20} \sum_{c \in U_{12}} p_{\ge 2}(m - c)$, so $3\, p_{\ge 2}(m) + 1 < \sum_{c \in U_{12}} p_{\ge 2}(m - c)$. Combining this with \eqref{eq:p_sum_p2} and the disjointness of $\{0\}$, $U_{12}$, and $\bigsqcup_{t \ge 2} B_t$ yields
+\[
+4\, q_{od}^{eu,\mathrm{(A)}}(2m) \le 4 \sum_{\substack{1 \le t \le m \\ b_t \le m}} p_{\ge 2}(m - b_t) < p_{\ge 2}(m) + \sum_{c=1}^{m} p_{\ge 2}(m - c) = p(m)
+\]
+for all $m \ge 114$.
+
+\subsection{The Finite Range $1 \le m \le 113$}
+
+\begin{itemize}
+    \item \textbf{Range $55 \le m \le 113$}: Direct evaluation using certified exact values of $p_{\ge 2}$ and $p$ verifies $4 \sum_{t=1}^{8} \mathbf{1}_{2t(t-1) \le m}\, p_{\ge 2}(m - 2t(t-1)) < p(m)$, which by Proposition~\ref{prop:thmB} implies $4\, q_{od}^{eu,\mathrm{(A)}}(2m) < p(m)$.
+    \item \textbf{Range $1 \le m \le 54$}: Splitting $Q_{od}^{eu,\mathrm{(A)}}(2m)$ into $t = 1$ (exactly two odd parts $2a_1 + 1 < 2a_2 + 1$) and $t \ge 2$ (using the tighter existence condition $2t(t+1) \le m$ from Proposition~\ref{prop:thmB}), we obtain
+    \[
+    q_{od}^{eu,\mathrm{(A)}}(2m) \le \sum_{a_2 = 2}^{m-1} \sum_{a_1 = 1}^{a_2 - 1} \mathbf{1}_{a_1 + a_2 + 1 \le m}\, p_{\ge a_2 + 1}(m - a_1 - a_2 - 1) + \sum_{\substack{2 \le t \le 5 \\ 2t(t+1) \le m}} p_{\ge 2}\!\big(m - 2t(t-1)\big),
+    \]
+    where $p_{\ge k}(n)$ counts partitions of $n$ into parts $\ge k$ and satisfies $p_{\ge k}(0) = 1$, $p_{\ge k}(n) = 0$ for $1 \le n < k$, and $p_{\ge k}(n) \le p_{\ge k+1}(n) + p_{\ge k}(n - k)$ for $1 \le k \le n$. Direct certified evaluation confirms that $4$ times this right-hand side is strictly less than $p(m)$ for every $1 \le m \le 54$.
+\end{itemize}
+
+This completes the proof of Theorem~\ref{thm:remark104}, and together with Proposition~\ref{prop:thmA}, completes the proof of Theorem~\ref{thm:conj103p1}. \qed
+
+\section{Lean 4 Formalization, Verification, and Provenance}
+
+\subsection{Pure Lean 4 Formalization (\texttt{v4.36.0}, Zero Mathlib)}
+
+The entire proof has been formalized from scratch in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with \textbf{zero Mathlib dependencies}, \textbf{zero \texttt{sorry}}, \textbf{zero \texttt{admit}}, and \textbf{zero \texttt{native\_decide}}. All finite-range checks are certified inside the Lean~4 kernel using balanced binary search trees (\texttt{NatTree}) and divide-and-conquer range evaluators (\texttt{sumRange}, \texttt{checkRange}) via \texttt{rfl} and \texttt{decide}, with default recursion and heartbeat limits.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{File} & \textbf{Lines} & \textbf{Key Formalized Results} \\
+\midrule
+\texttt{AlanaziPart1/Basic.lean} & 444 & Core partition predicates, \texttt{Nodup} enumerators, counting functions, injection lemmas \\
+\texttt{AlanaziPart1/Transfer.lean} & 1,556 & \texttt{qEuOdCount\_ge\_qOdEuCount\_add\_partCount} (Thm.~A), \texttt{qOdEuCount\_le\_sum\_p2} (Thm.~B) \\
+\texttt{AlanaziPart1/Euler.lean} & 1,136 & \texttt{partCount\_eq\_sum\_p2}, \texttt{p2\_mono}, \texttt{p2\_euler\_recurrence} \\
+\texttt{AlanaziPart1/BaseDP.lean} & 371 & Kernel-certified \texttt{sigTree}, \texttt{p2Tree}, \texttt{pTree} ($0 \le m \le 319$), base bounds \\
+\texttt{AlanaziPart1/BaseSmall.lean} & 779 & Certified \texttt{pGeKTree}, sharp $t=1$ + $2t(t+1)\le m$ bound, \texttt{base\_1\_113} \\
+\texttt{AlanaziPart1/Main.lean} & 676 & \texttt{p2\_ge\_quad}, \texttt{p2\_ratio\_bound}, \texttt{remark\_10\_4\_stronger}, \texttt{conjecture\_10\_3\_part1} \\
+\texttt{AlanaziPart1.lean} & 6 & Root module re-exporting the complete development \\
+\midrule
+\textbf{Total} & \textbf{4,968} & \texttt{lake build} exit 0, 0 errors, 0 warnings \\
+\bottomrule
+\end{tabular}
+\caption{Module inventory of the pure Lean~4 formalization.}
+\end{table}
+
+\textbf{Axiom audit} (\texttt{\#print axioms}):
+\begin{itemize}
+    \item \texttt{AlanaziPart1.remark\_10\_4\_stronger}: \texttt{[propext, Classical.choice, Quot.sound]}
+    \item \texttt{AlanaziPart1.conjecture\_10\_3\_part1}: \texttt{[propext, Classical.choice, Quot.sound]}
+    \item \texttt{AlanaziPart1.conjecture\_10\_3\_part1\_even}: \texttt{[propext, Classical.choice, Quot.sound]}
+\end{itemize}
+
+\subsection{Independent Python Verification}
+
+An independent zero-dependency Python~3 script (\texttt{verify\_conjecture\_10\_3\_part1.py}) passes all five test suites (exit code 0): brute-force enumeration and explicit injectivity of both $\psi$ and $\phi$ on $1 \le m \le 14$; Euler recurrence check on $1 \le m \le 350$; quadratic lower bound and $9/8$ ratio bound; 12-term unused-offset exact integer inequality; and finite-range checks on $1 \le m \le 120$.
+
+\subsection{Literature Search Scope and AI Tool Disclosure}
+
+Prior to formalization, we conducted a novelty search across arXiv, GitHub (including \href{https://github.com/vexpaer/justsomepaper}{\texttt{vexpaer/justsomepaper}}, \href{https://github.com/s66lem/conjectures}{\texttt{s66lem/conjectures}}, \href{https://github.com/facebookresearch/atlas-lean}{\texttt{facebookresearch/atlas-lean}}, \href{https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs}{\texttt{graph-theory-AI/Graph-Theory-LLM-Proofs}}, \href{https://github.com/the-omega-institute/trureturing}{\texttt{the-omega-institute/trureturing}}, \href{https://github.com/Heman10x-NGU/solved-conjectures-H}{\texttt{Heman10x-NGU/solved-conjectures-H}}, \href{https://github.com/1337isnot1337/solved-conjectures}{\texttt{1337isnot1337/solved-conjectures}}, and \href{https://github.com/lefttosolve2/open-math-agents}{\texttt{lefttosolve2/open-math-agents}}), and \href{https://palomar-registry.org}{Palomar Registry} as of December~1, 2026. The repository \texttt{vexpaer/justsomepaper} resolves Part~2 (odd $n$) of Conjecture~10.3 only and explicitly states that Part~1 is not addressed; no prior proof or formalization of Conjecture~10.3 (Part~1) or Remark~10.4 was found.
+
+\textbf{AI Tool Disclosure}: The mathematical proof strategy, Lean~4 formalization, Python verification script, and manuscript were produced with AI assistance (Gemini), with every mathematical claim machine-checked by the Lean~4.36.0 kernel.
+
+\begin{thebibliography}{9}
+\bibitem{AKMS2026}
+A.~M. Alanazi, G.~Kalita, P.~J. Mahanta, and M.~P. Saikia,
+\emph{Inequalities and Parity Biases involving Partitions with Parts Separated by Parity},
+arXiv:2611.38934v1 (November 28, 2026),
+\url{https://arxiv.org/abs/2611.38934}.
+\end{thebibliography}
+
+\end{document}

@@ -322,16 +322,10 @@ lemma frobNormSq_qCommutator_matA_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
         rw [qCommutator_matA_matB_apply]
         by_cases hj0 : j = i0 hn
         · subst hj0
-          simp [h01]
-          push_cast
-          rw [Complex.normSq_ofReal]
-          ring_nf
+          simp [i0, i1, h01, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
         · by_cases hj1 : j = i1 hn
           · subst hj1
-            simp [hj0, h01]
-            push_cast
-            rw [Complex.normSq_ofReal]
-            ring_nf
+            simp [i0, i1, hj0, h01, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
           · simp [hj0, hj1, h01]
       simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp [h01]
@@ -347,10 +341,7 @@ lemma frobNormSq_qCommutator_matA_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
           · subst hj0; simp [hi0, h01, Complex.normSq_ofReal]; ring
           · by_cases hj1 : j = i1 hn
             · subst hj1
-              simp [hi0, h01]
-              push_cast
-              rw [Complex.normSq_ofReal]
-              ring_nf
+              simp [i0, i1, hi0, h01, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
             · simp [hi0, hj0, hj1]
         simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
         simp [hi0]
@@ -451,14 +442,9 @@ lemma frobNormSq_matADiag (n : ℕ) (hn : 3 ≤ n) :
       by_cases hji : j = i
       · subst hji
         by_cases hi0 : j = i0 hn
-        · simp [matADiag, hi0]
-          push_cast
-          rw [Complex.normSq_ofReal]
-          ring_nf
+        · simp [matADiag, hi0, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
         · push_cast; simp [matADiag, hi0, Complex.normSq_ofReal] <;> ring_nf
-      · simp [matADiag, hji]
-          push_cast
-          simp [Complex.normSq_ofReal] <;> ring_nf
+      · simp [matADiag, hji, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
     simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     by_cases hi0 : i = i0 hn <;> simp [hi0]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
@@ -546,7 +532,7 @@ theorem disprove_conjecture2 (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq : q < 0) :
     have hprod : g n * (1 - q) ^ 2 * ((n : ℝ) * ((n : ℝ) - 1)) * 1 =
         ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 := by
       unfold g
-      field_simp [hden] <;> ring_nf
+      field_simp [hden] <;> ring_nf_nf
     rw [hprod]
     have hdiff : (1 - q) ^ 2 * ((n : ℝ) - 1) ^ 2 - ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 =
         ((n : ℝ) - 2) * (1 - q) ^ 2 := by ring

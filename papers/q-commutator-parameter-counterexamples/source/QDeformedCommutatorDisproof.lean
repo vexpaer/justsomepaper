@@ -509,8 +509,14 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         _ = matADiag n hn i (i0 hn) * matE00 n hn (i0 hn) j := by
               simp
         _ = if i = i0 hn ∧ j = i0 hn then (((n : ℝ) - 1 : ℝ) : ℂ) else 0 := by
-              by_cases hi0 : i = i0 hn <;> by_cases hj0 : j = i0 hn <;>
-                simp [matADiag, matE00, hi0, hj0, Ne.symm hj0]
+              by_cases hi0 : i = i0 hn
+              · by_cases hj0 : j = i0 hn
+                · subst i
+                  subst j
+                  simp [matADiag, matE00]
+                · have hji : i0 hn ≠ j := Ne.symm hj0
+                  simp [matADiag, matE00, hi0, hj0, hji]
+              · simp [matADiag, matE00, hi0]
     have h2 : ∑ k : Fin n, matE00 n hn i k * matADiag n hn k j =
         if i = i0 hn ∧ j = i0 hn then (((n : ℝ) - 1 : ℝ) : ℂ) else 0 := by
       have hk : ∀ k : Fin n,
@@ -531,8 +537,14 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         _ = matE00 n hn i (i0 hn) * matADiag n hn (i0 hn) j := by
               simp
         _ = if i = i0 hn ∧ j = i0 hn then (((n : ℝ) - 1 : ℝ) : ℂ) else 0 := by
-              by_cases hi0 : i = i0 hn <;> by_cases hj0 : j = i0 hn <;>
-                simp [matADiag, matE00, hi0, hj0]
+              by_cases hi0 : i = i0 hn
+              · by_cases hj0 : j = i0 hn
+                · subst i
+                  subst j
+                  simp [matADiag, matE00]
+                · have hji : i0 hn ≠ j := Ne.symm hj0
+                  simp [matADiag, matE00, hi0, hj0, hji]
+              · simp [matADiag, matE00, hi0]
     rw [h1, h2]
     by_cases h : i = i0 hn ∧ j = i0 hn
     · simp [h]; push_cast; ring

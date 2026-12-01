@@ -1109,6 +1109,7 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       have h4 : ¬ (a + r + 0 + 1 ≤ a + r) := by omega
       have h5 : a + r + 0 + 1 = a + r + 1 := by omega
       simp [h1, h2, h3, h4, h5]
+      simp [hr0]
   have hb : (∏ i : Fin b,
       s ((insertLoopWalk hn u a r b).vertices (Fin.natAdd (a + r + 1) i).castSucc)
         ((insertLoopWalk hn u a r b).vertices (Fin.natAdd (a + r + 1) i).succ)) =
@@ -1129,6 +1130,9 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       simp only [h1, ↓reduceIte, h2, h3, h4', h5', h6']
       have hs : a + r + 1 + 1 - a - 1 = r + 1 := by omega
       rw [hs, hi0, add_zero]
+      have h1' : ¬ (a + r + 1 ≤ a) := by omega
+      have h2' : ¬ (a + r + 1 ≤ a + r) := by omega
+      simp only [h1', h2']
     · have h1 : ¬ (a + r + 1 + i.val ≤ a) := by omega
       have h2 : ¬ (a + r + 1 + i.val ≤ a + r) := by omega
       have h3 : a + r + 1 + i.val ≠ a + r + 1 := by omega
@@ -1319,7 +1323,7 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
       simp only [pathSign, Fin.prod_univ_zero, pow_zero, mul_one] at h
       have heven : Even (n + 1) := by rcases hodd with ⟨r, rfl⟩; exact ⟨r + 1, by omega⟩
       rw [sign_pow_even hvalid u u heven] at h
-      simpa [w₁] using h
+      simpa only [w₁, Walk.sign_castEndLength] using h
     by_cases hueven : u.val % 2 = 0
     · have hlen2 : 1 + n + 0 = n + 1 := by omega
       let w₂ : Walk (Dn n) u u (n + 1) :=
@@ -1330,6 +1334,7 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
         rw [pow_one, pow_zero, mul_one, pathSign_n_eq_cycleSign', cycleSign_sAlt hn] at h
         have hsu : sAlt n u u = 1 := by simp [sAlt, hueven]
         rw [hsu] at h
+        norm_num at h
         simpa only [w₂, Walk.sign_castEndLength] using h
       rw [hs1, hs2]; norm_num
     · have hlen2 : 0 + 1 + 1 + (n - 1) = n + 1 := by omega
@@ -1352,7 +1357,7 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
           have : (u.val + 1) % 2 = 0 := by omega
           simp [this]
         rw [hsu1] at h
-        simpa [w₂] using h
+        simpa only [w₂, Walk.sign_castEndLength] using h
       rw [hs1, hs2]; norm_num
   · by_cases hd1 : d = 1
     · have hv1 : shiftVertex hn0 u 1 = v := hd1 ▸ hv_eq
@@ -1377,9 +1382,13 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
           simpa [w₁] using h
         have hs2 : w₂.sign (sAlt n) = - pathSign hn0 (sAlt n) u 1 := by
           have h := twoLoopWalk_sign hn0 (sAlt n) u 0 (n + 1) 0
-          rw [pow_zero, one_mul, pow_zero, mul_one, show n + 1 = 1 + n by omega,
-              pathSign_add, pathSign_n_eq_cycleSign', cycleSign_sAlt hn] at h
-          simpa [w₂] using h
+          rw [pow_zero, one_mul, pow_zero, mul_one] at h
+          have hpath_add : pathSign hn0 (sAlt n) u (n + 1) =
+              pathSign hn0 (sAlt n) u 1 *
+                pathSign hn0 (sAlt n) (shiftVertex hn0 u 1) n := by
+            rw [show n + 1 = 1 + n by omega, pathSign_add]
+          rw [hpath_add, pathSign_n_eq_cycleSign', cycleSign_sAlt hn] at h
+          simpa only [w₂, Walk.sign_castEndLength] using h
         rw [hs1, hs2]
         have hne := pathSign_ne_zero hn0 hvalid u 1
         omega
@@ -1461,11 +1470,15 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
         have hs1 : w₁.sign (sAlt n) =
             sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d * sAlt n u u := by
           have h := twoLoopWalk_sign hn0 (sAlt n) u (n + 1 - d) d 0
-          rw [pow_zero, mul_one, show n + 1 - d = (n - d) + 1 by omega, pow_succ] at h
-          have : sAlt n u u ^ (n - d) * sAlt n u u * pathSign hn0 (sAlt n) u d =
+          rw [pow_zero, mul_one] at h
+          have hpow : sAlt n u u ^ (n + 1 - d) =
+              sAlt n u u ^ (n - d) * sAlt n u u := by
+            rw [show n + 1 - d = (n - d) + 1 by omega, pow_succ]
+          rw [hpow] at h
+          have hcomm : sAlt n u u ^ (n - d) * sAlt n u u * pathSign hn0 (sAlt n) u d =
               sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d * sAlt n u u := by ring
-          rw [this] at h
-          simpa [w₁] using h
+          rw [hcomm] at h
+          simpa only [w₁, Walk.sign_castEndLength] using h
         have hs2 : w₂.sign (sAlt n) =
             sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d *
             sAlt n (nextVertex hn0 u) (nextVertex hn0 u) := by

@@ -38,10 +38,10 @@ jobs:
           p = Path("Ghalavand_Ashrafi_Dimitrov_2023_IAG_Irregularity_Disproof.lean")
           s = p.read_text(encoding="utf-8")
           s = re.sub(r"/-.*?-/", " ", s, flags=re.S)
-          s = re.sub(r"--[^\\n]*", " ", s)
-          if re.search(r"\\b(sorry|admit)\\b", s):
+          s = re.sub(r"--[^\n]*", " ", s)
+          if re.search(r"\b(sorry|admit)\b", s):
               raise SystemExit("unfinished proof found")
-          if re.search(r"(?m)^[ \\t]*(axiom|opaque)[ \\t]", s):
+          if re.search(r"(?m)^[ \t]*(axiom|opaque)[ \t]", s):
               raise SystemExit("custom axiom/opaque found")
           print("No sorry/admit/custom axiom/opaque found.")
           PY
@@ -57,9 +57,9 @@ jobs:
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           names = ["IAGIrregularityDisproof.disproof_conjecture1_n15","IAGIrregularityDisproof.disproof_conjecture1_n15_sparse","IAGIrregularityDisproof.disproof_conjecture1_all_ge_15","IAGIrregularityDisproof.disproof_general_r","IAGIrregularityDisproof.superexponential_residual_separation"]
           for name in names:
-              pat = r"'" + re.escape(name) + r"' (?:depends on axioms:\\s*\\[([^\\]]*)\\]|does not depend on any axioms)"
+              pat = r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
               hits = re.findall(pat, s)
-              assert len(hits) == 1, f"Missing/ambiguous axiom report for {name}\\n{s}"
+              assert len(hits) == 1, f"Missing/ambiguous axiom report for {name}\n{s}"
               axioms = {x.strip() for x in hits[0].split(",") if x.strip()}
               assert axioms <= allowed, f"{name}: unexpected axioms {axioms - allowed}"
           print(f"All {len(names)} declaration axiom checks passed.")

@@ -455,11 +455,11 @@ lemma frobNormSq_matADiag (n : ℕ) (hn : 3 ≤ n) :
       by_cases hji : j = i
       · subst hji
         by_cases hi0 : j = i0 hn
-        · simp [matADiag, hi0, Complex.normSq_ofReal]
-          ring
-        · simp [matADiag, hi0, Complex.normSq_ofReal]
-          ring
-      · simp [matADiag, Ne.symm hji]
+        · simp [matADiag, hi0]
+          convert Complex.normSq_ofReal ((n : ℝ) - 1) using 1 <;> push_cast <;> ring
+        · simp [matADiag, hi0]
+          convert Complex.normSq_ofReal (-1 : ℝ) using 1 <;> norm_num
+      · simp [matADiag, hji]
     simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     by_cases hi0 : i = i0 hn <;> simp [hi0]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
@@ -494,17 +494,45 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
       have hk : ∀ k : Fin n,
           matADiag n hn i k * matE00 n hn k j =
             if k = i0 hn then matADiag n hn i (i0 hn) * matE00 n hn (i0 hn) j else 0 := by
-        intro k; by_cases hk0 : k = i0 hn <;> simp [matE00, hk0]
-      simp_rw [hk, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      by_cases hi0 : i = i0 hn <;> by_cases hj0 : j = i0 hn <;> simp [matADiag, matE00, hi0, hj0]
+        intro k
+        by_cases hk0 : k = i0 hn
+        · subst k
+          simp
+        · simp [matE00, hk0]
+      calc
+        (∑ k : Fin n, matADiag n hn i k * matE00 n hn k j) =
+            ∑ k : Fin n, if k = i0 hn then
+              matADiag n hn i (i0 hn) * matE00 n hn (i0 hn) j else 0 := by
+                apply Finset.sum_congr rfl
+                intro k _
+                exact hk k
+        _ = matADiag n hn i (i0 hn) * matE00 n hn (i0 hn) j := by
+              simp
+        _ = if i = i0 hn ∧ j = i0 hn then (((n : ℝ) - 1 : ℝ) : ℂ) else 0 := by
+              by_cases hi0 : i = i0 hn <;> by_cases hj0 : j = i0 hn <;>
+                simp [matADiag, matE00, hi0, hj0]
     have h2 : ∑ k : Fin n, matE00 n hn i k * matADiag n hn k j =
         if i = i0 hn ∧ j = i0 hn then (((n : ℝ) - 1 : ℝ) : ℂ) else 0 := by
       have hk : ∀ k : Fin n,
           matE00 n hn i k * matADiag n hn k j =
             if k = i0 hn then matE00 n hn i (i0 hn) * matADiag n hn (i0 hn) j else 0 := by
-        intro k; by_cases hk0 : k = i0 hn <;> simp [matE00, hk0]
-      simp_rw [hk, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      by_cases hi0 : i = i0 hn <;> by_cases hj0 : j = i0 hn <;> simp [matADiag, matE00, hi0, hj0]
+        intro k
+        by_cases hk0 : k = i0 hn
+        · subst k
+          simp
+        · simp [matE00, hk0]
+      calc
+        (∑ k : Fin n, matE00 n hn i k * matADiag n hn k j) =
+            ∑ k : Fin n, if k = i0 hn then
+              matE00 n hn i (i0 hn) * matADiag n hn (i0 hn) j else 0 := by
+                apply Finset.sum_congr rfl
+                intro k _
+                exact hk k
+        _ = matE00 n hn i (i0 hn) * matADiag n hn (i0 hn) j := by
+              simp
+        _ = if i = i0 hn ∧ j = i0 hn then (((n : ℝ) - 1 : ℝ) : ℂ) else 0 := by
+              by_cases hi0 : i = i0 hn <;> by_cases hj0 : j = i0 hn <;>
+                simp [matADiag, matE00, hi0, hj0]
     rw [h1, h2]
     by_cases h : i = i0 hn ∧ j = i0 hn
     · simp [h]; push_cast; ring
@@ -550,7 +578,7 @@ theorem disprove_conjecture2 (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq : q < 0) :
     have hprod : g n * (1 - q) ^ 2 * ((n : ℝ) * ((n : ℝ) - 1)) * 1 =
         ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 := by
       unfold g
-      field_simp [hden] <;> ring
+      field_simp [hden] <;> ring_nf
     rw [hprod]
     have hdiff : (1 - q) ^ 2 * ((n : ℝ) - 1) ^ 2 - ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 =
         ((n : ℝ) - 2) * (1 - q) ^ 2 := by ring

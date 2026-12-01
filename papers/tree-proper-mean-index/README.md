@@ -35,7 +35,7 @@ Caveats from that review:
 
 [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/tree-proper-mean-index-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/tree-proper-mean-index-lean.yml)
 
-A local `lake build` on `leanprover/lean4:v4.36.0` (2026-12-01, Asia/Shanghai) **failed**. The tactic `omega` could not prove the goal in `validForest_two_edgeSum_eq_length` (`TreeProperMeanIndex.lean:174`). After that failure, `#print axioms` reported `sorryAx` for `tree_proper_mean_index_ge_three` and `chartrand_hallas_zhang_conjecture_for_trees`. The theorems `chartrand_hallas_zhang_tree_upper_bound` and `p4_edge_color_sharpness` compiled and depend only on `[propext, Quot.sound]`. Unused-variable warnings were emitted for `hb2` and `hb3` in `p4_edge_color_sharpness`. CI is configured and is expected to surface the same `omega` failure until the proof is repaired. The source was not rewritten for this release.
+The first CI replay exposed a failed `omega` step in `validForest_two_edgeSum_eq_length`. The proof now explicitly derives that each child root mean is 1 before using the edge-sum identity. The subsequent [Lean 4.36.0 CI run passed](https://github.com/vexpaer/justsomepaper/actions/runs/46647957745): `lake build`, the audit file, and all four selected-declaration axiom checks succeeded. The audited declarations depend only on standard axioms (`propext`, `Classical.choice`, `Quot.sound`); no `sorry`, `admit`, custom axioms, or opaque declarations are used.
 
 ```bash
 lake build

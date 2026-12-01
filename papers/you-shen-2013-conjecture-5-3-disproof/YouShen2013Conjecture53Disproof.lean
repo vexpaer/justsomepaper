@@ -1240,12 +1240,12 @@ theorem hasSSSDWalks_Dn_even {n : ℕ} (hn : 4 ≤ n) (heven : Even n) :
       have h := twoLoopWalk_sign hn0 (sAlt n) u n 0 0
       simp only [pathSign, Fin.prod_univ_zero, pow_zero, mul_one] at h
       rw [sign_pow_even hvalid u u heven] at h
-      simpa [w₁] using h
+      simpa only [w₁, Walk.sign_castEndLength] using h
     have hs2 : w₂.sign (sAlt n) = -1 := by
       have h := twoLoopWalk_sign hn0 (sAlt n) u 0 n 0
       rw [pow_zero, one_mul, pow_zero, mul_one, pathSign_n_eq_cycleSign',
           cycleSign_sAlt (by omega)] at h
-      simpa [w₂] using h
+      simpa only [w₂, Walk.sign_castEndLength] using h
     rw [hs1, hs2]
     norm_num
   · have hd_pos : 0 < d := Nat.pos_of_ne_zero hd0
@@ -1267,7 +1267,7 @@ theorem hasSSSDWalks_Dn_even {n : ℕ} (hn : 4 ≤ n) (heven : Even n) :
           pathSign hn0 (sAlt n) u d := by rw [hsum]
       have hshift : shiftVertex hn0 u 1 = nextVertex hn0 u := by
         rw [show (1 : ℕ) = 0 + 1 from rfl, shiftVertex_succ, shiftVertex_zero]
-      simpa [w₂, hpath, hshift] using h
+      simpa only [w₂, Walk.sign_castEndLength, hpath, hshift] using h
     have hpow : sAlt n u u ^ (n - d) = sAlt n u u ^ (n - d - 1) * sAlt n u u := by
       rw [← pow_succ, show n - d - 1 + 1 = n - d by omega]
     have hne_adj : sAlt n u u ≠ sAlt n (nextVertex hn0 u) (nextVertex hn0 u) := by
@@ -1421,14 +1421,14 @@ theorem hasSSSDWalks_Dn_odd_succ {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n) :
           have h := insertLoopWalk_sign hn0 (sAlt n) u (n - d) 1 (d - 1)
           have hpath : pathSign hn0 (sAlt n) u (1 + (d - 1)) =
               pathSign hn0 (sAlt n) u d := by rw [hsum1]
-          simpa [w₁, hpath] using h
+          simpa only [w₁, Walk.sign_castEndLength, hpath] using h
         have hs2 : w₂.sign (sAlt n) =
             sAlt n u u ^ (n - d) * pathSign hn0 (sAlt n) u d *
             sAlt n (shiftVertex hn0 u 2) (shiftVertex hn0 u 2) := by
           have h := insertLoopWalk_sign hn0 (sAlt n) u (n - d) 2 (d - 2)
           have hpath : pathSign hn0 (sAlt n) u (2 + (d - 2)) =
               pathSign hn0 (sAlt n) u d := by rw [hsum2]
-          simpa [w₂, hpath] using h
+          simpa only [w₂, Walk.sign_castEndLength, hpath] using h
         have hv1 : (shiftVertex hn0 u 1).val = 0 := by
           simp [shiftVertex, hu, show n - 1 + 1 = n by omega]
         have hv2 : (shiftVertex hn0 u 2).val = 1 := by

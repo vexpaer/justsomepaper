@@ -562,7 +562,10 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         intro j
         by_cases hj0 : j = i0 hn
         · subst j
-          simp [hentry, Complex.normSq_ofReal]
+          rw [hentry]
+          simp only [if_pos, and_self]
+          rw [Complex.normSq_ofReal]
+          ring_nf
         · simp [hentry, hj0]
       simp [hj]
     · have hj : ∀ j : Fin n,
@@ -665,6 +668,8 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
   have hn3N : 3 ≤ n := by omega
   have h01 := i0_ne_i1 hn3N
   have h10 : i1 hn3N ≠ i0 hn3N := Ne.symm h01
+  have i0_eq : i0 hn3N = (⟨0, by omega⟩ : Fin n) := by apply Fin.ext; rfl
+  have i1_eq : i1 hn3N = (⟨1, by omega⟩ : Fin n) := by apply Fin.ext; rfl
   have hn3 : ((n : ℝ) - 3) ≠ 0 := by
     have : (4 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     linarith
@@ -685,9 +690,15 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     · by_cases hi1 : i = i1 hn3N
       · subst hi1
         simp [i0, i1, hi0, h01, h10]
-      · by_cases hi3 : 3 ≤ i.val
-        · simp [i0, i1, hi0, hi1, hi3, h01, h10]
-        · simp [i0, i1, hi0, hi1, hi3, h01, h10]
+      · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by
+          intro h
+          exact hi0 (h.trans i0_eq.symm)
+        have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by
+          intro h
+          exact hi1 (h.trans i1_eq.symm)
+        by_cases hi3 : 3 ≤ i.val
+        · simp [i0, i1, hi0', hi1', hi3]
+        · simp [i0, i1, hi0', hi1', hi3]
   simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
     card_ge3 n hn, nsmul_eq_mul]
@@ -796,10 +807,10 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
                   (((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ)) := by
                 simp [matBTraceless, i0, i1, hi0', hi1', hi3]
               rw [hentry, Complex.normSq_ofReal]
-              ring
+              ring_nf
             · have hentry : matBTraceless n hn q s d i j = 0 := by
                 simp [matBTraceless, i0, i1, hi0', hi1', hi3, Ne.symm hji]
-              simp [hentry]
+              simp [hentry, hji]
           calc
             (∑ j : Fin n, Complex.normSq (matBTraceless n hn q s d i j)) =
                 ∑ j : Fin n, if j = i then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0 := by

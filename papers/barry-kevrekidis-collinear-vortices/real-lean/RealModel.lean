@@ -94,16 +94,18 @@ theorem dipole_existsUnique : ∃! x : ℝ × ℝ, Dipole x := by
   have hd : a - -a ≠ 0 := by linarith
   refine ⟨(-a, a), ⟨by dsimp; linarith, ?_, ?_⟩, ?_⟩
   · change -a = -1 / (a - -a)
-    field_simp [hd]
-    nlinarith
+    field_simp [hd] <;> nlinarith
   · change a = 1 / (a - -a)
-    field_simp [hd]
-    nlinarith
+    field_simp [hd] <;> nlinarith
   · rintro ⟨u, v⟩ ⟨huv, hu, hv⟩
     change u < v at huv
     change u = -1 / (v - u) at hu
     change v = 1 / (v - u) at hv
-    have hneg : u = -v := by rw [hu, hv]; ring
+    have hneg : u = -v := by
+      calc
+        u = -1 / (v - u) := hu
+        _ = -(1 / (v - u)) := by ring
+        _ = -v := congrArg Neg.neg hv.symm
     have hpos : 0 < v := by linarith
     have hn : v - u ≠ 0 := by linarith
     have hmul : v * (v - u) = 1 := (eq_div_iff hn).mp hv

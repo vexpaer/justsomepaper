@@ -106,7 +106,7 @@ theorem sublevel_pair_bound (n : ℕ) (x : Fin (n+2) → ℝ) (hx : StrictMono x
     change i.val+1 ≤ j.val
     omega
   have h := hx.monotone hle
-  rw [extend_apply] at hg
+  rw [extend_apply x i] at hg
   simp only [extend, dif_pos hnext] at hg
   linarith
 
@@ -202,10 +202,13 @@ theorem equilibrium_of_global_min {n : ℕ} (x : Fin n → ℝ) (hx : StrictMono
   intro v
   have hnear : ∀ᶠ t in 𝓝 (0:ℝ), StrictMono (line x v t) := by
     simp only [StrictMono, Filter.eventually_all]
-    intro i j hij
-    have hi : ContinuousAt (fun t : ℝ => line x v t i) 0 := by unfold line; fun_prop
-    have hj : ContinuousAt (fun t : ℝ => line x v t j) 0 := by unfold line; fun_prop
-    exact hi.eventually_lt hj (by simpa [line] using hx hij)
+    intro i j
+    by_cases hij : i < j
+    · simp only [hij, true_implies]
+      have hi : ContinuousAt (fun t : ℝ => line x v t i) 0 := by unfold line; fun_prop
+      have hj : ContinuousAt (fun t : ℝ => line x v t j) 0 := by unfold line; fun_prop
+      exact hi.eventually_lt hj (by simpa [line] using hx hij)
+    · exact Filter.Eventually.of_forall (fun _ h => (hij h).elim)
   have h0 : line x v 0 = x := by funext i; simp [line]
   change ∀ᶠ t in 𝓝 (0:ℝ), energy (line x v 0) ≤ energy (line x v t)
   filter_upwards [hnear] with t ht

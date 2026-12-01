@@ -49,16 +49,7 @@ noncomputable def IAG {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (
     and all vertices `≥ k` are pendant leaves adjacent solely to vertex `0`. -/
 def pineapple (n k : ℕ) : SimpleGraph (Fin n) where
   Adj u v := u ≠ v ∧ (u.val = 0 ∨ v.val = 0 ∨ (u.val < k ∧ v.val < k))
-  symm := by
-    intro u v ⟨hne, h⟩
-    refine ⟨hne.symm, ?_⟩
-    rcases h with h | h | ⟨hu, hv⟩
-    · exact Or.inr (Or.inl h)
-    · exact Or.inl h
-    · exact Or.inr (Or.inr ⟨hv, hu⟩)
-  loopless := by
-    intro u ⟨hne, _⟩
-    exact hne rfl
+  -- Symmetry and irreflexivity are discharged by SimpleGraph's default aesop_graph fields.
 
 
 instance instDecidableRelPineapple (n k : ℕ) : DecidableRel (pineapple n k).Adj := by
@@ -71,12 +62,7 @@ instance instDecidableRelPineapple (n k : ℕ) : DecidableRel (pineapple n k).Ad
 /-- The star graph `S_n` on `Fin n` centered at vertex `0`. -/
 def starGraph (n : ℕ) : SimpleGraph (Fin n) where
   Adj u v := u ≠ v ∧ (u.val = 0 ∨ v.val = 0)
-  symm := by
-    intro u v ⟨hne, h⟩
-    exact ⟨hne.symm, h.symm⟩
-  loopless := by
-    intro u ⟨hne, _⟩
-    exact hne rfl
+  -- Symmetry and irreflexivity are discharged by SimpleGraph's default aesop_graph fields.
 
 
 instance instDecidableRelStarGraph (n : ℕ) : DecidableRel (starGraph n).Adj := by

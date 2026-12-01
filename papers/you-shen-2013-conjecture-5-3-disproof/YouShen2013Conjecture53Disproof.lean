@@ -3,6 +3,9 @@ import Mathlib
 set_option maxRecDepth 10000
 set_option maxHeartbeats 0
 
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+
 /-!
 # Kernel-checked counterexample to You--Shen Conjecture 5.3
 

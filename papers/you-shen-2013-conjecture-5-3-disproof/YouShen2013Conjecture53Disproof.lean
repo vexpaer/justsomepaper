@@ -148,19 +148,19 @@ def alternatingSigningD3 : Signing (Dn 3) :=
 /-- D₃ is primitive: every pair is connected by a walk of length two. -/
 theorem isPrimitive_D3 : IsPrimitive (Dn 3) := by
   refine ⟨2, by decide, ?_⟩
-  native_decide
+  decide
 
 /-- At length three, every pair in D₃ has essentially different walks. -/
 theorem hasEssDiff_D3_3 : HasEssDiffWalks (Dn 3) 3 := by
-  native_decide
+  decide
 
 /-- Length one is too short for essentially different walks on every pair. -/
 theorem noEssDiff_D3_1 : ¬ HasEssDiffWalks (Dn 3) 1 := by
-  native_decide
+  decide
 
 /-- Length two is too short for essentially different walks on every pair. -/
 theorem noEssDiff_D3_2 : ¬ HasEssDiffWalks (Dn 3) 2 := by
-  native_decide
+  decide
 
 /-- Exact computation of exp₂(D₃). -/
 theorem exp2_D3 : exp2 (Dn 3) = 3 := by
@@ -188,14 +188,14 @@ theorem exp2_D3 : exp2 (Dn 3) = 3 := by
 theorem noSSSD_D3_3 :
     ¬ ∃ s : Signing (Dn 3),
       IsValidSigning s ∧ HasSSSDWalks (Dn 3) s 3 := by
-  native_decide
+  decide
 
 /-- The alternating signing gives SSSD walks for every pair at length four. -/
 theorem hasSSSD_D3_4 :
     ∃ s : Signing (Dn 3),
       IsValidSigning s ∧ HasSSSDWalks (Dn 3) s 4 := by
   refine ⟨alternatingSigningD3, trivial, ?_⟩
-  native_decide
+  decide
 
 /-- Exact computation of the minimum SSSD base b(D₃). -/
 theorem baseDigraph_D3 : baseDigraph (Dn 3) = 4 := by

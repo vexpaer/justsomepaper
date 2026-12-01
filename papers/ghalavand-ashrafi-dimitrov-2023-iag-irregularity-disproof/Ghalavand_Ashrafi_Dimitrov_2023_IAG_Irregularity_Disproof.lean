@@ -144,8 +144,7 @@ lemma pineapple_degree_clique (n k : ℕ) (hkn : k ≤ n) (v : Fin n)
     simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and, pineapple]
     constructor
     · rintro ⟨hne, h | h | ⟨_, hu⟩⟩
-      · have hv0 : v.val ≠ 0 := by omega
-        exact (False.elim (hv0 hvk0))
+      · exact ⟨hne.symm, by omega⟩
       · exact ⟨hne.symm, by omega⟩
       · exact ⟨hne.symm, hu⟩
     · rintro ⟨hne, hu⟩

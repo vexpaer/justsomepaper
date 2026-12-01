@@ -196,7 +196,6 @@ def twoLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a b c : ℕ) :
       rw [hsub]
     · rfl
   valid i := by
-    dsimp only
     split_ifs with h1 h2 h3 h4 h5 h6
     · exact Dn_loop u
     · have hi : i.val = a := by omega
@@ -238,7 +237,6 @@ def insertLoopWalk {n : ℕ} (hn : 0 < n) (u : Fin n) (a r b : ℕ) :
     · have hsub : a + r + 1 + b - a - 1 = r + b := by omega
       rw [hsub]
   valid i := by
-    dsimp only
     split_ifs with h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
     · exact Dn_loop u
     · have hi : i.val = a := by omega
@@ -348,7 +346,8 @@ lemma vertices_val_mod_eq {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
         · rintro ⟨hlt, hne⟩
           refine ⟨?_, hne⟩
           by_contra hge
-          have hi : i = i₀ := by ext; omega
+          have hval : i.val = m := by omega
+          have hi : i = i₀ := Fin.ext (by simpa [i₀] using hval)
           exact hne (hi ▸ heq)
         · rintro ⟨hlt, hne⟩
           exact ⟨by omega, hne⟩
@@ -365,7 +364,8 @@ lemma vertices_val_mod_eq {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
           · rintro ⟨hlt, hne⟩
             refine ⟨?_, hne⟩
             by_contra hge
-            have hi : i = i₀ := by ext; omega
+            have hval : i.val = m := by omega
+          have hi : i = i₀ := Fin.ext (by simpa [i₀] using hval)
             exact hne (hi ▸ heq)
           · rintro ⟨hlt, hne⟩
             exact ⟨by omega, hne⟩
@@ -414,11 +414,11 @@ lemma walk_all_loops_of_card_zero {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
   have hsub : (Finset.univ.filter fun i : Fin k =>
       i.val < j.val ∧ w.vertices i.succ ≠ w.vertices i.castSucc) = ∅ := by
     ext i
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.not_mem_empty, iff_false]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
     rintro ⟨_, hne⟩
     have hmem : i ∈ cycleSteps w := by simp [cycleSteps, hne]
     rw [hempty] at hmem
-    exact Finset.not_mem_empty i hmem
+    exact Finset.notMem_empty i hmem
   rw [hsub, Finset.card_empty, add_zero, Nat.mod_eq_of_lt u.isLt] at hv
   exact Fin.ext hv
 
@@ -731,7 +731,7 @@ lemma walk_sign_adjacent_eq {n : ℕ} (hn : 3 ≤ n) {u : Fin n}
     have hempty : (Finset.univ.filter fun i : Fin n =>
         i.val < j.val ∧ w.vertices i.succ ≠ w.vertices i.castSucc) = ∅ := by
       ext i
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.not_mem_empty, iff_false]
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
       rintro ⟨hlt, hne⟩
       have hmem : i ∈ cycleSteps w := by simp [cycleSteps, hne]
       rw [hi₀, Finset.mem_singleton] at hmem
@@ -874,7 +874,7 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       s u u ^ a * pathSign hn s u b * s (shiftVertex hn u b) (shiftVertex hn u b) ^ c := by
   unfold Walk.sign pathSign
   have h1 : ∀ k : ℕ, ∀ f : Fin k → ℤ,
-      (∏ i : Fin k, f i) = (List.ofFn f).prod := fun k f => (List.prod_ofFn f).symm
+      (∏ i : Fin k, f i) = (List.ofFn f).prod := fun k f => (List.prod_ofFn).symm
   -- Direct split of `Fin (a + b + c)` into three intervals `[0, a)`, `[a, a + b)`, `[a + b, a + b + c)`
   have hsplit : ∀ (m₁ m₂ : ℕ) (g : Fin (m₁ + m₂) → ℤ),
       (∏ i : Fin (m₁ + m₂), g i) =

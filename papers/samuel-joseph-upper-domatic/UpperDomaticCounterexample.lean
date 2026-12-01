@@ -694,6 +694,7 @@ theorem countFin_div_eq : ∀ (m r b : Nat), 1 ≤ r →
           have h2 : m / r < b + 1 := Nat.div_lt_of_lt_mul (by
             simpa [Nat.mul_comm] using hhi)
           omega
+      simp only [decide_eq_true_eq]
       change (if m / r = b then 1 else 0) +
         (if m ≤ b * r then 0 else if m ≤ (b + 1) * r then m - b * r else r) =
         (if m + 1 ≤ b * r then 0 else if m + 1 ≤ (b + 1) * r then m + 1 - b * r else r)
@@ -833,16 +834,16 @@ theorem Gfam_clique_le_4r (r : Nat) (hr : 1 ≤ r) : CliqueNumberLe (Gfam r) (4 
     have hsame : vSide r u = vSide r v := by omega
     simp only [GfamAdj, hbeq, Bool.false_eq_true, ↓reduceIte, hsame, bne_self_eq_false,
       hbu_bag, hbv_bag, hc5, Bool.not_true] at hadj
-  have h01 := hnoPair (0 : Fin 10) (1 : Fin 10) (by decide) (by decide)
-  have h12 := hnoPair (1 : Fin 10) (2 : Fin 10) (by decide) (by decide)
-  have h23 := hnoPair (2 : Fin 10) (3 : Fin 10) (by decide) (by decide)
-  have h34 := hnoPair (3 : Fin 10) (4 : Fin 10) (by decide) (by decide)
-  have h40 := hnoPair (4 : Fin 10) (0 : Fin 10) (by decide) (by decide)
-  have h56 := hnoPair (5 : Fin 10) (6 : Fin 10) (by decide) (by decide)
-  have h67 := hnoPair (6 : Fin 10) (7 : Fin 10) (by decide) (by decide)
-  have h78 := hnoPair (7 : Fin 10) (8 : Fin 10) (by decide) (by decide)
-  have h89 := hnoPair (8 : Fin 10) (9 : Fin 10) (by decide) (by decide)
-  have h95 := hnoPair (9 : Fin 10) (5 : Fin 10) (by decide) (by decide)
+  have h01 := hnoPair ⟨0, by decide⟩ ⟨1, by decide⟩ (by rfl) (by rfl)
+  have h12 := hnoPair ⟨1, by decide⟩ ⟨2, by decide⟩ (by rfl) (by rfl)
+  have h23 := hnoPair ⟨2, by decide⟩ ⟨3, by decide⟩ (by rfl) (by rfl)
+  have h34 := hnoPair ⟨3, by decide⟩ ⟨4, by decide⟩ (by rfl) (by rfl)
+  have h40 := hnoPair ⟨4, by decide⟩ ⟨0, by decide⟩ (by rfl) (by rfl)
+  have h56 := hnoPair ⟨5, by decide⟩ ⟨6, by decide⟩ (by rfl) (by rfl)
+  have h67 := hnoPair ⟨6, by decide⟩ ⟨7, by decide⟩ (by rfl) (by rfl)
+  have h78 := hnoPair ⟨7, by decide⟩ ⟨8, by decide⟩ (by rfl) (by rfl)
+  have h89 := hnoPair ⟨8, by decide⟩ ⟨9, by decide⟩ (by rfl) (by rfl)
+  have h95 := hnoPair ⟨9, by decide⟩ ⟨5, by decide⟩ (by rfl) (by rfl)
   have l0 := hc_le ⟨0, by omega⟩; have l1 := hc_le ⟨1, by omega⟩
   have l2 := hc_le ⟨2, by omega⟩; have l3 := hc_le ⟨3, by omega⟩
   have l4 := hc_le ⟨4, by omega⟩; have l5 := hc_le ⟨5, by omega⟩

@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**53 research paper directories · [10 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**53 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -107,6 +107,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Verification |
 | --- | --- |
+| [Celano–Sieger–Spiro Conjecture 6.4](formalizations/celano-sieger-spiro-conjecture-6-4/) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/celano-sieger-spiro-conjecture-6-4-lean.yml) — replay pending · [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/celano-sieger-spiro-conjecture-6-4-v1.0.0) |
 | [A379458](formalizations/oeis-a379458/) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) — replay pending |
 | [A371798](formalizations/oeis-a371798/) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) — replay pending |
 | [A383410](formalizations/oeis-a383410/) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) — replay pending |

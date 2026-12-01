@@ -6,6 +6,7 @@ Lean 4 formal proof artifacts by Vexpaer & many AI for results with prior mathem
 
 | Result | Scope | Lean priority | Collection replay |
 | --- | --- | --- | --- |
+| [Celano–Sieger–Spiro Conjecture 6.4](celano-sieger-spiro-conjecture-6-4/) | Exact root multiplicity for every orientation of complete multipartite graphs; [Patel's prior proof](https://mathdb.com/p/359927/the-multipartite-orientation-conjecture-for-the-multiplicity) | Provisional; no earlier equivalent Lean proof identified | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/celano-sieger-spiro-conjecture-6-4-lean.yml) — pending |
 | [A379458](oeis-a379458/) | Kurkov's factorial-weighted recurrence | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
 | [A371798](oeis-a371798/) | Spezia's algebraic generating function | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
 | [A383410](oeis-a383410/) | Kurkov's binomial array and Stirling-number closed form | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |

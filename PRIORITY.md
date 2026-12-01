@@ -131,3 +131,10 @@ Update this register when adding a paper or formalization, revising a priority a
 - Original question: [Bartier et al. (2021), arXiv:2008.03587](https://arxiv.org/abs/2008.03587).
 - Mathematical priority: not first resolution; [Graph-Theory-LLM-Proofs, 2008.03587__00](https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md) records a prior computationally verified 59-vertex counterexample. The present 10-vertex base graph is a smaller witness; global priority and minimality of the smaller witness are not claimed.
 - Lean priority: provisional first complete formalization, as of 2026-12-01; no earlier equivalent Lean proof identified. The supplied source defines the full geodesic-choice game and states the connected-graph counterexample. Gemini reports successful Lean 4.36.0 compilation; collection CI replay is separate. [Artifact](formalizations/bartier-deterministic-zombies-pendant/).
+
+
+### Celano–Sieger–Spiro Conjecture 6.4
+
+- Mathematical priority: not first. [Shivam Patel's earlier MathDB proof](https://mathdb.com/p/359927/the-multipartite-orientation-conjecture-for-the-multiplicity) establishes the same theorem and exact 2-adic valuation (posted approximately August/September 2026).
+- Lean priority: provisional, no equivalent earlier formalization found in targeted GitHub and literature searches on 2026-12-02. trureturing's IntegerRoots.lean addresses Question 6.5, not Conjecture 6.4.
+- [Artifact](formalizations/celano-sieger-spiro-conjecture-6-4/).

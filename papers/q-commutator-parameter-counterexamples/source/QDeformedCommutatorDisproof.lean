@@ -175,8 +175,7 @@ lemma frobNormSq_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
         by_cases hj0 : j = i0 hn
         · subst hj0; simp [matB, Complex.normSq_ofReal]; ring
         · simp [matB, hj0, h01]
-      simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      simp [h01]
+      simp [hj] [h01]
     · by_cases hi1 : i = i1 hn
       · subst hi1
         have hj : ∀ j : Fin n,
@@ -562,7 +561,10 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         intro j; rw [hentry]
         by_cases hj0 : j = i0 hn
         · subst hj0
-          simp [Complex.normSq_ofReal]
+          have hqcast : (1 - (q : ℂ)) = ((1 - q : ℝ) : ℂ) := by push_cast; ring
+          have hncast : ((n : ℂ) - 1) = (((n : ℝ) - 1 : ℝ) : ℂ) := by push_cast; ring
+          rw [hqcast, hncast, Complex.normSq_ofReal, Complex.normSq_ofReal]
+          ring
         · simp [hj0]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp
@@ -663,26 +665,27 @@ lemma card_ge3 (n : ℕ) (hn : 4 ≤ n) :
 
 lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     Matrix.trace (matBTraceless n hn q s d) = 0 := by
-  have h01 := i0_ne_i1 (n := n) (by omega)
-  have h10 : i1 (by omega) ≠ i0 (by omega) := Ne.symm h01
+  have hn3N : 3 ≤ n := by omega
+  have h01 := i0_ne_i1 hn3N
+  have h10 : i1 hn3N ≠ i0 hn3N := Ne.symm h01
   have hn3 : ((n : ℝ) - 3) ≠ 0 := by
     have : (4 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     linarith
   simp only [Matrix.trace, Matrix.diag, matBTraceless, Matrix.of_apply]
   have hterm : ∀ i : Fin n,
-      (if i = i0 (by omega) ∧ i = i0 (by omega) then ((q * d : ℝ) : ℂ)
-       else if i = i1 (by omega) ∧ i = i0 (by omega) then ((-s : ℝ) : ℂ)
-       else if i = i1 (by omega) ∧ i = i1 (by omega) then ((-d : ℝ) : ℂ)
+      (if i = i0 hn3N ∧ i = i0 hn3N then ((q * d : ℝ) : ℂ)
+       else if i = i1 hn3N ∧ i = i0 hn3N then ((-s : ℝ) : ℂ)
+       else if i = i1 hn3N ∧ i = i1 hn3N then ((-d : ℝ) : ℂ)
        else if 3 ≤ i.val ∧ i = i then ((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ)
        else 0) =
-      (if i = i0 (by omega) then ((q * d : ℝ) : ℂ) else 0) +
-      (if i = i1 (by omega) then ((-d : ℝ) : ℂ) else 0) +
+      (if i = i0 hn3N then ((q * d : ℝ) : ℂ) else 0) +
+      (if i = i1 hn3N then ((-d : ℝ) : ℂ) else 0) +
       (if 3 ≤ i.val then ((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ) else 0) := by
     intro i
-    by_cases hi0 : i = i0 (by omega)
+    by_cases hi0 : i = i0 hn3N
     · subst hi0
       simp [i0, i1, h01, h10]
-    · by_cases hi1 : i = i1 (by omega)
+    · by_cases hi1 : i = i1 hn3N
       · subst hi1
         simp [i0, i1, hi0, h01, h10]
       · by_cases hi3 : 3 ≤ i.val
@@ -701,43 +704,44 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
 lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     frobNormSq (matBTraceless n hn q s d) =
       s ^ 2 + (1 + q ^ 2 + (q - 1) ^ 2 / ((n : ℝ) - 3)) * d ^ 2 := by
-  have h01 := i0_ne_i1 (n := n) (by omega)
-  have h10 : i1 (by omega) ≠ i0 (by omega) := Ne.symm h01
+  have hn3N : 3 ≤ n := by omega
+  have h01 := i0_ne_i1 hn3N
+  have h10 : i1 hn3N ≠ i0 hn3N := Ne.symm h01
   have hn3 : ((n : ℝ) - 3) ≠ 0 := by
     have : (4 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     linarith
   unfold frobNormSq
   have hrow : ∀ i : Fin n,
       ∑ j : Fin n, Complex.normSq (matBTraceless n hn q s d i j) =
-        (if i = i0 (by omega) then (q * d) ^ 2 else 0) +
-        (if i = i1 (by omega) then s ^ 2 + d ^ 2 else 0) +
+        (if i = i0 hn3N then (q * d) ^ 2 else 0) +
+        (if i = i1 hn3N then s ^ 2 + d ^ 2 else 0) +
         (if 3 ≤ i.val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0) := by
     intro i
-    by_cases hi0 : i = i0 (by omega)
+    by_cases hi0 : i = i0 hn3N
     · subst hi0
       have hj : ∀ j : Fin n,
-          Complex.normSq (matBTraceless n hn q s d (i0 (by omega)) j) =
-            if j = i0 (by omega) then (q * d) ^ 2 else 0 := by
+          Complex.normSq (matBTraceless n hn q s d (i0 hn3N) j) =
+            if j = i0 hn3N then (q * d) ^ 2 else 0 := by
         intro j
-        by_cases hj0 : j = i0 (by omega)
+        by_cases hj0 : j = i0 hn3N
         · subst hj0
           simp [matBTraceless, i0, i1, h01, h10, Complex.normSq_ofReal]
           ring
         · simp [matBTraceless, i0, i1, hj0, h01, h10, Complex.normSq_ofReal]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp [i0, i1, h01, h10]
-    · by_cases hi1 : i = i1 (by omega)
+    · by_cases hi1 : i = i1 hn3N
       · subst hi1
         have hj : ∀ j : Fin n,
-            Complex.normSq (matBTraceless n hn q s d (i1 (by omega)) j) =
-              (if j = i0 (by omega) then s ^ 2 else 0) +
-              (if j = i1 (by omega) then d ^ 2 else 0) := by
+            Complex.normSq (matBTraceless n hn q s d (i1 hn3N) j) =
+              (if j = i0 hn3N then s ^ 2 else 0) +
+              (if j = i1 hn3N then d ^ 2 else 0) := by
           intro j
-          by_cases hj0 : j = i0 (by omega)
+          by_cases hj0 : j = i0 hn3N
           · subst hj0
             simp [matBTraceless, i0, i1, h01, h10, Complex.normSq_ofReal]
             ring
-          · by_cases hj1 : j = i1 (by omega)
+          · by_cases hj1 : j = i1 hn3N
             · subst hj1
               simp [matBTraceless, i0, i1, hj0, h01, h10, Complex.normSq_ofReal]
               ring

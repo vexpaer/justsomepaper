@@ -613,7 +613,7 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
     have hlen2 : 0 + n + 0 = n := by omega
     have hzero : shiftVertex hn0 u 0 = u := shiftVertex_zero hn0 u
     let w₁ : Walk (Dn n) u u n := Walk.castEndLength hzero hlen1 (twoLoopWalk hn0 u n 0 0)
-    let w₂ : Walk (Dn n) u u n := Walk.castEndLength hshift_n hlen2 (twoLoopWalk hn0 u 0 n 0
+    let w₂ : Walk (Dn n) u u n := Walk.castEndLength hshift_n hlen2 (twoLoopWalk hn0 u 0 n 0)
     refine ⟨w₁, w₂, ?_⟩
     intro heq
     have hmem : (u, u) ∈ w₁.edgeMultiset := by

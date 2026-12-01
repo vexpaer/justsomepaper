@@ -509,6 +509,14 @@ lemma twoLoopWalk_not_mem_loop_left {n : ℕ} (hn : 2 ≤ n) (u : Fin n) (b c : 
   have hcast : i.castSucc.val = i.val := rfl
   have hsucc : i.succ.val = i.val + 1 := by simp
   simp only [hcast, hsucc] at h1 h2
+  have hno_wrap : (u.val + b) % n ≠ u.val := by
+    by_cases hsum : u.val + b < n
+    · rw [Nat.mod_eq_of_lt hsum]
+      omega
+    · have hge : n ≤ u.val + b := by omega
+      have hlt : u.val + b - n < n := by omega
+      rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt]
+      omega
   split_ifs at h1 h2 with c1 c2 c3 c4 c5 c6
   · omega
   · have : shiftVertex hn0 u 1 = u := by
@@ -528,17 +536,11 @@ lemma twoLoopWalk_not_mem_loop_left {n : ℕ} (hn : 2 ≤ n) (u : Fin n) (b c : 
     have hval : (u.val + b) % n = u.val := congrArg Fin.val h1
     have hmod : (u.val + b) % n = (u.val + 0) % n := by
       rw [hval, add_zero, Nat.mod_eq_of_lt u.isLt]
-    have hbn' : b % n = 0 := by
-      have : (u.val + b) % n = u.val % n := by rw [hval, Nat.mod_eq_of_lt u.isLt]
-      omega
-    rw [Nat.mod_eq_of_lt hbn] at hbn'
-    omega
+    exact hno_wrap hval
   · omega
   · omega
   · have hval : (u.val + b) % n = u.val := congrArg Fin.val h1
-    have hbn' : b % n = 0 := by omega
-    rw [Nat.mod_eq_of_lt hbn] at hbn'
-    omega
+    exact hno_wrap hval
 
 
 lemma twoLoopWalk_cycle_not_mem_loop {n : ℕ} (hn : 2 ≤ n) (u : Fin n) :
@@ -601,9 +603,11 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
     refine ⟨w₁, w₂, ?_⟩
     intro heq
     have hmem : (u, u) ∈ w₁.edgeMultiset := by
-      simpa [w₁] using twoLoopWalk_mem_loop_iff hn2 u n 0 0 hn0
+      change (u, u) ∈ (twoLoopWalk hn0 u n 0 0).edgeMultiset
+      exact twoLoopWalk_mem_loop_iff hn2 u n 0 0 hn0
     have hnotmem : (u, u) ∉ w₂.edgeMultiset := by
-      simpa [w₂] using twoLoopWalk_cycle_not_mem_loop hn2 u
+      change (u, u) ∉ (twoLoopWalk hn0 u 0 n 0).edgeMultiset
+      exact twoLoopWalk_cycle_not_mem_loop hn2 u
     exact hnotmem (heq ▸ hmem)
   · have hd_pos : 0 < d := Nat.pos_of_ne_zero hd0
     have hlen1 : (n - d) + d + 0 = n := by omega
@@ -615,9 +619,11 @@ theorem hasEssDiffWalks_Dn_n {n : ℕ} (hn : 3 ≤ n) : HasEssDiffWalks (Dn n) n
     refine ⟨w₁, w₂, ?_⟩
     intro heq
     have hmem : (u, u) ∈ w₁.edgeMultiset := by
-      simpa [w₁] using twoLoopWalk_mem_loop_iff hn2 u (n - d) d 0 (by omega)
+      change (u, u) ∈ (twoLoopWalk hn0 u (n - d) d 0).edgeMultiset
+      exact twoLoopWalk_mem_loop_iff hn2 u (n - d) d 0 (by omega)
     have hnotmem : (u, u) ∉ w₂.edgeMultiset := by
-      simpa [w₂] using twoLoopWalk_not_mem_loop_left hn2 u d (n - d) hd_pos hd_lt
+      change (u, u) ∉ (twoLoopWalk hn0 u 0 d (n - d)).edgeMultiset
+      exact twoLoopWalk_not_mem_loop_left hn2 u d (n - d) hd_pos hd_lt
     exact hnotmem (heq ▸ hmem)
 
 

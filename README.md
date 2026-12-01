@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**51 research paper directories · [9 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**51 research paper directories · [10 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -113,6 +113,8 @@ Previously established mathematical results with independently developed Lean 4 
 | [Rivera kth-roots parity (Conjecture 1.4)](formalizations/rivera-kth-roots-parity/) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/rivera-kth-roots-parity-lean.yml) · [release](https://github.com/vexpaer/justsomepaper/releases/tag/rivera-kth-roots-parity-v1.0.0) |
 | [A326602](formalizations/oeis-a326602/) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) · [existing release](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a326602-v1.0.0) |
 | [TxGraffiti Conjecture 1](formalizations/txgraffiti-conjecture-1/) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) · [existing release](https://github.com/vexpaer/justsomepaper/releases/tag/txgraffiti-conjecture-1-v1.0.0) |
+
+| [Bartier et al. Question 4.1 — deterministic zombies](formalizations/bartier-deterministic-zombies-pendant/) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/bartier-deterministic-zombies-pendant-lean.yml) · [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/bartier-deterministic-zombies-pendant-v1.0.0) |
 
 ## Verification and research status
 

@@ -121,3 +121,10 @@ These projects had no separate priority column in the previous root index; the f
 ## Maintenance
 
 Update this register when adding a paper or formalization, revising a priority assessment, or documenting new prior work. Preserve citations and scope distinctions; record mathematical and Lean priority separately whenever assessed. Keep the root README focused on results, releases, and verification.
+
+
+### Bartier et al. Question 4.1 — deterministic zombies
+
+- Original question: [Bartier et al. (2021), arXiv:2008.03587](https://arxiv.org/abs/2008.03587).
+- Mathematical priority: not first resolution; [Graph-Theory-LLM-Proofs, 2008.03587__00](https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md) records a prior computationally verified 59-vertex counterexample. The present 10-vertex base graph is a smaller witness; global priority and minimality of the smaller witness are not claimed.
+- Lean priority: provisional first complete formalization, as of 2026-12-01; no earlier equivalent Lean proof identified. The supplied source defines the full geodesic-choice game and states the connected-graph counterexample. Gemini reports successful Lean 4.36.0 compilation; collection CI replay is separate. [Artifact](formalizations/bartier-deterministic-zombies-pendant/).

@@ -1,0 +1,6 @@
+name = "samuel_joseph_upper_domatic"
+version = "0.1.0"
+defaultTargets = ["UpperDomaticCounterexample"]
+
+[[lean_lib]]
+name = "UpperDomaticCounterexample"

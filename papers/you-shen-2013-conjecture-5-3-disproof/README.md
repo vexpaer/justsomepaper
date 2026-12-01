@@ -31,6 +31,6 @@ The same review also found, by independent finite enumeration, a 3-vertex 5-arc 
 - `YouShen2013Conjecture53Disproof.lean` — Lean 4 / Mathlib draft formalizing walks, signings, $\exp_2$, $b(D_n)$, and `disproof_YouShenConjecture53`
 - `README.md` — this overview
 
-Proof, manuscript, and Lean draft were produced with Gemini. A pinned Lean 4.33.1 / Mathlib CI workflow has now been added. The independent build exposes numerous unresolved proof obligations in the walk, signing, and cycle-classification arguments; the selected declarations therefore report `sorryAx` after Lean's error recovery. The source has no literal `sorry` or `admit`, but it is **not a kernel-checked formalization** and no main theorem is claimed Lean-verified. See the [current CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/you-shen-2013-conjecture-5-3-disproof-lean.yml).
+Proof, manuscript, and Lean draft were produced with Gemini. A pinned Lean 4.33.1 / Mathlib CI workflow has now been added. The independent build exposes numerous unresolved proof obligations in the walk, signing, and cycle-classification arguments; the selected declarations therefore report `sorryAx` after Lean's error recovery. The source has no literal `sorry` or `admit`, but it is **not a kernel-checked formalization** and no main theorem is claimed Lean-verified. See the [current CI workflow](https://github.com/vexpaer/justsomepaper/actions/runs/46651103839).
 
 Priority for the disproof of Conjecture 5.3 and the parity classification of $b(D_n)$ is recorded as provisional.

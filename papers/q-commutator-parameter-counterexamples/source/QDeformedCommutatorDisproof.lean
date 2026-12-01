@@ -458,8 +458,8 @@ lemma frobNormSq_matADiag (n : ℕ) (hn : 3 ≤ n) :
         · simp [matADiag, hi0]
           convert Complex.normSq_ofReal ((n : ℝ) - 1) using 1 <;> push_cast <;> ring
         · simpa [matADiag, hi0] using (Complex.normSq_ofReal (-1 : ℝ))
-      · have hij : i ≠ j := Ne.symm hji
-        simp [matADiag, hij]
+      · intro h
+        exact (hji h).elim
     simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     by_cases hi0 : i = i0 hn <;> simp [hi0]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
@@ -562,10 +562,7 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         intro j; rw [hentry]
         by_cases hj0 : j = i0 hn
         · subst hj0
-          have hqcast : (1 - (q : ℂ)) = ((1 - q : ℝ) : ℂ) := by push_cast; ring
-          have hncast : ((n : ℂ) - 1) = (((n : ℝ) - 1 : ℝ) : ℂ) := by push_cast; ring
-          rw [hqcast, hncast]
-          simp [Complex.normSq_ofReal]
+          simpa using (Complex.normSq_ofReal ((1 - q) * ((n : ℝ) - 1)))
         · simp [hj0]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     · have hj : ∀ j : Fin n,
@@ -689,8 +686,12 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
       · subst hi1
         simp [i0, i1, hi0, h01, h10]
       · by_cases hi3 : 3 ≤ i.val
-        · simp [i0, i1, hi0, hi1, hi3]
-        · simp [i0, i1, hi0, hi1, hi3]
+        · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
+          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
+          simp [hi0', hi1', hi3]
+        · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
+          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
+          simp [hi0', hi1', hi3]
   simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
   have hcast : ((n - 3 : ℕ) : ℂ) = (((n : ℝ) - 3 : ℝ) : ℂ) := by
@@ -745,7 +746,9 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
             · subst hj1
               simp [matBTraceless, i0, i1, hj0, h01, h10, Complex.normSq_ofReal]
               ring
-            · simp [matBTraceless, i0, i1, hi0, hj0, hj1, h01, h10, Complex.normSq_ofReal]
+            · have hj0' : j ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hj0
+              have hj1' : j ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hj1
+              simp [matBTraceless, hj0', hj1', Complex.normSq_ofReal]
         simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
         simp [i0, i1, hi0, h01, h10]
       · by_cases hi3 : 3 ≤ i.val
@@ -757,10 +760,16 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
             · subst hji
               simp [matBTraceless, i0, i1, hi0, hi1, hi3, h01, h10, Complex.normSq_ofReal]
               ring_nf
-            · simp [matBTraceless, i0, i1, hi0, hi1, hi3, Ne.symm hji, h01, h10, Complex.normSq_ofReal]
+            · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
+              have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
+              simp [matBTraceless, hi0', hi1', Ne.symm hji, Complex.normSq_ofReal]
           simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-          simp [i0, i1, hi0, hi1, hi3, h01, h10]
-        · simp [matBTraceless, i0, i1, hi0, hi1, hi3, h01, h10]
+          have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
+          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
+          simp [hi0', hi1', hi3]
+        · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
+          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
+          simp [matBTraceless, hi0', hi1', hi3]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
   have hcast : ((n - 3 : ℕ) : ℝ) = (n : ℝ) - 3 := by

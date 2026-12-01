@@ -562,7 +562,13 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
         intro j; rw [hentry]
         by_cases hj0 : j = i0 hn
         · subst hj0
-          simp [Complex.normSq_ofReal, pow_two]
+          have hqnorm : Complex.normSq (1 - (q : ℂ)) = (1 - q) * (1 - q) := by
+            convert Complex.normSq_ofReal (1 - q) using 1 <;> push_cast <;> ring
+          have hnnorm : Complex.normSq ((n : ℂ) - 1) =
+              ((n : ℝ) - 1) * ((n : ℝ) - 1) := by
+            convert Complex.normSq_ofReal ((n : ℝ) - 1) using 1 <;> push_cast <;> ring
+          rw [hqnorm, hnnorm]
+          ring
         · simp [hj0]
       simp [hj]
     · have hj : ∀ j : Fin n,
@@ -688,22 +694,23 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
       · by_cases hi3 : 3 ≤ i.val
         · simp [hi0, hi1, hi3]
         · simp [hi0, hi1, hi3]
-  simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
-  have hcast : ((n - 3 : ℕ) : ℂ) = (((n : ℝ) - 3 : ℝ) : ℂ) := by
-    rw [Nat.cast_sub (by omega : 3 ≤ n)]; push_cast; rfl
-  rw [hcast]
-  have hn3C : (((n : ℝ) - 3 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hn3
-  push_cast
-  field_simp [hn3C]
-  ring
-
-lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
+  have hsum : (∑ i : Fin n, Complex.normSq (matBTraceless n hn q s d i i)) =
+      ∑ i : Fin n,
+        (if i = i0 hn3N then (q * d) ^ 2 else 0) +
+        (if i = i1 hn3N then d ^ 2 else 0) +
+        (if 3 ≤ i.val then (-(q - 1) * d / ((n : ℝ) - 3)) ^ 2 else 0) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    exact hterm i
+  rw [hsum, Finset.sum_add_distrib, Finset.sum_add_distrib]
+  simp only [Finset.sum_ite_eq', Finset.mlemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     frobNormSq (matBTraceless n hn q s d) =
       s ^ 2 + (1 + q ^ 2 + (q - 1) ^ 2 / ((n : ℝ) - 3)) * d ^ 2 := by
   have hn3N : 3 ≤ n := by omega
   have h01 := i0_ne_i1 hn3N
   have h10 : i1 hn3N ≠ i0 hn3N := Ne.symm h01
+  have i0_eq : i0 hn3N = (⟨0, by omega⟩ : Fin n) := by apply Fin.ext; rfl
+  have i1_eq : i1 hn3N = (⟨1, by omega⟩ : Fin n) := by apply Fin.ext; rfl
   have hn3 : ((n : ℝ) - 3) ≠ 0 := by
     have : (4 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     linarith
@@ -761,10 +768,23 @@ lemma frobNormSq_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
               have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
               simp [matBTraceless, i0, i1, hi0', hi1', Ne.symm hji, Complex.normSq_ofReal]
           simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-          simp [matBTraceless, hi0, hi1, hi3]
+          have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by
+            intro h
+            exact hi0 (h.trans i0_eq.symm)
+          have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by
+            intro h
+            exact hi1 (h.trans i1_eq.symm)
+          simp [matBTraceless, i0, i1, hi0', hi1', hi3]
         · have hi0' : i ≠ (⟨0, by omega⟩ : Fin n) := by simpa [i0] using hi0
           have hi1' : i ≠ (⟨1, by omega⟩ : Fin n) := by simpa [i1] using hi1
           simp [matBTraceless, hi0', hi1', hi3]
+  simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
+  have hcast : ((n - 3 : ℕ) : ℝ) = (n : ℝ) - 3 := by
+    rw [Nat.cast_sub (by omega : 3 ≤ n)]; push_cast; rfl
+  rw [hcast]
+  field_simp [hn3]
+  ringceless, hi0', hi1', hi3]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
   have hcast : ((n - 3 : ℕ) : ℝ) = (n : ℝ) - 3 := by

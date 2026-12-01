@@ -128,7 +128,8 @@ lemma pineapple_degree_zero (n k : ℕ) (hn : 1 ≤ n) :
   have hnb : (pineapple n k).neighborFinset z = Finset.univ.erase z := by
     rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
-    simp [pineapple, z]
+    change ((pineapple n k).Adj z u) ↔ u ≠ z
+    simp [pineapple, z, ne_comm]
   rw [SimpleGraph.degree, hnb, Finset.card_erase_of_mem (Finset.mem_univ z),
       Finset.card_univ, Fintype.card_fin]
 
@@ -141,10 +142,12 @@ lemma pineapple_degree_clique (n k : ℕ) (hkn : k ≤ n) (v : Fin n)
         (Finset.univ.filter (fun u : Fin n => u.val < k)).erase v := by
     rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
-    simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and, pineapple]
+    change ((pineapple n k).Adj v u) ↔ (u ≠ v ∧ u.val < k)
+    simp only [pineapple]
     constructor
     · rintro ⟨hne, h | h | ⟨_, hu⟩⟩
-      · exact ⟨hne.symm, by omega⟩
+      · have hvzero : v.val = 0 := h
+        omega
       · exact ⟨hne.symm, by omega⟩
       · exact ⟨hne.symm, hu⟩
     · rintro ⟨hne, hu⟩
@@ -161,7 +164,22 @@ lemma pineapple_degree_pendant (n k : ℕ) (hn : 1 ≤ n) (v : Fin n) (hvk : k �
   have hnb : (pineapple n k).neighborFinset v = {z} := by
     rw [SimpleGraph.neighborFinset_eq_filter]
     ext u
-    simp [pineapple, z]
+    change ((pineapple n k).Adj v u) ↔ u = z
+    simp only [pineapple]
+    constructor
+    · rintro ⟨hne, h | h | ⟨hvlt, _⟩⟩
+      · omega
+      · have hu0 : u.val = 0 := h
+        exact Fin.ext (by simpa [z] using hu0)
+      · omega
+    · intro hu
+      subst u
+      have hvz : v ≠ z := by
+        intro h
+        have hv := congrArg Fin.val h
+        simp [z] at hv
+        omega
+      exact ⟨hvz, Or.inr (Or.inl rfl)⟩
   rw [SimpleGraph.degree, hnb, Finset.card_singleton]
 
 
@@ -346,7 +364,7 @@ theorem star_IAG (n : ℕ) (hn : 2 ≤ n) (r : ℝ) :
     have : ((2 : ℝ) - 1 + r) = 1 + r := by ring
     rw [this, show 2 - 1 = 1 by rfl, ← pow_add, hexp]
   have hden : (r + 2) * (n : ℝ) + (2 : ℝ) ^ 2 - 3 * (2 : ℝ) = (r + 2) * (n : ℝ) - 2 := by ring
-  rw [hmul, hden]
+  rw [← mul_assoc, hmul, hden]
 
 
 /-- Exact algebraic criterion for `I_AG^r(S_n) < I_AG^r(P(n, k))`. -/

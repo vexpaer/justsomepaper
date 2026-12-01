@@ -950,7 +950,8 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
           s ((twoLoopWalk hn u a b c).vertices (Fin.castAdd c (Fin.castAdd b i)).castSucc)
             ((twoLoopWalk hn u a b c).vertices (Fin.castAdd c (Fin.castAdd b i)).succ) = s u u := by
         intro i
-        dsimp only [twoLoopWalk, Fin.castAdd, Fin.castSucc, Fin.succ]
+        dsimp only [twoLoopWalk]
+    simp only [Fin.val_castAdd, Fin.val_castSucc, Fin.val_succ]
         have hi1 : i.val ≤ a := by omega
         have hi2 : i.val + 1 ≤ a := by omega
         simp [hi1, hi2]
@@ -979,7 +980,8 @@ lemma twoLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
           ((twoLoopWalk hn u a b c).vertices (Fin.natAdd (a + b) i).succ) =
           s (shiftVertex hn u b) (shiftVertex hn u b) := by
       intro i
-      dsimp only [twoLoopWalk, Fin.natAdd, Fin.castSucc, Fin.succ]
+      dsimp only [twoLoopWalk]
+    simp only [Fin.val_natAdd, Fin.val_castSucc, Fin.val_succ]
       by_cases hi0 : i.val = 0
       · by_cases hb0 : b = 0
         · subst hb0
@@ -1016,7 +1018,8 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
         s ((insertLoopWalk hn u a r b).vertices (Fin.castAdd b (Fin.castAdd 1 (Fin.castAdd r i))).castSucc)
           ((insertLoopWalk hn u a r b).vertices (Fin.castAdd b (Fin.castAdd 1 (Fin.castAdd r i))).succ) = s u u := by
       intro i
-      dsimp only [insertLoopWalk, Fin.castAdd, Fin.castSucc, Fin.succ]
+      dsimp only [insertLoopWalk]
+    simp only [Fin.val_castAdd, Fin.val_castSucc, Fin.val_succ]
       have h1 : i.val ≤ a := by omega
       have h2 : i.val + 1 ≤ a := by omega
       simp [h1, h2]
@@ -1071,7 +1074,8 @@ lemma insertLoopWalk_sign {n : ℕ} (hn : 0 < n) (s : Fin n → Fin n → ℤ)
       ∏ i : Fin b, s (shiftVertex hn u (r + i.val)) (shiftVertex hn u (r + i.val + 1)) := by
     apply Finset.prod_congr rfl
     intro i _
-    dsimp only [insertLoopWalk, Fin.natAdd, Fin.castSucc, Fin.succ]
+    dsimp only [insertLoopWalk]
+    simp only [Fin.val_natAdd, Fin.val_castSucc, Fin.val_succ]
     by_cases hi0 : i.val = 0
     · have h1 : ¬ (a + r + 1 + i.val ≤ a) := by omega
       have h2 : ¬ (a + r + 1 + i.val ≤ a + r) := by omega

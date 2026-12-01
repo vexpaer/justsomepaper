@@ -1,0 +1,48 @@
+name: Volkmann WSR3 trees Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/volkmann-wsr3-trees/**'
+      - '.github/workflows/volkmann-wsr3-trees-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/volkmann-wsr3-trees/**'
+      - '.github/workflows/volkmann-wsr3-trees-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: papers/volkmann-wsr3-trees/lean_project
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -o pipefail
+          lake build
+          lake env lean VolkmannWSR3Trees.lean | tee axioms.log
+          if grep -q sorryAx axioms.log; then exit 1; fi
+  release:
+    needs: lean
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=volkmann-wsr3-trees-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          cd papers/volkmann-wsr3-trees
+          gh release create "$tag" manuscript.pdf manuscript.tex Volkmann_WSR3_Trees_Round15.zip verify.py --target "$GITHUB_SHA" --title "Volkmann weak signed Roman 3-domination in trees v1.0.0" --notes "Provisional first proof and Lean formalization of the weak signed lower bound. Ordinary signed bound and infinite sharpness are prior work; see paper README."

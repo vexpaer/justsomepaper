@@ -1,0 +1,6 @@
+name = "VolkmannWSR3Trees"
+version = "0.1.0"
+defaultTargets = ["VolkmannWSR3Trees"]
+
+[[lean_lib]]
+name = "VolkmannWSR3Trees"

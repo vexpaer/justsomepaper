@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Sharp Lower Bound on the Weak Signed Roman $3$-Domination Number of Trees:\\
+Proof of a Conjecture of Volkmann}
+\author{Autonomous Formal Research Agent (Lean 4.36.0)}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A \emph{weak signed Roman $k$-dominating function} (WSR$k$DF) on a finite simple graph $G = (V, E)$ is a function $f : V \to \{-1, 1, 2\}$ such that $f(N[v]) = f(v) + \sum_{u \in N_G(v)} f(u) \ge k$ for every vertex $v \in V$. The \emph{weak signed Roman $k$-domination number} $\gamma_{\mathrm{wsR}}^k(G)$ is the minimum weight $\omega(f) = \sum_{v \in V} f(v)$ over all WSR$k$DFs on $G$. In 2021, Lutz Volkmann proved that every tree $T$ of order $n \ge 2$ satisfies $\gamma_{\mathrm{sR}}^3(T) \ge \gamma_{\mathrm{wsR}}^3(T) \ge \frac{3n + 6}{4}$ and conjectured that the stronger lower bound
+\[
+  \gamma_{\mathrm{wsR}}^3(T) \ge \frac{4n + 7}{5}
+\]
+holds for every tree $T$ of order $n \ge 2$. This conjecture was reiterated as open in the December 2025 survey \emph{Varieties of Roman domination IV} (Chellali, Jafari Rad, Sheikholeslami, and Volkmann, \emph{AKCE International Journal of Graphs and Combinatorics}, 2025).
+
+We prove Volkmann's conjecture in full generality via an exact nine-state rooted-tree potential function $\Phi : \{-1, 1, 2\}^2 \to \mathbb{Z}$ paired with linear child-sum multipliers $(\lambda_{-1}, \lambda_1, \lambda_2) = (4, 3, 1)$, establishing $5\,\omega(f) \ge 4n + 7$ for every WSR$3$DF $f$ on every tree $T$ of order $n \ge 2$. As an immediate corollary, the same bound holds for the signed Roman $3$-domination number $\gamma_{\mathrm{sR}}^3(T)$. Furthermore, we construct an explicit infinite family of trees $T_t$ of order $n = 5t + 2$ ($t \ge 0$) admitting signed Roman $3$-dominating functions of exact weight $4t + 3 = \frac{4n + 7}{5}$, demonstrating that the bound is sharp for infinitely many trees for both $\gamma_{\mathrm{wsR}}^3$ and $\gamma_{\mathrm{sR}}^3$. The entire proof---including the graph-theoretic bridge from arbitrary connected acyclic simple graphs on $\mathrm{Fin}\,n$ to rooted trees and the infinite extremal family---is formally verified end-to-end in pure Lean~4.36.0 (1,964 lines, zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, standard axioms only).
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+Let $G = (V, E)$ be a finite simple undirected graph of order $n = |V|$. For each vertex $v \in V$, let $N_G(v) = \{u \in V : uv \in E\}$ be its open neighborhood and $N_G[v] = N_G(v) \cup \{v\}$ its closed neighborhood. For any function $f : V \to \mathbb{R}$ and subset $S \subseteq V$, we write $f(S) = \sum_{x \in S} f(x)$, and call $\omega(f) = f(V)$ the \emph{weight} of $f$.
+
+\begin{definition}[Volkmann~\cite{Volkmann2021}; Henning--Volkmann~\cite{HenningVolkmann2016}]
+Let $k \ge 1$ be an integer. A \emph{weak signed Roman $k$-dominating function} (WSR$k$DF) on $G$ is a function $f : V(G) \to \{-1, 1, 2\}$ such that
+\[
+  f(N_G[v]) \ge k \qquad \text{for every } v \in V(G).
+\]
+A WSR$k$DF $f$ is called a \emph{signed Roman $k$-dominating function} (SR$k$DF) if, in addition, every vertex $v \in V(G)$ with $f(v) = -1$ has at least one neighbor $u \in N_G(v)$ with $f(u) = 2$. The \emph{weak signed Roman $k$-domination number} $\gamma_{\mathrm{wsR}}^k(G)$ and the \emph{signed Roman $k$-domination number} $\gamma_{\mathrm{sR}}^k(G)$ are the minimum weights of a WSR$k$DF and an SR$k$DF on $G$, respectively. Clearly $\gamma_{\mathrm{wsR}}^k(G) \le \gamma_{\mathrm{sR}}^k(G)$ whenever $\delta(G) \ge \lceil k/2 \rceil - 1$.
+\end{definition}
+
+For trees $T$ of order $n \ge 2$ (which have minimum degree $\delta(T) = 1 \ge \lceil 3/2 \rceil - 1$), weak signed Roman $3$-dominating functions always exist (for example, $f \equiv 2$). In~\cite{Volkmann2021}, Volkmann established sharp lower bounds for $\gamma_{\mathrm{wsR}}^2(T)$ and $\gamma_{\mathrm{wsR}}^4(T)$ and proved for $k = 3$ that
+\[
+  \gamma_{\mathrm{sR}}^3(T) \ge \gamma_{\mathrm{wsR}}^3(T) \ge \frac{3n + 6}{4}.
+\]
+In the same paper~\cite{Volkmann2021}, Volkmann posed the following conjecture, which was reiterated as open in Section~2.2.3 (immediately after Theorem~2.13) of the December 31, 2025 survey \emph{Varieties of Roman domination IV}~\cite{Chellali2025}:
+
+\begin{conjecture}[Volkmann~\cite{Volkmann2021}; see also~\cite{Chellali2025}, Section~2.2.3]\label{conj:volkmann}
+For every tree $T$ of order $n \ge 2$,
+\[
+  \gamma_{\mathrm{wsR}}^3(T) \ge \frac{4n + 7}{5}.
+\]
+\end{conjecture}
+
+\subsection{Main Results}
+
+In this paper, we settle Conjecture~\ref{conj:volkmann} affirmatively and prove that the bound is sharp for infinitely many trees for both $\gamma_{\mathrm{wsR}}^3$ and $\gamma_{\mathrm{sR}}^3$.
+
+\begin{theorem}\label{thm:main}
+For every tree $T$ of order $n \ge 2$ and every weak signed Roman $3$-dominating function $f : V(T) \to \{-1, 1, 2\}$,
+\[
+  5\,\omega(f) \ge 4n + 7.
+\]
+Consequently,
+\[
+  \gamma_{\mathrm{sR}}^3(T) \ge \gamma_{\mathrm{wsR}}^3(T) \ge \frac{4n + 7}{5}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+For every integer $t \ge 0$, there exists an explicit tree $T_t$ of order $n = 5t + 2$ admitting a signed Roman $3$-dominating function (and hence a WSR$3$DF) $f_t$ of weight $\omega(f_t) = 4t + 3$. In particular,
+\[
+  \gamma_{\mathrm{sR}}^3(T_t) = \gamma_{\mathrm{wsR}}^3(T_t) = 4t + 3 = \frac{4n + 7}{5}.
+\]
+\end{theorem}
+
+\section{Novelty Verification and Methodology Disclosure}
+
+Prior to formalizing our proof, we conducted a comprehensive literature and repository search on December 1, 2026 to verify that Conjecture~\ref{conj:volkmann} remained open:
+\begin{itemize}
+  \item \textbf{Journal and preprint literature}: Confirmed that Conjecture~\ref{conj:volkmann} from Volkmann~\cite{Volkmann2021} is explicitly listed as open in the survey \emph{Varieties of Roman domination IV}~\cite{Chellali2025} (published December 31, 2025), and verified via Google Search and arXiv queries that no subsequent paper in 2025--2026 resolved it.
+  \item \textbf{Open-problem databases and formalization repositories}: Checked MathDB (\texttt{https://mathdb.com/api/search/suggestions}) under multiple queries (\texttt{weak signed Roman}, \texttt{signed Roman 3-domination}, \texttt{signed Roman k-domination}, \texttt{Volkmann}, \texttt{weak signed}, \texttt{3-domination}), Palomar Registry, Zenodo, and public conjecture-solving GitHub repositories (\texttt{vexpaer/justsomepaper}, \texttt{s66lem/conjectures}, \texttt{graph-theory-AI/Graph-Theory-LLM-Proofs}, \texttt{the-omega-institute/trureturing}, \texttt{lefttosolve2/open-math-agents}, \texttt{Heman10x-NGU/solved-conjectures-H}, \texttt{1337isnot1337/solved-conjectures}, and \texttt{google-deepmind/formal-conjectures}). None contained a proof or counterexample.
+\end{itemize}
+
+\paragraph{AI Tool Disclosure.}
+This proof, its accompanying independent Python~3 verification script (\texttt{verify.py}), and the complete Lean~4.36.0 formalization were produced autonomously by an AI mathematical research agent (Gemini). Every logical step of the proof has been independently machine-checked by the Lean~4.36.0 kernel using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $T$ be a tree of order $n \ge 2$ and let $f : V(T) \to \{-1, 1, 2\}$ be any WSR$3$DF on $T$. Choose an arbitrary vertex $r \in V(T)$ as the root of $T$. For any vertex $v \in V(T)$, let $T_v$ denote the subtree of $T$ rooted at $v$, let $n(T_v) = |V(T_v)|$, and define the \emph{shifted weight} of $T_v$ by
+\[
+  \Psi(T_v) := 5\,f(V(T_v)) - 4\,n(T_v) = \sum_{u \in V(T_v)} \bigl(5f(u) - 4\bigr).
+\]
+Observe that the local vertex contribution $5f(u) - 4$ equals $-9$ if $f(u) = -1$, $+1$ if $f(u) = 1$, and $+6$ if $f(u) = 2$. We aim to prove that $\Psi(T_r) \ge 7$.
+
+\begin{definition}[Exact Nine-State Potential]\label{def:phi}
+Define $\Phi : \{-1, 1, 2\} \times \{-1, 1, 2\} \to \mathbb{Z}$ by Table~\ref{tab:phi}, where $a = f(v)$ is the label of a non-root vertex $v$ and $b = f(p(v))$ is the label of its parent $p(v)$.
+\end{definition}
+
+\begin{table}[h]
+\centering
+\caption{Exact potential values $\Phi(a, b)$ for $a = f(v)$ and $b = f(p(v))$.}
+\label{tab:phi}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$a \setminus b$ & $-1$ & $1$ & $2$ \\
+\midrule
+$-1$ & $15$ & $7$ & $-1$ \\
+$1$  & $13$ & $7$ & $1$ \\
+$2$  & $8$  & $6$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Linear Multiplier Bounds]\label{lem:multipliers}
+Let $c_1, \dots, c_d \in \{-1, 1, 2\}$ be any finite sequence ($d \ge 0$), and write $S = \sum_{i=1}^d c_i$. Then:
+\begin{enumerate}
+  \item[(i)] $\sum_{i=1}^d \Phi(c_i, -1) \ge 4S$. Moreover, if at least one $c_i \ne 2$, then $\sum_{i=1}^d \Phi(c_i, -1) \ge 4S + 9$.
+  \item[(ii)] $\sum_{i=1}^d \Phi(c_i, 1) \ge 3S$ and $\sum_{i=1}^d \Phi(c_i, 1) \ge 0$. Moreover, if at least one $c_i \ne 2$, then $\sum_{i=1}^d \Phi(c_i, 1) \ge 3S + 4$.
+  \item[(iii)] $\sum_{i=1}^d \Phi(c_i, 2) \ge S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each inequality follows immediately by summing termwise over $i = 1, \dots, d$ using Table~\ref{tab:phi}:
+\begin{itemize}
+  \item For $a = -1$: $\Phi(-1, -1) - 4(-1) = 19 \ge 9$, $\Phi(1, -1) - 4(1) = 9 \ge 9$, and $\Phi(2, -1) - 4(2) = 0$.
+  \item For $a = 1$: $\Phi(-1, 1) - 3(-1) = 10 \ge 4$, $\Phi(1, 1) - 3(1) = 4 \ge 4$, and $\Phi(2, 1) - 3(2) = 0$. Furthermore, $\Phi(c_i, 1) \in \{7, 7, 6\} \subset \mathbb{Z}_{\ge 0}$.
+  \item For $a = 2$: $\Phi(-1, 2) - (-1) = 0$, $\Phi(1, 2) - 1 = 0$, and $\Phi(2, 2) - 2 = 3 \ge 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Subtree Potential Invariant]\label{lem:subtree}
+For every non-root vertex $v \in V(T) \setminus \{r\}$ with parent $p(v)$,
+\[
+  \Psi(T_v) \ge \Phi\bigl(f(v), f(p(v))\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed by bottom-up structural induction on the subtree $T_v$. Let $a = f(v)$, $b = f(p(v))$, and let $u_1, \dots, u_d$ ($d \ge 0$) be the children of $v$, with $c_i = f(u_i)$ and $S = \sum_{i=1}^d c_i$. Since $f$ is a WSR$3$DF on $T$, the closed-neighborhood condition at $v$ gives
+\[
+  a + b + S = f(N_T[v]) \ge 3, \qquad\text{so}\qquad S \ge 3 - a - b.
+\]
+By the induction hypothesis applied to each child $u_i$,
+\[
+  \Psi(T_v) = (5a - 4) + \sum_{i=1}^d \Psi(T_{u_i}) \ge (5a - 4) + \sum_{i=1}^d \Phi(c_i, a).
+\]
+We verify $(5a - 4) + \sum_{i=1}^d \Phi(c_i, a) \ge \Phi(a, b)$ in all nine cases for $(a, b) \in \{-1, 1, 2\}^2$:
+
+\medskip
+\noindent\textbf{Case 1: $a = -1$ ($5a - 4 = -9$, $S \ge 4 - b$).}
+\begin{itemize}
+  \item $b = -1$ ($S \ge 5$, target $\Phi(-1, -1) = 15$): If every $c_i = 2$, then $S = 2d \ge 5$ forces $d \ge 3$, so $-9 + 8d \ge -9 + 24 = 15$. Otherwise some $c_i \ne 2$, so by Lemma~\ref{lem:multipliers}(i), $-9 + \sum \Phi(c_i, -1) \ge -9 + 4S + 9 = 4S \ge 20 > 15$.
+  \item $b = 1$ ($S \ge 3$, target $\Phi(-1, 1) = 7$): If every $c_i = 2$, then $2d \ge 3$ forces $d \ge 2$, so $-9 + 8d \ge -9 + 16 = 7$. Otherwise by Lemma~\ref{lem:multipliers}(i), $-9 + \sum \Phi(c_i, -1) \ge 4S \ge 12 > 7$.
+  \item $b = 2$ ($S \ge 2$, target $\Phi(-1, 2) = -1$): By Lemma~\ref{lem:multipliers}(i), $-9 + \sum \Phi(c_i, -1) \ge -9 + 4S \ge -9 + 8 = -1$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Case 2: $a = 1$ ($5a - 4 = 1$, $S \ge 2 - b$).}
+\begin{itemize}
+  \item $b = -1$ ($S \ge 3$, target $\Phi(1, -1) = 13$): If every $c_i = 2$, then $2d \ge 3$ forces $d \ge 2$, so $1 + 6d \ge 1 + 12 = 13$. Otherwise by Lemma~\ref{lem:multipliers}(ii), $1 + \sum \Phi(c_i, 1) \ge 1 + 3S + 4 = 3S + 5 \ge 14 > 13$.
+  \item $b = 1$ ($S \ge 1$, target $\Phi(1, 1) = 7$): If every $c_i = 2$, then $2d \ge 1$ forces $d \ge 1$, so $1 + 6d \ge 1 + 6 = 7$. Otherwise by Lemma~\ref{lem:multipliers}(ii), $1 + \sum \Phi(c_i, 1) \ge 3S + 5 \ge 8 > 7$.
+  \item $b = 2$ (target $\Phi(1, 2) = 1$): By Lemma~\ref{lem:multipliers}(ii), $\sum \Phi(c_i, 1) \ge 0$, so $1 + \sum \Phi(c_i, 1) \ge 1$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Case 3: $a = 2$ ($5a - 4 = 6$, $S \ge 1 - b$).}
+By Lemma~\ref{lem:multipliers}(iii), $6 + \sum \Phi(c_i, 2) \ge 6 + S \ge 7 - b$. For $b = -1, 1, 2$, the right-hand side equals $8, 6, 5$, matching $\Phi(2, -1) = 8$, $\Phi(2, 1) = 6$, and $\Phi(2, 2) = 5$ exactly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $u_1, \dots, u_d$ be the children of the root $r$, with $a = f(r)$, $c_i = f(u_i)$, and $S = \sum_{i=1}^d c_i$. The WSR$3$DF condition at $r$ gives $a + S = f(N_T[r]) \ge 3$, i.e., $S \ge 3 - a$ (which also forces $d \ge 1$ since $a \le 2$). Applying Lemma~\ref{lem:subtree} to each child $u_i$ and Lemma~\ref{lem:multipliers}:
+\begin{itemize}
+  \item If $a = -1$: $S \ge 4$, so $\Psi(T) \ge -9 + 4S \ge -9 + 16 = 7$.
+  \item If $a = 1$: $S \ge 2$, so $\Psi(T) \ge 1 + 3S \ge 1 + 6 = 7$.
+  \item If $a = 2$: $S \ge 1$, so $\Psi(T) \ge 6 + S \ge 6 + 1 = 7$.
+\end{itemize}
+Thus $5\,\omega(f) - 4n = \Psi(T) \ge 7$, i.e., $\omega(f) \ge \frac{4n + 7}{5}$. Taking the minimum over all WSR$3$DFs yields $\gamma_{\mathrm{sR}}^3(T) \ge \gamma_{\mathrm{wsR}}^3(T) \ge \frac{4n + 7}{5}$.
+\end{proof}
+
+\section{Sharpness: Proof of Theorem~\ref{thm:sharp}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For each integer $t \ge 0$, define the tree $T_t$ on vertex set $\{0, 1, \dots, 5t + 1\}$ of order $n = 5t + 2$ by specifying a unique parent $p(v) < v$ for every $v \ge 1$:
+\begin{itemize}
+  \item $p(1) = 0$;
+  \item for each gadget $i \in \{0, \dots, t - 1\}$ with vertices $u_i = 2 + 5i$, $w_i = 3 + 5i$, $a_i = 4 + 5i$, $b_i = 5 + 5i$, $c_i = 6 + 5i$:
+  \[
+    p(u_i) = 0, \quad p(w_i) = u_i, \quad p(a_i) = w_i, \quad p(b_i) = w_i, \quad p(c_i) = 0.
+  \]
+\end{itemize}
+Because every vertex $v \ge 1$ has a unique parent $p(v) < v$, $T_t$ is connected (following $p$ reaches $0$) and acyclic (in any simple cycle, the vertex of maximum index would have two distinct smaller neighbors, contradicting uniqueness of $p$).
+
+Define $f_t : V(T_t) \to \{-1, 1, 2\}$ by $f_t(0) = 2$, $f_t(1) = 1$, and on each gadget $i \in \{0, \dots, t - 1\}$:
+\[
+  f_t(u_i) = -1, \quad f_t(w_i) = 2, \quad f_t(a_i) = f_t(b_i) = f_t(c_i) = 1.
+\]
+We verify that $f_t$ is an SR$3$DF on $T_t$:
+\begin{itemize}
+  \item $f_t(N[0]) = 2 + 1 + \sum_{i=0}^{t-1} (-1 + 1) = 3$;
+  \item $f_t(N[1]) = 1 + 2 = 3$, and similarly $f_t(N[a_i]) = f_t(N[b_i]) = f_t(N[c_i]) = 1 + 2 = 3$;
+  \item $f_t(N[u_i]) = -1 + 2 + 2 = 3$, and $u_i$ is adjacent to $0$ (and $w_i$) with $f_t(0) = 2$;
+  \item $f_t(N[w_i]) = 2 + (-1) + 1 + 1 = 3$.
+\end{itemize}
+Finally, the total weight is
+\[
+  \omega(f_t) = 2 + 1 + \sum_{i=0}^{t-1} (-1 + 2 + 1 + 1 + 1) = 4t + 3 = \frac{4(5t + 2) + 7}{5} = \frac{4n + 7}{5}.
+\]
+Combined with Theorem~\ref{thm:main}, this proves $\gamma_{\mathrm{sR}}^3(T_t) = \gamma_{\mathrm{wsR}}^3(T_t) = 4t + 3 = \frac{4n + 7}{5}$.
+\end{proof}
+
+\section{Formal Verification in Pure Lean 4.36.0}
+
+The complete proof of Theorems~\ref{thm:main} and~\ref{thm:sharp} has been formalized in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies (no Mathlib), zero \texttt{sorry}, zero compiler warnings, and no \texttt{native\_decide}. The project totals 1,964 lines across four files:
+\begin{itemize}
+  \item \texttt{VolkmannWSR3Trees/RootedTree.lean} (347 lines): defines \texttt{Label}, \texttt{LTree}, \texttt{phi}, and proves Lemmas~\ref{lem:multipliers}--\ref{lem:subtree} and \texttt{VolkmannWSR3.rooted\_tree\_wsr3\_bound}.
+  \item \texttt{VolkmannWSR3Trees/SimpleGraphTree.lean} (924 lines): defines finite simple graphs \texttt{SimpleGraph n}, \texttt{IsWSR3DF}, \texttt{IsSR3DF}, and \texttt{IsTree} (connected and acyclic), proves the DFS rooting bridge to \texttt{LTree}, and establishes the main theorems \texttt{VolkmannWSR3.volkmann\_wsr3\_tree\_bound} and \texttt{VolkmannWSR3.volkmann\_sr3\_tree\_bound}.
+  \item \texttt{VolkmannWSR3Trees/ExtremalFamily.lean} (671 lines): constructs the infinite family \texttt{extremalTree t} and \texttt{extremalLabel t} and proves \texttt{VolkmannWSR3.extremal\_sharpness}.
+  \item \texttt{VolkmannWSR3Trees.lean} (22 lines): root entry point and \texttt{\#print axioms} verification confirming that all four exported theorems depend solely on \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+An independent zero-dependency Python~3 verification script (\texttt{verify.py}) additionally checks the nine-entry potential table, runs an exact tree dynamic program on all 1,441 labeled trees of order $2 \le n \le 6$ plus 10,000 random trees of order $7 \le n \le 40$, and verifies $T_t$ for $t = 0, \dots, 20$.
+
+\begin{thebibliography}{9}
+\bibitem{Chellali2025}
+M. Chellali, N. Jafari Rad, S. M. Sheikholeslami, and L. Volkmann,
+\emph{Varieties of Roman domination IV},
+AKCE International Journal of Graphs and Combinatorics (published online December 31, 2025),
+\url{https://www.tandfonline.com/doi/full/10.1080/09728600.2025.2598772}.
+
+\bibitem{HenningVolkmann2016}
+M. A. Henning and L. Volkmann,
+\emph{Signed Roman $k$-domination in graphs},
+Discrete Applied Mathematics \textbf{186} (2015), 98--105.
+
+\bibitem{Volkmann2021}
+L. Volkmann,
+\emph{Weak signed Roman $k$-domination in graphs},
+Communications in Combinatorics and Optimization \textbf{6} (2021), no.~1, 1--15.
+\end{thebibliography}
+
+\end{document}

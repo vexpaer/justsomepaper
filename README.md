@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**53 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**54 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -50,6 +50,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Release | Lean verification |
 | --- | --- | --- | --- |
+| [Volkmann's weak signed Roman 3-domination conjecture](papers/volkmann-wsr3-trees/) | All trees of order n ≥ 2 satisfy the sharp weak signed bound (4n+7)/5; ordinary signed bound and infinite sharpness were known | Release via CI (pending) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/volkmann-wsr3-trees-lean.yml) — full graph bridge and extremal family; Gemini reports passing Lean 4.36.0 |
 | [Chartrand–Hallas–Zhang tree proper mean index](papers/tree-proper-mean-index/) | Proof of Hallas–Zhang 2020 Conjecture 1.2: every tree $T$ of order $n\ge 3$ has $\mu(T)\in\{3,4\}$; moreover every such tree admits a proper mean coloring with edge colors in $\{1,2,3,4,5\}$ and $\mu(c)\le 4$ | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/tree-proper-mean-index-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/tree-proper-mean-index-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/tree-proper-mean-index-lean.yml) — [latest build and four axiom checks passed](https://github.com/vexpaer/justsomepaper/actions/runs/46652125156) |
 | [Ghalavand–Ashrafi–Dimitrov (2023) IAG irregularity](papers/ghalavand-ashrafi-dimitrov-2023-iag-irregularity-disproof/) | Complete disproof of Conjecture 1 and the general $r\ge 0$ strengthening: pineapple graphs $P(n,8)$ beat the star $S_n$ for every $n\ge 15$, with explicit 15-vertex witnesses $P(15,8)$ and $P(15,7)$ | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/ghalavand-ashrafi-dimitrov-2023-iag-irregularity-disproof-v1.0.0) | [Lean CI configured; build currently fails on unresolved proof obligations](https://github.com/vexpaer/justsomepaper/actions/workflows/ghalavand-ashrafi-dimitrov-2023-iag-irregularity-disproof-lean.yml) |
 | [You–Shen (2013) Conjecture 5.3 on sign pattern bases](papers/you-shen-2013-conjecture-5-3-disproof/) | Complete disproof of $\exp_2(D)=b(D)$ for every primitive digraph: on the directed $n$-cycle with loops $D_n$, $b(D_n)=n+1$ for odd $n\ge 3$ and $b(D_n)=n$ for even $n\ge 4$, so $b(D_n)>\exp_2(D_n)$ for every odd $n$ | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/you-shen-2013-conjecture-5-3-disproof-v1.0.0) | [Lean CI configured; build currently fails on unresolved proof obligations](https://github.com/vexpaer/justsomepaper/actions/workflows/you-shen-2013-conjecture-5-3-disproof-lean.yml) |

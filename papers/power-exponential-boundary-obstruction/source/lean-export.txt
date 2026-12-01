@@ -566,12 +566,13 @@ private lemma exp3_dominates (n : ℕ) (hn : 2 ≤ n) :
         simp only [Nat.add_sub_cancel]
         nlinarith
     calc 96 * (1 + (k + 1 - 1) * (k + 1 + 6))
-        = 96 * (1 + k * (k + 7)) := by simp; ring
+        = 96 * (1 + k * (k + 7)) := by simp
       _ ≤ 96 * (3 * (1 + (k - 1) * (k + 6))) := Nat.mul_le_mul_left 96 hstep
       _ = 3 * (96 * (1 + (k - 1) * (k + 6))) := by ring
       _ ≤ 3 * 3 ^ (k + 6) := Nat.mul_le_mul_left 3 ih
       _ = 3 ^ (k + 1 + 6) := by
-        rw [show k + 1 + 6 = (k + 5) + 2 by omega, pow_succ, pow_succ]
+        rw [show k + 1 + 6 = (k + 4) + 3 by omega, pow_succ, pow_succ, pow_succ]
+        ring
 
 
 /-- Witness vector for Conjecture 3.3 of length `n ≥ 2`: `(3⁻¹, 3⁻(n+6), ..., 3⁻(n+6))`. -/
@@ -720,12 +721,13 @@ private lemma exp2_dominates (n : ℕ) (hn : 4 ≤ n) :
         simp only [Nat.add_sub_cancel]
         nlinarith
     calc 12 * (1 + (k + 1 - 1) * (k + 1 + 5))
-        = 12 * (1 + k * (k + 6)) := by simp; ring
+        = 12 * (1 + k * (k + 6)) := by simp
       _ ≤ 12 * (2 * (1 + (k - 1) * (k + 5))) := Nat.mul_le_mul_left 12 hstep
       _ = 2 * (12 * (1 + (k - 1) * (k + 5))) := by ring
       _ ≤ 2 * 2 ^ (k + 5) := Nat.mul_le_mul_left 2 ih
       _ = 2 ^ (k + 1 + 5) := by
-        rw [show k + 1 + 5 = (k + 4) + 2 by omega, pow_succ, pow_succ]
+        rw [show k + 1 + 5 = (k + 3) + 3 by omega, pow_succ, pow_succ, pow_succ]
+        ring
 
 
 /-- Witness vector for Theorem 1.4 (`r = 1`) of length `n ≥ 4`: `(2⁻¹, 2⁻(n+5), ..., 2⁻(n+5))`. -/

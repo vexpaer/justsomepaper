@@ -1,6 +1,6 @@
 name = "barry_kevrekidis_real"
 version = "0.1.0"
-defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence"]
+defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,6 @@ name = "Bridge"
 
 [[lean_lib]]
 name = "Existence"
+
+[[lean_lib]]
+name = "WeightedHinge"

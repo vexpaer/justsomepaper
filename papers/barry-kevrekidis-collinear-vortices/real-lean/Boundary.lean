@@ -81,7 +81,7 @@ theorem telescope_barrier (n : ℕ) (g r : ℕ → ℝ) (B : ℝ)
         linarith
       · have heq : i = m+1 := by omega
         rw [heq, sub_self, zero_sub]
-        exact hprefix (m+1) hmn
+        simpa only [neg_mul] using hprefix (m+1) hmn
   rw [sum_range_succ, hlast]
   have h := htel n hi (by omega)
   linarith

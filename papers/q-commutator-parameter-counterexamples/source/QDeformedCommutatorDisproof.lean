@@ -699,7 +699,22 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
         by_cases hi3 : 3 ≤ i.val
         · simp [i0, i1, hi0', hi1', hi3]
         · simp [i0, i1, hi0', hi1', hi3]
-  simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  have hsum :
+      (∑ i : Fin n,
+        (if i = i0 hn3N ∧ i = i0 hn3N then ((q * d : ℝ) : ℂ)
+         else if i = i1 hn3N ∧ i = i0 hn3N then ((-s : ℝ) : ℂ)
+         else if i = i1 hn3N ∧ i = i1 hn3N then ((-d : ℝ) : ℂ)
+         else if 3 ≤ i.val ∧ i = i then ((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ)
+         else 0)) =
+      ∑ i : Fin n,
+        ((if i = i0 hn3N then ((q * d : ℝ) : ℂ) else 0) +
+         (if i = i1 hn3N then ((-d : ℝ) : ℂ) else 0) +
+         (if 3 ≤ i.val then ((-(q - 1) * d / ((n : ℝ) - 3) : ℝ) : ℂ) else 0)) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    exact hterm i
+  rw [hsum, Finset.sum_add_distrib, Finset.sum_add_distrib]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
     card_ge3 n hn, nsmul_eq_mul]
   have hcast : ((n - 3 : ℕ) : ℂ) = (((n : ℝ) - 3 : ℝ) : ℂ) := by

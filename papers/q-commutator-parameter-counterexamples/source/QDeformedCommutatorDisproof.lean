@@ -37,7 +37,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
-set_option maxRecDepth 10000
+set_option maxRecDepth 100000
 
 open scoped BigOperators
 open Matrix
@@ -322,10 +322,16 @@ lemma frobNormSq_qCommutator_matA_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
         rw [qCommutator_matA_matB_apply]
         by_cases hj0 : j = i0 hn
         · subst hj0
-          simp [i0, i1, h01, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
+          simp [i0, i1, h01]
+          push_cast
+          rw [Complex.normSq_ofReal]
+          ring_nf
         · by_cases hj1 : j = i1 hn
           · subst hj1
-            simp [i0, i1, hj0, h01, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
+            simp [i0, i1, hj0, h01]
+            push_cast
+            rw [Complex.normSq_ofReal]
+            ring_nf
           · simp [hj0, hj1, h01]
       simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp [h01]
@@ -338,10 +344,17 @@ lemma frobNormSq_qCommutator_matA_matB (n : ℕ) (hn : 3 ≤ n) (q s d : ℝ) :
           intro j
           rw [qCommutator_matA_matB_apply]
           by_cases hj0 : j = i0 hn
-          · subst hj0; simp [hi0, h01, Complex.normSq_ofReal]; ring
+          · subst hj0
+            simp [i0, i1, hi0, h01]
+            push_cast
+            rw [Complex.normSq_ofReal]
+            ring_nf
           · by_cases hj1 : j = i1 hn
             · subst hj1
-              simp [i0, i1, hi0, h01, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
+              simp [i0, i1, hi0, h01]
+              push_cast
+              rw [Complex.normSq_ofReal]
+              ring_nf
             · simp [hi0, hj0, hj1]
         simp_rw [hj, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
         simp [hi0]
@@ -442,9 +455,15 @@ lemma frobNormSq_matADiag (n : ℕ) (hn : 3 ≤ n) :
       by_cases hji : j = i
       · subst hji
         by_cases hi0 : j = i0 hn
-        · simp [matADiag, hi0, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
-        · push_cast; simp [matADiag, hi0, Complex.normSq_ofReal] <;> ring_nf
-      · simp [matADiag, hji, Complex.normSq_ofReal] <;> push_cast <;> ring_nf
+        · simp [matADiag, hi0]
+          push_cast
+          rw [Complex.normSq_ofReal]
+          ring_nf
+        · simp [matADiag, hi0]
+          push_cast
+          rw [Complex.normSq_ofReal]
+          ring_nf
+      · simp [matADiag, Ne.symm hji]
     simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     by_cases hi0 : i = i0 hn <;> simp [hi0]
   simp_rw [hrow, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
@@ -506,7 +525,10 @@ lemma frobNormSq_qCommutator_diag (n : ℕ) (hn : 3 ≤ n) (q : ℝ) :
             if j = i0 hn then ((1 - q) * ((n : ℝ) - 1)) ^ 2 else 0 := by
         intro j; rw [hentry]
         by_cases hj0 : j = i0 hn
-        · subst hj0; push_cast; simp [Complex.normSq_ofReal] <;> ring_nf
+        · subst hj0
+          push_cast
+          rw [Complex.normSq_ofReal, Complex.normSq_ofReal]
+          ring_nf
         · simp [hj0]
       simp_rw [hj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       simp
@@ -532,7 +554,7 @@ theorem disprove_conjecture2 (n : ℕ) (hn : 3 ≤ n) (q : ℝ) (hq : q < 0) :
     have hprod : g n * (1 - q) ^ 2 * ((n : ℝ) * ((n : ℝ) - 1)) * 1 =
         ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 := by
       unfold g
-      field_simp [hden] <;> ring_nf_nf
+      field_simp [hden] <;> ring_nf
     rw [hprod]
     have hdiff : (1 - q) ^ 2 * ((n : ℝ) - 1) ^ 2 - ((n : ℝ) ^ 2 - 3 * (n : ℝ) + 3) * (1 - q) ^ 2 =
         ((n : ℝ) - 2) * (1 - q) ^ 2 := by ring
@@ -578,7 +600,7 @@ lemma card_ge3 (n : ℕ) (hn : 4 ≤ n) :
       ext i
       have hi := i.isLt
       simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-      omega
+      exact Nat.lt_or_ge _ _
     rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ, Fintype.card_fin]
   omega
 
@@ -603,8 +625,8 @@ lemma trace_matBTraceless (n : ℕ) (hn : 4 ≤ n) (q s d : ℝ) :
     · subst hi0; simp [i0, h01]
     · by_cases hi1 : i = i1 (by omega)
       · subst hi1
-        simp [matBTraceless, i1, hi0]
-      · by_cases hi3 : 3 ≤ i.val <;> simp [hi0, hi1, hi3]
+        simp [matBTraceless, i0, i1, hi0, h01]
+      · by_cases hi3 : 3 ≤ i.val <;> simp [matBTraceless, hi0, hi1, hi3]
   simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, card_ge3 n hn, nsmul_eq_mul]
   have hcast : ((n - 3 : ℕ) : ℂ) = (((n : ℝ) - 3 : ℝ) : ℂ) := by

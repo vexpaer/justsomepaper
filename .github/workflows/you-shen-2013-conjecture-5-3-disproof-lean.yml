@@ -55,7 +55,7 @@ jobs:
           import re
           s = Path("lean-axioms.txt").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          names = ["YouShen2013.proposition_5_2","YouShen2013.exp2_Dn","YouShen2013.baseDigraph_Dn_odd","YouShen2013.baseDigraph_Dn_even","YouShen2013.D3_counterexample","YouShen2013.disproof_YouShenConjecture53"]
+          names = ["YouShen2013.proposition_5_2","YouShen2013.isPrimitive_D3","YouShen2013.exp2_D3","YouShen2013.baseDigraph_D3","YouShen2013.D3_counterexample","YouShen2013.disproof_YouShenConjecture53"]
           for name in names:
               pat = r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
               hits = re.findall(pat, s)

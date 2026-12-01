@@ -752,14 +752,20 @@ lemma walk_sign_adjacent_eq {n : ℕ} (hn : 3 ≤ n) {u : Fin n}
             Finset.card_le_card (Finset.filter_subset _ _)
         _ = n := Finset.card_fin n
     change (u.val + 1) % n = (u.val + (cycleSteps w).card) % n at hm
-    by_cases hlt : (cycleSteps w).card < n
-    · have : (cycleSteps w).card % n = 1 % n := by omega
-      rw [Nat.mod_eq_of_lt hlt, Nat.mod_eq_of_lt (by omega : 1 < n)] at this
-      exact this
-    · have hceq : (cycleSteps w).card = n := by omega
-      rw [hceq, Nat.add_mod_right, Nat.mod_eq_of_lt u.isLt] at hm
-      have hne := nextVertex_ne_self (by omega : 2 ≤ n) u
-      exact absurd (Fin.ext hm) hne
+    by_cases hsum1 : u.val + 1 < n
+    · by_cases hsum2 : u.val + (cycleSteps w).card < n
+      · rw [Nat.mod_eq_of_lt hsum1, Nat.mod_eq_of_lt hsum2] at hm
+        omega
+      · have hge : n ≤ u.val + (cycleSteps w).card := by omega
+        have hlt' : u.val + (cycleSteps w).card - n < n := by omega
+        rw [Nat.mod_eq_of_lt hsum1, Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hm
+        omega
+    · have hu : u.val + 1 = n := by omega
+      have hge : n ≤ u.val + (cycleSteps w).card := by omega
+      have hlt' : u.val + (cycleSteps w).card - n < n := by omega
+      rw [hu, Nat.mod_self, Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt'] at hm
+      have hcard : (cycleSteps w).card = 1 := by omega
+      exact hcard
   rcases Finset.card_eq_one.mp hcard1 with ⟨i₀, hi₀⟩
   have hvert_le : ∀ j : Fin (n + 1), j.val ≤ i₀.val → w.vertices j = u := by
     intro j hj

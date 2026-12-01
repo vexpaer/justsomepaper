@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**42 research paper directories · [8 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**45 research paper directories · [8 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 ## Original research
 
@@ -122,6 +122,10 @@ See the [GitHub Actions dashboard](https://github.com/vexpaer/justsomepaper/acti
 | [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | Provisional for extensions; original disproofs prior | — | Independent Lean replay pending or out of scope | — |
 | [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | Provisional for boundary obstruction; earlier counterexamples credited | — | Independent Lean replay pending or out of scope | — |
 | [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Failure of concavity even under growth exponent 0<=alpha<=1 | Provisional boundary theorem; original refutation prior | — | Independent Lean replay pending or out of scope | — |
+
+| [M14 — equality in the (4,3) refined BMV inequality](papers/m14-43-equality/) | Commutation is necessary and sufficient for equality in the all-dimensional (4,3) trace-power inequality | Provisional for equality refinement; original inequality and Lean prior | — | Independent Lean replay pending or out of scope | — |
+| [Powers of two tiles — exponential counting lower bound](papers/powers-of-two-tiles-counting/) | Explicit all-n bound tau(P_n)^12 >= 6^(n+1) | Provisional quantitative bound; size spectrum prior | — | Independent Lean replay pending or out of scope | — |
+| [Erdős #879 — uniform elementary bound](papers/erdos-879-uniform-elementary-bound/) | Every member of every maximizing admissible set has at most 14 distinct prime factors for all n | Provisional all-n elementary bound; Part II refutation prior | — | Independent Lean replay pending or out of scope | — |
 
 ## Ongoing research
 

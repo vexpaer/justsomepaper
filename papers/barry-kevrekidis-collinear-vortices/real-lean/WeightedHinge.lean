@@ -10,8 +10,8 @@ set_option maxHeartbeats 4000000
 def mixed (W : ℕ → ℕ → ℝ) (a c : ℕ) : ℝ :=
   W (a+1) (c+1)-W a (c+1)-W (a+1) c+W a c
 
-theorem mixed_telescope (W : ℕ → ℕ → ℝ) (hl : ∀ c, W 0 c=0)
-    (hr : ∀ a, W a 0=0) (I J : ℕ) :
+theorem mixed_telescope (W : ℕ → ℕ → ℝ) (hl : ∀ c, W 0 c = 0)
+    (hr : ∀ a, W a 0 = 0) (I J : ℕ) :
     ∑ a ∈ range I, ∑ c ∈ range J, mixed W a c = W I J := by
   have hrow (a J : ℕ) :
       ∑ c ∈ range J, mixed W a c = W (a+1) J-W a J := by
@@ -24,7 +24,7 @@ theorem mixed_telescope (W : ℕ → ℕ → ℝ) (hl : ∀ c, W 0 c=0)
   | succ I ih => rw [sum_range_succ, ih]; ring
 
 def reciprocalPrefix (N : ℕ) (x : ℕ → ℝ) (a c : ℕ) : ℝ :=
-  if a=0 ∨ c=0 then 0 else 1/(x (N-c)-x (a-1))
+  if a = 0 ∨ c = 0 then 0 else 1/(x (N-c)-x (a-1))
 
 /-- Clamp the coefficient for unused intervals. On every nonempty pair
 block it is already nonnegative. -/
@@ -42,33 +42,33 @@ theorem reciprocalPrefix_mixed_nonneg (N : ℕ) (x : ℕ → ℝ)
   have hab : a < b := by dsimp [b]; omega
   have hb : b < N := by dsimp [b]; omega
   have hd : 0 < x b-x a := sub_pos.mpr (hx a b hab hb)
-  by_cases ha : a=0
+  by_cases ha : a = 0
   · subst a
-    by_cases hc : c=0
+    by_cases hc : c = 0
     · subst c
       simp [mixed, reciprocalPrefix, b]
       exact one_div_nonneg.mpr hd.le
-    · have hbc : N-c=b+1 := by dsimp [b]; omega
+    · have hbc : N-c = b+1 := by dsimp [b]; omega
       have hb1 : b+1 < N := by omega
       have hq := hx b (b+1) (by omega) hb1
       have hle : x b-x 0 ≤ x (b+1)-x 0 := by linarith
-      simp [mixed, reciprocalPrefix, hc, hbc, ← show N-(c+1)=b from rfl]
+      simp [mixed, reciprocalPrefix, hc, hbc, ← show N-(c+1) = b from rfl]
       exact sub_nonneg.mpr (one_div_le_one_div_of_le hd hle)
   · have hp : 0 < x a-x (a-1) := sub_pos.mpr (hx (a-1) a (by omega) (by omega))
-    by_cases hc : c=0
+    by_cases hc : c = 0
     · subst c
       have hle : x b-x a ≤ x b-x (a-1) := by linarith
       simp [mixed, reciprocalPrefix, ha, b]
       exact sub_nonneg.mpr (one_div_le_one_div_of_le hd hle)
-    · have hbc : N-c=b+1 := by dsimp [b]; omega
+    · have hbc : N-c = b+1 := by dsimp [b]; omega
       have hb1 : b+1 < N := by omega
       have hq : 0 < x (b+1)-x b := sub_pos.mpr (hx b (b+1) (by omega) hb1)
       have h := reciprocal_mixed_nonneg (x b-x a) (x a-x (a-1)) (x (b+1)-x b) hd hp.le hq.le
-      have h1 : (x b-x a)+(x a-x (a-1))=x b-x (a-1) := by ring
-      have h2 : (x b-x a)+(x (b+1)-x b)=x (b+1)-x a := by ring
-      have h3 : (x b-x a)+(x a-x (a-1))+(x (b+1)-x b)=x (b+1)-x (a-1) := by ring
+      have h1 : (x b-x a)+(x a-x (a-1)) = x b-x (a-1) := by ring
+      have h2 : (x b-x a)+(x (b+1)-x b) = x (b+1)-x a := by ring
+      have h3 : (x b-x a)+(x a-x (a-1))+(x (b+1)-x b) = x (b+1)-x (a-1) := by ring
       rw [h3,h1,h2] at h
-      simpa [mixed, reciprocalPrefix, ha, hc, hbc, ← show N-(c+1)=b from rfl] using h
+      simpa [mixed, reciprocalPrefix, ha, hc, hbc, ← show N-(c+1) = b from rfl] using h
 
 theorem reciprocal_recover (N : ℕ) (x : ℕ → ℝ)
     (hx : ∀ i j, i < j → j < N → x i < x j)
@@ -84,18 +84,18 @@ theorem reciprocal_recover (N : ℕ) (x : ℕ → ℝ)
     have hc' := mem_range.mp hc
     exact max_eq_right (reciprocalPrefix_mixed_nonneg N x hx a c (by omega))
   rw [he, mixed_telescope _ (by intro c; simp [reciprocalPrefix]) (by intro a; simp [reciprocalPrefix])]
-  simp [reciprocalPrefix, show N-j≠0 by omega, show N-(N-j)=j by omega]
+  simp [reciprocalPrefix, show N-j≠0 by omega, show N-(N-j) = j by omega]
 
 theorem reciprocal_recover_full (N : ℕ) (x : ℕ → ℝ)
     (hx : ∀ i j, i < j → j < N → x i < x j)
     (i j : ℕ) (hij : i < j) (hj : j < N) :
     1/(x j-x i) = ∑ a ∈ range N, ∑ c ∈ range N,
-      if a≤i ∧ j<N-c then blockWeight N x a c else 0 := by
-  have ha : (range N).filter (fun a => a≤i) = range (i+1) := by
+      if a ≤ i ∧ j < N-c then blockWeight N x a c else 0 := by
+  have ha : (range N).filter (fun a => a ≤ i) = range (i+1) := by
     ext a
     simp
     omega
-  have hc : (range N).filter (fun c => j<N-c) = range (N-j) := by
+  have hc : (range N).filter (fun c => j < N-c) = range (N-j) := by
     ext c
     simp
     omega
@@ -103,40 +103,40 @@ theorem reciprocal_recover_full (N : ℕ) (x : ℕ → ℝ)
   apply sum_congr rfl
   intro a _
   rw [sum_filter]
-  by_cases h : a≤i
+  by_cases h : a ≤ i
   · simp [h]
   · simp [h]
 
 /-- Nonnegativity of the signed positive-increment sum on a contiguous block. -/
 theorem block_hinge_nonneg (N : ℕ) (u : ℕ → ℝ) (a c : ℕ) :
     0 ≤ ∑ i ∈ range N, ∑ j ∈ range N,
-      if i<j ∧ a≤i ∧ j<N-c then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0 := by
-  let K := fun i j : ℕ => if i<j then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0
+      if i < j ∧ a ≤ i ∧ j < N-c then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0 := by
+  let K := fun i j : ℕ => if i < j then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0
   let s := Ico a (N-c)
   have hs : s ⊆ range N := by
     intro i hi
     exact mem_range.mpr (lt_of_lt_of_le (mem_Ico.mp hi).2 (Nat.sub_le _ _))
   have he : (∑ i ∈ range N, ∑ j ∈ range N,
-      if i<j ∧ a≤i ∧ j<N-c then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0) =
+      if i < j ∧ a ≤ i ∧ j < N-c then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0) =
       ∑ i ∈ s, ∑ j ∈ s, K i j := by
     symm
     calc
       (∑ i ∈ s, ∑ j ∈ s, K i j) =
           ∑ i ∈ s, ∑ j ∈ range N,
-          if i<j ∧ a≤i ∧ j<N-c then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0 := by
+          if i < j ∧ a ≤ i ∧ j < N-c then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0 := by
         apply sum_congr rfl
         intro i hi
         have hi' := mem_Ico.mp hi
         calc
           (∑ j ∈ s, K i j) =
-              ∑ j ∈ s, if i<j ∧ a≤i ∧ j<N-c then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0 := by
+              ∑ j ∈ s, if i < j ∧ a ≤ i ∧ j < N-c then (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0 := by
             apply sum_congr rfl
             intro j hj
             simp [K, hi'.1, (mem_Ico.mp hj).2]
           _ = _ := by
             apply sum_subset hs
             intro j hj hjs
-            have hn : ¬(i<j ∧ a≤i ∧ j<N-c) := by
+            have hn : ¬(i < j ∧ a ≤ i ∧ j < N-c) := by
               intro h
               exact hjs (mem_Ico.mpr ⟨by omega,h.2.2⟩)
             simp [hn]
@@ -145,7 +145,7 @@ theorem block_hinge_nonneg (N : ℕ) (u : ℕ → ℝ) (a c : ℕ) :
         intro i hi his
         apply sum_eq_zero
         intro j hj
-        have hn : ¬(i<j ∧ a≤i ∧ j<N-c) := by
+        have hn : ¬(i < j ∧ a ≤ i ∧ j < N-c) := by
           intro h
           exact his (mem_Ico.mpr ⟨h.2.1,by omega⟩)
         simp [hn]
@@ -165,10 +165,10 @@ theorem block_hinge_nonneg (N : ℕ) (u : ℕ → ℝ) (a c : ℕ) :
     apply sum_congr rfl
     intro j hj
     simp only [K, upperKernel, v, Fin.lt_def]
-    have hpow : (-1:ℝ)^((a+i)+(a+j)+1)=(-1:ℝ)^(i+j+1) := by
-      rw [show (a+i)+(a+j)+1=i+j+1+2*a by omega,pow_add,pow_mul]
+    have hpow : (-1:ℝ)^((a+i)+(a+j)+1) = (-1:ℝ)^(i+j+1) := by
+      rw [show (a+i)+(a+j)+1 = i+j+1+2*a by omega,pow_add,pow_mul]
       norm_num
-    by_cases hij : i<j
+    by_cases hij : i < j
     · simp [hij,hpow]
     · simp [hij]
   rw [hsum]
@@ -199,42 +199,42 @@ finite ordered configuration. -/
 theorem reciprocal_hinge_nonneg (N : ℕ) (x u : ℕ → ℝ)
     (hx : ∀ i j, i < j → j < N → x i < x j) :
     0 ≤ ∑ i ∈ range N, ∑ j ∈ range N,
-      if i<j then (-1:ℝ)^(i+j+1)*(1/(x j-x i))*posDiff (u i) (u j) else 0 := by
-  let K := fun i j a c : ℕ => if i<j ∧ a≤i ∧ j<N-c then
+      if i < j then (-1:ℝ)^(i+j+1)*(1/(x j-x i))*posDiff (u i) (u j) else 0 := by
+  let K := fun i j a c : ℕ => if i < j ∧ a ≤ i ∧ j < N-c then
     (-1:ℝ)^(i+j+1)*posDiff (u i) (u j) else 0
   have he : (∑ i ∈ range N, ∑ j ∈ range N,
-      if i<j then (-1:ℝ)^(i+j+1)*(1/(x j-x i))*posDiff (u i) (u j) else 0) =
+      if i < j then (-1:ℝ)^(i+j+1)*(1/(x j-x i))*posDiff (u i) (u j) else 0) =
       ∑ i ∈ range N, ∑ j ∈ range N, ∑ a ∈ range N, ∑ c ∈ range N,
       blockWeight N x a c * K i j a c := by
     apply sum_congr rfl
     intro i hi
     apply sum_congr rfl
     intro j hj
-    by_cases hij : i<j
+    by_cases hij : i < j
     · rw [if_pos hij, reciprocal_recover_full N x hx i j hij (mem_range.mp hj)]
       calc
         _ = (∑ a ∈ range N, ∑ c ∈ range N,
-            if a≤i ∧ j<N-c then blockWeight N x a c else 0) *
+            if a ≤ i ∧ j < N-c then blockWeight N x a c else 0) *
             ((-1:ℝ)^(i+j+1)*posDiff (u i) (u j)) := by ring
         _ = ∑ a ∈ range N, ∑ c ∈ range N,
-            (if a≤i ∧ j<N-c then blockWeight N x a c else 0) *
+            (if a ≤ i ∧ j < N-c then blockWeight N x a c else 0) *
             ((-1:ℝ)^(i+j+1)*posDiff (u i) (u j)) := by simp_rw [sum_mul]
         _ = _ := by
           apply sum_congr rfl
           intro a _
           apply sum_congr rfl
           intro c _
-          by_cases h : a≤i ∧ j<N-c <;> simp [K,hij,h]
+          by_cases h : a ≤ i ∧ j < N-c <;> simp [K,hij,h]
     · simp [K,hij]
   rw [he, sum4_swap]
   apply sum_nonneg
   intro a _
   apply sum_nonneg
   intro c _
-  rw [← mul_sum]
   have h : (∑ i ∈ range N, ∑ j ∈ range N, blockWeight N x a c * K i j a c) =
       blockWeight N x a c * (∑ i ∈ range N, ∑ j ∈ range N, K i j a c) := by
     simp_rw [mul_sum]
+  rw [h]
   exact mul_nonneg (blockWeight_nonneg N x a c) (block_hinge_nonneg N u a c)
 
 end

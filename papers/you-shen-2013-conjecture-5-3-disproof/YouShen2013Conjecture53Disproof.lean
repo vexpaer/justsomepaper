@@ -110,6 +110,25 @@ def HasSSSDWalks {n : ℕ} (D : Fin n → Fin n → Bool)
     ∃ w₁ w₂ : ValidWalk D u v k,
       w₁.sign s ≠ w₂.sign s
 
+instance instDecidableIsValidSigning {n : ℕ} {D : Fin n → Fin n → Bool}
+    (s : Signing D) : Decidable (IsValidSigning s) := by
+  unfold IsValidSigning
+  infer_instance
+
+instance instDecidableHasEssDiffWalks {n : ℕ} (D : Fin n → Fin n → Bool) (k : ℕ) :
+    Decidable (HasEssDiffWalks D k) := by
+  unfold HasEssDiffWalks
+  infer_instance
+
+instance instDecidableHasSSSDWalks {n : ℕ} (D : Fin n → Fin n → Bool)
+    (s : Signing D) (k : ℕ) : Decidable (HasSSSDWalks D s k) := by
+  unfold HasSSSDWalks
+  infer_instance
+
+instance instDecidableExistsSigningSSSD {n : ℕ} (D : Fin n → Fin n → Bool) (k : ℕ) :
+    Decidable (∃ s : Signing D, IsValidSigning s ∧ HasSSSDWalks D s k) := by
+  apply Fintype.decidableExistsFintype
+
 /-- The least length at which every pair has essentially different walks. -/
 noncomputable def exp2 {n : ℕ} (D : Fin n → Fin n → Bool) : ℕ :=
   sInf {k : ℕ | 0 < k ∧ HasEssDiffWalks D k}

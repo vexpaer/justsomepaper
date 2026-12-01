@@ -337,8 +337,12 @@ lemma vertices_val_mod_eq {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
     have ih' := ih (by omega)
     have hcast : (⟨m, by omega⟩ : Fin (k + 1)) = i₀.castSucc := rfl
     have hsucc : (⟨m + 1, hm⟩ : Fin (k + 1)) = i₀.succ := rfl
+    have hcast_val : i₀.castSucc.val = m := rfl
+    have hsucc_val : i₀.succ.val = m + 1 := by simp [i₀]
     rw [hcast] at ih'
+    simp only [hcast_val] at ih'
     rw [hsucc]
+    simp only [hsucc_val]
     rcases walk_step_cases w i₀ with heq | hstep
     · have hfilt : (Finset.univ.filter fun i : Fin k =>
           i.val < m + 1 ∧ w.vertices i.succ ≠ w.vertices i.castSucc) =
@@ -348,11 +352,13 @@ lemma vertices_val_mod_eq {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]
         constructor
         · rintro ⟨hlt, hne⟩
-          refine ⟨?_, hne⟩
-          by_contra hge
-          have hval : i.val = m := by omega
-          have hi : i = i₀ := Fin.ext (by simpa [i₀] using hval)
-          exact hne (hi ▸ heq)
+          by_cases hlt' : i.val < m
+          · exact ⟨hlt', hne⟩
+          · have hval : i.val = m := by omega
+            have hi : i = i₀ := Fin.ext (by simpa [i₀] using hval)
+            have heq' : w.vertices i.succ = w.vertices i.castSucc := by
+              simpa [hi] using heq
+            exact False.elim (hne heq')
         · rintro ⟨hlt, hne⟩
           exact ⟨by omega, hne⟩
       rw [hfilt, heq]
@@ -366,11 +372,13 @@ lemma vertices_val_mod_eq {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
           simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           constructor
           · rintro ⟨hlt, hne⟩
-            refine ⟨?_, hne⟩
-            by_contra hge
-            have hval : i.val = m := by omega
-          have hi : i = i₀ := Fin.ext (by simpa [i₀] using hval)
-            exact hne (hi ▸ heq)
+            by_cases hlt' : i.val < m
+            · exact ⟨hlt', hne⟩
+            · have hval : i.val = m := by omega
+              have hi : i = i₀ := Fin.ext (by simpa [i₀] using hval)
+              have heq' : w.vertices i.succ = w.vertices i.castSucc := by
+                simpa [hi] using heq
+              exact False.elim (hne heq')
           · rintro ⟨hlt, hne⟩
             exact ⟨by omega, hne⟩
         rw [hfilt, heq]
@@ -387,12 +395,10 @@ lemma vertices_val_mod_eq {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
             · exact Or.inr ⟨hlt', hne⟩
             · have hval : i.val = m := by omega
               exact Or.inl (Fin.ext (by simpa [i₀] using hval))
-          · intro hmem
-            rcases Finset.mem_insert.mp hmem with hmem | hmem
-            · have hi : i = i₀ := hmem
-              subst i
+          · rintro (hi | hi)
+            · subst i
               exact ⟨by simp [i₀], heq⟩
-            · exact ⟨by omega, hmem.2⟩
+            · exact ⟨by omega, hi.2⟩
         have hnotmem : i₀ ∉ Finset.univ.filter (fun i : Fin k =>
             i.val < m ∧ w.vertices i.succ ≠ w.vertices i.castSucc) := by
           simp [i₀]
@@ -423,10 +429,13 @@ lemma walk_all_loops_of_card_zero {n : ℕ} (hn : 0 < n) {u v : Fin n} {k : ℕ}
       i.val < j.val ∧ w.vertices i.succ ≠ w.vertices i.castSucc) = ∅ := by
     ext i
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty]
-    rintro ⟨_, hne⟩
-    have hmem : i ∈ cycleSteps w := by simp [cycleSteps, hne]
-    rw [hempty] at hmem
-    exact Finset.notMem_empty i hmem
+    constructor
+    · rintro ⟨_, hne⟩
+      have hmem : i ∈ cycleSteps w := by simp [cycleSteps, hne]
+      rw [hempty] at hmem
+      exact Finset.notMem_empty i hmem
+    · intro hfalse
+      exact False.elim hfalse
   rw [hsub, Finset.card_empty, add_zero, Nat.mod_eq_of_lt u.isLt] at hv
   exact Fin.ext hv
 

@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**50 research paper directories · [9 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**51 research paper directories · [9 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -34,6 +34,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Release | Lean verification |
 | --- | --- | --- | --- |
+| [Barry–Kevrekidis collinear vortex equilibria](papers/barry-kevrekidis-collinear-vortices/) | Claimed all-N existence, uniqueness and reflection symmetry (Conjecture 4.5); Conjecture 4.6 partial only | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v1.0.0) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/barry-kevrekidis-collinear-vortices-lean.yml) — algebraic core only; actual real analytic proof incomplete |
 | [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Sharp inequality for arbitrary countable phase-invariant single-mode mixtures; general F19 remains open | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/f19-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml) — explicit planar series inequality; operator identification remains in the manuscript |
 | [O13 — Entanglement-depth speed frontier for complete quantum battery charging](papers/o13-battery-entanglement-depth/) | First publicly checkable self-contained proof and Lean 4 formalization of official O13 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/o13-battery-entanglement-depth-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/o13-battery-entanglement-depth-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/o13-battery-entanglement-depth-lean.yml) |
 | [A37 — Geometric Carleman convergence in the Siegel domain](papers/a37-carleman-siegel-convergence/) | Claimed complete proof of general coupled Siegel convergence, with a dimension-free geometric bound and logarithmic truncation order | [v2.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/a37-carleman-siegel-convergence-v2.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/a37-carleman-siegel-convergence-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/a37-carleman-siegel-convergence-lean.yml) — [126 theorem axiom checks passed](https://github.com/vexpaer/justsomepaper/actions/runs/46240335601); original-coordinate error, uniform convergence, logarithmic order, and canonical supremum limit; catalogue badge pending |

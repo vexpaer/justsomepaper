@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\per}{\operatorname{per}}
+
+\title{An Infinite Family of Counterexamples to Conjecture~3.1 of\\
+Brualdi, Cao, and Goldwasser on Permutation Forcing $(0, 1)$-Matrices:\\
+Complete Proof and Zero-\texttt{sorry} Pure Lean~4 Formalization}
+\author{Autonomous Mathematical Research Report (Lean Formal Verification Research Project)}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~3.1 of Richard~A.~Brualdi, Lei~Cao, and John~L.~Goldwasser,
+\emph{Permutation forcing $(0, 1)$-matrices},
+\emph{Australasian Journal of Combinatorics}, Vol.~95(2), June~2026, pp.~201--213
+(\href{https://ajc.maths.uq.edu.au/v95.p201}{ajc.maths.uq.edu.au/v95.p201};
+\href{https://ajc.maths.uq.edu.au/download/95/ajc_v95_p201.pdf}{PDF}), Section~3 (Coda, p.~212).
+Conjecture~3.1 asserts that whenever $4 < k \le n$, every $n \times n$ $12\cdots k$-permutation forcing $(0,1)$-matrix with fewer than
+\[
+g(n, k) := n(k - 2) - \left\lfloor \frac{k^2 - 8}{4} \right\rfloor
+\]
+zeros is partly decomposable.
+We construct an explicit infinite family of $n \times n$ $(0,1)$-matrices $M(n, k)$ for \emph{every} pair of integers $(n, k)$ satisfying $5 \le k \le n - 2$ and prove that each $M(n, k)$ has nonzero permanent, is $12\cdots k$-permutation forcing, is \emph{fully indecomposable}, and contains exactly
+\[
+Z(n, k) = g(n, k) - \left\lfloor \frac{k - 3}{2} \right\rfloor < g(n, k)
+\]
+zeros. Thus Conjecture~3.1 fails for every $(n, k)$ with $5 \le k \le n - 2$, with a deficit $\lfloor (k - 3)/2 \rfloor$ that grows unboundedly with $k$.
+Moreover, for $k = 5$ and every $n \ge 7$, our fully indecomposable matrix $M(n, 5)$ attains the exact Conjecture~1.2 bound $f(n, 5) = 3n - 5 = g(n, 5) - 1$, showing that the inductive strategy proposed in Section~3 of Brualdi--Cao--Goldwasser cannot exclude fully indecomposable matrices at $f(n, k)$.
+The entire disproof is formally verified in pure Lean~4 (v4.36.0) with zero \texttt{sorry}, zero warnings, no Mathlib dependency, and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), accompanied by an independent Python verification script.
+\end{abstract}
+
+\section{Problem Statement and Literature Location}
+
+Let $A$ be an $n \times n$ $(0,1)$-matrix with nonzero permanent ($\per(A) > 0$), and let $2 \le k \le n$.
+A permutation matrix $P \le A$ (entrywise inequality), corresponding to a permutation $\pi \in S_n$ with $A_{i, \pi(i)} = 1$ for all $i$, \emph{contains a $12\cdots k$-pattern} if there exist indices $i_1 < i_2 < \cdots < i_k$ such that $\pi(i_1) < \pi(i_2) < \cdots < \pi(i_k)$.
+Following Richard~A.~Brualdi, Lei~Cao, and John~L.~Goldwasser,
+\emph{Permutation forcing $(0, 1)$-matrices},
+\emph{Australasian Journal of Combinatorics}, Vol.~95(2), June~2026, pp.~201--213
+(\href{https://ajc.maths.uq.edu.au/v95.p201}{landing page};
+\href{https://ajc.maths.uq.edu.au/download/95/ajc_v95_p201.pdf}{PDF}):
+\begin{itemize}[nosep]
+\item $A$ is \emph{$12\cdots k$-permutation forcing} if $\per(A) > 0$ and every permutation matrix $P \le A$ contains a $12\cdots k$-pattern.
+\item $A$ is \emph{partly decomposable} if it contains an $r \times (n - r)$ zero submatrix for some $1 \le r \le n - 1$; otherwise $A$ is \emph{fully indecomposable}.
+\end{itemize}
+
+Brualdi, Cao, and Goldwasser define two zero-count thresholds (pp.~203, 205):
+\[
+f(n, k) := n(k - 2) - \frac{k(k - 3)}{2}, \qquad
+g(n, k) := n(k - 2) - \left\lfloor \frac{k^2 - 8}{4} \right\rfloor.
+\]
+They conjecture that every $n \times n$ $12\cdots k$-permutation forcing $(0,1)$-matrix with nonzero permanent has at least $f(n, k)$ zeros (Conjecture~1.2, p.~203), prove it for $k = n - 1$ (Theorem~2.3, p.~207), and propose the following stronger conjecture for fully indecomposable matrices as an inductive route to Conjecture~1.2 (Section~3, Coda, p.~212):
+\begin{quote}
+\textbf{Conjecture 3.1 (Brualdi--Cao--Goldwasser, 2026, p.~212).}
+\emph{If $4 < k \le n$ and $A$ is an $n \times n$ $12\cdots k$-permutation forcing $(0,1)$-matrix with fewer than $g(n, k)$ $0$'s, then $A$ is partly decomposable.}
+\end{quote}
+
+\section{Main Results}
+
+\begin{theorem}[Disproof of Conjecture~3.1; Lean: \texttt{disproof\_brualdi\_cao\_goldwasser\_conjecture\_3\_1}]\label{thm:main}
+For every pair of integers $(n, k)$ with $5 \le k$ and $k + 2 \le n$, there exists an $n \times n$ $(0,1)$-matrix $A = M(n, k)$ such that:
+\begin{enumerate}[nosep]
+\item $A$ has nonzero permanent and is $12\cdots k$-permutation forcing;
+\item $A$ is fully indecomposable; and
+\item the number of $0$'s in $A$ is exactly
+\[
+Z(n, k) = g(n, k) - \left\lfloor \frac{k - 3}{2} \right\rfloor < g(n, k).
+\]
+\end{enumerate}
+In particular, Conjecture~3.1 is false for every $(n, k)$ with $5 \le k \le n - 2$, and the gap $g(n, k) - Z(n, k) = \lfloor (k - 3)/2 \rfloor$ diverges as $k \to \infty$.
+\end{theorem}
+
+\begin{corollary}[Sharpness at $k = 5$; Lean: \texttt{counterexample\_k5\_attains\_fBound}]\label{cor:k5}
+For every integer $n \ge 7$, the fully indecomposable $12345$-permutation forcing matrix $M(n, 5)$ has exactly
+\[
+Z(n, 5) = 3n - 5 = f(n, 5) < 3n - 4 = g(n, 5)
+\]
+zeros.
+\end{corollary}
+
+\begin{remark}[Sharpness of the Range $n \ge k + 2$]
+The condition $n \ge k + 2$ in Theorem~\ref{thm:main} is sharp with respect to the boundary cases: for $n = k$, Theorem~1.5 of Brualdi--Cao--Goldwasser shows that no $12\cdots n$-permutation forcing matrix is fully indecomposable; for $n = k + 1$, Theorem~2.2 shows that every fully indecomposable $12\cdots(n-1)$-permutation forcing matrix ($n \ge 6$) has strictly more than $f(n, n-1)$ zeros, and exhaustive CP-SAT verification confirms that the minimum number of zeros among fully indecomposable matrices equals $g(6, 5) = 14$ at $(n, k) = (6, 5)$ and $g(7, 6) = 21$ at $(n, k) = (7, 6)$.
+\end{remark}
+
+\section{Construction and Complete Proof}
+
+Fix integers $k \ge 5$ and $n \ge k + 2$. Set
+\[
+m := \left\lfloor \frac{k}{2} \right\rfloor \ge 2, \qquad
+b := \left\lfloor \frac{k - 1}{2} \right\rfloor \ge 2, \qquad
+c := n - k \ge 2,
+\]
+so that $m + b = k - 1$ and $n - b = c + m + 1$.
+Index rows and columns by $\{0, 1, \dots, n - 1\}$ and partition the rows into three bands:
+\begin{itemize}[nosep]
+\item \textbf{Top band} ($i \in \{0, 1\}$, $2$ rows): $M_{i, j} = 1 \iff j < n - b$.
+\item \textbf{Middle band} ($i = 2 + t$, $0 \le t < m$, $m$ rows): $M_{2 + t, j} = 1 \iff j \in \{c + t,\, c + t + 1\}$.
+\item \textbf{Bottom band} ($i = m + 2 + u$, $0 \le u < c + b - 1$, $r := c + b - 1$ rows):
+  \begin{itemize}[nosep]
+  \item For $j < n - b$: $M_{m + 2 + u, j} = 1$.
+  \item For $j = n - b$: $M_{m + 2 + u, n - b} = 1 \iff u \le c - 1$.
+  \item For $j = n - b + v$ ($1 \le v < b$): $M_{m + 2 + u, n - b + v} = 1 \iff u \in \{c - 1 + v - 1,\, c - 1 + v\}$.
+  \end{itemize}
+\end{itemize}
+
+For example, the smallest counterexample $M(7, 5)$ ($m = 2, b = 2, c = 2$, $16$ zeros $< 17 = g(7, 5)$) is:
+\[
+M(7, 5) =
+\begin{pmatrix}
+1 & 1 & 1 & 1 & 1 & 0 & 0 \\
+1 & 1 & 1 & 1 & 1 & 0 & 0 \\
+0 & 0 & 1 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & 1 & 0 & 0 \\
+1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+1 & 1 & 1 & 1 & 1 & 0 & 1
+\end{pmatrix}.
+\]
+
+We verify all four properties of $M(n, k)$ in turn.
+
+\subsection{Step 1: Nonzero Permanent (Lean: \texttt{counterexample\_nonzero\_permanent})}
+
+Define $\pi_0 : \{0, \dots, n - 1\} \to \{0, \dots, n - 1\}$ explicitly by
+\[
+\pi_0(i) =
+\begin{cases}
+i & \text{if } i \in \{0, 1\}, \\
+c + (i - 2) & \text{if } 2 \le i < m + 2, \\
+2 + (i - (m + 2)) & \text{if } m + 2 \le i < m + c, \\
+c + m & \text{if } i = m + c, \\
+(n - b) + (i - (m + c + 1)) & \text{if } m + c + 1 \le i < n.
+\end{cases}
+\]
+The five image intervals are $\{0, 1\}$, $\{c, \dots, c + m - 1\}$, $\{2, \dots, c - 1\}$, $\{c + m\}$, and $\{n - b, \dots, n - 1\}$, which partition $\{0, \dots, n - 1\}$, so $\pi_0 \in S_n$.
+Direct inspection on each interval confirms $M_{i, \pi_0(i)} = 1$ for all $i \in \{0, \dots, n - 1\}$. Hence $\per(M(n, k)) \ge 1$.
+
+\subsection{Step 2: $12\cdots k$-Permutation Forcing (Lean: \texttt{counterexample\_perm\_forcing})}
+
+Let $\pi \in S_n$ be any permutation with $M_{i, \pi(i)} = 1$ for all $i$.
+\begin{enumerate}[nosep]
+\item \textbf{Middle band ($m$ elements):} For each $0 \le t < m$, $M_{2 + t, \pi(2 + t)} = 1$ forces $\pi(2 + t) \in \{c + t, c + t + 1\}$. Since $\pi(2 + t) \neq \pi(2 + t + 1)$, we have $\pi(2 + t) \le c + t + 1$ and $\pi(2 + t + 1) \ge c + t + 1$, whence $\pi(2 + t) < \pi(2 + t + 1)$ for all $0 \le t < m - 1$. Thus
+\[
+c \le \pi(2) < \pi(3) < \cdots < \pi(m + 1) \le c + m = n - b - 1 < n - b.
+\]
+\item \textbf{Bottom-right $b$ columns ($b$ elements):} For each $0 \le v < b$, set $q_v := \pi^{-1}(n - b + v)$. Since columns $n - b + v$ contain only $0$'s in the top and middle bands, $q_v \ge m + 2$; write $u_v := q_v - (m + 2)$. By definition of $M$, $u_0 \le c - 1$ and $u_v \in \{c - 1 + v - 1,\, c - 1 + v\}$ for $1 \le v < b$. Since $q_v \neq q_{v+1}$, induction on $v$ yields $u_0 < u_1 < \cdots < u_{b-1}$, hence
+\[
+m + 2 \le q_0 < q_1 < \cdots < q_{b-1} < n, \qquad \pi(q_v) = n - b + v.
+\]
+\item \textbf{Top band ($1$ element):} Consider the $c$ columns $\{0, 1, \dots, c - 1\}$. None of the rows $\pi^{-1}(0), \dots, \pi^{-1}(c - 1)$ can lie in the middle band (whose $1$'s all lie in columns $\ge c$). If none of them lay in the top band $\{0, 1\}$, then all $c$ of them would lie in the bottom band $\{m + 2, \dots, n - 1\}$ and would be disjoint from $\{q_0, \dots, q_{b-1}\}$ (since $\pi(q_v) \ge n - b > c - 1$). This would place $c + b$ distinct rows inside the bottom band of size $r = c + b - 1$, a contradiction by the pigeonhole principle. Hence there exists $r_0 \in \{0, 1\}$ with $\pi(r_0) < c$.
+\end{enumerate}
+Concatenating the row indices $r_0 < 2 < 3 < \cdots < m + 1 < q_0 < \cdots < q_{b-1}$ gives $1 + m + b = k$ strictly increasing rows with strictly increasing column values $\pi(r_0) < c \le \pi(2) < \cdots < \pi(m + 1) < n - b = \pi(q_0) < \cdots < \pi(q_{b-1})$. Thus $M(n, k)$ is $12\cdots k$-permutation forcing.
+
+\subsection{Step 3: Full Indecomposability (Lean: \texttt{counterexample\_fully\_indecomposable})}
+
+We first note a general bidiagonal expansion fact (\texttt{countUpTo\_bidiag\_ge}): if $S \subseteq \{0, \dots, \ell - 1\}$ is nonempty, then $|S \cup (S + 1)| \ge |S| + 1$ (since $S \subseteq S \cup (S + 1)$ and $\max(S) + 1 \in (S + 1) \setminus S$).
+
+Now suppose for contradiction that $R, C \subseteq \{0, \dots, n - 1\}$ are nonempty subsets with $|R| + |C| = n$ and $M_{i, j} = 0$ for all $(i, j) \in R \times C$.
+\begin{itemize}[nosep]
+\item \textbf{Case 1 ($R \subseteq \{2, \dots, m + 1\}$):} Let $S = \{t \in \{0, \dots, m - 1\} : 2 + t \in R\} \neq \emptyset$. Every column $c + j$ with $j \in S \cup (S + 1)$ contains a $1$ in some row of $R$, so $C$ is disjoint from $\{c + j : j \in S \cup (S + 1)\}$. Hence
+\[
+|C| \le n - |S \cup (S + 1)| \le n - (|S| + 1) = n - |R| - 1,
+\]
+contradicting $|R| + |C| = n$.
+\item \textbf{Case 2 ($R \not\subseteq \{2, \dots, m + 1\}$):} Pick $i_0 \in R$ in the top or bottom band. Because row $i_0$ has all $1$'s in columns $\{0, \dots, n - b - 1\}$, we must have $C \subseteq \{n - b, \dots, n - 1\}$.
+  \begin{itemize}[nosep]
+  \item \emph{Subcase 2a ($n - b \in C$):} Column $n - b$ has $1$'s in all $c$ bottom rows $m + 2 + u$ ($0 \le u < c$), and each additional column $n - b + 1 + v \in C$ ($0 \le v < b - 1$) has a $1$ in bottom row $m + 2 + c + v$. Since these rows are all distinct and disjoint from $R$,
+  \[
+  |R| \le n - \bigl(c + (|C| - 1)\bigr) = n - |C| - (c - 1) \le n - |C| - 1,
+  \]
+  contradicting $|R| + |C| = n$ (as $c \ge 2$).
+  \item \emph{Subcase 2b ($n - b \notin C$):} Let $S = \{v \in \{0, \dots, b - 2\} : n - b + 1 + v \in C\} \neq \emptyset$. Every bottom row $m + 2 + (c - 1) + w$ with $w \in S \cup (S + 1)$ contains a $1$ in some column of $C$, hence cannot belong to $R$. By bidiagonal expansion,
+  \[
+  |R| \le n - |S \cup (S + 1)| \le n - (|S| + 1) = n - |C| - 1,
+  \]
+  again contradicting $|R| + |C| = n$.
+  \end{itemize}
+\end{itemize}
+Therefore $M(n, k)$ is fully indecomposable.
+
+\subsection{Step 4: Exact Zero Count (Lean: \texttt{counterexample\_numZeros})}
+
+Summing the number of $0$'s row by row across the bands of $M(n, k)$:
+\begin{itemize}[nosep]
+\item Top band ($2$ rows): $b$ zeros per row $\implies 2b$ zeros.
+\item Middle band ($m$ rows): $n - 2$ zeros per row $\implies m(n - 2)$ zeros.
+\item Bottom band ($c + b - 1$ rows):
+  \begin{itemize}[nosep]
+  \item $u \in \{0, \dots, c - 2\}$ ($c - 1$ rows): $b - 1$ zeros per row $\implies (c - 1)(b - 1)$ zeros;
+  \item $u \in \{c - 1, \dots, c + b - 3\}$ ($b - 1$ rows): $b - 2$ zeros per row $\implies (b - 1)(b - 2)$ zeros;
+  \item $u = c + b - 2$ ($1$ row): $b - 1$ zeros.
+  \end{itemize}
+\end{itemize}
+Using $m + b = k - 1$ and $c = n - k$, the total number of zeros simplifies to:
+\[
+Z(n, k) = 2b + m(n - 2) + (c - 1)(b - 1) + (b - 1)(b - 2) + (b - 1) = n(k - 2) - (bm + k - 4).
+\]
+Splitting by parity of $k$:
+\begin{itemize}[nosep]
+\item If $k = 2t$ ($t \ge 3$), then $m = t$, $b = t - 1$, $\lfloor (k^2 - 8)/4 \rfloor = t^2 - 2$, and $bm + k - 4 = t^2 + t - 4 = (t^2 - 2) + (t - 2)$, so $Z(n, k) + \lfloor (k - 3)/2 \rfloor = g(n, k)$.
+\item If $k = 2t + 1$ ($t \ge 2$), then $m = b = t$, $\lfloor (k^2 - 8)/4 \rfloor = t^2 + t - 2$, and $bm + k - 4 = t^2 + 2t - 3 = (t^2 + t - 2) + (t - 1)$, so $Z(n, k) + \lfloor (k - 3)/2 \rfloor = g(n, k)$.
+\end{itemize}
+Since $k \ge 5$, $\lfloor (k - 3)/2 \rfloor \ge 1$, so $Z(n, k) < g(n, k)$. At $k = 5$, $g(n, 5) = 3n - 4$ and $\lfloor (5 - 3)/2 \rfloor = 1$, giving $Z(n, 5) = 3n - 5 = f(n, 5)$ for all $n \ge 7$. This completes the proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:k5}. \qed
+
+\section{Lean 4 Formalization and Verification Summary}
+
+\begin{itemize}[nosep]
+\item \textbf{Lean \& Mathlib Version:} Lean \texttt{v4.36.0} (\texttt{leanprover/lean4:v4.36.0}), Lake \texttt{5.0.0-src+611c117}. \textbf{No Mathlib dependency} (100\% pure core Lean~4).
+\item \textbf{File:} \texttt{PermutationForcingCounterexample.lean} (self-contained, 1,380 lines).
+\item \textbf{Build Status:} \texttt{lake build} succeeded with exit code~0, zero errors, zero warnings, and zero \texttt{sorry}.
+\item \textbf{Axiom Audit:} \texttt{\#print axioms} verified that every main theorem depends strictly on the standard Lean~4 axioms \texttt{[propext, Classical.choice, Quot.sound]} (with \texttt{counterexample\_nonzero\_permanent} depending only on \texttt{[propext, Quot.sound]}): no custom axioms, no \texttt{sorryAx}, no \texttt{native\_decide}.
+\item \textbf{Formalized Theorems (100\% of the paper):}
+  \begin{enumerate}[nosep]
+  \item \texttt{PermutationForcingCounterexample.disproof\_brualdi\_cao\_goldwasser\_conjecture\_3\_1} (Theorem~\ref{thm:main})
+  \item \texttt{PermutationForcingCounterexample.counterexample\_k5\_attains\_fBound} (Corollary~\ref{cor:k5})
+  \item Component theorems: \texttt{counterexample\_nonzero\_permanent}, \texttt{counterexample\_perm\_forcing}, \texttt{counterexample\_fully\_indecomposable}, \texttt{counterexample\_numZeros}.
+  \end{enumerate}
+\item \textbf{Unformalized Parts:} None (100\% of the main theorem, corollary, and all supporting lemmas are machine-checked).
+\end{itemize}
+
+\section{Independent Computational Verification}
+
+The companion script \texttt{verify\_brualdi\_conjecture31.py} (standard Python~3, zero third-party dependencies) independently verifies:
+\begin{enumerate}[nosep]
+\item Exhaustive verification over all $n!$ permutations and all $r \times (n - r)$ submatrices for every $(n, k)$ with $5 \le k \le n - 2$ and $n \le 9$: $(7, 5)$, $(8, 5)$, $(8, 6)$, $(9, 5)$, $(9, 6)$, and $(9, 7)$, confirming nonzero permanent, $12\cdots k$-permutation forcing, full indecomposability, and exact zero count $g(n, k) - \lfloor (k - 3)/2 \rfloor$.
+\item Direct matrix construction, witness-permutation check, and exact zero-count verification across all $559$ pairs with $5 \le k \le 30$ and $k + 2 \le n \le 40$.
+\end{enumerate}
+Running \texttt{python3 verify\_brualdi\_conjecture31.py} exits with code~0 and prints \texttt{ALL VERIFICATIONS PASSED.}
+
+\section{Literature Search Scope and AI Tool Disclosure}
+
+\subsection{Literature and Prior-Art Search Scope}
+Prior to selecting and solving this conjecture (checked 30 November 2026), we searched:
+\begin{itemize}[nosep]
+\item \textbf{Journal and arXiv:} Verified the published paper \emph{Permutation forcing $(0, 1)$-matrices} by Richard~A.~Brualdi, Lei~Cao, and John~L.~Goldwasser in \emph{Australasian Journal of Combinatorics}, Vol.~95(2), June~2026, pp.~201--213 (\href{https://ajc.maths.uq.edu.au/v95.p201}{ajc.maths.uq.edu.au/v95.p201}), and searched Google Scholar / web / arXiv for any subsequent paper, preprint, or erratum addressing Conjecture~3.1 or Conjecture~1.2.
+\item \textbf{Direct GitHub Search API and formal-math repositories:} Queried the GitHub Search API directly (\texttt{api.github.com/search/issues}) and Google Search across \texttt{the-omega-institute/trureturing}, \texttt{lefttosolve2/open-math-agents}, \texttt{Heman10x-NGU/solved-conjectures-H}, \texttt{google-deepmind/formal-conjectures}, and \texttt{vexpaer/justsomepaper} using author surnames (\texttt{Brualdi}, \texttt{Goldwasser}) and distinctive keywords (\texttt{"permutation forcing"}, \texttt{"Conjecture 3.1"}, \texttt{"fully indecomposable" "permutation forcing"}, \texttt{"partly decomposable" "permutation forcing"}, \texttt{"123-avoiding"}).
+\end{itemize}
+No prior proof, disproof, counterexample, Lean formalization, or preregistration of Brualdi--Cao--Goldwasser Conjecture~3.1 was found in any of these sources.
+
+\subsection{AI Tools Used}
+This work was carried out autonomously by Gemini (Google) in task mode, using web search, PDF inspection, and direct GitHub Search API queries for literature screening, Python~3 (including OR-Tools CP-SAT during initial small-$n$ exploration and a zero-dependency Python~3 script for independent verification), and the Lean~4.36.0 compiler (\texttt{lake build}) to machine-check the complete infinite-family disproof.
+
+\end{document}

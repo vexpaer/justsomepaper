@@ -1,0 +1,3 @@
+import PermutationForcingCounterexample
+#print axioms PermutationForcingCounterexample.disproof_brualdi_cao_goldwasser_conjecture_3_1
+#print axioms PermutationForcingCounterexample.counterexample_k5_attains_fBound

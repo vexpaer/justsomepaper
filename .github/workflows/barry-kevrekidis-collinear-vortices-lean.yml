@@ -56,6 +56,23 @@ jobs:
                   assert actual <= allowed, (full, actual - allowed)
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
+          lake build CauchyFractions
+          printf 'import CauchyFractions\n#print axioms BarryKevrekidis.Spectral.rootPolynomial_degree\n#print axioms BarryKevrekidis.Spectral.rootPolynomial_eval_ne_zero\n#print axioms BarryKevrekidis.Spectral.poleResidue_derivative_formula\n#print axioms BarryKevrekidis.Spectral.partialFraction\n#print axioms BarryKevrekidis.Spectral.pole_sum_hasDerivAt\n#print axioms BarryKevrekidis.Spectral.partialFraction_derivative\n#print axioms BarryKevrekidis.Spectral.rootPolynomial_sub_degree\n#print axioms BarryKevrekidis.Spectral.odd_root_partialFraction\n#print axioms BarryKevrekidis.Spectral.even_root_partialFraction\n#print axioms BarryKevrekidis.Spectral.cauchy_offdiag_zero\n#print axioms BarryKevrekidis.Spectral.cauchy_columns_orthonormal\n' | lake env lean --stdin | tee fractions-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('fractions-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          names = ["rootPolynomial_degree","rootPolynomial_eval_ne_zero","poleResidue_derivative_formula","partialFraction","pole_sum_hasDerivAt","partialFraction_derivative","rootPolynomial_sub_degree","odd_root_partialFraction","even_root_partialFraction","cauchy_offdiag_zero","cauchy_columns_orthonormal"]
+          for name in names:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print(f"CAUCHY FRACTIONS AXIOM AUDIT PASSED: {len(names)} declarations")
+          PY
           lake build CauchyGram
           printf 'import CauchyGram\n#print axioms BarryKevrekidis.Spectral.gramCoordinate_abs_lt_one\n#print axioms BarryKevrekidis.Spectral.gramCoordinate_injective\n#print axioms BarryKevrekidis.Spectral.squared_geometric_hasSum\n#print axioms BarryKevrekidis.Spectral.cauchy_pair_hasSum\n#print axioms BarryKevrekidis.Spectral.cauchy_quadratic_hasSum\n#print axioms BarryKevrekidis.Spectral.cauchy_gram_nonneg\n#print axioms BarryKevrekidis.Spectral.cauchy_gram_pos\n#print axioms BarryKevrekidis.Spectral.signed_cauchy_gram_pos\n' | lake env lean --stdin | tee gram-axioms.txt
           python3 - <<'PY'

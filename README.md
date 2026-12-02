@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**58 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**59 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -70,6 +70,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Release | Lean verification |
 | --- | --- | --- | --- |
+| [Brunner–Hanusa zigzag shellability (Conjectures 29, 31)](papers/brunner-hanusa-zigzag-shellability/) | Provisional proof candidate for both LRL shelling orders and the sz/zs Ehrhart numerator via affine alcoves | CI-gated publication pending | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/brunner-hanusa-zigzag-shellability-lean.yml) — alcove shellings and degree distributions; original flow/Ehrhart bridge not formalized |
 | [Alanazi et al. Conjecture 10.3 (Part 1) and Remark 10.4](papers/alanazi-parity-partitions-conjecture-10-3-part1/) | Convention A: strict fivefold inequality for all positive even integers, via the stronger partition-function bound | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/alanazi-parity-partitions-conjecture-10-3-part1-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/alanazi-parity-partitions-conjecture-10-3-part1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/alanazi-parity-partitions-conjecture-10-3-part1-lean.yml) |
 | [Alanazi et al. Conjecture 10.3 (Part 2)](papers/alanazi-parity-partitions-conjecture-10-3-part2/) | Sharp BW parity-separated partition inequality: $p_{ou}^{ed}(n)>2p_{ed}^{ou}(n)$ for $n=23$ and every $n\ge25$ | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/alanazi-parity-partitions-conjecture-10-3-part2-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/alanazi-parity-partitions-conjecture-10-3-part2-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/alanazi-parity-partitions-conjecture-10-3-part2-lean.yml) |
 | [Brualdi–Cao–Goldwasser permutation forcing Conjecture 3.1](papers/brualdi-cao-goldwasser-permutation-forcing-disproof/) | Complete disproof for every $5\le k\le n-2$: the explicit fully indecomposable $12\cdots k$-permutation forcing family $M(n,k)$ has $Z(n,k)=g(n,k)-\lfloor(k-3)/2\rfloor<g(n,k)$ zeros; for $k=5$ it attains $f(n,5)$ | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/brualdi-cao-goldwasser-permutation-forcing-disproof-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/brualdi-cao-goldwasser-permutation-forcing-disproof-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/brualdi-cao-goldwasser-permutation-forcing-disproof-lean.yml) |

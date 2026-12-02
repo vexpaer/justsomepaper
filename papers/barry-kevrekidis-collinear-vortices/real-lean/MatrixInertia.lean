@@ -1,5 +1,5 @@
 import BlockSpectrum
-import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
 
 namespace BarryKevrekidis.Spectral
 open BigOperators Matrix
@@ -19,8 +19,14 @@ def inverseMatrixLinearEquiv (P Q : Matrix n n ℝ) (hpq : P*Q=1) (hqp : Q*P=1) 
     (n → ℝ) ≃ₗ[ℝ] (n → ℝ) where
   toFun := fun v => P *ᵥ v
   invFun := fun v => Q *ᵥ v
-  left_inv := by intro v; rw [Matrix.mulVec_mulVec,hqp,Matrix.one_mulVec]
-  right_inv := by intro v; rw [Matrix.mulVec_mulVec,hpq,Matrix.one_mulVec]
+  left_inv := by
+    intro v
+    change Q *ᵥ (P *ᵥ v) = v
+    rw [Matrix.mulVec_mulVec,hqp,Matrix.one_mulVec]
+  right_inv := by
+    intro v
+    change P *ᵥ (Q *ᵥ v) = v
+    rw [Matrix.mulVec_mulVec,hpq,Matrix.one_mulVec]
   map_add' := Matrix.mulVec_add P
   map_smul' := by intro r v; exact Matrix.mulVec_smul P r v
 
@@ -69,7 +75,7 @@ theorem hermitian_signature_counts (A : Matrix n n ℝ) (hA : A.IsHermitian) :
     simpa [U,Matrix.star_eq_conjTranspose] using h
   have hD : A=U*Matrix.diagonal hA.eigenvalues*Uᵀ := by
     have h := hA.spectral_theorem
-    simpa [U,Matrix.conjStarAlgAut_apply,Matrix.star_eq_conjTranspose,Matrix.mul_assoc] using h
+    simpa [U,conjStarAlgAut_apply,Matrix.star_eq_conjTranspose,Matrix.mul_assoc] using h
   have h := matrix_congruence_signature (Matrix.diagonal hA.eigenvalues) Uᵀ U hv hu
   rw [Matrix.transpose_transpose,← hD,diagonal_form_weighted,
     QuadraticForm.sigPos_weightedSumSquares,QuadraticForm.sigNeg_weightedSumSquares] at h

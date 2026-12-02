@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build CauchyDifference; then
+          printf 'import CauchyDifference\n#print axioms BarryKevrekidis.Spectral.diffForm_expand\n#print axioms BarryKevrekidis.Spectral.colSquare_eq_rowSquare\n#print axioms BarryKevrekidis.Spectral.rowSquare_eq_of_rows\n#print axioms BarryKevrekidis.Spectral.colSquare_eq_of_cols\n#print axioms BarryKevrekidis.Spectral.pairProduct_symm\n#print axioms BarryKevrekidis.Spectral.trace_diagonal_coefficients\n#print axioms BarryKevrekidis.Spectral.trace_displacement_square\n#print axioms BarryKevrekidis.Spectral.mixed_row_sum\n#print axioms BarryKevrekidis.Spectral.mixed_col_sum\n#print axioms BarryKevrekidis.Spectral.cauchy_sos_difference_form\n' | lake env lean --stdin | tee difference-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('difference-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["diffForm_expand","colSquare_eq_rowSquare","rowSquare_eq_of_rows","colSquare_eq_of_cols","pairProduct_symm","trace_diagonal_coefficients","trace_displacement_square","mixed_row_sum","mixed_col_sum","cauchy_sos_difference_form"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("CAUCHY DIFFERENCE AXIOM AUDIT PASSED: 10 declarations")
+          PY
+          else
+            echo "FAILED MODULE: CauchyDifference"
+            failed=1
+          fi
           if lake build CauchySOS; then
           printf 'import CauchySOS\n#print axioms BarryKevrekidis.Spectral.frobeniusSq_nonneg\n#print axioms BarryKevrekidis.Spectral.frobeniusSq_trace\n#print axioms BarryKevrekidis.Spectral.frobeniusSq_orthogonal\n#print axioms BarryKevrekidis.Spectral.trace_square_eq_sum\n#print axioms BarryKevrekidis.Spectral.frobenius_skew_identity\n#print axioms BarryKevrekidis.Spectral.cauchy_matrix_sos\n#print axioms BarryKevrekidis.Spectral.cauchy_matrix_lower_bound\n#print axioms BarryKevrekidis.Spectral.cauchy_matrix_equality_of_symmetric\n#print axioms BarryKevrekidis.Spectral.displacementMatrix_apply\n#print axioms BarryKevrekidis.Spectral.displacement_frobenius\n#print axioms BarryKevrekidis.Spectral.displacement_constant_invariant\n#print axioms BarryKevrekidis.Spectral.scale_displacement_symmetric\n#print axioms BarryKevrekidis.Spectral.square_displacement_symmetric\n' | lake env lean --stdin | tee sos-axioms.txt
           python3 - <<'PY'

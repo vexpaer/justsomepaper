@@ -88,22 +88,36 @@ theorem exact_inertia_of_two_modes {N : ℕ} (K : Matrix (Fin N) (Fin N) ℝ)
 theorem real_sign_partition_card {N : ℕ} (a : Fin N → ℝ) :
     {i | 0 < a i}.ncard + {i | a i < 0}.ncard + {i | a i = 0}.ncard=N := by
   classical
-  calc
-    _ = {i | 0 < a i}.ncard + {i | a i ≤ 0}.ncard := by
-      rw [add_assoc,add_left_cancel_iff,← Set.ncard_union_eq]
-      · congr! 1
-        ext i
-        simp only [Set.mem_union,Set.mem_setOf_eq]
-        exact le_iff_lt_or_eq.symm
-      · grind [disjoint_iff_ne]
-    _ = Set.univ.ncard := by
-      rw [← Set.ncard_union_eq]
-      · congr! 1
-        ext i
-        simp only [Set.mem_union,Set.mem_setOf_eq,Set.mem_univ,iff_true]
-        exact lt_or_ge 0 (a i)
-      · grind [disjoint_iff_ne]
-    _ = N := by simp
+  let P : Set (Fin N) := {i | 0 < a i}
+  let M : Set (Fin N) := {i | a i < 0}
+  let Z : Set (Fin N) := {i | a i = 0}
+  have hMZ : Disjoint M Z := Set.disjoint_left.mpr (by
+    intro i hi hj
+    change a i<0 at hi
+    change a i=0 at hj
+    linarith)
+  have hPMZ : Disjoint P (M ∪ Z) := Set.disjoint_left.mpr (by
+    intro i hi hj
+    change 0<a i at hi
+    rcases hj with hj | hj
+    · change a i<0 at hj
+      linarith
+    · change a i=0 at hj
+      linarith)
+  have hU : P ∪ (M ∪ Z)=Set.univ := by
+    ext i
+    change (0<a i ∨ a i<0 ∨ a i=0) ↔ True
+    constructor
+    · intro _
+      trivial
+    · intro _
+      rcases lt_trichotomy (a i) 0 with h | h | h
+      · exact Or.inr (Or.inl h)
+      · exact Or.inr (Or.inr h)
+      · exact Or.inl h
+  change P.ncard+M.ncard+Z.ncard=N
+  rw [add_assoc,← Set.ncard_union_eq hMZ,← Set.ncard_union_eq hPMZ,hU]
+  simp
 
 /-- Final characteristic-polynomial conclusion, conditional ONLY on the
 remaining physical all-dimensional Hessian gap. It counts squared roots
@@ -123,7 +137,7 @@ theorem actual_spectral_count_of_gap {N : ℕ} (x : Fin N → ℝ)
     norm_num [u] at h0
   have hw : x ≠ 0 := by
     intro h
-    have hlt := hx.1 (show (⟨0,by omega⟩ : Fin N) < ⟨1,by omega⟩ from by decide)
+    have hlt := hx.1 (show (⟨0,by omega⟩ : Fin N) < ⟨1,by omega⟩ from by change 0 < 1; norm_num)
     rw [h] at hlt
     exact (lt_irrefl (0:ℝ)) hlt
   have hK : (H-1)ᵀ=H-1 := by

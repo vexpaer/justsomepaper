@@ -1,0 +1,65 @@
+name: Shahbaznejad–Kazemi–Pelayo Conjecture 51 — Lean verification
+on:
+  push:
+    branches: [main]
+    paths: ['papers/shahbaznejad-kazemi-pelayo-middle-power-dom/**', '.github/workflows/shahbaznejad-kazemi-pelayo-middle-power-dom-lean.yml']
+  pull_request:
+    paths: ['papers/shahbaznejad-kazemi-pelayo-middle-power-dom/**', '.github/workflows/shahbaznejad-kazemi-pelayo-middle-power-dom-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original archive
+        run: |
+          mkdir -p "$RUNNER_TEMP/middle-power-dom"
+          unzip -q 'papers/shahbaznejad-kazemi-pelayo-middle-power-dom/MiddlePowerDom_Lean4_v4.36.0.zip' -d "$RUNNER_TEMP/middle-power-dom"
+          cmp 'papers/shahbaznejad-kazemi-pelayo-middle-power-dom/paper.pdf' "$RUNNER_TEMP/middle-power-dom/paper.pdf"
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/middle-power-dom/lean_project"
+          lake build
+          if grep -REn '^[[:space:]]*axiom[[:space:]]|\b(sorry|admit|native_decide)\b' --include='*.lean' MiddlePowerDom MiddlePowerDom.lean; then exit 1; fi
+          cat > Audit.lean <<'EOF'
+          import MiddlePowerDom
+          open MiddlePowerDom
+          #print axioms fort_blocks_zf
+          #print axioms pds_middle_iff
+          #print axioms pds_middle_one_step
+          #print axioms gamma_p_middle_eq_edge_dom_add_iso
+          #print axioms conjecture51_of_no_isolated
+          #print axioms conjecture51_iff_no_isolated
+          #print axioms shahbaznejad_kazemi_pelayo_conjecture51_resolution
+          EOF
+          lake env lean Audit.lean | tee ../lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          t = Path('../lean-axioms.txt').read_text()
+          blocks = re.findall(r'depends on axioms: \[([^\]]*)\]', t)
+          assert len(blocks) == 7, t
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for block in blocks:
+              assert set(x.strip() for x in block.split(',') if x.strip()) <= allowed, block
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: middle-power-dom-lean-axioms
+          path: ${{ runner.temp }}/middle-power-dom/lean-axioms.txt
+      - name: Publish versioned release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view 'shahbaznejad-kazemi-pelayo-middle-power-dom-v1.0.0' >/dev/null 2>&1; then exit 0; fi
+          gh release create 'shahbaznejad-kazemi-pelayo-middle-power-dom-v1.0.0' --target "$GITHUB_SHA" --title "Middle-graph power domination — v1.0.0" --notes "Provisional first proof and Lean formalization of Conjecture 51, original artifacts, and CI axiom audit." 'papers/shahbaznejad-kazemi-pelayo-middle-power-dom/paper.pdf' 'papers/shahbaznejad-kazemi-pelayo-middle-power-dom/MiddlePowerDom_Lean4_v4.36.0.zip' "$RUNNER_TEMP/middle-power-dom/paper.tex" "$RUNNER_TEMP/middle-power-dom/verify_middle_power_dom.py" "$RUNNER_TEMP/middle-power-dom/lean-axioms.txt"

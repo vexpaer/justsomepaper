@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**62 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**63 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -51,6 +51,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Release | Lean verification |
 | --- | --- | --- | --- |
+| [Shahbaznejad–Kazemi–Pelayo Conjecture 51](papers/shahbaznejad-kazemi-pelayo-middle-power-dom/) | Provisional first full resolution: middle-graph power domination equals edge domination plus the number of isolated vertices; exact set characterization and one-step propagation | Release pending CI | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/shahbaznejad-kazemi-pelayo-middle-power-dom-lean.yml) — complete Lean 4.36.0 build reported by Gemini; independent CI pending |
 | [Volkmann Conjecture 3.6 — signed Roman k-domatic number](papers/volkmann-srk-domatic-disproof/) | Provisional first universal disproof for every k ≥ 2; sharp n+1 bound and minimal order 6 for k=2 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/volkmann-srk-domatic-disproof-v1.0.0) — CI-gated | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/volkmann-srk-domatic-disproof-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/volkmann-srk-domatic-disproof-lean.yml) — Gemini-reported complete verification |
 | [Roy–Hariharasubramanian Problem 3](papers/roy-hariharasubramanian-circulant-wordrep/) | Non-word-representable 6- and 7-regular circulants; sharp minimum orders 12 and 10 | Release pending CI | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/roy-hariharasubramanian-circulant-wordrep-lean.yml) — Gemini-reported build; CI pending |
 | [Diko–Mazák circulant ECD (Conjecture 5, r = 1)](papers/diko-mazak-circulant-ecd/) | All odd-order connected simple 4-regular circulants except K5 have ECD index 3; conditional generator-pairing extension to higher degree | Release pending CI | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/diko-mazak-circulant-ecd-lean.yml) — Gemini-reported build; CI pending |

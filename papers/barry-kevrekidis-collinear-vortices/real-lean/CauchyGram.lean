@@ -57,7 +57,7 @@ theorem cauchy_pair_hasSum (p q a b : ℝ) (hp : 0 < p) (hq : 0 < q) :
     have h1 : |z| < 1 := hz
     have h2 : |w| < 1 := hw
     calc
-      |z|*|w| ≤ 1*|w| := mul_le_mul_of_nonneg_right h1.le (abs_nonneg _)
+      |z| * |w| ≤ 1 * |w| := mul_le_mul_of_nonneg_right h1.le (abs_nonneg _)
       _ < 1 := by simpa using h2
   have h := (squared_geometric_hasSum (z*w) hzw).mul_left
     (4*(a/(p+1)^2)*(b/(q+1)^2))

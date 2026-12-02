@@ -34,7 +34,7 @@ theorem reflection_dot_orthogonal {N : ℕ} (e o : Fin N → ℝ)
     e ⬝ᵥ o=0 := by
   unfold dotProduct
   have h := Equiv.sum_comp Fin.revPerm (fun i : Fin N => e i*o i)
-  change (∑ i, e i.rev*o i.rev)=∑ i, e i*o i at h
+  change (∑ i : Fin N, e i.rev * o i.rev) = (∑ i : Fin N, e i * o i) at h
   simp_rw [he,ho,mul_neg,Finset.sum_neg_distrib] at h
   linarith only [h]
 
@@ -45,10 +45,10 @@ theorem physicalHessian_action_reflect {N : ℕ} (x v : Fin N → ℝ)
     (hv : ∀ i, v i.rev=s*v i) (i : Fin N) :
     (physicalHessian x *ᵥ v) i.rev=s*(physicalHessian x *ᵥ v) i := by
   rw [physicalHessian_action]
-  change (∑ j, signedInteraction x i.rev j*(v j-v i.rev))=
-    s*(∑ j, signedInteraction x i j*(v j-v i))
+  change (∑ j : Fin N, signedInteraction x i.rev j * (v j - v i.rev)) =
+    s * (∑ j : Fin N, signedInteraction x i j * (v j - v i))
   calc
-    _ = ∑ j, signedInteraction x i.rev j.rev*(v j.rev-v i.rev) :=
+    _ = (∑ j : Fin N, signedInteraction x i.rev j.rev * (v j.rev - v i.rev)) :=
       (Equiv.sum_comp Fin.revPerm (fun j : Fin N =>
         signedInteraction x i.rev j*(v j-v i.rev))).symm
     _ = _ := by
@@ -85,7 +85,7 @@ theorem full_hessian_gap_of_reflection {N : ℕ} (x : Fin N → ℝ)
     simpa [dotProduct] using h
   have hEsum : ∑ i, e i=0 := by
     have h := congrArg (fun a : Fin N → ℝ => ∑ i, a i) hsum
-    change (∑ i, e i+o i)=∑ i,v i at h
+    change (∑ i : Fin N, (e i + o i)) = (∑ i : Fin N, v i) at h
     rw [Finset.sum_add_distrib,hOsum,hz,add_zero] at h
     exact h
   have hxO : x ⬝ᵥ o=0 := by

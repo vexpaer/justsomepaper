@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**70 research paper directories · 11 independent formalizations · 81 indexed projects**
+**71 research paper directories · 11 independent formalizations · 82 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -17,10 +17,11 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 
 Entries are grouped by subject rather than import date. Mathematical results, release status and verification scope are recorded separately. Provisional, conditional and partial results are identified in their entries and project READMEs. See [PRIORITY.md](PRIORITY.md) for novelty assessments.
 
-### Graph theory (16)
+### Graph theory (17)
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
+| [Zaker's b-monotone Grundy bound](papers/zaker-bmonotone-grundy-bound/) | Provisional first general proof: hereditary b-chromatic bound implies an explicit Grundy bound for arbitrary simple graphs | Release pending CI | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/zaker-bmonotone-grundy-bound-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/zaker-bmonotone-grundy-bound-lean.yml) · Reported |
 | [Francis–Rajendraprasad Cartesian domatic conjectures](papers/francis-rajendraprasad-cartesian-domatic/) | Provisional novelty: infinite blow-up/prism counterexample families refuting all three inequalities; base case is a consequence of prior Corollary 4.6; ratio at least 3, unbounded gap | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/francis-rajendraprasad-cartesian-domatic-v1.0.0) — CI-gated | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/francis-rajendraprasad-cartesian-domatic-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/francis-rajendraprasad-cartesian-domatic-lean.yml) · Reported |
 | [Cao–Mou–Wang conjecture — well-dominated strong products](papers/cao-mou-wang-well-dominated-strong-product/) | Provisional first full proof and strong-power strengthening; exact characterization | Release pending CI | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/cao-mou-wang-well-dominated-strong-product-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/cao-mou-wang-well-dominated-strong-product-lean.yml) · Reported |
 | [Shahbaznejad–Kazemi–Pelayo Conjecture 51](papers/shahbaznejad-kazemi-pelayo-middle-power-dom/) | Provisional first full resolution: middle-graph power domination equals edge domination plus the number of isolated vertices; exact set characterization and one-step propagation | Release pending CI | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/shahbaznejad-kazemi-pelayo-middle-power-dom-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/shahbaznejad-kazemi-pelayo-middle-power-dom-lean.yml) |

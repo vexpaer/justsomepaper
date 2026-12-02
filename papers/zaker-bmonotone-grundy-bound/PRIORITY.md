@@ -1,0 +1,6 @@
+# Priority and source audit (2026-12-03)
+
+- Mathematical proof: provisional first general resolution; no earlier full proof found in searches of Zaker's conjecture, hereditary b-chromatic bounds and Grundy coloring. Original: https://arxiv.org/abs/2003.14233 ; special cases: https://arxiv.org/abs/2012.10070 , https://doi.org/10.1016/j.dam.2021.09.015 , https://doi.org/10.1007/s00373-023-02613-3 (2023, article 16). 
+- Lean: provisional first full formalization; exact GitHub searches for ZakerBMonotoneGrundy and zaker_conjecture returned no matches. Basic.lean defines actual proper, surjective Grundy and b-colorings, induced subgraphs and hereditary bound; main theorem bounds all finite-color Grundy colorings of arbitrary simple graphs. Gemini reports Lean 4.36.0, 0 errors, warnings, sorry, and only standard axioms; no independent local Lean build was requested. CI is the independent build gate.
+- The supplied standalone TeX/PDF and Lean files are byte-identical to the ZIP members; ZIP CRC all 10 entries passed. Python verifier ran successfully (five groups of finite checks). The online Google Doc has mistranscribed dichotomy and theorem stages; use the ZIP's TeX/PDF and Lean as authoritative, not the online draft.
+- Original source folder: https://drive.google.com/drive/folders/1EN-wMYJbVIwB1Or1tChc8WBdpCPDK0yX

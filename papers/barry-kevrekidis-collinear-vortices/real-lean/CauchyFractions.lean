@@ -63,7 +63,10 @@ theorem pole_sum_hasDerivAt {n : ℕ} (a d : Fin n → ℝ) (z : ℝ)
   intro i _
   have h := (hasDerivAt_const z (d i)).div
     ((hasDerivAt_id z).sub_const (a i)) (sub_ne_zero.mpr (hz i))
-  convert h using 1 <;> simp <;> ring
+  convert h using 1
+  · funext t
+    rfl
+  · simp <;> ring
 
 theorem partialFraction_derivative {n : ℕ} (a : Fin n → ℝ) (f : ℝ[X])
     (ha : Function.Injective a) (hf : f.degree < n) (z : ℝ)
@@ -80,7 +83,7 @@ theorem partialFraction_derivative {n : ℕ} (a : Fin n → ℝ) (f : ℝ[X])
     have hne : ∀ᶠ t in 𝓝 z, ∀ i, t ≠ a i := by
       rw [Filter.eventually_all]
       intro i
-      exact continuousAt_id.eventually_ne continuousAt_const (hz i)
+      exact continuousAt_id.eventually_ne (hz i)
     filter_upwards [hne] with t ht
     exact (partialFraction a f ha hf t ht).symm
   have hh := (hsum.congr_of_eventuallyEq he).unique hquot
@@ -96,8 +99,8 @@ theorem rootPolynomial_sub_degree {n : ℕ} (a b : Fin n → ℝ) :
     ((rootPolynomial b)-(rootPolynomial a)).degree < n := by
   have hpa : (rootPolynomial a).Monic := Lagrange.nodal_monic
   have hpb : (rootPolynomial b).Monic := Lagrange.nodal_monic
-  have h := Polynomial.degree_sub_lt_left
-    (by rw [rootPolynomial_degree,rootPolynomial_degree]) hpb.ne_zero
+  have h := Polynomial.degree_sub_lt_left (p := rootPolynomial b) (q := rootPolynomial a)
+    (by simp only [rootPolynomial_degree]) hpb.ne_zero
     (by rw [hpb.leadingCoeff,hpa.leadingCoeff])
   simpa only [rootPolynomial_degree] using h
 
@@ -164,7 +167,8 @@ theorem cauchy_columns_orthonormal {n m : ℕ} (a d : Fin n → ℝ) (b c : Fin 
     have hsq := Real.sq_sqrt (hd i).le
     calc
       _ = (Real.sqrt (d i))^2*(Real.sqrt (c j)*Real.sqrt (c k))*
-        (1/((b j-a i)*(b k-a i))) := by ring
+        (1/((b j-a i)*(b k-a i))) := by
+          field_simp [sub_ne_zero.mpr (hdis j i),sub_ne_zero.mpr (hdis k i)] <;> ring
       _ = _ := by rw [hsq]; ring
   rw [h]
   by_cases hjk : j=k

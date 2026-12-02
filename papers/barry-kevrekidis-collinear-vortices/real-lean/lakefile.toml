@@ -1,6 +1,6 @@
 name = "barry_kevrekidis_real"
 version = "0.1.0"
-defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss", "ResidueCut", "CauchyGram", "CauchyFractions", "PathGap", "CauchyCoefficients", "CauchyRoots", "CauchyOrthogonal", "CauchySOS", "CauchyDifference", "CauchyEvenHessian", "CauchyOddHessian", "PhysicalCharge", "BlockSpectrum", "PhysicalCauchy", "GapTransfer", "ActualPath", "FullResidue", "MatrixInertia", "PhysicalSpectrum", "ResidueGraph", "ResidueModes", "FinalInertia", "PathQuadratic", "EvenGraphGap", "ParityGeometry", "OddGraphGap", "ParityTransfer"]
+defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss", "ResidueCut", "CauchyGram", "CauchyFractions", "PathGap", "CauchyCoefficients", "CauchyRoots", "CauchyOrthogonal", "CauchySOS", "CauchyDifference", "CauchyEvenHessian", "CauchyOddHessian", "PhysicalCharge", "BlockSpectrum", "PhysicalCauchy", "GapTransfer", "ActualPath", "FullResidue", "MatrixInertia", "PhysicalSpectrum", "ResidueGraph", "ResidueModes", "FinalInertia", "PathQuadratic", "EvenGraphGap", "ParityGeometry", "OddGraphGap", "ParityTransfer", "Conjecture46"]
 
 [[require]]
 name = "mathlib"
@@ -135,3 +135,6 @@ name = "OddGraphGap"
 
 [[lean_lib]]
 name = "ParityTransfer"
+
+[[lean_lib]]
+name = "Conjecture46"

@@ -62,7 +62,7 @@ theorem upper_cross_charge {m : ℕ} (i j : Fin m) :
     _ = -((-1:ℝ)^((upperIndex i).val+(upperIndex j).rev.val)*
         (-1:ℝ)^(2*(upperIndex j).val+1)) := by rw [hp]; ring
     _ = -((-1:ℝ)^((upperIndex i).val+(upperIndex j).rev.val+
-        (2*(upperIndex j).val+1))) := by rw [pow_add]
+        (2*(upperIndex j).val+1))) := by simp only [pow_add]
     _ = _ := by rw [h,pow_add,pow_mul]; norm_num [upper_charge]
 
 theorem force_reflected_sum {m : ℕ} (x : Fin (m+m) → ℝ) (i : Fin m) :
@@ -103,11 +103,14 @@ theorem folded_equilibrium_rational {m : ℕ} (x : Fin (m+m) → ℝ)
       (1/(radiusAt x j-radiusAt x i)+1/(radiusAt x j+radiusAt x i)) := by
   have hs := RealModel.symmetric_of_antimonotone
     (RealModel.force_antimonotone (m+m)) hx
-  unfold radiusAt
-  rw [hx.2 (upperIndex i), force_reflected_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  exact reflected_pair_rational x hs i j
+  calc
+    radiusAt x i = RealModel.force x (upperIndex i) := hx.2 (upperIndex i)
+    _ = ∑ j : Fin m, (RealModel.pairTerm x (upperIndex i) (upperIndex j)+
+        RealModel.pairTerm x (upperIndex i) (upperIndex j).rev) := force_reflected_sum x i
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro j _
+      exact reflected_pair_rational x hs i j
 
 /-- Equation (F) of the manuscript, for every actual even equilibrium.
 The diagonal reciprocal interaction is exactly the 1/2 term. -/

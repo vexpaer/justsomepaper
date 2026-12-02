@@ -1,0 +1,48 @@
+name: Vince Conjecture 3 — Lean verification
+on:
+  push:
+    branches: [main]
+    paths: ['papers/vince-connected-partitions-conjecture3/**', '.github/workflows/vince-connected-partitions-conjecture3-lean.yml']
+  pull_request:
+    paths: ['papers/vince-connected-partitions-conjecture3/**', '.github/workflows/vince-connected-partitions-conjecture3-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/vince-connected-partitions-conjecture3/
+        run: |
+          set -o pipefail
+          lake build
+          if grep -REn '^[[:space:]]*(axiom|sorry|admit)\b|\b(sorry|admit|native_decide)\b' VinceConnectedPartitions/*.lean VinceConnectedPartitions.lean; then exit 1; fi
+          cat > Audit.lean <<'EOF'
+          import VinceConnectedPartitions
+          open VinceConnectedPartitions
+          #print axioms star_partition_bound
+          #print axioms degree_product_lower_bound
+          #print axioms min_degree_lower_bound
+          #print axioms vince_conjecture_3
+          EOF
+          lake env lean Audit.lean | tee lean-axioms.txt
+          if grep -q 'sorryAx' lean-axioms.txt; then exit 1; fi
+          python3 verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vince-lean-axioms
+          path: papers/vince-connected-partitions-conjecture3/lean-axioms.txt
+      - name: Publish versioned release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view vince-connected-partitions-conjecture3-v1.0.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create vince-connected-partitions-conjecture3-v1.0.0 --target "$GITHUB_SHA" --title "Vince Conjecture 3 — v1.0.0" --notes "Provisional first complete proof; original artifacts and Lean CI audit." papers/vince-connected-partitions-conjecture3/manuscript.pdf papers/vince-connected-partitions-conjecture3/manuscript.tex papers/vince-connected-partitions-conjecture3/vince_connected_partitions_conjecture3.zip papers/vince-connected-partitions-conjecture3/verify.py papers/vince-connected-partitions-conjecture3/lean-axioms.txt

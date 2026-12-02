@@ -1,0 +1,6 @@
+name = "vince_connected_partitions_conjecture3"
+version = "0.1.0"
+defaultTargets = ["VinceConnectedPartitions"]
+
+[[lean_lib]]
+name = "VinceConnectedPartitions"

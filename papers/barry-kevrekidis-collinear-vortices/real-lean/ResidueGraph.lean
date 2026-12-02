@@ -258,7 +258,7 @@ theorem graph_mode_of_energy_equality {n : ℕ} (x u : Fin n → ℝ)
     rw [hstar]
     unfold M
     rw [Matrix.sub_mulVec,dotProduct_sub,heq,sub_self]
-  have hz := (hM.dotProduct_mulVec_zero_iff u).mp hu
+  have hz := (hM.dotProduct_mulVec_zero_iff (x := u)).mp hu
   change (physicalHessian x-residueGraph x) *ᵥ u=0 at hz
   rw [Matrix.sub_mulVec] at hz
   exact (sub_eq_zero.mp hz).symm

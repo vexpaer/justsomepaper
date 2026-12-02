@@ -358,5 +358,174 @@ theorem actual_even_cut_series_comparison {m : ℕ} (x : Fin (m+m) → ℝ)
     (leftDistance_pos m u k hk hu) (rightDistance_pos m u k hk hu)
     (actual_even_cut_loss_lt_two x hx k hk)
 
+theorem oddDecay_zero (n : ℕ) : oddDecay 0 n = 1 := by
+  simp [oddDecay]
+
+/-- Restore the zero-distance endpoint to an alternating left tail. -/
+theorem left_full_decay_sum (u : ℕ → ℝ) (k n : ℕ) :
+    1-distanceTail k (leftDistance u k) n =
+      ∑ i ∈ Finset.range (k+1), (-1:ℝ)^i*oddDecay (u k-u (k-i)) n := by
+  rw [Finset.sum_range_succ']
+  simp only [Nat.sub_zero, sub_self, oddDecay_zero, pow_zero, one_mul]
+  unfold distanceTail
+  rw [altTail_eq_sum]
+  have h : (∑ i ∈ Finset.range k, (-1:ℝ)^(i+1)*oddDecay (u k-u (k-(i+1))) n) =
+      -(∑ i ∈ Finset.range k, (-1:ℝ)^i*oddDecay (leftDistance u k i) n) := by
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    have hii := Finset.mem_range.mp hi
+    rw [leftDistance, if_neg (by omega : k≠0), show k-(i+1)=k-1-i by omega,pow_succ]
+    ring
+  rw [h]
+  ring
+
+theorem right_full_decay_sum (m : ℕ) (u : ℕ → ℝ) (k n : ℕ)
+    (hk : k+1<m) :
+    1-distanceTail (m-(k+2)) (rightDistance u m k) n =
+      ∑ j ∈ Finset.range (m-(k+1)), (-1:ℝ)^j*
+        oddDecay (u (k+1+j)-u (k+1)) n := by
+  rw [show m-(k+1)=m-(k+2)+1 by omega, Finset.sum_range_succ']
+  simp only [Nat.add_zero, sub_self, oddDecay_zero, pow_zero, one_mul]
+  unfold distanceTail
+  rw [altTail_eq_sum]
+  have h : (∑ i ∈ Finset.range (m-(k+2)), (-1:ℝ)^(i+1)*
+        oddDecay (u (k+1+(i+1))-u (k+1)) n) =
+      -(∑ i ∈ Finset.range (m-(k+2)), (-1:ℝ)^i*
+        oddDecay (rightDistance u m k i) n) := by
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    have hii := Finset.mem_range.mp hi
+    rw [rightDistance, if_neg (by omega : ¬m≤k+2),
+      min_eq_left (by omega : k+2+i≤m-1),
+      show k+1+(i+1)=k+2+i by omega,pow_succ]
+    ring
+  rw [h]
+  ring
+
+def cutCrossCsch (m : ℕ) (u : ℕ → ℝ) (k : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range (m-(k+1)),
+    (-1:ℝ)^(i+j)/Real.sinh (u (k+1+j)-u (k-i))
+
+/-- The normalized flux Z is the exact finite cross-cut hyperbolic sum. -/
+theorem cutZ_hasSum_cross (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
+    (hk : k+1<m) (hu : ∀ i j, i<j → j<m → u i<u j) :
+    HasSum (cutZ (cutDelta u k) (distanceTail k (leftDistance u k))
+      (distanceTail (m-(k+2)) (rightDistance u m k)))
+      (Real.sinh (cutDelta u k)*cutCrossCsch m u k) := by
+  have h := hasSum_finite_range (k+1)
+    (fun i n => ∑ j ∈ Finset.range (m-(k+1)),
+      (-1:ℝ)^(i+j)*oddDecay (u (k+1+j)-u (k-i)) n)
+    (fun i => ∑ j ∈ Finset.range (m-(k+1)),
+      (-1:ℝ)^(i+j)*(1/(2*Real.sinh (u (k+1+j)-u (k-i)))))
+    (fun i hi => hasSum_finite_range (m-(k+1))
+      (fun j n => (-1:ℝ)^(i+j)*oddDecay (u (k+1+j)-u (k-i)) n)
+      (fun j => (-1:ℝ)^(i+j)*(1/(2*Real.sinh (u (k+1+j)-u (k-i)))))
+      (fun j hj => (oddDecay_hasSum _
+        (sub_pos.mpr (hu _ _ (by omega) (by omega)))).mul_left ((-1:ℝ)^(i+j))))
+  have hh := h.mul_left (2*Real.sinh (cutDelta u k))
+  convert hh using 1
+  · funext n
+    unfold cutZ cutMass
+    rw [left_full_decay_sum,right_full_decay_sum m u k n hk]
+    simp_rw [Finset.mul_sum, Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [show u (k+1+j)-u (k-i)=cutDelta u k+(u k-u (k-i))+
+        (u (k+1+j)-u (k+1)) by unfold cutDelta; ring,
+      oddDecay_add,oddDecay_add,pow_add]
+    ring
+  · unfold cutCrossCsch
+    simp_rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    simp only [div_eq_mul_inv,mul_inv_rev]
+    ring
+
+private def hyperKernel (u : ℕ → ℝ) (i j : ℕ) : ℝ :=
+  (-1:ℝ)^(i+j)/Real.sinh (u j-u i)
+
+private theorem hyperKernel_swap (u : ℕ → ℝ) (i j : ℕ) :
+    hyperKernel u i j = -hyperKernel u j i := by
+  unfold hyperKernel
+  rw [show u j-u i=-(u i-u j) by ring, Real.sinh_neg,div_neg,Nat.add_comm i j]
+
+private theorem hyperKernel_internal_zero (u : ℕ → ℝ) (k : ℕ) :
+    ∑ i ∈ Finset.range k, ∑ j ∈ Finset.range k, hyperKernel u i j = 0 := by
+  have h : (∑ i ∈ Finset.range k, ∑ j ∈ Finset.range k, hyperKernel u i j) =
+      -(∑ i ∈ Finset.range k, ∑ j ∈ Finset.range k, hyperKernel u i j) := by
+    calc
+      _ = ∑ i ∈ Finset.range k, ∑ j ∈ Finset.range k, hyperKernel u j i := Finset.sum_comm
+      _ = _ := by
+        rw [← Finset.sum_neg_distrib]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [← Finset.sum_neg_distrib]
+        apply Finset.sum_congr rfl
+        intro j _
+        exact hyperKernel_swap u j i
+  linarith
+
+/-- Internal interactions cancel exactly; only the cross-cut terms remain. -/
+theorem hyperForce_prefix (m : ℕ) (u : ℕ → ℝ) (k : ℕ) (hk : k+1<m) :
+    ∑ i ∈ Finset.range (k+1), hyperForce m u i = -cutCrossCsch m u k := by
+  have hsplit : (∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range m, hyperKernel u i j) =
+      (∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range (k+1), hyperKernel u i j)+
+      ∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range (m-(k+1)),
+        hyperKernel u i (k+1+j) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← Finset.sum_range_add, show k+1+(m-(k+1))=m by omega]
+  change (∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range m, hyperKernel u i j) = _
+  rw [hsplit,hyperKernel_internal_zero,zero_add]
+  rw [← Finset.sum_range_reflect
+    (fun i => ∑ j ∈ Finset.range (m-(k+1)), hyperKernel u i (k+1+j)) (k+1)]
+  unfold cutCrossCsch
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  have hii := Finset.mem_range.mp hi
+  have he : k+1-1-i=k-i := by omega
+  unfold hyperKernel
+  rw [he, show k-i+(k+1+j)=i+j+1+2*(k-i) by omega,pow_add,pow_mul,pow_succ]
+  norm_num
+  <;> ring
+
+/-- Exact prefix moment identity from the actual even-vortex equations. -/
+theorem actual_prefix_moment {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    ((k+1:ℕ):ℝ)-2*(∑ i ∈ Finset.range (k+1), (naturalRadius x i)^2) =
+      2*cutCrossCsch m (naturalLogRadius x) k := by
+  have h : (∑ i ∈ Finset.range (k+1), (naturalRadius x i)^2) =
+      ((k+1:ℕ):ℝ)/2 + ∑ i ∈ Finset.range (k+1), hyperForce m (naturalLogRadius x) i := by
+    calc
+      _ = ∑ i ∈ Finset.range (k+1), (1/2+hyperForce m (naturalLogRadius x) i) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact natural_folded_equilibrium x hx i (by have := Finset.mem_range.mp hi; omega)
+      _ = _ := by rw [Finset.sum_add_distrib]; simp; ring
+  rw [hyperForce_prefix m (naturalLogRadius x) k hk] at h
+  linarith
+
+theorem actual_cutZ_prefix {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    (∑' n, cutZ (cutDelta (naturalLogRadius x) k)
+      (distanceTail k (leftDistance (naturalLogRadius x) k))
+      (distanceTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)) n) =
+      Real.sinh (cutDelta (naturalLogRadius x) k)/2*
+        (((k+1:ℕ):ℝ)-2*(∑ i ∈ Finset.range (k+1), (naturalRadius x i)^2)) := by
+  rw [(cutZ_hasSum_cross m (naturalLogRadius x) k hk (naturalLogRadius_strict x hx)).tsum_eq,
+    actual_prefix_moment x hx k hk]
+  ring
+
 end
 end BarryKevrekidis.Spectral

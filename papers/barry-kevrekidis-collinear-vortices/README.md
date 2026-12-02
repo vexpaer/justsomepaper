@@ -68,3 +68,23 @@ New source modules under separate CI checks:
 - [CauchyEvenHessian.lean](real-lean/CauchyEvenHessian.lean): even two-charge Hessian comparison with actual interlaced polynomial residues, including `even_interlaced_hessian_lower` (12 targets).
 
 These 46 targets are not counted as verified until their individual audits pass. The workflow now attempts all independent stage builds even after an unrelated failure and still fails overall if any required stage fails. The new square Hessian bridge is not yet connected end-to-end to the actual full-coordinate operator. The odd padded comparison, reflection compressions and actual spectral multiplicity count still need formalization. No `conjecture46_proved` declaration has been verified; no v3 release is claimed.
+
+## Fifth-stage spectral formalization (December 2)
+
+Three further independent audits succeeded: [CauchyOrthogonal, 11 declarations](https://github.com/vexpaer/justsomepaper/actions/runs/46877751460), [CauchySOS, 13 declarations](https://github.com/vexpaer/justsomepaper/actions/runs/46879674089), and [BlockSpectrum, 5 declarations](https://github.com/vexpaer/justsomepaper/actions/runs/46880356991). Together with the preceding 156, this certifies **185 distinct real-model declarations (20 original + 165 spectral)** across the staged audits. These workflows failed overall on unrelated pending modules; the current main branch is not certified by an all-green workflow.
+
+The checked matrix results include the square and augmented odd Cauchy orthogonal transforms, the exact real-matrix Frobenius/skew-square identity, the symmetry of the scaling and even quadratic displacement modes, the block Jacobian characteristic polynomial identity `chi_J(z)=chi_(CB)(z^2)`, and similarity of the squared block to a symmetric matrix given an invertible symmetric square root of I+H. The latter characteristic polynomial identity retains algebraic multiplicities.
+
+This stage added the following source bridges; they are **pending successful build and axiom audit**:
+- [CauchyDifference.lean](real-lean/CauchyDifference.lean) and [CauchyEvenHessian.lean](real-lean/CauchyEvenHessian.lean): trace coefficient and even Hessian bridge (22 targets from previous stage);
+- [CauchyOddHessian.lean](real-lean/CauchyOddHessian.lean): padded odd Hessian bridge (16 targets);
+- [PhysicalCharge.lean](real-lean/PhysicalCharge.lean): explicit even/odd charge index partition of the original Hessian (9 targets);
+- [PhysicalCauchy.lean](real-lean/PhysicalCauchy.lean): original-coordinate residue-energy comparison for both parities (2 targets);
+- [GapTransfer.lean](real-lean/GapTransfer.lean): spectral-gap transfer between hyperplanes using a known nonpositive eigenmode (5 targets);
+- [ActualPath.lean](real-lean/ActualPath.lean): actual equilibrium moment, positive conductances, exact path mode and gap (11 targets);
+- [FullResidue.lean](real-lean/FullResidue.lean): identify full ordered-coordinate absolute polynomial residues with the folded rational residue used in the cut bound, and reflection invariance (11 targets);
+- [MatrixInertia.lean](real-lean/MatrixInertia.lean): real quadratic-form congruence and Sylvester signature count via Mathlib (6 targets).
+
+There are 82 pending declaration targets at this checkpoint, including 22 inherited from the previous stage. The CI-reported diagonal transpose issue in CauchySOS was fixed and audited. Trace coefficient elaboration and physical signed-interaction symmetry errors were patched in commit `fd9ff621a75cccb8de08437661d9facb940caade`; the hyperplane cross-term simplification error was patched in commit `c284b531f61a5866c57bbe528c1ce9123017c136`. The patched versions are undergoing CI. The local execution environment lacks Lean and cannot reach GitHub directly, so compilation evidence is obtained from GitHub Actions.
+
+Remaining end-to-end dependencies: match the actual full residue energy to the graph Laplacian and its exact modes; prove the reflection compressions and transfer the odd/even gaps to the full Hessian; construct the positive square root and derive the precise signature counts from the actual Hessian gap; assemble the unconditional physical Jacobian characteristic polynomial factorization with N-2 positive squared roots, one negative squared root and one zero squared root. No final `conjecture46_proved` has been verified or asserted. Do not release v3 as fully Lean verified.

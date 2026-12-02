@@ -19,3 +19,7 @@ The original LaTeX and Python are preserved; PDF and original ZIP remain in the 
 ## End-to-end proof work (December 1)
 
 The baseline real-model CI passed ([run 46684990521](https://github.com/vexpaer/justsomepaper/actions/runs/46684990521)); v1.0.0 was published. An expanded 12-declaration real-model audit passed ([run 46687470212](https://github.com/vexpaer/justsomepaper/actions/runs/46687470212)). A finite directed-cut proof of force antimonotonicity and an explicit collision barrier are documented in [ALTERNATIVE-PROOF.md](ALTERNATIVE-PROOF.md). The full candidate theorem is in [Main.lean](real-lean/Main.lean), with all-dimensional existence and uniqueness as intermediate declarations. It is **not yet Lean verified** until the complete build and final axiom audit pass. The new v2.0.0 release is gated on that verification.
+
+## December 2: odd-N spectral proof candidate
+
+[ODD-N-SPECTRAL-GAP.md](ODD-N-SPECTRAL-GAP.md) supplies a supplementary paper proof for the exact instability count in Conjecture 4.6 for all odd N, using the positive bipartite Laplacian, a ground-state transform and a strictly positive Cauchy cross-block. It also reduces the even-N obstruction to the second eigenvalue of the reflection-even Hessian. Arbitrary even N remains unresolved. This extension is not Lean verified and has not yet received an independent priority or proof review.

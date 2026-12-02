@@ -61,8 +61,10 @@ theorem pairProduct_symm (M : Matrix n n ℝ) (i j : n) :
 theorem trace_diagonal_coefficients (v w : n → ℝ) (A B : Matrix n n ℝ) :
     (Matrix.diagonal v*A*Matrix.diagonal w*B).trace =
       ∑ i, ∑ j, A i j*B j i*v i*w j := by
-  unfold Matrix.trace
-  simp only [Matrix.mul_apply,Matrix.diagonal_mul,Matrix.mul_diagonal]
+  change (∑ i : n, ∑ j : n, (Matrix.diagonal v*A*Matrix.diagonal w) i j*B j i) = _
+  have he (i j : n) : (Matrix.diagonal v*A*Matrix.diagonal w) i j = v i*A i j*w j := by
+    rw [Matrix.mul_diagonal,Matrix.diagonal_mul]
+  simp_rw [he]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
@@ -137,7 +139,7 @@ theorem mixed_row_sum (U C : Matrix n n ℝ) (i : n) :
       intro j _
       rw [Matrix.transpose_apply,mul_comm]
     _ = (M*M) i i := by unfold M; simp only [Matrix.mul_assoc]
-    _ = _ := Matrix.mul_apply _ _ _ _
+    _ = _ := rfl
 
 theorem mixed_col_sum (U C : Matrix n n ℝ) (j : n) :
     (∑ i, mixedProduct U (C*Uᵀ*C) i j)=∑ i, pairProduct (Uᵀ*C) i j := by

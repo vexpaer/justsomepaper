@@ -125,8 +125,7 @@ def signedInteraction {n : ℕ} (x : Fin n → ℝ) (i j : Fin n) : ℝ :=
 theorem signedInteraction_symm {n : ℕ} (x : Fin n → ℝ) (i j : Fin n) :
     signedInteraction x i j=signedInteraction x j i := by
   unfold signedInteraction
-  rw [Nat.add_comm i.val j.val,show x j-x i= -(x i-x j) by ring]
-  simp
+  rw [Nat.add_comm i.val j.val,show (x j-x i)^2=(x i-x j)^2 by ring]
 
 theorem physicalQuadratic_difference {n : ℕ} (x v : Fin n → ℝ) :
     physicalQuadratic x v =

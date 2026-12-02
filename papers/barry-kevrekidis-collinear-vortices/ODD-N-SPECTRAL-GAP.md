@@ -99,3 +99,25 @@ Direct expansion using the equilibrium equation and sum_j s_j = 0 gives H(x^2) =
 - Depends on the symmetric equilibrium of Conjecture 4.5; its mathematical existence is developed separately in the manuscript and alternative proof.
 - Cauchy determinant differentiation and spectral arguments above are paper proofs; no Lean verification of this new result is claimed.
 - Priority and independent review remain to be completed. The previously reported N=3 and low-N computations are credited to the existing literature and earlier manuscript.
+
+## 8. A local sufficient criterion for the remaining even-N case
+
+For even N=2m, use the manuscript's Cauchy orthogonal factor without the extra constant column. The same differentiation identity proves H>=G. For the displacement v=x^2, the matrix A is now -diag(a) U - U diag(b), and hence K=-U^T diag(a) U-diag(b) is symmetric. Thus (H-G)x^2=0, and G(x^2)=2x^2-1 as well.
+
+On the reflection-even sector, index positive coordinates 0<r_1<...<r_m and put t_i=r_i^2. Let L=G_even be the ordinary positive weighted Laplacian on these m coordinates. Off-diagonal weights w_ij are the sum of the direct and reflected cross-charge weights (exactly one is nonzero). We have L 1=0 and L t=2(t-mean(t)1); indeed the mean of t is 1/2, by taking the scalar product of the equilibrium equation with x and pairing interactions.
+
+For k=1,...,m-1 define
+     
+    g_k=t_{k+1}-t_k>0,
+    c_k = (sum_{i<=k<j} w_ij (t_j-t_i))/g_k >0.
+
+Let P be the path Laplacian with edge conductances c_k. By telescoping across each cut, P t = L t, while P 1=0. Its first positive eigenvalue is exactly 2: on the quotient by constants, apply the difference map Dv=(v_{k+1}-v_k)_k. The induced tridiagonal matrix B has diagonal 2c_k and off-diagonals -c_{k-1}, -c_{k+1} (with absent boundary terms zero). Its eigenvalues are the nonzero eigenvalues of P. The strictly positive vector g satisfies B g=2g. For sufficiently large scalar M, MI-B is nonnegative and irreducible; the Perron-Frobenius theorem makes M-2 its largest eigenvalue in modulus. Thus 2 is the smallest eigenvalue of B, equivalently the first positive eigenvalue of P. For m=2 the quotient is one-dimensional and the same conclusion is immediate.
+
+It follows that a concrete sufficient condition for the full even-N spectral gap is
+
+    2 w_{k,k+1} (t_{k+1}-t_k)
+        > sum_{i<=k<j} w_ij (t_j-t_i)     for every k.
+
+Indeed, the condition is exactly w_{k,k+1}>c_k/2. The nearest-neighbor subgraph of L then has energy strictly larger than (1/2) P on the orthogonal complement of constants, implying lambda_2(L)>1. Section 6 then closes the even-N problem via H_even>=L.
+
+This is a sufficient criterion only, not an established bound on equilibrium residues. Numerical exploration of symmetric equilibrium configurations suggests the nearest-edge fraction w_{k,k+1}/c_k is often around 0.8; arbitrary symmetric configurations away from equilibrium can violate the condition. Consequently a proof must use the equilibrium equations, rather than only interlacing and reflection. No claim of the even-N result is made here.

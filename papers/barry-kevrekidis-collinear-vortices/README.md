@@ -20,3 +20,7 @@ See [Main.lean](real-lean/Main.lean), [FORMALIZATION.md](FORMALIZATION.md), and 
 ## Conjecture 4.6: odd-N spectral proof candidate (December 2)
 
 [ODD-N-SPECTRAL-GAP.md](ODD-N-SPECTRAL-GAP.md) supplies a supplementary paper proof for the exact instability count in Conjecture 4.6 for all odd N, using the positive bipartite Laplacian, a ground-state transform and a strictly positive Cauchy cross-block. It also reduces the even-N obstruction to the second eigenvalue of the reflection-even Hessian. Arbitrary even N remains unresolved. The new extension is not Lean verified and has not yet received independent priority or proof review. Its physical Jacobian is derived from Cartesian equations (1)-(2), reconciling the sign convention discrepancy in the printed complex equation (4). The supplement is newer than the v2.0.0 release.
+
+## General confining traps
+
+[GENERAL-CONFINING-POTENTIALS.md](GENERAL-CONFINING-POTENTIALS.md) gives a further mathematical corollary of force antimonotonicity: existence and uniqueness for arbitrary continuously differentiable, strictly convex coercive coordinate potentials, reflection symmetry under reflected potentials, and a global Lipschitz response bound under strong convexity. This supplement is not yet Lean formalized or independently priority-checked.

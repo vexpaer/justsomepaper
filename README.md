@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**60 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**61 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -51,6 +51,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Release | Lean verification |
 | --- | --- | --- | --- |
+| [Roy–Hariharasubramanian Problem 3](papers/roy-hariharasubramanian-circulant-wordrep/) | Non-word-representable 6- and 7-regular circulants; sharp minimum orders 12 and 10 | Release pending CI | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/roy-hariharasubramanian-circulant-wordrep-lean.yml) — Gemini-reported build; CI pending |
 | [Diko–Mazák circulant ECD (Conjecture 5, r = 1)](papers/diko-mazak-circulant-ecd/) | All odd-order connected simple 4-regular circulants except K5 have ECD index 3; conditional generator-pairing extension to higher degree | Release pending CI | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/diko-mazak-circulant-ecd-lean.yml) — Gemini-reported build; CI pending |
 | [Volkmann's weak signed Roman 3-domination conjecture](papers/volkmann-wsr3-trees/) | All trees of order n ≥ 2 satisfy the sharp weak signed bound (4n+7)/5; ordinary signed bound and infinite sharpness were known | Release via CI (pending) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/volkmann-wsr3-trees-lean.yml) — full graph bridge and extremal family; Gemini reports passing Lean 4.36.0 |
 | [Chartrand–Hallas–Zhang tree proper mean index](papers/tree-proper-mean-index/) | Proof of Hallas–Zhang 2020 Conjecture 1.2: every tree $T$ of order $n\ge 3$ has $\mu(T)\in\{3,4\}$; moreover every such tree admits a proper mean coloring with edge colors in $\{1,2,3,4,5\}$ and $\mu(c)\le 4$ | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/tree-proper-mean-index-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/tree-proper-mean-index-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/tree-proper-mean-index-lean.yml) — [latest build and four axiom checks passed](https://github.com/vexpaer/justsomepaper/actions/runs/46652125156) |

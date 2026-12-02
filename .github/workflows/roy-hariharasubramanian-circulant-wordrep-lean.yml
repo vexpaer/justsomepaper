@@ -1,0 +1,34 @@
+name: Roy–Hariharasubramanian circulant Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/roy-hariharasubramanian-circulant-wordrep/**'
+      - '.github/workflows/roy-hariharasubramanian-circulant-wordrep-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original research bundle
+        run: unzip -q 'papers/roy-hariharasubramanian-circulant-wordrep/CirculantWordRep_Lean4_v4.36.0.zip' -d "${{ runner.temp }}/circulant"
+      - name: Python verification
+        run: python3 "${{ runner.temp }}/circulant/verify_circulant_wordrep.py"
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Lean build
+        working-directory: ${{ runner.temp }}/circulant/lean_project
+        run: lake build
+      - name: Publish release after verification
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'roy-hariharasubramanian-circulant-wordrep-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'roy-hariharasubramanian-circulant-wordrep-v1.0.0' --target "$GITHUB_SHA" --title 'Roy–Hariharasubramanian Problem 3 v1.0.0' --notes 'Provisional first proof and Lean formalization; Python and Lean CI passed.' 'papers/roy-hariharasubramanian-circulant-wordrep/CirculantWordRep_Lean4_v4.36.0.zip' "${{ runner.temp }}/circulant/paper.pdf" "${{ runner.temp }}/circulant/paper.tex"
+          fi

@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build ParityGeometry; then
+          printf 'import ParityGeometry\n#print axioms BarryKevrekidis.Spectral.oddUpperIndex_rev\n#print axioms BarryKevrekidis.Spectral.oddCenter_rev\n#print axioms BarryKevrekidis.Spectral.oddRadius_pos\n#print axioms BarryKevrekidis.Spectral.oddRadius_strict\n#print axioms BarryKevrekidis.Spectral.odd_upper_charge\n#print axioms BarryKevrekidis.Spectral.odd_upper_cross_charge\n#print axioms BarryKevrekidis.Spectral.even_pair_sum\n#print axioms BarryKevrekidis.Spectral.odd_pair_sum\n#print axioms BarryKevrekidis.Spectral.odd_reflected_sum\n#print axioms BarryKevrekidis.Spectral.evenHalfLift_upper\n#print axioms BarryKevrekidis.Spectral.evenHalfLift_lower\n#print axioms BarryKevrekidis.Spectral.oddHalfLift_upper\n#print axioms BarryKevrekidis.Spectral.oddHalfLift_lower\n#print axioms BarryKevrekidis.Spectral.oddHalfLift_center\n#print axioms BarryKevrekidis.Spectral.evenHalfLift_parity\n#print axioms BarryKevrekidis.Spectral.oddHalfLift_parity\n#print axioms BarryKevrekidis.Spectral.signedInteraction_reflect\n#print axioms BarryKevrekidis.Spectral.physicalQuadratic_sub_difference\n#print axioms BarryKevrekidis.Spectral.even_parity_energy_difference\n#print axioms BarryKevrekidis.Spectral.odd_parity_energy_difference\n' | lake env lean --stdin | tee parity-geometry-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('parity-geometry-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["oddUpperIndex_rev","oddCenter_rev","oddRadius_pos","oddRadius_strict","odd_upper_charge","odd_upper_cross_charge","even_pair_sum","odd_pair_sum","odd_reflected_sum","evenHalfLift_upper","evenHalfLift_lower","oddHalfLift_upper","oddHalfLift_lower","oddHalfLift_center","evenHalfLift_parity","oddHalfLift_parity","signedInteraction_reflect","physicalQuadratic_sub_difference","even_parity_energy_difference","odd_parity_energy_difference"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("PARITY GEOMETRY AXIOM AUDIT PASSED: 20 declarations")
+          PY
+          else
+            echo "FAILED MODULE: ParityGeometry"
+            failed=1
+          fi
           if lake build EvenGraphGap; then
           printf 'import EvenGraphGap\n#print axioms BarryKevrekidis.Spectral.even_reflected_sum\n#print axioms BarryKevrekidis.Spectral.adjacent_double_sum_lower\n#print axioms BarryKevrekidis.Spectral.even_graph_adjacent_energy\n#print axioms BarryKevrekidis.Spectral.actual_upper_adjacent_graph_weight\n#print axioms BarryKevrekidis.Spectral.actual_even_reflection_gap\n' | lake env lean --stdin | tee even-graph-gap-axioms.txt
           python3 - <<'PY'

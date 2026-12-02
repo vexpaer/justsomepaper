@@ -1,5 +1,7 @@
 # Exact integer certificates for even N up to 128
 
+> **Historical note:** this intermediate work is superseded for the all-dimensional statement by [ALL-N-SPECTRAL-PROOF.md](ALL-N-SPECTRAL-PROOF.md), December 2. Its original scope and earlier open-status statements are preserved below.
+
 2026-12-02. **Partial result only:** the normalized collinear equilibrium satisfies the spectral inequality lambda_3(H) > 199/100 for every even N = 4,6,...,128. This is a computer-assisted finite-range result with exact integer verification, not an all-dimensional solution and not a Lean formalization of 4.6. The spectral reduction and odd-sector comparison are mathematical arguments below.
 
 ## 1. Equilibrium enclosure

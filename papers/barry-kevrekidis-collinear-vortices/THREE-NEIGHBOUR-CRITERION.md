@@ -1,5 +1,7 @@
 # Three-neighbour reduction of the even-N spectral conjecture
 
+> **Historical note:** this intermediate work is superseded for the all-dimensional statement by [ALL-N-SPECTRAL-PROOF.md](ALL-N-SPECTRAL-PROOF.md), December 2. Its original scope and earlier open-status statements are preserved below.
+
 2026-12-02. **A sufficient local inequality; not an all-dimensional proof.** This note gives an exact analytic reduction from the remaining even-N spectral gap to an inequality using at most three neighboring vortices on either side of a cut and a prefix moment. Exact integer certificates extend the proven even-dimensional range to 256, with a gap greater than 11/10 (the existing 4--128 stronger 1.99 certificates remain intact).
 
 ## 1. Cauchy residues without long products

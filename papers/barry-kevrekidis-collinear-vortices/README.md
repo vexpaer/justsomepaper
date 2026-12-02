@@ -1,6 +1,6 @@
 # Barry–Kevrekidis collinear alternating-sign point vortices
 
-**Conjecture 4.5: complete Lean-verified proof for every N ≥ 2, including uniqueness in the ordered chamber and automatic reflection symmetry. Mathematical and formalization priority remain provisional.** Conjecture 4.6 remains partial; a new supplementary paper proof candidate addresses all odd N, not the general even case.
+**Conjecture 4.5: complete Lean-verified proof for every N ≥ 2, including uniqueness in the ordered chamber and automatic reflection symmetry. Mathematical and formalization priority remain provisional.** **Conjecture 4.6: complete all-N analytic proof candidate (December 2), including the formerly missing general even-N case.** Independent mathematical review and complete Lean formalization of 4.6 are pending.
 
 Source: [Barry & Kevrekidis (2013), §4.2](https://arxiv.org/abs/1306.1545), [DOI](https://doi.org/10.1088/1751-8113/46/44/445001). Related [Barry–Hajir–Kevrekidis polynomial approach](https://arxiv.org/abs/1407.7965). The [adjacent Conjecture 4.4 formalization](https://github.com/the-omega-institute/trureturing/blob/ade158c23f4b7e84e7820c21f47b3a61b5e1e036/Problems/barry-kevrekidis-2013-alternating-vortex-polygon-spectrum.md) excludes collinear questions.
 
@@ -17,9 +17,13 @@ See [Main.lean](real-lean/Main.lean), [FORMALIZATION.md](FORMALIZATION.md), and 
 
 [Release v2.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v2.0.0) was published successfully with the verified source bundle, original TeX and Python verifier. Earlier v1.0.0 and original artifacts remain available. [Original Drive archive](https://drive.google.com/drive/folders/16ac_WXAIa0EaZTO4Dks7UrW1V2Ih5Tji).
 
-## Conjecture 4.6: odd-N spectral proof candidate (December 2)
+## Conjecture 4.6: complete analytic proof candidate
 
-[ODD-N-SPECTRAL-GAP.md](ODD-N-SPECTRAL-GAP.md) supplies a supplementary paper proof for the exact instability count in Conjecture 4.6 for all odd N, using the positive bipartite Laplacian, a ground-state transform and a strictly positive Cauchy cross-block. It also reduces the even-N obstruction to the second eigenvalue of the reflection-even Hessian. Arbitrary even N remains unresolved. The new extension is not Lean verified and has not yet received independent priority or proof review. Its physical Jacobian is derived from Cartesian equations (1)-(2), reconciling the sign convention discrepancy in the printed complex equation (4). The supplement is newer than the v2.0.0 release.
+[ALL-N-SPECTRAL-PROOF.md](ALL-N-SPECTRAL-PROOF.md) is the current complete argument, with a uniform hyperbolic-series comparison establishing the even-N spectral gap greater than 2 exp(-11/16) > 1 for every even N>=4. The earlier odd-N reflection and Gram argument covers all odd N>=3. The full physical linearization has N-2 positive real eigenvalues with negative partners, one imaginary pair, and a double zero. [paper-v3.tex](paper-v3.tex) consolidates both conjectures, corrects the complex-ODE sign, and accurately separates Lean status. The v2.0.0 release predates this mathematical advance; no v3 release or new Lean certification is asserted.
+
+## Historical intermediate spectral work (superseded by the all-N proof)
+
+[ODD-N-SPECTRAL-GAP.md](ODD-N-SPECTRAL-GAP.md) supplies a supplementary paper proof for the exact instability count in Conjecture 4.6 for all odd N, using the positive bipartite Laplacian, a ground-state transform and a strictly positive Cauchy cross-block. It also reduces the even-N obstruction to the second eigenvalue of the reflection-even Hessian. The general even-N case is now addressed by the new all-N proof candidate. The new extension is not Lean verified and has not yet received independent priority or proof review. Its physical Jacobian is derived from Cartesian equations (1)-(2), reconciling the sign convention discrepancy in the printed complex equation (4). The supplement is newer than the v2.0.0 release.
 
 ## General confining traps
 
@@ -27,8 +31,8 @@ See [Main.lean](real-lean/Main.lean), [FORMALIZATION.md](FORMALIZATION.md), and 
 
 ## Exact finite-range spectral certificates (December 2)
 
-[EVEN-N-EXACT-CERTIFICATES.md](EVEN-N-EXACT-CERTIFICATES.md) and [verify_even_n_exact.py](verify_even_n_exact.py) establish a computer-assisted spectral-gap bound greater than 1.99 for every even N=4,6,...,128. The [untrusted rational witnesses](even-n-certificates.json) are verified using integer residual enclosures and exact Bareiss leading principal minors, with the already verified equilibrium theorem controlling the distance to the true equilibrium. All even N>=130 remain outside this result; the all-N conjecture is still open. No new Lean spectral claim is made.
+[EVEN-N-EXACT-CERTIFICATES.md](EVEN-N-EXACT-CERTIFICATES.md) and [verify_even_n_exact.py](verify_even_n_exact.py) establish a computer-assisted spectral-gap bound greater than 1.99 for every even N=4,6,...,128. The [untrusted rational witnesses](even-n-certificates.json) are verified using integer residual enclosures and exact Bareiss leading principal minors, with the already verified equilibrium theorem controlling the distance to the true equilibrium. All even N>=130 remain outside this particular finite-range certificate, now superseded for the all-N assertion by the analytic proof candidate. No new Lean spectral claim is made.
 
 ## Three-neighbour reduction and extended exact certificates (December 2)
 
-[THREE-NEIGHBOUR-CRITERION.md](THREE-NEIGHBOUR-CRITERION.md) proves a fixed-size local lower bound for the adjacent Cauchy weights and an exact prefix-moment expression for the cut flux. A uniform Local-3 inequality at actual equilibria would close the all-dimensional even-N gap. [verify_even_n_local.py](verify_even_n_local.py) and [new witnesses](even-n-local-130-256.json) certify the weaker bound lambda_3(H)>1.1 for all even N=4,6,...,256 using only exact integer comparisons. The earlier >1.99 bound through N=128 is unchanged. General even N>=258 remains open; no new Lean spectral proof is claimed.
+[THREE-NEIGHBOUR-CRITERION.md](THREE-NEIGHBOUR-CRITERION.md) proves a fixed-size local lower bound for the adjacent Cauchy weights and an exact prefix-moment expression for the cut flux. A uniform Local-3 inequality at actual equilibria would close the all-dimensional even-N gap. [verify_even_n_local.py](verify_even_n_local.py) and [new witnesses](even-n-local-130-256.json) certify the weaker bound lambda_3(H)>1.1 for all even N=4,6,...,256 using only exact integer comparisons. The earlier >1.99 bound through N=128 is unchanged. General even N>=258 lies outside these historical certificates; the all-N analytic argument above now covers it. No new Lean spectral proof is claimed.

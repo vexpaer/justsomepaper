@@ -27,4 +27,4 @@ The final proof is organized in `real-lean/`:
 
 ## Scope of 4.6
 
-The original Cauchy determinant/Hessian identification and the actual spectral-inertia identification remain paper arguments. [ODD-N-SPECTRAL-GAP.md](ODD-N-SPECTRAL-GAP.md) is a new odd-N paper proof candidate, not a machine-checked spectral theorem; the even-N inequality remains open. Do not interpret the successful 4.5 CI as validation of 4.6.
+The complete all-N mathematical proof candidate for 4.6 is now in [ALL-N-SPECTRAL-PROOF.md](ALL-N-SPECTRAL-PROOF.md) and [paper-v3.tex](paper-v3.tex). The Cauchy determinant/Hessian identification, hyperbolic-series uniform cut comparison, parity comparisons, and actual spectral-inertia argument remain paper proofs. The previously unresolved even-N analytic step is supplied in Section 5 of the proof note. No end-to-end Lean declaration for Conjecture 4.6 has been verified; the successful 4.5 CI is not validation of 4.6.

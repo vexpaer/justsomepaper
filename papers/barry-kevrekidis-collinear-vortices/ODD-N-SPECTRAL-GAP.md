@@ -1,5 +1,7 @@
 # Conjecture 4.6: all odd vortex numbers via reflection and a positive Cauchy kernel
 
+> **Historical note:** this intermediate work is superseded for the all-dimensional statement by [ALL-N-SPECTRAL-PROOF.md](ALL-N-SPECTRAL-PROOF.md), December 2. Its original scope and earlier open-status statements are preserved below.
+
 2026-12-02. Supplementary mathematical proof candidate; not yet independently reviewed or Lean formalized. This closes the odd-N spectral-gap obstruction in the December 1 manuscript, provided its equilibrium and Hessian framework is used as specified below. It does not claim a proof for arbitrary even N.
 
 Source: Barry and Kevrekidis, [arXiv:1306.1545v2, Section 4.2](https://arxiv.org/abs/1306.1545). The physical linearization below is derived from their Cartesian equations (1)-(2); the printed complex equation (4) has a different interaction sign. This distinction does not affect the equilibrium equations stated in Section 4.2.

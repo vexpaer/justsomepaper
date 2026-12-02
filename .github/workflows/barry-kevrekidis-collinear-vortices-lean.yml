@@ -69,7 +69,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=barry-kevrekidis-collinear-vortices-v2.0.0
+          tag=barry-kevrekidis-collinear-vortices-v3.0.0
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
           git archive --format=zip --prefix=barry-kevrekidis-collinear-vortices/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:papers/barry-kevrekidis-collinear-vortices"
-          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" "papers/barry-kevrekidis-collinear-vortices/paper.tex" "papers/barry-kevrekidis-collinear-vortices/verify_barry_kevrekidis.py" --target "$(git rev-parse HEAD)" --title "Barry–Kevrekidis collinear equilibria v2.0.0" --notes "Provisional mathematics for Conjecture 4.5. Conjecture 4.6 remains partial. The all-dimensional Conjecture 4.5 theorem is audited by this workflow. Conjecture 4.6 remains partial." --latest=false
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" "papers/barry-kevrekidis-collinear-vortices/paper-v3.tex" "papers/barry-kevrekidis-collinear-vortices/verify_barry_kevrekidis.py" --target "$(git rev-parse HEAD)" --title "Barry–Kevrekidis collinear equilibria v3.0.0" --notes "This release is gated on the full algebraic and real-model Lean builds and the strict axiom audit, including conjecture45_proved and conjecture46_proved. Mathematical priority and independent review remain provisional. Historical progress notes in the archive describe earlier checkpoints; the successful release workflow is the verification record." --latest=false

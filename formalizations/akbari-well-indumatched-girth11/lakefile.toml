@@ -1,0 +1,6 @@
+name = "WellIndumatchedGirth11"
+version = "0.1.0"
+defaultTargets = ["WellIndumatchedGirth11"]
+
+[[lean_lib]]
+name = "WellIndumatchedGirth11"

@@ -150,3 +150,8 @@ Update this register when adding a paper or formalization, revising a priority a
 | --- | --- | --- |
 | [MO 338730](papers/mo338730-helfgott-words-ranks/) | Problem 2 unified counting proof candidate: provisional; Problem 1 previously solved; Fiedler–Markham 1987 and Traldi 2009 credited | Not claimed; global dual-tree counting injection unformalized |
 | [Howard conjecture](papers/howard-taylor-goldstein/) | General finite-interval stable-stratification decay theorem: provisional; prior special-flow work credited | Not claimed; finite algebra/variational core only; continuous equation, compactness and Bessel exclusion pending |
+
+
+### Akbari–Ekim–Ghodrati–Zare Conjecture 4.1 (review 2026-12-03)
+
+[Formalization](formalizations/akbari-well-indumatched-girth11/). Mathematics: not first; Finbow, Hartnell and Plummer, Discrete Applied Mathematics 321 (2022), 261–271, [DOI 10.1016/j.dam.2022.06.041](https://doi.org/10.1016/j.dam.2022.06.041) settled the girth-11 conjecture as part of the classification for girth at least 8. [Büyükçolak–Gözüpek–Özkan (2025)](https://doi.org/10.1016/j.dam.2024.09.018) explicitly acknowledges this prior result. Lean: provisional priority, no equivalent earlier public formalization identified by literature and GitHub searches for well-indumatched, well-indumatchable, WellIndumatchedGirth11, and akbari_conjecture_4_1. Gemini reports a clean Lean 4.36.0 build (12/12 jobs); CI replay pending. Eight original source files verified by Git blob SHA.

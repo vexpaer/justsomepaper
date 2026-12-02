@@ -1,0 +1,39 @@
+name: Akbari girth 11 Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/akbari-well-indumatched-girth11/**'
+      - '.github/workflows/akbari-well-indumatched-girth11-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: formalizations/akbari-well-indumatched-girth11
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean
+        run: lake build
+      - name: Audit main theorem axioms
+        run: |
+          printf 'import WellIndumatchedGirth11\n#print axioms WellIndumatchedGirth11.SimpleGraph.akbari_conjecture_4_1\n#print axioms WellIndumatchedGirth11.SimpleGraph.akbari_conjecture_4_1_iff\n' > Audit.lean
+          lake env lean Audit.lean | tee audit.log
+          if grep -Eq 'sorryAx|nativeDecide' audit.log; then exit 1; fi
+      - name: Python verification
+        run: python3 verify.py
+      - name: Publish release after verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'akbari-well-indumatched-girth11-v1.0.0' >/dev/null 2>&1; then
+            zip -q -r WellIndumatchedGirth11_Lean4_v4.36.0.zip lean-toolchain lakefile.toml WellIndumatchedGirth11.lean WellIndumatchedGirth11 verify.py README.md
+            gh release create 'akbari-well-indumatched-girth11-v1.0.0' --target "$GITHUB_SHA" --title 'Akbari girth-11 Lean formalization v1.0.0' --notes 'Prior mathematical proof: Finbow, Hartnell and Plummer (2022), DOI 10.1016/j.dam.2022.06.041. Provisional first Lean formalization; CI verified.' WellIndumatchedGirth11_Lean4_v4.36.0.zip
+          fi

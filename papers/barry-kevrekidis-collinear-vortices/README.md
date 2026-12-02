@@ -28,3 +28,7 @@ See [Main.lean](real-lean/Main.lean), [FORMALIZATION.md](FORMALIZATION.md), and 
 ## Exact finite-range spectral certificates (December 2)
 
 [EVEN-N-EXACT-CERTIFICATES.md](EVEN-N-EXACT-CERTIFICATES.md) and [verify_even_n_exact.py](verify_even_n_exact.py) establish a computer-assisted spectral-gap bound greater than 1.99 for every even N=4,6,...,128. The [untrusted rational witnesses](even-n-certificates.json) are verified using integer residual enclosures and exact Bareiss leading principal minors, with the already verified equilibrium theorem controlling the distance to the true equilibrium. All even N>=130 remain outside this result; the all-N conjecture is still open. No new Lean spectral claim is made.
+
+## Three-neighbour reduction and extended exact certificates (December 2)
+
+[THREE-NEIGHBOUR-CRITERION.md](THREE-NEIGHBOUR-CRITERION.md) proves a fixed-size local lower bound for the adjacent Cauchy weights and an exact prefix-moment expression for the cut flux. A uniform Local-3 inequality at actual equilibria would close the all-dimensional even-N gap. [verify_even_n_local.py](verify_even_n_local.py) and [new witnesses](even-n-local-130-256.json) certify the weaker bound lambda_3(H)>1.1 for all even N=4,6,...,256 using only exact integer comparisons. The earlier >1.99 bound through N=128 is unchanged. General even N>=258 remains open; no new Lean spectral proof is claimed.

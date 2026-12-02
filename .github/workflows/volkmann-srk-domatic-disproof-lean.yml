@@ -1,0 +1,47 @@
+name: Volkmann Conjecture 3.6 — Lean verification
+on:
+  push:
+    branches: [main]
+    paths: ['papers/volkmann-srk-domatic-disproof/**', '.github/workflows/volkmann-srk-domatic-disproof-lean.yml']
+  pull_request:
+    paths: ['papers/volkmann-srk-domatic-disproof/**', '.github/workflows/volkmann-srk-domatic-disproof-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/volkmann-srk-domatic-disproof
+        run: |
+          lake build
+          if grep -REn '\b(sorry|admit|native_decide|axiom)\b' VolkmannSRkDomatic/*.lean; then exit 1; fi
+          cat > Audit.lean <<'EOF'
+          import VolkmannSRkDomatic
+          open VolkmannSRkDomatic
+          #print axioms volkmann_conjecture_3_6_disproof
+          #print axioms dk_domatic_exact
+          #print axioms dk_comp_domatic_exact
+          #print axioms k2_no_counterexample_below_six
+          EOF
+          lake env lean Audit.lean | tee lean-axioms.txt
+          if grep -q 'sorryAx' lean-axioms.txt; then exit 1; fi
+          python3 verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: volkmann-lean-axioms
+          path: papers/volkmann-srk-domatic-disproof/lean-axioms.txt
+      - name: Publish versioned release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view volkmann-srk-domatic-disproof-v1.0.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create volkmann-srk-domatic-disproof-v1.0.0 --target "$GITHUB_SHA" --title "Volkmann Conjecture 3.6 — v1.0.0" --notes "Provisional first universal disproof, original artifacts and Lean CI audit." papers/volkmann-srk-domatic-disproof/manuscript.pdf papers/volkmann-srk-domatic-disproof/manuscript.tex papers/volkmann-srk-domatic-disproof/volkmann_srk_domatic_disproof.zip papers/volkmann-srk-domatic-disproof/verify.py papers/volkmann-srk-domatic-disproof/lean-axioms.txt

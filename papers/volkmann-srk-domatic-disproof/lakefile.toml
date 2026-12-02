@@ -1,0 +1,6 @@
+name = "volkmann_srk_domatic_disproof"
+version = "0.1.0"
+defaultTargets = ["VolkmannSRkDomatic"]
+
+[[lean_lib]]
+name = "VolkmannSRkDomatic"

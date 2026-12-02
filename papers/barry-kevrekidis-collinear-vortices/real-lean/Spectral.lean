@@ -258,5 +258,97 @@ theorem hessian_equilibrium_square (m : ℕ) (x : Fin (2*m) → ℝ)
   <;> ring
 
 
+/-- The actual finite-dimensional ground-state identity. The eigenvector
+relation and positive coordinates are explicit hypotheses, not axioms. -/
+theorem ground_state_identity {n : ℕ} (M : Fin n → Fin n → ℝ)
+    (v z : Fin n → ℝ) (lam : ℝ)
+    (hSym : ∀ i j, M i j = M j i) (hv : ∀ i, 0 < v i)
+    (hEig : ∀ i, (∑ j, M i j * v j) = lam * v i) :
+    (∑ i, ∑ j, M i j * z i * z j)-lam*(∑ i, (z i)^2) =
+      (1/2:ℝ)*(∑ i, ∑ j, (-M i j)*v i*v j*(z i/v i-z j/v j)^2) := by
+  let q := fun i j : Fin n => M i j*z i*z j
+  let p := fun i j : Fin n => M i j*v j*((z i)^2/v i)
+  let r := fun i j : Fin n => M i j*v i*((z j)^2/v j)
+  have hterm (i j : Fin n) :
+      (-M i j)*v i*v j*(z i/v i-z j/v j)^2 =
+        2*q i j-p i j-r i j := by
+    unfold q p r
+    field_simp [(hv i).ne', (hv j).ne'] <;> ring
+  have hp : (∑ i, ∑ j, p i j)=lam*(∑ i, (z i)^2) := by
+    calc
+      _ = ∑ i, (∑ j, M i j*v j)*((z i)^2/v i) := by
+        unfold p
+        simp_rw [Finset.sum_mul]
+      _ = ∑ i, lam*(z i)^2 := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [hEig i]
+        field_simp [(hv i).ne'] <;> ring
+      _ = _ := by rw [Finset.mul_sum]
+  have hr : (∑ i, ∑ j, r i j)=∑ i, ∑ j, p i j := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    unfold r p
+    rw [hSym j i]
+  have hs : (∑ i, ∑ j, (-M i j)*v i*v j*(z i/v i-z j/v j)^2) =
+      2*(∑ i, ∑ j, q i j)-(∑ i, ∑ j, p i j)-(∑ i, ∑ j, r i j) := by
+    simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  rw [hs, hr, hp]
+  unfold q
+  ring
+
+theorem ground_state_term_nonneg {n : ℕ} (M : Fin n → Fin n → ℝ)
+    (v z : Fin n → ℝ) (hv : ∀ i, 0 < v i)
+    (hOff : ∀ i j, i ≠ j → M i j ≤ 0) (i j : Fin n) :
+    0 ≤ (-M i j)*v i*v j*(z i/v i-z j/v j)^2 := by
+  by_cases hij : i=j
+  · subst j
+    simp
+  · exact mul_nonneg (mul_nonneg (mul_nonneg (neg_nonneg.mpr (hOff i j hij))
+      (hv i).le) (hv j).le) (sq_nonneg _)
+
+theorem ground_state_lower_bound {n : ℕ} (M : Fin n → Fin n → ℝ)
+    (v z : Fin n → ℝ) (lam : ℝ)
+    (hSym : ∀ i j, M i j = M j i) (hv : ∀ i, 0 < v i)
+    (hEig : ∀ i, (∑ j, M i j * v j) = lam * v i)
+    (hOff : ∀ i j, i ≠ j → M i j ≤ 0) :
+    lam*(∑ i, (z i)^2) ≤ ∑ i, ∑ j, M i j*z i*z j := by
+  have hs : 0 ≤ ∑ i, ∑ j, (-M i j)*v i*v j*(z i/v i-z j/v j)^2 := by
+    apply Finset.sum_nonneg
+    intro i _
+    apply Finset.sum_nonneg
+    intro j _
+    exact ground_state_term_nonneg M v z hv hOff i j
+  linarith [ground_state_identity M v z lam hSym hv hEig]
+
+/-- Strict positivity on any displacement with a nonconstant scaled ratio
+along a strictly negative edge. This is the equality mechanism in the odd
+sector and in the path Laplacian proof. -/
+theorem ground_state_strict_of_edge {n : ℕ} (M : Fin n → Fin n → ℝ)
+    (v z : Fin n → ℝ) (lam : ℝ)
+    (hSym : ∀ i j, M i j = M j i) (hv : ∀ i, 0 < v i)
+    (hEig : ∀ i, (∑ j, M i j * v j) = lam * v i)
+    (hOff : ∀ i j, i ≠ j → M i j ≤ 0)
+    (i j : Fin n) (hEdge : M i j < 0) (hRatio : z i/v i ≠ z j/v j) :
+    lam*(∑ i, (z i)^2) < ∑ i, ∑ j, M i j*z i*z j := by
+  let k := fun i j : Fin n => (-M i j)*v i*v j*(z i/v i-z j/v j)^2
+  have hn (i j : Fin n) : 0 ≤ k i j :=
+    ground_state_term_nonneg M v z hv hOff i j
+  have hp : 0 < k i j := by
+    unfold k
+    exact mul_pos (mul_pos (mul_pos (neg_pos.mpr hEdge) (hv i)) (hv j))
+      (sq_pos_of_ne_zero (sub_ne_zero.mpr hRatio))
+  have hi : k i j ≤ ∑ b, k i b :=
+    Finset.single_le_sum (fun b _ => hn i b) (Finset.mem_univ j)
+  have hj : (∑ b, k i b) ≤ ∑ a, ∑ b, k a b :=
+    Finset.single_le_sum (fun a _ => Finset.sum_nonneg (fun b _ => hn a b))
+      (Finset.mem_univ i)
+  have hsum := hp.trans_le (hi.trans hj)
+  change 0 < ∑ i, ∑ j, (-M i j)*v i*v j*(z i/v i-z j/v j)^2 at hsum
+  linarith [ground_state_identity M v z lam hSym hv hEig]
+
 end
 end BarryKevrekidis.Spectral

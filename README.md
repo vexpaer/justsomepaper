@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**65 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**67 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -111,6 +111,14 @@ All four imported projects passed the [independent Lean replay and selected-decl
 | [M17 — Amoeba upper bound](papers/m17-amoeba-upper-bound/) | Upper bound and restricted convergence; general M17 open | [Lean CI + axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849549915); four finite-dimensional lemmas |
 | [Erdős #1110](papers/erdos-1110/) | Partial parameter classification and nonrepresentability results | [Lean CI + axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550405); three selected theorems |
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [Lean CI + axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648); main constellation and gap theorems |
+
+
+### Provisional manuscripts — incomplete Lean formalization
+
+| Paper | Main result | Release | Lean verification |
+| --- | --- | --- | --- |
+| [Helfgott MO 338730 — Words and ranks](papers/mo338730-helfgott-words-ranks/) | Provisional first proof candidate for Problem 2 via signed ribbon graphs; Problem 1 prior | — (research import) | [Partial Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo338730-howard-partial-lean.yml) — global counting injection not formalized |
+| [Howard conjecture — General Taylor–Goldstein problem](papers/howard-taylor-goldstein/) | Provisional proof candidate for high-wavenumber unstable growth-rate decay under manuscript hypotheses | — (research import) | [Partial Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo338730-howard-partial-lean.yml) — finite algebra/variational core only; continuous PDE, compactness and Bessel argument pending |
 
 ## Formalizations
 

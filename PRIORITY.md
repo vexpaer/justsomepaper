@@ -141,3 +141,11 @@ Update this register when adding a paper or formalization, revising a priority a
 - Mathematical priority: not first. [Shivam Patel's earlier MathDB proof](https://mathdb.com/p/359927/the-multipartite-orientation-conjecture-for-the-multiplicity) establishes the same theorem and exact 2-adic valuation (posted approximately August/September 2026).
 - Lean priority: provisional, no equivalent earlier formalization found in targeted GitHub and literature searches on 2026-12-02. trureturing's IntegerRoots.lean addresses Question 6.5, not Conjecture 6.4.
 - [Artifact](formalizations/celano-sieger-spiro-conjecture-6-4/).
+
+
+### Provisional research imports (2026-12-03)
+
+| Paper | Mathematical priority | Lean priority and scope |
+| --- | --- | --- |
+| [MO 338730](papers/mo338730-helfgott-words-ranks/) | Problem 2 unified counting proof candidate: provisional; Problem 1 previously solved; Fiedler–Markham 1987 and Traldi 2009 credited | Not claimed; global dual-tree counting injection unformalized |
+| [Howard conjecture](papers/howard-taylor-goldstein/) | General finite-interval stable-stratification decay theorem: provisional; prior special-flow work credited | Not claimed; finite algebra/variational core only; continuous equation, compactness and Bessel exclusion pending |

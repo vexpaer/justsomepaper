@@ -101,8 +101,10 @@ theorem physicalResidue_first {p q : ℕ} (h : p=q ∨ p=q+1)
   have h1 (j : Fin p) : physicalResidueFactor x (firstChargeIndex h i) (firstChargeIndex h j)=
       if i=j then 1 else |a i-a j|⁻¹ := by
     unfold physicalResidueFactor
-    rw [first_index_eq,first_first_sign]
-    simp [a,firstCharge]
+    by_cases hij : i = j
+    · subst j; simp
+    · rw [if_neg (fun h' => hij ((first_index_eq h i j).mp h')),first_first_sign,if_neg hij]
+      simp [a,firstCharge]
   have h2 (j : Fin q) : physicalResidueFactor x (firstChargeIndex h i) (secondChargeIndex h j)=
       |a i-b j| := by
     unfold physicalResidueFactor
@@ -130,8 +132,10 @@ theorem physicalResidue_second {p q : ℕ} (h : p=q ∨ p=q+1)
   have h2 (j : Fin q) : physicalResidueFactor x (secondChargeIndex h i) (secondChargeIndex h j)=
       if i=j then 1 else |b i-b j|⁻¹ := by
     unfold physicalResidueFactor
-    rw [second_index_eq,second_second_sign]
-    simp [b,secondCharge]
+    by_cases hij : i = j
+    · subst j; simp
+    · rw [if_neg (fun h' => hij ((second_index_eq h i j).mp h')),second_second_sign,if_neg hij]
+      simp [b,secondCharge]
   simp_rw [h1,h2]
   rw [prod_except_self,poleResidue_prod_formula,abs_div,Finset.abs_prod,Finset.abs_prod]
   change (∏ j, |b i-a j|)*(∏ j ∈ Finset.univ.erase i, |b i-b j|⁻¹)=_
@@ -159,8 +163,12 @@ theorem physicalResidueFactor_reflect {n : ℕ} (x : Fin n → ℝ)
       have hh := congrArg Fin.rev h
       simpa using hh
     · exact congrArg Fin.rev
-  rw [he,reflection_charge_product,hs i,hs j,
-    show -x i- -x j= -(x i-x j) by ring,abs_neg]
+  by_cases hij : i = j
+  · subst j; simp
+  · have hr (k : Fin n) : x k.rev = -x k := by
+      simpa using hs k.rev
+    rw [if_neg (fun h => hij (he.mp h)),if_neg hij,reflection_charge_product,hr i,hr j,
+      show -x i- -x j= -(x i-x j) by ring,abs_neg]
 
 /-- Reflection preserves positive residue weights for either parity. -/
 theorem physicalResidue_reflect {n : ℕ} (x : Fin n → ℝ)
@@ -216,7 +224,9 @@ theorem physicalResidue_even_self_pair {m : ℕ} (x : Fin (m+m) → ℝ)
   unfold physicalResidueFactor
   rw [if_pos rfl,if_neg (upper_rev_distinct i i),upper_cross_charge,hsign]
   have he : x (upperIndex i)-x (upperIndex i).rev=2*radiusAt x i := by
-    rw [hs (upperIndex i)]
+    have hr : x (upperIndex i).rev = -x (upperIndex i) := by
+      simpa using hs (upperIndex i).rev
+    rw [hr]
     unfold radiusAt
     ring
   rw [he]
@@ -236,9 +246,11 @@ theorem physicalResidue_even_offdiag_pair {m : ℕ} (x : Fin (m+m) → ℝ)
   have hp : 0 < p := radiusAt_pos x hx hs i
   have hq : 0 < q := radiusAt_pos x hx hs j
   have hsum : 0 < p+q := add_pos hp hq
+  have hr : x (upperIndex j).rev = -x (upperIndex j) := by
+    simpa using hs (upperIndex j).rev
   unfold physicalResidueFactor
   rw [if_neg (fun he => hij ((upper_eq_iff i j).mp he)),
-    if_neg (upper_rev_distinct i j),upper_charge,upper_cross_charge,hs (upperIndex j)]
+    if_neg (upper_rev_distinct i j),upper_charge,upper_cross_charge,hr]
   unfold signedRadius
   rw [naturalRadius_apply x i,naturalRadius_apply x j,pow_add]
   change (if (-1:ℝ)^i.val*(-1:ℝ)^j.val=1 then |p-q|⁻¹ else |p-q|)*

@@ -267,5 +267,96 @@ theorem cutA_lt_two_of_folded_equations (m : ℕ) (u t : ℕ → ℝ) (k : ℕ)
   have hp := mul_pos hpos (sub_pos.mpr ht)
   nlinarith only [hh,hp]
 
+/-- Extend the finite positive-half coordinates to natural-number indexing.
+Only the values with k<m are used by the physical cut theorem. -/
+def naturalRadius {m : ℕ} (x : Fin (m+m) → ℝ) (k : ℕ) : ℝ :=
+  if h : k<m then radiusAt x ⟨k,h⟩ else 1
+
+def naturalLogRadius {m : ℕ} (x : Fin (m+m) → ℝ) (k : ℕ) : ℝ :=
+  Real.log (naturalRadius x k)
+
+theorem naturalRadius_apply {m : ℕ} (x : Fin (m+m) → ℝ) (i : Fin m) :
+    naturalRadius x i.val = radiusAt x i := by
+  simp [naturalRadius, i.isLt]
+
+theorem naturalRadius_pos {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (i : ℕ) :
+    0 < naturalRadius x i := by
+  have hs := RealModel.symmetric_of_antimonotone
+    (RealModel.force_antimonotone (m+m)) hx
+  unfold naturalRadius
+  split
+  · exact radiusAt_pos x hx.1 hs _
+  · norm_num
+
+theorem naturalRadius_strict {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (i j : ℕ) (hij : i < j) (hj : j < m) :
+    naturalRadius x i < naturalRadius x j := by
+  have hi : i<m := by omega
+  simp only [naturalRadius,dif_pos hi,dif_pos hj]
+  exact radiusAt_strictMono x hx.1
+    (show (⟨i,hi⟩ : Fin m) < ⟨j,hj⟩ from hij)
+
+theorem naturalLogRadius_strict {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (i j : ℕ) (hij : i < j) (hj : j < m) :
+    naturalLogRadius x i < naturalLogRadius x j :=
+  Real.log_lt_log (naturalRadius_pos x hx i) (naturalRadius_strict x hx i j hij hj)
+
+theorem natural_folded_equilibrium {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (i : ℕ) (hi : i < m) :
+    (naturalRadius x i)^2 = 1/2+hyperForce m (naturalLogRadius x) i := by
+  let a : Fin m := ⟨i,hi⟩
+  have h := folded_equilibrium_hyperbolic x hx a
+  calc
+    (naturalRadius x i)^2 = (radiusAt x a)^2 := by simp [naturalRadius,hi,a]
+    _ = _ := h
+    _ = _ := by
+      unfold hyperForce
+      rw [← Fin.sum_univ_eq_sum_range
+        (fun j : ℕ => (-1:ℝ)^(i+j)/Real.sinh
+          (naturalLogRadius x j-naturalLogRadius x i)) m]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro j _
+      have ha : naturalRadius x i = radiusAt x a := by simp [naturalRadius,hi,a]
+      simp only [naturalLogRadius,naturalRadius_apply,ha,a]
+
+/-- The scalar loss bound A<2 is now derived from the actual full
+even-dimensional reciprocal-force equilibrium, not postulated. -/
+theorem actual_even_cut_loss_lt_two {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    (∑' n, cutA (cutDelta (naturalLogRadius x) k)
+      (distanceTail k (leftDistance (naturalLogRadius x) k))
+      (distanceTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)) n) < 2 := by
+  apply cutA_lt_two_of_folded_equations m (naturalLogRadius x)
+    (fun i => (naturalRadius x i)^2) k hk
+    (naturalLogRadius_strict x hx)
+  · have h := naturalRadius_strict x hx k (k+1) (by omega) hk
+    have hp := naturalRadius_pos x hx k
+    have hq := naturalRadius_pos x hx (k+1)
+    nlinarith [mul_pos (sub_pos.mpr h) (add_pos hp hq)]
+  · exact natural_folded_equilibrium x hx
+
+/-- The analytic cut comparison at each actual even equilibrium.
+Only the remaining identification of these series with residue edge weights
+and the folded Laplacian flux is needed to convert this to a spectral theorem. -/
+theorem actual_even_cut_series_comparison {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    Real.exp (-(11/16:ℝ)) <
+      Real.exp (-(∑' n, cutB (cutDelta (naturalLogRadius x) k)
+        (distanceTail k (leftDistance (naturalLogRadius x) k))
+        (distanceTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)) n))/
+      (∑' n, cutZ (cutDelta (naturalLogRadius x) k)
+        (distanceTail k (leftDistance (naturalLogRadius x) k))
+        (distanceTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)) n) := by
+  let u := naturalLogRadius x
+  have hu := naturalLogRadius_strict x hx
+  have hd : 0 < cutDelta u k := sub_pos.mpr (hu k (k+1) (by omega) hk)
+  exact cut_comparison_of_distances (cutDelta u k) k (m-(k+2))
+    (leftDistance u k) (rightDistance u m k) hd
+    (leftDistance_mono m u k hk hu) (rightDistance_mono m u k hk hu)
+    (leftDistance_pos m u k hk hu) (rightDistance_pos m u k hk hu)
+    (actual_even_cut_loss_lt_two x hx k hk)
+
 end
 end BarryKevrekidis.Spectral

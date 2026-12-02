@@ -34,7 +34,8 @@ theorem cutA_nonneg (delta : ℝ) (U V : ℕ → ℝ) (hd : 0 < delta)
   unfold cutA
   have h := (Real.sinh_pos_iff.mpr hd).le
   have hr := (oddDecay_pos delta n).le
-  positivity
+  exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) h) (add_nonneg (by norm_num) hr))
+    (add_nonneg (hU n) (hV n))
 
 theorem cutD_nonneg (delta : ℝ) (U V : ℕ → ℝ) (hd : 0 < delta)
     (hU : ∀ n, 0 ≤ U n) (hV : ∀ n, 0 ≤ V n) (n : ℕ) :

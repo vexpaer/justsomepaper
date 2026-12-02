@@ -129,7 +129,9 @@ theorem odd_residue_sum_one {n : ℕ} (a : Fin (n+1) → ℝ) (b : Fin n → ℝ
   rw [h]
   apply Finset.sum_congr rfl
   intro i _
-  rw [poleResidue_prod_formula,Lagrange.eval_nodal]
+  rw [poleResidue_prod_formula]
+  unfold rootPolynomial
+  rw [Lagrange.eval_nodal]
 
 /-- At every opposite root the signed squared-denominator sum is minus
 the reciprocal of the opposite residue. -/

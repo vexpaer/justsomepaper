@@ -1,6 +1,6 @@
 name = "barry_kevrekidis_real"
 version = "0.1.0"
-defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss", "ResidueCut", "CauchyGram", "CauchyFractions", "PathGap", "CauchyCoefficients", "CauchyRoots", "CauchyOrthogonal", "CauchySOS", "CauchyDifference", "CauchyEvenHessian", "CauchyOddHessian", "PhysicalCharge", "BlockSpectrum"]
+defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss", "ResidueCut", "CauchyGram", "CauchyFractions", "PathGap", "CauchyCoefficients", "CauchyRoots", "CauchyOrthogonal", "CauchySOS", "CauchyDifference", "CauchyEvenHessian", "CauchyOddHessian", "PhysicalCharge", "BlockSpectrum", "PhysicalCauchy"]
 
 [[require]]
 name = "mathlib"
@@ -93,3 +93,6 @@ name = "PhysicalCharge"
 
 [[lean_lib]]
 name = "BlockSpectrum"
+
+[[lean_lib]]
+name = "PhysicalCauchy"

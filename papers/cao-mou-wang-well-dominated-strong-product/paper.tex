@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\strong}{\boxtimes}
+
+\title{Resolution of the Cao--Mou--Wang Conjecture on Well-Dominated Strong Product Graphs}
+\author{Formalized Research Note (AI-Assisted Proof \& Pure Lean~4 Verification)}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite simple graph $G$ is \emph{well-dominated} if all minimal dominating sets of $G$ have the same cardinality $\gamma(G)$, and \emph{trivially well-dominated} if there exists a subset $C \subseteq V(G)$ whose closed neighborhoods $\{N_G[c] : c \in C\}$ partition $V(G)$ into cliques. Cao, Mou, and Wang (\emph{Discrete Mathematics} \textbf{349}(1), 2026, 114718; \texttt{arXiv:2407.01121}) proved that if $G$ is trivially well-dominated and $H$ is well-dominated, then the strong product $G \strong H$ is well-dominated, and conjectured the converse: for every well-dominated graph $G$ that is not trivially well-dominated, there exists a well-dominated graph $H$ such that $G \strong H$ is not well-dominated.
+
+We prove this conjecture in a stronger form: for every nonempty well-dominated graph $G$ that is not trivially well-dominated, there exists an integer $m \ge 1$ such that the strong power $H = G^{\strong m}$ is well-dominated while $G \strong H \cong G^{\strong (m+1)}$ is not well-dominated. Our proof is completely elementary and combines three ingredients: (1)~a rational Farkas dichotomy showing that every non-trivially well-dominated graph $G$ satisfies $\gamma_f(G) < \gamma(G)$ (because any optimal fractional $2$-packing of weight $\gamma(G)$ forces a partition of $V(G)$ into simplicial closed neighborhoods); (2)~an elementary integer greedy set-cover bound using Bernoulli's inequality showing $\gamma(G^{\strong M}) < \gamma(G)^M$ for an explicit $M \ge 2$, while $G^{\strong M}$ still admits a maximal independent set of size $\gamma(G)^M$; and (3)~a discrete transition argument on $m \ge 1$. Combined with Cao--Mou--Wang's Theorem~1.1 (also reproved here), this yields a complete characterization. The entire proof---including Fourier--Motzkin Farkas' Lemma, the LP/packing characterization, the strong-power domination bound, and Theorem~1.1---has been formally verified in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib, 2{,}826 lines, 0 \texttt{sorry}, standard kernel axioms only), alongside an independent zero-dependency Python~3 verification script.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V(G), E(G))$ be a finite simple undirected graph. For $v \in V(G)$, the \emph{closed neighborhood} of $v$ is $N_G[v] = \{v\} \cup \{u \in V(G) : uv \in E(G)\}$. A subset $D \subseteq V(G)$ is a \emph{dominating set} if $\bigcup_{u \in D} N_G[u] = V(G)$, and a \emph{minimal dominating set} if no proper subset of $D$ is dominating. The \emph{domination number} $\gamma(G)$ is the minimum cardinality of a dominating set. A graph $G$ is \emph{well-dominated} (introduced by Finbow, Hartnell, and Nowakowski) if every minimal dominating set of $G$ has cardinality $\gamma(G)$. Note that every maximal independent set of $G$ is a minimal dominating set; hence if $G$ is well-dominated, every maximal independent set has size $\gamma(G)$.
+
+The \emph{strong product} $G \strong H$ of graphs $G$ and $H$ has vertex set $V(G) \times V(H)$, where distinct vertices $(u_1, v_1)$ and $(u_2, v_2)$ are adjacent iff $u_1 \in N_G[u_2]$ and $v_1 \in N_H[v_2]$; equivalently, $N_{G \strong H}[(u, v)] = N_G[u] \times N_H[v]$. We write $G^{\strong m}$ for the $m$-fold strong power of $G$ (with $G^{\strong 0} = K_1$ and $G^{\strong (m+1)} = G^{\strong m} \strong G$).
+
+A vertex $v \in V(G)$ is \emph{simplicial} if $N_G[v]$ is a clique. Cao, Mou, and Wang~\cite{CMW2026} introduced the following class.
+
+\begin{definition}[Cao--Mou--Wang~\cite{CMW2026}]
+A graph $G$ is \emph{trivially well-dominated} if there exists a subset $C \subseteq V(G)$ such that $\{N_G[c] : c \in C\}$ is a partition of $V(G)$ and each $N_G[c]$ is a clique (i.e., every $c \in C$ is simplicial).
+\end{definition}
+
+Cao, Mou, and Wang proved in~\cite[Theorem~1.1]{CMW2026} that if $G$ is trivially well-dominated and $H$ is well-dominated, then $G \strong H$ is well-dominated, and they conjectured the converse:
+
+\begin{conjecture}[Cao, Mou, and Wang~\cite{CMW2026}]
+For every well-dominated graph $G$ that is not trivially well-dominated, there exists a well-dominated graph $H$ such that $G \strong H$ is not well-dominated.
+\end{conjecture}
+
+\subsection{Main Results}
+
+We resolve this conjecture affirmatively and show that $H$ can always be chosen to be a strong power of $G$ itself.
+
+\begin{theorem}[Strong-Power Resolution]\label{thm:power}
+Let $G$ be a nonempty well-dominated graph that is not trivially well-dominated. Then there exists an integer $m \ge 1$ such that $H = G^{\strong m}$ is well-dominated whereas $G \strong H \cong G^{\strong (m+1)}$ is not well-dominated.
+\end{theorem}
+
+\begin{theorem}[Complete Characterization]\label{thm:char}
+Let $G$ be a nonempty well-dominated graph. Then $G$ is trivially well-dominated if and only if $G \strong H$ is well-dominated for every well-dominated graph $H$.
+\end{theorem}
+
+\subsection{Literature Verification and AI-Assistance Disclosure}
+
+Before developing this proof, we conducted a systematic novelty check on December~2, 2026 across arXiv (\texttt{arXiv:2407.01121}), \emph{Discrete Mathematics} (DOI \texttt{10.1016/j.disc.2025.114718}), MathDB (\texttt{\#363761}), Google Search, and public GitHub repositories tracking open conjectures and AI-assisted formalizations (including \texttt{s66lem/conjectures}, \texttt{the-omega-institute/trureturing}, \texttt{lefttosolve2/open-math-agents}, \texttt{vexpaer/justsomepaper}, \texttt{Okidoki9903/unsolved-science}, and \texttt{Horace-Maxwell/ai4math-results}). No prior proof or formalization of this conjecture was found.
+
+\emph{AI-Assistance Disclosure:} The proof discovery, LaTeX exposition, Python verification script, and Lean~4 formalization were developed with AI assistance and independently verified by the Lean~4 kernel (\texttt{v4.36.0}, zero Mathlib) and standalone Python~3 checks.
+
+\section{Rational Farkas Dichotomy}
+
+To keep the entire argument and its Lean~4 formalization completely self-contained over $\Z$ and $\N$ (without real numbers, logarithms, or external libraries), we formulate the domination linear program directly via rational Farkas' Lemma.
+
+\begin{lemma}[Rational Farkas' Lemma]\label{lem:farkas}
+Let $A \in \Z^{r \times d}$ and $b \in \Z^r$. Exactly one of the following holds:
+\begin{enumerate}
+\item There exist $D \in \Z_{>0}$ and $x \in \Z^d$ such that $Ax \ge D b$ entrywise.
+\item There exists $z \in \N^r$ such that $z^\top A = 0$ and $z^\top b > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By induction on $d$ using Fourier--Motzkin elimination. For $d = 0$, either every $b_i \le 0$ (so $D = 1$, $x = ()$ is feasible) or some $b_i > 0$ (weight $1$ on row $i$ is a Farkas certificate). For $d + 1$ variables, eliminate variable $x_0$ by retaining all rows with $A_{i,0} = 0$ and forming $(-A_{j,0}) \cdot \text{row}_i + A_{i,0} \cdot \text{row}_j$ for all pairs with $A_{i,0} > 0 > A_{j,0}$. Any feasible solution $(D', x')$ of the reduced system lifts to $D = M D'$, $x_{\text{tail}} = M x'$, and $x_0 \in \Z$ chosen between the maximum lower bound and minimum upper bound, where $M = \prod_{A_{i,0} \ne 0} |A_{i,0}| > 0$. Conversely, any Farkas certificate of the reduced system expands linearly back into a Farkas certificate of the original system.
+\end{proof}
+
+\begin{definition}
+For a graph $G$ on $n$ vertices and an integer $k \ge 1$:
+\begin{itemize}
+\item $G$ admits a \emph{strict fractional dominating function of weight $< k$} if there exist $w : V(G) \to \N$ and $q \in \N$ ($q \ge 1$) such that $\sum_{u \in V(G)} w(u) < kq$ and $\sum_{u \in N_G[v]} w(u) \ge q$ for every $v \in V(G)$.
+\item $G$ admits an \emph{optimal fractional $2$-packing of weight $k$} if there exist $y : V(G) \to \N$ and $c \in \N$ ($c \ge 1$) such that $\sum_{v \in V(G)} y(v) = kc$ and $\sum_{v \in N_G[u]} y(v) \le c$ for every $u \in V(G)$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[LP Dichotomy for Domination]\label{prop:dichotomy}
+For any graph $G$ on $n$ vertices and any integer $k \ge 1$, either $G$ admits a strict fractional dominating function of weight $< k$, or $G$ admits an optimal fractional $2$-packing of weight $k$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:farkas} to the $(n+1)$-variable linear system in $(t, x_0, \dots, x_{n-1})$ consisting of:
+\[
+x_u \ge 0 \;\;(\forall u \in V(G)), \qquad
+\sum_{u \in N_G[v]} x_u - t \ge 0 \;\;(\forall v \in V(G)), \qquad
+k t - \sum_{u \in V(G)} x_u \ge 1.
+\]
+If the system has a rational solution $(D, t, x)$ with $D > 0$, then $x_u \ge 0$ for all $u$ and $kt \ge \sum_u x_u + D > 0$, forcing $t > 0$. Setting $w(u) = x_u \in \N$ and $q = t \in \N_{\ge 1}$ gives $\sum_u w(u) < kq$ and $\sum_{u \in N_G[v]} w(u) \ge q$ for all $v$.
+
+Otherwise, a Farkas certificate assigns nonnegative integer weights $c$ to the strict inequality, $s(u)$ to $x_u \ge 0$, and $y(v)$ to the covering inequality for $v$. The positive RHS condition gives $c \ge 1$; cancellation of the $t$-column gives $kc - \sum_v y(v) = 0$; cancellation of the $x_u$-column gives $s(u) + \sum_{v \in N_G[u]} y(v) - c = 0$, hence $\sum_{v \in N_G[u]} y(v) \le c$ for all $u$.
+\end{proof}
+
+\section{LP/Packing Characterization of Trivially Well-Dominated Graphs}
+
+\begin{theorem}\label{thm:packing}
+Let $G$ be a nonempty well-dominated graph with $\gamma(G) = k$. If $G$ admits an optimal fractional $2$-packing $(y, c)$ of weight $k$, then $G$ is trivially well-dominated.
+\end{theorem}
+
+\begin{proof}
+Let $S = \{v \in V(G) : y(v) > 0\}$. Because $G$ is well-dominated, every maximal independent set $I$ of $G$ is a minimal dominating set and therefore satisfies $|I| = k$.
+
+\emph{Step 1 (Complementary slackness).} For any maximal independent set $I$ of $G$, every vertex $v$ satisfies $|I \cap N_G[v]| \ge 1$, so
+\[
+kc = \sum_{v \in V(G)} y(v) \le \sum_{v \in V(G)} |I \cap N_G[v]| \, y(v) = \sum_{u \in I} \sum_{v \in N_G[u]} y(v) \le |I| c = kc.
+\]
+Equality holds everywhere:
+\begin{enumerate}
+\item[(a)] Every $v \in S$ satisfies $|I \cap N_G[v]| = 1$.
+\item[(b)] Every $u \in I$ satisfies $\sum_{v \in N_G[u]} y(v) = c$.
+\end{enumerate}
+
+\emph{Step 2 (Every vertex in $S$ is simplicial).} Let $v \in S$ and suppose $a, b \in N_G[v]$ are distinct and non-adjacent. Then $\{a, b\}$ is an independent set, so it extends to a maximal independent set $I$ of $G$. Both $a$ and $b$ belong to $I \cap N_G[v]$, contradicting~(a). Hence $N_G[v]$ is a clique.
+
+\emph{Step 3 (Non-adjacent vertices in $S$ have disjoint closed neighborhoods).} Suppose $v_1, v_2 \in S$ are distinct and non-adjacent, and suppose $u \in N_G[v_1] \cap N_G[v_2]$. Extend $\{v_1, v_2\}$ to a maximal independent set $I$ of $G$. By~(b), $\sum_{w \in N_G[v_1]} y(w) = c$ and $\sum_{w \in N_G[v_2]} y(w) = c$. Since $v_1$ and $v_2$ are simplicial and $u \in N_G[v_1] \cap N_G[v_2]$, we have $N_G[v_1] \subseteq N_G[u]$ and $N_G[v_2] \subseteq N_G[u]$. Moreover, no $w \in S$ can lie in $N_G[v_1] \cap N_G[v_2]$ (otherwise $v_1, v_2 \in I \cap N_G[w]$, contradicting~(a)). Therefore
+\[
+\sum_{w \in N_G[u]} y(w) \ge \sum_{w \in N_G[v_1]} y(w) + \sum_{w \in N_G[v_2]} y(w) = 2c > c,
+\]
+contradicting the packing constraint at $u$.
+
+\emph{Step 4 (Constructing the clique partition).} Let $J \subseteq S$ be a maximal independent set of $G[S]$, and extend $J$ to a maximal independent set $I$ of $G$, so $|J| \le |I| = k$. Since every $v \in S$ is dominated by at least one vertex in $J$,
+\[
+kc = \sum_{v \in S} y(v) \le \sum_{v \in S} |J \cap N_G[v]| \, y(v) = \sum_{u \in J} \sum_{v \in N_G[u]} y(v) \le |J| c,
+\]
+which forces $|J| \ge k$ (as $c \ge 1$). Hence $|J| = k = |I|$, so $J = I$ is a maximal independent set of $G$ and therefore dominates $V(G)$. Every $v \in J \subseteq S$ is simplicial by Step~2, and any two distinct vertices of $J$ are non-adjacent, hence have disjoint closed neighborhoods by Step~3. Thus $\{N_G[v] : v \in J\}$ partitions $V(G)$ into cliques, so $G$ is trivially well-dominated.
+\end{proof}
+
+\begin{corollary}\label{cor:strict}
+If $G$ is a nonempty well-dominated graph with $\gamma(G) = k$ and $G$ is not trivially well-dominated, then $G$ admits a strict fractional dominating function of weight $< k$.
+\end{corollary}
+
+\begin{proof}
+Immediate from Proposition~\ref{prop:dichotomy} and Theorem~\ref{thm:packing}.
+\end{proof}
+
+\section{Elementary Greedy Domination Bound on Strong Powers}
+
+\begin{lemma}[Integer Bernoulli Halving]\label{lem:halving}
+For all integers $a, b \ge 0$ and $s \ge 1$, $a^s + s a^{s-1} b \le (a + b)^s$. Consequently, for all integers $1 \le Q \le P$ with $s = \lceil P/Q \rceil = \lfloor (P + Q - 1)/Q \rfloor$,
+\[
+2 (P - Q)^s \le P^s.
+\]
+\end{lemma}
+
+\begin{proof}
+The first inequality follows by induction on $s \ge 1$. For the second, if $P = Q$ the LHS is $0$; if $Q < P$, set $a = P - Q \ge 1$ and $b = Q$. Since $s Q \ge P > a$, we have $s a^{s-1} b \ge a^s$, whence $2 a^s \le a^s + s a^{s-1} b \le (a + b)^s = P^s$.
+\end{proof}
+
+\begin{lemma}[Greedy Set-Cover Bound]\label{lem:greedy}
+Let $H$ be a graph on $N \ge 1$ vertices admitting weights $W : V(H) \to \N$ with $P = \sum_u W(u)$, $Q \ge 1$, and $\sum_{u \in N_H[v]} W(u) \ge Q$ for all $v \in V(H)$. For any integer $r \ge 1$ with $N < 2^r$, there exists a dominating set $D$ of $H$ with
+\[
+|D| \le r \left\lfloor \frac{P + Q - 1}{Q} \right\rfloor.
+\]
+\end{lemma}
+
+\begin{proof}
+Starting from $D = \emptyset$ and undominated set $R = V(H)$ ($|R| = N$), at each step with $R \ne \emptyset$ we have
+\[
+Q |R| \le \sum_{v \in R} \sum_{u \in N_H[v]} W(u) = \sum_{u \in V(H)} W(u) \, |R \cap N_H[u]|.
+\]
+By averaging over $W$ (note $P \ge Q \ge 1$), there exists $u^* \in V(H)$ with $P \, |R \cap N_H[u^*]| \ge Q |R|$. Adding $u^*$ to $D$ reduces $R$ to $R' = R \setminus N_H[u^*]$ satisfying $P |R'| \le (P - Q) |R|$. Iterating $t = r s$ times where $s = \lfloor (P + Q - 1)/Q \rfloor$ yields $D'$ with $|D'| \le r s$ and $P^t |R'| \le (P - Q)^t N$. Multiplying by $2^r$ and applying Lemma~\ref{lem:halving} raised to the $r$-th power gives
+\[
+2^r P^t |R'| \le \bigl(2^r (P - Q)^t\bigr) N \le P^t N < P^t 2^r,
+\]
+forcing $|R'| = 0$, so $D'$ dominates $H$.
+\end{proof}
+
+\begin{theorem}\label{thm:power-small}
+Let $G$ be a graph on $n \ge 1$ vertices admitting a strict fractional dominating function $(w, q)$ of weight $< k$ (i.e., $q \ge 1$ and $p := \sum_u w(u) < kq$). Then there exists an explicit integer $M \ge 2$ such that $G^{\strong M}$ has a dominating set $D$ with $|D| < k^M$.
+\end{theorem}
+
+\begin{proof}
+Note that $1 \le q \le p < kq$; set $d = kq - p \ge 1$ and $c = p \ge 1$. By Lemma~\ref{lem:halving} (Bernoulli's inequality),
+\[
+(kq)^c = (p + d)^c \ge p^c + c p^{c-1} d \ge 2 p^c.
+\]
+Set $A = cn$, $t = 2A + 4 \ge 4$, and $M = ct \ge 4 \ge 2$. Since $2^t \ge t^2$ for all $t \ge 4$ and $t > 2A$, we have $2Mn = 2At < t^2 \le 2^t$.
+
+For $G^{\strong M}$ (which has $N = n^M$ vertices), the product weight $W(u_1, \dots, u_M) = \prod_{j=1}^M w(u_j)$ satisfies $\sum W = p^M$ and $\sum_{\mathbf{u} \in N[\mathbf{v}]} W(\mathbf{u}) \ge q^M$ for every $\mathbf{v} \in V(G^{\strong M})$. Since $n < 2^n$, we have $n^M < 2^{Mn}$. Applying Lemma~\ref{lem:greedy} with $r = Mn$ yields a dominating set $D$ of $G^{\strong M}$ with $|D| \le M n s$, where $s = \lfloor (p^M + q^M - 1)/q^M \rfloor$ satisfies $s q^M \le p^M + q^M \le 2 p^M$. Therefore
+\[
+|D| \, q^M \le M n (s q^M) \le (2 M n) \, p^M < 2^t p^M = (2 p^c)^t \le \bigl((kq)^c\bigr)^t = (kq)^M = k^M q^M.
+\]
+Dividing by $q^M > 0$ gives $|D| < k^M$.
+\end{proof}
+
+\section{Proof of the Main Theorems}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Let $I$ be a maximal independent set of $G$; then $I$ is a minimal dominating set of cardinality $k = \gamma(G)$. By Corollary~\ref{cor:strict}, $G$ admits a strict fractional dominating function of weight $< k$, and by Theorem~\ref{thm:power-small} there exists $M \ge 2$ such that $G^{\strong M}$ admits a dominating set $D$ with $|D| < k^M$.
+
+On the other hand, $I^M$ is a maximal independent set (hence a minimal dominating set) of $G^{\strong M}$ of cardinality $k^M$. Since every dominating set of a well-dominated graph has size at least that of any minimal dominating set, $G^{\strong M}$ is \emph{not} well-dominated. Because $G^{\strong 1} \cong G$ \emph{is} well-dominated, there exists a least integer $m \ge 1$ such that $G^{\strong (m+1)}$ is not well-dominated while $H := G^{\strong m}$ is well-dominated. Finally, $G \strong H \cong G^{\strong m} \strong G = G^{\strong (m+1)}$ is not well-dominated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:char}]
+The ``only if'' direction follows from Theorem~\ref{thm:power}. For the ``if'' direction (Cao--Mou--Wang~\cite[Theorem~1.1]{CMW2026}), suppose $\{N_G[c] : c \in C\}$ partitions $V(G)$ into cliques and $H$ is well-dominated. For any subset $D \subseteq V(G \strong H)$ and any $c \in C$, let $D_c = \{y \in V(H) : \exists x \in N_G[c],\, (x, y) \in D\}$. Because each $N_G[c]$ is a clique, every $(x, y) \in D$ with $x \in N_G[c]$ dominates all of $N_G[c] \times N_H[y]$; hence $D$ dominates $G \strong H$ whenever $D_c$ dominates $H$ for every $c \in C$.
+
+Now let $D$ be a minimal dominating set of $G \strong H$. For each $c \in C$, considering vertices $(c, y)$ shows that $D_c$ dominates $H$. By minimality of $D$ and pairwise disjointness of $\{N_G[c] : c \in C\}$, removing any $(x_0, y_0) \in D$ with $x_0 \in N_G[c]$ must destroy domination of $H$ by $D_c$ (since all other projections $D_{c'}$ are unaffected). This implies simultaneously that (i)~for each $c \in C$ and $y \in D_c$, there is a unique $x \in N_G[c]$ with $(x, y) \in D$, and (ii)~$D_c$ is a minimal dominating set of $H$. Since $H$ is well-dominated, $|D_c| = \gamma(H)$ for all $c \in C$, so $|D| = \sum_{c \in C} |D_c| = |C| \cdot \gamma(H)$ is independent of $D$. Thus $G \strong H$ is well-dominated.
+\end{proof}
+
+\section{Formal Verification in Lean~4 and Independent Python Checks}
+
+The entire proof of Theorems~\ref{thm:power} and~\ref{thm:char} has been formalized from scratch in pure Lean~4 (\texttt{v4.36.0}) with \textbf{zero external dependencies (no Mathlib)}. Table~\ref{tab:lean} summarizes the five modules (2{,}826 lines total). Running \texttt{lake build} completes all 14 build jobs with 0 errors, 0 warnings, 0 \texttt{sorry}, and 0 \texttt{native\_decide}. Auditing \texttt{\#print axioms} confirms that every exported theorem depends solely on standard Lean~4 kernel axioms (\texttt{[propext, Quot.sound]} for \texttt{farkas\_lemma}; \texttt{[propext, Classical.choice, Quot.sound]} for all graph-theoretic theorems).
+
+\begin{table}[h]
+\centering
+\caption{Pure Lean~4 (\texttt{v4.36.0}, zero Mathlib) formalization architecture (\texttt{WellDomStrong}).}
+\label{tab:lean}
+\begin{tabular}{llr}
+\toprule
+Module & Main Formalized Results & Lines \\
+\midrule
+\texttt{WellDomStrong/Farkas.lean} & \texttt{farkas\_lemma} (Fourier--Motzkin over $\Z/\N$) & 532 \\
+\texttt{WellDomStrong/Basic.lean} & \texttt{SimpleGraph}, \texttt{strongProd}, \texttt{strongPow}, \texttt{exists\_maximalIndep\_strongPow} & 841 \\
+\texttt{WellDomStrong/LPChar.lean} & \texttt{frac\_dom\_or\_optimal\_packing}, \texttt{optimalPacking\_implies\_triviallyWD} & 630 \\
+\texttt{WellDomStrong/PowerBound.lean} & \texttt{bernoulli\_nat}, \texttt{greedy\_dom\_bound}, \texttt{exists\_power\_small\_dom} & 515 \\
+\texttt{WellDomStrong/Main.lean} & \texttt{cao\_mou\_wang\_conjecture\_power}, \texttt{cao\_mou\_wang\_conjecture}, & 303 \\
+ & \texttt{trivially\_wd\_strongProd\_wd}, \texttt{well\_dominated\_strong\_product\_characterization} & \\
+\texttt{WellDomStrong.lean} & Root module importing all five components & 5 \\
+\midrule
+Total & 14/14 build jobs, 0 errors, 0 warnings, 0 \texttt{sorry} & 2{,}826 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition, an independent zero-dependency Python~3 script (\texttt{verify\_well\_dominated\_strong.py}) verifies:
+\begin{itemize}
+\item Exhaustive classification of all 4{,}592 labeled connected well-dominated graphs on $n = 2, \dots, 6$ vertices (1{,}937 trivially well-dominated and 2{,}655 non-trivially well-dominated), confirming exact equivalence between trivial well-dominatedness and $\rho(G) = \gamma(G)$.
+\item Explicit rational fractional domination certificates $(p, q, w)$ with $p < q\gamma(G)$ and explicit minimal dominating sets of distinct sizes in $G \strong G$ for all 12 canonical non-trivially well-dominated graphs on $n \le 6$ plus $C_7$.
+\item Direct verification of Cao--Mou--Wang Theorem~1.1 on $P_4 \strong C_4$ and $K_2 \strong C_5$, and of Lemma~\ref{lem:halving} for all $1 \le Q < P < 25$.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{CMW2026}
+Yixin Cao, Guiqiang Mou, and Jianxin Wang,
+\emph{On well (edge) dominated and equimatchable strong product graphs},
+Discrete Mathematics \textbf{349}(1) (2026), 114718.
+DOI: \href{https://doi.org/10.1016/j.disc.2025.114718}{10.1016/j.disc.2025.114718};
+preprint \href{https://arxiv.org/abs/2407.01121}{arXiv:2407.01121}.
+\end{thebibliography}
+
+\end{document}

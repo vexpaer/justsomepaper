@@ -1,6 +1,6 @@
 # Barry–Kevrekidis collinear alternating-sign point vortices
 
-**Latest checkpoint:** 297 declarations individually passed staged Lean axiom audits; the all-N `conjecture46_proved` source is assembled, but its complete kernel verification remains pending. See the final checkpoint section below.
+**Latest checkpoint:** 306 of 364 distinct declaration targets have passed staged Lean axiom audits; the all-N `conjecture46_proved` source is assembled, but its complete kernel verification remains pending. See the final checkpoint section below.
 
 
 **Conjecture 4.5: complete Lean-verified proof for every N ≥ 2, including uniqueness in the ordered chamber and automatic reflection symmetry. Mathematical and formalization priority remain provisional.** **Conjecture 4.6: complete all-N analytic proof candidate (December 2), including the formerly missing general even-N case.** Independent mathematical review and complete Lean formalization of 4.6 are pending.
@@ -102,3 +102,10 @@ The unconditional all-N theorem has now been assembled in source: [Conjecture46.
 New proof modules: `ResidueGraph`, `ResidueModes`, `FinalInertia`, `PathQuadratic`, `EvenGraphGap`, `ParityGeometry`, `OddGraphGap`, `ParityTransfer`, and `Conjecture46`. The latter seven modules have 63 additional audit targets at this checkpoint. Fixes for the reported path and inertia elaboration errors are committed; their CI and downstream verification are still pending. The final theorem is explicitly included in the CI axiom whitelist audit: [assembly CI](https://github.com/vexpaer/justsomepaper/actions/runs/46892137474).
 
 Status: **assembled proof candidate, verification in progress**, not a completed Lean formalization of 4.6. No v3.0.0 release or final verification claim is made. The formal spectral statement concerns the physical block Jacobian as defined in the real-coordinate model.
+
+
+## Latest verified checkpoint (December 2, continued)
+
+[CI run 46892757569](https://github.com/vexpaer/justsomepaper/actions/runs/46892757569) passed the five PathQuadratic and four FinalInertia declarations, increasing the verified distinct real-model total to **306**. The overall run failed on EvenGraphGap; three reported elaboration errors were patched in [cc02a90](https://github.com/vexpaer/justsomepaper/commit/cc02a90c435c6f9aaa1225265dd5801c6b09c4c8). Reflection geometry and odd graph compression have been decoupled from that dependency. [CartesianLinearization.lean](real-lean/CartesianLinearization.lean) adds four pending directional-derivative declarations connecting the normalized Cartesian ODE to the block model. This is not yet a verified Fréchet derivative or a verified end-to-end spectral theorem.
+
+The [audit manifest](real-lean/audit-targets.json) preserves all 364 distinct declaration targets from the prior workflow. The [CI driver](real-lean/audit.py) builds in dependency order, audits successfully compiled modules in one Lean session, and requires every target and the full project build to pass. The allowed axioms remain unchanged. The CI caches pinned dependency artifacts, not this project's proof objects. There are **58 pending targets** at this checkpoint; the final `conjecture46_proved` theorem and v3 release remain pending.

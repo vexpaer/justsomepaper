@@ -1,0 +1,45 @@
+name: O11 Glauber pi-Toom - Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/o11-glauber-pi-toom-time-crystal/**'
+      - '.github/workflows/o11-glauber-pi-toom-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/o11-glauber-pi-toom-time-crystal/**'
+      - '.github/workflows/o11-glauber-pi-toom-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/o11-glauber-pi-toom-time-crystal
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean project
+        run: |
+          set -euo pipefail
+          lean --version
+          lake build
+          lake env lean O11.lean | tee lean-axioms.txt
+      - name: Reject unfinished proofs and custom axioms
+        run: |
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\\b(sorry|admit)\\b' O11.lean; then
+            exit 1
+          fi
+          echo "No sorry/admit/custom axiom/opaque declarations."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: o11-glauber-pi-toom-lean-axioms
+          path: papers/o11-glauber-pi-toom-time-crystal/lean-axioms.txt
+          if-no-files-found: warn

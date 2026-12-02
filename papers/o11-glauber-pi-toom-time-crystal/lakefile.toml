@@ -1,0 +1,6 @@
+name = "o11-glauber-pi-toom"
+version = "0.1.0"
+defaultTargets = ["O11"]
+
+[[lean_lib]]
+name = "O11"

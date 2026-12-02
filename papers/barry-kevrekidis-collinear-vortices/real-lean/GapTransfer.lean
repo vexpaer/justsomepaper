@@ -35,11 +35,9 @@ theorem quadratic_shift_eigenmode (K : Matrix n n ℝ) (hK : Kᵀ=K)
     rw [symmetric_bilinear_swap K hK,hEig,dotProduct_smul,horth]
     simp
   unfold matrixQuadratic
-  rw [Matrix.mulVec_sub,Matrix.mulVec_smul,hEig,sub_dotProduct,dotProduct_sub,
-    dotProduct_sub,dotProduct_smul,dotProduct_smul,horth,hcross,
-    smul_dotProduct,smul_dotProduct,dotProduct_smul,dotProduct_smul]
-  simp [smul_eq_mul]
-  <;> ring
+  rw [Matrix.mulVec_sub,Matrix.mulVec_smul,hEig,sub_dotProduct,dotProduct_sub,dotProduct_sub]
+  simp only [smul_dotProduct,dotProduct_smul,horth,hcross,smul_eq_mul,mul_zero,sub_zero,sub_neg_eq_add]
+  ring
 
 /-- Hyperplane transfer for a symmetric shifted Hessian.
 This avoids a separate min-max or interlacing argument in both parity

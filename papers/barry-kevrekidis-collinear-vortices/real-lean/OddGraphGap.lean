@@ -53,8 +53,8 @@ theorem oddGraphCompression_symm {m : ℕ} (x : Fin (m+1+m) → ℝ)
     calc
       _ = residueGraphWeight x (oddUpperIndex j).rev (oddUpperIndex i) :=
         residueGraphWeight_symm x _ _
-      _ = _ := by simpa using residueGraphWeight_reflect x hs
-        (oddUpperIndex j) (oddUpperIndex i).rev
+      _ = _ := by
+        simpa using (residueGraphWeight_reflect x hs (oddUpperIndex j) (oddUpperIndex i).rev)
   -- The same equality is also obtained by reflecting the transposed edge.
   unfold oddGraphCompression
   simp only [Matrix.sub_apply,Matrix.of_apply]
@@ -142,7 +142,7 @@ theorem residueGraph_odd_action_reflect {n : ℕ} (x v : Fin n → ℝ)
   change (∑ j, residueGraphWeight x i.rev j*(v i.rev-v j))=
     -(∑ j, residueGraphWeight x i j*(v i-v j))
   calc
-    _ = ∑ j, residueGraphWeight x i.rev j.rev*(v i.rev-v j.rev) :=
+    _ = ∑ j : Fin n, residueGraphWeight x i.rev j.rev*(v i.rev-v j.rev) :=
       (Equiv.sum_comp Fin.revPerm (fun j : Fin n => residueGraphWeight x i.rev j*(v i.rev-v j))).symm
     _ = _ := by
       rw [← Finset.sum_neg_distrib]
@@ -193,7 +193,7 @@ theorem oddGraphCompression_mode {m : ℕ} (x : Fin (m+1+m) → ℝ)
   have hodd (i : Fin (m+1+m)) : x i.rev= -x i := by simpa using hs i.rev
   have he := oddGraphCompression_action x x hodd i
   rw [odd_graph_equilibrium_mode x hx] at he
-  simpa [oddRadius] using he
+  simpa [oddRadius, Matrix.mulVec, dotProduct] using he
 
 theorem odd_graph_reflection_bound {m : ℕ} (x v : Fin (m+1+m) → ℝ)
     (hx : RealModel.Equilibrium x) (hv : ∀ i, v i.rev= -v i) :
@@ -263,7 +263,8 @@ theorem odd_graph_reflection_strict {n : ℕ} (x v : Fin (n+1+1+(n+1)) → ℝ)
       have h' := hr (0:Fin m)
       rw [h0] at h'
       exact (lt_irrefl (0:ℝ)) h'
-    have hpos := sum_squares_pos_of_ne_zero r hrne
+    have hpos : 0 < ∑ i, (r i)^2 := by
+      simpa [dotProduct, pow_two] using real_dot_self_pos r hrne
     rw [huz] at hsum'
     have ha : a=0 := (mul_eq_zero.mp hsum'.symm).resolve_right hpos.ne'
     apply hu

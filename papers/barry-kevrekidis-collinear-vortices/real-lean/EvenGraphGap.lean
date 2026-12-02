@@ -59,7 +59,7 @@ theorem even_graph_adjacent_energy {n : ℕ}
   have hrow (i : Fin ((n+1)+(n+1))) :
       (∑ j, F i.rev j)=∑ j, F i j := by
     calc
-      _ = ∑ j, F i.rev j.rev :=
+      _ = ∑ j : Fin ((n+1)+(n+1)), F i.rev j.rev :=
         (Equiv.sum_comp Fin.revPerm (fun j : Fin ((n+1)+(n+1)) => F i.rev j)).symm
       _ = _ := by simp_rw [href]
   have hfull := even_reflected_sum (fun i => ∑ j, F i j) hrow

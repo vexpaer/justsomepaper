@@ -28,7 +28,7 @@ theorem cartesian_pair_line_deriv (s a u v : ℝ) (ha : a≠0) :
   have hB : HasDerivAt (fun t : ℝ => t*v) v 0 := by
     simpa using (hasDerivAt_id (0:ℝ)).mul_const v
   have hD : HasDerivAt (fun t : ℝ => (a+t*u)^2+(t*v)^2) (2*a*u) 0 := by
-    simpa using (hA.pow 2).add (hB.pow 2)
+    convert (hA.pow 2).add (hB.pow 2) using 1 <;> norm_num
   have hne : (fun t : ℝ => (a+t*u)^2+(t*v)^2) 0 ≠ 0 := by
     simp [ha]
   constructor

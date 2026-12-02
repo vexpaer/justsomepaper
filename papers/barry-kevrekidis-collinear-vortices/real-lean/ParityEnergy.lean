@@ -20,10 +20,15 @@ theorem even_parity_energy_difference {m : ℕ} (x v w : Fin (m+m) → ℝ)
     unfold D
     rw [signedInteraction_reflect x hs,hv i,hv j,hw i,hw j]
     ring
-  have hrow (i : Fin (m+m)) : (∑ j, D i.rev j)=∑ j, D i j := by
+  have hrow (i : Fin (m+m)) : (∑ j : Fin (m+m), D i.rev j)=∑ j : Fin (m+m), D i j := by
     calc
-      _ = ∑ j, D i.rev j.rev := (Equiv.sum_comp Fin.revPerm (fun j : Fin (m+m) => D i.rev j)).symm
-      _ = _ := by simp_rw [href]
+      _ = ∑ j : Fin (m+m), D i.rev j.rev := by
+        have h := Equiv.sum_comp (Fin.revPerm : Equiv (Fin (m+m)) (Fin (m+m))) (fun j => D i.rev j)
+        exact h.symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro j _
+        exact href i j
   have hdir (i j : Fin m) : D (upperIndex i) (upperIndex j)=0 := by
     unfold D
     rw [hup i,hup j,sub_self,mul_zero]
@@ -71,10 +76,15 @@ theorem odd_parity_energy_difference {m : ℕ} (x v w : Fin (m+1+m) → ℝ)
     unfold D
     rw [signedInteraction_reflect x hs,hw i,hw j,hv i,hv j]
     ring
-  have hrow (i : Fin (m+1+m)) : (∑ j, D i.rev j)=∑ j, D i j := by
+  have hrow (i : Fin (m+1+m)) : (∑ j : Fin (m+1+m), D i.rev j)=∑ j : Fin (m+1+m), D i j := by
     calc
-      _ = ∑ j, D i.rev j.rev := (Equiv.sum_comp Fin.revPerm (fun j : Fin (m+1+m) => D i.rev j)).symm
-      _ = _ := by simp_rw [href]
+      _ = ∑ j : Fin (m+1+m), D i.rev j.rev := by
+        have h := Equiv.sum_comp (Fin.revPerm : Equiv (Fin (m+1+m)) (Fin (m+1+m))) (fun j => D i.rev j)
+        exact h.symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro j _
+        exact href i j
   have hdir (i j : Fin m) : D (oddUpperIndex i) (oddUpperIndex j)=0 := by
     unfold D
     rw [hup i,hup j,sub_self,mul_zero]

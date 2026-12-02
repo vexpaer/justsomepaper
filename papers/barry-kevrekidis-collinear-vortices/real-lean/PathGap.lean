@@ -49,7 +49,7 @@ theorem path_edge_gram_offdiag {n : ℕ} (c : Fin n → ℝ) (i j : Fin n) (hij 
            ((if k=i.castSucc then (1:ℝ) else 0)*(if k=j.succ then 1 else 0))+
            ((if k=i.castSucc then (1:ℝ) else 0)*(if k=j.castSucc then 1 else 0))) := by ring
     simp_rw [he,← Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_sub_distrib]
-    simp
+    simp [eq_comm]
   rw [h,if_neg hs,if_neg hc]
   apply mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
   split <;> split <;> norm_num
@@ -61,7 +61,11 @@ theorem sum_squares_pos_of_ne_zero {n : ℕ} (v : Fin n → ℝ) (hv : v ≠ 0) 
   intro h
   apply hv
   funext i
-  exact (Finset.sum_sq_eq_zero_iff.mp h.symm) i (Finset.mem_univ i)
+  have hi : (v i)^2 ≤ ∑ j, (v j)^2 :=
+    Finset.single_le_sum (fun j _ => sq_nonneg (v j)) (Finset.mem_univ i)
+  rw [← h] at hi
+  change v i = 0
+  nlinarith [sq_nonneg (v i)]
 
 /-- Transfer a lower bound from a positive eigenvector of the edge Gram
 matrix to every nonzero eigenvalue of the weighted path matrix. -/

@@ -53,7 +53,7 @@ theorem exp_residueLogTerm (r : ℕ → ℝ) (i j : ℕ)
       simp only [one_mul,neg_one_mul]
       rw [exp_neg_logOdds_ratio _ _ hp hq hd,abs_div]
       have he : r i - -r j = r i+r j := by ring
-      rw [he,abs_of_pos hsum,add_neg_eq_sub,abs_sub_comm (r i) (r j)]
+      rw [he,abs_of_pos hsum,show r i + -r j = r i-r j by ring,abs_sub_comm (r i) (r j)]
     · rw [hi,hj]
       simp only [mul_one,one_mul,neg_one_mul]
       rw [exp_neg_logOdds_ratio _ _ hp hq hd,abs_div]
@@ -149,7 +149,7 @@ private theorem residueLog_endpoints (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
   rw [nextSign,selfSign,show k+(k+1)=k+k+1 by omega,pow_succ,selfSign,
     abs_of_neg (sub_neg.mpr hd),abs_of_pos (sub_pos.mpr hd),
     show -(u k-u (k+1))=u (k+1)-u k by ring]
-  ring
+  simp <;> ring
 
 /-- Exact cancellation of all neighboring log-residue factors. -/
 theorem residueLog_adjacent (m : ℕ) (u : ℕ → ℝ) (k : ℕ)

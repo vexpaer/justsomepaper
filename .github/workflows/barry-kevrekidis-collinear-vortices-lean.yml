@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build ParityTransfer; then
+          printf "import ParityTransfer\n#print axioms BarryKevrekidis.Spectral.gap_transfer_within_predicate\n#print axioms BarryKevrekidis.Spectral.shiftedHessian_quadratic\n#print axioms BarryKevrekidis.Spectral.even_parity_norm_equal\n#print axioms BarryKevrekidis.Spectral.odd_parity_norm_equal\n#print axioms BarryKevrekidis.Spectral.signed_cauchy_gram_nonneg'\n#print axioms BarryKevrekidis.Spectral.actual_even_odd_reflection_gap\n#print axioms BarryKevrekidis.Spectral.actual_odd_even_reflection_gap\n" | lake env lean --stdin | tee parity-transfer-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('parity-transfer-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["gap_transfer_within_predicate","shiftedHessian_quadratic","even_parity_norm_equal","odd_parity_norm_equal","signed_cauchy_gram_nonneg'","actual_even_odd_reflection_gap","actual_odd_even_reflection_gap"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("PARITY TRANSFER AXIOM AUDIT PASSED: 7 declarations")
+          PY
+          else
+            echo "FAILED MODULE: ParityTransfer"
+            failed=1
+          fi
           if lake build OddGraphGap; then
           printf 'import OddGraphGap\n#print axioms BarryKevrekidis.Spectral.oddGraphCompression_action\n#print axioms BarryKevrekidis.Spectral.oddGraphCompression_symm\n#print axioms BarryKevrekidis.Spectral.oddGraph_direct_gt_cross\n#print axioms BarryKevrekidis.Spectral.oddGraphCompression_offdiag\n#print axioms BarryKevrekidis.Spectral.oddGraphCompression_adjacent_strict\n#print axioms BarryKevrekidis.Spectral.residueGraph_odd_action_reflect\n#print axioms BarryKevrekidis.Spectral.oddGraphCompression_quadratic\n#print axioms BarryKevrekidis.Spectral.odd_reflection_norm\n#print axioms BarryKevrekidis.Spectral.oddGraphCompression_mode\n#print axioms BarryKevrekidis.Spectral.odd_graph_reflection_bound\n#print axioms BarryKevrekidis.Spectral.fin_adjacent_constant\n#print axioms BarryKevrekidis.Spectral.odd_graph_reflection_strict\n' | lake env lean --stdin | tee odd-graph-gap-axioms.txt
           python3 - <<'PY'

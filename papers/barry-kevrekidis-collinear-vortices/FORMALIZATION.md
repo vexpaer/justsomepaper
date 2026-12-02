@@ -1,5 +1,8 @@
 # Lean completion status
 
+**Latest checkpoint:** 297 declarations individually passed staged Lean axiom audits; the all-N `conjecture46_proved` source is assembled, but its complete kernel verification remains pending. See the final checkpoint section below.
+
+
 **Conjecture 4.5 is fully verified in the actual real-coordinate model for all finite N ≥ 2.** Its stronger uniqueness result is also verified. Conjecture 4.6 is not fully formalized.
 
 ## Successful final verification
@@ -80,3 +83,14 @@ This stage added the following source bridges; they are **pending successful bui
 There are 82 pending declaration targets at this checkpoint, including 22 inherited from the previous stage. The CI-reported diagonal transpose issue in CauchySOS was fixed and audited. Trace coefficient elaboration and physical signed-interaction symmetry errors were patched in commit `fd9ff621a75cccb8de08437661d9facb940caade`; the hyperplane cross-term simplification error was patched in commit `c284b531f61a5866c57bbe528c1ce9123017c136`. The patched versions are undergoing CI. The local execution environment lacks Lean and cannot reach GitHub directly, so compilation evidence is obtained from GitHub Actions.
 
 Remaining end-to-end dependencies: match the actual full residue energy to the graph Laplacian and its exact modes; prove the reflection compressions and transfer the odd/even gaps to the full Hessian; construct the positive square root and derive the precise signature counts from the actual Hessian gap; assemble the unconditional physical Jacobian characteristic polynomial factorization with N-2 positive squared roots, one negative squared root and one zero squared root. No final `conjecture46_proved` has been verified or asserted. Do not release v3 as fully Lean verified.
+
+
+## All-N Conjecture 4.6 assembly checkpoint (December 2, 13:30 UTC)
+
+**297 distinct real-model declarations have passed staged axiom audits** (20 from the completed Conjecture 4.5 proof and 277 additional spectral declarations). See [CI run 46889946178](https://github.com/vexpaer/justsomepaper/actions/runs/46889946178) and [CI run 46890462541](https://github.com/vexpaer/justsomepaper/actions/runs/46890462541). The staged audits passed despite the overall jobs failing on later modules. In particular the actual physical Cauchy comparison, residue graph, exact residue modes, matrix inertia and physical characteristic-polynomial factorization are now audited.
+
+The unconditional all-N theorem has now been assembled in source: [Conjecture46.lean](real-lean/Conjecture46.lean), at commit [d9ef85b](https://github.com/vexpaer/justsomepaper/commit/d9ef85bb39cdb04e97cee3160650b0edbc501114). It states that for every equilibrium with N ≥ 3, the physical block Jacobian has characteristic polynomial `∏ i, (X^2 - C (a i))` with exactly N−2 positive, one negative and one zero squared-root parameter, counted with multiplicity. It does not assume the spectral gap as an additional hypothesis. Its proof and the supporting parity modules are **not yet kernel-certified**.
+
+New proof modules: `ResidueGraph`, `ResidueModes`, `FinalInertia`, `PathQuadratic`, `EvenGraphGap`, `ParityGeometry`, `OddGraphGap`, `ParityTransfer`, and `Conjecture46`. The latter seven modules have 63 additional audit targets at this checkpoint. Fixes for the reported path and inertia elaboration errors are committed; their CI and downstream verification are still pending. The final theorem is explicitly included in the CI axiom whitelist audit: [assembly CI](https://github.com/vexpaer/justsomepaper/actions/runs/46892137474).
+
+Status: **assembled proof candidate, verification in progress**, not a completed Lean formalization of 4.6. No v3.0.0 release or final verification claim is made. The formal spectral statement concerns the physical block Jacobian as defined in the real-coordinate model.

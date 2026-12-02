@@ -1,4 +1,5 @@
 import OddGraphGap
+import ParityEnergy
 import EvenGraphGap
 import FinalInertia
 

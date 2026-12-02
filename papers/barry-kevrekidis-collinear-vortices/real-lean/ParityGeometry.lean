@@ -46,7 +46,7 @@ theorem oddRadius_pos {m : ℕ} (x : Fin (m+1+m) → ℝ)
     0 < oddRadius x i := by
   have hlt : (oddUpperIndex i).rev<oddUpperIndex i := by
     rw [oddUpperIndex_rev]
-    change i.rev.val<m+1+i.val
+    change i.rev.val < m+1+i.val
     have hi := i.rev.isLt
     omega
   have h := hx hlt
@@ -60,8 +60,8 @@ theorem oddRadius_strict {m : ℕ} (x : Fin (m+1+m) → ℝ) (hx : StrictMono x)
     StrictMono (oddRadius x) := by
   intro i j hij
   apply hx
-  change m+1+i.val<m+1+j.val
-  exact Nat.add_lt_add_left hij _
+  change m+1+i.val < m+1+j.val
+  exact Nat.add_lt_add_left (show i.val < j.val from hij) _
 
 theorem odd_upper_charge {m : ℕ} (i j : Fin m) :
     (-1:ℝ)^((oddUpperIndex i).val+(oddUpperIndex j).val)=(-1:ℝ)^(i.val+j.val) := by
@@ -77,10 +77,13 @@ theorem odd_upper_cross_charge {m : ℕ} (i j : Fin m) :
     change m+1+i.val+(m+1+m-(m+1+j.val+1))+2*j.val=_
     have hj := j.isLt
     omega
-  have he := congrArg (fun k : ℕ => (-1:ℝ)^k) h
-  rw [pow_add,pow_mul,pow_add,pow_mul] at he
-  norm_num at he
-  exact he
+  have he : (-1:ℝ)^((oddUpperIndex i).val+(oddUpperIndex j).rev.val+2*j.val) =
+      (-1:ℝ)^(2*m+(i.val+j.val)) := congrArg (fun k : ℕ => (-1:ℝ)^k) h
+  calc
+    _ = (-1:ℝ)^((oddUpperIndex i).val+(oddUpperIndex j).rev.val+2*j.val) := by
+      rw [pow_add, pow_mul]; norm_num
+    _ = _ := he
+    _ = _ := by rw [pow_add, pow_mul]; norm_num
 
 /-- The exact two-half sum for arbitrary functions, with lower
 coordinates indexed by the reflected upper half. -/
@@ -127,7 +130,8 @@ def oddHalfLift {m : ℕ} (s a : ℝ) (u : Fin m → ℝ) : Fin (m+1+m) → ℝ 
   Fin.addCases (Fin.lastCases a (fun i => s*u i.rev)) u
 
 @[simp] theorem evenHalfLift_upper {m : ℕ} (s : ℝ) (u : Fin m → ℝ) (i : Fin m) :
-    evenHalfLift s u (upperIndex i)=u i := by simp [evenHalfLift,upperIndex]
+    evenHalfLift s u (upperIndex i)=u i := by
+  exact Fin.addCases_right i
 
 @[simp] theorem evenHalfLift_lower {m : ℕ} (s : ℝ) (u : Fin m → ℝ) (i : Fin m) :
     evenHalfLift s u (upperIndex i).rev=s*u i := by
@@ -178,105 +182,6 @@ theorem physicalQuadratic_sub_difference {n : ℕ} (x v w : Fin n → ℝ) :
         ((v i-v j)^2-(w i-w j)^2)) := by
   rw [physicalQuadratic_difference,physicalQuadratic_difference]
   simp_rw [mul_sub,Finset.sum_sub_distrib]
-  ring
-
-/-- Actual even-N odd/even compression difference on identical upper
-coordinates. The signed Cauchy kernel appears with the positive sign. -/
-theorem even_parity_energy_difference {m : ℕ} (x v w : Fin (m+m) → ℝ)
-    (hs : RealModel.ReflectionSymmetric x) (hv : ∀ i, v i.rev= -v i)
-    (hw : ∀ i, w i.rev=w i) (hup : ∀ i : Fin m, w (upperIndex i)=v (upperIndex i)) :
-    physicalQuadratic x v-physicalQuadratic x w=
-      4*(∑ i : Fin m, ∑ j : Fin m,
-        (-1:ℝ)^i.val*(-1:ℝ)^j.val*v (upperIndex i)*v (upperIndex j)/
-          (radiusAt x i+radiusAt x j)^2) := by
-  let D := fun i j : Fin (m+m) => signedInteraction x i j*
-    ((v i-v j)^2-(w i-w j)^2)
-  have href (i j : Fin (m+m)) : D i.rev j.rev=D i j := by
-    unfold D
-    rw [signedInteraction_reflect x hs,hv i,hv j,hw i,hw j]
-    ring
-  have hrow (i : Fin (m+m)) : (∑ j, D i.rev j)=∑ j, D i j := by
-    calc
-      _ = ∑ j, D i.rev j.rev := (Equiv.sum_comp Fin.revPerm (fun j : Fin (m+m) => D i.rev j)).symm
-      _ = _ := by simp_rw [href]
-  have hdir (i j : Fin m) : D (upperIndex i) (upperIndex j)=0 := by
-    unfold D
-    rw [hup i,hup j,sub_self,mul_zero]
-  have hcross (i j : Fin m) : D (upperIndex i) (upperIndex j).rev =
-      -4*((-1:ℝ)^i.val*(-1:ℝ)^j.val*v (upperIndex i)*v (upperIndex j)/
-        (radiusAt x i+radiusAt x j)^2) := by
-    have hr : x (upperIndex j).rev= -x (upperIndex j) := by
-      simpa using hs (upperIndex j).rev
-    unfold D signedInteraction
-    rw [hv,hw,hup i,hup j,upper_cross_charge,pow_add,hr]
-    unfold radiusAt
-    rw [show (-x (upperIndex j)-x (upperIndex i))^2=
-      (x (upperIndex i)+x (upperIndex j))^2 by ring]
-    simp only [div_eq_mul_inv]
-    ring
-  rw [physicalQuadratic_sub_difference]
-  change -(1/2:ℝ)*(∑ i, ∑ j, D i j)=_
-  rw [even_reflected_sum (fun i => ∑ j, D i j) hrow]
-  simp_rw [even_pair_sum (fun j => D _ j),hdir,zero_add,hcross,← Finset.mul_sum]
-  ring
-
-/-- Actual odd-N compression difference, restricted to zero center
-coordinate. Here reflection preserves the signs of the charges. -/
-theorem odd_parity_energy_difference {m : ℕ} (x v w : Fin (m+1+m) → ℝ)
-    (hs : RealModel.ReflectionSymmetric x) (hv : ∀ i, v i.rev= -v i)
-    (hw : ∀ i, w i.rev=w i) (hzero : w (oddCenter m)=0)
-    (hup : ∀ i : Fin m, w (oddUpperIndex i)=v (oddUpperIndex i)) :
-    physicalQuadratic x w-physicalQuadratic x v=
-      4*(∑ i : Fin m, ∑ j : Fin m,
-        (-1:ℝ)^i.val*(-1:ℝ)^j.val*v (oddUpperIndex i)*v (oddUpperIndex j)/
-          (oddRadius x i+oddRadius x j)^2) := by
-  let D := fun i j : Fin (m+1+m) => signedInteraction x i j*
-    ((w i-w j)^2-(v i-v j)^2)
-  have hvc : v (oddCenter m)=0 := by
-    have h := hv (oddCenter m)
-    rw [oddCenter_rev] at h
-    linarith
-  have href (i j : Fin (m+1+m)) : D i.rev j.rev=D i j := by
-    unfold D
-    rw [signedInteraction_reflect x hs,hw i,hw j,hv i,hv j]
-    ring
-  have hrow (i : Fin (m+1+m)) : (∑ j, D i.rev j)=∑ j, D i j := by
-    calc
-      _ = ∑ j, D i.rev j.rev := (Equiv.sum_comp Fin.revPerm (fun j : Fin (m+1+m) => D i.rev j)).symm
-      _ = _ := by simp_rw [href]
-  have hdir (i j : Fin m) : D (oddUpperIndex i) (oddUpperIndex j)=0 := by
-    unfold D
-    rw [hup i,hup j,sub_self,mul_zero]
-  have hcenter (i : Fin m) : D (oddUpperIndex i) (oddCenter m)=0 := by
-    unfold D
-    rw [hzero,hvc,hup i,sub_self,mul_zero]
-  have hcenterr : (∑ j, D (oddCenter m) j)=0 := by
-    rw [odd_pair_sum]
-    have hd : D (oddCenter m) (oddCenter m)=0 := by simp [D]
-    have hu (i : Fin m) : D (oddCenter m) (oddUpperIndex i)=0 := by
-      unfold D
-      rw [hzero,hvc,hup i,sub_self,mul_zero]
-    have hl (i : Fin m) : D (oddCenter m) (oddUpperIndex i).rev=0 := by
-      unfold D
-      rw [hzero,hvc,hw,hv,hup i]
-      ring
-    simp_rw [hd,hu,hl,add_zero,Finset.sum_const_zero]
-  have hcross (i j : Fin m) : D (oddUpperIndex i) (oddUpperIndex j).rev =
-      -4*((-1:ℝ)^i.val*(-1:ℝ)^j.val*v (oddUpperIndex i)*v (oddUpperIndex j)/
-        (oddRadius x i+oddRadius x j)^2) := by
-    have hr : x (oddUpperIndex j).rev= -x (oddUpperIndex j) := by
-      simpa using hs (oddUpperIndex j).rev
-    unfold D signedInteraction
-    rw [hv,hw,hup i,hup j,odd_upper_cross_charge,pow_add,hr]
-    unfold oddRadius
-    rw [show (-x (oddUpperIndex j)-x (oddUpperIndex i))^2=
-      (x (oddUpperIndex i)+x (oddUpperIndex j))^2 by ring]
-    simp only [div_eq_mul_inv]
-    ring
-  rw [physicalQuadratic_sub_difference]
-  change -(1/2:ℝ)*(∑ i, ∑ j, D i j)=_
-  rw [odd_reflected_sum (fun i => ∑ j, D i j) hrow,hcenterr,zero_add]
-  simp_rw [odd_pair_sum (fun j => D _ j),hcenter,hdir,zero_add,hcross,← Finset.mul_sum]
   ring
 
 end

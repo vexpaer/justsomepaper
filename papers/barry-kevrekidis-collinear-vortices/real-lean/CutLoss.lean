@@ -1,0 +1,271 @@
+import CutSeries
+
+namespace BarryKevrekidis.Spectral
+open BigOperators
+noncomputable section
+set_option maxHeartbeats 4000000
+
+def cutDelta (u : ℕ → ℝ) (k : ℕ) : ℝ := u (k+1)-u k
+
+/-- The distances are extended constantly beyond the finite tail, or set
+to 1 for an empty tail; this does not change the actual finite sums. -/
+def leftDistance (u : ℕ → ℝ) (k j : ℕ) : ℝ :=
+  if k=0 then 1 else u k-u (k-1-j)
+
+def rightDistance (u : ℕ → ℝ) (m k j : ℕ) : ℝ :=
+  if m ≤ k+2 then 1 else u (min (k+2+j) (m-1))-u (k+1)
+
+private theorem weak_order (m : ℕ) (u : ℕ → ℝ)
+    (hu : ∀ i j, i < j → j < m → u i < u j)
+    (i j : ℕ) (hij : i ≤ j) (hj : j < m) : u i ≤ u j := by
+  rcases eq_or_lt_of_le hij with h | h
+  · rw [h]
+  · exact (hu i j h hj).le
+
+theorem leftDistance_mono (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
+    (hk : k+1 < m) (hu : ∀ i j, i < j → j < m → u i < u j) :
+    Monotone (leftDistance u k) := by
+  intro i j hij
+  unfold leftDistance
+  split
+  · rfl
+  · have h := weak_order m u hu (k-1-j) (k-1-i) (by omega) (by omega)
+    linarith
+
+theorem leftDistance_pos (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
+    (hk : k+1 < m) (hu : ∀ i j, i < j → j < m → u i < u j) :
+    0 < leftDistance u k 0 := by
+  unfold leftDistance
+  split
+  · norm_num
+  · exact sub_pos.mpr (hu _ _ (by omega) (by omega))
+
+theorem rightDistance_mono (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
+    (hk : k+1 < m) (hu : ∀ i j, i < j → j < m → u i < u j) :
+    Monotone (rightDistance u m k) := by
+  intro i j hij
+  unfold rightDistance
+  split
+  · rfl
+  · have hm : min (k+2+i) (m-1) ≤ min (k+2+j) (m-1) :=
+      min_le_min (by omega) le_rfl
+    have hb : min (k+2+j) (m-1) < m := by
+      have h := min_le_right (k+2+j) (m-1)
+      omega
+    linarith [weak_order m u hu _ _ hm hb]
+
+theorem rightDistance_pos (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
+    (hk : k+1 < m) (hu : ∀ i j, i < j → j < m → u i < u j) :
+    0 < rightDistance u m k 0 := by
+  unfold rightDistance
+  split
+  · norm_num
+  · rw [Nat.add_zero, min_eq_left (by omega)]
+    exact sub_pos.mpr (hu _ _ (by omega) (by omega))
+
+theorem oddDecay_add (z d : ℝ) (n : ℕ) :
+    oddDecay (z+d) n = oddDecay z n*oddDecay d n := by
+  unfold oddDecay
+  rw [← Real.exp_add]
+  congr 1
+  ring
+
+private theorem hasSum_finite_range (m : ℕ) (f : ℕ → ℕ → ℝ) (s : ℕ → ℝ)
+    (h : ∀ i < m, HasSum (f i) (s i)) :
+    HasSum (fun n => ∑ i ∈ Finset.range m, f i n) (∑ i ∈ Finset.range m, s i) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    have hh := ih (fun i hi => h i (by omega))
+    have hl := h m (by omega)
+    simpa only [Finset.sum_range_succ] using hh.add hl
+
+/-- Summing a finite alternating distance tail and its shifted copy. -/
+theorem tail_csch_hasSum (m : ℕ) (dist : ℕ → ℝ) (delta : ℝ)
+    (hd : 0 < delta) (hp : ∀ i < m, 0 < dist i) :
+    HasSum (fun n => (1+oddDecay delta n)*distanceTail m dist n)
+      (∑ i ∈ Finset.range m, (-1:ℝ)^i*
+        (1/(2*Real.sinh (dist i))+1/(2*Real.sinh (dist i+delta)))) := by
+  have h := hasSum_finite_range m
+    (fun i n => (-1:ℝ)^i*(oddDecay (dist i) n+oddDecay (dist i+delta) n))
+    (fun i => (-1:ℝ)^i*(1/(2*Real.sinh (dist i))+
+      1/(2*Real.sinh (dist i+delta))))
+    (fun i hi => ((oddDecay_hasSum _ (hp i hi)).add
+      (oddDecay_hasSum _ (add_pos (hp i hi) hd))).mul_left ((-1:ℝ)^i))
+  convert h using 1
+  funext n
+  unfold distanceTail
+  rw [altTail_eq_sum, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [oddDecay_add]
+  ring
+
+def cschTail (m : ℕ) (dist : ℕ → ℝ) (delta : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range m, (-1:ℝ)^i*
+    (1/Real.sinh (dist i)+1/Real.sinh (dist i+delta))
+
+theorem cschTail_halves (m : ℕ) (dist : ℕ → ℝ) (delta : ℝ) :
+    (∑ i ∈ Finset.range m, (-1:ℝ)^i*
+        (1/(2*Real.sinh (dist i))+1/(2*Real.sinh (dist i+delta)))) =
+      (1/2:ℝ)*cschTail m dist delta := by
+  unfold cschTail
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ring
+
+theorem cutA_hasSum (delta : ℝ) (m l : ℕ) (left right : ℕ → ℝ)
+    (hd : 0 < delta) (hl : ∀ i < m, 0 < left i) (hr : ∀ i < l, 0 < right i) :
+    HasSum (cutA delta (distanceTail m left) (distanceTail l right))
+      (Real.sinh delta*(cschTail m left delta+cschTail l right delta)) := by
+  have h1 := tail_csch_hasSum m left delta hd hl
+  have h2 := tail_csch_hasSum l right delta hd hr
+  rw [cschTail_halves] at h1 h2
+  have h := (h1.add h2).mul_left (2*Real.sinh delta)
+  convert h using 1
+  · funext n
+    unfold cutA
+    simp only [Pi.add_apply]
+    ring
+  · ring
+
+def hyperForce (m : ℕ) (u : ℕ → ℝ) (i : ℕ) : ℝ :=
+  ∑ j ∈ Finset.range m, (-1:ℝ)^(i+j)/Real.sinh (u j-u i)
+
+def adjacentKernel (u : ℕ → ℝ) (k j : ℕ) : ℝ :=
+  (-1:ℝ)^(k+1+j)/Real.sinh (u j-u (k+1))-
+    (-1:ℝ)^(k+j)/Real.sinh (u j-u k)
+
+private theorem next_sign (k j : ℕ) :
+    (-1:ℝ)^(k+1+j) = -((-1:ℝ)^(k+j)) := by
+  rw [show k+1+j=k+j+1 by omega, pow_succ]
+  ring
+
+private theorem even_sign (k : ℕ) : (-1:ℝ)^(k+k)=1 := by
+  rw [show k+k=2*k by omega,pow_mul]
+  norm_num
+
+theorem adjacent_left_kernel (u : ℕ → ℝ) (k j : ℕ) (hj : j < k) :
+    adjacentKernel u k (k-1-j) =
+      -((-1:ℝ)^j*(1/Real.sinh (leftDistance u k j)+
+        1/Real.sinh (leftDistance u k j+cutDelta u k))) := by
+  have hs : (-1:ℝ)^(k+(k-1-j)) = -((-1:ℝ)^j) := by
+    rw [show k+(k-1-j)=j+1+2*(k-1-j) by omega,pow_add,pow_mul,pow_succ]
+    norm_num
+    <;> ring
+  have h1 : u (k-1-j)-u (k+1) = -(leftDistance u k j+cutDelta u k) := by
+    simp [leftDistance, cutDelta, show k≠0 by omega]
+    ring
+  have h2 : u (k-1-j)-u k = -leftDistance u k j := by
+    simp [leftDistance, show k≠0 by omega]
+    ring
+  unfold adjacentKernel
+  rw [next_sign,hs,h1,h2,Real.sinh_neg,Real.sinh_neg]
+  simp only [div_neg,neg_neg]
+  ring
+
+theorem adjacent_right_kernel (m : ℕ) (u : ℕ → ℝ) (k j : ℕ)
+    (hj : j < m-(k+2)) :
+    adjacentKernel u k (k+2+j) =
+      -((-1:ℝ)^j*(1/Real.sinh (rightDistance u m k j)+
+        1/Real.sinh (rightDistance u m k j+cutDelta u k))) := by
+  have hs : (-1:ℝ)^(k+(k+2+j)) = (-1:ℝ)^j := by
+    rw [show k+(k+2+j)=j+2*(k+1) by omega,pow_add,pow_mul]
+    norm_num
+  have h1 : u (k+2+j)-u (k+1) = rightDistance u m k j := by
+    simp [rightDistance, show ¬m≤k+2 by omega, min_eq_left (by omega : k+2+j ≤ m-1)]
+  have h2 : u (k+2+j)-u k = rightDistance u m k j+cutDelta u k := by
+    rw [← h1]
+    unfold cutDelta
+    ring
+  unfold adjacentKernel
+  rw [next_sign,hs,h1,h2]
+  ring
+
+theorem adjacent_kernel_at_left (u : ℕ → ℝ) (k : ℕ) :
+    adjacentKernel u k k = 1/Real.sinh (cutDelta u k) := by
+  unfold adjacentKernel cutDelta
+  rw [next_sign,even_sign, show u k-u (k+1)=-(u (k+1)-u k) by ring, Real.sinh_neg]
+  simp
+
+theorem adjacent_kernel_at_right (u : ℕ → ℝ) (k : ℕ) :
+    adjacentKernel u k (k+1) = 1/Real.sinh (cutDelta u k) := by
+  unfold adjacentKernel cutDelta
+  rw [show k+1+(k+1)=(k+1)+(k+1) by omega,even_sign,
+    show k+(k+1)=k+k+1 by omega,pow_succ,even_sign]
+  simp
+
+private theorem range_split_cut (m k : ℕ) (hk : k+1 < m) (f : ℕ → ℝ) :
+    (∑ j ∈ Finset.range m, f j) =
+      (∑ j ∈ Finset.range k, f (k-1-j))+f k+f (k+1)+
+        ∑ j ∈ Finset.range (m-(k+2)), f (k+2+j) := by
+  calc
+    _ = (∑ j ∈ Finset.range (k+2), f j)+
+        ∑ j ∈ Finset.range (m-(k+2)), f (k+2+j) := by
+      rw [← Finset.sum_range_add, show k+2+(m-(k+2))=m by omega]
+    _ = _ := by
+      rw [Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_reflect]
+
+/-- Exact adjacent subtraction of the finite hyperbolic force equations. -/
+theorem hyperForce_adjacent (m : ℕ) (u : ℕ → ℝ) (k : ℕ) (hk : k+1 < m) :
+    hyperForce m u (k+1)-hyperForce m u k =
+      2/Real.sinh (cutDelta u k)-cschTail k (leftDistance u k) (cutDelta u k)-
+        cschTail (m-(k+2)) (rightDistance u m k) (cutDelta u k) := by
+  unfold hyperForce
+  rw [← Finset.sum_sub_distrib]
+  change (∑ j ∈ Finset.range m, adjacentKernel u k j) = _
+  rw [range_split_cut m k hk,adjacent_kernel_at_left,adjacent_kernel_at_right]
+  have hl : (∑ j ∈ Finset.range k, adjacentKernel u k (k-1-j)) =
+      -cschTail k (leftDistance u k) (cutDelta u k) := by
+    unfold cschTail
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    exact adjacent_left_kernel u k j (Finset.mem_range.mp hj)
+  have hr : (∑ j ∈ Finset.range (m-(k+2)), adjacentKernel u k (k+2+j)) =
+      -cschTail (m-(k+2)) (rightDistance u m k) (cutDelta u k) := by
+    unfold cschTail
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    exact adjacent_right_kernel m u k j (Finset.mem_range.mp hj)
+  rw [hl,hr]
+  ring
+
+/-- The equilibrium loss bound used in the uniform cut estimate.
+The input t,u are the folded coordinates satisfying the finite hyperbolic
+equations, proved for the actual vortex model in EvenFold.lean. -/
+theorem cutA_lt_two_of_folded_equations (m : ℕ) (u t : ℕ → ℝ) (k : ℕ)
+    (hk : k+1 < m) (hu : ∀ i j, i < j → j < m → u i < u j)
+    (ht : t k < t (k+1))
+    (heq : ∀ i < m, t i = 1/2+hyperForce m u i) :
+    (∑' n, cutA (cutDelta u k) (distanceTail k (leftDistance u k))
+      (distanceTail (m-(k+2)) (rightDistance u m k)) n) < 2 := by
+  have hd : 0 < cutDelta u k := sub_pos.mpr (hu _ _ (by omega) hk)
+  have hleft := leftDistance_pos m u k hk hu
+  have hright := rightDistance_pos m u k hk hu
+  have hl := leftDistance_mono m u k hk hu
+  have hr := rightDistance_mono m u k hk hu
+  have hsum := cutA_hasSum (cutDelta u k) k (m-(k+2)) (leftDistance u k)
+    (rightDistance u m k) hd
+    (fun i _ => hleft.trans_le (hl (Nat.zero_le i)))
+    (fun i _ => hright.trans_le (hr (Nat.zero_le i)))
+  rw [hsum.tsum_eq]
+  have hdiff := hyperForce_adjacent m u k hk
+  have h1 := heq k (by omega)
+  have h2 := heq (k+1) hk
+  have hpos := Real.sinh_pos_iff.mpr hd
+  have h := calc
+    t (k+1)-t k = hyperForce m u (k+1)-hyperForce m u k := by linarith
+    _ = _ := hdiff
+  have hh := congrArg (fun a : ℝ => Real.sinh (cutDelta u k)*a) h
+  simp only at hh
+  have hn : Real.sinh (cutDelta u k) ≠ 0 := hpos.ne'
+  field_simp [hn] at hh
+  have hp := mul_pos hpos (sub_pos.mpr ht)
+  nlinarith only [hh,hp]
+
+end
+end BarryKevrekidis.Spectral

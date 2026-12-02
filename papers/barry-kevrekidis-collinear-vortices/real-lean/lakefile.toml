@@ -1,6 +1,6 @@
 name = "barry_kevrekidis_real"
 version = "0.1.0"
-defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries"]
+defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss"]
 
 [[require]]
 name = "mathlib"
@@ -51,3 +51,6 @@ name = "EvenFold"
 
 [[lean_lib]]
 name = "CutSeries"
+
+[[lean_lib]]
+name = "CutLoss"

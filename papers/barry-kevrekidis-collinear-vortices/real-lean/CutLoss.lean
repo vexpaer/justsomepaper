@@ -529,5 +529,89 @@ theorem actual_cutZ_prefix {m : ℕ} (x : Fin (m+m) → ℝ)
     actual_prefix_moment x hx k hk]
   ring
 
+/-- Positive-distance logarithmic Cauchy kernel. -/
+def logOdds (d : ℝ) : ℝ :=
+  Real.log (1+Real.exp (-d))-Real.log (1-Real.exp (-d))
+
+theorem logOdds_gap (p q : ℝ) (hp : 0 < p) (hpq : p < q) :
+    logOdds (Real.log q-Real.log p) = -Real.log ((q-p)/(q+p)) := by
+  have hd := sub_pos.mpr (Real.log_lt_log hp hpq)
+  unfold logOdds
+  rw [← (oddLog_hasSum _ hd).tsum_eq, (oddLog_radius_hasSum p q hp hpq).tsum_eq]
+
+theorem logOdds_abs_gap (p q : ℝ) (hp : 0 < p) (hq : 0 < q) (hne : p ≠ q) :
+    logOdds |Real.log q-Real.log p| = -Real.log (|q-p|/(p+q)) := by
+  rcases lt_or_gt_of_ne hne with h | h
+  · rw [abs_of_pos (sub_pos.mpr (Real.log_lt_log hp h)), logOdds_gap p q hp h,
+      abs_of_pos (sub_pos.mpr h)]
+    rw [add_comm p q]
+  · rw [abs_of_neg (sub_neg.mpr (Real.log_lt_log hq h)),
+      show -(Real.log q-Real.log p)=Real.log p-Real.log q by ring,
+      logOdds_gap q p hq h, abs_of_neg (sub_neg.mpr h)]
+    congr 1
+    congr 1
+    ring
+
+theorem logOdds_shift_hasSum (d delta : ℝ) (hd : 0 < d) (hdelta : 0 < delta) :
+    HasSum (fun n => (2/oddRate n)*(1-oddDecay delta n)*oddDecay d n)
+      (logOdds d-logOdds (d+delta)) := by
+  have h := (oddLog_hasSum d hd).sub (oddLog_hasSum (d+delta) (add_pos hd hdelta))
+  change HasSum _ (logOdds d-logOdds (d+delta)) at h
+  convert h using 1
+  funext n
+  simp only [Pi.sub_apply]
+  rw [oddDecay_add]
+  ring
+
+def logTail (m : ℕ) (dist : ℕ → ℝ) (delta : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range m, (-1:ℝ)^i*(logOdds (dist i)-logOdds (dist i+delta))
+
+theorem tail_log_hasSum (m : ℕ) (dist : ℕ → ℝ) (delta : ℝ)
+    (hd : 0 < delta) (hp : ∀ i < m, 0 < dist i) :
+    HasSum (fun n => (2/oddRate n)*(1-oddDecay delta n)*distanceTail m dist n)
+      (logTail m dist delta) := by
+  have h := hasSum_finite_range m
+    (fun i n => (-1:ℝ)^i*((2/oddRate n)*(1-oddDecay delta n)*oddDecay (dist i) n))
+    (fun i => (-1:ℝ)^i*(logOdds (dist i)-logOdds (dist i+delta)))
+    (fun i hi => (logOdds_shift_hasSum (dist i) delta (hp i hi) hd).mul_left ((-1:ℝ)^i))
+  unfold logTail
+  convert h using 1
+  funext n
+  unfold distanceTail
+  rw [altTail_eq_sum,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+/-- Exact summation of B_loss as a finite alternating log-ratio expression. -/
+theorem cutB_hasSum_log (delta : ℝ) (m l : ℕ) (left right : ℕ → ℝ)
+    (hd : 0 < delta) (hl : ∀ i < m, 0 < left i) (hr : ∀ i < l, 0 < right i) :
+    HasSum (cutB delta (distanceTail m left) (distanceTail l right))
+      (logTail m left delta+logTail l right delta) := by
+  have h := (tail_log_hasSum m left delta hd hl).add (tail_log_hasSum l right delta hd hr)
+  convert h using 1
+  funext n
+  unfold cutB
+  simp only [Pi.add_apply]
+  ring
+
+theorem actual_cutB_log {m : ℕ} (x : Fin (m+m) → ℝ)
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    (∑' n, cutB (cutDelta (naturalLogRadius x) k)
+      (distanceTail k (leftDistance (naturalLogRadius x) k))
+      (distanceTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)) n) =
+      logTail k (leftDistance (naturalLogRadius x) k) (cutDelta (naturalLogRadius x) k)+
+      logTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)
+        (cutDelta (naturalLogRadius x) k) := by
+  let u := naturalLogRadius x
+  have hu := naturalLogRadius_strict x hx
+  have hd : 0 < cutDelta u k := sub_pos.mpr (hu k (k+1) (by omega) hk)
+  have hl := leftDistance_pos m u k hk hu
+  have hr := rightDistance_pos m u k hk hu
+  exact (cutB_hasSum_log (cutDelta u k) k (m-(k+2))
+    (leftDistance u k) (rightDistance u m k) hd
+    (fun i _ => hl.trans_le (leftDistance_mono m u k hk hu (Nat.zero_le i)))
+    (fun i _ => hr.trans_le (rightDistance_mono m u k hk hu (Nat.zero_le i)))).tsum_eq
+
 end
 end BarryKevrekidis.Spectral

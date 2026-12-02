@@ -131,9 +131,10 @@ theorem energy_continuousOn (n : ℕ) :
         · intro x hx
           exact sub_ne_zero.mpr (fun he => h ((hx : StrictMono x).injective he).symm))
   · apply continuousOn_const.mul
-    exact continuousOn_finsetSum Finset.univ (f := fun i x => (x i)^2) (by
-      intro i hi
-      exact ((continuous_apply i).pow 2).continuousOn)
+    exact continuousOn_finsetSum (Finset.univ : Finset (Fin n))
+      (f := fun (i : Fin n) (x : Fin n → ℝ) => (x i)^2) (by
+        intro i hi
+        exact ((continuous_apply i).pow 2).continuousOn)
 
 def separatedBox (n : ℕ) (R d : ℝ) : Set (Fin n → ℝ) :=
   (Set.pi Set.univ (fun _ => Set.Icc (-R) R)) ∩

@@ -160,7 +160,13 @@ theorem block_hinge_nonneg (N : ℕ) (u : ℕ → ℝ) (a c : ℕ) :
     simp_rw [sum_Ico_eq_sum_range]
     have hconv : (∑ i : Fin m, ∑ j : Fin m, K (a+i.val) (a+j.val)) =
         ∑ i ∈ range m, ∑ j ∈ range m, K (a+i) (a+j) := by
-      simp_rw [Fin.sum_univ_eq_sum_range]
+      calc
+        (∑ i : Fin m, ∑ j : Fin m, K (a+i.val) (a+j.val)) =
+            ∑ i : Fin m, ∑ j ∈ range m, K (a+i.val) (a+j) := by
+          apply sum_congr rfl
+          intro i _
+          exact Fin.sum_univ_eq_sum_range (fun j : ℕ => K (a+i.val) (a+j)) m
+        _ = _ := Fin.sum_univ_eq_sum_range (fun i : ℕ => ∑ j ∈ range m, K (a+i) (a+j)) m
     change (∑ i ∈ range m, ∑ j ∈ range m, K (a+i) (a+j)) = _
     rw [← hconv]
     apply sum_congr rfl

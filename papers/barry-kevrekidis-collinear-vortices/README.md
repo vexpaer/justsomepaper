@@ -1,9 +1,8 @@
 # Barry–Kevrekidis collinear alternating-sign point vortices
 
-**Latest checkpoint:** 306 of 364 distinct declaration targets have passed staged Lean axiom audits; the all-N `conjecture46_proved` source is assembled, but its complete kernel verification remains pending. See the final checkpoint section below.
+**Version 3.0.0.** The full Lean builds and axiom audit passed for `conjecture45_proved` and `conjecture46_proved`, covering ordered equilibrium existence and uniqueness for every N ≥ 2 and the exact spectrum count of the physical block Jacobian for every N ≥ 3. Mathematical priority and independent review remain provisional. [Lean CI](https://github.com/vexpaer/justsomepaper/actions/runs/46931759881) · [GitHub release](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v3.0.0)
 
-
-**Conjecture 4.5: complete Lean-verified proof for every N ≥ 2, including uniqueness in the ordered chamber and automatic reflection symmetry. Mathematical and formalization priority remain provisional.** **Conjecture 4.6: complete all-N analytic proof candidate (December 2), including the formerly missing general even-N case.** Independent mathematical review and complete Lean formalization of 4.6 are pending.
+**Zenodo preprint.** [Version DOI 10.5281/zenodo.24757120](https://doi.org/10.5281/zenodo.24757120) · [Concept DOI 10.5281/zenodo.24757119](https://doi.org/10.5281/zenodo.24757119). The deposit includes the PDF and the exact GitHub release source archive. The manuscript and checkpoints below record the status at their respective dates.
 
 Source: [Barry & Kevrekidis (2013), §4.2](https://arxiv.org/abs/1306.1545), [DOI](https://doi.org/10.1088/1751-8113/46/44/445001). Related [Barry–Hajir–Kevrekidis polynomial approach](https://arxiv.org/abs/1407.7965). The [adjacent Conjecture 4.4 formalization](https://github.com/the-omega-institute/trureturing/blob/ade158c23f4b7e84e7820c21f47b3a61b5e1e036/Problems/barry-kevrekidis-2013-alternating-vortex-polygon-spectrum.md) excludes collinear questions.
 

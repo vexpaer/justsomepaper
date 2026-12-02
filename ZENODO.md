@@ -6,6 +6,7 @@ Only papers with a recorded published Zenodo version DOI are listed here. The ar
 
 | Paper | Zenodo version DOI (archived version) | GitHub release |
 | --- | --- | --- |
+| [Barry–Kevrekidis collinear point vortices](papers/barry-kevrekidis-collinear-vortices/) | [10.5281/zenodo.24757120](https://doi.org/10.5281/zenodo.24757120) (v3.0.0) | [v3.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v3.0.0) |
 | [O13 — Entanglement-depth speed frontier for complete quantum battery charging](papers/o13-battery-entanglement-depth/) | [10.5281/zenodo.24648757](https://doi.org/10.5281/zenodo.24648757) (v1.0.0) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/o13-battery-entanglement-depth-v1.0.0) |
 | [A37 — Geometric Carleman convergence in the Siegel domain](papers/a37-carleman-siegel-convergence/) | [10.5281/zenodo.24648732](https://doi.org/10.5281/zenodo.24648732) (v2.0.0) | [v2.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/a37-carleman-siegel-convergence-v2.0.0) |
 | [f-exclusive K₁,₂ extremal bounds](papers/edge-mappings-p3/) | [10.5281/zenodo.24625815](https://doi.org/10.5281/zenodo.24625815) (v1.0.0) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/edge-mappings-p3-v1.0.0) |

@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build CauchySOS; then
+          printf 'import CauchySOS\n#print axioms BarryKevrekidis.Spectral.frobeniusSq_nonneg\n#print axioms BarryKevrekidis.Spectral.frobeniusSq_trace\n#print axioms BarryKevrekidis.Spectral.frobeniusSq_orthogonal\n#print axioms BarryKevrekidis.Spectral.trace_square_eq_sum\n#print axioms BarryKevrekidis.Spectral.frobenius_skew_identity\n#print axioms BarryKevrekidis.Spectral.cauchy_matrix_sos\n#print axioms BarryKevrekidis.Spectral.cauchy_matrix_lower_bound\n#print axioms BarryKevrekidis.Spectral.cauchy_matrix_equality_of_symmetric\n#print axioms BarryKevrekidis.Spectral.displacementMatrix_apply\n#print axioms BarryKevrekidis.Spectral.displacement_frobenius\n#print axioms BarryKevrekidis.Spectral.displacement_constant_invariant\n#print axioms BarryKevrekidis.Spectral.scale_displacement_symmetric\n#print axioms BarryKevrekidis.Spectral.square_displacement_symmetric\n' | lake env lean --stdin | tee sos-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('sos-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["frobeniusSq_nonneg","frobeniusSq_trace","frobeniusSq_orthogonal","trace_square_eq_sum","frobenius_skew_identity","cauchy_matrix_sos","cauchy_matrix_lower_bound","cauchy_matrix_equality_of_symmetric","displacementMatrix_apply","displacement_frobenius","displacement_constant_invariant","scale_displacement_symmetric","square_displacement_symmetric"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("CAUCHY SOS AXIOM AUDIT PASSED: 13 declarations")
+          PY
+          else
+            echo "FAILED MODULE: CauchySOS"
+            failed=1
+          fi
           if lake build CauchyOrthogonal; then
           printf 'import CauchyOrthogonal\n#print axioms BarryKevrekidis.Spectral.normalizedCauchy_column_gram\n#print axioms BarryKevrekidis.Spectral.normalizedCauchy_row_gram\n#print axioms BarryKevrekidis.Spectral.augmentedCauchy_column_last\n#print axioms BarryKevrekidis.Spectral.augmentedCauchy_column_actual\n#print axioms BarryKevrekidis.Spectral.augmented_cross_inner_zero\n#print axioms BarryKevrekidis.Spectral.augmentedCauchy_column_gram\n#print axioms BarryKevrekidis.Spectral.augmentedCauchy_row_gram\n#print axioms BarryKevrekidis.Spectral.normalizedCauchy_row_inner\n#print axioms BarryKevrekidis.Spectral.rational_row_gram_of_normalized\n#print axioms BarryKevrekidis.Spectral.even_rational_row_gram\n#print axioms BarryKevrekidis.Spectral.odd_rational_row_gram\n' | lake env lean --stdin | tee orthogonal-axioms.txt
           python3 - <<'PY'

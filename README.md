@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**71 research paper directories · 11 independent formalizations · 82 indexed projects**
+**71 research paper directories · 12 independent formalizations · 83 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -150,6 +150,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Verification / release |
 | --- | --- |
+| [Vetrík circulant metric dimension](formalizations/vetrik-circulant-metric-dimension/) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/vetrik-circulant-metric-dimension-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/vetrik-circulant-metric-dimension-lean.yml) · Gemini reported passed; CI replay pending · [v1.0.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/vetrik-circulant-metric-dimension-v1.0.0) |
 | [Celano–Sieger–Spiro Conjecture 6.4](formalizations/celano-sieger-spiro-conjecture-6-4/) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/celano-sieger-spiro-conjecture-6-4-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/celano-sieger-spiro-conjecture-6-4-lean.yml) · Pending · [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/celano-sieger-spiro-conjecture-6-4-v1.0.0) |
 | [A379458](formalizations/oeis-a379458/) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) · Pending |
 | [A371798](formalizations/oeis-a371798/) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml) · Pending |

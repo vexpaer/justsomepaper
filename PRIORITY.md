@@ -114,6 +114,7 @@ These projects had no separate priority column in the previous root index; the f
 
 | Formalization | Mathematical priority | Lean priority |
 | --- | --- | --- |
+| [Vetrík circulant metric dimension](formalizations/vetrik-circulant-metric-dimension/) | Not first: [Knor–Škrekovski–Vetrík (2025), 10(1), 79–98](https://doi.org/10.22049/cco.2023.28792.1725) | Provisional candidate; searches 2026-12-03 |
 | [A379458](formalizations/oeis-a379458/) | Prior mathematical result | Provisional candidate |
 | [A371798](formalizations/oeis-a371798/) | Prior mathematical result | Provisional candidate |
 | [A383410](formalizations/oeis-a383410/) | Prior mathematical result | Provisional candidate |

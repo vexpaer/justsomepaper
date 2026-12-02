@@ -6,6 +6,7 @@ Lean 4 formal proof artifacts by Vexpaer & many AI for results with prior mathem
 
 | Result | Scope | Lean priority | Collection replay |
 | --- | --- | --- | --- |
+| [Vetrík circulant metric dimension](vetrik-circulant-metric-dimension/) | Full sharp lower bound; [Knor–Škrekovski–Vetrík (2025)](https://doi.org/10.22049/cco.2023.28792.1725) | Provisional; no earlier equivalent Lean found | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/vetrik-circulant-metric-dimension-lean.yml) — replay pending |
 | [Celano–Sieger–Spiro Conjecture 6.4](celano-sieger-spiro-conjecture-6-4/) | Exact root multiplicity for every orientation of complete multipartite graphs; [Patel's prior proof](https://mathdb.com/p/359927/the-multipartite-orientation-conjecture-for-the-multiplicity) | Provisional; no earlier equivalent Lean proof identified | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/celano-sieger-spiro-conjecture-6-4-lean.yml) — pending |
 | [A379458](oeis-a379458/) | Kurkov's factorial-weighted recurrence | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |
 | [A371798](oeis-a371798/) | Spezia's algebraic generating function | Provisional; no earlier equivalent Lean proof identified in archived review | Pending |

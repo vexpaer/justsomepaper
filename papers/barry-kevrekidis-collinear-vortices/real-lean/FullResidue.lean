@@ -258,21 +258,21 @@ theorem physicalResidue_even_offdiag_pair {m : ℕ} (x : Fin (m+m) → ℝ)
   rcases neg_one_pow_eq_or ℝ i.val with hi | hi <;>
     rcases neg_one_pow_eq_or ℝ j.val with hj | hj
   · rw [hi,hj]
-    norm_num only [one_mul,ite_true,neg_eq_iff_eq_neg,neg_one_ne_one,if_false]
+    norm_num only [one_mul,ite_true,neg_eq_iff_eq_neg,(by norm_num : (-1:ℝ) ≠ 1),if_false]
     rw [abs_div,show p- -q=p+q by ring]
     simp only [div_eq_mul_inv]
     ring
   · rw [hi,hj]
-    norm_num only [one_mul,neg_one_mul,neg_neg,if_pos rfl,neg_one_ne_one,if_false]
+    norm_num only [one_mul,neg_one_mul,neg_neg,if_pos rfl,(by norm_num : (-1:ℝ) ≠ 1),if_false]
     rw [abs_div,show p- -q=p+q by ring,show p+ -q=p-q by ring]
     rfl
   · rw [hi,hj]
-    norm_num only [mul_one,one_mul,neg_one_mul,neg_neg,if_pos rfl,neg_one_ne_one,if_false]
+    norm_num only [mul_one,one_mul,neg_one_mul,neg_neg,if_pos rfl,(by norm_num : (-1:ℝ) ≠ 1),if_false]
     rw [abs_div,show p- -q=p+q by ring,show -p+q= -(p-q) by ring,
       show -p-q= -(p+q) by ring,abs_neg,abs_neg]
     rfl
   · rw [hi,hj]
-    norm_num only [neg_mul_neg,one_mul,neg_one_mul,ite_true,neg_one_ne_one,if_false]
+    norm_num only [neg_mul_neg,one_mul,neg_one_mul,ite_true,(by norm_num : (-1:ℝ) ≠ 1),if_false]
     rw [abs_div,show p- -q=p+q by ring,show -p+ -q= -(p+q) by ring,
       show -p- -q= -(p-q) by ring,abs_neg,abs_neg]
     simp only [div_eq_mul_inv]

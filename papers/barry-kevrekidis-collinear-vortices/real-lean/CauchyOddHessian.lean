@@ -267,7 +267,7 @@ theorem odd_charge_hessian_sos {n : ℕ} (a d v : Fin (n+1) → ℝ) (b c w : Fi
     apply Finset.sum_congr rfl
     intro i _
     rw [Fin.sum_univ_castSucc]
-    have hlast : 2*entrySquare C i (Fin.last n)*(v i-z (Fin.last n))^2-
+    have hlast : 2*(entrySquare C i (Fin.last n)*(v i-z (Fin.last n))^2)-
         mixedProduct U (C*Uᵀ*C) i (Fin.last n)*(v i-z (Fin.last n))^2=0 := by
       simp [entrySquare,C,U,odd_mixed_last]
     rw [hlast,add_zero]

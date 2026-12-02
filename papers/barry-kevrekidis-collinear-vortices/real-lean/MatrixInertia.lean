@@ -45,17 +45,17 @@ theorem matrix_congruence_equivalent (A P Q : Matrix n n ℝ)
 
 theorem matrix_congruence_signature (A P Q : Matrix n n ℝ)
     (hpq : P*Q=1) (hqp : Q*P=1) :
-    QuadraticForm.sigPos (Pᵀ*A*P).toQuadraticForm' =
-      QuadraticForm.sigPos A.toQuadraticForm' ∧
-    QuadraticForm.sigNeg (Pᵀ*A*P).toQuadraticForm' =
-      QuadraticForm.sigNeg A.toQuadraticForm' := by
+    sigPos (Pᵀ*A*P).toQuadraticForm' =
+      sigPos A.toQuadraticForm' ∧
+    sigNeg (Pᵀ*A*P).toQuadraticForm' =
+      sigNeg A.toQuadraticForm' := by
   have h := matrix_congruence_equivalent A P Q hpq hqp
   exact ⟨h.sigPos_eq,h.sigNeg_eq⟩
 
 theorem diagonal_form_weighted (w : n → ℝ) :
-    (Matrix.diagonal w).toQuadraticForm'=QuadraticForm.weightedSumSquares ℝ w := by
+    (Matrix.diagonal w).toQuadraticForm'=QuadraticMap.weightedSumSquares ℝ w := by
   ext v
-  rw [matrix_form_apply,QuadraticForm.weightedSumSquares_apply]
+  rw [matrix_form_apply,QuadraticMap.weightedSumSquares_apply]
   simp only [Matrix.mulVec_diagonal,dotProduct,smul_eq_mul]
   apply Finset.sum_congr rfl
   intro i _
@@ -64,8 +64,8 @@ theorem diagonal_form_weighted (w : n → ℝ) :
 /-- Exact inertia of a real symmetric matrix, counted by its
 characteristic-polynomial eigenvalues with algebraic multiplicity. -/
 theorem hermitian_signature_counts (A : Matrix n n ℝ) (hA : A.IsHermitian) :
-    QuadraticForm.sigPos A.toQuadraticForm'={i | 0 < hA.eigenvalues i}.ncard ∧
-    QuadraticForm.sigNeg A.toQuadraticForm'={i | hA.eigenvalues i < 0}.ncard := by
+    sigPos A.toQuadraticForm'={i | 0 < hA.eigenvalues i}.ncard ∧
+    sigNeg A.toQuadraticForm'={i | hA.eigenvalues i < 0}.ncard := by
   let U : Matrix n n ℝ := hA.eigenvectorUnitary
   have hu : U*Uᵀ=1 := by
     have h := Unitary.coe_mul_star_self hA.eigenvectorUnitary
@@ -75,7 +75,7 @@ theorem hermitian_signature_counts (A : Matrix n n ℝ) (hA : A.IsHermitian) :
     simpa [U,Matrix.star_eq_conjTranspose] using h
   have hD : A=U*Matrix.diagonal hA.eigenvalues*Uᵀ := by
     have h := hA.spectral_theorem
-    simpa [U,conjStarAlgAut_apply,Matrix.star_eq_conjTranspose,Matrix.mul_assoc] using h
+    simpa [U,Unitary.conjStarAlgAut_apply,Matrix.star_eq_conjTranspose,Matrix.mul_assoc] using h
   have h := matrix_congruence_signature (Matrix.diagonal hA.eigenvalues) Uᵀ U hv hu
   rw [Matrix.transpose_transpose,← hD,diagonal_form_weighted,
     QuadraticForm.sigPos_weightedSumSquares,QuadraticForm.sigNeg_weightedSumSquares] at h
@@ -86,10 +86,10 @@ from the explicit congruence D*R and its inverse T*D. -/
 theorem vortex_squared_signature (H D R T : Matrix n n ℝ)
     (hDD : D*D=1) (hD : Dᵀ=D) (hR : Rᵀ=R)
     (hRT : R*T=1) (hTR : T*R=1) :
-    QuadraticForm.sigPos (symmetricSquaredBlock H D R).toQuadraticForm' =
-      QuadraticForm.sigPos (H-1).toQuadraticForm' ∧
-    QuadraticForm.sigNeg (symmetricSquaredBlock H D R).toQuadraticForm' =
-      QuadraticForm.sigNeg (H-1).toQuadraticForm' := by
+    sigPos (symmetricSquaredBlock H D R).toQuadraticForm' =
+      sigPos (H-1).toQuadraticForm' ∧
+    sigNeg (symmetricSquaredBlock H D R).toQuadraticForm' =
+      sigNeg (H-1).toQuadraticForm' := by
   have hpq : (D*R)*(T*D)=1 := by
     rw [Matrix.mul_assoc,← Matrix.mul_assoc R T D,hRT,Matrix.one_mul,hDD]
   have hqp : (T*D)*(D*R)=1 := by

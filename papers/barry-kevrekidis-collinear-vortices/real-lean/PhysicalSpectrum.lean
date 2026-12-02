@@ -26,7 +26,7 @@ theorem real_positive_square_root (A : Matrix n n ℝ) (hA : A.IsHermitian)
     simpa [U,Matrix.star_eq_conjTranspose] using h
   have hD : A=U*Matrix.diagonal hA.eigenvalues*Uᵀ := by
     have h := hA.spectral_theorem
-    simpa [U,conjStarAlgAut_apply,Matrix.star_eq_conjTranspose,Matrix.mul_assoc] using h
+    simpa [U,Unitary.conjStarAlgAut_apply,Matrix.star_eq_conjTranspose,Matrix.mul_assoc] using h
   let s : n → ℝ := fun i => Real.sqrt (hA.eigenvalues i)
   let t : n → ℝ := fun i => (s i)⁻¹
   have hs (i : n) : 0 < s i := Real.sqrt_pos.2 (hpos i)
@@ -65,8 +65,8 @@ theorem vortex_factor_and_inertia (H D : Matrix n n ℝ)
     ∃ (S : Matrix n n ℝ) (hS : S.IsHermitian),
       (blockLinearization (vortexBlockB H D) (vortexBlockC H D)).charpoly =
         ∏ i, (X^2-Polynomial.C (hS.eigenvalues i)) ∧
-      {i | 0 < hS.eigenvalues i}.ncard = QuadraticForm.sigPos (H-1).toQuadraticForm' ∧
-      {i | hS.eigenvalues i < 0}.ncard = QuadraticForm.sigNeg (H-1).toQuadraticForm' := by
+      {i | 0 < hS.eigenvalues i}.ncard = sigPos (H-1).toQuadraticForm' ∧
+      {i | hS.eigenvalues i < 0}.ncard = sigNeg (H-1).toQuadraticForm' := by
   obtain ⟨R,T,hR,hRT,hTR,hRR⟩ :=
     real_positive_square_root (1+H) hP.isHermitian
       ((hP.isHermitian.posDef_iff_eigenvalues_pos).mp hP)
@@ -162,9 +162,9 @@ theorem physicalBlockJacobian_factor_inertia {N : ℕ} (x : Fin N → ℝ)
       (physicalBlockJacobian x).charpoly =
         ∏ i, (X^2-Polynomial.C (hS.eigenvalues i)) ∧
       {i | 0 < hS.eigenvalues i}.ncard =
-        QuadraticForm.sigPos (physicalHessian x-1).toQuadraticForm' ∧
+        sigPos (physicalHessian x-1).toQuadraticForm' ∧
       {i | hS.eigenvalues i < 0}.ncard =
-        QuadraticForm.sigNeg (physicalHessian x-1).toQuadraticForm' := by
+        sigNeg (physicalHessian x-1).toQuadraticForm' := by
   exact vortex_factor_and_inertia (physicalHessian x) (physicalChargeMatrix N)
     (physicalHessian_symmetric x) (physicalChargeMatrix_symm N)
     (physicalChargeMatrix_square N) (physicalHessian_shift_posDef x hx)

@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**71 research paper directories · 13 independent formalizations · 84 indexed projects**
+**72 research paper directories · 13 independent formalizations · 85 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,6 +16,12 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 ## Research papers
 
 Entries are grouped by subject rather than import date. Mathematical results, release status and verification scope are recorded separately. Provisional, conditional and partial results are identified in their entries and project READMEs. See [PRIORITY.md](PRIORITY.md) for novelty assessments.
+
+### Group theory (1)
+
+| Paper | Main result / scope | Release | Lean / verification |
+| --- | --- | --- | --- |
+| [MO 512552 — Normal subgroup densities](papers/mo512552-normal-subgroup-density/) | Provisional first complete resolution: every real in [0,1] occurs as an asymptotic normal-subgroup density of an infinite residually finite group | CI-gated v1.0.0 (pending) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml) · Gemini reports passed; CI replay pending |
 
 ### Graph theory (17)
 

@@ -1,0 +1,41 @@
+name: MO 512552 Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo512552-normal-subgroup-density/**'
+      - '.github/workflows/mo512552-normal-subgroup-density-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: papers/mo512552-normal-subgroup-density/MO512552_Formal
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean
+        run: lake build
+      - name: Audit main theorem
+        run: |
+          set -o pipefail
+          printf 'import MO512552\n#print axioms MO512552.mo_512552_main\n' | lake env lean --stdin | tee audit.log
+          grep -q 'MO512552.mo_512552_main' audit.log
+          if grep -Eq 'sorryAx|nativeDecide' audit.log; then exit 1; fi
+      - name: Python verification
+        run: python3 ../verify_mo512552.py
+      - name: Publish release after verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'mo512552-normal-subgroup-density-v1.0.0' >/dev/null 2>&1; then
+            cd ..
+            zip -q -r MO512552_Lean4_v4.36.0.zip MO512552_Formal/MO512552 MO512552_Formal/MO512552.lean MO512552_Formal/lakefile.toml MO512552_Formal/lean-toolchain MO512552_Formal/lake-manifest.json README.md verify_mo512552.py MO512552_Normal_Subgroup_Density.tex MO512552_Normal_Subgroup_Density.pdf
+            gh release create 'mo512552-normal-subgroup-density-v1.0.0' --target "$GITHUB_SHA" --title 'MO 512552 — Normal subgroup densities v1.0.0' --notes 'Provisional first full proof and Lean formalization; CI verified. Prior finite-group theorem: DOI 10.1080/00927879908826477.' MO512552_Lean4_v4.36.0.zip MO512552_Normal_Subgroup_Density.pdf
+          fi

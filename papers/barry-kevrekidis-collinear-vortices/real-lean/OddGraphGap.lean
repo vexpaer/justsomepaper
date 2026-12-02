@@ -25,7 +25,7 @@ theorem oddGraphCompression_action {m : ℕ} (x v : Fin (m+1+m) → ℝ)
   have hsum : (∑ j, W (oddUpperIndex i) j*v j)=
       ∑ j : Fin m, (W (oddUpperIndex i) (oddUpperIndex j)-
         W (oddUpperIndex i) (oddUpperIndex j).rev)*u j := by
-    rw [odd_pair_sum]
+    rw [odd_pair_sum (fun j : Fin (m+1+m) => W (oddUpperIndex i) j*v j)]
     simp only [hc,mul_zero,zero_add]
     apply Finset.sum_congr rfl
     intro j _
@@ -143,7 +143,7 @@ theorem residueGraph_odd_action_reflect {n : ℕ} (x v : Fin n → ℝ)
     -(∑ j, residueGraphWeight x i j*(v i-v j))
   calc
     _ = ∑ j, residueGraphWeight x i.rev j.rev*(v i.rev-v j.rev) :=
-      (Equiv.sum_comp Fin.revPerm (fun j => residueGraphWeight x i.rev j*(v i.rev-v j))).symm
+      (Equiv.sum_comp Fin.revPerm (fun j : Fin n => residueGraphWeight x i.rev j*(v i.rev-v j))).symm
     _ = _ := by
       rw [← Finset.sum_neg_distrib]
       apply Finset.sum_congr rfl
@@ -253,7 +253,8 @@ theorem odd_graph_reflection_strict {n : ℕ} (x v : Fin (n+1+1+(n+1)) → ℝ)
       have h' := fin_adjacent_constant (fun i : Fin (n+1) => u i/r i) h i
       exact (div_eq_iff (hr i).ne').mp h'
     have hsum' : (∑ i, r i*u i)=a*(∑ i, (r i)^2) := by
-      simp_rw [he,Finset.mul_sum]
+      simp_rw [he]
+      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i _
       ring

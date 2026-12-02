@@ -108,7 +108,7 @@ theorem odd_pair_sum {m : ℕ} (f : Fin (m+1+m) → ℝ) :
         intro i _
         rw [oddUpperIndex_rev,Fin.rev_rev]
       _ = _ := Equiv.sum_comp Fin.revPerm (fun i : Fin m => f (oddUpperIndex i).rev)
-  rw [Fin.sum_univ_add,Fin.sum_univ_castSucc,h,Finset.sum_add_distrib]
+  rw [Fin.sum_univ_add f,Fin.sum_univ_castSucc (fun j : Fin (m+1) => f (Fin.castAdd m j)),h,Finset.sum_add_distrib]
   change ((∑ i : Fin m, f (oddUpperIndex i).rev)+f (oddCenter m))+
     (∑ i : Fin m, f (oddUpperIndex i))=_
   ring
@@ -197,7 +197,7 @@ theorem even_parity_energy_difference {m : ℕ} (x v w : Fin (m+m) → ℝ)
     ring
   have hrow (i : Fin (m+m)) : (∑ j, D i.rev j)=∑ j, D i j := by
     calc
-      _ = ∑ j, D i.rev j.rev := (Equiv.sum_comp Fin.revPerm (fun j => D i.rev j)).symm
+      _ = ∑ j, D i.rev j.rev := (Equiv.sum_comp Fin.revPerm (fun j : Fin (m+m) => D i.rev j)).symm
       _ = _ := by simp_rw [href]
   have hdir (i j : Fin m) : D (upperIndex i) (upperIndex j)=0 := by
     unfold D
@@ -242,7 +242,7 @@ theorem odd_parity_energy_difference {m : ℕ} (x v w : Fin (m+1+m) → ℝ)
     ring
   have hrow (i : Fin (m+1+m)) : (∑ j, D i.rev j)=∑ j, D i j := by
     calc
-      _ = ∑ j, D i.rev j.rev := (Equiv.sum_comp Fin.revPerm (fun j => D i.rev j)).symm
+      _ = ∑ j, D i.rev j.rev := (Equiv.sum_comp Fin.revPerm (fun j : Fin (m+1+m) => D i.rev j)).symm
       _ = _ := by simp_rw [href]
   have hdir (i j : Fin m) : D (oddUpperIndex i) (oddUpperIndex j)=0 := by
     unfold D

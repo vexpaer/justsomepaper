@@ -49,7 +49,7 @@ theorem physicalHessian_action_reflect {N : ℕ} (x v : Fin N → ℝ)
     s*(∑ j, signedInteraction x i j*(v j-v i))
   calc
     _ = ∑ j, signedInteraction x i.rev j.rev*(v j.rev-v i.rev) :=
-      (Equiv.sum_comp Fin.revPerm (fun j =>
+      (Equiv.sum_comp Fin.revPerm (fun j : Fin N =>
         signedInteraction x i.rev j*(v j-v i.rev))).symm
     _ = _ := by
       rw [Finset.mul_sum]

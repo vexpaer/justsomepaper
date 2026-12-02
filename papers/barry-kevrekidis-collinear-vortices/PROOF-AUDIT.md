@@ -21,7 +21,7 @@ The finite certificates through N=256 are independent regression evidence, not r
 
 ## Lean stage
 
-The verified 4.5 result and prior v2.0.0 release remain unchanged. The new [Spectral.lean](real-lean/Spectral.lean) is included in the Mathlib build and the axiom whitelist audit. At the time of this note its latest expanded CI is [46858833959](https://github.com/vexpaer/justsomepaper/actions/runs/46858833959); earlier attempts encountered Lean elaboration problems and were revised.
+The verified 4.5 result and prior v2.0.0 release remain unchanged. The new [Spectral.lean](real-lean/Spectral.lean) is included in the Mathlib build and the axiom whitelist audit. The expanded [CI run 46858833959](https://github.com/vexpaer/justsomepaper/actions/runs/46858833959), commit `5e148695c6e91989e356f2a83a6287a126ce327f`, passed (18,285 build jobs, all 17 spectral declarations using only `propext`, `Classical.choice`, `Quot.sound`). Earlier attempts encountered Lean elaboration problems and were revised.
 
 The new declarations are:
 
@@ -30,4 +30,4 @@ The new declarations are:
 - folded_pair_hyperbolic: the concrete real reciprocal/log-radius identity;
 - ground_state_identity, ground_state_term_nonneg, ground_state_lower_bound, ground_state_strict_of_edge: finite-dimensional matrix comparison with explicit eigenvector and sign hypotheses.
 
-A successful build would verify these 17 new declarations, not all of Conjecture 4.6. Remaining tasks: prove the alternating tails and their concrete summability, exact hyperbolic series and residue-product identities, Cauchy determinant and differentiation/SOS, folded Laplacian identification and path gap with connectivity, strict signed Gram positivity, parity compression and actual Jacobian and inertia. The final target must express the physical finite-dimensional vortex model and its eigenvalue multiplicities for arbitrary N>=3, rather than an abstract theorem assuming the conclusion. Require the same standard-axiom whitelist, and only then label 4.6 Lean verified.
+The successful build verifies these 17 new declarations, not all of Conjecture 4.6. Remaining tasks: prove the alternating tails and their concrete summability, exact hyperbolic series and residue-product identities, Cauchy determinant and differentiation/SOS, folded Laplacian identification and path gap with connectivity, strict signed Gram positivity, parity compression and actual Jacobian and inertia. The final target must express the physical finite-dimensional vortex model and its eigenvalue multiplicities for arbitrary N>=3, rather than an abstract theorem assuming the conclusion. Require the same standard-axiom whitelist, and only then label 4.6 Lean verified.

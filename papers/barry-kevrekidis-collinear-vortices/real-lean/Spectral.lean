@@ -163,5 +163,100 @@ theorem hessian_equilibrium_position {n : ℕ} (x : Fin n → ℝ)
   rw [hessian_position x hx.1 i]
   exact (hx.2 i).symm
 
+/-- The rational folded interaction equals the hyperbolic kernel on the
+actual log-radius variables. -/
+theorem folded_pair_hyperbolic (p q : ℝ)
+    (hp : 0 < p) (hq : 0 < q) (hpq : p ≠ q) :
+    p*(1/(q-p)+1/(q+p)) = 1/Real.sinh (Real.log q-Real.log p) := by
+  have he1 : Real.exp (Real.log q-Real.log p) = q/p := by
+    rw [Real.exp_sub, Real.exp_log hq, Real.exp_log hp]
+  have he2 : Real.exp (-(Real.log q-Real.log p)) = p/q := by
+    rw [show -(Real.log q-Real.log p)=Real.log p-Real.log q by ring,
+      Real.exp_sub, Real.exp_log hp, Real.exp_log hq]
+  have hsh : Real.sinh (Real.log q-Real.log p) = (q^2-p^2)/(2*p*q) := by
+    rw [Real.sinh_eq, he1, he2]
+    field_simp [hp.ne', hq.ne'] <;> ring
+  have hd : q-p ≠ 0 := sub_ne_zero.mpr (Ne.symm hpq)
+  have hs : q+p ≠ 0 := (add_pos hq hp).ne'
+  have hsq : q^2-p^2 ≠ 0 := by
+    rw [show q^2-p^2=(q-p)*(q+p) by ring]
+    exact mul_ne_zero hd hs
+  rw [hsh]
+  field_simp [hp.ne', hq.ne', hd, hs, hsq] <;> ring
+
+theorem mode_loss_unconditional (k delta U V : ℝ)
+    (hk : 0 < k) (hd : 0 < delta) (hU : 0 ≤ U) (hV : 0 ≤ V) :
+    2*((1-Real.exp (-(k*delta)))/k)*(U+V) ≤
+      (11/32:ℝ)*(2*Real.sinh delta*(1+Real.exp (-(k*delta)))*(U+V))+
+        (2*Real.sinh delta*Real.exp (-(k*delta))*(U+V))/2 :=
+  mode_loss_bound (k*delta) delta k U V (mul_pos hk hd) hd hk rfl hU hV
+    (Real.self_le_sinh_iff.mpr hd.le)
+
+/-- Summation of the two pointwise inequalities, with all convergence
+hypotheses visible. This is an analytic cut theorem, not yet a geometric
+identification of the four series with vortex quantities. -/
+theorem cut_comparison_of_summable_modes
+    (a b d z mass : ℕ → ℝ)
+    (ha : Summable a) (hb : Summable b) (hd : Summable d)
+    (hz : Summable z) (hm : Summable mass)
+    (hA : (∑' n, a n) < 2) (hZ : 0 < ∑' n, z n)
+    (hM : (∑' n, mass n) = 1)
+    (hba : ∀ n, b n ≤ (11/32:ℝ)*a n+(1/2:ℝ)*d n)
+    (hzd : ∀ n, z n ≤ mass n+(-(1/2:ℝ))*d n) :
+    Real.exp (-(11/16:ℝ)) < Real.exp (-(∑' n, b n))/(∑' n, z n) := by
+  have ha' : Summable (fun n => (11/32:ℝ)*a n) := ha.mul_left _
+  have hd' : Summable (fun n => (1/2:ℝ)*d n) := hd.mul_left _
+  have hd'' : Summable (fun n => (-(1/2:ℝ))*d n) := hd.mul_left _
+  have hB := hb.tsum_le_tsum hba (ha'.add hd')
+  rw [ha'.tsum_add hd', ha.tsum_mul_left, hd.tsum_mul_left] at hB
+  have hZD := hz.tsum_le_tsum hzd (hm.add hd'')
+  rw [hm.tsum_add hd'', hd.tsum_mul_left, hM] at hZD
+  apply cut_comparison_of_bounds (∑' n, a n) (∑' n, b n)
+    (∑' n, d n) (∑' n, z n) hA hZ
+  · linarith
+  · linarith
+
+private theorem sum_even_range (m : ℕ) :
+    ∑ j ∈ Finset.range (2*m), (-1:ℝ)^j = 0 := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [show 2*(m+1)=2*m+1+1 by omega, Finset.sum_range_succ,
+      Finset.sum_range_succ, ih, pow_succ]
+    ring
+
+theorem sum_even_charges (m : ℕ) (i : Fin (2*m)) :
+    ∑ j : Fin (2*m), (-1:ℝ)^(i.val+j.val) = 0 := by
+  simp_rw [pow_add, ← Finset.mul_sum]
+  rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => (-1:ℝ)^j) (2*m), sum_even_range]
+  ring
+
+/-- Exact quadratic mode of the actual Hessian at every even equilibrium. -/
+theorem hessian_equilibrium_square (m : ℕ) (x : Fin (2*m) → ℝ)
+    (hx : RealModel.Equilibrium x) (i : Fin (2*m)) :
+    hessianAction x (fun j => (x j)^2) i = 2*(x i)^2-1 := by
+  have hpow : (-1:ℝ)^(i.val+i.val)=1 := by
+    rw [show i.val+i.val=2*i.val by omega, pow_mul]
+    norm_num
+  have hpair (j : Fin (2*m)) :
+      (-1:ℝ)^(i.val+j.val)/(x j-x i)^2*((x j)^2-(x i)^2) =
+        2*x i*RealModel.pairTerm x i j+(-1:ℝ)^(i.val+j.val)-
+          (if j=i then 1 else 0) := by
+    by_cases hij : j=i
+    · subst j
+      simp [RealModel.pairTerm, hpow]
+    · have hdiff : x j-x i ≠ 0 :=
+        sub_ne_zero.mpr (fun he => hij (hx.1.injective he))
+      simp only [hij, if_false, sub_zero, RealModel.pairTerm]
+      field_simp [hdiff] <;> ring
+  unfold hessianAction
+  simp_rw [hpair, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    ← Finset.mul_sum, sum_even_charges]
+  change 2*x i*RealModel.force x i+0-(∑ j : Fin (2*m), if j=i then (1:ℝ) else 0) = _
+  rw [← hx.2 i]
+  simp
+  <;> ring
+
+
 end
 end BarryKevrekidis.Spectral

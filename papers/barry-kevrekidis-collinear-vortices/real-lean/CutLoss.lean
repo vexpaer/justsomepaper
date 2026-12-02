@@ -397,7 +397,7 @@ theorem right_full_decay_sum (m : ℕ) (u : ℕ → ℝ) (k n : ℕ)
     intro i hi
     have hii := Finset.mem_range.mp hi
     rw [rightDistance, if_neg (by omega : ¬m≤k+2),
-      min_eq_left (by omega : k+2+i≤m-1),
+      min_eq_left (by omega : k+2+i ≤ m-1),
       show k+1+(i+1)=k+2+i by omega,pow_succ]
     ring
   rw [h]
@@ -429,6 +429,7 @@ theorem cutZ_hasSum_cross (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
     unfold cutZ cutMass
     rw [left_full_decay_sum,right_full_decay_sum m u k n hk]
     simp_rw [Finset.mul_sum, Finset.sum_mul]
+    rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i _
     apply Finset.sum_congr rfl

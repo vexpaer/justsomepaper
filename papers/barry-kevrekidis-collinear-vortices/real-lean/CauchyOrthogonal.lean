@@ -72,7 +72,12 @@ theorem augmentedCauchy_column_gram {n : ℕ} (a d : Fin (n+1) → ℝ) (b c : F
   · simp only [augmentedCauchy_column_last,augmentedCauchy_column_actual]
     have h := augmented_cross_inner_zero a d b c hd k (hcol k)
     rw [h,Matrix.one_apply]
-    simp
+    have hne : Fin.last n ≠ k.castSucc := by
+      intro he
+      have hh := congrArg Fin.val he
+      simp at hh
+      omega
+    simp [hne]
   · simp only [augmentedCauchy_column_last,augmentedCauchy_column_actual]
     have h := augmented_cross_inner_zero a d b c hd j (hcol j)
     simp_rw [mul_comm (normalizedCauchy a d b c _ j) (Real.sqrt (d _))]
@@ -104,7 +109,7 @@ theorem normalizedCauchy_row_inner {p q : ℕ} (a d : Fin p → ℝ) (b c : Fin 
   unfold normalizedCauchy
   calc
     _ = Real.sqrt (d r)*Real.sqrt (d t)*(Real.sqrt (c j))^2*
-      (1/((b j-a r)*(b j-a t))) := by simp only [div_eq_mul_inv,mul_inv_rev]; ring
+      (1/((b j-a r)*(b j-a t))) := by simp only [div_eq_mul_inv,_root_.mul_inv_rev]; ring
     _ = _ := by rw [Real.sq_sqrt (hc j).le]; ring
 
 theorem rational_row_gram_of_normalized {p q : ℕ} (a d : Fin p → ℝ) (b c : Fin q → ℝ)
@@ -123,7 +128,7 @@ theorem rational_row_gram_of_normalized {p q : ℕ} (a d : Fin p → ℝ) (b c :
       by_cases hrt : r=t
       · subst t
         simp only [ite_true,← pow_two,Real.sq_sqrt (hd r).le]
-        field_simp [(hd r).ne'] <;> ring
+        field_simp [(hd r).ne'] <;> (try rw [Real.sq_sqrt (hd r).le]) <;> ring
       · simp only [if_neg hrt,zero_sub]
         ring
 

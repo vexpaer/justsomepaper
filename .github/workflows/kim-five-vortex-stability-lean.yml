@@ -1,0 +1,32 @@
+name: Kim five-vortex stability Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/kim-five-vortex-stability/**'
+      - '.github/workflows/kim-five-vortex-stability-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python certificates
+        run: python3 papers/kim-five-vortex-stability/verify.py
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean
+        working-directory: papers/kim-five-vortex-stability/lean_five_vortex
+        run: lake build
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view kim-five-vortex-stability-v1.0.0 >/dev/null 2>&1; then
+            gh release create kim-five-vortex-stability-v1.0.0 --target "$GITHUB_SHA" --title "Kim five-vortex stability v1.0.0" --notes "Provisional priority; Lean covers algebraic/spectral certificates. See SCOPE.md." papers/kim-five-vortex-stability/Kim_2026_Five_Vortex_Stability.pdf papers/kim-five-vortex-stability/Kim_2026_Five_Vortex_Stability.tex papers/kim-five-vortex-stability/original.zip
+          fi

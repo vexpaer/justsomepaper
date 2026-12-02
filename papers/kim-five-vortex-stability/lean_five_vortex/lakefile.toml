@@ -1,0 +1,6 @@
+name = "FiveVortexStability"
+version = "0.1.0"
+defaultTargets = ["FiveVortex"]
+
+[[lean_lib]]
+name = "FiveVortex"

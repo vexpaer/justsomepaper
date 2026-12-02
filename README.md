@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**69 research paper directories · 11 independent formalizations · 80 indexed projects**
+**70 research paper directories · 11 independent formalizations · 81 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -119,10 +119,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Explicit $3\times 3$ and all-$n\ge 3$ counterexamples disproving the conjecture, an $n=2$ exact identity with equality iff $[A,B]=0$, and an $\Omega(\log n)$ lower bound showing no dimension-free constant exists | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/yanagi-trace-inequality-conjecture-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml) · Partial |
 | [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | — | [Scoped Lean job fails](https://github.com/vexpaer/justsomepaper/actions/runs/46652142840/job/142658841980) — matrix-level draft has unresolved proof obligations |
 
-### Dynamical systems and fluid mechanics (5)
+### Dynamical systems and fluid mechanics (6)
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
+| [Kim five-vortex stability conjecture](papers/kim-five-vortex-stability/) | Provisional first complete five-shape stability classification; exact spectral certificates for two nonclassical equilibria; general stability criteria and classical cases are prior work | Release pending CI | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/kim-five-vortex-stability-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/kim-five-vortex-stability-lean.yml) · Algebraic/spectral core (reported) |
 | [Langton's ant on the 3 × n torus](papers/langton-torus-3xn/) | Exact minimal period and first all-white return `6n+4` for every `n ≥ 2`, under both turn conventions | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/langton-torus-3xn-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/langton-torus-3xn-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/langton-torus-3xn-lean.yml) |
 | [Real dynamics in Hida's additive Euclid](papers/additive-euclid-real/) | Affine characterization, measure-zero/density dichotomy, and sequence realizability for the terminating set in Hida's additive variant of Euclid on real positions | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/additive-euclid-real-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/additive-euclid-real-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/additive-euclid-real-lean.yml) |
 | [Pomaro 60-vortex uniqueness](papers/pomaro-icosahedral-60-vortex/) | Provisional first proof of Section 5.2 completeness conjecture and Remark 5.1; Lean algebraic uniqueness core | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/pomaro-icosahedral-60-vortex-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/pomaro-icosahedral-60-vortex-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/pomaro-icosahedral-60-vortex-lean.yml) · Algebraic core |

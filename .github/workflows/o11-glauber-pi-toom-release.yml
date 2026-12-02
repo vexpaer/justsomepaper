@@ -16,23 +16,23 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
       - name: Package source
         run: |
-          zip -r o11-glauber-pi-toom-v0.1.0.zip papers/o11-glauber-pi-toom-time-crystal
+          zip -r o11-glauber-pi-toom-v0.1.1.zip papers/o11-glauber-pi-toom-time-crystal
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=o11-glauber-pi-toom-v0.1.0
+          TAG=o11-glauber-pi-toom-v0.1.1
           TARGET_SHA="${{ github.event.workflow_run.head_sha }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists; skipping."
           else
             gh release create "$TAG" \
-              o11-glauber-pi-toom-v0.1.0.zip \
+              o11-glauber-pi-toom-v0.1.1.zip \
               papers/o11-glauber-pi-toom-time-crystal/README.md \
               papers/o11-glauber-pi-toom-time-crystal/O11_Glauber_PiToom_TimeCrystal.md \
               papers/o11-glauber-pi-toom-time-crystal/O11.lean \
               papers/o11-glauber-pi-toom-time-crystal/verify_o11_glauber_toom.py \
               --target "$TARGET_SHA" \
-              --title "O11 pi-Toom Glauber intermediate target v0.1.0" \
+              --title "O11 pi-Toom Glauber intermediate target v0.1.1 — corrected" \
               --notes-file papers/o11-glauber-pi-toom-time-crystal/README.md
           fi

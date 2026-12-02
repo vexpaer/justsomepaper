@@ -43,7 +43,7 @@ ________________
 For each space-time cell $(x, n) \in \Lambda \times \mathbb{Z}{\ge 1}$, define the stroboscopic $\pi$-Toom error event $$E{x, n} := \Big{ a_x(n\tau) \ne -\mathrm{maj}!\big(a_x((n-1)\tau),, a_{x+e_1}((n-1)\tau),, a_{x+e_2}((n-1)\tau)\big) \Big}.$$
 
 
-Theorem 1 (Toom's Sparsity Condition and Absolute Stability for Continuous-Time Glauber $\pi$-Toom Dynamics). Set $$p_{\mathrm{int}}(\beta, \Gamma\tau, \eta) := 2 \exp!\left(-\frac{(\Gamma/2 - \eta)\tau}{2}\right) + \Big(\Gamma e^{-2\beta \min(J, \Delta)} + 2\eta\Big)\tau,$$ assuming $\eta < \Gamma/2$. Then:
+Theorem 1 (Toom's Sparsity Condition and Absolute Stability for Continuous-Time Glauber $\pi$-Toom Dynamics). Set $$p_{\mathrm{int}}(\beta, \Gamma\tau, \eta) := 2 \exp!\left(-\frac{(\Gamma/2 - \eta)\tau}{2}\right) + 2\Big(\Gamma e^{-2\beta \min(J, \Delta)} + 2\eta\Big)\tau,$$ assuming $\eta < \Gamma/2$. Then:
 
 
 1. (Toom's Sparsity Condition) For every finite subset $S \subset \Lambda \times \mathbb{Z}_{\ge 1}$ (uniformly in system size $L$ and in the infinite-volume limit $\Lambda = \mathbb{Z}^2$): $$\mathbb{P}!\left(\forall (x, n) \in S,; E_{x, n}\right) \le \min!\Big{\big(3, p_{\mathrm{int}}^{1/3}\big)^{|S|},; \big((3, p_{\mathrm{int}})^{1/7}\big)^{|S|}\Big}.$$

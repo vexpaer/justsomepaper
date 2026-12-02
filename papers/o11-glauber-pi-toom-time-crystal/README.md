@@ -38,6 +38,10 @@ The supplied Lean 4.36.0 source is accepted as a Gemini-reported successful buil
 
 It does **not** formalize the stochastic Harris coupling, independence or probability estimates, Chernoff tail, explanation-tree counting, or the end-to-end main theorem. The Lean artifact is therefore a partial formalization, not a Lean-verified proof of O11's intermediate target.
 
+## Current release
+
+[v0.1.1 — corrected p_int definition](https://github.com/vexpaer/justsomepaper/releases/tag/o11-glauber-pi-toom-v0.1.1). This supersedes v0.1.0, whose theorem-definition line retained the old bad-clock factor.
+
 ## Files
 
 - [Corrected manuscript copy](O11_Glauber_PiToom_TimeCrystal.md)

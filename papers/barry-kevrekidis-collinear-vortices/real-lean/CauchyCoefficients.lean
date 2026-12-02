@@ -21,7 +21,7 @@ theorem rowMoment_offdiag {p q : ℕ} (a d : Fin p → ℝ) (b c : Fin q → ℝ
     rowMoment a b c r t = 1/(d r*(a r-a t)) := by
   have hdiff : a r-a t ≠ 0 := sub_ne_zero.mpr (fun h => hrt (ha h))
   have hdiag := hrow r r
-  simp only [if_pos rfl,← pow_two] at hdiag
+  simp only [ite_true,← pow_two] at hdiag
   have hcross := hrow r t
   simp only [if_neg hrt,zero_sub] at hcross
   have h : (a r-a t)*rowMoment a b c r t =
@@ -37,7 +37,7 @@ theorem rowMoment_offdiag {p q : ℕ} (a d : Fin p → ℝ) (b c : Fin q → ℝ
   calc
     rowMoment a b c r t =
       ((a r-a t)*rowMoment a b c r t)/(a r-a t) := by field_simp [hdiff]
-    _ = _ := by rw [h']; simp [div_div, mul_comm]
+    _ = _ := by rw [h']; simp only [div_eq_mul_inv,mul_inv_rev,one_mul]; ring
 
 /-- The row moment weighted by the first residues is obtained directly
 from the column partial-fraction sum, without differentiation. -/
@@ -46,7 +46,7 @@ theorem rowMoment_weighted_sum {p q : ℕ} (a d : Fin p → ℝ) (b c : Fin q �
     (∑ t, d t*rowMoment a b c r t) = eps*(∑ s, c s/(b s-a r)^2) := by
   unfold rowMoment
   simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm,Finset.mul_sum]
+  rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro s _
   calc
@@ -71,7 +71,7 @@ theorem rowMoment_diagonal {p q : ℕ} (a d : Fin p → ℝ) (b c : Fin q → �
       (eps-∑ t ∈ Finset.univ.erase r, d t/(a r-a t))/d r := by
   have h := rowMoment_weighted_sum a d b c eps hcol r
   have hdiag := hrow r r
-  simp only [if_pos rfl,← pow_two] at hdiag
+  simp only [ite_true,← pow_two] at hdiag
   rw [hdiag] at h
   have he : eps*(1/d r-(1-eps))=eps/d r := by
     rcases heps with h0 | h1

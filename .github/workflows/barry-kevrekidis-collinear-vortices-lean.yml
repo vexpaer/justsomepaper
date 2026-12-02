@@ -56,6 +56,22 @@ jobs:
                   assert actual <= allowed, (full, actual - allowed)
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
+          lake build PathGap
+          printf 'import PathGap\n#print axioms BarryKevrekidis.Spectral.pathIncidence_mulVec\n#print axioms BarryKevrekidis.Spectral.pathIncidence_constant\n#print axioms BarryKevrekidis.Spectral.path_edge_gram_offdiag\n#print axioms BarryKevrekidis.Spectral.sum_squares_pos_of_ne_zero\n#print axioms BarryKevrekidis.Spectral.path_eigenvalue_gap\n' | lake env lean --stdin | tee path-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('path-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["pathIncidence_mulVec","pathIncidence_constant","path_edge_gram_offdiag","sum_squares_pos_of_ne_zero","path_eigenvalue_gap"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("PATH GAP AXIOM AUDIT PASSED: 5 declarations")
+          PY
           lake build CauchyFractions
           printf 'import CauchyFractions\n#print axioms BarryKevrekidis.Spectral.rootPolynomial_degree\n#print axioms BarryKevrekidis.Spectral.rootPolynomial_eval_ne_zero\n#print axioms BarryKevrekidis.Spectral.poleResidue_derivative_formula\n#print axioms BarryKevrekidis.Spectral.partialFraction\n#print axioms BarryKevrekidis.Spectral.pole_sum_hasDerivAt\n#print axioms BarryKevrekidis.Spectral.partialFraction_derivative\n#print axioms BarryKevrekidis.Spectral.rootPolynomial_sub_degree\n#print axioms BarryKevrekidis.Spectral.odd_root_partialFraction\n#print axioms BarryKevrekidis.Spectral.even_root_partialFraction\n#print axioms BarryKevrekidis.Spectral.cauchy_offdiag_zero\n#print axioms BarryKevrekidis.Spectral.cauchy_columns_orthonormal\n' | lake env lean --stdin | tee fractions-axioms.txt
           python3 - <<'PY'

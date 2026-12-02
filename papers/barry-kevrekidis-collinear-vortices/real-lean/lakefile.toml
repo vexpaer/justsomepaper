@@ -1,6 +1,6 @@
 name = "barry_kevrekidis_real"
 version = "0.1.0"
-defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss", "ResidueCut", "CauchyGram", "CauchyFractions"]
+defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss", "ResidueCut", "CauchyGram", "CauchyFractions", "PathGap"]
 
 [[require]]
 name = "mathlib"
@@ -63,3 +63,6 @@ name = "CauchyGram"
 
 [[lean_lib]]
 name = "CauchyFractions"
+
+[[lean_lib]]
+name = "PathGap"

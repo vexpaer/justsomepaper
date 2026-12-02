@@ -28,8 +28,9 @@ theorem evenCauchyDerivative_sq {n : ℕ} (a d b c : Fin n → ℝ)
     (evenCauchyDerivative a d b c i j)^2=d i*c j/(b j-a i)^4 := by
   unfold evenCauchyDerivative normalizedCauchy
   rw [div_pow,div_pow,mul_pow,Real.sq_sqrt (hd i).le,Real.sq_sqrt (hc j).le]
-  simp only [div_eq_mul_inv,_root_.mul_inv_rev,← pow_mul]
-  ring
+  by_cases hz : b j-a i = 0
+  · simp [hz]
+  · field_simp [hz] <;> ring
 
 theorem cauchy_left_coefficient {n : ℕ} (a d b c : Fin n → ℝ)
     (hc : ∀ j, 0 < c j) (i j : Fin n) :
@@ -40,7 +41,6 @@ theorem cauchy_left_coefficient {n : ℕ} (a d b c : Fin n → ℝ)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
-  unfold evenCauchyDerivative normalizedCauchy
   rw [Matrix.transpose_apply]
   change Real.sqrt (d i)*Real.sqrt (c k)/(b k-a i)/(b k-a i)*
       (Real.sqrt (d j)*Real.sqrt (c k)/(b k-a j)) = _
@@ -164,6 +164,7 @@ theorem cauchy_mixed_product {n : ℕ} (a d b c : Fin n → ℝ)
             ring
       _ = _ := by rw [Real.sq_sqrt (hd i).le,Real.sq_sqrt (hc j).le,Real.sq_sqrt (hd k).le]
   rw [he,hm,evenCauchyDerivative_sq a d b c hd hc]
+  ring
 
 /-- The actual signed two-charge Hessian quadratic is the orthogonal
 Cauchy SOS for square interlaced data. This theorem does not postulate
@@ -234,7 +235,7 @@ theorem even_charge_hessian_lower {n : ℕ} (a d b c v w : Fin n → ℝ)
     (normalizedCauchy_row_gram a d b c hd hc hb hdis 1 hcol hnorm)
   rw [displacement_frobenius] at h
   simp_rw [evenCauchyDerivative_sq a d b c hd hc] at h
-  exact h
+  simpa only [residueEnergy,displacement_frobenius,evenCauchyDerivative_sq a d b c hd hc] using h
 
 /-- Concrete positive residues of the square interlaced roots. -/
 def evenFirstResidue {n : ℕ} (a b : Fin n → ℝ) (i : Fin n) : ℝ :=

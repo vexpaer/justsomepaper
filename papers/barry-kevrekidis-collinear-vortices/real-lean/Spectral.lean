@@ -124,7 +124,8 @@ theorem mode_loss_bound (s delta k U V : ℝ)
     apply (div_le_iff₀ hk).2
     calc
       1-Real.exp (-s) ≤ R*s := h
-      _ = R*delta*k := by conv_lhs => rw [hsk]; ring
+      _ = R*(k*delta) := congrArg (fun t : ℝ => R*t) hsk
+      _ = R*delta*k := by ring
   have h'' := h'.trans (mul_le_mul_of_nonneg_left hscale hR)
   have hmul := mul_le_mul_of_nonneg_right h'' (show 0 ≤ 2*(U+V) by linarith)
   dsimp [R] at hmul

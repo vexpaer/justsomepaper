@@ -4,7 +4,7 @@ Research manuscripts and reproducible formal proof artifacts by Vexpaer & many A
 
 This collection focuses on AI-assisted mathematical discovery, Lean 4 formalization, and reproducible research in combinatorics, number theory, dynamical systems, graph theory, and mathematical physics.
 
-**64 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
+**65 research paper directories · [11 formalization directories](formalizations/) · [Versioned releases](https://github.com/vexpaer/justsomepaper/releases)**
 
 [Priority and prior work](PRIORITY.md) · [Published Zenodo records](ZENODO.md)
 
@@ -34,6 +34,7 @@ This collection focuses on AI-assisted mathematical discovery, Lean 4 formalizat
 
 | Paper | Main result | Release | Lean verification |
 | --- | --- | --- | --- |
+| [Pomaro 60-vortex uniqueness](papers/pomaro-icosahedral-60-vortex/) | Provisional first proof of Section 5.2 completeness conjecture and Remark 5.1; Lean algebraic uniqueness core | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/pomaro-icosahedral-60-vortex-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/pomaro-icosahedral-60-vortex-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/pomaro-icosahedral-60-vortex-lean.yml) |
 | [E17 — Convergence of rescaled antisymmetric-state distillable entanglement](papers/e17-antisymmetric-convergence/) | Provisional proof that $d E_D(\rho_{\mathrm{as}}^{(d)})$ converges; E17 exact finite-d rates and limit value remain open (Improved only) | CI publication pending | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/e17-antisymmetric-convergence-lean.yml) — entrywise identities and conditional convergence; LOCC operational bridge and upper bound not formalized |
 | [O11 — Toom sparsity for periodically forced continuous-time Glauber π-Toom dynamics](papers/o11-glauber-pi-toom-time-crystal/) | Provisional proof candidate for the official no-inertia intermediate target; full Floquet–Langevin O11 remains open | [v0.1.1](https://github.com/vexpaer/justsomepaper/releases/tag/o11-glauber-pi-toom-v0.1.1) — auto-published after CI | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/o11-glauber-pi-toom-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/o11-glauber-pi-toom-lean.yml) — partial finite algebra/combinatorics; stochastic coupling, Chernoff, explanation tree and main theorem not formalized |
 | [Barry–Kevrekidis collinear vortex equilibria](papers/barry-kevrekidis-collinear-vortices/) | All-N existence, uniqueness and reflection symmetry (4.5); all-N analytic spectral proof candidate (4.6), including uniform even-N gap > 2 exp(-11/16) > 1 | [v2.0.0 (4.5)](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v2.0.0); [new v3 manuscript](papers/barry-kevrekidis-collinear-vortices/paper-v3.tex) | [Lean CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/46819385450) — complete 4.5 and uniqueness; [165 spectral lemmas passed across staged audits](https://github.com/vexpaer/justsomepaper/actions/runs/46880356991); 4.6 end-to-end formalization pending |

@@ -1,0 +1,32 @@
+name: Pomaro 60-vortex Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/pomaro-icosahedral-60-vortex/**'
+      - '.github/workflows/pomaro-icosahedral-60-vortex-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python certificates
+        run: python3 papers/pomaro-icosahedral-60-vortex/verify.py
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean
+        working-directory: papers/pomaro-icosahedral-60-vortex/lean_pomaro
+        run: lake build
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view pomaro-icosahedral-60-vortex-v1.0.0 >/dev/null 2>&1; then
+            gh release create pomaro-icosahedral-60-vortex-v1.0.0 --target "$GITHUB_SHA" --title "Pomaro 60-vortex uniqueness v1.0.0" --notes "Provisional mathematical priority; Lean verifies the algebraic uniqueness core. See paper README for scope." papers/pomaro-icosahedral-60-vortex/Pomaro_Icosahedral_60Vortex_Uniqueness.pdf papers/pomaro-icosahedral-60-vortex/Pomaro_Icosahedral_60Vortex_Uniqueness.tex papers/pomaro-icosahedral-60-vortex/original.zip
+          fi

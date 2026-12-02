@@ -1,0 +1,6 @@
+name = "PomaroIcosahedralVortices"
+version = "0.1.0"
+defaultTargets = ["Pomaro"]
+
+[[lean_lib]]
+name = "Pomaro"

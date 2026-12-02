@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build BlockSpectrum; then
+          printf 'import BlockSpectrum\n#print axioms BarryKevrekidis.Spectral.blockLinearization_det_eval\n#print axioms BarryKevrekidis.Spectral.blockLinearization_charpoly\n#print axioms BarryKevrekidis.Spectral.blockLinearization_factor\n#print axioms BarryKevrekidis.Spectral.symmetricSquaredBlock_transpose\n#print axioms BarryKevrekidis.Spectral.squaredBlock_similarity\n' | lake env lean --stdin | tee block-spectrum-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('block-spectrum-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["blockLinearization_det_eval","blockLinearization_charpoly","blockLinearization_factor","symmetricSquaredBlock_transpose","squaredBlock_similarity"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("BLOCK SPECTRUM AXIOM AUDIT PASSED: 5 declarations")
+          PY
+          else
+            echo "FAILED MODULE: BlockSpectrum"
+            failed=1
+          fi
           if lake build PhysicalCharge; then
           printf 'import PhysicalCharge\n#print axioms BarryKevrekidis.Spectral.chargeIndex_bijective\n#print axioms BarryKevrekidis.Spectral.sum_charge_partition\n#print axioms BarryKevrekidis.Spectral.firstCharge_strict\n#print axioms BarryKevrekidis.Spectral.secondCharge_strict\n#print axioms BarryKevrekidis.Spectral.first_second_order\n#print axioms BarryKevrekidis.Spectral.second_first_order\n#print axioms BarryKevrekidis.Spectral.signedInteraction_symm\n#print axioms BarryKevrekidis.Spectral.physicalQuadratic_difference\n#print axioms BarryKevrekidis.Spectral.physicalQuadratic_charge_partition\n' | lake env lean --stdin | tee physical-charge-axioms.txt
           python3 - <<'PY'

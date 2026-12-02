@@ -24,3 +24,7 @@ See [Main.lean](real-lean/Main.lean), [FORMALIZATION.md](FORMALIZATION.md), and 
 ## General confining traps
 
 [GENERAL-CONFINING-POTENTIALS.md](GENERAL-CONFINING-POTENTIALS.md) gives a further mathematical corollary of force antimonotonicity: existence and uniqueness for arbitrary continuously differentiable, strictly convex coercive coordinate potentials, reflection symmetry under reflected potentials, and a global Lipschitz response bound under strong convexity. This supplement is not yet Lean formalized or independently priority-checked.
+
+## Exact finite-range spectral certificates (December 2)
+
+[EVEN-N-EXACT-CERTIFICATES.md](EVEN-N-EXACT-CERTIFICATES.md) and [verify_even_n_exact.py](verify_even_n_exact.py) establish a computer-assisted spectral-gap bound greater than 1.99 for every even N=4,6,...,128. The [untrusted rational witnesses](even-n-certificates.json) are verified using integer residual enclosures and exact Bareiss leading principal minors, with the already verified equilibrium theorem controlling the distance to the true equilibrium. All even N>=130 remain outside this result; the all-N conjecture is still open. No new Lean spectral claim is made.

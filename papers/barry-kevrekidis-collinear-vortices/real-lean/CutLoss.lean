@@ -127,7 +127,6 @@ theorem cutA_hasSum (delta : ℝ) (m l : ℕ) (left right : ℕ → ℝ)
   convert h using 1
   · funext n
     unfold cutA
-    simp only [Pi.add_apply]
     ring
   · ring
 
@@ -156,11 +155,9 @@ theorem adjacent_left_kernel (u : ℕ → ℝ) (k j : ℕ) (hj : j < k) :
     norm_num
     <;> ring
   have h1 : u (k-1-j)-u (k+1) = -(leftDistance u k j+cutDelta u k) := by
-    simp [leftDistance, cutDelta, show k≠0 by omega]
-    ring
+    simp [leftDistance, cutDelta, show k≠0 by omega] <;> ring
   have h2 : u (k-1-j)-u k = -leftDistance u k j := by
-    simp [leftDistance, show k≠0 by omega]
-    ring
+    simp [leftDistance, show k≠0 by omega] <;> ring
   unfold adjacentKernel
   rw [next_sign,hs,h1,h2,Real.sinh_neg,Real.sinh_neg]
   simp only [div_neg,neg_neg]
@@ -195,7 +192,7 @@ theorem adjacent_kernel_at_right (u : ℕ → ℝ) (k : ℕ) :
   unfold adjacentKernel cutDelta
   rw [show k+1+(k+1)=(k+1)+(k+1) by omega,even_sign,
     show k+(k+1)=k+k+1 by omega,pow_succ,even_sign]
-  simp
+  simp <;> ring
 
 private theorem range_split_cut (m k : ℕ) (hk : k+1 < m) (f : ℕ → ℝ) :
     (∑ j ∈ Finset.range m, f j) =
@@ -265,14 +262,14 @@ theorem cutA_lt_two_of_folded_equations (m : ℕ) (u t : ℕ → ℝ) (k : ℕ)
     field_simp [hn]
   have hh := congrArg (fun a : ℝ => Real.sinh (cutDelta u k)*a) h
   change Real.sinh (cutDelta u k)*(t (k+1)-t k) = _ at hh
-  rw [mul_sub,mul_sub,hmul] at hh
+  simp only [mul_sub,hmul] at hh
   have hp := mul_pos hpos (sub_pos.mpr ht)
   nlinarith only [hh,hp]
 
 /-- Extend the finite positive-half coordinates to natural-number indexing.
-Only the values with k<m are used by the physical cut theorem. -/
+Only the values with k < m are used by the physical cut theorem. -/
 def naturalRadius {m : ℕ} (x : Fin (m+m) → ℝ) (k : ℕ) : ℝ :=
-  if h : k<m then radiusAt x ⟨k,h⟩ else 1
+  if h : k < m then radiusAt x ⟨k,h⟩ else 1
 
 def naturalLogRadius {m : ℕ} (x : Fin (m+m) → ℝ) (k : ℕ) : ℝ :=
   Real.log (naturalRadius x k)
@@ -294,7 +291,7 @@ theorem naturalRadius_pos {m : ℕ} (x : Fin (m+m) → ℝ)
 theorem naturalRadius_strict {m : ℕ} (x : Fin (m+m) → ℝ)
     (hx : RealModel.Equilibrium x) (i j : ℕ) (hij : i < j) (hj : j < m) :
     naturalRadius x i < naturalRadius x j := by
-  have hi : i<m := by omega
+  have hi : i < m := by omega
   simp only [naturalRadius,dif_pos hi,dif_pos hj]
   exact radiusAt_strictMono x hx.1
     (show (⟨i,hi⟩ : Fin m) < ⟨j,hj⟩ from hij)
@@ -326,7 +323,7 @@ theorem natural_folded_equilibrium {m : ℕ} (x : Fin (m+m) → ℝ)
 /-- The scalar loss bound A<2 is now derived from the actual full
 even-dimensional reciprocal-force equilibrium, not postulated. -/
 theorem actual_even_cut_loss_lt_two {m : ℕ} (x : Fin (m+m) → ℝ)
-    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1 < m) :
     (∑' n, cutA (cutDelta (naturalLogRadius x) k)
       (distanceTail k (leftDistance (naturalLogRadius x) k))
       (distanceTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)) n) < 2 := by
@@ -343,7 +340,7 @@ theorem actual_even_cut_loss_lt_two {m : ℕ} (x : Fin (m+m) → ℝ)
 Only the remaining identification of these series with residue edge weights
 and the folded Laplacian flux is needed to convert this to a spectral theorem. -/
 theorem actual_even_cut_series_comparison {m : ℕ} (x : Fin (m+m) → ℝ)
-    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1 < m) :
     Real.exp (-(11/16:ℝ)) <
       Real.exp (-(∑' n, cutB (cutDelta (naturalLogRadius x) k)
         (distanceTail k (leftDistance (naturalLogRadius x) k))
@@ -383,7 +380,7 @@ theorem left_full_decay_sum (u : ℕ → ℝ) (k n : ℕ) :
   ring
 
 theorem right_full_decay_sum (m : ℕ) (u : ℕ → ℝ) (k n : ℕ)
-    (hk : k+1<m) :
+    (hk : k+1 < m) :
     1-distanceTail (m-(k+2)) (rightDistance u m k) n =
       ∑ j ∈ Finset.range (m-(k+1)), (-1:ℝ)^j*
         oddDecay (u (k+1+j)-u (k+1)) n := by
@@ -412,7 +409,7 @@ def cutCrossCsch (m : ℕ) (u : ℕ → ℝ) (k : ℕ) : ℝ :=
 
 /-- The normalized flux Z is the exact finite cross-cut hyperbolic sum. -/
 theorem cutZ_hasSum_cross (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
-    (hk : k+1<m) (hu : ∀ i j, i<j → j<m → u i<u j) :
+    (hk : k+1 < m) (hu : ∀ i j, i < j → j < m → u i<u j) :
     HasSum (cutZ (cutDelta u k) (distanceTail k (leftDistance u k))
       (distanceTail (m-(k+2)) (rightDistance u m k)))
       (Real.sinh (cutDelta u k)*cutCrossCsch m u k) := by
@@ -474,7 +471,7 @@ private theorem hyperKernel_internal_zero (u : ℕ → ℝ) (k : ℕ) :
   linarith
 
 /-- Internal interactions cancel exactly; only the cross-cut terms remain. -/
-theorem hyperForce_prefix (m : ℕ) (u : ℕ → ℝ) (k : ℕ) (hk : k+1<m) :
+theorem hyperForce_prefix (m : ℕ) (u : ℕ → ℝ) (k : ℕ) (hk : k+1 < m) :
     ∑ i ∈ Finset.range (k+1), hyperForce m u i = -cutCrossCsch m u k := by
   have hsplit : (∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range m, hyperKernel u i j) =
       (∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range (k+1), hyperKernel u i j)+
@@ -504,7 +501,7 @@ theorem hyperForce_prefix (m : ℕ) (u : ℕ → ℝ) (k : ℕ) (hk : k+1<m) :
 
 /-- Exact prefix moment identity from the actual even-vortex equations. -/
 theorem actual_prefix_moment {m : ℕ} (x : Fin (m+m) → ℝ)
-    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1 < m) :
     ((k+1:ℕ):ℝ)-2*(∑ i ∈ Finset.range (k+1), (naturalRadius x i)^2) =
       2*cutCrossCsch m (naturalLogRadius x) k := by
   have h : (∑ i ∈ Finset.range (k+1), (naturalRadius x i)^2) =
@@ -519,7 +516,7 @@ theorem actual_prefix_moment {m : ℕ} (x : Fin (m+m) → ℝ)
   linarith
 
 theorem actual_cutZ_prefix {m : ℕ} (x : Fin (m+m) → ℝ)
-    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1 < m) :
     (∑' n, cutZ (cutDelta (naturalLogRadius x) k)
       (distanceTail k (leftDistance (naturalLogRadius x) k))
       (distanceTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)) n) =
@@ -559,7 +556,6 @@ theorem logOdds_shift_hasSum (d delta : ℝ) (hd : 0 < d) (hdelta : 0 < delta) :
   change HasSum _ (logOdds d-logOdds (d+delta)) at h
   convert h using 1
   funext n
-  simp only [Pi.sub_apply]
   rw [oddDecay_add]
   ring
 
@@ -592,11 +588,10 @@ theorem cutB_hasSum_log (delta : ℝ) (m l : ℕ) (left right : ℕ → ℝ)
   convert h using 1
   funext n
   unfold cutB
-  simp only [Pi.add_apply]
   ring
 
 theorem actual_cutB_log {m : ℕ} (x : Fin (m+m) → ℝ)
-    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1<m) :
+    (hx : RealModel.Equilibrium x) (k : ℕ) (hk : k+1 < m) :
     (∑' n, cutB (cutDelta (naturalLogRadius x) k)
       (distanceTail k (leftDistance (naturalLogRadius x) k))
       (distanceTail (m-(k+2)) (rightDistance (naturalLogRadius x) m k)) n) =

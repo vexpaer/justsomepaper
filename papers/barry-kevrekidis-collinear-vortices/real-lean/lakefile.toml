@@ -1,6 +1,6 @@
 name = "barry_kevrekidis_real"
 version = "0.1.0"
-defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss", "ResidueCut", "CauchyGram", "CauchyFractions", "PathGap", "CauchyCoefficients", "CauchyRoots", "CauchyOrthogonal", "CauchySOS", "CauchyDifference", "CauchyEvenHessian", "CauchyOddHessian", "PhysicalCharge", "BlockSpectrum", "PhysicalCauchy", "GapTransfer", "ActualPath", "FullResidue", "MatrixInertia", "PhysicalSpectrum", "ResidueGraph"]
+defaultTargets = ["RealModel", "Reflection", "Boundary", "Energy", "Cuts", "Hinge", "Bridge", "Existence", "WeightedHinge", "Interpolation", "Main", "Spectral", "SpectralBridge", "EvenFold", "CutSeries", "CutLoss", "ResidueCut", "CauchyGram", "CauchyFractions", "PathGap", "CauchyCoefficients", "CauchyRoots", "CauchyOrthogonal", "CauchySOS", "CauchyDifference", "CauchyEvenHessian", "CauchyOddHessian", "PhysicalCharge", "BlockSpectrum", "PhysicalCauchy", "GapTransfer", "ActualPath", "FullResidue", "MatrixInertia", "PhysicalSpectrum", "ResidueGraph", "ResidueModes"]
 
 [[require]]
 name = "mathlib"
@@ -114,3 +114,6 @@ name = "PhysicalSpectrum"
 
 [[lean_lib]]
 name = "ResidueGraph"
+
+[[lean_lib]]
+name = "ResidueModes"

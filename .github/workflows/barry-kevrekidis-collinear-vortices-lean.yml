@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build ResidueModes; then
+          printf 'import ResidueModes\n#print axioms BarryKevrekidis.Spectral.even_cauchy_equality_modes\n#print axioms BarryKevrekidis.Spectral.odd_cauchy_scale_equality\n#print axioms BarryKevrekidis.Spectral.actual_even_energy_modes\n#print axioms BarryKevrekidis.Spectral.actual_odd_scale_energy\n#print axioms BarryKevrekidis.Spectral.even_graph_equilibrium_mode\n#print axioms BarryKevrekidis.Spectral.odd_graph_equilibrium_mode\n' | lake env lean --stdin | tee residue-modes-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('residue-modes-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["even_cauchy_equality_modes","odd_cauchy_scale_equality","actual_even_energy_modes","actual_odd_scale_energy","even_graph_equilibrium_mode","odd_graph_equilibrium_mode"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("RESIDUE MODES AXIOM AUDIT PASSED: 6 declarations")
+          PY
+          else
+            echo "FAILED MODULE: ResidueModes"
+            failed=1
+          fi
           if lake build ResidueGraph; then
           printf 'import ResidueGraph\n#print axioms BarryKevrekidis.Spectral.residueGraphWeight_nonneg\n#print axioms BarryKevrekidis.Spectral.residueGraphWeight_symm\n#print axioms BarryKevrekidis.Spectral.residueGraphWeight_reflect\n#print axioms BarryKevrekidis.Spectral.residueGraph_symmetric\n#print axioms BarryKevrekidis.Spectral.residueGraph_action\n#print axioms BarryKevrekidis.Spectral.residueGraph_constant\n#print axioms BarryKevrekidis.Spectral.residueGraph_quadratic\n#print axioms BarryKevrekidis.Spectral.residueGraph_charge_partition\n#print axioms BarryKevrekidis.Spectral.even_graph_eq_residue\n#print axioms BarryKevrekidis.Spectral.odd_graph_eq_residue\n#print axioms BarryKevrekidis.Spectral.physicalHessian_quadratic\n#print axioms BarryKevrekidis.Spectral.even_graph_hessian_comparison\n#print axioms BarryKevrekidis.Spectral.odd_graph_hessian_comparison\n#print axioms BarryKevrekidis.Spectral.graph_mode_of_energy_equality\n' | lake env lean --stdin | tee residue-graph-axioms.txt
           python3 - <<'PY'

@@ -44,7 +44,8 @@ private theorem nonneg_of_derivative {f g : ℝ → ℝ}
     (hg : ∀ x : ℝ, 0 ≤ x → 0 ≤ g x) (x : ℝ) (hx : 0 ≤ x) : 0 ≤ f x := by
   have hm : MonotoneOn f (Ici 0) := by
     apply monotoneOn_of_deriv_nonneg (convex_Ici (0:ℝ))
-    · exact (fun y => (hd y).continuousAt).continuous.continuousOn
+    · intro y hy
+      exact (hd y).continuousAt.continuousWithinAt
     · exact fun y hy => (hd y).differentiableAt.differentiableWithinAt
     · intro y hy
       rw [(hd y).deriv]
@@ -121,12 +122,13 @@ theorem mode_loss_bound (s delta k U V : ℝ)
   change 1-Real.exp (-s) ≤ R*s at h
   have h' : (1-Real.exp (-s))/k ≤ R*delta := by
     apply (div_le_iff₀ hk).2
-    rw [hsk] at h
-    linarith
+    calc
+      1-Real.exp (-s) ≤ R*s := h
+      _ = R*delta*k := by conv_lhs => rw [hsk]; ring
   have h'' := h'.trans (mul_le_mul_of_nonneg_left hscale hR)
   have hmul := mul_le_mul_of_nonneg_right h'' (show 0 ≤ 2*(U+V) by linarith)
   dsimp [R] at hmul
-  linarith
+  nlinarith only [hmul]
 
 theorem alternating_tail_product_bound (U V : ℝ)
     (hU : 0 ≤ U) (hU' : U ≤ 1) (hV : 0 ≤ V) (hV' : V ≤ 1) :

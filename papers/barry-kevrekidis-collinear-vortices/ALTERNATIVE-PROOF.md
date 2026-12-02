@@ -1,6 +1,6 @@
 # An alternative finite proof of all-dimensional force antimonotonicity
 
-2026-12-01. Supplementary mathematical proof; Lean completion in progress. This avoids determinant differentiation entirely. It proves the force inequality needed for Conjecture 4.5, not Conjecture 4.6.
+2026-12-01. Supplementary mathematical proof; the end-to-end Conjecture 4.5 Lean formalization using this approach passed on December 2. This avoids determinant differentiation entirely. It proves the force inequality needed for Conjecture 4.5, not Conjecture 4.6.
 
 Let positions be strictly ordered and write s_i=(-1)^i. For a real list a on a contiguous block of length m, and a level t, put b_i=1 if a_i>t and 0 otherwise. Set Z=Σ_{b_i=0}(-1)^i, using block-local indices. The alternating directed cut
 
@@ -45,4 +45,4 @@ On any bounded ordered chamber this diverges whenever any gap tends to zero. The
 
 ## Formalization status
 
-Cuts.lean proves the directed-cut formula and reciprocal mixed difference; the finite level decomposition, block telescoping, piecewise-linear hinge representation, and assembly into unconditional force antimonotonicity remain to be formalized. Boundary.lean proves the collision estimate in row representation. Energy.lean contains the actual directional derivative and stationarity bridge; the equivalence of the row and symmetric double-sum potentials and compact minimizer construction remain to be formalized. CI must confirm all new declarations before claiming a verified result. The original conjecture's full Lean proof is not yet claimed.
+The finite level decomposition, block telescoping, piecewise-linear hinge representation, unconditional force antimonotonicity, actual-potential identity, and compact minimizer construction are all verified in the real-lean project. See [successful CI](https://github.com/vexpaer/justsomepaper/actions/runs/46819385450) and [FORMALIZATION.md](FORMALIZATION.md). This verifies Conjecture 4.5 end-to-end; it does not formalize Conjecture 4.6.

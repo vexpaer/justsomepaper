@@ -1,25 +1,30 @@
 # Lean completion status
 
-Target: all finite N ≥ 2, actual real ordered coordinates with the alternating reciprocal force, existence, uniqueness and reflection symmetry. Conjecture 4.6 remains partial.
+**Conjecture 4.5 is fully verified in the actual real-coordinate model for all finite N ≥ 2.** Its stronger uniqueness result is also verified. Conjecture 4.6 is not fully formalized.
 
-## Verified baseline
+## Successful final verification
 
-[Run 46687470212](https://github.com/vexpaer/justsomepaper/actions/runs/46687470212), commit `f41badc4761a122cb355a5a13dc5eb18c0a933b7`: both Lean build jobs passed. Twelve audited real-model declarations use only `propext`, `Classical.choice`, `Quot.sound`. In particular:
-- concrete reflection covariance and symmetry from uniqueness;
-- explicit adjacent-gap logarithmic collision barrier in row form;
-- directional derivative of the actual log energy and stationarity from line minima;
-- alternating directed-cut nonnegativity and reciprocal mixed-difference nonnegativity.
+[Run 46819385450](https://github.com/vexpaer/justsomepaper/actions/runs/46819385450), commit `3919d441e1ad87e02074b30b5c6a5206902deb3d`: both Lean jobs and the release job succeeded. The Mathlib build completed 18,282 jobs and audited 20 real-model declarations. In particular, each of `equilibrium_exists`, `force_antimonotone`, `uniqueEquilibria_proved`, `conjecture45_proved` depends only on `propext`, `Classical.choice`, `Quot.sound`. No sorryAx, native-evaluation axiom or custom assumption occurs in these audited results.
 
-The release job on that run failed with HTTP 403. The previous v1.0.0 is published.
+The verified theorem is the actual ordered reciprocal-force equation, not a conditional abstract theorem:
+```lean
+def Conjecture45 : Prop :=
+  ∀ n : ℕ, 2 ≤ n → ∃ x : Fin n → ℝ, Equilibrium x ∧ ReflectionSymmetric x
 
-## End-to-end proof candidate
+theorem conjecture45_proved : Conjecture45 :=
+  conjecture45_of_uniqueEquilibria uniqueEquilibria_proved
+```
 
-The proof is now organized in `real-lean/`, with no intentionally omitted proof bodies or custom axioms:
+The final proof is organized in `real-lean/`:
 - `Hinge.lean`: finite-level clipping; unweighted directed positive-increment inequality.
 - `Bridge.lean`: exact equality of the row, list and symmetric finite-sum potentials; collision estimate for actual energy.
 - `Existence.lean`: explicit bounded and separated sublevels, compact minimization, equilibrium existence.
 - `WeightedHinge.lean`: telescoping rectangular mixed differences and nonnegative weighted block scores.
 - `Interpolation.lean`: positive-coefficient finite hinge interpolation of the ratio penalty.
-- `Main.lean`: actual force antimonotonicity, all-dimensional existence/uniqueness and reflection-symmetric Conjecture 4.5.
+- `Main.lean`: unconditional force antimonotonicity, all-dimensional existence/uniqueness and reflection-symmetric Conjecture 4.5.
 
-The final targets `equilibrium_exists`, `force_antimonotone`, `uniqueEquilibria_proved`, and `conjecture45_proved` must compile and pass the explicit standard-axiom whitelist. The new end-to-end code remains a **candidate** until CI succeeds. The alternate mathematical proof is documented in [ALTERNATIVE-PROOF.md](ALTERNATIVE-PROOF.md). Release v2.0.0 is gated on successful verification of the final targets.
+[Release v2.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v2.0.0) is published. The alternate proof is documented in [ALTERNATIVE-PROOF.md](ALTERNATIVE-PROOF.md).
+
+## Scope of 4.6
+
+The original Cauchy determinant/Hessian identification and the actual spectral-inertia identification remain paper arguments. [ODD-N-SPECTRAL-GAP.md](ODD-N-SPECTRAL-GAP.md) is a new odd-N paper proof candidate, not a machine-checked spectral theorem; the even-N inequality remains open. Do not interpret the successful 4.5 CI as validation of 4.6.

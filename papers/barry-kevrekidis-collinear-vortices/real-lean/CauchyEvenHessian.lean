@@ -28,7 +28,7 @@ theorem evenCauchyDerivative_sq {n : ℕ} (a d b c : Fin n → ℝ)
     (evenCauchyDerivative a d b c i j)^2=d i*c j/(b j-a i)^4 := by
   unfold evenCauchyDerivative normalizedCauchy
   rw [div_pow,div_pow,mul_pow,Real.sq_sqrt (hd i).le,Real.sq_sqrt (hc j).le]
-  simp only [div_eq_mul_inv,mul_inv_rev,← pow_mul]
+  simp only [div_eq_mul_inv,_root_.mul_inv_rev,← pow_mul]
   ring
 
 theorem cauchy_left_coefficient {n : ℕ} (a d b c : Fin n → ℝ)
@@ -47,7 +47,7 @@ theorem cauchy_left_coefficient {n : ℕ} (a d b c : Fin n → ℝ)
   calc
     _ = Real.sqrt (d i)*Real.sqrt (d j)*(Real.sqrt (c k))^2/
       ((b k-a i)^2*(b k-a j)) := by
-        simp only [div_eq_mul_inv,mul_inv_rev,pow_two,mul_inv_rev]
+        simp only [div_eq_mul_inv,_root_.mul_inv_rev,pow_two,_root_.mul_inv_rev]
         ring
     _ = _ := by rw [Real.sq_sqrt (hc k).le]; ring
 
@@ -69,7 +69,7 @@ theorem cauchy_left_pair_product {n : ℕ} (a d b c : Fin n → ℝ)
       (Real.sqrt (d j)*Real.sqrt (d i)*(1/(d j*(a j-a i)))) =
       ((Real.sqrt (d i))^2*(Real.sqrt (d j))^2)/
         (d i*(a i-a j)*(d j*(a j-a i))) := by
-    simp only [div_eq_mul_inv,mul_inv_rev]; ring
+    simp only [div_eq_mul_inv,_root_.mul_inv_rev]; ring
   rw [he,Real.sq_sqrt (hd i).le,Real.sq_sqrt (hd j).le]
   field_simp [(hd i).ne',(hd j).ne',hne,hne'] <;> ring
 
@@ -96,7 +96,7 @@ theorem cauchy_right_coefficient {n : ℕ} (a d b c : Fin n → ℝ)
     calc
       _ = ((b s-b t)*(∑ i, d i/((b s-a i)*(b t-a i)^2)))/(b s-b t) := by
         field_simp [hne]
-      _ = _ := by rw [h]; simp only [div_eq_mul_inv,mul_inv_rev,one_mul]; ring
+      _ = _ := by rw [h]; simp only [div_eq_mul_inv,_root_.mul_inv_rev,one_mul]; ring
   calc
     _ = Real.sqrt (c s)*Real.sqrt (c t)*(∑ i, d i/((b s-a i)*(b t-a i)^2)) := by
       rw [Matrix.mul_apply,Finset.mul_sum]
@@ -107,7 +107,7 @@ theorem cauchy_right_coefficient {n : ℕ} (a d b c : Fin n → ℝ)
       calc
         _ = (Real.sqrt (d i))^2*Real.sqrt (c s)*Real.sqrt (c t)/
           ((b s-a i)*(b t-a i)^2) := by
-            simp only [div_eq_mul_inv,mul_inv_rev,pow_two]
+            simp only [div_eq_mul_inv,_root_.mul_inv_rev,pow_two]
             ring
         _ = _ := by rw [Real.sq_sqrt (hd i).le]; ring
     _ = _ := by rw [he]; ring
@@ -129,7 +129,7 @@ theorem cauchy_right_pair_product {n : ℕ} (a d b c : Fin n → ℝ)
       (Real.sqrt (c t)*Real.sqrt (c s)/(c s*(b t-b s))) =
       ((Real.sqrt (c s))^2*(Real.sqrt (c t))^2)/
         (c t*(b s-b t)*(c s*(b t-b s))) := by
-    simp only [div_eq_mul_inv,mul_inv_rev]; ring
+    simp only [div_eq_mul_inv,_root_.mul_inv_rev]; ring
   rw [he,Real.sq_sqrt (hc s).le,Real.sq_sqrt (hc t).le]
   field_simp [(hc s).ne',(hc t).ne',hn,hn'] <;> ring
 
@@ -160,7 +160,7 @@ theorem cauchy_mixed_product {n : ℕ} (a d b c : Fin n → ℝ)
     calc
       _ = (Real.sqrt (d i))^2*(Real.sqrt (c j))^2/(b j-a i)*
           ((Real.sqrt (d k))^2*rowMoment a b c i k/(b j-a k)^2) := by
-            simp only [div_eq_mul_inv,mul_inv_rev,pow_two]
+            simp only [div_eq_mul_inv,_root_.mul_inv_rev,pow_two]
             ring
       _ = _ := by rw [Real.sq_sqrt (hd i).le,Real.sq_sqrt (hc j).le,Real.sq_sqrt (hd k).le]
   rw [he,hm,evenCauchyDerivative_sq a d b c hd hc]

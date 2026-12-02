@@ -1,0 +1,5 @@
+name = "CartesianDomaticDisproof"
+defaultTargets = ["CartesianDomaticDisproof"]
+
+[[lean_lib]]
+name = "CartesianDomaticDisproof"

@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**68 research paper directories · 11 independent formalizations · 79 indexed projects**
+**69 research paper directories · 11 independent formalizations · 80 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -17,10 +17,11 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 
 Entries are grouped by subject rather than import date. Mathematical results, release status and verification scope are recorded separately. Provisional, conditional and partial results are identified in their entries and project READMEs. See [PRIORITY.md](PRIORITY.md) for novelty assessments.
 
-### Graph theory (15)
+### Graph theory (16)
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
+| [Francis–Rajendraprasad Cartesian domatic conjectures](papers/francis-rajendraprasad-cartesian-domatic/) | Provisional novelty: infinite blow-up/prism counterexample families refuting all three inequalities; base case is a consequence of prior Corollary 4.6; ratio at least 3, unbounded gap | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/francis-rajendraprasad-cartesian-domatic-v1.0.0) — CI-gated | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/francis-rajendraprasad-cartesian-domatic-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/francis-rajendraprasad-cartesian-domatic-lean.yml) · Reported |
 | [Cao–Mou–Wang conjecture — well-dominated strong products](papers/cao-mou-wang-well-dominated-strong-product/) | Provisional first full proof and strong-power strengthening; exact characterization | Release pending CI | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/cao-mou-wang-well-dominated-strong-product-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/cao-mou-wang-well-dominated-strong-product-lean.yml) · Reported |
 | [Shahbaznejad–Kazemi–Pelayo Conjecture 51](papers/shahbaznejad-kazemi-pelayo-middle-power-dom/) | Provisional first full resolution: middle-graph power domination equals edge domination plus the number of isolated vertices; exact set characterization and one-step propagation | Release pending CI | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/shahbaznejad-kazemi-pelayo-middle-power-dom-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/shahbaznejad-kazemi-pelayo-middle-power-dom-lean.yml) |
 | [Volkmann Conjecture 3.6 — signed Roman k-domatic number](papers/volkmann-srk-domatic-disproof/) | Provisional first universal disproof for every k ≥ 2; sharp n+1 bound and minimal order 6 for k=2 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/volkmann-srk-domatic-disproof-v1.0.0) — CI-gated | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/volkmann-srk-domatic-disproof-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/volkmann-srk-domatic-disproof-lean.yml) |

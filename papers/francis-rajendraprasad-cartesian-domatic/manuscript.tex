@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\boxprod}{\mathbin{\square}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{Disproof of the Francis--Rajendraprasad Conjectures on the Domatic and Total Domatic Numbers of Cartesian Products}
+\author{Formal Verification Research Project}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In their study of domatic and total domatic numbers of Cartesian products of graphs (arXiv:2103.10713, 2021; \emph{Bull.\ Malays.\ Math.\ Sci.\ Soc.}\ 46(3), Art.\ 114, 2023), Francis and Rajendraprasad conjectured that for any two graphs $G$ and $H$ without isolated vertices,
+\[
+  d_t(G \boxprod H) \le 2 \max\{d_t(G), d_t(H)\} + 1 \qquad\text{(Conjecture 6.1)},
+\]
+\[
+  d(G \boxprod H) \le 2 \max\{d(G), d(H)\} + 1 \qquad\text{(Conjecture 6.2; MathDB \#350145)},
+\]
+together with the intermediate bound $d_t(G \boxprod H) \le 2 \max\{d(G), d(H)\} + 1$.
+We disprove all three conjectures and show that the conjectured coefficient $2$ can be raised to at least $3$ with an unbounded additive gap.
+First, for the $9$-vertex Rook's graph $G = H = K_3 \boxprod K_3$, we have $d(G) = d(H) = 3$, whereas the parity-check map of the ternary Hamming $[4,2,3]_3$ code yields a domatic $9$-coloring of $G \boxprod H \cong K_3^{\boxprod 4}$, giving $d(G \boxprod H) = 9 > 7 = 2\max\{d(G), d(H)\} + 1$.
+Second, for every integer $r \ge 1$, the clique blow-up $G_r = (K_3 \boxprod K_3)[K_r]$ on $9r$ vertices satisfies $d(G_r) = 3r$ and $d(G_r \boxprod G_r) = 9r > 6r + 1$.
+Third, for every integer $r \ge 4$, pairing $G_r$ with its prism $H_r = G_r \boxprod K_2$ on $18r$ vertices yields $d(G_r) = 3r$, $d_t(G_r) \le 3r$, $d(H_r) = d_t(H_r) = 3r$, and a total domatic $9r$-coloring of $G_r \boxprod H_r$, whence
+\[
+  d(G_r \boxprod H_r) \ge d_t(G_r \boxprod H_r) \ge 9r > 6r + 1 = 2 \max\{d(G_r), d(H_r)\} + 1 = 2 \max\{d_t(G_r), d_t(H_r)\} + 1,
+\]
+simultaneously refuting Conjecture~6.1, its intermediate variant, and Conjecture~6.2 with ratio $3$ and additive gap $3r - 1 \to \infty$.
+All theorems are formally verified in pure Lean~4.36.0 with zero external dependencies, zero \texttt{sorry}, and only the standard Lean kernel axioms.
+\end{abstract}
+
+\section{Introduction}
+
+Let $X = (V(X), E(X))$ be a finite simple graph without isolated vertices. For a vertex $v \in V(X)$, let $N_X(v) = \{u \in V(X) : uv \in E(X)\}$ denote its open neighborhood and $N_X[v] = N_X(v) \cup \{v\}$ its closed neighborhood. A set $S \subseteq V(X)$ is a \emph{dominating set} (resp.\ \emph{total dominating set}) if $N_X[v] \cap S \neq \emptyset$ (resp.\ $N_X(v) \cap S \neq \emptyset$) for every $v \in V(X)$. The \emph{domination number} $\gamma(X)$ is the minimum size of a dominating set.
+
+Equivalently, a \emph{domatic $k$-coloring} (resp.\ \emph{total domatic $k$-coloring}) of $X$ is a map $c : V(X) \to \{0, \dots, k-1\}$ such that every closed neighborhood $N_X[v]$ (resp.\ open neighborhood $N_X(v)$) contains all $k$ colors. The \emph{domatic number} $d(X)$ and \emph{total domatic number} $d_t(X)$ are the maximum $k$ admitting a domatic or total domatic $k$-coloring, respectively. Clearly every color class of a domatic $k$-coloring is a dominating set, so the pigeonhole principle yields
+\begin{equation}\label{eq:pigeonhole}
+  d_t(X) \le d(X) \le \frac{|V(X)|}{\gamma(X)}.
+\end{equation}
+
+The \emph{Cartesian product} $G \boxprod H$ of two graphs $G$ and $H$ has vertex set $V(G) \times V(H)$, with $(u_1, v_1)$ adjacent to $(u_2, v_2)$ if and only if either $u_1 = u_2$ and $v_1 v_2 \in E(H)$, or $u_1 u_2 \in E(G)$ and $v_1 = v_2$.
+
+In Section~6 of~\cite{FR2021,FR2023}, Francis and Rajendraprasad proved several sharp upper bounds on $d(G \boxprod H)$ and $d_t(G \boxprod H)$—including $d(G \boxprod H) \le \max\{|V(G)|, |V(H)|\}$ (Theorem~3.1)—and proposed the following conjectures for arbitrary graphs $G, H$ without isolated vertices:
+\begin{itemize}
+  \item \textbf{Conjecture 6.1:} $d_t(G \boxprod H) \le 2 \max\{d_t(G), d_t(H)\} + 1$.
+  \item \textbf{Intermediate Variant (p.~15):} $d_t(G \boxprod H) \le 2 \max\{d(G), d(H)\} + 1$.
+  \item \textbf{Conjecture 6.2 (MathDB \#350145):} $d(G \boxprod H) \le 2 \max\{d(G), d(H)\} + 1$.
+\end{itemize}
+In this paper we construct explicit, elementary counterexamples that refute all three statements with exact ratio $3$ and unbounded additive gap $3r - 1$.
+
+\section{Graph Constructions and Upper Bounds on the Factors}
+
+\begin{definition}[Clique blow-ups $G_r$ and prisms $H_r$]
+For each integer $r \ge 1$, let $G_r = (K_3 \boxprod K_3)[K_r]$ be the lexicographic blow-up of the $3 \times 3$ Rook's graph $K_3 \boxprod K_3$ by cliques $K_r$. Explicitly:
+\begin{itemize}
+  \item $V(G_r) = \Z_3^2 \times \Z_r$, of order $|V(G_r)| = 9r$;
+  \item two distinct vertices $((i_1, j_1), a_1)$ and $((i_2, j_2), a_2)$ are adjacent in $G_r$ if and only if $i_1 = i_2$ or $j_1 = j_2$ (which includes the intra-cell clique when $(i_1, j_1) = (i_2, j_2)$ and $a_1 \neq a_2$).
+\end{itemize}
+In particular, $G_1 \cong K_3 \boxprod K_3$ has order $9$ and is $4$-regular. We further define the prism
+\[
+  H_r = G_r \boxprod K_2,
+\]
+with vertex set $V(H_r) = V(G_r) \times \{0, 1\}$ and order $|V(H_r)| = 18r$. Neither $G_r$ nor $H_r$ has isolated vertices.
+\end{definition}
+
+\begin{lemma}[Domination and domatic number of $G_r$]\label{lem:Gr}
+For every integer $r \ge 1$, every dominating set of $G_r$ has size at least $3$. Consequently,
+\[
+  d_t(G_r) \le d(G_r) = 3r.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S \subseteq V(G_r)$ be a dominating set. If $|S| \le 2$, then the first coordinates of vertices in $S$ occupy at most $2$ values in $\Z_3$, and the second coordinates occupy at most $2$ values in $\Z_3$. Hence there exists a cell $(i^*, j^*) \in \Z_3^2$ such that $i^* \neq i$ and $j^* \neq j$ for every $((i, j), a) \in S$. The vertex $((i^*, j^*), 0) \in V(G_r)$ is neither in $S$ nor adjacent to any vertex of $S$, contradicting domination. Thus $\gamma(G_r) \ge 3$, and by~\eqref{eq:pigeonhole}, $d_t(G_r) \le d(G_r) \le 9r / 3 = 3r$.
+
+Conversely, define $c_G : V(G_r) \to \Z_3 \times \Z_r$ by $c_G((i, j), a) = ((i + j) \bmod 3, a)$. Fix any vertex $v = ((i, j), a)$ and any target color $(q, b) \in \Z_3 \times \Z_r$:
+\begin{itemize}
+  \item If $(i + j) \bmod 3 = q$, then $u = ((i, j), b) \in N_{G_r}[v]$ (equal to $v$ if $b = a$, and adjacent in the intra-cell clique $K_r$ if $b \neq a$) satisfies $c_G(u) = (q, b)$.
+  \item If $(i + j) \bmod 3 \neq q$, let $i' = (q - j) \bmod 3$. Then $i' \neq i$, so $u = ((i', j), b)$ is adjacent to $v$ in $G_r$ and satisfies $c_G(u) = (q, b)$.
+\end{itemize}
+Therefore $c_G$ is a domatic $3r$-coloring of $G_r$, proving $d(G_r) = 3r$.
+\end{proof}
+
+\begin{lemma}[Domination and total domatic number of $H_r$]\label{lem:Hr}
+For every integer $r \ge 4$, every dominating set of $H_r = G_r \boxprod K_2$ has size at least $6$. Consequently,
+\[
+  d_t(H_r) = d(H_r) = 3r.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S \subseteq V(H_r)$ be any dominating set, and partition $S = S_0 \sqcup S_1$ into its intersections with layers $0$ and $1$, writing $s_b = |S_b|$ for $b \in \{0, 1\}$. If $s_0 \ge 3$ and $s_1 \ge 3$, then $|S| = s_0 + s_1 \ge 6$ immediately.
+
+Otherwise, without loss of generality $s_b \le 2$ for some $b \in \{0, 1\}$. Observe that if a cell $(i^*, j^*) \in \Z_3^2$ shares neither row nor column with any vertex of $S_b$, then for every $a \in \Z_r$, the vertex $(((i^*, j^*), a), b)$ has no dominator in layer $b$; since its unique neighbor in layer $1 - b$ is $(((i^*, j^*), a), 1 - b)$, all $r$ vertices in the fiber $\{(i^*, j^*)\} \times \Z_r \times \{1 - b\}$ must belong to $S_{1-b}$.
+\begin{itemize}
+  \item If $s_b = 0$, every cell of $\Z_3^2$ is missed by $S_b$; picking any two distinct cells (e.g.\ $(0,0)$ and $(1,0)$) forces $s_{1-b} \ge 2r \ge 8 > 6$.
+  \item If $s_b = 1$, say $S_b = \{(((i_1, j_1), a_1), b)\}$, then choosing $i'_1, i'_2 \in \Z_3 \setminus \{i_1\}$ distinct and $j' \in \Z_3 \setminus \{j_1\}$ gives two distinct missed cells $(i'_1, j')$ and $(i'_2, j')$, forcing $s_{1-b} \ge 2r \ge 8 > 6$.
+  \item If $s_b = 2$, the vertices of $S_b$ hit at most $2$ rows and $2$ columns of $\Z_3^2$, leaving at least one missed cell $(i^*, j^*)$; hence $s_{1-b} \ge r \ge 4$, so $|S| = s_b + s_{1-b} \ge 2 + 4 = 6$.
+\end{itemize}
+In all cases $|S| \ge 6$, so $\gamma(H_r) \ge 6$ and~\eqref{eq:pigeonhole} gives $d_t(H_r) \le d(H_r) \le 18r / 6 = 3r$.
+
+Conversely, define $c_H : V(H_r) \to \Z_3 \times \Z_r$ by $c_H(v, \beta) = c_G(v)$. For any vertex $(v, \beta)$ and target color $(q, b)$, Lemma~\ref{lem:Gr} provides $u \in N_{G_r}[v]$ with $c_G(u) = (q, b)$. If $u = v$, then $(v, 1 - \beta) \in N_{H_r}(v, \beta)$ has color $(q, b)$; if $u \in N_{G_r}(v)$, then $(u, \beta) \in N_{H_r}(v, \beta)$ has color $(q, b)$. Thus $c_H$ is a total domatic $3r$-coloring of $H_r$, proving $d_t(H_r) = d(H_r) = 3r$.
+\end{proof}
+
+\section{Hamming Colorings of $G_r \boxprod G_r$ and $G_r \boxprod H_r$}
+
+Consider the parity-check matrix of the ternary Hamming $[4, 2, 3]_3$ code over $\F_3$:
+\[
+  M = \begin{pmatrix} 1 & 1 & 1 & 0 \\ 1 & 2 & 0 & 1 \end{pmatrix} \in \F_3^{2 \times 4}.
+\]
+Its four columns $(1,1)^T, (1,2)^T, (1,0)^T, (0,1)^T$ are pairwise linearly independent in $\F_3^2$, so their nonzero scalar multiples partition all $8$ nonzero vectors of $\F_3^2$. Accordingly, define $\varphi : \Z_3^2 \times \Z_3^2 \to \Z_3^2$ by
+\[
+  \varphi\bigl((x_1, x_2), (y_1, y_2)\bigr) = \bigl((x_1 + x_2 + y_1) \bmod 3,\; (x_1 + 2x_2 + y_2) \bmod 3\bigr).
+\]
+
+\begin{theorem}[Domatic $9r$-coloring of $G_r \boxprod G_r$]\label{thm:GG}
+For every integer $r \ge 1$, the map $\Phi_r : V(G_r \boxprod G_r) \to \Z_3^2 \times \Z_r$ defined by
+\[
+  \Phi_r\bigl((x, a), (y, b)\bigr) = \bigl(\varphi(x, y),\; (a + b) \bmod r\bigr)
+\]
+is a domatic $9r$-coloring of $G_r \boxprod G_r$. Hence $d(G_r \boxprod G_r) = 9r$.
+\end{theorem}
+
+\begin{proof}
+Fix any vertex $w = (((x_1, x_2), a), ((y_1, y_2), b)) \in V(G_r \boxprod G_r)$ and any target color $((c_1, c_2), t) \in \Z_3^2 \times \Z_r$. Let $(p_1, p_2) = \varphi((x_1, x_2), (y_1, y_2))$ and set the syndrome difference $(d_1, d_2) = ((c_1 - p_1) \bmod 3, (c_2 - p_2) \bmod 3) \in \Z_3^2$. Let $a' = (t - b) \bmod r$ and $b' = (t - a) \bmod r$, so $(a' + b) \bmod r = (a + b') \bmod r = t$.
+\begin{itemize}
+  \item \textbf{Case $(d_1, d_2) = (0, 0)$:} If $(a + b) \bmod r = t$, then $w$ itself has color $((c_1, c_2), t)$. Otherwise $a' \neq a$, so $(((x_1, x_2), a'), ((y_1, y_2), b))$ is adjacent to $w$ in $G_r \boxprod G_r$ (moving inside the intra-cell clique $K_r$ of the first factor) and has color $((c_1, c_2), t)$.
+  \item \textbf{Case $d_1 = d_2 \neq 0$:} Set $x'_1 = (x_1 + d_1) \bmod 3 \neq x_1$. Moving to $(((x'_1, x_2), a'), ((y_1, y_2), b))$ changes only the first factor along a column edge of $G_r$ (valid for any $a' \in \Z_r$), shifts $\varphi$ by $d_1(1, 1) = (d_1, d_2)$, and sets the $\Z_r$ coordinate to $t$.
+  \item \textbf{Case $(d_1 + d_2) \bmod 3 = 0$ with $d_1 \neq 0$:} Here $(d_1, d_2) = d_1(1, 2) \pmod 3$. Setting $x'_2 = (x_2 + d_1) \bmod 3 \neq x_2$ and moving to $(((x_1, x'_2), a'), ((y_1, y_2), b))$ is an edge in the first factor and achieves color $((c_1, c_2), t)$.
+  \item \textbf{Case $d_2 = 0, d_1 \neq 0$:} Setting $y'_1 = (y_1 + d_1) \bmod 3 \neq y_1$ and moving to $(((x_1, x_2), a), ((y'_1, y_2), b'))$ is an edge in the second factor and achieves color $((c_1, c_2), t)$.
+  \item \textbf{Case $d_1 = 0, d_2 \neq 0$:} Setting $y'_2 = (y_2 + d_2) \bmod 3 \neq y_2$ and moving to $(((x_1, x_2), a), ((y_1, y'_2), b'))$ is an edge in the second factor and achieves color $((c_1, c_2), t)$.
+\end{itemize}
+Since these five cases exhaust $\Z_3^2$, $\Phi_r$ is a domatic $9r$-coloring, giving $d(G_r \boxprod G_r) \ge 9r$. The matching upper bound $d(G_r \boxprod G_r) \le |V(G_r)| = 9r$ follows from~\cite[Theorem~3.1]{FR2021}.
+\end{proof}
+
+\begin{theorem}[Total domatic $9r$-coloring of $G_r \boxprod H_r$]\label{thm:GH}
+For every integer $r \ge 1$, the map $\Psi_r : V(G_r \boxprod H_r) \to \Z_3^2 \times \Z_r$ defined by
+\[
+  \Psi_r\bigl(u, (v, \beta)\bigr) = \Phi_r(u, v)
+\]
+is a total domatic $9r$-coloring of $G_r \boxprod H_r$. Consequently, $d(G_r \boxprod H_r) \ge d_t(G_r \boxprod H_r) \ge 9r$.
+\end{theorem}
+
+\begin{proof}
+Fix any vertex $(u, (v, \beta)) \in V(G_r \boxprod H_r)$ and any target color $c \in \Z_3^2 \times \Z_r$. By Theorem~\ref{thm:GG}, there exists $(u', v') \in N_{G_r \boxprod G_r}[(u, v)]$ with $\Phi_r(u', v') = c$.
+\begin{itemize}
+  \item If $(u', v') = (u, v)$, then $(u, (v, 1 - \beta))$ is adjacent to $(u, (v, \beta))$ in $G_r \boxprod H_r$ (since $(v, \beta)(v, 1-\beta) \in E(H_r)$) and has $\Psi_r(u, (v, 1-\beta)) = \Phi_r(u, v) = c$.
+  \item If $(u', v')$ is adjacent to $(u, v)$ in $G_r \boxprod G_r$, then either $u' = u$ and $v v' \in E(G_r)$, or $u u' \in E(G_r)$ and $v' = v$. In both cases $(u', (v', \beta))$ is adjacent to $(u, (v, \beta))$ in $G_r \boxprod H_r$ and has $\Psi_r(u', (v', \beta)) = \Phi_r(u', v') = c$.
+\end{itemize}
+Thus every open neighborhood in $G_r \boxprod H_r$ contains all $9r$ colors.
+\end{proof}
+
+\section{Main Refutations}
+
+Combining Lemma~\ref{lem:Gr}, Lemma~\ref{lem:Hr}, Theorem~\ref{thm:GG}, and Theorem~\ref{thm:GH} yields our main results.
+
+\begin{corollary}[Refutation of Conjecture 6.2]\label{cor:62}
+For every integer $r \ge 1$, the graph $G_r = (K_3 \boxprod K_3)[K_r]$ has no isolated vertices, $d(G_r) = 3r$, and
+\[
+  d(G_r \boxprod G_r) = 9r > 6r + 1 = 2 \max\{d(G_r), d(G_r)\} + 1.
+\]
+In particular, the $9$-vertex $4$-regular Rook's graph $G_1 = K_3 \boxprod K_3$ satisfies $d(G_1) = 3$ and $d(G_1 \boxprod G_1) = 9 > 7$, refuting Conjecture~6.2 (MathDB \#350145).
+\end{corollary}
+
+\begin{corollary}[Simultaneous Refutation of Conjecture 6.1, its Intermediate Variant, and Conjecture 6.2]\label{cor:61}
+For every integer $r \ge 4$, the graphs $G_r = (K_3 \boxprod K_3)[K_r]$ and $H_r = G_r \boxprod K_2$ have no isolated vertices and satisfy
+\[
+  d_t(G_r) \le d(G_r) = 3r, \qquad d_t(H_r) = d(H_r) = 3r,
+\]
+while
+\[
+  d(G_r \boxprod H_r) \ge d_t(G_r \boxprod H_r) \ge 9r > 6r + 1 = 2 \max\{d(G_r), d(H_r)\} + 1 = 2 \max\{d_t(G_r), d_t(H_r)\} + 1.
+\]
+In particular, all three conjectures fail with exact ratio $3$ and unbounded additive gap $3r - 1 \to \infty$.
+\end{corollary}
+
+\begin{table}[h]
+\centering
+\caption{Summary of small instances of the counterexample families.}
+\label{tab:summary}
+\begin{tabular}{ccccccc}
+\toprule
+$r$ & $|V(G_r)|$ & $|V(H_r)|$ & $d(G_r)$ & $d_t(H_r)=d(H_r)$ & Conjectured bound $2M+1$ & Achieved $d / d_t$ \\
+\midrule
+$1$ & $9$  & $18$ & $3$  & (not req.\ for 6.2) & $7$  & $d(G_1 \boxprod G_1) = 9$ \\
+$2$ & $18$ & $36$ & $6$  & (not req.\ for 6.2) & $13$ & $d(G_2 \boxprod G_2) = 18$ \\
+$3$ & $27$ & $54$ & $9$  & (not req.\ for 6.2) & $19$ & $d(G_3 \boxprod G_3) = 27$ \\
+$4$ & $36$ & $72$ & $12$ & $12$                & $25$ & $d_t(G_4 \boxprod H_4) \ge 36$ \\
+$r \ge 4$ & $9r$ & $18r$ & $3r$ & $3r$          & $6r + 1$ & $d_t(G_r \boxprod H_r) \ge 9r$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Lean 4 and Independent Computation}
+
+The entire proof—including the finite simple graph and Cartesian product framework, the pigeonhole bound~\eqref{eq:pigeonhole}, Lemmas~\ref{lem:Gr} and~\ref{lem:Hr}, Theorems~\ref{thm:GG} and~\ref{thm:GH}, and Corollaries~\ref{cor:62} and~\ref{cor:61}—has been formalized in pure Lean~4.36.0 (\texttt{CartesianDomaticDisproof}, 1,106 lines across 3 modules, zero Mathlib dependencies):
+\begin{itemize}
+  \item \texttt{CartesianDomaticDisproof/Basic.lean} (250 lines): \texttt{SimpleGraph}, \texttt{cartesianProd}, \texttt{IsDomaticColoring}, \texttt{IsTotalDomaticColoring}, \texttt{HasDomaticExact}, \texttt{HasTotalDomaticExact}, and the pigeonhole bound \texttt{domatic\_mul\_le\_card}.
+  \item \texttt{CartesianDomaticDisproof/Counterexample.lean} (854 lines): constructions \texttt{G\_r} and \texttt{H\_r}, exact domatic/total domatic theorems, Hamming colorings \texttt{colGG} and \texttt{colGH}, and top-level refutations \texttt{conjecture\_6\_2\_disproof\_base}, \texttt{conjecture\_6\_2\_disproof\_family}, and \texttt{conjectures\_6\_1\_and\_6\_2\_disproof\_family}.
+  \item \texttt{CartesianDomaticDisproof.lean} (2 lines): root library export.
+\end{itemize}
+Running \texttt{lake build} succeeds cleanly (8/8 jobs, 0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}), and \texttt{\#print axioms} confirms that all three main theorems depend exclusively on the standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}. An independent zero-dependency Python~3 script \texttt{verify.py} additionally checks the explicit graphs, domination lower bounds, and colorings for $r \in \{1, 2, 3, 4\}$.
+
+\begin{thebibliography}{9}
+\bibitem{FR2021}
+P.~Francis and D.~Rajendraprasad, \emph{On Domatic and Total Domatic Numbers of Product Graphs}, arXiv:2103.10713 (2021), \url{https://arxiv.org/abs/2103.10713}.
+
+\bibitem{FR2023}
+P.~Francis and D.~Rajendraprasad, \emph{On Domatic and Total Domatic Numbers of Cartesian Products of Graphs}, Bulletin of the Malaysian Mathematical Sciences Society \textbf{46}(3), Article 114 (2023).
+
+\bibitem{MathDB350145}
+MathDB Problem \#350145, \emph{Domatic number conjecture for Cartesian products}, \url{https://mathdb.com/p/350145}.
+\end{thebibliography}
+
+\end{document}

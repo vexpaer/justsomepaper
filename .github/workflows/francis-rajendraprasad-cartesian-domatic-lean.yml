@@ -1,0 +1,48 @@
+name: Francis–Rajendraprasad Cartesian domatic — Lean verification
+on:
+  push:
+    branches: [main]
+    paths: ['papers/francis-rajendraprasad-cartesian-domatic/**', '.github/workflows/francis-rajendraprasad-cartesian-domatic-lean.yml']
+  pull_request:
+    paths: ['papers/francis-rajendraprasad-cartesian-domatic/**', '.github/workflows/francis-rajendraprasad-cartesian-domatic-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/francis-rajendraprasad-cartesian-domatic
+        run: |
+          set -o pipefail
+          unzip -t CartesianDomaticDisproof_Lean4_v4.36.0.zip
+          lake build
+          if grep -REn '^[[:space:]]*(axiom|sorry|admit)\b|\b(sorry|admit|native_decide)\b' CartesianDomaticDisproof/*.lean CartesianDomaticDisproof.lean; then exit 1; fi
+          cat > Audit.lean <<'EOF'
+          import CartesianDomaticDisproof
+          open CartesianDomaticDisproof
+          #print axioms conjecture_6_2_disproof_base
+          #print axioms conjecture_6_2_disproof_family
+          #print axioms conjectures_6_1_and_6_2_disproof_family
+          EOF
+          lake env lean Audit.lean | tee lean-axioms.txt
+          if grep -q 'sorryAx' lean-axioms.txt; then exit 1; fi
+          python3 verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartesian-domatic-lean-axioms
+          path: papers/francis-rajendraprasad-cartesian-domatic/lean-axioms.txt
+      - name: Publish versioned release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view francis-rajendraprasad-cartesian-domatic-v1.0.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create francis-rajendraprasad-cartesian-domatic-v1.0.0 --target "$GITHUB_SHA" --title "Francis–Rajendraprasad Cartesian domatic counterexamples — v1.0.0" --notes "Provisional novelty for infinite families; base case follows from prior work. Ratio at least 3. Lean CI audited the disproofs." papers/francis-rajendraprasad-cartesian-domatic/manuscript.pdf papers/francis-rajendraprasad-cartesian-domatic/manuscript.tex papers/francis-rajendraprasad-cartesian-domatic/CartesianDomaticDisproof_Lean4_v4.36.0.zip papers/francis-rajendraprasad-cartesian-domatic/verify.py papers/francis-rajendraprasad-cartesian-domatic/lean-axioms.txt

@@ -127,7 +127,8 @@ theorem square_displacement_symmetric {n : Type*} [Fintype n] [DecidableEq n]
     ext i j
     by_cases hij : i=j
     · subst j; simp
-    · simp [Matrix.diagonal,Matrix.transpose_apply,hij,hij.symm]
+    · have hji : j ≠ i := fun h => hij h.symm
+      simp [Matrix.diagonal,Matrix.transpose_apply,hij,hji]
   simp only [Matrix.transpose_sub,Matrix.transpose_neg,Matrix.transpose_mul,
     Matrix.transpose_transpose,hd,Matrix.mul_assoc]
 

@@ -26,10 +26,10 @@ theorem leftDistance_mono (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
     (hk : k+1 < m) (hu : ∀ i j, i < j → j < m → u i < u j) :
     Monotone (leftDistance u k) := by
   intro i j hij
-  unfold leftDistance
-  split
-  · rfl
-  · have h := weak_order m u hu (k-1-j) (k-1-i) (by omega) (by omega)
+  by_cases h0 : k=0
+  · simp [leftDistance,h0]
+  · simp only [leftDistance,if_neg h0]
+    have h := weak_order m u hu (k-1-j) (k-1-i) (by omega) (by omega)
     linarith
 
 theorem leftDistance_pos (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
@@ -44,10 +44,10 @@ theorem rightDistance_mono (m : ℕ) (u : ℕ → ℝ) (k : ℕ)
     (hk : k+1 < m) (hu : ∀ i j, i < j → j < m → u i < u j) :
     Monotone (rightDistance u m k) := by
   intro i j hij
-  unfold rightDistance
-  split
-  · rfl
-  · have hm : min (k+2+i) (m-1) ≤ min (k+2+j) (m-1) :=
+  by_cases h0 : m≤k+2
+  · simp [rightDistance,h0]
+  · simp only [rightDistance,if_neg h0]
+    have hm : min (k+2+i) (m-1) ≤ min (k+2+j) (m-1) :=
       min_le_min (by omega) le_rfl
     have hb : min (k+2+j) (m-1) < m := by
       have h := min_le_right (k+2+j) (m-1)
@@ -260,10 +260,12 @@ theorem cutA_lt_two_of_folded_equations (m : ℕ) (u t : ℕ → ℝ) (k : ℕ)
   have h := calc
     t (k+1)-t k = hyperForce m u (k+1)-hyperForce m u k := by linarith
     _ = _ := hdiff
-  have hh := congrArg (fun a : ℝ => Real.sinh (cutDelta u k)*a) h
-  simp only at hh
   have hn : Real.sinh (cutDelta u k) ≠ 0 := hpos.ne'
-  field_simp [hn] at hh
+  have hmul : Real.sinh (cutDelta u k)*(2/Real.sinh (cutDelta u k))=2 := by
+    field_simp [hn]
+  have hh := congrArg (fun a : ℝ => Real.sinh (cutDelta u k)*a) h
+  change Real.sinh (cutDelta u k)*(t (k+1)-t k) = _ at hh
+  rw [mul_sub,mul_sub,hmul] at hh
   have hp := mul_pos hpos (sub_pos.mpr ht)
   nlinarith only [hh,hp]
 

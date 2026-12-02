@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build PhysicalCharge; then
+          printf 'import PhysicalCharge\n#print axioms BarryKevrekidis.Spectral.chargeIndex_bijective\n#print axioms BarryKevrekidis.Spectral.sum_charge_partition\n#print axioms BarryKevrekidis.Spectral.firstCharge_strict\n#print axioms BarryKevrekidis.Spectral.secondCharge_strict\n#print axioms BarryKevrekidis.Spectral.first_second_order\n#print axioms BarryKevrekidis.Spectral.second_first_order\n#print axioms BarryKevrekidis.Spectral.signedInteraction_symm\n#print axioms BarryKevrekidis.Spectral.physicalQuadratic_difference\n#print axioms BarryKevrekidis.Spectral.physicalQuadratic_charge_partition\n' | lake env lean --stdin | tee physical-charge-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('physical-charge-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["chargeIndex_bijective","sum_charge_partition","firstCharge_strict","secondCharge_strict","first_second_order","second_first_order","signedInteraction_symm","physicalQuadratic_difference","physicalQuadratic_charge_partition"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("PHYSICAL CHARGE AXIOM AUDIT PASSED: 9 declarations")
+          PY
+          else
+            echo "FAILED MODULE: PhysicalCharge"
+            failed=1
+          fi
           if lake build CauchyOddHessian; then
           printf 'import CauchyOddHessian\n#print axioms BarryKevrekidis.Spectral.oddDerivative_last\n#print axioms BarryKevrekidis.Spectral.oddDerivative_actual\n#print axioms BarryKevrekidis.Spectral.padDisplacement_actual\n#print axioms BarryKevrekidis.Spectral.rectangularDerivative_sq\n#print axioms BarryKevrekidis.Spectral.odd_left_coefficient\n#print axioms BarryKevrekidis.Spectral.odd_left_pair_product\n#print axioms BarryKevrekidis.Spectral.odd_right_coefficient_raw\n#print axioms BarryKevrekidis.Spectral.odd_right_pair_product_raw\n#print axioms BarryKevrekidis.Spectral.odd_right_actual\n#print axioms BarryKevrekidis.Spectral.odd_right_last\n#print axioms BarryKevrekidis.Spectral.odd_mixed_actual\n#print axioms BarryKevrekidis.Spectral.odd_mixed_last\n#print axioms BarryKevrekidis.Spectral.odd_charge_hessian_sos\n#print axioms BarryKevrekidis.Spectral.odd_charge_hessian_lower\n#print axioms BarryKevrekidis.Spectral.odd_interlaced_disjoint\n#print axioms BarryKevrekidis.Spectral.odd_interlaced_hessian_lower\n' | lake env lean --stdin | tee odd-hessian-axioms.txt
           python3 - <<'PY'

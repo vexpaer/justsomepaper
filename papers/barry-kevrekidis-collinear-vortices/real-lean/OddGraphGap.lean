@@ -61,7 +61,8 @@ theorem oddGraphCompression_symm {m : ℕ} (x : Fin (m+1+m) → ℝ)
   rw [residueGraphWeight_symm x (oddUpperIndex i) (oddUpperIndex j),hcross]
   by_cases hij : i=j
   · subst j; rfl
-  · simp [Matrix.diagonal_apply,hij,hij.symm]
+  · have hji : j ≠ i := fun h => hij h.symm
+    simp [Matrix.diagonal_apply,hij,hji] <;> ring
 
 /-- Same-charge direct and reflected weights vanish. For opposite
 charges, the direct distance is strictly shorter than the reflected one. -/

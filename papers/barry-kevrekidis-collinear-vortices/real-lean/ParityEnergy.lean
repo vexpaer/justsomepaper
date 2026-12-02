@@ -102,6 +102,7 @@ theorem odd_parity_energy_difference {m : ℕ} (x v w : Fin (m+1+m) → ℝ)
       rw [hzero,hvc,hw,hv,hup i]
       ring
     simp_rw [hd,hu,hl,add_zero,Finset.sum_const_zero]
+    exact zero_add 0
   let K : Fin m → Fin m → ℝ := fun i j =>
     (-1:ℝ)^i.val*(-1:ℝ)^j.val*v (oddUpperIndex i)*v (oddUpperIndex j)/
       (oddRadius x i+oddRadius x j)^2

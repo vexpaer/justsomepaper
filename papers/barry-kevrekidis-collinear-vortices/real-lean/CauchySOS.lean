@@ -16,10 +16,9 @@ theorem frobeniusSq_nonneg {m n : Type*} [Fintype m] [Fintype n] (A : Matrix m n
 
 theorem frobeniusSq_trace {m n : Type*} [Fintype m] [Fintype n] (A : Matrix m n ℝ) :
     frobeniusSq A = (Aᵀ*A).trace := by
-  unfold frobeniusSq Matrix.trace
-  simp only [Matrix.mul_apply,Matrix.transpose_apply]
-  rw [Finset.sum_comm]
+  change (∑ i : m, ∑ j : n, (A i j)^2) = ∑ j : n, ∑ i : m, A i j*A i j
   simp only [pow_two]
+  exact Finset.sum_comm
 
 theorem frobeniusSq_orthogonal {n : Type*} [Fintype n] [DecidableEq n]
     (U A : Matrix n n ℝ) (hU : U*Uᵀ=1) :
@@ -124,8 +123,13 @@ theorem square_displacement_symmetric {n : Type*} [Fintype n] [DecidableEq n]
       _ = (C i j*(a i-b j))*(a i+b j) := by ring
       _ = _ := by rw [hC]; ring
   rw [hD,Matrix.mul_sub,Matrix.mul_neg,← Matrix.mul_assoc Uᵀ U, hU,Matrix.one_mul]
+  have hd (v : n → ℝ) : (Matrix.diagonal v)ᵀ=Matrix.diagonal v := by
+    ext i j
+    by_cases hij : i=j
+    · subst j; simp
+    · simp [Matrix.diagonal,Matrix.transpose_apply,hij,hij.symm]
   simp only [Matrix.transpose_sub,Matrix.transpose_neg,Matrix.transpose_mul,
-    Matrix.transpose_transpose,Matrix.transpose_diagonal,Matrix.mul_assoc]
+    Matrix.transpose_transpose,hd,Matrix.mul_assoc]
 
 end
 end BarryKevrekidis.Spectral

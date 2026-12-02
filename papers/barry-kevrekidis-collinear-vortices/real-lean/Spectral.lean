@@ -21,7 +21,7 @@ private theorem df0 (x : ℝ) : HasDerivAt f0 (f1 x) x := by
     (((hasDerivAt_const x (32:ℝ)).sub (h.const_mul 11)).mul (Real.hasDerivAt_exp x))
   have h2 := (((h.const_mul 6).sub ((h.pow 2).const_mul 5)).add
     ((h.pow 3).div_const 6)).add ((h.pow 4).div_const 2)
-  convert h1.sub h2 using 1 <;> simp <;> ring
+  convert h1.sub h2 using 1 <;> first | (funext t; simp <;> ring) | (simp <;> ring)
 
 private theorem df1 (x : ℝ) : HasDerivAt f1 (f2 x) x := by
   unfold f1 f2
@@ -30,14 +30,14 @@ private theorem df1 (x : ℝ) : HasDerivAt f1 (f2 x) x := by
     (((hasDerivAt_const x (21:ℝ)).sub (h.const_mul 11)).mul (Real.hasDerivAt_exp x))
   have h2 := (((hasDerivAt_const x (6:ℝ)).sub (h.const_mul 10)).add
     ((h.pow 2).div_const 2)).add ((h.pow 3).const_mul 2)
-  convert h1.sub h2 using 1 <;> simp <;> ring
+  convert h1.sub h2 using 1 <;> first | (funext t; simp <;> ring) | (simp <;> ring)
 
 private theorem df2 (x : ℝ) : HasDerivAt f2 (f3 x) x := by
   unfold f2 f3
   have h := hasDerivAt_id x
   have hh := ((((h.const_mul 11).sub (hasDerivAt_const x (10:ℝ))).mul
     (Real.hasDerivAt_exp x)).add (hasDerivAt_const x (10:ℝ))).sub h
-  convert hh.sub ((h.pow 2).const_mul 6) using 1 <;> simp <;> ring
+  convert hh.sub ((h.pow 2).const_mul 6) using 1 <;> first | (funext t; simp <;> ring) | (simp <;> ring)
 
 private theorem nonneg_of_derivative {f g : ℝ → ℝ}
     (hd : ∀ x : ℝ, HasDerivAt f (g x) x) (h0 : f 0 = 0)
@@ -50,7 +50,7 @@ private theorem nonneg_of_derivative {f g : ℝ → ℝ}
     · intro y hy
       rw [(hd y).deriv]
       exact hg y (interior_subset hy)
-  have h := hm (show (0:ℝ) ∈ Ici 0 from le_rfl) (show x ∈ Ici 0 from hx) hx
+  have h := hm (show (0:ℝ) ∈ Ici 0 by simp) (Set.mem_Ici.mpr hx) hx
   simpa [h0] using h
 
 private theorem f3_nonneg (s : ℝ) (hs : 0 ≤ s) : 0 ≤ f3 s := by

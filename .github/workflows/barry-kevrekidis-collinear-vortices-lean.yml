@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build PhysicalSpectrum; then
+          printf 'import PhysicalSpectrum\n#print axioms BarryKevrekidis.Spectral.real_positive_square_root\n#print axioms BarryKevrekidis.Spectral.vortex_factor_and_inertia\n#print axioms BarryKevrekidis.Spectral.physicalHessian_symmetric\n#print axioms BarryKevrekidis.Spectral.physicalHessian_action\n#print axioms BarryKevrekidis.Spectral.physicalHessian_constant\n#print axioms BarryKevrekidis.Spectral.physicalHessian_equilibrium_mode\n#print axioms BarryKevrekidis.Spectral.physicalHessian_shift_posDef\n#print axioms BarryKevrekidis.Spectral.physicalChargeMatrix_symm\n#print axioms BarryKevrekidis.Spectral.physicalChargeMatrix_square\n#print axioms BarryKevrekidis.Spectral.physicalBlockJacobian_factor_inertia\n' | lake env lean --stdin | tee physical-spectrum-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('physical-spectrum-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["real_positive_square_root","vortex_factor_and_inertia","physicalHessian_symmetric","physicalHessian_action","physicalHessian_constant","physicalHessian_equilibrium_mode","physicalHessian_shift_posDef","physicalChargeMatrix_symm","physicalChargeMatrix_square","physicalBlockJacobian_factor_inertia"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("PHYSICAL SPECTRUM AXIOM AUDIT PASSED: 10 declarations")
+          PY
+          else
+            echo "FAILED MODULE: PhysicalSpectrum"
+            failed=1
+          fi
           if lake build MatrixInertia; then
           printf 'import MatrixInertia\n#print axioms BarryKevrekidis.Spectral.matrix_form_apply\n#print axioms BarryKevrekidis.Spectral.matrix_congruence_equivalent\n#print axioms BarryKevrekidis.Spectral.matrix_congruence_signature\n#print axioms BarryKevrekidis.Spectral.diagonal_form_weighted\n#print axioms BarryKevrekidis.Spectral.hermitian_signature_counts\n#print axioms BarryKevrekidis.Spectral.vortex_squared_signature\n' | lake env lean --stdin | tee matrix-inertia-axioms.txt
           python3 - <<'PY'

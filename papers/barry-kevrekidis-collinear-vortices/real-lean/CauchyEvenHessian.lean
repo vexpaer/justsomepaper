@@ -236,5 +236,53 @@ theorem even_charge_hessian_lower {n : ℕ} (a d b c v w : Fin n → ℝ)
   simp_rw [evenCauchyDerivative_sq a d b c hd hc] at h
   exact h
 
+/-- Concrete positive residues of the square interlaced roots. -/
+def evenFirstResidue {n : ℕ} (a b : Fin n → ℝ) (i : Fin n) : ℝ :=
+  -poleResidue a (rootPolynomial b) i
+
+def evenSecondResidue {n : ℕ} (a b : Fin n → ℝ) (j : Fin n) : ℝ :=
+  poleResidue b (rootPolynomial a) j
+
+theorem even_interlaced_disjoint {n : ℕ} (a b : Fin n → ℝ)
+    (ha : StrictMono a) (hab : ∀ i, a i < b i)
+    (hba : ∀ i j, i < j → b i < a j) (j i : Fin n) :
+    b j ≠ a i := by
+  rcases lt_or_ge j i with h | h
+  · exact (hba j i h).ne
+  · exact ((ha.monotone h).trans_lt (hab j)).ne'
+
+theorem even_interlaced_column_sum {n : ℕ} (a b : Fin n → ℝ)
+    (ha : StrictMono a) (hab : ∀ i, a i < b i)
+    (hba : ∀ i j, i < j → b i < a j) (j : Fin n) :
+    (∑ i, evenFirstResidue a b i/(b j-a i))=1 := by
+  unfold evenFirstResidue
+  simp_rw [neg_div,Finset.sum_neg_distrib]
+  rw [even_root_partialFraction a b ha.injective j (even_interlaced_disjoint a b ha hab hba j)]
+  norm_num
+
+theorem even_interlaced_column_norm {n : ℕ} (a b : Fin n → ℝ)
+    (ha : StrictMono a) (hab : ∀ i, a i < b i)
+    (hba : ∀ i j, i < j → b i < a j) (j : Fin n) :
+    (∑ i, evenFirstResidue a b i/(b j-a i)^2)=1/evenSecondResidue a b j := by
+  unfold evenFirstResidue evenSecondResidue
+  simp_rw [neg_div,Finset.sum_neg_distrib]
+  rw [even_root_squared_sum a b ha.injective j (even_interlaced_disjoint a b ha hab hba j)]
+  ring
+
+/-- The actual even interlaced two-charge Hessian dominates its concrete
+Cauchy residue energy. Only ordinary interlacing/order is assumed. -/
+theorem even_interlaced_hessian_lower {n : ℕ} (a b v w : Fin n → ℝ)
+    (ha : StrictMono a) (hb : StrictMono b)
+    (hab : ∀ i, a i < b i) (hba : ∀ i j, i < j → b i < a j) :
+    residueEnergy a (evenFirstResidue a b) b (evenSecondResidue a b) v w ≤
+      chargeHessianForm a b v w := by
+  apply even_charge_hessian_lower a (evenFirstResidue a b) b (evenSecondResidue a b) v w
+    (fun i => neg_pos.mpr (even_a_residue_neg a b ha hab hba i))
+    (fun i => even_b_residue_pos a b hb hab hba i) ha.injective hb.injective
+    (even_interlaced_disjoint a b ha hab hba)
+    (even_interlaced_column_sum a b ha hab hba)
+    (even_interlaced_column_norm a b ha hab hba)
+
+
 end
 end BarryKevrekidis.Spectral

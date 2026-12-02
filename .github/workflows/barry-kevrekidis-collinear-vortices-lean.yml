@@ -58,20 +58,20 @@ jobs:
           PY
           failed=0
           if lake build CauchyEvenHessian; then
-          printf 'import CauchyEvenHessian\n#print axioms BarryKevrekidis.Spectral.evenCauchyDerivative_sq\n#print axioms BarryKevrekidis.Spectral.cauchy_left_coefficient\n#print axioms BarryKevrekidis.Spectral.cauchy_left_pair_product\n#print axioms BarryKevrekidis.Spectral.cauchy_right_coefficient\n#print axioms BarryKevrekidis.Spectral.cauchy_right_pair_product\n#print axioms BarryKevrekidis.Spectral.cauchy_mixed_product\n#print axioms BarryKevrekidis.Spectral.even_charge_hessian_sos\n#print axioms BarryKevrekidis.Spectral.even_charge_hessian_lower\n' | lake env lean --stdin | tee even-hessian-axioms.txt
+          printf 'import CauchyEvenHessian\n#print axioms BarryKevrekidis.Spectral.evenCauchyDerivative_sq\n#print axioms BarryKevrekidis.Spectral.cauchy_left_coefficient\n#print axioms BarryKevrekidis.Spectral.cauchy_left_pair_product\n#print axioms BarryKevrekidis.Spectral.cauchy_right_coefficient\n#print axioms BarryKevrekidis.Spectral.cauchy_right_pair_product\n#print axioms BarryKevrekidis.Spectral.cauchy_mixed_product\n#print axioms BarryKevrekidis.Spectral.even_charge_hessian_sos\n#print axioms BarryKevrekidis.Spectral.even_charge_hessian_lower\n#print axioms BarryKevrekidis.Spectral.even_interlaced_disjoint\n#print axioms BarryKevrekidis.Spectral.even_interlaced_column_sum\n#print axioms BarryKevrekidis.Spectral.even_interlaced_column_norm\n#print axioms BarryKevrekidis.Spectral.even_interlaced_hessian_lower\n' | lake env lean --stdin | tee even-hessian-axioms.txt
           python3 - <<'PY'
           import re
           from pathlib import Path
           audit = Path('even-hessian-axioms.txt').read_text()
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-          for name in ["evenCauchyDerivative_sq","cauchy_left_coefficient","cauchy_left_pair_product","cauchy_right_coefficient","cauchy_right_pair_product","cauchy_mixed_product","even_charge_hessian_sos","even_charge_hessian_lower"]:
+          for name in ["evenCauchyDerivative_sq","cauchy_left_coefficient","cauchy_left_pair_product","cauchy_right_coefficient","cauchy_right_pair_product","cauchy_mixed_product","even_charge_hessian_sos","even_charge_hessian_lower", "even_interlaced_disjoint", "even_interlaced_column_sum", "even_interlaced_column_norm", "even_interlaced_hessian_lower"]:
               full = 'BarryKevrekidis.Spectral.' + name
               m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
               assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
               if m:
                   actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
                   assert actual <= allowed, (full, actual - allowed)
-          print("CAUCHY EVEN HESSIAN AXIOM AUDIT PASSED: 8 declarations")
+          print("CAUCHY EVEN HESSIAN AXIOM AUDIT PASSED: 12 declarations")
           PY
           else
             echo "FAILED MODULE: CauchyEvenHessian"

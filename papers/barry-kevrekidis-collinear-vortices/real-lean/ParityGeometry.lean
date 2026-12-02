@@ -1,10 +1,26 @@
-import EvenGraphGap
+import ResidueGraph
 import CauchyGram
 
 namespace BarryKevrekidis.Spectral
 open BigOperators Matrix
 noncomputable section
 set_option maxHeartbeats 6000000
+
+/-- Sum a reflection-even function using only its upper half. -/
+theorem even_reflected_sum {m : ℕ} (f : Fin (m+m) → ℝ)
+    (hf : ∀ i, f i.rev=f i) :
+    (∑ i, f i)=2*(∑ i : Fin m, f (upperIndex i)) := by
+  have h : (∑ i : Fin m, f (Fin.castAdd m i))=∑ i : Fin m, f (upperIndex i) := by
+    calc
+      _ = ∑ i : Fin m, f (upperIndex i.rev).rev := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [upperIndex_rev,Fin.rev_rev]
+      _ = ∑ i : Fin m, f (upperIndex i.rev) := by simp_rw [hf]
+      _ = _ := Equiv.sum_comp Fin.revPerm (fun i : Fin m => f (upperIndex i))
+  rw [Fin.sum_univ_add,h]
+  change (∑ i : Fin m, f (upperIndex i))+(∑ i : Fin m, f (upperIndex i))=_
+  ring
 
 def oddUpperIndex {m : ℕ} (i : Fin m) : Fin (m+1+m) := Fin.natAdd (m+1) i
 def oddCenter (m : ℕ) : Fin (m+1+m) := Fin.castAdd m (Fin.last m)

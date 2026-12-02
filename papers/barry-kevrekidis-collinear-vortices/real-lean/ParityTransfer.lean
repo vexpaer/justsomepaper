@@ -1,4 +1,5 @@
 import OddGraphGap
+import EvenGraphGap
 import FinalInertia
 
 namespace BarryKevrekidis.Spectral

@@ -78,11 +78,16 @@ For $s>0$,
 Moreover $11/16<\log2$.
 \end{lemma}
 \begin{proof}
-The first inequality is equivalent to $f(s)=32+27s-(32-11s)e^s\ge0$. We have $f(0)=0$, $f(s)\to+\infty$, $f'=27-(21-11s)e^s$, and $f''=(11s-10)e^s$. A negative global minimum would occur at a stationary point $s_0\ge10/11$. The bounds $e<49/18$ and $e^{1/10}<10/9$ follow from the power series: for $e$ sum through degree five and bound the remaining terms by $(1/720)(7/6)$, and for $e^{1/10}$ use the geometric series. Hence $f'(11/10)>27-(89/10)(245/81)>0$. Since $f'$ is increasing past $10/11$, we have $s_0<11/10$. At such a stationary point
+The first inequality is equivalent to $f(s)=32+27s-(32-11s)e^s\ge0$. Put $P(s)=6s-5s^2+s^3/6+s^4/2$. For $s\ge0$,
 \[
- f(s_0)=\frac{-192+512s_0-297s_0^2}{21-11s_0}>0,
+ f'''(s)=(11s+1)e^s\ge(11s+1)(1+s)\ge1+12s=P'''(s).
 \]
-because the denominator is positive and the concave numerator is positive at both endpoints $10/11,11/10$. Contradiction. Finally $\log2=2\operatorname{artanh}(1/3)>2/3+2/81=56/81>11/16$.
+The function $f-P$ and its first two derivatives vanish at zero, so three applications of monotonicity give $f(s)\ge P(s)$. The exact identity
+\[
+ \frac{P(s)}s=\frac12(s-7/4)^2(s+7/2)
+ +\frac16(s-39/32)^2+\frac{805}{2048}>0
+\]
+for $s>0$ proves the claimed estimate. Finally $\log2=2\operatorname{artanh}(1/3)>2/3+2/81=56/81>11/16$.
 \end{proof}
 \begin{lemma}[Uniform cut comparison]\label{cut}
 At each even equilibrium, for every $k=1,\ldots,m-1$,

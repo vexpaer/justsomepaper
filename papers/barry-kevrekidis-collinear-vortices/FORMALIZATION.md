@@ -28,3 +28,7 @@ The final proof is organized in `real-lean/`:
 ## Scope of 4.6
 
 The complete all-N mathematical proof candidate for 4.6 is now in [ALL-N-SPECTRAL-PROOF.md](ALL-N-SPECTRAL-PROOF.md) and [paper-v3.tex](paper-v3.tex). The Cauchy determinant/Hessian identification, hyperbolic-series uniform cut comparison, parity comparisons, and actual spectral-inertia argument remain paper proofs. The previously unresolved even-N analytic step is supplied in Section 5 of the proof note. No end-to-end Lean declaration for Conjecture 4.6 has been verified; the successful 4.5 CI is not validation of 4.6.
+
+## Spectral formalization in progress (December 2)
+
+[PROOF-AUDIT.md](PROOF-AUDIT.md) documents the internal review and remaining Lean dependencies. [Spectral.lean](real-lean/Spectral.lean) adds 17 audited declaration targets, including the scalar exponential inequality, actual Hessian modes, folded interaction identity, summable cut comparison and finite ground-state quadratic-form lemmas. The [new CI](https://github.com/vexpaer/justsomepaper/actions/runs/46858833959) is separate from the previously successful 4.5 build; the expanded spectral build is not yet certified. No v3 Release is claimed.

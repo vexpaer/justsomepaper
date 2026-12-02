@@ -68,11 +68,17 @@ For every s>0,
 
     (1-e^(-s))/s <= (11/32)(1+e^(-s)) + (1/2)e^(-s).       (E)
 
-Equivalently f(s)=32+27s-(32-11s)e^s >= 0. We have f(0)=0, f(s)->+infty, f'=27-(21-11s)e^s, f''=(11s-10)e^s. If a negative global minimum existed, its location s0 would satisfy f'(s0)=0, f''(s0)>=0. Hence s0>=10/11. At s=11/10, f'>0: use e<49/18 and e^(1/10)<10/9, giving (89/10)e^(11/10)<(89/10)(245/81)<27. These exponential bounds follow from their power series (for e, sum through n=5 and bound the remaining tail by (1/720)*(7/6); for e^(1/10) compare to the geometric series). Since f' is increasing for s>=10/11, s0<11/10. At a stationary point,
+Equivalently f(s)=32+27s-(32-11s)e^s >= 0. A simpler proof, suitable for formalization, uses the Taylor comparison polynomial
 
-    f(s0) = [-192+512s0-297s0^2]/(21-11s0).
+    P(s)=6s-5s^2+s^3/6+s^4/2.
 
-The denominator is positive because f'=0; the numerator is concave and positive at both endpoints 10/11 (value 28) and 11/10 (value 1183/100). This contradicts negativity. So (E) holds. Also log 2 > 56/81 > 11/16, by the first two terms of 2*artanh(1/3). In particular gamma=exp(-11/16)>1/2.
+For s>=0, f'''(s)=(11s+1)e^s >= (11s+1)(1+s) >= 1+12s = P'''(s), using e^s>=1+s. Since f-P and its first two derivatives vanish at 0, monotonicity applied three times gives f(s)>=P(s). The polynomial has the following exact positive decomposition:
+
+    P(s)/s = (1/2)(s-7/4)^2(s+7/2)
+              + (1/6)(s-39/32)^2 + 805/2048     (s>0).
+
+In particular P(s)>0, proving (E). Also log 2 > 56/81 > 11/16, by the first two terms of 2*artanh(1/3). Thus gamma=exp(-11/16)>1/2. The Lean formalization uses Mathlib's proved rational lower bound Real.log_two_gt_d9 for this last comparison rather than re-proving the artanh estimate.
+
 
 ## 5. New all-dimensional hyperbolic cut inequality
 

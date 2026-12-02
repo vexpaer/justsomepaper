@@ -36,3 +36,7 @@ See [Main.lean](real-lean/Main.lean), [FORMALIZATION.md](FORMALIZATION.md), and 
 ## Three-neighbour reduction and extended exact certificates (December 2)
 
 [THREE-NEIGHBOUR-CRITERION.md](THREE-NEIGHBOUR-CRITERION.md) proves a fixed-size local lower bound for the adjacent Cauchy weights and an exact prefix-moment expression for the cut flux. A uniform Local-3 inequality at actual equilibria would close the all-dimensional even-N gap. [verify_even_n_local.py](verify_even_n_local.py) and [new witnesses](even-n-local-130-256.json) certify the weaker bound lambda_3(H)>1.1 for all even N=4,6,...,256 using only exact integer comparisons. The earlier >1.99 bound through N=128 is unchanged. General even N>=258 lies outside these historical certificates; the all-N analytic argument above now covers it. No new Lean spectral proof is claimed.
+
+## Internal proof audit and new Lean work (December 2)
+
+[PROOF-AUDIT.md](PROOF-AUDIT.md) records the internal mathematical review and formalization roadmap. The scalar inequality in the proof and v3 manuscript now uses a simpler exact Taylor comparison. [Spectral.lean](real-lean/Spectral.lean) supplies 17 new spectral declaration targets under the existing CI axiom audit; [expanded CI](https://github.com/vexpaer/justsomepaper/actions/runs/46858833959) is pending. The physical all-N 4.6 theorem remains unformalized end to end.

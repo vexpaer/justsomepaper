@@ -1,0 +1,52 @@
+name: Valencia Porras Conjecture 55 — Lean verification
+on:
+  push:
+    branches: [main]
+    paths: ['papers/valencia-porras-hypersimplex-dual-graph/**', '.github/workflows/valencia-porras-hypersimplex-dual-graph-lean.yml']
+  pull_request:
+    paths: ['papers/valencia-porras-hypersimplex-dual-graph/**', '.github/workflows/valencia-porras-hypersimplex-dual-graph-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build original Lean project and audit axioms
+        working-directory: papers/valencia-porras-hypersimplex-dual-graph
+        run: |
+          unzip -q HypersimplexDualGraph_Lean4.zip -d "$RUNNER_TEMP/valencia-porras"
+          cd "$RUNNER_TEMP/valencia-porras/HypersimplexDualGraph_Lean4"
+          lake build
+          if grep -REn '\b(sorry|admit|native_decide|axiom)\b' HypersimplexDualGraph/*.lean; then exit 1; fi
+          cat > Audit.lean <<'EOF'
+          import HypersimplexDualGraph
+          open HypersimplexDualGraph
+          #print axioms theorem_3_conjecture_55_false
+          #print axioms theorem_2_i_eq_2_hyperplane_color
+          #print axioms theorem_2_i_eq_d_sub_1_hyperplane_color
+          #print axioms theorem_1_internal_adj
+          #print axioms theorem_1_cross_adj_if
+          #print axioms theorem_1_cross_adj_only_if
+          EOF
+          lake env lean Audit.lean | tee "$GITHUB_WORKSPACE/papers/valencia-porras-hypersimplex-dual-graph/lean-axioms.txt"
+          if grep -q 'sorryAx' "$GITHUB_WORKSPACE/papers/valencia-porras-hypersimplex-dual-graph/lean-axioms.txt"; then exit 1; fi
+      - name: Run finite certificates
+        run: python3 papers/valencia-porras-hypersimplex-dual-graph/verify_hypersimplex_dual_graph.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valencia-porras-lean-axioms
+          path: papers/valencia-porras-hypersimplex-dual-graph/lean-axioms.txt
+      - name: Publish versioned release after successful verification
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view valencia-porras-hypersimplex-dual-graph-v1.0.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create valencia-porras-hypersimplex-dual-graph-v1.0.0 --target "$GITHUB_SHA" --title "Valencia Porras Conjecture 55 — v1.0.0" --notes "Provisional first disproof and Lean combinatorial counterexample; original artifacts and CI audit." papers/valencia-porras-hypersimplex-dual-graph/paper.pdf papers/valencia-porras-hypersimplex-dual-graph/paper.tex papers/valencia-porras-hypersimplex-dual-graph/HypersimplexDualGraph_Lean4.zip papers/valencia-porras-hypersimplex-dual-graph/verify_hypersimplex_dual_graph.py papers/valencia-porras-hypersimplex-dual-graph/lean-axioms.txt

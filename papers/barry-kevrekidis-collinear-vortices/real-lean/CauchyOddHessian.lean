@@ -32,8 +32,9 @@ theorem rectangularDerivative_sq {p q : ℕ} (a d : Fin p → ℝ) (b c : Fin q 
     (rectangularDerivative a d b c i j)^2=d i*c j/(b j-a i)^4 := by
   unfold rectangularDerivative normalizedCauchy
   rw [div_pow,div_pow,mul_pow,Real.sq_sqrt (hd i).le,Real.sq_sqrt (hc j).le]
-  simp only [div_eq_mul_inv,_root_.mul_inv_rev,← pow_mul]
-  ring
+  by_cases hz : b j-a i = 0
+  · simp [hz]
+  · field_simp [hz] <;> ring
 
 theorem odd_left_coefficient {n : ℕ} (a d : Fin (n+1) → ℝ) (b c : Fin n → ℝ)
     (hc : ∀ j, 0 < c j) (i j : Fin (n+1)) :
@@ -106,7 +107,7 @@ theorem odd_right_coefficient_raw {n : ℕ} (a d : Fin (n+1) → ℝ) (b c : Fin
       apply Finset.sum_congr rfl
       intro i _
       rw [Matrix.transpose_apply]
-      unfold evenCauchyDerivative normalizedCauchy
+      unfold rectangularDerivative normalizedCauchy
       calc
         _ = (Real.sqrt (d i))^2*Real.sqrt (c s)*Real.sqrt (c t)/
           ((b s-a i)*(b t-a i)^2) := by
@@ -182,6 +183,7 @@ theorem odd_mixed_actual {n : ℕ} (a d : Fin (n+1) → ℝ) (b c : Fin n → �
             ring
       _ = _ := by rw [Real.sq_sqrt (hd i).le,Real.sq_sqrt (hc j).le,Real.sq_sqrt (hd k).le]
   rw [he,hm,rectangularDerivative_sq a d b c hd hc]
+  ring
 
 theorem odd_mixed_last {n : ℕ} (a d : Fin (n+1) → ℝ) (b c : Fin n → ℝ)
     (i : Fin (n+1)) :
@@ -303,7 +305,7 @@ theorem odd_charge_hessian_lower {n : ℕ} (a d v : Fin (n+1) → ℝ) (b c w : 
       oddDerivative_actual,padDisplacement_actual]
     simp_rw [rectangularDerivative_sq a d b c hd hc]
   rw [he] at h
-  exact h
+  simpa only [displacement_frobenius,he] using h
 
 def oddFirstResidue {n : ℕ} (a : Fin (n+1) → ℝ) (b : Fin n → ℝ) (i : Fin (n+1)) : ℝ :=
   poleResidue a (rootPolynomial b) i

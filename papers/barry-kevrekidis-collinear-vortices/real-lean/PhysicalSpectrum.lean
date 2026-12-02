@@ -102,8 +102,9 @@ theorem physicalHessian_symmetric {N : ℕ} (x : Fin N → ℝ) :
 theorem physicalHessian_action {N : ℕ} (x v : Fin N → ℝ) :
     physicalHessian x *ᵥ v = hessianAction x v := by
   unfold physicalHessian
-  rw [Matrix.sub_mulVec,Matrix.mulVec_diagonal]
+  rw [Matrix.sub_mulVec]
   funext i
+  simp only [Pi.sub_apply,Matrix.mulVec_diagonal]
   change (∑ j, signedInteraction x i j*v j) -
     (∑ j, signedInteraction x i j)*v i = hessianAction x v i
   simp only [hessianAction,signedInteraction,mul_sub,Finset.sum_sub_distrib,Finset.sum_mul]

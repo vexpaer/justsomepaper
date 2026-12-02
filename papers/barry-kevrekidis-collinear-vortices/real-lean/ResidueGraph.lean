@@ -53,8 +53,9 @@ theorem residueGraph_symmetric {n : ℕ} (x : Fin n → ℝ) :
 theorem residueGraph_action {n : ℕ} (x v : Fin n → ℝ) :
     residueGraph x *ᵥ v=fun i => ∑ j, residueGraphWeight x i j*(v i-v j) := by
   unfold residueGraph
-  rw [Matrix.sub_mulVec,Matrix.mulVec_diagonal]
+  rw [Matrix.sub_mulVec]
   funext i
+  simp only [Pi.sub_apply,Matrix.mulVec_diagonal]
   change (∑ j, residueGraphWeight x i j)*v i-
     (∑ j, residueGraphWeight x i j*v j)=_
   simp_rw [mul_sub,Finset.sum_sub_distrib,Finset.sum_mul]

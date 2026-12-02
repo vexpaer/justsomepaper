@@ -17,9 +17,9 @@ theorem gap_transfer_within_predicate {n : Type*} [Fintype n] [DecidableEq n]
     (f : (n → ℝ) →ₗ[ℝ] ℝ) (hf : f u≠0)
     (P : (n → ℝ) → Prop)
     (hclosed : ∀ (z : n → ℝ) (a : ℝ), P z → P (z-a • u))
-    (hgap : ∀ z, P z → f z=0 → z≠0 → 0<matrixQuadratic K z)
+    (hgap : ∀ z, P z → f z=0 → z≠0 → 0 < matrixQuadratic K z)
     (v : n → ℝ) (hv : v≠0) (hvP : P v) (horth : v ⬝ᵥ u=0) :
-    0<matrixQuadratic K v := by
+    0 < matrixQuadratic K v := by
   let a := f v/f u
   let z := v-a • u
   have hz : f z=0 := by
@@ -42,7 +42,7 @@ theorem gap_transfer_within_predicate {n : Type*} [Fintype n] [DecidableEq n]
     rw [hvu,ha,zero_smul]
   have hp := hgap z (hclosed v a hvP) hz hzne
   have he := quadratic_shift_eigenmode K hK u v lam a hEig horth
-  change 0<matrixQuadratic K (v-a • u) at hp
+  change 0 < matrixQuadratic K (v-a • u) at hp
   rw [he] at hp
   have hn : a^2*lam*(u ⬝ᵥ u)≤0 :=
     mul_nonpos_of_nonpos_of_nonneg
@@ -125,7 +125,7 @@ theorem actual_even_odd_reflection_gap {n : ℕ}
     rw [hz,hxodd]
     ring
   have hgap (z : Fin (m+m) → ℝ) (hz : ∀ i, z i.rev= -z i)
-      (hzero : upperSumLinear m z=0) (hzne : z≠0) : 0<matrixQuadratic K z := by
+      (hzero : upperSumLinear m z=0) (hzne : z≠0) : 0 < matrixQuadratic K z := by
     let w := evenHalfLift 1 (fun i : Fin m => z (upperIndex i))
     have hw (i : Fin (m+m)) : w i.rev=w i := by
       simpa [w] using evenHalfLift_parity (1:ℝ) (by norm_num)
@@ -148,13 +148,13 @@ theorem actual_even_odd_reflection_gap {n : ℕ}
     have hg := signed_cauchy_gram_nonneg' (radiusAt x)
       (fun i => z (upperIndex i)) (fun i => (-1:ℝ)^i.val)
       (radiusAt_pos x hx.1 hs)
-    change 0<matrixQuadratic (physicalHessian x-1) z
+    change 0 < matrixQuadratic (physicalHessian x-1) z
     rw [shiftedHessian_quadratic]
     linarith only [hnorm,hW,hd,hg]
   have h := gap_transfer_within_predicate K hK x 0 (by norm_num) hEig
     (upperSumLinear m) hf (fun z => ∀ i, z i.rev= -z i) hclosed hgap v hne hv
     (by rwa [dotProduct_comm])
-  change 0<matrixQuadratic (physicalHessian x-1) v at h
+  change 0 < matrixQuadratic (physicalHessian x-1) v at h
   rw [shiftedHessian_quadratic] at h
   rw [physicalHessian_quadratic]
   linarith only [h]
@@ -183,7 +183,7 @@ theorem actual_odd_even_reflection_gap {m : ℕ} (x v : Fin (m+1+m) → ℝ)
     change z i.rev-a*1=z i-a*1
     rw [hz]
   have hgap (z : Fin (m+1+m) → ℝ) (hz : ∀ i, z i.rev=z i)
-      (hzc : centerLinear m z=0) (hzne : z≠0) : 0<matrixQuadratic K z := by
+      (hzc : centerLinear m z=0) (hzne : z≠0) : 0 < matrixQuadratic K z := by
     have hzc' : z (oddCenter m)=0 := hzc
     let w := oddHalfLift (-1) 0 (fun i : Fin m => z (oddUpperIndex i))
     have hw (i : Fin (m+1+m)) : w i.rev= -w i := by
@@ -211,13 +211,13 @@ theorem actual_odd_even_reflection_gap {m : ℕ} (x v : Fin (m+1+m) → ℝ)
       (fun i => w (oddUpperIndex i)) (fun i => (-1:ℝ)^i.val)
       (oddRadius_pos x hx.1 hs) (oddRadius_strict x hx.1).injective hUpper
       (fun i => pow_ne_zero _ (by norm_num))
-    change 0<matrixQuadratic (physicalHessian x-1) z
+    change 0 < matrixQuadratic (physicalHessian x-1) z
     rw [shiftedHessian_quadratic]
     linarith only [hnorm,hGraph,hH,hd,hg]
   have ho : v ⬝ᵥ u=0 := by simpa [u,dotProduct] using hzero
   have h := gap_transfer_within_predicate K hK u (-1) (by norm_num) hEig
     (centerLinear m) hf (fun z => ∀ i, z i.rev=z i) hclosed hgap v hne hv ho
-  change 0<matrixQuadratic (physicalHessian x-1) v at h
+  change 0 < matrixQuadratic (physicalHessian x-1) v at h
   rw [shiftedHessian_quadratic] at h
   rw [physicalHessian_quadratic]
   linarith only [h]

@@ -32,11 +32,7 @@ theorem cartesian_pair_line_deriv (s a u v : ℝ) (ha : a≠0) :
     simp [ha]
   constructor
   · have h := (hB.const_mul (-s)).div hD hne
-    convert h using 1
-    · funext t
-      rfl
-    · simp only [zero_mul,add_zero,zero_pow (by norm_num : (2:ℕ)≠0),pow_one,mul_zero,sub_zero]
-      field_simp [ha] <;> ring
+    convert h using 1 <;> first | rfl | (simp [ha] <;> field_simp [ha] <;> ring)
   · have h := (hA.const_mul s).div hD hne
     convert h using 1
     · funext t
@@ -102,9 +98,9 @@ theorem cartesian_line_derivative {N : ℕ} (x u v : Fin N → ℝ)
     rw [← Matrix.mulVec_mulVec,Matrix.mulVec_diagonal,Matrix.add_mulVec,Matrix.one_mulVec]
     change (-1:ℝ)^i.val*(u i+(physicalHessian x *ᵥ u) i)=_
     rw [mul_add,physical_charge_hessian_action]
-  have hX := HasDerivAt.fun_sum (s := Finset.univ)
+  have hX := HasDerivAt.fun_sum (u := Finset.univ)
     (fun j _ => (cartesian_pair_coordinate_deriv x u v hx i j).1)
-  have hY := HasDerivAt.fun_sum (s := Finset.univ)
+  have hY := HasDerivAt.fun_sum (u := Finset.univ)
     (fun j _ => (cartesian_pair_coordinate_deriv x u v hx i j).2)
   have htrapX : HasDerivAt (fun t : ℝ => -(-1:ℝ)^i.val*(t*v i)) (-(-1:ℝ)^i.val*v i) 0 := by
     simpa using ((hasDerivAt_id (0:ℝ)).mul_const (v i)).const_mul (-(-1:ℝ)^i.val)

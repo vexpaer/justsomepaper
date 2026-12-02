@@ -56,6 +56,22 @@ jobs:
                   assert actual <= allowed, (full, actual - allowed)
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
+          lake build CauchyRoots
+          printf 'import CauchyRoots\n#print axioms BarryKevrekidis.Spectral.poleResidue_prod_formula\n#print axioms BarryKevrekidis.Spectral.poleResidue_ne_zero\n#print axioms BarryKevrekidis.Spectral.even_a_residue_neg\n#print axioms BarryKevrekidis.Spectral.even_b_residue_pos\n#print axioms BarryKevrekidis.Spectral.odd_a_residue_pos\n#print axioms BarryKevrekidis.Spectral.odd_b_residue_neg\n#print axioms BarryKevrekidis.Spectral.odd_residue_sum_one\n#print axioms BarryKevrekidis.Spectral.odd_root_squared_sum\n#print axioms BarryKevrekidis.Spectral.even_root_squared_sum\n' | lake env lean --stdin | tee roots-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('roots-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["poleResidue_prod_formula","poleResidue_ne_zero","even_a_residue_neg","even_b_residue_pos","odd_a_residue_pos","odd_b_residue_neg","odd_residue_sum_one","odd_root_squared_sum","even_root_squared_sum"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("CAUCHY ROOT AXIOM AUDIT PASSED: 9 declarations")
+          PY
           lake build CauchyCoefficients
           printf 'import CauchyCoefficients\n#print axioms BarryKevrekidis.Spectral.rowMoment_offdiag\n#print axioms BarryKevrekidis.Spectral.rowMoment_weighted_sum\n#print axioms BarryKevrekidis.Spectral.rowMoment_diagonal\n#print axioms BarryKevrekidis.Spectral.mixed_fraction_identity\n#print axioms BarryKevrekidis.Spectral.mixedMoment_identity\n' | lake env lean --stdin | tee coefficients-axioms.txt
           python3 - <<'PY'

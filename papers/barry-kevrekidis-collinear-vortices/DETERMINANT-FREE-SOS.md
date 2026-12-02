@@ -106,3 +106,20 @@ since orthogonality of U yields ||K||_F=||A||_F. The first term is the bipartite
 ## Formalization plan
 
 CauchyFractions.lean introduces the barycentric rational identities and the column orthogonality; the remaining algebraic work is to establish signs of residues, the reciprocal polynomial-part identity (degree <=1), the scalar second derivative in Section 2, and the three displayed coefficient identities. Finite matrix algebra can then replace all Cauchy determinant calculus in the end-to-end formalization. This route has not yet been machine-checked.
+
+## 2026-12-02 refinement: the second derivative is unnecessary
+
+Let eps be 1 in the even case and 0 in the odd case. Define the rational coefficient
+`R_rt = sum_s c_s / ((b_s-a_r)^2 (b_s-a_t))`.
+Then `M_rt = sqrt(d_r d_t) R_rt` (the augmented column contributes zero). Interchange the finite sums and use the column partial-fraction relation:
+
+    sum_t d_t R_rt
+      = sum_s c_s/(b_s-a_r)^2 * sum_t d_t/(b_s-a_t)
+      = eps*(1/d_r-(1-eps))
+      = eps/d_r.
+
+The off-diagonal coefficient is `R_rt=1/(d_r(a_r-a_t))` for r!=t, by Section 1. Hence
+
+    M_rr = d_r R_rr = [eps - sum_(t!=r) d_t/(a_r-a_t)]/d_r.
+
+This proves the diagonal formula in Section 2 without taking any derivatives; the mixed calculation of Section 3 is unchanged. The rational row-moment identities and mixed coefficient theorem are Lean-verified by [CI 46876209956](https://github.com/vexpaer/justsomepaper/actions/runs/46876209956), with explicit partial-fraction and Gram hypotheses. The hypotheses still must be assembled into the final all-dimensional geometric theorem.

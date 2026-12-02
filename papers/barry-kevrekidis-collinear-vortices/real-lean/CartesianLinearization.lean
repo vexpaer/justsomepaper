@@ -27,18 +27,15 @@ theorem cartesian_pair_line_deriv (s a u v : ℝ) (ha : a≠0) :
     simpa using ((hasDerivAt_id (0:ℝ)).mul_const u).const_add a
   have hB : HasDerivAt (fun t : ℝ => t*v) v 0 := by
     simpa using (hasDerivAt_id (0:ℝ)).mul_const v
-  have hD := (hA.pow 2).add (hB.pow 2)
+  have hD : HasDerivAt (fun t : ℝ => (a+t*u)^2+(t*v)^2) (2*a*u) 0 := by
+    simpa using (hA.pow 2).add (hB.pow 2)
   have hne : (fun t : ℝ => (a+t*u)^2+(t*v)^2) 0 ≠ 0 := by
     simp [ha]
   constructor
   · have h := (hB.const_mul (-s)).div hD hne
     convert h using 1 <;> first | rfl | (simp [ha] <;> field_simp [ha] <;> ring)
   · have h := (hA.const_mul s).div hD hne
-    convert h using 1
-    · funext t
-      rfl
-    · simp only [zero_mul,add_zero,zero_pow (by norm_num : (2:ℕ)≠0),pow_one,mul_zero]
-      field_simp [ha] <;> ring
+    convert h using 1 <;> first | rfl | (simp [ha] <;> field_simp [ha] <;> ring)
 
 theorem cartesian_pair_coordinate_deriv {N : ℕ} (x u v : Fin N → ℝ)
     (hx : StrictMono x) (i j : Fin N) :

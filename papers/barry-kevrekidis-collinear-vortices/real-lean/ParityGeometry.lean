@@ -81,9 +81,10 @@ theorem odd_upper_cross_charge {m : ℕ} (i j : Fin m) :
       (-1:ℝ)^(2*m+(i.val+j.val)) := congrArg (fun k : ℕ => (-1:ℝ)^k) h
   calc
     _ = (-1:ℝ)^((oddUpperIndex i).val+(oddUpperIndex j).rev.val+2*j.val) := by
-      rw [pow_add, pow_mul]; norm_num
+      rw [pow_add (-1:ℝ) ((oddUpperIndex i).val+(oddUpperIndex j).rev.val) (2*j.val), pow_mul (-1:ℝ) 2 j.val]
+      norm_num
     _ = _ := he
-    _ = _ := by rw [pow_add, pow_mul]; norm_num
+    _ = _ := by rw [pow_add (-1:ℝ) (2*m) (i.val+j.val), pow_mul (-1:ℝ) 2 m]; norm_num
 
 /-- The exact two-half sum for arbitrary functions, with lower
 coordinates indexed by the reflected upper half. -/

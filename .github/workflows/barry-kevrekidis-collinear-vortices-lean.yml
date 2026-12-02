@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build ActualPath; then
+          printf 'import ActualPath\n#print axioms BarryKevrekidis.Spectral.hyperForce_total_zero\n#print axioms BarryKevrekidis.Spectral.actual_squared_radius_total\n#print axioms BarryKevrekidis.Spectral.actual_prefix_positive\n#print axioms BarryKevrekidis.Spectral.actual_squared_radius_strict\n#print axioms BarryKevrekidis.Spectral.actual_conductance_positive\n#print axioms BarryKevrekidis.Spectral.prefixValue_step\n#print axioms BarryKevrekidis.Spectral.path_prefix_divergence\n#print axioms BarryKevrekidis.Spectral.pathMatrix_of_prefix\n#print axioms BarryKevrekidis.Spectral.actual_path_weights_pos\n#print axioms BarryKevrekidis.Spectral.actual_path_mode\n#print axioms BarryKevrekidis.Spectral.actual_path_eigenvalue_gap\n' | lake env lean --stdin | tee actual-path-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('actual-path-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["hyperForce_total_zero","actual_squared_radius_total","actual_prefix_positive","actual_squared_radius_strict","actual_conductance_positive","prefixValue_step","path_prefix_divergence","pathMatrix_of_prefix","actual_path_weights_pos","actual_path_mode","actual_path_eigenvalue_gap"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("ACTUAL PATH AXIOM AUDIT PASSED: 11 declarations")
+          PY
+          else
+            echo "FAILED MODULE: ActualPath"
+            failed=1
+          fi
           if lake build GapTransfer; then
           printf 'import GapTransfer\n#print axioms BarryKevrekidis.Spectral.real_dot_self_nonneg\n#print axioms BarryKevrekidis.Spectral.real_dot_self_pos\n#print axioms BarryKevrekidis.Spectral.symmetric_bilinear_swap\n#print axioms BarryKevrekidis.Spectral.quadratic_shift_eigenmode\n#print axioms BarryKevrekidis.Spectral.gap_transfer_hyperplane\n' | lake env lean --stdin | tee gap-transfer-axioms.txt
           python3 - <<'PY'

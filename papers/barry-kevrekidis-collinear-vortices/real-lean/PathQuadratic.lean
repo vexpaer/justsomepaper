@@ -22,7 +22,7 @@ theorem path_incidence_transpose_surj_zero_sum {n : ℕ}
     have he : (∑ i : Fin (n+1), f i.val)=∑ i, v i := by
       apply Finset.sum_congr rfl
       intro i _
-      simp [f,i.isLt]
+      simp only [f,dif_pos i.isLt]
     rw [he,hv,neg_zero]
   refine ⟨z,?_⟩
   funext j
@@ -35,7 +35,9 @@ theorem path_incidence_transpose_surj_zero_sum {n : ℕ}
   rw [path_prefix_divergence F h0 hn j]
   unfold F
   rw [Finset.sum_range_succ]
-  simp [f,j.isLt]
+  have hf : f j.val=v j := by simp only [f,dif_pos j.isLt]
+  rw [hf]
+  ring
 
 /-- The genuine edge Gram matrix has quadratic gap two, using the
 strictly increasing squared-radius equilibrium mode. -/
@@ -74,12 +76,13 @@ theorem path_edge_gram_quadratic_gap {n : ℕ} (c : Fin n → ℝ)
   change 2*(z ⬝ᵥ z) ≤ z ⬝ᵥ (B *ᵥ z)
   unfold dotProduct
   change 2*(∑ i, z i*z i) ≤ ∑ i, z i*(∑ j, B i j*z j)
-  simp_rw [← pow_two,Finset.mul_sum]
+  simp only [← pow_two]
   calc
     _ ≤ ∑ i, ∑ j, B i j*z i*z j := h
     _ = _ := by
       apply Finset.sum_congr rfl
       intro i _
+      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro j _
       ring

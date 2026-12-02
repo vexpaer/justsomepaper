@@ -50,10 +50,11 @@ theorem oddGraphCompression_symm {m : ℕ} (x : Fin (m+1+m) → ℝ)
     oddGraphCompression x i j=oddGraphCompression x j i := by
   have hcross : residueGraphWeight x (oddUpperIndex i) (oddUpperIndex j).rev=
       residueGraphWeight x (oddUpperIndex j) (oddUpperIndex i).rev := by
-    rw [residueGraphWeight_symm x (oddUpperIndex i),
-      ← residueGraphWeight_reflect x hs (oddUpperIndex j) (oddUpperIndex i).rev,
-      Fin.rev_rev, residueGraphWeight_symm x (oddUpperIndex j).rev]
-    simp
+    calc
+      _ = residueGraphWeight x (oddUpperIndex j).rev (oddUpperIndex i) :=
+        residueGraphWeight_symm x _ _
+      _ = _ := by simpa using residueGraphWeight_reflect x hs
+        (oddUpperIndex j) (oddUpperIndex i).rev
   -- The same equality is also obtained by reflecting the transposed edge.
   unfold oddGraphCompression
   simp only [Matrix.sub_apply,Matrix.of_apply]
@@ -88,7 +89,7 @@ theorem oddGraph_direct_gt_cross {m : ℕ} (x : Fin (m+1+m) → ℝ)
     simpa using hs (oddUpperIndex i).rev
   have hsign' : (-1:ℝ)^(j.val+i.val)= -1 := by simpa [Nat.add_comm] using hsign
   unfold residueGraphWeight
-  rw [odd_upper_cross_charge,odd_upper_charge,if_pos hsign',if_pos hsign',
+  simp only [odd_upper_cross_charge,odd_upper_charge,hsign',ite_true,
     physicalResidue_reflect x hs,hr]
   change physicalResidue x (oddUpperIndex j)*physicalResidue x (oddUpperIndex i)/(-q-p)^4 <
     physicalResidue x (oddUpperIndex j)*physicalResidue x (oddUpperIndex i)/(q-p)^4

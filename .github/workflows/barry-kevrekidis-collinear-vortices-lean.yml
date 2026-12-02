@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build EvenGraphGap; then
+          printf 'import EvenGraphGap\n#print axioms BarryKevrekidis.Spectral.even_reflected_sum\n#print axioms BarryKevrekidis.Spectral.adjacent_double_sum_lower\n#print axioms BarryKevrekidis.Spectral.even_graph_adjacent_energy\n#print axioms BarryKevrekidis.Spectral.actual_upper_adjacent_graph_weight\n#print axioms BarryKevrekidis.Spectral.actual_even_reflection_gap\n' | lake env lean --stdin | tee even-graph-gap-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('even-graph-gap-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["even_reflected_sum","adjacent_double_sum_lower","even_graph_adjacent_energy","actual_upper_adjacent_graph_weight","actual_even_reflection_gap"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("EVEN GRAPH GAP AXIOM AUDIT PASSED: 5 declarations")
+          PY
+          else
+            echo "FAILED MODULE: EvenGraphGap"
+            failed=1
+          fi
           if lake build PathQuadratic; then
           printf 'import PathQuadratic\n#print axioms BarryKevrekidis.Spectral.path_incidence_transpose_surj_zero_sum\n#print axioms BarryKevrekidis.Spectral.path_edge_gram_quadratic_gap\n#print axioms BarryKevrekidis.Spectral.path_quadratic_gap_of_mode\n#print axioms BarryKevrekidis.Spectral.actual_path_quadratic_gap\n#print axioms BarryKevrekidis.Spectral.path_quadratic_edges\n' | lake env lean --stdin | tee path-quadratic-axioms.txt
           python3 - <<'PY'

@@ -60,14 +60,14 @@ theorem even_graph_adjacent_energy {n : ℕ}
       (∑ j, F i.rev j)=∑ j, F i j := by
     calc
       _ = ∑ j, F i.rev j.rev :=
-        (Equiv.sum_comp Fin.revPerm (fun j => F i.rev j)).symm
+        (Equiv.sum_comp Fin.revPerm (fun j : Fin ((n+1)+(n+1)) => F i.rev j)).symm
       _ = _ := by simp_rw [href]
   have hfull := even_reflected_sum (fun i => ∑ j, F i j) hrow
   have hcmp : (∑ i : Fin (n+1), ∑ j : Fin (n+1), U i j) ≤
       ∑ i : Fin (n+1), ∑ j, F (upperIndex i) j := by
     apply Finset.sum_le_sum
     intro i _
-    rw [Fin.sum_univ_add]
+    rw [Fin.sum_univ_add (fun j : Fin ((n+1)+(n+1)) => F (upperIndex i) j)]
     change (∑ j : Fin (n+1), F (upperIndex i) (upperIndex j)) ≤
       (∑ j : Fin (n+1), F (upperIndex i) (Fin.castAdd (n+1) j))+
       ∑ j : Fin (n+1), F (upperIndex i) (upperIndex j)
@@ -99,8 +99,11 @@ theorem actual_upper_adjacent_graph_weight {n : ℕ}
     physicalResidue_even_eq_rational x hx.1 hs]
   unfold adjacentResidueWeight
   rw [show i.castSucc.val=i.val from rfl,show i.succ.val=i.val+1 from rfl]
-  rw [naturalRadius_apply x i.castSucc,naturalRadius_apply x i.succ]
-  rfl
+  have h1 := naturalRadius_apply x i.castSucc
+  have h2 := naturalRadius_apply x i.succ
+  change naturalRadius x i.val = x (upperIndex i.castSucc) at h1
+  change naturalRadius x (i.val+1) = x (upperIndex i.succ) at h2
+  rw [h1,h2]
 
 /-- The physical even-reflection subspace has strict gap above one
 at every even equilibrium, using the verified uniform cut bound. -/

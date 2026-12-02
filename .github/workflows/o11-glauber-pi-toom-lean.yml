@@ -33,7 +33,13 @@ jobs:
           lake env lean O11.lean | tee lean-axioms.txt
       - name: Reject unfinished proofs and custom axioms
         run: |
-          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' O11.lean; then
+          set -euo pipefail
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]' O11.lean; then
+            echo "Custom axiom or opaque declaration found."
+            exit 1
+          fi
+          if grep -q 'sorryAx' lean-axioms.txt; then
+            echo "Lean output contains sorryAx."
             exit 1
           fi
           echo "No sorry/admit/custom axiom/opaque declarations."

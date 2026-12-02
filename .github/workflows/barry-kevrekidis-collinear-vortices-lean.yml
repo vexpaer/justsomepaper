@@ -57,6 +57,26 @@ jobs:
           print(f"STAGED AXIOM AUDIT PASSED: {len(names)} declarations through CutSeries")
           PY
           failed=0
+          if lake build CartesianLinearization; then
+          printf 'import CartesianLinearization\n#print axioms BarryKevrekidis.Spectral.cartesian_pair_line_deriv\n#print axioms BarryKevrekidis.Spectral.cartesian_pair_coordinate_deriv\n#print axioms BarryKevrekidis.Spectral.physical_charge_hessian_action\n#print axioms BarryKevrekidis.Spectral.cartesian_line_derivative\n' | lake env lean --stdin | tee cartesian-linearization-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          audit = Path('cartesian-linearization-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ["cartesian_pair_line_deriv","cartesian_pair_coordinate_deriv","physical_charge_hessian_action","cartesian_line_derivative"]:
+              full = 'BarryKevrekidis.Spectral.' + name
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", audit)
+              assert m or f"'{full}' does not depend on any axioms" in audit, f'Missing audit for {full}'
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (full, actual - allowed)
+          print("CARTESIAN LINEARIZATION AXIOM AUDIT PASSED: 4 declarations")
+          PY
+          else
+            echo "FAILED MODULE: CartesianLinearization"
+            failed=1
+          fi
           if lake build Conjecture46; then
           printf 'import Conjecture46\n#print axioms BarryKevrekidis.Spectral.reflectionEvenPart_parity\n#print axioms BarryKevrekidis.Spectral.reflectionOddPart_parity\n#print axioms BarryKevrekidis.Spectral.reflection_parts_sum\n#print axioms BarryKevrekidis.Spectral.reflection_dot_orthogonal\n#print axioms BarryKevrekidis.Spectral.physicalHessian_action_reflect\n#print axioms BarryKevrekidis.Spectral.full_hessian_gap_of_reflection\n#print axioms BarryKevrekidis.Spectral.physicalHessian_evenN_gap\n#print axioms BarryKevrekidis.Spectral.physicalHessian_oddN_gap\n#print axioms BarryKevrekidis.Spectral.physicalHessian_allN_gap\n#print axioms BarryKevrekidis.Spectral.conjecture46_proved\n' | lake env lean --stdin | tee conjecture46-axioms.txt
           python3 - <<'PY'

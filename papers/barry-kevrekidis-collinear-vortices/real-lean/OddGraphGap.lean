@@ -209,7 +209,7 @@ theorem odd_graph_reflection_bound {m : ℕ} (x v : Fin (m+1+m) → ℝ)
 
 theorem fin_adjacent_constant {n : ℕ} (f : Fin (n+1) → ℝ)
     (h : ∀ i j, j.val=i.val+1 → f i=f j) (i : Fin (n+1)) : f i=f 0 := by
-  apply Fin.strong_induction_on i
+  refine Fin.strong_induction_on (motive := fun k => f k = f 0) ?_ i
   intro k ih
   by_cases hz : k.val=0
   · rw [show k=0 from Fin.ext hz]

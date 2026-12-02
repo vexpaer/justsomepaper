@@ -1,0 +1,57 @@
+name: Diko–Mazák circulant ECD — Lean CI
+on:
+  push:
+    branches: [main]
+    paths: ['papers/diko-mazak-circulant-ecd/**', '.github/workflows/diko-mazak-circulant-ecd-lean.yml']
+  pull_request:
+    paths: ['papers/diko-mazak-circulant-ecd/**', '.github/workflows/diko-mazak-circulant-ecd-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: papers/diko-mazak-circulant-ecd
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit Lean
+        run: |
+          lake build
+          printf 'import CirculantECD\n#print axioms CirculantECD.circulant4_ecd_index_eq_3\n#print axioms CirculantECD.circulant4r_corollary24_strengthened\n' > Audit.lean
+          lake env lean Audit.lean | tee lean-axioms.txt
+          if grep -E 'sorryAx|native_decide' lean-axioms.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: circulant-ecd-axioms
+          path: papers/diko-mazak-circulant-ecd/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare PDF and Lean archive
+        working-directory: papers/diko-mazak-circulant-ecd
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended zip
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          zip -r CirculantECD_Lean4.zip CirculantECD CirculantECD.lean lakefile.toml lean-toolchain README.md verify_circulant_ecd.py paper.tex paper.pdf
+      - name: Publish release if absent
+        working-directory: papers/diko-mazak-circulant-ecd
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view diko-mazak-circulant-ecd-v1.0.0 >/dev/null 2>&1; then
+            gh release create diko-mazak-circulant-ecd-v1.0.0 paper.pdf paper.tex CirculantECD_Lean4.zip verify_circulant_ecd.py --target "$GITHUB_SHA" --title "Diko–Mazák circulant ECD v1.0.0" --notes "Complete r=1 case of Conjecture 5; higher-degree extension under pairing hypotheses. Mathematical priority provisional; Lean CI passed. PDF and ZIP rebuilt from source."
+          fi

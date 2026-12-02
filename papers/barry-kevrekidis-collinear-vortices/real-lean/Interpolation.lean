@@ -162,10 +162,13 @@ theorem penalty_reciprocal (r : ℝ) (hr : 0 < r) :
       have hnot : ¬ 1 ≤ 1/r := by
         have h' : 1/r < 1 := (div_lt_iff₀ hr).2 (by linarith)
         exact not_le_of_gt h'
-      simp [rightPenalty,h,hnot]
+      unfold rightPenalty
+      rw [if_pos h, if_neg hnot, add_zero]
   · have hlt : r < 1 := lt_of_not_ge h
     have h' : 1 ≤ 1/r := (le_div_iff₀ hr).2 (by linarith)
-    simp [rightPenalty,h,h',ratioPenalty]
+    unfold rightPenalty
+    rw [if_neg h, if_pos h', zero_add]
+    unfold ratioPenalty
     field_simp [hr.ne']
     <;> ring
 

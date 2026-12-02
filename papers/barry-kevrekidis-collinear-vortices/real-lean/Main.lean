@@ -59,12 +59,24 @@ theorem actual_hinge_nonneg {n : ℕ} (x y : Fin n → ℝ) (hy : StrictMono y) 
       ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n,
       if i < j then (-1:ℝ)^(i+j+1)*(1/(extend y j-extend y i))*
         Cuts.posDiff (extend x i-t*extend y i) (extend x j-t*extend y j) else 0 := by
-    rw [← Fin.sum_univ_eq_sum_range]
+    let K : ℕ → ℕ → ℝ := fun i j =>
+      if i < j then (-1:ℝ)^(i+j+1)*(1/(extend y j-extend y i))*
+        Cuts.posDiff (extend x i-t*extend y i) (extend x j-t*extend y j) else 0
+    have hconv : (∑ i : Fin n, ∑ j : Fin n, K i.val j.val) =
+        ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, K i j := by
+      calc
+        _ = ∑ i : Fin n, ∑ j ∈ Finset.range n, K i.val j := by
+          apply Finset.sum_congr rfl
+          intro i _
+          exact Fin.sum_univ_eq_sum_range (K i.val) n
+        _ = _ := Fin.sum_univ_eq_sum_range (fun i => ∑ j ∈ Finset.range n, K i j) n
+    change _ = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, K i j
+    rw [← hconv]
     apply Finset.sum_congr rfl
     intro i _
-    rw [← Fin.sum_univ_eq_sum_range]
     apply Finset.sum_congr rfl
     intro j _
+    unfold K
     by_cases hij : i < j
     · have hval : i.val < j.val := hij
       simp only [signedWeight,ratio,Prod.fst,Prod.snd,hij,hval,if_true,extend_apply]

@@ -1,0 +1,41 @@
+name: Blidia b-chromatic extremal classification Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/blidia-bchromatic-conjecture44/**'
+      - '.github/workflows/blidia-bchromatic-conjecture44-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: papers/blidia-bchromatic-conjecture44
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack original source
+        run: unzip -q BlidiaBChromatic_Lean4_v4.36.0.zip -d source
+      - name: Install Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit main theorems
+        run: |
+          set -o pipefail
+          cd source
+          lake build
+          printf 'import BlidiaBChromatic\n#print axioms BlidiaBChromatic.SimpleGraph.disproof_conjecture_4_4\n#print axioms BlidiaBChromatic.SimpleGraph.no_extremal_graph_ge_6\n#print axioms BlidiaBChromatic.SimpleGraph.extremal_implies_order_4_or_5\n#print axioms BlidiaBChromatic.SimpleGraph.H6_theorem_4_1_equality\n' > Audit.lean
+          lake env lean Audit.lean | tee audit.log
+          if grep -Eq 'sorryAx|nativeDecide|ofReduceBool' audit.log; then exit 1; fi
+      - name: Python classification verification
+        run: python3 source/verify.py
+      - name: Publish release after verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'blidia-bchromatic-conjecture44-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'blidia-bchromatic-conjecture44-v1.0.0' --target "$GITHUB_SHA" --title 'Blidia b-chromatic extremal classification v1.0.0' --notes 'Provisional first complete classification, not first disproof (ProbXiv 2026-08-17). Lean verifies counterexamples and all-order exclusion; Python verifies 12 small-order classes. CI passed.' manuscript.pdf BlidiaBChromatic_Lean4_v4.36.0.zip
+          fi

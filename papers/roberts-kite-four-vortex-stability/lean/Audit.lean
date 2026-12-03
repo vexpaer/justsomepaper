@@ -1,3 +1,5 @@
+import C1LocalFlow
+import C1ConeEscape
 import C1SectionGeometry
 import KiteDynamics
 import C1Curve
@@ -133,3 +135,9 @@ import C1Global
 #print axioms KiteDynamics.c1_lifts_local_trajectory
 #print axioms KiteDynamics.c1_section_local_unique
 #print axioms KiteDynamics.c1_local_solution_realized
+#print axioms KiteDynamics.flow_time_hasFDerivAt_zero
+#print axioms KiteDynamics.local_flow_time_exp
+#print axioms KiteDynamics.c1_local_flow_time_exp
+#print axioms KiteDynamics.unstable_cone_step
+#print axioms KiteDynamics.unstable_cone_orbit_escape
+#print axioms KiteDynamics.unstable_of_block_fderiv

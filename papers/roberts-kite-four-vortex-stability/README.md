@@ -46,6 +46,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1SectionGeometry.lean](lean/C1SectionGeometry.lean) constructs the positive-width physical configuration for each sufficiently small reduced displacement, keeping exactly the reference impulse. It proves smoothness of the actual velocity and the reduced section field, identifies all sixteen entries of the Fréchet derivative with the certified physical matrix, and uses local ODE existence and uniqueness to realize every sufficiently small reduced solution germ as the shape of a collision-free physical trajectory. The nonlinear orbital stability classification is not yet formalized.
 
+[FlowLinearApprox.lean](lean/FlowLinearApprox.lean) uses a uniform local Picard–Lindelöf flow and a Grönwall estimate to prove that its fixed-time map has derivative `exp(TA)` at an equilibrium, where `A` is the field derivative. [C1LocalFlow.lean](lean/C1LocalFlow.lean) specializes this to the exact vortex section. [C1ConeEscape.lean](lean/C1ConeEscape.lean) proves that a nonlinear fixed-point map with a separated expanding block has arbitrarily small initial points whose actual iterates leave a fixed neighborhood. The required spectral splitting and finite-time lifting of such escaping iterates to physical trajectories are not yet supplied by these files.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

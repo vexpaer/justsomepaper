@@ -1,5 +1,5 @@
 name = "KiteDynamics"
-defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative", "VortexGauge", "VortexFrame", "C1GaugeMatrix", "C1PhysicalSpectrum", "C1PhysicalHopf", "C1GlobalCore", "C1CoveredParts", "C1Global", "C1Reciprocal", "C1ReciprocalMatrix", "C1ReciprocalSigns", "C1QuarticInstability", "C1ReciprocalParts", "C1FarInstability", "VortexTransport", "C1Trajectory", "C1SectionGeometry"]
+defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative", "VortexGauge", "VortexFrame", "C1GaugeMatrix", "C1PhysicalSpectrum", "C1PhysicalHopf", "C1GlobalCore", "C1CoveredParts", "C1Global", "C1Reciprocal", "C1ReciprocalMatrix", "C1ReciprocalSigns", "C1QuarticInstability", "C1ReciprocalParts", "C1FarInstability", "VortexTransport", "C1Trajectory", "C1SectionGeometry", "FlowLinearApprox", "C1LocalFlow", "C1ConeEscape"]
 
 [[lean_lib]]
 name = "KiteDynamics"
@@ -74,3 +74,12 @@ name = "C1Trajectory"
 
 [[lean_lib]]
 name = "C1SectionGeometry"
+
+[[lean_lib]]
+name = "FlowLinearApprox"
+
+[[lean_lib]]
+name = "C1LocalFlow"
+
+[[lean_lib]]
+name = "C1ConeEscape"

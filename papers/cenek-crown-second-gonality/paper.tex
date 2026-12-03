@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Second Gonality of Crown Graphs}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact second gonality $\operatorname{gon}_2(\operatorname{Cr}_{2n})$ of every connected crown graph $\operatorname{Cr}_{2n} = K_{n,n} - M$ ($n \ge 3$), completely resolving the conjecture of Cenek, Ferguson, Gebre, Marcussen, Meintjes, Morrison, Ostermeyer, and Ramakrishna (\emph{Australasian Journal of Combinatorics}, Vol.~96(3) (2026), pp.~395--411; \texttt{arXiv:2206.06907}). Specifically, while $\alpha_2(\operatorname{Cr}_{2n}) = 2$ for every $n \ge 3$, we prove that
+\[
+\operatorname{gon}_2(\operatorname{Cr}_{2n}) =
+\begin{cases}
+3 & \text{if } n = 3 \quad (\operatorname{Cr}_6 \cong C_6,\ \text{strictly below } 2n-2 = 4), \\
+2n - 2 & \text{if } n \ge 4.
+\end{cases}
+\]
+Thus the conjecture $\operatorname{gon}_2(\operatorname{Cr}_{2n}) = |V(\operatorname{Cr}_{2n})| - \alpha_2(\operatorname{Cr}_{2n}) = 2n - 2$ holds for every $n \ge 4$ (all girth-$4$ crown graphs), with a unique boundary exception at $n = 3$ ($\operatorname{Cr}_6 \cong C_6$, which has girth $6$ and genus $1$). Our proof is completely self-contained and elementary: for $n \ge 4$, we establish a quadratic-potential reduction $\Phi(D) = \sum_v D(v)^2$ directly from first principles of chip-firing (avoiding external citations to $q$-reduced divisors or Dhar's burning algorithm) and combine it with a maximum-level firing obstruction $U_{\max}$ and an exact cut-size lower bound on $\operatorname{Cr}_{2n}$. The entire classification has been formally verified end-to-end in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib, 2,164 lines, 0 \texttt{sorry}, standard kernel axioms only), alongside an independent zero-dependency Python~3 verifier.
+\end{abstract}
+
+\section{Introduction}
+
+In Baker--Norine divisor theory on a finite simple connected graph $G = (V, E)$, a \emph{divisor} is an integer-valued function $D : V \to \mathbb{Z}$, its \emph{degree} is $\deg(D) = \sum_{v \in V} D(v)$, and $D$ is \emph{effective} ($D \ge 0$) if $D(v) \ge 0$ for all $v \in V$. Two divisors $D_1, D_2$ are \emph{linearly equivalent} ($D_1 \sim D_2$) if there exists a firing script $\sigma : V \to \mathbb{Z}$ such that $D_2 = D_1 - L\sigma$, where $(L\sigma)(v) = \sum_{w \sim v} (\sigma(v) - \sigma(w))$ is the graph Laplacian. A divisor $D$ has \emph{rank at least $r$} ($r(D) \ge r$) if for every effective divisor $E$ of degree $r$, $D - E$ is linearly equivalent to an effective divisor. The \emph{$r$-th gonality} of $G$ is
+\[
+\operatorname{gon}_r(G) = \min\{\deg(D) : D \in \operatorname{Div}(G),\ r(D) \ge r\}.
+\]
+
+Let $\alpha_r(G)$ denote the $r$-th independence number of $G$, i.e., the maximum cardinality of a vertex subset $S \subseteq V$ whose elements are pairwise at graph distance strictly greater than $r$. Cenek et al.~\cite{Cenek2026} proved (Theorem~1.2) that if $\delta(G) \ge r$ and $\operatorname{girth}(G) > r + 1$, then
+\[
+\operatorname{gon}_r(G) \le |V(G)| - \alpha_r(G).
+\]
+To exhibit a family where this bound is sharp for $r = 2$, Cenek et al.~\cite[Section~3, p.~403]{Cenek2026} considered the \emph{crown graph} $\operatorname{Cr}_{2n}$, obtained from $K_{n,n}$ with bipartition $A = \{u_0, \dots, u_{n-1}\}$, $B = \{v_0, \dots, v_{n-1}\}$ by removing the perfect matching $\{u_i v_i : 0 \le i < n\}$. For $n \ge 3$, $\operatorname{Cr}_{2n}$ is connected, $(n-1)$-regular, and satisfies $\alpha_2(\operatorname{Cr}_{2n}) = 2$ (each vertex has a unique vertex at distance $> 2$, namely its matched partner), so $|V(\operatorname{Cr}_{2n})| - \alpha_2(\operatorname{Cr}_{2n}) = 2n - 2$. Cenek et al.\ proved $\operatorname{gon}_2(\operatorname{Cr}_{10}) = 8$ (Theorem~3.3) and posed the following conjecture:
+
+\medskip
+\noindent\textbf{Conjecture (Cenek et al., 2026, p.~403).} \emph{The second gonality of an arbitrary crown graph $\operatorname{Cr}_{2n}$ is equal to the upper bound $|V(\operatorname{Cr}_{2n})| - \alpha_2(\operatorname{Cr}_{2n}) = 2n - 2$.}
+\medskip
+
+Our main theorem completely resolves this conjecture for all connected crown graphs ($n \ge 3$).
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 3$, $\alpha_2(\operatorname{Cr}_{2n}) = 2$, and
+\[
+\operatorname{gon}_2(\operatorname{Cr}_{2n}) =
+\begin{cases}
+3 & \text{if } n = 3, \\
+2n - 2 & \text{if } n \ge 4.
+\end{cases}
+\]
+In particular, $\operatorname{gon}_2(\operatorname{Cr}_{2n}) = |V(\operatorname{Cr}_{2n})| - \alpha_2(\operatorname{Cr}_{2n})$ holds for all $n \ge 4$, while $n = 3$ ($\operatorname{Cr}_6 \cong C_6$) is the unique boundary exception among connected crown graphs.
+\end{theorem}
+
+\section{Upper Bound for All $n \ge 3$}
+
+\begin{proposition}\label{prop:upper}
+For every $n \ge 3$, the divisor $D^*$ of degree $2n - 2$ defined by $D^*(u_0) = D^*(v_0) = 0$ and $D^*(w) = 1$ for all $w \notin \{u_0, v_0\}$ satisfies $r(D^*) \ge 2$. Consequently, $\operatorname{gon}_2(\operatorname{Cr}_{2n}) \le 2n - 2$.
+\end{proposition}
+
+\begin{proof}
+Let $E = \delta_x + \delta_y$ be any effective divisor of degree $2$. For any vertex $a$, firing $\sigma = -\delta_a$ (equivalently firing the subset $V \setminus \{a\}$) adds $n - 1$ chips to $a$, subtracts $1$ chip from each neighbor of $a$, and leaves non-neighbors unchanged. We resolve $D^* - E$ in one step by case analysis on $(x, y)$:
+\begin{enumerate}
+\item $x \ne y$ and $x, y \notin \{u_0, v_0\}$: take $\sigma = 0$; $D^* - E \ge 0$ immediately.
+\item $x, y \in \{u_0, v_0\}$: take $\sigma = -\delta_{u_0} - \delta_{v_0}$. Both $u_0$ and $v_0$ gain $n - 1 \ge 2$ chips (they are non-adjacent), while every $w \notin \{u_0, v_0\}$ is adjacent to exactly one of $\{u_0, v_0\}$ and loses $1$ chip, leaving $D^*(w) - 1 = 0$.
+\item $x = y \notin \{u_0, v_0\}$: let $o_0 \in \{u_0, v_0\}$ be the zero-chip vertex on the opposite side from $x$ (so $x \sim o_0$), and take $\sigma = -\delta_x - \delta_{o_0}$. Then $x$ gains $n - 2$ chips (final value $1 - 2 + n - 2 = n - 3 \ge 0$), $o_0$ gains $n - 2 \ge 1$, the other zero-chip vertex is adjacent to neither $x$ nor $o_0$ (final value $0$), and every other vertex is adjacent to at most one of $\{x, o_0\}$ (since they lie on opposite sides), losing at most $1$ chip.
+\item Exactly one of $x, y$ (say $z_0$) lies in $\{u_0, v_0\}$ and the other ($w$) lies outside $\{u_0, v_0\}$:
+  \begin{itemize}
+  \item If $z_0$ and $w$ lie on the same side, take $\sigma = -\delta_{z_0}$: $z_0$ gains $n - 1 \ge 2$, $w$ and the other zero-chip vertex are non-adjacent to $z_0$ and lose $0$, and every other vertex loses at most $1$.
+  \item If $z_0$ and $w$ lie on opposite sides (so $z_0 \sim w$), take $\sigma = -\delta_{z_0} - \delta_w$: $z_0$ gains $n - 2$ (final value $n - 3 \ge 0$), $w$ gains $n - 2$ (final value $n - 2 \ge 1$), the other zero-chip vertex is adjacent to neither $z_0$ nor $w$, and every remaining vertex is adjacent to at most one of $\{z_0, w\}$. \qedhere
+  \end{itemize}
+\end{enumerate}
+\end{proof}
+
+\section{Quadratic-Potential Reduction and Firing Obstruction}
+
+Rather than appealing to external $q$-reduced divisor theory, we obtain the exact chip-spreading property needed for $\operatorname{Cr}_{2n}$ ($n \ge 4$) directly by minimizing the quadratic potential $\Phi(D) = \sum_{v \in V} D(v)^2$.
+
+\begin{lemma}[Quadratic-Potential Reduction]\label{lem:phi}
+Let $n \ge 4$, and let $D_0$ be an effective divisor of degree $2n - 3$ on $\operatorname{Cr}_{2n}$. Let $D \sim D_0$ be an effective divisor minimizing $\Phi(D) = \sum_{v \in V} D(v)^2$. Then:
+\begin{enumerate}
+\item $D(v) \le n - 2$ for every $v \in V$, and
+\item no adjacent pair $u \sim v$ satisfies $D(u) = n - 2$ and $D(v) = n - 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $d = n - 1 \ge 3$, so $\deg(D) = 2d - 1$.
+
+For~(1), suppose $D(v) \ge d$ for some $v \in V$. Firing $\{v\}$ produces an effective divisor $D' \sim D$ with $D'(v) = D(v) - d$, $D'(w) = D(w) + 1$ for $w \sim v$, and $D'(w) = D(w)$ otherwise. Since $\sum_{w \sim v} D(w) \le \deg(D) - D(v) = 2d - 1 - D(v)$,
+\begin{align*}
+\Phi(D') - \Phi(D) &= \bigl(d^2 - 2d D(v)\bigr) + \sum_{w \sim v} \bigl(2 D(w) + 1\bigr) \\
+&\le d^2 - 2d D(v) + 2\bigl(2d - 1 - D(v)\bigr) + d \\
+&= d^2 + 5d - 2 - (2d + 2) D(v) \\
+&\le d^2 + 5d - 2 - (2d^2 + 2d) = -d^2 + 3d - 2 = -(d - 1)(d - 2) < 0,
+\end{align*}
+contradicting the $\Phi$-minimality of $D$.
+
+For~(2), suppose $u \sim v$ with $D(u) = D(v) = d - 1$. Firing $\{u, v\}$ produces an effective divisor $D' \sim D$ with $D'(u) = D'(v) = 0$. Since $u$ and $v$ lie on opposite sides of the bipartition, every $w \notin \{u, v\}$ is adjacent to at most one of $\{u, v\}$; exactly $2(d - 1)$ such vertices gain $1$ chip, and the remaining vertices are unchanged. Moreover, $\sum_{w \notin \{u, v\}} D(w) = (2d - 1) - 2(d - 1) = 1$. Hence
+\[
+\Phi(D') - \Phi(D) \le -2(d - 1)^2 + 2\sum_{w \notin \{u, v\}} D(w) + 2(d - 1) = -2(d - 1)^2 + 2d = -2d^2 + 6d - 2 < 0
+\]
+for all $d \ge 3$, again contradicting the $\Phi$-minimality of $D$.
+\end{proof}
+
+\begin{lemma}[Maximum-Level Firing Obstruction]\label{lem:umax}
+Let $D, E, D'$ be divisors on a finite graph $G$ with $D' \ge 0$ and $D' = D - E - L\sigma$. Setting $M = \max_{v \in V} \sigma(v)$ and $U = \{v \in V : \sigma(v) = M\}$, we have $U \ne \emptyset$, and:
+\begin{enumerate}
+\item for every $v \in U$, $e(v, V \setminus U) \le (D - E)(v)$;
+\item every $x \in V$ with $(D - E)(x) < 0$ satisfies $x \notin U$;
+\item $e(U, V \setminus U) \le \sum_{v \in U} (D - E)(v)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every $v \in U$ and $w \sim v$, we have $\sigma(v) - \sigma(w) = 0$ if $w \in U$ and $\sigma(v) - \sigma(w) \ge 1$ if $w \notin U$. Hence $(L\sigma)(v) \ge e(v, V \setminus U)$. Since $D'(v) = (D - E)(v) - (L\sigma)(v) \ge 0$, (1) follows immediately; (2) follows from $e(x, V \setminus U) \ge 0$, and (3) follows by summing~(1) over $v \in U$.
+\end{proof}
+
+\section{Lower Bound for $n \ge 5$}
+
+\begin{lemma}[Exact Cut Formula and Universal Cut Lower Bound]\label{lem:cut}
+For any subset $U \subseteq V(\operatorname{Cr}_{2n})$ with $a = |U \cap A|$, $b = |U \cap B|$, and $p = |\{i : u_i, v_i \in U\}|$,
+\begin{equation}\label{eq:cut-exact}
+e(U, V \setminus U) = (n - 1)(a + b) - 2ab + 2p.
+\end{equation}
+In particular, for every $n \ge 5$ and every subset $U \subseteq V(\operatorname{Cr}_{2n})$ with $3 \le |U| \le 2n - 3$,
+\begin{equation}\label{eq:cut-bound}
+e(U, V \setminus U) \ge 2n - 2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every vertex in $U$ has degree $n - 1$, and the number of edges inside $U$ is $ab - p$, giving~\eqref{eq:cut-exact}. By complement symmetry $e(U, V \setminus U) = e(V \setminus U, U)$, to prove~\eqref{eq:cut-bound} we may assume $3 \le u := a + b \le n$. Since $p \ge 0$, it suffices to show $(n - 1)u - 2ab \ge 2n - 2$.
+\begin{itemize}
+\item For $u = 3$: $ab \le 2$, so $(n-1)u - 2ab \ge 3n - 7 \ge 2n - 2$ ($n \ge 5$).
+\item For $u = 4$: $ab \le 4$, so $(n-1)u - 2ab \ge 4n - 12 \ge 2n - 2$ ($n \ge 5$).
+\item For $u = 5$: $ab \le 6$, so $(n-1)u - 2ab \ge 5n - 17 \ge 2n - 2$ ($n \ge 5$).
+\item For $6 \le u \le n$: we have the identity
+\[
+2\bigl((n-1)u - 2ab\bigr) = (n - 8)u + 6n + (u - 6)(n - u) + (a - b)^2.
+\]
+For $n = 6$ ($u = 6$) and $n = 7$ ($u \in \{6, 7\}$) the right-hand side is at least $24 > 20 = 4n-4$ and $35 > 24 = 4n-4$, respectively; for $n \ge 8$, all four terms are nonnegative and $6n > 4n - 4$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}\label{prop:lower-ge5}
+For every $n \ge 5$, $\operatorname{gon}_2(\operatorname{Cr}_{2n}) \ge 2n - 2$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that some divisor $D_0$ of degree $2n - 3$ satisfies $r(D_0) \ge 2$ (by monotonicity of rank under adding chips, it suffices to rule out degree $2n - 3$). Since $r(D_0) \ge 2$, $D_0$ is linearly equivalent to an effective divisor, and by Lemma~\ref{lem:phi} to a $\Phi$-minimal effective divisor $D$ of degree $2n - 3$ satisfying $D(v) \le n - 2$ for all $v$ and no adjacent pair with $D(u) = D(v) = n - 2$.
+
+Since $\deg(D) = 2n - 3$ on $2n$ vertices, at least $3$ vertices have $0$ chips. By the pigeonhole principle, some partite set contains two distinct zero-chip vertices $x_1, x_2$ (necessarily non-adjacent). Set $E = \delta_{x_1} + \delta_{x_2}$. Since $r(D) \ge 2$, $D - E \sim D'$ for some $D' \ge 0$. Let $U \ne \emptyset$ be the maximum-level firing set from Lemma~\ref{lem:umax}. Then $x_1, x_2 \notin U$ (so $1 \le |U| \le 2n - 2$) and $e(U, V \setminus U) \le \sum_{v \in U} (D - E)(v) \le \deg(D) = 2n - 3$. We examine all possible sizes of $U$:
+\begin{itemize}
+\item $|U| = 1$, say $U = \{v\}$: then $n - 1 = e(v, V \setminus \{v\}) \le D(v) \le n - 2$, contradiction.
+\item $|U| = 2$, say $U = \{v_1, v_2\}$: if $v_1 \not\sim v_2$, then $e(U, V \setminus U) = 2n - 2 > 2n - 3$; if $v_1 \sim v_2$, then $D(v_i) \ge e(v_i, V \setminus U) = n - 2$ for $i = 1, 2$, contradicting Lemma~\ref{lem:phi}(2).
+\item $3 \le |U| \le 2n - 3$: Lemma~\ref{lem:cut} gives $e(U, V \setminus U) \ge 2n - 2 > 2n - 3$, contradiction.
+\item $|U| = 2n - 2$: since $x_1, x_2 \notin U$, we must have $V \setminus U = \{x_1, x_2\}$. Because $x_1 \not\sim x_2$, $e(U, V \setminus U) = \deg(x_1) + \deg(x_2) = 2n - 2 > 2n - 3$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Small Cases: $\operatorname{Cr}_6$ and $\operatorname{Cr}_8$}
+
+\begin{proposition}[Boundary Exception at $n = 3$]\label{prop:cr6}
+$\operatorname{gon}_2(\operatorname{Cr}_6) = 3 < 4 = |V(\operatorname{Cr}_6)| - \alpha_2(\operatorname{Cr}_6)$.
+\end{proposition}
+
+\begin{proof}
+Identify $\operatorname{Cr}_6$ with the $6$-cycle $0 - 1 - 2 - 3 - 4 - 5 - 0$ via $\psi(u_0) = 0$, $\psi(v_2) = 1$, $\psi(u_1) = 2$, $\psi(v_0) = 3$, $\psi(u_2) = 4$, $\psi(v_1) = 5$. For the upper bound, $D_3 = 3\delta_{u_0}$ has degree $3$ and rank $\ge 2$: every pair $(x, y)$ of vertices is resolved by an explicit firing script $\sigma \in \{0, 1, 2, 3, 4\}^6$ (verified for all $21$ unordered pairs in \texttt{CrownGonality/SmallCases.lean}).
+
+For the lower bound, suppose $r(D) \ge 2$ with $\deg(D) \le 2$. Since $D - 2\delta_{u_0} \sim D_0 \ge 0$ forces $\deg(D) \ge 2$, we must have $\deg(D) = 2$, $D_0 = 0$, and hence $D \sim 2\delta_{u_0}$. Likewise $D - 2\delta_{v_2} \sim D_1 \ge 0$ yields $D \sim 2\delta_{v_2}$. Therefore $2\delta_{v_2} - 2\delta_{u_0} = L\sigma$ for some $\sigma : V \to \mathbb{Z}$. However,
+\[
+\sum_{v \in V} \psi(v) (L\sigma)(v) = 6\bigl(\sigma(v_1) - \sigma(u_0)\bigr) \equiv 0 \pmod{6},
+\]
+whereas $\sum_{v \in V} \psi(v) (2\delta_{v_2} - 2\delta_{u_0})(v) = 2 \cdot 1 - 2 \cdot 0 = 2 \not\equiv 0 \pmod{6}$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Case $n = 4$]\label{prop:cr8}
+$\operatorname{gon}_2(\operatorname{Cr}_8) = 6 = |V(\operatorname{Cr}_8)| - \alpha_2(\operatorname{Cr}_8)$.
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:upper} gives $\operatorname{gon}_2(\operatorname{Cr}_8) \le 6$. For the lower bound, suppose $D_0$ has degree $5$ and $r(D_0) \ge 2$. By Lemma~\ref{lem:phi} (which already applies for $n = 4$, $d = 3$), $D_0$ is linearly equivalent to a $\Phi$-minimal effective divisor $D$ of degree $5$ with $D(v) \le 2$ for all $v$ and no adjacent $2$'s. There are exactly $432$ such divisors on $\operatorname{Cr}_8$, and exactly $94$ nonempty proper subsets $U \subsetneq V(\operatorname{Cr}_8)$ with $e(U, V \setminus U) \le 5$. An exhaustive kernel-verified check (\texttt{checkAllCr8\_true} in \texttt{CrownGonality/SmallCases.lean}) confirms that every one of these $432$ divisors admits a vertex $x$ with $D(x) \le 1$ such that for $E = 2\delta_x$ (which forces $x \notin U_{\max}$ and hence $U_{\max} \subsetneq V$), every one of the $94$ subsets $U$ violates Lemma~\ref{lem:umax}(1) at some vertex $v \in U$. Thus no degree-$5$ divisor on $\operatorname{Cr}_8$ has rank $\ge 2$.
+\end{proof}
+
+Combining Propositions~\ref{prop:upper}, \ref{prop:lower-ge5}, \ref{prop:cr6}, and~\ref{prop:cr8} completes the proof of Theorem~\ref{thm:main}.
+
+\section{Formal Verification in Pure Lean 4.36.0}
+
+Theorem~\ref{thm:main} (along with $\alpha_2(\operatorname{Cr}_{2n}) = 2$ for all $n \ge 3$) has been formally verified end-to-end in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies (no Mathlib). The project comprises 7 files totaling 2,164 lines:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module & Lines & Contents \\
+\midrule
+\texttt{CrownGonality/Basic.lean} & 391 & $\operatorname{Cr}_{2n}$, divisors, Laplacian, linear equivalence, rank $\ge 2$, $\operatorname{gon}_2$, $\alpha_2 = 2$ \\
+\texttt{CrownGonality/UpperBound.lean} & 369 & Degree-$2$ splitting, firing $-\delta_a$, $r(D^*) \ge 2$ for all $n \ge 3$ \\
+\texttt{CrownGonality/PhiMinimal.lean} & 251 & Quadratic potential $\Phi$, existence of $\Phi$-minimum, Lemma~\ref{lem:phi} ($n \ge 4$) \\
+\texttt{CrownGonality/CutBound.lean} & 597 & $U_{\max}$ obstruction, exact cut formula, universal cut bound, $\operatorname{gon}_2 \ge 2n - 2$ ($n \ge 5$) \\
+\texttt{CrownGonality/SmallCases.lean} & 479 & $\operatorname{gon}_2(\operatorname{Cr}_6) = 3$ (21 scripts + mod-6 invariant), $\operatorname{gon}_2(\operatorname{Cr}_8) = 6$ (432 divisors) \\
+\texttt{CrownGonality/Main.lean} & 71 & Rank monotonicity and complete classification theorems \\
+\texttt{CrownGonality.lean} & 6 & Root library import \\
+\bottomrule
+\end{tabular}
+\caption{Structure of the pure Lean~4.36.0 formalization.}
+\end{table}
+
+A clean build (\texttt{lake clean \&\& lake build}) succeeds across all 16 jobs with 0 errors and 0 warnings. Static inspection confirms 0 occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{extern}, and \texttt{\#print axioms CrownGonality.crown\_second\_gonality\_complete} reports only the three standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{9}
+\bibitem{Cenek2026}
+L.~Cenek, L.~Ferguson, E.~Gebre, C.~Marcussen, J.~Meintjes, R.~Morrison, L.~Ostermeyer, and S.~Ramakrishna,
+\emph{Bounds on higher graph gonality},
+Australasian Journal of Combinatorics \textbf{96}(3) (2026), 395--411; \texttt{arXiv:2206.06907}.
+\url{https://ajc.maths.uq.edu.au/download/96/ajc_v96_p395-411.pdf}
+\end{thebibliography}
+
+\end{document}

@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**86 research paper directories · 14 independent formalizations · 100 indexed projects**
+**87 research paper directories · 14 independent formalizations · 101 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 61 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 24 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 5 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 6 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -38,10 +38,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 512552 — Normal subgroup densities](papers/mo512552-normal-subgroup-density/) | Provisional first complete resolution: every real in [0,1] occurs as an asymptotic normal-subgroup density of an infinite residually finite group | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo512552-normal-subgroup-density-v1.0.0) | [![MO 512552](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo512552-normal-subgroup-density-lean.yml?branch=main&label=MO%20512552)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml) | 🦌 **A** |
 | [MO 343351 — finite groups of cyclicality index 3](papers/mo343351-cyclicality-index-3/) | Provisional first complete classification: every finite group with CI(G)=3 is solvable and belongs to 17 structural families (19 constructors) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo343351-cyclicality-index-3-v1.0.0) | [![MO 343351](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo343351-cyclicality-index-3-lean.yml?branch=main&label=MO%20343351)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo343351-cyclicality-index-3-lean.yml) | 🦌 **A** |
 
-### Graph theory (26)
+### Graph theory (27)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Cenek et al. — Second gonality of crown graphs](papers/cenek-crown-second-gonality/) | Provisional first complete classification: gon₂(Cr₆)=3 and gon₂(Cr₂ₙ)=2n−2 for n≥4; n=5 previously known | Release on successful CI | [![Crown gonality](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/cenek-crown-second-gonality-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/cenek-crown-second-gonality-lean.yml) | 🥚 Pending |
 | [Fischermann–Rautenbach–Volkmann 2003 — unique minimum dominating sets](papers/fischermann-umd/) | Provisional first complete general proof: exact maximum edge count for every γ ≥ 2 and n ≥ 3γ; Lean upper bound and extremal construction | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/fischermann-umd-v1.0.0) | [![Fischermann UMD](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/fischermann-umd-lean.yml?branch=main&label=Fischermann%20UMD)](https://github.com/vexpaer/justsomepaper/actions/workflows/fischermann-umd-lean.yml) | 🦌 **A** |
 | [Benakli et al. Conjecture 3.7 — threshold strong dimension](papers/benakli-threshold-strong-dimension/) | Provisional first complete disproof via a bandwidth bound; periodic coordinate model has gap ≤ 3 for all n ≥ 1; independent coarse bound proves the original conjecture false directly from its chain construction. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/benakli-threshold-strong-dimension-v1.0.0) | [![Benakli 3.7](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/benakli-threshold-strong-dimension-lean.yml?branch=main&label=Benakli%203.7)](https://github.com/vexpaer/justsomepaper/actions/workflows/benakli-threshold-strong-dimension-lean.yml) | 🐈 **P** |
 | [Klostermeyer–Mynhardt ECD–θ conjecture](papers/klostermeyer-mynhardt-ecd-theta/) | Provisional first explicit disproof by Mycielski-complement joins; unbounded gap, ratio tending to zero. Prior survey has a disputed bound; no global minimality claim. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/klostermeyer-mynhardt-ecd-theta-v1.0.0) | [![K–M ECD–θ](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/klostermeyer-mynhardt-ecd-theta-lean.yml?branch=main&label=K%E2%80%93M%20ECD%E2%80%93%CE%B8)](https://github.com/vexpaer/justsomepaper/actions/workflows/klostermeyer-mynhardt-ecd-theta-lean.yml) | 🐈 **P** |

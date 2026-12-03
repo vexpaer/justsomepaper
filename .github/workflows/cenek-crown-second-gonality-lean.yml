@@ -1,0 +1,46 @@
+name: Crown graph second gonality Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/cenek-crown-second-gonality/**'
+      - '.github/workflows/cenek-crown-second-gonality-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/cenek-crown-second-gonality/**'
+      - '.github/workflows/cenek-crown-second-gonality-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build supplied Lean project
+        run: |
+          unzip -q papers/cenek-crown-second-gonality/crown_gonality.zip -d "$RUNNER_TEMP/crown"
+          cd "$RUNNER_TEMP/crown/crown_gonality"
+          lake build
+          ! grep -REn '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' .
+      - name: Verify Python certificates
+        run: python3 papers/cenek-crown-second-gonality/verify_crown_gonality.py
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view cenek-crown-second-gonality-v1.0.0 >/dev/null 2>&1; then
+            gh release create cenek-crown-second-gonality-v1.0.0 --target "$GITHUB_SHA" --title "Crown graph second gonality v1.0.0" --notes "Provisional priority; Lean and Python CI passed." papers/cenek-crown-second-gonality/paper.pdf papers/cenek-crown-second-gonality/paper.tex papers/cenek-crown-second-gonality/crown_gonality.zip papers/cenek-crown-second-gonality/verify_crown_gonality.py
+          fi

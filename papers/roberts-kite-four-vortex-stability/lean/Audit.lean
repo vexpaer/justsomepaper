@@ -1,3 +1,4 @@
+import C1UniformLift
 import C1LocalFlow
 import C1ConeEscape
 import C1SectionGeometry
@@ -141,3 +142,12 @@ import C1Global
 #print axioms KiteDynamics.unstable_cone_step
 #print axioms KiteDynamics.unstable_cone_orbit_escape
 #print axioms KiteDynamics.unstable_of_block_fderiv
+#print axioms KiteDynamics.autonomous_uniform_local_flow
+#print axioms KiteDynamics.c1_uniform_physical_lift
+#print axioms KiteDynamics.c1_shape_continuousAt
+#print axioms KiteDynamics.c1_shape_at_kite
+#print axioms KiteDynamics.c1_uniform_matched_flows
+#print axioms KiteDynamics.c1_shape_lift_eq_baseFrame
+#print axioms KiteDynamics.rotateAbout_origin_inverse
+#print axioms KiteDynamics.c1_uniform_restart
+#print axioms KiteDynamics.c1_shape_uniform_near_rigid_orbit

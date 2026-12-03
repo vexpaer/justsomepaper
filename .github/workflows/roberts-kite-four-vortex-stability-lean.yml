@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,8 +36,40 @@ jobs:
           grep -F 'KiteStability.theorem_convex_C1_hopf_classification' audit.log
           grep -F 'KiteStability.theorem_curve_and_poles' audit.log
           if grep -Eq 'sorryAx|nativeDecide|Lean.ofReduceBool' audit.log; then exit 1; fi
-      - name: Python reproduction
-        run: python3 'papers/roberts-kite-four-vortex-stability/verify.py'
+      - name: Build and audit the real vortex equations
+        working-directory: papers/roberts-kite-four-vortex-stability/lean
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY_AUDIT'
+          from pathlib import Path
+          import re
+
+          lines = Path("audit.log").read_text().splitlines()
+          probes = Path("Audit.lean").read_text().count("#print axioms ")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          if len(lines) != probes:
+              raise SystemExit("Unexpected axiom audit output")
+          for line in lines:
+              match = re.fullmatch(r"'KiteDynamics\.[^']+' depends on axioms: \[(.*)\]", line)
+              if not match or not set(match.group(1).split(", ")) <= allowed:
+                  raise SystemExit(f"Unexpected Lean axiom output: {line}")
+          PY_AUDIT
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay the mathematical certificates
+        working-directory: papers/roberts-kite-four-vortex-stability
+        run: |
+          set -euo pipefail
+          python -m pip install sympy==1.14.0
+          python verify.py
+          python branch_resultants.py
+          python c1_normal_form.py --jobs 2
+          python zero_total_circulation.py
+          python equilateral_normal_form.py
   release:
     needs: verify
     if: github.ref == 'refs/heads/main'
@@ -48,10 +80,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Publish scoped release after CI
+      - name: Publish mathematical classification and scoped Lean sources
         env:
           GH_TOKEN: ${{ github.token }}
+        working-directory: papers/roberts-kite-four-vortex-stability
         run: |
-          if ! gh release view 'roberts-kite-four-vortex-stability-v0.1.0' >/dev/null 2>&1; then
-            gh release create 'roberts-kite-four-vortex-stability-v0.1.0' --target "$GITHUB_SHA" --title 'Roberts four-vortex symmetric kite stability (2018) v0.1.0' --notes 'Partial research and partial formalization; see README for limitations.' 'papers/roberts-kite-four-vortex-stability/paper.pdf' 'papers/roberts-kite-four-vortex-stability/paper.tex' 'papers/roberts-kite-four-vortex-stability/original.zip' 'papers/roberts-kite-four-vortex-stability/verify.py'
+          set -euo pipefail
+          tag=roberts-kite-four-vortex-stability-v0.2.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            tar -czf lean-4.36-sources.tar.gz lean/
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title 'Symmetric four-vortex kite stability v0.2.0' \
+              --notes 'Computer-assisted mathematical classification of all symmetric kites with three equal circulations. The Lean development verifies the real vortex ODE identities and kite balance, with end-to-end stability formalization still open.' \
+              paper.pdf paper.tex lean-4.36-sources.tar.gz verify.py \
+              branch_resultants.py c1_normal_form.py zero_total_circulation.py equilateral_normal_form.py
           fi

@@ -1,18 +1,9 @@
 #!/usr/bin/env python3
-"""
-Independent zero-dependency Python 3 verification suite for:
-  "Complete Linear and Nonlinear Stability Classification of Symmetric Kite
-   Relative Equilibria in the Planar Four-Vortex Problem with Three Equal Vorticities"
+"""Replay the archived polynomial checks and numerical branch diagnostics.
 
-Uses ONLY Python 3 standard library (`fractions`, `math`, `cmath`).
-Verifies:
-  1. Exact rational/integer algebraic identities and Mobius-Bernstein positivity
-     and monotonicity certificates matching the pure Lean 4.36.0 formalization.
-  2. Complete 6-branch spectral and Energy-Casimir Hessian audit (C0, C1, C2, A1, A2, A3)
-     plus the centered equilateral triangle (1+3)-gon.
-  3. Direct nonlinear 4-vortex ODE integration (RK4) in R^2 confirming invariant
-     conservation (H, I, P_x, P_y), bounded shape motion on C0, and exponential
-     instability on A1, A2, A3, C2, and C1 (m < m_HH).
+The exact nonlinear certificates for the revised manuscript are in
+c1_normal_form.py and equilateral_normal_form.py. The finite-time RK4
+runs below are diagnostic calculations.
 """
 
 import math
@@ -434,7 +425,7 @@ def check_nonlinear_ode():
             assert dev > 1e-2, f"Expected unstable growth for {label}, got dev={dev}"
             verdict = "UNSTABLE GROWTH"
         print(f"  {label:30s}: m={m:8.4f}, max_shape_dev={dev:.3e}, |dH|={herr:.2e} -> {verdict}")
-    print("  PASS: All 9 nonlinear RK4 trajectories match theoretical classification!")
+    print("  PASS: All 9 archived RK4 trajectory diagnostics passed!")
 
 
 if __name__ == "__main__":
@@ -442,4 +433,4 @@ if __name__ == "__main__":
     check_square_exact()
     check_all_six_branches()
     check_nonlinear_ode()
-    print("\nALL VERIFICATION CHECKS PASSED (100% ZERO-DEPENDENCY PYTHON 3).")
+    print("\nARCHIVED POLYNOMIAL CHECKS AND NUMERICAL DIAGNOSTICS PASSED.")

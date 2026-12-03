@@ -1,286 +1,300 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{hyperref}
-\usepackage{array}
-
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
-\title{\textbf{Complete Linear and Nonlinear Stability Classification of Symmetric Kite Relative Equilibria in the Planar Four-Vortex Problem with Three Equal Vorticities}}
-\author{Formalized Mathematical Fluid Mechanics Research Project}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Om}{\Omega}
+\title{Linear and Nonlinear Stability of Symmetric Four-Vortex Kites with Three Equal Circulations}
+\author{Vexpaer \& many AI}
 \date{December 2026}
-
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We resolve the open problem of classifying the linear and nonlinear stability of all symmetric kite relative equilibria in the planar four-vortex problem with three equal vorticities $\Gamma = (1, 1, 1, m)$ ($m \in \mathbb{R} \setminus \{0\}$), posed as future work by Roberts (\emph{Arch.\ Ration.\ Mech.\ Anal.} 228:209--236, 2018, \S5) and left untreated in the existence classification of P\'erez-Chavela, Santoprete, and Tamayo (\emph{Regul.\ Chaotic Dyn.} 20:53--72, 2015) and the collinear stability analysis of Menezes and Roberts (\emph{SIAM J.\ Appl.\ Dyn.\ Syst.} 17:1023--1051, 2018). Normalizing the kite coordinates to $z_1 = (-1, 0)$, $z_2 = (1, 0)$, $z_3 = (0, -k)$, $z_4 = (0, l)$ with $l > 0$, every non-equilateral symmetric kite lies on the smooth algebraic curve $F(k, l) = 0$ of degree six, which decomposes into six maximal smooth branches: three convex ($k > 0$: $\mathrm{C0}, \mathrm{C1}, \mathrm{C2}$) and three concave ($k < 0$: $\mathrm{A1}, \mathrm{A2}, \mathrm{A3}$). Exploiting the $\mathbb{Z}_2$ reflection symmetry $(x, y) \mapsto (-x, y)$ splits the $4 \times 4$ reduced Energy--Casimir Hessian strictly into two $2 \times 2$ blocks $F_{\mathrm{red}} = \operatorname{diag}(H_+, H_-)$ with constant-geometry symplectic coupling $\det W = 8 m (m + 3)$. Computing exact resultants in the quotient algebra $\mathbb{Q}(u)[x]/(F)$ ($u = l^2$, $x = k/l$) yields kernel-checked M\"obius--Bernstein positivity and monotonicity certificates proving: (i) every convex kite with $m > 0$ (branch $\mathrm{C0}$, unique for each $m > 0$) has $F_{\mathrm{red}} \succ 0$ and is nonlinearly Lyapunov stable modulo $\mathrm{SE}(2)$; (ii) every non-equilateral concave kite (branches $\mathrm{A1}, \mathrm{A2}, \mathrm{A3}$) has reduced determinant $D < 0$ and is hyperbolically linearly and nonlinearly unstable for all $m \in \mathbb{R}\setminus\{0\}$; (iii) every convex kite on branch $\mathrm{C2}$ ($m < 0$) has reduced trace $T < 0$ and is linearly and nonlinearly unstable; and (iv) on convex branch $\mathrm{C1}$ ($-2 < m < 0$), there is a unique algebraic Hamiltonian Hopf (Krein collision) threshold $m_{\mathrm{HH}} \approx -0.1337861981$ (where $u_{\mathrm{HH}} = l_{\mathrm{HH}}^2 \in (1.52, 1.53)$ is the unique root in $(\tan^2 50^\circ, u_T)$ of an explicit degree-20 integer polynomial $P_{\mathrm{Hopf}}(u) = 0$) separating linear stability with indefinite reduced Hessian ($m \in (m_{\mathrm{HH}}, 0)$) from linear and nonlinear instability ($m \in (-2, m_{\mathrm{HH}}]$), with a nontrivial $2 \times 2$ Jordan block at $m = m_{\mathrm{HH}}$. For completeness, we include the exact $\mathbb{Z}_2$-block proof of the centered equilateral triangle $(1+3)$-gon. All algebraic, spectral, and M\"obius--Bernstein certificates are machine-verified in pure Lean~4.36.0 (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, core axioms only) and corroborated by an independent zero-dependency Python~3 verification suite with direct nonlinear RK4 integration in $\mathbb{R}^2$.
+We classify the linear and nonlinear orbital stability of the symmetric kite relative equilibria of planar point vortices of strengths $(1,1,1,m)$. The mixed-sign convex C1 family has one Hamiltonian--Hopf collision. Its simple elliptic interval is Lyapunov stable modulo rigid motions. Its Hamiltonian--Hopf endpoint is also nonlinearly stable, with an unbounded linearized flow, and the rest of C1 is unstable. The proof uses a two-degree-of-freedom Hamiltonian in an exact rotation gauge, rational interval bounds on the quartic normal form, and the theorems of Arnold--Moser and Lerman--Markova. At $m=-3$ we distinguish the unstable translating kite from the unstable rotating isosceles kite and the stable centered equilateral configuration. For the centered equilateral family at $-3<m<0$ a resonant calculation gives stability, including at the two quartic degeneracies where the sextic normal form is sign definite on the null cone. The supplied Lean development verifies the real vortex conservation laws and kite balance equations. Exact resultant recomputation connects the remaining sign certificates to the physical branches.
 \end{abstract}
 
-\section{Introduction and Main Results}
-
-The planar $N$-vortex equations for point vortices at $z_j = (x_j, y_j) \in \mathbb{R}^2$ with nonzero circulations $\Gamma_j \in \mathbb{R} \setminus \{0\}$ ($j = 1, \dots, N$) form a Hamiltonian system
-\begin{equation}\label{eq:vortex-ode}
-\Gamma_i \dot{x}_i = \frac{\partial H}{\partial y_i}, \qquad
-\Gamma_i \dot{y}_i = -\frac{\partial H}{\partial x_i}, \qquad
-H(z) = -\frac{1}{2} \sum_{1 \le i < j \le N} \Gamma_i \Gamma_j \ln |z_i - z_j|^2,
-\end{equation}
-which preserves the Hamiltonian $H$, the linear impulse $P = (P_x, P_y) = \sum_{i=1}^N \Gamma_i z_i$, and the angular impulse $I = \sum_{i=1}^N \Gamma_i |z_i|^2$. A \emph{relative equilibrium} is a rigidly rotating configuration $z_i(t) = c + R(\omega t)(z_i(0) - c)$ with constant angular velocity $\omega \in \mathbb{R}$ and rotation center $c \in \mathbb{R}^2$, equivalently a critical point of the augmented Hamiltonian $H_{\mathrm{eff}}(z) = H(z) + \frac{\omega}{2} \sum_{i=1}^N \Gamma_i |z_i - c|^2$:
-\begin{equation}\label{eq:re}
-\sum_{j \neq i} \Gamma_j \frac{z_i - z_j}{|z_i - z_j|^2} = \omega (z_i - c), \qquad i = 1, \dots, N.
-\end{equation}
-For $N = 4$ with three equal vorticities $\Gamma = (1, 1, 1, m)$ ($m \in \mathbb{R} \setminus \{0\}$), P\'erez-Chavela, Santoprete, and Tamayo~\cite{PST2015} classified the existence and count of all symmetric relative equilibria (collinear configurations and symmetric kites), without investigating their stability. Menezes and Roberts~\cite{MR2018} subsequently gave the complete linear stability analysis of the collinear configurations, noting that kite stability remained open. In his Morse-theoretic study of planar $n$-vortex relative equilibria, Roberts~\cite{Roberts2018} (\S5) explicitly posed as open future work the extension of stability classifications to the four-vortex problem with three equal vorticities $\Gamma = (1, 1, 1, m)$ and to mixed-sign circulations. Meanwhile, Ohsawa~\cite{Ohsawa2026} established a general nonlinear stability framework for planar $N$-vortex relative equilibria with nonzero total circulation and applied it to the rhombus $\Gamma = (1, 1, \gamma, \gamma)$ ($-2 + \sqrt{3} < \gamma < 0$), leaving the asymmetric-mass kite families $\Gamma = (1, 1, 1, m)$ open.
-
-In this paper we give the complete linear and nonlinear stability classification of all symmetric kite relative equilibria for $\Gamma = (1, 1, 1, m)$ across the entire parameter line $m \in \mathbb{R} \setminus \{0\}$.
-
-\begin{theorem}[Complete Stability Classification of Symmetric Kites for $\Gamma = (1, 1, 1, m)$]\label{thm:main}
-Up to planar similarity ($\mathrm{SE}(2)$ and dilation), every non-collinear symmetric kite relative equilibrium of four planar point vortices with circulations $\Gamma = (1, 1, 1, m)$ ($m \in \mathbb{R} \setminus \{0\}$) is either the centered equilateral triangle \textup{(E)} or a point $(k, l)$ with $l > 0$ on the algebraic curve
-\begin{equation}\label{eq:kite-curve}
-F(k, l) = k^3 l^3 - 3 k^3 l + k^2 l^4 - 3 k^2 l^2 + 5 k l^3 + k l + 3 l^4 - 3 l^2 - 2 = 0,
-\end{equation}
-with $z_1 = (-1, 0)$, $z_2 = (1, 0)$, $z_3 = (0, -k)$, $z_4 = (0, l)$, and circulation
-\begin{equation}\label{eq:m-formula}
-m(k, l) = -\frac{k(k + l)(k^2 - 3)(l^2 + 1)}{2(k^2 + 1)(k^2 + 2 k l - 1)}.
-\end{equation}
-The non-equilateral locus of~\eqref{eq:kite-curve} with $l > 0$ and $m \neq 0$ decomposes into six maximal smooth branches, whose stability is completely determined as follows:
-\begin{enumerate}
-\item[\textup{(C0)}] \textbf{Convex branch ($m > 0$; $k \in (\sqrt{2}-1, \sqrt{3})$):} Unique for every $m > 0$ (containing the square $(k, l) = (1, 1)$ at $m = 1$). Every configuration has positive-definite $4 \times 4$ reduced Energy--Casimir Hessian $F_{\mathrm{red}} = \operatorname{diag}(H_+, H_-) \succ 0$ (signature $4+, 0-$), $\Gamma = 3 + m > 0$, $\omega > 0$, and is \textbf{nonlinearly Lyapunov stable modulo $\mathrm{SE}(2)$} (and linearly stable) for all $m > 0$.
-\item[\textup{(C1)}] \textbf{Convex branch ($-2 < m < 0$; $k \in (\sqrt{3}, +\infty)$, $l \in (\tan 50^\circ, \sqrt{3})$):} Unique for every $m \in (-2, 0)$. There is a unique algebraic Hamiltonian Hopf (Krein collision) threshold
+\section{Equations and exact reduction}
+Write $Jz=iz$ in complex coordinates, and use time units in which
 \[
-m_{\mathrm{HH}} \approx -0.133786198064 \qquad (l_{\mathrm{HH}} \approx 1.233772654308,\; u_{\mathrm{HH}} = l_{\mathrm{HH}}^2 \in (1.52, 1.53)),
+\dot z_i=i\sum_{j\ne i}\frac{\Gamma_j}{\overline{z_i-z_j}},\qquad
+H=-\sum_{i<j}\Gamma_i\Gamma_j\log|z_i-z_j|,
+\qquad \Om=\sum_i\Gamma_i\,dx_i\wedge dy_i.
 \]
-where $u_{\mathrm{HH}}$ is the unique root in $(\tan^2 50^\circ, 2.27)$ of the irreducible degree-20 polynomial $P_{\mathrm{Hopf}}(u) = 0$ in~\eqref{eq:PHopf}:
-\begin{itemize}
-\item For $m \in (m_{\mathrm{HH}}, 0)$: $T > 0$, $D > 0$, $\Delta = T^2 - 4 D > 0$, giving two distinct purely imaginary eigenvalue pairs $\pm i\omega_1, \pm i\omega_2$; the equilibrium is \textbf{linearly (spectrally) stable} with indefinite reduced Hessian of signature $2+, 2-$ (nonlinear stability is not settled by quadratic Energy--Casimir alone).
-\item At $m = m_{\mathrm{HH}}$: $\Delta = 0$, $T > 0$, $D > 0$, and the reduced linearization has nontrivial $2 \times 2$ Jordan blocks for $\pm i\sqrt{T/2}$; hence \textbf{linearly unstable}.
-\item For $m \in (-2, m_{\mathrm{HH}})$: \textbf{linearly and nonlinearly unstable} (complex quartet $\Delta < 0$ on $(m_{\mathrm{RP}}, m_{\mathrm{HH}})$ with $m_{\mathrm{RP}} \approx -0.991$; two real pairs $T < 0, D > 0, \Delta \ge 0$ on $(-1, m_{\mathrm{RP}}]$; one real pair plus zero pair $T < 0, D = 0$ at $m = -1$; hyperbolic real pair $D < 0$ on $(-2, -1)$).
-\end{itemize}
-\item[\textup{(C2)}] \textbf{Convex branch ($m < 0$; $k \in (0, \sqrt{2}-1)$, $l \in (1, l_*)$ with $l_* = \sqrt{(3 + \sqrt{33})/6}$):} Unique for every $m < 0$ (including the fixed equilibrium $\omega = 0$ at $m = -3$). Everywhere on $\mathrm{C2}$, $T < 0$, so every configuration is \textbf{linearly and nonlinearly unstable} for all $m < 0$.
-\item[\textup{(A1--A3)}] \textbf{Concave branches ($k < 0$, $l > 0$, excluding the centered equilateral triangle):} Three maximal branches covering $l \in (0, 1)$ \textup{(A1)}, $l \in (1, \sqrt{3})$ with $k < -1-\sqrt{2}$ \textup{(A2)}, and $l \in (l_*, +\infty)$ \textup{(A3)}. Everywhere on $\mathrm{A1}, \mathrm{A2}, \mathrm{A3}$, the reduced determinant satisfies $D < 0$, yielding a strictly positive real eigenvalue $\lambda > 0$; hence every non-equilateral concave kite is \textbf{hyperbolically linearly and nonlinearly unstable} for all $m \in \mathbb{R}\setminus\{0\}$.
-\item[\textup{(E)}] \textbf{Centered equilateral triangle ($(k, l) = (-\sqrt{3}, 1/\sqrt{3})$, all $m \neq 0$):} $H_+, H_- \succ 0$ for $0 < m < 1$ (nonlinearly Lyapunov stable), $H_+, H_- \prec 0$ for $m < -3$ (nonlinearly Lyapunov stable), $T(m) = -\frac{9}{8}(m-1) < 0$ for $m > 1$ (linearly and nonlinearly unstable), linearly stable with indefinite Hessian for $-3 \le m < 0$, and nonlinearly stable at $m = 1$ by the fourth-order analysis of Cabral and Schmidt~\cite{CS1999}.
+Our convention is $\Om(X_H,\cdot)=dH$. Linear impulse $P=\sum_i\Gamma_i z_i$ is invariant by pair cancellation. The same cancellation yields, for any $c$,
+\[
+\sum_i\Gamma_i\operatorname{Im}\{\overline{(z_i-c)}\dot z_i\}
+=\sum_{i<j}\Gamma_i\Gamma_j=3(1+m).
+\]
+Thus $\omega I=3(1+m)$ for a rotation about $c$, where $I=\sum\Gamma_i|z_i-c|^2$. At $m=-3$ a stationary configuration is impossible.
+
+A kite is normalized to $z_1=-1,z_2=1,z_3=-ik,z_4=il$, $l>0$. Tangency to rigid rotation gives
+\begin{align*}
+ \omega&=\tfrac12+\frac{1}{1+k^2}+\frac{m}{1+l^2},
+ &\omega c_y&= \frac{ml}{1+l^2}-\frac{k}{1+k^2},\\
+ -\frac{2k}{1+k^2}-\frac{m}{k+l}&=\omega(-k-c_y),
+ &\frac{2l}{1+l^2}+\frac1{k+l}&=\omega(l-c_y).
+\end{align*}
+Elimination gives the curve and circulation formula
+\begin{align}
+ F(k,l)&=(l^2-3)(k^3l+k^2l^2)+(5l^3+l)k+3l^4-3l^2-2=0,\
+ m&=-\frac{k(k+l)(k^2-3)(l^2+1)}{2(1+k^2)(k^2+2kl-1)}.\label{eq:m}
+\end{align}
+The circulation formula requires its denominator to be nonzero. The existence inventory is in P\'erez-Chavela, Santoprete and Tamayo~\cite{PST} and the subsequent bifurcation study~\cite{BC}. The earlier repository manuscript and its certificates are retained in \texttt{original.zip}.
+
+For $m(m+3)\ne0$, first translate to $P=0$. Set $q=(z_2-z_1)/2$, $p=z_3-(z_1+z_2)/2$ and $r=z_4-(z_1+z_2)/2$. The angular impulse is $2|q|^2+Q(p,r)$, where
+\[
+ Q=|p|^2+m|r|^2-\frac{|p+mr|^2}{m+3},\qquad
+ G=\begin{pmatrix}(m+2)/(m+3)&-m/(m+3)\\-m/(m+3)&3m/(m+3)\end{pmatrix}.
+\]
+On the fixed impulse level $I_*$, choose the unique nearby representative with $q>0$ real, so that $q=\sqrt{(I_*-Q)/2}$. Pulling back the translated symplectic form to this section removes the term $2\,d\Re q\wedge d\Im q$. In the coordinate order $x=(\Re p,\Re r,\Im p+k,\Im r-l)$ the remaining form is the constant matrix
+\[
+ S=\begin{pmatrix}0&G\\-G&0\end{pmatrix}.
+\]
+Restriction of the actual vortex Hamiltonian gives
+\begin{equation}
+ \mathcal H=-\log(2q)-\log|p+q|-\log|p-q|
+              -m\log|r+q|-m\log|r-q|-m\log|p-r|.\label{eq:reduced}
+\end{equation}
+For a relative equilibrium with $I_*\ne0$, stability on this slice gives orbital Lyapunov stability for nearby configurations with freely varying momentum. Translation sets $P=0$ and scaling by $\sqrt{I_*/I}$ sets $I=I_*$. These operations depend continuously on the initial configuration. Scaling changes time by a positive constant and can be inverted at every later time. Approximation to the fixed group orbit is measured in shape coordinates retaining size.
+
+\section{The C1 classification}
+The C1 branch has $k>\sqrt3$, $l<\sqrt3$, and runs from $m=0$ to $m=-2$. At its finite $m=0$ endpoint the positive larger root has $k=\sqrt3$. We write $m_*$ for the collision parameter.
+
+\begin{theorem}\label{thm:c1}
+There is a unique $m_*\in(-0.133786199,-0.133786197)$ on C1 such that:
+\begin{enumerate}
+\item $m_*<m<0$: the reduced linear flow is bounded and the vortex relative equilibrium is nonlinearly Lyapunov stable modulo $\mathrm{SE}(2)$.
+\item $m=m_*$: the reduced linearization has nontrivial Jordan blocks at a repeated imaginary pair. The vortex relative equilibrium is nonlinearly Lyapunov stable modulo $\mathrm{SE}(2)$.
+\item $-2<m<m_*$: the reduced linearization has an eigenvalue of positive real part, and the vortex relative equilibrium is nonlinearly unstable modulo $\mathrm{SE}(2)$.
 \end{enumerate}
 \end{theorem}
 
-\section{Algebraic Curve, Poles, and Branch Decomposition}
-
-Place the two symmetric unit vortices at $z_1 = (-1, 0)$ and $z_2 = (1, 0)$, and the two axis vortices at $z_3 = (0, -k)$ and $z_4 = (0, l)$ with $\Gamma = (1, 1, 1, m)$. By reflection symmetry across the $y$-axis, the rotation center lies on the $y$-axis, $c = (0, c_y)$. Evaluating~\eqref{eq:re} gives:
-\begin{align}
-\omega &= \frac{1}{2} + \frac{1}{1 + k^2} + \frac{m}{1 + l^2}, \label{eq:omega-raw} \\
-\omega c_y &= \frac{m l}{1 + l^2} - \frac{k}{1 + k^2}, \label{eq:wcy} \\
--\frac{2 k}{1 + k^2} - \frac{m}{k + l} &= \omega(-k - c_y), \label{eq:y3} \\
-\frac{2 l}{1 + l^2} + \frac{1}{k + l} &= \omega(l - c_y). \label{eq:y4}
-\end{align}
-Substituting~\eqref{eq:omega-raw} and~\eqref{eq:wcy} into~\eqref{eq:y4}, the $m$-dependent terms $\frac{m l}{1 + l^2}$ cancel identically, yielding the $m$-independent algebraic curve $F(k, l) = 0$ in~\eqref{eq:kite-curve}. Solving~\eqref{eq:y3} linearly for $m$ yields~\eqref{eq:m-formula}, and substituting into~\eqref{eq:omega-raw} gives
-\begin{equation}\label{eq:omega-kl}
-\omega(k, l) = \frac{k^3 l + 5 k^2 + 9 k l - 3}{2(k^2 + 1)(k^2 + 2 k l - 1)}.
-\end{equation}
-
-\begin{proposition}[Non-Collision, Symmetry, and Pole Classification]\label{prop:curve}
-For any $(k, l) \in \mathbb{R}^2$ satisfying $F(k, l) = 0$:
-\begin{enumerate}
-\item[\textup{(a)}] $F(-l, l) = -2(l^2 + 1)^2 < 0$, so $k + l \neq 0$ (no collision $z_3 = z_4$).
-\item[\textup{(b)}] $F(k, 0) = -2 < 0$, so $l \neq 0$. Moreover $F(-k, -l) = F(k, l)$ and $m(-k, -l) = m(k, l)$, so reflecting across the $x$-axis normalizes $l > 0$ uniquely.
-\item[\textup{(c)}] Writing $P(k, l) = k^2 + 2 k l - 1$, we have the exact Euclidean division identity
+\subsection{Spectral bounds}
+The reflection across the axis of the kite, combined with the permutation of the two base vortices, preserves $\mathcal H$ and reverses $\Om$. Thus the real-coordinate and imaginary-coordinate planes are exchanged by $A=-S^{-1}D^2\mathcal H(0)$. If $C$ is the restriction of $A^2$ to the real-coordinate plane, write
 \[
-F(k, l) = (k l^3 - 3 k l - l^4 + 3 l^2) P(k, l) + 2(l - 1)(l + 1)(l^2 + 1)(k l + 1).
+ T=-\operatorname{tr}C,\quad D=\det C,\quad
+ \Delta=(C_{11}-C_{22})^2+4C_{12}C_{21}.
 \]
-Consequently, $F(k, l) = 0$ and $P(k, l) = 0$ hold simultaneously if and only if $(k, l) \in \{(-1 \pm \sqrt{2}, 1), (1 \pm \sqrt{2}, -1), (-\sqrt{3}, 1/\sqrt{3}), (\sqrt{3}, -1/\sqrt{3})\}$.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-Parts (a), (b), and the polynomial division identity in (c) are exact polynomial identities (formalized in \texttt{KiteEquilibrium.lean}). If $F(k, l) = P(k, l) = 0$, then $2(l-1)(l+1)(l^2+1)(k l + 1) = 0$. Since $l^2 + 1 > 0$, either $l = \pm 1$ (giving $k^2 \pm 2 k - 1 = 0$, i.e.\ $k = \mp 1 \pm \sqrt{2}$) or $k l + 1 = 0$, in which case $l^2 P(k, l) = (k l)^2 + 2(k l) l^2 - l^2 = 1 - 3 l^2 = 0$, giving $(k, l) = (\mp \sqrt{3}, \pm 1/\sqrt{3})$.
-\end{proof}
+The characteristic polynomial is $\lambda^4+T\lambda^2+D$. The Python certificate differentiates the rational complex velocity directly in the gauge $q>0$. For increments $\delta z$, that derivative is
+\[
+ \delta v_i=-i\sum_{j\ne i}\Gamma_j
+          \frac{\overline{\delta z_i-\delta z_j}}{(\overline{z_i-z_j})^2}.
+\]
+It subtracts the change in frame rotation, namely
+$\delta\dot\theta=\Im(\delta v_2-\delta v_1)/2-\omega\delta q$
+at $q=1$. This gives the same $A$ as~\eqref{eq:reduced}, and extends across the tracer endpoint for computing spectral bounds.
 
-Because every monomial of $F(k, l)$ has even total degree, the change of variables $u = l^2 > 0$, $x = k/l \in \mathbb{R}$ is a bijection onto $\{(k, l) : l > 0\}$ and transforms $F(k, l) = 0$ into the $(3, 3)$ algebraic curve
-\begin{equation}\label{eq:Fxu}
-\widetilde{F}(x, u) = u^3 x^2 (x + 1) + u^2 (-3 x^3 - 3 x^2 + 5 x + 3) + u (x - 3) - 2 = 0.
+On $1.19175\le l\le1.234$, $F$ has a unique root in $[3/2,2]$ with $F_k<0<F_l$. The sign checks use the full rectangle for $F_k,F_l$ and both $k$ endpoints for $F$. The collision-free branch crosses $k=\sqrt3$ once in this interval. Interval verification gives $T,D>0$, $dm/dl<0$, $d\Delta/dl<0$, and $25D-4T^2>0$ on this continuation. The signs of $\Delta$ at $l=1.233772654307$ and $1.233772654309$ are positive and negative, respectively. In the simple elliptic interval, if $s_1<s_2$ are the squared frequencies, $25D-4T^2>0$ implies $1<\sqrt{s_2/s_1}<2$. In particular there is no third- or fourth-order resonance. Higher-order rational ratios are allowed by the fourth-order Arnold--Moser criterion.
+
+For the rest of C1, put $t=1/k$. The regular curve equation is
+\[
+ (l^2-3)(l+l^2t)+(5l^3+l)t^2+(3l^4-3l^2-2)t^3=0.
+\]
+For $l>1.23$ below $\sqrt3$, $F/k^2$ decreases strictly in $k>0$ and has one positive zero. The regular equation is increasing in $l\ge1.23$ for $0\le t\le0.527$ by its displayed derivative, and $l(t)$ decreases. For bounding the root, the script uses the same strict increase up to $l=1.733$. As $t$ runs from zero to $0.527$ the branch overlaps the first rectangle, and $m$ increases strictly from $-2$. On the regular part it suffices to verify $T<0$ or $\Delta<0$ on each enclosure. For small $t$ the script obtains $T$ from the full rotating linearization. Write its complex form as $\dot\xi=-i\omega\xi-iB\bar\xi$, with $B_{ij}=-\Gamma_j/\overline{z_i-z_j}^2$ off the diagonal and row sum zero. Then $T=3\omega^2-\Re\operatorname{tr}(B\bar B)$. The translation modes $\pm i\omega$ and the rotation and impulse zero pair account for the difference between the traces of the squared full and reduced matrices. This identity also holds on the regular zero-impulse level by continuity. Each inverse distance to vortex~3 has a regular expression at $t=0$ after multiplying numerator and denominator by $t^2$. A negative $T$ or $\Delta$ forces positive real part for some eigenvalue, even at $m=-1$ where $I=0$; the rotation quotient is still regular there.
+
+\subsection{Fourth-order normal form}
+Let $H_d$ be the homogeneous degree-$d$ Taylor term of~\eqref{eq:reduced}. Put $L_A f=df\,(Ax)$. Eliminate cubics by pulling back along the time-one Hamiltonian flow of the cubic $\chi$ satisfying $L_A\chi=H_3$. The resulting quartic is
+\begin{equation}
+ K_4=H_4+\tfrac12\,dH_3\,(-S^{-1})\nabla\chi.\label{eq:quartic}
 \end{equation}
-The discriminant of $F(k, l)$ as a cubic in $k$ is $-4 l^2 (l^2 - 3)(l^2 + 1)^2 (3 l^8 - 40 l^6 + 214 l^4 - 80 l^2 - 81)$, whose unique positive root in $u = l^2$ other than $u = 3$ is $u_{\min} \approx 0.931078$ ($l_{\min} \approx 0.964924$, $k \approx 0.685641$, $m \approx 2.370409$). The restricted limits $m = 0$ occur at $k = 0$ ($l_* = \sqrt{(3 + \sqrt{33})/6} \approx 1.207240$) and $k^2 = 3$ ($3 u^3 - 27 u^2 + 33 u - 1 = 0$, whose exact roots are $l = \tan 10^\circ \approx 0.176327$, $l_0 = \tan 50^\circ \approx 1.191754$, and $l = \tan 70^\circ \approx 2.747477$). Along $F = 0$, the critical-point resultant $\operatorname{Res}_x(\widetilde{F}, dm = 0)$ has as its only nontrivial factor the degree-10 polynomial $Q_{+2}(u)$ in~\eqref{eq:Qp2}, which we prove strictly positive for all $u \ge 0$ in Section~\ref{sec:certs}; thus $m$ is strictly monotone along every branch except at the equilateral point $(-1/\sqrt{3}, \sqrt{3})$ where $m = 1$ is a local maximum on $\mathrm{A3}$. Table~\ref{tab:branches} summarizes all six branches.
+The signs follow from $dH_2 X_\chi=-d\chi Ax$. The certificate expands $q=\sqrt{1-(Q-Q_*)/2}$ and uses the fourth-order Taylor polynomial of $\log(1+y)$ for each squared distance. Only the odd reflection cubics are needed in $\chi$: $L_A$ maps that ten-dimensional subspace to the even reflection cubics. It is invertible there since the signed frequency sums of odd degree three are nonzero, including at the double imaginary point where the semisimple homological part has nonzero eigenvalues and the commuting nilpotent part does not change invertibility.
 
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{|l|c|c|c|l|}
-\hline
-\textbf{Branch} & \textbf{Type} & \textbf{Domain ($l > 0$)} & \textbf{$m$-range} & \textbf{Stability Classification} \\
-\hline
-$\mathrm{C0}$ & Convex & $k \in (\sqrt{2}-1, \sqrt{3})$ & $(0, +\infty)$ & Nonlinearly Lyapunov stable ($4+, 0-$) \\
-$\mathrm{C1}$ & Convex & $k \in (\sqrt{3}, +\infty)$, $l \in (\tan 50^\circ, \sqrt{3})$ & $(-2, 0)$ & Lin.\ stab.\ $(m_{\mathrm{HH}}, 0)$; Unstable $(-2, m_{\mathrm{HH}}]$ \\
-$\mathrm{C2}$ & Convex & $k \in (0, \sqrt{2}-1)$, $l \in (1, l_*)$ & $(-\infty, 0)$ & Unstable ($T < 0$ everywhere) \\
-$\mathrm{A1}$ & Concave & $l \in (0, 1)$, $k < 0$ & $(-\tfrac{1}{2}, 0) \cup (0, 1) \cup (1, \infty)$ & Hyperbolically unstable ($D < 0$) \\
-$\mathrm{A2}$ & Concave & $l \in (1, \sqrt{3})$, $k < -1-\sqrt{2}$ & $(-\infty, -2)$ & Hyperbolically unstable ($D < 0$) \\
-$\mathrm{A3}$ & Concave & $l \in (l_*, +\infty)$, $k < 0$ & $(-1, 0) \cup (0, 1)$ & Hyperbolically unstable ($D < 0$) \\
-\hline
+For the simple elliptic interval let $e=(1,0,0,0)^T$ and $v_i=(A^2+s_{3-i}\mathbf1)e$, $w_i=Av_i$. Then $v_i$ belongs to the $i$th mode and
+\[
+ H_2(v_i)=\tfrac12\Om(w_i,v_i)=(s_{3-i}-s_i)g_i,
+ \qquad g_i=\tfrac12\Om(w_i,e).
+\]
+The last equality follows from self-adjointness of $A^2$ for the Hessian of $H_2$ and the eigenprojector formula. The certificate shows $g_1,g_2<0$, so the two terms have opposite energy signatures. The torus
+\[
+ x=\sqrt{-g_2}\left(v_1\cos\theta_1+\frac{w_1\sin\theta_1}{\sqrt{s_1}}\right)
+   +\sqrt{-g_1}\left(v_2\cos\theta_2+\frac{w_2\sin\theta_2}{\sqrt{s_2}}\right)
+\]
+lies in $H_2=0$. The average of $K_4$ on this torus is strictly positive. For independent unit circles the second moments are $\delta_{ij}/2$ and the fourth moments are the sum of the three pairings divided by~8. In a mixed fourth moment a pairing with one pair from each circle has coefficient $1/4$. These formulas avoid square roots of the weights. The nonzero average is the restriction of the Birkhoff quartic to the zero-energy action ray, equivalent in two degrees of freedom to nonzero isoenergetic determinant. The Arnold--Moser criterion~\cite{Arnold} proves Lyapunov stability.
+
+Here the positivity check includes the entire simple elliptic interval. The certificate covers $1.192\le l\le1.233772654309$ by subdivision, using $\sqrt{\max(0,\Delta)}$ when a box meets the collision. On the remaining boxes every expression is represented as $a+mb$. Terms of $H_d$ involving the tracer displacement carry a factor $m$, since at $m=0$ both $Q$ and $\mathcal H$ are tracer-independent. The inverse of $G$ has entries $3/2,1/2,1/m+1/2$. The apparent divisions by $m$ in the gradient therefore cancel. In the cubic solve the monomials involving the tracer are represented with their factor $m$ removed. If the real block of $A^2$ is $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$, the first mode uses $a+s_2=-bc/(-s_2-d)$ in its first component. This exposes the factor $m$ in that component and in $g_1$. The certified signs near the endpoint are $g_1/m>0$, $g_2<0$ and $\langle K_4\rangle/m<0$, which give strict positivity for every physical $m<0$. All calculations of signs use directed rational interval operations with endpoints on a decimal grid; no floating-point root finding or trajectory sampling enters the certificate.
+
+\subsection{Nonsemisimple Hamiltonian--Hopf endpoint}
+At the isolated zero of $\Delta$ put $s=T/2$. Cayley--Hamilton gives $(A^2+s\mathbf1)^2=0$. The real Jordan decomposition has nilpotent part
+\[
+ N=-\frac{A(A^2+s\mathbf1)}{2s}
+\]
+and semisimple part $A-N$ with square $-s\mathbf1$. For $e$ as above, put $v=Ne$ and $w=Av$. The same rational interval replay gives
+\[
+ \begin{aligned}
+ s&\in(0.41362,0.41363),\qquad \Om(v,e)\in(0.01062,0.01064),\\
+ \left\langle K_4(v\cos\theta+w\sin\theta/\sqrt{s})\right\rangle
+   &\in(1.399,1.401)\cdot10^{-8}.
+ \end{aligned}
+\]
+The middle inequality proves $N\ne0$ and fixes the positive sign of the nilpotent kinetic term $\Om(Ne,e)/2$. The last quantity is the quartic coefficient on the eigenspace in the Lerman--Markova normal form up to a positive scale. Indeed $\ker N$ is Lagrangian, the semisimple flow on it is the indicated circle, and the average of $L_A\chi_4$ vanishes there for every quartic $\chi_4$. In canonical coordinates with the positive kinetic term the surviving quartic on this plane is a positive multiple of $|q|^4$. The collision is transversal since $d\Delta/dl<0$ and $dm/dl<0$. Lerman and Markova's theorem~\cite{LM} proves nonlinear stability. The impulse is positive throughout the stable interval including the endpoint, since $3(1+m)>0$ and $\omega>0$. The scaling argument in Section~1 completes the orbital claims.
+
+\section{Zero total circulation}
+At $m=-3$, put $w_j=z_j-z_4$ for $j\le3$, and $u=(w_1+w_2+w_3)/3=P/3$. At fixed $u$, quotient common translations. The symplectic form on allowed variations becomes $\sum_{j\le3}d\Re w_j\wedge d\Im w_j$ on $\sum_j dw_j=0$. In particular the central vortex symmetry is regular on this quotient, even though the nonzero-total-circulation matrix $G$ is undefined.
+
+If $\omega=0$, the normalized shape equations imply
+\[
+ 3l^6-39l^4+153l^2-125=0,\qquad
+ k=\frac{3l^2-5}{l(l^2-7)}.
+\]
+These follow by eliminating $k^2$ from $F=0$ using $(l^2-5)k^2+3l^2-3=0$ and back-substitution into the balance equations. At $l^2=5$ the latter equation is impossible, and $l^2=7$ fails the linear remainder. The cubic in $l^2$ has its critical points at $3$ and $17/3$, with both critical values positive. Its unique real root lies in $(1.098681656851,1.098681656852)$. The exact interval bounds in \texttt{zero\_total\_circulation.py} give $-21<T<-19$, $57<D<58$, and $\Delta>0$ for the translation-quotient $4\times4$ linearization at fixed $P$. Both eigenvalue pairs are real and nonzero. The wave is unstable modulo rigid motions because at fixed nonzero $P$ the rotation orbit has locally only one representative.
+
+If $\omega\ne0$, conservation of $P$ forces $P=0$, i.e. $k=-3l$. Substitution gives
+\[
+ F(-3l,l)=-2(3l^2-1)(3l^4-6l^2-1).
+\]
+Each positive root gives an actual rotating configuration by substitution in the balance equations: the centered equilateral at $l^2=1/3$ and the isosceles kite at $l^2=1+2/\sqrt3$. To test the isosceles kite, use $w_1=-q-p/3,w_2=q-p/3,w_3=2p/3$, $q>0$, with $q^2=1+3l^2-|p|^2/3$, at fixed angular impulse. The reduced form is $(2/3)d\Re p\wedge d\Im p$, and, up to a constant,
+\[
+ H=-\log q-\log|q^2-p^2|+3\log|q^2-p^2/9|+3\log|p|.
+\]
+At $p=3il$ the Hessian is diagonal with entries $12-7\sqrt3$ and $4(\sqrt3-1)$ on the isosceles branch. Its determinant is negative, so this branch is linearly and nonlinearly unstable.
+
+\subsection{Centered equilateral at \texorpdfstring{$m=-3$}{m=-3}}
+Write $w_j=u+a\zeta^j+b\zeta^{-j}$ with $\zeta=e^{2\pi i/3}$. At fixed $u$ the symplectic form is $3(d\Re a\wedge d\Im a+d\Re b\wedge d\Im b)$. At $u=0$ the Hamiltonian is, up to a constant,
+\[
+ H=-\log|a^3-b^3|+3\log|a^3+b^3|.
+\]
+The shape $b=0$ rotates with $\omega=-2/|a|^2$. In its rotating frame, writing $\tilde u=e^{-i\omega t}u$, $\tilde b=e^{-i\omega t}b$, the linear transverse system is
+$\dot{\tilde b}=-i\omega\tilde b+3i\overline{\tilde u}/|a|^2$,
+$\dot{\overline{\tilde u}}=i\omega\overline{\tilde u}$. The radius perturbation is constant to first order and the phase tangent is quotiented out. This gives bounded linear shape motion.
+
+To allow perturbations with $u\ne0$, use $J=3(|a|^2+|b|^2)/2$, $B=3|b|^2/2$, $\phi=\arg a$, $\psi=\arg b-\arg a$. At $u=0$, $J$ is conserved. Its one-degree-of-freedom Hamiltonian has expansion
+\[
+ H=\mathrm{const}+3\log J-\frac{3B}{J}
+   +\frac{4B^{3/2}}{J^{3/2}}\cos(3\psi)-\frac{3B^2}{2J^2}+O(B^{5/2}).
+\]
+The area action $K=(2\pi)^{-1}\int_0^{2\pi}B(\psi)\,d\psi$ on a nearby level gives
+$H=\mathrm{const}+3\log J-3K/J+5K^2/(2J^2)+O(K^{5/2})$.
+For example, for the expansion $H_0+\omega_0 B+\alpha B^{3/2}\cos3\psi+\beta B^2$, inversion and averaging of $B$ subtract $3\alpha^2/(4\omega_0)$ from the quartic action coefficient. At the energy of the reference triangle the solution for $J$ is
+$J=J_0+K-4K^2/(3J_0)+O(K^{5/2})$. The rotation number of the return map on $\phi=0$ therefore has nonzero derivative at small $K>0$. Error derivatives on such an annulus follow from the analytic expansion in $\sqrt K$.
+
+Every sufficiently small surrounding annulus contains an invariant circle with a Diophantine rotation number. The return maps for small $u$ and nearby energy are exact symplectic perturbations of the $u=0$ map on this annulus. They exist on the interior disk as well: the energy equation solves for $|a|$ and the angular velocity of $a$ stays away from zero. Moser's invariant-curve theorem~\cite{Moser} gives a nearby enclosing invariant curve uniformly for $u$ and energy sufficiently close to their reference values. The return map then preserves the interior disk, and the bounded-time flow between returns stays in a slightly larger small tube. This proves orbital Lyapunov stability for arbitrary nearby configurations, allowing variation of linear impulse.
+
+\section{Other centered equilateral parameters}
+For $m(m+3)\ne0$, put $\beta=m/(m+3)$, translate to $P=0$, and fix the triangle radius to one. In the same Fourier coordinates, now $w_j=a\zeta^j+b\zeta^{-j}+c$, one can set $a=\sqrt{1-|b|^2-\beta|c|^2}>0$. The form is $3(d\Re b\wedge d\Im b+\beta d\Re c\wedge d\Im c)$ and the Hamiltonian is
+\[
+ -\log|a^3-b^3|-m\log|a^3+b^3+c^3-3abc|+\mathrm{const}.
+\]
+Put $Q=|b|^2+\beta|c|^2$. The homogeneous terms through fourth order are
+\begin{align*}
+ H_2 &= \tfrac32(1+m)Q+3m\Re(bc),\\
+ H_3 &= (1-m)\Re(b^3)-m\Re(c^3),\\
+ H_4 &= \tfrac34(1+m)Q^2+3mQ\Re(bc)+\tfrac92m\Re((bc)^2).
+\end{align*}
+The linear evolution on $(b,\bar c)$ is $-i$ times the real matrix with rows $(1+m,m)$ and $(-(m+3),-(1+m))$. Its square is $(1-m)\mathbf1$. This gives instability for $m>1$ and bounded linear motion for $m<1$, within the present domain. The Hessian is definite for $m<-3$ and $0<m<1$, giving orbital stability.
+
+\subsection{The semisimple resonance \texorpdfstring{$-3<m<0$}{-3<m<0}}
+Let $\nu=\sqrt{1-m}\in(1,2)$. In the variables $(b,\bar c)$ take eigenvectors
+$(-(\nu+1),\nu+2)$ and $(-(\nu-1),\nu-2)$, with corresponding coordinates $z_+,z_-$. Their symplectic weights are $n_+=6\nu(\nu+1)/(2-\nu)$ and $n_-=6\nu(\nu-1)/(\nu+2)$, both positive. Cyclic relabeling followed by rotation multiplies both coordinates by $\zeta$. Normalization can preserve this symmetry. At degree four, invariance under this action forces equal total holomorphic and antiholomorphic degree. Resonance with the opposite signed frequencies forces equality of these degrees in each mode separately. The resonant quartic is consequently a function of the two actions alone.
+
+On the action ray $n_+|z_+|^2=n_-|z_-|^2=1$, the quartic coefficient after eliminating cubics equals
+\begin{equation}
+ -\frac{223u^4-2097u^3+6652u^2-8416u+3584}{36u^2(u-1)},\qquad u=1-m.\label{eq:triangle}
+\end{equation}
+To reproduce the identity, substitute the two eigenvectors into $H_4$ and keep only $z_+^r z_-^{2-r}\bar z_+^r\bar z_-^{2-r}$. Write $H_3=\Re\sum_{r=0}^3 c_r z_+^r z_-^{3-r}$, with $c_r$ the coefficients of $(1-m)b^3-m\bar c^3$. The contribution to~\eqref{eq:quartic} from a mode with exponent $e_j$ in this monomial is
+$-c_r^2e_j^2 |z_+|^{2(e_+-\delta_{j+})}|z_-|^{2(e_--\delta_{j-})}/(2n_j\nu(2r-3))$. Terms with different $r$ have zero double average. Direct rational simplification yields~\eqref{eq:triangle}. Four disjoint sign-change intervals $(0.91,0.93),(1.55,1.56),(2.60,2.61),(4.32,4.34)$ isolate all four roots of its numerator. Exactly two lie in $(1,4)$.
+
+We give the twist argument at this semisimple resonance. After the cubic elimination and quartic normalization, all degree-five monomials are nonresonant, since a sum of five signed equal frequencies is nonzero. Remove degree five as well. In real actions and angles the Hamiltonian has linear part $\nu(I_+-I_-)$, an action quartic $Z_4(I)$, and remainder of order six in the Cartesian amplitudes. On the level of the equilibrium energy, solve for $I_+$ and use its angle as time. On an annulus $I_-\asymp\varepsilon$, the $2\pi$ return map is, after subtracting its integral linear rotation, the time step of an integrable twist of size $\varepsilon$ plus a $C^r$ error $O(\varepsilon^2)$ for each fixed $r$ in the rescaled coordinates $I_-/\varepsilon$. Its twist derivative at leading order is a nonzero multiple of $Z_4(1,1)$ when~\eqref{eq:triangle} is nonzero. The bounds follow by dividing the energy equation by the constant nonzero $\partial_{I_+}H$ and differentiating on a slightly larger annulus with both actions comparable to $\varepsilon$. Taking $\lfloor 1/\varepsilon\rfloor$ iterates gives an order-one twist and $O(\varepsilon)$ perturbation on the smaller annulus. The intermediate iterates remain in the larger annulus since each radial increment is $O(\varepsilon^2)$ in rescaled action. For each fixed sufficiently small $\varepsilon$, this also holds on all sufficiently nearby energy levels by smooth dependence. Moser's theorem gives an enclosing invariant circle for the iterate. The circles suspend to a barrier on the energy level, or equivalently their interiors are trapped for the iterated return map and its intermediate flow. The barrier lies where both actions are comparable and strictly positive. Every path from the origin to the exterior within its energy level must cross that annulus: $I_+-I_-=O((I_++I_-)^2+|H-H(0)|)$ fixes both actions there. This proves Lyapunov stability at the nondegenerate parameters. At $m\simeq-0.5528528253$ and $m\simeq-1.6053248862$ the quartic vanishes on the null ray. We analyze them at sixth order.
+
+With $U=bc$ and $W=b^3+c^3$, the next homogeneous terms before normalization are
+\begin{align*}
+ H_5&=\Re\bigl(\tfrac32 Qb^3-\tfrac32m QW-3m UW\bigr),\\
+ H_6&=\tfrac12(1+m)Q^3+
+ \Re\bigl(\tfrac12 b^6+3m UQ^2+9m U^2Q+\tfrac12m W^2+9m U^3\bigr).
+\end{align*}
+Let $D_j f=df X_{\chi_j}$, with $L_A\chi_3=H_3$ and
+$L_A\chi_4=K_4-Z_4$, where $Z_4$ is resonant. Before projecting onto the resonant monomials the sextic is
+\[
+ H_6 + D_3H_5+\tfrac12D_3^2H_4+\tfrac18D_3^3H_3
+       +D_4 Z_4+\tfrac12D_4(K_4-Z_4).
+\]
+The resonant projection of $D_4Z_4$ is zero. The fifth-order generating function does not affect degree six, since the cubic has been removed. Resonant terms of degree six allowed by the cyclic symmetry are functions of the actions plus a multiple of $\Re(z_+^3z_-^3)$. Real coefficients in these variables follow from the real expansion and the imaginary homological coefficients in each Lie bracket.
+
+The exact interval computation in \texttt{equilateral\_normal\_form.py} isolates the two $u$ values in $(1.552852825316,1.552852825318)$ and $(2.605324886149,2.605324886151)$. On the unit null action ray used in~\eqref{eq:triangle}, write the sextic as $A_6+B_6\cos(3\psi)$, $\psi=\arg z_++\arg z_-$. At the first root the bounds are $A_6\in(-3.247,-3.246)$, $B_6\in(-1.347,-1.346)$; at the second they are $A_6\in(0.626,0.627)$, $B_6\in(-0.120,-0.119)$. Thus the sextic is strictly sign definite on the null cone at both points.
+
+For completeness, write $J=I_+-I_-$ and $I=I_-$, with angles $\phi=\arg z_+$ and $\psi=\arg z_++\arg z_-$. The Hamiltonian on the equilibrium energy level solves for $J$. The normalized quartic vanishes at $J=0$ and so is divisible by $J$. Degree seven can be removed because the frequency sum of odd degree seven is nonzero. Consequently on the annulus $I\asymp\varepsilon$, the section dynamics with $\phi$ as time has leading Hamiltonian $I^3 f(\psi)$ with $f$ a constant nonzero multiple of $A_6+B_6\cos3\psi$, and error $O(I^4)$ with corresponding scaled derivatives. The integrable leading term has action
+\[
+ K=|E|^{1/3}\frac{1}{2\pi}\int_0^{2\pi}|f(\psi)|^{-1/3}\,d\psi
+\]
+and is a nonzero multiple of $K^3$ in that action coordinate. Its frequency derivative is nonzero on each positive annulus. In scaled coordinates the return map is the time step of this twist of size $\varepsilon^2$ plus error $O(\varepsilon^3)$. Taking $\lfloor\varepsilon^{-2}\rfloor$ iterates on a smaller annulus gives an order-one twist with $O(\varepsilon)$ error, as in the quartic case. A Moser invariant circle, and its persistence for nearby energies, supply the same barrier. This proves orbital Lyapunov stability at both sextic cases.
+
+\subsection{The equal-circulation triangle}
+At $m=1$, $H_2=3|b+\bar c/2|^2$ has Lagrangian kernel and nonzero nilpotent flow. The cubic restricted to the kernel is $-\Re(c^3)$. Canonical linear coordinates give
+$H=|p|^2/2-C\Re(q_1+iq_2)^3$ plus cubic terms involving $p$ and terms of degree at least four, with $C>0$. For instance, with $B=b+\bar c/2$, take $q_1=\Re c-2\Re B,q_2=\Im c,p_1=-3\Im B/2,p_2=-3\Re B/2$ and then scale the canonical pairs to normalize the kinetic term.
+
+Here is a direct instability proof for this degenerate point. Set $V_3(q)=-C\Re(q_1+iq_2)^3$ and seek an orbit approaching the origin as physical time tends to $+\infty$. With $q=t^{-2}Q$, $p=t^{-3}P$ and logarithmic time, the rescaled system at $s=1/t=0$ is $Q'=2Q+P$, $P'=3P-\nabla V_3(Q)$, $s'=-s$. The omitted terms have a factor $s$ and are analytic at $s=0$ because the original remainder has weighted order greater than six. At $Q_*=(2/C,0)$, $P_*=-2Q_*$ the Hessian of $V_3$ is $\operatorname{diag}(-12,12)$. The radial eigenvalues are $-1,6$, and the angular block has eigenvalues $(5\pm i\sqrt{47})/2$. The stable manifold has a direction with nonzero $s$ component: the stable spectral subspace projects onto the $s$-axis, since the unstable spectral subspace lies in $s=0$. It gives a nonconstant solution with $s>0$ approaching the origin in physical time. Applying the same argument to $H(q,-p)$ and reversing time gives a nonconstant orbit approaching the origin in backward time, which proves forward instability. The instability of this configuration was reported in the earlier vortex literature~\cite{NS,Kim}; the heptagon theorem of Cabral and Schmidt~\cite{CS} concerns a different degenerate configuration.
+
+\section{Global branch audit and classification}
+Here $u=l^2$. The branch labels refer to the non-equilateral locus. The census follows from the following elementary facts about $F$.
+\begin{itemize}
+\item $l=0$ is impossible and $F(-l,l)=-2(l^2+1)^2$. At $l=1$, $F=-2(k-1)(k^2+2k-1)$ and the two pole roots cannot solve the balance equations. At $l^2=1/3$, $F$ is a nonzero multiple of $(k+\sqrt3)(k^2-2\sqrt3 k/3+1)$, so the only real root is the centered configuration. At $l=\sqrt3$ the equation is linear and gives the equilateral point with permuted equal labels, which occurs at $m=1$ in~\eqref{eq:m}.
+\item For $l<\sqrt3$, the polynomial in $a=-k>0$ has one minimum, since its derivative has a positive leading coefficient and negative constant term. The constant term $3u^2-3u-2$ changes sign once at $u_*=(3+\sqrt{33})/6$. Thus there is exactly one negative root with $a>l$ for all $l<\sqrt3$, and a second negative root with $a<l$ precisely for $u_*<u<3$. The first gives A1 for $l<1$ and A2 for $l>1$. The second gives A3. For $u>3$, the discriminant is negative and there is one real root, negative, continuing A3. Indeed
+\[
+ \operatorname{disc}_k F=-4u(u-3)(u+1)^2
+   (3u^4-40u^3+214u^2-80u-81).
+\]
+The last factor has exactly one positive zero, in $(0.93,0.94)$: its second derivative is strictly positive and it starts negative with negative slope.
+\item For $l<\sqrt3$, $F$ as a function of $k>0$ has a single maximum. The positive roots appear as a connected pair at the discriminant zero in $(0.93,0.94)$. When $l>1$, the smaller positive root runs from the positive pole to $k=0$ at $u_*$, giving C2. The larger positive root crosses $k=\sqrt3$ once and continues as C1. To see there are no additional crossings,
+$F(\sqrt3,l)=6(l+1/\sqrt3)(l^3+\sqrt3l^2-3l-1/\sqrt3)$ has exactly one positive root. The remaining positive-root arc is connected, contains the square, and has $m>0$ by~\eqref{eq:m}; it is C0. The possible poles satisfy $u=1$ or $3u=1$, by polynomial division by $k^2+2kl-1$.
+\end{itemize}
+At non-pole configurations the eliminated equations are equivalent to the velocity balance with a common affine term. For $\omega\ne0$ this determines a rotation center. For $\omega=0$, all four velocities coincide, and when $3+m\ne0$ conservation of $P$ forces that common velocity to vanish.
+
+For clarity we give the link between the actual reduced $T,D$ and the polynomial certificates in the original bundle. A basis of the even tangent after imposing the impulse constraints has $\delta x$ rows $(-k,ml),(k,-ml),(0,0),(0,0)$, and $\delta y$ rows $(-1,-m),(-1,-m),(2,0),(0,2)$. The odd basis has these latter rows as $\delta x$ and $\delta y=0$. It fixes the rotation gauge by $\delta y_1=0$. Both are bases of their respective quotient planes for $m(m+3)\ne0$. The co-rotating Hessian projects to diagonal blocks $H_+,H_-$. Its symplectic coupling is
+$W=\bigl(\begin{smallmatrix}-6&-2m\\-2m&-2m(m+2)\end{smallmatrix}\bigr)$.
+Direct multiplication gives
+\[
+ T=\operatorname{tr}(W^{-1}H_-W^{-1}H_+),\qquad
+ D=\frac{\det H_+\det H_-}{64m^2(m+3)^2}.
+\]
+The pairwise contribution to each physical Hessian before projection is obtained from
+$\Gamma_i\Gamma_j(2 d_{ij}d_{ij}^T-|d_{ij}|^2\mathbf1)/|d_{ij}|^4$, with $d_{ij}=z_i-z_j$. This gives the projected entries used by the new symbolic replay \texttt{branch\_resultants.py}. For $x=k/l$, reduce in $\mathbb Q(u)[x]$ by $\widetilde F$. The resulting $x$-polynomial coefficients of $T,D,m+1,D/(m+1)$ have denominators dividing a constant times $(u-1)^2(u+1)^{13}$. The resultants of $\widetilde F$ with these remainders include the following factors, up to nonzero constants and powers of $u,u-1,u+1,u-3$:
+\[
+ \begin{array}{c|c}
+ T &(3u-1)P_T(u)\\
+ D &(3u-1)^2 Q_-(u)Q_{+1}(u)Q_{+2}(u)\\
+ m+1 & Q_{+1}(u)\\
+ D/(m+1) &(3u-1)^2 Q_-(u)Q_{+2}(u).
+ \end{array}
+\]
+This controls specialization outside the displayed exceptional ordinates. The archived exact M\"obius certificates give $Q_-,Q_{+2}>0$ for $u\ge0$, precisely two positive roots for $Q_{+1}$, and $P_T<0$ on $[1,73/50]$. The two exceptional $Q_{+1}$ ordinates are tested on the negative roots of $F$ by direct rational bounds on $m+1$, which exclude zero on those branches. On C0, $m+1>0$ by definition.
+
+The sign of $D$ on each negative-root arc is fixed by the resulting absence of zeros and the exact witnesses at $l=0.1,0.4$ for A1, $l=1.25$ for A2, and $l=1.35,2$ for A3. At $m=0$ and $m=-3$, the reduced characteristic coefficients extend from the full rotating characteristic polynomial by factoring out the trivial factors $\lambda^2(\lambda^2+\omega^2)$. The full derivative is rational in the positions and strengths there. This provides the needed continuity on the arcs even where the displayed symplectic reduction is singular. The $m=-3$ orbital conclusions themselves were proved in Section~3. The same argument for $T$, with $u\in(1,u_*)$ and witness at $l=1.1$, gives $T<0$ on C2. On C0, the no-zero result for $D$ transports positive definiteness of both blocks from the square. At $k=l=m=1$ their diagonal entries are respectively $10,10$ and $8,8$, and their off-diagonal entries are $2$ and $4$. The Dirichlet criterion and the impulse scaling argument prove nonlinear orbital stability.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Family or parameter & Bounded reduced linear flow & Nonlinear orbital stability\\
+\midrule
+C0 & yes & stable\\
+C1, $m_*<m<0$ & yes & stable\\
+C1, $m=m_*$ & no, Jordan blocks & stable\\
+C1, $-2<m<m_*$ & no & unstable\\
+C2, A1, A2, A3 & no & unstable\\
+Centered equilateral, $m<1$, $m\ne0$ & yes & stable\\
+Centered equilateral, $m\ge1$ & no & unstable\\
+\bottomrule
 \end{tabular}
-\caption{Complete branch inventory and stability classification of all non-equilateral symmetric kites on $F(k, l) = 0$ ($l > 0$).}
-\label{tab:branches}
-\end{table}
+\end{center}
+The translating C2 case at $m=-3$ is included. Here linear stability of the translating wave is measured on the fixed linear-impulse translation quotient, where a positive eigenvalue already proves instability under unrestricted shape perturbations. For the rotating cases the table removes the group tangencies. In particular, spectral stability at a Jordan collision is distinguished from boundedness of the linear flow.
 
-\section{$\mathbb{Z}_2$ Block-Diagonalization of the Reduced Hessian and Linearization}
+\section{Scope and reproducibility}
+The C1 interval verification checks closed boxes using exact floor/ceiling operations on scaled integers. Interval Gaussian elimination uses nonzero pivot enclosures. The two zero-total-circulation spectral computations use the same arithmetic. The archived Python sweep and its finite-time trajectories are supplementary diagnostics. The global branch analysis recomputes resultants and tests actual branch placements. The archived manuscript and its pure Lean algebraic certificates remain available for provenance.
 
-Let $F_2 = D^2 H_{\mathrm{eff}}(z)$ be the symmetric $8 \times 8$ Hessian of $H_{\mathrm{eff}}(z) = H(z) + \frac{\omega}{2}\sum_{i=1}^4 \Gamma_i |z_i - c|^2$ in coordinates $(x_1, y_1, x_2, y_2, x_3, y_3, x_4, y_4)$, and let $\Omega$ be the canonical vortex symplectic form $\Omega(u, v) = \sum_{i=1}^4 \Gamma_i (u_{x_i} v_{y_i} - u_{y_i} v_{x_i})$. In the co-rotating frame, the linearized dynamics is $\dot{\xi} = B \xi$ with $B = -\Omega^{-1} F_2$, whose $8 \times 8$ characteristic polynomial factors as
-\begin{equation}\label{eq:charpoly}
-\det(\lambda I_8 - B) = \lambda^2 (\lambda^2 + \omega^2) (\lambda^4 + T \lambda^2 + D),
-\end{equation}
-where $\pm i\omega$ correspond to planar translations and $\lambda^2 = 0$ corresponds to rotation and angular impulse conservation.
+The new Lean project defines the real collision-free trajectory equation, proves conservation of the Hamiltonian and both impulses in derivative form, verifies the virial and kite balance identities, and derives the kite curve from the real vector field. The old pure Lean certificate project remains replayable independently. The interval computations, symplectic reduction, KAM arguments and orbital stability theorems in this manuscript are outside the current Lean coverage.
 
-Under the kite reflection symmetry $(x, y) \mapsto (-x, y)$, perturbations decompose into the 4-dimensional even subspace $E_+$ ($\delta x_2 = -\delta x_1$, $\delta y_2 = \delta y_1$, $\delta x_3 = \delta x_4 = 0$) and odd subspace $E_-$ ($\delta x_2 = \delta x_1$, $\delta y_2 = -\delta y_1$, $\delta y_3 = \delta y_4 = 0$). Imposing linear impulse conservation $\sum \Gamma_i \delta z_i = 0$, angular impulse conservation $\sum \Gamma_i (z_i - c) \cdot \delta z_i = 0$ (whose $c_y$-term drops out identically once $\sum \Gamma_i \delta y_i = 0$), and taking the complement $\delta y_1 = 0$ to the rotation tangent vector $u_{\mathrm{rot}} = (-y_i + c_y, x_i) \in E_- \cap \ker F_2$ yields explicit $c_y$-independent basis matrices $N_+ \in \mathbb{R}^{8 \times 2}$ (even) and $N_- \in \mathbb{R}^{8 \times 2}$ (odd):
-\begin{equation}\label{eq:basis}
-N_+ = \begin{pmatrix}
--k & m l \\ -1 & -m \\ k & -m l \\ -1 & -m \\ 0 & 0 \\ 2 & 0 \\ 0 & 0 \\ 0 & 2
-\end{pmatrix}, \qquad
-N_- = \begin{pmatrix}
--1 & -m \\ 0 & 0 \\ -1 & -m \\ 0 & 0 \\ 2 & 0 \\ 0 & 0 \\ 0 & 2 \\ 0 & 0
-\end{pmatrix}.
-\end{equation}
-
-\begin{proposition}[Exact $\mathbb{Z}_2$ Reduction]\label{prop:z2}
-On the 4-dimensional reduced shape space $N_+ \oplus N_-$:
-\begin{enumerate}
-\item[\textup{(a)}] $N_+^T F_2 N_- = 0$, so the reduced Hessian is strictly block-diagonal: $F_{\mathrm{red}} = \operatorname{diag}(H_+, H_-)$ with $H_+ = N_+^T F_2 N_+$ and $H_- = N_-^T F_2 N_-$.
-\item[\textup{(b)}] The reduced symplectic form is $\Omega_{\mathrm{red}} = \begin{pmatrix} 0 & W \\ -W^T & 0 \end{pmatrix}$ where
-\[
-W = N_+^T \Omega N_- = \begin{pmatrix} -6 & -2 m \\ -2 m & -2 m (m + 2) \end{pmatrix}, \qquad \det W = 8 m (m + 3).
-\]
-\item[\textup{(c)}] Whenever $m(m + 3) \neq 0$, the reduced linearization $B_{\mathrm{red}}$ satisfies $B_{\mathrm{red}}^2|_{N_+} = P_{\mathrm{red}} := -W^{-1} H_- W^{-1} H_+$, and the nontrivial spectral invariants in~\eqref{eq:charpoly} are
-\[
-T = -\operatorname{tr}(P_{\mathrm{red}}) = \operatorname{tr}(W^{-1} H_- W^{-1} H_+), \qquad D = \det(P_{\mathrm{red}}) = \frac{\det(H_+) \det(H_-)}{64 m^2 (m + 3)^2}.
-\]
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-Part (a) follows from pairwise cancellation of symmetric $(1, 2)$ reflection blocks in $F_2$ (formalized in \texttt{HessianBlocks.lean}, \texttt{z2\_hessian\_cross\_zero}). Direct matrix multiplication gives $W$ and $\det W = 12 m (m + 2) - 4 m^2 = 8 m (m + 3)$ (\texttt{symplectic\_W\_det}). Since $W$ is symmetric, $\Omega_{\mathrm{red}}^{-1} = \begin{pmatrix} 0 & -W^{-1} \\ W^{-1} & 0 \end{pmatrix}$, so $B_{\mathrm{red}} = -\Omega_{\mathrm{red}}^{-1} \operatorname{diag}(H_+, H_-)$ maps $N_+ \leftrightarrow N_-$ and $B_{\mathrm{red}}^2|_{N_+} = -W^{-1} H_- W^{-1} H_+$.
-\end{proof}
-
-\begin{remark}[At the Square $(k, l) = (1, 1)$]
-Substituting $k = l = 1$, $m = 1$, $\omega = \frac{3}{2}$ into $H_+$ and $H_-$ yields the integer matrices
-\[
-H_+ = \begin{pmatrix} 10 & 2 \\ 2 & 10 \end{pmatrix} \quad (\det H_+ = 96 > 0), \qquad
-H_- = \begin{pmatrix} 8 & 4 \\ 4 & 8 \end{pmatrix} \quad (\det H_- = 48 > 0).
-\]
-By Sylvester's criterion (\texttt{square\_H\_plus\_pos\_def}, \texttt{square\_H\_minus\_pos\_def}), $F_{\mathrm{red}} \succ 0$ (signature $4+, 0-$) at the square.
-\end{remark}
-
-\section{Exact Resultants and M\"obius--Bernstein Certificates}\label{sec:certs}
-
-Working in the 3-dimensional quotient algebra $K = \mathbb{Q}(u)[x]/(\widetilde{F}(x, u))$, we compute the exact norms $\operatorname{Res}_x(\widetilde{F}, \cdot)$ of $\det H_-$, $\det H_+$, $D$, $T$, and $\Delta = T^2 - 4 D$. Clearing the trivial boundary factors $u$, $u + 1$, $u - 1$ (poles), $3 u - 1$ and $u - 3$ (centered equilateral triangle), the nontrivial irreducible integer polynomial factors in $u = l^2$ are:
-\begin{align}
-Q_-(u) &= 9 u^3 - 33 u^2 + 39 u + 1, \label{eq:Qm} \\
-Q_{+1}(u) &= 9 u^4 + 12 u^3 - 130 u^2 + 124 u + 1, \label{eq:Qp1} \\
-Q_{+2}(u) &= 36 u^{10} + 315 u^9 - 2457 u^8 - 1776 u^7 + 33264 u^6 - 61986 u^5 \nonumber\\
-&\quad + 51534 u^4 - 18904 u^3 + 324 u^2 + 1455 u + 243, \label{eq:Qp2} \\
-P_T(u) &= 972 u^{15} - 13923 u^{14} - 45594 u^{13} + 2059299 u^{12} - 17619264 u^{11} \nonumber\\
-&\quad + 71568333 u^{10} - 167801886 u^9 + 244564347 u^8 - 212535524 u^7 + 92606687 u^6 \nonumber\\
-&\quad - 10872406 u^5 - 858991 u^4 - 3151848 u^3 + 141111 u^2 + 8910 u + 81, \label{eq:PT} \\
-P_{\mathrm{Hopf}}(u) &= 11664 u^{20} - 506088 u^{19} + 9724761 u^{18} - 99200646 u^{17} + 661014513 u^{16} \nonumber\\
-&\quad - 3103558896 u^{15} + 10571584212 u^{14} - 26420331240 u^{13} + 48144424900 u^{12} \nonumber\\
-&\quad - 61844124512 u^{11} + 51190936766 u^{10} - 20298546660 u^9 - 4354792194 u^8 \nonumber\\
-&\quad + 7564439984 u^7 - 1338168092 u^6 - 1036053864 u^5 + 338569956 u^4 \nonumber\\
-&\quad + 11198088 u^3 + 3522609 u^2 + 116154 u + 729. \label{eq:PHopf}
-\end{align}
-Specifically:
-\begin{itemize}
-\item $\operatorname{Res}_x(\widetilde{F}, D_{\mathrm{num}})$ has nontrivial factors $Q_-(u) \cdot Q_{+1}(u) \cdot Q_{+2}(u)$ (all factors of $m = 0$ and $3 + m = 0$ cancel identically between $\det H_+ \det H_-$ and $\det(W)^2 = 64 m^2(m + 3)^2$).
-\item $Q_{+1}(u) = 0$ is the exact $m = -1$ locus, where the total virial $L = \sum_{i<j}\Gamma_i\Gamma_j = 3(1 + m)$ vanishes so the radial dilation vector enters $N_+ \cap \ker F_2$.
-\item $\operatorname{Res}_x(\widetilde{F}, T_{\mathrm{num}})$ has single nontrivial factor $P_T(u)$.
-\item $\operatorname{Res}_x(\widetilde{F}, \Delta_{\mathrm{num}})$ has nontrivial factors $R_6(u)^2 \cdot P_{\mathrm{Hopf}}(u)$, where the squared degree-6 factor $R_6(u)^2$ gives a single tangency ($u \approx 1.192864$, $l \approx 1.092183$, $m \approx 0.374573$) on the positive-definite branch $\mathrm{C0}$ (a definiteness-protected $1:1$ frequency crossing with no loss of stability).
-\end{itemize}
-
-To certify positivity, negativity, and strict monotonicity of these integer polynomials over any ordered field without floating-point arithmetic, we use the M\"obius--Bernstein transform: for $p(u) = \sum_{i=0}^d c_i u^i$ and rational interval $[p_a/q, p_b/q]$ ($q > 0$, $p_a < p_b$), setting $u = \frac{p_a + p_b t}{q(1 + t)}$ ($t \ge 0$) yields
-\[
-q^d (1 + t)^d p(u) = \sum_{i=0}^d c_i (p_a + p_b t)^i (q + q t)^{d - i} \in \mathbb{Z}[t].
-\]
-If every integer coefficient of this transformed polynomial is strictly positive (resp.\ negative) and $p(p_b/q) > 0$ (resp.\ $< 0$), then $p(u) > 0$ (resp.\ $< 0$) throughout $[p_a/q, p_b/q]$; similarly $q^d p(p_a/q + t) \in \mathbb{Z}[t]$ certifies positivity on $[p_a/q, \infty)$. All certificates below are proved in \texttt{MobiusCert.lean} and \texttt{SignCertificates.lean} by pure kernel reduction.
-
-\begin{lemma}[Kernel-Checked Polynomial Certificates]\label{lem:certs}
-For all $u \in \mathbb{R}$:
-\begin{enumerate}
-\item[\textup{(1)}] $4 Q_-(u) = u(6 u - 11)^2 + 35 u + 4 > 0$ for all $u \ge 0$.
-\item[\textup{(2)}] $Q_{+2}(u) > 0$ for all $u \ge 0$ (all-positive M\"obius--Bernstein transforms on $[0, 1]$, $[1, 2]$, $[2, 4]$, and shift $[4, \infty)$).
-\item[\textup{(3)}] $Q_{+1}(u) > 0$ on $[0, 6/5]$, $Q_{+1}'(u) < 0$ on $[6/5, 5/4]$ with $Q_{+1}(6/5) > 0 > Q_{+1}(5/4)$, $Q_{+1}(u) < 0$ on $[5/4, 23/10]$, $Q_{+1}'(u) > 0$ on $[23/10, 12/5]$ with $Q_{+1}(23/10) < 0 < Q_{+1}(12/5)$, and $Q_{+1}(u) > 0$ on $[12/5, \infty)$. Hence $Q_{+1}$ has exactly two positive roots: $u_1 \approx 1.226949 \in (6/5, 5/4)$ (on $\mathrm{C2}$) and $u_2 \approx 2.322755 \in (23/10, 12/5)$ (on $\mathrm{C1}$).
-\item[\textup{(4)}] $P_T(u) < 0$ throughout $[1, 73/50] \supset [1, l_*^2]$ (all-negative M\"obius--Bernstein transform). On $[3/2, 233/100]$, $P_T(u) > 0$ on $[3/2, 227/100]$, $P_T'(u) < 0$ on $[227/100, 228/100]$ with $P_T(227/100) > 0 > P_T(228/100)$, and $P_T(u) < 0$ on $[228/100, 233/100]$, isolating the unique branch-$\mathrm{C1}$ root $u_T \approx 2.271468 \in (2.27, 2.28)$.
-\item[\textup{(5)}] On $[142/100, 233/100] \supset [\tan^2 50^\circ, u_2]$, $P_{\mathrm{Hopf}}(u) > 0$ on $[1.42, 1.52]$, $P_{\mathrm{Hopf}}'(u) < 0$ on $[1.52, 1.53]$ with $P_{\mathrm{Hopf}}(1.52) > 0 > P_{\mathrm{Hopf}}(1.53)$ (isolating the unique Hamiltonian Hopf root $u_{\mathrm{HH}} \approx 1.522195 \in (1.52, 1.53)$), $P_{\mathrm{Hopf}}(u) < 0$ on $[1.53, 1.80]$ and $[1.80, 2.31]$, $P_{\mathrm{Hopf}}'(u) > 0$ on $[2.31, 2.32]$ with $P_{\mathrm{Hopf}}(2.31) < 0 < P_{\mathrm{Hopf}}(2.32)$ (isolating $u_{\mathrm{RP}} \approx 2.314731 \in (2.31, 2.32)$), and $P_{\mathrm{Hopf}}(u) > 0$ on $[2.32, 2.33]$.
-\end{enumerate}
-\end{lemma}
-
-\section{Proof of Theorem~\ref{thm:main}}
-
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-\textbf{Branch $\mathrm{C0}$ ($m > 0$).} Along the connected convex branch $\mathrm{C0}$, $m > 0$, $\Gamma = 3 + m > 0$, and $k^2 + 2 k l - 1 > 0$, so neither $m = 0$, $m = -1$, $m = -3$, nor the pole locus occurs. By Lemma~\ref{lem:certs}(1)--(2), $Q_-(u) > 0$ and $Q_{+2}(u) > 0$ for all $u \ge 0$; hence $\det H_+$ and $\det H_-$ never vanish on $\mathrm{C0}$. Since $H_+ \succ 0$ and $H_- \succ 0$ at the square $(1, 1) \in \mathrm{C0}$, continuity of eigenvalues yields $F_{\mathrm{red}} = \operatorname{diag}(H_+, H_-) \succ 0$ everywhere on $\mathrm{C0}$. Since $\Gamma = 3 + m > 0$, Roberts's Dirichlet--Energy--Casimir theorem~\cite{Roberts2013,Ohsawa2026} implies nonlinear Lyapunov stability modulo $\mathrm{SE}(2)$ for all $m > 0$.
-
-\textbf{Concave branches $\mathrm{A1}, \mathrm{A2}, \mathrm{A3}$.} Because $Q_-(u) > 0$ and $Q_{+2}(u) > 0$ for all $u \ge 0$, and the only two positive roots of $Q_{+1}(u) = 0$ ($u_1 \approx 1.2269$, $u_2 \approx 2.3228$) correspond to $m = -1$ on the convex branches $\mathrm{C2}$ ($k_1 \approx 0.1549 > 0$) and $\mathrm{C1}$ ($k_2 \approx 3.8243 > 0$), the reduced determinant $D$ never vanishes anywhere on the non-equilateral concave branches $\mathrm{A1}, \mathrm{A2}, \mathrm{A3}$ (including across $m = -3$ on $\mathrm{A2}$ at $u = 1 + 2/\sqrt{3}$, where the $(m+3)$ factor cancels identically and $D \approx -0.1324 < 0$). Evaluating $D < 0$ at one sample point on each connected component of $\mathrm{A1} \setminus \{1/\sqrt{3}\}$, $\mathrm{A2}$, and $\mathrm{A3} \setminus \{\sqrt{3}\}$ proves $D < 0$ everywhere on $\mathrm{A1}, \mathrm{A2}, \mathrm{A3}$. Since $q(\mu) = \mu^2 + T\mu + D$ satisfies $q(0) = D < 0$ and $q(R) > 0$ for large $R > 0$ (\texttt{instability\_of\_D\_neg}), there is a strictly positive real root $\mu = \lambda^2 > 0$, yielding a hyperbolic real eigenvalue $\lambda > 0$ and hence linear and nonlinear instability.
-
-\textbf{Convex branch $\mathrm{C2}$ ($m < 0$).} On $\mathrm{C2}$, $u = l^2 \in (1, l_*^2)$ with $l_*^2 = (3 + \sqrt{33})/6 \approx 1.457427 < 73/50$. By Lemma~\ref{lem:certs}(4), $P_T(u) < 0$ on $[1, 73/50]$, so $T$ never vanishes on $\mathrm{C2}$. Since $T \approx -19.34 < 0$ at $l = 1.05 \in \mathrm{C2}$, we have $T < 0$ everywhere on $\mathrm{C2}$ (including the fixed equilibrium $m = -3, \omega = 0$ at $l \approx 1.04818$ where $T \approx -19.97$, and $m = -1$ at $l_1 \approx 1.10768$ where $T \approx -10.00$). By Vieta's relation $\mu_1 + \mu_2 = -T > 0$ (\texttt{instability\_of\_T\_neg}), $\lambda^4 + T\lambda^2 + D = 0$ cannot have two strictly negative real $\lambda^2$-roots; thus there is always an eigenvalue with $\operatorname{Re}\lambda > 0$, giving linear and nonlinear instability throughout $\mathrm{C2}$.
-
-\textbf{Convex branch $\mathrm{C1}$ ($-2 < m < 0$).} On $\mathrm{C1}$, $u = l^2$ increases monotonically from $\tan^2 50^\circ \approx 1.420277$ ($m = 0$) through $u_2 \approx 2.322755$ ($m = -1$) to $3$ ($m \to -2^+$). For $u \in (u_2, 3)$ ($m \in (-2, -1)$), $D < 0$ (no zeros by Lemma~\ref{lem:certs}(1)--(3)), giving hyperbolic instability. For $u \in (\tan^2 50^\circ, u_2)$ ($m \in (-1, 0)$), $D > 0$. By Lemma~\ref{lem:certs}(4)--(5), the unique zeros of $P_{\mathrm{Hopf}}$ and $P_T$ on $\mathrm{C1}$ are ordered as
-\[
-\tan^2 50^\circ < u_{\mathrm{HH}} \in (1.52, 1.53) < u_T \in (2.27, 2.28) < u_{\mathrm{RP}} \in (2.31, 2.32) < u_2 \approx 2.3228.
-\]
-Hence: (i) on $(\tan^2 50^\circ, u_{\mathrm{HH}})$ ($m \in (m_{\mathrm{HH}}, 0)$), $T > 0$, $D > 0$, $\Delta > 0$, so \texttt{biquadratic\_two\_distinct\_neg\_roots} gives two distinct strictly negative roots $\mu_1 < \mu_2 < 0$ and thus two distinct purely imaginary pairs $\pm i\omega_1, \pm i\omega_2$ (linearly stable, indefinite $2+, 2-$ Hessian); (ii) at $u = u_{\mathrm{HH}}$ ($m = m_{\mathrm{HH}}$), $\Delta = 0$ and the off-diagonal entries of $P_{\mathrm{red}}$ are nonzero ($(P_{\mathrm{red}})_{12} \approx -0.01082$, $(P_{\mathrm{red}})_{21} \approx 0.23899$), so $P_{\mathrm{red}}$ is non-diagonalizable (\texttt{jordan\_nondiag\_2x2}) and $B_{\mathrm{red}}$ has nontrivial $2 \times 2$ Jordan blocks for $\pm i\sqrt{T/2}$ (linearly unstable); (iii) on $(u_{\mathrm{HH}}, u_{\mathrm{RP}})$, $\Delta < 0$, so \texttt{instability\_of\_Delta\_neg} rules out real $\mu = \lambda^2$, giving a complex quartet $\pm \alpha \pm i\beta$ with $\alpha > 0$ (linearly and nonlinearly unstable); and (iv) on $[u_{\mathrm{RP}}, u_2]$, $u > u_T$ implies $T < 0$, giving real-pair instability by \texttt{instability\_of\_T\_neg}.
-
-\textbf{Centered equilateral triangle \textup{(E)}.} At $(k, l) = (-\sqrt{3}, 1/\sqrt{3})$ with $\omega = \frac{3}{4}(m + 1)$, direct evaluation gives
-\[
-H_+ = \begin{pmatrix} 9(m+1) & -6m \\ -6m & m(3-m) \end{pmatrix}, \qquad
-4 H_- = \begin{pmatrix} 9(m+1) & 3m(3m+7) \\ 3m(3m+7) & m(9m^2 + 29m + 12) \end{pmatrix},
-\]
-with $\det H_+ = -9m(m-1)(m+3)$, $\det(4 H_-) = -36 m(m-1)(m+3)$, $T(m) = -\frac{9}{8}(m-1)$, $D(m) = \frac{81}{256}(m-1)^2$, and $\Delta(m) = 0$. Sylvester's criterion yields $H_+, H_- \succ 0$ for $0 < m < 1$, $H_+, H_- \prec 0$ for $m < -3$ (nonlinearly Lyapunov stable in both regimes, as $\Gamma = 3 + m \neq 0$), and $T(m) < 0$ for $m > 1$ (linearly and nonlinearly unstable), formalized in \texttt{HessianBlocks.lean}.
-\end{proof}
-
-\section{Formal Verification in Pure Lean 4.36.0 and Independent Python Audit}
-
-The complete algebraic, spectral, and M\"obius--Bernstein proof is formalized in pure Lean~4.36.0 (\texttt{lean\_kite/}) with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms:
-\begin{itemize}
-\item \texttt{OrderedField.lean}, \texttt{RingNorm.lean}: pure ordered-field infrastructure and reflective polynomial normalizer.
-\item \texttt{MobiusCert.lean}: formal proof of the exact M\"obius--Bernstein interval and ray positivity/negativity theorems (\texttt{mobius\_pos\_on\_Icc}, \texttt{mobius\_neg\_on\_Icc}, \texttt{shift\_pos\_on\_Ici}).
-\item \texttt{SpectralLemmas.lean}: $2 \times 2$ Sylvester definiteness, biquadratic spectral stability and instability criteria ($D < 0$, $T < 0$, $\Delta < 0$), and $2 \times 2$ Jordan non-diagonalizability.
-\item \texttt{KiteEquilibrium.lean}: exact curve non-collision, non-vanishing $l$, even symmetry, square point, and pole-locus classification.
-\item \texttt{HessianBlocks.lean}: exact $\mathbb{Z}_2$ block-diagonalization, $\det W = 8m(m+3)$, square positive definiteness, and centered equilateral triangle classification.
-\item \texttt{SignCertificates.lean}, \texttt{MainTheorem.lean}: all kernel-checked certificates for $Q_-$, $Q_{+1}$, $Q_{+2}$, $P_T$, $P_{\mathrm{Hopf}}$, and the six main classification theorems.
-\end{itemize}
-Building the full project via \texttt{lake build} completes 20/20 jobs with 0 errors and 0 warnings; \texttt{\#print axioms} confirms that every main theorem depends solely on the three standard Lean core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
-
-In addition, the standalone zero-dependency Python~3 script \texttt{verify.py} independently verifies all 18 exact integer M\"obius--Bernstein certificates, audits 176 points across all six branches $\mathrm{C0}, \mathrm{C1}, \mathrm{C2}, \mathrm{A1}, \mathrm{A2}, \mathrm{A3}$, and runs direct nonlinear fourth-order Runge--Kutta (RK4) integrations of~\eqref{eq:vortex-ode} in $\mathbb{R}^2$ ($T = 60$, Hamiltonian drift $< 4 \times 10^{-8}$), confirming bounded pairwise-distance oscillations on $\mathrm{C0}$ and $\mathrm{C1}$ ($m \in (m_{\mathrm{HH}}, 0)$) and exponential shape divergence on $\mathrm{A1}, \mathrm{A2}, \mathrm{A3}, \mathrm{C2}$, and $\mathrm{C1}$ ($m < m_{\mathrm{HH}}$).
-
-\begin{thebibliography}{9}
-\bibitem{CS1999}
-H.~E.~Cabral and D.~S.~Schmidt,
-\emph{Stability of relative equilibria in the problem of $N+1$ vortices},
-SIAM J.\ Math.\ Anal.\ \textbf{31}(2), 231--250 (1999).
-
-\bibitem{MR2018}
-B.~Menezes and G.~E.~Roberts,
-\emph{Existence and stability of four-vortex collinear relative equilibria with three equal vorticities},
-SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{17}(1), 1023--1051 (2018).
-\url{https://arxiv.org/abs/1704.08647}
-
-\bibitem{Ohsawa2026}
-T.~Ohsawa,
-\emph{Nonlinear stability of relative equilibria in the planar $N$-vortex problem with non-zero total circulation},
-Physica D \textbf{497}, 135387 (2026).
-\url{https://arxiv.org/abs/2406.12144}
-
-\bibitem{PST2015}
-E.~P\'erez-Chavela, M.~Santoprete, and C.~Tamayo,
-\emph{Symmetric relative equilibria in the four-vortex problem with three equal vorticities},
-Regul.\ Chaotic Dyn.\ \textbf{20}(1), 53--72 (2015).
-\url{https://arxiv.org/pdf/1407.7151}
-
-\bibitem{Roberts2013}
-G.~E.~Roberts,
-\emph{Stability of relative equilibria in the planar $n$-vortex problem},
-SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{12}(2), 1114--1134 (2013).
-\url{https://arxiv.org/abs/1301.6194}
-
-\bibitem{Roberts2018}
-G.~E.~Roberts,
-\emph{Morse theory and relative equilibria in the planar $n$-vortex problem},
-Arch.\ Ration.\ Mech.\ Anal.\ \textbf{228}(1), 209--236 (2018).
-\url{https://arxiv.org/abs/1709.01242}
+\begin{thebibliography}{99}
+\bibitem{Roberts} G. E. Roberts, \emph{Morse theory and relative equilibria in the planar $n$-vortex problem}, Arch. Ration. Mech. Anal. 228 (2018), 209--236, \url{https://arxiv.org/abs/1709.01242}.
+\bibitem{PST} E. P\'erez-Chavela, M. Santoprete and C. Tamayo, \emph{Symmetric relative equilibria in the four-vortex problem with three equal vorticities}, Regul. Chaotic Dyn. 20 (2015), 53--72, \url{https://arxiv.org/abs/1407.7151}.
+\bibitem{BC} E. P\'erez-Chavela, M. Santoprete and C. Tamayo, \emph{Bifurcation of relative equilibria for vortices and general homogeneous potentials}, \url{https://doi.org/10.1007/s12346-020-00350-z}.
+\bibitem{MR} B. Menezes and G. E. Roberts, \emph{Existence and stability of four-vortex collinear relative equilibria with three equal vorticities}, SIAM J. Appl. Dyn. Syst. 17 (2018), 1023--1051, \url{https://arxiv.org/abs/1704.08647}.
+\bibitem{Ohsawa} T. Ohsawa, \emph{Nonlinear stability of relative equilibria in the planar $N$-vortex problem with non-zero total circulation}, \url{https://arxiv.org/abs/2406.12144}.
+\bibitem{Arnold} V. I. Arnold, \emph{The stability of the equilibrium position of a Hamiltonian system of ordinary differential equations in the general elliptic case}, Soviet Math. Dokl. 2 (1961), 247--249. See also K. R. Meyer, G. R. Hall and D. Offin, \emph{Introduction to Hamiltonian Dynamical Systems and the $N$-Body Problem}, Springer.
+\bibitem{LM} L. M. Lerman and A. P. Markova, \emph{On stability at the Hamiltonian Hopf bifurcation}, Regul. Chaotic Dyn. 14 (2009), 148--162, \url{https://doi.org/10.1134/S1560354709010109}.
+\bibitem{Moser} J. Moser, \emph{On invariant curves of area-preserving mappings of an annulus}, Nachr. Akad. Wiss. G\"ottingen Math.-Phys. Kl. II (1962), 1--20.
+\bibitem{CS} H. E. Cabral and D. S. Schmidt, \emph{Stability of relative equilibria in the problem of $N+1$ vortices}, SIAM J. Math. Anal. 31 (1999), 231--250, \url{https://doi.org/10.1137/S0036141098302124}.
+\bibitem{NS} E. A. Novikov and Yu. B. Sedov, \emph{Stochastic properties of a four-vortex system}, Sov. Phys. JETP 48 (1978), 440--445, \url{https://www.jetp.ras.ru/cgi-bin/dn/e_048_03_0440.pdf}.
+\bibitem{Kim} W. Kim, \emph{Classification of stationary configurations of four identical point vortices}, \url{https://arxiv.org/abs/2609.15090}.
 \end{thebibliography}
-
 \end{document}

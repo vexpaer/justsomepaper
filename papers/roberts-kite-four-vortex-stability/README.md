@@ -1,35 +1,49 @@
-# Roberts four-vortex symmetric kite stability (2018)
+# Symmetric four-vortex kite stability
 
 **Vexpaer & many AI**
 
-## Scope and status
+The revised manuscript gives a computer-assisted mathematical classification of the symmetric kite relative equilibria with circulations `(1, 1, 1, m)`, including the zero-total-circulation translating case. The nonlinear conclusions use classical Hamiltonian stability and twist theorems.
 
-Partial research candidate: six-branch spectral classification and Hopf threshold for symmetric kites with three equal circulations. Nonlinear stability in the C1 spectrally stable region remains open; no complete classification claim.
+| Family | Bounded reduced linear flow | Nonlinear orbital stability |
+| --- | --- | --- |
+| C0 | Yes | Stable |
+| C1, `m_HH < m < 0` | Yes | Stable |
+| C1, `m = m_HH` | No, nonsemisimple imaginary pair | Stable |
+| C1, `-2 < m < m_HH` | No | Unstable |
+| C2 and A1–A3 | No | Unstable |
+| Centered equilateral, `m < 1` and `m ≠ 0` | Yes | Stable |
+| Centered equilateral, `m ≥ 1` | No | Unstable |
 
-## Priority and prior work
+The C1 threshold satisfies `-0.133786199 < m_HH < -0.133786197`. Its simple elliptic interval has no order-three or order-four resonances and has strictly nonzero isoenergetic quartic coefficient throughout. The two quartic degeneracies of the centered equilateral family are resolved by sign-definite sextic normal forms. The centered equilateral result at `m = -3` allows perturbations that change linear impulse.
 
-Original problem [Roberts, arXiv:1709.01242, §5](https://arxiv.org/abs/1709.01242); existence/counting [arXiv:1407.7151](https://arxiv.org/abs/1407.7151), collinear stability [arXiv:1704.08647](https://arxiv.org/abs/1704.08647), and related framework [arXiv:2406.12144](https://arxiv.org/abs/2406.12144). The six-branch classification and Hopf threshold are provisional novelty candidates; full theorem and full Lean priority are not established.
+## Priority
 
-## Lean verification
+- **Mathematics.** Provisional first located proof of the full symmetric-kite classification and of the C1 nonlinear stability interval including the Hamiltonian–Hopf point. The archived v0.1.0 already contains the proposed spectral threshold and several branch claims. [Roberts §5](https://arxiv.org/abs/1709.01242) states the research direction. [Pérez-Chavela–Santoprete–Tamayo (2015)](https://arxiv.org/abs/1407.7151) and [2020](https://doi.org/10.1007/s12346-020-00350-z) establish existence and bifurcation results. [Menezes–Roberts (2018)](https://arxiv.org/abs/1704.08647) analyze collinear configurations. [Lerman–Markova (2009)](https://doi.org/10.1134/S1560354709010109) supply the general Hamiltonian–Hopf stability theorem.
+- **Prior special cases.** The symmetric zero-total-circulation shapes were previously identified. Equilateral instability at equal circulations was already reported by [Novikov–Sedov (1978)](https://www.jetp.ras.ru/cgi-bin/dn/e_048_03_0440.pdf) and addressed in [Kim (2026)](https://arxiv.org/abs/2609.15090). The earlier [Cabral–Schmidt](https://doi.org/10.1137/S0036141098302124) and [Ohsawa](https://arxiv.org/abs/2406.12144) papers overlap with centered polygons and general stability criteria.
+- **Lean.** GitHub code and web searches located no earlier Lean development of this particular real kite-balance and virial calculation. The formalization priority of the stability theorem is unestablished because that theorem remains outside the Lean coverage.
 
-Partial: Gemini reported 20/20. Lean contains algebraic sign certificates, quadratic forms and conditional spectral criteria; actual Hamiltonian dynamics and nonlinear stability are not formalized end to end. Original manuscript title overstates coverage; the repository scope statement governs.
+## Lean coverage
 
-[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/roberts-kite-four-vortex-stability-lean.yml). [Release v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.1.0) is published; a successful build verifies only the statements actually formalized.
+The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE and proves local conservation of the Hamiltonian, linear impulse and angular impulse, the four-vortex virial, exclusion of a stationary `m = -3` configuration, and the kite balance and curve equations. The [axiom audit](lean/Audit.lean) permits only `propext`, `Classical.choice` and `Quot.sound`. End-to-end Lean verification of the classification, including the interval certificates, analytic reductions, and KAM arguments, remains open.
 
-## Artifacts
+## Reproduce
 
-- [Original source ZIP](original.zip), containing the complete supplied Lean project.
-- [Manuscript PDF](paper.pdf) and [TeX source](paper.tex), unmodified from the archived delivery. Scope qualifications above supersede any broader claims in the supplied manuscript.
-- [Python reproduction script](verify.py).
-
-To replay the supplied Lean project:
+- [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)
+- [C1 interval certificate](c1_normal_form.py), [centered equilateral certificates](equilateral_normal_form.py), [zero-total-circulation checks](zero_total_circulation.py), and [global resultant checks](branch_resultants.py)
+- [Archived source bundle](original.zip), [archived diagnostic script](verify.py), and [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.1.0)
 
 ```sh
-unzip -q original.zip -d extracted
-cd extracted/lean_kite
+python3 c1_normal_form.py --jobs 2
+python3 equilateral_normal_form.py
+python3 zero_total_circulation.py
+python3 -m pip install sympy==1.14.0
+python3 branch_resultants.py
+python3 verify.py
+
+cd lean
+lake exe cache get
 lake build
+lake env lean Audit.lean
 ```
 
-The pinned toolchain is Lean 4.36.0. AI-assisted research, manuscript and formalization; priority claims are not external peer review.
-
-[CI replay and scoped axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/47039042345); the stated mathematical and formalization limitations remain.
+[v0.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.2.0) and [GitHub Actions](https://github.com/vexpaer/justsomepaper/actions/workflows/roberts-kite-four-vortex-stability-lean.yml)

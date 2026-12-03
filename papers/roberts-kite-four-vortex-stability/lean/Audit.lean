@@ -1,0 +1,9 @@
+import KiteDynamics
+
+#print axioms KiteDynamics.linearImpulse_conserved_at
+#print axioms KiteDynamics.angularImpulse_conserved_at
+#print axioms KiteDynamics.hamiltonian_conserved_at
+#print axioms KiteDynamics.four_vortex_virial
+#print axioms KiteDynamics.no_stationary_at_zero_total_circulation
+#print axioms KiteDynamics.kite_balance
+#print axioms KiteDynamics.rotating_kite_on_curve

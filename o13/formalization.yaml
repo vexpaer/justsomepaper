@@ -1,0 +1,51 @@
+version: v0.4
+project:
+  name: Entanglement-depth bounds for complete quantum battery charging
+  description: The exact Lean global Margolus–Levitin and Mandelstam–Tamm speed bound for finite-qubit all-down to all-up charging.
+  authors: [Ximing Wang]
+  responsible_maintainers: [Ximing Wang]
+  license: MIT
+classification:
+  arxiv: [quant-ph]
+  msc2020: [81P40, 81P45]
+sources:
+- title: Open Quantum Problem O13
+  id: https://openquantumproblems.com/p/O13
+  relationship: formalizes
+- title: Complete Proof and Lean 4 Formalization of the Entanglement-Depth Speed Frontier for Complete Quantum Battery Charging
+  id: 10.5281/zenodo.24648757
+  location: https://doi.org/10.5281/zenodo.24648757
+  relationship: formalizes
+- title: Entanglement-speed conjecture and special cases
+  id: arXiv:2503.02667
+  location: https://arxiv.org/abs/2503.02667
+  relationship: background
+- title: Earlier announcement of the staircase frontier
+  id: arXiv:2605.16935v1
+  location: https://arxiv.org/abs/2605.16935v1
+  relationship: background
+- title: Earlier public account of the fixed-partition reduction and variance bound
+  id: https://github.com/Asakitan/partial-quantum-battery-depth-frontiers/blob/proof-v1.0.1/PROOF.md
+  relationship: background
+status:
+  scope: Global speed bound with fixed finite Hermitian Hamiltonian and time-uniform entanglement-depth assumption along the trajectory. Sharpness is not a compared theorem in this package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Ported the original Lean proof to modules and prepared a statement-only Challenge retaining the existing definitions.
+  spend_usd: not tracked
+  notes: Research development was AI-assisted; prior mathematical results are credited.
+review:
+  status: self-assessed
+alignment:
+  namespace: O13Battery
+  statements:
+  - source: Exact Lean global speed bound in the archived formalization.
+    lean: O13Battery.o13_global_conjecture
+    module: Solution
+    status: proved

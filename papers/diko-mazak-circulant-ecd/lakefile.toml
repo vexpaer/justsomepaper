@@ -1,7 +1,0 @@
-name = "CirculantECD"
-version = "0.1.0"
-defaultTargets = ["CirculantECD"]
-
-
-[[lean_lib]]
-name = "CirculantECD"

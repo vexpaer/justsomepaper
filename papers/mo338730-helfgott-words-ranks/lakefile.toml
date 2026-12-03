@@ -1,6 +1,0 @@
-name = "MO338730Formal"
-version = "0.1.0"
-defaultTargets = ["MO338730Formal"]
-
-[[lean_lib]]
-name = "MO338730Formal"

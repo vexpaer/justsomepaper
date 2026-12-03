@@ -1,5 +1,0 @@
-name = "FischermannUMD"
-defaultTargets = ["FischermannUMD"]
-
-[[lean_lib]]
-name = "FischermannUMD"

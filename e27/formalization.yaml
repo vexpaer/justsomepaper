@@ -1,0 +1,41 @@
+version: v0.4
+project:
+  name: Eighth-root subadditivity of the four-replica stabilizer functional
+  description: The unconditional inequality for the concrete stabilizer functional of the sum of two Hermitian matrices.
+  authors: [Ximing Wang]
+  responsible_maintainers: [Ximing Wang]
+  license: MIT
+classification:
+  arxiv: [quant-ph]
+  msc2020: [81P45, 15A45]
+sources:
+- title: Spectral geometry of nonlocal stabilizer entropy
+  id: arXiv:2609.13106v2
+  location: https://arxiv.org/abs/2609.13106
+  authors: [P. Sierant]
+  relationship: background
+- title: Lean formalization of Theorem 1 in justsomepaper
+  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/papers/e27-nonlocal-magic-constant/E27NonlocalMagic/PauliFunctional.lean
+  relationship: formalizes
+status:
+  scope: Only the unconditional Hermitian-matrix eighth-root subadditivity theorem. The later conditional bounds and the full E27 conjecture are not part of the challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Ported the verified theorem and proof dependencies to modules; extracted exact definitions and theorem for Challenge.
+  spend_usd: not tracked
+  notes: The archived development discloses AI assistance.
+review:
+  status: self-assessed
+alignment:
+  namespace: E27NonlocalMagic
+  statements:
+  - source: Theorem 1, exact unconditional eighth-root subadditivity statement.
+    lean: E27NonlocalMagic.G_mat_eighth_root_subadd
+    module: Solution
+    status: proved

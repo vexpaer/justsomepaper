@@ -1,1 +1,0 @@
-Initial archival release of the supplied A380179 manuscript and Lean proof bundle. Original PDF, TeX, and ZIP are preserved; Lean source is extracted from the ZIP without Google Docs conversion. Mathematical priority is provisional and independent Lean verification is pending.

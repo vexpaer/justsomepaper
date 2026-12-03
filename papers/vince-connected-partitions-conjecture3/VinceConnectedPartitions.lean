@@ -1,2 +1,0 @@
-import VinceConnectedPartitions.Basic
-import VinceConnectedPartitions.Main

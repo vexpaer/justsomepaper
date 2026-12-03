@@ -6,6 +6,9 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Fischermann–Rautenbach–Volkmann 2003](papers/fischermann-umd/PRIORITY.md): provisional first general mathematical proof and first full Lean formalization; 2003 boundary/construction and 2010 γ=2 credited. 2025 bipartite conjecture is distinct.
+
+
 ### OEIS conjectures
 
 | Paper | Recorded priority and prior work |

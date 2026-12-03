@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**81 research paper directories · 13 independent formalizations · 94 indexed projects**
+**82 research paper directories · 13 independent formalizations · 95 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -23,10 +23,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- |
 | [MO 512552 — Normal subgroup densities](papers/mo512552-normal-subgroup-density/) | Provisional first complete resolution: every real in [0,1] occurs as an asymptotic normal-subgroup density of an infinite residually finite group | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo512552-normal-subgroup-density-v1.0.0) | [![MO 512552](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo512552-normal-subgroup-density-lean.yml?branch=main&label=MO%20512552)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml) |
 
-### Graph theory (24)
+### Graph theory (25)
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
+| [Fischermann–Rautenbach–Volkmann 2003 — unique minimum dominating sets](papers/fischermann-umd/) | Provisional first complete general proof: exact maximum edge count for every γ ≥ 2 and n ≥ 3γ; Lean upper bound and extremal construction | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/fischermann-umd-v1.0.0) | [![Fischermann UMD](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/fischermann-umd-lean.yml?branch=main&label=Fischermann%20UMD)](https://github.com/vexpaer/justsomepaper/actions/workflows/fischermann-umd-lean.yml) |
 | [Benakli et al. Conjecture 3.7 — threshold strong dimension](papers/benakli-threshold-strong-dimension/) | Provisional first complete disproof via a bandwidth bound; periodic coordinate model has gap ≤ 3 for all n ≥ 1; independent coarse bound proves the original conjecture false directly from its chain construction. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/benakli-threshold-strong-dimension-v1.0.0) | [![Benakli 3.7](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/benakli-threshold-strong-dimension-lean.yml?branch=main&label=Benakli%203.7)](https://github.com/vexpaer/justsomepaper/actions/workflows/benakli-threshold-strong-dimension-lean.yml) |
 | [Klostermeyer–Mynhardt ECD–θ conjecture](papers/klostermeyer-mynhardt-ecd-theta/) | Provisional first explicit disproof by Mycielski-complement joins; unbounded gap, ratio tending to zero. Prior survey has a disputed bound; no global minimality claim. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/klostermeyer-mynhardt-ecd-theta-v1.0.0) | [![K–M ECD–θ](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/klostermeyer-mynhardt-ecd-theta-lean.yml?branch=main&label=K%E2%80%93M%20ECD%E2%80%93%CE%B8)](https://github.com/vexpaer/justsomepaper/actions/workflows/klostermeyer-mynhardt-ecd-theta-lean.yml) |
 | [Burger–de Villiers–van Vuuren secure domination stability](papers/burger-secure-domination-stability/) | Provisional first disproof of 2015 Conjecture 2 by an infinite counterexample family for t≥400. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/burger-secure-domination-stability-v1.0.0) | [![Burger Secure Dom.](https://img.shields.io/badge/Scoped%20Lean%20audit-passed-brightgreen?label=Burger%20Secure%20Dom.)](https://github.com/vexpaer/justsomepaper/actions/runs/47039042244) |

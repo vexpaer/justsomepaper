@@ -1,4 +1,5 @@
 import KiteDynamics
+import C1Curve
 
 #print axioms KiteDynamics.linearImpulse_conserved_at
 #print axioms KiteDynamics.angularImpulse_conserved_at
@@ -13,3 +14,12 @@ import KiteDynamics
 #print axioms KiteDynamics.squareSolves
 #print axioms KiteDynamics.centeredEquilateralSolves
 #print axioms KiteDynamics.rotatingKiteCurveSolves
+#print axioms KiteDynamics.c1_kiteCurve_strictAnti_k
+#print axioms KiteDynamics.c1_kiteCurve_strictMono_l
+#print axioms KiteDynamics.c1_kiteCurve_unique_root
+#print axioms KiteDynamics.c1_kiteCurve_roots_strictMono
+#print axioms KiteDynamics.c1_kiteCurve_unique_sqrtThree_crossing
+#print axioms KiteDynamics.c1_frequency_ratio_bounds
+#print axioms KiteDynamics.c1_rotation_nonzero
+#print axioms KiteDynamics.c1_kite_root_solves
+#print axioms KiteDynamics.c1_mixed_sign_after_crossing

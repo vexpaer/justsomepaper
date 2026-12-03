@@ -26,6 +26,8 @@ The C1 threshold satisfies `-0.133786199 < m_HH < -0.133786197`. Its simple elli
 
 The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE and proves local conservation of the Hamiltonian, linear impulse and angular impulse, the four-vortex virial, exclusion of a stationary `m = -3` configuration, and the kite balance and curve equations. It also verifies rigid rotation and translation as solutions of the ODE, including the square, the centered triangle and rotating non-pole points on the kite curve. The [axiom audit](lean/Audit.lean) permits only `propext`, `Classical.choice` and `Quot.sound`. End-to-end Lean verification of the classification, including the interval certificates, analytic reductions, and KAM arguments, remains open.
 
+[C1Curve.lean](lean/C1Curve.lean) proves that each real `l` in `[1.19175, 1.234]` has exactly one kite-curve root `k` in `[3/2, 2]`. The proof uses exact rational inequalities for the polynomial divided differences and the intermediate value theorem, not subdivision or sampled roots. The root is strictly increasing, crosses `sqrt(3)` exactly once, and has negative circulation precisely after that crossing. Throughout the rectangle the rotation has positive angular velocity and no pole, so every such root gives a real point-vortex solution. Lean also checks the implication from `25 D - 4 T² > 0` to the strict frequency ratio bound when the two squared frequencies are positive and distinct. The sign inequality along the C1 branch, the Hamiltonian–Hopf and quartic certificates, and orbital stability itself remain outside this Lean result.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

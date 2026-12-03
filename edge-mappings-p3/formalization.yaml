@@ -1,0 +1,65 @@
+version: v0.4
+project:
+  name: "Sharp edge-mapping bounds for the three-vertex path"
+  description: "Extremal bounds and equality conditions for finite simple graphs with vertex-disjoint edge maps and no exclusive three-vertex path; includes sizes divisible by five."
+  authors:
+  - Ximing Wang
+  responsible_maintainers:
+  - Ximing Wang
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05A19
+sources:
+- title: "Edge mappings of graphs: Tur\u00e1n type parameters"
+  id: https://arxiv.org/abs/2402.01006
+  type: preprint
+  relationship: background
+  author_endorsement: not-contacted
+- title: Archived Lean proof in justsomepaper
+  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/papers/edge-mappings-p3/EdgeMappingsP3.lean
+  relationship: background
+status:
+  scope: "Extremal bounds and equality conditions for finite simple graphs with vertex-disjoint edge maps and no exclusive three-vertex path; includes sizes divisible by five."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Isolated and ported the existing proof and prepared a separate Challenge. The public source reports AI-assisted development; exact original tool usage is not documented here.
+  spend_usd: not tracked
+  notes: No mathematical or formalization priority is claimed.
+fidelity:
+  divergences: The Challenge contains the archived definitions and selected theorem types. The submission does not claim unformalized parts of the manuscript.
+review:
+  status: self-assessed
+  notes: No independent human review or endorsement is claimed.
+alignment:
+  namespace: EdgeMappingsP3
+  statements:
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: EdgeMappingsP3.edge_bound_P3
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: EdgeMappingsP3.equality_characterization_P3
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: EdgeMappingsP3.sP3_five_mul
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: EdgeMappingsP3.sP3_four
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: EdgeMappingsP3.disproof_prop21
+    module: Solution
+    status: proved

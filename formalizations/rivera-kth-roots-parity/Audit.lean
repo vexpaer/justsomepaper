@@ -1,6 +1,0 @@
-import RiveraConjecture
-
-#print axioms RiveraConjecture.master_padic_theorem
-#print axioms RiveraConjecture.rivera_conjecture_1_4_rec
-#print axioms RiveraConjecture.T_perm_eq_T_rec
-#print axioms RiveraConjecture.rivera_conjecture_1_4

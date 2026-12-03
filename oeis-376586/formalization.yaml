@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: "A master generating function for OEIS A376586"
+  description: "A master generating-function identity, the Fibonacci first column, vanishing second column, antidiagonal partition counts, rational columns and their recurrence."
+  authors:
+  - Ximing Wang
+  responsible_maintainers:
+  - Ximing Wang
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05A19
+sources:
+- title: "OEIS A376586"
+  id: https://oeis.org/A376586
+  type: database entry
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Archived Lean proof in justsomepaper
+  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/papers/oeis-a376586/FormalConjectures/OEIS/376586.lean
+  relationship: background
+status:
+  scope: "A master generating-function identity, the Fibonacci first column, vanishing second column, antidiagonal partition counts, rational columns and their recurrence."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Isolated and ported the existing proof and prepared a separate Challenge. The public source reports AI-assisted development; exact original tool usage is not documented here.
+  spend_usd: not tracked
+  notes: No mathematical or formalization priority is claimed.
+fidelity:
+  divergences: The Challenge contains the archived definitions and selected theorem types. The submission does not claim unformalized parts of the manuscript.
+review:
+  status: self-assessed
+  notes: No independent human review or endorsement is claimed.
+alignment:
+  namespace: OEIS376586
+  statements:
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: OEIS376586.kernelSeries_mul_GSeries
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: OEIS376586.T_col0_eq_fib
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: OEIS376586.T_col1_eq_zero
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: OEIS376586.columnSeries_rational
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: OEIS376586.A084610_recurrence
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: OEIS376586.antidiag_sum_eq_partition_card
+    module: Solution
+    status: proved

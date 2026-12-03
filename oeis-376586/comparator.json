@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OEIS376586.kernelSeries_mul_GSeries",
+    "OEIS376586.T_col0_eq_fib",
+    "OEIS376586.T_col1_eq_zero",
+    "OEIS376586.columnSeries_rational",
+    "OEIS376586.A084610_recurrence",
+    "OEIS376586.antidiag_sum_eq_partition_card"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

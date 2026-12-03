@@ -1,0 +1,53 @@
+version: v0.4
+project:
+  name: "Polynomial recurrence for OEIS A395454"
+  description: "The Alexandersson polynomial recurrence, and the identity between the row sums and OEIS A053871."
+  authors:
+  - Ximing Wang
+  responsible_maintainers:
+  - Ximing Wang
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05A19
+sources:
+- title: "OEIS A395454"
+  id: https://oeis.org/A395454
+  type: database entry
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Archived Lean proof in justsomepaper
+  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/papers/oeis-a395454/395454.lean
+  relationship: background
+status:
+  scope: "The Alexandersson polynomial recurrence, and the identity between the row sums and OEIS A053871."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Isolated and ported the existing proof and prepared a separate Challenge. The public source reports AI-assisted development; exact original tool usage is not documented here.
+  spend_usd: not tracked
+  notes: No mathematical or formalization priority is claimed.
+fidelity:
+  divergences: The Challenge contains the archived definitions and selected theorem types. The submission does not claim unformalized parts of the manuscript.
+review:
+  status: self-assessed
+  notes: No independent human review or endorsement is claimed.
+alignment:
+  namespace: OEIS395454
+  statements:
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: OEIS395454.alexandersson_conjecture_A395454
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean development for this result
+    lean: OEIS395454.rowSum_A395454_eq_A053871
+    module: Solution
+    status: proved

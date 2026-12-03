@@ -1,2 +1,0 @@
-import CartesianDomaticDisproof.Basic
-import CartesianDomaticDisproof.Counterexample

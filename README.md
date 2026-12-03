@@ -271,3 +271,8 @@ Use paper-specific tags, for example `oeis-a395523-v1.0.0`. Paper release assets
 Prior mathematical results are credited in the corresponding paper documentation. This collection uses generative AI in research, proof development, formalization, and manuscript preparation; paper-specific disclosures describe the scope where documented.
 
 Licenses are specified per paper and artifact. Third-party dependencies retain their respective licenses.
+
+
+## Related repository formalizations
+
+The independent Lean formalization collection is indexed in [formalizations/README.md](formalizations/README.md). This includes [OEIS A277220 — Catalan–Fibonacci log-balancedness](formalizations/oeis-a277220-log-balancedness/), a Lean-only formalization whose prior mathematical proof is credited in the project README and [PRIORITY.md](PRIORITY.md).

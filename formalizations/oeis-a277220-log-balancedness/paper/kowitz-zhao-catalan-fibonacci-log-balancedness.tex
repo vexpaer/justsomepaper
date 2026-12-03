@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Log-Balancedness of the Binomial Convolution of Catalan and Fibonacci Numbers}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~26 of Kowitz and Zhao (\emph{Journal of Integer Sequences}, Vol.~29 (2026), Article~26.5.8): the binomial convolution of the Catalan and Fibonacci sequences,
+\[
+a_n = \sum_{k=0}^{n} \binom{n}{k} C_{n-k} F_k \qquad (\text{OEIS A277220}),
+\]
+is log-balanced for $n \ge 1$. That is, $a_n > 0$ for all $n \ge 1$, and for all $n \ge 2$,
+\[
+a_n^2 \le a_{n-1} a_{n+1} \qquad \text{and} \qquad n\,a_{n-1} a_{n+1} \le (n+1)\,a_n^2.
+\]
+Our proof is entirely elementary and algebraic, working exclusively in the ordered quadratic integer ring $\mathbb{Z}[\sqrt{5}]$ without real analysis or asymptotic error terms. Using the Binet splitting $2\sqrt{5}\,a_n = U_n - V_n$ with $U_n = b_n + a_n\sqrt{5}$ and $V_n = b_n - a_n\sqrt{5}$ (where $b_n = \sum_{k=0}^n \binom{n}{k} C_{n-k} L_k$ is the Catalan--Lucas binomial convolution), we derive exact three-term recurrences for $U_n$ and $V_n$ directly from the binomial sum, establish a self-inductive two-sided ratio sandwich for $U_{n+1}/U_n$, and prove exponential decay $10n^2 V_n \le U_n$ for $n \ge 31$. The entire proof has been formally verified end-to-end in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib, zero \texttt{sorry}, standard kernel axioms only), alongside an independent exact-arithmetic Python~3 verifier.
+\end{abstract}
+
+\section{Introduction}
+
+Let $(C_m)_{m \ge 0}$ denote the Catalan numbers $C_m = \frac{1}{m+1}\binom{2m}{m}$ (OEIS A000108), and let $(F_k)_{k \ge 0}$ and $(L_k)_{k \ge 0}$ denote the Fibonacci and Lucas numbers ($F_0 = 0, F_1 = 1, F_{k+2} = F_{k+1} + F_k$; $L_0 = 2, L_1 = 1, L_{k+2} = L_{k+1} + L_k$). Following Kowitz and Zhao~\cite{KZ2026}, a sequence $(z_n)_{n \ge N}$ of positive numbers is called \emph{log-convex} if
+\[
+z_n^2 \le z_{n-1} z_{n+1} \qquad \text{for all } n \ge N+1,
+\]
+and \emph{log-balanced} if $(z_n)_{n \ge N}$ is log-convex and $(z_n / n!)_{n \ge N}$ is log-concave, equivalently
+\[
+n\,z_{n-1} z_{n+1} \le (n+1)\,z_n^2 \qquad \text{for all } n \ge N+1.
+\]
+
+In their study of log-balancedness for binomial transforms of products of Fibonacci and combinatorial numbers, Kowitz and Zhao~\cite{KZ2026} introduced the sequence
+\begin{equation}\label{eq:an-def}
+a_n = \sum_{k=0}^{n} \binom{n}{k} C_{n-k} F_k \qquad (n \ge 0),
+\end{equation}
+catalogued as OEIS A277220 (with initial terms $0, 1, 3, 11, 43, 180, 790, 3590, 16745, \dots$), and posed the following open problem (\cite[Conjecture~26, p.~20]{KZ2026}):
+
+\medskip
+\noindent\textbf{Conjecture 26 (Kowitz--Zhao, 2026).} \emph{For the sequence $(a_n)_{n \ge 0}$ defined by~\eqref{eq:an-def}, $(a_n)_{n \ge 1}$ is log-balanced.}
+\medskip
+
+The purpose of this paper is to prove Conjecture~26 in full.
+
+\begin{theorem}\label{thm:main}
+The sequence $(a_n)_{n \ge 1}$ defined by~\eqref{eq:an-def} is log-balanced: for every $n \ge 1$, $a_n > 0$, and for every $n \ge 2$,
+\[
+a_n^2 \le a_{n-1} a_{n+1} \qquad \text{and} \qquad n\,a_{n-1} a_{n+1} \le (n+1)\,a_n^2.
+\]
+\end{theorem}
+
+\section{Binet Decomposition and Exact Recurrences in $\mathbb{Z}[\sqrt{5}]$}
+
+Define the companion Catalan--Lucas binomial convolution
+\begin{equation}\label{eq:bn-def}
+b_n = \sum_{k=0}^{n} \binom{n}{k} C_{n-k} L_k \qquad (n \ge 0),
+\end{equation}
+and consider the two sequences in the ordered ring $\mathbb{Z}[\sqrt{5}] \subset \mathbb{R}$:
+\[
+U_n = b_n + a_n \sqrt{5}, \qquad V_n = b_n - a_n \sqrt{5}.
+\]
+Notice that $U_0 = 2$, $U_1 = 3 + \sqrt{5}$, $V_0 = 2$, $V_1 = 3 - \sqrt{5}$, and
+\begin{equation}\label{eq:A-def}
+A_n := U_n - V_n = 2 a_n \sqrt{5} \qquad (n \ge 0).
+\end{equation}
+Since $\alpha = \frac{1+\sqrt{5}}{2}$ and $\beta = \frac{1-\sqrt{5}}{2}$ satisfy $L_k + F_k \sqrt{5} = 2\alpha^k$ and $L_k - F_k \sqrt{5} = 2\beta^k$, we have $U_n = 2 P_n(\alpha)$ and $V_n = 2 P_n(\beta)$, where
+\[
+P_n(x) = \sum_{k=0}^{n} \binom{n}{k} C_{n-k} x^k.
+\]
+The key algebraic observation is that $P_n(x)$ satisfies a uniform three-term recurrence in $\mathbb{Z}[x]$.
+
+\begin{lemma}\label{lem:poly-rec}
+For every integer $n \ge 1$ and every $x$,
+\begin{equation}\label{eq:P-rec}
+(n+2) P_{n+1}(x) = \bigl((2n+1)x + (4n+2)\bigr) P_n(x) - n x(x+4) P_{n-1}(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Compare the coefficient of $x^k$ on both sides of~\eqref{eq:P-rec} for each $0 \le k \le n+1$ (with the convention $\binom{m}{j} = 0$ outside $0 \le j \le m$). On the left-hand side the coefficient is $(n+2)\binom{n+1}{k} C_{n+1-k}$. Using the Catalan recurrence $(m+2) C_{m+1} = (4m+2) C_m$ and the binomial identities $(n+1)\binom{n}{k} = (n+1-k)\binom{n+1}{k}$ and $k\binom{n+1}{k} = (n+1)\binom{n}{k-1}$, a direct term-by-term verification shows that the difference between the left-hand and right-hand coefficients of $x^k$ vanishes identically for every $k \ge 0$:
+\begin{align*}
+&(n+2)\binom{n+1}{k} C_{n+1-k} - (4n+2)\binom{n}{k} C_{n-k} - (2n+1)\binom{n}{k-1} C_{n+1-k} \\
+&\qquad + 4n\binom{n-1}{k-1} C_{n-k} + n\binom{n-1}{k-2} C_{n+1-k} = 0.
+\end{align*}
+Indeed, splitting the terms into those multiplying $C_{n+1-k}$ (using $(n+2-k)C_{n+1-k} = (4n-4k+2)C_{n-k}$ for $k \le n$) and those multiplying $C_{n-k}$ reduces the identity to a linear relation among binomial coefficients that holds by Pascal's identity. (In our Lean formalization, this is proved directly in \texttt{FibCatalan/Recurrence.lean} with no generating functions.)
+\end{proof}
+
+Evaluating~\eqref{eq:P-rec} at $x = \alpha = \frac{1+\sqrt{5}}{2}$ (where $\alpha(\alpha+4) = \frac{7+5\sqrt{5}}{2}$) and $x = \beta = \frac{1-\sqrt{5}}{2}$ (where $\beta(\beta+4) = \frac{7-5\sqrt{5}}{2}$) and multiplying by $4$ immediately gives exact recurrences in $\mathbb{Z}[\sqrt{5}]$.
+
+\begin{proposition}\label{prop:UV-rec}
+For every integer $n \ge 1$,
+\begin{align}
+2(n+2) U_{n+1} + n(7 + 5\sqrt{5}) U_{n-1} &= \bigl((10n+6) + (2n+2)\sqrt{5}\bigr) U_n, \label{eq:U-rec} \\
+2(n+2) V_{n+1} &= \bigl((10n+6) - (2n+2)\sqrt{5}\bigr) V_n + n(-7 + 5\sqrt{5}) V_{n-1}. \label{eq:V-rec}
+\end{align}
+\end{proposition}
+
+\section{Bounds on $V_n$ and Ratio Sandwich for $U_n$}
+
+In $\mathbb{Z}[\sqrt{5}]$, an element $r + s\sqrt{5}$ is nonnegative if and only if: (i) $r \ge 0$ and $s \ge 0$, or (ii) $r \ge 0, s < 0$ and $5s^2 \le r^2$, or (iii) $r < 0, s \ge 0$ and $r^2 \le 5s^2$. Thus the order on $\mathbb{Z}[\sqrt{5}]$ is decidable by integer arithmetic alone.
+
+\begin{lemma}[Positivity and Exponential Upper Bound for $V_n$]\label{lem:V-bounds}
+For every $n \ge 0$,
+\[
+0 \le V_n \qquad \text{and} \qquad 2^n V_n \le 2 \cdot 7^n.
+\]
+\end{lemma}
+
+\begin{proof}
+Both inequalities hold at $n = 0$ ($V_0 = 2 \le 2$) and $n = 1$ ($0 \le 3 - \sqrt{5}$ and $2(3 - \sqrt{5}) \le 14$). For the inductive step from $n-1, n$ to $n+1$ ($n \ge 1$), note that both coefficients on the right-hand side of~\eqref{eq:V-rec} are nonnegative in $\mathbb{Z}[\sqrt{5}]$:
+\[
+(10n+6)^2 - 5(2n+2)^2 = 80n^2 + 80n + 16 > 0, \qquad 5 \cdot 5^2 - (-7)^2 = 76 > 0.
+\]
+Hence $V_{n+1} \ge 0$ follows immediately from~\eqref{eq:V-rec}. Multiplying~\eqref{eq:V-rec} by $2^{n+1}$ and applying the inductive hypothesis $2^n V_n \le 2\cdot 7^n$ and $2^{n-1} V_{n-1} \le 2\cdot 7^{n-1}$ yields
+\[
+2(n+2)\bigl(2^{n+1} V_{n+1}\bigr) \le 2\cdot 7^{n-1} \Bigl(14\bigl((10n+6) - (2n+2)\sqrt{5}\bigr) + 4n(-7+5\sqrt{5})\Bigr).
+\]
+The difference between $2(n+2)\cdot 49 = 98n + 196$ and the parenthesized factor is
+\[
+(-14n + 112) + (8n + 28)\sqrt{5}.
+\]
+For $n \le 8$ both coordinates are nonnegative; for $n \ge 9$, $5(8n+28)^2 - (-14n+112)^2 = 124n^2 + 5376n - 8624 > 0$. Canceling $2(n+2) > 0$ gives $2^{n+1} V_{n+1} \le 2 \cdot 7^{n+1}$.
+\end{proof}
+
+Set $\gamma := 9 + \sqrt{5} = 2(\alpha + 4) \in \mathbb{Z}[\sqrt{5}]$. Notice that $\gamma > 0$ and $\gamma^2 = 86 + 18\sqrt{5}$. We next establish a tight self-inductive sandwich for the ratio $U_{n+1}/U_n$.
+
+\begin{proposition}[Self-Inductive Ratio Sandwich for $U_n$]\label{prop:U-sandwich}
+The following inequalities hold in $\mathbb{Z}[\sqrt{5}]$:
+\begin{align}
+2n\,\gamma\, U_n &\le 2(2n+3)\, U_{n+1} && \text{for all } n \ge 1, \label{eq:U-lower} \\
+2(2n+4)\, U_{n+1} &\le (2n+1)\,\gamma\, U_n && \text{for all } n \ge 2. \label{eq:U-upper}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For~\eqref{eq:U-lower}, the cases $n = 1, 2, 3, 4$ are verified directly in $\mathbb{Z}[\sqrt{5}]$. For $n \ge 5$, assume the bound holds at $n-1$: $(2n-2)\gamma U_{n-1} \le 2(2n+1) U_n$. Multiplying~\eqref{eq:U-rec} by $(2n+3)(2n-2)\gamma > 0$ and bounding the $U_{n-1}$ term above using $(2n+3)n(7+5\sqrt{5}) > 0$ yields
+\[
+(2n-2)(n+2)\gamma \cdot 2(2n+3) U_{n+1} \ge \bigl(c_1 - c_2\bigr) U_n,
+\]
+where $c_1 = (2n+3)(2n-2)\gamma((10n+6)+(2n+2)\sqrt{5})$ and $c_2 = 2(2n+3)(2n+1)n(7+5\sqrt{5})$. Setting $c_3 = (2n-2)(n+2)(2n)\gamma^2$, a direct polynomial expansion reveals that all cubic and quadratic terms cancel:
+\[
+c_1 - (c_3 + c_2) = (174n - 384) - (6n + 144)\sqrt{5}.
+\]
+For $n \ge 5$, $174n - 384 > 0$ and
+\[
+(174n - 384)^2 - 5(6n + 144)^2 = 30096 n^2 - 142272 n + 43776 \ge 84816 > 0,
+\]
+so $c_1 - c_2 \ge c_3$. Since $U_n \ge 0$, canceling $(2n-2)(n+2)\gamma > 0$ proves~\eqref{eq:U-lower}.
+
+For~\eqref{eq:U-upper}, the base case $n = 2$ is verified directly ($U_2 = 13 + 3\sqrt{5}$, $U_3 = 48 + 11\sqrt{5}$; note that~\eqref{eq:U-upper} fails at $n=1$ and begins at $n=2$). For $n \ge 3$, assume $2(2n+2) U_n \le (2n-1)\gamma U_{n-1}$. Multiplying~\eqref{eq:U-rec} by $2(2n-1)\gamma > 0$ and bounding the $U_{n-1}$ term below gives
+\[
+(2n-1)\gamma \cdot 2(2n+4) U_{n+1} \le \bigl(\tilde{c}_1 - \tilde{c}_2\bigr) U_n,
+\]
+where $\tilde{c}_1 = 2(2n-1)\gamma((10n+6)+(2n+2)\sqrt{5})$ and $\tilde{c}_2 = 4n(2n+2)(7+5\sqrt{5})$. Setting $\tilde{c}_3 = (2n-1)(2n+1)\gamma^2$, all $n$-dependent terms cancel identically:
+\[
+(\tilde{c}_3 + \tilde{c}_2) - \tilde{c}_1 = 42 + 30\sqrt{5} > 0.
+\]
+Hence $\tilde{c}_1 - \tilde{c}_2 \le \tilde{c}_3$. Canceling $(2n-1)\gamma > 0$ proves~\eqref{eq:U-upper}.
+\end{proof}
+
+\begin{lemma}[Exponential Decay of $V_n / U_n$]\label{lem:V-decay}
+For all $n \ge 14$, $5 U_n \le U_{n+1}$. Consequently, for all $n \ge 31$,
+\begin{equation}\label{eq:V-decay}
+10 n^2 V_n \le U_n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $n \ge 14$, $2n\gamma - 10(2n+3) = -(2n+30) + 2n\sqrt{5} \ge 0$, because $5(2n)^2 - (2n+30)^2 = 16n^2 - 120n - 900 \ge 16\cdot 14n - 120n - 900 = 104n - 900 \ge 556 > 0$. Combining this with~\eqref{eq:U-lower} gives $5 U_n \le U_{n+1}$ for all $n \ge 14$.
+
+We next prove by induction on $n \ge 31$ that $20 n^2 \cdot 7^n \le 2^n U_n$. The base case $n = 31$ is verified by exact arithmetic in $\mathbb{Z}[\sqrt{5}]$. For $n \ge 31$, since $7(n+1)^2 \le 10n^2$ (as $3n^2 - 14n - 7 > 0$), we have
+\[
+20(n+1)^2 \cdot 7^{n+1} \le 10 \cdot 20 n^2 \cdot 7^n \le 10 \cdot 2^n U_n = 2^{n+1} (5 U_n) \le 2^{n+1} U_{n+1}.
+\]
+Combining $20 n^2 \cdot 7^n \le 2^n U_n$ with Lemma~\ref{lem:V-bounds} ($10 n^2 \cdot 2^n V_n \le 20 n^2 \cdot 7^n$) and canceling $2^n > 0$ yields~\eqref{eq:V-decay}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First, for every $n \ge 1$, the $k = 1$ summand of~\eqref{eq:an-def} is $\binom{n}{1} C_{n-1} F_1 = n C_{n-1} \ge 1$ (since $C_m \ge 1$ for all $m \ge 0$), so $a_n > 0$.
+
+For $2 \le n \le 31$, both $a_n^2 \le a_{n-1} a_{n+1}$ and $n a_{n-1} a_{n+1} \le (n+1) a_n^2$ are verified by exact integer arithmetic (via the fast recurrence derived from~\eqref{eq:U-rec}).
+
+Assume now that $n \ge 32$. Recall $A_m = U_m - V_m = 2 a_m \sqrt{5}$, so $A_m A_k = 20 a_m a_k$. For every $m \ge 31$, Lemma~\ref{lem:V-bounds} and Lemma~\ref{lem:V-decay} give
+\begin{equation}\label{eq:A-sandwich}
+0 \le A_m \le U_m \qquad \text{and} \qquad (10m^2 - 1) U_m \le 10 m^2 A_m.
+\end{equation}
+
+\medskip
+\noindent\textbf{Part 1: Log-convexity ($a_n^2 \le a_{n-1} a_{n+1}$).}
+Multiplying~\eqref{eq:U-upper} at $n-1 \ge 31$ by~\eqref{eq:U-lower} at $n \ge 32$ and canceling $2\gamma > 0$ yields
+\[
+2n(2n+2) U_n^2 \le (2n-1)(2n+3) U_{n-1} U_{n+1}.
+\]
+Using $A_n^2 \le U_n^2$ on the left and~\eqref{eq:A-sandwich} at $m = n-1$ and $m = n+1$ on the right, we obtain
+\[
+Q_n\, A_n^2 \le P_n\, A_{n-1} A_{n+1},
+\]
+where
+\begin{align*}
+P_n &= (2n-1)(2n+3) \cdot 10(n-1)^2 \cdot 10(n+1)^2, \\
+Q_n &= 2n(2n+2) \cdot \bigl(10(n-1)^2 - 1\bigr)\bigl(10(n+1)^2 - 1\bigr).
+\end{align*}
+A direct expansion gives
+\[
+Q_n - P_n = 220 n^4 - 80 n^3 - 676 n^2 - 76 n + 300 > 0 \qquad (n \ge 32).
+\]
+Hence $P_n A_n^2 \le Q_n A_n^2 \le P_n A_{n-1} A_{n+1}$. Canceling $P_n > 0$ and dividing by $20$ gives $a_n^2 \le a_{n-1} a_{n+1}$.
+
+\medskip
+\noindent\textbf{Part 2: Log-concavity of $a_n / n!$ ($n a_{n-1} a_{n+1} \le (n+1) a_n^2$).}
+Multiplying~\eqref{eq:U-lower} at $n-1 \ge 31$ by~\eqref{eq:U-upper} at $n \ge 32$ and canceling $2\gamma > 0$ yields
+\[
+2(n-1)(2n+4) U_{n-1} U_{n+1} \le (2n+1)^2 U_n^2.
+\]
+Using $A_{n-1} A_{n+1} \le U_{n-1} U_{n+1}$ on the left and~\eqref{eq:A-sandwich} at $m = n$ on the right gives
+\[
+L_n\, A_{n-1} A_{n+1} \le R_n\, A_n^2,
+\]
+where
+\[
+L_n = 2(n-1)(2n+4)(10n^2 - 1)^2, \qquad R_n = (2n+1)^2 (10n^2)^2.
+\]
+A direct expansion gives
+\[
+(n+1) L_n - n R_n = 400 n^6 - 580 n^5 - 960 n^4 + 84 n^3 + 168 n^2 - 4 n - 8 > 0 \qquad (n \ge 32).
+\]
+Multiplying $L_n A_{n-1} A_{n+1} \le R_n A_n^2$ by $n$ gives $L_n (n A_{n-1} A_{n+1}) \le n R_n A_n^2 \le (n+1) L_n A_n^2$. Canceling $L_n > 0$ and dividing by $20$ yields $n a_{n-1} a_{n+1} \le (n+1) a_n^2$.
+\end{proof}
+
+\section{Formal Verification in Lean 4}
+
+Theorem~\ref{thm:main} has been formally verified end-to-end in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies (no Mathlib). The project comprises 6 files totaling 2,323 lines:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module & Lines & Contents \\
+\midrule
+\texttt{FibCatalan/Basic.lean} & 199 & \texttt{choose}, \texttt{catalan}, \texttt{fib}, \texttt{lucas}, \texttt{a}, \texttt{b}, \texttt{IsLogConvex}, \texttt{IsLogBalanced} \\
+\texttt{FibCatalan/ZSqrt5.lean} & 696 & Ordered commutative ring $\mathbb{Z}[\sqrt{5}]$, decidable order, positive cancellation \\
+\texttt{FibCatalan/Recurrence.lean} & 530 & Exact three-term recurrences \texttt{U\_rec} and \texttt{V\_rec} from binomial sums \\
+\texttt{FibCatalan/Bounds.lean} & 454 & \texttt{aFast}, \texttt{V\_nonneg}, \texttt{V\_upper}, \texttt{U\_ratio\_lower}, \texttt{U\_ratio\_upper}, \texttt{V\_decay} \\
+\texttt{FibCatalan/Main.lean} & 439 & \texttt{a\_pos}, \texttt{conjecture\_26\_log\_convex}, \texttt{conjecture\_26\_log\_concave\_div\_fact}, \texttt{conjecture\_26\_log\_balanced} \\
+\texttt{FibCatalan.lean} & 5 & Root library import \\
+\bottomrule
+\end{tabular}
+\caption{Structure of the pure Lean~4.36.0 formalization.}
+\end{table}
+
+A clean build (\texttt{lake clean \&\& lake build}) completes all 14 jobs with 0 errors and 0 warnings. Static inspection confirms 0 occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{extern}, and \texttt{\#print axioms FibCatalan.conjecture\_26\_log\_balanced} reports only the three standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{9}
+\bibitem{KZ2026}
+K.~Kowitz and F.-Z.~Zhao,
+\emph{The Log-Balancedness of the Sequences for the Product of Fibonacci and Some Combinatorial Numbers},
+Journal of Integer Sequences \textbf{29} (2026), Article 26.5.8.
+\url{https://cs.uwaterloo.ca/journals/JIS/VOL29/Kowitz/kowitz7.pdf}
+\end{thebibliography}
+
+\end{document}

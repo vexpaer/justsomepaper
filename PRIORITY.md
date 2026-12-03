@@ -14,6 +14,7 @@ This register preserves the repository's recorded priority assessments and attri
 
 | Paper | Recorded priority and prior work |
 | --- | --- |
+| [A277220 — Catalan–Fibonacci log-balancedness](formalizations/oeis-a277220-log-balancedness/) | Mathematics: not first — HYM002's complete proof was public at [Tencent-Hunyuan/Hyra-results commit 9d645385dc592bc1126739a579031fc542e59ab1](https://github.com/Tencent-Hunyuan/Hyra-results/commit/9d645385dc592bc1126739a579031fc542e59ab1), 2026-12-01 09:40:09 UTC. Lean: provisional first formalization; searches for A277220, Kowitz–Zhao Conjecture 26 and the theorem identifiers found no equivalent Lean source; HYM002 contains only Problem.md and Solution.md. |
 | [A369425](papers/oeis-a369425/) | Provisional |
 | [A375948](papers/oeis-a375948/) | No global priority claimed |
 | [A376586](papers/oeis-a376586/) | Provisional; prior Fibonacci-column triage recorded |

@@ -1,0 +1,60 @@
+name: OEIS A277220 — Lean verification and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/oeis-a277220-log-balancedness/**'
+      - '.github/workflows/oeis-a277220-log-balancedness-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/oeis-a277220-log-balancedness/**'
+      - '.github/workflows/oeis-a277220-log-balancedness-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: oeis-a277220-log-balancedness
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build, run exact checks, and audit axioms
+        run: bash formalizations/oeis-a277220-log-balancedness/scripts/verify.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oeis-a277220-lean-verification
+          path: |
+            formalizations/oeis-a277220-log-balancedness/build.log
+            formalizations/oeis-a277220-log-balancedness/lean-axioms.txt
+            formalizations/oeis-a277220-log-balancedness/toolchain-version.txt
+          if-no-files-found: warn
+      - name: Publish release after successful verification
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          project="formalizations/oeis-a277220-log-balancedness"
+          tag="oeis-a277220-log-balancedness-v1.0.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          archive="$RUNNER_TEMP/$tag.zip"
+          git archive --format=zip --prefix="oeis-a277220-log-balancedness/" -o "$archive" "$GITHUB_SHA" "$project"
+          unzip -tq "$archive"
+          gh release create "$tag" "$archive" "$project/build.log" "$project/lean-axioms.txt" "$project/toolchain-version.txt" \
+            --target "$GITHUB_SHA" \
+            --title "OEIS A277220 — Lean formalization v1.0.0" \
+            --notes-file "$project/RELEASE_NOTES.md" \
+            --latest=false
+          gh release view "$tag" --json isDraft,url,assets |
+            jq -e --arg asset "$(basename "$archive")" '.isDraft == false and ([.assets[] | select(.size > 0) | .name] | index($asset) != null)'

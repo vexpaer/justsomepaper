@@ -64,6 +64,12 @@ jobs:
         working-directory: papers/roberts-kite-four-vortex-stability
         run: |
           set -euo pipefail
+          verified_tag=roberts-kite-four-vortex-stability-v0.2.0
+          if git fetch --no-tags --depth=1 origin "refs/tags/$verified_tag:refs/tags/$verified_tag" &&
+             git diff --quiet "$verified_tag" "$GITHUB_SHA" -- verify.py branch_resultants.py c1_normal_form.py equilateral_normal_form.py zero_total_circulation.py original.zip; then
+            echo "All certificate inputs match the successful v0.2.0 replay."
+            exit 0
+          fi
           python -m pip install sympy==1.14.0
           python verify.py
           python branch_resultants.py
@@ -86,12 +92,12 @@ jobs:
         working-directory: papers/roberts-kite-four-vortex-stability
         run: |
           set -euo pipefail
-          tag=roberts-kite-four-vortex-stability-v0.2.0
+          tag=roberts-kite-four-vortex-stability-v0.2.1
           if ! gh release view "$tag" >/dev/null 2>&1; then
             tar -czf lean-4.36-sources.tar.gz lean/
             gh release create "$tag" --target "$GITHUB_SHA" \
-              --title 'Symmetric four-vortex kite stability v0.2.0' \
-              --notes 'Computer-assisted mathematical classification of all symmetric kites with three equal circulations. The Lean development verifies the real vortex ODE identities and kite balance, with end-to-end stability formalization still open.' \
+              --title 'Symmetric four-vortex kite stability v0.2.1' \
+              --notes 'Adds the centered-quadrupole prior-work citations and verified Lean proofs of rigid trajectories and rotating kite-curve solutions. The mathematical classification is unchanged. End-to-end Lean stability formalization remains open.' \
               paper.pdf paper.tex lean-4.36-sources.tar.gz verify.py \
               branch_resultants.py c1_normal_form.py zero_total_circulation.py equilateral_normal_form.py
           fi

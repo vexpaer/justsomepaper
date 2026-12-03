@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**73 research paper directories · 13 independent formalizations · 86 indexed projects**
+**74 research paper directories · 13 independent formalizations · 87 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -23,10 +23,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- |
 | [MO 512552 — Normal subgroup densities](papers/mo512552-normal-subgroup-density/) | Provisional first complete resolution: every real in [0,1] occurs as an asymptotic normal-subgroup density of an infinite residually finite group | CI-gated v1.0.0 (pending) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml) · Gemini reports passed; CI replay pending |
 
-### Graph theory (18)
+### Graph theory (19)
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
+| [Ikhlef Eschouf–Blidia Problems 4.13 & 4.14](papers/ikhlef-eschouf-blidia-bplus-critical/) | Provisional first simultaneous C₉(1,3) counterexample and infinite join family; general edge-critical join theorem; prior vertex join closure (2015) | CI-gated v1.0.0 (pending) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/ikhlef-eschouf-blidia-bplus-critical-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/ikhlef-eschouf-blidia-bplus-critical-lean.yml) · Gemini reports passed; Python independently confirmed |
 | [Blidia–Ikhlef Eschouf–Maffray Conjecture 4.4: extremal graph classification](papers/blidia-bchromatic-conjecture44/) | Provisional first complete all-vertex equality classification: 12 isomorphism classes at orders 4–5; none at order ≥6. Prior K₂,₃ disproof on ProbXiv (2026-08-17) | CI-gated v1.0.0 (pending) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/blidia-bchromatic-conjecture44-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/blidia-bchromatic-conjecture44-lean.yml) · Gemini reports passed; small-order enumeration verified in Python |
 | [Zaker's b-monotone Grundy bound](papers/zaker-bmonotone-grundy-bound/) | Provisional first general proof: hereditary b-chromatic bound implies an explicit Grundy bound for arbitrary simple graphs | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/zaker-bmonotone-grundy-bound-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/zaker-bmonotone-grundy-bound-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/zaker-bmonotone-grundy-bound-lean.yml) · CI passed |
 | [Francis–Rajendraprasad Cartesian domatic conjectures](papers/francis-rajendraprasad-cartesian-domatic/) | Provisional novelty: infinite blow-up/prism counterexample families refuting all three inequalities; base case is a consequence of prior Corollary 4.6; ratio at least 3, unbounded gap | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/francis-rajendraprasad-cartesian-domatic-v1.0.0) — CI-gated | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/francis-rajendraprasad-cartesian-domatic-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/francis-rajendraprasad-cartesian-domatic-lean.yml) · Reported |

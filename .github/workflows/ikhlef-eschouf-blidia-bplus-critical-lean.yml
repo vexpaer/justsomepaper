@@ -1,0 +1,41 @@
+name: Ikhlef Eschouf–Blidia b-plus critical Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ikhlef-eschouf-blidia-bplus-critical/**'
+      - '.github/workflows/ikhlef-eschouf-blidia-bplus-critical-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: papers/ikhlef-eschouf-blidia-bplus-critical
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack original source
+        run: unzip -q BPlusCritical_Lean4_v4.36.0.zip
+      - name: Install Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit main theorems
+        run: |
+          set -o pipefail
+          cd BPlusCritical
+          lake build
+          printf 'import BPlusCritical\n#print axioms BPlusCritical.disproof_problem_4_13\n#print axioms BPlusCritical.disproof_problem_4_14\n#print axioms BPlusCritical.infinite_family_bPlus_critical\n' > Audit.lean
+          lake env lean Audit.lean | tee audit.log
+          if grep -Eq 'sorryAx|nativeDecide|ofReduceBool' audit.log; then exit 1; fi
+      - name: Python verification
+        run: python3 verify.py
+      - name: Publish release after verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'ikhlef-eschouf-blidia-bplus-critical-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'ikhlef-eschouf-blidia-bplus-critical-v1.0.0' --target "$GITHUB_SHA" --title 'Ikhlef Eschouf–Blidia b-plus critical counterexamples v1.0.0' --notes 'Provisional priority; original manuscript preserved with prose caveat in project README. Prior vertex-critical join closure (2015) excluded from novelty. CI passed.' manuscript.pdf BPlusCritical_Lean4_v4.36.0.zip
+          fi

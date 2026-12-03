@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Tactic
 
@@ -330,6 +331,204 @@ theorem rotating_kite_on_curve (m k l c ω : ℝ) (hsep : k+l ≠ 0)
   field_simp [h1, h2, hsep] at hterm
   unfold kiteCurve
   linarith only [hterm]
+
+def rotateVector (θ : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+  (Real.cos θ*p.1 - Real.sin θ*p.2, Real.sin θ*p.1 + Real.cos θ*p.2)
+
+def rotateAbout (c : ℝ × ℝ) (θ : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+  let r := rotateVector θ (p.1-c.1, p.2-c.2)
+  (c.1+r.1, c.2+r.2)
+
+theorem distanceSq_rotate {n : ℕ} (z : Configuration n) (c : ℝ × ℝ) (θ : ℝ)
+    (i j : Fin n) :
+    distanceSq (fun k => rotateAbout c θ (z k)) i j = distanceSq z i j := by
+  simp only [distanceSq, rotateAbout, rotateVector]
+  linear_combination (((z i).1-(z j).1)^2+((z i).2-(z j).2)^2)*Real.sin_sq_add_cos_sq θ
+
+theorem velocity_rotate {n : ℕ} (γ : Fin n → ℝ) (z : Configuration n)
+    (c : ℝ × ℝ) (θ : ℝ) (i : Fin n) :
+    velocity γ (fun k => rotateAbout c θ (z k)) i = rotateVector θ (velocity γ z i) := by
+  ext
+  · simp only [velocity, rotateVector, mul_sum, ← sum_sub_distrib]
+    apply sum_congr rfl
+    intro j _
+    unfold pairX pairY
+    rw [distanceSq_rotate]
+    simp only [rotateAbout, rotateVector]
+    ring
+  · simp only [velocity, rotateVector, mul_sum, ← sum_add_distrib]
+    apply sum_congr rfl
+    intro j _
+    unfold pairX pairY
+    rw [distanceSq_rotate]
+    simp only [rotateAbout, rotateVector]
+    ring
+
+def rigidRotation {n : ℕ} (z : Configuration n) (c : ℝ × ℝ) (ω : ℝ)
+    (t : ℝ) : Configuration n := fun i => rotateAbout c (ω*t) (z i)
+
+theorem rigidRotation_initial {n : ℕ} (z : Configuration n) (c : ℝ × ℝ) (ω : ℝ) :
+    rigidRotation z c ω 0 = z := by
+  funext i
+  ext <;> simp [rigidRotation, rotateAbout, rotateVector]
+
+theorem rigidRotation_solves {n : ℕ} {γ : Fin n → ℝ} {z : Configuration n}
+    (hz : CollisionFree z) {c : ℝ × ℝ} {ω : ℝ} (h : RotatesAt γ z c ω) (t : ℝ) :
+    SolvesAt γ (rigidRotation z c ω) t := by
+  constructor
+  · intro i j hij
+    by_contra hne
+    have hd := distanceSq_rotate z c (ω*t) i j
+    have hzero : distanceSq (rigidRotation z c ω t) i j = 0 := by
+      simp [distanceSq, hij]
+    exact distanceSq_ne_zero hz hne (hd ▸ hzero)
+  · intro i
+    have ht : HasDerivAt (fun s : ℝ => ω*s) ω t := by
+      simpa using (hasDerivAt_id t).const_mul ω
+    have hc := (Real.hasDerivAt_cos (ω*t)).comp t ht
+    have hs := (Real.hasDerivAt_sin (ω*t)).comp t ht
+    have hx := (((hc.mul_const ((z i).1-c.1)).sub (hs.mul_const ((z i).2-c.2)))).const_add c.1
+    have hy := (((hs.mul_const ((z i).1-c.1)).add (hc.mul_const ((z i).2-c.2)))).const_add c.2
+    have hv := velocity_rotate γ z c (ω*t) i
+    rw [h i] at hv
+    change (HasDerivAt (fun s => (rigidRotation z c ω s i).1) _ t) ∧
+      HasDerivAt (fun s => (rigidRotation z c ω s i).2) _ t
+    unfold rigidRotation
+    rw [hv]
+    constructor
+    · convert hx using 1
+      · rfl
+      · unfold rotateVector
+        ring
+    · convert hy using 1
+      · rfl
+      · unfold rotateVector
+        ring
+
+def translateVector (a p : ℝ × ℝ) : ℝ × ℝ := (a.1+p.1, a.2+p.2)
+
+theorem distanceSq_translate {n : ℕ} (z : Configuration n) (a : ℝ × ℝ) (i j : Fin n) :
+    distanceSq (fun k => translateVector a (z k)) i j = distanceSq z i j := by
+  unfold distanceSq translateVector
+  dsimp
+  ring
+
+theorem velocity_translate {n : ℕ} (γ : Fin n → ℝ) (z : Configuration n)
+    (a : ℝ × ℝ) (i : Fin n) :
+    velocity γ (fun k => translateVector a (z k)) i = velocity γ z i := by
+  ext <;> simp only [velocity, pairX, pairY, distanceSq_translate] <;>
+    simp only [translateVector, add_sub_add_left_eq_sub]
+
+def TranslatesAt {n : ℕ} (γ : Fin n → ℝ) (z : Configuration n) (v : ℝ × ℝ) : Prop :=
+  ∀ i, velocity γ z i = v
+
+def rigidTranslation {n : ℕ} (z : Configuration n) (v : ℝ × ℝ) (t : ℝ) : Configuration n :=
+  fun i => translateVector (t*v.1, t*v.2) (z i)
+
+theorem rigidTranslation_solves {n : ℕ} {γ : Fin n → ℝ} {z : Configuration n}
+    (hz : CollisionFree z) {v : ℝ × ℝ} (h : TranslatesAt γ z v) (t : ℝ) :
+    SolvesAt γ (rigidTranslation z v) t := by
+  constructor
+  · intro i j hij
+    apply hz
+    apply Prod.ext
+    · simpa [rigidTranslation, translateVector] using congrArg Prod.fst hij
+    · simpa [rigidTranslation, translateVector] using congrArg Prod.snd hij
+  · intro i
+    unfold rigidTranslation
+    rw [velocity_translate, h i]
+    constructor
+    · convert ((hasDerivAt_id t).mul_const v.1).add_const (z i).1 using 1 <;> simp [translateVector]
+    · convert ((hasDerivAt_id t).mul_const v.2).add_const (z i).2 using 1 <;> simp [translateVector]
+
+theorem nonzero_translation_implies_zero_total {n : ℕ} {γ : Fin n → ℝ} {z : Configuration n}
+    {v : ℝ × ℝ} (hv : v ≠ (0,0)) (h : TranslatesAt γ z v) : ∑ i, γ i = 0 := by
+  have hx := linearImpulseX_flux γ z
+  have hy := linearImpulseY_flux γ z
+  change ∀ i, velocity γ z i = v at h
+  simp only [h, ← sum_mul] at hx hy
+  by_contra hsum
+  apply hv
+  exact Prod.ext (mul_eq_zero.mp hx |>.resolve_left hsum) (mul_eq_zero.mp hy |>.resolve_left hsum)
+
+theorem kite_collisionFree {k l : ℝ} (hsep : k+l ≠ 0) : CollisionFree (kite k l) := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;> try rfl
+  all_goals
+    have hx := congrArg Prod.fst hij
+    have hy := congrArg Prod.snd hij
+    norm_num [kite] at hx
+  all_goals norm_num [kite] at hy
+  all_goals exact False.elim (hsep (by linarith))
+
+theorem squareSolves (t : ℝ) :
+    SolvesAt (fourCirculations 1) (rigidRotation (kite 1 1) (0,0) (3/2)) t := by
+  apply rigidRotation_solves (kite_collisionFree (by norm_num))
+  apply (kite_balance 1 1 1 0 (3/2)).mpr
+  norm_num [kiteOmega]
+
+theorem centeredEquilateralSolves (m t : ℝ) :
+    SolvesAt (fourCirculations m)
+      (rigidRotation (kite (-Real.sqrt 3) (Real.sqrt 3 / 3))
+        (0, Real.sqrt 3 / 3) (3/4 * (m+1))) t := by
+  let a : ℝ := Real.sqrt 3
+  have ha : a^2 = 3 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 < a := Real.sqrt_pos.2 (by norm_num)
+  have hk : 1+(-a)^2 = 4 := by nlinarith
+  have hl : 1+(a/3)^2 = 4/3 := by nlinarith
+  have hsep : -a+a/3 ≠ 0 := by linarith
+  have hi : (1/(-a+a/3) : ℝ) = -a/2 := by
+    field_simp
+    nlinarith
+  have hm : m/(-a+a/3) = -m*a/2 := calc
+    _ = m * (1/(-a+a/3)) := by ring
+    _ = _ := by rw [hi]; ring
+  apply rigidRotation_solves (kite_collisionFree hsep)
+  apply (kite_balance m (-a) (a/3) (a/3) (3/4*(m+1))).mpr
+  rw [hm, hi]
+  simp only [kiteOmega, hk, hl]
+  exact ⟨by ring, by ring, by ring, by ring⟩
+
+def kiteCirculation (k l : ℝ) : ℝ :=
+  -k*(k+l)*(k^2-3)*(l^2+1)/(2*(1+k^2)*(k^2+2*k*l-1))
+
+def kiteRotationCenterY (m k l : ℝ) : ℝ :=
+  (m*l/(1+l^2)-k/(1+k^2))/kiteOmega m k l
+
+theorem rotatingKiteCurveSolves {k l : ℝ} (hF : kiteCurve k l = 0)
+    (hsep : k+l ≠ 0) (hp : k^2+2*k*l-1 ≠ 0)
+    (hw : kiteOmega (kiteCirculation k l) k l ≠ 0) (t : ℝ) :
+    SolvesAt (fourCirculations (kiteCirculation k l))
+      (rigidRotation (kite k l) (0, kiteRotationCenterY (kiteCirculation k l) k l)
+        (kiteOmega (kiteCirculation k l) k l)) t := by
+  apply rigidRotation_solves (kite_collisionFree hsep)
+  let m := kiteCirculation k l
+  let ω := kiteOmega m k l
+  let b := m*l/(1+l^2)-k/(1+k^2)
+  let c := kiteRotationCenterY m k l
+  change RotatesAt (fourCirculations m) (kite k l) (0,c) ω
+  have h1 : 1+k^2 ≠ 0 := by positivity
+  have h2 : 1+l^2 ≠ 0 := by positivity
+  have hc : ω*c = b := by
+    change ω*(b/ω) = b
+    have hω : ω ≠ 0 := hw
+    field_simp [hω]
+  have h3 : -2*k/(1+k^2) - m/(k+l) = -ω*k-b := by
+    dsimp [ω,b,m,kiteCirculation,kiteOmega]
+    field_simp [hsep,hp,h1,h2]
+    ring_nf
+    have hp' : -1 + k*l*2 + k^2 ≠ 0 := by
+      intro h
+      apply hp
+      linarith
+    field_simp [hp']
+    ring
+  have h4 : 2*l/(1+l^2)+1/(k+l) = ω*l-b := by
+    dsimp [ω,b,kiteOmega]
+    field_simp [hsep,h1,h2]
+    unfold kiteCurve at hF
+    linear_combination -hF
+  exact (kite_balance m k l c ω).mpr ⟨rfl, hc, by linarith, by linarith⟩
 
 end
 

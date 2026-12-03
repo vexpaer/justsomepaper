@@ -7,3 +7,9 @@ import KiteDynamics
 #print axioms KiteDynamics.no_stationary_at_zero_total_circulation
 #print axioms KiteDynamics.kite_balance
 #print axioms KiteDynamics.rotating_kite_on_curve
+#print axioms KiteDynamics.rigidRotation_solves
+#print axioms KiteDynamics.rigidTranslation_solves
+#print axioms KiteDynamics.nonzero_translation_implies_zero_total
+#print axioms KiteDynamics.squareSolves
+#print axioms KiteDynamics.centeredEquilateralSolves
+#print axioms KiteDynamics.rotatingKiteCurveSolves

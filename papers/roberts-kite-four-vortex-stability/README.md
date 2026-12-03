@@ -24,7 +24,7 @@ The C1 threshold satisfies `-0.133786199 < m_HH < -0.133786197`. Its simple elli
 
 ## Lean coverage
 
-The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE and proves local conservation of the Hamiltonian, linear impulse and angular impulse, the four-vortex virial, exclusion of a stationary `m = -3` configuration, and the kite balance and curve equations. The [axiom audit](lean/Audit.lean) permits only `propext`, `Classical.choice` and `Quot.sound`. End-to-end Lean verification of the classification, including the interval certificates, analytic reductions, and KAM arguments, remains open.
+The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE and proves local conservation of the Hamiltonian, linear impulse and angular impulse, the four-vortex virial, exclusion of a stationary `m = -3` configuration, and the kite balance and curve equations. It also verifies rigid rotation and translation as solutions of the ODE, including the square, the centered triangle and rotating non-pole points on the kite curve. The [axiom audit](lean/Audit.lean) permits only `propext`, `Classical.choice` and `Quot.sound`. End-to-end Lean verification of the classification, including the interval certificates, analytic reductions, and KAM arguments, remains open.
 
 ## Reproduce
 

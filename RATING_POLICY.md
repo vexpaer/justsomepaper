@@ -50,7 +50,7 @@ Use the following Harry Potter-inspired Patronus motifs in README O.W.L. cells, 
 | T | 🐕 **T** | Ron — Jack Russell terrier |
 | Pending | 🥚 Pending | Not yet assessed |
 
-These are decorative display motifs, not additional assessment criteria. Keep raw grade letters (or null for Pending) in `ratings.json`. Both README project tables must use the emoji plus letter, and the root README's compact rating legend must show current project counts derived from `ratings.json`. Preserve this display format when adding, re-rating or migrating projects. Keep the full scoring explanation here rather than expanding the root README introduction.
+These are decorative display motifs, not additional assessment criteria. Keep raw grade letters (or null for Pending) in `ratings.json`. Both README project tables must use the emoji plus letter, and the root README's compact rating legend must show current project counts derived from `ratings.json`. Preserve this display format when adding, re-rating or migrating projects. Keep the root README legend compact: Grade, Score, The story behind the magic, and Projects. Preserve its short character-inspired stories rather than replacing them with technical research-value descriptions. Keep the full scoring explanation here rather than expanding the root README introduction.
 
 ## Maintenance
 

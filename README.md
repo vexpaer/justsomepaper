@@ -8,17 +8,17 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 
 ## O.W.L. Research Rating (v1.2)
 
-| Grade | Score | Research value | Projects |
+| Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90–100 | Internationally significant breakthrough | 0 |
-| 🦦 **E** | 75–89 | Major research advance | 2 |
-| 🦌 **A** | 65–74 | High-value original research | 4 |
-| 🐈 **P** | 45–64 | Substantive research contribution | 56 |
-| 🐇 **D** | 25–44 | General original contribution | 23 |
-| 🐕 **T** | 0–24 | Foundational or small-scale contribution | 6 |
-| 🥚 Pending | — | Awaiting assessment | 9 |
+| 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
+| 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
+| 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 4 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 56 |
+| 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 23 |
+| 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 9 |
 
-Hogwarts-inspired research-value tiers; ratings are provisional and separate from proof verification and priority. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
+Inspired by Hogwarts and Patronus charms. Ratings are provisional. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
 ## Contents
 

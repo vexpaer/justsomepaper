@@ -1,0 +1,47 @@
+name: MO343351 Cyclicality Index 3
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo343351-cyclicality-index-3/**'
+      - '.github/workflows/mo343351-cyclicality-index-3-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract and build Lean bundle
+        run: |
+          mkdir -p /tmp/mo343351
+          unzip -q papers/mo343351-cyclicality-index-3/MO343351_Cyclicality_Index_3_Bundle.zip -d /tmp/mo343351
+          cd /tmp/mo343351/25_MO343351_Cyclicality_Index_3
+          lake build
+          if grep -RInE '\\b(sorry|admit|axiom)\\b' --include='*.lean' .; then
+            echo "Unexpected proof placeholder or custom axiom detected."
+            exit 1
+          fi
+      - name: Independent Python verification
+        run: python3 papers/mo343351-cyclicality-index-3/verify_mo343351.py
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: lean
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view mo343351-cyclicality-index-3-v1.0.0 >/dev/null 2>&1; then
+            gh release create mo343351-cyclicality-index-3-v1.0.0 --target "$GITHUB_SHA" --title "MO343351 Cyclicality Index 3 v1.0.0" --notes "Provisional first complete classification of finite groups with cyclicality index 3, with pure Lean 4.36.0 formalization. The release is published only after Lean and Python CI pass. See the project README and PRIORITY.md for scope and prior-work attribution." papers/mo343351-cyclicality-index-3/manuscript.pdf papers/mo343351-cyclicality-index-3/MO343351_Cyclicality_Index_3_Bundle.zip
+          fi

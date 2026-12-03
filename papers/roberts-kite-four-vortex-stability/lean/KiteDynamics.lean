@@ -495,13 +495,12 @@ def kiteCirculation (k l : ℝ) : ℝ :=
 def kiteRotationCenterY (m k l : ℝ) : ℝ :=
   (m*l/(1+l^2)-k/(1+k^2))/kiteOmega m k l
 
-theorem rotatingKiteCurveSolves {k l : ℝ} (hF : kiteCurve k l = 0)
+theorem rotatingKiteCurveRotatesAt {k l : ℝ} (hF : kiteCurve k l = 0)
     (hsep : k+l ≠ 0) (hp : k^2+2*k*l-1 ≠ 0)
-    (hw : kiteOmega (kiteCirculation k l) k l ≠ 0) (t : ℝ) :
-    SolvesAt (fourCirculations (kiteCirculation k l))
-      (rigidRotation (kite k l) (0, kiteRotationCenterY (kiteCirculation k l) k l)
-        (kiteOmega (kiteCirculation k l) k l)) t := by
-  apply rigidRotation_solves (kite_collisionFree hsep)
+    (hw : kiteOmega (kiteCirculation k l) k l ≠ 0) :
+    RotatesAt (fourCirculations (kiteCirculation k l)) (kite k l)
+      (0, kiteRotationCenterY (kiteCirculation k l) k l)
+      (kiteOmega (kiteCirculation k l) k l) := by
   let m := kiteCirculation k l
   let ω := kiteOmega m k l
   let b := m*l/(1+l^2)-k/(1+k^2)
@@ -529,6 +528,15 @@ theorem rotatingKiteCurveSolves {k l : ℝ} (hF : kiteCurve k l = 0)
     unfold kiteCurve at hF
     linear_combination -hF
   exact (kite_balance m k l c ω).mpr ⟨rfl, hc, by linarith, by linarith⟩
+
+theorem rotatingKiteCurveSolves {k l : ℝ} (hF : kiteCurve k l = 0)
+    (hsep : k+l ≠ 0) (hp : k^2+2*k*l-1 ≠ 0)
+    (hw : kiteOmega (kiteCirculation k l) k l ≠ 0) (t : ℝ) :
+    SolvesAt (fourCirculations (kiteCirculation k l))
+      (rigidRotation (kite k l) (0, kiteRotationCenterY (kiteCirculation k l) k l)
+        (kiteOmega (kiteCirculation k l) k l)) t := by
+  apply rigidRotation_solves (kite_collisionFree hsep)
+  exact rotatingKiteCurveRotatesAt hF hsep hp hw
 
 end
 

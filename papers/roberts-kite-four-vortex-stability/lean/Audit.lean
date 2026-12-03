@@ -1,5 +1,6 @@
 import KiteDynamics
 import C1Curve
+import C1Reciprocal
 import C1Spectrum
 import C1Secant
 import VortexDerivative
@@ -72,3 +73,25 @@ import C1Global
 #print axioms KiteDynamics.c1_physical_hopf_off_diagonal
 #print axioms KiteDynamics.c1_physical_hopf_collision
 #print axioms KiteDynamics.c1_physical_hopf_square_entry
+#print axioms KiteDynamics.reciprocalCurve_strictMono_l
+#print axioms KiteDynamics.reciprocalCurve_existsUnique
+#print axioms KiteDynamics.reciprocalCurve_root_strictAnti
+#print axioms KiteDynamics.reciprocalCurve_continuous_branch
+#print axioms KiteDynamics.reciprocalCurve_overlap
+#print axioms KiteDynamics.reciprocalCurve_eq
+#print axioms KiteDynamics.reciprocalCirculation_eq
+#print axioms KiteDynamics.reciprocalCirculation_range
+#print axioms KiteDynamics.reciprocalOmega_pos
+#print axioms KiteDynamics.reciprocalCurve_rotatingKiteSolves
+#print axioms KiteDynamics.reciprocalCirculation_at_limiting_root
+#print axioms KiteDynamics.reciprocalCirculation_strictMono_t
+#print axioms KiteDynamics.reciprocalCirculation_strictAnti_l
+#print axioms KiteDynamics.reciprocalCirculation_strictMono_on_root
+#print axioms KiteDynamics.reciprocalCirculation_continuous_on_branch
+#print axioms KiteDynamics.reciprocalCirculation_parameterization
+#print axioms KiteDynamics.reciprocalCurve_unique_m_neg_one
+#print axioms KiteDynamics.rotatingKiteCurveRotatesAt
+#print axioms KiteDynamics.reciprocalCurve_rotatesAt
+#print axioms KiteDynamics.reciprocalCurve_centeredImpulse_eq_zero_iff
+#print axioms KiteDynamics.reciprocalCurve_k_gt_sqrt_three
+#print axioms KiteDynamics.reciprocalCurve_chart_overlap

@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\dis}{dis}
+\DeclareMathOperator{\wt}{wt}
+
+\title{Disproof of Three Conjectures on the Distance Irregularity Strength of Trees}
+\author{Formal Verification Research Project}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A vertex $k$-labeling $\phi : V(G) \to \{1, \dots, k\}$ of a simple graph $G$ is \emph{distance irregular} if all vertex weights $\wt_\phi(v) = \sum_{u \in N(v)} \phi(u)$ are pairwise distinct; the \emph{distance irregularity strength} $\dis(G)$ is the minimum such $k$. In \emph{Opuscula Mathematica} 42(3) (2022), pp.~439--458, Susanto, Wijaya, Slamin, and Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a posed three conjectures (Conjectures~3.1--3.3) characterizing $\dis(T)$ for trees $T$ with pairwise distinct open neighborhoods in terms of the counts $n_1, n_2$ of vertices of degree $1$ and $2$:
+(3.1) $\dis(T) = n_1 + 1 \implies n_1 = n_2$;
+(3.2) if $n_1 \neq n_2$, then $\dis(T) = n_1 \iff n_1 > n_2$; and
+(3.3) $\dis(T) = \lceil(n_1 + n_2)/2\rceil \iff n_1 < n_2$.
+
+We simultaneously disprove all three conjectures via a unified parameterized rooted tree family $B(r, m)$ on $1 + m + 7r$ vertices and a general sum-of-weights obstruction lemma. Specifically:
+(i) $B(3, 2)$ has $24$ vertices, $n_1 = 9 > 8 = n_2$, and exact $\dis(B(3, 2)) = 10 = n_1 + 1$, simultaneously refuting Conjectures~3.1 and~3.2;
+(ii) $B(2, 3)$ has $18$ vertices, $n_1 = 6 < 8 = n_2$, $\lceil(n_1 + n_2)/2\rceil = 7$, and exact $\dis(B(2, 3)) = 8$, refuting Conjecture~3.3; and
+(iii) the infinite families $T_>(r) = B(r, r-1)$ ($n_1 > n_2$) and $T_<(r) = B(r, r+2)$ ($n_1 < n_2$) exhibit unbounded linear gaps $\dis(T_>(r)) \ge n_1 + \lfloor r/10 \rfloor$ and $\dis(T_<(r)) \ge \lceil(n_1 + n_2)/2\rceil + \lfloor r/10 \rfloor$ for all $r \ge 10$.
+Every theorem, exact labeling, and asymptotic lower bound is completely formalized and machine-checked in pure Lean~4.36.0 (2,270 lines, zero external dependencies, zero \texttt{sorry}, standard axioms only).
+\end{abstract}
+
+\section{Introduction}
+
+Distance irregular vertex labelings were introduced by Slamin~\cite{Slamin2017} as a distance-sum analogue of irregular assignments. Let $G = (V, E)$ be a simple graph. For a vertex $k$-labeling $\phi : V(G) \to \{1, \dots, k\}$, the \emph{weight} of a vertex $v \in V(G)$ is
+\[
+\wt_\phi(v) = \sum_{u \in N(v)} \phi(u),
+\]
+where $N(v)$ is the open neighborhood of $v$. The labeling $\phi$ is \emph{distance irregular} if $\wt_\phi(u) \neq \wt_\phi(v)$ for all distinct $u, v \in V(G)$. Clearly, a graph $G$ admits a distance irregular labeling if and only if $N(u) \neq N(v)$ for all distinct $u, v \in V(G)$. The \emph{distance irregularity strength} $\dis(G)$ is the minimum positive integer $k$ for which $G$ admits a distance irregular $k$-labeling.
+
+For any graph $G$, let $n_i$ denote the number of vertices of degree $i$. In their 2022 paper in \emph{Opuscula Mathematica}~\cite{Susanto2022}, Susanto, Wijaya, Slamin, and Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a studied graphs with pendant vertices and established general lower bounds including $\dis(G) \ge \max\{n_1, \lceil(n_1 + n_2)/2\rceil\}$. In Section~3 (Final Remarks, p.~456), they posed the following three conjectures for any tree $T$ with $N(u) \neq N(v)$ for all $u \neq v$:
+
+\begin{conjecture}[{\cite[Conjecture~3.1]{Susanto2022}}]
+If $\dis(T) = n_1 + 1$, then $n_1 = n_2$.
+\end{conjecture}
+
+\begin{conjecture}[{\cite[Conjecture~3.2]{Susanto2022}}]
+If $n_1 \neq n_2$, then $\dis(T) = n_1$ if and only if $n_1 > n_2$.
+\end{conjecture}
+
+\begin{conjecture}[{\cite[Conjecture~3.3]{Susanto2022}}]
+$\dis(T) = \lceil(n_1 + n_2)/2\rceil$ if and only if $n_1 < n_2$.
+\end{conjecture}
+
+We show that all three conjectures are false, and in fact fail by an arbitrarily large linear margin in the order of the tree.
+
+\section{The Universal Sum-of-Weights Obstruction}
+
+The core mechanism behind our disproof is a double-counting inequality comparing the sum of weights of a set $C$ of degree-$3$ vertices against the sum of labels of their $3|C|$ pairwise-distinct support neighbors.
+
+\begin{lemma}[Universal Sum-of-Weights Obstruction]\label{lem:obstruction}
+Let $G$ be a simple graph admitting a distance irregular $k$-labeling $\phi : V(G) \to \{1, \dots, k\}$. Suppose $S, C, U \subseteq V(G)$ satisfy:
+\begin{enumerate}
+  \item Every $v \in S$ satisfies $1 \le \wt_\phi(v) \le 2k$ (for instance, $S$ consists of vertices of degree $1$ or $2$).
+  \item $C \cap S = \emptyset$, $|C| = r$, and every $c \in C$ satisfies $\wt_\phi(c) \ge a$ for some integer $1 \le a \le 2k + 1$.
+  \item $|U| = 3r$, the labels $\{\phi(u) : u \in U\}$ are pairwise distinct, and
+  \[
+  \sum_{c \in C} \wt_\phi(c) = \sum_{u \in U} \phi(u).
+  \]
+\end{enumerate}
+Then $|S| \le 2k$, $3r \le k$, and letting $s = 2k - |S|$,
+\begin{equation}\label{eq:obstruction}
+2\bigl(\min(r, s)\cdot a + \max(0, r - s)\cdot (2k + 1)\bigr) \;\le\; 3r(2k + 1 - 3r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\phi$ is distance irregular, the $|S|$ weights $\{\wt_\phi(v) : v \in S\}$ are pairwise distinct integers in $\{1, \dots, 2k\}$, so $|S| \le 2k$ and at most $s = 2k - |S|$ integers in $\{1, \dots, 2k\}$ remain available for vertices outside $S$. Likewise, the $3r$ distinct labels $\{\phi(u) : u \in U\} \subseteq \{1, \dots, k\}$ force $3r \le k$ and satisfy
+\[
+2\sum_{u \in U} \phi(u) \;\le\; 2\sum_{j=k-3r+1}^{k} j \;=\; 3r(2k + 1 - 3r).
+\]
+On the other hand, let $t = |\{c \in C : \wt_\phi(c) \le 2k\}|$. Since $C \cap S = \emptyset$, the $t$ weights of such vertices in $C$ are distinct integers in $\{1, \dots, 2k\} \setminus \wt_\phi(S)$, whence $t \le \min(r, s)$. Each of these $t$ vertices has weight at least $a$, and each of the remaining $r - t$ vertices in $C$ has weight at least $2k + 1$. Since $a \le 2k + 1$, replacing $t$ by $\min(r, s)$ can only decrease the lower bound:
+\[
+\sum_{c \in C} \wt_\phi(c) \;\ge\; t a + (r - t)(2k + 1) \;\ge\; \min(r, s)\cdot a + \max(0, r - s)\cdot (2k + 1).
+\]
+Combining the lower and upper bounds via $\sum_{c \in C} \wt_\phi(c) = \sum_{u \in U} \phi(u)$ yields~\eqref{eq:obstruction}.
+\end{proof}
+
+\section{The Parameterized Branch Tree Family $B(r, m)$}
+
+\begin{definition}[Branch Tree $B(r, m)$]
+For integers $r \ge 2$ and $m \ge 0$, define the rooted tree $B(r, m)$ on $n = 1 + m + 7r$ vertices as follows:
+\begin{itemize}
+  \item A root vertex $R$ (index $0$) and a subdivision path $x_0, \dots, x_{m-1}$ (indices $1, \dots, m$) attached to $R$ via edges $R x_0, x_0 x_1, \dots, x_{m-2} x_{m-1}$.
+  \item $r$ pairwise-disjoint $7$-vertex branches, where branch $i \in \{0, \dots, r-1\}$ consists of vertices $(a_i, \ell_{a_i}, c_i, b_i, \ell_{b_i}, d_i, \ell_{d_i})$ at indices $1 + m + 7i + \{0, \dots, 6\}$ with internal edges
+  \[
+  a_i \ell_{a_i},\quad a_i c_i,\quad c_i b_i,\quad b_i \ell_{b_i},\quad c_i d_i,\quad d_i \ell_{d_i}.
+  \]
+  \item Attachment edges: $a_0$ is attached to $x_{m-1}$ (or to $R$ if $m = 0$), and $a_i$ is attached to $R$ for every $1 \le i \le r-1$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Structural Properties of $B(r, m)$]\label{lem:structure}
+For every $r \ge 2$ and $m \ge 0$:
+\begin{enumerate}
+  \item $B(r, m)$ is a tree on $1 + m + 7r$ vertices with pairwise distinct open neighborhoods ($N(u) \neq N(v)$ for all $u \neq v$).
+  \item The vertex degrees are $\deg(\ell_{a_i}) = \deg(\ell_{b_i}) = \deg(\ell_{d_i}) = 1$, $\deg(b_i) = \deg(d_i) = \deg(x_j) = 2$, $\deg(a_i) = \deg(c_i) = 3$, and $\deg(R) = r$.
+  \item Consequently, $n_1(B(r, m)) = 3r$, while $n_2(B(r, m)) = 2r + m$ for $r \ge 3$ and $n_2(B(2, m)) = m + 5$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every non-root vertex has a unique parent of strictly smaller index, so $B(r, m)$ is connected with $n - 1$ edges and is therefore a tree. The root $R$ has $r \ge 2$ children, and the $3r$ leaves $\{\ell_{a_i}, \ell_{b_i}, \ell_{d_i}\}$ have pairwise distinct parents $\{a_i, b_i, d_i\}$. In any rooted tree with at least two root children and no twin leaves, no two vertices share an open neighborhood: two siblings cannot have the same neighborhood unless both are leaves, and a vertex $u$ and its grandchild $v$ cannot share a neighborhood because $u$ has a neighbor other than the parent of $v$. The degree counts follow immediately.
+\end{proof}
+
+Observe that for any distance irregular labeling $\phi$ of $B(r, m)$, the $3r$ leaves $\ell_{a_i}, \ell_{b_i}, \ell_{d_i}$ have weights $\phi(a_i), \phi(b_i), \phi(d_i)$ respectively. Hence the $3r$ support vertices $U = \{a_i, b_i, d_i : 0 \le i < r\}$ receive pairwise distinct labels, and for $C = \{c_i : 0 \le i < r\}$ we have $\sum_{i=0}^{r-1} \wt_\phi(c_i) = \sum_{u \in U} \phi(u)$.
+
+\section{Main Results: Simultaneous Disproof and Linear Gaps}
+
+\begin{theorem}[Disproof of Conjectures~3.1 and~3.2]\label{thm:conj3132}
+\leavevmode
+\begin{enumerate}
+  \item For every $r \ge 3$, the $8r$-vertex tree $T_>(r) = B(r, r-1)$ has $N(u) \neq N(v)$, $n_1 = 3r > 3r - 1 = n_2$, and $\dis(T_>(r)) \ge 3r + 1 > n_1$.
+  \item For every $r \ge 10$, $\dis(T_>(r)) \ge n_1 + \lfloor r/10 \rfloor$.
+  \item At $r = 3$, the $24$-vertex tree $B(3, 2)$ satisfies $n_1 = 9 > 8 = n_2$ and exact $\dis(B(3, 2)) = 10 = n_1 + 1$, refuting both Conjecture~3.1 and Conjecture~3.2.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $T = B(r, r-1)$ ($r \ge 3$). By Lemma~\ref{lem:structure}, $n_1 = 3r$ and $n_2 = 3r - 1$, so the set $S$ of vertices of degree $1$ or $2$ has $|S| = 6r - 1$. Suppose $T$ admits a distance irregular $k$-labeling $\phi$. By Lemma~\ref{lem:obstruction}, $k \ge 3r$.
+
+If $k = 3r$, the $3r$ leaves bijectively occupy all weights $\{1, \dots, 3r\}$, so every $c_i \in C$ satisfies $\wt_\phi(c_i) \ge 3r + 1 = a$. With $s = 2k - |S| = 1$, inequality~\eqref{eq:obstruction} gives
+\[
+2\bigl((3r + 1) + (r - 1)(6r + 1)\bigr) = 12r^2 - 4r \;\le\; 3r(3r + 1) = 9r^2 + 3r,
+\]
+i.e., $3r^2 \le 7r$, contradicting $r \ge 3$. Thus $\dis(T_>(r)) \ge 3r + 1$.
+
+For $r \ge 10$ and $k = 3r + d$ with $1 \le d < \lfloor r/10 \rfloor$ (so $10(d + 1) \le r$), taking $a = 3$ and $s = 2d + 1 < r$ in~\eqref{eq:obstruction} yields
+\[
+2\bigl(3(2d + 1) + (r - 2d - 1)(6r + 2d + 1)\bigr) \;\le\; 3r(3r + 2d + 1),
+\]
+which simplifies to $3r^2 \le 26rd + 8d^2 + 13r + 4d - 4$. Since $r \ge 10(d+1)$, we have $3r^2 \ge 30rd + 30r$ and $4rd \ge 40d^2 + 40d$, a contradiction.
+
+Finally, for $B(3, 2)$ ($n = 24$), the explicit $10$-labeling (indexed by $v = 0, \dots, 23$):
+\[
+\phi = (9, 8, 9, 9, 9, 10, 6, 4, 1, 10, 3, 7, 6, 5, 2, 4, 9, 10, 8, 7, 2, 4, 7, 6)
+\]
+produces the $24$ pairwise distinct weights
+\[
+(21, 18, 17, 28, 9, 16, 14, 6, 20, 1, 22, 3, 12, 8, 5, 15, 4, 24, 10, 19, 11, 2, 13, 7),
+\]
+establishing $\dis(B(3, 2)) \le 10$ and hence exact $\dis(B(3, 2)) = 10 = n_1 + 1$.
+\end{proof}
+
+\begin{theorem}[Disproof of Conjecture~3.3]\label{thm:conj33}
+\leavevmode
+\begin{enumerate}
+  \item For every $r \ge 3$, the $(8r + 3)$-vertex tree $T_<(r) = B(r, r+2)$ has $N(u) \neq N(v)$, $n_1 = 3r < 3r + 2 = n_2$, $\lceil(n_1 + n_2)/2\rceil = 3r + 1$, and $\dis(T_<(r)) \ge 3r + 2$.
+  \item For every $r \ge 10$, $\dis(T_<(r)) \ge \lceil(n_1 + n_2)/2\rceil + \lfloor r/10 \rfloor$.
+  \item The $18$-vertex tree $B(2, 3)$ satisfies $n_1 = 6 < 8 = n_2$, $\lceil(n_1 + n_2)/2\rceil = 7$, and exact $\dis(B(2, 3)) = 8$, refuting Conjecture~3.3.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $T_<(r) = B(r, r+2)$ ($r \ge 3$), Lemma~\ref{lem:structure} gives $|S| = n_1 + n_2 = 6r + 2$. By Lemma~\ref{lem:obstruction}, any distance irregular $k$-labeling requires $2k \ge 6r + 2$, i.e., $k \ge 3r + 1$. At $k = 3r + 1$, $s = 2k - |S| = 0$, so~\eqref{eq:obstruction} with $a = 3$ gives $2r(6r + 3) = 12r^2 + 6r \le 3r(3r + 3) = 9r^2 + 9r$, i.e., $3r^2 \le 3r$, contradicting $r \ge 3$. For $r \ge 10$ and $k = 3r + 1 + d$ with $10(d+1) \le r$, $s = 2d$ and~\eqref{eq:obstruction} with $a = 3$ simplifies to $3r^2 \le 26rd + 8d^2 + 3r$, again contradicting $3r^2 \ge 30rd + 30r$ and $4rd \ge 40d^2 + 40d$.
+
+For $B(2, 3)$ ($n = 18$), Lemma~\ref{lem:structure} gives $n_1 = 6$, $n_2 = 8$ (including the degree-$2$ root $R$), so $|S| = 14$ and $\lceil(n_1 + n_2)/2\rceil = 7$. Any $k$-labeling requires $k \ge 7$; at $k = 7$, $s = 0$ and~\eqref{eq:obstruction} with $r = 2, a = 3$ gives $2(2 \cdot 15) = 60 \le 6 \cdot 9 = 54$, a contradiction. Conversely, the explicit $8$-labeling
+\[
+\phi = (6, 6, 3, 8, 3, 5, 7, 2, 1, 7, 6, 5, 4, 8, 1, 7, 4, 8)
+\]
+produces the $18$ pairwise distinct weights
+\[
+(11, 9, 14, 6, 20, 3, 12, 8, 2, 13, 7, 18, 5, 10, 15, 1, 16, 4),
+\]
+proving exact $\dis(B(2, 3)) = 8 > 7$.
+\end{proof}
+
+\section{Formal Verification in Pure Lean~4.36.0}
+
+All results in this paper have been completely formalized in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero external libraries (no Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module & Lines & Contents \\
+\midrule
+\texttt{Graph.lean} & 195 & Simple graphs, degrees, weights, trees, $\dis(G)$ \\
+\texttt{Obstruction.lean} & 326 & Sum-of-weights obstruction (\texttt{universal\_sum\_obstruction}) \\
+\texttt{RootedTree.lean} & 195 & General parent-index tree builder (\texttt{treeOfParent\_isTree}) \\
+\texttt{BranchTree.lean} & 725 & Family $B(r, m)$, $N(u) \neq N(v)$, exact vertex degrees/weights \\
+\texttt{Disproof.lean} & 793 & Exact $n_1, n_2$, linear gaps, \texttt{decide}-checked labelings, main theorems \\
+\texttt{Verification.lean} & 30 & Signature and \texttt{\#print axioms} audit \\
+\texttt{DistanceIrregularTrees.lean} & 6 & Root library import \\
+\midrule
+\textbf{Total} & \textbf{2,270} & \texttt{lake clean \&\& lake build} (16/16 jobs, 0 errors, 0 warnings) \\
+\bottomrule
+\end{tabular}
+\caption{Structure of the pure Lean~4.36.0 formalization.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Slamin2017}
+Slamin, \emph{On distance irregular labelling of graphs}, Far East J. Math. Sci. \textbf{102} (2017), 919--932.
+
+\bibitem{Susanto2022}
+F.~Susanto, K.~Wijaya, Slamin, and A.~Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a,
+\emph{Distance irregularity strength of graphs with pendant vertices},
+Opuscula Mathematica \textbf{42}(3) (2022), 439--458.
+\url{https://doi.org/10.7494/OpMath.2022.42.3.439}
+\end{thebibliography}
+
+\end{document}

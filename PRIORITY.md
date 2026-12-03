@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Susanto et al. (2022) distance irregular trees](papers/susanto-distance-irregular-trees/PRIORITY.md): provisional first mathematical disproof and first Lean formalization of Conjectures 3.1–3.3, including two infinite linear-gap families.
+
 - [Cairncross et al. alternating path throttling](papers/cairncross-alternating-path-throttling/PRIORITY.md): provisional first proof and Lean formalization of Conjecture 4.11 and its stronger fixed-time inequality; transpose invariance credited to prior work.
 
 - [2D-GHSWME arbitrary-order hyperbolicity](papers/ghswme-global-hyperbolicity/PRIORITY.md): provisional first proof and Lean formalization for the intended rotationally invariant model, with strictly separated spectra beyond the earlier finite-order numerical check.

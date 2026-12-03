@@ -33,9 +33,9 @@ The same review noted two extras that are **not** part of this manuscript:
 ## Files
 
 - `Ghalavand_Ashrafi_Dimitrov_2023_IAG_Irregularity_Disproof.tex` — LaTeX manuscript
-- `Ghalavand_Ashrafi_Dimitrov_2023_IAG_Irregularity_Disproof.lean` — Lean 4 / Mathlib draft over `SimpleGraph (Fin n)`, including the 15-vertex witnesses, the $n\ge 15$ disproof, the general-$r$ existence result, and the residual-separation bound
+- `Ghalavand_Ashrafi_Dimitrov_2023_IAG_Irregularity_Disproof.lean` — Lean 4 / Mathlib formalization over `SimpleGraph (Fin n)`, including the 15-vertex witnesses, the $n\ge 15$ disproof, the general-$r$ existence result, and the residual-separation bound
 - `README.md` — this overview
 
-Proof, manuscript, and Lean draft were produced with Gemini. A pinned Lean 4.33.1 / Mathlib CI workflow has now been added. The first independent builds fail at numerous proof obligations (including graph construction, finite-sum identities, and the all-n inequalities); the selected declarations therefore report `sorryAx` after Lean's error recovery. The source has no literal `sorry` or `admit`, but it is **not a kernel-checked formalization** and no main theorem is claimed Lean-verified. See the [current CI workflow](https://github.com/vexpaer/justsomepaper/actions/runs/46652182940).
+The proof, manuscript, and original Lean draft were produced with Gemini. The pinned Lean 4.33.1 / Mathlib build and axiom audit [passed in CI](https://github.com/vexpaer/justsomepaper/actions/runs/46661577778) for five declarations: the two 15-vertex witnesses, the disproof for every `n ≥ 15`, the general-`r` existence result, and the superexponential residual-separation bound. The audit permits only `propext`, `Classical.choice`, and `Quot.sound`. It does not cover the exact-threshold enumeration discussed above.
 
 Priority for the disproof of Conjecture 1 and of the general-$r$ strengthening is recorded as provisional.

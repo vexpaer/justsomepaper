@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Cairncross et al. alternating path throttling](papers/cairncross-alternating-path-throttling/PRIORITY.md): provisional first proof and Lean formalization of Conjecture 4.11 and its stronger fixed-time inequality; transpose invariance credited to prior work.
+
 - [2D-GHSWME arbitrary-order hyperbolicity](papers/ghswme-global-hyperbolicity/PRIORITY.md): provisional first proof and Lean formalization for the intended rotationally invariant model, with strictly separated spectra beyond the earlier finite-order numerical check.
 - [Fischermann–Rautenbach–Volkmann 2003](papers/fischermann-umd/PRIORITY.md): provisional first general mathematical proof and first full Lean formalization; 2003 boundary/construction and 2010 γ=2 credited. 2025 bipartite conjecture is distinct.
 - [MO 343351 — finite groups of cyclicality index 3](papers/mo343351-cyclicality-index-3/PRIORITY.md): provisional first complete classification and provisional first Lean formalization. The 2019 MathOverflow and Math.SE threads remain unanswered; prior comments cover the CI=2 baseline and direct-product subcases only. No equivalent complete classification or Lean implementation was found in the documented searches.

@@ -1,0 +1,69 @@
+name: Cairncross alternating path throttling Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/cairncross-alternating-path-throttling/**'
+      - '.github/workflows/cairncross-alternating-path-throttling-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: papers/cairncross-alternating-path-throttling
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          unzip -q AlternatingPathThrottling_Lean4_v4.36.0.zip -d extracted
+          cd extracted/AlternatingPathThrottling
+          lake build
+          cat > Audit.lean <<'LEAN'
+          import AlternatingPathThrottling
+          #print axioms AlternatingPathThrottling.MainTheorem.alternating_path_conjecture
+          #print axioms AlternatingPathThrottling.MainTheorem.alternating_path_conjecture_fixed_time
+          LEAN
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {'alternating_path_conjecture', 'alternating_path_conjecture_fixed_time'}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for line in Path('audit.log').read_text().splitlines():
+              m = re.fullmatch(r"'AlternatingPathThrottling\.MainTheorem\.([^']+)' depends on axioms: \[(.*)\]", line)
+              if m:
+                  assert m[1] in expected and set(filter(None, m[2].split(', '))) <= allowed, line
+                  expected.remove(m[1])
+          assert not expected, expected
+          PY
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified research package
+        working-directory: papers/cairncross-alternating-path-throttling
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=cairncross-alternating-path-throttling-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Alternating path throttling conjecture v1.0.0' --notes 'Provisional first complete proof and Lean formalization; transpose symmetry credited to prior work.' manuscript.pdf manuscript.tex AlternatingPathThrottling_Lean4_v4.36.0.zip verify.py PRIORITY.md
+          fi

@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\thnum}{\operatorname{th}}
+\newcommand{\pt}{\operatorname{pt}}
+\newcommand{\OTI}{\operatorname{OTI}}
+
+\title{\textbf{Proof of the Alternating Path Throttling Conjecture for Standard Zero Forcing on Directed Graphs}}
+\author{Lean 4 Formal Verification Research Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 2020/2022, Cairncross, Carlson, Hollander, Kitchen, Lopez, and Zhuang (\emph{Throttling for standard zero forcing on directed graphs}, Australasian Journal of Combinatorics \textbf{84}(1) (2022), 1--27; \texttt{arXiv:2008.08646v1}) introduced the orientation throttling interval $\OTI(G)$ of a simple graph $G$ and conjectured that for every path $P_n$ ($n \ge 1$), the maximum value of $\OTI(P_n)$ is achieved by an alternating orientation $\vec{A}_n$ (in which every vertex is either a source or a sink), verifying the conjecture computationally for $n \le 14$.
+
+We prove this conjecture in full generality for every $n \ge 1$. In fact, we establish the stronger fixed-time inequality
+\[
+z_t(\vec{P}) \le z_t(\vec{A}_n) \qquad \text{for every } n \ge 1,\ \text{every orientation } \vec{P} \text{ of } P_n,\ \text{and every } t \ge 0,
+\]
+where $z_t(\vec{G})$ denotes the minimum cardinality of a zero forcing set of $\vec{G}$ with propagation time at most $t$. Taking $\min_{t \ge 0}(z_t(\vec{P}) + t)$ immediately yields $\thnum(\vec{P}) \le \thnum(\vec{A}_n)$. Our proof rests on two elementary, self-contained ingredients: (1) a short chronological active-time proof of the General Digraph Time-Reversal Theorem ($z_t(\vec{G}^T) = z_t(\vec{G})$), and (2) a new \emph{Suffix-Flip Monotonicity Theorem} showing that reversing all arcs to the right of any through-vertex $v$ ($v-1 \to v \to v+1$ or $v-1 \leftarrow v \leftarrow v+1$) never decreases $z_t$ while strictly decreasing the number of through-vertices by $1$. Every definition, lemma, and theorem is formally verified end-to-end in pure Lean~4.36.0 (1,670 lines, zero Mathlib, zero \texttt{sorry}, standard axioms only), accompanied by an independent zero-dependency Python~3 verifier.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\vec{G} = (V, E)$ be a finite simple directed graph (no self-loops, no parallel arcs) on $n = |V|$ vertices. Under the \emph{standard zero forcing color change rule} for digraphs~\cite{BBC2015,BBB2017,CCHKLZ2022}, vertices are initially colored blue ($B \subseteq V$) or white ($V \setminus B$). At each discrete synchronous step $s = 0, 1, 2, \dots$, every blue vertex $u$ that has a \emph{unique} white out-neighbor $v$ forces $v$ to become blue simultaneously. Write $B^{(s)}$ for the set of blue vertices after $s$ steps, with $B^{(0)} = B$. We say that $B$ \emph{forces $\vec{G}$ in at most $t$ steps} if $B^{(t)} = V$. The \emph{propagation time} $\pt(\vec{G}; B)$ is the least $t$ with $B^{(t)} = V$ (or $\infty$ if no such $t$ exists), and the \emph{throttling number} of $\vec{G}$ is
+\[
+\thnum(\vec{G}) := \min_{B \subseteq V} \bigl(|B| + \pt(\vec{G}; B)\bigr).
+\]
+Equivalently, defining for each integer $t \ge 0$ the \emph{fixed-time zero forcing number}
+\[
+z_t(\vec{G}) := \min \{ |B| : B \subseteq V \text{ forces } \vec{G} \text{ in at most } t \text{ steps} \},
+\]
+we have $\thnum(\vec{G}) = \min_{t \ge 0}\bigl(z_t(\vec{G}) + t\bigr)$.
+
+For an undirected simple graph $G$, Cairncross, Carlson, Hollander, Kitchen, Lopez, and Zhuang~\cite{CCHKLZ2022} defined the \emph{orientation throttling interval} $\OTI(G)$ as the range of $\thnum(\vec{G})$ over all orientations $\vec{G}$ of $G$. For the path $P_n$ on vertices $\{0, 1, \dots, n-1\}$, an \emph{alternating path} $\vec{A}_n$ is an orientation in which every vertex is either a source (in-degree $0$) or a sink (out-degree $0$). In~\cite[Proposition~4.3 and Theorem~4.9]{CCHKLZ2022}, the authors computed the exact throttling number of $\vec{A}_n$:
+\[
+\thnum(\vec{A}_n) = \begin{cases}
+\dfrac{n-1}{2} + \left\lceil \sqrt{n+1} - \dfrac{1}{2} \right\rceil, & n \text{ odd}, \\[8pt]
+\dfrac{n}{2} + \left\lceil \sqrt{n+1} - 1 \right\rceil, & n \text{ even},
+\end{cases}
+\]
+and conjectured in their Abstract and Section~5 (Concluding Remarks) that $\vec{A}_n$ maximizes $\thnum(\vec{P})$ over all orientations $\vec{P}$ of $P_n$:
+
+\begin{quote}
+\textbf{Alternating Path Conjecture} (Cairncross--Carlson--Hollander--Kitchen--Lopez--Zhuang~\cite{CCHKLZ2022}).
+\emph{For every $n \ge 1$ and every orientation $\vec{P}$ of the path $P_n$, $\thnum(\vec{P}) \le \thnum(\vec{A}_n)$.}
+\end{quote}
+
+The authors verified this conjecture computationally for $n \le 14$ and noted that their single-arc flip monotonicity results (Proposition~4.10 and Corollary~4.11 of~\cite{CCHKLZ2022}) cannot reduce all orientations of $P_n$ to $\vec{A}_n$. In this paper, we resolve the conjecture completely by replacing single-arc flips with \emph{suffix flips} at through-vertices.
+
+\section{Chronological Forcing Maps and General Digraph Time-Reversal}
+
+We first give a self-contained, six-line proof of time-reversal invariance for arbitrary simple digraphs via an \emph{active-time} function.
+
+\begin{lemma}[Time-bound sufficiency]\label{lem:timebound}
+Let $\vec{G} = (V, E)$ be a simple digraph, $B \subseteq V$, and $t \ge 0$. Suppose there exists a function $\tau : V \to \{0, 1, \dots, t\}$ such that:
+\begin{enumerate}
+  \item[(i)] if $\tau(v) = 0$, then $v \in B$;
+  \item[(ii)] if $\tau(v) > 0$, then there exists $u \in V$ with $(u, v) \in E$, $\tau(u) < \tau(v)$, and $\tau(w) < \tau(v)$ for every $w \in V \setminus \{v\}$ satisfying $(u, w) \in E$.
+\end{enumerate}
+Then $B$ forces $\vec{G}$ in at most $t$ steps (in fact, $v \in B^{(s)}$ whenever $\tau(v) \le s$).
+\end{lemma}
+
+\begin{proof}
+Induct on $s \ge 0$. The base case $s = 0$ is~(i). For $s + 1$, if $\tau(v) \le s$ then $v \in B^{(s)} \subseteq B^{(s+1)}$. If $\tau(v) = s + 1$, then by~(ii) there exists $u$ with $(u, v) \in E$, $\tau(u) \le s$, and $\tau(w) \le s$ for all other out-neighbors $w \ne v$ of $u$. By the induction hypothesis, $u \in B^{(s)}$ and every out-neighbor $w \ne v$ of $u$ lies in $B^{(s)}$, so $u$ forces $v$ at step $s + 1$ (if $v \notin B^{(s)}$ already).
+\end{proof}
+
+Now suppose $B \subseteq V$ forces $\vec{G}$ in at most $t$ steps. For each $v \in V$, let $\mathrm{fb}(v) := \min \{s \le t : v \in B^{(s)}\}$ be its first blue time, so $\mathrm{fb}(v) = 0 \iff v \in B$. For each $v \notin B$, $\mathrm{fb}(v) \ge 1$ and there is at least one vertex $u \in B^{(\mathrm{fb}(v) - 1)}$ that can force $v$ at step $\mathrm{fb}(v) - 1$; fix one such vertex $p(v) = u$ (and set $p(v) = \text{none}$ for $v \in B$). Then:
+\begin{itemize}
+  \item $(p(v), v) \in E$, $\mathrm{fb}(p(v)) < \mathrm{fb}(v)$, and $\mathrm{fb}(w) < \mathrm{fb}(v)$ for every out-neighbor $w \ne v$ of $p(v)$.
+  \item \emph{Injectivity of $p$}: if $p(v_1) = p(v_2) = u$ with $v_1 \ne v_2$, then the condition for $v_1$ gives $\mathrm{fb}(v_2) < \mathrm{fb}(v_1)$ while the condition for $v_2$ gives $\mathrm{fb}(v_1) < \mathrm{fb}(v_2)$, a contradiction.
+\end{itemize}
+Define the \emph{terminus} $T := \{u \in V : \nexists v \in V \text{ with } p(v) = u\}$. Since $p$ maps $V \setminus B$ bijectively onto $V \setminus T$, we have $|T| = |B|$. Define the \emph{active time} $\alpha : V \to \{0, \dots, t\}$ by
+\[
+\alpha(u) := \begin{cases}
+t, & \text{if } u \in T, \\
+\mathrm{fb}(v) - 1, & \text{if } p(v) = u.
+\end{cases}
+\]
+
+\begin{theorem}[General Digraph Time-Reversal]\label{thm:reversal}
+Let $\vec{G} = (V, E)$ be a simple digraph and let $\vec{G}^T$ be its transpose (reversing all arcs). If $B$ forces $\vec{G}$ in at most $t$ steps, then the terminus $T$ satisfies $|T| = |B|$ and forces $\vec{G}^T$ in at most $t$ steps. Consequently, $z_t(\vec{G}^T) = z_t(\vec{G})$ for all $t \ge 0$, and $\thnum(\vec{G}^T) = \thnum(\vec{G})$.
+\end{theorem}
+
+\begin{proof}
+Set $\tau^*(u) := t - \alpha(u) \in \{0, \dots, t\}$ and apply Lemma~\ref{lem:timebound} to $\vec{G}^T$ with initial set $T$. If $\tau^*(u) = 0$, then $\alpha(u) = t$; since every $u \notin T$ has $p(v) = u$ with $1 \le \mathrm{fb}(v) \le t$ and hence $\alpha(u) = \mathrm{fb}(v) - 1 < t$, we must have $u \in T$.
+
+Now suppose $\tau^*(u) > 0$, so $u \notin T$ and $p(v) = u$ for a unique $v \in V$. Then $(v, u)$ is an arc of $\vec{G}^T$. We check two strict inequalities:
+\begin{enumerate}
+  \item[(1)] $\alpha(u) < \alpha(v)$: if $v \in T$ then $\alpha(v) = t > \mathrm{fb}(v) - 1 = \alpha(u)$; if $p(w) = v$ then $\mathrm{fb}(v) < \mathrm{fb}(w)$, so $\alpha(u) = \mathrm{fb}(v) - 1 < \mathrm{fb}(v) \le \mathrm{fb}(w) - 1 = \alpha(v)$. Hence $\tau^*(v) < \tau^*(u)$.
+  \item[(2)] For every out-neighbor $z \ne u$ of $v$ in $\vec{G}^T$ (i.e., $(z, v) \in E$ in $\vec{G}$), $\alpha(u) < \alpha(z)$: if $z \in T$ then $\alpha(z) = t > \alpha(u)$; if $p(w) = z$ then $w \ne v$ (since $p(v) = u \ne z$), so $(z, v) \in E$ implies $\mathrm{fb}(v) < \mathrm{fb}(w)$, whence $\alpha(u) = \mathrm{fb}(v) - 1 < \mathrm{fb}(v) \le \mathrm{fb}(w) - 1 = \alpha(z)$. Hence $\tau^*(z) < \tau^*(u)$.
+\end{enumerate}
+By Lemma~\ref{lem:timebound}, $T$ forces $\vec{G}^T$ in at most $t$ steps. Thus $z_t(\vec{G}^T) \le z_t(\vec{G})$, and applying the same argument to $\vec{G}^T$ gives equality.
+\end{proof}
+
+\section{Suffix-Flip Monotonicity and Proof of the Conjecture}
+
+Represent an orientation $\vec{P}$ of $P_n$ on $\{0, 1, \dots, n-1\}$ by $\mathbf{d} \in \{\mathrm{true}, \mathrm{false}\}^{n-1}$, where $d_i = \mathrm{true}$ encodes the forward arc $i \to i + 1$ and $d_i = \mathrm{false}$ encodes the backward arc $i + 1 \to i$. A vertex $v \in \{1, \dots, n - 2\}$ is a \emph{through-vertex} of $\vec{P}$ if $d_{v-1} = d_v$ (either $v-1 \to v \to v+1$ or $v-1 \leftarrow v \leftarrow v+1$). Write $q(\vec{P})$ for the number of through-vertices of $\vec{P}$; clearly $q(\vec{P}) = 0$ if and only if $\vec{P}$ is an alternating path $\vec{A}_n$.
+
+For any $v \in \{1, \dots, n-2\}$, define the \emph{suffix flip} $\vec{P}' = \operatorname{Flip}_v(\vec{P})$ by reversing every arc at index $i \ge v$:
+\[
+d'_i := \begin{cases} d_i, & i < v, \\ \neg d_i, & i \ge v. \end{cases}
+\]
+Observe that at every index $i \ne v - 1$, either both $i, i+1 < v$ (unchanged) or both $i, i+1 \ge v$ (both negated), so the equality $d'_i = d'_{i+1}$ holds if and only if $d_i = d_{i+1}$. At $i = v - 1$, if $v$ is a through-vertex ($d_{v-1} = d_v$), then $d'_{v-1} = d_{v-1} \ne \neg d_v = d'_v$. Therefore:
+\[
+q\bigl(\operatorname{Flip}_v(\vec{P})\bigr) = q(\vec{P}) - 1.
+\]
+
+\begin{theorem}[Suffix-Flip Monotonicity]\label{thm:suffixflip}
+Let $\vec{P}$ be any orientation of $P_n$, let $v \in \{1, \dots, n-2\}$ be a through-vertex of $\vec{P}$, and let $\vec{P}' = \operatorname{Flip}_v(\vec{P})$. Then for every integer $t \ge 0$,
+\[
+z_t(\vec{P}) \le z_t(\vec{P}'), \qquad \text{and hence} \qquad \thnum(\vec{P}) \le \thnum(\vec{P}').
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:reversal}, replacing both $\vec{P}$ and $\vec{P}'$ by their transposes preserves $z_t$ and swaps $d_{v-1} = d_v = \mathrm{false}$ with $d_{v-1} = d_v = \mathrm{true}$. Thus we may assume without loss of generality that $d_{v-1} = d_v = \mathrm{true}$, meaning $v - 1 \to v \to v + 1$ in $\vec{P}$ and $v - 1 \to v \leftarrow v + 1$ in $\vec{P}'$.
+
+In particular, $v$ is a \emph{sink} in $\vec{P}'$ (out-degree $0$), all arcs on $\{0, \dots, v\}$ coincide in $\vec{P}$ and $\vec{P}'$, and on $R := \{v, \dots, n-1\}$ the digraph $\vec{P}[R]$ is the exact transpose of $\vec{P}'[R]$.
+
+Let $B' \subseteq V$ be any set that forces $\vec{P}'$ in at most $t$ steps, with first-blue times $\mathrm{fb}'$, injective parent map $p'$, terminus $T'$, and active times $\alpha'$. Since $v$ is a sink in $\vec{P}'$, $v$ forces no vertex, so $v \in T'$ and $\alpha'(v) = t$. Let $\mathrm{FL}$ denote the Boolean condition $p'(v) = v - 1$ (whether $v$ is forced from the left in $\vec{P}'$). Define $B \subseteq V$ and $\tau : V \to \{0, \dots, t\}$ by:
+\[
+x \in B \iff \begin{cases}
+x \in B', & x < v, \\
+\neg\mathrm{FL}, & x = v, \\
+x \in T', & x > v,
+\end{cases}
+\qquad\qquad
+\tau(x) := \begin{cases}
+\mathrm{fb}'(x), & x < v, \\
+\mathrm{fb}'(v) \text{ if } \mathrm{FL} \text{ else } 0, & x = v, \\
+t - \alpha'(x), & x > v.
+\end{cases}
+\]
+
+\emph{Step 1: $|B| = |B'|$.} Define the restricted parent map $f_R$ on $R$ by $f_R(x) = p'(x)$ if $x \in R$, $p'(x) \ne \text{none}$, and $p'(x) \in R$ (and $f_R(x) = \text{none}$ otherwise). Let $E_R := \{x \in R : f_R(x) \ne \text{none}\}$ and $F_R := R \setminus T'$. Since $v \in T'$, any $u \in F_R$ satisfies $u \ge v + 1$, so its forced child $x$ (with $p'(x) = u$) is adjacent to $u$ and hence lies in $R$, giving $f_R(x) = u$. Thus $f_R$ is a bijection from $E_R$ onto $F_R$, so $|E_R| = |F_R|$. Now check the pointwise identity
+\[
+\mathbf{1}_B(x) + \mathbf{1}_{F_R}(x) = \mathbf{1}_{B'}(x) + \mathbf{1}_{E_R}(x) \qquad \text{for every } x \in V:
+\]
+\begin{itemize}
+  \item For $x < v$: $x \notin F_R \cup E_R$ and $x \in B \iff x \in B'$.
+  \item For $x > v$: $\mathbf{1}_B(x) + \mathbf{1}_{F_R}(x) = \mathbf{1}_{T'}(x) + \mathbf{1}_{V \setminus T'}(x) = 1$, while $x \in E_R \iff x \notin B'$ (since any parent of $x > v$ lies in $R$), so $\mathbf{1}_{B'}(x) + \mathbf{1}_{E_R}(x) = 1$.
+  \item For $x = v$: $v \notin F_R$ since $v \in T'$. If $v \in B'$, then $\mathrm{FL}$ is false, $v \in B$, and $v \notin E_R$ (both sides equal $1$). If $v \notin B'$ and $p'(v) = v - 1$, then $\mathrm{FL}$ is true, $v \notin B$, and $v \notin E_R$ (both sides equal $0$). If $v \notin B'$ and $p'(v) = v + 1$, then $\mathrm{FL}$ is false, $v \in B$, and $v \in E_R$ (both sides equal $1$).
+\end{itemize}
+Summing over all $x \in V$ yields $|B| + |F_R| = |B'| + |E_R|$, hence $|B| = |B'|$.
+
+\emph{Step 2: $B$ forces $\vec{P}$ in at most $t$ steps.} We verify the hypotheses of Lemma~\ref{lem:timebound} for $\tau$:
+Clearly $\tau(x) \le t$ for all $x$, and $\tau(x) = 0 \implies x \in B$ (for $x = v$ when $\mathrm{FL}$ holds, $v \notin B'$ so $\mathrm{fb}'(v) \ge 1$; for $x > v$, $\alpha'(x) = t \implies x \in T'$). Note also that $\tau(y) \le \mathrm{fb}'(y)$ for all $y \le v$.
+
+Now let $x \in V$ have $\tau(x) > 0$:
+\begin{itemize}
+  \item \emph{Case $x < v$}: Then $\mathrm{fb}'(x) > 0$, so $u = p'(x)$ exists in $\vec{P}'$ with $u \ne v$ (as $v$ is a sink in $\vec{P}'$), hence $u < v$. All arcs incident to $u$ are identical in $\vec{P}$ and $\vec{P}'$ and point to vertices $w \le v$, where $\tau(w) \le \mathrm{fb}'(w) < \mathrm{fb}'(x) = \tau(x)$.
+  \item \emph{Case $x = v$}: Since $\tau(v) > 0$, $\mathrm{FL}$ must hold, so $p'(v) = v - 1$ in $\vec{P}'$. All arcs incident to $v - 1$ are identical in $\vec{P}$ and $\vec{P}'$ and point to vertices $w \le v$, where $\tau(w) \le \mathrm{fb}'(w) < \mathrm{fb}'(v) = \tau(v)$.
+  \item \emph{Case $x > v$}: Then $\alpha'(x) < t$, so $x \notin T'$ and there is a unique $w \in R$ with $p'(w) = x$ in $\vec{P}'$, hence $(w, x)$ is an arc of $\vec{P}$.
+  \begin{itemize}
+    \item If $w = v$: then $p'(v) = x \ne v - 1$, so $\mathrm{FL}$ is false and $\tau(v) = 0 < \tau(x)$. Moreover, because $v - 1 \to v \to v + 1$ in $\vec{P}$, $x = v + 1$ is the \emph{unique} out-neighbor of $v$ in $\vec{P}$, so condition~(ii) holds vacuously for other out-neighbors.
+    \item If $w > v$: then $\tau(w) = t - \alpha'(w) < t - \alpha'(x) = \tau(x)$ exactly as in Theorem~\ref{thm:reversal}. For any other out-neighbor $z \ne x$ of $w$ in $\vec{P}$, we cannot have $z = v$ (because $v \to v + 1$ in $\vec{P}$ means $v$ has no in-neighbor in $\{v + 1, \dots, n - 1\}$), so $z > v$, $(z, w)$ is an arc of $\vec{P}'$, and $\alpha'(x) < \alpha'(z)$ gives $\tau(z) = t - \alpha'(z) < t - \alpha'(x) = \tau(x)$.
+  \end{itemize}
+\end{itemize}
+By Lemma~\ref{lem:timebound}, $B$ forces $\vec{P}$ in at most $t$ steps. Thus $z_t(\vec{P}) \le z_t(\vec{P}')$.
+\end{proof}
+
+\begin{theorem}[Complete Proof of the Alternating Path Conjecture]\label{thm:main}
+For every integer $n \ge 1$, every orientation $\vec{P}$ of the path $P_n$, and every integer $t \ge 0$,
+\[
+z_t(\vec{P}) \le z_t(\vec{A}_n), \qquad \text{and consequently} \qquad \thnum(\vec{P}) \le \thnum(\vec{A}_n),
+\]
+where $\vec{A}_n$ is either of the two alternating orientations of $P_n$ (which are transposes of each other and hence have identical $z_t$ and $\thnum$).
+\end{theorem}
+
+\begin{proof}
+Proceed by induction on the number of through-vertices $q(\vec{P})$. If $q(\vec{P}) = 0$, then $\vec{P}$ is itself an alternating path (and both alternating orientations of $P_n$ have identical $z_t$ by Theorem~\ref{thm:reversal}). If $q(\vec{P}) > 0$, choose any through-vertex $v$ of $\vec{P}$. By Theorem~\ref{thm:suffixflip}, $z_t(\vec{P}) \le z_t(\operatorname{Flip}_v(\vec{P}))$, and since $q(\operatorname{Flip}_v(\vec{P})) = q(\vec{P}) - 1$, the induction hypothesis gives $z_t(\operatorname{Flip}_v(\vec{P})) \le z_t(\vec{A}_n)$. Taking the minimum of $z_t(\vec{P}) + t$ over $t \ge 0$ yields $\thnum(\vec{P}) \le \thnum(\vec{A}_n)$.
+\end{proof}
+
+\section{Formal Verification in Pure Lean 4.36.0}
+
+Every definition, lemma, and theorem above has been formally verified end-to-end in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies (no Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings:
+\begin{itemize}
+  \item \texttt{AlternatingPathThrottling/Digraph.lean} (444 lines): finite summation, bijection cardinality, \texttt{minSat}, \texttt{Digraph}, synchronous standard zero forcing, Lemma~\ref{lem:timebound}, $z_t$, and $\thnum$.
+  \item \texttt{AlternatingPathThrottling/TimeReversal.lean} (360 lines): canonical \texttt{firstBlue}, injective \texttt{parentOf}, \texttt{terminus} ($|T| = |B|$), \texttt{activeTime}, and Theorem~\ref{thm:reversal}.
+  \item \texttt{AlternatingPathThrottling/OrientedPath.lean} (201 lines): \texttt{pathDigraph}, \texttt{suffixFlip}, \texttt{throughCount}, $q(\operatorname{Flip}_v(\vec{P})) = q(\vec{P}) - 1$, and alternating path characterizations.
+  \item \texttt{AlternatingPathThrottling/SuffixFlip.lean} (533 lines): complete proof of Theorem~\ref{thm:suffixflip} (\texttt{z\_t\_le\_suffixFlip} and \texttt{th\_le\_suffixFlip}).
+  \item \texttt{AlternatingPathThrottling/MainTheorem.lean} (99 lines), \texttt{Verification.lean} (27 lines), and \texttt{AlternatingPathThrottling.lean} (6 lines): complete proof of Theorem~\ref{thm:main} (\texttt{alternating\_path\_conjecture\_fixed\_time} and \texttt{alternating\_path\_conjecture}), totaling 1,670 lines.
+\end{itemize}
+Running \texttt{lake clean \&\& lake build} completes cleanly (16/16 jobs, 0 errors, 0 warnings), and \texttt{\#print axioms} confirms every main theorem depends only on \texttt{[propext, Classical.choice, Quot.sound]}. The independent zero-dependency script \texttt{verify.py} constructively tests Theorems~\ref{thm:reversal} and~\ref{thm:suffixflip} by direct synchronous simulation and exhaustively checks $z_t(\vec{P}) \le z_t(\vec{A}_n)$ and $\thnum(\vec{P}) \le \thnum(\vec{A}_n)$ across all $4{,}094$ orientations of $P_n$ ($2 \le n \le 12$) as well as $144$ periodic and random orientations up to $n = 40$.
+
+\begin{thebibliography}{9}
+\bibitem{BBC2015}
+A.~Berliner, C.~Brown, J.~Carlson, N.~Cox, L.~Hogben, J.~Hu, K.~Jacobs, K.~Manternach, T.~Peters, N.~Warnberg, and M.~Young,
+\emph{Path cover number, maximum nullity, and zero forcing number of oriented graphs and other simple digraphs},
+Involve \textbf{8} (2015), 147--167.
+
+\bibitem{BBB2017}
+A.~Berliner, C.~Bozeman, S.~Butler, M.~Catral, L.~Hogben, B.~Kroschel, J.~Lin, N.~Warnberg, and M.~Young,
+\emph{Zero forcing propagation time on oriented graphs},
+Discrete Applied Mathematics \textbf{224} (2017), 45--59.
+
+\bibitem{CCHKLZ2022}
+E.~Cairncross, J.~Carlson, P.~Hollander, B.~Kitchen, E.~Lopez, and A.~Zhuang,
+\emph{Throttling for standard zero forcing on directed graphs},
+Australasian Journal of Combinatorics \textbf{84}(1) (2022), 1--27;
+preprint \href{https://arxiv.org/abs/2008.08646}{\texttt{arXiv:2008.08646v1}} (August 19, 2020).
+\end{thebibliography}
+
+\end{document}

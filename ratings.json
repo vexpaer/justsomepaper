@@ -18,7 +18,7 @@
     "P": 61,
     "D": 24,
     "T": 2,
-    "Pending": 5
+    "Pending": 6
   },
   "projects": {
     "papers/a37-carleman-siegel-convergence": {
@@ -2746,6 +2746,11 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "D",
       "previous_preliminary_total": null
+    },
+    "papers/cairncross-alternating-path-throttling": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "basis": "New import; O.W.L. research-value assessment pending."
     }
   }
 }

@@ -1,10 +1,10 @@
-# Capacity nine: the 9 mod 18 residue
+# Capacity nine: the exact formula and its residue correction
 
 For the consecutive crossing times of the [main paper](bridge_torch_capacity.tex), for every integer $n\ge45$ with $n\equiv9\pmod{18}$,
 $$
 T_9(n)=\frac{n^2+18n-135}{18}+1 .
 $$
-The main paper identified positive slack for a forward move with maximum 27. A schedule need not contain such a move in general. The argument below shows that it must contain one **if the old lower bound is attained**, which is enough for the result. This note uses the local dual inequalities and block construction proved in the main paper. The new residue argument is not yet formalized in Lean.
+The main paper identified positive slack for a forward move with maximum 27. A schedule need not contain such a move in general. The argument below shows that it must contain one **if the old lower bound is attained**, which is enough for the result. This note uses the local dual inequalities and block construction proved in the main paper. The lower bound is formalized in Lean as `c9_residue9_lower_schedule`.
 
 ## Lower bound
 
@@ -29,4 +29,17 @@ For $n=45$, use the following eleven moves (odd moves go right, even moves retur
 {1,2,12..18}, {1}, {19..27}, {2}, {1..5}, {1},
 {28..36}, {2}, {37..45}, {3}, {1,2,3,6..11}.
 ```
-The respective costs are $18,1,27,2,5,1,36,2,45,3,11$, totaling $151=V_9(45)+1$. The paper's six-move block construction increases $n$ by 18 at additional cost $2n$, with $n$ the new size. Since $V_9(n)-V_9(n-18)=2n$, this proves the upper bound throughout the stated residue class. This does not determine the remaining residue classes or the small case $n=27$.
+The respective costs are $18,1,27,2,5,1,36,2,45,3,11$, totaling $151=V_9(45)+1$. The paper's six-move block construction increases $n$ by 18 at additional cost $2n$, with $n$ the new size. Since $V_9(n)-V_9(n-18)=2n$, this proves the upper bound throughout the stated residue class. The argument does not determine the small case $n=27$.
+
+
+## All residues for $n\ge40$
+
+The full formula is
+$$
+T_9(n)=\left\lceil\frac{n^2+18n-135}{18}\right\rceil+\mathbf 1_{n\equiv9\pmod{18}}.
+$$
+In the other 17 residues, the universal ceiling already gives the matching lower bound. For the upper bounds, the Lean module checks one full period of explicit, legal schedules (`baseMoves_c9`, $40\le n\le57$), with costs
+$$
+122,127,133,139,145,151,157,163,169,175,182,188,195,202,209,216,223,230 .
+$$
+Both the ceiling and the schedule construction increase the cost by $2n$ under the step from $n-18$ to $n$, while the residue correction is unchanged. This yields the formula for every $n\ge40$ and the exact recurrence from $n=58$. The main Lean declarations are `bridge_torch_c9`, `bridge_torch_c9_closed_form`, and `bridge_torch_c9_period18`.

@@ -15,17 +15,21 @@ For people with crossing times 1, 2, ..., n and bridge capacity c ≥ 3, the for
 4. **Recurrences.** In the same capacity range and for n ≥ N₀(c) + 2c:
    T_c(n) = T_c(n − 2c) + 2n + 9 − c.
 
-The capacity-three exact formula and recurrence recover results of Thang Pang Ern and Gerard Sayson (2026); the principal new exact cases are capacities four through eight. The manuscript also discusses the six-segment dual certificate at capacity nine; consult the paper for the precise scope of that discussion.
+The capacity-three exact formula and recurrence recover results of Thang Pang Ern and Gerard Sayson (2026); the original manuscript's new exact cases are capacities four through eight. The manuscript also discusses the six-segment dual certificate at capacity nine; consult the paper for the precise scope of that discussion.
 
 ## Follow-up: capacity nine
 
-[Exact formula for n ≥ 45 with n ≡ 9 (mod 18)](capacity-nine-residue.md), with an explicit 45-person schedule and a matching lower bound. This supplement is a mathematical proof; its new residue argument is not yet formalized in Lean.
+For capacity 9 and every $n\ge40$, the minimum is
+$$
+T_9(n)=\left\lceil\frac{n^2+18n-135}{18}\right\rceil+\mathbf 1_{n\equiv9\pmod{18}}.
+$$
+Thus $T_9(n)=T_9(n-18)+2n$ for $n\ge58$. The [supplement](capacity-nine-residue.md) explains why the universal ceiling needs the extra unit in exactly one residue class in this range. The Lean module proves the formula over unrestricted legal schedules and validates 18 explicit base schedules.
 
 ## Files
 
 - bridge_torch_capacity.pdf — original 8-page manuscript PDF.
 - bridge_torch_capacity.tex — original LaTeX source.
-- BridgeTorchCapacity.lean — original Lean 4 formalization.
+- BridgeTorchCapacity.lean — Lean 4 formalization, including the capacity-nine supplement.
 - source/README.md — README included in the original source archive.
 - original/bridge-torch-capacity-lean.zip — byte-for-byte original uploaded ZIP.
 

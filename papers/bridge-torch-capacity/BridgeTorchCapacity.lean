@@ -1345,4 +1345,526 @@ theorem bridge_torch_c3_period6 (n : ℕ) (hn : 13 ≤ n) :
   norm_num at h
   omega
 
+/-! ## Capacity nine: strict dual slack for the residue nine -/
+
+private def fSlack9 (A : Finset ℕ) : ℤ :=
+  18*(moveCost A : ℤ)-((∑ i ∈ A, dScaled 9 i)+81*((A.card : ℤ)-1))
+
+private def rSlack9 (A : Finset ℕ) : ℤ :=
+  81*((A.card : ℤ)-1)+18*(moveCost A : ℤ)+∑ i ∈ A, dScaled 9 i
+
+lemma c9_total_slack (n : ℕ) (hn : 25 ≤ n)
+    (σ : List (Finset ℕ)) (hσ : ValidSchedule 9 n σ) :
+    ((evenMoves σ).map fSlack9).sum + ((oddMoves σ).map rSlack9).sum =
+      18*(scheduleCost σ : ℤ) - ((n : ℤ)*n+18*n-135) := by
+  let c : ℕ := 9
+  have hc : 3 ≤ c := by decide
+  have hn' : 3*c-2 ≤ n := by dsimp [c]; omega
+  have hsub_all : ∀ A ∈ σ, A ⊆ people n := validFrom_subset (by intro i hi; exact hi) hσ
+  have hmem_even : ∀ A ∈ evenMoves σ, A ∈ σ := fun A hA => mem_of_mem_even_or_odd (Or.inl hA)
+  have hmem_odd : ∀ A ∈ oddMoves σ, A ∈ σ := fun A hA => mem_of_mem_even_or_odd (Or.inr hA)
+  have hsub_even : ∀ A ∈ evenMoves σ, A ⊆ people n := fun A hA => hsub_all A (hmem_even A hA)
+  have hsub_odd : ∀ A ∈ oddMoves σ, A ⊆ people n := fun A hA => hsub_all A (hmem_odd A hA)
+  have hsum_add : ∀ (l : List (Finset ℕ)) (f g : Finset ℕ → ℤ),
+      (l.map fun x => f x + g x).sum = (l.map f).sum + (l.map g).sum := by
+    intro l f g; induction l with
+    | nil => simp
+    | cons x xs ih => simp [ih]; ring
+  have hsum_mul : ∀ (l : List (Finset ℕ)) (a : ℤ) (f : Finset ℕ → ℤ),
+      (l.map fun x => a * f x).sum = a * (l.map f).sum := by
+    intro l a f; induction l with
+    | nil => simp
+    | cons x xs ih => simp [ih]; ring
+  have hsum_sub : ∀ (l : List (Finset ℕ)) (f g : Finset ℕ → ℤ),
+      (l.map fun x => f x - g x).sum = (l.map f).sum - (l.map g).sum := by
+    intro l f g; induction l with
+    | nil => simp
+    | cons x xs ih => simp [ih]; ring
+  have hd_even := sum_move_sum_eq_sum_occCount (dScaled c) (people n) (evenMoves σ) hsub_even
+  have hd_odd := sum_move_sum_eq_sum_occCount (dScaled c) (people n) (oddMoves σ) hsub_odd
+  have h1_even := sum_move_sum_eq_sum_occCount (fun _ => (1 : ℤ)) (people n) (evenMoves σ) hsub_even
+  have h1_odd := sum_move_sum_eq_sum_occCount (fun _ => (1 : ℤ)) (people n) (oddMoves σ) hsub_odd
+  simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at h1_even h1_odd
+  have hbal : ∀ i ∈ people n, occCount (evenMoves σ) i - occCount (oddMoves σ) i = 1 := by
+    intro i hi
+    have h := occCount_validFrom (by intro i hi; exact hi) hσ i
+    simpa [hi] using h
+  have hd_diff : ((evenMoves σ).map fun A => ∑ i ∈ A, dScaled c i).sum -
+      ((oddMoves σ).map fun R => ∑ i ∈ R, dScaled c i).sum =
+      ∑ i ∈ people n, dScaled c i := by
+    rw [hd_even, hd_odd, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [← sub_mul, hbal i hi, one_mul]
+  have hcard_diff : ((evenMoves σ).map fun A => (A.card : ℤ)).sum -
+      ((oddMoves σ).map fun R => (R.card : ℤ)).sum = (n : ℤ) := by
+    rw [h1_even, h1_odd, ← Finset.sum_sub_distrib]
+    have hpeop : (people n).card = n := by unfold people; rw [Nat.card_Icc]; omega
+    calc ∑ i ∈ people n, (occCount (evenMoves σ) i - occCount (oddMoves σ) i)
+        = ∑ _i ∈ people n, (1 : ℤ) := Finset.sum_congr rfl fun i hi => hbal i hi
+      _ = (n : ℤ) := by simp [hpeop]
+  have hlen_diff := length_even_odd_validFrom hσ
+  simp only [↓reduceIte] at hlen_diff
+  have hprog_diff : ((evenMoves σ).map fun A => (A.card : ℤ) - 1).sum -
+      ((oddMoves σ).map fun R => (R.card : ℤ) - 1).sum = (n : ℤ) - 1 := by
+    rw [hsum_sub, hsum_sub]
+    have hc1 : ((evenMoves σ).map fun _ => (1 : ℤ)).sum = ((evenMoves σ).length : ℤ) := by simp
+    have hc2 : ((oddMoves σ).map fun _ => (1 : ℤ)).sum = ((oddMoves σ).length : ℤ) := by simp
+    rw [hc1, hc2]
+    linarith
+  have hcost_eq : ((evenMoves σ).map fun A => (moveCost A : ℤ)).sum +
+      ((oddMoves σ).map fun R => (moveCost R : ℤ)).sum = (scheduleCost σ : ℤ) := by
+    rw [sum_map_even_add_odd]
+    unfold scheduleCost
+    simp [Function.comp_def]
+  have hpref := sum_dScaled_prefix c n hc hn'
+
+  unfold fSlack9 rSlack9
+  rw [hsum_sub, hsum_add, hsum_add, hsum_add]
+  rw [hsum_mul, hsum_mul, hsum_mul, hsum_mul]
+  norm_num [c] at hpref hd_diff
+  omega
+
+private lemma c9_tail {i : ℕ} (hi : 25 ≤ i) : dScaled 9 i = 2*(i : ℤ)-64 := by
+  unfold dScaled
+  omega
+
+private lemma c9_return_positive {A : Finset ℕ} (ha : A.Nonempty)
+    (hp : ∀ i ∈ A, 1 ≤ i) (hm : 4 ≤ moveCost A) : 0 < rSlack9 A := by
+  obtain ⟨m, hmA, hm_eq⟩ := exists_mem_moveCost ha
+  have hsum : ∑ i ∈ A, dScaled 9 i = dScaled 9 m + ∑ i ∈ A.erase m, dScaled 9 i :=
+    (Finset.add_sum_erase _ _ hmA).symm
+  have herase : (∑ i ∈ A.erase m, (-63 : ℤ)) ≤ ∑ i ∈ A.erase m, dScaled 9 i := by
+    exact Finset.sum_le_sum fun i hi => dScaled_ge 9 i (by decide)
+      (hp i (Finset.mem_of_mem_erase hi))
+  have hcard := Finset.card_erase_of_mem hmA
+  have hc1 := ha.card_pos
+  simp only [Finset.sum_const, nsmul_eq_mul, hcard] at herase
+  have hm4 : 4 ≤ m := by omega
+  unfold rSlack9
+  rw [← hm_eq, hsum]
+  have hy : 0 < 18*(m : ℤ)+dScaled 9 m := by
+    by_cases ht : 25 ≤ m
+    · rw [c9_tail ht]; omega
+    · have h := dScaled_ge 9 m (by decide) (hp m hmA)
+      norm_num at h
+      omega
+  omega
+
+private lemma c9_strict_at_27 {A : Finset ℕ} (hc : A.card ≤ 9)
+    (hp : ∀ i ∈ A, 1 ≤ i) (hm : moveCost A = 27) : 0 < fSlack9 A := by
+  let g (i : ℕ) := max (dScaled 9 i + 27) 0
+  have hsub : A ⊆ people 27 := by
+    intro i hi
+    exact Finset.mem_Icc.mpr ⟨hp i hi, hm ▸ moveCost_ge hi⟩
+  have hsum : (∑ i ∈ A, (dScaled 9 i + 27)) ≤ ∑ i ∈ people 27, g i := by
+    apply le_trans (Finset.sum_le_sum fun i _ => le_max_left _ _)
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsub (fun i _ _ => le_max_right _ _)
+  have h72 : (∑ i ∈ people 27, g i) = 72 := by decide +kernel
+  rw [h72, Finset.sum_add_distrib] at hsum
+  simp only [Finset.sum_const, nsmul_eq_mul] at hsum
+  unfold fSlack9
+  rw [hm]
+  omega
+
+/-- A legal 45-person schedule costing 151. -/
+def baseMoves_c9_residue9 : List (List ℕ) :=
+  [[1,2,12,13,14,15,16,17,18], [1], [19,20,21,22,23,24,25,26,27], [2],
+    [1,2,3,4,5], [1], [28,29,30,31,32,33,34,35,36], [2],
+    [37,38,39,40,41,42,43,44,45], [3], [1,2,3,6,7,8,9,10,11]]
+
+set_option maxRecDepth 100000 in
+lemma c9_base45 : ∃ σ, ValidSchedule 9 45 σ ∧ scheduleCost σ = Vceil 9 45+1 := by
+  obtain ⟨hv,hc⟩ := checkSchedule_sound 9 45 baseMoves_c9_residue9 (by decide +kernel)
+  exact ⟨_, hv, hc.trans (by decide +kernel)⟩
+
+theorem c9_residue9_upper_schedule (n : ℕ) (hn : 45 ≤ n) (hr : n % 18 = 9) :
+    ∃ σ, ValidSchedule 9 n σ ∧ scheduleCost σ = Vceil 9 n+1 := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases he : n = 45
+    · subst n; exact c9_base45
+    · have hprev : 45 ≤ n-18 := by omega
+      obtain ⟨τ,hτ,hcost⟩ := ih (n-18) (by omega) hprev (by omega)
+      obtain ⟨σ,hσ,heq⟩ := block_reduction 9 n (by decide) (by omega) τ hτ
+      have hshift := Vceil_add_two_mul 9 (n-18) (by decide) (by omega)
+      have hn' : n-18+2*9 = n := by omega
+      rw [hn'] at hshift
+      exact ⟨σ,hσ,by rw [heq,hcost]; omega⟩
+
+private lemma c9_prefix_tail {i : ℕ} (hi : 25 ≤ i) :
+    dPrefix4 9 i = -882 + ((i : ℤ)-24)*((i : ℤ)-39) := by
+  unfold dPrefix4
+  have h1 : ¬ i ≤ 3 := by omega
+  have h2 : ¬ i ≤ 9 := by omega
+  have h3 : ¬ i ≤ 2*9-3 := by omega
+  have h4 : i ≠ 2*9-2 := by omega
+  have h5 : ¬ i ≤ 3*9-5 := by omega
+  have h6 : ¬ i ≤ 3*9-3 := by omega
+  simp only [h1,h2,h3,h4,h5,h6, ↓reduceIte]
+  ring
+
+private lemma c9_forced_tail {A : Finset ℕ} (hc : A.card ≤ 9)
+    (hp : ∀ i ∈ A, 1 ≤ i) (hm : 36 ≤ moveCost A)
+    (hz : fSlack9 A = 0) : A = Finset.Icc (moveCost A-8) (moveCost A) := by
+  let m := moveCost A
+  let B := Finset.Icc (m-8) m
+  let q : ℤ := 2*(m : ℤ)-81
+  let g (i : ℕ) := dScaled 9 i-q
+  have hBc : B.card = 9 := by dsimp [B]; rw [Nat.card_Icc]; omega
+  have hout (i : ℕ) (hi : i ∈ A) (hB : i ∉ B) : g i < 0 := by
+    have hi₁ := hp i hi
+    have him : i ≤ m := moveCost_ge hi
+    have hij : i < m-8 := by
+      simp only [B, Finset.mem_Icc] at hB
+      omega
+    dsimp [g,q]
+    by_cases h : 25 ≤ i
+    · rw [c9_tail h]; omega
+    · by_cases h4 : 4 ≤ i
+      · have hw := dScaled_mono 9 i 25 (by decide) h4 (by omega)
+        rw [c9_tail (i := 25) (by decide)] at hw
+        norm_num at hw
+        omega
+      · interval_cases i <;> norm_num [dScaled] <;> omega
+  have hin (i : ℕ) (hi : i ∈ B) : 0 < g i := by
+    have hb := (Finset.mem_Icc.mp hi).1
+    dsimp [g,q]
+    rw [c9_tail (by omega)]
+    omega
+  have hscore : (∑ i ∈ B, dScaled 9 i) + 81*((B.card : ℤ)-1) = 18*(m : ℤ) := by
+    have hh := sum_Icc_dScaled_eq_sub 9 (m-8) m (by decide) (by omega) (by omega)
+    change (∑ i ∈ B, dScaled 9 i) = _ at hh
+    have hsub : m-8-1 = m-9 := by omega
+    rw [hsub, c9_prefix_tail (by omega), c9_prefix_tail (by omega)] at hh
+    rw [hBc,hh, Nat.cast_sub (by omega : 9 ≤ m)]
+    push_cast
+    ring
+  by_contra hne
+  have hnotSub : ¬ B ⊆ A := by
+    intro h
+    have hc' : A.card ≤ B.card := by omega
+    exact hne (Finset.eq_of_subset_of_card_le h hc').symm
+  obtain ⟨j,hj,hjA⟩ := Finset.not_subset.mp hnotSub
+  have htrim : (∑ i ∈ A, max (g i) 0) = ∑ i ∈ A∩B, g i := by
+    calc
+      _ = ∑ i ∈ A∩B, max (g i) 0 := by
+        symm
+        exact Finset.sum_subset Finset.inter_subset_left fun i hi hi' =>
+          max_eq_right (hout i hi (fun hB => hi' (Finset.mem_inter.mpr ⟨hi,hB⟩))).le
+      _ = _ := Finset.sum_congr rfl fun i hi => max_eq_left (hin i (Finset.mem_inter.mp hi).2).le
+  have hsub : A∩B ⊆ B.erase j := by
+    intro i hi
+    obtain ⟨ha,hb⟩ := Finset.mem_inter.mp hi
+    exact Finset.mem_erase.mpr ⟨fun he => hjA (he ▸ ha),hb⟩
+  have hlt : (∑ i ∈ A, g i) < ∑ i ∈ B, g i := calc
+    _ ≤ ∑ i ∈ A, max (g i) 0 := Finset.sum_le_sum fun _ _ => le_max_left _ _
+    _ = ∑ i ∈ A∩B, g i := htrim
+    _ ≤ ∑ i ∈ B.erase j, g i := Finset.sum_le_sum_of_subset_of_nonneg hsub
+      (fun i hi _ => (hin i (Finset.mem_of_mem_erase hi)).le)
+    _ < ∑ i ∈ B, g i := by
+      have hpj := hin j hj
+      have he := Finset.add_sum_erase B g hj
+      omega
+  have hc' : (A.card : ℤ) ≤ (B.card : ℤ) := by omega
+  have hq : 0 ≤ q+81 := by dsimp [q]; omega
+  have hmuls := mul_le_mul_of_nonneg_right hc' hq
+  dsimp only [g] at hlt
+  simp only [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul] at hlt
+  unfold fSlack9 at hz
+  change 18*(m : ℤ)-_ = 0 at hz
+  nlinarith only [hz,hscore,hlt,hmuls]
+
+private lemma c9_zero_family_impossible (k : ℕ) (F : Finset (Finset ℕ))
+    (hv : ∀ A ∈ F, A ⊆ people (27+9*k) ∧ A.card ≤ 9 ∧ fSlack9 A = 0)
+    (hcover : ∀ i, 4 ≤ i → i ≤ 27+9*k → ∃ A ∈ F, i ∈ A)
+    (hu : ∀ A ∈ F, ∀ B ∈ F, ∀ i, 4 ≤ i → i ∈ A → i ∈ B → A = B) : False := by
+  induction k generalizing F with
+  | zero =>
+    obtain ⟨A,hAF,h27⟩ := hcover 27 (by omega) (by omega)
+    obtain ⟨hsub,hcard,hz⟩ := hv A hAF
+    have hm : moveCost A = 27 := by
+      apply le_antisymm _ (moveCost_ge h27)
+      exact Finset.sup_le fun i hi => (Finset.mem_Icc.mp (hsub hi)).2.trans (by omega)
+    have hpos := c9_strict_at_27 hcard (fun i hi => (Finset.mem_Icc.mp (hsub hi)).1) hm
+    omega
+  | succ k ih =>
+    let n := 27+9*(k+1)
+    change ∀ A ∈ F, A ⊆ people n ∧ A.card ≤ 9 ∧ fSlack9 A = 0 at hv
+    change ∀ i, 4 ≤ i → i ≤ n → ∃ A ∈ F, i ∈ A at hcover
+    obtain ⟨A,hAF,hnA⟩ := hcover n (by dsimp [n]; omega) le_rfl
+    obtain ⟨hsub,hcard,hz⟩ := hv A hAF
+    have hm : moveCost A = n := by
+      exact le_antisymm (Finset.sup_le fun i hi => (Finset.mem_Icc.mp (hsub hi)).2) (moveCost_ge hnA)
+    have hblock := c9_forced_tail hcard (fun i hi => (Finset.mem_Icc.mp (hsub hi)).1)
+      (by rw [hm]; dsimp [n]; omega) hz
+    rw [hm] at hblock
+    apply ih (F.erase A)
+    · intro B hB
+      obtain ⟨hneq,hBF⟩ := Finset.mem_erase.mp hB
+      obtain ⟨hBsub,hBc,hBz⟩ := hv B hBF
+      refine ⟨?_,hBc,hBz⟩
+      intro i hiB
+      obtain ⟨hi1,hin⟩ := Finset.mem_Icc.mp (hBsub hiB)
+      refine Finset.mem_Icc.mpr ⟨hi1,?_⟩
+      by_contra! h
+      have hiA : i ∈ A := by rw [hblock]; exact Finset.mem_Icc.mpr ⟨by dsimp [n] at *; omega,hin⟩
+      exact hneq (hu B hBF A hAF i (by omega) hiB hiA)
+    · intro i h4 hin
+      obtain ⟨B,hBF,hiB⟩ := hcover i h4 (by dsimp [n]; omega)
+      refine ⟨B,Finset.mem_erase.mpr ⟨?_,hBF⟩,hiB⟩
+      intro he
+      subst B
+      rw [hblock, Finset.mem_Icc] at hiB
+      dsimp [n] at hiB
+      omega
+    · intro B hBF C hCF i hi hiB hiC
+      exact hu B (Finset.mem_of_mem_erase hBF) C (Finset.mem_of_mem_erase hCF) i hi hiB hiC
+
+private lemma c9_valid_move_properties {c n : ℕ} {σ : List (Finset ℕ)}
+    (hσ : ValidSchedule c n σ) :
+    ∀ A ∈ σ, A.Nonempty ∧ A.card ≤ c ∧ A ⊆ people n := by
+  have hsub := validFrom_subset (by intro i hi; exact hi) hσ
+  suffices h : ∀ (L : Finset ℕ) (b : Bool) (l : List (Finset ℕ)),
+      ValidFrom c n L b l → ∀ B ∈ l, B.Nonempty ∧ B.card ≤ c by
+    intro A hA
+    exact ⟨(h _ _ _ hσ A hA).1,(h _ _ _ hσ A hA).2,hsub A hA⟩
+  intro L b l hl
+  induction l generalizing L b with
+  | nil => simp
+  | cons X xs ih =>
+    rcases hl with ⟨⟨hne, hle, _⟩, hrest⟩
+    intro B hB
+    rcases List.mem_cons.mp hB with rfl | hB'
+    · exact ⟨hne,hle⟩
+    · exact ih _ _ hrest B hB'
+
+private lemma c9_sum_nonneg {α : Type*} (L : List α) (f : α → ℤ)
+    (h : ∀ A ∈ L, 0 ≤ f A) : 0 ≤ (L.map f).sum := by
+  simpa using list_map_sum_le L (fun _ => (0 : ℤ)) f h
+
+private lemma c9_each_zero {α : Type*} (L : List α) (f : α → ℤ)
+    (h : ∀ A ∈ L, 0 ≤ f A) (hz : (L.map f).sum = 0) :
+    ∀ A ∈ L, f A = 0 := by
+  induction L with
+  | nil => simp
+  | cons B L ih =>
+    have hb := h B (by simp)
+    have ht : ∀ C ∈ L, 0 ≤ f C := fun C hC => h C (List.mem_cons_of_mem _ hC)
+    have hr := c9_sum_nonneg L f ht
+    simp only [List.map_cons, List.sum_cons] at hz
+    intro A hA
+    rcases List.mem_cons.mp hA with rfl | hA
+    · omega
+    · exact ih ht (by omega) A hA
+
+private lemma c9_occ_len (L : List (Finset ℕ)) (i : ℕ) :
+    occCount L i = ((L.filter fun A => i ∈ A).length : ℤ) := by
+  induction L with
+  | nil => rfl
+  | cons A L ih =>
+    have hh : occCount (A::L) i = (if i ∈ A then 1 else 0)+occCount L i := by simp [occCount]
+    rw [hh, ih]
+    by_cases h : i ∈ A <;> simp [h, add_comm]
+
+private lemma c9_no_zero_total {n : ℕ} (hn : 27 ≤ n) (hr : n % 9 = 0)
+    (σ : List (Finset ℕ)) (hσ : ValidSchedule 9 n σ) :
+    18*(scheduleCost σ : ℤ) ≠ (n : ℤ)*n+18*n-135 := by
+  intro heq
+  have htot := c9_total_slack n (by omega) σ hσ
+  have hv := c9_valid_move_properties hσ
+  have hE : ∀ A ∈ evenMoves σ, A.Nonempty ∧ A.card ≤ 9 ∧ A ⊆ people n :=
+    fun A hA => hv A (mem_of_mem_even_or_odd (Or.inl hA))
+  have hO : ∀ A ∈ oddMoves σ, A.Nonempty ∧ A.card ≤ 9 ∧ A ⊆ people n :=
+    fun A hA => hv A (mem_of_mem_even_or_odd (Or.inr hA))
+  have hFpos : ∀ A ∈ evenMoves σ, 0 ≤ fSlack9 A := by
+    intro A hA
+    obtain ⟨hne,hc,hsub⟩ := hE A hA
+    have h := local_ineq 9 (by decide) A hne hc (fun i hi => (Finset.mem_Icc.mp (hsub hi)).1)
+    norm_num at h
+    unfold fSlack9
+    omega
+  have hRpos : ∀ A ∈ oddMoves σ, 0 ≤ rSlack9 A := by
+    intro A hA
+    obtain ⟨hne,_,hsub⟩ := hO A hA
+    have h := return_ineq 9 (by decide) A hne (fun i hi => (Finset.mem_Icc.mp (hsub hi)).1)
+    norm_num at h
+    exact h
+  have hf := c9_sum_nonneg _ _ hFpos
+  have hr' := c9_sum_nonneg _ _ hRpos
+  have hFzero := c9_each_zero _ _ hFpos (by omega)
+  have hRzero := c9_each_zero _ _ hRpos (by omega)
+  have hnoReturn (i : ℕ) (hi : 4 ≤ i) (R : Finset ℕ) (hR : R ∈ oddMoves σ) : i ∉ R := by
+    intro hiR
+    obtain ⟨hne,_,hsub⟩ := hO R hR
+    have hpos := c9_return_positive hne (fun x hx => (Finset.mem_Icc.mp (hsub hx)).1)
+      (hi.trans (moveCost_ge hiR))
+    exact hpos.ne' (hRzero R hR)
+  have hsingle (i : ℕ) (hi : 4 ≤ i) (hin : i ≤ n) :
+      ∃ A, (evenMoves σ).filter (fun R => i ∈ R) = [A] := by
+    have ho : occCount (oddMoves σ) i = 0 := by
+      unfold occCount
+      have he : (oddMoves σ).map (fun R => if i ∈ R then (1 : ℤ) else 0) =
+          (oddMoves σ).map (fun _ => (0 : ℤ)) :=
+        List.map_congr_left fun R hR => if_neg (hnoReturn i hi R hR)
+      rw [he]
+      simp
+    have hb := occCount_validFrom (by intro i hi; exact hi) hσ i
+    have hip : i ∈ people n := Finset.mem_Icc.mpr ⟨by omega,hin⟩
+    simp only [hip, ho, sub_zero, ↓reduceIte] at hb
+    rw [c9_occ_len] at hb
+    generalize he : (evenMoves σ).filter (fun R => i ∈ R) = L at hb ⊢
+    cases L with
+    | nil => simp at hb
+    | cons A L =>
+      cases L with
+      | nil => exact ⟨A,rfl⟩
+      | cons B L => simp at hb; omega
+  have hform : n = 27+9*(n/9-3) := by omega
+  apply c9_zero_family_impossible (n/9-3) (evenMoves σ).toFinset
+  · intro A hA
+    have hh := List.mem_toFinset.mp hA
+    obtain ⟨_,hc,hsub⟩ := hE A hh
+    exact ⟨hform ▸ hsub,hc,hFzero A hh⟩
+  · intro i hi hi'
+    obtain ⟨A,hA⟩ := hsingle i hi (by omega)
+    have hmem : A ∈ (evenMoves σ).filter (fun R => i ∈ R) := by simp [hA]
+    obtain ⟨ha,hia⟩ := List.mem_filter.mp hmem
+    exact ⟨A,List.mem_toFinset.mpr ha,by simpa using hia⟩
+  · intro A hA B hB i hi hiA hiB
+    have hin := (Finset.mem_Icc.mp ((hE A (List.mem_toFinset.mp hA)).2.2 hiA)).2
+    obtain ⟨C,hC⟩ := hsingle i hi hin
+    have ha : A ∈ (evenMoves σ).filter (fun R => i ∈ R) := by
+      exact List.mem_filter.mpr ⟨List.mem_toFinset.mp hA,by simpa using hiA⟩
+    have hb : B ∈ (evenMoves σ).filter (fun R => i ∈ R) := by
+      exact List.mem_filter.mpr ⟨List.mem_toFinset.mp hB,by simpa using hiB⟩
+    rw [hC] at ha hb
+    exact (List.mem_singleton.mp ha).trans (List.mem_singleton.mp hb).symm
+
+private lemma c9_rounding_identity (n : ℕ) (hr : n % 18 = 9) :
+    18*(Vceil 9 n : ℤ) = (n : ℤ)*n+18*n-135 := by
+  let q := n/18
+  let s := 18*q*q+36*q+6
+  have he : n = 18*q+9 := by dsimp [q]; omega
+  have hp : n*n+18*n = 18*s+135 := by rw [he]; dsimp [s,q]; ring
+  have hc : Vceil 9 n = s := by unfold Vceil; norm_num; omega
+  rw [hc]
+  have hz : (n : ℤ)*n+18*n = 18*(s : ℤ)+135 := by exact_mod_cast hp
+  omega
+
+/-- The old ceiling misses by at least one in residue nine.
+This excludes all cheaper schedules, not only a restricted schedule model. -/
+theorem c9_residue9_lower_schedule (n : ℕ) (hn : 27 ≤ n) (hr : n % 18 = 9)
+    (τ : List (Finset ℕ)) (hτ : ValidSchedule 9 n τ) :
+    Vceil 9 n+1 ≤ scheduleCost τ := by
+  have hle := universal_lower_bound 9 n (by decide) (by omega) τ hτ
+  by_contra! hh
+  have he : scheduleCost τ = Vceil 9 n := by omega
+  apply c9_no_zero_total (by omega) (by omega) τ hτ
+  rw [he, c9_rounding_identity n hr]
+
+
+/-- Exact capacity-nine formula on the residue nine, starting at 45. -/
+theorem bridge_torch_c9_residue9 (n : ℕ) (hn : 45 ≤ n) (hr : n % 18 = 9) :
+    T 9 n = Vceil 9 n+1 := by
+  obtain ⟨σ,hσ,hcost⟩ := c9_residue9_upper_schedule n hn hr
+  unfold T
+  refine le_antisymm (Nat.sInf_le ⟨σ,hσ,hcost⟩) ?_
+  refine le_csInf (⟨Vceil 9 n+1,σ,hσ,hcost⟩ :
+    {k : ℕ | ∃ τ, ValidSchedule 9 n τ ∧ scheduleCost τ = k}.Nonempty) ?_
+  rintro k ⟨τ,hτ,rfl⟩
+  exact c9_residue9_lower_schedule n (by omega) hr τ hτ
+
+/-! ## All eighteen residue classes -/
+
+/-- Closed form for capacity nine from 40 people onward. -/
+def c9Formula (n : ℕ) : ℕ := Vceil 9 n + if n % 18 = 9 then 1 else 0
+
+/-- A full period of concrete capacity-nine base schedules. -/
+def baseMoves_c9 : ℕ → List (List ℕ)
+  | 40 => [[1, 15, 16, 17, 18, 19, 20, 21, 22], [1], [1, 2, 3, 4, 5, 6, 7, 8], [1], [23, 24, 25, 26, 27, 28, 29, 30, 31], [2], [32, 33, 34, 35, 36, 37, 38, 39, 40], [3], [1, 2, 3, 9, 10, 11, 12, 13, 14]]
+  | 41 => [[1, 16, 17, 18, 19, 20, 21, 22, 23], [1], [1, 2, 3, 4, 5, 6, 7, 8, 9], [1], [24, 25, 26, 27, 28, 29, 30, 31, 32], [2], [33, 34, 35, 36, 37, 38, 39, 40, 41], [3], [1, 2, 3, 10, 11, 12, 13, 14, 15]]
+  | 42 => [[1, 17, 18, 19, 20, 21, 22, 23, 24], [1], [1, 2, 10, 11, 12, 13, 14, 15, 16], [1], [25, 26, 27, 28, 29, 30, 31, 32, 33], [2], [1, 2, 3, 4, 5, 6, 7, 8, 9], [1], [34, 35, 36, 37, 38, 39, 40, 41, 42], [2], [1, 2]]
+  | 43 => [[1, 2, 10, 11, 12, 13, 14, 15, 16], [1], [17, 18, 19, 20, 21, 22, 23, 24, 25], [2], [1, 2, 3, 4, 5, 6, 7, 8, 9], [1], [26, 27, 28, 29, 30, 31, 32, 33, 34], [2], [35, 36, 37, 38, 39, 40, 41, 42, 43], [3], [1, 2, 3]]
+  | 44 => [[1, 2, 11, 12, 13, 14, 15, 16, 17], [1], [18, 19, 20, 21, 22, 23, 24, 25, 26], [2], [1, 2, 3, 4], [1], [27, 28, 29, 30, 31, 32, 33, 34, 35], [2], [36, 37, 38, 39, 40, 41, 42, 43, 44], [3], [1, 2, 3, 5, 6, 7, 8, 9, 10]]
+  | 45 => baseMoves_c9_residue9
+  | 46 => [[1, 2, 13, 14, 15, 16, 17, 18, 19], [1], [20, 21, 22, 23, 24, 25, 26, 27, 28], [2], [1, 2, 3, 4, 5, 6], [1], [29, 30, 31, 32, 33, 34, 35, 36, 37], [2], [38, 39, 40, 41, 42, 43, 44, 45, 46], [3], [1, 2, 3, 7, 8, 9, 10, 11, 12]]
+  | 47 => [[1, 2, 14, 15, 16, 17, 18, 19, 20], [1], [21, 22, 23, 24, 25, 26, 27, 28, 29], [2], [1, 2, 3, 4, 5, 6, 7], [1], [30, 31, 32, 33, 34, 35, 36, 37, 38], [2], [39, 40, 41, 42, 43, 44, 45, 46, 47], [3], [1, 2, 3, 8, 9, 10, 11, 12, 13]]
+  | 48 => [[1, 2, 15, 16, 17, 18, 19, 20, 21], [1], [22, 23, 24, 25, 26, 27, 28, 29, 30], [2], [1, 2, 3, 4, 5, 6, 7, 8], [1], [31, 32, 33, 34, 35, 36, 37, 38, 39], [2], [40, 41, 42, 43, 44, 45, 46, 47, 48], [3], [1, 2, 3, 9, 10, 11, 12, 13, 14]]
+  | 49 => [[1, 2, 16, 17, 18, 19, 20, 21, 22], [1], [23, 24, 25, 26, 27, 28, 29, 30, 31], [2], [1, 2, 3, 4, 5, 6, 7, 8, 9], [1], [32, 33, 34, 35, 36, 37, 38, 39, 40], [2], [41, 42, 43, 44, 45, 46, 47, 48, 49], [3], [1, 2, 3, 10, 11, 12, 13, 14, 15]]
+  | 50 => [[1, 16, 17, 18, 19, 20, 21, 22, 23], [1], [1, 2, 9, 10, 11, 12, 13, 14, 15], [1], [24, 25, 26, 27, 28, 29, 30, 31, 32], [2], [1, 2, 3, 4, 5, 6, 7, 8], [1], [33, 34, 35, 36, 37, 38, 39, 40, 41], [2], [42, 43, 44, 45, 46, 47, 48, 49, 50], [3], [1, 2, 3]]
+  | 51 => [[1, 17, 18, 19, 20, 21, 22, 23, 24], [1], [1, 2, 10, 11, 12, 13, 14, 15, 16], [1], [25, 26, 27, 28, 29, 30, 31, 32, 33], [2], [1, 2, 3, 4, 5, 6, 7, 8, 9], [1], [34, 35, 36, 37, 38, 39, 40, 41, 42], [2], [43, 44, 45, 46, 47, 48, 49, 50, 51], [3], [1, 2, 3]]
+  | 52 => [[1, 18, 19, 20, 21, 22, 23, 24, 25], [1], [1, 2, 11, 12, 13, 14, 15, 16, 17], [1], [26, 27, 28, 29, 30, 31, 32, 33, 34], [2], [1, 2, 3, 4], [1], [35, 36, 37, 38, 39, 40, 41, 42, 43], [2], [44, 45, 46, 47, 48, 49, 50, 51, 52], [3], [1, 2, 3, 5, 6, 7, 8, 9, 10]]
+  | 53 => [[1, 19, 20, 21, 22, 23, 24, 25, 26], [1], [1, 2, 12, 13, 14, 15, 16, 17, 18], [1], [27, 28, 29, 30, 31, 32, 33, 34, 35], [2], [1, 2, 3, 4, 5], [1], [36, 37, 38, 39, 40, 41, 42, 43, 44], [2], [45, 46, 47, 48, 49, 50, 51, 52, 53], [3], [1, 2, 3, 6, 7, 8, 9, 10, 11]]
+  | 54 => [[1, 20, 21, 22, 23, 24, 25, 26, 27], [1], [1, 2, 13, 14, 15, 16, 17, 18, 19], [1], [28, 29, 30, 31, 32, 33, 34, 35, 36], [2], [1, 2, 3, 4, 5, 6], [1], [37, 38, 39, 40, 41, 42, 43, 44, 45], [2], [46, 47, 48, 49, 50, 51, 52, 53, 54], [3], [1, 2, 3, 7, 8, 9, 10, 11, 12]]
+  | 55 => [[1, 21, 22, 23, 24, 25, 26, 27, 28], [1], [1, 2, 14, 15, 16, 17, 18, 19, 20], [1], [29, 30, 31, 32, 33, 34, 35, 36, 37], [2], [1, 2, 3, 4, 5, 6, 7], [1], [38, 39, 40, 41, 42, 43, 44, 45, 46], [2], [47, 48, 49, 50, 51, 52, 53, 54, 55], [3], [1, 2, 3, 8, 9, 10, 11, 12, 13]]
+  | 56 => [[1, 22, 23, 24, 25, 26, 27, 28, 29], [1], [1, 2, 15, 16, 17, 18, 19, 20, 21], [1], [30, 31, 32, 33, 34, 35, 36, 37, 38], [2], [1, 2, 3, 4, 5, 6, 7, 8], [1], [39, 40, 41, 42, 43, 44, 45, 46, 47], [2], [48, 49, 50, 51, 52, 53, 54, 55, 56], [3], [1, 2, 3, 9, 10, 11, 12, 13, 14]]
+  | 57 => [[1, 23, 24, 25, 26, 27, 28, 29, 30], [1], [1, 2, 16, 17, 18, 19, 20, 21, 22], [1], [31, 32, 33, 34, 35, 36, 37, 38, 39], [2], [1, 2, 3, 4, 5, 6, 7, 8, 9], [1], [40, 41, 42, 43, 44, 45, 46, 47, 48], [2], [49, 50, 51, 52, 53, 54, 55, 56, 57], [3], [1, 2, 3, 10, 11, 12, 13, 14, 15]]
+  | _ => []
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 2000000 in
+lemma c9_period_base (n : ℕ) (hn : 40 ≤ n) (hh : n < 58) :
+    ∃ σ, ValidSchedule 9 n σ ∧ scheduleCost σ = c9Formula n := by
+  have hcheck : checkSchedule 9 n (baseMoves_c9 n) = true := by
+    interval_cases n <;> decide +kernel
+  have hcost : checkCost (baseMoves_c9 n) = c9Formula n := by
+    interval_cases n <;> decide +kernel
+  obtain ⟨hv,hc⟩ := checkSchedule_sound 9 n (baseMoves_c9 n) hcheck
+  exact ⟨_,hv,hc.trans hcost⟩
+
+lemma c9Formula_add_eighteen (n : ℕ) (hn : 25 ≤ n) :
+    c9Formula (n+18) = c9Formula n + 2*(n+18) := by
+  have h := Vceil_add_two_mul 9 n (by decide) (by omega)
+  norm_num at h
+  have hmod : (n+18)%18 = n%18 := by omega
+  unfold c9Formula
+  rw [hmod,h]
+  omega
+
+/-- Exact minimum over unrestricted legal schedules for all 18 residues. -/
+theorem bridge_torch_c9 (n : ℕ) (hn : 40 ≤ n) : T 9 n = c9Formula n := by
+  have hex : ∀ m, 40 ≤ m → ∃ σ, ValidSchedule 9 m σ ∧ scheduleCost σ = c9Formula m := by
+    intro m
+    induction m using Nat.strong_induction_on with
+    | h m ih =>
+      intro hm
+      by_cases hb : m < 58
+      · exact c9_period_base m hm hb
+      · have hprev : 40 ≤ m-18 := by omega
+        obtain ⟨τ,hτ,hcost⟩ := ih (m-18) (by omega) hprev
+        obtain ⟨σ,hσ,hσcost⟩ := block_reduction 9 m (by decide) (by omega) τ hτ
+        have hshift := c9Formula_add_eighteen (m-18) (by omega)
+        have hm' : m-18+18 = m := by omega
+        rw [hm'] at hshift
+        exact ⟨σ,hσ,by rw [hσcost,hcost]; omega⟩
+  obtain ⟨σ,hσ,hcost⟩ := hex n hn
+  unfold T
+  refine le_antisymm (Nat.sInf_le ⟨σ,hσ,hcost⟩) ?_
+  refine le_csInf (⟨c9Formula n,σ,hσ,hcost⟩ :
+    {k : ℕ | ∃ τ, ValidSchedule 9 n τ ∧ scheduleCost τ = k}.Nonempty) ?_
+  rintro k ⟨τ,hτ,rfl⟩
+  unfold c9Formula
+  split
+  · rename_i h
+    exact c9_residue9_lower_schedule n (by omega) h τ hτ
+  · simpa using universal_lower_bound 9 n (by decide) (by omega) τ hτ
+
+/-- The corrected ceiling written as a single integer quotient plus a
+residue-class correction. -/
+theorem bridge_torch_c9_closed_form (n : ℕ) (hn : 40 ≤ n) :
+    T 9 n = (n*n+18*n-118)/18 + if n%18 = 9 then 1 else 0 := by
+  rw [bridge_torch_c9 n hn]
+  unfold c9Formula Vceil
+  norm_num
+  omega
+
+/-- Exact period-18 recurrence, whenever both sizes are at least 40. -/
+theorem bridge_torch_c9_period18 (n : ℕ) (hn : 58 ≤ n) :
+    T 9 n = T 9 (n-18)+2*n := by
+  have hprev : 40 ≤ n-18 := by omega
+  have hs := c9Formula_add_eighteen (n-18) (by omega)
+  have he : n-18+18 = n := by omega
+  rw [he] at hs
+  rw [bridge_torch_c9 n (by omega), bridge_torch_c9 (n-18) hprev, hs]
+
 end BridgeTorchCapacity

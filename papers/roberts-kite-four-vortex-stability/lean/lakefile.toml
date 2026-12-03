@@ -1,5 +1,5 @@
 name = "KiteDynamics"
-defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative", "VortexGauge", "C1GlobalCore", "C1CoveredParts", "C1Global"]
+defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative", "VortexGauge", "VortexFrame", "C1GaugeMatrix", "C1PhysicalSpectrum", "C1PhysicalHopf", "C1GlobalCore", "C1CoveredParts", "C1Global"]
 
 [[lean_lib]]
 name = "KiteDynamics"
@@ -35,3 +35,15 @@ name = "C1Global"
 
 [[lean_lib]]
 name = "VortexGauge"
+
+[[lean_lib]]
+name = "C1GaugeMatrix"
+
+[[lean_lib]]
+name = "VortexFrame"
+
+[[lean_lib]]
+name = "C1PhysicalSpectrum"
+
+[[lean_lib]]
+name = "C1PhysicalHopf"

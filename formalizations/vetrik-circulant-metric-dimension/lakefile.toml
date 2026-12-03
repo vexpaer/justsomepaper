@@ -1,6 +1,0 @@
-name = "CirculantMetricDim"
-version = "0.1.0"
-defaultTargets = ["CirculantMetricDim"]
-
-[[lean_lib]]
-name = "CirculantMetricDim"

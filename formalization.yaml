@@ -1,0 +1,56 @@
+version: v0.4
+project:
+  name: Planar diagonal Wigner–Husimi series inequality
+  description: A sharp explicit integral inequality for number-diagonal mixtures of formal Wigner–Husimi profiles.
+  authors:
+  - Ximing Wang
+  responsible_maintainers:
+  - Ximing Wang
+  license: MIT
+classification:
+  arxiv:
+  - math-ph
+  - quant-ph
+  msc2020:
+  - 81Q20
+  - 26D15
+sources:
+- title: "Wigner negativity costs phase-space area: A conjectured refinement of the Lieb–Solovej inequality at Rényi order one half"
+  id: arXiv:2611.30969
+  location: https://arxiv.org/abs/2611.30969
+  authors:
+  - C. N. Gagatsos
+  relationship: background
+  author_endorsement: not-contacted
+- title: Archived MIT Lean source for the diagonal series sector
+  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/papers/f19/F19/Algebra.lean
+  relationship: background
+status:
+  scope: Explicit planar integral inequality for the diagonal series, and strictness under positive excited-state weight and finite right-hand-side integral.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Ported the archived mathematical development to Lean modules and built a separate Challenge. The original development reports AI assistance; exact model usage is not documented here.
+  spend_usd: not tracked
+  notes: This does not claim mathematical or formalization priority.
+fidelity:
+  divergences: The Lean theorems use explicit Laguerre and Husimi profiles. Their identification with the physical quantum operators is not part of the submission. Non-diagonal states and the full F19 conjecture are outside the scope.
+review:
+  status: self-assessed
+  notes: No independent human review or endorsement is claimed.
+alignment:
+  namespace: F19
+  statements:
+  - source: Exact planar diagonal series inequality in the archived Lean source.
+    lean: F19.planar_diagonal_inequality
+    module: Solution
+    status: proved
+  - source: Exact strict planar diagonal inequality under positive excited-state weight and finite right-hand-side integral.
+    lean: F19.planar_diagonal_strict
+    module: Solution
+    status: proved

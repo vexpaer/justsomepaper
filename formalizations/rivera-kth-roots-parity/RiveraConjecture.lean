@@ -1,5 +1,0 @@
-import RiveraConjecture.RatQ
-import RiveraConjecture.NumberTheory
-import RiveraConjecture.PowerSeries
-import RiveraConjecture.Main
-import RiveraConjecture.Permutations

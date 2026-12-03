@@ -200,13 +200,11 @@ theorem reciprocalCirculation_range {t l : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 527/1
     nlinarith only [hN.trans_lt hR]
   · exact div_neg_of_neg_of_pos (by linarith only [show 0 < (1+l*t)*(1-3*t^2)*(1+l^2) by positivity]) hden
 
-theorem reciprocalOmega_pos {t l : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 527/1000)
-    (hl : 123/100 ≤ l) : 0 < kiteOmega (kiteCirculation (1/t) l) (1/t) l := by
+theorem reciprocalOmega_eq {t l : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 527/1000)
+    (hl : 123/100 ≤ l) : kiteOmega (kiteCirculation (1/t) l) (1/t) l =
+      t*(l+t*(5-3*t^2)+9*l*t^2)/(2*(1+t^2)*(1+2*l*t-t^2)) := by
   have ht := ht0.ne'
-  have hl0 : 0 < l := by linarith
-  have ht2 : t^2 ≤ (527/1000 : ℝ)^2 := by gcongr
   have hp := reciprocal_den_pos ht0.le ht1 hl
-  have ht3 : 0 < 5-3*t^2 := by linarith
   rw [← reciprocalCirculation_eq ht]
   unfold kiteOmega reciprocalCirculation
   have hnorm : 1/(1+(1/t)^2) = t^2/(1+t^2) := by
@@ -225,7 +223,15 @@ theorem reciprocalOmega_pos {t l : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 527/1000)
     field_simp [h1.ne', hp.ne', h2.ne']
     rw [← hu, ← hv]
     ring
-  rw [hi]
+  exact hi
+
+theorem reciprocalOmega_pos {t l : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 527/1000)
+    (hl : 123/100 ≤ l) : 0 < kiteOmega (kiteCirculation (1/t) l) (1/t) l := by
+  have hl0 : 0 < l := by linarith
+  have ht2 : t^2 ≤ (527/1000 : ℝ)^2 := by gcongr
+  have hp := reciprocal_den_pos ht0.le ht1 hl
+  have ht3 : 0 < 5-3*t^2 := by linarith
+  rw [reciprocalOmega_eq ht0 ht1 hl]
   positivity
 
 private theorem reciprocalCurve_separation {t l : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 527/1000)

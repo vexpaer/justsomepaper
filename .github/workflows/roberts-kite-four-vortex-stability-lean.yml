@@ -41,6 +41,19 @@ jobs:
         run: |
           set -euo pipefail
           lake exe cache get
+          # Avoid starting every kernel interval replay at once on a cold runner.
+          parts=()
+          for file in C1ReciprocalParts/Part*.lean; do
+            part="${file%.lean}"
+            parts+=("${part//\//.}")
+            if (( ${#parts[@]} == 5 )); then
+              lake build "${parts[@]}"
+              parts=()
+            fi
+          done
+          if (( ${#parts[@]} )); then
+            lake build "${parts[@]}"
+          fi
           lake build
           lake env lean Audit.lean | tee audit.log
           python3 - <<'PY_AUDIT'

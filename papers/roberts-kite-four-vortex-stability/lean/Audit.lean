@@ -1,6 +1,7 @@
 import KiteDynamics
 import C1Curve
 import C1Reciprocal
+import C1FarInstability
 import C1Spectrum
 import C1Secant
 import VortexDerivative
@@ -95,3 +96,14 @@ import C1Global
 #print axioms KiteDynamics.reciprocalCurve_centeredImpulse_eq_zero_iff
 #print axioms KiteDynamics.reciprocalCurve_k_gt_sqrt_three
 #print axioms KiteDynamics.reciprocalCurve_chart_overlap
+#print axioms KiteDynamics.reciprocalOmega_eq
+#print axioms KiteDynamics.c1_reciprocal_charpoly
+#print axioms KiteDynamics.c1_reciprocal_quartic
+#print axioms KiteDynamics.c1_mixed_discriminant
+#print axioms KiteDynamics.C1ReciprocalCert.Cover.sound
+#print axioms KiteDynamics.C1ReciprocalCert.fullCover
+#print axioms KiteDynamics.even_quartic_right_half_plane
+#print axioms KiteDynamics.c1_reciprocal_positive_real_root
+#print axioms KiteDynamics.c1_far_reciprocal_linear_instability
+#print axioms KiteDynamics.c1_bounded_post_collision_linear_instability
+#print axioms KiteDynamics.c1_zero_impulse_positive_real_root

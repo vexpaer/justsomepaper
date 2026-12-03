@@ -1,3 +1,4 @@
+import C1SectionGeometry
 import KiteDynamics
 import C1Curve
 import C1Reciprocal
@@ -122,3 +123,13 @@ import C1Global
 #print axioms KiteDynamics.c1_solution_satisfies_section_at
 #print axioms KiteDynamics.c1_solution_satisfies_section_on
 #print axioms KiteDynamics.c1_rotating_kite_section_equilibrium
+#print axioms KiteDynamics.c1_section_shape_lift
+#print axioms KiteDynamics.c1_section_lift_impulse
+#print axioms KiteDynamics.c1_section_lifts_nearby
+#print axioms KiteDynamics.vortex_velocity_smooth
+#print axioms KiteDynamics.c1_section_field_smooth
+#print axioms KiteDynamics.c1_section_fderiv_matrix
+#print axioms KiteDynamics.vortex_local_exists
+#print axioms KiteDynamics.c1_lifts_local_trajectory
+#print axioms KiteDynamics.c1_section_local_unique
+#print axioms KiteDynamics.c1_local_solution_realized

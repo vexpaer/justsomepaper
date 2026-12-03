@@ -1,0 +1,33 @@
+name: PartialDomVizing Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/partial-domination-vizing-disproof/**'
+      - '.github/workflows/partial-domination-vizing-disproof-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/partial-domination-vizing-disproof/**'
+      - '.github/workflows/partial-domination-vizing-disproof-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build original Lean 4.36.0 package
+        run: |
+          mkdir -p "$RUNNER_TEMP/partial-dom-vizing"
+          unzip -q papers/partial-domination-vizing-disproof/PartialDomVizing_Lean4_v4.36.0.zip -d "$RUNNER_TEMP/partial-dom-vizing"
+          cd "$RUNNER_TEMP/partial-dom-vizing/PartialDomVizing"
+          lake clean
+          lake build
+      - name: Run independent Python verifier
+        run: python3 papers/partial-domination-vizing-disproof/verify.py

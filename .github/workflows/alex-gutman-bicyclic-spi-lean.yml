@@ -1,0 +1,69 @@
+name: Alex Gutman bicyclic square PI Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/alex-gutman-bicyclic-spi/**'
+      - '.github/workflows/alex-gutman-bicyclic-spi-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/alex-gutman-bicyclic-spi
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          unzip -q bicyclic_spi.zip -d extracted
+          cd extracted/bicyclic_spi
+          lake build
+          cat > Audit.lean <<'LEAN'
+          import BicyclicSPI
+          #print axioms BicyclicSPI.bicyclic_spi_max_all_n_ge_5
+          #print axioms BicyclicSPI.conjecture_4_1_alex_gutman_heidari_rostami
+          LEAN
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {'bicyclic_spi_max_all_n_ge_5', 'conjecture_4_1_alex_gutman_heidari_rostami'}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for line in Path('audit.log').read_text().splitlines():
+              m = re.fullmatch(r"'BicyclicSPI\.([^']+)' depends on axioms: \[(.*)\]", line)
+              if m:
+                  assert m[1] in expected and set(filter(None, m[2].split(', '))) <= allowed, line
+                  expected.remove(m[1])
+          assert not expected, expected
+          PY
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified research package
+        working-directory: papers/alex-gutman-bicyclic-spi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=alex-gutman-bicyclic-spi-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Maximum square PI index of bicyclic graphs v1.0.0' --notes 'Provisional first complete proof and Lean formalization of Conjecture 4.1, strengthened to n >= 5.' paper.pdf paper.tex bicyclic_spi.zip verify_bicyclic_spi.py PRIORITY.md
+          fi

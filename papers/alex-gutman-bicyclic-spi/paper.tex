@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SPI}{\operatorname{SPI}}
+\newcommand{\degG}{\operatorname{deg}}
+
+\title{Resolution of the Alex--Gutman--Heidari--Rostami Conjecture\\
+on the Maximum Square PI Index of Bicyclic Graphs}
+\author{Formal Verification Research Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite connected simple graph $G = (V, E)$ and an edge $e = uv \in E(G)$, let $n_u(e \mid G)$ denote the number of vertices of $G$ strictly closer to $u$ than to $v$, and define $n_v(e \mid G)$ symmetrically. The \emph{square PI index} of $G$, introduced by Alex, Gutman, Heidari, and Rostami (\emph{Discrete Mathematics Letters} 16 (2025), 73--79), is $\SPI(G) = \sum_{e=uv \in E(G)} (n_u(e \mid G)^2 + n_v(e \mid G)^2)$. In Section~4 (Conjecture~4.1) of that paper, the authors conjectured that among all bicyclic graphs of order $n \ge 10$, the graph $B^*_n$ obtained from the complete bipartite graph $K_{2,3} = \Theta(2,2,2)$ by attaching $n-5$ pendent vertices to a degree-$2$ vertex uniquely maximizes $\SPI(G)$.
+
+We prove this conjecture in full and strengthen its threshold to all orders $n \ge 5$: every connected bicyclic graph $G$ on $n \ge 5$ vertices satisfies $\SPI(G) \le \SPI(B^*_n) = n^3 - n^2 - 16n + 58$, with equality if and only if $G \cong B^*_n$. The proof proceeds via four elementary ingredients: (1) a universal edge-defect lower bound $\Delta(e \mid G) \ge 2n - 6$ for every non-pendent edge, which immediately eliminates all graphs whose $2$-core has at least $9$ edges; (2) iterated leaf-peeling (tree flattening) onto the bicyclic $2$-core $B_0$; (3) exact classification of the $17$ non-isomorphic bicyclic $2$-cores with $5 \le |E(B_0)| \le 8$; and (4) strict convexity of the weighted square PI index on the positive weight simplex for every $2$-core that separates vertex pairs, reducing each of the $17$ cores to explicit non-negative quadratic polynomials in $t = n - |V(B_0)|$. The entire proof has been formalized end-to-end in pure Lean~4.36.0 (zero Mathlib, $6{,}561$ lines, $0$ \texttt{sorry}, standard kernel axioms only) and cross-checked by an independent zero-dependency Python~3 verifier.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite connected simple undirected graph of order $n = |V(G)|$. For an edge $e = uv \in E(G)$, let $d_G(x, y)$ denote the shortest-path distance between vertices $x$ and $y$, and define
+\begin{align*}
+n_u(e \mid G) &= \bigl|\{x \in V(G) : d_G(x, u) < d_G(x, v)\}\bigr|, \\
+n_v(e \mid G) &= \bigl|\{x \in V(G) : d_G(x, v) < d_G(x, u)\}\bigr|.
+\end{align*}
+In~\cite{AlexGutman2025}, Liju Alex, Ivan Gutman, Dariush Heidari, and Mohammadreza Rostami introduced the \emph{square PI index} (a quadratic analogue of the vertex Padmakar--Ivan index):
+\[
+\SPI(G) = \sum_{e = uv \in E(G)} \Bigl( n_u(e \mid G)^2 + n_v(e \mid G)^2 \Bigr).
+\]
+They determined extremal graphs among trees and unicyclic graphs and posed the following conjecture for bicyclic graphs (connected graphs with $|E(G)| = n + 1$):
+
+\begin{quote}
+\textbf{Conjecture 4.1 (\cite{AlexGutman2025}, p.~79).} \emph{Among bicyclic graphs of a fixed order $n \ge 10$, the graph shown in Figure~4.1 uniquely attains the maximum value of the square PI index.}
+\end{quote}
+
+The graph in Figure~4.1 of~\cite{AlexGutman2025}, denoted $B^*_n$ throughout this paper, is constructed from the complete bipartite graph $K_{2,3} = \Theta(2,2,2)$ (with bipartition $\{a, b\} \cup \{u, c, d\}$) by attaching $n - 5$ pendent vertices to the degree-$2$ vertex $u$. For $n \ge 5$, $B^*_n$ is a connected bicyclic graph on $n$ vertices with $n - 5$ pendent edges contributing $(n-1)^2 + 1$ each, $2$ edges $ua, ub$ contributing $(n-3)^2 + 9$ each, and $4$ edges $ac, ad, bc, bd$ contributing $(n-2)^2 + 4$ each, yielding
+\begin{equation}\label{eq:bstar-spi}
+\SPI(B^*_n) = (n - 5)\bigl((n - 1)^2 + 1\bigr) + 2\bigl((n - 3)^2 + 9\bigr) + 4\bigl((n - 2)^2 + 4\bigr) = n^3 - n^2 - 16n + 58.
+\end{equation}
+
+Our main result settles Conjecture~4.1 affirmatively and shows that uniqueness already holds for every order $n \ge 5$ (for $n = 4$, the unique bicyclic graph is $K_4 - e = \Theta(2,2,1)$).
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 5$ and every connected bicyclic graph $G$ of order $n$,
+\[
+\SPI(G) \le \SPI(B^*_n) = n^3 - n^2 - 16n + 58,
+\]
+with equality if and only if $G \cong B^*_n$. In particular, Conjecture~4.1 of~\cite{AlexGutman2025} holds for all $n \ge 10$.
+\end{theorem}
+
+\section{Edge Defect and the Nine-Edge Cutoff}
+
+For a connected graph $G$ of order $n$ and any edge $e = uv \in E(G)$, we always have $n_u(e \mid G) \ge 1$ (since $u$ itself is counted), $n_v(e \mid G) \ge 1$, and $n_u(e \mid G) + n_v(e \mid G) \le n$. Since $a^2 + b^2 \le (n-1)^2 + 1$ for all integers $a, b \ge 1$ with $a + b \le n$, it is natural to measure the shortfall relative to a pendent edge.
+
+\begin{definition}
+For an edge $e = uv \in E(G)$ of a connected $n$-vertex graph $G$, its \emph{edge defect} is
+\[
+\Delta(e \mid G) := \bigl((n - 1)^2 + 1\bigr) - \bigl(n_u(e \mid G)^2 + n_v(e \mid G)^2\bigr) \ge 0,
+\]
+and the \emph{total defect} of $G$ is $\Delta(G) := \sum_{e \in E(G)} \Delta(e \mid G)$.
+\end{definition}
+
+For any bicyclic graph $G$ of order $n$ ($|E(G)| = n + 1$), we have the exact identity
+\[
+\SPI(G) + \Delta(G) = (n + 1)\bigl((n - 1)^2 + 1\bigr).
+\]
+In particular, $\Delta(B^*_n) = 2(4n - 16) + 4(2n - 6) = 16n - 56$, so maximizing $\SPI(G)$ over bicyclic graphs of order $n$ is equivalent to minimizing $\Delta(G)$ and showing $\Delta(G) \ge 16n - 56$ with unique equality at $B^*_n$.
+
+\begin{lemma}[Universal Non-Pendent Defect Bound]\label{lem:defect}
+Let $G$ be a connected graph on $n \ge 4$ vertices and let $e = uv \in E(G)$.
+\begin{enumerate}
+\item If $e$ is a pendent edge ($\degG_G(u) = 1$ or $\degG_G(v) = 1$), then $\Delta(e \mid G) = 0$.
+\item If $e$ is non-pendent ($\degG_G(u) \ge 2$ and $\degG_G(v) \ge 2$), then $\Delta(e \mid G) \ge 2n - 6 > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $\degG_G(u) = 1$, then every path from any $x \neq u$ to $u$ passes through $v$, so $d_G(x, v) < d_G(x, u)$ for all $x \neq u$. Hence $n_u(e \mid G) = 1$, $n_v(e \mid G) = n - 1$, and $\Delta(e \mid G) = 0$.
+
+Now suppose $\degG_G(u) \ge 2$ and $\degG_G(v) \ge 2$, and set $a = n_u(e \mid G) \ge 1$, $b = n_v(e \mid G) \ge 1$ with $a + b \le n$.
+If $a \ge 2$ and $b \ge 2$, then
+\[
+a^2 + b^2 \le (a + b - 2)^2 + 4 \le (n - 2)^2 + 4 = \bigl((n - 1)^2 + 1\bigr) - (2n - 6).
+\]
+Otherwise, without loss of generality $a = 1$. Since $\degG_G(u) \ge 2$, there exists a neighbor $w \neq v$ of $u$. Then $d_G(w, u) = 1$. Because $u$ is already counted in $n_u(e \mid G) = 1$, we cannot have $d_G(w, u) < d_G(w, v)$, so $d_G(w, v) \le 1$; as $w \neq v$, this forces $d_G(w, v) = 1 = d_G(w, u)$. Thus $w$ contributes to neither $n_u(e \mid G)$ nor $n_v(e \mid G)$, giving $a + b \le n - 1$, hence $b \le n - 2$ and
+\[
+a^2 + b^2 \le 1 + (n - 2)^2 < 4 + (n - 2)^2 = \bigl((n - 1)^2 + 1\bigr) - (2n - 6). \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Nine Non-Pendent Edges Cutoff]\label{cor:nine}
+If a connected bicyclic graph $G$ on $n \ge 5$ vertices has at least $9$ non-pendent edges, then
+\[
+\Delta(G) \ge 9(2n - 6) = 18n - 54 > 16n - 56 = \Delta(B^*_n),
+\]
+and consequently $\SPI(G) < \SPI(B^*_n)$.
+\end{corollary}
+
+\section{2-Core Decomposition and Tree Flattening}
+
+Deleting a degree-$1$ vertex $v$ (with unique neighbor $p$) from a connected bicyclic graph $G$ of order $n$ yields a connected bicyclic graph $G - v$ of order $n - 1$ such that:
+\begin{enumerate}
+\item $d_{G-v}(x, y) = d_G(x, y)$ for all $x, y \in V(G) \setminus \{v\}$ (no shortest path between vertices other than $v$ visits $v$);
+\item $d_G(v, y) = d_{G-v}(p, y) + 1$ for all $y \in V(G) \setminus \{v\}$, so for every edge $e = ij \in E(G - v)$, $d_G(v, i) < d_G(v, j) \iff d_{G-v}(p, i) < d_{G-v}(p, j)$.
+\end{enumerate}
+
+Iterating single-leaf deletion until no vertex of degree $1$ remains produces a unique connected bicyclic $2$-core $B_0 \subseteq G$ of order $m_0 = |V(B_0)| \ge 4$ with minimum degree $\delta(B_0) \ge 2$ and $|E(B_0)| = m_0 + 1$, together with a projection $\pi : V(G) \to V(B_0)$ fixing $V(B_0)$ pointwise and weights $w_i = |\pi^{-1}(i)| \ge 1$ ($\sum_{i \in V(B_0)} w_i = n$) such that for every edge $ij \in E(B_0)$,
+\[
+n_i(ij \mid G) = n_i^{\mathrm{wt}}(ij \mid B_0; w) := \sum_{\substack{x \in V(B_0) \\ d_{B_0}(x,i) < d_{B_0}(x,j)}} w_x,
+\qquad
+n_j(ij \mid G) = n_j^{\mathrm{wt}}(ij \mid B_0; w).
+\]
+Define the \emph{weighted square PI index} $\SPI(B_0; w) := \sum_{ij \in E(B_0)} \bigl(n_i^{\mathrm{wt}}(ij \mid B_0; w)^2 + n_j^{\mathrm{wt}}(ij \mid B_0; w)^2\bigr)$ and the \emph{weighted defect} $\Delta(B_0; w, n) := |E(B_0)|\bigl((n-1)^2 + 1\bigr) - \SPI(B_0; w)$.
+
+\begin{proposition}[Tree Flattening]\label{prop:flatten}
+Let $G$ be a connected bicyclic graph on $n \ge 5$ vertices with $2$-core $B_0$ of order $m_0$ and weight vector $w$.
+\begin{enumerate}
+\item Every edge of $B_0$ is non-pendent in $G$. In particular, if $m_0 \ge 8$ (so $|E(B_0)| \ge 9$), then $\Delta(G) > 16n - 56$ by Corollary~\ref{cor:nine}.
+\item $\Delta(B_0; w, n) \le \Delta(G)$, with equality if and only if every edge of $G$ outside $E(B_0)$ is pendent in $G$, which holds if and only if every vertex $x \in V(G) \setminus V(B_0)$ has degree $1$ in $G$ and is adjacent to $\pi(x) \in V(B_0)$.
+\end{enumerate}
+\end{proposition}
+
+\section{Strict Convexity on the Weight Simplex}
+
+We say that a connected graph $B_0$ \emph{separates vertex pairs} if for every pair of distinct vertices $i \neq j$ in $B_0$, there exists an edge $e = uv \in E(B_0)$ such that the strict-distance comparison of $i$ and $j$ with respect to $(u, v)$ differs:
+\begin{align*}
+\mathbf{1}[d_{B_0}(i, u) < d_{B_0}(i, v)] &\neq \mathbf{1}[d_{B_0}(j, u) < d_{B_0}(j, v)], \quad\text{or} \\
+\mathbf{1}[d_{B_0}(i, v) < d_{B_0}(i, u)] &\neq \mathbf{1}[d_{B_0}(j, v) < d_{B_0}(j, u)].
+\end{align*}
+
+\begin{lemma}[Strict Convexity \& Extreme-Point Theorem]\label{lem:convex}
+Let $B_0$ be a connected graph of order $m_0 \ge 1$ that separates vertex pairs, and let $n \ge m_0$. For any weight vector $w \in \mathbb{Z}_{\ge 1}^{V(B_0)}$ with $\sum_{x} w_x = n$:
+\begin{enumerate}
+\item If there exist distinct $i \neq j$ with $w_i \ge 2$ and $w_j \ge 2$, then shifting one unit of weight between $i$ and $j$ yields $w^+ = w + e_i - e_j$ and $w^- = w - e_i + e_j$ satisfying
+\[
+\SPI(B_0; w^+) + \SPI(B_0; w^-) \ge 2\,\SPI(B_0; w) + 2,
+\]
+so $\max\{\SPI(B_0; w^+), \SPI(B_0; w^-)\} > \SPI(B_0; w)$.
+\item Consequently, the maximum of $\SPI(B_0; w)$ (equivalently, the minimum of $\Delta(B_0; w, n)$) over $\{w \in \mathbb{Z}_{\ge 1}^{V(B_0)} : \sum_x w_x = n\}$ is attained strictly only at the single-attachment weights $w^{(v_0)}$ defined by $w^{(v_0)}_{v_0} = n - m_0 + 1$ and $w^{(v_0)}_x = 1$ for $x \neq v_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every edge $e = uv \in E(B_0)$, the weighted counts satisfy $n_u^{\mathrm{wt}}(e \mid w^+) + n_u^{\mathrm{wt}}(e \mid w^-) = 2\,n_u^{\mathrm{wt}}(e \mid w)$ and $|n_u^{\mathrm{wt}}(e \mid w^+) - n_u^{\mathrm{wt}}(e \mid w)| \in \{0, 1\}$, and similarly for $n_v^{\mathrm{wt}}$. By the identity $(a + \delta)^2 + (a - \delta)^2 = 2a^2 + 2\delta^2$, every edge contributes at least $2$ times its contribution under $w$, while any edge separating $i$ and $j$ has $\delta = 1$ for at least one endpoint and thus contributes an additional $+2$. Summing over $E(B_0)$ gives~(1). Part~(2) follows by induction on the finite gap $M - \SPI(B_0; w)$ where $M = 2|E(B_0)|n^2$.
+\end{proof}
+
+\section{Classification of the 17 Small 2-Cores and Exact Dominance}
+
+By Proposition~\ref{prop:flatten}, it remains to analyze bicyclic $2$-cores $B_0$ with $4 \le m_0 \le 7$ ($5 \le |E(B_0)| \le 8$). By the handshaking lemma, $\sum_{v \in V(B_0)} (\degG_{B_0}(v) - 2) = 2|E(B_0)| - 2m_0 = 2$, so the degree sequence of $B_0$ is either:
+\begin{itemize}
+\item $(4, 2, \dots, 2)$ (two cycles sharing a single vertex, denoted $\infty(r, s)$ with $r \ge s \ge 3$ and $r + s = m_0 + 1 \le 8$), yielding $4$ non-isomorphic graphs: $\infty(3,3)$, $\infty(4,3)$, $\infty(5,3)$, and $\infty(4,4)$; or
+\item $(3, 3, 2, \dots, 2)$, partitioned by the canonical $4$-way decomposition $V(B_0) \setminus \{u, v\} = C \sqcup U_1 \sqcup V_1 \sqcup N$ relative to the two degree-$3$ vertices $u, v$, yielding $3$ dumbbell graphs $\infty(r, s; \ell)$ ($\infty(3,3;1)$, $\infty(3,3;2)$, $\infty(4,3;1)$) and $10$ theta graphs $\Theta(p, q, r)$ ($\Theta(2,2,1)$, $\Theta(2,2,2)$, $\Theta(3,2,1)$, $\Theta(3,2,2)$, $\Theta(3,3,1)$, $\Theta(4,2,1)$, $\Theta(4,2,2)$, $\Theta(3,3,2)$, $\Theta(4,3,1)$, $\Theta(5,2,1)$).
+\end{itemize}
+In total there are exactly $17$ non-isomorphic bicyclic $2$-cores with $m_0 \le 7$.
+
+For any $2$-core $B_0$ of order $m_0$, any attachment vertex $v_0 \in V(B_0)$, and $t = n - m_0 \ge 0$, the single-attachment weighted defect expands as an exact quadratic polynomial in $t$:
+\[
+\Delta(B_0; w^{(v_0)}, m_0 + t) = c_2(B_0, v_0)\,t^2 + c_1(B_0, v_0)\,t + c_0(B_0),
+\]
+where for each edge $e = uv \in E(B_0)$ with $s_u = \mathbf{1}[d_{B_0}(v_0, u) < d_{B_0}(v_0, v)]$ and $s_v = \mathbf{1}[d_{B_0}(v_0, v) < d_{B_0}(v_0, u)]$,
+\[
+c_2 = \sum_{e} (1 - s_u - s_v), \qquad
+c_1 = \sum_{e} \bigl(2(m_0 - 1) - 2n_u(e \mid B_0)s_u - 2n_v(e \mid B_0)s_v\bigr), \qquad
+c_0 = \Delta(B_0).
+\]
+Comparing against $\Delta(B^*_{m_0 + t}) = 16t + (16m_0 - 56)$ gives
+\[
+\Delta(B_0; w^{(v_0)}, m_0 + t) - \Delta(B^*_{m_0 + t}) = A\,t^2 + B\,t + C,
+\qquad A = c_2,\quad B = c_1 - 16,\quad C = c_0 - (16m_0 - 56).
+\]
+
+Direct evaluation (certified in the Lean~4 kernel by \texttt{decide} and verified in Python) shows that \emph{all $17$ bases separate vertex pairs}, and every single non-extremal pair $(B_0, v_0)$ has $A \ge 0$, $B \ge 0$, and $C > 0$ (Table~\ref{tab:17bases}). For $B_0 = \Theta(2,2,2) \cong K_{2,3}$ ($m_0 = 5$):
+\begin{itemize}
+\item if $v_0$ is a degree-$2$ vertex, then $(A, B, C) = (0, 0, 0)$, giving $\Delta = 16n - 56$ and $G \cong B^*_n$;
+\item if $v_0$ is a degree-$3$ vertex, then $(A, B, C) = (0, 2, 0)$, giving $\Delta - (16n - 56) = 2(n - 5)$, which is strictly positive for all $n \ge 6$ (while for $n = 5$, $t = 0$ leaves $K_{2,3} = B^*_5$ itself).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{The $17$ bicyclic $2$-cores with $m_0 \le 7$, pair-separation status, and minimum excess defect $\min_{v_0} \bigl(\Delta(B_0; w^{(v_0)}, m_0+t) - \Delta(B^*_{m_0+t})\bigr) = At^2 + Bt + C$ in $t = n - m_0 \ge 0$.}
+\label{tab:17bases}
+\small
+\begin{tabular}{lcccccl}
+\toprule
+$2$-Core $B_0$ & $m_0$ & $|E(B_0)|$ & Separates & $A$ & $B$ & $C$ \quad (Min excess $At^2 + Bt + C$) \\
+\midrule
+$\Theta(2,2,1)$ & 4 & 5 & Yes & 1 & 2 & $20$ \quad ($t^2 + 2t + 20 > 0$) \\
+$\infty(3,3)$ & 5 & 6 & Yes & 2 & 8 & $34$ \quad ($2t^2 + 8t + 34 > 0$) \\
+$\Theta(2,2,2)$ & 5 & 6 & Yes & 0 & 0 & $0$ \quad ($0$ at deg-$2$; $2t$ at deg-$3$) \\
+$\Theta(3,2,1)$ & 5 & 6 & Yes & 1 & 8 & $26$ \quad ($t^2 + 8t + 26 > 0$) \\
+$\infty(4,3)$ & 6 & 7 & Yes & 1 & 6 & $26$ \quad ($t^2 + 6t + 26 > 0$) \\
+$\infty(3,3;1)$ & 6 & 7 & Yes & 2 & 16 & $52$ \quad ($2t^2 + 16t + 52 > 0$) \\
+$\Theta(3,2,2)$ & 6 & 7 & Yes & 1 & 22 & $56$ \quad ($t^2 + 22t + 56 > 0$) \\
+$\Theta(3,3,1)$ & 6 & 7 & Yes & 0 & 4 & $8$ \quad ($4t + 8 > 0$) \\
+$\Theta(4,2,1)$ & 6 & 7 & Yes & 1 & 26 & $62$ \quad ($t^2 + 26t + 62 > 0$) \\
+$\infty(5,3)$ & 7 & 8 & Yes & 2 & 28 & $98$ \quad ($2t^2 + 28t + 98 > 0$) \\
+$\infty(4,4)$ & 7 & 8 & Yes & 0 & 0 & $8$ \quad ($8 > 0$) \\
+$\infty(3,3;2)$ & 7 & 8 & Yes & 2 & 24 & $82$ \quad ($2t^2 + 24t + 82 > 0$) \\
+$\infty(4,3;1)$ & 7 & 8 & Yes & 1 & 12 & $45$ \quad ($t^2 + 12t + 45 > 0$) \\
+$\Theta(4,2,2)$ & 7 & 8 & Yes & 0 & 20 & $40$ \quad ($20t + 40 > 0$) \\
+$\Theta(3,3,2)$ & 7 & 8 & Yes & 1 & 38 & $98$ \quad ($t^2 + 38t + 98 > 0$) \\
+$\Theta(4,3,1)$ & 7 & 8 & Yes & 1 & 26 & $80$ \quad ($t^2 + 26t + 80 > 0$) \\
+$\Theta(5,2,1)$ & 7 & 8 & Yes & 1 & 30 & $84$ \quad ($t^2 + 30t + 84 > 0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $G$ be a connected bicyclic graph of order $n \ge 5$, and let $B_0$ be its $2$-core of order $m_0 \ge 4$ with weight vector $w$. If $m_0 \ge 8$, then $\Delta(G) > 16n - 56$ by Proposition~\ref{prop:flatten}(1). Otherwise $4 \le m_0 \le 7$, so $B_0$ is isomorphic to one of the $17$ cores in Table~\ref{tab:17bases}. By Proposition~\ref{prop:flatten}(2) and Lemma~\ref{lem:convex}, $\Delta(G) \ge \Delta(B_0; w, n) \ge \min_{v_0} \Delta(B_0; w^{(v_0)}, n)$. If $B_0 \not\cong \Theta(2,2,2)$, Table~\ref{tab:17bases} yields $\Delta(G) > 16n - 56$. If $B_0 \cong \Theta(2,2,2)$, then $\Delta(G) \ge 16n - 56$, and equality holds if and only if (i) every vertex outside $B_0$ is a pendent leaf attached directly to its core root (Proposition~\ref{prop:flatten}(2)), (ii) $w$ is a single-attachment weight $w^{(v_0)}$ (Lemma~\ref{lem:convex}(2)), and (iii) either $n = 5$ or $v_0$ is a degree-$2$ vertex of $K_{2,3}$. In every equality case, $G \cong B^*_n$. Conversely, $B^*_n$ attains $\SPI(B^*_n) = n^3 - n^2 - 16n + 58$ by~\eqref{eq:bstar-spi}.
+\end{proof}
+
+\section{Formal Verification in Pure Lean~4.36.0}
+
+The entire proof of Theorem~\ref{thm:main} (including graph isomorphism invariance, the universal non-pendent defect bound, iterated leaf-peeling, the $17$-graph $2$-core classification, strict convexity on the weight simplex, kernel \texttt{decide} certification of all $17$ bases, and the uniqueness isomorphism $G \cong B^*_n$) has been formally verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}, zero Mathlib, $6{,}561$ lines across $9$ source files). A clean build (\texttt{lake clean \&\& lake build}) succeeds with $20/20$ jobs, $0$ errors, $0$ warnings, $0$ \texttt{sorry}/\texttt{admit}/\texttt{axiom}/\texttt{native\_decide}/\texttt{unsafe}, and \texttt{\#print axioms} confirms that both \texttt{bicyclic\_spi\_max\_all\_n\_ge\_5} and \texttt{conjecture\_4\_1\_alex\_gutman\_heidari\_rostami} depend solely on the standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+In addition, an independent zero-dependency Python~3 script (\texttt{verify\_bicyclic\_spi.py}) verifies~\eqref{eq:bstar-spi} for $n \in [5, 25]$, exhaustively enumerates all $17$ non-isomorphic bicyclic $2$-cores with $m_0 \le 7$, confirms all entries of Table~\ref{tab:17bases}, and exhaustively checks all $205$ (for $n=5$), $5{,}700$ (for $n=6$), and $156{,}555$ (for $n=7$) labeled connected bicyclic graphs.
+
+\begin{thebibliography}{9}
+\bibitem{AlexGutman2025}
+L.~Alex, I.~Gutman, D.~Heidari, and M.~Rostami,
+\emph{On the square PI index of graphs},
+Discrete Mathematics Letters \textbf{16} (2025), 73--79.
+DOI: \href{https://doi.org/10.47443/dml.2025.118}{10.47443/dml.2025.118}.
+\end{thebibliography}
+
+\end{document}

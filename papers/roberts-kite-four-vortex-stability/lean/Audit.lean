@@ -7,6 +7,7 @@ import C1Secant
 import VortexDerivative
 import VortexGauge
 import VortexFrame
+import C1Trajectory
 import C1GaugeMatrix
 import C1PhysicalSpectrum
 import C1PhysicalHopf
@@ -107,3 +108,17 @@ import C1Global
 #print axioms KiteDynamics.c1_far_reciprocal_linear_instability
 #print axioms KiteDynamics.c1_bounded_post_collision_linear_instability
 #print axioms KiteDynamics.c1_zero_impulse_positive_real_root
+#print axioms KiteDynamics.solvesAt_shift
+#print axioms KiteDynamics.solvesAt_rotate
+#print axioms KiteDynamics.baseFrame_shift
+#print axioms KiteDynamics.baseFrame_rotate
+#print axioms KiteDynamics.baseFrame_chart
+#print axioms KiteDynamics.baseFrame_eq_fixed_rigid
+#print axioms KiteDynamics.base_frame_velocity_any_solution
+#print axioms KiteDynamics.centeredAngularImpulse_baseFrame
+#print axioms KiteDynamics.centeredAngularImpulse_conserved_at
+#print axioms KiteDynamics.centeredAngularImpulse_constantOn
+#print axioms KiteDynamics.c1_width_on_actual_impulse
+#print axioms KiteDynamics.c1_solution_satisfies_section_at
+#print axioms KiteDynamics.c1_solution_satisfies_section_on
+#print axioms KiteDynamics.c1_rotating_kite_section_equilibrium

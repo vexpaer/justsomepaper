@@ -1,0 +1,51 @@
+module
+
+public import C1GlobalCore
+
+@[expose] public section
+
+namespace KiteDynamics
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 5000000
+
+private theorem c1Leaf036 : C1Cover (306609/256000) (245321/204800) :=
+  C1Cover.leaf ⟨(8773471702177474801/5000000000000000000),(17553263635114706523/10000000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf037 : C1Cover (245321/204800) (613387/512000) :=
+  C1Cover.leaf ⟨(17553263635114706521/10000000000000000000),(8779792667180712903/5000000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf038 : C1Cover (613387/512000) (1226943/1024000) :=
+  C1Cover.leaf ⟨(4389896333590356451/2500000000000000000),(2195738563080374307/1250000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf039 : C1Cover (1226943/1024000) (153389/128000) :=
+  C1Cover.leaf ⟨(8782954252321497227/5000000000000000000),(17572233148507464021/10000000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf040 : C1Cover (153389/128000) (1227281/1024000) :=
+  C1Cover.leaf ⟨(17572233148507464019/10000000000000000000),(549329977140720537/312500000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf041 : C1Cover (1227281/1024000) (24549/20480) :=
+  C1Cover.leaf ⟨(8789279634251528591/5000000000000000000),(439622171679454359/250000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf042 : C1Cover (24549/20480) (1227619/1024000) :=
+  C1Cover.leaf ⟨(8792443433589087179/5000000000000000000),(4397803986770350067/2500000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf043 : C1Cover (1227619/1024000) (306947/256000) :=
+  C1Cover.leaf ⟨(8795607973540700133/5000000000000000000),(17597546510761510509/10000000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf044 : C1Cover (306947/256000) (1227957/1024000) :=
+  C1Cover.leaf ⟨(17597546510761510507/10000000000000000000),(17603878560767478123/10000000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf045 : C1Cover (1227957/1024000) (614063/512000) :=
+  C1Cover.leaf ⟨(17603878560767478121/10000000000000000000),(3522042419929696029/2000000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf046 : C1Cover (614063/512000) (245659/204800) :=
+  C1Cover.leaf ⟨(17610212099648480143/10000000000000000000),(352330942599078083/200000000000000000)⟩ (by decide +kernel)
+
+private theorem c1Leaf047 : C1Cover (245659/204800) (76779/64000) :=
+  C1Cover.leaf ⟨(4404136782488476037/2500000000000000000),(17622883654233354787/10000000000000000000)⟩ (by decide +kernel)
+
+theorem c1CoveredPart03 : C1Cover (306609/256000) (76779/64000) :=
+  (C1Cover.join (a := (306609/256000)) (b := (24549/20480)) (c := (76779/64000)) (by norm_num) (by norm_num) (C1Cover.join (a := (306609/256000)) (b := (1226943/1024000)) (c := (24549/20480)) (by norm_num) (by norm_num) (C1Cover.join (a := (306609/256000)) (b := (245321/204800)) (c := (1226943/1024000)) (by norm_num) (by norm_num) c1Leaf036 (C1Cover.join (a := (245321/204800)) (b := (613387/512000)) (c := (1226943/1024000)) (by norm_num) (by norm_num) c1Leaf037 c1Leaf038)) (C1Cover.join (a := (1226943/1024000)) (b := (153389/128000)) (c := (24549/20480)) (by norm_num) (by norm_num) c1Leaf039 (C1Cover.join (a := (153389/128000)) (b := (1227281/1024000)) (c := (24549/20480)) (by norm_num) (by norm_num) c1Leaf040 c1Leaf041))) (C1Cover.join (a := (24549/20480)) (b := (1227957/1024000)) (c := (76779/64000)) (by norm_num) (by norm_num) (C1Cover.join (a := (24549/20480)) (b := (1227619/1024000)) (c := (1227957/1024000)) (by norm_num) (by norm_num) c1Leaf042 (C1Cover.join (a := (1227619/1024000)) (b := (306947/256000)) (c := (1227957/1024000)) (by norm_num) (by norm_num) c1Leaf043 c1Leaf044)) (C1Cover.join (a := (1227957/1024000)) (b := (614063/512000)) (c := (76779/64000)) (by norm_num) (by norm_num) c1Leaf045 (C1Cover.join (a := (614063/512000)) (b := (245659/204800)) (c := (76779/64000)) (by norm_num) (by norm_num) c1Leaf046 c1Leaf047))))
+
+end KiteDynamics

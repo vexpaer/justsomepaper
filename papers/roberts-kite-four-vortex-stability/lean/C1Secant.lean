@@ -235,7 +235,7 @@ theorem c1_hopf_discriminant_decreases_in_box {k₁ k₂ l₁ l₂ : ℝ}
     c1ReducedDiscriminant k₂ l₂ < c1ReducedDiscriminant k₁ l₁ :=
   c1SecantNegative_sound hk₁ hk₂ hl₁ hl₂ hlt h₁ h₂ hopfSecantNegative_checked
 
-private theorem root_in_hopf_window {k l : ℝ} (hk : k ∈ c1K)
+theorem c1_root_in_hopf_window {k l : ℝ} (hk : k ∈ c1K)
     (hl : hopfWindowL.contains l) (hz : kiteCurve k l = 0) :
     hopfWindowK.contains k := by
   have hA : (hopfLoQ : ℝ) ∈ c1L := by norm_num [c1L, Set.mem_Icc, hopfLoQ]
@@ -268,11 +268,11 @@ theorem c1_hopf_discriminant_unique_in_bracket :
       ∃ k : ℝ, k ∈ c1K ∧ kiteCurve k l = 0 ∧ c1ReducedDiscriminant k l = 0 := by
   obtain ⟨k,l,hk,hla,hlb,hF,hD⟩ := c1_hopf_discriminant_zero
   have hl : hopfWindowL.contains l := ⟨hla.le,hlb.le⟩
-  have hK := root_in_hopf_window hk hl hF
+  have hK := c1_root_in_hopf_window hk hl hF
   refine ⟨l, ⟨hl, k,hk,hF,hD⟩,?_⟩
   intro t ht
   obtain ⟨ht,j,hj,hFj,hDj⟩ := ht
-  have hJ := root_in_hopf_window hj ht hFj
+  have hJ := c1_root_in_hopf_window hj ht hFj
   rcases lt_trichotomy t l with hlt | he | hgt
   · have h := c1_hopf_discriminant_decreases_in_box hJ hK ht hl hlt hFj hF
     rw [hD,hDj] at h

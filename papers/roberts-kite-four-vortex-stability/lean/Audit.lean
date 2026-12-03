@@ -3,6 +3,7 @@ import C1Curve
 import C1Spectrum
 import C1Secant
 import VortexDerivative
+import C1Global
 
 #print axioms KiteDynamics.linearImpulse_conserved_at
 #print axioms KiteDynamics.angularImpulse_conserved_at
@@ -39,3 +40,11 @@ import VortexDerivative
 #print axioms KiteDynamics.c1_hopf_discriminant_unique_in_bracket
 #print axioms KiteDynamics.affine_pair_hasDerivAt
 #print axioms KiteDynamics.affine_velocity_hasDerivAt
+#print axioms KiteDynamics.C1Cover.sound
+#print axioms KiteDynamics.c1CirculationExpr_eval
+#print axioms KiteDynamics.c1_discriminant_identity
+#print axioms KiteDynamics.c1_whole_window_bounds
+#print axioms KiteDynamics.c1_hopf_discriminant_unique_on_window
+#print axioms KiteDynamics.c1_hopf_physical_circulation_bracket
+#print axioms KiteDynamics.c1_discriminant_signs_on_window
+#print axioms KiteDynamics.c1_elliptic_frequencies_on_window

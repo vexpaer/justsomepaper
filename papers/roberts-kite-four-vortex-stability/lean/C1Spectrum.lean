@@ -81,17 +81,17 @@ theorem c1_root_in_box {l k : ℝ} {K : Box}
     rw [hf] at hs
     exact (not_lt_of_ge hs.le) hs₂
 
-private def certPos (e : Expr) (K L : Box) : Bool :=
+def certPos (e : Expr) (K L : Box) : Bool :=
   match e.enclose K L with
   | none => false
   | some out => decide (0 < out.lo)
 
-private def certNeg (e : Expr) (K L : Box) : Bool :=
+def certNeg (e : Expr) (K L : Box) : Bool :=
   match e.enclose K L with
   | none => false
   | some out => decide (out.hi < 0)
 
-private theorem certPos_sound {e : Expr} {K L : Box} {k l : ℝ}
+theorem certPos_sound {e : Expr} {K L : Box} {k l : ℝ}
     (hk : K.contains k) (hl : L.contains l) (h : certPos e K L = true) : 0 < e.eval k l := by
   cases hh : e.enclose K L with
   | none => simp [certPos, hh] at h
@@ -99,7 +99,7 @@ private theorem certPos_sound {e : Expr} {K L : Box} {k l : ℝ}
     have hq : (0 : ℚ) < out.lo := of_decide_eq_true (by simpa [certPos, hh] using h)
     exact (show (0 : ℝ) < out.lo by exact_mod_cast hq).trans_le (Expr.enclose_sound hk hl hh).1
 
-private theorem certNeg_sound {e : Expr} {K L : Box} {k l : ℝ}
+theorem certNeg_sound {e : Expr} {K L : Box} {k l : ℝ}
     (hk : K.contains k) (hl : L.contains l) (h : certNeg e K L = true) : e.eval k l < 0 := by
   cases hh : e.enclose K L with
   | none => simp [certNeg, hh] at h

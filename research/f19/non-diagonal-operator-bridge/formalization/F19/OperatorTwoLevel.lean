@@ -176,22 +176,24 @@ lemma bargmann_monomial_exp_integral (n k : ℕ) (w : ℂ) :
     · simp [hmn]
   simp_rw [hterm, tsum_ite_eq]
 
-/-- Exact operator-level Fock diagonal Wigner expectation:
-    `⟨n | D(α) Π D(α)† | n⟩ = exp(-2|α|²) * (-1)^n * L_n(4|α|²)`. -/
-theorem wignerInner_fockState (n : ℕ) (α : ℂ) :
-    wignerInner (fockState n) (fockState n) α =
-      (Real.exp (-2 * ‖α‖ ^ 2) : ℂ) * (-1 : ℂ) ^ n * (laguerre n (4 * ‖α‖ ^ 2) : ℂ) := by
+/-- Finite polynomial-times-Gaussian expansion of each Fock matrix coefficient. -/
+theorem wignerInner_fockState_expansion (m n : ℕ) (α : ℂ) :
+    wignerInner (fockState m) (fockState n) α =
+      ∑ k ∈ Finset.range (n + 1),
+        ((Real.exp (-2 * ‖α‖ ^ 2) : ℂ) *
+          ((n.choose k : ℂ) * (2 * starRingEnd ℂ α) ^ (n - k) * (-1 : ℂ) ^ k /
+            (Real.sqrt (Nat.factorial n) : ℂ))) * monomialExpCoeff k (2 * α) m := by
   rw [wignerInner_eq_bargmann_integral]
   -- Expand bargmann (fockState n) (2 * conj α - z) via binomial theorem
   have hexpand : ∀ p : ℝ × ℝ,
       (gaussDensity p : ℂ) *
-        (starRingEnd ℂ (bargmann (fockState n) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
+        (starRingEnd ℂ (bargmann (fockState m) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
           ((Real.exp (-2 * ‖α‖ ^ 2) : ℂ) * Complex.exp (2 * α * ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
             bargmann (fockState n) (2 * starRingEnd ℂ α - ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)))) =
       ∑ k ∈ Finset.range (n + 1),
         ((Real.exp (-2 * ‖α‖ ^ 2) : ℂ) * ((n.choose k : ℂ) * (2 * starRingEnd ℂ α) ^ (n - k) * (-1 : ℂ) ^ k / (Real.sqrt (Nat.factorial n) : ℂ))) *
         ((gaussDensity p : ℂ) *
-          (starRingEnd ℂ (bargmann (fockState n) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
+          (starRingEnd ℂ (bargmann (fockState m) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
             (((p.1 : ℂ) + (p.2 : ℂ) * Complex.I) ^ k * Complex.exp (2 * α * ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I))))) := by
     intro p
     set z : ℂ := (p.1 : ℂ) + (p.2 : ℂ) * Complex.I
@@ -211,22 +213,22 @@ theorem wignerInner_fockState (n : ℕ) (α : ℂ) :
   -- Each summand is integrable since bargmannIso (fockState n) and bargmannIso (monomialExpVec k (2α)) are in L²(gaussMeasure)!
   have hint_term : ∀ k : ℕ, Integrable (fun p : ℝ × ℝ =>
       (gaussDensity p : ℂ) *
-        (starRingEnd ℂ (bargmann (fockState n) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
+        (starRingEnd ℂ (bargmann (fockState m) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
           (((p.1 : ℂ) + (p.2 : ℂ) * Complex.I) ^ k * Complex.exp (2 * α * ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I))))) volume := by
     intro k
-    have hL2 := L2.integrable_inner (𝕜 := ℂ) (bargmannIso (fockState n)) (bargmannIso (monomialExpVec k (2 * α)))
-    have hae : (fun p : ℝ × ℝ => ⟪(bargmannIso (fockState n) : ℝ × ℝ → ℂ) p, (bargmannIso (monomialExpVec k (2 * α)) : ℝ × ℝ → ℂ) p⟫_ℂ)
+    have hL2 := L2.integrable_inner (𝕜 := ℂ) (bargmannIso (fockState m)) (bargmannIso (monomialExpVec k (2 * α)))
+    have hae : (fun p : ℝ × ℝ => ⟪(bargmannIso (fockState m) : ℝ × ℝ → ℂ) p, (bargmannIso (monomialExpVec k (2 * α)) : ℝ × ℝ → ℂ) p⟫_ℂ)
         =ᵐ[gaussMeasure]
-        (fun p : ℝ × ℝ => starRingEnd ℂ (bargmann (fockState n) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
+        (fun p : ℝ × ℝ => starRingEnd ℂ (bargmann (fockState m) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
           (((p.1 : ℂ) + (p.2 : ℂ) * Complex.I) ^ k * Complex.exp (2 * α * ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)))) := by
-      filter_upwards [bargmannIso_apply_ae (fockState n), bargmannIso_apply_ae (monomialExpVec k (2 * α))] with p h1 h2
+      filter_upwards [bargmannIso_apply_ae (fockState m), bargmannIso_apply_ae (monomialExpVec k (2 * α))] with p h1 h2
       rw [h1, h2, bargmann_monomialExpVec, RCLike.inner_apply, mul_comm]
-    have hgi : Integrable (fun p : ℝ × ℝ => starRingEnd ℂ (bargmann (fockState n) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
+    have hgi : Integrable (fun p : ℝ × ℝ => starRingEnd ℂ (bargmann (fockState m) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
         (((p.1 : ℂ) + (p.2 : ℂ) * Complex.I) ^ k * Complex.exp (2 * α * ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)))) gaussMeasure :=
       hL2.congr hae
     unfold gaussMeasure at hgi
     have hgi' : Integrable (fun p : ℝ × ℝ =>
-        starRingEnd ℂ (bargmann (fockState n) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
+        starRingEnd ℂ (bargmann (fockState m) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
           (((p.1 : ℂ) + (p.2 : ℂ) * Complex.I) ^ k * Complex.exp (2 * α * ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I))))
         (volume.withDensity (fun p => ((gaussDensity p).toNNReal : ENNReal))) := by
       have heq : (fun p => ENNReal.ofReal (gaussDensity p)) = fun p => ((gaussDensity p).toNNReal : ENNReal) := rfl
@@ -237,14 +239,19 @@ theorem wignerInner_fockState (n : ℕ) (α : ℂ) :
     dsimp only
     rw [NNReal.smul_def, Real.coe_toNNReal _ (gaussDensity_nonneg p), Complex.real_smul]
   rw [MeasureTheory.integral_finsetSum _ (fun k _ => (hint_term k).const_mul _)]
+  simp_rw [integral_const_mul, bargmann_monomial_exp_integral]
+
+/-- Exact operator-level Fock diagonal Wigner expectation:
+    `⟨n | D(α) Π D(α)† | n⟩ = exp(-2|α|²) * (-1)^n * L_n(4|α|²)`. -/
+theorem wignerInner_fockState (n : ℕ) (α : ℂ) :
+    wignerInner (fockState n) (fockState n) α =
+      (Real.exp (-2 * ‖α‖ ^ 2) : ℂ) * (-1 : ℂ) ^ n * (laguerre n (4 * ‖α‖ ^ 2) : ℂ) := by
+  rw [wignerInner_fockState_expansion]
   have hsum_eval : (∑ k ∈ Finset.range (n + 1),
-      ∫ p : ℝ × ℝ, ((Real.exp (-2 * ‖α‖ ^ 2) : ℂ) * ((n.choose k : ℂ) * (2 * starRingEnd ℂ α) ^ (n - k) * (-1 : ℂ) ^ k / (Real.sqrt (Nat.factorial n) : ℂ))) *
-        ((gaussDensity p : ℂ) *
-          (starRingEnd ℂ (bargmann (fockState n) ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) *
-            (((p.1 : ℂ) + (p.2 : ℂ) * Complex.I) ^ k * Complex.exp (2 * α * ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)))))) =
+      ((Real.exp (-2 * ‖α‖ ^ 2) : ℂ) * ((n.choose k : ℂ) * (2 * starRingEnd ℂ α) ^ (n - k) * (-1 : ℂ) ^ k / (Real.sqrt (Nat.factorial n) : ℂ))) *
+        monomialExpCoeff k (2 * α) n) =
       (Real.exp (-2 * ‖α‖ ^ 2) : ℂ) * (-1 : ℂ) ^ n *
         ∑ j ∈ Finset.range (n + 1), (-1 : ℂ) ^ j * (n.choose j : ℂ) / (Nat.factorial j : ℂ) * (4 * ((‖α‖ ^ 2 : ℝ) : ℂ)) ^ j := by
-    simp_rw [integral_const_mul, bargmann_monomial_exp_integral]
     rw [Finset.mul_sum]
     -- Re-index j = n - k via Finset.sum_range_reflect
     rw [← Finset.sum_range_reflect (fun k =>

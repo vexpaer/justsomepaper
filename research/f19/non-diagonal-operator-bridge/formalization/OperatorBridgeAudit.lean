@@ -8,3 +8,7 @@ import F19
 #print axioms F19.wignerL1NormENNReal_eq_ofReal
 #print axioms F19.wignerW_displaced_squeezedOnePhoton_integrable
 #print axioms F19.wignerW_displaced_twoLevel_integrable
+#print axioms F19.wignerInner_fockState_expansion
+#print axioms F19.integrable_wignerInner_fockState
+#print axioms F19.wignerW_finite_fock_sum_integrable
+#print axioms F19.wignerW_displaced_finite_fock_sum_integrable

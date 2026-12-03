@@ -129,7 +129,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [M17 — Amoeba upper bound](papers/m17-amoeba-upper-bound/) | Upper bound and restricted convergence; general M17 open | — | [Lean CI + axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849549915); four finite-dimensional lemmas |
 | [M14 — equality in the (4,3) refined BMV inequality](papers/m14-43-equality/) | Commutation is necessary and sufficient for equality in the all-dimensional (4,3) trace-power inequality | — | [Scoped Lean job passed](https://github.com/vexpaer/justsomepaper/actions/runs/46652142840/job/142658842594) — polynomial identities only; matrix equality characterization not formalized |
 | [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Explicit $3\times 3$ and all-$n\ge 3$ counterexamples disproving the conjecture, an $n=2$ exact identity with equality iff $[A,B]=0$, and an $\Omega(\log n)$ lower bound showing no dimension-free constant exists | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/yanagi-trace-inequality-conjecture-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml) · Partial |
-| [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | — | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — matrix-level counterexamples and traceless construction checked with Lean 4.33.1 |
+| [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/q-commutator-parameter-counterexamples-v1.0.0) | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — matrix-level counterexamples and traceless construction checked with Lean 4.33.1 |
 
 ### Dynamical systems and fluid mechanics (8)
 
@@ -148,8 +148,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
-| [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | — | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — general exponent boundary theorem checked with Lean 4.33.1 |
-| [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Failure of concavity even under growth exponent 0<=alpha<=1 | — | [Scoped Lean job passed](https://github.com/vexpaer/justsomepaper/actions/runs/46652142840/job/142658842691) — earlier polynomial-family results only; new boundary theorem not formalized |
+| [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | [v1.1.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/power-exponential-boundary-obstruction-v1.1.0) | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — general exponent boundary theorem checked with Lean 4.33.1 |
+| [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Failure of concavity even under growth exponent 0<=alpha<=1 | [v1.1.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/gamma-ratio-boundary-convexity-v1.1.0) | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — full strict-convexity boundary theorem and growth-parameter identity |
 
 ### Discrete optimization (1)
 
@@ -180,7 +180,7 @@ Previously established mathematical results with independently developed Lean 4 
 ## Ongoing research
 
 - [F19 general pure-state research and historical snapshots](research/f19/): unfinished; excluded from the paper-specific release archive.
-- [F19 non-diagonal operator-bridge (v4.1)](research/f19/non-diagonal-operator-bridge/): sharp constant-one local advance for two non-diagonal infinite families, with Lean 4 formalization. Not a solution of general F19; the frozen phase-invariant baseline remains in [papers/f19](papers/f19/).
+- [F19 non-diagonal operator-bridge (v4.1)](research/f19/non-diagonal-operator-bridge/): sharp constant-one local advance for two non-diagonal infinite families, with Lean 4 formalization. Not a solution of general F19; the frozen phase-invariant baseline remains in [papers/f19](papers/f19/). The current source also verifies Wigner integrability for arbitrary displaced finite Fock superpositions.
 
 ## Verification and citation
 

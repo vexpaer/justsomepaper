@@ -1,26 +1,12 @@
 /-
   F19/LacunaryMultiLevel.lean (v1.2.2)
   ==============================================================================
-  STATUS LABEL: Lean 4 Formalization Draft — M1 Partial, 3 sorry, Uncompiled
+  STATUS LABEL: Partial finite-support formalization with two open obligations.
 
-  Target: Theorem 3.3 of f19_lacunary_multilevel_v1.2.2.tex (finite support
-  S ⊆ ℕ_{≥ 8} with explicit overlap-sum hypothesis `h_lac` and arbitrary Weyl
-  displacement α ∈ ℂ), NOW ALIGNED 1-to-1 WITH THE QUANTITATIVE GAP `1520/1521`
-  (addressing P2 from the 2026-11-30 review).
-
-  HONEST STATUS & M1 ROADMAP PROGRESS:
-  - NOT Lean-verified: `lake build` and `#print axioms` have NOT been run
-    (sandbox `leantar` extraction of ~9,000 Mathlib `.ltar` files hit
-    `Os { code: 5, message: "I/O error" }` on container overlayfs).
-  - Completed proof bodies (0 sorry):
-      * `cross_second_moment_algebraic_bound`
-      * `min_le_sqrt_mul`
-      * `lacunary_constants_comparison_quantitative` (exact `1520/1521` comparison!)
-      * `norm_sum_ge_sum_norm_sub_two_min` (M1 Step 1)
-  - Remaining 3 sorrys (M1 Steps 2–5):
-      1. `crossWignerL1_lt_sqrt_two_mul_B` (Steps 2–3)
-      2. `wignerW_displaced_finiteFockSuperposition_integrable` (Step 4)
-      3. `operator_displaced_lacunary_multilevel_gap_f19` (Step 5, quantitative `1520/1521`)
+  Target: the quantitative 1520/1521 bound of Theorem 3.3 in
+  f19_lacunary_multilevel_v1.2.2.tex. The algebraic lemmas and the
+  integrability of arbitrary displaced finite Fock superpositions compile.
+  The off-diagonal bound and the final operator inequality remain open.
   - Scope strictly limited to M1. Does NOT formalize geometric lacunarity
     corollaries (Lemma 2.6), countable support (Theorem 3.6), Fejér summability
     (Lemma 3.5), or low-level 1 ≤ n ≤ 7 certificates (M2).
@@ -32,7 +18,7 @@ import F19.TwoLevelHighOrder
 import F19.FockBargmann
 import F19.WeylDisplacement
 import F19.OperatorWigner
-import F19.OperatorTwoLevel
+import F19.FiniteFock
 
 noncomputable section
 
@@ -177,24 +163,24 @@ def crossWignerL1 (m n : ℕ) : ℝ :=
 def finiteFockSuperposition (S : Finset ℕ) (c : ℕ → ℂ) : FockSpace :=
   ∑ n ∈ S, c n • fockState n
 
-/-! ### Steps 2–5 (3 remaining sorrys, uncompiled) -/
+/-! ### Steps 2–5 -/
 
-/-- **M1 Step 3 (sorry 1/3):** Centered second-moment bound
+/-- **M1 Step 3:** Centered second-moment bound
     `I_{m,n} < √2 * √(B_n m * B_n n)` for all `0 ≤ m < n`. -/
 theorem crossWignerL1_lt_sqrt_two_mul_B {m n : ℕ} (hmn : m < n) :
     crossWignerL1 m n <
       Real.sqrt 2 * Real.sqrt (B_n m * B_n n) := by
   sorry
 
-/-- **M1 Step 4 (sorry 2/3):** Explicit Wigner integrability for any displaced finite
+/-- **M1 Step 4:** Explicit Wigner integrability for any displaced finite
     Fock superposition (ensuring `wignerL1NormENNReal ψ = ENNReal.ofReal (wignerL1Norm ψ)`
     via `F19.wignerL1NormENNReal_eq_ofReal`). -/
 theorem wignerW_displaced_finiteFockSuperposition_integrable
     (S : Finset ℕ) (c : ℕ → ℂ) (α : ℂ) :
-    Integrable (wignerW (weylDisplacement α (finiteFockSuperposition S c))) volume := by
-  sorry
+    Integrable (wignerW (weylDisplacement α (finiteFockSuperposition S c))) volume :=
+  wignerW_displaced_finite_fock_sum_integrable S c α
 
-/-- **M1 Step 5 (sorry 3/3):** Operator-Level Quantitative Gap F19 bound (exact match to
+/-- **M1 Step 5:** Operator-Level Quantitative Gap F19 bound (exact match to
     Theorem 3.3 of `f19_lacunary_multilevel_v1.2.2.tex`: `‖W_ψ‖₁ ≤ (1520/1521) B(ψ) < B(ψ)`
     with explicit Wigner integrability) for Finite Lacunary Fock Superpositions on
     `S ⊆ ℕ_{≥ 8}` with Arbitrary Weyl Displacements. -/

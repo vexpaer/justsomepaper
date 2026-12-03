@@ -7,10 +7,10 @@ Fix 0<a<=c<1 and alpha in [0,1], excluding alpha=0 when a=c. Put b(d)=(1-a/c)/2+
 
 Proof: b(d) tends to b0=(1-a/c)/2+a alpha>0. For h=log g, h'(0)=psi(b(d))-psi(d)+log(c/a), h''(0)=a psi'(b(d))-c psi'(d). The gamma recurrence gives psi(d)=psi(d+1)-1/d, psi'(d)=psi'(d+1)+1/d^2. Smoothness at b0 and 1 implies h'(0)=1/d+O(1), h''(0)=-c/d^2+O(1). Therefore g''(0)/g(0)=(1-c)/d^2+O(1/d)>0 for sufficiently small d. Continuity proves the theorem, which defeats the added growth restriction alpha<=1.
 
-The source Lean addresses other results, not this theorem; no full Lean verification or priority is claimed. AI-assisted research (Gemini) and scoped review (ChatGPT).
+AI-assisted research (Gemini) and scoped review (ChatGPT).
 
 [Original Drive archive](https://drive.google.com/drive/folders/1gqHsOe6ARtU8FbB7ITwF6jTFjU4KFsRu).
 
 ## Lean 4 verification
 
-The source export now passes the [scoped Lean replay and selected-declaration axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/46651156740/job/142655397553) on Lean 4.33.1. The audited declarations cover the previously formalized polynomial-family counterexamples and general concavity-growth lemmas. The new distinct-parameter boundary obstruction proved in this manuscript is **not** formalized by that Lean source.
+`BuricElezovic2011.boundary_strictConvex` proves strict convexity on a positive interval adjacent to zero for all sufficiently small positive d. It also proves positivity of b(d) and the exact growth-parameter identity. The proof uses the Gamma recurrence to write the ratio as a positive smooth factor times a power of exponent greater than one. Lean 4.33.1 and Mathlib v4.33.1 check the full statement with only `propext`, `Classical.choice`, and `Quot.sound`. [CI replay](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml).

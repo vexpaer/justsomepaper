@@ -40,6 +40,7 @@ jobs:
             audit: QDeformedCommutatorDisproof.master_identity QDeformedCommutatorDisproof.disprove_one_plus_q_sq QDeformedCommutatorDisproof.disprove_conjecture1 QDeformedCommutatorDisproof.disprove_conjecture2 QDeformedCommutatorDisproof.disprove_both_traceless
             scope: "Matrix-level parameter-uniform counterexample theorems; original special-case refutations have prior work."
           - dir: power-exponential-boundary-obstruction
+            release: v1.1.0
             module: CoronelHuancas2014Disproofs
             version: v4.33.1
             mathlib: 'true'
@@ -47,12 +48,13 @@ jobs:
             audit: CoronelHuancas2014.disproof_conjecture_3_1_all CoronelHuancas2014.disproof_conjecture_3_2_all CoronelHuancas2014.disproof_conjecture_3_3_all CoronelHuancas2014.disproof_theorem_1_4_all CoronelHuancas2014.boundary_obstruction
             scope: "Fixed-r counterexamples and the general-r boundary obstruction for every n ≥ 2."
           - dir: gamma-ratio-boundary-convexity
+            release: v1.1.0
             module: BuricElezovicConjectureDisproof
             version: v4.33.1
             mathlib: 'true'
             kind: text
-            audit: BuricElezovic2011.disproof_buricElezovicConjecture BuricElezovic2011.not_concave_poly_family BuricElezovic2011.not_concave_distinct_scaling_1_3_2_1 BuricElezovic2011.concaveOn_Ioi_linear_upper_bound BuricElezovic2011.not_concaveOn_Ioi_of_superlinear
-            scope: "Elementary counterexamples and growth lemma only; the new boundary theorem is not formalized."
+            audit: BuricElezovic2011.disproof_buricElezovicConjecture BuricElezovic2011.not_concave_poly_family BuricElezovic2011.not_concave_distinct_scaling_1_3_2_1 BuricElezovic2011.concaveOn_Ioi_linear_upper_bound BuricElezovic2011.not_concaveOn_Ioi_of_superlinear BuricElezovic2011.boundary_strictConvex
+            scope: "Strict convexity near the boundary for all admissible scaling parameters and sufficiently small positive d, with the exact growth exponent preserved."
           - dir: m14-43-equality
             module: M14_43_Verified
             version: v4.36.0
@@ -81,6 +83,7 @@ jobs:
       PAPER: ${{ matrix.dir }}
       MODULE: ${{ matrix.module }}
       VERSION: ${{ matrix.version }}
+      RELEASE_VERSION: ${{ matrix.release || 'v1.0.0' }}
       MATHLIB: ${{ matrix.mathlib }}
       KIND: ${{ matrix.kind }}
       AUDIT: ${{ matrix.audit }}
@@ -198,8 +201,8 @@ jobs:
           mkdir -p release/paper/lean-replay
           cp "replay/$MODULE.lean" replay/Audit.lean replay/lakefile.toml replay/lean-toolchain replay/lake-manifest.json replay/build.log replay/lean-axioms.txt replay/toolchain-version.txt release/paper/lean-replay/
           printf '%s\n' "$GITHUB_SHA" > release/paper/lean-replay/verified-commit.txt
-          (cd release && zip -qr "$PAPER-v1.0.0.zip" paper)
-          unzip -tq "release/$PAPER-v1.0.0.zip"
+          (cd release && zip -qr "$PAPER-$RELEASE_VERSION.zip" paper)
+          unzip -tq "release/$PAPER-$RELEASE_VERSION.zip"
           {
             printf 'Independent GitHub Actions replay succeeded.\n\n**Verified scope:** %s\n\n' "$SCOPE"
             printf 'Verified commit: %s\n\nRun: %s/%s/actions/runs/%s\n\n' "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
@@ -212,10 +215,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="$PAPER-v1.0.0"
+          tag="$PAPER-$RELEASE_VERSION"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Existing release left unchanged."
           else
-            gh release create "$tag" "release/$PAPER-v1.0.0.zip" replay/build.log replay/lean-axioms.txt --target "$GITHUB_SHA" --title "$PAPER v1.0.0" --notes-file release/release-notes.md --latest=false
+            gh release create "$tag" "release/$PAPER-$RELEASE_VERSION.zip" replay/build.log replay/lean-axioms.txt --target "$GITHUB_SHA" --title "$PAPER $RELEASE_VERSION" --notes-file release/release-notes.md --latest=false
           fi
-          gh release view "$tag" --json isDraft,url,assets | jq -e --arg asset "$PAPER-v1.0.0.zip" '.isDraft == false and ([.assets[] | select(.size > 0) | .name] | index($asset) != null)'
+          gh release view "$tag" --json isDraft,url,assets | jq -e --arg asset "$PAPER-$RELEASE_VERSION.zip" '.isDraft == false and ([.assets[] | select(.size > 0) | .name] | index($asset) != null)'

@@ -1,0 +1,57 @@
+name: barry-hall-wayne-vortex-instability Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/barry-hall-wayne-vortex-instability/**'
+      - '.github/workflows/barry-hall-wayne-vortex-instability-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract original Lean sources
+        run: unzip -q 'papers/barry-hall-wayne-vortex-instability/original.zip' -d 'papers/barry-hall-wayne-vortex-instability/extracted'
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit scoped theorems
+        working-directory: papers/barry-hall-wayne-vortex-instability/extracted/lean_bhw
+        run: |
+          set -euo pipefail
+          lake build
+          cat > /tmp/justsomepaper-audit.lean <<'EOF'
+          import BarryHallWayne
+          #print axioms BarryHallWayne.weighted_trace_lower_bound
+          #print axioms BarryHallWayne.weighted_exists_pos_perturbation
+          EOF
+          lake env lean /tmp/justsomepaper-audit.lean | tee audit.log
+          grep -F 'BarryHallWayne.weighted_trace_lower_bound' audit.log
+          grep -F 'BarryHallWayne.weighted_exists_pos_perturbation' audit.log
+          if grep -Eq 'sorryAx|nativeDecide|Lean.ofReduceBool' audit.log; then exit 1; fi
+      - name: Python reproduction
+        run: python3 'papers/barry-hall-wayne-vortex-instability/verify.py'
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish scoped release after CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'barry-hall-wayne-vortex-instability-v0.1.0' >/dev/null 2>&1; then
+            gh release create 'barry-hall-wayne-vortex-instability-v0.1.0' --target "$GITHUB_SHA" --title 'Barry–Hall–Wayne weighted vortex instability (2012) v0.1.0' --notes 'Partial research and partial formalization; see README for limitations.' 'papers/barry-hall-wayne-vortex-instability/paper.pdf' 'papers/barry-hall-wayne-vortex-instability/paper.tex' 'papers/barry-hall-wayne-vortex-instability/original.zip' 'papers/barry-hall-wayne-vortex-instability/verify.py'
+          fi

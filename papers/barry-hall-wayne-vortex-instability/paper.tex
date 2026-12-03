@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Non-Existence of Local Maxima and Opposite-Sign Linear Instability in the $(1+N)$-Vortex Problem}
+\author{Formalized Research Project on Open Problems in Mathematical Fluid Mechanics}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open hypothesis of Barry, Hall, and Wayne (\emph{J.\ Nonlinear Sci.}~22, 2012; \texttt{arXiv:1012.1002}) asserting that, for $N \ge 4$, the planar $(1+N)$-vortex problem admits no linearly stable relative equilibria when the $N$ weak vortices have equal circulation of opposite sign to the dominant central vortex. By Theorem~2 of Barry, Hall, and Wayne, a nondegenerate critical point $\phi$ of the limiting angular potential
+\[
+  V(\theta) = -\sum_{1 \le i < j \le N} \left(\cos(\theta_i - \theta_j) + \frac{1}{2}\log\bigl(2 - 2\cos(\theta_i - \theta_j)\bigr)\right)
+\]
+continues to a linearly stable relative equilibrium for small $\varepsilon < 0$ if and only if $\phi$ is a local maximum of $V$. We prove a universal, purely algebraic lower bound on the Hessian trace of the generalized weighted potential $V_\mu(\theta)$ of Barry and Hoyer-Leitzel (\emph{SIAM J.\ Appl.\ Dyn.\ Syst.}~15, 2016) for arbitrary positive circulation weights $\mu_1,\dots,\mu_N > 0$:
+\[
+  \operatorname{tr}\bigl(V_{\mu,\theta\theta}(\theta)\bigr)
+  \ge S_\mu - M_2 + \frac{(M_1^2 - M_2)^2}{2(M_1^2 - S_\mu)}
+  \ge \frac{M_1^4 - 4 M_1^2 M_2 + M_2^2}{2 M_1^2}
+  = \frac{M_2}{2 N_{\mathrm{eff}}}\bigl(N_{\mathrm{eff}}^2 - 4 N_{\mathrm{eff}} + 1\bigr),
+\]
+where $M_1 = \sum_i \mu_i$, $M_2 = \sum_i \mu_i^2$, $N_{\mathrm{eff}} = M_1^2 / M_2$, and $S_\mu = \bigl\|\sum_i \mu_i e^{i\theta_i}\bigr\|^2$. Whenever $N_{\mathrm{eff}} > 2 + \sqrt{3} \approx 3.732$---in particular for all $N \ge 4$ in the equal-circulation problem ($N_{\mathrm{eff}} = N$)---the Hessian trace is strictly positive at \emph{every} non-collision configuration, yielding an explicit single-vortex perturbation $e_k$ with $\partial_{\theta_k}^2 V_\mu(\theta) > 0$ and a rotation-orthogonal vector $w_k = e_k - \frac{1}{N}\mathbf{1}$ with strictly positive Rayleigh quotient. Consequently, $V_\mu$ admits no local maximum (not even a degenerate weak local maximum), and for all $N \ge 4$ no nondegenerate opposite-sign relative equilibrium of the equal-circulation $(1+N)$-vortex problem is linearly stable. We also establish the sharp equal-weight lower bound $\operatorname{tr}(V_{\theta\theta}(\theta)) \ge N(N^2 - 13)/12$ with equality if and only if $\theta$ is a regular $N$-gon, and verify sharpness of the threshold $N \ge 4$ via exact negative-semidefiniteness for $N=2$ and $N=3$. The algebraic core (Theorem~1, Corollary~1, and Theorem~3) is formally machine-checked in pure Lean~4.36.0 with zero external dependencies, zero custom axioms, and zero \texttt{sorry}.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Consider $N+1$ point vortices at positions $q_0, q_1, \dots, q_N \in \mathbb{R}^2$ evolving under the planar Kirchhoff--Helmholtz equations
+\[
+  \dot{q}_j = \sum_{\substack{i=0 \\ i \ne j}}^{N} \Gamma_i \frac{(q_j - q_i)^\perp}{|q_j - q_i|^2}, \qquad (x,y)^\perp = (-y,x),
+\]
+with one dominant vortex $\Gamma_0 = 1$ and $N$ weak vortices $\Gamma_j = \varepsilon \mu_j$ ($j=1,\dots,N$), where $\mu_j > 0$ and $\varepsilon \to 0$. In the equal-circulation case $\mu_1 = \dots = \mu_N = 1$, Barry, Hall, and Wayne~\cite{BHW2012} showed that any sequence of relative equilibria (bounded away from collisions) rotating with frequency $\omega = 1$ about the center of vorticity converges as $\varepsilon \to 0$ to $q_0 = 0$ and $q_j = e^{i\theta_j} \in S^1$, where $\theta = (\theta_1,\dots,\theta_N)$ is a critical point of the limiting angular potential
+\begin{equation}\label{eq:V-equal}
+  V(\theta) = -\sum_{1 \le i < j \le N} \left(\cos(\theta_i - \theta_j) + \frac{1}{2}\log\bigl(2 - 2\cos(\theta_i - \theta_j)\bigr)\right)
+\end{equation}
+defined on the collision-free configuration space
+\[
+  \mathcal{C}_N = \bigl\{\theta = (\theta_1,\dots,\theta_N) \in (\mathbb{R}/2\pi\mathbb{Z})^N : \theta_i \ne \theta_j \text{ for all } i \ne j\bigr\}.
+\]
+More generally, for positive relative weights $\mu = (\mu_1,\dots,\mu_N) \in \mathbb{R}_{>0}^N$, Barry and Hoyer-Leitzel~\cite{BHL2016} showed that limiting relative equilibria are critical points of the weighted potential
+\begin{equation}\label{eq:V-weighted}
+  V_\mu(\theta) = -\sum_{1 \le i < j \le N} \mu_i \mu_j \left(\cos(\theta_i - \theta_j) + \frac{1}{2}\log\bigl(2 - 2\cos(\theta_i - \theta_j)\bigr)\right).
+\end{equation}
+By rotational invariance, the Hessian matrix $H_\mu(\theta) := V_{\mu,\theta\theta}(\theta)$ always contains $\mathbf{1} = (1,\dots,1)^T$ in its kernel. A critical point $\phi \in \mathcal{C}_N$ is called \emph{nondegenerate} if $\ker H_\mu(\phi) = \operatorname{span}\{\mathbf{1}\}$. By Theorem~2 of Barry, Hall, and Wayne~\cite{BHW2012}, every nondegenerate critical point $\phi$ of $V$ continues to a family of relative equilibria for small $\varepsilon \ne 0$, and:
+\begin{itemize}
+  \item for $\varepsilon > 0$ (same-sign circulations), the family is linearly stable if and only if $\phi$ is a local minimum of $V$;
+  \item for $\varepsilon < 0$ (opposite-sign circulations), the family is linearly stable if and only if $\phi$ is a local maximum of $V$.
+\end{itemize}
+For $N=2$ and $N=3$, the regular $N$-gon is a nondegenerate local maximum of $V$ (Section~4 of~\cite{BHW2012}), so linearly stable opposite-sign relative equilibria exist. For $N \ge 4$, Barry, Hall, and Wayne proved that the regular $N$-gon is a nondegenerate saddle point (Theorem~3 of~\cite{BHW2012}) and numerically inspected three critical-point families up to $N \le 100$, leading them to state in their Abstract and Conclusions (Section~6 of~\cite{BHW2012}) the open hypothesis that for $N \ge 4$ \emph{no linearly stable relative equilibria exist when the weak and strong circulations have opposite signs}.
+
+In this paper we settle this hypothesis completely for all $N \ge 4$, and extend the non-existence of local maxima to all weighted configurations whose effective vortex number exceeds $2 + \sqrt{3}$.
+
+\begin{theorem}[Universal Weighted Hessian Trace Lower Bound]\label{thm:main}
+Let $N \ge 2$, let $\mu = (\mu_1,\dots,\mu_N) \in \mathbb{R}_{>0}^N$, and let $\theta \in \mathcal{C}_N$ with unit-circle points $z_i = (\cos\theta_i,\sin\theta_i) \in S^1$. Define
+\[
+  M_1 := \sum_{i=1}^N \mu_i, \qquad M_2 := \sum_{i=1}^N \mu_i^2, \qquad N_{\mathrm{eff}} := \frac{M_1^2}{M_2}, \qquad S_\mu(\theta) := \left\|\sum_{i=1}^N \mu_i z_i\right\|^2.
+\]
+Then $0 \le S_\mu(\theta) < M_1^2$ and the Hessian $H_\mu(\theta) = V_{\mu,\theta\theta}(\theta)$ satisfies
+\begin{equation}\label{eq:trace-bound}
+  \operatorname{tr}\bigl(H_\mu(\theta)\bigr)
+  = S_\mu(\theta) - M_2 + \sum_{\substack{i,j=1 \\ i \ne j}}^N \frac{\mu_i \mu_j}{\|z_i - z_j\|^2}
+  \ge S_\mu(\theta) - M_2 + \frac{(M_1^2 - M_2)^2}{2\bigl(M_1^2 - S_\mu(\theta)\bigr)}
+  \ge \frac{M_1^4 - 4 M_1^2 M_2 + M_2^2}{2 M_1^2}.
+\end{equation}
+In particular, whenever $N_{\mathrm{eff}} > 2 + \sqrt{3}$ (equivalently $M_1^4 - 4 M_1^2 M_2 + M_2^2 > 0$):
+\begin{enumerate}
+  \item $\operatorname{tr}(H_\mu(\theta)) > 0$ at every configuration $\theta \in \mathcal{C}_N$;
+  \item there exists an index $k \in \{1,\dots,N\}$ such that the single-vortex perturbation $e_k$ and the rotation-orthogonal vector $w_k := e_k - \frac{1}{N}\mathbf{1} \perp \mathbf{1}$ satisfy
+  \[
+    \frac{\partial^2 V_\mu}{\partial \theta_k^2}(\theta) = e_k^T H_\mu(\theta) e_k = w_k^T H_\mu(\theta) w_k \ge \frac{\operatorname{tr}(H_\mu(\theta))}{N} > 0,
+  \]
+  and the Rayleigh quotient satisfies
+  \[
+    \lambda_{\max}\bigl(H_\mu(\theta)\bigr) \ge \frac{w_k^T H_\mu(\theta) w_k}{\|w_k\|^2} = \frac{N}{N-1}\frac{\partial^2 V_\mu}{\partial \theta_k^2}(\theta) \ge \frac{\operatorname{tr}(H_\mu(\theta))}{N-1} > 0;
+  \]
+  \item $H_\mu(\theta)$ is never negative semidefinite, and $V_\mu$ has no local maximum (not even a degenerate weak local maximum) on $\mathcal{C}_N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Resolution of the Barry--Hall--Wayne 2012 Hypothesis]\label{cor:bhw}
+In the equal-circulation $(1+N)$-vortex problem ($\mu_1 = \dots = \mu_N = 1$, where $N_{\mathrm{eff}} = N$), for every $N \ge 4$ and every $\theta \in \mathcal{C}_N$:
+\[
+  \operatorname{tr}\bigl(V_{\theta\theta}(\theta)\bigr) \ge \frac{N^2 - 4N + 1}{2} \ge \frac{1}{2} > 0,
+  \qquad
+  \lambda_{\max}\bigl(V_{\theta\theta}(\theta)\bigr) \ge \frac{N^2 - 4N + 1}{2(N-1)} > 0.
+\]
+Consequently, $V$ admits no local maximum on $\mathcal{C}_N$ for any $N \ge 4$. Combined with Theorem~2 of Barry, Hall, and Wayne~\cite{BHW2012}, for every $N \ge 4$ and every nondegenerate critical point $\phi$ of $V$, the continued relative equilibrium $(\rho^\varepsilon,\phi^\varepsilon)$ with opposite-sign circulations ($\Gamma_0 = 1$, $\Gamma_j = \varepsilon < 0$ sufficiently small) is linearly unstable, with an unstable real eigenvalue satisfying
+\[
+  \operatorname{Re}(\lambda) \ge \sqrt{\frac{N^2 - 4N + 1}{N-1}\,|\varepsilon|} + o\bigl(\sqrt{|\varepsilon|}\bigr).
+\]
+\end{corollary}
+
+For equal weights, we further obtain the exact global minimum of the Hessian trace over $\mathcal{C}_N$, improving the asymptotic lower bound from $\Theta(N^2)$ to the sharp $\Theta(N^3)$ scaling:
+
+\begin{theorem}[Sharp Equal-Weight Trace Lower Bound]\label{thm:sharp-trace}
+For equal circulations ($\mu_1 = \dots = \mu_N = 1$) and every $N \ge 2$, every configuration $\theta \in \mathcal{C}_N$ satisfies
+\begin{equation}\label{eq:sharp-trace}
+  \operatorname{tr}\bigl(V_{\theta\theta}(\theta)\bigr) \ge \frac{N(N^2 - 13)}{12},
+\end{equation}
+with equality if and only if $\theta$ is a regular $N$-gon. In particular, for all $N \ge 4$,
+\[
+  \operatorname{tr}\bigl(V_{\theta\theta}(\theta)\bigr) \ge 1,
+  \qquad
+  \lambda_{\max}\bigl(V_{\theta\theta}(\theta)\bigr) \ge \frac{N(N^2 - 13)}{12(N-1)}.
+\]
+\end{theorem}
+
+Finally, the threshold $N \ge 4$ is sharp:
+
+\begin{theorem}[Sharpness for $N=2$ and $N=3$]\label{thm:sharpness}
+For equal circulations ($\mu_i = 1$):
+\begin{enumerate}
+  \item At $N=2$, the antipodal configuration $z_1 = (1,0)$, $z_2 = (-1,0)$ has $\operatorname{tr}(V_{\theta\theta}) = -\frac{3}{2}$ and quadratic form $v^T V_{\theta\theta} v = -\frac{3}{4}(v_1 - v_2)^2 \le 0$, vanishing if and only if $v_1 = v_2$.
+  \item At $N=3$, the equilateral triangle $z_1 = (1,0)$, $z_2 = (-\frac{1}{2}, \frac{\sqrt{3}}{2})$, $z_3 = (-\frac{1}{2}, -\frac{\sqrt{3}}{2})$ has $\operatorname{tr}(V_{\theta\theta}) = -1$ and quadratic form $v^T V_{\theta\theta} v = -\frac{1}{6}\bigl((v_1-v_2)^2 + (v_2-v_3)^2 + (v_3-v_1)^2\bigr) \le 0$, vanishing if and only if $v_1 = v_2 = v_3$.
+\end{enumerate}
+Hence both configurations are nondegenerate local maxima of $V$ (modulo rotation), yielding linearly stable opposite-sign relative equilibria for $N \in \{2,3\}$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:bhw}}
+
+Let $f(d) := -\cos d - \frac{1}{2}\log(2 - 2\cos d)$ for $d \in (0, 2\pi)$. Differentiating twice gives
+\[
+  f'(d) = \sin d - \frac{\sin d}{2(1-\cos d)},
+  \qquad
+  f''(d) = \cos d - \frac{\cos d(1-\cos d) - \sin^2 d}{2(1-\cos d)^2} = \cos d + \frac{1}{2(1-\cos d)},
+\]
+since $\cos d(1-\cos d) - \sin^2 d = \cos d - (\cos^2 d + \sin^2 d) = -(1-\cos d)$. Setting $z_i = (\cos\theta_i, \sin\theta_i) \in S^1$, we have $\cos(\theta_i - \theta_j) = \langle z_i, z_j \rangle$ and $2(1 - \cos(\theta_i - \theta_j)) = \|z_i - z_j\|^2 > 0$ for $i \ne j$. Thus the entries of $H_\mu(\theta) = V_{\mu,\theta\theta}(\theta)$ are
+\begin{equation}\label{eq:hess-entries}
+  (H_\mu)_{ij} = -\mu_i\mu_j \left(\langle z_i, z_j \rangle + \frac{1}{\|z_i - z_j\|^2}\right) \quad (i \ne j),
+  \qquad
+  (H_\mu)_{ii} = -\sum_{j \ne i} (H_\mu)_{ij}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Summing the diagonal entries in~\eqref{eq:hess-entries} gives
+\begin{equation}\label{eq:tr-expand}
+  \operatorname{tr}\bigl(H_\mu(\theta)\bigr)
+  = \sum_{i \ne j} \mu_i \mu_j \langle z_i, z_j \rangle + \sum_{i \ne j} \frac{\mu_i \mu_j}{\|z_i - z_j\|^2}.
+\end{equation}
+Since $\|z_i\|^2 = 1$, expanding the weighted centroid squared norm yields
+\begin{equation}\label{eq:S-expand}
+  S_\mu(\theta) = \left\|\sum_{i=1}^N \mu_i z_i\right\|^2 = \sum_{i,j=1}^N \mu_i\mu_j \langle z_i, z_j \rangle = M_2 + \sum_{i \ne j} \mu_i\mu_j \langle z_i, z_j \rangle,
+\end{equation}
+which immediately establishes the exact identity in~\eqref{eq:trace-bound}:
+\[
+  \operatorname{tr}\bigl(H_\mu(\theta)\bigr) = S_\mu(\theta) - M_2 + \sum_{i \ne j} \frac{\mu_i \mu_j}{\|z_i - z_j\|^2}.
+\]
+Next, we compute the weighted sum of squared chord lengths using $\|z_i - z_j\|^2 = 2 - 2\langle z_i, z_j \rangle$:
+\begin{align}
+  \sum_{i \ne j} \mu_i \mu_j \|z_i - z_j\|^2
+  &= 2 \sum_{i \ne j} \mu_i \mu_j - 2 \sum_{i \ne j} \mu_i \mu_j \langle z_i, z_j \rangle \nonumber\\
+  &= 2(M_1^2 - M_2) - 2\bigl(S_\mu(\theta) - M_2\bigr) = 2\bigl(M_1^2 - S_\mu(\theta)\bigr). \label{eq:chord-sum}
+\end{align}
+Because $N \ge 2$, $\mu_i > 0$, and $z_i \ne z_j$ for $i \ne j$, every summand on the left-hand side of~\eqref{eq:chord-sum} is strictly positive, so $M_1^2 - S_\mu(\theta) > 0$.
+
+Now apply the weighted Cauchy--Schwarz (arithmetic--harmonic mean) inequality to the positive weights $W_{ij} = \mu_i\mu_j$ and positive distances $D_{ij} = \|z_i - z_j\|^2$ over all ordered pairs $(i,j)$ with $i \ne j$:
+\[
+  0 \le \sum_{i \ne j} \sum_{p \ne q} W_{ij} W_{pq} \frac{(D_{ij} - D_{pq})^2}{D_{ij} D_{pq}}
+  = 2\left(\sum_{i \ne j} W_{ij} D_{ij}\right)\left(\sum_{i \ne j} \frac{W_{ij}}{D_{ij}}\right) - 2\left(\sum_{i \ne j} W_{ij}\right)^2.
+\]
+Using~\eqref{eq:chord-sum} and $\sum_{i \ne j} W_{ij} = M_1^2 - M_2$, we obtain
+\[
+  \sum_{i \ne j} \frac{\mu_i \mu_j}{\|z_i - z_j\|^2}
+  \ge \frac{(M_1^2 - M_2)^2}{2\bigl(M_1^2 - S_\mu(\theta)\bigr)}.
+\]
+Substituting this into~\eqref{eq:tr-expand}--\eqref{eq:S-expand} gives the first inequality in~\eqref{eq:trace-bound}. Since $S_\mu(\theta) \ge 0$ and $0 < M_1^2 - S_\mu(\theta) \le M_1^2$, both $S_\mu(\theta) \ge 0$ and $\frac{(M_1^2 - M_2)^2}{2(M_1^2 - S_\mu(\theta))} \ge \frac{(M_1^2 - M_2)^2}{2 M_1^2}$ hold, yielding
+\[
+  \operatorname{tr}\bigl(H_\mu(\theta)\bigr)
+  \ge \frac{(M_1^2 - M_2)^2}{2 M_1^2} - M_2
+  = \frac{M_1^4 - 4 M_1^2 M_2 + M_2^2}{2 M_1^2}
+  = \frac{M_2}{2 N_{\mathrm{eff}}}\bigl(N_{\mathrm{eff}}^2 - 4 N_{\mathrm{eff}} + 1\bigr).
+\]
+Since $N_{\mathrm{eff}} = M_1^2 / M_2 \ge 1$ (indeed $N_{\mathrm{eff}} > 1$ for $N \ge 2$) and the roots of $t^2 - 4t + 1 = 0$ are $2 \pm \sqrt{3}$, the numerator is strictly positive whenever $N_{\mathrm{eff}} > 2 + \sqrt{3}$. This proves~(1).
+
+For~(2), since $\sum_{i=1}^N (H_\mu)_{ii} = \operatorname{tr}(H_\mu(\theta)) > 0$, by the pigeonhole principle there exists $k \in \{1,\dots,N\}$ such that
+\[
+  \frac{\partial^2 V_\mu}{\partial \theta_k^2}(\theta) = (H_\mu)_{kk} = e_k^T H_\mu(\theta) e_k \ge \frac{\operatorname{tr}(H_\mu(\theta))}{N} > 0.
+\]
+From~\eqref{eq:hess-entries}, the quadratic form of $H_\mu(\theta)$ satisfies the pairwise-difference identity
+\[
+  v^T H_\mu(\theta) v = \frac{1}{2} \sum_{i \ne j} \mu_i\mu_j \left(\langle z_i, z_j \rangle + \frac{1}{\|z_i - z_j\|^2}\right) (v_i - v_j)^2,
+\]
+so shifting $v$ by any constant multiple of $\mathbf{1}$ leaves $v^T H_\mu(\theta) v$ unchanged. In particular, $w_k := e_k - \frac{1}{N}\mathbf{1}$ satisfies $\langle w_k, \mathbf{1} \rangle = 0$, $\|w_k\|^2 = \frac{N-1}{N}$, and $w_k^T H_\mu(\theta) w_k = e_k^T H_\mu(\theta) e_k = (H_\mu)_{kk}$. By the Rayleigh--Ritz variational principle for the symmetric matrix $H_\mu(\theta)$,
+\[
+  \lambda_{\max}\bigl(H_\mu(\theta)\bigr) \ge \frac{w_k^T H_\mu(\theta) w_k}{\|w_k\|^2} = \frac{N}{N-1}(H_\mu)_{kk} \ge \frac{\operatorname{tr}(H_\mu(\theta))}{N-1} > 0.
+\]
+
+For~(3), $e_k^T H_\mu(\theta) e_k > 0$ immediately implies that $H_\mu(\theta)$ is not negative semidefinite. Moreover, at any critical point $\theta \in \mathcal{C}_N$ of $V_\mu$, the smooth univariate slice $g(t) := V_\mu(\theta + t e_k)$ is $C^\infty$ in a neighborhood of $t = 0$ with $g'(0) = \partial_{\theta_k} V_\mu(\theta) = 0$ and $g''(0) = \partial_{\theta_k}^2 V_\mu(\theta) > 0$. By Taylor's theorem, $g(t) = g(0) + \frac{1}{2} g''(0) t^2 + o(t^2) > g(0)$ for all sufficiently small $t \ne 0$, proving that $\theta$ is not a local maximum of $V_\mu$ (even in the weak, possibly degenerate sense).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bhw}]
+When $\mu_1 = \dots = \mu_N = 1$, we have $M_1 = M_2 = N$ and $N_{\mathrm{eff}} = N$. For $N \ge 4$, writing $N = m + 4$ ($m \ge 0$) gives $N^2 - 4N + 1 = m^2 + 4m + 1 \ge 1 > 0$, so Theorem~\ref{thm:main} yields
+\[
+  \operatorname{tr}\bigl(V_{\theta\theta}(\theta)\bigr) \ge \frac{N^2 - 4N + 1}{2} \ge \frac{1}{2} > 0,
+  \qquad
+  \lambda_{\max}\bigl(V_{\theta\theta}(\theta)\bigr) \ge \frac{N^2 - 4N + 1}{2(N-1)} > 0.
+\]
+Thus $V$ has no local maximum on $\mathcal{C}_N$. Let $\phi \in \mathcal{C}_N$ be any nondegenerate critical point of $V$ and $(\rho^\varepsilon,\phi^\varepsilon)$ its continuation for $\varepsilon < 0$ small. By the proof of Theorem~2 in~\cite{BHW2012} (Eqs.~(32)--(33)), the $2N-2$ nonzero eigenvalues $\lambda(\varepsilon)$ of the reduced linearization matrix $M(\varepsilon)$ satisfy $\lambda(\varepsilon) = \sqrt{\varepsilon}\,\gamma(\varepsilon)$ with $\lim_{\varepsilon \to 0} \gamma(\varepsilon)^2 = -2\zeta$, where $\zeta$ ranges over the $N-1$ nonzero eigenvalues of $V_{\theta\theta}(\phi)$. Taking $\zeta = \lambda_{\max}(V_{\theta\theta}(\phi)) > 0$ and $\varepsilon < 0$ gives $\lambda(\varepsilon)^2 = 2|\varepsilon|\zeta + o(|\varepsilon|) > 0$, so $M(\varepsilon)$ has a real positive eigenvalue with $\operatorname{Re}(\lambda) = \sqrt{2|\varepsilon|\lambda_{\max}(V_{\theta\theta}(\phi))} + o(\sqrt{|\varepsilon|}) \ge \sqrt{\frac{N^2-4N+1}{N-1}|\varepsilon|} + o(\sqrt{|\varepsilon|})$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:sharp-trace} (Sharp Equal-Weight Trace Bound)}
+
+We first record the classical trigonometric sum identity with a self-contained elementary proof.
+
+\begin{lemma}\label{lem:csc-sum}
+For every integer $N \ge 2$,
+\[
+  \sum_{k=1}^{N-1} \frac{1}{\sin^2(\pi k / N)} = \frac{N^2 - 1}{3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider the degree-$(N-1)$ real polynomial
+\[
+  P(x) := \frac{(x+i)^N - (x-i)^N}{2i} = \sum_{r=0}^{\lfloor (N-1)/2 \rfloor} (-1)^r \binom{N}{2r+1} x^{N-1-2r}.
+\]
+For $x = \cot\alpha$ ($\alpha \in (0,\pi)$), we have $x \pm i = \frac{e^{\pm i\alpha}}{\sin\alpha}$, so $P(\cot\alpha) = \frac{\sin(N\alpha)}{\sin^N\alpha}$. Hence the $N-1$ distinct numbers $x_k = \cot(\pi k / N)$ ($k = 1,\dots,N-1$) are precisely the roots of $P$. By Vieta's formulas,
+\[
+  \sum_{k=1}^{N-1} x_k = 0,
+  \qquad
+  \sum_{1 \le j < k \le N-1} x_j x_k = -\frac{\binom{N}{3}}{\binom{N}{1}} = -\frac{(N-1)(N-2)}{6}.
+\]
+Therefore $\sum_{k=1}^{N-1} \cot^2(\pi k / N) = \bigl(\sum x_k\bigr)^2 - 2\sum_{j<k} x_j x_k = \frac{(N-1)(N-2)}{3}$, and adding $\sum_{k=1}^{N-1} 1 = N-1$ gives
+\[
+  \sum_{k=1}^{N-1} \frac{1}{\sin^2(\pi k / N)} = \sum_{k=1}^{N-1}\Bigl(1 + \cot^2\frac{\pi k}{N}\Bigr) = (N-1) + \frac{(N-1)(N-2)}{3} = \frac{N^2 - 1}{3}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp-trace}]
+Relabeling the vortices in cyclic order along $S^1$, we may represent $\theta \in \mathcal{C}_N$ by angles $0 \le \theta_1 < \theta_2 < \dots < \theta_N < 2\pi$, extended periodically by $\theta_{i+N} := \theta_i + 2\pi$. For each step $k \in \{1,\dots,N-1\}$ and index $i \in \{1,\dots,N\}$, define the $k$-th cyclic angular gap $\Delta_i^{(k)} := \theta_{i+k} - \theta_i \in (0, 2\pi)$. Then
+\[
+  \sum_{i=1}^N \Delta_i^{(k)} = \sum_{i=1}^N (\theta_{i+k} - \theta_i) = 2\pi k,
+\]
+and the pairwise inverse squared chord sum decomposes as
+\[
+  \sum_{i \ne j} \frac{1}{\|z_i - z_j\|^2}
+  = \sum_{k=1}^{N-1} \sum_{i=1}^N \psi\bigl(\Delta_i^{(k)}\bigr),
+  \qquad
+  \psi(x) := \frac{1}{2(1 - \cos x)} = \frac{1}{4\sin^2(x/2)}.
+\]
+On $(0, 2\pi)$, $\psi$ is smooth and strictly convex:
+\[
+  \psi'(x) = -\frac{\sin x}{2(1-\cos x)^2},
+  \qquad
+  \psi''(x) = \frac{2\sin^2 x - \cos x(1-\cos x)}{2(1-\cos x)^3}
+            = \frac{2 + \cos x}{2(1-\cos x)^2} > 0.
+\]
+Applying Jensen's inequality to each inner sum over $i = 1,\dots,N$ gives
+\[
+  \sum_{i=1}^N \psi\bigl(\Delta_i^{(k)}\bigr)
+  \ge N\,\psi\!\left(\frac{2\pi k}{N}\right)
+  = \frac{N}{4\sin^2(\pi k / N)}.
+\]
+Summing over $k = 1,\dots,N-1$ and applying Lemma~\ref{lem:csc-sum} yields
+\[
+  \sum_{i \ne j} \frac{1}{\|z_i - z_j\|^2}
+  \ge \frac{N}{4} \sum_{k=1}^{N-1} \frac{1}{\sin^2(\pi k / N)}
+  = \frac{N(N^2 - 1)}{12}.
+\]
+Combining this with the exact trace identity $\operatorname{tr}(V_{\theta\theta}(\theta)) = S(\theta) - N + \sum_{i \ne j} \|z_i - z_j\|^{-2}$ and $S(\theta) \ge 0$, we obtain
+\[
+  \operatorname{tr}\bigl(V_{\theta\theta}(\theta)\bigr) \ge -N + \frac{N(N^2 - 1)}{12} = \frac{N(N^2 - 13)}{12}.
+\]
+Because $\psi$ is strictly convex on $(0, 2\pi)$, equality in the $k=1$ Jensen inequality holds if and only if $\Delta_1^{(1)} = \dots = \Delta_N^{(1)} = 2\pi / N$, i.e., if and only if $\theta$ is a regular $N$-gon (for which $S(\theta) = 0$ and equality holds for every $k$ simultaneously).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:sharpness} (Sharpness at $N=2$ and $N=3$)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}]
+For $N=2$ with $z_1 = (1,0)$ and $z_2 = (-1,0)$, we have $\langle z_1, z_2 \rangle = -1$ and $\|z_1 - z_2\|^2 = 4$, so the pairwise kernel is $K_{12} = -1 + \frac{1}{4} = -\frac{3}{4}$. Hence $\operatorname{tr}(V_{\theta\theta}) = 2 K_{12} = -\frac{3}{2}$ and
+\[
+  v^T V_{\theta\theta} v = \frac{1}{2}\bigl(K_{12}(v_1-v_2)^2 + K_{21}(v_2-v_1)^2\bigr) = -\frac{3}{4}(v_1 - v_2)^2 \le 0,
+\]
+with equality if and only if $v_1 = v_2$.
+
+For $N=3$ with $z_1 = (1,0)$, $z_2 = (-\frac{1}{2}, \frac{\sqrt{3}}{2})$, $z_3 = (-\frac{1}{2}, -\frac{\sqrt{3}}{2})$, every distinct pair satisfies $\langle z_i, z_j \rangle = -\frac{1}{2}$ and $\|z_i - z_j\|^2 = 3$, giving $K_{ij} = -\frac{1}{2} + \frac{1}{3} = -\frac{1}{6}$. Therefore $\operatorname{tr}(V_{\theta\theta}) = 6(-\frac{1}{6}) = -1$ and
+\[
+  v^T V_{\theta\theta} v = -\frac{1}{6}\Bigl((v_1-v_2)^2 + (v_2-v_3)^2 + (v_3-v_1)^2\Bigr) \le 0,
+\]
+which vanishes if and only if $v_1 = v_2 = v_3$.
+\end{proof}
+
+\section{Formal Verification in Pure Lean~4.36.0 and Independent Python Audit}
+
+The algebraic core of this paper---Theorem~\ref{thm:main}, Corollary~\ref{cor:bhw}, and Theorem~\ref{thm:sharpness}---has been completely formalized from first principles in pure Lean~4.36.0 (\texttt{lean\_bhw/}) with \emph{zero} Mathlib imports, \emph{zero} custom axioms, \emph{zero} \texttt{sorry}, and \emph{zero} \texttt{native\_decide}, working over an arbitrary abstract \texttt{OrderedField F}:
+\begin{itemize}
+  \item \texttt{BarryHallWayne/OrderedField.lean}: Axiom-free \texttt{OrderedField} abstraction.
+  \item \texttt{BarryHallWayne/FinSum.lean}: Finite sums over \texttt{Fin n}, pigeonhole principle (\texttt{exists\_ge\_avg}), and the square-root-free weighted Cauchy--Schwarz inequality (\texttt{weighted\_am\_hm\_2d}).
+  \item \texttt{BarryHallWayne/VortexHessian.lean}: Unit-circle configurations, positive circulation weights, exact Hessian $H_\mu$, quadratic form pairwise-difference identity (\texttt{two\_mul\_quadForm\_eq}), rotational shift invariance (\texttt{quadForm\_shift}), trace identity (\texttt{hessTrace\_eq}), and chord-sum identity (\texttt{chordSum\_eq}).
+  \item \texttt{BarryHallWayne/MainTheorem.lean}: Formal proofs of Theorem~\ref{thm:main} (\texttt{weighted\_trace\_lower\_bound\_with\_S}, \texttt{weighted\_trace\_lower\_bound}, \texttt{weighted\_trace\_pos}, \texttt{weighted\_exists\_pos\_perturbation}) and Corollary~\ref{cor:bhw} (\texttt{equal\_weight\_trace\_lower\_bound}, \texttt{equal\_weight\_not\_neg\_semidefinite}).
+  \item \texttt{BarryHallWayne/Sharpness.lean}: Formal proofs of Theorem~\ref{thm:sharpness} (\texttt{sharpness\_N2}, \texttt{sharpness\_N3}).
+\end{itemize}
+Running \texttt{lake build} completes all 14/14 jobs with zero errors and zero warnings; \texttt{\#print axioms} confirms that every theorem depends solely on Lean's standard core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+In addition, the standalone zero-dependency Python~3 script \texttt{verify.py} independently verifies all exact rational identities (via \texttt{fractions.Fraction} on rational Pythagorean unit-circle points for $N = 2,\dots,12$), sharpness at $N=2,3$, Lemma~\ref{lem:csc-sum} and Theorem~\ref{thm:sharp-trace} across $N = 2,\dots,50$ and over 4,400 random/clustered configurations, the weighted threshold $N_{\mathrm{eff}} > 2 + \sqrt{3}$ on nearly 2,000 unequal-weight configurations, and direct 1D single-vortex perturbations $V(\theta + t e_k) > V(\theta)$ for $N = 4,\dots,8$.
+
+\begin{thebibliography}{9}
+\bibitem{BHW2012}
+A.~M.~Barry, G.~R.~Hall, and C.~E.~Wayne,
+\emph{Relative equilibria of the $(1+N)$-vortex problem},
+Journal of Nonlinear Science \textbf{22} (2012), 63--83;
+preprint \texttt{arXiv:1012.1002v1}, \url{https://arxiv.org/abs/1012.1002}.
+
+\bibitem{BHL2016}
+A.~M.~Barry and A.~Hoyer-Leitzel,
+\emph{Existence, stability, and symmetry of relative equilibria with a dominant vortex},
+SIAM Journal on Applied Dynamical Systems \textbf{15}(4) (2016), 1783--1805;
+preprint \texttt{arXiv:1508.07520}, \url{https://arxiv.org/abs/1508.07520}.
+\end{thebibliography}
+
+\end{document}

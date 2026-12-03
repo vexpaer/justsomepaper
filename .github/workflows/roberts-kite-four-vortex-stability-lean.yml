@@ -1,0 +1,57 @@
+name: roberts-kite-four-vortex-stability Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/roberts-kite-four-vortex-stability/**'
+      - '.github/workflows/roberts-kite-four-vortex-stability-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract original Lean sources
+        run: unzip -q 'papers/roberts-kite-four-vortex-stability/original.zip' -d 'papers/roberts-kite-four-vortex-stability/extracted'
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit scoped theorems
+        working-directory: papers/roberts-kite-four-vortex-stability/extracted/lean_kite
+        run: |
+          set -euo pipefail
+          lake build
+          cat > /tmp/justsomepaper-audit.lean <<'EOF'
+          import KiteStability
+          #print axioms KiteStability.theorem_convex_C1_hopf_classification
+          #print axioms KiteStability.theorem_curve_and_poles
+          EOF
+          lake env lean /tmp/justsomepaper-audit.lean | tee audit.log
+          grep -F 'KiteStability.theorem_convex_C1_hopf_classification' audit.log
+          grep -F 'KiteStability.theorem_curve_and_poles' audit.log
+          if grep -Eq 'sorryAx|nativeDecide|Lean.ofReduceBool' audit.log; then exit 1; fi
+      - name: Python reproduction
+        run: python3 'papers/roberts-kite-four-vortex-stability/verify.py'
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish scoped release after CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'roberts-kite-four-vortex-stability-v0.1.0' >/dev/null 2>&1; then
+            gh release create 'roberts-kite-four-vortex-stability-v0.1.0' --target "$GITHUB_SHA" --title 'Roberts four-vortex symmetric kite stability (2018) v0.1.0' --notes 'Partial research and partial formalization; see README for limitations.' 'papers/roberts-kite-four-vortex-stability/paper.pdf' 'papers/roberts-kite-four-vortex-stability/paper.tex' 'papers/roberts-kite-four-vortex-stability/original.zip' 'papers/roberts-kite-four-vortex-stability/verify.py'
+          fi

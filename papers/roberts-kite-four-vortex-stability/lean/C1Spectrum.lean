@@ -64,7 +64,7 @@ def hopfHiQ : ℚ := 1233772654309/1000000000000
 def hopfKLo : Box := ⟨189680380752896925510/10^20,189680380752896925511/10^20⟩
 def hopfKHi : Box := ⟨189680380753709064404/10^20,189680380753709064405/10^20⟩
 
-private theorem root_in_box {l k : ℝ} {K : Box}
+theorem c1_root_in_box {l k : ℝ} {K : Box}
     (hl : l ∈ c1L) (hk : k ∈ c1K) (hf : kiteCurve k l = 0)
     (hlo : (K.lo : ℝ) ∈ c1K) (hhi : (K.hi : ℝ) ∈ c1K)
     (hs₁ : 0 < kiteCurve K.lo l) (hs₂ : kiteCurve K.hi l < 0) :
@@ -112,7 +112,7 @@ set_option maxHeartbeats 2000000 in
 theorem c1_hopf_discriminant_left {k : ℝ} (hk : k ∈ c1K)
     (hf : kiteCurve k hopfLoQ = 0) : 0 < c1ReducedDiscriminant k hopfLoQ := by
   have hbox : hopfKLo.contains k := by
-    refine root_in_box (by norm_num [hopfLoQ, c1L, Set.mem_Icc]) hk hf ?_ ?_ ?_ ?_ <;>
+    refine c1_root_in_box (by norm_num [hopfLoQ, c1L, Set.mem_Icc]) hk hf ?_ ?_ ?_ ?_ <;>
       norm_num [hopfKLo, hopfLoQ, c1K, Set.mem_Icc, kiteCurve]
   exact certPos_sound hbox (Box.point_sound hopfLoQ) (by decide +kernel)
 
@@ -121,7 +121,7 @@ set_option maxHeartbeats 2000000 in
 theorem c1_hopf_discriminant_right {k : ℝ} (hk : k ∈ c1K)
     (hf : kiteCurve k hopfHiQ = 0) : c1ReducedDiscriminant k hopfHiQ < 0 := by
   have hbox : hopfKHi.contains k := by
-    refine root_in_box (by norm_num [hopfHiQ, c1L, Set.mem_Icc]) hk hf ?_ ?_ ?_ ?_ <;>
+    refine c1_root_in_box (by norm_num [hopfHiQ, c1L, Set.mem_Icc]) hk hf ?_ ?_ ?_ ?_ <;>
       norm_num [hopfKHi, hopfHiQ, c1K, Set.mem_Icc, kiteCurve]
   exact certNeg_sound hbox (Box.point_sound hopfHiQ) (by decide +kernel)
 
@@ -196,10 +196,10 @@ theorem c1_hopf_discriminant_zero :
         (hg x hx).2 (hg y hy).2).le
     · exact le_rfl
   have hL : hopfKLo.contains (g hopfLoQ) := by
-    refine root_in_box hA (hg _ hA).1 (hg _ hA).2 ?_ ?_ ?_ ?_ <;>
+    refine c1_root_in_box hA (hg _ hA).1 (hg _ hA).2 ?_ ?_ ?_ ?_ <;>
       norm_num [hopfKLo, hopfLoQ, c1K, Set.mem_Icc, kiteCurve]
   have hR : hopfKHi.contains (g hopfHiQ) := by
-    refine root_in_box hB (hg _ hB).1 (hg _ hB).2 ?_ ?_ ?_ ?_ <;>
+    refine c1_root_in_box hB (hg _ hB).1 (hg _ hB).2 ?_ ?_ ?_ ?_ <;>
       norm_num [hopfKHi, hopfHiQ, c1K, Set.mem_Icc, kiteCurve]
   have hmaps : MapsTo (fun l => (g l, l)) W (hopfWindowK.realSet ×ˢ hopfWindowL.realSet) := by
     intro l hl

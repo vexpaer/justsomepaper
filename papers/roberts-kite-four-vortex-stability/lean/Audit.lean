@@ -1,6 +1,8 @@
 import KiteDynamics
 import C1Curve
 import C1Spectrum
+import C1Secant
+import VortexDerivative
 
 #print axioms KiteDynamics.linearImpulse_conserved_at
 #print axioms KiteDynamics.angularImpulse_conserved_at
@@ -30,3 +32,10 @@ import C1Spectrum
 #print axioms KiteDynamics.c1_hopf_discriminant_right
 #print axioms KiteDynamics.c1_continuous_kite_branch
 #print axioms KiteDynamics.c1_hopf_discriminant_zero
+#print axioms KiteDynamics.C1Intervals.Expr.encloseSecant_sound
+#print axioms KiteDynamics.c1RootSlope_sound
+#print axioms KiteDynamics.c1SecantNegative_sound
+#print axioms KiteDynamics.c1_hopf_discriminant_decreases_in_box
+#print axioms KiteDynamics.c1_hopf_discriminant_unique_in_bracket
+#print axioms KiteDynamics.affine_pair_hasDerivAt
+#print axioms KiteDynamics.affine_velocity_hasDerivAt

@@ -1,5 +1,5 @@
 name = "KiteDynamics"
-defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum"]
+defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative"]
 
 [[lean_lib]]
 name = "KiteDynamics"
@@ -17,3 +17,9 @@ name = "C1Intervals"
 
 [[lean_lib]]
 name = "C1Spectrum"
+
+[[lean_lib]]
+name = "C1Secant"
+
+[[lean_lib]]
+name = "VortexDerivative"

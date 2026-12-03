@@ -1,0 +1,41 @@
+# O.W.L. Research Rating System — v1.2
+
+Internal research-value grading inspired by Hogwarts examination letters, not an external award, certification, or assessment of authors. Effective 2026-12-04. Absolute criteria; no target grade counts, no percentile quotas.
+
+## Grade thresholds and gates
+
+| Grade | Total | Meaning | Additional eligibility |
+| --- | ---: | --- | --- |
+| O | 90–100 | Internationally significant breakthrough | Resolves an internationally recognized important mathematical problem or achieves comparable theoretical impact |
+| E | 75–89 | Important resolution or major advance | Difficulty >= 17/25, originality >= 17/25, importance >= 12/20; substantial original contribution |
+| A | 65–74 | High-value original research | Difficulty >= 12/25, originality >= 12/25, importance >= 8/20 |
+| P | 45–64 | Substantive research contribution | Nontrivial contribution |
+| D | 25–44 | General original contribution | Meets collection standards |
+| T | 0–24 | Foundational or small-scale contribution | Meets collection standards |
+
+Choose the highest tier whose minimum score and eligibility gates are satisfied; failure of a higher gate downgrades the tier, even if the numerical total is above its ordinary range. A complete result can have any tier. Pending is an assessment status, not a grade.
+
+## Scoring rubric (100 points)
+
+| Dimension | Maximum | Anchors |
+| --- | ---: | --- |
+| Mathematical difficulty | 25 | 0–5 direct definitions/computation; 6–10 routine theorem application; 11–15 multiple nontrivial deductions; 16–20 specialist research obstacles; 21–23 multiple deep obstacles; 24–25 internationally exceptional difficulty |
+| Originality | 25 | 0–5 known result/rephrasing or routine formalization; 6–10 limited extension; 11–15 nontrivial new result; 16–20 complete open-problem resolution; 21–23 important class of open problems; 24–25 fundamental new result/theory |
+| Problem importance | 20 | 0–4 local result; 5–8 ordinary specialist problem; 9–12 substantive published or public research question; 13–16 important to a research direction; 17–19 significant across directions; 20 internationally central problem |
+| Theoretical reach | 15 | 0–3 isolated example; 4–6 limited generalization; 7–9 family of objects; 10–12 broadly reusable theory or tool; 13–15 applicability across fields |
+| History and research attention | 10 | 0–2 new or little independent attention; 3–4 documented public background; 5–6 multiple independent studies or sustained open history; 7–8 sustained research and repeated attempts; 9–10 major historical significance and sustained attention |
+| Methodological innovation | 5 | 0–1 standard technique; 2 nontrivial combination; 3 new technique/construction; 4 reusable new method; 5 widely applicable original proof framework |
+
+Do not infer difficulty from page count, lines of Lean, computation time or AI effort. Age alone does not establish importance. A problem's presence in a named catalog is insufficient for a high grade. Avoid double-counting novelty of a statement and novelty of its proof technique.
+
+## Scope, evidence and verification
+
+- Evaluate the strongest actually supported original contribution; credit prior results explicitly. A complete proof of a meaningful subproblem may receive a grade while the parent problem remains open. Conditional results are evaluated with their assumptions stated.
+- For independent formalizations, evaluate the new formalization's technical difficulty, novelty, importance, coverage/reusability, relevant history and methodology; never award credit for the already-known mathematical result as if newly proved. Formalization novelty is distinct from mathematical novelty.
+- Record proof completeness, mathematical priority, Lean priority, formal verification and external recognition independently. A green CI badge does not prove semantic coverage or priority. External acknowledgement, DOI and publication do not add points.
+- Each completed assessment records six integer component scores, total, gate checks, evidence links, justification and assessment date. Unknown components remain null until supported; do not fill them to match a desired grade. Label preliminary scope-based estimates provisional; if contribution cannot yet be assessed, use Pending. Unfinished proof attempts receive no finalized grade; supported partial results may be rated independently. Provisional priority is not certified global novelty.
+- Use fixed external comparison examples when available; document changes to the rubric and re-assess historical entries consistently. Re-assess after a substantive scope change, priority correction, proof gap or newly supported result. No grade quotas or inflation.
+
+## Maintenance
+
+`ratings.json` is the machine-readable initial inventory keyed by repository-relative project path. The root README O.W.L. column and independent formalization index should agree with it. The initial labels are preliminary estimates from project summaries and selected READMEs; null dimensions indicate that detailed scoring has not been performed. Preliminary totals, where present, are earlier estimates, not completed rubric assessments. Future assessors should replace them with evidence-based component scores rather than reverse-engineering a score to preserve a grade. Update the ratings when adding or revising projects; leave newly indexed projects Pending until assessable. Keep assessment history in Git and do not change proof or priority metadata merely to adjust a rating.

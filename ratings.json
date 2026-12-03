@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "policy_version": "1.2",
+  "assessment_date": "2026-12-04",
+  "assessment_note": "Initial scope-based provisional labels; no full independent audit or six-component assessment. No quota used.",
+  "weights": {
+    "difficulty": 25,
+    "originality": 25,
+    "importance": 20,
+    "reach": 15,
+    "history_attention": 10,
+    "method_innovation": 5
+  },
+  "counts": {
+    "O": 0,
+    "E": 1,
+    "A": 12,
+    "P": 49,
+    "D": 23,
+    "T": 6,
+    "Pending": 9
+  },
+  "projects": {
+    "papers/a37-carleman-siegel-convergence": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 72,
+      "dimensions": null,
+      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+    },
+    "papers/a41-pi-quadratic-lower-bound": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/additive-euclid-real": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/alanazi-parity-partitions-conjecture-10-3-part1": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/alanazi-parity-partitions-conjecture-10-3-part2": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/barry-hall-wayne-vortex-instability": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/barry-kevrekidis-collinear-vortices": {
+      "grade": "E",
+      "assessment": "provisional",
+      "preliminary_total": 75,
+      "dimensions": null,
+      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+    },
+    "papers/benakli-threshold-strong-dimension": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/blidia-bchromatic-conjecture44": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/bridge-torch-capacity": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/brualdi-cao-goldwasser-permutation-forcing-disproof": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/brunner-hanusa-zigzag-shellability": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/burger-secure-domination-stability": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/cao-mou-wang-well-dominated-strong-product": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/clow-kim-stacho-degenerate-disproof": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/diko-mazak-circulant-ecd": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/e17-antisymmetric-convergence": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/e24-lc3-graph-states": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/e27-nonlocal-magic-constant": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/e28-liu-low-yin-sre-disproof": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/e29-magic-purity-threshold": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/edge-mappings-p3": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/enumerative-chromatic-choosability": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/erdos-1110": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/erdos-879-uniform-elementary-bound": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/erh-non-cm-clipped-energy-gl-m-rigidity": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/erh-non-cm-coset-collapse-zero-exclusion": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/erh-non-cm-critical-line-distinct-zeros": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/erh-non-cm-obstructions-reductions": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/erh-off-line-artin-monomial-cones": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/f19": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/fischermann-umd": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/flatten-ppositions": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/forbidden-sum-complementary": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/francis-rajendraprasad-cartesian-domatic": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/gamma-ratio-boundary-convexity": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/ghalavand-ashrafi-dimitrov-2023-iag-irregularity-disproof": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/ghswme-global-hyperbolicity": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 73,
+      "dimensions": null,
+      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+    },
+    "papers/higher-order-fib-convolutions": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/howard-taylor-goldstein": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/ikhlef-eschouf-blidia-bplus-critical": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/kim-five-vortex-stability": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/klostermeyer-mynhardt-ecd-theta": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/klostermeyer-mynhardt-evc-cartesian": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/klostermeyer-mynhardt-evc-subgraph": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/langton-torus-3xn": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/m14-43-equality": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/m17-amoeba-upper-bound": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/maximal-hyperplane-stability": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/metallic-beatty-minimality": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/mo338730-helfgott-words-ranks": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/mo343351-cyclicality-index-3": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 73,
+      "dimensions": null,
+      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+    },
+    "papers/mo512552-normal-subgroup-density": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 71,
+      "dimensions": null,
+      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+    },
+    "papers/modularity-edit-distance": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/n21-povm-subspace-bounds": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/o11-glauber-pi-toom-time-crystal": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending."
+    },
+    "papers/o13-battery-entanglement-depth": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/odd-power-perm-max": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/oeis-a369425": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/oeis-a375948": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/oeis-a376586": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/oeis-a380179": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/oeis-a382837-constellations": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/oeis-a386970": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/oeis-a395454": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/oeis-a395523": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/partial-domination-vizing-disproof": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/pomaro-icosahedral-60-vortex": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/power-exponential-boundary-obstruction": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/powers-of-two-tiles-counting": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/q-commutator-parameter-counterexamples": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/rfcs-projective-systems": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 70,
+      "dimensions": null,
+      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+    },
+    "papers/roberts-kite-four-vortex-stability": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 74,
+      "dimensions": null,
+      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+    },
+    "papers/roy-hariharasubramanian-circulant-wordrep": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/samuel-joseph-upper-domatic": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/shahbaznejad-kazemi-pelayo-middle-power-dom": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/sparse-perfect-pebbling": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/sprugnoli-production-matrix": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/tree-proper-mean-index": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/valencia-porras-hypersimplex-dual-graph": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/vince-connected-partitions-conjecture3": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/volkmann-srk-domatic-disproof": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/volkmann-wsr3-trees": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/yanagi-trace-inequality-conjecture": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/you-shen-2013-conjecture-5-3-disproof": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "papers/zaker-bmonotone-grundy-bound": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+    },
+    "formalizations/akbari-well-indumatched-girth11": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/bartier-deterministic-zombies-pendant": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/celano-sieger-spiro-conjecture-6-4": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/f12-reversible-correlating": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/lucky-spots-parking-functions": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/mizzi-unstable-asymmetric-graph-cycles": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/oeis-a277220-log-balancedness": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/oeis-a326602": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/oeis-a371798": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/oeis-a379458": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/oeis-a383410": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/rivera-kth-roots-parity": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/txgraffiti-conjecture-1": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    },
+    "formalizations/vetrik-circulant-metric-dimension": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Initial estimate of the formalization contribution only, based on the formalizations index; prior mathematics is not credited as original."
+    }
+  }
+}

@@ -3,6 +3,7 @@ import C1Curve
 import C1Spectrum
 import C1Secant
 import VortexDerivative
+import VortexGauge
 import C1Global
 
 #print axioms KiteDynamics.linearImpulse_conserved_at
@@ -48,3 +49,10 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_physical_circulation_bracket
 #print axioms KiteDynamics.c1_discriminant_signs_on_window
 #print axioms KiteDynamics.c1_elliptic_frequencies_on_window
+#print axioms KiteDynamics.path_velocity_hasDerivAt
+#print axioms KiteDynamics.gauge_spin_unique
+#print axioms KiteDynamics.gauge_fixed_impulse_width_slope
+#print axioms KiteDynamics.gauge_velocity_hasDerivAt
+#print axioms KiteDynamics.gauge_fixed_width_path
+#print axioms KiteDynamics.c1_fixed_section_hasDerivAt
+#print axioms KiteDynamics.gauge_centered_angularImpulse

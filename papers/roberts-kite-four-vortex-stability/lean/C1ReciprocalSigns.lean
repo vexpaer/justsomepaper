@@ -119,6 +119,58 @@ private theorem reg_delta_eval (t l : ℝ) :
     reg.discriminant.eval t l = (c1RegularBlocks t l).discriminant := by
   simp [reg, C1MixedBlocks.discriminant, c1RegularBlocks, regularFromScalars, Expr.eval]
 
+/-- Two certified endpoint bounds enclose the entire monotone root chart. -/
+theorem root_bracket_sound {a b : ℚ} {L : Box}
+    (ha : (a : ℝ) ∈ Icc (0 : ℝ) (527/1000)) (hb : (b : ℝ) ∈ Icc (0 : ℝ) (527/1000))
+    {t l : ℝ} (ht : t ∈ Icc (a : ℝ) (b : ℝ)) (hl : 123/100 ≤ l)
+    (hroot : reciprocalCurve t l = 0)
+    (hr : (123/100 : ℚ) ≤ L.lo) (hr2 : L.lo ≤ L.hi)
+    (hn : certNeg curveE (Box.point b) (Box.point L.lo) = true)
+    (hp : certPos curveE (Box.point a) (Box.point L.hi) = true) : L.contains l := by
+  have hLcast : ((123/100 : ℚ) : ℝ) ≤ L.lo := by exact_mod_cast hr
+  have hL : (123/100 : ℝ) ≤ L.lo := by simpa only [Rat.cast_div,Rat.cast_ofNat] using hLcast
+  have hH : (123/100 : ℝ) ≤ L.hi := hL.trans (by exact_mod_cast hr2)
+  have hp' := certPos_sound (Box.point_sound a) (Box.point_sound L.hi) hp
+  have hn' := certNeg_sound (Box.point_sound b) (Box.point_sound L.lo) hn
+  rw [curveE_eval] at hp' hn'
+  obtain ⟨x,⟨hx,hxa⟩,_⟩ := reciprocalCurve_existsUnique ha.1 ha.2
+  obtain ⟨y,⟨hy,hyb⟩,_⟩ := reciprocalCurve_existsUnique hb.1 hb.2
+  have hxh : x ≤ L.hi := by
+    by_contra! hh
+    have hd := reciprocalCurve_strictMono_l ha.1 hH hx.1 hh
+    linarith
+  have hyl : (L.lo : ℝ) ≤ y := by
+    by_contra! hh
+    have hd := reciprocalCurve_strictMono_l hb.1 hy.1 hL hh
+    linarith
+  have htx : l ≤ x := by
+    rcases lt_or_eq_of_le ht.1 with hh | hh
+    · exact (reciprocalCurve_root_strictAnti ha.1 hh hx.1 hl hxa hroot).le
+    · subst t
+      exact ((reciprocalCurve_strictMono_l ha.1).injOn hl hx.1 (hroot.trans hxa.symm)).le
+  have hty : y ≤ l := by
+    rcases lt_or_eq_of_le ht.2 with hh | hh
+    · exact (reciprocalCurve_root_strictAnti (ha.1.trans ht.1) hh hl hy.1 hroot hyb).le
+    · subst t
+      exact ((reciprocalCurve_strictMono_l hb.1).injOn hy.1 hl (hyb.trans hroot.symm)).le
+  exact ⟨hyl.trans hty,htx.trans hxh⟩
+
+private theorem reg_det_eval (t l : ℝ) :
+    reg.detCoeff.eval t l = (c1RegularBlocks t l).detCoeff := by
+  simp [reg, C1MixedBlocks.detCoeff, c1RegularBlocks, regularFromScalars, Expr.eval]
+
+/-- Refine a root-chart bracket with a certified negative constant coefficient. -/
+theorem neg_det_at_bracket {a b : ℚ} {L : Box}
+    (ha : (a : ℝ) ∈ Icc (0 : ℝ) (527/1000)) (hb : (b : ℝ) ∈ Icc (0 : ℝ) (527/1000))
+    {t l : ℝ} (ht : t ∈ Icc (a : ℝ) (b : ℝ)) (hl : 123/100 ≤ l)
+    (hroot : reciprocalCurve t l = 0)
+    (hr : (123/100 : ℚ) ≤ L.lo) (hr2 : L.lo ≤ L.hi)
+    (hn : certNeg curveE (Box.point b) (Box.point L.lo) = true)
+    (hp : certPos curveE (Box.point a) (Box.point L.hi) = true)
+    (hd : negTest reg.detCoeff ⟨a,b⟩ L = true) :
+    (c1RegularBlocks t l).detCoeff < 0 :=
+  reg_det_eval t l ▸ negTest_sound (show (Box.mk a b).contains t from ht) (root_bracket_sound ha hb ht hl hroot hr hr2 hn hp) hd
+
 /-- An interval for time and an interval for the decreasing ordinate. The
 ordinate is bracketed by rational polynomial signs at the two time endpoints. -/
 def checkLeaf (T L : Box) : Bool :=
@@ -141,33 +193,7 @@ theorem Cover.sound {a b : ℚ} (c : Cover a b)
   | @leaf a b L h =>
     obtain ⟨⟨hr,hr2⟩,hn,hp,hs⟩ := by simpa only [checkLeaf,Bool.and_eq_true,
       decide_eq_true_eq,Bool.or_eq_true] using h
-    have hLcast : ((123/100 : ℚ) : ℝ) ≤ L.lo := by exact_mod_cast hr
-    have hL : (123/100 : ℝ) ≤ L.lo := by simpa only [Rat.cast_div,Rat.cast_ofNat] using hLcast
-    have hH : (123/100 : ℝ) ≤ L.hi := hL.trans (by exact_mod_cast hr2)
-    have hp' := certPos_sound (Box.point_sound a) (Box.point_sound L.hi) hp
-    have hn' := certNeg_sound (Box.point_sound b) (Box.point_sound L.lo) hn
-    rw [curveE_eval] at hp' hn'
-    obtain ⟨x,⟨hx,hxa⟩,_⟩ := reciprocalCurve_existsUnique ha.1 ha.2
-    obtain ⟨y,⟨hy,hyb⟩,_⟩ := reciprocalCurve_existsUnique hb.1 hb.2
-    have hxh : x ≤ L.hi := by
-      by_contra! hh
-      have hd := reciprocalCurve_strictMono_l ha.1 hH hx.1 hh
-      linarith
-    have hyl : (L.lo : ℝ) ≤ y := by
-      by_contra! hh
-      have hd := reciprocalCurve_strictMono_l hb.1 hy.1 hL hh
-      linarith
-    have htx : l ≤ x := by
-      rcases lt_or_eq_of_le ht.1 with hh | hh
-      · exact (reciprocalCurve_root_strictAnti ha.1 hh hx.1 hl hxa hroot).le
-      · subst t
-        exact ((reciprocalCurve_strictMono_l ha.1).injOn hl hx.1 (hroot.trans hxa.symm)).le
-    have hty : y ≤ l := by
-      rcases lt_or_eq_of_le ht.2 with hh | hh
-      · exact (reciprocalCurve_root_strictAnti (ha.1.trans ht.1) hh hl hy.1 hroot hyb).le
-      · subst t
-        exact ((reciprocalCurve_strictMono_l hb.1).injOn hy.1 hl (hyb.trans hroot.symm)).le
-    have hbox : L.contains l := ⟨hyl.trans hty,htx.trans hxh⟩
+    have hbox := root_bracket_sound ha hb ht hl hroot hr hr2 hn hp
     have htbox : (Box.mk a b).contains t := ht
     exact hs.imp (fun h => reg_trace_eval t l ▸ negTest_sound htbox hbox h)
       (fun h => reg_delta_eval t l ▸ negTest_sound htbox hbox h)

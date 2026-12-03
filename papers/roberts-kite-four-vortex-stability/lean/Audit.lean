@@ -1,3 +1,4 @@
+import C1MixedBlocks
 import C1ComplexBlocks
 import C1FiniteLift
 import C1UniformLift
@@ -169,3 +170,11 @@ import C1Global
 #print axioms KiteDynamics.c1_section_fderiv_mulVec
 #print axioms KiteDynamics.c1_bounded_orbital_escape_of_neg_discr
 #print axioms KiteDynamics.c1_reciprocal_orbital_escape_of_neg_discr
+#print axioms KiteDynamics.real_matrix_of_mixed_pairs
+#print axioms KiteDynamics.even_quartic_mixed_pair
+#print axioms KiteDynamics.mixed_block_flow
+#print axioms KiteDynamics.mixed_blocks_exp_certificate
+#print axioms KiteDynamics.c1_reciprocal_escape_of_neg_det
+#print axioms KiteDynamics.C1ReciprocalCert.root_bracket_sound
+#print axioms KiteDynamics.C1ReciprocalCert.neg_det_at_bracket
+#print axioms KiteDynamics.c1_reciprocal_neg_det_near_fifth

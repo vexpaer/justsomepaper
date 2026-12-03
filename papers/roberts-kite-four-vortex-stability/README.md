@@ -52,7 +52,9 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1FiniteLift.lean](lean/C1FiniteLift.lean) joins collision-free trajectory segments at identical physical endpoints, verifies their common derivative at each seam, and realizes every finite sequence of reduced steps until its first exit. It proves genuine nonlinear orbital escape at fixed angular impulse if the exponential of the physical section derivative has separated expanding and complementary blocks in appropriate real coordinates.
 
-[C1ComplexBlocks.lean](lean/C1ComplexBlocks.lean) constructs those coordinates using four distinct eigenvalues when the squared-eigenvalue discriminant is negative. It proves true nonlinear orbital instability at every point with this sign in the bounded and reciprocal charts, at fixed angular impulse. This does not cover reciprocal configurations certified by the negative trace coefficient alone, or prove the nonlinear stability regions or the collision itself.
+[C1ComplexBlocks.lean](lean/C1ComplexBlocks.lean) constructs those coordinates using four distinct eigenvalues when the squared-eigenvalue discriminant is negative. It proves true nonlinear orbital instability at every point with this sign in the bounded and reciprocal charts, at fixed angular impulse. This does not by itself resolve the complementary reciprocal cases, the nonlinear stability regions, or the collision itself.
+
+[C1MixedBlocks.lean](lean/C1MixedBlocks.lean) proves nonlinear orbital instability for every rotating kite in the reciprocal chart with a negative quartic constant coefficient. The two squared roots then have opposite signs; the exact time map has a growing real line, a contracting real line, and a rotating plane. The kernel also checks the negative sign on the exact interval `1999/10000 ≤ t ≤ 2001/10000`, where `t=1/k`. The full negative-determinant interval and determinant-zero cases are not yet certified.
 
 ## Reproduce
 

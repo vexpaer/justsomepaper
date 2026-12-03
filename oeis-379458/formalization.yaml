@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: A factorial-weighted array and a formal flow (OEIS A379458)
+  description: For every order, the zero column of Kurkov’s factorial-weighted array
+    equals the shifted exponential-series coefficients. The formal statement spells
+    out the two defining differential equations and their initial coefficients.
+  authors:
+  - Ximing Wang
+  responsible_maintainers:
+  - Ximing Wang
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05A19
+sources:
+- title: 'OEIS A379458: factorial-weighted recurrence; A006351 and A217061 for the
+    flow series'
+  id: https://oeis.org/A379458
+  type: database entry
+  relationship: formalizes
+  contributors:
+  - name: Mikhail Kurkov
+    role: problem proposer
+  author_endorsement: not-contacted
+- title: Archived Lean source and attribution notes
+  id: https://github.com/vexpaer/justsomepaper/tree/6df23342c82bdd951b7aac47bfe9c5fc50e897bf/formalizations/oeis-a379458
+  relationship: background
+- title: 'Archive priority review: Dominici’s earlier flow theorem'
+  id: https://github.com/vexpaer/justsomepaper/tree/6df23342c82bdd951b7aac47bfe9c5fc50e897bf/formalizations/oeis-a379458
+  relationship: background
+  note: The archive treats the specialization as covered by prior mathematics.
+status:
+  scope: For every order, the zero column of Kurkov’s factorial-weighted array equals
+    the shifted exponential-series coefficients. The formal statement spells out the
+    two defining differential equations and their initial coefficients.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: AI-assisted proof development
+    tool_setup: The public archive discloses substantial generative-AI assistance;
+      the exact original models and budgets were not recorded in the public project.
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Constructed an auditable Challenge from the existing definitions,
+      adapted the proof file to Lean modules, and prepared a reproducible comparison.
+  spend_usd: not tracked
+  notes: No mathematical or formalization priority is claimed.
+fidelity:
+  divergences: The Challenge copies just the definitions and exact statements of the
+    selected theorems. The archived proof is ported to Lean modules. The assertions
+    are about formal series, not analytic convergence. The independent local build
+    used Lean and Mathlib v4.35.0; legacy project-specific linter tags or deprecated
+    derivative syntax were adapted where needed.
+review:
+  status: self-assessed
+  notes: Public sources and formal claims are distinguished. No independent human
+    review or endorsement is claimed.
+alignment:
+  namespace: OEIS379458
+  statements:
+  - source: Exact theorem statement in the archived Lean proof of OEIS A379458
+    lean: OEIS379458.conjecture_kurkov_a379458
+    module: Solution
+    status: proved

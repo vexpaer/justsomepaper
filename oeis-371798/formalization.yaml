@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: An alternating binomial sum and its Catalan generating function (OEIS A371798)
+  description: Spezia’s generating function for A371798 and its q-parameter identity
+    in rational formal power series. The square-root factor is the Catalan-series
+    expression 1−2xC(x).
+  authors:
+  - Ximing Wang
+  responsible_maintainers:
+  - Ximing Wang
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05A19
+sources:
+- title: OEIS A371798 and the recorded generating-function problem
+  id: https://oeis.org/A371798
+  type: database entry
+  relationship: formalizes
+  contributors:
+  - name: Stefano Spezia
+    role: problem proposer
+  author_endorsement: not-contacted
+- title: Archived Lean source and attribution notes
+  id: https://github.com/vexpaer/justsomepaper/tree/6df23342c82bdd951b7aac47bfe9c5fc50e897bf/formalizations/oeis-a371798
+  relationship: background
+- title: Interval-closed sets of finite posets
+  id: arXiv:2412.16368
+  location: https://arxiv.org/abs/2412.16368
+  relationship: background
+status:
+  scope: Spezia’s generating function for A371798 and its q-parameter identity in
+    rational formal power series. The square-root factor is the Catalan-series expression
+    1−2xC(x).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: AI-assisted proof development
+    tool_setup: The public archive discloses substantial generative-AI assistance;
+      the exact original models and budgets were not recorded in the public project.
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Constructed an auditable Challenge from the existing definitions,
+      adapted the proof file to Lean modules, and prepared a reproducible comparison.
+  spend_usd: not tracked
+  notes: No mathematical or formalization priority is claimed.
+fidelity:
+  divergences: The Challenge copies just the definitions and exact statements of the
+    selected theorems. The archived proof is ported to Lean modules. The assertions
+    are about formal series, not analytic convergence. The independent local build
+    used Lean and Mathlib v4.35.0; legacy project-specific linter tags or deprecated
+    derivative syntax were adapted where needed.
+review:
+  status: self-assessed
+  notes: Public sources and formal claims are distinguished. No independent human
+    review or endorsement is claimed.
+alignment:
+  namespace: OEIS371798
+  statements:
+  - source: Exact theorem statement in the archived Lean proof of OEIS A371798
+    lean: OEIS371798.aSeries_linear_eq
+    module: Solution
+    status: proved
+  - source: Exact theorem statement in the archived Lean proof of OEIS A371798
+    lean: OEIS371798.conjecture_spezia_a371798
+    module: Solution
+    status: proved

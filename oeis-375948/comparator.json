@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA375948.kurkovPair_eq",
+    "OeisA375948.conjecture_kurkov_a375948",
+    "OeisA375948.egf_a375948_spec"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

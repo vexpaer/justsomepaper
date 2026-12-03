@@ -1,6 +1,0 @@
-import Ghalavand_Ashrafi_Dimitrov_2023_IAG_Irregularity_Disproof
-#print axioms IAGIrregularityDisproof.disproof_conjecture1_n15
-#print axioms IAGIrregularityDisproof.disproof_conjecture1_n15_sparse
-#print axioms IAGIrregularityDisproof.disproof_conjecture1_all_ge_15
-#print axioms IAGIrregularityDisproof.disproof_general_r
-#print axioms IAGIrregularityDisproof.superexponential_residual_separation

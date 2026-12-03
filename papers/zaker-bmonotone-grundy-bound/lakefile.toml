@@ -1,5 +1,0 @@
-name = "ZakerBMonotoneGrundy"
-defaultTargets = ["ZakerBMonotoneGrundy"]
-
-[[lean_lib]]
-name = "ZakerBMonotoneGrundy"

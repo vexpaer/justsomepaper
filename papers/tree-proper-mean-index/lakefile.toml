@@ -1,6 +1,0 @@
-name = "TreeProperMeanIndex"
-version = "0.1.0"
-defaultTargets = ["TreeProperMeanIndex"]
-
-[[lean_lib]]
-name = "TreeProperMeanIndex"

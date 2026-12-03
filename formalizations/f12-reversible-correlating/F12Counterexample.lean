@@ -1,3 +1,0 @@
-import F12Counterexample.QuantumObstruction
-import F12Counterexample.GbitBit
-import F12Counterexample.SymmetricCounterexample

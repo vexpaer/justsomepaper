@@ -46,6 +46,7 @@ This register preserves the repository's recorded priority assessments and attri
 
 | Paper | Recorded priority and prior work |
 | --- | --- |
+| [Benakli et al. Conjecture 3.7](papers/benakli-threshold-strong-dimension/) | Mathematics: provisional first disproof and bandwidth upper bound; Lean: provisional first formalization. [Original arXiv:2008.04282](https://arxiv.org/abs/2008.04282), [2021 journal paper](https://doi.org/10.1016/j.disc.2021.112402), and [2021 survey](https://doi.org/10.1007/978-3-030-77983-2_4) credited. Original authors already give τ(G_n)=2. Source ZIP is authoritative; Google Doc transcription has incorrect coordinates. |
 | [Chartrand–Hallas–Zhang tree proper mean index](papers/tree-proper-mean-index/) | Provisional; no earlier general-tree proof found in the first-publication review. Special-tree cases and the $P_4$ color-5 sharpness are already in Chartrand–Hallas–Zhang / Hallas–Zhang 2020 |
 | [Ghalavand–Ashrafi–Dimitrov (2023) IAG irregularity](papers/ghalavand-ashrafi-dimitrov-2023-iag-irregularity-disproof/) | Provisional; no earlier public disproof found in the first-publication review. Related work on other irregularity indices is distinct |
 | [You–Shen (2013) Conjecture 5.3 on sign pattern bases](papers/you-shen-2013-conjecture-5-3-disproof/) | Provisional; the cycle-with-loops family appears in Chen–You (2009); Proposition 5.2 is due to You–Shen (2013). A 5-arc 3-vertex counterexample found in review is not in the manuscript |

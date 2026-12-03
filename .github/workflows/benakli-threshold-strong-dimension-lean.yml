@@ -1,0 +1,54 @@
+name: Benakli threshold strong dimension Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/benakli-threshold-strong-dimension/**'
+      - '.github/workflows/benakli-threshold-strong-dimension-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original Lean project
+        run: unzip -q 'papers/benakli-threshold-strong-dimension/ThresholdStrongDim_Lean4_v4.36.0.zip' -d 'papers/benakli-threshold-strong-dimension'
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/benakli-threshold-strong-dimension/ThresholdStrongDim_Lean4_v4.36.0
+        run: |
+          set -o pipefail
+          lake clean
+          lake build
+          printf 'import ThresholdStrongDim\n#print axioms ThresholdStrongDim.thresholdStrongDim_le_bandwidth\n#print axioms ThresholdStrongDim.G_benakli_gap_le_3\n#print axioms ThresholdStrongDim.disproof_benakli_conjecture_3_7\n' | lake env lean --stdin | tee audit.log
+          grep -q 'thresholdStrongDim_le_bandwidth' audit.log
+          grep -q 'G_benakli_gap_le_3' audit.log
+          grep -q 'disproof_benakli_conjecture_3_7' audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('audit.log').read_text()
+          matches = re.findall(r'depends on axioms: \[([^\]]*)\]', text)
+          if len(matches) != 3:
+              raise SystemExit('Expected three axiom reports')
+          permitted = {'propext', 'Classical.choice', 'Quot.sound'}
+          for m in matches:
+              actual = {s.strip() for s in m.split(',') if s.strip()}
+              if actual - permitted:
+                  raise SystemExit(f'Unexpected axioms: {actual - permitted}')
+          PY
+      - name: Python verification
+        working-directory: papers/benakli-threshold-strong-dimension/ThresholdStrongDim_Lean4_v4.36.0
+        run: python3 verify.py
+      - name: Publish release after verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'benakli-threshold-strong-dimension-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'benakli-threshold-strong-dimension-v1.0.0' --target "$GITHUB_SHA" --title 'Benakli threshold strong dimension disproof v1.0.0' --notes 'Provisional first mathematical disproof and formalization; CI-gated original source bundle. See README for coordinate-model scope and source version.' 'papers/benakli-threshold-strong-dimension/ThresholdStrongDim_Lean4_v4.36.0.zip' 'papers/benakli-threshold-strong-dimension/ThresholdStrongDim_Lean4_v4.36.0/manuscript.pdf' 'papers/benakli-threshold-strong-dimension/ThresholdStrongDim_Lean4_v4.36.0/manuscript.tex' 'papers/benakli-threshold-strong-dimension/README.md'
+          fi

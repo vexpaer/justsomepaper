@@ -39,7 +39,7 @@ jobs:
       - name: Publish release after successful verification
         if: success() && github.ref == 'refs/heads/main'
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           project="formalizations/oeis-a277220-log-balancedness"

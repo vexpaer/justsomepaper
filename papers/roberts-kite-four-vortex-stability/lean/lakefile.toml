@@ -1,5 +1,5 @@
 name = "KiteDynamics"
-defaultTargets = ["KiteDynamics", "C1Curve"]
+defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum"]
 
 [[lean_lib]]
 name = "KiteDynamics"
@@ -11,3 +11,9 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "C1Curve"
+
+[[lean_lib]]
+name = "C1Intervals"
+
+[[lean_lib]]
+name = "C1Spectrum"

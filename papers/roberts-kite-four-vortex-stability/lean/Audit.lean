@@ -1,5 +1,6 @@
 import KiteDynamics
 import C1Curve
+import C1Spectrum
 
 #print axioms KiteDynamics.linearImpulse_conserved_at
 #print axioms KiteDynamics.angularImpulse_conserved_at
@@ -23,3 +24,9 @@ import C1Curve
 #print axioms KiteDynamics.c1_rotation_nonzero
 #print axioms KiteDynamics.c1_kite_root_solves
 #print axioms KiteDynamics.c1_mixed_sign_after_crossing
+#print axioms KiteDynamics.C1Intervals.Expr.enclose_sound
+#print axioms KiteDynamics.C1Intervals.Expr.enclose_continuousOn
+#print axioms KiteDynamics.c1_hopf_discriminant_left
+#print axioms KiteDynamics.c1_hopf_discriminant_right
+#print axioms KiteDynamics.c1_continuous_kite_branch
+#print axioms KiteDynamics.c1_hopf_discriminant_zero

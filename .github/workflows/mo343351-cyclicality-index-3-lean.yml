@@ -24,7 +24,7 @@ jobs:
           unzip -q papers/mo343351-cyclicality-index-3/MO343351_Cyclicality_Index_3_Bundle.zip -d /tmp/mo343351
           cd /tmp/mo343351/25_MO343351_Cyclicality_Index_3
           lake build
-          if grep -RInE '\\b(sorry|admit|axiom)\\b' --include='*.lean' .; then
+          if grep -RInE '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' --include='*.lean' .; then
             echo "Unexpected proof placeholder or custom axiom detected."
             exit 1
           fi

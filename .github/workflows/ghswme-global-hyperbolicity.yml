@@ -1,0 +1,74 @@
+name: 2D-GHSWME Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ghswme-global-hyperbolicity/**'
+      - '.github/workflows/ghswme-global-hyperbolicity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: papers/ghswme-global-hyperbolicity
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit the two main theorems
+        run: |
+          set -euo pipefail
+          unzip -q original.zip -d extracted
+          cd extracted/round17_2d_ghswme_global_hyperbolicity/lean_ghswme
+          lake build
+          cat > Audit.lean <<'LEAN'
+          import GHSWME
+          #print axioms GHSWME.ghswme_globally_hyperbolic
+          #print axioms GHSWME.ghswme_strictly_hyperbolic
+          LEAN
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {'ghswme_globally_hyperbolic', 'ghswme_strictly_hyperbolic'}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for line in Path('audit.log').read_text().splitlines():
+              m = re.fullmatch(r"'GHSWME\.([^']+)' depends on axioms: \[(.*)\]", line)
+              assert m and m[1] in expected and set(m[2].split(', ')) <= allowed, line
+              expected.remove(m[1])
+          assert not expected, expected
+          PY
+      - name: Replay mathematical checks
+        run: python3 verify.py
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified research package
+        working-directory: papers/ghswme-global-hyperbolicity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=ghswme-global-hyperbolicity-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            zip -q ghswme-paper-package.zip paper.pdf paper.tex original.zip verify.py README.md PRIORITY.md CITATION.cff
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title '2D-GHSWME arbitrary-order global hyperbolicity v1.0.0' \
+              --notes 'Corrected manuscript, original sources, and Lean 4.36.0 verification. Priority remains provisional.' \
+              paper.pdf ghswme-paper-package.zip original.zip
+          fi

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this research package, cite the corrected manuscript and credit the original model as described in PRIORITY.md."
+title: "Global Hyperbolicity of the Two-Dimensional Shallow Water Moment Equations for Arbitrary Moment Order"
+type: software
+authors:
+  - name: "Formalized Research Archive"
+version: 1.0.0
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/ghswme-global-hyperbolicity"

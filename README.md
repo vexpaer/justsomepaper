@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**83 research paper directories · 14 independent formalizations · 97 indexed projects**
+**84 research paper directories · 14 independent formalizations · 98 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -136,10 +136,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Explicit $3\times 3$ and all-$n\ge 3$ counterexamples disproving the conjecture, an $n=2$ exact identity with equality iff $[A,B]=0$, and an $\Omega(\log n)$ lower bound showing no dimension-free constant exists | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/yanagi-trace-inequality-conjecture-v1.0.0) | [![Yanagi Trace](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/yanagi-trace-inequality-conjecture-lean.yml?branch=main&label=Yanagi%20Trace)](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml) |
 | [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/q-commutator-parameter-counterexamples-v1.0.0) | [![q-Commutator](https://img.shields.io/badge/Matrix%20Lean%20audit-passed-brightgreen?label=q-Commutator)](https://github.com/vexpaer/justsomepaper/actions/runs/47043984638/job/144039071065) |
 
-### Dynamical systems and fluid mechanics (8)
+### Dynamical systems and fluid mechanics (9)
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
+| [2D-GHSWME arbitrary-order hyperbolicity](papers/ghswme-global-hyperbolicity/) | Provisional first all-order proof for the intended rotationally invariant model: global hyperbolicity and strict hyperbolicity off the degenerate first-moment level | — | [![2D-GHSWME](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ghswme-global-hyperbolicity.yml?branch=main&label=2D-GHSWME)](https://github.com/vexpaer/justsomepaper/actions/workflows/ghswme-global-hyperbolicity.yml) |
 | [Roberts four-vortex symmetric kite stability (2018)](papers/roberts-kite-four-vortex-stability/) | Computer-assisted mathematical classification, including nonlinear stability throughout C1’s elliptic region and at its Hamiltonian–Hopf endpoint. Lean verifies the real ODE identities and kite balance equations. | [v0.2.1](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.2.1) | [![Roberts 2018](https://img.shields.io/badge/Scoped%20Lean%20audit-passed-brightgreen?label=Roberts%202018)](https://github.com/vexpaer/justsomepaper/actions/runs/47083324691) |
 | [Barry–Hall–Wayne weighted vortex instability (2012)](papers/barry-hall-wayne-vortex-instability/) | Scoped provisional original weighted trace-bound result; equal-weight sharp trace bound and no-local-maximum consequence have classical precedents. No claim of complete resolution of the original dynamics question. | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-hall-wayne-vortex-instability-v0.1.0) | [![BHW 2012](https://img.shields.io/badge/Scoped%20Lean%20audit-passed-brightgreen?label=BHW%202012)](https://github.com/vexpaer/justsomepaper/actions/runs/47039042334) |
 | [Kim five-vortex stability conjecture](papers/kim-five-vortex-stability/) | Provisional first complete five-shape stability classification; exact spectral certificates for two nonclassical equilibria; general stability criteria and classical cases are prior work | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/kim-five-vortex-stability-v1.0.0) | [![Kim 5-Vortex](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/kim-five-vortex-stability-lean.yml?branch=main&label=Kim%205-Vortex)](https://github.com/vexpaer/justsomepaper/actions/workflows/kim-five-vortex-stability-lean.yml) |

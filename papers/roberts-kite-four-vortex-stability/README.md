@@ -14,7 +14,7 @@ Original problem [Roberts, arXiv:1709.01242, §5](https://arxiv.org/abs/1709.012
 
 Partial: Gemini reported 20/20. Lean contains algebraic sign certificates, quadratic forms and conditional spectral criteria; actual Hamiltonian dynamics and nonlinear stability are not formalized end to end. Original manuscript title overstates coverage; the repository scope statement governs.
 
-[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/roberts-kite-four-vortex-stability-lean.yml). Release v0.1.0 is CI-gated; a successful build verifies only the statements actually formalized.
+[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/roberts-kite-four-vortex-stability-lean.yml). [Release v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.1.0) is published; a successful build verifies only the statements actually formalized.
 
 ## Artifacts
 
@@ -31,3 +31,5 @@ lake build
 ```
 
 The pinned toolchain is Lean 4.36.0. AI-assisted research, manuscript and formalization; priority claims are not external peer review.
+
+[CI replay and scoped axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/47039042345); the stated mathematical and formalization limitations remain.

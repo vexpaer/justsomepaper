@@ -12,9 +12,9 @@ Original problem [arXiv:1012.1002](https://arxiv.org/abs/1012.1002); weighted ex
 
 ## Lean verification
 
-Partial: Gemini reported 14/14 and 0 sorry. Abstract algebraic/trace inequalities only; sharp geometric chord-sum bound, actual potential differentiation and dynamical stability bridge remain outside the formalization. CI checks only the stated algebraic core.
+Partial: Gemini reported 14/14 and 0 sorry. Abstract algebraic/trace inequalities only; sharp geometric chord-sum bound, actual potential differentiation and dynamical stability bridge remain outside the formalization. [CI replay and scoped axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/47039042334) for the stated algebraic core only.
 
-[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/barry-hall-wayne-vortex-instability-lean.yml). Release v0.1.0 is CI-gated; a successful build verifies only the statements actually formalized.
+[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/barry-hall-wayne-vortex-instability-lean.yml). [Release v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-hall-wayne-vortex-instability-v0.1.0) is published; a successful build verifies only the statements actually formalized.
 
 ## Artifacts
 

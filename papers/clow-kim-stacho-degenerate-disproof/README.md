@@ -12,9 +12,9 @@ Original conjecture: [E-JC 33(2), #P2.41](https://doi.org/10.37236/14959), [arXi
 
 ## Lean verification
 
-Gemini reported 12/12 and 0 sorry; universal disproof and direct negation formalized. Minimality witness is formalized, but the full minimality assertion is not established by that witness alone. Independent CI replay pending.
+Gemini reported 12/12 and 0 sorry; universal disproof and direct negation formalized. Minimality witness is formalized, but the full minimality assertion is not established by that witness alone. Independent CI replay and scoped axiom audit passed: [run 47039042317](https://github.com/vexpaer/justsomepaper/actions/runs/47039042317).
 
-[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/clow-kim-stacho-degenerate-disproof-lean.yml). Release v1.0.0 is CI-gated; a successful build verifies only the statements actually formalized.
+[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/clow-kim-stacho-degenerate-disproof-lean.yml). [Release v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/clow-kim-stacho-degenerate-disproof-v1.0.0) is published; a successful build verifies only the statements actually formalized.
 
 ## Artifacts
 

@@ -12,9 +12,9 @@ Original conjecture: [Burger–de Villiers–van Vuuren (2015), Conjecture 2](ht
 
 ## Lean verification
 
-Gemini reported 10/10, 0 sorry and standard axioms; the main disproof and graph definitions are present. Independent CI replay pending. The Google Doc's Case 2(b) typo is corrected in the original ZIP and TeX.
+Gemini reported 10/10, 0 sorry and standard axioms; the main disproof and graph definitions are present. Independent CI replay and scoped axiom audit passed: [run 47039042244](https://github.com/vexpaer/justsomepaper/actions/runs/47039042244). The Google Doc's Case 2(b) typo is corrected in the original ZIP and TeX.
 
-[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/burger-secure-domination-stability-lean.yml). Release v1.0.0 is CI-gated; a successful build verifies only the statements actually formalized.
+[CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/burger-secure-domination-stability-lean.yml). [Release v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/burger-secure-domination-stability-v1.0.0) is published; a successful build verifies only the statements actually formalized.
 
 ## Artifacts
 

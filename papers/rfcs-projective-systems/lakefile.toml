@@ -1,6 +1,0 @@
-name = "rfcs_projective_systems"
-version = "0.1.0"
-defaultTargets = ["RFCSProjectiveSystems"]
-
-[[lean_lib]]
-name = "RFCSProjectiveSystems"

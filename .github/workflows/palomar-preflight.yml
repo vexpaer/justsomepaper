@@ -1,0 +1,26 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches:
+      - 'palomar-preflight/txgraffiti-1'
+  workflow_dispatch:
+    inputs:
+      confirm_authorization:
+        description: 'The responsible maintainer has approved this preflight'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    if: github.event_name == 'push' || inputs.confirm_authorization
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: txgraf1pre01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

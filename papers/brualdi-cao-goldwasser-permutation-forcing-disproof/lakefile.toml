@@ -1,6 +1,0 @@
-name = "PermutationForcingCounterexample"
-version = "0.1.0"
-defaultTargets = ["PermutationForcingCounterexample"]
-
-[[lean_lib]]
-name = "PermutationForcingCounterexample"

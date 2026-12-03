@@ -1,6 +1,0 @@
-name = "ZombiePendant"
-version = "0.1.0"
-defaultTargets = ["ZombiePendant"]
-
-[[lean_lib]]
-name = "ZombiePendant"

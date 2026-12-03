@@ -132,17 +132,20 @@ theorem c1_shape_at_kite (k l : ℝ) : c1ShapeDisplacement k l (kite k l) = 0 :=
 /-- There is one common short interval on which a genuine collision-free
 physical flow and a solution of the section ODE match for every perturbation
 in a neighborhood of the reference shape. -/
-theorem c1_uniform_matched_flows {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : CollisionFree (kite k l)) :
+theorem c1_uniform_matched_flows_with_linearization {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : CollisionFree (kite k l)) :
     ∃ T > (0 : ℝ),
       ∃ z : (Fin 4 → ℝ) → ℝ → Configuration 4,
       ∃ φ : (Fin 4 → ℝ) → ℝ → (Fin 4 → ℝ),
-      ∀ᶠ p in 𝓝 (0 : Fin 4 → ℝ),
+      (∀ᶠ p in 𝓝 (0 : Fin 4 → ℝ),
         z p 0 = c1SectionLift m k l p ∧ φ p 0 = p ∧ ∀ t ∈ Icc (-T) T,
           SolvesAt (fourCirculations m) (z p) t ∧
           centeredAngularImpulse (fourCirculations m) (z p t) =
             centeredAngularImpulse (fourCirculations m) (kite k l) ∧
           HasDerivAt (φ p) (c1SectionField m k l (φ p t)) t ∧
-          c1ShapeDisplacement k l (z p t) = φ p t := by
+          c1ShapeDisplacement k l (z p t) = φ p t) ∧
+      (c1SectionField m k l 0 = 0 → φ 0 T = 0 ∧
+        HasFDerivAt (fun p => φ p T)
+          (NormedSpace.exp (T • fderiv ℝ (c1SectionField m k l) 0)) 0) := by
   obtain ⟨U, hU, z, hzc, hzp⟩ := c1_uniform_physical_lift hm hz
   let F := c1SectionField m k l
   have hF : ContDiffAt ℝ 1 F 0 := c1_section_field_smooth (by simp) (by simpa using hz) 1
@@ -167,31 +170,94 @@ theorem c1_uniform_matched_flows {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : Collisio
   have hTU : T ≤ U := (half_lt_self hTp).le.trans ((min_le_left _ _).trans (min_le_left _ _))
   have hTV : T ≤ V := (half_lt_self hTp).le.trans ((min_le_left _ _).trans (min_le_right _ _))
   have hTd : T < d := (half_lt_self hTp).trans_le (min_le_right _ _)
-  refine ⟨T,hT,z,φ,?_⟩
-  filter_upwards [hzp,hφ,ball_mem_nhds (0 : Fin 4 → ℝ) hd] with p hzp hφp hpd
-  let ψ := fun t => c1ShapeDisplacement k l (z p t)
-  have hpz (t : ℝ) (ht : t ∈ Icc (-T) T) := hzp.2.2 t
-    ⟨(neg_le_neg hTU).trans ht.1, ht.2.trans hTU⟩
-  have hpr (t : ℝ) (ht : t ∈ Icc (-T) T) := hφp.2 t
-    ⟨(neg_le_neg hTV).trans ht.1, ht.2.trans hTV⟩
-  have hps (t : ℝ) (ht : t ∈ Icc (-T) T) : ψ t ∈ s := by
-    have hp₂ : (p,t) ∈ ball ((0 : Fin 4 → ℝ),(0:ℝ)) d := by
-      rw [mem_ball, Prod.dist_eq, max_lt_iff]
-      exact ⟨hpd, by rw [Real.dist_eq,sub_zero]; exact (abs_le.mpr ht).trans_lt hTd⟩
-    exact hsub (hball (p,t) hp₂)
-  have hEq : EqOn ψ (φ p) (Icc (-T) T) := by
-    refine ODE_solution_unique_of_mem_Icc (v := fun _ => F) (s := fun _ => s) (K := K)
-      (f := ψ) (g := φ p) (a := -T) (b := T) (t₀ := 0) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · exact fun _ _ => hLip
-    · exact ⟨by linarith, hT⟩
-    · exact fun t ht => (hpz t ht).2.2.continuousAt.continuousWithinAt
-    · exact fun t ht => (hpz t (Ioo_subset_Icc_self ht)).2.2
-    · exact fun t ht => hps t (Ioo_subset_Icc_self ht)
-    · exact fun t ht => (hpr t ht).1.continuousAt.continuousWithinAt
-    · exact fun t ht => (hpr t (Ioo_subset_Icc_self ht)).1
-    · exact fun t ht => hsub (hpr t (Ioo_subset_Icc_self ht)).2
-    · exact hzp.2.1.trans hφp.1.symm
-  exact ⟨hzp.1,hφp.1,fun t ht => ⟨(hpz t ht).1,(hpz t ht).2.1,(hpr t ht).1,hEq ht⟩⟩
+  have hdata : ∀ᶠ p in 𝓝 (0 : Fin 4 → ℝ),
+      z p 0 = c1SectionLift m k l p ∧ φ p 0 = p ∧ ∀ t ∈ Icc (-T) T,
+        SolvesAt (fourCirculations m) (z p) t ∧
+        centeredAngularImpulse (fourCirculations m) (z p t) =
+          centeredAngularImpulse (fourCirculations m) (kite k l) ∧
+        HasDerivAt (φ p) (F (φ p t)) t ∧
+        c1ShapeDisplacement k l (z p t) = φ p t ∧ φ p t ∈ s := by
+    filter_upwards [hzp,hφ,ball_mem_nhds (0 : Fin 4 → ℝ) hd] with p hzp hφp hpd
+    let ψ := fun t => c1ShapeDisplacement k l (z p t)
+    have hpz (t : ℝ) (ht : t ∈ Icc (-T) T) := hzp.2.2 t
+      ⟨(neg_le_neg hTU).trans ht.1, ht.2.trans hTU⟩
+    have hpr (t : ℝ) (ht : t ∈ Icc (-T) T) := hφp.2 t
+      ⟨(neg_le_neg hTV).trans ht.1, ht.2.trans hTV⟩
+    have hps (t : ℝ) (ht : t ∈ Icc (-T) T) : ψ t ∈ s := by
+      have hp₂ : (p,t) ∈ ball ((0 : Fin 4 → ℝ),(0:ℝ)) d := by
+        rw [mem_ball, Prod.dist_eq, max_lt_iff]
+        exact ⟨hpd, by rw [Real.dist_eq,sub_zero]; exact (abs_le.mpr ht).trans_lt hTd⟩
+      exact hsub (hball (p,t) hp₂)
+    have hEq : EqOn ψ (φ p) (Icc (-T) T) := by
+      refine ODE_solution_unique_of_mem_Icc (v := fun _ => F) (s := fun _ => s) (K := K)
+        (f := ψ) (g := φ p) (a := -T) (b := T) (t₀ := 0) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+      · exact fun _ _ => hLip
+      · exact ⟨by linarith, hT⟩
+      · exact fun t ht => (hpz t ht).2.2.continuousAt.continuousWithinAt
+      · exact fun t ht => (hpz t (Ioo_subset_Icc_self ht)).2.2
+      · exact fun t ht => hps t (Ioo_subset_Icc_self ht)
+      · exact fun t ht => (hpr t ht).1.continuousAt.continuousWithinAt
+      · exact fun t ht => (hpr t (Ioo_subset_Icc_self ht)).1
+      · exact fun t ht => hsub (hpr t (Ioo_subset_Icc_self ht)).2
+      · exact hzp.2.1.trans hφp.1.symm
+    exact ⟨hzp.1,hφp.1,fun t ht => ⟨(hpz t ht).1,(hpz t ht).2.1,(hpr t ht).1,hEq ht,hsub (hpr t ht).2⟩⟩
+
+
+  refine ⟨T,hT,z,φ,hdata.mono (fun p hp => ⟨hp.1,hp.2.1,fun t ht =>
+    ⟨(hp.2.2 t ht).1,(hp.2.2 t ht).2.1,(hp.2.2 t ht).2.2.1,(hp.2.2 t ht).2.2.2.1⟩⟩),?_⟩
+  intro hF0
+  have hF0' : F 0 = 0 := hF0
+  have hφb : ∀ᶠ p in 𝓝 (0 : Fin 4 → ℝ), φ p 0 = p ∧ ∀ t ∈ Icc 0 T,
+      HasDerivAt (φ p) (F (φ p t)) t ∧ ‖φ p t‖ ≤ Real.exp ((K:ℝ)*T) * ‖p‖ := by
+    filter_upwards [hdata] with p hp
+    have h (t : ℝ) (ht : t ∈ Icc 0 T) := hp.2.2 t
+      ⟨(neg_nonpos.mpr hT.le).trans ht.1,ht.2⟩
+    have hd0 (t : ℝ) : HasDerivAt (fun _ : ℝ => (0 : Fin 4 → ℝ)) (F 0) t := by
+      rw [hF0']
+      exact hasDerivAt_const t _
+    have hd := dist_le_of_trajectories_ODE_of_mem
+      (v := fun _ => F) (s := fun _ => s) (K := K) (f := φ p) (g := fun _ => 0)
+      (a := 0) (b := T) (δ := ‖p‖)
+      (fun _ _ => hLip)
+      (fun t ht => (h t ht).2.2.1.continuousAt.continuousWithinAt)
+      (fun t ht => (h t ⟨ht.1,ht.2.le⟩).2.2.1.hasDerivWithinAt)
+      (fun t ht => (h t ⟨ht.1,ht.2.le⟩).2.2.2.2)
+      continuousOn_const (fun t _ => (hd0 t).hasDerivWithinAt)
+      (fun _ _ => mem_of_mem_nhds hs) (by simp [hp.2.1])
+    refine ⟨hp.2.1, fun t ht => ⟨(h t ht).2.2.1,?_⟩⟩
+    have hb := hd t ht
+    rw [dist_zero_right,sub_zero] at hb
+    calc
+      _ ≤ ‖p‖ * Real.exp ((K:ℝ)*t) := hb
+      _ ≤ ‖p‖ * Real.exp ((K:ℝ)*T) :=
+        mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
+          (mul_le_mul_of_nonneg_left ht.2 K.coe_nonneg)) (norm_nonneg _)
+      _ = _ := mul_comm _ _
+  refine ⟨?_, ?_⟩
+  · apply norm_le_zero_iff.mp
+    simpa using (hφb.self_of_nhds.2 T ⟨hT.le,le_rfl⟩).2
+  change HasFDerivAt (fun p => φ p T) (NormedSpace.exp (T • fderiv ℝ F 0)) 0
+  apply flow_time_hasFDerivAt_zero (E := fun t => NormedSpace.exp (t • fderiv ℝ F 0))
+    hF0' (hF.differentiableAt (by norm_num)).hasFDerivAt hT.le (Real.exp_nonneg _) hφb
+  · simp; rfl
+  · intro p t
+    have hx := hasDerivAt_exp_smul_const' (fderiv ℝ F 0) t
+    simpa [Function.comp_def] using
+      (ContinuousLinearMap.apply ℝ (Fin 4 → ℝ) p).hasFDerivAt.comp_hasDerivAt t hx
+
+theorem c1_uniform_matched_flows {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : CollisionFree (kite k l)) :
+    ∃ T > (0 : ℝ),
+      ∃ z : (Fin 4 → ℝ) → ℝ → Configuration 4,
+      ∃ φ : (Fin 4 → ℝ) → ℝ → (Fin 4 → ℝ),
+      ∀ᶠ p in 𝓝 (0 : Fin 4 → ℝ),
+        z p 0 = c1SectionLift m k l p ∧ φ p 0 = p ∧ ∀ t ∈ Icc (-T) T,
+          SolvesAt (fourCirculations m) (z p) t ∧
+          centeredAngularImpulse (fourCirculations m) (z p t) =
+            centeredAngularImpulse (fourCirculations m) (kite k l) ∧
+          HasDerivAt (φ p) (c1SectionField m k l (φ p t)) t ∧
+          c1ShapeDisplacement k l (z p t) = φ p t := by
+  obtain ⟨T,hT,z,φ,h,_⟩ := c1_uniform_matched_flows_with_linearization hm hz
+  exact ⟨T,hT,z,φ,h⟩
 
 /-- The gauge lift of the shape of any physical state on the reference
 impulse level is exactly that state's intrinsic rigid representative. -/
@@ -221,9 +287,9 @@ theorem rotateAbout_origin_inverse (θ : ℝ) (p : ℝ × ℝ) :
 /-- The matched section flow continues from an arbitrary physical
 representative of the same shape, for the same common time, by a single
 constant rigid transformation of the whole trajectory. -/
-theorem c1_uniform_restart {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : CollisionFree (kite k l)) :
+theorem c1_uniform_restart_with_linearization {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : CollisionFree (kite k l)) :
     ∃ T > (0 : ℝ), ∃ φ : (Fin 4 → ℝ) → ℝ → (Fin 4 → ℝ),
-      ∀ᶠ p in 𝓝 (0 : Fin 4 → ℝ),
+      (∀ᶠ p in 𝓝 (0 : Fin 4 → ℝ),
         φ p 0 = p ∧ (∀ t ∈ Icc (-T) T, HasDerivAt (φ p) (c1SectionField m k l (φ p t)) t) ∧
         ∀ q : Configuration 4, CollisionFree q →
           centeredAngularImpulse (fourCirculations m) q =
@@ -233,9 +299,12 @@ theorem c1_uniform_restart {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : CollisionFree 
             SolvesAt (fourCirculations m) w t ∧
             centeredAngularImpulse (fourCirculations m) (w t) =
               centeredAngularImpulse (fourCirculations m) (kite k l) ∧
-            c1ShapeDisplacement k l (w t) = φ p t := by
-  obtain ⟨T, hT, z, φ, h⟩ := c1_uniform_matched_flows hm hz
-  refine ⟨T,hT,φ,?_⟩
+            c1ShapeDisplacement k l (w t) = φ p t) ∧
+      (c1SectionField m k l 0 = 0 → φ 0 T = 0 ∧
+        HasFDerivAt (fun p => φ p T)
+          (NormedSpace.exp (T • fderiv ℝ (c1SectionField m k l) 0)) 0) := by
+  obtain ⟨T, hT, z, φ, h, hD⟩ := c1_uniform_matched_flows_with_linearization hm hz
+  refine ⟨T,hT,φ,?_,hD⟩
   filter_upwards [h] with p hp
   refine ⟨hp.2.1, fun t ht => (hp.2.2 t ht).2.2.1, ?_⟩
   intro q hq hi hqp
@@ -259,6 +328,22 @@ theorem c1_uniform_restart {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : CollisionFree 
   have hSh : c1ShapeDisplacement k l (w t) = c1ShapeDisplacement k l (z p t) := by
     simp [w,c1ShapeDisplacement,baseFrame_shift,baseFrame_rotate]
   exact hSh.trans (hp.2.2 t ht).2.2.2
+
+theorem c1_uniform_restart {m k l : ℝ} (hm : m + 3 ≠ 0) (hz : CollisionFree (kite k l)) :
+    ∃ T > (0 : ℝ), ∃ φ : (Fin 4 → ℝ) → ℝ → (Fin 4 → ℝ),
+      ∀ᶠ p in 𝓝 (0 : Fin 4 → ℝ),
+        φ p 0 = p ∧ (∀ t ∈ Icc (-T) T, HasDerivAt (φ p) (c1SectionField m k l (φ p t)) t) ∧
+        ∀ q : Configuration 4, CollisionFree q →
+          centeredAngularImpulse (fourCirculations m) q =
+            centeredAngularImpulse (fourCirculations m) (kite k l) →
+          c1ShapeDisplacement k l q = p →
+          ∃ w : ℝ → Configuration 4, w 0 = q ∧ ∀ t ∈ Icc (-T) T,
+            SolvesAt (fourCirculations m) w t ∧
+            centeredAngularImpulse (fourCirculations m) (w t) =
+              centeredAngularImpulse (fourCirculations m) (kite k l) ∧
+            c1ShapeDisplacement k l (w t) = φ p t := by
+  obtain ⟨T,hT,φ,h,_⟩ := c1_uniform_restart_with_linearization hm hz
+  exact ⟨T,hT,φ,h⟩
 
 /-- Every configuration made sufficiently close to the reference by
 a common planar rigid motion has small intrinsic shape. The radius

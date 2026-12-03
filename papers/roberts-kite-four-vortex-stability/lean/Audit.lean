@@ -1,3 +1,4 @@
+import C1FiniteLift
 import C1UniformLift
 import C1LocalFlow
 import C1ConeEscape
@@ -151,3 +152,9 @@ import C1Global
 #print axioms KiteDynamics.rotateAbout_origin_inverse
 #print axioms KiteDynamics.c1_uniform_restart
 #print axioms KiteDynamics.c1_shape_uniform_near_rigid_orbit
+#print axioms KiteDynamics.c1_uniform_matched_flows_with_linearization
+#print axioms KiteDynamics.c1_uniform_restart_with_linearization
+#print axioms KiteDynamics.solvesAt_join
+#print axioms KiteDynamics.finite_physical_iterates
+#print axioms KiteDynamics.c1_reduced_escape_realized
+#print axioms KiteDynamics.c1_orbital_instability_of_exp_blocks

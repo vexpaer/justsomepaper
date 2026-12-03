@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**79 research paper directories · 13 independent formalizations · 92 indexed projects**
+**80 research paper directories · 13 independent formalizations · 93 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -23,10 +23,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- |
 | [MO 512552 — Normal subgroup densities](papers/mo512552-normal-subgroup-density/) | Provisional first complete resolution: every real in [0,1] occurs as an asymptotic normal-subgroup density of an infinite residually finite group | CI-gated v1.0.0 (pending) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml) · Gemini reports passed; CI replay pending |
 
-### Graph theory (22)
+### Graph theory (23)
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
+| [Klostermeyer–Mynhardt ECD–θ conjecture](papers/klostermeyer-mynhardt-ecd-theta/) | Provisional first explicit disproof by Mycielski-complement joins; unbounded gap, ratio tending to zero. Prior survey has a disputed bound; no global minimality claim. | [v1.0.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/klostermeyer-mynhardt-ecd-theta-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/klostermeyer-mynhardt-ecd-theta-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/klostermeyer-mynhardt-ecd-theta-lean.yml) · Gemini reports passed; CI replay pending |
 | [Burger–de Villiers–van Vuuren secure domination stability](papers/burger-secure-domination-stability/) | Provisional first disproof of 2015 Conjecture 2 by an infinite counterexample family for t≥400. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/burger-secure-domination-stability-v1.0.0) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/burger-secure-domination-stability-lean.yml) — [CI replay and scoped axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/47039042244) |
 | [Clow–Kim–Stacho degenerate induced subgraphs](papers/clow-kim-stacho-degenerate-disproof/) | Provisional first complete disproof of Conjecture 6 via a universal connected graph family; exact induced d-degenerate order 2d+1. The threshold at 2d+1 is a consequence of prior work. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/clow-kim-stacho-degenerate-disproof-v1.0.0) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/clow-kim-stacho-degenerate-disproof-lean.yml) — [CI replay and scoped axiom audit passed](https://github.com/vexpaer/justsomepaper/actions/runs/47039042317) |
 | [Klostermeyer–Mynhardt eternal vertex cover conjecture](papers/klostermeyer-mynhardt-evc-cartesian/) | Provisional first disproof by the infinite friendship-graph product family; exact evc = τ + 1 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/klostermeyer-mynhardt-evc-cartesian-v1.0.0) | [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/klostermeyer-mynhardt-evc-cartesian-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/klostermeyer-mynhardt-evc-cartesian-lean.yml) · CI passed (Lean + axiom audit + Python) |

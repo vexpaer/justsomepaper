@@ -50,7 +50,9 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1UniformLift.lean](lean/C1UniformLift.lean) constructs a common positive-duration local physical flow and proves that its shape coincides with a reduced solution on the whole interval for every sufficiently small initial displacement. The same interval and shape evolution work from any collision-free physical representative on the reference impulse level, by rigid transport. It also proves that sufficiently small neighborhoods of the rigid orbit have uniformly small intrinsic shape. The matched and restartable time map itself has derivative `exp(TA)` at a rotating kite.
 
-[C1FiniteLift.lean](lean/C1FiniteLift.lean) joins collision-free trajectory segments at identical physical endpoints, verifies their common derivative at each seam, and realizes every finite sequence of reduced steps until its first exit. It proves genuine nonlinear orbital escape at fixed angular impulse if the exponential of the physical section derivative has separated expanding and complementary blocks in appropriate real coordinates. Establishing those block estimates from the certified C1 spectrum and formalizing the nonlinear stability regions remain open.
+[C1FiniteLift.lean](lean/C1FiniteLift.lean) joins collision-free trajectory segments at identical physical endpoints, verifies their common derivative at each seam, and realizes every finite sequence of reduced steps until its first exit. It proves genuine nonlinear orbital escape at fixed angular impulse if the exponential of the physical section derivative has separated expanding and complementary blocks in appropriate real coordinates.
+
+[C1ComplexBlocks.lean](lean/C1ComplexBlocks.lean) constructs those coordinates using four distinct eigenvalues when the squared-eigenvalue discriminant is negative. It proves true nonlinear orbital instability at every point with this sign in the bounded and reciprocal charts, at fixed angular impulse. This does not cover reciprocal configurations certified by the negative trace coefficient alone, or prove the nonlinear stability regions or the collision itself.
 
 ## Reproduce
 

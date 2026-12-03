@@ -1,3 +1,4 @@
+import C1ComplexBlocks
 import C1FiniteLift
 import C1UniformLift
 import C1LocalFlow
@@ -17,6 +18,7 @@ import C1GaugeMatrix
 import C1PhysicalSpectrum
 import C1PhysicalHopf
 import C1Global
+
 
 #print axioms KiteDynamics.linearImpulse_conserved_at
 #print axioms KiteDynamics.angularImpulse_conserved_at
@@ -158,3 +160,12 @@ import C1Global
 #print axioms KiteDynamics.finite_physical_iterates
 #print axioms KiteDynamics.c1_reduced_escape_realized
 #print axioms KiteDynamics.c1_orbital_instability_of_exp_blocks
+#print axioms KiteDynamics.complex_scalar_flow_deriv
+#print axioms KiteDynamics.complex_block_flow
+#print axioms KiteDynamics.complex_blocks_exp_certificate
+#print axioms KiteDynamics.c1_orbital_instability_of_complex_coordinates
+#print axioms KiteDynamics.real_matrix_of_complex_pairs
+#print axioms KiteDynamics.even_quartic_complex_pair
+#print axioms KiteDynamics.c1_section_fderiv_mulVec
+#print axioms KiteDynamics.c1_bounded_orbital_escape_of_neg_discr
+#print axioms KiteDynamics.c1_reciprocal_orbital_escape_of_neg_discr

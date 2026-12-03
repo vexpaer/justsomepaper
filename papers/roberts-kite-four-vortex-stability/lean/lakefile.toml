@@ -1,5 +1,5 @@
 name = "KiteDynamics"
-defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative", "VortexGauge", "VortexFrame", "C1GaugeMatrix", "C1PhysicalSpectrum", "C1PhysicalHopf", "C1GlobalCore", "C1CoveredParts", "C1Global", "C1Reciprocal", "C1ReciprocalMatrix", "C1ReciprocalSigns", "C1QuarticInstability", "C1ReciprocalParts", "C1FarInstability", "VortexTransport", "C1Trajectory", "C1SectionGeometry", "FlowLinearApprox", "C1LocalFlow", "C1ConeEscape", "C1UniformLift", "C1FiniteLift"]
+defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative", "VortexGauge", "VortexFrame", "C1GaugeMatrix", "C1PhysicalSpectrum", "C1PhysicalHopf", "C1GlobalCore", "C1CoveredParts", "C1Global", "C1Reciprocal", "C1ReciprocalMatrix", "C1ReciprocalSigns", "C1QuarticInstability", "C1ReciprocalParts", "C1FarInstability", "VortexTransport", "C1Trajectory", "C1SectionGeometry", "FlowLinearApprox", "C1LocalFlow", "C1ConeEscape", "C1UniformLift", "C1FiniteLift", "C1ComplexBlocks"]
 
 [[lean_lib]]
 name = "KiteDynamics"
@@ -89,3 +89,6 @@ name = "C1UniformLift"
 
 [[lean_lib]]
 name = "C1FiniteLift"
+
+[[lean_lib]]
+name = "C1ComplexBlocks"

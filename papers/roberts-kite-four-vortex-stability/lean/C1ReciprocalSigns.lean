@@ -171,6 +171,30 @@ theorem neg_det_at_bracket {a b : ℚ} {L : Box}
     (c1RegularBlocks t l).detCoeff < 0 :=
   reg_det_eval t l ▸ negTest_sound (show (Box.mk a b).contains t from ht) (root_bracket_sound ha hb ht hl hroot hr hr2 hn hp) hd
 
+/-- A positive-determinant, positive-discriminant chart bracket with
+negative trace coefficient has four distinct real roots. -/
+theorem four_real_signs_at_bracket {a b : ℚ} {L : Box}
+    (ha : (a : ℝ) ∈ Icc (0 : ℝ) (527/1000)) (hb : (b : ℝ) ∈ Icc (0 : ℝ) (527/1000))
+    {t l : ℝ} (ht : t ∈ Icc (a : ℝ) (b : ℝ)) (hl : 123/100 ≤ l)
+    (hroot : reciprocalCurve t l = 0)
+    (hr : (123/100 : ℚ) ≤ L.lo) (hr2 : L.lo ≤ L.hi)
+    (hn : certNeg curveE (Box.point b) (Box.point L.lo) = true)
+    (hp : certPos curveE (Box.point a) (Box.point L.hi) = true)
+    (htr : negTest reg.traceCoeff ⟨a,b⟩ L = true)
+    (hd : negTest (-reg.detCoeff) ⟨a,b⟩ L = true)
+    (hδ : negTest (-reg.discriminant) ⟨a,b⟩ L = true) :
+    (c1RegularBlocks t l).traceCoeff < 0 ∧ 0 < (c1RegularBlocks t l).detCoeff ∧
+      0 < (c1RegularBlocks t l).discriminant := by
+  have ht' : (Box.mk a b).contains t := ht
+  have hl' := root_bracket_sound ha hb ht hl hroot hr hr2 hn hp
+  refine ⟨reg_trace_eval t l ▸ negTest_sound ht' hl' htr,?_,?_⟩
+  · have hs := negTest_sound ht' hl' hd
+    rw [eval_neg,reg_det_eval] at hs
+    exact neg_lt_zero.mp hs
+  · have hs := negTest_sound ht' hl' hδ
+    rw [eval_neg,reg_delta_eval] at hs
+    exact neg_lt_zero.mp hs
+
 /-- An interval for time and an interval for the decreasing ordinate. The
 ordinate is bracketed by rational polynomial signs at the two time endpoints. -/
 def checkLeaf (T L : Box) : Bool :=

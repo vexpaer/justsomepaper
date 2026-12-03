@@ -1,3 +1,7 @@
+import C1ReciprocalOrbital
+import C1NilpotentBounds
+import C1IteratedEscape
+import C1RealBlocks
 import C1MixedBlocks
 import C1ComplexBlocks
 import C1FiniteLift
@@ -178,3 +182,16 @@ import C1Global
 #print axioms KiteDynamics.C1ReciprocalCert.root_bracket_sound
 #print axioms KiteDynamics.C1ReciprocalCert.neg_det_at_bracket
 #print axioms KiteDynamics.c1_reciprocal_neg_det_near_fifth
+#print axioms KiteDynamics.real_matrix_of_four_roots
+#print axioms KiteDynamics.even_quartic_four_real
+#print axioms KiteDynamics.real_block_flow
+#print axioms KiteDynamics.real_blocks_exp_certificate
+#print axioms KiteDynamics.c1_reciprocal_escape_four_real
+#print axioms KiteDynamics.C1ReciprocalCert.four_real_signs_at_bracket
+#print axioms KiteDynamics.c1_reciprocal_four_real_sample
+#print axioms KiteDynamics.c1_reciprocal_escape_nondegenerate
+#print axioms KiteDynamics.c1_orbital_escape_of_iterated_blocks
+#print axioms KiteDynamics.c1_reciprocal_orbital_escape
+#print axioms KiteDynamics.exp_scalar_add_sqzero
+#print axioms KiteDynamics.sqzero_exp_norm_bounds
+#print axioms KiteDynamics.exp_gap_beats_linear_losses

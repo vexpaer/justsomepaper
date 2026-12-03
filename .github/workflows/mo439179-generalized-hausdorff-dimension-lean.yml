@@ -1,0 +1,58 @@
+name: MO439179 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo439179-generalized-hausdorff-dimension/**'
+      - '.github/workflows/mo439179-generalized-hausdorff-dimension-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/mo439179-generalized-hausdorff-dimension
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          unzip -q MO439179_Complete_Package.zip -d extracted
+          cd extracted
+          python3 verify_mo439179.py
+          cd MO439179_Lean
+          lake build
+          printf 'import MO439179\n#print axioms MO439179.mo439179_complete_resolution\n' > Audit.lean
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('audit.log').read_text()
+          m = re.search(r"'MO439179\.mo439179_complete_resolution' depends on axioms: \[(.*?)\]", s)
+          assert m and set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, s
+          PY
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release verified package
+        working-directory: papers/mo439179-generalized-hausdorff-dimension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo439179-generalized-hausdorff-dimension-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'MO439179 generalized Hausdorff dimension v1.0.0' --notes 'Provisional first exact identification and Lean formalization; prior results credited in PRIORITY.md.' MO439179_Complete_Package.zip PRIORITY.md
+          fi

@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**91 research paper directories · 14 independent formalizations · 105 indexed projects**
+**92 research paper directories · 14 independent formalizations · 106 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 61 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 24 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 10 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 11 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -171,10 +171,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Barry–Kevrekidis collinear vortex equilibria](papers/barry-kevrekidis-collinear-vortices/) | All-N existence, uniqueness and reflection symmetry (4.5); exact all-N spectral count of the physical block Jacobian (4.6) | [v3.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v3.0.0) | [![B–K 4.5/4.6](https://img.shields.io/badge/Lean%20CI-passed-brightgreen?label=B%E2%80%93K%204.5%2F4.6)](https://github.com/vexpaer/justsomepaper/actions/runs/46933634034) | 🦦 **E** |
 | [Howard conjecture — General Taylor–Goldstein problem](papers/howard-taylor-goldstein/) | Provisional proof candidate for high-wavenumber unstable growth-rate decay under manuscript hypotheses | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/howard-taylor-goldstein-v0.1.0) | [![Howard TG](https://img.shields.io/badge/Scoped%20Lean%20CI-passed-brightgreen?label=Howard%20TG)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo338730-howard-partial-lean.yml) | 🥚 Pending |
 
-### Analysis and inequalities (2)
+### Analysis and inequalities (3)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [MO 439179 — Generalized Hausdorff dimension](papers/mo439179-generalized-hausdorff-dimension/) | Provisional first identification of Taghavi's variable-exponent definition with local Hausdorff dimension; classical local dimension credited as prior work | Release on successful CI | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo439179-generalized-hausdorff-dimension-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo439179-generalized-hausdorff-dimension-lean.yml) | 🥚 Pending |
 | [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/power-exponential-boundary-obstruction-v1.1.0) | [![Coronel–Huancas](https://img.shields.io/badge/Boundary%20Lean%20audit-passed-brightgreen?label=Coronel%E2%80%93Huancas)](https://github.com/vexpaer/justsomepaper/actions/runs/47044860793/job/144042000404) | 🐇 **D** |
 | [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Failure of concavity even under growth exponent 0<=alpha<=1 | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/gamma-ratio-boundary-convexity-v1.1.0) | [![Gamma Ratio](https://img.shields.io/badge/Boundary%20Lean%20audit-passed-brightgreen?label=Gamma%20Ratio)](https://github.com/vexpaer/justsomepaper/actions/runs/46652142840/job/142658842691) | 🐇 **D** |
 

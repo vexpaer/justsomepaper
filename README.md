@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**89 research paper directories · 14 independent formalizations · 103 indexed projects**
+**90 research paper directories · 14 independent formalizations · 104 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 61 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 24 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 8 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 9 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -106,10 +106,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [A395523](papers/oeis-a395523/) | Exact eventual period `a(d·5^e) = 4·5^(e−1)` for divisors `d` of 24 and `e ≥ 1`, on natural and bilateral integer domains | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a395523-v1.0.0) | [![A395523](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/oeis-a395523-lean.yml?branch=main&label=A395523)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a395523-lean.yml) | 🐈 **P** |
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐇 **D** |
 
-### Number theory (3)
+### Number theory (4)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Ezerman–Meyer–Solé 2015 — palindromic pairs](papers/ezerman-palindromic-pairs/) | Provisional first complete disproof of Conjecture 4; explicit counterexample and infinite families | Release on successful CI | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ezerman-palindromic-pairs-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/ezerman-palindromic-pairs-lean.yml) | 🥚 Pending |
 | [Metallic-mean Beatty minimality](papers/metallic-beatty-minimality/) | Least first occurrence $Q_{4v-5}(c)$ in metallic-mean Beatty arrays, plus a sharp logarithmic upper bound | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/metallic-beatty-minimality-v1.0.0) | [![Metallic Beatty](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/metallic-beatty-minimality-lean.yml?branch=main&label=Metallic%20Beatty)](https://github.com/vexpaer/justsomepaper/actions/workflows/metallic-beatty-minimality-lean.yml) | 🐈 **P** |
 | [Erdős #1110](papers/erdos-1110/) | Partial parameter classification and nonrepresentability results | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/erdos-1110-v0.1.0) | [![Erdős 1110](https://img.shields.io/badge/Scoped%20Lean%20audit-passed-brightgreen?label=Erd%C5%91s%201110)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550405) | 🐈 **P** |
 | [Erdős #879 — uniform elementary bound](papers/erdos-879-uniform-elementary-bound/) | Every member of every maximizing admissible set has at most 14 distinct prime factors for all n | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/erdos-879-uniform-elementary-bound-v1.0.0) | [![Erdős 879](https://img.shields.io/badge/Scoped%20Lean%20audit-passed-brightgreen?label=Erd%C5%91s%20879)](https://github.com/vexpaer/justsomepaper/actions/runs/46652142840/job/142658842954) | 🐈 **P** |

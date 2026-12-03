@@ -46,3 +46,7 @@ The workflow is .github/workflows/bridge-torch-capacity-lean.yml. Its build and 
 - Günter Rote, *Crossing the Bridge at Night* (classical capacity-two problem).
 
 Capacity-two and capacity-three results are credited to the earlier literature. Priority claims for the new higher-capacity theorems remain subject to the scope of the cited literature and subsequent independent verification.
+
+## 2026-12-04 follow-up
+
+[Standalone Lean 4.36.0 and one-step boundary extension](pure-lean-2026-12-04/) (provisional incremental priority). Preserves the previous proof and extends the lower bound to n ≥ 3c − 3 for c ≥ 4. [Standalone CI](https://github.com/vexpaer/justsomepaper/actions/workflows/bridge-torch-capacity-pure-lean.yml).

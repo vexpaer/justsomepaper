@@ -181,7 +181,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
-| [Capacity-c Bridge and Torch](papers/bridge-torch-capacity/) | Universal dual lower bound and period-2c block reduction for c ≥ 3; exact closed forms and recurrences for capacities 3–8, and the capacity-9 formula on `main` | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bridge-torch-capacity-v1.0.0) | [![Bridge & Torch](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bridge-torch-capacity-lean.yml?branch=main&label=Bridge%20%26%20Torch)](https://github.com/vexpaer/justsomepaper/actions/workflows/bridge-torch-capacity-lean.yml) | 🐈 **P** |
+| [Capacity-c Bridge and Torch](papers/bridge-torch-capacity/) | Universal dual lower bound and period-2c block reduction for c ≥ 3; exact closed forms and recurrences for capacities 3–8, and the capacity-9 formula on `main`; [standalone Lean boundary extension](papers/bridge-torch-capacity/pure-lean-2026-12-04/) to n ≥ 3c − 3 for c ≥ 4 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bridge-torch-capacity-v1.0.0) | [![Bridge & Torch](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bridge-torch-capacity-lean.yml?branch=main&label=Bridge%20%26%20Torch)](https://github.com/vexpaer/justsomepaper/actions/workflows/bridge-torch-capacity-lean.yml) | 🐈 **P** |
 
 ## Independent formalizations
 

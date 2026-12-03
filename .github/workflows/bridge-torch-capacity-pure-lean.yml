@@ -1,0 +1,37 @@
+name: Bridge Torch — standalone Lean boundary extension
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/bridge-torch-capacity/pure-lean-2026-12-04/**'
+      - '.github/workflows/bridge-torch-capacity-pure-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build standalone proof and audit axioms
+        run: |
+          mkdir -p /tmp/bridge-lean
+          unzip -q 'papers/bridge-torch-capacity/pure-lean-2026-12-04/BridgeTorchCapC_Lean4.zip' -d /tmp/bridge-lean
+          cd /tmp/bridge-lean
+          lake build
+          printf 'import BridgeTorch\n#print axioms BridgeTorch.main_universal_lower_bound\n#print axioms BridgeTorch.main_block_reduction\n#print axioms BridgeTorch.main_exact_cap_4_to_8\n#print axioms BridgeTorch.main_recurrence_cap_4_to_8\n#print axioms BridgeTorch.main_exact_cap9\n#print axioms BridgeTorch.main_recurrence_cap9\n' > Audit.lean
+          lake env lean Audit.lean | tee audit.txt
+          if grep -q 'sorryAx' audit.txt; then exit 1; fi
+      - name: Publish release after successful build
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'bridge-torch-capacity-v1.1.0' >/dev/null 2>&1; then
+            gh release create 'bridge-torch-capacity-v1.1.0' --target "$GITHUB_SHA" --title 'Bridge Torch v1.1.0 — boundary and standalone Lean' --notes 'Incremental lower-bound extension to n >= 3c-3 for c >= 4; standalone Lean 4.36.0 verification. Existing capacity formulas are not new priority claims.' 'papers/bridge-torch-capacity/pure-lean-2026-12-04/paper.pdf' 'papers/bridge-torch-capacity/pure-lean-2026-12-04/paper.tex' 'papers/bridge-torch-capacity/pure-lean-2026-12-04/BridgeTorchCapC_Lean4.zip' 'papers/bridge-torch-capacity/pure-lean-2026-12-04/verify_bridge_torch.py'
+          fi

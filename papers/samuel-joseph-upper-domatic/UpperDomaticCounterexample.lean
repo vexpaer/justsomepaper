@@ -1120,6 +1120,69 @@ theorem samuel_joseph_counterexample_infinite_family (r : Nat) (hr : 1 ≤ r) :
    fun _ f hf => Gfam_upper_domatic_le_7r r hr f hf⟩
 
 
+/-- Graphs with paths of length at most two between any two vertices. -/
+def HasDiameterAtMostTwo {n : Nat} (G : SimpleGraph n) : Prop :=
+  ∀ u v : Fin n, u = v ∨ G.adj u v = true ∨
+    ∃ w : Fin n, G.adj u w = true ∧ G.adj w v = true
+
+theorem Gstar_diameter_le_two : HasDiameterAtMostTwo Gstar := by
+  unfold HasDiameterAtMostTwo
+  decide
+
+/-- The infinite family is connected because every pair on opposite sides is adjacent. -/
+theorem Gfam_diameter_le_two (r : Nat) (hr : 1 ≤ r) :
+    HasDiameterAtMostTwo (Gfam r) := by
+  have cross (u v : Fin (10 * r)) (h : vSide r u ≠ vSide r v) :
+      (Gfam r).adj u v = true := by
+    have huv : u ≠ v := fun he => h (congrArg (vSide r) he)
+    change GfamAdj r u v = true
+    simp only [GfamAdj, beq_false_of_ne huv, Bool.false_eq_true, ↓reduceIte,
+      bne_iff_ne.mpr h]
+  intro u v
+  by_cases h : vSide r u = vSide r v
+  · let b : Fin 10 := if vSide r u = 0 then 5 else 0
+    let w := rectPack 10 r b ⟨0, by omega⟩
+    have hw : vSide r w = b.val / 5 := by
+      change (rectQ 10 r hr w).val / 5 = b.val / 5
+      rw [rectPack_Q]
+    have hne : vSide r u ≠ vSide r w := by
+      rw [hw]
+      by_cases h0 : vSide r u = 0
+      · simp [b, h0]
+        decide
+      · simp [b, h0]
+    exact Or.inr (Or.inr ⟨w, cross u w hne, cross w v (by rw [← h]; exact Ne.symm hne)⟩)
+  · exact Or.inr (Or.inl (cross u v h))
+
+/-- Bags 0 and 2 on each side give a clique containing exactly four full bags. -/
+private def cliqueBag (b : Fin 10) : Bool :=
+  decide (b.val = 0 ∨ b.val = 2 ∨ b.val = 5 ∨ b.val = 7)
+
+theorem Gfam_clique_size_4r (r : Nat) (hr : 1 ≤ r) :
+    ∃ S : Fin (10 * r) → Bool, IsCliquePred (Gfam r) S ∧ countFin (10 * r) S = 4 * r := by
+  let S : Fin (10 * r) → Bool := fun v => cliqueBag (vBagId r hr v)
+  refine ⟨S, ?_, ?_⟩
+  · have unblocked : ∀ b d : Fin 10,
+        cliqueBag b = true → cliqueBag d = true → bagBlocked b d = false := by decide
+    intro u v hu hv hne
+    exact Gfam_adj_of_unblocked r hr u v hne (unblocked _ _ hu hv)
+  · rw [← countFin_sum_by_partition (10 * r) 10 (vBagId r hr) S]
+    have counts (b : Fin 10) :
+        countFin (10 * r) (fun v => S v && decide (vBagId r hr v = b)) =
+          if cliqueBag b then r else 0 := by
+      have eq : (fun v => S v && decide (vBagId r hr v = b)) =
+          (fun v => cliqueBag b && decide (vBagId r hr v = b)) := by
+        funext v
+        by_cases h : vBagId r hr v = b <;> simp [S, h]
+      rw [eq]
+      cases hb : cliqueBag b
+      · simp only [Bool.false_and, Bool.false_eq_true, ↓reduceIte]
+        exact countFin_eq_zero_of_all_false (fun _ => rfl)
+      · simpa [hb] using countFin_bag_eq r hr b
+    rw [sumFin_congr counts]
+    simp [sumFin, cliqueBag]
+    omega
+
 end UpperDomaticDisproof
 
 
@@ -1129,3 +1192,8 @@ end UpperDomaticDisproof
 #print axioms UpperDomaticDisproof.upper_domatic_clique_bound
 #print axioms UpperDomaticDisproof.samuel_joseph_counterexample_order_8
 #print axioms UpperDomaticDisproof.samuel_joseph_counterexample_infinite_family
+
+#print axioms UpperDomaticDisproof.Gstar_diameter_le_two
+#print axioms UpperDomaticDisproof.Gfam_diameter_le_two
+#print axioms UpperDomaticDisproof.Gfam_clique_size_4r
+#print axioms UpperDomaticDisproof.Gfam_clique_le_4r

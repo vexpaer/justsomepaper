@@ -148,8 +148,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | Paper | Main result / scope | Release | Lean / verification |
 | --- | --- | --- | --- |
-| [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | [v1.1.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/power-exponential-boundary-obstruction-v1.1.0) | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — general exponent boundary theorem checked with Lean 4.33.1 |
-| [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Failure of concavity even under growth exponent 0<=alpha<=1 | [v1.1.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/gamma-ratio-boundary-convexity-v1.1.0) | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — full strict-convexity boundary theorem and growth-parameter identity |
+| [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/power-exponential-boundary-obstruction-v1.1.0) | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — general exponent boundary theorem checked with Lean 4.33.1 |
+| [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Failure of concavity even under growth exponent 0<=alpha<=1 | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/gamma-ratio-boundary-convexity-v1.1.0) | [Scoped Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/scoped-extensions-lean-release.yml) — full strict-convexity boundary theorem and growth-parameter identity |
 
 ### Discrete optimization (1)
 

@@ -5,7 +5,7 @@
 - [Original problem](https://mathoverflow.net/questions/338730/words-and-ranks)
 - Prior work: Fiedler–Markham (1987), diagonal completion; [Traldi (2009), extended Cohn–Lempel equality](https://arxiv.org/abs/0903.4405).
 - [PDF](paper.pdf), [TeX](paper.tex), [unaltered original delivery](original.zip).
-- Run `lake build` and `python3 verify_mo338730.py` (Lean 4.36.0). Independent CI replay pending; a passing build of the partial modules is not end-to-end verification.
+- Run `lake build` and `python3 verify_mo338730.py` (Lean 4.36.0). The [CI build and independent finite checks passed](https://github.com/vexpaer/justsomepaper/actions/runs/47043984922).
 
 ## Remaining Lean work
 

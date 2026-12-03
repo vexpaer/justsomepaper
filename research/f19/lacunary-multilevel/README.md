@@ -12,7 +12,8 @@ Separate Status Reports
 * v1.2.2 applies P1 (refined Title/Abstract opening), P4 (exact coherent-state boundedness phrasing + 2-line derivation of $\rho(m,m+1) = 1 - \frac{1}{16m} + O(m^{-2})$), and P5 (tightened Remark 2.9 wording).
 2. Lean 4 Formalization Status (F19_LacunaryMultiLevel.lean)
 * The finite-support draft compiles with Lean 4.33.1. `wignerW_displaced_finiteFockSuperposition_integrable` follows from the Gaussian-times-polynomial expansion of Fock matrix elements in [FiniteFock.lean](../non-diagonal-operator-bridge/formalization/F19/FiniteFock.lean). The supporting theorem is included in the [operator-bridge axiom audit](../non-diagonal-operator-bridge/formalization/OperatorBridgeAudit.lean).
-* Two proof obligations remain: `crossWignerL1_lt_sqrt_two_mul_B` and `operator_displaced_lacunary_multilevel_gap_f19`. The latter has the manuscript's exact factor 1520 / 1521.
+* The vacuum cross integral is exactly `√(B_n)` and satisfies the strict off-diagonal bound. See [RadialCross.lean](../non-diagonal-operator-bridge/formalization/F19/RadialCross.lean).
+* Two proof obligations remain: `crossWignerL1_lt_sqrt_two_mul_B` for two positive indices and `operator_displaced_lacunary_multilevel_gap_f19`. The latter has the manuscript's exact factor 1520 / 1521.
 3. PDF & Build Log Status
 * Because the sandbox shell went offline during the leantar I/O error before pdflatex could be re-run on v1.2.2, this folder intentionally omits stale v1.2.1 PDF/log artifacts.
 * To generate a completely clean PDF and build log from scratch (zero stale .aux/.out):

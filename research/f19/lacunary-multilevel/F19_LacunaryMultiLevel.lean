@@ -6,7 +6,8 @@
   Target: the quantitative 1520/1521 bound of Theorem 3.3 in
   f19_lacunary_multilevel_v1.2.2.tex. The algebraic lemmas and the
   integrability of arbitrary displaced finite Fock superpositions compile.
-  The off-diagonal bound and the final operator inequality remain open.
+  The vacuum off-diagonal bound is verified. The two-positive-index case
+  and the final operator inequality remain open.
   - Scope strictly limited to M1. Does NOT formalize geometric lacunarity
     corollaries (Lemma 2.6), countable support (Theorem 3.6), Fejér summability
     (Lemma 3.5), or low-level 1 ≤ n ≤ 7 certificates (M2).
@@ -19,6 +20,7 @@ import F19.FockBargmann
 import F19.WeylDisplacement
 import F19.OperatorWigner
 import F19.FiniteFock
+import F19.RadialCross
 
 noncomputable section
 
@@ -145,20 +147,6 @@ def gammaOverlapRho (m n : ℕ) : ℝ :=
   Real.Gamma (((m + n : ℝ) / 4) + 1) /
     Real.sqrt (Real.Gamma ((m : ℝ) / 2 + 1) * Real.Gamma ((n : ℝ) / 2 + 1))
 
-/-- Generalized Laguerre polynomial `L_m^(α)(v)` for `m, α : ℕ`. -/
-def genLaguerre (m α : ℕ) (v : ℝ) : ℝ :=
-  ∑ j ∈ Finset.range (m + 1),
-    ((-1 : ℝ) ^ j) * (Nat.choose (m + α) (m - j) : ℝ) * (v ^ j) / (Nat.factorial j : ℝ)
-
-/-- Radial off-diagonal Wigner profile `g_{m,n}(u)` for `m ≤ n`. -/
-def crossWignerRadial (m n : ℕ) (u : ℝ) : ℝ :=
-  Real.exp (-u) * Real.sqrt ((Nat.factorial m : ℝ) / (Nat.factorial n : ℝ)) *
-    ((2 * u) ^ (((n - m : ℕ) : ℝ) / 2)) * genLaguerre m (n - m) (2 * u)
-
-/-- Radial off-diagonal Wigner L¹ integral `I_{m,n} = ∫_0^∞ |g_{m,n}(u)| du`. -/
-def crossWignerL1 (m n : ℕ) : ℝ :=
-  ∫ u in Set.Ioi (0 : ℝ), |crossWignerRadial m n u|
-
 /-- Finite Fock superposition vector `∑ n ∈ S, c n • |n⟩ ∈ ℓ²(ℕ, ℂ)`. -/
 def finiteFockSuperposition (S : Finset ℕ) (c : ℕ → ℂ) : FockSpace :=
   ∑ n ∈ S, c n • fockState n
@@ -170,7 +158,9 @@ def finiteFockSuperposition (S : Finset ℕ) (c : ℕ → ℂ) : FockSpace :=
 theorem crossWignerL1_lt_sqrt_two_mul_B {m n : ℕ} (hmn : m < n) :
     crossWignerL1 m n <
       Real.sqrt 2 * Real.sqrt (B_n m * B_n n) := by
-  sorry
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · exact crossWignerL1_vacuum_lt n
+  · sorry
 
 /-- **M1 Step 4:** Explicit Wigner integrability for any displaced finite
     Fock superposition (ensuring `wignerL1NormENNReal ψ = ENNReal.ofReal (wignerL1Norm ψ)`

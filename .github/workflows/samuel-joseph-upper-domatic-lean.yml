@@ -44,14 +44,23 @@ jobs:
           import pathlib, re
           s = pathlib.Path("lean-axioms.txt").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for name in ("upper_domatic_clique_bound", "samuel_joseph_counterexample_order_8", "samuel_joseph_counterexample_infinite_family"):
+          names = (
+              "upper_domatic_clique_bound",
+              "samuel_joseph_counterexample_order_8",
+              "samuel_joseph_counterexample_infinite_family",
+              "Gstar_diameter_le_two",
+              "Gfam_diameter_le_two",
+              "Gfam_clique_size_4r",
+              "Gfam_clique_le_4r",
+          )
+          for name in names:
               name = "UpperDomaticDisproof." + name
               pat = "'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
               hits = re.findall(pat, s)
               assert len(hits) == 1, f"Missing axiom report for {name}"
               axioms = {x.strip() for x in hits[0].split(",") if x.strip()}
               assert axioms <= allowed, (name, axioms - allowed)
-          print("All three theorem axiom checks passed.")
+          print(f"All {len(names)} theorem axiom checks passed.")
           PY
       - uses: actions/upload-artifact@v4
         if: always()

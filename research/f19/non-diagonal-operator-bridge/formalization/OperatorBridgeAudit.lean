@@ -12,3 +12,5 @@ import F19
 #print axioms F19.integrable_wignerInner_fockState
 #print axioms F19.wignerW_finite_fock_sum_integrable
 #print axioms F19.wignerW_displaced_finite_fock_sum_integrable
+#print axioms F19.crossWignerL1_vacuum
+#print axioms F19.crossWignerL1_vacuum_lt

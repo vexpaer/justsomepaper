@@ -5,7 +5,7 @@
 - [Howard (1961), Note on a paper of John W. Miles](https://doi.org/10.1017/S0022112061000317), p. 511.
 - Prior special-flow work: [arXiv:physics/0510114](https://arxiv.org/abs/physics/0510114); [Subbiah–Ganesh (2009)](https://doi.org/10.1007/S12044-009-0012-5).
 - [PDF](paper.pdf), [TeX](paper.tex), [unaltered original delivery](original.zip).
-- Run `lake build` and `python3 verify_howard_conjecture.py` (Lean 4.36.0). Independent CI replay pending; passing present code does not verify the PDE theorem.
+- Run `lake build` and `python3 verify_howard_conjecture.py` (Lean 4.36.0). The [CI build and independent finite checks passed](https://github.com/vexpaer/justsomepaper/actions/runs/47043984922).
 
 ## Remaining Lean work
 

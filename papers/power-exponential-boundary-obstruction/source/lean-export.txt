@@ -1,4 +1,5 @@
-﻿import Mathlib.Analysis.SpecialFunctions.Pow.Real
+﻿import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic
@@ -23,8 +24,7 @@ This file formalizes complete, elementary, zero-`sorry` disproofs of:
    disproved for all `n ≥ 4` on `(0, 1]^n`.
 
 
-Note on build environment: written and audited line-by-line for Mathlib4, not locally compiled
-via `lake build` due to sandbox environment limitations.
+The boundary obstruction for arbitrary exponents is formalized at the end of this file.
 -/
 
 
@@ -851,10 +851,103 @@ theorem disproof_theorem_1_4_all (n : ℕ) (hn : 4 ≤ n) :
   linarith
 
 
+open Filter
+open scoped Topology
+
+/-- The full boundary obstruction: for every admissible dimension and every
+exponent strictly above the logarithmic threshold, a witness lies in `(0,1]^n`. -/
+theorem boundary_obstruction (n : ℕ) (hn : 2 ≤ n) (r : ℝ)
+    (hr : Real.exp 1 * Real.log ((n : ℝ) / ((n : ℝ) - 1)) < r) :
+    ∃ x : Fin n → ℝ, (∀ i, 0 < x i ∧ x i ≤ 1) ∧
+      (n : ℝ) * diagProd r x < prodBaseSum r x := by
+  obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k + 1 := ⟨n - 1, by omega⟩
+  have hk : 0 < k := by omega
+  have hkR : 0 < (k : ℝ) := by exact_mod_cast hk
+  have hnR : (0 : ℝ) < (↑(k + 1) : ℝ) := by positivity
+  have hsub : (↑(k + 1) : ℝ) - 1 = (k : ℝ) := by push_cast; ring
+  rw [hsub] at hr
+  have hlog : 0 < Real.log ((↑(k + 1) : ℝ) / (k : ℝ)) := by
+    apply Real.log_pos
+    rw [lt_div_iff₀ hkR]
+    push_cast
+    linarith
+  have expOne_pos : 0 < Real.exp 1 := Real.exp_pos _
+  have hrpos : 0 < r := (mul_pos expOne_pos hlog).trans hr
+  let a := Real.exp (-1)
+  have ha : 0 < a := Real.exp_pos _
+  have ha1 : a ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
+  have halog : Real.log a = -1 := Real.log_exp _
+  have ha_eq : a = 1 / Real.exp 1 := by
+    simp [a, Real.exp_neg, one_div]
+  have hgap : (↑(k + 1) : ℝ) * a ^ (r * a) < (k : ℝ) := by
+    have ht : Real.log ((↑(k + 1) : ℝ) / (k : ℝ)) < r * a := by
+      rw [ha_eq, mul_one_div, lt_div_iff₀ expOne_pos, mul_comm]
+      exact hr
+    have hrat : (↑(k + 1) : ℝ) / (k : ℝ) < Real.exp (r * a) :=
+      (Real.log_lt_iff_lt_exp (div_pos hnR hkR)).mp ht
+    rw [Real.rpow_def_of_pos ha, halog, neg_one_mul, Real.exp_neg, ← div_eq_mul_inv,
+      div_lt_iff₀ (Real.exp_pos _)]
+    exact (div_lt_iff₀ hkR).mp hrat |>.trans_le (by rw [mul_comm])
+  let x (t : ℝ) : Fin (k + 1) → ℝ := Fin.cases a (fun _ => t)
+  let P (t : ℝ) := a * t ^ k
+  have hP (t : ℝ) : (∏ i, x t i) = P t := by
+    rw [Fin.prod_univ_succ]
+    simp [x, P]
+  have hdiag (t : ℝ) : diagProd r (x t) = a ^ (r * a) * (t ^ (r * t)) ^ k := by
+    rw [diagProd, Fin.prod_univ_succ]
+    simp [x]
+  have hsum (t : ℝ) : prodBaseSum r (x t) = (P t) ^ (r * a) + (k : ℝ) * (P t) ^ (r * t) := by
+    simp only [prodBaseSum, hP, Fin.sum_univ_succ, x, Fin.cases_zero, Fin.cases_succ]
+    simp
+  have ht0 : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
+  have hpos : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := eventually_mem_nhdsWithin
+  have hloglim : Tendsto (fun t : ℝ => Real.log t * t) (𝓝[>] 0) (𝓝 0) := by
+    simpa using tendsto_log_mul_rpow_nhdsGT_zero (r := 1) zero_lt_one
+  have hdiaglim : Tendsto (fun t : ℝ => t ^ (r * t)) (𝓝[>] 0) (𝓝 1) := by
+    have h := hloglim.const_mul r
+    have he := Real.continuous_exp.continuousAt.tendsto.comp h
+    simp only [mul_zero, Real.exp_zero] at he
+    refine he.congr' (hpos.mono fun t ht => ?_)
+    change Real.exp (r * (Real.log t * t)) = t ^ (r * t)
+    rw [Real.rpow_def_of_pos ht]
+    congr 1
+    ring
+  have hPlim : Tendsto P (𝓝[>] 0) (𝓝 0) := by
+    simpa [P, zero_pow hk.ne'] using (ht0.pow k).const_mul a
+  have hfirst : Tendsto (fun t : ℝ => (P t) ^ (r * a)) (𝓝[>] 0) (𝓝 0) := by
+    have h := (Real.continuousAt_rpow_const 0 (r * a) (.inr (mul_nonneg hrpos.le ha.le))).tendsto
+    simpa [Function.comp_def, Real.zero_rpow (mul_pos hrpos ha).ne'] using h.comp hPlim
+  have hsecond : Tendsto (fun t : ℝ => (P t) ^ (r * t)) (𝓝[>] 0) (𝓝 1) := by
+    have h := (ht0.const_mul (Real.log a)).add (hloglim.const_mul (k : ℝ))
+    have he := Real.continuous_exp.continuousAt.tendsto.comp (h.const_mul r)
+    simp only [mul_zero, add_zero, Real.exp_zero] at he
+    refine he.congr' (hpos.mono fun t ht => ?_)
+    change Real.exp (r * (Real.log a * t + (k : ℝ) * (Real.log t * t))) = (P t) ^ (r * t)
+    rw [Real.rpow_def_of_pos (show 0 < P t from mul_pos ha (pow_pos ht _))]
+    dsimp only [P]
+    rw [Real.log_mul ha.ne' (pow_ne_zero _ ht.ne'), Real.log_pow]
+    congr 1
+    ring
+  have hleft : Tendsto (fun t => (↑(k + 1) : ℝ) * diagProd r (x t))
+      (𝓝[>] 0) (𝓝 ((↑(k + 1) : ℝ) * a ^ (r * a))) := by
+    simp only [hdiag]
+    simpa using (((hdiaglim.pow k).const_mul (a ^ (r * a))).const_mul (↑(k + 1) : ℝ))
+  have hright : Tendsto (fun t => prodBaseSum r (x t)) (𝓝[>] 0) (𝓝 (k : ℝ)) := by
+    simp only [hsum]
+    simpa using hfirst.add (hsecond.const_mul (k : ℝ))
+  have hlt : ∀ᶠ t in 𝓝[>] 0, (↑(k + 1) : ℝ) * diagProd r (x t) < prodBaseSum r (x t) :=
+    hleft.eventually_lt hright hgap
+  have hone : ∀ᶠ t in 𝓝[>] (0 : ℝ), t < 1 := ht0.eventually (Iio_mem_nhds zero_lt_one)
+  obtain ⟨t, ⟨ht, h1⟩, hstrict⟩ := ((hpos.and hone).and hlt).exists
+  refine ⟨x t, ?_, hstrict⟩
+  intro i
+  exact Fin.cases ⟨ha, ha1⟩ (fun _ => ⟨ht, h1.le⟩) i
+
 #print axioms disproof_conjecture_3_1_all
 #print axioms disproof_conjecture_3_2_all
 #print axioms disproof_conjecture_3_3_all
 #print axioms disproof_theorem_1_4_all
+#print axioms boundary_obstruction
 
 
 end CoronelHuancas2014

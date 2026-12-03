@@ -37,52 +37,31 @@ jobs:
           fi
       - name: Build and audit main theorems
         run: |
-          set -o pipefail
+          set -euo pipefail
           lake build F19
+          lake env lean OperatorBridgeAudit.lean | tee lean-axioms.txt
           python3 - <<'PY'
+          import re
           from pathlib import Path
-          theorems = [
-              "F19.squeezedOnePhoton_sharp_f19",
-              "F19.twoLevel_laguerre_sharp_f19",
-              "F19.operator_displaced_squeezedOnePhoton_sharp_f19",
-              "F19.operator_displaced_twoLevel_sharp_f19",
-              "F19.wignerL1NormENNReal_weylDisplacement",
-              "F19.wignerL1NormENNReal_eq_ofReal",
-              "F19.wignerW_displaced_squeezedOnePhoton_integrable",
-              "F19.wignerW_displaced_twoLevel_integrable",
+
+          expected = [
+              line.removeprefix("#print axioms ")
+              for line in Path("OperatorBridgeAudit.lean").read_text().splitlines()
+              if line.startswith("#print axioms ")
           ]
-          lines = ["import F19"]
-          for t in theorems:
-              lines.append(f"#print axioms {t}")
-          Path("Audit.lean").write_text("\n".join(lines) + "\n", encoding="utf-8")
-          PY
-          lake env lean Audit.lean | tee lean-axioms.txt
-          python3 - <<'PY'
-          import pathlib, re, sys
-          text = pathlib.Path("lean-axioms.txt").read_text()
+          report = Path("lean-axioms.txt").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          if "sorryAx" in text:
-              print("sorryAx present")
-              sys.exit(1)
-          # Each axiom list should be a subset of the standard Mathlib axioms.
-          blocks = re.split(r'(?=^[\w.].* :)', text, flags=re.M)
-          checked = 0
-          for block in blocks:
-              m = re.search(r"'[^']+' depends on axioms: \[(.*)\]", block, re.S)
-              if not m:
-                  continue
-              checked += 1
-              axioms = {a.strip() for a in m.group(1).replace("\n", " ").split(",") if a.strip()}
-              extra = axioms - allowed
-              if extra:
-                  print("unexpected axioms:", sorted(extra))
-                  print(block)
-                  sys.exit(1)
-          if checked < 8:
-              print(f"expected 8 axiom audits, got {checked}")
-              print(text)
-              sys.exit(1)
-          print(f"ok: {checked} axiom audits within {sorted(allowed)}")
+          assert expected, "No axiom audit targets"
+          for name in expected:
+              pattern = (
+                  r"^'" + re.escape(name)
+                  + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$"
+              )
+              matches = re.findall(pattern, report, re.MULTILINE)
+              assert len(matches) == 1, f"Missing or ambiguous axiom audit: {name}"
+              extra = {axiom.strip() for axiom in matches[0].split(",") if axiom.strip()} - allowed
+              assert not extra, f"{name}: unexpected axioms {sorted(extra)}"
+          print(f"Checked {len(expected)} theorem axiom reports.")
           PY
       - uses: actions/upload-artifact@v4
         if: always()

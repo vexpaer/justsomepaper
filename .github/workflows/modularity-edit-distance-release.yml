@@ -36,9 +36,7 @@ jobs:
           tag=modularity-edit-distance-v1.0.0
           dir=papers/modularity-edit-distance
           if gh release view "$tag" >/dev/null 2>&1; then
-            test "$(git rev-list -n 1 "$tag")" = "$(git rev-parse HEAD)" || { echo "Existing version points to a different commit; refusing to overwrite"; exit 1; }
-            gh release upload "$tag" "$dir/modularity_edit_distance.pdf" "$dir/modularity_edit_distance.tex" "$dir/modularity-edit-distance-lean.zip" --clobber
-            gh release edit "$tag" --draft=false --latest=false
+            echo "Existing release is immutable. Checking published assets."
           else
             gh release create "$tag" "$dir/modularity_edit_distance.pdf" "$dir/modularity_edit_distance.tex" "$dir/modularity-edit-distance-lean.zip" --target "$(git rev-parse HEAD)" --title "Complete Graphs Maximize Modularity Edit Distance v1.0.0" --notes-file "$dir/README.md" --latest=false
           fi

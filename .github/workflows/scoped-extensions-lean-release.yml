@@ -44,8 +44,8 @@ jobs:
             version: v4.33.1
             mathlib: 'true'
             kind: text
-            audit: CoronelHuancas2014.disproof_conjecture_3_1_all CoronelHuancas2014.disproof_conjecture_3_2_all CoronelHuancas2014.disproof_conjecture_3_3_all CoronelHuancas2014.disproof_theorem_1_4_all
-            scope: "Fixed-r counterexamples, not the full general-r asymptotic obstruction."
+            audit: CoronelHuancas2014.disproof_conjecture_3_1_all CoronelHuancas2014.disproof_conjecture_3_2_all CoronelHuancas2014.disproof_conjecture_3_3_all CoronelHuancas2014.disproof_theorem_1_4_all CoronelHuancas2014.boundary_obstruction
+            scope: "Fixed-r counterexamples and the general-r boundary obstruction for every n ≥ 2."
           - dir: gamma-ratio-boundary-convexity
             module: BuricElezovicConjectureDisproof
             version: v4.33.1

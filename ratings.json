@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "Initial scope-based provisional labels; no full independent audit or six-component assessment. No quota used.",
+  "assessment_note": "13 projects have provisional six-component scores; remaining labels are initial scope-based estimates or Pending. No full independent mathematical or priority audit is implied. No grade quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -13,20 +13,43 @@
   },
   "counts": {
     "O": 0,
-    "E": 1,
-    "A": 12,
-    "P": 49,
+    "E": 2,
+    "A": 4,
+    "P": 56,
     "D": 23,
     "T": 6,
     "Pending": 9
   },
   "projects": {
     "papers/a37-carleman-siegel-convergence": {
-      "grade": "A",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 72,
-      "dimensions": null,
-      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+      "preliminary_total": 77,
+      "dimensions": {
+        "difficulty": 22,
+        "originality": 19,
+        "importance": 15,
+        "reach": 13,
+        "history_attention": 4,
+        "method_innovation": 4
+      },
+      "basis": "General coupled Siegel-domain small-denominator obstacle; explicit dimension-free geometric estimate under stated smallness and Diophantine hypotheses, combining binary-tree counting, sparse decomposition and scalar majorant inversion. Broad potential within nonlinear dynamics and Carleman methods; official scope match and mathematical correctness remain to be independently reviewed.",
+      "total": 77,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/a37-carleman-siegel-convergence/README.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/a37-carleman-siegel-convergence/A37_Carleman_Siegel_Convergence.tex",
+        "https://openquantumproblems.com/p/A37",
+        "https://arxiv.org/abs/2509.07155"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": 72
     },
     "papers/a41-pi-quadratic-lower-bound": {
       "grade": "P",
@@ -66,9 +89,33 @@
     "papers/barry-kevrekidis-collinear-vortices": {
       "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 75,
-      "dimensions": null,
-      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+      "preliminary_total": 77,
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 22,
+        "importance": 14,
+        "reach": 10,
+        "history_attention": 6,
+        "method_innovation": 4
+      },
+      "basis": "Two all-N conjectures on collinear alternating-sign vortices, with existence/uniqueness and spectral count; directed-cut and reciprocal-hinge argument, plus Cauchy and spectral methods. Source dates to 2013; latest project README reports passing main-theorem audits. Priority and full mathematical review remain provisional.",
+      "total": 77,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/barry-kevrekidis-collinear-vortices/README.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/barry-kevrekidis-collinear-vortices/ALTERNATIVE-PROOF.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/barry-kevrekidis-collinear-vortices/ALL-N-SPECTRAL-PROOF.md",
+        "https://arxiv.org/abs/1306.1545",
+        "https://github.com/vexpaer/justsomepaper/actions/runs/46931759881"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "E",
+      "previous_preliminary_total": 75
     },
     "papers/benakli-threshold-strong-dimension": {
       "grade": "P",
@@ -103,7 +150,12 @@
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Audit full shellability proof and geometric bridge.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/brunner-hanusa-zigzag-shellability/README.md"
+      ]
     },
     "papers/burger-secure-domination-stability": {
       "grade": "P",
@@ -176,11 +228,32 @@
       "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
     },
     "papers/enumerative-chromatic-choosability": {
-      "grade": "A",
+      "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+      "preliminary_total": 56,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 17,
+        "importance": 11,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 2
+      },
+      "basis": "All-chromatic-number construction and exact list-coloring deficit, extending known k=2,3 cases and established choosability tools; focused extremal combinatorics contribution.",
+      "total": 56,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/enumerative-chromatic-choosability/README.md",
+        "https://arxiv.org/abs/2505.05662"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": null
     },
     "papers/erdos-1110": {
       "grade": "P",
@@ -201,42 +274,88 @@
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Check claimed GL2–GL4 distinct-zero improvements and comparison with prior bounds.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erh-non-cm-clipped-energy-gl-m-rigidity/README.md"
+      ]
     },
     "papers/erh-non-cm-coset-collapse-zero-exclusion": {
       "grade": null,
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Audit zero-density and zero-exclusion estimates and theorem dependencies.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erh-non-cm-coset-collapse-zero-exclusion/README.md"
+      ]
     },
     "papers/erh-non-cm-critical-line-distinct-zeros": {
       "grade": null,
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Audit claimed critical-line proportion improvements and prior theorem dependencies.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erh-non-cm-critical-line-distinct-zeros/README.md"
+      ]
     },
     "papers/erh-non-cm-obstructions-reductions": {
       "grade": null,
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Separate original obstruction theorems and analytic reductions from known results.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erh-non-cm-obstructions-reductions/README.md"
+      ]
     },
     "papers/erh-off-line-artin-monomial-cones": {
       "grade": null,
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Review Artin holomorphy and reliance on prior theorems.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erh-off-line-artin-monomial-cones/README.md"
+      ]
     },
     "papers/f19": {
-      "grade": "A",
+      "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 15,
+        "importance": 13,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "basis": "Sharp phase-invariant single-mode inequality for countable Fock mixtures via Laguerre moments and Gamma bounds; general F19 remains open and operator identification is outside Lean coverage. Rate only frozen manuscript contribution.",
+      "total": 62,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/f19/README.md",
+        "https://arxiv.org/abs/2611.30969"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": null
     },
     "papers/fischermann-umd": {
       "grade": "P",
@@ -283,9 +402,31 @@
     "papers/ghswme-global-hyperbolicity": {
       "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 73,
-      "dimensions": null,
-      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+      "preliminary_total": 67,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 19,
+        "importance": 14,
+        "reach": 11,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "Arbitrary-order hyperbolicity for intended rotationally invariant 2D-GHSWME, extending prior finite-order numerical checks; explicit positive-pivot factorization and strict spectral interlacing. Reusable matrix argument and applied PDE relevance; priority provisional.",
+      "total": 67,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/ghswme-global-hyperbolicity/README.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/ghswme-global-hyperbolicity/paper.tex",
+        "https://arxiv.org/abs/2306.07202v3"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": 73
     },
     "papers/higher-order-fib-convolutions": {
       "grade": "P",
@@ -299,7 +440,12 @@
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Audit continuous spectral argument, compactness, critical layer and Bessel exclusion.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/howard-taylor-goldstein/README.md"
+      ]
     },
     "papers/ikhlef-eschouf-blidia-bplus-critical": {
       "grade": "P",
@@ -309,11 +455,33 @@
       "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
     },
     "papers/kim-five-vortex-stability": {
-      "grade": "A",
+      "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+      "preliminary_total": 58,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 11,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "basis": "Exact spectral certificates for two nonclassical equilibria, using earlier five-shape classification and general stability criteria; finite configuration scope.",
+      "total": 58,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/kim-five-vortex-stability/README.md",
+        "https://arxiv.org/abs/2609.15090v2",
+        "https://arxiv.org/abs/2610.00358"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": null
     },
     "papers/klostermeyer-mynhardt-ecd-theta": {
       "grade": "P",
@@ -358,11 +526,32 @@
       "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
     },
     "papers/maximal-hyperplane-stability": {
-      "grade": "A",
+      "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 12,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "Claimed full Question 12 stability bound and stronger nonintegral-coefficient estimate; prior weight bound, sharpness examples and special cases credited. Specialist scope.",
+      "total": 62,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/maximal-hyperplane-stability/README.md",
+        "https://arxiv.org/abs/2306.07574"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": null
     },
     "papers/metallic-beatty-minimality": {
       "grade": "P",
@@ -376,28 +565,96 @@
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Check global counting injection and unrestricted theorem.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/mo338730-helfgott-words-ranks/README.md"
+      ]
     },
     "papers/mo343351-cyclicality-index-3": {
       "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 73,
-      "dimensions": null,
-      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+      "preliminary_total": 66,
+      "dimensions": {
+        "difficulty": 20,
+        "originality": 19,
+        "importance": 11,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "Claimed solvability and complete classification into 17 structural families, requiring group-theoretic classification rather than a single example. Scope restricted to cyclicality index 3; prior direct-product case excluded from novelty. Based on project statement and documented verification, not an independent proof audit.",
+      "total": 66,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/mo343351-cyclicality-index-3/README.md",
+        "https://mathoverflow.net/questions/343351"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": 73
     },
     "papers/mo512552-normal-subgroup-density": {
       "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 71,
-      "dimensions": null,
-      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+      "preliminary_total": 66,
+      "dimensions": {
+        "difficulty": 19,
+        "originality": 19,
+        "importance": 11,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 4
+      },
+      "basis": "Claimed realization of all asymptotic normal-subgroup densities in [0,1] via localized abelian groups, dihedral sums and prime selection; constructive group-counting method. Proof and priority not independently audited in this rating pass.",
+      "total": 66,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/mo512552-normal-subgroup-density/README.md",
+        "https://mathoverflow.net/questions/512552"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": 71
     },
     "papers/modularity-edit-distance": {
-      "grade": "A",
+      "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 17,
+        "importance": 12,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "Universal extremal upper bound and stronger deletion statement using balanced-cut counting. Prior exact complete-graph bound and bipartition criterion credited; limited methodological novelty.",
+      "total": 60,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/modularity-edit-distance/README.md",
+        "https://arxiv.org/abs/2311.06875"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": null
     },
     "papers/n21-povm-subspace-bounds": {
       "grade": "P",
@@ -411,7 +668,12 @@
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Scope and proof/contribution review pending."
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Audit infinite-volume stochastic dynamics and explanation-tree argument; official O11 remains open.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/o11-glauber-pi-toom-time-crystal/README.md"
+      ]
     },
     "papers/o13-battery-entanglement-depth": {
       "grade": "P",
@@ -491,11 +753,33 @@
       "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
     },
     "papers/pomaro-icosahedral-60-vortex": {
-      "grade": "A",
+      "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
+      "preliminary_total": 55,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 17,
+        "importance": 10,
+        "reach": 6,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "basis": "Claimed completeness and uniqueness for a specific icosahedral 60-vortex configuration. Lean covers algebraic core rather than full geometric theorem; earlier framework and inaccessible thesis limit priority confidence.",
+      "total": 55,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/pomaro-icosahedral-60-vortex/README.md",
+        "https://arxiv.org/abs/2611.23270",
+        "https://arxiv.org/abs/2011.12243"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": null
     },
     "papers/power-exponential-boundary-obstruction": {
       "grade": "D",
@@ -519,18 +803,60 @@
       "basis": "Initial scope-based estimate from the repository index; full rubric scoring pending."
     },
     "papers/rfcs-projective-systems": {
-      "grade": "A",
+      "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": 70,
-      "dimensions": null,
-      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 12,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "basis": "Unconditional necessity and sharp boosted covering bound over arbitrary fields; previous sufficiency and conditional necessity credited. Important specialist result, but recently posed and bounded in scope.",
+      "total": 62,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/rfcs-projective-systems/README.md",
+        "https://arxiv.org/abs/2610.42006v1"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": 70
     },
     "papers/roberts-kite-four-vortex-stability": {
       "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 74,
-      "dimensions": null,
-      "basis": "Earlier preliminary assessment of project README; component scores not yet documented."
+      "preliminary_total": 71,
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 19,
+        "importance": 13,
+        "reach": 9,
+        "history_attention": 6,
+        "method_innovation": 3
+      },
+      "basis": "Computer-assisted classification for specified circulations, including Hamiltonian–Hopf endpoint, normal forms and resonance exclusions. Research direction dates to 2018. Nonlinear orbital stability not end-to-end formalized; prior special cases and independent proof review must be distinguished.",
+      "total": 71,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/roberts-kite-four-vortex-stability/README.md",
+        "https://arxiv.org/abs/1709.01242"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
+      "previous_grade": "A",
+      "previous_preliminary_total": 74
     },
     "papers/roy-hariharasubramanian-circulant-wordrep": {
       "grade": "D",

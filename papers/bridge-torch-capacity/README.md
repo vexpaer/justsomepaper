@@ -17,6 +17,10 @@ For people with crossing times 1, 2, ..., n and bridge capacity c ≥ 3, the for
 
 The capacity-three exact formula and recurrence recover results of Thang Pang Ern and Gerard Sayson (2026); the principal new exact cases are capacities four through eight. The manuscript also discusses the six-segment dual certificate at capacity nine; consult the paper for the precise scope of that discussion.
 
+## Follow-up: capacity nine
+
+[Exact formula for n ≥ 45 with n ≡ 9 (mod 18)](capacity-nine-residue.md), with an explicit 45-person schedule and a matching lower bound. This supplement is a mathematical proof; its new residue argument is not yet formalized in Lean.
+
 ## Files
 
 - bridge_torch_capacity.pdf — original 8-page manuscript PDF.

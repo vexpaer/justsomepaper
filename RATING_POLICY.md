@@ -36,6 +36,22 @@ Do not infer difficulty from page count, lines of Lean, computation time or AI e
 - Each completed assessment records six integer component scores, total, gate checks, evidence links, justification and assessment date. Unknown components remain null until supported; do not fill them to match a desired grade. Label preliminary scope-based estimates provisional; if contribution cannot yet be assessed, use Pending. Unfinished proof attempts receive no finalized grade; supported partial results may be rated independently. Provisional priority is not certified global novelty.
 - Use fixed external comparison examples when available; document changes to the rubric and re-assess historical entries consistently. Re-assess after a substantive scope change, priority correction, proof gap or newly supported result. No grade quotas or inflation.
 
+## Display convention
+
+Use the following Harry Potter-inspired Patronus motifs in README O.W.L. cells, keeping the grade letter visible:
+
+| Grade | Display | Motif |
+| --- | --- | --- |
+| O | 🐦‍🔥 **O** | Dumbledore — phoenix |
+| E | 🦦 **E** | Hermione — otter |
+| A | 🦌 **A** | Harry — stag |
+| P | 🐈 **P** | McGonagall — cat |
+| D | 🐇 **D** | Luna — hare |
+| T | 🐕 **T** | Ron — Jack Russell terrier |
+| Pending | 🥚 Pending | Not yet assessed |
+
+These are decorative display motifs, not additional assessment criteria. Keep raw grade letters (or null for Pending) in `ratings.json`. Both README project tables must use the emoji plus letter, and the root README's compact rating legend must show current project counts derived from `ratings.json`. Preserve this display format when adding, re-rating or migrating projects. Keep the full scoring explanation here rather than expanding the root README introduction.
+
 ## Maintenance
 
 `ratings.json` is the machine-readable initial inventory keyed by repository-relative project path. The root README O.W.L. column and independent formalization index should agree with it. The initial labels are preliminary estimates from project summaries and selected READMEs; null dimensions indicate that detailed scoring has not been performed. Preliminary totals, where present, are earlier estimates, not completed rubric assessments. Future assessors should replace them with evidence-based component scores rather than reverse-engineering a score to preserve a grade. Update the ratings when adding or revising projects; leave newly indexed projects Pending until assessable. Keep assessment history in Git and do not change proof or priority metadata merely to adjust a rating.

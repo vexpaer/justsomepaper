@@ -1,5 +1,7 @@
 # MathOverflow 512552 — Normal Subgroup Densities in Infinite Groups
 
+[Zenodo preprint v1.0.0](https://doi.org/10.5281/zenodo.24793893) · DOI `10.5281/zenodo.24793893`
+
 **Problem**: *Which reals in $[0,1]$ can be attained as a density of normal subgroups in an infinite group?*
 - MathOverflow: https://mathoverflow.net/questions/512552
 - Left to Solve: https://lefttosolve.com/p/mo-512552

@@ -1,5 +1,7 @@
 # Complete Proof of Andrew Vince (2017) Conjecture 3
 
+[Zenodo preprint v1.0.0](https://doi.org/10.5281/zenodo.24793911) · DOI `10.5281/zenodo.24793911`
+
 This repository contains a complete, machine-verified proof of **Conjecture 3** from Andrew Vince, *"Counting connected sets and connected partitions of a graph"*, *Australasian Journal of Combinatorics* **67**(2), 2017, pp. 281–293 (`https://ajc.maths.uq.edu.au/pdf/67/ajc_v67_p281.pdf`).
 
 ## Main Result

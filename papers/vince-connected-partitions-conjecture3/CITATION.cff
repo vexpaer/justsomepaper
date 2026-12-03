@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the archived preprint using the version-specific DOI."
+title: "Super-Exponential Growth of Connected Partitions in Dense Graph Families: A Complete Proof of Vince's Conjecture 3"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: "1.0.0"
+doi: "10.5281/zenodo.24793911"
+url: "https://doi.org/10.5281/zenodo.24793911"
+repository-code: "https://github.com/vexpaer/justsomepaper/releases/tag/vince-connected-partitions-conjecture3-v1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Super-Exponential Growth of Connected Partitions in Dense Graph Families: A Complete Proof of Vince's Conjecture 3"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026
+  doi: "10.5281/zenodo.24793911"
+  url: "https://doi.org/10.5281/zenodo.24793911"

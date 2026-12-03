@@ -1,5 +1,7 @@
 # Resolution of the Fischermann–Rautenbach–Volkmann (2003) Conjecture
 
+[Zenodo preprint v1.0.0](https://doi.org/10.5281/zenodo.24793808) · DOI `10.5281/zenodo.24793808`
+
 Complete mathematical proof, pure **Lean 4.36.0** formalization (zero Mathlib), and independent Python 3 verification of the **Fischermann–Rautenbach–Volkmann (2003) Conjecture** (*Discrete Mathematics* 260(1–3), 197–203; also Conjecture 2 in Fraboni & Shank, *Australasian J. Combin.* 46 (2010), 91–99).
 
 ## Main Result

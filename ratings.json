@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "98 projects have provisional six-component scores; 7 recorded projects are Pending (2 explicit Pending records and 5 legacy null-grade records). Seven indexed projects are not yet represented in ratings.json. Counts are registry-derived; no independent proof/priority certification and no quotas.",
+  "assessment_note": "99 projects have provisional six-component scores (many index-based estimates, not full source audits); 7 remain Pending. No independent proof/priority certification; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,12 +15,423 @@
     "O": 0,
     "E": 2,
     "A": 7,
-    "P": 62,
+    "P": 63,
     "D": 25,
     "T": 2,
     "Pending": 7
   },
   "projects": {
+    "formalizations/a14-graph-isomorphism-hsp": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 34,
+      "dimensions": {
+        "difficulty": 10,
+        "originality": 9,
+        "importance": 6,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "basis": "Provisional first Lean formalization of the rigid-graph S_n wr S_2 involution-HSP dichotomy and associated graph invariants; the mathematical results and examples are prior art, and A14 remains open.",
+      "total": 34,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a14-graph-isomorphism-hsp",
+        "https://openquantumproblems.com/p/A14",
+        "https://qipconference.org/2006/slides/sen.pdf",
+        "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Maps.html"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-dimension estimate for the scoped formalization only; no mathematical novelty credit; global Lean priority remains provisional."
+    },
+    "formalizations/akbari-well-indumatched-girth11": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 41,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 10,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "basis": "Formalization of prior biconditional for finite connected girth-11 graphs; not original mathematical theorem.",
+      "total": 41,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "D",
+      "previous_preliminary_total": null
+    },
+    "formalizations/bartier-deterministic-zombies-pendant": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 33,
+      "dimensions": {
+        "difficulty": 10,
+        "originality": 9,
+        "importance": 6,
+        "reach": 4,
+        "history_attention": 3,
+        "method_innovation": 1
+      },
+      "basis": "Formalization of prior strict-decrease counterexample and explicit small instance; limited scope.",
+      "total": 33,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "D",
+      "previous_preliminary_total": null
+    },
+    "formalizations/celano-sieger-spiro-conjecture-6-4": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 40,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 10,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "basis": "Formal proof of exact root multiplicity across multipartite orientations; prior mathematical proof credited.",
+      "total": 40,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "D",
+      "previous_preliminary_total": null
+    },
+    "formalizations/f12-reversible-correlating": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 46,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 11,
+        "importance": 9,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "basis": "Formalization of finite-dimensional correlating counterexamples and non-embeddability; prior mathematical content excluded from novelty.",
+      "total": 46,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "D",
+      "previous_preliminary_total": null
+    },
+    "formalizations/lucky-spots-parking-functions": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 40,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 10,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "basis": "Formalization of closed forms and asymptotics for specific parking-function problem.",
+      "total": 40,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "D",
+      "previous_preliminary_total": null
+    },
+    "formalizations/mizzi-unstable-asymmetric-graph-cycles": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 40,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 10,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "basis": "Formal coverage of revised cycle conjecture and disjoint strengthening; novelty assigned to Lean only.",
+      "total": 40,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "D",
+      "previous_preliminary_total": null
+    },
+    "formalizations/mo464808-tao-lie-algebra": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "basis": "New independent Lean formalization import; O.W.L. research-value assessment pending."
+    },
+    "formalizations/oeis-a277220-log-balancedness": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 38,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 10,
+        "importance": 7,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "basis": "Lean proof of prior Catalan–Fibonacci log-balancedness conjecture; Tencent prior proof credited.",
+      "total": 38,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "D",
+      "previous_preliminary_total": null
+    },
+    "formalizations/oeis-a326602": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 19,
+      "dimensions": {
+        "difficulty": 7,
+        "originality": 3,
+        "importance": 4,
+        "reach": 3,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Existing mathematical/formalization sources, first-formalization priority unestablished; small scope.",
+      "total": 19,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "T",
+      "previous_preliminary_total": null
+    },
+    "formalizations/oeis-a371798": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 26,
+      "dimensions": {
+        "difficulty": 8,
+        "originality": 8,
+        "importance": 4,
+        "reach": 4,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Formalization of algebraic generating function; focused sequence result.",
+      "total": 26,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "T",
+      "previous_preliminary_total": null
+    },
+    "formalizations/oeis-a379458": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 25,
+      "dimensions": {
+        "difficulty": 8,
+        "originality": 8,
+        "importance": 4,
+        "reach": 3,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Formalization of factorial-weighted recurrence; focused sequence result.",
+      "total": 25,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "T",
+      "previous_preliminary_total": null
+    },
+    "formalizations/oeis-a383410": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 28,
+      "dimensions": {
+        "difficulty": 9,
+        "originality": 8,
+        "importance": 5,
+        "reach": 4,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Formalization of binomial/Stirling closed form; limited reusable scope.",
+      "total": 28,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "T",
+      "previous_preliminary_total": null
+    },
+    "formalizations/rivera-kth-roots-parity": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 25,
+      "dimensions": {
+        "difficulty": 8,
+        "originality": 7,
+        "importance": 4,
+        "reach": 3,
+        "history_attention": 2,
+        "method_innovation": 1
+      },
+      "basis": "Formalization of known specialization of 2015 corollary; no mathematical novelty credited.",
+      "total": 25,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "T",
+      "previous_preliminary_total": null
+    },
+    "formalizations/txgraffiti-conjecture-1": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 19,
+      "dimensions": {
+        "difficulty": 7,
+        "originality": 3,
+        "importance": 4,
+        "reach": 3,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Prior mathematical results and unestablished Lean priority; small formalization contribution.",
+      "total": 19,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "T",
+      "previous_preliminary_total": null
+    },
+    "formalizations/vetrik-circulant-metric-dimension": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 39,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 10,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "basis": "Lean proof of known sharp lower bound for circulant metric dimension.",
+      "total": 39,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "previous_grade": "D",
+      "previous_preliminary_total": null
+    },
     "papers/a37-carleman-siegel-convergence": {
       "grade": "E",
       "assessment": "provisional",
@@ -384,6 +795,11 @@
       "previous_grade": "P",
       "previous_preliminary_total": null
     },
+    "papers/cairncross-alternating-path-throttling": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "basis": "New import; O.W.L. research-value assessment pending."
+    },
     "papers/cao-mou-wang-well-dominated-strong-product": {
       "grade": "P",
       "assessment": "provisional",
@@ -410,6 +826,62 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
+    },
+    "papers/chau-gosselin-circulant-metric-dimension": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 65,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 12,
+        "reach": 8,
+        "history_attention": 6,
+        "method_innovation": 3
+      },
+      "basis": "Complete proof of the long-standing Chau–Gosselin Conjecture 4.1.3 for an infinite family of circulant graphs, using single-cut distance profiles and a perfect-matching parity obstruction; the t=2 specialization and the prior upper bound are credited.",
+      "total": 65,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.7494/OpMath.2017.37.4.509",
+        "https://doi.org/10.7494/OpMath.2025.45.1.39",
+        "https://doi.org/10.7151/dmgt.2110",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/chau-gosselin-circulant-metric-dimension"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-dimension research-value assessment based on the original conjecture, its 2025 restatement, the reviewed manuscript, the complete Lean source package, and independent Python checks. Global priority remains provisional."
+    },
+    "papers/cko2024-spiral-vortex-sheets": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 58,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "basis": "The manuscript gives an explicit high-frequency instability threshold for every M ≥ 3 and a > 0, proves that each fixed-parameter exceptional-frequency set is finite, and constructs collinear zeros to show the almost-everywhere condition is sharp. The original CKO spectral criterion is credited as prior work. This is a complete resolution candidate for a recent specialist fluid-mechanics conjecture, with a substantial pure Lean development; cross-field reach and historical attention remain limited.",
+      "total": 58,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2305.08764",
+        "https://doi.org/10.1007/s00021-023-00847-y",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/cko2024-spiral-vortex-sheets",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/cko2024-spiral-vortex-sheets/PRIORITY.md"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional research-value estimate after reviewing the manuscript, proof outline, Lean source package and numerical verifier; mathematical priority remains provisional and no external peer review is recorded."
     },
     "papers/clow-kim-stacho-degenerate-disproof": {
       "grade": "P",
@@ -1440,6 +1912,35 @@
       "previous_grade": "A",
       "previous_preliminary_total": 73
     },
+    "papers/mo504074-sharp-nilpotent-products": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 2,
+        "method_innovation": 4
+      },
+      "basis": "Exact extremal formula for all k≥1,d≥2 resolves an unanswered MathOverflow problem. The lower-bound cascade is a new general construction; the upper bound applies the established Briançon–Skoda theorem. The problem has modest documented community attention, so importance/history scores are restrained.",
+      "total": 62,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://mathoverflow.net/questions/504074",
+        "https://lefttosolve.com/p/mo-504074",
+        "https://www.ms.uky.edu/~sohum/ma561/affgeom/BrSkThm_Lipman-Sathaye.pdf",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo504074-sharp-nilpotent-products",
+        "https://github.com/vexpaer/justsomepaper/blob/main/.github/workflows/mo504074-sharp-nilpotent-products-lean.yml"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component research-value estimate from the manuscript, original MO problem, and targeted priority search; not independent peer review or global priority certification."
+    },
     "papers/mo512552-normal-subgroup-density": {
       "grade": "A",
       "assessment": "provisional",
@@ -2368,479 +2869,6 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
-    },
-    "formalizations/akbari-well-indumatched-girth11": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 41,
-      "dimensions": {
-        "difficulty": 13,
-        "originality": 10,
-        "importance": 7,
-        "reach": 6,
-        "history_attention": 3,
-        "method_innovation": 2
-      },
-      "basis": "Formalization of prior biconditional for finite connected girth-11 graphs; not original mathematical theorem.",
-      "total": 41,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "D",
-      "previous_preliminary_total": null
-    },
-    "formalizations/bartier-deterministic-zombies-pendant": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 33,
-      "dimensions": {
-        "difficulty": 10,
-        "originality": 9,
-        "importance": 6,
-        "reach": 4,
-        "history_attention": 3,
-        "method_innovation": 1
-      },
-      "basis": "Formalization of prior strict-decrease counterexample and explicit small instance; limited scope.",
-      "total": 33,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "D",
-      "previous_preliminary_total": null
-    },
-    "formalizations/celano-sieger-spiro-conjecture-6-4": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 40,
-      "dimensions": {
-        "difficulty": 12,
-        "originality": 10,
-        "importance": 7,
-        "reach": 6,
-        "history_attention": 3,
-        "method_innovation": 2
-      },
-      "basis": "Formal proof of exact root multiplicity across multipartite orientations; prior mathematical proof credited.",
-      "total": 40,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "D",
-      "previous_preliminary_total": null
-    },
-    "formalizations/f12-reversible-correlating": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 46,
-      "dimensions": {
-        "difficulty": 14,
-        "originality": 11,
-        "importance": 9,
-        "reach": 7,
-        "history_attention": 3,
-        "method_innovation": 2
-      },
-      "basis": "Formalization of finite-dimensional correlating counterexamples and non-embeddability; prior mathematical content excluded from novelty.",
-      "total": 46,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "D",
-      "previous_preliminary_total": null
-    },
-    "formalizations/lucky-spots-parking-functions": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 40,
-      "dimensions": {
-        "difficulty": 13,
-        "originality": 10,
-        "importance": 7,
-        "reach": 6,
-        "history_attention": 2,
-        "method_innovation": 2
-      },
-      "basis": "Formalization of closed forms and asymptotics for specific parking-function problem.",
-      "total": 40,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "D",
-      "previous_preliminary_total": null
-    },
-    "formalizations/mizzi-unstable-asymmetric-graph-cycles": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 40,
-      "dimensions": {
-        "difficulty": 12,
-        "originality": 10,
-        "importance": 7,
-        "reach": 6,
-        "history_attention": 3,
-        "method_innovation": 2
-      },
-      "basis": "Formal coverage of revised cycle conjecture and disjoint strengthening; novelty assigned to Lean only.",
-      "total": 40,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "D",
-      "previous_preliminary_total": null
-    },
-    "formalizations/oeis-a277220-log-balancedness": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 38,
-      "dimensions": {
-        "difficulty": 12,
-        "originality": 10,
-        "importance": 7,
-        "reach": 5,
-        "history_attention": 2,
-        "method_innovation": 2
-      },
-      "basis": "Lean proof of prior Catalan–Fibonacci log-balancedness conjecture; Tencent prior proof credited.",
-      "total": 38,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "D",
-      "previous_preliminary_total": null
-    },
-    "formalizations/oeis-a326602": {
-      "grade": "T",
-      "assessment": "provisional",
-      "preliminary_total": 19,
-      "dimensions": {
-        "difficulty": 7,
-        "originality": 3,
-        "importance": 4,
-        "reach": 3,
-        "history_attention": 1,
-        "method_innovation": 1
-      },
-      "basis": "Existing mathematical/formalization sources, first-formalization priority unestablished; small scope.",
-      "total": 19,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "T",
-      "previous_preliminary_total": null
-    },
-    "formalizations/oeis-a371798": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 26,
-      "dimensions": {
-        "difficulty": 8,
-        "originality": 8,
-        "importance": 4,
-        "reach": 4,
-        "history_attention": 1,
-        "method_innovation": 1
-      },
-      "basis": "Formalization of algebraic generating function; focused sequence result.",
-      "total": 26,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "T",
-      "previous_preliminary_total": null
-    },
-    "formalizations/oeis-a379458": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 25,
-      "dimensions": {
-        "difficulty": 8,
-        "originality": 8,
-        "importance": 4,
-        "reach": 3,
-        "history_attention": 1,
-        "method_innovation": 1
-      },
-      "basis": "Formalization of factorial-weighted recurrence; focused sequence result.",
-      "total": 25,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "T",
-      "previous_preliminary_total": null
-    },
-    "formalizations/oeis-a383410": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 28,
-      "dimensions": {
-        "difficulty": 9,
-        "originality": 8,
-        "importance": 5,
-        "reach": 4,
-        "history_attention": 1,
-        "method_innovation": 1
-      },
-      "basis": "Formalization of binomial/Stirling closed form; limited reusable scope.",
-      "total": 28,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "T",
-      "previous_preliminary_total": null
-    },
-    "formalizations/rivera-kth-roots-parity": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 25,
-      "dimensions": {
-        "difficulty": 8,
-        "originality": 7,
-        "importance": 4,
-        "reach": 3,
-        "history_attention": 2,
-        "method_innovation": 1
-      },
-      "basis": "Formalization of known specialization of 2015 corollary; no mathematical novelty credited.",
-      "total": 25,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "T",
-      "previous_preliminary_total": null
-    },
-    "formalizations/txgraffiti-conjecture-1": {
-      "grade": "T",
-      "assessment": "provisional",
-      "preliminary_total": 19,
-      "dimensions": {
-        "difficulty": 7,
-        "originality": 3,
-        "importance": 4,
-        "reach": 3,
-        "history_attention": 1,
-        "method_innovation": 1
-      },
-      "basis": "Prior mathematical results and unestablished Lean priority; small formalization contribution.",
-      "total": 19,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "T",
-      "previous_preliminary_total": null
-    },
-    "formalizations/vetrik-circulant-metric-dimension": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 39,
-      "dimensions": {
-        "difficulty": 12,
-        "originality": 10,
-        "importance": 7,
-        "reach": 6,
-        "history_attention": 2,
-        "method_innovation": 2
-      },
-      "basis": "Lean proof of known sharp lower bound for circulant metric dimension.",
-      "total": 39,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/formalizations/README.md"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
-      "previous_grade": "D",
-      "previous_preliminary_total": null
-    },
-    "papers/cairncross-alternating-path-throttling": {
-      "grade": "Pending",
-      "assessment": "pending",
-      "basis": "New import; O.W.L. research-value assessment pending."
-    },
-    "formalizations/mo464808-tao-lie-algebra": {
-      "grade": "Pending",
-      "assessment": "pending",
-      "basis": "New independent Lean formalization import; O.W.L. research-value assessment pending."
-    },
-    "formalizations/a14-graph-isomorphism-hsp": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 34,
-      "dimensions": {
-        "difficulty": 10,
-        "originality": 9,
-        "importance": 6,
-        "reach": 5,
-        "history_attention": 2,
-        "method_innovation": 2
-      },
-      "basis": "Provisional first Lean formalization of the rigid-graph S_n wr S_2 involution-HSP dichotomy and associated graph invariants; the mathematical results and examples are prior art, and A14 remains open.",
-      "total": 34,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a14-graph-isomorphism-hsp",
-        "https://openquantumproblems.com/p/A14",
-        "https://qipconference.org/2006/slides/sen.pdf",
-        "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Maps.html"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-dimension estimate for the scoped formalization only; no mathematical novelty credit; global Lean priority remains provisional."
-    },
-    "papers/chau-gosselin-circulant-metric-dimension": {
-      "grade": "A",
-      "assessment": "provisional",
-      "preliminary_total": 65,
-      "dimensions": {
-        "difficulty": 18,
-        "originality": 18,
-        "importance": 12,
-        "reach": 8,
-        "history_attention": 6,
-        "method_innovation": 3
-      },
-      "basis": "Complete proof of the long-standing Chau–Gosselin Conjecture 4.1.3 for an infinite family of circulant graphs, using single-cut distance profiles and a perfect-matching parity obstruction; the t=2 specialization and the prior upper bound are credited.",
-      "total": 65,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://doi.org/10.7494/OpMath.2017.37.4.509",
-        "https://doi.org/10.7494/OpMath.2025.45.1.39",
-        "https://doi.org/10.7151/dmgt.2110",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/chau-gosselin-circulant-metric-dimension"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-dimension research-value assessment based on the original conjecture, its 2025 restatement, the reviewed manuscript, the complete Lean source package, and independent Python checks. Global priority remains provisional."
-    },
-    "papers/mo504074-sharp-nilpotent-products": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 62,
-      "dimensions": {
-        "difficulty": 18,
-        "originality": 18,
-        "importance": 10,
-        "reach": 10,
-        "history_attention": 2,
-        "method_innovation": 4
-      },
-      "basis": "Exact extremal formula for all k≥1,d≥2 resolves an unanswered MathOverflow problem. The lower-bound cascade is a new general construction; the upper bound applies the established Briançon–Skoda theorem. The problem has modest documented community attention, so importance/history scores are restrained.",
-      "total": 62,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://mathoverflow.net/questions/504074",
-        "https://lefttosolve.com/p/mo-504074",
-        "https://www.ms.uky.edu/~sohum/ma561/affgeom/BrSkThm_Lipman-Sathaye.pdf",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo504074-sharp-nilpotent-products",
-        "https://github.com/vexpaer/justsomepaper/blob/main/.github/workflows/mo504074-sharp-nilpotent-products-lean.yml"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component research-value estimate from the manuscript, original MO problem, and targeted priority search; not independent peer review or global priority certification."
     }
   }
 }

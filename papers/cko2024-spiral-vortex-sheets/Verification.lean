@@ -1,0 +1,6 @@
+import CKO2024.SpiralInstability
+
+#print axioms CKO2024.theorem1_birkhoff_rott_instability
+#print axioms CKO2024.theorem2_effective_large_alpha_instability
+#print axioms CKO2024.theorem3_conjecture_1_11_finite_and_measure_zero
+#print axioms CKO2024.theorem4_sharpness_collinear_zero

@@ -1,0 +1,102 @@
+name: CKO 2024 — spiral vortex sheets — Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/cko2024-spiral-vortex-sheets/**'
+      - '.github/workflows/cko2024-spiral-vortex-sheets-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/cko2024-spiral-vortex-sheets/**'
+      - '.github/workflows/cko2024-spiral-vortex-sheets-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack supplied proof bundle
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cko2024"
+          unzip -q papers/cko2024-spiral-vortex-sheets/proof-bundle.zip -d "$RUNNER_TEMP/cko2024"
+          test -s "$RUNNER_TEMP/cko2024/lean_cko2024/lakefile.toml"
+          test -s "$RUNNER_TEMP/cko2024/lean_cko2024/lean-toolchain"
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean and audit theorem axioms
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/cko2024/lean_cko2024"
+          lean --version
+          lake build
+          cp "$GITHUB_WORKSPACE/papers/cko2024-spiral-vortex-sheets/Verification.lean" Verification.lean
+          lake env lean Verification.lean | tee "$RUNNER_TEMP/lean-axioms.txt"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/lean-axioms.txt"; then
+            echo "Lean output contains sorryAx."
+            exit 1
+          fi
+          if grep -REn '^[[:space:]]*(axiom|opaque)[[:space:]]' . --include='*.lean'; then
+            echo "Custom axiom or opaque declaration found."
+            exit 1
+          fi
+          if grep -REn '\b(sorry|admit)\b' . --include='*.lean'; then
+            echo "Unfinished Lean proof found."
+            exit 1
+          fi
+      - name: Run independent Python verification
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/cko2024"
+          python3 verify_cko2024.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cko2024-lean-axioms
+          path: ${{ runner.temp }}/lean-axioms.txt
+          if-no-files-found: warn
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: cko2024-lean-axioms
+          path: ${{ runner.temp }}/lean-audit
+      - name: Publish versioned release after successful CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=cko2024-spiral-vortex-sheets-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          test -s "$RUNNER_TEMP/lean-audit/lean-axioms.txt"
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          This release contains the proof package for the almost-everywhere non-collinearity conjecture stated after Eq. (1.11) in Cieślak–Kokocki–Ożański (2024).
+
+          Theorem 1 formalizes the known spectral criterion. The new results are the explicit all-parameter high-frequency bound, finiteness of the exceptional frequency set for each fixed M and a, and a sharpness construction showing that collinear admissible frequencies do occur.
+
+          Mathematical priority and Lean priority are provisional. The supplied pure Lean 4.36.0 project and independent Python verifier are included.
+          NOTES
+          printf '\nCI run: https://github.com/%s/actions/runs/%s\nSource commit: %s\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" >> "$RUNNER_TEMP/release-notes.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "CKO 2024 — Spiral Vortex Sheets v1.0.0" --notes-file "$RUNNER_TEMP/release-notes.md" --latest=false \
+            papers/cko2024-spiral-vortex-sheets/manuscript.pdf \
+            papers/cko2024-spiral-vortex-sheets/proof-bundle.zip \
+            "$RUNNER_TEMP/lean-audit/lean-axioms.txt"
+          gh release view "$tag" --json isDraft,assets,url | jq -e '.isDraft == false and ([.assets[] | select(.size > 0)] | length == 3)'

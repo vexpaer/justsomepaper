@@ -1,3 +1,5 @@
+import C1HopfQuarticDerivation
+import C1HopfQuarticResonance
 import C1HopfCanonicalEnergy
 import C1HopfPlaneHomological
 import C1HopfAngularOperator
@@ -467,3 +469,13 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_gradient_shear_form
 #print axioms KiteDynamics.c1_hopf_rotation_inverse_offmean
 #print axioms KiteDynamics.c1_hopf_remove_nonresonant
+
+#print axioms KiteDynamics.c1_hopf_rotation_kinetic_commute
+#print axioms KiteDynamics.c1_hopf_linear_derivation_homogeneous
+#print axioms KiteDynamics.c1_hopf_angular_substitution_left_inverse
+#print axioms KiteDynamics.c1_hopf_real_quartic_angular_annihilator
+#print axioms KiteDynamics.c1_hopf_quartic_kinetic_nilpotent
+#print axioms KiteDynamics.c1_hopf_quartic_operators_commute
+#print axioms KiteDynamics.c1_hopf_quartic_kinetic_pow_zero
+#print axioms KiteDynamics.c1_hopf_quartic_rotation_annihilator
+#print axioms KiteDynamics.c1_hopf_quartic_resonant_decomposition

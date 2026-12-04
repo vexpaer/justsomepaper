@@ -96,6 +96,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1HopfPlaneHomological.lean](lean/C1HopfPlaneHomological.lean) proves the binary quartic radial coefficient formula via an explicit angular correction and checks preservation of the canonical form by the corresponding gradient-shear linearization. [C1HopfAngularOperator.lean](lean/C1HopfAngularOperator.lean) gives the finite inverse for eliminating nonresonant quartics, conditional on the stated operator identities; the operator instantiation and nonlinear stability proof are separate.
 
+[C1HopfQuarticDerivation.lean](lean/C1HopfQuarticDerivation.lean) proves the actual real angular and kinetic derivation identities on quartics. The angular operator has annihilating polynomial `D(D²+4)(D²+16)`; the kinetic operator commutes with it and its fifth power is zero. [C1HopfQuarticResonance.lean](lean/C1HopfQuarticResonance.lean) uses these identities to construct a real quartic generator removing all nonzero angular weights for every nonzero frequency. The surviving quartic lies in the kernel of the angular derivative. This verifies the normalized polynomial elimination; it is not a stability theorem for the physical flow.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

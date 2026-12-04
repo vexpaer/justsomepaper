@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "95 projects have provisional six-component scores (many index-based estimates, not full source audits); 5 remain Pending with separate projected scores. Projected scores are not completed-contribution grades. No independent proof/priority certification; no quotas.",
+  "assessment_note": "96 projects have provisional six-component scores (many index-based estimates, not full source audits); 5 remain Pending with separate projected scores. Projected scores are not completed-contribution grades. No independent proof/priority certification; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -16,7 +16,7 @@
     "E": 2,
     "A": 6,
     "P": 61,
-    "D": 24,
+    "D": 25,
     "T": 2,
     "Pending": 7
   },
@@ -2756,6 +2756,34 @@
       "grade": "Pending",
       "assessment": "pending",
       "basis": "New independent Lean formalization import; O.W.L. research-value assessment pending."
+    },
+    "formalizations/a14-graph-isomorphism-hsp": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 34,
+      "dimensions": {
+        "difficulty": 10,
+        "originality": 9,
+        "importance": 6,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "basis": "Provisional first Lean formalization of the rigid-graph S_n wr S_2 involution-HSP dichotomy and associated graph invariants; the mathematical results and examples are prior art, and A14 remains open.",
+      "total": 34,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a14-graph-isomorphism-hsp",
+        "https://openquantumproblems.com/p/A14",
+        "https://qipconference.org/2006/slides/sen.pdf",
+        "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Maps.html"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-dimension estimate for the scoped formalization only; no mathematical novelty credit; global Lean priority remains provisional."
     }
   }
 }

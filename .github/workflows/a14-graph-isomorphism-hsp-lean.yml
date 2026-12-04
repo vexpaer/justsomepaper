@@ -1,0 +1,80 @@
+name: A14 Graph Isomorphism HSP — Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/a14-graph-isomorphism-hsp/**'
+      - '.github/workflows/a14-graph-isomorphism-hsp-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/a14-graph-isomorphism-hsp/**'
+      - '.github/workflows/a14-graph-isomorphism-hsp-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build and audit
+        working-directory: formalizations/a14-graph-isomorphism-hsp/lean
+        run: |
+          set -euo pipefail
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' A14_Graph_Isomorphism_HSP.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          printf '%s\n' \
+            'import A14_Graph_Isomorphism_HSP' \
+            '#print axioms A14GraphIsomorphismHSP.isAut_subgroup' \
+            '#print axioms A14GraphIsomorphismHSP.iso_coset_bijection' \
+            '#print axioms A14GraphIsomorphismHSP.hspOracle_hides_subgroup' \
+            '#print axioms A14GraphIsomorphismHSP.rigid_hsp_noniso_trivial' \
+            '#print axioms A14GraphIsomorphismHSP.rigid_hsp_iso_involution' \
+            '#print axioms A14GraphIsomorphismHSP.iso_preserves_deg' \
+            '#print axioms A14GraphIsomorphismHSP.iso_preserves_walkMat' \
+            '#print axioms A14GraphIsomorphismHSP.iso_preserves_walkTrace' \
+            '#print axioms A14GraphIsomorphismHSP.cospectral_5v_identical_traces_and_noniso' \
+            '#print axioms A14GraphIsomorphismHSP.regular_6v_1wl_blind_and_noniso' \
+            '#print axioms A14GraphIsomorphismHSP.graphR6_is_rigid' \
+            '#print axioms A14GraphIsomorphismHSP.graphR6_wreath_involution_hsp' \
+            | lake env lean --stdin | tee axioms.txt
+          python3 -c 'import re; s=open("axioms.txt").read(); rows=re.findall(r"depends on axioms: \[([^\]]*)\]",s); n=len(rows)+s.count("does not depend on any axioms"); assert n==12, f"expected 12 audited declarations, got {n}: {s}"; allowed={"propext","Classical.choice","Quot.sound"}; assert all(set(x.strip() for x in r.split(",") if x.strip()) <= allowed for r in rows), s'
+
+      - name: Python verification
+        working-directory: formalizations/a14-graph-isomorphism-hsp
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/a14-venv"
+          "$RUNNER_TEMP/a14-venv/bin/pip" install numpy
+          "$RUNNER_TEMP/a14-venv/bin/python" verify_A14_graph_isomorphism_hsp.py
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=a14-graph-isomorphism-hsp-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=a14-graph-isomorphism-hsp/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/a14-graph-isomorphism-hsp"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "A14 Graph Isomorphism HSP Lean formalization v1.0.0" --notes "Mathematical results are prior art; Lean priority is provisional. A14 remains open. Lean build, axiom audit and Python verification passed in CI." --latest=false

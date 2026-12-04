@@ -1,0 +1,6 @@
+name = "A14_Graph_Isomorphism_HSP"
+version = "0.1.0"
+defaultTargets = ["A14_Graph_Isomorphism_HSP"]
+
+[[lean_lib]]
+name = "A14_Graph_Isomorphism_HSP"

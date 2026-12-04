@@ -50,8 +50,8 @@ jobs:
           cd "$LEAN_DIR"
           lake env lean AxiomAudit.lean 2>&1 | tee "$GITHUB_WORKSPACE/lean-axioms.txt"
           python3 - <<'PY'
-          import re
-          text = open('lean-axioms.txt', encoding='utf-8').read()
+          import os, re
+          text = open(os.path.join(os.environ['GITHUB_WORKSPACE'], 'lean-axioms.txt'), encoding='utf-8').read()
           lines = [line for line in text.splitlines() if line.strip().startswith('axioms:')]
           if len(lines) != 7:
               raise SystemExit(f'Expected 7 theorem axiom reports, got {len(lines)}')

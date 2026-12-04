@@ -8,7 +8,7 @@
 
 - **Mathematical proof priority: not first.** Qiyuan Ma's preprint, *The relations of a Lie subalgebra considered by Tao: a complete presentation*, Hexagon [2611.00542v1](https://hexagonmath.org/pdf/2611.00542v1), dated 2026-11-16, already proves the same canonical-map injectivity theorem (Theorem 1.1) and the free-subalgebra corollary for the symmetric brackets (Corollary 1.2(2)). The current package is dated 2026-12-03.
 - **Lean proof priority: provisional first complete proof located.** The Left to Solve page has an upstream Lean statement, but its page currently labels the claimed solution unverified and shows a proof stub containing `sorry`. Targeted public GitHub searches did not locate an earlier complete proof. This is a priority candidate, not a global certification.
-- **Verification:** the supplied package reports a clean Lean 4.36.0 build, 7,225 lines, 306 declarations, no Mathlib dependency, no `sorry`, and no custom axioms. Gemini's reported pass is accepted under the project's policy. The repository CI below performs an independent replay.
+- **Verification:** the supplied package reports a clean Lean 4.36.0 build, 7,225 lines, 306 declarations, no Mathlib dependency, no `sorry`, and no custom axioms. Gemini's reported pass is accepted under the project's policy. Independent [repository CI run 47250179742](https://github.com/vexpaer/justsomepaper/actions/runs/47250179742) also passed: Lean built all 16 jobs, all six audited declarations used only `propext`, `Classical.choice`, and `Quot.sound`, and the exact-rational Python verifier passed.
 
 ## Formalized scope
 

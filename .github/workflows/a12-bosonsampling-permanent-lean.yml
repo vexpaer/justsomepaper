@@ -1,0 +1,90 @@
+name: A12 BosonSampling permanent — Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/a12-bosonsampling-permanent/**'
+      - '.github/workflows/a12-bosonsampling-permanent-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/a12-bosonsampling-permanent/**'
+      - '.github/workflows/a12-bosonsampling-permanent-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/a12-bosonsampling-permanent/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' A12_BosonSampling_Permanent.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          lake env lean A12_BosonSampling_Permanent.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "perm_id",
+              "perm_scale_mat",
+              "perm_add_row0",
+              "perm_linear_pencil_expansion",
+              "fwdDiff_annihilates_lower_power",
+              "lipton_permanent_self_reduction",
+              "perm_mod2_eq_det_mod2",
+              "bosonsampling_interferometer_certs",
+              "glynn_n2_universal",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              pattern = r"'A12BosonSamplingPermanent\." + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+              rows = re.findall(pattern, s)
+              assert len(rows) == 1, f"missing or duplicate axiom audit for {name}: {s}"
+              actual = {x.strip() for x in rows[0].split(",") if x.strip()}
+              assert actual <= allowed, f"unexpected axiom footprint for {name}: {actual}"
+          PY
+      - name: Python verification
+        working-directory: formalizations/a12-bosonsampling-permanent
+        run: |
+          set -euo pipefail
+          python3 -m pip install numpy
+          python3 verify_A12_bosonsampling_permanent.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a12-bosonsampling-permanent-lean-axioms
+          path: formalizations/a12-bosonsampling-permanent/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=a12-bosonsampling-permanent-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=a12-bosampling-permanent/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/a12-bosonsampling-permanent"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "A12 BosonSampling permanent Lean formalization v1.0.0" --notes "Lean-only, scoped formalization. Mathematical results are prior art; provisional Lean priority is claimed only for the all-dimension, arbitrary-commutative-ring subset-mixing and finite-difference statements. Official Open Quantum Problem A12 remains open; this release is not a full A12 solution. Lean build, axiom audit and Python checks passed in CI." --latest=false

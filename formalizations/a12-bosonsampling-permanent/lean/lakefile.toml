@@ -1,0 +1,6 @@
+name = "A12_BosonSampling_Permanent"
+version = "0.1.0"
+defaultTargets = ["A12_BosonSampling_Permanent"]
+
+[[lean_lib]]
+name = "A12_BosonSampling_Permanent"

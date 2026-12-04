@@ -68,6 +68,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [VortexHamiltonian.lean](lean/VortexHamiltonian.lean) proves that the exact nonlinear fixed-impulse section is Hamiltonian for the restriction of the logarithmic vortex energy. The centered chart pulls the two-form back to a constant block built from the three entries of the reduced impulse form; the rotating-frame correction vanishes against fixed-impulse tangents. The reduced form is nondegenerate for `m ≠ 0, −3`. This establishes the Hamiltonian structure needed for the stability proof, not the normal-form or twist theorem hypotheses themselves.
 
+[C1EnergyAnalytic.lean](lean/C1EnergyAnalytic.lean) proves that the restricted logarithmic energy is real analytic near every collision-free point on the positive-width sheet. [C1QuarticJet.lean](lean/C1QuarticJet.lean) computes its Taylor polynomial through degree four along every line from the reference kite. The proof certifies the square-root and logarithm remainders, propagates them through the actual pair distances, and identifies the coefficients with the derivatives of the exact energy. The linear coefficient vanishes at a rotating equilibrium. This is the energy jet before any normal-form transformation; it does not certify cubic elimination, quartic twist, or stability.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

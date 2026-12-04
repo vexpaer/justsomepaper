@@ -1,3 +1,4 @@
+import C1QuarticJet
 import VortexHamiltonian
 import C1ReciprocalOrbital
 import C1NilpotentBounds
@@ -225,3 +226,15 @@ import C1Global
 #print axioms KiteDynamics.circulationGauge_hasDerivAt
 #print axioms KiteDynamics.c1_section_hamiltonian_deriv
 #print axioms KiteDynamics.c1_section_twoForm_nondegenerate
+#print axioms KiteDynamics.c1_section_radicand_analytic
+#print axioms KiteDynamics.c1_section_lift_analytic
+#print axioms KiteDynamics.c1_section_energy_analytic
+#print axioms KiteDynamics.c1_section_energy_analytic_at_kite
+#print axioms KiteDynamics.sqrt_quartic_remainder
+#print axioms KiteDynamics.log_quartic_remainder
+#print axioms KiteDynamics.c1_width_quartic
+#print axioms KiteDynamics.c1_energy_jet4_degree
+#print axioms KiteDynamics.c1_energy_quartic
+#print axioms KiteDynamics.analytic_iteratedDeriv_zero_of_quarticError
+#print axioms KiteDynamics.c1_energy_jet4_coeff
+#print axioms KiteDynamics.c1_energy_jet4_linear_zero

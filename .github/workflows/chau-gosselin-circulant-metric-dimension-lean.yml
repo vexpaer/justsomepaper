@@ -1,0 +1,57 @@
+name: Chau–Gosselin circulant metric dimension Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/chau-gosselin-circulant-metric-dimension/**'
+      - '.github/workflows/chau-gosselin-circulant-metric-dimension-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract source bundle
+        run: |
+          mkdir -p "$RUNNER_TEMP/circulant-metric-dimension"
+          unzip -q "papers/chau-gosselin-circulant-metric-dimension/CirculantMetricDim_Lean4_v4.36.0.zip" -d "$RUNNER_TEMP/circulant-metric-dimension"
+      - name: Build Lean project
+        run: |
+          cd "$RUNNER_TEMP/circulant-metric-dimension/CirculantMetricDim_Lean4_v4.36.0"
+          lake build
+      - name: Audit main theorem axioms
+        run: |
+          cd "$RUNNER_TEMP/circulant-metric-dimension/CirculantMetricDim_Lean4_v4.36.0"
+          lake env lean CirculantMetricDim/Verification.lean | tee audit.log
+          if grep -q 'sorryAx' audit.log; then
+            echo 'Unexpected sorryAx in theorem axiom audit'
+            exit 1
+          fi
+      - name: Reject placeholders in Lean source
+        run: |
+          cd "$RUNNER_TEMP/circulant-metric-dimension/CirculantMetricDim_Lean4_v4.36.0"
+          if grep -RniE '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide)([^[:alnum:]_]|$)' --include='*.lean' .; then
+            echo 'Placeholder or custom axiom token found'
+            exit 1
+          fi
+      - name: Independent Python verification
+        run: |
+          cd "$RUNNER_TEMP/circulant-metric-dimension/CirculantMetricDim_Lean4_v4.36.0"
+          python3 verify.py
+      - name: Publish release after successful verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG='chau-gosselin-circulant-metric-dimension-v1.0.0'
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" \
+              --title 'Chau–Gosselin circulant metric dimension v1.0.0' \
+              --notes 'Provisional first proof and first public Lean formalization located for Chau–Gosselin Conjecture 4.1.3 (even t >= 4, k >= 2). The t = 2 specialization is prior. CI runs Lean 4.36.0, theorem axiom audit, and independent Python verification.' \
+              "papers/chau-gosselin-circulant-metric-dimension/CirculantMetricDim_Lean4_v4.36.0.zip"
+          fi

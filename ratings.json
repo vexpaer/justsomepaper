@@ -14,7 +14,7 @@
   "counts": {
     "O": 0,
     "E": 2,
-    "A": 6,
+    "A": 7,
     "P": 61,
     "D": 25,
     "T": 2,
@@ -2784,6 +2784,34 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional six-dimension estimate for the scoped formalization only; no mathematical novelty credit; global Lean priority remains provisional."
+    },
+    "papers/chau-gosselin-circulant-metric-dimension": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 65,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 12,
+        "reach": 8,
+        "history_attention": 6,
+        "method_innovation": 3
+      },
+      "basis": "Complete proof of the long-standing Chau–Gosselin Conjecture 4.1.3 for an infinite family of circulant graphs, using single-cut distance profiles and a perfect-matching parity obstruction; the t=2 specialization and the prior upper bound are credited.",
+      "total": 65,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.7494/OpMath.2017.37.4.509",
+        "https://doi.org/10.7494/OpMath.2025.45.1.39",
+        "https://doi.org/10.7151/dmgt.2110",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/chau-gosselin-circulant-metric-dimension"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-dimension research-value assessment based on the original conjecture, its 2025 restatement, the reviewed manuscript, the complete Lean source package, and independent Python checks. Global priority remains provisional."
     }
   }
 }

@@ -13,44 +13,30 @@
     { grade: "Pending", range: "—", story: "An unhatched egg — who knows what magic is inside?" }
   ];
 
-  var SPECIMEN_MAP = [
-    ["A37", "papers/a37-carleman-siegel-convergence/"],
-    ["BK", "papers/barry-kevrekidis-collinear-vortices/"],
-    ["512552", "papers/mo512552-normal-subgroup-density/"],
-    ["343351", "papers/mo343351-cyclicality-index-3/"],
-    ["UMD", "papers/fischermann-umd/"],
-    ["2D", "papers/ghswme-global-hyperbolicity/"],
-    ["Kite", "papers/roberts-kite-four-vortex-stability/"],
-    ["4.1.3", "papers/chau-gosselin-circulant-metric-dimension/"],
-    ["C3", "papers/vince-connected-partitions-conjecture3/"],
-    ["O13", "papers/o13-battery-entanglement-depth/"],
-    ["F19", "papers/f19/"],
-    ["E27", "papers/e27-nonlocal-magic-constant/"],
-    ["E29", "papers/e29-magic-purity-threshold/"],
-    ["E28", "papers/e28-liu-low-yin-sre-disproof/"],
-    ["A41", "papers/a41-pi-quadratic-lower-bound/"],
-    ["E17", "papers/e17-antisymmetric-convergence/"],
-    ["O11", "papers/o11-glauber-pi-toom-time-crystal/"],
-    ["504074", "papers/mo504074-sharp-nilpotent-products/"],
-    ["GLₘ", "papers/erh-non-cm-clipped-energy-gl-m-rigidity/"],
-    ["CM", "papers/erh-non-cm-critical-line-distinct-zeros/"],
-    ["S₅", "papers/erh-off-line-artin-monomial-cones/"],
-    ["HTG", "papers/howard-taylor-goldstein/"],
-    ["338730", "papers/mo338730-helfgott-words-ranks/"],
-    ["CKO", "papers/cko2024-spiral-vortex-sheets/"],
-    ["V60", "papers/pomaro-icosahedral-60-vortex/"],
-    ["3×n", "papers/langton-torus-3xn/"],
-    ["K₁,₂", "papers/edge-mappings-p3/"],
-    ["C55", "papers/valencia-porras-hypersimplex-dual-graph/"],
-    ["C51", "papers/shahbaznejad-kazemi-pelayo-middle-power-dom/"],
-    ["Q4", "papers/modularity-edit-distance/"],
-    ["Q9", "papers/enumerative-chromatic-choosability/"],
-    ["Q12", "papers/maximal-hyperplane-stability/"],
-    ["879", "papers/erdos-879-uniform-elementary-bound/"],
-    ["1110", "papers/erdos-1110/"],
-    ["A376", "papers/oeis-a376586/"],
-    ["A394", "papers/forbidden-sum-complementary/"]
-  ];
+  var SPECIMEN_GLYPHS = {
+    "papers/a37-carleman-siegel-convergence": "A37",
+    "papers/barry-kevrekidis-collinear-vortices": "BK",
+    "papers/roberts-kite-four-vortex-stability": "Kite",
+    "papers/fischermann-umd": "UMD",
+    "papers/ghswme-global-hyperbolicity": "2D",
+    "papers/vince-connected-partitions-conjecture3": "C3",
+    "papers/mo512552-normal-subgroup-density": "512552",
+    "papers/mo343351-cyclicality-index-3": "343351",
+    "papers/chau-gosselin-circulant-metric-dimension": "4.1.3",
+    "papers/erh-non-cm-clipped-energy-gl-m-rigidity": "GLₘ",
+    "papers/erh-non-cm-critical-line-distinct-zeros": "CM",
+    "papers/howard-taylor-goldstein": "HTG",
+    "papers/mo338730-helfgott-words-ranks": "338730"
+  };
+
+  function autoGlyph(it) {
+    if (SPECIMEN_GLYPHS[it.key]) return SPECIMEN_GLYPHS[it.key];
+    var mCode = it.title.match(/\b([A-Z]\d{1,3}|MO\s*\d+|A\d{6})\b/);
+    if (mCode) return mCode[1].replace(/\s+/g, "");
+    var words = it.title.replace(/[^A-Za-z0-9\s]/g, " ").trim().split(/\s+/);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+    return words[0].slice(0, 4);
+  }
 
   function readerHref(relPath) {
     var key = relPath.replace(/\/$/, "");
@@ -333,10 +319,17 @@
         zenodoList.length + " Zenodo records by Vexpaer & many AI.";
     }
 
-    var plates = SPECIMEN_MAP.map(function (pair, idx) {
-      var it = byPath[pair[1]] || byPath[pair[1].replace(/\/$/, "")];
-      return { index: idx, glyph: pair[0], item: it };
-    }).filter(function (p) { return Boolean(p.item); });
+    var gradeRank = { O: 0, E: 1, A: 2 };
+    var topItems = items
+      .filter(function (it) { return it.grade === "O" || it.grade === "E" || it.grade === "A"; })
+      .sort(function (a, b) {
+        if (gradeRank[a.grade] !== gradeRank[b.grade]) return gradeRank[a.grade] - gradeRank[b.grade];
+        return (b.score || 0) - (a.score || 0);
+      });
+
+    var plates = topItems.map(function (it, idx) {
+      return { index: idx, glyph: autoGlyph(it), item: it };
+    });
 
     var grid = document.getElementById("specimen-grid");
     var glyphEl = document.getElementById("plate-glyph");
@@ -380,14 +373,17 @@
 
     if (grid && plates.length) {
       grid.innerHTML = "";
+      grid.classList.remove("glyph-grid--3", "glyph-grid--4");
+      if (plates.length <= 9) grid.classList.add("glyph-grid--3");
+      else if (plates.length <= 16) grid.classList.add("glyph-grid--4");
       plates.forEach(function (p, i) {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "glyph-cell";
         btn.setAttribute("data-plate-index", String(i));
         btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-        btn.title = p.item.title;
-        btn.textContent = p.glyph;
+        btn.title = p.item.title + " (O.W.L. " + p.item.grade + ")";
+        btn.innerHTML = '<span class="glyph-cell-mark">' + p.glyph + '</span><span class="glyph-cell-tier">' + p.item.grade + "</span>";
         grid.appendChild(btn);
       });
       renderPlate(plates[0]);

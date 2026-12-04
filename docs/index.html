@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="tokens.css?v=6">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="tokens.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script>(function(){try{var t=localStorage.getItem("justsomepaper-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
@@ -21,9 +21,9 @@
     <div class="container header-inner">
       <a class="wordmark" href="#top"><img class="brand-logo" src="logo.svg?v=3" alt="" width="28" height="28"><span>justsomepaper</span></a>
       <nav class="site-nav" aria-label="Primary">
+        <a href="#owl">O.W.L.</a>
         <a href="#specimen">Specimen</a>
         <a href="#archive">Archive</a>
-        <a href="#owl">O.W.L.</a>
         <a href="#zenodo">Zenodo</a>
         <a href="#craft">Verification</a>
       </nav>
@@ -57,11 +57,52 @@
       </div>
     </section>
 
+    <section id="owl" class="section section--paper-2">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">O.W.L. research rating.</h2>
+          <p class="section-note">Every project is graded on an absolute 100-point scale across six dimensions — no percentile quotas, no curve. Select a grade row to filter the archive.</p>
+        </div>
+
+        <div class="owl-layout">
+          <div class="table-wrap">
+            <table class="specimen-table owl-table">
+              <thead>
+                <tr>
+                  <th scope="col">Grade</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">The story behind the magic</th>
+                  <th scope="col">Projects</th>
+                </tr>
+              </thead>
+              <tbody id="owl-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="owl-rubric reveal">
+            <h3>Scoring rubric (100 points)</h3>
+            <dl class="rubric-list">
+              <div class="rubric-row"><dt>Mathematical difficulty</dt><dd class="mono">25</dd></div>
+              <div class="rubric-row"><dt>Originality</dt><dd class="mono">25</dd></div>
+              <div class="rubric-row"><dt>Problem importance</dt><dd class="mono">20</dd></div>
+              <div class="rubric-row"><dt>Theoretical reach</dt><dd class="mono">15</dd></div>
+              <div class="rubric-row"><dt>History and attention</dt><dd class="mono">10</dd></div>
+              <div class="rubric-row"><dt>Methodological innovation</dt><dd class="mono">5</dd></div>
+            </dl>
+            <div class="plate-links">
+              <a href="https://github.com/vexpaer/justsomepaper/blob/main/RATING_POLICY.md" target="_blank" rel="noopener noreferrer">Scoring policy</a>
+              <a href="https://github.com/vexpaer/justsomepaper/blob/main/ratings.json" target="_blank" rel="noopener noreferrer">ratings.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="specimen" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="section-title">From A37 to the critical line.</h2>
-          <p class="section-note">Select a catalogue plate to inspect its main result, O.W.L. rating, and open the full reader.</p>
+          <h2 class="section-title">Selected O, E, and A manuscripts.</h2>
+          <p class="section-note">Standout papers rated O, E, or A under the O.W.L. system, sorted by tier and score. Select a plate to inspect and open the reader.</p>
         </div>
 
         <div class="specimen-layout">
@@ -72,7 +113,7 @@
               <div id="plate-glyph" class="plate-glyph">A37</div>
               <div class="plate-meta-bar">
                 <span id="plate-section" class="plate-section-label">Quantum information</span>
-                <span id="plate-code" class="plate-code">O.W.L. E · 77/100</span>
+                <span id="plate-code" class="plate-code">O.W.L. E (77/100)</span>
               </div>
             </div>
 
@@ -87,7 +128,7 @@
             </div>
           </div>
 
-          <div id="specimen-grid" class="glyph-grid reveal" role="group" aria-label="Featured paper plates"></div>
+          <div id="specimen-grid" class="glyph-grid reveal" role="group" aria-label="Featured O, E, and A paper plates"></div>
         </div>
       </div>
     </section>
@@ -140,48 +181,7 @@
       </div>
     </section>
 
-    <section id="owl" class="section section--paper-2">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 class="section-title">O.W.L. research rating.</h2>
-          <p class="section-note">Internal v1.2 six-dimension research-value scale from ratings.json. Select a grade row to filter the archive.</p>
-        </div>
-
-        <div class="owl-layout">
-          <div class="table-wrap">
-            <table class="specimen-table owl-table">
-              <thead>
-                <tr>
-                  <th scope="col">Grade</th>
-                  <th scope="col">Score</th>
-                  <th scope="col">The story behind the magic</th>
-                  <th scope="col">Projects</th>
-                </tr>
-              </thead>
-              <tbody id="owl-tbody"></tbody>
-            </table>
-          </div>
-
-          <div class="owl-rubric reveal">
-            <h3>Scoring rubric (100 points)</h3>
-            <dl class="rubric-list">
-              <div class="rubric-row"><dt>Mathematical difficulty</dt><dd class="mono">25</dd></div>
-              <div class="rubric-row"><dt>Originality</dt><dd class="mono">25</dd></div>
-              <div class="rubric-row"><dt>Problem importance</dt><dd class="mono">20</dd></div>
-              <div class="rubric-row"><dt>Theoretical reach</dt><dd class="mono">15</dd></div>
-              <div class="rubric-row"><dt>History and attention</dt><dd class="mono">10</dd></div>
-              <div class="rubric-row"><dt>Methodological innovation</dt><dd class="mono">5</dd></div>
-            </dl>
-            <div class="plate-links">
-              <a href="https://github.com/vexpaer/justsomepaper/blob/main/RATING_POLICY.md" target="_blank" rel="noopener noreferrer">Scoring policy</a>
-              <a href="https://github.com/vexpaer/justsomepaper/blob/main/ratings.json" target="_blank" rel="noopener noreferrer">ratings.json</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="zenodo" class="section">
+    <section id="zenodo" class="section section--paper-2">
       <div class="container">
         <div class="section-head reveal">
           <h2 class="section-title">Published Zenodo records.</h2>
@@ -313,6 +313,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="reveal.js?v=6" defer></script>
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>

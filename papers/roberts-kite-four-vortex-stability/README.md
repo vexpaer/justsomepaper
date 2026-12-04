@@ -84,6 +84,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1HopfAverage.lean](lean/C1HopfAverage.lean) proves that the corresponding ellipse solves the real linearized equations after the frequency rescaling and that the full-period average of the actual pulled-back quartic is the exact three-pairing tensor contraction. The formula contains no trigonometric integrations or square roots on its coefficient side. A kernel-checked enclosure of its strictly positive value and the nonlinear stability argument are still separate steps.
 
+[C1RoundedIntervals.lean](lean/C1RoundedIntervals.lean) gives a sound exact-rational decimal-grid evaluator. [C1LogFreeJet.lean](lean/C1LogFreeJet.lean) removes only the constant log terms, leaving the positive-degree Taylor coefficients unchanged. [C1HopfCoefficientCertificate.lean](lean/C1HopfCoefficientCertificate.lean) certifies a tighter physical squared-frequency interval and connects the true cubic solution to the checker in [C1ResidualCertificate.lean](lean/C1ResidualCertificate.lean): independently bounded row defects and residuals imply coefficient enclosures. This establishes the verification route, not yet a quartic sign result.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

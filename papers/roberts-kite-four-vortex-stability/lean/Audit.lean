@@ -1,3 +1,4 @@
+import C1HopfCoefficientCertificate
 import C1HopfAverage
 import C1HopfNormalPlane
 import C1MidpointQuartic
@@ -384,3 +385,20 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_quartic_average
 #print axioms KiteDynamics.c1_hopf_ellipse_solves
 #print axioms KiteDynamics.c1_hopf_physical_quartic_average
+
+#print axioms KiteDynamics.c1_log_distance_split
+#print axioms KiteDynamics.c1_energy_homogeneous_log_free
+#print axioms KiteDynamics.c1_truncate_homogeneous
+#print axioms KiteDynamics.c1_cubic_true_coefficient_system
+#print axioms KiteDynamics.c1_cubic_true_coefficient_enclosure
+#print axioms KiteDynamics.c1_hopf_frequency_rounded
+#print axioms KiteDynamics.C1Intervals.Box.roundOut_sound
+#print axioms KiteDynamics.C1Intervals.Box.radd_sound
+#print axioms KiteDynamics.C1Intervals.Box.rmul_sound
+#print axioms KiteDynamics.C1Intervals.Box.rneg_sound
+#print axioms KiteDynamics.C1Intervals.Box.rinv_sound
+#print axioms KiteDynamics.C1Intervals.Expr.encloseRounded_sound
+#print axioms KiteDynamics.C1Intervals.certRoundedPos_sound
+#print axioms KiteDynamics.C1Intervals.c1_mulVec_norm_of_rows
+#print axioms KiteDynamics.C1Intervals.c1_linear_solution_residual_error
+#print axioms KiteDynamics.C1Intervals.c1_linear_solution_component_error

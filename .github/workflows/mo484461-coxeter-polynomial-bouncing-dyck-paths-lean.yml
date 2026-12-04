@@ -1,0 +1,85 @@
+name: MO 484461 — Lean and Python verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo484461-coxeter-polynomial-bouncing-dyck-paths/**'
+      - '.github/workflows/mo484461-coxeter-polynomial-bouncing-dyck-paths-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mo484461-coxeter-polynomial-bouncing-dyck-paths/**'
+      - '.github/workflows/mo484461-coxeter-polynomial-bouncing-dyck-paths-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/mo484461-coxeter-polynomial-bouncing-dyck-paths
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.36.0 and audit axioms
+        run: |
+          set -euo pipefail
+          unzip -q MO484461_Lean_Source.zip
+          cd MO484461_Lean
+          lean --version
+          lake clean
+          lake build
+          cat > AxiomAudit.lean <<'EOF'
+          import MO484461
+          #print axioms MO484461.mo484461_master_theorem
+          #print axioms MO484461.coxeter_poly_bouncing
+          #print axioms MO484461.coxeter_poly_recurrence
+          #print axioms MO484461.op_cofactor_eq_one
+          #print axioms MO484461.coxeter_periodic_bouncing
+          #print axioms MO484461.zaimi_formula_refuted
+          EOF
+          lake env lean AxiomAudit.lean | tee AxiomAudit.txt
+          if grep -q 'sorryAx' AxiomAudit.txt; then
+            echo "Unexpected sorryAx in audited declarations."
+            exit 1
+          fi
+          if grep -R -nE '^[[:space:]]*(axiom|admit)[[:space:]]' MO484461.lean MO484461 --include='*.lean'; then
+            echo "Custom axiom/admit declaration found."
+            exit 1
+          fi
+      - name: Run independent exact-arithmetic Python checks
+        run: python3 verify_mo484461.py
+      - name: Build manuscript PDF
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y texlive-luatex texlive-latex-extra texlive-fonts-recommended
+          lualatex -interaction=nonstopmode -halt-on-error MO484461_Coxeter_Polynomial_Bouncing_Dyck_Paths.tex
+          lualatex -interaction=nonstopmode -halt-on-error MO484461_Coxeter_Polynomial_Bouncing_Dyck_Paths.tex
+      - name: Publish release after successful main-branch verification
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG='mo484461-coxeter-polynomial-bouncing-dyck-paths-v1.0.0'
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            (cd MO484461_Lean && zip -q -r ../MO484461_Lean4_v4.36.0.zip MO484461.lean MO484461 lakefile.toml lean-toolchain lake-manifest.json)
+            cat > /tmp/release-notes.md <<'EOF'
+          Provisional first elementary determinant proof of the recurrence and exact cofactor identity asked in MathOverflow 484461. The geometric-sum Coxeter polynomial is prior work; this release records the new Cartan-polynomial proof, full Lean formalization, and independent exact-arithmetic checks.
+
+          Priority boundary: the 2018 MathOverflow 303487 answer already states the polynomial characterization and recurrence. Its displayed entrywise matrix formula fails for the bouncing path [2,2,2,1]. The 2024 MathOverflow 484461 question had no posted answer in the checked 2026-12-04 snapshot. An earlier 2026-12-01 Lean PR #166017 is statement-only and says no local Lean check was run; Lean priority remains provisional.
+          EOF
+            gh release create "$TAG" --target "$GITHUB_SHA" \
+              --title 'MO 484461 — Coxeter polynomial of bouncing Dyck paths v1.0.0' \
+              --notes-file /tmp/release-notes.md \
+              MO484461_Coxeter_Polynomial_Bouncing_Dyck_Paths.pdf \
+              MO484461_Coxeter_Polynomial_Bouncing_Dyck_Paths.tex \
+              MO484461_Lean_Source.zip \
+              MO484461_Lean4_v4.36.0.zip \
+              verify_mo484461.py
+          fi

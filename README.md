@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**103 research paper directories · 17 independent formalizations · 120 indexed projects**
+**104 research paper directories · 17 independent formalizations · 121 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 11 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 76 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 77 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 27 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
@@ -88,7 +88,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [Partial domination Vizing conjecture disproof](papers/partial-domination-vizing-disproof/) | Provisional first disproof on connected broom trees for every rational p in (0,1), with unbounded violation ratio | [Project details](papers/partial-domination-vizing-disproof/) | [Verification details](papers/partial-domination-vizing-disproof/) | 🐈 **P** |
 
-### Combinatorics and discrete mathematics (13)
+### Combinatorics and discrete mathematics (14)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -105,6 +105,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Full character spectra of projective systems](papers/rfcs-projective-systems/) | Complete resolution of Li–Li–Luo Conjecture 1 / Problem 5.1 (arXiv:2610.42006v1, 2026-10-30); sharp boosted covering bound over arbitrary fields | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/rfcs-projective-systems-v1.0.0) | [![RFCS](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=RFCS)](https://github.com/vexpaer/justsomepaper/actions/runs/46440250286/job/141923028602) | 🐈 **P** |
 | [Helfgott MO 338730 — Words and ranks](papers/mo338730-helfgott-words-ranks/) | Provisional first proof candidate for Problem 2 via signed ribbon graphs; Problem 1 prior | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo338730-helfgott-words-ranks-v0.1.0) | [![MO 338730](https://img.shields.io/badge/Scoped%20Lean%20CI-passed-brightgreen?label=MO%20338730)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo338730-howard-partial-lean.yml) | 🥚 Pending |
 | [Powers of two tiles — exponential counting lower bound](papers/powers-of-two-tiles-counting/) | Explicit all-n bound tau(P_n)^12 >= 6^(n+1) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/powers-of-two-tiles-counting-v1.0.0) | [![Powers-of-Two Tiles](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=Powers-of-Two%20Tiles)](https://github.com/vexpaer/justsomepaper/actions/runs/46652142840/job/142658843087) | 🐈 **P** |
+| [MO 484461 — Coxeter polynomial of bouncing Dyck paths](papers/mo484461-coxeter-polynomial-bouncing-dyck-paths/) | Provisional first elementary determinant proof of the recurrence and exact cofactor identity; the geometric-sum polynomial is prior (MO 303487); refutes Zaimi's entrywise matrix formula at $D=[2,2,2,1]$ | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo484461-coxeter-polynomial-bouncing-dyck-paths-v1.0.0) | [![MO 484461](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo484461-coxeter-polynomial-bouncing-dyck-paths-lean.yml?branch=main&label=MO%20484461)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo484461-coxeter-polynomial-bouncing-dyck-paths-lean.yml) | 🐈 **P** |
 
 ### OEIS and sequence identities (9)
 

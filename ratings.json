@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "118 projects have provisional six-component scores; 2 remain Pending in the registry. Counts are registry-derived; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites.",
+  "assessment_note": "119 projects have provisional six-component scores; 2 remain Pending in the registry. Counts are registry-derived; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,7 +15,7 @@
     "O": 0,
     "E": 2,
     "A": 11,
-    "P": 76,
+    "P": 77,
     "D": 27,
     "T": 2,
     "Pending": 2
@@ -3289,6 +3289,34 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/mo484461-coxeter-polynomial-bouncing-dyck-paths": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 50,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 13,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "A new elementary Cartan-polynomial determinant proof of the recurrence and cofactor identity asked in MO 484461, with a formal counterexample to the older entrywise Coxeter-matrix formula. The geometric-sum Coxeter polynomial itself is prior; the result is scoped to a new proof method and complete formalization.",
+      "total": 50,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://mathoverflow.net/questions/484461",
+        "https://mathoverflow.net/a/311511",
+        "https://github.com/lefttosolve2/open-math-agents/pull/166017",
+        "https://github.com/vexpaer/justsomepaper/tree/main/mo484461-coxeter-polynomial-bouncing-dyck-paths"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component score for the new elementary proof and its formalization. The geometric-sum polynomial is prior work; mathematical and Lean priority remain provisional."
     }
   }
 }

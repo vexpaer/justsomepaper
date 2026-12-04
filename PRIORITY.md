@@ -103,6 +103,8 @@ This register preserves the repository's recorded priority assessments and attri
 | [Flatten P-position enumeration](papers/flatten-ppositions/) | Provisional for Q1a–Q1e and their Lean formalization; Hida's P-position criterion (Theorem 1) and the $k=2$ limit (Corollary 2) are credited to Hida, *INTEGERS* 26 (2026) #G6 |
 | [Full character spectra of projective systems](papers/rfcs-projective-systems/) | Provisional (mathematical proof and Lean formalization); finite-field sufficiency, Alderson's r=1 theorem, and the original special and conditional cases credited |
 
+| [MO 484461 — Coxeter polynomial of bouncing Dyck paths](papers/mo484461-coxeter-polynomial-bouncing-dyck-paths/) | Mathematics: 🟡 provisional first elementary determinant proof of the recurrence/cofactor identity; the geometric-sum polynomial and recurrence statement are already in Zaimi's 2018 MO answer, while the displayed entrywise matrix formula fails at $D=[2,2,2,1]$. MO 484461 had no posted answer in the checked snapshot. Lean: 🟡 provisional first complete proof formalization; by14's earlier [PR #166017](https://github.com/lefttosolve2/open-math-agents/pull/166017) is a statement-only submission and explicitly says no local Lean check was run. |
+
 ### Number theory
 
 | Paper | Recorded priority and prior work |

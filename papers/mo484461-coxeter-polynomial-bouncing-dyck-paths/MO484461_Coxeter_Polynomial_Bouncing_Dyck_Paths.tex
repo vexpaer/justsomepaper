@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,78,119}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{\color{primary}The Coxeter Polynomial Recurrence for Bouncing Dyck Paths}\\[4pt]
+\large A Direct Unimodular Proof, Exact Cofactor Identity, Refutation of the Valley Formula,\\
+and Machine-Checked Formalization in Pure Lean~4}
+\author{Formalized Research Resolution of MathOverflow~484461 (\texttt{mo-484461})}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a complete, elementary, and fully machine-checked resolution of MathOverflow Question~484461 (\emph{Coxeter polynomial of bouncing Dyck paths}), which asks why the Coxeter matrix $\phi_D = -C_D^{-1} C_D^{\mathsf{T}}$ of every bouncing Dyck path $D = [c_1, \dots, c_n]$ ($n \ge 2$) satisfies the one-term recurrence
+\[
+  \det(x I_n - \phi_D) = 1 + x \det(x I_{n-1} - \phi_{D'})
+\]
+for its tail $D' = [c_2, \dots, c_n]$, and equivalently why the $(c_1, 1)$-cofactor $(-1)^{c_1+1}\det\bigl((x I_n - \phi_D)_{c_1,1}\bigr)$ equals $1$ identically in $\mathbb{Z}[x]$, without invoking Gjergji Zaimi's flawed explicit formula $\phi_D = A_n + Y_D - X_D^{\mathsf{T}}$. By lifting the characteristic polynomial to the Cartan polynomial matrix $M_D(x) = x C_D + C_D^{\mathsf{T}}$ (using $\det C_D = 1$), a single unimodular congruence $R_1 \leftarrow R_1 - R_2$, $C_1 \leftarrow C_1 - C_2$ in the descending case $c_1 \ge 3$ and direct border expansion in the bounce case $c_1 = 2$ yield the uniform two-term recurrence $\det M_D(x) = (x+1)\det M_{D'}(x) - x\det M_{D''}(x)$, from which $\det(x I_n - \phi_D) = \sum_{k=0}^n x^k$ and the one-term recurrence follow immediately. We further prove that the $(1,1)$-principal submatrix of $\phi_D$ equals $\phi_{D'}$ for \emph{all} Dyck paths, determine the exact first column of $\phi_D$ for all bouncing Dyck paths, deduce the exact cofactor identity $(-1)^{c_1+1}\det\bigl((x I_n - \phi_D)_{c_1,1}\bigr) = 1$ in $\mathbb{Z}[x]$, establish periodicity $\phi_D^{n+1} = I_n$ via a self-contained Cayley--Hamilton proof, exhibit the minimal bouncing counterexample $D = [2,2,2,1]$ ($n = 4$) refuting Zaimi's formula, and prove the exact $2^{n-2}$ enumeration bijection. Every theorem is formally verified end-to-end in pure Lean~4.36.0 (3{,}015 lines, 149 theorems, zero Mathlib, zero \texttt{sorry}, core axioms only).
+\end{abstract}
+
+\takeaway{Main Resolution}{For every bouncing Dyck path $D = [c_1, \dots, c_n]$ of length $n \ge 2$ with tail $D' = [c_2, \dots, c_n]$, we have $\det(x I_n - \phi_D) = \det(x C_D + C_D^{\mathsf{T}}) = \sum_{k=0}^{n} x^k = 1 + x \det(x I_{n-1} - \phi_{D'})$ and $(-1)^{c_1 + 1} \det\bigl((x I_n - \phi_D)_{c_1, 1}\bigr) = 1$ identically in $\mathbb{Z}[x]$, bypassing Zaimi's invalid entrywise formula $\phi_D = A_n + Y_D - X_D^{\mathsf{T}}$ (which already fails at $D = [2,2,2,1]$).}
+
+\section{Introduction and Problem Statement}
+
+In the representation theory of finite-dimensional linear Nakayama algebras, isomorphism classes of algebras with $n$ simple modules correspond bijectively to \emph{Dyck paths} (Kupisch series) of length $n$~\cite{MO303487,MO484461}.
+
+\begin{definition}[Dyck Path and Bouncing Dyck Path]
+A \emph{Dyck path} of length $n \ge 1$ is a sequence $D = [c_1, c_2, \dots, c_n]$ of positive integers satisfying:
+\begin{enumerate}
+  \item $c_n = 1$, and $c_i \ge 2$ for every $1 \le i \le n - 1$;
+  \item $c_{i+1} \ge c_i - 1$ for every $1 \le i \le n - 1$.
+\end{enumerate}
+By backward induction from $c_n = 1$, these axioms imply $i + c_i - 1 \le n$ for all $1 \le i \le n$. A Dyck path $D = [c_1, \dots, c_n]$ is called \emph{bouncing} if it is a concatenation of descending runs ending in $2$ followed by the terminal $1$:
+\[
+  D = [a_1+1, a_1, \dots, 3, 2,\; a_2+1, a_2, \dots, 3, 2,\; \dots,\; a_r+1, a_r, \dots, 3, 2,\; 1],
+\]
+or equivalently, if for every $1 \le i \le n - 1$, either $c_i = 2$ or $c_{i+1} = c_i - 1$. For $n \ge 2$, the \emph{tail} $D' := [c_2, \dots, c_n]$ of a (bouncing) Dyck path is again a (bouncing) Dyck path of length $n - 1$.
+\end{definition}
+
+\begin{definition}[Cartan and Coxeter Matrices]
+For a Dyck path $D = [c_1, \dots, c_n]$ of length $n$, its \emph{Cartan matrix} $C_D \in M_n(\mathbb{Z})$ is the upper-triangular unipotent $(0,1)$-matrix with entries
+\[
+  (C_D)_{i,j} = \begin{cases}
+    1 & \text{if } i \le j \le i + c_i - 1,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+Since $C_D$ is upper-triangular with $1$'s on the diagonal, $\det(C_D) = 1$ and $C_D^{-1} \in M_n(\mathbb{Z})$. The \emph{Coxeter matrix} of $D$ is
+\[
+  \phi_D := - C_D^{-1} C_D^{\mathsf{T}} \in M_n(\mathbb{Z}),
+\]
+and its \emph{Coxeter polynomial} is the characteristic polynomial $\chi_{\phi_D}(x) := \det(x I_n - \phi_D) \in \mathbb{Z}[x]$.
+\end{definition}
+
+In his answer to MathOverflow~303487~\cite{MO303487}, Gjergji Zaimi sketched an inductive proof that every bouncing Dyck path has Coxeter polynomial $\sum_{k=0}^n x^k$, claiming both an explicit formula $\phi_D = A_n + Y_D - X_D^{\mathsf{T}}$ and the recurrence $\det(x I_n - \phi_D) = 1 + x \det(x I_{n-1} - \phi_{D'})$ via permutation expansion. In MathOverflow~484461~\cite{MO484461}, the author observed that Zaimi's matrix formula $\phi_D = A_n + Y_D - X_D^{\mathsf{T}}$ fails even for bouncing Dyck paths, and asked for a complete, valid proof of the recurrence
+\begin{equation}\label{eq:recurrence}
+  \det(x I_n - \phi_D) = 1 + x \det(x I_{n-1} - \phi_{D'}),
+\end{equation}
+and of the resulting column-1 cofactor identity $(-1)^{j+1}\det\bigl((x I_n - \phi_D)_{j,1}\bigr) = 1$ (with $j = c_1$).
+
+The key insight of our proof is that one should \emph{not} expand $\det(x I_n - \phi_D)$ directly in terms of the complicated inverse matrix $C_D^{-1}$. Instead, multiplying on the left by the unimodular matrix $C_D$ eliminates $C_D^{-1}$ altogether and exposes an elementary two-term recurrence on $M_D(x) = x C_D + C_D^{\mathsf{T}}$.
+
+\section{Cartan Polynomial Reduction and the Two-Term Recurrence}
+
+\begin{theorem}[Cartan Polynomial Congruence]\label{thm:cartan-poly}
+For every Dyck path $D$ of length $n \ge 1$,
+\[
+  \det(x I_n - \phi_D) = \det(x C_D + C_D^{\mathsf{T}}) \qquad \text{in } \mathbb{Z}[x].
+\]
+\end{theorem}
+
+\begin{proof}
+Since $C_D \phi_D = -C_D C_D^{-1} C_D^{\mathsf{T}} = -C_D^{\mathsf{T}}$, we have the exact matrix identity in $M_n(\mathbb{Z}[x])$:
+\[
+  C_D (x I_n - \phi_D) = x C_D - C_D \phi_D = x C_D + C_D^{\mathsf{T}}.
+\]
+Because $C_D$ is upper-triangular with $1$'s on the diagonal, left multiplication by $C_D$ is a composition of upward row-addition operations (adding multiples of later rows $k > i$ to row $i$), which preserves the determinant over any commutative ring. Hence $\det(x C_D + C_D^{\mathsf{T}}) = \det\bigl(C_D(x I_n - \phi_D)\bigr) = \det(x I_n - \phi_D)$.
+\end{proof}
+
+Define $M_D(x) := x C_D + C_D^{\mathsf{T}} \in M_n(\mathbb{Z}[x])$. Its $(1,1)$-principal submatrix is immediately $M_{D'}(x)$, because $(C_D)_{i+1,j+1} = (C_{D'})_{i,j}$ for all $1 \le i, j \le n - 1$.
+
+\begin{lemma}[Bordered Determinant Expansion]\label{lem:border}
+Let $R$ be a commutative ring and $M \in M_{n+2}(R)$ ($n \ge 0$) be a matrix whose first row is supported in columns $\{1, 2\}$ and whose first column is supported in rows $\{1, 2\}$:
+\[
+  M_{1,j} = 0 \quad (j \ge 3), \qquad M_{i,1} = 0 \quad (i \ge 3).
+\]
+Then, writing $M' := M_{1,1}$ for the $(1,1)$-minor and $M'' := (M')_{1,1}$ for the trailing $n \times n$ principal submatrix,
+\[
+  \det(M) = M_{1,1} \det(M') - M_{1,2} M_{2,1} \det(M'').
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding $\det(M)$ along row~1 leaves only the $j = 1$ and $j = 2$ terms:
+\[
+  \det(M) = M_{1,1} \det(M_{1,1}) - M_{1,2} \det(M_{1,2}).
+\]
+In the submatrix $M_{1,2}$ (row~1 and column~2 deleted), column~1 has entry $M_{2,1}$ in its first row and $0$ in every subsequent row (since $M_{i,1} = 0$ for $i \ge 3$). Expanding $\det(M_{1,2})$ along column~1 gives $\det(M_{1,2}) = M_{2,1} \det(M'')$, and substituting back yields the claim.
+\end{proof}
+
+\begin{theorem}[Uniform Two-Term Recurrence]\label{thm:two-term}
+Let $D = [c_1, c_2, \dots, c_n]$ be a bouncing Dyck path of length $n \ge 3$, with tails $D' = [c_2, \dots, c_n]$ and $D'' = [c_3, \dots, c_n]$. Then
+\[
+  \det M_D(x) = (x + 1) \det M_{D'}(x) - x \det M_{D''}(x) \qquad \text{in } \mathbb{Z}[x].
+\]
+\end{theorem}
+
+\begin{proof}
+Since $D$ is bouncing, either $c_1 = 2$ or $c_1 \ge 3$ with $c_2 = c_1 - 1$.
+
+\textbf{Case 1: $c_1 = 2$.} Row~1 of $C_D$ has $1$'s exclusively in columns $1$ and $2$, so column~1 of $C_D^{\mathsf{T}}$ has $1$'s exclusively in rows $1$ and $2$. Hence $M_D(x) = x C_D + C_D^{\mathsf{T}}$ already satisfies the hypotheses of Lemma~\ref{lem:border} with
+\[
+  (M_D(x))_{1,1} = x + 1, \qquad (M_D(x))_{1,2} = x, \qquad (M_D(x))_{2,1} = 1.
+\]
+Lemma~\ref{lem:border} immediately gives $\det M_D(x) = (x+1)\det M_{D'}(x) - x \det M_{D''}(x)$.
+
+\textbf{Case 2: $c_1 \ge 3$.} Because $D$ is bouncing, $c_2 = c_1 - 1$. Consequently, the right endpoint of row~1 of $C_D$ is $1 + c_1 - 1 = c_1$, and the right endpoint of row~2 of $C_D$ is $2 + c_2 - 1 = c_1$. Thus, for every $j \ge 3$:
+\[
+  (C_D)_{1,j} = (C_D)_{2,j}, \qquad (C_D)_{j,1} = (C_D)_{j,2} = 0,
+\]
+and therefore $(M_D(x))_{1,j} = (M_D(x))_{2,j}$ and $(M_D(x))_{j,1} = (M_D(x))_{j,2}$ for all $j \ge 3$. Perform the two elementary determinant-preserving operations
+\[
+  R_1 \leftarrow R_1 - R_2, \qquad C_1 \leftarrow C_1 - C_2
+\]
+on $M_D(x)$ to obtain a matrix $\widetilde{M}(x)$ with $\det \widetilde{M}(x) = \det M_D(x)$. Since neither operation alters rows $2, \dots, n$ in columns $2, \dots, n$, the $(1,1)$-principal submatrix of $\widetilde{M}(x)$ is still $M_{D'}(x)$. On the border:
+\begin{itemize}
+  \item For $j \ge 3$: $\widetilde{M}(x)_{1,j} = (M_D(x))_{1,j} - (M_D(x))_{2,j} = 0$ and $\widetilde{M}(x)_{j,1} = (M_D(x))_{j,1} - (M_D(x))_{j,2} = 0$.
+  \item At $(1,2)$ and $(2,1)$: $\widetilde{M}(x)_{1,2} = x - (x + 1) = -1$ and $\widetilde{M}(x)_{2,1} = 1 - (x + 1) = -x$.
+  \item At $(1,1)$: $\widetilde{M}(x)_{1,1} = \bigl((x+1) - 1\bigr) - \bigl(x - (x+1)\bigr) = x - (-1) = x + 1$.
+\end{itemize}
+Applying Lemma~\ref{lem:border} to $\widetilde{M}(x)$ yields
+\[
+  \begin{aligned}\det M_D(x) &= \det \widetilde{M}(x) = (x+1)\det M_{D'}(x) - (-1)(-x)\det M_{D''}(x) \\ &= (x+1)\det M_{D'}(x) - x\det M_{D''}(x).\end{aligned}\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Closed Form and One-Term Recurrence]\label{thm:main-recurrence}
+For every bouncing Dyck path $D$ of length $n \ge 1$,
+\[
+  \det(x I_n - \phi_D) = \sum_{k=0}^{n} x^k \qquad \text{in } \mathbb{Z}[x].
+\]
+Consequently, for every bouncing Dyck path $D = [c_1, \dots, c_n]$ of length $n \ge 2$ with tail $D' = [c_2, \dots, c_n]$,
+\[
+  \det(x I_n - \phi_D) = 1 + x \det(x I_{n-1} - \phi_{D'}).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $g_n(x) := \sum_{k=0}^n x^k \in \mathbb{Z}[x]$, which satisfies $g_1(x) = 1 + x$, $g_2(x) = 1 + x + x^2$, and the algebraic identities
+\[
+  g_{n+2}(x) = (x + 1) g_{n+1}(x) - x g_n(x), \qquad g_{n+1}(x) = 1 + x g_n(x).
+\]
+By Theorem~\ref{thm:cartan-poly}, it suffices to prove $\det M_D(x) = g_n(x)$ by strong induction on $n \ge 1$.
+\begin{itemize}
+  \item For $n = 1$, $D = [1]$ and $M_{[1]}(x) = (x + 1)$, so $\det M_{[1]}(x) = 1 + x = g_1(x)$.
+  \item For $n = 2$, $D = [2, 1]$ and $M_{[2,1]}(x) = \bigl(\begin{smallmatrix} x+1 & x \\ 1 & x+1 \end{smallmatrix}\bigr)$, so $\det M_{[2,1]}(x) = (x+1)^2 - x = 1 + x + x^2 = g_2(x)$.
+  \item For $n \ge 3$, both $D'$ and $D''$ are bouncing of lengths $n-1$ and $n-2$. By Theorem~\ref{thm:two-term} and the induction hypothesis,
+  \[
+    \det M_D(x) = (x + 1) g_{n-1}(x) - x g_{n-2}(x) = g_n(x).
+  \]
+\end{itemize}
+Finally, for $n \ge 2$, $\det(x I_n - \phi_D) = g_n(x) = 1 + x g_{n-1}(x) = 1 + x \det(x I_{n-1} - \phi_{D'})$.
+\end{proof}
+
+\section{Block Structure of \texorpdfstring{$\phi_D$}{phi\_D} and Proof of the Cofactor Identity}
+
+We now connect Theorem~\ref{thm:main-recurrence} directly to the column-1 Laplace expansion formulated in MathOverflow~484461.
+
+\begin{theorem}[Universal $(1,1)$-Minor Identity]\label{thm:universal-minor}
+For \emph{every} Dyck path $D = [c_1, \dots, c_n]$ of length $n \ge 2$ (whether bouncing or not), the $(1,1)$-principal submatrix of $\phi_D$ equals $\phi_{D'}$.
+\end{theorem}
+
+\begin{proof}
+Write $C_D$ in block upper-triangular form
+\[
+  C_D = \begin{pmatrix} 1 & u^{\mathsf{T}} \\ 0 & C_{D'} \end{pmatrix},
+  \qquad
+  C_D^{-1} = \begin{pmatrix} 1 & -u^{\mathsf{T}} C_{D'}^{-1} \\ 0 & C_{D'}^{-1} \end{pmatrix},
+\]
+where $u \in \mathbb{Z}^{n-1}$ has $1$'s in its first $c_1 - 1$ coordinates and $0$'s thereafter. Multiplying $-C_D^{-1}$ by $C_D^{\mathsf{T}} = \bigl(\begin{smallmatrix} 1 & 0 \\ u & C_{D'}^{\mathsf{T}} \end{smallmatrix}\bigr)$ gives
+\begin{equation}\label{eq:block-phi}
+  \phi_D = -C_D^{-1} C_D^{\mathsf{T}} =
+  \begin{pmatrix}
+    -(1 - u^{\mathsf{T}} C_{D'}^{-1} u) & u^{\mathsf{T}} C_{D'}^{-1} C_{D'}^{\mathsf{T}} \\
+    -C_{D'}^{-1} u & -C_{D'}^{-1} C_{D'}^{\mathsf{T}}
+  \end{pmatrix}.
+\end{equation}
+The bottom-right $(n-1) \times (n-1)$ block is identically $-C_{D'}^{-1} C_{D'}^{\mathsf{T}} = \phi_{D'}$.
+\end{proof}
+
+\begin{theorem}[First Column of $\phi_D$ and Exact Cofactor Identity]\label{thm:cofactor}
+Let $D = [c_1, \dots, c_n]$ be a bouncing Dyck path of length $n \ge 2$, and set $j := c_1 \in \{2, \dots, n\}$. Then:
+\begin{enumerate}
+  \item Column~1 of $\phi_D$ is the negative standard basis vector $-e_j$: that is, $(\phi_D)_{1,1} = 0$ and $(\phi_D)_{i,1} = -\delta_{i,j}$ for all $1 \le i \le n$.
+  \item Expanding $\det(x I_n - \phi_D)$ along column~1 yields
+  \[
+    \det(x I_n - \phi_D) = x \det(x I_{n-1} - \phi_{D'}) + (-1)^{j+1} \det\bigl((x I_n - \phi_D)_{j,1}\bigr).
+  \]
+  \item Consequently, the $(j,1)$-cofactor is identically constant in $\mathbb{Z}[x]$:
+  \[
+    (-1)^{j+1} \det\bigl((x I_n - \phi_D)_{j,1}\bigr) = 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), we show that column~$j$ of $C_D$ equals column~1 of $C_D^{\mathsf{T}}$, i.e., $(C_D)_{i,j} = (C_D)_{1,i}$ for every $1 \le i \le n$:
+\begin{itemize}
+  \item If $i > j = c_1$, then $(C_D)_{i,j} = 0$ (below the diagonal) and $(C_D)_{1,i} = 0$ (since $i > c_1$).
+  \item If $i = j = c_1$, then $(C_D)_{j,j} = 1$ and $(C_D)_{1,c_1} = 1$.
+  \item If $1 \le i < j = c_1$, then because $D$ is bouncing, the first descending run satisfies $c_i = c_1 - (i - 1)$, so $i + c_i - 1 = c_1 = j \ge i$, whence $(C_D)_{i,j} = 1 = (C_D)_{1,i}$.
+\end{itemize}
+Therefore $C_D^{\mathsf{T}} e_1 = C_D e_j$, and multiplying on the left by $-C_D^{-1}$ gives $\phi_D e_1 = -C_D^{-1} C_D^{\mathsf{T}} e_1 = -e_j$.
+
+For (2), column~1 of $x I_n - \phi_D$ has $x$ in row~1, $+1$ in row~$j \ge 2$, and $0$ in every other row. Laplace expansion along column~1 together with Theorem~\ref{thm:universal-minor} yields
+\[
+  \det(x I_n - \phi_D) = x \det(x I_{n-1} - \phi_{D'}) + (-1)^{j+1} \cdot 1 \cdot \det\bigl((x I_n - \phi_D)_{j,1}\bigr).
+\]
+For (3), subtracting $x \det(x I_{n-1} - \phi_{D'})$ from both sides of Theorem~\ref{thm:main-recurrence} immediately yields $(-1)^{j+1} \det\bigl((x I_n - \phi_D)_{j,1}\bigr) = 1$ in $\mathbb{Z}[x]$.
+\end{proof}
+
+\section{Refutation of Zaimi's Formula, Periodicity, and Enumeration}
+
+\begin{theorem}[Minimal Bouncing Counterexample to Zaimi's Formula]\label{thm:zaimi-refuted}
+Zaimi's claimed formula $\phi_D = A_n + Y_D - X_D^{\mathsf{T}}$ from~\cite{MO303487} fails already for the bouncing Dyck path $D = [2, 2, 2, 1]$ of length $n = 4$.
+\end{theorem}
+
+\begin{proof}
+For $D = [2,2,2,1]$, $C_D = I_4 + N$ where $N$ is the nilpotent upper-shift matrix ($N_{i,i+1} = 1$). Its exact inverse is $C_D^{-1} = I_4 - N + N^2 - N^3$, giving
+\[
+  \phi_{[2,2,2,1]} = -C_D^{-1} C_D^{\mathsf{T}} =
+  \begin{pmatrix}
+    0 & 0 & 0 & 1 \\
+    -1 & 0 & 0 & -1 \\
+    0 & -1 & 0 & 1 \\
+    0 & 0 & -1 & -1
+  \end{pmatrix},
+  \qquad
+  A_4 + Y_D - X_D^{\mathsf{T}} =
+  \begin{pmatrix}
+    0 & 0 & -1 & 0 \\
+    -1 & 0 & 0 & -1 \\
+    0 & -1 & 0 & 1 \\
+    0 & 0 & -1 & -1
+  \end{pmatrix}.
+\]
+In particular, $(\phi_D)_{1,3} = 0 \ne -1 = (A_4 + Y_D - X_D^{\mathsf{T}})_{1,3}$ and $(\phi_D)_{1,4} = 1 \ne 0 = (A_4 + Y_D - X_D^{\mathsf{T}})_{1,4}$.
+\end{proof}
+
+\begin{remark}[Failure Statistics on Bouncing Dyck Paths]
+Exhaustive exact computation for $1 \le n \le 10$ (Table~\ref{tab:zaimi}) reveals that Zaimi's formula holds on $F_{n+1}$ (the Fibonacci numbers $1, 1, 2, 3, 5, 8, 13, 21, 34, 55$) of the $2^{n-2}$ bouncing Dyck paths of length $n \ge 2$---precisely those without two consecutive bounces $c_i = c_{i+1} = 2$ before the penultimate entry---and fails on the remaining $2^{n-2} - F_{n+1}$ paths.
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact verification across all 512 bouncing Dyck paths for $1 \le n \le 10$: count of bouncing paths, verification of Theorems~\ref{thm:main-recurrence}--\ref{thm:periodicity}, and failure counts of Zaimi's formula $\phi_D = A_n + Y_D - X_D^{\mathsf{T}}$.}
+\label{tab:zaimi}
+\begin{tabularx}{\linewidth}{rrrrX}
+\toprule
+$n$ & Bouncing paths & Recurrence \& Cofactor $=1$ & Zaimi failures & Zaimi successes ($F_{n+1}$) \\
+\midrule
+1  &   1 &   1 /   1 &   0 &  1 \\
+2  &   1 &   1 /   1 &   0 &  1 \\
+3  &   2 &   2 /   2 &   0 &  2 \\
+4  &   4 &   4 /   4 &   1 &  3 (first failure: $[2,2,2,1]$) \\
+5  &   8 &   8 /   8 &   3 &  5 \\
+6  &  16 &  16 /  16 &   8 &  8 \\
+7  &  32 &  32 /  32 &  19 & 13 \\
+8  &  64 &  64 /  64 &  43 & 21 \\
+9  & 128 & 128 / 128 &  94 & 34 \\
+10 & 256 & 256 / 256 & 201 & 55 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{theorem}[Periodicity via Cayley--Hamilton and Exact Enumeration]\label{thm:periodicity}
+\leavevmode
+\begin{enumerate}
+  \item For every bouncing Dyck path $D$ of length $n \ge 1$, the Coxeter matrix satisfies $\sum_{k=0}^{n} \phi_D^k = 0$ and therefore $\phi_D^{n+1} = I_n$.
+  \item For every $n \ge 2$, the map sending a bouncing Dyck path $D = [c_1, \dots, c_n]$ to the bit vector $\bigl(\mathbf{1}_{c_1 = 2}, \dots, \mathbf{1}_{c_{n-2} = 2}\bigr) \in \{0, 1\}^{n-2}$ is a bijection; hence there are exactly $2^{n-2}$ bouncing Dyck paths of length $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), over $M_n(\mathbb{Z}[x])$ the adjugate identity reads $\operatorname{adj}(x I_n - \phi_D)(x I_n - \phi_D) = \det(x I_n - \phi_D) I_n$. Writing any polynomial matrix $P(x) = \sum_{k=0}^{N-1} P_k x^k \in M_n(\mathbb{Z}[x])$, right evaluation at $A = \phi_D$ sends $P(x)(x I_n - A)$ to the telescoping sum $\sum_{k=0}^{N} (P_{k-1} - P_k A) A^k = 0$. Applying this to $P(x) = \operatorname{adj}(x I_n - \phi_D)$ and using Theorem~\ref{thm:main-recurrence} gives $\sum_{k=0}^n \phi_D^k = 0$. Multiplying on the right by $\phi_D - I_n$ telescopes to $\phi_D^{n+1} - I_n = 0$.
+
+For (2), in any bouncing Dyck path of length $n \ge 2$, $c_n = 1$ and $c_{n-1} = 2$ are forced (since $2 \le c_{n-1} \le 2$), and for each $1 \le i \le n - 2$ the bit $\mathbf{1}_{c_i = 2}$ uniquely determines $c_i$ from $c_{i+1}$ via $c_i = 2$ if the bit is $1$ and $c_i = c_{i+1} + 1$ otherwise.
+\end{proof}
+
+\section{Pure Lean~4 Formalization and Verification Summary}
+
+All results in this paper have been formalized end-to-end in pure Lean~4.36.0 with zero external dependencies (no Mathlib), zero \texttt{sorry}, zero warnings, and strictly core Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The architecture is summarized in Table~\ref{tab:lean}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Module inventory of the pure Lean~4.36.0 formalization \texttt{MO484461\_Lean} (3{,}015 lines, 149 theorems, zero Mathlib).}
+\label{tab:lean}
+{\small\begin{tabularx}{\linewidth}{lrrX}
+\toprule
+Module & Lines & Thms & Contents \\
+\midrule
+\texttt{CRing.lean} & 675 & 55 & Commutative rings, \texttt{finSum}, \texttt{altSign}, $\mathbb{Z}[x]$ (\texttt{PolyZ}), \texttt{geom} identities \\
+\texttt{MatrixDet.lean} & 981 & 40 & Recursive Laplace \texttt{det}, row/col ops, \texttt{det\_transpose}, \texttt{det\_mul\_upper\_unipotent}, \texttt{adj\_mul} \\
+\texttt{DyckPath.lean} & 464 & 24 & \texttt{DyckPath}, \texttt{IsBouncing}, \texttt{cartan}, computable \texttt{upperInv}, \texttt{coxeter}, $2^{n-2}$ bijection \\
+\texttt{Recurrence.lean} & 335 & 13 & Theorems~\ref{thm:cartan-poly}, \ref{thm:two-term}, \ref{thm:main-recurrence} (\texttt{coxeter\_poly\_bouncing}, \texttt{coxeter\_poly\_recurrence}) \\
+\texttt{BlockAndCofactor.lean} & 173 & 5 & Theorems~\ref{thm:universal-minor} and~\ref{thm:cofactor} (\texttt{op\_cofactor\_eq\_one}) \\
+\texttt{CounterexampleAndPeriod.lean} & 339 & 11 & Theorem~\ref{thm:zaimi-refuted} (\texttt{zaimi\_formula\_refuted}), \texttt{cayley\_hamilton}, Theorem~\ref{thm:periodicity} \\
+\texttt{MO484461.lean} & 48 & 1 & Unified master theorem \texttt{mo484461\_master\_theorem} \\
+\midrule
+\textbf{Total} & \textbf{3{,}015} & \textbf{149} & \texttt{lake clean \&\& lake build}: 16/16 jobs, 0 errors, 0 warnings \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{MO484461}
+MathOverflow Question~484461, \emph{Coxeter polynomial of bouncing Dyck paths}, asked December~19, 2024, \url{https://mathoverflow.net/questions/484461/coxeter-polynomial-of-bouncing-dyck-paths}.
+\bibitem{MO303487}
+MathOverflow Question~303487, \emph{What are the periodic Dyck paths?}, asked June~23, 2018 (with answer by Gjergji Zaimi), \url{https://mathoverflow.net/questions/303487/what-are-the-periodic-dyck-paths}.
+\bibitem{LTS484461}
+Left to Solve Catalog, Problem \texttt{mo-484461}, \url{https://lefttosolve.com/p/mo-484461}.
+\end{thebibliography}
+
+\end{document}

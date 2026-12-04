@@ -1,3 +1,4 @@
+import C1HopfTwistScale
 import C1HopfRegularIntegrals
 import C1HopfImplicitRoots
 import C1HopfPoleIntegral
@@ -547,3 +548,7 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_regular_integral_fderiv
 #print axioms KiteDynamics.c1_hopf_regular_period_pos
 #print axioms KiteDynamics.c1_hopf_regular_integrals_at_zero
+#print axioms KiteDynamics.c1_hopf_scaled_twist_pos
+#print axioms KiteDynamics.c1_hopf_scaled_angle_hasDerivAt
+#print axioms KiteDynamics.c1_hopf_regularized_angle_twist
+#print axioms KiteDynamics.c1_hopf_turning_integral_angle_twist

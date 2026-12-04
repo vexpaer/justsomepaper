@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**106 research paper directories · 20 independent formalizations · 126 indexed projects**
+**107 research paper directories · 20 independent formalizations · 127 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 78 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 79 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 28 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 4 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
@@ -45,7 +45,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
-### Graph theory (38)
+### Graph theory (39)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |

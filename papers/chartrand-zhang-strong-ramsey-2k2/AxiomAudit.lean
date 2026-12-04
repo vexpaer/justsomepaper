@@ -1,0 +1,9 @@
+import StrongRamsey
+
+#print axioms StrongRamsey.no_twoK2_star_or_triangle
+#print axioms StrongRamsey.ramseyNumber_twoK2
+#print axioms StrongRamsey.strongRamseyProp_twoK2_iff
+#print axioms StrongRamsey.conjecture_2_8_resolution
+#print axioms StrongRamsey.strongRamsey_twoK2_self
+#print axioms StrongRamsey.P3_unique_exception
+#print axioms StrongRamsey.strongRamsey_twoK2_unified

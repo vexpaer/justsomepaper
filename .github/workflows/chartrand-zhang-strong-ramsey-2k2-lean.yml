@@ -1,0 +1,87 @@
+name: Chartrand–Zhang strong Ramsey Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/chartrand-zhang-strong-ramsey-2k2/**'
+      - '.github/workflows/chartrand-zhang-strong-ramsey-2k2-lean.yml'
+      - 'README.md'
+      - 'ratings.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run independent Python checks
+        working-directory: papers/chartrand-zhang-strong-ramsey-2k2
+        run: python3 verify_strong_ramsey_2k2.py
+      - name: Extract Lean project
+        working-directory: papers/chartrand-zhang-strong-ramsey-2k2
+        run: |
+          set -euo pipefail
+          unzip -q StrongRamsey_lean4.zip -d extracted
+          cp AxiomAudit.lean extracted/AxiomAudit.lean
+      - name: Build and audit declarations
+        working-directory: papers/chartrand-zhang-strong-ramsey-2k2/extracted
+        run: |
+          set -euo pipefail
+          lake build
+          lake env lean AxiomAudit.lean | tee audit.log
+          python3 - <<'PY'
+          from pathlib import Path
+          expected = {
+              "StrongRamsey.no_twoK2_star_or_triangle",
+              "StrongRamsey.ramseyNumber_twoK2",
+              "StrongRamsey.strongRamseyProp_twoK2_iff",
+              "StrongRamsey.conjecture_2_8_resolution",
+              "StrongRamsey.strongRamsey_twoK2_self",
+              "StrongRamsey.P3_unique_exception",
+              "StrongRamsey.strongRamsey_twoK2_unified",
+          }
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for line in Path("audit.log").read_text().splitlines():
+              marker = " depends on axioms: ["
+              if not line.startswith("'") or marker not in line or not line.endswith("]"):
+                  continue
+              name, rest = line[1:].split("' depends on axioms: [", 1)
+              axioms = set(filter(None, rest[:-1].split(", ")))
+              assert name in expected, line
+              assert axioms <= allowed, line
+              expected.remove(name)
+          assert not expected, f"Missing axiom audit output: {sorted(expected)}"
+          PY
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified release
+        working-directory: papers/chartrand-zhang-strong-ramsey-2k2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=chartrand-zhang-strong-ramsey-2k2-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title 'Chartrand–Zhang strong Ramsey formula v1.0.0' \
+              --notes 'Provisional first proof and Lean formalization of the corrected all-graph formula. The literal Conjecture 2.8 has the unique P3 exception. See PRIORITY.md for the scope and literature audit.' \
+              paper.pdf paper.tex StrongRamsey_lean4.zip verify_strong_ramsey_2k2.py PRIORITY.md AxiomAudit.lean
+          fi

@@ -195,3 +195,17 @@ import C1Global
 #print axioms KiteDynamics.exp_scalar_add_sqzero
 #print axioms KiteDynamics.sqzero_exp_norm_bounds
 #print axioms KiteDynamics.exp_gap_beats_linear_losses
+#print axioms KiteDynamics.coprime_kernels_isCompl
+#print axioms KiteDynamics.aeval_ker_invariant
+#print axioms KiteDynamics.exp_in_block_chart
+#print axioms KiteDynamics.sqzero_blocks_exp_certificate
+#print axioms KiteDynamics.aeval_sq_kernel_restrict
+#print axioms KiteDynamics.repeated_pair_exp_blocks
+#print axioms KiteDynamics.repeated_real_quartic_factor
+#print axioms KiteDynamics.c1_reciprocal_escape_zero_discr
+#print axioms KiteDynamics.aeval_restrict_val
+#print axioms KiteDynamics.invariant_pair_chart
+#print axioms KiteDynamics.three_sqzero_exp_certificate
+#print axioms KiteDynamics.c1_reciprocal_escape_zero_det
+#print axioms KiteDynamics.c1_reciprocal_escape_det_ne_zero
+#print axioms KiteDynamics.c1_reciprocal_orbital_escape_all

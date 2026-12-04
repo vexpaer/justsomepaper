@@ -86,6 +86,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1RoundedIntervals.lean](lean/C1RoundedIntervals.lean) gives a sound exact-rational decimal-grid evaluator. [C1LogFreeJet.lean](lean/C1LogFreeJet.lean) removes only the constant log terms, leaving the positive-degree Taylor coefficients unchanged. [C1HopfCoefficientCertificate.lean](lean/C1HopfCoefficientCertificate.lean) certifies a tighter physical squared-frequency interval and connects the true cubic solution to the checker in [C1ResidualCertificate.lean](lean/C1ResidualCertificate.lean): independently bounded row defects and residuals imply coefficient enclosures. This establishes the verification route, not yet a quartic sign result.
 
+[C1HopfPreconditioner.lean](lean/C1HopfPreconditioner.lean) identifies every symbolic entry with the physical odd-to-even homological matrix and kernel-checks all 100 entries of the defect of a concrete rational preconditioner. Its absolute row sums are bounded by `10⁻⁸` throughout the collision bracket. A separate bound on the exact energy residual is still needed to certify the coefficient boxes.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

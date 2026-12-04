@@ -1,3 +1,4 @@
+import C1HopfPreconditioner
 import C1HopfCoefficientCertificate
 import C1HopfAverage
 import C1HopfNormalPlane
@@ -402,3 +403,10 @@ import C1Global
 #print axioms KiteDynamics.C1Intervals.c1_mulVec_norm_of_rows
 #print axioms KiteDynamics.C1Intervals.c1_linear_solution_residual_error
 #print axioms KiteDynamics.C1Intervals.c1_linear_solution_component_error
+
+#print axioms KiteDynamics.c1_physical_cubic_expr_eval
+#print axioms KiteDynamics.c1_hopf_defect_expr_eval
+#print axioms KiteDynamics.c1_hopf_all_defect_entries_checked
+#print axioms KiteDynamics.c1_hopf_preconditioner_entry_bound
+#print axioms KiteDynamics.c1_hopf_preconditioner_rows_bound
+#print axioms KiteDynamics.c1_hopf_cubic_from_residual

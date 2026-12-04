@@ -54,13 +54,13 @@
 
     <section id="specimen" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2 class="section-title">From A37 to the critical line.</h2>
           <p class="section-note">Select a catalogue plate to inspect its main result, O.W.L. rating, and open the full reader.</p>
         </div>
 
         <div class="specimen-layout">
-          <div class="plate-column">
+          <div class="plate-column reveal">
             <div class="plate-frame">
               <div class="plate-guide-top" aria-hidden="true"></div>
               <div class="plate-guide-bottom" aria-hidden="true"></div>
@@ -82,19 +82,19 @@
             </div>
           </div>
 
-          <div id="specimen-grid" class="glyph-grid" role="group" aria-label="Featured paper plates"></div>
+          <div id="specimen-grid" class="glyph-grid reveal" role="group" aria-label="Featured paper plates"></div>
         </div>
       </div>
     </section>
 
     <section id="archive" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2 class="section-title">Complete research index.</h2>
           <p class="section-note">Click any title to read the manuscript in your browser. Synced live from README.md, ratings.json, and ZENODO.md.</p>
         </div>
 
-        <div class="archive-controls">
+        <div class="archive-controls reveal">
           <div class="archive-search-row">
             <input id="archive-search" class="search-input" type="search" placeholder="Search by title, OEIS code, MathOverflow ID, or theorem" aria-label="Search the research archive">
             <div id="scope-toggle" class="toggle-pair" role="group" aria-label="Archive scope">
@@ -115,8 +115,8 @@
           </div>
         </div>
 
-        <hr class="rule-double">
-        <div class="table-wrap">
+        <hr class="rule-double reveal">
+        <div class="table-wrap reveal">
           <table class="specimen-table">
             <thead>
               <tr>
@@ -137,13 +137,13 @@
 
     <section id="owl" class="section section--paper-2">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2 class="section-title">O.W.L. research rating.</h2>
           <p class="section-note">Internal v1.2 six-dimension research-value scale from ratings.json. Select a grade row to filter the archive.</p>
         </div>
 
         <div class="owl-layout">
-          <div class="table-wrap">
+          <div class="table-wrap reveal">
             <table class="specimen-table owl-table">
               <thead>
                 <tr>
@@ -157,7 +157,7 @@
             </table>
           </div>
 
-          <div class="owl-rubric">
+          <div class="owl-rubric reveal">
             <h3>Scoring rubric (100 points)</h3>
             <dl class="rubric-list">
               <div class="rubric-row"><dt>Mathematical difficulty</dt><dd class="mono">25</dd></div>
@@ -178,12 +178,12 @@
 
     <section id="zenodo" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2 class="section-title">Published Zenodo records.</h2>
           <p class="section-note">Archived version DOIs recorded in ZENODO.md. A Zenodo deposit is an archival record, not a journal peer-review claim.</p>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap reveal">
           <table class="specimen-table zenodo-table">
             <thead>
               <tr>
@@ -236,13 +236,13 @@
 
     <section id="craft" class="section section--ink">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2 class="section-title">Verification and archival craft.</h2>
           <p class="section-note">Machine-checked replay separated cleanly from priority and publication claims.</p>
         </div>
 
         <div class="ink-grid">
-          <div class="ink-col">
+          <div class="ink-col reveal">
             <h3>Lean 4 replay</h3>
             <p>Each linked workflow exposes actual build and axiom-audit runs against its exact commit. Passing CI certifies the formal statements covered by that workflow, while reported builds and scoped extensions are marked transparently until independently replayed.</p>
             <div class="ink-links">
@@ -251,7 +251,7 @@
             </div>
           </div>
 
-          <div class="ink-col ink-col--italic">
+          <div class="ink-col ink-col--italic reveal">
             <h3>Paper-level provenance</h3>
             <p>Manuscripts, TeX sources, Lean formalizations, and reproduction scripts travel together under paper-specific release tags and independent Zenodo version DOIs, preserving historical manuscripts intact while disclosing AI assistance per artifact.</p>
             <div class="ink-links">
@@ -265,17 +265,17 @@
 
     <section id="ongoing" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2 class="section-title">Ongoing research tracks.</h2>
           <p class="section-note">Active work excluded from the frozen paper release archive.</p>
         </div>
 
         <div class="ongoing-list">
-          <div class="ongoing-item">
+          <div class="ongoing-item reveal">
             <h3><a href="paper.html?path=research/f19/">F19 general pure-state research</a></h3>
             <p>Unfinished pure-state investigation and historical snapshots, kept separate from the frozen phase-invariant baseline in papers/f19.</p>
           </div>
-          <div class="ongoing-item">
+          <div class="ongoing-item reveal">
             <h3><a href="paper.html?path=research/f19/non-diagonal-operator-bridge/">F19 non-diagonal operator-bridge (v4.1)</a></h3>
             <p>Sharp constant-one local advance for two non-diagonal infinite families, accompanied by a Lean 4 formalization.</p>
           </div>
@@ -285,7 +285,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container reveal">
       <div class="footer-mast">justsomepaper</div>
       <div class="footer-links">
         <a href="https://github.com/vexpaer/justsomepaper" target="_blank" rel="noopener noreferrer">GitHub repository</a>
@@ -303,6 +303,9 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="reveal.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

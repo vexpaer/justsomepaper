@@ -481,6 +481,10 @@
             articleEl.innerHTML = cache[mode];
             renderMath(articleEl);
             buildToc();
+            articleEl.querySelectorAll("h2, .article-abstract, .thm-block, .proof-block").forEach(function (el) {
+              el.classList.add("reveal");
+            });
+            if (typeof window.JUSTSOMEPAPER_REFRESH_REVEAL === "function") window.JUSTSOMEPAPER_REFRESH_REVEAL();
           })
           .catch(function () {
             if (mode === "tex" && readmePath) {

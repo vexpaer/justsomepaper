@@ -478,6 +478,7 @@
       });
       if (countEl) countEl.textContent = visible + " of " + rows.length + " entries";
       if (emptyEl) emptyEl.hidden = visible !== 0;
+      if (typeof window.JUSTSOMEPAPER_REFRESH_REVEAL === "function") window.JUSTSOMEPAPER_REFRESH_REVEAL();
     }
 
     function setGradeFilter(g) {

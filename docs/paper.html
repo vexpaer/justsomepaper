@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article reader — justsomepaper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reader-main">Skip to article</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html">justsomepaper</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#specimen">Specimen</a>
+        <a href="index.html#archive">Archive</a>
+        <a href="index.html#owl">O.W.L.</a>
+        <a href="index.html#zenodo">Zenodo</a>
+      </nav>
+      <a id="github-dir-btn" class="btn btn--primary btn--compact header-cta" href="https://github.com/vexpaer/justsomepaper" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </div>
+  </header>
+
+  <main id="reader-main">
+    <section class="paper-header">
+      <div class="container">
+        <a class="paper-back" href="index.html#archive">Back to research index</a>
+        <h1 id="paper-title" class="paper-title-main">Loading manuscript…</h1>
+
+        <div class="paper-meta-grid">
+          <div>
+            <p id="paper-summary" class="paper-summary"></p>
+            <div id="paper-actions" class="paper-action-row"></div>
+          </div>
+
+          <aside id="owl-card" class="owl-card" hidden>
+            <div class="owl-card-head">
+              <div>
+                <div class="filter-label">O.W.L. rating</div>
+                <div id="owl-card-grade" class="owl-card-grade">Pending</div>
+              </div>
+              <span id="owl-card-total" class="mono"></span>
+            </div>
+            <div id="owl-dims" class="owl-dims"></div>
+            <p id="owl-basis" class="owl-basis"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="reader-toolbar">
+        <div id="mode-toggle" class="toggle-pair" role="group" aria-label="Reading view">
+          <button type="button" class="toggle-btn" data-mode="tex" aria-pressed="true">Article (TeX)</button>
+          <button type="button" class="toggle-btn" data-mode="readme" aria-pressed="false">README</button>
+          <button type="button" class="toggle-btn" data-mode="pdf" aria-pressed="false" hidden>PDF</button>
+        </div>
+        <span id="source-file-label" class="mono"></span>
+      </div>
+
+      <div class="reader-layout">
+        <aside class="reader-toc" aria-label="Table of contents">
+          <div class="reader-toc-title">Contents</div>
+          <ul id="toc-list"></ul>
+        </aside>
+
+        <article id="article-body" class="article-body">
+          <p class="empty-state">Fetching manuscript source…</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-mast">justsomepaper</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#archive">Research index</a>
+        <a href="https://github.com/vexpaer/justsomepaper" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        <a href="https://github.com/vexpaer/justsomepaper/blob/main/RATING_POLICY.md" target="_blank" rel="noopener noreferrer">O.W.L. policy</a>
+      </div>
+      <div class="footer-colophon">
+        <span>Vexpaer &amp; many AI</span>
+        <span>Rendered live from repository LaTeX &amp; Markdown sources</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="paper.js"></script>
+</body>
+</html>

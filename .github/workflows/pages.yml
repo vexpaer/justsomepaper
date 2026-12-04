@@ -5,6 +5,11 @@ on:
     branches: ["main"]
     paths:
       - "docs/**"
+      - "README.md"
+      - "ZENODO.md"
+      - "ratings.json"
+      - "papers/**"
+      - "formalizations/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -26,6 +31,54 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Generate paper file manifest
+        run: |
+          python3 - << 'PYEOF'
+          import json, pathlib, re
+
+          root = pathlib.Path(".")
+          manifest = {}
+
+          def pick_best(paths, ext):
+              if not paths:
+                  return ""
+              def score(p):
+                  name = p.name.lower()
+                  s = 0
+                  if "paper" in name or "main" in name or "manuscript" in name:
+                      s += 10
+                  m = re.search(r'v(\d+)', name)
+                  if m:
+                      s += int(m.group(1)) * 5
+                  if len(p.parts) == 3:
+                      s += 4
+                  return (s, p.stat().st_size)
+              best = max(paths, key=score)
+              return best.as_posix()
+
+          for base_name in ("papers", "formalizations"):
+              base = root / base_name
+              if not base.is_dir():
+                  continue
+              for proj in sorted(base.iterdir()):
+                  if not proj.is_dir():
+                      continue
+                  key = f"{base_name}/{proj.name}"
+                  tex_files = [p for p in proj.rglob("*.tex") if ".lake" not in p.parts and "build" not in p.parts]
+                  pdf_files = [p for p in proj.rglob("*.pdf") if ".lake" not in p.parts and "build" not in p.parts]
+                  readme = proj / "README.md"
+                  manifest[key] = {
+                      "tex": pick_best(tex_files, ".tex"),
+                      "pdf": pick_best(pdf_files, ".pdf"),
+                      "readme": readme.as_posix() if readme.exists() else "",
+                  }
+
+          pathlib.Path("docs/manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, separators=(",", ":")),
+              encoding="utf-8",
+          )
+          print(f"Generated docs/manifest.json with {len(manifest)} projects")
+          PYEOF
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

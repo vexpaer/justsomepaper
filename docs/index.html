@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>justsomepaper — Research manuscripts and Lean 4 formalizations</title>
-  <meta name="description" content="65 research manuscripts, 11 standalone Lean 4 formalizations, and 9 published Zenodo records by Vexpaer &amp; many AI.">
+  <meta name="description" content="Research manuscripts, independent Lean 4 formalizations, O.W.L. ratings, and Zenodo records by Vexpaer &amp; many AI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="#specimen">Specimen</a>
         <a href="#archive">Archive</a>
+        <a href="#owl">O.W.L.</a>
         <a href="#zenodo">Zenodo</a>
         <a href="#craft">Verification</a>
       </nav>
@@ -38,12 +39,12 @@
         </div>
 
         <div class="hero-split">
-          <h1 class="hero-headline">Proofs set in Lean 4, archived for replay.</h1>
+          <h1 class="hero-headline">Low hanging fruit, picked by vexpaer's ai</h1>
           <div class="hero-copy-col">
-            <p id="hero-lead" class="hero-lead">65 research manuscripts, 11 standalone formalizations, and 9 Zenodo records by Vexpaer &amp; many AI.</p>
+            <p id="hero-lead" class="hero-lead">100 research manuscripts, 16 independent formalizations, and 13 Zenodo records by Vexpaer &amp; many AI.</p>
             <div class="hero-actions">
               <a class="btn btn--primary" href="#archive">Browse the archive</a>
-              <a class="btn btn--secondary" href="#zenodo">Zenodo records</a>
+              <a class="btn btn--secondary" href="#owl">O.W.L. ratings</a>
             </div>
           </div>
         </div>
@@ -53,8 +54,8 @@
     <section id="specimen" class="section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">From O13 to the critical line.</h2>
-          <p class="section-note">Select a catalogue plate to inspect its main result, verification record, and source links.</p>
+          <h2 class="section-title">From A37 to the critical line.</h2>
+          <p class="section-note">Select a catalogue plate to inspect its main result, O.W.L. rating, and open the full reader.</p>
         </div>
 
         <div class="specimen-layout">
@@ -62,21 +63,20 @@
             <div class="plate-frame">
               <div class="plate-guide-top" aria-hidden="true"></div>
               <div class="plate-guide-bottom" aria-hidden="true"></div>
-              <div id="plate-glyph" class="plate-glyph">O13</div>
+              <div id="plate-glyph" class="plate-glyph">A37</div>
               <div class="plate-meta-bar">
-                <span id="plate-section" class="plate-section-label">Mathematical physics</span>
-                <span id="plate-code" class="plate-code">10.5281/zenodo.24648757</span>
+                <span id="plate-section" class="plate-section-label">Quantum information</span>
+                <span id="plate-code" class="plate-code">O.W.L. E · 77/100</span>
               </div>
             </div>
 
             <div class="plate-details" aria-live="polite">
-              <h3 id="plate-title" class="plate-title">O13 — Entanglement-depth speed frontier for complete quantum battery charging</h3>
-              <p id="plate-result" class="plate-result">First publicly checkable self-contained proof and Lean 4 formalization of official O13.</p>
+              <h3 id="plate-title" class="plate-title">A37 — Geometric Carleman convergence in the Siegel domain</h3>
+              <p id="plate-result" class="plate-result">General coupled Siegel convergence, with a dimension-free geometric bound and logarithmic truncation order.</p>
               <div id="plate-links" class="plate-links">
-                <a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/o13-battery-entanglement-depth/" target="_blank" rel="noopener noreferrer">Paper directory</a>
-                <a href="https://github.com/vexpaer/justsomepaper/releases/tag/o13-battery-entanglement-depth-v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0</a>
-                <a href="https://github.com/vexpaer/justsomepaper/actions/workflows/o13-battery-entanglement-depth-lean.yml" target="_blank" rel="noopener noreferrer">Lean CI</a>
-                <a href="https://doi.org/10.5281/zenodo.24648757" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>
+                <a href="paper.html?path=papers/a37-carleman-siegel-convergence/">Read article</a>
+                <a href="https://github.com/vexpaer/justsomepaper/releases/tag/a37-carleman-siegel-convergence-v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+                <a href="https://doi.org/10.5281/zenodo.24648732" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>
               </div>
             </div>
           </div>
@@ -90,12 +90,12 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Complete research index.</h2>
-          <p class="section-note">Live index synced directly from README.md, formalizations/README.md, and ZENODO.md in the repository.</p>
+          <p class="section-note">Click any title to read the manuscript in your browser. Synced live from README.md, ratings.json, and ZENODO.md.</p>
         </div>
 
         <div class="archive-controls">
           <div class="archive-search-row">
-            <input id="archive-search" class="search-input" type="search" placeholder="Search by title, OEIS code, problem ID, or theorem" aria-label="Search the research archive">
+            <input id="archive-search" class="search-input" type="search" placeholder="Search by title, OEIS code, MathOverflow ID, or theorem" aria-label="Search the research archive">
             <div id="scope-toggle" class="toggle-pair" role="group" aria-label="Archive scope">
               <button type="button" class="toggle-btn" data-scope="all" aria-pressed="true">All entries</button>
               <button type="button" class="toggle-btn" data-scope="zenodo" aria-pressed="false">Zenodo DOI</button>
@@ -103,7 +103,15 @@
             <span id="archive-count" class="archive-count">Loading index…</span>
           </div>
 
-          <div id="filter-strip" class="filter-strip" role="group" aria-label="Filter by discipline"></div>
+          <div class="filter-group">
+            <span class="filter-label">O.W.L. grade</span>
+            <div id="grade-strip" class="filter-strip" role="group" aria-label="Filter by O.W.L. grade"></div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Discipline</span>
+            <div id="filter-strip" class="filter-strip" role="group" aria-label="Filter by discipline"></div>
+          </div>
         </div>
 
         <hr class="rule-double">
@@ -114,6 +122,7 @@
                 <th scope="col">Paper</th>
                 <th scope="col">Discipline</th>
                 <th scope="col">Main result</th>
+                <th scope="col">O.W.L.</th>
                 <th scope="col">Artifacts</th>
               </tr>
             </thead>
@@ -125,7 +134,48 @@
       </div>
     </section>
 
-    <section id="zenodo" class="section section--paper-2">
+    <section id="owl" class="section section--paper-2">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">O.W.L. research rating.</h2>
+          <p class="section-note">Internal v1.2 six-dimension research-value scale from ratings.json. Select a grade row to filter the archive.</p>
+        </div>
+
+        <div class="owl-layout">
+          <div class="table-wrap">
+            <table class="specimen-table owl-table">
+              <thead>
+                <tr>
+                  <th scope="col">Grade</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">The story behind the magic</th>
+                  <th scope="col">Projects</th>
+                </tr>
+              </thead>
+              <tbody id="owl-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="owl-rubric">
+            <h3>Scoring rubric (100 points)</h3>
+            <dl class="rubric-list">
+              <div class="rubric-row"><dt>Mathematical difficulty</dt><dd class="mono">25</dd></div>
+              <div class="rubric-row"><dt>Originality</dt><dd class="mono">25</dd></div>
+              <div class="rubric-row"><dt>Problem importance</dt><dd class="mono">20</dd></div>
+              <div class="rubric-row"><dt>Theoretical reach</dt><dd class="mono">15</dd></div>
+              <div class="rubric-row"><dt>History and attention</dt><dd class="mono">10</dd></div>
+              <div class="rubric-row"><dt>Methodological innovation</dt><dd class="mono">5</dd></div>
+            </dl>
+            <div class="plate-links">
+              <a href="https://github.com/vexpaer/justsomepaper/blob/main/RATING_POLICY.md" target="_blank" rel="noopener noreferrer">Scoring policy</a>
+              <a href="https://github.com/vexpaer/justsomepaper/blob/main/ratings.json" target="_blank" rel="noopener noreferrer">ratings.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zenodo" class="section">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Published Zenodo records.</h2>
@@ -143,49 +193,39 @@
             </thead>
             <tbody id="zenodo-tbody">
               <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/barry-kevrekidis-collinear-vortices/" target="_blank" rel="noopener noreferrer">Barry–Kevrekidis collinear point vortices</a></td>
+                <td class="col-z-paper"><a href="paper.html?path=papers/barry-kevrekidis-collinear-vortices/">Barry–Kevrekidis collinear point vortices</a></td>
                 <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24757120" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24757120</a> <span class="mono">(v3.0.0)</span></td>
                 <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v3.0.0" target="_blank" rel="noopener noreferrer" class="mono">v3.0.0</a></td>
               </tr>
               <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/o13-battery-entanglement-depth/" target="_blank" rel="noopener noreferrer">O13 — Entanglement-depth speed frontier for complete quantum battery charging</a></td>
+                <td class="col-z-paper"><a href="paper.html?path=papers/o13-battery-entanglement-depth/">O13 — Entanglement-depth speed frontier for complete quantum battery charging</a></td>
                 <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24648757" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24648757</a> <span class="mono">(v1.0.0)</span></td>
                 <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/o13-battery-entanglement-depth-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
               </tr>
               <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/a37-carleman-siegel-convergence/" target="_blank" rel="noopener noreferrer">A37 — Geometric Carleman convergence in the Siegel domain</a></td>
+                <td class="col-z-paper"><a href="paper.html?path=papers/a37-carleman-siegel-convergence/">A37 — Geometric Carleman convergence in the Siegel domain</a></td>
                 <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24648732" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24648732</a> <span class="mono">(v2.0.0)</span></td>
                 <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/a37-carleman-siegel-convergence-v2.0.0" target="_blank" rel="noopener noreferrer" class="mono">v2.0.0</a></td>
               </tr>
               <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/edge-mappings-p3/" target="_blank" rel="noopener noreferrer">f-exclusive K₁,₂ extremal bounds</a></td>
-                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24625815" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24625815</a> <span class="mono">(v1.0.0)</span></td>
-                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/edge-mappings-p3-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
+                <td class="col-z-paper"><a href="paper.html?path=papers/fischermann-umd/">Fischermann–Rautenbach–Volkmann conjecture</a></td>
+                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24793808" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24793808</a> <span class="mono">(v1.0.0)</span></td>
+                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/fischermann-umd-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
               </tr>
               <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/sparse-perfect-pebbling/" target="_blank" rel="noopener noreferrer">Unconditional Linear-Edge Perfectly Pebblable Graphs</a></td>
-                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24648755" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24648755</a> <span class="mono">(v1.0.1)</span></td>
-                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/sparse-perfect-pebbling-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
+                <td class="col-z-paper"><a href="paper.html?path=papers/ghswme-global-hyperbolicity/">2D-GHSWME arbitrary-order hyperbolicity</a></td>
+                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24793897" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24793897</a> <span class="mono">(v1.0.0)</span></td>
+                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/ghswme-global-hyperbolicity-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
               </tr>
               <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/modularity-edit-distance/" target="_blank" rel="noopener noreferrer">Complete graphs maximize modularity edit distance</a></td>
-                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24655260" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24655260</a> <span class="mono">(v1.0.0)</span></td>
-                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/modularity-edit-distance-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
+                <td class="col-z-paper"><a href="paper.html?path=papers/vince-connected-partitions-conjecture3/">Vince Conjecture 3 — connected partitions</a></td>
+                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24793911" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24793911</a> <span class="mono">(v1.0.0)</span></td>
+                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/vince-connected-partitions-conjecture3-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
               </tr>
               <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/enumerative-chromatic-choosability/" target="_blank" rel="noopener noreferrer">Enumerative chromatic choosability</a></td>
-                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24670768" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24670768</a> <span class="mono">(v1.0.0)</span></td>
-                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/enumerative-chromatic-choosability-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
-              </tr>
-              <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/maximal-hyperplane-stability/" target="_blank" rel="noopener noreferrer">Maximal hyperplane stability</a></td>
-                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24648754" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24648754</a> <span class="mono">(v1.0.0)</span></td>
-                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/maximal-hyperplane-stability-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
-              </tr>
-              <tr>
-                <td class="col-z-paper"><a href="https://github.com/vexpaer/justsomepaper/tree/main/papers/odd-power-perm-max/" target="_blank" rel="noopener noreferrer">Odd-power displacement sums</a></td>
-                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24625736" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24625736</a> <span class="mono">(v1.0.0)</span></td>
-                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/odd-power-perm-max-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
+                <td class="col-z-paper"><a href="paper.html?path=papers/mo512552-normal-subgroup-density/">MO 512552 — normal subgroup densities</a></td>
+                <td class="col-z-doi"><a href="https://doi.org/10.5281/zenodo.24793893" target="_blank" rel="noopener noreferrer" class="mono">10.5281/zenodo.24793893</a> <span class="mono">(v1.0.0)</span></td>
+                <td class="col-z-rel"><a href="https://github.com/vexpaer/justsomepaper/releases/tag/mo512552-normal-subgroup-density-v1.0.0" target="_blank" rel="noopener noreferrer" class="mono">v1.0.0</a></td>
               </tr>
             </tbody>
           </table>
@@ -250,6 +290,7 @@
         <a href="https://github.com/vexpaer/justsomepaper" target="_blank" rel="noopener noreferrer">GitHub repository</a>
         <a href="https://github.com/vexpaer/justsomepaper/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://github.com/vexpaer/justsomepaper/actions" target="_blank" rel="noopener noreferrer">Actions CI</a>
+        <a href="https://github.com/vexpaer/justsomepaper/blob/main/RATING_POLICY.md" target="_blank" rel="noopener noreferrer">RATING_POLICY.md</a>
         <a href="https://github.com/vexpaer/justsomepaper/blob/main/PRIORITY.md" target="_blank" rel="noopener noreferrer">PRIORITY.md</a>
         <a href="https://github.com/vexpaer/justsomepaper/blob/main/ZENODO.md" target="_blank" rel="noopener noreferrer">ZENODO.md</a>
         <a href="https://github.com/vexpaer/justsomepaper/blob/main/PUBLICATION.md" target="_blank" rel="noopener noreferrer">PUBLICATION.md</a>

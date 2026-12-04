@@ -1,0 +1,523 @@
+(function () {
+  var REPO = "https://github.com/vexpaer/justsomepaper";
+  var RAW = "https://raw.githubusercontent.com/vexpaer/justsomepaper/main";
+  var API = "https://api.github.com/repos/vexpaer/justsomepaper/contents";
+
+  var params = new URLSearchParams(window.location.search);
+  var rawPath = (params.get("path") || "").replace(/^\/+/, "");
+  if (!rawPath) {
+    window.location.replace("index.html");
+    return;
+  }
+  var normPath = rawPath.endsWith("/") ? rawPath : rawPath + "/";
+  var key = normPath.replace(/\/$/, "");
+
+  var titleEl = document.getElementById("paper-title");
+  var summaryEl = document.getElementById("paper-summary");
+  var actionsEl = document.getElementById("paper-actions");
+  var ghBtn = document.getElementById("github-dir-btn");
+  var articleEl = document.getElementById("article-body");
+  var tocEl = document.getElementById("toc-list");
+  var modeToggle = document.getElementById("mode-toggle");
+  var sourceLabel = document.getElementById("source-file-label");
+
+  if (ghBtn) ghBtn.href = REPO + "/tree/main/" + normPath;
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderMath(el) {
+    if (typeof window.renderMathInElement !== "function") return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+          { left: "\\begin{equation*}", right: "\\end{equation*}", display: true },
+          { left: "\\begin{align}", right: "\\end{align}", display: true },
+          { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          { left: "\\begin{gather}", right: "\\end{gather}", display: true },
+          { left: "\\begin{gather*}", right: "\\end{gather*}", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false }
+        ],
+        throwOnError: false,
+        strict: false
+      });
+    } catch (e) {}
+  }
+
+  function buildToc() {
+    if (!tocEl) return;
+    tocEl.innerHTML = "";
+    var heads = articleEl.querySelectorAll("h2, h3");
+    if (!heads.length) {
+      var li = document.createElement("li");
+      li.textContent = "Single section";
+      tocEl.appendChild(li);
+      return;
+    }
+    heads.forEach(function (h, idx) {
+      if (!h.id) h.id = "sec-" + idx;
+      var li = document.createElement("li");
+      if (h.tagName === "H3") li.style.paddingLeft = "0.75rem";
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      tocEl.appendChild(li);
+    });
+  }
+
+  // Lightweight, resilient LaTeX -> HTML converter (keeps math verbatim for KaTeX)
+  function extractBraceArg(str, startIdx) {
+    var i = startIdx;
+    while (i < str.length && /\s/.test(str[i])) i++;
+    if (str[i] !== "{") return null;
+    var depth = 0;
+    var out = "";
+    for (; i < str.length; i++) {
+      if (str[i] === "\\" && i + 1 < str.length) {
+        out += str[i] + str[i + 1];
+        i++;
+        continue;
+      }
+      if (str[i] === "{") {
+        if (depth > 0) out += "{";
+        depth++;
+      } else if (str[i] === "}") {
+        depth--;
+        if (depth === 0) return { value: out, end: i + 1 };
+        out += "}";
+      } else {
+        out += str[i];
+      }
+    }
+    return null;
+  }
+
+  function texToHtml(tex) {
+    // Strip comments (not \%)
+    var cleaned = tex.replace(/(^|[^\\])%[^\n]*/g, "$1");
+
+    // Extract title/abstract from preamble or body
+    var docTitle = "";
+    var mTitle = cleaned.match(/\\title(?:\[[^\]]*\])?\s*/);
+    if (mTitle) {
+      var arg = extractBraceArg(cleaned, mTitle.index + mTitle[0].length);
+      if (arg) docTitle = arg.value.replace(/\\\\/g, " ").replace(/\\texorpdfstring\{([^}]*)\}\{[^}]*\}/g, "$1").trim();
+    }
+
+    var bodyMatch = cleaned.match(/\\begin\{document\}([\s\S]*?)\\end\{document\}/);
+    var body = bodyMatch ? bodyMatch[1] : cleaned;
+
+    // Remove non-content commands
+    body = body
+      .replace(/\\maketitle/g, "")
+      .replace(/\\tableofcontents/g, "")
+      .replace(/\\newpage|\\clearpage|\\pagebreak|\\noindent/g, "")
+      .replace(/\\bibliographystyle\{[^}]*\}/g, "")
+      .replace(/\\bibliography\{[^}]*\}/g, "")
+      .replace(/\\label\{[^}]*\}/g, "")
+      .replace(/\\vspace\*?\{[^}]*\}/g, "")
+      .replace(/\\hspace\*?\{[^}]*\}/g, " ")
+      .replace(/\\medskip|\\bigskip|\\smallskip/g, "\n\n")
+      .replace(/\\texorpdfstring\{([^}]*)\}\{[^}]*\}/g, "$1");
+
+    // Protect math blocks & inline math before HTML escaping
+    var stash = [];
+    function hold(m) {
+      var idx = stash.length;
+      stash.push(m);
+      return "@@MATH" + idx + "@@";
+    }
+
+    // Protect display environments
+    body = body.replace(
+      /\\begin\{(equation\*?|align\*?|gather\*?|multline\*?|eqnarray\*?|flalign\*?)\}[\s\S]*?\\end\{\1\}/g,
+      function (m) {
+        var norm = m.replace(/\\begin\{multline(\*?)\}/g, "\\begin{aligned}").replace(/\\end\{multline\*?\}/g, "\\end{aligned}");
+        if (/^\\begin\{aligned\}/.test(norm)) norm = "$$" + norm + "$$";
+        return "\n\n" + hold(norm) + "\n\n";
+      }
+    );
+    body = body.replace(/\$\$[\s\S]*?\$\$/g, function (m) { return "\n\n" + hold(m) + "\n\n"; });
+    body = body.replace(/\\\[[\s\S]*?\\\]/g, function (m) { return "\n\n" + hold(m) + "\n\n"; });
+    body = body.replace(/\\\([\s\S]*?\\\)/g, hold);
+    body = body.replace(/\$(?!\$)(?:\\.|[^$\\])+\$/g, hold);
+
+    // Protect verbatim/lstlisting
+    body = body.replace(/\\begin\{(verbatim|lstlisting)\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{\1\}/g, function (_, _e, code) {
+      return "\n\n" + hold("<pre><code>" + esc(code.trim()) + "</code></pre>") + "\n\n";
+    });
+
+    // Escape HTML in remaining prose
+    body = esc(body);
+
+    // Abstract
+    body = body.replace(/\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}/g, function (_, inner) {
+      return '\n\n<div class="article-abstract"><div class="article-abstract-label">Abstract</div><p>' + inner.trim() + "</p></div>\n\n";
+    });
+
+    // Theorem-like environments
+    var envLabels = {
+      theorem: "Theorem", lemma: "Lemma", proposition: "Proposition",
+      corollary: "Corollary", definition: "Definition", remark: "Remark",
+      conjecture: "Conjecture", example: "Example", claim: "Claim",
+      assumption: "Assumption", problem: "Problem", observation: "Observation"
+    };
+    var envRe = /\\begin\{(theorem|lemma|proposition|corollary|definition|remark|conjecture|example|claim|assumption|problem|observation)\*?}(?:\[([^\]]*)\])?([\s\S]*?)\\end\{\1\*?\}/g;
+    body = body.replace(envRe, function (_, env, opt, inner) {
+      var label = envLabels[env] || env;
+      var head = opt ? label + " (" + opt + ")." : label + ".";
+      return '\n\n<div class="thm-block"><div class="thm-head">' + head + "</div><div>" + inner.trim() + "</div></div>\n\n";
+    });
+
+    // Proofs
+    body = body.replace(/\\begin\{proof\}(?:\[([^\]]*)\])?([\s\S]*?)\\end\{proof\}/g, function (_, opt, inner) {
+      var head = opt ? opt + "." : "Proof.";
+      return '\n\n<div class="proof-block"><p><em>' + head + "</em> " + inner.trim() + '</p><div class="proof-qed">□</div></div>\n\n';
+    });
+
+    // Sections
+    body = body.replace(/\\section\*?\{([^}]*)\}/g, "\n\n<h2>$1</h2>\n\n");
+    body = body.replace(/\\subsection\*?\{([^}]*)\}/g, "\n\n<h3>$1</h3>\n\n");
+    body = body.replace(/\\subsubsection\*?\{([^}]*)\}/g, "\n\n<h4>$1</h4>\n\n");
+    body = body.replace(/\\paragraph\*?\{([^}]*)\}/g, "\n\n<p><strong>$1.</strong> ");
+
+    // Lists
+    body = body.replace(/\\begin\{itemize\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{itemize\}/g, function (_, inner) {
+      var items = inner.split(/\\item(?:\[[^\]]*\])?\s*/).filter(function (x) { return x.trim(); });
+      return "\n\n<ul>" + items.map(function (it) { return "<li>" + it.trim() + "</li>"; }).join("") + "</ul>\n\n";
+    });
+    body = body.replace(/\\begin\{enumerate\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{enumerate\}/g, function (_, inner) {
+      var items = inner.split(/\\item(?:\[[^\]]*\])?\s*/).filter(function (x) { return x.trim(); });
+      return "\n\n<ol>" + items.map(function (it) { return "<li>" + it.trim() + "</li>"; }).join("") + "</ol>\n\n";
+    });
+
+    // Bibliography
+    body = body.replace(/\\begin\{thebibliography\}\{[^}]*\}([\s\S]*?)\\end\{thebibliography\}/g, function (_, inner) {
+      var items = inner.split(/\\bibitem(?:\[[^\]]*\])?\{[^}]*\}\s*/).filter(function (x) { return x.trim(); });
+      return "\n\n<h2>References</h2><ol>" + items.map(function (it) { return "<li>" + it.trim() + "</li>"; }).join("") + "</ol>\n\n";
+    });
+
+    // Inline formatting
+    body = body
+      .replace(/\\textbf\{([^}]*)\}/g, "<strong>$1</strong>")
+      .replace(/\\(?:emph|textit)\{([^}]*)\}/g, "<em>$1</em>")
+      .replace(/\\texttt\{([^}]*)\}/g, "<code>$1</code>")
+      .replace(/\\href\{([^}]*)\}\{([^}]*)\}/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$2</a>')
+      .replace(/\\url\{([^}]*)\}/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/\\cite(?:\[([^\]]*)\])?\{([^}]*)\}/g, function (_, opt, keys) { return "[" + keys + (opt ? ", " + opt : "") + "]"; })
+      .replace(/\\eqref\{([^}]*)\}/g, "($1)")
+      .replace(/\\ref\{([^}]*)\}/g, "$1")
+      .replace(/---/g, "—")
+      .replace(/--/g, "–")
+      .replace(/``/g, "“")
+      .replace(/''/g, "”")
+      .replace(/~/g, " ")
+      .replace(/\\&amp;/g, "&amp;")
+      .replace(/\\%/g, "%")
+      .replace(/\\_/g, "_");
+
+    // Wrap plain paragraphs
+    var blocks = body.split(/\n{2,}/).map(function (blk) {
+      var t = blk.trim();
+      if (!t) return "";
+      if (/^<(?:h2|h3|h4|div|ul|ol|pre|table|blockquote|p)/i.test(t) || /^@@MATH\d+@@$/.test(t)) return t;
+      return "<p>" + t.replace(/\n/g, " ") + "</p>";
+    }).join("\n");
+
+    // Restore stashed math & pre blocks
+    blocks = blocks.replace(/@@MATH(\d+)@@/g, function (_, idx) { return stash[Number(idx)]; });
+    return { title: docTitle, html: blocks };
+  }
+
+  // Lightweight Markdown -> HTML converter for README.md
+  function mdToHtml(md) {
+    var stash = [];
+    function hold(m) {
+      var idx = stash.length;
+      stash.push(m);
+      return "@@MD" + idx + "@@";
+    }
+    var s = md.replace(/```[\w-]*\n([\s\S]*?)```/g, function (_, code) {
+      return "\n\n" + hold("<pre><code>" + esc(code.trim()) + "</code></pre>") + "\n\n";
+    });
+    s = s.replace(/\$\$[\s\S]*?\$\$/g, hold);
+    s = s.replace(/\$(?!\$)(?:\\.|[^$\\])+\$/g, hold);
+    s = esc(s);
+
+    var lines = s.split(/\r?\n/);
+    var out = [];
+    var inList = false;
+    var inTable = false;
+    function inline(t) {
+      return t
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\(([^\)]+)\)/g, function (_, txt, href) {
+          var url = /^https?:\/\//.test(href) ? href : REPO + "/blob/main/" + normPath + href.replace(/^\.\//, "");
+          return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + txt + "</a>";
+        })
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    }
+
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (/^\|/.test(ln.trim())) {
+        if (inList) { out.push("</ul>"); inList = false; }
+        var cells = ln.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+        if (cells.every(function (c) { return /^:?-+:?$/.test(c); })) continue;
+        if (!inTable) {
+          inTable = true;
+          out.push("<table><thead><tr>" + cells.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>");
+        } else {
+          out.push("<tr>" + cells.map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>");
+        }
+        continue;
+      } else if (inTable) {
+        out.push("</tbody></table>");
+        inTable = false;
+      }
+
+      if (/^# /.test(ln)) { out.push("<h2>" + inline(ln.slice(2)) + "</h2>"); }
+      else if (/^## /.test(ln)) { out.push("<h2>" + inline(ln.slice(3)) + "</h2>"); }
+      else if (/^### /.test(ln)) { out.push("<h3>" + inline(ln.slice(4)) + "</h3>"); }
+      else if (/^[-*] /.test(ln.trim())) {
+        if (!inList) { out.push("<ul>"); inList = true; }
+        out.push("<li>" + inline(ln.trim().slice(2)) + "</li>");
+      } else {
+        if (inList) { out.push("</ul>"); inList = false; }
+        if (ln.trim()) out.push("<p>" + inline(ln.trim()) + "</p>");
+      }
+    }
+    if (inList) out.push("</ul>");
+    if (inTable) out.push("</tbody></table>");
+
+    return out.join("\n").replace(/@@MD(\d+)@@/g, function (_, idx) { return stash[Number(idx)]; });
+  }
+
+  function renderOwlCard(rating) {
+    if (!rating) return;
+    var card = document.getElementById("owl-card");
+    var gradeEl = document.getElementById("owl-card-grade");
+    var totalEl = document.getElementById("owl-card-total");
+    var dimsEl = document.getElementById("owl-dims");
+    var basisEl = document.getElementById("owl-basis");
+
+    var g = rating.grade || "Pending";
+    gradeEl.textContent = g;
+    if (typeof rating.total === "number") {
+      totalEl.textContent = rating.total + " / 100";
+    } else if (typeof rating.projected_total === "number") {
+      totalEl.textContent = "Projected " + rating.projected_grade + " (" + rating.projected_total + "/100)";
+    } else {
+      totalEl.textContent = "Assessment pending";
+    }
+
+    var dims = rating.dimensions || rating.projected_dimensions || null;
+    dimsEl.innerHTML = "";
+    if (dims) {
+      var labels = [
+        ["Difficulty", dims.difficulty, 25],
+        ["Originality", dims.originality, 25],
+        ["Importance", dims.importance, 20],
+        ["Reach", dims.reach, 15],
+        ["History", dims.history_attention, 10],
+        ["Innovation", dims.method_innovation, 5]
+      ];
+      labels.forEach(function (row) {
+        if (typeof row[1] !== "number") return;
+        var div = document.createElement("div");
+        div.className = "owl-dim-row";
+        div.innerHTML = "<span>" + row[0] + '</span><span class="mono">' + row[1] + "/" + row[2] + "</span>";
+        dimsEl.appendChild(div);
+      });
+    }
+
+    basisEl.textContent = rating.basis || rating.projection_basis || "";
+    card.hidden = false;
+  }
+
+  function discoverFilesViaApi() {
+    return fetch(API + "/" + key)
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (entries) {
+        if (!Array.isArray(entries)) return { tex: "", pdf: "", readme: key + "/README.md" };
+        var tex = "";
+        var pdf = "";
+        var readme = "";
+        var subPaper = null;
+        entries.forEach(function (e) {
+          if (e.type === "file") {
+            if (/\.tex$/i.test(e.name) && (!tex || /v\d|paper|main/i.test(e.name))) tex = e.path;
+            if (/\.pdf$/i.test(e.name) && (!pdf || /v\d|paper|main/i.test(e.name))) pdf = e.path;
+            if (/^readme\.md$/i.test(e.name)) readme = e.path;
+          } else if (e.type === "dir" && /^(paper|manuscript|tex)$/i.test(e.name)) {
+            subPaper = e.path;
+          }
+        });
+        if (!tex && subPaper) {
+          return fetch(API + "/" + subPaper)
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (sub) {
+              if (Array.isArray(sub)) {
+                sub.forEach(function (e) {
+                  if (e.type === "file" && /\.tex$/i.test(e.name) && !tex) tex = e.path;
+                  if (e.type === "file" && /\.pdf$/i.test(e.name) && !pdf) pdf = e.path;
+                });
+              }
+              return { tex: tex, pdf: pdf, readme: readme || key + "/README.md" };
+            });
+        }
+        return { tex: tex, pdf: pdf, readme: readme || key + "/README.md" };
+      })
+      .catch(function () { return { tex: "", pdf: "", readme: key + "/README.md" }; });
+  }
+
+  Promise.all([
+    fetch("manifest.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch(RAW + "/ratings.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch(RAW + "/ZENODO.md").then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
+  ]).then(function (res) {
+    var manifest = res[0] || {};
+    var ratings = (res[1] && res[1].projects) ? res[1].projects : {};
+    var zenodoMd = res[2] || "";
+
+    var rating = ratings[key] || null;
+    renderOwlCard(rating);
+
+    // Match Zenodo DOI if present
+    var zenMatch = null;
+    zenodoMd.split(/\r?\n/).forEach(function (ln) {
+      if (ln.indexOf("(" + normPath + ")") !== -1 || ln.indexOf("(" + key + ")") !== -1) {
+        var mD = ln.match(/\[([^\]]+)\]\((https:\/\/doi\.org\/[^\)]+)\)/);
+        var mR = ln.match(/\[([^\]]+)\]\((https:\/\/github\.com\/vexpaer\/justsomepaper\/releases\/tag\/[^\)]+)\)/);
+        if (mD) zenMatch = { doi: mD[1], url: mD[2], relUrl: mR ? mR[2] : "", relLabel: mR ? mR[1] : "" };
+      }
+    });
+
+    var slugTitle = key.split("/").pop().replace(/-/g, " ");
+    titleEl.textContent = slugTitle.charAt(0).toUpperCase() + slugTitle.slice(1);
+    if (rating && rating.basis) summaryEl.textContent = rating.basis;
+
+    function addAction(label, href, primary) {
+      if (!href) return;
+      var a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = primary ? "btn btn--primary btn--compact" : "btn btn--secondary btn--compact";
+      a.textContent = label;
+      actionsEl.appendChild(a);
+    }
+    addAction("GitHub directory", REPO + "/tree/main/" + normPath, false);
+    if (zenMatch) {
+      addAction("Zenodo " + zenMatch.doi, zenMatch.url, false);
+      if (zenMatch.relUrl) addAction("Release " + zenMatch.relLabel, zenMatch.relUrl, false);
+    }
+
+    var filesPromise = manifest[key] ? Promise.resolve(manifest[key]) : discoverFilesViaApi();
+    filesPromise.then(function (info) {
+      var texPath = info.tex || "";
+      var pdfPath = info.pdf || "";
+      var readmePath = info.readme || key + "/README.md";
+
+      var texBtn = modeToggle.querySelector('[data-mode="tex"]');
+      var readmeBtn = modeToggle.querySelector('[data-mode="readme"]');
+      var pdfBtn = modeToggle.querySelector('[data-mode="pdf"]');
+
+      if (pdfPath) {
+        pdfBtn.hidden = false;
+        addAction("Download PDF", RAW + "/" + pdfPath, true);
+      }
+      if (!texPath && texBtn) {
+        texBtn.hidden = true;
+      }
+
+      var cache = {};
+      function showMode(mode) {
+        [texBtn, readmeBtn, pdfBtn].forEach(function (b) {
+          if (b) b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
+        });
+
+        if (mode === "pdf" && pdfPath) {
+          sourceLabel.textContent = pdfPath;
+          var rawPdf = RAW + "/" + pdfPath;
+          var viewerUrl = "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(rawPdf);
+          articleEl.innerHTML =
+            '<p><a href="' + rawPdf + '" target="_blank" rel="noopener noreferrer">Open raw PDF directly</a></p>' +
+            '<iframe class="pdf-frame" src="' + viewerUrl + '" title="PDF manuscript preview"></iframe>';
+          buildToc();
+          return;
+        }
+
+        var targetPath = mode === "tex" ? texPath : readmePath;
+        sourceLabel.textContent = targetPath || "";
+        if (!targetPath) {
+          articleEl.innerHTML = '<p class="empty-state">No source file found in this directory.</p>';
+          return;
+        }
+
+        if (cache[mode]) {
+          articleEl.innerHTML = cache[mode];
+          renderMath(articleEl);
+          buildToc();
+          return;
+        }
+
+        articleEl.innerHTML = '<p class="empty-state">Loading ' + esc(targetPath) + "…</p>";
+        fetch(RAW + "/" + targetPath)
+          .then(function (r) {
+            if (!r.ok) throw new Error("not found");
+            return r.text();
+          })
+          .then(function (txt) {
+            if (mode === "tex") {
+              var parsed = texToHtml(txt);
+              if (parsed.title) {
+                titleEl.textContent = parsed.title;
+                document.title = parsed.title + " — justsomepaper";
+              }
+              cache[mode] = parsed.html;
+            } else {
+              var mH1 = txt.match(/^#\s+(.+)$/m);
+              if (mH1 && !texPath) {
+                titleEl.textContent = mH1[1].trim();
+                document.title = mH1[1].trim() + " — justsomepaper";
+              }
+              cache[mode] = mdToHtml(txt);
+            }
+            articleEl.innerHTML = cache[mode];
+            renderMath(articleEl);
+            buildToc();
+          })
+          .catch(function () {
+            if (mode === "tex" && readmePath) {
+              showMode("readme");
+            } else {
+              articleEl.innerHTML =
+                '<p class="empty-state">Could not load source automatically. <a href="' +
+                REPO + "/tree/main/" + normPath +
+                '" target="_blank" rel="noopener noreferrer">Open on GitHub</a>.</p>';
+            }
+          });
+      }
+
+      modeToggle.addEventListener("click", function (e) {
+        var btn = e.target.closest(".toggle-btn");
+        if (!btn || btn.hidden) return;
+        showMode(btn.getAttribute("data-mode"));
+      });
+
+      showMode(texPath ? "tex" : "readme");
+    });
+  });
+})();

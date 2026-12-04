@@ -67,16 +67,19 @@ jobs:
           python3 - <<'PY_AUDIT'
           from pathlib import Path
           import re
+          from collections import Counter
 
-          lines = Path("audit.log").read_text().splitlines()
-          probes = Path("Audit.lean").read_text().count("#print axioms ")
+          audit = Path("audit.log").read_text()
+          probes = re.findall(r"^#print axioms (\S+)\s*$", Path("Audit.lean").read_text(), re.M)
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          if len(lines) != probes:
+          pattern = re.compile(r"'(KiteDynamics\.[^'\n]+)' depends on axioms: \[([^\]]*)\]")
+          reports = list(pattern.finditer(audit))
+          if Counter(probes) != Counter(report.group(1) for report in reports) or pattern.sub("", audit).strip():
               raise SystemExit("Unexpected axiom audit output")
-          for line in lines:
-              match = re.fullmatch(r"'KiteDynamics\.[^']+' depends on axioms: \[(.*)\]", line)
-              if not match or not set(match.group(1).split(", ")) <= allowed:
-                  raise SystemExit(f"Unexpected Lean axiom output: {line}")
+          for report in reports:
+              axioms = {name.strip() for name in report.group(2).split(",")}
+              if not axioms <= allowed:
+                  raise SystemExit(f"Unexpected Lean axiom output: {report.group(0)}")
           PY_AUDIT
       - uses: actions/setup-python@v5
         with:

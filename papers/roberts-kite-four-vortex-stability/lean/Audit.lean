@@ -51,7 +51,6 @@ import C1PhysicalHopf
 import C1Global
 
 
-set_option pp.width 250
 
 #print axioms KiteDynamics.linearImpulse_conserved_at
 #print axioms KiteDynamics.angularImpulse_conserved_at

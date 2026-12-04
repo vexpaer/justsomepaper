@@ -4,7 +4,7 @@ Review date: 2026-12-04.
 
 ## Mathematical proof priority
 
-<badge>🟡 Provisional first proof</badge>
+**Status:** 🟡 Provisional first proof
 
 The claimed new scope is the full open range of Chau–Gosselin (2017), Conjecture 4.1.3:
 \[
@@ -24,7 +24,7 @@ Targeted searches of the cited literature, current public web-indexed papers, an
 
 ## Lean formalization priority
 
-<badge>🟡 Provisional first public formalization</badge>
+**Status:** 🟡 Provisional first public formalization
 
 The supplied Lean 4.36.0 project formalizes the graph distance model, the upper bound, the Way-B single-cut lemma, the perfect-matching parity obstruction, and the exact metric-dimension theorem. The package contains no `sorry`, `admit`, `axiom`, or `native_decide` token in its Lean source files. Its verification module audits the eight principal declarations with `#print axioms`; the reported dependencies are standard Lean axioms only.
 

@@ -1,3 +1,4 @@
+import C1HopfAverage
 import C1HopfNormalPlane
 import C1MidpointQuartic
 import C1MidpointEnergy
@@ -376,3 +377,10 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_nilpotent_plane_dynamics
 #print axioms KiteDynamics.c1_hopf_physical_quadratic_on_image
 #print axioms KiteDynamics.c1_hopf_physical_oriented_plane
+
+#print axioms KiteDynamics.c1_circle_four_moment
+#print axioms KiteDynamics.c1_quartic_tensor_eval
+#print axioms KiteDynamics.c1_hopf_four_moment
+#print axioms KiteDynamics.c1_hopf_quartic_average
+#print axioms KiteDynamics.c1_hopf_ellipse_solves
+#print axioms KiteDynamics.c1_hopf_physical_quartic_average

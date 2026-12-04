@@ -82,6 +82,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1HopfNormalPlane.lean](lean/C1HopfNormalPlane.lean) constructs the actual Hamiltonian–Hopf Jordan splitting, proves its nilpotent image is isotropic and the exact quadratic energy vanishes there, and uses rational interval arithmetic to certify `0.01062 < Ω(Ne,e) < 0.01064`. It identifies the nonzero rotating vector used in the quartic average; it does not yet certify the sign of that average.
 
+[C1HopfAverage.lean](lean/C1HopfAverage.lean) proves that the corresponding ellipse solves the real linearized equations after the frequency rescaling and that the full-period average of the actual pulled-back quartic is the exact three-pairing tensor contraction. The formula contains no trigonometric integrations or square roots on its coefficient side. A kernel-checked enclosure of its strictly positive value and the nonlinear stability argument are still separate steps.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

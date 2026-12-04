@@ -1,0 +1,51 @@
+name: Tanaka Linear Arboricity Products Release
+
+on:
+  workflow_run:
+    workflows: ['Tanaka Linear Arboricity Products Lean CI']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Download Lean axiom audit
+        uses: actions/download-artifact@v4
+        with:
+          name: tanaka-lean-axioms
+          path: ${{ runner.temp }}/tanaka-audit
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Publish versioned release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: tanaka-linear-arboricity-products-v1.0.0
+          target_commitish: ${{ github.event.workflow_run.head_sha }}
+          name: Tanaka Linear Arboricity Products v1.0.0
+          fail_on_unmatched_files: true
+          body: |
+            Lean 4.36.0 build and the independent Python verifier passed in the preceding CI workflow.
+
+            **Priority scope:** mathematical priority is provisional and limited to the residual strong-product cases `P_n ⊠ T` with `n ≥ 4` and odd `Δ(T) ∈ {3,5,7}`. Problem 4.1 follows from the classical complete-graph formula; the other product cases are prior or follow from established low-degeneracy results. See `PRIORITY.md`.
+
+            The supplied canonical manuscript is `paper.pdf` / `paper.tex`. The older English Google Docs draft is not included because its Lemma 2.1 is obsolete.
+          files: |
+            papers/tanaka-linear-arboricity-products/paper.pdf
+            papers/tanaka-linear-arboricity-products/paper.tex
+            papers/tanaka-linear-arboricity-products/TanakaLinearArboricity_lean4.zip
+            papers/tanaka-linear-arboricity-products/verify_tanaka.py
+            papers/tanaka-linear-arboricity-products/AxiomAudit.lean
+            papers/tanaka-linear-arboricity-products/PRIORITY.md
+            ${{ runner.temp }}/tanaka-audit/lean-axioms.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,9 @@
+import TanakaLinearArboricity
+
+#print axioms TanakaLinearArboricity.problem41_exact
+#print axioms TanakaLinearArboricity.problem42a_ge3_exact
+#print axioms TanakaLinearArboricity.problem42a_two_lac
+#print axioms TanakaLinearArboricity.problem42b_ge3_exact
+#print axioms TanakaLinearArboricity.problem42b_two_exact
+#print axioms TanakaLinearArboricity.problem42c_ge3_exact
+#print axioms TanakaLinearArboricity.problem42c_two_exact

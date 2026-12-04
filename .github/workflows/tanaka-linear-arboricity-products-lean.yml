@@ -1,0 +1,83 @@
+name: Tanaka Linear Arboricity Products Lean CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/tanaka-linear-arboricity-products/**'
+      - '.github/workflows/tanaka-linear-arboricity-products-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/tanaka-linear-arboricity-products/**'
+      - '.github/workflows/tanaka-linear-arboricity-products-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Unpack submitted Lean project
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/tanaka"
+          unzip -q "$GITHUB_WORKSPACE/papers/tanaka-linear-arboricity-products/TanakaLinearArboricity_lean4.zip" -d "$RUNNER_TEMP/tanaka"
+          LEAN_DIR="$(dirname "$(find "$RUNNER_TEMP/tanaka" -name lakefile.toml -print -quit)")"
+          test -f "$LEAN_DIR/lean-toolchain"
+          cp "$GITHUB_WORKSPACE/papers/tanaka-linear-arboricity-products/AxiomAudit.lean" "$LEAN_DIR/AxiomAudit.lean"
+          echo "LEAN_DIR=$LEAN_DIR" >> "$GITHUB_ENV"
+
+      - name: Build Lean project
+        shell: bash
+        run: |
+          cd "$LEAN_DIR"
+          lean --version
+          lake build
+
+      - name: Audit theorem axioms
+        shell: bash
+        run: |
+          cd "$LEAN_DIR"
+          lake env lean AxiomAudit.lean 2>&1 | tee "$GITHUB_WORKSPACE/lean-axioms.txt"
+          python3 - <<'PY'
+          import re
+          text = open('lean-axioms.txt', encoding='utf-8').read()
+          lines = [line for line in text.splitlines() if line.strip().startswith('axioms:')]
+          if len(lines) != 7:
+              raise SystemExit(f'Expected 7 theorem axiom reports, got {len(lines)}')
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for line in lines:
+              names = set(re.findall(r'[A-Za-z_][A-Za-z0-9_.]*', line.split(':', 1)[1]))
+              extra = names - allowed
+              if extra:
+                  raise SystemExit(f'Non-standard axioms found: {sorted(extra)} in {line}')
+          print('All seven main theorems use only standard Lean axioms.')
+          PY
+
+      - name: Check for placeholders and unsafe declarations
+        shell: bash
+        run: |
+          if grep -RniE '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide|unsafe)([^[:alnum:]_]|$)' "$LEAN_DIR" --include='*.lean'; then
+            echo 'Forbidden placeholder, custom axiom, native_decide, or unsafe declaration found.'
+            exit 1
+          fi
+
+      - name: Run independent Python verifier
+        run: python3 papers/tanaka-linear-arboricity-products/verify_tanaka.py
+
+      - name: Upload Lean axiom audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: tanaka-lean-axioms
+          path: lean-axioms.txt
+          if-no-files-found: error

@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**97 research paper directories · 16 independent formalizations · 113 indexed projects**
+**100 research paper directories · 16 independent formalizations · 116 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 63 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 25 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 14 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 15 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -44,10 +44,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
-### Graph theory (33)
+### Graph theory (35)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Tanaka — linear arboricity of graph products](papers/tanaka-linear-arboricity-products/) | Provisional first proof only for the residual strong-product cases `Pₙ ⊠ T`, `n ≥ 4`, `Δ(T) ∈ {3,5,7}`; Problem 4.1 and the Cartesian/direct cases are prior or follow from established results. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/tanaka-linear-arboricity-products-v1.0.0) | [![Tanaka](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/tanaka-linear-arboricity-products-lean.yml?branch=main&label=Tanaka)](https://github.com/vexpaer/justsomepaper/actions/workflows/tanaka-linear-arboricity-products-lean.yml) | 🥚 Pending |
 | [Chau–Gosselin Conjecture 4.1.3 — circulant metric dimension](papers/chau-gosselin-circulant-metric-dimension/) | Provisional first proof for even $t\geq4$, $k\geq2$: $\dim C_{2tk+t+3}(1,\ldots,t)=t+2$; Lean covers even $t\geq2$, $k\geq1$. The $t=2$ case is prior. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/chau-gosselin-circulant-metric-dimension-v1.0.0) | [![Chau–Gosselin](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/chau-gosselin-circulant-metric-dimension-lean.yml?branch=main&label=Chau%E2%80%93Gosselin)](https://github.com/vexpaer/justsomepaper/actions/workflows/chau-gosselin-circulant-metric-dimension-lean.yml) | 🦌 **A** |
 | [Mozafari-Nia–Iradmusa Conjecture 4.4 — fractional-power incidence coloring](papers/mozafari-nia-iradmusa-conjecture-4-4/) | Provisional first proof for finite simple graphs with $\Delta\geq3$: $\chi_i(G^{m/(2m)})=m\Delta+1$ for $m\geq2$, with the stronger $(m\Delta+1,2)$ coloring; $m=1$ is prior work. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/mozafari-nia-iradmusa-conjecture-4-4-v1.0.0) | [![M–I 4.4](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mozafari-nia-iradmusa-conjecture-4-4-lean.yml?branch=main&label=M%E2%80%93I%204.4)](https://github.com/vexpaer/justsomepaper/actions/workflows/mozafari-nia-iradmusa-conjecture-4-4-lean.yml) | 🥚 Pending |
 | [Budden et al. 2026 — exact connected Ramsey star family](papers/budden-connected-ramsey-stars-exact-family/) | Provisional first exact formula r_c(3,3,n)=n+4 for all n≥4; conjecture disproof and n=4 are prior work (Levinstein). | Release on successful CI | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/budden-connected-ramsey-stars-exact-family-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/budden-connected-ramsey-stars-exact-family-lean.yml) | 🥚 Pending |

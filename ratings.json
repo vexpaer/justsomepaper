@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "99 projects have provisional six-component scores (many index-based estimates, not full source audits); 7 remain Pending. No independent proof/priority certification; no quotas.",
+  "assessment_note": "99 projects have provisional six-component scores; 8 remain Pending (3 explicit Pending records and 5 legacy null-grade records). Nine indexed projects are not yet represented in ratings.json. Counts are registry-derived; no independent proof/priority certification and no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 63,
     "D": 25,
     "T": 2,
-    "Pending": 7
+    "Pending": 8
   },
   "projects": {
     "formalizations/a14-graph-isomorphism-hsp": {
@@ -2869,6 +2869,21 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
+    },
+    "papers/tanaka-linear-arboricity-products": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Scope and proof/contribution review pending.",
+      "review_note": "Assess the provisional first-proof scope for P_n strong products with n >= 4 and odd tree maximum degree 3, 5, or 7; keep prior complete-graph and low-degeneracy results separate from the new residual cases.",
+      "scope_review_date": "2026-12-04",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/tanaka-linear-arboricity-products",
+        "https://doi.org/10.61091/jcmcc130-05",
+        "https://arxiv.org/abs/2007.06066",
+        "https://doi.org/10.6040/j.issn.1671-9352.0.2023.114"
+      ]
     }
   }
 }

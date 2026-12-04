@@ -1,0 +1,6 @@
+name = "A10_QMA_Search_To_Decision"
+version = "0.1.0"
+defaultTargets = ["A10_QMA_Search_To_Decision"]
+
+[[lean_lib]]
+name = "A10_QMA_Search_To_Decision"

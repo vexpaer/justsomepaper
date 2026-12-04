@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**104 research paper directories · 17 independent formalizations · 121 indexed projects**
+**104 research paper directories · 18 independent formalizations · 122 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -15,7 +15,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 11 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 77 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 27 |
-| 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
+| 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 3 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
@@ -225,6 +225,7 @@ Previously established mathematical results with independently developed Lean 4 
 | [Bartier et al. Question 4.1 — deterministic zombies](formalizations/bartier-deterministic-zombies-pendant/) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bartier-deterministic-zombies-pendant-v1.0.0) | [![Bartier 4.1](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bartier-deterministic-zombies-pendant-lean.yml?branch=main&label=Bartier%204.1)](https://github.com/vexpaer/justsomepaper/actions/workflows/bartier-deterministic-zombies-pendant-lean.yml) | 🐇 **D** |
 | [A14 — Graph Isomorphism HSP](formalizations/a14-graph-isomorphism-hsp/) | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a14-graph-isomorphism-hsp-v1.0.0) | [![A14 HSP](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a14-graph-isomorphism-hsp-lean.yml?branch=main&label=A14%20HSP)](https://github.com/vexpaer/justsomepaper/actions/workflows/a14-graph-isomorphism-hsp-lean.yml) | 🐇 **D** |
 | [A12 — BosonSampling permanent algebra](formalizations/a12-bosonsampling-permanent/) | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a12-bosonsampling-permanent-v1.0.0) | [![A12 Permanent](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a12-bosonsampling-permanent-lean.yml?branch=main&label=A12%20Permanent)](https://github.com/vexpaer/justsomepaper/actions/workflows/a12-bosonsampling-permanent-lean.yml) | 🐇 **D** |
+| [A10 — QMA search-to-decision (scoped Lean formalization)](formalizations/a10-qma-search-to-decision/) | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a10-qma-search-to-decision-v1.0.0) | [![A10](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a10-qma-search-to-decision-lean.yml?branch=main&label=A10)](https://github.com/vexpaer/justsomepaper/actions/workflows/a10-qma-search-to-decision-lean.yml) | 🐕 **T** |
 
 ## Ongoing research
 

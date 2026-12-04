@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-05",
-  "assessment_note": "126 projects have provisional six-component scores; 3 remain Pending in the registry. Counts cover 129 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem.",
+  "assessment_note": "127 projects have provisional six-component scores; 3 remain Pending in the registry. Counts cover 130 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -17,10 +17,98 @@
     "A": 12,
     "P": 80,
     "D": 28,
-    "T": 4,
+    "T": 5,
     "Pending": 3
   },
   "projects": {
+    "formalizations/a10-qma-search-to-decision": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 19,
+      "dimensions": {
+        "difficulty": 4,
+        "originality": 6,
+        "importance": 3,
+        "reach": 4,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Lean-only provisional first formalization of the exact arbitrary-commutative-ring prefix-tree and cleared-denominator telescoping package. The underlying prefix self-reduction, binary search, state-synthesis conditional-probability chain rule and Bell-pair marginal facts are prior or standard. It does not formalize a QMA search-to-decision algorithm or solve official A10.",
+      "total": 19,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://openquantumproblems.com/p/A10",
+        "https://arxiv.org/abs/1607.05256",
+        "https://doi.org/10.4230/LIPIcs.CCC.2022.5",
+        "https://arxiv.org/abs/2408.03986",
+        "https://github.com/jam-khan/QHilbert",
+        "https://github.com/LionSR/QICLean",
+        "https://github.com/Hayata-Yamasaki-Group/lean-quantum",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a10-qma-search-to-decision"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from the supplied Lean source, independent Python verifier, official A10 statement and targeted literature/GitHub priority search. Formalization priority is not global novelty certification."
+    },
+    "formalizations/a12-bosonsampling-permanent": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 42,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 9,
+        "importance": 8,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "basis": "Independent all-dimension subset-mixing and finite-difference annihilation over custom commutative rings; prior mathematics excluded. Does not solve official A12.",
+      "total": 42,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a12-bosonsampling-permanent",
+        "https://openquantumproblems.com/p/A12",
+        "https://arxiv.org/abs/1011.3245"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "formalizations/a13-random-circuit-sampling": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 35,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 7,
+        "importance": 7,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "basis": "Lean-only provisional first integrated A13-specific formalization of selected Cayley matrix identities, circuit polynomial-degree laws and LXEB collision algebra. Prior mathematical content receives no novelty credit; the forward-difference polynomial annihilation theorem already exists in Mathlib. Official A13 remains open.",
+      "total": 35,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://openquantumproblems.com/p/A13",
+        "https://arxiv.org/abs/1909.06210",
+        "https://arxiv.org/abs/1803.04402",
+        "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Algebra/Group/ForwardDiff.lean",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a13-random-circuit-sampling"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Provisional six-component estimate for the scoped A13-specific integrated formalization only; no mathematical novelty credit and no certification of global Lean precedence."
+    },
     "formalizations/a14-graph-isomorphism-hsp": {
       "grade": "D",
       "assessment": "provisional",
@@ -49,6 +137,35 @@
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional six-dimension estimate for the scoped formalization only; no mathematical novelty credit; global Lean priority remains provisional."
     },
+    "formalizations/a27-pseudorandom-unitaries": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 20,
+      "dimensions": {
+        "difficulty": 5,
+        "originality": 6,
+        "importance": 3,
+        "reach": 4,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Lean-only provisional first formalization of the arbitrary-StarCRing finite-ensemble composition, frame-potential diagonal/cardinality bound and permutation-phase matrix package. The Pauli 1-design identity and finite-group twirl already have Lean prior art; the mathematical results are standard. A27 remains open and the manuscript's circuit-count application needs correction.",
+      "total": 20,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://openquantumproblems.com/p/A27",
+        "https://github.com/QudeLeap/Lean-QuantumAlg/blob/61a6ce5b3818d4c23c1e928d4869f0c6692f0a8b/QuantumAlg/Analysis/Haar.lean",
+        "https://harris-junseo-lee.github.io/assets/pdf/QLCT/QLCT_Lec2.pdf#page=33",
+        "https://papers.nips.cc/paper_files/paper/2024/file/577cd5863ec73be4e6871340be0936ae-Paper-Conference.pdf#page=4",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a27-pseudorandom-unitaries"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from the supplied Lean 4.36.0 source, executed finite Python verifier and targeted literature/GitHub priority search. The arbitrary-ring Lean-priority claim is limited to the additional package; no independent Lean rebuild or global priority certification."
+    },
     "formalizations/akbari-well-indumatched-girth11": {
       "grade": "D",
       "assessment": "provisional",
@@ -75,6 +192,36 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "D",
       "previous_preliminary_total": null
+    },
+    "formalizations/b22-mbl-time-crystal": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 22,
+      "dimensions": {
+        "difficulty": 6,
+        "originality": 6,
+        "importance": 3,
+        "reach": 4,
+        "history_attention": 2,
+        "method_innovation": 1
+      },
+      "basis": "Lean-only provisional first formalization of the exact all-N N-qubit fixed-point Floquet operator algebra, pi-paired cat doublets and long-range ZZ order. The physical results are prior, the scalar phase identities are standard, and official B22 remains open.",
+      "total": 22,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://openquantumproblems.com/p/B22",
+        "https://arxiv.org/abs/2309.05641",
+        "https://arxiv.org/abs/1603.08001",
+        "https://www.nature.com/articles/s41586-021-04257-w",
+        "https://github.com/beanapologist/Eigenverse/blob/32c2b3dbbc84fd9b9708f50be4bd6296590a9f8e/formal-lean/TimeCrystal.lean",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/b22-mbl-time-crystal"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Preliminary six-component estimate for the scoped Lean formalization only; mathematical priority is not claimed and global Lean priority remains provisional. Based on the original source, the reported Lean 4.36.0 pass, the executed Python verifier, and targeted literature/GitHub searches; repository CI replay pending."
     },
     "formalizations/bartier-deterministic-zombies-pendant": {
       "grade": "D",
@@ -237,6 +384,24 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "formalizations/mo495803-irreducible-kernel-cyclic-subgroup": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: formalization priority is provisional; a six-dimension O.W.L. score has not yet been assessed.",
+      "review_note": "Perform the six-dimension O.W.L. assessment after the first collection CI replay and independent Lean audit.",
+      "scope_review_date": "2026-12-05",
+      "evidence": [
+        "https://arxiv.org/abs/2601.15266",
+        "https://mathoverflow.net/questions/495803/irreducible-representation-with-kernel-avoiding-given-cyclic-subgroup",
+        "https://github.com/search?q=%22MO495803%22&type=code",
+        "https://github.com/search?q=%22center_preserving%22+irreducible&type=code",
+        "https://github.com/leanprover-community/mathlib4/search?q=faithful+irreducible&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/mo495803-irreducible-kernel-cyclic-subgroup"
+      ],
+      "assessment_date": "2026-12-05"
     },
     "formalizations/oeis-a277220-log-balancedness": {
       "grade": "D",
@@ -593,6 +758,58 @@
       "previous_grade": "P",
       "previous_preliminary_total": null
     },
+    "papers/alex-gutman-bicyclic-spi": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 58,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 18,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "basis": "Complete extremal bound and unique maximizer for n≥5; earlier pendant and bridge bounds credited.",
+      "total": 58,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/alex-gutman-bicyclic-spi",
+        "https://doi.org/10.47443/dml.2025.118"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/aliabadi-vertical-cancellations": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 55,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 17,
+        "importance": 9,
+        "reach": 10,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "basis": "Uniform digit-duplication injection and quantitative global limsup disproof in all bases; earlier fixed-rational constructions credited.",
+      "total": 55,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/aliabadi-vertical-cancellations",
+        "https://doi.org/10.61091/jcmcc131-24"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
     "papers/barry-hall-wayne-vortex-instability": {
       "grade": "D",
       "assessment": "provisional",
@@ -677,6 +894,62 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
+    },
+    "papers/bgg-a321941-ermakov-companion": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 49,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 12,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "New companion formal-series coefficient theorem: the scaled Casoratian companion q_k is integral and even, with q_k congruent to r_k modulo 32 from k >= 2. The original BGG Conjecture 10 integrality and r_k parity are prior ProveIt results and receive no novelty credit.",
+      "total": 49,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/VladimirReshetnikov/ProveIt/blob/main/SetTheory/Cardinals/docs/reports/congruences-and-valuations/a321941-asymptotic-coefficient-integrality/article.tex",
+        "https://github.com/VladimirReshetnikov/ProveIt/commit/70d252805bebd07d7cdeac1d8c24737d6b077354",
+        "https://github.com/lefttosolve2/open-math-agents/pull/82930",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/bgg-a321941-ermakov-companion"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Provisional six-component estimate for the new companion S/q-series integrality, parity and congruence contribution only. The original BGG Conjecture 10 proof and r_k parity are credited to earlier work. Mathematical and Lean priority remain provisional; no global certification."
+    },
+    "papers/blecher-knopfmacher-reservoirs-bijections": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 11,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 4
+      },
+      "basis": "Two explicit bijections resolve both open questions in Blecher–Knopfmacher (2026), with refined statistics and a pure Lean formalization; the contribution is substantial specialist enumerative combinatorics, while global priority remains provisional.",
+      "total": 60,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.47443/dml.2026.111#page=3",
+        "https://doi.org/10.47443/dml.2026.111#page=4",
+        "https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/reservoirs.html",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/blecher-knopfmacher-reservoirs-bijections"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-dimension estimate based on the two explicit bijections, supplied Lean source and focused priority review; no independent mathematical or global priority certification."
     },
     "papers/blidia-bchromatic-conjecture44": {
       "grade": "D",
@@ -790,6 +1063,31 @@
       "previous_grade": null,
       "previous_preliminary_total": null
     },
+    "papers/budden-connected-ramsey-stars-exact-family": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 46,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 13,
+        "importance": 9,
+        "reach": 7,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "basis": "Uniform exact connected Ramsey star-family value for n≥4; prior refutation and n=4 excluded.",
+      "total": 46,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/budden-connected-ramsey-stars-exact-family"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
     "papers/burger-secure-domination-stability": {
       "grade": "P",
       "assessment": "provisional",
@@ -868,6 +1166,61 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
+    },
+    "papers/cenek-crown-second-gonality": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 59,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 11,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "basis": "Exact second gonality for general crown family, excluding classical cycle and known n=5 case.",
+      "total": 59,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/cenek-crown-second-gonality",
+        "https://arxiv.org/abs/2206.06907"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/chartrand-zhang-strong-ramsey-2k2": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 53,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 17,
+        "importance": 9,
+        "reach": 7,
+        "history_attention": 4,
+        "method_innovation": 2
+      },
+      "basis": "Provisional first complete proof of the corrected Chartrand–Zhang strong-Ramsey formula for every finite simple graph of order at least three without isolated vertices; the literal conjecture has the unique P3 exception, and the result also covers F = 2K2.",
+      "total": 53,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.47443/ejm.2026.027",
+        "https://doi.org/10.3390/math14122158",
+        "https://doi.org/10.47443/ejm.2026.044",
+        "https://arxiv.org/abs/2612.04412",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/chartrand-zhang-strong-ramsey-2k2/PRIORITY.md"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Provisional scope-based rating from the supplied manuscript, a manual proof review, and targeted literature/code searches. Mathematical and Lean priority remain provisional; the repository CI independently replays the supplied Lean package."
     },
     "papers/chau-gosselin-circulant-metric-dimension": {
       "grade": "A",
@@ -1364,6 +1717,32 @@
       "previous_grade": null,
       "previous_preliminary_total": null
     },
+    "papers/ezerman-palindromic-pairs": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 51,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 17,
+        "importance": 8,
+        "reach": 7,
+        "history_attention": 5,
+        "method_innovation": 2
+      },
+      "basis": "Complete conjecture disproof with carrying nonpalindromic factors and infinite block-lifting families; minimality only in specified family.",
+      "total": 51,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/ezerman-palindromic-pairs",
+        "https://arxiv.org/abs/1210.7593"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
     "papers/f19": {
       "grade": "P",
       "assessment": "provisional",
@@ -1664,6 +2043,33 @@
       "previous_grade": "P",
       "previous_preliminary_total": null
     },
+    "papers/kazemnejad-middle-domination-unbounded-gap": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 53,
+      "total": 53,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 14,
+        "importance": 10,
+        "reach": 9,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "basis": "For the double-hub triangular cactus H(s), s≥1, the two outer-connected domination numbers are exactly 3s+1 and 2s+3. Their difference is s−2 for s≥3 and the ratio tends to 3/2. Myeongjin Kang previously gave an eight-vertex equality counterexample and an infinite equality family. No first-disproof credit is claimed; novelty is provisional only for the exact cactus formulas and unbounded strict reversal.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2206.15439",
+        "https://mathdb.com/p/355217/strict-middle-graph-increase-conjecture-for-outer-connected",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/kazemnejad-middle-domination-unbounded-gap"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional estimate for independent strengthened theorem, excluding prior conjecture disproof; priority and verification separately tracked."
+    },
     "papers/kim-five-vortex-stability": {
       "grade": "P",
       "assessment": "provisional",
@@ -1800,6 +2206,59 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
+    },
+    "papers/lmr2011-aligned-two-rings-instability": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 54,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 12,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 5,
+        "method_innovation": 3
+      },
+      "basis": "Scoped algebraic contribution only: exact mode inequalities and quartic root exclusions. Full physical linearization identification missing; no credit for resolution of instability conjectures.",
+      "total": 54,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/lmr2011-aligned-two-rings-instability",
+        "https://doi.org/10.3934/jgm.2011.3.439"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/luiz-vieira-blanusa-roman-gap": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 46,
+      "total": 46,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 12,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "basis": "For every odd i ≥ 3 and k ≥ 9, the independent [k]-Roman domination number of B_i^1 exceeds the unrestricted number by at least floor((k−7)/2). The earlier public disproof gives B_1^1, k=21 only; the family theorem and unbounded gap are the provisional novel contribution. Pereira's domination bound and Luiz–Vieira's lower-bound framework are credited.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2406.11688",
+        "https://www.trureturing.org/research/luiz-vieira-2024-blanusa-independent-roman-closing-conjecture/",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/luiz-vieira-blanusa-roman-gap"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional estimate for independent strengthened theorem, excluding prior conjecture disproof; priority and verification separately tracked."
     },
     "papers/m14-43-equality": {
       "grade": "P",
@@ -1964,6 +2423,89 @@
       "previous_grade": "A",
       "previous_preliminary_total": 73
     },
+    "papers/mo439179-generalized-hausdorff-dimension": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 40,
+      "dimensions": {
+        "difficulty": 10,
+        "originality": 10,
+        "importance": 8,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "basis": "Exact identification with classical local Hausdorff dimension and infinite-dimensional obstruction; local dimension and upper semicontinuity prior.",
+      "total": 40,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo439179-generalized-hausdorff-dimension",
+        "https://mathoverflow.net/questions/439179"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/mo484461-coxeter-polynomial-bouncing-dyck-paths": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 50,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 13,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "A new elementary Cartan-polynomial determinant proof of the recurrence and cofactor identity asked in MO 484461, with a formal counterexample to the older entrywise Coxeter-matrix formula. The geometric-sum Coxeter polynomial itself is prior; the result is scoped to a new proof method and complete formalization.",
+      "total": 50,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://mathoverflow.net/questions/484461",
+        "https://mathoverflow.net/a/311511",
+        "https://github.com/lefttosolve2/open-math-agents/pull/166017",
+        "https://github.com/vexpaer/justsomepaper/tree/main/mo484461-coxeter-polynomial-bouncing-dyck-paths"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component score for the new elementary proof and its formalization. The geometric-sum polynomial is prior work; mathematical and Lean priority remain provisional."
+    },
+    "papers/mo495690-frobenius-embedding": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 9,
+        "reach": 9,
+        "history_attention": 2,
+        "method_innovation": 4
+      },
+      "basis": "A new class-2 exponent-q^2 q-group family disproves the current Hall-π-restricted MathOverflow Question 1 for p=3 and every q≡1 (mod 3) with odd part(q−1)>3. The construction couples a fixed-point-free order-3 action to a strong automorphism-order obstruction. The earlier q=7, C6 comment is excluded by the edited Hall-π restriction.",
+      "total": 60,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://mathoverflow.net/questions/495690",
+        "https://lefttosolve.com/p/mo-495690",
+        "https://doi.org/10.4153/CJM-1968-128-5",
+        "https://github.com/search?q=%22mo-495690%22&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo495690-frobenius-embedding"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate for Question 1 only. Question 2 is not addressed. Mathematical priority is not certified globally; the Lean formalization verifies the core automorphism obstruction and explicit q=19,31 cases, not every final embedding/reduction step."
+    },
     "papers/mo504074-sharp-nilpotent-products": {
       "grade": "P",
       "assessment": "provisional",
@@ -2048,6 +2590,32 @@
       "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
       "previous_grade": "A",
       "previous_preliminary_total": null
+    },
+    "papers/mozafari-nia-iradmusa-conjecture-4-4": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 65,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 19,
+        "importance": 12,
+        "reach": 9,
+        "history_attention": 3,
+        "method_innovation": 4
+      },
+      "basis": "Complete residual m≥2 incidence-coloring conjecture and stronger two-incoming-color construction via asymmetric ports and layered palettes; m=1 prior.",
+      "total": 65,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mozafari-nia-iradmusa-conjecture-4-4",
+        "https://doi.org/10.7494/OpMath.2023.43.1.109"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
     },
     "papers/n21-povm-subspace-bounds": {
       "grade": "P",
@@ -2377,6 +2945,35 @@
       "previous_grade": "D",
       "previous_preliminary_total": null
     },
+    "papers/osborn-zhang-cylindrical-ptds": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 65,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 12,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 4
+      },
+      "basis": "Provisional first complete resolution of Osborn–Zhang (2026) Problem 2.8, extended to an exact classification for all odd n >= 5 and m >= 3. The proof combines finite-state nonexistence certificates with two infinite lifting constructions; Lean formalization and independent Python verification are supplied.",
+      "total": 65,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.61091/jcmcc129-03",
+        "https://doi.org/10.3390/sym18071092",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/osborn-zhang-cylindrical-ptds",
+        "https://github.com/search?q=%22CylindricalPTDS%22&type=code",
+        "https://github.com/search?q=%22odd_cylinder_ptds_iff%22&type=code"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate for the supplied complete classification and its Lean formalization; mathematical and Lean priority remain provisional pending external confirmation and peer review."
+    },
     "papers/partial-domination-vizing-disproof": {
       "grade": "P",
       "assessment": "provisional",
@@ -2705,6 +3302,57 @@
       "previous_grade": "P",
       "previous_preliminary_total": null
     },
+    "papers/susanto-distance-irregular-trees": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 57,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 18,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "basis": "Three conjecture disproofs with exact examples and infinite unbounded-gap families.",
+      "total": 57,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/susanto-distance-irregular-trees"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/tanaka-linear-arboricity-products": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 51,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 13,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "basis": "Residual low-degree strong path–tree product family only; other product cases are prior. Canonical manuscript corrects the earlier false criterion.",
+      "total": 51,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/tanaka-linear-arboricity-products",
+        "https://doi.org/10.61091/jcmcc130-05"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
     "papers/tree-proper-mean-index": {
       "grade": "P",
       "assessment": "provisional",
@@ -2921,624 +3569,6 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
-    },
-    "papers/tanaka-linear-arboricity-products": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 51,
-      "dimensions": {
-        "difficulty": 16,
-        "originality": 13,
-        "importance": 9,
-        "reach": 8,
-        "history_attention": 2,
-        "method_innovation": 3
-      },
-      "basis": "Residual low-degree strong path–tree product family only; other product cases are prior. Canonical manuscript corrects the earlier false criterion.",
-      "total": 51,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/tanaka-linear-arboricity-products",
-        "https://doi.org/10.61091/jcmcc130-05"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/luiz-vieira-blanusa-roman-gap": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 46,
-      "total": 46,
-      "dimensions": {
-        "difficulty": 12,
-        "originality": 12,
-        "importance": 9,
-        "reach": 8,
-        "history_attention": 3,
-        "method_innovation": 2
-      },
-      "basis": "For every odd i ≥ 3 and k ≥ 9, the independent [k]-Roman domination number of B_i^1 exceeds the unrestricted number by at least floor((k−7)/2). The earlier public disproof gives B_1^1, k=21 only; the family theorem and unbounded gap are the provisional novel contribution. Pereira's domination bound and Luiz–Vieira's lower-bound framework are credited.",
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://arxiv.org/abs/2406.11688",
-        "https://www.trureturing.org/research/luiz-vieira-2024-blanusa-independent-roman-closing-conjecture/",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/luiz-vieira-blanusa-roman-gap"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional estimate for independent strengthened theorem, excluding prior conjecture disproof; priority and verification separately tracked."
-    },
-    "papers/kazemnejad-middle-domination-unbounded-gap": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 53,
-      "total": 53,
-      "dimensions": {
-        "difficulty": 14,
-        "originality": 14,
-        "importance": 10,
-        "reach": 9,
-        "history_attention": 3,
-        "method_innovation": 3
-      },
-      "basis": "For the double-hub triangular cactus H(s), s≥1, the two outer-connected domination numbers are exactly 3s+1 and 2s+3. Their difference is s−2 for s≥3 and the ratio tends to 3/2. Myeongjin Kang previously gave an eight-vertex equality counterexample and an infinite equality family. No first-disproof credit is claimed; novelty is provisional only for the exact cactus formulas and unbounded strict reversal.",
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://arxiv.org/abs/2206.15439",
-        "https://mathdb.com/p/355217/strict-middle-graph-increase-conjecture-for-outer-connected",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/kazemnejad-middle-domination-unbounded-gap"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional estimate for independent strengthened theorem, excluding prior conjecture disproof; priority and verification separately tracked."
-    },
-    "papers/mo495690-frobenius-embedding": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 60,
-      "dimensions": {
-        "difficulty": 18,
-        "originality": 18,
-        "importance": 9,
-        "reach": 9,
-        "history_attention": 2,
-        "method_innovation": 4
-      },
-      "basis": "A new class-2 exponent-q^2 q-group family disproves the current Hall-π-restricted MathOverflow Question 1 for p=3 and every q≡1 (mod 3) with odd part(q−1)>3. The construction couples a fixed-point-free order-3 action to a strong automorphism-order obstruction. The earlier q=7, C6 comment is excluded by the edited Hall-π restriction.",
-      "total": 60,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://mathoverflow.net/questions/495690",
-        "https://lefttosolve.com/p/mo-495690",
-        "https://doi.org/10.4153/CJM-1968-128-5",
-        "https://github.com/search?q=%22mo-495690%22&type=code",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo495690-frobenius-embedding"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate for Question 1 only. Question 2 is not addressed. Mathematical priority is not certified globally; the Lean formalization verifies the core automorphism obstruction and explicit q=19,31 cases, not every final embedding/reduction step."
-    },
-    "papers/mozafari-nia-iradmusa-conjecture-4-4": {
-      "grade": "A",
-      "assessment": "provisional",
-      "preliminary_total": 65,
-      "dimensions": {
-        "difficulty": 18,
-        "originality": 19,
-        "importance": 12,
-        "reach": 9,
-        "history_attention": 3,
-        "method_innovation": 4
-      },
-      "basis": "Complete residual m≥2 incidence-coloring conjecture and stronger two-incoming-color construction via asymmetric ports and layered palettes; m=1 prior.",
-      "total": 65,
-      "gate_checks": {
-        "E": true,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mozafari-nia-iradmusa-conjecture-4-4",
-        "https://doi.org/10.7494/OpMath.2023.43.1.109"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/budden-connected-ramsey-stars-exact-family": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 46,
-      "dimensions": {
-        "difficulty": 13,
-        "originality": 13,
-        "importance": 9,
-        "reach": 7,
-        "history_attention": 2,
-        "method_innovation": 2
-      },
-      "basis": "Uniform exact connected Ramsey star-family value for n≥4; prior refutation and n=4 excluded.",
-      "total": 46,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/budden-connected-ramsey-stars-exact-family"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/susanto-distance-irregular-trees": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 57,
-      "dimensions": {
-        "difficulty": 15,
-        "originality": 18,
-        "importance": 10,
-        "reach": 8,
-        "history_attention": 3,
-        "method_innovation": 3
-      },
-      "basis": "Three conjecture disproofs with exact examples and infinite unbounded-gap families.",
-      "total": 57,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/susanto-distance-irregular-trees"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/alex-gutman-bicyclic-spi": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 58,
-      "dimensions": {
-        "difficulty": 17,
-        "originality": 18,
-        "importance": 10,
-        "reach": 8,
-        "history_attention": 2,
-        "method_innovation": 3
-      },
-      "basis": "Complete extremal bound and unique maximizer for n≥5; earlier pendant and bridge bounds credited.",
-      "total": 58,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/alex-gutman-bicyclic-spi",
-        "https://doi.org/10.47443/dml.2025.118"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/cenek-crown-second-gonality": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 59,
-      "dimensions": {
-        "difficulty": 17,
-        "originality": 17,
-        "importance": 11,
-        "reach": 8,
-        "history_attention": 3,
-        "method_innovation": 3
-      },
-      "basis": "Exact second gonality for general crown family, excluding classical cycle and known n=5 case.",
-      "total": 59,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/cenek-crown-second-gonality",
-        "https://arxiv.org/abs/2206.06907"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/aliabadi-vertical-cancellations": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 55,
-      "dimensions": {
-        "difficulty": 14,
-        "originality": 17,
-        "importance": 9,
-        "reach": 10,
-        "history_attention": 2,
-        "method_innovation": 3
-      },
-      "basis": "Uniform digit-duplication injection and quantitative global limsup disproof in all bases; earlier fixed-rational constructions credited.",
-      "total": 55,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/aliabadi-vertical-cancellations",
-        "https://doi.org/10.61091/jcmcc131-24"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/ezerman-palindromic-pairs": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 51,
-      "dimensions": {
-        "difficulty": 12,
-        "originality": 17,
-        "importance": 8,
-        "reach": 7,
-        "history_attention": 5,
-        "method_innovation": 2
-      },
-      "basis": "Complete conjecture disproof with carrying nonpalindromic factors and infinite block-lifting families; minimality only in specified family.",
-      "total": 51,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/ezerman-palindromic-pairs",
-        "https://arxiv.org/abs/1210.7593"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/lmr2011-aligned-two-rings-instability": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 54,
-      "dimensions": {
-        "difficulty": 16,
-        "originality": 12,
-        "importance": 10,
-        "reach": 8,
-        "history_attention": 5,
-        "method_innovation": 3
-      },
-      "basis": "Scoped algebraic contribution only: exact mode inequalities and quartic root exclusions. Full physical linearization identification missing; no credit for resolution of instability conjectures.",
-      "total": 54,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/lmr2011-aligned-two-rings-instability",
-        "https://doi.org/10.3934/jgm.2011.3.439"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/mo439179-generalized-hausdorff-dimension": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 40,
-      "dimensions": {
-        "difficulty": 10,
-        "originality": 10,
-        "importance": 8,
-        "reach": 7,
-        "history_attention": 3,
-        "method_innovation": 2
-      },
-      "basis": "Exact identification with classical local Hausdorff dimension and infinite-dimensional obstruction; local dimension and upper semicontinuity prior.",
-      "total": 40,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo439179-generalized-hausdorff-dimension",
-        "https://mathoverflow.net/questions/439179"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "formalizations/a12-bosonsampling-permanent": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 42,
-      "dimensions": {
-        "difficulty": 12,
-        "originality": 9,
-        "importance": 8,
-        "reach": 8,
-        "history_attention": 3,
-        "method_innovation": 2
-      },
-      "basis": "Independent all-dimension subset-mixing and finite-difference annihilation over custom commutative rings; prior mathematics excluded. Does not solve official A12.",
-      "total": 42,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a12-bosonsampling-permanent",
-        "https://openquantumproblems.com/p/A12",
-        "https://arxiv.org/abs/1011.3245"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
-    },
-    "papers/mo484461-coxeter-polynomial-bouncing-dyck-paths": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 50,
-      "dimensions": {
-        "difficulty": 13,
-        "originality": 13,
-        "importance": 9,
-        "reach": 8,
-        "history_attention": 4,
-        "method_innovation": 3
-      },
-      "basis": "A new elementary Cartan-polynomial determinant proof of the recurrence and cofactor identity asked in MO 484461, with a formal counterexample to the older entrywise Coxeter-matrix formula. The geometric-sum Coxeter polynomial itself is prior; the result is scoped to a new proof method and complete formalization.",
-      "total": 50,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://mathoverflow.net/questions/484461",
-        "https://mathoverflow.net/a/311511",
-        "https://github.com/lefttosolve2/open-math-agents/pull/166017",
-        "https://github.com/vexpaer/justsomepaper/tree/main/mo484461-coxeter-polynomial-bouncing-dyck-paths"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component score for the new elementary proof and its formalization. The geometric-sum polynomial is prior work; mathematical and Lean priority remain provisional."
-    },
-    "formalizations/a10-qma-search-to-decision": {
-      "grade": "T",
-      "assessment": "provisional",
-      "preliminary_total": 19,
-      "dimensions": {
-        "difficulty": 4,
-        "originality": 6,
-        "importance": 3,
-        "reach": 4,
-        "history_attention": 1,
-        "method_innovation": 1
-      },
-      "basis": "Lean-only provisional first formalization of the exact arbitrary-commutative-ring prefix-tree and cleared-denominator telescoping package. The underlying prefix self-reduction, binary search, state-synthesis conditional-probability chain rule and Bell-pair marginal facts are prior or standard. It does not formalize a QMA search-to-decision algorithm or solve official A10.",
-      "total": 19,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://openquantumproblems.com/p/A10",
-        "https://arxiv.org/abs/1607.05256",
-        "https://doi.org/10.4230/LIPIcs.CCC.2022.5",
-        "https://arxiv.org/abs/2408.03986",
-        "https://github.com/jam-khan/QHilbert",
-        "https://github.com/LionSR/QICLean",
-        "https://github.com/Hayata-Yamasaki-Group/lean-quantum",
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a10-qma-search-to-decision"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from the supplied Lean source, independent Python verifier, official A10 statement and targeted literature/GitHub priority search. Formalization priority is not global novelty certification."
-    },
-    "papers/blecher-knopfmacher-reservoirs-bijections": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 60,
-      "dimensions": {
-        "difficulty": 16,
-        "originality": 18,
-        "importance": 11,
-        "reach": 8,
-        "history_attention": 3,
-        "method_innovation": 4
-      },
-      "basis": "Two explicit bijections resolve both open questions in Blecher–Knopfmacher (2026), with refined statistics and a pure Lean formalization; the contribution is substantial specialist enumerative combinatorics, while global priority remains provisional.",
-      "total": 60,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://doi.org/10.47443/dml.2026.111#page=3",
-        "https://doi.org/10.47443/dml.2026.111#page=4",
-        "https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/reservoirs.html",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/blecher-knopfmacher-reservoirs-bijections"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-dimension estimate based on the two explicit bijections, supplied Lean source and focused priority review; no independent mathematical or global priority certification."
-    },
-    "papers/osborn-zhang-cylindrical-ptds": {
-      "grade": "A",
-      "assessment": "provisional",
-      "preliminary_total": 65,
-      "dimensions": {
-        "difficulty": 18,
-        "originality": 18,
-        "importance": 12,
-        "reach": 10,
-        "history_attention": 3,
-        "method_innovation": 4
-      },
-      "basis": "Provisional first complete resolution of Osborn–Zhang (2026) Problem 2.8, extended to an exact classification for all odd n >= 5 and m >= 3. The proof combines finite-state nonexistence certificates with two infinite lifting constructions; Lean formalization and independent Python verification are supplied.",
-      "total": 65,
-      "gate_checks": {
-        "E": false,
-        "A": true,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://doi.org/10.61091/jcmcc129-03",
-        "https://doi.org/10.3390/sym18071092",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/osborn-zhang-cylindrical-ptds",
-        "https://github.com/search?q=%22CylindricalPTDS%22&type=code",
-        "https://github.com/search?q=%22odd_cylinder_ptds_iff%22&type=code"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate for the supplied complete classification and its Lean formalization; mathematical and Lean priority remain provisional pending external confirmation and peer review."
-    },
-    "formalizations/a27-pseudorandom-unitaries": {
-      "grade": "T",
-      "assessment": "provisional",
-      "preliminary_total": 20,
-      "dimensions": {
-        "difficulty": 5,
-        "originality": 6,
-        "importance": 3,
-        "reach": 4,
-        "history_attention": 1,
-        "method_innovation": 1
-      },
-      "basis": "Lean-only provisional first formalization of the arbitrary-StarCRing finite-ensemble composition, frame-potential diagonal/cardinality bound and permutation-phase matrix package. The Pauli 1-design identity and finite-group twirl already have Lean prior art; the mathematical results are standard. A27 remains open and the manuscript's circuit-count application needs correction.",
-      "total": 20,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://openquantumproblems.com/p/A27",
-        "https://github.com/QudeLeap/Lean-QuantumAlg/blob/61a6ce5b3818d4c23c1e928d4869f0c6692f0a8b/QuantumAlg/Analysis/Haar.lean",
-        "https://harris-junseo-lee.github.io/assets/pdf/QLCT/QLCT_Lec2.pdf#page=33",
-        "https://papers.nips.cc/paper_files/paper/2024/file/577cd5863ec73be4e6871340be0936ae-Paper-Conference.pdf#page=4",
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a27-pseudorandom-unitaries"
-      ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional scope-based estimate from the supplied Lean 4.36.0 source, executed finite Python verifier and targeted literature/GitHub priority search. The arbitrary-ring Lean-priority claim is limited to the additional package; no independent Lean rebuild or global priority certification."
-    },
-    "formalizations/a13-random-circuit-sampling": {
-      "grade": "D",
-      "assessment": "provisional",
-      "preliminary_total": 35,
-      "dimensions": {
-        "difficulty": 12,
-        "originality": 7,
-        "importance": 7,
-        "reach": 5,
-        "history_attention": 2,
-        "method_innovation": 2
-      },
-      "basis": "Lean-only provisional first integrated A13-specific formalization of selected Cayley matrix identities, circuit polynomial-degree laws and LXEB collision algebra. Prior mathematical content receives no novelty credit; the forward-difference polynomial annihilation theorem already exists in Mathlib. Official A13 remains open.",
-      "total": 35,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://openquantumproblems.com/p/A13",
-        "https://arxiv.org/abs/1909.06210",
-        "https://arxiv.org/abs/1803.04402",
-        "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Algebra/Group/ForwardDiff.lean",
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a13-random-circuit-sampling"
-      ],
-      "assessment_date": "2026-12-05",
-      "assessment_scope": "Provisional six-component estimate for the scoped A13-specific integrated formalization only; no mathematical novelty credit and no certification of global Lean precedence."
-    },
-    "papers/chartrand-zhang-strong-ramsey-2k2": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 53,
-      "dimensions": {
-        "difficulty": 14,
-        "originality": 17,
-        "importance": 9,
-        "reach": 7,
-        "history_attention": 4,
-        "method_innovation": 2
-      },
-      "basis": "Provisional first complete proof of the corrected Chartrand–Zhang strong-Ramsey formula for every finite simple graph of order at least three without isolated vertices; the literal conjecture has the unique P3 exception, and the result also covers F = 2K2.",
-      "total": 53,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://doi.org/10.47443/ejm.2026.027",
-        "https://doi.org/10.3390/math14122158",
-        "https://doi.org/10.47443/ejm.2026.044",
-        "https://arxiv.org/abs/2612.04412",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/chartrand-zhang-strong-ramsey-2k2/PRIORITY.md"
-      ],
-      "assessment_date": "2026-12-05",
-      "assessment_scope": "Provisional scope-based rating from the supplied manuscript, a manual proof review, and targeted literature/code searches. Mathematical and Lean priority remain provisional; the repository CI independently replays the supplied Lean package."
-    },
-    "formalizations/mo495803-irreducible-kernel-cyclic-subgroup": {
-      "grade": "Pending",
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: formalization priority is provisional; a six-dimension O.W.L. score has not yet been assessed.",
-      "review_note": "Perform the six-dimension O.W.L. assessment after the first collection CI replay and independent Lean audit.",
-      "scope_review_date": "2026-12-05",
-      "evidence": [
-        "https://arxiv.org/abs/2601.15266",
-        "https://mathoverflow.net/questions/495803/irreducible-representation-with-kernel-avoiding-given-cyclic-subgroup",
-        "https://github.com/search?q=%22MO495803%22&type=code",
-        "https://github.com/search?q=%22center_preserving%22+irreducible&type=code",
-        "https://github.com/leanprover-community/mathlib4/search?q=faithful+irreducible&type=code",
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/mo495803-irreducible-kernel-cyclic-subgroup"
-      ],
-      "assessment_date": "2026-12-05"
-    },
-    "papers/bgg-a321941-ermakov-companion": {
-      "grade": "P",
-      "assessment": "provisional",
-      "preliminary_total": 49,
-      "dimensions": {
-        "difficulty": 13,
-        "originality": 12,
-        "importance": 9,
-        "reach": 8,
-        "history_attention": 4,
-        "method_innovation": 3
-      },
-      "basis": "New companion formal-series coefficient theorem: the scaled Casoratian companion q_k is integral and even, with q_k congruent to r_k modulo 32 from k >= 2. The original BGG Conjecture 10 integrality and r_k parity are prior ProveIt results and receive no novelty credit.",
-      "total": 49,
-      "gate_checks": {
-        "E": false,
-        "A": false,
-        "O": "not assessed; total below threshold"
-      },
-      "evidence": [
-        "https://github.com/VladimirReshetnikov/ProveIt/blob/main/SetTheory/Cardinals/docs/reports/congruences-and-valuations/a321941-asymptotic-coefficient-integrality/article.tex",
-        "https://github.com/VladimirReshetnikov/ProveIt/commit/70d252805bebd07d7cdeac1d8c24737d6b077354",
-        "https://github.com/lefttosolve2/open-math-agents/pull/82930",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/bgg-a321941-ermakov-companion"
-      ],
-      "assessment_date": "2026-12-05",
-      "assessment_scope": "Provisional six-component estimate for the new companion S/q-series integrality, parity and congruence contribution only. The original BGG Conjecture 10 proof and r_k parity are credited to earlier work. Mathematical and Lean priority remain provisional; no global certification."
     }
   }
 }

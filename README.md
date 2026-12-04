@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**108 research paper directories · 21 independent formalizations · 129 indexed projects**
+**108 research paper directories · 22 independent formalizations · 130 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -15,7 +15,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 80 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 28 |
-| 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 4 |
+| 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 5 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 3 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
@@ -211,9 +211,10 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 Previously established mathematical results with independently developed Lean 4 artifacts. See the [formalizations index](formalizations/README.md) for attribution and build instructions and [PRIORITY.md](PRIORITY.md) for separate mathematical and Lean priority assessments.
 
-| Formalization | Release | Lean / verification | O.W.L. |
+| Formalization | Scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [B22 — MBL time-crystal Floquet algebra](formalizations/b22-mbl-time-crystal/) | Lean-only fixed-point N-qubit Floquet and cat-state formalization; prior mathematics credited, official B22 remains open | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/b22-mbl-time-crystal-v1.0.0) | [![B22](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/b22-mbl-time-crystal-lean.yml?branch=main&label=B22)](https://github.com/vexpaer/justsomepaper/actions/workflows/b22-mbl-time-crystal-lean.yml) | 🐕 **T** |
 | [MO 495803 — cyclic-subgroup kernel avoidance](formalizations/mo495803-irreducible-kernel-cyclic-subgroup/) | Prior mathematics credited to Caprace–Janssens–Thilmany (2026); Lean priority only | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo495803-irreducible-kernel-cyclic-subgroup-v1.0.0) | [![MO 495803](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo495803-irreducible-kernel-cyclic-subgroup-lean.yml?branch=main&label=MO%20495803)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo495803-irreducible-kernel-cyclic-subgroup-lean.yml) | 🥚 Pending |
-| --- | --- | --- | --- |
 | [MO 464808 — Tao's Lie algebra relations](formalizations/mo464808-tao-lie-algebra/) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo464808-tao-lie-algebra-v1.0.0) | [![MO 464808](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo464808-tao-lie-algebra-lean.yml?branch=main&label=MO%20464808)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo464808-tao-lie-algebra-lean.yml) | 🐈 **P** |
 | [Akbari–Ekim–Ghodrati–Zare Conjecture 4.1](formalizations/akbari-well-indumatched-girth11/) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/akbari-well-indumatched-girth11-v1.0.0) | [![Akbari 4.1](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/akbari-well-indumatched-girth11-lean.yml?branch=main&label=Akbari%204.1)](https://github.com/vexpaer/justsomepaper/actions/workflows/akbari-well-indumatched-girth11-lean.yml) | 🐇 **D** |
 | [Vetrík circulant metric dimension](formalizations/vetrik-circulant-metric-dimension/) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/vetrik-circulant-metric-dimension-v1.0.0) | [![Vetrík Metric Dim.](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/vetrik-circulant-metric-dimension-lean.yml?branch=main&label=Vetr%C3%ADk%20Metric%20Dim.)](https://github.com/vexpaer/justsomepaper/actions/workflows/vetrik-circulant-metric-dimension-lean.yml) | 🐇 **D** |

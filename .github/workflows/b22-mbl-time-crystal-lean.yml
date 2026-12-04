@@ -1,0 +1,106 @@
+name: B22 MBL time crystal — Lean verification and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/b22-mbl-time-crystal/**'
+      - '.github/workflows/b22-mbl-time-crystal-lean.yml'
+      - 'README.md'
+      - 'formalizations/README.md'
+      - 'PRIORITY.md'
+      - 'ratings.json'
+  pull_request:
+    paths:
+      - 'formalizations/b22-mbl-time-crystal/**'
+      - '.github/workflows/b22-mbl-time-crystal-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit Lean source
+        working-directory: formalizations/b22-mbl-time-crystal/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -En '^[[:space:]]*(sorry|admit|axiom|opaque)([[:space:]]|$)' B22_MBL_Time_Crystal.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          lake env lean B22_MBL_Time_Crystal.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          output = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "floquet_sq_diag", "floquet_pow_even", "floquet_pow_odd",
+              "floquet_anticomm_Z", "floquet_unitary_inner",
+              "dtc_subharmonic_magnetization", "catPlus_eigenstate",
+              "catMinus_eigenstate", "cat_doublet_orthogonal", "catPlus_norm",
+              "catPlus_vanishing_mag", "catPlus_long_range_ZZ",
+              "perturbed_doublet_beating", "chebyshev_phase_recurrence",
+              "phase_drift_factorization", "cert_dtc_N4_period_doubling",
+              "cert_cat_doublet_N3", "cert_beating_reversal_i",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [
+                  line for line in output.splitlines()
+                  if name in line and (
+                      "depends on axioms:" in line
+                      or "does not depend on any axioms" in line
+                  )
+              ]
+              assert len(lines) == 1, f"missing/duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              actual = (
+                  {part.strip() for part in match.group(1).split(",") if part.strip()}
+                  if match else set()
+              )
+              if not match:
+                  assert "does not depend on any axioms" in line, line
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+          PY
+      - name: Independent Python verification
+        working-directory: formalizations/b22-mbl-time-crystal
+        run: python3 verify_B22_mbl_time_crystal.py | tee python-verification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b22-mbl-time-crystal-verification
+          path: |
+            formalizations/b22-mbl-time-crystal/lean/lean-axioms.txt
+            formalizations/b22-mbl-time-crystal/python-verification.log
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag='b22-mbl-time-crystal-v1.0.0'
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix='b22-mbl-time-crystal/' -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/b22-mbl-time-crystal"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title 'B22 MBL time-crystal fixed-point Floquet formalization v1.0.0' --notes 'Lean-only provisional formalization priority. The exact fixed-point Floquet/cat-state mathematics is prior; official B22, the exponential-in-N lifetime under extensive perturbations, remains open. This release does not claim to solve B22.'

@@ -1,0 +1,6 @@
+name = "B22_MBL_Time_Crystal"
+version = "0.1.0"
+defaultTargets = ["B22_MBL_Time_Crystal"]
+
+[[lean_lib]]
+name = "B22_MBL_Time_Crystal"

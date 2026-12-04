@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "99 projects have provisional six-component scores; 8 remain Pending (3 explicit Pending records and 5 legacy null-grade records). Nine indexed projects are not yet represented in ratings.json. Counts are registry-derived; no independent proof/priority certification and no quotas. Two scoped graph-theory strengthening assessments added.",
+  "assessment_note": "100 projects have provisional six-component scores; 8 remain Pending (3 explicit Pending records and 5 legacy null-grade records). Nine indexed projects are not yet represented in ratings.json. Counts are registry-derived; no independent proof/priority certification and no quotas. Two scoped graph-theory strengthening assessments added.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,7 +15,7 @@
     "O": 0,
     "E": 2,
     "A": 7,
-    "P": 65,
+    "P": 66,
     "D": 25,
     "T": 2,
     "Pending": 8
@@ -2938,6 +2938,35 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional estimate for independent strengthened theorem, excluding prior conjecture disproof; priority and verification separately tracked."
+    },
+    "papers/mo495690-frobenius-embedding": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 9,
+        "reach": 9,
+        "history_attention": 2,
+        "method_innovation": 4
+      },
+      "basis": "A new class-2 exponent-q^2 q-group family disproves the current Hall-π-restricted MathOverflow Question 1 for p=3 and every q≡1 (mod 3) with odd part(q−1)>3. The construction couples a fixed-point-free order-3 action to a strong automorphism-order obstruction. The earlier q=7, C6 comment is excluded by the edited Hall-π restriction.",
+      "total": 60,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://mathoverflow.net/questions/495690",
+        "https://lefttosolve.com/p/mo-495690",
+        "https://doi.org/10.4153/CJM-1968-128-5",
+        "https://github.com/search?q=%22mo-495690%22&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo495690-frobenius-embedding"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate for Question 1 only. Question 2 is not addressed. Mathematical priority is not certified globally; the Lean formalization verifies the core automorphism obstruction and explicit q=19,31 cases, not every final embedding/reduction step."
     }
   }
 }

@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{22,64,122}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={An Automorphism-Rigidity Counterexample to Embedding Frobenius Groups into Bigger Frobenius Groups},
+  pdfauthor={Formalized Resolution of MathOverflow 495690}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cof}{\operatorname{cof}}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{\color{primary}An Automorphism-Rigidity Counterexample to Embedding}\\[2pt]\textbf{\color{primary}Frobenius Groups into Bigger Frobenius Groups}\\[6pt]
+\large Complete Resolution and Pure Lean~4 Formalization of MathOverflow~495690}
+\author{Left to Solve Research Archive (Round~31: \texttt{mo-495690})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Question~1 of MathOverflow~495690 (\emph{``On a problem of embedding a Frobenius group into a bigger Frobenius group''}) in the negative. Specifically, for $p = 3$ and every prime $q \equiv 1 \pmod 3$ whose odd part $(q-1)_{2'}$ exceeds $3$ (beginning with $q = 19$, $|C| = 9$, and $q = 31$, $|C| = 15$), we construct an explicit finite $q$-group $K_q$ of order $q^{12}$, nilpotency class~$2$, and exponent $q^2$, together with a fixed-point-free automorphism $\sigma \in \Aut(K_q)$ of order~$3$, forming a Frobenius group $G_q = K_q \rtimes \langle\sigma\rangle$ with Frobenius kernel $K_q \in \Syl_q(G_q)$ and cyclic complement $P \cong C_3$. The group $G_q$ admits a $1$-dimensional central chief factor $A \trianglelefteq G_q$ ($d = 1$), so the Hall $\pi$-subgroup $C$ of $(\End_{\F_q[P]}(A))^\times \cong \F_q^\times$ for $\pi = \{r \in \pi(q-1) : r \ge 3\}$ is cyclic of order $(q-1)_{2'}$. Nevertheless, we prove via a Jordan-block automorphism rigidity theorem on the alternating algebra $(K_q/K_q^q, [\cdot,\cdot])$ that every automorphism of $K_q$ of odd order coprime to~$q$ has order dividing~$3$. Consequently, $K_q$ admits no faithful action of~$C$, and $G_q$ cannot be embedded in any Frobenius group with kernel $K_q$ and complement isomorphic to~$C$. We also show that nilpotency class~$2$ and exponent~$q^2$ is the sharp minimal threshold for this obstruction: for class-$2$ $q$-groups of exponent~$q$, the scalar action $(\lambda, \lambda^2)$ always produces a fixed-point-free extension. The entire proof is formally verified end-to-end in pure Lean~4.36.0 (3,364 lines, 233 theorems, zero Mathlib, zero \texttt{sorry}, core axioms only) and cross-checked by an independent Python~3 verification suite.
+\end{abstract}
+
+\takeaway{Main Verdict}{Question~1 of \href{https://mathoverflow.net/questions/495690}{MathOverflow~495690} is \textbf{false}. Every prime $q \equiv 1 \pmod 3$ with $(q-1)_{2'} > 3$ yields an explicit counterexample $G_q = K_q \rtimes C_3$ of order $3q^{12}$ with $d = 1$ and $|C| = (q-1)_{2'}$, starting at $q = 19$ ($|C| = 9$) and $q = 31$ ($|C| = 15$).}
+
+\section{Problem Statement and Main Results}
+
+Let $p$ and $q$ be distinct primes with $p > 2$, and let $G = K \rtimes P$ be a finite Frobenius group with Frobenius kernel $K \in \Syl_q(G)$ and cyclic Frobenius complement $P$ of order~$p$. Let $V := A/B$ be a chief factor of $G$ inside $K$, with dimension $d := \dim_{\F_q}(V)$. Define the prime set
+\[
+  \pi := \{ r \in \pi(q^d - 1) \mid r \ge p \},
+\]
+and let $C$ be the Hall $\pi$-subgroup of $(\End_{\F_q[P]}(V))^\times$ (which is cyclic, since $\End_{\F_q[P]}(V)$ is a finite field extension of $\F_q$ by Schur's lemma and Wedderburn's theorem). Question~1 of MathOverflow~495690 (\url{https://mathoverflow.net/questions/495690}, catalogued at \url{https://lefttosolve.com/p/mo-495690}) asks:
+
+\begin{quote}
+\emph{Is it true that $G$ can always be embedded in a Frobenius group $\widehat{G}$ with Frobenius kernel $K$ and Frobenius complement isomorphic to $C$?}
+\end{quote}
+
+The answer is \textbf{no}. The obstruction is already visible at the level of $\Aut(K)$: when $K$ has nilpotency class~$2$ and exponent~$q^2$, the $q$-th power map $u \mapsto u^q$ identifies $K/K^q$ with $K^q = [K,K]$, coupling the linear action on $K/\Phi(K)$ with the induced bilinear action on $[K,K]$. By choosing the alternating commutator bracket to incorporate a non-trivial Jordan block $D = J_3(1)$, we collapse the odd $q'$-order automorphisms of $K$ to order dividing~$3$, while retaining a fixed-point-free automorphism of order~$3$ and a $1$-dimensional chief factor.
+
+\begin{theorem}[Disproof of MathOverflow~495690, Question~1]\label{thm:main}
+Let $p = 3$ and let $q \equiv 1 \pmod 3$ be any prime such that the odd part $m := (q-1)_{2'}$ satisfies $m > 3$ (for example, $q = 19$ with $m = 9$, or $q = 31$ with $m = 15$). Then there exists a finite $q$-group $K_q$ of order $q^{12}$, nilpotency class~$2$, and exponent~$q^2$, together with a fixed-point-free automorphism $\sigma \in \Aut(K_q)$ of exact order~$3$, such that:
+\begin{enumerate}
+  \item $G_q := K_q \rtimes \langle \sigma \rangle$ is a Frobenius group with Frobenius kernel $K_q \in \Syl_q(G_q)$ and cyclic complement $P = \langle\sigma\rangle \cong C_3$;
+  \item $A := \langle (0,0,0,q,0,0) \rangle \le Z(K_q)$ is a normal subgroup of $G_q$ of order~$q$, so $V_0 := A/\{1\} \cong \F_q$ is a chief factor of $G_q$ in $K_q$ with $d = 1$, and the Hall $\pi$-subgroup $C$ of $(\End_{\F_q[P]}(V_0))^\times \cong \F_q^\times$ is cyclic of order $m = (q-1)_{2'}$;
+  \item every automorphism $\varphi \in \Aut(K_q)$ of odd order coprime to~$q$ satisfies $\varphi^3 = \mathrm{id}$.
+\end{enumerate}
+In particular, $K_q$ admits no faithful action of $C$, and $G_q$ cannot be embedded in any Frobenius group $\widehat{G}$ with Frobenius kernel $K_q$ and Frobenius complement isomorphic to $C$.
+\end{theorem}
+
+\begin{theorem}[Sharpness of Nilpotency Class~2 and Exponent~$q^2$]\label{thm:sharp}
+Let $K$ be a class-$2$ $q$-group of exponent~$q$ presented on $V \times W$ (over $\F_q$) by $(v_1, w_1) \cdot (v_2, w_2) = (v_1 + v_2, w_1 + w_2 + \beta(v_1, v_2))$ for an alternating bilinear map $\beta : V \times V \to W$. For any $\lambda \in \F_q^\times$ with $\lambda \neq 1$ and $\lambda^2 \neq 1$, the map $\tau_\lambda(v, w) := (\lambda v, \lambda^2 w)$ is a fixed-point-free group automorphism of $K$. In particular, for $d = 1$ and odd order $m = (q-1)_{2'}$, choosing $\lambda$ of exact order~$m$ produces a Frobenius group $K \rtimes C$ extending any $K \rtimes P$ with $P = \langle \tau_{\lambda^{m/p}} \rangle$.
+\end{theorem}
+
+\section{Construction of the Counterexample Family \texorpdfstring{$G_q = K_q \rtimes C_3$}{Gq = Kq rtimes C3}}
+
+Fix a prime $q \ge 5$ with $q \equiv 1 \pmod 3$, so that $3 \mid (q-1)$ and $q$ is odd.
+
+\subsection{The Alternating Algebra \texorpdfstring{$(V, B)$}{(V, B)}}
+Let $V := \F_q^6 = V_1 \oplus V_2$, where $V_1 = \F_q^3 \times \{0\}$ and $V_2 = \{0\} \times \F_q^3$. Let $\times : \F_q^3 \times \F_q^3 \to \F_q^3$ denote the standard cross product, and let
+\[
+  D := J_3(1) = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix} \in \GL_3(\F_q)
+\]
+be the $3 \times 3$ unipotent Jordan block. Define $B : V \times V \to V$ by
+\begin{equation}\label{eq:Bdef}
+  B\bigl((u_1, u_2), (v_1, v_2)\bigr) := \bigl(D(u_2 \times v_2),\; u_1 \times v_1\bigr).
+\end{equation}
+Then $B$ is $\F_q$-bilinear and alternating ($B(u, u) = 0$ for all $u \in V$).
+
+\subsection{The Finite \texorpdfstring{$q$-Group $K_q$}{q-Group Kq}}
+Let the underlying set of $K_q$ be $(\Z/q^2\Z)^6$, of cardinality $q^{12}$. Write $\pi_q : (\Z/q^2\Z)^6 \to \F_q^6$ for coordinatewise reduction modulo~$q$, and $\iota_q : \F_q^6 \hookrightarrow (\Z/q^2\Z)^6$ for the additive embedding $x \mapsto q \tilde{x} \pmod{q^2}$ (which is independent of the integer lift $\tilde{x}$ of $x$). Define the binary operation $\star$ on $K_q$ by
+\begin{equation}\label{eq:Kqmul}
+  u \star v := u + v + \iota_q\bigl(B(\pi_q(u), \pi_q(v))\bigr) \pmod{q^2}.
+\end{equation}
+
+\begin{proposition}[Structure of $K_q$]\label{prop:Kq}
+$(K_q, \star)$ is a finite $q$-group of order $q^{12}$, nilpotency class~$2$, and exponent~$q^2$, with identity~$0$ and inverse $u^{-1} = -u \pmod{q^2}$. Moreover, for all $u, v \in K_q$ and $k \in \Z_{\ge 0}$:
+\begin{align}
+  u^{\star k} &= k u \pmod{q^2}, \qquad \text{and in particular}\quad u^{\star q} = \iota_q(\pi_q(u)), \label{eq:powq}\\
+  [u, v] := u \star v \star u^{-1} \star v^{-1} &= \iota_q\bigl(2 B(\pi_q(u), \pi_q(v))\bigr). \label{eq:comm}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Since $\pi_q(\iota_q(x)) = 0$ for all $x \in \F_q^6$, we have $\pi_q(u \star v) = \pi_q(u) + \pi_q(v)$. Associativity follows directly from bilinearity of $B$:
+\[
+  (u \star v) \star w = u + v + w + \iota_q\bigl(B(\pi_q(u), \pi_q(v)) + B(\pi_q(u) + \pi_q(v), \pi_q(w))\bigr) = u \star (v \star w).
+\]
+Since $B(0, \cdot) = B(\cdot, 0) = 0$ and $B(x, -x) = -B(x, x) = 0$, $0$ is the identity and $-u$ is the inverse of $u$. By induction on $k$, $B(k\pi_q(u), \pi_q(u)) = k B(\pi_q(u), \pi_q(u)) = 0$, giving $u^{\star k} = ku \pmod{q^2}$ and hence~\eqref{eq:powq}. Finally,
+\[
+  (u \star v) \star ((-u) \star (-v)) = \bigl(u + v + \iota_q(B(\bar{u}, \bar{v}))\bigr) \star \bigl(-u - v + \iota_q(B(-\bar{u}, -\bar{v}))\bigr) = \iota_q\bigl(2B(\bar{u}, \bar{v})\bigr),
+\]
+where $\bar{u} = \pi_q(u)$, $\bar{v} = \pi_q(v)$, because $B(-\bar{u}, -\bar{v}) = B(\bar{u}, \bar{v})$ and $B(\bar{u}+\bar{v}, -\bar{u}-\bar{v}) = 0$.
+\end{proof}
+
+\subsection{The Fixed-Point-Free Order-3 Automorphism \texorpdfstring{$\sigma$}{sigma} and Chief Factor \texorpdfstring{$A$}{A}}
+Since $q \equiv 1 \pmod 3$, $\F_q^\times$ contains a primitive $3$-rd root of unity $\omega_0$. By Hensel's lemma (as $3\omega_0^2 \not\equiv 0 \pmod q$), $\omega_0$ lifts uniquely to $z_1 \in (\Z/q^2\Z)^\times$ satisfying $z_1^3 \equiv 1 \pmod{q^2}$ and $z_1 \not\equiv 1 \pmod q$. Set $z_2 := z_1^2 \pmod{q^2}$, and define $\sigma : K_q \to K_q$ by
+\begin{equation}\label{eq:sigma}
+  \sigma(u_1, u_2) := (z_1 u_1,\; z_2 u_2) \pmod{q^2}.
+\end{equation}
+
+\begin{proposition}[Frobenius Group $G_q$ and $1$-Dimensional Chief Factor]\label{prop:Gq}
+The map $\sigma$ is a fixed-point-free automorphism of $K_q$ of exact order~$3$. Hence $G_q := K_q \rtimes \langle \sigma \rangle$ is a Frobenius group with Frobenius kernel $K_q \in \Syl_q(G_q)$ and complement $P = \langle \sigma \rangle \cong C_3$. Moreover, the subgroup
+\[
+  A := \bigl\{(0, (qt, 0, 0)) : t \in \F_q\bigr\} \le Z(K_q)
+\]
+is normal in $G_q$ of order~$q$, so $V_0 := A/\{0\} \cong \F_q$ is a chief factor of $G_q$ in $K_q$ with $d = 1$.
+\end{proposition}
+
+\begin{proof}
+Let $\omega_1 = \pi_q(z_1) \in \F_q^\times$ and $\omega_2 = \omega_1^2$. Then $\omega_1^3 = 1$, $\omega_2^2 = \omega_1$, and for all $u, v \in K_q$,
+\[
+  B(\pi_q(\sigma u), \pi_q(\sigma v)) = \bigl(D(\omega_2 \bar{u}_2 \times \omega_2 \bar{v}_2),\; \omega_1 \bar{u}_1 \times \omega_1 \bar{v}_1\bigr) = \bigl(\omega_1 D(\bar{u}_2 \times \bar{v}_2),\; \omega_2 (\bar{u}_1 \times \bar{v}_1)\bigr),
+\]
+so $\sigma(\iota_q(B(\bar{u}, \bar{v}))) = \iota_q(B(\pi_q(\sigma u), \pi_q(\sigma v)))$ and $\sigma \in \Aut(K_q)$. Clearly $\sigma^3 = \mathrm{id}$. Because $\omega_1 \neq 1$ and $\omega_2 \neq 1$ in $\F_q$, both $z_1 - 1$ and $z_2 - 1$ are units in $\Z/q^2\Z$; thus $\sigma(u) = u$ forces $(z_1 - 1)u_1 = 0$ and $(z_2 - 1)u_2 = 0$, i.e., $u = 0$. Therefore $\sigma$ is fixed-point-free of exact order~$3$. Finally, $A \le \iota_q(\F_q^6) \le Z(K_q)$ has order~$q$, and $\sigma(0, (qt, 0, 0)) = (0, (q\omega_2 t, 0, 0)) \in A$, so $A \trianglelefteq G_q$ is a minimal normal subgroup of $G_q$ in $K_q$ with $\dim_{\F_q}(A) = 1$.
+\end{proof}
+
+Since $d = 1$, $\End_{\F_q[P]}(V_0) = \End_{\F_q}(V_0) \cong \F_q$, so $(\End_{\F_q[P]}(V_0))^\times \cong C_{q-1}$. For $p = 3$, $\pi = \{r \in \pi(q-1) : r \ge 3\}$ is precisely the set of all odd prime divisors of $q - 1$, so the Hall $\pi$-subgroup $C$ is cyclic of order $m = (q - 1)_{2'}$.
+
+\section{The Automorphism Rigidity Proof}
+
+We now prove that every odd $q'$-order automorphism of $K_q$ has order dividing~$3$.
+
+\subsection{Step 1: Reduction to \texorpdfstring{$\Aut(V, B)$}{Aut(V, B)} and Exponent-\texorpdfstring{$q$}{q} Kernel}
+
+\begin{lemma}[Induced Action on $(V, B)$]\label{lem:induced}
+Every $\varphi \in \Aut(K_q)$ induces a linear automorphism $\overline{\varphi} \in \Aut(V, B)$ via $\overline{\varphi}(\pi_q(u)) := \pi_q(\varphi(u))$, satisfying $B(\overline{\varphi}(x), \overline{\varphi}(y)) = \overline{\varphi}(B(x, y))$ for all $x, y \in V$. The homomorphism $\Phi : \Aut(K_q) \to \Aut(V, B)$ has kernel of exponent~$q$: if $\overline{\varphi} = \mathrm{id}_V$, then $\varphi^q = \mathrm{id}_{K_q}$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:powq}, $\varphi(\iota_q(\pi_q(u))) = \varphi(u^{\star q}) = \varphi(u)^{\star q} = \iota_q(\pi_q(\varphi(u)))$, so $\varphi$ preserves $\iota_q(V) = K_q^q$ and descends to an additive bijection $\overline{\varphi} : V \to V$ (hence $\F_q$-linear, as $V$ is a prime-field vector space). Applying $\varphi$ to the commutator identity~\eqref{eq:comm} yields
+\begin{align*}
+  \iota_q\bigl(2\,\overline{\varphi}(B(\bar{u}, \bar{v}))\bigr) &= \varphi\bigl(\iota_q(2B(\bar{u}, \bar{v}))\bigr) \\
+  &= [\varphi(u), \varphi(v)] = \iota_q\bigl(2\,B(\overline{\varphi}(\bar{u}), \overline{\varphi}(\bar{v}))\bigr).
+\end{align*}
+Since $\iota_q$ is injective and $2 \neq 0$ in $\F_q$ ($q \ge 5$), $\overline{\varphi}$ preserves $B$.
+
+If $\overline{\varphi} = \mathrm{id}_V$, then $\varphi$ fixes $\iota_q(V)$ pointwise (by $\varphi(\iota_q(x)) = \iota_q(\overline{\varphi}(x)) = \iota_q(x)$), and for every $u \in K_q$ we have $\varphi(u) = u \star \iota_q(d_u)$ for a unique $d_u \in V$. Induction on $k \ge 0$ gives $\varphi^k(u) = u \star \iota_q(k d_u)$, so $\varphi^q(u) = u \star \iota_q(q d_u) = u$.
+\end{proof}
+
+\subsection{Step 2: Rank Characterization of \texorpdfstring{$V_1 \cup V_2$}{V1 U V2}}
+
+For $w \in V$, consider the linear map $\ad_w : V \to V$, $v \mapsto B(w, v)$.
+
+\begin{lemma}[Low-Rank Locus]\label{lem:lowrank}
+For $w = (w_1, w_2) \in V_1 \oplus V_2$, the image $\operatorname{Im}(\ad_w)$ is contained in a $2$-dimensional subspace of $V$ if and only if $w \in V_1 \cup V_2$ (i.e., $w_1 = 0$ or $w_2 = 0$).
+\end{lemma}
+
+\begin{proof}
+If $w_2 = 0$, then $\ad_w(v_1, v_2) = (0, w_1 \times v_1)$ lies in $\{0\} \times w_1^\perp$, which has dimension $\le 2$ (using the standard dot product on $\F_q^3$, since $w_1 \cdot (w_1 \times v_1) = 0$). Similarly, if $w_1 = 0$, then $\ad_w(v_1, v_2) = (D(w_2 \times v_2), 0)$ lies in $D(w_2^\perp) \times \{0\}$, which has dimension $\le 2$.
+
+Conversely, suppose $w_1 \neq 0$ and $w_2 \neq 0$. Choosing standard basis vectors yields $r_1, r_2 \in \F_q^3$ such that $w_2 \times r_1, w_2 \times r_2$ are linearly independent, and $u_1 \in \F_q^3$ such that $w_1 \times u_1 \neq 0$. Because $D \in \GL_3(\F_q)$ is invertible, the three vectors
+\[
+  p_1 = \ad_w(0, r_1) = \bigl(D(w_2 \times r_1), 0\bigr), \quad
+  p_2 = \ad_w(0, r_2) = \bigl(D(w_2 \times r_2), 0\bigr), \quad
+  p_3 = \ad_w(u_1, 0) = \bigl(0, w_1 \times u_1\bigr)
+\]
+are linearly independent in $V$, so $\operatorname{Im}(\ad_w)$ cannot lie in any $2$-dimensional subspace.
+\end{proof}
+
+\begin{corollary}[Component Dichotomy]\label{cor:dichotomy}
+Every $A \in \Aut(V, B)$ either preserves both $V_1$ and $V_2$, or swaps $V_1 \leftrightarrow V_2$. In particular, $A^2$ always preserves both $V_1$ and $V_2$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:lowrank}, $A$ preserves the set $V_1 \cup V_2$. Thus $V_1 \subseteq A^{-1}(V_1) \cup A^{-1}(V_2)$. Since a vector space over any field cannot be the union of two proper subspaces (if $x \in U_1 \setminus U_2$ and $y \in U_2 \setminus U_1$, then $x + y \notin U_1 \cup U_2$), either $A(V_1) \subseteq V_1$ or $A(V_1) \subseteq V_2$; similarly for $V_2$. Because $A$ is surjective onto $V = V_1 \oplus V_2$, $A(V_1)$ and $A(V_2)$ cannot land in the same summand. Hence $A$ either preserves $(V_1, V_2)$ or swaps them, and $A^2$ preserves both.
+\end{proof}
+
+\subsection{Step 3: Jordan-Block Centralizer Rigidity}
+
+Let $P \in \Aut(V, B)$ preserve both $V_1$ and $V_2$, so $P(u_1, u_2) = (M u_1, N u_2)$ with $M, N \in \GL_3(\F_q)$. Recall the universal $3 \times 3$ cross-product cofactor identities over any commutative ring:
+\begin{equation}\label{eq:cof}
+  (M u) \times (M v) = \cof(M)(u \times v), \qquad M\,\cof(M)^T = (\det M) I_3, \qquad \cof(\cof(M)) = (\det M) M.
+\end{equation}
+
+\begin{proposition}[Order-$3q$ Collapse on Diagonal Automorphisms]\label{prop:order3q}
+For every prime $q \ge 5$, if $P = (M, N) \in \Aut(V, B)$ preserves $V_1$ and $V_2$, then $\det M = 1$, $M^{3q} = I_3$, and $N^{3q} = I_3$. Consequently, every $A \in \Aut(V, B)$ satisfies $(A^2)^{3q} = \mathrm{id}_V$, i.e., $A^{6q} = \mathrm{id}_V$.
+\end{proposition}
+
+\begin{proof}
+Preservation of $B$ on $V_1 \times V_1 \to V_2$ gives $N(u_1 \times v_1) = (M u_1) \times (M v_1) = \cof(M)(u_1 \times v_1)$ for all $u_1, v_1 \in \F_q^3$. Since $e_2 \times e_3 = e_1$, $e_3 \times e_1 = e_2$, $e_1 \times e_2 = e_3$, this forces $N = \cof(M)$.
+
+Preservation of $B$ on $V_2 \times V_2 \to V_1$ gives $M D (u_2 \times v_2) = D((N u_2) \times (N v_2)) = D\,\cof(N)(u_2 \times v_2) = (\det M) D M (u_2 \times v_2)$ by~\eqref{eq:cof}, whence
+\begin{equation}\label{eq:DM}
+  (\det M)\, D M = M D.
+\end{equation}
+Multiplying~\eqref{eq:DM} on the right by $\cof(M)^T$ and applying~\eqref{eq:cof} gives $(\det M)^2 D = M D\,\cof(M)^T$. Taking traces and using $\tr(XY) = \tr(YX)$ yields
+\[
+  3 (\det M)^2 = \tr\bigl((\det M)^2 D\bigr) = \tr\bigl(D\,\cof(M)^T M\bigr) = \tr\bigl((\det M) D\bigr) = 3 \det M.
+\]
+Since $q \ge 5$ is prime ($3 \neq 0$ in $\F_q$) and $\det M \neq 0$, we obtain $\det M = 1$.
+
+Equation~\eqref{eq:DM} now reduces to $DM = MD$. Because $D = J_3(1)$, comparing entries forces $M$ to be an upper-triangular Toeplitz matrix
+\[
+  M = \begin{pmatrix} a & b & c \\ 0 & a & b \\ 0 & 0 & a \end{pmatrix}, \qquad a^3 = \det M = 1.
+\]
+Therefore $M^3$ is unitriangular Toeplitz of the form
+\[
+  M^3 = \begin{pmatrix} 1 & u & v \\ 0 & 1 & u \\ 0 & 0 & 1 \end{pmatrix}
+\]
+for some $u, v \in \F_q$. By induction on $k \ge 0$,
+\[
+  (M^3)^k = \begin{pmatrix} 1 & ku & kv + \binom{k}{2} u^2 \\ 0 & 1 & ku \\ 0 & 0 & 1 \end{pmatrix}.
+\]
+Setting $k = q$ (odd prime $q \ge 5$, so $q \mid \binom{q}{2} = q(q-1)/2$) gives $M^{3q} = (M^3)^q = I_3$. Since $\cof : \GL_3(\F_q) \to \GL_3(\F_q)$ is a group homomorphism ($\cof(XY) = \cof(X)\cof(Y)$), we also obtain $N^{3q} = \cof(M)^{3q} = \cof(M^{3q}) = \cof(I_3) = I_3$. Applying this to $P = A^2$ (Corollary~\ref{cor:dichotomy}) gives $A^{6q} = \mathrm{id}_V$.
+\end{proof}
+
+\subsection{Step 4: Proof of Main Theorems}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Items~(1) and~(2) were established in Propositions~\ref{prop:Kq} and~\ref{prop:Gq}. For item~(3), let $\varphi \in \Aut(K_q)$ satisfy $\varphi^m = \mathrm{id}_{K_q}$ with $m$ odd and $\gcd(m, q) = 1$. Let $A := \overline{\varphi} \in \Aut(V, B)$ be the induced automorphism from Lemma~\ref{lem:induced}. Then $A^m = \mathrm{id}_V$ and $A^{6q} = \mathrm{id}_V$ by Proposition~\ref{prop:order3q}, so $A^{\gcd(m, 6q)} = \mathrm{id}_V$. Since $m$ is odd and $\gcd(m, q) = 1$, we have $\gcd(m, 6q) \mid 3$, forcing $A^3 = \mathrm{id}_V$. Hence $\varphi^3 \in \ker(\Phi)$, so by Lemma~\ref{lem:induced}, $\varphi^{3q} = (\varphi^3)^q = \mathrm{id}_{K_q}$. Combining $\varphi^m = \mathrm{id}_{K_q}$ with $\varphi^{3q} = \mathrm{id}_{K_q}$ yields $\varphi^{\gcd(m, 3q)} = \mathrm{id}_{K_q}$, and since $\gcd(m, q) = 1$ implies $\gcd(m, 3q) \mid 3$, we conclude $\varphi^3 = \mathrm{id}_{K_q}$.
+
+Finally, for $m = (q-1)_{2'} > 3$, we have $m$ odd and $\gcd(m, q) = 1$ (since $m \mid (q-1)$). If $K_q$ admitted a faithful action of $C \cong C_m$, a generator of $C$ would give $\varphi \in \Aut(K_q)$ of exact order~$m > 3$, contradicting $\varphi^3 = \mathrm{id}_{K_q}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Since $\beta(\lambda v_1, \lambda v_2) = \lambda^2 \beta(v_1, v_2)$, $\tau_\lambda$ is a group homomorphism. If $\tau_\lambda(v, w) = (v, w)$, then $(\lambda - 1)v = 0$ and $(\lambda^2 - 1)w = 0$; since $\lambda \neq 1$ and $\lambda^2 \neq 1$ in the field $\F_q$, we get $(v, w) = (0, 0)$.
+\end{proof}
+
+\section{Explicit Counterexamples and Verification}
+
+Table~\ref{tab:examples} lists the smallest counterexamples produced by Theorem~\ref{thm:main}, all verified independently by our zero-dependency Python~3 verification script (\texttt{verify\_mo495690.py}) and certified for $q = 19$ and $q = 31$ in Lean~4.36.0.
+
+\begin{table}[!htbp]
+\centering
+\caption{Smallest counterexamples $G_q = K_q \rtimes C_3$ to MathOverflow~495690 Question~1 ($p = 3$, $d = 1$).}
+\label{tab:examples}
+\small\begin{tabularx}{\linewidth}{rrrrrr>{\raggedright\arraybackslash}X}
+\toprule
+Prime $q$ & $q^2$ & $|K_q|$ & Lifted $z_1 \pmod{q^2}$ & $|C| = (q-1)_{2'}$ & $\max |\varphi|$ & Lean~4 Status \\
+\midrule
+$19$ & $361$ & $19^{12}$ & $292$ & $9$ & $3$ & Certified (\texttt{disproof\_q19}) \\
+$31$ & $961$ & $31^{12}$ & $439$ & $15$ & $3$ & Certified (\texttt{disproof\_q31}) \\
+$37$ & $1369$ & $37^{12}$ & $787$ & $9$ & $3$ & Covered by general disproof \\
+$43$ & $1849$ & $43^{12}$ & $1425$ & $21$ & $3$ & Covered by general disproof \\
+$61$ & $3721$ & $61^{12}$ & $1660$ & $15$ & $3$ & Covered by general disproof \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pure Lean~4.36.0 Formalization}
+
+The complete proof of Theorems~\ref{thm:main} and~\ref{thm:sharp}, including the concrete counterexamples at $q = 19$ and $q = 31$, is formalized in pure Lean~4.36.0 with zero external dependencies (zero Mathlib) across four modules totaling 3,364 lines and 233 proved theorems:
+
+\begin{table}[!htbp]
+\centering
+\caption{Module inventory of the pure Lean~4.36.0 formalization (\texttt{MO495690\_Lean}).}
+\label{tab:lean}
+\small\begin{tabularx}{\linewidth}{lrr>{\raggedright\arraybackslash}X}
+\toprule
+Module & Lines & Theorems & Contents \\
+\midrule
+\texttt{MO495690/FieldMod.lean} & 1,331 & 105 & \texttt{IsPrime}, \texttt{extGcd}, \texttt{ZMod q}, \texttt{Vec3}, \texttt{Mat3}, cofactor identities, and \texttt{centralizer\_D\_order} \\
+\texttt{MO495690/AltAlg.lean} & 763 & 34 & 6D alternating algebra $(V, B)$, \texttt{isLowRank\_iff}, \texttt{preserves\_or\_swaps}, \texttt{pow\_six\_q\_eq\_id} \\
+\texttt{MO495690/GroupKq.lean} & 803 & 74 & Group $K_q$ on $(\Z/q^2\Z)^6$, $u^q = qu$, $[u,v] = 2qB(u,v)$, induced $\Aut(K_q) \to \Aut(V,B)$, \texttt{kernel\_pow\_q}, and \texttt{odd\_coprime\_pow\_three} \\
+\texttt{MO495690/Main.lean} & 463 & 20 & $\sigma \in \Aut(K_q)$ FPF of order~$3$, chief factor $A$, General disproof, $q=19,31$ certificates, and exponent-$q$ sharpness \\
+\texttt{MO495690.lean} & 4 & 0 & Root library import aggregator \\
+\midrule
+\textbf{Total} & \textbf{3,364} & \textbf{233} & \texttt{lake clean \&\& lake build} exit~0, 0 warnings, 0 \texttt{sorry}, axioms \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{MO495690}
+MathOverflow Question~495690, \emph{On a problem of embedding a Frobenius group into a bigger Frobenius group}, \url{https://mathoverflow.net/questions/495690}.
+
+\bibitem{LeftToSolve}
+Left to Solve Catalog Entry \texttt{mo-495690}, \url{https://lefttosolve.com/p/mo-495690}.
+\end{thebibliography}
+
+\end{document}

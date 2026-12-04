@@ -36,6 +36,8 @@ The candidate new mathematical contribution is the remaining low-degree odd-maxi
 
 ## Verification
 
+The [Tanaka Lean CI workflow](../../.github/workflows/tanaka-linear-arboricity-products-lean.yml) rebuilds the submitted ZIP and runs the axiom and Python checks. The versioned release is published automatically only after that workflow succeeds.
+
 - Lean toolchain: `leanprover/lean4:v4.36.0`; zero Mathlib dependencies.
 - The supplied package README reports 2,731 Lean lines, 69 theorems, 12/12 successful build jobs, zero errors/warnings/placeholders, and only the standard axioms `[propext, Classical.choice, Quot.sound]`.
 - CI unpacks the exact submitted ZIP, runs `lake build`, runs `AxiomAudit.lean`, checks for `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe`, and runs `verify_tanaka.py`.

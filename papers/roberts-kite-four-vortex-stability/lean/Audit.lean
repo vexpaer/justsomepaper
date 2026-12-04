@@ -1,3 +1,4 @@
+import C1Poisson
 import C1QuarticJet
 import VortexHamiltonian
 import C1ReciprocalOrbital
@@ -238,3 +239,19 @@ import C1Global
 #print axioms KiteDynamics.analytic_iteratedDeriv_zero_of_quarticError
 #print axioms KiteDynamics.c1_energy_jet4_coeff
 #print axioms KiteDynamics.c1_energy_jet4_linear_zero
+#print axioms KiteDynamics.c1_line_subst_energy
+#print axioms KiteDynamics.c1_line_subst_monomial
+#print axioms KiteDynamics.c1_line_subst_coeff
+#print axioms KiteDynamics.c1_energy_component_homogeneous
+#print axioms KiteDynamics.c1_energy_jet_coeff_eval
+#print axioms KiteDynamics.c1_energy_homogeneous_taylor
+#print axioms KiteDynamics.c1_energy_reflection
+#print axioms KiteDynamics.c1_energy_homogeneous_reflection
+#print axioms KiteDynamics.c1_energy_odd_horizontal_coeff_zero
+#print axioms KiteDynamics.c1_poisson_contract
+#print axioms KiteDynamics.c1_section_field_eq_poisson
+#print axioms KiteDynamics.c1_section_field_eventually_poisson
+#print axioms KiteDynamics.c1_poisson_linear_apply
+#print axioms KiteDynamics.c1_gradient_analytic
+#print axioms KiteDynamics.c1_section_jacobian_poisson_hessian
+#print axioms KiteDynamics.c1_hessian_quadratic_energy

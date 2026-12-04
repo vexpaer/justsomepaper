@@ -70,6 +70,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1EnergyAnalytic.lean](lean/C1EnergyAnalytic.lean) proves that the restricted logarithmic energy is real analytic near every collision-free point on the positive-width sheet. [C1QuarticJet.lean](lean/C1QuarticJet.lean) computes its Taylor polynomial through degree four along every line from the reference kite. The proof certifies the square-root and logarithm remainders, propagates them through the actual pair distances, and identifies the coefficients with the derivatives of the exact energy. The linear coefficient vanishes at a rotating equilibrium. This is the energy jet before any normal-form transformation; it does not certify cubic elimination, quartic twist, or stability.
 
+[C1MultivariateJet.lean](lean/C1MultivariateJet.lean) identifies each homogeneous energy component through degree four with the verified directional Taylor coefficients, using exact polynomial substitution. It proves the physical reflection symmetry and excludes all monomials of odd horizontal parity. [C1Poisson.lean](lean/C1Poisson.lean) checks the explicit Poisson operator inverse, proves the actual section field is the operator applied to the energy gradient, and identifies its Jacobian with the Poisson operator times the exact Hessian. The homogeneous quadratic term is half that Hessian's quadratic form. These results verify the inputs to cubic elimination, not the cubic solve or the final stability test.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

@@ -1,0 +1,76 @@
+name: Exact outer-connected domination gaps for cactus graphs and their middle graphs — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/kazemnejad-middle-domination-unbounded-gap/**'
+      - '.github/workflows/kazemnejad-middle-domination-unbounded-gap-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify source archive and unpack
+        run: |
+          echo '620962b08127164772c5e0b6b64d091eca6a0319473757710419db3a772a5041  papers/kazemnejad-middle-domination-unbounded-gap/MiddleOuterConnDomDisproof_Lean4_v4.36.0.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/project"
+          unzip -q 'papers/kazemnejad-middle-domination-unbounded-gap/MiddleOuterConnDomDisproof_Lean4_v4.36.0.zip' -d "$RUNNER_TEMP/project"
+          cp 'papers/kazemnejad-middle-domination-unbounded-gap/AxiomAudit.lean' "$RUNNER_TEMP/project/"
+      - name: Build and audit
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/project"
+          lean --version
+          lake build
+          lake env lean AxiomAudit.lean 2>&1 | tee "$GITHUB_WORKSPACE/lean-axioms.txt"
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('AxiomAudit.lean')
+          expected = sum(l.startswith('#print axioms') for l in p.read_text().splitlines())
+          lines = [l for l in pathlib.Path('${{ github.workspace }}' + '/lean-axioms.txt').read_text().splitlines() if 'depends on axioms:' in l or 'does not depend on any axioms' in l]
+          assert len(lines) == expected, (len(lines), expected, lines)
+          for l in lines:
+              if 'depends on axioms:' in l:
+                  names = set(re.findall(r'[A-Za-z_][A-Za-z0-9_.]*', l.split('depends on axioms:',1)[1]))
+                  assert not names - {'propext','Classical.choice','Quot.sound'}, l
+          for f in pathlib.Path('.').rglob('*.lean'):
+              if '.lake' in f.parts:
+                  continue
+              src = re.sub(r'/\-.*?\-/', '', f.read_text(), flags=re.S)
+              src = re.sub(r'--[^\n]*', '', src)
+              assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe)\b', src), str(f)
+          PY
+          python3 verify_kazemnejad_conjecture71.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-axioms
+          path: lean-axioms.txt
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Typeset revised manuscript
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended
+          cd 'papers/kazemnejad-middle-domination-unbounded-gap'
+          pdflatex -halt-on-error -interaction=nonstopmode paper.tex
+          pdflatex -halt-on-error -interaction=nonstopmode paper.tex
+      - name: Publish paper release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'kazemnejad-middle-domination-unbounded-gap-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'kazemnejad-middle-domination-unbounded-gap-v1.0.0' --target '${{ github.sha }}' --title 'Exact outer-connected domination gaps for cactus graphs and their middle graphs' --notes-file 'papers/kazemnejad-middle-domination-unbounded-gap/PRIORITY.md' 'papers/kazemnejad-middle-domination-unbounded-gap/paper.pdf' 'papers/kazemnejad-middle-domination-unbounded-gap/paper.tex' 'papers/kazemnejad-middle-domination-unbounded-gap/MiddleOuterConnDomDisproof_Lean4_v4.36.0.zip'
+          fi

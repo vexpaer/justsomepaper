@@ -1,0 +1,5 @@
+import BlanusaRomanDisproof
+
+#print axioms BlanusaRomanDisproof.disproof_luiz_vieira_conjecture
+#print axioms BlanusaRomanDisproof.blanusa_kird_lower_bound
+#print axioms BlanusaRomanDisproof.disproof_B3_k9

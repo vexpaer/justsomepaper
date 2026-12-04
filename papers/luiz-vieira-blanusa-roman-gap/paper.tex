@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Unbounded Independent $[k]$-Roman Domination Gaps in Generalized Blanu\v{s}a Snarks}
+\author{Vexpaer \& many AI}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Luiz and Vieira (\emph{Discussiones Mathematicae Graph Theory} \textbf{45} (2025), 1249--1272; \texttt{doi:10.7151/dmgt.2580}; preprint \texttt{arXiv:2406.11688v1}) conjectured that every generalized Blanu\v{s}a snark $G$ satisfies $\gamma_{[kR]}(G) = i_{[kR]}(G)$ for all integers $k \ge 2$, where $\gamma_{[kR]}(G)$ and $i_{[kR]}(G)$ denote the $[k]$-Roman domination number and the independent $[k]$-Roman domination number, respectively.
+We refute this conjecture in a strong, unbounded form: for every odd integer $i \ge 3$ and every integer $k \ge 9$, the generalized Blanu\v{s}a snark $B_i^1$ (a $3$-regular graph on $8i + 10$ vertices) admits an explicit non-independent $[k]$-Roman dominating function $f_{i,k}$ of weight
+\[
+\gamma_{[kR]}(B_i^1) \le 2i(k+1) + 2k + 1 + \left\lfloor \frac{3k+6}{2} \right\rfloor
+< (k+1)(2i+2) + 2k - 2 \le i_{[kR]}(B_i^1).
+\]
+Consequently, $i_{[kR]}(B_i^1) - \gamma_{[kR]}(B_i^1) \ge \lfloor (k-7)/2 \rfloor \ge 1$, so the gap grows linearly without bound as $k \to \infty$ for every odd $i \ge 3$.
+In addition, we give a self-contained $9 \times 9$ tropical transfer-matrix proof of the domination lower bound $\gamma(B_i^1) \ge 2i + 4$ for all odd $i \ge 3$, and we formalize the entire disproof---including the graph construction, $3$-regularity, the tropical domination lower bound, the independent $[k]$-Roman lower bound, and the explicit non-independent $[k]$-Roman upper bound---in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard kernel axioms only).
+
+An earlier public disproof by trureturing gives the single instance $B_1^1$, $k=21$; see \url{https://www.trureturing.org/research/luiz-vieira-2024-blanusa-independent-roman-closing-conjecture/}. The contribution claimed here is the uniform infinite-family strengthening and unbounded gap, not the first disproof of the original conjecture. Priority of this strengthening and its formalization is provisional.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+Let $G = (V(G), E(G))$ be a finite simple undirected graph. For $v \in V(G)$, let $N(v) = \{u \in V(G) : uv \in E(G)\}$ and $N[v] = \{v\} \cup N(v)$. Given a function $f : V(G) \to \mathbb{Z}_{\ge 0}$, let $AN(v) = \{u \in N(v) : f(u) > 0\}$ be the set of active neighbors of $v$. Following Abdollahzadeh Ahangar et al.\ (2021) and Luiz and Vieira~\cite{LuizVieira2025}, a \emph{$[k]$-Roman dominating function} ($[k]$-RDF) of $G$ is a function $f : V(G) \to \{0, 1, \dots, k+1\}$ such that
+\[
+\sum_{u \in N[v]} f(u) \ge k + |AN(v)| \qquad \text{for every } v \in V(G) \text{ with } f(v) < k.
+\]
+The \emph{weight} of $f$ is $\omega(f) = \sum_{v \in V(G)} f(v)$, and the \emph{$[k]$-Roman domination number} $\gamma_{[kR]}(G)$ is the minimum weight of a $[k]$-RDF of $G$. A $[k]$-RDF $f$ is an \emph{independent $[k]$-Roman dominating function} ($[k]$-IRDF) if its support $\{v \in V(G) : f(v) > 0\}$ is an independent set of $G$; the \emph{independent $[k]$-Roman domination number} $i_{[kR]}(G)$ is the minimum weight of a $[k]$-IRDF of $G$. Clearly $\gamma_{[kR]}(G) \le i_{[kR]}(G)$ for every graph $G$ and every $k \ge 1$.
+
+In Section~6 of~\cite{LuizVieira2025} (p.~1269 of the published journal article; Section~6, p.~18 of \texttt{arXiv:2406.11688v1}), Luiz and Vieira posed the following conjecture:
+\begin{quote}
+\emph{``Thus, another interesting line of research is finding other classes of graphs with $\Delta(G) \le 3$ for which $\gamma_{[kR]}(G) = i_{[kR]}(G)$ for $k \ge 2$. In fact, we conjecture that this property holds for all generalized Blanu\v{s}a snarks.''}
+\end{quote}
+
+The purpose of this note is to disprove this conjecture for every odd member $B_i^1$ ($i \ge 3$ odd) of the first family of generalized Blanu\v{s}a snarks and every $k \ge 9$, with an unbounded linear gap $i_{[kR]}(B_i^1) - \gamma_{[kR]}(B_i^1) \ge \lfloor (k-7)/2 \rfloor \to \infty$ as $k \to \infty$.
+
+\begin{theorem}[Main Disproof]\label{thm:main}
+For every odd integer $i \ge 3$ and every integer $k \ge 9$, the generalized Blanu\v{s}a snark $B_i^1$ (a $3$-regular graph on $8i + 10$ vertices) satisfies
+\[
+\gamma_{[kR]}(B_i^1) \le 2i(k+1) + 2k + 1 + \left\lfloor \frac{3k+6}{2} \right\rfloor
+< (k+1)(2i+2) + 2k - 2 \le i_{[kR]}(B_i^1).
+\]
+In particular,
+\[
+i_{[kR]}(B_i^1) - \gamma_{[kR]}(B_i^1) \ge \left\lfloor \frac{k - 7}{2} \right\rfloor \ge 1,
+\]
+and the conjecture of Luiz and Vieira~\cite{LuizVieira2025} is false.
+\end{theorem}
+
+\begin{remark}The original submission reported additional finite MILP observations for $B_3^1$ at $k<9$. These are not part of the formally verified family theorem and are excluded from the claims of this revision.\end{remark}
+
+\section{Generalized Blanu\v{s}a Snarks $B_i^1$}
+
+Following Section~4 (Figure~5) of~\cite{LuizVieira2025}, for each integer $i \ge 1$, the generalized Blanu\v{s}a snark $B_i^1$ has $8i + 10$ vertices, partitioned into one copy of the $10$-vertex block $B_0^1$ and $i$ copies $L_1, \dots, L_i$ of the $8$-vertex link block $L$:
+\begin{itemize}
+\item $V(B_0^1) = \{a, t_1, t_2, c, m_1, m_2, b, b_1, b_2, d\}$ with $13$ internal edges:
+\[
+a t_1,\; t_1 t_2,\; t_2 c,\; b b_1,\; b_1 b_2,\; b_2 d,\; m_1 m_2,\; a m_1,\; m_1 b,\; t_1 b_1,\; t_2 m_2,\; m_2 b_2,\; c d.
+\]
+\item For $1 \le j \le i$, $V(L_j) = \{x_j, p_j, w_j, r_j, s_j, y_j, q_j, z_j\}$ with $10$ internal edges:
+\[
+x_j p_j,\; p_j w_j,\; y_j q_j,\; q_j z_j,\; r_j s_j,\; x_j r_j,\; r_j y_j,\; p_j q_j,\; w_j s_j,\; s_j z_j.
+\]
+\item The $2i + 2$ inter-block connecting edges are
+\[
+\{c y_1,\; d x_1\} \cup \{w_j y_{j+1},\; z_j x_{j+1} : 1 \le j \le i - 1\} \cup \{a z_i,\; b w_i\}.
+\]
+\end{itemize}
+Every vertex of $B_i^1$ has degree $3$.
+
+\section{Self-Contained Tropical Proof of $\gamma(B_i^1) \ge 2i + 4$ for Odd $i \ge 3$}
+
+To make our disproof (and its Lean~4 formalization) completely self-contained without invoking external results as axioms, we first establish the domination lower bound $\gamma(B_i^1) \ge 2i + 4$ for every odd $i \ge 3$ (originally due to Pereira; Theorem~19 of~\cite{LuizVieira2025}) via a $9 \times 9$ min-plus (tropical) transfer matrix.
+
+Let $D \subseteq V(B_i^1)$ be any dominating set. Each inter-block cut consists of two crossed edges between a pair $(u_{\mathrm{top}}, u_{\mathrm{bot}})$ on the left and a pair on the right: $(c, d)$ after $B_0^1$, and $(w_j, z_j)$ after $L_j$ for $1 \le j \le i$. To each vertex $v \in \{u_{\mathrm{top}}, u_{\mathrm{bot}}\}$ we assign a boundary state $\sigma(v) \in \{0, 1, 2\}$:
+\begin{itemize}
+\item $\sigma(v) = 0$ if $v \in D$;
+\item $\sigma(v) = 1$ if $v \notin D$ and $v$ has a neighbor in $D$ within its own block;
+\item $\sigma(v) = 2$ if $v \notin D$ and $v$ has no neighbor in $D$ within its own block (hence its unique neighbor across the cut must lie in $D$).
+\end{itemize}
+Encoding $(\sigma(u_{\mathrm{top}}), \sigma(u_{\mathrm{bot}}))$ as $s = 3\sigma(u_{\mathrm{top}}) + \sigma(u_{\mathrm{bot}}) \in \{0, \dots, 8\}$, let $M_L \in (\mathbb{N} \cup \{\infty\})^{9 \times 9}$ be the matrix whose $(s_{\mathrm{in}}, s_{\mathrm{out}})$ entry is the minimum of $|D \cap V(L_j)|$ over all $2^8 = 256$ subsets of $V(L_j)$ that dominate all internal vertices $\{p_j, r_j, s_j, q_j\}$, respect the left boundary requirements $s_{\mathrm{in}}$ on $(y_j, x_j)$, and realize right boundary state $s_{\mathrm{out}}$ on $(w_j, z_j)$. Define $M_{B_0} \in (\mathbb{N} \cup \{\infty\})^{9 \times 9}$ analogously over the $2^{10} = 1024$ subsets of $V(B_0^1)$ transitioning from the state of $(w_i, z_i)$ to that of $(c, d)$.
+
+\begin{lemma}[Tropical Domination Lower Bound]\label{lem:dom}
+Let $\otimes$ denote min-plus matrix multiplication over $\mathbb{N} \cup \{\infty\}$.
+\begin{enumerate}
+\item Entrywise, $M_L^{\otimes 3} \ge M_L + 4$ (every entry of $M_L^{\otimes 3}$ is at least the corresponding entry of $M_L$ plus $4$).
+\item Every diagonal entry of $M_{B_0} \otimes M_L^{\otimes 3}$ is at least $10$.
+\item Consequently, for every integer $m \ge 0$ (i.e., every odd $i = 2m + 3 \ge 3$), every dominating set $D$ of $B_i^1$ satisfies $|D| \ge 10 + 4m = 2i + 4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Items (1) and (2) are finite computations over $9 \times 9$ matrices (formally verified by kernel reduction in Lean~4). By monotonicity of $\otimes$ and item~(1), induction on $m$ gives
+\[
+M_L^{\otimes (2m+3)} = M_L^{\otimes (2m)} \otimes M_L^{\otimes 3} \ge M_L^{\otimes (2m)} \otimes (M_L + 4) = M_L^{\otimes (2m+1)} + 4,
+\]
+whence $M_L^{\otimes (2m+3)} \ge M_L^{\otimes 3} + 4m$ entrywise. Multiplying on the left by $M_{B_0}$ and using item~(2) yields $(M_{B_0} \otimes M_L^{\otimes (2m+3)})_{s,s} \ge 10 + 4m$ for all $s \in \{0, \dots, 8\}$. Since $V(B_i^1)$ is the disjoint union of $V(B_0^1)$ and $V(L_1), \dots, V(L_i)$, any dominating set $D$ of $B_i^1$ induces a closed walk of boundary states $s_i \to s_0 \to s_1 \to \dots \to s_i$ with
+\[
+|D| = |D \cap V(B_0^1)| + \sum_{j=1}^i |D \cap V(L_j)| \ge (M_{B_0})_{s_i, s_0} + \sum_{j=1}^i (M_L)_{s_{j-1}, s_j} \ge (M_{B_0} \otimes M_L^{\otimes i})_{s_i, s_i} \ge 10 + 4m = 2i + 4. \qedhere
+\]
+\end{proof}
+
+\section{Lower Bound on $i_{[kR]}(B_i^1)$}
+
+For completeness, we recall the double-counting lower bound of Luiz and Vieira (Lemmas~17--18 and Theorem~20 of~\cite{LuizVieira2025}), which we also formalize from scratch in Lean~4.
+
+\begin{proposition}\label{prop:lb}
+For every odd integer $i \ge 3$ and every integer $k \ge 2$,
+\[
+i_{[kR]}(B_i^1) \ge (k + 1)(2i + 2) + 2k - 2.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $f$ be any $[k]$-IRDF of $B_i^1$ of weight $w = \omega(f)$, and set $n = |V(B_i^1)| = 8i + 10$. If $0 < f(v) < k$, independence of the support gives $AN(v) = \emptyset$, so $\sum_{u \in N[v]} f(u) = f(v) < k = k + |AN(v)|$, a contradiction. Thus $f(v) \in \{0, k, k+1\}$ for every $v \in V(B_i^1)$, partitioning $V(B_i^1)$ into $V_0, V_k, V_{k+1}$. Moreover, $V_k \cup V_{k+1}$ is a dominating set, so $|V_k| + |V_{k+1}| \ge 2i + 4$ by Lemma~\ref{lem:dom}.
+
+Partition $V_0$ into $V_0''$ (vertices with at least one neighbor in $V_{k+1}$) and $V_0' = V_0 \setminus V_0''$. Since $B_i^1$ is $3$-regular, $|V_0''| \le 3|V_{k+1}|$. For each $v \in V_0'$, every active neighbor lies in $V_k$; letting $d_k(v) = |N(v) \cap V_k|$, the $[k]$-RDF inequality gives $k\, d_k(v) \ge k + d_k(v)$, which for $k \ge 2$ forces $d_k(v) \ge 2$. Double-counting edges between $V_0'$ and $V_k$ yields $2|V_0'| \le 3|V_k|$. Hence
+\[
+2n = 2(|V_{k+1}| + |V_k| + |V_0''| + |V_0'|) \le 8|V_{k+1}| + 5|V_k|.
+\]
+Multiplying by $k + 1$ and using $w = (k+1)|V_{k+1}| + k|V_k|$ gives
+\[
+(3k - 5)|V_k| + 2(k + 1)n \le 8w.
+\]
+Suppose for contradiction that $w \le (k+1)(2i+2) + 2k - 3$. Then
+\[
+|V_k| = (k+1)(|V_k| + |V_{k+1}|) - w \ge (k+1)(2i+4) - \bigl((k+1)(2i+2) + 2k - 3\bigr) = 5,
+\]
+whereas
+\[
+5(3k - 5) \le (3k - 5)|V_k| \le 8\bigl((k+1)(2i+2) + 2k - 3\bigr) - 2(k+1)(8i + 10) = 12k - 28,
+\]
+which simplifies to $3k \le -3$, impossible for $k \ge 2$.
+\end{proof}
+
+\section{Explicit Non-Independent $[k]$-RDF Family and Proof of Theorem~\ref{thm:main}}
+
+Let $i = 2m + 3 \ge 3$ be odd ($m \ge 0$) and let $k \ge 3$. Define $f_{i,k} : V(B_i^1) \to \{0, 1, \dots, k+1\}$ by assigning positive labels only to the following vertices (and $0$ to all remaining vertices):
+\begin{itemize}
+\item On $B_0^1$: $f_{i,k}(t_2) = k + 1$, $f_{i,k}(b) = k + 1$, $f_{i,k}(b_2) = k$.
+\item On $L_1$:
+\[
+f_{i,k}(x_1) = \left\lfloor \frac{k+2}{2} \right\rfloor,\quad
+f_{i,k}(r_1) = \left\lfloor \frac{k+1}{2} \right\rfloor,\quad
+f_{i,k}(q_1) = \left\lfloor \frac{k}{2} \right\rfloor + 2,\quad
+f_{i,k}(z_1) = k.
+\]
+\item On $L_2$: $f_{i,k}(x_2) = 1$, $f_{i,k}(w_2) = k + 1$, $f_{i,k}(y_2) = k + 1$.
+\item On $L_{2t}$ for each $2 \le t \le m + 1$: $f_{i,k}(w_{2t}) = k + 1$, $f_{i,k}(y_{2t}) = k + 1$.
+\item On $L_{2t+1}$ for each $1 \le t \le m + 1$: $f_{i,k}(x_{2t+1}) = k + 1$, $f_{i,k}(z_{2t+1}) = k + 1$.
+\end{itemize}
+Note that $f_{i,k}$ is non-independent because $x_1 r_1, q_1 z_1, z_1 x_2 \in E(B_i^1)$ all have both endpoints positively labeled.
+
+\begin{proposition}\label{prop:ub}
+For every odd integer $i \ge 3$ and every integer $k \ge 3$, $f_{i,k}$ is a valid $[k]$-RDF of $B_i^1$ of weight
+\[
+\omega(f_{i,k}) = 2i(k + 1) + 2k + 1 + \left\lfloor \frac{3k + 6}{2} \right\rfloor.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $k \ge 3$, every label satisfies $0 \le f_{i,k}(v) \le k + 1$ (in particular $\lfloor k/2 \rfloor + 2 \le k + 1$). Note that if any vertex $v$ has a neighbor $u$ with $f_{i,k}(u) = k + 1$, then every other positive neighbor contributes at least $1$ to both $\sum_{w \in N[v]} f_{i,k}(w)$ and $|AN(v)|$, while $u$ contributes $k + 1$ to the sum and $1$ to $|AN(v)|$; hence $\sum_{w \in N[v]} f_{i,k}(w) \ge k + |AN(v)|$ holds automatically.
+
+We check every vertex $v$ with $f_{i,k}(v) < k$:
+\begin{itemize}
+\item \emph{Vertices dominated by a neighbor of label $k+1$:}
+  \begin{itemize}
+  \item In $B_0^1$: $a$ is adjacent to $z_i$ ($i$ odd); $t_1, c, m_2$ are adjacent to $t_2$; $m_1, b_1$ are adjacent to $b$.
+  \item In $L_1$: $w_1$ is adjacent to $y_2$.
+  \item In $L_{2t}$ ($1 \le t \le m+1$): $p_{2t}, s_{2t}$ are adjacent to $w_{2t}$; $r_{2t}, q_{2t}$ are adjacent to $y_{2t}$; $z_{2t}$ is adjacent to $x_{2t+1}$; and for $t \ge 2$, $x_{2t}$ is adjacent to $z_{2t-1}$.
+  \item In $L_{2t+1}$ ($1 \le t \le m+1$): $p_{2t+1}, r_{2t+1}$ are adjacent to $x_{2t+1}$; $s_{2t+1}, q_{2t+1}$ are adjacent to $z_{2t+1}$; $y_{2t+1}$ is adjacent to $w_{2t}$; and $w_{2t+1}$ is adjacent to $y_{2t+2}$ (if $t \le m$) or $b$ (if $t = m + 1$).
+  \end{itemize}
+\item \emph{Remaining $8$ vertices with $f_{i,k}(v) < k$:} Set $A = \lfloor (k+2)/2 \rfloor$, $B = \lfloor (k+1)/2 \rfloor$, $C = \lfloor k/2 \rfloor + 2$. For all $k \ge 3$, we have $A, B \ge 2$, $A + B = k + 1$, $A + C \ge k + 2$, and $B + C \ge k + 2$. Table~\ref{tab:check} verifies the $[k]$-RDF inequality at each of these $8$ vertices.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Vertex $v$ & $f_{i,k}(v)$ & Positive neighbors & $\sum_{u \in N[v]} f_{i,k}(u)$ & $k + |AN(v)|$ \\
+\midrule
+$d$ & $0$ & $b_2(k),\; x_1(A)$ & $k + A \ge k + 2$ & $k + 2$ \\
+$x_1$ & $A$ & $r_1(B)$ & $A + B = k + 1$ & $k + 1$ \\
+$p_1$ & $0$ & $x_1(A),\; q_1(C)$ & $A + C \ge k + 2$ & $k + 2$ \\
+$r_1$ & $B$ & $x_1(A)$ & $A + B = k + 1$ & $k + 1$ \\
+$s_1$ & $0$ & $r_1(B),\; z_1(k)$ & $k + B \ge k + 2$ & $k + 2$ \\
+$y_1$ & $0$ & $r_1(B),\; q_1(C)$ & $B + C \ge k + 2$ & $k + 2$ \\
+$q_1$ & $C$ & $z_1(k)$ & $k + C \ge k + 3$ & $k + 1$ \\
+$x_2$ & $1$ & $z_1(k)$ & $k + 1$ & $k + 1$ \\
+\bottomrule
+\end{tabular}
+\caption{Verification of the $[k]$-RDF condition at all vertices with $f_{i,k}(v) < k$ not adjacent to a $(k+1)$-vertex.}
+\label{tab:check}
+\end{table}
+
+Finally, summing over blocks gives:
+\begin{itemize}
+\item $B_0^1$: $2(k+1) + k = 3k + 2$;
+\item $L_1$: $k + A + B + C = k + \lfloor (3k + 6)/2 \rfloor$ (checked directly for both parities of $k$);
+\item $L_2$: $2(k+1) + 1 = 2k + 3$;
+\item Each of the remaining $i - 2$ blocks $L_3, \dots, L_i$: $2(k+1)$.
+\end{itemize}
+Summing these yields $\omega(f_{i,k}) = (3k + 2) + k + \lfloor (3k+6)/2 \rfloor + (2k + 3) + (i - 2)\cdot 2(k+1) = 2i(k+1) + 2k + 1 + \lfloor (3k+6)/2 \rfloor$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combining Propositions~\ref{prop:lb} and~\ref{prop:ub} for any odd $i \ge 3$ and any $k \ge 9$:
+\begin{align*}
+i_{[kR]}(B_i^1) - \gamma_{[kR]}(B_i^1)
+&\ge \bigl((k+1)(2i+2) + 2k - 2\bigr) - \left(2i(k+1) + 2k + 1 + \left\lfloor \frac{3k+6}{2} \right\rfloor\right) \\
+&= 2k - 1 - \left\lfloor \frac{3k+6}{2} \right\rfloor
+= \left\lceil \frac{k - 8}{2} \right\rceil
+= \left\lfloor \frac{k - 7}{2} \right\rfloor \ge 1. \qedhere
+\end{align*}
+\end{proof}
+
+\section{Formal Verification in Pure Lean~4}
+
+The entire proof of Theorem~\ref{thm:main} is formalized end-to-end in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}, zero Mathlib, $2{,}028$ lines across $7$ files):
+\begin{itemize}
+\item \texttt{Basic.lean}: finite simple graphs \texttt{FinGraph}, summation/counting infrastructure, and verbatim definitions of \texttt{IsDominatingSet}, \texttt{IsKRD}, and \texttt{IsKIRD}.
+\item \texttt{BlanusaGraph.lean}: explicit construction of $B_i^1$ on \texttt{Fin (8 * i + 10)} and proof of $3$-regularity (\texttt{blanusaGraph\_three\_regular}).
+\item \texttt{TransferMatrix.lean}: self-contained tropical transfer-matrix proof of Lemma~\ref{lem:dom} (\texttt{blanusa\_dom\_lower\_bound}), verified by pure kernel \texttt{decide} with zero \texttt{native\_decide}.
+\item \texttt{LowerBound.lean}: general $3$-regular $[k]$-IRDF double-counting inequality and proof of Proposition~\ref{prop:lb}.
+\item \texttt{UpperBound.lean}: definition of \texttt{witnessF}, proof of \texttt{IsKRD} (\texttt{witnessF\_is\_krd}), and exact weight formula (\texttt{witnessF\_weight}).
+\item \texttt{Main.lean}: main disproof \texttt{disproof\_luiz\_vieira\_conjecture} and concrete $B_3^1, k = 9$ instance \texttt{disproof\_B3\_k9}.
+\end{itemize}
+Running \texttt{lake clean \&\& lake build} succeeds across all $16$ build jobs with zero errors, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and \texttt{\#print axioms} confirms that all exported theorems depend only on the standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{9}
+\bibitem{LuizVieira2025}
+A.~G.~Luiz and F.~A.~S.~Vieira,
+\emph{Independent $[k]$-Roman domination on graphs},
+Discussiones Mathematicae Graph Theory \textbf{45} (2025), 1249--1272,
+\url{https://doi.org/10.7151/dmgt.2580}
+(preprint: \texttt{arXiv:2406.11688v1}, June 17, 2024, \url{https://arxiv.org/abs/2406.11688}).
+\end{thebibliography}
+
+\end{document}

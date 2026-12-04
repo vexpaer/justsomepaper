@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\gocd}{\tilde{\gamma}_c}
+
+\title{Exact Outer-Connected Domination Gaps for Cactus Graphs and Their Middle Graphs}
+\author{Vexpaer \& many AI}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a finite simple graph and let $M(G)$ denote its middle graph, whose vertex set is $V(G) \cup E(G)$ with two vertices adjacent if they are adjacent edges of $G$ or an incident vertex--edge pair. A dominating set $D \subseteq V(G)$ is an \emph{outer-connected dominating set} if $G - D$ is connected, and the minimum cardinality of such a set is the \emph{outer-connected domination number} $\gocd(G)$. Kazemnejad, Pahlavsay, Palezzato, and Torielli (\texttt{arXiv:2206.15439v1}, Conjecture~7.1) conjectured that every graph $G$ of order $n \ge 2$ satisfies the strict inequality $\gocd(G) < \gocd(M(G))$.
+
+We disprove this conjecture in a strong form. For every integer $s \ge 1$, we construct a connected chordal cactus graph $H(s)$ of order $n = 4s + 3$ and size $m = 6s + 2$ (obtained by joining two hubs $u, v$ via a single path $u - w - v$ of length~$2$ and attaching $s$ pendant triangles to each hub) and prove the exact identities
+\[
+\gocd(H(s)) = 3s + 1 \qquad\text{and}\qquad \gocd(M(H(s))) = 2s + 3.
+\]
+Consequently, $H(2)$ ($n = 11$) achieves equality $\gocd(H(2)) = 7 = \gocd(M(H(2)))$, and for every $s \ge 3$ ($n = 4s + 3 \ge 15$) the conjectured inequality reverses strictly with unbounded gap $\gocd(H(s)) - \gocd(M(H(s))) = s - 2 \to +\infty$ and asymptotic ratio $\gocd(H(s)) / \gocd(M(H(s))) \to 3/2$. This refutes both Conjecture~7.1 and the weakened non-strict inequality $\gocd(G) \le \gocd(M(G))$, even within the class of connected planar chordal cactus graphs. We also exhibit a compact $8$-vertex connected counterexample $G(1,2)$ with $\gocd(G(1,2)) = 4 = \gocd(M(G(1,2)))$. Every theorem is formally verified end-to-end in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}) and independently cross-checked in Python~3.
+
+Myeongjin Kang previously reported an eight-vertex equality counterexample (MathDB paper 2611.00041; \url{https://mathdb.com/p/355217/strict-middle-graph-increase-conjecture-for-outer-connected}) and related equality families. The contribution of this paper is the exact formula for the cactus family $H(s)$ and the unbounded strict reversal, not the first disproof of Conjecture~7.1. Priority of these strengthened results and their Lean formalization is provisional.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V(G), E(G))$ be a finite, simple, undirected graph. For $v \in V(G)$, let $N_G(v)$ and $N_G[v] = N_G(v) \cup \{v\}$ denote its open and closed neighborhoods. A subset $D \subseteq V(G)$ is a \emph{dominating set} if $N_G[v] \cap D \neq \emptyset$ for every $v \in V(G)$. Following Cyman~\cite{Cyman2007} and Kazemnejad, Pahlavsay, Palezzato, and Torielli~\cite{KPPT2022}, a dominating set $D \subseteq V(G)$ is an \emph{outer-connected dominating set} of $G$ if the induced subgraph $G - D = G[V(G) \setminus D]$ is connected. The \emph{outer-connected domination number} $\gocd(G)$ is the minimum cardinality of an outer-connected dominating set of $G$. (As noted below, all exact values proved here coincide regardless of whether the empty graph $G - V(G)$ is permitted as connected.)
+
+The \emph{middle graph} $M(G)$ of $G$, introduced by Hamada and Yoshimura~\cite{HY1976} (Definition~1.3 of~\cite{KPPT2022}), has vertex set $V(M(G)) = V(G) \cup E(G)$, where two distinct vertices $x, y \in V(M(G))$ are adjacent if and only if either:
+\begin{enumerate}
+\item $x, y \in E(G)$ and $x, y$ share an endpoint in $G$, or
+\item one of $x, y$ lies in $V(G)$, the other lies in $E(G)$, and they are incident in $G$.
+\end{enumerate}
+
+In~\cite{KPPT2022}, Kazemnejad et al.\ proved that $\gocd(T) < \gocd(M(T))$ for every tree $T$ of order $n \ge 2$ (Corollary~4.5) and verified the same strict inequality for complete graphs $K_n$, wheels $W_n$, fans $F_n$, complete bipartite graphs $K_{n_1,n_2}$, and cycles $C_n$. Based on these results, they posed the following conjecture (Conjecture~7.1 of~\cite{KPPT2022}):
+
+\medskip
+\noindent\textbf{Conjecture 7.1 (\cite{KPPT2022}).} \emph{Let $G$ be a graph of order $n \ge 2$. Then $\gocd(G) < \gocd(M(G))$.}
+\medskip
+
+Our main result disproves Conjecture~7.1 completely, showing that not only does equality $\gocd(G) = \gocd(M(G))$ occur (already on $8$ vertices), but $\gocd(G) - \gocd(M(G))$ can be arbitrarily large even for connected planar outerplanar chordal cactus graphs.
+
+\section{The Cactus Family $H(s)$ and Exact Values}
+
+\begin{definition}\label{def:Hs}
+For each integer $s \ge 1$, define the graph $H(s)$ on $n = 4s + 3$ vertices as follows:
+\begin{itemize}
+\item Vertex set $V(H(s)) = \{u, v, w\} \cup \{a_i, b_i : 0 \le i < s\} \cup \{c_i, d_i : 0 \le i < s\}$.
+\item Edge set $E(H(s))$ consisting of the two bridge edges $uw, vw$, the $s$ pendant triangles $\{u, a_i, b_i\}$ ($0 \le i < s$) at hub $u$, and the $s$ pendant triangles $\{v, c_i, d_i\}$ ($0 \le i < s$) at hub $v$.
+\end{itemize}
+Thus $H(s)$ is a connected, simple, planar, outerplanar, chordal cactus graph of order $n = 4s + 3$ and size $m = 6s + 2$. Its middle graph $M(H(s))$ has order $n + m = 10s + 5$.
+\end{definition}
+
+\begin{theorem}\label{thm:H}
+For every integer $s \ge 1$, $\gocd(H(s)) = 3s + 1$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Upper bound.} Let
+\[
+D^* = \{u\} \cup \{a_i, b_i : 0 \le i < s\} \cup \{c_i : 0 \le i < s\}.
+\]
+Clearly $|D^*| = 1 + 2s + s = 3s + 1$. Every vertex outside $D^*$ is dominated: $w$ is adjacent to $u \in D^*$, $v$ is adjacent to $c_0 \in D^*$ (since $s \ge 1$), and each $d_i$ is adjacent to $c_i \in D^*$. Moreover, $V(H(s)) \setminus D^* = \{v, w\} \cup \{d_i : 0 \le i < s\}$ induces a star $K_{1, s+1}$ centered at $v$, which is connected and nonempty. Thus $\gocd(H(s)) \le 3s + 1$.
+
+\textbf{Lower bound.} Let $D \subseteq V(H(s))$ be any outer-connected dominating set of $H(s)$. (If $D = V(H(s))$, then $|D| = 4s + 3 > 3s + 1$, so the argument applies under both connectedness conventions.) We consider four cases according to $D \cap \{u, v\}$.
+
+\emph{Case 1: $u \notin D$ and $v \notin D$.} Since $H(s) - D$ is connected and contains both $u$ and $v$, it contains a $u$--$v$ path. Every $u$--$v$ path in $H(s)$ passes through the cut-vertex $w$, so $w \notin D$. Since $N_{H(s)}(w) = \{u, v\}$ is disjoint from $D$, $w$ is not dominated by $D$, a contradiction.
+
+\emph{Case 2: $u \in D$ and $v \notin D$.} Every path in $H(s)$ from $\{a_i, b_i\}$ to $v$ passes through $u \in D$. Because $H(s) - D$ is connected and contains $v$, we must have $\{a_i, b_i\} \subseteq D$ for every $0 \le i < s$ (contributing $2s$ vertices). For each $0 \le i < s$, domination of $c_i$ requires $N_{H(s)}[c_i] \cap D = \{v, c_i, d_i\} \cap D \neq \emptyset$; since $v \notin D$, we have $|D \cap \{c_i, d_i\}| \ge 1$ (contributing at least $s$ vertices). Including $u \in D$, these pairwise disjoint subsets give $|D| \ge 1 + 2s + s = 3s + 1$.
+
+\emph{Case 3: $u \notin D$ and $v \in D$.} By symmetry with Case~2, $v \in D$, $\{c_i, d_i\} \subseteq D$ for all $i$, and $|D \cap \{a_i, b_i\}| \ge 1$ for all $i$, yielding $|D| \ge 3s + 1$.
+
+\emph{Case 4: $u \in D$ and $v \in D$.} The connected components of $H(s) - \{u, v\}$ are $\{w\}$ and the $2s$ edges $\{a_i, b_i\}$ and $\{c_i, d_i\}$, each of cardinality at most $2$. Since $H(s) - D$ is connected, $|V(H(s)) \setminus D| \le 2$, so $|D| \ge (4s + 3) - 2 = 4s + 1 \ge 3s + 1$.
+\end{proof}
+
+\begin{theorem}\label{thm:MH}
+For every integer $s \ge 1$, $\gocd(M(H(s))) = 2s + 3$.
+\end{theorem}
+
+\begin{proof}
+Write $e_{xy} \in E(H(s)) \subset V(M(H(s)))$ for the edge-vertex corresponding to $xy \in E(H(s))$.
+
+\textbf{Upper bound.} Let
+\[
+D_M^* = \{u, v, w\} \cup \{e_{a_i b_i} : 0 \le i < s\} \cup \{e_{c_i d_i} : 0 \le i < s\}.
+\]
+Then $|D_M^*| = 2s + 3$. Every vertex of $M(H(s))$ is dominated by $D_M^*$: $u, v, w \in D_M^*$ dominate themselves and $e_{uw}, e_{vw}$, while each $e_{a_i b_i} \in D_M^*$ dominates $\{a_i, b_i, e_{ua_i}, e_{ub_i}, e_{a_i b_i}\}$ and each $e_{c_i d_i} \in D_M^*$ dominates $\{c_i, d_i, e_{vc_i}, e_{vd_i}, e_{c_i d_i}\}$.
+
+To see that $M(H(s)) - D_M^*$ is connected, observe that $e_{uw}$ and $e_{vw}$ remain outside $D_M^*$ and are adjacent in $M(H(s))$ because they share the endpoint $w$ in $H(s)$ (even though $w \in D_M^*$!). Every remaining edge-vertex $e_{ua_i}, e_{ub_i}$ is adjacent to $e_{uw}$ (sharing $u$), and $a_i, b_i$ are adjacent to $e_{ua_i}, e_{ub_i}$, respectively. Symmetrically, every $e_{vc_i}, e_{vd_i}$ is adjacent to $e_{vw}$ (sharing $v$), and $c_i, d_i$ are adjacent to $e_{vc_i}, e_{vd_i}$. Hence $M(H(s)) - D_M^*$ is connected and nonempty, giving $\gocd(M(H(s))) \le 2s + 3$.
+
+\textbf{Lower bound.} Let $D \subseteq V(M(H(s)))$ be any outer-connected dominating set of $M(H(s))$. Partition $V(M(H(s)))$ into the left block $L_M = \{u\} \cup \bigcup_{i=0}^{s-1} A_i$ (size $5s + 1$), the bridge $\{e_{uw}, w, e_{vw}\}$, and the right block $R_M = \{v\} \cup \bigcup_{i=0}^{s-1} B_i$ (size $5s + 1$), where
+\[
+A_i = \{a_i, b_i, e_{ua_i}, e_{ub_i}, e_{a_i b_i}\}, \qquad B_i = \{c_i, d_i, e_{vc_i}, e_{vd_i}, e_{c_i d_i}\}.
+\]
+Note that $e_{uw}$ separates $L_M$ from $\{w, e_{vw}\} \cup R_M$ in $M(H(s))$, and $e_{vw}$ separates $R_M$ from $L_M \cup \{e_{uw}, w\}$.
+
+If $e_{uw} \in D$, then since $M(H(s)) - D$ is connected, either $L_M \subseteq D$ or $R_M \subseteq D$, so $|D| \ge 5s + 1 \ge 2s + 3$ (for $s \ge 1$). Similarly, if $e_{vw} \in D$, then $|D| \ge 5s + 1 \ge 2s + 3$.
+
+Assume therefore that $e_{uw} \notin D$ and $e_{vw} \notin D$. Since $N_{M(H(s))}[w] = \{w, e_{uw}, e_{vw}\}$, domination of $w$ forces $w \in D$. For each $0 \le i < s$, domination of $a_i$ (whose closed neighborhood is $\{a_i, e_{ua_i}, e_{a_i b_i}\} \subseteq A_i$) gives $|D \cap A_i| \ge 1$. Moreover, if $e_{ua_i} \in D$, it does not lie in $N_{M(H(s))}[b_i] = \{b_i, e_{ub_i}, e_{a_i b_i}\}$, so domination of $b_i$ forces a second element of $A_i$ into $D$, giving $|D \cap A_i| \ge 2$; symmetrically, $e_{ub_i} \in D$ forces $|D \cap A_i| \ge 2$. Since $N_{M(H(s))}[u] = \{u, e_{uw}\} \cup \{e_{ua_i}, e_{ub_i} : 0 \le i < s\}$ and $e_{uw} \notin D$, domination of $u$ requires either $u \in D$ or some $e_{ua_i} \in D$ or $e_{ub_i} \in D$. In either case,
+\[
+|D \cap L_M| = |D \cap \{u\}| + \sum_{i=0}^{s-1} |D \cap A_i| \ge s + 1.
+\]
+By symmetry, $|D \cap R_M| \ge s + 1$. Since $L_M$, $\{w\}$, and $R_M$ are pairwise disjoint,
+\[
+|D| \ge |D \cap L_M| + |D \cap \{w\}| + |D \cap R_M| \ge (s + 1) + 1 + (s + 1) = 2s + 3. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Disproof of Conjecture~7.1]\label{cor:disproof}
+Conjecture~7.1 of Kazemnejad et al.~\cite{KPPT2022} is false:
+\begin{enumerate}
+\item For $s = 2$ ($n = 11$), $\gocd(H(2)) = 7 = \gocd(M(H(2)))$.
+\item For every integer $s \ge 3$ ($n = 4s + 3 \ge 15$),
+\[
+\gocd(H(s)) = 3s + 1 > 2s + 3 = \gocd(M(H(s))),
+\]
+with unbounded gap $\gocd(H(s)) - \gocd(M(H(s))) = s - 2 \to +\infty$ and $\lim_{s \to \infty} \gocd(H(s)) / \gocd(M(H(s))) = 3/2$.
+\end{enumerate}
+\end{corollary}
+
+\section{A Compact $8$-Vertex Counterexample $G(1,2)$}
+
+To show that Conjecture~7.1 fails already at small order, let $G(1,2)$ be the connected $8$-vertex, $11$-edge graph on $\{u, v, w_1, w_2, a, b, c, d\}$ formed by adding the edge $uv$, two common neighbors $w_1, w_2$ of $u$ and $v$, a pendant triangle $\{u, a, b\}$ at $u$, and a pendant triangle $\{v, c, d\}$ at $v$.
+
+\begin{proposition}\label{prop:G8}
+$\gocd(G(1,2)) = 4 = \gocd(M(G(1,2)))$.
+\end{proposition}
+
+\begin{proof}
+In $G(1,2)$, the set $D = \{w_1, w_2, a, c\}$ of size $4$ is dominating and $G(1,2) - D = \{u, v, b, d\}$ induces the path $b - u - v - d$, so $\gocd(G(1,2)) \le 4$. Conversely, for any outer-connected dominating set $D$: if $u, v \notin D$, then $w_1, w_2 \in D$ and $|D \cap \{a, b\}| \ge 1$, $|D \cap \{c, d\}| \ge 1$, giving $|D| \ge 4$; if $u \in D$ and $v \notin D$ (or symmetrically $v \in D, u \notin D$), connectedness of $G(1,2) - D$ forces $a, b \in D$ and domination forces $|D \cap \{c, d\}| \ge 1$, giving $|D| \ge 4$; if $u, v \in D$, every component of $G(1,2) - \{u, v\}$ has size at most $2$, so $|D| \ge 8 - 2 = 6 \ge 4$.
+
+In $M(G(1,2))$ (order $19$), the perfect matching $D_M = \{e_{uw_1}, e_{vw_2}, e_{ab}, e_{cd}\}$ of size $4$ is a dominating set of $M(G(1,2))$ whose removal leaves $G(1,2) - D_M$ connected without isolated vertices, hence $M(G(1,2)) - D_M$ is connected. On the other hand, each vertex of $M(G(1,2))$ dominates at most $2$ of the $8$ original vertices of $G(1,2)$, so every dominating set of $M(G(1,2))$ has size at least $\lceil 8/2 \rceil = 4$. Thus $\gocd(M(G(1,2))) = 4$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Graph $G$ & Order $n$ & Size $m$ & $\gocd(G)$ & $\gocd(M(G))$ & $\gocd(G) - \gocd(M(G))$ \\
+\midrule
+$G(1,2)$ & $8$ & $11$ & $4$ & $4$ & $0$ \\
+$H(1)$ & $7$ & $8$ & $4$ & $5$ & $-1$ \\
+$H(2)$ & $11$ & $14$ & $7$ & $7$ & $0$ \\
+$H(3)$ & $15$ & $20$ & $10$ & $9$ & $+1$ \\
+$H(s)$ ($s \ge 3$) & $4s + 3$ & $6s + 2$ & $3s + 1$ & $2s + 3$ & $s - 2 \ge 1$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of exact outer-connected domination numbers for $G(1,2)$ and $H(s)$.}
+\end{table}
+
+\section{Formal Verification in Lean 4 and Independent Python Check}
+
+All results above have been completely formalized in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, zero \texttt{native\_decide}) in the package \texttt{MiddleOuterConnDomDisproof} ($6$ files, $2{,}643$ lines). A clean build (\texttt{lake clean \&\& lake build}) completes all $14/14$ jobs with $0$ errors and $0$ warnings. The main formally verified theorems in \texttt{MiddleOuterConnDomDisproof/Main.lean} are:
+\begin{itemize}
+\item \texttt{conjecture\_7\_1\_disproved\_unbounded\_gap}: Theorems~\ref{thm:H}--\ref{thm:MH} and Corollary~\ref{cor:disproof}(2) for all $s \ge 3$ under the standard nonempty-complement convention;
+\item \texttt{conjecture\_7\_1\_disproved\_unbounded\_gap\_allow\_empty}: the same result under the allow-empty convention;
+\item \texttt{conjecture\_7\_1\_disproved\_equality\_at\_s2}: $\gocd(H(2)) = 7 = \gocd(M(H(2)))$;
+\item \texttt{conjecture\_7\_1\_disproved\_order8}: Proposition~\ref{prop:G8} ($\gocd(G(1,2)) = 4 = \gocd(M(G(1,2)))$);
+\item \texttt{not\_conjecture\_7\_1} and \texttt{not\_weak\_conjecture\_7\_1}: explicit negations of $\gocd(G) < \gocd(M(G))$ and $\gocd(G) \le \gocd(M(G))$.
+\end{itemize}
+All six theorems depend exclusively on the standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}. An independent zero-dependency Python~3 script (\texttt{verify\_kazemnejad\_conjecture71.py}) additionally brute-force checks $H(1), H(2), H(3)$, $M(H(1))$, $G(1,2)$, and $M(G(1,2))$, and verifies the explicit witnesses for $H(s)$ ($1 \le s \le 20$) and $G(s,2)$ ($1 \le s \le 15$).
+
+\section*{Disclosure of AI Assistance and Literature Check}
+This proof, its Lean~4 formalization, and the verification script were developed with AI assistance and verified by the Lean~4.36.0 kernel and Python~3. Myeongjin Kang previously reported an eight-vertex equality counterexample (MathDB paper 2611.00041; \url{https://mathdb.com/p/355217/strict-middle-graph-increase-conjecture-for-outer-connected}) and related equality families. The contribution of this paper is the exact formula for the cactus family $H(s)$ and the unbounded strict reversal, not the first disproof of Conjecture~7.1. Priority of these strengthened results and their Lean formalization is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Cyman2007}
+J.~Cyman,
+\emph{The outer-connected domination number of a graph},
+Australasian Journal of Combinatorics \textbf{38} (2007), 35--46.
+
+\bibitem{HY1976}
+T.~Hamada and I.~Yoshimura,
+\emph{Traversability and connectivity of the middle graph of a graph},
+Discrete Mathematics \textbf{14} (1976), 247--255.
+
+\bibitem{KPPT2022}
+F.~Kazemnejad, B.~Pahlavsay, E.~Palezzato, and M.~Torielli,
+\emph{Connected and outer-connected domination number of middle graphs},
+\texttt{arXiv:2206.15439v1} [math.CO], June 20, 2022.
+\end{thebibliography}
+
+\end{document}

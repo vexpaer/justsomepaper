@@ -1,0 +1,6 @@
+import MiddleOuterConnDomDisproof
+
+#print axioms MiddleOuterConnDomDisproof.conjecture_7_1_disproved_unbounded_gap
+#print axioms MiddleOuterConnDomDisproof.conjecture_7_1_disproved_unbounded_gap_allow_empty
+#print axioms MiddleOuterConnDomDisproof.H_outerConnDom_exact
+#print axioms MiddleOuterConnDomDisproof.MH_outerConnDom_exact

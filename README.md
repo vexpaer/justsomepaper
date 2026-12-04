@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**100 research paper directories · 16 independent formalizations · 116 indexed projects**
+**102 research paper directories · 16 independent formalizations · 118 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 7 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 63 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 65 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 25 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 15 |
@@ -44,10 +44,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
-### Graph theory (35)
+### Graph theory (37)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Unbounded Roman domination gaps in generalized Blanuša snarks](papers/luiz-vieira-blanusa-roman-gap/) | Provisional original infinite-family strengthening: for odd i≥3 and k≥9, the independent Roman domination gap is at least floor((k−7)/2); the original conjecture was already disproved by trureturing. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/luiz-vieira-blanusa-roman-gap-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/luiz-vieira-blanusa-roman-gap-lean.yml) | 🐈 **P** |
+| [Exact outer-connected domination gaps for cactus graphs and their middle graphs](papers/kazemnejad-middle-domination-unbounded-gap/) | Provisional original strengthening of Conjecture 7.1: exact cactus-family values 3s+1 and 2s+3, with unbounded positive gap s−2; earlier counterexamples credited to Kang. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/kazemnejad-middle-domination-unbounded-gap-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/kazemnejad-middle-domination-unbounded-gap-lean.yml) | 🐈 **P** |
 | [Tanaka — linear arboricity of graph products](papers/tanaka-linear-arboricity-products/) | Provisional first proof only for the residual strong-product cases `Pₙ ⊠ T`, `n ≥ 4`, `Δ(T) ∈ {3,5,7}`; Problem 4.1 and the Cartesian/direct cases are prior or follow from established results. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/tanaka-linear-arboricity-products-v1.0.0) | [![Tanaka](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/tanaka-linear-arboricity-products-lean.yml?branch=main&label=Tanaka)](https://github.com/vexpaer/justsomepaper/actions/workflows/tanaka-linear-arboricity-products-lean.yml) | 🥚 Pending |
 | [Chau–Gosselin Conjecture 4.1.3 — circulant metric dimension](papers/chau-gosselin-circulant-metric-dimension/) | Provisional first proof for even $t\geq4$, $k\geq2$: $\dim C_{2tk+t+3}(1,\ldots,t)=t+2$; Lean covers even $t\geq2$, $k\geq1$. The $t=2$ case is prior. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/chau-gosselin-circulant-metric-dimension-v1.0.0) | [![Chau–Gosselin](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/chau-gosselin-circulant-metric-dimension-lean.yml?branch=main&label=Chau%E2%80%93Gosselin)](https://github.com/vexpaer/justsomepaper/actions/workflows/chau-gosselin-circulant-metric-dimension-lean.yml) | 🦌 **A** |
 | [Mozafari-Nia–Iradmusa Conjecture 4.4 — fractional-power incidence coloring](papers/mozafari-nia-iradmusa-conjecture-4-4/) | Provisional first proof for finite simple graphs with $\Delta\geq3$: $\chi_i(G^{m/(2m)})=m\Delta+1$ for $m\geq2$, with the stronger $(m\Delta+1,2)$ coloring; $m=1$ is prior work. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/mozafari-nia-iradmusa-conjecture-4-4-v1.0.0) | [![M–I 4.4](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mozafari-nia-iradmusa-conjecture-4-4-lean.yml?branch=main&label=M%E2%80%93I%204.4)](https://github.com/vexpaer/justsomepaper/actions/workflows/mozafari-nia-iradmusa-conjecture-4-4-lean.yml) | 🥚 Pending |

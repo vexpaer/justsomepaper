@@ -1,3 +1,5 @@
+import C1MidpointEnergy
+import C1Midpoint
 import C1UniformEnergyJet
 import C1QuarticNormalForm
 import C1CubicWindow
@@ -318,3 +320,29 @@ import C1Global
 #print axioms KiteDynamics.c1_truncated_lie_components
 #print axioms KiteDynamics.c1_quartic_formal_lie_jet_on_window
 #print axioms KiteDynamics.c1_energy_uniform_quartic
+
+#print axioms KiteDynamics.c1_eval_analytic
+#print axioms KiteDynamics.c1_polynomial_field_analytic
+#print axioms KiteDynamics.c1_cubic_field_zero
+#print axioms KiteDynamics.c1_cubic_field_fderiv_zero
+#print axioms KiteDynamics.c1_polynomial_field_infinitesimal
+#print axioms KiteDynamics.c1_midpoint_pullback_identity
+#print axioms KiteDynamics.c1_midpoint_endpoint_analytic
+#print axioms KiteDynamics.c1_midpoint_endpoint_deriv
+#print axioms KiteDynamics.c1_midpoint_endpoint_pullbacks
+#print axioms KiteDynamics.c1_midpoint_endpoint_local_inverse
+#print axioms KiteDynamics.c1_midpoint_analytic_symplectic
+
+#print axioms KiteDynamics.c1_degree_zero_eval
+#print axioms KiteDynamics.c1_quadratic_eval_matrix
+#print axioms KiteDynamics.c1_cubic_field_polar
+#print axioms KiteDynamics.c1_cubic_field_linearization
+#print axioms KiteDynamics.c1_cubic_field_add
+#print axioms KiteDynamics.c1_norm_power_order
+#print axioms KiteDynamics.c1_coord_order
+#print axioms KiteDynamics.c1_midpoint_uniform_third_order
+#print axioms KiteDynamics.c1_eval_homogeneous_order
+#print axioms KiteDynamics.c1_eval_homogeneous_difference
+#print axioms KiteDynamics.c1_energy_linear_component_zero
+#print axioms KiteDynamics.c1_energy_jet_replacement
+#print axioms KiteDynamics.c1_midpoint_energy_on_window

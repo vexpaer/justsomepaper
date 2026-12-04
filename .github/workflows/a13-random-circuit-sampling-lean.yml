@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Publish version if absent
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag=a13-random-circuit-sampling-v1.0.0

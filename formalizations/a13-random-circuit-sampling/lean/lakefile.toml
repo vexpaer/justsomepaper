@@ -1,0 +1,6 @@
+name = "A13_Random_Circuit_Sampling"
+version = "0.1.0"
+defaultTargets = ["A13_Random_Circuit_Sampling"]
+
+[[lean_lib]]
+name = "A13_Random_Circuit_Sampling"

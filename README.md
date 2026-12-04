@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**106 research paper directories · 19 independent formalizations · 125 indexed projects**
+**106 research paper directories · 20 independent formalizations · 126 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -14,7 +14,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 78 |
-| 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 27 |
+| 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 28 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 4 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
 
@@ -228,6 +228,7 @@ Previously established mathematical results with independently developed Lean 4 
 | [Bartier et al. Question 4.1 — deterministic zombies](formalizations/bartier-deterministic-zombies-pendant/) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bartier-deterministic-zombies-pendant-v1.0.0) | [![Bartier 4.1](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bartier-deterministic-zombies-pendant-lean.yml?branch=main&label=Bartier%204.1)](https://github.com/vexpaer/justsomepaper/actions/workflows/bartier-deterministic-zombies-pendant-lean.yml) | 🐇 **D** |
 | [A14 — Graph Isomorphism HSP](formalizations/a14-graph-isomorphism-hsp/) | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a14-graph-isomorphism-hsp-v1.0.0) | [![A14 HSP](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a14-graph-isomorphism-hsp-lean.yml?branch=main&label=A14%20HSP)](https://github.com/vexpaer/justsomepaper/actions/workflows/a14-graph-isomorphism-hsp-lean.yml) | 🐇 **D** |
 | [A12 — BosonSampling permanent algebra](formalizations/a12-bosonsampling-permanent/) | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a12-bosonsampling-permanent-v1.0.0) | [![A12 Permanent](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a12-bosonsampling-permanent-lean.yml?branch=main&label=A12%20Permanent)](https://github.com/vexpaer/justsomepaper/actions/workflows/a12-bosonsampling-permanent-lean.yml) | 🐇 **D** |
+| [A13 — Random Circuit Sampling algebraic formalization](formalizations/a13-random-circuit-sampling/) | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a13-random-circuit-sampling-v1.0.0) | [![A13 RCS](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a13-random-circuit-sampling-lean.yml?branch=main&label=A13%20RCS)](https://github.com/vexpaer/justsomepaper/actions/workflows/a13-random-circuit-sampling-lean.yml) | 🐇 **D** |
 | [A10 — QMA search-to-decision (scoped Lean formalization)](formalizations/a10-qma-search-to-decision/) | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a10-qma-search-to-decision-v1.0.0) | [![A10](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a10-qma-search-to-decision-lean.yml?branch=main&label=A10)](https://github.com/vexpaer/justsomepaper/actions/workflows/a10-qma-search-to-decision-lean.yml) | 🐕 **T** |
 | [A27 — Pseudorandom unitaries (scoped Lean formalization)](formalizations/a27-pseudorandom-unitaries/) | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a27-pseudorandom-unitaries-v1.0.0) | [![A27](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a27-pseudorandom-unitaries-lean.yml?branch=main&label=A27)](https://github.com/vexpaer/justsomepaper/actions/workflows/a27-pseudorandom-unitaries-lean.yml) | 🐕 **T** |
 

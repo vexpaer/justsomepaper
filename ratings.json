@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "123 projects have provisional six-component scores; 2 remain Pending in the registry. Counts cover 125 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open.",
+  "assessment_note": "124 projects have provisional six-component scores; 2 remain Pending in the registry. Counts cover 126 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. A13 is a D-grade provisional Lean-only integrated formalization; its mathematical claims are prior/elementary and official A13 remains open.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -16,7 +16,7 @@
     "E": 2,
     "A": 12,
     "P": 78,
-    "D": 27,
+    "D": 28,
     "T": 4,
     "Pending": 2
   },
@@ -3435,6 +3435,35 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional scope-based estimate from the supplied Lean 4.36.0 source, executed finite Python verifier and targeted literature/GitHub priority search. The arbitrary-ring Lean-priority claim is limited to the additional package; no independent Lean rebuild or global priority certification."
+    },
+    "formalizations/a13-random-circuit-sampling": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 35,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 7,
+        "importance": 7,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "basis": "Lean-only provisional first integrated A13-specific formalization of selected Cayley matrix identities, circuit polynomial-degree laws and LXEB collision algebra. Prior mathematical content receives no novelty credit; the forward-difference polynomial annihilation theorem already exists in Mathlib. Official A13 remains open.",
+      "total": 35,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://openquantumproblems.com/p/A13",
+        "https://arxiv.org/abs/1909.06210",
+        "https://arxiv.org/abs/1803.04402",
+        "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Algebra/Group/ForwardDiff.lean",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a13-random-circuit-sampling"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Provisional six-component estimate for the scoped A13-specific integrated formalization only; no mathematical novelty credit and no certification of global Lean precedence."
     }
   }
 }

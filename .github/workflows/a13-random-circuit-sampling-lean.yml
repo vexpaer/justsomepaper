@@ -1,0 +1,87 @@
+name: A13 Random Circuit Sampling — Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/a13-random-circuit-sampling/**'
+      - '.github/workflows/a13-random-circuit-sampling-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/a13-random-circuit-sampling/**'
+      - '.github/workflows/a13-random-circuit-sampling-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/a13-random-circuit-sampling/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' A13_Random_Circuit_Sampling.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          lake env lean A13_Random_Circuit_Sampling.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("lean-axioms.txt").read_text()
+          names = [
+              "cayley_dag_num", "cayley_num_mul_den", "cayley_transform_unitary",
+              "cayleyInvolutory_unitary", "circuitProd_poly_degree", "outputProb_poly_degree",
+              "fwdDiff_mul_id", "fwdDiff_of_hasPolyDeg", "collision_variance_identity",
+              "xeb_collision_lower_bound", "xeb_collision_eq_iff_uniform",
+              "cert_cayley_pauliX_t2", "cert_cayley_2layer_degree8", "cert_xeb_uniform_vs_peaked",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              pattern = (r"'A13RandomCircuitSampling\." + re.escape(name)
+                         + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)")
+              rows = re.findall(pattern, s)
+              assert len(rows) == 1, f"missing or duplicate axiom audit for {name}: {s}"
+              actual = {x.strip() for x in rows[0].split(",") if x.strip()}
+              assert actual <= allowed, f"unexpected axiom footprint for {name}: {actual}"
+          PY
+      - name: Python verification
+        working-directory: formalizations/a13-random-circuit-sampling
+        run: |
+          set -euo pipefail
+          python3 verify_A13_random_circuit_sampling.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a13-random-circuit-sampling-lean-axioms
+          path: formalizations/a13-random-circuit-sampling/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=a13-random-circuit-sampling-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=a13-random-circuit-sampling/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/a13-random-circuit-sampling"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "A13 Random Circuit Sampling Lean formalization v1.0.0" --notes "Lean-only scoped formalization. Mathematical statements are prior or elementary; Mathlib already formalizes polynomial forward-difference annihilation. The normalized RCS hardness problem A13 remains open. The polynomial path and two-layer certificate are cleared-denominator / unnormalized algebraic statements, not a full sampling-hardness proof. Lean build, axiom audit and Python checks passed in CI." --latest=false

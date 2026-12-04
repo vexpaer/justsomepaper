@@ -3,10 +3,12 @@
   var RAW = "https://raw.githubusercontent.com/vexpaer/justsomepaper/main";
   var API = "https://api.github.com/repos/vexpaer/justsomepaper/contents";
 
+  var rootPrefix = document.body.getAttribute("data-root") || ".";
+  var bodyPath = document.body.getAttribute("data-paper-path") || "";
   var params = new URLSearchParams(window.location.search);
-  var rawPath = (params.get("path") || "").replace(/^\/+/, "");
+  var rawPath = (bodyPath || params.get("path") || "").replace(/^\/+/, "");
   if (!rawPath) {
-    window.location.replace("index.html");
+    window.location.replace(rootPrefix + "/index.html");
     return;
   }
   var normPath = rawPath.endsWith("/") ? rawPath : rawPath + "/";
@@ -75,7 +77,6 @@
     });
   }
 
-  // Lightweight, resilient LaTeX -> HTML converter (keeps math verbatim for KaTeX)
   function extractBraceArg(str, startIdx) {
     var i = startIdx;
     while (i < str.length && /\s/.test(str[i])) i++;
@@ -103,10 +104,8 @@
   }
 
   function texToHtml(tex) {
-    // Strip comments (not \%)
     var cleaned = tex.replace(/(^|[^\\])%[^\n]*/g, "$1");
 
-    // Extract title/abstract from preamble or body
     var docTitle = "";
     var mTitle = cleaned.match(/\\title(?:\[[^\]]*\])?\s*/);
     if (mTitle) {
@@ -117,7 +116,6 @@
     var bodyMatch = cleaned.match(/\\begin\{document\}([\s\S]*?)\\end\{document\}/);
     var body = bodyMatch ? bodyMatch[1] : cleaned;
 
-    // Remove non-content commands
     body = body
       .replace(/\\maketitle/g, "")
       .replace(/\\tableofcontents/g, "")
@@ -130,7 +128,6 @@
       .replace(/\\medskip|\\bigskip|\\smallskip/g, "\n\n")
       .replace(/\\texorpdfstring\{([^}]*)\}\{[^}]*\}/g, "$1");
 
-    // Protect math blocks & inline math before HTML escaping
     var stash = [];
     function hold(m) {
       var idx = stash.length;
@@ -138,7 +135,6 @@
       return "@@MATH" + idx + "@@";
     }
 
-    // Protect display environments
     body = body.replace(
       /\\begin\{(equation\*?|align\*?|gather\*?|multline\*?|eqnarray\*?|flalign\*?)\}[\s\S]*?\\end\{\1\}/g,
       function (m) {
@@ -152,20 +148,16 @@
     body = body.replace(/\\\([\s\S]*?\\\)/g, hold);
     body = body.replace(/\$(?!\$)(?:\\.|[^$\\])+\$/g, hold);
 
-    // Protect verbatim/lstlisting
     body = body.replace(/\\begin\{(verbatim|lstlisting)\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{\1\}/g, function (_, _e, code) {
       return "\n\n" + hold("<pre><code>" + esc(code.trim()) + "</code></pre>") + "\n\n";
     });
 
-    // Escape HTML in remaining prose
     body = esc(body);
 
-    // Abstract
     body = body.replace(/\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}/g, function (_, inner) {
       return '\n\n<div class="article-abstract"><div class="article-abstract-label">Abstract</div><p>' + inner.trim() + "</p></div>\n\n";
     });
 
-    // Theorem-like environments
     var envLabels = {
       theorem: "Theorem", lemma: "Lemma", proposition: "Proposition",
       corollary: "Corollary", definition: "Definition", remark: "Remark",
@@ -179,19 +171,16 @@
       return '\n\n<div class="thm-block"><div class="thm-head">' + head + "</div><div>" + inner.trim() + "</div></div>\n\n";
     });
 
-    // Proofs
     body = body.replace(/\\begin\{proof\}(?:\[([^\]]*)\])?([\s\S]*?)\\end\{proof\}/g, function (_, opt, inner) {
       var head = opt ? opt + "." : "Proof.";
       return '\n\n<div class="proof-block"><p><em>' + head + "</em> " + inner.trim() + '</p><div class="proof-qed">□</div></div>\n\n';
     });
 
-    // Sections
     body = body.replace(/\\section\*?\{([^}]*)\}/g, "\n\n<h2>$1</h2>\n\n");
     body = body.replace(/\\subsection\*?\{([^}]*)\}/g, "\n\n<h3>$1</h3>\n\n");
     body = body.replace(/\\subsubsection\*?\{([^}]*)\}/g, "\n\n<h4>$1</h4>\n\n");
     body = body.replace(/\\paragraph\*?\{([^}]*)\}/g, "\n\n<p><strong>$1.</strong> ");
 
-    // Lists
     body = body.replace(/\\begin\{itemize\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{itemize\}/g, function (_, inner) {
       var items = inner.split(/\\item(?:\[[^\]]*\])?\s*/).filter(function (x) { return x.trim(); });
       return "\n\n<ul>" + items.map(function (it) { return "<li>" + it.trim() + "</li>"; }).join("") + "</ul>\n\n";
@@ -201,13 +190,11 @@
       return "\n\n<ol>" + items.map(function (it) { return "<li>" + it.trim() + "</li>"; }).join("") + "</ol>\n\n";
     });
 
-    // Bibliography
     body = body.replace(/\\begin\{thebibliography\}\{[^}]*\}([\s\S]*?)\\end\{thebibliography\}/g, function (_, inner) {
       var items = inner.split(/\\bibitem(?:\[[^\]]*\])?\{[^}]*\}\s*/).filter(function (x) { return x.trim(); });
       return "\n\n<h2>References</h2><ol>" + items.map(function (it) { return "<li>" + it.trim() + "</li>"; }).join("") + "</ol>\n\n";
     });
 
-    // Inline formatting
     body = body
       .replace(/\\textbf\{([^}]*)\}/g, "<strong>$1</strong>")
       .replace(/\\(?:emph|textit)\{([^}]*)\}/g, "<em>$1</em>")
@@ -226,7 +213,6 @@
       .replace(/\\%/g, "%")
       .replace(/\\_/g, "_");
 
-    // Wrap plain paragraphs
     var blocks = body.split(/\n{2,}/).map(function (blk) {
       var t = blk.trim();
       if (!t) return "";
@@ -234,12 +220,10 @@
       return "<p>" + t.replace(/\n/g, " ") + "</p>";
     }).join("\n");
 
-    // Restore stashed math & pre blocks
     blocks = blocks.replace(/@@MATH(\d+)@@/g, function (_, idx) { return stash[Number(idx)]; });
     return { title: docTitle, html: blocks };
   }
 
-  // Lightweight Markdown -> HTML converter for README.md
   function mdToHtml(md) {
     var stash = [];
     function hold(m) {
@@ -383,7 +367,7 @@
   }
 
   Promise.all([
-    fetch("manifest.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch(rootPrefix + "/manifest.json?v=3").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
     fetch(RAW + "/ratings.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
     fetch(RAW + "/ZENODO.md").then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
   ]).then(function (res) {
@@ -394,7 +378,6 @@
     var rating = ratings[key] || null;
     renderOwlCard(rating);
 
-    // Match Zenodo DOI if present
     var zenMatch = null;
     zenodoMd.split(/\r?\n/).forEach(function (ln) {
       if (ln.indexOf("(" + normPath + ")") !== -1 || ln.indexOf("(" + key + ")") !== -1) {

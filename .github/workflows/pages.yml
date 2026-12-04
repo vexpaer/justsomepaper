@@ -31,15 +31,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Generate paper file manifest
+      - name: Generate paper manifest and per-paper pages
         run: |
           python3 - << 'PYEOF'
-          import json, pathlib, re
+          import json, html, pathlib, re
 
           root = pathlib.Path(".")
+          docs = root / "docs"
           manifest = {}
+          used_slugs = set()
 
-          def pick_best(paths, ext):
+          def pick_best(paths):
               if not paths:
                   return ""
               def score(p):
@@ -53,8 +55,27 @@ jobs:
                   if len(p.parts) == 3:
                       s += 4
                   return (s, p.stat().st_size)
-              best = max(paths, key=score)
-              return best.as_posix()
+              return max(paths, key=score).as_posix()
+
+          template = (docs / "paper.html").read_text(encoding="utf-8")
+
+          def make_subpage(slug, rel_path):
+              page_html = template
+              page_html = page_html.replace('href="logo.svg?v=2"', 'href="../logo.svg?v=3"')
+              page_html = page_html.replace('href="logo.svg"', 'href="../logo.svg?v=3"')
+              page_html = page_html.replace('src="logo.svg?v=2"', 'src="../logo.svg?v=3"')
+              page_html = page_html.replace('src="logo.svg"', 'src="../logo.svg?v=3"')
+              page_html = page_html.replace('href="tokens.css?v=2"', 'href="../tokens.css?v=3"')
+              page_html = page_html.replace('href="styles.css?v=2"', 'href="../styles.css?v=3"')
+              page_html = page_html.replace('src="paper.js?v=2"', 'src="../paper.js?v=3"')
+              page_html = page_html.replace('href="index.html', 'href="../index.html')
+              page_html = page_html.replace(
+                  '<body>',
+                  f'<body data-paper-path="{html.escape(rel_path, quote=True)}" data-root="..">'
+              )
+              out_dir = docs / slug
+              out_dir.mkdir(parents=True, exist_ok=True)
+              (out_dir / "index.html").write_text(page_html, encoding="utf-8")
 
           for base_name in ("papers", "formalizations"):
               base = root / base_name
@@ -64,20 +85,27 @@ jobs:
                   if not proj.is_dir():
                       continue
                   key = f"{base_name}/{proj.name}"
+                  slug = proj.name
+                  if slug in used_slugs:
+                      slug = f"{base_name[:-1]}-{proj.name}"
+                  used_slugs.add(slug)
+
                   tex_files = [p for p in proj.rglob("*.tex") if ".lake" not in p.parts and "build" not in p.parts]
                   pdf_files = [p for p in proj.rglob("*.pdf") if ".lake" not in p.parts and "build" not in p.parts]
                   readme = proj / "README.md"
                   manifest[key] = {
-                      "tex": pick_best(tex_files, ".tex"),
-                      "pdf": pick_best(pdf_files, ".pdf"),
+                      "slug": slug,
+                      "tex": pick_best(tex_files),
+                      "pdf": pick_best(pdf_files),
                       "readme": readme.as_posix() if readme.exists() else "",
                   }
+                  make_subpage(slug, key + "/")
 
-          pathlib.Path("docs/manifest.json").write_text(
+          (docs / "manifest.json").write_text(
               json.dumps(manifest, ensure_ascii=False, separators=(",", ":")),
               encoding="utf-8",
           )
-          print(f"Generated docs/manifest.json with {len(manifest)} projects")
+          print(f"Generated docs/manifest.json and {len(manifest)} static per-paper pages")
           PYEOF
       - name: Setup Pages
         uses: actions/configure-pages@v5

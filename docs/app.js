@@ -1,6 +1,7 @@
 (function () {
   var REPO = "https://github.com/vexpaer/justsomepaper";
   var RAW = "https://raw.githubusercontent.com/vexpaer/justsomepaper/main";
+  var MANIFEST = {};
 
   var OWL_META = [
     { grade: "O", range: "90–100", story: "Dumbledore's phoenix — from the ashes, a little impossible magic." },
@@ -52,6 +53,14 @@
   ];
 
   function readerHref(relPath) {
+    var key = relPath.replace(/\/$/, "");
+    if (MANIFEST[key] && MANIFEST[key].slug) {
+      return "./" + encodeURIComponent(MANIFEST[key].slug) + "/";
+    }
+    var parts = key.split("/");
+    if (parts.length === 2 && (parts[0] === "papers" || parts[0] === "formalizations")) {
+      return "./" + encodeURIComponent(parts[1]) + "/";
+    }
     return "paper.html?path=" + encodeURIComponent(relPath);
   }
 
@@ -686,16 +695,18 @@
   }
 
   Promise.all([
+    fetch("manifest.json?v=3").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
     fetch(RAW + "/README.md").then(function (r) { return r.text(); }),
     fetch(RAW + "/ZENODO.md").then(function (r) { return r.text(); }),
     fetch(RAW + "/formalizations/README.md").then(function (r) { return r.text(); }),
     fetch(RAW + "/ratings.json").then(function (r) { return r.json(); }).catch(function () { return { projects: {} }; })
   ])
     .then(function (res) {
-      var zen = parseZenodo(res[1]);
-      var scopes = parseFormalizationScopes(res[2]);
-      var ratingsProjects = (res[3] && res[3].projects) ? res[3].projects : {};
-      var items = parseReadme(res[0], zen.map, scopes, ratingsProjects);
+      MANIFEST = res[0] || {};
+      var zen = parseZenodo(res[2]);
+      var scopes = parseFormalizationScopes(res[3]);
+      var ratingsProjects = (res[4] && res[4].projects) ? res[4].projects : {};
+      var items = parseReadme(res[1], zen.map, scopes, ratingsProjects);
       renderAll(items, zen.list);
     })
     .catch(function () {

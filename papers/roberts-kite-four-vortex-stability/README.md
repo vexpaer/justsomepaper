@@ -74,6 +74,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1Homological.lean](lean/C1Homological.lean) proves that the cubic homological operator uses the actual Fréchet derivative and switches horizontal parity. Any cubic solution can be replaced by its odd part. [C1CubicMatrix.lean](lean/C1CubicMatrix.lean) formally counts ten monomials on each side, checks the coefficient matrix entry rule, and proves equivalence between solving its ten equations and solving the full cubic equation. This does not yet prove matrix invertibility, a quartic twist sign, or nonlinear stability.
 
+[C1CubicDet.lean](lean/C1CubicDet.lean) verifies the determinant of the exact coefficient matrix by sparse Laplace expansion. For linearization blocks `[0,B;C,0]`, it is `9 det(B)^3 (25 det(BC) - 4 trace(BC)^2)` in the specified order. The checked strict margins give a unique odd cubic generator along the entire certified bounded chart, including the repeated-imaginary Hamiltonian–Hopf point ([C1CubicWindow.lean](lean/C1CubicWindow.lean)). This solves the cubic polynomial equation, not yet the analytic canonical change, the quartic stability criterion, or the full classification.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

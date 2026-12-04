@@ -1,3 +1,4 @@
+import C1CubicWindow
 import C1CubicMatrix
 import C1Poisson
 import C1QuarticJet
@@ -287,3 +288,12 @@ import C1Global
 #print axioms KiteDynamics.c1_cubic_solvable_iff
 #print axioms KiteDynamics.c1_reflection_subst_eval
 #print axioms KiteDynamics.c1_reflection_subst_coeff
+#print axioms KiteDynamics.c1_cubic_block_det
+#print axioms KiteDynamics.c1_cubic_block_entry
+#print axioms KiteDynamics.c1_physical_off_diagonal
+#print axioms KiteDynamics.c1_physical_cubic_det_nonzero
+#print axioms KiteDynamics.c1_cubic_generator_exists
+#print axioms KiteDynamics.c1_cubic_generator_unique
+#print axioms KiteDynamics.c1_cubic_generator_on_window
+#print axioms KiteDynamics.c1_cubic_generator_at_hopf
+#print axioms KiteDynamics.c1_cubic_generator_unique_on_window

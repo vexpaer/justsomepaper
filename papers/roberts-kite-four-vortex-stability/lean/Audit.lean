@@ -1,3 +1,4 @@
+import C1HopfTurningRoots
 import C1HopfInvariantSpan
 import C1HopfAnalyticNormalForm
 import C1HopfEnergyBarrier
@@ -529,3 +530,9 @@ import C1Global
 
 #print axioms KiteDynamics.c1_hopf_real_quartic_invariant_span
 #print axioms KiteDynamics.c1_hopf_resonant_standard_quartic
+#print axioms KiteDynamics.c1_hopf_turning_roots
+#print axioms KiteDynamics.c1_hopf_turning_factor
+#print axioms KiteDynamics.c1_hopf_turning_scaled
+#print axioms KiteDynamics.c1_hopf_turning_signed_factor
+#print axioms KiteDynamics.c1_hopf_turning_regular_part
+#print axioms KiteDynamics.c1_hopf_turning_simple

@@ -27,7 +27,9 @@ This register preserves the repository's recorded priority assessments and attri
 - [MO 495690 — Frobenius embedding obstruction](papers/mo495690-frobenius-embedding/PRIORITY.md): provisional first disproof of the current Hall-π-restricted Question 1; the pre-edit q=7, C6 comments are excluded. Lean priority is provisional for the core automorphism-rigidity obstruction, not the full embedding reduction.
 
 
-- [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/PRIORITY.md): provisional first mathematical proof of strict negativity for a positive-measure set of admissible poles, generalized to all $d\\geq2$; the supplied Lean package is not an end-to-end formalization and receives no Lean-priority credit.\n\n### OEIS conjectures
+- [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/PRIORITY.md): provisional first mathematical proof of strict negativity for a positive-measure set of admissible poles, generalized to all $d\geq2$; the supplied Lean package is not an end-to-end formalization and receives no Lean-priority credit.
+
+### OEIS conjectures
 
 | Paper | Recorded priority and prior work |
 | --- | --- |

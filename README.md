@@ -197,7 +197,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
-| [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/) | Provisional first proof of strict negativity for a conformal boundary integral on every closed orientable separating hypersurface in $\\mathbb S^d$, $d\\geq2$; no minimality assumption | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo327448-conformal-integral-s3-v1.0.0) | [Python + PDF CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo327448-conformal-integral-s3.yml); no end-to-end Lean formalization | 🐈 **P** |
+| [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/) | Provisional first proof of strict negativity for a conformal boundary integral on every closed orientable separating hypersurface in $\mathbb S^d$, $d\geq2$; no minimality assumption | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo327448-conformal-integral-s3-v1.0.0) | [Python + PDF CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo327448-conformal-integral-s3.yml); no end-to-end Lean formalization | 🐈 **P** |
 
 ### Analysis and inequalities (3)
 

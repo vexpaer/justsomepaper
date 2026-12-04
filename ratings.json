@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "122 projects have provisional six-component scores; 2 remain Pending in the registry. Counts are registry-derived; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem.",
+  "assessment_note": "123 projects have provisional six-component scores; 2 remain Pending in the registry. Counts cover 125 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -17,7 +17,7 @@
     "A": 12,
     "P": 78,
     "D": 27,
-    "T": 3,
+    "T": 4,
     "Pending": 2
   },
   "projects": {
@@ -3406,6 +3406,35 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional six-component estimate for the supplied complete classification and its Lean formalization; mathematical and Lean priority remain provisional pending external confirmation and peer review."
+    },
+    "formalizations/a27-pseudorandom-unitaries": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 20,
+      "dimensions": {
+        "difficulty": 5,
+        "originality": 6,
+        "importance": 3,
+        "reach": 4,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Lean-only provisional first formalization of the arbitrary-StarCRing finite-ensemble composition, frame-potential diagonal/cardinality bound and permutation-phase matrix package. The Pauli 1-design identity and finite-group twirl already have Lean prior art; the mathematical results are standard. A27 remains open and the manuscript's circuit-count application needs correction.",
+      "total": 20,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://openquantumproblems.com/p/A27",
+        "https://github.com/QudeLeap/Lean-QuantumAlg/blob/61a6ce5b3818d4c23c1e928d4869f0c6692f0a8b/QuantumAlg/Analysis/Haar.lean",
+        "https://harris-junseo-lee.github.io/assets/pdf/QLCT/QLCT_Lec2.pdf#page=33",
+        "https://papers.nips.cc/paper_files/paper/2024/file/577cd5863ec73be4e6871340be0936ae-Paper-Conference.pdf#page=4",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a27-pseudorandom-unitaries"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional scope-based estimate from the supplied Lean 4.36.0 source, executed finite Python verifier and targeted literature/GitHub priority search. The arbitrary-ring Lean-priority claim is limited to the additional package; no independent Lean rebuild or global priority certification."
     }
   }
 }

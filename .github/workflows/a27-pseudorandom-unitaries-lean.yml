@@ -1,0 +1,97 @@
+name: A27 pseudorandom unitaries — Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/a27-pseudorandom-unitaries/**'
+      - '.github/workflows/a27-pseudorandom-unitaries-lean.yml'
+      - 'README.md'
+      - 'formalizations/README.md'
+      - 'PRIORITY.md'
+      - 'ratings.json'
+  pull_request:
+    paths:
+      - 'formalizations/a27-pseudorandom-unitaries/**'
+      - '.github/workflows/a27-pseudorandom-unitaries-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/a27-pseudorandom-unitaries/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' A27_Pseudorandom_Unitaries.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          lake env lean A27_Pseudorandom_Unitaries.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          output = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "trace_mul_comm", "unitary_mul", "trace_conj_unitary",
+              "hsInner_conj_unitary", "twirl1_trace", "twirl1_id",
+              "twirl1_ensMul", "pauli_twirl1_exact",
+              "framePotential_diag_lower_bound", "design_cardinality_lower_bound",
+              "permMat_unitary", "diagMat_unitary", "perm_diag_comm", "pf_unitary",
+              "cert_pauli_frame_potentials", "cert_clifford_H_S",
+              "cert_cardinality_bound_n4", "cert_PF_semidirect_3",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [line for line in output.splitlines()
+                       if name in line and ("depends on axioms:" in line
+                                            or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              actual = ({part.strip() for part in match.group(1).split(",") if part.strip()}
+                        if match else set())
+              if not match:
+                  assert "does not depend on any axioms" in line, line
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+          PY
+      - name: Independent Python verification
+        working-directory: formalizations/a27-pseudorandom-unitaries
+        run: python3 verify_A27_pseudorandom_unitaries.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a27-pseudorandom-unitaries-lean-axioms
+          path: formalizations/a27-pseudorandom-unitaries/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=a27-pseudorandom-unitaries-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=a27-pseudorandom-unitaries/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/a27-pseudorandom-unitaries"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "A27 scoped Lean formalization v1.0.0" --notes "Lean-only, scoped formalization; not a mathematical first and not an A27 solution. The Pauli 1-design twirl, exact-design frame-potential cardinality bound and monomial-matrix semidirect-product identity are prior mathematics. Provisional Lean priority is claimed only for the arbitrary-StarCRing finite-ensemble composition, frame-potential and permutation-phase package. The prior QudeLeap/Lean-QuantumAlg Pauli twirl formalization is credited. The manuscript's M <= G^m circuit-count corollary omits qubit-pair choices; the corrected elementary count is (G * binom(n,2))^m. No PRU indistinguishability theorem is proved."

@@ -1,0 +1,6 @@
+name = "A27_Pseudorandom_Unitaries"
+version = "0.1.0"
+defaultTargets = ["A27_Pseudorandom_Unitaries"]
+
+[[lean_lib]]
+name = "A27_Pseudorandom_Unitaries"

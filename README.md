@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**93 research paper directories · 14 independent formalizations · 107 indexed projects**
+**94 research paper directories · 14 independent formalizations · 108 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 61 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 24 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 12 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 13 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -164,6 +164,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [2D-GHSWME arbitrary-order hyperbolicity](papers/ghswme-global-hyperbolicity/) | Provisional first all-order proof for the intended rotationally invariant model: global hyperbolicity and strict hyperbolicity off the degenerate first-moment level | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/ghswme-global-hyperbolicity-v1.0.0) | [![2D-GHSWME](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ghswme-global-hyperbolicity.yml?branch=main&label=2D-GHSWME)](https://github.com/vexpaer/justsomepaper/actions/workflows/ghswme-global-hyperbolicity.yml) | 🦌 **A** |
 | [Roberts four-vortex symmetric kite stability (2018)](papers/roberts-kite-four-vortex-stability/) | Computer-assisted mathematical classification, including nonlinear stability throughout C1’s elliptic region and at its Hamiltonian–Hopf endpoint. Lean verifies the real ODE identities and kite balance equations. | [v0.2.1](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.2.1) | [![Roberts 2018](https://img.shields.io/badge/Scoped%20Lean%20audit-passed-brightgreen?label=Roberts%202018)](https://github.com/vexpaer/justsomepaper/actions/runs/47083324691) | 🦌 **A** |
+| [LMR 2011 — aligned two-ring instability](papers/lmr2011-aligned-two-rings-instability/) | Provisional first analytic proof candidate for the two Section 7 instability conjectures: same-sign rings unstable for n ≥ 2; opposite-sign aligned rings unstable for n ≥ 7. Lean verifies algebraic mode criteria; identification with the full 4n-vortex linearization remains unformalized. | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/lmr2011-aligned-two-rings-instability-v0.1.0) | [![LMR 2011](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/lmr2011-aligned-two-rings-instability-lean.yml?branch=main&label=LMR%202011)](https://github.com/vexpaer/justsomepaper/actions/workflows/lmr2011-aligned-two-rings-instability-lean.yml) | 🥚 Pending |
 | [Barry–Hall–Wayne weighted vortex instability (2012)](papers/barry-hall-wayne-vortex-instability/) | Scoped provisional original weighted trace-bound result; equal-weight sharp trace bound and no-local-maximum consequence have classical precedents. No claim of complete resolution of the original dynamics question. | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-hall-wayne-vortex-instability-v0.1.0) | [![BHW 2012](https://img.shields.io/badge/Scoped%20Lean%20audit-passed-brightgreen?label=BHW%202012)](https://github.com/vexpaer/justsomepaper/actions/runs/47039042334) | 🐇 **D** |
 | [Kim five-vortex stability conjecture](papers/kim-five-vortex-stability/) | Provisional first complete five-shape stability classification; exact spectral certificates for two nonclassical equilibria; general stability criteria and classical cases are prior work | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/kim-five-vortex-stability-v1.0.0) | [![Kim 5-Vortex](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/kim-five-vortex-stability-lean.yml?branch=main&label=Kim%205-Vortex)](https://github.com/vexpaer/justsomepaper/actions/workflows/kim-five-vortex-stability-lean.yml) | 🐈 **P** |
 | [Langton's ant on the 3 × n torus](papers/langton-torus-3xn/) | Exact minimal period and first all-white return `6n+4` for every `n ≥ 2`, under both turn conventions | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/langton-torus-3xn-v1.0.0) | [![Langton 3×n](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/langton-torus-3xn-lean.yml?branch=main&label=Langton%203%C3%97n)](https://github.com/vexpaer/justsomepaper/actions/workflows/langton-torus-3xn-lean.yml) | 🐈 **P** |

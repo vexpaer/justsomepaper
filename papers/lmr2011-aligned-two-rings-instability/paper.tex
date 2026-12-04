@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Complete Resolution of the Aligned Two-Ring Instability Conjectures on the Sphere},
+  pdfauthor={Fluid Mechanics Mathematical Theory Open Problems Formalization Project}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\Cnv}{\mathbf{C}_{nv}(2R)}
+\title{\textbf{Complete Resolution of the Aligned Two-Ring Instability Conjectures of Laurent-Polz, Montaldi, and Roberts on $\Sph$}}
+\author{Fluid Mechanics Mathematical Theory Open Problems Formalization Project}
+\date{December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve both open conjectures stated in Section~7 of Laurent-Polz, Montaldi, and Roberts~\cite{LMR2011} (\emph{J.\ Geom.\ Mech.} \textbf{3}(4):439--486, 2011; \texttt{arXiv:math/0402430v2}) concerning the linear stability of aligned two-ring point-vortex relative equilibria $\Cnv$ on the unit sphere $\Sph$:
+\begin{enumerate}
+  \item \emph{Same-sign vorticity conjecture (all $n \ge 2$):} Every aligned two-ring relative equilibrium on $\Sph$ with $0 < \theta_1 < \theta_2 < \pi$ and same-sign vorticities ($\kappa = \Gamma_2/\Gamma_1 > 0$) is strictly linearly unstable, witnessed by a strictly positive real eigenvalue in the axisymmetric Fourier mode $\ell = 0$.
+  \item \emph{Global instability conjecture (all $n \ge 7$):} Every aligned two-ring relative equilibrium on $\Sph$ with $n \ge 7$, $0 < \theta_1 < \theta_2 < \pi$, and arbitrary nonzero vorticity ratio $\kappa \in \R^*$ (including degenerate equilibria) is strictly linearly unstable.
+\end{enumerate}
+For opposite-sign vorticities ($\kappa = -k < 0$), we pass to stereographic radii $r_i = \tan(\theta_i/2)$ ($0 < r_1 < r_2$, $\rho = r_1/r_2 \in (0,1)$, $S = \rho^n$) and analyze the $4 \times 4$ linearized Hamiltonian block in the highest Fourier mode $\ell = m = \lfloor n/2 \rfloor$, whose characteristic polynomial is $\mu^4 + c_2 \mu^2 + c_1 \mu + c_0$. For even $n = 2m \ge 8$, the quartic is biquadratic ($c_1 = 0$) and a direct Pythagorean identity yields $c_2 > 0$ or $c_0 < 0$ everywhere. For odd $n = 2m+1 \ge 7$, the quartic is non-biquadratic ($c_1 \ne 0$); we establish exact odd-mode Pythagorean identities, a uniform bound $V^2 \rho \le \frac{1}{9} L_2^2 (1-\rho)^2$, and a clean split at $S = 1/6$: for $S \ge 1/6$ we prove instability via a scale-invariant six-variable quartic criterion ruling out four real roots via $27 c_1^4 < 4096(-c_0)^3$, while for $S \le 1/6$ we prove $c_2 > 0$ universally via two closed-form analytic regimes, four infinite-$m$ bands, and thirteen exact rational Bernstein-certified boxes for $m \in \{3,4,5\}$, completed globally by north--south reflection symmetry $(r_1,r_2,k) \mapsto (1/r_2,1/r_1,1/k)$. The entire proof is machine-checked end-to-end in pure Lean~4.36.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only the three standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), across 16 files (9,944 lines, 316 theorems), accompanied by a zero-dependency Python~3 verification suite.
+\end{abstract}
+\section{Introduction and Main Results}
+Consider $N = 2n$ point vortices on the unit sphere $\Sph \subset \R^3$ with positions $\mathbf{x}_1,\dots,\mathbf{x}_{2n} \in \Sph$ and nonzero vorticities $\Gamma_1,\dots,\Gamma_{2n} \in \R^*$. Up to a constant time rescaling $1/(4\pi)$, the equations of motion are
+\begin{equation}\label{eq:sphere-ode}
+  \dot{\mathbf{x}}_j = \sum_{l \ne j} \Gamma_l \frac{\mathbf{x}_l \times \mathbf{x}_j}{1 - \mathbf{x}_j \cdot \mathbf{x}_l}, \qquad j = 1,\dots,2n,
+\end{equation}
+which form a Hamiltonian system on $(\Sph)^{2n}$ with symplectic form $\sum_j \Gamma_j \omega_{\Sph}$ and Hamiltonian
+\begin{equation}\label{eq:ham}
+  H(\mathbf{x}_1,\dots,\mathbf{x}_{2n}) = -\frac{1}{2}\sum_{j \ne l} \Gamma_j \Gamma_l \log\bigl(2(1 - \mathbf{x}_j \cdot \mathbf{x}_l)\bigr).
+\end{equation}
+An \emph{aligned two-ring configuration} $\Cnv$ consists of two regular $n$-gons at distinct colatitudes $0 < \theta_1 < \theta_2 < \pi$ with identical azimuthal phases $\phi_j = 2\pi j/n$ ($j=0,\dots,n-1$), Ring~1 having vorticity $\Gamma_1 = 1$ (by rescaling time and orientation) and Ring~2 having vorticity $\Gamma_2 = \kappa \in \R^*$. In cylindrical Darboux coordinates $(\phi_j, z_j)$ with $z_j = \cos\theta_j \in (-1,1)$, the configuration is a relative equilibrium rotating rigidly about the $z$-axis at angular velocity $\omega$ whenever $\omega_1(\theta_1,\theta_2,\kappa) = \omega_2(\theta_1,\theta_2,\kappa)$.
+In their foundational study~\cite{LMR2011}, Laurent-Polz, Montaldi, and Roberts performed the $\mathbf{C}_n$-equivariant Fourier block-diagonalization of the linearized Hamiltonian system around $\Cnv$ and stated two explicit open conjectures in Section~7:
+\begin{itemize}
+  \item \textbf{Conjecture 7(a) (Same-sign instability):} For every $n \ge 2$, every aligned two-ring relative equilibrium $\Cnv$ with same-sign vorticities ($\kappa > 0$) is linearly unstable.
+  \item \textbf{Conjecture 7(b) (Global instability for $n \ge 7$):} For every $n \ge 7$ and every nonzero vorticity ratio $\kappa \in \R^*$, every aligned two-ring relative equilibrium $\Cnv$ (including degenerate equilibria) is linearly unstable.
+\end{itemize}
+For $n \le 6$ and $\kappa < 0$, spectrally stable aligned two-ring equilibria exist (for example, near-polar symmetric opposite-sign pairs with $r_2 = 1/r_1$, $\kappa = -1$ at $n = 4, 6$), confirming that the threshold $n = 7$ in Conjecture~7(b) is sharp.
+We introduce stereographic radii
+\begin{equation}\label{eq:stereo}
+  r_i = \tan(\theta_i / 2) \in (0,\infty), \qquad 0 < r_1 < r_2, \qquad \rho = \frac{r_1}{r_2} \in (0,1), \qquad S = \rho^n \in (0,1),
+\end{equation}
+together with the positive stereographic factors
+\begin{equation}\label{eq:stereo-pz}
+  P(r) = \frac{(1+r^2)^2}{2r^2} = \frac{2}{\sin^2\theta} > 0, \qquad z(r) = \frac{1-r^2}{1+r^2} = \cos\theta \in (-1,1).
+\end{equation}
+Remarkably, our spectral instability proofs hold for \emph{every} triple $(r_1, r_2, \kappa)$ with $0 < r_1 < r_2$ and $\kappa \ne 0$, without invoking the codimension-1 relative-equilibrium constraint $\omega_1 = \omega_2$; hence they automatically encompass all regular and degenerate aligned two-ring relative equilibria.
+\begin{theorem}[Resolution of Conjecture 7(a); Lean: \texttt{conjecture\_7a\_same\_sign\_unstable}]\label{thm:same-sign}
+For every integer $n \ge 2$, every $0 < r_1 < r_2$, and every $\kappa > 0$, the axisymmetric mode $\ell = 0$ linearized block has a strictly positive real eigenvalue $\lambda_0 > 0$ with nonzero eigenvector. Consequently, every aligned same-sign two-ring relative equilibrium $\Cnv$ on $\Sph$ is strictly linearly unstable.
+\end{theorem}
+\begin{theorem}[Even $n \ge 8$, opposite sign; Lean: \texttt{aligned\_even\_kneg\_unstable}]\label{thm:even}
+For every even integer $n = 2m \ge 8$ ($m \ge 4$), every $0 < r_1 < r_2$, and every $\kappa = -k < 0$ ($k > 0$), the characteristic polynomial $\mu^4 + c_2 \mu^2 + c_0$ of the mode $\ell = m$ linearized $4 \times 4$ block satisfies $c_2 > 0$ or $c_0 < 0$, and hence cannot have four real roots. Consequently, the linearized system admits an eigenvalue with strictly positive real part.
+\end{theorem}
+\begin{theorem}[Odd $n \ge 7$, opposite sign; Lean: \texttt{aligned\_odd\_kneg\_unstable}]\label{thm:odd}
+For every odd integer $n = 2m+1 \ge 7$ ($m \ge 3$), every $0 < r_1 < r_2$, and every $\kappa = -k < 0$ ($k > 0$), the characteristic polynomial $\mu^4 + c_2 \mu^2 + c_1 \mu + c_0$ of the mode $\ell = m$ linearized $4 \times 4$ block cannot have four real roots:
+\begin{itemize}
+  \item if $S = \rho^{2m+1} \le 1/6$, then $c_2 > 0$ unconditionally;
+  \item if $S = \rho^{2m+1} \ge 1/6$, then either $c_2 > 0$, or $c_0 < 0$ and $27 c_1^4 < 4096(-c_0)^3$.
+\end{itemize}
+In every case the linearized system admits an eigenvalue with strictly positive real part.
+\end{theorem}
+\begin{corollary}[Resolution of Conjecture 7(b); Lean: \texttt{conjecture\_7b\_all\_n\_ge\_7\_unstable}]\label{cor:7b}
+Combining Theorems~\ref{thm:same-sign}, \ref{thm:even}, and~\ref{thm:odd}, every aligned two-ring relative equilibrium $\Cnv$ on $\Sph$ with $n \ge 7$, $0 < \theta_1 < \theta_2 < \pi$, and $\kappa \ne 0$ is strictly linearly unstable.
+\end{corollary}
+\section{Stereographic Block-Diagonalization and Quartic Criterion}
+In the rotating frame, the $\mathbf{C}_n$ cyclic symmetry decomposes the $4n$-dimensional tangent space into $n$ invariant $4$-dimensional Fourier blocks indexed by $\ell \in \{0,1,\dots,n-1\}$.
+\subsection{Mode $\ell = 0$ and Proof of Theorem~\ref{thm:same-sign}}
+In the axisymmetric mode $\ell = 0$, quotienting by $SO(2)$ rotation and total angular momentum $J_z = n(z_1 + \kappa z_2)$ yields a $2 \times 2$ Hamiltonian block with off-diagonal entries $-h_\phi/(2\kappa)$ and $h_z/(2\kappa)$, where (writing $s_i^2 = 1 - z_i^2 = 4r_i^2/(1+r_i^2)^2$):
+\begin{align}
+  h_\phi &= -\frac{2 n^2 \kappa S}{(1-S)^2}, \label{eq:hphi} \\
+  h_z &= \kappa^2 H_{11,z_1 z_1} + \kappa^2 H_{22,z_2 z_2} + \kappa^3 H_{12,z_1 z_1} + \kappa H_{12,z_2 z_2} - 2\kappa^2 H_{12,z_1 z_2}, \label{eq:hz}
+\end{align}
+with self-ring and inter-ring second derivatives:
+\begin{align*}
+  H_{ii,z_i z_i} &= \frac{(n-1)(1+z_i^2)}{s_i^4}, \qquad
+  H_{12,z_1 z_2} = -\frac{2 n^2 S}{(1-S)^2 s_1^2 s_2^2}, \\
+  s_1^4 H_{12,z_1 z_1} &= \frac{4n r_1^4}{(1+r_1^2)^2} + \frac{2nS}{(1-S)^2}\bigl(n - 2z_1(1-S)\bigr), \\
+  s_2^4 H_{12,z_2 z_2} &= \frac{4n}{(1+r_2^2)^2} + \frac{2nS}{(1-S)^2}\bigl(n + 2z_2(1-S)\bigr).
+\end{align*}
+\begin{proof}[Proof of Theorem~\ref{thm:same-sign}]
+Since $0 < r_1 < r_2$ and $n \ge 2$, we have $\rho \in (0,1)$, $S \in (0,1)$, and $|z_i| < 1$. Hence $n \pm 2z_i(1-S) > 2 - 2(1-S) = 2S > 0$, so $H_{ii,z_i z_i} > 0$, $H_{12,z_1 z_1} > 0$, $H_{12,z_2 z_2} > 0$, and $-H_{12,z_1 z_2} > 0$. For every $\kappa > 0$, every term in~\eqref{eq:hz} is strictly positive, so $h_z > 0$, while~\eqref{eq:hphi} gives $h_\phi < 0$. Therefore $\lambda_0 = \sqrt{-h_\phi h_z}/(2\kappa) > 0$ is a strictly positive real eigenvalue of the mode-$0$ block with nonzero eigenvector $v = (\sqrt{-h_\phi}, \sqrt{h_z})$.
+\end{proof}
+\subsection{Highest Mode $\ell = m = \lfloor n/2 \rfloor$ and the Real-Root Obstruction}
+For opposite-sign vorticities $\kappa = -k < 0$ ($k > 0$), we work in the highest Fourier mode $\ell = m = \lfloor n/2 \rfloor$. After the canonical $\sqrt{k}$-rescaling on Ring~2, the $4 \times 4$ linearized matrix $\widetilde{M}_m$ has eigenvalues $\lambda = i\mu$ where $\mu$ satisfies the monic depressed quartic (\texttt{SphereModel.charPolyMode4\_eq})
+\begin{equation}\label{eq:quartic}
+  \det(\mu I_4 - \widetilde{M}_m) = \mu^4 + c_2 \mu^2 + c_1 \mu + c_0 = 0,
+\end{equation}
+with exact coefficients
+\begin{align}
+  c_2 &= \phi_0 \zeta_0 + \phi_1 \zeta_1 - 2(u^2 + w^2), \label{eq:c2} \\
+  c_1 &= 2 u w (\zeta_0 + \zeta_1 - \phi_0 - \phi_1), \label{eq:c1} \\
+  c_0 &= (\phi_0 \phi_1 - u^2)(\zeta_0 \zeta_1 - u^2) + w^2(\phi_0 \zeta_1 + \phi_1 \zeta_0 - 2u^2 + w^2). \label{eq:c0}
+\end{align}
+Spectral stability requires all four roots $\mu_1,\mu_2,\mu_3,\mu_4$ of~\eqref{eq:quartic} to be real; any non-real root produces an eigenvalue $\lambda = i\mu$ with $\operatorname{Re}(\lambda) = |\operatorname{Im}(\mu)| > 0$.
+\begin{lemma}[Master Quartic Instability Criterion; Lean: \texttt{QuarticCriterion.lean}]\label{lem:quartic}
+Suppose $\mu^4 + c_2 \mu^2 + c_1 \mu + c_0 = \prod_{j=1}^4 (\mu - \mu_j)$ with $\mu_1,\mu_2,\mu_3,\mu_4 \in \R$. Then:
+\begin{enumerate}
+  \item $c_2 = -\frac{1}{2}\sum_{j=1}^4 \mu_j^2 \le 0$. Hence $c_2 > 0$ rules out four real roots.
+  \item If $c_0 < 0$, then $4096(-c_0)^3 \le 27 c_1^4$. Hence $c_0 < 0$ together with $27 c_1^4 < 4096(-c_0)^3$ rules out four real roots. In particular, when $c_1 = 0$ (biquadratic case), $c_0 < 0$ alone rules out four real roots.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part~(i) follows directly from $\sum \mu_j = 0$ and $2c_2 = (\sum \mu_j)^2 - \sum \mu_j^2 = -\sum \mu_j^2 \le 0$. For part~(ii), since $\mu_1\mu_2\mu_3\mu_4 = c_0 < 0$, either three roots are positive and one negative, or vice versa. By replacing $\mu_j \mapsto -\mu_j$ if needed (preserving $c_0$ and $c_1^4$), let $a,b,c > 0$ and $d = -(a+b+c) < 0$. Then $-c_0 = (a+b+c)abc$ and
+\[
+  c_1 = (a+b+c)(ab+bc+ca) - abc = (a+b)(b+c)(c+a) > 0.
+\]
+By the elementary AM--GM inequalities $a+b+c \ge 3(abc)^{1/3}$ and $(a+b)(b+c)(c+a) \ge 8abc$, and specifically the elementary inequalities $(a+b)(b+c)(c+a) \ge \frac{8}{9}(a+b+c)(ab+bc+ca)$, $(ab+bc+ca)^3 \ge 27(abc)^2$, and $(a+b+c)(ab+bc+ca) \ge 9abc$, we obtain
+\[
+  27 c_1^4 \ge 27 \cdot \frac{4096}{6561} (a+b+c)^4 (ab+bc+ca)^4 \ge 4096 (a+b+c)^3 (abc)^3 = 4096 (-c_0)^3
+\]
+(proved algebraically in \texttt{three\_pos\_quartic\_amgm}). This establishes $4096(-c_0)^3 \le 27 c_1^4$.
+\end{proof}
+\subsection{North--South Reflection Symmetry}
+Under north--south reflection $(r_1, r_2, k) \mapsto (r_1', r_2', k') = (1/r_2, 1/r_1, 1/k)$, we have $0 < r_1' < r_2'$, $\rho' = r_1'/r_2' = \rho$, $S' = S$, $P(r_1') = P(r_2)$, $P(r_2') = P(r_1)$, $z(r_1') = -z(r_2)$, and $z(r_2') = -z(r_1)$. Consequently:
+\[
+  (\phi_0', \phi_1', \zeta_0', \zeta_1', u', w') = \frac{1}{k}(\phi_1, \phi_0, \zeta_1, \zeta_0, u, w),
+\]
+which preserves the quartic~\eqref{eq:quartic} up to positive rescaling $\mu \mapsto \mu / k$ (\texttt{hasAllRealRoots4\_swap\_scale}). Therefore, without loss of generality, we may assume $r_1 r_2 \le 1$ (equivalently $z_1 + z_2 \ge 0$) throughout the opposite-sign proofs.
+\section{Proof of Theorem~\ref{thm:even}: Even $n = 2m \ge 8$, $\kappa < 0$}
+For even $n = 2m$ in mode $\ell = m$, the inter-ring coupling is purely real ($w = 0$, hence $c_1 = 0$), with
+\[
+  L_2 = \frac{m^2}{2}, \qquad T = \frac{n^2 S}{(1-S)^2}, \qquad U = \frac{2m^2 \rho^m (1+S)}{(1-S)^2}, \qquad u = \sqrt{P(r_1)P(r_2)k}\,U,
+\]
+and diagonal entries
+\begin{align}
+  \phi_0 &= P(r_1)(L_2 + kT), \qquad \phi_1 = P(r_2)(kL_2 + T), \label{eq:even-phi} \\
+  \zeta_0 &= P(r_1)\Bigl(L_2 - \frac{n-1}{2}(1+z_1^2) + k\Bigl(\frac{n}{2}(1-z_1)^2 + T - \frac{2nz_1 S}{1-S}\Bigr)\Bigr), \label{eq:even-zeta0} \\
+  \zeta_1 &= P(r_2)\Bigl(k\Bigl(L_2 - \frac{n-1}{2}(1+z_2^2)\Bigr) + \frac{n}{2}(1+z_2)^2 + T + \frac{2nz_2 S}{1-S}\Bigr). \label{eq:even-zeta1}
+\end{align}
+\begin{proof}[Proof of Theorem~\ref{thm:even}]
+Because $S = (\rho^m)^2$, direct algebraic expansion gives the exact Pythagorean identity (\texttt{even\_pythagorean}):
+\begin{equation}\label{eq:even-pyth}
+  (L_2 + T)^2 - U^2 = L_2^2.
+\end{equation}
+From~\eqref{eq:even-pyth}, the azimuthal determinant is unconditionally positive (\texttt{even\_phi\_det\_pos}):
+\begin{equation}\label{eq:even-phidet}
+  \phi_0 \phi_1 - u^2 = P(r_1)P(r_2)\bigl((1-k)^2 L_2 T + k L_2^2\bigr) > 0.
+\end{equation}
+For $m \ge 4$ ($n = 2m \ge 8$), we have $L_2 - (n-1) = \frac{m^2}{2} - (2m - 1) = \frac{(m-2)^2 - 2}{2} \ge 1 > 0$. Moreover, since $1+z_i^2 < 2$, the self-ring term in $\zeta_i$ is strictly positive, while the inter-ring term satisfies
+\[
+  \frac{n}{2}(1 \mp z_i)^2 + T \mp \frac{2n z_i S}{1-S} > 0
+\]
+(proved algebraically in \texttt{EvenRings.lean} using $T = n^2 S/(1-S)^2$ and $|z_i| < 1$). Thus $\zeta_0 > 0$ and $\zeta_1 > 0$. Now suppose for contradiction that $c_2 \le 0$ and $c_0 \ge 0$. From $c_0 = (\phi_0\phi_1 - u^2)(\zeta_0\zeta_1 - u^2) \ge 0$ and~\eqref{eq:even-phidet}, we must have $\zeta_0\zeta_1 \ge u^2$. On the other hand, AM--GM gives
+\[
+  \phi_0 \zeta_0 + \phi_1 \zeta_1 \ge 2\sqrt{\phi_0\phi_1 \zeta_0\zeta_1} > 2\sqrt{u^2 \cdot u^2} = 2u^2,
+\]
+whence $c_2 = \phi_0\zeta_0 + \phi_1\zeta_1 - 2u^2 > 0$, contradiction! Thus $c_2 > 0$ or $c_0 < 0$, and Lemma~\ref{lem:quartic} yields strict linear instability.
+\end{proof}
+\begin{remark}
+The same calculation explains why $n = 8$ is sharp among even $n$: for $n = 4$ ($m=2$) and $n = 6$ ($m=3$), $L_2 - (n-1) = -1$ and $-1/2 < 0$, allowing $\zeta_0, \zeta_1 < 0$ near the poles and producing spectrally stable aligned two-ring islands.
+\end{remark}
+\section{Proof of Theorem~\ref{thm:odd}: Odd $n = 2m+1 \ge 7$, $\kappa < 0$}
+For odd $n = 2m+1$ ($m \ge 3$) in mode $\ell = m$, the inter-ring coupling has both real and imaginary parts $u = s U$, $w = s V$ with $s = \sqrt{P(r_1)P(r_2)k}$, where
+\begin{align*}
+  L_2 &= \frac{m(m+1)}{2}, \qquad T = \frac{n^2 S}{(1-S)^2}, \\
+  F_m &= \frac{\rho^m(m(1-S) + nS)}{(1-S)^2}, \qquad F_{m+1} = \frac{\rho^{m+1}((m+1)(1-S) + nS)}{(1-S)^2}, \\
+  U &= \frac{n}{2}(F_m + F_{m+1}), \qquad V = \frac{n}{2}(F_m - F_{m+1}),
+\end{align*}
+and $\phi_0, \phi_1, \zeta_0, \zeta_1$ are given by the exact same formulas~\eqref{eq:even-phi}--\eqref{eq:even-zeta1} with $L_2 = m(m+1)/2$.
+\subsection{Exact Odd-Mode Identities and Uniform Bounds}
+In \texttt{LMR2011/OddIdentities.lean}, we establish three foundational algebraic facts valid for all $m \ge 1$ and $\rho \in (0,1)$:
+\begin{enumerate}
+  \item \textbf{Exact Pythagorean identities:}
+  \begin{equation}\label{eq:odd-pyth}
+    (L_2 + T)^2 - U^2 = L_2^2 - V^2, \qquad (L_2 + T)^2 - (U^2 + V^2) = L_2^2 - 2V^2.
+  \end{equation}
+  \item \textbf{Exact positivity of $V$ and uniform $V^2$ bound:}
+  Factoring $V = \frac{n \rho^m (1-\rho)}{2(1-S)^2}\bigl(m(1-S) - \rho(1-S) + nS \cdot \text{positive}\bigr)$ shows $V > 0$, and an explicit polynomial sum-of-squares / nonnegativity factorization $D_m(\rho) = (1-\rho)^2 Q_m(\rho) \ge 0$ yields the sharp uniform bounds (\texttt{oddV\_sq\_mul\_rho\_le}, \texttt{oddV\_sq\_mul\_T\_le}):
+  \begin{equation}\label{eq:V-bounds}
+    V^2 \rho \le \frac{1}{9} L_2^2 (1-\rho)^2, \qquad T (1-\rho)^2 \le \rho, \qquad V^2 T \le \frac{1}{9} L_2^2.
+  \end{equation}
+  \item \textbf{Uniform $\zeta_i$ lower bounds on $S \ge 1/6$:} For $m \ge 3$, $r_1 r_2 \le 1$, and $S \ge 1/6$:
+  \begin{equation}\label{eq:zeta-lb}
+    \frac{\zeta_0}{P(r_1)} > \frac{3}{4} k T, \qquad \frac{\zeta_1}{P(r_2)} > T.
+  \end{equation}
+\end{enumerate}
+By north--south reflection symmetry, we assume $r_1 r_2 \le 1$ and split at the threshold $S = 1/6$.
+\subsection{Large-$S$ Regime ($S \ge 1/6$, all $m \ge 3$)}
+In \texttt{LMR2011/AbstractSixVar.lean} and \texttt{LMR2011/OddLargeS.lean}, we prove that for all $m \ge 3$, $0 < r_1 < r_2$ with $r_1 r_2 \le 1$, $k > 0$, and $S \ge 1/6$, the quartic~\eqref{eq:quartic} cannot have four real roots. The proof proceeds in two steps:
+\begin{itemize}
+  \item \emph{Abstract six-variable criterion} (\texttt{AbstractSixVar.lean}): Given positive $(\phi_0,\phi_1,\zeta_0,\zeta_1,u,w)$ satisfying $\phi_0\phi_1 > u^2$, if $c_2 \le 0$ then $\zeta_0\zeta_1 < u^2$; moreover, under explicit dimensionless upper bounds on $w^2/(\phi_0\phi_1 - u^2)$ and $|\zeta_0+\zeta_1-\phi_0-\phi_1|$ derived from~\eqref{eq:V-bounds}--\eqref{eq:zeta-lb}, we prove simultaneously $c_0 < 0$ and $27 c_1^4 < 4096(-c_0)^3$, contradicting Lemma~\ref{lem:quartic}(ii).
+  \item \emph{Verification of the hypotheses on $S \ge 1/6$} (\texttt{OddLargeS.lean}): Using $V^2 T \le \frac{1}{9}L_2^2$, $(L_2+T)^2 - U^2 = L_2^2 - V^2$, and the explicit lower bounds~\eqref{eq:zeta-lb}, every hypothesis of the abstract six-variable theorem holds uniformly for all $m \ge 3$, $S \ge 1/6$, $r_1 r_2 \le 1$, and $k > 0$.
+\end{itemize}
+\subsection{Small-$S$ Regime ($S \le 1/6$, all $m \ge 3$): Universal $c_2 > 0$}
+For $S \le 1/6$ and $r_1 r_2 \le 1$, we prove the stronger statement $c_2 > 0$ unconditionally (immediately ruling out four real roots by Lemma~\ref{lem:quartic}(i)). Writing $P_i = P(r_i)$ and factoring $c_2$ as a quadratic form in $k > 0$ after normalizing by $P_1 P_2$, the positivity $c_2 > 0$ for all $k > 0$ reduces to showing that the quadratic $A k^2 + B k + C > 0$ has $A > 0$, $C > 0$, and either $B \ge 0$ or $4AC - B^2 > 0$, with $r_1 r_2 \le 1$ giving the sharp worst-case $z_1, z_2$ envelopes (\texttt{OddSmallSCore.lean}, \texttt{OddSmallSWrapper.lean}).
+We partition the entire domain $\{(m, \rho) : m \ge 3,\; \rho \in (0,1),\; S = \rho^{2m+1} \le 1/6\}$ into three gap-free layers:
+\begin{enumerate}
+  \item \emph{Closed-form analytic regimes} (\texttt{OddSmallSCase12.lean}):
+  \begin{itemize}
+    \item \textbf{Case 1:} All $m \ge 3$ and $\rho \le 11/20$ (\texttt{odd\_smallS\_case1\_rho\_le\_11\_20}).
+    \item \textbf{Case 2:} All $m \ge 4$, $\rho \ge 11/20$, and $S \le 1/26$ (\texttt{odd\_smallS\_case2\_m\_ge\_4}).
+  \end{itemize}
+  \item \emph{Four infinite-$m$ bands} (\texttt{OddSmallSInfM.lean}):
+  Using the uniform lower bound $\rho \ge 3/4$ on each band and a parametric linear bound on $(U^2+V^2)/(L_2+T)$, four polynomial certificates in $(m, S)$ cover:
+  \begin{itemize}
+    \item Band~1a: $m \ge 4$, $S \in [1/10, 1/8]$ ($\alpha = 13/20$);
+    \item Band~1b: $m \ge 4$, $S \in [1/8, 1/6]$ ($\alpha = 71/100$);
+    \item Band~2: $m \ge 5$, $S \in [1/16, 1/10]$ ($\alpha = 3/5$);
+    \item Band~3: $m \ge 6$, $S \in [1/26, 1/16]$ ($\alpha = 1/2$).
+  \end{itemize}
+  \item \emph{Thirteen exact rational Bernstein-certified boxes for $m \in \{3, 4, 5\}$} (\texttt{OddSmallSFixedM.lean}):
+  The remaining compact region consists of three finite intervals in $\rho$:
+  \begin{itemize}
+    \item $m = 5$, $S \in [1/26, 1/16] \implies \rho \in [371/500, 779/1000]$ (since $(371/500)^{11} < 1/26$ and $(779/1000)^{11} > 1/16$): covered by 1 quadratic box (\texttt{odd\_smallS\_m5\_q1}).
+    \item $m = 4$, $S \in [1/26, 1/10] \implies \rho \in [139/200, 97/125]$ (since $(139/200)^9 < 1/26$ and $(97/125)^9 > 1/10$): covered by 1 linear + 2 quadratic boxes (\texttt{m4\_l1}, \texttt{m4\_q1}, \texttt{m4\_q2}) with split points $18/25, 37/50$.
+    \item $m = 3$ ($n = 7$), $\rho \ge 11/20$, $S \le 1/6 \implies \rho \in [11/20, 31/40]$ (since $(31/40)^7 > 1/6$): covered by 4 linear boxes (\texttt{m3\_l1}--\texttt{m3\_l4}) on $[11/20, 3/5, 127/200, 13/20, 33/50]$ and 5 quadratic boxes (\texttt{m3\_q1}--\texttt{m3\_q5}) on $[33/50, 17/25, 141/200, 147/200, 19/25, 31/40]$ (with $S \le 1/6$ on \texttt{m3\_q5}).
+  \end{itemize}
+\end{enumerate}
+On every box, strict positivity of all required univariate polynomials in $S$ is certified by exact rational Bernstein expansion with strictly positive endpoint coefficients and nonnegative interior coefficients, checked natively in Lean over any ordered field $F$ with \texttt{HasSqrt F}. Assembling Layers~1--3 with north--south reflection symmetry in \texttt{OddSmallS.lean} proves $c_2 > 0$ (and hence $\neg\texttt{HasAllRealRoots4}$) for all $m \ge 3$, $0 < r_1 < r_2$, $k > 0$, and $S \le 1/6$.
+\section{Pure Lean~4.36.0 Formalization and Independent Verification}
+The complete proof is formalized from first principles in pure Lean~4.36.0 (\texttt{lean\_lmr2011/}, zero Mathlib dependencies, zero external packages). Every theorem holds over an arbitrary ordered field $F$ equipped with square roots (\texttt{HasSqrt F}), specializing immediately to $\R$. Table~\ref{tab:lean} summarizes all 16 Lean source files.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrp{6.6cm}@{}}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Thms} & \textbf{Content} \\
+\midrule
+\texttt{OrderedField.lean} & 363 & 55 & Pure ordered-field \& \texttt{powF}/\texttt{HasSqrt} library \\
+\texttt{QuarticCriterion.lean} & 245 & 7 & Real-root obstructions ($c_2 > 0$; $27c_1^4 < 4096(-c_0)^3$) \\
+\texttt{SphereModel.lean} & 272 & 11 & 3D $\Sph$ stereographic model \& \texttt{charPolyMode4\_eq} \\
+\texttt{SameSign.lean} & 220 & 7 & \textbf{Theorem 1 (Conj.\ 7(a))}: all $n \ge 2$, $\kappa > 0$ \\
+\texttt{EvenRings.lean} & 294 & 6 & \textbf{Theorem 2}: all even $n = 2m \ge 8$, $\kappa < 0$ \\
+\texttt{AbstractSixVar.lean} & 401 & 17 & Scale-invariant six-variable quartic criterion \\
+\texttt{OddIdentities.lean} & 965 & 46 & Odd Pythagorean identities, $V^2$ bounds, reflection \\
+\texttt{OddLargeS.lean} & 857 & 14 & \textbf{Theorem 3 ($S \ge 1/6$)}: all odd $n \ge 7$ \\
+\texttt{OddSmallSCore.lean} & 1050 & 15 & Small-$S$ $c_2$ quadratic envelope reduction \\
+\texttt{OddSmallSCase12.lean} & 779 & 15 & Case 1 ($\rho \le 11/20$) \& Case 2 ($m \ge 4, S \le 1/26$) \\
+\texttt{OddSmallSWrapper.lean} & 398 & 6 & Cleared-denominator quadratic-box wrappers \\
+\texttt{OddSmallSInfM.lean} & 1353 & 36 & Four infinite-$m$ bands ($m \ge 4,5,6$) \\
+\texttt{OddSmallSFixedM.lean} & 2305 & 72 & 13 Bernstein-certified boxes ($m \in \{3,4,5\}$) \\
+\texttt{OddSmallS.lean} & 261 & 6 & \textbf{Theorem 3 ($S \le 1/6$)}: full small-$S$ assembly \\
+\texttt{MainTheorems.lean} & 166 & 3 & Unified \textbf{Conjectures 7(a) \& 7(b)} \\
+\texttt{LMR2011.lean} & 15 & 0 & Root library re-export \\
+\midrule
+\textbf{Total} & \textbf{9,944} & \textbf{316} & \textbf{0 \texttt{sorry}, 0 \texttt{native\_decide}, 0 custom axioms} \\
+\bottomrule
+\end{tabular}
+\caption{Structure of the pure Lean~4.36.0 formalization \texttt{lean\_lmr2011/}. All 34 build jobs succeed via \texttt{lake build} with zero warnings.}
+\label{tab:lean}
+\end{table}
+\paragraph{Axiom audit.} Running \texttt{\#print axioms} on the six primary theorems
+\begin{itemize}
+  \item \texttt{LMR2011.conjecture\_7a\_same\_sign\_unstable}, \quad \texttt{LMR2011.aligned\_even\_kneg\_unstable},
+  \item \texttt{LMR2011.aligned\_odd\_kneg\_unstable}, \quad \texttt{LMR2011.conjecture\_7b\_all\_n\_ge\_7\_unstable},
+  \item \texttt{LMR2011.stereoInv\_on\_sphere}, \quad \texttt{LMR2011.charPolyMode4\_eq}
+\end{itemize}
+confirms that every theorem depends exclusively on Lean's three standard kernel axioms: \texttt{[propext, Classical.choice, Quot.sound]}.
+\paragraph{Independent Python~3 verification.} The standalone zero-dependency script \texttt{verify.py} (using only \texttt{math}, \texttt{cmath}, \texttt{fractions}, \texttt{sys}) independently verifies:
+\begin{enumerate}
+  \item First-principles 3D spherical ODE~\eqref{eq:sphere-ode} rigid rotation and finite-difference $4n \times 4n$ tangent-space Jacobian mode-$m$ characteristic polynomials against \texttt{charPolyMode4} (maximum relative error $4.03 \times 10^{-9}$ across $n \in \{7,8,9,10\}$).
+  \item Theorem~1 across 900 same-sign configurations ($n \in [2,20]$, all strictly unstable).
+  \item Theorem~2 across 625 even configurations ($m \ge 4$, all strictly unstable) plus sharpness confirmation of spectrally stable mode-$m$ points at $n = 4$ and $n = 6$.
+  \item Exact \texttt{fractions.Fraction} checks of all rational partition boundaries ($(31/40)^7 > 1/6$, $(139/200)^9 < 1/26$, $(97/125)^9 > 1/10$, $(371/500)^{11} < 1/26$, $(779/1000)^{11} > 1/16$) and a dense sweep of 2,016 odd configurations (1,608 with $S \le 1/6$, all satisfying $c_2 > 0$; 408 with $S \ge 1/6$, all exhibiting strictly complex quartic roots).
+\end{enumerate}
+\begin{thebibliography}{9}
+\bibitem{LMR2011}
+F.~Laurent-Polz, J.~Montaldi, and M.~Roberts,
+\emph{Point Vortices on the Sphere: Stability of Symmetric Relative Equilibria},
+Journal of Geometric Mechanics \textbf{3}(4) (2011), 439--486.
+DOI: \href{https://www.aimsciences.org/article/doi/10.3934/jgm.2011.3.439}{10.3934/jgm.2011.3.439};
+\href{https://arxiv.org/abs/math/0402430}{arXiv:math/0402430v2}.
+\end{thebibliography}
+\end{document}

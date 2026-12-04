@@ -1,0 +1,95 @@
+name: LMR 2011 aligned two-ring instability Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/lmr2011-aligned-two-rings-instability/**'
+      - '.github/workflows/lmr2011-aligned-two-rings-instability-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/lmr2011-aligned-two-rings-instability/**'
+      - '.github/workflows/lmr2011-aligned-two-rings-instability-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract supplied package
+        run: unzip -q papers/lmr2011-aligned-two-rings-instability/original.zip -d papers/lmr2011-aligned-two-rings-instability/extracted
+      - name: Install Lean 4.36.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean project
+        working-directory: papers/lmr2011-aligned-two-rings-instability/extracted/lean_lmr2011
+        run: |
+          set -euo pipefail
+          lean --version
+          lake build
+      - name: Audit primary declarations
+        working-directory: papers/lmr2011-aligned-two-rings-instability/extracted/lean_lmr2011
+        run: |
+          set -euo pipefail
+          cat > Audit.lean <<'EOF'
+          import LMR2011
+          #print axioms LMR2011.conjecture_7a_same_sign_unstable
+          #print axioms LMR2011.aligned_even_kneg_unstable
+          #print axioms LMR2011.aligned_odd_kneg_unstable
+          #print axioms LMR2011.conjecture_7b_all_n_ge_7_unstable
+          #print axioms LMR2011.stereoInv_on_sphere
+          #print axioms LMR2011.charPolyMode4_eq
+          EOF
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = [line for line in Path("audit.log").read_text().splitlines()
+                   if "depends on axioms:" in line]
+          if len(lines) != 6:
+              raise SystemExit(f"Expected 6 axiom-audit lines, got {len(lines)}")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for line in lines:
+              match = re.search(r"depends on axioms: \[(.*)\]", line)
+              if not match:
+                  raise SystemExit(f"Could not parse axiom audit: {line}")
+              axioms = {item.strip() for item in match.group(1).split(",") if item.strip()}
+              if not axioms <= allowed:
+                  raise SystemExit(f"Unexpected axioms: {sorted(axioms)}")
+          PY
+          if grep -R -nE '^[[:space:]]*(axiom|opaque)[[:space:]]' LMR2011; then
+            echo "Custom axiom/opaque declaration found."
+            exit 1
+          fi
+          if grep -R -nE '(native_decide|sorry|admit)' LMR2011; then
+            echo "Unfinished or prohibited proof marker found."
+            exit 1
+          fi
+      - name: Run independent Python verification
+        run: python3 papers/lmr2011-aligned-two-rings-instability/extracted/verify.py
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish provisional research release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=lmr2011-aligned-two-rings-instability-v0.1.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists."
+          else
+            gh release create "$tag" papers/lmr2011-aligned-two-rings-instability/paper.pdf papers/lmr2011-aligned-two-rings-instability/paper.tex papers/lmr2011-aligned-two-rings-instability/original.zip papers/lmr2011-aligned-two-rings-instability/verify.py --target "$GITHUB_SHA" --title "LMR 2011 aligned two-ring instability v0.1.0 (provisional)" --notes-file papers/lmr2011-aligned-two-rings-instability/RELEASE_NOTES.md --latest=false
+          fi

@@ -146,6 +146,66 @@ a:hover {
   justify-self: end;
 }
 
+.header-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 0.85rem;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-ink);
+  background: var(--color-paper-2);
+}
+
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .section--ink {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+:root[data-theme="dark"] .section--ink .section-note,
+:root[data-theme="dark"] .section--ink .ink-col p {
+  color: var(--color-ink-2);
+}
+
+:root[data-theme="dark"] .section--ink .ink-col h3,
+:root[data-theme="dark"] .section--ink .ink-col--italic p,
+:root[data-theme="dark"] .section--ink a {
+  color: var(--color-ink);
+}
+
+:root[data-theme="dark"] .section--ink a {
+  text-decoration-color: var(--color-accent);
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;

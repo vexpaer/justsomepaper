@@ -34,3 +34,18 @@
   --space-xl: 3.5rem;
   --space-2xl: 5rem;
 }
+
+:root[data-theme="dark"] {
+  --color-paper: oklch(16% 0.012 60);
+  --color-paper-2: oklch(20.5% 0.014 60);
+  --color-paper-3: oklch(26% 0.016 62);
+  --color-ink: oklch(94% 0.016 82);
+  --color-ink-2: oklch(82% 0.016 80);
+  --color-muted: oklch(64% 0.014 75);
+  --color-rule: oklch(30% 0.014 62);
+  --color-rule-2: oklch(44% 0.016 65);
+  --color-accent: oklch(70% 0.15 262);
+  --color-accent-ink: oklch(15% 0.012 60);
+  --color-focus: oklch(74% 0.15 262);
+  --color-guide: oklch(70% 0.14 262 / 0.42);
+}

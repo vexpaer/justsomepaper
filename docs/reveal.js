@@ -125,6 +125,35 @@
 
   window.JUSTSOMEPAPER_REFRESH_REVEAL = bindReveals;
 
+  // Day / Night theme toggle synced via localStorage
+  (function initThemeToggle() {
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    var label = document.getElementById("theme-toggle-label");
+    var SUN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+    var MOON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
+
+    function syncUi() {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("aria-label", isDark ? "Switch to day mode" : "Switch to night mode");
+      btn.innerHTML = (isDark ? SUN_SVG : MOON_SVG) + '<span id="theme-toggle-label">' + (isDark ? "Day" : "Night") + "</span>";
+    }
+
+    syncUi();
+    btn.addEventListener("click", function () {
+      var nextDark = document.documentElement.getAttribute("data-theme") !== "dark";
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("justsomepaper-theme", "dark"); } catch (e) {}
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("justsomepaper-theme", "light"); } catch (e) {}
+      }
+      syncUi();
+    });
+  })();
+
   // Smooth anchor scrolling matching BrainSong
   document.addEventListener("click", function (event) {
     var link = event.target.closest('a[href^="#"]');

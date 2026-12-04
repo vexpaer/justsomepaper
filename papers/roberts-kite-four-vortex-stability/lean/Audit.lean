@@ -1,3 +1,4 @@
+import C1HopfPoleIntegral
 import C1HopfTurningRoots
 import C1HopfInvariantSpan
 import C1HopfAnalyticNormalForm
@@ -536,3 +537,5 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_turning_signed_factor
 #print axioms KiteDynamics.c1_hopf_turning_regular_part
 #print axioms KiteDynamics.c1_hopf_turning_simple
+#print axioms KiteDynamics.c1_hopf_pole_integral
+#print axioms KiteDynamics.c1_hopf_pole_integral_split

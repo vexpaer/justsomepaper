@@ -551,6 +551,7 @@
       tbody.innerHTML = "";
       items.forEach(function (it) {
         var tr = document.createElement("tr");
+        tr.className = "reveal reveal-row";
         tr.setAttribute("data-section", it.section);
         tr.setAttribute("data-grade", it.grade);
         tr.setAttribute("data-zenodo", it.zenodo ? "1" : "0");
@@ -618,6 +619,7 @@
       owlTbody.innerHTML = "";
       OWL_META.forEach(function (meta) {
         var tr = document.createElement("tr");
+        tr.className = "reveal reveal-row";
         var cnt = gradeCounts[meta.grade] || 0;
 
         var tdG = document.createElement("td");
@@ -653,6 +655,7 @@
       zTbody.innerHTML = "";
       zenodoList.forEach(function (z) {
         var tr = document.createElement("tr");
+        tr.className = "reveal reveal-row";
 
         var tdP = document.createElement("td");
         tdP.className = "col-z-paper";

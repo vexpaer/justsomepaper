@@ -30,36 +30,97 @@
 
     if (!targets.length) {
       ScrollTrigger.refresh();
+      revealVisibleRows(gsap);
       return;
     }
 
     if (motionQuery.matches) {
-      targets.forEach(function (el) { el.dataset.revealBound = "1"; });
+      targets.forEach(function (el) {
+        el.dataset.revealBound = "1";
+        el.dataset.revealed = "1";
+      });
       gsap.set(targets, { autoAlpha: 1, y: 0 });
       return;
     }
 
-    targets.forEach(function (el) { el.dataset.revealBound = "1"; });
-    gsap.set(targets, { autoAlpha: 0, y: 28 });
-
-    ScrollTrigger.batch(targets, {
-      interval: 0.12,
-      batchMax: 4,
-      start: "top 88%",
-      once: true,
-      onEnter: function (batch) {
-        gsap.to(batch, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 1,
-          ease: "power3.out",
-          stagger: 0.12,
-          overwrite: "auto"
-        });
-      }
+    var blocks = [];
+    var rows = [];
+    targets.forEach(function (el) {
+      el.dataset.revealBound = "1";
+      if (el.classList.contains("reveal-row")) rows.push(el);
+      else blocks.push(el);
     });
 
+    if (blocks.length) {
+      gsap.set(blocks, { autoAlpha: 0, y: 28 });
+      ScrollTrigger.batch(blocks, {
+        interval: 0.12,
+        batchMax: 4,
+        start: "top 88%",
+        once: true,
+        onEnter: function (batch) {
+          batch.forEach(function (el) { el.dataset.revealed = "1"; });
+          gsap.to(batch, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            stagger: 0.12,
+            overwrite: "auto"
+          });
+        }
+      });
+    }
+
+    if (rows.length) {
+      gsap.set(rows, { autoAlpha: 0, y: 24 });
+      ScrollTrigger.batch(rows, {
+        interval: 0.08,
+        batchMax: 6,
+        start: "top 92%",
+        once: true,
+        onEnter: function (batch) {
+          var visibleBatch = batch.filter(function (el) { return !el.hidden; });
+          if (!visibleBatch.length) return;
+          visibleBatch.forEach(function (el) { el.dataset.revealed = "1"; });
+          gsap.to(visibleBatch, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            stagger: 0.06,
+            overwrite: "auto"
+          });
+        }
+      });
+    }
+
     ScrollTrigger.refresh();
+    revealVisibleRows(gsap);
+  }
+
+  function revealVisibleRows(gsap) {
+    if (motionQuery.matches) return;
+    var threshold = window.innerHeight * 0.94;
+    var stuck = [];
+    document.querySelectorAll(".reveal-row").forEach(function (el) {
+      if (el.hidden || el.dataset.revealed === "1") return;
+      var rect = el.getBoundingClientRect();
+      if (rect.height > 0 && rect.top < threshold) {
+        el.dataset.revealed = "1";
+        stuck.push(el);
+      }
+    });
+    if (stuck.length) {
+      gsap.to(stuck, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        stagger: 0.05,
+        overwrite: "auto"
+      });
+    }
   }
 
   window.JUSTSOMEPAPER_REFRESH_REVEAL = bindReveals;

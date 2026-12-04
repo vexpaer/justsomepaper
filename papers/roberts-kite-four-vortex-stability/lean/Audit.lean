@@ -1,3 +1,6 @@
+import C1HopfCanonicalEnergy
+import C1HopfPlaneHomological
+import C1HopfAngularOperator
 import C1HopfCanonicalPlane
 import C1QuarticMonomialEval
 import C1HopfFourSamples
@@ -450,3 +453,17 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_angle_ellipse_derivative
 #print axioms KiteDynamics.c1_hopf_homological_integral_zero
 #print axioms KiteDynamics.c1_hopf_homological_average_invariant
+
+#print axioms KiteDynamics.c1_hopf_normalized_frame
+#print axioms KiteDynamics.c1_hopf_coordinates_symplectic
+#print axioms KiteDynamics.c1_hopf_coordinates_dynamics
+#print axioms KiteDynamics.c1_hopf_quadratic_in_normalized_coordinates
+#print axioms KiteDynamics.c1_hopf_normalized_avg_rescale
+#print axioms KiteDynamics.c1_hopf_binary_angular_mean
+#print axioms KiteDynamics.c1_hopf_coordinate_map_bijective
+#print axioms KiteDynamics.c1_hopf_positive_normalized_mean
+#print axioms KiteDynamics.c1_binary_quartic_remove_angle
+#print axioms KiteDynamics.c1_hopf_shear_radial_quartic
+#print axioms KiteDynamics.c1_hopf_gradient_shear_form
+#print axioms KiteDynamics.c1_hopf_rotation_inverse_offmean
+#print axioms KiteDynamics.c1_hopf_remove_nonresonant

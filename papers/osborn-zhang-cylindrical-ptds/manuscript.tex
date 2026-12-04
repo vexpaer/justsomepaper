@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Cyl}[2]{C_{#1}\mathbin{\square} P_{#2}}
+\newcommand{\Reach}{\mathrm{Reach}}
+
+\title{\textbf{Complete Classification of Proper Total Dominating Sets in Odd Cylindrical Graphs $\Cyl{n}{m}$}}
+\author{Formalized Mathematical Research Report\\
+\small Resolution of Osborn \& Zhang (\textit{JCMCC} 129, 2026), Problem 2.8}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A subset $S \subseteq V(G)$ of a graph $G$ is a \emph{proper total dominating set} (PTDS) if every vertex $v \in V(G)$ has at least one neighbor in $S$ and the neighbor-count function $\sigma_S(v) = |N_G(v) \cap S|$ is a proper vertex coloring of $G$. In \textit{Journal of Combinatorial Mathematics and Combinatorial Computing} \textbf{129} (2026), 33--48, Sawyer Osborn and Ping Zhang classified all cylindrical graphs $\Cyl{n}{m}$ possessing a PTDS for even $n \ge 4$, for $n = 3$, and for odd $n \ge 5$ with $m \equiv 3 \pmod 4$, and posed \textbf{Problem~2.8}: \emph{for odd $n \ge 5$ and $m \ge 6$ with $m \not\equiv 3 \pmod 4$, which cylindrical graphs $\Cyl{n}{m}$ possess a PTDS?}
+
+We resolve Problem~2.8 completely and establish the exact classification for all odd $n \ge 5$ and all $m \ge 3$: the cylindrical graph $\Cyl{n}{m}$ possesses a proper total dominating set if and only if
+\[
+  m \ne 4 \qquad\text{and}\qquad (n,m) \notin \{(5,6),\,(5,8)\}.
+\]
+In particular, within the domain of Problem~2.8 ($n \ge 5$ odd, $m \ge 6$, $m \not\equiv 3 \pmod 4$), $\Cyl{n}{m}$ admits a PTDS if and only if $(n,m) \notin \{(5,6), (5,8)\}$. On the negative side, we prove a universal obstruction generalizing Osborn--Zhang Proposition~2.7 from $\Cyl{5}{4}$ to all odd $n \ge 3$: every strongly connected component of the $P_4$ column-transition digraph is bipartite (its two nontrivial SCCs have sizes $586$ and $10$ with maximum condensation-DAG rank $6$), ruling out $\Cyl{n}{4}$ for every odd $n \ge 3$; and we refute $\Cyl{5}{6}$ and $\Cyl{5}{8}$ via a meet-in-the-middle transfer-matrix proof using vertical reversal symmetry. On the positive side, we establish two general structural lifting theorems---a Universal 2-Column Tail Expansion Theorem ($n = 9 \Rightarrow$ all odd $n = 2t+5 \ge 9$) and a Universal 2-Row Pumping Theorem ($q \in \{0,1,2\} \Rightarrow$ all $q \ge 0$)---which reduce the entire infinite family to a finite set of explicitly verified row-mask templates. The complete classification, including all finite certificates, is formally verified in pure Lean~4.36.0 (2,022 lines, 124 theorems/lemmas, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}) and independently checked in Python~3.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $G = (V,E)$ be a simple graph without isolated vertices. For a vertex subset $S \subseteq V(G)$, the \emph{open-neighborhood count} (or \emph{dominating degree}) of $v \in V(G)$ is
+\[
+  \sigma_S(v) = |N_G(v) \cap S|.
+\]
+A subset $S \subseteq V(G)$ is a \emph{total dominating set} of $G$ if $\sigma_S(v) \ge 1$ for every $v \in V(G)$, and it is a \emph{proper total dominating set} (PTDS) if, in addition, $\sigma_S(u) \ne \sigma_S(v)$ for every edge $uv \in E(G)$. Proper total dominating sets were introduced in the context of non-attacking and dominating prince placements on chessboards and studied on Cartesian products of cycles and paths by Chatterjee, Jent, Osborn, and Zhang \cite{CJOZ2024} and Osborn and Zhang \cite{OZ2026}.
+
+For integers $n \ge 3$ and $m \ge 2$, the \emph{cylindrical graph} $\Cyl{n}{m}$ has vertex set $V(\Cyl{n}{m}) = \{0,1,\dots,m-1\} \times \mathbb{Z}_n$, where $(i,j)$ is adjacent to $(i, j \pm 1 \bmod n)$ along the cycle $C_n$ and to $(i \pm 1, j)$ (when in range) along the path $P_m$. Prior work established:
+\begin{itemize}
+  \item $\Cyl{n}{2} = C_n \mathbin{\square} K_2$ has a PTDS if and only if $n \ge 4$ is even \cite[Theorem~2.1]{CJOZ2024}.
+  \item $\Cyl{n}{m}$ has a PTDS for every even $n \ge 4$ and every $m \ge 3$ \cite[Theorem~2.2]{OZ2026}.
+  \item $\Cyl{3}{m}$ has a PTDS if and only if $m = 3$ \cite[Theorem~2.5]{OZ2026}.
+  \item For every odd $n \ge 5$ and every $m \equiv 3 \pmod 4$, $\Cyl{n}{m}$ has a PTDS \cite[Proposition~2.6]{OZ2026}.
+  \item $\Cyl{5}{4}$ has no PTDS, while $\Cyl{5}{5}$ has a PTDS \cite[Proposition~2.7]{OZ2026}.
+\end{itemize}
+Osborn and Zhang \cite[Problem~2.8]{OZ2026} then posed the following open problem:
+\begin{quote}
+\textbf{Problem 2.8 (\cite{OZ2026}).} \emph{Let $n$ and $m$ be integers where $n \ge 5$ is an odd integer and $m \ge 6$ and $m \not\equiv 3 \pmod 4$. Which cylindrical graphs $\Cyl{n}{m}$ possess a proper total dominating set?}
+\end{quote}
+
+We completely settle Problem~2.8 and close the remaining $m = 4, 5$ cases for all odd $n \ge 5$:
+
+\begin{theorem}[Complete Odd Cylinder Classification]\label{thm:main}
+Let $n \ge 5$ be an odd integer and $m \ge 3$ be an integer. Then the cylindrical graph $\Cyl{n}{m}$ possesses a proper total dominating set if and only if
+\[
+  m \ne 4 \qquad\text{and}\qquad (n,m) \notin \{(5,6),\,(5,8)\}.
+\]
+\end{theorem}
+
+\begin{corollary}[Resolution of Osborn--Zhang Problem 2.8]\label{cor:p28}
+Let $n \ge 5$ be an odd integer and let $m \ge 6$ satisfy $m \not\equiv 3 \pmod 4$. Then $\Cyl{n}{m}$ possesses a proper total dominating set if and only if $(n,m) \notin \{(5,6),(5,8)\}$.
+\end{corollary}
+
+\begin{theorem}[Universal $P_4$ Obstruction]\label{thm:p4}
+For every odd integer $n \ge 3$, the cylindrical graph $\Cyl{n}{4}$ has no proper total dominating set.
+\end{theorem}
+
+Theorem~\ref{thm:p4} generalizes Osborn--Zhang Proposition~2.7 (which covered $n = 5$) and the $m = 4$ case of Theorem~2.5 ($n = 3$) to all odd $n \ge 3$ by a single structural obstruction. Together with the known results for even $n \ge 4$, $n = 3$, and $m = 2$, Theorems~\ref{thm:main} and~\ref{thm:p4} yield the complete classification of PTDS existence across \emph{all} cylindrical graphs $\Cyl{n}{m}$ ($n \ge 3$, $m \ge 2$).
+
+\section{Universal Non-Existence for $\Cyl{n}{4}$ (All Odd $n \ge 3$)}
+
+To prove Theorem~\ref{thm:p4}, represent each column $j \in \mathbb{Z}_n$ of a subset $S \subseteq V(\Cyl{n}{4})$ by its $4$-bit mask $c_j = \sum_{i=0}^{3} 2^i \mathbf{1}_{(i,j)\in S} \in \{0,\dots,15\}$. For any triple $(c_0, c_1, c_2) \in \{0,\dots,15\}^3$, the neighborhood count at row $i \in \{0,1,2,3\}$ of the middle column $c_1$ is completely determined by $(c_0, c_1, c_2)$:
+\[
+  \sigma(c_0,c_1,c_2; i) = \mathrm{bit}_i(c_0) + \mathrm{bit}_i(c_2) + \mathbf{1}_{i>0}\mathrm{bit}_{i-1}(c_1) + \mathbf{1}_{i<3}\mathrm{bit}_{i+1}(c_1).
+\]
+Call a triple $(c_0,c_1,c_2)$ \emph{valid} if $\sigma(c_0,c_1,c_2; i) \ge 1$ for all $i \in \{0,1,2,3\}$ and $\sigma(c_0,c_1,c_2; i) \ne \sigma(c_0,c_1,c_2; i+1)$ for all $i \in \{0,1,2\}$. Define the \emph{$P_4$ column-transition digraph} $D_4 = (V_4, E_4)$ where $V_4$ is the set of valid triples and $(c_0,c_1,c_2) \to (c_1,c_2,c_3)$ is a directed edge in $E_4$ if both triples lie in $V_4$ and
+\[
+  \sigma(c_0,c_1,c_2; i) \ne \sigma(c_1,c_2,c_3; i) \qquad \text{for all } i \in \{0,1,2,3\}.
+\]
+Every PTDS of $\Cyl{n}{4}$ ($n \ge 3$) induces a closed directed walk $u_0 \to u_1 \to \cdots \to u_{n-1} \to u_0$ of length $n$ in $D_4$, where $u_j = (c_{(j-1)\bmod n}, c_j, c_{(j+1)\bmod n})$.
+
+\begin{lemma}[Condensation-DAG Rank and SCC Bipartiteness of $D_4$]\label{lem:d4}
+The digraph $D_4$ has $|V_4| = 972$ vertices, $|E_4| = 2156$ directed edges, and $378$ strongly connected components, of which exactly two are nontrivial (of sizes $586$ and $10$). Moreover, there exist functions
+\[
+  \mathrm{rk} : \{0,\dots,15\}^3 \to \{0,1,\dots,6\}, \qquad \mathrm{col} : \{0,\dots,15\}^3 \to \{0,1\}
+\]
+such that every directed edge $u \to v$ in $E_4$ satisfies:
+\begin{enumerate}
+  \item $\mathrm{rk}(v) \le \mathrm{rk}(u)$, and
+  \item if $\mathrm{rk}(v) = \mathrm{rk}(u)$, then $\mathrm{col}(v) \ne \mathrm{col}(u)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Constructing $D_4$ explicitly and decomposing it via Tarjan's algorithm yields $378$ SCCs, with $376$ acyclic singletons and two nontrivial SCCs of sizes $586$ and $10$. Defining $\mathrm{rk}(u)$ to be the longest directed path length from the SCC of $u$ to a sink in the condensation DAG gives $\max \mathrm{rk} = 6$, and $\mathrm{rk}(v) < \mathrm{rk}(u)$ strictly whenever $u$ and $v$ lie in different SCCs. Running breadth-first 2-coloring inside each SCC produces $\mathrm{col}(u) \in \{0,1\}$ with $\mathrm{col}(v) = 1 - \mathrm{col}(u)$ on every intra-SCC edge.
+
+In our Lean~4 formalization (\texttt{CylindricalPTDS/P4NonExistence.lean}), the combined 4-bit certificate $2\,\mathrm{rk}(c_0,c_1,c_2) + \mathrm{col}(c_0,c_1,c_2) \in \{0,\dots,13\}$ is stored in sixteen 16-nibble-packed tables (one per $c_0 \in \{0,\dots,15\}$), and conditions~(1)--(2) are exhaustively checked across all $16^4 = 65{,}536$ quadruples $(c_0,c_1,c_2,c_3)$ directly by the Lean~4 kernel (\texttt{decide}, theorems \texttt{p4\_slice\_0} through \texttt{p4\_slice\_15}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p4}]
+Suppose for contradiction that $\Cyl{n}{4}$ admits a PTDS $S$ for some odd $n \ge 3$, and let $u_0 \to u_1 \to \cdots \to u_{n-1} \to u_0$ be the induced closed walk in $D_4$ (extending indices periodically modulo $n$, so $u_n = u_0$). By Lemma~\ref{lem:d4}(1),
+\[
+  \mathrm{rk}(u_0) = \mathrm{rk}(u_n) \le \mathrm{rk}(u_{n-1}) \le \cdots \le \mathrm{rk}(u_1) \le \mathrm{rk}(u_0),
+\]
+so $\mathrm{rk}(u_k) = \mathrm{rk}(u_0)$ for all $0 \le k \le n$. By Lemma~\ref{lem:d4}(2), $\mathrm{col}(u_{k+1}) = 1 - \mathrm{col}(u_k)$ for every $0 \le k < n$, whence by induction $\mathrm{col}(u_k) = \mathrm{col}(u_0)$ for even $k$ and $\mathrm{col}(u_k) = 1 - \mathrm{col}(u_0)$ for odd $k$. Since $n$ is odd, $\mathrm{col}(u_0) = \mathrm{col}(u_n) = 1 - \mathrm{col}(u_0)$, a contradiction.
+\end{proof}
+
+\section{Exact Refutation of $\Cyl{5}{6}$ and $\Cyl{5}{8}$}
+
+For $n = 5$, represent each row $i$ of $S \subseteq V(\Cyl{5}{m})$ by its $5$-bit MSB-first mask $r_i \in \{0,\dots,31\}$. Given adjacent row masks $(r_{\mathrm{prev}}, r_{\mathrm{cur}}, r_{\mathrm{next}})$ (with $r_{\mathrm{prev}} = \bot$ at $i = 0$ and $r_{\mathrm{next}} = \bot$ at $i = m - 1$), let $\vec{\sigma}(r_{\mathrm{prev}}, r_{\mathrm{cur}}, r_{\mathrm{next}}) \in \{0,\dots,4\}^5$ be the vector of neighborhood counts along $C_5$. Call $\vec{s} = (s_0,\dots,s_4)$ \emph{valid} if $s_j \ge 1$ and $s_j \ne s_{(j+1)\bmod 5}$ for all $j \in \mathbb{Z}_5$, and write $\vec{s} \perp \vec{t}$ if $s_j \ne t_j$ for all $j \in \mathbb{Z}_5$.
+
+Define inductively the sets $\Reach_k \subseteq \{0,\dots,31\}^2 \times \{1,\dots,4\}^5$ of boundary-compatible prefixes of length $k$:
+\begin{align*}
+  \Reach_2 &= \bigl\{(r_0, r_1, \vec{s}_0) : \vec{s}_0 = \vec{\sigma}(\bot, r_0, r_1) \text{ is valid}\bigr\}, \\
+  \Reach_{k+1} &= \bigl\{(r_{\mathrm{cur}}, r_{\mathrm{next}}, \vec{s}_{\mathrm{cur}}) : \exists (r_{\mathrm{prev}}, r_{\mathrm{cur}}, \vec{s}_{\mathrm{prev}}) \in \Reach_k,\; \vec{s}_{\mathrm{cur}} = \vec{\sigma}(r_{\mathrm{prev}}, r_{\mathrm{cur}}, r_{\mathrm{next}}) \text{ valid},\; \vec{s}_{\mathrm{prev}} \perp \vec{s}_{\mathrm{cur}}\bigr\}.
+\end{align*}
+Exact computation gives $|\Reach_2| = 60$, $|\Reach_3| = 160$, $|\Reach_4| = 350$, and $|\Reach_5| = 480$.
+
+\begin{theorem}[Refutation of $\Cyl{5}{6}$ and $\Cyl{5}{8}$]\label{thm:c5}
+Neither $\Cyl{5}{6}$ nor $\Cyl{5}{8}$ possesses a proper total dominating set.
+\end{theorem}
+
+\begin{proof}
+Observe that vertical reversal $S^{\mathrm{rev}}(i,j) = S(m-1-i, j)$ preserves the PTDS property on $\Cyl{5}{m}$, and $\vec{\sigma}(a,b,c) = \vec{\sigma}(c,b,a)$ for all $a,b,c \in \{0,\dots,31\}$.
+\begin{itemize}
+  \item If $S$ is a PTDS of $\Cyl{5}{6}$ with row masks $(r_0,\dots,r_5)$, applying forward prefix propagation to $S$ yields $(r_2, r_3, \vec{s}_2) \in \Reach_4$ where $\vec{s}_2 = \vec{\sigma}(r_1,r_2,r_3)$, while applying the same propagation to $S^{\mathrm{rev}}$ yields $(r_3, r_2, \vec{s}_3) \in \Reach_4$ where $\vec{s}_3 = \vec{\sigma}(r_4,r_3,r_2) = \vec{\sigma}(r_2,r_3,r_4)$. Vertical properness between rows $2$ and $3$ requires $\vec{s}_2 \perp \vec{s}_3$.
+  \item Similarly, if $S$ is a PTDS of $\Cyl{5}{8}$ with row masks $(r_0,\dots,r_7)$, forward propagation on $S$ and $S^{\mathrm{rev}}$ yields $(r_3, r_4, \vec{s}_3) \in \Reach_5$ and $(r_4, r_3, \vec{s}_4) \in \Reach_5$ with $\vec{s}_3 \perp \vec{s}_4$.
+\end{itemize}
+Packing each valid $\vec{s} \in \{1,\dots,4\}^5$ into a $10$-bit integer $\sum_{j=0}^4 (s_j - 1) 4^{4-j} \in \{0,\dots,1023\}$ and bucketing $\Reach_2, \Reach_3, \Reach_4, \Reach_5$ by their first row mask $a \in \{0,\dots,31\}$, exhaustive kernel verification in Lean~4 (\texttt{CylindricalPTDS/C5NonExistence.lean}) confirms both the closure of $\Reach_2 \to \Reach_3 \to \Reach_4 \to \Reach_5$ and that:
+\begin{enumerate}
+  \item no $(a,b,\vec{s}_1), (b,a,\vec{s}_2) \in \Reach_4$ satisfy $\vec{s}_1 \perp \vec{s}_2$ (among $20$ reciprocal $(a,b)$ pairs), and
+  \item no $(a,b,\vec{s}_1), (b,a,\vec{s}_2) \in \Reach_5$ satisfy $\vec{s}_1 \perp \vec{s}_2$ (among $195$ reciprocal $(a,b)$ pairs).
+\end{enumerate}
+Hence neither $\Cyl{5}{6}$ nor $\Cyl{5}{8}$ admits a PTDS.
+\end{proof}
+
+\section{Universal Structural Lifting Theorems and Explicit Constructions}
+
+To cover all infinitely many remaining pairs $(n,m)$ with odd $n \ge 5$, $m \ge 3$, $m \ne 4$, and $(n,m) \notin \{(5,6),(5,8)\}$ via a finite, kernel-checkable set of templates, we prove two general lifting theorems.
+
+\subsection{Universal 2-Column Tail Expansion ($n = 9 \Rightarrow$ All Odd $n \ge 9$)}
+
+Encode a row of arbitrary odd width $n = 2t + 5$ ($t \ge 2$) by a $7$-bit integer $r_7 = (b_0 b_1 b_2 b_3 b_4 a b)_2 \in \{0,\dots,127\}$ consisting of a $5$-column defect prefix $(b_0,\dots,b_4)$ followed by $t$ copies of the $2$-column periodic tail $(a, b)$:
+\[
+  \mathrm{expand}_t(r_7)_j =
+  \begin{cases}
+    b_j & \text{if } 0 \le j \le 4, \\
+    a & \text{if } j \ge 5 \text{ and } j \text{ is odd}, \\
+    b & \text{if } j \ge 5 \text{ and } j \text{ is even}.
+  \end{cases}
+\]
+For $t = 2$, this produces the $9$-bit mask $\mathrm{expand}_2(r_7) = (b_0,b_1,b_2,b_3,b_4,a,b,a,b)$.
+
+\begin{theorem}[Universal 2-Column Tail Expansion]\label{thm:expand}
+Let $R = [r^{(0)}, \dots, r^{(m-1)}]$ be a list of $7$-bit row codes. If the $9$-column grid $\mathrm{expand}_2(R)$ is a PTDS of $\Cyl{9}{m}$, then for every integer $t \ge 2$, the $(2t+5)$-column grid $\mathrm{expand}_t(R)$ is a PTDS of $\Cyl{2t+5}{m}$.
+\end{theorem}
+
+\begin{proof}
+Define the column projection $\pi_t : \{0,\dots,2t+4\} \to \{0,\dots,8\}$ by
+\[
+  \pi_t(j) =
+  \begin{cases}
+    j & \text{if } j \le 6, \\
+    8 & \text{if } j = 2t + 4, \\
+    7 & \text{if } 6 < j < 2t + 4 \text{ and } j \text{ is odd}, \\
+    6 & \text{if } 6 < j < 2t + 4 \text{ and } j \text{ is even}.
+  \end{cases}
+\]
+A direct case check shows that for every $j \in \{0,\dots,2t+4\}$ and every $7$-bit code $r_7$, the bits at $j$, $(j-1)\bmod(2t+5)$, and $(j+1)\bmod(2t+5)$ in $\mathrm{expand}_t(r_7)$ match the bits at $\pi_t(j)$, $(\pi_t(j)-1)\bmod 9$, and $(\pi_t(j)+1)\bmod 9$ in $\mathrm{expand}_2(r_7)$. Hence $\sigma_{\mathrm{expand}_t(R)}(i,j) = \sigma_{\mathrm{expand}_2(R)}(i, \pi_t(j))$ for all $(i,j)$. Moreover, for every $j \in \{0,\dots,2t+4\}$, the pair $\bigl(\pi_t(j), \pi_t((j+1)\bmod(2t+5))\bigr)$ is adjacent on $C_9$ (either $+1$ or $-1$ modulo $9$, bouncing between columns $6$ and $7$ across the periodic interior and stepping $7 \to 8 \to 0$ at the right wrap-around). Therefore total domination, horizontal properness, and vertical properness all pull back directly from $\Cyl{9}{m}$ to $\Cyl{2t+5}{m}$.
+\end{proof}
+
+\subsection{Universal 2-Row Pumping ($q \in \{0,1,2\} \Rightarrow$ All $q \ge 0$)}
+
+Given a top cap $\mathrm{top}$, a bottom cap $\mathrm{bot}$, and a $2$-row periodic kernel $[A, B]$ of $n$-bit row masks, define the $q$-pumped row sequence
+\[
+  \mathrm{Pump}(\mathrm{top}, A, B, q, \mathrm{bot}) = \mathrm{top} \mathbin{\Vert} [A,B]^q \mathbin{\Vert} \mathrm{bot}
+\]
+of length $m = |\mathrm{top}| + 2q + |\mathrm{bot}|$.
+
+\begin{theorem}[Universal 2-Row Pumping]\label{thm:pump}
+If $\mathrm{Pump}(\mathrm{top}, A, B, q, \mathrm{bot})$ is a PTDS of $\Cyl{n}{|\mathrm{top}|+2q+|\mathrm{bot}|}$ for $q \in \{0, 1, 2\}$, then it is a PTDS for every integer $q \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Let $L = |\mathrm{top}|$ and suppose $q \ge 2$. Map each row index $i \in \{0,\dots, L + 2q + |\mathrm{bot}| - 1\}$ to an index $\rho_q(i) \in \{0,\dots, L + 4 + |\mathrm{bot}| - 1\}$ in the $q = 2$ grid by
+\[
+  \rho_q(i) =
+  \begin{cases}
+    i & \text{if } i < L + 2, \\
+    i + 4 - 2q & \text{if } i \ge L + 2q - 2, \\
+    L + 2 & \text{if } L + 2 \le i < L + 2q - 2 \text{ and } (i - L) \text{ is even}, \\
+    L + 1 & \text{if } L + 2 \le i < L + 2q - 2 \text{ and } (i - L) \text{ is odd}.
+  \end{cases}
+\]
+In the middle periodic band, $\rho_q(i) \in \{L+1, L+2\}$, so $\rho_q(i)-1$, $\rho_q(i)$, and $\rho_q(i)+1$ all remain strictly inside the $4$-row periodic band $\{L, L+1, L+2, L+3\}$ of the $q = 2$ grid with identical row parities. Consequently, every row $i$ in the $q$-pumped grid has the exact same $(\text{prev}, \text{cur}, \text{next})$ row triple as row $\rho_q(i)$ in the $q = 2$ grid, and every vertically adjacent pair $(i, i+1)$ maps to an adjacent pair $(\rho_q(i), \rho_q(i)\pm 1)$ in the $q = 2$ grid. Thus total domination, horizontal properness, and vertical properness all pull back from $q = 2$ to every $q \ge 2$.
+\end{proof}
+
+\subsection{Explicit Templates Completing Theorem~\ref{thm:main}}
+
+Table~\ref{tab:templates} lists the complete set of explicit row-mask templates (in decimal, MSB-first) covering every valid pair $(n,m)$ for odd $n \ge 5$ and $m \ge 3$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete explicit PTDS templates for odd $n \ge 5$ and $m \ge 3$ ($m \ne 4$, $(n,m) \notin \{(5,6),(5,8)\}$). For $n \ge 9$, all masks are $7$-bit codes expanded via $\mathrm{expand}_t$ ($n = 2t+5$).}
+\label{tab:templates}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Width $n$ & Height $m$ & Row Masks (Decimal, MSB-first) \\
+\midrule
+$n = 5$ & $m = 3$ & $[11, 29, 11]$ \\
+        & $m = 5$ & $[11, 14, 10, 18, 29]$ \\
+        & $m = 10$ & $[11, 29, 15, 22, 28, 10, 23, 27, 9, 23]$ \\
+        & odd $m = 7 + 2q$ & $\mathrm{top}=[28,13,5,15,5]$, $[A,B]=[15,5]$, $\mathrm{bot}=[9,30]$ \\
+        & even $m = 12 + 2q$ & $\mathrm{top}=[28,13,5,15,5]$, $[A,B]=[15,5]$, $\mathrm{bot}=[13,28,9,23,15,10,23]$ \\
+\midrule
+$n = 7$ & $m = 3$ & $[43, 125, 43]$ \\
+        & $m = 5$ & $[15, 114, 7, 85, 51]$ \\
+        & $m = 6$ & $[27, 45, 124, 15, 118, 109]$ \\
+        & $m = 7$ & $[15, 114, 6, 86, 85, 60, 117]$ \\
+        & $m = 8$ & $[15, 114, 7, 85, 59, 112, 55, 110]$ \\
+        & $m = 10$ & $[15, 114, 7, 85, 19, 84, 101, 71, 93, 59]$ \\
+        & odd $m = 9 + 2q$ & $\mathrm{top}=[23,51,21,63,21,63]$, $[A,B]=[21,63]$, $\mathrm{bot}=[5,41,126]$ \\
+        & even $m = 12 + 2q$ & $\mathrm{top}=[23,51,21,63,21,63]$, $[A,B]=[21,63]$, $\mathrm{bot}=[5,45,116,60,55,91]$ \\
+\midrule
+odd $n \ge 9$ & $m = 3$ & $[45, 119, 45]$ \\
+($n = 2t+5$)  & $m = 6$ & $[55, 90, 121, 127, 45, 91]$ \\
+              & $m = 8$ & $[29, 95, 25, 74, 119, 114, 55, 110]$ \\
+              & odd $m = 5 + 2q$ & $\mathrm{top}=[57,91,105,91]$, $[A,B]=[105,91]$, $\mathrm{bot}=[57]$ \\
+              & even $m = 10 + 2q$ & $\mathrm{top}=[57,91,105,91]$, $[A,B]=[105,91]$, $\mathrm{bot}=[25,82,79,94,53,91]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:p28}]
+Necessity follows immediately from Theorem~\ref{thm:p4} ($m \ne 4$) and Theorem~\ref{thm:c5} ($(n,m) \notin \{(5,6),(5,8)\}$). For sufficiency, every direct grid and every $q \in \{0,1,2\}$ instance of the six pumped families in Table~\ref{tab:templates} satisfies the PTDS conditions (verified directly in both Lean~4 and Python~3). Applying Theorem~\ref{thm:pump} yields a PTDS for all valid $m \ge 3$ when $n = 5$ and $n = 7$, and for $n = 9$; applying Theorem~\ref{thm:expand} lifts the $n = 9$ constructions to every odd $n = 2t + 5 \ge 9$. Corollary~\ref{cor:p28} is the specialization to $m \ge 6$, $m \not\equiv 3 \pmod 4$.
+\end{proof}
+
+\section{Formal Verification in Pure Lean 4.36.0}
+
+The entire proof is formalized from first principles in pure \textbf{Lean~4.36.0} with zero external dependencies (zero Mathlib, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{axiom}, zero \texttt{native\_decide}). Every finite certificate is checked by the Lean~4 kernel itself via \texttt{decide}. Table~\ref{tab:lean} summarizes the module structure.
+
+\begin{table}[htbp]
+\centering
+\caption{Module summary of the pure Lean~4.36.0 formalization (\texttt{CylindricalPTDS}).}
+\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+Module & Lines & Thms & Contents \\
+\midrule
+\texttt{CylindricalPTDS/Defs.lean} & 771 & 20 & \texttt{CylGrid}, \texttt{IsPTDS}, \texttt{isPTDS\_expandR9}, \texttt{checkCylMasks\_pumped} \\
+\texttt{CylindricalPTDS/Constructions.lean} & 217 & 38 & Explicit templates and \texttt{exists\_ptds\_odd\_ge5} \\
+\texttt{CylindricalPTDS/P4NonExistence.lean} & 352 & 23 & 16-nibble DAG-rank + 2-color certificate, \texttt{not\_ptds\_odd\_P4} \\
+\texttt{CylindricalPTDS/C5NonExistence.lean} & 615 & 40 & Meet-in-the-middle $\Reach_2$--$\Reach_5$, \texttt{not\_ptds\_C5\_P6/P8} \\
+\texttt{CylindricalPTDS/Main.lean} & 62 & 3 & \texttt{odd\_cylinder\_ptds\_iff}, \texttt{problem\_2\_8\_classification} \\
+\texttt{CylindricalPTDS.lean} & 5 & 0 & Root import module \\
+\midrule
+\textbf{Total} & \textbf{2,022} & \textbf{124} & \texttt{lake clean \&\& lake build}: 14/14 jobs, 0 warnings \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Auditing \texttt{\#print axioms} on \texttt{odd\_cylinder\_ptds\_iff} and \texttt{problem\_2\_8\_classification} confirms dependence strictly on the standard Lean~4 core axioms \texttt{[propext, Classical.choice, Quot.sound]} (and \texttt{odd\_P4\_obstruction} depends only on \texttt{[propext, Quot.sound]}). An independent zero-dependency Python~3 script (\texttt{verify\_cylindrical\_ptds.py}) additionally checks all $240$ valid pairs $(n,m)$ with odd $5 \le n \le 25$ and $3 \le m \le 25$, re-computes the Tarjan SCC bipartiteness of $D_4$, and independently confirms the exact transfer-matrix DP counts for $C_5$.
+
+\begin{thebibliography}{9}
+\bibitem{CJOZ2024}
+E.~Chatterjee, N.~Jent, S.~Osborn, and P.~Zhang,
+\emph{Proper total dominating sets in graphs},
+Electron. J. Math. \textbf{7} (2024), 58--68.
+\url{https://shahindp.com/Electron_J_Math/v7/EJM24_v7_pp58-68.pdf}
+
+\bibitem{OZ2026}
+S.~Osborn and P.~Zhang,
+\emph{From princes on chessboards to proper total domination in graphs},
+J. Combin. Math. Combin. Comput. \textbf{129} (2026), 33--48.
+DOI: \texttt{10.61091/jcmcc129-03}.
+\url{https://combinatorialpress.com/jcmcc-articles/volume-129/from-princes-on-chessboards-to-proper-total-domination-in-graphs/}
+\end{thebibliography}
+
+\end{document}

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "121 projects have provisional six-component scores; 2 remain Pending in the registry. Counts are registry-derived; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem.",
+  "assessment_note": "122 projects have provisional six-component scores; 2 remain Pending in the registry. Counts are registry-derived; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -14,7 +14,7 @@
   "counts": {
     "O": 0,
     "E": 2,
-    "A": 11,
+    "A": 12,
     "P": 78,
     "D": 27,
     "T": 3,
@@ -3377,6 +3377,35 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional six-dimension estimate based on the two explicit bijections, supplied Lean source and focused priority review; no independent mathematical or global priority certification."
+    },
+    "papers/osborn-zhang-cylindrical-ptds": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 65,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 12,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 4
+      },
+      "basis": "Provisional first complete resolution of Osborn–Zhang (2026) Problem 2.8, extended to an exact classification for all odd n >= 5 and m >= 3. The proof combines finite-state nonexistence certificates with two infinite lifting constructions; Lean formalization and independent Python verification are supplied.",
+      "total": 65,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.61091/jcmcc129-03",
+        "https://doi.org/10.3390/sym18071092",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/osborn-zhang-cylindrical-ptds",
+        "https://github.com/search?q=%22CylindricalPTDS%22&type=code",
+        "https://github.com/search?q=%22odd_cylinder_ptds_iff%22&type=code"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component estimate for the supplied complete classification and its Lean formalization; mathematical and Lean priority remain provisional pending external confirmation and peer review."
     }
   }
 }

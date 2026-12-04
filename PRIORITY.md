@@ -78,6 +78,7 @@ This register preserves the repository's recorded priority assessments and attri
 | [f-exclusive K₁,₂ extremal bounds](papers/edge-mappings-p3/) | Provisional; definitions and original star bounds credited |
 | [Unconditional Linear-Edge Perfectly Pebblable Graphs](papers/sparse-perfect-pebbling/) | Provisional for these unconditional results; the pebbling framework, complete-graph result, ASH-based sparse existence, and ASH-based block-wheel result are credited to Csernák–Soukup ([2604.22341](https://arxiv.org/abs/2604.22341), [2610.09650](https://arxiv.org/abs/2610.09650), Theorems 6.9, 6.11, 6.13) |
 | [Samuel–Joseph upper domatic conjecture disproof](papers/samuel-joseph-upper-domatic/) | Provisional for recognition and infinite family; Samuel–Joseph Figure 8(a) and prior clique-order bound credited |
+| [Osborn–Zhang 2026 Problem 2.8 — cylindrical PTDS](papers/osborn-zhang-cylindrical-ptds/PRIORITY.md) | Mathematics: 🟡 provisional first complete resolution; Problem 2.8 was open in JCMCC 129 (2026), and the same authors still described the odd-$n\geq5$ cylindrical characterization as unknown on 2026-06-27. Lean: 🟡 provisional first public formalization; exact-identifier public GitHub searches found no equivalent implementation. See the project priority note. |
 
 ### Discrete optimization
 

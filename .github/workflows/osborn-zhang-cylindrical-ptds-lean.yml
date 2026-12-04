@@ -1,0 +1,106 @@
+name: Osborn–Zhang Cylindrical PTDS — Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/osborn-zhang-cylindrical-ptds/**'
+      - '.github/workflows/osborn-zhang-cylindrical-ptds-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/osborn-zhang-cylindrical-ptds/**'
+      - '.github/workflows/osborn-zhang-cylindrical-ptds-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the supplied Lean project
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/cylindrical-ptds"
+          mkdir -p "$project"
+          unzip -q papers/osborn-zhang-cylindrical-ptds/proof-bundle.zip -d "$project"
+          test -s "$project/lakefile.toml"
+          test -s "$project/lean-toolchain"
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean and audit theorem axioms
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/cylindrical-ptds"
+          lean --version
+          lake build
+          cat > Verification.lean <<'LEAN'
+          import CylindricalPTDS.Main
+          #print axioms CylindricalPTDS.odd_cylinder_ptds_iff
+          #print axioms CylindricalPTDS.problem_2_8_classification
+          #print axioms CylindricalPTDS.odd_P4_obstruction
+          LEAN
+          lake env lean Verification.lean | tee "$RUNNER_TEMP/lean-axioms.txt"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/lean-axioms.txt"; then
+            echo "Lean output contains sorryAx."
+            exit 1
+          fi
+          if grep -REn '^[[:space:]]*(axiom|opaque)[[:space:]]' . --include='*.lean'; then
+            echo "Custom axiom or opaque declaration found."
+            exit 1
+          fi
+      - name: Run independent Python verification
+        run: |
+          set -euo pipefail
+          python3 papers/osborn-zhang-cylindrical-ptds/verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: osborn-zhang-lean-axioms
+          path: ${{ runner.temp }}/lean-axioms.txt
+          if-no-files-found: error
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: osborn-zhang-lean-axioms
+          path: $RUNNER_TEMP/lean-audit
+      - name: Publish versioned release after successful CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=osborn-zhang-cylindrical-ptds-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          test -s "$RUNNER_TEMP/lean-audit/lean-axioms.txt"
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          Resolves Osborn–Zhang (JCMCC 129, 2026) Problem 2.8.
+          The broader theorem classifies all odd n >= 5 and m >= 3:
+          C_n □ P_m has a PTDS iff m != 4 and (n,m) is not (5,6) or (5,8).
+          The proof includes a universal P4 obstruction, exact C5 transfer-matrix
+          exclusions, constructive templates, and two infinite lifting theorems.
+          Lean 4.36.0 verification and independent Python checks passed in CI.
+          NOTES
+          printf '\nCI run: https://github.com/%s/actions/runs/%s\nSource commit: %s\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" >> "$RUNNER_TEMP/release-notes.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Osborn–Zhang Cylindrical PTDS v1.0.0" --notes-file "$RUNNER_TEMP/release-notes.md" --latest=false \
+            papers/osborn-zhang-cylindrical-ptds/manuscript.pdf \
+            papers/osborn-zhang-cylindrical-ptds/manuscript.tex \
+            papers/osborn-zhang-cylindrical-ptds/proof-bundle.zip \
+            papers/osborn-zhang-cylindrical-ptds/verify.py \
+            "$RUNNER_TEMP/lean-audit/lean-axioms.txt"
+          gh release view "$tag" --json isDraft,assets,url | jq -e '.isDraft == false and ([.assets[] | select(.size > 0)] | length == 5)'

@@ -137,11 +137,28 @@ open C1Intervals
 private theorem hopf_eval_div (a b : Expr) (k l : ℝ) :
     (a / b).eval k l = a.eval k l / b.eval k l := rfl
 
-private def hopfNColumnExpr (i : Fin 4) : Expr :=
+def hopfNColumnExpr (i : Fin 4) : Expr :=
   let A := c1LinearizationExpr .k .l
   let B (i : Fin 4) := A i 0*A 0 0+A i 1*A 1 0+A i 2*A 2 0+A i 3*A 3 0
   let T := c1TraceExpr
   Expr.neg (A i 0*(B 0+T/2) + A i 1*B 1 + A i 2*B 2 + A i 3*B 3) * Expr.inv T
+
+/-- Coordinatewise exact expression for the oriented nilpotent image of
+the first basis vector; this is the major axis used by the quartic average. -/
+theorem c1_hopf_v_expr_eval {k l : ℝ} (hz : CollisionFree (kite k l)) (i : Fin 4) :
+    (c1HopfNilpotent (c1PhysicalMatrix k l) (c1ReducedTrace k l/2) *ᵥ c1Basis 0) i =
+      (hopfNColumnExpr i).eval k l := by
+  have hA := c1_physical_matrix_eq k l hz
+  rw [c1_basis_eq_single,Matrix.mulVec_single_one]
+  let A : C1RealMatrix := c1PhysicalMatrix k l
+  change (c1HopfNilpotent A (c1ReducedTrace k l/2)) i 0 = _
+  have ha (i j : Fin 4) : A i j = (c1LinearizationExpr .k .l i j).eval k l := hA i j
+  simp only [c1HopfNilpotent,Matrix.smul_apply,smul_eq_mul,c1HopfSquareShift,
+    Matrix.mul_apply,Matrix.add_apply,Matrix.one_apply,Fin.sum_univ_succ,Fin.sum_univ_zero,
+    add_zero,mul_ite,mul_one,mul_zero]
+  simp only [ha,c1ReducedTrace,hopfNColumnExpr]
+  norm_num [Expr.eval,hopf_eval_div,div_eq_mul_inv]
+  ring
 
 private def hopfKineticExpr : Expr :=
   let m := c1CirculationExpr .k .l
@@ -160,24 +177,12 @@ theorem c1_hopf_kinetic_sign {k l : ℝ} (hk : k ∈ c1K)
     (1062/100000 : ℝ) < c1SectionTwoForm m (c1HopfNilpotent A s *ᵥ e) e ∧
       c1SectionTwoForm m (c1HopfNilpotent A s *ᵥ e) e < (1064/100000 : ℝ) := by
   dsimp only
-  have hA := c1_physical_matrix_eq k l
-    (kite_collisionFree ((c1_rotation_nonzero hk
-      (show l ∈ c1L from ⟨(by norm_num [hopfWindowL,hopfLoQ] :
-        (4767/4000 : ℝ) ≤ hopfWindowL.lo).trans hwin.1,
-        hwin.2.trans (by norm_num [hopfWindowL,hopfHiQ])⟩)).1.ne'))
+  have hz := kite_collisionFree ((c1_rotation_nonzero hk
+    (show l ∈ c1L from ⟨(by norm_num [hopfWindowL,hopfLoQ] :
+      (4767/4000 : ℝ) ≤ hopfWindowL.lo).trans hwin.1,
+      hwin.2.trans (by norm_num [hopfWindowL,hopfHiQ])⟩)).1.ne')
   have hK := c1_root_in_hopf_window hk hwin hF
-  have he (i : Fin 4) : (c1HopfNilpotent (c1PhysicalMatrix k l)
-      (c1ReducedTrace k l/2) *ᵥ c1Basis 0) i = (hopfNColumnExpr i).eval k l := by
-    rw [c1_basis_eq_single,Matrix.mulVec_single_one]
-    let A : C1RealMatrix := c1PhysicalMatrix k l
-    change (c1HopfNilpotent A (c1ReducedTrace k l/2)) i 0 = _
-    have ha (i j : Fin 4) : A i j = (c1LinearizationExpr .k .l i j).eval k l := hA i j
-    simp only [c1HopfNilpotent,Matrix.smul_apply,smul_eq_mul,c1HopfSquareShift,
-      Matrix.mul_apply,Matrix.add_apply,Matrix.one_apply,Fin.sum_univ_succ,Fin.sum_univ_zero,
-      add_zero,mul_ite,mul_one,mul_zero]
-    simp only [ha,c1ReducedTrace,hopfNColumnExpr]
-    norm_num [Expr.eval,hopf_eval_div,div_eq_mul_inv]
-    ring
+  have he (i : Fin 4) := c1_hopf_v_expr_eval hz i
   have he' : c1SectionTwoForm (kiteCirculation k l)
       (c1HopfNilpotent (c1PhysicalMatrix k l) (c1ReducedTrace k l/2) *ᵥ c1Basis 0)
       (c1Basis 0) = hopfKineticExpr.eval k l := by

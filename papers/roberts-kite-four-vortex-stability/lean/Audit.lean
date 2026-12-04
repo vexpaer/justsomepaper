@@ -1,3 +1,4 @@
+import C1HopfFourSamples
 import C1SymbolicJet
 import C1HopfPreconditioner
 import C1HopfCoefficientCertificate
@@ -422,3 +423,19 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_residual_entry_of_check
 #print axioms KiteDynamics.c1_hopf_preconditioner_abs_row
 #print axioms KiteDynamics.c1_hopf_residual_of_raw_bound
+
+#print axioms KiteDynamics.C1JetTerm.interval_table_sound
+#print axioms KiteDynamics.C1JetTerm.interval_coeff_sound
+#print axioms KiteDynamics.c1_cubic_rhs_interval_sound
+#print axioms KiteDynamics.c1_quartic_interval_sound
+#print axioms KiteDynamics.c1_raw_residual_interval_sound
+#print axioms KiteDynamics.c1_hopf_raw_residual_all_checked
+#print axioms KiteDynamics.c1_hopf_raw_residual_bound
+#print axioms KiteDynamics.c1_hopf_cubic_enclosure_checked
+#print axioms KiteDynamics.c1_hopf_cubic_generator_checked
+#print axioms KiteDynamics.c1_hopf_quartic_average_four_samples
+#print axioms KiteDynamics.c1_hopf_quartic_average_pos_iff
+#print axioms KiteDynamics.c1_hopf_v_expr_eval
+#print axioms KiteDynamics.c1_hopf_w_expr_eval
+#print axioms KiteDynamics.c1_hopf_sample_expr_eval
+#print axioms KiteDynamics.c1_hopf_sample_interval_sound

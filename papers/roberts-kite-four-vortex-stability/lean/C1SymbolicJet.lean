@@ -119,11 +119,11 @@ def c1ExprTimes : Expr → Expr → Expr
   | a, .lit b => if b = 0 then 0 else .mul a (.lit b)
   | a,b => .mul a b
 
-private theorem c1_expr_plus (k l : ℝ) (a b : Expr) :
+theorem c1_expr_plus (k l : ℝ) (a b : Expr) :
     (c1ExprPlus a b).eval k l = a.eval k l + b.eval k l := by
   cases a <;> cases b <;> simp [c1ExprPlus,Expr.eval] <;> split <;> try simp_all [Expr.eval]
 
-private theorem c1_expr_times (k l : ℝ) (a b : Expr) :
+theorem c1_expr_times (k l : ℝ) (a b : Expr) :
     (c1ExprTimes a b).eval k l = a.eval k l * b.eval k l := by
   cases a <;> cases b <;> simp [c1ExprTimes,Expr.eval] <;>
     split <;> simp_all [Expr.eval]
@@ -131,7 +131,7 @@ private theorem c1_expr_times (k l : ℝ) (a b : Expr) :
 
 def c1ExprFold (s : List Expr) : Expr := s.foldr c1ExprPlus 0
 
-private theorem c1_expr_fold (k l : ℝ) (s : List Expr) :
+theorem c1_expr_fold (k l : ℝ) (s : List Expr) :
     (c1ExprFold s).eval k l = (s.map (Expr.eval k l)).sum := by
   induction s with
   | nil => norm_num [c1ExprFold,Expr.eval]
@@ -259,7 +259,7 @@ private theorem lookup_map (xs : List C1Powers) (f : C1Powers → Expr) {u : C1P
   rw [lookupCoeff,List.getElem?_map,List.getElem?_idxOf hu]
   rfl
 
-private theorem list_mem_iff (u cap : C1Powers) : u ∈ c1PowerList cap ↔ u ≤ cap := by
+theorem list_mem_iff (u cap : C1Powers) : u ∈ c1PowerList cap ↔ u ≤ cap := by
   rw [←List.mem_toFinset,c1_power_list_finset,mem_c1PowerRange]
   rfl
 

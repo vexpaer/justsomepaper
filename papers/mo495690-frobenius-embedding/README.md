@@ -45,12 +45,12 @@ The repository TeX and Python verifier include these corrections. The original D
 - verify_mo495690.py — independent zero-dependency Python checks.
 - The CI workflow builds Lean, audits the main declarations, runs Python checks, compiles the manuscript PDF with LuaLaTeX, and publishes the release.
 
-\`\`\`bash
+```bash
 unzip -q MO495690_Lean_Source.zip -d MO495690_Lean
 cd MO495690_Lean
 lake build
 cd ..
 python3 verify_mo495690.py
-\`\`\`
+```
 
 **O.W.L. research rating:** 🐈 **P** (60/100, provisional). Question 2 is not addressed.

@@ -29,7 +29,7 @@ Related prior Lean work: [Eigenverse — TimeCrystal.lean](https://github.com/be
 
 ## Verification and scope limits
 
-- The supplied source reports Lean 4.36.0 verification, zero sorry, zero warnings, zero custom axioms and 18 **#print axioms** audits. The supplied Gemini verification report says the Lean build passed. The repository CI below performs an independent replay.
+- The supplied source reports Lean 4.36.0 verification, zero sorry, zero warnings, zero custom axioms and 18 **#print axioms** audits. The [GitHub Actions run 47430512038](https://github.com/vexpaer/justsomepaper/actions/runs/47430512038) passed the Lean 4.36.0 build, all 18 theorem axiom audits, and the Python verifier.
 - The Python 3 verifier was executed during this review; all four verification groups passed. These finite regression checks do not replace the universal Lean proofs.
 - The file defines its own **CRing** and **StarCRing** interfaces. It supplies **Int** and generic **Gauss R** instances when **R** has a **CRing** instance; this source does not itself supply a concrete **Real**/**Complex** instance.
 - The Lean Chebyshev theorem is stated in the abstract star-ring form. The real-part recurrence is tested numerically by Python, not separately formalized over \(\mathbb C\).

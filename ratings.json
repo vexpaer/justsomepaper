@@ -221,7 +221,7 @@
         "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/b22-mbl-time-crystal"
       ],
       "assessment_date": "2026-12-05",
-      "assessment_scope": "Preliminary six-component estimate for the scoped Lean formalization only; mathematical priority is not claimed and global Lean priority remains provisional. Based on the original source, the reported Lean 4.36.0 pass, the executed Python verifier, and targeted literature/GitHub searches; repository CI replay pending."
+      "assessment_scope": "Preliminary six-component estimate for the scoped Lean formalization only; mathematical priority is not claimed and global Lean priority remains provisional. Based on the original source, reported Lean 4.36.0 verification, executed Python verifier, and targeted literature/GitHub searches. GitHub Actions run 47430512038 passed the Lean build, 18 theorem axiom audits and Python verifier."
     },
     "formalizations/bartier-deterministic-zombies-pendant": {
       "grade": "D",

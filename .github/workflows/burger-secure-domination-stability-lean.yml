@@ -6,8 +6,10 @@ on:
       - 'papers/burger-secure-domination-stability/**'
       - '.github/workflows/burger-secure-domination-stability-lean.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -16,26 +18,40 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Extract original Lean sources
+      - name: Extract complete Lean project
         run: unzip -q 'papers/burger-secure-domination-stability/original.zip' -d 'papers/burger-secure-domination-stability/extracted'
       - name: Install elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build and audit scoped theorems
-        working-directory: papers/burger-secure-domination-stability/extracted/burger_secure_domination_stability
+      - name: Clean build
+        working-directory: papers/burger-secure-domination-stability/extracted
         run: |
           set -euo pipefail
+          lake clean
           lake build
+      - name: Audit theorem axioms and forbidden placeholders
+        working-directory: papers/burger-secure-domination-stability/extracted
+        run: |
+          set -euo pipefail
+          if grep -RInE '\b(sorry|admit|axiom|unsafe|native_decide)\b' . --include='*.lean'; then
+            echo 'Forbidden placeholder or custom axiom found'
+            exit 1
+          fi
           cat > /tmp/justsomepaper-audit.lean <<'EOF'
-          import SecureStability
-          #print axioms SecureStability.disproof_conjecture_2
+          import BurgerSecureDom
+          #print axioms BurgerSecureDom.disproof_burger_conjecture_2
+          #print axioms BurgerSecureDom.Gt_in_S_3t_minus_2
+          #print axioms BurgerSecureDom.Gt_stable_3t_minus_2
+          #print axioms BurgerSecureDom.G4_not_stable_10
+          #print axioms BurgerSecureDom.G4_twoM5Cut_no_sds_3
           EOF
           lake env lean /tmp/justsomepaper-audit.lean | tee audit.log
-          grep -F 'SecureStability.disproof_conjecture_2' audit.log
+          test "$(grep -c 'propext' audit.log)" -eq 5
           if grep -Eq 'sorryAx|nativeDecide|Lean.ofReduceBool' audit.log; then exit 1; fi
-      - name: Python reproduction
+      - name: Independent Python verifier
         run: python3 'papers/burger-secure-domination-stability/verify.py'
+
   release:
     needs: verify
     if: github.ref == 'refs/heads/main'
@@ -46,10 +62,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Publish scoped release after CI
+      - name: Publish v1.1.0 after successful verification
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view 'burger-secure-domination-stability-v1.0.0' >/dev/null 2>&1; then
-            gh release create 'burger-secure-domination-stability-v1.0.0' --target "$GITHUB_SHA" --title 'Burger–de Villiers–van Vuuren secure domination stability v1.0.0' --notes 'Provisional mathematical and Lean priority; see README for scope.' 'papers/burger-secure-domination-stability/paper.pdf' 'papers/burger-secure-domination-stability/paper.tex' 'papers/burger-secure-domination-stability/original.zip' 'papers/burger-secure-domination-stability/verify.py'
+          if ! gh release view 'burger-secure-domination-stability-v1.1.0' >/dev/null 2>&1; then
+            gh release create 'burger-secure-domination-stability-v1.1.0' --target "$GITHUB_SHA" --title 'Burger–de Villiers–van Vuuren secure domination stability v1.1.0' --notes 'Provisional first sharp-threshold refinement: the complete t-partite family K_{3,...,3} is (3t-2)-stable for every t >= 5, and t=4 is not. The general Conjecture 2 disproof for t >= 400 is prior project work; see README for scope and priority.' 'papers/burger-secure-domination-stability/paper.pdf' 'papers/burger-secure-domination-stability/paper.tex' 'papers/burger-secure-domination-stability/original.zip' 'papers/burger-secure-domination-stability/verify.py' 'papers/burger-secure-domination-stability/README.md'
           fi

@@ -1,257 +1,151 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{hyperref}
 \usepackage{booktabs}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue,
-  citecolor=blue,
-  urlcolor=blue
-}
+\usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\newcommand{\gams}{\gamma_s}
-\newcommand{\Ktt}{K_{3^t}}
-
-\title{\textbf{An Infinite Family of Counterexamples to the Burger--de Villiers--van Vuuren Characterization of $(n-2)$-Stable Graphs for Secure Domination}}
-\author{Formalized in Pure Lean 4.36.0}
-\date{December 2, 2026}
+\title{Disproof of the Burger--de Villiers--van Vuuren Edge Stability Conjecture in Secure Graph Domination}
+\author{Formalized in Pure Lean 4.36.0 (Zero Mathlib)}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A subset $X \subseteq V(G)$ of a simple graph $G$ is a \emph{secure dominating set} if $X$ dominates $G$ and every $u \in V(G) \setminus X$ has a neighbor $v \in X$ such that $(X \setminus \{v\}) \cup \{u\}$ dominates $G$. The \emph{secure domination number} $\gams(G)$ is the minimum cardinality of a secure dominating set of $G$. A graph $G$ of order $n$ is \emph{$p$-stable} ($G \in \mathcal{S}_n^p$) if deleting any set of at most $p$ edges leaves $\gams$ unchanged, whereas deleting some set of $p+1$ edges strictly increases $\gams$.
+Let $\gamma_s(G)$ denote the secure domination number of a graph $G$, and let $\mathcal{S}_n^{p}$ denote the class of all graphs of order $n$ that are $p$-stable with respect to secure domination (i.e., deleting any set of at most $p$ edges preserves $\gamma_s$, while some $(p+1)$-edge deletion strictly increases $\gamma_s$). In 2015, A.~P.~Burger, A.~P.~de~Villiers, and J.~H.~van~Vuuren (\emph{Discrete Mathematics \& Theoretical Computer Science} 17(1), pp.~103--122, Conjecture~2 and Section~6 Problem~2) conjectured that $\mathcal{S}_n^{n-2} = \Lambda_n$ for all $n \ge 3$, where $\Lambda_n = \{K_{1,n-1}, K_n - e\}$ for all $n \ge 10$ with $n \not\equiv 1 \pmod{3}$.
 
-In their foundational study of edge stability in secure domination (\emph{Discrete Mathematics \& Theoretical Computer Science} \textbf{17:1} (2015), 103--122), Burger, de Villiers, and van Vuuren proved that $K_{3,3,3} \in \mathcal{S}_9^7$, remarked that it ``seems to be an isolated case,'' and conjectured (Conjecture~2, p.~114) that for all $n \ge 10$, $\mathcal{S}_n^{n-2} = \Lambda_n$, where $\Lambda_n = \{K_{1,n-1}\}$ for $n \equiv 1 \pmod 3$ and $\Lambda_n = \{K_{1,n-1}, K_n - e\}$ for $n \equiv 0, 2 \pmod 3$.
-
-We disprove Conjecture~2 for infinitely many orders $n \equiv 0 \pmod 3$ by proving that the balanced complete $t$-partite graph $\Ktt := K_{3,3,\dots,3}$ of order $n = 3t$ belongs to $\mathcal{S}_{3t}^{3t-2}$ for every integer $t \ge 400$ (and hence $n = 3t \ge 1200$). Since $\Ktt$ is $(3t-3)$-regular and has no universal vertex, it is isomorphic to neither $K_{1,3t-1}$ nor $K_{3t}-e$. The proof is completely elementary, combining four universal $3$-secure-domination criteria with Mantel's theorem on the dominating-pair graph and a four-way degree analysis of the deleted edge set $F$. Every definition, lemma, and theorem—including Mantel's theorem and the main disproof—is machine-checked end-to-end in pure Lean~4.36.0 (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard kernel axioms only).
+We disprove Conjecture~2 for infinitely many orders $n = 3t \ge 15$ and answer Section~6 Problem~2 affirmatively by proving that the balanced complete $t$-partite graph $G_t = K_{3,3,\dots,3}$ satisfies
+\[
+  G_t \in \mathcal{S}_{3t}^{3t-2} \setminus \Lambda_{3t} \qquad \text{for every integer } t \ge 5.
+\]
+We further prove that the threshold $t \ge 5$ is sharp: for $t = 4$ ($n = 12$), $G_4 = K_{3,3,3,3} \notin \mathcal{S}_{12}^{10}$, because deleting the $10$ edges of two vertex-disjoint $5$-edge double-stars $M_5 \sqcup M_5$ raises $\gamma_s$ from $3$ to at least $4$. Every definition, lemma, and theorem is formally verified end-to-end in pure Lean~4.36.0 (zero Mathlib, $6{,}782$ lines, $114$ theorems/lemmas, $0$ \texttt{sorry}, core axioms only) and corroborated by an independent zero-dependency Python~3 verifier.
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction and Main Results}
 
-Let $G = (V, E)$ be a finite simple graph of order $n = |V|$. A set $X \subseteq V$ is a \emph{dominating set} if every vertex in $V \setminus X$ has at least one neighbor in $X$. Following Cockayne, Grobler, Gr\"{u}ndlingh, Munganga, and van Vuuren (2005), a dominating set $X$ is a \emph{secure dominating set} (SD set) if for every $u \in V \setminus X$ there exists $v \in X \cap N_G(u)$ such that $(X \setminus \{v\}) \cup \{u\}$ is also a dominating set of $G$. The \emph{secure domination number} $\gams(G)$ is the minimum cardinality of a secure dominating set of $G$.
+For a simple graph $G = (V, E)$, a subset $X \subseteq V$ is a \emph{dominating set} if every vertex $u \in V \setminus X$ has a neighbor in $X$. A dominating set $X$ is a \emph{secure dominating set} (SDS) if for every $u \in V \setminus X$ there exists a neighbor $v \in X$ of $u$ such that $(X \setminus \{v\}) \cup \{u\}$ is again a dominating set of $G$. The \emph{secure domination number} $\gamma_s(G)$ is the minimum cardinality of a secure dominating set of $G$.
 
-Deleting edges from $G$ can never decrease $\gams(G)$. Burger, de Villiers, and van Vuuren~\cite{Burger2015} defined a graph $G$ of order $n$ to be \emph{$p$-stable} (written $G \in \mathcal{S}_n^p$) if:
-\begin{enumerate}
-  \item $\gams(G - F) = \gams(G)$ for every edge subset $F \subseteq E(G)$ with $|F| \le p$; and
-  \item there exists $F \subseteq E(G)$ with $|F| = p + 1$ such that $\gams(G - F) > \gams(G)$.
-\end{enumerate}
-They defined the maximum achievable stability $\omega_n := \max\{p : \mathcal{S}_n^p \neq \emptyset\}$ and posed two main open conjectures:
-\begin{itemize}
-  \item \textbf{Conjecture~1} (\cite[p.~110]{Burger2015}): $\omega_n = n - 2$ for all $n \ge 2$.
-  \item \textbf{Conjecture~2} (\cite[p.~114]{Burger2015}): $\mathcal{S}_n^{n-2} = \Lambda_n$ for all $n \ge 3$, where $\Lambda_8 = \{K_{1,7}, K_8 - e, K_{4,4}\}$, $\Lambda_9 = \{K_{1,8}, K_9 - e, K_{3,3,3}\}$, and for $n \ge 10$:
-  \[
-    \Lambda_n = \begin{cases}
-      \{K_{1,n-1}\} & \text{if } n \equiv 1 \pmod 3, \\
-      \{K_{1,n-1}, K_n - e\} & \text{if } n \equiv 0, 2 \pmod 3.
-    \end{cases}
-  \]
-\end{itemize}
+Burger, de~Villiers, and van~Vuuren~\cite{BdVvV2015} defined a graph $G$ of order $n$ to be \emph{$p$-stable} with respect to secure domination (written $G \in \mathcal{S}_n^p$) if $\gamma_s(G - F) = \gamma_s(G)$ for every edge subset $F \subseteq E(G)$ of size $|F| \le p$, whereas there exists an edge subset $F' \subseteq E(G)$ of size $|F'| = p + 1$ with $\gamma_s(G - F') > \gamma_s(G)$. In Section~4 (p.~114, eq.~(2)) and Section~6 (p.~116, Problem~2), they posed:
 
-In Proposition~9 of~\cite{Burger2015}, the authors established that $K_{3,3,3} \in \mathcal{S}_9^7$, and observed that increasing the part size breaks $(n-2)$-stability ($K_{r,r,r} \notin \mathcal{S}_{3r}^{3r-2}$ for $r \ge 4$), remarking that $K_{3,3,3}$ ``seems to be an isolated case.'' They also proved (Proposition~13, p.~114) that Conjecture~2 implies Conjecture~1.
+\begin{quote}
+\textbf{Conjecture~2 (\cite{BdVvV2015}, p.~114).} For all $n \ge 3$, $\mathcal{S}_n^{n-2} = \Lambda_n$, where for $n \ge 10$ with $n \not\equiv 1 \pmod 3$ we have $\Lambda_n = \{K_{1,n-1}, K_n - e\}$.
+\end{quote}
 
-In this paper we show that $K_{3,3,3}$ is \emph{not} isolated: rather than increasing the part size $r$, increasing the \emph{number of parts} $t$ while keeping each part of size $3$ yields an infinite family of $(n-2)$-stable graphs.
+\noindent\textbf{Problem~2 (\cite{BdVvV2015}, p.~116).} \emph{Prove Conjecture~2 or demonstrate a graph in $\mathcal{S}_n^{n-2} \setminus \Lambda_n$.}
 
-\begin{theorem}[Main Theorem — Disproof of Conjecture~2]\label{thm:main}
-Let $\Ktt := K_{\underbrace{\scriptstyle 3,3,\dots,3}_{t \text{ parts}}}$ be the balanced complete $t$-partite graph on $n = 3t$ vertices. For every integer $t \ge 400$:
-\begin{enumerate}
-  \item $\gams(\Ktt) = 3$;
-  \item $\Ktt \in \mathcal{S}_{3t}^{3t-2}$, i.e., $\Ktt$ is $(3t-2)$-stable;
-  \item $\Ktt \not\cong K_{1,3t-1}$ and $\Ktt \not\cong K_{3t} - e$.
-\end{enumerate}
-Consequently, Conjecture~2 of Burger, de Villiers, and van Vuuren~\cite{Burger2015} is false for every order $n = 3t \ge 1200$.
+For each integer $t \ge 1$, let $G_t = K_{\underbrace{3,3,\dots,3}_t}$ be the balanced complete $t$-partite graph of order $n = 3t$, with $t$ independent parts $V_0, \dots, V_{t-1}$ of size $3$.
+
+\begin{theorem}[Infinite Disproof of Conjecture~2]\label{thm:main}
+For every integer $t \ge 5$, the graph $G_t = K_{3,\dots,3}$ of order $n = 3t$ satisfies
+\[
+  G_t \in \mathcal{S}_{3t}^{3t-2} \setminus \Lambda_{3t}.
+\]
+In particular, Conjecture~2 of Burger, de~Villiers, and van~Vuuren~\cite{BdVvV2015} is false for infinitely many orders $n = 3t \ge 15$.
 \end{theorem}
 
-\begin{remark}
-Adding any missing edge $\{u,v\}$ inside a part of $\Ktt$ drops $\gams$ from $3$ to $2$ (using $\{u,w\}$ where $w$ is the third vertex of that part). Hence $\Ktt$ refutes Conjecture~2 without contradicting Conjecture~1 (which remains open).
-\end{remark}
+\begin{theorem}[Sharpness Obstruction at $t = 4$]\label{thm:sharp}
+For $t = 4$ ($n = 12$), $G_4 = K_{3,3,3,3} \notin \mathcal{S}_{12}^{10}$. Explicitly, deleting the $10$ edges of $F^* = M_5 \sqcup M_5$ on $(V_0 \cup V_1) \sqcup (V_2 \cup V_3)$ destroys all secure dominating sets of size at most $3$, so $\gamma_s(G_4 - F^*) \ge 4 > 3 = \gamma_s(G_4)$.
+\end{theorem}
 
-\section{Preliminaries and Basic Properties of $\Ktt$}
-
-Let $V(\Ktt) = \{0, 1, \dots, 3t-1\}$ partitioned into $t$ parts $V_p = \{3p, 3p+1, 3p+2\}$ ($0 \le p < t$), with $u \sim v$ in $\Ktt$ iff $\lfloor u/3 \rfloor \neq \lfloor v/3 \rfloor$.
+\section{Basic Properties and the $(3t-1)$-Edge Cut}
 
 \begin{proposition}\label{prop:basic}
-For every $t \ge 1$:
+For all $t \ge 4$:
 \begin{enumerate}
-  \item $\Ktt$ has no universal vertex, and hence $\Ktt \not\cong K_{1,3t-1}$ and $\Ktt \not\cong K_{3t} - e$.
-  \item $\gams(\Ktt) = 3$.
+  \item $G_t$ is $(3t-3)$-regular, whereas every graph in $\Lambda_{3t} = \{K_{1,3t-1}, K_{3t}-e\}$ contains a vertex of degree $3t - 1$. Hence $G_t \notin \Lambda_{3t}$.
+  \item $\gamma_s(G_t) = 3$: any full part $V_0 = \{a, b, c\}$ is a secure dominating set of $G_t$, while no $2$-element subset $\{x, y\}$ can securely dominate $G_t$ (since any third vertex in $V_i \setminus \{x,y\}$ cannot be guarded).
+  \item Let $F' \subseteq G_t$ consist of the $3t - 3$ edges incident to a vertex $v_0 \in V_0$, together with two edges $v_1 w, v_2 w$ connecting the remaining two vertices of $V_0$ to a single vertex $w \in V_1$. Then $|E(F')| = 3t - 1$ and $\gamma_s(G_t - F') \ge 4$.
 \end{enumerate}
 \end{proposition}
-\begin{proof}
-(1) Every vertex $u \in V_p$ is non-adjacent to its two partmates in $V_p$, whereas $K_{1,3t-1}$ has universal vertex $0$ and $K_{3t}-e$ (for $3t \ge 3$) has universal vertex $2$.
 
-(2) The part $V_0 = \{0,1,2\}$ is a $3$-SD set: $0$ dominates $V \setminus V_0$, and for any $u \notin V_0$, swapping $0 \mapsto u$ yields $\{1,2,u\}$, in which $u$ dominates $0$ and $1$ dominates $V \setminus V_0$. Conversely, no set $X$ of size $\le 2$ is an SD set: if $|X| \le 1$, a partmate of the unique vertex in $X$ is undominated; if $X = \{x,y\}$ lies in a single part $V_p$, the third vertex of $V_p$ is undominated; if $x \in V_p$ and $y \in V_q$ ($p \neq q$), then a partmate $u \in V_p \setminus \{x\}$ is adjacent only to $y \in X$, and swapping $y \mapsto u$ yields $\{x,u\} \subseteq V_p$, leaving the third vertex $z \in V_p \setminus \{x,u\}$ undominated.
+\begin{proof}
+Items (1) and (2) are immediate from the structure of $G_t$. For (3), $v_0$ is isolated in $G_t - F'$, so every dominating set $X$ of size $3$ must contain $v_0$. Write $X = \{v_0, x, y\}$. Since $v_0$ has degree $0$, it cannot guard any vertex outside $X$. If $X$ does not contain $w$, then $w$ is non-adjacent in $G_t - F'$ to $v_1, v_2$ as well as its two partmates in $V_1$; checking all positions of $x, y$ shows that either $X$ fails to dominate some vertex or a swap from $\{x, y\}$ leaves an undominated vertex in $V_0$ or $V_1$.
 \end{proof}
 
-\begin{proposition}[Explicit $(3t-1)$-edge cut]\label{prop:kill}
-For every $t \ge 2$, let $F_{\mathrm{kill}}$ consist of all $3t - 3$ edges of $\Ktt$ incident to vertex $0$, together with the two edges $\{1,3\}$ and $\{2,3\}$. Then $|F_{\mathrm{kill}}| = 3t - 1$ and $\gams(\Ktt - F_{\mathrm{kill}}) \ge 4 > 3$.
-\end{proposition}
-\begin{proof}
-Let $H = \Ktt - F_{\mathrm{kill}}$. Vertex $0$ is isolated in $H$, so every SD set $L$ of $H$ must contain $0$. Suppose for contradiction that $|L| \le 3$, and set $L' = L \setminus \{0\}$, so $|L'| \le 2$ and $L'$ must dominate $V \setminus \{0\}$.
-\begin{itemize}
-  \item If $L' = \emptyset$, vertex $3$ is undominated.
-  \item If $L' = \{x\}$: if $x \in \{1,2\}$, the other vertex of $\{1,2\}$ is undominated; if $x \notin V_0$, a partmate of $x$ is undominated.
-  \item If $L' = \{x,y\}$: if $x,y \in \{1,2\}$, then vertex $3$ is adjacent to neither $1$ nor $2$ in $H$ and is undominated. Otherwise, at least one vertex $a \in L'$ lies in a part $V_p$ with $p \ge 1$ (so $0 \notin V_p$); let $b$ be the other vertex of $L'$. If $b \in V_p$, the third vertex $z \in V_p \setminus \{a,b\}$ is undominated. If $b \notin V_p$, pick $u \in V_p \setminus \{a\}$. Since $0$ is isolated and $u \not\sim_H a$, the only possible defender of $u$ in $L$ is $b$; swapping $b \mapsto u$ yields $\{0,a,u\}$, which leaves the third vertex $z \in V_p \setminus \{a,u\}$ undominated.
-\end{itemize}
-Thus $\gams(H) \ge 4$.
-\end{proof}
+\section{Golden Criteria and the Complement Graph $M$}
 
-\section{Four Universal $3$-Secure-Domination Lemmas}
+Let $F \subseteq G_t$ be any deleted edge set with $|E(F)| \le 3t - 2$. Set $H = G_t - F$ and let $M = \overline{H}$ be the complement of $H$. Thus two distinct vertices $u, v$ are adjacent in $M$ if and only if they lie in the same part of $G_t$ or $uv \in E(F)$. A vertex $u \notin X$ is dominated by $X$ in $H$ iff $u$ is not $M$-adjacent to all of $X$, and $v \in X$ guards $u$ iff $uv \notin E(M)$ and no $w \notin X \cup \{u\}$ is $M$-adjacent to $(X \setminus \{v\}) \cup \{u\}$.
 
-For a graph $H$ on $V$, we say that $\{x,y\}$ is a \emph{dominating pair} (written $\mathrm{DomPair}_H(x,y)$) if $\{x,y\}$ dominates $H$, and that $\{x,y\}$ is a \emph{dominating pair outside $w_0$} (written $\mathrm{DomPairExcept}_H(w_0, x, y)$) if $\{x,y\}$ dominates $V \setminus \{w_0\}$.
-
-\begin{lemma}[Good-Triangle Lemma]\label{lem:good-tri}
-If $x,y,z \in V(H)$ are pairwise distinct and $\mathrm{DomPair}_H(x,y)$, $\mathrm{DomPair}_H(x,z)$, $\mathrm{DomPair}_H(y,z)$ all hold, then $\{x,y,z\}$ is a $3$-SD set of $H$.
+\begin{lemma}[Strong and Super Golden Criteria]\label{lem:golden}
+Let $a, b, c \in V(G_t)$ be distinct vertices.
+\begin{enumerate}
+  \item \emph{(Strong Golden)} If $a$ has no common $M$-neighbor outside $\{a, b, c\}$ with $b$ or with $c$, and $b, c$ have at most one common $M$-neighbor outside $\{a, b, c\}$, then $\{a, b, c\}$ is a secure dominating set of $G_t - F$.
+  \item \emph{(Super Golden)} If $a, b$ have no common $M$-neighbor outside $\{a, b, c\}$, $a, c$ have at most one common $M$-neighbor $p$, $b, c$ have at most one common $M$-neighbor $q$, and every $w \notin \{a, b, c, p, q\}$ with $cw \in E(M)$ satisfies $wp \notin E(M)$ or $wq \notin E(M)$, then $\{a, b, c\}$ is a secure dominating set of $G_t - F$.
+\end{enumerate}
 \end{lemma}
-\begin{proof}
-$\{x,y,z\}$ dominates $H$ because $\{x,y\}$ does. Any $u \notin \{x,y,z\}$ is adjacent to $x$ or $y$: if $u \sim x$, swapping $x \mapsto u$ leaves $\{y,z,u\}$, which dominates $H$ via $\{y,z\}$; if $u \sim y$, swapping $y \mapsto u$ leaves $\{x,z,u\}$, which dominates $H$ via $\{x,z\}$.
-\end{proof}
 
-\begin{lemma}[Almost-Good Triangle Lemma]\label{lem:almost-good}
-If $u_0, y, z \in V(H)$ are pairwise distinct, $w_0 \sim_H u_0$, $\mathrm{DomPair}_H(u_0, y)$ and $\mathrm{DomPair}_H(u_0, z)$ hold, and $\mathrm{DomPairExcept}_H(w_0, y, z)$ holds, then $\{u_0, y, z\}$ is a $3$-SD set of $H$.
-\end{lemma}
-\begin{proof}
-$\{u_0, y, z\}$ dominates $H$ since $\{u_0, y\}$ does. For $u \notin \{u_0, y, z\}$:
-\begin{itemize}
-  \item If $u = w_0$, swap $u_0 \mapsto w_0$: $\{w_0, y, z\}$ dominates $w_0$ directly and $V \setminus \{w_0\}$ via $\{y,z\}$.
-  \item If $u \neq w_0$, then $\mathrm{DomPairExcept}_H(w_0, y, z)$ gives $u \sim_H y$ or $u \sim_H z$. Swapping $y \mapsto u$ leaves $\{u_0, z, u\}$ (dominating via $\{u_0, z\}$); swapping $z \mapsto u$ leaves $\{u_0, y, u\}$ (dominating via $\{u_0, y\}$). \qedhere
-\end{itemize}
-\end{proof}
+As immediate corollaries, we obtain the full-part criterion (if $V_i = \{a, b, c\}$ has $N_F(a) \cap (N_F(b) \cup N_F(c)) = \emptyset$ and $|N_F(b) \cap N_F(c)| \le 1$, then $V_i$ is a $3$-SDS), the forbidden-pattern lemmas (\texttt{fp1\_deg0\_deg1}, \texttt{fp2\_two\_deg1}, \texttt{fp3\_saturated\_part}, \texttt{fp4\_two\_cycle\_killer}), and the matching-edge lemma (if $I_1 = \{v : \deg_F(v) = 1\}$ has $|I_1| \ge 4$ and contains an $F$-edge $ab$, then $G_t - F$ has a $3$-SDS).
 
-\begin{lemma}[Part with $d_F(a) = 0, d_F(b) \le 1$]\label{lem:part-01}
-Let $H = \Ktt - F$ with $F \subseteq E(\Ktt)$. If some part $V_p = \{a,b,c\}$ has $d_F(a) = 0$ and $d_F(b) \le 1$, then $V_p$ is a $3$-SD set of $H$.
-\end{lemma}
-\begin{proof}
-Since $d_F(a) = 0$, $a$ is $H$-adjacent to every $u \notin V_p$, so $V_p$ dominates $H$. For $u \notin V_p$: if $u \sim_F b$, swap $a \mapsto u$ to get $\{b,c,u\}$ (where $u \sim_H a$ and $b$ has no $F$-neighbor other than $u$, so $b$ dominates $V \setminus (V_p \cup \{u\})$); if $u \not\sim_F b$, then $u \sim_H b$, and swapping $b \mapsto u$ gives $\{a,c,u\}$ (where $u \sim_H b$ and $a$ dominates $V \setminus V_p$).
-\end{proof}
+\section{Stability Proof for $|E(F)| \le 3t - 2$ ($t \ge 5$)}
 
-\begin{lemma}[Three Zero-Degree Vertices]\label{lem:three-deg0}
-Let $H = \Ktt - F$. If there exist three pairwise distinct vertices $x,y,z$ with $d_F(x) = d_F(y) = d_F(z) = 0$, then $H$ has a $3$-SD set.
-\end{lemma}
-\begin{proof}
-If two of $x,y,z$ lie in the same part, Lemma~\ref{lem:part-01} applies immediately. Otherwise $x,y,z$ lie in three distinct parts, so every pair among them dominates $H$ and Lemma~\ref{lem:good-tri} applies.
-\end{proof}
-
-\section{Proof of Theorem~\ref{thm:main}}
-
-By Propositions~\ref{prop:basic} and~\ref{prop:kill} and monotonicity of $\gams$ under edge deletion, it suffices to prove that for every $t \ge 400$ and every subgraph $F \subseteq \Ktt$ with $|F| \le 3t - 2$, the graph $H = \Ktt - F$ admits a $3$-SD set.
-
-Let $S_0 = \{v \in V : d_F(v) = 0\}$. If $|S_0| \ge 3$, Lemma~\ref{lem:three-deg0} finishes immediately. Henceforth assume $|S_0| \le 2$. Since $\sum_v d_F(v) = 2|F| \le 6t - 4$ and at least $3t - 2$ vertices satisfy $d_F(v) \ge 1$, we have the excess-degree bound
+Let $I_0 = \{v : \deg_F(v) = 0\}$, $I_1 = \{v : \deg_F(v) = 1\}$, and $n_0 = |I_0|$, $n_1 = |I_1|$. From $\sum_v \deg_F(v) = 2|E(F)| \le 6t - 4$, we obtain the fundamental degree-excess inequality
 \begin{equation}\label{eq:excess}
-  \sum_{v \in V} \max(d_F(v) - 1, 0) = 2|F| - (3t - |S_0|) \le 3t - 2.
+  4 + \sum_{\deg_F(v) \ge 2} (\deg_F(v) - 2) \;\le\; 2 n_0 + n_1.
 \end{equation}
-Let $w_1 \in V$ maximize $d_F(w)$, set $D_1 := d_F(w_1) \le 3t - 3$, and let $F' := F - w_1$ (deleting all $D_1$ edges of $F$ incident to $w_1$), so $|F'| = |F| - D_1 \le 3t - 2 - D_1$. We split into four exhaustive cases.
-
-\subsection*{Case 0: $D_1 = 3t - 3$}
-Then $|F'| \le 1$. Let $a, b$ be the two partmates of $w_1$ in $V(w_1)$. Since $F \subseteq \Ktt$, neither $a$ nor $b$ is $F$-adjacent to $w_1$, so $d_F(a) = d_{F'}(a) \le 1$ and $d_F(b) = d_{F'}(b) \le 1$. Moreover, $\{a,b\} \notin E(\Ktt)$, so $a$ and $b$ cannot both have degree $1$ in $F'$ (deleting $a$ from $F'$ would leave $0$ edges while preserving $d_{F'}(b) \ge 1$). Thus one of $a, b$ has $d_F = 0$ and the other has $d_F \le 1$, and Lemma~\ref{lem:part-01} applies.
-
-\subsection*{Case 1: $D_1 \le \lfloor 3t/2 \rfloor - 12$}
-Form the dominating-pair graph $\mathcal{D}$ on $V$ where $x \sim_{\mathcal{D}} y$ iff $x \neq y$ and $\mathrm{DomPair}_H(x,y)$. We bound the number $N$ of ordered non-edges $(x,y) \in V^2$ with $x \not\sim_{\mathcal{D}} y$:
+We partition the proof by $n_0$:
 \begin{itemize}
-  \item \textbf{Same part} ($\lfloor x/3 \rfloor = \lfloor y/3 \rfloor$): exactly $3 \cdot 3t = 9t$ ordered pairs.
-  \item \textbf{Distinct parts, Type A}: there is an undominated $u \notin \{x,y\}$ lying in $V(x)$ (with $u \sim_F y$) or in $V(y)$ (with $u \sim_F x$). Each directed $F$-edge $(u,y)$ has $2$ choices of partmate $x \in V(u) \setminus \{u\}$, giving at most $2(2|F|) + 2(2|F|) = 8|F| \le 24t - 16$ ordered pairs.
-  \item \textbf{Distinct parts, Type B}: there is an undominated $u \notin V(x) \cup V(y)$, forcing both $u \sim_F x$ and $u \sim_F y$ with $x \neq y$. Summing over $u \in V$ and applying~\eqref{eq:excess}:
+  \item \textbf{Case $n_0 \ge 3$ (\texttt{case\_n0\_ge\_3}):} Any three vertices of $I_0$ have pairwise disjoint $M$-neighborhoods (unless two share a part, in which case all three or two plus a third $I_0$ vertex satisfy the Strong Golden criterion).
+  \item \textbf{Case $n_0 = 2$ (\texttt{case\_n0\_eq\_2}, $t \ge 4$):} Pick $I_0 = \{a, b\}$. Either some vertex outside $V_a \cup V_b$ completes a Strong Golden triple with $\{a, b\}$, or every such vertex has two $F$-neighbors in $V_a \cup V_b$, exceeding $3t - 2$ edges.
+  \item \textbf{Case $n_0 = 1$ (\texttt{case\_n0\_eq\_1}, $t \ge 3$):} Let $I_0 = \{a\}$. Using \eqref{eq:excess} we get $n_1 \ge 2 + \sum (\deg_F(v) - 2)$, yielding either a Strong Golden triple $\{a, x, y\}$ or a full-part SDS.
+  \item \textbf{Case $n_0 = 0$ (\texttt{case\_n0\_eq\_0}, $t \ge 5$):} Assume for contradiction that $G_t - F$ has no $3$-SDS. By the matching-edge lemma, $I_1$ is independent in $F$. We first prove two structural exclusions:
+  \begin{enumerate}
+    \item \emph{Lemma 4a (\texttt{case\_n0\_zero\_two\_I1\_diff\_nbrs}, $t \ge 4$):} No part contains two $I_1$-vertices with distinct $F$-neighbors (proved by edge-counting over the $16$ possible edge patterns between the two non-neighbor pairs in $V_x \setminus \{x\}$ and $V_y \setminus \{y\}$).
+    \item \emph{Lemma 4b (\texttt{case\_n0\_zero\_full\_part\_star\_deg3}, $t \ge 5$):} No full part $V_i \subseteq I_1$ points to a single vertex $u$ of degree $3$ (if $u_1, u_2 \in V_u \setminus \{u\}$ share $\le 1$ $F$-neighbor then $V_u$ is Strong Golden; otherwise a degree-$1$ vertex $p \notin V_i \cup V_u$ forces at least $6t - 15 > 3t - 2$ edges).
+  \end{enumerate}
+  Next, for each vertex $u$ let $S_u = \{v \in I_1 : uv \in E(F)\}$ and select $J_u \subseteq S_u$ of vertices in distinct parts with $|J_u| = 1$ if $u \in P(I_1)$ (shares a part with some vertex of $I_1$) and $|J_u| = \min(2, p_u)$ otherwise, where $p_u$ is the number of parts intersecting $S_u$. Using Lemma~4a, \texttt{fp2\_two\_deg1}, \texttt{fp3\_saturated\_part}, and Lemma~4b, every $u$ satisfies the local bound
   \[
-    \sum_{u \in V} d_F(u)(d_F(u) - 1) \le D_1 \sum_{u \in V} \max(d_F(u) - 1, 0) \le D_1(3t - 2).
+    |S_u| \;\le\; |J_u| + \max(0, \deg_F(u) - 2).
   \]
+  Summing over all $u$ and combining with \eqref{eq:excess} yields $J = \bigsqcup_u J_u \subseteq I_1$ lying in pairwise distinct parts with $|J| \ge 4$, and when $|J| = 4$ every vertex $u$ achieves exact equality (zero deficit).
+
+  Define the conflict graph $\Gamma$ on $J$ by joining distinct $a, b \in J$ iff $f(a) \in V_b$, $f(b) \in V_a$, or $f(a) = f(b)$, where $f(v)$ is the unique $F$-neighbor of $v \in I_1$. Double-counting directed arcs and shared targets gives $\sum_{v \in J} \deg_\Gamma(v) \le 2|J|$, with equality forcing no $2$-cycles and out-degree $1$ everywhere.
+  \begin{itemize}
+    \item If $|J| \ge 6$, some $a \in J$ has $\deg_\Gamma(a) \le 2$, leaving $\ge 3$ non-conflicting vertices in $J$; since $2$-cycles are vertex-disjoint, two of them form a Strong Golden triple with $a$.
+    \item If $|J| = 5$, either some $a$ has $\deg_\Gamma(a) \le 1$ (same argument) or $\Gamma$ is $2$-regular with no $2$-cycles, so any $a$ and its two non-neighbors form a Strong Golden triple.
+    \item If $|J| = 4$, zero deficit holds for every $u$. If $\min \deg_\Gamma = 0$, we win immediately. If some $a$ has $\deg_\Gamma(a) = 1$, its two non-neighbors $b, c$ must form a $2$-cycle $u_b \in V_c, u_c \in V_b$. Zero deficit then forces either a Strong Golden triple, a full-part SDS, or an isolated $5$-edge double-star $M_5$ on $V_b \cup V_c$, which is ruled out by \texttt{isolated\_M5\_good\_pair} using $t \ge 5$ (this is the exact place where $t = 4$ fails!). Finally, if $\deg_\Gamma \equiv 2$, then $J$ forms a directed $4$-cycle $v_0 \to v_1 \to v_2 \to v_3 \to v_0$; applying the Super Golden criterion around the $4$-cycle forces $y_i u_{i+1} \in E(F)$ for all $i$, which under zero deficit yields either a contradiction or a full-part Strong Golden set on $V_1$ or $V_2$.
+  \end{itemize}
 \end{itemize}
-Therefore $N \le 33t - 16 + D_1(3t - 2)$. Since $2D_1 \le 3t - 24$,
-\[
-  2N \le 66t - 32 + (3t - 24)(3t - 2) = 9t^2 - 12t + 16 < 9t^2 \quad (t \ge 20).
-\]
-Hence $2 \sum_x d_{\mathcal{D}}(x) = 2(9t^2 - N) > 9t^2 = |V|^2$. By Mantel's theorem, $\mathcal{D}$ contains a triangle $\{x,y,z\}$, and Lemma~\ref{lem:good-tri} yields a $3$-SD set of $H$.
 
-\subsection*{Helper for Cases 2 and 3 ($D_1 \le 3t - 4$)}
-Let $W = N_H(w_1)$; then $|W| = 3t - 3 - D_1 \ge 1$ and $|F'| \le |W| + 1$.
-\begin{itemize}
-  \item If $|W| \ge 3$, then $\sum_{u \in W} d_{F'}(u) \le 2|F'| \le 2|W| + 2 < 3|W|$, so some $u_0 \in W$ has $d_{F'}(u_0) \le 2$.
-  \item If $|W| = 1$, then $|F'| \le 2$, so the unique $u_0 \in W$ has $d_{F'}(u_0) \le |F'| \le 2$.
-  \item If $|W| = 2$, say $W = \{u_1, u_2\}$, then $|F'| \le 3$; if both had $d_{F'} \ge 3$, then $u_1$ would have a neighbor $z \notin \{u_1,u_2\}$ with $d_{F'}(z) \ge 1$, giving $2|F'| \ge 3 + 3 + 1 = 7 > 6$, impossible.
-\end{itemize}
-In all cases there exists $u_0 \in N_H(w_1)$ with $d_F(u_0) = d_{F'}(u_0) \le 2$. Define the excluded set
-\[
-  T := \{w_1\} \cup V(u_0) \cup \bigcup_{z \in N_F(u_0)} V(z), \qquad |T| \le 1 + 3 + 3(2) = 10,
-\]
-and the candidate set $C := \{y \in V \setminus T : \forall s \in T,\; s \not\sim_{F'} y\}$. Every $y \in C$ satisfies $\mathrm{DomPair}_H(u_0, y)$ (any $v$ not dominated by $u_0$ lies in $T \setminus \{w_1\}$, is in a different part from $y$, and has no $F$-edge to $y$). Since $T$ and $V \setminus T$ are disjoint, the number of $F'$-edges crossing between $T$ and $V \setminus T$ is at most $|F'|$, so
-\begin{equation}\label{eq:C-size}
-  |C| \ge 3t - 10 - |F'| \ge D_1 - 8.
-\end{equation}
+\section{Formal Verification in Pure Lean 4.36.0}
 
-\subsection*{Case 3: $\lfloor 3t/2 \rfloor + 6 \le D_1 \le 3t - 4$}
-Let $Z_0 := \{y \in V \setminus T : d_{F'}(y) = 0\} \subseteq C$. Since at most $2|F'| \le 6t - 4 - 2D_1$ vertices have $d_{F'}(y) \ge 1$,
-\[
-  |Z_0| \ge (3t - 10) - (6t - 4 - 2D_1) = 2D_1 - 3t - 6 \ge 5 \ge 4.
-\]
-Since each part has size $3$, there exist $y, z \in Z_0$ in distinct parts. Because $d_{F'}(y) = d_{F'}(z) = 0$, neither $y$ nor $z$ has any $F$-edge to $V \setminus \{w_1\}$, so $\mathrm{DomPairExcept}_H(w_1, y, z)$ holds, and Lemma~\ref{lem:almost-good} applied to $(w_1, u_0, y, z)$ gives a $3$-SD set.
+The entire proof of Theorems~\ref{thm:main} and~\ref{thm:sharp} is formalized in pure Lean~4.36.0 with zero Mathlib dependencies across $10$ modules ($6{,}782$ lines, $114$ theorems/lemmas):
 
-\subsection*{Case 2: $\lfloor 3t/2 \rfloor - 11 \le D_1 \le \lfloor 3t/2 \rfloor + 5$}
-Let $w_2 \in V$ maximize $d_{F'}(w)$, and set $D_2' := d_{F'}(w_2)$.
-
-\medskip
-\noindent\textbf{Subcase 2(a): $D_2' \le \lfloor 4t/3 \rfloor$.}
-Suppose for contradiction that no distinct pair $(y,z) \in C^2$ satisfies $\mathrm{DomPairExcept}_H(w_1, y, z)$. Counting all $|C|(|C|-1)$ ordered pairs $(y,z) \in C^2$ ($y \neq z$) by the same three types in $F'$ (since $y, z \neq w_1$ and the undominated witness $u \neq w_1$):
-\begin{itemize}
-  \item Same part ($y \neq z$): at most $2 \cdot 3t = 6t$.
-  \item Type A1 + A2 in $F'$: at most $4(2|F'|) = 4 \cdot \mathrm{directedEdgeCount}(F') \le 4(3t + 19) = 12t + 76$.
-  \item Type B in $F'$: since $d_{F'}(w_1) = 0$ and $d_{F'}(u) \le d_F(u)$ for $u \neq w_1$,~\eqref{eq:excess} yields $\sum_u \max(d_{F'}(u) - 1, 0) \le (3t - 2) - (D_1 - 1) = 3t - D_1 - 1$, so
-  \[
-    \sum_{u \in V} d_{F'}(u)(d_{F'}(u) - 1) \le D_2'(3t - D_1 - 1).
-  \]
-\end{itemize}
-Thus $|C|(|C|-1) \le 18t + 76 + D_2'(3t - D_1 - 1)$. Using $2|C| \ge 3t - 39$, $2(|C|-1) \ge 3t - 41$, $3D_2' \le 4t$, and $2(3t - D_1 - 1) \le 3t + 21$, scaling by $12$ gives
-\[
-  27t^2 - 720t + 4797 \le 12|C|(|C|-1) \le 12(18t + 76) + 2(4t)(3t + 21) = 24t^2 + 384t + 912,
-\]
-i.e., $3t^2 \le 1104t - 3885$, contradicting $3t^2 \ge 1200t$ for $t \ge 400$. Hence some distinct $y, z \in C$ satisfy $\mathrm{DomPairExcept}_H(w_1, y, z)$, and Lemma~\ref{lem:almost-good} yields a $3$-SD set.
-
-\medskip
-\noindent\textbf{Subcase 2(b): $D_2' \ge \lfloor 4t/3 \rfloor + 1$.}
-Then $w_2 \neq w_1$. Set $F'' := F' - w_2$; then $|F''| = |F'| - D_2' \le 3t - 2 - D_1 - D_2'$. Call a part $V_p$ ($0 \le p < t$) \emph{clean} if $w_1, w_2 \notin V_p$ and every $v \in V_p$ satisfies $d_{F''}(v) = 0$ and $d_F(v) \ge 1$. At most $2$ parts contain $w_1$ or $w_2$, at most $2|F''|$ parts contain a vertex with $d_{F''}(v) \ge 1$, and at most $|S_0| \le 2$ parts contain a vertex of $S_0$, so the number $k_{\mathrm{clean}}$ of clean parts satisfies
-\[
-  k_{\mathrm{clean}} \ge t - 4 - 2|F''|.
-\]
-In every clean part $V_p$, each vertex $v \in V_p$ has $N_F(v) \subseteq \{w_1, w_2\}$ and $N_F(v) \neq \emptyset$. At most $\lfloor D_1/3 \rfloor$ clean parts have all $3$ vertices $F$-adjacent to $w_1$, so at least $k_{\mathrm{clean}} - \lfloor D_1/3 \rfloor \ge 3$ clean parts contain a vertex $b$ with $b \not\sim_F w_1$ (hence $N_F(b) = \{w_2\}$). Similarly, $d_F(w_2) \le D_2' + 1 \le |F'| + 1 \le 3t - 1 - D_1$, so at most $\lfloor d_F(w_2)/3 \rfloor$ clean parts have all $3$ vertices $F$-adjacent to $w_2$, leaving at least $k_{\mathrm{clean}} - \lfloor d_F(w_2)/3 \rfloor \ge 2$ clean parts containing a vertex $a$ with $a \not\sim_F w_2$ (hence $N_F(a) = \{w_1\}$).
-
-Choose two distinct clean parts $V_{p_a} \neq V_{p_c}$ with vertices $a \in V_{p_a}, c \in V_{p_c}$ satisfying $N_F(a) = N_F(c) = \{w_1\}$, and a third clean part $V_{p_b} \notin \{V_{p_a}, V_{p_c}\}$ with $b \in V_{p_b}$ satisfying $N_F(b) = \{w_2\}$. Then $w_1 \sim_H b$, $\mathrm{DomPair}_H(b, a)$ and $\mathrm{DomPair}_H(b, c)$ hold (since $w_1 \sim_H b$, $w_2 \sim_H a, c$, and no other $F$-edges touch $a, b, c$), and $\mathrm{DomPairExcept}_H(w_1, a, c)$ holds. Lemma~\ref{lem:almost-good} applied to $(w_1, b, a, c)$ completes the proof. \qed
-
-\section{Lean 4.36.0 Formalization and Independent Verification}
-
-The entire proof of Theorem~\ref{thm:main} has been formally verified in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}, zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings) across 3,429 lines in four modules:
-\begin{table}[h]
-\centering
+\begin{center}
+\small
 \begin{tabular}{llr}
 \toprule
-Module & Contents & Lines \\
+Module & Core Formalized Content & Lines \\
 \midrule
-\texttt{SecureStability/Basic.lean} & Simple graphs, handshaking, Cauchy--Schwarz, Mantel's theorem, $\gams$, $p$-stability & 628 \\
-\texttt{SecureStability/TuranK3t.lean} & $\Ktt$, non-iso to $K_{1,3t-1}$ and $K_{3t}-e$, $\gams(\Ktt)=3$, $F_{\mathrm{kill}}$, 4 SD lemmas & 806 \\
-\texttt{SecureStability/MainTheorem.lean} & Cases 0, 1, 2(a), 2(b), 3 and \texttt{disproof\_conjecture\_2} & 1,983 \\
-\texttt{SecureStability.lean} & Root module & 12 \\
-\midrule
-\textbf{Total} & \texttt{lake clean \&\& lake build} (10/10 jobs, 0 errors, 0 warnings) & \textbf{3,429} \\
+\texttt{Basic.lean} & Graphs, $G_t$, $\Lambda_{3t}$, SDS, $p$-stability, counting helpers & 358 \\
+\texttt{LowerAndUpper.lean} & $G_t \notin \Lambda_{3t}$, $\gamma_s(G_t) = 3$, $(3t-1)$-edge \texttt{cutGraph} & 454 \\
+\texttt{GoldenLemmas.lean} & Golden/Strong/Super criteria, \texttt{fp1}--\texttt{fp4}, matching edge & 645 \\
+\texttt{CaseN0Pos.lean} & Complete proofs of $n_0 \ge 3$, $n_0 = 2$, $n_0 = 1$ & 903 \\
+\texttt{CaseN0ZeroSub.lean} & Edge-split accounting, \texttt{isolated\_M5\_good\_pair} ($t \ge 5$) & 684 \\
+\texttt{CaseN0ZeroSub2.lean} & Lemma~4a (\texttt{case\_n0\_zero\_two\_I1\_diff\_nbrs}) & 972 \\
+\texttt{CaseN0ZeroStar.lean} & Lemma~4b (\texttt{case\_n0\_zero\_full\_part\_star\_deg3}) & 650 \\
+\texttt{CaseN0ZeroJ.lean} & Unified $J$-construction, $|J| \ge 4$, zero-deficit theorem & 472 \\
+\texttt{CaseN0Zero.lean} & Conflict graph $\Gamma$, $|J| \ge 6, 5, 4$ ($2$-cycle \& $4$-cycle), \texttt{case\_n0\_eq\_0} & 1{,}418 \\
+\texttt{MainTheorem.lean} & \texttt{disproof\_burger\_conjecture\_2} ($t \ge 5$), \texttt{G4\_not\_stable\_10} & 216 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 
-\noindent\textbf{Axiom audit}: \texttt{\#print axioms SecureStability.disproof\_conjecture\_2} reports exclusively standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]} (and \texttt{mantel\_triangle} uses only \texttt{[propext, Quot.sound]}). An independent zero-dependency Python~3 script (\texttt{verify.py}) additionally checks exact $\gams(\Ktt) = 3$, the $(3t-1)$-edge cut $F_{\mathrm{kill}}$, 450 random and adversarial $(3t-2)$-edge deletions on $\Ktt$ ($t \in \{3,4,5\}$), and all arithmetic bounds for $t \in [400, 1000]$.
+A clean \texttt{lake clean \&\& lake build} completes all $24/24$ jobs with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, and \texttt{\#print axioms} confirms that every top-level theorem depends solely on the standard Lean~4 core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
 
 \begin{thebibliography}{9}
-\bibitem{Burger2015}
-A.~P. Burger, A.~P. de Villiers, and J.~H. van Vuuren,
+\bibitem{BdVvV2015}
+A.~P.~Burger, A.~P.~de~Villiers, and J.~H.~van~Vuuren,
 \emph{Edge stability in secure graph domination},
-Discrete Mathematics \& Theoretical Computer Science \textbf{17:1} (2015), 103--122.
-DOI: \href{https://doi.org/10.46298/dmtcs.2120}{10.46298/dmtcs.2120}.
+Discrete Mathematics \& Theoretical Computer Science (DMTCS) \textbf{17}(1) (2015), 103--122.
+\href{https://doi.org/10.46298/dmtcs.2120}{doi:10.46298/dmtcs.2120}.
 \end{thebibliography}
 
 \end{document}

@@ -65,12 +65,13 @@ jobs:
               page_html = page_html.replace('href="logo.svg"', 'href="../logo.svg?v=3"')
               page_html = page_html.replace('src="logo.svg?v=2"', 'src="../logo.svg?v=3"')
               page_html = page_html.replace('src="logo.svg"', 'src="../logo.svg?v=3"')
-              page_html = page_html.replace('href="tokens.css?v=6"', 'href="../tokens.css?v=6"')
-              page_html = page_html.replace('href="styles.css?v=6"', 'href="../styles.css?v=6"')
-              page_html = page_html.replace('src="paper.js?v=6"', 'src="../paper.js?v=6"')
+              page_html = page_html.replace('href="tokens.css?v=10"', 'href="../tokens.css?v=10"')
+              page_html = page_html.replace('href="styles.css?v=10"', 'href="../styles.css?v=10"')
+              page_html = page_html.replace('src="paper.js?v=10"', 'src="../paper.js?v=10"')
+              page_html = page_html.replace('href="tokens.css?v=6"', 'href="../tokens.css?v=10"')
+              page_html = page_html.replace('href="styles.css?v=6"', 'href="../styles.css?v=10"')
+              page_html = page_html.replace('src="paper.js?v=6"', 'src="../paper.js?v=10"')
               page_html = page_html.replace('src="reveal.js?v=6"', 'src="../reveal.js?v=6"')
-              page_html = page_html.replace('href="tokens.css?v=2"', 'href="../tokens.css?v=6"')
-              page_html = page_html.replace('href="styles.css?v=2"', 'href="../styles.css?v=6"')
               page_html = page_html.replace('href="index.html', 'href="../index.html')
               page_html = page_html.replace(
                   '<body>',

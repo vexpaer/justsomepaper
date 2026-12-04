@@ -172,16 +172,23 @@
     } catch (e) {}
   }
 
+  var tocScrollCleanup = null;
+
   function buildToc() {
+    if (tocScrollCleanup) {
+      tocScrollCleanup();
+      tocScrollCleanup = null;
+    }
     if (!tocEl) return;
     tocEl.innerHTML = "";
-    var heads = articleEl.querySelectorAll("h2, h3");
+    var heads = Array.prototype.slice.call(articleEl.querySelectorAll("h2, h3"));
     if (!heads.length) {
       var li = document.createElement("li");
       li.textContent = "Single section";
       tocEl.appendChild(li);
       return;
     }
+    var links = [];
     heads.forEach(function (h, idx) {
       if (!h.id) h.id = "sec-" + idx;
       var li = document.createElement("li");
@@ -191,7 +198,46 @@
       a.textContent = h.textContent;
       li.appendChild(a);
       tocEl.appendChild(li);
+      links.push(a);
     });
+
+    var activeIdx = -1;
+    function setActive(idx) {
+      if (idx === activeIdx || idx < 0 || idx >= links.length) return;
+      if (activeIdx >= 0 && links[activeIdx]) {
+        links[activeIdx].classList.remove("is-active");
+        links[activeIdx].removeAttribute("aria-current");
+      }
+      activeIdx = idx;
+      links[activeIdx].classList.add("is-active");
+      links[activeIdx].setAttribute("aria-current", "location");
+    }
+
+    function onScroll() {
+      var offset = 130;
+      var chosen = 0;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        chosen = heads.length - 1;
+      } else {
+        for (var i = 0; i < heads.length; i++) {
+          if (heads[i].getBoundingClientRect().top <= offset) chosen = i;
+          else break;
+        }
+      }
+      setActive(chosen);
+    }
+
+    links.forEach(function (a, i) {
+      a.addEventListener("click", function () { setActive(i); });
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    tocScrollCleanup = function () {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+    onScroll();
   }
 
   function extractBraceArg(str, startIdx) {

@@ -1,3 +1,6 @@
+import C1HopfPhysicalNormalForm
+import C1HopfPhysicalHomological
+import C1QuarticMidpoint
 import C1HopfQuarticDerivation
 import C1HopfQuarticResonance
 import C1HopfCanonicalEnergy
@@ -47,6 +50,8 @@ import C1PhysicalSpectrum
 import C1PhysicalHopf
 import C1Global
 
+
+set_option pp.width 250
 
 #print axioms KiteDynamics.linearImpulse_conserved_at
 #print axioms KiteDynamics.angularImpulse_conserved_at
@@ -479,3 +484,28 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_quartic_kinetic_pow_zero
 #print axioms KiteDynamics.c1_hopf_quartic_rotation_annihilator
 #print axioms KiteDynamics.c1_hopf_quartic_resonant_decomposition
+
+#print axioms KiteDynamics.c1_hopf_energy_data_checked
+#print axioms KiteDynamics.c1_hopf_sample_data_checked
+#print axioms KiteDynamics.c1_hopf_mass_data_checked
+#print axioms KiteDynamics.c1_hopf_freq_data_checked
+#print axioms KiteDynamics.c1_hopf_energy_box_sound
+#print axioms KiteDynamics.c1_bracket_eval_coordinates
+#print axioms KiteDynamics.c1_actual_quartic_sample_box_sound
+#print axioms KiteDynamics.c1_actual_quartic_numerator_box_sound
+#print axioms KiteDynamics.c1_quartic_numerator_certificate
+#print axioms KiteDynamics.c1_hopf_actual_quartic_average_pos
+#print axioms KiteDynamics.c1_hopf_physical_positive_quartic
+#print axioms KiteDynamics.c1_hopf_physical_normalized_positive_quartic
+#print axioms KiteDynamics.c1_hopf_normalized_matrix_mulVec
+#print axioms KiteDynamics.c1_hopf_normalized_lie_derivative
+#print axioms KiteDynamics.c1_hopf_normalized_homological_split
+#print axioms KiteDynamics.c1_hopf_normalized_homological_period_zero
+#print axioms KiteDynamics.c1_hopf_normalized_homological_split_preserves_mean
+#print axioms KiteDynamics.c1_hopf_linear_pullback_eval
+#print axioms KiteDynamics.c1_hopf_positive_resonant_pullback
+#print axioms KiteDynamics.c1_hopf_linear_pullback_intertwines
+#print axioms KiteDynamics.c1_hopf_homological_split_back
+#print axioms KiteDynamics.c1_quartic_midpoint_analytic_symplectic
+#print axioms KiteDynamics.c1_quartic_midpoint_jet_order
+#print axioms KiteDynamics.c1_hopf_resonant_mean_eq_value

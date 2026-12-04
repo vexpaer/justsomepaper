@@ -119,3 +119,7 @@ lake env lean Audit.lean
 ```
 
 [v0.2.1](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.2.1), [v0.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.2.0), and [GitHub Actions](https://github.com/vexpaer/justsomepaper/actions/workflows/roberts-kite-four-vortex-stability-lean.yml)
+
+[C1HopfQuarticData.lean](lean/C1HopfQuarticData.lean) checks the exact outward rational enclosures of the 55 physical cubic and quartic inputs, plus the required sample directions and scalars. [C1HopfQuarticSign.lean](lean/C1HopfQuarticSign.lean) proves that the true quartic in the analytic midpoint chart has a strictly positive physical Hopf-plane mean. [C1HopfPhysicalHomological.lean](lean/C1HopfPhysicalHomological.lean) connects the real quartic elimination to the normalized vortex matrix and proves that it preserves the unit-circle mean. [C1HopfPhysicalNormalForm.lean](lean/C1HopfPhysicalNormalForm.lean) puts these facts together at the actual critical point, with a positive surviving resonant coefficient in normalized symplectic coordinates.
+
+[C1QuarticMidpoint.lean](lean/C1QuarticMidpoint.lean) constructs a local analytic symplectic map for a homogeneous quartic generator and bounds its cubic-field coordinate approximation error by fifth order. This does not yet formalize the full transformed Hamiltonian or prove Lyapunov stability of the physical flow.

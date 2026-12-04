@@ -54,6 +54,14 @@ jobs:
           if (( ${#parts[@]} )); then
             lake build "${parts[@]}"
           fi
+          # Limit concurrent kernel replays of the new exact Hopf input bounds.
+          for group in '00 01 02' '03 04 05' '06 07 08' '09 10'; do
+            targets=()
+            for i in $group; do
+              targets+=("C1HopfEnergyChecks$i")
+            done
+            lake build "${targets[@]}"
+          done
           lake build
           lake env lean Audit.lean | tee audit.log
           python3 - <<'PY_AUDIT'

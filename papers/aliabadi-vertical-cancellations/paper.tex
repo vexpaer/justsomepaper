@@ -1,0 +1,388 @@
+﻿\documentclass[11pt,a4paper]{article}
+
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title{\textbf{A Quantitative Disproof of Aliabadi's Conjecture on\\Vertical Cancellable Fractions}}
+\author{Formalized in Pure Lean 4.36.0 (Zero Mathlib)}
+\date{December 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+In a recent paper (\emph{J.\ Combin.\ Math.\ Combin.\ Comput.} \textbf{131} (2026), 495--514), Mohsen Aliabadi introduced vertical $h$-cancellations of $n$-digit fractions $N/D$ ($D < N$) and conjectured (Conjecture~5.1 / Problem~5.4) that for every nonzero decimal digit $h \in \{1,\dots,9\}$, the count $R_h(n)$ of marked cancellations belonging to multiply-cancellable pairs satisfies $R_h(n) = o(C_h(n))$ as $n \to \infty$, where $C_h(n)$ is the total number of marked vertical $h$-cancellations of length $n$. We disprove this conjecture completely and quantitatively in every integer base $q \ge 2$ and for every nonzero digit $1 \le h \le q-1$:
+\[
+  \limsup_{n \to \infty} \frac{R_{q,h}(n)}{C_{q,h}(n)} \ge \frac{2}{q+1}.
+\]
+In particular, in base $q = 10$ we obtain $\limsup_{n\to\infty} R_h(n)/C_h(n) \ge 2/11 \approx 0.1818$ for every $h \in \{1,\dots,9\}$. The proof is completely elementary and combines three ingredients: (i) an adjacent-digit duplication construction showing that $R_{q,h}(n+1) \ge C_{q,h}(n) + E_{q,h}(n) = 2C_{q,h}(n) - R_{q,h}(n)$ for all $n \ge 1$, (ii) a universal length-$5$ witness $[h,h,h,0,0]_q / [h,0,h,0,h]_q$ giving $C_{q,h}(n) \ge 1$ for all $n \ge 5$, and (iii) a self-contained elementary upper bound $C_{q,h}(n) \le 17 q^2 n^2 q^{n-1}$. The entire proof---including the exponential upper bound---is machine-checked from scratch in pure Lean~4.36.0 (zero Mathlib, 2,474 lines, 73 theorems, zero \texttt{sorry}, standard axioms only).
+\end{abstract}
+
+
+\section{Introduction and Main Results}
+
+
+Let $q \ge 2$ be an integer base and let $h \in \{1,\dots,q-1\}$ be a nonzero base-$q$ digit. Following Aliabadi~\cite{Aliabadi2026}, for an integer $n \ge 1$ and an integer $x \in [q^{n-1}, q^n)$ with base-$q$ expansion $x = \sum_{j=0}^{n-1} d_j q^j$ (where $d_{n-1} \ne 0$ and $0 \le d_j < q$), deleting the digit at position $k \in \{0,\dots,n-1\}$ produces
+\[
+  \mathrm{del}_{q,k}(x) \;=\; \left\lfloor \frac{x}{q^{k+1}} \right\rfloor q^k + (x \bmod q^k).
+\]
+
+
+\begin{definition}[Marked vertical $h$-cancellations]
+For $q \ge 2$, $1 \le h < q$, and $n \ge 1$, a \emph{marked vertical $h$-cancellation} of length $n$ is a triple $(N, D, k)$ with $q^{n-1} \le D < N < q^n$ and $0 \le k < n$ such that:
+\begin{enumerate}
+  \item the $k$-th base-$q$ digits of $N$ and $D$ both equal $h$, i.e., $\lfloor N/q^k \rfloor \bmod q = \lfloor D/q^k \rfloor \bmod q = h$;
+  \item $\mathrm{del}_{q,k}(D) > 0$; and
+  \item $N \cdot \mathrm{del}_{q,k}(D) = D \cdot \mathrm{del}_{q,k}(N)$ (equivalently $N/D = \mathrm{del}_{q,k}(N)/\mathrm{del}_{q,k}(D)$).
+\end{enumerate}
+Let $\mathcal{C}_{q,h}(n)$ denote the set of all marked vertical $h$-cancellations of length $n$, and for each pair $(N, D)$ let $r_{q,h}(N, D) = |\{k : (N, D, k) \in \mathcal{C}_{q,h}(n)\}|$ be its cancellation multiplicity. Following Section~5 of~\cite{Aliabadi2026}, define
+\begin{align*}
+  C_{q,h}(n) &= |\mathcal{C}_{q,h}(n)| = \sum_{(N,D)} r_{q,h}(N, D), \\
+  E_{q,h}(n) &= |\{(N, D) : r_{q,h}(N, D) = 1\}|, \\
+  M_{q,h}(n) &= |\{(N, D) : r_{q,h}(N, D) \ge 2\}|, \\
+  R_{q,h}(n) &= \sum_{r_{q,h}(N,D) \ge 2} r_{q,h}(N, D) \;=\; C_{q,h}(n) - E_{q,h}(n).
+\end{align*}
+When $q = 10$, we drop the subscript $q$ and write $C_h(n), E_h(n), M_h(n), R_h(n)$, matching~\cite{Aliabadi2026}.
+\end{definition}
+
+
+In~\cite[Conjecture~5.1 and Problem~5.4]{Aliabadi2026}, motivated by exhaustive base-$10$ computations for $n \le 7$ (where $R_7(7)/C_7(7) \approx 0.1074$, $R_8(7)/C_8(7) \approx 0.0983$, and $R_9(7)/C_9(7) \approx 0.1542$), Aliabadi conjectured that for every fixed $h \in \{1,\dots,9\}$,
+\[
+  R_h(n) = o(C_h(n)) \qquad \text{as } n \to \infty
+\]
+(equivalently $E_h(n) \sim C_h(n)$). Our main theorem refutes this conjecture for every base $q \ge 2$ and every nonzero digit $1 \le h < q$.
+
+
+\begin{theorem}[Quantitative Disproof]\label{thm:main}
+For every integer base $q \ge 2$ and every nonzero digit $1 \le h \le q - 1$,
+\[
+  \limsup_{n \to \infty} \frac{R_{q,h}(n)}{C_{q,h}(n)} \;\ge\; \frac{2}{q+1}.
+\]
+More precisely, for every rational threshold $p/m < 2/(q+1)$ (with $m > 0$ and $p(q+1) < 2m$) and every $N_0 \in \mathbb{N}$, there exists $n \ge N_0$ such that $C_{q,h}(n) > 0$ and $m \cdot R_{q,h}(n) > p \cdot C_{q,h}(n)$.
+\end{theorem}
+
+
+\begin{corollary}[Refutation of Aliabadi's Conjecture~5.1 / Problem~5.4]\label{cor:base10}
+In base $q = 10$, for every digit $h \in \{1,\dots,9\}$,
+\[
+  \limsup_{n \to \infty} \frac{R_h(n)}{C_h(n)} \;\ge\; \frac{2}{11}.
+\]
+In particular, $R_h(n) > \frac{1}{6} C_h(n)$ holds for infinitely many $n$, so $R_h(n) = o(C_h(n))$ is false for every $h \in \{1,\dots,9\}$.
+\end{corollary}
+
+
+\section{The Adjacent-Digit Duplication Recurrence}
+
+
+We first record the algebraic cancellation identity and the fact that every valid vertical $h$-cancellation occurs at an interior digit position.
+
+
+\begin{lemma}[Cancellation equation and interior positions]\label{lem:interior}
+Let $(N, D, k) \in \mathcal{C}_{q,h}(n)$ with $q \ge 2$ and $1 \le h < q$. Write $B = q^k$ and decompose
+\[
+  N = (a q + h) B + b, \qquad D = (c q + h) B + d \qquad (0 \le b, d < B).
+\]
+Then:
+\begin{enumerate}
+  \item $((q-1)a + h) d - ((q-1)c + h) b = h(a - c) B$.
+  \item $1 \le k \le n - 2$, and in particular $n \ge 3$ (so $C_{q,h}(n) = 0$ for $n < 3$).
+\end{enumerate}
+\end{lemma}
+
+
+\begin{proof}
+Since $\mathrm{del}_{q,k}(N) = a B + b$ and $\mathrm{del}_{q,k}(D) = c B + d$, expanding $N \cdot \mathrm{del}_{q,k}(D) - D \cdot \mathrm{del}_{q,k}(N) = 0$ gives
+\begin{align*}
+  0 &= ((a q + h) B + b)(c B + d) - ((c q + h) B + d)(a B + b) \\
+    &= B \bigl( ((q-1)a + h) d - ((q-1)c + h) b - h(a - c) B \bigr).
+\end{align*}
+Dividing by $B = q^k > 0$ yields~(1).
+
+
+If $k = 0$, then $B = 1$ and $b = d = 0$, so~(1) becomes $0 = h(a - c)$, forcing $a = c$ and hence $N = D$, contradicting $D < N$. Thus $k \ge 1$. If $k = n - 1$, then $a = c = 0$ (since $N, D < q^n$), so~(1) becomes $h d - h b = 0$, giving $b = d$ and $N = D$, again contradicting $D < N$. Thus $k \le n - 2$ and $n \ge 3$.
+\end{proof}
+
+
+Now define the \emph{digit-duplication map} at position $k$:
+\[
+  \mathrm{dup}_{q,k}(x) \;=\; \left(\left(\left\lfloor \frac{x}{q^{k+1}} \right\rfloor q + d_k\right) q + d_k\right) q^k + (x \bmod q^k), \qquad d_k = \left\lfloor \frac{x}{q^k} \right\rfloor \bmod q.
+\]
+Intuitively, $\mathrm{dup}_{q,k}(x)$ inserts a second copy of the $k$-th digit $d_k$ immediately to its left, increasing the digit length by $1$.
+
+
+\begin{theorem}[Adjacent-Digit Duplication]\label{thm:dup}
+Let $q \ge 2$, $1 \le h < q$, and $m \ge 1$. For any $(N, D, k) \in \mathcal{C}_{q,h}(m)$, set $\widetilde{N} = \mathrm{dup}_{q,k}(N)$ and $\widetilde{D} = \mathrm{dup}_{q,k}(D)$. Then:
+\begin{enumerate}
+  \item $\mathrm{del}_{q,k}(\widetilde{N}) = \mathrm{del}_{q,k+1}(\widetilde{N}) = N$ and $\mathrm{del}_{q,k}(\widetilde{D}) = \mathrm{del}_{q,k+1}(\widetilde{D}) = D$.
+  \item Both $(\widetilde{N}, \widetilde{D}, k)$ and $(\widetilde{N}, \widetilde{D}, k+1)$ lie in $\mathcal{C}_{q,h}(m+1)$. In particular, $r_{q,h}(\widetilde{N}, \widetilde{D}) \ge 2$, so both triples belong to the multiply-cancellable marked set $\mathcal{R}_{q,h}(m+1)$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proof}
+Write $B = q^k$, $N = (a q + h) B + b$, and $D = (c q + h) B + d$ with $0 \le b, d < B$. Then
+\[
+  \widetilde{N} = ((a q + h) q + h) B + b, \qquad \widetilde{D} = ((c q + h) q + h) B + d.
+\]
+Clearly $\widetilde{N}, \widetilde{D} \in [q^m, q^{m+1})$, and $\widetilde{N} - \widetilde{D} = q^2(a-c)B + (b-d)$. Since $D < N$ and $b, d < B$, either $a > c$ (in which case $\widetilde{N} - \widetilde{D} \ge q^2 B - (B-1) > 0$) or $a = c$ and $b > d$ (so $\widetilde{N} - \widetilde{D} = b - d > 0$). Thus $\widetilde{D} < \widetilde{N}$.
+
+
+Both positions $k$ and $k+1$ of $\widetilde{N}$ and $\widetilde{D}$ carry the digit $h$, and deleting either position recovers $(a q + h) B + b = N$ and $(c q + h) B + d = D$, proving~(1). To verify the cancellation identity $\widetilde{N} D = \widetilde{D} N$, note that
+\begin{align*}
+  \widetilde{N} - q N &= (a q^2 + h q + h) B + b - q((a q + h) B + b) = h B - (q - 1) b, \\
+  \widetilde{D} - q D &= h B - (q - 1) d.
+\end{align*}
+Therefore
+\begin{align*}
+  \widetilde{N} D - \widetilde{D} N &= (\widetilde{N} - q N) D - (\widetilde{D} - q D) N \\
+  &= \bigl(h B - (q - 1) b\bigr)\bigl((c q + h) B + d\bigr) - \bigl(h B - (q - 1) d\bigr)\bigl((a q + h) B + b\bigr) \\
+  &= q B \Bigl( ((q-1)a + h) d - ((q-1)c + h) b - h(a - c) B \Bigr) \;=\; 0
+\end{align*}
+by Lemma~\ref{lem:interior}(1). Hence $(\widetilde{N}, \widetilde{D}, k)$ and $(\widetilde{N}, \widetilde{D}, k+1)$ both lie in $\mathcal{C}_{q,h}(m+1)$, giving $r_{q,h}(\widetilde{N}, \widetilde{D}) \ge 2$.
+\end{proof}
+
+
+\begin{corollary}[Exact Lower-Bound Recurrence]\label{cor:rec}
+For every $q \ge 2$, $1 \le h < q$, and $m \ge 1$,
+\[
+  R_{q,h}(m+1) \;\ge\; C_{q,h}(m) + E_{q,h}(m) \;=\; 2 C_{q,h}(m) - R_{q,h}(m),
+\]
+equivalently
+\[
+  R_{q,h}(m+1) + R_{q,h}(m) \;\ge\; 2 C_{q,h}(m), \qquad \text{and} \qquad R_{q,h}(m+1) \;\ge\; C_{q,h}(m).
+\]
+\end{corollary}
+
+
+\begin{proof}
+Define $\Phi_0 : \mathcal{C}_{q,h}(m) \to \mathcal{R}_{q,h}(m+1)$ by $\Phi_0(N, D, k) = (\mathrm{dup}_{q,k}(N), \mathrm{dup}_{q,k}(D), k)$ and $\Phi_1 : \mathcal{E}_{q,h}(m) \to \mathcal{R}_{q,h}(m+1)$ by $\Phi_1(N, D, k) = (\mathrm{dup}_{q,k}(N), \mathrm{dup}_{q,k}(D), k+1)$, where $\mathcal{E}_{q,h}(m) = \{(N, D, k) \in \mathcal{C}_{q,h}(m) : r_{q,h}(N, D) = 1\}$.
+
+
+By Theorem~\ref{thm:dup}(1), $\mathrm{del}_{q,k}(\Phi_0(N, D, k)) = (N, D)$ and the third coordinate recovers $k$, so $\Phi_0$ is injective. Similarly, $\mathrm{del}_{q,k+1}(\Phi_1(N, D, k)) = (N, D)$ and the third coordinate recovers $k+1$ (hence $k$), so $\Phi_1$ is injective.
+
+
+We claim that $\mathrm{im}(\Phi_0) \cap \mathrm{im}(\Phi_1) = \emptyset$. Suppose $\Phi_0(N_1, D_1, k_1) = \Phi_1(N_2, D_2, k_2) = (\widetilde{N}, \widetilde{D}, j)$. Then $j = k_1 = k_2 + 1$. Deleting position $j$ from $(\widetilde{N}, \widetilde{D})$ recovers $(N_1, D_1)$ on the left and $(N_2, D_2)$ on the right, so $(N_1, D_1) = (N_2, D_2)$. Because $(N_1, D_1, k_1)$ and $(N_2, D_2, k_2)$ are both in $\mathcal{C}_{q,h}(m)$ with $k_1 = k_2 + 1 \ne k_2$, the pair $(N_2, D_2)$ has $r_{q,h}(N_2, D_2) \ge 2$, contradicting $(N_2, D_2, k_2) \in \mathcal{E}_{q,h}(m)$.
+
+
+Therefore $\Phi_0(\mathcal{C}_{q,h}(m)) \sqcup \Phi_1(\mathcal{E}_{q,h}(m)) \subseteq \mathcal{R}_{q,h}(m+1)$, giving $R_{q,h}(m+1) \ge C_{q,h}(m) + E_{q,h}(m) = 2C_{q,h}(m) - R_{q,h}(m)$.
+\end{proof}
+
+
+\begin{remark}
+At $m = 3$, Lemma~\ref{lem:interior}(2) forces $k = 1$ to be the unique interior position, so $R_{q,h}(3) = 0$ and $E_{q,h}(3) = C_{q,h}(3)$. Corollary~\ref{cor:rec} immediately explains the identity $R_h(4) \ge 2 C_h(3)$ observed across all nine rows of Aliabadi's Table~1~\cite{Aliabadi2026} (where equality holds at $n = 4$ because $k \in \{1, 2\}$ are the only two interior positions, forcing every doubly-cancellable $4$-digit pair to have equal digits at positions $1$ and $2$, i.e., to arise via $\mathrm{dup}_{10,1}$).
+\end{remark}
+
+
+\section{Universal Nonemptiness}
+
+
+\begin{proposition}[Universal Length-$5$ Witness]\label{prop:witness}
+For every base $q \ge 2$ and every nonzero digit $1 \le h < q$, let
+\[
+  N_0 = h q^4 + h q^3 + h q^2 = [h, h, h, 0, 0]_q, \qquad D_0 = h q^4 + h q^2 + h = [h, 0, h, 0, h]_q.
+\]
+Then $(N_0, D_0, 2) \in \mathcal{C}_{q,h}(5)$. Consequently, $C_{q,h}(n) \ge 1$ for all $n \ge 5$.
+\end{proposition}
+
+
+\begin{proof}
+Since $1 \le h < q$ and $q \ge 2$, we have $q^4 \le D_0 < N_0 < q^5$, and position $k = 2$ of both $N_0$ and $D_0$ equals $h$. Deleting position $k = 2$ gives
+\[
+  \mathrm{del}_{q,2}(N_0) = h q^3 + h q^2 = h q^2 (q + 1), \qquad \mathrm{del}_{q,2}(D_0) = h q^3 + h = h (q^3 + 1).
+\]
+Meanwhile, $N_0 = h q^2(q^2 + q + 1)$ and $D_0 = h(q^4 + q^2 + 1) = h(q^2 - q + 1)(q^2 + q + 1)$, while $q^3 + 1 = (q + 1)(q^2 - q + 1)$. Hence
+\[
+  N_0 \cdot \mathrm{del}_{q,2}(D_0) = h^2 q^2 (q^2 + q + 1)(q + 1)(q^2 - q + 1) = D_0 \cdot \mathrm{del}_{q,2}(N_0).
+\]
+Thus $C_{q,h}(5) \ge 1$. By Corollary~\ref{cor:rec}, $C_{q,h}(n+1) \ge R_{q,h}(n+1) \ge C_{q,h}(n)$, so $C_{q,h}(n) \ge 1$ for all $n \ge 5$ by induction.
+\end{proof}
+
+
+In base $q = 2$, $n = 5$ is sharp: $N_0 = 28 = (11100)_2$, $D_0 = 21 = (10101)_2$ ($28/21 = 12/9 = 4/3$) is the unique marked cancellation of length $\le 5$. In base $q = 10$, length-$3$ witnesses exist for every $h \in \{1,\dots,9\}$:
+\[
+  \frac{616}{112},\; \frac{220}{121},\; \frac{231}{132},\; \frac{242}{143},\; \frac{253}{154},\; \frac{264}{165},\; \frac{275}{176},\; \frac{286}{187},\; \frac{297}{198},
+\]
+yielding $C_{10,h}(n) \ge 1$ for all $n \ge 3$ and $1 \le h \le 9$.
+
+
+\section{Self-Contained Exponential Upper Bound}
+
+
+Aliabadi~\cite[Theorem~1.6]{Aliabadi2026} proved an upper bound of the form $O(n^2 10^n)$ (and $O(n^2 q^n)$) on vertical cancellable fractions. To make our disproof completely self-contained and formally verifiable in pure Lean~4 without external analytic number theory libraries, we prove an explicit, elementary bound of the sharper order $O_q(n^2 q^{n-1})$ for every base $q \ge 2$.
+
+
+\begin{lemma}[Divisor-sum and linear Diophantine box bounds]\label{lem:box}
+Let $\tau(m) = |\{d \ge 1 : d \mid m\}|$ be the divisor function and $S_\tau(N) = \sum_{m=1}^N \tau(m)$.
+\begin{enumerate}
+  \item For every $q \ge 2$ and $1 \le N \le q^n$, $S_\tau(N) \le (q n + 1) N$.
+  \item For any nonzero integers $P, Q$ with $|Q| \le |P|$, any $T \in \mathbb{Z}$, and any $L \in \mathbb{N}$, the number of pairs $(x, y) \in \{0,\dots,L-1\}^2$ satisfying $P x - Q y = T$ is at most $1 + \lfloor L \gcd(|P|, |Q|) / |P| \rfloor$.
+  \item For any $M \ge 1$, $L \ge 0$, and any multiset of values $f(c) \in \{1,\dots,M\}$ in which each value occurs at most $\mu$ times,
+  \[
+    \sum_c \left\lfloor \frac{L \gcd(M, f(c))}{M} \right\rfloor \;\le\; \mu L \tau(M).
+  \]
+\end{enumerate}
+\end{lemma}
+
+
+\begin{proof}
+(1) By Dirichlet's hyperbola identity, $S_\tau(N) = \sum_{d=1}^N \lfloor N/d \rfloor$. Partitioning $d \in \{1,\dots,q^n\}$ into $n$ geometric blocks $[q^j, q^{j+1}-1]$ ($0 \le j < n$) plus the single term $d = q^n$, each block has $(q-1) q^j$ terms each bounded by $\lfloor N / q^j \rfloor \le N / q^j$, contributing at most $(q-1)N$; the final term contributes at most $N$. Summing gives $S_\tau(N) \le (n(q-1) + 1) N \le (q n + 1) N$.
+
+
+(2) Write $g = \gcd(|P|, |Q|)$, $A' = |P|/g$, $C' = |Q|/g$, so $\gcd(A', C') = 1$. For each $y$, $P x = Q y + T$ determines $x$ uniquely (since $P \ne 0$). Moreover, if $y_1 \le y_2$ both admit solutions $x_1, x_2$, then $A'(x_1 - x_2) = \pm C'(y_2 - y_1)$, so $A' \mid (y_2 - y_1)$. Hence all valid $y \in [0, L)$ lie in a single residue class modulo $A'$, so there are at most $1 + \lfloor L / A' \rfloor = 1 + \lfloor L g / |P| \rfloor$ of them.
+
+
+(3) Reindexing by the value $v = f(c) \in \{1,\dots,M\}$ gives at most $\mu \sum_{v=1}^M \lfloor L \gcd(M, v) / M \rfloor$. For each $v$, $\gcd(M, v)$ is a divisor $d \mid M$ with $d \mid v$, so $\lfloor L \gcd(M, v)/M \rfloor \le \sum_{d \mid M,\, d \mid v} \lfloor L d/M \rfloor$. Swapping the sums, each $d \mid M$ divides exactly $M/d$ values of $v \in \{1,\dots,M\}$, contributing $(M/d) \lfloor L d / M \rfloor \le L$. Summing over the $\tau(M)$ divisors of $M$ yields $\mu L \tau(M)$.
+\end{proof}
+
+
+\begin{theorem}[Self-Contained Exponential Upper Bound]\label{thm:upper}
+For every base $q \ge 2$, every nonzero digit $1 \le h < q$, and every $n \ge 1$,
+\[
+  C_{q,h}(n) \;\le\; 17\, q^2 n^2 q^{n-1}.
+\]
+\end{theorem}
+
+
+\begin{proof}
+For $n < 3$, $C_{q,h}(n) = 0$ by Lemma~\ref{lem:interior}(2). For $n \ge 3$, it suffices to show that for every interior position $1 \le k \le n - 2$, the number $C_{q,h}(n, k)$ of marked cancellations at position $k$ satisfies $C_{q,h}(n, k) \le 17 q^2 n q^{n-1}$. Set $B = q^k$ and $X = q^{n-1-k}$, so $X B = q^{n-1}$. By Lemma~\ref{lem:interior}(1), each $(N, D, k)$ injects into a quadruple $(a, c, b, d) \in [0, X)^2 \times [0, B)^2$ with $c \le a$ satisfying
+\[
+  \bigl((q-1)a + h\bigr) d - \bigl((q-1)c + h\bigr) b \;=\; h(a - c) B.
+\]
+
+
+\emph{Case 1: $X \le B$ (so $X^2 \le X B = q^{n-1}$).} For each fixed $(a, c)$ with $0 \le c \le a < X$, set $P = (q-1)a + h \ge Q = (q-1)c + h > 0$. By Lemma~\ref{lem:box}(2), there are at most $1 + \lfloor B \gcd(P, Q) / P \rfloor$ pairs $(b, d) \in [0, B)^2$. Summing over $c \in [0, a]$ via Lemma~\ref{lem:box}(3) with $\mu = 1$ (since $c \mapsto (q-1)c + h$ is injective) gives at most $X + B \tau((q-1)a + h)$. Summing over $a \in [0, X)$ (noting $(q-1)a + h \le q X \le q^n$) and applying Lemma~\ref{lem:box}(1) gives
+\[
+  C_{q,h}(n, k) \;\le\; X^2 + B S_\tau(q X) \;\le\; q^{n-1} + B (q n + 1) q X \;=\; \bigl(1 + q(q n + 1)\bigr) q^{n-1} \;\le\; 17 q^2 n q^{n-1}.
+\]
+
+
+\emph{Case 2: $B < X$ (so $B^2 \le X B = q^{n-1}$).} Rewrite the cancellation equation as a linear equation in $(a, c) \in [0, X)^2$ for fixed $(b, d) \in [0, B)^2$:
+\[
+  \bigl((q-1)d - h B\bigr) a - \bigl((q-1)b - h B\bigr) c \;=\; h(b - d).
+\]
+Set $\alpha(u) = (q-1)u - h B$. We claim $\alpha(u) \ne 0$ for all $u \in [0, B)$: if $(q-1)u = h B = h q^k$, then since $\gcd(q-1, q^k) = 1$ we must have $(q-1) \mid h$; because $1 \le h \le q - 1$, this forces $h = q - 1$ and $u = q^k = B$, contradicting $u < B$. Moreover, $1 \le |\alpha(u)| \le q B$, and $u \mapsto |\alpha(u)|$ is at most $2$-to-$1$ on $[0, B)$.
+
+
+Split pairs $(b, d) \in [0, B)^2$ into $|\alpha(b)| \le |\alpha(d)|$ and $|\alpha(d)| < |\alpha(b)|$. By symmetry, applying Lemma~\ref{lem:box}(2) and~(3) with $\mu = 2$ to each half bounds the inner sum by $B + 2 X \tau(|\alpha(u)|)$, and reindexing the outer sum over $u \in [0, B)$ (again at most $2$-to-$1$ into $[1, q B]$) yields at most $B^2 + 4 X S_\tau(q B)$ per half. Summing the two halves and applying Lemma~\ref{lem:box}(1) (since $q B = q^{k+1} \le q^n$) gives
+\[
+  C_{q,h}(n, k) \;\le\; 2 B^2 + 8 X S_\tau(q B) \;\le\; \bigl(2 + 8 q(q n + 1)\bigr) q^{n-1} \;\le\; 17 q^2 n q^{n-1}.
+\]
+Summing over the $n$ positions $k \in \{0,\dots,n-1\}$ yields $C_{q,h}(n) \le 17 q^2 n^2 q^{n-1}$.
+\end{proof}
+
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $q \ge 2$, $1 \le h < q$, $m > 0$, $p \in \mathbb{N}$ with $p(q+1) < 2m$, and $N_0 \in \mathbb{N}$. Suppose for contradiction that for all $n \ge N_0$ with $C_{q,h}(n) > 0$, we have $m \cdot R_{q,h}(n) \le p \cdot C_{q,h}(n)$.
+
+
+Set $N_1 = \max(N_0, 5)$. By Proposition~\ref{prop:witness}, $C_{q,h}(n) \ge 1$ for all $n \ge N_1$, so $m \cdot R_{q,h}(n) \le p \cdot C_{q,h}(n)$ holds for every $n \ge N_1$. Multiplying the recurrence $2 C_{q,h}(n) \le R_{q,h}(n+1) + R_{q,h}(n)$ of Corollary~\ref{cor:rec} by $m$ gives
+\[
+  2 m \, C_{q,h}(n) \;\le\; m \, R_{q,h}(n+1) + m \, R_{q,h}(n) \;\le\; p \, C_{q,h}(n+1) + p \, C_{q,h}(n)
+\]
+for all $n \ge N_1$. If $p = 0$, this yields $2 m C_{q,h}(N_1) \le 0$, contradicting $m > 0$ and $C_{q,h}(N_1) \ge 1$. Hence $p \ge 1$. Since $p(q+1) < 2m$ is a strict inequality of integers, $2m - p \ge p q + 1$, so
+\[
+  (p q + 1) \, C_{q,h}(n) \;\le\; p \, C_{q,h}(n+1) \qquad (\forall n \ge N_1).
+\]
+Telescoping over $t$ steps and using $C_{q,h}(N_1) \ge 1$ gives
+\[
+  (p q + 1)^t \;\le\; (p q + 1)^t C_{q,h}(N_1) \;\le\; p^t C_{q,h}(N_1 + t) \qquad (\forall t \ge 0).
+\]
+On the other hand, Theorem~\ref{thm:upper} implies
+\[
+  p^t C_{q,h}(N_1 + t) \;\le\; p^t \cdot 17 q^2 (N_1 + t)^2 q^{N_1 + t - 1} \;=\; B \, (N_1 + t)^2 (p q)^t,
+\]
+where $B = 17 q^2 q^{N_1 - 1}$ is independent of $t$. Thus $(1 + \frac{1}{p q})^t \le B(N_1 + t)^2$ for all $t \ge 0$, which is impossible since $(p q + 1)^t$ exceeds any quadratic polynomial times $(p q)^t$ for sufficiently large $t$ (concretely, $6(a+1)^{t_0+3} \ge (t_0+3)(t_0+2)(t_0+1) a^{t_0}$ yields a contradiction at $t = N_1 + 24 B (pq)^3 + 13$).
+\end{proof}
+
+
+\section{Computational Verification and Lean 4 Formalization}
+
+
+\subsection{Exact Small-Length Data}
+Tables~\ref{tab:base10} and~\ref{tab:base2} display exact counts produced by our independent zero-dependency Python~3 verifier \texttt{verify\_aliabadi.py}. Table~\ref{tab:base10} reproduces Aliabadi's base-$10$ counts for $n=3, 4$ verbatim, confirming $M_h(4) = C_h(3)$ and $R_h(4) = 2 C_h(3)$ for all $h \in \{1,\dots,9\}$. Table~\ref{tab:base2} illustrates the base-$2$ recurrence $R_{2,1}(n) \ge C_{2,1}(n-1) + E_{2,1}(n-1)$ and oscillation of $R_{2,1}(n)/C_{2,1}(n)$ near the proved $\limsup$ floor $2/(2+1) = 2/3$.
+
+
+\begin{table}[ht]
+\centering
+\caption{Exact base-$10$ counts for $n = 3, 4$ and all $h \in \{1,\dots,9\}$, matching~\cite[Tables~1--3]{Aliabadi2026}.}\label{tab:base10}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$h$ & $C_h(3)$ & $R_h(3)$ & $C_h(4)$ & $E_h(4)$ & $M_h(4)$ & $R_h(4)$ & $R_h(4)/C_h(4)$ \\
+\midrule
+1 &  1 & 0 &  159 &  157 &  1 &   2 & 0.0126 \\
+2 &  2 & 0 &  154 &  150 &  2 &   4 & 0.0260 \\
+3 & 21 & 0 &  462 &  420 & 21 &  42 & 0.0909 \\
+4 &  6 & 0 &  129 &  117 &  6 &  12 & 0.0930 \\
+5 & 11 & 0 &  143 &  121 & 11 &  22 & 0.1538 \\
+6 & 19 & 0 &  421 &  383 & 19 &  38 & 0.0903 \\
+7 & 22 & 0 &  150 &  106 & 22 &  44 & 0.2933 \\
+8 & 28 & 0 &  147 &   91 & 28 &  56 & 0.3810 \\
+9 & 72 & 0 & 1517 & 1373 & 72 & 144 & 0.0949 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[ht]
+\centering
+\caption{Exact base-$2$ ($h = 1$) counts for $2 \le n \le 8$, illustrating $R_{2,1}(n) \ge C_{2,1}(n-1) + E_{2,1}(n-1)$ and the $\limsup$ lower bound $2/(q+1) = 2/3 \approx 0.6667$.}\label{tab:base2}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $C_{2,1}(n)$ & $E_{2,1}(n)$ & $M_{2,1}(n)$ & $R_{2,1}(n)$ & $R_{2,1}(n)/C_{2,1}(n)$ \\
+\midrule
+2--4 &  0 &  0 &  0 &  0 & --- \\
+5    &  1 &  1 &  0 &  0 & 0.0000 \\
+6    &  3 &  1 &  1 &  2 & 0.6667 \\
+7    & 14 &  9 &  2 &  5 & 0.3571 \\
+8    & 40 & 15 & 11 & 25 & 0.6250 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Pure Lean 4.36.0 Formalization}
+Every theorem in Sections~2--5 has been formally verified from scratch in pure Lean~4.36.0 with zero Mathlib dependencies across 5 modules (2,474 lines, 73 theorems):
+\begin{itemize}
+  \item \texttt{AliabadiCancellations/Defs.lean} (333 lines, 19 theorems): Exact base-$q$ definitions of \texttt{deleteDigit}, \texttt{dupDigit}, \texttt{IsMarkedCancellation}, \texttt{markedList}, $C_{q,h}(n)$, $E_{q,h}(n)$, $R_{q,h}(n)$, and the partition identity $C_{q,h}(n) = E_{q,h}(n) + R_{q,h}(n)$.
+  \item \texttt{AliabadiCancellations/Duplication.lean} (633 lines, 22 theorems): Lemma~\ref{lem:interior}, Theorem~\ref{thm:dup}, Corollary~\ref{cor:rec} (\texttt{C\_add\_E\_le\_R\_succ}, \texttt{two\_C\_le\_R\_succ\_add\_R}), and Proposition~\ref{prop:witness} (\texttt{C\_pos\_ge\_five}).
+  \item \texttt{AliabadiCancellations/UpperBound.lean} (1,204 lines, 18 theorems): Lemma~\ref{lem:box} and Theorem~\ref{thm:upper} (\texttt{C\_upper\_bound}).
+  \item \texttt{AliabadiCancellations/Disproof.lean} (275 lines, 14 theorems): Pure-\texttt{Nat} cubic binomial growth, Theorem~\ref{thm:main} (\texttt{limsup\_ratio\_ge}), Corollary~\ref{cor:base10} (\texttt{limsup\_ge\_two\_elevenths\_base10}, \newline\texttt{disproof\_aliabadi\_conjecture\_5\_1}), \newline and the base-$10$ length-$3$ witnesses (\texttt{C\_base10\_pos\_ge\_three}).
+  \item \texttt{AliabadiCancellations.lean} (29 lines): Root export module.
+\end{itemize}
+The project builds cleanly via \texttt{lake clean \&\& lake build} (12/12 jobs, 0 errors, 0 warnings), contains zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, or \texttt{unsafe}, and \texttt{\#print axioms} confirms that every headline theorem depends solely on Lean's three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+
+\begin{thebibliography}{9}
+\bibitem{Aliabadi2026}
+M.~Aliabadi, \emph{The exponential rarity of vertical cancellable fractions}, Journal of Combinatorial Mathematics and Combinatorial Computing \textbf{131} (2026), 495--514. DOI: \href{https://doi.org/10.61091/jcmcc131-24}{10.61091/jcmcc131-24}.
+\end{thebibliography}
+
+
+\end{document}

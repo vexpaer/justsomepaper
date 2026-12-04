@@ -3,10 +3,13 @@ module
 public import C1ReciprocalParts
 public import C1QuarticInstability
 public import C1Global
+public import C1ComplexBlocks
 
 @[expose] public section
 
 namespace KiteDynamics
+
+open Set
 
 /-- The complete reciprocal portion of C1 has a positive-real-part
 eigenvalue on the fixed-impulse section. The physical chart excludes only
@@ -37,6 +40,23 @@ theorem c1_bounded_post_collision_linear_instability {k l k₀ l₀ : ℝ}
   refine ⟨z,hz,?_⟩
   rw [c1_physical_charpoly hk hl]
   simpa [Polynomial.IsRoot] using hq
+
+/-- Beyond the bounded C1 collision, the characteristic instability is
+realized by an actual nonlinear trajectory leaving the rigid orbit. -/
+theorem c1_bounded_post_collision_escape {k l k₀ l₀ : ℝ}
+    (hl : l ∈ c1L) (hl₀ : l₀ ∈ c1L) (hk : k ∈ c1K) (hk₀ : k₀ ∈ c1K)
+    (hF : kiteCurve k l = 0) (hF₀ : kiteCurve k₀ l₀ = 0)
+    (hzero : c1ReducedDiscriminant k₀ l₀ = 0) (hgt : l₀ < l) :
+    ∃ ε > (0:ℝ), ∀ δ > (0:ℝ), ∃ z : ℝ → Configuration 4, ∃ τ > (0:ℝ),
+      ‖z 0 - kite k l‖ < δ ∧
+      (∀ t ∈ Icc 0 τ, SolvesAt (fourCirculations (kiteCirculation k l)) z t ∧
+        centeredAngularImpulse (fourCirculations (kiteCirculation k l)) (z t) =
+          centeredAngularImpulse (fourCirculations (kiteCirculation k l)) (kite k l)) ∧
+      ∀ (d : ℝ × ℝ) (θ : ℝ),
+        ε ≤ ‖shiftConfiguration d (fun i => rotateAbout (0,0) θ (z τ i)) - kite k l‖ := by
+  have hd := (c1_discriminant_signs_on_window hl hl₀ hk hk₀ hF hF₀ hzero).2.mpr hgt
+  rw [c1_discriminant_identity] at hd
+  exact c1_bounded_orbital_escape_of_neg_discr hk hl hF hd
 
 /-- The unique reciprocal configuration with circulation m=-1 (hence
 zero angular impulse) is not omitted by the reciprocal spectral test. -/

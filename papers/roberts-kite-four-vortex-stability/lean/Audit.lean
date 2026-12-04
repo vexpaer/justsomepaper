@@ -1,3 +1,4 @@
+import VortexHamiltonian
 import C1ReciprocalOrbital
 import C1NilpotentBounds
 import C1IteratedEscape
@@ -209,3 +210,18 @@ import C1Global
 #print axioms KiteDynamics.c1_reciprocal_escape_zero_det
 #print axioms KiteDynamics.c1_reciprocal_escape_det_ne_zero
 #print axioms KiteDynamics.c1_reciprocal_orbital_escape_all
+#print axioms KiteDynamics.c1_bounded_post_collision_escape
+#print axioms KiteDynamics.distanceSq_smul
+#print axioms KiteDynamics.velocity_smul
+#print axioms KiteDynamics.centeredImpulse_smul
+#print axioms KiteDynamics.solvesAt_smul_time
+#print axioms KiteDynamics.nearRigidOrbit_smul
+#print axioms KiteDynamics.vortex_orbitStable_of_fixedImpulse
+#print axioms KiteDynamics.hamiltonian_path_deriv
+#print axioms KiteDynamics.rotation_twoForm_zero_of_impulse_tangent
+#print axioms KiteDynamics.vortexTwoForm_circulationGauge
+#print axioms KiteDynamics.circulationGauge_form_det
+#print axioms KiteDynamics.circulationGauge_rotating_velocity
+#print axioms KiteDynamics.circulationGauge_hasDerivAt
+#print axioms KiteDynamics.c1_section_hamiltonian_deriv
+#print axioms KiteDynamics.c1_section_twoForm_nondegenerate

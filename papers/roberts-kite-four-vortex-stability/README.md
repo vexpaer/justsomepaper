@@ -62,6 +62,12 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1RepeatedBlocks.lean](lean/C1RepeatedBlocks.lean) handles the reciprocal discriminant-zero locus using two real primary spaces and square-zero corrections. [C1ZeroDetBlocks.lean](lean/C1ZeroDetBlocks.lean) handles the determinant-zero locus with a positive block and a complementary pair of zero and negative blocks. [The resulting theorem](lean/C1ReciprocalOrbital.lean) covers every physical point of the reciprocal C1 chart at its reference impulse, including zero impulse. It does not settle the bounded elliptic region or its Hamiltonian–Hopf endpoint.
 
+[C1FarInstability.lean](lean/C1FarInstability.lean) now links the bounded chart's unique discriminant-zero point to nonlinear orbital escape at all larger ordinates in that chart. The result uses the actual collision-free trajectory, not just the sign of an eigenvalue.
+
+[VortexScaling.lean](lean/VortexScaling.lean) proves the exact spatial scaling and quadratic time change of the real equations. At a reference configuration with nonzero centered angular impulse, orbital stability on the reference impulse level implies the orbital estimate for unrestricted perturbations along every existing finite solution segment. This implication does not prove fixed-level stability or global existence.
+
+[VortexHamiltonian.lean](lean/VortexHamiltonian.lean) proves that the exact nonlinear fixed-impulse section is Hamiltonian for the restriction of the logarithmic vortex energy. The centered chart pulls the two-form back to a constant block built from the three entries of the reduced impulse form; the rotating-frame correction vanishes against fixed-impulse tangents. The reduced form is nondegenerate for `m ≠ 0, −3`. This establishes the Hamiltonian structure needed for the stability proof, not the normal-form or twist theorem hypotheses themselves.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

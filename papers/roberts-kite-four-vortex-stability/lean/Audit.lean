@@ -1,3 +1,4 @@
+import C1HopfRegularIntegrals
 import C1HopfImplicitRoots
 import C1HopfPoleIntegral
 import C1HopfTurningRoots
@@ -542,3 +543,7 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_pole_integral_split
 #print axioms KiteDynamics.c1_hopf_turning_local_root
 #print axioms KiteDynamics.c1_hopf_turning_zero_branches
+#print axioms KiteDynamics.c1_hopf_regular_integral_contDiffOn
+#print axioms KiteDynamics.c1_hopf_regular_integral_fderiv
+#print axioms KiteDynamics.c1_hopf_regular_period_pos
+#print axioms KiteDynamics.c1_hopf_regular_integrals_at_zero

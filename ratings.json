@@ -3350,7 +3350,7 @@
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional scope-based estimate from the supplied Lean source, independent Python verifier, official A10 statement and targeted literature/GitHub priority search. Formalization priority is not global novelty certification."
     },
-    "papers/blecher-knopf...": {
+    "papers/blecher-knopfmacher-reservoirs-bijections": {
       "grade": "P",
       "assessment": "provisional",
       "preliminary_total": 60,
@@ -3373,7 +3373,7 @@
         "https://doi.org/10.47443/dml.2026.111#page=3",
         "https://doi.org/10.47443/dml.2026.111#page=4",
         "https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/reservoirs.html",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/blecher-knopf..."
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/blecher-knopfmacher-reservoirs-bijections"
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional six-dimension estimate based on the two explicit bijections, supplied Lean source and focused priority review; no independent mathematical or global priority certification."

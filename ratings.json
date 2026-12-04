@@ -18,7 +18,7 @@
     "P": 61,
     "D": 24,
     "T": 2,
-    "Pending": 6
+    "Pending": 7
   },
   "projects": {
     "papers/a37-carleman-siegel-convergence": {
@@ -2751,6 +2751,11 @@
       "grade": "Pending",
       "assessment": "pending",
       "basis": "New import; O.W.L. research-value assessment pending."
+    },
+    "formalizations/mo464808-tao-lie-algebra": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "basis": "New independent Lean formalization import; O.W.L. research-value assessment pending."
     }
   }
 }

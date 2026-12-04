@@ -1,0 +1,99 @@
+name: MO 464808 Tao Lie algebra — Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/mo464808-tao-lie-algebra/**'
+      - '.github/workflows/mo464808-tao-lie-algebra-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/mo464808-tao-lie-algebra/**'
+      - '.github/workflows/mo464808-tao-lie-algebra-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract preserved source package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mo464808"
+          unzip -q formalizations/mo464808-tao-lie-algebra/MO464808_Complete_Package.zip -d "$RUNNER_TEMP/mo464808"
+          cp formalizations/mo464808-tao-lie-algebra/Audit.lean "$RUNNER_TEMP/mo464808/MO464808_Lean/Audit.lean"
+          if grep -RInE '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' "$RUNNER_TEMP/mo464808/MO464808_Lean" --include='*.lean'; then
+            echo "Forbidden placeholder or custom axiom token found."
+            exit 1
+          fi
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean project and audit theorem axioms
+        working-directory: ${{ runner.temp }}/mo464808/MO464808_Lean
+        run: |
+          set -euo pipefail
+          lean --version
+          lake clean
+          lake build
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "MO464808.taoPhi_injective_fin",
+              "MO464808.taoPhi_injective_nat",
+              "MO464808.tao_F_free_subalgebra_fin",
+              "MO464808.tao_F_free_subalgebra_nat",
+              "MO464808.mo464808_complete_resolution",
+              "MO464808.mo464808_over_RatQ",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              pattern = r"'" + re.escape(name) + r"' (?:depends on axioms:\\s*\\[([^\\]]*)\\]|does not depend on any axioms)"
+              matches = re.findall(pattern, s)
+              assert len(matches) == 1, f"Missing or duplicate axiom audit for {name}:\\n{s}"
+              deps = {x.strip() for x in matches[0].split(",") if x.strip()}
+              assert deps <= allowed, f"Unexpected axioms for {name}: {deps}"
+          PY
+      - name: Run exact-rational computational checks
+        working-directory: ${{ runner.temp }}/mo464808
+        run: python3 verify_mo464808.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mo464808-lean-axioms
+          path: ${{ runner.temp }}/mo464808/MO464808_Lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v1.0.0 after successful replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="mo464808-tao-lie-algebra-v1.0.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+          else
+            gh release create "$tag" \
+              --target "$GITHUB_SHA" \
+              --title "MO 464808 — Tao's Lie Algebra Relations v1.0.0" \
+              --notes "Independent Lean 4.36.0 formalization of the injectivity and symmetric-bracket freeness theorems. The mathematical result was proved earlier by Qiyuan Ma, Hexagon 2611.00542v1 (2026-11-16). This release records formalization priority only; see the project README for scope and caveats." \
+              formalizations/mo464808-tao-lie-algebra/MO464808_Complete_Package.zip \
+              formalizations/mo464808-tao-lie-algebra/paper/MO464808_Tao_Lie_Algebra.pdf \
+              formalizations/mo464808-tao-lie-algebra/paper/MO464808_Tao_Lie_Algebra.tex
+          fi

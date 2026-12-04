@@ -266,6 +266,52 @@
     return null;
   }
 
+  function unwrapTexCommand(str, cmdName) {
+    var re = new RegExp("\\\\" + cmdName + "\\s*(?=\\{)", "g");
+    var out = "";
+    var last = 0;
+    var m;
+    while ((m = re.exec(str)) !== null) {
+      out += str.slice(last, m.index);
+      var arg = extractBraceArg(str, m.index + m[0].length);
+      if (arg) {
+        out += arg.value;
+        last = arg.end;
+        re.lastIndex = arg.end;
+      } else {
+        out += m[0];
+        last = m.index + m[0].length;
+      }
+    }
+    return out + str.slice(last);
+  }
+
+  function cleanTexTitle(raw) {
+    var s = raw
+      .replace(/\\texorpdfstring\{([^}]*)\}\{[^}]*\}/g, "$1")
+      .replace(/\\\\\s*(?:\[[^\]]*\])?\s*/g, " — ")
+      .replace(/\\(?:Huge|huge|LARGE|Large|large|normalsize|small|footnotesize|scriptsize|tiny|bfseries|itshape|mdseries|rmfamily|sffamily|ttfamily|centering)\b\s*/g, "")
+      .replace(/\\vspace\*?\{[^}]*\}/g, "")
+      .replace(/\\hspace\*?\{[^}]*\}/g, " ")
+      .replace(/\\footnote\{[^}]*\}/g, "")
+      .replace(/\\thanks\{[^}]*\}/g, "");
+    ["textbf", "textit", "emph", "textrm", "textsf", "textsc", "texttt", "underline"].forEach(function (cmd) {
+      s = unwrapTexCommand(s, cmd);
+    });
+    return s
+      .replace(/---/g, "—")
+      .replace(/--/g, "–")
+      .replace(/``/g, "“")
+      .replace(/''/g, "”")
+      .replace(/~/g, " ")
+      .replace(/\\&/g, "&")
+      .replace(/\\%/g, "%")
+      .replace(/\s+/g, " ")
+      .replace(/\s+—\s+—\s+/g, " — ")
+      .replace(/^\s*—\s*|\s*—\s*$/g, "")
+      .trim();
+  }
+
   function texToHtml(tex) {
     var cleaned = tex.replace(/(^|[^\\])%[^\n]*/g, "$1");
 
@@ -273,7 +319,7 @@
     var mTitle = cleaned.match(/\\title(?:\[[^\]]*\])?\s*/);
     if (mTitle) {
       var arg = extractBraceArg(cleaned, mTitle.index + mTitle[0].length);
-      if (arg) docTitle = arg.value.replace(/\\\\/g, " ").replace(/\\texorpdfstring\{([^}]*)\}\{[^}]*\}/g, "$1").trim();
+      if (arg) docTitle = cleanTexTitle(arg.value);
     }
 
     var bodyMatch = cleaned.match(/\\begin\{document\}([\s\S]*?)\\end\{document\}/);
@@ -632,15 +678,18 @@
               var parsed = texToHtml(txt);
               if (parsed.title) {
                 titleEl.textContent = parsed.title;
-                document.title = parsed.title + " — justsomepaper";
+                renderMath(titleEl, parsed.macros);
+                document.title = parsed.title.replace(/\$/g, "") + " — justsomepaper";
               }
               cache[mode] = parsed.html;
               cacheMacros[mode] = parsed.macros;
             } else {
               var mH1 = txt.match(/^#\s+(.+)$/m);
               if (mH1 && !texPath) {
-                titleEl.textContent = mH1[1].trim();
-                document.title = mH1[1].trim() + " — justsomepaper";
+                var cleanH1 = mH1[1].trim();
+                titleEl.textContent = cleanH1;
+                renderMath(titleEl, BASE_MACROS);
+                document.title = cleanH1.replace(/\$/g, "") + " — justsomepaper";
               }
               cache[mode] = mdToHtml(txt);
               cacheMacros[mode] = BASE_MACROS;

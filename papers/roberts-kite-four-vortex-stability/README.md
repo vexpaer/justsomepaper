@@ -72,6 +72,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1MultivariateJet.lean](lean/C1MultivariateJet.lean) identifies each homogeneous energy component through degree four with the verified directional Taylor coefficients, using exact polynomial substitution. It proves the physical reflection symmetry and excludes all monomials of odd horizontal parity. [C1Poisson.lean](lean/C1Poisson.lean) checks the explicit Poisson operator inverse, proves the actual section field is the operator applied to the energy gradient, and identifies its Jacobian with the Poisson operator times the exact Hessian. The homogeneous quadratic term is half that Hessian's quadratic form. These results verify the inputs to cubic elimination, not the cubic solve or the final stability test.
 
+[C1Homological.lean](lean/C1Homological.lean) proves that the cubic homological operator uses the actual Fréchet derivative and switches horizontal parity. Any cubic solution can be replaced by its odd part. [C1CubicMatrix.lean](lean/C1CubicMatrix.lean) formally counts ten monomials on each side, checks the coefficient matrix entry rule, and proves equivalence between solving its ten equations and solving the full cubic equation. This does not yet prove matrix invertibility, a quartic twist sign, or nonlinear stability.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

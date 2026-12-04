@@ -207,10 +207,10 @@ theorem c1_energy_homogeneous_reflection {m k l : ℝ} (hz : CollisionFree (kite
   exact (mul_left_cancel₀ (by positivity : (n.factorial:ℝ) ≠ 0) h₁).symm
 
 
-private def c1ReflectionSubst : C1Poly →+* C1Poly :=
+def c1ReflectionSubst : C1Poly →+* C1Poly :=
   eval₂Hom C ![-X 0,-X 1,X 2,X 3]
 
-private theorem c1_reflection_subst_eval (w : Fin 4 → ℝ) (P : C1Poly) :
+theorem c1_reflection_subst_eval (w : Fin 4 → ℝ) (P : C1Poly) :
     eval w (c1ReflectionSubst P) = eval (c1HorizontalReflection w) P := by
   unfold c1ReflectionSubst
   rw [map_eval₂Hom]
@@ -245,7 +245,7 @@ private theorem c1_reflection_subst_monomial (e : Fin 4 →₀ ℕ) (a : ℝ) :
   · intro i
     exact pow_zero _
 
-private theorem c1_reflection_subst_coeff (P : C1Poly) (e : Fin 4 →₀ ℕ) :
+theorem c1_reflection_subst_coeff (P : C1Poly) (e : Fin 4 →₀ ℕ) :
     (c1ReflectionSubst P).coeff e = (-1:ℝ)^(e 0+e 1)*P.coeff e := by
   conv_lhs => rw [P.as_sum]
   simp only [map_sum,coeff_sum,c1_reflection_subst_monomial,coeff_monomial,Finset.sum_ite_eq']

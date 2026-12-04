@@ -1,3 +1,4 @@
+import C1CubicMatrix
 import C1Poisson
 import C1QuarticJet
 import VortexHamiltonian
@@ -255,3 +256,34 @@ import C1Global
 #print axioms KiteDynamics.c1_gradient_analytic
 #print axioms KiteDynamics.c1_section_jacobian_poisson_hessian
 #print axioms KiteDynamics.c1_hessian_quadratic_energy
+#print axioms KiteDynamics.c1_reflection_sign_mul_self
+#print axioms KiteDynamics.c1_reflection_eval_coord
+#print axioms KiteDynamics.c1_reflection_subst_X
+#print axioms KiteDynamics.c1_reflection_pderiv
+#print axioms KiteDynamics.c1_linear_row_eval
+#print axioms KiteDynamics.c1_homological_homogeneous
+#print axioms KiteDynamics.c1_homological_monomial
+#print axioms KiteDynamics.c1_physical_matrix_reflection
+#print axioms KiteDynamics.c1_linear_row_reflection
+#print axioms KiteDynamics.c1_homological_reflection
+#print axioms KiteDynamics.c1_homological_of_odd_cubic
+#print axioms KiteDynamics.c1_homological_eval
+#print axioms KiteDynamics.c1_homological_add
+#print axioms KiteDynamics.c1_homological_C_mul
+#print axioms KiteDynamics.c1_homological_sub
+#print axioms KiteDynamics.c1_reflection_involutive
+#print axioms KiteDynamics.c1_odd_part_reflection
+#print axioms KiteDynamics.c1_reflection_homogeneous
+#print axioms KiteDynamics.c1_cubic_solve_odd_of_any
+#print axioms KiteDynamics.c1_cubic_card
+#print axioms KiteDynamics.c1_even_cubic_ext
+#print axioms KiteDynamics.c1_cubic_generator_homogeneous
+#print axioms KiteDynamics.c1_cubic_generator_odd
+#print axioms KiteDynamics.c1_cubic_matrix_eval
+#print axioms KiteDynamics.c1_cubic_matrix_iff
+#print axioms KiteDynamics.c1_cubic_exponent_injective
+#print axioms KiteDynamics.c1_cubic_generator_coeff
+#print axioms KiteDynamics.c1_odd_cubic_reconstruct
+#print axioms KiteDynamics.c1_cubic_solvable_iff
+#print axioms KiteDynamics.c1_reflection_subst_eval
+#print axioms KiteDynamics.c1_reflection_subst_coeff

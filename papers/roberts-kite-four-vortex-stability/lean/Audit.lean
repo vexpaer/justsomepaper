@@ -1,3 +1,5 @@
+import C1UniformEnergyJet
+import C1QuarticNormalForm
 import C1CubicWindow
 import C1CubicMatrix
 import C1Poisson
@@ -297,3 +299,22 @@ import C1Global
 #print axioms KiteDynamics.c1_cubic_generator_on_window
 #print axioms KiteDynamics.c1_cubic_generator_at_hopf
 #print axioms KiteDynamics.c1_cubic_generator_unique_on_window
+
+#print axioms KiteDynamics.c1_eval_hasFDerivAt
+#print axioms KiteDynamics.c1_eval_pderiv
+#print axioms KiteDynamics.c1_energy_hessian_symm
+#print axioms KiteDynamics.c1_quadratic_pderiv
+#print axioms KiteDynamics.c1_bracket_eval
+#print axioms KiteDynamics.c1_polynomial_field_contract
+#print axioms KiteDynamics.c1_eval_deriv_along_field
+#print axioms KiteDynamics.c1_eval_second_deriv_along_field
+#print axioms KiteDynamics.c1_cubic_field_scale
+#print axioms KiteDynamics.c1_cubic_field_rescale_deriv
+#print axioms KiteDynamics.c1_bracket_antisym
+#print axioms KiteDynamics.c1_bracket_homogeneous
+#print axioms KiteDynamics.c1_homological_eq_bracket
+#print axioms KiteDynamics.c1_bracket_neg_left
+#print axioms KiteDynamics.c1_truncated_lie_cubic_elimination
+#print axioms KiteDynamics.c1_truncated_lie_components
+#print axioms KiteDynamics.c1_quartic_formal_lie_jet_on_window
+#print axioms KiteDynamics.c1_energy_uniform_quartic

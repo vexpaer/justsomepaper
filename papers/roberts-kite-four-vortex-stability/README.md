@@ -76,6 +76,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1CubicDet.lean](lean/C1CubicDet.lean) verifies the determinant of the exact coefficient matrix by sparse Laplace expansion. For linearization blocks `[0,B;C,0]`, it is `9 det(B)^3 (25 det(BC) - 4 trace(BC)^2)` in the specified order. The checked strict margins give a unique odd cubic generator along the entire certified bounded chart, including the repeated-imaginary Hamiltonian–Hopf point ([C1CubicWindow.lean](lean/C1CubicWindow.lean)). This solves the cubic polynomial equation, not yet the analytic canonical change, the quartic stability criterion, or the full classification.
 
+[C1PoissonBracket.lean](lean/C1PoissonBracket.lean) identifies the physical cubic equation with the actual Hamiltonian bracket `{χ,H₂}=H₃` and verifies the first and second bracket derivatives on real generator trajectories. Its quadratic field admits the exact time-and-state rescaling `γₛ(t)=s γ(s t)`. [C1QuarticNormalForm.lean](lean/C1QuarticNormalForm.lean) proves that the formal Lie jet then has zero cubic part and quartic part `H₄ + {H₃,χ}/2` where the section is symplectic (`m ≠ 0, −3`). [C1UniformEnergyJet.lean](lean/C1UniformEnergyJet.lean) proves the true energy's fifth-order remainder bound uniformly on a neighborhood, not merely along individual fixed rays. Existence and symplecticity of the local time-one map and the nonlinear stability criteria are not asserted here.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

@@ -100,64 +100,27 @@
     return cells;
   }
 
+  function renderKatex(el) {
+    if (!el || typeof window.renderMathInElement !== "function") return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false }
+        ],
+        throwOnError: false,
+        strict: false
+      });
+    } catch (e) {}
+  }
+
   function cleanMath(s) {
     return s
       .replace(/Hallas\ufffd+Zhang/g, "Hallas–Zhang")
       .replace(/\ufffd+/g, "–")
       .replace(/`([^`]+)`/g, "$1")
       .replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1")
-      .replace(/\\\(|\\\)/g, "")
-      .replace(/\$/g, "")
-      .replace(/\\mathrm\{GL\}_m/g, "GLₘ")
-      .replace(/\\mathrm\{GL\}_2/g, "GL₂")
-      .replace(/\\mathrm\{GL\}_3/g, "GL₃")
-      .replace(/\\mathrm\{GL\}_4/g, "GL₄")
-      .replace(/\\mathrm\{PSL\}_2\(\\mathbb\{F\}_q\)/g, "PSL₂(𝔽_q)")
-      .replace(/\\mathrm\{([^}]+)\}/g, "$1")
-      .replace(/\\mathbb\{Q\}/g, "ℚ")
-      .replace(/\\mathcal\{K\}/g, "𝒦")
-      .replace(/\\mathcal\{C\}/g, "𝒞")
-      .replace(/\\mathbf\{s\}/g, "s")
-      .replace(/\\Delta/g, "Δ")
-      .replace(/\\chi_i/g, "χᵢ")
-      .replace(/\\dim\b/g, "dim")
-      .replace(/\\limsup\b/g, "lim sup")
-      .replace(/\\geq|\\ge\b/g, "≥")
-      .replace(/\\leq|\\le\b/g, "≤")
-      .replace(/\\approx\b/g, "≈")
-      .replace(/\\in\b/g, "∈")
-      .replace(/\\times\b/g, "×")
-      .replace(/\\cdots|\\ldots|\\dots/g, "…")
-      .replace(/\\sqrt\{2\}/g, "√2")
-      .replace(/\\lfloor/g, "⌊")
-      .replace(/\\rfloor/g, "⌋")
-      .replace(/\\varepsilon/g, "ε")
-      .replace(/\\alpha/g, "α")
-      .replace(/\\sigma/g, "σ")
-      .replace(/\\beta/g, "β")
-      .replace(/\\theta/g, "θ")
-      .replace(/\\gamma/g, "γ")
-      .replace(/\\kappa/g, "κ")
-      .replace(/\\lambda/g, "λ")
-      .replace(/\\Lambda/g, "Λ")
-      .replace(/\\Theta/g, "Θ")
-      .replace(/\\xi/g, "ξ")
-      .replace(/\\eta/g, "η")
-      .replace(/\\rho/g, "ρ")
-      .replace(/\\psi/g, "ψ")
-      .replace(/\\mu/g, "μ")
-      .replace(/\\pi/g, "π")
-      .replace(/\\cup/g, "∪")
-      .replace(/\\Omega/g, "Ω")
-      .replace(/\\log_2/g, "log₂")
-      .replace(/\\log/g, "log")
-      .replace(/\\max/g, "max")
-      .replace(/\\min/g, "min")
-      .replace(/\\exp_2/g, "exp₂")
-      .replace(/\\tfrac\{1\}\{2\}/g, "1/2")
-      .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1/$2")
-      .replace(/\\\{/g, "{")
-      .replace(/\\\}/g, "}")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -325,7 +288,7 @@
           readerUrl: readerHref(relPath),
           section: section,
           kind: isForm ? "Formalization" : "Paper",
-          result: result.length > 260 ? result.slice(0, 260) + "…" : result,
+          result: result,
           release: release,
           ciUrl: ciUrl,
           verification: verification,
@@ -393,8 +356,10 @@
       if (titleLinkEl) {
         titleLinkEl.textContent = it.title;
         titleLinkEl.href = it.readerUrl;
+        renderKatex(titleLinkEl);
       }
       resultEl.textContent = it.result;
+      renderKatex(resultEl);
       linksEl.innerHTML = "";
       function addLink(label, href, ext) {
         if (!href) return;
@@ -609,6 +574,7 @@
         tbody.appendChild(tr);
         rows.push(tr);
       });
+      renderKatex(tbody);
     }
 
     if (searchInput) searchInput.addEventListener("input", applyFilters);

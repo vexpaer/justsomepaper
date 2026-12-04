@@ -1,3 +1,6 @@
+import C1HopfAnalyticNormalForm
+import C1HopfEnergyBarrier
+import C1HopfInvariantAlgebra
 import C1HopfPhysicalNormalForm
 import C1HopfPhysicalHomological
 import C1QuarticMidpoint
@@ -508,3 +511,17 @@ import C1Global
 #print axioms KiteDynamics.c1_quartic_midpoint_analytic_symplectic
 #print axioms KiteDynamics.c1_quartic_midpoint_jet_order
 #print axioms KiteDynamics.c1_hopf_resonant_mean_eq_value
+
+#print axioms KiteDynamics.c1_quartic_generator_field_order
+#print axioms KiteDynamics.c1_quartic_midpoint_polynomial_energy
+#print axioms KiteDynamics.c1_symplectic_analytic_comp
+#print axioms KiteDynamics.c1_analytic_quartic_replace
+#print axioms KiteDynamics.c1_analytic_unit_derivative_local_chart
+#print axioms KiteDynamics.c1_hopf_resonant_quartic_radial
+#print axioms KiteDynamics.c1_exact_canonical_field_transport_near
+#print axioms KiteDynamics.c1_exact_canonical_solution_iff
+#print axioms KiteDynamics.c1_hopf_physical_analytic_resonant_normal_form
+#print axioms KiteDynamics.c1_hopf_invariant_kinetic_remove
+#print axioms KiteDynamics.c1_hopf_truncated_reduced_coercive
+#print axioms KiteDynamics.c1_canonical_energy_constant_segment
+#print axioms KiteDynamics.c1_canonical_stable_of_level_barriers

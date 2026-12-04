@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**104 research paper directories · 18 independent formalizations · 122 indexed projects**
+**105 research paper directories · 18 independent formalizations · 123 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 11 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 77 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 78 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 27 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 3 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
@@ -88,7 +88,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [Partial domination Vizing conjecture disproof](papers/partial-domination-vizing-disproof/) | Provisional first disproof on connected broom trees for every rational p in (0,1), with unbounded violation ratio | [Project details](papers/partial-domination-vizing-disproof/) | [Verification details](papers/partial-domination-vizing-disproof/) | 🐈 **P** |
 
-### Combinatorics and discrete mathematics (14)
+### Combinatorics and discrete mathematics (15)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -106,6 +106,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Helfgott MO 338730 — Words and ranks](papers/mo338730-helfgott-words-ranks/) | Provisional first proof candidate for Problem 2 via signed ribbon graphs; Problem 1 prior | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo338730-helfgott-words-ranks-v0.1.0) | [![MO 338730](https://img.shields.io/badge/Scoped%20Lean%20CI-passed-brightgreen?label=MO%20338730)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo338730-howard-partial-lean.yml) | 🥚 Pending |
 | [Powers of two tiles — exponential counting lower bound](papers/powers-of-two-tiles-counting/) | Explicit all-n bound tau(P_n)^12 >= 6^(n+1) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/powers-of-two-tiles-counting-v1.0.0) | [![Powers-of-Two Tiles](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=Powers-of-Two%20Tiles)](https://github.com/vexpaer/justsomepaper/actions/runs/46652142840/job/142658843087) | 🐈 **P** |
 | [MO 484461 — Coxeter polynomial of bouncing Dyck paths](papers/mo484461-coxeter-polynomial-bouncing-dyck-paths/) | Provisional first elementary determinant proof of the recurrence and exact cofactor identity; the geometric-sum polynomial is prior (MO 303487); refutes Zaimi's entrywise matrix formula at $D=[2,2,2,1]$ | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo484461-coxeter-polynomial-bouncing-dyck-paths-v1.0.0) | [![MO 484461](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo484461-coxeter-polynomial-bouncing-dyck-paths-lean.yml?branch=main&label=MO%20484461)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo484461-coxeter-polynomial-bouncing-dyck-paths-lean.yml) | 🐈 **P** |
+
+| [Blecher–Knopfmacher — reservoir bijections](papers/blecher-knopf.../) | Provisional first explicit bijections resolving both DML open questions: Quicksort comparisons ↔ reservoirs, and modified-permutation water cells × {L,R} ↔ wet columns; refined span/position and height/column laws | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/blecher-knopf...-v1.0.0) | [![Blecher–Knopfmacher](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/blecher-knopf...-lean.yml?branch=main&label=Reservoirs)](https://github.com/vexpaer/justsomepaper/actions/workflows/blecher-knopf...-lean.yml) | 🐈 **P** |
 
 ### OEIS and sequence identities (9)
 
@@ -276,6 +278,8 @@ Green badges link to a passing audit or the live CI workflow. `Partial`, `Condit
 - [A326602](formalizations/oeis-a326602/) — [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a326602-lean.yml) · [existing release](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a326602-v1.0.0)
 - [TxGraffiti Conjecture 1](formalizations/txgraffiti-conjecture-1/) — [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml) · [existing release](https://github.com/vexpaer/justsomepaper/releases/tag/txgraffiti-conjecture-1-v1.0.0)
 - [Bartier et al. Question 4.1 — deterministic zombies](formalizations/bartier-deterministic-zombies-pendant/) — [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/bartier-deterministic-zombies-pendant-lean.yml) · [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/bartier-deterministic-zombies-pendant-v1.0.0)
+
+- [Blecher–Knopfmacher reservoir bijections](papers/blecher-knopf.../) — [Lean CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/blecher-knopf...-lean.yml) — both DML 18 (2026) open questions; refined span/position and height/column laws; Lean 4.36.0 with zero Mathlib; exhaustive Python checks for 1 ≤ n ≤ 6
 
 </details>
 

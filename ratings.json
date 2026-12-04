@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "120 projects have provisional six-component scores; 2 remain Pending in the registry. Counts are registry-derived; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem.",
+  "assessment_note": "121 projects have provisional six-component scores; 2 remain Pending in the registry. Counts are registry-derived; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,7 +15,7 @@
     "O": 0,
     "E": 2,
     "A": 11,
-    "P": 77,
+    "P": 78,
     "D": 27,
     "T": 3,
     "Pending": 2
@@ -3349,6 +3349,34 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional scope-based estimate from the supplied Lean source, independent Python verifier, official A10 statement and targeted literature/GitHub priority search. Formalization priority is not global novelty certification."
+    },
+    "papers/blecher-knopf...": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 11,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 4
+      },
+      "basis": "Two explicit bijections resolve both open questions in Blecher–Knopfmacher (2026), with refined statistics and a pure Lean formalization; the contribution is substantial specialist enumerative combinatorics, while global priority remains provisional.",
+      "total": 60,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.47443/dml.2026.111#page=3",
+        "https://doi.org/10.47443/dml.2026.111#page=4",
+        "https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/reservoirs.html",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/blecher-knopf..."
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-dimension estimate based on the two explicit bijections, supplied Lean source and focused priority review; no independent mathematical or global priority certification."
     }
   }
 }

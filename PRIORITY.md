@@ -105,6 +105,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 | [MO 484461 — Coxeter polynomial of bouncing Dyck paths](papers/mo484461-coxeter-polynomial-bouncing-dyck-paths/) | Mathematics: 🟡 provisional first elementary determinant proof of the recurrence/cofactor identity; the geometric-sum polynomial and recurrence statement are already in Zaimi's 2018 MO answer, while the displayed entrywise matrix formula fails at $D=[2,2,2,1]$. MO 484461 had no posted answer in the checked snapshot. Lean: 🟡 provisional first complete proof formalization; by14's earlier [PR #166017](https://github.com/lefttosolve2/open-math-agents/pull/166017) is a statement-only submission and explicitly says no local Lean check was run. |
 
+| [Blecher–Knopfmacher reservoir bijections](papers/blecher-knopf.../PRIORITY.md) | Mathematics: 🟡 provisional first explicit bijections for both open questions in Remarks 2.2 and 3.1; Hiveley–Zeilberger (Nov. 2026) gives weight enumerators, not these bijections. Lean: 🟡 provisional first public Lean formalization; targeted exact-title and theorem-identifier searches found no equivalent source. Supplied Lean 4.36.0 build report accepted under the intake rule; independent CI added. |
+
 ### Number theory
 
 | Paper | Recorded priority and prior work |

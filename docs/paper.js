@@ -33,10 +33,125 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderMath(el) {
+  var BASE_MACROS = {
+    "\\R": "\\mathbb{R}",
+    "\\C": "\\mathbb{C}",
+    "\\N": "\\mathbb{N}",
+    "\\Z": "\\mathbb{Z}",
+    "\\Q": "\\mathbb{Q}",
+    "\\F": "\\mathbb{F}",
+    "\\E": "\\mathbb{E}",
+    "\\one": "\\mathbf{1}",
+    "\\eps": "\\varepsilon",
+    "\\dd": "\\mathrm{d}",
+    "\\tr": "\\operatorname{tr}",
+    "\\Tr": "\\operatorname{Tr}",
+    "\\diag": "\\operatorname{diag}",
+    "\\rank": "\\operatorname{rank}",
+    "\\supp": "\\operatorname{supp}",
+    "\\sgn": "\\operatorname{sgn}",
+    "\\lcm": "\\operatorname{lcm}",
+    "\\Var": "\\operatorname{Var}",
+    "\\Cov": "\\operatorname{Cov}",
+    "\\id": "\\operatorname{id}",
+    "\\Id": "\\operatorname{Id}",
+    "\\norm": "\\left\\|#1\\right\\|",
+    "\\abs": "\\left|#1\\right|",
+    "\\bra": "\\langle #1|",
+    "\\ket": "|#1\\rangle",
+    "\\braket": "\\langle #1|#2\\rangle",
+    "\\mathbbm": "\\mathbb{#1}",
+    "\\mathscr": "\\mathcal{#1}",
+    "\\bm": "\\boldsymbol{#1}",
+    "\\llbracket": "[\\![",
+    "\\rrbracket": "]\\!]",
+    "\\mbox": "\\text{#1}",
+    "\\qedhere": "",
+    "\\nonumber": "",
+    "\\notag": "",
+    "\\intertext": "\\text{#1}"
+  };
+
+  function extractPreambleMacros(preamble) {
+    var macros = Object.assign({}, BASE_MACROS);
+    if (!preamble) return macros;
+
+    // \newcommand, \renewcommand, \providecommand (optional *, {name} or \name, optional [n], optional [default], {body})
+    var cmdRe = /\\(?:re|provide)?newcommand\*?\s*/g;
+    var m;
+    while ((m = cmdRe.exec(preamble)) !== null) {
+      var pos = m.index + m[0].length;
+      var name = "";
+      if (preamble[pos] === "{") {
+        var nameArg = extractBraceArg(preamble, pos);
+        if (!nameArg) continue;
+        name = nameArg.value.trim();
+        pos = nameArg.end;
+      } else if (preamble[pos] === "\\") {
+        var nm = preamble.slice(pos).match(/^\\[a-zA-Z@]+/);
+        if (!nm) continue;
+        name = nm[0];
+        pos += nm[0].length;
+      } else {
+        continue;
+      }
+      // Skip optional [n] and optional [default]
+      while (pos < preamble.length && /\s/.test(preamble[pos])) pos++;
+      if (preamble[pos] === "[") {
+        var close1 = preamble.indexOf("]", pos);
+        if (close1 !== -1) pos = close1 + 1;
+      }
+      while (pos < preamble.length && /\s/.test(preamble[pos])) pos++;
+      if (preamble[pos] === "[") {
+        var close2 = preamble.indexOf("]", pos);
+        if (close2 !== -1) pos = close2 + 1;
+      }
+      var bodyArg = extractBraceArg(preamble, pos);
+      if (bodyArg && name.startsWith("\\")) {
+        macros[name] = bodyArg.value;
+      }
+    }
+
+    // \DeclareMathOperator(*)?{\foo}{Bar}
+    var opRe = /\\DeclareMathOperator(\*?)\s*/g;
+    while ((m = opRe.exec(preamble)) !== null) {
+      var star = m[1] === "*" ? "*" : "";
+      var p2 = m.index + m[0].length;
+      var nArg = extractBraceArg(preamble, p2);
+      if (!nArg) continue;
+      var bArg = extractBraceArg(preamble, nArg.end);
+      if (!bArg) continue;
+      var opName = nArg.value.trim();
+      if (opName.startsWith("\\")) {
+        macros[opName] = "\\operatorname" + star + "{" + bArg.value.trim() + "}";
+      }
+    }
+
+    // Simple \def\foo{...}
+    var defRe = /\\def\s*(\\[a-zA-Z]+)\s*(?=#\d\s*)*/g;
+    while ((m = defRe.exec(preamble)) !== null) {
+      var dArg = extractBraceArg(preamble, m.index + m[0].length);
+      if (dArg) macros[m[1]] = dArg.value;
+    }
+
+    return macros;
+  }
+
+  function normalizeMathBlock(raw) {
+    return raw
+      .replace(/\\label\{[^}]*\}/g, "")
+      .replace(/\\qedhere/g, "")
+      .replace(/\\tag\*?\{[^}]*\}/g, "")
+      .replace(/\\begin\{(eqnarray|flalign|multline)\*?\}/g, "$$\\begin{aligned}")
+      .replace(/\\end\{(eqnarray|flalign|multline)\*?\}/g, "\\end{aligned}$$")
+      .replace(/\\allowdisplaybreaks(?:\[\d\])?/g, "");
+  }
+
+  function renderMath(el, customMacros) {
     if (typeof window.renderMathInElement !== "function") return;
     try {
       window.renderMathInElement(el, {
+        macros: customMacros || BASE_MACROS,
         delimiters: [
           { left: "$$", right: "$$", display: true },
           { left: "\\[", right: "\\]", display: true },
@@ -44,6 +159,8 @@
           { left: "\\begin{equation*}", right: "\\end{equation*}", display: true },
           { left: "\\begin{align}", right: "\\end{align}", display: true },
           { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          { left: "\\begin{alignat}", right: "\\end{alignat}", display: true },
+          { left: "\\begin{alignat*}", right: "\\end{alignat*}", display: true },
           { left: "\\begin{gather}", right: "\\end{gather}", display: true },
           { left: "\\begin{gather*}", right: "\\end{gather*}", display: true },
           { left: "$", right: "$", display: false },
@@ -114,12 +231,15 @@
     }
 
     var bodyMatch = cleaned.match(/\\begin\{document\}([\s\S]*?)\\end\{document\}/);
+    var preamble = bodyMatch ? cleaned.slice(0, bodyMatch.index) : "";
+    var macros = extractPreambleMacros(preamble);
     var body = bodyMatch ? bodyMatch[1] : cleaned;
 
     body = body
       .replace(/\\maketitle/g, "")
       .replace(/\\tableofcontents/g, "")
       .replace(/\\newpage|\\clearpage|\\pagebreak|\\noindent/g, "")
+      .replace(/\\begin\{subequations\}|\\end\{subequations\}/g, "")
       .replace(/\\bibliographystyle\{[^}]*\}/g, "")
       .replace(/\\bibliography\{[^}]*\}/g, "")
       .replace(/\\label\{[^}]*\}/g, "")
@@ -136,17 +256,15 @@
     }
 
     body = body.replace(
-      /\\begin\{(equation\*?|align\*?|gather\*?|multline\*?|eqnarray\*?|flalign\*?)\}[\s\S]*?\\end\{\1\}/g,
+      /\\begin\{(equation\*?|align\*?|alignat\*?|gather\*?|multline\*?|eqnarray\*?|flalign\*?)\}[\s\S]*?\\end\{\1\}/g,
       function (m) {
-        var norm = m.replace(/\\begin\{multline(\*?)\}/g, "\\begin{aligned}").replace(/\\end\{multline\*?\}/g, "\\end{aligned}");
-        if (/^\\begin\{aligned\}/.test(norm)) norm = "$$" + norm + "$$";
-        return "\n\n" + hold(norm) + "\n\n";
+        return "\n\n" + hold(normalizeMathBlock(m)) + "\n\n";
       }
     );
-    body = body.replace(/\$\$[\s\S]*?\$\$/g, function (m) { return "\n\n" + hold(m) + "\n\n"; });
-    body = body.replace(/\\\[[\s\S]*?\\\]/g, function (m) { return "\n\n" + hold(m) + "\n\n"; });
-    body = body.replace(/\\\([\s\S]*?\\\)/g, hold);
-    body = body.replace(/\$(?!\$)(?:\\.|[^$\\])+\$/g, hold);
+    body = body.replace(/\$\$[\s\S]*?\$\$/g, function (m) { return "\n\n" + hold(normalizeMathBlock(m)) + "\n\n"; });
+    body = body.replace(/\\\[[\s\S]*?\\\]/g, function (m) { return "\n\n" + hold(normalizeMathBlock(m)) + "\n\n"; });
+    body = body.replace(/\\\([\s\S]*?\\\)/g, function (m) { return hold(normalizeMathBlock(m)); });
+    body = body.replace(/\$(?!\$)(?:\\.|[^$\\])+\$/g, function (m) { return hold(normalizeMathBlock(m)); });
 
     body = body.replace(/\\begin\{(verbatim|lstlisting)\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{\1\}/g, function (_, _e, code) {
       return "\n\n" + hold("<pre><code>" + esc(code.trim()) + "</code></pre>") + "\n\n";
@@ -221,7 +339,7 @@
     }).join("\n");
 
     blocks = blocks.replace(/@@MATH(\d+)@@/g, function (_, idx) { return stash[Number(idx)]; });
-    return { title: docTitle, html: blocks };
+    return { title: docTitle, html: blocks, macros: macros };
   }
 
   function mdToHtml(md) {
@@ -426,6 +544,7 @@
       }
 
       var cache = {};
+      var cacheMacros = {};
       function showMode(mode) {
         [texBtn, readmeBtn, pdfBtn].forEach(function (b) {
           if (b) b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
@@ -451,7 +570,7 @@
 
         if (cache[mode]) {
           articleEl.innerHTML = cache[mode];
-          renderMath(articleEl);
+          renderMath(articleEl, cacheMacros[mode]);
           buildToc();
           return;
         }
@@ -470,6 +589,7 @@
                 document.title = parsed.title + " — justsomepaper";
               }
               cache[mode] = parsed.html;
+              cacheMacros[mode] = parsed.macros;
             } else {
               var mH1 = txt.match(/^#\s+(.+)$/m);
               if (mH1 && !texPath) {
@@ -477,9 +597,10 @@
                 document.title = mH1[1].trim() + " — justsomepaper";
               }
               cache[mode] = mdToHtml(txt);
+              cacheMacros[mode] = BASE_MACROS;
             }
             articleEl.innerHTML = cache[mode];
-            renderMath(articleEl);
+            renderMath(articleEl, cacheMacros[mode]);
             buildToc();
             articleEl.querySelectorAll("h2, .article-abstract, .thm-block, .proof-block").forEach(function (el) {
               el.classList.add("reveal");

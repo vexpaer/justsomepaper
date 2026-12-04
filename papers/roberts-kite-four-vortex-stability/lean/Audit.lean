@@ -1,3 +1,4 @@
+import C1SymbolicJet
 import C1HopfPreconditioner
 import C1HopfCoefficientCertificate
 import C1HopfAverage
@@ -410,3 +411,14 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_preconditioner_entry_bound
 #print axioms KiteDynamics.c1_hopf_preconditioner_rows_bound
 #print axioms KiteDynamics.c1_hopf_cubic_from_residual
+
+#print axioms KiteDynamics.C1JetTerm.coeff_eval
+#print axioms KiteDynamics.C1JetTerm.coeff_table_eq
+#print axioms KiteDynamics.c1_scaled_dist_delta_eval
+#print axioms KiteDynamics.c1_energy_term_eval
+#print axioms KiteDynamics.c1_cubic_rhs_expr_eval
+#print axioms KiteDynamics.c1_quartic_rhs_expr_eval
+#print axioms KiteDynamics.c1_hopf_residual_expr_eval
+#print axioms KiteDynamics.c1_hopf_residual_entry_of_check
+#print axioms KiteDynamics.c1_hopf_preconditioner_abs_row
+#print axioms KiteDynamics.c1_hopf_residual_of_raw_bound

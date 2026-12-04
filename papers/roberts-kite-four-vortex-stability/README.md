@@ -88,6 +88,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1HopfPreconditioner.lean](lean/C1HopfPreconditioner.lean) identifies every symbolic entry with the physical odd-to-even homological matrix and kernel-checks all 100 entries of the defect of a concrete rational preconditioner. Its absolute row sums are bounded by `10⁻⁸` throughout the collision bracket. A separate bound on the exact energy residual is still needed to certify the coefficient boxes.
 
+[C1SymbolicJet.lean](lean/C1SymbolicJet.lean) verifies coefficient extraction by finite convolution and a bottom-up table. Its exact squared-distance increments cancel the reference constants algebraically before interval evaluation. The module proves agreement with the physical cubic right-hand side, every homogeneous quartic input, and the actual preconditioned residual. The rounded residual checker is proved sound; certifying that all physical residual entries pass, the quartic sign, and the nonlinear stability implication are separate steps.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

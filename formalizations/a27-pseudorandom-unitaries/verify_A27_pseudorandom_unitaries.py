@@ -100,7 +100,7 @@ def verify_theorem_1():
     rng = random.Random(20261204)
     # Test on d=2, 3, 4 over Z[i]
     for d in (2, 3, 4):
-        A = [[complex(rng.randint(-3, 3), rrg.randint(-3, 3)) for _ in range(d)] for _ in range(d)]
+        A = [[complex(rng.randint(-3, 3), rng.randint(-3, 3)) for _ in range(d)] for _ in range(d)]
         B = [[complex(rng.randint(-3, 3), rng.randint(-3, 3)) for _ in range(d)] for _ in range(d)]
         assert trace(mat_mul(A, B)) == trace(mat_mul(B, A))
 
@@ -111,7 +111,7 @@ def verify_theorem_1():
     for U in ens1 + ens2:
         assert is_unitary(U)
     for _ in range(20):
-        X = [[complex(rng.randint(-4, 4), rrg.randint(-4, 4)) for _ in range(2)] for _ in range(2)]
+        X = [[complex(rng.randint(-4, 4), rng.randint(-4, 4)) for _ in range(2)] for _ in range(2)]
         assert trace(twirl1(ens1, X)) == len(ens1) * trace(X)
         assert twirl1(ens1, I2) == mat_scale(len(ens1), I2)
         assert twirl1(ens_mul(ens1, ens2), X) == twirl1(ens1, twirl1(ens2, X))
@@ -129,8 +129,8 @@ def verify_theorem_2():
         X = [[complex(rng.randint(-5, 5), rng.randint(-5, 5)) for _ in range(2)] for _ in range(2)]
         assert twirl1(PAULI_1, X) == mat_scale(2 * trace(X), I2)
 
-    assert frame_potential(PAULW_1, 1) == 16  # 1! * 4^2
-    assert frame_potential(PAULW_1, 2) == 64  # 4 * 4^2 > 2! * 4^2 = 32
+    assert frame_potential(PAULI_1, 1) == 16  # 1! * 4^2
+    assert frame_potential(PAULI_1, 2) == 64  # 4 * 4^2 > 2! * 4^2 = 32
     print("[PASS] Theorem 2: Single-qubit Pauli 1-design twirl and k=1 vs k=2 frame potentials verified.")
 
 

@@ -155,7 +155,6 @@
 
   function cleanMainResult(raw) {
     var s = cleanMath(raw);
-    // Strip boilerplate "Provisional first complete ..." / "Claimed ..." / "Manuscript claims ..." prefixes
     var patterns = [
       /^Provisional\s+first\s+(?:complete\s+|full\s+|universal\s+|explicit\s+|global\s+|analytic\s+|all-order\s+|general\s+)*(?:resolution|proof|disproof|classification|general\s+proof|analytic\s+proof|all-order\s+proof)(?:\s+candidate)?(?:\s+for\s+the\s+intended\s+rotationally\s+invariant\s+model)?\s*[:;]\s*/i,
       /^Provisional\s+first\s+(?:complete\s+|full\s+|universal\s+|explicit\s+|global\s+|analytic\s+|all-order\s+|general\s+)*(?:proof|disproof|resolution|classification)\s+candidate\s+(?:for|of)\s+/i,
@@ -282,7 +281,6 @@
         var owlFromReadme = "Pending";
 
         if (isForm) {
-          // 4-col (Formalization | Release | Lean | OWL) or 5-col (with extra note)
           if (cols.length >= 5) {
             result = formScopes[key] || cleanMainResult(cols[1]);
             release = extractRelease(cols[2]);
@@ -363,7 +361,6 @@
         zenodoList.length + " Zenodo records by Vexpaer & many AI.";
     }
 
-    // 1. Specimen Grid
     var plates = SPECIMEN_MAP.map(function (pair, idx) {
       var it = byPath[pair[1]] || byPath[pair[1].replace(/\/$/, "")];
       return { index: idx, glyph: pair[0], item: it };
@@ -373,7 +370,7 @@
     var glyphEl = document.getElementById("plate-glyph");
     var sectionEl = document.getElementById("plate-section");
     var codeEl = document.getElementById("plate-code");
-    var titleEl = document.getElementById("plate-title");
+    var titleLinkEl = document.getElementById("plate-title-link");
     var resultEl = document.getElementById("plate-result");
     var linksEl = document.getElementById("plate-links");
 
@@ -384,7 +381,10 @@
       codeEl.textContent = it.score !== null
         ? "O.W.L. " + it.grade + " (" + it.score + "/100)"
         : "O.W.L. " + it.grade;
-      titleEl.textContent = it.title;
+      if (titleLinkEl) {
+        titleLinkEl.textContent = it.title;
+        titleLinkEl.href = it.readerUrl;
+      }
       resultEl.textContent = it.result;
       linksEl.innerHTML = "";
       function addLink(label, href, ext) {
@@ -429,7 +429,6 @@
       });
     }
 
-    // 2. Archive table + Discipline & O.W.L. grade filters
     var tbody = document.getElementById("archive-tbody");
     var filterStrip = document.getElementById("filter-strip");
     var gradeStrip = document.getElementById("grade-strip");
@@ -604,7 +603,6 @@
     if (searchInput) searchInput.addEventListener("input", applyFilters);
     applyFilters();
 
-    // 3. O.W.L. Summary Table
     var owlTbody = document.getElementById("owl-tbody");
     if (owlTbody) {
       owlTbody.innerHTML = "";
@@ -640,7 +638,6 @@
       });
     }
 
-    // 4. Zenodo Table (links to internal paper reader!)
     var zTbody = document.getElementById("zenodo-tbody");
     if (zTbody && zenodoList.length) {
       zTbody.innerHTML = "";

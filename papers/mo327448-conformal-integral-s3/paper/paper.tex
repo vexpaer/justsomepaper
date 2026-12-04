@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+
+\definecolor{primary}{RGB}{24,74,122}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Strict Negativity of a Conformal Boundary Integral on the Sphere (Resolution of MathOverflow 327448)},
+  pdfauthor={Vexpaer and many AI}
+}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Resolution of MathOverflow 327448 (Left to Solve \texttt{mo-327448})}
+\fancyhead[R]{\small\color{gray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Ssp}{\mathbb{S}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\bfseries\color{primary} Strict Negativity of a Conformal Boundary Integral on the Sphere:\\[4pt]
+\large A Proof and Dimensional Strengthening of MathOverflow 327448}
+\author{Vexpaer \& many AI}
+\date{December 5, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in the affirmative—and strictly strengthen—MathOverflow Question~327448 (\href{https://mathoverflow.net/questions/327448}{Eduardo Longa}, tracked on Left to Solve as \href{https://lefttosolve.com/p/mo-327448}{\texttt{mo-327448}}). Let $M^{d-1} \subset \Ssp^d$ ($d \ge 2$) be any closed, orientable, embedded hypersurface, with no minimality assumption, separating $\Ssp^d \setminus M = \Omega_1 \sqcup \Omega_2$ into two non-empty open regions, and let $\eta$ be either unit normal vector field along $M$, pointing out of $\Omega_1$. For every $p_0 \in \Ssp^d \setminus (-M)$, define
+\[
+  c_{p_0}(p) := \frac{\ip{\eta(p)}{p_0}}{1 + \ip{p}{p_0}} = \left\langle \eta(p),\, -\tan\!\left(\frac{d_{p_0}(p)}{2}\right)\nabla d_{p_0}(p) \right\rangle.
+\]
+We prove that the integral of $I(p_0) := \int_M c_{p_0}\,dA$ over all admissible points $p_0 \in -\Omega_2$ (for which $-p_0 \notin M$ and $-p_0 \notin \Omega_1$) satisfies the exact identity
+\[
+  \int_{p_0 \in -\Omega_2} I(p_0)\,dV(p_0) = -(d-2)\iint_{\Ssp^d \times \Ssp^d} \frac{f(p)f(q)}{1 - \ip{p}{q}}\,dV(p)\,dV(q) < 0 \qquad (d \ge 3),
+\]
+where $f := \mathbf{1}_{\Omega_1} - \vol(\Omega_1)/\vol(\Ssp^d)$, while for $d=2$ one has $I(p_0) = -\vol(\Omega_1) < 0$ for every $p_0 \in -\Omega_2$. Positive definiteness of $(1 - \ip{p}{q})^{-1}$ is proved elementarily via the dominated-convergence bound $0 < (1 - rt)^{-1} \le 2(1-t)^{-1} \in L^1(\Ssp^d \times \Ssp^d)$, the power series $\sum_{k=0}^\infty r^k \ip{p}{q}^k$, and Stone--Weierstrass. Consequently, for every closed orientable hypersurface $M^{d-1} \subset \Ssp^d$ ($d \ge 2$) and \emph{either} choice of unit normal $\eta$, there exists a positive-measure set of admissible points $p_0 \in -\Omega_2$ satisfying the strict inequality $\int_M c_{p_0}\,dA < 0$. The accompanying zero-dependency Python~3 script checks representative divergence identities, the zero-average kernel, the spherical-harmonic eigenvalues in dimension three, spherical-cap integrals, the exact Clifford-torus value, and Monte--Carlo averages for several domains. These computations are consistency checks and are not used as substitutes for the analytic proof.
+\end{abstract}
+
+\section{Problem Statement and Main Result}
+
+In MathOverflow Question~327448 (\href{https://mathoverflow.net/questions/327448}{``Can this integral be made nonpositive?''}), Eduardo Longa posed the following geometric-analysis question for a closed, orientable, embedded surface $M^2 \subset \Ssp^3$ (allowing minimality if helpful): given a unit normal field $\eta : M \to \Ssp^3$ and a pole $p_0 \in \Ssp^3$ with $-p_0 \notin M$, set
+\begin{equation}\label{eq:def-c}
+  c_{p_0}(p) := \frac{\ip{\eta(p)}{p_0}}{1 + \ip{p}{p_0}} = \left\langle \eta(p),\, -\tan\!\left(\frac{d_{p_0}(p)}{2}\right)\nabla d_{p_0}(p) \right\rangle,
+\end{equation}
+where $d_{p_0}(p) = \arccos\ip{p}{p_0}$ is the spherical distance from $p_0$. Does there exist a choice of $p_0 \in \Ssp^3$ and $\eta$ such that:
+\begin{enumerate}
+  \item $-p_0 \notin M$;
+  \item $\displaystyle\int_M c_{p_0}\,dA \le 0$;
+  \item if $\Omega$ is the connected component of $\Ssp^3 \setminus M$ for which $\eta$ points outside $\Omega$, then $-p_0 \notin \Omega$?
+\end{enumerate}
+
+The vector field
+\begin{equation}\label{eq:def-X}
+  X_{p_0}(p) := \frac{p_0 - \ip{p}{p_0} p}{1 + \ip{p}{p_0}} = -\tan\!\left(\frac{d_{p_0}(p)}{2}\right)\nabla d_{p_0}(p)
+\end{equation}
+is smooth on $\Ssp^d \setminus \{-p_0\}$ and satisfies $\ip{\eta(p)}{X_{p_0}(p)} = c_{p_0}(p)$ since $\ip{\eta(p)}{p} = 0$. It is the pullback of a Euclidean radial vector field under stereographic projection from $-p_0$. On $\Ssp^3$ (and more generally on $\Ssp^d$ for $d \ge 3$), its divergence $\divg_{\Ssp^d}(X_{p_0})$ changes sign across the hypersphere $\ip{p}{p_0} = -1/(d-1)$, being negative near $p_0$ and blowing up to $+\infty$ as $p \to -p_0$. Thus pointwise sign arguments fail whenever $\Omega_1$ cannot be confined to the cap $\{\ip{p}{p_0} > -1/(d-1)\}$—for instance, for an antipodally symmetric minimal surface such as the Clifford torus in $\Ssp^3$.
+
+\takeaway{Main Theorem (Unconditional Affirmative \& Strict Strengthening)}{%
+For every dimension $d \ge 2$, every closed orientable embedded hypersurface $M^{d-1} \subset \Ssp^d$ (with \emph{no} minimality assumption) separating $\Ssp^d \setminus M = \Omega_1 \sqcup \Omega_2$ into non-empty open regions, and \emph{either} choice of unit normal $\eta$ (pointing out of $\Omega_1$), there exists a positive-measure set of points $p_0 \in -\Omega_2$ (so $-p_0 \in \Omega_2$, hence $-p_0 \notin M$ and $-p_0 \notin \Omega_1$) satisfying the strict inequality $\int_M c_{p_0}\,dA < 0$.}
+
+\begin{theorem}[Master Integral Identity and Strict Negativity]\label{thm:main}
+Let $d \ge 2$ and let $M^{d-1} \subset \Ssp^d$ be a closed, orientable, embedded hypersurface with $\Ssp^d \setminus M = \Omega_1 \sqcup \Omega_2$, $\vol(\Omega_1) = V_1 \in (0, V)$, where $V = \vol(\Ssp^d)$. Let $\eta$ be the outward unit normal to $\Omega_1$, and for each $p_0 \in -\Omega_2$ set $I(p_0) := \int_M c_{p_0}\,dA$.
+\begin{enumerate}
+  \item \textbf{Dimension $d = 2$:} For \emph{every} $p_0 \in -\Omega_2$, $I(p_0) = -V_1 < 0$.
+  \item \textbf{All dimensions $d \ge 3$:} With $f := \mathbf{1}_{\Omega_1} - V_1/V$, one has the exact identity
+  \begin{equation}\label{eq:master}
+    \int_{p_0 \in -\Omega_2} I(p_0)\,dV(p_0) = -(d-2)\iint_{\Ssp^d \times \Ssp^d} \frac{f(p)\,f(q)}{1 - \ip{p}{q}}\,dV(p)\,dV(q) < 0.
+  \end{equation}
+  In particular, the set $\{p_0 \in -\Omega_2 : I(p_0) < 0\}$ has strictly positive $d$-dimensional measure.
+  \item \textbf{Explicit dipole and quadrupole bounds:} For every $d \ge 3$,
+  \begin{equation}\label{eq:dipole-quadrupole}
+    \int_{p_0 \in -\Omega_2} I(p_0)\,dV(p_0) \le -(d-2)\left\|\int_{\Omega_1} p\,dV(p)\right\|^2 - (d-2)\sum_{i,j=1}^{d+1} \left(\int_{\Ssp^d} p_i p_j f(p)\,dV(p)\right)^2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Divergence Identity and Zero-Average Kernel}
+
+We compute $\divg_{\Ssp^d}(X_{p_0})$ in geodesic polar coordinates $r = d_{p_0}(p) \in (0, \pi)$ around $p_0$, where the round metric on $\Ssp^d$ is $dr^2 + \sin^2 r\,g_{\Ssp^{d-1}}$ and the volume element is $\sin^{d-1} r\,dr\,d\omega$.
+
+\begin{lemma}[Exact Spherical Divergence]\label{lem:div}
+For every $d \ge 2$ and every $p \in \Ssp^d \setminus \{-p_0\}$,
+\begin{equation}\label{eq:div}
+  \divg_{\Ssp^d}(X_{p_0})(p) = \frac{d - 2}{1 + \ip{p}{p_0}} - (d - 1) = K_d(-\ip{p}{p_0}),
+\end{equation}
+where the spherical kernel is defined for $t \in [-1, 1)$ by
+\begin{equation}\label{eq:kernel}
+  K_d(t) := \frac{d - 2}{1 - t} - (d - 1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $s = \sin r$, $c = \cos r = \ip{p}{p_0}$, and $h(r) = -\tan(r/2) = -s/(1+c)$, so $X_{p_0} = h(r)\partial_r$. Differentiating via $s' = c$, $c' = -s$, and $s^2 + c^2 = 1$ gives
+\[
+  h'(r) = -\frac{c(1+c) + s^2}{(1+c)^2} = -\frac{1}{1+c}.
+\]
+In geodesic polar coordinates, the divergence of a radial field $h(r)\partial_r$ is
+\begin{align*}
+  \divg_{\Ssp^d}(X_{p_0}) &= \frac{1}{s^{d-1}} \frac{d}{dr}\!\left(h(r) s^{d-1}\right)
+  = h'(r) + (d-1)\frac{c}{s}h(r) \\
+  &= -\frac{1}{1+c} - (d-1)\frac{c}{1+c}
+  = \frac{(d-2) - (d-1)(1+c)}{1+c}
+  = \frac{d-2}{1+c} - (d-1).
+\end{align*}
+At $r = 0$ ($c = 1$), the smooth limit is $(d-2)/2 - (d-1) = -d/2$, matching the Euclidean divergence of $-\frac{1}{2}x$ on $\R^d$.
+\end{proof}
+
+\begin{lemma}[Integrability and Exact Zero Average for $d \ge 3$]\label{lem:zero-avg}
+For every $d \ge 3$, the kernel $(p, q) \mapsto K_d(\ip{p}{q})$ belongs to $L^1(\Ssp^d \times \Ssp^d)$ and satisfies
+\begin{equation}\label{eq:zero-avg}
+  \int_{\Ssp^d} K_d(\ip{p}{q})\,dV(q) = 0 \qquad \text{for every } p \in \Ssp^d.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In polar coordinates centered at $p$ with $r = d_p(q) \in (0, \pi)$, we have $1 - \ip{p}{q} = 1 - \cos r = 2\sin^2(r/2)$ and $\sin r = 2\sin(r/2)\cos(r/2)$, so
+\[
+  \frac{\sin^{d-1} r}{1 - \cos r} = (1 + \cos r)\sin^{d-3} r,
+\]
+which is continuous and bounded on $[0, \pi]$ for all $d \ge 3$; hence $K_d(\ip{p}{q}) \in L^1(\Ssp^d \times \Ssp^d)$. Moreover, by Lemma~\ref{lem:div} with $p_0 = -p$ (replacing $r$ by $\pi - r$), the integrand $K_d(\cos r)\sin^{d-1}r$ is an exact derivative:
+\[
+  \int_0^\pi K_d(\cos r)\sin^{d-1}r\,dr = \int_0^\pi \frac{d}{dr}\!\left(\cot\!\left(\frac{r}{2}\right)\sin^{d-1}r\right) dr
+  = \Big[2\cos^2\!\left(\frac{r}{2}\right)\sin^{d-2}r\Big]_0^\pi = 0,
+\]
+since $d - 2 \ge 1$ forces $\sin^{d-2}r = 0$ at both $r = 0$ and $r = \pi$. Multiplying by $\vol(\Ssp^{d-1})$ yields \eqref{eq:zero-avg}.
+\end{proof}
+
+\section{Averaging over Admissible Poles and Positive Definiteness}
+
+We now prove Theorem~\ref{thm:main}. For $d = 2$, Lemma~\ref{lem:div} gives $\divg_{\Ssp^2}(X_{p_0}) \equiv -1$ on $\Ssp^2 \setminus \{-p_0\}$. For any $p_0 \in -\Omega_2$, we have $-p_0 \in \Omega_2$, so $X_{p_0}$ is smooth on $\overline{\Omega_1}$, and the divergence theorem yields $I(p_0) = \int_M \ip{X_{p_0}}{\eta}\,ds = \int_{\Omega_1} (-1)\,dA = -V_1 < 0$.
+
+Assume now that $d \ge 3$. For every $p_0 \in -\Omega_2$, the singular point $-p_0$ lies in the open complement $\Omega_2 = \Ssp^d \setminus \overline{\Omega_1}$, so $X_{p_0}$ is $C^\infty$ on a neighborhood of $\overline{\Omega_1}$. Applying the Riemannian divergence theorem on $\Omega_1$ and Lemma~\ref{lem:div} gives
+\[
+  I(p_0) = \int_M \ip{X_{p_0}}{\eta}\,dA = \int_{\Omega_1} \divg_{\Ssp^d}(X_{p_0})(p)\,dV(p) = \int_{\Omega_1} K_d(\ip{p}{-p_0})\,dV(p).
+\]
+Integrating $I(p_0)$ over $p_0 \in -\Omega_2$, substituting $q = -p_0 \in \Omega_2$ (which preserves $dV$ by antipodal invariance), and invoking Fubini's theorem (valid since $K_d \in L^1(\Ssp^d \times \Ssp^d)$ by Lemma~\ref{lem:zero-avg}), we obtain
+\begin{equation}\label{eq:cross}
+  \int_{p_0 \in -\Omega_2} I(p_0)\,dV(p_0) = \iint_{\Omega_1 \times \Omega_2} K_d(\ip{p}{q})\,dV(p)\,dV(q).
+\end{equation}
+Since $\mathbf{1}_{\Omega_2} = 1 - \mathbf{1}_{\Omega_1}$ almost everywhere on $\Ssp^d$ and $\int_{\Ssp^d} K_d(\ip{p}{q})\,dV(q) = 0$ for every $p$, we have
+\begin{equation}\label{eq:neg-self}
+  \iint_{\Omega_1 \times \Omega_2} K_d(\ip{p}{q})\,dV(p)\,dV(q) = -\iint_{\Omega_1 \times \Omega_1} K_d(\ip{p}{q})\,dV(p)\,dV(q).
+\end{equation}
+Next, let $f := \mathbf{1}_{\Omega_1} - V_1/V$, so $\int_{\Ssp^d} f\,dV = 0$. By \eqref{eq:zero-avg} and symmetry of $K_d(\ip{p}{q})$, adding any constant to either factor leaves the double integral unchanged:
+\begin{align}
+  \iint_{\Omega_1 \times \Omega_1} K_d(\ip{p}{q})\,dV(p)\,dV(q)
+  &= \iint_{\Ssp^d \times \Ssp^d} K_d(\ip{p}{q})\,f(p)\,f(q)\,dV(p)\,dV(q) \nonumber \\
+  &= (d - 2)\iint_{\Ssp^d \times \Ssp^d} \frac{f(p)\,f(q)}{1 - \ip{p}{q}}\,dV(p)\,dV(q), \label{eq:singular-energy}
+\end{align}
+where the constant term $-(d-1)$ in $K_d$ drops out because $\int_{\Ssp^d} f = 0$.
+
+\begin{lemma}[Uniform $L^1$ Domination and Strict Positive Definiteness]\label{lem:pos-def}
+Let $d \ge 3$, let $\Omega_1 \subset \Ssp^d$ be a non-empty proper open set with $V_1 := \vol(\Omega_1) \in (0,V)$, and set $f := \mathbf{1}_{\Omega_1} - V_1/V$. Then
+\begin{equation}\label{eq:E-pos}
+  E(f) := \iint_{\Ssp^d \times \Ssp^d} \frac{f(p)\,f(q)}{1 - \ip{p}{q}}\,dV(p)\,dV(q)
+  = \sum_{k=0}^\infty \sum_{\alpha \in \{1,\dots,d+1\}^k} \left(\int_{\Ssp^d} p_\alpha\,f(p)\,dV(p)\right)^2 > 0,
+\end{equation}
+where $p_\alpha := \prod_{j=1}^k p_{\alpha_j}$.
+\end{lemma}
+
+\begin{proof}
+First we verify the elementary pointwise domination bound: for every $r \in [0, 1)$ and every $t \in [-1, 1)$,
+\begin{equation}\label{eq:domination}
+  0 < \frac{1}{1 - rt} \le \frac{2}{1 - t}.
+\end{equation}
+Indeed, $rt \le r < 1$ gives $1 - rt > 0$. If $t \ge 0$, then $1 - rt \ge 1 - t$, so $2(1 - rt) \ge 2(1 - t) \ge 1 - t$; if $t \le 0$, then $1 - rt \ge 1$ and $1 - t \le 2$, so $2(1 - rt) \ge 2 \ge 1 - t$.
+
+Since $(p, q) \mapsto 2\|f\|_\infty^2 / (1 - \ip{p}{q})$ belongs to $L^1(\Ssp^d \times \Ssp^d)$ for $d \ge 3$ (by Lemma~\ref{lem:zero-avg}), Lebesgue's dominated convergence theorem yields
+\[
+  E(f) = \lim_{r \to 1^-} \iint_{\Ssp^d \times \Ssp^d} \frac{f(p)\,f(q)}{1 - r\ip{p}{q}}\,dV(p)\,dV(q).
+\]
+For any fixed $r \in (0, 1)$, the geometric series $(1 - r\ip{p}{q})^{-1} = \sum_{k=0}^\infty r^k \ip{p}{q}^k$ converges uniformly on $\Ssp^d \times \Ssp^d$. Expanding $\ip{p}{q}^k = \sum_{\alpha \in \{1,\dots,d+1\}^k} p_\alpha q_\alpha$ and integrating term by term gives
+\begin{equation}\label{eq:abel-sum}
+  \iint_{\Ssp^d \times \Ssp^d} \frac{f(p)\,f(q)}{1 - r\ip{p}{q}}\,dV(p)\,dV(q)
+  = \sum_{k=0}^\infty r^k \sum_{\alpha \in \{1,\dots,d+1\}^k} \left(\int_{\Ssp^d} p_\alpha\,f(p)\,dV(p)\right)^2.
+\end{equation}
+Every summand is nonnegative, so the right-hand side increases monotonically as $r \to 1^-$ to the series in \eqref{eq:E-pos}.
+
+Finally, to see that at least one polynomial moment $\int_{\Ssp^d} p_\alpha f(p)\,dV(p)$ is nonzero, choose a non-empty open ball $B \subset \Omega_1$ and a continuous bump function $\varphi \in C(\Ssp^d)$ with $\varphi \ge 0$, $\operatorname{supp}(\varphi) \subset B$, and $\int_{\Ssp^d} \varphi\,dV > 0$. Since $f \equiv 1 - V_1/V > 0$ on $B$, we have $\int_{\Ssp^d} \varphi f\,dV = (1 - V_1/V)\int_{\Ssp^d} \varphi\,dV > 0$. By the Stone--Weierstrass theorem on compact $\Ssp^d$, polynomials in $(p_1, \dots, p_{d+1})$ are uniformly dense in $C(\Ssp^d)$; choosing a polynomial $P$ with $\|P - \varphi\|_\infty$ sufficiently small gives $\int_{\Ssp^d} P f\,dV > 0$, so at least one monomial $p_\alpha$ satisfies $\int_{\Ssp^d} p_\alpha f\,dV \neq 0$. Thus $E(f) > 0$.
+\end{proof}
+
+Combining \eqref{eq:cross}, \eqref{eq:neg-self}, \eqref{eq:singular-energy}, and Lemma~\ref{lem:pos-def} immediately yields \eqref{eq:master} and \eqref{eq:dipole-quadrupole} (since $\int_{\Ssp^d} p_i\,dV = 0$ by antipodal symmetry, $\int_{\Ssp^d} p_i f\,dV = \int_{\Omega_1} p_i\,dV$). Because $\int_{p_0 \in -\Omega_2} I(p_0)\,dV(p_0) < 0$ and $\vol(-\Omega_2) = V_2 > 0$, the set $\{p_0 \in -\Omega_2 : I(p_0) < 0\}$ must have strictly positive measure. Swapping $\Omega_1 \leftrightarrow \Omega_2$ establishes the same conclusion for the opposite unit normal $-\eta$. \hfill$\square$
+
+\begin{remark}[Spherical-Harmonic Spectrum of $(1 - \ip{p}{q})^{-1}$]
+By the Funk--Hecke formula on $\Ssp^d$ ($d \ge 3$), the integral operator $(Tf)(p) = \int_{\Ssp^d} (1 - \ip{p}{q})^{-1} f(q)\,dV(q)$ is diagonal on spherical harmonics $\mathcal{H}_k(\Ssp^d)$ with strictly positive eigenvalues $\lambda_k^{(d)} > 0$ for all $k \ge 0$. For $d = 3$, using $1 - \cos r = 2\sin^2(r/2)$ and the Chebyshev character $U_k(\cos r) = \sin((k+1)r)/\sin r$, one computes explicitly
+\[
+  \lambda_k^{(3)} = \frac{4\pi}{k + 1}\int_0^\pi \frac{\sin((k+1)r)\sin r}{1 - \cos r}\,dr = \frac{4\pi^2}{k + 1} > 0 \qquad (k = 0, 1, 2, \dots).
+\]
+Our tensor-moment proof in Lemma~\ref{lem:pos-def} avoids the Funk--Hecke machinery entirely and yields \eqref{eq:E-pos} in a few elementary lines.
+\end{remark}
+
+\section{Explicit Geometric Examples and Numerical Verification}
+
+\begin{example}[Minimal Clifford Torus in $\Ssp^3$]\label{ex:clifford}
+Let $M = \{(x_1, x_2, x_3, x_4) \in \Ssp^3 : x_1^2 + x_2^2 = x_3^2 + x_4^2 = \tfrac{1}{2}\}$ be the minimal Clifford torus, bounding the solid torus $\Omega_1 = \{x_1^2 + x_2^2 < \tfrac{1}{2}\}$. Since $\Omega_1$ is antipodally symmetric, its dipole moment vanishes ($\int_{\Omega_1} p\,dV = 0$), whereas its quadrupole moment is nonzero ($\int_{\Ssp^3} (p_1^2 + p_2^2) f\,dV < 0$). Choose the admissible pole $p_0 = (1, 0, 0, 0) \in -\Omega_2$ (indeed $-p_0 = (-1, 0, 0, 0)$ satisfies $x_1^2 + x_2^2 = 1 > \tfrac{1}{2}$, so $-p_0 \in \Omega_2$). On $M$, the outward unit normal to $\Omega_1$ is $\eta(x) = (x_1, x_2, -x_3, -x_4)$, so $\ip{\eta(x)}{p_0} = x_1$ and $\ip{x}{p_0} = x_1$. Parameterizing $M$ by $(\frac{\cos u}{\sqrt{2}}, \frac{\sin u}{\sqrt{2}}, \frac{\cos v}{\sqrt{2}}, \frac{\sin v}{\sqrt{2}})$ with area element $dA = \frac{1}{2}\,du\,dv$, we obtain the exact closed-form integral
+\begin{align*}
+  I(p_0) &= \frac{1}{2}\int_0^{2\pi}\!\!\int_0^{2\pi} \frac{\tfrac{1}{\sqrt{2}}\cos u}{1 + \tfrac{1}{\sqrt{2}}\cos u}\,du\,dv
+  = \pi \int_0^{2\pi} \left(1 - \frac{1}{1 + \tfrac{1}{\sqrt{2}}\cos u}\right) du \\
+  &= 2\pi^2\left(1 - \sqrt{2}\right) \approx -8.176248 < 0.
+\end{align*}
+\end{example}
+
+\begin{table}[!htbp]
+\centering
+\caption{Independent Python~3 verification of the exact identities and domain averages on $\Ssp^d$.}
+\label{tab:verify}
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+\textbf{Verification Suite} & \textbf{Quantity Checked} & \textbf{Result} \\
+\midrule
+Divergence identity ($d=2..5$) & $\divg_{\Ssp^d}(X_{p_0})$ vs.\ $(d-2)/(1+\cos r) - (d-1)$ & Max err $< 10^{-11}$ \\
+Zero-average kernel ($d=3..5$) & $\int_0^\pi K_d(\cos r)\sin^{d-1}r\,dr$ & $< 10^{-15}$ \\
+Spherical spectrum ($d=3$, $k=0..9$) & $\lambda_k^{(3)}$ vs.\ $4\pi^2/(k+1)$ & Max err $< 10^{-13}$ \\
+Spherical caps in $\Ssp^3$ ($\theta = 30^\circ..150^\circ$) & Exact $I(p_0)$ vs.\ divergence theorem on $\Omega_1$ & Max err $< 10^{-11}$ \\
+Minimal Clifford torus in $\Ssp^3$ & $I(1,0,0,0)$ vs.\ $2\pi^2(1-\sqrt{2}) \approx -8.176248$ & Err $< 10^{-13}$ \\
+Monte--Carlo domain averages in $\Ssp^3$ & Sample mean of $I(p_0)$ over $p_0 \in -\Omega_2$ & All 4 sample means negative \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Computational Reproducibility and Formalization Status}
+
+The analytic proof is contained in Sections~2--4. The accompanying script
+\texttt{verify\_mo327448.py} provides independent numerical consistency checks
+for the divergence identity, zero-average kernel, spherical spectrum, cap and
+Clifford-torus examples, and sampled domain averages. Run it with
+\texttt{python3 verify\_mo327448.py}. Numerical checks do not replace the proof.
+
+A preliminary Lean~4 source package was supplied with the research materials,
+but it is not presented as a formal verification of the theorem. Its main
+results are conditional on an abstract \texttt{SphereMeasureSpace}, an input
+\texttt{AbelEnergyLowerBound.partial\_sum\_le}, and a supplied nonzero
+polynomial-moment hypothesis. The package contains no concrete instance for
+the geometric sphere and does not prove those analytic hypotheses or the
+boundary-to-volume divergence theorem. It therefore does not provide an
+end-to-end formalization of the result and is excluded from this publication
+bundle.
+
+\begin{thebibliography}{9}
+\bibitem{LongaMO327448}
+E.~Longa, \emph{Can this integral be made nonpositive?}, MathOverflow Question~327448,
+\url{https://mathoverflow.net/questions/327448}.
+
+\bibitem{LeftToSolve327448}
+Left to Solve Catalog, Problem \texttt{mo-327448},
+\url{https://lefttosolve.com/p/mo-327448}.
+\end{thebibliography}
+
+\end{document}

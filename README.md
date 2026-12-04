@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**108 research paper directories · 23 independent formalizations · 131 indexed projects**
+**109 research paper directories · 23 independent formalizations · 132 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 80 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 81 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 28 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 5 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
@@ -192,6 +192,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Pomaro 60-vortex uniqueness](papers/pomaro-icosahedral-60-vortex/) | Provisional first proof of Section 5.2 completeness conjecture and Remark 5.1; Lean algebraic uniqueness core | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/pomaro-icosahedral-60-vortex-v1.0.0) | [![Pomaro 60-Vortex](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pomaro-icosahedral-60-vortex-lean.yml?branch=main&label=Pomaro%2060-Vortex)](https://github.com/vexpaer/justsomepaper/actions/workflows/pomaro-icosahedral-60-vortex-lean.yml) | 🐈 **P** |
 | [Barry–Kevrekidis collinear vortex equilibria](papers/barry-kevrekidis-collinear-vortices/) | All-N existence, uniqueness and reflection symmetry (4.5); exact all-N spectral count of the physical block Jacobian (4.6) | [v3.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v3.0.0) | [![B–K 4.5/4.6](https://img.shields.io/badge/Lean%20CI-passed-brightgreen?label=B%E2%80%93K%204.5%2F4.6)](https://github.com/vexpaer/justsomepaper/actions/runs/46933634034) | 🦦 **E** |
 | [Howard conjecture — General Taylor–Goldstein problem](papers/howard-taylor-goldstein/) | Provisional proof candidate for high-wavenumber unstable growth-rate decay under manuscript hypotheses | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/howard-taylor-goldstein-v0.1.0) | [![Howard TG](https://img.shields.io/badge/Scoped%20Lean%20CI-passed-brightgreen?label=Howard%20TG)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo338730-howard-partial-lean.yml) | 🥚 Pending |
+
+### Differential geometry (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/) | Provisional first proof of strict negativity for a conformal boundary integral on every closed orientable separating hypersurface in $\\mathbb S^d$, $d\\geq2$; no minimality assumption | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo327448-conformal-integral-s3-v1.0.0) | [Python + PDF CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo327448-conformal-integral-s3.yml); no end-to-end Lean formalization | 🐈 **P** |
 
 ### Analysis and inequalities (3)
 

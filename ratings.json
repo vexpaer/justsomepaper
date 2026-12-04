@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-05",
-  "assessment_note": "127 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 131 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem.",
+  "assessment_note": "128 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 132 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,7 +15,7 @@
     "O": 0,
     "E": 2,
     "A": 12,
-    "P": 80,
+    "P": 81,
     "D": 28,
     "T": 5,
     "Pending": 4
@@ -3586,6 +3586,34 @@
         "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/ta-linear-quandle-good-involutions"
       ],
       "assessment_date": "2026-12-05"
+    },
+    "papers/mo327448-conformal-integral-s3": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 49,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 14,
+        "importance": 8,
+        "reach": 9,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "basis": "Provisional first proof of strict negativity for the MO 327448 conformal boundary integral, strengthened to every dimension d≥2 and either orientation. The positive-kernel mechanism is elementary; the original contribution is its geometric application and the positive-measure conclusion. The supplied Lean source is not a complete formalization and receives no Lean novelty credit.",
+      "total": 49,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://mathoverflow.net/questions/327448",
+        "https://mathoverflow.net/questions/tagged/integration?page=2&tab=unanswered",
+        "https://mathoverflow.net/questions/tagged/integration?page=23&tab=trending",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo327448-conformal-integral-s3"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Provisional six-dimension estimate for the mathematical result only; the MathOverflow index snapshots disagree about answer counts, and the claim is not certified worldwide. No Lean verification credit."
     }
   }
 }

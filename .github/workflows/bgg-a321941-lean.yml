@@ -63,7 +63,7 @@ jobs:
           for name in names:
               lines = [
                   line for line in output.splitlines()
-                  if name in line and ("depends on axioms:" in line
+                  if re.search(r"[\'\"]" + re.escape(name) + r"[\'\"]", line) and ("depends on axioms:" in line
                                        or "does not depend on any axioms" in line)
               ]
               assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"

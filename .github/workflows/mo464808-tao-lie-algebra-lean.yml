@@ -44,7 +44,7 @@ jobs:
           lake build
           lake env lean Audit.lean | tee lean-axioms.txt
           python3 - <<'PY'
-          import pathlib, re
+          import pathlib
           s = pathlib.Path("lean-axioms.txt").read_text()
           names = [
               "MO464808.taoPhi_injective_fin",
@@ -56,10 +56,17 @@ jobs:
           ]
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in names:
-              pattern = r"'" + re.escape(name) + r"' (?:depends on axioms:\\s*\\[([^\\]]*)\\]|does not depend on any axioms)"
-              matches = re.findall(pattern, s)
-              assert len(matches) == 1, f"Missing or duplicate axiom audit for {name}:\\n{s}"
-              deps = {x.strip() for x in matches[0].split(",") if x.strip()}
+              lines = [line for line in s.splitlines() if f"'{name}'" in line]
+              assert len(lines) == 1, f"Missing or duplicate axiom audit for {name}:\\n{s}"
+              line = lines[0]
+              if "does not depend on any axioms" in line:
+                  deps = set()
+              else:
+                  marker = "depends on axioms:"
+                  assert marker in line, line
+                  raw = line.split(marker, 1)[1].strip()
+                  assert raw.startswith("[") and raw.endswith("]"), line
+                  deps = {x.strip() for x in raw[1:-1].split(",") if x.strip()}
               assert deps <= allowed, f"Unexpected axioms for {name}: {deps}"
           PY
       - name: Run exact-rational computational checks

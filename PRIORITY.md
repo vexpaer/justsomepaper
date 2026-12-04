@@ -18,6 +18,8 @@ This register preserves the repository's recorded priority assessments and attri
 - [Fischermann–Rautenbach–Volkmann 2003](papers/fischermann-umd/PRIORITY.md): provisional first general mathematical proof and first full Lean formalization; 2003 boundary/construction and 2010 γ=2 credited. 2025 bipartite conjecture is distinct.
 - [MO 343351 — finite groups of cyclicality index 3](papers/mo343351-cyclicality-index-3/PRIORITY.md): provisional first complete classification and provisional first Lean formalization. The 2019 MathOverflow and Math.SE threads remain unanswered; prior comments cover the CI=2 baseline and direct-product subcases only. No equivalent complete classification or Lean implementation was found in the documented searches.
 
+- [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/PRIORITY.md): provisional first exact mathematical bound; Lean priority is provisional for the constructive lower bound and Q2 only, not the complete Q1 upper bound.
+
 
 ### OEIS conjectures
 
@@ -213,3 +215,10 @@ Update this register when adding a paper or formalization, revising a priority a
 **Lean priority: provisional first formalization.** Targeted public GitHub searches found no equivalent formalization of the wreath-product involution-HSP dichotomy. Mathlib's [SimpleGraph maps and isomorphisms](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Maps.html) and Atlas Lean's [GraphIsomorphism sigma protocol](https://github.com/facebookresearch/atlas-lean/blob/main/CSLibExt/Crypto/Identification/GraphIsomorphism.lean) are related but do not cover this HSP construction. The manuscript reports Lean 4.36.0 build success, 0 sorry and no custom axioms; collection CI replays the build and axiom audit. Python verification passed locally.
 
 **Scope:** A14 remains Sharp · Open. The Lean source proves the finite-permutation graph action, automorphism coset result, wreath-product action/HSP dichotomy, degree and walk invariance, explicit trace/non-isomorphism certificates, and rigidity of the displayed six-vertex graph. It does not formalize the full minimality claims, the 1-WL procedure, or the characteristic-polynomial bridge from the five initial walk traces. No complete A14 resolution is claimed.
+
+
+### MO 504074 — sharp nilpotent-product bound (2026-12-04)
+
+[Paper and formalization archive](papers/mo504074-sharp-nilpotent-products/). **Mathematical priority: 🟡 provisional first.** MathOverflow 504074 was asked on 2025-11-19 and had no answers in the checked snapshot. Targeted searches for the exact title, problem number, formula \(d(k+1)-1\), and matching public code found no equivalent result. [Left to Solve](https://lefttosolve.com/p/mo-504074) still listed the problem as open and without a Lean statement. Lipman–Sathaye (1981) is credited for the regular-ring Briançon–Skoda upper-bound tool; the new contribution is the exact extremal value and recursive nonvanishing cascade.
+
+**Lean priority: 🟡 provisional first for the constructive lower bound and Q2.** The Lean source has no sorry, admit, or custom axiom declarations and reports a successful Lean 4.36.0 build. It proves the all-\(k,d\) lower-bound construction, the strict Q2 improvement, and the concrete \(k=1,d=2\) witness. It does not instantiate the abstract HasBrianconSkoda assumption for \(\mathbb Z[x_1,\ldots,x_k]\), so the exact Q1 upper bound is not fully formalized. Do not describe the package as a complete Lean verification of the exact maximum.

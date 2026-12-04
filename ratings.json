@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-04",
-  "assessment_note": "96 projects have provisional six-component scores (many index-based estimates, not full source audits); 5 remain Pending with separate projected scores. Projected scores are not completed-contribution grades. No independent proof/priority certification; no quotas.",
+  "assessment_note": "98 projects have provisional six-component scores; 7 recorded projects are Pending (2 explicit Pending records and 5 legacy null-grade records). Seven indexed projects are not yet represented in ratings.json. Counts are registry-derived; no independent proof/priority certification and no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,7 +15,7 @@
     "O": 0,
     "E": 2,
     "A": 7,
-    "P": 61,
+    "P": 62,
     "D": 25,
     "T": 2,
     "Pending": 7
@@ -2812,6 +2812,35 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional six-dimension research-value assessment based on the original conjecture, its 2025 restatement, the reviewed manuscript, the complete Lean source package, and independent Python checks. Global priority remains provisional."
+    },
+    "papers/mo504074-sharp-nilpotent-products": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 2,
+        "method_innovation": 4
+      },
+      "basis": "Exact extremal formula for all k≥1,d≥2 resolves an unanswered MathOverflow problem. The lower-bound cascade is a new general construction; the upper bound applies the established Briançon–Skoda theorem. The problem has modest documented community attention, so importance/history scores are restrained.",
+      "total": 62,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://mathoverflow.net/questions/504074",
+        "https://lefttosolve.com/p/mo-504074",
+        "https://www.ms.uky.edu/~sohum/ma561/affgeom/BrSkThm_Lipman-Sathaye.pdf",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo504074-sharp-nilpotent-products",
+        "https://github.com/vexpaer/justsomepaper/blob/main/.github/workflows/mo504074-sharp-nilpotent-products-lean.yml"
+      ],
+      "assessment_date": "2026-12-04",
+      "assessment_scope": "Provisional six-component research-value estimate from the manuscript, original MO problem, and targeted priority search; not independent peer review or global priority certification."
     }
   }
 }

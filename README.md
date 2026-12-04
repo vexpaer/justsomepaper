@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**95 research paper directories · 16 independent formalizations · 111 indexed projects**
+**96 research paper directories · 16 independent formalizations · 112 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 7 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 61 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 62 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 25 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 2 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 14 |
@@ -37,6 +37,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 512552 — Normal subgroup densities](papers/mo512552-normal-subgroup-density/) | Provisional first complete resolution: every real in [0,1] occurs as an asymptotic normal-subgroup density of an infinite residually finite group | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo512552-normal-subgroup-density-v1.0.0) | [![MO 512552](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo512552-normal-subgroup-density-lean.yml?branch=main&label=MO%20512552)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml) | 🦌 **A** |
 | [MO 343351 — finite groups of cyclicality index 3](papers/mo343351-cyclicality-index-3/) | Provisional first complete classification: every finite group with CI(G)=3 is solvable and belongs to 17 structural families (19 constructors) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo343351-cyclicality-index-3-v1.0.0) | [![MO 343351](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo343351-cyclicality-index-3-lean.yml?branch=main&label=MO%20343351)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo343351-cyclicality-index-3-lean.yml) | 🦌 **A** |
+
+### Commutative algebra (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
 ### Graph theory (33)
 

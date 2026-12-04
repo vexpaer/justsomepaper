@@ -1,3 +1,4 @@
+import C1HopfNormalPlane
 import C1MidpointQuartic
 import C1MidpointEnergy
 import C1Midpoint
@@ -365,3 +366,13 @@ import C1Global
 #print axioms KiteDynamics.c1_quadratic_double_bracket_eval
 #print axioms KiteDynamics.c1_midpoint_cubic_pullback
 #print axioms KiteDynamics.c1_midpoint_quartic_on_window
+
+#print axioms KiteDynamics.c1_hopf_square_shift_sqzero
+#print axioms KiteDynamics.c1_hopf_jordan_split
+#print axioms KiteDynamics.c1_physical_matrix_mulVec
+#print axioms KiteDynamics.c1_physical_matrix_skew
+#print axioms KiteDynamics.c1_hopf_nilpotent_image_isotropic
+#print axioms KiteDynamics.c1_hopf_kinetic_sign
+#print axioms KiteDynamics.c1_hopf_nilpotent_plane_dynamics
+#print axioms KiteDynamics.c1_hopf_physical_quadratic_on_image
+#print axioms KiteDynamics.c1_hopf_physical_oriented_plane

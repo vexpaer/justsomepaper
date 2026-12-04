@@ -80,6 +80,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1Midpoint.lean](lean/C1Midpoint.lean) constructs a genuine analytic implicit midpoint map for the cubic generator, tangent to the identity, and proves that its derivative preserves the exact reduced symplectic form throughout a neighborhood. [C1MidpointJet.lean](lean/C1MidpointJet.lean) identifies its cubic coordinate jet `x + X(x) + DX(x)X(x)/2` with a uniform fourth-order remainder. [C1MidpointEnergy.lean](lean/C1MidpointEnergy.lean) proves that the true pulled-back Hamiltonian agrees through order four with the verified energy polynomials evaluated at that explicit coordinate jet. This applies to the bounded chart where `m ≠ 0, −3`, using the verified physical generator. [C1MidpointQuartic.lean](lean/C1MidpointQuartic.lean) identifies the actual pulled-back energy with a constant, its unchanged quadratic term, and the exact quartic `H₄ + {H₃, χ}/2`, with no cubic term and a uniform fifth-order remainder. The quartic sign certificates and full nonlinear stability conclusions remain outside this Lean scope.
 
+[C1HopfNormalPlane.lean](lean/C1HopfNormalPlane.lean) constructs the actual Hamiltonian–Hopf Jordan splitting, proves its nilpotent image is isotropic and the exact quadratic energy vanishes there, and uses rational interval arithmetic to certify `0.01062 < Ω(Ne,e) < 0.01064`. It identifies the nonzero rotating vector used in the quartic average; it does not yet certify the sign of that average.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

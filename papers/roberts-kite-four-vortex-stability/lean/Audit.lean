@@ -1,3 +1,4 @@
+import C1HopfImplicitRoots
 import C1HopfPoleIntegral
 import C1HopfTurningRoots
 import C1HopfInvariantSpan
@@ -539,3 +540,5 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_turning_simple
 #print axioms KiteDynamics.c1_hopf_pole_integral
 #print axioms KiteDynamics.c1_hopf_pole_integral_split
+#print axioms KiteDynamics.c1_hopf_turning_local_root
+#print axioms KiteDynamics.c1_hopf_turning_zero_branches

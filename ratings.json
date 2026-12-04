@@ -18,7 +18,7 @@
     "P": 80,
     "D": 28,
     "T": 5,
-    "Pending": 3
+    "Pending": 4
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -3569,6 +3569,23 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
+    },
+    "formalizations/ta-linear-quandle-good-involutions": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: Lean priority is provisional; a six-dimension O.W.L. score has not yet been assessed.",
+      "review_note": "Assess after the first collection CI replay and independent Lean audit; mathematical priority is prior.",
+      "scope_review_date": "2026-12-05",
+      "evidence": [
+        "https://ideosphere.ai/papers/good-inv",
+        "https://arxiv.org/abs/2508.16772",
+        "https://github.com/luc-ta/Symmetric-Linear-Quandles",
+        "https://github.com/search?q=%22IsGoodInvolution%22+LinearQuandle&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/ta-linear-quandle-good-involutions"
+      ],
+      "assessment_date": "2026-12-05"
     }
   }
 }

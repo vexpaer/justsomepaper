@@ -1,0 +1,13 @@
+import LinearQuandle.Main
+
+#print axioms LinearQuandle.goodInvolution_implies_kei
+#print axioms LinearQuandle.gcd_d_q_eq_one_or_two
+#print axioms LinearQuandle.hasCard_validReduced_coprime
+#print axioms LinearQuandle.hasCard_validReduced_gcd_two
+#print axioms LinearQuandle.linear_quandle_good_involution_classification
+#print axioms LinearQuandle.ta_conjecture_5_13
+#print axioms LinearQuandle.ta_orbit_correction
+#print axioms LinearQuandle.ta_remark_5_14
+#print axioms LinearQuandle.ta_theorem_5_11
+#print axioms LinearQuandle.ta_proposition_5_9
+#print axioms LinearQuandle.trivial_quandle_good_involutions

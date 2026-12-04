@@ -52,12 +52,12 @@ jobs:
           python3 - <<'PY'
           import os, re
           text = open(os.path.join(os.environ['GITHUB_WORKSPACE'], 'lean-axioms.txt'), encoding='utf-8').read()
-          lines = [line for line in text.splitlines() if line.strip().startswith('axioms:')]
+          lines = [line for line in text.splitlines() if 'depends on axioms:' in line]
           if len(lines) != 7:
               raise SystemExit(f'Expected 7 theorem axiom reports, got {len(lines)}')
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for line in lines:
-              names = set(re.findall(r'[A-Za-z_][A-Za-z0-9_.]*', line.split(':', 1)[1]))
+              names = set(re.findall(r'[A-Za-z_][A-Za-z0-9_.]*', line.split('depends on axioms:', 1)[1]))
               extra = names - allowed
               if extra:
                   raise SystemExit(f'Non-standard axioms found: {sorted(extra)} in {line}')

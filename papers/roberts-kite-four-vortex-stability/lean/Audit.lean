@@ -1,3 +1,5 @@
+import C1HopfCanonicalPlane
+import C1QuarticMonomialEval
 import C1HopfFourSamples
 import C1SymbolicJet
 import C1HopfPreconditioner
@@ -439,3 +441,12 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_w_expr_eval
 #print axioms KiteDynamics.c1_hopf_sample_expr_eval
 #print axioms KiteDynamics.c1_hopf_sample_interval_sound
+
+#print axioms KiteDynamics.c1_homogeneous_eval_sum
+#print axioms KiteDynamics.c1_homogeneous_eval_pderiv_sum
+#print axioms KiteDynamics.c1_hopf_both_parts_skew
+#print axioms KiteDynamics.c1_hopf_adjusted_partner
+#print axioms KiteDynamics.c1_hopf_positive_jordan_frame
+#print axioms KiteDynamics.c1_hopf_angle_ellipse_derivative
+#print axioms KiteDynamics.c1_hopf_homological_integral_zero
+#print axioms KiteDynamics.c1_hopf_homological_average_invariant

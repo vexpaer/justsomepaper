@@ -92,6 +92,8 @@ The [Lean 4.36 project](lean/) defines the collision-free real point-vortex ODE 
 
 [C1JetIntervalTable.lean](lean/C1JetIntervalTable.lean) performs the convolution directly on rounded interval tables without expanding repeated scalar expressions. The kernel checks all ten entries of the actual unpreconditioned cubic residual on the full physical Hopf bracket, each bounded in absolute value by `10⁻¹⁰`. This proves that the exact generator's ten coefficients are within `2·10⁻⁹` of their stated rational centers. [C1HopfFourSamples.lean](lean/C1HopfFourSamples.lean) proves the existence of this bounded generator and reduces the real period average to four polynomial evaluations at the verified physical sample directions. The positivity of that average and the nonlinear stability implication remain separate open steps in this formalization.
 
+[C1QuarticMonomialEval.lean](lean/C1QuarticMonomialEval.lean) proves exact finite evaluation and gradient formulas for homogeneous polynomials and validates their interval arithmetic. [C1HopfCanonicalPlane.lean](lean/C1HopfCanonicalPlane.lean) constructs the positive real Jordan frame, checks its diagonal and vanishing cross symplectic pairings, and proves by the fundamental theorem of calculus that every homological correction has zero mean along the physical Hopf ellipse. The numerical sign certificate and the application of a nonlinear stability theorem remain separate steps.
+
 ## Reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)

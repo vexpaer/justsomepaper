@@ -1,0 +1,65 @@
+name: Budden connected Ramsey exact family Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/budden-connected-ramsey-stars-exact-family/**'
+      - '.github/workflows/budden-connected-ramsey-stars-exact-family-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/budden-connected-ramsey-stars-exact-family
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          python3 verify_connected_ramsey.py
+          unzip -q connected_ramsey_lean4.zip -d extracted
+          cd extracted
+          lake build
+          lake env lean ConnectedRamsey/Main.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {'two_regular_remove_two_adjacent', 'no_strongly_connected_zero_slack', 'burr_roberts_zero_or_odd_even_stars', 'conjecture_4_1_disproof_general', 'exact_connected_ramsey_3_3_n', 'minimal_counterexample_3_3_4'}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for line in Path('audit.log').read_text().splitlines():
+              m = re.fullmatch(r"'ConnectedRamsey\.([^']+)' depends on axioms: \[(.*)\]", line)
+              if m:
+                  assert m[1] in expected and set(filter(None, m[2].split(', '))) <= allowed, line
+                  expected.remove(m[1])
+          assert not expected, expected
+          PY
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified package
+        working-directory: papers/budden-connected-ramsey-stars-exact-family
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=budden-connected-ramsey-stars-exact-family-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Exact connected Ramsey star family v1.0.0' --notes 'Provisional first exact infinite family and Lean formalization; conjecture disproof and n=4 case are prior work. See PRIORITY.md.' paper.pdf paper.tex connected_ramsey_lean4.zip verify_connected_ramsey.py PRIORITY.md
+          fi

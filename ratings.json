@@ -18,7 +18,7 @@
     "P": 79,
     "D": 28,
     "T": 4,
-    "Pending": 2
+    "Pending": 3
   },
   "projects": {
     "formalizations/a14-graph-isomorphism-hsp": {
@@ -3493,6 +3493,24 @@
       ],
       "assessment_date": "2026-12-05",
       "assessment_scope": "Provisional scope-based rating from the supplied manuscript, a manual proof review, and targeted literature/code searches. Mathematical and Lean priority remain provisional; the repository CI independently replays the supplied Lean package."
+    },
+    "formalizations/mo495803-irreducible-kernel-cyclic-subgroup": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: formalization priority is provisional; a six-dimension O.W.L. score has not yet been assessed.",
+      "review_note": "Perform the six-dimension O.W.L. assessment after the first collection CI replay and independent Lean audit.",
+      "scope_review_date": "2026-12-05",
+      "evidence": [
+        "https://arxiv.org/abs/2601.15266",
+        "https://mathoverflow.net/questions/495803/irreducible-representation-with-kernel-avoiding-given-cyclic-subgroup",
+        "https://github.com/search?q=%22MO495803%22&type=code",
+        "https://github.com/search?q=%22center_preserving%22+irreducible&type=code",
+        "https://github.com/leanprover-community/mathlib4/search?q=faithful+irreducible&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/mo495803-irreducible-kernel-cyclic-subgroup"
+      ],
+      "assessment_date": "2026-12-05"
     }
   }
 }

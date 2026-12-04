@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,78,119}
+\definecolor{accent}{RGB}{30,96,145}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=accent,
+  pdftitle={Irreducible Representations Avoiding a Given Cyclic Subgroup: Complete Resolution of MathOverflow 495803},
+  pdfauthor={Formal Verification Research Project}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\End}{\operatorname{End}}
+
+\title{\textbf{\color{primary}Irreducible Representations Avoiding a Given Cyclic Subgroup:\\
+Complete Resolution of MathOverflow 495803}}
+\author{Left to Solve Open Problem Formalization Project (Round 34)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in the affirmative the open problem posed by Geoffrey Janssens on MathOverflow (\href{https://mathoverflow.net/questions/495803}{MathOverflow 495803}, \href{https://lefttosolve.com/p/mo-495803}{Left to Solve \texttt{mo-495803}}), which asks whether every finite non-abelian group $G$ and every element $g \in G$ generating a non-normal cyclic subgroup $\langle g \rangle \not\trianglelefteq G$ admit a complex irreducible representation $\rho$ of degree at least $2$ such that $\ker(\rho) \cap \langle g \rangle \subseteq Z(G)$. In fact, we prove a strictly stronger, characteristic-free theorem: for \emph{every} finite non-abelian group $G$, \emph{every} element $g \in G$ (with no normality hypothesis on $\langle g \rangle$), and \emph{every} field $K$ with $\operatorname{char}(K) \nmid |G|$ (in particular $K = \mathbb{C}$ or $K = \mathbb{Q}$), there exists an irreducible $K$-representation $\rho : G \to \GL_K(V)$ of dimension $\dim_K(V) \ge 2$ satisfying
+\[
+  \ker(\rho) \cap \langle g \rangle = \{1\}.
+\]
+The proof constructs an explicit group-algebra witness $\beta(c, g) = (c - 1)\prod_{p \mid \ord(g)}(v_p - 1) \in K[G]$, where $c = [a, b] \neq 1$ is any nontrivial commutator and $v_p = g^{\ord(g)/p}$ has prime order $p$, proves $\beta(c, g) \neq 0$ via a prime-projection rigidity argument, and applies Maschke's complete reducibility to the left regular module $K[G]$. We also establish sharpness in all three hypotheses: non-abelianness of $G$, cyclicity of $\langle g \rangle$ (obstructed by central $C_2 \times C_2$), and $\operatorname{char}(K) \nmid |G|$ (obstructed by $\mathbb{F}_2[D_8]$). Every theorem is formally verified end-to-end in pure Lean~4.36.0 (3{,}100 lines, 193 theorems, zero Mathlib, zero \texttt{sorry}, standard core axioms only) and cross-checked by an independent Python~3 script.
+\end{abstract}
+
+\takeaway{Main Result}{%
+For every finite non-abelian group $G$, every $g \in G$, and every field $K$ with $\operatorname{char}(K) \nmid |G|$, there exists an irreducible $K$-representation $\rho$ of $G$ of degree $\ge 2$ with $\ker(\rho) \cap \langle g \rangle = \{1\}$. In particular, MathOverflow 495803 holds unconditionally in the affirmative, even without assuming $\langle g \rangle \not\trianglelefteq G$.}
+
+\section{Introduction and Background}
+
+In June 2025, Geoffrey Janssens asked on MathOverflow (\href{https://mathoverflow.net/questions/495803}{MO~495803}, indexed as \href{https://lefttosolve.com/p/mo-495803}{\texttt{mo-495803}} on Left to Solve):
+
+\begin{quote}
+\itshape
+Let $G$ be a finite non-abelian group and $g \in G$ such that $\langle g \rangle$ is not normal in $G$. Does there always exist a complex irreducible representation $\rho$ of $G$ of degree at least $2$ such that $\ker(\rho) \cap \langle g \rangle$ is central?
+\end{quote}
+
+Janssens noted that he could prove the stronger property $\ker(\rho) \cap \langle g \rangle = \{1\}$ whenever $g$ has prime-power order or $G$ is nilpotent, and asked whether the general statement holds (or requires strengthening ``non-abelian''). In related subsequent work \cite{JTT2025}, Janssens, Temmerman, and Thilmany studied the strictly stronger \emph{center-preserving} condition $Z(\rho) \cap H = Z(G) \cap H$, where $Z(\rho) = \{x \in G : \rho(x) \in K^\times I\}$ is the projective kernel, and observed that center-preserving irreducible representations need not exist even for cyclic subgroups $H = \langle g \rangle$. In contrast, the kernel-avoidance problem MO~495803 remained unanswered.
+
+We show that for the kernel $\ker(\rho)$, the answer is not only unconditionally \textbf{yes}, but the stronger property $\ker(\rho) \cap \langle g \rangle = \{1\}$ holds for \emph{all} finite non-abelian groups $G$, \emph{all} elements $g \in G$ (even when $\langle g \rangle \trianglelefteq G$ or $g \in Z(G)$), and \emph{all} non-modular fields $K$.
+
+\begin{theorem}[Strong Universal Resolution of MO 495803]\label{thm:main}
+Let $G$ be a finite non-abelian group, let $g \in G$ be arbitrary, and let $K$ be a field such that $\operatorname{char}(K) \nmid |G|$. Then there exists an irreducible $K$-representation $\rho : G \to \GL_K(V)$ such that
+\[
+  \dim_K(V) \ge 2 \qquad\text{and}\qquad \ker(\rho) \cap \langle g \rangle = \{1\}.
+\]
+\end{theorem}
+
+\begin{corollary}[Original Statement of MathOverflow 495803]\label{cor:mo495803}
+Let $G$ be a finite group and $g \in G$ such that $\langle g \rangle \not\trianglelefteq G$. Over $\mathbb{C}$ (or any field $K$ with $\operatorname{char}(K) \nmid |G|$), there exists an irreducible $K$-representation $\rho$ of $G$ of degree at least $2$ such that $\ker(\rho) \cap \langle g \rangle = \{1\} \subseteq Z(G)$.
+\end{corollary}
+
+The proof is completely elementary and avoids character theory, Clifford theory, and algebraic closure. It rests on three ingredients:
+\begin{enumerate}
+  \item \textbf{Prime-order reduction}: a subgroup $N \le G$ intersects $\langle g \rangle$ trivially if and only if $N$ avoids the unique prime-order witness $v_p = g^{\ord(g)/p}$ for every prime $p \mid \ord(g)$.
+  \item \textbf{Group-algebra witness non-vanishing}: for any nontrivial commutator $c = [a, b] \neq 1$, the element
+  \[
+    \beta(c, g) := (c - 1)\prod_{p \mid \ord(g)} (v_p - 1) \in K[G]
+  \]
+  is strictly nonzero whenever $\operatorname{char}(K) \nmid |G|$.
+  \item \textbf{Maschke complete reducibility}: decomposing the left regular module $K[G]$ yields an irreducible $K[G]$-submodule $V \subseteq K[G]$ on which $\beta(c, g)$ acts nontrivially; this simultaneously forces $\rho(c) \neq I_V$ (hence $\dim_K(V) \ge 2$) and $\rho(v_p) \neq I_V$ for every $p \mid \ord(g)$ (hence $\ker(\rho) \cap \langle g \rangle = \{1\}$).
+\end{enumerate}
+
+\section{Prime-Order Witnesses and Subset-Product Rigidity}
+
+Fix a finite group $G$ and an element $g \in G$ of order $m = \ord(g) \ge 1$. Let $P(g) = \{p_1, \dots, p_r\}$ be the set of distinct prime divisors of $m$ ($r \ge 0$). For each $p \in P(g)$, define the \emph{prime-order witness}
+\[
+  v_p := g^{m/p} \in \langle g \rangle,
+\]
+which satisfies $\ord(v_p) = p$. For any subset $S \subseteq P(g)$, define the subset product
+\[
+  v_S := \prod_{p \in S} v_p \in \langle g \rangle,
+\]
+with $v_\emptyset = 1$ (well-defined because all $v_p \in \langle g \rangle$ commute).
+
+\begin{lemma}[Prime-Projection Exponent]\label{lem:proj}
+For each $q \in P(g)$, set $M_q := \prod_{p \in P(g) \setminus \{q\}} p$. Then $\gcd(q, M_q) = 1$, $v_q^{M_q} \neq 1$, and for every subset $S \subseteq P(g)$,
+\[
+  v_S^{M_q} =
+  \begin{cases}
+    v_q^{M_q} \neq 1 & \text{if } q \in S, \\
+    1 & \text{if } q \notin S.
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Since $q$ is prime and distinct from every $p \in P(g) \setminus \{q\}$, Euclid's lemma gives $\gcd(q, M_q) = 1$. Because $\ord(v_q) = q$, we have $v_q^{M_q} \neq 1$. For every $p \in P(g) \setminus \{q\}$, we have $p \mid M_q$ and $\ord(v_p) = p$, so $v_p^{M_q} = 1$. Since the factors $v_p$ commute, $v_S^{M_q} = \prod_{p \in S} v_p^{M_q}$ collapses to $v_q^{M_q}$ when $q \in S$ and to $1$ when $q \notin S$.
+\end{proof}
+
+\begin{lemma}[Subset-Product Injectivity and $p=2$ Rigidity]\label{lem:rigidity}
+Let $S_0, S_1 \subseteq P(g)$.
+\begin{enumerate}
+  \item[\emph{(a)}] If $v_{S_0} = v_{S_1}$, then $S_0 = S_1$.
+  \item[\emph{(b)}] If $q \in S_0$ and $v_{S_0} \cdot v_q = v_{S_1}$, then $q = 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For any $q \in P(g)$, Lemma~\ref{lem:proj} gives $q \in S_0 \iff v_{S_0}^{M_q} \neq 1 \iff v_{S_1}^{M_q} \neq 1 \iff q \in S_1$.
+
+(b) Raising $v_{S_0} \cdot v_q = v_{S_1}$ to the power $M_q$ and applying Lemma~\ref{lem:proj} (using $q \in S_0$) gives
+\[
+  v_q^{2 M_q} = v_{S_0}^{M_q} v_q^{M_q} = v_{S_1}^{M_q} \in \{1, v_q^{M_q}\}.
+\]
+If $v_q^{2 M_q} = v_q^{M_q}$, cancelling $v_q^{M_q}$ yields $v_q^{M_q} = 1$, contradicting Lemma~\ref{lem:proj}. Hence $v_q^{2 M_q} = 1$, so $q = \ord(v_q)$ divides $2 M_q$. Since $q$ is prime and $\gcd(q, M_q) = 1$, it follows that $q \mid 2$, whence $q = 2$.
+\end{proof}
+
+\begin{lemma}[Prime-Order Criterion for Kernel Avoidance]\label{lem:avoid}
+Let $N \le G$ be any subgroup of $G$. Then $N \cap \langle g \rangle = \{1\}$ if and only if $v_p \notin N$ for every $p \in P(g)$.
+\end{lemma}
+
+\begin{proof}
+The ``only if'' direction is immediate since $v_p \in \langle g \rangle \setminus \{1\}$. Conversely, suppose $x = g^t \in N \cap \langle g \rangle$ with $x \neq 1$. Then $d := \ord(x) \ge 2$ divides $m = \ord(g)$, so $d$ has a prime divisor $p \in P(g)$. The element $y := x^{d/p} \in N$ has order $p$ and equals $g^s$ for $s = t(d/p)$. Since $g^{sp} = y^p = 1$, we have $m \mid sp$, so $(m/p) \mid s$; write $s = (m/p)k$, giving $y = v_p^k$. Because $y \neq 1$, $p \nmid k$, so $\gcd(k, p) = 1$ and there exists $r \in \mathbb{N}$ with $kr \equiv 1 \pmod p$. Thus $v_p = v_p^{kr} = y^r \in N$, a contradiction.
+\end{proof}
+
+\section{Non-Vanishing of the Group-Algebra Witness}
+
+Let $K$ be a field with $\operatorname{char}(K) \nmid |G|$, and let $K[G]$ be the group algebra with basis $\{\delta_x : x \in G\}$ and convolution product $\delta_x \delta_y = \delta_{xy}$. Define
+\[
+  \alpha(g) := \prod_{p \in P(g)} (\delta_{v_p} - \delta_1) \in K[G], \qquad
+  \beta(c, g) := (\delta_c - \delta_1)\,\alpha(g) \in K[G].
+\]
+
+\begin{lemma}[Exact Coefficient Formula for $\alpha(g)$]\label{lem:alpha}
+For every $x \in G$, the coefficient $[x]\alpha(g)$ of $\delta_x$ in $\alpha(g)$ is
+\[
+  [x]\alpha(g) =
+  \begin{cases}
+    (-1)^{|P(g)| - |S|} & \text{if } x = v_S \text{ for a (unique) } S \subseteq P(g), \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Expand $\prod_{p \in P(g)} (\delta_{v_p} - \delta_1) = \sum_{S \subseteq P(g)} (-1)^{|P(g)| - |S|} \delta_{v_S}$. By Lemma~\ref{lem:rigidity}(a), the $2^{|P(g)|}$ elements $v_S$ are pairwise distinct, so no two terms cancel.
+\end{proof}
+
+\begin{theorem}[Unconditional Non-Vanishing of $\beta(c, g)$]\label{thm:beta}
+If $c \in G \setminus \{1\}$ and $\operatorname{char}(K) \nmid |G|$, then $\beta(c, g) \neq 0$ in $K[G]$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $\beta(c, g) = 0$, i.e., $\delta_c \alpha(g) = \alpha(g)$. Comparing coefficients gives
+\begin{equation}\label{eq:shift}
+  [c^{-1}x]\alpha(g) = [x]\alpha(g) \qquad \text{for all } x \in G.
+\end{equation}
+Setting $x = c$ in \eqref{eq:shift} yields $[c]\alpha(g) = [1]\alpha(g) = (-1)^{|P(g)|} \neq 0$. By Lemma~\ref{lem:alpha}, $c = v_{S_0}$ for some subset $S_0 \subseteq P(g)$; since $c \neq 1 = v_\emptyset$, $S_0$ is nonempty.
+
+Take any $q \in S_0$. Setting $x = c v_q$ in \eqref{eq:shift} gives $[c v_q]\alpha(g) = [v_q]\alpha(g) = (-1)^{|P(g)| - 1} \neq 0$, so by Lemma~\ref{lem:alpha} there exists $S_1 \subseteq P(g)$ with $v_{S_0} v_q = c v_q = v_{S_1}$. By Lemma~\ref{lem:rigidity}(b), we must have $q = 2$.
+
+Since this holds for every $q \in S_0$ and $S_0$ is nonempty, $S_0 = \{2\}$. In particular, $2 \in P(g)$, so $2 \mid \ord(g) \mid |G|$ (by Lagrange's theorem), whence $\operatorname{char}(K) \neq 2$ by hypothesis. Moreover, $c = v_2$ has order $2$, so $c^{-1} = c$. Finally, setting $x = 1$ in \eqref{eq:shift} gives
+\[
+  (-1)^{|P(g)| - 1} = [v_2]\alpha(g) = [c^{-1}]\alpha(g) = [1]\alpha(g) = (-1)^{|P(g)|} \quad \text{in } K.
+\]
+Thus $2 \cdot (-1)^{|P(g)|} = 0$ in $K$, contradicting $\operatorname{char}(K) \neq 2$.
+\end{proof}
+
+\section{Complete Reducibility and Proof of the Main Theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $G$ is non-abelian, there exist $a, b \in G$ with $ab \neq ba$, so the commutator $c := aba^{-1}b^{-1}$ satisfies $c \neq 1$. By Theorem~\ref{thm:beta}, $\beta(c, g) \neq 0$ in $K[G]$, so left multiplication by $\beta(c, g)$ on the left regular $K[G]$-module $K[G]$ is nonzero (as $\beta(c, g)\cdot \delta_1 = \beta(c, g) \neq 0$).
+
+Because $\operatorname{char}(K) \nmid |G|$, Maschke's theorem implies that every $K[G]$-submodule $W \subseteq U \subseteq K[G]$ admits a $K[G]$-invariant complement $W' \subseteq U$ with $U = W \oplus W'$, constructed via the averaged projection $\tilde{\pi}(u) = |G|^{-1}\sum_{x \in G} \delta_x \pi(\delta_{x^{-1}} u)$. By strong induction on $\dim_K(U)$, there exists an \emph{irreducible} $K[G]$-submodule $V \subseteq K[G]$ and a vector $v_0 \in V$ such that $\beta(c, g)\cdot v_0 \neq 0$. Let $\rho : G \to \GL_K(V)$ be the corresponding irreducible $K$-representation of dimension $d = \dim_K(V) \ge 1$.
+
+\textbf{Degree bound $d \ge 2$.} If $d \le 1$, then every $K$-linear endomorphism of $V$ is scalar multiplication, so $\rho(a)$ and $\rho(b)$ commute and hence $\rho(c) = \rho(a)\rho(b)\rho(a)^{-1}\rho(b)^{-1} = I_V$. Then $(\delta_c - \delta_1)$ annihilates $V$, forcing $\beta(c, g)\cdot v_0 = (\delta_c - \delta_1)\cdot (\alpha(g)\cdot v_0) = 0$, a contradiction. Hence $d \ge 2$.
+
+\textbf{Trivial intersection $\ker(\rho) \cap \langle g \rangle = \{1\}$.} If $v_p \in \ker(\rho)$ for some $p \in P(g)$, then $(\delta_{v_p} - \delta_1)$ annihilates $V$. Because the factors $(\delta_{v_q} - \delta_1)$ commute and preserve $V$, $\alpha(g)$ annihilates $V$, and thus $\beta(c, g)\cdot v_0 = (\delta_c - \delta_1)\cdot (\alpha(g)\cdot v_0) = 0$, a contradiction. Therefore $v_p \notin \ker(\rho)$ for every $p \in P(g)$, and Lemma~\ref{lem:avoid} yields $\ker(\rho) \cap \langle g \rangle = \{1\}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mo495803}]
+If $\langle g \rangle \not\trianglelefteq G$, then $G$ cannot be abelian (as every subgroup of an abelian group is normal). Applying Theorem~\ref{thm:main} gives an irreducible $K$-representation $\rho$ of degree $\ge 2$ with $\ker(\rho) \cap \langle g \rangle = \{1\} \subseteq Z(G)$.
+\end{proof}
+
+\section{Sharpness of All Three Hypotheses}
+
+Every hypothesis of Theorem~\ref{thm:main} is sharp:
+
+\begin{proposition}[Sharpness]\label{prop:sharpness}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Non-abelianness:} If $G$ is finite abelian, every irreducible $\mathbb{C}$-representation of $G$ has degree $1$, so no irreducible representation of degree $\ge 2$ exists.
+  \item \textbf{Cyclicity of $\langle g \rangle$:} Let $H = \{1, h_1, h_2, h_1 h_2\} \cong C_2 \times C_2$ be an elementary abelian $2$-subgroup of $G$ on which a representation $\rho : G \to \GL_K(V)$ ($\dim_K(V) \ge 1$) acts by scalars (e.g., any complex irreducible representation of $G = S_3 \times C_2 \times C_2$ with $H = \{1\} \times C_2 \times C_2 \le Z(G)$ by Schur's lemma). Then $\ker(\rho) \cap H \neq \{1\}$.
+  \item \textbf{Non-modular characteristic $\operatorname{char}(K) \nmid |G|$:} For the dihedral group $D_8 = \langle r, s \mid r^4 = s^2 = 1,\, srs = r^{-1} \rangle$ over $\mathbb{F}_2$, the commutator $c = [r, s] = r^2$ and element $g = r$ (with $P(r) = \{2\}$ and $v_2 = r^2$) satisfy
+  \[
+    \beta(c, r) = (\delta_{r^2} - \delta_1)^2 = \delta_1 - 2\delta_{r^2} + \delta_1 = 0 \quad \text{in } \mathbb{F}_2[D_8].
+  \]
+  Moreover, every irreducible $\mathbb{F}_2$-representation of a finite $2$-group is trivial of degree $1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (2), write $\rho(h_i) = \lambda_i I_V$ with $\lambda_i \in K$. Since $h_i^2 = 1$, $\lambda_i^2 = 1$ in the field $K$, so $\lambda_i \in \{1, -1\}$. If $\lambda_1 \neq 1$ and $\lambda_2 \neq 1$, then $\lambda_1 = \lambda_2 = -1$, so $\rho(h_1 h_2) = (-1)(-1)I_V = I_V$, giving $h_1 h_2 \in \ker(\rho) \cap H$. Part (3) is direct arithmetic in $\mathbb{F}_2[D_8]$.
+\end{proof}
+
+\section{Formal Verification and Independent Computational Audit}
+
+The complete proof of Theorem~\ref{thm:main}, Corollary~\ref{cor:mo495803}, and Proposition~\ref{prop:sharpness} has been formalized from scratch in pure Lean~4.36.0 with zero Mathlib dependencies (\texttt{lake clean \&\& lake build}: 14/14 jobs, 0 errors, 0 warnings, 0 \texttt{sorry}, 0 forbidden tokens). Table~\ref{tab:lean} summarizes the module structure and axiom audit.
+
+\begin{table}[!htbp]
+\centering
+\caption{Pure Lean 4.36.0 formalization architecture (3{,}100 lines, 193 theorems, zero Mathlib).}
+\label{tab:lean}
+\small
+\begin{tabularx}{\linewidth}{l r r >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Theorems} & \textbf{Formalized Content} \\
+\midrule
+\texttt{MO495803/FinGroup.lean} & 505 & 38 & Finite groups, constructive $\ord(g)$, Lagrange's theorem $\ord(g) \mid |G|$, commutators, center. \\
+\texttt{MO495803/CyclicPrimes.lean} & 496 & 31 & Prime factorization, $v_p$, Lemma~\ref{lem:proj}, Lemma~\ref{lem:rigidity} (injectivity \& $p=2$ rigidity), Lemma~\ref{lem:avoid}. \\
+\texttt{MO495803/FieldAndGroupAlg.lean} & 761 & 64 & Abstract field \texttt{KField}, finite sums, group algebra $K[G]$, Lemma~\ref{lem:alpha}, Theorem~\ref{thm:beta} (\texttt{beta\_ne\_zero}). \\
+\texttt{MO495803/Maschke.lean} & 1{,}086 & 53 & Finite-dim linear algebra, Steinitz exchange, basis extension, Maschke's theorem, complete reducibility, \texttt{LinearRep}. \\
+\texttt{MO495803/Main.lean} & 247 & 7 & \texttt{mo\_495803\_strong}, \texttt{mo\_495803\_original}, \texttt{sharpness\_noncyclic\_central\_C2xC2}, and \texttt{sharpness\_char\_two\_D8}. \\
+\texttt{MO495803.lean} & 5 & 0 & Root library re-export. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All main theorems pass \texttt{\#print axioms} using strictly standard Lean core axioms:
+\begin{itemize}
+  \item \texttt{mo\_495803\_strong}, \texttt{mo\_495803\_original}, and \texttt{sharpness\_noncyclic\_central\_C2xC2}:\\
+        \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \texttt{sharpness\_char\_two\_D8}: \texttt{[propext, Quot.sound]}.
+\end{itemize}
+
+In addition, an independent zero-dependency Python~3 script (\texttt{verify\_mo495803.py}) exhaustively verified $\beta(c, g) \neq 0$ in $\mathbb{Q}[G]$ for every element $g \in G$ and every nontrivial commutator $c \in [G, G] \setminus \{1\}$ across $S_3$, $D_8$, $Q_8$, $A_4$, $S_4$, $F_{21} = C_7 \rtimes C_3$, $Q_8 \times C_6$ (Dedekind, $0/48$ non-normal cyclic subgroups), and $S_3 \times C_{30}$ (elements with three distinct prime divisors $2, 3, 5$), together with explicit complex character-table verifications and both sharpness obstructions.
+
+\begin{thebibliography}{9}
+\bibitem{MO495803}
+G.~Janssens, \emph{Irreducible representation with kernel avoiding given cyclic subgroup}, MathOverflow question 495803 (June 6, 2025), \url{https://mathoverflow.net/questions/495803}.
+
+\bibitem{LTS495803}
+Left to Solve, \emph{Problem \texttt{mo-495803}}, \url{https://lefttosolve.com/p/mo-495803}.
+
+\bibitem{JTT2025}
+G.~Janssens, D.~Temmerman, and F.~Thilmany, \emph{Simultaneous ping-pong for finite subgroups of reductive groups}, arXiv:2510.23957 (October 2025), \url{https://arxiv.org/pdf/2510.23957}.
+\end{thebibliography}
+
+\end{document}

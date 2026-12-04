@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 79 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 28 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 4 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 3 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -210,6 +210,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 Previously established mathematical results with independently developed Lean 4 artifacts. See the [formalizations index](formalizations/README.md) for attribution and build instructions and [PRIORITY.md](PRIORITY.md) for separate mathematical and Lean priority assessments.
 
 | Formalization | Release | Lean / verification | O.W.L. |
+| [MO 495803 — cyclic-subgroup kernel avoidance](formalizations/mo495803-irreducible-kernel-cyclic-subgroup/) | Prior mathematics credited to Caprace–Janssens–Thilmany (2026); Lean priority only | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo495803-irreducible-kernel-cyclic-subgroup-v1.0.0) | [![MO 495803](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo495803-irreducible-kernel-cyclic-subgroup-lean.yml?branch=main&label=MO%20495803)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo495803-irreducible-kernel-cyclic-subgroup-lean.yml) | 🥚 Pending |
 | --- | --- | --- | --- |
 | [MO 464808 — Tao's Lie algebra relations](formalizations/mo464808-tao-lie-algebra/) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo464808-tao-lie-algebra-v1.0.0) | [![MO 464808](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo464808-tao-lie-algebra-lean.yml?branch=main&label=MO%20464808)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo464808-tao-lie-algebra-lean.yml) | 🐈 **P** |
 | [Akbari–Ekim–Ghodrati–Zare Conjecture 4.1](formalizations/akbari-well-indumatched-girth11/) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/akbari-well-indumatched-girth11-v1.0.0) | [![Akbari 4.1](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/akbari-well-indumatched-girth11-lean.yml?branch=main&label=Akbari%204.1)](https://github.com/vexpaer/justsomepaper/actions/workflows/akbari-well-indumatched-girth11-lean.yml) | 🐇 **D** |

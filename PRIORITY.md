@@ -145,6 +145,7 @@ These projects had no separate priority column in the previous root index; the f
 ## Independent formalizations
 
 | Formalization | Mathematical priority | Lean priority |
+| [MO 495803 — cyclic-subgroup kernel avoidance](formalizations/mo495803-irreducible-kernel-cyclic-subgroup/) | Not first: Caprace–Janssens–Thilmany (2026), [arXiv:2601.15266](https://arxiv.org/abs/2601.15266), Theorem 1.2 and Corollary 1.3 imply the result | 🟡 Provisional first Lean formalization; targeted GitHub and Mathlib searches found no equivalent artifact |
 | --- | --- | --- |
 | [Vetrík circulant metric dimension](formalizations/vetrik-circulant-metric-dimension/) | Not first: [Knor–Škrekovski–Vetrík (2025), 10(1), 79–98](https://doi.org/10.22049/cco.2023.28792.1725) | Provisional candidate; searches 2026-12-03 |
 | [A379458](formalizations/oeis-a379458/) | Prior mathematical result | Provisional candidate |
@@ -157,6 +158,15 @@ These projects had no separate priority column in the previous root index; the f
 | [A326602](formalizations/oeis-a326602/) | Prior mathematical proof | Not established |
 | [TxGraffiti Conjecture 1](formalizations/txgraffiti-conjecture-1/) | Prior mathematical proof | Not established |
 
+
+### MO 495803 — irreducible representation with kernel avoiding a cyclic subgroup
+
+- Original question: [MathOverflow 495803](https://mathoverflow.net/questions/495803/irreducible-representation-with-kernel-avoiding-given-cyclic-subgroup), asked by Geoffrey Janssens on 2025-06-06. The page had no posted answers in the 2026-12-05 review snapshot; that does not establish mathematical priority.
+- **Mathematical priority: not first.** Caprace, Janssens and Thilmany, [*Center-preserving irreducible representations of finite groups*](https://arxiv.org/abs/2601.15266) (2026-01-21), Theorem 1.2 and Corollary 1.3 show that any subgroup with a faithful irreducible representation has an irreducible representation of every containing finite group whose restriction is faithful and center-preserving. A cyclic subgroup has a faithful irreducible representation over every cross-characteristic field (see their Theorem 2.1).
+- For noncentral cyclic H, the center-preserving condition rules out a one-dimensional representation, so the prior theorem already gives degree at least two and trivial kernel intersection with H. If H is central and the supplied representation is one-dimensional, it gives a faithful linear character λ on H. Take any nonlinear irreducible τ; for each prime p dividing |H|, choose k ≡ 0 mod p if the central character of τ is nontrivial on the order-p subgroup, and k ≡ 1 mod p otherwise. Galois conjugacy makes this choice uniform across the constituents after scalar extension; the Chinese remainder theorem gives k. Then λ^k ⊗ τ remains nonlinear irreducible and is faithful on H. Thus the stronger all-g theorem is also a consequence of the prior result.
+- **Lean priority: provisional first.** Targeted public GitHub searches for MO495803, center-preserving irreducible representations, and faithful irreducible finite-group representations, plus a Mathlib search, found no equivalent Lean formalization as of 2026-12-05. This is a provisional priority assessment, not a proof of global absence.
+- The imported source archive contains six Lean files (3,100 lines; 193 theorem declarations), with no `sorry`, `admit` or custom `axiom` declarations. The supplied report states that Lean 4.36.0 `lake clean && lake build` passed; the collection CI added here independently replays the build and audits the main theorem declarations. The original Python verifier was run during review and all checks passed.
+- [Formalization artifact](formalizations/mo495803-irreducible-kernel-cyclic-subgroup/). Original Drive folder and source artifacts are linked from its README.
 ## Maintenance
 
 Update this register when adding a paper or formalization, revising a priority assessment, or documenting new prior work. Preserve citations and scope distinctions; record mathematical and Lean priority separately whenever assessed. Keep the root README focused on results, releases, and verification.

@@ -576,41 +576,59 @@
     if (searchInput) searchInput.addEventListener("input", applyFilters);
     applyFilters();
 
-    var owlTbody = document.getElementById("owl-tbody");
-    if (owlTbody) {
-      owlTbody.innerHTML = "";
-      OWL_META.forEach(function (meta) {
-        var tr = document.createElement("tr");
-        tr.className = "reveal reveal-row";
+    var owlWf = document.getElementById("owl-waterfall");
+    if (owlWf) {
+      owlWf.innerHTML = "";
+      OWL_META.filter(function (m) { return m.grade !== "Pending"; }).forEach(function (meta) {
         var cnt = gradeCounts[meta.grade] || 0;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wf-row wf-row--" + meta.grade + " reveal reveal-row";
+        btn.setAttribute("role", "listitem");
+        if (cnt === 0) btn.disabled = true;
 
-        var tdG = document.createElement("td");
-        tdG.appendChild(makeOwlStamp(meta.grade, null));
+        var spRange = document.createElement("span");
+        spRange.className = "wf-range";
+        spRange.textContent = meta.range;
 
-        var tdR = document.createElement("td");
-        tdR.className = "mono";
-        tdR.textContent = meta.range;
+        var spLetter = document.createElement("span");
+        spLetter.className = "wf-letter";
+        spLetter.textContent = meta.grade;
 
-        var tdS = document.createElement("td");
-        tdS.textContent = meta.story;
+        var spStory = document.createElement("span");
+        spStory.className = "wf-story";
+        spStory.textContent = meta.story;
 
-        var tdC = document.createElement("td");
-        tdC.className = "mono";
-        tdC.textContent = String(cnt);
+        var spCount = document.createElement("span");
+        spCount.className = "wf-count";
+        spCount.textContent = cnt + (cnt === 1 ? " project" : " projects");
 
-        tr.appendChild(tdG);
-        tr.appendChild(tdR);
-        tr.appendChild(tdS);
-        tr.appendChild(tdC);
-        tr.addEventListener("click", function () {
+        btn.appendChild(spRange);
+        btn.appendChild(spLetter);
+        btn.appendChild(spStory);
+        btn.appendChild(spCount);
+        btn.addEventListener("click", function () {
           if (cnt === 0) return;
           setGradeFilter(meta.grade);
           var arch = document.getElementById("archive");
           if (arch) arch.scrollIntoView({ behavior: "smooth" });
         });
-        owlTbody.appendChild(tr);
+        owlWf.appendChild(btn);
       });
     }
+
+    var pendingBtn = document.getElementById("owl-pending-btn");
+    if (pendingBtn) {
+      var pCnt = gradeCounts.Pending || 0;
+      pendingBtn.textContent = pCnt + " projects pending O.W.L. assessment";
+      pendingBtn.addEventListener("click", function () {
+        if (pCnt === 0) return;
+        setGradeFilter("Pending");
+        var arch = document.getElementById("archive");
+        if (arch) arch.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+    if (typeof window.JUSTSOMEPAPER_REFRESH_REVEAL === "function") window.JUSTSOMEPAPER_REFRESH_REVEAL();
 
     var zTbody = document.getElementById("zenodo-tbody");
     if (zTbody && zenodoList.length) {

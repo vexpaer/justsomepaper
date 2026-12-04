@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="tokens.css?v=8">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="tokens.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script>(function(){try{var t=localStorage.getItem("justsomepaper-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
@@ -61,34 +61,26 @@
       <div class="container">
         <div class="section-head reveal">
           <h2 class="section-title">O.W.L. research rating.</h2>
-          <p class="section-note">Every project is graded on an absolute 100-point scale across six dimensions — no percentile quotas, no curve. Select a grade row to filter the archive.</p>
+          <p class="section-note">Absolute 100-point scale across six dimensions — no curve, no percentile quotas. Select any tier to filter the archive.</p>
         </div>
 
-        <div class="owl-layout">
-          <div class="table-wrap">
-            <table class="specimen-table owl-table">
-              <thead>
-                <tr>
-                  <th scope="col">Grade</th>
-                  <th scope="col">Score</th>
-                  <th scope="col">The story behind the magic</th>
-                  <th scope="col">Projects</th>
-                </tr>
-              </thead>
-              <tbody id="owl-tbody"></tbody>
-            </table>
-          </div>
+        <div id="owl-waterfall" class="owl-waterfall" role="list" aria-label="O.W.L. grade scale"></div>
 
-          <div class="owl-rubric reveal">
-            <h3>Scoring rubric (100 points)</h3>
-            <dl class="rubric-list">
-              <div class="rubric-row"><dt>Mathematical difficulty</dt><dd class="mono">25</dd></div>
-              <div class="rubric-row"><dt>Originality</dt><dd class="mono">25</dd></div>
-              <div class="rubric-row"><dt>Problem importance</dt><dd class="mono">20</dd></div>
-              <div class="rubric-row"><dt>Theoretical reach</dt><dd class="mono">15</dd></div>
-              <div class="rubric-row"><dt>History and attention</dt><dd class="mono">10</dd></div>
-              <div class="rubric-row"><dt>Methodological innovation</dt><dd class="mono">5</dd></div>
-            </dl>
+        <div class="owl-ruler-block reveal">
+          <div class="owl-ruler-head">
+            <span class="filter-label">100-point rubric</span>
+            <span class="mono">6 weighted dimensions</span>
+          </div>
+          <div class="owl-ruler" role="list" aria-label="100-point scoring weights">
+            <div class="ruler-seg" role="listitem"><span class="ruler-num">25</span><span class="ruler-name">Difficulty</span></div>
+            <div class="ruler-seg" role="listitem"><span class="ruler-num">25</span><span class="ruler-name">Originality</span></div>
+            <div class="ruler-seg" role="listitem"><span class="ruler-num">20</span><span class="ruler-name">Importance</span></div>
+            <div class="ruler-seg" role="listitem"><span class="ruler-num">15</span><span class="ruler-name">Reach</span></div>
+            <div class="ruler-seg" role="listitem"><span class="ruler-num">10</span><span class="ruler-name">History</span></div>
+            <div class="ruler-seg" role="listitem"><span class="ruler-num">5</span><span class="ruler-name">Method</span></div>
+          </div>
+          <div class="owl-footbar">
+            <button id="owl-pending-btn" type="button" class="owl-pending-link">Pending assessment</button>
             <div class="plate-links">
               <a href="https://github.com/vexpaer/justsomepaper/blob/main/RATING_POLICY.md" target="_blank" rel="noopener noreferrer">Scoring policy</a>
               <a href="https://github.com/vexpaer/justsomepaper/blob/main/ratings.json" target="_blank" rel="noopener noreferrer">ratings.json</a>
@@ -313,6 +305,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="reveal.js?v=6" defer></script>
-  <script src="app.js?v=8" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

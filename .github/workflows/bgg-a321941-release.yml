@@ -1,0 +1,53 @@
+name: Publish BGG A321941 companion release
+
+on:
+  workflow_run:
+    workflows: ["BGG A321941 Lean CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bgg-a321941-companion-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Download Lean axiom audit
+        uses: actions/download-artifact@v4
+        with:
+          name: bgg-a321941-lean-axioms
+          path: ${{ runner.temp }}/bgg-a321941-audit
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Publish versioned release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: bgg-a321941-ermakov-companion-v1.0.0
+          target_commitish: ${{ github.event.workflow_run.head_sha }}
+          name: BGG A321941 Casoratian Companion v1.0.0
+          fail_on_unmatched_files: true
+          body: |
+            Provisional first mathematical result: integrality, evenness and the mod-32 relation for the companion coefficients q_k of the backward-shift discrete Ermakov–Pinney series.
+
+            Priority correction: BGG Conjecture 10 integrality and the parity of r_k were already proved in the public ProveIt report dated 2026-10-01 (placed 2026-10-02). This release does not claim first proof of those original statements.
+
+            The Lean CI clean-builds Lean 4.36.0, audits the main theorem axioms, and runs the independent Python verifier. See PRIORITY.md and CORRECTIONS.md.
+          files: |
+            papers/bgg-a321941-ermakov-companion/paper/manuscript.pdf
+            papers/bgg-a321941-ermakov-companion/paper/manuscript.tex
+            papers/bgg-a321941-ermakov-companion/lean/source-package.zip
+            papers/bgg-a321941-ermakov-companion/verify.py
+            ${{ runner.temp }}/bgg-a321941-audit/lean-axioms.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

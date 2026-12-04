@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**107 research paper directories · 21 independent formalizations · 128 indexed projects**
+**108 research paper directories · 21 independent formalizations · 129 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 79 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 80 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 28 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 4 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 3 |
@@ -111,7 +111,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [Blecher–Knopfmacher — reservoir bijections](papers/blecher-knopfmacher-reservoirs-bijections/) | Provisional first explicit bijections resolving both DML open questions: Quicksort comparisons ↔ reservoirs, and modified-permutation water cells × {L,R} ↔ wet columns; refined span/position and height/column laws | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/blecher-knopfmacher-reservoirs-bijections-v1.0.0) | [![Blecher–Knopfmacher](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/blecher-knopfmacher-reservoirs-bijections-lean.yml?branch=main&label=Reservoirs)](https://github.com/vexpaer/justsomepaper/actions/workflows/blecher-knopfmacher-reservoirs-bijections-lean.yml) | 🐈 **P** |
 
-### OEIS and sequence identities (9)
+### OEIS and sequence identities (10)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -124,6 +124,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [A395454 / A395452](papers/oeis-a395454/) | Alexandersson's differential recurrence and a unified parameterized extension for transformed second-order Eulerian polynomials | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a395454-v1.0.0) | [![A395454/A395452](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/oeis-a395454-lean.yml?branch=main&label=A395454%2FA395452)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a395454-lean.yml) | 🐇 **D** |
 | [A395523](papers/oeis-a395523/) | Exact eventual period `a(d·5^e) = 4·5^(e−1)` for divisors `d` of 24 and `e ≥ 1`, on natural and bilateral integer domains | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a395523-v1.0.0) | [![A395523](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/oeis-a395523-lean.yml?branch=main&label=A395523)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a395523-lean.yml) | 🐈 **P** |
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐇 **D** |
+| [A321941 — Casoratian companion integrality](papers/bgg-a321941-ermakov-companion/) | New companion-series coefficient integrality, evenness and mod-32 congruence; the original BGG Conjecture 10 proof and parity are credited to prior work | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bgg-a321941-ermakov-companion-v1.0.0) | [![A321941](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bgg-a321941-lean.yml?branch=main&label=A321941)](https://github.com/vexpaer/justsomepaper/actions/workflows/bgg-a321941-lean.yml) | 🐈 **P** |
 
 ### Number theory (5)
 

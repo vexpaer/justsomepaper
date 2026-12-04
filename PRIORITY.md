@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Mozafari-Nia–Iradmusa Conjecture 4.4 — fractional-power incidence coloring](papers/mozafari-nia-iradmusa-conjecture-4-4/PRIORITY.md): provisional first proof and provisional first Lean formalization for $m\geq2$; the 2023 source explicitly leaves Conjecture 4.4 open.
+
 - [MO439179 generalized Hausdorff dimension](papers/mo439179-generalized-hausdorff-dimension/PRIORITY.md): provisional first exact identification and Lean formalization; classical local dimension credited to prior work.
 
 - [Susanto et al. (2022) distance irregular trees](papers/susanto-distance-irregular-trees/PRIORITY.md): provisional first mathematical disproof and first Lean formalization of Conjectures 3.1–3.3, including two infinite linear-gap families.

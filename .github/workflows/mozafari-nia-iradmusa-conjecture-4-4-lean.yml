@@ -1,0 +1,103 @@
+name: Mozafari-Nia–Iradmusa Conjecture 4.4 — Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mozafari-nia-iradmusa-conjecture-4-4/**'
+      - '.github/workflows/mozafari-nia-iradmusa-conjecture-4-4-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mozafari-nia-iradmusa-conjecture-4-4/**'
+      - '.github/workflows/mozafari-nia-iradmusa-conjecture-4-4-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the supplied Lean project
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fractional-power-incidence"
+          unzip -q papers/mozafari-nia-iradmusa-conjecture-4-4/proof-bundle.zip -d "$RUNNER_TEMP/fractional-power-incidence"
+          test -s "$RUNNER_TEMP/fractional-power-incidence/FractionalPowerIncidence_Lean4_v4.36.0/lakefile.toml"
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean and audit theorem axioms
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/fractional-power-incidence/FractionalPowerIncidence_Lean4_v4.36.0"
+          lean --version
+          lake build
+          lake env lean FractionalPowerIncidence/Verification.lean | tee "$RUNNER_TEMP/lean-axioms.txt"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/lean-axioms.txt"; then
+            echo "Lean output contains sorryAx."
+            exit 1
+          fi
+          if grep -REn '^[[:space:]]*(axiom|opaque)[[:space:]]' . --include='*.lean'; then
+            echo "Custom axiom or opaque declaration found."
+            exit 1
+          fi
+          if grep -REn '\b(sorry|admit)\b' . --include='*.lean'; then
+            echo "Unfinished Lean proof found."
+            exit 1
+          fi
+      - name: Run independent Python verification
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/fractional-power-incidence/FractionalPowerIncidence_Lean4_v4.36.0"
+          python3 verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mozafari-nia-iradmusa-lean-axioms
+          path: ${{ runner.temp }}/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: mozafari-nia-iradmusa-lean-axioms
+          path: ${{ runner.temp }}/lean-audit
+      - name: Publish versioned release after successful CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mozafari-nia-iradmusa-conjecture-4-4-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          test -s "$RUNNER_TEMP/lean-audit/lean-axioms.txt"
+          mkdir -p "$RUNNER_TEMP/release"
+          unzip -q papers/mozafari-nia-iradmusa-conjecture-4-4/proof-bundle.zip -d "$RUNNER_TEMP/release"
+          project="$RUNNER_TEMP/release/FractionalPowerIncidence_Lean4_v4.36.0"
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          This release proves Mozafari-Nia–Iradmusa (2023) Conjecture 4.4 for all finite simple graphs with maximum degree at least 3 and every m >= 2:
+          chi_i(G^(m/(2m))) = chi_{i,2}(G^(m/(2m))) = m Delta(G) + 1.
+          The construction gives an explicit (m Delta + 1, 2)-incidence coloring. The m=1 case is prior work from Theorem 1.5 of the 2023 paper.
+          NOTES
+          printf '\nCI run: https://github.com/%s/actions/runs/%s\nSource commit: %s\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" >> "$RUNNER_TEMP/release-notes.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Mozafari-Nia–Iradmusa Conjecture 4.4 — v1.0.0" --notes-file "$RUNNER_TEMP/release-notes.md" --latest=false \
+            papers/mozafari-nia-iradmusa-conjecture-4-4/manuscript.pdf \
+            "$project/manuscript.tex" \
+            papers/mozafari-nia-iradmusa-conjecture-4-4/proof-bundle.zip \
+            "$RUNNER_TEMP/lean-audit/lean-axioms.txt"
+          gh release view "$tag" --json isDraft,assets,url | jq -e '.isDraft == false and ([.assets[] | select(.size > 0)] | length == 4)'

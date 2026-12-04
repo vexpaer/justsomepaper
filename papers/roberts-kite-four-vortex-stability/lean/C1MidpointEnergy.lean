@@ -16,7 +16,7 @@ noncomputable section
 abbrev C1ScalarOrder (f : C1Phase → ℝ) (n : ℕ) : Prop :=
   f =O[𝓝 0] fun x => ‖x‖^n
 
-private theorem eval_euler {P : C1Poly} {d : ℕ} (h : P.IsHomogeneous (d+1)) (z : C1Phase) :
+theorem c1_eval_euler {P : C1Poly} {d : ℕ} (h : P.IsHomogeneous (d+1)) (z : C1Phase) :
     eval z P = ((d+1:ℕ) : ℝ)⁻¹ * ∑ i, z i * eval z (pderiv i P) := by
   have e := congrArg (eval z) h.sum_X_mul_pderiv
   simp only [map_sum,map_mul,eval_X,nsmul_eq_mul,map_natCast] at e
@@ -24,65 +24,77 @@ private theorem eval_euler {P : C1Poly} {d : ℕ} (h : P.IsHomogeneous (d+1)) (z
 
 /-- An exact homogeneous polynomial retains its asymptotic degree on
 arbitrary curves or perturbations bounded to first order. -/
-theorem c1_eval_homogeneous_order {P : C1Poly} {d : ℕ} (h : P.IsHomogeneous d)
-    {f : C1Phase → C1Phase} (hf : C1Order f 1) :
-    C1ScalarOrder (fun x => eval (f x) P) d := by
+theorem c1_eval_homogeneous_order_of_order {P : C1Poly} {d p : ℕ} (h : P.IsHomogeneous d)
+    {f : C1Phase → C1Phase} (hf : C1Order f p) :
+    C1ScalarOrder (fun x => eval (f x) P) (d*p) := by
   induction d generalizing P with
   | zero =>
-    simp_rw [c1_degree_zero_eval h]
+    simp_rw [c1_degree_zero_eval h,zero_mul]
     exact isBigO_const_const _ (one_ne_zero : (1:ℝ) ≠ 0) _
   | succ d ih =>
-    simp_rw [eval_euler h]
+    simp_rw [c1_eval_euler h]
     apply IsBigO.const_mul_left
     apply IsBigO.fun_sum
     intro i _
     have hp : (pderiv i P).IsHomogeneous d := h.pderiv
     exact ((c1_coord_order hf i).mul (ih hp)).congr' EventuallyEq.rfl
       (Eventually.of_forall fun x => by
-        change ‖x‖ ^ 1 * ‖x‖ ^ d = ‖x‖ ^ (d+1)
-        rw [← pow_add,Nat.add_comm 1 d])
+        change ‖x‖ ^ p * ‖x‖ ^ (d*p) = ‖x‖ ^ ((d+1)*p)
+        rw [← pow_add, Nat.add_mul, one_mul, Nat.add_comm p (d*p)])
 
-private theorem eval_diff_euler {P : C1Poly} {d : ℕ} (h : P.IsHomogeneous (d+1))
+theorem c1_eval_homogeneous_order {P : C1Poly} {d : ℕ} (h : P.IsHomogeneous d)
+    {f : C1Phase → C1Phase} (hf : C1Order f 1) :
+    C1ScalarOrder (fun x => eval (f x) P) d := by
+  simpa only [mul_one] using c1_eval_homogeneous_order_of_order h hf
+
+theorem c1_eval_diff_euler {P : C1Poly} {d : ℕ} (h : P.IsHomogeneous (d+1))
     (u v : C1Phase) :
     eval u P - eval v P = ((d+1:ℕ) : ℝ)⁻¹ *
       (∑ i, (u i-v i) * eval v (pderiv i P) +
         ∑ i, u i * (eval u (pderiv i P) - eval v (pderiv i P))) := by
-  rw [eval_euler h u,eval_euler h v,← mul_sub,← sum_sub_distrib,← sum_add_distrib]
+  rw [c1_eval_euler h u,c1_eval_euler h v,← mul_sub,← sum_sub_distrib,← sum_add_distrib]
   congr 1
   refine sum_congr rfl fun i _ => ?_
   ring
 
 /-- Replacing a first-order argument by one that differs to order q changes
 a positive-degree homogeneous polynomial only at order d+q−1. -/
-theorem c1_eval_homogeneous_difference {P : C1Poly} {d q : ℕ}
+theorem c1_eval_homogeneous_difference_of_order {P : C1Poly} {d p q : ℕ}
     (h : P.IsHomogeneous (d+1)) {f g : C1Phase → C1Phase}
-    (hf : C1Order f 1) (hg : C1Order g 1)
+    (hf : C1Order f p) (hg : C1Order g p)
     (hfg : C1Order (fun x => f x-g x) q) :
-    C1ScalarOrder (fun x => eval (f x) P-eval (g x) P) (d+q) := by
+    C1ScalarOrder (fun x => eval (f x) P-eval (g x) P) (d*p+q) := by
   induction d generalizing P with
   | zero =>
-    simp_rw [eval_diff_euler h]
+    simp_rw [c1_eval_diff_euler h]
     apply IsBigO.const_mul_left
     refine (IsBigO.fun_sum fun i _ => ?_).add ?_
     · have hp : (pderiv i P).IsHomogeneous 0 := h.pderiv
-      simp_rw [c1_degree_zero_eval hp, Nat.zero_add]
+      simp_rw [c1_degree_zero_eval hp, zero_mul,Nat.zero_add]
       simpa only [Pi.sub_apply,mul_comm _ ((pderiv i P).coeff 0)] using
         (c1_coord_order hfg i).const_mul_left ((pderiv i P).coeff 0)
     · simp_rw [fun i => c1_degree_zero_eval (h.pderiv (i := i)),sub_self,mul_zero,sum_const_zero]
       exact isBigO_zero _ _
   | succ d ih =>
-    simp_rw [eval_diff_euler h]
+    simp_rw [c1_eval_diff_euler h]
     apply IsBigO.const_mul_left
     refine (IsBigO.fun_sum fun i _ => ?_).add (IsBigO.fun_sum fun i _ => ?_)
     · have hp : (pderiv i P).IsHomogeneous (d+1) := h.pderiv
-      have h₂ := c1_eval_homogeneous_order hp hg
-      simpa only [Pi.sub_apply,← pow_add,Nat.add_comm q (d+1)] using (c1_coord_order hfg i).mul h₂
+      have h₂ := c1_eval_homogeneous_order_of_order hp hg
+      simpa only [Pi.sub_apply,← pow_add,Nat.add_comm q ((d+1)*p)] using (c1_coord_order hfg i).mul h₂
     · have hp : (pderiv i P).IsHomogeneous (d+1) := h.pderiv
       have h₂ := ih hp
       exact ((c1_coord_order hf i).mul h₂).congr' EventuallyEq.rfl
         (Eventually.of_forall fun x => by
-          change ‖x‖ ^ 1 * ‖x‖ ^ (d+q) = ‖x‖ ^ (d+1+q)
-          rw [← pow_add,show 1+(d+q) = d+1+q by omega])
+          change ‖x‖ ^ p * ‖x‖ ^ (d*p+q) = ‖x‖ ^ ((d+1)*p+q)
+          rw [← pow_add, Nat.add_mul, one_mul]; congr 1; omega)
+
+theorem c1_eval_homogeneous_difference {P : C1Poly} {d q : ℕ}
+    (h : P.IsHomogeneous (d+1)) {f g : C1Phase → C1Phase}
+    (hf : C1Order f 1) (hg : C1Order g 1)
+    (hfg : C1Order (fun x => f x-g x) q) :
+    C1ScalarOrder (fun x => eval (f x) P-eval (g x) P) (d+q) := by
+  simpa only [mul_one] using c1_eval_homogeneous_difference_of_order h hf hg hfg
 
 /-- Actual rotating equilibrium, hence no linear term in any direction. -/
 theorem c1_energy_linear_component_zero {k l : ℝ} (hk : k ∈ c1K) (hl : l ∈ c1L)

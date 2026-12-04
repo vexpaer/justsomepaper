@@ -159,12 +159,12 @@ private theorem polar_order (m : ℝ) (Q : C1Poly) {f g : C1Phase → C1Phase} {
     exact (c1PoissonLinear m).le_opNorm _
   simpa only [c1CubicPolar,c1_poisson_linear_apply,V] using he.trans hp
 
-private theorem field_order {m : ℝ} {Q : C1Poly} (hQ : Q.IsHomogeneous 3)
+theorem c1_cubic_field_order {m : ℝ} {Q : C1Poly} (hQ : Q.IsHomogeneous 3)
     {f : C1Phase → C1Phase} {n : ℕ} (h : C1Order f n) :
     C1Order (fun x => c1PolynomialField m Q (f x)) (n+n) := by
   simpa only [c1_cubic_field_polar hQ] using polar_order m Q h h
 
-private theorem derivative_order {m : ℝ} {Q : C1Poly} (hQ : Q.IsHomogeneous 3)
+theorem c1_cubic_derivative_order {m : ℝ} {Q : C1Poly} (hQ : Q.IsHomogeneous 3)
     {f g : C1Phase → C1Phase} {a b : ℕ} (hf : C1Order f a) (hg : C1Order g b) :
     C1Order (fun x => fderiv ℝ (c1PolynomialField m Q) (f x) (g x)) (a+b) := by
   have h₁ := polar_order m Q hf hg
@@ -196,11 +196,11 @@ theorem c1_midpoint_uniform_third_order {m : ℝ} {Q : C1Poly} (hQ : Q.IsHomogen
     exact h.trans hx
   have hM : C1Order M 1 := (hx.add hp).const_smul_left (1/2 : ℝ)
   have hd : C1Order δ 2 := by
-    have h := (field_order (m := m) hQ hM).const_smul_left (1/2:ℝ)
+    have h := (c1_cubic_field_order (m := m) hQ hM).const_smul_left (1/2:ℝ)
     refine h.congr' (hmid.mono fun x hh => ?_) EventuallyEq.rfl
     exact congrArg ((1/2 : ℝ) • ·) hh.symm
-  have hδδ : C1Order (fun x => X (δ x)) 4 := field_order hQ hd
-  have hDδ : C1Order (fun x => fderiv ℝ X x (δ x)) 3 := derivative_order hQ hx hd
+  have hδδ : C1Order (fun x => X (δ x)) 4 := c1_cubic_field_order hQ hd
+  have hDδ : C1Order (fun x => fderiv ℝ X x (δ x)) 3 := c1_cubic_derivative_order hQ hx hd
   have hErr : C1Order (fun x => δ x - (1/2:ℝ) • X x) 3 := by
     have h := (hDδ.add (order_weaken (by decide : 3 ≤ 4) hδδ)).const_smul_left (1/2:ℝ)
     refine h.congr' (hmid.mono fun x hh => ?_) EventuallyEq.rfl
@@ -215,7 +215,7 @@ theorem c1_midpoint_uniform_third_order {m : ℝ} {Q : C1Poly} (hQ : Q.IsHomogen
         ring
       _ = _ := by rw [← zd]
   have hc : C1Order (fun x => fderiv ℝ X x (δ x - (1/2:ℝ) • X x)) 4 :=
-    derivative_order hQ hx hErr
+    c1_cubic_derivative_order hQ hx hErr
   refine (hc.add hδδ).congr' (hmid.mono fun x hh => ?_) EventuallyEq.rfl
   change Φ x - x = X (M x) at hh
   rw [eM,show X (x+δ x) = X x+fderiv ℝ X x (δ x)+X (δ x) from c1_cubic_field_add hQ x (δ x)] at hh

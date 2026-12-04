@@ -1,3 +1,4 @@
+import C1MidpointQuartic
 import C1MidpointEnergy
 import C1Midpoint
 import C1UniformEnergyJet
@@ -346,3 +347,21 @@ import C1Global
 #print axioms KiteDynamics.c1_energy_linear_component_zero
 #print axioms KiteDynamics.c1_energy_jet_replacement
 #print axioms KiteDynamics.c1_midpoint_energy_on_window
+
+#print axioms KiteDynamics.c1_cubic_field_order
+#print axioms KiteDynamics.c1_cubic_derivative_order
+#print axioms KiteDynamics.c1_eval_euler
+#print axioms KiteDynamics.c1_eval_diff_euler
+#print axioms KiteDynamics.c1_eval_homogeneous_order_of_order
+#print axioms KiteDynamics.c1_eval_homogeneous_difference_of_order
+#print axioms KiteDynamics.c1_eval_fderiv_apply
+#print axioms KiteDynamics.c1_eval_fderiv_euler
+#print axioms KiteDynamics.c1_eval_remainder_euler
+#print axioms KiteDynamics.c1_linear_eval_remainder_zero
+#print axioms KiteDynamics.c1_quadratic_eval_remainder
+#print axioms KiteDynamics.c1_eval_fderiv_order
+#print axioms KiteDynamics.c1_cubic_eval_remainder_order
+#print axioms KiteDynamics.c1_linear_eval_fderiv
+#print axioms KiteDynamics.c1_quadratic_double_bracket_eval
+#print axioms KiteDynamics.c1_midpoint_cubic_pullback
+#print axioms KiteDynamics.c1_midpoint_quartic_on_window

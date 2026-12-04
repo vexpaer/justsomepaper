@@ -1,5 +1,5 @@
 name = "KiteDynamics"
-defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative", "VortexGauge", "VortexFrame", "C1GaugeMatrix", "C1PhysicalSpectrum", "C1PhysicalHopf", "C1GlobalCore", "C1CoveredParts", "C1Global", "C1Reciprocal", "C1ReciprocalMatrix", "C1ReciprocalSigns", "C1QuarticInstability", "C1ReciprocalParts", "C1FarInstability", "VortexTransport", "C1Trajectory", "C1SectionGeometry", "FlowLinearApprox", "C1LocalFlow", "C1ConeEscape", "C1UniformLift", "C1FiniteLift", "C1ComplexBlocks", "C1MixedBlocks", "C1RealBlocks", "C1IteratedEscape", "C1ReciprocalOrbital", "C1NilpotentBounds", "C1RepeatedBlocks", "C1ZeroDetBlocks", "VortexScaling", "VortexHamiltonian", "C1EnergyAnalytic", "C1QuarticJet", "C1MultivariateJet", "C1Poisson", "C1Homological", "C1CubicMatrix", "C1CubicDet", "C1CubicWindow", "C1PoissonBracket", "C1QuarticNormalForm", "C1UniformEnergyJet", "C1Midpoint", "C1MidpointJet", "C1MidpointEnergy"]
+defaultTargets = ["KiteDynamics", "C1Curve", "C1Intervals", "C1Spectrum", "C1Secant", "VortexDerivative", "VortexGauge", "VortexFrame", "C1GaugeMatrix", "C1PhysicalSpectrum", "C1PhysicalHopf", "C1GlobalCore", "C1CoveredParts", "C1Global", "C1Reciprocal", "C1ReciprocalMatrix", "C1ReciprocalSigns", "C1QuarticInstability", "C1ReciprocalParts", "C1FarInstability", "VortexTransport", "C1Trajectory", "C1SectionGeometry", "FlowLinearApprox", "C1LocalFlow", "C1ConeEscape", "C1UniformLift", "C1FiniteLift", "C1ComplexBlocks", "C1MixedBlocks", "C1RealBlocks", "C1IteratedEscape", "C1ReciprocalOrbital", "C1NilpotentBounds", "C1RepeatedBlocks", "C1ZeroDetBlocks", "VortexScaling", "VortexHamiltonian", "C1EnergyAnalytic", "C1QuarticJet", "C1MultivariateJet", "C1Poisson", "C1Homological", "C1CubicMatrix", "C1CubicDet", "C1CubicWindow", "C1PoissonBracket", "C1QuarticNormalForm", "C1UniformEnergyJet", "C1Midpoint", "C1MidpointJet", "C1MidpointEnergy", "C1MidpointQuartic"]
 
 [[lean_lib]]
 name = "KiteDynamics"
@@ -161,3 +161,6 @@ name = "C1MidpointJet"
 
 [[lean_lib]]
 name = "C1MidpointEnergy"
+
+[[lean_lib]]
+name = "C1MidpointQuartic"

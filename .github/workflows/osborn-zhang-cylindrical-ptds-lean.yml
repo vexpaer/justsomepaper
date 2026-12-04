@@ -76,7 +76,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: osborn-zhang-lean-axioms
-          path: $RUNNER_TEMP/lean-audit
+          path: ${{ runner.temp }}/lean-audit
       - name: Publish versioned release after successful CI
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,3 +1,4 @@
+import C1HopfInvariantSpan
 import C1HopfAnalyticNormalForm
 import C1HopfEnergyBarrier
 import C1HopfInvariantAlgebra
@@ -525,3 +526,6 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_truncated_reduced_coercive
 #print axioms KiteDynamics.c1_canonical_energy_constant_segment
 #print axioms KiteDynamics.c1_canonical_stable_of_level_barriers
+
+#print axioms KiteDynamics.c1_hopf_real_quartic_invariant_span
+#print axioms KiteDynamics.c1_hopf_resonant_standard_quartic

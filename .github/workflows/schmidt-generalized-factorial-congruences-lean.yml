@@ -68,7 +68,7 @@ jobs:
           dir='papers/schmidt-generalized-factorial-congruences'
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$dir/paper/manuscript.pdf" "$dir/paper/manuscript.tex" "$dir/lean/schmidt_generalized_factorial_lean4.zip" "$dir/code/verify.py" --clobber
-            gh release edit "$tag" --draft=false --latest=false
+            gh release edit "$tag" --notes-file "$dir/README.md" --draft=false --latest=false
           else
             gh release create "$tag" "$dir/paper/manuscript.pdf" "$dir/paper/manuscript.tex" "$dir/lean/schmidt_generalized_factorial_lean4.zip" "$dir/code/verify.py" --target "${{ github.sha }}" --title "Strengthened Congruences for Schmidt's Generalized Factorials v1.0.0" --notes-file "$dir/README.md" --latest=false
           fi

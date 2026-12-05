@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref,microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Exact Extremal Orders of Three-Quarters Circulant Digraphs:\\
+A Complete Resolution of Conjecture 2.3 and the Sector Part of Conjecture 2.4}}
+\author{Formal Verification Research Note}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely resolve Conjecture~2.3 of C.~Dalf\'o, M.~A.~Fiol, and M.~A.~Reyes (\emph{Utilitas Mathematica} \textbf{128} (2026), 185--200; \texttt{DOI:~10.61091/um128-09}; \texttt{arXiv:2609.33718}) and prove the lattice and sector-distance assertions of Conjecture~2.4. We determine the exact maximum attainable order for \emph{every} diameter $k \ge 1$ (both even and odd). The literal degree-two graph assertion in Conjecture~2.4 has a boundary exception at $k=1$: its prescribed steps coincide modulo $3$, so the simple digraph has outdegree one.
+
+First, we establish a unified two-parameter covering theorem: for every integer $k \ge 1$ and every $1 \le u \le k+1$, setting $w = k+2-u$, $d = k+2u$, and $N = wd - u$, the three-sector map associated with steps $a=1$ and $b=-d$ covers every residue within radius $k$ via an explicit three-branch division-with-remainder witness. Specializing to $u = 2$ proves the lattice and sector-distance part of Conjecture~2.4 ($N = k^2 + 4k - 2$, $a=1$, $b=-k-4$, exact sector diameter $k$ for all $k \ge 1; for $k\ge2$ the two steps are distinct and define a degree-two digraph, whereas at $k=1$ they coincide modulo $3$$). Specializing to $u = \lfloor k/4 \rfloor + 1$ yields the conjectured even-diameter family of Conjecture~2.3 ($N(k) = \frac{9}{8}k^2 + \frac{22}{8}k + 1$) together with a matching optimal odd-diameter family achieving
+\[
+N_{\max}(k) \;=\; \left\lfloor \frac{9k^2 + 22k + 11}{8} \right\rfloor
+\]
+for every $k \ge 1$. Second, using an elementary modular fiber-counting and single-line collapse argument on the kernel lattice of $TQ(N,a,b)$, we prove the matching universal upper bound $N \le N_{\max}(k)$ for every strongly connected three-quarters circulant digraph of diameter at most $k$. This settles the optimality clause of Conjecture~2.3 and solves the extremal order/diameter problem for all $k \ge 1$. Every theorem is completely machine-checked in pure Lean~4.36.0 (zero Mathlib, zero \texttt{sorry}, core axioms only) and cross-checked by an independent Python~3 verifier.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In~\cite{DFR2026}, C.~Dalf\'o, M.~A.~Fiol, and M.~A.~Reyes introduced \emph{three-quarters circulant digraphs} $TQ(N,a,b)$ on the cyclic group $\mathbb{Z}_N$ with generating steps $a, b \in \mathbb{Z}$ satisfying the strong connectivity condition $\gcd(N,a,b) = 1$. For $x, y \in \mathbb{Z}_N$, the sector-constrained distance $d_{TQ}(x,y)$ is the minimum integer $\ell \ge 0$ such that $y - x$ can be written modulo $N$ in one of the three admissible sectors
+\begin{equation}\label{eq:sectors}
+y - x \equiv ma + nb, \qquad y - x \equiv -ma + nb, \qquad\text{or}\qquad y - x \equiv ma - nb \pmod{N},
+\end{equation}
+for integers $m, n \ge 0$ with $m + n = \ell$. Equivalently, letting
+\[
+B_k \;:=\; \bigl\{(x, y) \in \mathbb{Z}^2 : |x| + |y| \le k \;\text{ and }\; \neg(x < 0 \land y < 0)\bigr\}
+\]
+denote the three-quarters $L^1$-ball of radius $k$, the diameter $k(TQ(N,a,b)) = \max_{z \in \mathbb{Z}_N} d_{TQ}(0,z)$ satisfies $k(TQ(N,a,b)) \le k$ if and only if the homomorphism $\phi(x,y) = xa + yb \pmod{N}$ maps $B_k$ surjectively onto $\mathbb{Z}_N$.
+
+While $|B_k| = \frac{3}{2}k^2 + \frac{5}{2}k + 1$ gives a Moore-type upper bound, $B_k$ fails to tessellate $\mathbb{Z}^2$ periodically for $k > 1$. Using $W$-shaped tiles, Dalf\'o, Fiol, and Reyes constructed infinite families of order $k^2 + \frac{5}{2}k + 1$ (even $k$) and $k^2 + \frac{3}{2}k + \frac{1}{2}$ (odd $k$), and formulated two open conjectures based on exhaustive computations for $N \le 208$ and even $k \le 30$:
+
+\begin{itemize}
+\item \textbf{Conjecture~2.3 (\cite[pp.~193--194]{DFR2026}).} For every even diameter $k$, there exists a three-quarters circulant digraph $TQ(N,a,b)$ with $N(k) = \frac{9}{8}k^2 + \frac{22}{8}k + 1$: specifically, for $k = 4s$ ($s \ge 1$), $N(k) = 18s^2 + 11s + 1$, $a=1$, $b = 18s^2 + 5s - 1$; and for $k = 4s+2$ ($s \ge 0$), $N(k) = 18s^2 + 29s + 11$, $a=1$, $b = 18s^2 + 23s + 7$. Moreover, these orders $N(k)$ are optimal among all three-quarters circulant digraphs of diameter $k$.
+\item \textbf{Conjecture~2.4 (\cite[p.~194]{DFR2026}).} For every integer $k \ge 1$, the lattice generated by $(k+2, -k+1)$ and $(2, k)$ corresponds to a tile of a three-quarters digraph of diameter $k$, yielding $TQ(N,a,b)$ with diameter $k$, $N = k^2 + 4k - 2$, $a=1$, and $b = -k - 4$.
+\end{itemize}
+
+In this note we prove Conjecture~2.3 in full and extend the exact extremal determination to all odd diameters. For Conjecture~2.4 we prove its lattice and sector-distance assertions, while recording the degree-two exception at $k=1$. Define
+\begin{equation}\label{eq:Nmax}
+N_{\max}(k) \;:=\; \left\lfloor \frac{9k^2 + 22k + 11}{8} \right\rfloor \;=\;
+\begin{cases}
+18s^2 + 11s + 1, & k = 4s \;\;(s \ge 1), \\
+18s^2 + 20s + 5, & k = 4s + 1 \;\;(s \ge 0), \\
+18s^2 + 29s + 11, & k = 4s + 2 \;\;(s \ge 0), \\
+18s^2 + 38s + 19, & k = 4s + 3 \;\;(s \ge 0).
+\end{cases}
+\end{equation}
+
+\begin{theorem}[Universal Parametric Covering Family]\label{thm:parametric}
+For every integer $k \ge 1$ and every integer $u$ with $1 \le u \le k+1$, set
+\[
+w := k + 2 - u, \qquad d := k + 2u, \qquad N := wd - u = -2u^2 + (k+3)u + k(k+2), \qquad a := 1, \qquad b := N - d.
+\]
+Then $\gcd(N,a,b) = 1$ and the homomorphism $\phi(x,y)=xa+yb \pmod N$ maps $B_k$ surjectively onto $\mathbb Z_N$. Whenever the residues of $a$ and $b$ are distinct, this is the diameter-at-most-$k$ assertion for the associated degree-two digraph.
+\end{theorem}
+
+\begin{theorem}[Universal Optimality Upper Bound]\label{thm:optimality}
+For every integer $k \ge 1$ and every strongly connected three-quarters circulant digraph $TQ(N,a,b)$ ($N \ge 1$, $\gcd(N,a,b) = 1$) with $k(TQ(N,a,b)) \le k$, we have
+\[
+N \;\le\; N_{\max}(k).
+\]
+\end{theorem}
+
+\begin{corollary}[Conjecture 2.3 and All-Diameter Extremality; Sector Resolution of Conjecture 2.4]\label{cor:main}
+\begin{enumerate}
+\item \textbf{Exact extremal order for all $k \ge 1$ (and Conjecture~2.3):} Setting $u = \lfloor k/4 \rfloor + 1$ in Theorem~\ref{thm:parametric} yields $N = N_{\max}(k)$, $a = 1$, and $b = N_{\max}(k) - (k + 2\lfloor k/4 \rfloor + 2)$, with \emph{exact} diameter $k(TQ(N_{\max}(k), 1, b)) = k$, and no strongly connected three-quarters circulant digraph of diameter $\le k$ has order exceeding $N_{\max}(k)$. In particular, for $k = 4s$ ($s \ge 1$) we obtain $(N,a,b) = (18s^2+11s+1, 1, 18s^2+5s-1)$ and for $k = 4s+2$ ($s \ge 0$) we obtain $(N,a,b) = (18s^2+29s+11, 1, 18s^2+23s+7)$, proving Conjecture~2.3 in full.
+\item \textbf{Sector/lattice part of Conjecture~2.4:} Setting $u = 2$ in Theorem~\ref{thm:parametric} yields $N = k^2 + 4k - 2$, $a = 1$, $b \equiv -k - 4 \pmod{N}$, exact sector diameter $k$, and the kernel lattice generated by $(k+2,-k+1)$ and $(2,k)$ with determinant $N$. For $k \ge 2$, the two steps are distinct and give a degree-two digraph. At $k=1$, $N=3$ and $-5 \equiv 1 \pmod 3$, so the literal degree-two assertion is false at this boundary.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[The degree-two boundary in Conjecture~2.4]
+At $k=1$ the prescribed parameters are $N=3$, $a=1$, and $b=-5\equiv1\pmod3$. The two generator residues coincide, so the associated simple circulant digraph has only one distinct out-neighbor. Thus the literal degree-two graph assertion is false at $k=1$; the lattice determinant and sector-distance statements remain valid. The all-diameter extremal family instead uses $u=1$ at $k=1$, giving $TQ(5,1,2)$ with distinct steps.
+\end{remark}
+
+The Conjecture~2.4 lattice/sector construction for $k\ge2$ and the $k=1$ boundary were already formalized in \href{https://github.com/the-omega-institute/trureturing/commit/76aed8d3765fe7d337ba8256a950d7a1bd96eac0}{TrureTuring commit 76aed8d (2026-09-29)}. We make no priority claim for that component.
+
+\begin{table}[h]
+\centering
+\caption{Exact extremal orders $N_{\max}(k)$ and optimal parameters $a=1$, $b = N_{\max}(k) - d$ for $1 \le k \le 12$, matching Tables~1 and~3 of~\cite{DFR2026}.}
+\label{tab:values}
+\begin{tabular}{ccccccc|ccccccc}
+\toprule
+$k$ & $u$ & $w$ & $d$ & $N_{\max}(k)$ & $b$ & $k_{\mathrm{exact}}$ &
+$k$ & $u$ & $w$ & $d$ & $N_{\max}(k)$ & $b$ & $k_{\mathrm{exact}}$ \\
+\midrule
+1 & 1 & 2 & 3 & 5 & 2 & 1 & 7 & 2 & 7 & 11 & 75 & 64 & 7 \\
+2 & 1 & 3 & 4 & 11 & 7 & 2 & 8 & 3 & 7 & 14 & 95 & 81 & 8 \\
+3 & 1 & 4 & 5 & 19 & 14 & 3 & 9 & 3 & 8 & 15 & 117 & 102 & 9 \\
+4 & 2 & 4 & 8 & 30 & 22 & 4 & 10 & 3 & 9 & 16 & 141 & 125 & 10 \\
+5 & 2 & 5 & 9 & 43 & 34 & 5 & 11 & 3 & 10 & 17 & 167 & 150 & 11 \\
+6 & 2 & 6 & 10 & 58 & 48 & 6 & 12 & 4 & 10 & 20 & 196 & 176 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:parametric} and the Sector/Lattice Part of Conjecture~2.4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parametric}]
+Since $a = 1$, $\gcd(N, a, b) = 1$ is immediate. Because $b = N - d \equiv -d \pmod{N}$, a residue $r \in \{0, 1, \dots, N-1\}$ is reachable in at most $k$ steps if and only if there exists $(x, y) \in B_k$ such that $x - y d \equiv r \pmod{N}$.
+
+Since $1 \le u \le k+1$, we have $w = k + 2 - u \ge 1$ and $d = k + 2u \ge u + 1$, so $N = wd - u \ge 1$. Given any $r \in \{0, 1, \dots, N-1\}$, divide $r$ by $d$:
+\[
+r = q d + t, \qquad 0 \le t \le d - 1, \qquad 0 \le q \le w - 1,
+\]
+where $q \le w - 1$ follows from $r < N = wd - u < wd$. We exhibit an explicit $(x,y) \in B_k$ in three exhaustive cases:
+\begin{enumerate}
+\item \textbf{Case $q + t \le k$:} Choose $(x, y) = (t, -q)$. Since $t \ge 0$, $q \ge 0$, and $t + q \le k$, we have $(x, y) \in B_k$ and $x - yd = t + qd = r$.
+\item \textbf{Case $q + t \ge k + 1$ and $t + u < d$:} Set $m := d - u - t \ge 1$ and $n := w - 1 - q \ge 0$, and choose $(x, y) = (-m, n)$. Then $x < 0$ and $y \ge 0$, and
+\[
+|x| + |y| = m + n = (d - u) + (w - 1) - (q + t) = (k + u) + (k + 1 - u) - (q + t) = 2k + 1 - (q + t) \le k,
+\]
+so $(x, y) \in B_k$. Moreover, $x - yd = -(d - u - t) - (w - 1 - q)d = (qd + t) - (wd - u) = r - N \equiv r \pmod{N}$.
+\item \textbf{Case $t + u \ge d$:} Set $m := t + u - d \ge 0$ and $n := w - 1 - q \ge 0$, and choose $(x, y) = (m, n)$. Then $x \ge 0$, $y \ge 0$, and since $t \le d - 1$ and $q \ge 0$,
+\[
+|x| + |y| = m + n = (t + u - d) + (w - 1 - q) \le (u - 1) + (w - 1) = u + w - 2 = k,
+\]
+so $(x, y) \in B_k$. Again $x - yd = (t + u - d) - (w - 1 - q)d = (qd + t) - (wd - u) = r - N \equiv r \pmod{N}$.
+\end{enumerate}
+Thus every $z \in \mathbb{Z}_N$ is reachable from $0$ in at most $k$ steps, so $k(TQ(N, 1, N-d)) \le k$.
+\end{proof}
+
+\begin{proof}[Proof of Conjecture~2.4 (Exact Diameter and Lattice Relations)]
+Let $k \ge 1$, $u = 2$, $w = k$, $d = k + 4$, $N = k^2 + 4k - 2 = kd - 2$, $a = 1$, and $b = -d = -k - 4$. By Theorem~\ref{thm:parametric}, $k(TQ(N, 1, -k-4)) \le k$. Directly,
+\[
+(k+2)\cdot 1 + (-k+1)(-k-4) = N, \qquad 2\cdot 1 + k(-k-4) = -N, \qquad \det\!\begin{pmatrix} k+2 & -k+1 \\ 2 & k \end{pmatrix} = N.
+\]
+To prove $k(TQ(N, 1, -k-4)) = k$, it remains to exhibit a vertex not reachable in $\le k-1$ steps. For $k = 1$, $N = 3$ and $1 \notin \{0\} = \phi(B_0)$. For $k \ge 2$, we show $z = d - 1 = k + 3$ is not reachable in $\le k - 1$ steps. Suppose to the contrary that $m, n \ge 0$ with $m + n \le k - 1$ satisfy one of the three congruences~\eqref{eq:sectors} for $z = d - 1$ with $a = 1$, $b = -d$:
+\begin{itemize}
+\item \emph{Sector $(+a, +b)$:} $m - nd - (d - 1) = c N$ for some $c \in \mathbb{Z}$. Since $m \le k - 1 < d - 1$ and $n \ge 0$, we have $c < 0$. On the other hand, $m - nd - (d - 1) \ge -kd + 1 > -2(kd - 2) = -2N$ (as $k \ge 2$), so $c > -2$, forcing $c = -1$. Substituting $N = kd - 2$ gives $m + (k - 1 - n)d = 1$. Since $k - 1 - n \ge 0$ and $d \ge 6 > 1$, we must have $k - 1 - n = 0$ and $m = 1$, contradicting $m + n \le k - 1$.
+\item \emph{Sector $(-a, +b)$:} $-m - nd - (d - 1) = c N$, i.e., $m + (n+1)d - 1 = (-c)N$. Since $m + (n+1)d - 1 \ge d - 1 > 0$ and $m + (n+1)d - 1 \le (k - 1 - n)d + (n + 1)d - 1 = kd - 1 = N + 1 < 2N$, we must have $-c = 1$. Thus $m + (n+1)d - 1 = kd - 2$, giving $m + 1 = (k - 1 - n)d$. Since $m + 1 \ge 1$, we have $k - 1 - n \ge 1$, hence $m \ge d - 1 = k + 3 > k - 1$, a contradiction.
+\item \emph{Sector $(+a, -b)$:} $m + nd - (d - 1) = c N$. Since $0 \le m + nd \le (k-1)d = kd - d < N$, we have $-(d-1) \le m + nd - (d-1) < N$, which forces $c = 0$ (as $N = kd - 2 > d - 1$ for $k \ge 2$). Thus $m + nd = d - 1$. If $n = 0$ then $m = d - 1 > k - 1$; if $n \ge 1$ then $m + nd \ge d > d - 1$, a contradiction in either case.
+\end{itemize}
+Hence $d_{TQ}(0, k+3) = k$ and $k(TQ(k^2+4k-2, 1, -k-4)) = k$ for every $k \ge 1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:optimality} (Universal Optimality)}
+
+Fix $k \ge 1$, $N \ge 1$, and $a, b \in \mathbb{Z}$ with $\gcd(N, a, b) = 1$ such that $k(TQ(N,a,b)) \le k$. Let $\Lambda := \{(x, y) \in \mathbb{Z}^2 : xa + yb \equiv 0 \pmod{N}\}$ be the kernel lattice.
+
+\begin{lemma}[Canonical Primitive Kernel Vector]\label{lem:prim}
+After possibly swapping $(a, b) \leftrightarrow (b, a)$ (which preserves both $\gcd(N,a,b) = 1$ and $k(TQ(N,a,b)) \le k$ by the $(x,y) \leftrightarrow (y,x)$ symmetry of $B_k$), there exist coprime integers $u_0, w_0$ ($\gcd(|u_0|, |w_0|) = 1$) and an integer $g \ge 1$ such that $g$ is the minimal positive integer satisfying $g(u_0 a + w_0 b) \equiv 0 \pmod{N}$, and one of two regimes holds:
+\begin{itemize}
+\item \textbf{Regime 1:} $0 \le u_0 \le w_0$, $w_0 \ge 1$, $g(u_0 + w_0) \le k + 2$, and if $u_0 = 0$ then $g w_0 \le k$.
+\item \textbf{Regime 2:} $u_0 \le -1$, $w_0 \ge 1$, $-u_0 \le w_0$, and $g(-u_0 + w_0) \le k$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Since $k(TQ(N,a,b)) \le k$, there exists $(x, y) \in B_k$ with $xa + yb \equiv -a - b \pmod{N}$. Setting $(u, w) := (x + 1, y + 1)$, we have $(u, w) \in \Lambda$. Because $\neg(x < 0 \land y < 0)$, we have $(u, w) \ne (0, 0)$. Divide $(u, w)$ by $d = \gcd(|u|, |w|) \ge 1$ to obtain coprime integers $(u_0, w_0)$ with $d(u_0 a + w_0 b) \equiv 0 \pmod{N}$, and let $g \ge 1$ be the smallest positive integer with $g(u_0 a + w_0 b) \equiv 0 \pmod{N}$; then $g \le d$.
+\begin{itemize}
+\item If $x \ge 0, y \ge 0$, then $u, w \ge 1$ and $u + w = x + y + 2 \le k + 2$; swapping $a \leftrightarrow b$ if $u > w$ yields Regime~1 with $u_0 \ge 1$.
+\item If $x \ge 0, y \le -1$, then $u \ge 1$, $w \le 0$, and $u - w = x - y \le k$. If $w = 0$ then $y = -1$, so $u = x + 1 \le k$, and swapping $a \leftrightarrow b$ gives Regime~1 with $u_0 = 0$, $w_0 = 1$, $g w_0 \le u \le k$. If $w \le -1$, swapping $a \leftrightarrow b$ (when $-w \le u$) or negating $(u,w) \mapsto (-u, -w)$ (when $u < -w$) yields Regime~2.
+\item If $x \le -1, y \ge 0$, the exact symmetric argument yields Regime~1 with $u_0 = 0$ (when $u = 0$, $g w_0 \le w \le k$) or Regime~2 (when $u \le -1$). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Modular Fiber Lower Bound]\label{lem:fiber}
+In the setting of Lemma~\ref{lem:prim}, $g \mid N$. Setting $N_0 := N / g \ge 1$ and $\psi_0(x, y) := w_0 x - u_0 y$, for every integer $\beta \in \mathbb{Z}$ there exist at least $g$ pairwise distinct points $(x_1, y_1), \dots, (x_g, y_g) \in B_k$ such that
+\[
+\psi_0(x_j, y_j) \;\equiv\; \beta \pmod{N_0} \qquad (1 \le j \le g).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A := u_0 a + w_0 b$. By minimality of $g$, the additive order of $A$ in $\mathbb{Z}_N$ is $g$, so $g \mid N$ and $j A \equiv 0 \pmod{N} \iff g \mid j$. In particular, $g N_0 \mid g A$, so $N_0 \mid A$.
+
+Since $\gcd(|u_0|, |w_0|) = 1$, B\'ezout's identity provides $p, q \in \mathbb{Z}$ with $w_0 p - u_0 q = 1$. Set $B := p a + q b$. Then $a = w_0 B - q A$ and $b = -u_0 B + p A$. Since $\gcd(N, a, b) = 1$, $N_0 \mid N$, and $N_0 \mid A$, it follows that $\gcd(N_0, B) = 1$.
+
+Now fix $\beta \in \mathbb{Z}$. For each $j \in \{0, 1, \dots, g - 1\}$, surjectivity of $\phi|_{B_k}$ yields $(x_j, y_j) \in B_k$ with $x_j a + y_j b \equiv j A + \beta B \pmod{N}$. If $(x_i, y_i) = (x_j, y_j)$ for $0 \le i < j < g$, then $(j - i) A \equiv 0 \pmod{N}$, forcing $g \mid (j - i)$, impossible. Hence the $g$ points $(x_j, y_j) \in B_k$ are pairwise distinct. Writing $\alpha_j = p y_j - q x_j$ and $\gamma_j = \psi_0(x_j, y_j) = w_0 x_j - u_0 y_j$, we have $x_j a + y_j b = \alpha_j A + \gamma_j B$, so $(\gamma_j - \beta) B \equiv (j - \alpha_j) A \equiv 0 \pmod{N_0}$. Because $\gcd(N_0, B) = 1$, we conclude $\gamma_j \equiv \beta \pmod{N_0}$.
+\end{proof}
+
+\begin{lemma}[Single-Line Collapse and Endpoint Spread]\label{lem:collapse}
+Suppose $|u_0| \le w_0$, $w_0 \ge 1$, $\gcd(|u_0|, |w_0|) = 1$, and $N_0 \ge (k + 1) w_0$. Then for every integer $t \in [k w_0 + 1,\, k w_0 + w_0]$, any $(x, y) \in B_k$ with $\psi_0(x, y) \equiv t \pmod{N_0}$ satisfies the exact equality $\psi_0(x, y) = t - N_0$. Consequently, by Lemma~\ref{lem:fiber}, there exist $(x_1, y_1), (x_g, y_g) \in B_k$ on the single line $w_0 x - u_0 y = t - N_0$ and an integer $r \ge g - 1$ such that
+\[
+x_g = x_1 + r u_0, \qquad y_g = y_1 + r w_0.
+\]
+\end{lemma}
+
+\begin{proof}
+For every $(x, y) \in B_k$, $|w_0 x - u_0 y| \le w_0(|x| + |y|) \le k w_0$. Writing $\psi_0(x, y) - t = c N_0$ with $c \in \mathbb{Z}$: if $c \ge 0$, then $\psi_0(x, y) \ge t \ge k w_0 + 1$, impossible; if $c \le -2$, then $\psi_0(x, y) \le t - 2 N_0 \le (k + 1) w_0 - 2(k + 1) w_0 = -(k + 1) w_0 < -k w_0$, impossible. Hence $c = -1$, i.e., $\psi_0(x, y) = t - N_0$.
+
+By Lemma~\ref{lem:fiber}, there are $g$ pairwise distinct points of $B_k$ on the line $w_0 x - u_0 y = t - N_0$. Let $(x_1, y_1)$ and $(x_g, y_g)$ be the points with minimum and maximum $y$-coordinate among them. Since $\gcd(|u_0|, w_0) = 1$, every point $(x, y)$ on this line satisfies $(x, y) = (x_1, y_1) + q(u_0, w_0)$ for a unique integer $q \ge 0$, and the $g$ distinct values of $q$ lie in $\{0, 1, \dots, r\}$, where $r = (y_g - y_1)/w_0$. By the pigeonhole principle, $r \ge g - 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimality}]
+Apply Lemma~\ref{lem:prim} and Lemma~\ref{lem:fiber}, setting $u := g u_0$, $w := g w_0$, and $N = g N_0$. Note first that $(k + 1)^2 = k^2 + 2k + 1 \le N_{\max}(k)$ for every $k \ge 1$.
+
+\medskip\noindent\textbf{Regime 1 ($0 \le u_0 \le w_0$, $w_0 \ge 1$, $u + w \le k + 2$, and $u_0 = 0 \implies w \le k$).}
+\begin{itemize}
+\item \emph{Subcase 1a ($u_0 = 0$):} Here $w_0 = 1$ and $g = w \le k$. If $N_0 \le k + 1$, then $N = g N_0 \le k(k + 1) \le (k + 1)^2 \le N_{\max}(k)$. If $N_0 \ge k + 2$, apply Lemma~\ref{lem:collapse} at $t = k + 1$: then $s := k + 1 - N_0 \le -1 < 0$. Every point $(s, y) \in B_k$ has $x = s < 0$, hence $y \ge 0$, so $y_1 \ge 0$ and $y_g = y_1 + r \ge g - 1$. Since $(s, y_g) \in B_k$, we have $-s + y_g \le k$, i.e., $(N_0 - k - 1) + (g - 1) \le k$, so $N_0 \le 2k + 2 - g$ and $N = g N_0 \le (2k + 2)g - g^2 = (k + 1)^2 - (k + 1 - g)^2 \le (k + 1)^2 \le N_{\max}(k)$.
+\item \emph{Subcase 1b ($1 \le u_0 \le w_0$ and $N_0 < (k + 1) w_0$):} Since $u \ge 1$, we have $w \le k + 1$, so $N = g N_0 \le (k + 1) w \le (k + 1)^2 \le N_{\max}(k)$.
+\item \emph{Subcase 1c ($1 \le u_0 \le w_0$ and $N_0 \ge (k + 1) w_0$):} Choose the unique integer $s_* \in [k w_0 + 1 - N_0,\, k w_0 + w_0 - N_0]$ satisfying $s_* \equiv u_0 \pmod{w_0}$, and set $t_* := s_* + N_0 \in [k w_0 + 1,\, k w_0 + w_0]$. Note that $s_* \le (k + 1) w_0 - N_0 \le 0$. Apply Lemma~\ref{lem:collapse} at $t_*$ to obtain $(x_1, y_1), (x_g, y_g) \in B_k$ on $w_0 x - u_0 y = s_*$ with $(x_g, y_g) = (x_1 + r u_0, y_1 + r w_0)$ and $r \ge g - 1$.
+
+We claim $y_1 \ge 0$: if $y_1 < 0$, then $(x_1, y_1) \in B_k$ forces $x_1 \ge 0$, whence $s_* = w_0 x_1 - u_0 y_1 \ge u_0 \ge 1 > 0$, contradicting $s_* \le 0$. Furthermore, $-u_0 y_1 \equiv s_* \equiv u_0 \pmod{w_0}$, and $\gcd(u_0, w_0) = 1$ implies $y_1 \equiv -1 \pmod{w_0}$. Since $y_1 \ge 0$, we obtain the sharp floor
+\[
+y_1 \;\ge\; w_0 - 1.
+\]
+Since $(x_g, y_g) \in B_k$, we have $-x_g + y_g \le |x_g| + |y_g| \le k$. Multiplying by $w_0 \ge 1$ and substituting $w_0 x_1 = s_* + u_0 y_1$ yields
+\[
+k w_0 \;\ge\; w_0(-x_g + y_g) \;=\; -s_* + (w_0 - u_0)(y_1 + r w_0).
+\]
+Using $-s_* \ge N_0 - (k + 1) w_0$, $w_0 - u_0 \ge 0$, $y_1 \ge w_0 - 1$, and $r \ge g - 1$ gives
+\[
+N_0 - (k + 1) w_0 + (w_0 - u_0)(g w_0 - 1) \;\le\; k w_0,
+\]
+that is, $N_0 \le 2 k w_0 + 2 w_0 - u_0 - g w_0 (w_0 - u_0)$. Multiplying by $g$ yields
+\[
+N \;\le\; (2k + 2) w - w^2 + u(w - 1).
+\]
+Since $w \ge 1$ and $u \le k + 2 - w$, substituting $u \le k + 2 - w$ gives
+\[
+N \;\le\; -2 w^2 + (3k + 5) w - k - 2.
+\]
+Completing the square produces the exact identity
+\begin{equation}\label{eq:square}
+8\bigl(-2 w^2 + (3k + 5) w - k - 2\bigr) + (4 w - 3k - 5)^2 \;=\; 9 k^2 + 22 k + 9.
+\end{equation}
+For $k \equiv 0, 2 \pmod{4}$, $4w - 3k - 5$ is odd, so $(4w - 3k - 5)^2 \ge 1$; for $k \equiv 1 \pmod{4}$, $(4w - 3k - 5)^2 \ge 0$; and for $k \equiv 3 \pmod{4}$, $4w - 3k - 5 \equiv 2 \pmod{4}$, so $(4w - 3k - 5)^2 \ge 4$. In all four residue classes,~\eqref{eq:square} gives $N \le N_{\max}(k)$.
+\end{itemize}
+
+\medskip\noindent\textbf{Regime 2 ($u_0 \le -1$, $w_0 \ge 1$, $p_0 := -u_0 \le w_0$, $p + w \le k$ where $p = g p_0$).}
+If $N_0 < (k + 1) w_0$, then $N = g N_0 \le (k + 1) w \le (k + 1)^2 \le N_{\max}(k)$. Otherwise $N_0 \ge (k + 1) w_0$. Choose $s_* \in [k w_0 + 1 - N_0,\, k w_0 + w_0 - N_0]$ with $s_* \equiv u_0 = -p_0 \pmod{w_0}$ and apply Lemma~\ref{lem:collapse} at $t_* = s_* + N_0$ to get $(x_1, y_1), (x_g, y_g) \in B_k$ on $w_0 x_1 + p_0 y_1 = s_* \le 0$ with $r \ge g - 1$.
+\begin{itemize}
+\item If $y_1 < 0$, then $(x_1, y_1) \in B_k$ forces $x_1 \ge 0$ and $x_1 - y_1 \le k$. Multiplying by $p_0 \ge 1$ and substituting $-p_0 y_1 = w_0 x_1 - s_*$ gives $(p_0 + w_0) x_1 - s_* \le k p_0$, so $N_0 - (k + 1) w_0 \le -s_* \le k p_0$, hence $N_0 \le k(p_0 + w_0) + w_0$ and $N \le k(p + w) + w \le k^2 + k - 1 \le (k + 1)^2 \le N_{\max}(k)$.
+\item If $y_1 \ge 0$, then $p_0 y_1 \equiv s_* \equiv -p_0 \pmod{w_0}$ with $\gcd(p_0, w_0) = 1$ gives $y_1 \ge w_0 - 1$. Using $-x_g + y_g \le k$ and multiplying by $w_0$ yields
+\[
+k w_0 \;\ge\; -s_* + (w_0 + p_0)(y_1 + r w_0) \;\ge\; N_0 - (k + 1) w_0 + (w_0 + p_0)(g w_0 - 1),
+\]
+whence $N \le (2k + 2) w - w^2 + p(1 - w) \le (2k + 2) w - w^2 \le (k + 1)^2 \le N_{\max}(k)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}(1)]
+For every $k \ge 1$, setting $u = \lfloor k/4 \rfloor + 1$ in Theorem~\ref{thm:parametric} gives $N = N_{\max}(k)$ by direct evaluation in the four classes $k \bmod 4$, so $k(TQ(N_{\max}(k), 1, b)) \le k$. For $k = 1$, $N_{\max}(1) = 5 > 1 = |B_0|$, so the diameter is $1$. For $k \ge 2$, if $k(TQ(N_{\max}(k), 1, b)) \le k - 1$, then Theorem~\ref{thm:optimality} applied to $k - 1$ would yield $N_{\max}(k) \le N_{\max}(k - 1)$, contradicting the strict monotonicity $N_{\max}(k - 1) < N_{\max}(k)$. Thus the diameter is exact, and optimality follows directly from Theorem~\ref{thm:optimality}.
+\end{proof}
+
+\section{Formal Verification in Pure Lean~4.36.0 and Independent Testing}
+
+The entire theory has been formalized in pure Lean~4.36.0 (\texttt{ThreeQuartersCirculant}, zero Mathlib, zero external packages) across six files totaling 1{,}916 lines, 57 theorems, and 11 definitions:
+\begin{itemize}
+\item \texttt{Defs.lean} (224 lines): verbatim three-sector reachability (\texttt{SectorReachable}), equivalence with $B_k$ (\texttt{reachable\_iff\_sectorReachable}), \texttt{NMax}, strict monotonicity, and the exact parabola bound~\eqref{eq:square}.
+\item \texttt{Construction.lean} (393 lines): Theorem~\ref{thm:parametric} (\texttt{universal\_parametric\_diamLe}), explicit instantiations for Conjecture~2.3 and odd diameters, and the sector/lattice assertions of Conjecture~2.4 (\texttt{conj24\_complete}); the degree-two condition is not asserted at the degenerate $k=1$ boundary.
+\item \texttt{FiberBound.lean} (741 lines): B\'ezout's identity, Lemma~\ref{lem:prim} (\texttt{exists\_canonical\_primitive\_ker}), Lemma~\ref{lem:fiber} (\texttt{fiber\_lower\_bound}), and the pigeonhole endpoint-spread lemma (\texttt{line\_endpoints\_spread}).
+\item \texttt{Optimality.lean} (423 lines): Lemma~\ref{lem:collapse}, Regimes~1 and~2, Theorem~\ref{thm:optimality}\\
+(\texttt{universal\_optimality\_bound}), and \texttt{optimal\_family\_exactDiam}.
+\item \texttt{Main.lean} (130 lines) and \texttt{ThreeQuartersCirculant.lean} (5 lines): master theorems \texttt{conjecture\_2\_3\_even\_4s}, \texttt{conjecture\_2\_3\_even\_4s2}, \texttt{conjecture\_2\_3\_complete},\\
+\texttt{conjecture\_2\_4\_complete}, and \texttt{exact\_extremal\_order\_all\_k}.
+\end{itemize}
+Running \texttt{lake clean \&\& lake build} completes cleanly in 14/14 jobs with zero errors, zero warnings, zero \texttt{sorry}, and zero \texttt{native\_decide}; \texttt{\#print axioms} confirms that every master theorem depends solely on \texttt{[propext, Classical.choice, Quot.sound]}. In addition, the standalone script \texttt{verify\_three\_quarters\_circulant.py} independently verifies Table~3 ($k=2,\dots,30$) and even $k \le 40$, optimal odd diameters ($k \le 39$, matching Table~1), Conjecture~2.4 ($k \le 40$), all 350 parametric instances ($1 \le k \le 25$, $1 \le u \le k+1$), and exhaustive optimality over all 2D integer lattices for $1 \le k \le 7$.
+
+\begin{thebibliography}{9}
+\bibitem{DFR2026}
+C.~Dalf\'o, M.~A.~Fiol, and M.~A.~Reyes,
+\emph{A note on three-quarters circulant digraphs},
+Utilitas Mathematica \textbf{128} (2026), 185--200.
+\href{https://doi.org/10.61091/um128-09}{DOI:~10.61091/um128-09};
+preprint \href{https://arxiv.org/abs/2609.33718}{arXiv:2609.33718} (27~September~2026).
+\end{thebibliography}
+
+\end{document}

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "132 projects have provisional six-component scores; 21 remain Pending in ratings.json. This registry covers 153 entries, matching the top-level README's 153 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem. A19 is a T-grade provisional Lean-only formalization of Mahadev's prior Hadamard-decoding algebra; it does not solve official A19. U4 is a Pending Lean-only formalization of generic sequence and arithmetic lemmas; official U4 remains open. MacKeigan crown project is provisionally rated P (60/100) for the maximal-case result only; arbitrary G × K₂ remains open. U4's Lean build, axiom audit and Python verification passed in CI run 47553932106; release u4-capacity-computability-v1.0.0 was published.",
+  "assessment_note": "Counts recalculated from project records; Dalfó–Fiol–Reyes added as Pending pending a six-dimension O.W.L. assessment.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 83,
     "D": 29,
     "T": 6,
-    "Pending": 19
+    "Pending": 22
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -3973,6 +3973,24 @@
       ],
       "assessment_date": "2026-12-06",
       "assessment_scope": "Pending six-dimension O.W.L. assessment. Scope and priority evidence reviewed on 2026-12-06; the supplied Lean file contains only generic sequence/arithmetic statements, not a channel model or U4 computability proof. CI run 47553932106 passed Lean build, axiom audit and Python verification."
+    },
+    "papers/dalfo-fiol-reyes-three-quarters-circulant": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the all-diameter theorem and scoped priority have been audited; the six-dimension O.W.L. score has not yet been assessed.",
+      "review_note": "Assess after the first CI/release and full proof review. Exclude the prior Conjecture 2.4 construction from novelty credit.",
+      "scope_review_date": "2026-12-06",
+      "evidence": [
+        "https://doi.org/10.61091/um128-09",
+        "https://arxiv.org/abs/2609.33718",
+        "https://github.com/the-omega-institute/trureturing/commit/76aed8d3765fe7d337ba8256a950d7a1bd96eac0",
+        "https://github.com/the-omega-institute/trureturing/blob/76aed8d3765fe7d337ba8256a950d7a1bd96eac0/D5/S3/Arith/Covering/ThreeQuarterCirculantConjecture.lean",
+        "https://github.com/the-omega-institute/trureturing/blob/76aed8d3765fe7d337ba8256a950d7a1bd96eac0/D5/S3/Arith/Covering/ThreeQuarterCirculantConjecture24Refutation.lean",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/dalfo-fiol-reyes-three-quarters-circulant"
+      ],
+      "assessment_date": "2026-12-06"
     }
   }
 }

@@ -8,6 +8,10 @@ Maxie D. Schmidt, “New Congruences and Finite Difference Equations for General
 
 Section 2.3, pp. 5–6, states Conjecture 1 (allow arbitrary integer \(\alpha\)) and the stronger Remark 1 conjecture (allow arbitrary integer moduli \(h\geq2\)). Section 3.1, p. 10, uses a binomial-divisibility assertion that fails for odd composite moduli; \(\binom{9}{3}=84\) is a counterexample.
 
+## Prior work and novelty boundary
+
+Schmidt's earlier paper, “Jacobi-Type Continued Fractions for the Ordinary Generating Functions of Generalized Factorial Functions,” *Journal of Integer Sequences* 20 (2017), Article 17.3.4 ([arXiv:1610.09691](https://arxiv.org/abs/1610.09691)), already gives general congruence representations for \(p_n(\alpha,R)\) using rational convergent/partial-fraction expansions; see its equations (18)–(19). The 2018 paper itself explicitly distinguishes that prior route from the finite-difference formulas introduced in §2.3. This project therefore does **not** claim the first general congruence property for generalized factorial products. Its provisional firstness is limited to a proof of the specific finite-sum congruence assertions (10b)–(10c) left conjectural in the 2018 paper, together with their all-\(h\), arbitrary-parameter strengthening.
+
 ## Main results
 
 Write

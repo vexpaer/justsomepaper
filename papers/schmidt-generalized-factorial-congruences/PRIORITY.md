@@ -4,6 +4,10 @@
 **Mathematical priority:** 🟡 provisional first proof of the conjectured congruence assertions (10b)–(10c).  
 **Lean priority:** 🟡 provisional first formalization of these specific congruence results.
 
+## Prior work that limits the novelty claim
+
+Schmidt's 2017 *Journal of Integer Sequences* article, “Jacobi-Type Continued Fractions for the Ordinary Generating Functions of Generalized Factorial Functions” ([arXiv:1610.09691](https://arxiv.org/abs/1610.09691)), already establishes congruence representations for generalized products \(p_n(\alpha,R)\) modulo arbitrary fixed integers using rational convergent/partial-fraction expansions; see equations (18)–(19). Schmidt's 2018 paper explicitly acknowledges this earlier work in §2.3 and says it takes an alternate finite-difference route. The present priority claim is restricted to the specific finite binomial-sum formulas (10b)–(10c) posed as conjectures in 2018, not to the existence of congruences for \(p_n\) in general.
+
 ## Mathematical priority
 
 Schmidt's *New Congruences and Finite Difference Equations for Generalized Factorial Functions*, *INTEGERS* 18 (2018), #A78, explicitly states Conjecture 1 and the stronger Remark 1 conjecture in §2.3, pp. 5–6. The supplied argument proves the congruence assertions for arbitrary integer \(\alpha,R\), all \(h\geq1\), and all \(t\geq0\), with the stronger moduli \(h\alpha\) and \(h\alpha^{t+1}\). The core lemma is an independent arithmetic proof based on Bézout and prime-power decomposition.

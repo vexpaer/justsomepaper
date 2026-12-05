@@ -3711,12 +3711,13 @@
       "assessment": "pending",
       "preliminary_total": null,
       "dimensions": null,
-      "basis": "Pending: mathematical and Lean priority assessments are provisional; a six-component O.W.L. score has not yet been assessed.",
+      "basis": "Pending: priority is provisional and restricted to the 2018 finite-sum congruences (10b)–(10c); Schmidt's 2017 convergent/partial-fraction congruences are prior related work. A six-component O.W.L. score has not yet been assessed.",
       "review_note": "Perform the six-dimension O.W.L. assessment after the first collection CI replay and independent source audit.",
       "scope_review_date": "2026-12-05",
       "evidence": [
         "https://math.colgate.edu/~integers/s78/s78.pdf",
         "https://arxiv.org/abs/1701.04741",
+        "https://arxiv.org/abs/1610.09691",
         "https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Polynomial/Pochhammer.html",
         "https://github.com/search?q=%22k_dvd_pow_mul_pSeq%22&type=code",
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/schmidt-generalized-factorial-congruences"

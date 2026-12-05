@@ -37,6 +37,7 @@ jobs:
           import pathlib
           output = pathlib.Path("lean-axioms.txt").read_text()
           names = [
+              "kerrDelta_completed_square", "kerrDelta_min_at_M",
               "kerrDelta_at_M_neg", "kerr_vieta_horizons",
               "kerr_surface_gravity_pos", "kerr_equatorial_ergoregion",
               "kerr_superradiance_window", "kruskal_boost_preserves_box",
@@ -63,7 +64,7 @@ jobs:
               assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
           PY
       - name: Independent Python verification
-        run: python3 verify_G4_kerr_kruskal.py
+        run: python3 formalizations/g4-kerr-kruskal-hadamard/verify_G4_kerr_kruskal.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

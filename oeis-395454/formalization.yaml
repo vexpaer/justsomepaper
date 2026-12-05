@@ -22,6 +22,10 @@ sources:
 - title: Archived Lean proof in justsomepaper
   id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/papers/oeis-a395454/395454.lean
   relationship: background
+related_formalizations:
+- id: https://github.com/PerAlexandersson/RealRooted/blob/06b251a3825a7332142dcb9f3cedd412fe341747/RealRooted/CombinatorialExamples/SecondOrderEulerianRecurrence.lean
+  relationship: downstream port of this formalization
+  note: RealRooted credits Ximing Wang and ports the recurrence and row-sum identity from the Apache-2.0 oeis-a395454-v1.0.0 development. This submission does not depend on the downstream port.
 status:
   scope: "The Alexandersson polynomial recurrence, and the identity between the row sums and OEIS A053871."
   sorry_count: 0

@@ -21,7 +21,8 @@ sources:
   author_endorsement: not-contacted
 - title: Archived Lean proof in justsomepaper
   id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/papers/langton-torus-3xn/LangtonTorus3xn.lean
-  relationship: background
+  relationship: adapts
+  note: This package ports and splits the archived Lean proof of the four selected Langton results.
 status:
   scope: "The grid resets first at 6n+4 steps, the full-state period is n(3n+2) for even n and 2n(3n+2) for odd n, and at most eight cells are black, for n \u2265 2. The mirror convention is covered as well."
   sorry_count: 0

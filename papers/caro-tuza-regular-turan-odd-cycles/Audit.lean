@@ -1,0 +1,7 @@
+import CaroTuza.MainTheorem
+
+#print axioms CaroTuza.disprove_caro_tuza_conjecture_1
+#print axioms CaroTuza.disprove_caro_tuza_connected
+#print axioms CaroTuza.unbounded_violation_ratio
+#print axioms CaroTuza.quadratic_window_every_odd_g
+#print axioms CaroTuza.two_edge_connected_every_odd_g_ge_11

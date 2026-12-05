@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**109 research paper directories · 23 independent formalizations · 132 indexed projects**
+**110 research paper directories · 23 independent formalizations · 133 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -14,7 +14,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 81 |
-| 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 28 |
+| 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 5 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
 
@@ -45,10 +45,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
-### Graph theory (39)
+### Graph theory (40)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Caro–Tuza Conjecture 1 — sharper odd-cycle counterexamples](papers/caro-tuza-regular-turan-odd-cycles/) | General disproof credited to Cambie et al. (2023); provisional stronger results: order n=2g−3, a quadratic-width odd-order interval, and a 2-edge-connected family for every odd g≥11 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/caro-tuza-regular-turan-odd-cycles-v1.0.0) | [![Caro–Tuza](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/caro-tuza-regular-turan-odd-cycles-lean.yml?branch=main&label=Caro%E2%80%93Tuza)](https://github.com/vexpaer/justsomepaper/actions/workflows/caro-tuza-regular-turan-odd-cycles-lean.yml) | 🐇 **D** |
 | [Chartrand–Zhang Conjecture 2.8 — strong Ramsey numbers](papers/chartrand-zhang-strong-ramsey-2k2/) | Provisional first proof of the corrected formula $\bar R(F,2K_2)=\max\{R(F),5\}$ for every graph $F$ of order at least 3 without isolates; $P_3$ is the unique exception to the literal conjecture | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/chartrand-zhang-strong-ramsey-2k2-v1.0.0) | [![Strong Ramsey](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/chartrand-zhang-strong-ramsey-2k2-lean.yml?branch=main&label=Strong%20Ramsey)](https://github.com/vexpaer/justsomepaper/actions/workflows/chartrand-zhang-strong-ramsey-2k2-lean.yml) | 🐈 **P** |
 | [Unbounded Roman domination gaps in generalized Blanuša snarks](papers/luiz-vieira-blanusa-roman-gap/) | Provisional original infinite-family strengthening: for odd i≥3 and k≥9, the independent Roman domination gap is at least floor((k−7)/2); the original conjecture was already disproved by trureturing. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/luiz-vieira-blanusa-roman-gap-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/luiz-vieira-blanusa-roman-gap-lean.yml) | 🐈 **P** |
 | [Exact outer-connected domination gaps for cactus graphs and their middle graphs](papers/kazemnejad-middle-domination-unbounded-gap/) | Provisional original strengthening of Conjecture 7.1: exact cactus-family values 3s+1 and 2s+3, with unbounded positive gap s−2; earlier counterexamples credited to Kang. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/kazemnejad-middle-domination-unbounded-gap-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/kazemnejad-middle-domination-unbounded-gap-lean.yml) | 🐈 **P** |

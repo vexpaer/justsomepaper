@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rex}{rex}
+
+\title{\textbf{Sharper Counterexamples to the Caro--Tuza Conjecture on Regular Tur\'an Numbers of Odd Cycles}}
+\author{Lean 4 Formal Verification Research Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Caro and Tuza introduced the regular Tur\'an number $\rex(n,F)$ and conjectured (Conjecture~1, p.~136 of \emph{Regular Tur\'an numbers}, \emph{Australasian Journal of Combinatorics} \textbf{78}(1) (2020), 133--144; \texttt{arXiv:1911.00109}) that for odd $g\ge3$ and odd $n\ge g+2$,
+\[
+  \rex(n, C_g) = n \left\lfloor \frac{n}{g+2} \right\rfloor.
+\]
+The general conjecture is already known to fail at small orders: Cambie, de Joannis de Verclos, and Kang explicitly noted counterexamples from cycles and disjoint unions of cliques in their study of regular Tur\'an numbers (\emph{Journal of Graph Theory} \textbf{102}(1) (2023), 67--85). In particular, their clique-union criterion applies with three copies of $K_{g-2}$ for every odd $g\ge7$. The present work strengthens those known counterexamples through three constructions:
+\begin{enumerate}
+  \item \emph{A lower-order family with unbounded violation ratio:} For every odd $g \ge 7$ and $n = 2g - 3$, the $(g-3)$-regular $C_g$-free graph $G_g = K_{g-2} \sqcup (K_{g-1} - M)$ has $\frac{g-3}{2} n$ edges, while the conjectured value is $n$. This improves the order of the known three-clique example from $3g-6$ to $2g-3$.
+  \item \emph{A quadratic counterexample window:} For every odd $g \ge 7$ and every odd $n$ in the $\Theta(g^2)$-wide range $3g - 8 \le n < \frac{(g+2)(g-3)}{2}$, the $(g-3)$-regular $C_g$-free graph $G_{g,n} = K_{g-2} \sqcup B_{(n-(g-2))/2,\, g-3}$ strictly beats $n\lfloor n/(g+2)\rfloor$.
+  \item \emph{A 2-edge-connected family:} For every odd $g \ge 11$, a cyclic ring $R(g-2, t)$ of $t = 2\lfloor(g+3)/6\rfloor + 1$ copies of $K_{g-2} - e$ yields an odd-order, $2$-edge-connected, $(g-3)$-regular, $C_g$-free graph with $\frac{g-3}{2}n > n\lfloor n/(g+2)\rfloor$ edges.
+\end{enumerate}
+The three strengthened families are formalized in pure Lean~4.36.0 (2{,}274 lines, 59 theorems/lemmas, zero Mathlib, zero \texttt{sorry}, and only core Lean axioms), accompanied by an independent zero-dependency Python~3 verification suite.
+\end{abstract}
+
+\section{Introduction}
+
+For a graph $F$ and a positive integer $n$, the \emph{regular Tur\'an number} $\rex(n, F)$, introduced by Caro and Tuza~\cite{CaroTuza2020}, is the maximum number of edges in a simple regular graph of order $n$ that contains no subgraph isomorphic to $F$ (connectivity is not required in the definition of $\rex(n, F)$). When $n$ is even, the balanced complete bipartite graph $K_{n/2, n/2}$ is $(n/2)$-regular and contains no odd cycle, immediately giving $\rex(n, C_g) = n^2/4$ for every odd $g \ge 3$ and every even $n \ge 2$.
+
+When $n$ is odd, however, no bipartite graph of odd order is regular of positive degree, so $\rex(n, C_g)$ exhibits a much more delicate behavior. In~\cite{CaroTuza2020}, Caro and Tuza established exact results for $C_3$ (Theorem~2(iii): $\rex(n, K_3) = n\lfloor n/5\rfloor$ for all odd $n \ge 5$) and asymptotically for $C_5$ (Theorem~3: $\rex(n, C_5) = n\lfloor n/7\rfloor$ for sufficiently large odd $n$), using the blow-up of $C_5$ and $C_7$ as lower-bound constructions. Motivated by these two cases, they proposed the following general conjecture.
+
+\begin{conjecture}[Caro--Tuza~\cite{CaroTuza2020}, Conjecture~1, p.~136]\label{conj:ct}
+If both $n$ and $g$ are odd, with $n \ge g + 2$ and $g \ge 3$, then
+\[
+  \rex(n, C_g) = n \left\lfloor \frac{n}{g+2} \right\rfloor.
+\]
+\end{conjecture}
+
+Small-order failures of Conjecture~\ref{conj:ct} were already observed by Cambie, de Joannis de Verclos, and Kang~\cite{Cambie2023}. They noted that a disjoint union of $b$ copies of $K_m$, with $m<g$, gives a counterexample whenever
+\[
+  bm < \frac{m-1}{2}(g+2).
+\]
+Taking $m=g-2$ and $b=3$ satisfies this inequality for every odd $g\ge7$, since
+\[
+  \frac{(g-3)(g+2)}{2}-3(g-2)=\frac{(g-1)(g-6)}{2}>0.
+\]
+Thus the falsity of the unrestricted conjecture is prior. Our contribution is a set of stronger constructions: the first family lowers the order from $3g-6$ to $2g-3$; the second covers every odd order in a quadratic-width interval; and the third preserves the violation under the additional requirement of $2$-edge-connectedness.
+
+\section{A Lower-Order Family and a Quadratic Counterexample Window}
+
+Throughout, let $g = 2k + 1 \ge 7$ be an odd integer (so $k \ge 3$ and $g - 3 = 2k - 2 \ge 4$ is even).
+
+\begin{theorem}[Lower-order family with unbounded violation ratio]\label{thm:unbounded}
+For every odd integer $g = 2k + 1 \ge 7$, let $n = 2g - 3 = 4k - 1$. Then $n$ is odd, $n \ge g + 2$, and the graph
+\[
+  G_g := K_{g-2} \sqcup (K_{g-1} - M),
+\]
+where $M$ is a perfect matching of $K_{g-1}$, is simple, $(g-3)$-regular, and $C_g$-free, with
+\[
+  |E(G_g)| = \frac{g-3}{2}\, n = (k - 1)n > n = n \left\lfloor \frac{n}{g+2} \right\rfloor.
+\]
+In particular, $\rex(2g-3, C_g) / \bigl(n\lfloor n/(g+2)\rfloor\bigr) \ge \frac{g-3}{2} \to \infty$ as $g \to \infty$.
+\end{theorem}
+
+\begin{proof}
+Since $g - 2 = 2k - 1$ and $g - 1 = 2k$ is even, $K_{g-1}$ admits a perfect matching $M = \{\{2j, 2j+1\} : 0 \le j < k\}$. Every vertex of $K_{g-2}$ has degree $(g-2) - 1 = g - 3$, and every vertex of $K_{g-1} - M$ has degree $(g-1) - 2 = g - 3$. Hence $G_g$ is $(g-3)$-regular on $n = (g-2) + (g-1) = 2g - 3$ vertices, and by the handshaking lemma $|E(G_g)| = \frac{g-3}{2}n = (k-1)n$.
+
+Because every cycle is connected, any copy of $C_g$ in $G_g$ would have to lie entirely inside one of its two connected components. However, both components have strictly fewer than $g$ vertices ($g - 2 < g$ and $g - 1 < g$), so $G_g$ is $C_g$-free by the pigeonhole principle. Finally, since $g \ge 7$, we have $g + 2 \le 2g - 3 < 2(g + 2)$, whence $\lfloor n/(g+2)\rfloor = 1$ and $n\lfloor n/(g+2)\rfloor = n < (k-1)n = |E(G_g)|$ because $k - 1 \ge 2$.
+\end{proof}
+
+\begin{remark}
+At $g = 7$ ($k = 3$), Theorem~\ref{thm:unbounded} gives the first instance of this family $G_7 = K_5 \sqcup K_{2,2,2}$ on $n = 11$ vertices: $4$-regular, $C_7$-free, with $22$ edges versus the conjectured bound $11 \cdot \lfloor 11/9\rfloor = 11$.
+\end{remark}
+
+We can extend this single order $n = 2g - 3$ to a full quadratic window of odd orders by replacing $K_{g-1} - M$ with a $(g-3)$-regular bipartite circulant graph.
+
+\begin{definition}
+For integers $m \ge d \ge 0$, let $B_{m, d}$ denote the simple bipartite graph on $2m$ vertices $A \sqcup B$ ($|A| = |B| = m$, indexed by $\mathbb{Z}/m\mathbb{Z}$) with edges $\{a_i, b_{(i + r) \bmod m}\}$ for all $i \in \mathbb{Z}/m\mathbb{Z}$ and $0 \le r < d$. Clearly $B_{m, d}$ is $d$-regular and bipartite, hence contains no odd cycle.
+\end{definition}
+
+\begin{theorem}[Quadratic Counterexample Window]\label{thm:window}
+For every odd integer $g = 2k + 1 \ge 7$ and every integer $m \ge g - 3$ such that
+\[
+  n := (g - 2) + 2m < (g + 2)(k - 1) = \frac{(g+2)(g-3)}{2}
+\]
+(equivalently, every odd $n$ with $3g - 8 \le n < \frac{(g+2)(g-3)}{2}$), the graph
+\[
+  G_{g, m} := K_{g-2} \sqcup B_{m,\, g-3}
+\]
+is simple, $(g-3)$-regular, $C_g$-free, of odd order $n \ge g + 2$, and satisfies
+\[
+  |E(G_{g, m})| = (k - 1)n > n \left\lfloor \frac{n}{g+2} \right\rfloor.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $m \ge g - 3$, the circulant bipartite graph $B_{m, g-3}$ is well-defined and $(g-3)$-regular, so $G_{g, m}$ is $(g-3)$-regular of odd order $n = (g-2) + 2m \ge 3g - 8 \ge g + 2$, with $|E(G_{g, m})| = (k-1)n$. Any copy of $C_g$ in $G_{g, m}$ must lie in either $K_{g-2}$ (impossible since $g - 2 < g$) or $B_{m, g-3}$ (impossible since $B_{m, g-3}$ is bipartite and $g$ is odd). Finally, the upper bound $n < (g+2)(k-1)$ implies $\lfloor n/(g+2)\rfloor < k - 1$, so $n\lfloor n/(g+2)\rfloor < (k-1)n = |E(G_{g,m})|$.
+\end{proof}
+
+Note that for $g = 7$, Theorems~\ref{thm:unbounded} and~\ref{thm:window} together refute Conjecture~\ref{conj:ct} at all four odd orders $n \in \{11, 13, 15, 17\}$.
+
+\section{A 2-Edge-Connected Refutation for Every Odd $g \ge 11$}
+
+A natural question is whether Conjecture~\ref{conj:ct} could be salvaged by restricting $\rex(n, C_g)$ to connected (or even $2$-edge-connected) regular graphs. We show that the answer is still \emph{no} for every odd $g \ge 11$.
+
+\begin{definition}[Ring of Punctured Cliques $R(s, t)$]\label{def:ring}
+For integers $s \ge 5$ and $t \ge 3$, define the simple graph $R(s, t)$ on $ts$ vertices indexed by pairs $(b, r) \in (\mathbb{Z}/t\mathbb{Z}) \times \{0, 1, \dots, s-1\}$ as follows:
+\begin{enumerate}
+  \item \emph{Intra-block edges:} Within each block $b \in \mathbb{Z}/t\mathbb{Z}$, join $(b, r_1)$ and $(b, r_2)$ whenever $r_1 \neq r_2$ and $\{r_1, r_2\} \neq \{0, 1\}$. Thus each block induces a copy of $K_s - e$, with \emph{entry port} $(b, 0)$ and \emph{exit port} $(b, 1)$ non-adjacent.
+  \item \emph{Inter-block bridges:} For each $b \in \mathbb{Z}/t\mathbb{Z}$, add the single edge between $(b, 1)$ and $(b + 1 \bmod t,\, 0)$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Structure of $R(s, t)$]\label{lem:ring_props}
+For all integers $s \ge 5$ and $t \ge 3$:
+\begin{enumerate}
+  \item $R(s, t)$ is $(s - 1)$-regular on $ts$ vertices.
+  \item $R(s, t)$ is $2$-edge-connected (and in particular connected).
+  \item If $g$ is any integer satisfying $s < g < 3t$, then $R(s, t)$ is $C_g$-free.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every internal vertex $(b, r)$ ($r \ge 2$) is adjacent to all $s - 1$ other vertices in block $b$ and has no inter-block edges. Each port $(b, 0)$ or $(b, 1)$ has $s - 2$ intra-block neighbors (all of block $b$ except the opposite port) plus exactly $1$ inter-block bridge neighbor, giving degree $s - 1$.
+
+(2) Fix any single deleted edge $e = \{a, c\}$ of $R(s, t)$. Inside any block $b$, since $s \ge 5$, the three internal vertices $(b, 2), (b, 3), (b, 4)$ form a triangle joined completely to both $(b, 0)$ and $(b, 1)$. Deleting one edge $e$ can touch at most two of these three vertices, so every vertex $(b, r)$ remains connected to $(b, 0)$ inside block $b$ via a path of length at most $2$ avoiding $e$. Between blocks, the $t$ inter-block bridges form a cycle $C_t$ linking the blocks cyclically; deleting $e$ removes at most one bridge, so the remaining $t - 1$ bridges keep all blocks connected. Hence $R(s, t) - e$ is connected for every edge $e$, i.e., $R(s, t)$ is $2$-edge-connected.
+
+(3) Suppose for contradiction that $R(s, t)$ contains a simple cycle $C$ of length $g$ with $s < g < 3t$. If all vertices of $C$ lay in a single block $b$, then $g \le s$, contradicting $s < g$. Hence $C$ must traverse at least one inter-block bridge $e_{b_0} = \{(b_0, 1), (b_0 + 1 \bmod t,\, 0)\}$. Removing $e_{b_0}$ from $C$ leaves a simple path $P$ from $(b_0 + 1 \bmod t,\, 0)$ to $(b_0, 1)$ that cannot reuse $e_{b_0}$. Ordering the $t$ blocks linearly along the arc from $b_0 + 1 \bmod t$ to $b_0$, every other bridge $e_b$ ($b \neq b_0$) separates the prefix of blocks from the suffix, so by a discrete intermediate-value argument $P$ must cross every bridge $e_b$. Consequently, for every block $b \in \mathbb{Z}/t\mathbb{Z}$, the cycle $C$ contains both ports $(b, 0)$ and $(b, 1)$.
+
+Moreover, the vertex $(b, 0)$ has degree $2$ in $C$, and its only neighbors in $R(s, t)$ are the unique bridge neighbor $(b - 1 \bmod t,\, 1)$ and the internal vertices $\{(b, r) : r \ge 2\}$ (crucially, $(b, 0)$ is \emph{not} adjacent to $(b, 1)$). Since $(b, 0)$ has two distinct neighbors in $C$ and only one neighbor outside block $b$, at least one of its cycle neighbors must be an internal vertex $(b, r_b)$ with $r_b \ge 2$. Therefore $C$ contains at least $3$ distinct vertices in every block $b \in \mathbb{Z}/t\mathbb{Z}$, giving $g = |V(C)| \ge 3t$, contradicting $g < 3t$.
+\end{proof}
+
+\begin{theorem}[2-Edge-Connected Refutation for Every Odd $g \ge 11$]\label{thm:connected}
+For every odd integer $g = 2k + 1 \ge 11$ ($k \ge 5$), set
+\[
+  t := 2 \left\lfloor \frac{g + 3}{6} \right\rfloor + 1, \qquad s := g - 2, \qquad n := ts.
+\]
+Then $t$ and $n$ are odd, $n \ge g + 2$, and the ring graph $R(g - 2, t)$ is $2$-edge-connected, $(g - 3)$-regular, and $C_g$-free, with
+\[
+  |E(R(g - 2, t))| = (k - 1)n > n \left\lfloor \frac{n}{g+2} \right\rfloor.
+\]
+\end{theorem}
+
+\begin{proof}
+By definition $t$ is odd, and since $g \ge 11$ we have $s = g - 2 \ge 9 \ge 5$ and $t \ge 5 \ge 3$. Write $g + 3 = 6q + r$ with $0 \le r \le 5$; then $t = 2q + 1$, so
+\[
+  3t = 6q + 3 = (g + 3 - r) + 3 = g + 6 - r,
+\]
+which gives both $g < 3t$ (since $r \le 5$) and $3t \le g + 6$. By Lemma~\ref{lem:ring_props}, $R(g - 2, t)$ is $2$-edge-connected, $(g-3)$-regular, and $C_g$-free, with odd order $n = t(g-2) \ge 5(g-2) \ge g + 2$ and $|E| = (k-1)n$.
+
+To verify the strict inequality $|E| > n\lfloor n/(g+2)\rfloor$, it suffices to show $n < (g+2)(k-1)$, or equivalently $3n < 3(g+2)(k-1)$. Using $3t \le g + 6$, we have
+\[
+  3n = (3t)(g - 2) \le (g + 6)(g - 2) = (2k + 7)(2k - 1) = 4k^2 + 12k - 7,
+\]
+while
+\[
+  3(g + 2)(k - 1) = 3(2k + 3)(k - 1) = 6k^2 + 3k - 9.
+\]
+Their difference is $2k^2 - 9k - 2 = (2k + 1)(k - 5) + 3 \ge 3 > 0$ for all $k \ge 5$. Hence $n < (g+2)(k-1)$, so $\lfloor n/(g+2)\rfloor < k - 1$ and $n\lfloor n/(g+2)\rfloor < (k-1)n = |E(R(g-2, t))|$.
+\end{proof}
+
+\section{Explicit Counterexamples and Lean~4 Verification}
+
+Table~\ref{tab:examples} lists the representative explicit counterexamples from Theorems~\ref{thm:unbounded} and~\ref{thm:connected}.
+
+\begin{table}[h]
+\centering
+\caption{Representative counterexamples from the new families (disconnected unbounded-ratio family $G_g$ and $2$-edge-connected ring family $R(g-2, t)$).}
+\label{tab:examples}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+Family & $g$ & $t$ & $n$ & $d = g-3$ & $|E|$ vs.\ $n\lfloor n/(g+2)\rfloor$ & Ratio \\
+\midrule
+$G_g$ (Thm.~\ref{thm:unbounded}) & $7$  & --- & $11$  & $4$  & $22 > 11$     & $2.000$ \\
+$G_g$ (Thm.~\ref{thm:unbounded}) & $9$  & --- & $15$  & $6$  & $45 > 15$     & $3.000$ \\
+$G_g$ (Thm.~\ref{thm:unbounded}) & $11$ & --- & $19$  & $8$  & $76 > 19$     & $4.000$ \\
+$G_g$ (Thm.~\ref{thm:unbounded}) & $13$ & --- & $23$  & $10$ & $115 > 23$    & $5.000$ \\
+$G_g$ (Thm.~\ref{thm:unbounded}) & $15$ & --- & $27$  & $12$ & $162 > 27$    & $6.000$ \\
+\midrule
+$R(g-2, t)$ (Thm.~\ref{thm:connected}) & $11$ & $5$ & $45$  & $8$  & $180 > 135$   & $1.333$ \\
+$R(g-2, t)$ (Thm.~\ref{thm:connected}) & $13$ & $5$ & $55$  & $10$ & $275 > 165$   & $1.667$ \\
+$R(g-2, t)$ (Thm.~\ref{thm:connected}) & $15$ & $7$ & $91$  & $12$ & $546 > 455$   & $1.200$ \\
+$R(g-2, t)$ (Thm.~\ref{thm:connected}) & $17$ & $7$ & $105$ & $14$ & $735 > 525$   & $1.400$ \\
+$R(g-2, t)$ (Thm.~\ref{thm:connected}) & $19$ & $7$ & $119$ & $16$ & $952 > 595$   & $1.600$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Machine-Checked Formalization.}
+The entire proof—from first-principles finite graph theory, the handshaking lemma, and the pigeonhole principle through Theorems~\ref{thm:unbounded}, \ref{thm:window}, and~\ref{thm:connected} and the explicit negations $\neg\,\texttt{CaroTuzaConjecture1}$ and $\neg\,\texttt{CaroTuzaConjecture1\_Connected}$—is formalized in pure Lean~4.36.0 with zero Mathlib dependencies across five files (2{,}274 lines, 59 theorems/lemmas):
+\begin{itemize}
+  \item \texttt{CaroTuza/Graph.lean} (442 lines): finite simple graphs, degree, regularity, edge counting, handshaking lemma, cycle-freeness, bipartite odd-cycle obstruction, edge-avoiding reachability, and $2$-edge-connectedness.
+  \item \texttt{CaroTuza/DisconnectedFamily.lean} (419 lines): $K_{g-2}$, $K_{g-1}-M$, $B_{m, d}$, Theorems~\ref{thm:unbounded} and~\ref{thm:window}, and the explicit $(g=7, n=11)$ witness.
+  \item \texttt{CaroTuza/ConnectedFamily.lean} (1{,}266 lines): the ring construction $R(s, t)$, regularity, $2$-edge-connectedness, bridge-crossing and $3$-vertices-per-block $C_g$-freeness, and Theorem~\ref{thm:connected}.
+  \item \texttt{CaroTuza/MainTheorem.lean} (143 lines) and \texttt{CaroTuza.lean} (4 lines): the graph-level upper-bound statement corresponding to Conjecture~1 and five top-level witness/refutation theorems.
+\end{itemize}
+A clean build (\texttt{lake clean \&\& lake build}) completes all 12 jobs with zero errors, zero warnings, zero \texttt{sorry}/\texttt{admit}/\texttt{axiom}/\texttt{native\_decide}, and \texttt{\#print axioms} confirms that all five main theorems depend exclusively on the core Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{9}
+\bibitem{CaroTuza2020}
+Y.~Caro and Z.~Tuza,
+\emph{Regular Tur\'an numbers},
+Australasian Journal of Combinatorics \textbf{78}(1) (2020), 133--144;
+\url{https://ajc.maths.uq.edu.au/pdf/78/ajc_v78_p133.pdf},
+\texttt{arXiv:1911.00109}.
+
+\bibitem{Cambie2023}
+S.~Cambie, R.~de Joannis de Verclos, and R.~J.~Kang,
+\emph{Regular Tur\'an numbers and some Gan--Loh--Sudakov-type problems},
+Journal of Graph Theory \textbf{102}(1) (2023), 67--85;
+\url{https://doi.org/10.1002/jgt.22857}.
+\end{thebibliography}
+
+\end{document}

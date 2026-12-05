@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-05",
-  "assessment_note": "128 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 132 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem.",
+  "assessment_note": "129 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 133 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -16,7 +16,7 @@
     "E": 2,
     "A": 12,
     "P": 81,
-    "D": 28,
+    "D": 29,
     "T": 5,
     "Pending": 4
   },
@@ -3614,6 +3614,35 @@
       ],
       "assessment_date": "2026-12-05",
       "assessment_scope": "Provisional six-dimension estimate for the mathematical result only; the MathOverflow index snapshots disagree about answer counts, and the claim is not certified worldwide. No Lean verification credit."
+    },
+    "papers/caro-tuza-regular-turan-odd-cycles": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 44,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 11,
+        "importance": 7,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 2
+      },
+      "basis": "Provisional original strengthening only: lower-order regular C_g-free examples at n=2g-3, a full odd-order quadratic-width interval, and 2-edge-connected examples for all odd g>=11. The general disproof of Caro–Tuza Conjecture 1 and disjoint-clique counterexamples are prior (Cambie et al., 2023).",
+      "total": 44,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.1002/jgt.22857",
+        "https://arxiv.org/abs/1911.00109",
+        "https://github.com/search?q=CaroTuzaConjecture1&type=code",
+        "https://github.com/search?q=ringBlocks+CaroTuza&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/caro-tuza-regular-turan-odd-cycles"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Provisional six-component estimate for the strengthened mathematical constructions only. The general counterexample and clique-union family are credited to Cambie et al. (2023). Based on the supplied manuscript, Python verification, targeted literature search, and exact-identifier GitHub code searches; no global priority certification."
     }
   }
 }

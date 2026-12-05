@@ -24,7 +24,8 @@ sources:
   author_endorsement: not-contacted
 - title: Archived MIT Lean source for the diagonal series sector
   id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/papers/f19/F19/Algebra.lean
-  relationship: background
+  relationship: adapts
+  note: This package ports and splits the archived Lean proof of the two explicit planar series inequalities; no physical identification is claimed.
 status:
   scope: Explicit planar integral inequality for the diagonal series, and strictness under positive excited-state weight and finite right-hand-side integral.
   sorry_count: 0

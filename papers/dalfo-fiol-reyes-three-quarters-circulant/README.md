@@ -15,15 +15,15 @@ The proof gives a matching construction and a universal upper bound for every $k
 
 ## Conjecture 2.4: scope and boundary
 
-The $u=2$ specialization proves the lattice and three-sector distance assertions for every (k\geq1). For $k\geq2$, its two generator residues are distinct and give the degree-two digraph.
+The $u=2$ specialization proves the lattice and three-sector distance assertions for every $k\geq1$. For $k\geq2$, its two generator residues are distinct and give the degree-two digraph.
 
-At $k=1$, the conjectured parameters are $N=3$, $a=1$, $b=-5\equiv1\pmod3$. The generators coincide, so the simple digraph has outdegree one. The literal degree-two graph clause of Conjecture 2.4 therefore fails at this boundary; the sector/lattice statements remain valid. The all-diameter extremal construction instead uses $TQ(5,1,2)$ at (k=1), a genuine degree-two digraph.
+At $k=1$, the conjectured parameters are $N=3$, $a=1$, $b=-5\equiv1\pmod3$. The generators coincide, so the simple digraph has outdegree one. The literal degree-two graph clause of Conjecture 2.4 therefore fails at this boundary; the sector/lattice statements remain valid. The all-diameter extremal construction instead uses $TQ(5,1,2)$ at $k=1$, a genuine degree-two digraph.
 
 ## Prior work and priority
 
 Original problem: [Dalfó–Fiol–Reyes, DOI 10.61091/um128-09](https://doi.org/10.61091/um128-09), [arXiv:2609.33718](https://arxiv.org/abs/2609.33718).
 
-A prior Lean formalization of the Conjecture 2.4 lattice/sector construction and the (k=1) boundary appears in [TrureTuring commit 76aed8d (2026-09-29)](https://github.com/the-omega-institute/trureturing/commit/76aed8d3765fe7d337ba8256a950d7a1bd96eac0). See the [construction file](https://github.com/the-omega-institute/trureturing/blob/76aed8d3765fe7d337ba8256a950d7a1bd96eac0/D5/S3/Arith/Covering/ThreeQuarterCirculantConjecture.lean) and [boundary refutation](https://github.com/the-omega-institute/trureturing/blob/76aed8d3765fe7d337ba8256a950d7a1bd96eac0/D5/S3/Arith/Covering/ThreeQuarterCirculantConjecture24Refutation.lean). No first-proof or first-Lean claim is made for that component.
+A prior Lean formalization of the Conjecture 2.4 lattice/sector construction and the $k=1$ boundary appears in [TrureTuring commit 76aed8d (2026-09-29)](https://github.com/the-omega-institute/trureturing/commit/76aed8d3765fe7d337ba8256a950d7a1bd96eac0). See the [construction file](https://github.com/the-omega-institute/trureturing/blob/76aed8d3765fe7d337ba8256a950d7a1bd96eac0/D5/S3/Arith/Covering/ThreeQuarterCirculantConjecture.lean) and [boundary refutation](https://github.com/the-omega-institute/trureturing/blob/76aed8d3765fe7d337ba8256a950d7a1bd96eac0/D5/S3/Arith/Covering/ThreeQuarterCirculantConjecture24Refutation.lean). No first-proof or first-Lean claim is made for that component.
 
 Targeted literature, exact-title/formula, and GitHub code searches found no equivalent proof or Lean formalization of the **universal all-diameter optimality theorem** $N_{\max}(k)$. Priority for this new theorem is provisional; see [PRIORITY.md](PRIORITY.md).
 

@@ -614,3 +614,5 @@ import C1Global
 #print axioms KiteDynamics.c1_analytic_radial_fderiv_order
 #print axioms KiteDynamics.c1_hopf_physical_normal_form_radial_derivative_order
 #print axioms KiteDynamics.c1_hopf_physical_normal_form_scaled_radial_derivative
+#print axioms KiteDynamics.c1_analytic_fderiv_order
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_full_derivative_order

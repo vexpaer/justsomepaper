@@ -197,6 +197,66 @@ theorem c1_analytic_radial_fderiv_order {f : C1Phase → ℝ}
     simpa [hpartial] using hq.isBigO_sub_partialSum_pow (n+1)
   exact horder
 
+
+/-- Removing the low-order diagonal-zero coefficients of a convergent
+power series preserves its represented function and cannot decrease its
+radius. Differentiating the resulting series gives a full operator-norm
+bound, including transverse directions, rather than just the radial jet. -/
+theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [CompleteSpace F] {f : C1Phase → F}
+    (hf : AnalyticAt ℝ f 0) {n : ℕ}
+    (hord : f =O[𝓝 0] fun x => ‖x‖^(n+1)) :
+    (fderiv ℝ f) =O[𝓝 0] fun x => ‖x‖^n := by
+  classical
+  obtain ⟨p,hp⟩ := hf
+  have ht (j : ℕ) : (fun x => f x-p.partialSum j x) =O[𝓝 0]
+      fun x => ‖x‖^j := by
+    simpa only [zero_add] using hp.isBigO_sub_partialSum_pow j
+  have hterm (j : ℕ) (hj : j < n+1) : ∀ x, p j (fun _ => x) = 0 := by
+    induction j using Nat.strong_induction_on with
+    | ind j ih =>
+      have hsum : p.partialSum (j+1) = fun x => p j (fun _ => x) := by
+        funext x
+        change (∑ i ∈ Finset.range (j+1), p i (fun _ => x)) = _
+        apply Finset.sum_eq_single_of_mem j (Finset.mem_range.mpr (by omega))
+        intro i hi hij
+        exact ih i (by have := Finset.mem_range.mp hi; omega)
+          (by have := Finset.mem_range.mp hi; omega) x
+      have hre := ht (j+1)
+      rw [hsum] at hre
+      have hh := (hord.trans (c1_norm_power_order (j+1) (n+1) (by omega))).sub hre
+      have hsmall : (fun x => p j (fun _ => x)) =O[𝓝 0] fun x => ‖x‖^(j+1) :=
+        hh.congr' (Eventually.of_forall fun x => by dsimp; abel) EventuallyEq.rfl
+      exact hsmall.continuousMultilinearMap_apply_eq_zero
+  let q : FormalMultilinearSeries ℝ C1Phase F :=
+    fun j => if j < n+1 then 0 else p j
+  have hqp : p.radius ≤ q.radius := by
+    apply FormalMultilinearSeries.radius_le_of_le
+    intro j
+    by_cases hj : j < n+1
+    · simp [q,hj]
+    · simp [q,hj]
+  have hdiag (j : ℕ) (x : C1Phase) : q j (fun _ => x) = p j (fun _ => x) := by
+    by_cases hj : j < n+1
+    · simp [q,hj,hterm j hj x]
+    · simp [q,hj]
+  obtain ⟨r,hr⟩ := hp
+  have hq : HasFPowerSeriesOnBall f q 0 r := by
+    refine ⟨hr.r_le.trans hqp,hr.r_pos,?_⟩
+    intro y hy
+    simpa only [hdiag] using (hr.hasSum hy)
+  have hzero (j : ℕ) (hj : j < n) : q.derivSeries j = 0 := by
+    apply q.derivSeries_eq_zero
+    simp [q,show j+1 < n+1 by omega]
+  have hpartial : q.derivSeries.partialSum n = 0 := by
+    funext x
+    change (∑ j ∈ Finset.range n, q.derivSeries j (fun _ => x)) = 0
+    apply Finset.sum_eq_zero
+    intro j hj
+    rw [hzero j (Finset.mem_range.mp hj)]
+    rfl
+  simpa [hpartial] using hq.fderiv.hasFPowerSeriesAt.isBigO_sub_partialSum_pow n
+
 /-- The actual C1 kite normal form has a sixth-order radial derivative
 remainder: D R(x)[x] = O(‖x‖^6). -/
 theorem c1_hopf_physical_normal_form_radial_derivative_order :
@@ -313,5 +373,86 @@ theorem c1_hopf_physical_normal_form_scaled_radial_derivative :
   refine ⟨C,δ,hC,hδ,?_⟩
   intro h hh hhδ y hy
   simpa [R] using hbound h hh hhδ y hy
+
+/-- Full first- and second-Fréchet-derivative estimates for the exact
+physical normal-form remainder, uniform in direction. -/
+theorem c1_hopf_physical_normal_form_full_derivative_order :
+    ∃ k l : ℝ, k ∈ c1K ∧ l ∈ c1L ∧ hopfWindowL.contains l ∧ kiteCurve k l = 0 ∧
+      let s := c1ReducedTrace k l / 2
+      0 < s ∧
+      ∃ Θ : C1Phase → C1Phase, Θ 0 = 0 ∧ AnalyticAt ℝ Θ 0 ∧
+        fderiv ℝ Θ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+        (∀ᶠ z in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+          c1SectionTwoForm (kiteCirculation k l)
+            (fderiv ℝ Θ z u) (fderiv ℝ Θ z v) =
+          c1SectionTwoForm (kiteCirculation k l) u v) ∧
+        ∃ L : C1Phase ≃ₗ[ℝ] C1Phase,
+          (∀ u v : C1Phase, c1SectionTwoForm (kiteCirculation k l) (L u) (L v) =
+            u 0*v 2 + u 1*v 3 - u 2*v 0 - u 3*v 1) ∧
+          (∀ x : C1Phase, c1PhysicalMatrix k l *ᵥ L x =
+            L (c1HopfNormalizedMatrix (Real.sqrt s) *ᵥ x)) ∧
+          ∃ c a b d : ℝ, 0 < a ∧
+            let R : C1Phase → ℝ := fun z =>
+              c1SectionEnergy (kiteCirculation k l) k l (Θ (L z)) -
+                (c + c1HopfNormalQuadratic (Real.sqrt s) z +
+                  eval z (c1HopfStandardQuartic false a b d))
+            ((fderiv ℝ R) =O[𝓝 0] fun x => ‖x‖^5) ∧
+            ((fderiv ℝ (fderiv ℝ R)) =O[𝓝 0] fun x => ‖x‖^4) := by
+  obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
+    c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
+  let m := kiteCirculation k l
+  let s := c1ReducedTrace k l / 2
+  let R : C1Phase → ℝ := fun x =>
+    c1SectionEnergy m k l (Θ (L x)) -
+      (c + c1HopfNormalQuadratic (Real.sqrt s) x +
+        eval x (c1HopfStandardQuartic false a b d))
+  have hz : CollisionFree (kite k l) := kite_collisionFree ((c1_rotation_nonzero hk hl).1.ne')
+  have hLanalytic : AnalyticAt ℝ (fun x : C1Phase => L x) 0 :=
+    L.toLinearMap.toContinuousLinearMap.analyticAt 0
+  have hΘa' : AnalyticAt ℝ Θ (L 0) := by
+    simpa only [map_zero] using hΘa
+  have hΘL : AnalyticAt ℝ (fun x : C1Phase => Θ (L x)) 0 := hΘa'.comp hLanalytic
+  have hzero : (Θ ∘ L) 0 = 0 := by simp [hΘ0]
+  have hbase : AnalyticAt ℝ (c1SectionEnergy m k l) ((Θ ∘ L) 0) := by
+    rw [hzero]
+    exact c1_section_energy_analytic_at_kite hz
+  have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
+    hbase.comp hΘL
+  let ω := Real.sqrt s
+  let Q2 : C1Poly :=
+    C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
+      C ω * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      fun x => eval x Q2 := by
+    funext x
+    simp [Q2, c1HopfNormalQuadratic]
+    ring
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+    rw [hQ2eq]
+    exact c1_eval_analytic Q2 0
+  have hP : AnalyticAt ℝ
+      (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    c1_eval_analytic _ 0
+  have hN : AnalyticAt ℝ
+      (fun x => c + c1HopfNormalQuadratic ω x +
+        eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    (analyticAt_const.add hQ).add hP
+  have hR_eq : R =
+      (fun x => c1SectionEnergy m k l (Θ (L x))) -
+        (fun x => c + c1HopfNormalQuadratic (Real.sqrt s) x +
+          eval x (c1HopfStandardQuartic false a b d)) := by
+    funext x
+    rfl
+  have hRanalytic : AnalyticAt ℝ R 0 := by
+    rw [hR_eq]
+    simpa only [ω] using hE.sub hN
+  have hR : C1ScalarOrder R 6 := by
+    simpa [R,m,s,ω] using hrem
+  have hD : (fderiv ℝ R) =O[𝓝 0] fun x => ‖x‖^5 :=
+    c1_analytic_fderiv_order hRanalytic (n := 5) hR
+  have hD2 : (fderiv ℝ (fderiv ℝ R)) =O[𝓝 0] fun x => ‖x‖^4 :=
+    c1_analytic_fderiv_order hRanalytic.fderiv (n := 4) hD
+  refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
+  exact ⟨hD,hD2⟩
 
 end KiteDynamics

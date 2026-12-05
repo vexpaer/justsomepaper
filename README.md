@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**111 research paper directories · 24 independent formalizations · 135 indexed projects**
+**112 research paper directories · 24 independent formalizations · 136 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 5 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -92,10 +92,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Osborn–Zhang 2026 Problem 2.8 — cylindrical PTDS](papers/osborn-zhang-cylindrical-ptds/) | Provisional first complete resolution: for odd $n\geq5$ and $m\geq3$, PTDS exists iff $m\ne4$ and $(n,m)\notin\{(5,6),(5,8)\}; resolves Problem 2.8. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/osborn-zhang-cylindrical-ptds-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/osborn-zhang-cylindrical-ptds-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/osborn-zhang-cylindrical-ptds-lean.yml) · [Python verifier](papers/osborn-zhang-cylindrical-ptds/verify.py) | 🦌 **A** |
 
 | [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
-### Combinatorics and discrete mathematics (15)
+### Combinatorics and discrete mathematics (16)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Claesson–Kitaev–de Mier Conjecture 13 — beta(0,1)-tree fixed points](papers/claesson-kitaev-demier-beta01-fixed-points/) | Provisional first complete proof: fixed-point counts equal 2^(floor(n/2)−1) times the corresponding Catalan number; root-label-preserving parity bijection and integral kernel method. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/claesson-kitaev-demier-beta01-fixed-points-v1.0.0) | [![Beta01](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/claesson-kitaev-demier-beta01-fixed-points-lean.yml?branch=main&label=Beta01)](https://github.com/vexpaer/justsomepaper/actions/workflows/claesson-kitaev-demier-beta01-fixed-points-lean.yml) | 🥚 Pending |
 | [Valencia Porras Conjecture 55 (alcoved hypersimplex dual graphs)](papers/valencia-porras-hypersimplex-dual-graph/) | Provisional first disproof: for (i,d)=(3,5) and every r≥2, K7 hyperplane conflict forces degree ≥7 versus ≤6; corrected canonical gluing and positive edge cases | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/valencia-porras-hypersimplex-dual-graph-v1.0.0) | [![Valencia 55](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/valencia-porras-hypersimplex-dual-graph-lean.yml?branch=main&label=Valencia%2055)](https://github.com/vexpaer/justsomepaper/actions/workflows/valencia-porras-hypersimplex-dual-graph-lean.yml) | 🐈 **P** |
 | [Brunner–Hanusa zigzag shellability (Conjectures 29, 31)](papers/brunner-hanusa-zigzag-shellability/) | Provisional proof candidate for both LRL shelling orders and the sz/zs Ehrhart numerator via affine alcoves | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/brunner-hanusa-zigzag-shellability-v1.0.0) | [![Brunner–Hanusa](https://img.shields.io/badge/Scoped%20Lean%20CI-passed-brightgreen?label=Brunner%E2%80%93Hanusa)](https://github.com/vexpaer/justsomepaper/actions/workflows/brunner-hanusa-zigzag-shellability-lean.yml) | 🐈 **P** |
 | [Alanazi et al. Conjecture 10.3 (Part 1) and Remark 10.4](papers/alanazi-parity-partitions-conjecture-10-3-part1/) | Convention A: strict fivefold inequality for all positive even integers, via the stronger partition-function bound | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/alanazi-parity-partitions-conjecture-10-3-part1-v1.0.0) | [![Alanazi 10.3 I](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/alanazi-parity-partitions-conjecture-10-3-part1-lean.yml?branch=main&label=Alanazi%2010.3%20I)](https://github.com/vexpaer/justsomepaper/actions/workflows/alanazi-parity-partitions-conjecture-10-3-part1-lean.yml) | 🐈 **P** |

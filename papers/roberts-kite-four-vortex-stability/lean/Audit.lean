@@ -620,3 +620,6 @@ import C1Global
 #print axioms KiteDynamics.c1_analytic_hamiltonian_field_remainder_order
 #print axioms KiteDynamics.c1_uniform_linear_scaled_order
 #print axioms KiteDynamics.c1_weighted_scaled_field_bounds
+#print axioms KiteDynamics.c1_weighted_dilation_inverse
+#print axioms KiteDynamics.c1_weighted_dilation_norm
+#print axioms KiteDynamics.c1_weighted_inverse_norm

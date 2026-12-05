@@ -506,7 +506,7 @@ theorem c1_analytic_hamiltonian_field_remainder_order {R : C1Phase → ℝ}
       calc
         ‖P.comp (fderiv ℝ (fderiv ℝ R) x)‖ ≤ ‖P‖ * ‖fderiv ℝ (fderiv ℝ R) x‖ :=
           ContinuousLinearMap.opNorm_comp_le _ _
-        _ ≤ ‖P‖ * (c * ‖(‖x‖^4 : ℝ)‖) := mul_le_mul_of_nonneg_left hx (norm_nonneg _)
+        _ ≤ ‖P‖ * (c * ‖(‖x‖^4 : ℝ)‖) := mul_le_mul_of_nonneg_left hx (norm_nonneg P)
         _ = (‖P‖ * c) * ‖(‖x‖^4 : ℝ)‖ := by ring
     exact hB.congr' hComp.symm EventuallyEq.rfl
 
@@ -593,5 +593,57 @@ theorem c1_weighted_scaled_field_bounds {X : C1Phase → C1Phase}
       _ ≤ t⁻¹ * (‖B t‖ * (‖fderiv ℝ X (A t y)‖ * ‖A t‖)) := by gcongr
       _ ≤ t⁻¹ * ((t^2)⁻¹ * ((D*t^4)*t)) := by gcongr
       _ = D*t^2 := by field_simp [ne_of_gt ht] <;> ring
+
+
+/-- Diagonal weighted dilation in the canonical position-momentum chart. -/
+noncomputable def c1WeightedDilation (t : ℝ) : C1Phase →L[ℝ] C1Phase :=
+  ContinuousLinearMap.pi (fun i : Fin 4 =>
+    (if i.val < 2 then t else t^2) • ContinuousLinearMap.proj i)
+
+theorem c1_weighted_dilation_apply (t : ℝ) (x : C1Phase) (i : Fin 4) :
+    c1WeightedDilation t x i = (if i.val < 2 then t else t^2) * x i := by
+  simp [c1WeightedDilation, smul_eq_mul]
+
+theorem c1_weighted_dilation_inverse (t : ℝ) (ht : t ≠ 0) (x : C1Phase) :
+    c1WeightedDilation t⁻¹ (c1WeightedDilation t x) = x := by
+  funext i
+  rw [c1_weighted_dilation_apply, c1_weighted_dilation_apply]
+  split <;> simp_all <;> field_simp
+
+theorem c1_weighted_dilation_norm (t : ℝ) (ht : 0 < t) (ht1 : t < 1) :
+    ‖c1WeightedDilation t‖ ≤ t := by
+  apply ContinuousLinearMap.opNorm_le_bound _ ht.le
+  intro x
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg ht.le (norm_nonneg x))).2
+  intro i
+  rw [c1_weighted_dilation_apply, norm_mul]
+  have hi : ‖x i‖ ≤ ‖x‖ := norm_apply_le_norm x i
+  have hc : ‖(if i.val < 2 then t else t^2)‖ ≤ t := by
+    split
+    · rw [Real.norm_of_nonneg ht.le]
+    · rw [Real.norm_of_nonneg (sq_nonneg t)]
+      nlinarith
+  exact mul_le_mul hc hi (norm_nonneg _) ht.le
+
+theorem c1_weighted_inverse_norm (t : ℝ) (ht : 0 < t) (ht1 : t < 1) :
+    ‖c1WeightedDilation t⁻¹‖ ≤ (t^2)⁻¹ := by
+  have hp : 0 < t⁻¹ := inv_pos.mpr ht
+  have h1 : 1 ≤ t⁻¹ := by
+    apply (le_inv_iff₀ ht).2
+    simpa using ht1.le
+  have he : (t⁻¹)^2 = (t^2)⁻¹ := by rw [inv_pow]
+  rw [← he]
+  apply ContinuousLinearMap.opNorm_le_bound _ (sq_nonneg _)
+  intro x
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg (sq_nonneg _) (norm_nonneg x))).2
+  intro i
+  rw [c1_weighted_dilation_apply, norm_mul]
+  have hi : ‖x i‖ ≤ ‖x‖ := norm_apply_le_norm x i
+  have hc : ‖(if i.val < 2 then t⁻¹ else (t⁻¹)^2)‖ ≤ (t⁻¹)^2 := by
+    split
+    · rw [Real.norm_of_nonneg hp.le]
+      nlinarith
+    · rw [Real.norm_of_nonneg (sq_nonneg _)]
+  exact mul_le_mul hc hi (norm_nonneg _) (sq_nonneg _)
 
 end KiteDynamics

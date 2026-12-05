@@ -65,6 +65,16 @@ jobs:
           PY
       - name: Independent Python verification
         run: python3 formalizations/g4-kerr-kruskal-hadamard/verify_G4_kerr_kruskal.py
+      - name: Package source archive
+        run: |
+          tag=g4-kerr-kruskal-hadamard-v1.0.0
+          git archive --format=zip --prefix=g4-kerr-kruskal-hadamard/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/g4-kerr-kruskal-hadamard"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g4-kerr-kruskal-hadamard-source-v1.0.0
+          path: ${{ runner.temp }}/g4-kerr-kruskal-hadamard-v1.0.0.zip
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -81,10 +91,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Publish version if absent
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
           set -euo pipefail
           tag=g4-kerr-kruskal-hadamard-v1.0.0
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::warning::Repository secret RELEASE_TOKEN is not configured; the source ZIP remains available as a workflow artifact."
+            echo "GitHub Release not published: configure RELEASE_TOKEN with Contents: write." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
           git archive --format=zip --prefix=g4-kerr-kruskal-hadamard/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/g4-kerr-kruskal-hadamard"
           unzip -tq "$RUNNER_TEMP/$tag.zip"

@@ -43,7 +43,7 @@ Targeted code-search evidence:
 - Toolchain: Lean 4.36.0, pinned in `lean-toolchain`.
 - The supplied manuscript reports a successful Lean build, 0 `sorry`, and an axiom audit using the 18 `#print axioms` commands at the end of the Lean source. The source uses a custom `CRing` structure with law fields; it does not introduce global `axiom` declarations.
 - The independent Python verifier was run during intake and all four theorem/certificate groups passed.
-- The GitHub Actions workflow replays the Lean source, checks the axiom audit, runs the Python verifier, and publishes release `g4-kerr-kruskal-hadamard-v1.0.0` after successful CI.
+- The GitHub Actions workflow replays Lean, checks all 18 axiom audits, runs the Python verifier, and uploads a source ZIP artifact. GitHub Release creation requires repository secret `RELEASE_TOKEN` with Contents: write; the connected GitHub integration returned HTTP 403 when attempting release creation.
 
 ## Files
 

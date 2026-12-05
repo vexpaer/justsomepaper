@@ -1,0 +1,93 @@
+name: A19 Mahadev Hadamard decoding — Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/a19-mahadev-hadamard-decoding/**'
+      - '.github/workflows/a19-mahadev-hadamard-decoding-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/a19-mahadev-hadamard-decoding/**'
+      - '.github/workflows/a19-mahadev-hadamard-decoding-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/a19-mahadev-hadamard-decoding/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' A19_Classical_BQP_Verification.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          lake env lean A19_Classical_BQP_Verification.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          output = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "dotF2_xor_right", "mahadev_amp_factor", "mahadev_sqNorm_decoded",
+              "mahadev_decodedWeight_false", "mahadev_decodedWeight_true",
+              "mahadev_parallelogram_conservation", "unbounded_prover_forge",
+              "f2_parity_half_split", "pauli_X_from_hadamard",
+              "soundness_pow_lt", "soundness_monotone",
+              "cert_mahadev_claw_w3", "cert_xz_pauli_decoding_gauss",
+              "cert_claw_half_w4",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [line for line in output.splitlines()
+                       if name in line and ("depends on axioms:" in line
+                                            or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              actual = ({part.strip() for part in match.group(1).split(",") if part.strip()}
+                        if match else set())
+              if not match:
+                  assert "does not depend on any axioms" in line, line
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+          PY
+      - name: Independent Python verification
+        working-directory: formalizations/a19-mahadev-hadamard-decoding
+        run: python3 verify_A19_classical_bqp_verification.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a19-mahadev-hadamard-decoding-lean-axioms
+          path: formalizations/a19-mahadev-hadamard-decoding/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=a19-mahadev-hadamard-decoding-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=a19-mahadev-hadamard-decoding/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/a19-mahadev-hadamard-decoding"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "A19 Mahadev Hadamard-decoding algebra v1.0.0" --notes "Lean-only, scoped formalization. Mathematical priority is not claimed: Mahadev (FOCS 2018), equations (4)-(5), already gives the TCF commitment-state Hadamard transform and decoding rule; the Pauli-X identity and F2 parity half-split are standard. Provisional Lean priority is claimed only for this arbitrary-width algebraic package. The source does not formalize TCF security, normalized quantum probabilities, an interactive protocol, or the full A19 soundness target. Official Open Quantum Problem A19 remains open."

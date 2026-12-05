@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-05",
-  "assessment_note": "129 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 133 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem.",
+  "assessment_note": "129 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 133 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem. A19 is a T-grade provisional Lean-only formalization of Mahadev's prior Hadamard-decoding algebra; it does not solve official A19.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -17,7 +17,7 @@
     "A": 12,
     "P": 81,
     "D": 29,
-    "T": 5,
+    "T": 6,
     "Pending": 4
   },
   "projects": {
@@ -3643,6 +3643,37 @@
       ],
       "assessment_date": "2026-12-05",
       "assessment_scope": "Provisional six-component estimate for the strengthened mathematical constructions only. The general counterexample and clique-union family are credited to Cambie et al. (2023). Based on the supplied manuscript, Python verification, targeted literature search, and exact-identifier GitHub code searches; no global priority certification."
+    },
+    "formalizations/a19-mahadev-hadamard-decoding": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 20,
+      "dimensions": {
+        "difficulty": 5,
+        "originality": 6,
+        "importance": 3,
+        "reach": 4,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "basis": "Lean-only provisional first formalization of an arbitrary-width, cleared-denominator algebraic package around Mahadev's TCF commitment Hadamard decoding. The state transform and classical decoding rule are prior in Mahadev (2018), FOCS Eq. (4)-(5); Pauli-X recovery, the F2 parity half-split, and the natural-number soundness power inequality are standard. The code does not formalize normalized probabilities, a TCF family, computational hardness, an interactive protocol, or A19 soundness.",
+      "total": 20,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://openquantumproblems.com/p/A19",
+        "https://arxiv.org/abs/1804.01082",
+        "https://ieee-focs.org/FOCS-2018-Papers/pdfs/59f259.pdf",
+        "https://github.com/google-deepmind/formal-quantum-computation",
+        "https://github.com/Hayata-Yamasaki-Group/lean-quantum",
+        "https://qform.al/",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a19-mahadev-hadamard-decoding"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Provisional six-component estimate for the scoped Lean formalization only, based on the supplied Lean source, executed Python verifier, Mahadev's original paper, the official A19 statement, and targeted public GitHub/Lean searches. No mathematical novelty credit; global Lean priority remains provisional; CI replay pending."
     }
   }
 }

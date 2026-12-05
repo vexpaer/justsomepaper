@@ -1,0 +1,6 @@
+name = "A19_Classical_BQP_Verification"
+version = "0.1.0"
+defaultTargets = ["A19_Classical_BQP_Verification"]
+
+[[lean_lib]]
+name = "A19_Classical_BQP_Verification"

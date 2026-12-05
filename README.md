@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**110 research paper directories · 23 independent formalizations · 133 indexed projects**
+**110 research paper directories · 24 independent formalizations · 134 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -15,7 +15,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 81 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
-| 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 5 |
+| 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
@@ -243,6 +243,7 @@ Previously established mathematical results with independently developed Lean 4 
 | [A13 — Random Circuit Sampling algebraic formalization](formalizations/a13-random-circuit-sampling/) |  | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a13-random-circuit-sampling-v1.0.0) | [![A13 RCS](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a13-random-circuit-sampling-lean.yml?branch=main&label=A13%20RCS)](https://github.com/vexpaer/justsomepaper/actions/workflows/a13-random-circuit-sampling-lean.yml) | 🐇 **D** |
 | [A10 — QMA search-to-decision (scoped Lean formalization)](formalizations/a10-qma-search-to-decision/) |  | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a10-qma-search-to-decision-v1.0.0) | [![A10](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a10-qma-search-to-decision-lean.yml?branch=main&label=A10)](https://github.com/vexpaer/justsomepaper/actions/workflows/a10-qma-search-to-decision-lean.yml) | 🐕 **T** |
 | [A27 — Pseudorandom unitaries (scoped Lean formalization)](formalizations/a27-pseudorandom-unitaries/) |  | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a27-pseudorandom-unitaries-v1.0.0) | [![A27](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a27-pseudorandom-unitaries-lean.yml?branch=main&label=A27)](https://github.com/vexpaer/justsomepaper/actions/workflows/a27-pseudorandom-unitaries-lean.yml) | 🐕 **T** |
+| [A19 — Mahadev TCF Hadamard-decoding algebra](formalizations/a19-mahadev-hadamard-decoding/) | Mahadev 2018, Eq. (4)–(5), already gives the commitment-state transform and decoding rule; this is a provisional Lean-only formalization of the arbitrary-width algebraic package. A19 remains open. | Release on successful CI | [![A19](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a19-mahadev-hadamard-decoding-lean.yml?branch=main&label=A19)](https://github.com/vexpaer/justsomepaper/actions/workflows/a19-mahadev-hadamard-decoding-lean.yml) | 🐕 **T** |
 
 ## Ongoing research
 
@@ -340,4 +341,4 @@ Licenses are specified per paper and artifact. Third-party dependencies retain t
 
 ## Related repository formalizations
 
-The independent Lean formalization collection is indexed in [formalizations/README.md](formalizations/README.md). This includes [OEIS A277220 — Catalan–Fibonacci log-balancedness](formalizations/oeis-a277220-log-balancedness/), a Lean-only formalization whose prior mathematical proof is credited in the project README and [PRIORITY.md](PRIORITY.md), and [A12 — BosonSampling permanent algebra](formalizations/a12-bosonsampling-permanent/), a scoped Lean-only formalization that does not solve official A12.
+The independent Lean formalization collection is indexed in [formalizations/README.md](formalizations/README.md). This includes [OEIS A277220 — Catalan–Fibonacci log-balancedness](formalizations/oeis-a277220-log-balancedness/), a Lean-only formalization whose prior mathematical proof is credited in the project README and [PRIORITY.md](PRIORITY.md), [A12 — BosonSampling permanent algebra](formalizations/a12-bosonsampling-permanent/), and [A19 — Mahadev TCF Hadamard-decoding algebra](formalizations/a19-mahadev-hadamard-decoding/), a Lean-only algebraic formalization that does not solve official A19.

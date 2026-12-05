@@ -153,6 +153,7 @@ These projects had no separate priority column in the previous root index; the f
 | Formalization | Mathematical priority | Lean priority |
 | [MO 495803 — cyclic-subgroup kernel avoidance](formalizations/mo495803-irreducible-kernel-cyclic-subgroup/) | Not first: Caprace–Janssens–Thilmany (2026), [arXiv:2601.15266](https://arxiv.org/abs/2601.15266), Theorem 1.2 and Corollary 1.3 imply the result | 🟡 Provisional first Lean formalization; targeted GitHub and Mathlib searches found no equivalent artifact |
 | --- | --- | --- |
+| [A19 — Mahadev TCF Hadamard decoding](formalizations/a19-mahadev-hadamard-decoding/) | Not first: Mahadev (FOCS 2018), [arXiv:1804.01082](https://arxiv.org/abs/1804.01082), equations (4)–(5), already give the commitment-state Hadamard transform and decoding bit; Pauli-X expectation recovery and the F₂ parity half-split are standard. | 🟡 Provisional first public Lean formalization of the arbitrary-width cleared-denominator algebraic package; targeted title, theorem-identifier, and quantum-Lean repository searches found no equivalent. This is not a formalization of TCF security or a solution to A19. |
 | [Vetrík circulant metric dimension](formalizations/vetrik-circulant-metric-dimension/) | Not first: [Knor–Škrekovski–Vetrík (2025), 10(1), 79–98](https://doi.org/10.22049/cco.2023.28792.1725) | Provisional candidate; searches 2026-12-03 |
 | [A379458](formalizations/oeis-a379458/) | Prior mathematical result | Provisional candidate |
 | [A371798](formalizations/oeis-a371798/) | Prior mathematical result | Provisional candidate |

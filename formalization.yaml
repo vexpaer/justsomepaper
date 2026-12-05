@@ -1,0 +1,49 @@
+version: v0.4
+project:
+  name: "Production-matrix characterization of Sprugnoli arrays"
+  description: "An exact Sprugnoli characterization over integral domains and the integer specialization of its sufficiency direction."
+  authors: ["Ximing Wang"]
+  responsible_maintainers: ["Ximing Wang"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["15B36", "05A15"]
+sources:
+- title: "A New Group in the Riordan Family of Matrix Groups: the Sprugnoli Group"
+  id: https://arxiv.org/abs/2605.16633v3
+  authors: ["Paul Barry"]
+  relationship: background
+- title: Pinned original Lean source
+  id: https://github.com/vexpaer/justsomepaper/blob/dbb0e3e67426bce26089f35be9b8a09cc0d20e49/papers/sprugnoli-production-matrix/SprugnoliProductionMatrix.lean
+  relationship: adapts
+  note: The port separates the statements and reproduces the original proof without changing the target statement types.
+status:
+  scope: "Lower-triangular matrices with nonzero diagonal and the specified two-striped production matrix. The independent Lean package formalizes Barry Conjecture 38 and the converse, plus the integral specialization. No additional classification of arbitrary production matrices is claimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Prepared separate statement and proof modules from the pinned source and independently built and audited the result. The source reports AI assistance.
+  spend_usd: not tracked
+review:
+  status: self-assessed
+  notes: "Original Lean file explicitly grants Apache-2.0. Only the code is adapted, retaining the notice; the paper is not redistributed. No independent human review claimed."
+alignment:
+  namespace: SprugnoliProductionMatrix
+  statements:
+  - source: Pinned Lean statement conjecture_38.
+    lean: SprugnoliProductionMatrix.conjecture_38
+    module: Solution
+    status: proved
+  - source: Pinned Lean statement sprugnoli_iff_twoStriped_even.
+    lean: SprugnoliProductionMatrix.sprugnoli_iff_twoStriped_even
+    module: Solution
+    status: proved
+  - source: Pinned Lean statement integer_sprugnoli_of_twoStriped.
+    lean: SprugnoliProductionMatrix.integer_sprugnoli_of_twoStriped
+    module: Solution
+    status: proved

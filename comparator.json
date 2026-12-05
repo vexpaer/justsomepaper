@@ -2,10 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "LangtonTorus3xn.first_reset_3xn",
-    "LangtonTorus3xn.blackCount_le_8",
-    "LangtonTorus3xn.period_3xn",
-    "LangtonTorus3xn.period_3xn_mirror"
+    "SprugnoliProductionMatrix.conjecture_38",
+    "SprugnoliProductionMatrix.sprugnoli_iff_twoStriped_even",
+    "SprugnoliProductionMatrix.integer_sprugnoli_of_twoStriped"
   ],
   "permitted_axioms": [
     "propext",

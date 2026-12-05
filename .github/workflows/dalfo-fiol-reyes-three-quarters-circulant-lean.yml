@@ -24,7 +24,7 @@ jobs:
       - name: Extract Lean source package
         run: |
           mkdir -p "$RUNNER_TEMP/dfr"
-          tar -xJf "papers/dalfo-fiol-reyes-three-quarters-circulant/source-package.tar.xz" -C "$RUNNER_TEMP/dfr"
+          unzip -q "papers/dalfo-fiol-reyes-three-quarters-circulant/original-submission.zip" -d "$RUNNER_TEMP/dfr"
           echo "DFR_DIR=$RUNNER_TEMP/dfr" >> "$GITHUB_ENV"
       - name: Reject unfinished declarations
         run: |
@@ -92,7 +92,7 @@ jobs:
             gh release create "$tag" \
               "papers/dalfo-fiol-reyes-three-quarters-circulant/manuscript.pdf" \
               "papers/dalfo-fiol-reyes-three-quarters-circulant/manuscript.tex" \
-              "papers/dalfo-fiol-reyes-three-quarters-circulant/source-package.tar.xz" \
+              "papers/dalfo-fiol-reyes-three-quarters-circulant/original-submission.zip" \
               "papers/dalfo-fiol-reyes-three-quarters-circulant/verify_three_quarters_circulant.py" \
               "axiom-audit.txt" \
               --title "Dalfó–Fiol–Reyes exact extremal orders v1.0.0" \

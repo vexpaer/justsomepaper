@@ -1,0 +1,45 @@
+name: MO466063 manuscript and verifier
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo466063-epi-sourced-ar-sequences/**'
+      - '.github/workflows/mo466063-epi-sourced-ar-sequences.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent Python verifier
+        working-directory: papers/mo466063-epi-sourced-ar-sequences
+        run: python3 verify_mo466063.py
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra
+      - name: Build manuscript
+        working-directory: papers/mo466063-epi-sourced-ar-sequences
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          cp paper.tex build/paper.tex
+          cd build
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+      - name: Publish release after successful checks
+        working-directory: papers/mo466063-epi-sourced-ar-sequences
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo466063-epi-sourced-ar-sequences-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'MO 466063 Epi-sourced AR Sequences v1.0.0' --notes 'Provisional first mathematical proof and provisional first Lean formalization. The Lean 4.36.0 pass is reported by Gemini; the original private Drive source ZIP is not mirrored in this release, so this workflow checks Python and manuscript compilation only.' build/paper.pdf paper.tex verify_mo466063.py
+          fi

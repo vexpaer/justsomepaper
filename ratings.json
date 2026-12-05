@@ -18,7 +18,7 @@
     "P": 82,
     "D": 29,
     "T": 6,
-    "Pending": 5
+    "Pending": 6
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -3721,6 +3721,23 @@
         "https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Polynomial/Pochhammer.html",
         "https://github.com/search?q=%22k_dvd_pow_mul_pSeq%22&type=code",
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/schmidt-generalized-factorial-congruences"
+      ],
+      "assessment_date": "2026-12-05"
+    },
+    "papers/mo466063-epi-sourced-ar-sequences": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: provisional mathematical and Lean priority are supported by targeted searches, but a six-dimension O.W.L. assessment is deferred until the Lean source archive is mirrored and its coverage can be reviewed.",
+      "review_note": "Recover and mirror MO466063_Lean_Source.zip, add Lake build CI, then complete the six-dimension O.W.L. assessment and re-check the type-A_n AR-sequence literature.",
+      "scope_review_date": "2026-12-05",
+      "evidence": [
+        "https://mathoverflow.net/questions/466063/auslander-reiten-sequences-where-irreducible-morphisms-are-all-epi-mono",
+        "https://doi.org/10.1080/00927878708823416",
+        "https://doi.org/10.1016/j.jalgebra.2017.02.020",
+        "https://github.com/search?q=%22MO466063%22&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo466063-epi-sourced-ar-sequences"
       ],
       "assessment_date": "2026-12-05"
     }

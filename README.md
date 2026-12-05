@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**122 research paper directories · 26 independent formalizations · 148 indexed projects**
+**123 research paper directories · 26 independent formalizations · 149 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 17 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 18 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -46,12 +46,13 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 377654 — Frobenius algebra lattice bases](papers/mo377654-frobenius-algebra-lattice-basis/) | Provisional original counterexamples to lattice existence and determination; diamond and kite realizations, not a full classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo377654-frobenius-algebra-lattice-basis-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo377654-frobenius-algebra-lattice-basis-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo377654-frobenius-algebra-lattice-basis-lean.yml) | 🥚 Pending |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
-### Representation theory (1)
+### Representation theory (2)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
 | [MO 511777 — derived brick objects of cyclic Nakayama algebras](papers/mo511777-derived-brick-nakayama/) | Provisional first proof of the exact dichotomy: every derived brick is a shift of a brick module iff t=1 or s divides t. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo511777-derived-brick-nakayama-v1.0.0) | [![MO 511777](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511777-derived-brick-nakayama-lean.yml?branch=main&label=MO%20511777)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511777-derived-brick-nakayama-lean.yml) Partial Lean formalization only; no concrete D^b instance. | 🥚 Pending |
 
+| [MO 466063 — epi-sourced Auslander–Reiten sequences](papers/mo466063-epi-sourced-ar-sequences/) | Provisional first universal obstructions over Artin algebras and exact all-orientation classification for type $A_n$. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo466063-epi-sourced-ar-sequences-v1.0.0) | [![MO466063](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo466063-epi-sourced-ar-sequences.yml?branch=main&label=MO%20466063)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo466063-epi-sourced-ar-sequences.yml) Python + manuscript CI; Lean 4.36.0 pass reported by Gemini, source ZIP remains in private Drive and is not in CI. | 🥚 Pending |
 ### Graph theory (42)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |

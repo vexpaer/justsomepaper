@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,68,124}
+\definecolor{calloutbg}{RGB}{240,245,252}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={i-Rigid Modules as Open Orbits in Projective-to-Injective Presentation Spaces},
+  pdfauthor={Formal Verification Research Project}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{calloutbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\topmod}{top}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\modcat}{mod}
+\DeclareMathOperator{\projcat}{proj}
+\DeclareMathOperator{\injcat}{inj}
+
+\title{\textbf{\color{primary}i-Rigid Modules as Open Orbits in Projective-to-Injective Presentation Spaces}\\[4pt]
+\large Universal Obstruction Exact Sequence, Self-Duality, Sharp Separations, and an Abstract Lean 4 Formalization}
+\author{Resolution of \href{https://mathoverflow.net/questions/514150/modules-determined-by-their-top-and-socle}{MathOverflow 514150} (\href{https://lefttosolve.com/p/mo-514150}{\texttt{mo-514150}})}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve \href{https://mathoverflow.net/questions/514150/modules-determined-by-their-top-and-socle}{MathOverflow 514150} (asked August 11, 2026), which introduces \emph{i-rigid} modules over a finite-dimensional algebra $A$---modules $X \in \modcat(A)$ satisfying $\Ext_A^1(X, X) = 0$ and $\Hom_A^{\mathrm{proj}}(\Omega X, \Omega^- X) = 0$ (equivalently $\Hom_A^{\mathrm{inj}}(\Omega X, \Omega^- X) = 0$)---and asks for their conceptual interpretation and natural settings. We give three complementary results:
+\begin{enumerate}
+  \item \textbf{Universal Obstruction Short Exact Sequence and Homotopy/Geometric Rigidity:} Associate to any module $X$ its minimal projective cover $P \twoheadrightarrow X$, minimal injective hull $X \hookrightarrow I$, canonical composite $f_X : P \to I$, and 2-term complex $C_X = (P \xrightarrow{f_X} I) \in \mathcal{K}^b(\modcat A)$. For \emph{every} module $X$ over \emph{every} finite-dimensional algebra $A$, we construct a canonical short exact sequence
+  \[
+    0 \longrightarrow \Ext_A^1(X, X) \xrightarrow{\;\Psi\;} \Hom_{\mathcal{K}^b}(C_X, C_X[1]) \xrightarrow{\;\overline{\Phi}\;} \Hom_A^{\mathrm{proj}}(\Omega X, \Omega^- X) \longrightarrow 0,
+  \]
+  where $\Hom_{\mathcal{K}^b}(C_X, C_X[1]) \cong \Hom_A(P, I) / \bigl(f_X \End_A(P) + \End_A(I) f_X\bigr)$. Consequently, $X$ is i-rigid \emph{if and only if} $C_X$ is rigid in $\mathcal{K}^b(\modcat A)$, \emph{if and only if} the differential of the $\Aut_A(P) \times \Aut_A(I)$ orbit map at $f_X$ is surjective. In particular, the orbit of $f_X$ is open. Conversely, openness implies this infinitesimal condition when the orbit map is separable (in particular, over an algebraically closed field of characteristic zero). This identifies i-rigidity with a projective-to-injective analogue of the open-orbit criterion for $\tau$-rigid pairs, explains uniqueness from $(\topmod X, \soc X)$ by irreducibility of $\Hom_A(P, I)$, and yields complete duality $X \text{ i-rigid over } A \iff D(X) \text{ i-rigid over } A^{\mathrm{op}}$.
+  \item \textbf{Rank-Theoretic Explanation of the Stated $2n$ Bound:} The $2n$ bound is already part of the MathOverflow question. We explain it as a dimension bound: uniqueness of nonnegative multiplicity combinations makes the $(\topmod, \soc)$-vectors of indecomposable summands $\mathbb{Z}$-linearly independent in $\mathbb{Z}^{2n}$, forcing $m \le 2n$.
+  \item \textbf{Sharp Separations from Ordinary Rigidity and $\tau$-Rigidity:} Over hereditary $kA_3$ ($0 \to 1 \to 2$), $S_0 \oplus S_2 = I_0 \oplus P_2$ is rigid ($\Ext^1 = 0$) yet \emph{not} i-rigid (its off-diagonal map $P_0 \xrightarrow{\sim} I_2$ obstructs open-orbit rigidity), whereas $S_1$ is neither projective nor injective yet i-rigid. Over non-hereditary $kA_n/J^2$ ($n \ge 3$), $\Hom^{\mathrm{proj}}(\Omega X, \Omega^- X) = 0$ holds universally and an explicit basic i-rigid module attains $\lfloor (3n-1)/2 \rfloor > n$ summands, strictly exceeding the classical $\tau$-rigid/tilting bound $n$.
+\end{enumerate}
+The accompanying Lean 4.36.0 project formalizes the abstract preadditive-category lifting and null-homotopy lemmas, a conditional uniqueness-to-rank argument, and combinatorial encodings of the examples. It does not construct the concrete category $\modcat(A)$, the algebraic-group action, or a proof that the encoded quiver models realize those categories. The supplied Gemini build report is accepted; the source contains no Mathlib imports or \texttt{sorry} placeholders. The independent Python verifier passed all five suites; these finite checks complement rather than replace the general mathematical arguments.
+\end{abstract}
+
+\section{Introduction and Problem Context}
+
+Let $A$ be a finite-dimensional algebra over a field $k$, and let $\modcat(A)$ denote the category of finite-dimensional left $A$-modules. Given $X \in \modcat(A)$, choose a projective presentation and an injective copresentation
+\begin{equation}\label{eq:pres}
+  0 \longrightarrow \Omega X \xrightarrow{\;\iota\;} P \xrightarrow{\;\pi\;} X \longrightarrow 0, \qquad
+  0 \longrightarrow X \xrightarrow{\;j\;} I \xrightarrow{\;q\;} \Omega^- X \longrightarrow 0
+\end{equation}
+(for minimal presentations, $P = P(\topmod X)$ is the projective cover and $I = I(\soc X)$ is the injective hull; notably, all homological results of Section~\ref{sec:homological} hold for \emph{arbitrary} projective and injective presentations).
+
+\begin{definition}[i-Rigid Modules, \href{https://mathoverflow.net/questions/514150/modules-determined-by-their-top-and-socle}{MO 514150}]
+A module $X \in \modcat(A)$ is called \emph{i-rigid} if:
+\begin{enumerate}
+  \item $\Ext_A^1(X, X) = 0$ (ordinary rigidity), and
+  \item every morphism $\varphi : \Omega X \to \Omega^- X$ factoring through an injective module (equivalently, through a projective module) is zero.
+\end{enumerate}
+\end{definition}
+
+In \href{https://mathoverflow.net/questions/514150/modules-determined-by-their-top-and-socle}{MathOverflow 514150}, the author observed that i-rigid modules are uniquely determined by $(\soc X, \topmod X)$, hence have at most $2n$ non-isomorphic indecomposable summands (where $n$ is the number of simple $A$-modules), and asked where these defining properties arise naturally and what conceptual interpretation underlies them. A related classical result of Bongartz and Smal\o{} \cite{BongartzSmalo1986} proves top-and-socle determination for modules in preprojective components of Auslander--Reiten quivers; that is a different hypothesis and module class. Bakke and Smal\o{} \cite{BakkeSmalo1987} prove a similar determination statement for directing modules, again under a different hypothesis.
+
+\takeaway{Conceptual Answer}{Define $f_X := j \circ \pi : P \to I$ and the 2-term complex $C_X := (0 \to P \xrightarrow{f_X} I \to 0) \in \mathcal{K}^b(\modcat A)$. Then $X$ is i-rigid \emph{if and only if} $\Hom_{\mathcal{K}^b}(C_X, C_X[1]) = 0$, equivalently the differential of the $\Aut_A(P) \times \Aut_A(I)$ orbit map at $f_X$ is surjective. This implies that the orbit is open; the converse holds when the orbit map is separable (for example, in characteristic zero). Thus i-rigidity is the projective-to-injective analogue of the open-orbit criterion for $\tau$-rigidity.}
+
+\section{Universal Obstruction Short Exact Sequence and Homotopy Rigidity}\label{sec:homological}
+
+Let $f_X := j \circ \pi : P \to I$, so that $\im(f_X) \cong X$, $\ker(f_X) = \Omega X$, and $\coker(f_X) = \Omega^- X$. Viewing $C_X = (0 \to P \xrightarrow{f_X} I \to 0)$ in the bounded homotopy category $\mathcal{K}^b(\modcat A)$ (with $P$ in degree $0$ and $I$ in degree $1$), a chain map $C_X \to C_X[1]$ is simply a morphism $h \in \Hom_A(P, I)$, and it is null-homotopic if and only if there exist $s_0 \in \End_A(P)$ and $s_1 \in \End_A(I)$ such that $h = f_X s_0 + s_1 f_X$. Thus
+\[
+  \Hom_{\mathcal{K}^b}(C_X, C_X[1]) \;=\; \frac{\Hom_A(P, I)}{f_X \End_A(P) + \End_A(I) f_X}.
+\]
+Let $\Hom_A^{\mathrm{proj}}(\Omega X, \Omega^- X)$ and $\Hom_A^{\mathrm{inj}}(\Omega X, \Omega^- X)$ denote the subspaces of morphisms $\Omega X \to \Omega^- X$ factoring through a projective or injective module, respectively.
+
+\begin{lemma}[Projective--Injective Factorization Equivalence]\label{lem:fact}
+For any $X \in \modcat(A)$ with presentations \eqref{eq:pres},
+\[
+  \Hom_A^{\mathrm{proj}}(\Omega X, \Omega^- X) \;=\; \Hom_A^{\mathrm{inj}}(\Omega X, \Omega^- X) \;=\; \im\bigl(\Phi : \Hom_A(P, I) \to \Hom_A(\Omega X, \Omega^- X),\; h \mapsto q \circ h \circ \iota\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+If $\varphi = v \circ u$ factors through a projective $Q$, lifting $v : Q \to \Omega^- X$ along the epimorphism $q : I \twoheadrightarrow \Omega^- X$ to $v' : Q \to I$ gives $\varphi = q \circ (v' u)$, factoring through the injective $I$. Conversely, if $\varphi = b \circ a$ factors through an injective $E$, extending $a : \Omega X \to E$ along the monomorphism $\iota : \Omega X \hookrightarrow P$ to $a' : P \to E$ gives $\varphi = (b a') \circ \iota$, factoring through the projective $P$. Finally, lifting $b a' : P \to \Omega^- X$ along $q$ to $h : P \to I$ yields $\varphi = q \circ h \circ \iota = \Phi(h)$; conversely, $\Phi(h) = (q h) \circ \iota$ manifestly factors through $P$.
+\end{proof}
+
+\begin{theorem}[Universal Obstruction Short Exact Sequence]\label{thm:ses}
+For every $X \in \modcat(A)$ with presentations \eqref{eq:pres}, there is a canonical short exact sequence of $k$-vector spaces:
+\begin{equation}\label{eq:ses}
+  0 \longrightarrow \Ext_A^1(X, X) \xrightarrow{\;\Psi\;} \Hom_{\mathcal{K}^b}(C_X, C_X[1]) \xrightarrow{\;\overline{\Phi}\;} \Hom_A^{\mathrm{proj}}(\Omega X, \Omega^- X) \longrightarrow 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Identify $\Ext_A^1(X, X) \cong \Hom_A(\Omega X, X) / \iota^* \Hom_A(P, X)$.
+
+\emph{Step 1: $\overline{\Phi}$ is well-defined and surjective.} For any $h = f_X s_0 + s_1 f_X$, we have $q f_X = q j \pi = 0$ and $f_X \iota = j \pi \iota = 0$, so $\Phi(h) = q f_X s_0 \iota + q s_1 f_X \iota = 0$. Hence $\Phi$ descends to $\overline{\Phi} : \Hom_{\mathcal{K}^b}(C_X, C_X[1]) \to \Hom_A^{\mathrm{proj}}(\Omega X, \Omega^- X)$, which is surjective by Lemma~\ref{lem:fact}.
+
+\emph{Step 2: Construction of $\Psi$ and exactness at the middle term.} Given $\alpha \in \Hom_A(\Omega X, X)$, since $I$ is injective and $\iota$ is a monomorphism, $j \circ \alpha : \Omega X \to I$ extends to some $h \in \Hom_A(P, I)$ with $h \circ \iota = j \circ \alpha$. Then $\Phi(h) = q h \iota = q j \alpha = 0$. Conversely, if $h \in \Hom_A(P, I)$ satisfies $\Phi(h) = q h \iota = 0$, exactness of $0 \to X \xrightarrow{j} I \xrightarrow{q} \Omega^- X \to 0$ yields a unique $\alpha \in \Hom_A(\Omega X, X)$ with $h \circ \iota = j \circ \alpha$.
+
+\emph{Step 3: Well-definedness and injectivity of $\Psi$.} Suppose $h \in \Hom_A(P, I)$ and $\alpha \in \Hom_A(\Omega X, X)$ satisfy $h \circ \iota = j \circ \alpha$. We prove that $h$ is null-homotopic \emph{if and only if} $\alpha \in \iota^* \Hom_A(P, X)$:
+\begin{itemize}
+  \item ($\Rightarrow$) If $h = f_X s_0 + s_1 f_X$, then $j \alpha = h \iota = j \pi s_0 \iota + s_1 (j \pi \iota) = j (\pi s_0 \iota)$. Since $j$ is a monomorphism, $\alpha = (\pi s_0) \circ \iota \in \iota^* \Hom_A(P, X)$.
+  \item ($\Leftarrow$) If $\alpha = u \circ \iota$ for $u : P \to X$, lift $u = \pi \circ s_0$ for some $s_0 \in \End_A(P)$ (since $P$ is projective). Then $(h - f_X s_0) \circ \iota = j \alpha - j \pi s_0 \iota = 0$. By exactness of $0 \to \Omega X \xrightarrow{\iota} P \xrightarrow{\pi} X \to 0$, there exists $v : X \to I$ with $h - f_X s_0 = v \circ \pi$. Since $I$ is injective and $j$ is a monomorphism, $v$ extends to $s_1 \in \End_A(I)$ with $s_1 \circ j = v$. Hence $h - f_X s_0 = s_1 j \pi = s_1 f_X$, so $h = f_X s_0 + s_1 f_X$.
+\end{itemize}
+This simultaneously shows that $\Psi([\alpha]) := [h]$ is independent of the choice of lift $h$ and representative $\alpha$, is injective, and satisfies $\im(\Psi) = \ker(\overline{\Phi})$.
+\end{proof}
+
+\begin{theorem}[Master Conceptual Characterization and Self-Duality]\label{thm:master}
+For any $X \in \modcat(A)$, the following conditions are equivalent:
+\begin{enumerate}
+  \item $X$ is i-rigid: $\Ext_A^1(X, X) = 0$ and $\Hom_A^{\mathrm{proj}}(\Omega X, \Omega^- X) = 0$.
+  \item The 2-term complex $C_X = (P \xrightarrow{f_X} I)$ is rigid in $\mathcal{K}^b(\modcat A)$: $\Hom_{\mathcal{K}^b}(C_X, C_X[1]) = 0$.
+  \item The canonical presentation $f_X \in \Hom_A(P, I)$ is infinitesimally rigid under the $\Aut_A(P) \times \Aut_A(I)$-action: $\Hom_A(P, I) = f_X \End_A(P) + \End_A(I) f_X$. (Over an algebraically closed field $k$ of characteristic $0$, or whenever the orbit map is separable, this means the orbit $(\Aut_A(P) \times \Aut_A(I)) \cdot f_X$ is Zariski-open in $\Hom_A(P, I)$.)
+  \item The dual module $D(X) = \Hom_k(X, k) \in \modcat(A^{\mathrm{op}})$ is i-rigid over $A^{\mathrm{op}}$.
+\end{enumerate}
+In particular, every projective module ($\Omega X = 0$) and every injective module ($\Omega^- X = 0$) is i-rigid.
+\end{theorem}
+
+\begin{proof}
+$(1) \Leftrightarrow (2) \Leftrightarrow (3)$ is immediate from Theorem~\ref{thm:ses}. For $(1) \Leftrightarrow (4)$, passing to the opposite category $\modcat(A)^{\mathrm{op}} \simeq \modcat(A^{\mathrm{op}})$ swaps $P \leftrightarrow I$, $\Omega X \leftrightarrow \Omega^- X$, and $f_X s_0 + s_1 f_X \leftrightarrow s_1^{\mathrm{op}} f_X^{\mathrm{op}} + f_X^{\mathrm{op}} s_0^{\mathrm{op}}$, preserving condition~(3) identically.
+\end{proof}
+
+\begin{remark}[Natural Contexts Where i-Rigid Modules Arise]
+Theorem~\ref{thm:master} explains where i-rigidity naturally lives in representation theory:
+\begin{enumerate}
+  \item \textbf{Geometric Presentation Spaces (Voigt's Lemma):} Just as rigid modules ($\Ext_A^1(X, X) = 0$) correspond to open orbits in module varieties $\modcat_d(A)$, and $\tau$-rigid pairs $(M, Q)$ correspond to open orbits in \emph{projective} presentation spaces $\Hom_A(P_1, P_0)$ (Adachi--Iyama--Reiten \cite{AIR2014}, Demonet--Iyama--Jasso), \textbf{i-rigid modules have open orbits in \emph{projective-to-injective} presentation spaces $\Hom_A(P, I)$; over an algebraically closed field with separable orbit maps (in particular, in characteristic zero), the converse holds}.
+  \item \textbf{Why $(\topmod X, \soc X)$ Uniquely Determines $X$:} Since $\Hom_A(P, I)$ is an irreducible affine space, any two nonempty Zariski-open orbits intersect. Thus if $X$ and $Y$ are i-rigid with $\topmod X \cong \topmod Y$ ($P_X \cong P_Y = P$) and $\soc X \cong \soc Y$ ($I_X \cong I_Y = I$), then $f_X$ and $f_Y$ lie in the same $\Aut_A(P) \times \Aut_A(I)$-orbit, whence $X \cong \im(f_X) \cong \im(f_Y) \cong Y$.
+  \item \textbf{Self-Dual Counterpart to $\tau$-Rigidity:} Unlike $\tau$-rigidity (which is asymmetric and depends on $P_1 \to P_0$), i-rigidity is completely left--right self-dual ($D : \modcat(A) \leftrightarrow \modcat(A^{\mathrm{op}})$).
+\end{enumerate}
+\end{remark}
+
+\section{A Rank-Theoretic Explanation of the Stated \texorpdfstring{$2n$}{2n} Summand Bound}
+
+The $2n$ upper bound is already stated in the MathOverflow question. Let $n$ be the number of isomorphism classes of simple $A$-modules. If $X = \bigoplus_{i=1}^m X_i$ is a basic i-rigid module, then every direct sum $\bigoplus_{i=1}^m X_i^{a_i}$ ($a_i \in \mathbb{N}$) is again i-rigid (both $\Ext^1 = 0$ and $\Hom^{\mathrm{proj}} = 0$ are additive in each slot).
+
+\begin{theorem}[Linear-Algebraic Rank Lemma for the $2n$ Bound]\label{thm:2n}
+Let $X_1, \dots, X_m$ be pairwise non-isomorphic indecomposable modules whose nonnegative multiplicity combinations $\bigoplus_{i=1}^m X_i^{a_i}$ are uniquely determined up to isomorphism by their aggregate $(\topmod, \soc)$ vector in $\mathbb{N}^n \times \mathbb{N}^n$. Then the vectors $v_i = \bigl([\topmod X_i], [\soc X_i]\bigr) \in \mathbb{Z}^{2n}$ are $\mathbb{Z}$-linearly independent, and hence $m \le 2n$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\sum_{i=1}^m c_i v_i = 0$ with $c_i \in \mathbb{Z}$. Splitting $c_i = a_i - b_i$ with $a_i = \max(c_i, 0) \in \mathbb{N}$ and $b_i = \max(-c_i, 0) \in \mathbb{N}$ gives $\sum_i a_i v_i = \sum_i b_i v_i$, so $\bigoplus X_i^{a_i}$ and $\bigoplus X_i^{b_i}$ have identical $(\topmod, \soc)$. By uniqueness and Krull--Schmidt, $a_i = b_i$ for all $i$, so $c_i = 0$. By integer Gaussian elimination, any matrix with $m > 2n$ columns in $\mathbb{Z}^{2n}$ has a nontrivial integer kernel, so $m \le 2n$.
+\end{proof}
+
+\section{Sharp Separations from Ordinary Rigidity and \texorpdfstring{$\tau$}{tau}-Rigidity}
+
+\begin{proposition}[Strict Separation from Ordinary Rigidity on Hereditary $kA_3$]\label{prop:kA3}
+Let $A = k(0 \to 1 \to 2)$ be the hereditary path algebra of linearly oriented $A_3$ (so $P_0 = I_2 = [0,2]$, $P_1 = [1,2]$, $P_2 = S_2$, $I_0 = S_0$, $I_1 = [0,1]$).
+\begin{enumerate}
+  \item $X = S_0 \oplus S_2 = I_0 \oplus P_2$ is \emph{rigid} ($\Ext_A^1(X, X) = 0$) and a direct sum of an injective and a projective module (each individually i-rigid), yet $X$ is \emph{not} i-rigid: $\Omega X = P_1$, $\Omega^- X = I_1$, $\dim_k \Hom_A^{\mathrm{proj}}(P_1, I_1) = 1$, and in $\Hom_A(P_0 \oplus P_2, I_0 \oplus I_2) \cong k^3$, every element of $f_X \End(P) + \End(I) f_X$ has zero off-diagonal component $P_0 \to I_2$, missing the isomorphism $h_0 = (P_0 \xrightarrow{\sim} I_2)$.
+  \item Conversely, $S_1$ is neither projective nor injective, yet $\Hom_A(P_1, I_1) = k \cdot f_{S_1} = f_{S_1} \End_A(P_1) + \End_A(I_1) f_{S_1}$, so $S_1$ \emph{is} i-rigid.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Strict Separation from $\tau$-Rigidity on $kA_n/J^2$, All $n \ge 3$]\label{prop:rad2}
+Let $A_n^{\mathrm{rad}^2} = k(0 \to 1 \to \dots \to n-1) / J^2$ ($n \ge 3$), whose indecomposable modules are the $n$ simples $S_0,\dots,S_{n-1}$ and the $n - 1$ projective-injective uniserial modules $P_i = I_{i+1} = [i, i+1]$ ($0 \le i \le n-2$), with $P_{n-1} = S_{n-1}$ and $I_0 = S_0$.
+\begin{enumerate}
+  \item For \emph{every} module $X \in \modcat(A_n^{\mathrm{rad}^2})$, $\Hom_A^{\mathrm{proj}}(\Omega X, \Omega^- X) = 0$. (Indeed, $\Omega S_i = S_{i+1}$ for $i < n-1$ and $\Omega^- S_j = S_{j-1}$ for $j > 0$; any map $S_{i+1} \to P_k \to S_{j-1}$ through $P_k$ ($k < n-1$) vanishes because $\soc(P_k) = S_{k+1}$ maps to $0$ in $\topmod(P_k) = S_k$, while $P_{n-1} = S_{n-1}$ has $\Hom(S_{n-1}, S_{j-1}) = 0$ since $j - 1 \le n - 2$.)
+  \item Consequently, the basic module
+  \[
+    X_n \;:=\; \bigoplus_{i=0}^{n-2} P_i \;\oplus\; \bigoplus_{j=0}^{\lfloor (n-1)/2 \rfloor} S_{2j}
+  \]
+  is i-rigid (as $\Ext^1(S_a, S_b) \neq 0 \iff b = a + 1$ cannot occur among even-indexed simples) and has $(n - 1) + \lceil n/2 \rceil = \lfloor (3n - 1)/2 \rfloor > n$ non-isomorphic indecomposable summands for every $n \ge 3$ (e.g., $4 > 3$ for $n = 3$, $7 > 5$ for $n = 5$), strictly exceeding the classical $\tau$-rigid / tilting bound $n$.
+\end{enumerate}
+\end{proposition}
+
+\section{Formalization Scope and Computational Checks}
+
+The Lean project is a partial formalization of the arguments in Sections 2--4. \texttt{HomologicalEquivalence.lean} proves the factorization and lifting/null-homotopy criteria in a user-defined preadditive category with projective/injective presentation data; it does not construct $\modcat(A)$, an Ext vector-space object, or the induced short exact sequence as a sequence of vector spaces. \texttt{RankBound.lean} proves the integer-linear-algebra implication from a supplied uniqueness hypothesis to the $2n$ bound; the module-theoretic uniqueness premise is not derived there. \texttt{Separations.lean} encodes the $A_3$ calculation arithmetically and the radical-square-zero indecomposables through hand-specified combinatorial predicates for projectivity, Ext, syzygies, and nonzero compositions; it does not construct the corresponding module categories or prove the encoding faithful. No algebraic group, orbit map, tangent space, or Zariski-open subset is formalized.
+
+The supplied Lean package reports Lean 4.36.0, 930 lines, 32 theorem declarations, zero Mathlib dependencies and no \texttt{sorry} placeholders. The successful-build report from Gemini is accepted for this intake; no second local Lean compilation was performed. The independent Python 3 verifier (\texttt{verify\_mo514150.py}) was executed locally and all five suites passed. Its exhaustive checks cover the finite basic-module cases for $kA_3$ and $kA_3/J^2$ and sample parameters $n=3,\ldots,7$; they are consistency checks, not proofs of the general theorems.
+
+\begin{table}[!htbp]
+\centering
+\caption{Scope of the Lean 4.36.0 encodings and independent Python 3 checks.}
+\label{tab:verification}
+\small
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xrr}
+\toprule
+\textbf{Module / Script} & \textbf{Verified Content \& Key Theorem Names} & \textbf{Lines} & \textbf{Theorems} \\
+\midrule
+\texttt{HomologicalEquivalence.lean} & Abstract preadditive-category factorization and lifting/null-homotopy criteria; no concrete $\modcat(A)$ instance or vector-space SES object. & 355 & 15 \\
+\texttt{RankBound.lean} & Integer linear algebra and conditional uniqueness-to-$2n$ implication (uniqueness is a hypothesis). & 326 & 10 \\
+\texttt{Separations.lean} & Arithmetic and combinatorial encodings of $kA_3$ and $kA_n/J^2$; no actual module-category construction. & 183 & 4 \\
+\texttt{Main.lean} \& \texttt{MO514150.lean} & Packages the abstract lemmas and encoded models. & 66 & 3 \\
+\texttt{verify\_mo514150.py} & Finite exact-arithmetic consistency checks for the listed small cases and $n=3$--$7$; not a general proof. & --- & 5 suites \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{MO514150}
+\texttt{kevkev1695}, \emph{Modules determined by their top and socle}, MathOverflow question 514150 (August 11, 2026), \url{https://mathoverflow.net/questions/514150/modules-determined-by-their-top-and-socle}.
+
+\bibitem{LeftToSolve514150}
+Left to Solve, Problem \texttt{mo-514150}, \url{https://lefttosolve.com/p/mo-514150}.
+
+\bibitem{AIR2014}
+T. Adachi, O. Iyama, and I. Reiten, \emph{$\tau$-tilting theory}, Compositio Mathematica \textbf{150} (2014), no.~3, 415--452.
+
+\bibitem{BongartzSmalo1986}
+K. Bongartz and S. O. Smal\o{}, \emph{Modules determined by their tops and socles}, Proceedings of the American Mathematical Society \textbf{96} (1986), no.~1, 34--38. DOI: \href{https://doi.org/10.1090/S0002-9939-1986-0813804-0}{10.1090/S0002-9939-1986-0813804-0}.
+
+\bibitem{BakkeSmalo1987}
+O. Bakke and S. O. Smal\o{}, \emph{Modules with the same socles and tops as a directing module are isomorphic}, Communications in Algebra \textbf{15} (1987), nos.~1--2, 1--9. DOI: \href{https://doi.org/10.1080/00927878708823409}{10.1080/00927878708823409}.
+
+\bibitem{ARS1997}
+M. Auslander, I. Reiten, and S. O. Smal\o{}, \emph{Representation Theory of Artin Algebras}, Cambridge Studies in Advanced Mathematics \textbf{36}, Cambridge University Press, 1997.
+\end{thebibliography}
+
+\end{document}

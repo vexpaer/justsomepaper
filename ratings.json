@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "Counts recalculated from project records; Dalfó–Fiol–Reyes added as Pending pending a six-dimension O.W.L. assessment.",
+  "assessment_note": "132 projects have provisional six-component scores; 22 remain Pending in ratings.json. This registry covers 154 entries, matching the top-level README's 154 indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -3991,6 +3991,24 @@
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/dalfo-fiol-reyes-three-quarters-circulant"
       ],
       "assessment_date": "2026-12-06"
+    },
+    "papers/mo514150-irigid-modules": {
+      "grade": "Pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending six-dimension O.W.L. assessment. Mathematics and Lean priority are separately provisional; Lean coverage is limited to abstract categorical lemmas, a conditional rank implication and combinatorial encodings.",
+      "review_note": "Assess the six O.W.L. dimensions after repository CI replay. Do not award end-to-end Lean credit: no concrete mod(A) category, Ext vector-space sequence, or algebraic-group/orbit geometry is formalized. The 2n bound is already stated in MathOverflow 514150.",
+      "scope_review_date": "2026-12-06",
+      "evidence": [
+        "https://mathoverflow.net/questions/514150/modules-determined-by-their-top-and-socle",
+        "https://doi.org/10.1090/S0002-9939-1986-0813804-0",
+        "https://doi.org/10.1080/00927878708823409",
+        "https://github.com/search?q=%22MO514150%22&type=code",
+        "https://github.com/search?q=%22iRigid_iff_homotopyRigid%22&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo514150-irigid-modules"
+      ],
+      "assessment_date": "2026-12-06",
+      "assessment_scope": "Pending O.W.L. score. Mathematics is provisionally first for the conceptual i-rigid characterization and obstruction sequence; the 2n bound is already in the question. Lean priority is restricted to abstract categorical lemmas and combinatorial encodings, not an end-to-end module-category or orbit-geometry formalization."
     }
   }
 }

@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**124 research paper directories · 29 independent formalizations · 153 indexed projects**
+**125 research paper directories · 29 independent formalizations · 154 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -47,13 +47,15 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 377654 — Frobenius algebra lattice bases](papers/mo377654-frobenius-algebra-lattice-basis/) | Provisional original counterexamples to lattice existence and determination; diamond and kite realizations, not a full classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo377654-frobenius-algebra-lattice-basis-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo377654-frobenius-algebra-lattice-basis-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo377654-frobenius-algebra-lattice-basis-lean.yml) | 🥚 Pending |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
-### Representation theory (2)
+### Representation theory (3)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
 | [MO 511777 — derived brick objects of cyclic Nakayama algebras](papers/mo511777-derived-brick-nakayama/) | Provisional first proof of the exact dichotomy: every derived brick is a shift of a brick module iff t=1 or s divides t. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo511777-derived-brick-nakayama-v1.0.0) | [![MO 511777](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511777-derived-brick-nakayama-lean.yml?branch=main&label=MO%20511777)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511777-derived-brick-nakayama-lean.yml) Partial Lean formalization only; no concrete D^b instance. | 🥚 Pending |
 
 | [MO 466063 — epi-sourced Auslander–Reiten sequences](papers/mo466063-epi-sourced-ar-sequences/) | Provisional first explicit Type $A_n$ criterion (classical hook/cohook specialization) and elementary Artin-algebra obstructions; no general classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo466063-epi-sourced-ar-sequences-v1.0.0) | [![MO466063](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo466063-epi-sourced-ar-sequences.yml?branch=main&label=MO%20466063)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo466063-epi-sourced-ar-sequences.yml) Python + manuscript + Lean model CI configured; original Lean ZIP recovered, Gemini build reported; combinatorial/abstract model only. | 🥚 Pending |
+| [MO 514150 — i-rigid modules as open orbits](papers/mo514150-irigid-modules/) | Universal obstruction sequence and projective-to-injective homotopy-rigidity criterion, self-duality and sharp examples; the $2n$ bound is already in the question. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514150-irigid-modules-v1.0.0) | [![MO514150](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514150-irigid-modules.yml?branch=main&label=MO%20514150)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514150-irigid-modules.yml) Partial abstract Lean and combinatorial encodings only; no concrete mod(A) or orbit geometry. | 🥚 Pending |
+
 ### Graph theory (43)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |

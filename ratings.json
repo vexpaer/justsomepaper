@@ -18,7 +18,7 @@
     "P": 83,
     "D": 29,
     "T": 6,
-    "Pending": 6
+    "Pending": 19
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -3771,6 +3771,170 @@
       ],
       "assessment_date": "2026-12-05",
       "assessment_scope": "Provisional six-dimension assessment based on the supplied manuscript, four Lean modules, the zero-dependency Python verifier (executed successfully), the original 2022 JIS Conjecture 6 statement, and targeted scholarly/GitHub priority searches. No equivalent earlier proof or Lean implementation was located; global priority remains provisional. The explicit threshold is conservative, and Conjecture 7 is outside the claim."
+    },
+    "papers/alexandersson-kebede-conjecture-521": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/alexandersson-kebede-conjecture-521"
+      ]
+    },
+    "papers/booher-higher-a-numbers-disproof": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/booher-higher-a-numbers-disproof"
+      ]
+    },
+    "papers/c11-qubit-depolarizing-structure": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/c11-qubit-depolarizing-structure"
+      ]
+    },
+    "papers/claesson-kitaev-demier-beta01-fixed-points": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/claesson-kitaev-demier-beta01-fixed-points"
+      ]
+    },
+    "papers/dilcher-ulas-sparse-poly-conjecture1": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/dilcher-ulas-sparse-poly-conjecture1"
+      ]
+    },
+    "papers/kimberling-moses-conjecture-6": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/kimberling-moses-conjecture-6"
+      ]
+    },
+    "papers/mo377654-frobenius-algebra-lattice-basis": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo377654-frobenius-algebra-lattice-basis"
+      ]
+    },
+    "papers/mo511777-derived-brick-nakayama": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo511777-derived-brick-nakayama"
+      ]
+    },
+    "papers/shiu-lau-problem-5-2": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/shiu-lau-problem-5-2"
+      ]
+    },
+    "papers/zhou-wang-revised-ascent-2122-2212": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/zhou-wang-revised-ascent-2122-2212"
+      ]
+    },
+    "formalizations/czap-pseudograph-proper-factors": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/czap-pseudograph-proper-factors"
+      ]
+    },
+    "formalizations/mo469031-isbell-duality-monoids": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in README but has not yet received a six-dimension O.W.L. assessment.",
+      "review_note": "Assess after the project-specific priority and verification review.",
+      "assessment_date": "2026-12-05",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/mo469031-isbell-duality-monoids"
+      ]
+    },
+    "formalizations/g4-kerr-kruskal-hadamard": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: this is a scoped Lean-only formalization with provisional narrow Lean priority; a six-dimension O.W.L. score has not yet been assessed. No mathematical novelty is claimed.",
+      "review_note": "Assess after the first collection CI replay and independent Lean audit; preserve the distinction between Kerr prior art and the narrow Kruskal-box/Dirichlet-kernel formalization scope.",
+      "scope_review_date": "2026-12-05",
+      "evidence": [
+        "https://open-quantum-problems.vercel.app/p/G4",
+        "https://arxiv.org/abs/1502.06582",
+        "https://github.com/abdulrahimiqbal/KerrFormalization",
+        "https://scientia.lumenary.academy/en/math/lessons/relativity/",
+        "https://github.com/search?q=kruskal_boost_preserves_box&type=code",
+        "https://github.com/search?q=wedge_reflection_breaks_right_box&type=code",
+        "https://github.com/search?q=dirichletKernel_vanishes_left&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/g4-kerr-kruskal-hadamard"
+      ],
+      "assessment_date": "2026-12-05"
     }
   }
 }

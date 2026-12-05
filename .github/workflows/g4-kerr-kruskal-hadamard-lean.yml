@@ -1,0 +1,90 @@
+name: G4 Kerr-Kruskal Hadamard — Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/g4-kerr-kruskal-hadamard/**'
+      - '.github/workflows/g4-kerr-kruskal-hadamard-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/g4-kerr-kruskal-hadamard/**'
+      - '.github/workflows/g4-kerr-kruskal-hadamard-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+      - name: Build and audit
+        working-directory: formalizations/g4-kerr-kruskal-hadamard
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' G4_Kerr_Kruskal_Hadamard.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lean G4_Kerr_Kruskal_Hadamard.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          output = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "kerrDelta_at_M_neg", "kerr_vieta_horizons",
+              "kerr_surface_gravity_pos", "kerr_equatorial_ergoregion",
+              "kerr_superradiance_window", "kruskal_boost_preserves_box",
+              "wedge_reflection_breaks_right_box",
+              "dirichletKernel_vanishes_left", "dirichletKernel_vanishes_right",
+              "dirichletKernel_anti_left", "dirichletKernel_anti_right",
+              "dirichlet_isometry_forced_zero", "two_point_cauchy_schwarz",
+              "cert_g4_kerr_subextremal_ergo",
+              "cert_g4_kruskal_boost_and_reflection",
+              "cert_g4_dirichlet_mirror_kernel",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [line for line in output.splitlines()
+                       if name in line and ("depends on axioms:" in line
+                                            or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              if "depends on axioms:" in line:
+                  raw = line.split("depends on axioms:", 1)[1].strip()
+                  actual = {part.strip() for part in raw.strip("[]").split(",") if part.strip()}
+              else:
+                  actual = set()
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+          PY
+      - name: Independent Python verification
+        run: python3 verify_G4_kerr_kruskal.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g4-kerr-kruskal-hadamard-lean-axioms
+          path: formalizations/g4-kerr-kruskal-hadamard/lean-axioms.txt
+          if-no-files-found: warn
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=g4-kerr-kruskal-hadamard-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=g4-kerr-kruskal-hadamard/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/g4-kerr-kruskal-hadamard"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "G4 Kerr-Kruskal Hadamard structural formalization v1.0.0" --notes "Lean-only scoped formalization. No mathematical priority is claimed. Kerr horizon/ergoregion formalization overlaps prior KerrFormalization. Provisional Lean priority is restricted to the G4-specific Kruskal box/reflection and abstract Dirichlet image-kernel package. It does not construct a Hadamard state or solve official G4, which remains Sharp · Improved."

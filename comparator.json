@@ -2,10 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "LangtonTorus3xn.first_reset_3xn",
-    "LangtonTorus3xn.blackCount_le_8",
-    "LangtonTorus3xn.period_3xn",
-    "LangtonTorus3xn.period_3xn_mirror"
+    "ModularityEditDistance.balanced_cut_double_count",
+    "ModularityEditDistance.pure_deletion_bound_at_most_one_leaf",
+    "ModularityEditDistance.mcDiarmid_skerman_question_4"
   ],
   "permitted_axioms": [
     "propext",

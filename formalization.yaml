@@ -1,0 +1,56 @@
+version: v0.4
+project:
+  name: A universal edit-distance bound for positive modularity
+  description: Universal edge-edit upper bound, a pure-deletion variant with explicit degree hypotheses, and the balanced-cut identity.
+  authors:
+  - Ximing Wang
+  responsible_maintainers:
+  - Ximing Wang
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ['05C35', '05C82']
+sources:
+- title: Complete Graphs Maximize Modularity Edit Distance, version 1.0.0
+  id: https://doi.org/10.5281/zenodo.24655260
+  location: https://zenodo.org/records/24655260
+  authors: [Ximing Wang]
+  type: preprint
+  relationship: adapts
+  note: Only the Lean code with an explicit Apache-2.0 header is adapted. No licence is asserted over the source PDF or TeX.
+- title: On Graphs with Modularity Zero or Near-Zero
+  id: https://doi.org/10.37236/12644
+  authors: [Colin McDiarmid, Fiona Skerman]
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Positive two-part modularity via edge edits with the stated graph-size bounds; pure deletion only under the displayed degree hypotheses. Does not re-prove the known complete-graph lower bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Ported the archived proof to Lean modules and independently audited the declaration closures. The original package reports AI assistance.
+  spend_usd: not tracked
+review:
+  status: self-assessed
+  notes: No independent human review or new priority assertion.
+alignment:
+  namespace: ModularityEditDistance
+  statements:
+  - source: Matching theorem in the pinned original Lean version.
+    lean: ModularityEditDistance.balanced_cut_double_count
+    module: Solution
+    status: proved
+  - source: Matching theorem in the pinned original Lean version.
+    lean: ModularityEditDistance.pure_deletion_bound_at_most_one_leaf
+    module: Solution
+    status: proved
+  - source: Matching theorem in the pinned original Lean version.
+    lean: ModularityEditDistance.mcDiarmid_skerman_question_4
+    module: Solution
+    status: proved

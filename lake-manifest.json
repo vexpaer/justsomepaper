@@ -1,12 +1,12 @@
 {
-  "version": "1.3.0",
+  "version": "1.2.0",
   "packagesDir": ".lake/packages",
   "packages": [
     {
-      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "url": "https://github.com/leanprover-community/mathlib4",
       "type": "git",
       "subDir": null,
-      "scope": "",
+      "scope": "leanprover-community",
       "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "name": "mathlib",
       "manifestFile": "lake-manifest.json",
@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "PalomarOEIS395523",
+  "name": "formal_conjectures",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

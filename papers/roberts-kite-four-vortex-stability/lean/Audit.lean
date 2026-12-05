@@ -3,6 +3,7 @@ import C1HomogeneousMidpoint
 import C1HopfAnalyticQuintic
 import C1HopfFiniteHomological
 import C1HopfPhysicalTwist
+import C1HopfPhysicalStabilityBridge
 import C1HopfRadialTravel
 import C1HopfTwistScale
 import C1HopfRegularIntegrals
@@ -607,3 +608,4 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_standard_quartic_homological
 #print axioms KiteDynamics.c1_hopf_standard_quartic_eval
 #print axioms KiteDynamics.c1_hopf_physical_analytic_standard_normal_form
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_quartic_twist

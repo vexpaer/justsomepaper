@@ -1,7 +1,11 @@
 import C1HopfPhysicalTwist
 import C1HopfAnalyticStandard
+import Mathlib.Analysis.Asymptotics.Defs
 
 namespace KiteDynamics
+
+open MvPolynomial Matrix Filter Asymptotics
+open scoped Topology
 
 set_option maxHeartbeats 800000
 

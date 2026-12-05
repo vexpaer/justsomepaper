@@ -131,7 +131,7 @@ theorem c1_hopf_physical_normal_form_scaled_remainder :
     c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
   let R : C1Phase → ℝ := fun x =>
     c1SectionEnergy (kiteCirculation k l) k l (Θ (L x)) -
-      (c + c1HopfNormalQuadratic (Real.sqrt (c1ReducedTrace k l / 2)) x +
+      (c + c1HopfNormalQuadratic (Real.sqrt (c1ReducedTrace k l) / Real.sqrt 2) x +
         eval x (c1HopfStandardQuartic false a b d))
   have hR : C1ScalarOrder R 6 := by
     simpa [R] using hrem
@@ -216,15 +216,15 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
             C1ScalarOrder
               (fun x => fderiv ℝ
                 (fun z => c1SectionEnergy (kiteCirculation k l) k l (Θ (L z)) -
-                  (c + c1HopfNormalQuadratic (Real.sqrt s) z +
+                  (c + c1HopfNormalQuadratic (Real.sqrt (c1ReducedTrace k l) / Real.sqrt 2) z +
                     eval z (c1HopfStandardQuartic false a b d))) x x) 6 := by
   obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
     c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
   let m := kiteCirculation k l
-  let s := c1ReducedTrace k l / 2
+  let ω := Real.sqrt (c1ReducedTrace k l) / Real.sqrt 2
   let R : C1Phase → ℝ := fun x =>
     c1SectionEnergy m k l (Θ (L x)) -
-      (c + c1HopfNormalQuadratic (Real.sqrt s) x +
+      (c + c1HopfNormalQuadratic ω x +
         eval x (c1HopfStandardQuartic false a b d))
   have hz : CollisionFree (kite k l) := kite_collisionFree ((c1_rotation_nonzero hk hl).1.ne')
   have hLanalytic : AnalyticAt ℝ (fun x : C1Phase => L x) 0 :=
@@ -238,17 +238,28 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
     exact c1_section_energy_analytic_at_kite hz
   have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
     hbase.comp hΘL
+  let Q2 : C1Poly :=
+    C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
+      C ω * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      fun x => eval x Q2 := by
+    funext x
+    simp [Q2, c1HopfNormalQuadratic]
+    ring
+  have hQ2 : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+    rw [hQ2eq]
+    exact c1_eval_analytic Q2 0
   have hN : AnalyticAt ℝ
-      (fun x => c + c1HopfNormalQuadratic (Real.sqrt s) x +
-        eval x (c1HopfStandardQuartic false a b d)) 0 := by
-    fun_prop
+      (fun x => c + c1HopfNormalQuadratic ω x +
+        eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    analyticAt_const.add (hQ2.add (c1_eval_analytic _ 0))
   have hRanalytic : AnalyticAt ℝ R 0 := by
-    simpa [R] using hE.sub hN
+    simpa only [R] using hE.sub hN
   have hR : C1ScalarOrder R 6 := by
-    simpa [R] using hrem
+    simpa only [R,m] using hrem
   have hD := c1_analytic_radial_fderiv_order hRanalytic hR
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
-  simpa [R,m,s] using hD
+  simpa only [R,m] using hD
 
 /-- The radial derivative of the scaled physical remainder is uniformly
 O(h^3) on every fixed bounded set of rescaled states. -/

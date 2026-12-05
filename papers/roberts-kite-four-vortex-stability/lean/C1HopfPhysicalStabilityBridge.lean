@@ -91,7 +91,6 @@ theorem c1_scalar_order_sqrt_scale_bound {f : C1Phase → ℝ}
     calc
       (Real.sqrt h * ‖y‖)^6 ≤ (Real.sqrt h * (M + 1))^6 := by
         gcongr
-        exact hy'
       _ = (Real.sqrt h)^6 * (M + 1)^6 := by rw [mul_pow]
       _ = h^3 * (M + 1)^6 := by rw [hsix]
   calc
@@ -260,8 +259,15 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
       (fun x => c + c1HopfNormalQuadratic ω x +
         eval x (c1HopfStandardQuartic false a b d)) 0 :=
     (analyticAt_const.add hQ).add hP
+  have hR_eq : R =
+      (fun x => c1SectionEnergy m k l (Θ (L x))) -
+        (fun x => c + c1HopfNormalQuadratic (Real.sqrt s) x +
+          eval x (c1HopfStandardQuartic false a b d)) := by
+    funext x
+    rfl
   have hRanalytic : AnalyticAt ℝ R 0 := by
-    simpa [R] using hE.sub hN
+    rw [hR_eq]
+    simpa only [ω] using hE.sub hN
   have hR : C1ScalarOrder R 6 := by
     simpa [R,m,s,ω] using hrem
   have hD := c1_analytic_radial_fderiv_order hRanalytic hR

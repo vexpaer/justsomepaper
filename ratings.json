@@ -3670,10 +3670,12 @@
         "https://github.com/google-deepmind/formal-quantum-computation",
         "https://github.com/Hayata-Yamasaki-Group/lean-quantum",
         "https://qform.al/",
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a19-mahadev-hadamard-decoding"
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/a19-mahadev-hadamard-decoding",
+        "https://github.com/vexpaer/justsomepaper/actions/runs/47465838485",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/a19-mahadev-hadamard-decoding-v1.0.0"
       ],
       "assessment_date": "2026-12-05",
-      "assessment_scope": "Provisional six-component estimate for the scoped Lean formalization only, based on the supplied Lean source, executed Python verifier, Mahadev's original paper, the official A19 statement, and targeted public GitHub/Lean searches. No mathematical novelty credit; global Lean priority remains provisional; CI replay pending."
+      "assessment_scope": "Provisional six-component estimate for the scoped Lean formalization only, based on the supplied Lean source, executed Python verifier, Mahadev's original paper, the official A19 statement, and targeted public GitHub/Lean searches. No mathematical novelty credit; global Lean priority remains provisional. Lean 4.36.0 CI and the 14-theorem axiom audit passed in run 47465838485."
     }
   }
 }

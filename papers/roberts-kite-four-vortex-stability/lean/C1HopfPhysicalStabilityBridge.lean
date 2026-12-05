@@ -170,7 +170,7 @@ theorem c1_analytic_fderiv_norm_order {f : C1Phase → ℝ}
       have hsmall : C1ScalarOrder (fun x => p j (fun _ => x)) (j+1) :=
         hh.congr' (Eventually.of_forall fun x => by dsimp; ring) EventuallyEq.rfl
       exact hsmall.continuousMultilinearMap_apply_eq_zero
-  have hqterm (j : ℕ) (hj : j < n) : p.derivSeries j = 0 := by
+  have hqterm (j : ℕ) (hj : j < n) : ∀ x, p.derivSeries j (fun _ => x) = 0 := by
     have hdiag (x : C1Phase) : p.derivSeries j (fun _ => x) = 0 := by
       rw [p.derivSeries_apply_diag]
       simp [hterm (j+1) (by omega) x]
@@ -180,7 +180,10 @@ theorem c1_analytic_fderiv_norm_order {f : C1Phase → ℝ}
     exact hz.continuousMultilinearMap_apply_eq_zero
   have hpartial : p.derivSeries.partialSum n = 0 := by
     ext x
-    simp [FormalMultilinearSeries.partialSum, hqterm]
+    change (∑ j ∈ Finset.range n, p.derivSeries j (fun _ => x)) = 0
+    apply Finset.sum_eq_zero
+    intro j hj
+    exact hqterm j (Finset.mem_range.mp hj) x
   have horder : (fderiv ℝ f) =O[𝓝 0] fun x => ‖x‖^n := by
     simpa [hpartial] using hq.isBigO_sub_partialSum_pow n
   change (fun x => ‖‖fderiv ℝ f x‖‖) =O[𝓝 0] fun x => ‖x‖^n

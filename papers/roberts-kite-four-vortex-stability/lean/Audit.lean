@@ -618,3 +618,5 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_physical_normal_form_full_derivative_order
 #print axioms KiteDynamics.c1_canonical_differential_to_field_apply
 #print axioms KiteDynamics.c1_analytic_hamiltonian_field_remainder_order
+#print axioms KiteDynamics.c1_uniform_linear_scaled_order
+#print axioms KiteDynamics.c1_weighted_scaled_field_bounds

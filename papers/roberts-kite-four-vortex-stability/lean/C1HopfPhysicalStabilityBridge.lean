@@ -502,4 +502,88 @@ theorem c1_analytic_hamiltonian_field_remainder_order {R : C1Phase → ℝ}
         fun x => ‖x‖^4 := hP.trans hD2
     exact hB.congr' hComp.symm EventuallyEq.rfl
 
+
+/-- A local order estimate becomes uniform on any fixed bounded set under
+a family of linear scalings with operator norm at most the scale parameter. -/
+theorem c1_uniform_linear_scaled_order {F : Type*} [NormedAddCommGroup F]
+    {f : C1Phase → F} {n : ℕ} (hf : f =O[𝓝 0] fun x => ‖x‖^n)
+    (A : ℝ → C1Phase →L[ℝ] C1Phase)
+    (hA : ∀ t : ℝ, 0 < t → t < 1 → ‖A t‖ ≤ t)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧ δ ≤ 1 ∧
+      ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖f (A t y)‖ ≤ C * t^n := by
+  obtain ⟨C,hCpos,hC⟩ := hf.exists_pos
+  obtain ⟨r,hr,hbound⟩ :=
+    Metric.eventually_nhds_iff.mp (isBigOWith_iff.mp hC)
+  let δ : ℝ := min 1 (r / (M+1))
+  have hM' : 0 < M+1 := by linarith
+  refine ⟨C*(M+1)^n, δ, mul_pos hCpos (pow_pos hM' n),
+    lt_min zero_lt_one (div_pos hr hM'), min_le_left _ _, ?_⟩
+  intro t ht htδ y hy
+  have ht1 : t < 1 := htδ.trans_le (min_le_left _ _)
+  have htR : t < r / (M+1) := htδ.trans_le (min_le_right _ _)
+  have hrad : t * (M+1) < r := (lt_div_iff₀ hM').mp htR
+  have hnorm : ‖A t y‖ ≤ t * (M+1) := by
+    calc
+      ‖A t y‖ ≤ ‖A t‖ * ‖y‖ := (A t).le_opNorm y
+      _ ≤ t * ‖y‖ := mul_le_mul_of_nonneg_right (hA t ht ht1) (norm_nonneg _)
+      _ ≤ t * (M+1) :=
+        mul_le_mul_of_nonneg_left (le_trans hy (by linarith)) ht.le
+  have hraw := hbound (by simpa using hnorm.trans_lt hrad)
+  have hraw' : ‖f (A t y)‖ ≤ C * ‖A t y‖^n := by simpa using hraw
+  have hpow : ‖A t y‖^n ≤ (t*(M+1))^n := by gcongr
+  calc
+    ‖f (A t y)‖ ≤ C * ‖A t y‖^n := hraw'
+    _ ≤ C * (t*(M+1))^n := mul_le_mul_of_nonneg_left hpow hCpos.le
+    _ = (C*(M+1)^n)*t^n := by rw [mul_pow]; ring
+
+/-- The anisotropically rescaled perturbation is uniformly of order two,
+both as a vector field and as a linearized vector field. The map A scales
+positions by t and momenta by t^2 (or any operator with the same norm
+bound); B represents the inverse scaling, and the factor t⁻¹ rescales
+time. No assumption about existence of a return map is made here. -/
+theorem c1_weighted_scaled_field_bounds {X : C1Phase → C1Phase}
+    (hX : C1Order X 5)
+    (hDX : (fderiv ℝ X) =O[𝓝 0] fun x => ‖x‖^4)
+    (A B : ℝ → C1Phase →L[ℝ] C1Phase)
+    (hA : ∀ t : ℝ, 0 < t → t < 1 → ‖A t‖ ≤ t)
+    (hB : ∀ t : ℝ, 0 < t → t < 1 → ‖B t‖ ≤ (t^2)⁻¹)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C D δ : ℝ, 0 < C ∧ 0 < D ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖t⁻¹ • B t (X (A t y))‖ ≤ C*t^2 ∧
+        ‖t⁻¹ • (B t).comp ((fderiv ℝ X (A t y)).comp (A t))‖ ≤ D*t^2 := by
+  obtain ⟨C,r,hC,hr,hr1,hCbd⟩ :=
+    c1_uniform_linear_scaled_order hX A hA hM
+  obtain ⟨D,s,hD,hs,hs1,hDbd⟩ :=
+    c1_uniform_linear_scaled_order hDX A hA hM
+  refine ⟨C,D,min r s,hC,hD,lt_min hr hs,?_⟩
+  intro t ht htδ y hy
+  have htr := htδ.trans_le (min_le_left r s)
+  have hts := htδ.trans_le (min_le_right r s)
+  have ht1 := htr.trans_le hr1
+  have hV := hCbd t ht htr y hy
+  have hJ := hDbd t ht hts y hy
+  have hBn := hB t ht ht1
+  have hAn := hA t ht ht1
+  have htn : 0 ≤ t⁻¹ := inv_nonneg.mpr ht.le
+  constructor
+  · rw [norm_smul, Real.norm_of_nonneg htn]
+    calc
+      t⁻¹ * ‖B t (X (A t y))‖ ≤ t⁻¹ * (‖B t‖ * ‖X (A t y)‖) :=
+        mul_le_mul_of_nonneg_left ((B t).le_opNorm _) htn
+      _ ≤ t⁻¹ * ((t^2)⁻¹ * (C*t^5)) := by gcongr
+      _ = C*t^2 := by field_simp [ne_of_gt ht]; ring
+  · rw [norm_smul, Real.norm_of_nonneg htn]
+    have hinner : ‖(fderiv ℝ X (A t y)).comp (A t)‖ ≤ ‖fderiv ℝ X (A t y)‖ * ‖A t‖ :=
+      ContinuousLinearMap.opNorm_comp_le _ _
+    calc
+      t⁻¹ * ‖(B t).comp ((fderiv ℝ X (A t y)).comp (A t))‖ ≤
+          t⁻¹ * (‖B t‖ * ‖(fderiv ℝ X (A t y)).comp (A t)‖) :=
+        mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) htn
+      _ ≤ t⁻¹ * (‖B t‖ * (‖fderiv ℝ X (A t y)‖ * ‖A t‖)) := by gcongr
+      _ ≤ t⁻¹ * ((t^2)⁻¹ * ((D*t^4)*t)) := by gcongr
+      _ = D*t^2 := by field_simp [ne_of_gt ht]; ring
+
 end KiteDynamics

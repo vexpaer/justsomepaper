@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Shiu–Lau Problem 5.2](papers/shiu-lau-problem-5-2/PRIORITY.md): provisional first valid general proof and first Lean formalization; 2025 Theorem 4 had an invalid argument, explicitly reopened in 2026; subsequent K_{2,2n} results are prior special cases.
+
 - [Alexandersson–Kebede cycle-restricted signed sums and A124302](papers/alexandersson-kebede-conjecture-521/PRIORITY.md): first refutation and finite Lean counterexample are prior work (MathDB, 2026-11-07); arbitrary-k strengthening, support characterization and general Lean scope are provisional.
 
 - [Unbounded Roman domination gaps in generalized Blanuša snarks](papers/luiz-vieira-blanusa-roman-gap/PRIORITY.md): original conjecture disproof is prior work; strengthened mathematical result and corresponding Lean priority are provisional.

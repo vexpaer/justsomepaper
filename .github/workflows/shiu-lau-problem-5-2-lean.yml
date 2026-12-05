@@ -1,0 +1,70 @@
+name: Shiu–Lau Problem 5.2 — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/shiu-lau-problem-5-2/**'
+      - '.github/workflows/shiu-lau-problem-5-2-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/shiu-lau-problem-5-2/**'
+      - '.github/workflows/shiu-lau-problem-5-2-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/shiu-lau-problem-5-2
+        run: |
+          set -euo pipefail
+          unzip -q shiu_lau_cordial_lean4.zip -d lean
+          cp Audit.lean lean/
+          cd lean
+          lean --version
+          lake clean
+          lake build
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re, pathlib
+          text = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          names = ["bipartite_zero_edge_packing", "shiu_lau_problem_5_2_strengthened", "shiu_lau_problem_5_2", "no_cordial_when_both_ge_k", "sharpness_k22_k3", "sharpness_k23_k7", "sharpness_star_family"]
+          for name in names:
+              lines = [line for line in text.splitlines() if "'Cordial." + name + "'" in line and ("depends on axioms:" in line or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, (name, lines)
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              actual = {v.strip() for v in m.group(1).split(",") if v.strip()} if m else set()
+              assert actual <= allowed, (name, actual)
+          PY
+          cd ..
+          python3 verify_shiu_lau_cordial.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shiu-lau-lean-axioms
+          path: papers/shiu-lau-problem-5-2/lean/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=shiu-lau-problem-5-2-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" papers/shiu-lau-problem-5-2/shiu_lau_cordial_lean4.zip papers/shiu-lau-problem-5-2/paper/paper.pdf papers/shiu-lau-problem-5-2/paper/paper.tex papers/shiu-lau-problem-5-2/verify_shiu_lau_cordial.py --target "$(git rev-parse HEAD)" --title "Shiu–Lau Problem 5.2 v1.0.0" --notes "Provisional first valid general proof and Lean formalization, with strict strengthening and sharpness witnesses. See PRIORITY.md."

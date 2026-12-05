@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddPowerPermMax.odd_power_perm_max_eq",
+    "OddPowerPermMax.G_cube_closed_form",
+    "OddPowerPermMax.cube_perm_max_exact",
+    "OddPowerPermMax.G_fifth_closed_form",
+    "OddPowerPermMax.cube_asymptotic_sandwich"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,65 @@
+version: v0.4
+project:
+  name: Maxima of odd-power displacement sums over permutations
+  description: The shift-and-reverse optimum for all odd exponents at least three, with exact cubic optimization and polynomial candidate evaluations.
+  authors:
+  - Ximing Wang
+  responsible_maintainers:
+  - Ximing Wang
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ['05A05', '90C27']
+sources:
+- title: Global Optimality of Shift-and-Reverse Permutations for Odd-Power Displacement Sums, v1.0.0
+  id: https://doi.org/10.5281/zenodo.24625736
+  location: https://zenodo.org/records/24625736
+  authors: [Ximing Wang]
+  type: preprint
+  relationship: adapts
+  license: CC-BY-4.0
+  note: The deposit ZIP contains the exact original Lean source. This version adapts its module layout and reuses proof statements with named bound witnesses.
+- title: Maxima of Partial Sums over the Symmetric Group
+  id: https://math.colgate.edu/~integers/aa125/aa125.pdf
+  authors: [Jean-Christophe Pain]
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: Full odd-exponent shift-and-reverse attainment under the stated hypotheses, cubic exact optimization and bounds, and cubic/fifth-power candidate evaluations. No exact fifth-power optimizer is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Adapted the archived Lean proof to modules with separate Challenge and Solution and independently audited the reachable proof declarations. Original research and formalization report AI assistance.
+  spend_usd: not tracked
+review:
+  status: self-assessed
+  notes: No independent human review, author endorsement, or new priority claim.
+alignment:
+  namespace: OddPowerPermMax
+  statements:
+  - source: Corresponding declaration in the archived Lean proof, with the same mathematical statement.
+    lean: OddPowerPermMax.odd_power_perm_max_eq
+    module: Solution
+    status: proved
+  - source: Corresponding declaration in the archived Lean proof, with the same mathematical statement.
+    lean: OddPowerPermMax.G_cube_closed_form
+    module: Solution
+    status: proved
+  - source: Corresponding declaration in the archived Lean proof, with the same mathematical statement.
+    lean: OddPowerPermMax.cube_perm_max_exact
+    module: Solution
+    status: proved
+  - source: Corresponding declaration in the archived Lean proof, with the same mathematical statement.
+    lean: OddPowerPermMax.G_fifth_closed_form
+    module: Solution
+    status: proved
+  - source: Corresponding declaration in the archived Lean proof, with the same mathematical statement.
+    lean: OddPowerPermMax.cube_asymptotic_sandwich
+    module: Solution
+    status: proved

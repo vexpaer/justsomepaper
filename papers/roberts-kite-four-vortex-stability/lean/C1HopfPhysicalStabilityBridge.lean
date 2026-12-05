@@ -229,16 +229,16 @@ theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
         hh.congr' (Eventually.of_forall fun x => by dsimp; abel) EventuallyEq.rfl
       exact hsmall.continuousMultilinearMap_apply_eq_zero
   let q : FormalMultilinearSeries ℝ C1Phase F :=
-    fun j => if j < n+1 then 0 else p j
+    fun j => if j ≤ n then 0 else p j
   have hqp : p.radius ≤ q.radius := by
     apply FormalMultilinearSeries.radius_le_of_le
     intro j
-    by_cases hj : j < n+1
+    by_cases hj : j ≤ n
     · simp [q,hj]
     · simp [q,hj]
   have hdiag (j : ℕ) (x : C1Phase) : q j (fun _ => x) = p j (fun _ => x) := by
-    by_cases hj : j < n+1
-    · simp [q,hj,hterm j hj x]
+    by_cases hj : j ≤ n
+    · simp [q,hj,hterm j (by omega) x]
     · simp [q,hj]
   obtain ⟨r,hr⟩ := hp
   have hq : HasFPowerSeriesOnBall f q 0 r := by
@@ -247,7 +247,7 @@ theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
     simpa only [hdiag] using (hr.hasSum hy)
   have hzero (j : ℕ) (hj : j < n) : q.derivSeries j = 0 := by
     apply q.derivSeries_eq_zero
-    simp [q,show j+1 < n+1 by omega]
+    simp [q,show j+1 ≤ n by omega]
   have hpartial : q.derivSeries.partialSum n = 0 := by
     funext x
     change (∑ j ∈ Finset.range n, q.derivSeries j (fun _ => x)) = 0
@@ -459,7 +459,8 @@ theorem c1_hopf_physical_normal_form_full_derivative_order :
 to its canonical Hamiltonian vector field. -/
 noncomputable def c1CanonicalDifferentialToField :
     (C1Phase →L[ℝ] ℝ) →L[ℝ] C1Phase :=
-  let E := fun i : Fin 4 => ContinuousLinearMap.apply ℝ ℝ (Pi.single i (1 : ℝ))
+  let E : Fin 4 → (C1Phase →L[ℝ] ℝ) →L[ℝ] ℝ :=
+    fun i => ContinuousLinearMap.apply ℝ ℝ (Pi.single i (1 : ℝ) : C1Phase)
   ContinuousLinearMap.pi ![E 2,E 3,-E 0,-E 1]
 
 theorem c1_canonical_differential_to_field_apply (E : C1Phase → ℝ) (x : C1Phase) :
@@ -497,6 +498,8 @@ theorem c1_analytic_hamiltonian_field_remainder_order {R : C1Phase → ℝ}
         fderiv ℝ (fderiv ℝ R) := by
       refine isBigO_iff.mpr ⟨‖P‖, Eventually.of_forall fun x => ?_⟩
       exact ContinuousLinearMap.opNorm_comp_le _ _
-    exact (hP.trans hD2).congr' hComp.symm EventuallyEq.rfl
+    have hB : (fun x => P.comp (fderiv ℝ (fderiv ℝ R) x)) =O[𝓝 0]
+        fun x => ‖x‖^4 := hP.trans hD2
+    exact hB.congr' hComp.symm EventuallyEq.rfl
 
 end KiteDynamics

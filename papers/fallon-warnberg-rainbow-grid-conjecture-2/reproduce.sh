@@ -7,12 +7,12 @@ unzip -q "$PROJECT_DIR/original-source.zip" -d "$WORK_DIR"
 ROOT="$WORK_DIR/fallon_rainbow_grid"
 cp "$PROJECT_DIR/manuscript.tex" "$ROOT/manuscript.tex"
 cp "$PROJECT_DIR/verify.py" "$ROOT/verify.py"
-cp "$PROJECT_DIR/AxiomAudit.lean" "$ROOT/lean/AxiomAudit.lean"
+cp "$PROJECT_DIR/AxiomAudit.lean" "$ROOT/AxiomAudit.lean"
 cp "$PROJECT_DIR/README.md" "$ROOT/README.md"
 cp "$PROJECT_DIR/SCOPE_AUDIT.md" "$ROOT/SCOPE_AUDIT.md"
 cp "$PROJECT_DIR/PRIORITY.md" "$ROOT/PRIORITY.md"
 cp "$PROJECT_DIR/RELEASE_NOTES.md" "$ROOT/RELEASE_NOTES.md"
-cd "$ROOT/lean"
+cd "$ROOT"
 if grep -R -nE --include='*.lean' 'sorry|admit|native_decide|^[[:space:]]*axiom[[:space:]]' RainbowGrid.lean RainbowGrid AxiomAudit.lean; then
   echo "Forbidden Lean placeholder or axiom declaration found." >&2
   exit 1

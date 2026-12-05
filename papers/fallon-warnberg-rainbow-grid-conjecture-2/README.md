@@ -51,6 +51,6 @@ The script overlays the corrected manuscript, verifier, and axiom audit on the o
 
 ## References
 
-1. Z. Berikkyz, A. Schulte, and M. Young, *Anti-van der Waerden numbers of 3-term arithmetic progressions*, Electronic Journal of Combinatorics 24 (2017), no. 2, P2.39 ([arXiv:1604.08819](https://arxiv.org/abs/1604.08819)).
+1. Z. Berikkyzy, A. Schulte, and M. Young, *Anti-van der Waerden numbers of 3-term arithmetic progressions*, Electronic Journal of Combinatorics 24 (2017), no. 2, P2.39 ([arXiv:1604.08819](https://arxiv.org/abs/1604.08819)).
 2. S. Butler et al., *Rainbow arithmetic progressions*, Journal of Combinatorics 7 (2016), no. 4, 595–626.
 3. K. Fallon et al., *Rainbow numbers of [m] × [n] for x₁+x₂=x₃*, INTEGERS 23 (2023), #A47 ([arXiv:2301.10349](https://arxiv.org/abs/2301.10349)).

@@ -36,4 +36,102 @@ theorem c1_hopf_physical_normal_form_quartic_twist :
   refine ⟨k,l,hk,hl,hwin,hF,hs,a,b,d,hpos,lo,mid,hi,hlo,hmid,hhi,ε,hε,?_⟩
   exact htwist
 
+/-- An order-six energy remainder becomes uniformly order-three after the
+Hamiltonian-Hopf weighted blow-up x = sqrt(h) y, on every fixed bounded
+set of rescaled states. This is the value estimate needed before comparing
+the exact and quartic-model return maps. -/
+theorem c1_scalar_order_sqrt_scale_bound {f : C1Phase → ℝ}
+    (hf : C1ScalarOrder f 6) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ h : ℝ, 0 < h → h < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖f (Real.sqrt h • y)‖ ≤ C * h^3 := by
+  obtain ⟨C, hCpos, hC⟩ := hf.exists_pos
+  obtain ⟨r, hr, hbound⟩ :=
+    Metric.eventually_nhds_iff.mp (isBigOWith_iff.mp hC)
+  let δ : ℝ := (r / (M + 1))^2
+  refine ⟨C * (M + 1)^6, δ, mul_pos hCpos (pow_pos (by linarith : 0 < M + 1) 6),
+    sq_pos_of_pos (div_pos hr (by linarith : 0 < M + 1)), ?_⟩
+  intro h hh hhδ y hy
+  have hmul : h * (M + 1)^2 < r^2 := by
+    have hmul := mul_lt_mul_of_pos_right hhδ (sq_pos_of_pos (by linarith : 0 < M + 1))
+    dsimp [δ] at hmul
+    field_simp [ne_of_gt (by linarith : 0 < M + 1)] at hmul
+    nlinarith
+  have hsquare : (Real.sqrt h * (M + 1))^2 < r^2 := by
+    rw [mul_pow, Real.sq_sqrt hh.le]
+    exact hmul
+  have hscale : Real.sqrt h * (M + 1) < r := by
+    have hleft : 0 ≤ Real.sqrt h * (M + 1) := by positivity
+    have hright : 0 ≤ r := le_of_lt hr
+    nlinarith
+  have hnorm : ‖Real.sqrt h • y‖ < r := by
+    rw [norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg h)]
+    calc
+      Real.sqrt h * ‖y‖ ≤ Real.sqrt h * (M + 1) :=
+        mul_le_mul_of_nonneg_left (by linarith) (Real.sqrt_nonneg h)
+      _ < r := hscale
+  have hraw := hbound (Real.sqrt h • y) (by simpa using hnorm)
+  have hraw' : ‖f (Real.sqrt h • y)‖ ≤ C * ‖Real.sqrt h • y‖^6 := by
+    simpa using hraw
+  have hsix : (Real.sqrt h)^6 = h^3 := by
+    calc
+      (Real.sqrt h)^6 = ((Real.sqrt h)^2)^3 := by ring
+      _ = h^3 := by rw [Real.sq_sqrt hh.le]
+  have hnorm6 : ‖Real.sqrt h • y‖^6 ≤ h^3 * (M + 1)^6 := by
+    rw [norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg h)]
+    calc
+      (Real.sqrt h * ‖y‖)^6 ≤ (Real.sqrt h * (M + 1))^6 := by
+        gcongr
+      _ = (Real.sqrt h)^6 * (M + 1)^6 := by rw [mul_pow]
+      _ = h^3 * (M + 1)^6 := by rw [hsix]
+  calc
+    ‖f (Real.sqrt h • y)‖ ≤ C * ‖Real.sqrt h • y‖^6 := hraw'
+    _ ≤ C * (h^3 * (M + 1)^6) :=
+      mul_le_mul_of_nonneg_left hnorm6 (le_of_lt hCpos)
+    _ = (C * (M + 1)^6) * h^3 := by ring
+
+/-- The actual Roberts C1 normal form has a uniform order-three energy
+remainder after the Hamiltonian-Hopf weighted blow-up, on every bounded
+set of rescaled states. The bound is uniform in y; its constants may depend
+on the chosen bounded set. -/
+theorem c1_hopf_physical_normal_form_scaled_remainder :
+    ∃ k l : ℝ, k ∈ c1K ∧ l ∈ c1L ∧ hopfWindowL.contains l ∧ kiteCurve k l = 0 ∧
+      let s := c1ReducedTrace k l / 2
+      0 < s ∧
+      ∃ Θ : C1Phase → C1Phase, Θ 0 = 0 ∧ AnalyticAt ℝ Θ 0 ∧
+        fderiv ℝ Θ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+        (∀ᶠ z in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+          c1SectionTwoForm (kiteCirculation k l)
+            (fderiv ℝ Θ z u) (fderiv ℝ Θ z v) =
+          c1SectionTwoForm (kiteCirculation k l) u v) ∧
+        ∃ L : C1Phase ≃ₗ[ℝ] C1Phase,
+          (∀ u v : C1Phase, c1SectionTwoForm (kiteCirculation k l) (L u) (L v) =
+            u 0*v 2 + u 1*v 3 - u 2*v 0 - u 3*v 1) ∧
+          (∀ x : C1Phase, c1PhysicalMatrix k l *ᵥ L x =
+            L (c1HopfNormalizedMatrix (Real.sqrt s) *ᵥ x)) ∧
+          ∃ c a b d : ℝ, 0 < a ∧
+            ∀ M : ℝ, 0 ≤ M →
+              ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+                ∀ h : ℝ, 0 < h → h < δ →
+                  ∀ y : C1Phase, ‖y‖ ≤ M →
+                    ‖c1SectionEnergy (kiteCirculation k l) k l
+                        (Θ (L (Real.sqrt h • y))) -
+                      (c + c1HopfNormalQuadratic (Real.sqrt s) (Real.sqrt h • y) +
+                        eval (Real.sqrt h • y) (c1HopfStandardQuartic false a b d))‖
+                      ≤ C * h^3 := by
+  obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
+    c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
+  let R : C1Phase → ℝ := fun x =>
+    c1SectionEnergy (kiteCirculation k l) k l (Θ (L x)) -
+      (c + c1HopfNormalQuadratic (Real.sqrt (c1ReducedTrace k l / 2)) x +
+        eval x (c1HopfStandardQuartic false a b d))
+  have hR : C1ScalarOrder R 6 := by
+    simpa [R] using hrem
+  refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
+  intro M hM
+  obtain ⟨C,δ,hC,hδ,hbound⟩ := c1_scalar_order_sqrt_scale_bound hR hM
+  refine ⟨C,δ,hC,hδ,?_⟩
+  intro h hh hhδ y hy
+  simpa [R] using hbound h hh hhδ y hy
+
 end KiteDynamics

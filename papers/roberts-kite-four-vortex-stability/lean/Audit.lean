@@ -609,3 +609,5 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_standard_quartic_eval
 #print axioms KiteDynamics.c1_hopf_physical_analytic_standard_normal_form
 #print axioms KiteDynamics.c1_hopf_physical_normal_form_quartic_twist
+#print axioms KiteDynamics.c1_scalar_order_sqrt_scale_bound
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_scaled_remainder

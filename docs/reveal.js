@@ -13,6 +13,56 @@
     });
   }
 
+  var rowObserver = null;
+  var pendingRowBatch = [];
+  var batchTimer = null;
+
+  function flushRowBatch() {
+    batchTimer = null;
+    if (!pendingRowBatch.length) return;
+    var batch = pendingRowBatch.filter(function (el) {
+      return !el.hidden && el.dataset.revealed !== "1";
+    });
+    pendingRowBatch = [];
+    if (!batch.length) return;
+    batch.forEach(function (el) {
+      el.dataset.revealed = "1";
+      if (rowObserver) rowObserver.unobserve(el);
+    });
+    if (hasGSAP && !motionQuery.matches) {
+      window.gsap.to(batch, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        stagger: 0.05,
+        overwrite: "auto"
+      });
+    } else {
+      batch.forEach(function (el) {
+        el.style.opacity = "1";
+        el.style.visibility = "visible";
+        el.style.transform = "none";
+      });
+    }
+  }
+
+  function ensureRowObserver() {
+    if (rowObserver || typeof window.IntersectionObserver !== "function") return;
+    rowObserver = new window.IntersectionObserver(function (entries) {
+      var added = false;
+      entries.forEach(function (entry) {
+        var el = entry.target;
+        if (!entry.isIntersecting || el.hidden || el.dataset.revealed === "1") return;
+        pendingRowBatch.push(el);
+        added = true;
+      });
+      if (added && !batchTimer) {
+        batchTimer = window.setTimeout(flushRowBatch, 30);
+      }
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+  }
+
   function bindReveals() {
     if (!hasGSAP) {
       showAllNative();
@@ -28,18 +78,12 @@
       return !el.dataset.revealBound;
     });
 
-    if (!targets.length) {
-      ScrollTrigger.refresh();
-      revealVisibleRows(gsap);
-      return;
-    }
-
     if (motionQuery.matches) {
       targets.forEach(function (el) {
         el.dataset.revealBound = "1";
         el.dataset.revealed = "1";
       });
-      gsap.set(targets, { autoAlpha: 1, y: 0 });
+      if (targets.length) gsap.set(targets, { autoAlpha: 1, y: 0 });
       return;
     }
 
@@ -73,24 +117,13 @@
     }
 
     if (rows.length) {
+      ensureRowObserver();
       gsap.set(rows, { autoAlpha: 0, y: 24 });
-      ScrollTrigger.batch(rows, {
-        interval: 0.08,
-        batchMax: 6,
-        start: "top 92%",
-        once: true,
-        onEnter: function (batch) {
-          var visibleBatch = batch.filter(function (el) { return !el.hidden; });
-          if (!visibleBatch.length) return;
-          visibleBatch.forEach(function (el) { el.dataset.revealed = "1"; });
-          gsap.to(visibleBatch, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            stagger: 0.06,
-            overwrite: "auto"
-          });
+      rows.forEach(function (el) {
+        if (rowObserver) rowObserver.observe(el);
+        else {
+          el.dataset.revealed = "1";
+          gsap.set(el, { autoAlpha: 1, y: 0 });
         }
       });
     }
@@ -101,13 +134,14 @@
 
   function revealVisibleRows(gsap) {
     if (motionQuery.matches) return;
-    var threshold = window.innerHeight * 0.94;
+    var threshold = window.innerHeight * 0.96;
     var stuck = [];
     document.querySelectorAll(".reveal-row").forEach(function (el) {
       if (el.hidden || el.dataset.revealed === "1") return;
       var rect = el.getBoundingClientRect();
-      if (rect.height > 0 && rect.top < threshold) {
+      if (rect.height > 0 && rect.bottom > 0 && rect.top < threshold) {
         el.dataset.revealed = "1";
+        if (rowObserver) rowObserver.unobserve(el);
         stuck.push(el);
       }
     });
@@ -115,9 +149,9 @@
       gsap.to(stuck, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.75,
+        duration: 0.65,
         ease: "power3.out",
-        stagger: 0.05,
+        stagger: 0.04,
         overwrite: "auto"
       });
     }

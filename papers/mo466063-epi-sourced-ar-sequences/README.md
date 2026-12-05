@@ -1,6 +1,6 @@
 # MO 466063 — Epi-sourced Auslander–Reiten sequences
 
-**Priority status (2026-12-05):** provisional first mathematical proof; provisional first Lean formalization. The original MathOverflow question currently has no posted answer. Exact-title and theorem-identifier searches of public literature and GitHub did not locate an earlier matching classification or Lean project. This is a provisional priority assessment, not a global novelty certification.
+**Priority status (2026-12-05):** provisional first explicit Type-A criterion and elementary obstruction presentation; provisional first Lean formalization of the associated combinatorial model. The original MathOverflow question currently has no posted answer. Exact-title and theorem-identifier searches of public literature and GitHub did not locate an earlier matching classification or Lean project. The Type-A result is a specialization of the classical Butler–Ringel hook/cohook description (1987); general Artin algebras are covered only by necessary obstructions, not a complete classification. The mathematical priority claim is limited to the explicit presentation.
 
 Original question: [MathOverflow 466063](https://mathoverflow.net/questions/466063/auslander-reiten-sequences-where-irreducible-morphisms-are-all-epi-mono).
 
@@ -34,13 +34,12 @@ It also verifies the minimal sharpness example on \(A_3\), the questioner's \(A_
 
 - **Independent Python verifier:** executed locally; all five test suites passed. It exhaustively checks 2,046 non-injective interval modules across orientations of \(A_2\) through \(A_7\), along with the stated linear-orientation, sharpness, zigzag and duality checks.
 - **Lean status:** the supplied project README reports Lean 4.36.0, 809 lines, 19 theorem declarations, zero Mathlib dependencies, zero `sorry`, zero warnings and core axioms only. Per the project rule, Gemini's reported successful Lean build is accepted without a second local compilation.
-- **GitHub CI in this repository:** currently runs the independent Python verifier and builds the manuscript. The original Lean ZIP is listed in the private Drive folder but its individual Drive file ID returns HTTP 404 when fetched, so the Lean source could not be mirrored and a reproducible `lake build` job is not yet present. The Lean status above is therefore the supplied Gemini report, not a GitHub CI result.
+- **Formalization scope:** `EpiSourcedARSeq` assumes abstract length and semisimplicity properties; the socle lemma uses an abstract order relation. `IntervalMod` encodes intervals, and its predicates encode Hom and irreducibility combinatorially. No actual module category, proof of correspondence with that category, or categorical almost-split/exact sequence is formalized. Gemini's successful build report is accepted for this model.
+- **GitHub CI:** the recovered source ZIP is mirrored below; the updated workflow is configured to extract it and run `lake build` in addition to Python and TeX. CI results are reported by Actions.
 
 ### Original Lean package
 
-[MO466063_Lean_Source.zip — private Drive](https://drive.google.com/file/d/1q-PucueJKEApiRxpKRMgIqqDG0Jmgq_/view)
-
-The source folder is [40_MO466063_Epi_Sourced_AR_Sequences](https://drive.google.com/drive/folders/1a0XSomKUAjx5p374rNdja9SsHlXPEt_d). The ZIP remains there; re-uploading it or restoring its Drive file ID will allow the Lean sources and Lake project to be mirrored and CI-enabled.
+[Recovered Lean source ZIP](MO466063_Lean_Source.zip) · [Original Drive file](https://drive.google.com/file/d/1q-PucueJKEApiRxpKRMgIqqDG0J0mgq_/view)
 
 ## Artifacts
 

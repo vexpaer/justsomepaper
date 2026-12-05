@@ -1,4 +1,4 @@
-name: MO466063 manuscript and verifier
+name: MO466063 manuscript, Lean model and verifier
 on:
   push:
     branches: [main]
@@ -20,6 +20,14 @@ jobs:
       - name: Independent Python verifier
         working-directory: papers/mo466063-epi-sourced-ar-sequences
         run: python3 verify_mo466063.py
+      - name: Build recovered Lean model
+        run: |
+          set -euo pipefail
+          unzip -q papers/mo466063-epi-sourced-ar-sequences/MO466063_Lean_Source.zip -d "$RUNNER_TEMP/mo466063-source"
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/mo466063-source/mo466063"
+          lake build
       - name: Install LaTeX
         run: |
           sudo apt-get update
@@ -39,7 +47,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=mo466063-epi-sourced-ar-sequences-v1.0.0
+          tag=mo466063-epi-sourced-ar-sequences-v1.0.1
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target "$GITHUB_SHA" --title 'MO 466063 Epi-sourced AR Sequences v1.0.0' --notes 'Provisional first mathematical proof and provisional first Lean formalization. The Lean 4.36.0 pass is reported by Gemini; the original private Drive source ZIP is not mirrored in this release, so this workflow checks Python and manuscript compilation only.' build/paper.pdf paper.tex verify_mo466063.py
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'MO 466063 Epi-sourced AR Sequences v1.0.1' --notes 'Recovered original Lean source; builds combinatorial interval model and abstract obstructions, not end-to-end module-category AR theory. Type-A criterion specializes classical hook/cohook theory.' build/paper.pdf paper.tex verify_mo466063.py MO466063_Lean_Source.zip
           fi

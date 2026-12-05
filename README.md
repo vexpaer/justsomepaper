@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**110 research paper directories · 24 independent formalizations · 134 indexed projects**
+**111 research paper directories · 24 independent formalizations · 135 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 81 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
@@ -45,7 +45,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
-### Graph theory (40)
+### Graph theory (41)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -91,6 +91,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Partial domination Vizing conjecture disproof](papers/partial-domination-vizing-disproof/) | Provisional first disproof on connected broom trees for every rational p in (0,1), with unbounded violation ratio | [Project details](papers/partial-domination-vizing-disproof/) | [Verification details](papers/partial-domination-vizing-disproof/) | 🐈 **P** |
 | [Osborn–Zhang 2026 Problem 2.8 — cylindrical PTDS](papers/osborn-zhang-cylindrical-ptds/) | Provisional first complete resolution: for odd $n\geq5$ and $m\geq3$, PTDS exists iff $m\ne4$ and $(n,m)\notin\{(5,6),(5,8)\}; resolves Problem 2.8. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/osborn-zhang-cylindrical-ptds-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/osborn-zhang-cylindrical-ptds-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/osborn-zhang-cylindrical-ptds-lean.yml) · [Python verifier](papers/osborn-zhang-cylindrical-ptds/verify.py) | 🦌 **A** |
 
+| [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
 ### Combinatorics and discrete mathematics (15)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |

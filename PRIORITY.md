@@ -86,6 +86,7 @@ This register preserves the repository's recorded priority assessments and attri
 | [Samuel–Joseph upper domatic conjecture disproof](papers/samuel-joseph-upper-domatic/) | Provisional for recognition and infinite family; Samuel–Joseph Figure 8(a) and prior clique-order bound credited |
 | [Osborn–Zhang 2026 Problem 2.8 — cylindrical PTDS](papers/osborn-zhang-cylindrical-ptds/PRIORITY.md) | Mathematics: 🟡 provisional first complete resolution; Problem 2.8 was open in JCMCC 129 (2026), and the same authors still described the odd-$n\geq5$ cylindrical characterization as unknown on 2026-06-27. Lean: 🟡 provisional first public formalization; exact-identifier public GitHub searches found no equivalent implementation. See the project priority note. |
 
+| [MacKeigan — orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/PRIORITY.md) | Mathematics: 🟡 provisional first proof for the exact maximal family $K_n \times K_2$ and its universal upper bound; MacKeigan (2025, p. 358) explicitly leaves the general double-cover problem open and proposes this maximal case. Caro–Yuster (1999) and MacKeigan (2021) are related background, not prior exact crown formulas. Lean: 🟡 provisional first end-to-end Lean formalization found in targeted public code searches; supplied Lean 4.36.0 source reports a successful clean build, and the project CI rebuilds and audits the principal theorems. General exact values for arbitrary $G \times K_2$ remain open. |
 ### Discrete optimization
 
 | Paper | Recorded priority and prior work |

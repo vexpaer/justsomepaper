@@ -1,0 +1,14 @@
+import OrthogonalCrown
+
+#print axioms OrthogonalCrown.orthogonal_coloring_iff_tensor_embedding
+#print axioms OrthogonalCrown.crown_coloring_param_bound
+#print axioms OrthogonalCrown.param_bound_le_maxCrownOrder
+#print axioms OrthogonalCrown.hasOrthogonalColoring_crown_param
+#print axioms OrthogonalCrown.hasOrthogonalColoring_crown_max
+#print axioms OrthogonalCrown.crown_orthogonal_iff
+#print axioms OrthogonalCrown.crown_orthogonal_chromatic_exact
+#print axioms OrthogonalCrown.bipartite_double_cover_upper_bound
+#print axioms OrthogonalCrown.exactCrownOChi_dominates_mackeigan
+#print axioms OrthogonalCrown.exactCrownOChi_strictly_improves_mackeigan
+#print axioms OrthogonalCrown.crown_perfect_orthogonal_iff
+#print axioms OrthogonalCrown.crown_exact_small_values

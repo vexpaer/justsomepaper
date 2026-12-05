@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-05",
-  "assessment_note": "129 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 133 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem. A19 is a T-grade provisional Lean-only formalization of Mahadev's prior Hadamard-decoding algebra; it does not solve official A19.",
+  "assessment_note": "131 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 135 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem. A19 is a T-grade provisional Lean-only formalization of Mahadev's prior Hadamard-decoding algebra; it does not solve official A19. MacKeigan crown project is provisionally rated P (60/100) for the maximal-case result only; arbitrary G × K₂ remains open.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,7 +15,7 @@
     "O": 0,
     "E": 2,
     "A": 12,
-    "P": 81,
+    "P": 82,
     "D": 29,
     "T": 6,
     "Pending": 4
@@ -3676,6 +3676,35 @@
       ],
       "assessment_date": "2026-12-05",
       "assessment_scope": "Provisional six-component estimate for the scoped Lean formalization only, based on the supplied Lean source, executed Python verifier, Mahadev's original paper, the official A19 statement, and targeted public GitHub/Lean searches. No mathematical novelty credit; global Lean priority remains provisional. Lean 4.36.0 CI and the 14-theorem axiom audit passed in run 47465838485."
+    },
+    "papers/mackeigan-orthogonal-crown": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 17,
+        "importance": 10,
+        "reach": 11,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "Exact threshold and orthogonal chromatic number for the full crown family, plus a universal upper bound for every bipartite double cover. The proof uses a nontrivial support decomposition and integer optimization. The exact problem for arbitrary G × K₂ remains open; the score excludes Lean line count or formalization effort as mathematical difficulty.",
+      "total": 60,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://cdm.ucalgary.ca/article/view/74490",
+        "https://arxiv.org/abs/2009.13576",
+        "https://doi.org/10.37236/1437",
+        "https://doi.org/10.1016/j.disc.2021.112431",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mackeigan-orthogonal-crown"
+      ],
+      "assessment_date": "2026-12-05",
+      "assessment_scope": "Provisional six-component assessment from the manuscript's structural theorem and optimization proof, MacKeigan's explicit open-problem statement, related literature, and the supplied Lean/Python artifacts. Mathematical and Lean priority remain provisional; the general G × K₂ problem remains open."
     }
   }
 }

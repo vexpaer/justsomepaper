@@ -1,0 +1,132 @@
+name: MacKeigan orthogonal crown — Lean CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mackeigan-orthogonal-crown/**'
+      - '.github/workflows/mackeigan-orthogonal-crown-lean.yml'
+      - 'README.md'
+      - 'PRIORITY.md'
+      - 'ratings.json'
+  pull_request:
+    paths:
+      - 'papers/mackeigan-orthogonal-crown/**'
+      - '.github/workflows/mackeigan-orthogonal-crown-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify source archive and build Lean
+        working-directory: papers/mackeigan-orthogonal-crown
+        run: |
+          set -euo pipefail
+          echo '9992e8004fff31b9ccec89da911d46c0928dfd0a5b30da28a9321aa647d052c9  orthogonal_crown_lean4.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/orthogonal-crown"
+          unzip -q orthogonal_crown_lean4.zip -d "$RUNNER_TEMP/orthogonal-crown"
+          cd "$RUNNER_TEMP/orthogonal-crown/orthogonal_crown_lean4"
+          cp "$GITHUB_WORKSPACE/papers/mackeigan-orthogonal-crown/AxiomAudit.lean" .
+          lean --version
+          if grep -RInE '\b(sorry|admit|axiom|native_decide|unsafe)\b' --include='*.lean' .; then
+            echo "Forbidden placeholder, custom axiom, or unsafe declaration found"
+            exit 1
+          fi
+          lake clean
+          lake build
+          lake env lean AxiomAudit.lean 2>&1 | tee "$GITHUB_WORKSPACE/lean-axioms.txt"
+      - name: Check theorem axioms
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          output = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "OrthogonalCrown.orthogonal_coloring_iff_tensor_embedding",
+              "OrthogonalCrown.crown_coloring_param_bound",
+              "OrthogonalCrown.param_bound_le_maxCrownOrder",
+              "OrthogonalCrown.hasOrthogonalColoring_crown_param",
+              "OrthogonalCrown.hasOrthogonalColoring_crown_max",
+              "OrthogonalCrown.crown_orthogonal_iff",
+              "OrthogonalCrown.crown_orthogonal_chromatic_exact",
+              "OrthogonalCrown.bipartite_double_cover_upper_bound",
+              "OrthogonalCrown.exactCrownOChi_dominates_mackeigan",
+              "OrthogonalCrown.exactCrownOChi_strictly_improves_mackeigan",
+              "OrthogonalCrown.crown_perfect_orthogonal_iff",
+              "OrthogonalCrown.crown_exact_small_values",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          lines = [line for line in output.splitlines()
+                   if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(lines) == len(names), (len(lines), len(names), lines)
+          for name in names:
+              matches = [line for line in lines if name in line]
+              assert len(matches) == 1, (name, matches)
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", matches[0])
+              actual = ({part.strip() for part in match.group(1).split(",") if part.strip()}
+                        if match else set())
+              if not match:
+                  assert "does not depend on any axioms" in matches[0], matches[0]
+              assert actual <= allowed, (name, actual)
+          PY
+      - name: Independent Python verification
+        working-directory: papers/mackeigan-orthogonal-crown
+        run: python3 verify_orthogonal_crown.py
+      - name: Typeset manuscript
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra
+          cd papers/mackeigan-orthogonal-crown
+          mkdir -p build
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper.tex
+          mkdir -p "$GITHUB_WORKSPACE/release-assets"
+          cp build/paper.pdf "$GITHUB_WORKSPACE/release-assets/paper.pdf"
+          cp paper.tex "$GITHUB_WORKSPACE/release-assets/paper.tex"
+          cp orthogonal_crown_lean4.zip "$GITHUB_WORKSPACE/release-assets/orthogonal_crown_lean4.zip"
+          cp verify_orthogonal_crown.py "$GITHUB_WORKSPACE/release-assets/verify_orthogonal_crown.py"
+          cp AxiomAudit.lean "$GITHUB_WORKSPACE/release-assets/AxiomAudit.lean"
+          cp "$GITHUB_WORKSPACE/lean-axioms.txt" "$GITHUB_WORKSPACE/release-assets/lean-axioms.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mackeigan-orthogonal-crown-release-assets
+          path: release-assets/*
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mackeigan-orthogonal-crown-release-assets
+          path: release-assets
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mackeigan-orthogonal-crown-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" \
+            release-assets/paper.pdf \
+            release-assets/paper.tex \
+            release-assets/orthogonal_crown_lean4.zip \
+            release-assets/verify_orthogonal_crown.py \
+            release-assets/AxiomAudit.lean \
+            release-assets/lean-axioms.txt \
+            --target "$(git rev-parse HEAD)" \
+            --title "Exact Orthogonal Chromatic Number of Crown Graphs v1.0.0" \
+            --notes "This release solves the maximal-case question explicitly proposed by MacKeigan (2025, Section 2, p. 358): the exact orthogonal chromatic number of K_n × K_2 for all n, together with a universal upper bound for every G × K_2. The exact value for arbitrary G × K_2 remains open. Priority claims are provisional. The release includes the manuscript, original Lean source bundle, independent Python verifier, and CI axiom audit."

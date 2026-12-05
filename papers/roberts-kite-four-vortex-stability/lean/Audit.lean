@@ -1,3 +1,4 @@
+import C1HopfRadialTravel
 import C1HopfTwistScale
 import C1HopfRegularIntegrals
 import C1HopfImplicitRoots
@@ -552,3 +553,20 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_scaled_angle_hasDerivAt
 #print axioms KiteDynamics.c1_hopf_regularized_angle_twist
 #print axioms KiteDynamics.c1_hopf_turning_integral_angle_twist
+#print axioms KiteDynamics.c1_hopf_travel_u_bounds
+#print axioms KiteDynamics.c1_hopf_travel_u_hasDerivAt
+#print axioms KiteDynamics.c1_hopf_travel_v_sq
+#print axioms KiteDynamics.c1_hopf_travel_clock_pos
+#print axioms KiteDynamics.c1_hopf_travel_radius_pos
+#print axioms KiteDynamics.c1_hopf_travel_radius_hasDerivAt
+#print axioms KiteDynamics.c1_hopf_travel_energy
+#print axioms KiteDynamics.c1_hopf_travel_momentum_hasDerivAt
+#print axioms KiteDynamics.c1_hopf_travel_inverse_clock
+#print axioms KiteDynamics.c1_hopf_travel_clock_lower
+#print axioms KiteDynamics.c1_hopf_travel_time_hasDerivAt
+#print axioms KiteDynamics.c1_hopf_travel_angle_hasDerivAt
+#print axioms KiteDynamics.c1_hopf_travel_real_time
+#print axioms KiteDynamics.c1_hopf_travel_first_upper_section
+#print axioms KiteDynamics.c1_hopf_travel_integral_double
+#print axioms KiteDynamics.c1_hopf_travel_physical_section
+#print axioms KiteDynamics.c1_hopf_travel_return_angle

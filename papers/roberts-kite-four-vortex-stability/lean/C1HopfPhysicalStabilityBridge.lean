@@ -253,8 +253,7 @@ theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
     change (∑ j ∈ Finset.range n, q.derivSeries j (fun _ => x)) = 0
     apply Finset.sum_eq_zero
     intro j hj
-    rw [hzero j (Finset.mem_range.mp hj)]
-    rfl
+    simp [hzero j (Finset.mem_range.mp hj)]
   simpa [hpartial] using hq.fderiv.hasFPowerSeriesAt.isBigO_sub_partialSum_pow n
 
 /-- The actual C1 kite normal form has a sixth-order radial derivative
@@ -454,5 +453,50 @@ theorem c1_hopf_physical_normal_form_full_derivative_order :
     c1_analytic_fderiv_order hRanalytic.fderiv (n := 4) hD
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
   exact ⟨hD,hD2⟩
+
+
+/-- Constant linear operator carrying the differential of a scalar energy
+to its canonical Hamiltonian vector field. -/
+noncomputable def c1CanonicalDifferentialToField :
+    (C1Phase →L[ℝ] ℝ) →L[ℝ] C1Phase :=
+  let E := fun i : Fin 4 => ContinuousLinearMap.apply ℝ ℝ (Pi.single i (1 : ℝ))
+  ContinuousLinearMap.pi ![E 2,E 3,-E 0,-E 1]
+
+theorem c1_canonical_differential_to_field_apply (E : C1Phase → ℝ) (x : C1Phase) :
+    c1CanonicalDifferentialToField (fderiv ℝ E x) =
+      c1CanonicalHamiltonianField E x := by
+  funext i
+  fin_cases i <;> simp [c1CanonicalDifferentialToField,c1CanonicalHamiltonianField]
+
+/-- The remainder contributes an order-five vector field and an order-four
+Jacobian. The estimates are for all phase-space directions. -/
+theorem c1_analytic_hamiltonian_field_remainder_order {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6) :
+    C1Order (c1CanonicalHamiltonianField R) 5 ∧
+    ((fderiv ℝ (c1CanonicalHamiltonianField R)) =O[𝓝 0] fun x => ‖x‖^4) := by
+  let P := c1CanonicalDifferentialToField
+  have hD : (fderiv ℝ R) =O[𝓝 0] fun x => ‖x‖^5 :=
+    c1_analytic_fderiv_order hA (n := 5) hR
+  have hD2 : (fderiv ℝ (fderiv ℝ R)) =O[𝓝 0] fun x => ‖x‖^4 :=
+    c1_analytic_fderiv_order hA.fderiv (n := 4) hD
+  have hEq : c1CanonicalHamiltonianField R = P ∘ fderiv ℝ R := by
+    funext x
+    exact (c1_canonical_differential_to_field_apply R x).symm
+  constructor
+  · rw [hEq]
+    have hP : (P ∘ fderiv ℝ R) =O[𝓝 0] fderiv ℝ R := by
+      refine isBigO_iff.mpr ⟨‖P‖, Eventually.of_forall fun x => ?_⟩
+      exact P.le_opNorm _
+    exact hP.trans hD
+  · rw [hEq]
+    have hComp : (fderiv ℝ (P ∘ fderiv ℝ R)) =ᶠ[𝓝 0]
+        fun x => P.comp (fderiv ℝ (fderiv ℝ R) x) := by
+      filter_upwards [hA.fderiv.eventually_analyticAt] with x hx
+      exact (P.hasFDerivAt.comp x hx.differentiableAt.hasFDerivAt).fderiv
+    have hP : (fun x => P.comp (fderiv ℝ (fderiv ℝ R) x)) =O[𝓝 0]
+        fderiv ℝ (fderiv ℝ R) := by
+      refine isBigO_iff.mpr ⟨‖P‖, Eventually.of_forall fun x => ?_⟩
+      exact ContinuousLinearMap.opNorm_comp_le _ _
+    exact (hP.trans hD2).congr' hComp.symm EventuallyEq.rfl
 
 end KiteDynamics

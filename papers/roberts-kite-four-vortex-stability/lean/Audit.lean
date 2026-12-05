@@ -1,3 +1,4 @@
+import C1HopfPhysicalTwist
 import C1HopfRadialTravel
 import C1HopfTwistScale
 import C1HopfRegularIntegrals
@@ -570,3 +571,10 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_travel_integral_double
 #print axioms KiteDynamics.c1_hopf_travel_physical_section
 #print axioms KiteDynamics.c1_hopf_travel_return_angle
+#print axioms KiteDynamics.c1_hopf_physical_scale
+#print axioms KiteDynamics.c1_hopf_physical_coefficients
+#print axioms KiteDynamics.c1_hopf_physical_prefactor
+#print axioms KiteDynamics.c1_hopf_physical_return_eq
+#print axioms KiteDynamics.c1_hopf_physical_annulus_roots
+#print axioms KiteDynamics.c1_hopf_actual_quartic_return_twist
+#print axioms KiteDynamics.c1_hopf_actual_quartic_return_realized

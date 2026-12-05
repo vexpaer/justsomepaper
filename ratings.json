@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "132 projects have provisional six-component scores; 22 remain Pending in ratings.json. This registry covers 154 entries, matching the top-level README's 154 indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative. Fallon-Warnberg Conjecture 2 added as Pending pending the six-dimension O.W.L. assessment.",
+  "assessment_note": "132 projects have provisional six-component scores; 24 remain Pending in ratings.json. This registry covers 156 entries, matching the top-level README's 156 indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative.",
   "weights": {
     "difficulty": 25,
     "originality": 25,

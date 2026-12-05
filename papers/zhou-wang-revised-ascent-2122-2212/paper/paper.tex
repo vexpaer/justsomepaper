@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=green!50!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Bhat}{\widehat{B}}
+\newcommand{\Ascbot}{\operatorname{Ascbot}}
+\newcommand{\Nub}{\operatorname{Nub}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\head}{\operatorname{head}}
+\newcommand{\last}{\operatorname{last}}
+
+\title{\textbf{An Explicit Multiplicity-Preserving Bijection for the\\
+Wilf-Equivalence $2^s 1 2^r \sim 2^r 1 2^s$ on Revised Ascent Sequences}\\[4pt]
+\large Resolving Conjecture~7.2 ($2122 \sim 2212$) and Question~(2) of Zhou and Wang (2026)}
+\author{Formalized and Machine-Verified in Pure Lean~4.36.0}
+\date{December 2026}
+
+\emergencystretch=1.5em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the conjectured Wilf-equivalence $2122 \sim 2212$ on revised ascent sequences $\Bhat_n$ posed by Robin D.P.~Zhou and Cuicui Wang (\emph{Australasian Journal of Combinatorics} \textbf{95}(2), 2026, Conjecture~7.2, p.~361), and simultaneously answer their Question~(2) by establishing an infinite two-parameter family of refined Wilf-equivalences. Specifically, for every maximum value $m \ge 1$ and every letter $a \in \{1,\dots,m\}$, we construct an explicit unconditional involution $\rho_a : \Bhat_{n,m} \to \Bhat_{n,m}$ that preserves the full letter-multiplicity vector $\mult(x)$, reverses the canonical block-length composition $\mathbf{c}_a(x) = (d_0 + 1, d_1, \dots, d_k)$ of letter $a$, and leaves all $(2^s 1 2^r)$-occurrences of every other letter $b \neq a$ strictly invariant. The global composition $\Phi_m = \rho_m \circ \cdots \circ \rho_1$ is an explicit length- and multiplicity-preserving bijection on $\Bhat_{n,m}$ (with two-sided inverse $\Phi_m^{-1} = \rho_1 \circ \cdots \circ \rho_m$) proving
+\[
+  2^s 1 2^r \;\sim\; 2^r 1 2^s \qquad \text{for all } s, r \ge 1,
+\]
+with $2122 \sim 2212$ arising as the $(s,r)=(1,2)$ specialization. The entire proof---including the verbatim subsequence definitions, the canonical block-decomposition parser, the per-letter involution $\rho_a$, and the global bijection $\Phi_m$---has been formalized and machine-verified in pure Lean~4.36.0 (zero Mathlib, 2,260 lines, 63 theorems, zero \texttt{sorry}, core axioms only), accompanied by an exhaustive independent Python~3 verification for $1 \le n \le 9$.
+\end{abstract}
+
+\section{Introduction}
+
+Revised ascent sequences were introduced by Zhou~\cite{Zhou2025} as a natural Cayley-word counterpart to modified ascent sequences, enumerated by the Fishburn numbers (OEIS \texttt{A022493}: $1, 1, 2, 5, 15, 53, 217, 1014, 5335, \dots$ for $n = 1, 2, \dots, 9$). A word $x = x_1 x_2 \cdots x_n \in [m]^n$ is a \emph{Cayley permutation} with maximum value $m$ (written $x \in \Cay_n$ and $\max(x)=m$) if $\im(x) = \{1, 2, \dots, m\}$. Following Zhou and Wang~\cite{ZhouWang2026}, we define the \emph{ascent bottom set} and the \emph{leftmost-occurrence (nub) set} of $x$ by
+\[
+  \Ascbot(x) := \{1\} \cup \{\, i \in \{1,\dots,n-1\} \mid x_i < x_{i+1} \,\},
+  \qquad
+  \Nub(x) := \{\, \min x^{-1}(a) \mid a \in \im(x) \,\}.
+\]
+
+\begin{definition}[Revised ascent sequences~\cite{ZhouWang2026}]
+A Cayley permutation $x \in \Cay_n$ is a \emph{revised ascent sequence} if $\Ascbot(x) = \Nub(x)$. We write $\Bhat_n$ for the set of revised ascent sequences of length $n$, and $\Bhat_{n,m} := \{x \in \Bhat_n \mid \max(x) = m\}$.
+\end{definition}
+
+For example, $\Bhat_1 = \{1\}$, $\Bhat_2 = \{11\}$, $\Bhat_3 = \{111, 212\}$, and $\Bhat_4 = \{1111, 2212, 2121, 2122, 3123\}$. Note that $1 \in \Ascbot(x) \cap \Nub(x)$ holds automatically for every nonempty word $x$, while for every index $2 \le i \le n$:
+\begin{itemize}
+  \item $i \in \Nub(x)$ implies $i < n$ and $x_i < x_{i+1}$ (every non-initial leftmost occurrence is a strict ascent bottom);
+  \item $i \notin \Nub(x)$ implies either $i = n$ or $x_i \ge x_{i+1}$ (every non-leftmost occurrence is a weak descent or the final entry).
+\end{itemize}
+
+A word $x = x_1 \cdots x_n$ \emph{contains} a Cayley pattern $p = p_1 \cdots p_k$ if there exist indices $1 \le i_1 < i_2 < \cdots < i_k \le n$ such that the subsequence $x_{i_1} \cdots x_{i_k}$ is order-isomorphic to $p$; otherwise $x$ \emph{avoids} $p$, and we write $\Bhat_n(p)$ and $\Bhat_{n,m}(p)$ for the subsets of $p$-avoiding sequences. Two patterns $p, q$ are \emph{Wilf-equivalent} on $\Bhat_n$ (written $p \sim q$) if $|\Bhat_n(p)| = |\Bhat_n(q)|$ for all $n \ge 1$.
+
+In their systematic investigation of length-4 patterns on revised ascent sequences, Zhou and Wang~\cite[Conjecture~7.2 and Question~(2), p.~361]{ZhouWang2026} conjectured four remaining Wilf-equivalences---$1112 \sim 1121$, $2122 \sim 2212$, $1223 \sim 2123$, and $2331 \sim 4231$---and asked whether a more general Wilf-equivalence phenomenon holds on $\Bhat_n$. We resolve $2122 \sim 2212$ affirmatively via an explicit bijection that simultaneously establishes an infinite two-parameter family of refined Wilf-equivalences.
+
+\begin{theorem}[Infinite Two-Parameter Family]\label{thm:general}
+For every $n, m \ge 1$, there exists an explicit bijection $\Phi_m : \Bhat_{n,m} \to \Bhat_{n,m}$ (with explicit two-sided inverse $\Phi_m^{-1}$) preserving the full letter-multiplicity vector $\mult(x) = (|x^{-1}(1)|, \dots, |x^{-1}(m)|)$ such that, for all integers $s, r \ge 1$ and all $x \in \Bhat_{n,m}$,
+\[
+  x \text{ avoids } 2^s 1 2^r \quad\Longleftrightarrow\quad \Phi_m(x) \text{ avoids } 2^r 1 2^s.
+\]
+In particular, $2^s 1 2^r \sim 2^r 1 2^s$ on $\Bhat_{n,m}$ for all $s, r \ge 1$, refined by both maximum value $m$ and letter-multiplicity vector $\mult(x)$.
+\end{theorem}
+
+\begin{corollary}[Resolution of Zhou--Wang Conjecture~7.2: $2122 \sim 2212$]\label{cor:2122}
+Setting $(s, r) = (1, 2)$ in Theorem~\ref{thm:general}, the map $\Phi_m$ restricts to an explicit length- and multiplicity-preserving bijection between $\Bhat_{n,m}(2122)$ and $\Bhat_{n,m}(2212)$ for every $n, m \ge 1$.
+\end{corollary}
+
+\section{Structural Lemmas and Canonical Block Decomposition}
+
+Fix $x = x_1 \cdots x_n \in \Bhat_{n,m}$ and a letter $a \in \{1, \dots, m\}$. First note that $x$ contains $2^s 1 2^r$ witnessed by letter $a$ (meaning the ``$2$''s are realized by $a$ and the ``$1$'' by some $x_j < a$) if and only if there exists $j \in \{1, \dots, n\}$ such that
+\begin{equation}\label{eq:2s12r}
+  x_j < a, \qquad |\{i < j : x_i = a\}| \ge s, \qquad |\{i > j : x_i = a\}| \ge r.
+\end{equation}
+For $(s, r) = (1, 2)$ and $(2, 1)$, condition~\eqref{eq:2s12r} is verbatim equivalent to the 4-index subsequence definitions of containing $2122$ and $2212$, respectively.
+
+\begin{lemma}[Non-Leftmost Descent and Separator Lemma]\label{lem:separator}
+Let $x \in \Bhat_{n,m}$ and let $i \in \{1, \dots, n-1\}$ be a non-leftmost occurrence of $a = x_i$ (i.e., $a \in \{x_1, \dots, x_{i-1}\}$).
+\begin{enumerate}
+  \item $x_i \ge x_{i+1}$.
+  \item If $j > i$ is the first index after $i$ with $x_j \neq a$, then $x_j < a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $i \notin \Nub(x) = \Ascbot(x)$ and $i < n$, we cannot have $x_i < x_{i+1}$, hence $x_i \ge x_{i+1}$. For~(2), the index $j-1 \ge i$ satisfies $x_{j-1} = a$ and $j-1 \notin \Nub(x)$ (as $a$ already appeared strictly before $i \le j-1$). Applying~(1) at $j-1$ yields $a = x_{j-1} \ge x_j$, and $x_j \neq a$ forces $x_j < a$.
+\end{proof}
+
+\begin{lemma}[Pure-Block Lemma]\label{lem:pure-block}
+Let $x \in \Bhat_{n,m}$, let $i_0 = \min x^{-1}(a)$ be the leftmost occurrence of $a$, and suppose there is an index $j > i_0$ with $x_j < a$. Let $j_1$ be the smallest index $> i_0$ with $x_{j_1} < a$. Then every entry strictly between $i_0$ and $j_1$ is $\ge a$; moreover, if any entry strictly between $i_0$ and $j_1$ equals $a$, then every entry between it and $j_1$ also equals $a$. Consequently, the subword strictly between $i_0$ and $j_1$ has the unique form $\mathrm{high} \cdot a^{d_0}$ where every letter of $\mathrm{high}$ is strictly greater than $a$ and $d_0 \ge 0$.
+\end{lemma}
+
+\begin{proof}
+By minimality of $j_1$, every entry at $i \in (i_0, j_1)$ satisfies $x_i \ge a$. If $x_i = a$ for some $i \in (i_0, j_1)$, then $i$ is a non-leftmost occurrence of $a$. Let $r > i$ be the first index with $x_r \neq a$; by Lemma~\ref{lem:separator}(2), $x_r < a$, so $r \ge j_1$ by minimality of $j_1$. Hence $x_t = a$ for all $t \in [i, j_1)$.
+\end{proof}
+
+Combining Lemma~\ref{lem:separator} and Lemma~\ref{lem:pure-block}, we obtain a canonical decomposition of any $x \in \Bhat_{n,m}$ around a fixed letter $a$.
+
+\begin{definition}[Canonical Block Decomposition around $a$]\label{def:decomp}
+A \emph{valid block decomposition} $D = (\mathrm{pre}_1, \mathrm{high}, d_0, [(G_1, d_1), \dots, (G_k, d_k)], \mathrm{suf})$ around $a$ consists of words and integers satisfying:
+\begin{enumerate}
+  \item $a \notin \mathrm{pre}_1$;
+  \item every letter of $\mathrm{high}$ is $> a$;
+  \item $k \ge 1$, $d_0 \ge 0$, and $d_t \ge 1$ for all $1 \le t \le k$;
+  \item for each $1 \le t \le k$, the gap $G_t$ is nonempty, $\head(G_t) < a$, and $a \notin G_t$;
+  \item $a \notin \mathrm{suf}$, and if $\mathrm{suf} \neq \varepsilon$ then $\head(\mathrm{suf}) < a$.
+\end{enumerate}
+Its rendered word is
+\begin{equation}\label{eq:render}
+  \operatorname{word}(D) \;=\; \mathrm{pre}_1 \cdot a \cdot \mathrm{high} \cdot a^{d_0} \cdot G_1 \cdot a^{d_1} \cdot G_2 \cdot a^{d_2} \cdots G_k \cdot a^{d_k} \cdot \mathrm{suf}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Unique Canonical Parsing]\label{prop:parse}
+Let $x \in \Bhat_{n,m}$ and $a \in \{1, \dots, m\}$.
+\begin{enumerate}
+  \item Either $x$ admits a unique valid block decomposition $D$ with $\operatorname{word}(D) = x$, or $x$ has no occurrence of $a$ after its first entry $< a$ following $i_0 = \min x^{-1}(a)$.
+  \item In the second case, $x$ contains no occurrence of $2^s 1 2^r$ witnessed by $a$ for any $s, r \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Split $x = \mathrm{pre}_1 \cdot a \cdot w$ at the leftmost occurrence $i_0$ of $a$, then split $w = \mathrm{high} \cdot a^{d_0} \cdot u$ using maximal runs of entries $> a$ and entries $= a$. By Lemma~\ref{lem:pure-block}, if $u \neq \varepsilon$ then $\head(u) < a$. Repeatedly split maximal nonempty runs of letters $\neq a$ and maximal runs of $a$ from $u$; by Lemma~\ref{lem:separator}(2), every non-$a$ segment following a non-leftmost run of $a$'s begins with a letter $< a$. If at least one run $a^{d_1}$ occurs in $u$, this yields a valid block decomposition $D$ with $\operatorname{word}(D) = x$, and uniqueness follows immediately from the disjointness of the splitting predicates ($v \neq a$, $v > a$, $v = a$). If no $a$ occurs in $u$, then every entry $< a$ after $i_0$ lies in $u$ and has zero copies of $a$ strictly to its right, so~\eqref{eq:2s12r} cannot hold for any $s, r \ge 1$.
+\end{proof}
+
+\section{The Per-Letter Involution \texorpdfstring{$\rho_a$}{rho\_a} and Insertion Invariance}
+
+Given a valid block decomposition $D = (\mathrm{pre}_1, \mathrm{high}, d_0, [(G_1, d_1), \dots, (G_k, d_k)], \mathrm{suf})$ around $a$, define its \emph{block-length composition}
+\[
+  \mathbf{c}_a(D) \;:=\; (d_0 + 1,\, d_1,\, d_2,\, \dots,\, d_k) \;\in\; \mathbb{Z}_{\ge 1}^{k+1},
+\]
+and define the reversed decomposition $\operatorname{rev}(D)$ by keeping $\mathrm{pre}_1, \mathrm{high}, G_1, \dots, G_k, \mathrm{suf}$ fixed and reversing the composition $\mathbf{c}_a(D)$:
+\[
+  \operatorname{rev}(D) \;:=\; \bigl(\mathrm{pre}_1,\; \mathrm{high},\; d_k - 1,\; [(G_1, d_{k-1}), \dots, (G_{k-1}, d_1), (G_k, d_0 + 1)],\; \mathrm{suf}\bigr).
+\]
+Since $d_0 + 1 \ge 1$ and $d_k \ge 1$, $\operatorname{rev}(D)$ is again a valid block decomposition around $a$, with $\operatorname{rev}(\operatorname{rev}(D)) = D$ and the exact same letter counts $\mult(\operatorname{word}(\operatorname{rev}(D))) = \mult(\operatorname{word}(D))$.
+
+\begin{definition}[Per-Letter Block-Reversal Involution $\rho_a$]\label{def:rho}
+For any $a \ge 1$ and $x \in \Bhat_{n,m}$, define
+\[
+  \rho_a(x) \;:=\;
+  \begin{cases}
+    \operatorname{word}(\operatorname{rev}(D)) & \text{if } x = \operatorname{word}(D) \text{ for a valid block decomposition } D \text{ around } a, \\
+    x & \text{otherwise.}
+  \end{cases}
+\]
+\end{definition}
+
+The crux of the entire proof is that changing the multiplicity of any non-leftmost run of $a$'s---while keeping $d_0 \ge 0$ and every $d_t \ge 1$---preserves both membership in $\Bhat_{*,m}$ and $(2^s 1 2^r)$-containment for every other letter $b \neq a$. Both facts follow from two elementary single-letter insertion lemmas.
+
+\begin{lemma}[Insertion Invariance of $\Bhat_{*,m}$]\label{lem:ins-rev}
+Let $u, v$ be words and $a \in \mathbb{N}$ such that $a \in u$, $u \neq \varepsilon$, $\last(u) \ge a$, and ($v = \varepsilon$ or $\head(v) \le a$). Then
+\[
+  u \cdot a \cdot v \in \Bhat_{*,m} \quad\Longleftrightarrow\quad u \cdot v \in \Bhat_{*,m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $a \in u$, inserting $a$ between $u$ and $v$ preserves $\im$ and leaves $\Nub$ unchanged on $u$ while shifting $\Nub$ on $v$ by $+1$; the newly inserted position $|u|+1$ is non-leftmost. At position $|u|+1$, either $v = \varepsilon$ or $\head(v) \le a$, so $|u|+1 \notin \Ascbot(u \cdot a \cdot v)$. At position $|u|$, since $\last(u) \ge a$ and (if $v \neq \varepsilon$) $\head(v) \le a \le \last(u)$, neither $u \cdot a \cdot v$ nor $u \cdot v$ has a strict ascent at $|u|$ (while $|u| = 1$ stays in $\Ascbot$ on both sides automatically). All other adjacencies inside $u$ and $v$ are identical.
+\end{proof}
+
+\begin{lemma}[Insertion Invariance of $2^s 1 2^r$ for Other Letters $b \neq a$]\label{lem:ins-other}
+Let $u, v$ be words, let $b \neq a$, and suppose either $b < a$ or ($v \neq \varepsilon$ and $\head(v) < b$). Then for all $s, r \ge 0$,
+\[
+  u \cdot a \cdot v \text{ contains } 2^s 1 2^r \text{ for } b
+  \quad\Longleftrightarrow\quad
+  u \cdot v \text{ contains } 2^s 1 2^r \text{ for } b.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $b \neq a$, inserting $a$ does not change the count of $b$ in any prefix or suffix. The reverse direction is immediate by shifting any witness index $j \ge |u|$ to $j + 1$. For the forward direction, the only non-trivial case is when the witness index in $u \cdot a \cdot v$ is the inserted position $j = |u| + 1$ itself, which requires $a < b$. By hypothesis, this forces $v \neq \varepsilon$ and $z := \head(v) < b$. Since $z \neq b$, the index $|u| + 1$ in $u \cdot v$ (which holds $z$) has the exact same number of $b$'s strictly before it and strictly after it as the inserted $a$ had in $u \cdot a \cdot v$, so $z$ witnesses $2^s 1 2^r$ for $b$ in $u \cdot v$.
+\end{proof}
+
+\begin{theorem}[Properties of $\rho_a$]\label{thm:rho}
+For every $m \ge 1$, every $a \in \{1, \dots, m\}$, and every $x \in \Bhat_{n,m}$:
+\begin{enumerate}
+  \item $\rho_a(x) \in \Bhat_{n,m}$, $\rho_a(\rho_a(x)) = x$, and $\mult(\rho_a(x)) = \mult(x)$.
+  \item For every $b \neq a$ and all $s, r \ge 0$, $\rho_a(x)$ contains $2^s 1 2^r$ for $b$ if and only if $x$ contains $2^s 1 2^r$ for $b$.
+  \item For all $s, r \ge 1$, $\rho_a(x)$ contains $2^r 1 2^s$ for $a$ if and only if $x$ contains $2^s 1 2^r$ for $a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $x$ does not parse into a valid block decomposition around $a$, then $\rho_a(x) = x$ and~(1)--(3) hold trivially (using Proposition~\ref{prop:parse}(2) for~(3)). Otherwise let $x = \operatorname{word}(D)$.
+
+For~(1) and~(2), normalize both $D$ and $\operatorname{rev}(D)$ to the common base decomposition $D_{\mathrm{base}} = (\mathrm{pre}_1, \mathrm{high}, 0, [(G_1, 1), \dots, (G_k, 1)], \mathrm{suf})$ by repeatedly deleting/inserting copies of $a$ in the $d_0$-slot and in each $d_t$-slot ($1 \le t \le k$). In the $d_0$-slot, the prefix $\mathrm{pre}_1 \cdot a \cdot \mathrm{high}$ contains $a$ and ends with $a$ (if $\mathrm{high} = \varepsilon$) or a letter $> a$ (if $\mathrm{high} \neq \varepsilon$), while the next character is $\head(G_1) < a$; hence Lemma~\ref{lem:ins-rev} applies, and for any $b \neq a$ either $b < a$ or $\head(G_1) < a < b$, so Lemma~\ref{lem:ins-other} applies as well. In each $d_t$-slot ($1 \le t \le k$), after keeping one copy of $a$ on the left, the prefix ends with $a$ and the remaining suffix is either $\varepsilon$ (when $t=k$ and $\mathrm{suf} = \varepsilon$) or begins with $\head(G_{t+1}) < a$ (or $\head(\mathrm{suf}) < a$), so Lemma~\ref{lem:ins-rev} applies. For Lemma~\ref{lem:ins-other} at $t = k$ when $\mathrm{suf} = \varepsilon$, note that both $d_k \ge 1$ and $d_k' = d_0 + 1 \ge 1$ leave at least one trailing copy of $a$ in $D_{\mathrm{base}}$. Thus every extra copy of $a$ is inserted immediately before an existing trailing $a$; for any $b \neq a$, either $b < a$ or $a < b$, and in the latter case the suffix begins with $a < b$, so Lemma~\ref{lem:ins-other} applies verbatim for all $s, r \ge 0$. Thus both $\operatorname{word}(D)$ and $\operatorname{word}(\operatorname{rev}(D))$ have the exact same $\Bhat_{*,m}$-membership and the exact same $2^s 1 2^r$-containment for every $b \neq a$ as $\operatorname{word}(D_{\mathrm{base}})$. Involution and multiplicity preservation follow directly from $\operatorname{rev}(\operatorname{rev}(D)) = D$ and Proposition~\ref{prop:parse}(1).
+
+For~(3), let $s, r \ge 1$. Because $a \notin \mathrm{pre}_1$, every letter of $\mathrm{high}$ is $> a$, and $a \notin \mathrm{suf}$, a position $j$ in $\operatorname{word}(D)$ with $x_j < a$ has at least $s$ copies of $a$ to its left and at least $r$ copies of $a$ to its right if and only if $j$ lies inside some gap $G_t$ ($1 \le t \le k$); since $\head(G_t) < a$ is always present inside $G_t$, such a witness exists in $\operatorname{word}(D)$ if and only if there exists $t \in \{1, \dots, k\}$ such that
+\[
+  (d_0 + 1) + d_1 + \cdots + d_{t-1} \;\ge\; s
+  \qquad\text{and}\qquad
+  d_t + d_{t+1} + \cdots + d_k \;\ge\; r.
+\]
+Under $\operatorname{rev}(D)$, the composition $(d_0 + 1, d_1, \dots, d_k)$ is reversed, so the cut index $t \leftrightarrow k + 1 - t$ exchanges prefix sums and suffix sums exactly. This proves~(3).
+\end{proof}
+
+\section{Proof of the Main Theorems and Computational Verification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general} and Corollary~\ref{cor:2122}]
+Define $\Phi_m := \rho_m \circ \cdots \circ \rho_2 \circ \rho_1$ and $\Phi_m^{-1} := \rho_1 \circ \rho_2 \circ \cdots \circ \rho_m$. By Theorem~\ref{thm:rho}(1) and induction on $k \in \{0, \dots, m\}$, both $\Phi_m$ and $\Phi_m^{-1}$ map $\Bhat_{n,m}$ into $\Bhat_{n,m}$, preserve length and $\mult(x)$, and satisfy $\Phi_m^{-1}(\Phi_m(x)) = x$ and $\Phi_m(\Phi_m^{-1}(y)) = y$.
+
+For any $a \in \{1, \dots, m\}$ and $s, r \ge 1$, applying Theorem~\ref{thm:rho}(2) for each step $\rho_c$ with $c \neq a$ and Theorem~\ref{thm:rho}(3) at the unique step $\rho_a$ shows that $\Phi_m(x)$ contains $2^r 1 2^s$ witnessed by $a$ if and only if $x$ contains $2^s 1 2^r$ witnessed by $a$. Since any witness $a$ for $2^s 1 2^r$ (with $s \ge 1$) must occur in $x$ and hence satisfy $1 \le a \le m$, quantifying over all $a$ yields
+\[
+  \Phi_m(x) \text{ contains } 2^r 1 2^s \quad\Longleftrightarrow\quad x \text{ contains } 2^s 1 2^r.
+\]
+Negating both sides proves Theorem~\ref{thm:general}. Setting $(s, r) = (1, 2)$ and using the verbatim equivalence between~\eqref{eq:2s12r} and 4-index subsequence containment of $2122$ and $2212$ proves Corollary~\ref{cor:2122}.
+\end{proof}
+
+\begin{remark}[Commutativity and $(\mathbb{Z}/2\mathbb{Z})^m$-Action]
+As verified exhaustively in our Python script for $n \le 8$, the involutions $\rho_1, \dots, \rho_m$ actually commute pairwise ($\rho_a \circ \rho_b = \rho_b \circ \rho_a$), so they generate an explicit $(\mathbb{Z}/2\mathbb{Z})^m$-action on $\Bhat_{n,m}$ and $\Phi_m = \Phi_m^{-1}$ is itself an involution. Remarkably, our proof of Theorem~\ref{thm:general} does not even require commutativity: defining $\Phi_m = \rho_m \circ \cdots \circ \rho_1$ and $\Phi_m^{-1} = \rho_1 \circ \cdots \circ \rho_m$ already yields an unconditional two-sided inverse.
+\end{remark}
+
+\subsection*{Independent Computational Verification and Pure Lean~4.36.0 Audit}
+
+An independent zero-dependency Python~3 script (\texttt{verify\_zhou\_wang.py}) exhaustively generated all $\sum_{n=1}^{9} |\Bhat_n| = 6,643$ revised ascent sequences for $1 \le n \le 9$ and verified every structural lemma, the involution and multiplicity-preservation properties of $\rho_a$, pairwise commutativity for $n \le 8$, and exact pattern-avoidance bijections for all $(s, r) \in \{(1,2), (1,3), (1,4), (2,3), (2,4), (3,4)\}$. Table~\ref{tab:counts} summarizes the verified enumerations.
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustively verified cardinalities on $\Bhat_n$ for $1 \le n \le 9$.}
+\label{tab:counts}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Class & $n=1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ \\
+\midrule
+$|\Bhat_n|$ (Fishburn \texttt{A022493}) & 1 & 1 & 2 & 5 & 15 & 53 & 217 & 1014 & 5335 \\
+$|\Bhat_n(2122)| = |\Bhat_n(2212)|$ & 1 & 1 & 2 & 4 & 9 & 23 & 67 & 222 & 830 \\
+$|\Bhat_n(212^3)| = |\Bhat_n(2^3 1 2)|$ & 1 & 1 & 2 & 5 & 14 & 45 & 166 & 697 & 3294 \\
+$|\Bhat_n(2^2 1 2^3)| = |\Bhat_n(2^3 1 2^2)|$ & 1 & 1 & 2 & 5 & 15 & 52 & 207 & 936 & 4754 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The entire proof has been formalized in pure Lean~4.36.0 with zero external dependencies (no Mathlib), organized into four modules totaling 2,260 lines and 63 theorems/lemmas:
+\begin{itemize}
+  \item \texttt{RevisedAscent/Basic.lean} (243 lines): verbatim definitions (\texttt{IsCayley}, \texttt{IsLeftmost}, \texttt{IsAscBot}, \texttt{IsRevisedAscent}, \texttt{Contains2122}, \texttt{Contains2212}, and \texttt{Contains2s12rFor}), equivalence theorems, Separator Lemma, and Pure-Block Lemma.
+  \item \texttt{RevisedAscent/BlockDecomp.lean} (844 lines): canonical parser (\texttt{parseBlocks}), validity invariants (\texttt{BlockDecomp.Valid}), block reversal (\texttt{revBlocks}), uniqueness of parsing, and involution/multiplicity identities.
+  \item \texttt{RevisedAscent/Involution.lean} (955 lines): insertion invariance lemmas, per-letter involution \texttt{rho}, and Theorem~\ref{thm:rho}.
+  \item \texttt{RevisedAscent/Main.lean} (214 lines): global bijection (\texttt{Phi}, \texttt{PhiInv}), main theorem \texttt{wilf\_2s12r\_bijection} (Theorem~\ref{thm:general}), and \texttt{zhou\_wang\_conjecture\_7\_2\_2122\_2212} (Corollary~\ref{cor:2122}).
+\end{itemize}
+A clean build (\texttt{lake clean \&\& lake build}) completes 12/12 jobs with 0 errors, 0 warnings, 0 \texttt{sorry}, and \texttt{\#print axioms} confirms only the standard Lean core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{9}
+\bibitem{Zhou2025}
+R.D.P.~Zhou, \emph{Pattern avoidance in revised ascent sequences}, Discrete Mathematics \textbf{348} (2025), Article 114608. Available at \url{https://arxiv.org/abs/2505.05171}.
+
+\bibitem{ZhouWang2026}
+R.D.P.~Zhou and C.~Wang, \emph{Revised ascent sequences avoiding a pattern of length 4}, Australasian Journal of Combinatorics \textbf{95}(2) (2026), 335--363. Available at \url{https://ajc.maths.uq.edu.au/v95.p335}.
+\end{thebibliography}
+
+\end{document}

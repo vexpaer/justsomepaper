@@ -1,0 +1,44 @@
+name: Zhou-Wang revised ascent Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/zhou-wang-revised-ascent-2122-2212/**'
+      - '.github/workflows/zhou-wang-revised-ascent-2122-2212.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original Lean project
+        run: unzip -q papers/zhou-wang-revised-ascent-2122-2212/revised_ascent_2122_2212_lean4.zip -d /tmp/revised-ascent-lean
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build
+        working-directory: /tmp/revised-ascent-lean
+        run: lake build
+      - name: Audit headline axioms
+        working-directory: /tmp/revised-ascent-lean
+        run: |
+          printf 'import RevisedAscent\n#print axioms RevisedAscent.wilf_2s12r_bijection\n#print axioms RevisedAscent.zhou_wang_conjecture_7_2_2122_2212\n' > Audit.lean
+          lake env lean Audit.lean | tee audit.log
+          if grep -q 'sorryAx' audit.log; then exit 1; fi
+  release:
+    needs: lean
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view 'zhou-wang-revised-ascent-2122-2212-v1.0.0' >/dev/null 2>&1; then exit 0; fi
+          gh release create 'zhou-wang-revised-ascent-2122-2212-v1.0.0' --target "$GITHUB_SHA" --title 'Zhou-Wang revised ascent sequences v1.0.0' --notes 'Provisional priority; solves the 2122 ~ 2212 equivalence only and generalizes it to positive s,r. Lean CI passed.' 'papers/zhou-wang-revised-ascent-2122-2212/paper/paper.pdf' 'papers/zhou-wang-revised-ascent-2122-2212/paper/paper.tex' 'papers/zhou-wang-revised-ascent-2122-2212/revised_ascent_2122_2212_lean4.zip' 'papers/zhou-wang-revised-ascent-2122-2212/verify_zhou_wang.py'

@@ -320,3 +320,6 @@ name = "C1HopfAnalyticQuintic"
 
 [[lean_lib]]
 name = "C1HopfAnalyticStandard"
+
+[[lean_lib]]
+name = "C1HopfPhysicalStabilityBridge"

@@ -172,8 +172,11 @@ theorem c1_analytic_radial_fderiv_order {f : C1Phase → ℝ}
         hh.congr' (Eventually.of_forall fun x => by dsimp; ring) EventuallyEq.rfl
       exact hsmall.continuousMultilinearMap_apply_eq_zero
   obtain ⟨r,hr⟩ := hp
+  have hqOn : HasFPowerSeriesOnBall (fun x : C1Phase => fderiv ℝ f x x)
+      (p.derivSeries.unshift 0) 0 r := by
+    simpa only [zero_add, sub_zero] using (hr.fderiv.unshift (z := 0))
   have hq : HasFPowerSeriesAt (fun x : C1Phase => fderiv ℝ f x x)
-      (p.derivSeries.unshift 0) 0 := ⟨r, hr.fderiv.unshift⟩
+      (p.derivSeries.unshift 0) 0 := ⟨r, hqOn⟩
   have hpartial : (p.derivSeries.unshift 0).partialSum (n+1) = 0 := by
     ext x
     change (∑ j ∈ Finset.range (n+1), (p.derivSeries.unshift 0) j (fun _ => x)) = 0
@@ -238,22 +241,32 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
     exact c1_section_energy_analytic_at_kite hz
   have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
     hbase.comp hΘL
-  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic (Real.sqrt s) x) 0 := by
-    fun_prop
+  let ω := Real.sqrt s
+  let Q2 : C1Poly :=
+    C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
+      C ω * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      fun x => eval x Q2 := by
+    funext x
+    simp [Q2, c1HopfNormalQuadratic]
+    ring
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+    rw [hQ2eq]
+    exact c1_eval_analytic Q2 0
   have hP : AnalyticAt ℝ
       (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
     c1_eval_analytic _ 0
   have hN : AnalyticAt ℝ
-      (fun x => c + c1HopfNormalQuadratic (Real.sqrt s) x +
+      (fun x => c + c1HopfNormalQuadratic ω x +
         eval x (c1HopfStandardQuartic false a b d)) 0 :=
     (analyticAt_const.add hQ).add hP
   have hRanalytic : AnalyticAt ℝ R 0 := by
     simpa [R] using hE.sub hN
   have hR : C1ScalarOrder R 6 := by
-    simpa [R,m,s] using hrem
+    simpa [R,m,s,ω] using hrem
   have hD := c1_analytic_radial_fderiv_order hRanalytic hR
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
-  simpa [R,m,s] using hD
+  simpa [R,m,s,ω] using hD
 
 /-- The radial derivative of the scaled physical remainder is uniformly
 O(h^3) on every fixed bounded set of rescaled states. -/

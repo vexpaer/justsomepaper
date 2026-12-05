@@ -116,12 +116,12 @@ jobs:
         working-directory: papers/roberts-kite-four-vortex-stability
         run: |
           set -euo pipefail
-          tag=roberts-kite-four-vortex-stability-v0.2.1
+          tag=roberts-kite-four-vortex-stability-v0.2.2
           if ! gh release view "$tag" >/dev/null 2>&1; then
             tar -czf lean-4.36-sources.tar.gz lean/
             gh release create "$tag" --target "$GITHUB_SHA" \
-              --title 'Symmetric four-vortex kite stability v0.2.1' \
-              --notes 'Adds the centered-quadrupole prior-work citations and verified Lean proofs of rigid trajectories and rotating kite-curve solutions. The mathematical classification is unchanged. End-to-end Lean stability formalization remains open.' \
+              --title 'Symmetric four-vortex kite stability v0.2.2' \
+              --notes 'Adds the kernel-checked analytic radial-derivative estimate for the actual C1 Hamiltonian-Hopf remainder and its uniform O(h^3) weighted scaling on bounded rescaled sets. The full transverse C1 return-map estimate and invariant-curve stability argument remain open.' \
               paper.pdf paper.tex lean-4.36-sources.tar.gz verify.py \
               branch_resultants.py c1_normal_form.py zero_total_circulation.py equilateral_normal_form.py
           fi

@@ -1,0 +1,6 @@
+name = "U4_Capacity_Computability"
+version = "0.1.0"
+defaultTargets = ["U4_Capacity_Computability"]
+
+[[lean_lib]]
+name = "U4_Capacity_Computability"

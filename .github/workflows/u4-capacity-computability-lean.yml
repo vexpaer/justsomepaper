@@ -1,0 +1,100 @@
+name: U4 capacity computability — Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/u4-capacity-computability/**'
+      - '.github/workflows/u4-capacity-computability-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/u4-capacity-computability/**'
+      - '.github/workflows/u4-capacity-computability-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/u4-capacity-computability/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' U4_Capacity_Computability.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          lake env lean U4_Capacity_Computability.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          output = Path("lean-axioms.txt").read_text()
+          names = [
+              "superadd_mul_ge", "superadd_div_mod_lower",
+              "midpoint_approx_of_bracket", "effective_modulus_bracket",
+              "delayedSeq_superadd", "delayedSeq_vanishes_up_to",
+              "delayedSeq_rate_ge_half", "delayedSeq_rate_ge_nine_tenths",
+              "no_uniform_blocklength_detector", "additive_single_letter_collapse",
+              "superadd_of_additive", "strict_superadd_beats_rate",
+              "promise_gap_decided_by_approx", "cert_u4_midpoint_bracket",
+              "cert_u4_delayed_threshold_n10", "cert_u4_bhattacharyya_promise_gap",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [
+                  line for line in output.splitlines()
+                  if name in line and (
+                      "depends on axioms:" in line
+                      or "does not depend on any axioms" in line
+                  )
+              ]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              actual = (
+                  {part.strip() for part in match.group(1).split(",") if part.strip()}
+                  if match else set()
+              )
+              if not match:
+                  assert "does not depend on any axioms" in line, line
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+          PY
+      - name: Independent Python verification
+        working-directory: formalizations/u4-capacity-computability
+        run: python3 verify_U4_capacity_computability.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u4-capacity-computability-lean-axioms
+          path: formalizations/u4-capacity-computability/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=u4-capacity-computability-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=u4-capacity-computability/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/u4-capacity-computability"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "U4 capacity computability — scoped Lean formalization v1.0.0" --notes "Lean-only structural formalization of generic superadditivity, effective brackets, delayed integer-sequence obstructions, additive collapse and promise-gap arithmetic. Mathematical priority is not claimed. The official Open Quantum Problem U4 remains open; no quantum-channel model or computability/uncomputability theorem is formalized. Lean priority is provisional and restricted to this exact integrated package."

@@ -1,0 +1,69 @@
+name: MO 469031 Isbell duality — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/mo469031-isbell-duality-monoids/**'
+      - '.github/workflows/mo469031-isbell-duality-monoids-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/mo469031-isbell-duality-monoids/**'
+      - '.github/workflows/mo469031-isbell-duality-monoids-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/mo469031-isbell-duality-monoids
+        run: |
+          set -euo pipefail
+          unzip -q MO469031_Lean_Source.zip
+          cp Audit.lean mo469031/Audit.lean
+          cd mo469031
+          lean --version
+          lake clean
+          lake build
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for suffix in ["pillar1_monoid_recovery", "pillar2_selfDual_and_torsionless", "pillar3_S2_complete_classification"]:
+              name = "MO469031.mo_469031_" + suffix
+              lines = [line for line in text.splitlines() if name in line and ("depends on axioms:" in line or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, (name, lines)
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              actual = {v.strip() for v in m.group(1).split(",") if v.strip()} if m else set()
+              assert actual <= allowed, (name, actual)
+          PY
+          python3 verify_mo469031.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mo469031-lean-axioms
+          path: formalizations/mo469031-isbell-duality-monoids/mo469031/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo469031-isbell-duality-monoids-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" formalizations/mo469031-isbell-duality-monoids/MO469031_Lean_Source.zip formalizations/mo469031-isbell-duality-monoids/paper/paper.pdf formalizations/mo469031-isbell-duality-monoids/paper/paper.tex formalizations/mo469031-isbell-duality-monoids/verify_mo469031.py --target "$(git rev-parse HEAD)" --title "MO 469031 Isbell duality v1.0.0" --notes "Scoped independent Lean formalization; prior mathematics credited; Lean priority provisional. See PRIORITY.md."

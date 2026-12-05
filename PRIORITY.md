@@ -312,3 +312,5 @@ Update this register when adding a paper or formalization, revising a priority a
 The supplied archive reports Lean 4.36.0, zero Mathlib, six Lean source files, 89 declarations, zero `sorry`/custom axioms, and a successful `lake clean && lake build`. The independent Python verifier was run during this review and all six verification groups passed. Collection CI and axiom audit are added with this import.
 
 - [Czap proper even and odd pseudograph factors](formalizations/czap-pseudograph-proper-factors/PRIORITY.md): mathematics prior (Lovász 1972 parity-factor theorem); 🟡 provisional Lean priority for the full pseudograph parity-factor theorem and Czap Problems 5.1–5.2. Tutte's simple-graph theorem already formalized in Mathlib.
+
+- [MO 469031 Isbell duality](formalizations/mo469031-isbell-duality-monoids/PRIORITY.md): prior mathematics (Normak 1992; Kilp–Knauer 2001; Avery–Leinster 2021; Steinberg 2024); 🟡 provisional Lean priority for scoped package.

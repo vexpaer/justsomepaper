@@ -602,7 +602,7 @@ noncomputable def c1WeightedDilation (t : ℝ) : C1Phase →L[ℝ] C1Phase :=
 
 theorem c1_weighted_dilation_apply (t : ℝ) (x : C1Phase) (i : Fin 4) :
     c1WeightedDilation t x i = (if i.val < 2 then t else t^2) * x i := by
-  simp [c1WeightedDilation, smul_eq_mul]
+  by_cases hi : i.val < 2 <;> simp [c1WeightedDilation, hi, smul_eq_mul, Nat.lt_succ_iff] <;> split <;> simp_all <;> omega
 
 theorem c1_weighted_dilation_inverse (t : ℝ) (ht : t ≠ 0) (x : C1Phase) :
     c1WeightedDilation t⁻¹ (c1WeightedDilation t x) = x := by
@@ -617,7 +617,7 @@ theorem c1_weighted_dilation_norm (t : ℝ) (ht : 0 < t) (ht1 : t < 1) :
   apply (pi_norm_le_iff_of_nonneg (mul_nonneg ht.le (norm_nonneg x))).2
   intro i
   rw [c1_weighted_dilation_apply, norm_mul]
-  have hi : ‖x i‖ ≤ ‖x‖ := norm_apply_le_norm x i
+  have hi : ‖x i‖ ≤ ‖x‖ := (pi_norm_le_iff_of_nonneg (norm_nonneg x)).mp le_rfl i
   have hc : ‖(if i.val < 2 then t else t^2)‖ ≤ t := by
     split
     · rw [Real.norm_of_nonneg ht.le]
@@ -629,7 +629,7 @@ theorem c1_weighted_inverse_norm (t : ℝ) (ht : 0 < t) (ht1 : t < 1) :
     ‖c1WeightedDilation t⁻¹‖ ≤ (t^2)⁻¹ := by
   have hp : 0 < t⁻¹ := inv_pos.mpr ht
   have h1 : 1 ≤ t⁻¹ := by
-    apply (le_inv_iff₀ ht).2
+    apply (le_div_iff₀ ht).2
     simpa using ht1.le
   have he : (t⁻¹)^2 = (t^2)⁻¹ := by rw [inv_pow]
   rw [← he]
@@ -638,12 +638,31 @@ theorem c1_weighted_inverse_norm (t : ℝ) (ht : 0 < t) (ht1 : t < 1) :
   apply (pi_norm_le_iff_of_nonneg (mul_nonneg (sq_nonneg _) (norm_nonneg x))).2
   intro i
   rw [c1_weighted_dilation_apply, norm_mul]
-  have hi : ‖x i‖ ≤ ‖x‖ := norm_apply_le_norm x i
+  have hi : ‖x i‖ ≤ ‖x‖ := (pi_norm_le_iff_of_nonneg (norm_nonneg x)).mp le_rfl i
   have hc : ‖(if i.val < 2 then t⁻¹ else (t⁻¹)^2)‖ ≤ (t⁻¹)^2 := by
     split
     · rw [Real.norm_of_nonneg hp.le]
       nlinarith
     · rw [Real.norm_of_nonneg (sq_nonneg _)]
   exact mul_le_mul hc hi (norm_nonneg _) (sq_nonneg _)
+
+/-- Actual rescaled remainder field in the canonical weighted coordinates. -/
+noncomputable def c1WeightedRemainderField (R : C1Phase → ℝ) (t : ℝ)
+    (y : C1Phase) : C1Phase :=
+  t⁻¹ • c1WeightedDilation t⁻¹ (c1CanonicalHamiltonianField R (c1WeightedDilation t y))
+
+theorem c1_weighted_remainder_bounds {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C D δ : ℝ, 0 < C ∧ 0 < D ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖c1WeightedRemainderField R t y‖ ≤ C*t^2 ∧
+        ‖t⁻¹ • (c1WeightedDilation t⁻¹).comp
+          ((fderiv ℝ (c1CanonicalHamiltonianField R) (c1WeightedDilation t y)).comp
+            (c1WeightedDilation t))‖ ≤ D*t^2 := by
+  obtain ⟨hX,hDX⟩ := c1_analytic_hamiltonian_field_remainder_order hA hR
+  exact c1_weighted_scaled_field_bounds hX hDX c1WeightedDilation
+    (fun t => c1WeightedDilation t⁻¹) c1_weighted_dilation_norm
+    c1_weighted_inverse_norm hM
 
 end KiteDynamics

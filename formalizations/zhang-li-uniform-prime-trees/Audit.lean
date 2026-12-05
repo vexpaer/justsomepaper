@@ -1,0 +1,11 @@
+import UniformPrime
+
+#print axioms UniformPrime.zhang_li_question2_affirmative
+#print axioms UniformPrime.subdividedStar_kPrime_iff
+#print axioms UniformPrime.subdividedStar_41_not_uniformPrime
+#print axioms UniformPrime.subdividedStar_47_not_uniformPrime
+#print axioms UniformPrime.broom4_153_not_uniformPrime
+#print axioms UniformPrime.twoSubdividedStar_153_not_uniformPrime
+#print axioms UniformPrime.doubleStar2_153_not_uniformPrime
+#print axioms UniformPrime.subdividedStar_3mulPow2_not_uniformPrime
+#print axioms UniformPrime.subdividedStar_768_not_uniformPrime

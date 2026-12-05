@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**124 research paper directories · 27 independent formalizations · 151 indexed projects**
+**124 research paper directories · 28 independent formalizations · 152 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -239,6 +239,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Zhang–Li uniform prime trees, Question 2](formalizations/zhang-li-uniform-prime-trees/) | Prior mathematics: Zhang–Li (2026-12-01), Theorem 8.89; Kuo–Fu (2010), 41- and 115-term obstructions; 🟡 provisional first Lean formalization of existence | CI-triggered zhang-li-uniform-prime-trees-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/zhang-li-uniform-prime-trees-lean.yml) | 🥚 Pending |
 | [MO 469031 — Isbell duality for monoids](formalizations/mo469031-isbell-duality-monoids/) | Prior mathematics: Normak (1992), Kilp–Knauer (2001), Avery–Leinster (2021), Steinberg (2024); 🟡 provisional Lean priority for scoped results | CI-triggered mo469031-isbell-duality-monoids-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo469031-isbell-duality-monoids-lean.yml) | 🥚 Pending |
 | [Czap — proper even and odd pseudograph factors](formalizations/czap-pseudograph-proper-factors/) | Lovász parity-factor theorem (1972), direct specialization; 🟡 provisional first equivalent Lean formalization | CI-triggered czap-pseudograph-proper-factors-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/czap-pseudograph-proper-factors-lean.yml) | 🥚 Pending |
 | [B22 — MBL time-crystal Floquet algebra](formalizations/b22-mbl-time-crystal/) | Lean-only fixed-point N-qubit Floquet and cat-state formalization; prior mathematics credited, official B22 remains open | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/b22-mbl-time-crystal-v1.0.0) | [![B22](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/b22-mbl-time-crystal-lean.yml?branch=main&label=B22)](https://github.com/vexpaer/justsomepaper/actions/workflows/b22-mbl-time-crystal-lean.yml) | 🐕 **T** |

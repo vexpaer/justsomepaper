@@ -1,6 +1,6 @@
-# MO 514150 — v1.0.0
+# MO 514150 — v1.0.1
 
-This release packages the manuscript and its accompanying verification sources.
+This release updates the prior-work audit with Bautista–Pérez (2006) and Smalø (2007), clarifies the distinction between top-plus-syzygy and top-plus-socle determination, and republishes the manuscript and verification sources.
 
 ## Contents
 - Revised manuscript PDF and TeX source.

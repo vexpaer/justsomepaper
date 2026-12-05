@@ -80,7 +80,7 @@ jobs:
       - name: Create release after successful verification
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: mo514150-irigid-modules-v1.0.0
+          RELEASE_TAG: mo514150-irigid-modules-v1.0.1
         run: |
           set -euo pipefail
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then

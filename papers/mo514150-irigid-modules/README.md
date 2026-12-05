@@ -25,7 +25,7 @@ Consequently, i-rigidity is equivalent to rigidity of this projective-to-injecti
 
 - Bongartz–Smalø (1986), [Modules determined by their tops and socles](https://doi.org/10.1090/S0002-9939-1986-0813804-0): the stated result concerns modules in preprojective components.
 - Bakke–Smalø (1987), [Modules with the same socles and tops as a directing module are isomorphic](https://doi.org/10.1080/00927878708823409): the hypothesis is that the reference module is directing.
-- These are related determination results under different hypotheses. The audit did not find an equivalent general result for the i-rigid condition; priority remains provisional.
+- Bautista–Pérez (2006), [On modules and complexes without self-extensions](https://doi.org/10.1080/00927870600640250), prove that rigid modules are determined by their top and first syzygy; Smalø (2007), [Modules determined by their tops and first syzygies](https://doi.org/10.1080/00927870601142165), gives an elementary proof. This uses ΩX rather than soc X and does not state the i-rigid condition. The audit did not find an equivalent general i-rigid homotopy/open-orbit result; priority remains provisional.
 
 ## Formalization scope
 
@@ -40,7 +40,7 @@ The supplied Gemini report says the Lean 4.36.0 build passed; that report is acc
 
 ## Files
 
-- [Manuscript PDF (release asset)](https://github.com/vexpaer/justsomepaper/releases/download/mo514150-irigid-modules-v1.0.0/paper.pdf)
+- [Manuscript PDF (release asset)](https://github.com/vexpaer/justsomepaper/releases/download/mo514150-irigid-modules-v1.0.1/paper.pdf)
 - [Revised TeX source](paper.tex)
 - [Lean source ZIP](MO514150_Lean_Source.zip)
 - [Python verifier](verify_mo514150.py)

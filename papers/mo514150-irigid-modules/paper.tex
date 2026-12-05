@@ -93,7 +93,7 @@ A module $X \in \modcat(A)$ is called \emph{i-rigid} if:
 \end{enumerate}
 \end{definition}
 
-In \href{https://mathoverflow.net/questions/514150/modules-determined-by-their-top-and-socle}{MathOverflow 514150}, the author observed that i-rigid modules are uniquely determined by $(\soc X, \topmod X)$, hence have at most $2n$ non-isomorphic indecomposable summands (where $n$ is the number of simple $A$-modules), and asked where these defining properties arise naturally and what conceptual interpretation underlies them. A related classical result of Bongartz and Smal\o{} \cite{BongartzSmalo1986} proves top-and-socle determination for modules in preprojective components of Auslander--Reiten quivers; that is a different hypothesis and module class. Bakke and Smal\o{} \cite{BakkeSmalo1987} prove a similar determination statement for directing modules, again under a different hypothesis.
+In \href{https://mathoverflow.net/questions/514150/modules-determined-by-their-top-and-socle}{MathOverflow 514150}, the author observed that i-rigid modules are uniquely determined by $(\soc X, \topmod X)$, hence have at most $2n$ non-isomorphic indecomposable summands (where $n$ is the number of simple $A$-modules), and asked where these defining properties arise naturally and what conceptual interpretation underlies them. A related classical result of Bongartz and Smal\o{} \cite{BongartzSmalo1986} proves top-and-socle determination for modules in preprojective components of Auslander--Reiten quivers; that is a different hypothesis and module class. Bakke and Smal\o{} \cite{BakkeSmalo1987} prove a similar determination statement for directing modules, again under a different hypothesis. Bautista and P\'erez \cite{BautistaPerez2006} prove that two modules without self-extensions are isomorphic if and only if their tops and first syzygies are isomorphic; Smal\o{} \cite{Smalo2007} gives an elementary proof. This is close homological context, but it uses $\Omega X$ rather than $\soc X$ and does not state the i-rigid condition.
 
 \takeaway{Conceptual Answer}{Define $f_X := j \circ \pi : P \to I$ and the 2-term complex $C_X := (0 \to P \xrightarrow{f_X} I \to 0) \in \mathcal{K}^b(\modcat A)$. Then $X$ is i-rigid \emph{if and only if} $\Hom_{\mathcal{K}^b}(C_X, C_X[1]) = 0$, equivalently the differential of the $\Aut_A(P) \times \Aut_A(I)$ orbit map at $f_X$ is surjective. This implies that the orbit is open; the converse holds when the orbit map is separable (for example, in characteristic zero). Thus i-rigidity is the projective-to-injective analogue of the open-orbit criterion for $\tau$-rigidity.}
 
@@ -235,6 +235,12 @@ K. Bongartz and S. O. Smal\o{}, \emph{Modules determined by their tops and socle
 
 \bibitem{BakkeSmalo1987}
 O. Bakke and S. O. Smal\o{}, \emph{Modules with the same socles and tops as a directing module are isomorphic}, Communications in Algebra \textbf{15} (1987), nos.~1--2, 1--9. DOI: \href{https://doi.org/10.1080/00927878708823409}{10.1080/00927878708823409}.
+
+\bibitem{BautistaPerez2006}
+R. Bautista and E. P\'erez, \emph{On modules and complexes without self-extensions}, Communications in Algebra \textbf{34} (2006), no.~9, 3139--3152. DOI: \href{https://doi.org/10.1080/00927870600640250}{10.1080/00927870600640250}.
+
+\bibitem{Smalo2007}
+S. O. Smal\o{}, \emph{Modules determined by their tops and first syzygies}, Communications in Algebra \textbf{35} (2007), no.~4, 1223--1225. DOI: \href{https://doi.org/10.1080/00927870601142165}{10.1080/00927870601142165}.
 
 \bibitem{ARS1997}
 M. Auslander, I. Reiten, and S. O. Smal\o{}, \emph{Representation Theory of Artin Algebras}, Cambridge Studies in Advanced Mathematics \textbf{36}, Cambridge University Press, 1997.

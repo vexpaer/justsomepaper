@@ -18,6 +18,7 @@ The priority claim is restricted to the manuscript's conceptual package:
 
 - K. Bongartz and S. O. Smalø, [Modules determined by their tops and socles (1986)](https://doi.org/10.1090/S0002-9939-1986-0813804-0). The stated result is for modules in preprojective components of Auslander–Reiten quivers.
 - Ø. Bakke and S. O. Smalø, [Modules with the same socles and tops as a directing module are isomorphic (1987)](https://doi.org/10.1080/00927878708823409). The hypothesis is a directing reference module.
+- R. Bautista and E. Pérez, [On modules and complexes without self-extensions (2006)](https://doi.org/10.1080/00927870600640250), prove that rigid modules are determined by their top and first syzygy; S. O. Smalø, [Modules determined by their tops and first syzygies (2007)](https://doi.org/10.1080/00927870601142165), gives an elementary proof. This is closely related homological background but uses ΩX rather than soc X and does not state the i-rigid criterion.
 - Adachi–Iyama–Reiten's τ-tilting/open-orbit framework is related background, but concerns projective presentation spaces and a different rigidity condition.
 
 These results do not state the same general i-rigid criterion. Exact-title and exact-phrase searches did not locate an equivalent published result.

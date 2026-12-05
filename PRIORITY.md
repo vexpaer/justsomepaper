@@ -39,7 +39,7 @@ This register preserves the repository's recorded priority assessments and attri
 
 - [MO 511777 — derived brick objects of cyclic Nakayama algebras](papers/mo511777-derived-brick-nakayama/PRIORITY.md): provisional first mathematical proof of the exact divisibility dichotomy; the public MathOverflow question remains unanswered in the checked snapshot. Lean: no first-formalization claim—the supplied Lean project is partial, with no concrete derived-category instance or proof of the truncation/cone bridge.
 
-- [MO 514150 — i-rigid modules as open orbits](papers/mo514150-irigid-modules/PRIORITY.md): Mathematics: 🟡 provisional first conceptual resolution of the i-rigid homotopy-rigidity/obstruction-sequence package; the top/socle uniqueness and $2n$ bound are already stated in the question. Related Bongartz–Smalø (1986) preprojective and Bakke–Smalø (1987) directing-module results use different hypotheses. Lean: 🟡 provisional first only for the limited abstract categorical and combinatorial encodings; no concrete module-category or orbit-geometry formalization.
+- [MO 514150 — i-rigid modules as open orbits](papers/mo514150-irigid-modules/PRIORITY.md): Mathematics: 🟡 provisional first conceptual resolution of the i-rigid homotopy-rigidity/obstruction-sequence package; the top/socle uniqueness and $2n$ bound are already stated in the question. Related Bongartz–Smalø (1986) preprojective, Bakke–Smalø (1987) directing-module, and Bautista–Pérez (2006)/Smalø (2007) top-plus-first-syzygy results use different hypotheses or invariants. Lean: 🟡 provisional first only for the limited abstract categorical and combinatorial encodings; no concrete module-category or orbit-geometry formalization.
 
 ### OEIS conjectures
 

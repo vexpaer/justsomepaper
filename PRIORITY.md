@@ -33,6 +33,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 - [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/PRIORITY.md): provisional first mathematical proof of strict negativity for a positive-measure set of admissible poles, generalized to all $d\geq2$; the supplied Lean package is not an end-to-end formalization and receives no Lean-priority credit.
 
+- [MO 511777 — derived brick objects of cyclic Nakayama algebras](papers/mo511777-derived-brick-nakayama/PRIORITY.md): provisional first mathematical proof of the exact divisibility dichotomy; the public MathOverflow question remains unanswered in the checked snapshot. Lean: no first-formalization claim—the supplied Lean project is partial, with no concrete derived-category instance or proof of the truncation/cone bridge.
+
 ### OEIS conjectures
 
 | Paper | Recorded priority and prior work |

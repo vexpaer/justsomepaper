@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24, 68, 128}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Derived Brick Objects of Cyclic Nakayama Algebras: An Exact Dichotomy},
+  pdfauthor={Formalized Resolution of MathOverflow 511777}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\modcat}{\operatorname{mod}}
+\newcommand{\projcat}{\operatorname{proj}}
+\newcommand{\Dcat}{\mathcal{D}}
+\newcommand{\uHom}{\underline{\operatorname{Hom}}}
+\newcommand{\umod}{\underline{\operatorname{mod}}}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\textbf{Derived Brick Objects of Cyclic Nakayama Algebras:\\
+An Exact Divisibility Dichotomy}\\[4pt]
+\large A Mathematical Proof with Partial Lean Formalization}
+\author{Mathematical Proof, Partial Lean~4.36.0 Formalization \& Independent Checks}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $k$ be a field, let $C_s$ be the cyclic quiver $1 \to 2 \to \cdots \to s \to 1$ ($s \ge 1$), and let $A_{s,t} = kC_s / J^t$ ($t \ge 1$) be the cyclic Nakayama algebra with radical $J$. A \emph{brick object} in the bounded derived category $\Dcat = D^b(\modcat(A_{s,t}))$ is an object $X \in \Dcat$ satisfying $\Hom_{\Dcat}(X, X) \cong k$ and $\Hom_{\Dcat}(X, X[i]) = 0$ for all $i < 0$. MathOverflow~511777 asked whether every brick object in $D^b(\modcat(A_{s,t}))$ is isomorphic to a shift of a brick module in $\modcat(A_{s,t})$---particularly for $t \le s$ and $s = t$---and how to classify all brick objects in $\Dcat$.
+
+We resolve this problem completely for \emph{all} $(s, t) \in \mathbb{N}_{\ge 1}^2$ by proving the exact divisibility dichotomy:
+\[
+  \text{Every brick object in } D^b(\modcat(A_{s,t})) \text{ is a shift of a brick module}
+  \iff t = 1 \;\text{ or }\; s \mid t.
+\]
+Specifically:
+(i)~When $s \mid t$ (including the primary case $s = t$ for all $s \ge 1$), $A_{s,t}$ is self-injective with strictly 2-periodic syzygy functor $\Omega^2 \cong \mathrm{id}$ on $\umod(A_{s,t})$. We prove a general \emph{Universal 2-Periodicity Concentration Theorem}: for any self-injective algebra with $\Omega^2 \cong \mathrm{id}$, every indecomposable $X \in D^b(\modcat(A))$ with $\Hom(X, X[i]) = 0$ for all $i < 0$ is concentrated in a single cohomological degree. Hence the brick objects in $D^b(\modcat(A_{s,t}))$ for $s \mid t$ are precisely the shifts $M_{i,\ell}[n]$ ($i \in \mathbb{Z}/s\mathbb{Z}$, $1 \le \ell \le s$, $n \in \mathbb{Z}$).
+(ii)~When $s \nmid t$ and $t \ge 2$, the answer is \emph{always NO}: if $t \bmod s \ge 2$ (which covers all $2 \le t < s$ for $s \ge 3$), the explicit 2-term perfect complex $X = (P_1 \xrightarrow{\phi^{(1)}} P_0)$ in $K^b(\projcat(A_{s,t}))$ is a brick object with $H^{-1}(X) \neq 0$ and $H^0(X) \neq 0$; if $t = ms + 1$ ($s \ge 2, m \ge 1$), the non-split cone $X$ of the unique nonzero class $\xi \in \Ext^2(S_0, M_{0,2})$ in $M_{0,2}[1] \to X \to S_0 \xrightarrow{\xi} M_{0,2}[2]$ is a non-module brick object.
+An accompanying pure Lean~4.36.0 project formalizes the uniserial-module calculations, path-basis morphism computations for the explicit two-term complex, and abstract triangulated-category lemmas. It does not instantiate the abstract category as $D^b(\modcat(A_{s,t}))$ or formalize the bridge from syzygy periodicity and concrete Ext classes to the required truncation and cone data. Thus the full dichotomy is proved in this manuscript but is not yet formalized end-to-end. A zero-dependency Python~3 script checks five finite families of the stated calculations.
+\end{abstract}
+
+\section{Introduction and Main Dichotomy}
+
+Let $k$ be any field, and for positive integers $s, t \ge 1$, let $A_{s,t} = k C_s / J^t$ be the self-injective cyclic Nakayama algebra associated with the cyclic quiver $C_s : 0 \xrightarrow{a_0} 1 \xrightarrow{a_1} \cdots \xrightarrow{a_{s-1}} 0$ (indexed modulo $s$) and arrow ideal $J = (a_0, \dots, a_{s-1})$. Write $\modcat(A_{s,t})$ for the category of finitely generated right $A_{s,t}$-modules, $\projcat(A_{s,t})$ for finitely generated projective right modules, and $\Dcat = D^b(\modcat(A_{s,t})) \simeq K^{-,b}(\projcat(A_{s,t}))$ for the bounded derived category.
+
+Following MathOverflow~511777~\cite{MO511777} (tracked as \texttt{mo-511777} on Left to Solve~\cite{LTS511777}), an object $X \in \Dcat$ is called a \emph{brick object} (also termed a \emph{simple-minded} or \emph{derived brick} object of size $1$) if
+\[
+  \Hom_{\Dcat}(X, X) \cong k \qquad\text{and}\qquad \Hom_{\Dcat}(X, X[i]) = 0 \quad \text{for all } i < 0.
+\]
+Every shift $M[n]$ of a brick module $M \in \modcat(A_{s,t})$ ($\End(M) \cong k$) is automatically a brick object in $\Dcat$. MathOverflow~511777 asked whether all brick objects in $D^b(\modcat(A_{s,t}))$ can be classified, and in particular whether every brick object in $D^b(\modcat(A_{s,t}))$ is isomorphic to a shift of a brick module in $\modcat(A_{s,t})$, highlighting the regimes $t \le s$ and $s = t$.
+
+\takeaway{Main Theorem (Exact Divisibility Dichotomy)}{For every field $k$ and all integers $s, t \ge 1$, every brick object in $D^b(\modcat(A_{s,t}))$ is isomorphic to a shift of a brick module in $\modcat(A_{s,t})$ \textbf{if and only if} $t = 1$ or $s \mid t$. In particular, for the primary case $s = t$ (and all $s \mid t$), the answer is \textbf{YES} and the brick objects are precisely $\{M_{i,\ell}[n] : i \in \mathbb{Z}/s\mathbb{Z},\; 1 \le \ell \le s,\; n \in \mathbb{Z}\}$; for every $2 \le t < s$ and every $t > s$ with $s \nmid t$, the answer is \textbf{NO}.}
+
+Table~\ref{tab:dichotomy} summarizes the complete classification across all parameter regimes $(s, t) \in \mathbb{N}_{\ge 1}^2$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete Classification of Derived Brick Concentration for $A_{s,t} = k C_s / J^t$}
+\label{tab:dichotomy}
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+\textbf{Regime} & \textbf{Shift of Module?} & \textbf{Complete Classification / Explicit Counterexample} \\
+\midrule
+$t = 1$ ($s \ge 1$) & \textbf{YES} & $A_{s,1} \cong k^s$ semisimple; bricks are $S_i[n]$ ($i \in \mathbb{Z}/s\mathbb{Z}$, $n \in \mathbb{Z}$). \\
+$s \mid t$ (incl.\ $s = t$) & \textbf{YES} & $\Omega^2 \cong \mathrm{id}$ on $\umod(A_{s,t})$; Theorem~\ref{thm:2per} forces concentration. Bricks are $M_{i,\ell}[n]$ ($1 \le \ell \le s$, $n \in \mathbb{Z}$). \\
+$t \bmod s \ge 2$ (incl.\ $2 \le t < s$) & \textbf{NO} & Explicit 2-term perfect complex $X = (P_1 \xrightarrow{\phi^{(1)}} P_0)$ in $K^b(\projcat(A_{s,t}))$ (Theorem~\ref{thm:twoterm}). \\
+$t = ms + 1$ ($s \ge 2, m \ge 1$) & \textbf{NO} & Explicit non-split cone $X$ in $M_{0,2}[1] \to X \to S_0 \xrightarrow{\xi} M_{0,2}[2]$ (Theorems~\ref{thm:cone} and~\ref{thm:symm}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Brick Modules and Syzygy 2-Periodicity of \texorpdfstring{$A_{s,t}$}{A\_\{s,t\}}}
+
+Every indecomposable right $A_{s,t}$-module is uniserial and uniquely determined up to isomorphism by its top $i \in \mathbb{Z}/s\mathbb{Z}$ and Loewy length $\ell \in \{1, \dots, t\}$; denote it by $M_{i,\ell}$ (with $S_i = M_{i,1}$ simple and $P_i = M_{i,t} = e_i A_{s,t}$ projective-injective). A homomorphism $f : M_{i,\ell} \to M_{j,m}$ is uniquely determined by the image of the cyclic generator of $M_{i,\ell}$ in the $i$-isotypic component of $M_{j,m}$ at depths $d \in \{0, \dots, m - 1\}$ satisfying $(j + d) \equiv i \pmod s$ and $m - d \le \ell$.
+
+\begin{proposition}[Brick Modules and Exact Syzygy 2-Periodicity]\label{prop:core}
+Let $s \ge 1$ and $t \ge 1$.
+\begin{enumerate}
+  \item A uniserial module $M_{i,\ell}$ ($1 \le \ell \le t$) is a brick ($\End_{A_{s,t}}(M_{i,\ell}) \cong k$) if and only if $\ell \le s$.
+  \item For every non-projective uniserial module $M_{i,\ell}$ ($1 \le \ell < t$), its syzygy is $\Omega(M_{i,\ell}) \cong M_{(i+\ell)\bmod s,\, t-\ell}$, and hence
+  \[
+    \Omega^2(M_{i,\ell}) \;\cong\; M_{(i + t)\bmod s,\, \ell}.
+  \]
+  Consequently, for $t \ge 2$, $\Omega^2(M) \cong M$ holds for all non-projective $M \in \modcat(A_{s,t})$ if and only if $s \mid t$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Endomorphisms of $M_{i,\ell}$ are indexed by depths $d \in \{0, \dots, \ell - 1\}$ with $s \mid d$ (since $d \ge 0$ automatically satisfies $\ell - d \le \ell$). There is a unique such depth ($d = 0$) iff $\ell \le s$.
+
+(2) The projective cover $P_i \twoheadrightarrow M_{i,\ell}$ has kernel $\rad^\ell(P_i) \cong M_{(i+\ell)\bmod s,\, t-\ell}$. Applying $\Omega$ twice yields $\Omega^2(M_{i,\ell}) \cong M_{(i + \ell + t - \ell)\bmod s,\, t - (t - \ell)} = M_{(i+t)\bmod s,\, \ell}$, which equals $M_{i,\ell}$ for all $i, \ell$ iff $t \equiv 0 \pmod s$.
+\end{proof}
+
+\section{Affirmative Resolution for \texorpdfstring{$s \mid t$}{s | t} (Including \texorpdfstring{$s = t$}{s = t}): Universal 2-Periodicity Concentration}
+
+We now prove the crown jewel of the paper: whenever a finite-dimensional self-injective algebra has $\Omega^2 \cong \mathrm{id}$ on $\umod(A)$---in particular, for every cyclic Nakayama algebra $A_{s,t}$ with $s \mid t$, including $s = t$---no indecomposable object with vanishing negative self-Hom can span more than one cohomological degree.
+
+\begin{theorem}[Universal 2-Periodicity Concentration Theorem]\label{thm:2per}
+Let $A$ be a finite-dimensional self-injective $k$-algebra such that $\Omega^2(M) \cong M$ for every non-projective module $M \in \modcat(A)$. If $X \in D^b(\modcat(A))$ is indecomposable and satisfies
+\[
+  \Hom_{D^b(A)}(X, X[i]) = 0 \qquad \text{for all } i < 0,
+\]
+then $X$ is concentrated in a single cohomological degree (i.e.\ $X \cong M[n]$ for some indecomposable $M \in \modcat(A)$ and $n \in \mathbb{Z}$).
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $X$ is indecomposable yet not concentrated in a single cohomological degree. By shifting $X$, assume $a = \min\{r : H^r(X) \neq 0\} = 0$ and $b = \max\{r : H^r(X) \neq 0\} = m \ge 1$. Consider the canonical truncation triangle at degree $0$:
+\[
+  H^0(X) \xrightarrow{\;\iota\;} X \xrightarrow{\;\pi\;} Y \xrightarrow{\;\delta\;} H^0(X)[1],
+\]
+where $Y = \tau_{> 0} X$ satisfies $H^r(Y) = 0$ for all $r \notin \{1, \dots, m\}$. Since $X$ is indecomposable and both $H^0(X) \neq 0$ and $Y \neq 0$, we must have $\delta \neq 0$.
+
+\emph{Step 1 (Splitting off projective-injective summands).}
+Decompose $H^0(X) = M \oplus P$ with $P$ projective (hence injective, as $A$ is self-injective) and $M$ having no nonzero projective summands, with inclusion $\iota_M : M \hookrightarrow H^0(X)$ and projection $p_M : H^0(X) \twoheadrightarrow M$. For any injective $P$, $\Hom_{D^b}(Y, P[1]) \cong \Hom_A(H^{-1}(Y), P) = 0$ because $Y \in D^{\ge 1}$. Hence $\delta$ factors through $M[1]$, so $\delta_M \coloneqq p_M[1] \circ \delta \in \Hom_{D^b}(Y, M[1])$ is nonzero (and $M \neq 0$).
+
+\emph{Step 2 (2-periodicity lift).}
+Because $M$ is non-projective and $\Omega^2(M) \cong M$, there is an exact sequence $0 \to M \to P_1 \xrightarrow{d} P_0 \to M \to 0$ with $P_0, P_1$ projective-injective. Let $Q = (P_1 \xrightarrow{d} P_0)$ in degrees $-1$ and $0$. Its canonical truncation triangle $M[1] \to Q \to M \xrightarrow{\theta_M} M[2]$ shifts to
+\[
+  Q[-1] \longrightarrow M[-1] \xrightarrow{\;\theta_M[-1]\;} M[1] \longrightarrow Q.
+\]
+Because $P_0, P_1$ are injective and $Y \in D^{\ge 1}$, we have $\Hom_{D^b}(Y, P_0) \cong \Hom_A(H^0(Y), P_0) = 0$ and $\Hom_{D^b}(Y, P_1[1]) \cong \Hom_A(H^{-1}(Y), P_1) = 0$, hence $\Hom_{D^b}(Y, Q) = 0$. Applying $\Hom_{D^b}(Y, -)$ shows that $\theta_M[-1] \circ -$ is surjective onto $\Hom_{D^b}(Y, M[1])$. Therefore there exists $\tilde{\delta} \in \Hom_{D^b}(Y, M[-1])$ such that $\theta_M[-1] \circ \tilde{\delta} = \delta_M \neq 0$, so $\tilde{\delta} \neq 0$.
+
+\emph{Step 3 (Non-vanishing of $\beta_0 = \tilde{\delta} \circ \pi$).}
+Applying $\Hom_{D^b}(-, M[-1])$ to $H^0(X) \xrightarrow{\iota} X \xrightarrow{\pi} Y \xrightarrow{\delta} H^0(X)[1]$ gives
+\[
+  \Hom_{D^b}(H^0(X)[1], M[-1]) \longrightarrow \Hom_{D^b}(Y, M[-1]) \xrightarrow{\;-\circ\pi\;} \Hom_{D^b}(X, M[-1]).
+\]
+The left term is $\Ext^{-2}_A(H^0(X), M) = 0$ (by $t$-structure orthogonality), so $-\circ\pi$ is injective. Hence $\beta_0 \coloneqq \tilde{\delta} \circ \pi \in \Hom_{D^b}(X, M[-1])$ is nonzero.
+
+\emph{Step 4 (Inductive lift $\beta_r \in \Hom_{D^b}(X, M[-(2r+1)])$).}
+We prove by induction on $r \ge 0$ that there exists $\beta_r \in \Hom_{D^b}(X, M[-(2r+1)])$ with $\beta_r \neq 0$. The base case $r = 0$ is Step~3. Given $\beta_r \neq 0$, push it to $u = \iota_M[-(2r+1)] \circ \beta_r \in \Hom_{D^b}(X, H^0(X)[-(2r+1)])$. Since $-(2r+1) < 0$ and $\Hom_{D^b}(X, X[i]) = 0$ for all $i < 0$, we have $\iota[-(2r+1)] \circ u = 0$ in $\Hom_{D^b}(X, X[-(2r+1)])$. By covariant exactness of the shifted truncation triangle
+\[
+  Y[-2(r+1)] \xrightarrow{\;\delta[-2(r+1)]\;} H^0(X)[-(2r+1)] \xrightarrow{\;\iota[-(2r+1)]\;} X[-(2r+1)],
+\]
+there exists $\alpha \in \Hom_{D^b}(X, Y[-2(r+1)])$ such that $\delta[-2(r+1)] \circ \alpha = u$. Set $\beta_{r+1} \coloneqq \tilde{\delta}[-2(r+1)] \circ \alpha \in \Hom_{D^b}(X, M[-(2(r+1)+1)])$. Then
+\[
+  \theta_M[-(2r+3)] \circ \beta_{r+1}
+  = \bigl(\theta_M[-1] \circ \tilde{\delta}\bigr)[-2(r+1)] \circ \alpha
+  = \delta_M[-2(r+1)] \circ \alpha
+  = p_M[-(2r+1)] \circ u
+  = \beta_r \neq 0,
+\]
+forcing $\beta_{r+1} \neq 0$.
+
+\emph{Step 5 (Cohomological amplitude contradiction).}
+Choose $r = |m| + 1$, so $-(2r + 1) < -m$. Since $X \in D^{\le m}$ and $M \in D^{\ge 0}$, standard $t$-structure orthogonality yields $\Hom_{D^b}(X, M[-(2r+1)]) = 0$, contradicting $\beta_r \neq 0$.
+\end{proof}
+
+\begin{corollary}[Complete Classification for $s \mid t$, Including $s = t$]\label{cor:dvd}
+Whenever $s \mid t$ (in particular, for $s = t$ and every $s \ge 1$), every brick object in $D^b(\modcat(A_{s,t}))$ is isomorphic to a shift of a brick module in $\modcat(A_{s,t})$, and the isomorphism classes of brick objects in $D^b(\modcat(A_{s,t}))$ are precisely
+\[
+  \bigl\{\, M_{i,\ell}[n] \;:\; i \in \mathbb{Z}/s\mathbb{Z},\; 1 \le \ell \le s,\; n \in \mathbb{Z} \,\bigr\}.
+\]
+\end{corollary}
+
+\begin{remark}[Bardzell 2-Periodicity and Cartan Matrix for $A_{s,s}$]
+In the primary case $s = t$, the Cartan matrix of $A_{s,s}$ is the all-ones matrix $J_{s \times s}$ ($\dim_k \Hom(P_i, P_j) = 1$ for all $i, j$), and Bardzell's minimal projective bimodule resolution of $A_{s,s}$ is strictly 2-periodic ($\Omega^2_{A^e}(A_{s,s}) \cong A_{s,s}$ as bimodules), supplying a canonical central class $\Theta \in HH^2(A_{s,s})$ that realizes $\theta_M$ functorially for all $M$.
+\end{remark}
+
+\section{Negative Resolution for All \texorpdfstring{$s \nmid t$}{s ∤ t} with \texorpdfstring{$t \ge 2$}{t ≥ 2}}
+
+We now show that whenever $s \nmid t$ and $t \ge 2$, non-module brick objects \emph{always} exist in $D^b(\modcat(A_{s,t}))$, via two explicit, uniform constructions covering the residue classes $t \bmod s \ge 2$ and $t \bmod s = 1$.
+
+\subsection{Subcase 1: \texorpdfstring{$t \bmod s \ge 2$}{t mod s ≥ 2} (Covering All \texorpdfstring{$2 \le t < s$}{2 ≤ t < s})}
+
+For $s \ge 3$ and $t \ge 2$, let $\phi^{(1)} : P_1 \to P_0$ denote left multiplication by the unique arrow $a_0 : 0 \to 1$ of length $1 < t$, and consider the 2-term perfect complex
+\[
+  X \;\coloneqq\; \bigl(\, 0 \longrightarrow P_1 \xrightarrow{\;\phi^{(1)}\;} P_0 \longrightarrow 0 \,\bigr) \;\in\; K^b(\projcat(A_{s,t}))
+\]
+concentrated in degrees $-1$ and $0$.
+
+\begin{theorem}[Explicit 2-Term Perfect Brick Counterexample]\label{thm:twoterm}
+Let $k$ be any field, $s \ge 3$, and $t \ge 2$ with $t \bmod s \ge 2$ (in particular, any $2 \le t \le s - 1$). Then the 2-term perfect complex $X = (P_1 \xrightarrow{\phi^{(1)}} P_0)$ satisfies:
+\begin{enumerate}
+  \item $H^{-1}(X) = \ker(\phi^{(1)}) \cong S_{t \bmod s} \neq 0$ and $H^0(X) = \coker(\phi^{(1)}) \cong S_0 \neq 0$, so $X$ is \textbf{not} isomorphic in $D^b(\modcat(A_{s,t}))$ to any shift of a module.
+  \item $\Hom_{D^b}(X, X[i]) = 0$ for all $i < 0$.
+  \item $\Hom_{D^b}(X, X) \cong k$.
+\end{enumerate}
+Hence $X$ is a non-module brick object in $D^b(\modcat(A_{s,t}))$.
+\end{theorem}
+
+\begin{proof}
+Since $X \in K^b(\projcat(A_{s,t}))$, $\Hom_{D^b}(X, X[i]) \cong \Hom_{K^b(\projcat)}(X, X[i])$.
+
+(1) In the basis of paths of lengths $0, 1, \dots, t - 1$, $\phi^{(1)}$ shifts path length by $+1$ and annihilates length $t - 1$. Thus the socle basis vector of length $t - 1$ lies in $\ker(\phi^{(1)}) \neq 0$, while the top basis vector of length $0$ does not lie in $\im(\phi^{(1)})$, so $\coker(\phi^{(1)}) \neq 0$.
+
+(2) For $i \le -2$, $X$ (degrees $\{-1, 0\}$) and $X[i]$ (degrees $\{-1-i, -i\} \subseteq \mathbb{Z}_{\ge 1}$) have disjoint support, so $\Hom_{K^b}(X, X[i]) = 0$. For $i = -1$, a chain map $X \to X[-1]$ consists of a single morphism $f^0 : P_0 \to P_1$ satisfying $\phi^{(1)} \circ f^0 = 0$ and $f^0 \circ \phi^{(1)} = 0$. Write $f^0 = \sum_{\ell < t} c_\ell \phi^{(\ell)}$ with $c_\ell = 0$ unless $(1 + \ell) \equiv 0 \pmod s$. For any $\ell < t$ with $(1 + \ell) \equiv 0 \pmod s$, we cannot have $\ell + 1 = t$ (which would imply $t \equiv 0 \pmod s$, contradicting $t \bmod s \ge 2$), so $\ell + 1 < t$. Evaluating the coefficient of $\phi^{(1)} \circ f^0 = 0$ at length $L = \ell + 1 < t$ gives $c_\ell = 0$. Thus $f^0 = 0$, and $\Hom_{K^b}(X, X[-1]) = 0$.
+
+(3) A chain map $(f^{-1}, f^0) : X \to X$ satisfies $\phi^{(1)} \circ f^{-1} = f^0 \circ \phi^{(1)}$, where both $f^{-1}$ and $f^0$ are supported on path lengths $\ell < t$ with $s \mid \ell$. For any such $\ell$, we cannot have $\ell + 1 = t$ (which would imply $t \equiv 1 \pmod s$, contradicting $t \bmod s \ge 2$), so $\ell + 1 < t$. Comparing coefficients at length $L = \ell + 1 < t$ forces $f^{-1}(\ell) = f^0(\ell)$ for all $\ell < t$. Setting $c = f^0(0)$ and defining the homotopy $h : P_0 \to P_1$ by $h(\ell) = f^0(\ell + 1)$ (if $\ell + 1 < t$, else $0$; supported on $(1 + \ell) \equiv 0 \pmod s$ since $f^0$ is supported on $s \mid (\ell + 1)$), we obtain directly $f^{-1} = c \cdot \mathrm{id}_{P_1} + h \circ \phi^{(1)}$ and $f^0 = c \cdot \mathrm{id}_{P_0} + \phi^{(1)} \circ h$. Uniqueness of $c$ follows by evaluating at length $0$, where $(\phi^{(1)} \circ h)(0) = 0$. Thus $\Hom_{K^b}(X, X) \cong k$.
+\end{proof}
+
+\subsection{Subcase 2: \texorpdfstring{$t = ms + 1$}{t = ms + 1} (\texorpdfstring{$s \ge 2, m \ge 1$}{s ≥ 2, m ≥ 1})}
+
+For the remaining non-divisible case $t \equiv 1 \pmod s$ with $t \ge 2$ (the symmetric cyclic Nakayama algebras $A_{s, ms+1}$), we first establish a general triangulated brick-cone construction.
+
+\begin{theorem}[Triangulated Brick Cone Theorem]\label{thm:cone}
+Let $\Dcat$ be a $k$-linear triangulated category with a bounded $t$-structure of heart $\mathcal{A}$. Suppose $M, N \in \mathcal{A}$ are brick objects satisfying $\Hom_{\Dcat}(M, N) = 0$, $\Hom_{\Dcat}(M, N[1]) = 0$, and let $0 \neq \xi \in \Hom_{\Dcat}(M, N[2])$. Let $X \in \Dcat$ be the middle term of the distinguished triangle
+\[
+  N[1] \xrightarrow{\;u\;} X \xrightarrow{\;v\;} M \xrightarrow{\;\xi\;} N[2].
+\]
+Then $X$ is a brick object in $\Dcat$ ($\Hom_{\Dcat}(X, X) \cong k$ and $\Hom_{\Dcat}(X, X[i]) = 0$ for all $i < 0$) that is \textbf{not} concentrated in any single cohomological degree.
+\end{theorem}
+
+\begin{proof}
+Since $H^{-1}(X) \cong N \neq 0$ and $H^0(X) \cong M \neq 0$, both $u \neq 0$ and $v \neq 0$, so $X$ cannot lie in $D^{\le a} \cap D^{\ge a}$ for any $a \in \mathbb{Z}$ (if $a < 0$, $t$-structure orthogonality forces $v = 0$; if $a \ge 0$, orthogonality forces $u = 0$).
+
+Applying $\Hom(M, -)$ to $N[1] \to X \to M \xrightarrow{\xi} N[2]$ gives
+\[
+  0 = \Hom(M, N[1]) \longrightarrow \Hom(M, X) \longrightarrow \Hom(M, M) \xrightarrow{\;\xi \circ -\;} \Hom(M, N[2]).
+\]
+Since $\Hom(M, M) = k \cdot \mathrm{id}_M$ and $\xi \circ \mathrm{id}_M = \xi \neq 0$, the map $\xi \circ -$ is injective, whence $\Hom(M, X) = 0$. Similarly, applying $\Hom(N[1], -)$ gives $\Hom(N[1], X) \cong \Hom(N[1], N[1]) = k \cdot u$ (as $\Hom(N[1], M[-1]) = \Hom(N[1], M) = 0$ by orthogonality). Therefore, applying $\Hom(-, X)$ yields
+\[
+  0 = \Hom(M, X) \longrightarrow \Hom(X, X) \hookrightarrow \Hom(N[1], X) = k \cdot u,
+\]
+and since $\mathrm{id}_X \neq 0$ (as $v \circ \mathrm{id}_X = v \neq 0$), we conclude $\Hom(X, X) = k \cdot \mathrm{id}_X$.
+
+Finally, for any $i < 0$: $\Hom(X, M[i]) = 0$ because $\Hom(M, M[i]) = 0$ and $\Hom(N[1], M[i]) = \Hom(N, M[i-1]) = 0$; and $\Hom(X, N[i+1]) = 0$ because $\Hom(N[1], N[i+1]) = \Hom(N, N[i]) = 0$ and $\Hom(M, N[i+1]) = 0$ (using $\Hom(M, N) = 0$ when $i = -1$ and $t$-structure orthogonality when $i \le -2$). Exactness of $\Hom(X, N[i+1]) \to \Hom(X, X[i]) \to \Hom(X, M[i])$ then forces $\Hom(X, X[i]) = 0$ for all $i < 0$.
+\end{proof}
+
+\begin{theorem}[Explicit Non-Module Brick Cone for $A_{s, ms+1}$]\label{thm:symm}
+Let $s \ge 2$ and $t = ms + 1$ ($m \ge 1$). Take $M = S_0 = M_{0,1}$ and $N = M_{0,2}$ in $\modcat(A_{s,t})$. Then:
+\begin{enumerate}
+  \item Both $S_0$ and $M_{0,2}$ are brick modules (since $1, 2 \le s$).
+  \item $\Hom_{A_{s,t}}(S_0, M_{0,2}) = 0$ (as $\soc(M_{0,2}) = S_1 \neq S_0$).
+  \item $\Ext^1_{A_{s,t}}(S_0, M_{0,2}) \cong \uHom(\Omega(S_0), M_{0,2}) = \uHom(M_{1,ms}, M_{0,2}) = 0$ (the unique nonzero map $M_{1,ms} \to M_{0,2}$ hits depth $d = 1 \ge t - (t - 1) = 1$ and factors through $P_0$).
+  \item $\Ext^2_{A_{s,t}}(S_0, M_{0,2}) \cong \uHom(\Omega^2(S_0), M_{0,2}) = \uHom(S_1, M_{0,2}) \cong k \neq 0$ (the inclusion $S_1 \hookrightarrow M_{0,2}$ at depth $d = 1 < t - 1 = ms$ does not factor through $I(S_1)$).
+\end{enumerate}
+By Theorem~\ref{thm:cone}, the cone $X$ of the nonzero class $\xi \in \Ext^2(S_0, M_{0,2})$ is a non-module brick object in $D^b(\modcat(A_{s, ms+1}))$.
+\end{theorem}
+
+\section{Partial Lean Formalization and Independent Verification}
+
+The accompanying Lean~4.36.0 project is useful supporting formalization, but its scope is narrower than the full mathematical proof in Sections~2--4. In particular, the project does not define the concrete bounded derived category $D^b(\modcat(A_{s,t}))$ or provide an instance of its abstract triangulated-category interface. The status of the formalization is therefore \textbf{partial}, not end-to-end.
+
+\begin{table}[!htbp]
+\centering
+\caption{Scope of the Lean~4.36.0 modules (\texttt{MO511777/})}
+\label{tab:modules}
+\begin{tabularx}{\linewidth}{lrrX}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Thms} & \textbf{What is formalized} \\
+\midrule
+\texttt{NakayamaCore.lean} & 571 & 34 & A self-contained field interface and finite path-basis models for projective morphisms and uniserial modules; the brick-module criterion, syzygy formulas, and selected Hom/stable-Hom calculations. These are combinatorial encodings, not a construction of the full module category. \\
+\texttt{NonDivisibleCounterexample.lean} & 200 & 5 & Coefficient calculations for chain maps and homotopies of one explicit two-term projective complex in the path-basis model. It does not define a general category of complexes or its derived localization. \\
+\texttt{PeriodicConcentration.lean} & 394 & 5 & Conditional abstract lemmas in a user-defined \texttt{TriangulatedTStruct} interface. The hypotheses include the truncation, periodicity-lift, and brick-cone data; no concrete $D^b(\modcat(A_{s,t}))$ instance or construction of those data is supplied. \\
+\texttt{Main.lean} + root & 109 & 3 & Packages the module calculations and abstract conditional theorems. It does not formalize the full divisibility dichotomy as a theorem about the concrete derived category. \\
+\midrule
+\textbf{Total} & \textbf{1,274} & \textbf{47} & \textbf{Partial formalization; no claim of end-to-end machine verification.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Formalization boundary.}
+The key missing bridge has two parts. First, the abstract \texttt{TriangulatedTStruct} is not instantiated with $D^b(\modcat(A_{s,t}))$ and its canonical $t$-structure. Second, the Lean development does not derive \texttt{TwoPeriodicTruncation} from the concrete projective resolution when $s\mid t$, nor construct the \texttt{BrickConeData} for the explicit nonzero class in $\Ext^2(S_0,M_{0,2})$. Consequently, the Lean declarations prove conditional category-theoretic statements, while the arguments establishing that their hypotheses hold in the cyclic Nakayama derived category remain in the manuscript.
+
+\paragraph{Build report.}
+The supplied project README reports a Lean~4.36.0 build with 12/12 jobs, no errors, no warnings, no \texttt{sorry}, and only standard Lean core axioms for its three master declarations. These are build-level claims about the encoded declarations; they do not remove the formalization boundary described above. A repository CI workflow builds the supplied project and runs the Python checks.
+
+\paragraph{Independent computational checks.}
+Running \texttt{python3 verify\_mo511777.py} passes all five supplied suites: (1)~brick-module and $\Omega^2$ arithmetic checks for $1\le s,t\le8$; (2)~exact rational linear-algebra checks for the explicit two-term construction over 42 parameter pairs; (3)~selected exact Hom and Ext checks over 21 parameter pairs; (4)~finite tests for selected constructions over $A_{s,s}$ for $s=2,3,4$; and (5)~Cartan-matrix and selected Bardzell-resolution identities for $2\le s\le7$. These finite computations are consistency checks for the encoded families, not a proof over all parameters or a classification of all complexes.
+
+\paragraph{Next formalization steps.}
+A full Lean verification would require defining the concrete algebra and its module category, constructing the bounded derived category and canonical truncation triangles, proving the periodicity-lift data from the explicit projective resolutions, constructing the concrete Ext-class cone, and connecting those constructions to the abstract lemmas and the main dichotomy.
+
+\begin{thebibliography}{9}
+\bibitem{MO511777}
+YkMz (user),
+\emph{Derived brick objects of cyclic Nakayama algebras},
+MathOverflow Question~511777 (May~28, 2026).
+\url{https://mathoverflow.net/questions/511777/derived-brick-objects-of-cyclic-nakayama-algebras}
+
+\bibitem{LTS511777}
+Left to Solve,
+\emph{Problem \texttt{mo-511777}: Derived brick objects of cyclic Nakayama algebras}.
+\url{https://lefttosolve.com/p/mo-511777}
+
+\bibitem{BekkertMerklen2003}
+V.~Bekkert and H.~A.~Merklen,
+\emph{Indecomposables in derived categories of gentle algebras},
+Algebras and Representation Theory \textbf{6} (2003), 285--302.
+\url{https://link.springer.com/article/10.1023/A:1025142023594}
+
+\bibitem{ALP2016}
+K.~K.~Arnesen, R.~Laking, and D.~Pauksztello,
+\emph{Morphisms between indecomposable complexes in the bounded derived category of a gentle algebra},
+Journal of Algebra \textbf{467} (2016), 1--46.
+\url{https://arxiv.org/abs/1411.7644}
+\end{thebibliography}
+
+\end{document}

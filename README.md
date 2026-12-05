@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**119 research paper directories · 26 independent formalizations · 145 indexed projects**
+**120 research paper directories · 26 independent formalizations · 146 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 14 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 15 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -45,6 +45,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 377654 — Frobenius algebra lattice bases](papers/mo377654-frobenius-algebra-lattice-basis/) | Provisional original counterexamples to lattice existence and determination; diamond and kite realizations, not a full classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo377654-frobenius-algebra-lattice-basis-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo377654-frobenius-algebra-lattice-basis-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo377654-frobenius-algebra-lattice-basis-lean.yml) | 🥚 Pending |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
+
+### Representation theory (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [MO 511777 — derived brick objects of cyclic Nakayama algebras](papers/mo511777-derived-brick-nakayama/) | Provisional first proof of the exact dichotomy: every derived brick is a shift of a brick module iff t=1 or s divides t. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo511777-derived-brick-nakayama-v1.0.0) | [![MO 511777](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511777-derived-brick-nakayama-lean.yml?branch=main&label=MO%20511777)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511777-derived-brick-nakayama-lean.yml) Partial Lean formalization only; no concrete D^b instance. | 🥚 Pending |
 
 ### Graph theory (42)
 
@@ -187,7 +193,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Explicit $3\times 3$ and all-$n\ge 3$ counterexamples disproving the conjecture, an $n=2$ exact identity with equality iff $[A,B]=0$, and an $\Omega(\log n)$ lower bound showing no dimension-free constant exists | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/yanagi-trace-inequality-conjecture-v1.0.0) | [![Yanagi Trace](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/yanagi-trace-inequality-conjecture-lean.yml?branch=main&label=Yanagi%20Trace)](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml) | 🐈 **P** |
 | [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/q-commutator-parameter-counterexamples-v1.0.0) | [![q-Commutator](https://img.shields.io/badge/Matrix%20Lean%20audit-passed-brightgreen?label=q-Commutator)](https://github.com/vexpaer/justsomepaper/actions/runs/47043984638/job/144039071065) | 🐈 **P** |
 
-### Dynamical systems and fluid mechanics (10)
+### Dynamical systems and fluid mechanics (11)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |

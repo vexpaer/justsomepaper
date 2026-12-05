@@ -1,0 +1,7 @@
+import HigherANumbers
+#print axioms HigherANumbers.aNumber_tower_exact
+#print axioms HigherANumbers.nuTower_eval
+#print axioms HigherANumbers.nuTower_zero_minimal_period
+#print axioms HigherANumbers.nuTower_pos_minimal_period
+#print axioms HigherANumbers.disprove_booher_conjecture_2
+#print axioms HigherANumbers.minimal_period_eq_for_small_d

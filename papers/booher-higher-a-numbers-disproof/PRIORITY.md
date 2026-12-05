@@ -1,0 +1,8 @@
+# Priority assessment (2026-12-05)
+
+- Mathematics: provisional first complete counterexample to Conjecture 2, not the first proof of the previously known lattice enumeration formula.
+- Lean: first located formalization of this specific disproof and recurrence-family formula; scope is lattice counting. Gemini reports a successful Lean build; repository CI is independent.
+- Original problem: Booher, Hsieh, Rivera, Tran, Upton, Wu, INTEGERS 26 (2026), A78, [journal PDF](https://math.colgate.edu/~integers/aa78/aa78.pdf); [arXiv:2407.13969v3, Conjecture 3.22](https://arxiv.org/html/2407.13969v3#S3.SS4).
+- Prior formalization: [Atlas Lean roadmap](https://github.com/facebookresearch/atlas-lean/tree/a7b90e4735031809450979552c75b1d1a622546b/blueprint/roadmap/NumberTheory/function-fields/higher-a-numbers-in-p-towers) and [WantedExt/NumberTheory/HigherANumbersPeriodicSumWanted.lean](https://github.com/facebookresearch/atlas-lean/blob/a7b90e4735031809450979552c75b1d1a622546b/WantedExt/NumberTheory/HigherANumbersPeriodicSumWanted.lean) cover original results, including Proposition 7 and Corollary 6, and auxiliary definitions. No equivalent counterexample was located in the searches. Prior code must be credited and the small-d result should not be claimed independently novel without further checking.
+- Public searches on 2026-12-05 for the title, author names, “Conjecture 2”, “Conjecture 3.22”, “minimal periods”, “counterexample”, and GitHub HigherANumbers did not identify an earlier disproof. Priority is provisional, not a certificate of universal absence.
+- Original manuscript numerical table errors are recorded in README; source files preserved verbatim. No geometric foundations formalization claimed.

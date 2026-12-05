@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**112 research paper directories · 24 independent formalizations · 136 indexed projects**
+**113 research paper directories · 24 independent formalizations · 137 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 5 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 6 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -129,10 +129,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐇 **D** |
 | [A321941 — Casoratian companion integrality](papers/bgg-a321941-ermakov-companion/) | New companion-series coefficient integrality, evenness and mod-32 congruence; the original BGG Conjecture 10 proof and parity are credited to prior work | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bgg-a321941-ermakov-companion-v1.0.0) | [![A321941](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bgg-a321941-lean.yml?branch=main&label=A321941)](https://github.com/vexpaer/justsomepaper/actions/workflows/bgg-a321941-lean.yml) | 🐈 **P** |
 
-### Number theory (5)
+### Number theory (6)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Booher et al. — higher a-number periods](papers/booher-higher-a-numbers-disproof/) | Provisional first disproof of Conjecture 2 (arXiv Conjecture 3.22): p=7, d=6, r=4 and 36 have eventual residual periods 1 and 2; infinite recurrence family. Manuscript table errata documented. | Release on successful CI | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/booher-higher-a-numbers-disproof-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/booher-higher-a-numbers-disproof-lean.yml) | 🥚 Pending |
 | [Aliabadi — vertical cancellable fractions](papers/aliabadi-vertical-cancellations/) | Provisional first global disproof of Conjecture 5.1 / Problem 5.4: for all bases $q\ge2$ and nonzero digits $h$, $\limsup R_{q,h}(n)/C_{q,h}(n)\ge2/(q+1)$; prior adjacent $p_H$-CN constructions credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/aliabadi-vertical-cancellations-v1.0.0) | [![Aliabadi Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/aliabadi-vertical-cancellations-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/aliabadi-vertical-cancellations-lean.yml) | 🐈 **P** |
 | [Ezerman–Meyer–Solé 2015 — palindromic pairs](papers/ezerman-palindromic-pairs/) | Provisional first complete disproof of Conjecture 4; explicit counterexample and infinite families | Release on successful CI | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ezerman-palindromic-pairs-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/ezerman-palindromic-pairs-lean.yml) | 🐈 **P** |
 | [Metallic-mean Beatty minimality](papers/metallic-beatty-minimality/) | Least first occurrence $Q_{4v-5}(c)$ in metallic-mean Beatty arrays, plus a sharp logarithmic upper bound | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/metallic-beatty-minimality-v1.0.0) | [![Metallic Beatty](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/metallic-beatty-minimality-lean.yml?branch=main&label=Metallic%20Beatty)](https://github.com/vexpaer/justsomepaper/actions/workflows/metallic-beatty-minimality-lean.yml) | 🐈 **P** |

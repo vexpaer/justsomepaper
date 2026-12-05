@@ -1,0 +1,60 @@
+name: Booher higher a-numbers Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/booher-higher-a-numbers-disproof/**'
+      - '.github/workflows/booher-higher-a-numbers-disproof-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify archive
+        run: |
+          echo '7b8aabd5e5fad228cf928fcc6b3475389ed68d06540ed4b6fc9fa43f8248e631  papers/booher-higher-a-numbers-disproof/lean/higher_a_numbers_lean4.zip' | sha256sum -c -
+          unzip -q 'papers/booher-higher-a-numbers-disproof/lean/higher_a_numbers_lean4.zip' -d "$RUNNER_TEMP"
+          cp 'papers/booher-higher-a-numbers-disproof/lean/AxiomAudit.lean' "$RUNNER_TEMP/higher_a_numbers_lean4/"
+      - name: Build and audit Lean
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/higher_a_numbers_lean4"
+          lake build
+          lake env lean AxiomAudit.lean 2>&1 | tee "$GITHUB_WORKSPACE/lean-axioms.txt"
+          python3 - <<'PY'
+          import os, pathlib, re
+          lines = [l for l in (pathlib.Path(os.environ['GITHUB_WORKSPACE']) / 'lean-axioms.txt').read_text().splitlines() if 'depends on axioms:' in l or 'does not depend on any axioms' in l]
+          assert len(lines) == 6, lines
+          for l in lines:
+              if 'depends on axioms:' in l:
+                  names = set(re.findall(r'[A-Za-z_][A-Za-z0-9_.]*', l.split('depends on axioms:',1)[1]))
+                  assert not names - {'propext','Classical.choice','Quot.sound'}, l
+          PY
+      - name: Independent arithmetic check
+        run: python3 'papers/booher-higher-a-numbers-disproof/code/verify_booher_conjecture2.py'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-axioms
+          path: lean-axioms.txt
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned provisional release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'booher-higher-a-numbers-disproof-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'booher-higher-a-numbers-disproof-v1.0.0' --target '${{ github.sha }}' --title 'Booher et al. Conjecture 2 — higher a-number period disproof' --notes-file 'papers/booher-higher-a-numbers-disproof/README.md' 'papers/booher-higher-a-numbers-disproof/paper/paper.pdf' 'papers/booher-higher-a-numbers-disproof/paper/paper.tex' 'papers/booher-higher-a-numbers-disproof/lean/higher_a_numbers_lean4.zip' 'papers/booher-higher-a-numbers-disproof/code/verify_booher_conjecture2.py'
+          fi

@@ -1,0 +1,38 @@
+name: MO 377654 Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo377654-frobenius-algebra-lattice-basis/**'
+      - '.github/workflows/mo377654-frobenius-algebra-lattice-basis-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original Lean package
+        run: unzip -q 'papers/mo377654-frobenius-algebra-lattice-basis/MO377654_Lean_Source.zip' -d "$RUNNER_TEMP/mo377654"
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: ${{ runner.temp }}/mo377654/mo377654
+        run: |
+          lake build
+          printf '%s\n' 'import MO377654' '#print axioms MO377654.mo_377654_question1_negative' '#print axioms MO377654.mo_377654_question2_non_determination_F2' '#print axioms MO377654.mo_377654_question2_non_determination_F3' '#print axioms MO377654.mo_377654_question2_diamonds_socle_deg2' '#print axioms MO377654.mo_377654_question2_kite_realizable' > Audit.lean
+          lake env lean Audit.lean | tee audit.log
+          if grep -q sorryAx audit.log; then exit 1; fi
+      - name: Publish scoped research release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag='mo377654-frobenius-algebra-lattice-basis-v1.0.0'
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" 'papers/mo377654-frobenius-algebra-lattice-basis/MO377654_Lean_Source.zip' 'papers/mo377654-frobenius-algebra-lattice-basis/paper/MO377654_Frobenius_Algebra_Lattice_Basis.pdf' --target "$GITHUB_SHA" --title "$tag" --notes 'Provisional counterexamples and realizations; not a complete classification. Original artifacts retained with scope corrections in project README. Lean CI passed.'
+          fi

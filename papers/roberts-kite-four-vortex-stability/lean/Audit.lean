@@ -1,3 +1,4 @@
+import C1HopfFiniteHomological
 import C1HopfPhysicalTwist
 import C1HopfRadialTravel
 import C1HopfTwistScale
@@ -578,3 +579,11 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_physical_annulus_roots
 #print axioms KiteDynamics.c1_hopf_actual_quartic_return_twist
 #print axioms KiteDynamics.c1_hopf_actual_quartic_return_realized
+#print axioms KiteDynamics.c1_hopf_inverse_poly_identity
+#print axioms KiteDynamics.c1_hopf_finite_shear_inverse
+#print axioms KiteDynamics.c1_hopf_homogeneous_kinetic_nilpotent
+#print axioms KiteDynamics.c1_hopf_mean_zeros
+#print axioms KiteDynamics.c1_hopf_complex_mean_on_homogeneous
+#print axioms KiteDynamics.c1_hopf_real_mean_on_homogeneous
+#print axioms KiteDynamics.c1_hopf_real_finite_homological
+#print axioms KiteDynamics.c1_hopf_quintic_homological

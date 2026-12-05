@@ -47,10 +47,10 @@ jobs:
           name: fallon-warnberg-release-assets
           path: release-assets/*
           if-no-files-found: error
-  release:
+  publish:
     needs: verify
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:

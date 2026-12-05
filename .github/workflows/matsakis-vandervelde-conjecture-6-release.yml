@@ -40,4 +40,4 @@ jobs:
             echo "Release already exists; leaving it unchanged."
             exit 0
           fi
-          gh release create "$tag" "${RUNNER_TEMP}/motzkin-release/manuscript.pdf" "${RUNNER_TEMP}/motzkin-release/manuscript.tex" "${RUNNER_TEMP}/motzkin-release/source-package.tar.gz" "${RUNNER_TEMP}/motzkin-release/verify.py" "${RUNNER_TEMP}/motzkin-release/lean-axioms.txt" --target "${{ github.event.workflow_run.head_sha }}" --title "Matsakis–Vandervelde Conjecture 6 v1.0.0" --notes-file papers/matsakis-vandervelde-conjecture-6/RELEASE_NOTES.md --latest=false
+          gh release create "$tag" "${RUNNER_TEMP}/motzkin-release/manuscript.pdf" "${RUNNER_TEMP}/motzkin-release/manuscript.tex" "${RUNNER_TEMP}/motzkin-release/source-package-with-axiom-audit.zip" "${RUNNER_TEMP}/motzkin-release/verify.py" "${RUNNER_TEMP}/motzkin-release/lean-axioms.txt" --target "${{ github.event.workflow_run.head_sha }}" --title "Matsakis–Vandervelde Conjecture 6 v1.0.0" --notes-file papers/matsakis-vandervelde-conjecture-6/RELEASE_NOTES.md --latest=false

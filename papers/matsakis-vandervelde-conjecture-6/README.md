@@ -32,27 +32,22 @@ The proof is elementary and constructive; it does not use Stirling's approximati
 
 ## Formalization and verification
 
-The source archive contains:
-
-- Pure Lean 4.36.0 project (four proof modules, main entry point and named-theorem axiom audit).
-- The complete manuscript source in paper/manuscript.tex.
-- verify.py, an independent zero-dependency Python 3 checker.
-
-The supplied Lean report records a clean build, 90 theorems, zero sorry/admit, zero custom axioms, and only Lean's core axioms. The repository CI repeats the build and checks the named theorem axioms, runs the Python verifier, and compiles the manuscript.
+- source-package.zip contains the original pure Lean 4.36.0 project, manuscript PDF and TeX, README, and independent verifier.
+- AxiomAudit.lean adds named-theorem axiom checks for the main result, eventual-dominance theorem and dichotomy.
+- The supplied Lean report records a clean build, 90 theorems, zero sorry/admit, zero custom axioms, and only Lean's core axioms.
+- Repository CI repeats the Lean build, checks the named theorem axioms, runs verify.py, and compiles the manuscript.
+- The CI-generated verified source archive and PDF are attached to the [v1.0.0 release](https://github.com/vexpaer/justsomepaper/releases/tag/matsakis-vandervelde-conjecture-6-v1.0.0).
 
 ### Reproduce
 
 ~~~bash
-mkdir motzkin-check && cd motzkin-check
-tar -xzf source-package.tar.gz
-cd lean
+unzip -q source-package.zip
+cd matsakis_vandervelde_motzkin
+cp ../AxiomAudit.lean .
 lake clean && lake build
 lake env lean AxiomAudit.lean
-cd ..
 python3 verify.py
 ~~~
-
-The CI-built PDF and source archive are attached to the [v1.0.0 release](https://github.com/vexpaer/justsomepaper/releases/tag/matsakis-vandervelde-conjecture-6-v1.0.0).
 
 ## Scope
 

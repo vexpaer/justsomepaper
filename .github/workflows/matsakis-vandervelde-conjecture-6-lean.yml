@@ -26,8 +26,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/motzkin"
-          tar -xzf papers/matsakis-vandervelde-conjecture-6/source-package.tar.gz -C "$RUNNER_TEMP/motzkin"
-          echo "MOTZKIN_DIR=$RUNNER_TEMP/motzkin" >> "$GITHUB_ENV"
+          unzip -q papers/matsakis-vandervelde-conjecture-6/source-package.zip -d "$RUNNER_TEMP/motzkin"
+          root="$RUNNER_TEMP/motzkin/matsakis_vandervelde_motzkin"
+          cp papers/matsakis-vandervelde-conjecture-6/AxiomAudit.lean "$root/AxiomAudit.lean"
+          echo "MOTZKIN_DIR=$root" >> "$GITHUB_ENV"
 
       - name: Install elan
         run: |
@@ -37,9 +39,9 @@ jobs:
       - name: Clean Lean build and named-theorem axiom audit
         run: |
           set -euo pipefail
-          cd "$MOTZKIN_DIR/lean"
+          cd "$MOTZKIN_DIR"
           lean --version
-          if grep -R -nE --include='*.lean' 'sorry|admit|^[[:space:]]*axiom([[:space:]]|$)' MotzkinMOT.lean MotzkinMOT; then
+          if grep -R -nE --include='*.lean' 'sorry|admit|^[[:space:]]*axiom([[:space:]]|$)' MotzkinMOT.lean MotzkinMOT AxiomAudit.lean; then
             echo "Forbidden sorry/admit/custom axiom declaration found"
             exit 1
           fi
@@ -81,17 +83,17 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y texlive-latex-base texlive-latex-recommended
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended zip
           mkdir -p "$RUNNER_TEMP/release-assets"
-          cd "$MOTZKIN_DIR/paper"
+          cd "$MOTZKIN_DIR"
           pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
           pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
           test -s manuscript.pdf
           cp manuscript.pdf "$RUNNER_TEMP/release-assets/manuscript.pdf"
           cp manuscript.tex "$RUNNER_TEMP/release-assets/manuscript.tex"
-          cp "$GITHUB_WORKSPACE/papers/matsakis-vandervelde-conjecture-6/source-package.tar.gz" "$RUNNER_TEMP/release-assets/"
-          cp "$MOTZKIN_DIR/verify.py" "$RUNNER_TEMP/release-assets/"
+          cp verify.py "$RUNNER_TEMP/release-assets/"
           cp "$RUNNER_TEMP/lean-axioms.txt" "$RUNNER_TEMP/release-assets/"
+          zip -qr "$RUNNER_TEMP/release-assets/source-package-with-axiom-audit.zip" .
 
       - uses: actions/upload-artifact@v4
         if: always()

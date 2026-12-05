@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{\textbf{Correction and Resolution of Conjecture 6 of Kimberling and Moses on Complementary Equations with Advanced Subscripts}}
+\author{Lean 4 Formal Verification Research Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Conjecture~6 in corrected form from Clark Kimberling and Peter J.~C.\ Moses, \emph{Complementary Equations with Advanced Subscripts}, \emph{Journal of Integer Sequences} \textbf{24} (2021), Article~21.3.3. For every integer pair $h \ge 2$ and $k \ge 2$, we prove that the unique strictly increasing complementary pair $(a_n)_{n \ge 0}, (b_m)_{m \ge 0}$ partitioning $\Z_{\ge 1}$ and satisfying $a_n = b_{hn} + b_{khn}$ with $b_0 = 1$ admits an explicit periodic closed form with value modulus $M(h,k) = (k+1)(h(k+1)+1)$ and $b$-index period $P(h,k) = h(k+1)^2$. This establishes the conjectured initial values and $a$-recurrence of Conjecture~6, while also proving that both printed parameter formulas in Conjecture~6 contain exact algebraic errors: the printed modulus $M_{\mathrm{conj}}(h,k) = (k+1)(2k+h+1)$ fails for every $h \ge 3, k \ge 2$ (coinciding with $M(h,k)$ if and only if $h = 2$), and the printed $b$-recurrence lag $m_{\mathrm{conj}}(h,k) = (k+2)hk + h - 5 = P(h,k) - 5$ fails for every $h \ge 2, k \ge 2$ at the universal witness $m = P(h,k) + 1$. The accompanying Lean source covers the general construction and both refutations.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A pair of strictly increasing sequences $a = (a_n)_{n \ge 0}$ and $b = (b_m)_{m \ge 0}$ of positive integers is \emph{complementary} if their ranges are disjoint and partition $\Z_{\ge 1} = \{1, 2, 3, \dots\}$. In~\cite{KM2021}, Kimberling and Moses studied complementary equations with advanced subscripts of the form
+\begin{equation}\label{eq:comp}
+  a_n = b_{hn} + b_{khn} + c \qquad (n \ge 0), \qquad b_0 = 1,
+\end{equation}
+where $h, k \ge 2$ and $c \ge 0$ are integers. Because every positive integer not yet placed in $a$ is greedily assigned to $b$, we first establish that~\eqref{eq:comp} has at most one complementary solution for all $h, k, c \in \N$ (Lemma~\ref{lem:unique}).
+
+In Section~3 (p.~8) of~\cite{KM2021}, Kimberling and Moses stated \textbf{Conjecture~6} for the unshifted equation $a_n = b_{hn} + b_{khn}$ ($h \ge 2, k \ge 2, c = 0$):
+\begin{enumerate}
+  \item $a_n = a_{n-1} + a_{n-k-1} - a_{n-k-2}$ for $n \ge k+2$, with initial values $a_0 = 2$ and $a_j = jh(k+1) + j + 3$ for $1 \le j \le k$;
+  \item $a$ consists of all positive integers congruent modulo $M_{\mathrm{conj}}(h,k) := (k+1)(2k+h+1)$ to one of $\{a_0, \dots, a_k\}$;
+  \item $b$ satisfies $b_m = b_{m-1} + b_{m - m_{\mathrm{conj}}} - b_{m - m_{\mathrm{conj}} - 1}$ where $m_{\mathrm{conj}}(h,k) := (k+2)hk + h - 5$.
+\end{enumerate}
+
+We resolve Conjecture~6 in its corrected form. The uniqueness statement is related to Theorem~1 of the original paper; the case $h=k=2$ is already covered by its Theorem~3.
+
+\begin{theorem}[Complete Resolution and Correction of Conjecture~6]\label{thm:conj6}
+Let $h \ge 2$ and $k \ge 2$ be integers, and define
+\[
+  S := h(k+1) + 1, \quad M(h,k) := (k+1)S = (k+1)\bigl(h(k+1)+1\bigr), \quad P(h,k) := h(k+1)^2.
+\]
+Then the equation $a_n = b_{hn} + b_{khn}$ with $b_0 = 1$ has a unique complementary solution $(a, b)$, and it satisfies:
+\begin{enumerate}
+  \item \textbf{Initial terms and $a$-recurrence (affirmative):} $a_0 = 2$, $a_j = jh(k+1) + j + 3 = jS + 3$ for all $1 \le j \le k$, $a_{n+k+1} = a_n + M(h,k)$ for all $n \ge 0$, and $a_n = a_{n-1} + a_{n-k-1} - a_{n-k-2}$ for all $n \ge k+2$.
+  \item \textbf{Exact congruence characterization (corrected modulus):} For every $x \ge 1$,
+  \[
+    x \in \mathrm{range}(a) \iff \exists\, j \in \{0,\dots,k\} \text{ such that } x \equiv a_j \pmod{M(h,k)}.
+  \]
+  \item \textbf{Exact $b$-recurrence (corrected lag):} $b_{m + P(h,k)} = b_m + M(h,k)$ for all $m \ge 0$, and hence $b_m = b_{m-1} + b_{m - P(h,k)} - b_{m - P(h,k) - 1}$ for all $m \ge P(h,k) + 1$, where $P(h,k) = (k+2)hk + h$.
+  \item \textbf{Refutation of printed modulus for all $h \ge 3, k \ge 2$:} Letting $M_{\mathrm{conj}} := (k+1)(2k+h+1)$, we have $M_{\mathrm{conj}} = M(h,k)$ if and only if $h = 2$. For every $h \ge 3$ and $k \ge 2$, the congruence characterization modulo $M_{\mathrm{conj}}$ is false: either $x_1 = a_0 + M_{\mathrm{conj}} \notin \mathrm{range}(a)$, or (when $(h-2)k = h$, namely $(h,k) \in \{(3,3),(4,2)\}$, where $x_1 = a_k$) $x_2 = a_0 + 2M_{\mathrm{conj}} \notin \mathrm{range}(a)$.
+  \item \textbf{Refutation of printed lag for all $h \ge 2, k \ge 2$:} Letting $m_{\mathrm{conj}} := (k+2)hk + h - 5 = P(h,k) - 5$, the conjectured recurrence fails for every $h \ge 2, k \ge 2$ at $m = P(h,k) + 1$, where
+  \[
+    b_{P+1} = M(h,k) + 3 \neq M(h,k) + 2 = b_P + b_6 - b_5.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Uniqueness of Complementary Solutions}
+
+\begin{lemma}[General Uniqueness]\label{lem:unique}
+For any $h, k, c \in \N$, there is at most one complementary pair $(a, b)$ satisfying $a_n = b_{hn} + b_{khn} + c$ for all $n \ge 0$ and $b_0 = 1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $(a_1, b_1)$ and $(a_2, b_2)$ are two complementary solutions. By strong induction on $v \in \N$, we prove the invariant $P(v)$: for all $n \ge 0$, if $a_1(n) \le v$ or $a_2(n) \le v$ then $a_1(n) = a_2(n)$, and for all $m \ge 0$, if $b_1(m) \le v$ or $b_2(m) \le v$ then $b_1(m) = b_2(m)$.
+
+For $v = 0$, the claim is vacuous because all terms are at least $1$. Assume $P(v)$ holds for some $v \ge 0$, and consider $v + 1$.
+\begin{itemize}
+  \item \emph{Case 1: $a_1(n) = v + 1$ for some $n$.} Since $b_1(hn) \ge 1$ and $b_1(khn) \ge 1$, the equation $a_1(n) = b_1(hn) + b_1(khn) + c$ forces both $b_1(hn) \le v$ and $b_1(khn) \le v$. By the induction hypothesis $P(v)$, $b_1(hn) = b_2(hn)$ and $b_1(khn) = b_2(khn)$, whence $a_2(n) = b_2(hn) + b_2(khn) + c = a_1(n) = v + 1$. Symmetrically, $a_2(n) = v + 1$ implies $a_1(n) = v + 1$.
+  \item \emph{Case 2: $b_1(m) = v + 1$ for some $m$.} Then $v + 1 \notin \mathrm{range}(a_1)$, so by Case~1 also $v + 1 \notin \mathrm{range}(a_2)$. By complementarity of $(a_2, b_2)$, there exists $m'$ with $b_2(m') = v + 1$. If $m' < m$, strict monotonicity gives $b_1(m') < b_1(m) = v + 1$, so $b_1(m') \le v$, and $P(v)$ yields $b_2(m') = b_1(m') \le v$, contradicting $b_2(m') = v + 1$. Symmetrically $m < m'$ is impossible. Hence $m' = m$ and $b_2(m) = v + 1$. The symmetric argument handles $b_2(m) = v + 1$.
+\end{itemize}
+Thus $P(v+1)$ holds, completing the induction. Applying $P(v)$ at $v = \max\{a_1(n), a_2(n)\}$ and at $v = \max\{b_1(m), b_2(m)\}$ yields $a_1(n) = a_2(n)$ and $b_1(m) = b_2(m)$ for all $n, m \ge 0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:conj6} (Conjecture 6)}
+
+Fix integers $h \ge 2$ and $k \ge 2$, and set
+\[
+  d := h(k+1), \qquad S := d + 1 = h(k+1) + 1, \qquad M := (k+1)S, \qquad P := (k+1)d = h(k+1)^2.
+\]
+Observe that $M = P + (k+1)$ and $P = h(k^2 + 2k + 1) = (k+2)hk + h$.
+
+\begin{definition}[Explicit Periodic Pair $(A, B)$]
+Define $r_0 := 2$ and $r_j := jS + 3$ for $1 \le j \le k$. Define $b_0(0) := 1$ and
+\[
+  b_0(t) := t + \left\lfloor \frac{\max(t-2,0)}{d} \right\rfloor + 2 \qquad (1 \le t < P).
+\]
+For all $n, m \ge 0$, set
+\[
+  A(n) := \left\lfloor \frac{n}{k+1} \right\rfloor M + r_{n \bmod (k+1)}, \qquad
+  B(m) := \left\lfloor \frac{m}{P} \right\rfloor M + b_0(m \bmod P).
+\]
+\end{definition}
+
+\begin{lemma}[Strict Complementarity of $(A, B)$]\label{lem:ab_comp}
+The sequences $A$ and $B$ are strictly increasing, disjoint, and cover $\Z_{\ge 1}$, with $B(0) = 1$.
+\end{lemma}
+
+\begin{proof}
+Since $S \ge 7$, we have $1 \le r_0 < r_1 < \dots < r_k = kS + 3 < (k+1)S = M$, so $A$ is strictly increasing and takes values in $\Z_{\ge 1}$. Likewise, $b_0(0) = 1 < b_0(1) = 3$, and for $t \ge 1$ the floor $\lfloor \max(t-2,0)/d \rfloor$ is non-decreasing in $t$, so $b_0(t) < b_0(t+1)$. Moreover, for $t = P - 1 = (k+1)d - 1$, we have $\lfloor \max(t-2,0)/d \rfloor = k$, giving $b_0(P-1) = P - 1 + k + 2 = P + k + 1 = M$. Hence $B$ is strictly increasing with $B(0) = 1$.
+
+To show complementarity, it suffices to verify that $\{r_0, \dots, r_k\}$ and $\{b_0(0), \dots, b_0(P-1)\}$ partition $\{1, \dots, M\}$.
+\begin{itemize}
+  \item \emph{Disjointness:} Clearly $r_0 = 2 \neq 1 = b_0(0)$ and $b_0(t) \ge 3$ for $t \ge 1$. For $j \ge 1$, $r_j = jS + 3 \ge 10 > 3 = b_0(1) > 1 = b_0(0)$. For $t \ge 2$, write $t - 2 = ud + \rho$ with $0 \le \rho < d = S - 1$. Then
+  \[
+    b_0(t) = (ud + \rho + 2) + u + 2 = u(d+1) + (\rho + 4) = uS + (\rho + 4).
+  \]
+  Since $4 \le \rho + 4 \le S + 2$, we have $\rho + 4 \not\equiv 3 \pmod{S}$, so $b_0(t) \neq jS + 3 = r_j$.
+  \item \emph{Coverage:} For $x \in \{1, 2, 3\}$, we have $1 = b_0(0)$, $2 = r_0$, and $3 = b_0(1)$. For $4 \le x \le M = (k+1)S$, write $x - 4 = uS + \rho$ with $0 \le \rho < S$ and $0 \le u \le k$. If $\rho = d = S - 1$, then $x = (u+1)S + 3$; since $x \le (k+1)S$, we must have $u < k$, so $x = r_{u+1}$. If $0 \le \rho < d$, set $t := ud + \rho + 2$; when $u < k$, $t \le (k-1)d + (d-1) + 2 = kd + 1 < P$, and when $u = k$, $x \le (k+1)S$ forces $\rho \le S - 4 = d - 3$, so $t \le kd + d - 1 < P$. In both cases $b_0(t) = uS + \rho + 4 = x$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Closed-Form Evaluation of $B$ on $d$-Blocks]\label{lem:b_eval}
+For every $u \ge 0$:
+\begin{enumerate}
+  \item $B(ud) = uS + 1$;
+  \item for every $r$ with $2 \le r < d$, $B(ud + r) = uS + r + 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $u = q(k+1) + j$ with $0 \le j \le k$. Then $ud = qP + jd$ with $0 \le jd < P$.
+For~(1), if $j = 0$ then $B(ud) = qM + b_0(0) = q(k+1)S + 1 = uS + 1$. If $1 \le j \le k$, then $jd \ge 2$ and $\lfloor (jd - 2)/d \rfloor = j - 1$, so
+\[
+  B(ud) = qM + jd + (j - 1) + 2 = q(k+1)S + j(d+1) + 1 = uS + 1.
+\]
+For~(2), $ud + r = qP + (jd + r)$ with $2 \le jd + r < P$. Since $0 \le r - 2 < d$, we have $\lfloor (jd + r - 2)/d \rfloor = j$, whence
+\[
+  B(ud + r) = qM + (jd + r) + j + 2 = q(k+1)S + jS + r + 2 = uS + r + 2. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj6}]
+We first verify that $A(n) = B(hn) + B(khn)$ for all $n \ge 0$. Write $n = q(k+1) + j$ with $0 \le j \le k$.
+\begin{itemize}
+  \item If $j = 0$, then $hn = qd$ and $khn = (qk)d$. By Lemma~\ref{lem:b_eval}(1),
+  \[
+    B(hn) + B(khn) = (qS + 1) + (qkS + 1) = q(k+1)S + 2 = qM + r_0 = A(n).
+  \]
+  \item If $1 \le j \le k$, then $hn = qd + hj$ and
+  \[
+    khn = qkd + khj = qkd + (k+1)hj - hj = (qk + j - 1)d + (d - hj).
+  \]
+  Because $h \ge 2$ and $1 \le j \le k$, both remainders satisfy $2 \le hj \le hk = d - h \le d - 2$ and $2 \le d - hj \le d - 2$. Applying Lemma~\ref{lem:b_eval}(2) to both terms yields
+  \[
+    B(hn) + B(khn) = (qS + hj + 2) + \bigl((qk + j - 1)S + (d - hj) + 2\bigr)
+    = q(k+1)S + jS - S + d + 4.
+  \]
+  Since $S = d + 1$, we have $-S + d + 4 = 3$, giving $B(hn) + B(khn) = qM + jS + 3 = A(n)$.
+\end{itemize}
+By Lemmas~\ref{lem:unique} and~\ref{lem:ab_comp}, $(A, B)$ is the unique complementary solution $(a, b)$. Parts~(1), (2), and~(3) follow immediately from the definitions of $A$ and $B$ (noting $a_{n+k+1} - a_n = M$ and $b_{m+P} - b_m = M$, whose first differences yield the stated linear recurrences).
+
+For Part~(4), assume $h \ge 3$ and $k \ge 2$, and suppose toward a contradiction that $\mathrm{range}(a)$ is the set of positive integers congruent modulo $M_{\mathrm{conj}} = (k+1)(2k+h+1)$ to $\{a_0, \dots, a_k\}$. Observe that
+\[
+  S - (2k + h + 1) = (h - 2)k \ge 2,
+\]
+so $x_1 := a_0 + M_{\mathrm{conj}} = 2 + M_{\mathrm{conj}} < (k+1)S = M$. By the assumed congruence characterization, $x_1 \in \mathrm{range}(a)$, so by Part~(2) we must have $x_1 = a_j$ for some $j \in \{0, \dots, k\}$. Clearly $j \neq 0$ since $M_{\mathrm{conj}} > 0$. If $1 \le j < k$, reducing $2 + (k+1)(2k+h+1) = jh(k+1) + j + 3$ modulo $k+1$ gives $2 \equiv j + 3 \pmod{k+1}$, which is impossible for $1 \le j \le k - 1$. Therefore we must have $j = k$, i.e., $2 + M_{\mathrm{conj}} = kS + 3$, or $M_{\mathrm{conj}} = kS + 1$ (which holds precisely when $(h-2)k = h$, namely $(h,k) \in \{(3,3), (4,2)\}$). In this remaining case, test $x_2 := a_0 + 2M_{\mathrm{conj}} = 2 + 2(kS + 1) = (k+1)S + (k-1)S + 4 = M + \bigl((k-1)S + 4\bigr)$. Since $k \ge 2$ and $S \ge 7$, we have $0 < (k-1)S + 4 < M$, so $x_2 \bmod M = (k-1)S + 4$. However, $(k-1)S + 4 \equiv 4 \pmod{S}$, whereas every $a_{j'}$ with $1 \le j' \le k$ satisfies $a_{j'} \equiv 3 \pmod{S}$ and $a_0 = 2 < (k-1)S + 4$. Hence $x_2 \notin \mathrm{range}(a)$, contradicting $x_2 \equiv a_0 \pmod{M_{\mathrm{conj}}}$.
+
+For Part~(5), let $m_{\mathrm{conj}} = (k+2)hk + h - 5 = P - 5$ and $m := P + 1$. Since $P = h(k+1)^2 \ge 18$, we have $m - m_{\mathrm{conj}} = 6$ and $m - m_{\mathrm{conj}} - 1 = 5$. Moreover, $d = h(k+1) \ge 6$, so $\lfloor (6-2)/d \rfloor = \lfloor (5-2)/d \rfloor = 0$, giving $b_6 = 8$ and $b_5 = 7$. On the other hand, $b_P = M + b_0(0) = M + 1$ and $b_{P+1} = M + b_0(1) = M + 3$. Therefore
+\[
+  b_{P+1} = M + 3 \neq M + 2 = (M + 1) + 8 - 7 = b_P + b_6 - b_5. \qedhere
+\]
+\end{proof}
+
+\section{Formal verification and priority}
+The supplied Lean 4.36.0 project reported a successful clean build with no placeholders. The present scoped project retains the general uniqueness lemma, explicit complementary construction, exact characterization and both refutations. Conjectures 14--16 were independently proved earlier in the trureturing project (commit 941758a, December 4, 2026), and are not claimed here. Priority of the general Conjecture 6 resolution is provisional.
+
+\begin{thebibliography}{1}
+\bibitem{KM2021}
+C.~Kimberling and P.~J.~C.~Moses,
+\emph{Complementary Equations with Advanced Subscripts},
+Journal of Integer Sequences \textbf{24} (2021), Article~21.3.3, 20~pp.,
+\url{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}.
+\end{thebibliography}
+
+\end{document}

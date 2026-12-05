@@ -1,0 +1,3 @@
+import ComplementaryEq
+#print axioms ComplementaryEq.kimberling_moses_conjecture_6
+#print axioms ComplementaryEq.solution_unique

@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**116 research paper directories · 25 independent formalizations · 141 indexed projects**
+**117 research paper directories · 25 independent formalizations · 142 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 10 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 11 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -117,10 +117,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [Blecher–Knopfmacher — reservoir bijections](papers/blecher-knopfmacher-reservoirs-bijections/) | Provisional first explicit bijections resolving both DML open questions: Quicksort comparisons ↔ reservoirs, and modified-permutation water cells × {L,R} ↔ wet columns; refined span/position and height/column laws | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/blecher-knopfmacher-reservoirs-bijections-v1.0.0) | [![Blecher–Knopfmacher](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/blecher-knopfmacher-reservoirs-bijections-lean.yml?branch=main&label=Reservoirs)](https://github.com/vexpaer/justsomepaper/actions/workflows/blecher-knopfmacher-reservoirs-bijections-lean.yml) | 🐈 **P** |
 
-### OEIS and sequence identities (10)
+### OEIS and sequence identities (11)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Kimberling–Moses Conjecture 6 — complementary equations](papers/kimberling-moses-conjecture-6/) | Provisional first general corrected resolution for h,k≥2: exact modulus and lag, universal printed-lag refutation; Conjectures 14–16 and h=k=2 are prior work. | Release on successful CI | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/kimberling-moses-conjecture-6-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/kimberling-moses-conjecture-6-lean.yml) | 🥚 Pending |
 | [A369425](papers/oeis-a369425/) | Kurkov's convolution identity and general threshold theorem | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a369425-v1.0.0) | [![A369425](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/oeis-a369425-lean.yml?branch=main&label=A369425)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a369425-lean.yml) | 🐇 **D** |
 | [A375948](papers/oeis-a375948/) | Coupled binomial recurrences, a general parameter family, and algebraic EGFs | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a375948-v1.0.0) | [![A375948](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/oeis-a375948-lean.yml?branch=main&label=A375948)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a375948-lean.yml) | 🐇 **D** |
 | [A376586](papers/oeis-a376586/) | Five conjectures via a master bivariate generating function, including column rationality and a recurrence threshold | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a376586-v1.0.0) | [![A376586](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/oeis-a376586-lean.yml?branch=main&label=A376586)](https://github.com/vexpaer/justsomepaper/actions/workflows/oeis-a376586-lean.yml) | 🐈 **P** |

@@ -97,19 +97,17 @@ theorem c1_symplectic_analytic_comp {m : ℝ} {Φ Ψ : C1Phase → C1Phase}
     simp only [ContinuousLinearMap.comp_apply]
     rw [ha,hb]
 
-/-- Exact analytic symplectic implementation of the quartic correction to
-an already cubic-free Hamiltonian, without assuming an analytic remainder. -/
-theorem c1_analytic_quartic_replace {m : ℝ} {F H Q R : C1Poly} {c : ℝ}
+private theorem hopf_quartic_replace_order {m : ℝ} {F H Q R : C1Poly} {c : ℝ} {d : ℕ} (hd : d ≤ 6)
     (hF : F.IsHomogeneous 4) (hH : H.IsHomogeneous 2) (hQ : Q.IsHomogeneous 4)
     (hm : m+3 ≠ 0) (hm₀ : m ≠ 0)
     (hb : c1Bracket m F H = Q-R)
     (energy : C1Phase → ℝ)
-    (h : C1ScalarOrder (fun x => energy x - (c + eval x H + eval x Q)) 5) :
+    (h : C1ScalarOrder (fun x => energy x - (c + eval x H + eval x Q)) d) :
     ∃ Ψ : C1Phase → C1Phase, Ψ 0 = 0 ∧ AnalyticAt ℝ Ψ 0 ∧
       fderiv ℝ Ψ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
       (∀ᶠ x in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
         c1SectionTwoForm m (fderiv ℝ Ψ x u) (fderiv ℝ Ψ x v) = c1SectionTwoForm m u v) ∧
-      C1ScalarOrder (fun x => energy (Ψ x) - (c + eval x H + eval x R)) 5 := by
+      C1ScalarOrder (fun x => energy (Ψ x) - (c + eval x H + eval x R)) d := by
   obtain ⟨Ψ,h₀,hA,hD,hmid,hS⟩ := c1_quartic_midpoint_analytic_symplectic hm hm₀ hF
   have hjet := c1_quartic_midpoint_jet_order hF h₀ hA.differentiableAt hmid
   have hPe := c1_quartic_midpoint_polynomial_energy hF hH hQ hjet
@@ -124,14 +122,43 @@ theorem c1_analytic_quartic_replace {m : ℝ} {F H Q R : C1Poly} {c : ℝ}
     have hs := hA.differentiableAt.isBigO_sub
     simp only [h₀,sub_zero] at hs
     exact hs.trans hopf_id_order
-  have hnorm : (fun x : C1Phase => ‖Ψ x‖ ^ 5) =O[𝓝 0] fun x => ‖x‖ ^ 5 := by
-    simpa only [pow_one,Pi.pow_apply] using (isBigO_norm_left.mpr hΨ).pow 5
+  have hnorm : (fun x : C1Phase => ‖Ψ x‖ ^ d) =O[𝓝 0] fun x => ‖x‖ ^ d := by
+    simpa only [pow_one,Pi.pow_apply] using (isBigO_norm_left.mpr hΨ).pow d
   have h₁ := (h.comp_tendsto ht).trans hnorm
-  have h₂ := hPe.trans (c1_norm_power_order 5 6 (by decide))
-  refine ⟨Ψ,h₀,hA,hD,hS,(h₁.add h₂).congr' (Eventually.of_forall fun x => ?_) EventuallyEq.rfl⟩
+  refine ⟨Ψ,h₀,hA,hD,hS,(h₁.add (hPe.trans (c1_norm_power_order d 6 hd))).congr' (Eventually.of_forall fun x => ?_) EventuallyEq.rfl⟩
   change (energy (Ψ x) - (c + eval (Ψ x) H + eval (Ψ x) Q)) +
     (eval (Ψ x) H + eval (Ψ x) Q - (eval x H + eval x R)) = _
   ring
+
+/-- Exact analytic symplectic implementation of the quartic correction to
+an already cubic-free Hamiltonian, without assuming an analytic remainder. -/
+theorem c1_analytic_quartic_replace {m : ℝ} {F H Q R : C1Poly} {c : ℝ}
+    (hF : F.IsHomogeneous 4) (hH : H.IsHomogeneous 2) (hQ : Q.IsHomogeneous 4)
+    (hm : m+3 ≠ 0) (hm₀ : m ≠ 0)
+    (hb : c1Bracket m F H = Q-R)
+    (energy : C1Phase → ℝ)
+    (h : C1ScalarOrder (fun x => energy x - (c + eval x H + eval x Q)) 5) :
+    ∃ Ψ : C1Phase → C1Phase, Ψ 0 = 0 ∧ AnalyticAt ℝ Ψ 0 ∧
+      fderiv ℝ Ψ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+      (∀ᶠ x in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+        c1SectionTwoForm m (fderiv ℝ Ψ x u) (fderiv ℝ Ψ x v) = c1SectionTwoForm m u v) ∧
+      C1ScalarOrder (fun x => energy (Ψ x) - (c + eval x H + eval x R)) 5 :=
+  hopf_quartic_replace_order (by decide) hF hH hQ hm hm₀ hb energy h
+
+/-- Exact analytic symplectic implementation of the quartic correction to
+a cubic- and quintic-free Hamiltonian, preserving the sixth-order remainder. -/
+theorem c1_analytic_quartic_replace_order_six {m : ℝ} {F H Q R : C1Poly} {c : ℝ}
+    (hF : F.IsHomogeneous 4) (hH : H.IsHomogeneous 2) (hQ : Q.IsHomogeneous 4)
+    (hm : m+3 ≠ 0) (hm₀ : m ≠ 0)
+    (hb : c1Bracket m F H = Q-R)
+    (energy : C1Phase → ℝ)
+    (h : C1ScalarOrder (fun x => energy x - (c + eval x H + eval x Q)) 6) :
+    ∃ Ψ : C1Phase → C1Phase, Ψ 0 = 0 ∧ AnalyticAt ℝ Ψ 0 ∧
+      fderiv ℝ Ψ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+      (∀ᶠ x in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+        c1SectionTwoForm m (fderiv ℝ Ψ x u) (fderiv ℝ Ψ x v) = c1SectionTwoForm m u v) ∧
+      C1ScalarOrder (fun x => energy (Ψ x) - (c + eval x H + eval x R)) 6 :=
+  hopf_quartic_replace_order (le_rfl) hF hH hQ hm hm₀ hb energy h
 
 /-- The verified analytic coordinate changes with unit derivative are
 genuine local charts with analytic inverse, not just one-way maps. -/

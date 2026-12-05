@@ -16,7 +16,7 @@ noncomputable section
 The analytic symplectic correction eliminates the whole quintic without
 changing the positive resonant quartic, leaving a uniform order-six
 remainder in the exact energy and an exact local field conjugacy. -/
-theorem c1_hopf_physical_analytic_quintic_normal_form :
+theorem c1_hopf_physical_analytic_quintic_normal_form_data :
     ∃ k l : ℝ, k ∈ c1K ∧ l ∈ c1L ∧ hopfWindowL.contains l ∧ kiteCurve k l = 0 ∧
       let m := kiteCirculation k l
       let s := c1ReducedTrace k l / 2
@@ -27,6 +27,10 @@ theorem c1_hopf_physical_analytic_quintic_normal_form :
         ∃ L : C1Phase ≃ₗ[ℝ] C1Phase,
           (∀ u v : C1Phase, c1SectionTwoForm m (L u) (L v) =
             u 0*v 2 + u 1*v 3 - u 2*v 0 - u 3*v 1) ∧
+          (∀ x : C1Phase, eval (L x) (c1EnergyHomogeneous m k l 2) =
+            c1HopfNormalQuadratic (Real.sqrt s) x) ∧
+          (∀ x : C1Phase, c1PhysicalMatrix k l *ᵥ L x =
+            L (c1HopfNormalizedMatrix (Real.sqrt s) *ᵥ x)) ∧
           (let T := Θ ∘ L
            ∀ᶠ x in 𝓝 (0 : C1Phase),
              fderiv ℝ T x (c1CanonicalHamiltonianField (c1SectionEnergy m k l ∘ T) x) =
@@ -125,7 +129,7 @@ theorem c1_hopf_physical_analytic_quintic_normal_form :
     c1_symplectic_analytic_comp hΘ0 hΞ0 hΘa hΞa hΘd hΞd hΘs hΞs
   have hFlow := c1_exact_canonical_field_transport_near hm hm₀ hz hΘ0' hΘa' hΘs' L hLsym
   let a₄ := eval (![1,0,0,0] : C1Phase) R
-  refine ⟨k,l,hk,hl,hwin,hF,hs,(Φ ∘ Ψ) ∘ Ξ,hΘ0',hΘa',hΘd',hΘs',L,hLsym,hFlow,
+  refine ⟨k,l,hk,hl,hwin,hF,hs,(Φ ∘ Ψ) ∘ Ξ,hΘ0',hΘa',hΘd',hΘs',L,hLsym,hLquad,hLd,hFlow,
     c,a₄,hpos,R,hR,hrot,c1_hopf_resonant_quartic_radial hR hrot,?_⟩
   let T := L.toLinearMap.toContinuousLinearMap
   have ht : Tendsto T (𝓝 0) (𝓝 0) := T.continuous.tendsto' 0 0 (map_zero T)
@@ -144,6 +148,29 @@ theorem c1_hopf_physical_analytic_quintic_normal_form :
     exact congrArg (fun z => eval z R) (L.symm_apply_apply x)
   rw [he,hLquad x]
   rfl
+
+theorem c1_hopf_physical_analytic_quintic_normal_form :
+    ∃ k l : ℝ, k ∈ c1K ∧ l ∈ c1L ∧ hopfWindowL.contains l ∧ kiteCurve k l = 0 ∧
+      let m := kiteCirculation k l
+      let s := c1ReducedTrace k l / 2
+      0 < s ∧ ∃ Θ : C1Phase → C1Phase, Θ 0 = 0 ∧ AnalyticAt ℝ Θ 0 ∧
+        fderiv ℝ Θ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+        (∀ᶠ z in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+          c1SectionTwoForm m (fderiv ℝ Θ z u) (fderiv ℝ Θ z v) = c1SectionTwoForm m u v) ∧
+        ∃ L : C1Phase ≃ₗ[ℝ] C1Phase,
+          (∀ u v : C1Phase, c1SectionTwoForm m (L u) (L v) =
+            u 0*v 2 + u 1*v 3 - u 2*v 0 - u 3*v 1) ∧
+          (let T := Θ ∘ L
+           ∀ᶠ x in 𝓝 (0 : C1Phase),
+             fderiv ℝ T x (c1CanonicalHamiltonianField (c1SectionEnergy m k l ∘ T) x) =
+               c1SectionField m k l (T x)) ∧
+          ∃ c a₄ : ℝ, 0 < a₄ ∧ ∃ R : C1Poly, R.IsHomogeneous 4 ∧ c1HopfRotationD ℝ R = 0 ∧
+            (∀ a b : ℝ, eval (![a,b,0,0] : C1Phase) R = a₄*(a^2+b^2)^2) ∧
+            C1ScalarOrder (fun x => c1SectionEnergy m k l (Θ (L x)) -
+              (c + c1HopfNormalQuadratic (Real.sqrt s) x + eval x R)) 6 := by
+  obtain ⟨k,l,hk,hl,hw,hf,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,_,_,hFlow,h⟩ :=
+    c1_hopf_physical_analytic_quintic_normal_form_data
+  exact ⟨k,l,hk,hl,hw,hf,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hFlow,h⟩
 
 end
 end KiteDynamics

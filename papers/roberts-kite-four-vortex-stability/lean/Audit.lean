@@ -1,3 +1,4 @@
+import C1HopfAnalyticStandard
 import C1HomogeneousMidpoint
 import C1HopfAnalyticQuintic
 import C1HopfFiniteHomological
@@ -601,3 +602,8 @@ import C1Global
 #print axioms KiteDynamics.c1_homogeneous_midpoint_polynomial_energy
 #print axioms KiteDynamics.c1_analytic_quintic_replace
 #print axioms KiteDynamics.c1_hopf_physical_analytic_quintic_normal_form
+#print axioms KiteDynamics.c1_analytic_quartic_replace_order_six
+#print axioms KiteDynamics.c1_hopf_physical_analytic_quintic_normal_form_data
+#print axioms KiteDynamics.c1_hopf_standard_quartic_homological
+#print axioms KiteDynamics.c1_hopf_standard_quartic_eval
+#print axioms KiteDynamics.c1_hopf_physical_analytic_standard_normal_form

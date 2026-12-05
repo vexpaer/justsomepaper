@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{Exact Rainbow Numbers for Fixed-Difference and Parallel Arithmetic Progressions on Grids: Complete Resolution of the Fallon--Warnberg Conjecture}
+\author{Lean 4 Formal Verification Research Project}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Section~6 of \emph{Rainbow Numbers of $[m] \times [n]$ for $x_1 + x_2 = x_3$} (\emph{INTEGERS}, Vol.~23, 2023, \#A47, p.~29; \texttt{arXiv:2301.10349}), Kean Fallon, Ethan Manhart, Joe Miller, Hunter Rehm, Nathan Warnberg, and Laura Zinnel defined $\operatorname{rb}([m] \times [n], \delta, 3)$ as the smallest number of colors such that every exact coloring of $[m] \times [n]$ contains a rainbow $3$-term arithmetic progression with common difference $\delta = (d_1, d_2)$, and conjectured (Conjecture~2) that
+\[
+  \operatorname{rb}([m] \times [n], \delta, 3) \;=\; 1 + \sum_{i=1}^{k} \bigl(\operatorname{aw}([|D_i|], 3) - 1\bigr),
+\]
+where $D_1, \dots, D_k$ are the $\delta$-diagonals partitioning $[m] \times [n]$ and $\operatorname{aw}([L], 3)$ is the anti-van der Waerden number of $[L]$.
+We resolve Conjecture~2 completely in both directions:
+\begin{enumerate}
+  \item \emph{(Exact Formula and Disproof for Fixed Difference $\delta$.)} For every grid $[m] \times [n]$ and every nonzero $\delta = (d_1, d_2)$,
+  \[
+    \operatorname{rb}([m] \times [n], \delta, 3) \;=\; 1 + \sum_{i=1}^{k} \left(\left\lfloor \frac{|D_i|}{2} \right\rfloor + 1\right).
+  \]
+  Consequently, Conjecture~2 holds \emph{if and only if} every $\delta$-diagonal has length $|D_i| \le 5$. It fails strictly for every $(m, n, \delta)$ admitting a diagonal of length at least $6$---starting at $[1] \times [6]$ with $\delta = (0, 1)$ ($5$ vs.\ $4$), $[2] \times [6]$ with $\delta = (0, 1)$ ($9$ vs.\ $7$), and $[6] \times [6]$ with $\delta = (1, 1)$ ($27$ vs.\ $26$)---with an asymptotic gap of $\Theta(n^2)$ versus $\Theta(n \log n)$ on $[n] \times [n]$ with $\delta = (1, 1)$.
+  \item \emph{(Positive Companion Theorem for Parallel Directions.)} If one instead permits arbitrary positive integer multiples $t \cdot \delta$ ($t \ge 1$) as common differences, the resulting parallel-direction rainbow number satisfies
+  \[
+    \operatorname{rb}_{\parallel}([m] \times [n], \delta, 3) \;=\; 1 + \sum_{i=1}^{k} \bigl(\operatorname{aw}([|D_i|], 3) - 1\bigr)
+  \]
+  unconditionally for all $m, n \ge 1$ and all nonzero $\delta$, as an immediate instance of a general Disjoint-Union Rainbow Additivity Theorem for $3$-uniform hypergraphs.
+\end{enumerate}
+The supplied Lean~4.36.0 development formalizes the fixed-difference theorem for nonnegative coordinate steps and the parallel-direction reduction under an explicit exact-$\operatorname{aw}$ interface. It does not formalize the signed-coordinate reflection reduction or construct the one-dimensional $\operatorname{aw}$ function for every interval length. The supplied source package reports a clean build with zero \texttt{sorry} and standard core axioms only; an independent zero-dependency Python~3 verifier checks the exact one-dimensional values through length 10 and representative grid cases.
+\end{abstract}
+\section{Introduction and Main Results}
+Let $V$ be a finite set and $\mathcal{E} \subseteq V^3$ a collection of triples. An \emph{exact $r$-coloring} of $V$ is a surjection $c : V \to \{0, 1, \dots, r - 1\}$. A triple $(a, b, d) \in \mathcal{E}$ is \emph{rainbow} under $c$ if $c(a)$, $c(b)$, and $c(d)$ are pairwise distinct; $c$ is \emph{rainbow-free} if no triple in $\mathcal{E}$ is rainbow. The \emph{rainbow number} $\operatorname{rb}(V, \mathcal{E})$ is the least integer $r \ge 1$ such that every exact $r$-coloring of $V$ contains a rainbow triple in $\mathcal{E}$ (with the standard convention $\operatorname{rb}(V, \mathcal{E}) = |V| + 1$ when $\mathcal{E}$ contains no triple of three distinct elements).
+For the integer interval $[L] = \{1, 2, \dots, L\}$, the anti-van der Waerden number $\operatorname{aw}([L], 3)$ is the rainbow number for all $3$-term arithmetic progressions $\{a, a + s, a + 2s\} \subseteq [L]$ with arbitrary step $s \ge 1$. Its exact value, and hence its logarithmic growth $\operatorname{aw}([L], 3) = \Theta(\log_3 L)$, was determined by Berikkyzy, Schulte, and Young \cite{BerikkyzyEtAl2017}, building on earlier bounds of Butler et al. \cite{ButlerEtAl2016}.
+In Section~6 of \cite{FallonEtAl2023}, Fallon, Manhart, Miller, Rehm, Warnberg, and Zinnel considered the $2$-dimensional integer grid $[m] \times [n]$ with a fixed nonzero step vector $\delta = (d_1, d_2) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$. Partition $[m] \times [n]$ into its maximal $\delta$-diagonals $D_1, \dots, D_k$, where each $D_i = \{p_i, p_i + \delta, \dots, p_i + (|D_i| - 1)\delta\}$ starts at a boundary point $p_i \in [m] \times [n]$ with $p_i - \delta \notin [m] \times [n]$. Defining $\operatorname{rb}([m] \times [n], \delta, 3)$ to be the smallest number of colors such that every exact coloring of $[m] \times [n]$ contains a rainbow $3$-term arithmetic progression $\{p, p + \delta, p + 2\delta\}$ with common difference $\delta$, they proposed:
+\begin{quote}
+\textbf{Conjecture 2 (\cite{FallonEtAl2023}, p.~29).} \emph{Consider $[m] \times [n]$ with $\delta = (d_1, d_2)$. Assume that $D_i$, for $1 \le i \le k$, are the $\delta$-diagonals of $[m] \times [n]$ with respect to $\delta$. Then,}
+\[
+  \operatorname{rb}([m] \times [n], \delta, 3) \;=\; 1 + \sum_{i=1}^{k} \bigl(\operatorname{aw}([|D_i|], 3) - 1\bigr).
+\]
+\end{quote}
+The key structural observation is that a $3$-term arithmetic progression $\{p, p + \delta, p + 2\delta\}$ with \emph{fixed} common difference $\delta$ lies in a unique $\delta$-diagonal $D_i$ and corresponds to a \emph{consecutive} $3$-term arithmetic progression (step $s = 1$) in $[|D_i|]$, whereas $\operatorname{aw}([|D_i|], 3)$ forbids rainbow progressions of \emph{every} step $s \ge 1$ inside $[|D_i|]$. This distinction drives a complete resolution of Conjecture~2. By axis reflection, we assume without loss of generality that $d_1, d_2 \ge 0$ with $d_1 + d_2 > 0$.
+\begin{theorem}[Exact Fixed-Difference Formula and Sharpness Dichotomy]\label{thm:fixed}
+Let $m, n \ge 1$ and let $\delta = (d_1, d_2)$ be a nonzero integer vector with $\delta$-diagonals $D_1, \dots, D_k$ partitioning $[m] \times [n]$.
+\begin{enumerate}
+  \item \emph{(Exact formula.)}
+  \[
+    \operatorname{rb}([m] \times [n], \delta, 3) \;=\; 1 + \sum_{i=1}^{k} \left(\left\lfloor \frac{|D_i|}{2} \right\rfloor + 1\right).
+  \]
+  \item \emph{(Exact sharpness dichotomy.)} Conjecture~2 of \cite{FallonEtAl2023} holds for $([m] \times [n], \delta)$ if and only if $\max_{1 \le i \le k} |D_i| \le 5$.
+  \item \emph{(Disproof and asymptotic divergence.)} For every $(m, n, \delta)$ possessing a $\delta$-diagonal of length at least $6$, Conjecture~2 strictly underestimates $\operatorname{rb}([m] \times [n], \delta, 3)$. In particular, Conjecture~2 fails on $[n] \times [n]$ with $\delta = (1, 1)$ for every $n \ge 6$, where the true rainbow number grows as $\frac{1}{2} n^2 + \Theta(n)$ while the conjectured right-hand side grows as $\Theta(n \log n)$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[Positive Companion Theorem for Parallel Directions]\label{thm:parallel}
+Let $\operatorname{rb}_{\parallel}([m] \times [n], \delta, 3)$ denote the smallest number of colors such that every exact coloring of $[m] \times [n]$ contains a rainbow $3$-term arithmetic progression $\{p, p + t\delta, p + 2t\delta\}$ with common difference $t\delta$ for some integer $t \ge 1$. Then for all $m, n \ge 1$ and every nonzero $\delta = (d_1, d_2)$,
+\[
+  \operatorname{rb}_{\parallel}([m] \times [n], \delta, 3) \;=\; 1 + \sum_{i=1}^{k} \bigl(\operatorname{aw}([|D_i|], 3) - 1\bigr).
+\]
+\end{theorem}
+\section{General Disjoint-Union Rainbow Additivity}
+Both Theorem~\ref{thm:fixed}(1) and Theorem~\ref{thm:parallel} follow from a single hypergraph additivity principle.
+\begin{theorem}[Disjoint-Union Rainbow Additivity]\label{thm:additivity}
+Let $(V, \mathcal{E})$ be a finite $3$-uniform hypergraph, and suppose $V = \bigsqcup_{i=1}^{k} D_i$ is partitioned into pairwise disjoint finite nonempty subsets such that every triple $(a, b, d) \in \mathcal{E}$ lies wholly inside some component $D_i$. Let $\mathcal{E}_i = \mathcal{E} \cap D_i^3$ and $r_i = \operatorname{rb}(D_i, \mathcal{E}_i)$. Then
+\[
+  \operatorname{rb}(V, \mathcal{E}) \;=\; 1 + \sum_{i=1}^{k} (r_i - 1).
+\]
+\end{theorem}
+\begin{proof}
+First, observe that for any finite $(U, \mathcal{F})$ with rainbow number $r \ge 1$, every rainbow-free coloring $c$ of $U$ uses at most $r - 1$ distinct colors: otherwise, reindexing the $|c(U)| \ge r$ distinct colors of $c$ onto $\{0, \dots, |c(U)| - 1\}$ yields an exact $|c(U)|$-coloring with the same color-equality relation on $U$, which must contain a rainbow triple in $\mathcal{F}$, a contradiction.
+For the upper bound, let $c$ be any rainbow-free coloring of $(V, \mathcal{E})$. Then $c|_{D_i}$ is rainbow-free for $(D_i, \mathcal{E}_i)$, so $|c(D_i)| \le r_i - 1$ for every $i$. Since $V = \bigcup_{i=1}^k D_i$,
+\[
+  |c(V)| \;\le\; \sum_{i=1}^{k} |c(D_i)| \;\le\; \sum_{i=1}^{k} (r_i - 1).
+\]
+Hence every exact coloring with at least $1 + \sum_{i=1}^k (r_i - 1)$ colors contains a rainbow triple.
+For the lower bound, for each $i \in \{1, \dots, k\}$ choose a rainbow-free exact $(r_i - 1)$-coloring $c_i : D_i \to \{0, \dots, r_i - 2\}$. Define $c : V \to \{0, \dots, \sum_{i=1}^k (r_i - 1) - 1\}$ by setting $c(x) = \bigl(\sum_{j < i} (r_j - 1)\bigr) + c_i(x)$ for $x \in D_i$. Because the $D_i$ are pairwise disjoint, $c$ is well-defined and surjective onto $\sum_{i=1}^k (r_i - 1)$ colors. Moreover, any triple $(a, b, d) \in \mathcal{E}$ lies in a single component $D_i$, where $c$ is an additive shift of $c_i$ and therefore cannot be rainbow.
+\end{proof}
+\section{Exact 1D Consecutive-3-AP Rainbow Numbers and Separation from \texorpdfstring{$\operatorname{aw}([L], 3)$}{aw([L], 3)}}
+For $L \ge 1$, let $\operatorname{rb}_1([L], 3)$ be the rainbow number of $[L] = \{0, 1, \dots, L - 1\}$ for consecutive $3$-term arithmetic progressions $(x, x + 1, x + 2)$ ($x + 2 < L$).
+\begin{proposition}[Exact 1D Consecutive-3-AP Rainbow Number]\label{prop:1d-consec}
+For every integer $L \ge 1$,
+\[
+  \operatorname{rb}_1([L], 3) \;=\; \left\lfloor \frac{L}{2} \right\rfloor + 2.
+\]
+\end{proposition}
+\begin{proof}
+\emph{Lower bound.} Define $c(x) = \lfloor (x + 1)/2 \rfloor$ for $x \in \{0, 1, \dots, L - 1\}$. Its image is $\{0, 1, \dots, \lfloor L/2 \rfloor\}$, of cardinality $\lfloor L/2 \rfloor + 1$. For any consecutive triple $(x, x + 1, x + 2)$, if $x$ is odd then $c(x) = c(x + 1)$, while if $x$ is even then $c(x + 1) = c(x + 2)$. Thus $c$ is rainbow-free, giving $\operatorname{rb}_1([L], 3) \ge \lfloor L/2 \rfloor + 2$.
+\emph{Upper bound.} Let $c$ be any consecutive-3-AP-rainbow-free coloring of $[L]$. We prove by strong induction on $n \in \{1, \dots, L\}$ that $|c([n])| \le \lfloor n/2 \rfloor + 1$. For $n = 1$ and $n = 2$, trivially $|c([n])| \le n = \lfloor n/2 \rfloor + 1$. For $n \ge 3$, consider the final consecutive triple $(n - 3, n - 2, n - 1)$. Since it is not rainbow, at least two of $c(n - 3), c(n - 2), c(n - 1)$ are equal. Because $c(n - 3) \in c([n - 2])$, adding the two elements $n - 2$ and $n - 1$ introduces at most one new color beyond $c([n - 2])$. By the induction hypothesis,
+\[
+  |c([n])| \;\le\; |c([n - 2])| + 1 \;\le\; \left(\left\lfloor \frac{n - 2}{2} \right\rfloor + 1\right) + 1 \;=\; \left\lfloor \frac{n}{2} \right\rfloor + 1. \qedhere
+\]
+\end{proof}
+\begin{proposition}[Universal Separation and Exact 1D Dichotomy]\label{prop:1d-sep}
+For every integer $L \ge 1$:
+\begin{enumerate}
+  \item $\operatorname{aw}([L], 3) \le \lfloor L/2 \rfloor + 2$.
+  \item For $1 \le L \le 5$, $\operatorname{aw}([L], 3) = \lfloor L/2 \rfloor + 2$ (taking values $2, 3, 3, 4, 4$).
+  \item For every $L \ge 6$, every $3$-AP-rainbow-free coloring $c$ of $[L]$ uses at most $\lfloor L/2 \rfloor$ distinct colors, whence
+  \[
+    \operatorname{aw}([L], 3) \;\le\; \left\lfloor \frac{L}{2} \right\rfloor + 1 \;<\; \left\lfloor \frac{L}{2} \right\rfloor + 2 \;=\; \operatorname{rb}_1([L], 3).
+  \]
+  \item Consequently, $\operatorname{aw}([L], 3) = \operatorname{rb}_1([L], 3)$ if and only if $L \le 5$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Every $3$-AP-rainbow-free coloring is in particular consecutive-3-AP-rainbow-free, so Proposition~\ref{prop:1d-consec} gives $|c([L])| \le \lfloor L/2 \rfloor + 1$ and thus $\operatorname{aw}([L], 3) \le \lfloor L/2 \rfloor + 2$.
+(2) For $L \in \{1, 2, 3, 4\}$, the coloring $c(x) = \lfloor (x + 1)/2 \rfloor$ has no rainbow $3$-AP of any step (since $L \le 4$ admits only step-$1$ triples). For $L = 5$, the exact $3$-coloring $(0, 1, 1, 2, 1)$ avoids all rainbow $3$-APs (including $(0, 2, 4) \mapsto (0, 1, 1)$), giving $\operatorname{aw}([5], 3) = 4$.
+(3) We first establish the base cases $L = 6$ and $L = 7$ (both at most $3 = \lfloor 6/2 \rfloor = \lfloor 7/2 \rfloor$ colors):
+\begin{itemize}
+  \item \emph{Case $L = 6$:} Let $E = \{c(0), c(2), c(4)\}$ and $O = \{c(1), c(3), c(5)\}$. Because $(0, 2, 4)$ and $(1, 3, 5)$ are $3$-APs, $|E| \le 2$ and $|O| \le 2$. If $E \cap O \neq \emptyset$, then $|E \cup O| \le |E| + |O| - 1 \le 3$. If $E \cap O = \emptyset$, then every consecutive triple $(i, i + 1, i + 2)$ ($0 \le i \le 3$) has $c(i + 1) \neq c(i), c(i + 2)$ and hence forces $c(i) = c(i + 2)$. Thus $c(0) = c(2) = c(4)$ and $c(1) = c(3) = c(5)$, so $|E \cup O| = 2 \le 3$. (The coloring $(0, 1, 1, 2, 1, 1)$ attains $3$ colors, so $\operatorname{aw}([6], 3) = 4$.)
+  \item \emph{Case $L = 7$:} By the $L = 6$ case, $|c([6])| \le 3$. If $c(6) \in c([6])$, then $|c([7])| \le 3$. Otherwise $c(6) \notin c([6])$, so the three $3$-APs $(4, 5, 6)$, $(2, 4, 6)$, and $(0, 3, 6)$ force $c(4) = c(5)$, $c(2) = c(4)$, and $c(0) = c(3)$, respectively. Thus $c([6]) = \{c(0), c(1), c(2)\}$. Since $(0, 1, 2)$ is not rainbow, $|\{c(0), c(1), c(2)\}| \le 2$, and therefore $|c([7])| \le 2 + 1 = 3$.
+\end{itemize}
+For $n \ge 8$, the same two-step induction as in Proposition~\ref{prop:1d-consec} using the consecutive triple $(n - 3, n - 2, n - 1)$ yields $|c([n])| \le |c([n - 2])| + 1 \le \lfloor (n - 2)/2 \rfloor + 1 = \lfloor n/2 \rfloor$.
+(4) Immediate from (2) and (3).
+\end{proof}
+\begin{remark}
+In restating Berikkyzy, Schulte, and Young's formula \cite{BerikkyzyEtAl2017} as Theorem~7 on p.~28 of \cite{FallonEtAl2023}, the lower endpoint of the interval $7 \cdot 3^{m-2} < n \le 21 \cdot 3^{m-2}$ was printed with a non-strict inequality ($\le$), which at $m = 2, n = 7$ would yield $5$ rather than the true value $\operatorname{aw}([7], 3) = 4$ proved above.
+\end{remark}
+\section{Proof of Theorems~\ref{thm:fixed} and \ref{thm:parallel} and Computational Verification}
+\begin{proof}[Proof of Theorems~\ref{thm:fixed} and \ref{thm:parallel}]
+Assume $d_1, d_2 \ge 0$ with $d_1 + d_2 > 0$. Every point $q = (x, y) \in [m] \times [n]$ (indexed over $\{0, \dots, m - 1\} \times \{0, \dots, n - 1\}$) has a unique step index $t(q)$ along its $\delta$-diagonal, defined by $y / d_2$ if $d_1 = 0$, $x / d_1$ if $d_2 = 0$, and $\min(\lfloor x/d_1 \rfloor, \lfloor y/d_2 \rfloor)$ otherwise, and a unique diagonal start $p(q) = q - t(q)\delta$ satisfying $p(q)_1 < d_1$ or $p(q)_2 < d_2$. Thus the $\delta$-diagonals $D_1, \dots, D_k$ partition $[m] \times [n]$ into pairwise disjoint nonempty components, and shifting any point by $s \cdot \delta$ preserves $p(q)$ while increasing $t(q)$ by $s$.
+Therefore, each diagonal $D_i$ of length $L_i = |D_i| \ge 1$ is bijectively mapped to $[L_i]$ via $q \mapsto t(q)$, sending fixed-difference triples $(a, a + \delta, a + 2\delta)$ onto consecutive $3$-APs in $[L_i]$ and parallel-direction triples $(a, a + s\delta, a + 2s\delta)$ ($s \ge 1$) onto arbitrary $3$-APs in $[L_i]$. Applying Theorem~\ref{thm:additivity} together with Proposition~\ref{prop:1d-consec} yields Theorem~\ref{thm:fixed}(1), and applying Theorem~\ref{thm:additivity} directly to $\operatorname{aw}([L_i], 3)$ yields Theorem~\ref{thm:parallel}.
+Finally, by Proposition~\ref{prop:1d-sep}(1), $\operatorname{aw}([|D_i|], 3) - 1 \le \lfloor |D_i|/2 \rfloor + 1$ term-by-term for every $i$, so the two sums are equal if and only if equality holds for every $i$, which by Proposition~\ref{prop:1d-sep}(4) occurs if and only if $|D_i| \le 5$ for every $i$. On $[n] \times [n]$ with $\delta = (1, 1)$, the diagonal lengths are $1, 2, \dots, n - 1, n, n - 1, \dots, 1$, so the main diagonal has length $n \ge 6$ whenever $n \ge 6$; moreover, $\sum_i (\lfloor |D_i|/2 \rfloor + 1) = \frac{1}{2} n^2 + \Theta(n)$ whereas $\sum_i (\operatorname{aw}([|D_i|], 3) - 1) = \Theta(n \log n)$.
+\end{proof}
+An independent zero-dependency Python~3 script (\texttt{verify.py}) cross-checks exact branch-and-bound rainbow numbers on $[L]$ for $L \le 10$, verifies our optimal glued colorings on 2D grids, and illustrates why the paper's example $[5] \times [7]$ with $\delta = (1, 2)$ agreed (its longest diagonal has length $4 \le 5$). Table~\ref{tab:comparison} summarizes the exact minimal counterexamples and asymptotic divergence.
+\begin{table}[ht]
+\centering
+\caption{Exact comparison of $\operatorname{rb}([m]\times[n], \delta, 3)$ (Theorem~\ref{thm:fixed}) against Conjecture~2 of \cite{FallonEtAl2023} (which equals $\operatorname{rb}_{\parallel}([m]\times[n], \delta, 3)$ by Theorem~\ref{thm:parallel}).}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Grid and step $\delta$ & Diagonals $k$ & $\max_i |D_i|$ & True $\operatorname{rb}$ & Conj.~2 ($\operatorname{rb}_{\parallel}$) & Gap \\
+\midrule
+$[5] \times [7]$, $\delta = (1, 2)$ (paper example) & $15$ & $4$ & $29$ & $29$ & $0$ \\
+$[5] \times [5]$, $\delta = (1, 1)$ (sharp boundary) & $9$ & $5$ & $20$ & $20$ & $0$ \\
+$[1] \times [6]$, $\delta = (0, 1)$ (min.\ 1D strip) & $1$ & $6$ & $5$ & $4$ & $1$ \\
+$[2] \times [6]$, $\delta = (0, 1)$ (min.\ proper 2D) & $2$ & $6$ & $9$ & $7$ & $2$ \\
+$[6] \times [6]$, $\delta = (1, 1)$ (min.\ square) & $11$ & $6$ & $27$ & $26$ & $1$ \\
+$[10] \times [10]$, $\delta = (1, 1)$ & $19$ & $10$ & $65$ & $53$ & $12$ \\
+$[50] \times [50]$, $\delta = (1, 1)$ & $99$ & $50$ & $1{,}325$ & $428$ & $897$ \\
+$[100] \times [100]$, $\delta = (1, 1)$ & $199$ & $100$ & $5{,}150$ & $999$ & $4{,}151$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Formal Verification in Pure Lean 4.36.0}
+\begingroup\sloppy
+The supplied Lean~4.36.0 project formalizes the disjoint-union additivity theorem, the exact consecutive-3-AP formula, the fixed-difference grid theorem for nonnegative coordinate steps, and the sharpness dichotomy under an explicit anti-van der Waerden-number interface. The theorem \texttt{rb\_grid\_fixed\_delta\_exact} is stated for $d_1,d_2 \in \mathbb{N}$ with $d_1+d_2>0$; the paper's reduction from signed integer vectors by coordinate reflections is not formalized in Lean. The parallel-direction theorem and the dichotomy take a function $\texttt{awVal} : \mathbb{N} \to \mathbb{N}$ together with a hypothesis that $\texttt{awVal}(L)$ is the exact anti-van der Waerden number for every positive $L$; the Lean development proves the conditional reduction but does not construct this global function or formalize its existence for every $L$. Thus the Lean files verify the stated scoped theorems, while those two interfaces remain in the paper proof. The package contains three modular files (plus root importer) totaling 1,699 lines, 73 theorems, and 24 definitions:
+\begin{itemize}
+  \item \texttt{RainbowGrid/Hypergraph.lean} (461 lines, 19 theorems): exact definitions of \texttt{IsExactColoring}, \texttt{HasRainbow}, \texttt{IsRainbowNumber}, color compression, bijection transport (\texttt{isRainbowNumber\_\allowbreak of\_\allowbreak bij}), and the general \texttt{disjoint\_\allowbreak union\_\allowbreak rainbow\_\allowbreak additivity} theorem.
+  \item \texttt{RainbowGrid/Line1D.lean} (542 lines, 25 theorems): exact 1D consecutive-3-AP theorem \texttt{rb\_\allowbreak consec\_\allowbreak exact}, exact values of $\operatorname{aw}([L], 3)$ for $1 \le L \le 6$, the $L = 7$ upper bound, the universal separation \texttt{usedColors\_\allowbreak allAP\_\allowbreak le\_\allowbreak half\_\allowbreak of\_\allowbreak ge\_\allowbreak six}, and the sharp 1D dichotomy \texttt{aw\_\allowbreak eq\_\allowbreak rb\_\allowbreak consec\_\allowbreak iff}.
+  \item \texttt{RainbowGrid/Grid2D.lean} (693 lines, 29 theorems): exact $\delta$-diagonal partition (\texttt{diagonals\_\allowbreak cover}, \texttt{diagonals\_\allowbreak pairwise\_\allowbreak disjoint}), exact fixed-difference theorem \texttt{rb\_\allowbreak grid\_\allowbreak fixed\_\allowbreak delta\_\allowbreak exact}, positive companion theorem \texttt{rb\_\allowbreak grid\_\allowbreak parallel\_\allowbreak delta\_\allowbreak exact}, complete dichotomy \texttt{fallon\_\allowbreak conjecture\_\allowbreak 2\_\allowbreak dichotomy}, infinite-family disproof \texttt{fallon\_\allowbreak conjecture\_\allowbreak 2\_\allowbreak disproof\_\allowbreak square}, and explicit minimal counterexamples (\texttt{minimal\_\allowbreak counterexample\_\allowbreak 1x6}, \texttt{2x6}, \texttt{6x6}).
+\end{itemize}
+A clean build (\texttt{lake clean \&\& lake build}, 10/10 jobs) succeeds with zero warnings, and \texttt{\#print axioms} confirms that all headline theorems depend strictly on Lean's core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\endgroup
+\begin{thebibliography}{3}
+\bibitem{BerikkyzyEtAl2017}
+Z.~Berikkyzy, A.~Schulte, and M.~Young,
+\emph{Anti-van der Waerden numbers of 3-term arithmetic progressions},
+Electronic Journal of Combinatorics \textbf{24} (2017), no.~2, Paper P2.39, 9~pp.
+\url{https://arxiv.org/abs/1604.08819}
+
+\bibitem{ButlerEtAl2016}
+S.~Butler, C.~Erickson, L.~Hogben, K.~Hurlbert, J.~Kritschgau, and M.~Young,
+\emph{Rainbow arithmetic progressions},
+Journal of Combinatorics \textbf{7} (2016), no.~4, 595--626.
+\bibitem{FallonEtAl2023}
+K.~Fallon, E.~Manhart, J.~Miller, H.~Rehm, N.~Warnberg, and L.~Zinnel,
+\emph{Rainbow numbers of $[m] \times [n]$ for $x_1 + x_2 = x_3$},
+INTEGERS \textbf{23} (2023), \#A47, 30~pp.
+\url{https://math.colgate.edu/~integers/x47/x47.pdf}
+\end{thebibliography}
+\end{document}

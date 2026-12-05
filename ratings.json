@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "132 projects have provisional six-component scores; 22 remain Pending in ratings.json. This registry covers 154 entries, matching the top-level README's 154 indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative.",
+  "assessment_note": "132 projects have provisional six-component scores; 22 remain Pending in ratings.json. This registry covers 154 entries, matching the top-level README's 154 indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative. Fallon-Warnberg Conjecture 2 added as Pending pending the six-dimension O.W.L. assessment.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 83,
     "D": 29,
     "T": 6,
-    "Pending": 22
+    "Pending": 24
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -4009,6 +4009,22 @@
       ],
       "assessment_date": "2026-12-06",
       "assessment_scope": "Pending O.W.L. score. Mathematics is provisionally first for the conceptual i-rigid characterization and obstruction sequence; the 2n bound is already in the question. Lean priority is restricted to abstract categorical lemmas and combinatorial encodings, not an end-to-end module-category or orbit-geometry formalization."
+    },
+    "papers/fallon-warnberg-rainbow-grid-conjecture-2": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: mathematical priority is provisional and the Lean formalization has explicit scope limits; a six-dimension O.W.L. assessment has not yet been performed.",
+      "review_note": "Perform the six-dimension O.W.L. assessment after the new CI replay. Preserve the distinction between successful Lean build and the nonnegative-direction / conditional awVal theorem scope.",
+      "scope_review_date": "2026-12-06",
+      "evidence": [
+        "https://arxiv.org/abs/2301.10349",
+        "https://arxiv.org/abs/1604.08819",
+        "https://github.com/google-deepmind/formal-papers-2023/tree/main/arxiv/2301.10349",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/fallon-warnberg-rainbow-grid-conjecture-2"
+      ],
+      "assessment_date": "2026-12-06"
     }
   }
 }

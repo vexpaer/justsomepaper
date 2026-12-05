@@ -1,0 +1,9 @@
+import RainbowGrid
+
+#print axioms RainbowGrid.disjoint_union_rainbow_additivity
+#print axioms RainbowGrid.rb_consec_exact
+#print axioms RainbowGrid.aw_eq_rb_consec_iff
+#print axioms RainbowGrid.rb_grid_fixed_delta_exact
+#print axioms RainbowGrid.rb_grid_parallel_delta_exact
+#print axioms RainbowGrid.fallon_conjecture_2_dichotomy
+#print axioms RainbowGrid.fallon_conjecture_2_disproof_square

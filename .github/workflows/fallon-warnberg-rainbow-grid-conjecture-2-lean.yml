@@ -1,0 +1,77 @@
+name: Fallon-Warnberg Conjecture 2 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/fallon-warnberg-rainbow-grid-conjecture-2/**'
+      - '.github/workflows/fallon-warnberg-rainbow-grid-conjecture-2-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/fallon-warnberg-rainbow-grid-conjecture-2/**'
+      - '.github/workflows/fallon-warnberg-rainbow-grid-conjecture-2-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce Lean build, axiom audit, and Python verification
+        run: bash papers/fallon-warnberg-rainbow-grid-conjecture-2/reproduce.sh "$RUNNER_TEMP/fallon"
+      - name: Build corrected manuscript and release assets
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended zip
+          ROOT="$RUNNER_TEMP/fallon/fallon_rainbow_grid"
+          cd "$ROOT"
+          rm -f manuscript.pdf manuscript.aux manuscript.log manuscript.out
+          pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+          pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+          mkdir -p "$GITHUB_WORKSPACE/release-assets"
+          cp manuscript.pdf manuscript.tex verify.py README.md SCOPE_AUDIT.md PRIORITY.md RELEASE_NOTES.md "$GITHUB_WORKSPACE/release-assets/"
+          cp lean-axioms.txt "$GITHUB_WORKSPACE/release-assets/"
+          cp "$GITHUB_WORKSPACE/papers/fallon-warnberg-rainbow-grid-conjecture-2/original-source.zip" "$GITHUB_WORKSPACE/release-assets/"
+          zip -qr "$GITHUB_WORKSPACE/release-assets/source-package-with-pdf.zip" . -x '*.aux' '*.log' '*.out'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fallon-warnberg-release-assets
+          path: release-assets/*
+          if-no-files-found: error
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fallon-warnberg-release-assets
+          path: release-assets
+      - name: Publish v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=fallon-warnberg-rainbow-grid-conjecture-2-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title 'Exact rainbow numbers for fixed-difference and parallel APs on grids' \
+              --notes-file 'papers/fallon-warnberg-rainbow-grid-conjecture-2/RELEASE_NOTES.md' \
+              release-assets/*
+          fi

@@ -1,0 +1,68 @@
+name: Czap pseudograph proper factors — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/czap-pseudograph-proper-factors/**'
+      - '.github/workflows/czap-pseudograph-proper-factors-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/czap-pseudograph-proper-factors/**'
+      - '.github/workflows/czap-pseudograph-proper-factors-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/czap-pseudograph-proper-factors
+        run: |
+          set -euo pipefail
+          unzip -q czap_pseudograph_factors_lean4.zip
+          lean --version
+          lake clean
+          lake build
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          out = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ["Pseudograph.tutte_one_factor_iff","Pseudograph.lovasz_parity_factor_iff","Pseudograph.czap_problem_5_1_iff","Pseudograph.czap_problem_5_2_iff","Pseudograph.czap_theorem_1_4_k34","Pseudograph.czap_figure_1_1_no_proper_factors","Pseudograph.twoLoop_even_yes_odd_no"]:
+              lines = [line for line in out.splitlines() if name in line and ("depends on axioms:" in line or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, (name, lines)
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              actual = {p.strip() for p in m.group(1).split(",") if p.strip()} if m else set()
+              assert actual <= allowed, (name, actual)
+          PY
+      - name: Independent Python verification
+        working-directory: formalizations/czap-pseudograph-proper-factors
+        run: python3 verify_czap_factors.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: czap-lean-axioms
+          path: formalizations/czap-pseudograph-proper-factors/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=czap-pseudograph-proper-factors-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" formalizations/czap-pseudograph-proper-factors/czap_pseudograph_factors_lean4.zip formalizations/czap-pseudograph-proper-factors/paper/paper.pdf formalizations/czap-pseudograph-proper-factors/paper/paper.tex formalizations/czap-pseudograph-proper-factors/verify_czap_factors.py --target "$(git rev-parse HEAD)" --title "Czap Pseudograph Proper Factors v1.0.0" --notes "Independent Lean formalization; mathematical criteria are classical Lovasz parity-factor specializations, not first mathematical proofs. Lean priority is provisional. See project PRIORITY.md."

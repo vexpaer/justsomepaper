@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**116 research paper directories · 24 independent formalizations · 140 indexed projects**
+**116 research paper directories · 25 independent formalizations · 141 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 9 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 10 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -226,6 +226,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Czap — proper even and odd pseudograph factors](formalizations/czap-pseudograph-proper-factors/) | Lovász parity-factor theorem (1972), direct specialization; 🟡 provisional first equivalent Lean formalization | CI-triggered czap-pseudograph-proper-factors-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/czap-pseudograph-proper-factors-lean.yml) | 🥚 Pending |
 | [B22 — MBL time-crystal Floquet algebra](formalizations/b22-mbl-time-crystal/) | Lean-only fixed-point N-qubit Floquet and cat-state formalization; prior mathematics credited, official B22 remains open | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/b22-mbl-time-crystal-v1.0.0) | [![B22](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/b22-mbl-time-crystal-lean.yml?branch=main&label=B22)](https://github.com/vexpaer/justsomepaper/actions/workflows/b22-mbl-time-crystal-lean.yml) | 🐕 **T** |
 | [Ta — good involutions of linear quandles](formalizations/ta-linear-quandle-good-involutions/) | Mathematics prior: Ideosphere v2, Theorem 9.1 (2026-08-30); 🟡 provisional first full Lean formalization | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/ta-linear-quandle-good-involutions-v1.0.0) | [![Ta Good Involutions](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ta-linear-quandle-good-involutions-lean.yml?branch=main&label=Ta%20Good%20Involutions)](https://github.com/vexpaer/justsomepaper/actions/workflows/ta-linear-quandle-good-involutions-lean.yml) | 🥚 Pending |
 | [MO 495803 — cyclic-subgroup kernel avoidance](formalizations/mo495803-irreducible-kernel-cyclic-subgroup/) | Prior mathematics credited to Caprace–Janssens–Thilmany (2026); Lean priority only | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo495803-irreducible-kernel-cyclic-subgroup-v1.0.0) | [![MO 495803](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo495803-irreducible-kernel-cyclic-subgroup-lean.yml?branch=main&label=MO%20495803)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo495803-irreducible-kernel-cyclic-subgroup-lean.yml) | 🥚 Pending |

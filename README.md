@@ -4,7 +4,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 
 **124 research paper directories · 29 independent formalizations · 153 indexed projects**
 
-[Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
+[Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
 ## O.W.L. Research Rating (v1.2)
 

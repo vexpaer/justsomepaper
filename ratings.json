@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-05",
-  "assessment_note": "131 projects have provisional six-component scores; 4 remain Pending in the registry. Counts cover 135 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem. A19 is a T-grade provisional Lean-only formalization of Mahadev's prior Hadamard-decoding algebra; it does not solve official A19. MacKeigan crown project is provisionally rated P (60/100) for the maximal-case result only; arbitrary G × K₂ remains open.",
+  "assessment_note": "131 projects have provisional six-component scores; 5 remain Pending in the registry. Counts cover 136 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem. A19 is a T-grade provisional Lean-only formalization of Mahadev's prior Hadamard-decoding algebra; it does not solve official A19. MacKeigan crown project is provisionally rated P (60/100) for the maximal-case result only; arbitrary G × K₂ remains open.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 82,
     "D": 29,
     "T": 6,
-    "Pending": 4
+    "Pending": 5
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -3705,6 +3705,23 @@
       ],
       "assessment_date": "2026-12-05",
       "assessment_scope": "Provisional six-component assessment from the manuscript's structural theorem and optimization proof, MacKeigan's explicit open-problem statement, related literature, and the supplied Lean/Python artifacts. Mathematical and Lean priority remain provisional; the general G × K₂ problem remains open."
+    },
+    "papers/schmidt-generalized-factorial-congruences": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: mathematical and Lean priority assessments are provisional; a six-component O.W.L. score has not yet been assessed.",
+      "review_note": "Perform the six-dimension O.W.L. assessment after the first collection CI replay and independent source audit.",
+      "scope_review_date": "2026-12-05",
+      "evidence": [
+        "https://math.colgate.edu/~integers/s78/s78.pdf",
+        "https://arxiv.org/abs/1701.04741",
+        "https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Polynomial/Pochhammer.html",
+        "https://github.com/search?q=%22k_dvd_pow_mul_pSeq%22&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/schmidt-generalized-factorial-congruences"
+      ],
+      "assessment_date": "2026-12-05"
     }
   }
 }

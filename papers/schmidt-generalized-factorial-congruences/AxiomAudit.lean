@@ -1,0 +1,10 @@
+import GeneralizedFactorial.MainTheorems
+
+#print axioms GeneralizedFactorial.chu_vandermonde
+#print axioms GeneralizedFactorial.exact_expansion_10a
+#print axioms GeneralizedFactorial.k_dvd_pow_mul_pSeq
+#print axioms GeneralizedFactorial.congruence_10b_strengthened
+#print axioms GeneralizedFactorial.congruence_10c_strengthened
+#print axioms GeneralizedFactorial.sharpness_h_alpha_sq
+#print axioms GeneralizedFactorial.schmidt_section31_binomial_gap
+#print axioms GeneralizedFactorial.schmidt_conjecture1_and_remark1_resolved

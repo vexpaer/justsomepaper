@@ -1,0 +1,82 @@
+name: Schmidt generalized factorial congruences — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/schmidt-generalized-factorial-congruences/**'
+      - '.github/workflows/schmidt-generalized-factorial-congruences-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify original source archive
+        run: |
+          set -euo pipefail
+          echo 'a2bdf5bc9c2f49a0b5290d6696ba798c8198860c398ce60b200739d0945cfe39  papers/schmidt-generalized-factorial-congruences/lean/schmidt_generalized_factorial_lean4.zip' | sha256sum -c -
+          unzip -q 'papers/schmidt-generalized-factorial-congruences/lean/schmidt_generalized_factorial_lean4.zip' -d "$RUNNER_TEMP"
+          cp 'papers/schmidt-generalized-factorial-congruences/AxiomAudit.lean' "$RUNNER_TEMP/schmidt_generalized_factorial/"
+      - name: Build and audit headline theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/schmidt_generalized_factorial"
+          lake clean
+          lake build
+          lake env lean AxiomAudit.lean 2>&1 | tee "$GITHUB_WORKSPACE/schmidt-axioms.txt"
+      - name: Check theorem axiom dependencies
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path("schmidt-axioms.txt").read_text()
+          lines = [line for line in text.splitlines() if "depends on axioms:" in line]
+          assert len(lines) == 8, lines
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for line in lines:
+              names = set(re.findall(r"[A-Za-z_][A-Za-z0-9_.]*", line.split("depends on axioms:", 1)[1]))
+              assert names <= allowed, (line, names - allowed)
+          PY
+      - name: Independent arithmetic verification
+        run: python3 'papers/schmidt-generalized-factorial-congruences/code/verify.py'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schmidt-generalized-factorial-lean-axioms
+          path: schmidt-axioms.txt
+          if-no-files-found: warn
+  release:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release after successful CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag='schmidt-generalized-factorial-congruences-v1.0.0'
+          dir='papers/schmidt-generalized-factorial-congruences'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$dir/paper/manuscript.pdf" "$dir/paper/manuscript.tex" "$dir/lean/schmidt_generalized_factorial_lean4.zip" "$dir/code/verify.py" --clobber
+            gh release edit "$tag" --draft=false --latest=false
+          else
+            gh release create "$tag" "$dir/paper/manuscript.pdf" "$dir/paper/manuscript.tex" "$dir/lean/schmidt_generalized_factorial_lean4.zip" "$dir/code/verify.py" --target "${{ github.sha }}" --title "Strengthened Congruences for Schmidt's Generalized Factorials v1.0.0" --notes-file "$dir/README.md" --latest=false
+          fi
+          gh release view "$tag" --json isDraft,assets,url | jq -e '
+            .isDraft == false and
+            ([.assets[] | select(.size > 0) | .name] as $names |
+             ($names | index("manuscript.pdf")) != null and
+             ($names | index("manuscript.tex")) != null and
+             ($names | index("schmidt_generalized_factorial_lean4.zip")) != null and
+             ($names | index("verify.py")) != null)'
+          gh release view "$tag" --json url --jq .url

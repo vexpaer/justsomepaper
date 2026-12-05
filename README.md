@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**123 research paper directories · 26 independent formalizations · 149 indexed projects**
+**124 research paper directories · 26 independent formalizations · 150 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -13,7 +13,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 0 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 2 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 12 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 83 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 18 |
@@ -101,10 +101,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Osborn–Zhang 2026 Problem 2.8 — cylindrical PTDS](papers/osborn-zhang-cylindrical-ptds/) | Provisional first complete resolution: for odd $n\geq5$ and $m\geq3$, PTDS exists iff $m\ne4$ and $(n,m)\notin\{(5,6),(5,8)\}; resolves Problem 2.8. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/osborn-zhang-cylindrical-ptds-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/osborn-zhang-cylindrical-ptds-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/osborn-zhang-cylindrical-ptds-lean.yml) · [Python verifier](papers/osborn-zhang-cylindrical-ptds/verify.py) | 🦌 **A** |
 
 | [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
-### Combinatorics and discrete mathematics (18)
+### Combinatorics and discrete mathematics (19)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Matsakis–Vandervelde Conjecture 6 — generalized Motzkin numbers](papers/matsakis-vandervelde-conjecture-6/) | Affirmative resolution for all distinct $m_1,m_2\ge2$; for $m_1<m_2$, the larger parameter eventually dominates for every $n\ge N_0$ via a three-phase balanced-block injection | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/matsakis-vandervelde-conjecture-6-v1.0.0) | [![Motzkin](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/matsakis-vandervelde-conjecture-6-lean.yml?branch=main&label=Motzkin)](https://github.com/vexpaer/justsomepaper/actions/workflows/matsakis-vandervelde-conjecture-6-lean.yml) | 🐈 **P** |
 | [Zhou–Wang — Revised ascent sequences 2122 ~ 2212](papers/zhou-wang-revised-ascent-2122-2212/) | Provisional first proof of one equivalence in Conjecture 7.2; multiplicity-preserving infinite family 2^s 1 2^r ~ 2^r 1 2^s | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/zhou-wang-revised-ascent-2122-2212-v1.0.0) | Lean 4.36.0; [CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/47488047915) | 🥚 Pending |
 | [Alexandersson–Kebede — cycle-restricted signed sums and A124302](papers/alexandersson-kebede-conjecture-521/) | Provisional new generalization to all k ≥ 3, n ≥ 2k+2, and exact single-cycle support count; original conjecture refutation credited to MathDB (2026-11-07) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/alexandersson-kebede-conjecture-521-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/alexandersson-kebede-conjecture-521-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/alexandersson-kebede-conjecture-521-lean.yml) | 🥚 Pending |
 | [Claesson–Kitaev–de Mier Conjecture 13 — beta(0,1)-tree fixed points](papers/claesson-kitaev-demier-beta01-fixed-points/) | Provisional first complete proof: fixed-point counts equal 2^(floor(n/2)−1) times the corresponding Catalan number; root-label-preserving parity bijection and integral kernel method. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/claesson-kitaev-demier-beta01-fixed-points-v1.0.0) | [![Beta01](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/claesson-kitaev-demier-beta01-fixed-points-lean.yml?branch=main&label=Beta01)](https://github.com/vexpaer/justsomepaper/actions/workflows/claesson-kitaev-demier-beta01-fixed-points-lean.yml) | 🥚 Pending |

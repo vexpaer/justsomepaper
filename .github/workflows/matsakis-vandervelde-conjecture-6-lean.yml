@@ -1,0 +1,102 @@
+name: Matsakis–Vandervelde Conjecture 6 Lean CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/matsakis-vandervelde-conjecture-6/**'
+      - '.github/workflows/matsakis-vandervelde-conjecture-6-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/matsakis-vandervelde-conjecture-6/**'
+      - '.github/workflows/matsakis-vandervelde-conjecture-6-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract source package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/motzkin"
+          tar -xzf papers/matsakis-vandervelde-conjecture-6/source-package.tar.gz -C "$RUNNER_TEMP/motzkin"
+          echo "MOTZKIN_DIR=$RUNNER_TEMP/motzkin" >> "$GITHUB_ENV"
+
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Clean Lean build and named-theorem axiom audit
+        run: |
+          set -euo pipefail
+          cd "$MOTZKIN_DIR/lean"
+          lean --version
+          if grep -R -nE --include='*.lean' 'sorry|admit|^[[:space:]]*axiom([[:space:]]|$)' MotzkinMOT.lean MotzkinMOT; then
+            echo "Forbidden sorry/admit/custom axiom declaration found"
+            exit 1
+          fi
+          lake clean
+          lake build
+          lake env lean AxiomAudit.lean 2>&1 | tee "$RUNNER_TEMP/lean-axioms.txt"
+          python3 - "$RUNNER_TEMP/lean-axioms.txt" <<'PY'
+          import pathlib
+          import sys
+
+          output = pathlib.Path(sys.argv[1]).read_text()
+          names = [
+              "MotzkinMOT.matsakis_vandervelde_conjecture_6",
+              "MotzkinMOT.motCount_eventually_lt",
+              "MotzkinMOT.motCount_dichotomy",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [line for line in output.splitlines() if name in line]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              if "depends on axioms:" in line:
+                  raw = line.split("depends on axioms:", 1)[1].strip()
+                  assert raw.startswith("[") and raw.endswith("]"), line
+                  actual = {part.strip() for part in raw[1:-1].split(",") if part.strip()}
+              else:
+                  assert "does not depend on any axioms" in line, line
+                  actual = set()
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+          PY
+
+      - name: Independent Python verification
+        run: |
+          set -euo pipefail
+          cd "$MOTZKIN_DIR"
+          python3 verify.py
+
+      - name: Build manuscript PDF and prepare release assets
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended
+          mkdir -p "$RUNNER_TEMP/release-assets"
+          cd "$MOTZKIN_DIR/paper"
+          pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+          pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+          test -s manuscript.pdf
+          cp manuscript.pdf "$RUNNER_TEMP/release-assets/manuscript.pdf"
+          cp manuscript.tex "$RUNNER_TEMP/release-assets/manuscript.tex"
+          cp "$GITHUB_WORKSPACE/papers/matsakis-vandervelde-conjecture-6/source-package.tar.gz" "$RUNNER_TEMP/release-assets/"
+          cp "$MOTZKIN_DIR/verify.py" "$RUNNER_TEMP/release-assets/"
+          cp "$RUNNER_TEMP/lean-axioms.txt" "$RUNNER_TEMP/release-assets/"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matsakis-vandervelde-conjecture-6-release-assets
+          path: ${{ runner.temp }}/release-assets/
+          if-no-files-found: warn
+          retention-days: 14

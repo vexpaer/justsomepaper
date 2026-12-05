@@ -155,3 +155,5 @@ lake env lean Audit.lean
 ## 2026-12-05 Lean update
 
 [C1HopfPhysicalStabilityBridge.lean](lean/C1HopfPhysicalStabilityBridge.lean) now extracts the quartic coefficients from the exact physical analytic normal form and connects them to the positive fixed-energy twist of the associated radial quartic model. The result gives a uniform small-energy twist on the normalized strip \(|j/h| \le 1\), with the model's first return realized in physical time by the existing radial-flow theorem. This is an integration result for the quartic normal form; transferring twist through the full sixth-order remainder and proving invariant-curve stability are still open formalization steps.
+
+The new [C1HopfPhysicalStabilityBridge.lean](lean/C1HopfPhysicalStabilityBridge.lean) also proves a uniform scaling estimate for the actual order-six Hamiltonian remainder: under \(x=\sqrt{h}\,y\), it is bounded by \(C_M h^3\) on every fixed bounded set \(\|y\|\le M\). This is a value bound for the blown-up energy; derivative bounds for the exact return map and the invariant-curve argument remain to be formalized.

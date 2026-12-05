@@ -3,6 +3,8 @@ import C1HopfAnalyticStandard
 
 namespace KiteDynamics
 
+set_option maxHeartbeats 800000
+
 /-- The exact physical analytic normal form supplies the coefficients of
 its radial quartic model. On the normalized strip |j/h| ≤ 1, the model's
 physical-time first-return angle has strictly positive fixed-energy twist

@@ -499,7 +499,15 @@ theorem c1_analytic_hamiltonian_field_remainder_order {R : C1Phase → ℝ}
       refine isBigO_iff.mpr ⟨‖P‖, Eventually.of_forall fun x => ?_⟩
       exact ContinuousLinearMap.opNorm_comp_le _ _
     have hB : (fun x => P.comp (fderiv ℝ (fderiv ℝ R) x)) =O[𝓝 0]
-        fun x => ‖x‖^4 := hP.trans hD2
+        fun x => ‖x‖^4 := by
+      obtain ⟨c,hc⟩ := isBigO_iff.mp hD2
+      refine isBigO_iff.mpr ⟨‖P‖ * c, ?_⟩
+      filter_upwards [hc] with x hx
+      calc
+        ‖P.comp (fderiv ℝ (fderiv ℝ R) x)‖ ≤ ‖P‖ * ‖fderiv ℝ (fderiv ℝ R) x‖ :=
+          ContinuousLinearMap.opNorm_comp_le _ _
+        _ ≤ ‖P‖ * (c * ‖(‖x‖^4 : ℝ)‖) := mul_le_mul_of_nonneg_left hx (norm_nonneg _)
+        _ = (‖P‖ * c) * ‖(‖x‖^4 : ℝ)‖ := by ring
     exact hB.congr' hComp.symm EventuallyEq.rfl
 
 
@@ -574,7 +582,7 @@ theorem c1_weighted_scaled_field_bounds {X : C1Phase → C1Phase}
       t⁻¹ * ‖B t (X (A t y))‖ ≤ t⁻¹ * (‖B t‖ * ‖X (A t y)‖) :=
         mul_le_mul_of_nonneg_left ((B t).le_opNorm _) htn
       _ ≤ t⁻¹ * ((t^2)⁻¹ * (C*t^5)) := by gcongr
-      _ = C*t^2 := by field_simp [ne_of_gt ht]; ring
+      _ = C*t^2 := by field_simp [ne_of_gt ht] <;> ring
   · rw [norm_smul, Real.norm_of_nonneg htn]
     have hinner : ‖(fderiv ℝ X (A t y)).comp (A t)‖ ≤ ‖fderiv ℝ X (A t y)‖ * ‖A t‖ :=
       ContinuousLinearMap.opNorm_comp_le _ _
@@ -584,6 +592,6 @@ theorem c1_weighted_scaled_field_bounds {X : C1Phase → C1Phase}
         mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) htn
       _ ≤ t⁻¹ * (‖B t‖ * (‖fderiv ℝ X (A t y)‖ * ‖A t‖)) := by gcongr
       _ ≤ t⁻¹ * ((t^2)⁻¹ * ((D*t^4)*t)) := by gcongr
-      _ = D*t^2 := by field_simp [ne_of_gt ht]; ring
+      _ = D*t^2 := by field_simp [ne_of_gt ht] <;> ring
 
 end KiteDynamics

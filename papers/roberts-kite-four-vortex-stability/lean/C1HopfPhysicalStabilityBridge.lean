@@ -86,10 +86,12 @@ theorem c1_scalar_order_sqrt_scale_bound {f : C1Phase → ℝ}
       (Real.sqrt h)^6 = ((Real.sqrt h)^2)^3 := by ring
       _ = h^3 := by rw [Real.sq_sqrt hh.le]
   have hnorm6 : ‖Real.sqrt h • y‖^6 ≤ h^3 * (M + 1)^6 := by
+    have hy' : ‖y‖ ≤ M + 1 := by linarith
     rw [norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg h)]
     calc
       (Real.sqrt h * ‖y‖)^6 ≤ (Real.sqrt h * (M + 1))^6 := by
         gcongr
+        exact hy'
       _ = (Real.sqrt h)^6 * (M + 1)^6 := by rw [mul_pow]
       _ = h^3 * (M + 1)^6 := by rw [hsix]
   calc
@@ -145,18 +147,12 @@ theorem c1_hopf_physical_normal_form_scaled_remainder :
 
 
 /-- An order-(n+1) analytic scalar remainder has an order-(n+1)
-radial derivative x ↦ Df(x)[x]. The unshifted derivative series makes
-the diagonal coefficients explicit: its degree-(j+1) term is
-(j+1) times the degree-(j+1) diagonal coefficient of f. -/
+radial derivative x ↦ Df(x)[x]. The derivative power series is unshifted
+to a scalar power series, and its first n+1 diagonal coefficients vanish. -/
 theorem c1_analytic_radial_fderiv_order {f : C1Phase → ℝ}
     (hf : AnalyticAt ℝ f 0) {n : ℕ} (hord : C1ScalarOrder f (n+1)) :
     C1ScalarOrder (fun x => fderiv ℝ f x x) (n+1) := by
   obtain ⟨p,hp⟩ := hf
-  obtain ⟨r,hr⟩ := hp
-  have hq : HasFPowerSeriesAt (fderiv ℝ f) p.derivSeries 0 := ⟨r,hr.fderiv⟩
-  have hq' : HasFPowerSeriesAt (fun x : C1Phase => fderiv ℝ f x x)
-      (p.derivSeries.unshift 0) 0 := by
-    simpa using hq.unshift (z := 0)
   have ht (j : ℕ) : C1ScalarOrder (fun x => f x-p.partialSum j x) j := by
     simpa only [zero_add] using hp.isBigO_sub_partialSum_pow j
   have hterm (j : ℕ) (hj : j < n+1) : ∀ x, p j (fun _ => x) = 0 := by
@@ -175,6 +171,9 @@ theorem c1_analytic_radial_fderiv_order {f : C1Phase → ℝ}
       have hsmall : C1ScalarOrder (fun x => p j (fun _ => x)) (j+1) :=
         hh.congr' (Eventually.of_forall fun x => by dsimp; ring) EventuallyEq.rfl
       exact hsmall.continuousMultilinearMap_apply_eq_zero
+  obtain ⟨r,hr⟩ := hp
+  have hq : HasFPowerSeriesAt (fun x : C1Phase => fderiv ℝ f x x)
+      (p.derivSeries.unshift 0) 0 := ⟨r, hr.fderiv.unshift⟩
   have hpartial : (p.derivSeries.unshift 0).partialSum (n+1) = 0 := by
     ext x
     change (∑ j ∈ Finset.range (n+1), (p.derivSeries.unshift 0) j (fun _ => x)) = 0
@@ -189,10 +188,11 @@ theorem c1_analytic_radial_fderiv_order {f : C1Phase → ℝ}
         omega
       simp only [FormalMultilinearSeries.unshift, Nat.succ_eq_add_one,
         continuousMultilinearCurryRightEquiv_symm_apply']
+      change p.derivSeries j (fun _ => x) x = 0
       rw [p.derivSeries_apply_diag]
       simp [hterm (j+1) (by omega) x]
   have horder : C1ScalarOrder (fun x => fderiv ℝ f x x) (n+1) := by
-    simpa [hpartial] using hq'.isBigO_sub_partialSum_pow (n+1)
+    simpa [hpartial] using hq.isBigO_sub_partialSum_pow (n+1)
   exact horder
 
 /-- The actual C1 kite normal form has a sixth-order radial derivative
@@ -216,15 +216,15 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
             C1ScalarOrder
               (fun x => fderiv ℝ
                 (fun z => c1SectionEnergy (kiteCirculation k l) k l (Θ (L z)) -
-                  (c + c1HopfNormalQuadratic (Real.sqrt (c1ReducedTrace k l) / Real.sqrt 2) z +
+                  (c + c1HopfNormalQuadratic (Real.sqrt s) z +
                     eval z (c1HopfStandardQuartic false a b d))) x x) 6 := by
   obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
     c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
   let m := kiteCirculation k l
-  let ω := Real.sqrt (c1ReducedTrace k l) / Real.sqrt 2
+  let s := c1ReducedTrace k l / 2
   let R : C1Phase → ℝ := fun x =>
     c1SectionEnergy m k l (Θ (L x)) -
-      (c + c1HopfNormalQuadratic ω x +
+      (c + c1HopfNormalQuadratic (Real.sqrt s) x +
         eval x (c1HopfStandardQuartic false a b d))
   have hz : CollisionFree (kite k l) := kite_collisionFree ((c1_rotation_nonzero hk hl).1.ne')
   have hLanalytic : AnalyticAt ℝ (fun x : C1Phase => L x) 0 :=
@@ -238,28 +238,22 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
     exact c1_section_energy_analytic_at_kite hz
   have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
     hbase.comp hΘL
-  let Q2 : C1Poly :=
-    C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
-      C ω * (X 0 * X 3 - X 1 * X 2)
-  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
-      fun x => eval x Q2 := by
-    funext x
-    simp [Q2, c1HopfNormalQuadratic]
-    ring
-  have hQ2 : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
-    rw [hQ2eq]
-    exact c1_eval_analytic Q2 0
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic (Real.sqrt s) x) 0 := by
+    fun_prop
+  have hP : AnalyticAt ℝ
+      (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    c1_eval_analytic _ 0
   have hN : AnalyticAt ℝ
-      (fun x => c + c1HopfNormalQuadratic ω x +
+      (fun x => c + c1HopfNormalQuadratic (Real.sqrt s) x +
         eval x (c1HopfStandardQuartic false a b d)) 0 :=
-    analyticAt_const.add (hQ2.add (c1_eval_analytic _ 0))
+    (analyticAt_const.add hQ).add hP
   have hRanalytic : AnalyticAt ℝ R 0 := by
-    simpa only [R] using hE.sub hN
+    simpa [R] using hE.sub hN
   have hR : C1ScalarOrder R 6 := by
-    simpa only [R,m,ω] using hrem
+    simpa [R,m,s] using hrem
   have hD := c1_analytic_radial_fderiv_order hRanalytic hR
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
-  simpa only [R,m,ω] using hD
+  simpa [R,m,s] using hD
 
 /-- The radial derivative of the scaled physical remainder is uniformly
 O(h^3) on every fixed bounded set of rescaled states. -/

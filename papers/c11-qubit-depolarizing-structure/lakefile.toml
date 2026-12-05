@@ -1,0 +1,6 @@
+name = "C11Depolarizing"
+version = "1.0.0"
+defaultTargets = ["C11_Qubit_Depolarizing_Capacity"]
+
+[[lean_lib]]
+name = "C11_Qubit_Depolarizing_Capacity"

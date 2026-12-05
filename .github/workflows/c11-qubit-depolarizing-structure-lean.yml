@@ -1,0 +1,80 @@
+name: C11 Qubit Depolarizing Structure — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/c11-qubit-depolarizing-structure/**'
+      - '.github/workflows/c11-qubit-depolarizing-structure-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/c11-qubit-depolarizing-structure/**'
+      - '.github/workflows/c11-qubit-depolarizing-structure-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build, audit, and run Python checks
+        working-directory: papers/c11-qubit-depolarizing-structure
+        run: |
+          set -euo pipefail
+          lean --version
+          lake clean
+          lake build
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          names = ["pauli_twirl_identity","depol_eq_bloch_shrink","depol_trace","depolInt_comp","depol_comp_lambda","depol_comp_trace_scale","bloch_purity_contraction","choi_trace_conservation","choi_cp_iff","bloch_lambda_nonneg_iff","pt_trace_conservation","pt_ppt_iff_eb_threshold","antidegradable_cloning_iff","buzek_hillery_exact_point","rep_parity_diff_zero_flips","rep_parity_balanced_of_pos_flips","rep_sum_zero_flips","rep_syndrome_binomial","rep_total_prob_conservation","cert_c11_threshold_ladder_2026","cert_c11_choi_pt_critical_points","cert_c11_rep_code_n3_parity"]
+          for name in names:
+              pattern = r"'C11Depolarizing\." + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+              matches = re.findall(pattern, text)
+              assert len(matches) == 1, (name, text)
+              used = {x.strip() for x in matches[0].split(",") if x.strip()}
+              assert used <= allowed, (name, used)
+          PY
+          python3 verify_C11_depolarizing.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c11-qubit-depolarizing-lean-audit
+          path: papers/c11-qubit-depolarizing-structure/lean-axioms.txt
+          if-no-files-found: warn
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package paper-only source
+        run: |
+          set -euo pipefail
+          cd papers/c11-qubit-depolarizing-structure
+          zip -q -r c11-qubit-depolarizing-structure-source.zip README.md PRIORITY.md SCOPE_REVIEW.md Manuscript.md C11_Qubit_Depolarizing_Capacity.lean verify_C11_depolarizing.py lakefile.toml lean-toolchain Audit.lean
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=c11-qubit-depolarizing-structure-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" \
+            papers/c11-qubit-depolarizing-structure/c11-qubit-depolarizing-structure-source.zip \
+            papers/c11-qubit-depolarizing-structure/Manuscript.md \
+            papers/c11-qubit-depolarizing-structure/C11_Qubit_Depolarizing_Capacity.lean \
+            papers/c11-qubit-depolarizing-structure/verify_C11_depolarizing.py \
+            --target "$GITHUB_SHA" \
+            --title "C11 Qubit Depolarizing Structure v1.0.0" \
+            --notes-file papers/c11-qubit-depolarizing-structure/README.md
+          gh release view "$tag" --json url,isDraft,assets

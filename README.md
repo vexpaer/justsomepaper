@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**118 research paper directories · 26 independent formalizations · 144 indexed projects**
+**119 research paper directories · 26 independent formalizations · 145 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 82 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 13 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 14 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -166,11 +166,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (15)
+### Quantum information and mathematical physics (16)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
 | [O13 — Entanglement-depth speed frontier for complete quantum battery charging](papers/o13-battery-entanglement-depth/) | First publicly checkable self-contained proof and Lean 4 formalization of official O13 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/o13-battery-entanglement-depth-v1.0.0) | [![O13](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/o13-battery-entanglement-depth-lean.yml?branch=main&label=O13)](https://github.com/vexpaer/justsomepaper/actions/workflows/o13-battery-entanglement-depth-lean.yml) | 🐈 **P** |
+| [C11 — Qubit depolarizing-channel algebra and repetition-code parity](papers/c11-qubit-depolarizing-structure/) | Provisional exact all-n Pauli weight/parity identities and scalar threshold arithmetic. The official C11 capacity and exact q* remain open; Lean does not construct a Choi matrix or prove channel antidegradability. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/c11-qubit-depolarizing-structure-v1.0.0) | [![C11](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/c11-qubit-depolarizing-structure-lean.yml?branch=main&label=C11)](https://github.com/vexpaer/justsomepaper/actions/workflows/c11-qubit-depolarizing-structure-lean.yml) | 🥚 Pending |
 | [A37 — Geometric Carleman convergence in the Siegel domain](papers/a37-carleman-siegel-convergence/) | Claimed complete proof of general coupled Siegel convergence, with a dimension-free geometric bound and logarithmic truncation order | [v2.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/a37-carleman-siegel-convergence-v2.0.0) | [![A37](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a37-carleman-siegel-convergence-lean.yml?branch=main&label=A37)](https://github.com/vexpaer/justsomepaper/actions/workflows/a37-carleman-siegel-convergence-lean.yml) | 🦦 **E** |
 | [F19 — Phase-invariant Wigner–Husimi inequality](papers/f19/) | Sharp inequality for arbitrary countable phase-invariant single-mode mixtures; general F19 remains open | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/f19-v1.0.0) | [![F19](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/f19-lean.yml?branch=main&label=F19)](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml) | 🐈 **P** |
 | [E17 — Convergence of rescaled antisymmetric-state distillable entanglement](papers/e17-antisymmetric-convergence/) | Provisional proof that $d E_D(\rho_{\mathrm{as}}^{(d)})$ converges; E17 exact finite-d rates and limit value remain open (Improved only) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/e17-antisymmetric-convergence-v1.0.0) | [![E17](https://img.shields.io/badge/Scoped%20Lean%20CI-passed-brightgreen?label=E17)](https://github.com/vexpaer/justsomepaper/actions/workflows/e17-antisymmetric-convergence-lean.yml) | 🐈 **P** |

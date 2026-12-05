@@ -1,0 +1,24 @@
+import C11_Qubit_Depolarizing_Capacity
+
+#print axioms C11Depolarizing.pauli_twirl_identity
+#print axioms C11Depolarizing.depol_eq_bloch_shrink
+#print axioms C11Depolarizing.depol_trace
+#print axioms C11Depolarizing.depolInt_comp
+#print axioms C11Depolarizing.depol_comp_lambda
+#print axioms C11Depolarizing.depol_comp_trace_scale
+#print axioms C11Depolarizing.bloch_purity_contraction
+#print axioms C11Depolarizing.choi_trace_conservation
+#print axioms C11Depolarizing.choi_cp_iff
+#print axioms C11Depolarizing.bloch_lambda_nonneg_iff
+#print axioms C11Depolarizing.pt_trace_conservation
+#print axioms C11Depolarizing.pt_ppt_iff_eb_threshold
+#print axioms C11Depolarizing.antidegradable_cloning_iff
+#print axioms C11Depolarizing.buzek_hillery_exact_point
+#print axioms C11Depolarizing.rep_parity_diff_zero_flips
+#print axioms C11Depolarizing.rep_parity_balanced_of_pos_flips
+#print axioms C11Depolarizing.rep_sum_zero_flips
+#print axioms C11Depolarizing.rep_syndrome_binomial
+#print axioms C11Depolarizing.rep_total_prob_conservation
+#print axioms C11Depolarizing.cert_c11_threshold_ladder_2026
+#print axioms C11Depolarizing.cert_c11_choi_pt_critical_points
+#print axioms C11Depolarizing.cert_c11_rep_code_n3_parity

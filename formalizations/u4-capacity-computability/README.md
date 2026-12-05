@@ -3,7 +3,9 @@
 **Repository classification:** Lean-only formalization  
 **Mathematical priority:** ❌ Not first  
 **Lean priority:** 🟡 Provisional, restricted to this integrated abstract package  
-**Official problem:** [Open Quantum Problems U4](https://openquantumproblems.com/p/U4) — remains open
+**Official problem:** [Open Quantum Problems U4](https://openquantumproblems.com/p/U4) — remains open  
+**CI:** [Lean build, axiom audit and Python verification passed](https://github.com/vexpaer/justsomepaper/actions/runs/47553932106)  
+**Release:** [u4-capacity-computability-v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/u4-capacity-computability-v1.0.0)
 
 ## Scope
 

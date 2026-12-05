@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "132 projects have provisional six-component scores; 21 remain Pending in ratings.json. This registry covers 153 entries, matching the top-level README's 153 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem. A19 is a T-grade provisional Lean-only formalization of Mahadev's prior Hadamard-decoding algebra; it does not solve official A19. U4 is a Pending Lean-only formalization of generic sequence and arithmetic lemmas; official U4 remains open. MacKeigan crown project is provisionally rated P (60/100) for the maximal-case result only; arbitrary G × K₂ remains open.",
+  "assessment_note": "132 projects have provisional six-component scores; 21 remain Pending in ratings.json. This registry covers 153 entries, matching the top-level README's 153 indexed projects; no independent proof/priority certification and no quotas. Howard and MO338730 remain Pending; LMR scored only on supported algebraic scope. ERH estimates depend on review of analytic arguments and external prerequisites. A10 is a T-grade provisional Lean-only formalization, not a solution to the official problem. A27 is a T-grade provisional Lean-only structural formalization; its mathematical claims are prior standard results and official A27 remains open. B22 is a T-grade provisional Lean-only formalization of the fixed-point N-qubit Floquet algebra; its mathematics is prior and official B22 remains open. A321941's original integrality/parity proof is credited to prior ProveIt work; the P assessment applies only to the new companion-series theorem. A19 is a T-grade provisional Lean-only formalization of Mahadev's prior Hadamard-decoding algebra; it does not solve official A19. U4 is a Pending Lean-only formalization of generic sequence and arithmetic lemmas; official U4 remains open. MacKeigan crown project is provisionally rated P (60/100) for the maximal-case result only; arbitrary G × K₂ remains open. U4's Lean build, axiom audit and Python verification passed in CI run 47553932106; release u4-capacity-computability-v1.0.0 was published.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -3957,7 +3957,7 @@
       "preliminary_total": null,
       "dimensions": null,
       "basis": "Pending: narrow Lean-only formalization of generic superadditivity, bracket arithmetic, delayed-sequence obstruction, additive collapse and promise-gap separation. No mathematical novelty is claimed; official U4 remains open. Lean priority is provisional only for this exact integrated package.",
-      "review_note": "Complete the six-dimension O.W.L. assessment after the first repository CI replay and independent Lean-priority review. Preserve the scope boundary: no quantum-channel object, Choi-matrix input, coherent-information model, approximation algorithm, or proof of computability/uncomputability is formalized.",
+      "review_note": "Complete the six-dimension O.W.L. assessment after the first repository CI replay and independent Lean-priority review. Preserve the scope boundary: no quantum-channel object, Choi-matrix input, coherent-information model, approximation algorithm, or proof of computability/uncomputability is formalized. CI run 47553932106 passed the Lean build, axiom audit and Python verifier; v1.0.0 release published.",
       "scope_review_date": "2026-12-06",
       "evidence": [
         "https://openquantumproblems.com/p/U4",
@@ -3967,9 +3967,12 @@
         "https://github.com/search?q=no_uniform_blocklength_detector&type=code",
         "https://github.com/search?q=delayedSeq&type=code",
         "https://github.com/search?q=effective_modulus_bracket&type=code",
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/u4-capacity-computability"
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/u4-capacity-computability",
+        "https://github.com/vexpaer/justsomepaper/actions/runs/47553932106",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/u4-capacity-computability-v1.0.0"
       ],
-      "assessment_date": "2026-12-06"
+      "assessment_date": "2026-12-06",
+      "assessment_scope": "Pending six-dimension O.W.L. assessment. Scope and priority evidence reviewed on 2026-12-06; the supplied Lean file contains only generic sequence/arithmetic statements, not a channel model or U4 computability proof. CI run 47553932106 passed Lean build, axiom audit and Python verification."
     }
   }
 }

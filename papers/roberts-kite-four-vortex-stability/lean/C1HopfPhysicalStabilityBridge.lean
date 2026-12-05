@@ -76,7 +76,7 @@ theorem c1_scalar_order_sqrt_scale_bound {f : C1Phase → ℝ}
       Real.sqrt h * ‖y‖ ≤ Real.sqrt h * (M + 1) :=
         mul_le_mul_of_nonneg_left (by linarith) (Real.sqrt_nonneg h)
       _ < r := hscale
-  have hraw := hbound (Real.sqrt h • y) (by simpa using hnorm)
+  have hraw := hbound (by simpa using hnorm)
   have hraw' : ‖f (Real.sqrt h • y)‖ ≤ C * ‖Real.sqrt h • y‖^6 := by
     simpa using hraw
   have hsix : (Real.sqrt h)^6 = h^3 := by

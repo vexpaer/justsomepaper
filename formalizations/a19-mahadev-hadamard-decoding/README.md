@@ -2,6 +2,8 @@
 
 **Classification:** Lean-only formalization. Mathematical priority: ❌ not first. Lean priority: 🟡 provisional first public formalization. The official Open Quantum Problem A19 remains open.
 
+**Release:** [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/a19-mahadev-hadamard-decoding-v1.0.0) · **CI:** [passed](https://github.com/vexpaer/justsomepaper/actions/runs/47465838485)
+
 ## Scope
 
 This project formalizes an arbitrary-width algebraic package associated with the TCF state-commitment and Hadamard-measurement part of Mahadev's classical-verification protocol:

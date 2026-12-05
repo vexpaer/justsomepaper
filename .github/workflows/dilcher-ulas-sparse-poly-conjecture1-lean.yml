@@ -1,0 +1,48 @@
+name: Dilcher-Ulas sparse polynomial Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/dilcher-ulas-sparse-poly-conjecture1/**'
+      - '.github/workflows/dilcher-ulas-sparse-poly-conjecture1-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract Lean package
+        working-directory: papers/dilcher-ulas-sparse-poly-conjecture1
+        run: unzip -q original.zip
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/dilcher-ulas-sparse-poly-conjecture1/dilcher_ulas_sparse_poly
+        run: |
+          set -euo pipefail
+          lake build
+          cat > Audit.lean <<'EOF'
+          import SparsePolyDiv
+          #print axioms SparsePolyDiv.dilcher_ulas_conjecture_1_explicit_ap
+          #print axioms SparsePolyDiv.dilcher_ulas_conjecture_1
+          EOF
+          lake env lean Audit.lean | tee audit.log
+          grep -F 'SparsePolyDiv.dilcher_ulas_conjecture_1' audit.log
+          if grep -E 'sorryAx|nativeDecide|Lean.ofReduceBool' audit.log; then exit 1; fi
+      - name: Publish release after verified build
+        working-directory: papers/dilcher-ulas-sparse-poly-conjecture1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=dilcher-ulas-sparse-poly-conjecture1-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Dilcher-Ulas Conjecture 1 v1.0.0' --notes 'Provisional first complete proof and Lean formalization; explicit arithmetic progression. Lean CI verified.' manuscript.pdf manuscript.tex original.zip verify.py
+          fi

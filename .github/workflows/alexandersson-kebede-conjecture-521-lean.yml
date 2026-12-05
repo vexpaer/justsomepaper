@@ -1,0 +1,41 @@
+name: Alexandersson–Kebede Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/alexandersson-kebede-conjecture-521/**'
+      - '.github/workflows/alexandersson-kebede-conjecture-521-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original package
+        run: |
+          cd papers/alexandersson-kebede-conjecture-521
+          unzip -q alexandersson_conjecture_521.zip -d "${RUNNER_TEMP}/alexandersson"
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: ${{ runner.temp }}/alexandersson/alexandersson_conjecture_521
+        run: |
+          lake build
+          printf '%s\n' 'import Alexandersson' '#print axioms Alexandersson.conjecture_521_disproof' '#print axioms Alexandersson.conjecture_521_minimal_counterexample_8_3' '#print axioms Alexandersson.conjecture_521_sharpness_below_2k' '#print axioms Alexandersson.single_cycle_support_A124302' > Audit.lean
+          lake env lean Audit.lean | tee audit.log
+          if grep -Eq 'sorryAx|\baxiom\b.*sorry' audit.log; then exit 1; fi
+          python3 verify.py
+      - name: Publish v1.0.0 after successful verification
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag='alexandersson-kebede-conjecture-521-v1.0.0'
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" 'papers/alexandersson-kebede-conjecture-521/alexandersson_conjecture_521.zip' --target "$GITHUB_SHA" --title "$tag" --notes 'Scoped arbitrary-k strengthening and single-cycle support characterization; original conjecture refutation credited to MathDB 2611.00054v1. See project PRIORITY.md. Lean CI passed.'
+          fi

@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Alexandersson–Kebede cycle-restricted signed sums and A124302](papers/alexandersson-kebede-conjecture-521/PRIORITY.md): first refutation and finite Lean counterexample are prior work (MathDB, 2026-11-07); arbitrary-k strengthening, support characterization and general Lean scope are provisional.
+
 - [Unbounded Roman domination gaps in generalized Blanuša snarks](papers/luiz-vieira-blanusa-roman-gap/PRIORITY.md): original conjecture disproof is prior work; strengthened mathematical result and corresponding Lean priority are provisional.
 
 - [Exact outer-connected domination gaps for cactus graphs and their middle graphs](papers/kazemnejad-middle-domination-unbounded-gap/PRIORITY.md): original conjecture disproof is prior work; strengthened mathematical result and corresponding Lean priority are provisional.

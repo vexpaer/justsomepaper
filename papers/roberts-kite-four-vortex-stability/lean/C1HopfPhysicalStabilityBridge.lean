@@ -39,7 +39,7 @@ theorem c1_hopf_physical_normal_form_quartic_twist :
     Real.sqrt_pos.2 hs
   obtain ⟨lo,mid,hi,hlo,hmid,hhi,ε,hε,htwist⟩ :=
     c1_hopf_actual_quartic_return_twist hpos hω b d 1
-  refine ⟨k,l,hk,hl,hwin,hF,hs,a,b,d,hpos,lo,mid,hi,hlo,hmid,hhi,ε,hε,?_⟩
+  refine ⟨k,l,hk,hl,hwin,hF,a,b,d,hpos,lo,mid,hi,hlo,hmid,hhi,ε,hε,?_⟩
   exact htwist
 
 /-- An order-six energy remainder becomes uniformly order-three after the
@@ -74,7 +74,7 @@ theorem c1_scalar_order_sqrt_scale_bound {f : C1Phase → ℝ}
     rw [norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg h)]
     calc
       Real.sqrt h * ‖y‖ ≤ Real.sqrt h * (M + 1) :=
-        mul_le_mul_of_nonneg_left (by linarith) (Real.sqrt_nonneg h)
+        mul_le_mul_of_nonneg_left (le_trans hy (by linarith : M ≤ M + 1)) (Real.sqrt_nonneg h)
       _ < r := hscale
   have hraw := hbound (by simpa using hnorm)
   have hraw' : ‖f (Real.sqrt h • y)‖ ≤ C * ‖Real.sqrt h • y‖^6 := by

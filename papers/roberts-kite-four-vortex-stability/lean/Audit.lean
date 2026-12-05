@@ -624,3 +624,5 @@ import C1Global
 #print axioms KiteDynamics.c1_weighted_dilation_norm
 #print axioms KiteDynamics.c1_weighted_inverse_norm
 #print axioms KiteDynamics.c1_weighted_remainder_bounds
+#print axioms KiteDynamics.c1_weighted_remainder_hasFDerivAt
+#print axioms KiteDynamics.c1_weighted_remainder_actual_C1_bounds

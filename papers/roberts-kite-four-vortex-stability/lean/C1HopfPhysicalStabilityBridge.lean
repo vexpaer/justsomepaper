@@ -629,6 +629,7 @@ theorem c1_weighted_inverse_norm (t : ℝ) (ht : 0 < t) (ht1 : t < 1) :
     ‖c1WeightedDilation t⁻¹‖ ≤ (t^2)⁻¹ := by
   have hp : 0 < t⁻¹ := inv_pos.mpr ht
   have h1 : 1 ≤ t⁻¹ := by
+    rw [← one_div]
     apply (le_div_iff₀ ht).2
     simpa using ht1.le
   have he : (t⁻¹)^2 = (t^2)⁻¹ := by rw [inv_pow]
@@ -664,5 +665,60 @@ theorem c1_weighted_remainder_bounds {R : C1Phase → ℝ}
   exact c1_weighted_scaled_field_bounds hX hDX c1WeightedDilation
     (fun t => c1WeightedDilation t⁻¹) c1_weighted_dilation_norm
     c1_weighted_inverse_norm hM
+
+
+/-- The displayed scaled Jacobian is the actual Fréchet derivative,
+wherever the unscaled Hamiltonian field is differentiable. -/
+theorem c1_weighted_remainder_hasFDerivAt (R : C1Phase → ℝ) (t : ℝ)
+    (y : C1Phase)
+    (h : DifferentiableAt ℝ (c1CanonicalHamiltonianField R)
+      (c1WeightedDilation t y)) :
+    HasFDerivAt (c1WeightedRemainderField R t)
+      (t⁻¹ • (c1WeightedDilation t⁻¹).comp
+        ((fderiv ℝ (c1CanonicalHamiltonianField R) (c1WeightedDilation t y)).comp
+          (c1WeightedDilation t))) y := by
+  have h₁ := h.hasFDerivAt.comp y (c1WeightedDilation t).hasFDerivAt
+  have h₂ := (c1WeightedDilation t⁻¹).hasFDerivAt.comp y h₁
+  simpa [c1WeightedRemainderField, Function.comp_def] using h₂.const_smul t⁻¹
+
+/-- Uniform bounds on the actual derivative of the scaled remainder,
+rather than on a candidate linearization. -/
+theorem c1_weighted_remainder_actual_C1_bounds {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C D δ : ℝ, 0 < C ∧ 0 < D ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖c1WeightedRemainderField R t y‖ ≤ C*t^2 ∧
+        ‖fderiv ℝ (c1WeightedRemainderField R t) y‖ ≤ D*t^2 := by
+  obtain ⟨C,D,r,hC,hD,hr,hbd⟩ := c1_weighted_remainder_bounds hA hR hM
+  obtain ⟨s,hs,hnear⟩ := Metric.eventually_nhds_iff.mp hA.fderiv.eventually_analyticAt
+  have hm : 0 < M+1 := by linarith
+  refine ⟨C,D,min r (min 1 (s/(M+1))),hC,hD,
+    lt_min hr (lt_min zero_lt_one (div_pos hs hm)),?_⟩
+  intro t ht htδ y hy
+  have htr := htδ.trans_le (min_le_left _ _)
+  have ht' := htδ.trans_le (min_le_right _ _)
+  have ht1 := ht'.trans_le (min_le_left _ _)
+  have hts := ht'.trans_le (min_le_right _ _)
+  have hn : ‖c1WeightedDilation t y‖ < s := by
+    calc
+      ‖c1WeightedDilation t y‖ ≤ ‖c1WeightedDilation t‖ * ‖y‖ :=
+        (c1WeightedDilation t).le_opNorm y
+      _ ≤ t * (M+1) := mul_le_mul (c1_weighted_dilation_norm t ht ht1)
+        (hy.trans (by linarith)) (norm_nonneg _) ht.le
+      _ < s := (lt_div_iff₀ hm).mp hts
+  have ha : AnalyticAt ℝ (fderiv ℝ R) (c1WeightedDilation t y) :=
+    hnear (by simpa using hn)
+  have he : c1CanonicalHamiltonianField R =
+      c1CanonicalDifferentialToField ∘ fderiv ℝ R := by
+    funext x
+    exact (c1_canonical_differential_to_field_apply R x).symm
+  have hd : DifferentiableAt ℝ (c1CanonicalHamiltonianField R)
+      (c1WeightedDilation t y) := by
+    rw [he]
+    exact c1CanonicalDifferentialToField.differentiableAt.comp _
+      ha.differentiableAt
+  rw [(c1_weighted_remainder_hasFDerivAt R t y hd).fderiv]
+  exact hbd t ht htr y hy
 
 end KiteDynamics

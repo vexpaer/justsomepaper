@@ -1,3 +1,5 @@
+import C1HomogeneousMidpoint
+import C1HopfAnalyticQuintic
 import C1HopfFiniteHomological
 import C1HopfPhysicalTwist
 import C1HopfRadialTravel
@@ -587,3 +589,15 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_real_mean_on_homogeneous
 #print axioms KiteDynamics.c1_hopf_real_finite_homological
 #print axioms KiteDynamics.c1_hopf_quintic_homological
+#print axioms KiteDynamics.c1_homogeneous_field_scale
+#print axioms KiteDynamics.c1_homogeneous_field_zero
+#print axioms KiteDynamics.c1_homogeneous_field_fderiv_zero
+#print axioms KiteDynamics.c1_homogeneous_midpoint_endpoint_local_inverse
+#print axioms KiteDynamics.c1_homogeneous_midpoint_analytic_symplectic
+#print axioms KiteDynamics.c1_homogeneous_midpoint_jet_order
+#print axioms KiteDynamics.c1_multilinear_diagonal_polynomial
+#print axioms KiteDynamics.c1_analytic_leading_homogeneous
+#print axioms KiteDynamics.c1_homogeneous_generator_field_order
+#print axioms KiteDynamics.c1_homogeneous_midpoint_polynomial_energy
+#print axioms KiteDynamics.c1_analytic_quintic_replace
+#print axioms KiteDynamics.c1_hopf_physical_analytic_quintic_normal_form

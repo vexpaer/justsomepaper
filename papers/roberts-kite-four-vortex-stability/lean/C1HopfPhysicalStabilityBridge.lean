@@ -256,10 +256,10 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
   have hRanalytic : AnalyticAt ℝ R 0 := by
     simpa only [R] using hE.sub hN
   have hR : C1ScalarOrder R 6 := by
-    simpa only [R,m] using hrem
+    simpa only [R,m,ω] using hrem
   have hD := c1_analytic_radial_fderiv_order hRanalytic hR
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
-  simpa only [R,m] using hD
+  simpa only [R,m,ω] using hD
 
 /-- The radial derivative of the scaled physical remainder is uniformly
 O(h^3) on every fixed bounded set of rescaled states. -/

@@ -1,0 +1,60 @@
+name: Ferrari Lucas discriminator
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ferrari-lucas-discriminator/**'
+      - '.github/workflows/ferrari-lucas-discriminator-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/ferrari-lucas-discriminator/**'
+      - '.github/workflows/ferrari-lucas-discriminator-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract and verify
+        run: |
+          unzip -q 'papers/ferrari-lucas-discriminator/ferrari_lucas_discriminator_lean4.zip' -d /tmp/ferrari
+          cd /tmp/ferrari/ferrari_lucas_discriminator
+          lake clean
+          lake build
+          if grep -RInE '\b(sorry|admit|axiom|native_decide)\b' --include='*.lean' LucasDiscriminator LucasDiscriminator.lean; then exit 1; fi
+      - name: Prepare release assets
+        run: |
+          mkdir -p build
+          cp /tmp/ferrari/ferrari_lucas_discriminator/{manuscript.pdf,manuscript.tex,verify.py} build/
+          cp 'papers/ferrari-lucas-discriminator/ferrari_lucas_discriminator_lean4.zip' 'papers/ferrari-lucas-discriminator/RELEASE_NOTES.md' build/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferrari-release
+          path: build/
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ferrari-release
+          path: build/
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG=ferrari-lucas-discriminator-v1.0.0
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Ferrari Lucas discriminator v1.0.0" --notes-file build/RELEASE_NOTES.md build/manuscript.pdf build/manuscript.tex build/verify.py build/ferrari_lucas_discriminator_lean4.zip
+          fi

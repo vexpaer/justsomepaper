@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Ferrari Lucas discriminator conjecture (2021)](papers/ferrari-lucas-discriminator/PRIORITY.md): mathematical priority 🟡 provisional first complete converse and two-level rigidity; Lean priority 🟡 provisional first end-to-end formalization. Ferrari's sufficiency is prior.
+
 - [Lucchini — generalized generating graphs, Questions 4.3 and 5.1](papers/lucchini-generating-graph/PRIORITY.md): mathematical priority 🟡 provisional first complete affirmative resolutions; Lean priority 🟡 provisional first end-to-end formalization. The 2026 source explicitly leaves both questions open.
 
 - [MO 320418 — coproduct/product kernel](papers/mo320418-kernel-relation-module/PRIORITY.md): mathematical priority 🟡 provisional first proof; Lean priority 🟡 provisional partial formalization. The checked MathOverflow page has no answers and targeted literature/code searches found no equivalent explicit resolution. The Lean bundle does not instantiate the actual RAAG relation-module resolution; see the scope audit.

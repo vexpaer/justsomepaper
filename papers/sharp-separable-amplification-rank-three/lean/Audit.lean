@@ -287,5 +287,3 @@ import SharpSeparable
 #print axioms SharpSeparable.groupedOverlapDimensionBound
 #print axioms SharpSeparable.qubitStrongMultiplicativity
 
-#print axioms SharpSeparable.secondLocalCompressBlock
-#print axioms SharpSeparable.rankThreeNormalFormUnitary

@@ -219,3 +219,7 @@ import SharpSeparable
 
 #print axioms SharpSeparable.projectionPartitionPermute
 #print axioms SharpSeparable.saturatedOperatorPartialIsometries
+
+#print axioms SharpSeparable.supportedCompression
+#print axioms SharpSeparable.deficitGramBlocks
+#print axioms SharpSeparable.saturatedOperatorCoherence

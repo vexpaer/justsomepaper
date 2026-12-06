@@ -3723,6 +3723,112 @@ theorem saturatedOperatorPartialIsometries (a : Fin 3 → ℝ) (b : n → ℝ)
   exact ⟨hEjZ,hZEi,hZ1,hZ2,hZC⟩
 
 
+
+/-- A block supported on the indicated two projection summands is
+annihilated by all other projection compressions. -/
+theorem supportedCompression (E : Fin 3 → Matrix n n ℂ)
+    (ho : ∀ i j, i≠j → E i*E j=0)
+    (Z : Matrix n n ℂ) (i j k l : Fin 3)
+    (h1 : E j*Z=Z) (h2 : Z*E i=Z) :
+    E l*Z*E k=if k=i ∧ l=j then Z else 0 := by
+  by_cases hl : l=j
+  · subst l
+    rw [h1]
+    by_cases hk : k=i
+    · subst k; simp [h2]
+    · rw [if_neg (fun h => hk h.1)]
+      calc
+        _=(Z*E i)*E k := by rw [h2]
+        _=0 := by rw [Matrix.mul_assoc,ho i k (Ne.symm hk),Matrix.mul_zero]
+  · rw [if_neg (fun h => hl h.2)]
+    have hz : E l*Z=0 := by
+      calc
+        _=E l*(E j*Z) := by rw [h1]
+        _=0 := by rw [← Matrix.mul_assoc,ho l j hl,Matrix.zero_mul]
+    rw [hz,Matrix.zero_mul]
+
+set_option maxHeartbeats 3000000 in
+/-- The product-positive deficit gives a PSD Gram matrix on the
+orthogonal projection summands. Its compressed entries recover all
+deficit blocks, including the off-diagonal signs. -/
+theorem deficitGramBlocks (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hD : productPositive (1-J))
+    (E : Fin 3 → Matrix n n ℂ)
+    (hE : ∀ i, (E i).IsHermitian)
+    (hi : ∀ i, E i*E i=E i)
+    (ho : ∀ i j, i≠j → E i*E j=0)
+    (hdiag : ∀ i, operatorBlock (1-J) i i=E i)
+    (hsup : ∀ i j, i≠j →
+      E j*operatorBlock J i j=operatorBlock J i j ∧
+      operatorBlock J i j*E i=operatorBlock J i j) :
+    ∃ A : Fin 3 → Matrix n n ℂ,
+      (∀ i, (A i)ᴴ*A i=E i) ∧
+      (∀ i j, i≠j → (A j)ᴴ*A i= -operatorBlock J i j) := by
+  let D := (1-J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+  let M := firstCompression D (fun _=>1)
+  have hM : M.PosSemidef := productPositiveCompression D hD _
+  have hMsum : M=∑ i, ∑ j, operatorBlock D i j := by
+    ext k l
+    simp only [M,firstCompression,star_one,one_mul,mul_one,Matrix.sum_apply,operatorBlock]
+  have hOff (i j : Fin 3) (hij : i≠j) : operatorBlock D i j= -operatorBlock J i j := by
+    dsimp [D]
+    rw [operatorBlock_sub,← referenceOne (m := Fin 3) (n := n),referenceOffDiagonal _ _ _ hij,zero_sub]
+  have hsupD (i j : Fin 3) :
+      E j*operatorBlock D i j=operatorBlock D i j ∧
+      operatorBlock D i j*E i=operatorBlock D i j := by
+    by_cases h : i=j
+    · subst j; rw [hdiag]; exact ⟨hi i,hi i⟩
+    · rw [hOff i j h,Matrix.mul_neg,Matrix.neg_mul,(hsup i j h).1,(hsup i j h).2]
+      exact ⟨rfl,rfl⟩
+  have hentry (i j : Fin 3) : E j*M*E i=operatorBlock D i j := by
+    rw [hMsum]
+    simp only [Finset.mul_sum,Finset.sum_mul]
+    simp_rw [supportedCompression E ho _ _ _ i j (hsupD _ _).1 (hsupD _ _).2]
+    rw [Finset.sum_eq_single i]
+    · simp only [true_and]
+      rw [Finset.sum_eq_single j]
+      · simp
+      · intro k hk hkj; simp [hkj,Ne.symm hkj]
+      · simp
+    · intro k hk hki; simp [hki,Ne.symm hki]
+    · simp
+  obtain ⟨C,hC⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hM.nonneg
+  change M=Cᴴ*C at hC
+  let A := fun i => C*E i
+  have hA (i j : Fin 3) : (A j)ᴴ*A i=operatorBlock D i j := by
+    dsimp [A]
+    rw [Matrix.conjTranspose_mul,(hE j).eq]
+    calc
+      _=E j*(Cᴴ*C)*E i := by noncomm_ring
+      _=E j*M*E i := by rw [← hC]
+      _=_ := hentry i j
+  exact ⟨A,fun i => (hA i i).trans (hdiag i),fun i j h => (hA i j).trans (hOff i j h)⟩
+
+set_option maxHeartbeats 4000000 in
+theorem saturatedOperatorCoherence (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0<b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J))
+    (he : tracePair (firstFiltered a (secondFiltered (secondDiagonal b) J))
+      (firstFiltered a (secondFiltered (secondDiagonal b) J))=4/3) :
+    ∀ i j k, i≠j → i≠k → j≠k →
+      operatorBlock J i k= -operatorBlock J j k*operatorBlock J i j := by
+  let E := fun i : Fin 3 => 1-operatorBlock J i i
+  obtain ⟨_,_,hE,hs,hi,ho,hcom⟩ := saturatedOperatorProjections a b ha hb han hbn J hJ hD he
+  have hZ := saturatedOperatorPartialIsometries a b ha hb han hbn J hJ hD he
+  have hdiag (i : Fin 3) : operatorBlock (1-J) i i=E i := by
+    rw [operatorBlock_sub,← referenceOne (m := Fin 3) (n := n),referenceDiagonal]
+  obtain ⟨A,hA,hAB⟩ := deficitGramBlocks J hD E hE hi ho hdiag
+    (fun i j hij => ⟨(hZ i j hij).1,(hZ i j hij).2.1⟩)
+  intro i j k hij hik hjk
+  exact gramPartialIsometryCoherence (A i) (A j) (A k) (E i) (E j) (E k)
+    (hE i) (hE j) (hE k) (hA i) (hA j) (hA k)
+    (operatorBlock J i j) (operatorBlock J j k) (operatorBlock J i k)
+    (hAB i j hij) (hAB j k hjk) (hAB i k hik)
+    (hZ i j hij).2.2.1 (hZ i j hij).1
+
+
 end ProjectionAlgebra
 
 

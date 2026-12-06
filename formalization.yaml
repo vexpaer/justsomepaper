@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: 'Isbell duality of monoid actions: three scoped theorems'
+  description: Monoid recovery, torsionlessness and S2 algebras
+  authors:
+  - Vexpaer
+  responsible_maintainers:
+  - Vexpaer
+  license: MIT
+classification:
+  arxiv:
+  - math.CT
+  msc2020:
+  - 20M30
+sources:
+- title: MathOverflow 469031
+  id: https://mathoverflow.net/questions/469031/isbell-duality-for-monoids-and-groups
+  relationship: background
+- title: Pinned original project files
+  id: https://github.com/vexpaer/justsomepaper/blob/60217d822417890716af3157eebc660673f6370c/formalizations/mo469031-isbell-duality-monoids/MO469031_Lean_Source.zip
+  relationship: adapts
+  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
+    a comparison wrapper.
+- title: Avery–Leinster, Isbell conjugacy for groups
+  id: https://arxiv.org/abs/2102.08290
+  relationship: background
+- title: Normak, The Structure of Morita Dual Monoids
+  id: https://geodesic.mathdoc.fr/item/SF_1992__45_3_135183/
+  relationship: background
+status:
+  scope: Selected recovery invariants, self-dual examples and torsionlessness criteria, and the two-element
+    monoid S2 classification. Not a complete solution of the general MO question. Credits Steinberg’s
+    prior idempotent ideal result, Avery–Leinster and Normak.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
+      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+  spend_usd: not tracked
+review:
+  status: self-assessed
+  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
+    the proof-side declarations. No official registry verification or submission.
+alignment:
+  namespace: MO469031
+  statements:
+  - source: Original pinned Lean declaration MO469031.mo_469031_pillar1_monoid_recovery
+    lean: MO469031.mo_469031_pillar1_monoid_recovery
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration MO469031.mo_469031_pillar2_selfDual_and_torsionless
+    lean: MO469031.mo_469031_pillar2_selfDual_and_torsionless
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration MO469031.mo_469031_pillar3_S2_complete_classification
+    lean: MO469031.mo_469031_pillar3_S2_complete_classification
+    module: Solution
+    status: proved
+repository:
+  role: substantive-development

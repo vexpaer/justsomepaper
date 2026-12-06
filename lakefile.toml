@@ -1,0 +1,10 @@
+name = "MO469031Comparator"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+[[lean_lib]]
+name = "MO469031"
+globs = ["MO469031.+"]
+[[lean_lib]]
+name = "Challenge"
+[[lean_lib]]
+name = "Solution"

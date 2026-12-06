@@ -2,7 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "E27NonlocalMagic.G_mat_eighth_root_subadd"
+    "MO469031.mo_469031_pillar1_monoid_recovery",
+    "MO469031.mo_469031_pillar2_selfDual_and_torsionless",
+    "MO469031.mo_469031_pillar3_S2_complete_classification"
   ],
   "permitted_axioms": [
     "propext",

@@ -655,10 +655,10 @@ theorem firstCompression_pair (J : Matrix (m × n) (m × n) ℂ)
   classical
   ext k l
   have hs (u v : m) (r t : ℂ) :
-      (∑ x, ∑ y, star ((Pi.single u r) x) * J (x,k) (y,l) * (Pi.single v t) y) =
+      (∑ x, ∑ y, star ((Pi.single u r : m → ℂ) x) * J (x,k) (y,l) * (Pi.single v t : m → ℂ) y) =
         star r * J (u,k) (v,l) * t := by
     calc
-      _ = ∑ x, star ((Pi.single u r) x) * J (x,k) (v,l) * t := by
+      _ = ∑ x, star ((Pi.single u r : m → ℂ) x) * J (x,k) (v,l) * t := by
         apply Finset.sum_congr rfl
         intro x hx
         rw [Finset.sum_eq_single v]
@@ -703,9 +703,8 @@ theorem productPositivePhaseTests (J : Matrix (m × n) (m × n) ℂ)
     rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
     convert h using 1
     ext k l
-    simp only [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
-      smul_eq_mul, RCLike.real_smul_eq_coe_mul (K := ℂ), star_one, star_neg,
-      Complex.star_def, Complex.conj_ofReal, mul_one, one_mul, neg_mul, mul_neg]
+    simp [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ)]
     push_cast
     field_simp [hsC] <;> ring
   · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (-1:ℂ))).smul
@@ -713,9 +712,8 @@ theorem productPositivePhaseTests (J : Matrix (m × n) (m × n) ℂ)
     rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
     convert h using 1
     ext k l
-    simp only [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
-      smul_eq_mul, RCLike.real_smul_eq_coe_mul (K := ℂ), star_one, star_neg,
-      Complex.star_def, Complex.conj_ofReal, mul_one, one_mul, neg_mul, mul_neg]
+    simp [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ)]
     push_cast
     field_simp [hsC] <;> ring
   · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (-Complex.I:ℂ))).smul

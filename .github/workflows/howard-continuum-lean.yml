@@ -1,0 +1,25 @@
+name: Howard continuum Lean (development)
+on:
+  push:
+    paths:
+      - 'papers/howard-taylor-goldstein/continuum/**'
+      - '.github/workflows/howard-continuum-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/howard-taylor-goldstein/continuum/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  continuum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/howard-taylor-goldstein/continuum
+      - name: Reject proof placeholders
+        working-directory: papers/howard-taylor-goldstein/continuum
+        run: |
+          if grep -En '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' HowardContinuum.lean; then exit 1; fi
+          lake env lean HowardContinuum.lean

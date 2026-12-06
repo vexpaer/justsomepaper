@@ -1,9 +1,8 @@
-name = "ZombiePendantComparator"
-version = "0.1.0"
+name = "MO514527Comparator"
 defaultTargets = ["Challenge", "Solution"]
 [[lean_lib]]
-name = "ZombiePendant"
-globs = ["ZombiePendant.+"]
+name = "MO514527"
+globs = ["MO514527.+"]
 [[lean_lib]]
 name = "Challenge"
 [[lean_lib]]

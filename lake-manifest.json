@@ -1,6 +1,8 @@
-{"version": "1.3.0",
- "packagesDir": ".lake/packages",
- "packages": [],
- "name": "ZombiePendantComparator",
- "lakeDir": ".lake",
- "fixedToolchain": false}
+{
+  "version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages": [],
+  "name": "MO514527Comparator",
+  "lakeDir": ".lake",
+  "fixedToolchain": false
+}

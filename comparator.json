@@ -2,13 +2,22 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "MO514527.mo514527_complete_resolution"
   ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "MO514527.polyAt",
+    "MO514527.polySum",
+    "MO514527.IsNoShift",
+    "MO514527.sumFin",
+    "MO514527.phiDim",
+    "MO514527.f2Dot",
+    "MO514527.IntNoShiftCat",
+    "MO514527.witnessA",
+    "MO514527.witnessB"
   ]
 }

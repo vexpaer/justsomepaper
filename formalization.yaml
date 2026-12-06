@@ -1,41 +1,38 @@
 version: v0.4
 project:
-  name: Deterministic zombie number can decrease when attaching a leaf
-  description: For finite connected graphs, a single pendant attachment cannot increase the deterministic
-    zombie number and preserves one-zombie winnability. An explicit finite example falls from three to
-    two; no global minimality or first-disproof claim.
+  name: A no-shift graded Boolean-matrix example related to MathOverflow 514527
+  description: The concrete no-shift degreewise Boolean-matrix category has a zero
+    object and lacks the specified binary product and dual coproduct. The bundled
+    theorem also includes three arithmetic obstructions. No categorical Int equivalence
+    or general classification is claimed.
   authors:
-  - Vexpaer
+  - Ximing Wang
   responsible_maintainers:
-  - Vexpaer
+  - Ximing Wang
   license: MIT
 classification:
   arxiv:
-  - math.CO
+  - math.CT
   msc2020:
-  - 05C57
+  - 18A30
 sources:
-- title: A note on deterministic zombies
-  id: https://arxiv.org/abs/2008.03587v3
-  authors:
-  - Valentin Bartier
-  - Laurine Bénéteau
-  - Marthe Bonamy
-  - Hoang La
-  - Jonathan Narboni
-  relationship: background
-- title: Pinned original Lean implementation
-  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip
+- title: Pinned substantive Lean development
+  id: https://github.com/vexpaer/justsomepaper/blob/16b27397e312a5ffdee28630a3272f3cad6948a5/papers/mo514527-int-construction-biproducts/source-package.zip
   relationship: adapts
-  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
-    a comparison wrapper.
-- title: Prior cactus counterexample, verification summary
-  id: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md
+  type: formalization
+  note: Original Git blob 1c36bfad29449138c813b269aad9f157035aae87. The submitted
+    repository snapshot includes approved Lean proof text, not the original archive
+    or manuscript.
+- title: 'MathOverflow 514527: Products and coproducts for the Joyal–Verity–Street
+    Int construction'
+  id: https://mathoverflow.net/questions/514527/products-coproducts-biproducts-in-categories-formed-by-the-int-construction-of-j
   relationship: background
+  type: web post
 status:
-  scope: For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie
-    number and preserves one-zombie winnability. An explicit finite example falls from three to two; no
-    global minimality or first-disproof claim.
+  scope: The concrete no-shift degreewise Boolean-matrix category has a zero object
+    and lacks the specified binary product and dual coproduct. The bundled theorem
+    also includes three arithmetic obstructions. No categorical Int equivalence or
+    general classification is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -46,28 +43,25 @@ automation:
   methods:
   - method: agent
     models: []
-    framework: OpenAI assistant
-    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
-      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+    framework: AI-assisted Lean development and OpenAI assistant packaging
+    tool_setup: Lean 4.36.0, independent Lake builds, separate Challenge and Solution
+      imports, exact target and model comparison and transitive axiom checking.
   spend_usd: not tracked
+  notes: Ximing Wang maintains and approved MIT licensing of this isolated Lean snapshot;
+    AI assistance was used.
+fidelity:
+  divergences: The concrete no-shift degreewise Boolean-matrix category has a zero
+    object and lacks the specified binary product and dual coproduct. The bundled
+    theorem also includes three arithmetic obstructions. No categorical Int equivalence
+    or general classification is claimed.
 review:
   status: self-assessed
-  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
-    the proof-side declarations. No official registry verification or submission.
+  notes: Local statement alignment and axiom audit; no Palomar preflight, registration,
+    independent review or cited-author endorsement.
 alignment:
-  namespace: ZombiePendant
+  namespace: MO514527
   statements:
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_addPendant
+  - source: Original scoped Lean declaration MO514527.mo514527_complete_resolution
+    lean: MO514527.mo514527_complete_resolution
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant
-    module: Solution
-    status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved
-    module: Solution
-    status: proved
-repository:
-  role: substantive-development

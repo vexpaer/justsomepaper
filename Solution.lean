@@ -1,33 +1,25 @@
 module
-public import ZombiePendant.Counterexample
+public import MO514527.Basic
+public import MO514527.IntConstruction
+public import MO514527.NoShiftCounterexample
 
-public section
+@[expose] public section
 
-namespace ZombiePendant
+namespace MO514527
 
-namespace FinGraph
+theorem mo514527_complete_resolution :
+    (¬ ∃ (zp zm : Nat), ∀ (ap am : Nat), (zp + am) ^ (ap + zm) = 1) ∧
+    (¬ ∃ (zp zm : Nat), ∀ (ap am : Nat), (zp + am + 1) ^ (ap + zm) = 1) ∧
+    (¬ ∃ (zp zm : Nat), ∀ (ap am : Nat), 2 ^ ((ap + zm) * (zp + am)) = 1) ∧
+    IsZero IntNoShiftCat zeroNoShiftObj ∧
+    (¬ ∃ (P : IntNoShiftObj), Nonempty (IsBinaryProduct IntNoShiftCat witnessA witnessB P)) ∧
+    (¬ ∃ (S : IntNoShiftObj),
+      Nonempty (IsBinaryCoproduct IntNoShiftCat (witnessA.2, witnessA.1) (witnessB.2, witnessB.1) S)) :=
+  ⟨non_absorbing_finset_no_terminal,
+   non_absorbing_pfn_no_terminal,
+   non_absorbing_rel_no_terminal,
+   intNoShift_has_zero,
+   noShift_int_no_binary_product,
+   noShift_int_no_binary_coproduct⟩
 
-variable {n : Nat}
-
-theorem zombiesWin_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) (k : Nat)
-    (hW : G.ZombiesWin k) : (G.addPendant v).ZombiesWin k := proved_zombiesWin_addPendant G hC v k hW
-
-theorem zombiesWin_one_iff_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) :
-    (G.addPendant v).ZombiesWin 1 ↔ G.ZombiesWin 1 := proved_zombiesWin_one_iff_addPendant G hC v
-
-end FinGraph
-
-namespace Counterexample
-
-open FinGraph
-
-theorem bartier_et_al_question_4_1_disproved :
-    ∃ (n : Nat) (G : FinGraph n) (v : Fin n),
-      G.Connected ∧
-      (¬ G.ZombiesWin 2 ∧ G.ZombiesWin 3) ∧
-      (¬ (G.addPendant v).ZombiesWin 1 ∧ (G.addPendant v).ZombiesWin 2) :=
-  ⟨10, G10, anchor2, connected_G10, ⟨z10_gt_two, z10_le_three⟩, ⟨z11_gt_one, z11_le_two⟩⟩
-
-end Counterexample
-
-end ZombiePendant
+end MO514527

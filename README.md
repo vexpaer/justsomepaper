@@ -1,8 +1,15 @@
-# Palomar submission snapshots: O13 and E27
+# Deterministic zombie number can decrease when attaching a leaf
 
-This source-only snapshot contains two independent Lean packages. The original Lean source included here is released under the [MIT License](LICENSE). Mathlib and other dependencies retain their own licenses. This snapshot does not change the licenses of the original papers, external archives, or third-party material.
+For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie number and preserves one-zombie winnability. An explicit finite example falls from three to two; no global minimality or first-disproof claim.
 
-- [O13 global charging speed bound](o13/): the global entanglement-depth bound for the specified finite-dimensional Hermitian charging dynamics. Its historical mathematical sources are listed in the project metadata.
-- [E27 eighth-root subadditivity](e27/): the unconditional Hermitian-matrix inequality only, not a solution of the full E27 conjecture.
+## Source and license
 
-Both Challenge and Solution targets build independently under Lean 4.36.0 with pinned Mathlib. No Palomar registration is claimed.
+Original formalization by Vexpaer with AI assistance. [Pinned original Lean development](https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip). Mathematical sources and prior results are credited in `formalization.yaml`. The MIT license covers only the original Lean development as reorganized here and this snapshot’s accompanying material. Source papers, original archives, and other code or projects are not included or relicensed.
+
+## Targets
+
+- `ZombiePendant.FinGraph.zombiesWin_addPendant`
+- `ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant`
+- `ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved`
+
+Lean 4.36.0; no external Lean dependencies. Run `lake build` to rebuild; the holes in the independent Challenge are intentional, and its matching Solution contains the proofs. The snapshot was checked locally, not by Palomar.

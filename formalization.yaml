@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Deterministic zombie number can decrease when attaching a leaf
+  description: For finite connected graphs, a single pendant attachment cannot increase the deterministic
+    zombie number and preserves one-zombie winnability. An explicit finite example falls from three to
+    two; no global minimality or first-disproof claim.
+  authors:
+  - Vexpaer
+  responsible_maintainers:
+  - Vexpaer
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C57
+sources:
+- title: A note on deterministic zombies
+  id: https://arxiv.org/abs/2008.03587v3
+  authors:
+  - Valentin Bartier
+  - Laurine Bénéteau
+  - Marthe Bonamy
+  - Hoang La
+  - Jonathan Narboni
+  relationship: background
+- title: Pinned original Lean implementation
+  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip
+  relationship: adapts
+  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
+    a comparison wrapper.
+- title: Prior cactus counterexample, verification summary
+  id: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md
+  relationship: background
+status:
+  scope: For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie
+    number and preserves one-zombie winnability. An explicit finite example falls from three to two; no
+    global minimality or first-disproof claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
+      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+  spend_usd: not tracked
+review:
+  status: self-assessed
+  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
+    the proof-side declarations. No official registry verification or submission.
+alignment:
+  namespace: ZombiePendant
+  statements:
+  - source: Matching selected theorem in original Lean project.
+    lean: ZombiePendant.FinGraph.zombiesWin_addPendant
+    module: Solution
+    status: proved
+  - source: Matching selected theorem in original Lean project.
+    lean: ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant
+    module: Solution
+    status: proved
+  - source: Matching selected theorem in original Lean project.
+    lean: ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved
+    module: Solution
+    status: proved
+repository:
+  role: substantive-development

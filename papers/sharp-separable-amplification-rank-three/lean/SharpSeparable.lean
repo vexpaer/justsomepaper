@@ -4506,9 +4506,8 @@ theorem flatTesterPaired (r : ℕ) (hr : 0<r) :
   ext ⟨⟨i,j⟩,⟨k,l⟩⟩
   by_cases hik : i=k <;> by_cases hjl : j=l
   all_goals simp [groupedTester,flatTester,Matrix.diagonal_apply,pairedVector,hik,hjl,Prod.mk.injEq]
-  rw [← Complex.ofReal_mul]
-  congr 1
-  rw [← pow_two,div_pow,Real.sq_sqrt hp.le,one_pow]
+  have hs : (Real.sqrt (r:ℝ):ℂ)^2=(r:ℂ) := by exact_mod_cast Real.sq_sqrt hp.le
+  rw [← pow_two,← inv_pow,hs]
 
 theorem identitySeparableOverlap {m n : Type*} [Fintype m] [DecidableEq m]
     [Fintype n] [DecidableEq n] [Nonempty m] [Nonempty n] :
@@ -4528,8 +4527,7 @@ theorem flatIdentityAttains (r : ℕ) (hr : 0<r) :
       (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) p q*
       (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) p q) =
       ((r:ℂ)*(r:ℂ))*(((1/(r:ℝ):ℝ):ℂ)*((1/(r:ℝ):ℝ):ℂ)) := by
-    simp [Matrix.one_apply,Fintype.card_prod]
-    ring
+    simp [Matrix.one_apply,Fintype.card_prod] <;> ring
   rw [hh]
   have hn : (r:ℂ)≠0 := by exact_mod_cast (Nat.ne_of_gt hr)
   have he : ((r:ℂ)*(r:ℂ))*(((1/(r:ℝ):ℝ):ℂ)*((1/(r:ℝ):ℝ):ℂ))=1 := by
@@ -4576,16 +4574,18 @@ theorem qutritGroupedAttains :
       (wernerHolevoTranspose (n:=Fin 3)))
   have he : (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3,
     ((1/(3:ℝ):ℝ):ℂ)*((1/(3:ℝ):ℝ):ℂ)*J p q*J p q)=Matrix.trace (J*J)/9 := by
-    simp only [Matrix.trace,Matrix.diag_apply,Matrix.mul_apply]
-    rw [div_eq_mul_inv,Finset.sum_mul]
-    apply Finset.sum_congr rfl
-    intro p hp
-    rw [Finset.sum_mul]
-    apply Finset.sum_congr rfl
-    intro q hq
-    rw [hsym q p]
-    norm_num
-    <;> ring
+    calc
+      _=∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3, (J p q*J q p)/9 := by
+        apply Finset.sum_congr rfl
+        intro p hp
+        apply Finset.sum_congr rfl
+        intro q hq
+        rw [hsym q p]
+        norm_num <;> ring
+      _=_ := by
+        change (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3, (J p q*J q p)/9) =
+          (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3, J p q*J q p)/9
+        simp only [Finset.sum_div]
   change (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3,
     ((1/(3:ℝ):ℝ):ℂ)*((1/(3:ℝ):ℝ):ℂ)*J p q*J p q).re=_
   rw [he]

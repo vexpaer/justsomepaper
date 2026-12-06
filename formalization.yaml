@@ -1,0 +1,67 @@
+version: v0.4
+project:
+  name: Proper even and odd factors in finite pseudographs
+  description: Exact criteria including loops and parallel edges
+  authors:
+  - Vexpaer
+  responsible_maintainers:
+  - Vexpaer
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C70
+sources:
+- title: Július Czap, Problems 5.1–5.2
+  id: https://doi.org/10.47443/dml.2026.153
+  relationship: background
+- title: Pinned original project files
+  id: https://github.com/vexpaer/justsomepaper/blob/60217d822417890716af3157eebc660673f6370c/formalizations/czap-pseudograph-proper-factors/czap_pseudograph_factors_lean4.zip
+  relationship: adapts
+  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
+    a comparison wrapper.
+- title: László Lovász, Subgraphs with prescribed valencies
+  id: Studia Sci. Math. Hungar. 5 (1970), 165–177
+  authors:
+  - László Lovász
+  relationship: formalizes
+status:
+  scope: Full Lovász parity-factor iff and exact proper even and odd factor characterizations for finite
+    pseudographs. Both are classical specializations of the Lovász parity-factor theorem; no original
+    mathematical proof or new simple-graph Tutte theorem claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
+      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+  spend_usd: not tracked
+review:
+  status: self-assessed
+  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
+    the proof-side declarations. No official registry verification or submission.
+alignment:
+  namespace: Pseudograph
+  statements:
+  - source: Original pinned Lean declaration Pseudograph.czap_problem_5_1_iff
+    lean: Pseudograph.czap_problem_5_1_iff
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration Pseudograph.czap_problem_5_2_iff
+    lean: Pseudograph.czap_problem_5_2_iff
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration Pseudograph.lovasz_parity_factor_iff
+    lean: Pseudograph.lovasz_parity_factor_iff
+    module: Solution
+    status: proved
+repository:
+  role: substantive-development

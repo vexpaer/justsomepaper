@@ -2,7 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "E27NonlocalMagic.G_mat_eighth_root_subadd"
+    "Pseudograph.czap_problem_5_1_iff",
+    "Pseudograph.czap_problem_5_2_iff",
+    "Pseudograph.lovasz_parity_factor_iff"
   ],
   "permitted_axioms": [
     "propext",

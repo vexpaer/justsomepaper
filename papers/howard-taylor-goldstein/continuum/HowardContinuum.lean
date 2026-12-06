@@ -89,7 +89,9 @@ theorem continuous_growth_bound {μ : Measure ℝ}
     integral_mono hvm (hm.const_mul C) (fun x => mul_le_mul_of_nonneg_right (hV x) (hm0 x))
   rw [integral_const_mul] at hle
   have hmul : k^2*(∫ x, m x ∂μ) ≤ C*(∫ x, m x ∂μ) := by linarith
-  exact (mul_le_mul_right hpos).mp hmul
+  by_contra hn
+  have hstrict : C < k^2 := lt_of_not_ge hn
+  exact (not_lt_of_ge hmul) (mul_lt_mul_of_pos_right hstrict hpos)
 
 /-- Integral localization from a pointwise inside/outside potential bound. -/
 theorem continuous_localization {μ : Measure ℝ} (S : Set ℝ)

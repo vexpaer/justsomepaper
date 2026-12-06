@@ -628,6 +628,139 @@ theorem physical_energy_identity (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → 
   · exact he
   · exact hp
 
+/-! ## Real monotone-flux exclusion: finite interval core -/
+
+/-- Sector coercivity and the product estimate force a pointwise positive
+lower bound after any positive constant rescaling. -/
+theorem flux_pointwise_lower (c lam m e f df : ℝ)
+    (hc : 0 < c) (hl : 0 < lam) (hm : 0 ≤ m) (he : 0 ≤ e)
+    (hf : 0 < f) (hd : c*e ≤ df) (hprod : f^2 ≤ e*m) :
+    min 1 c ≤ lam*m+lam⁻¹*(df/f^2) := by
+  have hdf : 0 ≤ df := (mul_nonneg hc.le he).trans hd
+  have hf2 : 0 < f^2 := by positivity
+  have h1 : c*f^2 ≤ m*df := by
+    calc
+      c*f^2 ≤ c*(e*m) := mul_le_mul_of_nonneg_left hprod hc.le
+      _ = m*(c*e) := by ring
+      _ ≤ m*df := mul_le_mul_of_nonneg_left hd hm
+  have h2 : c ≤ m*(df/f^2) := by
+    rw [← mul_div_assoc]
+    exact (le_div_iff₀ hf2).2 h1
+  have hv : 0 ≤ lam⁻¹*(df/f^2) := by positivity
+  have hu : 0 ≤ lam*m := mul_nonneg hl.le hm
+  have hp : c ≤ (lam*m)*(lam⁻¹*(df/f^2)) := by
+    calc
+      c ≤ m*(df/f^2) := h2
+      _ = (lam*m)*(lam⁻¹*(df/f^2)) := by
+        field_simp [ne_of_gt hl]
+  by_cases h : 1 ≤ lam*m
+  · have hm1 : min 1 c ≤ 1 := min_le_left _ _
+    linarith
+  · have hm1 : min 1 c ≤ c := min_le_right _ _
+    have h3 := mul_le_mul_of_nonneg_right (le_of_not_ge h) hv
+    linarith
+
+/-- An ordinary finite interval estimate, using the derivative of the
+negative reciprocal of a strictly positive flux. -/
+theorem finite_flux_bound (R lam f0 c : ℝ) (F dF m e : ℝ → ℝ)
+    (hR : 0 < R) (hl : 0 < lam) (hf0 : 0 < f0) (hc : 0 < c)
+    (hF : ContinuousOn F (Icc R (2*R)))
+    (hdF : ContinuousOn dF (Icc R (2*R)))
+    (hm : ContinuousOn m (Icc R (2*R)))
+    (hder : ∀ s ∈ Ioo R (2*R), HasDerivAt F (dF s) s)
+    (hpos : ∀ s ∈ Icc R (2*R), f0 ≤ F s)
+    (hm0 : ∀ s ∈ Icc R (2*R), 0 ≤ m s)
+    (he0 : ∀ s ∈ Icc R (2*R), 0 ≤ e s)
+    (hcoer : ∀ s ∈ Icc R (2*R), c*e s ≤ dF s)
+    (hprod : ∀ s ∈ Icc R (2*R), F s^2 ≤ e s*m s) :
+    min 1 c * R ≤ lam*(∫ s in R..(2*R), m s)+lam⁻¹*f0⁻¹ := by
+  have hab : R ≤ 2*R := by linarith
+  let H := fun s => -(F s)⁻¹
+  let D := fun s => dF s/(F s)^2
+  have hn : ∀ s ∈ Icc R (2*R), F s ≠ 0 :=
+    fun s hs => ne_of_gt (hf0.trans_le (hpos s hs))
+  have hH : ContinuousOn H (Icc R (2*R)) := (hF.inv₀ hn).neg
+  have hD : ContinuousOn D (Icc R (2*R)) :=
+    hdF.div (hF.pow 2) (fun s hs => pow_ne_zero _ (hn s hs))
+  have hdH : ∀ s ∈ Ioo R (2*R), HasDerivAt H (D s) s := by
+    intro s hs
+    have hh := ((hder s hs).inv (hn s (Ioo_subset_Icc_self hs))).neg
+    change HasDerivAt (fun x => -(F x)⁻¹) (dF s/(F s)^2) s
+    simpa only [neg_div, neg_neg] using hh
+  have hiD : IntervalIntegrable D volume R (2*R) :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hab ▸ hD)
+  have him : IntervalIntegrable m volume R (2*R) :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hab ▸ hm)
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab hH hdH hiD
+  have hDR : (∫ s in R..(2*R), D s) ≤ f0⁻¹ := by
+    rw [hFTC]
+    have ha := hpos R ⟨le_rfl,hab⟩
+    have hb := hpos (2*R) ⟨hab,le_rfl⟩
+    have h1 : (F R)⁻¹ ≤ f0⁻¹ := (inv_le_inv₀ (hf0.trans_le ha) hf0).2 ha
+    have h2 : 0 ≤ (F (2*R))⁻¹ := inv_nonneg.mpr (hf0.le.trans hb)
+    dsimp [H]
+    linarith
+  have hsum : IntervalIntegrable (fun s => lam*m s+lam⁻¹*D s) volume R (2*R) :=
+    (him.const_mul lam).add (hiD.const_mul lam⁻¹)
+  have hle := intervalIntegral.integral_mono_on hab
+    (intervalIntegrable_const (c := min 1 c)) hsum
+    (fun s hs => flux_pointwise_lower c lam (m s) (e s) (F s) (dF s)
+      hc hl (hm0 s hs) (he0 s hs) (hf0.trans_le (hpos s hs)) (hcoer s hs) (hprod s hs))
+  rw [intervalIntegral.integral_const, intervalIntegral.integral_add
+    (him.const_mul lam) (hiD.const_mul lam⁻¹),
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hle
+  have h4 := mul_le_mul_of_nonneg_left hDR (inv_nonneg.mpr hl.le)
+  simp only [smul_eq_mul] at hle
+  nlinarith
+
+/-- No positive flux on a right tail of linearly bounded dyadic mass.
+The hypotheses express actual continuous derivatives and finite interval
+integrals, not a postulated limiting exclusion theorem. -/
+theorem no_positive_flux_tail (R0 B f0 c : ℝ) (F dF m e : ℝ → ℝ)
+    (hR0 : 0 < R0) (hB : 0 ≤ B) (hf0 : 0 < f0) (hc : 0 < c)
+    (hF : ContinuousOn F (Ici R0))
+    (hdF : ContinuousOn dF (Ici R0))
+    (hm : ContinuousOn m (Ici R0))
+    (hder : ∀ s > R0, HasDerivAt F (dF s) s)
+    (hpos : ∀ s ≥ R0, f0 ≤ F s)
+    (hm0 : ∀ s ≥ R0, 0 ≤ m s)
+    (he0 : ∀ s ≥ R0, 0 ≤ e s)
+    (hcoer : ∀ s ≥ R0, c*e s ≤ dF s)
+    (hprod : ∀ s ≥ R0, F s^2 ≤ e s*m s)
+    (hmass : ∀ R ≥ R0, (∫ s in R..(2*R), m s) ≤ B*R) : False := by
+  let d := min 1 c
+  have hd : 0 < d := lt_min zero_lt_one hc
+  let lam := d/(2*(B+1))
+  have hden : 0 < 2*(B+1) := by linarith
+  have hl : 0 < lam := div_pos hd hden
+  have hsmall : lam*B ≤ d/2 := by
+    dsimp [lam]
+    rw [div_mul_eq_mul_div]
+    apply (div_le_iff₀ hden).2
+    linarith [show d/2*(2*(B+1)) = d*B+d by ring]
+  let R := max R0 (2*(lam⁻¹*f0⁻¹)/d)+1
+  have hRge : R0 ≤ R := by dsimp [R]; linarith [le_max_left R0 (2*(lam⁻¹*f0⁻¹)/d)]
+  have hR : 0 < R := hR0.trans_le hRge
+  have hRbig : 2*(lam⁻¹*f0⁻¹)/d < R := by
+    dsimp [R]
+    linarith [le_max_right R0 (2*(lam⁻¹*f0⁻¹)/d)]
+  have hRbig' := (div_lt_iff₀ hd).1 hRbig
+  have hs : Icc R (2*R) ⊆ Ici R0 := fun s hs => hRge.trans hs.1
+  have hbound := finite_flux_bound R lam f0 c F dF m e hR hl hf0 hc
+    (hF.mono hs) (hdF.mono hs) (hm.mono hs)
+    (fun s hs' => hder s (hRge.trans_lt hs'.1))
+    (fun s hs' => hpos s (hs hs')) (fun s hs' => hm0 s (hs hs'))
+    (fun s hs' => he0 s (hs hs')) (fun s hs' => hcoer s (hs hs'))
+    (fun s hs' => hprod s (hs hs'))
+  have hm' := mul_le_mul_of_nonneg_left (hmass R hRge) hl.le
+  have hsmall' := mul_le_mul_of_nonneg_right hsmall hR.le
+  change d*R ≤ _ at hbound
+  nlinarith
+
+#print axioms flux_pointwise_lower
+#print axioms finite_flux_bound
+#print axioms no_positive_flux_tail
+
 #print axioms physical_energy_identity
 
 #print axioms physical_flux_interior

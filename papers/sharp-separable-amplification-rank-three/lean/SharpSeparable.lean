@@ -4213,7 +4213,6 @@ theorem productExpectationScale (J : Matrix (m × n) (m × n) ℂ)
       Complex.star_def,Complex.conj_ofReal,Finset.mul_sum,Complex.ofReal_mul,Complex.ofReal_pow]
     apply Finset.sum_congr rfl
     intro i hi
-    simp only [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
     ring
@@ -4228,11 +4227,12 @@ theorem productIdentityExpectation (x : m → ℂ) (y : n → ℂ) :
       ((vectorNormSq x*vectorNormSq y:ℝ):ℂ) := by
     simp only [dotProduct,productVector,Pi.star_apply,star_mul,Fintype.sum_prod_type,
       vectorNormSq,Complex.ofReal_mul,Complex.ofReal_sum,Finset.sum_mul,Finset.mul_sum]
+    rw [Finset.sum_comm (s := (Finset.univ : Finset n)) (t := (Finset.univ : Finset m))]
     apply Finset.sum_congr rfl
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
-    rw [← Complex.conj_mul_self,← Complex.conj_mul_self]
+    simp only [Complex.star_def,← Complex.conj_mul_self]
     ring
   rw [he,Complex.ofReal_re]
 
@@ -4241,7 +4241,7 @@ theorem overlapDeficitExpectation (J : Matrix (m × n) (m × n) ℂ) (h : ℝ)
     productExpectation (h • (1 : Matrix (m × n) (m × n) ℂ)-J) x y =
       h*vectorNormSq x*vectorNormSq y-productExpectation J x y := by
   unfold productExpectation
-  rw [Matrix.sub_mulVec,Matrix.smul_mulVec,Matrix.dotProduct_sub,Matrix.dotProduct_smul]
+  rw [Matrix.sub_mulVec,Matrix.smul_mulVec,dotProduct_sub,dotProduct_smul]
   have hs (r : ℝ) (z : ℂ) : r • z = (r:ℂ)*z :=
     RCLike.real_smul_eq_coe_mul (K := ℂ) r z
   rw [Complex.sub_re,hs,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
@@ -4311,9 +4311,8 @@ theorem overlapAtMostIffUnit (J : Matrix (m × n) (m × n) ℂ)
 theorem unitVectorCompact : IsCompact {x : m → ℂ | vectorNormSq x=1} := by
   have hcont : Continuous (vectorNormSq : (m → ℂ) → ℝ) := by
     unfold vectorNormSq
-    exact continuous_finset_sum _ (fun i _ => Complex.continuous_normSq.comp (continuous_apply i))
-  apply (isClosed_eq hcont continuous_const).isCompact_of_isBounded
-  apply (Metric.isBounded_closedBall (x := (0 : m → ℂ)) (r := 1)).subset
+    fun_prop
+  apply (isCompact_closedBall (0 : m → ℂ) 1).of_isClosed_subset (isClosed_eq hcont continuous_const)
   intro x hx
   rw [Metric.mem_closedBall,dist_zero_right]
   apply (pi_norm_le_iff_of_nonneg (by norm_num : (0:ℝ)≤1)).mpr
@@ -4363,7 +4362,7 @@ theorem separableOverlapGreatest [Nonempty m] [Nonempty n] (J : Matrix (m × n) 
   (unitProductValuesCompact J).isGreatest_sSup (unitProductValuesNonempty J)
 
 theorem separableOverlapNonneg [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ)
-    (hJ : J.PosSemidef) : 0≤separableOverlap J := by
+    (hJ : J.PosSemidef) : 0 ≤ separableOverlap J := by
   obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest J).1
   rw [← he]
   exact (RCLike.nonneg_iff.mp (hJ.dotProduct_mulVec_nonneg (productVector x y))).1
@@ -4401,7 +4400,7 @@ theorem sharpRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
     (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=3)
     (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
     (hJ : J.PosSemidef) (hK : K.PosSemidef)
-    (hu : 0<separableOverlap J) (hv : 0<separableOverlap K)
+    (hu : 0 < separableOverlap J) (hv : 0 < separableOverlap K)
     (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
       (4/3)*separableOverlap J*separableOverlap K) :
     ∃ (U : Matrix p (Fin 3) ℂ) (W : Matrix p' (Fin 3) ℂ)
@@ -4446,7 +4445,7 @@ theorem sharpMinimumRankThreeDivisibility (X : Matrix p p' ℂ) (Y : Matrix q q'
     (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : min X.rank Y.rank=3)
     (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
     (hJ : J.PosSemidef) (hK : K.PosSemidef)
-    (hu : 0<separableOverlap J) (hv : 0<separableOverlap K)
+    (hu : 0 < separableOverlap J) (hv : 0 < separableOverlap K)
     (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
       (4/3)*separableOverlap J*separableOverlap K) :
     3 ∣ X.rank ∧ 3 ∣ Y.rank := by

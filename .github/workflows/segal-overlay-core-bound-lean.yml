@@ -26,7 +26,7 @@ jobs:
         working-directory: formalizations/segal-overlay-core-bound
         run: |
           set -euo pipefail
-          unzip -q Segal_Overlay_Core_Bound_Complete.zip
+          unzip -q Segal_Overlay_Core_Bound_Complete.zip 'lean_project/*'
           cd lean_project
           if grep -RInE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' .; then exit 1; fi
           lake clean

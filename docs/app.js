@@ -454,8 +454,8 @@
 
     if (gradeStrip) {
       gradeStrip.innerHTML = "";
-      ["All", "E", "A", "P", "D", "T", "Pending"].forEach(function (g) {
-        if (g !== "All" && !gradeCounts[g]) return;
+      ["All", "O", "E", "A", "P", "D", "T", "Pending"].forEach(function (g) {
+        if (g !== "All" && g !== "O" && !gradeCounts[g]) return;
         var b = document.createElement("button");
         b.type = "button";
         b.className = "filter-btn";

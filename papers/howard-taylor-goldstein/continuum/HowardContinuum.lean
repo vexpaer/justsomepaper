@@ -985,8 +985,7 @@ theorem local_cutoff_energy (D sigma k : ℝ) (chi dchi F dF m e : ℝ → ℝ)
     intro z hz
     have hh := ((hderchi z hz).pow 2).mul (hderF z hz)
     convert hh using 1
-    simp [H1, Pi.pow_apply]
-    ring
+    simp [H1, Pi.pow_apply] <;> ring
   have hI : IntervalIntegrable H1 volume 0 D :=
     ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ hH1)
   have hMI : IntervalIntegrable M volume 0 D :=

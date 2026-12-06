@@ -2,25 +2,27 @@
 
 **Priority status (2026-12-06):** proof firstness 🟡 provisional; Lean firstness 🟡 provisional. The six-dimension O.W.L. score remains Pending.
 
+**Release:** [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/lamont-smith-bijective-persistence-conjectures-7-8-v1.0.0) · [Lean CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/47596328053)
+
 ## Original problem
 
 T. Lamont-Smith, “Multiplicative Persistence and Absolute Multiplicative Persistence,” *Journal of Integer Sequences* 24 (2021), Article 21.6.7, §7, p. 22, states Conjectures 7 and 8 for bijective representations.
 
-In bijective base (b\geq1), the digits are (1,2,\ldots,b). Let (P_b(n)) be the number of digit-product iterations needed to reach a single digit, and let
+In bijective base $b\geq1$, the digits are $1,2,\ldots,b$. Let $P_b(n)$ be the number of digit-product iterations needed to reach a single digit, and let
 \[
 A(n)=\max_{1\leq b\leq n}P_b(n).
 \]
 
 ## Results
 
-**Conjecture 7 — exact least integer at each level.** For every integer (a\geq1),
+**Conjecture 7 — exact least integer at each level.** For every integer $a\geq1$,
 \[
 A(n)\geq a\implies n\geq a(a+1),
-\qquad A(a(a+1))=a.
+\qquad A$a(a+1)$=a.
 \]
-Consequently, the least positive integer with absolute bijective persistence exactly (a) is (a(a+1)), attained in bijective base (b=a).
+Consequently, the least positive integer with absolute bijective persistence exactly $a$ is $a(a+1)$, attained in bijective base $b=a$.
 
-**Conjecture 8 — finite upper endpoint.** For every (a\geq1),
+**Conjecture 8 — finite upper endpoint.** For every $a\geq1$,
 \[
 A(n)=a\implies n\leq (a+2)^2(a+2)!.
 \]
@@ -29,9 +31,9 @@ Thus every fixed absolute-persistence level is bounded both below and above, wit
 ## Proof architecture
 
 - Establish digit-product descent inequalities for every bijective base.
-- Prove the sharp lower bound by induction on the target persistence level, separating the small bases and the critical base (b=a).
-- Prove an orbit lemma: if (k+1\leq b) and (r k!<b), then the number ((k+1)b-r) has persistence at least (k) in base (b).
-- For Conjecture 8, choose (b=\lceil n/(a+2)\rceil) and apply the orbit lemma with (k=a+1).
+- Prove the sharp lower bound by induction on the target persistence level, separating the small bases and the critical base $b=a$.
+- Prove an orbit lemma: if $k+1\leq b$ and $r k!<b$, then the number $(k+1)b-r$ has persistence at least $k$ in base $b$.
+- For Conjecture 8, choose $b=\lceil n/(a+2)\rceil$ and apply the orbit lemma with $k=a+1$.
 
 ## Lean formalization
 

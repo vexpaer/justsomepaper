@@ -1,0 +1,6 @@
+name = "G2_Interacting_Hawking_Effect"
+version = "0.1.0"
+defaultTargets = ["G2_Interacting_Hawking_Effect"]
+
+[[lean_lib]]
+name = "G2_Interacting_Hawking_Effect"

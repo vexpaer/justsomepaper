@@ -1754,6 +1754,95 @@ theorem originalFilteredGeneralRank (C : Matrix n n ℂ)
     (Matrix.posSemidef_conjTranspose_mul_self C) hC
     (secondFilteredPsd C J hJ) (secondFilteredDeficit C J hD)
 
+
+/-- General-rank normalized tensor contraction in paired Schmidt coordinates. -/
+theorem tensorSchmidtGeneralRank (a : m → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : ∑ i, a i^2=1) (hbn : ∑ j, b j^2=1) (hr : 2 ≤ Fintype.card m)
+    (J K : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : productPositive (1-J)) (hKD : productPositive (1-K)) :
+    (∑ p, ∑ q, ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)^2 *
+      ((Real.sqrt (a q.1)*Real.sqrt (b q.2):ℝ):ℂ)^2 * J p q * K p q).re ≤
+        (Fintype.card m:ℝ)/2 := by
+  have hJD' : productPositive (1-Jᵀ) := by
+    simpa only [Matrix.transpose_sub,Matrix.transpose_one] using
+      productPositiveTranspose (1-J) hJD
+  have hn := secondDiagonalNorm b hb hbn
+  have h1 := originalFilteredGeneralRank (secondDiagonal b) Jᵀ a ha han hr hn hJ.transpose hJD'
+  have h2 := originalFilteredGeneralRank (secondDiagonal b) K a ha han hr hn hK hKD
+  rw [jointDiagonalFilter a b Jᵀ] at h1
+  rw [jointDiagonalFilter a b K] at h2
+  exact diagonalTensorTransfer (n := m × n) (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
+    J K _ hJ hK (by positivity) h1 h2
+
+/-- Product positivity is stable under addition and nonnegative real scaling. -/
+theorem productPositiveSmul (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : productPositive J) (t : ℝ) (ht : 0 ≤ t) :
+    productPositive (t • J) := by
+  have hts : IsSelfAdjoint t := by simp [IsSelfAdjoint]
+  refine ⟨hJ.1.smul hts, ?_⟩
+  intro x y
+  have h := hJ.2 x y
+  rw [Matrix.smul_mulVec, dotProduct_smul]
+  exact smul_nonneg ht h
+
+/-- A homogeneous overlap bound: equivalent to the upper bound on product
+unit vectors by homogeneity, and meaningful also at overlap zero. -/
+def overlapAtMost (J : Matrix (m × n) (m × n) ℂ) (h : ℝ) : Prop :=
+  productPositive (h • (1 : Matrix (m × n) (m × n) ℂ)-J)
+
+theorem normalizedOverlap (J : Matrix (m × n) (m × n) ℂ)
+    (h : ℝ) (hp : 0 < h) (hh : overlapAtMost J h) :
+    productPositive (1-h⁻¹ • J) := by
+  have H := productPositiveSmul _ hh h⁻¹ (inv_nonneg.mpr hp.le)
+  rw [smul_sub,smul_smul,inv_mul_cancel₀ hp.ne',one_smul] at H
+  exact H
+
+set_option maxHeartbeats 1000000 in
+/-- The positive-overlap tensor bound in paired coordinates, without assuming
+unit-normalized input operators. -/
+theorem unnormalizedRankThreeExpectation (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) (u v : ℝ)
+    (hu : 0 < u) (hv : 0 < v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re ≤ (4/3)*u*v := by
+  let J' := u⁻¹ • J
+  let K' := v⁻¹ • K
+  have hJ' : J'.PosSemidef := hJ.smul (α := ℝ) (inv_nonneg.mpr hu.le)
+  have hK' : K'.PosSemidef := hK.smul (α := ℝ) (inv_nonneg.mpr hv.le)
+  have h := pairedRankThreeExpectation a b ha hb han hbn J' K' hJ' hK'
+    (normalizedOverlap J u hu hJD) (normalizedOverlap K v hv hKD)
+  rw [pairedExpectation] at h ⊢
+  let E := ∑ p : Fin 3 × n, ∑ q : Fin 3 × n,
+    ((a p.1*b p.2:ℝ):ℂ)*((a q.1*b q.2:ℝ):ℂ)*J p q*K p q
+  have hscale :
+      (∑ p : Fin 3 × n, ∑ q : Fin 3 × n,
+        ((a p.1*b p.2:ℝ):ℂ)*((a q.1*b q.2:ℝ):ℂ)*J' p q*K' p q) =
+        ((u⁻¹*v⁻¹:ℝ):ℂ)*E := by
+    dsimp [E]
+    simp only [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro p hp
+    apply Finset.sum_congr rfl
+    intro q hq
+    simp only [J',K',Matrix.smul_apply,RCLike.real_smul_eq_coe_mul (K := ℂ),Complex.ofReal_mul]
+    ring
+  rw [hscale,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] at h
+  change E.re ≤ _
+  have hh := mul_le_mul_of_nonneg_right h (mul_nonneg hu.le hv.le)
+  have hcancel : u⁻¹*v⁻¹*(u*v)=1 := by field_simp [hu.ne',hv.ne']
+  calc
+    E.re = (u⁻¹*v⁻¹*E.re)*(u*v) := by
+      calc
+        _ = (u⁻¹*v⁻¹*(u*v))*E.re := by rw [hcancel,one_mul]
+        _ = _ := by ring
+    _ ≤ _ := by nlinarith only [hh]
+
 end Bipartite
 
 end SharpSeparable

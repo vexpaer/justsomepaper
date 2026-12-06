@@ -127,3 +127,8 @@ import SharpSeparable
 #print axioms SharpSeparable.threePairEquality
 #print axioms SharpSeparable.normalizedTraceEquality
 #print axioms SharpSeparable.psdAnticommutingZero
+
+#print axioms SharpSeparable.tensorSchmidtGeneralRank
+#print axioms SharpSeparable.productPositiveSmul
+#print axioms SharpSeparable.normalizedOverlap
+#print axioms SharpSeparable.unnormalizedRankThreeExpectation

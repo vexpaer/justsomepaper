@@ -30,13 +30,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 882a8f4c2b47a53efb23751bf6ca3e2a2da6274c
       - name: Publish the archive without moving tags
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          tag=sharp-separable-amplification-rank-three-v1.0.0
+          tag=sharp-separable-amplification-rank-three-v1.0.1
           dir=papers/sharp-separable-amplification-rank-three
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
           status=0
@@ -47,7 +49,13 @@ jobs:
           fi
           [[ "$status" == 2 ]]
           git archive --format=zip --output="$RUNNER_TEMP/$tag.zip" HEAD "$dir"
-          gh release create "$tag" --target "$GITHUB_SHA" \
-            --title "Sharp tensor amplification through local rank three v1.0.0" \
-            --notes-file "$dir/RELEASE_NOTES.md" \
-            "$dir/paper.pdf#Proof (PDF)" "$RUNNER_TEMP/$tag.zip#Paper-only source archive"
+          cat > "$RUNNER_TEMP/patch-release-notes.md" <<'NOTES'
+          This patch packages Ximing Wang's mathematical manuscript, its exact Python replay, and the partial Lean 4.36 formalization. The manuscript's mathematical claims and licensing are unchanged.
+          
+          - Lean verifies the scalar rank bounds, positive-semidefinite trace inequalities and some equality identities, the Schmidt-basis trace contraction, and the conditional rank-three 4/3 trace bound from positive phase tests. [Lean build and axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/47625525083) and [exact replay](https://github.com/vexpaer/justsomepaper/actions/runs/47625525028) passed.
+          - This is not an end-to-end Lean proof of the separable-overlap theorem. The bridge from the original operators and overlap constraint to the phase tests, sharp attainment, and the full equality classification remain outside the verified scope.
+          NOTES
+          gh release create "$tag" --target "$(git rev-parse HEAD)" --latest=false \
+            --title "Sharp tensor amplification through local rank three v1.0.1" \
+            --notes-file "$RUNNER_TEMP/patch-release-notes.md" \
+            "$dir/paper.pdf#Proof (PDF)" "$RUNNER_TEMP/$tag.zip#Project source archive with Lean"

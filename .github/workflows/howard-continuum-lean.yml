@@ -1,0 +1,77 @@
+name: Howard continuum Lean — verified theorem and gated release
+on:
+  push:
+    paths:
+      - 'papers/howard-taylor-goldstein/continuum/**'
+      - '.github/workflows/howard-continuum-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/howard-taylor-goldstein/continuum/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  continuum:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: howard-continuum-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean and resolve pinned Mathlib
+        working-directory: papers/howard-taylor-goldstein/continuum
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Compile continuous model
+        working-directory: papers/howard-taylor-goldstein/continuum
+        run: lake build
+      - name: Reject proof placeholders
+        working-directory: papers/howard-taylor-goldstein/continuum
+        run: |
+          if grep -En '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' HowardContinuum.lean; then exit 1; fi
+          set -o pipefail
+          lake env lean HowardContinuum.lean | tee /tmp/howard-axioms.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/howard-axioms.log').read_text()
+          rows = re.findall(r"'HowardContinuum\.howard_end_to_end' depends on axioms: \[([^\]]*)\]", text)
+          assert rows, 'Missing end-to-end main theorem axiom audit'
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for row in rows:
+              axioms = {x.strip() for x in row.split(',') if x.strip()}
+              assert axioms <= allowed, f'Unexpected main theorem axioms: {axioms - allowed}'
+          assert 'sorryAx' not in text, 'Found a placeholder dependency'
+          print('End-to-end main theorem axiom audit passed')
+          PY
+      - name: Publish verified Howard v1.0.0
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=howard-taylor-goldstein-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          out="$(mktemp -d)"
+          git archive HEAD papers/howard-taylor-goldstein | tar -x -C "$out"
+          dest="$out/papers/howard-taylor-goldstein/continuum"
+          cp /tmp/howard-axioms.log "$dest/lean-axioms.txt"
+          cp papers/howard-taylor-goldstein/continuum/lake-manifest.json "$dest/"
+          printf '%s\n' "$GITHUB_SHA" > "$dest/verified-commit.txt"
+          (cd "$out" && zip -qr "$RUNNER_TEMP/$tag.zip" papers)
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          {
+            printf 'End-to-end Lean verified: HowardContinuum.howard_end_to_end (P : Profile) : HowardStatement P.\n\n'
+            printf 'Zero sorry/admit, only propext, Classical.choice, Quot.sound.\n\n'
+            printf 'Verified commit: %s\n\nCI: %s/%s/actions/runs/%s\n\n' "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            printf 'The archive contains the original manuscript, direct finite-cover proof, pinned Lean project, manifest and axiom audit. Mathematical priority remains provisional.\n'
+          } > "$RUNNER_TEMP/howard-notes.md"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$GITHUB_SHA" --title "Howard–Taylor–Goldstein v1.0.0 — End-to-end Lean verified" --notes-file "$RUNNER_TEMP/howard-notes.md" --latest=false

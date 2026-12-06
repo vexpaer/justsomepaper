@@ -4232,8 +4232,11 @@ theorem productIdentityExpectation (x : m → ℂ) (y : n → ℂ) :
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
-    simp only [Complex.star_def,← Complex.conj_mul_self]
-    ring
+    have hs (z : ℂ) : star z*z=(Complex.normSq z:ℂ) := by
+      apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im,Complex.normSq_apply,Complex.star_def] <;> ring
+    calc
+      _=(star (x i)*x i)*(star (y j)*y j) := by ring
+      _=_ := by rw [hs,hs]
   rw [he,Complex.ofReal_re]
 
 theorem overlapDeficitExpectation (J : Matrix (m × n) (m × n) ℂ) (h : ℝ)

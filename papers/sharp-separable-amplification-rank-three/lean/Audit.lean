@@ -230,3 +230,7 @@ import SharpSeparable
 
 #print axioms SharpSeparable.coherentProjectionBases
 #print axioms SharpSeparable.saturatedOperatorWernerHolevoBlocks
+
+#print axioms SharpSeparable.pairedScale
+#print axioms SharpSeparable.pairedRankThreeRigidity
+#print axioms SharpSeparable.groupedRankThreeRigidity

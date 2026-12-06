@@ -4059,4 +4059,110 @@ end ProjectionAlgebra
 
 
 
+
+section EndToEnd
+
+variable {p p' q q' : Type*} [Fintype p] [DecidableEq p] [Fintype p'] [DecidableEq p']
+  [Fintype q] [DecidableEq q] [Fintype q'] [DecidableEq q']
+variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+
+/-- A normalized paired quadratic form is the original quadratic form
+divided by the two positive overlap bounds. -/
+theorem pairedScale (w : m × n → ℝ)
+    (J K : Matrix (m × n) (m × n) ℂ) (u v : ℝ) :
+    (star (pairedVector w) ⬝ᵥ (Matrix.kronecker (u • J) (v • K) *ᵥ pairedVector w)).re =
+      u*v*(star (pairedVector w) ⬝ᵥ (Matrix.kronecker J K *ᵥ pairedVector w)).re := by
+  rw [pairedExpectation,pairedExpectation]
+  let E := ∑ p : m × n, ∑ q : m × n, (w p:ℂ)*(w q:ℂ)*J p q*K p q
+  have he :
+      (∑ p : m × n, ∑ q : m × n,
+        (w p:ℂ)*(w q:ℂ)*(u • J) p q*(v • K) p q) = ((u*v:ℝ):ℂ)*E := by
+    dsimp [E]
+    simp only [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hs (r : ℝ) (z : ℂ) : r • z = (r:ℂ)*z :=
+      RCLike.real_smul_eq_coe_mul (K := ℂ) r z
+    simp only [Matrix.smul_apply,hs,Complex.ofReal_mul]
+    ring
+  rw [he,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+
+/-- Exact rigidity of the normalized compressed pair. The orthonormal
+range bases give a local unitary witness, not just spectral agreement. -/
+def rankThreeNormalForm (K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) : Prop :=
+  ∃ (k : ℕ) (W : Fin 3 → Matrix n (Fin k) ℂ),
+    Fintype.card n=3*k ∧ (∀ i, (W i)ᴴ*W i=1) ∧
+    (let V : Matrix n (Fin 3 × Fin k) ℂ := fun x p => W p.1 x p.2
+     Vᴴ*V=1 ∧ V*Vᴴ=1) ∧
+    (∀ i, operatorBlock K i i=1-W i*(W i)ᴴ) ∧
+    (∀ i j, i≠j → operatorBlock K i j= -(W j*(W i)ᴴ))
+
+set_option maxHeartbeats 4000000 in
+theorem pairedRankThreeRigidity (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0<a i) (hb : ∀ j, 0<b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) (u v : ℝ)
+    (hu : 0<u) (hv : 0<v) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v)
+    (he : (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re=(4/3)*u*v) :
+    (∀ i, a i=1/Real.sqrt 3) ∧
+      (u⁻¹ • J)ᵀ=(v⁻¹ • K) ∧ rankThreeNormalForm (v⁻¹ • K) := by
+  let J' := u⁻¹ • J
+  let K' := v⁻¹ • K
+  have hJ' : J'.PosSemidef := hJ.smul (α := ℝ) (inv_nonneg.mpr hu.le)
+  have hK' : K'.PosSemidef := hK.smul (α := ℝ) (inv_nonneg.mpr hv.le)
+  have hJD' : productPositive (1-J') := normalizedOverlap J u hu hJD
+  have hKD' : productPositive (1-K') := normalizedOverlap K v hv hKD
+  have hEq : (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J' K' *ᵥ pairedVector (fun p => a p.1*b p.2))).re=4/3 := by
+    dsimp [J',K']
+    rw [pairedScale,he]
+    field_simp [hu.ne',hv.ne']
+  obtain ⟨ht,hs⟩ := pairedRankThreeSaturation a b ha hb han hbn J' K' hJ' hK' hJD' hKD' hEq
+  obtain ⟨hf,hw⟩ := saturatedOperatorWernerHolevoBlocks a b (fun i => (ha i).le) hb han hbn K' hK' hKD' hs
+  exact ⟨hf,ht,hw⟩
+
+set_option maxHeartbeats 4000000 in
+/-- Equality classification for the original arbitrary grouped unit
+testers, with actual rank-sized Schmidt decompositions and compressions. -/
+theorem groupedRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0<u) (hv : 0<v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re=(4/3)*u*v) :
+    ∃ (U : Matrix p (Fin 3) ℂ) (W : Matrix p' (Fin 3) ℂ)
+      (V : Matrix q (Fin Y.rank) ℂ) (Z : Matrix q' (Fin Y.rank) ℂ)
+      (a : Fin 3 → ℝ) (b : Fin Y.rank → ℝ),
+      Uᴴ*U=1 ∧ Wᴴ*W=1 ∧ Vᴴ*V=1 ∧ Zᴴ*Z=1 ∧
+      X=U*Matrix.diagonal (fun k => (a k:ℂ))*Wᴴ ∧
+      Y=V*Matrix.diagonal (fun k => (b k:ℂ))*Zᴴ ∧
+      (∀ j, 0<b j) ∧ (∀ i, a i=1/Real.sqrt 3) ∧
+      (u⁻¹ • localCompress U V J)ᵀ =
+        v⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K ∧
+      rankThreeNormalForm (v⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K) := by
+  obtain ⟨U,W,a,hU,hW,ha,hXa⟩ := matrixSchmidtExistenceOfRank X 3 hr
+  obtain ⟨V,Z,b,hV,hZ,hb,hYb⟩ := matrixSchmidtExistence Y
+  have han := (svdTesterNorm X U W a hU hW hXa).symm.trans hX
+  have hbn := (svdTesterNorm Y V Z b hV hZ hYb).symm.trans hY
+  have han' : a 0^2+a 1^2+a 2^2=1 := by simpa only [Fin.sum_univ_three] using han
+  let U' := conjugateEntries W
+  let V' := conjugateEntries Z
+  have hU' : U'ᴴ*U'=1 := conjugateEntriesIsometry W hW
+  have hV' : V'ᴴ*V'=1 := conjugateEntriesIsometry Z hZ
+  have hemb := groupedTesterEmbedding X Y U U' V V' a b
+    (fun i j => svdEntry X U W a hXa i j) (fun i j => svdEntry Y V Z b hYb i j)
+  rw [hemb,tensorCompressionExpectation U V U' V' J K] at he
+  obtain ⟨hf,ht,hw⟩ := pairedRankThreeRigidity a b ha hb han' hbn
+    (localCompress U V J) (localCompress U' V' K) u v hu hv
+    (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)
+    (localCompressOverlap U V J u hU hV hJD) (localCompressOverlap U' V' K v hU' hV' hKD) he
+  exact ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hf,ht,hw⟩
+
+end EndToEnd
+
 end SharpSeparable

@@ -113,25 +113,44 @@
 
   function cleanMainResult(raw) {
     var s = cleanMath(raw);
+    // Strip leading status emojis (e.g. 🟡, 🟢, 🔵)
+    s = s.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\s]+/u, "");
+
+    // Strip leading "General disproof credited to ...; provisional stronger results:" style preambles
+    s = s.replace(/^[^.;]*\bcredited\s+to\b[^;.]*[;.]\s*/i, "");
+
     var patterns = [
-      /^Provisional\s+first\s+(?:complete\s+|full\s+|universal\s+|explicit\s+|global\s+|analytic\s+|all-order\s+|general\s+)*(?:resolution|proof|disproof|classification|general\s+proof|analytic\s+proof|all-order\s+proof)(?:\s+candidate)?(?:\s+for\s+the\s+intended\s+rotationally\s+invariant\s+model)?\s*[:;]\s*/i,
-      /^Provisional\s+first\s+(?:complete\s+|full\s+|universal\s+|explicit\s+|global\s+|analytic\s+|all-order\s+|general\s+)*(?:proof|disproof|resolution|classification)\s+candidate\s+(?:for|of)\s+/i,
-      /^Provisional\s+first\s+(?:complete\s+|full\s+|universal\s+|explicit\s+|global\s+|analytic\s+|all-order\s+|general\s+)*(?:proof|disproof|resolution|classification)\s+only\s+for\s+/i,
-      /^Provisional\s+first\s+(?:complete\s+|full\s+|universal\s+|explicit\s+|global\s+|analytic\s+|all-order\s+|general\s+)?/i,
-      /^Provisional\s+(?:proof\s+candidate\s+(?:for|of)\s+|proof\s+that\s+|novelty\s*:\s*)/i,
+      /^Provisional\s+(?:first\s+|original\s+)*(?:complete\s+|full\s+|universal\s+|explicit\s+|global\s+|analytic\s+|all-order\s+|all-diameter\s+|general\s+|valid\s+|infinite-family\s+|sharp-threshold\s+)*(?:resolution|proof|disproof|classification|affirmative\s+answers?|extremal\s+theorem|strengthening|refinement|counterexamples?|relation-module\s+resolution)(?:\s+candidate)?(?:\s+of\s+[^:;]+|\s+for\s+the\s+intended\s+rotationally\s+invariant\s+model)?\s*[:;]\s*/i,
+      /^Provisional\s+(?:first\s+|original\s+)*(?:complete\s+|full\s+|universal\s+|explicit\s+|global\s+|analytic\s+|all-order\s+|general\s+|valid\s+|infinite-family\s+)*(?:proof|disproof|resolution|classification)\s+(?:candidate\s+)?(?:only\s+)?(?:for|of)\s+/i,
+      /^Provisional\s+(?:first\s+|original\s+|stronger\s+results\s*:\s*|novelty\s*:\s*|proof\s+that\s+)+/i,
       /^Scoped\s+provisional\s+original\s+/i,
+      /^First\s+(?:complete\s+|publicly\s+checkable\s+self-contained\s+)?(?:proof|disproof|resolution)\s+(?:of\s+[^:;]+)?\s*[:;]?\s*/i,
       /^Claimed\s+(?:complete\s+proof\s+of\s+|improved\s+)/i,
-      /^Manuscript\s+claims\s+/i,
-      /^First\s+publicly\s+checkable\s+self-contained\s+/i
+      /^Manuscript\s+claims\s+/i
     ];
     for (var i = 0; i < patterns.length; i++) {
       var next = s.replace(patterns[i], "");
       if (next !== s && next.length > 8) {
         s = next;
-        break;
       }
     }
-    s = s.replace(/^[:;\-–—\s]+/, "").trim();
+
+    // Remove trailing non-result scope/prior-work/Lean-coverage clauses, keeping only the mathematical result
+    var clauses = s.split(/(?<=[.;])\s+/);
+    var kept = clauses.filter(function (c) {
+      var low = c.toLowerCase().trim();
+      if (!low) return false;
+      if (/^(lean\b|prior\b|earlier\b|no\s+(?:general|global)\b|not\s+a\s+full\b|the\s+t=2\s+case\s+is\s+prior|m=1\s+is\s+prior|n=5\s+previously|the\s+broader\b|full\s+erh\b|individual-field\b|the\s+threshold\s+at\b.*prior\s+work|transpose\s+invariance\s+is\s+prior|conjecture\s+disproof\s+and\b.*prior\s+work|problem\s+4\.1\b.*prior|conjecture\s+2\.4's\b.*prior|ordinary\s+signed\s+bound\b.*known|the\s+original\s+conjecture\s+was\s+already|the\s+\$?2n\$?\s+bound\s+is\s+already|general\s+f19\s+remains\s+open|official\s+exact\s+threshold\s+remains\s+open|exact\s+value\s+open|exact\s+threshold\s+open|general\s+m17\s+open)/i.test(low)) {
+        return false;
+      }
+      if (/\b(?:is\s+prior\s+work|are\s+prior\s+work|credited\s+to|previously\s+known|external\s+to\s+the\s+formalization|lean\s+package\s+is\s+partial|remains\s+unformalized|no\s+global\s+minimality\s+claim|no\s+general\s+classification|not\s+a\s+full\s+classification)\b/i.test(low)) {
+        return false;
+      }
+      return true;
+    });
+    if (kept.length) s = kept.join(" ");
+
+    s = s.replace(/^[:;\-–—\s]+/, "").replace(/[;\s]+$/, "").trim();
     if (s.length > 0 && /^[a-z]/.test(s) && !/^[a-z]_/.test(s) && !/^[a-z]\(/.test(s)) {
       s = s.charAt(0).toUpperCase() + s.slice(1);
     }
@@ -314,9 +333,9 @@
     var heroLead = document.getElementById("hero-lead");
     if (heroLead && paperCount > 0) {
       heroLead.textContent =
-        paperCount + " research manuscripts, " +
+        paperCount + " research papers, " +
         formCount + " independent formalizations, and " +
-        zenodoList.length + " Zenodo records by Vexpaer & many AI.";
+        zenodoList.length + " Zenodo records.";
     }
 
     var gradeRank = { O: 0, E: 1, A: 2 };

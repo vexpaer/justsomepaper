@@ -1385,11 +1385,11 @@ theorem physical_local_cutoff (P : Profile) (p k : ℝ) (c : ℂ) (W : ℝ → �
     have hF'' : HasDerivAt F (F1 z) z := by
       have hh := hF'.const_mul (powerRotation p)
       have hval : powerRotation p*(powerModeCoef P p k c z*V z) = F1 z := by
-        rw [← mul_assoc,rotated_coefficient_eq P p k c hc hz]; rfl
+        rw [← mul_assoc,rotated_coefficient_eq P p k c hc hz]
       rw [hval] at hh
       apply hh.congr_of_eventuallyEq
       filter_upwards [Ioo_mem_nhds hz.1 hz.2] with y hy
-      simp [F,A,rotatedA,dV,physical_power_closed_eq P p c W hy,powerModeFlux,Pi.mul_apply]
+      simp [F,A,rotatedA,dV,physical_power_closed_eq P p c W hy,powerModeFlux,Pi.mul_apply,mul_assoc]
     exact real_power_flux_derivative hd' hF''
   have h0 : V 0 = 0 := by simp [V,powerMode,hm.2.2.2.1]
   have hD0 : V P.D = 0 := by simp [V,powerMode,hm.2.2.2.2.1]
@@ -1407,13 +1407,13 @@ theorem physical_local_cutoff (P : Profile) (p k : ℝ) (c : ℂ) (W : ℝ → �
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le P.D_pos.le]
     intro z hz
-    rw [hEq z hz]
+    simp only [hEq z hz]
   have hJ : (∫ z in (0:ℝ)..P.D, (dchi z)^2*m z) =
       ∫ z in (0:ℝ)..P.D, (dchi z)^2*modeMass P W z := by
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le P.D_pos.le]
     intro z hz
-    rw [hEq z hz]
+    simp only [hEq z hz]
   rwa [hI,hJ] at he
 
 #print axioms physical_local_cutoff
@@ -1501,6 +1501,7 @@ theorem physical_mass_identity (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → �
     apply intervalIntegral.integral_congr
     intro z _
     unfold e m howardGrad howardMass modeMass energyDensity
+    dsimp only
     rw [Complex.sq_norm,Complex.normSq_apply,Complex.sq_norm,Complex.normSq_apply]
     ring
   have hR : (∫ z in (0:ℝ)..P.D, potentialDensity P.rho (physicalT P) (physicalX P c)
@@ -1509,6 +1510,7 @@ theorem physical_mass_identity (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → �
     apply intervalIntegral.integral_congr
     intro z _
     unfold V m howardPotential howardMass modeMass potentialDensity
+    dsimp only
     rw [Complex.sq_norm,Complex.normSq_apply]
     ring
   dsimp only at hid

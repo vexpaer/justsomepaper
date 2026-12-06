@@ -180,11 +180,10 @@ theorem sqrtOverlap (a b w : ℝ) (hw : 0 ≤ w)
       _ = _ := by rw [hsa,hsb]
   have hpos' : 0 ≤ w*(a+b-2*Real.sqrt a*Real.sqrt b) := by
     calc
-      _ ≤ w*(Real.sqrt a-Real.sqrt b)^2 := by
-        rw [← hsa, ← hsb]
-        ring_nf
-        exact le_rfl
-      _ := hpos
+      0 ≤ w*(Real.sqrt a-Real.sqrt b)^2 := hpos
+      _ = w*((Real.sqrt a)^2+(Real.sqrt b)^2-
+            2*Real.sqrt a*Real.sqrt b) := by ring
+      _ = _ := by rw [hsa,hsb]
   rw [hleft,hright]
   nlinarith only [hpos']
 
@@ -376,6 +375,95 @@ theorem normalizedTraceCS (A B : Matrix n n ℂ)
       tracePairSymm B A,hn] at h
   dsimp [t] at h
   nlinarith only [h]
+
+
+theorem tracePairAddRight (A B C : Matrix n n ℂ) :
+    tracePair A (B+C) = tracePair A B + tracePair A C := by
+  simp only [tracePair,Matrix.mul_add,Matrix.trace_add,Complex.add_re]
+
+theorem tracePairSubRight (A B C : Matrix n n ℂ) :
+    tracePair A (B-C) = tracePair A B - tracePair A C := by
+  simp only [tracePair,Matrix.mul_sub,Matrix.trace_sub,Complex.sub_re]
+
+theorem tracePairSmulRight (t : ℝ) (A B : Matrix n n ℂ) :
+    tracePair A ((t : ℂ) • B) = t * tracePair A B := by
+  rw [tracePairSymm A ((t:ℂ) • B),tracePairSmulLeft,tracePairSymm B A]
+
+/-- Three-matrix Gram inequality, with no scalar Gram assumption. -/
+theorem gramThree (B P Q T : Matrix n n ℂ) (a b c : ℝ)
+    (hB : B.IsHermitian) (hP : P.IsHermitian) (hQ : Q.IsHermitian)
+    (hT : T.IsHermitian) (hn : tracePair B B = 1) :
+    (a*tracePair B P+b*tracePair B Q+c*tracePair B T)^2 ≤
+      a^2*tracePair P P+b^2*tracePair Q Q+c^2*tracePair T T+
+      2*(a*b*tracePair P Q+a*c*tracePair P T+b*c*tracePair Q T) := by
+  let X := (a:ℂ) • P + (b:ℂ) • Q + (c:ℂ) • T
+  have ha : IsSelfAdjoint (a:ℂ) := by simp [IsSelfAdjoint]
+  have hb : IsSelfAdjoint (b:ℂ) := by simp [IsSelfAdjoint]
+  have hc : IsSelfAdjoint (c:ℂ) := by simp [IsSelfAdjoint]
+  have hX : X.IsHermitian := (hP.smul ha).add (hQ.smul hb) |>.add (hT.smul hc)
+  have h := normalizedTraceCS X B hX hB hn
+  dsimp [X] at h
+  simp only [tracePairAddLeft,tracePairAddRight,tracePairSmulLeft,tracePairSmulRight] at h
+  rw [tracePairSymm P B,tracePairSymm Q B,tracePairSymm T B,
+      tracePairSymm Q P,tracePairSymm T P,tracePairSymm T Q] at h
+  nlinarith only [h]
+
+/-- Diagonal defect identity: v-u = Tr(P²). -/
+theorem diagonalDefectGram (B P : Matrix n n ℂ) :
+    tracePair P P = tracePair B P-tracePair (B-P) P := by
+  rw [tracePairSubLeft]
+  ring
+
+/-- Diagonal filtered energy identity: Tr(U²)=1-u-v for U=B-P. -/
+theorem diagonalDefectEnergy (B P : Matrix n n ℂ) (hn : tracePair B B = 1) :
+    tracePair (B-P) (B-P) = 1-tracePair (B-P) P-tracePair B P := by
+  simp only [tracePairSubLeft,tracePairSubRight,tracePairSymm P B,hn]
+  ring
+
+/-- Rank-three matrix trace theorem: the Gram bound and all diagonal defects are
+derived from positive matrices. The remaining three hypotheses are precisely
+the off-diagonal trace inequalities, to be derived from product positivity. -/
+theorem rankThreeFromTraceData (B P Q T : Matrix n n ℂ)
+    (a b c q12 q13 q23 : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hn : a^2+b^2+c^2=1)
+    (hB : B.PosSemidef) (hP : P.PosSemidef) (hQ : Q.PosSemidef)
+    (hT : T.PosSemidef) (hUP : (B-P).PosSemidef)
+    (hUQ : (B-Q).PosSemidef) (hUT : (B-T).PosSemidef)
+    (hBn : tracePair B B = 1)
+    (h12 : q12 ≤ Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q)+
+      Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q)-tracePair P Q)
+    (h13 : q13 ≤ Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-T) T)+
+      Real.sqrt (tracePair B P)*Real.sqrt (tracePair B T)-tracePair P T)
+    (h23 : q23 ≤ Real.sqrt (tracePair (B-Q) Q)*Real.sqrt (tracePair (B-T) T)+
+      Real.sqrt (tracePair B Q)*Real.sqrt (tracePair B T)-tracePair Q T) :
+    a^2*tracePair (B-P) (B-P)+b^2*tracePair (B-Q) (B-Q)+
+      c^2*tracePair (B-T) (B-T)+2*(a*b*q12+a*c*q13+b*c*q23) ≤ 4/3 := by
+  have huP := psdTracePair (B-P) P hUP hP
+  have huQ := psdTracePair (B-Q) Q hUQ hQ
+  have huT := psdTracePair (B-T) T hUT hT
+  have hvP := psdTracePair B P hB hP
+  have hvQ := psdTracePair B Q hB hQ
+  have hvT := psdTracePair B T hB hT
+  have hgram := gramThree B P Q T a b c hB.isHermitian hP.isHermitian
+    hQ.isHermitian hT.isHermitian hBn
+  rw [diagonalDefectGram B P,diagonalDefectGram B Q,diagonalDefectGram B T] at hgram
+  have hg :
+    (a*(Real.sqrt (tracePair B P))^2+b*(Real.sqrt (tracePair B Q))^2+
+      c*(Real.sqrt (tracePair B T))^2)^2 ≤
+    a^2*((Real.sqrt (tracePair B P))^2-(Real.sqrt (tracePair (B-P) P))^2)+
+    b^2*((Real.sqrt (tracePair B Q))^2-(Real.sqrt (tracePair (B-Q) Q))^2)+
+    c^2*((Real.sqrt (tracePair B T))^2-(Real.sqrt (tracePair (B-T) T))^2)+
+      2*(a*b*tracePair P Q+a*c*tracePair P T+b*c*tracePair Q T) := by
+    simpa only [Real.sq_sqrt huP,Real.sq_sqrt huQ,Real.sq_sqrt huT,
+      Real.sq_sqrt hvP,Real.sq_sqrt hvQ,Real.sq_sqrt hvT] using hgram
+  have h := rankThree a b c (Real.sqrt (tracePair (B-P) P))
+    (Real.sqrt (tracePair (B-Q) Q)) (Real.sqrt (tracePair (B-T) T))
+    (Real.sqrt (tracePair B P)) (Real.sqrt (tracePair B Q))
+    (Real.sqrt (tracePair B T)) q12 q13 q23
+    (tracePair P Q) (tracePair P T) (tracePair Q T) ha hb hc hn h12 h13 h23 hg
+  rw [diagonalDefectEnergy B P hBn,diagonalDefectEnergy B Q hBn,diagonalDefectEnergy B T hBn]
+  simpa only [Real.sq_sqrt huP,Real.sq_sqrt huQ,Real.sq_sqrt huT,
+    Real.sq_sqrt hvP,Real.sq_sqrt hvQ,Real.sq_sqrt hvT] using h
 
 end ComplexMatrices
 

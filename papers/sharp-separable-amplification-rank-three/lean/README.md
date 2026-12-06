@@ -9,6 +9,8 @@ This package formalizes the real scalar optimization in Sections 2–4 of the pa
 
 The complex-matrix layer now includes trace-product positivity, the two-coordinate trace bound, zero-trace product vanishing, the first equality identities, diagonal Schmidt-basis trace contraction and positive transpose/compression. The scalar core passed CI at run 47624190388. New matrix results, the exact independent scalar minimizations (including zero coefficients), overlap subtraction, and normalized Hilbert–Schmidt Cauchy–Schwarz are pending further CI.
 
+The new rankThreeFromTraceData theorem derives the diagonal energy defects and global Gram inequality directly from PSD matrices; it assumes only the three scalar off-diagonal bounds.
+
 Remaining: derive the remaining hypotheses from complex positive matrices and product overlap, handle arbitrary rank, formalize the Schmidt compression and tensor trace identity, prove Werner–Holevo attainment, and prove the complete equality/rigidity classification. CI status must be checked before describing any theorem as verified.
 
 Run: lake build; lake env lean Audit.lean

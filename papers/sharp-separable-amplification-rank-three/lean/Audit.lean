@@ -25,3 +25,11 @@ import SharpSeparable
 #print axioms SharpSeparable.tracePairSubLeft
 #print axioms SharpSeparable.tracePairSmulLeft
 #print axioms SharpSeparable.normalizedTraceCS
+
+#print axioms SharpSeparable.tracePairAddRight
+#print axioms SharpSeparable.tracePairSubRight
+#print axioms SharpSeparable.tracePairSmulRight
+#print axioms SharpSeparable.gramThree
+#print axioms SharpSeparable.diagonalDefectGram
+#print axioms SharpSeparable.diagonalDefectEnergy
+#print axioms SharpSeparable.rankThreeFromTraceData

@@ -1,0 +1,14 @@
+# Priority and prior work
+
+**Provisional first complete proof of the unrestricted all-copy qutrit formula.** Targeted searches on 2026-12-06/07 across arXiv, public scholarly results and public GitHub used combinations of qutrit Werner–Holevo, all tensor powers, maximum output infinity norm, antisymmetric determinant injective norm, regularized relative entropy, and Bell pairing. No earlier exact all-copy proof was located. This is not a global priority guarantee. No Lean firstness claim.
+
+| Source | Scope and difference |
+| --- | --- |
+| [Werner and Holevo (2002)](https://arxiv.org/abs/quant-ph/0203003) | One/two-use output purity counterexample and the old entangled two-copy witness. These are prior. |
+| [Zhu, Chen and Hayashi (2010), §4.3](https://arxiv.org/abs/1002.2511) | One- and two-copy entanglement measures and links between antisymmetric tensor norms, separable relative entropy and output purity. |
+| [Vollbrecht and Werner (2001)](https://doi.org/10.1103/PhysRevA.64.062307) | Prior twirling and antisymmetric Werner-state relative-entropy nonadditivity. |
+| [Christandl, Schuch and Winter (2012), §§V–VI](https://arxiv.org/abs/0910.4151) | Asymptotic lower bounds and entanglement-cost questions, not these exact qutrit separable-relative-entropy and channel values. Exact PPT relative entropy is a different optimization. |
+| [Sharp rank-three amplification](../sharp-separable-amplification-rank-three/) | Universal small-Schmidt-rank inequality and equality classification, not exact arbitrary numbers of qutrit tensor copies. |
+| [Doherty, Parrilo and Spedalieri (2004), Theorem 1](https://arxiv.org/abs/quant-ph/0308032) | Prior infinite symmetric extendibility criterion; used here to find a near-separable site in an arbitrary many-output state. |
+
+Other Schatten exponents, higher dimensions and Werner-state distillability are outside scope.

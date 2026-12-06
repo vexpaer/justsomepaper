@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**141 research paper directories · 33 independent formalizations · 174 indexed projects**
+**142 research paper directories · 33 independent formalizations · 175 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,13 +10,13 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 1 |
+| 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 2 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 15 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 5 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 7 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -202,10 +202,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (17)
+### Quantum information and mathematical physics (18)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Exact all-copy qutrit Werner–Holevo output norm](papers/qutrit-werner-holevo-all-tensor-powers/) | Exact grouped determinant norm and maximal output operator norm for every copy count; regularized separable relative entropy and minimum output Rényi-infinity entropy both (log₂ 3)/2. Mathematical priority provisional. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/qutrit-werner-holevo-all-tensor-powers-v1.0.0) (replay-gated) | [Mathematical proof](papers/qutrit-werner-holevo-all-tensor-powers/paper.pdf); exact finite replay, not formalized in Lean. | 🐦‍🔥 **O** |
 | [Sharp separable-overlap amplification through local rank three](papers/sharp-separable-amplification-rank-three/) | Strong multiplicativity for every positive qubit–qudit operator; sharp qutrit amplification 4/3 and Werner–Holevo rigidity. Provisional priority. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sharp-separable-amplification-rank-three-v1.0.0) (replay-gated) | [Mathematical proof](papers/sharp-separable-amplification-rank-three/paper.pdf); [Lean verified main theorem (241 audited theorems; sharpness and equality rigidity)](papers/sharp-separable-amplification-rank-three/lean/README.md) | 🐦‍🔥 **O** |
 | [O13 — Entanglement-depth speed frontier for complete quantum battery charging](papers/o13-battery-entanglement-depth/) | First publicly checkable self-contained proof and Lean 4 formalization of official O13 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/o13-battery-entanglement-depth-v1.0.0) | [![O13](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/o13-battery-entanglement-depth-lean.yml?branch=main&label=O13)](https://github.com/vexpaer/justsomepaper/actions/workflows/o13-battery-entanglement-depth-lean.yml) | 🐈 **P** |
 | [C11 — Qubit depolarizing-channel algebra and repetition-code parity](papers/c11-qubit-depolarizing-structure/) | Provisional exact all-n Pauli weight/parity identities and scalar threshold arithmetic. The official C11 capacity and exact q* remain open; Lean does not construct a Choi matrix or prove channel antidegradability. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/c11-qubit-depolarizing-structure-v1.0.0) | [![C11](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/c11-qubit-depolarizing-structure-lean.yml?branch=main&label=C11)](https://github.com/vexpaer/justsomepaper/actions/workflows/c11-qubit-depolarizing-structure-lean.yml) | 🐇 **D** |

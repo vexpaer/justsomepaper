@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Please cite the paper and exact version used."
+type: software
+title: "Exact tensor powers of the qutrit determinant and the Werner–Holevo output operator norm"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: "1.0.0"
+date-released: "2026-12-07"
+repository-code: "https://github.com/vexpaer/justsomepaper"
+url: "https://github.com/vexpaer/justsomepaper/tree/main/papers/qutrit-werner-holevo-all-tensor-powers"

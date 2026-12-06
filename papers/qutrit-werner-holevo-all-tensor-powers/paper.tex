@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\inj}{\mathrm{inj}}
+\newcommand{\EE}{\mathbb E}
+\title{Exact tensor powers of the qutrit determinant\\ and the Werner--Holevo output operator norm}
+\author{Ximing Wang\\ \small Mathematics developed with AI assistance}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\epsilon$ be the determinant trilinear form on $\mathbb C^3$. We prove that its injective norm after $n$ tensor copies, grouping the corresponding parties, is $(2/\sqrt3)^{\lfloor n/2\rfloor}$. Equivalently, the maximum output operator norm of the $n$-fold qutrit Werner--Holevo channel is $3^{-m}$ for $n=2m$ and $3^{-m}/2$ for $n=2m+1$. In the difficult even-to-odd step an extremal alternating triple is associated with one bipartite marginal per site. A calibrated cubic identity and a sharp signed third moment on $\mathrm{SU}(3)$ rule out appreciable gain near separable marginals. Compactness and symmetric extendibility supply such a marginal asymptotically, with no permutation symmetry assumption on the extremizers. Supermultiplicativity then upgrades the asymptotic result to exact equality at every finite power.
+\end{abstract}
+
+\section{Statement and elementary reductions}
+For a trilinear form $T$ the norm $\|T\|_{\inj}$ is the supremum of $|T(x,y,z)|$ over three unit vectors. Write $E_n=\epsilon^{\otimes n}$ with factors regrouped as three copies of $(\mathbb C^3)^{\otimes n}$, and $t_n=\|E_n\|_{\inj}$. Here $\epsilon(x,y,z)$ is the determinant with columns $x,y,z$, so $t_1=1$. Set $\beta=2/\sqrt3$.
+\begin{theorem}\label{main}
+For every $m\ge0$, $t_{2m}=\beta^m$ and $t_{2m+1}=\beta^m$, where $t_0=1$. For the channel $\Phi(X)=(\Tr(X)I-X^{\mathsf T})/2$, its maximum output operator norm satisfies
+\[
+ \nu_\infty(\Phi^{\otimes 2m})=3^{-m},
+ \qquad
+ \nu_\infty(\Phi^{\otimes (2m+1)})=3^{-m}/2
+\]
+for the corresponding positive copy numbers.
+\end{theorem}
+The one- and two-copy violation is the original Werner--Holevo example \cite{WH}. The distinction between the separable and PPT versions of related regularized entanglement measures is important here; see \cite{ZCH,CSW}. We work with complex vectors and unrestricted correlations within each grouped party.
+
+The form $E_n$ is alternating for $n$ odd and symmetric for $n$ even. An alternating trilinear form has a maximizing orthonormal triple: Gram--Schmidt divides out a determinant factor of absolute value at most one. A symmetric complex trilinear form has a maximizing diagonal triple by Banach's theorem \cite{FL}. In particular, for any alternating trilinear form $B$ on a finite-dimensional complex Hilbert space,
+\begin{equation}\label{parity}
+ \|B\otimes\epsilon\|_{\inj}=\beta\|B\|_{\inj}.
+\end{equation}
+Indeed the product form is symmetric. Use a Schmidt expansion $x=\sum_{i=1}^3 b_i v_i\otimes e_i$ of a diagonal tester, with $\sum b_i^2=1$. The alternating expansion has absolute value $6b_1b_2b_3|B(v_1,v_2,v_3)|$ in an orthonormal qutrit basis. The bound is sharp by a flat Schmidt tester on a maximizing orthonormal triple. Also $t_{n+k}\ge t_nt_k$ by grouped product testers.
+
+\section{Calibrated cubic on the unitary group}
+Let $A$ be any symmetric complex trilinear form on $H$ with $\|A\|_{\inj}=1$. Put $B=A\otimes\epsilon$ and $R=\|B\|_{\inj}\ge1$. Take an orthonormal maximizing triple $u_i$ for $B$, phased so that $B(u_1,u_2,u_3)=R$. Write $u_i=\sum_a v_{ia}\otimes e_a$. Inner products are linear in the second argument. Define
+\[
+ L(U)=\sum_{ia}U_{ia}v_{ia},\quad G=L^*L,\quad G_B=\Tr_1 G,\quad
+ H_0=G-I\otimes G_B/3 .
+\]
+Thus $G\ge0$, $\Tr_2 G=I$, $\Tr G=3$, and both partial traces of $H_0$ vanish. On $\SU(3)$ put $Y(U)=\langle U,H_0U\rangle$ with Hilbert--Schmidt coordinates, so that $X(U)=\|L(U)\|^2=1+Y(U)$, and set $p(U)=A(L(U),L(U),L(U))$.
+
+\begin{lemma}[Calibration]\label{cal}
+On $\SU(3)$ one has $p=R(1+2Y)+q$, where $q$ is Haar-orthogonal to $1$ and $Y$. Also $\EE Y=0$, $v:=\EE Y^2=\|H_0\|_{\mathrm{HS}}^2/8$, and $|p|^2\le(1+Y)^3$ pointwise.
+\end{lemma}
+\begin{proof}
+Equality in the norm bound on $B(u_i,u_j,\cdot)$ gives
+\[
+ B(u_i,u_j,w)=R\sum_k\epsilon_{ijk}\langle u_k,w\rangle .
+\]
+Index matrix coordinates by $r=(i,a)$, and let $T_{rsl}=A(v_r,v_s,v_l)$, where $v_{(i,a)}=v_{ia}$. With $\mathcal E_{(i,a),(j,b),(k,c)}=\epsilon_{ijk}\epsilon_{abc}$ and $M(T)_{kl}=\sum_{rs}\mathcal E_{rsk}T_{rsl}$ (here $k,l$ are matrix-coordinate labels), contracting the displayed equality against $\epsilon_{ijk}$ gives $M(T)=2RG$.
+
+The cubic polynomials on $3$-by-$3$ matrices decompose under left and right $\SU(3)$ into the determinant, the adjoint-by-adjoint component, and the symmetric-cube-by-symmetric-cube component. This is the degree-three Cauchy decomposition: the summands come from partitions $(1,1,1),(2,1),(3)$, taking duals as appropriate for covectors. It also follows by taking simultaneous $S_3$ invariants in the tensor cubes of the two coordinate factors. The invariant contraction $M$ is equivariant into $\operatorname{End}(\mathbb C^3\otimes\mathbb C^3)$. The symmetric-cube component is absent in that target, and the scalar and the adjoint-by-adjoint occur once each. Specifically $M(\det)=\frac23 I$ by contraction of two alternating symbols. For a two-sided trace-free matrix endomorphism $H$, the cubic $\det'(U)[HU]$ maps to $H$. To check the scalar in this last equivariant map, take $H_{ia,ia}=r_i c_a$ where each of $r,c$ has sum zero. For a fixed coordinate $k=(i,a)$, the four ordered complementary pairs in the determinant give a diagonal contraction whose numerator is four copies of $H_{kk}$ plus twice the complementary rectangle sum, i.e.\ $6H_{kk}$; the symmetric coefficient denominator is six. Off-diagonal coefficients vanish by the diagonal torus. Equivariance and multiplicity one give the identity for all $H$. On $\SU(3)$, the derivative at $U$ equals $\Tr(U^*HU)=\langle U,HU\rangle$, where $HU$ denotes the action of the endomorphism on the matrix.
+
+Consequently $M(T)=2RG$ fixes the first two components as $R\det(U)$ and $2R\det'(U)[H_0U]$. The remaining component restricts to matrix coefficients of $\operatorname{Sym}^3$ of the defining representation. These are orthogonal to the trivial and adjoint coefficients by Schur orthogonality. Writing $H_0=\sum h_{ij}T_i\otimes T_j^{\mathsf T}$ in an orthonormal basis of traceless Hermitian matrices expresses $Y$ as a real coefficient combination of the adjoint representation, with $\|h\|_{\mathrm{HS}}=\|H_0\|_{\mathrm{HS}}$. Its irreducibility and dimension eight give the stated mean and variance. Finally $\|A\|_{\inj}=1$ proves the pointwise bound.
+\end{proof}
+
+\section{A sharp third moment}
+\begin{lemma}\label{cubic}
+If $Y$ is a real linear combination of matrix coefficients of the real adjoint representation of $\SU(3)$ and $v=\EE Y^2$, then $|\EE Y^3|\le2v^{3/2}$.
+\end{lemma}
+\begin{proof}
+Use a real Hilbert--Schmidt orthonormal basis $T_i$ of traceless Hermitian matrices; let $h$ be the coefficient matrix of $Y$, so $v=\|h\|_{\mathrm{HS}}^2/8$. Define $d_{ijk}=\Re\Tr(T_iT_jT_k)$, $f_{ijk}=\Im\Tr(T_iT_jT_k)$. They are symmetric and alternating, respectively. The invariant tensors of degree three are spanned by $d,f$: in the full matrix algebra the trace permutations span the invariants under conjugation, and tracelessness kills every permutation with a fixed point, leaving the two three-cycles. Put $D_{ij}=\sum_k d_{ijk}^2$, $F_{ij}=\sum_k f_{ijk}^2$. Expanding $\Tr Z^4=(\Tr Z^2)^2/2$ for traceless Hermitian $Z=T_i+tT_j$ gives $3D_{ij}+F_{ij}=1/2$. This remains valid for $i=j$ by the same quartic identity. Diagonalize $T_i$: the sum of squared commutators divided by four is $\sum_j F_{ij}=3/2$, because the sum over all matrix units is $\frac14\sum_{a,b}(\lambda_a-\lambda_b)^2=3/2$. Thus $\|d\|^2=20/3$ and $\|f\|^2=12$. Each unit invariant vector has marginal $I/8$ on one tensor factor, by irreducibility.
+
+Normalize $\|h\|_{\mathrm{HS}}=1$, with singular values $s_i$. Haar averaging projects the adjoint cube onto the two unit invariant vectors. Applying Cauchy--Schwarz to both invariant vectors in the singular bases bounds the absolute third moment by the larger value, in the two orthonormal bases from the SVD, of
+\[
+ C(s)=\sum_{ijk} L_{ijk}s_i s_j s_k,\qquad
+ L_{ijk}=d_{ijk}^2/(20/3)+f_{ijk}^2/12 .
+\]
+The pair marginal of $L$ is $1/40+F_{ij}/30$, its one-factor marginal is $1/4$, and its total mass is two. For arbitrary real $z$ with $\sum z_i^2=1$, first pass to $|z|$ and put $u_i=z_i^2$, $b=u^{\mathsf T}Fu$. Cauchy--Schwarz separately on the $d$ and $f$ terms gives
+\[
+ |C(z)|\le\sqrt{1/320-b/160}+\sqrt{b/96}\le1/\sqrt{120}.
+\]
+Here the pair marginals of the two terms are $1/40-F_{ij}/20$ and $F_{ij}/12$, and the two one-factor marginals are $1/8$. The last inequality uses Cauchy--Schwarz on $\sqrt{1-2b},\sqrt{2b}$.
+
+There is a stronger quadratic bound on the zero-sum direction:
+\[
+ w^{\mathsf T}Fw\le\tfrac34\|w\|^2\quad\text{if }\sum_iw_i=0 .
+\]
+Indeed, $A_k=-i[T_k,\cdot]$ is skew-adjoint on the real adjoint. On its symmetric square, $K=\sum_k A_k\otimes A_k/4$ has the diagonal-coordinate matrix elements $F_{ij}$ on $T_i\otimes T_i$, and the vector with coefficients $w_i$ is orthogonal to its scalar vector. The symmetric square has highest weights $(0,0),(1,1),(2,2)$: the metric and the nonzero $d$ invariant give the first two summands, and the square of a highest root vector generates the last, filling the remaining dimension 27. Under $\Tr(T_iT_j)=\delta_{ij}$, the Casimir on weight $(p,q)$ is $2(p^2+q^2+pq+3p+3q)/3$ and equals $12I-8K$ on this square (the single adjoint has Casimir 6). Hence the eigenvalues of $K$ are $3/2,3/4,-1/2$ respectively, proving the bound. The accompanying exact matrix check also verifies this spectrum in a rational Hermitian basis.
+
+Let $s=\mu{\bf1}+w$, $\Delta=\|w\|^2$, $\mu=\sqrt{(1-\Delta)/8}$, with $0\le\Delta\le7/8$ since $s_i\ge0$. Expanding with the marginals gives $C(s)=2\mu^3+(\mu/10)w^{\mathsf T}Fw+C(w)$. Therefore
+\[
+ \frac{C(s)}{1/(4\sqrt8)}\le
+ (1-\Delta)^{3/2}+\tfrac3{10}\Delta\sqrt{1-\Delta}
+ +\tfrac4{\sqrt{15}}\Delta^{3/2}.
+\]
+For $t=\sqrt{\Delta/(1-\Delta)}\in[0,\sqrt7]$ the right side is $(1+a t^2+b t^3)/(1+t^2)^{3/2}$ with $a=3/10$, $b=4/\sqrt{15}$. Its derivative has the sign of $t[(2a-3)+3bt-at^2]$. The bracket increases on this interval, so the largest value is at an endpoint. At zero it is one; at $\sqrt7$ the numerator is $31/10+28\sqrt{7/15}<31/10+96/5<16\sqrt2$, the denominator. This proves the claim upon rescaling $\|h\|_{\mathrm{HS}}^3=(8v)^{3/2}$. It is sharp: $h$ a positive scalar times the identity realizes both invariant contractions with equality.
+\end{proof}
+
+It follows from Lemmas \ref{cal} and \ref{cubic}, by integrating the \emph{squared} norm inequality, that
+\begin{equation}\label{gate}
+ R^2(1+4v)\le \EE|p|^2\le1+3v+2v^{3/2},
+ \qquad R^2\le 1+\frac{v(2\sqrt v-1)}{1+4v}.
+\end{equation}
+If $G$ is separable across its coordinate factors and $\Tr_2G=I$, then $G\le I$: for a separable expansion apply $D\le\Tr(D)I$ to each positive second factor. Thus
+\[
+ v=(\Tr G^2-\Tr G_B^2/3)/8\le(3-1)/8=1/4.
+\]
+In particular the right side of \eqref{gate} is at most one on separable $G$ and extends continuously to its neighborhood.
+
+\section{A common state with many site marginals}
+\begin{lemma}[A site near separability]\label{share}
+Let $D,d$ be fixed. For any sequence of states on $\mathbb C^D\otimes(\mathbb C^d)^{\otimes n}$ with $n\to\infty$, the minimum distance from separability among the $n$ common-first-factor two-party marginals tends to zero.
+\end{lemma}
+\begin{proof}
+Otherwise all marginals of infinitely many such states stay a fixed positive distance from separability. For each $l$, cover the compact two-party state space by finitely many balls of radius $1/l$. Pick a state with sufficiently many sites that some ball contains at least $l$ marginals. Along a subsequence the centers converge to a state $\tau$, separated from separability. Retain those $l$ sites and symmetrize over them; every two-party marginal is their average and converges to $\tau$. For every fixed $k$, restrict the symmetric state to $k$ outputs and take a convergent subsequence; the limit symmetrically $k$-extends $\tau$ on the output side. Infinite symmetric extendibility implies separability by the finite-dimensional quantum de Finetti theorem (equivalently Theorem 1 of \cite{DPS}). This is a contradiction. No symmetry of the initial states is assumed.
+\end{proof}
+
+For each odd $n\ge3$, take an orthonormal maximizing triple $u^{(n)}_i$ for $E_n$. For each site $j$, separate its factor $\epsilon$ from $E_n$, letting the normalized form on the other $n-1$ sites play the role of $A$. That form is symmetric, and the same ratio $R_n=t_n/t_{n-1}$ appears in \eqref{gate} for each $j$, using the Gram $G_j$ from that site. With a common reference qutrit form the encoded pure state
+\[
+ |\Psi_n\rangle=\frac1{\sqrt3}\sum_{i=1}^3 |i\rangle\otimes u_i^{(n)} .
+\]
+The reference--site-$j$ density is $G_j^{\mathsf T}/3$, as seen directly by taking inner products of the remaining vectors; this is a \emph{full} transpose, which preserves separability and distance to it. Lemma \ref{share} therefore gives a site with $G_j$ arbitrarily close to the compact normalized separable set when $n$ is large. In using the separable bound one may take a convergent subsequence of these Grams, whose limit still satisfies $\Tr_2 G=I$. By continuity of $v$ and \eqref{gate}, $R_n\to1$ along the odd integers.
+
+To conclude, put $a_m=t_{2m}/\beta^m$. Then $a_m\ge1$, $a_{m+k}\ge a_m a_k$, and by \eqref{parity}, $a_m/a_{m-1}=R_{2m-1}$ for $m\ge2$. Ces\`aro averaging $\log R_{2m-1}\to0$ gives $a_m^{1/m}\to1$. For each fixed $k$, $a_{mk}\ge a_k^m$ forces $a_k\le1$. This proves the exact even-copy formula at \emph{every} finite copy number and \eqref{parity} then gives the odd formula.
+
+\section{Channel and entanglement consequences}
+The unnormalized Choi matrix of $\Phi$ is $P_-=(I-\mathbb F)/2$, where $\mathbb F$ swaps the qutrits. For pure inputs the operator norm of the output is a product test on the Choi matrix (conjugating the input). Contraction of the third party in $\epsilon/\sqrt2$ is an isometry onto the range of $P_-$: $\sum_c\epsilon_{abc}\epsilon_{dec}/2=(\delta_{ad}\delta_{be}-\delta_{ae}\delta_{bd})/2$. Tensoring and optimizing gives $\nu_\infty(\Phi^{\otimes n})=t_n^2/2^n$. This proves the channel assertion in Theorem \ref{main}.
+
+In bits, the regularized minimum output R\'enyi-$\infty$ entropy is $\tfrac12\log_2 3$. Also the relative entropy of entanglement of $(P_-/3)^{\otimes n}$, relative to \emph{separable} states, equals $-\log_2(t_n^2/2^n)$. To see this, independently twirl each pair by $U\otimes U$: the target is fixed, separability is preserved, and the separable approximant becomes scalar on each joint symmetric/antisymmetric block. On the all-antisymmetric block the only relevant number is its weight; maximize it over separable states, equivalently over product projectors. The regularized value is likewise $\tfrac12\log_2 3$. For $\epsilon/\sqrt6$ viewed as a tripartite pure state the squared geometric overlap is $t_n^2/6^n$, giving regularized negative log overlap $\tfrac32\log_2 3$. These conclusions do not decide Werner-state distillability, the entanglement cost of general Werner states, or any other local dimension.
+
+\begin{thebibliography}{9}
+\bibitem{WH} R.\ F. Werner and A.\ S. Holevo, Counterexample to an additivity conjecture for output purity of quantum channels, J. Math. Phys. 43 (2002), 4353--4357. \href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\bibitem{ZCH} H. Zhu, L. Chen and M. Hayashi, Additivity and non-additivity of multipartite entanglement measures, New J. Phys. 12 (2010), 083002. \href{https://arxiv.org/abs/1002.2511}{arXiv:1002.2511}.
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter, Entanglement of the antisymmetric state, Commun. Math. Phys. 311 (2012), 397--422. \href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{FL} S. Friedland and L.-H. Lim, Nuclear norm of higher-order tensors, Math. Comp. 87 (2018), 1255--1281. \href{https://doi.org/10.1090/mcom/3239}{doi:10.1090/mcom/3239}.
+\bibitem{DPS} A.\ C. Doherty, P.\ A. Parrilo and F.\ M. Spedalieri, Complete family of separability criteria, Phys. Rev. A 69 (2004), 022308. \href{https://arxiv.org/abs/quant-ph/0308032}{arXiv:quant-ph/0308032}.
+\end{thebibliography}
+\end{document}

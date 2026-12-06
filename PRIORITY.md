@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Exact all-copy qutrit Werner–Holevo output norm](papers/qutrit-werner-holevo-all-tensor-powers/PRIORITY.md): mathematics 🟡 provisional complete all-copy upper bound; the one-/two-copy values and entangled witness are prior. Exact qubit/qutrit rank-three compression is a separate theorem. No Lean priority claim.
+
 - [Aliabadi Problems 5.5 & 5.6 — quotient-realizable multisets](papers/aliabadi-quotient-realizable-multisets/PRIORITY.md): mathematics 🟡 provisional first proof of Problem 5.5 and provisional first exact class-2 classification for Problem 5.6; Lean 🟡 provisional first formalization. The full arbitrary-group classification of Problem 5.6 remains open; the earlier Problem 7.6 result is weaker.
 
 - [Bousso et al. — finitely generated AD-rings](papers/bousso-ad-rings/PRIORITY.md): mathematical priority 🟡 provisional first proof; Lean priority 🟡 provisional first formalization of the four scoped counterexamples.

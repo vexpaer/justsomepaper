@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "policy_version": "1.2",
-  "assessment_date": "2026-12-06",
-  "assessment_note": "167 tracked entries rated; 1 Pending. All indexed entries represented. Provisional scope-based six-component estimates, not external priority certification; no quotas.",
+  "assessment_date": "2026-12-07",
+  "assessment_note": "168 tracked entries rated; 1 tracked Pending. Indexed projects not yet present in this file display as Pending. Provisional internal assessments; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -12,13 +12,13 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 1,
+    "T": 9,
+    "D": 35,
+    "P": 103,
     "E": 4,
     "A": 15,
-    "P": 103,
-    "D": 35,
-    "T": 9,
-    "Pending": 1
+    "Pending": 1,
+    "O": 2
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -4649,6 +4649,36 @@
       ],
       "assessment_date": "2026-12-06",
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass."
+    },
+    "papers/qutrit-werner-holevo-all-tensor-powers": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 93,
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 24,
+        "importance": 19,
+        "reach": 13,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Exact unrestricted all-copy qutrit determinant and Werner–Holevo maximum output operator norm, via sharp calibrated cubic moments and symmetric extendibility; prior two-copy lower witness not credited.",
+      "total": 93,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: full qutrit power formula for the original output-purity counterexample and exact nonadditive regularized entanglement"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/quant-ph/0203003",
+        "https://arxiv.org/abs/1002.2511",
+        "https://arxiv.org/abs/0910.4151",
+        "https://arxiv.org/abs/quant-ph/0308032",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/RATING.md"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Complete complex qutrit theorem, all positive copy counts; mathematical proof, no Lean claim, provisional priority."
     }
   }
 }

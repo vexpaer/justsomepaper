@@ -1302,11 +1302,11 @@ def exchange : Matrix (n × n) (n × n) ℂ :=
   fun p q => if q = (p.2,p.1) then 1 else 0
 
 theorem exchangeHermitian : (exchange (n := n)).IsHermitian := by
-  apply Matrix.IsHermitian.mk
+  change (exchange (n := n))ᴴ = exchange
   ext ⟨i,j⟩ ⟨k,l⟩
   simp only [Matrix.conjTranspose_apply,exchange,Prod.mk.injEq,apply_ite,star_one,star_zero]
-  congr 1
-  constructor <;> rintro ⟨h1,h2⟩ <;> exact ⟨h2.symm,h1.symm⟩
+  by_cases h1 : i = l <;> by_cases h2 : j = k <;>
+    simp [h1,h2,eq_comm]
 
 theorem exchangeMulVec (v : n × n → ℂ) :
     exchange *ᵥ v = fun p => v (p.2,p.1) := by
@@ -1330,6 +1330,7 @@ theorem exchangeProductPositive : productPositive (exchange (n := n)) := by
         star (∑ i, x i*star (y i)) * (∑ j, x j*star (y j)) := by
     simp only [dotProduct,productVector,Pi.star_apply,star_mul,star_star,
       Fintype.sum_prod_type,star_sum,Finset.sum_mul,Finset.mul_sum]
+    rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i hi
     apply Finset.sum_congr rfl
@@ -1366,7 +1367,8 @@ theorem wernerHolevoDeficit : productPositive (1-(wernerHolevo (n := n))) := by
   exact exchangeProductPositive
 
 theorem qutritExchangeTrace : Matrix.trace (exchange (n := Fin 3)) = 3 := by
-  simp [Matrix.trace,Matrix.diag_apply,exchange,Fintype.sum_prod_type,Fin.sum_univ_three]
+  simp only [Matrix.trace,Matrix.diag_apply,exchange,Fintype.sum_prod_type,Prod.mk.injEq,Fin.sum_univ_three]
+  norm_num
 
 theorem qutritWernerHolevoSquareTrace :
     Matrix.trace ((wernerHolevo (n := Fin 3))*wernerHolevo) = 12 := by

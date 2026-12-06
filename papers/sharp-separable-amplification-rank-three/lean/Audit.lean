@@ -193,3 +193,10 @@ import SharpSeparable
 #print axioms SharpSeparable.pairedRankThreeSaturation
 
 #print axioms SharpSeparable.saturatedFilteredDefects
+
+#print axioms SharpSeparable.commuteDiagonalSqrt
+#print axioms SharpSeparable.commuteDiagonalSq
+#print axioms SharpSeparable.diagonalSandwichInjective
+#print axioms SharpSeparable.diagonalRightCancel
+#print axioms SharpSeparable.diagonalLeftCancel
+#print axioms SharpSeparable.unfilterProjectionPartition

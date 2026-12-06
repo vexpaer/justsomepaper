@@ -3133,6 +3133,139 @@ theorem pairedRankThreeSaturation (a : Fin 3 → ℝ) (b : n → ℝ)
 
 end Saturation
 
+section ProjectionAlgebra
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Commutation with a positive real diagonal matrix implies commutation
+with its positive square root. -/
+theorem commuteDiagonalSqrt (b : n → ℝ) (A : Matrix n n ℂ)
+    (hb : ∀ i, 0 ≤ b i)
+    (h : A*Matrix.diagonal (fun i => (b i:ℂ))=Matrix.diagonal (fun i => (b i:ℂ))*A) :
+    A*secondDiagonal b=secondDiagonal b*A := by
+  ext i j
+  have hh := congrArg (fun M : Matrix n n ℂ => M i j) h
+  simp only [Matrix.mul_diagonal,Matrix.diagonal_mul] at hh
+  unfold secondDiagonal
+  simp only [Matrix.mul_diagonal,Matrix.diagonal_mul]
+  by_cases he : b i=b j
+  · rw [he,mul_comm]
+  · have hn : (b j:ℂ)-(b i:ℂ)≠0 := by
+      intro hz
+      apply he
+      exact_mod_cast (sub_eq_zero.mp hz).symm
+    have hz : A i j*((b j:ℂ)-(b i:ℂ))=0 := by
+      linear_combination hh
+    rw [(mul_eq_zero.mp hz).resolve_right hn,zero_mul,mul_zero]
+
+theorem commuteDiagonalSq (b : n → ℝ) (A : Matrix n n ℂ)
+    (hb : ∀ i, 0 < b i)
+    (h : A*(Matrix.diagonal (fun i => (b i:ℂ))*
+        Matrix.diagonal (fun i => (b i:ℂ)))=
+        (Matrix.diagonal (fun i => (b i:ℂ))*Matrix.diagonal (fun i => (b i:ℂ)))*A) :
+    A*Matrix.diagonal (fun i => (b i:ℂ))=Matrix.diagonal (fun i => (b i:ℂ))*A := by
+  ext i j
+  have hh := congrArg (fun M : Matrix n n ℂ => M i j) h
+  simp only [Matrix.diagonal_mul_diagonal,Matrix.mul_diagonal,Matrix.diagonal_mul,Pi.mul_apply] at hh
+  simp only [Matrix.mul_diagonal,Matrix.diagonal_mul]
+  by_cases he : b i=b j
+  · rw [he,mul_comm]
+  · have hn : (b j:ℂ)*(b j:ℂ)-(b i:ℂ)*(b i:ℂ)≠0 := by
+      intro hz
+      have hz' : b j*b j=b i*b i := by exact_mod_cast sub_eq_zero.mp hz
+      have hsum := mul_pos (add_pos (hb i) (hb j)) (show 0 < |b i-b j| by
+        exact abs_pos.mpr (sub_ne_zero.mpr he))
+      apply he
+      nlinarith only [hz',hb i,hb j,sq_nonneg (b i-b j)]
+    have hz : A i j*((b j:ℂ)*(b j:ℂ)-(b i:ℂ)*(b i:ℂ))=0 := by
+      linear_combination hh
+    rw [(mul_eq_zero.mp hz).resolve_right hn,zero_mul,mul_zero]
+
+theorem diagonalSandwichInjective (d : n → ℂ) (hd : ∀ i, d i≠0) :
+    Function.Injective (fun A : Matrix n n ℂ => Matrix.diagonal d*A*Matrix.diagonal d) := by
+  intro A B h
+  ext i j
+  have hh := congrArg (fun M : Matrix n n ℂ => M i j) h
+  simp only [Matrix.mul_diagonal,Matrix.diagonal_mul] at hh
+  exact mul_left_cancel₀ (hd i) (mul_right_cancel₀ (hd j) hh)
+
+theorem diagonalRightCancel (d : n → ℂ) (hd : ∀ i, d i≠0)
+    (A B : Matrix n n ℂ) (h : A*Matrix.diagonal d=B*Matrix.diagonal d) : A=B := by
+  ext i j
+  have hh := congrArg (fun M : Matrix n n ℂ => M i j) h
+  simp only [Matrix.mul_diagonal] at hh
+  exact mul_right_cancel₀ (hd j) hh
+
+theorem diagonalLeftCancel (d : n → ℂ) (hd : ∀ i, d i≠0)
+    (A B : Matrix n n ℂ) (h : Matrix.diagonal d*A=Matrix.diagonal d*B) : A=B := by
+  ext i j
+  have hh := congrArg (fun M : Matrix n n ℂ => M i j) h
+  simp only [Matrix.diagonal_mul] at hh
+  exact mul_left_cancel₀ (hd i) hh
+
+/-- An orthogonal partition after strictly positive diagonal filtering
+is already an orthogonal partition of projections before filtering. -/
+theorem unfilterProjectionPartition (b : n → ℝ) (hb : ∀ i, 0<b i)
+    (E : Fin 3 → Matrix n n ℂ)
+    (hE : ∀ i, (E i).IsHermitian)
+    (hsum : ∑ i, E i=1)
+    (horth : ∀ i j, i≠j →
+      (secondDiagonal b*E i*secondDiagonal b)*(secondDiagonal b*E j*secondDiagonal b)=0) :
+    (∀ i, E i*E i=E i) ∧ (∀ i j, i≠j → E i*E j=0) ∧
+    (∀ i, E i*secondDiagonal b=secondDiagonal b*E i) := by
+  let C := secondDiagonal b
+  let B := Matrix.diagonal (fun i => (b i:ℂ))
+  have hC : C*C=B := by
+    have h := secondDiagonalGram b (fun i => (hb i).le)
+    rw [(realDiagonalHermitian (fun i => Real.sqrt (b i))).eq] at h
+    exact h
+  have hc (i : n) : (Real.sqrt (b i):ℂ)≠0 := by exact_mod_cast (Real.sqrt_pos.2 (hb i)).ne'
+  have hd (i : n) : (b i:ℂ)≠0 := by exact_mod_cast (hb i).ne'
+  have hzero (i j : Fin 3) (hij : i≠j) : E i*B*E j=0 := by
+    apply diagonalSandwichInjective (fun i => (Real.sqrt (b i):ℂ)) hc
+    change C*(E i*B*E j)*C=C*0*C
+    rw [← hC,Matrix.mul_zero,Matrix.zero_mul]
+    calc
+      _ = (C*E i*C)*(C*E j*C) := by noncomm_ring
+      _ = 0 := horth i j hij
+  have hright (i : Fin 3) : E i*B=E i*B*E i := by
+    calc
+      _ = E i*B*(∑ j, E j) := by rw [hsum,Matrix.mul_one]
+      _ = ∑ j, E i*B*E j := by rw [Finset.mul_sum]
+      _ = _ := by
+        rw [Finset.sum_eq_single i]
+        · intro j hj hji
+          exact hzero i j (Ne.symm hji)
+        · simp
+  have hleft (i : Fin 3) : B*E i=E i*B*E i := by
+    calc
+      _ = (∑ j, E j)*B*E i := by rw [hsum,Matrix.one_mul]
+      _ = ∑ j, E j*B*E i := by rw [Finset.sum_mul,Finset.sum_mul]
+      _ = _ := by
+        rw [Finset.sum_eq_single i]
+        · intro j hj hji
+          exact hzero j i hji
+        · simp
+  have hcomm (i : Fin 3) : E i*B=B*E i := (hright i).trans (hleft i).symm
+  have horth' (i j : Fin 3) (hij : i≠j) : E i*E j=0 := by
+    apply diagonalRightCancel (fun i => (b i:ℂ)) hd
+    change E i*E j*B=0*B
+    rw [Matrix.zero_mul,Matrix.mul_assoc,hcomm j,← Matrix.mul_assoc]
+    exact hzero i j hij
+  have hidem (i : Fin 3) : E i*E i=E i := by
+    calc
+      _ = ∑ j, E i*E j := by
+        symm
+        rw [Finset.sum_eq_single i]
+        · intro j hj hji
+          exact horth' i j (Ne.symm hji)
+        · simp
+      _ = _ := by rw [← Finset.mul_sum,hsum,Matrix.mul_one]
+  exact ⟨hidem,horth',fun i => commuteDiagonalSqrt b (E i) (fun j => (hb j).le) (hcomm i)⟩
+
+end ProjectionAlgebra
+
+
 
 
 

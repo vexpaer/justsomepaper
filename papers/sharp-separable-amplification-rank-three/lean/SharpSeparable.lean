@@ -610,11 +610,11 @@ theorem productColumn_mulVec (x : m → ℂ) (y : n → ℂ) :
   simp [Matrix.mulVec, dotProduct, productColumn, productVector, ite_mul]
 
 theorem firstCompression_eq (J : Matrix (m × n) (m × n) ℂ) (x : m → ℂ) :
-    firstCompression J x = (productColumn x)ᴴ * J * productColumn x := by
+    firstCompression J x = Matrix.conjTranspose (productColumn (n := n) x) * J * productColumn (n := n) x := by
   classical
   ext k l
   simp only [firstCompression, Matrix.mul_apply, Matrix.conjTranspose_apply, productColumn,
-    Fintype.sum_prod_type, star_ite, star_zero, ite_mul, zero_mul, mul_ite, mul_zero]
+    Fintype.sum_prod_type, apply_ite, star_zero, ite_mul, zero_mul, mul_ite, mul_zero]
   simp only [Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, if_true]
   simp only [Finset.sum_mul]
   rw [Finset.sum_comm]
@@ -630,14 +630,11 @@ theorem productPositiveCompression (J : Matrix (m × n) (m × n) ℂ)
     (firstCompression J x).PosSemidef := by
   rw [firstCompression_eq]
   apply Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
-  · exact Matrix.isHermitian_conjTranspose_mul_mul _ hJ.1
+  · exact Matrix.isHermitian_conjTranspose_mul_mul (productColumn (n := n) x) hJ.1
   · intro y
     have h := hJ.2 x y
     rw [← productColumn_mulVec x y] at h
-    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
-    rw [Matrix.dotProduct_mulVec]
-    rw [← Matrix.star_mulVec, ← Matrix.dotProduct_mulVec]
-    exact h
+    simpa only [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul] using h
 
 theorem psdProductPositive (J : Matrix (m × n) (m × n) ℂ) (hJ : J.PosSemidef) :
     productPositive J :=
@@ -647,7 +644,7 @@ theorem firstCompression_single (J : Matrix (m × n) (m × n) ℂ) (i : m) :
     firstCompression J (Pi.single i 1) = operatorBlock J i i := by
   classical
   ext k l
-  simp [firstCompression, operatorBlock, Pi.single_apply, star_ite, ite_mul, mul_ite]
+  simp [firstCompression, operatorBlock, Pi.single_apply, apply_ite, ite_mul, mul_ite]
 
 /-- Exact expansion of a two-coordinate product compression. -/
 theorem firstCompression_pair (J : Matrix (m × n) (m × n) ℂ)
@@ -659,7 +656,7 @@ theorem firstCompression_pair (J : Matrix (m × n) (m × n) ℂ)
   ext k l
   simp only [firstCompression,operatorBlock,Pi.add_apply,star_add,Matrix.add_apply,
     Matrix.smul_apply,smul_eq_mul,add_mul,mul_add,Finset.sum_add_distrib,Pi.single_apply,
-    star_ite,star_zero,ite_mul,mul_ite,zero_mul,mul_zero]
+    apply_ite,star_zero,ite_mul,mul_ite,zero_mul,mul_zero]
   simp
   ring
 

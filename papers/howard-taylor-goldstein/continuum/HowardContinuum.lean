@@ -684,9 +684,9 @@ theorem finite_flux_bound (R lam f0 c : ℝ) (F dF m e : ℝ → ℝ)
     hdF.div (hF.pow 2) (fun s hs => pow_ne_zero _ (hn s hs))
   have hdH : ∀ s ∈ Ioo R (2*R), HasDerivAt H (D s) s := by
     intro s hs
-    have hh := ((hder s hs).inv (hn s (Ioo_subset_Icc_self hs))).neg
+    have hh := (hasDerivAt_const s (-1:ℝ)).div (hder s hs) (hn s (Ioo_subset_Icc_self hs))
     change HasDerivAt (fun x => -(F x)⁻¹) (dF s/(F s)^2) s
-    simpa only [neg_div, neg_neg] using hh
+    simpa [div_eq_mul_inv, Pi.div_apply] using hh
   have hiD : IntervalIntegrable D volume R (2*R) :=
     ContinuousOn.intervalIntegrable (uIcc_of_le hab ▸ hD)
   have him : IntervalIntegrable m volume R (2*R) :=

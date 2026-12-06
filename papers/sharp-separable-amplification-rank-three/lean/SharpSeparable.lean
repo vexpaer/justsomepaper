@@ -2023,7 +2023,10 @@ theorem rankThreeInLocalBases {p' q' : Type*}
     let z := localEmbedding (localEmbedding U V) (localEmbedding U' V') *ᵥ w
     (star z ⬝ᵥ (Matrix.kronecker J K *ᵥ z)).re ≤ (4/3)*u*v := by
   dsimp
-  rw [tensorCompressionExpectation U V U' V' J K]
+  have h := tensorCompressionExpectation U V U' V' J K
+    (pairedVector (fun r : Fin 3 × t => a r.1*b r.2))
+  simp only [Matrix.kronecker] at h
+  rw [h]
   exact unnormalizedRankThreeExpectation a b ha hb han hbn
     (localCompress U V J) (localCompress U' V' K) u v hu hv
     (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)

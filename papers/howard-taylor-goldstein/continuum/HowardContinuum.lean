@@ -39,8 +39,8 @@ def howardJet (r rp A b d n k g g1 g2 : ℂ) : ℂ :=
     ((rp*b+r*d)/2 + k^2*r*A + r*(b^2/4-n)/A)*g
 
 def residual (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
-  tgJet (P.rho z) (deriv P.rho z) (gap P c z)
-    (deriv P.U z) (deriv (deriv P.U) z) (P.N2 z) k
+  tgJet (P.rho z) ((deriv P.rho z : ℝ) : ℂ) (gap P c z)
+    ((deriv P.U z : ℝ) : ℂ) ((deriv (deriv P.U) z : ℝ) : ℂ) (P.N2 z) k
     (W z) (deriv W z) (deriv (deriv W) z)
 
 /-- Nontrivial classical eigenmode with rigid-lid boundary values. -/
@@ -63,7 +63,8 @@ theorem howard_transform_jet (r rp q q1 q2 n k g g1 g2 : ℂ)
       (q*g) (q1*g+q*g1) (q2*g+2*q1*g1+q*g2) =
     howardJet r rp (q^2) (2*q*q1) (2*q1^2+2*q*q2) n k g g1 g2 := by
   unfold tgJet howardJet
-  field_simp [hq] <;> ring
+  field_simp [hq]
+  ring
 
 /-- Pointwise potential estimate valid also when the numerator is negative. -/
 theorem potential_le (x a B M : ℝ) (ha : 0 < a) (hM : 0 ≤ M)
@@ -109,6 +110,7 @@ theorem continuous_localization {μ : Measure ℝ} (S : Set ℝ)
       ∫ x, θ*m x+C*(S.indicator m x) ∂μ := by
     apply integral_mono hvm hi
     intro x
+    change V x * m x ≤ θ * m x + C * S.indicator m x
     by_cases hx : x ∈ S
     · rw [Set.indicator_of_mem hx]
       have h1 := mul_le_mul_of_nonneg_right (hin x hx) (hm0 x)

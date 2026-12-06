@@ -1294,6 +1294,91 @@ theorem tensorSchmidtRankTwo (a : Fin 2 → ℝ) (b : n → ℝ)
   exact diagonalTensorTransfer (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
     J K 1 hJ hK (by norm_num) h1 h2
 
+
+/-- Exchange operator on two identical finite-dimensional factors. -/
+def exchange : Matrix (n × n) (n × n) ℂ :=
+  fun p q => if q = (p.2,p.1) then 1 else 0
+
+theorem exchangeHermitian : (exchange (n := n)).IsHermitian := by
+  apply Matrix.IsHermitian.mk
+  ext ⟨i,j⟩ ⟨k,l⟩
+  simp only [Matrix.conjTranspose_apply,exchange,Prod.mk.injEq,apply_ite,star_one,star_zero]
+  congr 1
+  constructor <;> rintro ⟨h1,h2⟩ <;> exact ⟨h2.symm,h1.symm⟩
+
+theorem exchangeMulVec (v : n × n → ℂ) :
+    exchange *ᵥ v = fun p => v (p.2,p.1) := by
+  classical
+  ext p
+  simp [Matrix.mulVec,dotProduct,exchange,ite_mul]
+
+theorem exchangeSquare : (exchange (n := n)) * exchange = 1 := by
+  classical
+  ext p q
+  simp only [Matrix.mul_apply,exchange,ite_mul,one_mul,zero_mul]
+  rw [Finset.sum_ite_eq']
+  simp [Matrix.one_apply,eq_comm]
+
+theorem exchangeProductPositive : productPositive (exchange (n := n)) := by
+  refine ⟨exchangeHermitian, ?_⟩
+  intro x y
+  rw [exchangeMulVec]
+  have heq :
+      star (productVector x y) ⬝ᵥ (fun p : n × n => productVector x y (p.2,p.1)) =
+        star (∑ i, x i*star (y i)) * (∑ j, x j*star (y j)) := by
+    simp only [dotProduct,productVector,Pi.star_apply,star_mul,star_star,
+      Fintype.sum_prod_type,star_sum,Finset.sum_mul,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  rw [heq]
+  exact star_mul_self_nonneg _
+
+/-- The actual positive antisymmetric operator W=I−F. -/
+def wernerHolevo : Matrix (n × n) (n × n) ℂ := 1-exchange
+
+theorem wernerHolevoHermitian : (wernerHolevo (n := n)).IsHermitian :=
+  Matrix.isHermitian_one.sub exchangeHermitian
+
+theorem wernerHolevoSquare :
+    (wernerHolevo (n := n))*wernerHolevo = wernerHolevo+wernerHolevo := by
+  simp only [wernerHolevo,Matrix.sub_mul,Matrix.mul_sub,Matrix.one_mul,Matrix.mul_one,
+    exchangeSquare]
+  abel
+
+theorem wernerHolevoPsd : (wernerHolevo (n := n)).PosSemidef := by
+  have h := Matrix.posSemidef_conjTranspose_mul_self (wernerHolevo (n := n))
+  rw [wernerHolevoHermitian.eq,wernerHolevoSquare] at h
+  have h' := h.smul (α := ℝ) (show 0 ≤ 1/2 by norm_num)
+  convert h' using 1
+  ext p q
+  simp only [Matrix.smul_apply,Matrix.add_apply,RCLike.real_smul_eq_coe_mul (K := ℂ)]
+  push_cast
+  ring
+
+theorem wernerHolevoDeficit : productPositive (1-(wernerHolevo (n := n))) := by
+  unfold wernerHolevo
+  rw [sub_sub_cancel]
+  exact exchangeProductPositive
+
+theorem qutritExchangeTrace : Matrix.trace (exchange (n := Fin 3)) = 3 := by
+  simp [Matrix.trace,Matrix.diag_apply,exchange,Fintype.sum_prod_type,Fin.sum_univ_three]
+
+theorem qutritWernerHolevoSquareTrace :
+    Matrix.trace ((wernerHolevo (n := Fin 3))*wernerHolevo) = 12 := by
+  rw [wernerHolevoSquare,Matrix.trace_add]
+  simp only [wernerHolevo,Matrix.trace_sub,Matrix.trace_one,qutritExchangeTrace]
+  norm_num [Fintype.card_prod]
+
+/-- Explicit qutrit antisymmetric witness attains exactly 4/3 in the
+normalized maximally-entangled Schmidt contraction. -/
+theorem qutritWernerHolevoAttains :
+    (Matrix.trace ((wernerHolevo (n := Fin 3))*wernerHolevo) / 9).re = 4/3 := by
+  rw [qutritWernerHolevoSquareTrace]
+  norm_num [Complex.div_re,Complex.normSq]
+
 end Bipartite
 
 end SharpSeparable

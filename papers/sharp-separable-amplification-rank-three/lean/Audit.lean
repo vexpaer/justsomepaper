@@ -98,3 +98,15 @@ import SharpSeparable
 #print axioms SharpSeparable.jointDiagonalFilter
 #print axioms SharpSeparable.tensorSchmidtRankThree
 #print axioms SharpSeparable.tensorSchmidtRankTwo
+
+#print axioms SharpSeparable.exchangeHermitian
+#print axioms SharpSeparable.exchangeMulVec
+#print axioms SharpSeparable.exchangeSquare
+#print axioms SharpSeparable.exchangeProductPositive
+#print axioms SharpSeparable.wernerHolevoHermitian
+#print axioms SharpSeparable.wernerHolevoSquare
+#print axioms SharpSeparable.wernerHolevoPsd
+#print axioms SharpSeparable.wernerHolevoDeficit
+#print axioms SharpSeparable.qutritExchangeTrace
+#print axioms SharpSeparable.qutritWernerHolevoSquareTrace
+#print axioms SharpSeparable.qutritWernerHolevoAttains

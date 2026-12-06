@@ -28,3 +28,5 @@ Added the explicit first-party diagonal filter, Frobenius-square trace decomposi
 Added the Kronecker reference operator and second-party congruence. originalFilteredRankTwo/Three now state bounds on the fully filtered original J from positivity and product positivity of 1−J. CI pending.
 
 Added full trace Cauchy–Schwarz, diagonal Schmidt filters and rank-two/three tensor contraction statements in the Schmidt basis. New statements pending CI; arbitrary-basis Schmidt decomposition, sharpness and equality classification remain.
+
+Added the exchange operator, antisymmetric Werner–Holevo PSD/product-deficit witness and exact qutrit trace value 4/3. CI pending; connecting the witness to the Schmidt contraction and proving arbitrary-basis/rigidity remain.

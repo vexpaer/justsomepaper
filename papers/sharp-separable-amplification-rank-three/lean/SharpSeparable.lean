@@ -4703,4 +4703,97 @@ theorem saturatedSpectatorFilter (a : Fin 3 → ℝ) (b : n → ℝ)
 
 end UnitaryNormalForm
 
+
+section CompleteStatement
+
+variable {p p' q q' : Type*} [Fintype p] [DecidableEq p] [Fintype p'] [DecidableEq p']
+  [Fintype q] [DecidableEq q] [Fintype q'] [DecidableEq q']
+variable [Nonempty p] [Nonempty p'] [Nonempty q] [Nonempty q']
+
+/-- Equality witness with both original compressions explicitly in
+Werner–Holevo form and with positive Schmidt coefficients. -/
+def rankThreeEqualityWitness (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ) : Prop :=
+  ∃ (U : Matrix p (Fin 3) ℂ) (W : Matrix p' (Fin 3) ℂ)
+      (V : Matrix q (Fin Y.rank) ℂ) (Z : Matrix q' (Fin Y.rank) ℂ)
+      (a : Fin 3 → ℝ) (b : Fin Y.rank → ℝ),
+      Uᴴ*U=1 ∧ Wᴴ*W=1 ∧ Vᴴ*V=1 ∧ Zᴴ*Z=1 ∧
+      X=U*Matrix.diagonal (fun k => (a k:ℂ))*Wᴴ ∧
+      Y=V*Matrix.diagonal (fun k => (b k:ℂ))*Zᴴ ∧
+      (∀ j, 0<b j) ∧ (∀ i, a i=1/Real.sqrt 3) ∧
+      ((separableOverlap J)⁻¹ • localCompress U V J)ᵀ =
+        (separableOverlap K)⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K ∧
+      rankThreeNormalForm ((separableOverlap J)⁻¹ • localCompress U V J) ∧
+      rankThreeNormalForm ((separableOverlap K)⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K)
+
+theorem rankThreeEqualityWitnessOfSaturation (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hu : 0 < separableOverlap J) (hv : 0 < separableOverlap K)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
+      (4/3)*separableOverlap J*separableOverlap K) :
+    rankThreeEqualityWitness X Y J K := by
+  obtain ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hf,ht,hw⟩ :=
+    sharpRankThreeRigidity X Y hX hY hr J K hJ hK hu hv he
+  have hj := rankThreeNormalFormTranspose _ hw
+  rw [← ht,Matrix.transpose_transpose] at hj
+  exact ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hf,ht,hj,hw⟩
+
+/-- The original rank-three equality theorem without any assumption about
+which of the two grouped testers has smaller Schmidt rank. -/
+theorem sharpMinimumRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : min X.rank Y.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hu : 0 < separableOverlap J) (hv : 0 < separableOverlap K)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
+      (4/3)*separableOverlap J*separableOverlap K) :
+    (X.rank=3 ∧ rankThreeEqualityWitness X Y J K) ∨
+    (Y.rank=3 ∧ rankThreeEqualityWitness Y X (swapParties J) (swapParties K)) := by
+  by_cases h : X.rank≤Y.rank
+  · rw [min_eq_left h] at hr
+    exact Or.inl ⟨hr,rankThreeEqualityWitnessOfSaturation X Y hX hY hr J K hJ hK hu hv he⟩
+  · rw [min_eq_right (le_of_not_ge h)] at hr
+    refine Or.inr ⟨hr,rankThreeEqualityWitnessOfSaturation Y X hY hX hr
+      (swapParties J) (swapParties K) (swapPartiesPsd J hJ) (swapPartiesPsd K hK) ?_ ?_ ?_⟩
+    · simpa only [separableOverlapSwap] using hu
+    · simpa only [separableOverlapSwap] using hv
+    · rw [groupedSwapExpectation,separableOverlapSwap,separableOverlapSwap]
+      exact he
+
+theorem generalMinimumRankAmplification (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : 2≤min X.rank Y.rank)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤
+      ((min X.rank Y.rank:ℕ):ℝ)/2*separableOverlap J*separableOverlap K := by
+  have hu := separableOverlapNonneg J hJ
+  have hv := separableOverlapNonneg K hK
+  by_cases h : X.rank≤Y.rank
+  · rw [min_eq_left h] at hr ⊢
+    exact groupedGeneralRankBound X Y hX hY hr J K _ _ hu hv hJ hK
+      (separableOverlapBound J hJ.isHermitian) (separableOverlapBound K hK.isHermitian)
+  · rw [min_eq_right (le_of_not_ge h)] at hr ⊢
+    rw [← groupedSwapExpectation X Y J K]
+    exact groupedGeneralRankBound Y X hY hX hr (swapParties J) (swapParties K) _ _ hu hv
+      (swapPartiesPsd J hJ) (swapPartiesPsd K hK)
+      (swapPartiesOverlap J _ (separableOverlapBound J hJ.isHermitian))
+      (swapPartiesOverlap K _ (separableOverlapBound K hK.isHermitian))
+
+end CompleteStatement
+
+theorem lowRankIdentitySharpness (r : ℕ) (hr : 0<r) (hr2 : r≤2) :
+    (flatTester r).rank=r ∧ testerNormSq (flatTester r)=1 ∧
+    (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ).PosSemidef ∧
+    (star (groupedTester (flatTester r) (flatTester r)) ⬝ᵥ
+      (Matrix.kronecker (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) 1 *ᵥ
+        groupedTester (flatTester r) (flatTester r))).re =
+      amplificationConstant r*separableOverlap (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ)*
+        separableOverlap (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) := by
+  letI : Nonempty (Fin r) := ⟨⟨0,hr⟩⟩
+  refine ⟨flatTesterRank r hr,flatTesterNorm r hr,Matrix.PosSemidef.one,?_⟩
+  rw [identitySeparableOverlap,amplificationConstant,if_pos hr2,mul_one,mul_one]
+  exact flatIdentityAttains r hr
+
 end SharpSeparable

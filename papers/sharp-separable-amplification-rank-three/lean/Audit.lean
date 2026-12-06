@@ -271,3 +271,8 @@ import SharpSeparable
 #print axioms SharpSeparable.rankThreeNormalFormTranspose
 #print axioms SharpSeparable.spectatorFilterIntertwines
 #print axioms SharpSeparable.saturatedSpectatorFilter
+
+#print axioms SharpSeparable.rankThreeEqualityWitnessOfSaturation
+#print axioms SharpSeparable.sharpMinimumRankThreeRigidity
+#print axioms SharpSeparable.generalMinimumRankAmplification
+#print axioms SharpSeparable.lowRankIdentitySharpness

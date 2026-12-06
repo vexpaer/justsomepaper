@@ -1056,6 +1056,72 @@ theorem finite_cutoff_assembly {ι : Type*} (s : Finset ι)
     nlinarith
   exact (mul_le_mul_right₀ (mul_pos hk hpos)).mp htarget
 
+
+def powerMode (P : Profile) (p : ℝ) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  W z / realPower p (gap P c z)
+
+def powerModeQ1 (P : Profile) (p : ℝ) (c : ℂ) (z : ℝ) : ℂ :=
+  (p:ℂ)*realPower p (gap P c z)*((deriv P.U z : ℝ) : ℂ)/gap P c z
+
+def powerModeD (P : Profile) (p : ℝ) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  (deriv W z-powerModeQ1 P p c z*powerMode P p c W z)/realPower p (gap P c z)
+
+def powerModeFlux (P : Profile) (p : ℝ) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  (P.rho z : ℂ)*(realPower p (gap P c z))^2*powerModeD P p c W z
+
+def powerModeCoef (P : Profile) (p k : ℝ) (c : ℂ) (z : ℝ) : ℂ :=
+  powerCoefficient (P.rho z) ((deriv P.rho z : ℝ) : ℂ) (gap P c z)
+    ((deriv P.U z : ℝ) : ℂ) ((deriv (deriv P.U) z : ℝ) : ℂ) (P.N2 z) k
+    (p:ℂ) (realPower p (gap P c z))
+
+theorem physical_power_flux_interior (P : Profile) (p k : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hm : UnstableMode P k c W) (z : ℝ) (hz : z ∈ Ioo 0 P.D) :
+    HasDerivAt (powerMode P p c W) (powerModeD P p c W z) z ∧
+    HasDerivAt (powerModeFlux P p c W)
+      (powerModeCoef P p k c z * powerMode P p c W z) z := by
+  rcases hm with ⟨hk,hc,hWs,h0,hD,hnm,hODE⟩
+  have hnh : Icc (0:ℝ) P.D ∈ 𝓝 z := Icc_mem_nhds hz.1 hz.2
+  have hU := P.U_smooth.contDiffAt hnh
+  have hR := P.rho_smooth.contDiffAt hnh
+  have hW := hWs.contDiffAt hnh
+  have hU1 : HasDerivAt P.U (deriv P.U z) z :=
+    (hU.differentiableAt (by norm_num)).hasDerivAt
+  have hU2 : HasDerivAt (deriv P.U) (deriv (deriv P.U) z) z :=
+    ((hU.derivWithin (m := 1) (by norm_num)).differentiableAt_one).hasDerivAt
+  have hW1 : HasDerivAt W (deriv W z) z :=
+    (hW.differentiableAt (by norm_num)).hasDerivAt
+  have hW2 : HasDerivAt (deriv W) (deriv (deriv W) z) z :=
+    ((hW.derivWithin (m := 1) (by norm_num)).differentiableAt_one).hasDerivAt
+  have hR1 : HasDerivAt (fun y => (P.rho y : ℂ)) ((deriv P.rho z : ℝ) : ℂ) z :=
+    (hR.differentiableAt (by norm_num)).hasDerivAt.ofReal_comp
+  have hA : HasDerivAt (gap P c) ((deriv P.U z : ℝ) : ℂ) z := by
+    change HasDerivAt (fun y => (P.U y : ℂ) - c) ((deriv P.U z : ℝ) : ℂ) z
+    exact hU1.ofReal_comp.sub_const c
+  have hs := gap_slit P c hc z
+  have hn := realPower_ne_zero p (gap_ne_zero P c hc z)
+  have hq : HasDerivAt (fun y => realPower p (gap P c y)) (powerModeQ1 P p c z) z :=
+    realPower_hasDerivAt p hA hs
+  let q2 := (p:ℂ)*realPower p (gap P c z)*((deriv (deriv P.U) z : ℝ) : ℂ)/gap P c z +
+    (p:ℂ)*((p:ℂ)-1)*realPower p (gap P c z)*((deriv P.U z : ℝ) : ℂ)^2/(gap P c z)^2
+  have hq1 : HasDerivAt (powerModeQ1 P p c) q2 z :=
+    realPower_second_deriv p hA hU2.ofReal_comp hs
+  have hg : HasDerivAt (powerMode P p c W) (powerModeD P p c W z) z :=
+    quotient_first_jet hW1 hq hn
+  let g2 := (deriv (deriv W) z-q2*powerMode P p c W z-
+    2*powerModeQ1 P p c z*powerModeD P p c W z)/realPower p (gap P c z)
+  have hg1 : HasDerivAt (powerModeD P p c W) g2 z :=
+    quotient_second_jet hW1 hW2 hq hq1 hn
+  have ht : powerJet (P.rho z) ((deriv P.rho z : ℝ) : ℂ) (gap P c z)
+    ((deriv P.U z : ℝ) : ℂ) ((deriv (deriv P.U) z : ℝ) : ℂ) (P.N2 z) k
+      (p:ℂ) (realPower p (gap P c z)) (powerMode P p c W z) (powerModeD P p c W z) g2 = 0 := by
+    exact original_to_power_jet (P.rho z) ((deriv P.rho z : ℝ) : ℂ) (gap P c z)
+      ((deriv P.U z : ℝ) : ℂ) ((deriv (deriv P.U) z : ℝ) : ℂ) (P.N2 z) k
+      (p:ℂ) (realPower p (gap P c z)) (W z) (deriv W z) (deriv (deriv W) z) 
+      (gap_ne_zero P c hc z) hn (hODE z hz)
+  exact ⟨hg, power_flux_from_jets hR1 hq hg1 ht⟩
+
+#print axioms physical_power_flux_interior
+
 #print axioms finite_cutoff_assembly
 
 #print axioms cross_term_bound

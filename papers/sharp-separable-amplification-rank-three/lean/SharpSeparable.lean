@@ -654,10 +654,26 @@ theorem firstCompression_pair (J : Matrix (m × n) (m × n) ℂ)
       (star q*p) • operatorBlock J j i + (star q*q) • operatorBlock J j j := by
   classical
   ext k l
+  have hs (u v : m) (r t : ℂ) :
+      (∑ x, ∑ y, star ((Pi.single u r) x) * J (x,k) (y,l) * (Pi.single v t) y) =
+        star r * J (u,k) (v,l) * t := by
+    calc
+      _ = ∑ x, star ((Pi.single u r) x) * J (x,k) (v,l) * t := by
+        apply Finset.sum_congr rfl
+        intro x hx
+        rw [Finset.sum_eq_single v]
+        · simp
+        · intro y hy hne
+          simp [Pi.single_apply,hne]
+        · simp
+      _ = _ := by
+        rw [Finset.sum_eq_single u]
+        · simp
+        · intro x hx hne
+          simp [Pi.single_apply,hne]
+        · simp
   simp only [firstCompression,operatorBlock,Pi.add_apply,star_add,Matrix.add_apply,
-    Matrix.smul_apply,smul_eq_mul,add_mul,mul_add,Finset.sum_add_distrib,Pi.single_apply,
-    apply_ite,star_zero,ite_mul,mul_ite,zero_mul,mul_zero]
-  simp
+    Matrix.smul_apply,smul_eq_mul,add_mul,mul_add,Finset.sum_add_distrib,hs]
   ring
 
 theorem operatorBlock_adjoint (J : Matrix (m × n) (m × n) ℂ)
@@ -687,8 +703,9 @@ theorem productPositivePhaseTests (J : Matrix (m × n) (m × n) ℂ)
     rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
     convert h using 1
     ext k l
-    simp [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
-      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.star_def]
+    simp only [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+      smul_eq_mul, RCLike.real_smul_eq_coe_mul (K := ℂ), star_one, star_neg,
+      Complex.star_def, Complex.conj_ofReal, mul_one, one_mul, neg_mul, mul_neg]
     push_cast
     field_simp [hsC] <;> ring
   · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (-1:ℂ))).smul
@@ -696,8 +713,9 @@ theorem productPositivePhaseTests (J : Matrix (m × n) (m × n) ℂ)
     rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
     convert h using 1
     ext k l
-    simp [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
-      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.star_def]
+    simp only [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+      smul_eq_mul, RCLike.real_smul_eq_coe_mul (K := ℂ), star_one, star_neg,
+      Complex.star_def, Complex.conj_ofReal, mul_one, one_mul, neg_mul, mul_neg]
     push_cast
     field_simp [hsC] <;> ring
   · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (-Complex.I:ℂ))).smul
@@ -738,11 +756,17 @@ theorem operatorBlock_sub (J K : Matrix (m × n) (m × n) ℂ) (i j : m) :
 
 theorem hermitianPart_neg (Y : Matrix n n ℂ) :
     hermitianPart (-Y) = -hermitianPart Y := by
-  simp [hermitianPart,Matrix.conjTranspose_neg,smul_neg,← neg_add]
+  ext k l
+  simp only [hermitianPart,Matrix.conjTranspose_neg,Matrix.smul_apply,Matrix.add_apply,
+    Matrix.neg_apply,smul_eq_mul]
+  ring
 
 theorem imaginaryPart_neg (Y : Matrix n n ℂ) :
     imaginaryPart (-Y) = -imaginaryPart Y := by
-  simp [imaginaryPart,Matrix.conjTranspose_neg,smul_neg,neg_sub_neg_eq_sub,neg_sub]
+  ext k l
+  simp only [imaginaryPart,Matrix.conjTranspose_neg,Matrix.smul_apply,Matrix.sub_apply,
+    Matrix.neg_apply,smul_eq_mul]
+  ring
 
 theorem phaseTests_neg (A B H L : Matrix n n ℂ)
     (h : phaseTests A B (-H) (-L)) : phaseTests A B H L := by

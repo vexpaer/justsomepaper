@@ -3651,7 +3651,13 @@ theorem saturatedOperatorPartialIsometries (a : Fin 3 → ℝ) (b : n → ℝ)
     operatorBlock J i j*C=C*operatorBlock J i j
   intro i j hij
   obtain ⟨k,hik,hjk⟩ : ∃ k : Fin 3, i≠k ∧ j≠k := by
-    fin_cases i <;> fin_cases j <;> try contradiction <;> decide
+    fin_cases i <;> fin_cases j <;> try contradiction
+    · exact ⟨2, by decide, by decide⟩
+    · exact ⟨1, by decide, by decide⟩
+    · exact ⟨2, by decide, by decide⟩
+    · exact ⟨0, by decide, by decide⟩
+    · exact ⟨1, by decide, by decide⟩
+    · exact ⟨0, by decide, by decide⟩
   let Z := operatorBlock J i j
   let Y := operatorBlock F i j
   have hYC : Y=C*Z*C := hYP i j

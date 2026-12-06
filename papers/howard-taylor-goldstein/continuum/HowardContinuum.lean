@@ -1120,6 +1120,46 @@ theorem physical_power_flux_interior (P : Profile) (p k : ℝ) (c : ℂ) (W : �
       (gap_ne_zero P c hc z) hn (hODE z hz)
   exact ⟨hg, power_flux_from_jets hR1 hq hg1 ht⟩
 
+
+/-- Real flux derivative of a complex divergence-form equation. -/
+theorem real_power_flux_derivative {V V1 F F1 : ℝ → ℂ} {z : ℝ}
+    (hV : HasDerivAt V (V1 z) z) (hF : HasDerivAt F (F1 z) z) :
+    HasDerivAt (fun y => (F y).re*(V y).re+(F y).im*(V y).im)
+      ((F1 z).re*(V z).re+(F z).re*(V1 z).re+
+       ((F1 z).im*(V z).im+(F z).im*(V1 z).im)) z := by
+  exact ((complex_derivative_re hF).mul (complex_derivative_re hV)).add
+    ((complex_derivative_im hF).mul (complex_derivative_im hV))
+
+/-- Pointwise complex flux coercivity: residual errors smaller than half the
+principal rotated coefficient preserve the positive mass and derivative terms. -/
+theorem rotated_flux_coercivity (A R v dv : ℂ) (sigma k : ℝ)
+    (hs : 0 < sigma) (hA : sigma*‖A‖ ≤ A.re)
+    (hR : ‖R‖ ≤ (sigma/2)*k^2) :
+    sigma*(‖A‖*‖dv‖^2)+(sigma/2)*k^2*(‖A‖*‖v‖^2) ≤
+      (A*(k^2+R)*v).re*v.re+(A*dv).re*dv.re+
+      ((A*(k^2+R)*v).im*v.im+(A*dv).im*dv.im) := by
+  have hAR : -(‖A‖*‖R‖) ≤ (A*R).re := by
+    have h := Complex.abs_re_le_norm (A*R)
+    rw [norm_mul] at h
+    exact (abs_le.mp h).1
+  have hcoeff : (sigma/2)*k^2*‖A‖ ≤ (A*(k^2+R)).re := by
+    have h1 := mul_le_mul_of_nonneg_left hR (norm_nonneg A)
+    have h2 := mul_le_mul_of_nonneg_left hA (sq_nonneg k)
+    have he : (A*(k^2+R)).re = k^2*A.re+(A*R).re := by
+      push_cast
+      rw [mul_add, Complex.add_re]
+      simp [Complex.mul_re, pow_two]
+    rw [he]
+    nlinarith
+  have h1 := mul_le_mul_of_nonneg_right hA (sq_nonneg ‖dv‖)
+  have h2 := mul_le_mul_of_nonneg_right hcoeff (sq_nonneg ‖v‖)
+  rw [Complex.sq_norm, Complex.normSq_apply] at h1 h2
+  simp only [Complex.mul_re, Complex.mul_im] at h2 ⊢
+  nlinarith
+
+#print axioms real_power_flux_derivative
+#print axioms rotated_flux_coercivity
+
 #print axioms physical_power_flux_interior
 
 #print axioms finite_cutoff_assembly

@@ -209,3 +209,7 @@ import SharpSeparable
 
 #print axioms SharpSeparable.supportedSquareRigidity
 #print axioms SharpSeparable.gramPartialIsometryCoherence
+
+#print axioms SharpSeparable.secondFilteredBlockDiagonal
+#print axioms SharpSeparable.unfilterSupport
+#print axioms SharpSeparable.saturatedOperatorProjections

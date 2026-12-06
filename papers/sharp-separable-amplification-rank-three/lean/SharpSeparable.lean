@@ -2380,7 +2380,9 @@ theorem saturatedFilteredDefects (B : Matrix n n ℂ)
       P k*hermitianPart (operatorBlock J i j)=0 ∧
       hermitianPart (operatorBlock J i j)*P k=0 ∧
       P k*imaginaryPart (operatorBlock J i j)=0 ∧
-      imaginaryPart (operatorBlock J i j)*P k=0) := by
+      imaginaryPart (operatorBlock J i j)*P k=0 ∧
+      hermitianPart (operatorBlock J i j)*hermitianPart (operatorBlock J i j)=
+        (1/4:ℂ) • ((P i+P j)*(P i+P j))) := by
   let P := fun i : Fin 3 => B-operatorBlock J i i
   have hp (i : Fin 3) : (P i).PosSemidef := diagonalDefectPsd B J hD i
   have hup (i : Fin 3) : (B-P i).PosSemidef := by
@@ -2441,7 +2443,7 @@ theorem saturatedFilteredDefects (B : Matrix n n ℂ)
   refine ⟨hab,hbc,hsum,hv,ho,?_⟩
   intro i j k hij hik hjk
   have h := hsup i j k hij hik hjk
-  exact ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩
+  exact ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.2.2.1⟩
 
 
 end Bipartite
@@ -3398,6 +3400,85 @@ theorem gramPartialIsometryCoherence (A B C : Matrix n n ℂ)
   have hh := congrArg (fun M : Matrix n n ℂ => Cᴴ*M) h
   simp only [Matrix.mul_add,← Matrix.mul_assoc,hAC,hBC,Matrix.neg_mul,Matrix.mul_zero] at hh
   exact neg_eq_iff_eq_neg.mp (eq_neg_of_add_eq_zero_left hh)
+
+
+
+/-- The second diagonal filter acts by the same two-sided sandwich on
+every block, including off-diagonal blocks. -/
+theorem secondFilteredBlockDiagonal {m : Type*} [Fintype m] [DecidableEq m]
+    (b : n → ℝ) (J : Matrix (m × n) (m × n) ℂ) (i j : m) :
+    operatorBlock (secondFiltered (secondDiagonal b) J) i j =
+      secondDiagonal b*operatorBlock J i j*secondDiagonal b := by
+  unfold secondFiltered
+  rw [referenceAdjoint,(realDiagonalHermitian (fun i => Real.sqrt (b i))).eq]
+  unfold secondDiagonal
+  rw [referenceDiagonalMatrix]
+  ext k l
+  simp only [operatorBlock,Matrix.mul_diagonal,Matrix.diagonal_mul]
+
+/-- A strictly positive diagonal sandwich preserves and reflects
+a zero product with a commuting projection. -/
+theorem unfilterSupport (b : n → ℝ) (hb : ∀ i, 0<b i)
+    (E Z : Matrix n n ℂ) (hcomm : E*secondDiagonal b=secondDiagonal b*E)
+    (h : E*(secondDiagonal b*Z*secondDiagonal b)=0) :
+    E*Z=0 := by
+  have hc (i : n) : (Real.sqrt (b i):ℂ)≠0 := by exact_mod_cast (Real.sqrt_pos.2 (hb i)).ne'
+  apply diagonalSandwichInjective _ hc
+  change secondDiagonal b*(E*Z)*secondDiagonal b=secondDiagonal b*0*secondDiagonal b
+  rw [Matrix.mul_zero,Matrix.zero_mul]
+  calc
+    _ = (secondDiagonal b*E)*Z*secondDiagonal b := by noncomm_ring
+    _ = E*(secondDiagonal b*Z*secondDiagonal b) := by rw [← hcomm]; noncomm_ring
+    _ = _ := h
+
+set_option maxHeartbeats 4000000 in
+/-- Orthogonal filtered defects induce orthogonal unfiltered projections
+with exactly the diagonal blocks of a normalized saturating operator. -/
+theorem saturatedOperatorProjections (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0<b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J))
+    (he : tracePair (firstFiltered a (secondFiltered (secondDiagonal b) J))
+      (firstFiltered a (secondFiltered (secondDiagonal b) J))=4/3) :
+    let E := fun i : Fin 3 => 1-operatorBlock J i i
+    a 0=a 1 ∧ a 1=a 2 ∧
+      (∀ i, (E i).IsHermitian) ∧ (∑ i, E i=1) ∧
+      (∀ i, E i*E i=E i) ∧ (∀ i j, i≠j → E i*E j=0) ∧
+      (∀ i, E i*secondDiagonal b=secondDiagonal b*E i) := by
+  let C := secondDiagonal b
+  let B := Cᴴ*C
+  let F := secondFiltered C J
+  let E := fun i : Fin 3 => 1-operatorBlock J i i
+  let P := fun i : Fin 3 => B-operatorBlock F i i
+  have hCh : C.IsHermitian := realDiagonalHermitian _
+  have hC : B=C*C := by dsimp [B]; rw [hCh.eq]
+  have hE (i : Fin 3) : (E i).IsHermitian :=
+    Matrix.isHermitian_one.sub (diagonalBlockPsd J (psdProductPositive J hJ) i).isHermitian
+  have hP (i : Fin 3) : P i=C*E i*C := by
+    dsimp [P,E,F,C]
+    rw [secondFilteredBlockDiagonal]
+    change B-secondDiagonal b*operatorBlock J i i*secondDiagonal b =
+      secondDiagonal b*(1-operatorBlock J i i)*secondDiagonal b
+    rw [hC]
+    change secondDiagonal b*secondDiagonal b-secondDiagonal b*operatorBlock J i i*secondDiagonal b=_
+    noncomm_ring
+  obtain ⟨hflat1,hflat2,hsum,hv,horth,hsupport⟩ := saturatedFilteredDefects B F a ha han
+    (Matrix.posSemidef_conjTranspose_mul_self C) (secondDiagonalNorm b (fun i => (hb i).le) hbn)
+    (secondFilteredPsd C J hJ) (secondFilteredDeficit C J hD) he
+  change P 0+P 1+P 2=B at hsum
+  change ∀ i j, i≠j → P i*P j=0 at horth
+  have hc (i : n) : (Real.sqrt (b i):ℂ)≠0 := by exact_mod_cast (Real.sqrt_pos.2 (hb i)).ne'
+  have hsumE : ∑ i, E i=1 := by
+    rw [Fin.sum_univ_three]
+    apply diagonalSandwichInjective _ hc
+    change C*(E 0+E 1+E 2)*C=C*1*C
+    simp only [Matrix.mul_add,Matrix.add_mul,Matrix.mul_one,← hP]
+    rw [hsum,hC]
+  have horthE (i j : Fin 3) (hij : i≠j) :
+      (C*E i*C)*(C*E j*C)=0 := by rw [← hP,← hP]; exact horth i j hij
+  obtain ⟨hi,ho,hcom⟩ := unfilterProjectionPartition b hb E hE hsumE horthE
+  exact ⟨hflat1,hflat2,hE,hsumE,hi,ho,hcom⟩
 
 
 end ProjectionAlgebra

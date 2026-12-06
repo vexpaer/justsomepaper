@@ -703,8 +703,10 @@ theorem productPositivePhaseTests (J : Matrix (m × n) (m × n) ℂ)
     rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
     convert h using 1
     ext k l
-    simp [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
-      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ)]
+    change ((s/2:ℝ):ℂ)*(operatorBlock J i i k l) + ((1/(2*s):ℝ):ℂ)*(operatorBlock J j j k l) + (1/2:ℂ)*((operatorBlock J i j k l)+((operatorBlock J i j)ᴴ k l)) = ((1/(2*s):ℝ):ℂ)*((star (s:ℂ)*(s:ℂ))*(operatorBlock J i i k l) + (star (s:ℂ)*(1:ℂ))*(operatorBlock J i j k l) + (star (1:ℂ)*(s:ℂ))*((operatorBlock J i j)ᴴ k l) + (star (1:ℂ)*(1:ℂ))*(operatorBlock J j j k l))
+    have hstar : star (s:ℂ) = (s:ℂ) := by simp
+    rw [hstar]
+    simp only [star_one,star_neg,one_mul,mul_one,neg_mul,mul_neg,neg_neg]
     push_cast
     field_simp [hsC] <;> ring
   · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (-1:ℂ))).smul
@@ -712,8 +714,10 @@ theorem productPositivePhaseTests (J : Matrix (m × n) (m × n) ℂ)
     rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
     convert h using 1
     ext k l
-    simp [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
-      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ)]
+    change ((s/2:ℝ):ℂ)*(operatorBlock J i i k l) + ((1/(2*s):ℝ):ℂ)*(operatorBlock J j j k l) - (1/2:ℂ)*((operatorBlock J i j k l)+((operatorBlock J i j)ᴴ k l)) = ((1/(2*s):ℝ):ℂ)*((star (s:ℂ)*(s:ℂ))*(operatorBlock J i i k l) + (star (s:ℂ)*(-1:ℂ))*(operatorBlock J i j k l) + (star (-1:ℂ)*(s:ℂ))*((operatorBlock J i j)ᴴ k l) + (star (-1:ℂ)*(-1:ℂ))*(operatorBlock J j j k l))
+    have hstar : star (s:ℂ) = (s:ℂ) := by simp
+    rw [hstar]
+    simp only [star_one,star_neg,one_mul,mul_one,neg_mul,mul_neg,neg_neg]
     push_cast
     field_simp [hsC] <;> ring
   · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (-Complex.I:ℂ))).smul

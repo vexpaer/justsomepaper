@@ -5026,8 +5026,8 @@ variable {n r : Type*} [Fintype n] [DecidableEq n] [Fintype r] [DecidableEq r]
 also conjugate its Schmidt filter into three identical blocks. -/
 theorem spectatorFilterMatrixForm (C : Matrix n n ℂ)
     (W : Fin 3 → Matrix n r ℂ) (T : Matrix r r ℂ)
-    (hV : (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)ᴴ*
-      (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)=1)
+    (hV : ((fun x (p : Fin 3 × r) => W p.1 x p.2) : Matrix n (Fin 3 × r) ℂ)ᴴ*
+      ((fun x (p : Fin 3 × r) => W p.1 x p.2) : Matrix n (Fin 3 × r) ℂ)=1)
     (hT : ∀ i, C*W i=W i*T) :
     let V : Matrix n (Fin 3 × r) ℂ := fun x p => W p.1 x p.2
     Vᴴ*C*V=referenceOperator (m:=Fin 3) T := by
@@ -5036,7 +5036,8 @@ theorem spectatorFilterMatrixForm (C : Matrix n n ℂ)
     ext x ⟨i,j⟩
     change (C*W i) x j=_
     rw [hT i]
-    simp only [Matrix.mul_apply,referenceOperator,Fintype.sum_prod_type,V,mul_ite,mul_zero]
+    change (∑ a, W i x a * T a j) = ∑ p : Fin 3 × r, V x p * referenceOperator T p (i,j)
+    simp only [referenceOperator,Fintype.sum_prod_type,V,mul_ite,mul_zero]
     rw [Finset.sum_eq_single i]
     · simp
     · intro b hb hbi
@@ -5047,10 +5048,10 @@ theorem spectatorFilterMatrixForm (C : Matrix n n ℂ)
 
 theorem spectatorFilterSquareForm (C : Matrix n n ℂ) (W : Fin 3 → Matrix n r ℂ)
     (T : Matrix r r ℂ)
-    (hV1 : (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)ᴴ*
-      (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)=1)
-    (hV2 : (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)*
-      (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)ᴴ=1)
+    (hV1 : ((fun x (p : Fin 3 × r) => W p.1 x p.2) : Matrix n (Fin 3 × r) ℂ)ᴴ*
+      ((fun x (p : Fin 3 × r) => W p.1 x p.2) : Matrix n (Fin 3 × r) ℂ)=1)
+    (hV2 : ((fun x (p : Fin 3 × r) => W p.1 x p.2) : Matrix n (Fin 3 × r) ℂ)*
+      ((fun x (p : Fin 3 × r) => W p.1 x p.2) : Matrix n (Fin 3 × r) ℂ)ᴴ=1)
     (hT : ∀ i, C*W i=W i*T) :
     let V : Matrix n (Fin 3 × r) ℂ := fun x p => W p.1 x p.2
     Vᴴ*(C*C)*V=referenceOperator (m:=Fin 3) (T*T) := by
@@ -5060,8 +5061,8 @@ theorem spectatorFilterSquareForm (C : Matrix n n ℂ) (W : Fin 3 → Matrix n r
   change V*Vᴴ=1 at hV2
   change Vᴴ*(C*C)*V=_
   calc
-    _=Vᴴ*C*(V*Vᴴ)*C*V := by rw [hV2,Matrix.mul_one]; noncomm_ring
-    _=(Vᴴ*C*V)*(Vᴴ*C*V) := by noncomm_ring
+    _=Vᴴ*C*(V*Vᴴ)*C*V := by rw [hV2,Matrix.mul_one]; simp only [Matrix.mul_assoc]
+    _=(Vᴴ*C*V)*(Vᴴ*C*V) := by simp only [Matrix.mul_assoc]
     _=_ := by rw [h,referenceMul]
 
 end SpectatorDiagonalForm

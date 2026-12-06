@@ -1,17 +1,16 @@
-# Lean formalization — verified partial scope
+# Lean formalization — main theorem verified
 
-Latest certified checkpoint: [192-theorem CI](https://github.com/vexpaer/justsomepaper/actions/runs/47648419756), commit [34f9ed2](https://github.com/vexpaer/justsomepaper/commit/34f9ed2adba1f66330c53a415d3e54f104996a8d). All 192 audit targets passed the build and axiom audit; no sorry, admit or custom axioms.
+Certified source: [241-theorem CI](https://github.com/vexpaer/justsomepaper/actions/runs/47651835424), commit [c74686e](https://github.com/vexpaer/justsomepaper/commit/c74686e08e1e9c9d03aa965ec21619df7d95309c). The build and all 241 axiom audits passed. No proof placeholders or custom axioms; the audit allows only the standard Lean foundational axioms.
 
-## Verified scope
+## Verified main theorem
 
-- Full grouped-tester upper bound at the minimum of the two actual Schmidt ranks; ranks 1, 2, 3 and general ranks.
-- Rank-sized Schmidt decompositions, actual matrix compressions and product-positive overlap bounds.
-- Normalized rank-three paired saturation forces transpose agreement and equality of the filtered energies.
-- Saturating filtered operators have the Werner–Holevo block form: flat rank-three amplitudes, orthogonal projection ranges, coherent partial isometries, equal spectator dimensions and a constructed local unitary.
-- Qutrit Werner–Holevo trace witness.
+- Actual attained maximum of the product-vector expectation for positive operators.
+- Arbitrary grouped testers with actual Schmidt ranks, either orientation, and the sharp minimum-rank bound.
+- Exact sharpness for ranks 1, 2 and 3, with normalized testers of those ranks.
+- Complete rank-three equality witness: flat rank-three amplitudes, rank divisibility, orthonormal spectator bases, transpose agreement and the Werner–Holevo diagonal/off-diagonal block form of both normalized compressions.
+- General rank bound and strong qubit multiplicativity for the actual grouped overlap.
+- Spectator filter intertwining with a common spectator operator.
 
-## Remaining development
-
-The [rigidity development branch](https://github.com/vexpaer/justsomepaper/tree/sharp-separable-rigidity-dev/papers/sharp-separable-amplification-rank-three/lean) integrates arbitrary-tester equality with positive overlap normalization, defines the actual attained maximum separable overlap, and constructs sharpness witnesses with exact tester ranks. These additions require their own successful CI and audit. The complete end-to-end paper status is not yet certified.
+See [proof coverage](PROOF_COVERAGE.md). Explicit tensor-notation conjugation and the repeated-filter matrix identity are additional equivalent formulations in the rigidity development branch. The Choi-map and tripartite injective-norm interpretations are not independently formalized in dedicated channel/tensor APIs.
 
 Run `lake build` and `lake env lean Audit.lean`.

@@ -230,3 +230,60 @@ import SharpSeparable
 
 #print axioms SharpSeparable.coherentProjectionBases
 #print axioms SharpSeparable.saturatedOperatorWernerHolevoBlocks
+
+#print axioms SharpSeparable.pairedScale
+#print axioms SharpSeparable.pairedRankThreeRigidity
+#print axioms SharpSeparable.groupedRankThreeRigidity
+
+#print axioms SharpSeparable.vectorNormSqNonneg
+#print axioms SharpSeparable.vectorNormSqZero
+#print axioms SharpSeparable.vectorNormSqScale
+#print axioms SharpSeparable.productExpectationScale
+#print axioms SharpSeparable.productIdentityExpectation
+#print axioms SharpSeparable.overlapDeficitExpectation
+#print axioms SharpSeparable.overlapAtMostIffUnit
+#print axioms SharpSeparable.unitVectorCompact
+#print axioms SharpSeparable.productExpectationContinuous
+#print axioms SharpSeparable.unitProductValuesCompact
+#print axioms SharpSeparable.basisVectorNorm
+#print axioms SharpSeparable.unitProductValuesNonempty
+#print axioms SharpSeparable.separableOverlapGreatest
+#print axioms SharpSeparable.separableOverlapNonneg
+#print axioms SharpSeparable.separableOverlapBound
+
+#print axioms SharpSeparable.sharpLowRankAmplification
+#print axioms SharpSeparable.sharpRankThreeRigidity
+#print axioms SharpSeparable.separableOverlapSwap
+#print axioms SharpSeparable.sharpMinimumRankThreeDivisibility
+
+#print axioms SharpSeparable.flatTesterRank
+#print axioms SharpSeparable.flatTesterNorm
+#print axioms SharpSeparable.flatTesterPaired
+#print axioms SharpSeparable.identitySeparableOverlap
+#print axioms SharpSeparable.flatIdentityAttains
+#print axioms SharpSeparable.qutritWernerHolevoOverlap
+#print axioms SharpSeparable.wernerHolevoTranspose
+#print axioms SharpSeparable.qutritGroupedAttains
+#print axioms SharpSeparable.qutritSharpness
+
+#print axioms SharpSeparable.conjugateEntriesCoisometry
+#print axioms SharpSeparable.transposeRangeProduct
+#print axioms SharpSeparable.rankThreeNormalFormTranspose
+#print axioms SharpSeparable.spectatorFilterIntertwines
+#print axioms SharpSeparable.saturatedSpectatorFilter
+
+#print axioms SharpSeparable.rankThreeEqualityWitnessOfSaturation
+#print axioms SharpSeparable.sharpMinimumRankThreeRigidity
+#print axioms SharpSeparable.generalMinimumRankAmplification
+#print axioms SharpSeparable.lowRankIdentitySharpness
+
+#print axioms SharpSeparable.groupedOperatorPsd
+#print axioms SharpSeparable.vectorMatrixNorm
+#print axioms SharpSeparable.groupedProductExpectation
+#print axioms SharpSeparable.vectorNormSqProduct
+#print axioms SharpSeparable.productVectorDot
+#print axioms SharpSeparable.groupedProductOfProducts
+#print axioms SharpSeparable.groupedOverlapLower
+#print axioms SharpSeparable.groupedOverlapDimensionBound
+#print axioms SharpSeparable.qubitStrongMultiplicativity
+

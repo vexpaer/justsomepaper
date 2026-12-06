@@ -4059,4 +4059,883 @@ end ProjectionAlgebra
 
 
 
+
+section EndToEnd
+
+variable {p p' q q' : Type*} [Fintype p] [DecidableEq p] [Fintype p'] [DecidableEq p']
+  [Fintype q] [DecidableEq q] [Fintype q'] [DecidableEq q']
+variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+
+/-- A normalized paired quadratic form is the original quadratic form
+divided by the two positive overlap bounds. -/
+theorem pairedScale (w : m × n → ℝ)
+    (J K : Matrix (m × n) (m × n) ℂ) (u v : ℝ) :
+    (star (pairedVector w) ⬝ᵥ (Matrix.kronecker (u • J) (v • K) *ᵥ pairedVector w)).re =
+      u*v*(star (pairedVector w) ⬝ᵥ (Matrix.kronecker J K *ᵥ pairedVector w)).re := by
+  rw [pairedExpectation,pairedExpectation]
+  let E := ∑ p : m × n, ∑ q : m × n, (w p:ℂ)*(w q:ℂ)*J p q*K p q
+  have he :
+      (∑ p : m × n, ∑ q : m × n,
+        (w p:ℂ)*(w q:ℂ)*(u • J) p q*(v • K) p q) = ((u*v:ℝ):ℂ)*E := by
+    dsimp [E]
+    simp only [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hs (r : ℝ) (z : ℂ) : r • z = (r:ℂ)*z :=
+      RCLike.real_smul_eq_coe_mul (K := ℂ) r z
+    simp only [Matrix.smul_apply,hs,Complex.ofReal_mul]
+    ring
+  rw [he,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+
+/-- Exact rigidity of the normalized compressed pair. The orthonormal
+range bases give a local unitary witness, not just spectral agreement. -/
+def rankThreeNormalForm (K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) : Prop :=
+  ∃ (k : ℕ) (W : Fin 3 → Matrix n (Fin k) ℂ),
+    Fintype.card n=3*k ∧ (∀ i, (W i)ᴴ*W i=1) ∧
+    (let V : Matrix n (Fin 3 × Fin k) ℂ := fun x p => W p.1 x p.2
+     Vᴴ*V=1 ∧ V*Vᴴ=1) ∧
+    (∀ i, operatorBlock K i i=1-W i*(W i)ᴴ) ∧
+    (∀ i j, i≠j → operatorBlock K i j= -(W j*(W i)ᴴ))
+
+set_option maxHeartbeats 4000000 in
+theorem pairedRankThreeRigidity (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0<a i) (hb : ∀ j, 0<b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) (u v : ℝ)
+    (hu : 0<u) (hv : 0<v) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v)
+    (he : (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re=(4/3)*u*v) :
+    (∀ i, a i=1/Real.sqrt 3) ∧
+      (u⁻¹ • J)ᵀ=(v⁻¹ • K) ∧ rankThreeNormalForm (v⁻¹ • K) := by
+  let J' := u⁻¹ • J
+  let K' := v⁻¹ • K
+  have hJ' : J'.PosSemidef := hJ.smul (α := ℝ) (inv_nonneg.mpr hu.le)
+  have hK' : K'.PosSemidef := hK.smul (α := ℝ) (inv_nonneg.mpr hv.le)
+  have hJD' : productPositive (1-J') := normalizedOverlap J u hu hJD
+  have hKD' : productPositive (1-K') := normalizedOverlap K v hv hKD
+  have hEq : (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J' K' *ᵥ pairedVector (fun p => a p.1*b p.2))).re=4/3 := by
+    change (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker (u⁻¹ • J) (v⁻¹ • K) *ᵥ pairedVector (fun p => a p.1*b p.2))).re=4/3
+    rw [pairedScale (fun p => a p.1*b p.2) J K u⁻¹ v⁻¹,he]
+    field_simp [hu.ne',hv.ne']
+  obtain ⟨ht,hs⟩ := pairedRankThreeSaturation a b ha hb han hbn J' K' hJ' hK' hJD' hKD' hEq
+  obtain ⟨hf,hw⟩ := saturatedOperatorWernerHolevoBlocks a b (fun i => (ha i).le) hb han hbn K' hK' hKD' hs
+  exact ⟨hf,ht,hw⟩
+
+set_option maxHeartbeats 4000000 in
+/-- Equality classification for the original arbitrary grouped unit
+testers, with actual rank-sized Schmidt decompositions and compressions. -/
+theorem groupedRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0<u) (hv : 0<v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re=(4/3)*u*v) :
+    ∃ (U : Matrix p (Fin 3) ℂ) (W : Matrix p' (Fin 3) ℂ)
+      (V : Matrix q (Fin Y.rank) ℂ) (Z : Matrix q' (Fin Y.rank) ℂ)
+      (a : Fin 3 → ℝ) (b : Fin Y.rank → ℝ),
+      Uᴴ*U=1 ∧ Wᴴ*W=1 ∧ Vᴴ*V=1 ∧ Zᴴ*Z=1 ∧
+      X=U*Matrix.diagonal (fun k => (a k:ℂ))*Wᴴ ∧
+      Y=V*Matrix.diagonal (fun k => (b k:ℂ))*Zᴴ ∧
+      (∀ j, 0<b j) ∧ (∀ i, a i=1/Real.sqrt 3) ∧
+      (u⁻¹ • localCompress U V J)ᵀ =
+        v⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K ∧
+      rankThreeNormalForm (v⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K) := by
+  obtain ⟨U,W,a,hU,hW,ha,hXa⟩ := matrixSchmidtExistenceOfRank X 3 hr
+  obtain ⟨V,Z,b,hV,hZ,hb,hYb⟩ := matrixSchmidtExistence Y
+  have han := (svdTesterNorm X U W a hU hW hXa).symm.trans hX
+  have hbn := (svdTesterNorm Y V Z b hV hZ hYb).symm.trans hY
+  have han' : a 0^2+a 1^2+a 2^2=1 := by simpa only [Fin.sum_univ_three] using han
+  let U' := conjugateEntries W
+  let V' := conjugateEntries Z
+  have hU' : U'ᴴ*U'=1 := conjugateEntriesIsometry W hW
+  have hV' : V'ᴴ*V'=1 := conjugateEntriesIsometry Z hZ
+  have hemb := groupedTesterEmbedding X Y U U' V V' a b
+    (fun i j => svdEntry X U W a hXa i j) (fun i j => svdEntry Y V Z b hYb i j)
+  rw [hemb,tensorCompressionExpectation U V U' V' J K] at he
+  obtain ⟨hf,ht,hw⟩ := pairedRankThreeRigidity a b ha hb han' hbn
+    (localCompress U V J) (localCompress U' V' K) u v hu hv
+    (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)
+    (localCompressOverlap U V J u hU hV hJD) (localCompressOverlap U' V' K v hU' hV' hKD) he
+  exact ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hf,ht,hw⟩
+
+end EndToEnd
+
+
+section MaximumOverlap
+
+variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+
+def vectorNormSq (x : m → ℂ) : ℝ := ∑ i, Complex.normSq (x i)
+
+def productExpectation (J : Matrix (m × n) (m × n) ℂ) (x : m → ℂ) (y : n → ℂ) : ℝ :=
+  (star (productVector x y) ⬝ᵥ (J *ᵥ productVector x y)).re
+
+def unitProductValues (J : Matrix (m × n) (m × n) ℂ) : Set ℝ :=
+  {t | ∃ (x : m → ℂ) (y : n → ℂ), vectorNormSq x=1 ∧ vectorNormSq y=1 ∧
+      productExpectation J x y=t}
+
+theorem vectorNormSqNonneg (x : m → ℂ) : 0 ≤ vectorNormSq x :=
+  Finset.sum_nonneg (fun i _ => Complex.normSq_nonneg _)
+
+theorem vectorNormSqZero (x : m → ℂ) (hx : vectorNormSq x=0) : x=0 := by
+  ext i
+  have h := Finset.single_le_sum (f := fun j => Complex.normSq (x j))
+    (fun j _ => Complex.normSq_nonneg _) (Finset.mem_univ i)
+  change Complex.normSq (x i) ≤ vectorNormSq x at h
+  rw [hx] at h
+  exact Complex.normSq_eq_zero.mp (le_antisymm h (Complex.normSq_nonneg _))
+
+theorem vectorNormSqScale (t : ℝ) (x : m → ℂ) :
+    vectorNormSq (fun i => (t:ℂ)*x i)=t^2*vectorNormSq x := by
+  unfold vectorNormSq
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Complex.normSq_mul,Complex.normSq_ofReal]
+  ring
+
+theorem productExpectationScale (J : Matrix (m × n) (m × n) ℂ)
+    (x : m → ℂ) (y : n → ℂ) (s t : ℝ) :
+    productExpectation J (fun i => (s:ℂ)*x i) (fun j => (t:ℂ)*y j) =
+      s^2*t^2*productExpectation J x y := by
+  unfold productExpectation
+  have he :
+      star (productVector (fun i => (s:ℂ)*x i) (fun j => (t:ℂ)*y j)) ⬝ᵥ
+        (J *ᵥ productVector (fun i => (s:ℂ)*x i) (fun j => (t:ℂ)*y j)) =
+      ((s^2*t^2:ℝ):ℂ)*(star (productVector x y) ⬝ᵥ (J *ᵥ productVector x y)) := by
+    simp only [productVector,dotProduct,Matrix.mulVec,Pi.star_apply,star_mul,
+      Complex.star_def,Complex.conj_ofReal,Finset.mul_sum,Complex.ofReal_mul,Complex.ofReal_pow]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  rw [he,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+
+theorem productIdentityExpectation (x : m → ℂ) (y : n → ℂ) :
+    productExpectation (1 : Matrix (m × n) (m × n) ℂ) x y =
+      vectorNormSq x*vectorNormSq y := by
+  unfold productExpectation
+  rw [Matrix.one_mulVec]
+  have he : star (productVector x y) ⬝ᵥ productVector x y =
+      ((vectorNormSq x*vectorNormSq y:ℝ):ℂ) := by
+    simp only [dotProduct,productVector,Pi.star_apply,star_mul,Fintype.sum_prod_type,
+      vectorNormSq,Complex.ofReal_mul,Complex.ofReal_sum,Finset.sum_mul,Finset.mul_sum]
+    rw [Finset.sum_comm (s := (Finset.univ : Finset n)) (t := (Finset.univ : Finset m))]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hs (z : ℂ) : star z*z=(Complex.normSq z:ℂ) := by
+      apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im,Complex.normSq_apply,Complex.star_def] <;> ring
+    calc
+      _=(star (x i)*x i)*(star (y j)*y j) := by ring
+      _=_ := by rw [hs,hs]
+  rw [he,Complex.ofReal_re]
+
+theorem overlapDeficitExpectation (J : Matrix (m × n) (m × n) ℂ) (h : ℝ)
+    (x : m → ℂ) (y : n → ℂ) :
+    productExpectation (h • (1 : Matrix (m × n) (m × n) ℂ)-J) x y =
+      h*vectorNormSq x*vectorNormSq y-productExpectation J x y := by
+  unfold productExpectation
+  rw [Matrix.sub_mulVec,Matrix.smul_mulVec,dotProduct_sub,dotProduct_smul]
+  have hs (r : ℝ) (z : ℂ) : r • z = (r:ℂ)*z :=
+    RCLike.real_smul_eq_coe_mul (K := ℂ) r z
+  rw [Complex.sub_re,hs,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+  change h*productExpectation (1:Matrix (m × n) (m × n) ℂ) x y - _ = _
+  rw [productIdentityExpectation]
+  ring
+
+/-- For Hermitian operators the homogeneous product-positivity deficit
+is precisely the upper-bound property on unit product expectations. -/
+theorem overlapAtMostIffUnit (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.IsHermitian) (h : ℝ) :
+    overlapAtMost J h ↔ ∀ x y, vectorNormSq x=1 → vectorNormSq y=1 →
+      productExpectation J x y ≤ h := by
+  constructor
+  · intro hd x y hx hy
+    have hh := (RCLike.nonneg_iff.mp (hd.2 x y)).1
+    change 0 ≤ productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y at hh
+    rw [overlapDeficitExpectation,hx,hy,mul_one,mul_one] at hh
+    linarith
+  · intro hd
+    have hh : (h • (1:Matrix (m × n) (m × n) ℂ)-J).IsHermitian := by
+      have hreal : IsSelfAdjoint (h:ℂ) := by simp [IsSelfAdjoint]
+      have hsm : h • (1:Matrix (m × n) (m × n) ℂ)=(h:ℂ) • (1:Matrix (m × n) (m × n) ℂ) := by
+        ext i j
+        exact RCLike.real_smul_eq_coe_mul (K := ℂ) h _
+      rw [hsm]
+      exact (Matrix.isHermitian_one.smul hreal).sub hJ
+    refine ⟨hh,?_⟩
+    intro x y
+    have hreal := hh.star_dotProduct_mulVec_comm (productVector x y) (productVector x y)
+    apply RCLike.nonneg_iff.mpr
+    constructor
+    · change 0 ≤ productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y
+      rw [overlapDeficitExpectation]
+      by_cases hx : vectorNormSq x=0
+      · rw [vectorNormSqZero x hx]
+        have hz : productVector (0 : m → ℂ) y=0 := by ext p; simp [productVector]
+        simp [productExpectation,vectorNormSq,hz]
+      by_cases hy : vectorNormSq y=0
+      · rw [vectorNormSqZero y hy]
+        have hz : productVector x (0 : n → ℂ)=0 := by ext p; simp [productVector]
+        simp [productExpectation,vectorNormSq,hz]
+      have hx' : 0<vectorNormSq x := lt_of_le_of_ne (vectorNormSqNonneg x) (Ne.symm hx)
+      have hy' : 0<vectorNormSq y := lt_of_le_of_ne (vectorNormSqNonneg y) (Ne.symm hy)
+      let s := (Real.sqrt (vectorNormSq x))⁻¹
+      let t := (Real.sqrt (vectorNormSq y))⁻¹
+      have hs : s^2*vectorNormSq x=1 := by
+        dsimp [s]
+        rw [inv_pow,Real.sq_sqrt hx'.le,inv_mul_cancel₀ hx]
+      have ht : t^2*vectorNormSq y=1 := by
+        dsimp [t]
+        rw [inv_pow,Real.sq_sqrt hy'.le,inv_mul_cancel₀ hy]
+      have he := hd (fun i => (s:ℂ)*x i) (fun j => (t:ℂ)*y j)
+        ((vectorNormSqScale s x).trans hs) ((vectorNormSqScale t y).trans ht)
+      rw [productExpectationScale] at he
+      have hm := mul_le_mul_of_nonneg_right he (mul_nonneg hx'.le hy'.le)
+      have hc : s^2*t^2*(vectorNormSq x*vectorNormSq y)=1 := by
+        calc
+          _=(s^2*vectorNormSq x)*(t^2*vectorNormSq y) := by ring
+          _=1 := by rw [hs,ht,one_mul]
+      nlinarith only [hm,hc,show (s^2*t^2*productExpectation J x y)*(vectorNormSq x*vectorNormSq y)=productExpectation J x y by
+        calc
+          _=(s^2*t^2*(vectorNormSq x*vectorNormSq y))*productExpectation J x y := by ring
+          _=_ := by rw [hc,one_mul]]
+    · have hh' := congrArg Complex.im hreal
+      simp only [Complex.star_def,Complex.conj_im] at hh'
+      change (star (productVector x y) ⬝ᵥ ((h • (1:Matrix (m × n) (m × n) ℂ)-J) *ᵥ productVector x y)).im=0
+      linarith only [hh']
+
+theorem unitVectorCompact : IsCompact {x : m → ℂ | vectorNormSq x=1} := by
+  have hcont : Continuous (vectorNormSq : (m → ℂ) → ℝ) := by
+    unfold vectorNormSq
+    fun_prop
+  apply (isCompact_closedBall (0 : m → ℂ) 1).of_isClosed_subset (isClosed_eq hcont continuous_const)
+  intro x hx
+  rw [Metric.mem_closedBall,dist_zero_right]
+  apply (pi_norm_le_iff_of_nonneg (by norm_num : (0:ℝ) ≤ 1)).mpr
+  intro i
+  have h := Finset.single_le_sum (f := fun j => Complex.normSq (x j))
+    (fun j _ => Complex.normSq_nonneg _) (Finset.mem_univ i)
+  change Complex.normSq (x i) ≤ vectorNormSq x at h
+  change vectorNormSq x=1 at hx
+  rw [hx,← Complex.sq_norm] at h
+  nlinarith only [h,norm_nonneg (x i)]
+
+theorem productExpectationContinuous (J : Matrix (m × n) (m × n) ℂ) :
+    Continuous (fun xy : (m → ℂ) × (n → ℂ) => productExpectation J xy.1 xy.2) := by
+  unfold productExpectation productVector
+  simp only [dotProduct,Matrix.mulVec,Pi.star_apply]
+  fun_prop
+
+theorem unitProductValuesCompact (J : Matrix (m × n) (m × n) ℂ) :
+    IsCompact (unitProductValues J) := by
+  have h := (unitVectorCompact (m:=m)).prod (unitVectorCompact (m:=n))
+  have he : unitProductValues J =
+      (fun xy : (m → ℂ) × (n → ℂ) => productExpectation J xy.1 xy.2) ''
+        ({x : m → ℂ | vectorNormSq x=1} ×ˢ {y : n → ℂ | vectorNormSq y=1}) := by
+    ext t
+    constructor
+    · rintro ⟨x,y,hx,hy,ht⟩
+      exact ⟨(x,y),⟨hx,hy⟩,ht⟩
+    · rintro ⟨⟨x,y⟩,⟨hx,hy⟩,ht⟩
+      exact ⟨x,y,hx,hy,ht⟩
+  rw [he]
+  exact h.image (productExpectationContinuous J)
+
+theorem basisVectorNorm (i : m) : vectorNormSq (fun j => if j=i then (1:ℂ) else 0)=1 := by
+  simp [vectorNormSq,apply_ite,Complex.normSq_one,Complex.normSq_zero]
+
+theorem unitProductValuesNonempty [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ) :
+    (unitProductValues J).Nonempty := by
+  let i : m := Classical.choice inferInstance
+  let j : n := Classical.choice inferInstance
+  exact ⟨_,_,_,basisVectorNorm i,basisVectorNorm j,rfl⟩
+
+noncomputable def separableOverlap (J : Matrix (m × n) (m × n) ℂ) : ℝ :=
+  sSup (unitProductValues J)
+
+theorem separableOverlapGreatest [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ) :
+    IsGreatest (unitProductValues J) (separableOverlap J) :=
+  (unitProductValuesCompact J).isGreatest_sSup (unitProductValuesNonempty J)
+
+theorem separableOverlapNonneg [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.PosSemidef) : 0 ≤ separableOverlap J := by
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest J).1
+  rw [← he]
+  exact (RCLike.nonneg_iff.mp (hJ.dotProduct_mulVec_nonneg (productVector x y))).1
+
+theorem separableOverlapBound [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.IsHermitian) : overlapAtMost J (separableOverlap J) := by
+  apply (overlapAtMostIffUnit J hJ _).mpr
+  intro x y hx hy
+  exact (separableOverlapGreatest J).2 ⟨x,y,hx,hy,rfl⟩
+
+end MaximumOverlap
+
+
+section FinalTheorems
+
+variable {p p' q q' : Type*} [Fintype p] [DecidableEq p] [Fintype p'] [DecidableEq p']
+  [Fintype q] [DecidableEq q] [Fintype q'] [DecidableEq q']
+variable [Nonempty p] [Nonempty p'] [Nonempty q] [Nonempty q']
+
+/-- Main theorem with the attained separable overlap itself, rather than
+arbitrary upper bounds on it. -/
+theorem sharpLowRankAmplification (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤
+      amplificationConstant (min X.rank Y.rank)*separableOverlap J*separableOverlap K :=
+  groupedMinimumRankBound X Y hX hY J K (separableOverlap J) (separableOverlap K)
+    (separableOverlapNonneg J hJ) (separableOverlapNonneg K hK) hJ hK
+    (separableOverlapBound J hJ.isHermitian) (separableOverlapBound K hK.isHermitian)
+
+/-- The rank-three equality classification using the actual overlap and
+the original two tester matrices, in the orientation of the smaller rank. -/
+theorem sharpRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hu : 0 < separableOverlap J) (hv : 0 < separableOverlap K)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
+      (4/3)*separableOverlap J*separableOverlap K) :
+    ∃ (U : Matrix p (Fin 3) ℂ) (W : Matrix p' (Fin 3) ℂ)
+      (V : Matrix q (Fin Y.rank) ℂ) (Z : Matrix q' (Fin Y.rank) ℂ)
+      (a : Fin 3 → ℝ) (b : Fin Y.rank → ℝ),
+      Uᴴ*U=1 ∧ Wᴴ*W=1 ∧ Vᴴ*V=1 ∧ Zᴴ*Z=1 ∧
+      X=U*Matrix.diagonal (fun k => (a k:ℂ))*Wᴴ ∧
+      Y=V*Matrix.diagonal (fun k => (b k:ℂ))*Zᴴ ∧
+      (∀ j, 0<b j) ∧ (∀ i, a i=1/Real.sqrt 3) ∧
+      ((separableOverlap J)⁻¹ • localCompress U V J)ᵀ =
+        (separableOverlap K)⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K ∧
+      rankThreeNormalForm ((separableOverlap K)⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K) :=
+  groupedRankThreeRigidity X Y hX hY hr J K (separableOverlap J) (separableOverlap K)
+    hu hv hJ hK (separableOverlapBound J hJ.isHermitian) (separableOverlapBound K hK.isHermitian) he
+
+theorem separableOverlapSwap (J : Matrix (p × q) (p × q) ℂ) :
+    separableOverlap (swapParties J)=separableOverlap J := by
+  unfold separableOverlap
+  congr 1
+  ext t
+  constructor
+  · rintro ⟨y,x,hy,hx,h⟩
+    refine ⟨x,y,hx,hy,?_⟩
+    have he : productVector y x=productVector x y ∘ Equiv.prodComm q p := by
+      ext z
+      exact mul_comm _ _
+    unfold productExpectation at h ⊢
+    rw [he,swapParties,quadraticReindex] at h
+    exact h
+  · rintro ⟨x,y,hx,hy,h⟩
+    refine ⟨y,x,hy,hx,?_⟩
+    have he : productVector y x=productVector x y ∘ Equiv.prodComm q p := by
+      ext z
+      exact mul_comm _ _
+    unfold productExpectation at h ⊢
+    rw [he,swapParties,quadraticReindex]
+    exact h
+
+/-- Divisibility is invariant under the party interchange; this explicitly
+covers the case where the second tester has the smaller rank. -/
+theorem sharpMinimumRankThreeDivisibility (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : min X.rank Y.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hu : 0 < separableOverlap J) (hv : 0 < separableOverlap K)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
+      (4/3)*separableOverlap J*separableOverlap K) :
+    3 ∣ X.rank ∧ 3 ∣ Y.rank := by
+  by_cases h : X.rank ≤ Y.rank
+  · rw [min_eq_left h] at hr
+    obtain ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hflat,ht,k,W',hcard,_⟩ :=
+      sharpRankThreeRigidity X Y hX hY hr J K hJ hK hu hv he
+    exact ⟨by rw [hr],⟨k,by simpa only [Fintype.card_fin] using hcard⟩⟩
+  · rw [min_eq_right (le_of_not_ge h)] at hr
+    have he' : (star (groupedTester Y X) ⬝ᵥ
+      (Matrix.kronecker (swapParties J) (swapParties K) *ᵥ groupedTester Y X)).re =
+      (4/3)*separableOverlap (swapParties J)*separableOverlap (swapParties K) := by
+      rw [groupedSwapExpectation,separableOverlapSwap,separableOverlapSwap]
+      exact he
+    obtain ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hYa,hXb,hb,hflat,ht,k,W',hcard,_⟩ :=
+      sharpRankThreeRigidity Y X hY hX hr (swapParties J) (swapParties K)
+        (swapPartiesPsd J hJ) (swapPartiesPsd K hK)
+        (by simpa only [separableOverlapSwap] using hu)
+        (by simpa only [separableOverlapSwap] using hv) he'
+    exact ⟨⟨k,by simpa only [Fintype.card_fin] using hcard⟩,by rw [hr]⟩
+
+end FinalTheorems
+
+
+section Sharpness
+
+noncomputable def flatTester (r : ℕ) : Matrix (Fin r) (Fin r) ℂ :=
+  Matrix.diagonal (fun _ => ((1/Real.sqrt (r:ℝ):ℝ):ℂ))
+
+theorem flatTesterRank (r : ℕ) (hr : 0<r) : (flatTester r).rank=r := by
+  classical
+  unfold flatTester
+  rw [Matrix.rank_diagonal]
+  have hn : ((1/Real.sqrt (r:ℝ):ℝ):ℂ)≠0 := by
+    exact_mod_cast (one_div_pos.mpr (Real.sqrt_pos.2 (by exact_mod_cast hr))).ne'
+  let e : {i : Fin r // ((1/Real.sqrt (r:ℝ):ℝ):ℂ)≠0} ≃ Fin r :=
+    { toFun := Subtype.val, invFun := fun i => ⟨i,hn⟩,
+      left_inv := fun i => Subtype.ext rfl, right_inv := fun _ => rfl }
+  exact (Fintype.card_congr e).trans (Fintype.card_fin r)
+
+theorem flatTesterNorm (r : ℕ) (hr : 0<r) : testerNormSq (flatTester r)=1 := by
+  let a : Fin r → ℝ := fun _ => 1/Real.sqrt (r:ℝ)
+  have he : flatTester r=(1:Matrix (Fin r) (Fin r) ℂ)*Matrix.diagonal (fun k => (a k:ℂ))*
+    (1:Matrix (Fin r) (Fin r) ℂ)ᴴ := by simp [flatTester,a]
+  rw [svdTesterNorm (flatTester r) 1 1 a (by simp) (by simp) he]
+  have hpos : 0<(r:ℝ) := by exact_mod_cast hr
+  simp only [a,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
+    div_pow,Real.sq_sqrt hpos.le,one_pow]
+  field_simp [hpos.ne']
+
+theorem flatTesterPaired (r : ℕ) (hr : 0<r) :
+    groupedTester (flatTester r) (flatTester r)=
+      pairedVector (fun _ : Fin r × Fin r => 1/(r:ℝ)) := by
+  have hp : 0<(r:ℝ) := by exact_mod_cast hr
+  ext ⟨⟨i,j⟩,⟨k,l⟩⟩
+  by_cases hik : i=k <;> by_cases hjl : j=l
+  all_goals simp [groupedTester,flatTester,Matrix.diagonal_apply,pairedVector,hik,hjl,Prod.mk.injEq]
+  have hs : (Real.sqrt (r:ℝ):ℂ)^2=(r:ℂ) := by exact_mod_cast Real.sq_sqrt hp.le
+  rw [← pow_two,inv_pow,hs]
+
+theorem identitySeparableOverlap {m n : Type*} [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] [Nonempty m] [Nonempty n] :
+    separableOverlap (1:Matrix (m × n) (m × n) ℂ)=1 := by
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest (1:Matrix (m × n) (m × n) ℂ)).1
+  rw [productIdentityExpectation,hx,hy,mul_one] at he
+  exact he.symm
+
+theorem flatIdentityAttains (r : ℕ) (hr : 0<r) :
+    (star (groupedTester (flatTester r) (flatTester r)) ⬝ᵥ
+      (Matrix.kronecker (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) 1 *ᵥ
+        groupedTester (flatTester r) (flatTester r))).re=1 := by
+  rw [flatTesterPaired r hr,pairedExpectation]
+  have hpos : 0<(r:ℝ) := by exact_mod_cast hr
+  have hh : (∑ p : Fin r × Fin r, ∑ q : Fin r × Fin r,
+    ((1/(r:ℝ):ℝ):ℂ)*((1/(r:ℝ):ℝ):ℂ)*
+      (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) p q*
+      (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) p q) =
+      ((r:ℂ)*(r:ℂ))*(((1/(r:ℝ):ℝ):ℂ)*((1/(r:ℝ):ℝ):ℂ)) := by
+    simp [Matrix.one_apply,Fintype.card_prod] <;> ring
+  rw [hh]
+  have hn : (r:ℂ)≠0 := by exact_mod_cast (Nat.ne_of_gt hr)
+  have he : ((r:ℂ)*(r:ℂ))*(((1/(r:ℝ):ℝ):ℂ)*((1/(r:ℝ):ℝ):ℂ))=1 := by
+    push_cast
+    field_simp [hn]
+  rw [he]
+  norm_num
+
+theorem qutritWernerHolevoOverlap :
+    separableOverlap (wernerHolevo (n:=Fin 3))=1 := by
+  have hu := (overlapAtMostIffUnit (wernerHolevo (n:=Fin 3)) wernerHolevoHermitian 1).mp
+    (by simpa [overlapAtMost] using (wernerHolevoDeficit (n:=Fin 3)))
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest (wernerHolevo (n:=Fin 3))).1
+  have hle := hu x y hx hy
+  rw [he] at hle
+  apply le_antisymm hle
+  let x0 : Fin 3 → ℂ := fun i => if i=0 then 1 else 0
+  let y1 : Fin 3 → ℂ := fun j => if j=1 then 1 else 0
+  have hxy : productVector x0 y1 = fun p : Fin 3 × Fin 3 => if p=(0,1) then 1 else 0 := by
+    ext ⟨i,j⟩
+    by_cases hi : i=0 <;> by_cases hj : j=1 <;>
+      simp [productVector,x0,y1,hi,hj,Prod.mk.injEq]
+  have he' : productExpectation (wernerHolevo (n:=Fin 3)) x0 y1=1 := by
+    unfold productExpectation
+    rw [hxy]
+    simp [dotProduct,Matrix.mulVec,wernerHolevo,exchange,Matrix.one_apply]
+  exact (separableOverlapGreatest (wernerHolevo (n:=Fin 3))).2
+    ⟨x0,y1,basisVectorNorm 0,basisVectorNorm 1,he'⟩
+
+theorem wernerHolevoTranspose {n : Type*} [Fintype n] [DecidableEq n] :
+    (wernerHolevo (n:=n))ᵀ=wernerHolevo := by
+  ext ⟨i,j⟩ ⟨k,l⟩
+  simp only [Matrix.transpose_apply,wernerHolevo,Matrix.sub_apply,exchange,Matrix.one_apply,Prod.mk.injEq]
+  congr 1 <;> congr 1 <;> exact propext (by aesop)
+
+theorem qutritGroupedAttains :
+    (star (groupedTester (flatTester 3) (flatTester 3)) ⬝ᵥ
+      (Matrix.kronecker (wernerHolevo (n:=Fin 3)) wernerHolevo *ᵥ
+        groupedTester (flatTester 3) (flatTester 3))).re=4/3 := by
+  rw [flatTesterPaired 3 (by decide),pairedExpectation]
+  let J := wernerHolevo (n:=Fin 3)
+  have hsym (p q : Fin 3 × Fin 3) : J p q=J q p := by
+    exact (congrArg (fun M : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ => M q p)
+      (wernerHolevoTranspose (n:=Fin 3)))
+  have he : (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3,
+    ((1/(3:ℝ):ℝ):ℂ)*((1/(3:ℝ):ℝ):ℂ)*J p q*J p q)=Matrix.trace (J*J)/9 := by
+    calc
+      _=∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3, (J p q*J q p)/9 := by
+        apply Finset.sum_congr rfl
+        intro p hp
+        apply Finset.sum_congr rfl
+        intro q hq
+        rw [hsym q p]
+        norm_num <;> ring
+      _=_ := by
+        change (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3, (J p q*J q p)/9) =
+          (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3, J p q*J q p)/9
+        simp only [Finset.sum_div]
+  change (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3,
+    ((1/(3:ℝ):ℝ):ℂ)*((1/(3:ℝ):ℝ):ℂ)*J p q*J p q).re=_
+  rw [he]
+  exact qutritWernerHolevoAttains
+
+/-- Sharpness at rank three for the identical positive pair and actual
+normalized unit testers and actual maximum separable overlap. -/
+theorem qutritSharpness :
+    (flatTester 3).rank=3 ∧ testerNormSq (flatTester 3)=1 ∧
+      (wernerHolevo (n:=Fin 3)).PosSemidef ∧
+      separableOverlap (wernerHolevo (n:=Fin 3))=1 ∧
+      (star (groupedTester (flatTester 3) (flatTester 3)) ⬝ᵥ
+        (Matrix.kronecker (wernerHolevo (n:=Fin 3)) wernerHolevo *ᵥ
+          groupedTester (flatTester 3) (flatTester 3))).re =
+          (4/3)*separableOverlap (wernerHolevo (n:=Fin 3))*separableOverlap (wernerHolevo (n:=Fin 3)) := by
+  refine ⟨flatTesterRank 3 (by decide),flatTesterNorm 3 (by decide),wernerHolevoPsd,qutritWernerHolevoOverlap,?_⟩
+  rw [qutritWernerHolevoOverlap,mul_one,mul_one]
+  exact qutritGroupedAttains
+
+end Sharpness
+
+
+section UnitaryNormalForm
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem conjugateEntriesCoisometry {r : Type*} [Fintype r] [DecidableEq r]
+    (W : Matrix n r ℂ) (hW : W*Wᴴ=1) :
+    conjugateEntries W*(conjugateEntries W)ᴴ=1 := by
+  ext i j
+  have h := congrArg (fun M : Matrix n n ℂ => M j i) hW
+  simp only [Matrix.mul_apply,Matrix.conjTranspose_apply,conjugateEntries,star_star]
+  simpa only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.one_apply,eq_comm,mul_comm] using h
+
+theorem transposeRangeProduct {r : Type*} [Fintype r]
+    (A B : Matrix n r ℂ) :
+    (A*Bᴴ)ᵀ=conjugateEntries B*(conjugateEntries A)ᴴ := by
+  ext i j
+  simp only [Matrix.transpose_apply,Matrix.mul_apply,Matrix.conjTranspose_apply,
+    conjugateEntries,star_star]
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+/-- Both normalized compressed operators have the same normal form,
+because the explicitly constructed normal form is stable under transpose. -/
+theorem rankThreeNormalFormTranspose (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (h : rankThreeNormalForm J) : rankThreeNormalForm Jᵀ := by
+  obtain ⟨k,W,hcard,hW1,hV,hdiag,hoff⟩ := h
+  let W' := fun i => conjugateEntries (W i)
+  refine ⟨k,W',hcard,fun i => conjugateEntriesIsometry _ (hW1 i),?_,?_,?_⟩
+  · exact ⟨conjugateEntriesIsometry _ hV.1,conjugateEntriesCoisometry _ hV.2⟩
+  · intro i
+    have he : operatorBlock Jᵀ i i=(operatorBlock J i i)ᵀ := rfl
+    rw [he,hdiag,Matrix.transpose_sub,Matrix.transpose_one,transposeRangeProduct]
+  · intro i j hij
+    have he : operatorBlock Jᵀ i j=(operatorBlock J j i)ᵀ := rfl
+    rw [he,hoff j i (Ne.symm hij),Matrix.transpose_neg,transposeRangeProduct]
+
+/-- All three spectator restrictions are identified by the very same
+partial-isometry bases appearing in the normal form. -/
+theorem spectatorFilterIntertwines {r : Type*} [Fintype r] [DecidableEq r]
+    (C : Matrix n n ℂ) (W : Fin 3 → Matrix n r ℂ)
+    (hW : ∀ i, (W i)ᴴ*W i=1)
+    (hcomm : ∀ i j, C*(W i*(W j)ᴴ)=(W i*(W j)ᴴ)*C) :
+    ∃ T : Matrix r r ℂ, ∀ i, C*W i=W i*T := by
+  let T := (W 0)ᴴ*C*W 0
+  refine ⟨T,?_⟩
+  intro i
+  have h := congrArg (fun M : Matrix n n ℂ => M*W 0) (hcomm i 0)
+  have h1 : (C*(W i*(W 0)ᴴ))*W 0=C*W i := by
+    simp only [Matrix.mul_assoc]
+    rw [hW 0,Matrix.mul_one]
+  have h2 : ((W i*(W 0)ᴴ)*C)*W 0=W i*T := by
+    dsimp [T]
+    simp only [Matrix.mul_assoc]
+  exact h1.symm.trans (h.trans h2)
+
+set_option maxHeartbeats 4000000 in
+/-- The saturating filter has the same spectator restriction on each
+of the three orthogonal summands. -/
+theorem saturatedSpectatorFilter (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0<b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J))
+    (he : tracePair (firstFiltered a (secondFiltered (secondDiagonal b) J))
+      (firstFiltered a (secondFiltered (secondDiagonal b) J))=4/3) :
+    ∃ (k : ℕ) (W : Fin 3 → Matrix n (Fin k) ℂ) (T : Matrix (Fin k) (Fin k) ℂ),
+      Fintype.card n=3*k ∧ (∀ i, (W i)ᴴ*W i=1) ∧
+      (let V : Matrix n (Fin 3 × Fin k) ℂ := fun x p => W p.1 x p.2
+       Vᴴ*V=1 ∧ V*Vᴴ=1) ∧
+      (∀ i, operatorBlock J i i=1-W i*(W i)ᴴ) ∧
+      (∀ i j, i≠j → operatorBlock J i j= -(W j*(W i)ᴴ)) ∧
+      (∀ i, secondDiagonal b*W i=W i*T) := by
+  obtain ⟨_,k,W,hcard,hW,hV,hdiag,hoff⟩ :=
+    saturatedOperatorWernerHolevoBlocks a b ha hb han hbn J hJ hD he
+  obtain ⟨_,_,hE,hs,hi,ho,hcom⟩ := saturatedOperatorProjections a b ha hb han hbn J hJ hD he
+  have hZ := saturatedOperatorPartialIsometries a b ha hb han hbn J hJ hD he
+  have hc (i j : Fin 3) :
+      secondDiagonal b*(W i*(W j)ᴴ)=(W i*(W j)ᴴ)*secondDiagonal b := by
+    by_cases hij : i=j
+    · subst j
+      have h := hcom i
+      change (1-operatorBlock J i i)*secondDiagonal b=secondDiagonal b*(1-operatorBlock J i i) at h
+      rw [hdiag,sub_sub_cancel] at h
+      exact h.symm
+    · have h := (hZ j i (Ne.symm hij)).2.2.2.2
+      rw [hoff j i (Ne.symm hij),Matrix.neg_mul,Matrix.mul_neg] at h
+      exact (neg_injective h).symm
+  obtain ⟨T,hT⟩ := spectatorFilterIntertwines (secondDiagonal b) W hW hc
+  exact ⟨k,W,T,hcard,hW,hV,hdiag,hoff,hT⟩
+
+end UnitaryNormalForm
+
+
+section CompleteStatement
+
+variable {p p' q q' : Type*} [Fintype p] [DecidableEq p] [Fintype p'] [DecidableEq p']
+  [Fintype q] [DecidableEq q] [Fintype q'] [DecidableEq q']
+variable [Nonempty p] [Nonempty p'] [Nonempty q] [Nonempty q']
+
+/-- Equality witness with both original compressions explicitly in
+Werner–Holevo form and with positive Schmidt coefficients. -/
+def rankThreeEqualityWitness (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ) : Prop :=
+  ∃ (U : Matrix p (Fin 3) ℂ) (W : Matrix p' (Fin 3) ℂ)
+      (V : Matrix q (Fin Y.rank) ℂ) (Z : Matrix q' (Fin Y.rank) ℂ)
+      (a : Fin 3 → ℝ) (b : Fin Y.rank → ℝ),
+      Uᴴ*U=1 ∧ Wᴴ*W=1 ∧ Vᴴ*V=1 ∧ Zᴴ*Z=1 ∧
+      X=U*Matrix.diagonal (fun k => (a k:ℂ))*Wᴴ ∧
+      Y=V*Matrix.diagonal (fun k => (b k:ℂ))*Zᴴ ∧
+      (∀ j, 0<b j) ∧ (∀ i, a i=1/Real.sqrt 3) ∧
+      ((separableOverlap J)⁻¹ • localCompress U V J)ᵀ =
+        (separableOverlap K)⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K ∧
+      rankThreeNormalForm ((separableOverlap J)⁻¹ • localCompress U V J) ∧
+      rankThreeNormalForm ((separableOverlap K)⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K)
+
+theorem rankThreeEqualityWitnessOfSaturation (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hu : 0 < separableOverlap J) (hv : 0 < separableOverlap K)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
+      (4/3)*separableOverlap J*separableOverlap K) :
+    rankThreeEqualityWitness X Y J K := by
+  obtain ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hf,ht,hw⟩ :=
+    sharpRankThreeRigidity X Y hX hY hr J K hJ hK hu hv he
+  have hj := rankThreeNormalFormTranspose _ hw
+  rw [← ht,Matrix.transpose_transpose] at hj
+  exact ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hf,ht,hj,hw⟩
+
+/-- The original rank-three equality theorem without any assumption about
+which of the two grouped testers has smaller Schmidt rank. -/
+theorem sharpMinimumRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : min X.rank Y.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hu : 0 < separableOverlap J) (hv : 0 < separableOverlap K)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
+      (4/3)*separableOverlap J*separableOverlap K) :
+    (X.rank=3 ∧ rankThreeEqualityWitness X Y J K) ∨
+    (Y.rank=3 ∧ rankThreeEqualityWitness Y X (swapParties J) (swapParties K)) := by
+  by_cases h : X.rank ≤ Y.rank
+  · rw [min_eq_left h] at hr
+    exact Or.inl ⟨hr,rankThreeEqualityWitnessOfSaturation X Y hX hY hr J K hJ hK hu hv he⟩
+  · rw [min_eq_right (le_of_not_ge h)] at hr
+    refine Or.inr ⟨hr,rankThreeEqualityWitnessOfSaturation Y X hY hX hr
+      (swapParties J) (swapParties K) (swapPartiesPsd J hJ) (swapPartiesPsd K hK) ?_ ?_ ?_⟩
+    · simpa only [separableOverlapSwap] using hu
+    · simpa only [separableOverlapSwap] using hv
+    · rw [groupedSwapExpectation,separableOverlapSwap,separableOverlapSwap]
+      exact he
+
+theorem generalMinimumRankAmplification (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : 2 ≤ min X.rank Y.rank)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤
+      ((min X.rank Y.rank:ℕ):ℝ)/2*separableOverlap J*separableOverlap K := by
+  have hu := separableOverlapNonneg J hJ
+  have hv := separableOverlapNonneg K hK
+  by_cases h : X.rank ≤ Y.rank
+  · rw [min_eq_left h] at hr ⊢
+    exact groupedGeneralRankBound X Y hX hY hr J K _ _ hu hv hJ hK
+      (separableOverlapBound J hJ.isHermitian) (separableOverlapBound K hK.isHermitian)
+  · rw [min_eq_right (le_of_not_ge h)] at hr ⊢
+    rw [← groupedSwapExpectation X Y J K]
+    exact groupedGeneralRankBound Y X hY hX hr (swapParties J) (swapParties K) _ _ hu hv
+      (swapPartiesPsd J hJ) (swapPartiesPsd K hK)
+      (swapPartiesOverlap J _ (separableOverlapBound J hJ.isHermitian))
+      (swapPartiesOverlap K _ (separableOverlapBound K hK.isHermitian))
+
+end CompleteStatement
+
+theorem lowRankIdentitySharpness (r : ℕ) (hr : 0<r) (hr2 : r ≤ 2) :
+    (flatTester r).rank=r ∧ testerNormSq (flatTester r)=1 ∧
+    (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ).PosSemidef ∧
+    (star (groupedTester (flatTester r) (flatTester r)) ⬝ᵥ
+      (Matrix.kronecker (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) 1 *ᵥ
+        groupedTester (flatTester r) (flatTester r))).re =
+      amplificationConstant r*separableOverlap (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ)*
+        separableOverlap (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) := by
+  letI : Nonempty (Fin r) := ⟨⟨0,hr⟩⟩
+  refine ⟨flatTesterRank r hr,flatTesterNorm r hr,Matrix.PosSemidef.one,?_⟩
+  rw [identitySeparableOverlap,amplificationConstant,if_pos hr2,mul_one,mul_one]
+  exact flatIdentityAttains r hr
+
+
+section GroupedOverlapCorollary
+
+variable {p p' q q' : Type*} [Fintype p] [DecidableEq p] [Fintype p'] [DecidableEq p']
+  [Fintype q] [DecidableEq q] [Fintype q'] [DecidableEq q']
+variable [Nonempty p] [Nonempty p'] [Nonempty q] [Nonempty q']
+
+def groupedIndex : ((p × p') × (q × q')) ≃ ((p × q) × (p' × q')) where
+  toFun z := ((z.1.1,z.2.1),(z.1.2,z.2.2))
+  invFun z := ((z.1.1,z.2.1),(z.1.2,z.2.2))
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+def groupedOperator (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ) :
+    Matrix ((p × p') × (q × q')) ((p × p') × (q × q')) ℂ :=
+  (Matrix.kronecker J K).submatrix groupedIndex groupedIndex
+
+theorem groupedOperatorPsd (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) : (groupedOperator J K).PosSemidef :=
+  (hJ.kronecker hK).submatrix _
+
+theorem vectorMatrixNorm (x : p × p' → ℂ) :
+    testerNormSq (fun i j => x (i,j) : Matrix p p' ℂ)=vectorNormSq x := by
+  unfold testerNormSq vectorNormSq
+  change Complex.reLm (∑ j : p', ∑ i : p, star (x (i,j))*x (i,j)) = _
+  simp only [map_sum,Complex.reLm_coe]
+  rw [Fintype.sum_prod_type,Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  simp [Complex.mul_re,Complex.star_def,Complex.normSq_apply]
+
+theorem groupedProductExpectation (J : Matrix (p × q) (p × q) ℂ)
+    (K : Matrix (p' × q') (p' × q') ℂ) (x : p × p' → ℂ) (y : q × q' → ℂ) :
+    productExpectation (groupedOperator J K) x y =
+      (star (groupedTester (fun i j => x (i,j)) (fun i j => y (i,j))) ⬝ᵥ
+        (Matrix.kronecker J K *ᵥ groupedTester (fun i j => x (i,j)) (fun i j => y (i,j)))).re := by
+  unfold productExpectation groupedOperator
+  have he : productVector x y =
+      groupedTester (fun i j => x (i,j)) (fun i j => y (i,j)) ∘ groupedIndex := rfl
+  rw [he,quadraticReindex]
+
+theorem vectorNormSqProduct (x : p → ℂ) (y : p' → ℂ) :
+    vectorNormSq (productVector x y)=vectorNormSq x*vectorNormSq y := by
+  unfold vectorNormSq
+  rw [Fintype.sum_prod_type,Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  exact Complex.normSq_mul _ _
+
+theorem productVectorDot (x a : p → ℂ) (y b : p' → ℂ) :
+    star (productVector x y) ⬝ᵥ productVector a b =
+      (star x ⬝ᵥ a)*(star y ⬝ᵥ b) := by
+  simp only [dotProduct,productVector,Pi.star_apply,star_mul,Fintype.sum_prod_type]
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  ring
+
+theorem groupedProductOfProducts (J : Matrix (p × q) (p × q) ℂ)
+    (K : Matrix (p' × q') (p' × q') ℂ) (hJ : J.IsHermitian) (hK : K.IsHermitian)
+    (x : p → ℂ) (x' : p' → ℂ) (y : q → ℂ) (y' : q' → ℂ) :
+    productExpectation (groupedOperator J K) (productVector x x') (productVector y y') =
+      productExpectation J x y*productExpectation K x' y' := by
+  rw [groupedProductExpectation]
+  have he : groupedTester (fun i j => productVector x x' (i,j))
+      (fun i j => productVector y y' (i,j)) =
+      productVector (productVector x y) (productVector x' y') := by
+    ext z
+    simp only [groupedTester,productVector]
+    ring
+  rw [he]
+  change (star (productVector (productVector x y) (productVector x' y')) ⬝ᵥ
+      (localEmbedding J K *ᵥ productVector (productVector x y) (productVector x' y'))).re=_
+  rw [localEmbedding_mulVec,productVectorDot]
+  unfold productExpectation
+  rw [Complex.mul_re]
+  have hz := congrArg Complex.im (hJ.star_dotProduct_mulVec_comm (productVector x y) (productVector x y))
+  simp only [Complex.star_def,Complex.conj_im] at hz
+  have hz0 : (star (productVector x y) ⬝ᵥ J *ᵥ productVector x y).im=0 := by linarith only [hz]
+  rw [hz0,zero_mul,sub_zero]
+
+theorem groupedOverlapLower (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) :
+    separableOverlap J*separableOverlap K ≤ separableOverlap (groupedOperator J K) := by
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest J).1
+  obtain ⟨x',y',hx',hy',he'⟩ := (separableOverlapGreatest K).1
+  apply (separableOverlapGreatest (groupedOperator J K)).2
+  refine ⟨productVector x x',productVector y y',?_,?_,?_⟩
+  · rw [vectorNormSqProduct,hx,hx',one_mul]
+  · rw [vectorNormSqProduct,hy,hy',one_mul]
+  · rw [groupedProductOfProducts J K hJ.isHermitian hK.isHermitian,he,he']
+
+/-- Upper bound when one local dimension of either positive operator is
+at most three. Rank one and two give exact strong multiplicativity. -/
+theorem groupedOverlapDimensionBound (J : Matrix (p × q) (p × q) ℂ)
+    (K : Matrix (p' × q') (p' × q') ℂ) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (d : ℕ) (hd : d ≤ 3)
+    (hcard : min (min (Fintype.card p) (Fintype.card p'))
+      (min (Fintype.card q) (Fintype.card q')) ≤ d) :
+    separableOverlap (groupedOperator J K) ≤ amplificationConstant d*separableOverlap J*separableOverlap K := by
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest (groupedOperator J K)).1
+  let X : Matrix p p' ℂ := fun i j => x (i,j)
+  let Y : Matrix q q' ℂ := fun i j => y (i,j)
+  have hX : testerNormSq X=1 := (vectorMatrixNorm x).trans hx
+  have hY : testerNormSq Y=1 := (vectorMatrixNorm y).trans hy
+  have hXc : X.rank ≤ min (Fintype.card p) (Fintype.card p') :=
+    le_min (Matrix.rank_le_card_height X) (Matrix.rank_le_card_width X)
+  have hYc : Y.rank ≤ min (Fintype.card q) (Fintype.card q') :=
+    le_min (Matrix.rank_le_card_height Y) (Matrix.rank_le_card_width Y)
+  have hr := (min_le_min hXc hYc).trans hcard
+  have h := sharpLowRankAmplification X Y hX hY J K hJ hK
+  rw [← groupedProductExpectation J K x y] at h
+  rw [he] at h
+  have hc : amplificationConstant (min X.rank Y.rank) ≤ amplificationConstant d := by
+    have hrd : min X.rank Y.rank ≤ 3 := hr.trans hd
+    interval_cases d <;> interval_cases (min X.rank Y.rank) <;>
+      norm_num [amplificationConstant] at *
+  exact h.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right hc (separableOverlapNonneg J hJ)) (separableOverlapNonneg K hK))
+
+theorem qubitStrongMultiplicativity (J : Matrix (p × q) (p × q) ℂ)
+    (K : Matrix (p' × q') (p' × q') ℂ) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hcard : min (min (Fintype.card p) (Fintype.card p'))
+      (min (Fintype.card q) (Fintype.card q')) ≤ 2) :
+    separableOverlap (groupedOperator J K)=separableOverlap J*separableOverlap K := by
+  refine le_antisymm ?_ (groupedOverlapLower J K hJ hK)
+  simpa [amplificationConstant] using groupedOverlapDimensionBound J K hJ hK 2 (by decide) hcard
+
+end GroupedOverlapCorollary
+
+
+
+
 end SharpSeparable

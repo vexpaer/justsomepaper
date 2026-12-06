@@ -1,0 +1,46 @@
+name: Sharp separable amplification — Lean scalar core
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/sharp-separable-amplification-rank-three/lean/**'
+      - '.github/workflows/sharp-separable-amplification-rank-three-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/sharp-separable-amplification-rank-three/lean/**'
+      - '.github/workflows/sharp-separable-amplification-rank-three-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: papers/sharp-separable-amplification-rank-three/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' *.lean; then exit 1; fi
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          for t in ['rankOne','rankTwo','weightedPairs','threePairBound','rankThree','transfer']:
+              name = 'SharpSeparable.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sharp-separable-scalar-axioms
+          path: papers/sharp-separable-amplification-rank-three/lean/lean-axioms.txt

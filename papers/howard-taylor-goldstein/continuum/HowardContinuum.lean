@@ -362,6 +362,48 @@ theorem original_to_howard_jet
   rw [hq,hb,hd,hw,hw1,hw2,hTG,mul_zero] at h
   exact h.symm
 
+/-- The transformed coefficient in divergence form. -/
+def howardCoefficient (r rp A b d n k : ℂ) : ℂ :=
+  (rp*b+r*d)/2 + k^2*r*A + r*(b^2/4-n)/A
+
+theorem howardCoefficient_im (r rp x a b d n k : ℝ) :
+    (howardCoefficient r rp (⟨x,-a⟩ : ℂ) b d n k).im =
+      -k^2*r*a + r*a*((b^2/4-n)/(x^2+a^2)) := by
+  unfold howardCoefficient
+  simp [Complex.add_im, Complex.mul_im, Complex.div_im, Complex.normSq_apply,
+    Complex.mul_re, Complex.sub_re, Complex.sub_im, pow_two]
+  ring
+
+/-- From the physical transformed second-order residual to the divergence-form
+first-order flux equation. Differentiation is over the real parameter. -/
+theorem howard_flux_from_jets
+    {r A G G1 : ℝ → ℂ} {rp b d n k G2 : ℂ} {z : ℝ}
+    (hr : HasDerivAt r rp z) (hA : HasDerivAt A b z)
+    (hG : HasDerivAt G (G1 z) z) (hG1 : HasDerivAt G1 G2 z)
+    (hODE : howardJet (r z) rp (A z) b d n k (G z) (G1 z) G2 = 0) :
+    HasDerivAt (fun y => r y*A y*G1 y)
+      (howardCoefficient (r z) rp (A z) b d n k * G z) z := by
+  have h := (hr.mul hA).mul hG1
+  convert h using 1
+  unfold howardJet at hODE
+  unfold howardCoefficient
+  linear_combination -hODE
+
+/-- The root is never zero for an unstable phase speed; division preserves
+rigid-lid values and pointwise nontriviality. -/
+theorem transformed_boundary_nontrivial (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (h : UnstableMode P k c W) :
+    let G := fun z => W z/root (gap P c z)
+    G 0 = 0 ∧ G P.D = 0 ∧ ∃ z ∈ Ioo 0 P.D, G z ≠ 0 := by
+  rcases h with ⟨hk,hc,hs,h0,hD,⟨z,hz,hn⟩,hODE⟩
+  dsimp only
+  refine ⟨by simp [h0], by simp [hD], z, hz, ?_⟩
+  exact div_ne_zero hn (root_ne_zero (gap_ne_zero P c hc z))
+
+#print axioms howardCoefficient_im
+#print axioms howard_flux_from_jets
+#print axioms transformed_boundary_nontrivial
+
 #print axioms root_hasDerivAt
 #print axioms root_second_deriv
 #print axioms quotient_first_jet

@@ -171,3 +171,12 @@ import SharpSeparable
 #print axioms SharpSeparable.matrixSchmidtExistenceOfRank
 #print axioms SharpSeparable.groupedRankThreeBound
 #print axioms SharpSeparable.groupedGeneralRankBound
+
+#print axioms SharpSeparable.pairedRankOneExpectation
+#print axioms SharpSeparable.unnormalizedPairedRankOne
+#print axioms SharpSeparable.groupedRankOneBound
+#print axioms SharpSeparable.pairedRankTwoExpectation
+#print axioms SharpSeparable.unnormalizedPairedRankTwo
+#print axioms SharpSeparable.groupedRankTwoBound
+#print axioms SharpSeparable.testerRankPositive
+#print axioms SharpSeparable.groupedRankBound

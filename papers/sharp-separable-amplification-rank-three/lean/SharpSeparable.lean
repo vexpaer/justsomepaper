@@ -2289,6 +2289,62 @@ theorem unnormalizedPairedGeneralRank (a : m → ℝ) (b : n → ℝ)
   simpa only [hs] using h
 
 
+theorem pairedRankOneExpectation (a : Fin 1 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 1 × n) (Fin 1 × n) ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : productPositive (1-J)) (hKD : productPositive (1-K)) :
+    (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re ≤ 1 := by
+  rw [pairedExpectation]
+  have h := tensorSchmidtRankOne a b ha hb han hbn J K hJ hK hJD hKD
+  have hs (p : Fin 1 × n) :
+      ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)^2 =
+        ((a p.1*b p.2:ℝ):ℂ) := by
+    rw [← Complex.ofReal_pow,mul_pow,Real.sq_sqrt (ha p.1),Real.sq_sqrt (hb p.2)]
+  simpa only [hs] using h
+
+theorem unnormalizedPairedRankOne (a : Fin 1 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 1 × n) (Fin 1 × n) ℂ) (u v : ℝ)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re ≤ 1*u*v := by
+  exact unnormalizedPairedTransfer (fun p => a p.1*b p.2) 1
+    (fun X Y hX hY hXD hYD => pairedRankOneExpectation a b ha hb han hbn X Y hX hY hXD hYD)
+    J K u v hu hv hJ hK hJD hKD
+
+theorem pairedRankTwoExpectation (a : Fin 2 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2+a 1^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 2 × n) (Fin 2 × n) ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : productPositive (1-J)) (hKD : productPositive (1-K)) :
+    (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re ≤ 1 := by
+  rw [pairedExpectation]
+  have h := tensorSchmidtRankTwo a b ha hb han hbn J K hJ hK hJD hKD
+  have hs (p : Fin 2 × n) :
+      ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)^2 =
+        ((a p.1*b p.2:ℝ):ℂ) := by
+    rw [← Complex.ofReal_pow,mul_pow,Real.sq_sqrt (ha p.1),Real.sq_sqrt (hb p.2)]
+  simpa only [hs] using h
+
+theorem unnormalizedPairedRankTwo (a : Fin 2 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2+a 1^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 2 × n) (Fin 2 × n) ℂ) (u v : ℝ)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re ≤ 1*u*v := by
+  exact unnormalizedPairedTransfer (fun p => a p.1*b p.2) 1
+    (fun X Y hX hY hXD hYD => pairedRankTwoExpectation a b ha hb han hbn X Y hX hY hXD hYD)
+    J K u v hu hv hJ hK hJD hKD
+
 end Bipartite
 
 section LocalCompression
@@ -2711,6 +2767,92 @@ theorem groupedGeneralRankBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
     (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)
     (localCompressOverlap U V J u hU hV hJD) (localCompressOverlap U' V' K v hU' hV' hKD)
   simpa only [Fintype.card_fin] using h
+
+
+set_option maxHeartbeats 4000000 in
+theorem groupedRankOneBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=1)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤ 1*u*v := by
+  obtain ⟨U,W,a,hU,hW,ha,hXa⟩ := matrixSchmidtExistenceOfRank X 1 hr
+  obtain ⟨V,Z,b,hV,hZ,hb,hYb⟩ := matrixSchmidtExistence Y
+  have han := (svdTesterNorm X U W a hU hW hXa).symm.trans hX
+  have hbn := (svdTesterNorm Y V Z b hV hZ hYb).symm.trans hY
+  have han' : a 0^2=1 := by simpa only [Fin.sum_univ_one] using han
+  let U' := conjugateEntries W
+  let V' := conjugateEntries Z
+  have hU' : Matrix.conjTranspose U'*U'=1 := conjugateEntriesIsometry W hW
+  have hV' : Matrix.conjTranspose V'*V'=1 := conjugateEntriesIsometry Z hZ
+  have hemb := groupedTesterEmbedding X Y U U' V V' a b
+    (fun i j => svdEntry X U W a hXa i j) (fun i j => svdEntry Y V Z b hYb i j)
+  rw [hemb]
+  rw [tensorCompressionExpectation U V U' V' J K]
+  exact unnormalizedPairedRankOne a b (fun i => (ha i).le) (fun j => (hb j).le) han' hbn
+    (localCompress U V J) (localCompress U' V' K) u v hu hv
+    (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)
+    (localCompressOverlap U V J u hU hV hJD) (localCompressOverlap U' V' K v hU' hV' hKD)
+
+set_option maxHeartbeats 4000000 in
+theorem groupedRankTwoBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=2)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤ 1*u*v := by
+  obtain ⟨U,W,a,hU,hW,ha,hXa⟩ := matrixSchmidtExistenceOfRank X 2 hr
+  obtain ⟨V,Z,b,hV,hZ,hb,hYb⟩ := matrixSchmidtExistence Y
+  have han := (svdTesterNorm X U W a hU hW hXa).symm.trans hX
+  have hbn := (svdTesterNorm Y V Z b hV hZ hYb).symm.trans hY
+  have han' : a 0^2+a 1^2=1 := by simpa only [Fin.sum_univ_two] using han
+  let U' := conjugateEntries W
+  let V' := conjugateEntries Z
+  have hU' : Matrix.conjTranspose U'*U'=1 := conjugateEntriesIsometry W hW
+  have hV' : Matrix.conjTranspose V'*V'=1 := conjugateEntriesIsometry Z hZ
+  have hemb := groupedTesterEmbedding X Y U U' V V' a b
+    (fun i j => svdEntry X U W a hXa i j) (fun i j => svdEntry Y V Z b hYb i j)
+  rw [hemb]
+  rw [tensorCompressionExpectation U V U' V' J K]
+  exact unnormalizedPairedRankTwo a b (fun i => (ha i).le) (fun j => (hb j).le) han' hbn
+    (localCompress U V J) (localCompress U' V' K) u v hu hv
+    (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)
+    (localCompressOverlap U V J u hU hV hJD) (localCompressOverlap U' V' K v hU' hV' hKD)
+
+
+/-- The sharp amplification constant for every positive smaller local rank. -/
+def amplificationConstant (r : ℕ) : ℝ :=
+  if r ≤ 2 then 1 else if r=3 then 4/3 else (r:ℝ)/2
+
+theorem testerRankPositive (X : Matrix p p' ℂ) (hX : testerNormSq X=1) : 0<X.rank := by
+  by_contra! h
+  have h0 : X.rank=0 := Nat.eq_zero_of_le_zero h
+  have hX0 : X=0 := Matrix.rank_eq_zero.mp h0
+  simp [testerNormSq,hX0] at hX
+
+set_option maxHeartbeats 4000000 in
+/-- Unified upper bound based on the first grouped tester's Schmidt rank. -/
+theorem groupedRankBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤
+      amplificationConstant X.rank*u*v := by
+  have hr := testerRankPositive X hX
+  by_cases h1 : X.rank=1
+  · simpa [amplificationConstant,h1] using groupedRankOneBound X Y hX hY h1 J K u v hu hv hJ hK hJD hKD
+  by_cases h2 : X.rank=2
+  · simpa [amplificationConstant,h2] using groupedRankTwoBound X Y hX hY h2 J K u v hu hv hJ hK hJD hKD
+  by_cases h3 : X.rank=3
+  · simpa [amplificationConstant,h3] using groupedRankThreeBound X Y hX hY h3 J K u v hu hv hJ hK hJD hKD
+  have h4 : 4 ≤ X.rank := by omega
+  have hle : 2 ≤ X.rank := by omega
+  have hnot : ¬ X.rank ≤ 2 := by omega
+  simpa [amplificationConstant,hnot,h3] using groupedGeneralRankBound X Y hX hY hle J K u v hu hv hJ hK hJD hKD
 
 
 end GroupedTester

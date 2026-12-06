@@ -849,6 +849,63 @@ theorem psdAnticommutingZero (P D : Matrix n n ℂ)
   rw [hDP,add_zero] at h
   exact ⟨h,hDP⟩
 
+
+/-- From an extremal two-coordinate trace test, derive support annihilation
+without using simultaneous diagonalization or an invertible filter. -/
+theorem twoCoordinateSupport (R S D : Matrix n n ℂ)
+    (hR : R.IsHermitian) (hS : S.PosSemidef) (hD : D.IsHermitian)
+    (hP : (R-S).PosSemidef)
+    (hrp : (R+D).PosSemidef) (hrm : (R-D).PosSemidef)
+    (hsp : (S+D).PosSemidef) (hsm : (S-D).PosSemidef)
+    (he : tracePair D D=tracePair R S) :
+    (R-S)*D=0 ∧ D*(R-S)=0 ∧ (R-S)*S=0 ∧ S*(R-S)=0 := by
+  obtain ⟨h₁,h₂⟩ := twoCoordinateEquality R S D hrp hrm hsp hsm he
+  obtain ⟨hrs,hrd⟩ := twoCoordinateRigidity R S D h₁ h₂
+  have hsr := congrArg Matrix.conjTranspose hrs
+  rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,hR.eq,hS.isHermitian.eq,hD.eq] at hsr
+  have hdr := congrArg Matrix.conjTranspose hrd
+  rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,hR.eq,hS.isHermitian.eq,hD.eq] at hdr
+  have hanti : (R-S)*D+D*(R-S)=0 := by
+    calc
+      _ = (R*D-D*S)+(D*R-S*D) := by noncomm_ring
+      _ = 0 := by rw [hrd,hdr,sub_self,sub_self,add_zero]
+  obtain ⟨hpd,hdp⟩ := psdAnticommutingZero (R-S) D hP hD hanti
+  let P := R-S
+  have hPRS : P*(R*S)=0 := by rw [hrs,← Matrix.mul_assoc]; exact by simpa only [P,hpd,Matrix.zero_mul]
+  have hsum : P*P*S+P*(S*S)=0 := by
+    calc
+      _ = P*(R*S) := by dsimp [P]; noncomm_ring
+      _ = 0 := hPRS
+  have hp2 := Matrix.posSemidef_conjTranspose_mul_self P
+  rw [hP.isHermitian.eq] at hp2
+  have hs2 := Matrix.posSemidef_conjTranspose_mul_self S
+  rw [hS.isHermitian.eq] at hs2
+  have htr := congrArg Matrix.trace hsum
+  rw [Matrix.trace_add,Matrix.trace_zero] at htr
+  have htr1 := psdTraceProduct (P*P) S hp2 hS
+  have htr2 := psdTraceProduct P (S*S) hP hs2
+  have hzero : Matrix.trace (P*(S*S))=0 := by
+    apply Complex.ext
+    · have h₁ := (RCLike.nonneg_iff.mp htr1).1
+      have h₂ := (RCLike.nonneg_iff.mp htr2).1
+      have hh := congrArg Complex.re htr
+      simp only [Complex.add_re,Complex.zero_re] at hh
+      change 0 ≤ (Matrix.trace ((P*P)*S)).re at h₁
+      change 0 ≤ (Matrix.trace (P*(S*S))).re at h₂
+      change (Matrix.trace (P*(S*S))).re=0
+      linarith only [h₁,h₂,hh]
+    · simpa using (RCLike.nonneg_iff.mp htr2).2
+  have hpS2 := psdTraceZeroProduct P (S*S) hP hs2 hzero
+  have hnorm : (S*P)ᴴ*(S*P)=0 := by
+    rw [Matrix.conjTranspose_mul,hP.isHermitian.eq,hS.isHermitian.eq]
+    calc
+      _ = (P*(S*S))*P := by noncomm_ring
+      _ = 0 := by rw [hpS2,Matrix.zero_mul]
+  have hsp0 := Matrix.conjTranspose_mul_self_eq_zero.mp hnorm
+  have hps0 := congrArg Matrix.conjTranspose hsp0
+  rw [Matrix.conjTranspose_mul,hP.isHermitian.eq,hS.isHermitian.eq,Matrix.conjTranspose_zero] at hps0
+  exact ⟨hpd,hdp,hps0,hsp0⟩
+
 end ComplexMatrices
 
 

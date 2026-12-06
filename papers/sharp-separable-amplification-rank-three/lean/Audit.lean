@@ -145,3 +145,5 @@ import SharpSeparable
 #print axioms SharpSeparable.rankThreeInLocalBases
 
 #print axioms SharpSeparable.rankThreeEquality
+
+#print axioms SharpSeparable.twoCoordinateSupport

@@ -20,3 +20,5 @@ Run: lake build; lake env lean Audit.lean
 The bipartite bridge now defines actual product vectors, their matrix embedding, first-party compression and product positivity; the new proofs are under CI.
 
 The product-positive phase-test derivation and I ⊗ B deficit bridge are added; CI pending.
+
+The rankOne/Two/ThreeOperatorBlocks theorems now state the bounds on actual bipartite operator blocks using PSD J and product-positive filtered deficit. CI pending.

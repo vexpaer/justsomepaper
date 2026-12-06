@@ -60,3 +60,8 @@ import SharpSeparable
 #print axioms SharpSeparable.deficitPhaseTests
 #print axioms SharpSeparable.diagonalBlockPsd
 #print axioms SharpSeparable.diagonalDefectPsd
+
+#print axioms SharpSeparable.offEnergy_eq
+#print axioms SharpSeparable.rankThreeOperatorBlocks
+#print axioms SharpSeparable.rankTwoOperatorBlocks
+#print axioms SharpSeparable.rankOneOperatorBlock

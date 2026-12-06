@@ -772,6 +772,146 @@ theorem diagonalDefectPsd (B : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ
     (B-operatorBlock J i i).PosSemidef := by
   simpa only [operatorBlock_sub,referenceDiagonal] using diagonalBlockPsd _ h i
 
+
+/-- Off-diagonal Hilbert--Schmidt energy in terms of the two Hermitian parts. -/
+noncomputable def offEnergy (Y : Matrix n n ℂ) : ℝ :=
+  tracePair (hermitianPart Y) (hermitianPart Y) +
+  tracePair (imaginaryPart Y) (imaginaryPart Y)
+
+theorem offEnergy_eq (Y : Matrix n n ℂ) :
+    offEnergy Y = tracePair Yᴴ Y := by
+  have hI : (-Complex.I/2 : ℂ)*(-Complex.I/2) = -(1/4) := by
+    calc
+      _ = Complex.I^2/4 := by ring
+      _ = _ := by rw [Complex.I_sq]; ring
+  have hR : (1/2 : ℂ)*(1/2) = 1/4 := by ring
+  have htrace :
+      Matrix.trace ((hermitianPart Y)*(hermitianPart Y)) +
+      Matrix.trace ((imaginaryPart Y)*(imaginaryPart Y)) = Matrix.trace (Yᴴ*Y) := by
+    simp only [hermitianPart,imaginaryPart,Matrix.smul_mul,Matrix.mul_smul,
+      smul_smul,hI,hR,Matrix.trace_smul,smul_eq_mul,Matrix.add_mul,
+      Matrix.mul_add,Matrix.sub_mul,Matrix.mul_sub,Matrix.trace_add,Matrix.trace_sub]
+    rw [Matrix.trace_mul_comm Y Yᴴ]
+    ring
+  have h := congrArg Complex.re htrace
+  simpa only [Complex.add_re,offEnergy,tracePair] using h
+
+/-- Normalized rank-three bound expressed directly in blocks of an actual
+bipartite operator. Product positivity of the deficit is the normalized
+separable-overlap condition after the second-party filter. -/
+theorem rankThreeOperatorBlocks (B : Matrix n n ℂ)
+    (J : Matrix (m × n) (m × n) ℂ) (i j k : m)
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (hn : a^2+b^2+c^2=1) (hB : B.PosSemidef) (hBn : tracePair B B = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (referenceOperator B-J)) :
+    a^2*tracePair (operatorBlock J i i) (operatorBlock J i i)+
+      b^2*tracePair (operatorBlock J j j) (operatorBlock J j j)+
+      c^2*tracePair (operatorBlock J k k) (operatorBlock J k k)+
+      2*(a*b*offEnergy (operatorBlock J i j)+a*c*offEnergy (operatorBlock J i k)+
+        b*c*offEnergy (operatorBlock J j k)) ≤ 4/3 := by
+  let P := B-operatorBlock J i i
+  let Q := B-operatorBlock J j j
+  let T := B-operatorBlock J k k
+  have hprod := psdProductPositive J hJ
+  have hP : P.PosSemidef := diagonalDefectPsd B J hD i
+  have hQ : Q.PosSemidef := diagonalDefectPsd B J hD j
+  have hT : T.PosSemidef := diagonalDefectPsd B J hD k
+  have hUP : (B-P).PosSemidef := by
+    simpa only [P,sub_sub_cancel] using diagonalBlockPsd J hprod i
+  have hUQ : (B-Q).PosSemidef := by
+    simpa only [Q,sub_sub_cancel] using diagonalBlockPsd J hprod j
+  have hUT : (B-T).PosSemidef := by
+    simpa only [T,sub_sub_cancel] using diagonalBlockPsd J hprod k
+  have h12 := productPositivePhaseTests J hprod i j
+  have h13 := productPositivePhaseTests J hprod i k
+  have h23 := productPositivePhaseTests J hprod j k
+  have h12' := deficitPhaseTests B J hD i j hij
+  have h13' := deficitPhaseTests B J hD i k hik
+  have h23' := deficitPhaseTests B J hD j k hjk
+  have h := rankThreeFromPhaseTests B P Q T
+    (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j))
+    (hermitianPart (operatorBlock J i k)) (imaginaryPart (operatorBlock J i k))
+    (hermitianPart (operatorBlock J j k)) (imaginaryPart (operatorBlock J j k))
+    a b c ha hb hc hn hB hP hQ hT hUP hUQ hUT hBn
+    (by simpa only [P,Q,sub_sub_cancel] using h12) h12'
+    (by simpa only [P,T,sub_sub_cancel] using h13) h13'
+    (by simpa only [Q,T,sub_sub_cancel] using h23) h23'
+  simpa only [P,Q,T,sub_sub_cancel,offEnergy] using h
+
+/-- Rank-two bound for the same actual bipartite operator blocks. -/
+theorem rankTwoOperatorBlocks (B : Matrix n n ℂ)
+    (J : Matrix (m × n) (m × n) ℂ) (i j : m) (hij : i ≠ j)
+    (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hn : a^2+b^2=1)
+    (hB : B.PosSemidef) (hBn : tracePair B B = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (referenceOperator B-J)) :
+    a^2*tracePair (operatorBlock J i i) (operatorBlock J i i)+
+      b^2*tracePair (operatorBlock J j j) (operatorBlock J j j)+
+      2*a*b*offEnergy (operatorBlock J i j) ≤ 1 := by
+  let P := B-operatorBlock J i i
+  let Q := B-operatorBlock J j j
+  have hprod := psdProductPositive J hJ
+  have hP : P.PosSemidef := diagonalDefectPsd B J hD i
+  have hQ : Q.PosSemidef := diagonalDefectPsd B J hD j
+  have hUP : (B-P).PosSemidef := by
+    simpa only [P,sub_sub_cancel] using diagonalBlockPsd J hprod i
+  have hUQ : (B-Q).PosSemidef := by
+    simpa only [Q,sub_sub_cancel] using diagonalBlockPsd J hprod j
+  have h12 := productPositivePhaseTests J hprod i j
+  have h12' := deficitPhaseTests B J hD i j hij
+  have hpair := pairBoundFromTests B P Q
+    (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j))
+    hB hP hQ hUP hUQ (by simpa only [P,Q,sub_sub_cancel] using h12) h12'
+  have hp := psdTracePair (B-P) P hUP hP
+  have hq := psdTracePair (B-Q) Q hUQ hQ
+  have hvp := psdTracePair B P hB hP
+  have hvq := psdTracePair B Q hB hQ
+  have hw := psdTracePair P Q hP hQ
+  have hmul := mul_nonneg (mul_nonneg ha hb) (sub_nonneg.mpr hpair)
+  have hwm := mul_nonneg (mul_nonneg ha hb) hw
+  have hu := sq_nonneg (a*Real.sqrt (tracePair (B-P) P)-b*Real.sqrt (tracePair (B-Q) Q))
+  have hv := sq_nonneg (a*Real.sqrt (tracePair B P)-b*Real.sqrt (tracePair B Q))
+  have hu' : 0 ≤ a^2*tracePair (B-P) P+b^2*tracePair (B-Q) Q-
+      2*a*b*Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q) := by
+    calc
+      0 ≤ (a*Real.sqrt (tracePair (B-P) P)-b*Real.sqrt (tracePair (B-Q) Q))^2 := hu
+      _ = _ := by
+        calc
+          _ = a^2*(Real.sqrt (tracePair (B-P) P))^2+b^2*(Real.sqrt (tracePair (B-Q) Q))^2-
+              2*a*b*Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q) := by ring
+          _ = _ := by rw [Real.sq_sqrt hp,Real.sq_sqrt hq]
+  have hv' : 0 ≤ a^2*tracePair B P+b^2*tracePair B Q-
+      2*a*b*Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q) := by
+    calc
+      0 ≤ (a*Real.sqrt (tracePair B P)-b*Real.sqrt (tracePair B Q))^2 := hv
+      _ = _ := by
+        calc
+          _ = a^2*(Real.sqrt (tracePair B P))^2+b^2*(Real.sqrt (tracePair B Q))^2-
+              2*a*b*Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q) := by ring
+          _ = _ := by rw [Real.sq_sqrt hvp,Real.sq_sqrt hvq]
+  have h : a^2*tracePair (B-P) (B-P)+b^2*tracePair (B-Q) (B-Q)+
+      2*a*b*offEnergy (operatorBlock J i j) ≤ 1 := by
+    rw [diagonalDefectEnergy B P hBn,diagonalDefectEnergy B Q hBn]
+    unfold offEnergy
+    nlinarith only [hn,hmul,hwm,hu',hv']
+  simpa only [P,Q,sub_sub_cancel] using h
+
+theorem rankOneOperatorBlock (B : Matrix n n ℂ)
+    (J : Matrix (m × n) (m × n) ℂ) (i : m)
+    (hB : B.PosSemidef) (hBn : tracePair B B = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (referenceOperator B-J)) :
+    tracePair (operatorBlock J i i) (operatorBlock J i i) ≤ 1 := by
+  let P := B-operatorBlock J i i
+  have hP : P.PosSemidef := diagonalDefectPsd B J hD i
+  have hUP : (B-P).PosSemidef := by
+    simpa only [P,sub_sub_cancel] using diagonalBlockPsd J (psdProductPositive J hJ) i
+  have hp := psdTracePair (B-P) P hUP hP
+  have hv := psdTracePair B P hB hP
+  have h : tracePair (B-P) (B-P) ≤ 1 := by
+    rw [diagonalDefectEnergy B P hBn]
+    linarith only [hp,hv]
+  simpa only [P,sub_sub_cancel] using h
+
 end Bipartite
 
 end SharpSeparable

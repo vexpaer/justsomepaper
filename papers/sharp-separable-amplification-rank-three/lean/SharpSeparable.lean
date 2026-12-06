@@ -926,6 +926,7 @@ theorem twoCoordinateSupport (R S D : Matrix n n ℂ)
   have hpS2 := psdTraceZeroProduct P (S*S) hP hs2 hzero
   have hnorm : (S*P)ᴴ*(S*P)=0 := by
     rw [Matrix.conjTranspose_mul,hP.isHermitian.eq,hS.isHermitian.eq]
+    change (P*S)*(S*P)=0
     calc
       _ = (P*(S*S))*P := by noncomm_ring
       _ = 0 := by rw [hpS2,Matrix.zero_mul]

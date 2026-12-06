@@ -167,3 +167,7 @@ import SharpSeparable
 #print axioms SharpSeparable.svdEntry
 #print axioms SharpSeparable.groupedTesterEmbedding
 #print axioms SharpSeparable.svdTesterNorm
+
+#print axioms SharpSeparable.matrixSchmidtExistenceOfRank
+#print axioms SharpSeparable.groupedRankThreeBound
+#print axioms SharpSeparable.groupedGeneralRankBound

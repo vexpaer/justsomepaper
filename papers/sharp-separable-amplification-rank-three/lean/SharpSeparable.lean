@@ -2644,6 +2644,72 @@ theorem svdTesterNorm (X : Matrix p p' ℂ) (U : Matrix p s ℂ) (W : Matrix p' 
   simp only [map_sum,Complex.reLm_coe,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
     mul_zero,sub_zero,pow_two]
 
+
+theorem matrixSchmidtExistenceOfRank (X : Matrix p p' ℂ) (r : ℕ) (hr : X.rank=r) :
+    ∃ (U : Matrix p (Fin r) ℂ) (V : Matrix p' (Fin r) ℂ) (a : Fin r → ℝ),
+      Matrix.conjTranspose U*U=1 ∧ Matrix.conjTranspose V*V=1 ∧
+      (∀ k, 0 < a k) ∧
+      X=U*Matrix.diagonal (fun k => (a k:ℂ))*Matrix.conjTranspose V := by
+  subst r
+  exact matrixSchmidtExistence X
+
+set_option maxHeartbeats 4000000 in
+/-- The rank-three amplification bound for actual arbitrary unit testers.
+No Schmidt decomposition, basis or filtered inequality is assumed. -/
+theorem groupedRankThreeBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤ (4/3)*u*v := by
+  obtain ⟨U,W,a,hU,hW,ha,hXa⟩ := matrixSchmidtExistenceOfRank X 3 hr
+  obtain ⟨V,Z,b,hV,hZ,hb,hYb⟩ := matrixSchmidtExistence Y
+  have han := (svdTesterNorm X U W a hU hW hXa).symm.trans hX
+  have hbn := (svdTesterNorm Y V Z b hV hZ hYb).symm.trans hY
+  have han' : a 0^2+a 1^2+a 2^2=1 := by simpa only [Fin.sum_univ_three] using han
+  let U' := conjugateEntries W
+  let V' := conjugateEntries Z
+  have hU' : Matrix.conjTranspose U'*U'=1 := conjugateEntriesIsometry W hW
+  have hV' : Matrix.conjTranspose V'*V'=1 := conjugateEntriesIsometry Z hZ
+  have hemb := groupedTesterEmbedding X Y U U' V V' a b
+    (fun i j => svdEntry X U W a hXa i j) (fun i j => svdEntry Y V Z b hYb i j)
+  rw [hemb]
+  rw [tensorCompressionExpectation U V U' V' J K]
+  exact unnormalizedPairedRankThree a b (fun i => (ha i).le) (fun j => (hb j).le) han' hbn
+    (localCompress U V J) (localCompress U' V' K) u v hu hv
+    (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)
+    (localCompressOverlap U V J u hU hV hJD) (localCompressOverlap U' V' K v hU' hV' hKD)
+
+set_option maxHeartbeats 4000000 in
+theorem groupedGeneralRankBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : 2 ≤ X.rank)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤
+      (X.rank:ℝ)/2*u*v := by
+  obtain ⟨U,W,a,hU,hW,ha,hXa⟩ := matrixSchmidtExistence X
+  obtain ⟨V,Z,b,hV,hZ,hb,hYb⟩ := matrixSchmidtExistence Y
+  have han := (svdTesterNorm X U W a hU hW hXa).symm.trans hX
+  have hbn := (svdTesterNorm Y V Z b hV hZ hYb).symm.trans hY
+  let U' := conjugateEntries W
+  let V' := conjugateEntries Z
+  have hU' : Matrix.conjTranspose U'*U'=1 := conjugateEntriesIsometry W hW
+  have hV' : Matrix.conjTranspose V'*V'=1 := conjugateEntriesIsometry Z hZ
+  have hemb := groupedTesterEmbedding X Y U U' V V' a b
+    (fun i j => svdEntry X U W a hXa i j) (fun i j => svdEntry Y V Z b hYb i j)
+  rw [hemb]
+  rw [tensorCompressionExpectation U V U' V' J K]
+  have h := unnormalizedPairedGeneralRank a b (fun i => (ha i).le) (fun j => (hb j).le)
+    han hbn (by simpa only [Fintype.card_fin] using hr)
+    (localCompress U V J) (localCompress U' V' K) u v hu hv
+    (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)
+    (localCompressOverlap U V J u hU hV hJD) (localCompressOverlap U' V' K v hU' hV' hKD)
+  simpa only [Fintype.card_fin] using h
+
+
 end GroupedTester
 
 

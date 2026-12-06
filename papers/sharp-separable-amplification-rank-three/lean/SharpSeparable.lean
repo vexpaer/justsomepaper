@@ -391,11 +391,13 @@ theorem tracePairSmulRight (t : ℝ) (A B : Matrix n n ℂ) :
 
 theorem tracePairRealSmulLeft (t : ℝ) (A B : Matrix n n ℂ) :
     tracePair (t • A) B = t * tracePair A B := by
-  rw [RCLike.real_smul_eq_coe_smul (K := ℂ) t A,tracePairSmulLeft]
+  unfold tracePair
+  rw [Matrix.smul_mul,Matrix.trace_smul]
+  exact RCLike.smul_re t _
 
 theorem tracePairRealSmulRight (t : ℝ) (A B : Matrix n n ℂ) :
     tracePair A (t • B) = t * tracePair A B := by
-  rw [RCLike.real_smul_eq_coe_smul (K := ℂ) t B,tracePairSmulRight]
+  rw [tracePairSymm A (t • B),tracePairRealSmulLeft,tracePairSymm B A]
 
 /-- Three-matrix Gram inequality, with no scalar Gram assumption. -/
 theorem gramThree (B P Q T : Matrix n n ℂ) (a b c : ℝ)
@@ -476,7 +478,7 @@ theorem rankThreeFromTraceData (B P Q T : Matrix n n ℂ)
 
 
 /-- Weighted two-coordinate diagonal average used in the block-positivity tests. -/
-def weightedAverage (s : ℝ) (A B : Matrix n n ℂ) : Matrix n n ℂ :=
+noncomputable def weightedAverage (s : ℝ) (A B : Matrix n n ℂ) : Matrix n n ℂ :=
   ((s/2 : ℝ):ℂ) • A + ((1/(2*s) : ℝ):ℂ) • B
 
 /-- The four phase tests for the real and imaginary Hermitian off-diagonal parts. -/

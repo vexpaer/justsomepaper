@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\hf}[1]{\lVert #1\rVert_{\mathrm F}}
+\title{Sharp tensor amplification of separable overlap through local rank three}
+\author{Vexpaer \& many AI}
+\date{December 6, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a positive operator on a bipartite complex Hilbert space, its separable overlap is the maximum expectation on product unit vectors. We determine the sharp normalized tensor-product amplification factors $1,1,4/3$ when the smaller Schmidt rank of the two grouped test vectors is at most $1,2,3$, respectively. Thus every qubit--qudit positive operator is strongly multiplicative against an arbitrary positive partner. In particular this resolves the two-qubit overlap question of Dilley, Chang, Larson and Chitambar. The qutrit factor $4/3$ is attained by the original Werner--Holevo example; we show that every saturating compression is that example tensored with an identity, up to local bases. The result requires neither trace preservation nor a PPT assumption.
+\end{abstract}
+
+\section{Statement}
+All Hilbert spaces are finite dimensional and complex. Set
+\[
+h(J)=\max_{\|x\|=\|y\|=1}\langle x\otimes y,J(x\otimes y)\rangle,\qquad J\geq 0.
+\]
+For $J$ on $A_1\otimes B_1$ and $K$ on $A_2\otimes B_2$, the bipartition of $J\otimes K$ is $A_1A_2:B_1B_2$. For bipartite mixed states, $h$ is the quantity denoted $\Lambda^2$ in \cite{DCLC}, rather than a convex-roof extension. The Werner--Holevo example \cite{WH} disproves unrestricted multiplicativity. The operator-norm endpoint for trace-preserving qubit-to-qubit maps follows from King--Koldan \cite{KK}, and Fukuda \cite{Fukuda} treats the trace-preserving qutrit-to-qubit case. Audenaert \cite{Aud} discusses qubit inputs with arbitrary output dimension within the broader maximal output purity problem. Dilley et al.\ explicitly leave the overlap multiplicativity of arbitrary two-qubit states open. Our result is for complex product vectors and does not cover their real-vector variant.
+
+\begin{theorem}[Sharp low-rank amplification]\label{main}
+Let $J,K\geq 0$, and let $x\in A_1A_2$, $y\in B_1B_2$ be unit vectors whose smaller Schmidt rank is $r$. Then
+\[
+\langle x\otimes y,(J\otimes K)(x\otimes y)\rangle\leq c_r h(J)h(K),
+\qquad c_1=c_2=1,\quad c_3=\tfrac{4}{3},
+\]
+with sharp constants. More generally the bound $r/2$ holds for every $r\ge2$. If $r=3$ and equality holds with $h(J)h(K)>0$, the rank-three tester has flat Schmidt amplitudes and the other Schmidt rank is divisible by three. After normalization and compression to the Schmidt supports, both operators are locally unitarily equivalent to $(I-F_3)\otimes I_E$, where $F_3$ is the three-dimensional swap. In paired Schmidt bases the two normalized compressions are transposes of one another.
+\end{theorem}
+
+In particular any violation requires both tester Schmidt ranks to be at least three. The sharp worst-case factor for positive operators with one local dimension at most three is $4/3$, even if the two factors are required to be identical. For two $3\times3$ factors, saturation requires both normalized operators to be locally unitarily equivalent to $I-F_3$.
+
+\section{A two-coordinate trace bound}
+Normalize $h(J)\le1$. Let $A,B\ge0$ be positive filters with $\hf A=\hf B=1$, and write $A=\operatorname{diag}(a_i)$ in a suitable local basis, restricting to its positive support. Put
+\begin{gather*}
+U_i=B^{1/2}J_{ii}B^{1/2},\quad P_i=B-U_i,\quad
+Y_{ij}=B^{1/2}J_{ij}B^{1/2},\quad e_{ij}=\hf{Y_{ij}}^2,\\
+u_i=\Tr(U_iP_i),\quad v_i=\Tr(BP_i),\quad
+p_i=\Tr P_i^2=v_i-u_i,\quad
+\delta_i=1-\Tr U_i^2=u_i+v_i,\quad w_{ij}=\Tr(P_iP_j).
+\end{gather*}
+Here $U_i,P_i\ge0$, all scalar defects are nonnegative, and $w_{ij}\le\min(v_i,v_j)$ since $P_i,P_j\le B$.
+
+\begin{lemma}\label{pair}
+For distinct $i,j$,
+\[
+\begin{split}
+e_{ij}&\le\sqrt{u_i u_j}+\sqrt{(v_i-w_{ij})(v_j-w_{ij})}\\
+&\le\sqrt{u_i u_j}+\sqrt{v_i v_j}-w_{ij}
+\le\sqrt{\delta_i\delta_j}-w_{ij}.
+\end{split}
+\]
+Also $e_{ij}\le\sqrt{(1-\delta_i)(1-\delta_j)}$.
+\end{lemma}
+\begin{proof}
+Write $Y_{ij}=H+iL$ with Hermitian $H,L$. For $s,t>0$ set
+$R=(sU_i+s^{-1}U_j)/2$ and $S=(tP_i+t^{-1}P_j)/2$.
+Testing the first-system coordinates $(\sqrt{s},e^{i\theta}/\sqrt{s})$ in $J$ yields $R\pm H,R\pm L\ge0$ after the second-system filter. Testing $(\sqrt{t},e^{i\theta}/\sqrt{t})$ in the block-positive $I-J$ gives $S\pm H,S\pm L\ge0$. In both cases take $\theta=0,\pi,\pi/2,3\pi/2$. For $D_0=H,L$, the average of the nonnegative traces of $(R+D_0)(S-D_0)$ and $(R-D_0)(S+D_0)$ gives $\Tr D_0^2\le\Tr RS$. Summing,
+\[
+e_{ij}=\Tr H^2+\Tr L^2\le2\Tr RS
+=\frac{st\,u_i+(st)^{-1}u_j+(s/t)(v_j-w_{ij})+(t/s)(v_i-w_{ij})}{2}.
+\]
+Minimize over the independent positive variables $st$ and $s/t$ using $\inf_{z>0}(\alpha z+\beta/z)=2\sqrt{\alpha\beta}$, also when a coefficient vanishes. The second estimate follows from
+$(\sqrt{ab}-w)^2-(a-w)(b-w)=w(\sqrt a-\sqrt b)^2$ for $0\le w\le\min(a,b)$; the third is Cauchy--Schwarz. Finally, the positive two-coordinate block gives $Y_{ij}=U_i^{1/2} T U_j^{1/2}$ for a contraction $T$ (Schur complement and a limit for singular blocks). Then
+$e_{ij}=\Tr(U_i T U_jT^*)\le\hf{U_i}\hf{TU_jT^*}\le\hf{U_i}\hf{U_j}$.
+\end{proof}
+
+\section{Filtered amplification}
+For $D=A^{1/2}\otimes B^{1/2}$, let $G=\hf{DJD}^2$. Then
+\begin{equation}\label{fil}
+G=\sum_i a_i^2(1-\delta_i)+\sum_{i\neq j}a_i a_j e_{ij}.
+\end{equation}
+The one-weight case gives $G\le1$. For two weights the deficit bound gives
+$G\le1-(a_1\sqrt{\delta_1}-a_2\sqrt{\delta_2})^2$.
+For $r\ge2$ weights, put $s_0=\sum_i a_i^2(1-\delta_i)$. The two pair bounds give $G\le r s_0$ and $G\le r-1-(r-2)s_0$. Their minimum is at most $r/2$.
+
+For three weights, trace Cauchy--Schwarz supplies the additional, global inequality
+\[
+\sum_{i,j}a_i a_j\Tr(P_iP_j)=\hf{\textstyle\sum_i a_i P_i}^2
+\ge(\textstyle\sum_i a_i v_i)^2.
+\]
+Write $v=\sum_i a_i v_i$. Using the middle pair bound of Lemma~\ref{pair} and inserting the diagonal terms gives
+\[
+G\le1+(\textstyle\sum_i a_i\sqrt{u_i})^2-3\sum_i a_i^2u_i
++2\sum_{i<j}a_i a_j\sqrt{v_i v_j}-v^2.
+\]
+The $u$ terms have nonpositive sum. Put $s_A=\sum_{i<j}a_i a_j\le1$.
+By Cauchy--Schwarz across the three unordered pairs,
+\[
+\bigl(\textstyle\sum_{i<j}a_i a_j\sqrt{v_i v_j}\bigr)^2
+\le s_A\sum_{i<j}(a_i v_i)(a_j v_j)\le s_A v^2/3.
+\]
+Completing the square gives $G\le1+s_A/3\le4/3$.
+
+\section{Tensor-product transfer and sharpness}
+Choose Schmidt decompositions
+$x=\sum_i a_i\,x_i\otimes x'_i$ and
+$y=\sum_j b_j\,y_j\otimes y'_j$.
+Compress the operators to the respective Schmidt supports in the indicated bases. With $D=(\operatorname{diag}a_i)^{1/2}\otimes(\operatorname{diag}b_j)^{1/2}$, expansion in these bases gives the expected value
+\[
+\Tr\bigl[(D J_c^{\mathsf T} D)(D K_c D)\bigr].
+\]
+The ordinary transpose preserves positivity and product norm, and compression cannot increase the product norm. Trace Cauchy--Schwarz now transfers the two filtered bounds. A product of optimal local tests already attains the factor 1. For rank three, take $J=K=I-F_3$. Its product expectation is $1-|\langle x,y\rangle|^2$, so $h(J)=1$. Two maximally entangled local tests give $\Tr(J^2)/9=4/3$. This is the original Werner--Holevo construction, not a new counterexample.
+
+Via the unnormalized Choi convention $J_\Phi=\sum_{ij}|i\rangle\langle j|\otimes\Phi(|i\rangle\langle j|)$, one has $h(J_\Phi)=\max_{\|z\|=1}\|\Phi(|z\rangle\langle z|)\|_\infty$. Thus the theorem gives strong endpoint multiplicativity for arbitrary completely positive maps with qubit input or output, and the sharp amplification $4/3$ when one local dimension is three. For pure tripartite tensors, first optimizing the third vector identifies the squared injective norm with $h$ of the corresponding two-party marginal. The same bounds apply by retaining a qubit or qutrit leg in that marginal.
+
+\section{Rigidity at rank three}
+Consider a normalized filtered operator attaining $G=4/3$. Equality at each step forces $a_i=1/\sqrt3$, $v=1/\sqrt3$, $v_i=1/3$, and all $u_i$ equal. Equality in the global trace inequality gives $\sum_i a_iP_i=v B$, or $\sum_iP_i=B$. Every individual pair bound before the infimum is an equality at $s=t=1$: the paired coefficients are equal, including the case when both are zero.
+
+For distinct $i,j,k$, take $R=(B+P_k)/2$ and $S=(B-P_k)/2$ in the proof of Lemma~\ref{pair}. For $D_0=H,L$ each of $(R+D_0)(S-D_0)$ and $(R-D_0)(S+D_0)$ has zero trace. A product of two positive matrices with zero trace is zero, by taking the Hilbert--Schmidt norm of the product of square roots. Consequently $RS=D_0^2$ and $RD_0=D_0S$. Taking adjoints gives $SR=D_0^2$ and $D_0R=SD_0$. Hence $R,S$ commute and $P_kD_0+D_0P_k=0$. Diagonalizing $P_k\ge0$ gives $P_kD_0=D_0P_k=0$. Also $P_k$ commutes with $B$ and
+$P_k(B^2-P_k^2)=4P_kD_0^2=0$. On its support $P_k=B$, by simultaneous diagonalization and positivity.
+
+Restrict to $\supp B$. Write $P_k=B\Pi_k$ with $\Pi_k$ its support projection. The three projections sum to the identity and hence are orthogonal. Put $E_k=\operatorname{ran}\Pi_k$ and $B_k=B|_{E_k}$. Positivity of the $(i,j)$ block implies $\ker U_j\subseteq\ker Y_{ij}$ and $\operatorname{ran}Y_{ij}\subseteq(\ker U_i)^\perp$, by the contraction factorization. The real and imaginary parts of $Y_{ij}$ annihilate $E_k$ for $k\notin\{i,j\}$. Therefore $Y_{ij}$ maps $E_i$ into $E_j$ and vanishes on the other summands. Since $Y_{ij}^2=(Y_{ij}^*)^2=0$ and $4H^2=B^2-P_k^2$, we obtain $Y_{ij}^*Y_{ij}=B_i^2$ and $Y_{ij}Y_{ij}^*=B_j^2$ on those supports. The dimensions coincide, and
+$Z_{ij}=B_j^{-1/2}Y_{ij}B_i^{-1/2}:E_i\to E_j$
+is a unitary intertwiner of $B_i$ and $B_j$, by polar decomposition.
+
+The unfiltered compression thus has diagonal blocks $I-\Pi_i$ and off-diagonal blocks $Z_{ij}$. Its product norm bound implies that the block matrix on $\bigoplus_i E_i$ with diagonal $I$ and $ji$ block $-Z_{ij}$ is positive: the deficit on a product of $x=(x_i)$ and $y=\sum y_i$ is exactly its quadratic form on $z_i=\bar x_i y_i$. Taking all $x_i=1$ and using homogeneity allows every $z$. Factor this positive matrix as the Gram matrix of isometries from the $E_i$. Because every off-diagonal block is unitary, all the isometries have the same range. Identifying each $E_i$ with that range gives $Z_{ij}=-I$ and identifies the three $B_i$. This is precisely $(I-F_3)\otimes I_E$, and $B=I_3\otimes B_0$ on its support. No assertion is made off that support.
+
+In the tensor bound, equality requires equality of both normalized filtered bounds and of trace Cauchy--Schwarz. The normalized filtered matrices have the same nonzero Hilbert--Schmidt norm and are positive, so they agree. The filters are invertible on the Schmidt supports. This yields equality up to transpose of the two normalized compressions in paired bases, and completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{DCLC} D. Dilley, J. Chang, J. Larson and E. Chitambar, \emph{Exploring nonmultiplicativity in the geometric measure of entanglement}, Phys. Rev. A 112, 032425 (2025), \href{https://arxiv.org/abs/2503.23247}{arXiv:2503.23247}.
+\bibitem{WH} R. F. Werner and A. S. Holevo, \emph{Counterexample to an additivity conjecture for output purity of quantum channels}, J. Math. Phys. 43, 4353--4357 (2002), \href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\bibitem{KK} C. King and N. Koldan, \emph{New multiplicativity results for qubit maps}, J. Math. Phys. 47, 042106 (2006), \href{https://arxiv.org/abs/quant-ph/0512185}{arXiv:quant-ph/0512185}.
+\bibitem{Fukuda} M. Fukuda, \emph{An application of decomposable maps in proving multiplicativity of low dimensional maps}, J. Math. Phys. 51, 022201 (2010), \href{https://arxiv.org/abs/0906.3355}{arXiv:0906.3355}.
+\bibitem{Aud} K. M. R. Audenaert, \emph{Notes on multiplicativity of maximal output purity for completely positive qubit maps}, J. Phys.: Conf. Ser. 104, 012001 (2008), \href{https://arxiv.org/abs/0709.0855}{arXiv:0709.0855}.
+\end{thebibliography}
+\end{document}

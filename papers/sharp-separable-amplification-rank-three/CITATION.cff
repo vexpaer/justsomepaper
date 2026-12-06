@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite this research note."
+title: "Sharp tensor amplification of separable overlap through local rank three"
+type: article
+authors:
+  - name: "Vexpaer & many AI"
+version: "1.0.0"
+date-released: "2026-12-06"
+repository-code: "https://github.com/vexpaer/justsomepaper"

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "132 projects have provisional six-component scores; 26 remain Pending in ratings.json. This registry covers 158 entries, matching the top-level README's indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative. MO320418 is indexed as Pending pending post-CI O.W.L. scoring.",
+  "assessment_note": "Internal research-value inventory. 133 tracked entries have six-component assessments and 27 tracked entries are Pending; additional README-only entries remain Pending until indexed. No external proof or priority certification and no quotas. MO320418 is Pending pending post-CI O.W.L. scoring.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -12,7 +12,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 0,
+    "O": 1,
     "E": 2,
     "A": 12,
     "P": 83,
@@ -4079,6 +4079,35 @@
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo320418-kernel-relation-module"
       ],
       "assessment_date": "2026-12-06"
+    },
+    "papers/sharp-separable-amplification-rank-three": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 90,
+      "dimensions": {
+        "difficulty": 22,
+        "originality": 24,
+        "importance": 18,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 4
+      },
+      "basis": "Resolving strong separable-overlap multiplicativity for arbitrary qubit–qudit positive operators and partners, with a sharp universal qutrit factor 4/3 and a complete Werner–Holevo compression equality classification. No trace-preserving assumption. The 2002 lower example is prior.",
+      "total": 90,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: exact resolution of the published arbitrary-two-qubit question and an optimal low-dimensional theorem with rigidity for a foundational quantum-channel/tensor-norm problem"
+      },
+      "evidence": [
+        "https://arxiv.org/html/2503.23247v3",
+        "https://arxiv.org/abs/quant-ph/0203003",
+        "https://arxiv.org/abs/0709.0855",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sharp-separable-amplification-rank-three/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sharp-separable-amplification-rank-three/RATING.md"
+      ],
+      "assessment_date": "2026-12-06",
+      "assessment_scope": "The complete rank-one to rank-three finite-dimensional complex theorem and equality structure; exact internal proof checks and regression evidence. Mathematical priority provisional, not an external assessment; Lean not formalized."
     }
   }
 }

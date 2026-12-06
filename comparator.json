@@ -2,13 +2,31 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "SharpSeparable.separableOverlapGreatest",
+    "SharpSeparable.sharpLowRankAmplification",
+    "SharpSeparable.generalMinimumRankAmplification",
+    "SharpSeparable.lowRankIdentitySharpness",
+    "SharpSeparable.qutritSharpness",
+    "SharpSeparable.sharpMinimumRankThreeRigidity",
+    "SharpSeparable.sharpMinimumRankThreeDivisibility",
+    "SharpSeparable.rankThreeEqualityWitnessOfSaturation",
+    "SharpSeparable.saturatedOperatorWernerHolevoBlocks",
+    "SharpSeparable.saturatedSpectatorFilter",
+    "SharpSeparable.qubitStrongMultiplicativity"
   ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "SharpSeparable.productVector",
+    "SharpSeparable.productExpectation",
+    "SharpSeparable.separableOverlap",
+    "SharpSeparable.pairedVector",
+    "SharpSeparable.operatorBlock",
+    "SharpSeparable.groupedTester",
+    "SharpSeparable.rankThreeNormalForm",
+    "SharpSeparable.wernerHolevo"
   ]
 }

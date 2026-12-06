@@ -1,41 +1,41 @@
 version: v0.4
 project:
-  name: Deterministic zombie number can decrease when attaching a leaf
-  description: For finite connected graphs, a single pendant attachment cannot increase the deterministic
-    zombie number and preserves one-zombie winnability. An explicit finite example falls from three to
-    two; no global minimality or first-disproof claim.
+  name: Sharp tensor amplification of separable overlap through local rank three
+  description: Attained separable overlap for positive operators; sharp rank-one to
+    rank-three bounds, a general-rank upper bound, rank-three equality and divisibility,
+    simultaneous Werner–Holevo blocks and common spectator factor, and qubit strong
+    multiplicativity. No specialized channel API or alternate literal Kronecker form
+    is claimed.
   authors:
-  - Vexpaer
+  - Ximing Wang
   responsible_maintainers:
-  - Vexpaer
+  - Ximing Wang
   license: MIT
 classification:
   arxiv:
-  - math.CO
+  - quant-ph
+  - math.FA
   msc2020:
-  - 05C57
+  - 81P45
 sources:
-- title: A note on deterministic zombies
-  id: https://arxiv.org/abs/2008.03587v3
-  authors:
-  - Valentin Bartier
-  - Laurine Bénéteau
-  - Marthe Bonamy
-  - Hoang La
-  - Jonathan Narboni
-  relationship: background
-- title: Pinned original Lean implementation
-  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip
+- title: Pinned substantive Lean development
+  id: https://github.com/vexpaer/justsomepaper/blob/44f88bd349341b835f348549659f9997e552b5b1/papers/sharp-separable-amplification-rank-three/lean/SharpSeparable.lean
   relationship: adapts
-  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
-    a comparison wrapper.
-- title: Prior cactus counterexample, verification summary
-  id: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md
-  relationship: background
+  type: formalization
+  note: Original Git blob ce3917adf64188a5589238d408dbe6c6b54f73a8. The submitted
+    repository snapshot includes approved Lean proof text, not the original archive
+    or manuscript.
+- title: Sharp tensor amplification of separable overlap through local rank three
+  authors:
+  - Ximing Wang
+  id: https://doi.org/10.5281/zenodo.24888276
+  relationship: formalizes
+  type: paper
 status:
-  scope: For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie
-    number and preserves one-zombie winnability. An explicit finite example falls from three to two; no
-    global minimality or first-disproof claim.
+  scope: Attained separable overlap for positive operators; sharp rank-one to rank-three
+    bounds, a general-rank upper bound, rank-three equality and divisibility, simultaneous
+    Werner–Holevo blocks and common spectator factor, and qubit strong multiplicativity.
+    No specialized channel API or alternate literal Kronecker form is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -46,28 +46,66 @@ automation:
   methods:
   - method: agent
     models: []
-    framework: OpenAI assistant
-    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
-      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+    framework: AI-assisted Lean development and OpenAI assistant packaging
+    tool_setup: Lean 4.36.0, independent Lake builds, separate Challenge and Solution
+      imports, exact target and model comparison and transitive axiom checking.
   spend_usd: not tracked
+  notes: Ximing Wang maintains and approved MIT licensing of this isolated Lean snapshot;
+    AI assistance was used.
+fidelity:
+  divergences: Attained separable overlap for positive operators; sharp rank-one to
+    rank-three bounds, a general-rank upper bound, rank-three equality and divisibility,
+    simultaneous Werner–Holevo blocks and common spectator factor, and qubit strong
+    multiplicativity. No specialized channel API or alternate literal Kronecker form
+    is claimed.
 review:
   status: self-assessed
-  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
-    the proof-side declarations. No official registry verification or submission.
+  notes: Local statement alignment and axiom audit; no Palomar preflight, registration,
+    independent review or cited-author endorsement.
 alignment:
-  namespace: ZombiePendant
+  namespace: SharpSeparable
   statements:
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_addPendant
+  - source: Original scoped Lean declaration SharpSeparable.separableOverlapGreatest
+    lean: SharpSeparable.separableOverlapGreatest
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant
+  - source: Original scoped Lean declaration SharpSeparable.sharpLowRankAmplification
+    lean: SharpSeparable.sharpLowRankAmplification
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved
+  - source: Original scoped Lean declaration SharpSeparable.generalMinimumRankAmplification
+    lean: SharpSeparable.generalMinimumRankAmplification
     module: Solution
     status: proved
-repository:
-  role: substantive-development
+  - source: Original scoped Lean declaration SharpSeparable.lowRankIdentitySharpness
+    lean: SharpSeparable.lowRankIdentitySharpness
+    module: Solution
+    status: proved
+  - source: Original scoped Lean declaration SharpSeparable.qutritSharpness
+    lean: SharpSeparable.qutritSharpness
+    module: Solution
+    status: proved
+  - source: Original scoped Lean declaration SharpSeparable.sharpMinimumRankThreeRigidity
+    lean: SharpSeparable.sharpMinimumRankThreeRigidity
+    module: Solution
+    status: proved
+  - source: Original scoped Lean declaration SharpSeparable.sharpMinimumRankThreeDivisibility
+    lean: SharpSeparable.sharpMinimumRankThreeDivisibility
+    module: Solution
+    status: proved
+  - source: Original scoped Lean declaration SharpSeparable.rankThreeEqualityWitnessOfSaturation
+    lean: SharpSeparable.rankThreeEqualityWitnessOfSaturation
+    module: Solution
+    status: proved
+  - source: Original scoped Lean declaration SharpSeparable.saturatedOperatorWernerHolevoBlocks
+    lean: SharpSeparable.saturatedOperatorWernerHolevoBlocks
+    module: Solution
+    status: proved
+  - source: Original scoped Lean declaration SharpSeparable.saturatedSpectatorFilter
+    lean: SharpSeparable.saturatedSpectatorFilter
+    module: Solution
+    status: proved
+  - source: Original scoped Lean declaration SharpSeparable.qubitStrongMultiplicativity
+    lean: SharpSeparable.qubitStrongMultiplicativity
+    module: Solution
+    status: proved

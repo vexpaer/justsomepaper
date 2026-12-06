@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 9 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 10 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -71,7 +71,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 466063 — epi-sourced Auslander–Reiten sequences](papers/mo466063-epi-sourced-ar-sequences/) | Provisional first explicit Type $A_n$ criterion (classical hook/cohook specialization) and elementary Artin-algebra obstructions; no general classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo466063-epi-sourced-ar-sequences-v1.0.0) | [![MO466063](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo466063-epi-sourced-ar-sequences.yml?branch=main&label=MO%20466063)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo466063-epi-sourced-ar-sequences.yml) Python + manuscript + Lean model CI configured; original Lean ZIP recovered, Gemini build reported; combinatorial/abstract model only. | 🐇 **D** |
 | [MO 514150 — i-rigid modules as open orbits](papers/mo514150-irigid-modules/) | Universal obstruction sequence and projective-to-injective homotopy-rigidity criterion, self-duality and sharp examples; the $2n$ bound is already in the question. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514150-irigid-modules-v1.0.1) | [![MO514150](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514150-irigid-modules.yml?branch=main&label=MO%20514150)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514150-irigid-modules.yml) Partial abstract Lean and combinatorial encodings only; no concrete mod(A) or orbit geometry. | 🐈 **P** |
 
-### Graph theory (43)
+### Graph theory (44)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -120,6 +120,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Osborn–Zhang 2026 Problem 2.8 — cylindrical PTDS](papers/osborn-zhang-cylindrical-ptds/) | Provisional first complete resolution: for odd $n\geq5$ and $m\geq3$, PTDS exists iff $m\ne4$ and $(n,m)\notin\{(5,6),(5,8)\}; resolves Problem 2.8. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/osborn-zhang-cylindrical-ptds-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/osborn-zhang-cylindrical-ptds-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/osborn-zhang-cylindrical-ptds-lean.yml) · [Python verifier](papers/osborn-zhang-cylindrical-ptds/verify.py) | 🦌 **A** |
 
 | [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
+| [Sundarrajan–Murugan Conjecture 4.1 — generalized Petersen vertex-gap numbers](papers/sundarrajan-murugan-gap-vertex-petersen/) | 🟡 Provisional first complete resolution of the 2026 conjecture: exact vertex-gap number 2, 3 or 4 for every generalized Petersen graph. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sundarrajan-murugan-gap-vertex-petersen-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sundarrajan-murugan-gap-vertex-petersen.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sundarrajan-murugan-gap-vertex-petersen.yml) · [Python verifier](papers/sundarrajan-murugan-gap-vertex-petersen/verify_gap_petersen.py) | 🥚 Pending |
+
 ### Combinatorics and discrete mathematics (21)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |

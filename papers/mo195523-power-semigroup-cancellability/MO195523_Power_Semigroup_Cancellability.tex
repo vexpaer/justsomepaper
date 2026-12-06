@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{lmodern}
+\usepackage[margin=22mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{22,66,118}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Cancellable Elements in Power Semigroups of Cancellative Semigroups},
+  pdfauthor={Resolution Note for MathOverflow 195523}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}MO 195523: Power Semigroup Cancellability}
+\fancyhead[R]{\small\color{gray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Pfin}{P_{\mathrm{fin}}}
+\newcommand{\BS}{\mathrm{BS}^+(1,2)}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\textbf{\color{primary}Cancellable Elements in Power Semigroups of Cancellative Semigroups}\\[4pt]
+\large Complete Resolution of MathOverflow 195523 with Pure Lean 4.36.0 Verification}
+\author{Resolution Note for MathOverflow 195523 (Micha\l{} Masny, February 2, 2015)}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a semigroup $S$, let $P(S)$ denote its power semigroup of all non-empty subsets under $AB = \{ab \mid a \in A, b \in B\}$. Answering MathOverflow 195523, we study the two conditions $(P1)$ (every left-cancellable element of $P(S)$ is a singleton) and $(P2)$ (every two-sided cancellable element of $P(S)$ is a singleton) for cancellative semigroups:
+\begin{enumerate}
+  \item \textbf{Inequivalence of $(P1)$ and $(P2)$ (Question 1: No).} For every group $G$ and every injective, non-surjective endomorphism $\theta : G \hookrightarrow G$, the semidirect product $G \rtimes_\theta \N$ is a cancellative monoid satisfying $(P2)$ (in fact, having no non-singleton right-cancellable subset) while failing $(P1)$. In particular, $\Z \rtimes_2 \N$ separates $(P1)$ and $(P2)$ for cancellative, left-cancellative, and general semigroups, while $(\Z \rtimes_2 \N)^{\mathrm{op}}$ is a non-commutative, non-group cancellative monoid satisfying $(P1)$.
+  \item \textbf{Exact Finite Characterization and Failure of the Ore Converse (Question 2).} For every cancellative semigroup $S$, every \emph{finite} left-cancellable element of $P(S)$ is a singleton if and only if $S$ is Right Ore. However, for arbitrary (infinite) subsets, Right Ore does \emph{not} imply $(P1)$: in the positive Baumslag--Solitar monoid $\BS = \N \rtimes_2 \N$, the infinite subset $A_{\mathrm{both}} = \{(1,2)\} \cup \{(i^2+1, 1) \mid i \ge 1\}$ is \emph{both} left- and right-cancellable in $P(\BS)$. Thus $\BS$ fails both $(P1)$ and $(P2)$ (refuting the natural $\BS$ candidate), and $(\BS)^{\mathrm{op}}$ is a cancellative Right Ore monoid failing $(P1)$.
+\end{enumerate}
+All theorems are formally verified end-to-end in pure Lean 4.36.0 (898 lines, 40 theorems, zero Mathlib, zero \texttt{sorry}, core axioms only) and cross-checked by an independent Python 3 verification suite.
+\end{abstract}
+
+\takeaway{Main Verdict}{For cancellative semigroups, $(P1)$ and $(P2)$ are \textbf{not} equivalent ($\Z \rtimes_2 \N$ satisfies $(P2)$ but not $(P1)$), and the exact structural hierarchy is strictly
+$\text{Groups} \cup \text{Commutative} \subsetneq (P1) \subsetneq \text{Right Ore} \iff (P1)_{\mathrm{fin}}$, with $(P1) \subsetneq (P2)$.}
+
+\section{Introduction and Definitions}
+
+In \href{https://mathoverflow.net/questions/195523/certain-conditions-on-cancellative-semigroups}{MathOverflow 195523} (February 2, 2015), Micha\l{} Masny considered the power semigroup $P(S) = \{A \subseteq S \mid A \neq \emptyset\}$ of a semigroup $S$ under setwise multiplication $AB = \{ab \mid a \in A, b \in B\}$, and introduced two conditions:
+\begin{itemize}
+  \item \textbf{$(P1)$:} Every left-cancellable element $A \in P(S)$ (meaning $\forall B, C \in P(S),\ AB = AC \implies B = C$) is a singleton ($|A| = 1$).
+  \item \textbf{$(P2)$:} Every cancellable element $A \in P(S)$ (both left- and right-cancellable) is a singleton.
+\end{itemize}
+
+Masny asked: (1) whether $(P1)$ and $(P2)$ are equivalent for general, left-cancellative, or \emph{cancellative} semigroups; and (2) how to characterize cancellative semigroups satisfying $(P1)$ or $(P2)$ beyond groups and commutative semigroups, noting that $(P1)$ implies the \emph{Right Ore condition} ($\forall a, b \in S,\ aS \cap bS \neq \emptyset$). In the comments, Benjamin Steinberg suggested examining Baumslag--Solitar semigroups (which satisfy the Ore condition on only one side) as potential separators of $(P2)$ from $(P1)$.
+
+We settle Question 1 completely in the negative, show that the positive Baumslag--Solitar monoid $\BS$ actually fails \emph{both} $(P1)$ and $(P2)$ due to an infinite two-sided cancellable subset, and establish the exact finite-subset Ore characterization alongside a general family of non-commutative, non-group cancellative monoids satisfying $(P1)$.
+
+\section{Finite-Subset Characterization and Classical Classes}
+
+Let $S$ be a semigroup and let $S^{\mathrm{op}}$ denote its opposite semigroup ($a \cdot_{\mathrm{op}} b = ba$). Clearly $A \in P(S)$ is right-cancellable in $P(S)$ if and only if $A$ is left-cancellable in $P(S^{\mathrm{op}})$; hence either $(P1)$ for $S$ or $(P1)$ for $S^{\mathrm{op}}$ implies $(P2)$ for $S$. Denote by $(P1)_{\mathrm{fin}}$ the restriction of $(P1)$ to finite non-empty subsets $A \in \Pfin(S)$.
+
+\begin{lemma}[Disjoint Right Ideals]
+\label{lem:disjoint}
+If $S$ is left-cancellative and $a, b \in S$ satisfy $aS \cap bS = \emptyset$, then $A = \{a, b\}$ is a $2$-element left-cancellable element of $P(S)$. Consequently, $(P1)_{\mathrm{fin}}$ implies Right Ore for every left-cancellative semigroup.
+\end{lemma}
+
+\begin{proof}
+Since $aS \cap bS = \emptyset$, we have $a \neq b$, and for any $B, C \in P(S)$ the union $AB = aB \sqcup bB$ is disjoint. Hence $AB = AC$ implies $aB = aC$, and left-cancellativity of $a$ gives $B = C$.
+\end{proof}
+
+\begin{theorem}[Exact Finite-Subset Characterization]
+\label{thm:p1-fin}
+For every cancellative semigroup $S$,
+\[
+S \text{ satisfies } (P1)_{\mathrm{fin}} \iff S \text{ satisfies the Right Ore condition.}
+\]
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Immediate from Lemma~\ref{lem:disjoint}.
+
+($\Leftarrow$) Suppose $S$ is cancellative and Right Ore, and let $A \subseteq S$ be finite with $|A| \ge 2$ (say $a_0 \neq b_0$ in $A$). We construct by induction on a finite enumeration $L$ of $A$ an element $m \in S$ such that
+\begin{equation}
+\label{eq:common-right}
+\forall x \in A,\ \exists y \in A \setminus \{x\},\ \exists s \in S,\quad xm = ys.
+\end{equation}
+For $L = \emptyset$ take $m = a_0$. For $L = x :: L'$, let $m'$ work for $L'$, choose $y_0 \in A \setminus \{x\}$ from $\{a_0, b_0\}$, and apply Right Ore to $xm'$ and $y_0$ to obtain $u, v \in S$ with $(xm')u = y_0 v$. Setting $m = m'u$ gives $xm = y_0 v$, while for any $z \in L'$ with $zm' = y_z s_z$ we obtain $zm = y_z(s_z u)$.
+
+Now let $B = S$ and $C = S \setminus \{m\}$. For every $x \in A$, \eqref{eq:common-right} yields $y \in A \setminus \{x\}$ and $s \in S$ with $xm = ys$. Right-cancellativity forces $s \neq m$ (else $xm = ym \implies x = y$), so $s \in C$ and $xm = ys \in AC$. Taking $x = a_0$ also shows $C \neq \emptyset$. Thus $AB = AC$ with $B \neq C$, so $A$ is not left-cancellable.
+\end{proof}
+
+For completeness, we record elementary self-contained proofs (formalized verbatim in Lean) for the two classical classes mentioned in MO 195523.
+
+\begin{proposition}[Groups and Commutative Cancellative Semigroups]
+\label{prop:classical}
+Every group and every commutative cancellative semigroup satisfies $(P1)$ (and hence $(P2)$).
+\end{proposition}
+
+\begin{proof}
+Let $A \in P(S)$ contain $a \neq b$.
+\begin{itemize}
+  \item \emph{Group $G$:} Set $B = G$ and $C = G \setminus \{1\}$ (non-empty since $b^{-1}a \neq 1$). For any $x \in A$, choose $y \in \{a, b\} \setminus \{x\}$; then $y^{-1}x \in C$ and $x \cdot 1 = y(y^{-1}x) \in AC$, so $AB = AC$.
+  \item \emph{Commutative cancellative $S$:} Set $B = Aa \cup Ab$ and $C = B \setminus \{ab\}$. Since $a \neq b$ and $S$ is cancellative, $a^2 \in C$ (so $C \neq \emptyset$). For any $x \in A$: if $x \neq a$, then $x(ab) = a(xb)$ with $xb \in C$ (as $xb = ab \implies x = a$); if $x = a$, then $a(ab) = b(a^2)$ with $a^2 \in C$. Thus $AB = AC$.
+\end{itemize}
+\end{proof}
+
+\section{Question 1: Semidirect Separation of $(P1)$ and $(P2)$}
+
+Let $G$ be any group and let $\theta : G \to G$ be an injective group endomorphism. Define the semidirect product monoid $S(G, \theta) = G \rtimes_\theta \N$ on the carrier $\N \times G$ with multiplication
+\[
+(k_1, g_1) \cdot (k_2, g_2) = \bigl(k_1 + k_2,\ g_1 \cdot \theta^{k_1}(g_2)\bigr).
+\]
+
+\begin{theorem}[Universal Right-Non-Cancellability of $G \rtimes_\theta \N$]
+\label{thm:semidirect}
+For every group $G$ and every injective group endomorphism $\theta : G \hookrightarrow G$:
+\begin{enumerate}
+  \item $S(G, \theta)$ is a cancellative monoid.
+  \item Every right-cancellable element of $P(S(G, \theta))$ is a singleton. Equivalently, $S(G, \theta)^{\mathrm{op}}$ satisfies $(P1)$ and $S(G, \theta)$ satisfies $(P2)$.
+  \item If $\theta$ is not surjective (there exists $g_0 \in G \setminus \mathrm{im}(\theta)$), then $S(G, \theta)$ fails Right Ore and fails $(P1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Associativity follows from $\theta^{k_1}(g_2 \theta^{k_2}(g_3)) = \theta^{k_1}(g_2)\theta^{k_1+k_2}(g_3)$. Left-cancellativity follows from cancellation in $\N$, cancellation in $G$, and injectivity of $\theta^{k_1}$; right-cancellativity follows from cancellation in $\N$ and $G$.
+
+(2) Let $A \in P(S(G, \theta))$ contain two distinct elements $u = (k_1, g_1) \neq v = (k_2, g_2)$. Set $r = \max(k_1, k_2)$ and $m_0 = (r, 1_G) \in S(G, \theta)$. For any $x = (k, g) \in A$, choose $y = (k', g') \in \{u, v\} \setminus \{x\}$, so $k' \le r \le r + k$. Define $r' = r + k - k' \in \N$ and
+\[
+h = \theta^r(g) \cdot \bigl(\theta^{r'}(g')\bigr)^{-1} \in G.
+\]
+Then $c = (r', h) \in S(G, \theta)$ satisfies
+\[
+c \cdot y = \bigl(r' + k',\ h \cdot \theta^{r'}(g')\bigr) = \bigl(r + k,\ \theta^r(g)\bigr) = m_0 \cdot x.
+\]
+Because $y \neq x$, left-cancellativity of $S(G, \theta)$ forces $c \neq m_0$. Setting $B = S(G, \theta)$ and $C = S(G, \theta) \setminus \{m_0\}$ (non-empty since the witness $c$ for $x = u$ lies in $C$), we obtain $BA = CA$ with $B \neq C$. Hence $A$ is not right-cancellable.
+
+(3) If $g_0 \notin \mathrm{im}(\theta)$, consider $(1, 1_G)$ and $(1, g_0)$. For any $x = (k, g)$ and $y = (k', g')$, the second coordinate of $(1, 1_G)x$ is $\theta(g) \in \mathrm{im}(\theta)$, whereas $(1, g_0)y$ has second coordinate $g_0 \theta(g') \notin \mathrm{im}(\theta)$ (else $g_0 = \theta(g \cdot (g')^{-1}) \in \mathrm{im}(\theta)$). Hence $(1, 1_G)S \cap (1, g_0)S = \emptyset$, so $S(G, \theta)$ fails Right Ore and fails $(P1)$ by Lemma~\ref{lem:disjoint}.
+\end{proof}
+
+\begin{corollary}[Answer to MO 195523 Question 1 and Non-Commutative $(P1)$ Family]
+\label{cor:affz}
+Taking $G = (\Z, +)$ and $\theta(x) = 2x$ (with $g_0 = 1 \notin 2\Z$):
+\begin{enumerate}
+  \item $\mathrm{Aff}(\Z) = S(\Z, 2\cdot)$ is a cancellative monoid satisfying $(P2)$ and failing $(P1)$. Thus $(P1)$ and $(P2)$ are \textbf{not} equivalent for cancellative, left-cancellative, or general semigroups.
+  \item $\mathrm{Aff}(\Z)^{\mathrm{op}}$ is a cancellative monoid satisfying $(P1)$ that is neither commutative (since $(1,0) \cdot_{\mathrm{op}} (0,1) = (1,1) \neq (1,2) = (0,1) \cdot_{\mathrm{op}} (1,0)$) nor a group (since $(1,0)$ has no inverse).
+\end{enumerate}
+\end{corollary}
+
+\section{Question 2: Refutation of $\BS$ and Strict Failure of Right Ore $\implies (P1)$}
+
+Consider the positive Baumslag--Solitar monoid $\BS = \N \rtimes_2 \N$ on $\N \times \N$ with multiplication
+\[
+(k_1, m_1) \cdot (k_2, m_2) = (k_1 + k_2,\ m_1 + 2^{k_1} m_2),
+\]
+which is the submonoid of $\mathrm{Aff}(\Z)$ with $m \ge 0$. It is cancellative, Left Ore (given $(k_1, m_1), (k_2, m_2)$, take $(k_2, 2^{k_1} m_2)(k_1, m_1) = (k_1, 2^{k_2} m_1)(k_2, m_2)$), and not Right Ore (since $(1,0)\BS \cap (1,1)\BS = \emptyset$).
+
+\begin{theorem}[$\BS$ Fails Both $(P1)$ and $(P2)$; Right Ore Does Not Imply $(P1)$]
+\label{thm:bs12}
+Define the infinite subset
+\[
+A_{\mathrm{both}} = \{(1, 2)\} \cup \{(i^2 + 1, 1) \mid i \in \N,\ i \ge 1\} \in P(\BS).
+\]
+Then $A_{\mathrm{both}}$ is \textbf{both left-cancellable and right-cancellable} in $P(\BS)$. Consequently:
+\begin{enumerate}
+  \item $\BS$ is a cancellative Left Ore monoid that fails \textbf{both} $(P1)$ and $(P2)$.
+  \item $(\BS)^{\mathrm{op}}$ is a cancellative Right Ore monoid (hence satisfies $(P1)_{\mathrm{fin}}$ by Theorem~\ref{thm:p1-fin}) that \textbf{fails $(P1)$}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Left-cancellability of $A_{\mathrm{both}}$:} For any $(r, s) \in \BS$, $(1, 2)(r, s) = (r+1, 2 + 2s)$ has even second coordinate, whereas $(i^2+1, 1)(r, s) = (i^2+1+r, 1 + 2^{i^2+1} s)$ ($i \ge 1$) has odd second coordinate. Thus $(1, 2)B$ is disjoint from $\bigcup_{i \ge 1} (i^2+1, 1)B$, so $A_{\mathrm{both}} B = A_{\mathrm{both}} C \implies (1, 2)B = (1, 2)C \implies B = C$.
+
+\emph{Right-cancellability of $A_{\mathrm{both}}$:} Let $B, C \in P(\BS)$ satisfy $B A_{\mathrm{both}} = C A_{\mathrm{both}}$. Fix any $u = (r, s) \in \BS$ and set $i = r + s + 2^r + 2 \ge 2$, so $(i^2 + 1, 1) \in A_{\mathrm{both}}$. We claim that $(u, (i^2+1, 1))$ is the \emph{unique} factorization of $u \cdot (i^2+1, 1)$ in $\BS \times A_{\mathrm{both}}$: suppose $v \cdot a' = u \cdot (i^2+1, 1)$ with $v = (r', s') \in \BS$ and $a' = (k', m') \in A_{\mathrm{both}}$. Then
+\[
+r' + k' = r + i^2 + 1, \qquad s' + 2^{r'} m' = s + 2^r.
+\]
+Since $m' \ge 1$ for every $(k', m') \in A_{\mathrm{both}}$ and $r' < 2^{r'}$ for all $r' \in \N$, we obtain $r' < 2^{r'} \le s + 2^r < i$.
+\begin{itemize}
+  \item If $a' = (1, 2)$, then $r' = r + i^2 \ge i^2 \ge i > r'$, a contradiction.
+  \item Hence $a' = (j^2 + 1, 1)$ for some $j \ge 1$, giving $r' + j^2 = r + i^2$. If $j < i$, then $j + 1 \le i$ implies $i^2 - j^2 \ge i > r' \ge r' - r$, contradicting $i^2 - j^2 = r' - r$. If $j > i$, then $i + 1 \le j$ implies $j^2 - i^2 \ge i > r \ge r - r'$, contradicting $j^2 - i^2 = r - r'$.
+\end{itemize}
+Therefore $j = i$, hence $r' = r$ and $s' = s$, so $v = u$. It follows that $u \in B \iff u \cdot (i^2+1, 1) \in B A_{\mathrm{both}} = C A_{\mathrm{both}} \iff u \in C$, proving $B = C$.
+
+Since $A_{\mathrm{both}}$ is non-singleton and two-sided cancellable in $P(\BS)$, $\BS$ fails both $(P1)$ and $(P2)$; by duality, $A_{\mathrm{both}}$ is left-cancellable in $P((\BS)^{\mathrm{op}})$, so $(\BS)^{\mathrm{op}}$ is Right Ore yet fails $(P1)$.
+\end{proof}
+
+\section{Machine Verification (Pure Lean 4.36.0 and Python 3)}
+
+All definitions and theorems above are formally verified verbatim in pure Lean 4.36.0 (898 lines, 40 theorems, zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, core axioms \texttt{[propext, Classical.choice, Quot.sound]} only) and independently cross-checked by a zero-dependency Python 3 suite (\texttt{verify\_mo195523.py}, 5/5 suites passed).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Summary of Pure Lean 4.36.0 Formalization (\texttt{mo195523/}, 898 lines, 40 theorems).}
+\label{tab:lean}
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}p{0.37\linewidth} X}
+\toprule
+\textbf{Module} & \textbf{Key Theorems} & \textbf{Verified Content} \\
+\midrule
+\texttt{PowerSemigroup.lean} & \texttt{cancellative\_P1\_fin\_iff\_rightOre}, \texttt{group\_satisfies\_P1}, \texttt{commCancellative\_satisfies\_P1} & Exact semigroup, cancellativity, power semigroup $P(S)$, verbatim $(P1)$, $(P2)$, $(P1)_{\mathrm{fin}}$, Theorem~\ref{thm:p1-fin}, and Proposition~\ref{prop:classical}. \\
+\addlinespace[3pt]
+\texttt{SemidirectSeparation.lean} & \texttt{semiDirect\_op\_satisfies\_P1}, \texttt{p1\_not\_equiv\_p2\_cancellative}, \texttt{affZ\_op\_noncomm\_nongroup\_P1} & General semidirect product $G \rtimes_\theta \N$ (Theorem~\ref{thm:semidirect}), $\mathrm{Aff}(\Z)$ separating $(P1)$ from $(P2)$, and non-commutative non-group $\mathrm{Aff}(\Z)^{\mathrm{op}}$ (Corollary~\ref{cor:affz}). \\
+\addlinespace[3pt]
+\texttt{BaumslagSolitar.lean} & \texttt{A\_both\_leftCancellable}, \texttt{A\_both\_rightCancellable}, \texttt{bs12\_fails\_P1\_and\_P2}, \texttt{rightOre\_strictly\_weaker\_than\_P1} & Concrete $\BS$ and $(\BS)^{\mathrm{op}}$, two-sided cancellable witness $A_{\mathrm{both}}$, and Theorem~\ref{thm:bs12}. \\
+\addlinespace[3pt]
+\texttt{MO195523.lean} & \texttt{mo195523\_complete\_resolution} & Combined flagship theorem resolving MO 195523. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\sloppy
+\begin{thebibliography}{9}
+\bibitem{MO195523}
+M.~Masny, \emph{Certain conditions on cancellative semigroups}, MathOverflow 195523, February 2, 2015. \url{https://mathoverflow.net/questions/195523/certain-conditions-on-cancellative-semigroups}
+
+\bibitem{CliffordPreston}
+A.~H.~Clifford and G.~B.~Preston, \emph{The Algebraic Theory of Semigroups, Vol.~I}, Mathematical Surveys, No.~7, American Mathematical Society, Providence, RI, 1961.
+\end{thebibliography}
+}
+
+\end{document}

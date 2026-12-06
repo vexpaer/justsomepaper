@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-07",
-  "assessment_note": "168 tracked entries rated; 9 tracked Pending. All 177 indexed projects are represented. Provisional internal assessments; no quotas.",
+  "assessment_note": "168 tracked entries rated; 10 tracked Pending. 178 projects represented in ratings.json. Provisional internal assessments; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 103,
     "D": 35,
     "T": 9,
-    "Pending": 9
+    "Pending": 10
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -4786,6 +4786,23 @@
       ],
       "assessment_date": "2026-12-07",
       "assessment_scope": "Pending; partial mathematical result only, no Lean-priority claim, no numerical score assigned."
+    },
+    "papers/mo195523-power-semigroup-cancellability": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: perform the six-dimension O.W.L. assessment after reviewing the mathematical priority boundary and Lean coverage. Prior commutative-case formalization and general power-semigroup infrastructure receive no new-formalization credit.",
+      "review_note": "Assess the scoped new theorems separately from prior power-semigroup formalizations.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo195523-power-semigroup-cancellability",
+        "https://mathoverflow.net/questions/195523/certain-conditions-on-cancellative-semigroups",
+        "https://mathoverflow.net/questions/192157/cancellable-elements-of-a-power-semigroup",
+        "https://github.com/google-deepmind/formal-papers-2024/tree/main/arxiv/2402.11475",
+        "https://arxiv.org/abs/2611.40845"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; no numerical score or grade assigned."
     }
   }
 }

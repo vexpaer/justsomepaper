@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**144 research paper directories · 36 independent formalizations · 180 indexed projects**
+**145 research paper directories · 36 independent formalizations · 181 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 10 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 11 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -48,6 +48,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 343351 — finite groups of cyclicality index 3](papers/mo343351-cyclicality-index-3/) | Provisional first complete classification: every finite group with CI(G)=3 is solvable and belongs to 17 structural families (19 constructors) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo343351-cyclicality-index-3-v1.0.0) | [![MO 343351](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo343351-cyclicality-index-3-lean.yml?branch=main&label=MO%20343351)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo343351-cyclicality-index-3-lean.yml) | 🦌 **A** |
 | [MO 320418 — coproduct/product kernel](papers/mo320418-kernel-relation-module/) | Provisional first relation-module resolution with ranks binom(k,r)(l^r-l); class-two kernel rank binom(k,2)(l^2-l); half-class bound, sharp at class four. Lean package is partial. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo320418-kernel-relation-module-v1.0.0) | [![MO 320418](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo320418-kernel-relation-module-lean.yml?branch=main&label=MO%20320418)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo320418-kernel-relation-module-lean.yml) | 🦌 **A** |
 | [Aliabadi — quotient-realizable multisets (Problems 5.5 & 5.6)](papers/aliabadi-quotient-realizable-multisets/) | 🟡 First complete proof of Problem 5.5: a sharp support-≤3 witness for every finite nonabelian group. Problem 5.6: exact criterion for class-2 groups only; arbitrary groups remain open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/aliabadi-quotient-realizable-multisets-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/aliabadi-quotient-realizable-multisets-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/aliabadi-quotient-realizable-multisets-lean.yml) | 🐈 **P** |
+
+### Semigroup theory (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [MO 195523 — Cancellable elements in power semigroups](papers/mo195523-power-semigroup-cancellability/) | 🟡 Provisional first separation of (P1)/(P2) for cancellative semigroups; exact finite-subset characterization (P1)₍fin₎ iff Right Ore; an infinite two-sided cancellable subset in BS⁺(1,2) shows Right Ore does not imply (P1). | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo195523-power-semigroup-cancellability-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo195523-power-semigroup-cancellability-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo195523-power-semigroup-cancellability-lean.yml) Lean 4.36.0, 40 theorem declarations, zero Mathlib; supplied build accepted and CI replay configured. | 🥚 Pending |
 
 ### Ring and module theory (1)
 

@@ -1,0 +1,6 @@
+name = "QG2_Graviton_SMatrix_Bootstrap"
+version = "0.1.0"
+defaultTargets = ["QG2_Graviton_SMatrix_Bootstrap"]
+
+[[lean_lib]]
+name = "QG2_Graviton_SMatrix_Bootstrap"

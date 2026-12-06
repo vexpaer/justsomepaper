@@ -198,6 +198,7 @@ These projects had no separate priority column in the previous root index; the f
 | [Rivera kth-roots parity (Conjecture 1.4)](formalizations/rivera-kth-roots-parity/) | Prior mathematical theorem: Krattenthaler–Müller 2015, Corollary 4, [arXiv:1412.7014](https://arxiv.org/abs/1412.7014) | Provisional candidate |
 | [A326602](formalizations/oeis-a326602/) | Prior mathematical proof | Not established |
 | [TxGraffiti Conjecture 1](formalizations/txgraffiti-conjecture-1/) | Prior mathematical proof | Not established |
+| [QG2 — graviton S-matrix bootstrap (scoped structural formalization)](formalizations/qg2-graviton-smatrix-bootstrap/) | Not first: Mandelstam identities, finite positive moment inequalities and partial-wave unitarity disk have prior mathematical proofs; this is not a QG2 solution. | 🟡 Provisional first Lean formalization of this exact integrated QG2-specific package; official OQP Lean formulations and targeted public GitHub searches found no equivalent; Mathlib's general finite-sum Cauchy–Schwarz is prior. |
 
 
 ### MO 495803 — irreducible representation with kernel avoiding a cyclic subgroup

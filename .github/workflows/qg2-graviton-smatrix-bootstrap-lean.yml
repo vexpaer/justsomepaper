@@ -1,0 +1,109 @@
+name: QG2 scoped Lean formalization — CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/qg2-graviton-smatrix-bootstrap/**'
+      - '.github/workflows/qg2-graviton-smatrix-bootstrap-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/qg2-graviton-smatrix-bootstrap/**'
+      - '.github/workflows/qg2-graviton-smatrix-bootstrap-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/qg2-graviton-smatrix-bootstrap/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' QG2_Graviton_SMatrix_Bootstrap.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          if grep -n 'native_decide' QG2_Graviton_SMatrix_Bootstrap.lean; then
+            echo "native_decide is forbidden in this project"
+            exit 1
+          fi
+          lake build
+          lake env lean QG2_Graviton_SMatrix_Bootstrap.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          output = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "mandelstam_sigma2_identity", "mandelstam_power3_identity",
+              "mandelstam_power4_identity", "dispersion_moment_nonneg",
+              "eft_gap_moment_upper_bound", "eft_hankel_cauchy_schwarz",
+              "partial_wave_unitarity_iff", "partial_wave_elastic_saturation_iff",
+              "unitarity_implies_bounds", "cert_qg2_mandelstam_identities",
+              "cert_qg2_efthedron_bounds", "cert_qg2_unitarity_and_benchmark",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          certificates = {
+              "cert_qg2_mandelstam_identities",
+              "cert_qg2_efthedron_bounds",
+              "cert_qg2_unitarity_and_benchmark",
+          }
+          for name in names:
+              lines = [
+                  line for line in output.splitlines()
+                  if name in line and (
+                      "depends on axioms:" in line
+                      or "does not depend on any axioms" in line
+                  )
+              ]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              actual = (
+                  {part.strip() for part in match.group(1).split(",") if part.strip()}
+                  if match else set()
+              )
+              if not match:
+                  assert "does not depend on any axioms" in line, line
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+              if name in certificates:
+                  assert not actual and not match, f"{name} must be zero-axiom: {line}"
+          PY
+      - name: Independent Python verification
+        working-directory: formalizations/qg2-graviton-smatrix-bootstrap
+        run: python3 verify_QG2_smatrix_bootstrap.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qg2-graviton-smatrix-bootstrap-lean-axioms
+          path: formalizations/qg2-graviton-smatrix-bootstrap/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=qg2-graviton-smatrix-bootstrap-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=qg2-graviton-smatrix-bootstrap/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/qg2-graviton-smatrix-bootstrap"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "QG2 scoped Lean formalization v1.0.0" --notes "Lean-only scoped formalization of standard algebraic and finite-moment identities used as structural tools around QG2. Mathematical priority is not claimed. The official QG2 remains Sharp · Open; this release is not a proof or counterexample for QG2. Three finite decide certificates are examples only."

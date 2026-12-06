@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**142 research paper directories · 34 independent formalizations · 176 indexed projects**
+**142 research paper directories · 35 independent formalizations · 177 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 7 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 8 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -302,6 +302,7 @@ Previously established mathematical results with independently developed Lean 4 
 | [G4 — Kerr/Kruskal Hadamard structure](formalizations/g4-kerr-kruskal-hadamard/) | Lean-only scoped package: Kerr identities overlap prior work; 🟡 provisional first Lean formalization claim is limited to Kruskal right-box/reflection and abstract Dirichlet image-kernel algebra. Official G4 remains Improved. | Release on successful CI | [![G4](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/g4-kerr-kruskal-hadamard-lean.yml?branch=main&label=G4)](https://github.com/vexpaer/justsomepaper/actions/workflows/g4-kerr-kruskal-hadamard-lean.yml) | 🐇 **D** |
 | [U4 — memoryless quantum-capacity computability (structural)](formalizations/u4-capacity-computability/) | Lean-only generic superadditivity, bracketing, delayed-sequence and promise-gap algebra; mathematics is prior. The official U4 computability question remains open; no quantum-channel model is formalized. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/u4-capacity-computability-v1.0.0) | [![U4](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/u4-capacity-computability-lean.yml?branch=main&label=U4)](https://github.com/vexpaer/justsomepaper/actions/workflows/u4-capacity-computability-lean.yml) | 🐕 **T** |
 | [M16 — Isomerization without dissociation (scoped structural package)](formalizations/m16-isomerization-structural-lemmas/) | Mathematics not first; selected integer-vector identities and a conditional discrete path criterion only; official M16 remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/m16-isomerization-structural-lemmas-v1.0.0) | [![M16](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/m16-isomerization-structural-lemmas-lean.yml?branch=main&label=M16)](https://github.com/vexpaer/justsomepaper/actions/workflows/m16-isomerization-structural-lemmas-lean.yml) | 🐕 **T** |
+| [QG2 — graviton S-matrix bootstrap (scoped)](formalizations/qg2-graviton-smatrix-bootstrap/) | Prior mathematics; 🟡 provisional first Lean formalization of this integrated QG2-specific Init-only package. It is not a solution of official QG2, which remains Open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/qg2-graviton-smatrix-bootstrap-v1.0.0) | [![QG2](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/.github/workflows/qg2-graviton-smatrix-bootstrap-lean.yml?branch=main&label=QG2)](https://github.com/vexpaer/justsomepaper/actions/workflows/qg2-graviton-smatrix-bootstrap-lean.yml) | 🥚 Pending |
 
 | [B19 — BCC/FCC lattice arithmetic (Lean-only)](formalizations/b19-lattice-arithmetic/) | Standard lattice facts; 🟡 provisional first Lean formalization of this exact integer-certificate package. Does not solve B19; SSB and BCC ground-state order remain open. | CI-triggered b19-lattice-arithmetic-v1.0.0 | [![B19](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/b19-lattice-arithmetic-lean.yml?branch=main&label=B19)](https://github.com/vexpaer/justsomepaper/actions/workflows/b19-lattice-arithmetic-lean.yml) | 🐕 **T** |
 

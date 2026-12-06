@@ -1916,6 +1916,58 @@ theorem localCompressOverlap (U : Matrix p s ℂ) (V : Matrix q t ℂ)
       Matrix.smul_mul,localEmbeddingIsometry U V hU hV] at hh
   exact hh
 
+
+/-- Exact transfer of an arbitrary tensor expectation through a rectangular
+paired local embedding. -/
+theorem tensorCompressionExpectation {p' q' : Type*}
+    [Fintype p'] [DecidableEq p'] [Fintype q'] [DecidableEq q']
+    (U : Matrix p s ℂ) (V : Matrix q t ℂ)
+    (U' : Matrix p' s ℂ) (V' : Matrix q' t ℂ)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (w : (s × t) × (s × t) → ℂ) :
+    let E := localEmbedding (localEmbedding U V) (localEmbedding U' V')
+    star (E *ᵥ w) ⬝ᵥ ((Matrix.kronecker J K) *ᵥ (E *ᵥ w)) =
+      star w ⬝ᵥ (Matrix.kronecker (localCompress U V J) (localCompress U' V' K) *ᵥ w) := by
+  dsimp
+  have heq :
+      Matrix.conjTranspose (localEmbedding (localEmbedding U V) (localEmbedding U' V')) *
+      localEmbedding J K * localEmbedding (localEmbedding U V) (localEmbedding U' V') =
+      localEmbedding (localCompress U V J) (localCompress U' V' K) := by
+    rw [localEmbeddingAdjoint,localEmbeddingMul,localEmbeddingMul]
+    rfl
+  change star (localEmbedding (localEmbedding U V) (localEmbedding U' V') *ᵥ w) ⬝ᵥ
+      (localEmbedding J K *ᵥ (localEmbedding (localEmbedding U V) (localEmbedding U' V') *ᵥ w)) =
+    star w ⬝ᵥ (localEmbedding (localCompress U V J) (localCompress U' V' K) *ᵥ w)
+  rw [← heq]
+  simp only [Matrix.star_mulVec,Matrix.dotProduct_mulVec,Matrix.vecMul_vecMul]
+
+set_option maxHeartbeats 3000000 in
+/-- Rank-three bound in arbitrary local orthonormal Schmidt systems of both
+input operators. The Schmidt decomposition is supplied as its explicit
+isometric embeddings and normalized nonnegative amplitudes. -/
+theorem rankThreeInLocalBases {p' q' : Type*}
+    [Fintype p'] [DecidableEq p'] [Fintype q'] [DecidableEq q']
+    (U : Matrix p (Fin 3) ℂ) (V : Matrix q t ℂ)
+    (U' : Matrix p' (Fin 3) ℂ) (V' : Matrix q' t ℂ)
+    (hU : Matrix.conjTranspose U*U=1) (hV : Matrix.conjTranspose V*V=1)
+    (hU' : Matrix.conjTranspose U'*U'=1) (hV' : Matrix.conjTranspose V'*V'=1)
+    (a : Fin 3 → ℝ) (b : t → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0 < u) (hv : 0 < v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    let w := pairedVector (fun r : Fin 3 × t => a r.1*b r.2)
+    let z := localEmbedding (localEmbedding U V) (localEmbedding U' V') *ᵥ w
+    (star z ⬝ᵥ (Matrix.kronecker J K *ᵥ z)).re ≤ (4/3)*u*v := by
+  dsimp
+  rw [tensorCompressionExpectation U V U' V' J K]
+  exact unnormalizedRankThreeExpectation a b ha hb han hbn
+    (localCompress U V J) (localCompress U' V' K) u v hu hv
+    (localCompressPsd U V J hJ) (localCompressPsd U' V' K hK)
+    (localCompressOverlap U V J u hU hV hJD) (localCompressOverlap U' V' K v hU' hV' hKD)
+
 end LocalCompression
 
 

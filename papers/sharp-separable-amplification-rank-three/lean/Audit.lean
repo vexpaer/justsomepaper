@@ -140,3 +140,6 @@ import SharpSeparable
 #print axioms SharpSeparable.localCompressPsd
 #print axioms SharpSeparable.localCompressProductPositive
 #print axioms SharpSeparable.localCompressOverlap
+
+#print axioms SharpSeparable.tensorCompressionExpectation
+#print axioms SharpSeparable.rankThreeInLocalBases

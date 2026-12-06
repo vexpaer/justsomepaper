@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**137 research paper directories · 31 independent formalizations · 168 indexed projects**
+**138 research paper directories · 31 independent formalizations · 169 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 1 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -113,10 +113,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Osborn–Zhang 2026 Problem 2.8 — cylindrical PTDS](papers/osborn-zhang-cylindrical-ptds/) | Provisional first complete resolution: for odd $n\geq5$ and $m\geq3$, PTDS exists iff $m\ne4$ and $(n,m)\notin\{(5,6),(5,8)\}; resolves Problem 2.8. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/osborn-zhang-cylindrical-ptds-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/osborn-zhang-cylindrical-ptds-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/osborn-zhang-cylindrical-ptds-lean.yml) · [Python verifier](papers/osborn-zhang-cylindrical-ptds/verify.py) | 🦌 **A** |
 
 | [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
-### Combinatorics and discrete mathematics (20)
+### Combinatorics and discrete mathematics (21)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Brietzke Conjectures 14 & 15 — Catalan triangle](papers/brietzke-catalan-conjectures/) | Provisional first resolution: counterexample to the ordinary truncated C14, proof of the corrected signed symmetric sum (Fibonacci and generating function), and unconditional C15. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/brietzke-catalan-conjectures-v1.0.0) | [![Brietzke](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/brietzke-catalan-conjectures-lean.yml?branch=main&label=Brietzke)](https://github.com/vexpaer/justsomepaper/actions/workflows/brietzke-catalan-conjectures-lean.yml) | 🥚 Pending |
 | [Fallon-Warnberg Conjecture 2 - exact rainbow numbers on grids](papers/fallon-warnberg-rainbow-grid-conjecture-2/) | 🟡 Provisional first resolution: exact fixed-δ formula; Conjecture 2 holds iff every δ-diagonal has length ≤5. Parallel-direction additivity also proved. Lean scope: nonnegative directions; parallel theorem conditional on awVal. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/fallon-warnberg-rainbow-grid-conjecture-2-v1.0.0) | [![Lean and release CI](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/fallon-warnberg-rainbow-grid-conjecture-2-lean.yml?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/fallon-warnberg-rainbow-grid-conjecture-2-lean.yml) | 🐈 **P** |
 | [Matsakis–Vandervelde Conjecture 6 — generalized Motzkin numbers](papers/matsakis-vandervelde-conjecture-6/) | Affirmative resolution for all distinct $m_1,m_2\ge2$; for $m_1<m_2$, the larger parameter eventually dominates for every $n\ge N_0$ via a three-phase balanced-block injection | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/matsakis-vandervelde-conjecture-6-v1.0.0) | [![Motzkin](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/matsakis-vandervelde-conjecture-6-lean.yml?branch=main&label=Motzkin)](https://github.com/vexpaer/justsomepaper/actions/workflows/matsakis-vandervelde-conjecture-6-lean.yml) | 🐈 **P** |
 | [Zhou–Wang — Revised ascent sequences 2122 ~ 2212](papers/zhou-wang-revised-ascent-2122-2212/) | Provisional first proof of one equivalence in Conjecture 7.2; multiplicity-preserving infinite family 2^s 1 2^r ~ 2^r 1 2^s | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/zhou-wang-revised-ascent-2122-2212-v1.0.0) | Lean 4.36.0; [CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/47488047915) | 🐈 **P** |

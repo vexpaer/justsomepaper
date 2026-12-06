@@ -1,0 +1,61 @@
+name: Brietzke Catalan Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/brietzke-catalan-conjectures/**'
+      - '.github/workflows/brietzke-catalan-conjectures-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify archive
+        run: |
+          echo '43fffbc2f1e46a3b200061b324a615b313ac17bcc074fbcb60fb540cfa8cec53  papers/brietzke-catalan-conjectures/brietzke_catalan_conjectures_lean4.zip' | sha256sum -c -
+          unzip -q 'papers/brietzke-catalan-conjectures/brietzke_catalan_conjectures_lean4.zip' -d "$RUNNER_TEMP"
+          cp 'papers/brietzke-catalan-conjectures/AxiomAudit.lean' "$RUNNER_TEMP/brietzke_catalan_conjectures/"
+      - name: Build and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/brietzke_catalan_conjectures"
+          lake build
+          lake env lean AxiomAudit.lean 2>&1 | tee "$GITHUB_WORKSPACE/lean-axioms.txt"
+          python3 - <<'PY'
+          import os, pathlib, re
+          lines = [l for l in (pathlib.Path(os.environ['GITHUB_WORKSPACE']) / 'lean-axioms.txt').read_text().splitlines() if 'depends on axioms:' in l or 'does not depend on any axioms' in l]
+          assert len(lines) == 9, lines
+          for l in lines:
+              if 'depends on axioms:' in l:
+                  names = set(re.findall(r'[A-Za-z_][A-Za-z0-9_.]*', l.split('depends on axioms:',1)[1]))
+                  assert not names - {'propext','Classical.choice','Quot.sound'}, l
+          PY
+          python3 verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-axioms
+          path: lean-axioms.txt
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          unzip -q 'papers/brietzke-catalan-conjectures/brietzke_catalan_conjectures_lean4.zip' -d "$RUNNER_TEMP"
+          if ! gh release view 'brietzke-catalan-conjectures-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'brietzke-catalan-conjectures-v1.0.0' --target '${{ github.sha }}' --title 'Brietzke Catalan triangle: counterexample and corrected C14; proof of C15' --notes-file 'papers/brietzke-catalan-conjectures/PRIORITY.md' "$RUNNER_TEMP/brietzke_catalan_conjectures/manuscript.pdf" "$RUNNER_TEMP/brietzke_catalan_conjectures/manuscript.tex" 'papers/brietzke-catalan-conjectures/brietzke_catalan_conjectures_lean4.zip'
+          fi

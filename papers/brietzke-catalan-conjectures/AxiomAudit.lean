@@ -1,0 +1,10 @@
+import BrietzkeCatalan
+#print axioms BrietzkeCatalan.dTilde_eq_catalan_formula
+#print axioms BrietzkeCatalan.conjecture_15
+#print axioms BrietzkeCatalan.D5_eq_formula
+#print axioms BrietzkeCatalan.conjecture_14_fibonacci
+#print axioms BrietzkeCatalan.aTilde_recurrence
+#print axioms BrietzkeCatalan.aSym_eq_aTilde_of_pos
+#print axioms BrietzkeCatalan.aSym_zero
+#print axioms BrietzkeCatalan.conjecture_14_generating_functions
+#print axioms BrietzkeCatalan.conjecture_14_truncated_counterexample

@@ -1166,6 +1166,38 @@ theorem rotated_flux_coercivity (A R v dv : ℂ) (sigma k : ℝ)
 #print axioms real_power_flux_derivative
 #print axioms rotated_flux_coercivity
 
+
+/-- The local residual is small compared to the principal term whenever
+the phase gap is bounded below by delta/k and the local Richardson error
+is at most sigma*delta²/4. -/
+theorem local_residual_norm_bound (B H Z : ℂ) (sigma delta k L : ℝ)
+    (hs : 0 < sigma) (hd : 0 < delta) (hk : 0 < k) (hL : 0 ≤ L)
+    (hZ : delta/k ≤ ‖Z‖) (hB : ‖B‖ ≤ L)
+    (hH : ‖H‖ ≤ sigma*delta^2/4)
+    (hK : 4*L ≤ sigma*delta*k) :
+    ‖B/Z-H/Z^2‖ ≤ (sigma/2)*k^2 := by
+  have hz : 0 < ‖Z‖ := (div_pos hd hk).trans_le hZ
+  have hgap : delta ≤ k*‖Z‖ := by
+    have h := (div_le_iff₀ hk).mp hZ
+    linarith
+  have hfirst : ‖B/Z‖ ≤ sigma*k^2/4 := by
+    rw [norm_div]
+    apply (div_le_iff₀ hz).2
+    have h1 := mul_le_mul_of_nonneg_right hK hk.le
+    have h2 := mul_le_mul_of_nonneg_left hgap (mul_nonneg hs.le hk.le)
+    nlinarith
+  have hsecond : ‖H/Z^2‖ ≤ sigma*k^2/4 := by
+    rw [norm_div, norm_pow]
+    apply (div_le_iff₀ (sq_pos_of_pos hz)).2
+    have h1 := mul_le_mul hgap hgap hd.le (mul_nonneg hk.le hz.le)
+    have h2 := mul_le_mul_of_nonneg_left h1 hs.le
+    nlinarith
+  calc
+    ‖B/Z-H/Z^2‖ ≤ ‖B/Z‖+‖H/Z^2‖ := norm_sub_le _ _
+    _ ≤ (sigma/2)*k^2 := by linarith
+
+#print axioms local_residual_norm_bound
+
 #print axioms physical_power_flux_interior
 
 #print axioms finite_cutoff_assembly

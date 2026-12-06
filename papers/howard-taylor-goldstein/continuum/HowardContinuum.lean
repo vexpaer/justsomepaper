@@ -685,8 +685,13 @@ theorem finite_flux_bound (R lam f0 c : ℝ) (F dF m e : ℝ → ℝ)
   have hdH : ∀ s ∈ Ioo R (2*R), HasDerivAt H (D s) s := by
     intro s hs
     have hh := (hasDerivAt_const s (-1:ℝ)).div (hder s hs) (hn s (Ioo_subset_Icc_self hs))
-    change HasDerivAt (fun x => -(F x)⁻¹) (dF s/(F s)^2) s
-    simpa [div_eq_mul_inv, Pi.div_apply] using hh
+    change HasDerivAt (fun x => (-1:ℝ)/F x)
+      ((0*F s-(-1)*dF s)/(F s)^2) s at hh
+    have hfun : (fun x => (-1:ℝ)/F x) = H := by
+      funext x
+      simp [H, div_eq_mul_inv]
+    rw [hfun] at hh
+    simpa [D] using hh
   have hiD : IntervalIntegrable D volume R (2*R) :=
     ContinuousOn.intervalIntegrable (uIcc_of_le hab ▸ hD)
   have him : IntervalIntegrable m volume R (2*R) :=

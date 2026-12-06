@@ -15,9 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: papers/howard-taylor-goldstein/continuum
+      - name: Install Lean and resolve pinned Mathlib
+        working-directory: papers/howard-taylor-goldstein/continuum
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Compile continuous model
+        working-directory: papers/howard-taylor-goldstein/continuum
+        run: lake build
       - name: Reject proof placeholders
         working-directory: papers/howard-taylor-goldstein/continuum
         run: |

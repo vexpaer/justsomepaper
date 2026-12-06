@@ -647,6 +647,46 @@ theorem diagonalTensorTransfer (d : n → ℝ) (J K : Matrix n n ℂ) (C : ℝ)
   rw [schmidtTraceIdentity (fun i => (d i:ℂ)) J K]
   exact h
 
+
+/-- Paired Schmidt vector in the actual tensor-product coordinate space. -/
+def pairedVector (w : n → ℝ) : n × n → ℂ :=
+  fun p => if p.1=p.2 then (w p.1:ℂ) else 0
+
+/-- The paired Schmidt contraction is precisely an expectation of J ⊗ K. -/
+theorem pairedExpectation (w : n → ℝ) (J K : Matrix n n ℂ) :
+    star (pairedVector w) ⬝ᵥ ((Matrix.kronecker J K) *ᵥ pairedVector w) =
+      ∑ i, ∑ j, (w i:ℂ)*(w j:ℂ)*J i j*K i j := by
+  classical
+  have hv (i j : n) :
+      ((Matrix.kronecker J K) *ᵥ pairedVector w) (i,j) =
+        ∑ k, J i k*K j k*(w k:ℂ) := by
+    change (∑ p : n × n, J i p.1*K j p.2*(if p.1=p.2 then (w p.1:ℂ) else 0)) = _
+    rw [Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro k hk
+    rw [Finset.sum_eq_single k]
+    · simp
+    · intro l hl hne
+      have hne' : k ≠ l := Ne.symm hne
+      simp [hne']
+    · simp
+  change (∑ p : n × n, star (if p.1=p.2 then (w p.1:ℂ) else 0) *
+    ((Matrix.kronecker J K) *ᵥ pairedVector w) p) = _
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.sum_eq_single i]
+  · simp only [ite_true, hv]
+    have hs : star (w i:ℂ) = (w i:ℂ) := by simp
+    rw [hs,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  · intro l hl hne
+    have hne' : i ≠ l := Ne.symm hne
+    simp [hne']
+  · simp
+
 end ComplexMatrices
 
 
@@ -1382,6 +1422,63 @@ theorem qutritWernerHolevoAttains :
     (Matrix.trace ((wernerHolevo (n := Fin 3))*wernerHolevo) / 9).re = 4/3 := by
   rw [qutritWernerHolevoSquareTrace]
   norm_num [Complex.div_re,Complex.normSq]
+
+
+/-- Rank one for the original positive operator, with actual local filtering. -/
+theorem originalFilteredRankOne (C : Matrix n n ℂ)
+    (J : Matrix (Fin 1 × n) (Fin 1 × n) ℂ) (a : Fin 1 → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hn : a 0^2=1)
+    (hC : tracePair (Cᴴ*C) (Cᴴ*C) = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J)) :
+    tracePair (firstFiltered a (secondFiltered C J))
+      (firstFiltered a (secondFiltered C J)) ≤ 1 := by
+  let B := Cᴴ*C
+  let M := secondFiltered C J
+  have hM := secondFilteredPsd C J hJ
+  have hMD := secondFilteredDeficit C J hD
+  have h := rankOneOperatorBlock B M 0
+    (Matrix.posSemidef_conjTranspose_mul_self C) hC hM hMD
+  change tracePair (firstFiltered a M) (firstFiltered a M) ≤ 1
+  rw [filteredTraceSum a M ha hM.isHermitian]
+  simp only [Fin.sum_univ_one,offEnergy_diagonal M hM.isHermitian]
+  rw [← pow_two,hn,one_mul]
+  exact h
+
+set_option maxHeartbeats 1000000 in
+theorem tensorSchmidtRankOne (a : Fin 1 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 1 × n) (Fin 1 × n) ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : productPositive (1-J)) (hKD : productPositive (1-K)) :
+    (∑ p, ∑ q, ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)^2 *
+      ((Real.sqrt (a q.1)*Real.sqrt (b q.2):ℝ):ℂ)^2 * J p q * K p q).re ≤ 1 := by
+  have hJD' : productPositive (1-Jᵀ) := by
+    simpa only [Matrix.transpose_sub,Matrix.transpose_one] using
+      productPositiveTranspose (1-J) hJD
+  have hn := secondDiagonalNorm b hb hbn
+  have h1 := originalFilteredRankOne (secondDiagonal b) Jᵀ a ha han hn hJ.transpose hJD'
+  have h2 := originalFilteredRankOne (secondDiagonal b) K a ha han hn hK hKD
+  rw [jointDiagonalFilter a b Jᵀ] at h1
+  rw [jointDiagonalFilter a b K] at h2
+  exact diagonalTensorTransfer (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
+    J K 1 hJ hK (by norm_num) h1 h2
+
+theorem pairedRankThreeExpectation (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : productPositive (1-J)) (hKD : productPositive (1-K)) :
+    (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re ≤ 4/3 := by
+  rw [pairedExpectation]
+  have h := tensorSchmidtRankThree a b ha hb han hbn J K hJ hK hJD hKD
+  have hs (p : Fin 3 × n) :
+      ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)^2 =
+        ((a p.1*b p.2:ℝ):ℂ) := by
+    rw [← Complex.ofReal_pow,mul_pow,Real.sq_sqrt (ha p.1),Real.sq_sqrt (hb p.2)]
+  simpa only [hs] using h
 
 end Bipartite
 

@@ -30,3 +30,5 @@ Added the Kronecker reference operator and second-party congruence. originalFilt
 Added full trace Cauchy–Schwarz, diagonal Schmidt filters and rank-two/three tensor contraction statements in the Schmidt basis. New statements pending CI; arbitrary-basis Schmidt decomposition, sharpness and equality classification remain.
 
 Added the exchange operator, antisymmetric Werner–Holevo PSD/product-deficit witness and exact qutrit trace value 4/3. CI pending; connecting the witness to the Schmidt contraction and proving arbitrary-basis/rigidity remain.
+
+Added rank-one tensor contraction and an actual paired Schmidt vector/Kronecker expectation identity; rank-three expectation is now explicitly stated on the tensor-product coordinate space. Pending CI.

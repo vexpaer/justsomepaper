@@ -110,3 +110,8 @@ import SharpSeparable
 #print axioms SharpSeparable.qutritExchangeTrace
 #print axioms SharpSeparable.qutritWernerHolevoSquareTrace
 #print axioms SharpSeparable.qutritWernerHolevoAttains
+
+#print axioms SharpSeparable.pairedExpectation
+#print axioms SharpSeparable.originalFilteredRankOne
+#print axioms SharpSeparable.tensorSchmidtRankOne
+#print axioms SharpSeparable.pairedRankThreeExpectation

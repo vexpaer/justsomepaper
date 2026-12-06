@@ -400,6 +400,72 @@ theorem transformed_boundary_nontrivial (P : Profile) (k : ℝ) (c : ℂ) (W : �
   refine ⟨by simp [h0], by simp [hD], z, hz, ?_⟩
   exact div_ne_zero hn (root_ne_zero (gap_ne_zero P c hc z))
 
+/-- The actual transformed mode and its explicit interior derivative. -/
+def physicalG (P : Profile) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  W z / root (gap P c z)
+
+def physicalQ1 (P : Profile) (c : ℂ) (z : ℝ) : ℂ :=
+  (deriv P.U z : ℝ) / (2*root (gap P c z))
+
+def physicalG1 (P : Profile) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  (deriv W z-physicalQ1 P c z*physicalG P c W z)/root (gap P c z)
+
+def physicalFlux (P : Profile) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  (P.rho z : ℂ) * gap P c z * physicalG1 P c W z
+
+def physicalCoefficient (P : Profile) (k : ℝ) (c : ℂ) (z : ℝ) : ℂ :=
+  howardCoefficient (P.rho z) ((deriv P.rho z : ℝ) : ℂ) (gap P c z)
+    ((deriv P.U z : ℝ) : ℂ) ((deriv (deriv P.U) z : ℝ) : ℂ) (P.N2 z) k
+
+/-- The first-order flux equation follows from the classical Taylor–Goldstein
+mode assumptions on every interior point, with no additional ODE assumption. -/
+theorem physical_flux_interior (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hm : UnstableMode P k c W) (z : ℝ) (hz : z ∈ Ioo 0 P.D) :
+    HasDerivAt (physicalG P c W) (physicalG1 P c W z) z ∧
+    HasDerivAt (physicalFlux P c W)
+      (physicalCoefficient P k c z * physicalG P c W z) z := by
+  rcases hm with ⟨hk,hc,hWs,h0,hD,hnm,hODE⟩
+  have hnh : Icc (0:ℝ) P.D ∈ 𝓝 z := Icc_mem_nhds hz.1 hz.2
+  have hU := P.U_smooth.contDiffAt hnh
+  have hR := P.rho_smooth.contDiffAt hnh
+  have hW := hWs.contDiffAt hnh
+  have hU1 : HasDerivAt P.U (deriv P.U z) z :=
+    (hU.differentiableAt (by norm_num)).hasDerivAt
+  have hU2 : HasDerivAt (deriv P.U) (deriv (deriv P.U) z) z :=
+    ((hU.derivWithin (m := 1) (by norm_num)).differentiableAt_one).hasDerivAt
+  have hW1 : HasDerivAt W (deriv W z) z :=
+    (hW.differentiableAt (by norm_num)).hasDerivAt
+  have hW2 : HasDerivAt (deriv W) (deriv (deriv W) z) z :=
+    ((hW.derivWithin (m := 1) (by norm_num)).differentiableAt_one).hasDerivAt
+  have hR1 : HasDerivAt (fun y => (P.rho y : ℂ)) ((deriv P.rho z : ℝ) : ℂ) z :=
+    (hR.differentiableAt (by norm_num)).hasDerivAt.ofReal_comp
+  have hA : HasDerivAt (gap P c) ((deriv P.U z : ℝ) : ℂ) z := by
+    simpa [gap] using hU1.ofReal_comp.sub_const c
+  have hs := gap_slit P c hc z
+  have hn := root_ne_zero (gap_ne_zero P c hc z)
+  have hq : HasDerivAt (fun y => root (gap P c y)) (physicalQ1 P c z) z :=
+    root_hasDerivAt hA hs
+  let q2 := (((deriv (deriv P.U) z : ℝ) : ℂ)-2*(physicalQ1 P c z)^2) /
+    (2*root (gap P c z))
+  have hq1 : HasDerivAt (physicalQ1 P c) q2 z :=
+    root_second_deriv hA hU2.ofReal_comp hs
+  have hg : HasDerivAt (physicalG P c W) (physicalG1 P c W z) z :=
+    quotient_first_jet hW1 hq hn
+  let g2 := (deriv (deriv W) z-q2*physicalG P c W z-
+    2*physicalQ1 P c z*physicalG1 P c W z)/root (gap P c z)
+  have hg1 : HasDerivAt (physicalG1 P c W) g2 z :=
+    quotient_second_jet hW1 hW2 hq hq1 hn
+  have ht : howardJet (P.rho z) ((deriv P.rho z : ℝ) : ℂ) (gap P c z)
+    ((deriv P.U z : ℝ) : ℂ) ((deriv (deriv P.U) z : ℝ) : ℂ) (P.N2 z) k
+      (physicalG P c W z) (physicalG1 P c W z) g2 = 0 := by
+    exact original_to_howard_jet (P.rho z) ((deriv P.rho z : ℝ) : ℂ) (gap P c z)
+      ((deriv P.U z : ℝ) : ℂ) ((deriv (deriv P.U) z : ℝ) : ℂ) (P.N2 z) k
+      (W z) (deriv W z) (deriv (deriv W) z) (root (gap P c z))
+      (root_sq _) hn (hODE z hz)
+  exact ⟨hg, howard_flux_from_jets hR1 hA hg hg1 ht⟩
+
+#print axioms physical_flux_interior
+
 #print axioms howardCoefficient_im
 #print axioms howard_flux_from_jets
 #print axioms transformed_boundary_nontrivial

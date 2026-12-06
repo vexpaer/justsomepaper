@@ -1,13 +1,26 @@
-# Howard continuum development (work in progress)
+# Howard continuum formalization
 
-Separate Mathlib package; the parent pure-Lean finite-sum package is unchanged.
+**End-to-end Lean verified, 2026-12-06.**
 
-This module defines the actual classical Taylor–Goldstein boundary problem, unstable modes, and the precise quantifier-form Howard conjecture. It contains proof scripts for complex second-jet substitution and continuous integral growth and localization estimates. The latter assume the integrated identity; the connection to the classical mode equation is still open. No final conjecture proof is asserted.
+The separate Mathlib package proves the full quantifier-form Howard conjecture for the classical finite-interval Taylor–Goldstein equation, with the original profile and unstable-mode hypotheses. The final theorem is:
 
-Build using `lake update`, `lake exe cache get`, and `lake build` in this directory. The initial scripts require CI validation; do not label them verified until the build and axiom audit pass.
+```lean
+theorem howard_end_to_end (P : Profile) : HowardStatement P
+```
 
-Next:
-1. Derive square-root jet identities using real derivatives of the smooth complex square root.
-2. Derive the imaginary-part energy identity by integration by parts and Dirichlet boundary conditions.
-3. Establish continuity/integrability and apply the integral inequalities with physical mass and potential.
-4. Prove critical-layer compactness and direct integral exclusion; connect all results to HowardStatement.
+The [successful CI run](https://github.com/vexpaer/justsomepaper/actions/runs/47646459893) at `edfd0d56` checked the complete build and enforced a standard-axiom audit. The final theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`; no proof placeholders or custom axioms are used.
+
+## Reproduce
+
+From this directory, with the pinned Lean toolchain:
+
+```sh
+lake update
+lake exe cache get
+lake build
+lake env lean HowardContinuum.lean
+```
+
+See [HowardContinuum.lean](HowardContinuum.lean) for the proof and [direct-finite-cover-proof.md](direct-finite-cover-proof.md) for the corresponding mathematical route. The proof avoids the original manuscript's critical-layer limiting analysis and Bessel functions. It verifies the same final mathematical statement via a distinct proof, not every intermediate argument of the original manuscript.
+
+The parent pure-Lean finite-sum package is separate and unchanged.

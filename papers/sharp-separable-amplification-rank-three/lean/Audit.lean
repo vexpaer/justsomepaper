@@ -14,3 +14,14 @@ import SharpSeparable
 #print axioms SharpSeparable.twoCoordinateRigidity
 #print axioms SharpSeparable.schmidtTraceIdentity
 #print axioms SharpSeparable.transposeCompression
+
+#print axioms SharpSeparable.halfAMGMInf
+#print axioms SharpSeparable.doubleAMGMInf
+#print axioms SharpSeparable.nonnegLeOfSqLe
+#print axioms SharpSeparable.sqrtOverlap
+#print axioms SharpSeparable.tracePairSelfNonneg
+#print axioms SharpSeparable.tracePairSymm
+#print axioms SharpSeparable.tracePairAddLeft
+#print axioms SharpSeparable.tracePairSubLeft
+#print axioms SharpSeparable.tracePairSmulLeft
+#print axioms SharpSeparable.normalizedTraceCS

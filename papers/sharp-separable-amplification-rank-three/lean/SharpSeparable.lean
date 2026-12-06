@@ -85,6 +85,109 @@ theorem transfer (g j k C : ℝ) (hj : 0 ≤ j) (hk : 0 ≤ k)
   nlinarith only [hh,hp]
 
 
+
+/-- Exact infimum argument, including vanishing coefficients.
+No attainment or strictly positive coefficient is assumed. -/
+theorem halfAMGMInf (a b e : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : ∀ z : ℝ, 0 < z → e ≤ (a*z+b/z)/2) :
+    e ≤ Real.sqrt (a*b) := by
+  by_contra! he
+  have hroot := Real.sq_sqrt (mul_nonneg ha hb)
+  have hr := Real.sqrt_nonneg (a*b)
+  have hepos : 0 < e := lt_of_le_of_lt hr he
+  have hm := mul_pos (sub_pos.mpr he) (add_pos_of_pos_of_nonneg hepos hr)
+  have hab : a*b < e*e := by nlinarith only [hroot, hm]
+  rcases eq_or_lt_of_le ha with haz | hap
+  · let z := (b+1)/e
+    have hz : 0 < z := div_pos (by linarith) hepos
+    have hzmul : e*z = b+1 := by
+      dsimp [z]
+      field_simp
+    have hlt : b/z < e := (div_lt_iff₀ hz).2 (by linarith only [hzmul])
+    have hh := h z hz
+    rw [← haz] at hh
+    simp only [zero_mul,zero_add] at hh
+    linarith only [hh, hlt, hepos]
+  · let z := e/a
+    have hz : 0 < z := div_pos hepos hap
+    have hzmul : a*z = e := by
+      dsimp [z]
+      field_simp
+    have hlt : b/z < e := by
+      apply (div_lt_iff₀ hz).2
+      dsimp [z]
+      rw [← mul_div_assoc]
+      exact (lt_div_iff₀ hap).2 (by nlinarith only [hab])
+    have hh := h z hz
+    rw [hzmul] at hh
+    linarith only [hh, hlt]
+
+/-- Independent two-coordinate minimizations in the off-diagonal trace bound. -/
+theorem doubleAMGMInf (a b c d e : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (h : ∀ z : ℝ, 0 < z → ∀ w : ℝ, 0 < w →
+      e ≤ (a*z+b/z+c*w+d/w)/2) :
+    e ≤ Real.sqrt (a*b) + Real.sqrt (c*d) := by
+  have hz : ∀ z : ℝ, 0 < z →
+      e - Real.sqrt (c*d) ≤ (a*z+b/z)/2 := by
+    intro z hzp
+    have hw := halfAMGMInf c d (e-(a*z+b/z)/2) hc hd (by
+      intro w hwp
+      have hh := h z hzp w hwp
+      linarith only [hh])
+    linarith only [hw]
+  have hh := halfAMGMInf a b (e-Real.sqrt (c*d)) ha hb hz
+  linarith only [hh]
+
+/-- Comparison of nonnegative quantities from their squares. -/
+theorem nonnegLeOfSqLe (a b : ℝ) (hb : 0 ≤ b) (h : a^2 ≤ b^2) :
+    a ≤ b := by
+  by_contra! hab
+  have ha := lt_of_le_of_lt hb hab
+  have hpos := mul_pos (sub_pos.mpr hab) (add_pos_of_pos_of_nonneg ha hb)
+  nlinarith only [hpos,h]
+
+/-- The overlap subtraction step in the two-coordinate defect estimate. -/
+theorem sqrtOverlap (a b w : ℝ) (hw : 0 ≤ w)
+    (hwa : w ≤ a) (hwb : w ≤ b) :
+    Real.sqrt (a-w) * Real.sqrt (b-w) ≤ Real.sqrt (a*b) - w := by
+  have ha := le_trans hw hwa
+  have hb := le_trans hw hwb
+  have hsa := Real.sq_sqrt ha
+  have hsb := Real.sq_sqrt hb
+  have hsc := Real.sq_sqrt (sub_nonneg.mpr hwa)
+  have hsd := Real.sq_sqrt (sub_nonneg.mpr hwb)
+  have hx := Real.sqrt_nonneg a
+  have hy := Real.sqrt_nonneg b
+  have hs : Real.sqrt a * Real.sqrt b = Real.sqrt (a*b) := by
+    rw [Real.sqrt_mul ha]
+  rw [← hs]
+  have hh : w ≤ Real.sqrt a * Real.sqrt b := by
+    rcases le_total (Real.sqrt a) (Real.sqrt b) with h | h
+    · have hm := mul_le_mul_of_nonneg_left h hx
+      nlinarith only [hm,hsa,hwa]
+    · have hm := mul_le_mul_of_nonneg_right h hy
+      nlinarith only [hm,hsb,hwb]
+  apply nonnegLeOfSqLe _ _ (sub_nonneg.mpr hh)
+  have hpos := mul_nonneg hw (sq_nonneg (Real.sqrt a - Real.sqrt b))
+  have hleft : (Real.sqrt (a-w)*Real.sqrt (b-w))^2 = (a-w)*(b-w) := by
+    rw [mul_pow,hsc,hsd]
+  have hright : (Real.sqrt a * Real.sqrt b-w)^2 =
+      a*b-2*w*(Real.sqrt a * Real.sqrt b)+w^2 := by
+    calc
+      _ = (Real.sqrt a)^2*(Real.sqrt b)^2 -
+          2*w*(Real.sqrt a * Real.sqrt b)+w^2 := by ring
+      _ = _ := by rw [hsa,hsb]
+  have hpos' : 0 ≤ w*(a+b-2*Real.sqrt a*Real.sqrt b) := by
+    calc
+      _ ≤ w*(Real.sqrt a-Real.sqrt b)^2 := by
+        rw [← hsa, ← hsb]
+        ring_nf
+        exact le_rfl
+      _ := hpos
+  rw [hleft,hright]
+  nlinarith only [hpos']
+
 open Matrix
 open scoped ComplexOrder MatrixOrder BigOperators
 
@@ -158,6 +261,8 @@ theorem twoCoordinateEquality (R S D : Matrix n n ℂ)
   have h₂ := psdTraceProduct (R - D) (S + D) hrm hsp
   have hr₁ := (RCLike.nonneg_iff.mp h₁).1
   have hr₂ := (RCLike.nonneg_iff.mp h₂).1
+  change 0 ≤ (Matrix.trace ((R + D) * (S - D))).re at hr₁
+  change 0 ≤ (Matrix.trace ((R - D) * (S + D))).re at hr₂
   have hi₁ := (RCLike.nonneg_iff.mp h₁).2
   have hi₂ := (RCLike.nonneg_iff.mp h₂).2
   have hsum :
@@ -198,11 +303,13 @@ theorem twoCoordinateRigidity (R S D : Matrix n n ℂ)
     ext i j
     have h := congrArg (fun M : Matrix n n ℂ => M i j) hs
     simp only [Matrix.add_apply, Matrix.zero_apply] at h
+    change (R*S-D*D) i j = 0
     linear_combination h / 2
   · apply sub_eq_zero.mp
     ext i j
     have h := congrArg (fun M : Matrix n n ℂ => M i j) hd
     simp only [Matrix.add_apply, Matrix.zero_apply] at h
+    change (R*D-D*S) i j = 0
     linear_combination h / 2
 
 /-- Entrywise form of diagonal filtering. -/
@@ -228,6 +335,47 @@ theorem schmidtTraceIdentity (d : n → ℂ) (J K : Matrix n n ℂ) :
 theorem transposeCompression {m : Type*} (J : Matrix n n ℂ)
     (hJ : J.PosSemidef) (e : m → n) :
     (Jᵀ.submatrix e e).PosSemidef := hJ.transpose.submatrix e
+
+
+/-- Squaring a Hermitian matrix gives a nonnegative real trace. -/
+theorem tracePairSelfNonneg (A : Matrix n n ℂ) (hA : A.IsHermitian) :
+    0 ≤ tracePair A A := by
+  have h := Matrix.posSemidef_conjTranspose_mul_self A
+  rw [hA.eq] at h
+  exact (RCLike.nonneg_iff.mp h.trace_nonneg).1
+
+theorem tracePairSymm (A B : Matrix n n ℂ) : tracePair A B = tracePair B A := by
+  simp only [tracePair]
+  rw [Matrix.trace_mul_comm]
+
+theorem tracePairAddLeft (A B C : Matrix n n ℂ) :
+    tracePair (A+B) C = tracePair A C + tracePair B C := by
+  simp only [tracePair,Matrix.add_mul,Matrix.trace_add,Complex.add_re]
+
+theorem tracePairSubLeft (A B C : Matrix n n ℂ) :
+    tracePair (A-B) C = tracePair A C - tracePair B C := by
+  simp only [tracePair,Matrix.sub_mul,Matrix.trace_sub,Complex.sub_re]
+
+theorem tracePairSmulLeft (t : ℝ) (A B : Matrix n n ℂ) :
+    tracePair ((t : ℂ) • A) B = t * tracePair A B := by
+  simp [tracePair,Matrix.smul_mul,Matrix.trace_smul,smul_eq_mul,Complex.mul_re]
+
+/-- Normalized Hilbert--Schmidt Cauchy--Schwarz, proved by a nonnegative square.
+This is the global Gram inequality used in the rank-three proof. -/
+theorem normalizedTraceCS (A B : Matrix n n ℂ)
+    (hA : A.IsHermitian) (hB : B.IsHermitian) (hn : tracePair B B = 1) :
+    tracePair A B ^ 2 ≤ tracePair A A := by
+  let t := tracePair A B
+  have ht : IsSelfAdjoint (t : ℂ) := by simp [IsSelfAdjoint]
+  have hH := hA.sub (hB.smul ht)
+  have h := tracePairSelfNonneg (A-(t:ℂ) • B) hH
+  rw [tracePairSubLeft, tracePairSmulLeft,
+      tracePairSymm A (A-(t:ℂ) • B),
+      tracePairSymm B (A-(t:ℂ) • B),
+      tracePairSubLeft, tracePairSubLeft, tracePairSmulLeft,tracePairSmulLeft,
+      tracePairSymm B A,hn] at h
+  dsimp [t] at h
+  nlinarith only [h]
 
 end ComplexMatrices
 

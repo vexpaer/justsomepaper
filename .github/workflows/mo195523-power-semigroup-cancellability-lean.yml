@@ -50,7 +50,7 @@ jobs:
               "MO195523.cancellative_P1_fin_iff_rightOre",
               "MO195523.group_satisfies_P1",
               "MO195523.commCancellative_satisfies_P1",
-              "MO195523.p1_not_equiv_P2_cancellative",
+              "MO195523.p1_not_equiv_p2_cancellative",
               "MO195523.affZ_op_noncomm_nongroup_P1",
               "MO195523.bs12_fails_P1_and_P2",
               "MO195523.rightOre_strictly_weaker_than_P1",

@@ -2538,6 +2538,102 @@ theorem matrixSchmidtExistence (X : Matrix p q ℂ) :
 
 end SchmidtExistence
 
+section GroupedTester
+
+variable {p q p' q' s t : Type*} [Fintype p] [DecidableEq p] [Fintype q] [DecidableEq q]
+  [Fintype p'] [DecidableEq p'] [Fintype q'] [DecidableEq q']
+  [Fintype s] [DecidableEq s] [Fintype t] [DecidableEq t]
+
+/-- The actual tensor tester after grouping corresponding parties. -/
+def groupedTester (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ) :
+    (p × q) × (p' × q') → ℂ :=
+  fun z => X z.1.1 z.2.1 * Y z.1.2 z.2.2
+
+/-- Entrywise conjugation of a rectangular matrix. -/
+def conjugateEntries (W : Matrix p s ℂ) : Matrix p s ℂ := fun i j => star (W i j)
+
+theorem conjugateEntriesIsometry (W : Matrix p s ℂ)
+    (hW : Matrix.conjTranspose W*W=1) :
+    Matrix.conjTranspose (conjugateEntries W)*conjugateEntries W=1 := by
+  ext i j
+  have h := congrArg (fun M : Matrix s s ℂ => M j i) hW
+  change (∑ k, W k i * star (W k j)) = (1 : Matrix s s ℂ) i j
+  simpa only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.one_apply,eq_comm,
+    mul_comm] using h
+
+theorem svdEntry (X : Matrix p p' ℂ) (U : Matrix p s ℂ) (W : Matrix p' s ℂ) (a : s → ℝ)
+    (h : X=U*Matrix.diagonal (fun k => (a k:ℂ))*Matrix.conjTranspose W) (i : p) (j : p') :
+    X i j=∑ k, (a k:ℂ)*U i k*conjugateEntries W j k := by
+  rw [h]
+  simp only [Matrix.mul_apply,Matrix.mul_diagonal,Matrix.conjTranspose_apply,conjugateEntries]
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+theorem groupedTesterEmbedding (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (U : Matrix p s ℂ) (U' : Matrix p' s ℂ) (V : Matrix q t ℂ) (V' : Matrix q' t ℂ)
+    (a : s → ℝ) (b : t → ℝ)
+    (hX : ∀ i j, X i j=∑ k, (a k:ℂ)*U i k*U' j k)
+    (hY : ∀ i j, Y i j=∑ k, (b k:ℂ)*V i k*V' j k) :
+    groupedTester X Y =
+      localEmbedding (localEmbedding U V) (localEmbedding U' V') *ᵥ
+        pairedVector (fun r : s × t => a r.1*b r.2) := by
+  classical
+  ext ⟨⟨i,j⟩,⟨k,l⟩⟩
+  change X i k*Y j l =
+    ∑ z : (s × t) × (s × t),
+      (U i z.1.1*V j z.1.2)*(U' k z.2.1*V' l z.2.2)*
+        (if z.1=z.2 then ((a z.1.1*b z.1.2:ℝ):ℂ) else 0)
+  rw [hX i k,hY j l,Fintype.sum_prod_type]
+  have hcollapse (r : s × t) :
+      (∑ z : s × t, (U i r.1*V j r.2)*(U' k z.1*V' l z.2)*
+        (if r=z then ((a r.1*b r.2:ℝ):ℂ) else 0)) =
+      (U i r.1*V j r.2)*(U' k r.1*V' l r.2)*((a r.1*b r.2:ℝ):ℂ) := by
+    rw [Finset.sum_eq_single r]
+    · simp
+    · intro z hz hne
+      simp [Ne.symm hne]
+    · simp
+  simp_rw [hcollapse]
+  rw [Fintype.sum_prod_type,Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro x hx
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro y hy
+  push_cast
+  ring
+
+/-- Frobenius-square normalization of the matrix representing a tester. -/
+def testerNormSq (X : Matrix p p' ℂ) : ℝ :=
+  (Matrix.trace (Matrix.conjTranspose X*X)).re
+
+theorem svdTesterNorm (X : Matrix p p' ℂ) (U : Matrix p s ℂ) (W : Matrix p' s ℂ)
+    (a : s → ℝ) (hU : Matrix.conjTranspose U*U=1) (hW : Matrix.conjTranspose W*W=1)
+    (hX : X=U*Matrix.diagonal (fun k => (a k:ℂ))*Matrix.conjTranspose W) :
+    testerNormSq X=∑ i, a i^2 := by
+  let D := Matrix.diagonal (fun k => (a k:ℂ))
+  have hD : D.IsHermitian := realDiagonalHermitian a
+  change X=U*D*Matrix.conjTranspose W at hX
+  unfold testerNormSq
+  rw [hX,Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,
+    Matrix.conjTranspose_conjTranspose,hD.eq]
+  have h :
+      W*(D*Matrix.conjTranspose U)*(U*D*Matrix.conjTranspose W) =
+        W*(D*D)*Matrix.conjTranspose W := by
+    calc
+      _ = W*(D*(Matrix.conjTranspose U*U)*D)*Matrix.conjTranspose W := by noncomm_ring
+      _ = _ := by rw [hU,Matrix.mul_one]
+  rw [h,Matrix.trace_mul_comm,← Matrix.mul_assoc,hW,Matrix.one_mul]
+  dsimp [D]
+  rw [Matrix.diagonal_mul_diagonal,Matrix.trace_diagonal]
+  change Complex.reLm (∑ i, (a i:ℂ)*(a i:ℂ)) = _
+  simp only [map_sum,Complex.reLm_coe,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
+    mul_zero,sub_zero,pow_two]
+
+end GroupedTester
+
+
 
 
 end SharpSeparable

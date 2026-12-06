@@ -162,3 +162,8 @@ import SharpSeparable
 #print axioms SharpSeparable.weightedAveragePsd
 #print axioms SharpSeparable.psdSumAnnihilate
 #print axioms SharpSeparable.saturatedPairSupport
+
+#print axioms SharpSeparable.conjugateEntriesIsometry
+#print axioms SharpSeparable.svdEntry
+#print axioms SharpSeparable.groupedTesterEmbedding
+#print axioms SharpSeparable.svdTesterNorm

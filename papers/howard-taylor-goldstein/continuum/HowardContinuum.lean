@@ -1420,6 +1420,181 @@ theorem physical_local_cutoff (P : Profile) (p k : ℝ) (c : ℂ) (W : ℝ → �
 #print axioms rotated_mass_eq
 #print axioms profile_deriv_interior
 
+
+/-! ## Positive physical mass and phase-gap bounds -/
+
+def howardMass (P : Profile) (c : ℂ) (W : ℝ → ℂ) :=
+  modeMass P (physicalG P c W)
+
+def howardGrad (P : Profile) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) :=
+  P.rho z*‖physicalG1Closed P c W z‖^2
+
+def howardPotential (P : Profile) (c : ℂ) (z : ℝ) :=
+  physicalT P z / (physicalX P c z^2+c.im^2)
+
+theorem gap_norm_sq (P : Profile) (c : ℂ) (z : ℝ) :
+    ‖gap P c z‖^2 = physicalX P c z^2+c.im^2 := by
+  rw [gap_components,Complex.sq_norm,Complex.normSq_apply]
+  simp [pow_two]
+
+theorem gap_norm_lower (P : Profile) (c : ℂ) (hc : 0 < c.im) (z : ℝ) :
+    c.im ≤ ‖gap P c z‖ := by
+  have h := gap_norm_sq P c z
+  by_contra! h'
+  nlinarith [mul_pos (sub_pos.mpr h') (add_pos_of_pos_of_nonneg hc (norm_nonneg (gap P c z))),
+    sq_nonneg (physicalX P c z)]
+
+theorem howard_mass_relation (P : Profile) (c : ℂ) (W : ℝ → ℂ)
+    (hc : 0 < c.im) (z : ℝ) :
+    modeMass P W z = ‖gap P c z‖*howardMass P c W z := by
+  have hq : ‖root (gap P c z)‖^2 = ‖gap P c z‖ := by
+    rw [← norm_pow,root_sq]
+  have hn := root_ne_zero (gap_ne_zero P c hc z)
+  unfold howardMass modeMass physicalG
+  rw [norm_div,div_pow,← hq]
+  field_simp [norm_ne_zero_iff.mpr hn] <;> ring
+
+set_option maxHeartbeats 2000000 in
+theorem physical_mass_identity (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hm : UnstableMode P k c W) :
+    ContinuousOn (howardMass P c W) (Icc 0 P.D) ∧
+    ContinuousOn (howardGrad P c W) (Icc 0 P.D) ∧
+    ContinuousOn (howardPotential P c) (Icc 0 P.D) ∧
+    (0 < ∫ z in (0:ℝ)..P.D, howardMass P c W z) ∧
+    (0 ≤ ∫ z in (0:ℝ)..P.D, howardGrad P c W z) ∧
+    ((∫ z in (0:ℝ)..P.D, howardGrad P c W z)+
+      k^2*(∫ z in (0:ℝ)..P.D, howardMass P c W z) =
+      ∫ z in (0:ℝ)..P.D, howardPotential P c z*howardMass P c W z) := by
+  let m := howardMass P c W
+  let e := howardGrad P c W
+  let V := howardPotential P c
+  obtain ⟨hG,hG1,_,hT⟩ := physical_continuous P k c W hm
+  have hr := P.rho_smooth.continuousOn
+  have hc := hm.2.1
+  have hx : ContinuousOn (physicalX P c) (Icc 0 P.D) :=
+    P.U_smooth.continuousOn.sub continuousOn_const
+  have hmC : ContinuousOn m (Icc 0 P.D) := hr.mul (hG.norm.pow 2)
+  have heC : ContinuousOn e (Icc 0 P.D) := hr.mul (hG1.norm.pow 2)
+  have hVC : ContinuousOn V (Icc 0 P.D) :=
+    hT.div ((hx.pow 2).add continuousOn_const) (fun z _ => ne_of_gt (by positivity))
+  have hm0 : ∀ z ∈ Icc 0 P.D, 0 ≤ m z := fun z hz =>
+    mul_nonneg (P.rho_pos z hz).le (sq_nonneg _)
+  have he0 : ∀ z ∈ Icc 0 P.D, 0 ≤ e z := fun z hz =>
+    mul_nonneg (P.rho_pos z hz).le (sq_nonneg _)
+  obtain ⟨_,_,z,hz,hn⟩ := transformed_boundary_nontrivial P k c W hm
+  have hpos : 0 < ∫ z in (0:ℝ)..P.D, m z := by
+    apply intervalIntegral.integral_pos P.D_pos hmC
+    · exact fun z hz => hm0 z ⟨hz.1.le,hz.2⟩
+    · exact ⟨z,Ioo_subset_Icc_self hz,mul_pos (P.rho_pos z (Ioo_subset_Icc_self hz))
+        (sq_pos_of_pos (norm_pos_iff.mpr hn))⟩
+  have hepos : 0 ≤ ∫ z in (0:ℝ)..P.D, e z :=
+    intervalIntegral.integral_nonneg P.D_pos.le he0
+  have hiM : IntervalIntegrable m volume 0 P.D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le P.D_pos.le ▸ hmC)
+  have hiE : IntervalIntegrable e volume 0 P.D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le P.D_pos.le ▸ heC)
+  have hid := physical_energy_identity P k c W hm
+  have hL : (∫ z in (0:ℝ)..P.D, energyDensity P.rho (physicalT P) (physicalX P c)
+      (fun z => (physicalG P c W z).re) (fun z => (physicalG P c W z).im)
+      (fun z => (physicalG1Closed P c W z).re) (fun z => (physicalG1Closed P c W z).im) c.im k z) =
+      ∫ z in (0:ℝ)..P.D, e z+k^2*m z := by
+    apply intervalIntegral.integral_congr
+    intro z _
+    unfold e m howardGrad howardMass modeMass energyDensity
+    rw [Complex.sq_norm,Complex.normSq_apply,Complex.sq_norm,Complex.normSq_apply]
+    ring
+  have hR : (∫ z in (0:ℝ)..P.D, potentialDensity P.rho (physicalT P) (physicalX P c)
+      (fun z => (physicalG P c W z).re) (fun z => (physicalG P c W z).im) c.im z) =
+      ∫ z in (0:ℝ)..P.D, V z*m z := by
+    apply intervalIntegral.integral_congr
+    intro z _
+    unfold V m howardPotential howardMass modeMass potentialDensity
+    rw [Complex.sq_norm,Complex.normSq_apply]
+    ring
+  dsimp only at hid
+  rw [hL,hR,intervalIntegral.integral_add hiE (hiM.const_mul _),
+    intervalIntegral.integral_const_mul] at hid
+  exact ⟨hmC,heC,hVC,hpos,hepos,hid⟩
+
+theorem interval_growth_bound (D k C E : ℝ) (m V : ℝ → ℝ)
+    (hD : 0 < D) (hm : ContinuousOn m (Icc 0 D))
+    (hV : ContinuousOn V (Icc 0 D))
+    (hm0 : ∀ z ∈ Icc 0 D, 0 ≤ m z)
+    (hupper : ∀ z ∈ Icc 0 D, V z ≤ C)
+    (hE : 0 ≤ E) (hpos : 0 < ∫ z in (0:ℝ)..D, m z)
+    (hid : E+k^2*(∫ z in (0:ℝ)..D, m z) = ∫ z in (0:ℝ)..D, V z*m z) :
+    k^2 ≤ C := by
+  have hiM : IntervalIntegrable m volume 0 D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ hm)
+  have hiV : IntervalIntegrable (fun z => V z*m z) volume 0 D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ (hV.mul hm))
+  have h := intervalIntegral.integral_mono_on hD.le hiV (hiM.const_mul C)
+    (fun z hz => mul_le_mul_of_nonneg_right (hupper z hz) (hm0 z hz))
+  rw [intervalIntegral.integral_const_mul,← hid] at h
+  by_contra! hn
+  nlinarith [mul_pos (sub_pos.mpr hn) hpos]
+
+set_option maxHeartbeats 2000000 in
+theorem uniform_phase_gap (P : Profile) (k M L : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hm : UnstableMode P k c W) (hk : 1 ≤ k) (hM : 1 ≤ M) (hL : 0 ≤ L)
+    (hT : ∀ z ∈ Icc 0 P.D, physicalT P z ≤ M)
+    (hU : ∀ z ∈ Icc 0 P.D, |P.U z| ≤ L) :
+    ∀ z ∈ Icc 0 P.D, ‖gap P c z‖ ≤ 2*L+2*M := by
+  obtain ⟨hmC,_,hVC,hpos,hepos,hid⟩ := physical_mass_identity P k c W hm
+  have hc := hm.2.1
+  have hm0 : ∀ z ∈ Icc 0 P.D, 0 ≤ howardMass P c W z :=
+    fun z hz => mul_nonneg (P.rho_pos z hz).le (sq_nonneg _)
+  have hG := interval_growth_bound P.D k (M/c.im^2) _ (howardMass P c W) (howardPotential P c)
+    P.D_pos hmC hVC hm0 (fun z hz => potential_le _ _ _ _ hc (by linarith) (hT z hz)) hepos hpos hid
+  have ha : c.im ≤ M := by
+    have h := (le_div_iff₀ (sq_pos_of_pos hc)).1 hG
+    have hk2 : 1 ≤ k^2 := by nlinarith
+    have hh := mul_le_mul_of_nonneg_right hk2 (sq_nonneg c.im)
+    by_contra! hn
+    nlinarith [mul_pos (sub_pos.mpr hn) (show 0 < c.im+M by linarith)]
+  have hcr : |c.re| ≤ L+M := by
+    by_contra! hn
+    let b := |c.re|-L
+    have hb : M < b := by dsimp [b]; linarith
+    have hb0 : 0 < b := by linarith
+    have hupper : ∀ z ∈ Icc 0 P.D, howardPotential P c z ≤ M/b^2 := by
+      intro z hz
+      have hx : b ≤ |physicalX P c z| := by
+        have h := abs_sub_abs_le_abs_sub c.re (P.U z)
+        rw [abs_sub_comm] at h
+        unfold physicalX
+        dsimp [b]
+        linarith [hU z hz]
+      have hx2 : b^2 ≤ physicalX P c z^2 := by
+        have h := mul_le_mul hx hx hb0.le (abs_nonneg _)
+        simpa [← pow_two, sq_abs] using h
+      unfold howardPotential
+      have hden : 0 < physicalX P c z^2+c.im^2 := by positivity
+      calc
+        _ ≤ M/(physicalX P c z^2+c.im^2) := div_le_div_of_nonneg_right (hT z hz) hden.le
+        _ ≤ M/b^2 := div_le_div_of_nonneg_left (by linarith) (sq_pos_of_pos hb0) (by linarith [sq_nonneg c.im])
+    have h := interval_growth_bound P.D k (M/b^2) _ (howardMass P c W) (howardPotential P c)
+      P.D_pos hmC hVC hm0 hupper hepos hpos hid
+    have hh := (le_div_iff₀ (sq_pos_of_pos hb0)).1 h
+    have hk2 : 1 ≤ k^2 := by nlinarith
+    have hh2 := mul_le_mul_of_nonneg_right hk2 (sq_nonneg b)
+    nlinarith [mul_pos (sub_pos.mpr hb) (show 0 < b+M by linarith)]
+  intro z hz
+  have hx : |physicalX P c z| ≤ 2*L+M := by
+    unfold physicalX
+    linarith [abs_sub (P.U z) c.re,hU z hz]
+  have hx0 := abs_nonneg (physicalX P c z)
+  have hsum : ‖gap P c z‖ ≤ |physicalX P c z|+c.im := by
+    have h := gap_norm_sq P c z
+    by_contra! hn
+    nlinarith [mul_pos (sub_pos.mpr hn) (show 0 < ‖gap P c z‖+ (|physicalX P c z|+c.im) by positivity),
+      sq_abs (physicalX P c z),mul_nonneg hx0 hc.le]
+  linarith
+
+#print axioms physical_mass_identity
+#print axioms uniform_phase_gap
+#print axioms howard_mass_relation
+
 #print axioms local_residual_norm_bound
 
 #print axioms physical_power_flux_interior

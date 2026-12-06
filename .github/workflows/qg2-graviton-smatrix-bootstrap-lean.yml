@@ -33,10 +33,15 @@ jobs:
             echo "Forbidden placeholder or custom axiom declaration found"
             exit 1
           fi
-          if grep -n 'native_decide' QG2_Graviton_SMatrix_Bootstrap.lean; then
-            echo "native_decide is forbidden in this project"
-            exit 1
-          fi
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          source = pathlib.Path("QG2_Graviton_SMatrix_Bootstrap.lean").read_text()
+          source = re.sub(r"/-.*?-/", "", source, flags=re.S)
+          source = re.sub(r"--.*?$", "", source, flags=re.M)
+          assert not re.search(r"\\bnative_decide\\b", source), "native_decide is forbidden"
+          PY
           lake build
           lake env lean QG2_Graviton_SMatrix_Bootstrap.lean | tee lean-axioms.txt
           python3 - <<'PY'

@@ -4829,7 +4829,6 @@ theorem vectorMatrixNorm (x : p × p' → ℂ) :
   apply Finset.sum_congr rfl
   intro j hj
   simp [Complex.mul_re,Complex.star_def,Complex.normSq_apply]
-  ring
 
 theorem groupedProductExpectation (J : Matrix (p × q) (p × q) ℂ)
     (K : Matrix (p' × q') (p' × q') ℂ) (x : p × p' → ℂ) (y : q × q' → ℂ) :

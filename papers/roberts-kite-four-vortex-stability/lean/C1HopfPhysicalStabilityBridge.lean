@@ -754,4 +754,54 @@ theorem c1_analytic_remainder_top_derivative_order {R : C1Phase → ℝ}
     c1_analytic_fderiv_order hA.fderiv.fderiv.fderiv.fderiv (n := 1) h4
   exact ⟨h5, c1_analytic_fderiv_order hA.fderiv.fderiv.fderiv.fderiv.fderiv (n := 0) h5⟩
 
+
+/-- Uniform control of a scaled multilinear expression from a local
+order estimate. The input directions each contribute one power of the
+scale; the output loses at most three powers (inverse dilation and time).
+This estimate does not assert a chain rule or existence of a return map. -/
+theorem c1_weighted_multilinear_bound {k n : ℕ}
+    {T : C1Phase → ContinuousMultilinearMap ℝ (fun _ : Fin k => C1Phase) C1Phase}
+    (hT : T =O[𝓝 0] fun x => ‖x‖^n)
+    (hk : n + k = 5) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+      ∀ v : Fin k → C1Phase, (∀ i, ‖v i‖ ≤ 1) →
+        ‖t⁻¹ • c1WeightedDilation t⁻¹
+          (T (c1WeightedDilation t y) (fun i => c1WeightedDilation t (v i)))‖
+          ≤ C*t^2 := by
+  obtain ⟨C,r,hC,hr,hr1,hbd⟩ :=
+    c1_uniform_linear_scaled_order hT c1WeightedDilation c1_weighted_dilation_norm hM
+  refine ⟨C,r,hC,hr,?_⟩
+  intro t ht htr y hy v hv
+  have ht1 := htr.trans_le hr1
+  have ha := c1_weighted_dilation_norm t ht ht1
+  have hb := c1_weighted_inverse_norm t ht ht1
+  have hv' : ∀ i, ‖c1WeightedDilation t (v i)‖ ≤ t := by
+    intro i
+    calc
+      ‖c1WeightedDilation t (v i)‖ ≤ ‖c1WeightedDilation t‖ * ‖v i‖ :=
+        (c1WeightedDilation t).le_opNorm _
+      _ ≤ t * 1 := mul_le_mul ha (hv i) (norm_nonneg _) ht.le
+      _ = t := mul_one _
+  have hp : (∏ i : Fin k, ‖c1WeightedDilation t (v i)‖) ≤ t^k := by
+    calc
+      _ ≤ ∏ _i : Fin k, t :=
+        Finset.prod_le_prod (fun i _ => norm_nonneg _) (fun i _ => hv' i)
+      _ = _ := by simp
+  have hval : ‖T (c1WeightedDilation t y)
+      (fun i => c1WeightedDilation t (v i))‖ ≤ C*t^5 := by
+    calc
+      _ ≤ ‖T (c1WeightedDilation t y)‖ *
+          ∏ i : Fin k, ‖c1WeightedDilation t (v i)‖ :=
+        (T (c1WeightedDilation t y)).le_opNorm _
+      _ ≤ (C*t^n)*t^k := by gcongr; exact hbd t ht htr y hy
+      _ = C*t^5 := by rw [mul_assoc, ← pow_add, hk]
+  rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr ht.le)]
+  calc
+    _ ≤ t⁻¹ * (‖c1WeightedDilation t⁻¹‖ *
+        ‖T (c1WeightedDilation t y) (fun i => c1WeightedDilation t (v i))‖) :=
+      mul_le_mul_of_nonneg_left ((c1WeightedDilation t⁻¹).le_opNorm _) (inv_nonneg.mpr ht.le)
+    _ ≤ t⁻¹ * ((t^2)⁻¹ * (C*t^5)) := by gcongr
+    _ = C*t^2 := by field_simp [ne_of_gt ht] <;> ring
+
 end KiteDynamics

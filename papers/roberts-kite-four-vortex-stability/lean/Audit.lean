@@ -628,3 +628,4 @@ import C1Global
 #print axioms KiteDynamics.c1_weighted_remainder_actual_C1_bounds
 #print axioms KiteDynamics.c1_analytic_remainder_higher_derivative_order
 #print axioms KiteDynamics.c1_analytic_remainder_top_derivative_order
+#print axioms KiteDynamics.c1_weighted_multilinear_bound

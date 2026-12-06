@@ -143,3 +143,5 @@ import SharpSeparable
 
 #print axioms SharpSeparable.tensorCompressionExpectation
 #print axioms SharpSeparable.rankThreeInLocalBases
+
+#print axioms SharpSeparable.rankThreeEquality

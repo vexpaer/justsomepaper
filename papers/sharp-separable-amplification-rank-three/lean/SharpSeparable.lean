@@ -243,6 +243,64 @@ theorem threePairEquality (a b c x y z : ℝ)
   exact ⟨by nlinarith only [hab],by nlinarith only [hbc],
     by nlinarith only [hxy],by nlinarith only [hyz],ht⟩
 
+
+/-- Equality in the full scalar rank-three bound forces the pair, Gram and
+variance inequalities to be equalities. This is the first rigidity step. -/
+theorem rankThreeEquality (a b c d e f x y z q12 q13 q23 w12 w13 w23 : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (hn : a^2+b^2+c^2=1)
+    (h12 : q12 ≤ d*e+x*y-w12)
+    (h13 : q13 ≤ d*f+x*z-w13)
+    (h23 : q23 ≤ e*f+y*z-w23)
+    (hg : (a*x^2+b*y^2+c*z^2)^2 ≤
+      a^2*(x^2-d^2)+b^2*(y^2-e^2)+c^2*(z^2-f^2)+
+        2*(a*b*w12+a*c*w13+b*c*w23))
+    (he : a^2*(1-d^2-x^2)+b^2*(1-e^2-y^2)+c^2*(1-f^2-z^2)+
+      2*(a*b*q12+a*c*q13+b*c*q23)=4/3) :
+    a=b ∧ b=c ∧ a*d=b*e ∧ b*e=c*f ∧
+    a*x^2=b*y^2 ∧ b*y^2=c*z^2 ∧
+    q12=d*e+x*y-w12 ∧ q13=d*f+x*z-w13 ∧ q23=e*f+y*z-w23 ∧
+    (a*x^2+b*y^2+c*z^2)^2 =
+      a^2*(x^2-d^2)+b^2*(y^2-e^2)+c^2*(z^2-f^2)+
+        2*(a*b*w12+a*c*w13+b*c*w23) := by
+  have h₁ := mul_nonneg (mul_nonneg ha hb) (sub_nonneg.mpr h12)
+  have h₂ := mul_nonneg (mul_nonneg ha hc) (sub_nonneg.mpr h13)
+  have h₃ := mul_nonneg (mul_nonneg hb hc) (sub_nonneg.mpr h23)
+  have hu : 2*(a*b*d*e+a*c*d*f+b*c*e*f) ≤
+      2*(a^2*d^2+b^2*e^2+c^2*f^2) := by
+    nlinarith only [sq_nonneg (a*d-b*e),sq_nonneg (a*d-c*f),sq_nonneg (b*e-c*f)]
+  have hv := threePairBound a b c x y z ha hb hc hn
+  have heV : 2*(a*b*x*y+a*c*x*z+b*c*y*z)-
+      (a*x^2+b*y^2+c*z^2)^2=1/3 := by
+    nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,hv]
+  obtain ⟨hab,hbc,hxy,hyz,_⟩ := threePairEquality a b c x y z ha hb hc hn heV
+  have hap : 0<a := by
+    by_contra! h
+    have haz := le_antisymm h ha
+    rw [← hbc,← hab,haz] at hn
+    norm_num at hn
+  have hbp : 0<b := hab ▸ hap
+  have hcp : 0<c := hbc ▸ hbp
+  have huE : 2*(a*b*d*e+a*c*d*f+b*c*e*f) =
+      2*(a^2*d^2+b^2*e^2+c^2*f^2) := by
+    nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,heV]
+  have hde : (a*d-b*e)^2=0 := by
+    nlinarith only [huE,sq_nonneg (a*d-b*e),sq_nonneg (a*d-c*f),sq_nonneg (b*e-c*f)]
+  have hef : (b*e-c*f)^2=0 := by
+    nlinarith only [huE,sq_nonneg (a*d-b*e),sq_nonneg (a*d-c*f),sq_nonneg (b*e-c*f)]
+  have h12E : a*b*(d*e+x*y-w12-q12)=0 := by
+    nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,heV]
+  have h13E : a*c*(d*f+x*z-w13-q13)=0 := by
+    nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,heV]
+  have h23E : b*c*(e*f+y*z-w23-q23)=0 := by
+    nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,heV]
+  have h12z := (mul_eq_zero.mp h12E).resolve_left (ne_of_gt (mul_pos hap hbp))
+  have h13z := (mul_eq_zero.mp h13E).resolve_left (ne_of_gt (mul_pos hap hcp))
+  have h23z := (mul_eq_zero.mp h23E).resolve_left (ne_of_gt (mul_pos hbp hcp))
+  exact ⟨hab,hbc,by nlinarith only [hde],by nlinarith only [hef],hxy,hyz,
+    by linarith only [h12z],by linarith only [h13z],by linarith only [h23z],
+    by nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,heV]⟩
+
 section ComplexMatrices
 
 variable {n : Type*} [Fintype n] [DecidableEq n]

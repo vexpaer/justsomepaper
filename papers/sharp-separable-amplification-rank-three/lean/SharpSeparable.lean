@@ -2823,14 +2823,15 @@ theorem groupedRankTwoBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
 
 
 /-- The sharp amplification constant for every positive smaller local rank. -/
-def amplificationConstant (r : ℕ) : ℝ :=
+noncomputable def amplificationConstant (r : ℕ) : ℝ :=
   if r ≤ 2 then 1 else if r=3 then 4/3 else (r:ℝ)/2
 
 theorem testerRankPositive (X : Matrix p p' ℂ) (hX : testerNormSq X=1) : 0<X.rank := by
   by_contra! h
   have h0 : X.rank=0 := Nat.eq_zero_of_le_zero h
-  have hX0 : X=0 := Matrix.rank_eq_zero.mp h0
-  simp [testerNormSq,hX0] at hX
+  obtain ⟨U,V,a,hU,hV,ha,hXa⟩ := matrixSchmidtExistenceOfRank X 0 h0
+  have hnorm := (svdTesterNorm X U V a hU hV hXa).symm.trans hX
+  simp at hnorm
 
 set_option maxHeartbeats 4000000 in
 /-- Unified upper bound based on the first grouped tester's Schmidt rank. -/

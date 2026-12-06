@@ -78,7 +78,7 @@ jobs:
       - name: Publish verified research package
         working-directory: papers/hky2020-noslip-shallow-water-instability
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag=hky2020-noslip-shallow-water-instability-v1.0.0

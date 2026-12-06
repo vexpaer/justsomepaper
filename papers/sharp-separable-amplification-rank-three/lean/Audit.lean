@@ -158,3 +158,7 @@ import SharpSeparable
 
 #print axioms SharpSeparable.gramSpectralData
 #print axioms SharpSeparable.matrixSchmidtExistence
+
+#print axioms SharpSeparable.weightedAveragePsd
+#print axioms SharpSeparable.psdSumAnnihilate
+#print axioms SharpSeparable.saturatedPairSupport

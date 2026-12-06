@@ -956,7 +956,13 @@ theorem rankThreeDefectRigidity (B P Q T : Matrix n n ℂ)
       c^2*tracePair (B-T) (B-T)+2*(a*b*q12+a*c*q13+b*c*q23)=4/3) :
     a=b ∧ b=c ∧ tracePair B P=1/3 ∧ tracePair B Q=1/3 ∧ tracePair B T=1/3 ∧
     P+Q+T=B ∧ tracePair (B-P) P=tracePair (B-Q) Q ∧
-      tracePair (B-Q) Q=tracePair (B-T) T := by
+      tracePair (B-Q) Q=tracePair (B-T) T ∧
+      q12=Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q)+
+        Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q)-tracePair P Q ∧
+      q13=Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-T) T)+
+        Real.sqrt (tracePair B P)*Real.sqrt (tracePair B T)-tracePair P T ∧
+      q23=Real.sqrt (tracePair (B-Q) Q)*Real.sqrt (tracePair (B-T) T)+
+        Real.sqrt (tracePair B Q)*Real.sqrt (tracePair B T)-tracePair Q T := by
   have huP := psdTracePair (B-P) P hUP hP
   have huQ := psdTracePair (B-Q) Q hUQ hQ
   have huT := psdTracePair (B-T) T hUT hT
@@ -984,7 +990,7 @@ theorem rankThreeDefectRigidity (B P Q T : Matrix n n ℂ)
     rw [diagonalDefectEnergy B P hBn,diagonalDefectEnergy B Q hBn,diagonalDefectEnergy B T hBn] at he
     simpa only [Real.sq_sqrt huP,Real.sq_sqrt huQ,Real.sq_sqrt huT,
       Real.sq_sqrt hvP,Real.sq_sqrt hvQ,Real.sq_sqrt hvT] using he
-  obtain ⟨hab,hbc,hde,hef,hxy,hyz,_,_,_,hge,hTval⟩ := rankThreeEquality a b c
+  obtain ⟨hab,hbc,hde,hef,hxy,hyz,hq12,hq13,hq23,hge,hTval⟩ := rankThreeEquality a b c
     (Real.sqrt (tracePair (B-P) P)) (Real.sqrt (tracePair (B-Q) Q)) (Real.sqrt (tracePair (B-T) T))
     (Real.sqrt (tracePair B P)) (Real.sqrt (tracePair B Q)) (Real.sqrt (tracePair B T))
     q12 q13 q23 (tracePair P Q) (tracePair P T) (tracePair Q T)
@@ -1022,8 +1028,104 @@ theorem rankThreeDefectRigidity (B P Q T : Matrix n n ℂ)
     ((hP.isHermitian.add hQ.isHermitian).add hT.isHermitian) hB.isHermitian hBn
     (by rw [hAB,hAA]; norm_num)
   have hsum' : P+Q+T=B := by simpa [hAB] using hsum
-  exact ⟨hab,hbc,hv1,hv2,hv3,hsum',hu1,hu2⟩
+  exact ⟨hab,hbc,hv1,hv2,hv3,hsum',hu1,hu2,hq12,hq13,hq23⟩
 
+
+
+theorem weightedAveragePsd (s : ℝ) (hs : 0 < s) (A B : Matrix n n ℂ)
+    (hA : A.PosSemidef) (hB : B.PosSemidef) :
+    (weightedAverage s A B).PosSemidef := by
+  have h := (hA.smul (α := ℝ) (show 0 ≤ s/2 by positivity)).add
+    (hB.smul (α := ℝ) (show 0 ≤ 1/(2*s) by positivity))
+  simpa only [weightedAverage,RCLike.real_smul_eq_coe_smul (K := ℂ)] using h
+
+/-- A PSD product sum can vanish only when each product vanishes. -/
+theorem psdSumAnnihilate (A B C : Matrix n n ℂ)
+    (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef)
+    (he : A*(B+C)=0) : A*B=0 ∧ A*C=0 := by
+  have ht := congrArg Matrix.trace he
+  rw [Matrix.mul_add,Matrix.trace_add,Matrix.trace_zero] at ht
+  have h1 := psdTraceProduct A B hA hB
+  have h2 := psdTraceProduct A C hA hC
+  have h1r := (RCLike.nonneg_iff.mp h1).1
+  have h2r := (RCLike.nonneg_iff.mp h2).1
+  change 0 ≤ (Matrix.trace (A*B)).re at h1r
+  change 0 ≤ (Matrix.trace (A*C)).re at h2r
+  have hsum := congrArg Complex.re ht
+  simp only [Complex.add_re,Complex.zero_re] at hsum
+  constructor
+  · apply psdTraceZeroProduct A B hA hB
+    apply Complex.ext
+    · change (Matrix.trace (A*B)).re=0
+      linarith only [h1r,h2r,hsum]
+    · simpa using (RCLike.nonneg_iff.mp h1).2
+  · apply psdTraceZeroProduct A C hA hC
+    apply Complex.ext
+    · change (Matrix.trace (A*C)).re=0
+      linarith only [h1r,h2r,hsum]
+    · simpa using (RCLike.nonneg_iff.mp h2).2
+
+set_option maxHeartbeats 2000000 in
+/-- A saturated off-diagonal estimate annihilates the complementary
+defect and forces it orthogonal to both participating defects. -/
+theorem saturatedPairSupport (B P Q T H L : Matrix n n ℂ)
+    (hP : P.PosSemidef) (hQ : Q.PosSemidef) (hT : T.PosSemidef)
+    (hUP : (B-P).PosSemidef) (hUQ : (B-Q).PosSemidef)
+    (hB : B.PosSemidef) (hsum : P+Q+T=B)
+    (hu : tracePair (B-P) P=tracePair (B-Q) Q)
+    (hv : tracePair B P=tracePair B Q)
+    (hU : phaseTests (B-P) (B-Q) H L) (hD : phaseTests P Q H L)
+    (he : tracePair H H+tracePair L L=
+      Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q)+
+      Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q)-tracePair P Q) :
+    T*H=0 ∧ H*T=0 ∧ T*L=0 ∧ L*T=0 ∧ T*P=0 ∧ T*Q=0 := by
+  let R := weightedAverage 1 (B-P) (B-Q)
+  let S := weightedAverage 1 P Q
+  have hR : R.PosSemidef := weightedAveragePsd 1 (by norm_num) _ _ hUP hUQ
+  have hS : S.PosSemidef := weightedAveragePsd 1 (by norm_num) _ _ hP hQ
+  obtain ⟨hrp,hrm,hrlp,hrlm⟩ := hU 1 (by norm_num)
+  obtain ⟨hsp,hsm,hslp,hslm⟩ := hD 1 (by norm_num)
+  have hH : H.IsHermitian := by
+    have h := hrp.isHermitian.sub hR.isHermitian
+    simpa only [add_sub_cancel_left] using h
+  have hL : L.IsHermitian := by
+    have h := hrlp.isHermitian.sub hR.isHermitian
+    simpa only [add_sub_cancel_left] using h
+  have hu0 := psdTracePair (B-P) P hUP hP
+  have hv0 := psdTracePair B P hB hP
+  have he' : tracePair H H+tracePair L L=
+      tracePair (B-P) P+tracePair B P-tracePair P Q := by
+    rw [← hu,← hv,← pow_two,Real.sq_sqrt hu0,← pow_two,Real.sq_sqrt hv0] at he
+    exact he
+  have htr := weightedTraceExpansion B P Q 1 1 (by norm_num) (by norm_num)
+  change tracePair R S = _ at htr
+  rw [← hu,← hv] at htr
+  norm_num at htr
+  have hHle := twoCoordinateTrace R S H hrp hrm hsp hsm
+  have hLle := twoCoordinateTrace R S L hrlp hrlm hslp hslm
+  have heH : tracePair H H=tracePair R S := by linarith only [htr,he',hHle,hLle]
+  have heL : tracePair L L=tracePair R S := by linarith only [htr,he',hHle,hLle]
+  have hRS : R-S=T := by
+    ext i j
+    have hh := congrArg (fun M : Matrix n n ℂ => M i j) hsum
+    simp only [R,S,weightedAverage,Matrix.sub_apply,Matrix.add_apply,
+      Matrix.smul_apply,smul_eq_mul,Matrix.of_apply] at *
+    norm_num at *
+    linear_combination -hh
+  have hdef : (R-S).PosSemidef := by rw [hRS]; exact hT
+  obtain ⟨hTH,hHT,hTS,_⟩ := twoCoordinateSupport R S H hR.isHermitian hS hH hdef
+    hrp hrm hsp hsm heH
+  obtain ⟨hTL,hLT,_,_⟩ := twoCoordinateSupport R S L hR.isHermitian hS hL hdef
+    hrlp hrlm hslp hslm heL
+  rw [hRS] at hTH hHT hTS hTL hLT
+  have h2S : (2:ℂ) • S=P+Q := by
+    ext i j
+    simp [S,weightedAverage,Matrix.smul_apply,Matrix.add_apply,smul_eq_mul]
+    ring
+  have hTPQ : T*(P+Q)=0 := by
+    rw [← h2S,Matrix.mul_smul,hTS,smul_zero]
+  obtain ⟨hTP,hTQ⟩ := psdSumAnnihilate T P Q hT hP hQ hTPQ
+  exact ⟨hTH,hHT,hTL,hLT,hTP,hTQ⟩
 
 end ComplexMatrices
 

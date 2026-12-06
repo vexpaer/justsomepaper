@@ -1480,6 +1480,176 @@ theorem pairedRankThreeExpectation (a : Fin 3 → ℝ) (b : n → ℝ)
     rw [← Complex.ofReal_pow,mul_pow,Real.sq_sqrt (ha p.1),Real.sq_sqrt (hb p.2)]
   simpa only [hs] using h
 
+
+/-- Columns of a Gram factor indexed by one first-party basis coordinate. -/
+def gramColumn (C : Matrix (m × n) (m × n) ℂ) (i : m) : Matrix (m × n) n ℂ :=
+  fun p k => C p (i,k)
+
+theorem gramColumnBlock (C : Matrix (m × n) (m × n) ℂ) (i j : m) :
+    operatorBlock (Cᴴ*C) i j = (gramColumn C i)ᴴ * gramColumn C j := by
+  ext k l
+  rfl
+
+theorem rectangularGramTrace {p q : Type*} [Fintype p] [Fintype q]
+    (X Y : Matrix p q ℂ) :
+    tracePair (Yᴴ*X) (Xᴴ*Y) = tracePair (X*Xᴴ) (Y*Yᴴ) := by
+  unfold tracePair
+  congr 1
+  calc
+    Matrix.trace ((Yᴴ*X)*(Xᴴ*Y)) = Matrix.trace (Yᴴ*((X*Xᴴ)*Y)) := by
+      simp only [Matrix.mul_assoc]
+    _ = Matrix.trace (((X*Xᴴ)*Y)*Yᴴ) := Matrix.trace_mul_comm _ _
+    _ = _ := by rw [Matrix.mul_assoc]
+
+/-- PSD of the full operator supplies the second off-diagonal energy bound,
+without a Schur-complement invertibility assumption. -/
+theorem weightedBlockEnergy (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.PosSemidef) (i j : m) (a b : ℝ) :
+    2*a*b*offEnergy (operatorBlock J i j) ≤
+      a^2*offEnergy (operatorBlock J i i)+b^2*offEnergy (operatorBlock J j j) := by
+  obtain ⟨C,hC⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hJ.nonneg
+  change J=Cᴴ*C at hC
+  rw [hC,offEnergy_eq,offEnergy_eq,offEnergy_eq,gramColumnBlock,gramColumnBlock,gramColumnBlock]
+  simp only [Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose]
+  rw [rectangularGramTrace,rectangularGramTrace,rectangularGramTrace]
+  let X := gramColumn C i * (gramColumn C i)ᴴ
+  let Y := gramColumn C j * (gramColumn C j)ᴴ
+  have hX : X.IsHermitian := (Matrix.posSemidef_self_mul_conjTranspose _).isHermitian
+  have hY : Y.IsHermitian := (Matrix.posSemidef_self_mul_conjTranspose _).isHermitian
+  have ha : IsSelfAdjoint (a:ℂ) := by simp [IsSelfAdjoint]
+  have hb : IsSelfAdjoint (b:ℂ) := by simp [IsSelfAdjoint]
+  have h := tracePairSelfNonneg ((a:ℂ) • X-(b:ℂ) • Y)
+    ((hX.smul ha).sub (hY.smul hb))
+  simp only [tracePairSubLeft,tracePairSubRight,tracePairSmulLeft,tracePairSmulRight,
+    tracePairSymm Y X] at h
+  change 2*a*b*tracePair X Y ≤ a^2*tracePair X X+b^2*tracePair Y Y
+  nlinarith only [h]
+
+/-- Homogeneous version of the rank-two inequality, used for arbitrary rank. -/
+theorem weightedDefectEnergy (B : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ)
+    (i j : m) (hij : i ≠ j) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hB : B.PosSemidef) (hBn : tracePair B B = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (referenceOperator B-J)) :
+    2*a*b*offEnergy (operatorBlock J i j) ≤
+      a^2*(1-offEnergy (operatorBlock J i i))+b^2*(1-offEnergy (operatorBlock J j j)) := by
+  let t := Real.sqrt (a^2+b^2)
+  have ht : t^2=a^2+b^2 := Real.sq_sqrt (by positivity)
+  by_cases hz : t=0
+  · rw [hz,zero_pow (by decide)] at ht
+    have ha0 : a=0 := by nlinarith only [ht,sq_nonneg b]
+    have hb0 : b=0 := by nlinarith only [ht,sq_nonneg a]
+    simp [ha0,hb0]
+  have htp : 0 < t := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hz)
+  have hn : (a/t)^2+(b/t)^2=1 := by field_simp [hz]; nlinarith only [ht]
+  have h := rankTwoOperatorBlocks B J i j hij (a/t) (b/t)
+    (div_nonneg ha htp.le) (div_nonneg hb htp.le) hn hB hBn hJ hD
+  rw [← offEnergy_diagonal J hJ.isHermitian i,← offEnergy_diagonal J hJ.isHermitian j] at h
+  have hscaled : a^2*offEnergy (operatorBlock J i i)+b^2*offEnergy (operatorBlock J j j)+
+      2*a*b*offEnergy (operatorBlock J i j) ≤ t^2 := by
+    calc
+      _ = ((a/t)^2*offEnergy (operatorBlock J i i)+(b/t)^2*offEnergy (operatorBlock J j j)+
+          2*(a/t)*(b/t)*offEnergy (operatorBlock J i j))*t^2 := by field_simp [hz] <;> ring
+      _ ≤ 1*t^2 := mul_le_mul_of_nonneg_right h (sq_nonneg t)
+      _ = _ := one_mul _
+  nlinarith only [hscaled,ht]
+
+/-- General-rank energy estimate from the two complementary pair inequalities. -/
+theorem generalRankEnergy {r : Type*} [Fintype r] [DecidableEq r]
+    (a d : r → ℝ) (E : r → r → ℝ)
+    (hn : ∑ i, a i^2 = 1) (hr : 2 ≤ Fintype.card r)
+    (hdiag : ∀ i, E i i=d i)
+    (hfirst : ∀ i j, 2*a i*a j*E i j ≤ a i^2*d i+a j^2*d j)
+    (hsecond : ∀ i j, i ≠ j → 2*a i*a j*E i j ≤
+      a i^2*(1-d i)+a j^2*(1-d j)) :
+    (∑ i, ∑ j, a i*a j*E i j) ≤ (Fintype.card r:ℝ)/2 := by
+  classical
+  let G := ∑ i, ∑ j, a i*a j*E i j
+  let S := ∑ i, a i^2*d i
+  let R : ℝ := Fintype.card r
+  have hsum (f : r → ℝ) :
+      (∑ i, ∑ j, (f i+f j)) = 2*R*(∑ i, f i) := by
+    simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,← Finset.mul_sum,R]
+    ring
+  have hG : 2*G ≤ 2*R*S := by
+    dsimp [G,S]
+    simp only [Finset.mul_sum]
+    calc
+      _ ≤ ∑ i, ∑ j, (a i^2*d i+a j^2*d j) := by
+        apply Finset.sum_le_sum
+        intro i hi
+        apply Finset.sum_le_sum
+        intro j hj
+        simpa only [mul_assoc] using hfirst i j
+      _ = _ := hsum _
+  have hpoint (i j : r) : 2*a i*a j*E i j ≤
+      a i^2*(1-d i)+a j^2*(1-d j)+
+      (if i=j then 2*a i^2*(2*d i-1) else 0) := by
+    by_cases hij : i=j
+    · subst j
+      simp only [hdiag,ite_true]
+      ring_nf
+      exact le_rfl
+    · simpa [hij] using hsecond i j hij
+  have hG' : 2*G ≤ 2*R*(1-S)+4*S-2 := by
+    have h : 2*G ≤ ∑ i, ∑ j, (a i^2*(1-d i)+a j^2*(1-d j)+
+        (if i=j then 2*a i^2*(2*d i-1) else 0)) := by
+      dsimp [G]
+      simp only [Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro i hi
+      apply Finset.sum_le_sum
+      intro j hj
+      simpa only [mul_assoc] using hpoint i j
+    have hD : (∑ i, a i^2*(1-d i)) = 1-S := by
+      simp only [mul_sub,mul_one,Finset.sum_sub_distrib,hn,S]
+    have hE : (∑ i, 2*a i^2*(2*d i-1)) = 4*S-2 := by
+      calc
+        _ = ∑ i, (4*(a i^2*d i)-2*a i^2) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+        _ = _ := by simp only [Finset.sum_sub_distrib,← Finset.mul_sum,hn,S]; ring
+    rw [Finset.sum_add_distrib] at h
+    -- Separate the diagonal correction and sum the two pair terms.
+    simp only [Finset.sum_add_distrib,Finset.sum_ite_eq,Finset.mem_univ,ite_true] at h
+    have hbase := hsum (fun i => a i^2*(1-d i))
+    simp only [Finset.sum_add_distrib] at hbase
+    rw [hD] at hbase
+    rw [hE] at h
+    linarith only [h,hbase]
+  have hR : 2 ≤ R := by exact_mod_cast hr
+  have hRpos : 0 < R := by linarith
+  -- If S≤1/2 the first bound suffices; otherwise use the second.
+  by_cases hS : S ≤ 1/2
+  · have h := mul_nonneg hRpos.le (sub_nonneg.mpr hS)
+    dsimp [G,R] at *
+    nlinarith only [hG,h]
+  · have h := mul_nonneg (sub_nonneg.mpr hR) (sub_nonneg.mpr (le_of_lt (lt_of_not_ge hS)))
+    dsimp [G,R] at *
+    nlinarith only [hG',h]
+
+theorem filteredGeneralRank (B : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ)
+    (a : m → ℝ) (ha : ∀ i, 0 ≤ a i) (hn : ∑ i, a i^2=1)
+    (hr : 2 ≤ Fintype.card m) (hB : B.PosSemidef) (hBn : tracePair B B=1)
+    (hJ : J.PosSemidef) (hD : productPositive (referenceOperator B-J)) :
+    tracePair (firstFiltered a J) (firstFiltered a J) ≤ (Fintype.card m:ℝ)/2 := by
+  rw [filteredTraceSum a J ha hJ.isHermitian]
+  exact generalRankEnergy a (fun i => offEnergy (operatorBlock J i i))
+    (fun i j => offEnergy (operatorBlock J i j)) hn hr (fun _ => rfl)
+    (fun i j => weightedBlockEnergy J hJ i j (a i) (a j))
+    (fun i j hij => weightedDefectEnergy B J i j hij (a i) (a j) (ha i) (ha j) hB hBn hJ hD)
+
+theorem originalFilteredGeneralRank (C : Matrix n n ℂ)
+    (J : Matrix (m × n) (m × n) ℂ) (a : m → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hn : ∑ i, a i^2=1) (hr : 2 ≤ Fintype.card m)
+    (hC : tracePair (Cᴴ*C) (Cᴴ*C)=1) (hJ : J.PosSemidef)
+    (hD : productPositive (1-J)) :
+    tracePair (firstFiltered a (secondFiltered C J))
+      (firstFiltered a (secondFiltered C J)) ≤ (Fintype.card m:ℝ)/2 :=
+  filteredGeneralRank (Cᴴ*C) (secondFiltered C J) a ha hn hr
+    (Matrix.posSemidef_conjTranspose_mul_self C) hC
+    (secondFilteredPsd C J hJ) (secondFilteredDeficit C J hD)
+
 end Bipartite
 
 end SharpSeparable

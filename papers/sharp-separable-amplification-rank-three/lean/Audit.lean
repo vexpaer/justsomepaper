@@ -115,3 +115,11 @@ import SharpSeparable
 #print axioms SharpSeparable.originalFilteredRankOne
 #print axioms SharpSeparable.tensorSchmidtRankOne
 #print axioms SharpSeparable.pairedRankThreeExpectation
+
+#print axioms SharpSeparable.gramColumnBlock
+#print axioms SharpSeparable.rectangularGramTrace
+#print axioms SharpSeparable.weightedBlockEnergy
+#print axioms SharpSeparable.weightedDefectEnergy
+#print axioms SharpSeparable.generalRankEnergy
+#print axioms SharpSeparable.filteredGeneralRank
+#print axioms SharpSeparable.originalFilteredGeneralRank

@@ -669,6 +669,112 @@ theorem operatorBlock_adjoint (J : Matrix (m × n) (m × n) ℂ)
   ext k l
   exact congrFun (congrFun hJ.eq (j,k)) (i,l)
 
+
+/-- Hermitian real and imaginary parts of an arbitrary off-diagonal block. -/
+noncomputable def hermitianPart (Y : Matrix n n ℂ) : Matrix n n ℂ :=
+  (1/2 : ℂ) • (Y+Yᴴ)
+
+noncomputable def imaginaryPart (Y : Matrix n n ℂ) : Matrix n n ℂ :=
+  (-Complex.I/2) • (Y-Yᴴ)
+
+/-- All four phase inequalities follow from genuine product positivity. -/
+theorem productPositivePhaseTests (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : productPositive J) (i j : m) :
+    phaseTests (operatorBlock J i i) (operatorBlock J j j)
+      (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j)) := by
+  intro s hs
+  have hsC : (s:ℂ) ≠ 0 := by exact_mod_cast hs.ne'
+  refine ⟨?_,?_,?_,?_⟩
+  · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (1:ℂ))).smul
+        (α := ℝ) (show 0 ≤ 1/(2*s) by positivity)
+    rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
+    convert h using 1
+    ext k l
+    simp [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.star_def]
+    push_cast
+    field_simp [hsC] <;> ring
+  · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (-1:ℂ))).smul
+        (α := ℝ) (show 0 ≤ 1/(2*s) by positivity)
+    rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
+    convert h using 1
+    ext k l
+    simp [weightedAverage, hermitianPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.star_def]
+    push_cast
+    field_simp [hsC] <;> ring
+  · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (-Complex.I:ℂ))).smul
+        (α := ℝ) (show 0 ≤ 1/(2*s) by positivity)
+    rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
+    convert h using 1
+    ext k l
+    simp [weightedAverage, imaginaryPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.star_def]
+    push_cast
+    field_simp [hsC] <;> ring
+  · have h := (productPositiveCompression J hJ (Pi.single i (s:ℂ) + Pi.single j (Complex.I:ℂ))).smul
+        (α := ℝ) (show 0 ≤ 1/(2*s) by positivity)
+    rw [firstCompression_pair, ← operatorBlock_adjoint J hJ.1 i j] at h
+    convert h using 1
+    ext k l
+    simp [weightedAverage, imaginaryPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+      smul_eq_mul, RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.star_def]
+    push_cast
+    field_simp [hsC] <;> ring
+
+/-- The filtered reference operator I ⊗ B. -/
+def referenceOperator (B : Matrix n n ℂ) : Matrix (m × n) (m × n) ℂ :=
+  fun p q => if p.1 = q.1 then B p.2 q.2 else 0
+
+theorem referenceDiagonal (B : Matrix n n ℂ) (i : m) :
+    operatorBlock (referenceOperator (m := m) B) i i = B := by
+  ext k l
+  simp [operatorBlock,referenceOperator]
+
+theorem referenceOffDiagonal (B : Matrix n n ℂ) (i j : m) (hij : i ≠ j) :
+    operatorBlock (referenceOperator (m := m) B) i j = 0 := by
+  ext k l
+  simp [operatorBlock,referenceOperator,hij]
+
+theorem operatorBlock_sub (J K : Matrix (m × n) (m × n) ℂ) (i j : m) :
+    operatorBlock (J-K) i j = operatorBlock J i j - operatorBlock K i j := rfl
+
+theorem hermitianPart_neg (Y : Matrix n n ℂ) :
+    hermitianPart (-Y) = -hermitianPart Y := by
+  simp [hermitianPart,Matrix.conjTranspose_neg,smul_neg,← neg_add]
+
+theorem imaginaryPart_neg (Y : Matrix n n ℂ) :
+    imaginaryPart (-Y) = -imaginaryPart Y := by
+  simp [imaginaryPart,Matrix.conjTranspose_neg,smul_neg,neg_sub_neg_eq_sub,neg_sub]
+
+theorem phaseTests_neg (A B H L : Matrix n n ℂ)
+    (h : phaseTests A B (-H) (-L)) : phaseTests A B H L := by
+  intro s hs
+  obtain ⟨h1,h2,h3,h4⟩ := h s hs
+  exact ⟨by simpa using h2,by simpa [sub_eq_add_neg] using h1,
+    by simpa using h4,by simpa [sub_eq_add_neg] using h3⟩
+
+/-- All defect phase inequalities follow from positivity of I ⊗ B − J on
+product vectors, with no PSD assumption on the deficit operator itself. -/
+theorem deficitPhaseTests (B : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ)
+    (h : productPositive (referenceOperator B-J)) (i j : m) (hij : i ≠ j) :
+    phaseTests (B-operatorBlock J i i) (B-operatorBlock J j j)
+      (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j)) := by
+  have hh := productPositivePhaseTests _ h i j
+  rw [operatorBlock_sub,operatorBlock_sub,operatorBlock_sub,
+      referenceDiagonal,referenceDiagonal,referenceOffDiagonal B i j hij,zero_sub,
+      hermitianPart_neg,imaginaryPart_neg] at hh
+  exact phaseTests_neg _ _ _ _ hh
+
+theorem diagonalBlockPsd (J : Matrix (m × n) (m × n) ℂ)
+    (h : productPositive J) (i : m) : (operatorBlock J i i).PosSemidef := by
+  simpa only [firstCompression_single] using productPositiveCompression J h (Pi.single i 1)
+
+theorem diagonalDefectPsd (B : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ)
+    (h : productPositive (referenceOperator B-J)) (i : m) :
+    (B-operatorBlock J i i).PosSemidef := by
+  simpa only [operatorBlock_sub,referenceDiagonal] using diagonalBlockPsd _ h i
+
 end Bipartite
 
 end SharpSeparable

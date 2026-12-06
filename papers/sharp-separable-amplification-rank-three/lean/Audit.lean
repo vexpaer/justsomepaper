@@ -49,3 +49,14 @@ import SharpSeparable
 #print axioms SharpSeparable.firstCompression_single
 #print axioms SharpSeparable.firstCompression_pair
 #print axioms SharpSeparable.operatorBlock_adjoint
+
+#print axioms SharpSeparable.productPositivePhaseTests
+#print axioms SharpSeparable.referenceDiagonal
+#print axioms SharpSeparable.referenceOffDiagonal
+#print axioms SharpSeparable.operatorBlock_sub
+#print axioms SharpSeparable.hermitianPart_neg
+#print axioms SharpSeparable.imaginaryPart_neg
+#print axioms SharpSeparable.phaseTests_neg
+#print axioms SharpSeparable.deficitPhaseTests
+#print axioms SharpSeparable.diagonalBlockPsd
+#print axioms SharpSeparable.diagonalDefectPsd

@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Connected well-indumatched graphs of girth eleven
+  description: C11 is the unique connected graph of exact girth eleven in which all maximal induced matchings
+    have equal size; every such matching has size three.
+  authors:
+  - Vexpaer
+  responsible_maintainers:
+  - Vexpaer
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C70
+sources:
+- title: Well-indumatched trees and graphs of bounded girth
+  authors:
+  - S. Akbari
+  - T. Ekim
+  - A. H. Ghodrati
+  - S. Zare
+  relationship: background
+  id: https://ajc.maths.uq.edu.au/pdf/85/ajc_v85_p061.pdf#page=17
+- title: A characterization of well-indumatchable graphs having girth greater than seven
+  authors:
+  - Art S. Finbow
+  - Bert L. Hartnell
+  - Michael D. Plummer
+  relationship: formalizes
+  id: https://doi.org/10.1016/j.dam.2022.06.041
+- title: Pinned original Lean development
+  id: https://github.com/vexpaer/justsomepaper/tree/dbb0e3e67426bce26089f35be9b8a09cc0d20e49/formalizations/akbari-well-indumatched-girth11
+  relationship: adapts
+  note: User-authorized source-only snapshot of this development.
+status:
+  scope: Finite simple undirected connected graphs of exact girth eleven. Includes the converse and exact
+    cardinality three; no general higher-girth characterization or mathematical priority claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: OpenAI assistant
+    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
+      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+  spend_usd: not tracked
+review:
+  status: self-assessed
+  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
+    the proof-side declarations. No official registry verification or submission.
+alignment:
+  namespace: WellIndumatchedGirth11.SimpleGraph
+  statements:
+  - source: Akbari–Ekim–Ghodrati–Zare Conjecture 4.1, proved in the 2022 Finbow–Hartnell–Plummer classification.
+    lean: WellIndumatchedGirth11.SimpleGraph.cycle_unique
+    module: Solution
+    status: proved
+  - source: Full equivalence, including C11 itself.
+    lean: WellIndumatchedGirth11.SimpleGraph.characterization
+    module: Solution
+    status: proved
+  - source: Transport of the exact maximal induced matching cardinality on C11.
+    lean: WellIndumatchedGirth11.SimpleGraph.all_maximal_card_three
+    module: Solution
+    status: proved
+repository:
+  role: substantive-development

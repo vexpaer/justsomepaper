@@ -1,8 +1,15 @@
-# Palomar submission snapshots: O13 and E27
+# Connected well-indumatched graphs of girth eleven
 
-This source-only snapshot contains two independent Lean packages. The original Lean source included here is released under the [MIT License](LICENSE). Mathlib and other dependencies retain their own licenses. This snapshot does not change the licenses of the original papers, external archives, or third-party material.
+Finite simple undirected connected graphs of exact girth eleven. Includes the converse and exact cardinality three; no general higher-girth characterization or mathematical priority claim.
 
-- [O13 global charging speed bound](o13/): the global entanglement-depth bound for the specified finite-dimensional Hermitian charging dynamics. Its historical mathematical sources are listed in the project metadata.
-- [E27 eighth-root subadditivity](e27/): the unconditional Hermitian-matrix inequality only, not a solution of the full E27 conjecture.
+## Source and license
 
-Both Challenge and Solution targets build independently under Lean 4.36.0 with pinned Mathlib. No Palomar registration is claimed.
+Original formalization by Vexpaer with AI assistance. [Pinned original Lean development](https://github.com/vexpaer/justsomepaper/tree/dbb0e3e67426bce26089f35be9b8a09cc0d20e49/formalizations/akbari-well-indumatched-girth11). Mathematical sources and prior results are credited in `formalization.yaml`. The MIT license covers only the original Lean development as reorganized here and this snapshot’s accompanying material. Source papers, original archives, and other code or projects are not included or relicensed.
+
+## Targets
+
+- `WellIndumatchedGirth11.SimpleGraph.cycle_unique`
+- `WellIndumatchedGirth11.SimpleGraph.characterization`
+- `WellIndumatchedGirth11.SimpleGraph.all_maximal_card_three`
+
+Lean 4.36.0; no external Lean dependencies. Run `lake build` to rebuild; the holes in the independent Challenge are intentional, and its matching Solution contains the proofs. The snapshot was checked locally, not by Palomar.

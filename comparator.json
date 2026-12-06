@@ -1,0 +1,14 @@
+{
+  "theorem_names": [
+    "WellIndumatchedGirth11.SimpleGraph.cycle_unique",
+    "WellIndumatchedGirth11.SimpleGraph.characterization",
+    "WellIndumatchedGirth11.SimpleGraph.all_maximal_card_three"
+  ],
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

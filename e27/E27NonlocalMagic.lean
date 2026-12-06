@@ -1,4 +1,0 @@
-module
-
-public import E27NonlocalMagic.ComputationalBasis
-public import E27NonlocalMagic.Subadditivity

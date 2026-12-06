@@ -1046,13 +1046,15 @@ theorem referenceOne :
 
 theorem referenceAdjoint (B : Matrix n n ℂ) :
     (referenceOperator (m := m) B)ᴴ = referenceOperator Bᴴ := by
-  rw [referenceKronecker,Matrix.conjTranspose_kronecker,Matrix.conjTranspose_one,
-    ← referenceKronecker]
+  rw [referenceKronecker,referenceKronecker]
+  simpa only [Matrix.conjTranspose_one] using
+    (Matrix.conjTranspose_kronecker (1 : Matrix m m ℂ) B)
 
 theorem referenceMul (B C : Matrix n n ℂ) :
     referenceOperator (m := m) B * referenceOperator C = referenceOperator (B*C) := by
-  rw [referenceKronecker,referenceKronecker,← Matrix.mul_kronecker_mul,Matrix.mul_one,
-    ← referenceKronecker]
+  rw [referenceKronecker,referenceKronecker,referenceKronecker]
+  simpa only [Matrix.mul_one] using
+    (Matrix.mul_kronecker_mul (1 : Matrix m m ℂ) (1 : Matrix m m ℂ) B C).symm
 
 theorem referenceMulVec (C : Matrix n n ℂ) (x : m → ℂ) (y : n → ℂ) :
     referenceOperator C *ᵥ productVector x y = productVector x (C *ᵥ y) := by

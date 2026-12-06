@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "166 tracked entries rated; 2 Pending proof candidates retain projected scores only. All indexed entries represented. New ratings are provisional scope-based six-component estimates, not external proof or priority certification; no quotas.",
+  "assessment_note": "167 tracked entries rated; 1 Pending. All indexed entries represented. Provisional scope-based six-component estimates, not external priority certification; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -13,12 +13,12 @@
   },
   "counts": {
     "O": 1,
-    "E": 3,
+    "E": 4,
     "A": 15,
     "P": 103,
     "D": 35,
     "T": 9,
-    "Pending": 2
+    "Pending": 1
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -2003,30 +2003,35 @@
       "previous_preliminary_total": null
     },
     "papers/howard-taylor-goldstein": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: continuous eigenproblem, compactness, critical-layer blow-up and Bessel exclusion not covered by current Lean; finite-sum scope lacks separate novelty assessment.",
-      "review_note": "Audit continuous spectral argument, compactness, critical layer and Bessel exclusion.",
-      "scope_review_date": "2026-12-04",
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/howard-taylor-goldstein",
-        "https://doi.org/10.1017/S0022112061000317"
-      ],
-      "projected_total": 81,
-      "projected_grade": "E",
-      "projected_dimensions": {
-        "difficulty": 23,
+      "grade": "E",
+      "assessment": "provisional",
+      "preliminary_total": 80,
+      "total": 80,
+      "dimensions": {
+        "difficulty": 21,
         "originality": 20,
         "importance": 15,
         "reach": 12,
-        "history_attention": 7,
+        "history_attention": 8,
         "method_innovation": 4
       },
-      "projection_basis": "Projected value of general high-wavenumber growth decay if the continuous compactness, critical-layer and Bessel exclusion proof is closed; current Lean does not establish it.",
-      "projection_date": "2026-12-04",
-      "assessment_date": "2026-12-06"
+      "basis": "Full finite-interval stably stratified Taylor–Goldstein high-wavenumber decay, including arbitrary positive density weight, via localized rotated real powers and compact finite cover. End-to-end Lean theorem independently compiled; earlier homogeneous, weak-stratification and restricted Richardson-number results excluded from originality credit.",
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "not satisfied: total below 90; international-breakthrough status and global priority not independently established"
+      },
+      "evidence": [
+        "https://doi.org/10.1017/S0022112061000317",
+        "https://arxiv.org/abs/math-ph/0311053",
+        "https://arxiv.org/abs/physics/0510114",
+        "https://doi.org/10.1007/S12044-009-0012-5",
+        "https://github.com/vexpaer/justsomepaper/actions/runs/47646459893",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/howard-taylor-goldstein/continuum/HowardContinuum.lean",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/howard-taylor-goldstein/continuum/direct-finite-cover-proof.md"
+      ],
+      "assessment_date": "2026-12-06",
+      "assessment_scope": "Provisional six-dimension research-value assessment; full stated theorem is Lean verified, with only propext, Classical.choice and Quot.sound. Mathematical priority remains provisional; no external recognition claimed."
     },
     "papers/ikhlef-eschouf-blidia-bplus-critical": {
       "grade": "P",

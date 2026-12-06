@@ -11,12 +11,12 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 1 |
-| 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 3 |
+| 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 15 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 1 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -231,7 +231,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Real dynamics in Hida's additive Euclid](papers/additive-euclid-real/) | Affine characterization, measure-zero/density dichotomy, and sequence realizability for the terminating set in Hida's additive variant of Euclid on real positions | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/additive-euclid-real-v1.0.0) | [![Additive Euclid](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/additive-euclid-real-lean.yml?branch=main&label=Additive%20Euclid)](https://github.com/vexpaer/justsomepaper/actions/workflows/additive-euclid-real-lean.yml) | 🐈 **P** |
 | [Pomaro 60-vortex uniqueness](papers/pomaro-icosahedral-60-vortex/) | Provisional first proof of Section 5.2 completeness conjecture and Remark 5.1; Lean algebraic uniqueness core | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/pomaro-icosahedral-60-vortex-v1.0.0) | [![Pomaro 60-Vortex](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pomaro-icosahedral-60-vortex-lean.yml?branch=main&label=Pomaro%2060-Vortex)](https://github.com/vexpaer/justsomepaper/actions/workflows/pomaro-icosahedral-60-vortex-lean.yml) | 🐈 **P** |
 | [Barry–Kevrekidis collinear vortex equilibria](papers/barry-kevrekidis-collinear-vortices/) | All-N existence, uniqueness and reflection symmetry (4.5); exact all-N spectral count of the physical block Jacobian (4.6) | [v3.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v3.0.0) | [![B–K 4.5/4.6](https://img.shields.io/badge/Lean%20CI-passed-brightgreen?label=B%E2%80%93K%204.5%2F4.6)](https://github.com/vexpaer/justsomepaper/actions/runs/46933634034) | 🦦 **E** |
-| [Howard conjecture — General Taylor–Goldstein problem](papers/howard-taylor-goldstein/) | Provisional proof candidate for high-wavenumber unstable growth-rate decay under manuscript hypotheses | [v0.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/howard-taylor-goldstein-v0.1.0) | [![Howard TG](https://img.shields.io/badge/Scoped%20Lean%20CI-passed-brightgreen?label=Howard%20TG)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo338730-howard-partial-lean.yml) | 🥚 Pending |
+| [Howard conjecture — General Taylor–Goldstein problem](papers/howard-taylor-goldstein/) | Full finite-interval high-wavenumber unstable growth-rate decay via local rotated real powers and compact finite cover; priority provisional | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/howard-taylor-goldstein-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/howard-continuum-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/howard-continuum-lean.yml) | 🦦 **E** |
 
 ### Differential geometry (1)
 

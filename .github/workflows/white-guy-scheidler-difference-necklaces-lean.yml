@@ -1,0 +1,67 @@
+name: White–Guy–Scheidler difference necklaces — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/white-guy-scheidler-difference-necklaces/**'
+      - '.github/workflows/white-guy-scheidler-difference-necklaces-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/white-guy-scheidler-difference-necklaces/**'
+      - '.github/workflows/white-guy-scheidler-difference-necklaces-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/white-guy-scheidler-difference-necklaces
+        run: |
+          set -euo pipefail
+          unzip -q difference_necklaces_lean4.zip
+          cd difference_necklaces
+          lean --version
+          lake clean
+          lake build
+          printf 'import DifferenceNecklaces\n#print axioms DifferenceNecklaces.white_guy_scheidler_conjecture\n#print axioms DifferenceNecklaces.ham_at_L\n' > Audit.lean
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          out = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ["DifferenceNecklaces.white_guy_scheidler_conjecture", "DifferenceNecklaces.ham_at_L"]:
+              lines = [line for line in out.splitlines() if name in line and ("depends on axioms:" in line or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, (name, lines)
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              actual = {p.strip() for p in m.group(1).split(",") if p.strip()} if m else set()
+              assert actual <= allowed, (name, actual)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: difference-necklaces-lean-axioms
+          path: formalizations/white-guy-scheidler-difference-necklaces/difference_necklaces/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=white-guy-scheidler-difference-necklaces-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" formalizations/white-guy-scheidler-difference-necklaces/difference_necklaces_lean4.zip formalizations/white-guy-scheidler-difference-necklaces/paper/paper.pdf formalizations/white-guy-scheidler-difference-necklaces/paper/paper.tex formalizations/white-guy-scheidler-difference-necklaces/verify.py --target "$(git rev-parse HEAD)" --title "White–Guy–Scheidler Difference Necklaces — Lean v1.0.0" --notes "Independent Lean formalization; asymptotic existence prior to Löwenstein–Rautenbach–Soták (2014), Theorems 9–10. Lean priority provisional. See PRIORITY.md."

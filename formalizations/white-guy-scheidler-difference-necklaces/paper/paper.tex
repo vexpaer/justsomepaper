@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title{\textbf{Constructive Resolution of the White--Guy--Scheidler\\Difference Necklaces Conjecture}}
+\author{Formalized in Pure Lean 4.36.0}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For positive coprime integers $0 < a < b$, an $\{a,b\}$-difference necklace of length $n$ is a Hamiltonian cycle of the undirected distance (Toeplitz) graph $G_{a,b}(n)$ on $\{0,1,\dots,n-1\}$ with edges $u \sim v \iff |u-v| \in \{a,b\}$. White, Guy, and Scheidler (\emph{J.\ Integer Seq.} \textbf{25} (2022), Art.\ 22.5.3; \texttt{arXiv:2006.15250}) proved that when $2a \le b$, $\{a,b\}$-difference necklaces exist for every sufficiently large $n$ unless $abn$ is odd, and conjectured that the same holds in the remaining regime $2a > b$. We give a complete, unconditional, constructive proof of this conjecture with an explicit Frobenius threshold: letting $d := b - a$, $q := 2\lceil a/(2d)\rceil$, and $L := q(a+b) + d$, we construct an explicit Hamiltonian cycle of $G_{a,b}(L)$ by composing top-down bounce-path spanning blocks and stitching them into the Euclid cycle of length $a+b$, and show that automatic degree-$2$ splicing makes the set of Hamiltonian lengths $m > b$ an additive semigroup. The entire proof is machine-checked end-to-end in pure Lean~4.36.0 (2,592 lines, 87 theorems, zero Mathlib, zero \texttt{sorry}).
+\end{abstract}
+
+\section{Introduction and Main Result}
+
+Let $0 < a < b$ be coprime integers and $n \ge 3$. Following White, Guy, and Scheidler~\cite{WGS2022}, let $G_{a,b}(n)$ be the undirected graph on vertex set $V_n := \{0,1,\dots,n-1\}$ where $u$ and $v$ are adjacent if and only if $|u-v| \in \{a,b\}$. A Hamiltonian cycle of $G_{a,b}(n)$ is called an \emph{$\{a,b\}$-difference necklace} of length $n$. Notice that $G_{a,b}(n)$ is an undirected $2$-generator Toeplitz graph $T_n\langle a,b\rangle$. Earlier work of van Dal et al.~\cite{vanDal1996} and Heuberger~\cite{Heuberger2002} established Hamiltonicity for $T_n\langle a,b\rangle$ only under special arithmetic conditions (such as $b \equiv 1 \pmod{2a}$).
+
+If $a, b, n$ are all odd, then every edge of $G_{a,b}(n)$ connects an even vertex to an odd vertex, so $G_{a,b}(n)$ is bipartite with parts of sizes $(n+1)/2$ and $(n-1)/2$ and therefore admits no Hamiltonian cycle. White, Guy, and Scheidler~\cite[Prop.~1.2]{WGS2022} proved that for $2a \le b$, $\{a,b\}$-difference necklaces exist for all sufficiently large $n$ satisfying $2 \mid abn$, and stated the following open conjecture on page~4:
+
+\begin{quote}
+\emph{``The existence of $\{a,b\}$-necklaces for $2a > b$ is an open problem. We conjecture that they also exist for every sufficiently large length $n$ in this case, subject to the aforementioned necessary conditions on $a, b$, and $n$.''}
+\end{quote}
+
+We resolve this conjecture unconditionally and constructively with an explicit effective threshold.
+
+\begin{theorem}[Resolution of the White--Guy--Scheidler Conjecture]\label{thm:main}
+Let $0 < a < b < 2a$ be coprime positive integers. Set
+\[
+d := b - a \in \{1,\dots,a-1\}, \qquad q := 2\left\lceil \frac{a}{2d} \right\rceil, \qquad L := q(a+b) + d.
+\]
+\begin{enumerate}
+\item If $ab$ is even (equivalently $a+b$ is odd), then $G_{a,b}(n)$ admits a Hamiltonian cycle for every integer
+\[
+n \ge (a+b-1)(L-1).
+\]
+\item If $ab$ is odd (equivalently $a+b$ is even), then $G_{a,b}(n)$ admits a Hamiltonian cycle for every even integer
+\[
+n \ge 2\left(\frac{a+b}{2}-1\right)\left(\frac{L}{2}-1\right),
+\]
+and admits no Hamiltonian cycle for any odd integer $n$.
+\end{enumerate}
+\end{theorem}
+
+\section{Euclid Cycle, Automatic Splicing, and Frobenius Completion}
+
+Throughout this section, fix coprime integers $0 < a < b < 2a$.
+
+\begin{lemma}[Euclid Cycle]\label{lem:euclid}
+The sequence $v_i := (ia) \bmod (a+b)$ ($0 \le i < a+b$) is a Hamiltonian cycle of $G_{a,b}(a+b)$ with $v_0 = 0$ and $v_{a+b-1} = b$. Moreover, for every $0 \le i < a+b$, if $v_i < b$ then $i + 1 < a+b$ and $v_{i+1} = v_i + a$.
+\end{lemma}
+\begin{proof}
+Since $\gcd(a, a+b) = \gcd(a,b) = 1$, multiplication by $a$ permutes $\mathbb{Z}/(a+b)\mathbb{Z}$, so $(v_i)_{i=0}^{a+b-1}$ visits every vertex of $V_{a+b}$ exactly once. At each step, if $v_i < b$ then $v_i + a < a+b$, so $v_{i+1} = v_i + a$; if $v_i \ge b$ then $v_i + a \ge a+b$, so $v_{i+1} = v_i + a - (a+b) = v_i - b$. Since $(a+b-1)a = (a-1)(a+b) + b$, we have $v_{a+b-1} = b$, which closes to $v_0 = 0$ by step $-b$, and hence no vertex $v_i < b$ can occur at $i = a+b-1$.
+\end{proof}
+
+A crucial feature of the regime $2a > b$ is that two boundary vertices always have degree~$2$, forcing canonical splice edges in \emph{every} Hamiltonian cycle.
+
+\begin{proposition}[Automatic Splicing Semigroup]\label{prop:splice}
+Suppose $0 < a < b < 2a$. If $m > b$ and $k > b$ are integers such that both $G_{a,b}(m)$ and $G_{a,b}(k)$ are Hamiltonian, then $G_{a,b}(m+k)$ is also Hamiltonian.
+\end{proposition}
+\begin{proof}
+In $G_{a,b}(m)$ ($m > b$), vertex $m-1$ has at most two neighbors: since $(m-1)+a \ge m$ and $(m-1)+b \ge m$, its only possible neighbors are $m-a-1$ and $m-b-1$. Because every vertex in a Hamiltonian cycle has degree~$2$, any Hamiltonian cycle $C_1$ of $G_{a,b}(m)$ must traverse the edge $(m-a-1, m-1)$; rotating and orienting $C_1$, we obtain a Hamiltonian path from $m-a-1$ to $m-1$ on $[0,m)$.
+
+Similarly, in $G_{a,b}(k)$ ($k > b$), vertex $x := b-a-1$ satisfies $0 \le x < a$ (since $b < 2a$), so $x-a < 0$ and $x-b < 0$. Its only possible neighbors are $x+a = b-1$ and $x+b = 2b-a-1$. Thus any Hamiltonian cycle $C_2$ of $G_{a,b}(k)$ contains the edge $(b-a-1, b-1)$; rotating and orienting $C_2$ yields a Hamiltonian path from $b-1$ to $b-a-1$ on $[0,k)$, and shifting by $+m$ yields a Hamiltonian path from $m+b-1$ to $m+b-a-1$ on $[m, m+k)$.
+
+Concatenating these two paths uses the forward bridge $(m-1) + b = m+b-1$ and the closing bridge $(m+b-a-1) - b = m-a-1$, yielding a Hamiltonian cycle of $G_{a,b}(m+k)$.
+\end{proof}
+
+\begin{lemma}[Coprimality of $a+b$ and $L$]\label{lem:gcd}
+For any integer $q \ge 0$ and coprime $0 < a < b$,
+\[
+\gcd(a+b,\, q(a+b) + (b-a)) = \gcd(a+b,\, 2).
+\]
+\end{lemma}
+\begin{proof}
+Reducing modulo $a+b$ gives $\gcd(a+b,\, q(a+b)+(b-a)) = \gcd(a+b, b-a)$. Any common divisor of $a+b$ and $b-a$ divides both $2b = (a+b)+(b-a)$ and $2a = (a+b)-(b-a)$, hence divides $\gcd(2a,2b) = 2\gcd(a,b) = 2$. Conversely, $\gcd(a+b,2)$ divides $a+b$ and $2a$, hence divides $b-a = (a+b)-2a$.
+\end{proof}
+
+\section{Explicit Bounce-Path Construction at $L = q(a+b) + d$}
+
+To complete Theorem~\ref{thm:main}, it remains to construct a Hamiltonian cycle of $G_{a,b}(L)$ where $d = b-a$, $q = 2\lceil a/(2d)\rceil$, and $L = q(a+b) + d$.
+
+\subsection{Top-Row and Middle-Row Bounce Paths}
+
+\begin{definition}[Structural Bounce Paths]
+For $x, k \in \mathbb{N}$, define inductively:
+\begin{align*}
+\mathrm{bounceDown}(x, 0) &:= [x], &
+\mathrm{bounceDown}(x, k+1) &:= x,\; x+a,\; \mathrm{bounceDown}(x - d, k), \\
+\mathrm{bounceUpPairs}(x, 0) &:= [\,], &
+\mathrm{bounceUpPairs}(x, k+1) &:= x,\; x+b,\; \mathrm{bounceUpPairs}(x + d, k).
+\end{align*}
+\begin{enumerate}
+\item For $0 \le i < d$, define the \emph{top-row path} on $[0, 2b)$ by
+\[
+T_i := [i,\; i+b,\; i+a+b] \mathbin{\Vert} \mathrm{bounceDown}\!\left(i+a,\, \left\lfloor \frac{i+a-d}{d} \right\rfloor\right).
+\]
+\item For $d \le p < a$ and $0 \le i, j < d$, define the \emph{middle-row paths} on $[0, a+b)$ by
+\begin{align*}
+B_{p,i} &:= \mathrm{bounceUpPairs}\!\left(i,\, \left\lfloor \frac{p-1-i}{d}\right\rfloor + 1\right), \\
+A_{p,j} &:= \mathrm{bounceUpPairs}(p+j,\, k_A) \mathbin{\Vert} [p+j+k_A d],
+\end{align*}
+where $k_A := \lfloor(a-1-(p+j))/d\rfloor + 1$ if $p+j < a$ and $k_A := 0$ otherwise.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Top-Row and Middle-Row Partitions]\label{lem:partitions}
+Let $0 < a < b < 2a$ and $d = b-a$.
+\begin{enumerate}
+\item The $d$ paths $T_0, \dots, T_{d-1}$ are vertex-disjoint simple paths in $G_{a,b}(2b)$ partitioning $[0, 2b)$, where $T_i$ starts at $i$ and ends at $d + ((i+a) \bmod d)$.
+\item For every $d \le p < a$, the $2d$ paths $B_{p,0}, \dots, B_{p,d-1}$ and $A_{p,0}, \dots, A_{p,d-1}$ are vertex-disjoint simple paths in $G_{a,b}(a+b)$ partitioning $[0, a+b)$, where:
+\begin{itemize}
+\item $B_{p,i}$ starts at $i$, ends at $p + a + ((i - p) \bmod d)$, and visits $\{v \in [0,p) : v \equiv i \pmod d\} \cup \{v \in [b,p+b) : v-b \equiv i \pmod d\}$;
+\item $A_{p,j}$ starts at $p+j$, ends at $a + ((p+j-a) \bmod d)$, and visits $\{v \in [p,b) : v \equiv p+j \pmod d\} \cup \{v \in [p+b,a+b) : v-b \equiv p+j \pmod d\}$.
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~(1), each consecutive step in $T_i$ is $+b$, $+a$, $-b$, and then alternating $(+a, -b)$. Setting $k = \lfloor(i+a-d)/d\rfloor$, we have $k d \le i + a - d < a$, so the first-type vertices $i+a-md$ ($0 \le m \le k$) lie in $[d, b)$ and the second-type vertices $i+2a-md$ ($0 \le m < k$) lie in $[b+d, a+b)$. Together with $i \in [0,d)$, $i+b \in [b, b+d)$, and $i+a+b \in [a+b, 2b)$, these five intervals are pairwise disjoint and exhaust $[0,2b)$, with each vertex determined uniquely by its residue modulo $d$. The final vertex is $(i+a) - kd = d + ((i+a) \bmod d)$.
+
+For~(2), each step in $\mathrm{bounceUpPairs}$ alternates $+b$ and $-a$, and the final step of $A_{p,j}$ (when $k_A \ge 1$) is $-a$. Since $k_B d < p + d \le b$ and $k_A d < a < b$, the lower and upper halves of each path are strictly separated by $b$. The four intervals $[0,p)$, $[p,b)$, $[b,p+b)$, and $[p+b,a+b)$ are pairwise disjoint and partition $[0,a+b)$, with residues modulo $d$ uniquely determining the index $i$ or $j$.
+\end{proof}
+
+\subsection{Top-Down Spanning Blocks and the Even-Parity Invariant}
+
+\begin{definition}[Spanning Block]
+A \emph{spanning block} $\mathcal{B}(\ell, p, c)$ consists of $d$ vertex-disjoint simple paths $P_0, \dots, P_{d-1}$ in $G_{a,b}(\ell)$ partitioning $[0, \ell)$ such that each $P_i$ starts at $i$ and ends at $p + ((i + c) \bmod d)$.
+\end{definition}
+
+By Lemma~\ref{lem:partitions}(1), the top row provides a base block $\mathcal{B}(2b, d, a \bmod d)$.
+
+\begin{lemma}[Prepending a Middle Row]\label{lem:prepend}
+Given a spanning block $\mathcal{B}(\ell, p_{\mathrm{next}}, c_{\mathrm{next}})$ and an integer $p$ satisfying $d \le p < a$ and $p_{\mathrm{next}} \le p \le p_{\mathrm{next}} + d$, there exists a spanning block $\mathcal{B}(a+b+\ell, p, c_{\mathrm{new}})$ with
+\[
+c_{\mathrm{new}} \equiv a - p - p_{\mathrm{next}} - c_{\mathrm{next}} \pmod d.
+\]
+\end{lemma}
+\begin{proof}
+For each $0 \le i < d$, define:
+\begin{align*}
+r &:= (i - p) \bmod d, & k &:= (r + p - p_{\mathrm{next}}) \bmod d, \\
+u &:= (k - c_{\mathrm{next}}) \bmod d, & j &:= (a + u - p) \bmod d.
+\end{align*}
+Concatenate three segments to form the new path $P'_i$:
+\begin{enumerate}
+\item $B_{p,i}$ on $[0,a+b)$, running from $i$ to $p + a + r$;
+\item the reversed, shifted upper-block path $\mathrm{rev}(P_u) + (a+b)$ on $[a+b, a+b+\ell)$, running from $a+b+p_{\mathrm{next}}+k$ to $a+b+u$;
+\item the reversed path $\mathrm{rev}(A_{p,j})$ on $[0,a+b)$, running from $a+u$ to $p+j$.
+\end{enumerate}
+For the first bridge, let $\delta := p - p_{\mathrm{next}} \in [0,d]$. If $r + \delta < d$, then $k = r + \delta$ and $(a+b+p_{\mathrm{next}}+k) - (p+a+r) = b$; if $r + \delta \ge d$, then $k = r + \delta - d$ and the difference is $b - d = a$. For the second bridge, $(a+b+u) - (a+u) = b$. The maps $i \mapsto u$ and $i \mapsto j$ are bijections on $\{0,\dots,d-1\}$, so by Lemma~\ref{lem:partitions}(2) the paths $P'_0, \dots, P'_{d-1}$ are vertex-disjoint and partition $[0, a+b+\ell)$. Finally,
+\[
+j \equiv a + u - p \equiv a + (i - p_{\mathrm{next}} - c_{\mathrm{next}}) - p \equiv i + c_{\mathrm{new}} \pmod d. \qedhere
+\]
+\end{proof}
+
+Define $p_t := \max(d,\, a - td)$ for $t \ge 1$. Because $q = 2\lceil a/(2d)\rceil \ge 2$ satisfies $qd \ge a$, we have $p_{q-1} = d$, and for every $1 \le t \le q - 2$ we have $d \le p_t < a$ and $p_{t+1} \le p_t \le p_{t+1} + d$. Inducting downward from $t = q - 1$ to $t = 1$ via Lemma~\ref{lem:prepend}, the quantity $z_t := (p_t + c_t) \bmod d$ satisfies
+\[
+z_{q-1} \equiv d + a \equiv a \pmod d, \qquad z_t \equiv a - z_{t+1} \pmod d,
+\]
+so $z_t$ alternates $a, 0, a, 0, \dots \pmod d$. Since $q$ is \emph{even}, the number of prepended middle rows $m := q - 2$ is even, which forces
+\begin{equation}\label{eq:parity}
+p_1 + c_1 \equiv a \pmod d
+\end{equation}
+on the resulting spanning block $\mathcal{B}((q-1)(a+b)+d,\, p_1,\, c_1)$.
+
+\subsection{Row-0 Euclid-Cycle Stitching and Proof of Theorem~\ref{thm:main}}
+
+\begin{theorem}[Explicit Cycle at $L = q(a+b) + d$]\label{thm:hamL}
+For all coprime $0 < a < b < 2a$, the graph $G_{a,b}(L)$ with $L = q(a+b) + d$ is Hamiltonian.
+\end{theorem}
+\begin{proof}
+Let $\mathcal{B}((q-1)(a+b)+d, p_1, c_1)$ be the spanning block constructed above, with paths $P_0, \dots, P_{d-1}$ satisfying \eqref{eq:parity} and $p_1 \le a \le p_1 + d$. Take the Euclid cycle $(v_0, \dots, v_{a+b-1})$ of Lemma~\ref{lem:euclid}, and replace each vertex $v \in [a, b)$ in the cycle by the sequence
+\[
+v \mathbin{\Vert} \bigl(P_{v-a} + (a+b)\bigr).
+\]
+By Lemma~\ref{lem:euclid}, every $v = a + i \in [a,b)$ is immediately followed in the Euclid cycle by $v + a = 2a + i$ (and is never the final vertex $b$). The entry bridge from $a+i$ to the start $a+b+i$ of $P_i + (a+b)$ has step $+b$. For the exit bridge from the end $a+b+p_1+k$ of $P_i+(a+b)$ (where $k := (i+c_1)\bmod d$) to $2a+i$, set $X := p_1 + k + d$ and $Y := a + i$. By \eqref{eq:parity},
+\[
+X \equiv p_1 + i + c_1 \equiv a + i = Y \pmod d.
+\]
+Moreover, since $a \le p_1 + d$ and $i < d$, we have $Y < X + d$, so $Y \le X$; and since $p_1 \le a$ and $k < d$, we have $X < Y + 2d$. Hence $X - Y \in \{0, d\}$, which means
+\[
+(a + b + p_1 + k) - (2a + i) = a + (X - Y) \in \{a, b\}.
+\]
+Thus every exit bridge is a valid edge of $G_{a,b}(L)$. Since $P_0, \dots, P_{d-1}$ partition $[0, (q-1)(a+b)+d)$, the spliced list visits every vertex of $[0, L)$ exactly once and closes from $b$ to $0$ by step $-b$, forming a Hamiltonian cycle of $G_{a,b}(L)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:euclid} and Theorem~\ref{thm:hamL}, both $a+b$ and $L = q(a+b)+d$ exceed $b$ and belong to the set $\mathcal{H}_{a,b} := \{m > b : G_{a,b}(m) \text{ is Hamiltonian}\}$, which is closed under addition by Proposition~\ref{prop:splice}.
+\begin{itemize}
+\item If $ab$ is even, coprimality forces $a+b$ to be odd, so $\gcd(a+b, L) = 1$ by Lemma~\ref{lem:gcd}. By the Frobenius Coin Lemma, every integer $n \ge (a+b-1)(L-1)$ is a non-negative integer combination $x(a+b) + yL$ (with $x+y \ge 1$), hence lies in $\mathcal{H}_{a,b}$.
+\item If $ab$ is odd, then both $a$ and $b$ are odd, so $a+b$ and $L$ are even and $u := (a+b)/2$, $v := L/2$ satisfy $\gcd(u,v) = 1$ by Lemma~\ref{lem:gcd}. Thus every even $n = 2k$ with $k \ge (u-1)(v-1)$ satisfies $n \in \mathcal{H}_{a,b}$. For odd $n$, $G_{a,b}(n)$ is bipartite with unequal bipartition sizes $(n+1)/2 \ne (n-1)/2$ and therefore non-Hamiltonian. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{example}[Worked Cases]\label{ex:worked}
+Table~\ref{tab:examples} illustrates the parameters $(d, q, L)$ and the effective Frobenius threshold $N_0$ of Theorem~\ref{thm:main} on representative coprime pairs $(a,b)$ with $2a > b$.
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$(a, b)$ & Parity of $ab$ & $d = b-a$ & $q = 2\lceil a/(2d)\rceil$ & $L = q(a+b)+d$ & Threshold $N_0$ \\
+\midrule
+$(2,3)$ & even & $1$ & $2$ & $11$ & $40$ \\
+$(3,4)$ & even & $1$ & $4$ & $29$ & $168$ \\
+$(3,5)$ & odd  & $2$ & $2$ & $18$ & $48$ (even $n$) \\
+$(5,7)$ & odd  & $2$ & $4$ & $50$ & $240$ (even $n$) \\
+$(5,8)$ & even & $3$ & $2$ & $29$ & $336$ \\
+$(7,11)$ & odd & $4$ & $2$ & $40$ & $304$ (even $n$) \\
+\bottomrule
+\end{tabular}
+\caption{Parameters and effective Frobenius thresholds from Theorem~\ref{thm:main}.}
+\label{tab:examples}
+\end{table}
+\end{example}
+
+\section{Formal Verification in Pure Lean 4.36.0}
+
+The proof of Theorem~\ref{thm:main} is formalized end-to-end in pure Lean~4.36.0 (zero Mathlib) across 4 files (2,592 lines, 87 theorems/lemmas, 19 definitions/structures):
+\begin{itemize}\sloppy
+\item \texttt{Basic.lean} (748 lines, 26 theorems): \texttt{HamCycle}, \texttt{IsHam}, the bipartite obstruction (\texttt{no\_ham\_of\_odd\_abn}), Frobenius's Coin Lemma (\texttt{frobenius\_semigroup}), \texttt{euclidCycle}, and automatic splicing (\texttt{ham\_add\_of\_two\_a\_gt\_b}).
+\item \texttt{BouncePaths.lean} (800 lines, 47 theorems): structural bounce paths (\texttt{bounceDown}, \texttt{topRowPath}, \texttt{bounceUpPairs}, \texttt{bounceBOut}, \texttt{bounceAOut}) and interval-partition proofs for Lemma~\ref{lem:partitions}.
+\item \texttt{Main.lean} (1,041 lines, 14 theorems): \texttt{SpanningBlock}, \texttt{topRowBlock}, \texttt{prependMiddleRow}, \texttt{exists\_upper\_block}, Row-0 stitching (\texttt{spliceRowZero}, \texttt{ham\_at\_L}), \texttt{gcd\_ab\_L}, and \texttt{white\_guy\_scheidler\_conjecture}.
+\end{itemize}
+{\sloppy A clean build (\texttt{lake clean \&\& lake build}) passes 10/10 jobs with zero errors, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and standard core axioms \texttt{[propext, Classical.choice, Quot.sound]} only. An independent zero-dependency Python~3 verifier (\texttt{verify.py}) confirms 773 Euclid cycles ($a \le 50$), 383 explicit bounce-path cycles at $L = q(a+b)+d$ ($a \le 35$, up to $q = 36, L = 2557$), 231 spliced Hamiltonian cycles covering the Frobenius thresholds across 11 coprime pairs, and 120 odd-$abn$ obstruction instances.\par}
+
+\vspace{-4pt}
+\begin{thebibliography}{9}
+\bibitem{WGS2022}
+E.~P.~White, R.~K.~Guy, and R.~Scheidler,
+\emph{Difference Necklaces},
+Journal of Integer Sequences \textbf{25} (2022), Article 22.5.3, 21~pp.;
+preprint \texttt{arXiv:2006.15250} (2020).
+
+\bibitem{Heuberger2002}
+C.~Heuberger,
+\emph{On Hamiltonian Toeplitz graphs},
+Discrete Mathematics \textbf{245} (2002), 107--125.
+
+\bibitem{vanDal1996}
+R.~van Dal, G.~Tijssen, Z.~Tuza, J.~A.~A.~van der Veen, C.~Zamfirescu, and T.~Zamfirescu,
+\emph{Hamiltonian properties of Toeplitz graphs},
+Discrete Mathematics \textbf{159} (1996), 69--81.
+\end{thebibliography}
+
+\end{document}

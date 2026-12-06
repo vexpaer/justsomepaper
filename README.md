@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**140 research paper directories · 31 independent formalizations · 171 indexed projects**
+**140 research paper directories · 32 independent formalizations · 172 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -267,6 +267,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [White–Guy–Scheidler difference necklaces](formalizations/white-guy-scheidler-difference-necklaces/) | Löwenstein–Rautenbach–Soták (2014), Theorems 9–10; 🟡 provisional first equivalent Lean formalization; explicit-bound priority not established | CI-triggered white-guy-scheidler-difference-necklaces-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/white-guy-scheidler-difference-necklaces-lean.yml) | 🥚 Pending |
 | [Zhang–Li uniform prime trees, Question 2](formalizations/zhang-li-uniform-prime-trees/) | Prior mathematics: Zhang–Li (2026-12-01), Theorem 8.89; Kuo–Fu (2010), 41- and 115-term obstructions; 🟡 provisional first Lean formalization of existence | CI-triggered zhang-li-uniform-prime-trees-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/zhang-li-uniform-prime-trees-lean.yml) | 🐇 **D** |
 | [MO 469031 — Isbell duality for monoids](formalizations/mo469031-isbell-duality-monoids/) | Prior mathematics: Normak (1992), Kilp–Knauer (2001), Avery–Leinster (2021), Steinberg (2024); 🟡 provisional Lean priority for scoped results | CI-triggered mo469031-isbell-duality-monoids-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo469031-isbell-duality-monoids-lean.yml) | 🐇 **D** |
 | [Czap — proper even and odd pseudograph factors](formalizations/czap-pseudograph-proper-factors/) | Lovász parity-factor theorem (1972), direct specialization; 🟡 provisional first equivalent Lean formalization | CI-triggered czap-pseudograph-proper-factors-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/czap-pseudograph-proper-factors-lean.yml) | 🐈 **P** |

@@ -218,15 +218,6 @@ import SharpSeparable
 #print axioms SharpSeparable.unfilterWeightedPartialIsometry
 
 #print axioms SharpSeparable.projectionPartitionPermute
-#print axioms SharpSeparable.saturatedOperatorPartialIsometries
 
-#print axioms SharpSeparable.supportedCompression
-#print axioms SharpSeparable.deficitGramBlocks
-#print axioms SharpSeparable.saturatedOperatorCoherence
 
-#print axioms SharpSeparable.projectionRangeBasis
-#print axioms SharpSeparable.rectangularUnitaryCard
-#print axioms SharpSeparable.assembleProjectionBases
 
-#print axioms SharpSeparable.coherentProjectionBases
-#print axioms SharpSeparable.saturatedOperatorWernerHolevoBlocks

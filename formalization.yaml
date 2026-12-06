@@ -1,41 +1,34 @@
 version: v0.4
 project:
-  name: Deterministic zombie number can decrease when attaching a leaf
-  description: For finite connected graphs, a single pendant attachment cannot increase the deterministic
-    zombie number and preserves one-zombie winnability. An explicit finite example falls from three to
-    two; no global minimality or first-disproof claim.
+  name: Howard conjecture for the classical finite-interval Taylor–Goldstein equation
+  description: For every smooth profile on a bounded rigid-lid interval and every
+    ε>0, classical nonzero unstable eigenmodes at sufficiently large horizontal wavenumber
+    k satisfy k Im c < ε. The proof uses a direct finite covering; it does not verify
+    the original manuscript's critical-layer limit argument or wider profile classes.
   authors:
-  - Vexpaer
+  - Ximing Wang
   responsible_maintainers:
-  - Vexpaer
+  - Ximing Wang
   license: MIT
 classification:
   arxiv:
-  - math.CO
+  - math.AP
+  - math.DS
   msc2020:
-  - 05C57
+  - 76E05
 sources:
-- title: A note on deterministic zombies
-  id: https://arxiv.org/abs/2008.03587v3
-  authors:
-  - Valentin Bartier
-  - Laurine Bénéteau
-  - Marthe Bonamy
-  - Hoang La
-  - Jonathan Narboni
-  relationship: background
-- title: Pinned original Lean implementation
-  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip
+- title: Pinned substantive Lean development
+  id: https://github.com/vexpaer/justsomepaper/blob/b558f56ff1266c581e8a11c3b29f4df34fd0aa9c/papers/howard-taylor-goldstein/continuum/HowardContinuum.lean
   relationship: adapts
-  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
-    a comparison wrapper.
-- title: Prior cactus counterexample, verification summary
-  id: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md
-  relationship: background
+  type: formalization
+  note: Original Git blob 81cb16aad51e8da71280c3b34d460066b68f261e. The submitted
+    repository snapshot includes approved Lean proof text, not the original archive
+    or manuscript.
 status:
-  scope: For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie
-    number and preserves one-zombie winnability. An explicit finite example falls from three to two; no
-    global minimality or first-disproof claim.
+  scope: For every smooth profile on a bounded rigid-lid interval and every ε>0, classical
+    nonzero unstable eigenmodes at sufficiently large horizontal wavenumber k satisfy
+    k Im c < ε. The proof uses a direct finite covering; it does not verify the original
+    manuscript's critical-layer limit argument or wider profile classes.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -46,28 +39,25 @@ automation:
   methods:
   - method: agent
     models: []
-    framework: OpenAI assistant
-    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
-      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+    framework: AI-assisted Lean development and OpenAI assistant packaging
+    tool_setup: Lean 4.36.0, independent Lake builds, separate Challenge and Solution
+      imports, exact target and model comparison and transitive axiom checking.
   spend_usd: not tracked
+  notes: Ximing Wang maintains and approved MIT licensing of this isolated Lean snapshot;
+    AI assistance was used.
+fidelity:
+  divergences: For every smooth profile on a bounded rigid-lid interval and every
+    ε>0, classical nonzero unstable eigenmodes at sufficiently large horizontal wavenumber
+    k satisfy k Im c < ε. The proof uses a direct finite covering; it does not verify
+    the original manuscript's critical-layer limit argument or wider profile classes.
 review:
   status: self-assessed
-  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
-    the proof-side declarations. No official registry verification or submission.
+  notes: Local statement alignment and axiom audit; no Palomar preflight, registration,
+    independent review or cited-author endorsement.
 alignment:
-  namespace: ZombiePendant
+  namespace: HowardContinuum
   statements:
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_addPendant
+  - source: Original scoped Lean declaration HowardContinuum.howard_end_to_end
+    lean: HowardContinuum.howard_end_to_end
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant
-    module: Solution
-    status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved
-    module: Solution
-    status: proved
-repository:
-  role: substantive-development

@@ -1,9 +1,10 @@
-name = "ZombiePendantComparator"
+name = "howard_continuum"
 version = "0.1.0"
 defaultTargets = ["Challenge", "Solution"]
-[[lean_lib]]
-name = "ZombiePendant"
-globs = ["ZombiePendant.+"]
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
 [[lean_lib]]
 name = "Challenge"
 [[lean_lib]]

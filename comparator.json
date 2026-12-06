@@ -2,9 +2,14 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "HowardContinuum.howard_end_to_end"
+  ],
+  "definition_names": [
+    "HowardContinuum.gap",
+    "HowardContinuum.tgJet",
+    "HowardContinuum.residual",
+    "HowardContinuum.UnstableMode",
+    "HowardContinuum.HowardStatement"
   ],
   "permitted_axioms": [
     "propext",

@@ -1,15 +1,9 @@
-# Deterministic zombie number can decrease when attaching a leaf
+# Howard conjecture for the classical finite-interval Taylor–Goldstein equation
 
-For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie number and preserves one-zombie winnability. An explicit finite example falls from three to two; no global minimality or first-disproof claim.
+For every smooth profile on a bounded rigid-lid interval and every ε>0, classical nonzero unstable eigenmodes at sufficiently large horizontal wavenumber k satisfy k Im c < ε. The proof uses a direct finite covering; it does not verify the original manuscript's critical-layer limit argument or wider profile classes.
 
-## Source and license
+[Original Lean source](https://github.com/vexpaer/justsomepaper/blob/b558f56ff1266c581e8a11c3b29f4df34fd0aa9c/papers/howard-taylor-goldstein/continuum/HowardContinuum.lean) · [Source project CI](https://github.com/vexpaer/justsomepaper/actions/runs/47647779720). This MIT snapshot contains only the authorized Lean development and packaging; any external dependencies retain their terms.
 
-Original formalization by Vexpaer with AI assistance. [Pinned original Lean development](https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip). Mathematical sources and prior results are credited in `formalization.yaml`. The MIT license covers only the original Lean development as reorganized here and this snapshot’s accompanying material. Source papers, original archives, and other code or projects are not included or relicensed.
+## Reproduction
 
-## Targets
-
-- `ZombiePendant.FinGraph.zombiesWin_addPendant`
-- `ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant`
-- `ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved`
-
-Lean 4.36.0; no external Lean dependencies. Run `lake build` to rebuild; the holes in the independent Challenge are intentional, and its matching Solution contains the proofs. The snapshot was checked locally, not by Palomar.
+Use the pinned Lean toolchain and Lake manifest and run lake build. Challenge deliberately leaves the comparison theorems open. The Solution use of axioms was independently audited locally. No Palomar preflight or registration is represented.

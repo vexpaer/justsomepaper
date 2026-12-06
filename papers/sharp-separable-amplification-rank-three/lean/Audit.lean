@@ -276,3 +276,13 @@ import SharpSeparable
 #print axioms SharpSeparable.sharpMinimumRankThreeRigidity
 #print axioms SharpSeparable.generalMinimumRankAmplification
 #print axioms SharpSeparable.lowRankIdentitySharpness
+
+#print axioms SharpSeparable.groupedOperatorPsd
+#print axioms SharpSeparable.vectorMatrixNorm
+#print axioms SharpSeparable.groupedProductExpectation
+#print axioms SharpSeparable.vectorNormSqProduct
+#print axioms SharpSeparable.productVectorDot
+#print axioms SharpSeparable.groupedProductOfProducts
+#print axioms SharpSeparable.groupedOverlapLower
+#print axioms SharpSeparable.groupedOverlapDimensionBound
+#print axioms SharpSeparable.qubitStrongMultiplicativity

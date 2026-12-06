@@ -4799,4 +4799,143 @@ theorem lowRankIdentitySharpness (r : ℕ) (hr : 0<r) (hr2 : r≤2) :
   rw [identitySeparableOverlap,amplificationConstant,if_pos hr2,mul_one,mul_one]
   exact flatIdentityAttains r hr
 
+
+section GroupedOverlapCorollary
+
+variable {p p' q q' : Type*} [Fintype p] [DecidableEq p] [Fintype p'] [DecidableEq p']
+  [Fintype q] [DecidableEq q] [Fintype q'] [DecidableEq q']
+variable [Nonempty p] [Nonempty p'] [Nonempty q] [Nonempty q']
+
+def groupedIndex : ((p × p') × (q × q')) ≃ ((p × q) × (p' × q')) where
+  toFun z := ((z.1.1,z.2.1),(z.1.2,z.2.2))
+  invFun z := ((z.1.1,z.2.1),(z.1.2,z.2.2))
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+def groupedOperator (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ) :
+    Matrix ((p × p') × (q × q')) ((p × p') × (q × q')) ℂ :=
+  (Matrix.kronecker J K).submatrix groupedIndex groupedIndex
+
+theorem groupedOperatorPsd (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) : (groupedOperator J K).PosSemidef :=
+  (hJ.kronecker hK).submatrix _
+
+theorem vectorMatrixNorm (x : p × p' → ℂ) :
+    testerNormSq (fun i j => x (i,j) : Matrix p p' ℂ)=vectorNormSq x := by
+  unfold testerNormSq vectorNormSq
+  change Complex.reLm (∑ j : p', ∑ i : p, star (x (i,j))*x (i,j)) = _
+  simp only [map_sum,Complex.reLm_coe]
+  rw [Fintype.sum_prod_type,Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  simp [Complex.mul_re,Complex.star_def,Complex.normSq_apply]
+  ring
+
+theorem groupedProductExpectation (J : Matrix (p × q) (p × q) ℂ)
+    (K : Matrix (p' × q') (p' × q') ℂ) (x : p × p' → ℂ) (y : q × q' → ℂ) :
+    productExpectation (groupedOperator J K) x y =
+      (star (groupedTester (fun i j => x (i,j)) (fun i j => y (i,j))) ⬝ᵥ
+        (Matrix.kronecker J K *ᵥ groupedTester (fun i j => x (i,j)) (fun i j => y (i,j)))).re := by
+  unfold productExpectation groupedOperator
+  have he : productVector x y =
+      groupedTester (fun i j => x (i,j)) (fun i j => y (i,j)) ∘ groupedIndex := rfl
+  rw [he,quadraticReindex]
+
+theorem vectorNormSqProduct (x : p → ℂ) (y : p' → ℂ) :
+    vectorNormSq (productVector x y)=vectorNormSq x*vectorNormSq y := by
+  unfold vectorNormSq
+  rw [Fintype.sum_prod_type,Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  exact Complex.normSq_mul _ _
+
+theorem productVectorDot (x a : p → ℂ) (y b : p' → ℂ) :
+    star (productVector x y) ⬝ᵥ productVector a b =
+      (star x ⬝ᵥ a)*(star y ⬝ᵥ b) := by
+  simp only [dotProduct,productVector,Pi.star_apply,star_mul,Fintype.sum_prod_type]
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  ring
+
+theorem groupedProductOfProducts (J : Matrix (p × q) (p × q) ℂ)
+    (K : Matrix (p' × q') (p' × q') ℂ) (hJ : J.IsHermitian) (hK : K.IsHermitian)
+    (x : p → ℂ) (x' : p' → ℂ) (y : q → ℂ) (y' : q' → ℂ) :
+    productExpectation (groupedOperator J K) (productVector x x') (productVector y y') =
+      productExpectation J x y*productExpectation K x' y' := by
+  rw [groupedProductExpectation]
+  have he : groupedTester (fun i j => productVector x x' (i,j))
+      (fun i j => productVector y y' (i,j)) =
+      productVector (productVector x y) (productVector x' y') := by
+    ext z
+    simp only [groupedTester,productVector]
+    ring
+  rw [he]
+  change (star (productVector (productVector x y) (productVector x' y')) ⬝ᵥ
+      (localEmbedding J K *ᵥ productVector (productVector x y) (productVector x' y'))).re=_
+  rw [localEmbedding_mulVec,productVectorDot]
+  unfold productExpectation
+  rw [Complex.mul_re]
+  have hz := congrArg Complex.im (hJ.star_dotProduct_mulVec_comm (productVector x y) (productVector x y))
+  simp only [Complex.star_def,Complex.conj_im] at hz
+  have hz0 : (star (productVector x y) ⬝ᵥ J *ᵥ productVector x y).im=0 := by linarith only [hz]
+  rw [hz0,zero_mul,sub_zero]
+
+theorem groupedOverlapLower (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) :
+    separableOverlap J*separableOverlap K≤separableOverlap (groupedOperator J K) := by
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest J).1
+  obtain ⟨x',y',hx',hy',he'⟩ := (separableOverlapGreatest K).1
+  apply (separableOverlapGreatest (groupedOperator J K)).2
+  refine ⟨productVector x x',productVector y y',?_,?_,?_⟩
+  · rw [vectorNormSqProduct,hx,hx',one_mul]
+  · rw [vectorNormSqProduct,hy,hy',one_mul]
+  · rw [groupedProductOfProducts J K hJ.isHermitian hK.isHermitian,he,he']
+
+/-- Upper bound when one local dimension of either positive operator is
+at most three. Rank one and two give exact strong multiplicativity. -/
+theorem groupedOverlapDimensionBound (J : Matrix (p × q) (p × q) ℂ)
+    (K : Matrix (p' × q') (p' × q') ℂ) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (d : ℕ) (hd : d≤3)
+    (hcard : min (min (Fintype.card p) (Fintype.card p'))
+      (min (Fintype.card q) (Fintype.card q')) ≤ d) :
+    separableOverlap (groupedOperator J K) ≤ amplificationConstant d*separableOverlap J*separableOverlap K := by
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest (groupedOperator J K)).1
+  let X : Matrix p p' ℂ := fun i j => x (i,j)
+  let Y : Matrix q q' ℂ := fun i j => y (i,j)
+  have hX : testerNormSq X=1 := (vectorMatrixNorm x).trans hx
+  have hY : testerNormSq Y=1 := (vectorMatrixNorm y).trans hy
+  have hXc : X.rank≤min (Fintype.card p) (Fintype.card p') :=
+    le_min (Matrix.rank_le_card_height X) (Matrix.rank_le_card_width X)
+  have hYc : Y.rank≤min (Fintype.card q) (Fintype.card q') :=
+    le_min (Matrix.rank_le_card_height Y) (Matrix.rank_le_card_width Y)
+  have hr := (min_le_min hXc hYc).trans hcard
+  have h := sharpLowRankAmplification X Y hX hY J K hJ hK
+  rw [← groupedProductExpectation J K x y] at h
+  rw [he] at h
+  have hc : amplificationConstant (min X.rank Y.rank)≤amplificationConstant d := by
+    have hrd : min X.rank Y.rank≤3 := hr.trans hd
+    interval_cases d <;> interval_cases (min X.rank Y.rank) <;>
+      norm_num [amplificationConstant] at *
+  exact h.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right hc (separableOverlapNonneg J hJ)) (separableOverlapNonneg K hK))
+
+theorem qubitStrongMultiplicativity (J : Matrix (p × q) (p × q) ℂ)
+    (K : Matrix (p' × q') (p' × q') ℂ) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hcard : min (min (Fintype.card p) (Fintype.card p'))
+      (min (Fintype.card q) (Fintype.card q'))≤2) :
+    separableOverlap (groupedOperator J K)=separableOverlap J*separableOverlap K := by
+  refine le_antisymm ?_ (groupedOverlapLower J K hJ hK)
+  simpa [amplificationConstant] using groupedOverlapDimensionBound J K hJ hK 2 (by decide) hcard
+
+end GroupedOverlapCorollary
+
 end SharpSeparable

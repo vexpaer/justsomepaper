@@ -468,6 +468,168 @@ theorem physical_flux_interior (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → �
       (root_sq _) hn (hODE z hz)
   exact ⟨hg, howard_flux_from_jets hR1 hA hg hg1 ht⟩
 
+/-- Closed-interval derivatives are needed at the endpoints. Ordinary deriv
+may depend on an arbitrary extension outside the physical interval. -/
+def physicalG1Closed (P : Profile) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  (derivWithin W (Icc 0 P.D) z -
+    ((derivWithin P.U (Icc 0 P.D) z : ℝ) : ℂ)/(2*root (gap P c z)) *
+      physicalG P c W z)/root (gap P c z)
+
+def physicalFluxClosed (P : Profile) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  (P.rho z : ℂ)*gap P c z*physicalG1Closed P c W z
+
+def physicalT (P : Profile) (z : ℝ) : ℝ :=
+  (derivWithin P.U (Icc 0 P.D) z)^2/4-P.N2 z
+
+def physicalX (P : Profile) (c : ℂ) (z : ℝ) : ℝ := P.U z-c.re
+
+theorem physicalG1Closed_eq (P : Profile) (c : ℂ) (W : ℝ → ℂ)
+    {z : ℝ} (hz : z ∈ Ioo 0 P.D) :
+    physicalG1Closed P c W z = physicalG1 P c W z := by
+  have hn : Icc (0:ℝ) P.D ∈ 𝓝 z := Icc_mem_nhds hz.1 hz.2
+  simp [physicalG1Closed, physicalG1, physicalQ1, derivWithin_of_mem_nhds hn]
+
+theorem gap_components (P : Profile) (c : ℂ) (z : ℝ) :
+    gap P c z = (⟨physicalX P c z,-c.im⟩ : ℂ) := by
+  apply Complex.ext <;> simp [gap, physicalX]
+
+theorem physicalCoefficient_im (P : Profile) (k : ℝ) (c : ℂ) {z : ℝ}
+    (hz : z ∈ Ioo 0 P.D) :
+    (physicalCoefficient P k c z).im =
+      -k^2*P.rho z*c.im+P.rho z*c.im*
+        (physicalT P z/(physicalX P c z^2+c.im^2)) := by
+  have hn : Icc (0:ℝ) P.D ∈ 𝓝 z := Icc_mem_nhds hz.1 hz.2
+  unfold physicalCoefficient physicalT
+  rw [derivWithin_of_mem_nhds hn, gap_components]
+  exact howardCoefficient_im _ _ _ _ _ _ _ _
+
+/-- All regularity at rigid lids is supplied by the original C² assumptions.
+This avoids requiring the arbitrary global extension to be smooth. -/
+theorem physical_continuous (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hm : UnstableMode P k c W) :
+    ContinuousOn (physicalG P c W) (Icc 0 P.D) ∧
+    ContinuousOn (physicalG1Closed P c W) (Icc 0 P.D) ∧
+    ContinuousOn (physicalFluxClosed P c W) (Icc 0 P.D) ∧
+    ContinuousOn (physicalT P) (Icc 0 P.D) := by
+  rcases hm with ⟨hk,hc,hWs,h0,hD,hnm,hODE⟩
+  have hU := P.U_smooth.continuousOn
+  have hR := P.rho_smooth.continuousOn
+  have hU1 := P.U_smooth.continuousOn_derivWithin (uniqueDiffOn_Icc P.D_pos) (by norm_num)
+  have hW1 := hWs.continuousOn_derivWithin (uniqueDiffOn_Icc P.D_pos) (by norm_num)
+  have hA : ContinuousOn (gap P c) (Icc 0 P.D) := by
+    unfold gap
+    fun_prop
+  have hq : ContinuousOn (fun z => root (gap P c z)) (Icc 0 P.D) := by
+    exact hA.cpow_const (fun z _ => gap_slit P c hc z)
+  have hn : ∀ z ∈ Icc 0 P.D, root (gap P c z) ≠ 0 :=
+    fun z _ => root_ne_zero (gap_ne_zero P c hc z)
+  have hG : ContinuousOn (physicalG P c W) (Icc 0 P.D) :=
+    hWs.continuousOn.div hq hn
+  have hQ1 : ContinuousOn (fun z =>
+      ((derivWithin P.U (Icc 0 P.D) z : ℝ) : ℂ)/(2*root (gap P c z))) (Icc 0 P.D) := by
+    apply ContinuousOn.div
+    · fun_prop
+    · fun_prop
+    · intro z hz
+      exact mul_ne_zero (by norm_num) (hn z hz)
+  have hG1 : ContinuousOn (physicalG1Closed P c W) (Icc 0 P.D) := by
+    exact (hW1.sub (hQ1.mul hG)).div hq hn
+  have hF : ContinuousOn (physicalFluxClosed P c W) (Icc 0 P.D) := by
+    unfold physicalFluxClosed
+    fun_prop
+  have hT : ContinuousOn (physicalT P) (Icc 0 P.D) := by
+    have hN := P.N2_cont
+    unfold physicalT
+    fun_prop
+  exact ⟨hG,hG1,hF,hT⟩
+
+/-- The full integrated Howard identity for the physical unstable eigenmode.
+No transformed equation, extra smoothness, or integration identity is assumed. -/
+theorem physical_energy_identity (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hm : UnstableMode P k c W) :
+    let G := physicalG P c W
+    let G1 := physicalG1Closed P c W
+    (∫ z in (0:ℝ)..P.D, energyDensity P.rho (physicalT P) (physicalX P c)
+        (fun z => (G z).re) (fun z => (G z).im)
+        (fun z => (G1 z).re) (fun z => (G1 z).im) c.im k z) =
+      ∫ z in (0:ℝ)..P.D, potentialDensity P.rho (physicalT P) (physicalX P c)
+        (fun z => (G z).re) (fun z => (G z).im) c.im z := by
+  let G := physicalG P c W
+  let G1 := physicalG1Closed P c W
+  let F := physicalFluxClosed P c W
+  let F1 := fun z => physicalCoefficient P k c z * G z
+  let A := fun z => (physicalCoefficient P k c z).re
+  let T := physicalT P
+  let x := physicalX P c
+  have hc : 0 < c.im := hm.2.1
+  obtain ⟨hG0,hGD,hGn⟩ := transformed_boundary_nontrivial P k c W hm
+  obtain ⟨hG,hG1,hF,hT⟩ := physical_continuous P k c W hm
+  have hx : ContinuousOn x (Icc 0 P.D) := by
+    have hU := P.U_smooth.continuousOn
+    exact hU.sub continuousOn_const
+  have hR := P.rho_smooth.continuousOn
+  have hu : ContinuousOn (fun z => (G z).re) (Icc 0 P.D) :=
+    Complex.continuous_re.comp_continuousOn hG
+  have hv : ContinuousOn (fun z => (G z).im) (Icc 0 P.D) :=
+    Complex.continuous_im.comp_continuousOn hG
+  have hdu : ContinuousOn (fun z => (G1 z).re) (Icc 0 P.D) :=
+    Complex.continuous_re.comp_continuousOn hG1
+  have hdv : ContinuousOn (fun z => (G1 z).im) (Icc 0 P.D) :=
+    Complex.continuous_im.comp_continuousOn hG1
+  have hf : ContinuousOn (fun z => (F z).im*(G z).re-(F z).re*(G z).im) (Icc 0 P.D) := by
+    have hfR : ContinuousOn (fun z => (F z).re) (Icc 0 P.D) :=
+      Complex.continuous_re.comp_continuousOn hF
+    have hfI : ContinuousOn (fun z => (F z).im) (Icc 0 P.D) :=
+      Complex.continuous_im.comp_continuousOn hF
+    exact (hfI.mul hu).sub (hfR.mul hv)
+  have he : IntervalIntegrable (energyDensity P.rho T x
+        (fun z => (G z).re) (fun z => (G z).im)
+        (fun z => (G1 z).re) (fun z => (G1 z).im) c.im k) volume 0 P.D := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le P.D_pos.le]
+    unfold energyDensity
+    fun_prop
+  have hpot : ContinuousOn (fun z => T z/(x z^2+c.im^2)) (Icc 0 P.D) := by
+    apply ContinuousOn.div hT
+    · fun_prop
+    · intro z hz
+      exact ne_of_gt (by positivity : 0 < x z^2+c.im^2)
+  have hp : IntervalIntegrable (potentialDensity P.rho T x
+        (fun z => (G z).re) (fun z => (G z).im) c.im) volume 0 P.D := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le P.D_pos.le]
+    unfold potentialDensity
+    exact (hR.mul hpot).mul ((hu.pow 2).add (hv.pow 2))
+  change (∫ z in (0:ℝ)..P.D, energyDensity P.rho T x
+        (fun z => (G z).re) (fun z => (G z).im)
+        (fun z => (G1 z).re) (fun z => (G1 z).im) c.im k z) =
+      ∫ z in (0:ℝ)..P.D, potentialDensity P.rho T x
+        (fun z => (G z).re) (fun z => (G z).im) c.im z
+  apply complex_first_order_energy P.D c.im k P.rho T x A G G1 F F1
+    P.D_pos hc hG0 hGD hf
+  · intro z hz
+    rw [show G1 z = physicalG1 P c W z from physicalG1Closed_eq P c W hz]
+    exact (physical_flux_interior P k c W hm z hz).1
+  · intro z hz
+    have hf' := (physical_flux_interior P k c W hm z hz).2
+    apply hf'.congr_of_eventuallyEq
+    filter_upwards [Ioo_mem_nhds hz.1 hz.2] with y hy
+    simp [F, physicalFluxClosed, physicalFlux, physicalG1Closed_eq P c W hy]
+  · intro z hz
+    simp [F, physicalFluxClosed, G1, gap_components, x]
+  · intro z hz
+    change physicalCoefficient P k c z * G z = _
+    have hh : physicalCoefficient P k c z =
+        (⟨A z,-k^2*P.rho z*c.im+P.rho z*c.im*(T z/(x z^2+c.im^2))⟩ : ℂ) := by
+      apply Complex.ext
+      · rfl
+      · exact physicalCoefficient_im P k c hz
+    rw [hh]
+  · exact he
+  · exact hp
+
+#print axioms physical_energy_identity
+
 #print axioms physical_flux_interior
 
 #print axioms howardCoefficient_im

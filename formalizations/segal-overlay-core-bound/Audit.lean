@@ -1,0 +1,8 @@
+import OverlayCores.Main
+
+#print axioms OverlayCores.segal_question_10_3_part1_universal_sharpness
+#print axioms OverlayCores.segal_question_10_3_part2_overlay_criterion
+#print axioms OverlayCores.segal_question_10_3_part2_cartesian_bijection
+#print axioms OverlayCores.reducedCore_fullMap_injective
+#print axioms OverlayCores.maximal_reducedCore_to_cartesian
+#print axioms OverlayCores.liftReducedCoreToCollision_reducedCoreOrder

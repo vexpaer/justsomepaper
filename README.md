@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**140 research paper directories · 32 independent formalizations · 172 indexed projects**
+**140 research paper directories · 33 independent formalizations · 173 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 3 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -267,6 +267,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Segal — overlay-core bound](formalizations/segal-overlay-core-bound/) | Prior mathematics: [Segal v4 Remark 10.3](https://arxiv.org/html/2606.07668v4#S10); 🟡 provisional Lean priority, core order via edge count | CI-triggered segal-overlay-core-bound-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/segal-overlay-core-bound-lean.yml) | 🥚 Pending |
 | [White–Guy–Scheidler difference necklaces](formalizations/white-guy-scheidler-difference-necklaces/) | Löwenstein–Rautenbach–Soták (2014), Theorems 9–10; 🟡 provisional first equivalent Lean formalization; explicit-bound priority not established | CI-triggered white-guy-scheidler-difference-necklaces-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/white-guy-scheidler-difference-necklaces-lean.yml) | 🥚 Pending |
 | [Zhang–Li uniform prime trees, Question 2](formalizations/zhang-li-uniform-prime-trees/) | Prior mathematics: Zhang–Li (2026-12-01), Theorem 8.89; Kuo–Fu (2010), 41- and 115-term obstructions; 🟡 provisional first Lean formalization of existence | CI-triggered zhang-li-uniform-prime-trees-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/zhang-li-uniform-prime-trees-lean.yml) | 🐇 **D** |
 | [MO 469031 — Isbell duality for monoids](formalizations/mo469031-isbell-duality-monoids/) | Prior mathematics: Normak (1992), Kilp–Knauer (2001), Avery–Leinster (2021), Steinberg (2024); 🟡 provisional Lean priority for scoped results | CI-triggered mo469031-isbell-duality-monoids-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo469031-isbell-duality-monoids-lean.yml) | 🐇 **D** |

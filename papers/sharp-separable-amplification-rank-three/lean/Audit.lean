@@ -234,3 +234,19 @@ import SharpSeparable
 #print axioms SharpSeparable.pairedScale
 #print axioms SharpSeparable.pairedRankThreeRigidity
 #print axioms SharpSeparable.groupedRankThreeRigidity
+
+#print axioms SharpSeparable.vectorNormSqNonneg
+#print axioms SharpSeparable.vectorNormSqZero
+#print axioms SharpSeparable.vectorNormSqScale
+#print axioms SharpSeparable.productExpectationScale
+#print axioms SharpSeparable.productIdentityExpectation
+#print axioms SharpSeparable.overlapDeficitExpectation
+#print axioms SharpSeparable.overlapAtMostIffUnit
+#print axioms SharpSeparable.unitVectorCompact
+#print axioms SharpSeparable.productExpectationContinuous
+#print axioms SharpSeparable.unitProductValuesCompact
+#print axioms SharpSeparable.basisVectorNorm
+#print axioms SharpSeparable.unitProductValuesNonempty
+#print axioms SharpSeparable.separableOverlapGreatest
+#print axioms SharpSeparable.separableOverlapNonneg
+#print axioms SharpSeparable.separableOverlapBound

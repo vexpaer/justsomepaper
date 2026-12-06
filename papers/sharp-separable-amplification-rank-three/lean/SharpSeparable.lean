@@ -4165,4 +4165,214 @@ theorem groupedRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
 
 end EndToEnd
 
+
+section MaximumOverlap
+
+variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+
+def vectorNormSq (x : m → ℂ) : ℝ := ∑ i, Complex.normSq (x i)
+
+def productExpectation (J : Matrix (m × n) (m × n) ℂ) (x : m → ℂ) (y : n → ℂ) : ℝ :=
+  (star (productVector x y) ⬝ᵥ (J *ᵥ productVector x y)).re
+
+def unitProductValues (J : Matrix (m × n) (m × n) ℂ) : Set ℝ :=
+  {t | ∃ (x : m → ℂ) (y : n → ℂ), vectorNormSq x=1 ∧ vectorNormSq y=1 ∧
+      productExpectation J x y=t}
+
+theorem vectorNormSqNonneg (x : m → ℂ) : 0≤vectorNormSq x :=
+  Finset.sum_nonneg (fun i _ => Complex.normSq_nonneg _)
+
+theorem vectorNormSqZero (x : m → ℂ) (hx : vectorNormSq x=0) : x=0 := by
+  ext i
+  have h := Finset.single_le_sum (f := fun j => Complex.normSq (x j))
+    (fun j _ => Complex.normSq_nonneg _) (Finset.mem_univ i)
+  change Complex.normSq (x i) ≤ vectorNormSq x at h
+  rw [hx] at h
+  exact Complex.normSq_eq_zero.mp (le_antisymm h (Complex.normSq_nonneg _))
+
+theorem vectorNormSqScale (t : ℝ) (x : m → ℂ) :
+    vectorNormSq (fun i => (t:ℂ)*x i)=t^2*vectorNormSq x := by
+  unfold vectorNormSq
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Complex.normSq_mul,Complex.normSq_ofReal]
+  ring
+
+theorem productExpectationScale (J : Matrix (m × n) (m × n) ℂ)
+    (x : m → ℂ) (y : n → ℂ) (s t : ℝ) :
+    productExpectation J (fun i => (s:ℂ)*x i) (fun j => (t:ℂ)*y j) =
+      s^2*t^2*productExpectation J x y := by
+  unfold productExpectation
+  have he :
+      star (productVector (fun i => (s:ℂ)*x i) (fun j => (t:ℂ)*y j)) ⬝ᵥ
+        (J *ᵥ productVector (fun i => (s:ℂ)*x i) (fun j => (t:ℂ)*y j)) =
+      ((s^2*t^2:ℝ):ℂ)*(star (productVector x y) ⬝ᵥ (J *ᵥ productVector x y)) := by
+    simp only [productVector,dotProduct,Matrix.mulVec,Pi.star_apply,star_mul,
+      Complex.star_def,Complex.conj_ofReal,Finset.mul_sum,Complex.ofReal_mul,Complex.ofReal_pow]
+    apply Finset.sum_congr rfl
+    intro i hi
+    simp only [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  rw [he,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+
+theorem productIdentityExpectation (x : m → ℂ) (y : n → ℂ) :
+    productExpectation (1 : Matrix (m × n) (m × n) ℂ) x y =
+      vectorNormSq x*vectorNormSq y := by
+  unfold productExpectation
+  rw [Matrix.one_mulVec]
+  have he : star (productVector x y) ⬝ᵥ productVector x y =
+      ((vectorNormSq x*vectorNormSq y:ℝ):ℂ) := by
+    simp only [dotProduct,productVector,Pi.star_apply,star_mul,Fintype.sum_prod_type,
+      vectorNormSq,Complex.ofReal_mul,Complex.ofReal_sum,Finset.sum_mul,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [← Complex.conj_mul_self,← Complex.conj_mul_self]
+    ring
+  rw [he,Complex.ofReal_re]
+
+theorem overlapDeficitExpectation (J : Matrix (m × n) (m × n) ℂ) (h : ℝ)
+    (x : m → ℂ) (y : n → ℂ) :
+    productExpectation (h • (1 : Matrix (m × n) (m × n) ℂ)-J) x y =
+      h*vectorNormSq x*vectorNormSq y-productExpectation J x y := by
+  unfold productExpectation
+  rw [Matrix.sub_mulVec,Matrix.smul_mulVec,Matrix.dotProduct_sub,Matrix.dotProduct_smul]
+  have hs (r : ℝ) (z : ℂ) : r • z = (r:ℂ)*z :=
+    RCLike.real_smul_eq_coe_mul (K := ℂ) r z
+  rw [Complex.sub_re,hs,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+  change h*productExpectation (1:Matrix (m × n) (m × n) ℂ) x y - _ = _
+  rw [productIdentityExpectation]
+  ring
+
+/-- For Hermitian operators the homogeneous product-positivity deficit
+is precisely the upper-bound property on unit product expectations. -/
+theorem overlapAtMostIffUnit (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.IsHermitian) (h : ℝ) :
+    overlapAtMost J h ↔ ∀ x y, vectorNormSq x=1 → vectorNormSq y=1 →
+      productExpectation J x y≤h := by
+  constructor
+  · intro hd x y hx hy
+    have hh := (RCLike.nonneg_iff.mp (hd.2 x y)).1
+    change 0≤productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y at hh
+    rw [overlapDeficitExpectation,hx,hy,mul_one,mul_one] at hh
+    linarith
+  · intro hd
+    have hh : (h • (1:Matrix (m × n) (m × n) ℂ)-J).IsHermitian := by
+      have hreal : IsSelfAdjoint (h:ℂ) := by simp [IsSelfAdjoint]
+      have hsm : h • (1:Matrix (m × n) (m × n) ℂ)=(h:ℂ) • (1:Matrix (m × n) (m × n) ℂ) := by
+        ext i j
+        exact RCLike.real_smul_eq_coe_mul (K := ℂ) h _
+      rw [hsm]
+      exact (Matrix.isHermitian_one.smul hreal).sub hJ
+    refine ⟨hh,?_⟩
+    intro x y
+    have hreal := hh.star_dotProduct_mulVec_self (productVector x y)
+    apply RCLike.nonneg_iff.mpr
+    constructor
+    · change 0≤productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y
+      rw [overlapDeficitExpectation]
+      by_cases hx : vectorNormSq x=0
+      · rw [vectorNormSqZero x hx]
+        simp [productExpectation,productVector,vectorNormSq]
+      by_cases hy : vectorNormSq y=0
+      · rw [vectorNormSqZero y hy]
+        simp [productExpectation,productVector,vectorNormSq]
+      have hx' : 0<vectorNormSq x := lt_of_le_of_ne (vectorNormSqNonneg x) (Ne.symm hx)
+      have hy' : 0<vectorNormSq y := lt_of_le_of_ne (vectorNormSqNonneg y) (Ne.symm hy)
+      let s := (Real.sqrt (vectorNormSq x))⁻¹
+      let t := (Real.sqrt (vectorNormSq y))⁻¹
+      have hs : s^2*vectorNormSq x=1 := by
+        dsimp [s]
+        rw [inv_pow,Real.sq_sqrt hx'.le,inv_mul_cancel₀ hx]
+      have ht : t^2*vectorNormSq y=1 := by
+        dsimp [t]
+        rw [inv_pow,Real.sq_sqrt hy'.le,inv_mul_cancel₀ hy]
+      have he := hd (fun i => (s:ℂ)*x i) (fun j => (t:ℂ)*y j)
+        ((vectorNormSqScale s x).trans hs) ((vectorNormSqScale t y).trans ht)
+      rw [productExpectationScale] at he
+      have hm := mul_le_mul_of_nonneg_right he (mul_nonneg hx'.le hy'.le)
+      have hc : s^2*t^2*(vectorNormSq x*vectorNormSq y)=1 := by
+        calc
+          _=(s^2*vectorNormSq x)*(t^2*vectorNormSq y) := by ring
+          _=1 := by rw [hs,ht,one_mul]
+      nlinarith only [hm,hc,show (s^2*t^2*productExpectation J x y)*(vectorNormSq x*vectorNormSq y)=productExpectation J x y by
+        calc
+          _=(s^2*t^2*(vectorNormSq x*vectorNormSq y))*productExpectation J x y := by ring
+          _=_ := by rw [hc,one_mul]]
+    · have hh' := congrArg Complex.im hreal
+      simp only [Complex.star_def,Complex.conj_im] at hh'
+      linarith
+
+theorem unitVectorCompact : IsCompact {x : m → ℂ | vectorNormSq x=1} := by
+  have hcont : Continuous (vectorNormSq : (m → ℂ) → ℝ) := by
+    unfold vectorNormSq
+    exact continuous_finset_sum _ (fun i _ => Complex.continuous_normSq.comp (continuous_apply i))
+  apply (isClosed_eq hcont continuous_const).isCompact_of_isBounded
+  apply (Metric.isBounded_closedBall (x := (0 : m → ℂ)) (r := 1)).subset
+  intro x hx
+  rw [Metric.mem_closedBall,dist_zero_right]
+  apply (pi_norm_le_iff_of_nonneg (by norm_num : (0:ℝ)≤1)).mpr
+  intro i
+  have h := Finset.single_le_sum (f := fun j => Complex.normSq (x j))
+    (fun j _ => Complex.normSq_nonneg _) (Finset.mem_univ i)
+  change Complex.normSq (x i)≤vectorNormSq x at h
+  change vectorNormSq x=1 at hx
+  rw [hx,← Complex.sq_norm] at h
+  nlinarith only [h,norm_nonneg (x i)]
+
+theorem productExpectationContinuous (J : Matrix (m × n) (m × n) ℂ) :
+    Continuous (fun xy : (m → ℂ) × (n → ℂ) => productExpectation J xy.1 xy.2) := by
+  unfold productExpectation productVector
+  simp only [dotProduct,Matrix.mulVec,Pi.star_apply]
+  fun_prop
+
+theorem unitProductValuesCompact (J : Matrix (m × n) (m × n) ℂ) :
+    IsCompact (unitProductValues J) := by
+  have h := (unitVectorCompact (m:=m)).prod (unitVectorCompact (m:=n))
+  have he : unitProductValues J =
+      (fun xy : (m → ℂ) × (n → ℂ) => productExpectation J xy.1 xy.2) ''
+        ({x : m → ℂ | vectorNormSq x=1} ×ˢ {y : n → ℂ | vectorNormSq y=1}) := by
+    ext t
+    constructor
+    · rintro ⟨x,y,hx,hy,ht⟩
+      exact ⟨(x,y),⟨hx,hy⟩,ht⟩
+    · rintro ⟨⟨x,y⟩,⟨hx,hy⟩,ht⟩
+      exact ⟨x,y,hx,hy,ht⟩
+  rw [he]
+  exact h.image (productExpectationContinuous J)
+
+theorem basisVectorNorm (i : m) : vectorNormSq (fun j => if j=i then (1:ℂ) else 0)=1 := by
+  simp [vectorNormSq,apply_ite,Complex.normSq_one,Complex.normSq_zero]
+
+theorem unitProductValuesNonempty [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ) :
+    (unitProductValues J).Nonempty := by
+  let i : m := Classical.choice inferInstance
+  let j : n := Classical.choice inferInstance
+  exact ⟨_,_,_,basisVectorNorm i,basisVectorNorm j,rfl⟩
+
+noncomputable def separableOverlap (J : Matrix (m × n) (m × n) ℂ) : ℝ :=
+  sSup (unitProductValues J)
+
+theorem separableOverlapGreatest [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ) :
+    IsGreatest (unitProductValues J) (separableOverlap J) :=
+  (unitProductValuesCompact J).isGreatest_sSup (unitProductValuesNonempty J)
+
+theorem separableOverlapNonneg [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.PosSemidef) : 0≤separableOverlap J := by
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest J).1
+  rw [← he]
+  exact (RCLike.nonneg_iff.mp (hJ.dotProduct_mulVec_nonneg (productVector x y))).1
+
+theorem separableOverlapBound [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.IsHermitian) : overlapAtMost J (separableOverlap J) := by
+  apply (overlapAtMostIffUnit J hJ _).mpr
+  intro x y hx hy
+  exact (separableOverlapGreatest J).2 ⟨x,y,hx,hy,rfl⟩
+
+end MaximumOverlap
+
 end SharpSeparable

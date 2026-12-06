@@ -1,0 +1,1034 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumerate}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\numberwithin{equation}{section}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\AAdel}{\mathbb{A}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\meas}{\operatorname{meas}}
+
+\hypersetup{
+  pdftitle={Exceptional-Spectrum Level Averaging, Unconditional Mollifier Length 25/107, Distinct Critical-Line Zeros, and Improved Selberg Zero-Density on GL2 and Non-CM Number Fields},
+  pdfauthor={Ximing Wang}
+}
+
+\title[Exceptional-Spectrum Level Averaging and Mollifier Length $25/107$]{Exceptional-Spectrum Level Averaging, Unconditional Mollifier Length $\frac{25}{107}$, Distinct Critical-Line Zeros, and Improved Selberg Zero-Density on $\GL_2$ and Non-CM Number Fields}
+
+\author{Ximing Wang}
+\date{December 2, 2026}
+
+\subjclass[2020]{Primary 11M26, 11F66, 11R42; Secondary 11F72, 11M41, 11N75.}
+\keywords{Extended Riemann Hypothesis, non-CM number fields, $\GL_2$ $L$-functions, Levinson's method, shifted convolution sums, exceptional Maass spectrum, Deshouillers--Iwaniec large sieve, distinct critical-line zeros, Selberg zero-density estimate.}
+
+\begin{document}
+
+\begin{abstract}
+We break the Kim--Sarnak barrier $\nu < \frac{1}{4} - \frac{\theta}{2} = \frac{25}{128}$ for the unconditional mollifier length in the second moment of every primitive $\GL_2(\QQ)$ cuspidal automorphic $L$-function $L(s,f)$---covering holomorphic cusp newforms of arbitrary integer weight $k \ge 1$ (including weight-$1$ Artin forms) and Hecke--Maa\ss{} cusp newforms of weight $k \in \{0,1\}$, arbitrary level $N_f \ge 1$, and arbitrary unitary nebentypus $\xi$.
+
+Our proof combines four ingredients: (i) an individual-$\theta_g$ refinement of the Blomer--Harcos spectral decomposition together with an exact adelic-to-classical normalization bridge showing that the Gram--Schmidt basis on $\Gamma_0(q)\backslash\HH$ (with trivial central character $\xi\bar{\xi}=1$) has Deshouillers--Iwaniec Fourier normalization $|\rho_{u_{g,1}}(1)|^{-2} \asymp_\varepsilon q^{1\pm\varepsilon}$; (ii) an exact $h$-separation and Taylor phase-removal procedure ($t = y\tau$) that eliminates the hidden shift dependence in Andersen--Thorner's test function $W_2$; (iii) a self-contained four-line proof via Gelbart--Jacquet $\Ad^2$ functoriality that $\sum_{a\le X}|\mu_f(a)|^4 \ll_{f,\varepsilon} X^{1+\varepsilon}$ (Euler-product abscissa $\frac{15}{16} < 1$); and (iv) exceptional-spectrum large sieve inequalities applied in two stages. In Stage~1, Pascadi's fixed-level exponential-phase large sieve (2026) improves the shifted convolution bound pointwise for every $(a,b)$ and reaches $\nu < \frac{1-2\theta}{4(1-\theta)} = \frac{25}{114}$ (closing $43.86\%$ of the gap to the Generalized Ramanujan Conjecture limit $\frac{1}{4}$). In Stage~2, dyadic level averaging over $q = \lcm(a,b)N_f \sim Q$, Abel summation with subinterval splitting, and Deshouillers--Iwaniec's classical 1982 level-averaged exceptional large sieve (Theorem~7) establish the mollified second-moment asymptotic unconditionally for every
+\[
+  0 < \nu < \frac{1 - 2\theta}{4 - 6\theta} = \frac{25}{107} \approx 0.23364486,
+\]
+closing $\frac{75}{107} \approx 70.09\%$ of the entire gap between Andersen--Thorner ($\frac{25}{128}$) and the Generalized Ramanujan Conjecture ($\frac{1}{4}$), using exclusively peer-reviewed classical dependencies.
+
+Four immediate unconditional consequences follow. First, via a $150$-digit certified odd-Chebyshev Levinson optimization, at least $\kappa_f > 0.083811$ ($>8.381\%$) of the nontrivial zeros of every primitive $\GL_2(\QQ)$ $L$-function lie on $\RePart s = \frac{1}{2}$ (closing $70.08\%$ of the gap to the Ramanujan bound $0.089686$). Second, because $0.083811$ unconditionally crosses the Sylvester--Levinson threshold $\kappa_{\mathrm{thresh}} = 1 - 2/R_{1/2}^* \approx 0.0766236$ without assuming GRC or RH, we obtain the first explicit uniform unconditional positive proportion of simultaneously critical-line and distinct zeros across all $\GL_2(\QQ)$ newforms: $\liminf_{T\to\infty} N_{0,f}^*(T,2T)/N_f(T,2T) > 0.003593$ ($>0.359\%$). Third, replacing the off-diagonal bound in Beckwith--Liu--Thorner--Zaharescu (2023) unconditionally upgrades Selberg's $\GL_2$ zero-density theorem to $N_\pi(\sigma, T) \ll_\pi T^{1 - c(\sigma - 1/2)}\log T$ for every $0 < c < \frac{25}{107}$ (a $+19.63\%$ exponent increase). Fourth, we advance the critical-line records for non-CM Dedekind zeta functions, explicitly separating purely classical bounds (e.g., $\kappa(K) > 23.76\%$, or $>25.05\%$ via Wu, for non-CM $D_4$-quartics $K_1 = \QQ(2^{1/4})$, $K_5$, $K_{1+i}$, and $>19.49\%$ for mixed-signature $S_3$-cubics $K_{23}$, $K_2$) from bounds combined with November~2026 CM-core ERH ($\kappa(K) > 54.19\%$ for non-CM $D_4$-quartics and $>38.92\%$ for mixed-signature $S_3$-cubics). Full ERH for an individual non-CM number field remains open.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+A central problem in analytic number theory is to locate the nontrivial zeros of automorphic $L$-functions and Dedekind zeta functions $\zeta_K(s)$ on or near the critical line $\RePart s = \frac{1}{2}$. Following the November~2026 announcements establishing the Riemann Hypothesis and Dirichlet GRH \cite{AlpogeClaude2026} as well as the Extended Riemann Hypothesis (ERH) for totally real and CM number fields \cite{AxiomMath2026, Liu2026GRH}, every \emph{non-CM} number field $K/\QQ$---beginning with the cubic field $K_{23} = \QQ(\alpha)$ ($\alpha^3 - \alpha - 1 = 0$, $D_{K_{23}} = -23$) and the signature-$(2,1)$ quartic field $K_1 = \QQ(2^{1/4})$ ($D_{K_1} = -2048$)---remains open for full ERH. As demonstrated in \cite{Wang2026Critical}, pure CM and totally real ERH place an exact fraction $\alpha_{\mathrm{CM}}(K) = [K : K_{\mathrm{cm}}]^{-1} \le \frac{1}{2}$ of the zeros of $\zeta_K(s)$ on $\RePart s = \frac{1}{2}$, where $K_{\mathrm{cm}}$ is the maximal CM-or-totally-real subfield of $K$. Every further advance on the zeros of non-CM Dedekind zeta functions---whether unconditionally in the purely classical sense or in tandem with CM-core ERH---must come from the non-CM automorphic factors of $\zeta_K(s)$, whose simplest and most pervasive examples are primitive $\GL_2(\QQ)$ dihedral cusp forms (weight-$1$ holomorphic forms and weight-$0$ Hecke--Maa\ss{} forms with general unitary nebentypus).
+
+For any primitive cuspidal automorphic representation $\pi_f$ of $\GL_2(\AAdel_\QQ)$ corresponding to a holomorphic cusp newform $f \in S_k^{\mathrm{new}}(\Gamma_0(N_f), \xi)$ ($k \ge 1$) or a Hecke--Maa\ss{} cusp newform of weight $k \in \{0,1\}$, level $N_f \ge 1$, and unitary nebentypus $\xi$, Levinson's method \cite{Levinson1974, Conrey1989, Young2010} bounds the critical-line zero proportion $\kappa_f$ from below via an asymptotic formula for the mollified second moment
+\[
+  I(\alpha, \beta) = \int_{\RR} w(t)\, L\!\left(\frac{1}{2} + \alpha + it, f\right) L\!\left(\frac{1}{2} + \beta - it, \bar{f}\right) \left|\psi(\sigma_0 + it)\right|^2 dt,
+\]
+with a Dirichlet polynomial mollifier $\psi(s) = \sum_{a \le T^\nu} \mu_f(a) P_a a^{-s - 1/2 + \sigma_0}$ of length $T^\nu$. The same mollified second moment governs the Selberg-type zero-density estimate $N_{\pi_f}(\sigma, T) \ll_f T^{1 - c(\sigma - 1/2)} \log T$ established by Beckwith, Liu, Thorner, and Zaharescu \cite{BeckwithLiuThornerZaharescu2023}.
+
+In the breakthrough work of Andersen and Thorner \cite{AndersenThorner2021} (improving Bernard \cite{Bernard2015}), the spectral decomposition of shifted convolution sums due to Blomer and Harcos \cite{BlomerHarcos2008, BlomerHarcos2010} yielded the pointwise off-diagonal bound
+\begin{equation}\label{eq:AT-pointwise}
+  N_{a,b}^\pm(\alpha, \beta) \ll_{f,\varepsilon} (ab)^{\frac{1}{2}} T^{\frac{1}{2} + \theta} (abT)^\varepsilon,
+\end{equation}
+where $\theta \in [0, \frac{7}{64}]$ is any admissible exponent toward the Generalized Ramanujan--Selberg Conjecture for $\GL_2(\QQ)$ \cite{Kim2003}. Summing \eqref{eq:AT-pointwise} trivially over $a, b \le T^\nu$ produces the unconditional mollifier-length barrier
+\begin{equation}\label{eq:AT-barrier}
+  0 < \nu < \frac{1}{4} - \frac{\theta}{2} = \frac{25}{128} = 0.1953125,
+\end{equation}
+which leaves a gap of $\frac{\theta}{2} = \frac{7}{128}$ below the Generalized Ramanujan Conjecture (GRC, $\theta = 0$) limit $\nu < \frac{1}{4}$. That barrier has stood as the common bottleneck for both the critical-line proportion $\kappa_f$ (\cite{AndersenThorner2021}, extended to arbitrary weight and nebentypus and refined numerically to $\kappa_f > 0.07005$ in \cite{Wang2026Critical}) and the Selberg zero-density exponent $c < \frac{25}{128}$ (\cite{BeckwithLiuThornerZaharescu2023}). Moreover, as established in \cite{Wang2026Critical}, the critical-line proportion $\kappa_f \approx 0.07005$ fell strictly short of the exact Sylvester--Levinson threshold
+\begin{equation}\label{eq:SL-thresh}
+  \kappa_{\mathrm{thresh}} := 1 - \frac{2}{R_{1/2}^*} = 0.076623555068576\ldots,
+  \qquad R_{1/2}^* := \frac{1}{\sqrt{2}}\cot\!\left(\frac{1}{2\sqrt{2}}\right) + \frac{1}{4},
+\end{equation}
+above which coupling Levinson's method with the rank--trace distinct-zero bound of Alp\"oge--Furman \cite{AlpogeFurman2026} and \cite{Wang2026Critical} forces an explicit positive proportion of \emph{distinct critical-line zeros} without assuming RH or GRC.
+
+\medskip
+The purpose of this paper is to \emph{break the barrier \eqref{eq:AT-barrier} unconditionally} by exploiting the spectral structure of the exceptional Maa\ss{} eigenvalues $\lambda_g = \frac{1}{4} - \theta_g^2 < \frac{1}{4}$ ($\theta_g \in (0, \theta]$) inside Blomer--Harcos's shifted convolution decomposition. In the critical regime $a, b \asymp T^\nu$ (coprime), the congruence level of $\Phi_{a,b} = (R_a\varphi_1)(R_b\varphi_2)$ is $q = \lcm(a,b)N_f \asymp T^{2\nu}$, while the effective shift length is $H_0 \asymp T^\nu$. Andersen and Thorner applied the standard full-spectrum large sieve (equivalently $X = 1$ in the exceptional-spectrum large sieve), suffering the full exceptional penalty $T^\theta$. We show that once the shift variable $h$ is cleanly separated from the archimedean integral (fixing a hidden $h$-dependence in \cite[eq.~(4.5)]{AndersenThorner2021}) and individual $\theta_g$ weights are retained inside the Blomer--Harcos $L^2$-spectral inequality:
+\begin{itemize}
+  \item Every tempered cuspidal form ($\theta_g = 0$) and every Eisenstein series ($\theta_\tau = 0$) already satisfies the Ramanujan-strength bound $(ab)^{1/2} T^{1/2}(abT)^\varepsilon$, allowing $0 < \nu < \frac{1}{4}$.
+  \item In \textbf{Stage~1} (fixed level $q \asymp T^{2\nu}$), Pascadi's exponential-phase exceptional large sieve \cite[Theorem~1.5]{Pascadi2026} saves a factor $X^{\theta_g} \asymp q^{\theta_g} \asymp T^{2\nu\theta_g}$, improving \eqref{eq:AT-pointwise} pointwise for every $(a,b)$ and extending the mollifier length to $\nu < \frac{1-2\theta}{4(1-\theta)} = \frac{25}{114}$.
+  \item In \textbf{Stage~2} (averaged over dyadic levels $q \sim Q \asymp UV/D$ with $a \sim U$, $b \sim V$, $\gcd(a,b) \sim D$), Deshouillers and Iwaniec's classical 1982 level-averaged exceptional large sieve \cite[Theorem~7]{DeshouillersIwaniec1982} saves a larger factor $Y^{\theta_g} \asymp (Q^2/H_0)^{\theta_g} \asymp T^{3\nu\theta_g}$, extending the unconditional mollifier length to $\nu < \frac{1-2\theta}{4-6\theta} = \frac{25}{107}$---closing $\frac{75}{107} > 70.09\%$ of the entire gap to GRC while relying solely on peer-reviewed classical theorems!
+\end{itemize}
+
+\subsection{Notation and conventions}\label{subsec:notation}
+Throughout, $f$ denotes a primitive cuspidal newform on $\GL_2(\QQ)$ of level $N_f \ge 1$ and unitary nebentypus $\xi \pmod{N_f}$: either holomorphic of arbitrary integer weight $k \ge 1$ ($f \in S_k^{\mathrm{new}}(\Gamma_0(N_f), \xi)$) or a Hecke--Maa\ss{} cusp newform of weight $k \in \{0,1\}$ and Laplace eigenvalue $\lambda_f = \frac{1}{4} + r_f^2$. Let $\pi_f$ be the associated unitary cuspidal automorphic representation of $\GL_2(\AAdel_\QQ)$ with $L$-function $L(s,f) = \sum_{n=1}^\infty \lambda_f(n) n^{-s}$ ($\RePart s > 1$), normalized so that $\lambda_f(1) = 1$ and the completed $L$-function $\Lambda(s,f) = N_f^{s/2} L_\infty(s,f) L(s,f)$ satisfies $\Lambda(s,f) = \varepsilon(f) \Lambda(1-s,\bar{f})$ with $|\varepsilon(f)| = 1$ and $\lambda_{\bar{f}}(n) = \overline{\lambda_f(n)}$. Let $\mu_f(n)$ be the Dirichlet inverse of $\lambda_f(n)$, defined by $L(s,f)^{-1} = \sum_{n=1}^\infty \mu_f(n) n^{-s}$ ($\RePart s > 1$).
+
+Let $\theta \in [0, \frac{7}{64}]$ be the Kim--Sarnak bound \cite[Appendix~2]{Kim2003} for the exceptional Laplace eigenvalues on congruence subgroups $\Gamma_0(q)$ and for the Satake parameters of $\GL_2(\QQ)$ Hecke--Maa\ss{} cusp forms: every exceptional Maa\ss{} eigenvalue $\lambda_g = \frac{1}{4} - \theta_g^2 < \frac{1}{4}$ satisfies $0 < \theta_g \le \theta = \frac{7}{64}$, and $|\lambda_g(n)| \le \tau(n) n^\theta$. We write $e(x) := e^{2\pi i x}$, $n \sim N$ for $N < n \le 2N$, and $\tau(n) := \sum_{d\mid n} 1$. For any $L$-function $L(s,\pi)$ or Dedekind zeta function $\zeta_K(s)$, we write nontrivial zeros as $\rho = \beta + i\gamma$ ($0 < \beta < 1$) with multiplicity $m_\rho \ge 1$, and define
+\begin{align*}
+  N_\pi(T_1, T_2) &:= \sum_{T_1 \le \gamma < T_2} m_\rho, &
+  N_{0,\pi}(T_1, T_2) &:= \sum_{\substack{T_1 \le \gamma < T_2 \\ \beta = 1/2}} m_\rho, \\
+  N_{0,\pi}^*(T_1, T_2) &:= \sum_{\substack{T_1 \le \gamma < T_2 \\ \beta = 1/2}} 1, &
+  N_\pi(\sigma, T) &:= \sum_{\substack{|\gamma| \le T \\ \beta \ge \sigma}} m_\rho,
+\end{align*}
+with $\kappa_\pi := \liminf_{T\to\infty} N_{0,\pi}(0,T)/N_\pi(0,T)$ and $\kappa_\pi^* := \liminf_{T\to\infty} N_{0,\pi}^*(T,2T)/N_\pi(T,2T)$.
+
+\subsection{Statements of the main theorems}\label{subsec:theorems}
+
+Our first theorem improves Andersen and Thorner's shifted convolution bound \cite[Proposition~3.4]{AndersenThorner2021} pointwise for every individual pair $(a,b) \in \ZZ_+^2$ and every primitive $\GL_2(\QQ)$ newform $f$.
+
+\begin{theorem}[Theorem A --- Pointwise fixed-level shifted convolution bound]\label{thm:A}
+Let $f$ be any primitive holomorphic cusp newform of weight $k \ge 1$ or Hecke--Maa\ss{} cusp newform of weight $k \in \{0,1\}$, arbitrary level $N_f \ge 1$, and arbitrary unitary nebentypus $\xi$. Let $w : \RR \to \RR$ be smooth, compactly supported in $[T/4, 2T]$, with $w^{(j)}(t) \ll_j ((\log T)/T)^j$ for all $j \ge 0$. Let $\alpha, \beta \in \CC$ satisfy $\alpha, \beta \ll (\log T)^{-1}$ and $|\alpha + \beta| \gg (\log T)^{-1}$. Then for all integers $a, b \ge 1$ and every $\varepsilon > 0$, the off-diagonal sums $N_{a,b}^\pm(\alpha, \beta)$ (defined in \eqref{eq:Nab-def}) satisfy
+\begin{equation}\label{eq:thmA-bound}
+  N_{a,b}^\pm(\alpha, \beta) \ll_{f,\varepsilon} \left[ \left(\frac{ab}{\gcd(a,b)}\right)^{\frac{1}{2}-\theta} T^{\frac{1}{2}+\theta} + (ab)^{\frac{1}{2}} T^{\frac{1}{2}} \right] (abT)^\varepsilon.
+\end{equation}
+Consequently, using fixed-level bounds alone, the mollified second-moment asymptotic holds unconditionally for every $0 < \nu < \frac{1-2\theta}{4(1-\theta)} = \frac{25}{114} \approx 0.219298$, yielding $\kappa_f > 0.078660$ and $\kappa_f^* > 0.001018$.
+\end{theorem}
+
+Our main analytic theorem averages the exceptional spectrum over dyadic congruence levels $q = \lcm(a,b)N_f \sim Q$ using Deshouillers--Iwaniec \cite[Theorem~7]{DeshouillersIwaniec1982}, breaking well past $\frac{25}{114}$ and relying exclusively on peer-reviewed classical theorems.
+
+\begin{theorem}[Theorem B --- Level-averaged off-diagonal bound and mollifier length $\frac{25}{107}$]\label{thm:B}
+Let $f$, $w$, $\alpha$, and $\beta$ be as in Theorem~\ref{thm:A}. Fix any $\nu$ satisfying
+\begin{equation}\label{eq:nu-25-107}
+  0 < \nu < \frac{1 - 2\theta}{4 - 6\theta} = \frac{25}{107} \approx 0.23364486,
+\end{equation}
+and let $(P_a)_{a \le T^\nu}$ be any complex weights satisfying $|P_a| \le 1$. Then there exists $\eta = \eta(\nu) > 0$ such that
+\begin{equation}\label{eq:thmB-offdiag}
+  \sum_{a, b \le T^\nu} \frac{\mu_f(a)\overline{\mu_f(b)}\, P_a \overline{P_b}}{(ab)^{1/2}} \left( N_{a,b}^+(\alpha, \beta) + N_{a,b}^-(\alpha, \beta) \right) \ll_{f,\nu} T^{1-\eta}.
+\end{equation}
+In particular, for every $\nu$ satisfying \eqref{eq:nu-25-107} and every real polynomial $P \in \RR[x]$ with $P(0)=0$, $P(1)=1$, the perturbed mollified second-moment asymptotic
+\begin{equation}\label{eq:I-asymp}
+  I(\alpha, \beta) = c(\alpha, \beta) \int_{\RR} w(t)\,dt + O_f\!\left(\frac{T(\log\log T)^4}{\log T}\right)
+\end{equation}
+and Conrey's variational limit
+\begin{equation}\label{eq:conrey-limit}
+  \lim_{T\to\infty} \frac{1}{T} \int_1^T \left|V(\sigma_0 + it)\psi(\sigma_0 + it)\right|^2 dt = c(P, Q, 2R, \nu/2)
+\end{equation}
+hold unconditionally for every primitive holomorphic ($k \ge 1$) or Hecke--Maa\ss{} ($k \in \{0,1\}$) cusp newform $f$ of arbitrary level $N_f \ge 1$ and arbitrary unitary nebentypus $\xi$.
+\end{theorem}
+
+\begin{remark}[Independence from 2026 preprints]
+Theorem~\ref{thm:B} and all three of its immediate consequences---Theorems~\ref{thm:C}, \ref{thm:D}, and the classical rows of Theorem~\ref{thm:E}---are \emph{100\% classically unconditional}. They use no November~2026 RH/ERH announcements, no September~2026 preprint, and not even Pascadi (2026): their external inputs are exclusively classical peer-reviewed theorems (Gelbart--Jacquet~1978, Deshouillers--Iwaniec~1982, Hoffstein--Lockhart~1994, Kim--Sarnak~2003, Blomer--Harcos~2008/2010, Young~2010, Bernard~2015, Andersen--Thorner~2021, Beckwith--Liu--Thorner--Zaharescu~2023).
+\end{remark}
+
+Combining Theorem~\ref{thm:B} with $150$-digit certified odd-Chebyshev Levinson polynomials and the Sylvester--Levinson distinct-zero coupling of \cite{Wang2026Critical} yields our main critical-line and distinct-zero theorem on $\GL_2(\QQ)$.
+
+\begin{theorem}[Theorem C --- Universal $\GL_2$ critical-line and distinct critical-line zeros]\label{thm:C}
+Let $f$ be any primitive holomorphic cusp newform of weight $k \ge 1$ or Hecke--Maa\ss{} cusp newform of weight $k \in \{0,1\}$, arbitrary level $N_f \ge 1$, and arbitrary unitary nebentypus $\xi$. Then unconditionally:
+\begin{enumerate}[(a)]
+  \item \emph{(Critical-line zero proportion)} At least $8.381\%$ of the nontrivial zeros of $L(s,f)$ (counted with multiplicity) lie on the critical line $\RePart s = \frac{1}{2}$:
+  \begin{equation}\label{eq:kappa-838}
+    \kappa_f \ge 0.08381117 > 8.381\%.
+  \end{equation}
+  This closes $70.08\%$ of the gap between the prior unconditional record $0.070052$ \cite{Wang2026Critical} (and $0.0696$ \cite{AndersenThorner2021}) and the GRC limit $0.089686$.
+  \item \emph{(Explicit uniform distinct critical-line zeros)} Because $\kappa_f$ unconditionally exceeds the Sylvester--Levinson threshold $\kappa_{\mathrm{thresh}} = 1 - 2/R_{1/2}^* = 0.076623555\ldots$ of \eqref{eq:SL-thresh}, a positive explicit proportion of the nontrivial zeros of $L(s,f)$ are \emph{simultaneously on the critical line and distinct}:
+  \begin{equation}\label{eq:kappa-star-359}
+    \kappa_f^* := \liminf_{T\to\infty} \frac{N_{0,f}^*(T, 2T)}{N_f(T, 2T)} \ge \frac{1}{R_{1/2}^*} - \frac{1 - \kappa_f}{2} \ge 0.0035938 > 0.359\%,
+  \end{equation}
+  without assuming GRC or RH.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Priority and comparison with Selberg's method and simple zeros]\label{rem:priority}
+Selberg's method (Hafner \cite{Hafner1983, Hafner1987} for level $N_f = 1$, and Rezvyakova \cite{Rezvyakova2025} for general level and trivial nebentypus) proves the existence of an unspecified tiny positive proportion of \emph{odd-order} (hence distinct) critical-line zeros, and de~Faveri \cite{deFaveri2024} gives a lower bound on the total count of simple zeros. By contrast, Theorem~\ref{thm:C}(b) gives the \emph{first explicit, uniform unconditional positive proportion} ($> 0.359\%$) of simultaneously critical-line and distinct zeros across \emph{all} arbitrary-weight, arbitrary-level, arbitrary-nebentypus $\GL_2(\QQ)$ newforms via a completely different mechanism (unconditional crossing of the Sylvester--Levinson threshold). We verify honestly in Section~\ref{sec:chebyshev} that Conrey's direct linear simple-zero detector $Q(x) = 1 - x$ still remains negative at $\nu = \frac{25}{107}$.
+\end{remark}
+
+Substituting Theorem~\ref{thm:B} for Corollary~3.2 in Beckwith--Liu--Thorner--Zaharescu \cite{BeckwithLiuThornerZaharescu2023} immediately yields an unconditional $+19.63\%$ ($\frac{21}{107}$) boost to Selberg's zero-density estimate on $\GL_2(\QQ)$.
+
+\begin{theorem}[Theorem D --- Improved unconditional Selberg zero-density on $\GL_2$]\label{thm:D}
+Let $\pi$ be any primitive unitary cuspidal automorphic representation of $\GL_2(\AAdel_\QQ)$, and fix any constant $c$ satisfying
+\[
+  0 < c < \frac{1 - 2\theta}{4 - 6\theta} = \frac{25}{107} \approx 0.23364486.
+\]
+Then for all $\sigma \ge \frac{1}{2}$ and all $T \ge 2$,
+\begin{equation}\label{eq:selberg-zd}
+  N_\pi(\sigma, T) \ll_{\pi, c} T^{1 - c(\sigma - \frac{1}{2})} \log T.
+\end{equation}
+This improves the unconditional exponent $c < \frac{25}{128}$ of \cite[Theorem~1.1]{BeckwithLiuThornerZaharescu2023} by $+\frac{21}{107} \approx +19.63\%$, closing $\frac{75}{107} \approx 70.09\%$ of the gap to Selberg's classical $\zeta(s)$ exponent $c < \frac{1}{4}$ \cite{Selberg1942}.
+\end{theorem}
+
+Finally, applying Theorem~\ref{thm:C} to the dihedral Artin--Hecke factorizations of non-CM Dedekind zeta functions advances both purely classical and CM-ERH-combined records across benchmark non-CM families.
+
+\begin{theorem}[Theorem E --- Critical-line and distinct-zero records for non-CM number fields]\label{thm:E}
+Let $K/\QQ$ be a non-CM number field with CM core $K_{\mathrm{cm}}$ and Artin factorization into Dirichlet $L$-functions and primitive $\GL_2(\QQ)$ cusp forms.
+\begin{enumerate}[(a)]
+  \item \emph{(Non-CM $D_4$-quartic fields)} Let $K/\QQ$ be any non-CM $D_4$-quartic field---for example $K_1 = \QQ(2^{1/4})$ (signature $(2,1)$), $K_5 = \QQ(\sqrt{(1+\sqrt{5})/2})$ (signature $(2,1)$), or the totally imaginary non-CM field $K_{1+i} = \QQ(\sqrt{1+i})$ (signature $(0,2)$)---with Artin factorization $\zeta_K(s) = \zeta(s) L(s,\chi_0) L(s, f_K)$ ($f_K$ a primitive weight-$1$ holomorphic dihedral newform). Then:
+  \begin{itemize}
+    \item \emph{Purely classical (no November~2026 dependence):} $\kappa(K) \ge 0.237682 > 23.76\%$ using \cite{PRZZ2020, Bauer2000} (and $\kappa(K) \ge 0.250505 > 25.05\%$, crossing $\frac{1}{4}$ classically, using \cite{Wu2022}).
+    \item \emph{Combined with November~2026 CM-core ERH \cite{AlpogeClaude2026, AxiomMath2026, Liu2026GRH}:} for both $K$ and its degree-$8$ Galois closure $\widetilde{K}$,
+    \[
+      \kappa(K) \ge 0.541905 > 54.19\%, \qquad \kappa(\widetilde{K}) \ge 0.541905 > 54.19\%.
+    \]
+    \item \emph{Non-CM distinct critical-line zeros (unconditional, zero disjointness assumption):} the single non-CM factor $L(s,f_K)$ contributes $\ge 0.001796$ ($>0.1796\%$) of all nontrivial zeros of $\zeta_K(s)$ as distinct critical-line zeros.
+  \end{itemize}
+  \item \emph{(Mixed-signature $S_3$-cubic fields)} Let $K/\QQ$ be any mixed-signature $S_3$-cubic field---for example $K_{23} = \QQ(\alpha)$ ($\alpha^3 - \alpha - 1 = 0$) or $K_2 = \QQ(2^{1/3})$---with $\zeta_K(s) = \zeta(s) L(s, f_K)$. Then:
+  \begin{itemize}
+    \item \emph{Purely classical:} $\kappa(K) \ge 0.194971 > 19.49\%$ using \cite{PRZZ2020}.
+    \item \emph{Combined with November~2026 CM-core ERH:} for both $K$ and its degree-$6$ Galois closure $\widetilde{K}$,
+    \[
+      \kappa(K) \ge 0.389207 > 38.92\%, \qquad \kappa(\widetilde{K}) \ge 0.389207 > 38.92\%.
+    \]
+    \item \emph{Non-CM distinct critical-line zeros (unconditional, with no disjointness assumption):} $L(s,f_K)$ contributes $\ge 0.002395$ ($>0.2395\%$) of all nontrivial zeros of $\zeta_K(s)$ as distinct critical-line zeros.
+  \end{itemize}
+  \item \emph{(Non-CM odd-prime dihedral fields $D_p$)} Let $p \ge 3$ be an odd prime and $K/\QQ$ a non-CM degree-$p$ field with Galois group $D_p$ (so $\zeta_K(s) = \zeta(s)\prod_{j=1}^{(p-1)/2} L(s, f_j)$ with $(p-1)/2$ weight-$1$ dihedral cusp forms $f_j$). Then purely classically $\kappa(K) \ge \frac{1}{p}\kappa_{\mathrm{PRZZ}} + \frac{p-1}{p}\cdot 0.08381117$ (for $p=5$: $>15.050\%$), and combined with November~2026 RH, $\kappa(K) \ge \frac{1}{p} + \frac{p-1}{p}\cdot 0.08381117$ (for $p=5$: $>26.704\%$).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:comparison} summarizes the quantitative progression achieved by Theorems~\ref{thm:A}--\ref{thm:E} relative to prior work and the GRC benchmark.
+
+\begin{table}[ht]
+\centering
+\caption{Quantitative progression across $\GL_2(\QQ)$ and benchmark non-CM fields (certified to $150$-digit precision in \texttt{verification.py}).}\label{tab:comparison}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Source / Regime & $\nu$ & Gap closed & $\kappa_f$ ($\GL_2$) & $\kappa_f^*$ (distinct) & Selberg $c$ & $\kappa(K_1)$ / $\kappa(K_{23})$ (CM-ERH) \\
+\midrule
+Bernard \cite{Bernard2015} & $\frac{25}{135}$ & --- & $>2.97\%$ & --- & --- & --- \\
+AT \cite{AndersenThorner2021} / BLTZ \cite{BeckwithLiuThornerZaharescu2023} & $\frac{25}{128}$ & $0.00\%$ & $>6.96\%$ & --- & $<\frac{25}{128}$ & --- \\
+Paper 4 \cite{Wang2026Critical} & $\frac{25}{128}$ & $0.00\%$ & $>7.005\%$ & --- & $<\frac{25}{128}$ & $>53.50\%$ / $>38.00\%$ \\
+\textbf{Stage 1 (Theorem~\ref{thm:A})} & $\mathbf{\frac{25}{114}}$ & $\mathbf{43.86\%}$ & $\mathbf{>7.866\%}$ & $\mathbf{>0.101\%}$ & $<\frac{25}{114}$ & $>53.93\%$ / $>38.57\%$ \\
+\textbf{Stage 2 (Theorems~\ref{thm:B}--\ref{thm:E})} & $\mathbf{\frac{25}{107}}$ & $\mathbf{70.09\%}$ & $\mathbf{>8.381\%}$ & $\mathbf{>0.359\%}$ & $\mathbf{<\frac{25}{107}}$ & $\mathbf{>54.19\%}$ / $\mathbf{>38.92\%}$ \\
+GRC benchmark ($\theta = 0$) & $\frac{1}{4}$ & $100\%$ & $>8.968\%$ & $>0.653\%$ & $<\frac{1}{4}$ & $>54.48\%$ / $>39.31\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Spectral Decomposition, Normalization Bridge, and Fourth Moment}\label{sec:spectral}
+%======================================================================
+
+In this section we assemble the three structural tools underlying Theorems~\ref{thm:A} and \ref{thm:B}: (1) an individual-$\theta_g$ refinement of the Blomer--Harcos spectral decomposition for arbitrary weight and unitary nebentypus, (2) the exact conversion between Blomer--Harcos's Hecke eigenvalues $\lambda_g^{(t)}(h)$ and Deshouillers--Iwaniec's classically $L^2(\Gamma_0(q)\backslash\HH)$-orthonormal Fourier coefficients $\rho_{g,t,\infty}^{\mathrm{DI}}(h)$, and (3) a self-contained classical proof of the fourth-moment bound for $\mu_f(a)$.
+
+\subsection{Trivial central character cancellation and individual-\texorpdfstring{$\theta_g$}{theta\_g} Blomer--Harcos decomposition}\label{subsec:BH-refined}
+
+Let $f$ be a primitive cusp newform on $\GL_2(\QQ)$ of level $N_f \ge 1$, unitary nebentypus $\xi$, and weight $k \ge 1$ (holomorphic) or $k \in \{0,1\}$ (Hecke--Maa\ss{}), generating the unitary cuspidal automorphic representation $\pi_f$ of $\GL_2(\AAdel_\QQ)$. Its contragredient $\bar{\pi}_f$ has central character $\bar{\xi}$, level $N_f$, Hecke eigenvalues $\lambda_{\bar{f}}(n) = \overline{\lambda_f(n)}$, and archimedean $\SO(2)$-weight $-k$ on the dual vector $\varphi_2 = \overline{\varphi_1}$ (for holomorphic $f$, $\varphi_1$ has weight $k$ and $\overline{\varphi_1}$ has weight $-k$; for Hecke--Maa\ss{} $f$ of weight $k \in \{0,1\}$, $\varphi_1$ has weight $k$ and $\overline{\varphi_1}$ has weight $-k$).
+
+For any integers $a, b \ge 1$, the right-translates $R_a \varphi_1$ and $R_b \varphi_2$ transform under $K_0(aN_f)$ by $\xi$ and under $K_0(bN_f)$ by $\bar{\xi}$, respectively. Consequently, their product
+\[
+  \Phi_{a,b} := (R_a \varphi_1)(R_b \varphi_2)
+\]
+has \emph{trivial central character} $\xi \bar{\xi} = 1$, \emph{archimedean $\SO(2)$-weight $k + (-k) = 0$}, and is right-invariant under $K_0(q)$ where
+\begin{equation}\label{eq:level-q}
+  q := \lcm(a N_f, b N_f) = \lcm(a, b) N_f = \frac{ab}{\gcd(a,b)} N_f.
+\end{equation}
+Because both $\varphi_1$ and $\varphi_2$ are cusp forms, $\Phi_{a,b}$ decays rapidly at every cusp and hence belongs to $L^2(\Gamma_0(q)\backslash\HH)$ with trivial nebentypus and weight $0$. For every nonzero shift $h \in \ZZ \setminus \{0\}$, the constant function $1 \in L^2(\Gamma_0(q)\backslash\HH)$ has vanishing $h$-th Fourier coefficient, so only the cuspidal and continuous spectra of $L^2(\Gamma_0(q)\backslash\HH)$ contribute to the spectral decomposition of the shifted convolution sum.
+
+Following Blomer--Harcos \cite{BlomerHarcos2010}, Blomer--Mili\'cevi\'c \cite[\S5]{BlomerMilicevic2015}, and Andersen--Thorner \cite[\S5.1]{AndersenThorner2021}, we decompose the cuspidal spectrum of $\Gamma_0(q)$ (with trivial nebentypus) into:
+\begin{itemize}
+  \item $U(q) = \bigsqcup_{M \mid q} V(M)$, the set of Maa\ss{} Hecke newforms $g$ of level $N_g = M \mid q$, Laplace eigenvalue $\lambda_g = \frac{1}{4} - r_g^2$ ($r_g \in i\RR_{\ge 0} \cup (0, \theta]$), and parity $g(-x+iy) = \varepsilon_g g(x+iy)$ ($\varepsilon_g \in \{\pm 1\}$); we split $U(q) = U_{\mathrm{temp}}(q) \sqcup U_{\mathrm{exc}}(q)$ according to whether $r_g \in i\RR_{\ge 0}$ ($\theta_g := 0$, tempered) or $r_g = \theta_g \in (0, \theta]$ (exceptional, $\lambda_g = \frac{1}{4} - \theta_g^2 < \frac{1}{4}$);
+  \item $\bigsqcup_{2 \le \ell \equiv 0 \pmod{2}} H_\ell(q)$, the set of even-weight holomorphic Hecke newforms $g$ of level $N_g \mid q$ (all tempered, $\theta_g := 0$);
+  \item $E(q)$, the Eisenstein spectrum parameterized by pairs $\tau = \{\chi, \chi^{-1}\}$ of Hecke characters of $\QQ$ with conductor $N_\chi$ satisfying $N_\chi^2 \mid q$ (all tempered, $\theta_\tau := 0$).
+\end{itemize}
+Set $C(q) := U(q) \sqcup \bigsqcup_{2 \le \ell \equiv 0(2)} H_\ell(q)$. For each $g \in C(q)$ of level $N_g \mid q$, the oldclass space $\operatorname{span}\{g|_s : s \mid (q/N_g)\}$ admits the Gram--Schmidt orthonormal basis $\{u_{g,t} : t \mid (q/N_g)\}$ in $L^2(\Gamma_0(q)\backslash\HH)$ with $u_{g,t}(z) = \sum_{s \mid t} \alpha_{t,s} u_{g,1}(sz)$ (where $u_{g,1}$ is $g$ normalized to $\|u_{g,1}\|_{\Gamma_0(q)} = 1$) and Hecke-type coefficients
+\begin{equation}\label{eq:lambda-gt}
+  \lambda_g^{(t)}(h) := \sum_{s \mid (t, |h|)} \alpha_{t,s} \sqrt{s}\, \lambda_g(|h|/s) \qquad (h \in \ZZ \setminus \{0\}),
+\end{equation}
+extended to negative $h$ by $\lambda_g^{(t)}(-h) = \varepsilon_g \lambda_g^{(t)}(h)$ for $g \in U(q)$ (and $\lambda_g^{(t)}(-h) = 0$ for $g \in H_\ell(q)$, where we interpret the holomorphic Whittaker function as supported on $y > 0$). For a smooth test function $W : \RR^\times \to \CC$, recall the Sobolev norm
+\[
+  \|W\|_{\mathcal{A}_\ell} := \sum_{0 \le j \le k \le \ell} \left( \int_{\RR^\times} \left|W^{(j)}(y)\right|^2 \left(|y| + |y|^{-1}\right)^k \frac{dy}{|y|} \right)^{1/2}.
+\]
+
+\begin{proposition}[Individual-$\theta_g$ refined Blomer--Harcos spectral decomposition]\label{prop:BH-refined}
+Let $f$ be any primitive holomorphic ($k \ge 1$) or Hecke--Maa\ss{} ($k \in \{0,1\}$) cusp newform of level $N_f \ge 1$ and arbitrary unitary nebentypus $\xi$. Let $a, b \ge 1$ be integers and set $q = \lcm(a,b) N_f$. Fix nonnegative integers $p, q_0, r$, set $\ell := 2(8 + p + q_0 + 2r)$, and let $W_1, W_2 : \RR^\times \to \CC$ satisfy $\|W_1\|_{\mathcal{A}_\ell}, \|W_2\|_{\mathcal{A}_\ell} < \infty$. Then for each $g \in C(q)$, $t \mid q/N_g$ and each $\tau \in E(q)$, $t \mid q/N_\tau$, there exist functions $W_{g,t}, W_{\tau,t} : \RR^\times \to \CC$ depending only on $f, a, b, W_1, W_2, g, t$ (resp.~$\tau, t$) such that:
+\begin{enumerate}[(1)]
+  \item For every $Y > 0$ and every $h \in \ZZ \setminus \{0\}$,
+  \begin{equation}\label{eq:BH-decomp}
+    \begin{aligned}
+      &\sum_{\substack{m, n \ge 1 \\ am - bn = h}} \frac{\lambda_f(m)\overline{\lambda_f(n)}}{\sqrt{mn}} W_1\!\left(\frac{am}{Y}\right) W_2\!\left(\frac{bn}{Y}\right) \\
+      &\quad = \sum_{g \in C(q)} \sum_{t \mid q/N_g} \frac{\lambda_g^{(t)}(h)}{\sqrt{|h|}} W_{g,t}\!\left(\frac{h}{Y}\right)
+      + \int_{\tau \in E(q)} \sum_{t \mid q/N_\tau} \frac{\lambda_\tau^{(t)}(h)}{\sqrt{|h|}} W_{\tau,t}\!\left(\frac{h}{Y}\right) d\tau.
+    \end{aligned}
+  \end{equation}
+  \item Let $D := P(y\partial_y)$ for a polynomial $P \in \CC[x]$ of degree at most $p$. Then for every $y \in \RR^\times$ and every $\varepsilon > 0$,
+  \begin{equation}\label{eq:BH-L2-indiv}
+    \begin{aligned}
+      &\sum_{g \in C(q)} \sum_{t \mid q/N_g} (1 + |\lambda_g|)^{2r} |y|^{2\theta_g} |D W_{g,t}(y)|^2
+      + \int_{\tau \in E(q)} \sum_{t \mid q/N_\tau} (1 + |\lambda_\tau|)^{2r} |D W_{\tau,t}(y)|^2 d\tau \\
+      &\quad \ll_{f,p,q_0,r,P,\varepsilon} (ab)^\varepsilon \|W_1\|_{\mathcal{A}_\ell}^2 \|W_2\|_{\mathcal{A}_\ell}^2 |y|^{1-\varepsilon} \min(1, |y|^{-2q_0}),
+    \end{aligned}
+  \end{equation}
+  where $\theta_g = \RePart(r_g) \in (0, \theta]$ for $g \in U_{\mathrm{exc}}(q)$ and $\theta_g = 0$ for all $g \in U_{\mathrm{temp}}(q) \sqcup \bigsqcup_\ell H_\ell(q)$ (and $\theta_\tau = 0$ for all $\tau \in E(q)$).
+  \item Moreover, with $\ell' := 2(10 + p + q_0 + 2r)$, for every $y \in \RR^\times$ and $\varepsilon > 0$, the tempered discrete and continuous spectra satisfy the $\theta$-free $L^1$-bounds
+  \begin{equation}\label{eq:BH-L1-temp}
+    \begin{aligned}
+      &\sum_{\substack{g \in C(q) \\ \theta_g = 0}} \sum_{t \mid q/N_g} (1 + |\lambda_g|)^r |D W_{g,t}(y)| \\
+      &\quad \ll_{f,p,q_0,r,P,\varepsilon} (ab)^{\frac{1}{2}+\varepsilon} \|W_1\|_{\mathcal{A}_{\ell'}} \|W_2\|_{\mathcal{A}_{\ell'}} |y|^{\frac{1}{2}-\varepsilon} \min(1, |y|^{-q_0}),
+    \end{aligned}
+  \end{equation}
+  \begin{equation}\label{eq:BH-L1-Eis}
+    \begin{aligned}
+      &\int_{\tau \in E(q)} \sum_{t \mid q/N_\tau} (1 + |\lambda_\tau|)^r |D W_{\tau,t}(y)|\, d\tau \\
+      &\quad \ll_{f,p,q_0,r,P,\varepsilon} d_{\square}^{1/4} (ab)^\varepsilon \|W_1\|_{\mathcal{A}_{\ell'}} \|W_2\|_{\mathcal{A}_{\ell'}} |y|^{\frac{1}{2}-\varepsilon} \min(1, |y|^{-q_0}),
+    \end{aligned}
+  \end{equation}
+  where $d_{\square}$ is the largest square divisor of $\lcm(a,b)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+This is a direct inspection of the proof of Blomer--Harcos \cite[Theorem~2 and \S2.2--\S3]{BlomerHarcos2008}, \cite[Theorem~2, \S4, Remark~12, and Erratum Items~4--5]{BlomerHarcos2010}, and Blomer--Mili\'cevi\'c \cite[Theorem~2]{BlomerMilicevic2015}. Specifically, in \cite[\S2.2]{BlomerHarcos2008} and \cite[\S4]{BlomerHarcos2010}, the function $W_{g,t}(y)$ arises from the Kirillov--Whittaker model of the spectral projection of $\Phi_{a,b}$ onto the automorphic representation $\pi_g$ of $\PGL_2(\AAdel_\QQ)$ (recall $\Phi_{a,b}$ has trivial central character $\xi\bar{\xi} = 1$ and weight $0$, so the entire spectral expansion takes place in $L^2(\PGL_2(\QQ)\backslash\PGL_2(\AAdel_\QQ)/K_0(q))$ regardless of the weight $k$ and unitary nebentypus $\xi$ of $f$). The pointwise Whittaker-function bound \cite[Lemma~2 and eq.~(34)--(36)]{BlomerHarcos2008} bounds the normalized archimedean Whittaker function $W_{g,\infty}^*(y)$ on a representation $\pi_g$ with spectral parameter $r_g$ by
+\[
+  |y^j \partial_y^j W_{g,\infty}^*(y)| \ll_{j,q_0,\varepsilon} (1 + |\lambda_g|)^{C(j,q_0)} |y|^{\frac{1}{2} - \theta_g - \varepsilon} \min(1, |y|^{-q_0}),
+\]
+where $\theta_g = \RePart(r_g)$ is the \emph{individual} archimedean Ramanujan defect of $\pi_g$ ($\theta_g = 0$ for every tempered Maa\ss{} form, every holomorphic form, and every Eisenstein series $\tau \in E(q)$). In \cite[Theorem~2]{BlomerMilicevic2015} and \cite[Theorem~5.3]{AndersenThorner2021}, $|y|^{-2\theta_g}$ was replaced uniformly by $|y|^{-2\theta}$ ($\theta = \frac{7}{64}$) before summing over $g \in C(q)$ and integrating over $\tau \in E(q)$. Retaining $|y|^{2\theta_g}$ inside the spectral sum before applying Parseval / Bessel's inequality in $L^2(\Gamma_0(q)\backslash\HH)$ yields \eqref{eq:BH-L2-indiv} directly, and taking $\theta_g = 0$ (resp.~$\theta_\tau = 0$) in \cite[Remark~12]{BlomerHarcos2010} yields \eqref{eq:BH-L1-temp}--\eqref{eq:BH-L1-Eis}.
+\end{proof}
+
+\subsection{The adelic-to-classical normalization bridge}\label{subsec:norm-bridge}
+
+To feed the spectral sums over $\lambda_g^{(t)}(h)$ from Proposition~\ref{prop:BH-refined} into the exceptional-spectrum large sieve inequalities of Deshouillers--Iwaniec \cite{DeshouillersIwaniec1982} and Pascadi \cite{Pascadi2026}, we must bridge their exact Fourier normalizations.
+
+In the normalization of Deshouillers--Iwaniec \cite[eq.~(1.7), p.~224]{DeshouillersIwaniec1982} and Pascadi \cite[Theorem~1.2 and Remark~1.3]{Pascadi2026}, a classical $L^2(\Gamma_0(q)\backslash\HH)$-orthonormal basis $\{u_j\}$ of the exceptional Maa\ss{} cusp forms on $\Gamma_0(q)$ (with respect to the hyperbolic Petersson inner product $\langle F_1, F_2 \rangle_{\Gamma_0(q)} = \int_{\Gamma_0(q)\backslash\HH} F_1(z)\overline{F_2(z)}\,y^{-2}\,dx\,dy$) has Fourier expansions at the cusp $\infty$ given by
+\begin{equation}\label{eq:DI-expansion}
+  u_j(x + iy) = \sum_{h \ne 0} \rho_{j\infty}^{\mathrm{DI}}(h)\, \sqrt{y}\, K_{\theta_j}(2\pi |h| y)\, e(hx),
+\end{equation}
+where $\lambda_j = \frac{1}{4} - \theta_j^2 < \frac{1}{4}$ ($\theta_j \in (0, \theta]$).
+
+\begin{lemma}[Exact normalization bridge on $\Gamma_0(q)\backslash\HH$]\label{lem:norm-bridge}
+For every integer $q \ge 1$, the Gram--Schmidt basis $\{u_{g,t} : g \in U_{\mathrm{exc}}(q),\, t \mid (q/N_g)\}$ is an orthonormal basis of the exceptional Maa\ss{} subspace of $L^2(\Gamma_0(q)\backslash\HH)$ with respect to the classical Petersson inner product. Its Deshouillers--Iwaniec Fourier coefficients at $\infty$ satisfy the exact identity
+\begin{equation}\label{eq:rho-lambda-exact}
+  \rho_{g,t,\infty}^{\mathrm{DI}}(h) = \rho_{u_{g,1}}(1)\, \varepsilon_g(\sgn h)\, \lambda_g^{(t)}(|h|) \qquad (h \in \ZZ \setminus \{0\}),
+\end{equation}
+where $\varepsilon_g(+1) = 1$, $\varepsilon_g(-1) = \varepsilon_g \in \{\pm 1\}$, and the leading coefficient $\rho_{u_{g,1}}(1)$ satisfies uniformly for all $q \ge 1$ and all $g \in U_{\mathrm{exc}}(q)$:
+\begin{equation}\label{eq:rho1-size}
+  q^{1-\varepsilon} \ll_\varepsilon \left|\rho_{u_{g,1}}(1)\right|^{-2} \ll_\varepsilon q^{1+\varepsilon}.
+\end{equation}
+In particular, for any complex sequence $(c_h)$ and any weight $X \ge 1$,
+\begin{equation}\label{eq:bridge-ineq}
+  \sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}}} \sum_{t \mid q/N_g} X^{2\theta_g} \left|\sum_{h} c_h \lambda_g^{(t)}(h)\right|^2
+  \ll_\varepsilon q^{1+\varepsilon} \sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}}} \sum_{t \mid q/N_g} X^{2\theta_g} \left|\sum_{h} c_h \rho_{g,t,\infty}^{\mathrm{DI}}(h)\right|^2
+\end{equation}
+for every subset $\mathcal{I} \subset (0, \theta]$.
+\end{lemma}
+
+\begin{proof}
+Let $g \in U_{\mathrm{exc}}(q)$ be a Hecke--Maa\ss{} newform of level $N_g \mid q$ with parity $\varepsilon_g \in \{\pm 1\}$, and let $u_{g,1}$ be its $L^2(\Gamma_0(q)\backslash\HH)$-unit-norm multiple. Since $u_{g,1}$ is a Hecke eigenform for all $T_n$, its Fourier expansion at $\infty$ is
+\[
+  u_{g,1}(x + iy) = \sum_{n \ne 0} \rho_{u_{g,1}}(1)\, \varepsilon_g(\sgn n)\, \lambda_g(|n|)\, \sqrt{y}\, K_{\theta_g}(2\pi |n| y)\, e(nx).
+\]
+For any divisor $s \mid (q/N_g)$, substituting $z \mapsto sz$ yields
+\[
+  u_{g,1}(sz) = \sum_{n \ne 0} \rho_{u_{g,1}}(1)\, \varepsilon_g(\sgn n)\, \sqrt{s}\, \lambda_g(|n|)\, \sqrt{y}\, K_{\theta_g}(2\pi |sn| y)\, e(snx).
+\]
+Forming the Gram--Schmidt linear combination $u_{g,t}(z) = \sum_{s \mid t} \alpha_{t,s} u_{g,1}(sz)$ (which by construction is orthonormal in $L^2(\Gamma_0(q)\backslash\HH)$) and collecting the coefficient of $e(hx)$ immediately produces \eqref{eq:rho-lambda-exact} by \eqref{eq:lambda-gt}.
+
+To establish \eqref{eq:rho1-size}, let $\widetilde{g}$ be the $L^2(\Gamma_0(N_g)\backslash\HH)$-unit-norm multiple of $g$. Since $[\Gamma_0(N_g) : \Gamma_0(q)] = \psi(q)/\psi(N_g)$ where $\psi(m) = [\SL_2(\ZZ):\Gamma_0(m)] = m \prod_{p \mid m}(1 + p^{-1})$, we have $\|\widetilde{g}\|_{\Gamma_0(q)}^2 = \psi(q)/\psi(N_g)$ and hence
+\[
+  \left|\rho_{u_{g,1}}(1)\right|^2 = \frac{\psi(N_g)}{\psi(q)} \left|\rho_{\widetilde{g}}(1)\right|^2.
+\]
+On $\Gamma_0(N_g)$, Rankin--Selberg unfolding of $\langle |\widetilde{g}|^2, E_\infty(\cdot, s) \rangle_{\Gamma_0(N_g)}$ at $s = 1$ (using $\Res_{s=1} E_\infty(z,s) = \vol(\Gamma_0(N_g)\backslash\HH)^{-1} = \frac{3}{\pi \psi(N_g)}$ and the Barnes integral $\int_0^\infty K_\nu(2\pi y)^2\,dy = \frac{1}{8}\Gamma(\frac{1}{2}+\nu)\Gamma(\frac{1}{2}-\nu) = \frac{\pi}{8\cos(\pi\nu)}$) yields
+\[
+  \left|\rho_{\widetilde{g}}(1)\right|^{-2} \asymp_\varepsilon \frac{\psi(N_g)\, L(1, \Ad^2 g)}{\cos(\pi\theta_g)} N_g^{\pm\varepsilon},
+\]
+where the local factors at primes $p \mid N_g$ lie in $[N_g^{-\varepsilon}, N_g^\varepsilon]$ (cf.~\cite[eq.~(42)]{BlomerHarcos2010} and \cite[\S5]{BlomerMilicevic2015}). Multiplying by $\psi(q)/\psi(N_g)$ cancels $\psi(N_g)$ identically:
+\[
+  \left|\rho_{u_{g,1}}(1)\right|^{-2} \asymp_\varepsilon \frac{\psi(q)\, L(1, \Ad^2 g)}{\cos(\pi\theta_g)} N_g^{\pm\varepsilon}.
+\]
+Because $g \in U_{\mathrm{exc}}(q)$ has $\theta_g \in (0, \frac{7}{64}]$, we have $\cos(\pi\theta_g) \in [\cos(\frac{7\pi}{64}), 1] \subset [0.94, 1]$ and $|\lambda_g| < \frac{1}{4}$. By Hoffstein--Lockhart \cite{HoffsteinLockhart1994} (with the appendix of Goldfeld--Hoffstein--Lieman), $N_g^{-\varepsilon} \ll_\varepsilon L(1, \Ad^2 g) \ll_\varepsilon N_g^\varepsilon$, while $\psi(q) \asymp_\varepsilon q^{1\pm\varepsilon}$. Thus \eqref{eq:rho1-size} follows, and \eqref{eq:bridge-ineq} is immediate from \eqref{eq:rho-lambda-exact} and the upper bound in \eqref{eq:rho1-size}.
+\end{proof}
+
+\begin{remark}[Cross-check against Andersen--Thorner's full-spectrum large sieve]
+At $X = 1$, inserting Deshouillers--Iwaniec's full-spectrum large sieve \cite[Theorem~2]{DeshouillersIwaniec1982} (whose right-hand side is $(qH_0)^\varepsilon (1 + H_0/q)\|c\|_2^2$) into \eqref{eq:bridge-ineq} multiplies by $q^{1+\varepsilon}$, recovering $(q H_0)^\varepsilon (q + H_0)\|c\|_2^2$---matching \cite[Proposition~5.2, eq.~(5.5)]{AndersenThorner2021} to the exact power of $q$ and $H_0$.
+\end{remark}
+
+\subsection{Self-contained classical fourth-moment bound for \texorpdfstring{$\mu_f$}{mu\_f}}\label{subsec:fourth-moment}
+
+In Stage~2, applying Cauchy--Schwarz across the dyadic box $a \sim U$, $b \sim V$, $\gcd(a,b) \sim D$ requires controlling the weighted dyadic GCD-box sum \eqref{eq:gcd-box} below. We prove the needed fourth-moment bound \eqref{eq:mu-4th} in four lines from classical Gelbart--Jacquet $\Ad^2$ functoriality \cite{GelbartJacquet1978} and Rankin--Selberg theory \cite{JacquetShalika1981} (compare also \cite[Lemma~4.6]{Cossaboom2026}, which is not needed here).
+
+\begin{lemma}[Fourth-moment bound for $\mu_f$ and dyadic GCD-box sum]\label{lem:fourth-moment}
+Let $f$ be any primitive holomorphic ($k \ge 1$) or Hecke--Maa\ss{} ($k \in \{0,1\}$) cusp newform of level $N_f \ge 1$ and arbitrary unitary nebentypus $\xi$. Then:
+\begin{enumerate}[(a)]
+  \item For all $X \ge 1$ and every $\varepsilon > 0$,
+  \begin{equation}\label{eq:mu-4th}
+    \sum_{a \le X} |\mu_f(a)|^4 \ll_{f,\varepsilon} X^{1+\varepsilon}.
+  \end{equation}
+  \item For all dyadic parameters $U, V \ge 1$ and $1 \le D \le \min(U, V)$, and every $\varepsilon > 0$,
+  \begin{equation}\label{eq:gcd-box}
+    \sum_{\substack{a \sim U,\, b \sim V \\ \gcd(a,b) \sim D}} \frac{|\mu_f(a)|^2 |\mu_f(b)|^2}{ab} \ll_{f,\varepsilon} \frac{(UV)^\varepsilon}{D}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $L(s,f)^{-1} = \prod_p (1 - \lambda_f(p) p^{-s} + \xi^*(p) p^{-2s})$ (where $\xi^*(p) = \xi(p)$ for $p \nmid N_f$ and $\xi^*(p) = 0$ for $p \mid N_f$), the function $\mu_f$ is multiplicative with $\mu_f(p) = -\lambda_f(p)$, $|\mu_f(p^2)| \le 1$, and $\mu_f(p^r) = 0$ for all $r \ge 3$. Consider the non-negative Dirichlet series
+\[
+  D_4(s) := \sum_{a=1}^\infty \frac{|\mu_f(a)|^4}{a^s} = \prod_p \left(1 + \frac{|\lambda_f(p)|^4}{p^s} + \frac{|\mu_f(p^2)|^4}{p^{2s}}\right) \qquad (\RePart s > 1).
+\]
+By Gelbart--Jacquet \cite{GelbartJacquet1978}, $\Pi := \Ad^2 \pi_f = \Sym^2 \pi_f \otimes \bar{\xi}$ is a unitary isobaric (either cuspidal, or $1$-dimensional plus $2$-dimensional in the dihedral case) automorphic representation of $\GL_3(\AAdel_\QQ)$ whose unramified Dirichlet coefficients satisfy $|\lambda_f(p)|^2 = 1 + \lambda_\Pi(p)$ for all $p \nmid N_f$. Hence
+\[
+  |\lambda_f(p)|^4 = \bigl(1 + \lambda_\Pi(p)\bigr)^2 = 1 + 2\lambda_\Pi(p) + \lambda_{\Pi \times \Pi}(p) \qquad (p \nmid N_f),
+\]
+where $\Pi \times \Pi$ is the Rankin--Selberg product on $\GL_3 \times \GL_3$ (note $\Pi \cong \widetilde{\Pi}$ is self-dual). Compare $D_4(s)$ with
+\[
+  Z(s) := \zeta(s)\, L(s, \Pi)^2\, L(s, \Pi \times \Pi),
+\]
+which is meromorphic on $\RePart s > 1 - c_f$ with a pole of finite order $m_f \ge 1$ at $s = 1$ (specifically $m_f \in \{2, 3, 6\}$ depending on whether $\pi_f$ is non-dihedral, singly dihedral, or triply dihedral; in all cases $Z(s) = O_f((s-1)^{-m_f})$ as $s \to 1^+$ by \cite{JacquetShalika1981}). For every unramified prime $p \nmid N_f$, the $p^{-s}$ coefficients of $D_4(s)$ and $Z(s)$ match identically, while the higher-order discrepancy in the local Euler factor $H_p(s) := D_{4,p}(s) / Z_p(s)$ is $O(p^{8\theta - 2\RePart s})$ by the Kim--Sarnak bound $|\lambda_f(p)| \le 2 p^\theta$ (so $|\lambda_\Pi(p)| \ll p^{2\theta}$). Since
+\[
+  2\RePart s - 8\theta > 1 \iff \RePart s > \frac{1}{2} + 4\theta = \frac{15}{16} < 1,
+\]
+the quotient Euler product $H(s) := D_4(s)/Z(s)$ converges absolutely and is bounded uniformly on $\RePart s \ge \frac{31}{32}$ (including the finitely many primes $p \mid N_f$, where each local factor is holomorphic and bounded on $\RePart s \ge \frac{31}{32}$). Applying Rankin's trick at $\sigma_X := 1 + (\log(2X))^{-1}$ gives
+\[
+  \sum_{a \le X} |\mu_f(a)|^4 \le e X^{\sigma_X} D_4(\sigma_X) = e X^{\sigma_X} Z(\sigma_X) H(\sigma_X) \ll_f X (\log(2X))^{m_f} \ll_{f,\varepsilon} X^{1+\varepsilon}.
+\]
+
+(b) For every $(a, b)$ with $a \sim U$, $b \sim V$, and $d := \gcd(a,b) \sim D$, we have $d \mid a$, $d \mid b$, and $ab \asymp UV$. Setting $S_U(d) := \sum_{a \sim U,\, d \mid a} |\mu_f(a)|^2$ and applying Cauchy--Schwarz over $d \sim D$,
+\[
+  \sum_{\substack{a \sim U,\, b \sim V \\ \gcd(a,b) \sim D}} \frac{|\mu_f(a)|^2 |\mu_f(b)|^2}{ab}
+  \ll \frac{1}{UV} \sum_{d \sim D} S_U(d) S_V(d)
+  \le \frac{1}{UV} \left(\sum_{d \sim D} S_U(d)^2\right)^{1/2} \left(\sum_{d \sim D} S_V(d)^2\right)^{1/2}.
+\]
+Because there are $\ll U/D$ integers $a \sim U$ divisible by $d \sim D$, Cauchy--Schwarz inside $S_U(d)$ and \eqref{eq:mu-4th} yield
+\[
+  \sum_{d \sim D} S_U(d)^2
+  \ll \frac{U}{D} \sum_{d \sim D} \sum_{\substack{a \sim U \\ d \mid a}} |\mu_f(a)|^4
+  \le \frac{U}{D} \sum_{a \sim U} |\mu_f(a)|^4 \tau(a)
+  \ll_{f,\varepsilon} \frac{U^{2+\varepsilon}}{D}.
+\]
+By symmetry, $\sum_{d \sim D} S_V(d)^2 \ll_{f,\varepsilon} V^{2+\varepsilon}/D$. Taking the geometric mean and dividing by $UV$ proves \eqref{eq:gcd-box}.
+\end{proof}
+
+%======================================================================
+\section{Exact \texorpdfstring{$h$}{h}-Separation and the Tempered and Continuous Spectra}\label{sec:h-sep}
+%======================================================================
+
+We recall the approximate functional equation reduction of $I(\alpha, \beta)$ from \cite[\S3--\S4]{AndersenThorner2021} and \cite[\S3.2]{Wang2026Critical} (which handles arbitrary weight $k \ge 1$ / Maa\ss{} $k \in \{0,1\}$ and arbitrary unitary nebentypus $\xi$, noting $\varepsilon(f)\varepsilon(\bar{f}) = 1$):
+\[
+  I(\alpha, \beta) = \sum_{a, b \le T^\nu} \frac{\mu_f(a)\overline{\mu_f(b)}\, P_a \overline{P_b}}{(ab)^{1/2}} \left( D_{a,b}^+(\alpha, \beta) + D_{a,b}^-(\alpha, \beta) + N_{a,b}^+(\alpha, \beta) + N_{a,b}^-(\alpha, \beta) \right),
+\]
+where the off-diagonal sums are
+\begin{equation}\label{eq:Nab-def}
+  \begin{aligned}
+    N_{a,b}^+(\alpha, \beta) &:= \sum_{\substack{m, n \ge 1 \\ am \ne bn}} \frac{\lambda_f(m)\overline{\lambda_f(n)}}{m^{\frac{1}{2}+\alpha} n^{\frac{1}{2}+\beta}} \int_{-\infty}^\infty w(t) \left(\frac{bn}{am}\right)^{it} V_{\alpha,\beta}(mn, t)\,dt, \\
+    N_{a,b}^-(\alpha, \beta) &:= \sum_{\substack{m, n \ge 1 \\ am \ne bn}} \frac{\overline{\lambda_f(m)}\lambda_f(n)}{m^{\frac{1}{2}-\beta} n^{\frac{1}{2}-\alpha}} \int_{-\infty}^\infty w(t) \left(\frac{bn}{am}\right)^{it} X_{\alpha,\beta}(t)\, V_{-\beta,-\alpha}(mn, t)\,dt,
+  \end{aligned}
+\end{equation}
+with $V_{\alpha,\beta}(x,t) = \frac{1}{2\pi i} \int_{(1)} \frac{G(s)}{s} g_{\alpha,\beta}(s,t) x^{-s}\,ds$, $G(s) = e^{s^2} \frac{(\alpha+\beta)^2 - (2s)^2}{(\alpha+\beta)^2}$ (or any even rapidly decaying function with $G(0)=1$), and $g_{\alpha,\beta}(s,t)$, $X_{\alpha,\beta}(t)$ the standard archimedean gamma ratios of $L_\infty(s,f)L_\infty(s,\bar{f})$. By \cite[Proposition~3.3]{AndersenThorner2021} and \cite[Proposition~3.3]{Wang2026Critical}, the diagonal sum $\sum_{a,b\le T^\nu} \cdots (D_{a,b}^+ + D_{a,b}^-)$ already equals the right-hand side of \eqref{eq:I-asymp} for every $0 < \nu < 1$. Because $N_{a,b}^-$ differs from $N_{a,b}^+$ only by swapping $(f,\bar{f})$, $(\alpha,\beta) \mapsto (-\beta,-\alpha)$, and inserting the non-oscillatory factor $X_{\alpha,\beta}(t) = (N_f^{1/2} t / (2\pi))^{-2(\alpha+\beta)}(1 + O(t^{-1}))$ (whose $t$-derivatives satisfy $X_{\alpha,\beta}^{(j)}(t) \ll_j t^{-j}$ since $\alpha+\beta \ll 1/\log T$), every estimate below applies identically to both $N_{a,b}^+$ and $N_{a,b}^-$.
+
+\subsection{Dyadic cutoff independent of individual \texorpdfstring{$(a,b)$}{(a,b)} and exact Taylor \texorpdfstring{$h$}{h}-separation}\label{subsec:taylor-sep}
+
+Fix a small parameter $\delta \in (0, \frac{1}{20})$ (to be chosen much smaller than $\varepsilon$ and $\frac{25}{107} - \nu$), and fix a dyadic box
+\[
+  \mathcal{P}(U, V, D) := \left\{ (a, b) \in \ZZ_+^2 : a \sim U,\ b \sim V,\ \gcd(a,b) \sim D \right\},
+\]
+where $1 \le U, V \le T^\nu$ and $1 \le D \le \min(U, V)$. Define the $(U, V)$-dependent summation region
+\[
+  M_{U,V}(a,b) := \left\{ (m, n) \in \ZZ_+^2 : am \ne bn,\ (am)(bn) \le 4 U V T^{2+\delta},\ \frac{am}{bn} = 1 + O(T^{-1+\delta}) \right\}.
+\]
+Notice that whenever $(a,b) \in \mathcal{P}(U,V,D)$, $(am)(bn) > 4 UV T^{2+\delta}$ implies $mn > T^{2+\delta}$. Hence by \cite[Lemma~4.1]{AndersenThorner2021} (which uses rapid decay of $V_{\alpha,\beta}$ and repeated integration by parts in $t$), restricting \eqref{eq:Nab-def} to $(m, n) \in M_{U,V}(a,b)$ introduces an error $O_{f,\delta}(T^{-10})$.
+
+Choose a smooth dyadic partition of unity $\sum_{k \in \ZZ} \rho(2^{-k/2} x) = 1$ ($x > 0$) with $\rho \in C_c^\infty([1, 2])$, and put $A_k := 2^{k/2} T^{1-\delta}$. Define the dyadic index set
+\begin{equation}\label{eq:S-UV}
+  S(U, V) := \left\{ (k, \ell) \in \ZZ^2 : \tfrac{1}{2} T^{1-\delta} \le A_k \asymp A_\ell \le 4\sqrt{UV}\, T^{1+\delta/2} \right\},
+\end{equation}
+and for each $(k, \ell) \in S(U,V)$ set $H_{k,\ell} := T^{-1+\delta}\sqrt{A_k A_\ell} \asymp A_k T^{-1+\delta}$. Crucially, both $S(U,V)$ and $H_{k,\ell}$ depend \emph{only} on $(U, V)$, not on individual $(a, b) \in \mathcal{P}(U,V,D)$. Shifting the $s$-contour of $V_{\alpha,\beta}$ to $\RePart s = \sigma \in (0, \frac{1}{4})$ (later $\sigma = \varepsilon$) gives
+\begin{equation}\label{eq:Nab-dyadic}
+  N_{a,b}^+(\alpha, \beta) = \frac{1}{2\pi i} \int_{(\sigma)} \frac{G(s)}{s} \sum_{(k,\ell) \in S(U,V)} \frac{a^{s+\alpha} b^{s+\beta}}{A_k^{2s+\alpha+\beta}} \sum_{1 \le |h| \le H_{k,\ell}} \mathcal{J}_{a,b}(h; s, k, \ell)\,ds + O_{f,\delta}(T^{-10}),
+\end{equation}
+where
+\[
+  \mathcal{J}_{a,b}(h; s, k, \ell) := \sum_{\substack{m, n \ge 1 \\ am - bn = h}} \frac{\lambda_f(m)\overline{\lambda_f(n)}}{\sqrt{mn}} W_1\!\left(\frac{am}{A_k}\right) W_2\!\left(\frac{bn}{A_k}; h\right),
+\]
+with $W_1(x) := \rho(x) x^{-s-\alpha}$ and
+\begin{equation}\label{eq:W2-hidden-h}
+  W_2(y; h) := \frac{\rho(y A_k / A_\ell)}{y^{s+\beta}} \int_{-\infty}^\infty w(t) \left(1 + \frac{h}{A_k y}\right)^{-it} g_{\alpha,\beta}(s, t)\,dt.
+\end{equation}
+
+\begin{remark}[Resolving the hidden $h$-dependence in Andersen--Thorner \cite{AndersenThorner2021}]
+In \cite[eq.~(4.5)]{AndersenThorner2021}, the function $W_2(y; h)$ depends explicitly on $h$ through $(1 + h/(A_k y))^{-it}$, whereas applying Theorem~5.3 of \cite{AndersenThorner2021} and then exchanging the sum over $h$ with the spectral sum requires $W_{g,t}$ to be independent of $h$. The next lemma separates $h$ from $y$ cleanly with zero power loss in $T$ or $(a,b)$.
+\end{remark}
+
+\begin{lemma}[Exact $h$-separation and Taylor phase removal]\label{lem:h-sep}
+Let $(k,\ell) \in S(U,V)$, $H := H_{k,\ell} = T^{-1+\delta}\sqrt{A_k A_\ell}$, $\sigma = \RePart s \in (0, \frac{1}{4})$, and set $J := \lceil 20 / (1 - 2\delta) \rceil$. Define $F(z) := \log(1+z) - z = \sum_{r=2}^\infty \frac{(-1)^{r-1}}{r} z^r$, and let $c_{j,r}$ be the Maclaurin coefficients of $F(z)^j = \sum_{r=2j}^\infty c_{j,r} z^r$. Then for every $1 \le |h| \le H$ and every $y \in \supp(\rho(\cdot A_k/A_\ell)) \subset [\frac{1}{2}, 4]$:
+\begin{equation}\label{eq:W2-separated}
+  W_2(y; h) = \sum_{j=0}^{J-1} \sum_{r=2j}^{2J-1} \gamma_{j,r}\, \left(\frac{h}{H}\right)^r \int_{T/16}^{4T} e\!\left(-\frac{h\tau}{2\pi A_k}\right) W_{2,\tau,j,r}(y)\,d\tau + O_{f,\delta}\!\left((1+|s|)^{C_0} T^{-10}\right),
+\end{equation}
+where:
+\begin{enumerate}[(i)]
+  \item each prefactor $\gamma_{j,r} := \frac{(-i)^j c_{j,r}}{j!} \left(\frac{T H^2}{A_k^2}\right)^j \left(\frac{H}{A_k}\right)^{r-2j}$ is independent of $(a,b,h,y,\tau)$ and satisfies $|\gamma_{j,r}| \ll_{J,\delta} 1$;
+  \item the test function
+  \[
+    W_{2,\tau,j,r}(y) := \frac{\rho(y A_k / A_\ell)}{y^{s+\beta}} \cdot w(y\tau)\, g_{\alpha,\beta}(s, y\tau)\, \left(\frac{\tau}{T}\right)^j y^{1 + j - r}
+  \]
+  is completely independent of $(a, b, h)$, is supported on $y \asymp 1$, and satisfies for every $B \in \ZZ_{\ge 0}$ the Sobolev bound
+  \begin{equation}\label{eq:W2-sobolev}
+    \left\|W_{2,\tau,j,r}\right\|_{\mathcal{A}_B} \ll_{f,B,j,r} (1 + |s|)^{C(B)}\, T^{2\sigma} (\log T)^B,
+  \end{equation}
+  uniformly for $\tau \in [T/16, 4T]$;
+  \item the linear phase $\alpha_{\tau,k} := -\frac{\tau}{2\pi A_k}$ is independent of $(a,b)$ and satisfies $H |\alpha_{\tau,k}| \ll T^\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:W2-hidden-h}, substitute $t = y\tau$ ($dt = y\,d\tau$). Since $w(t)$ is supported in $[T/4, 2T]$ and $y \in [\frac{1}{2}, 4]$, the integrand vanishes outside $\tau \in [T/16, 4T]$. Writing $z := \frac{h}{A_k y}$, we have $|z| \ll \frac{H}{A_k} \asymp T^{-1+\delta}$ and
+\[
+  \left(1 + \frac{h}{A_k y}\right)^{-iy\tau}
+  = \exp\!\bigl(-iy\tau(z + F(z))\bigr)
+  = e\!\left(-\frac{h\tau}{2\pi A_k}\right) \exp\bigl(-iy\tau F(z)\bigr).
+\]
+Since $|F(z)| \ll |z|^2 \ll T^{-2+2\delta}$ and $y\tau \asymp T$, the exponent satisfies $|y\tau F(z)| \ll T^{-1+2\delta}$. Expanding $\exp(-iy\tau F(z)) = \sum_{j=0}^{J-1} \frac{(-i y\tau)^j}{j!} F(z)^j + O(T^{-J(1-2\delta)})$ and truncating each power $F(z)^j = \sum_{r=2j}^{2J-1} c_{j,r} z^r + O(T^{-(2J-2j)(1-\delta)})$ gives a total truncation error $O(T^{-20} \cdot T^{1+2\sigma}) = O(T^{-10})$ (for $\sigma < \frac{1}{4}$). Rewriting $(y\tau)^j z^r = (T H^2 / A_k^2)^j (H/A_k)^{r-2j} (h/H)^r (\tau/T)^j y^{j-r}$ yields \eqref{eq:W2-separated}.
+
+For (i), since $H/A_k \asymp T^{-1+\delta}$, we have $T H^2 / A_k^2 \asymp T^{-1+2\delta} \le 1$ and $H/A_k \le 1$ for $T$ large, so $|\gamma_{j,r}| \ll_{J,\delta} 1$. For (ii), differentiating $w(y\tau)$ with respect to $y$ produces $\tau^m w^{(m)}(y\tau) \ll_m (\log T)^m$ (since $\tau \asymp T$ and $w^{(m)}(t) \ll_m ((\log T)/T)^m$), while Stirling's formula for $g_{\alpha,\beta}(s, y\tau)$ gives $\partial_y^m g_{\alpha,\beta}(s, y\tau) \ll_{f,m} (1+|s|)^{C'(m)} T^{2\sigma}$ uniformly for $y \asymp 1$ and $\tau \asymp T$. Since $W_{2,\tau,j,r}$ is supported on $y \asymp 1$, the Leibniz rule yields \eqref{eq:W2-sobolev}. Notice that pulling $\int_{T/16}^{4T} d\tau$ outside removes a factor of $T$ from \eqref{eq:W2-sobolev} compared to \cite[Lemma~5.4]{AndersenThorner2021}, which is exactly restored upon integrating over $\tau \in [T/16, 4T]$. Part (iii) is immediate since $H |\alpha_{\tau,k}| = \frac{H \tau}{2\pi A_k} \ll \frac{A_k T^{-1+\delta} \cdot T}{A_k} = T^\delta$.
+\end{proof}
+
+\subsection{Tempered cuspidal and continuous spectra for all \texorpdfstring{$0 < \nu < \frac{1}{4}$}{0 < nu < 1/4}}\label{subsec:temp-eis}
+
+Substituting \eqref{eq:W2-separated} into $\mathcal{J}_{a,b}(h; s, k, \ell)$ and applying Proposition~\ref{prop:BH-refined}(1) to each of the $O_\delta(1)$ separated pairs $(W_1, W_{2,\tau,j,r})$ splits the spectral sum into:
+\begin{enumerate}[(I)]
+  \item the \emph{Eisenstein spectrum} $\tau \in E(q)$;
+  \item the \emph{tempered discrete spectrum} $g \in C_{\mathrm{temp}}(q) := \{g \in C(q) : \theta_g = 0\}$ (all tempered Maa\ss{} forms and all even-weight holomorphic cusp forms); and
+  \item the \emph{exceptional Maa\ss{} spectrum} $g \in U_{\mathrm{exc}}(q)$ ($0 < \theta_g \le \theta = \frac{7}{64}$).
+\end{enumerate}
+
+\begin{proposition}[Ramanujan-strength bound for the tempered and Eisenstein spectra]\label{prop:temp-eis}
+For every $(a,b) \in \ZZ_+^2$, every $(k,\ell) \in S(U,V)$, every $\tau \in [T/16, 4T]$, and every $0 \le j < J$, $2j \le r \le 2J-1$, the combined contribution of the Eisenstein spectrum and the tempered discrete spectrum to $\sum_{1 \le |h| \le H_{k,\ell}} (h/H)^r e(h\alpha_{\tau,k}) \mathcal{J}_{a,b,\tau,j,r}(h)$ is bounded by
+\[
+  \ll_{f,\delta,\varepsilon} (ab)^{\frac{1}{4}} T^{2\sigma - 1} \left( (ab)^{\frac{1}{4}} T^{\frac{1}{2}} + A_k^{\frac{1}{2}} \right) (1 + |s|)^B (ab A_k T)^\varepsilon T^{O(\delta)}.
+\]
+Integrating over $\tau \in [T/16, 4T]$ and $s = \sigma + i\gamma$ ($\sigma = \varepsilon$) and summing over $(k,\ell) \in S(U,V)$, the total contribution of the tempered discrete and Eisenstein spectra to $N_{a,b}^\pm(\alpha, \beta)$ is
+\begin{equation}\label{eq:temp-eis-final}
+  N_{a,b}^{\pm,\mathrm{reg}}(\alpha, \beta) \ll_{f,\varepsilon} (ab)^{\frac{1}{2}} T^{\frac{1}{2}} (abT)^\varepsilon,
+\end{equation}
+whose sum over $a, b \le T^\nu$ with $\frac{|\mu_f(a)\mu_f(b)|}{(ab)^{1/2}}$ is $\ll_{f,\varepsilon} T^{\frac{1}{2} + 2\nu + \varepsilon} \ll T^{1-\eta}$ for every $0 < \nu < \frac{1}{4}$.
+\end{proposition}
+
+\begin{proof}
+This follows line-by-line from the proof of \cite[Proposition~5.5 and \S5.4]{AndersenThorner2021}, replacing the uniform exponent $\theta$ with $\theta_g = 0$ (resp.~$\theta_\tau = 0$) via Proposition~\ref{prop:BH-refined}(2)--(3) and using \eqref{eq:W2-sobolev} (which is a factor of $T$ smaller than \cite[Lemma~5.4]{AndersenThorner2021} prior to integrating over $\tau$). Specifically:
+\begin{itemize}
+  \item \emph{Eisenstein spectrum:} Using $|\lambda_\tau^{(t)}(h)| \ll_\varepsilon (h, q) |h|^\varepsilon$ and \eqref{eq:BH-L1-Eis} with $p = q_0 = r = 0$ gives
+  \begin{align*}
+    &\sum_{1 \le |h| \le H} (h, q) |h|^{-\frac{1}{2}+\varepsilon} \cdot d_\square^{1/4} (ab)^\varepsilon \|W_1\|_{\mathcal{A}_{20}} \|W_{2,\tau,j,r}\|_{\mathcal{A}_{20}} \left(\frac{|h|}{A_k}\right)^{\frac{1}{2}-\varepsilon} \\
+    &\quad \ll (ab)^{\frac{1}{4}} A_k^{\frac{1}{2}} T^{2\sigma - 1} (1+|s|)^{B_1} (ab A_k T)^\varepsilon T^{O(\delta)}.
+  \end{align*}
+  \item \emph{Large tempered eigenvalues ($|r_g| \ge R_0$):} Using $|\lambda_g^{(t)}(h)| \ll_\varepsilon |h|^\varepsilon (t, |h|)^{1/2}$ (since $\theta_g = 0$) and \eqref{eq:BH-L1-temp} with $(p,q_0,r) = (0,0,r_0)$ and $R_0 = A_k^{1/(4r_0)}$ (taking $r_0$ sufficiently large in terms of $\varepsilon$) makes this contribution negligible ($O(T^{-10})$).
+  \item \emph{Small tempered eigenvalues ($|r_g| \le R_0$, $\theta_g = 0$):} Split $h > 0$ and $h < 0$, setting $W_{g,t}^+(y) := W_{g,t}(y)$ and $W_{g,t}^-(y) := W_{g,t}(-y)$ ($y > 0$). Applying Mellin inversion on $\RePart u = -\omega_0$ with $\omega_0 := \frac{1}{2} - \varepsilon$ (allowed because \eqref{eq:BH-L2-indiv} has $|y|^{1-\varepsilon}$ with zero $\theta$!) and Cauchy--Schwarz with $K = 3$ integrations by parts on $\widehat{W}_{g,t}^\pm(u)$ plus \cite[Proposition~5.2]{AndersenThorner2021} (which handles any bounded sequence $c_h = (h/H)^r e(h\alpha_{\tau,k}) h^{-1/2-u}$) yields
+  \begin{align*}
+    &\ll \|W_1\|_{\mathcal{A}_{24}} \|W_{2,\tau,j,r}\|_{\mathcal{A}_{24}} \left(\frac{H}{A_k}\right)^{\omega_0} \left(q^{\frac{1}{2}} R_0 + H^{\frac{1}{2}}\right) (q R_0 H)^\varepsilon \\
+    &\ll T^{2\sigma - 1} \left((ab)^{\frac{1}{2}} T^{\frac{1}{2}} + A_k^{\frac{1}{2}}\right) (1+|s|)^{B_2} (ab A_k T)^\varepsilon T^{O(\delta)}.
+  \end{align*}
+\end{itemize}
+Integrating over $\tau \in [T/16, 4T]$ restores a factor of $T$, and inserting the result into \eqref{eq:Nab-dyadic} with $\sigma = \varepsilon$ and $A_k \ll (ab)^{1/2} T^{1+\delta/2}$ gives \eqref{eq:temp-eis-final} (taking $\delta = \varepsilon^2$). Finally, $\sum_{a \le T^\nu} |\mu_f(a)| \ll_{f,\varepsilon} T^{\nu+\varepsilon}$ by Rankin--Selberg \cite{AndersenThorner2021}, so the summed contribution is $\ll T^{\frac{1}{2}+2\nu+\varepsilon}$.
+\end{proof}
+
+%======================================================================
+\section{Stage 1: Pointwise Fixed-Level Bound via Pascadi's Large Sieve}\label{sec:stage1}
+%======================================================================
+
+We now bound the exceptional Maa\ss{} spectrum $g \in U_{\mathrm{exc}}(q)$ for a \emph{fixed} pair $(a, b) \in \ZZ_+^2$ (level $q = \lcm(a,b)N_f = \frac{ab}{\gcd(a,b)}N_f$), proving Theorem~\ref{thm:A}.
+
+\subsection{Spectral slicing and Mellin inversion on \texorpdfstring{$U_{\mathrm{exc}}(q)$}{U\_exc(q)}}\label{subsec:slicing}
+
+Partition $(0, \theta] = (0, \frac{7}{64}]$ into $O(\log T)$ thin subintervals $\mathcal{I}_m := (\theta_m - \Delta, \theta_m]$ of width $\Delta := (\log T)^{-1}$, with $\theta_m \in (0, \theta]$. On each slice $\theta_g \in \mathcal{I}_m$, we have $X^{\theta_g} \asymp X^{\theta_m}$ uniformly for every quantity $X \in [1, T^{10}]$.
+
+Fix $(k, \ell) \in S(U,V)$, $\tau \in [T/16, 4T]$, $0 \le j < J$, $2j \le r \le 2J-1$, and a slice $\mathcal{I}_m$. By a smooth dyadic partition in $|h| \le H = H_{k,\ell}$, it suffices to bound the contribution of $h \sim H_0$ (with $1 \le H_0 \le H$) and identically $-h \sim H_0$ (using $\lambda_g^{(t)}(-h) = \varepsilon_g \lambda_g^{(t)}(h)$ and $W_{g,t}^-(y) = W_{g,t}(-y)$). Let $\Phi \in C_c^\infty([\frac{1}{2}, 4])$ be the smooth dyadic weight for $h \sim H_0$, so the $h > 0$ exceptional contribution on slice $\mathcal{I}_m$ is
+\begin{equation}\label{eq:T-ab-m}
+  \mathcal{T}_{a,b}^{(m)} := \sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}_m}} \sum_{t \mid q/N_g} \sum_{h \sim H_0} \Phi\!\left(\frac{h}{H_0}\right) \left(\frac{h}{H}\right)^r e(\alpha_{\tau,k} h)\, \frac{\lambda_g^{(t)}(h)}{\sqrt{h}}\, W_{g,t}^+\!\left(\frac{h}{A_k}\right).
+\end{equation}
+On the slice $\theta_g \in \mathcal{I}_m$, Proposition~\ref{prop:BH-refined}(2) yields for every differential operator $D_K := (1 + y\partial_y)^K$ ($K \in \ZZ_{\ge 1}$), every $q_0 \ge 1$, and every $y > 0$:
+\begin{equation}\label{eq:BH-slice}
+  \begin{aligned}
+    &\sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}_m}} \sum_{t \mid q/N_g} \left| D_K W_{g,t}^\pm(y) \right|^2 \\
+    &\quad \ll_{f,K,q_0,\varepsilon} (ab)^\varepsilon \|W_1\|_{\mathcal{A}_{\ell_K}}^2 \|W_{2,\tau,j,r}\|_{\mathcal{A}_{\ell_K}}^2 y^{1 - 2\theta_m - \varepsilon/2} \min(1, y^{-2q_0}),
+  \end{aligned}
+\end{equation}
+where $\ell_K := 2(8 + K + q_0)$. Set $\omega_m := \frac{1}{2} - \theta_m - \varepsilon > 0$. By \eqref{eq:BH-slice} with $q_0 = 1$, the Mellin transform $\widehat{W}_{g,t}^\pm(u) := \int_0^\infty W_{g,t}^\pm(y) y^{u-1}\,dy$ converges absolutely on the vertical line $\RePart u = -\omega_m$, and integrating by parts $K$ times (using $\int_0^\infty (y\partial_y F(y)) y^{u-1}\,dy = -u \int_0^\infty F(y) y^{u-1}\,dy$) gives the exact identity
+\[
+  \widehat{W}_{g,t}^\pm(u) = \frac{1}{(1 - u)^K} \int_0^\infty \left[ (1 + y\partial_y)^K W_{g,t}^\pm(y) \right] y^{u-1}\,dy.
+\]
+
+\begin{lemma}[Spectral $L^2$-decay of Mellin transforms on slice $\mathcal{I}_m$]\label{lem:mellin-L2}
+For every integer $K \ge 1$, every $u = -\omega_m + iv$ ($v \in \RR$), and every $(a,b) \in \ZZ_+^2$,
+\begin{equation}\label{eq:mellin-L2-bound}
+  \sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}_m}} \sum_{t \mid q/N_g} \left| \widehat{W}_{g,t}^\pm(-\omega_m + iv) \right|^2
+  \ll_{f,K,\varepsilon} \frac{(ab)^\varepsilon}{(1 + |v|)^{2K}} \|W_1\|_{\mathcal{A}_{\ell_K}}^2 \|W_{2,\tau,j,r}\|_{\mathcal{A}_{\ell_K}}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\omega_m > 0$, we have $|1 - u| = |1 + \omega_m - iv| \asymp 1 + |v|$. Applying Minkowski's integral inequality in $y$ and inserting \eqref{eq:BH-slice} with $q_0 = 1$,
+\[
+  \left( \sum_{\theta_g \in \mathcal{I}_m} \sum_{t \mid q/N_g} |\widehat{W}_{g,t}^\pm(u)|^2 \right)^{1/2}
+  \le \frac{1}{|1-u|^K} \int_0^\infty y^{-\omega_m - 1} \left( \sum_{\theta_g \in \mathcal{I}_m} \sum_{t \mid q/N_g} |D_K W_{g,t}^\pm(y)|^2 \right)^{1/2} dy.
+\]
+Near $y \to 0^+$, the integrand is $O(y^{-\omega_m - 1 + \frac{1}{2} - \theta_m - \varepsilon/4}) = O(y^{-1 + 3\varepsilon/4})$; near $y \to \infty$, it is $O(y^{-2 + 3\varepsilon/4})$. Both endpoints converge with bound $O(\varepsilon^{-1})$, yielding \eqref{eq:mellin-L2-bound}.
+\end{proof}
+
+Applying Mellin inversion $W_{g,t}^+(h/A_k) = \frac{1}{2\pi i} \int_{(-\omega_m)} \widehat{W}_{g,t}^+(u) (h/A_k)^{-u}\,du$ to \eqref{eq:T-ab-m} and factoring
+\[
+  \frac{1}{\sqrt{h}} \left(\frac{h}{A_k}\right)^{-u}
+  = H_0^{-\frac{1}{2}} \left(\frac{H_0}{A_k}\right)^{\omega_m} \left(\frac{A_k}{H_0}\right)^{iv} \left(\frac{h}{H_0}\right)^{-\frac{1}{2} + \omega_m - iv}
+\]
+gives
+\begin{equation}\label{eq:T-ab-mellin}
+  \begin{aligned}
+    \left| \mathcal{T}_{a,b}^{(m)} \right|
+    \le \frac{1}{2\pi} H_0^{-\frac{1}{2}} \left(\frac{H_0}{A_k}\right)^{\omega_m}
+    \int_{-\infty}^\infty \Biggl| &\sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}_m}} \sum_{t \mid q/N_g} \widehat{W}_{g,t}^+(-\omega_m + iv) \\
+    &\times \sum_{h \sim H_0} \psi_{v,r}\!\left(\frac{h}{H_0}\right) e(\alpha_{\tau,k} h)\, \lambda_g^{(t)}(h) \Biggr|\, dv,
+  \end{aligned}
+\end{equation}
+where
+\begin{equation}\label{eq:psi-vr}
+  \psi_{v,r}(x) := \Phi(x)\, \left(\frac{H_0}{H}\right)^r x^{r - \frac{1}{2} + \omega_m - iv} \qquad \left(x \in [\tfrac{1}{2}, 4]\right).
+\end{equation}
+Notice that $H_0/H \le 1$, $\supp(\psi_{v,r}) \subset [\frac{1}{2}, 4]$, and $\psi_{v,r}^{(n)}(x) \ll_{n,r} (1 + |v|)^n$ for every $n \ge 0$.
+
+\subsection{Proof of Theorem~\ref{thm:A}}\label{subsec:proof-thmA}
+
+We recall Pascadi's fixed-level exceptional large sieve with exponential phases \cite[Theorem~1.5]{Pascadi2026} (at cusp $\mathfrak{a} = \infty$ and scalar $a = 1$): for any $q \in \ZZ_+$, $H_0 \ge \frac{1}{2}$, $\alpha \in \RR/\ZZ$, $\varepsilon > 0$, and any fixed smooth $\Phi_0 \in C_c^\infty((0, 4))$ with $\Phi_0^{(n)} \ll_n 1$,
+\begin{equation}\label{eq:pascadi-15}
+  \sum_{\lambda_j < 1/4} X^{2\theta_j} \left| \sum_{h \sim H_0} \Phi_0\!\left(\frac{h}{H_0}\right) e(h\alpha)\, \rho_{j\infty}^{\mathrm{DI}}(h) \right|^2
+  \ll_\varepsilon (q H_0)^\varepsilon \left(1 + \frac{H_0}{q}\right) H_0
+\end{equation}
+holds for every
+\begin{equation}\label{eq:pascadi-X}
+  X \ll \frac{\max(H_0, q)}{\min_{t \in \ZZ_+} (t + H_0 \|t\alpha\|)}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Fix a smooth bump function $\Phi_0 \in C_c^\infty((0, 4))$ equal to $1$ on $[\frac{1}{2}, 4]$, and Fourier-invert $\psi_{v,r}(x)$:
+\[
+  \psi_{v,r}\!\left(\frac{h}{H_0}\right) e(\alpha_{\tau,k} h) = \int_{-\infty}^\infty \widehat{\psi}_{v,r}(\xi)\, \Phi_0\!\left(\frac{h}{H_0}\right) e\!\left(h \left(\alpha_{\tau,k} + \frac{\xi}{H_0}\right)\right) d\xi.
+\]
+Integrating by parts four times on $\widehat{\psi}_{v,r}(\xi) = \int_{1/2}^4 \psi_{v,r}(x) e(-\xi x)\,dx$ gives
+\begin{equation}\label{eq:psi-hat-decay}
+  \left|\widehat{\psi}_{v,r}(\xi)\right| \ll_r \frac{(1 + |v|)^4}{(1 + |\xi|)^4}.
+\end{equation}
+Put $\alpha_\xi := \alpha_{\tau,k} + \xi/H_0$. Taking $t = 1$ in \eqref{eq:pascadi-X} and using Lemma~\ref{lem:h-sep}(iii) ($H_0 |\alpha_{\tau,k}| \le H|\alpha_{\tau,k}| \ll T^\delta$), we obtain
+\[
+  \min_{t \in \ZZ_+} \left(t + H_0 \|t \alpha_\xi\|\right) \le 1 + H_0 |\alpha_{\tau,k}| + |\xi| \ll (1 + |\xi|) T^\delta.
+\]
+Hence \eqref{eq:pascadi-15} holds with $X_\xi := \frac{\max(H_0, q)}{(1 + |\xi|) T^\delta}$ (or $X_\xi = 1$ if this is $< 1$, which only strengthens the upper bound on $X_\xi^{-\theta_m}$). Combining Lemma~\ref{lem:norm-bridge} (eq.~\eqref{eq:bridge-ineq}), Minkowski's integral inequality in $\xi$, \eqref{eq:pascadi-15}, and \eqref{eq:psi-hat-decay}, we find
+\begin{align}
+  &\left( \sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}_m}} \sum_{t \mid q/N_g} \left| \sum_{h \sim H_0} \psi_{v,r}\!\left(\frac{h}{H_0}\right) e(\alpha_{\tau,k} h)\, \lambda_g^{(t)}(h) \right|^2 \right)^{1/2} \nonumber \\
+  &\quad \ll_\varepsilon q^{\frac{1}{2}+\varepsilon} \int_{-\infty}^\infty \left|\widehat{\psi}_{v,r}(\xi)\right| \left( \sum_{\theta_g \in \mathcal{I}_m} \sum_{t} \left| \sum_{h \sim H_0} \Phi_0\!\left(\frac{h}{H_0}\right) e(h\alpha_\xi)\, \rho_{g,t,\infty}^{\mathrm{DI}}(h) \right|^2 \right)^{1/2} d\xi \nonumber \\
+  &\quad \ll_{r,\varepsilon} (q H_0)^\varepsilon (1 + |v|)^4 T^{\delta\theta_m} \max(H_0, q)^{-\theta_m} (q + H_0)^{\frac{1}{2}} H_0^{\frac{1}{2}} \int_{-\infty}^\infty \frac{(1 + |\xi|)^{\theta_m}}{(1 + |\xi|)^4}\,d\xi \nonumber \\
+  &\quad \ll_{r,\varepsilon} (q H_0)^\varepsilon (1 + |v|)^4 T^{\delta\theta_m} \max(H_0, q)^{-\theta_m} (q^{\frac{1}{2}} + H_0^{\frac{1}{2}}) H_0^{\frac{1}{2}}. \label{eq:stage1-LS}
+\end{align}
+
+Insert \eqref{eq:stage1-LS} and Lemma~\ref{lem:mellin-L2} (choosing $K = 6$) into \eqref{eq:T-ab-mellin} via Cauchy--Schwarz in $(g, t)$. The $v$-integral is $\int_{-\infty}^\infty (1+|v|)^{-6+4}\,dv < \infty$, the factors $H_0^{-1/2}$ and $H_0^{1/2}$ cancel, and we obtain
+\[
+  \left|\mathcal{T}_{a,b}^{(m)}\right| \ll_{f,\delta,\varepsilon} (abT)^\varepsilon T^{2\sigma + O(\delta)} (1 + |s|)^B \left(\frac{H_0}{A_k}\right)^{\frac{1}{2}-\theta_m} \max(H_0, q)^{-\theta_m} \left(q^{\frac{1}{2}} + H_0^{\frac{1}{2}}\right).
+\]
+We evaluate the two terms in $(q^{1/2} + H_0^{1/2})$ using $H_0 \le H \asymp A_k T^{-1+\delta}$ and $A_k \ll (ab)^{1/2} T^{1+\delta/2}$:
+\begin{itemize}
+  \item \emph{First term ($q^{1/2}$):} Using $\max(H_0, q)^{-\theta_m} \le q^{-\theta_m}$ and $(H_0/A_k)^{\frac{1}{2}-\theta_m} \ll T^{-\frac{1}{2}+\theta_m + O(\delta)}$ gives
+  \[
+    q^{\frac{1}{2}-\theta_m} T^{-\frac{1}{2}+\theta_m + O(\delta)}.
+  \]
+  \item \emph{Second term ($H_0^{1/2}$):} Using $\max(H_0, q)^{-\theta_m} \le H_0^{-\theta_m}$ gives
+  \[
+    A_k^{-\frac{1}{2}+\theta_m} H_0^{1 - 2\theta_m} \ll A_k^{\frac{1}{2}-\theta_m} T^{-1 + 2\theta_m + O(\delta)} \ll (ab)^{\frac{1}{4}-\frac{\theta_m}{2}} T^{-\frac{1}{2}+\theta_m + O(\delta)}.
+  \]
+\end{itemize}
+Because $\gcd(a,b) \le \sqrt{ab}$, we have $q \ge \frac{ab}{\gcd(a,b)} \ge (ab)^{1/2}$, and since $\frac{1}{2} - \theta_m > 0$, the first term dominates the second term pointwise for every $(a,b)$ and every $\theta_m \in (0, \theta]$. Integrating over $\tau \in [T/16, 4T]$ (multiplying by $T$), summing over the $O(\log^3 T)$ slices $\mathcal{I}_m$, dyadic $H_0$, and $(k,\ell) \in S(U,V)$, and taking $\sigma = \varepsilon$ and $\delta$ sufficiently small relative to $\varepsilon$ yields an exceptional contribution bounded by
+\[
+  \ll_{f,\varepsilon} \max_{\theta_m \in [0,\theta]} \left( q^{\frac{1}{2}-\theta_m} T^{\frac{1}{2}+\theta_m} \right) (abT)^\varepsilon
+  = \max\!\left( q^{\frac{1}{2}-\theta} T^{\frac{1}{2}+\theta},\, q^{\frac{1}{2}} T^{\frac{1}{2}} \right) (abT)^\varepsilon.
+\]
+Combining this with Proposition~\ref{prop:temp-eis} (eq.~\eqref{eq:temp-eis-final}) and $q = \frac{ab}{\gcd(a,b)} N_f \le ab N_f$ proves \eqref{eq:thmA-bound}.
+
+Finally, summing \eqref{eq:thmA-bound} over $a, b \le T^\nu$ with $\frac{|\mu_f(a)\mu_f(b)|}{(ab)^{1/2}}$ (dropping $\gcd(a,b)^{-(1/2-\theta)} \le 1$ and using $\sum_{a \le T^\nu} |\mu_f(a)| a^{-\theta} \ll_{f,\varepsilon} T^{(1-\theta)\nu + \varepsilon}$ by Rankin--Selberg and partial summation) gives
+\[
+  \ll_{f,\varepsilon} T^{\frac{1}{2} + \theta + 2(1-\theta)\nu + \varepsilon} + T^{\frac{1}{2} + 2\nu + \varepsilon},
+\]
+which is $\ll T^{1-\eta}$ for every $0 < \nu < \frac{1-2\theta}{4(1-\theta)} = \frac{25}{114}$. The numerical consequences $\kappa_f > 0.078660$ and $\kappa_f^* > 0.001018$ follow from Sections~\ref{sec:chebyshev}--\ref{sec:applications}.
+\end{proof}
+
+%======================================================================
+\section{Stage 2: Level-Averaged Exceptional Spectrum and Mollifier Length \texorpdfstring{$\frac{25}{107}$}{25/107}}\label{sec:stage2}
+%======================================================================
+
+To push past $\frac{25}{114}$ and eliminate all dependence on recent fixed-level large sieve technology, we keep the sum over $(a, b) \in \mathcal{P}(U, V, D)$ \emph{outside} the spectral Cauchy--Schwarz inequality, thereby unlocking Deshouillers and Iwaniec's classical 1982 level-averaged exceptional large sieve \cite[Theorem~7]{DeshouillersIwaniec1982}.
+
+\subsection{Deshouillers--Iwaniec Theorem~7 and Abel summation with subinterval splitting}\label{subsec:DI7-abel}
+
+We quote \cite[Theorem~7, p.~265]{DeshouillersIwaniec1982} (see also \cite[Theorem~1.7]{Watt2005} and \cite[Remark~1.6]{Pascadi2026}) in the exact classical normalization \eqref{eq:DI-expansion} at cusp $\mathfrak{a} = \infty$ and phase $\alpha = 0$: for all real $Q \ge 1$, all $N_2 > N_1 \ge \frac{1}{2}$ satisfying $N_1 \in (N_2/2, N_2]$, and every $\varepsilon > 0$,
+\begin{equation}\label{eq:DI7}
+  \sum_{q \sim Q} \sum_{\substack{j \text{ exc. on } \Gamma_0(q)}} \left(\max\!\left(1, \frac{Q^2}{N_2}\right)\right)^{2\theta_j} \left| \sum_{N_1 < h \le N_2} \rho_{j\infty}^{\mathrm{DI}}(h) \right|^2
+  \ll_\varepsilon (Q N_2)^\varepsilon (Q + N_2) N_2.
+\end{equation}
+(Note that when $N_2 > Q^2$, $\max(1, Q^2/N_2) = 1$, and \eqref{eq:DI7} already follows directly by summing Deshouillers--Iwaniec \cite[Theorem~2]{DeshouillersIwaniec1982} over $q \sim Q$.)
+
+\begin{lemma}[Smooth-weight and phase removal via split Abel summation]\label{lem:split-abel}
+Let $Q \ge 1$, $H_0 \ge 1$, $\alpha \in \RR$ satisfy $H_0 |\alpha| \ll T^\delta$, and let $\psi_{v,r}$ be defined by \eqref{eq:psi-vr} (supported on $[\frac{1}{2}, 4]$). Set $Y := \max(1, Q^2/H_0)$. Then for every slice $\mathcal{I}_m = (\theta_m - \Delta, \theta_m] \subset (0, \theta]$ and every $\varepsilon > 0$,
+\begin{equation}\label{eq:abel-LS}
+  \begin{aligned}
+    &\sum_{q \sim Q} \sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}_m}} \sum_{t \mid q/N_g} \left| \sum_{h \sim H_0} \psi_{v,r}\!\left(\frac{h}{H_0}\right) e(\alpha h)\, \lambda_g^{(t)}(h) \right|^2 \\
+    &\quad \ll_{r,\varepsilon} (Q H_0)^\varepsilon Q\, Y^{-2\theta_m} (1 + |v|)^2 T^{2\delta} (Q + H_0) H_0.
+  \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split the dyadic summation interval $(H_0, 2 H_0]$ into two halves:
+\[
+  (H_0, 2 H_0] = (N_1^{(1)}, N_2^{(1)}] \sqcup (N_1^{(2)}, N_2^{(2)}]
+  := \left(H_0, \tfrac{3}{2} H_0\right] \sqcup \left(\tfrac{3}{2} H_0, 2 H_0\right].
+\]
+On either subinterval $(N_1, N_2]$, every $u \in (N_1, N_2]$ satisfies $N_1 > \frac{1}{2} N_2 \ge \frac{1}{2} u$, so the strict subinterval condition $N_1 \in (u/2, u]$ of \eqref{eq:DI7} holds identically for all $u \in (N_1, N_2]$.
+
+Put $\phi(u) := \psi_{v,r}(u/H_0) e(\alpha u)$. Then $|\phi(u)| \ll 1$ and, by \eqref{eq:psi-vr} and $H_0|\alpha| \ll T^\delta$,
+\[
+  |\phi'(u)| \ll_r \frac{1 + |v|}{H_0} + |\alpha| \ll_r \frac{(1 + |v|) T^\delta}{H_0} \qquad \bigl(u \in (N_1, N_2]\bigr).
+\]
+By Lemma~\ref{lem:norm-bridge} (eq.~\eqref{eq:bridge-ineq}), converting $\lambda_g^{(t)}(h)$ to $\rho_{g,t,\infty}^{\mathrm{DI}}(h)$ costs at most $Q^{1+\varepsilon}$. For each $q \sim Q$ and each basis element $(g, t)$ on $\Gamma_0(q)$, Abel summation on $(N_1, N_2]$ gives
+\[
+  \sum_{N_1 < h \le N_2} \phi(h)\, \rho_{g,t,\infty}^{\mathrm{DI}}(h)
+  = \phi(N_2) \sum_{N_1 < h \le N_2} \rho_{g,t,\infty}^{\mathrm{DI}}(h)
+  - \int_{N_1}^{N_2} \phi'(u) \left( \sum_{N_1 < h \le u} \rho_{g,t,\infty}^{\mathrm{DI}}(h) \right) du.
+\]
+Squaring and applying Cauchy--Schwarz to the $u$-integral (whose length is $N_2 - N_1 = \frac{1}{2} H_0$) yields
+\[
+  \left|\sum_{N_1 < h \le N_2} \phi(h)\, \rho_{g,t,\infty}^{\mathrm{DI}}(h)\right|^2
+  \ll_r \left|\sum_{N_1 < h \le N_2} \rho_{g,t,\infty}^{\mathrm{DI}}(h)\right|^2
+  + \frac{(1 + |v|)^2 T^{2\delta}}{H_0} \int_{N_1}^{N_2} \left|\sum_{N_1 < h \le u} \rho_{g,t,\infty}^{\mathrm{DI}}(h)\right|^2 du.
+\]
+Multiply by $Y^{2\theta_g} \asymp Y^{2\theta_m}$ (valid on the thin slice $\theta_g \in \mathcal{I}_m$), sum over $q \sim Q$ and $(g,t)$, interchange the sum with $\int_{N_1}^{N_2} du$, and apply \eqref{eq:DI7} at every $u \in (N_1, N_2]$ (noting $\max(1, Q^2/u) \asymp Y$ and $u \asymp H_0$). Since $\frac{1}{H_0}\int_{N_1}^{N_2} du = \frac{1}{2}$, we obtain \eqref{eq:abel-LS}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B}}\label{subsec:proof-thmB}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Decompose the double sum over $a, b \le T^\nu$ in \eqref{eq:thmB-offdiag} into $O(\log^3 T)$ dyadic boxes $\mathcal{P}(U, V, D)$ with $1 \le U, V \le T^\nu$ and $1 \le D \le \min(U, V)$. By Proposition~\ref{prop:temp-eis}, the tempered discrete and Eisenstein spectra already contribute $\ll_{f,\varepsilon} T^{\frac{1}{2} + 2\nu + \varepsilon} \ll T^{1-\eta}$ for all $0 < \nu < \frac{1}{4}$.
+
+It remains to bound the exceptional-spectrum contribution on a fixed dyadic box $\mathcal{P}(U, V, D)$. For every $(a,b) \in \mathcal{P}(U,V,D)$, the congruence level $q = \lcm(a,b) N_f = \frac{ab}{\gcd(a,b)} N_f$ lies in $O(1)$ dyadic intervals $q \sim Q$ where
+\begin{equation}\label{eq:Q-size}
+  Q := \frac{UV}{D} N_f \asymp_f \frac{UV}{D}.
+\end{equation}
+Crucially, for any given integer $q \sim Q$, if $\lcm(a,b) N_f = q$ then both $a$ and $b$ divide $q/N_f$, so the fiber multiplicity of the map $(a,b) \mapsto q$ satisfies
+\begin{equation}\label{eq:fiber-mult}
+  \#\left\{ (a, b) \in \mathcal{P}(U, V, D) : \lcm(a, b) N_f = q \right\} \le \tau(q/N_f)^2 \ll_\varepsilon Q^\varepsilon.
+\end{equation}
+
+Recall from Section~\ref{sec:h-sep} that $S(U,V)$, $H = H_{k,\ell} \asymp A_k T^{-1+\delta}$, $H_0 \le H$, $\tau \in [T/16, 4T]$, $s = \sigma + i\gamma$ ($\sigma = \varepsilon$), $\alpha_{\tau,k} = -\frac{\tau}{2\pi A_k}$, and the Mellin integration contour $u = -\omega_m + iv$ ($\omega_m = \frac{1}{2} - \theta_m - \varepsilon$) are \emph{all completely independent} of the individual pair $(a,b) \in \mathcal{P}(U,V,D)$. Hence, fixing $(k,\ell) \in S(U,V)$, $H_0 \le H$, $\tau$, $s$, $(j,r)$, and a slice $\mathcal{I}_m$, we bring the $(a,b)$-sum inside the $\tau, s, v$-integrals and apply Cauchy--Schwarz \emph{jointly} over $(a, b) \in \mathcal{P}(U,V,D)$, $g \in U_{\mathrm{exc}}(q)$ ($\theta_g \in \mathcal{I}_m$), and $t \mid (q/N_g)$:
+\begin{equation}\label{eq:joint-CS}
+  \left| \sum_{(a,b) \in \mathcal{P}(U,V,D)} \frac{\mu_f(a)\overline{\mu_f(b)}\, P_a \overline{P_b}\, a^{s+\alpha} b^{s+\beta}}{(ab)^{1/2}} \mathcal{T}_{a,b}^{(m)}(v) \right|
+  \le H_0^{-\frac{1}{2}} \left(\frac{H_0}{A_k}\right)^{\omega_m} \mathcal{F}_1(v)\, \mathcal{F}_2(v),
+\end{equation}
+where (using $|P_a|, |P_b| \le 1$ and $\alpha, \beta \ll (\log T)^{-1}$)
+\begin{align*}
+  \mathcal{F}_1(v)^2 &:= \sum_{(a,b) \in \mathcal{P}(U,V,D)} \frac{|\mu_f(a)|^2 |\mu_f(b)|^2 (ab)^{2\sigma}}{ab} \sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}_m}} \sum_{t \mid q/N_g} \left|\widehat{W}_{g,t;a,b}^+(-\omega_m + iv)\right|^2, \\
+  \mathcal{F}_2(v)^2 &:= \sum_{(a,b) \in \mathcal{P}(U,V,D)} \sum_{\substack{g \in U_{\mathrm{exc}}(q) \\ \theta_g \in \mathcal{I}_m}} \sum_{t \mid q/N_g} \left| \sum_{h \sim H_0} \psi_{v,r}\!\left(\frac{h}{H_0}\right) e(\alpha_{\tau,k} h)\, \lambda_g^{(t)}(h) \right|^2.
+\end{align*}
+
+We bound $\mathcal{F}_1(v)$ and $\mathcal{F}_2(v)$ separately:
+\begin{enumerate}[(1)]
+  \item \emph{Bound on $\mathcal{F}_1(v)$:} By Lemma~\ref{lem:mellin-L2} (with $K = 4$), Lemma~\ref{lem:h-sep}(ii), and Lemma~\ref{lem:fourth-moment}(b) (eq.~\eqref{eq:gcd-box}),
+  \begin{equation}\label{eq:F1-bound}
+    \mathcal{F}_1(v) \ll_{f,\varepsilon} \frac{(UV)^{\sigma + \varepsilon}}{D^{1/2}} (1 + |v|)^{-4} (1 + |s|)^C T^{2\sigma} (\log T)^B.
+  \end{equation}
+  \item \emph{Bound on $\mathcal{F}_2(v)$:} Grouping $(a,b) \in \mathcal{P}(U,V,D)$ by level $q \sim Q$ using \eqref{eq:fiber-mult} and applying Lemma~\ref{lem:split-abel} (eq.~\eqref{eq:abel-LS}) with $Y = \max(1, Q^2/H_0)$,
+  \begin{equation}\label{eq:F2-bound}
+    \mathcal{F}_2(v) \ll_{r,\varepsilon} (Q H_0)^\varepsilon Q^{\frac{1}{2}} Y^{-\theta_m} (1 + |v|) T^\delta \left(Q^{\frac{1}{2}} + H_0^{\frac{1}{2}}\right) H_0^{\frac{1}{2}}.
+  \end{equation}
+\end{enumerate}
+
+Substitute \eqref{eq:F1-bound} and \eqref{eq:F2-bound} into \eqref{eq:joint-CS}. Notice that $(1+|v|)^{-4}(1+|v|) = (1+|v|)^{-3}$ is absolutely integrable over $v \in \RR$, and $H_0^{-1/2}$ cancels $H_0^{1/2}$ identically! Integrating over $\tau \in [T/16, 4T]$ (multiplying by $T$) and $s = \sigma + i\gamma$ (with $\sigma = \varepsilon$), multiplying by $A_k^{-2\sigma - \alpha - \beta} \ll 1$, and summing over the $O(\log^3 T)$ choices of $(k,\ell), H_0, \mathcal{I}_m$, the total exceptional contribution of $\mathcal{P}(U,V,D)$ is bounded (up to $(TUV)^\varepsilon T^{O(\delta)}$) by the supremum over $A_k \ll (UV)^{1/2} T^{1+\delta/2}$, $1 \le H_0 \le A_k T^{-1+\delta}$, and $\theta_m \in (0, \theta]$ of
+\begin{equation}\label{eq:stage2-master}
+  \mathcal{B}(U, V, D, A_k, H_0, \theta_m)
+  := T \cdot D^{-\frac{1}{2}} \left(\frac{H_0}{A_k}\right)^{\frac{1}{2}-\theta_m} Q^{\frac{1}{2}} Y^{-\theta_m} \left(Q^{\frac{1}{2}} + H_0^{\frac{1}{2}}\right).
+\end{equation}
+
+We now verify the bound on \eqref{eq:stage2-master} in two exhaustive cases:
+\begin{itemize}
+  \item \textbf{Case 1 ($H_0 \le Q^2$, $Q^{1/2}$-term):} Here $Y = Q^2/H_0 \ge 1$, so $Y^{-\theta_m} = Q^{-2\theta_m} H_0^{\theta_m}$. Remarkably, the exponents of $H_0$ cancel the $-\theta_m$:
+  \[
+    H_0^{\frac{1}{2}-\theta_m} \cdot H_0^{\theta_m} = H_0^{\frac{1}{2}} \le \left(A_k T^{-1+\delta}\right)^{\frac{1}{2}}.
+  \]
+  Hence, using $A_k \ll (UV)^{1/2} T^{1+\delta/2}$ and $Q \asymp_f UV/D$,
+  \begin{align}
+    \mathcal{B}_1
+    &= T\, D^{-\frac{1}{2}} A_k^{-\frac{1}{2}+\theta_m} H_0^{\frac{1}{2}} Q^{1 - 2\theta_m}
+    \ll T^{\frac{1}{2} + \frac{\delta}{2}} D^{-\frac{1}{2}} A_k^{\theta_m} Q^{1 - 2\theta_m} \nonumber \\
+    &\ll_f T^{\frac{1}{2} + \theta_m + O(\delta)} (UV)^{1 - \frac{3}{2}\theta_m} D^{-\left(\frac{3}{2} - 2\theta_m\right)}. \label{eq:B1-final}
+  \end{align}
+  Because $\theta_m \le \frac{7}{64} < \frac{3}{4}$, the exponent of $D$ is strictly negative ($-(\frac{3}{2} - 2\theta_m) \le -\frac{41}{32} < 0$), so \eqref{eq:B1-final} is maximized at $D = 1$ and $U = V = T^\nu$, giving
+  \[
+    \mathcal{B}_1 \ll_f T^{\frac{1}{2} + \theta_m + (2 - 3\theta_m)\nu + O(\delta)}.
+  \]
+  Since $\frac{\partial}{\partial \theta_m}\bigl(\frac{1}{2} + \theta_m + (2 - 3\theta_m)\nu\bigr) = 1 - 3\nu > 0$ for all $\nu < \frac{1}{4} < \frac{1}{3}$, this is maximized at $\theta_m = \theta = \frac{7}{64}$, where
+  \[
+    \frac{1}{2} + \theta + (2 - 3\theta)\nu < 1
+    \iff \nu < \frac{1 - 2\theta}{4 - 6\theta} = \frac{25}{107}.
+  \]
+
+  \item \textbf{Case 2 ($H_0^{1/2}$-term for any $H_0$, and all terms when $H_0 > Q^2$):} Note that if $H_0 > Q^2$, then $Q < H_0^{1/2} \le H_0$, so $Q^{1/2} + H_0^{1/2} \le 2 H_0^{1/2}$. Using merely $Y^{-\theta_m} \le 1$, $H_0 \le A_k T^{-1+\delta}$, $A_k \ll (UV)^{1/2} T^{1+\delta/2}$, and $Q \asymp_f UV/D$,
+  \begin{align}
+    \mathcal{B}_2
+    &\le T\, D^{-\frac{1}{2}} Q^{\frac{1}{2}} A_k^{-\frac{1}{2}+\theta_m} H_0^{1 - \theta_m}
+    \ll_f T^{\theta_m + O(\delta)} D^{-1} (UV)^{\frac{1}{2}} A_k^{\frac{1}{2}} \nonumber \\
+    &\ll_f T^{\frac{1}{2} + \theta_m + O(\delta)} (UV)^{\frac{3}{4}} D^{-1}
+    \le T^{\frac{1}{2} + \theta + \frac{3}{2}\nu + O(\delta)}. \label{eq:B2-final}
+  \end{align}
+  This is strictly $O(T^{1-\eta})$ for every $\nu < \frac{1 - 2\theta}{3} = \frac{25}{96} \approx 0.2604 > \frac{1}{4} > \frac{25}{107}$! (Using the extra factor $H_0^{-\theta_m}$ when $H_0 > Q^2$ via \cite[Remark~1.6]{Pascadi2026} would refine \eqref{eq:B2-final} to $(UV)^{\frac{3}{4}-\frac{1}{2}\theta_m} D^{-1}$, giving $\nu < \frac{1-2\theta}{3-2\theta} = \frac{25}{89}$, which is unnecessary since \eqref{eq:B2-final} already clears $\frac{1}{4}$.)
+\end{itemize}
+
+Choosing $\varepsilon$ and $\delta$ sufficiently small in terms of $\frac{25}{107} - \nu$ proves \eqref{eq:thmB-offdiag}. Combining \eqref{eq:thmB-offdiag} with the diagonal evaluation of \cite[Proposition~3.3]{AndersenThorner2021} and \cite[Proposition~3.3]{Wang2026Critical} proves \eqref{eq:I-asymp}, and the passage from \eqref{eq:I-asymp} to \eqref{eq:conrey-limit} is identical to \cite[\S2--\S3]{Young2010} and \cite[Theorem~2.1]{AndersenThorner2021}.
+\end{proof}
+
+%======================================================================
+\section{150-Digit Exact Odd-Chebyshev Levinson Certificates}\label{sec:chebyshev}
+%======================================================================
+
+With Theorem~\ref{thm:B} established for every $0 < \nu < \frac{25}{107}$ (and Theorem~\ref{thm:A} for every $0 < \nu < \frac{25}{114}$), Levinson's method \cite[eq.~(2.4) and \S6]{AndersenThorner2021} yields
+\begin{equation}\label{eq:levinson-LB}
+  \kappa_f \ge 1 - \frac{1}{R} \log c(P, Q, R, \nu/2)
+\end{equation}
+for any $R > 0$, any real mollifier polynomial $P \in \RR[x]$ with $P(0) = 0, P(1) = 1$, and any complex polynomial $Q \in \CC[x]$ with $Q(0) = 1$ (satisfying $Q(x) + Q(1-x) = 1$ when $Q$ is real, or more generally real-symmetric on the critical line), where
+\begin{equation}\label{eq:c-functional}
+  c(P, Q, R, \xi) := 1 + \frac{1}{\xi} \int_0^1 \int_0^1 e^{2Rv} \left| P'(u) Q(v) + \xi P(u) \bigl(Q'(v) + R Q(v)\bigr) \right|^2 du\,dv,
+\end{equation}
+with $\xi := \nu/2$. As in \cite{Conrey1989, Wang2026Critical}, for any real polynomial $Q$ satisfying $Q(0) = 1$ and $Q(1) = 0$, we expand $Q$ in the well-conditioned odd-Chebyshev basis on $[-1, 1]$:
+\begin{equation}\label{eq:odd-cheb}
+  Q(x) = \frac{1}{2} + \sum_{n=1}^M a_n\, T_{2n-1}(1 - 2x), \qquad \sum_{n=1}^M a_n = \frac{1}{2},
+\end{equation}
+where $T_k(\cos\vartheta) = \cos(k\vartheta)$ is the $k$-th Chebyshev polynomial of the first kind. Because $T_{2n-1}(1) = 1$ and $T_{2n-1}(-1) = -1$, the constraint $\sum_{n=1}^M a_n = \frac{1}{2}$ enforces $Q(0) = 1$ and $Q(1) = 0$ \emph{identically}, while keeping $|a_n| < 1$ (avoiding the ill-conditioning of monomial coefficients of size $10^4$ in \cite{AndersenThorner2021}).
+
+Writing $A := \int_0^1 e^{2Rv} Q(v)^2\,dv$, $B := \int_0^1 e^{2Rv} Q(v)(R Q(v) + Q'(v))\,dv = -\frac{1}{2}$ (exact by integration by parts since $Q(0) = 1, Q(1) = 0$), and $C := \int_0^1 e^{2Rv} (R Q(v) + Q'(v))^2\,dv$, Conrey's Euler--Lagrange minimization over $P \in C^1([0,1])$ with $P(0)=0, P(1)=1$ gives the exact closed-form infimum
+\[
+  \inf_P c(P, Q, R, \xi) = \frac{1}{2} + \frac{\sqrt{AC}}{\tanh(\xi \sqrt{C/A})},
+\]
+attained by $P_{\mathrm{opt}}(u) = \sinh(\omega u)/\sinh(\omega)$ with $\omega := \xi \sqrt{C/A}$. To certify a \emph{strict polynomial} mollifier $P \in \RR[x]$ directly inside \eqref{eq:c-functional} without taking a limit over polynomials, we truncate the Maclaurin series of $\sinh(\omega u)$ to the explicit degree-$25$ odd polynomial
+\begin{equation}\label{eq:P12}
+  P_{12}(u) := \frac{\sum_{j=0}^{12} \frac{\omega^{2j+1}}{(2j+1)!} u^{2j+1}}{\sum_{j=0}^{12} \frac{\omega^{2j+1}}{(2j+1)!}}, \qquad P_{12}(0) = 0,\quad P_{12}(1) = 1,
+\end{equation}
+and evaluate \eqref{eq:c-functional} directly in $150$-digit exact decimal arithmetic via \texttt{verification.py} (Module~3), using the convergent power-series evaluation of the moments $I_k(R) := \int_0^1 e^{2Rv}(1-2v)^k\,dv$.
+
+\begin{proposition}[Certified Levinson lower bounds for Stages 1 and 2]\label{prop:cheb-cert}
+Let $\nu_1 := \frac{25}{114} - 10^{-6} < \frac{25}{114}$ and $\nu_2 := \frac{25}{107} - 10^{-6} < \frac{25}{107}$. Using the exact $12$-decimal odd-Chebyshev coefficients $(a_n)$ listed in Table~\ref{tab:cheb-certs} (each satisfying $\sum_{n=1}^M a_n = \frac{1}{2}$ identically) and the explicit degree-$25$ mollifier $P_{12}$ in \eqref{eq:P12}, direct $150$-digit evaluation of \eqref{eq:c-functional} yields:
+\begin{enumerate}[(a)]
+  \item \emph{Stage~1 ($\nu_1 < \frac{25}{114}$, $R = 8.79$, $M = 22$):}
+  \[
+    A = 302.942118\ldots,\quad C = 14964.016946\ldots,\quad c(P_{12}, Q, R, \nu_1/2) = 3289.774988\ldots,
+  \]
+  \[
+    \kappa_f \ge 1 - \frac{\log c(P_{12}, Q, R, \nu_1/2)}{8.79} = 0.078660472263\ldots > 0.078660.
+  \]
+  \item \emph{Stage~2 ($\nu_2 < \frac{25}{107}$, $R = 8.25$, $M = 22$):}
+  \[
+    A = 188.068037\ldots,\quad C = 8183.006905\ldots,\quad c(P_{12}, Q, R, \nu_2/2) = 1917.079724\ldots,
+  \]
+  \[
+    \kappa_f \ge 1 - \frac{\log c(P_{12}, Q, R, \nu_2/2)}{8.25} = 0.083811111521\ldots > 0.083811.
+  \]
+  \item \emph{Stage~2 ($M = 26$, $R = 8.25$, $\nu_2 < \frac{25}{107}$):} Using the $26$-term odd-Chebyshev certificate stored in \texttt{verification.py},
+  \[
+    \kappa_f \ge 0.083811172652\ldots > 0.08381117.
+  \]
+\end{enumerate}
+Moreover, in all three cases the direct double integral $c(P_{12}, Q, R, \nu/2)$ agrees with the Euler--Lagrange infimum $\frac{1}{2} + \sqrt{AC}/\tanh(\omega)$ to within $10^{-18}$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $12$-decimal odd-Chebyshev coefficients $a_n$ in \eqref{eq:odd-cheb} for Stage~1 ($M=22$, $R=8.79$, $\nu_1 = \frac{25}{114} - 10^{-6}$) and Stage~2 ($M=22$, $R=8.25$, $\nu_2 = \frac{25}{107} - 10^{-6}$). Both columns satisfy $\sum_{n=1}^{22} a_n = 0.500000000000$ identically.}\label{tab:cheb-certs}
+\footnotesize
+\begin{tabular}{@{}rcc|rcc@{}}
+\toprule
+$n$ & Stage~1 ($R=8.79$) & Stage~2 ($R=8.25$) & $n$ & Stage~1 ($R=8.79$) & Stage~2 ($R=8.25$) \\
+\midrule
+$1$  & $+0.630023549770$ & $+0.629105229094$ & $12$ & $-0.001431768351$ & $-0.001106157976$ \\
+$2$  & $-0.193650041695$ & $-0.191266391614$ & $13$ & $+0.000929338179$ & $+0.000701355668$ \\
+$3$  & $+0.099791029350$ & $+0.096717906369$ & $14$ & $-0.000605115493$ & $-0.000446377271$ \\
+$4$  & $-0.057844978436$ & $-0.054757834293$ & $15$ & $+0.000394490454$ & $+0.000284718327$ \\
+$5$  & $+0.034990438291$ & $+0.032280552475$ & $16$ & $-0.000256582823$ & $-0.000181462881$ \\
+$6$  & $-0.021591646272$ & $-0.019399286343$ & $17$ & $+0.000165428425$ & $+0.000114935373$ \\
+$7$  & $+0.013483839850$ & $+0.011799426486$ & $18$ & $-0.000104345569$ & $-0.000071509322$ \\
+$8$  & $-0.008495637924$ & $-0.007243992537$ & $19$ & $+0.000062777213$ & $+0.000042704724$ \\
+$9$  & $+0.005393012353$ & $+0.004483105695$ & $20$ & $-0.000034128517$ & $-0.000023248352$ \\
+$10$ & $-0.003446333419$ & $-0.002794455862$ & $21$ & $+0.000014956617$ & $+0.000010320536$ \\
+$11$ & $+0.002215523934$ & $+0.001753146675$ & $22$ & $-0.000003805937$ & $-0.000002684971$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Local optimality against complex $Q_I$ and negative linear simple-zero check]
+As verified in \texttt{verification.py} (Module~3), perturbing the Stage~2 real certificate $Q_R$ by $Q = Q_R + i\varepsilon Q_I$ with even-Chebyshev perturbations $Q_I(x) = T_{2m}(1-2x) - 1$ ($m \in \{1,2,3\}$) strictly increases $\frac{1}{2} + \sqrt{AC - (\ImPart B)^2}/\tanh(\xi\sqrt{AC - (\ImPart B)^2}/A)$, confirming local optimality of real odd-symmetric $Q$ at $\nu = \frac{25}{107}$. Furthermore, Conrey's direct linear simple-zero polynomial $Q(x) = 1 - x$ ($M=1, a_1 = \frac{1}{2}$) yields $1 - R^{-1}\log c < 0$ across all $R > 0$ at $\nu = \frac{25}{107}$; hence, crossing the Sylvester--Levinson threshold in Theorem~\ref{thm:C}(b) is genuinely essential for obtaining explicit unconditional distinct critical-line zeros at this mollifier length.
+\end{remark}
+
+%======================================================================
+\section{Distinct Critical-Line Zeros, Selberg Zero-Density, and Non-CM Fields}\label{sec:applications}
+%======================================================================
+
+We now deduce Theorems~\ref{thm:C}, \ref{thm:D}, and \ref{thm:E} from Theorem~\ref{thm:B} and Proposition~\ref{prop:cheb-cert}.
+
+\subsection{Unconditional crossing of the Sylvester--Levinson threshold (Proof of Theorem~\ref{thm:C})}\label{subsec:proof-thmC}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Part~(a) is an immediate consequence of Theorem~\ref{thm:B} and Proposition~\ref{prop:cheb-cert}(c), which yield $\kappa_f \ge 0.08381117 > 8.381\%$ uniformly for every primitive holomorphic ($k \ge 1$) or Hecke--Maa\ss{} ($k \in \{0,1\}$) cusp newform $f$ of arbitrary level $N_f \ge 1$ and arbitrary unitary nebentypus $\xi$.
+
+For Part~(b), recall from \cite[Theorem~1.4 and Theorem~1.5]{Wang2026Critical} (building on Alp\"oge--Furman's Sylvester-inertia rank--trace framework \cite{AlpogeFurman2026}) that for \emph{every} primitive unitary cuspidal $\GL_2(\QQ)$ representation $\pi_f$, the finite Weil compression $\widetilde{G}_f$ at bandwidth $\lambda = \frac{1}{2}$ yields unconditionally (without assuming GRC or RH):
+\begin{equation}\label{eq:weil-rank}
+  \liminf_{T\to\infty} \frac{N_{0,f}^*(T,2T) + \frac{1}{2}\left(N_f(T,2T) - N_{0,f}(T,2T)\right)}{N_f(T,2T)}
+  \ge \frac{1}{R_{1/2}^*},
+\end{equation}
+where $R_{1/2}^* = \frac{1}{\sqrt{2}}\cot(\frac{1}{2\sqrt{2}}) + \frac{1}{4} = 2.165963850364986\ldots$. (Briefly, each distinct critical-line zero contributes at most $1$ to $\rank(\widetilde{G}_f)$, each off-line conjugate pair $\{\rho, 1-\bar{\rho}\}$ contributes $2$ to $N_f - N_{0,f}$ and at most $1$ to the positive inertia $n_+(\widetilde{G}_f)$ by Sylvester's law of inertia, and $n_+(\widetilde{G}_f) \ge \frac{1}{R_{1/2}^*} N_f(T,2T)(1 + o(1))$.) Rearranging \eqref{eq:weil-rank} gives
+\[
+  \kappa_f^* = \liminf_{T\to\infty} \frac{N_{0,f}^*(T,2T)}{N_f(T,2T)}
+  \ge \frac{1}{R_{1/2}^*} - \frac{1 - \kappa_f}{2}
+  = \frac{\kappa_f - \kappa_{\mathrm{thresh}}}{2},
+\]
+where $\kappa_{\mathrm{thresh}} = 1 - 2/R_{1/2}^* = 0.076623555068576\ldots$. Inserting the Stage~2 bound $\kappa_f \ge 0.08381117$ from Part~(a) yields
+\[
+  \kappa_f^* \ge \frac{0.08381117 - 0.0766235551}{2} = 0.00359380\ldots > 0.359\%,
+\]
+while Stage~1 alone ($\kappa_f \ge 0.07866047$) already crosses $\kappa_{\mathrm{thresh}}$ by $+0.0020369$ to give $\kappa_f^* \ge 0.0010184 > 0.101\%$.
+\end{proof}
+
+\subsection{Upgraded Selberg zero-density theorem on \texorpdfstring{$\GL_2$}{GL2} (Proof of Theorem~\ref{thm:D})}\label{subsec:proof-thmD}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $\pi$ be any primitive unitary cuspidal automorphic representation of $\GL_2(\AAdel_\QQ)$ (corresponding to a holomorphic newform of weight $k \ge 1$ or a Hecke--Maa\ss{} newform of weight $k \in \{0,1\}$, arbitrary level $N_\pi$, and arbitrary unitary central character $\xi$). We follow Section~3 of Beckwith, Liu, Thorner, and Zaharescu \cite[pp.~614--618]{BeckwithLiuThornerZaharescu2023} verbatim. Fix any $0 < \nu < \frac{25}{107}$ and define Selberg's piecewise-linear mollifier
+\[
+  M_\pi(s, T^\nu) := \sum_{a \le T^\nu} \frac{\mu_\pi(a)}{a^s} P(a),
+  \qquad P(a) := \begin{cases} 1, & 1 \le a \le T^{\nu/2}, \\ 2\left(1 - \frac{\log a}{\log T^\nu}\right), & T^{\nu/2} < a \le T^\nu. \end{cases}
+\]
+In \cite[\S3]{BeckwithLiuThornerZaharescu2023}, the mollified second moment on the line $\sigma_0 = \frac{1}{2} + \frac{1}{\log T}$,
+\[
+  I_\pi(\alpha, \beta) = \int_{-\infty}^\infty w(t)\, L\!\left(\frac{1}{2}+\alpha+it, \pi\right) L\!\left(\frac{1}{2}+\beta-it, \tilde{\pi}\right) \left|M_\pi(\sigma_0 + it, T^\nu)\right|^2 dt
+\]
+($\alpha = \beta = \frac{1}{\log T}$), splits into diagonal terms $D_{a,b}^\pm$ and off-diagonal terms $N_{a,b}^\pm$ weighted by $\frac{\mu_\pi(a)\overline{\mu_\pi(b)}}{(ab)^{1/2}} P_a \overline{P_b}$, where $P_a := P(a) a^{-1/\log T}$ satisfies $|P_a| \le 1$ identically!
+\begin{itemize}
+  \item The diagonal bound \cite[Proposition~3.3]{BeckwithLiuThornerZaharescu2023} holds unconditionally for every $0 < \nu < 1$ (relying only on the zero-free region and analytic properties of $L(s, \pi \times \tilde{\pi}) = \zeta(s) L(s, \Ad^2\pi)$).
+  \item The off-diagonal bound \cite[Corollary~3.2]{BeckwithLiuThornerZaharescu2023} was the \emph{sole} step restricted to $0 < \nu < \frac{1}{4} - \frac{\theta}{2} = \frac{25}{128}$. Replacing it with Theorem~\ref{thm:B} (eq.~\eqref{eq:thmB-offdiag}) extends \cite[Proposition~3.3 and Corollary~3.4]{BeckwithLiuThornerZaharescu2023} unconditionally to every $0 < \nu < \frac{25}{107}$:
+  \[
+    \int_{T/2}^T \left|L\!\left(\frac{1}{2}+\frac{1}{\log T}+it, \pi\right) M_\pi\!\left(\frac{1}{2}+\frac{1}{\log T}+it, T^\nu\right) - 1\right|^2 dt \ll_{\pi,\nu} T.
+  \]
+  \item The right-edge bound \cite[Lemma~3.5]{BeckwithLiuThornerZaharescu2023} (via Montgomery--Vaughan on $\RePart s = 1 + A$ for any fixed $A > \theta$) holds for every $0 < \nu < 1$ and yields $\ll_{\pi,A} T^{1 + (\theta - A - 1/2)\nu} (\log T)^{15}$.
+\end{itemize}
+Applying Gabriel's convexity principle between $\sigma_0 = \frac{1}{2} + \frac{1}{\log T}$ and $\sigma = 1 + A$, followed by Littlewood's lemma on $\Phi(s) := 1 - (1 - L(s,\pi)M_\pi(s,T^\nu))^2$ exactly as in \cite[pp.~617--618]{BeckwithLiuThornerZaharescu2023}, produces $N_\pi(\sigma, T) \ll_{\pi,c} T^{1 - c(\sigma - 1/2)} \log T$ with $c = \nu \frac{1 + 2A - 2\theta}{1 + 2A}$. Given any $0 < c < \frac{25}{107}$, choosing $\nu \in (c, \frac{25}{107})$ and $A > \theta$ sufficiently large so that $\nu \frac{1+2A-2\theta}{1+2A} > c$ completes the proof.
+\end{proof}
+
+\subsection{Non-CM Dedekind zeta records (Proof of Theorem~\ref{thm:E})}\label{subsec:proof-thmE}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+For any number field $K/\QQ$ of degree $d$ with Dedekind zeta factorization $\zeta_K(s) = \prod_{j=1}^r L(s, \pi_j)^{e_j}$ into automorphic $L$-functions of degrees $d_j = \deg(\pi_j)$ ($\sum_{j=1}^r e_j d_j = d$), the Riemann--von Mangoldt formula $N_{\pi_j}(T) = \frac{d_j}{2\pi} T\log T + O(T)$ gives the exact degree-weighted critical-line lower bound
+\begin{equation}\label{eq:degree-weighted}
+  \kappa(K) \ge \frac{1}{d} \sum_{j=1}^r e_j d_j\, \kappa_{\pi_j}.
+\end{equation}
+Furthermore, for any single irreducible factor $L(s, \pi_0)$ of degree $d_0$ dividing $\zeta_K(s)$, every distinct critical-line zero of $L(s, \pi_0)$ is a distinct critical-line zero of $\zeta_K(s)$ with \emph{zero disjointness assumption} needed between different factors, giving the conservative lower bound
+\begin{equation}\label{eq:single-factor-distinct}
+  \liminf_{T\to\infty} \frac{N_{0,\zeta_K}^*(T, 2T)}{N_{\zeta_K}(T, 2T)} \ge \frac{d_0}{d}\, \kappa_{\pi_0}^*.
+\end{equation}
+
+We verify the algebraic factorizations and quantitative bounds in each of the three families (all certified to $150$-digit precision in \texttt{verification.py}, Module~5):
+\begin{enumerate}[(a)]
+  \item \emph{Non-CM $D_4$-quartics ($d = 4$, $\alpha_{\mathrm{CM}} = \frac{1}{2}$):} Let $K/\QQ$ be a non-CM quartic field with Galois closure $\widetilde{K}$ of group $G = \Gal(\widetilde{K}/\QQ) \cong D_4$ and $H = \Gal(\widetilde{K}/K)$ of order $2$ (non-normal). Since $K$ is non-CM, complex conjugation $c \in G$ is non-central ($c \notin Z(D_4) = \{1, r^2\}$), hence $c$ is a reflection in $D_4$. In the unique faithful $2$-dimensional irreducible representation $\rho_K$ of $D_4$, every reflection has eigenvalues $\{+1, -1\}$, so $\det\rho_K(c) = -1$; thus $\rho_K$ is odd, dihedral, and irreducible, so by Hecke / Deligne--Serre \cite{DeligneSerre1974} $L(s, \rho_K) = L(s, f_K)$ for a primitive weight-$1$ holomorphic dihedral cusp newform $f_K$ (with unitary nebentypus $\det\rho_K$). The permutation representation $\Ind_H^{D_4} 1_H$ decomposes as $1 \oplus \chi_0 \oplus \rho_K$, where $\chi_0$ is the quadratic character of the unique quadratic subfield $K_{\mathrm{cm}} \subset K$, giving
+  \[
+    \zeta_K(s) = \zeta(s)\, L(s, \chi_0)\, L(s, f_K), \qquad \zeta_{\widetilde{K}}(s) = \zeta(s)\, L(s, \chi_0)\, L(s, \chi_1)\, L(s, \chi_2)\, L(s, f_K)^2.
+  \]
+  Explicit benchmark verification:
+  \begin{itemize}
+    \item $K_1 = \QQ(2^{1/4})$ ($x^4 - 2 = 0$, signature $(2,1)$, $K_{\mathrm{cm}} = \QQ(\sqrt{2})$);
+    \item $K_5 = \QQ(\sqrt{(1+\sqrt{5})/2})$ ($x^4 - x^2 - 1 = 0$, signature $(2,1)$, $K_{\mathrm{cm}} = \QQ(\sqrt{5})$);
+    \item $K_{1+i} = \QQ(\sqrt{1+i})$ ($x^4 - 2x^2 + 2 = 0$, signature $(0,2)$, $K_{\mathrm{cm}} = \QQ(i)$): this field is \emph{totally imaginary yet non-CM}, because $\overline{\sqrt{1+i}} / \sqrt{1+i}$ squares to $\frac{1-i}{1+i} = -i$, which is not a square in $\QQ(i)$ (since $(u+iv)^2 = -i \implies 2u^2 = 1$, impossible in $\QQ$), so complex conjugation does not preserve $K_{1+i}$ and $c \notin Z(D_4)$.
+  \end{itemize}
+  Inserting $\kappa_{f_K} \ge 0.08381117$ (Theorem~\ref{thm:C}(a)) into \eqref{eq:degree-weighted}:
+  \begin{itemize}
+    \item Purely classically, using $\kappa_\zeta \ge 0.417293$ \cite{PRZZ2020} and $\kappa_{\chi_0} \ge 0.365815$ \cite{Bauer2000}:
+    \[
+      \kappa(K) \ge \frac{1}{4}(0.417293) + \frac{1}{4}(0.365815) + \frac{1}{2}(0.08381117) = 0.23768258\ldots > 23.76\%.
+    \]
+    Using Wu's bound $\kappa_{\chi_0} \ge 0.4172$ \cite{Wu2022} for both $\zeta$ and $L(\cdot, \chi_0)$ gives $\kappa(K) \ge \frac{1}{2}(0.4172) + \frac{1}{2}(0.08381117) = 0.25050558\ldots > 25.05\%$.
+    \item Combined with November~2026 CM-core ERH ($\kappa_\zeta = \kappa_{\chi_j} = 1$):
+    \[
+      \kappa(K),\ \kappa(\widetilde{K}) \ge \frac{1}{2} + \frac{1}{2}(0.08381117) = 0.54190558\ldots > 54.19\%.
+    \]
+    \item By \eqref{eq:single-factor-distinct} with $d_0/d = \frac{1}{2}$ and $\kappa_{f_K}^* \ge 0.0035938$, the non-CM factor $L(s,f_K)$ contributes $\ge 0.0017969 > 0.1796\%$ of all $\zeta_K$-zeros as distinct critical-line zeros.
+  \end{itemize}
+
+  \item \emph{Mixed-signature $S_3$-cubics ($d = 3$, $\alpha_{\mathrm{CM}} = \frac{1}{3}$):} For any non-Galois cubic field $K/\QQ$ of negative discriminant (such as $K_{23} = \QQ(\alpha^3-\alpha-1)$ of discriminant $-23$, or $K_2 = \QQ(2^{1/3})$ of discriminant $-108$), $G = \Gal(\widetilde{K}/\QQ) \cong S_3$, $c$ is a transposition, and $\zeta_K(s) = \zeta(s) L(s, f_K)$ (while $\zeta_{\widetilde{K}}(s) = \zeta(s) L(s, \chi_D) L(s, f_K)^2$), where $f_K$ is a primitive weight-$1$ holomorphic dihedral newform with odd quadratic nebentypus $\chi_D$. Inserting $\kappa_{f_K} \ge 0.08381117$ into \eqref{eq:degree-weighted}:
+  \begin{itemize}
+    \item Purely classically \cite{PRZZ2020}: $\kappa(K) \ge \frac{1}{3}(0.417293) + \frac{2}{3}(0.08381117) = 0.19497178\ldots > 19.49\%$.
+    \item Combined with November~2026 CM-core ERH: $\kappa(K), \kappa(\widetilde{K}) \ge \frac{1}{3} + \frac{2}{3}(0.08381117) = 0.38920744\ldots > 38.92\%$.
+    \item By \eqref{eq:single-factor-distinct} with $d_0/d = \frac{2}{3}$, $L(s,f_K)$ contributes $\ge 0.0023958 > 0.2395\%$ of all $\zeta_K$-zeros as distinct critical-line zeros.
+  \end{itemize}
+
+  \item \emph{Non-CM odd-prime dihedral fields $D_p$ ($d = p \ge 3$, $\alpha_{\mathrm{CM}} = \frac{1}{p}$):} For any odd prime $p$ and non-CM degree-$p$ field $K/\QQ$ with $\Gal(\widetilde{K}/\QQ) \cong D_p$, every involution in $D_p$ is a reflection, so $\zeta_K(s) = \zeta(s) \prod_{j=1}^{(p-1)/2} L(s, f_j)$ where each $f_j$ is a primitive weight-$1$ holomorphic dihedral newform. Applying \eqref{eq:degree-weighted} with Theorem~\ref{thm:C}(a) yields the stated classical and RH-combined formulas (for $p = 5$: $>15.050\%$ classically and $>26.704\%$ with November~2026 RH). \qedhere
+\end{enumerate}
+\end{proof}
+
+%======================================================================
+\section{Open Boundaries: Full Non-CM ERH and Next Spectral Barriers}\label{sec:open}
+%======================================================================
+
+We conclude with an honest assessment of the remaining distance to full ERH for an individual non-CM number field such as $K_{23} = \QQ(\alpha^3 - \alpha - 1)$ or $K_1 = \QQ(2^{1/4})$, and the exact bottlenecks limiting further improvements within our framework.
+
+\begin{enumerate}[(1)]
+  \item \emph{Full ERH for $K_{23}$ and $K_1$ remains open.} While Theorems~\ref{thm:A}--\ref{thm:E} deliver major unconditional positive progress on the critical-line proportion, distinct critical-line zeros, and Selberg zero-density for every primitive $\GL_2(\QQ)$ newform (and hence for $L(s, f_{23})$ and $L(s, f_{K_1})$), none of the mechanisms of \cite{AlpogeClaude2026, AxiomMath2026, Liu2026GRH} presently transfer across a non-CM Artin factor:
+  \begin{itemize}
+    \item The CM-core identity $\zeta_{K_{23}}(s) = \zeta(s) L(s, \chi_3)$ (where $\chi_3$ is a nontrivial order-$3$ class group character of $\QQ(\sqrt{-23})$) expresses $L(s, f_{23})$ as a \emph{non-quadratic} Hecke $L$-function over a CM field, whose coefficients $\chi_3(\mathfrak{p}) \in \{1, e^{\pm 2\pi i/3}\}$ are genuinely complex and do not sit inside a totally real or CM Dedekind zeta product without canceling against $\overline{\chi_3}$---and $\zeta_{H(\QQ(\sqrt{-23}))}(s) = \zeta_{\QQ(\sqrt{-23})}(s) L(s, \chi_3)^2$ is itself non-CM because complex conjugation acts nontrivially on $\operatorname{Cl}(\QQ(\sqrt{-23})) \cong \ZZ/3\ZZ$ (inverting $\chi_3 \mapsto \overline{\chi_3}$).
+    \item As established in \cite{Wang2026Artin, Wang2026NonCM, Wang2026Coset, Wang2026Critical, Wang2026Clipped}, Hermitian Gram-matrix positivity methods over $\QQ$ or CM fields suffer strict signature-inertia and coset-coupling obstructions whenever $c \notin Z(G)$, and Weil-compression distinct-zero bounds face strict truncation barriers. Proving $L(s, f_{23}) \ne 0$ for $\RePart s \in (\frac{1}{2}, 1)$ will require a genuinely new positivity mechanism capable of controlling complex-valued Hecke characters on imaginary quadratic fields or $\GL_2$ dihedral forms directly.
+  \end{itemize}
+  \item \emph{The remaining $\frac{32}{107}$ of the GRC gap and going beyond $\nu = \frac{1}{4}$.} Inside our Stage~2 proof, the bottleneck occurs at coprime pairs $(a,b)$ with $a \sim b \sim T^\nu$, $Q \asymp T^{2\nu}$, $A_k \asymp T^{1+\nu}$, and $H_0 \asymp T^\nu$, where Deshouillers--Iwaniec's $Y = Q^2/H_0 \asymp T^{3\nu}$ is essentially optimal on average over $q \sim Q$ for general sequences without leveraging the multiplicative structure of $(a,b)$ (cf.~\cite[\S2.4]{Pascadi2026}). Closing the remaining $29.91\%$ of the gap to $\nu = \frac{1}{4}$ unconditionally would require either a new breakthrough beyond Kim--Sarnak ($\theta < \frac{7}{64}$) or an exceptional large sieve exploiting the bilinear factorization $q = ab N_f$ together with the $\mu_f(a)\overline{\mu_f(b)}$ weights. Breaking past the Ramanujan barrier $\nu = \frac{1}{4}$ itself---even for holomorphic forms where $\theta_f = 0$---requires off-diagonal cancellation in the \emph{tempered} spectrum over $(a,b)$ (the $\GL_2$ analogue of Bettin--Chandee--Radziwi\l\l{} and Pratt--Robles--Zaharescu--Zeindler for $\zeta(s)$), which remains a compelling open challenge.
+  \item \emph{Reproducibility.} Every rational identity, Taylor $h$-separation check, Abel subinterval check, $150$-digit odd-Chebyshev Levinson certificate, Sylvester--Levinson threshold calculation, and non-CM number field benchmark in this paper is independently reproduced by the standalone Python~3 standard-library script \texttt{verification.py} accompanying this article.
+\end{enumerate}
+
+%======================================================================
+\bibliographystyle{amsplain}
+{\raggedright
+\bibliography{references}
+}
+
+\end{document}

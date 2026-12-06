@@ -504,9 +504,9 @@ theorem physicalCoefficient_im (P : Profile) (k : ℝ) (c : ℂ) {z : ℝ}
   rw [derivWithin_of_mem_nhds hn, gap_components]
   exact howardCoefficient_im _ _ _ _ _ _ _ _
 
+set_option maxHeartbeats 2000000 in
 /-- All regularity at rigid lids is supplied by the original C² assumptions.
 This avoids requiring the arbitrary global extension to be smooth. -/
-set_option maxHeartbeats 2000000 in
 theorem physical_continuous (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
     (hm : UnstableMode P k c W) :
     ContinuousOn (physicalG P c W) (Icc 0 P.D) ∧
@@ -544,9 +544,9 @@ theorem physical_continuous (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
     exact ((hU1.pow 2).div_const 4).sub P.N2_cont
   exact ⟨hG,hG1,hF,hT⟩
 
+set_option maxHeartbeats 2000000 in
 /-- The full integrated Howard identity for the physical unstable eigenmode.
 No transformed equation, extra smoothness, or integration identity is assumed. -/
-set_option maxHeartbeats 2000000 in
 theorem physical_energy_identity (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
     (hm : UnstableMode P k c W) :
     let G := physicalG P c W

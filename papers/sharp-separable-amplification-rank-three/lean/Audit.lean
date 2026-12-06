@@ -191,3 +191,5 @@ import SharpSeparable
 #print axioms SharpSeparable.saturatedTraceTransfer
 #print axioms SharpSeparable.filteredInjective
 #print axioms SharpSeparable.pairedRankThreeSaturation
+
+#print axioms SharpSeparable.saturatedFilteredDefects

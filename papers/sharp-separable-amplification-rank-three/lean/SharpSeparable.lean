@@ -1084,7 +1084,9 @@ theorem saturatedPairSupport (B P Q T H L : Matrix n n ℂ)
     (he : tracePair H H+tracePair L L=
       Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q)+
       Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q)-tracePair P Q) :
-    T*H=0 ∧ H*T=0 ∧ T*L=0 ∧ L*T=0 ∧ T*P=0 ∧ T*Q=0 := by
+    T*H=0 ∧ H*T=0 ∧ T*L=0 ∧ L*T=0 ∧ T*P=0 ∧ T*Q=0 ∧
+      H*H=RCLike.ofReal (K := ℂ) (1/4:ℝ) • ((P+Q)*(P+Q)) ∧
+      L*L=RCLike.ofReal (K := ℂ) (1/4:ℝ) • ((P+Q)*(P+Q)) := by
   let R := weightedAverage 1 (B-P) (B-Q)
   let S := weightedAverage 1 P Q
   have hR : R.PosSemidef := weightedAveragePsd 1 (by norm_num) _ _ hUP hUQ
@@ -1133,7 +1135,21 @@ theorem saturatedPairSupport (B P Q T H L : Matrix n n ℂ)
   have hTPQ : T*(P+Q)=0 := by
     rw [← h2S,Matrix.mul_smul,hTS,smul_zero]
   obtain ⟨hTP,hTQ⟩ := psdSumAnnihilate T P Q hT hP hQ hTPQ
-  exact ⟨hTH,hHT,hTL,hLT,hTP,hTQ⟩
+  obtain ⟨hH1,hH2⟩ := twoCoordinateEquality R S H hrp hrm hsp hsm heH
+  obtain ⟨hL1,hL2⟩ := twoCoordinateEquality R S L hrlp hrlm hslp hslm heL
+  have hHS := (twoCoordinateRigidity R S H hH1 hH2).1
+  have hLS := (twoCoordinateRigidity R S L hL1 hL2).1
+  have hRSprod : R*S=S*S := by
+    have hR' : R=S+T := by exact sub_eq_iff_eq_add.mp hRS
+    rw [hR',Matrix.add_mul,hTS,add_zero]
+  have hSS : S*S=RCLike.ofReal (K := ℂ) (1/4:ℝ) • ((P+Q)*(P+Q)) := by
+    have hS' : S=(1/2:ℂ) • (P+Q) := by
+      ext i j
+      simp [S,weightedAverage,Matrix.smul_apply,Matrix.add_apply,smul_eq_mul]
+      ring
+    rw [hS',Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+    norm_num
+  exact ⟨hTH,hHT,hTL,hLT,hTP,hTQ,hHS.symm.trans (hRSprod.trans hSS),hLS.symm.trans (hRSprod.trans hSS)⟩
 
 end ComplexMatrices
 
@@ -2344,6 +2360,89 @@ theorem unnormalizedPairedRankTwo (a : Fin 2 → ℝ) (b : n → ℝ)
   exact unnormalizedPairedTransfer (fun p => a p.1*b p.2) 1
     (fun X Y hX hY hXD hYD => pairedRankTwoExpectation a b ha hb han hbn X Y hX hY hXD hYD)
     J K u v hu hv hJ hK hJD hKD
+
+
+set_option maxHeartbeats 4000000 in
+/-- Matrix rigidity from actual saturation of the filtered rank-three bound.
+The three diagonal defects have orthogonal supports and off-diagonal
+Hermitian components square to the indicated complementary filter. -/
+theorem saturatedFilteredDefects (B : Matrix n n ℂ)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) (a : Fin 3 → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hn : a 0^2+a 1^2+a 2^2=1)
+    (hB : B.PosSemidef) (hBn : tracePair B B=1)
+    (hJ : J.PosSemidef) (hD : productPositive (referenceOperator B-J))
+    (he : tracePair (firstFiltered a J) (firstFiltered a J)=4/3) :
+    let P := fun i => B-operatorBlock J i i
+    a 0=a 1 ∧ a 1=a 2 ∧
+    P 0+P 1+P 2=B ∧ (∀ i, tracePair B (P i)=1/3) ∧
+    (∀ i j, i≠j → P i*P j=0) ∧
+    (∀ i j k, i≠j → i≠k → j≠k →
+      P k*hermitianPart (operatorBlock J i j)=0 ∧
+      hermitianPart (operatorBlock J i j)*P k=0 ∧
+      P k*imaginaryPart (operatorBlock J i j)=0 ∧
+      imaginaryPart (operatorBlock J i j)*P k=0) := by
+  let P := fun i : Fin 3 => B-operatorBlock J i i
+  have hp (i : Fin 3) : (P i).PosSemidef := diagonalDefectPsd B J hD i
+  have hup (i : Fin 3) : (B-P i).PosSemidef := by
+    simpa only [P,sub_sub_cancel] using diagonalBlockPsd J (psdProductPositive J hJ) i
+  have ht (i j : Fin 3) : phaseTests (B-P i) (B-P j)
+      (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j)) := by
+    simpa only [P,sub_sub_cancel] using productPositivePhaseTests J (psdProductPositive J hJ) i j
+  have hd (i j : Fin 3) (hij : i≠j) : phaseTests (P i) (P j)
+      (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j)) :=
+    deficitPhaseTests B J hD i j hij
+  have hpair (i j : Fin 3) (hij : i≠j) :=
+    pairBoundFromTests B (P i) (P j)
+      (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j))
+      hB (hp i) (hp j) (hup i) (hup j) (ht i j) (hd i j hij)
+  rw [filteredTraceSum a J ha hJ.isHermitian] at he
+  simp only [Fin.sum_univ_three,offEnergy_diagonal J hJ.isHermitian,
+    offEnergy_block_symm J hJ.isHermitian (0:Fin 3) 1,
+    offEnergy_block_symm J hJ.isHermitian (0:Fin 3) 2,
+    offEnergy_block_symm J hJ.isHermitian (1:Fin 3) 2] at he
+  have he' : a 0^2*tracePair (B-P 0) (B-P 0)+a 1^2*tracePair (B-P 1) (B-P 1)+
+      a 2^2*tracePair (B-P 2) (B-P 2)+
+      2*(a 0*a 1*offEnergy (operatorBlock J 0 1)+a 0*a 2*offEnergy (operatorBlock J 0 2)+
+        a 1*a 2*offEnergy (operatorBlock J 1 2))=4/3 := by
+    simp only [P,sub_sub_cancel]
+    nlinarith only [he]
+  obtain ⟨hab,hbc,hv0,hv1,hv2,hsum,hu01,hu12,hq01,hq02,hq12⟩ :=
+    rankThreeDefectRigidity B (P 0) (P 1) (P 2) (a 0) (a 1) (a 2)
+      (offEnergy (operatorBlock J 0 1)) (offEnergy (operatorBlock J 0 2))
+      (offEnergy (operatorBlock J 1 2)) (ha 0) (ha 1) (ha 2) hn
+      hB (hp 0) (hp 1) (hp 2) (hup 0) (hup 1) (hup 2) hBn
+      (hpair 0 1 (by decide)) (hpair 0 2 (by decide)) (hpair 1 2 (by decide)) he'
+  have hv (i : Fin 3) : tracePair B (P i)=1/3 := by fin_cases i <;> assumption
+  have hu (i j : Fin 3) : tracePair (B-P i) (P i)=tracePair (B-P j) (P j) := by
+    fin_cases i <;> fin_cases j <;> simp_all
+  have hq (i j : Fin 3) (hij : i≠j) : offEnergy (operatorBlock J i j)=
+      Real.sqrt (tracePair (B-P i) (P i))*Real.sqrt (tracePair (B-P j) (P j))+
+      Real.sqrt (tracePair B (P i))*Real.sqrt (tracePair B (P j))-tracePair (P i) (P j) := by
+    fin_cases i <;> fin_cases j <;> try contradiction
+    all_goals first | assumption | (rw [offEnergy_block_symm J hJ.isHermitian,tracePairSymm (P _) (P _),
+      mul_comm (Real.sqrt (tracePair (B-P _) (P _))),mul_comm (Real.sqrt (tracePair B (P _)))]; assumption)
+  have hperm (i j k : Fin 3) (hij : i≠j) (hik : i≠k) (hjk : j≠k) :
+      P i+P j+P k=B := by
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> try contradiction
+    all_goals simpa only [add_assoc,add_comm,add_left_comm] using hsum
+  have hsup (i j k : Fin 3) (hij : i≠j) (hik : i≠k) (hjk : j≠k) :=
+    saturatedPairSupport B (P i) (P j) (P k)
+      (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j))
+      (hp i) (hp j) (hp k) (hup i) (hup j) hB (hperm i j k hij hik hjk)
+      (hu i j) (by rw [hv i,hv j]) (ht i j) (hd i j hij) (hq i j hij)
+  have ho (i j : Fin 3) (hij : i≠j) : P i*P j=0 := by
+    fin_cases i <;> fin_cases j <;> try contradiction
+    · exact (hsup 1 2 0 (by decide) (by decide) (by decide)).2.2.2.2.1
+    · exact (hsup 1 2 0 (by decide) (by decide) (by decide)).2.2.2.2.2.1
+    · exact (hsup 0 2 1 (by decide) (by decide) (by decide)).2.2.2.2.1
+    · exact (hsup 0 2 1 (by decide) (by decide) (by decide)).2.2.2.2.2.1
+    · exact (hsup 0 1 2 (by decide) (by decide) (by decide)).2.2.2.2.1
+    · exact (hsup 0 1 2 (by decide) (by decide) (by decide)).2.2.2.2.2.1
+  refine ⟨hab,hbc,hsum,hv,ho,?_⟩
+  intro i j k hij hik hjk
+  have h := hsup i j k hij hik hjk
+  exact ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩
+
 
 end Bipartite
 

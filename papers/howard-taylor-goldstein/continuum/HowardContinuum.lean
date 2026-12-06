@@ -1149,14 +1149,19 @@ theorem rotated_flux_coercivity (A R v dv : ℂ) (sigma k : ℝ)
     have he : (A*(k^2+R)).re = k^2*A.re+(A*R).re := by
       push_cast
       rw [mul_add, Complex.add_re]
-      simp [Complex.mul_re, pow_two]
+      simp [Complex.mul_re, pow_two] <;> ring
     rw [he]
     nlinarith
   have h1 := mul_le_mul_of_nonneg_right hA (sq_nonneg ‖dv‖)
   have h2 := mul_le_mul_of_nonneg_right hcoeff (sq_nonneg ‖v‖)
-  rw [Complex.sq_norm, Complex.normSq_apply] at h1 h2
-  simp only [Complex.mul_re, Complex.mul_im] at h2 ⊢
-  nlinarith
+  calc
+    _ ≤ A.re*‖dv‖^2 + (A*(k^2+R)).re*‖v‖^2 := by
+      have h := add_le_add h1 h2
+      convert h using 1 <;> ring
+    _ = _ := by
+      rw [Complex.sq_norm, Complex.normSq_apply, Complex.sq_norm, Complex.normSq_apply]
+      simp only [Complex.mul_re, Complex.mul_im]
+      ring
 
 #print axioms real_power_flux_derivative
 #print axioms rotated_flux_coercivity

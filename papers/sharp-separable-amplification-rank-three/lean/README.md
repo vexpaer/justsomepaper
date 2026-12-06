@@ -26,3 +26,5 @@ The rankOne/Two/ThreeOperatorBlocks theorems now state the bounds on actual bipa
 Added the explicit first-party diagonal filter, Frobenius-square trace decomposition and actual rank-two/three filtered inequalities. CI pending; unfiltered overlap normalization, arbitrary Schmidt compression and rigidity are still outstanding.
 
 Added the Kronecker reference operator and second-party congruence. originalFilteredRankTwo/Three now state bounds on the fully filtered original J from positivity and product positivity of 1−J. CI pending.
+
+Added full trace Cauchy–Schwarz, diagonal Schmidt filters and rank-two/three tensor contraction statements in the Schmidt basis. New statements pending CI; arbitrary-basis Schmidt decomposition, sharpness and equality classification remain.

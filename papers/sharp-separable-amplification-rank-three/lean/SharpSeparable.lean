@@ -581,6 +581,72 @@ theorem rankThreeFromPhaseTests (B P Q T H12 L12 H13 L13 H23 L23 : Matrix n n �
     (pairBoundFromTests B P T H13 L13 hB hP hT hUP hUT hU13 hD13)
     (pairBoundFromTests B Q T H23 L23 hB hQ hT hUQ hUT hU23 hD23)
 
+
+/-- Full trace Cauchy--Schwarz for Hermitian matrices, including zero energy. -/
+theorem tracePairCauchySchwarz (A B : Matrix n n ℂ)
+    (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    tracePair A B ^ 2 ≤ tracePair A A * tracePair B B := by
+  let x := tracePair A A
+  let y := tracePair A B
+  let z := tracePair B B
+  have hx : 0 ≤ x := tracePairSelfNonneg A hA
+  have hz : 0 ≤ z := tracePairSelfNonneg B hB
+  have hquad (t : ℝ) : 0 ≤ x-2*t*y+t^2*z := by
+    have ht : IsSelfAdjoint (t:ℂ) := by simp [IsSelfAdjoint]
+    have h := tracePairSelfNonneg (A-(t:ℂ) • B) (hA.sub (hB.smul ht))
+    simp only [tracePairSubLeft,tracePairSubRight,tracePairSmulLeft,
+      tracePairSmulRight,tracePairRealSmulLeft,tracePairRealSmulRight,
+      tracePairSymm B A] at h
+    change 0 ≤ x-t*y-(t*(y-t*z)) at h
+    nlinarith only [h]
+  change y^2 ≤ x*z
+  by_cases hz0 : z=0
+  · by_cases hy : y=0
+    · simp [hz0,hy]
+    · have h := hquad ((x+1)/(2*y))
+      have ht : 2*((x+1)/(2*y))*y=x+1 := by field_simp [hy]
+      rw [hz0,mul_zero,add_zero,ht] at h
+      linarith
+  · have h := mul_nonneg (hquad (y/z)) hz
+    have heq : (x-2*(y/z)*y+(y/z)^2*z)*z=x*z-y^2 := by
+      field_simp [hz0] <;> ring
+    rw [heq] at h
+    linarith
+
+theorem realDiagonalHermitian (d : n → ℝ) :
+    (Matrix.diagonal (fun i => (d i:ℂ))).IsHermitian := by
+  rw [Matrix.isHermitian_diagonal_iff]
+  intro i
+  simp [IsSelfAdjoint]
+
+theorem realFilteredPsd (d : n → ℝ) (A : Matrix n n ℂ) (hA : A.PosSemidef) :
+    (filtered (fun i => (d i:ℂ)) A).PosSemidef := by
+  have h := hA.conjTranspose_mul_mul_same (Matrix.diagonal (fun i => (d i:ℂ)))
+  rw [(realDiagonalHermitian d).eq] at h
+  convert h using 1
+  ext i j
+  rw [Matrix.mul_diagonal,Matrix.diagonal_mul]
+  rfl
+
+/-- Transfer the common filtered bound to the tensor trace contraction. -/
+theorem diagonalTensorTransfer (d : n → ℝ) (J K : Matrix n n ℂ) (C : ℝ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) (hC : 0 ≤ C)
+    (h1 : tracePair (filtered (fun i => (d i:ℂ)) Jᵀ)
+      (filtered (fun i => (d i:ℂ)) Jᵀ) ≤ C)
+    (h2 : tracePair (filtered (fun i => (d i:ℂ)) K)
+      (filtered (fun i => (d i:ℂ)) K) ≤ C) :
+    (∑ i, ∑ j, (d i:ℂ)^2*(d j:ℂ)^2*J i j*K i j).re ≤ C := by
+  let A := filtered (fun i => (d i:ℂ)) Jᵀ
+  let B := filtered (fun i => (d i:ℂ)) K
+  have hA := realFilteredPsd d Jᵀ hJ.transpose
+  have hB := realFilteredPsd d K hK
+  have hcs := tracePairCauchySchwarz A B hA.isHermitian hB.isHermitian
+  have h := transfer (tracePair A B) (tracePair A A) (tracePair B B) C
+    (tracePairSelfNonneg A hA.isHermitian) (tracePairSelfNonneg B hB.isHermitian)
+    hC h1 h2 hcs
+  rw [schmidtTraceIdentity (fun i => (d i:ℂ)) J K]
+  exact h
+
 end ComplexMatrices
 
 
@@ -1125,6 +1191,106 @@ theorem originalFilteredRankTwo (C : Matrix n n ℂ)
   exact filteredRankTwo (Cᴴ*C) (secondFiltered C J) a ha hn
     (Matrix.posSemidef_conjTranspose_mul_self C) hC
     (secondFilteredPsd C J hJ) (secondFilteredDeficit C J hD)
+
+
+/-- Product positivity is preserved by ordinary transpose. -/
+theorem productPositiveTranspose (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : productPositive J) : productPositive Jᵀ := by
+  refine ⟨hJ.1.transpose, ?_⟩
+  intro x y
+  have h := hJ.2 (star x) (star y)
+  simp only [productVector,Pi.star_apply,star_mul,star_star,
+    Matrix.mulVec,dotProduct,Matrix.transpose_apply,Finset.mul_sum] at h ⊢
+  rw [Finset.sum_comm] at h
+  convert h using 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  ring
+
+/-- Diagonal square-root filter on the second system. -/
+noncomputable def secondDiagonal (b : n → ℝ) : Matrix n n ℂ :=
+  Matrix.diagonal (fun i => (Real.sqrt (b i):ℂ))
+
+theorem secondDiagonalGram (b : n → ℝ) (hb : ∀ i, 0 ≤ b i) :
+    (secondDiagonal b)ᴴ*secondDiagonal b = Matrix.diagonal (fun i => (b i:ℂ)) := by
+  unfold secondDiagonal
+  rw [(realDiagonalHermitian (fun i => Real.sqrt (b i))).eq,Matrix.diagonal_mul_diagonal]
+  congr 1
+  funext i
+  exact_mod_cast (Real.mul_self_sqrt (hb i))
+
+theorem secondDiagonalNorm (b : n → ℝ) (hb : ∀ i, 0 ≤ b i)
+    (hn : ∑ i, b i^2 = 1) :
+    tracePair ((secondDiagonal b)ᴴ*secondDiagonal b)
+      ((secondDiagonal b)ᴴ*secondDiagonal b) = 1 := by
+  rw [secondDiagonalGram b hb]
+  unfold tracePair
+  rw [Matrix.diagonal_mul_diagonal,Matrix.trace_diagonal]
+  change Complex.reLm (∑ i, (b i:ℂ)*(b i:ℂ)) = 1
+  simp only [map_sum,Complex.reLm_coe,Complex.mul_re,Complex.ofReal_re,
+    Complex.ofReal_im,mul_zero,sub_zero]
+  simpa only [pow_two] using hn
+
+theorem referenceDiagonalMatrix (d : n → ℂ) :
+    referenceOperator (m := m) (Matrix.diagonal d) =
+      Matrix.diagonal (fun p : m × n => d p.2) := by
+  ext ⟨i,k⟩ ⟨j,l⟩
+  by_cases hij : i=j <;> by_cases hkl : k=l <;>
+    simp [referenceOperator,Matrix.diagonal_apply,Prod.mk.injEq,hij,hkl]
+
+/-- The two actual filters combine to the Schmidt-basis diagonal filter. -/
+theorem jointDiagonalFilter (a : m → ℝ) (b : n → ℝ)
+    (J : Matrix (m × n) (m × n) ℂ) :
+    firstFiltered a (secondFiltered (secondDiagonal b) J) =
+      filtered (fun p => ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)) J := by
+  unfold firstFiltered secondFiltered secondDiagonal
+  rw [referenceAdjoint,(realDiagonalHermitian (fun i => Real.sqrt (b i))).eq,
+    referenceDiagonalMatrix]
+  ext p q
+  simp only [filtered,Matrix.mul_diagonal,Matrix.diagonal_mul,Complex.ofReal_mul]
+  ring
+
+/-- Tensor contraction bound for Schmidt weights, rank three in the first
+local factor, with actual normalized product-overlap constraints on J and K. -/
+theorem tensorSchmidtRankThree (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : productPositive (1-J)) (hKD : productPositive (1-K)) :
+    (∑ p, ∑ q, ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)^2 *
+      ((Real.sqrt (a q.1)*Real.sqrt (b q.2):ℝ):ℂ)^2 * J p q * K p q).re ≤ 4/3 := by
+  have hJD' : productPositive (1-Jᵀ) := by
+    simpa only [Matrix.transpose_sub,Matrix.transpose_one] using
+      productPositiveTranspose (1-J) hJD
+  have hn := secondDiagonalNorm b hb hbn
+  have h1 := originalFilteredRankThree (secondDiagonal b) Jᵀ a ha han hn hJ.transpose hJD'
+  have h2 := originalFilteredRankThree (secondDiagonal b) K a ha han hn hK hKD
+  rw [jointDiagonalFilter a b Jᵀ] at h1
+  rw [jointDiagonalFilter a b K] at h2
+  exact diagonalTensorTransfer (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
+    J K (4/3) hJ hK (by norm_num) h1 h2
+
+theorem tensorSchmidtRankTwo (a : Fin 2 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2+a 1^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 2 × n) (Fin 2 × n) ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : productPositive (1-J)) (hKD : productPositive (1-K)) :
+    (∑ p, ∑ q, ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)^2 *
+      ((Real.sqrt (a q.1)*Real.sqrt (b q.2):ℝ):ℂ)^2 * J p q * K p q).re ≤ 1 := by
+  have hJD' : productPositive (1-Jᵀ) := by
+    simpa only [Matrix.transpose_sub,Matrix.transpose_one] using
+      productPositiveTranspose (1-J) hJD
+  have hn := secondDiagonalNorm b hb hbn
+  have h1 := originalFilteredRankTwo (secondDiagonal b) Jᵀ a ha han hn hJ.transpose hJD'
+  have h2 := originalFilteredRankTwo (secondDiagonal b) K a ha han hn hK hKD
+  rw [jointDiagonalFilter a b Jᵀ] at h1
+  rw [jointDiagonalFilter a b K] at h2
+  exact diagonalTensorTransfer (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
+    J K 1 hJ hK (by norm_num) h1 h2
 
 end Bipartite
 

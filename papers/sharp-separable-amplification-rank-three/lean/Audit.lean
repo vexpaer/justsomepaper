@@ -86,3 +86,15 @@ import SharpSeparable
 #print axioms SharpSeparable.secondFilteredDeficit
 #print axioms SharpSeparable.originalFilteredRankThree
 #print axioms SharpSeparable.originalFilteredRankTwo
+
+#print axioms SharpSeparable.tracePairCauchySchwarz
+#print axioms SharpSeparable.realDiagonalHermitian
+#print axioms SharpSeparable.realFilteredPsd
+#print axioms SharpSeparable.diagonalTensorTransfer
+#print axioms SharpSeparable.productPositiveTranspose
+#print axioms SharpSeparable.secondDiagonalGram
+#print axioms SharpSeparable.secondDiagonalNorm
+#print axioms SharpSeparable.referenceDiagonalMatrix
+#print axioms SharpSeparable.jointDiagonalFilter
+#print axioms SharpSeparable.tensorSchmidtRankThree
+#print axioms SharpSeparable.tensorSchmidtRankTwo

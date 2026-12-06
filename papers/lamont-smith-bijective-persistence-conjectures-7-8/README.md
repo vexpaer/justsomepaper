@@ -28,6 +28,10 @@ A(n)=a\implies n\leq (a+2)^2(a+2)!.
 \]
 Thus every fixed absolute-persistence level is bounded both below and above, with an explicit factorial upper bound.
 
+## Source-table consistency note
+
+The original paper's Table 39 lists 1471 for level (a=10), although Conjecture 7 states the formula (a(a+1)). The theorem here gives 110. In bijective base 10, 110 is ([JJ]_{10}) (with (J=10)) and has persistence 10. The Table 39 entry therefore appears inconsistent with the conjecture statement and likely carries over the conventional-base value from Table 2.
+
 ## Proof architecture
 
 - Establish digit-product descent inequalities for every bijective base.

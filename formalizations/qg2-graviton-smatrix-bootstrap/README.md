@@ -44,7 +44,7 @@ The moment results apply to finite discrete nonnegative measures with nonnegativ
 
 The supplied verification report states Lean 4.36.0 passes, with 0 sorry and 0 native_decide. The source contains 12 explicit axiom audits, including all three finite certificates. The accompanying Python verifier checks all four result families and passes.
 
-The supplied materials disagree on source line count (347 in the manuscript versus 356 in the intake summary). They also disagree on the reported axiom set: the manuscript says [propext, Quot.sound], while the intake summary says [propext, Classical.choice, Quot.sound]. The repository CI records the actual axiom output and enforces the allowed core-axiom set; line count is not used as a verification criterion.
+The repository Lean source is 323 lines; the manuscript states 347 and the Gemini intake summary states 356. The final Lean 4.36.0 CI completed successfully (4 build jobs), and all four Python verification groups passed. The actual 12 axiom audits show that eight non-certificate theorems depend on [propext, Quot.sound], while eft_hankel_cauchy_schwarz additionally depends on Classical.choice. All three finite certificates have no axiom dependencies. There are no sorry, native_decide uses, or custom axiom declarations. This resolves the source-manuscript claim that Classical.choice is absent: it is used transitively by the Hankel theorem.
 
 ## Reproduction
 
@@ -56,7 +56,7 @@ cd ..
 python3 verify_QG2_smatrix_bootstrap.py
 ~~~
 
-CI and automatic release: [QG2 Lean build, axiom audit and release](../../.github/workflows/qg2-graviton-smatrix-bootstrap-lean.yml).
+CI and automatic release: [workflow](../../.github/workflows/qg2-graviton-smatrix-bootstrap-lean.yml) · [successful run](https://github.com/vexpaer/justsomepaper/actions/runs/47703693014) · [v1.0.0 release](https://github.com/vexpaer/justsomepaper/releases/tag/qg2-graviton-smatrix-bootstrap-v1.0.0).
 
 ## Original source artifacts
 

@@ -722,6 +722,8 @@ theorem c1_weighted_remainder_actual_C1_bounds {R : C1Phase → ℝ}
   exact hbd t ht htr y hy
 
 
+set_option maxSynthPendingDepth 128 in
+set_option synthInstance.maxSize 4096 in
 /-- The third and fourth full derivatives of the analytic energy remainder
 retain orders three and two, respectively. These are operator-norm
 estimates, not merely radial derivatives. -/
@@ -737,6 +739,8 @@ theorem c1_analytic_remainder_higher_derivative_order {R : C1Phase → ℝ}
     c1_analytic_fderiv_order hA.fderiv.fderiv (n := 3) h2
   exact ⟨h3, c1_analytic_fderiv_order hA.fderiv.fderiv.fderiv (n := 2) h3⟩
 
+set_option maxSynthPendingDepth 128 in
+set_option synthInstance.maxSize 4096 in
 /-- Fifth and sixth derivatives retain orders one and zero. -/
 theorem c1_analytic_remainder_top_derivative_order {R : C1Phase → ℝ}
     (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6) :

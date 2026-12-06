@@ -1196,6 +1196,230 @@ theorem local_residual_norm_bound (B H Z : ℂ) (sigma delta k L : ℝ)
     ‖B/Z-H/Z^2‖ ≤ ‖B/Z‖+‖H/Z^2‖ := norm_sub_le _ _
     _ ≤ (sigma/2)*k^2 := by linarith
 
+
+/-! ## Closed-interval coefficients and physical local energy -/
+
+def profileU1 (P : Profile) := derivWithin P.U (Icc 0 P.D)
+def profileU2 (P : Profile) := derivWithin (profileU1 P) (Icc 0 P.D)
+def profileR1 (P : Profile) := derivWithin P.rho (Icc 0 P.D)
+
+theorem profile_deriv_continuous (P : Profile) :
+    ContinuousOn (profileU1 P) (Icc 0 P.D) ∧
+    ContinuousOn (profileU2 P) (Icc 0 P.D) ∧
+    ContinuousOn (profileR1 P) (Icc 0 P.D) := by
+  have hu : ContDiffOn ℝ 1 (profileU1 P) (Icc 0 P.D) :=
+    P.U_smooth.derivWithin (uniqueDiffOn_Icc P.D_pos) (by norm_num)
+  exact ⟨hu.continuousOn,
+    hu.continuousOn_derivWithin (uniqueDiffOn_Icc P.D_pos) (by norm_num),
+    P.rho_smooth.continuousOn_derivWithin (uniqueDiffOn_Icc P.D_pos) (by norm_num)⟩
+
+theorem profile_deriv_interior (P : Profile) {z : ℝ} (hz : z ∈ Ioo 0 P.D) :
+    profileU1 P z = deriv P.U z ∧
+    profileU2 P z = deriv (deriv P.U) z ∧
+    profileR1 P z = deriv P.rho z := by
+  have hn : Icc (0:ℝ) P.D ∈ 𝓝 z := Icc_mem_nhds hz.1 hz.2
+  refine ⟨derivWithin_of_mem_nhds hn, ?_, derivWithin_of_mem_nhds hn⟩
+  unfold profileU2
+  rw [derivWithin_of_mem_nhds hn]
+  apply Filter.EventuallyEq.deriv_eq
+  filter_upwards [Ioo_mem_nhds hz.1 hz.2] with y hy
+  exact derivWithin_of_mem_nhds (Icc_mem_nhds hy.1 hy.2)
+
+def rotatedA (P : Profile) (p : ℝ) (c : ℂ) (z : ℝ) : ℂ :=
+  powerRotation p * ((P.rho z : ℂ) * (realPower p (gap P c z))^2)
+
+def powerDClosed (P : Profile) (p : ℝ) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=
+  (derivWithin W (Icc 0 P.D) z -
+    ((p:ℂ)*realPower p (gap P c z)*(profileU1 P z : ℂ)/gap P c z) *
+      powerMode P p c W z)/realPower p (gap P c z)
+
+def residualB (P : Profile) (p : ℝ) (z : ℝ) : ℝ :=
+  (1-p)*(profileR1 P z*profileU1 P z+P.rho z*profileU2 P z)/P.rho z
+
+def residualH (P : Profile) (p : ℝ) (z : ℝ) : ℝ :=
+  P.N2 z-p*(1-p)*(profileU1 P z)^2
+
+def rotatedR (P : Profile) (p : ℝ) (c : ℂ) (z : ℝ) : ℂ :=
+  (residualB P p z : ℂ)/gap P c z-(residualH P p z : ℂ)/(gap P c z)^2
+
+def modeMass (P : Profile) (W : ℝ → ℂ) (z : ℝ) : ℝ := P.rho z*‖W z‖^2
+
+theorem physical_power_closed_eq (P : Profile) (p : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    {z : ℝ} (hz : z ∈ Ioo 0 P.D) :
+    powerDClosed P p c W z = powerModeD P p c W z := by
+  simp [powerDClosed, powerModeD, powerModeQ1, (profile_deriv_interior P hz).1,
+    derivWithin_of_mem_nhds (Icc_mem_nhds hz.1 hz.2)]
+
+theorem rotated_coefficient_eq (P : Profile) (p k : ℝ) (c : ℂ) {z : ℝ}
+    (hc : 0 < c.im) (hz : z ∈ Ioo 0 P.D) :
+    powerRotation p * powerModeCoef P p k c z =
+      rotatedA P p c z*((k:ℂ)^2+rotatedR P p c z) := by
+  obtain ⟨h1,h2,h3⟩ := profile_deriv_interior P hz
+  have hr : (P.rho z : ℂ) ≠ 0 := by exact_mod_cast (ne_of_gt (P.rho_pos z (Ioo_subset_Icc_self hz)))
+  have hg := gap_ne_zero P c hc z
+  unfold powerModeCoef powerCoefficient rotatedA rotatedR residualB residualH
+  rw [h1,h2,h3]
+  push_cast
+  field_simp [hr,hg] <;> ring
+
+theorem rotatedA_sector (P : Profile) (p : ℝ) (c : ℂ) {z : ℝ}
+    (hp : 0 ≤ p) (hp2 : p < 1/2) (hc : 0 < c.im) (hz : z ∈ Icc 0 P.D) :
+    Real.cos (Real.pi*p)*‖rotatedA P p c z‖ ≤ (rotatedA P p c z).re := by
+  have hr := P.rho_pos z hz
+  have hi : (gap P c z).im < 0 := by simp [gap]; linarith
+  have h := rotated_power_sector p hp hp2 (gap P c z) hi
+  have he : rotatedA P p c z =
+      (P.rho z : ℂ)*(powerRotation p*(realPower p (gap P c z))^2) := by
+    unfold rotatedA; ring
+  rw [he,norm_mul,Complex.norm_real,Real.norm_of_nonneg hr.le,Complex.mul_re]
+  simp only [Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+  nlinarith [mul_le_mul_of_nonneg_left h hr.le]
+
+theorem rotated_mass_eq (P : Profile) (p : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hc : 0 < c.im) {z : ℝ} (hz : z ∈ Icc 0 P.D) :
+    ‖rotatedA P p c z‖*‖powerMode P p c W z‖^2 = modeMass P W z := by
+  have hn : 0 < ‖realPower p (gap P c z)‖ :=
+    norm_pos_iff.mpr (realPower_ne_zero p (gap_ne_zero P c hc z))
+  unfold rotatedA powerMode modeMass
+  rw [norm_mul,powerRotation_norm,one_mul,norm_mul,norm_pow,norm_div,div_pow,
+    Complex.norm_real,Real.norm_of_nonneg (P.rho_pos z hz).le]
+  field_simp [ne_of_gt hn]
+
+theorem flux_product_bound (A v d : ℂ) :
+    ((A*d).re*v.re+(A*d).im*v.im)^2 ≤ (‖A‖*‖d‖^2)*(‖A‖*‖v‖^2) := by
+  have h : ((A*d).re*v.re+(A*d).im*v.im)^2 ≤ ‖A*d‖^2*‖v‖^2 := by
+    rw [Complex.sq_norm,Complex.normSq_apply,Complex.sq_norm,Complex.normSq_apply]
+    nlinarith [sq_nonneg ((A*d).re*v.im-(A*d).im*v.re)]
+  rw [norm_mul,mul_pow] at h
+  convert h using 1 <;> ring
+
+theorem residual_continuous (P : Profile) (p : ℝ) :
+    ContinuousOn (residualB P p) (Icc 0 P.D) ∧
+    ContinuousOn (residualH P p) (Icc 0 P.D) := by
+  obtain ⟨h1,h2,h3⟩ := profile_deriv_continuous P
+  have hr := P.rho_smooth.continuousOn
+  refine ⟨?_, ?_⟩
+  · exact (continuousOn_const.mul ((h3.mul h1).add (hr.mul h2))).div hr
+      (fun z hz => ne_of_gt (P.rho_pos z hz))
+  · exact P.N2_cont.sub (continuousOn_const.mul (h1.pow 2))
+
+set_option maxHeartbeats 3000000 in
+theorem power_closed_continuity (P : Profile) (p k : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hm : UnstableMode P k c W) :
+    ContinuousOn (powerMode P p c W) (Icc 0 P.D) ∧
+    ContinuousOn (powerDClosed P p c W) (Icc 0 P.D) ∧
+    ContinuousOn (rotatedA P p c) (Icc 0 P.D) ∧
+    ContinuousOn (rotatedR P p c) (Icc 0 P.D) := by
+  have hc := hm.2.1
+  have hW := hm.2.2.1
+  obtain ⟨hU1,hU2,hR1⟩ := profile_deriv_continuous P
+  have hZ : ContinuousOn (gap P c) (Icc 0 P.D) :=
+    (Complex.continuous_ofReal.comp_continuousOn P.U_smooth.continuousOn).sub continuousOn_const
+  have hq : ContinuousOn (fun z => realPower p (gap P c z)) (Icc 0 P.D) :=
+    hZ.cpow_const (fun z _ => gap_slit P c hc z)
+  have hn : ∀ z ∈ Icc 0 P.D, realPower p (gap P c z) ≠ 0 :=
+    fun z _ => realPower_ne_zero p (gap_ne_zero P c hc z)
+  have hv : ContinuousOn (powerMode P p c W) (Icc 0 P.D) :=
+    hW.continuousOn.div hq hn
+  have hq1 : ContinuousOn (fun z => (p:ℂ)*realPower p (gap P c z)*(profileU1 P z : ℂ)/gap P c z)
+      (Icc 0 P.D) :=
+    ((continuousOn_const.mul hq).mul (Complex.continuous_ofReal.comp_continuousOn hU1)).div hZ
+      (fun z _ => gap_ne_zero P c hc z)
+  have hd : ContinuousOn (powerDClosed P p c W) (Icc 0 P.D) :=
+    ((hW.continuousOn_derivWithin (uniqueDiffOn_Icc P.D_pos) (by norm_num)).sub
+      (hq1.mul hv)).div hq hn
+  have hA : ContinuousOn (rotatedA P p c) (Icc 0 P.D) :=
+    continuousOn_const.mul ((Complex.continuous_ofReal.comp_continuousOn P.rho_smooth.continuousOn).mul (hq.pow 2))
+  obtain ⟨hB,hH⟩ := residual_continuous P p
+  have hRR : ContinuousOn (rotatedR P p c) (Icc 0 P.D) :=
+    ((Complex.continuous_ofReal.comp_continuousOn hB).div hZ (fun z _ => gap_ne_zero P c hc z)).sub
+      ((Complex.continuous_ofReal.comp_continuousOn hH).div (hZ.pow 2)
+        (fun z _ => pow_ne_zero _ (gap_ne_zero P c hc z)))
+  exact ⟨hv,hd,hA,hRR⟩
+
+set_option maxHeartbeats 3000000 in
+theorem physical_local_cutoff (P : Profile) (p k : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hm : UnstableMode P k c W) (hp : 0 ≤ p) (hp2 : p < 1/2)
+    (chi dchi : ℝ → ℝ)
+    (hchi : ContinuousOn chi (Icc 0 P.D)) (hdchi : ContinuousOn dchi (Icc 0 P.D))
+    (hderchi : ∀ z ∈ Ioo 0 P.D, HasDerivAt chi (dchi z) z)
+    (hsmall : ∀ z ∈ Ioo 0 P.D, chi z ≠ 0 →
+      ‖rotatedR P p c z‖ ≤ (Real.cos (Real.pi*p)/2)*k^2) :
+    ((Real.cos (Real.pi*p)/2)*k^2)*(∫ z in (0:ℝ)..P.D, (chi z)^2*modeMass P W z) ≤
+      (2/Real.cos (Real.pi*p))*(∫ z in (0:ℝ)..P.D, (dchi z)^2*modeMass P W z) := by
+  let V := powerMode P p c W
+  let dV := powerDClosed P p c W
+  let A := rotatedA P p c
+  let R := rotatedR P p c
+  let F := fun z => A z*dV z
+  let F1 := fun z => A z*((k:ℂ)^2+R z)*V z
+  let f := fun z => (F z).re*(V z).re+(F z).im*(V z).im
+  let df := fun z => (F1 z).re*(V z).re+(F z).re*(dV z).re+
+    ((F1 z).im*(V z).im+(F z).im*(dV z).im)
+  let m := fun z => ‖A z‖*‖V z‖^2
+  let e := fun z => ‖A z‖*‖dV z‖^2
+  have hc := hm.2.1
+  have hs := sector_cos_positive p hp hp2
+  obtain ⟨hv,hdv,hA,hR⟩ := power_closed_continuity P p k c W hm
+  have hF : ContinuousOn F (Icc 0 P.D) := hA.mul hdv
+  have hF1 : ContinuousOn F1 (Icc 0 P.D) :=
+    (hA.mul (continuousOn_const.add hR)).mul hv
+  have hrV := Complex.continuous_re.comp_continuousOn hv
+  have hiV := Complex.continuous_im.comp_continuousOn hv
+  have hrD := Complex.continuous_re.comp_continuousOn hdv
+  have hiD := Complex.continuous_im.comp_continuousOn hdv
+  have hrF := Complex.continuous_re.comp_continuousOn hF
+  have hiF := Complex.continuous_im.comp_continuousOn hF
+  have hrF1 := Complex.continuous_re.comp_continuousOn hF1
+  have hiF1 := Complex.continuous_im.comp_continuousOn hF1
+  have hf : ContinuousOn f (Icc 0 P.D) := (hrF.mul hrV).add (hiF.mul hiV)
+  have hdf : ContinuousOn df (Icc 0 P.D) :=
+    ((hrF1.mul hrV).add (hrF.mul hrD)).add ((hiF1.mul hiV).add (hiF.mul hiD))
+  have hmass : ContinuousOn m (Icc 0 P.D) := hA.norm.mul (hv.norm.pow 2)
+  have hder : ∀ z ∈ Ioo 0 P.D, HasDerivAt f (df z) z := by
+    intro z hz
+    obtain ⟨hv',hF'⟩ := physical_power_flux_interior P p k c W hm z hz
+    have hd' : HasDerivAt V (dV z) z := by
+      rw [show dV z = powerModeD P p c W z from physical_power_closed_eq P p c W hz]
+      exact hv'
+    have hF'' : HasDerivAt F (F1 z) z := by
+      have hh := hF'.const_mul (powerRotation p)
+      have hval : powerRotation p*(powerModeCoef P p k c z*V z) = F1 z := by
+        rw [← mul_assoc,rotated_coefficient_eq P p k c hc hz]; rfl
+      rw [hval] at hh
+      apply hh.congr_of_eventuallyEq
+      filter_upwards [Ioo_mem_nhds hz.1 hz.2] with y hy
+      simp [F,A,rotatedA,dV,physical_power_closed_eq P p c W hy,powerModeFlux,Pi.mul_apply]
+    exact real_power_flux_derivative hd' hF''
+  have h0 : V 0 = 0 := by simp [V,powerMode,hm.2.2.2.1]
+  have hD0 : V P.D = 0 := by simp [V,powerMode,hm.2.2.2.2.1]
+  have he := local_cutoff_energy P.D (Real.cos (Real.pi*p)) k chi dchi f df m e
+    P.D_pos hs hchi hdchi hf hdf hmass hderchi hder
+    (by simp [f,h0]) (by simp [f,hD0])
+    (fun z _ => by dsimp [m]; positivity) (fun z _ => by dsimp [e]; positivity)
+    (fun z _ => flux_product_bound (A z) (V z) (dV z))
+    (fun z hz hn => rotated_flux_coercivity (A z) (R z) (V z) (dV z)
+      (Real.cos (Real.pi*p)) k hs (rotatedA_sector P p c hp hp2 hc (Ioo_subset_Icc_self hz)) (hsmall z hz hn))
+  have hEq : ∀ z ∈ Icc 0 P.D, m z = modeMass P W z :=
+    fun z hz => rotated_mass_eq P p c W hc hz
+  have hI : (∫ z in (0:ℝ)..P.D, (chi z)^2*m z) =
+      ∫ z in (0:ℝ)..P.D, (chi z)^2*modeMass P W z := by
+    apply intervalIntegral.integral_congr
+    rw [uIcc_of_le P.D_pos.le]
+    intro z hz
+    rw [hEq z hz]
+  have hJ : (∫ z in (0:ℝ)..P.D, (dchi z)^2*m z) =
+      ∫ z in (0:ℝ)..P.D, (dchi z)^2*modeMass P W z := by
+    apply intervalIntegral.integral_congr
+    rw [uIcc_of_le P.D_pos.le]
+    intro z hz
+    rw [hEq z hz]
+  rwa [hI,hJ] at he
+
+#print axioms physical_local_cutoff
+#print axioms rotated_mass_eq
+#print axioms profile_deriv_interior
+
 #print axioms local_residual_norm_bound
 
 #print axioms physical_power_flux_interior

@@ -22,16 +22,50 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
       - run: python papers/sharp-separable-amplification-rank-three/verify.py
+  lean_verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: papers/sharp-separable-amplification-rank-three/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/sharp-separable-amplification-rank-three/lean
+          build: 'true'
+          test: 'false'
+      - name: Audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' *.lean; then exit 1; fi
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          for t in ['rankOne','rankTwo','weightedPairs','threePairBound','rankThree','transfer','psdTraceProduct','psdTracePair','twoCoordinateTrace','psdTraceZeroProduct','twoCoordinateEquality','twoCoordinateRigidity','schmidtTraceIdentity','transposeCompression','halfAMGMInf','doubleAMGMInf','nonnegLeOfSqLe','sqrtOverlap','tracePairSelfNonneg','tracePairSymm','tracePairAddLeft','tracePairSubLeft','tracePairSmulLeft','normalizedTraceCS','tracePairAddRight','tracePairSubRight','tracePairSmulRight','gramThree','diagonalDefectGram','diagonalDefectEnergy','rankThreeFromTraceData','weightedTraceExpansion','independentScales','pairBoundFromTests','rankThreeFromPhaseTests','tracePairRealSmulLeft','tracePairRealSmulRight']:
+              name = 'SharpSeparable.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sharp-separable-scalar-axioms
+          path: papers/sharp-separable-amplification-rank-three/lean/lean-axioms.txt
+
   release:
     if: github.ref == 'refs/heads/main'
-    needs: replay
+    needs: [replay, lean_verify]
     permissions:
       contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: 882a8f4c2b47a53efb23751bf6ca3e2a2da6274c
       - name: Publish the archive without moving tags
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,6 +74,7 @@ jobs:
           set -euo pipefail
           tag=sharp-separable-amplification-rank-three-v1.0.1
           dir=papers/sharp-separable-amplification-rank-three
+          test "$(git rev-parse "HEAD:$dir")" = "22cdd89330aca09fc790aadd8648fc9b76217aa1"
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
           status=0
           git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null || status=$?
@@ -55,7 +90,7 @@ jobs:
           - Lean verifies the scalar rank bounds, positive-semidefinite trace inequalities and some equality identities, the Schmidt-basis trace contraction, and the conditional rank-three 4/3 trace bound from positive phase tests. [Lean build and axiom audit](https://github.com/vexpaer/justsomepaper/actions/runs/47625525083) and [exact replay](https://github.com/vexpaer/justsomepaper/actions/runs/47625525028) passed.
           - This is not an end-to-end Lean proof of the separable-overlap theorem. The bridge from the original operators and overlap constraint to the phase tests, sharp attainment, and the full equality classification remain outside the verified scope.
           NOTES
-          gh release create "$tag" --target "$(git rev-parse HEAD)" --latest=false \
+          gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
             --title "Sharp tensor amplification through local rank three v1.0.1" \
             --notes-file "$RUNNER_TEMP/patch-release-notes.md" \
             "$dir/paper.pdf#Proof (PDF)" "$RUNNER_TEMP/$tag.zip#Project source archive with Lean"

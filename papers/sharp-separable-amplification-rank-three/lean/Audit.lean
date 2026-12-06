@@ -65,3 +65,13 @@ import SharpSeparable
 #print axioms SharpSeparable.rankThreeOperatorBlocks
 #print axioms SharpSeparable.rankTwoOperatorBlocks
 #print axioms SharpSeparable.rankOneOperatorBlock
+
+#print axioms SharpSeparable.traceBlockProduct
+#print axioms SharpSeparable.tracePairBlockProduct
+#print axioms SharpSeparable.firstFilteredBlock
+#print axioms SharpSeparable.offEnergy_adjoint
+#print axioms SharpSeparable.offEnergy_block_symm
+#print axioms SharpSeparable.offEnergy_diagonal
+#print axioms SharpSeparable.filteredTraceSum
+#print axioms SharpSeparable.filteredRankThree
+#print axioms SharpSeparable.filteredRankTwo

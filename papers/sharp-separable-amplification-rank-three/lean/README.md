@@ -22,3 +22,5 @@ The bipartite bridge now defines actual product vectors, their matrix embedding,
 The product-positive phase-test derivation and I ⊗ B deficit bridge are added; CI pending.
 
 The rankOne/Two/ThreeOperatorBlocks theorems now state the bounds on actual bipartite operator blocks using PSD J and product-positive filtered deficit. CI pending.
+
+Added the explicit first-party diagonal filter, Frobenius-square trace decomposition and actual rank-two/three filtered inequalities. CI pending; unfiltered overlap normalization, arbitrary Schmidt compression and rigidity are still outstanding.

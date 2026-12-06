@@ -816,6 +816,8 @@ theorem offEnergy_eq (Y : Matrix n n ℂ) :
       smul_smul,hI,hR,Matrix.trace_smul,smul_eq_mul,Matrix.add_mul,
       Matrix.mul_add,Matrix.sub_mul,Matrix.mul_sub,Matrix.trace_add,Matrix.trace_sub]
     rw [Matrix.trace_mul_comm Y Yᴴ]
+    ring_nf
+    rw [Complex.I_sq]
     ring
   have h := congrArg Complex.re htrace
   simpa only [Complex.add_re,offEnergy,tracePair] using h
@@ -935,6 +937,97 @@ theorem rankOneOperatorBlock (B : Matrix n n ℂ)
     rw [diagonalDefectEnergy B P hBn]
     linarith only [hp,hv]
   simpa only [P,sub_sub_cancel] using h
+
+
+/-- The trace of the actual bipartite matrix product is the sum of the traces
+of the products of opposite blocks. -/
+theorem traceBlockProduct (J K : Matrix (m × n) (m × n) ℂ) :
+    Matrix.trace (J*K) = ∑ i, ∑ j, Matrix.trace (operatorBlock J i j * operatorBlock K j i) := by
+  classical
+  simp only [Matrix.trace,Matrix.diag_apply,Matrix.mul_apply,operatorBlock,Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.sum_comm]
+
+theorem tracePairBlockProduct (J K : Matrix (m × n) (m × n) ℂ) :
+    tracePair J K = ∑ i, ∑ j, tracePair (operatorBlock J i j) (operatorBlock K j i) := by
+  unfold tracePair
+  rw [traceBlockProduct]
+  change Complex.reLm (∑ i, ∑ j, Matrix.trace (operatorBlock J i j * operatorBlock K j i)) = _
+  simp only [map_sum,Complex.reLm_coe]
+
+/-- The genuine first-party diagonal square-root filter. -/
+noncomputable def firstFiltered (a : m → ℝ) (J : Matrix (m × n) (m × n) ℂ) :
+    Matrix (m × n) (m × n) ℂ :=
+  filtered (fun p => (Real.sqrt (a p.1):ℂ)) J
+
+theorem firstFilteredBlock (a : m → ℝ) (J : Matrix (m × n) (m × n) ℂ) (i j : m) :
+    operatorBlock (firstFiltered a J) i j =
+      ((Real.sqrt (a i)*Real.sqrt (a j):ℝ):ℂ) • operatorBlock J i j := by
+  ext k l
+  simp only [operatorBlock,firstFiltered,filtered,Matrix.smul_apply,smul_eq_mul,Complex.ofReal_mul]
+  ring
+
+theorem offEnergy_adjoint (Y : Matrix n n ℂ) :
+    offEnergy Yᴴ = offEnergy Y := by
+  rw [offEnergy_eq,offEnergy_eq,Matrix.conjTranspose_conjTranspose,tracePairSymm Y Yᴴ]
+
+theorem offEnergy_block_symm (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.IsHermitian) (i j : m) :
+    offEnergy (operatorBlock J j i) = offEnergy (operatorBlock J i j) := by
+  rw [← operatorBlock_adjoint J hJ i j,offEnergy_adjoint]
+
+theorem offEnergy_diagonal (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.IsHermitian) (i : m) :
+    offEnergy (operatorBlock J i i) = tracePair (operatorBlock J i i) (operatorBlock J i i) := by
+  rw [offEnergy_eq,operatorBlock_adjoint J hJ i i]
+
+/-- Identity (3) of the paper as an actual Frobenius-square trace after filtering. -/
+theorem filteredTraceSum (a : m → ℝ) (J : Matrix (m × n) (m × n) ℂ)
+    (ha : ∀ i, 0 ≤ a i) (hJ : J.IsHermitian) :
+    tracePair (firstFiltered a J) (firstFiltered a J) =
+      ∑ i, ∑ j, a i*a j*offEnergy (operatorBlock J i j) := by
+  rw [tracePairBlockProduct]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [firstFilteredBlock,firstFilteredBlock,tracePairSmulLeft,tracePairSmulRight,
+      tracePairSymm (operatorBlock J i j) (operatorBlock J j i),
+      ← operatorBlock_adjoint J hJ i j,← offEnergy_eq]
+  calc
+    _ = (Real.sqrt (a i)*Real.sqrt (a j))^2 * offEnergy (operatorBlock J i j) := by ring
+    _ = _ := by rw [mul_pow,Real.sq_sqrt (ha i),Real.sq_sqrt (ha j)]
+
+/-- Actual filtered operator rank-three bound, without scalar pair, Gram or
+phase-test assumptions. The sole overlap condition is product positivity. -/
+theorem filteredRankThree (B : Matrix n n ℂ)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) (a : Fin 3 → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hn : a 0^2+a 1^2+a 2^2=1)
+    (hB : B.PosSemidef) (hBn : tracePair B B = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (referenceOperator B-J)) :
+    tracePair (firstFiltered a J) (firstFiltered a J) ≤ 4/3 := by
+  rw [filteredTraceSum a J ha hJ.isHermitian]
+  simp only [Fin.sum_univ_three,offEnergy_diagonal J hJ.isHermitian,
+    offEnergy_block_symm J hJ.isHermitian (0:Fin 3) 1,
+    offEnergy_block_symm J hJ.isHermitian (0:Fin 3) 2,
+    offEnergy_block_symm J hJ.isHermitian (1:Fin 3) 2]
+  have h := rankThreeOperatorBlocks B J 0 1 2 (by decide) (by decide) (by decide)
+    (a 0) (a 1) (a 2) (ha 0) (ha 1) (ha 2) hn hB hBn hJ hD
+  nlinarith only [h]
+
+theorem filteredRankTwo (B : Matrix n n ℂ)
+    (J : Matrix (Fin 2 × n) (Fin 2 × n) ℂ) (a : Fin 2 → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hn : a 0^2+a 1^2=1)
+    (hB : B.PosSemidef) (hBn : tracePair B B = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (referenceOperator B-J)) :
+    tracePair (firstFiltered a J) (firstFiltered a J) ≤ 1 := by
+  rw [filteredTraceSum a J ha hJ.isHermitian]
+  simp only [Fin.sum_univ_two,offEnergy_diagonal J hJ.isHermitian,
+    offEnergy_block_symm J hJ.isHermitian (0:Fin 2) 1]
+  have h := rankTwoOperatorBlocks B J 0 1 (by decide)
+    (a 0) (a 1) (ha 0) (ha 1) hn hB hBn hJ hD
+  nlinarith only [h]
 
 end Bipartite
 

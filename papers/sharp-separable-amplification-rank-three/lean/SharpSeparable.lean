@@ -190,6 +190,58 @@ theorem sqrtOverlap (a b w : ℝ) (hw : 0 ≤ w)
 open Matrix
 open scoped ComplexOrder MatrixOrder BigOperators
 
+
+/-- Equality in the sharp three-pair optimization forces flat first weights
+and equality of the three weighted second defects. -/
+theorem threePairEquality (a b c x y z : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hn : a^2+b^2+c^2=1)
+    (he : 2*(a*b*x*y+a*c*x*z+b*c*y*z) -
+      (a*x^2+b*y^2+c*z^2)^2 = 1/3) :
+    a=b ∧ b=c ∧ a*x^2=b*y^2 ∧ b*y^2=c*z^2 ∧
+      a*b*x*y+a*c*x*z+b*c*y*z=1/3 := by
+  let S := a*b+a*c+b*c
+  let T := a*b*x*y+a*c*x*z+b*c*y*z
+  let Q := a*b*(x*y)^2+a*c*(x*z)^2+b*c*(y*z)^2
+  let V := a*x^2+b*y^2+c*z^2
+  have hs : S ≤ 1 := by
+    dsimp [S]
+    nlinarith only [hn,sq_nonneg (a-b),sq_nonneg (a-c),sq_nonneg (b-c)]
+  have hq : 0 ≤ Q := add_nonneg (add_nonneg
+    (mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x*y)))
+    (mul_nonneg (mul_nonneg ha hc) (sq_nonneg (x*z))))
+    (mul_nonneg (mul_nonneg hb hc) (sq_nonneg (y*z)))
+  have hcs : T^2 ≤ S*Q := weightedPairs (a*b) (a*c) (b*c) (x*y) (x*z) (y*z)
+    (mul_nonneg ha hb) (mul_nonneg ha hc) (mul_nonneg hb hc)
+  have hsq := mul_nonneg (sub_nonneg.mpr hs) hq
+  have hpair : T^2 ≤ Q := by nlinarith only [hcs,hsq]
+  have hv : 3*Q ≤ V^2 := by
+    dsimp [Q,V]
+    nlinarith only [sq_nonneg (a*x^2-b*y^2),sq_nonneg (a*x^2-c*z^2),sq_nonneg (b*y^2-c*z^2)]
+  change 2*T-V^2=1/3 at he
+  have ht0 : (T-1/3)^2=0 := by
+    nlinarith only [he,hpair,hv,sq_nonneg (T-1/3)]
+  have ht : T=1/3 := by nlinarith only [ht0]
+  have hV : V^2=1/3 := by linarith only [he,ht]
+  have hQ : Q=1/9 := by
+    rw [ht] at hpair
+    linarith only [hpair,hv,hV]
+  have hS : S=1 := by
+    rw [ht,hQ] at hcs
+    linarith only [hcs,hs]
+  dsimp [S] at hS
+  have hab : (a-b)^2=0 := by
+    nlinarith only [hn,hS,sq_nonneg (a-b),sq_nonneg (a-c),sq_nonneg (b-c)]
+  have hbc : (b-c)^2=0 := by
+    nlinarith only [hn,hS,sq_nonneg (a-b),sq_nonneg (a-c),sq_nonneg (b-c)]
+  have hQV : 3*Q=V^2 := by linarith only [hQ,hV]
+  dsimp [Q,V] at hQV
+  have hxy : (a*x^2-b*y^2)^2=0 := by
+    nlinarith only [hQV,sq_nonneg (a*x^2-b*y^2),sq_nonneg (a*x^2-c*z^2),sq_nonneg (b*y^2-c*z^2)]
+  have hyz : (b*y^2-c*z^2)^2=0 := by
+    nlinarith only [hQV,sq_nonneg (a*x^2-b*y^2),sq_nonneg (a*x^2-c*z^2),sq_nonneg (b*y^2-c*z^2)]
+  exact ⟨by nlinarith only [hab],by nlinarith only [hbc],
+    by nlinarith only [hxy],by nlinarith only [hyz],ht⟩
+
 section ComplexMatrices
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
@@ -686,6 +738,61 @@ theorem pairedExpectation (w : n → ℝ) (J K : Matrix n n ℂ) :
     have hne' : i ≠ l := Ne.symm hne
     simp [hne']
   · simp
+
+
+/-- Equality of normalized Hilbert–Schmidt Cauchy–Schwarz gives proportional
+Hermitian matrices, not merely equality of scalar traces. -/
+theorem normalizedTraceEquality (A B : Matrix n n ℂ)
+    (hA : A.IsHermitian) (hB : B.IsHermitian) (hn : tracePair B B=1)
+    (he : tracePair A B^2=tracePair A A) :
+    A = (tracePair A B:ℂ) • B := by
+  let t := tracePair A B
+  let X := A-(t:ℂ) • B
+  have ht : IsSelfAdjoint (t:ℂ) := by simp [IsSelfAdjoint]
+  have hX : X.IsHermitian := hA.sub (hB.smul ht)
+  have hXX : tracePair X X=0 := by
+    dsimp [X]
+    simp only [tracePairSubLeft,tracePairSubRight,tracePairSmulLeft,tracePairSmulRight,
+      tracePairRealSmulLeft,tracePairRealSmulRight,tracePairSymm B A,hn]
+    dsimp [t]
+    nlinarith only [he]
+  have hp := Matrix.posSemidef_conjTranspose_mul_self X
+  rw [hX.eq] at hp
+  have hn' := hp.trace_nonneg
+  have htrace : Matrix.trace (X*X)=0 := by
+    apply Complex.ext
+    · exact hXX
+    · simpa using (RCLike.nonneg_iff.mp hn').2
+  have hzero := hp.trace_eq_zero_iff.mp htrace
+  have hprod : Xᴴ*X=0 := by rw [hX.eq]; exact hzero
+  exact sub_eq_zero.mp (Matrix.conjTranspose_mul_self_eq_zero.mp hprod)
+
+/-- Positive matrices cannot anticommute nontrivially with Hermitian matrices. -/
+theorem psdAnticommutingZero (P D : Matrix n n ℂ)
+    (hP : P.PosSemidef) (hD : D.IsHermitian) (h : P*D+D*P=0) :
+    P*D=0 ∧ D*P=0 := by
+  have htrace := congrArg (fun X : Matrix n n ℂ => Matrix.trace (X*D)) h
+  rw [Matrix.add_mul,Matrix.trace_add,Matrix.zero_mul,Matrix.trace_zero,
+    Matrix.mul_assoc P D D,Matrix.trace_mul_cycle D P D] at htrace
+  have ht : Matrix.trace (P*(D*D))=0 := by
+    apply Complex.ext
+    · have hh := congrArg Complex.re htrace
+      simp only [Complex.add_re,Complex.zero_re,Matrix.mul_assoc] at hh
+      linarith only [hh]
+    · have hh := congrArg Complex.im htrace
+      simp only [Complex.add_im,Complex.zero_im,Matrix.mul_assoc] at hh
+      linarith only [hh]
+  have hd2 := Matrix.posSemidef_conjTranspose_mul_self D
+  rw [hD.eq] at hd2
+  have hzero := psdTraceZeroProduct P (D*D) hP hd2 ht
+  have hprod : (D*P)ᴴ*(D*P)=0 := by
+    rw [Matrix.conjTranspose_mul,hD.eq,hP.isHermitian.eq]
+    calc
+      _ = (P*(D*D))*P := by noncomm_ring
+      _ = 0 := by rw [hzero,Matrix.zero_mul]
+  have hDP := Matrix.conjTranspose_mul_self_eq_zero.mp hprod
+  rw [hDP,add_zero] at h
+  exact ⟨h,hDP⟩
 
 end ComplexMatrices
 

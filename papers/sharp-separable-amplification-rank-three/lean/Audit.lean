@@ -123,3 +123,7 @@ import SharpSeparable
 #print axioms SharpSeparable.generalRankEnergy
 #print axioms SharpSeparable.filteredGeneralRank
 #print axioms SharpSeparable.originalFilteredGeneralRank
+
+#print axioms SharpSeparable.threePairEquality
+#print axioms SharpSeparable.normalizedTraceEquality
+#print axioms SharpSeparable.psdAnticommutingZero

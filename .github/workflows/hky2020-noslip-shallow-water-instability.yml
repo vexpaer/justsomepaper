@@ -1,0 +1,97 @@
+name: HKY no-slip shallow-water Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/hky2020-noslip-shallow-water-instability/**'
+      - '.github/workflows/hky2020-noslip-shallow-water-instability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hky2020-noslip-shallow-water-instability
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/hky2020-noslip-shallow-water-instability
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit main theorems
+        run: |
+          set -euo pipefail
+          unzip -q original.zip -d extracted
+          cd extracted/lean_hky2020
+          lake build
+          cat > Audit.lean <<'LEAN'
+          import HKY2020
+          #print axioms HKY2020.hswme_beta_exact_dichotomy
+          #print axioms HKY2020.swlme_general_exact_dichotomy
+          #print axioms HKY2020.swlme_quadratic_exact_dichotomy
+          #print axioms HKY2020.huang_koellermeier_yong_open_problem_resolved
+          #print axioms HKY2020.exists_universal_unstable_quadratic_equilibrium
+          LEAN
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {
+              'hswme_beta_exact_dichotomy',
+              'swlme_general_exact_dichotomy',
+              'swlme_quadratic_exact_dichotomy',
+              'huang_koellermeier_yong_open_problem_resolved',
+              'exists_universal_unstable_quadratic_equilibrium',
+          }
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for line in Path('audit.log').read_text().splitlines():
+              m = re.fullmatch(r"'HKY2020\.([^']+)' depends on axioms: \[(.*)\]", line)
+              assert m and m[1] in expected and set(m[2].split(', ')) <= allowed, line
+              expected.remove(m[1])
+          assert not expected, expected
+          PY
+      - name: Replay independent numerical checks
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/hky-venv"
+          "$RUNNER_TEMP/hky-venv/bin/pip" install numpy
+          cd extracted
+          "$RUNNER_TEMP/hky-venv/bin/python" verify_hky2020.py
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified research package
+        working-directory: papers/hky2020-noslip-shallow-water-instability
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=hky2020-noslip-shallow-water-instability-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" paper.pdf original.zip \
+              --target "$GITHUB_SHA" \
+              --title 'HKY no-slip bottom-at-rest instability v1.0.0' \
+              --notes-file RELEASE_NOTES.md \
+              --latest=false
+          fi
+          gh release view "$tag" --json isDraft,assets,url | jq -e '
+            .isDraft == false and
+            ([.assets[] | select(.size > 0) | .name] as $names |
+             ($names | index("paper.pdf")) != null and
+             ($names | index("original.zip")) != null)
+          '

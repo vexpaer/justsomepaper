@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "133 tracked entries have six-component assessments and 28 tracked entries are Pending; additional README-only entries remain Pending until indexed. No external proof or priority certification and no quotas. MO320418 is Pending pending post-CI O.W.L. scoring.",
+  "assessment_note": "133 tracked entries have six-component assessments and 29 tracked entries are Pending; three README-only entries remain Pending until indexed. No external proof or priority certification and no quotas. HKY no-slip instability remains Pending for six-dimension scoring.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 83,
     "D": 29,
     "T": 6,
-    "Pending": 28
+    "Pending": 29
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -4122,6 +4122,22 @@
         "https://math.colgate.edu/~integers/vol22.html",
         "https://research.utwente.nl/en/publications/arithmetic-properties-of-the-ternary-quadratic-form-3x26y214z24yz/",
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/munkel-pehlivan-williams-conjecture-1-14"
+      ],
+      "assessment_date": "2026-12-06"
+    },
+    "papers/hky2020-noslip-shallow-water-instability": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: a six-dimension O.W.L. assessment has not yet been performed. Mathematical and Lean priority are assessed separately and provisionally.",
+      "review_note": "Perform the six-dimension O.W.L. assessment after CI replay and independent review of the all-order spectral reduction and abstract-field Lean scope.",
+      "scope_review_date": "2026-12-06",
+      "evidence": [
+        "https://arxiv.org/abs/2011.08571",
+        "https://arxiv.org/html/2011.08571",
+        "https://doi.org/10.1002/mma.8180",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/hky2020-noslip-shallow-water-instability"
       ],
       "assessment_date": "2026-12-06"
     }

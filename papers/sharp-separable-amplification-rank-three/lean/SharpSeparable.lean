@@ -1678,16 +1678,15 @@ theorem generalRankEnergy {r : Type*} [Fintype r] [DecidableEq r]
     simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,← Finset.mul_sum,R]
     ring
   have hG : 2*G ≤ 2*R*S := by
-    dsimp [G,S]
-    simp only [Finset.mul_sum]
     calc
+      2*G = ∑ i, ∑ j, 2*(a i*a j*E i j) := by simp only [G,Finset.mul_sum]
       _ ≤ ∑ i, ∑ j, (a i^2*d i+a j^2*d j) := by
         apply Finset.sum_le_sum
         intro i hi
         apply Finset.sum_le_sum
         intro j hj
         simpa only [mul_assoc] using hfirst i j
-      _ = _ := hsum _
+      _ = 2*R*S := hsum _
   have hpoint (i j : r) : 2*a i*a j*E i j ≤
       a i^2*(1-d i)+a j^2*(1-d j)+
       (if i=j then 2*a i^2*(2*d i-1) else 0) := by
@@ -1716,23 +1715,21 @@ theorem generalRankEnergy {r : Type*} [Fintype r] [DecidableEq r]
           intro i hi
           ring
         _ = _ := by simp only [Finset.sum_sub_distrib,← Finset.mul_sum,hn,S]; ring
-    rw [Finset.sum_add_distrib] at h
-    -- Separate the diagonal correction and sum the two pair terms.
-    simp only [Finset.sum_add_distrib,Finset.sum_ite_eq,Finset.mem_univ,ite_true] at h
-    have hbase := hsum (fun i => a i^2*(1-d i))
-    simp only [Finset.sum_add_distrib] at hbase
-    rw [hD] at hbase
-    rw [hE] at h
-    linarith only [h,hbase]
-  have hR : 2 ≤ R := by exact_mod_cast hr
+    calc
+      2*G ≤ _ := h
+      _ = (∑ i, ∑ j, (a i^2*(1-d i)+a j^2*(1-d j))) +
+          (∑ i, 2*a i^2*(2*d i-1)) := by
+        simp only [Finset.sum_add_distrib,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
+      _ = _ := by rw [hsum,hD,hE]; ring
+  have hR : 2 ≤ R := by dsimp [R]; exact_mod_cast hr
   have hRpos : 0 < R := by linarith
   -- If S≤1/2 the first bound suffices; otherwise use the second.
   by_cases hS : S ≤ 1/2
   · have h := mul_nonneg hRpos.le (sub_nonneg.mpr hS)
-    dsimp [G,R] at *
+    change G ≤ R/2
     nlinarith only [hG,h]
   · have h := mul_nonneg (sub_nonneg.mpr hR) (sub_nonneg.mpr (le_of_lt (lt_of_not_ge hS)))
-    dsimp [G,R] at *
+    change G ≤ R/2
     nlinarith only [hG',h]
 
 theorem filteredGeneralRank (B : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ)

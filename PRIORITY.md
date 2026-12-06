@@ -203,6 +203,7 @@ These projects had no separate priority column in the previous root index; the f
 | [A326602](formalizations/oeis-a326602/) | Prior mathematical proof | Not established |
 | [TxGraffiti Conjecture 1](formalizations/txgraffiti-conjecture-1/) | Prior mathematical proof | Not established |
 | [QG2 — graviton S-matrix bootstrap (scoped structural formalization)](formalizations/qg2-graviton-smatrix-bootstrap/) | Not first: Mandelstam identities, finite positive moment inequalities and partial-wave unitarity disk have prior mathematical proofs; this is not a QG2 solution. | 🟡 Provisional first Lean formalization of this exact integrated QG2-specific package; official OQP Lean formulations and targeted public GitHub searches found no equivalent; Mathlib's general finite-sum Cauchy–Schwarz is prior. |
+| [G2 — Hawking effect for an interacting field (scoped)](formalizations/g2-interacting-hawking-effect/) | Not first: all formalized components are standard algebraic consequences of established scalar Schwarzschild scattering, Bogoliubov relations, flux unitarity and coefficient multiplication; the four-dimensional interacting \\lambda\\phi^4 late-time convergence problem remains open. | 🟡 Provisional first Lean formalization of this exact integrated package; targeted exact-identifier GitHub searches and the pre-addition repository tree found no equivalent. |
 
 
 ### MO 495803 — irreducible representation with kernel avoiding a cyclic subgroup

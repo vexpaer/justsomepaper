@@ -2419,6 +2419,7 @@ section SchmidtExistence
 
 variable {p q : Type*} [Fintype p] [DecidableEq p] [Fintype q] [DecidableEq q]
 
+set_option maxHeartbeats 2000000 in
 /-- Rectangular Gram diagonalization with the exact number of nonzero
 singular values. This uses Mathlib's Hermitian spectral theorem. -/
 theorem gramSpectralData (X : Matrix p q ℂ) :
@@ -2468,7 +2469,8 @@ theorem matrixSchmidtExistence (X : Matrix p q ℂ) :
   have hZd (i j : q) :
       (∑ k, star (Z k i)*Z k j) = if i=j then (l i:ℂ) else 0 := by
     have h := congrArg (fun M : Matrix q q ℂ => M i j) hdiag
-    simpa only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.diagonal_apply] using h
+    change (∑ k, star (Z k i)*Z k j) = if i=j then (l i:ℂ) else 0 at h
+    exact h
   have hU : Matrix.conjTranspose U*U=1 := by
     ext i j
     change (∑ k, star ((a i:ℂ)⁻¹*Z k (e i).val)*((a j:ℂ)⁻¹*Z k (e j).val)) =
@@ -2506,7 +2508,7 @@ theorem matrixSchmidtExistence (X : Matrix p q ℂ) :
     have h := hZd j j
     rw [if_pos rfl,hj,Complex.ofReal_zero] at h
     have hvec : star (fun i => Z i j) ⬝ᵥ (fun i => Z i j) = 0 := h
-    have hzero := dotProduct_star_self_eq_zero.mp (by simpa [dotProduct_comm] using hvec)
+    have hzero := dotProduct_star_self_eq_zero.mp hvec
     intro i
     exact congrFun hzero i
   have hX : X=Z*Wᴴ := by
@@ -2514,8 +2516,11 @@ theorem matrixSchmidtExistence (X : Matrix p q ℂ) :
     rw [Matrix.mul_assoc,hW2,Matrix.mul_one]
   refine ⟨U,V,a,hU,hV,ha,?_⟩
   ext i j
-  rw [hX]
-  simp only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.mul_diagonal]
+  have hXij := congrArg (fun M : Matrix p q ℂ => M i j) hX
+  rw [hXij]
+  change (∑ k, Z i k * star (W j k)) =
+    ∑ k, (U*Matrix.diagonal (fun k => (a k:ℂ))) i k * star (V j k)
+  simp_rw [Matrix.mul_diagonal]
   have hterm (k : Fin X.rank) :
       U i k*(a k:ℂ)*star (V j k)=Z i (e k).val*star (W j (e k).val) := by
     dsimp [U,V]

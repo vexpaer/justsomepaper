@@ -389,6 +389,7 @@ theorem howard_flux_from_jets
   convert h using 1
   unfold howardJet at hODE
   unfold howardCoefficient
+  simp only [Pi.mul_apply]
   linear_combination -hODE
 
 /-- The root is never zero for an unstable phase speed; division preserves

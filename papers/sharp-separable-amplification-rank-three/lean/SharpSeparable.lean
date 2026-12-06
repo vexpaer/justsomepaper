@@ -3691,7 +3691,9 @@ theorem saturatedOperatorPartialIsometries (a : Fin 3 → ℝ) (b : n → ℝ)
       change Y*E k*C*C=0*C*C
       rw [Matrix.zero_mul,Matrix.zero_mul]
       calc
-        _=Y*P k := by rw [hP,← hcom,Matrix.mul_assoc]; simp only [Matrix.mul_assoc]
+        _=Y*(E k*C)*C := by noncomm_ring
+        _=Y*(C*E k)*C := by rw [hcom k]
+        _=Y*P k := by rw [hP]; noncomm_ring
         _=0 := hYP'
     rw [hYC] at h'
     apply diagonalSandwichInjective _ hc
@@ -3875,8 +3877,7 @@ theorem projectionRangeBasis (E : Matrix n n ℂ) (hE : E.IsHermitian) (hi : E*E
     exact mul_right_cancel₀ hn hh
   have hEUU : E*(U*Uᴴ)=U*Uᴴ := by rw [← Matrix.mul_assoc,hEU]
   have hUUE := congrArg Matrix.conjTranspose hEUU
-  rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose,hE.eq,
-    Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose] at hUUE
+  simp only [Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose,hE.eq] at hUUE
   have hUUE' : (U*Uᴴ)*E=E := by
     calc
       _=(U*Uᴴ)*(U*D*Vᴴ) := congrArg (fun M : Matrix n n ℂ => (U*Uᴴ)*M) hsvd
@@ -3954,7 +3955,10 @@ theorem coherentProjectionBases (E : Fin 3 → Matrix n n ℂ)
     fun i => if i=0 then U else -(Z 0 i*U)
   have h0 : W 0=U := by simp [W]
   have hnon (i : Fin 3) (h : i≠0) : W i= -(Z 0 i*U) := by simp [W,h]
-  have hE0U : E 0*U=U := by rw [← hUU,Matrix.mul_assoc,hU,Matrix.mul_one]
+  have hE0U : E 0*U=U := by
+    calc
+      _=(U*Uᴴ)*U := congrArg (fun M : Matrix n n ℂ => M*U) hUU.symm
+      _=U := by rw [Matrix.mul_assoc,hU,Matrix.mul_one]
   have hW1 (i : Fin 3) : (W i)ᴴ*W i=1 := by
     by_cases h : i=0
     · subst i; rw [h0]; exact hU

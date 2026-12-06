@@ -1,7 +1,7 @@
 name: Sharp separable amplification — Lean scalar core
 on:
   push:
-    branches: [main]
+    branches: [main, sharp-separable-rigidity-dev]
     paths:
       - 'papers/sharp-separable-amplification-rank-three/lean/**'
       - '.github/workflows/sharp-separable-amplification-rank-three-lean.yml'

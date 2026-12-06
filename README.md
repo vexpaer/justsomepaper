@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**139 research paper directories · 31 independent formalizations · 170 indexed projects**
+**140 research paper directories · 31 independent formalizations · 171 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -30,6 +30,12 @@ Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover 
 ## Research papers
 
 Entries are grouped by subject rather than import date. Mathematical results, release status and verification scope are recorded separately. Provisional, conditional and partial results are identified in their entries and project READMEs. See [PRIORITY.md](PRIORITY.md) for novelty assessments.
+
+### Category theory (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [MO 514527 — Int-construction biproducts](papers/mo514527-int-construction-biproducts/) | Provisional original no-shift graded-vector-space counterexample (prime dimension 5); general nonpreservation prior (Hoshino–Katsumata 2009). Not a complete characterization; original denominator hypothesis has a quantifier defect. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514527-int-construction-biproducts-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514527-int-construction-biproducts-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514527-int-construction-biproducts-lean.yml) Concrete graded matrix model only; categorical bridge unformalized. | 🥚 Pending |
 
 ### Group theory (6)
 

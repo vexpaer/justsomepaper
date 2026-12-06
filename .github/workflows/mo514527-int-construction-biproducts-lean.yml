@@ -1,0 +1,49 @@
+name: MO 514527 scoped Lean model and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo514527-int-construction-biproducts/**'
+      - '.github/workflows/mo514527-int-construction-biproducts-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mo514527-int-construction-biproducts/**'
+      - '.github/workflows/mo514527-int-construction-biproducts-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean toolchain manager
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify supplied model
+        run: |
+          set -euo pipefail
+          unzip -q papers/mo514527-int-construction-biproducts/source-package.zip -d "$RUNNER_TEMP/mo514527"
+          cd "$RUNNER_TEMP/mo514527/mo514527"
+          lake clean
+          lake build
+          lake env lean MO514527/Main.lean
+      - name: Run supplemental verifier
+        run: python3 papers/mo514527-int-construction-biproducts/verify_mo514527.py
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish scoped provisional release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo514527-int-construction-biproducts-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" papers/mo514527-int-construction-biproducts/README.md papers/mo514527-int-construction-biproducts/original/manuscript.pdf papers/mo514527-int-construction-biproducts/original/manuscript.tex papers/mo514527-int-construction-biproducts/source-package.zip papers/mo514527-int-construction-biproducts/verify_mo514527.py --target "$GITHUB_SHA" --title "MO 514527: scoped graded counterexample v1.0.0" --notes-file papers/mo514527-int-construction-biproducts/README.md --prerelease --latest=false

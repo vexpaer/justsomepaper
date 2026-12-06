@@ -1595,6 +1595,192 @@ theorem uniform_phase_gap (P : Profile) (k M L : ℝ) (c : ℂ) (W : ℝ → ℂ
 #print axioms uniform_phase_gap
 #print axioms howard_mass_relation
 
+
+/-! ## Local patch construction and estimates -/
+
+theorem continuous_abs_bound (D : ℝ) (f : ℝ → ℝ)
+    (hf : ContinuousOn f (Icc 0 D)) :
+    ∃ L : ℝ, 1 ≤ L ∧ ∀ z ∈ Icc 0 D, |f z| ≤ L := by
+  obtain ⟨L,hL⟩ := (isCompact_Icc : IsCompact (Icc (0:ℝ) D)).bddAbove_image hf.abs
+  exact ⟨max 1 L,le_max_left _ _,fun z hz => (hL ⟨z,hz,rfl⟩).trans (le_max_right _ _)⟩
+
+def activeSet (P : Profile) (delta : ℝ) : Set ℝ :=
+  {z | z ∈ Icc 0 P.D ∧ delta^2/2 ≤ physicalT P z}
+
+theorem activeSet_compact (P : Profile) (delta : ℝ) : IsCompact (activeSet P delta) := by
+  have hT : ContinuousOn (physicalT P) (Icc 0 P.D) := by
+    exact (((profile_deriv_continuous P).1.pow 2).div_const 4).sub P.N2_cont
+  let S := {z : Icc (0:ℝ) P.D | delta^2/2 ≤ physicalT P z}
+  letI : CompactSpace (Icc (0:ℝ) P.D) := isCompact_iff_compactSpace.mp isCompact_Icc
+  have hS : IsClosed S := isClosed_le continuous_const hT.domRestrict
+  have hI := hS.isCompact.image (continuous_subtype_val : Continuous (Subtype.val : Icc (0:ℝ) P.D → ℝ))
+  have he : (Subtype.val : Icc (0:ℝ) P.D → ℝ) '' S = activeSet P delta := by
+    ext z
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact ⟨x.property,hx⟩
+    · intro hz
+      exact ⟨⟨z,hz.1⟩,hz.2,rfl⟩
+  rwa [he] at hI
+
+theorem local_exponent_exists (P : Profile) (delta : ℝ) (hd : 0 < delta)
+    {x : ℝ} (hx : x ∈ activeSet P delta) :
+    ∃ p : ℝ, 0 ≤ p ∧ p < 1/2 ∧ residualH P p x = 0 := by
+  let u := profileU1 P x
+  let n := P.N2 x
+  have hn : 0 ≤ n := P.N2_nonneg x hx.1
+  have ht : delta^2/2 ≤ u^2/4-n := hx.2
+  have hu : 0 < u^2 := by nlinarith [sq_pos_of_pos hd]
+  let j := n/u^2
+  have hj : 0 ≤ j := div_nonneg hn hu.le
+  have hj4 : j < 1/4 := by
+    apply (div_lt_iff₀ hu).2
+    nlinarith [sq_pos_of_pos hd]
+  let s := Real.sqrt (1-4*j)
+  have hs : 0 < s := Real.sqrt_pos.2 (by linarith)
+  have hsq : s^2 = 1-4*j := Real.sq_sqrt (by linarith)
+  have hs1 : s ≤ 1 := by
+    by_contra! hh
+    nlinarith [mul_pos (sub_pos.mpr hh) (show 0 < s+1 by linarith)]
+  let p := (1-s)/2
+  have hp : 0 ≤ p := by dsimp [p]; linarith
+  have hp2 : p < 1/2 := by dsimp [p]; linarith
+  have hpj : p*(1-p) = j := by dsimp [p]; nlinarith
+  refine ⟨p,hp,hp2,?_⟩
+  change n-p*(1-p)*u^2 = 0
+  rw [hpj]
+  dsimp [j]
+  field_simp [ne_of_gt hu]
+
+structure LocalPatch (P : Profile) (delta x : ℝ) where
+  p : ℝ
+  p_nonneg : 0 ≤ p
+  p_lt : p < 1/2
+  bump : ContDiffBump x
+  B : ℝ
+  B_pos : 1 ≤ B
+  B_bound : ∀ z ∈ Icc 0 P.D, |residualB P p z| ≤ B
+  H_bound : ∀ z ∈ Icc 0 P.D, bump z ≠ 0 →
+    |residualH P p z| ≤ Real.cos (Real.pi*p)*delta^2/4
+  L : ℝ
+  L_pos : 1 ≤ L
+  L_bound : ∀ z ∈ Icc 0 P.D, |deriv (fun y => bump y) z| ≤ L
+
+theorem local_patch_exists (P : Profile) (delta : ℝ) (hd : 0 < delta)
+    {x : ℝ} (hx : x ∈ activeSet P delta) :
+    Nonempty (LocalPatch P delta x) := by
+  obtain ⟨p,hp,hp2,hzero⟩ := local_exponent_exists P delta hd hx
+  have hs := sector_cos_positive p hp hp2
+  obtain ⟨hB,hH⟩ := residual_continuous P p
+  obtain ⟨B,hB1,hBb⟩ := continuous_abs_bound P.D _ hB
+  have ht : 0 < Real.cos (Real.pi*p)*delta^2/4 := by positivity
+  obtain ⟨r,hr,hnear⟩ := (Metric.continuousWithinAt_iff.mp (hH x hx.1)) _ ht
+  let b : ContDiffBump x := ⟨r/2,r,by positivity,by linarith⟩
+  have hbc : ContDiff ℝ 2 (fun y => b y) := b.contDiff
+  have hbd : Continuous (deriv (fun y => b y)) :=
+    (hbc.deriv (m := 1) (by norm_num)).continuous
+  obtain ⟨L,hL1,hLb⟩ := continuous_abs_bound P.D _ hbd.continuousOn
+  refine ⟨⟨p,hp,hp2,b,B,hB1,hBb,?_,L,hL1,hLb⟩⟩
+  intro z hz hn
+  have hmem : z ∈ Function.support b := hn
+  rw [b.support_eq] at hmem
+  have hdist : dist z x < r := hmem
+  have h := hnear hz hdist
+  rw [hzero,Real.dist_eq,sub_zero] at h
+  exact h.le
+
+def LocalPatch.threshold {P : Profile} {delta x : ℝ} (b : LocalPatch P delta x) : ℝ :=
+  4*b.B/(Real.cos (Real.pi*b.p)*delta)
+
+def LocalPatch.constant {P : Profile} {delta x : ℝ} (b : LocalPatch P delta x) (Q : ℝ) : ℝ :=
+  4*Q*b.L^2/((Real.cos (Real.pi*b.p))^2*delta)
+
+set_option maxHeartbeats 3000000 in
+theorem local_patch_estimate (P : Profile) (delta k Q : ℝ) (c : ℂ) (W : ℝ → ℂ)
+    (hd : 0 < delta) (hQ : 0 ≤ Q) (hm : UnstableMode P k c W)
+    (hbad : delta ≤ k*c.im)
+    (hgap : ∀ z ∈ Icc 0 P.D, ‖gap P c z‖ ≤ Q)
+    {x : ℝ} (b : LocalPatch P delta x) (hK : b.threshold ≤ k) :
+    k*(∫ z in (0:ℝ)..P.D, (b.bump z)^2*howardMass P c W z) ≤
+      b.constant Q*(∫ z in (0:ℝ)..P.D, howardMass P c W z) := by
+  let p := b.p
+  let sigma := Real.cos (Real.pi*p)
+  let chi := fun z => b.bump z
+  let dchi := deriv chi
+  let m := howardMass P c W
+  let w := modeMass P W
+  have hk := hm.1
+  have hc := hm.2.1
+  have hs : 0 < sigma := sector_cos_positive p b.p_nonneg b.p_lt
+  have hden : 0 < sigma*delta := mul_pos hs hd
+  have hK' : 4*b.B ≤ sigma*delta*k := by
+    have h := (div_le_iff₀ hden).1 hK
+    linarith
+  have hlow : delta/k ≤ c.im := (div_le_iff₀ hk).2 (by linarith)
+  have hbc : ContDiff ℝ 2 chi := b.bump.contDiff
+  have hdc : Continuous dchi := (hbc.deriv (m := 1) (by norm_num)).continuous
+  have hlocal := physical_local_cutoff P p k c W hm b.p_nonneg b.p_lt chi dchi
+    hbc.continuous.continuousOn hdc.continuousOn
+    (fun z _ => (hbc.differentiable (by norm_num) z).hasDerivAt)
+    (fun z hz hn => by
+      apply local_residual_norm_bound _ _ _ sigma delta k b.B hs hd hk (by linarith [b.B_pos])
+      · exact hlow.trans (gap_norm_lower P c hc z)
+      · simpa using b.B_bound z (Ioo_subset_Icc_self hz)
+      · simpa using b.H_bound z (Ioo_subset_Icc_self hz) hn
+      · exact hK')
+  obtain ⟨hmC,_,_,_,_,_⟩ := physical_mass_identity P k c W hm
+  have hwC : ContinuousOn w (Icc 0 P.D) :=
+    P.rho_smooth.continuousOn.mul (hm.2.2.1.continuousOn.norm.pow 2)
+  have hm0 : ∀ z ∈ Icc 0 P.D, 0 ≤ m z :=
+    fun z hz => mul_nonneg (P.rho_pos z hz).le (sq_nonneg _)
+  have hiM : IntervalIntegrable m volume 0 P.D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le P.D_pos.le ▸ hmC)
+  have hiC : IntervalIntegrable (fun z => (chi z)^2*m z) volume 0 P.D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le P.D_pos.le ▸ ((hbc.continuous.continuousOn.pow 2).mul hmC))
+  have hiW : IntervalIntegrable (fun z => (chi z)^2*w z) volume 0 P.D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le P.D_pos.le ▸ ((hbc.continuous.continuousOn.pow 2).mul hwC))
+  have hiD : IntervalIntegrable (fun z => (dchi z)^2*w z) volume 0 P.D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le P.D_pos.le ▸ ((hdc.continuousOn.pow 2).mul hwC))
+  have h1 := intervalIntegral.integral_mono_on P.D_pos.le (hiC.const_mul (delta/k)) hiW
+    (fun z hz => by
+      change delta/k*((chi z)^2*m z) ≤ (chi z)^2*w z
+      rw [show w z = ‖gap P c z‖*m z from howard_mass_relation P c W hc z]
+      have h := mul_le_mul_of_nonneg_right (hlow.trans (gap_norm_lower P c hc z))
+        (mul_nonneg (sq_nonneg (chi z)) (hm0 z hz))
+      convert h using 1 <;> ring)
+  rw [intervalIntegral.integral_const_mul] at h1
+  have h2 := intervalIntegral.integral_mono_on P.D_pos.le hiD (hiM.const_mul (Q*b.L^2))
+    (fun z hz => by
+      change (dchi z)^2*w z ≤ (Q*b.L^2)*m z
+      rw [show w z = ‖gap P c z‖*m z from howard_mass_relation P c W hc z]
+      have ha : (dchi z)^2 ≤ b.L^2 := by
+        have h := b.L_bound z hz
+        have h' := mul_le_mul h h (abs_nonneg _) (by linarith [b.L_pos])
+        simpa [← pow_two, sq_abs] using h'
+      have hh := mul_le_mul ha (hgap z hz) (norm_nonneg _) (sq_nonneg b.L)
+      have h' := mul_le_mul_of_nonneg_right hh (hm0 z hz)
+      convert h' using 1 <;> ring)
+  rw [intervalIntegral.integral_const_mul] at h2
+  have h3 := mul_le_mul_of_nonneg_left h1 (show 0 ≤ (sigma/2)*k^2 by positivity)
+  have h4 := mul_le_mul_of_nonneg_left h2 (show 0 ≤ 2/sigma by positivity)
+  have h5 := h3.trans (hlocal.trans h4)
+  have hcalc : (sigma/2)*k^2*(delta/k*(∫ z in (0:ℝ)..P.D, (chi z)^2*m z)) =
+      (sigma*delta/2)*(k*(∫ z in (0:ℝ)..P.D, (chi z)^2*m z)) := by
+    field_simp [ne_of_gt hk] <;> ring
+  rw [hcalc] at h5
+  have h6 : (sigma*delta/2)*(b.constant Q*(∫ z in (0:ℝ)..P.D, m z)) =
+      (2/sigma)*(Q*b.L^2*(∫ z in (0:ℝ)..P.D, m z)) := by
+    unfold LocalPatch.constant
+    change (sigma*delta/2)*(4*Q*b.L^2/(sigma^2*delta)*(∫ z in (0:ℝ)..P.D, m z)) = _
+    field_simp [ne_of_gt hs,ne_of_gt hd] <;> ring
+  rw [← h6] at h5
+  by_contra! hn
+  exact (not_lt_of_ge h5) (mul_lt_mul_of_pos_left hn (by positivity))
+
+#print axioms local_patch_exists
+#print axioms local_patch_estimate
+#print axioms activeSet_compact
+
 #print axioms local_residual_norm_bound
 
 #print axioms physical_power_flux_interior

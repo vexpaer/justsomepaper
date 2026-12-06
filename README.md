@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**133 research paper directories · 30 independent formalizations · 163 indexed projects**
+**134 research paper directories · 30 independent formalizations · 164 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 83 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 30 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 31 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -154,10 +154,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐇 **D** |
 | [A321941 — Casoratian companion integrality](papers/bgg-a321941-ermakov-companion/) | New companion-series coefficient integrality, evenness and mod-32 congruence; the original BGG Conjecture 10 proof and parity are credited to prior work | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bgg-a321941-ermakov-companion-v1.0.0) | [![A321941](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bgg-a321941-lean.yml?branch=main&label=A321941)](https://github.com/vexpaer/justsomepaper/actions/workflows/bgg-a321941-lean.yml) | 🐈 **P** |
 
-### Number theory (10)
+### Number theory (11)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Münkel–Pehlivan–Williams Conjecture 1.14 — ternary quadratic forms](papers/munkel-pehlivan-williams-conjecture-1-14/) | 🟡 Provisional first complete unconditional proof of Conjecture 1.14; original Theorems 1.3/1.4 and the even-n bijection are credited as prior work. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/munkel-pehlivan-williams-conjecture-1-14-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/munkel-pehlivan-williams-conjecture-1-14-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/munkel-pehlivan-williams-conjecture-1-14-lean.yml) | 🥚 Pending |
 | [Ferrari Lucas discriminator conjecture (2021)](papers/ferrari-lucas-discriminator/) | Provisional first complete converse, exact level-1 classification and two-level rigidity for all primes R > 3. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/ferrari-lucas-discriminator-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ferrari-lucas-discriminator-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/ferrari-lucas-discriminator-lean.yml) | 🥚 Pending |
 | [Dilcher–Ulas Conjecture 1 — sparse polynomial divisibility](papers/dilcher-ulas-sparse-poly-conjecture1/) | Provisional first complete proof: explicit infinite arithmetic progression of n for every μ,k ≥ 1, with z^k+1 dividing f_{2^μ,n} | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/dilcher-ulas-sparse-poly-conjecture1-v1.0.0) | [![Lean CI](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/dilcher-ulas-sparse-poly-conjecture1-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/dilcher-ulas-sparse-poly-conjecture1-lean.yml) | 🥚 Pending |
 | [Schmidt — generalized-factorial congruences](papers/schmidt-generalized-factorial-congruences/) | Provisional first resolution of Schmidt's conjectured congruences (10b)–(10c), strengthened to moduli $h\alpha$ and $h\alpha^{t+1}$ for all $h\geq1$, $t\geq0$, and integer parameters. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/schmidt-generalized-factorial-congruences-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/schmidt-generalized-factorial-congruences-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/schmidt-generalized-factorial-congruences-lean.yml) | 🥚 Pending |

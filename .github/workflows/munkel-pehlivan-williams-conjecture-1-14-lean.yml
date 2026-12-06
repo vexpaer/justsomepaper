@@ -1,0 +1,63 @@
+name: Munkel–Pehlivan–Williams Conjecture 1.14
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/munkel-pehlivan-williams-conjecture-1-14/**'
+      - '.github/workflows/munkel-pehlivan-williams-conjecture-1-14-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/munkel-pehlivan-williams-conjecture-1-14/**'
+      - '.github/workflows/munkel-pehlivan-williams-conjecture-1-14-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract, build and verify
+        run: |
+          mkdir -p /tmp/munkel
+          unzip -q 'papers/munkel-pehlivan-williams-conjecture-1-14/munkel_ternary_conjecture114_lean4.zip' -d /tmp/munkel
+          cd /tmp/munkel/munkel_ternary_conjecture114
+          lake clean
+          lake build
+          python3 verify.py
+          if grep -RInE '\b(sorry|admit|axiom|native_decide)\b' --include='*.lean' TernaryConjecture114 TernaryConjecture114.lean; then exit 1; fi
+      - name: Prepare release assets
+        run: |
+          mkdir -p build
+          unzip -q 'papers/munkel-pehlivan-williams-conjecture-1-14/munkel_ternary_conjecture114_lean4.zip' -d /tmp/munkel
+          cp /tmp/munkel/munkel_ternary_conjecture114/manuscript.pdf /tmp/munkel/munkel_ternary_conjecture114/manuscript.tex /tmp/munkel/munkel_ternary_conjecture114/verify.py build/
+          cp 'papers/munkel-pehlivan-williams-conjecture-1-14/munkel_ternary_conjecture114_lean4.zip' 'papers/munkel-pehlivan-williams-conjecture-1-14/RELEASE_NOTES.md' build/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: munkel-conjecture114-release
+          path: build/
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: munkel-conjecture114-release
+          path: build/
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: \${{ github.token }}
+          GH_REPO: \${{ github.repository }}
+        run: |
+          TAG=munkel-pehlivan-williams-conjecture-1-14-v1.0.0
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Münkel–Pehlivan–Williams Conjecture 1.14 v1.0.0" --notes-file build/RELEASE_NOTES.md build/manuscript.pdf build/manuscript.tex build/verify.py build/munkel_ternary_conjecture114_lean4.zip
+          fi

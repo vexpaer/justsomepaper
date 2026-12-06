@@ -1,24 +1,17 @@
 # Lean formalization — verified partial scope
 
-Latest confirmed successful checkpoint: [CI run 47641769266](https://github.com/vexpaer/justsomepaper/actions/runs/47641769266), commit [5a2a68a](https://github.com/vexpaer/justsomepaper/commit/5a2a68aa0b560d9187fe3c64cf223488dc4dd6fc).
-
-At that checkpoint, 146 theorem declarations were audited successfully, without sorry, admit or custom axioms.
+Latest certified checkpoint: [192-theorem CI](https://github.com/vexpaer/justsomepaper/actions/runs/47648419756), commit [34f9ed2](https://github.com/vexpaer/justsomepaper/commit/34f9ed2adba1f66330c53a415d3e54f104996a8d). All 192 audit targets passed the build and axiom audit; no sorry, admit or custom axioms.
 
 ## Verified scope
 
-- Scalar and finite complex matrix phase tests, PSD bounds, compression and trace inequalities.
-- Filtered and paired Schmidt-coordinate bounds at ranks one, two and three; general-rank r/2 bounds.
-- Unnormalized paired bounds, including zero-overlap operators.
-- Rank-sized matrix Schmidt decomposition and arbitrary grouped tester reduction, including rank-three and general-rank estimates.
-- Rank-three saturation scalar conditions, trace equality, defect partition and two-coordinate support conditions.
-- Werner–Holevo qutrit trace witness.
+- Full grouped-tester upper bound at the minimum of the two actual Schmidt ranks; ranks 1, 2, 3 and general ranks.
+- Rank-sized Schmidt decompositions, actual matrix compressions and product-positive overlap bounds.
+- Normalized rank-three paired saturation forces transpose agreement and equality of the filtered energies.
+- Saturating filtered operators have the Werner–Holevo block form: flat rank-three amplitudes, orthogonal projection ranges, coherent partial isometries, equal spectator dimensions and a constructed local unitary.
+- Qutrit Werner–Holevo trace witness.
 
-## Current development
+## Remaining development
 
-Main contains 183 audit targets, including `groupedMinimumRankBound`, the complete grouped-tester upper-bound statement. [Main CI](https://github.com/vexpaer/justsomepaper/actions/runs/47648128345) must pass before these additional targets can be described as verified.
-
-The separate [rigidity development branch](https://github.com/vexpaer/justsomepaper/tree/sharp-separable-rigidity-dev/papers/sharp-separable-amplification-rank-three/lean) contains 192 audit targets and an implementation of the saturated Werner–Holevo block-form theorem, with orthonormal bases of the three projection ranges. Its [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47648419756) is separate from main. These additional targets are not yet certified.
-
-Remaining: validate the complete rigidity chain, connect it to arbitrary grouped-tester equality, and complete the sharpness transfer and the explicit maximum-product-overlap formulation. The full paper is not yet end-to-end Lean verified.
+The [rigidity development branch](https://github.com/vexpaer/justsomepaper/tree/sharp-separable-rigidity-dev/papers/sharp-separable-amplification-rank-three/lean) integrates arbitrary-tester equality with positive overlap normalization, defines the actual attained maximum separable overlap, and constructs sharpness witnesses with exact tester ranks. These additions require their own successful CI and audit. The complete end-to-end paper status is not yet certified.
 
 Run `lake build` and `lake env lean Audit.lean`.

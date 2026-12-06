@@ -1,6 +1,6 @@
 # Sharp tensor amplification of separable overlap through local rank three
 
-By Ximing Wang (with AI assistance). Mathematical proof with exact regression examples; **[Lean verification status](lean/README.md)** (146 audited theorems at the last confirmed checkpoint; 183 main audit targets and 192 rigidity-development targets; full paper verification remains unfinished).
+By Ximing Wang (with AI assistance). Mathematical proof with exact regression examples; **[Lean verification status](lean/README.md)** (192 audited theorems; complete upper bound and Werner–Holevo block-form rigidity; final integration in development).
 
 For a positive bipartite complex operator, let \(h\) be its maximum product expectation. When two bipartite operators are tensored and their corresponding parties grouped, the sharp amplification factors relative to \(h(J)h(K)\) are **1, 1 and 4/3** at smaller local tester Schmidt ranks **1, 2 and 3**, respectively. This proves strong multiplicativity for every qubit–qudit positive operator against arbitrary positive partners, with neither trace preservation nor a PPT assumption. It answers the arbitrary two-qubit question in [Dilley–Chang–Larson–Chitambar (2025)](https://doi.org/10.1103/4ct9-2xhs).
 

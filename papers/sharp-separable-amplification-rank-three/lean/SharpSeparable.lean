@@ -3402,7 +3402,7 @@ theorem gramPartialIsometryCoherence (A B C : Matrix n n ℂ)
   have h := Matrix.conjTranspose_mul_self_eq_zero.mp hzero
   have hh := congrArg (fun M : Matrix n n ℂ => Cᴴ*M) h
   simp only [Matrix.mul_add,← Matrix.mul_assoc,hAC,hBC,Matrix.neg_mul,Matrix.mul_zero] at hh
-  exact neg_eq_iff_eq_neg.mp (eq_neg_of_add_eq_zero_left hh)
+  simpa only [neg_neg,Matrix.neg_mul] using (neg_eq_iff_eq_neg.mp (eq_neg_of_add_eq_zero_left hh))
 
 
 

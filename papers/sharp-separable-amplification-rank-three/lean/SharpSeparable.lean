@@ -3057,12 +3057,14 @@ theorem saturatedTraceTransfer (A B : Matrix n n ℂ) (C : ℝ) (hC : 0<C)
   have hle2 := mul_le_mul_of_nonneg_right h1 hb
   have hA' : tracePair A A=C := by
     apply le_antisymm h1
-    apply (mul_le_mul_right₀ hC).mp
-    nlinarith only [hcs,hle1]
+    by_contra! hlt
+    have hh := mul_pos hC (sub_pos.mpr hlt)
+    nlinarith only [hcs,hle1,hh]
   have hB' : tracePair B B=C := by
     apply le_antisymm h2
-    apply (mul_le_mul_left₀ hC).mp
-    nlinarith only [hcs,hle2]
+    by_contra! hlt
+    have hh := mul_pos hC (sub_pos.mpr hlt)
+    nlinarith only [hcs,hle2,hh]
   have h : tracePair (A-B) (A-B)=0 := by
     simp only [tracePairSubLeft,tracePairSubRight,tracePairSymm B A,hA',hB',he]
     ring

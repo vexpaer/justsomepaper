@@ -11,6 +11,8 @@ The complex-matrix layer now includes trace-product positivity, the two-coordina
 
 The new rankThreeFromTraceData theorem derives the diagonal energy defects and global Gram inequality directly from PSD matrices; it assumes only the three scalar off-diagonal bounds.
 
+The new rankThreeFromPhaseTests theorem also derives all three off-diagonal bounds by exact optimization of positive phase tests. The remaining main bridge is to derive these phase tests from the original bipartite operator and product-overlap constraint and identify the actual filtered energy. New results pending CI.
+
 Remaining: derive the remaining hypotheses from complex positive matrices and product overlap, handle arbitrary rank, formalize the Schmidt compression and tensor trace identity, prove Werner–Holevo attainment, and prove the complete equality/rigidity classification. CI status must be checked before describing any theorem as verified.
 
 Run: lake build; lake env lean Audit.lean

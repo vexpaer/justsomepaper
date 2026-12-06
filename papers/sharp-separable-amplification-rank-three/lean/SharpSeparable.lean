@@ -389,6 +389,14 @@ theorem tracePairSmulRight (t : ℝ) (A B : Matrix n n ℂ) :
     tracePair A ((t : ℂ) • B) = t * tracePair A B := by
   rw [tracePairSymm A ((t:ℂ) • B),tracePairSmulLeft,tracePairSymm B A]
 
+theorem tracePairRealSmulLeft (t : ℝ) (A B : Matrix n n ℂ) :
+    tracePair (t • A) B = t * tracePair A B := by
+  rw [RCLike.real_smul_eq_coe_smul (K := ℂ) t A,tracePairSmulLeft]
+
+theorem tracePairRealSmulRight (t : ℝ) (A B : Matrix n n ℂ) :
+    tracePair A (t • B) = t * tracePair A B := by
+  rw [RCLike.real_smul_eq_coe_smul (K := ℂ) t B,tracePairSmulRight]
+
 /-- Three-matrix Gram inequality, with no scalar Gram assumption. -/
 theorem gramThree (B P Q T : Matrix n n ℂ) (a b c : ℝ)
     (hB : B.IsHermitian) (hP : P.IsHermitian) (hQ : Q.IsHermitian)
@@ -403,7 +411,8 @@ theorem gramThree (B P Q T : Matrix n n ℂ) (a b c : ℝ)
   have hX : X.IsHermitian := (hP.smul ha).add (hQ.smul hb) |>.add (hT.smul hc)
   have h := normalizedTraceCS X B hX hB hn
   dsimp [X] at h
-  simp only [tracePairAddLeft,tracePairAddRight,tracePairSmulLeft,tracePairSmulRight] at h
+  simp only [tracePairAddLeft,tracePairAddRight,tracePairSmulLeft,tracePairSmulRight,
+    tracePairRealSmulLeft,tracePairRealSmulRight] at h
   rw [tracePairSymm P B,tracePairSymm Q B,tracePairSymm T B,
       tracePairSymm Q P,tracePairSymm T P,tracePairSymm T Q] at h
   nlinarith only [h]
@@ -464,6 +473,111 @@ theorem rankThreeFromTraceData (B P Q T : Matrix n n ℂ)
   rw [diagonalDefectEnergy B P hBn,diagonalDefectEnergy B Q hBn,diagonalDefectEnergy B T hBn]
   simpa only [Real.sq_sqrt huP,Real.sq_sqrt huQ,Real.sq_sqrt huT,
     Real.sq_sqrt hvP,Real.sq_sqrt hvQ,Real.sq_sqrt hvT] using h
+
+
+/-- Weighted two-coordinate diagonal average used in the block-positivity tests. -/
+def weightedAverage (s : ℝ) (A B : Matrix n n ℂ) : Matrix n n ℂ :=
+  ((s/2 : ℝ):ℂ) • A + ((1/(2*s) : ℝ):ℂ) • B
+
+/-- The four phase tests for the real and imaginary Hermitian off-diagonal parts. -/
+def phaseTests (A B H L : Matrix n n ℂ) : Prop :=
+  ∀ s : ℝ, 0 < s →
+    (weightedAverage s A B + H).PosSemidef ∧
+    (weightedAverage s A B - H).PosSemidef ∧
+    (weightedAverage s A B + L).PosSemidef ∧
+    (weightedAverage s A B - L).PosSemidef
+
+theorem weightedTraceExpansion (B P Q : Matrix n n ℂ) (s t : ℝ)
+    (hs : 0 < s) (ht : 0 < t) :
+    tracePair (weightedAverage s (B-P) (B-Q)) (weightedAverage t P Q) =
+      ((s*t)*tracePair (B-P) P + tracePair (B-Q) Q/(s*t) +
+        (s/t)*(tracePair B Q-tracePair P Q) +
+        (t/s)*(tracePair B P-tracePair P Q))/4 := by
+  simp only [weightedAverage,tracePairAddLeft,tracePairAddRight,
+    tracePairSmulLeft,tracePairSmulRight,tracePairSubLeft,tracePairSymm Q P]
+  field_simp [ne_of_gt hs,ne_of_gt ht] <;> ring
+
+/-- The two positive scale combinations s*t and s/t can vary independently. -/
+theorem independentScales (z w : ℝ) (hz : 0 < z) (hw : 0 < w) :
+    ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ s*t=z ∧ s/t=w ∧ t/s=1/w := by
+  let s := Real.sqrt (z*w)
+  let t := z/s
+  have hs : 0 < s := Real.sqrt_pos.2 (mul_pos hz hw)
+  have ht : 0 < t := div_pos hz hs
+  have hs2 : s^2 = z*w := Real.sq_sqrt (mul_nonneg hz.le hw.le)
+  have hst : s*t=z := by
+    dsimp [t]
+    field_simp [ne_of_gt hs]
+  have hsw : s/t=w := by
+    apply (div_eq_iff (ne_of_gt ht)).2
+    change s = w*(z/s)
+    rw [← mul_div_assoc]
+    apply (eq_div_iff (ne_of_gt hs)).2
+    nlinarith only [hs2]
+  have hrel : s=w*t := (div_eq_iff (ne_of_gt ht)).1 hsw
+  have hts : t/s=1/w := by
+    field_simp [ne_of_gt hs,ne_of_gt hw] <;> nlinarith only [hrel]
+  exact ⟨s,t,hs,ht,hst,hsw,hts⟩
+
+/-- The complete optimized off-diagonal trace estimate from the phase tests.
+No numerical optimization, invertibility of the defects or attainment assumption. -/
+theorem pairBoundFromTests (B P Q H L : Matrix n n ℂ)
+    (hB : B.PosSemidef) (hP : P.PosSemidef) (hQ : Q.PosSemidef)
+    (hUP : (B-P).PosSemidef) (hUQ : (B-Q).PosSemidef)
+    (hU : phaseTests (B-P) (B-Q) H L) (hD : phaseTests P Q H L) :
+    tracePair H H + tracePair L L ≤
+      Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q)+
+      Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q)-tracePair P Q := by
+  have huP := psdTracePair (B-P) P hUP hP
+  have huQ := psdTracePair (B-Q) Q hUQ hQ
+  have hvP := psdTracePair B P hB hP
+  have hvQ := psdTracePair B Q hB hQ
+  have hw := psdTracePair P Q hP hQ
+  have hcrossP := psdTracePair (B-Q) P hUQ hP
+  rw [tracePairSubLeft,tracePairSymm Q P] at hcrossP
+  have hcrossQ := psdTracePair (B-P) Q hUP hQ
+  rw [tracePairSubLeft] at hcrossQ
+  have hall : ∀ z : ℝ, 0 < z → ∀ w : ℝ, 0 < w →
+      tracePair H H+tracePair L L ≤
+      (tracePair (B-P) P*z+tracePair (B-Q) Q/z+
+      (tracePair B Q-tracePair P Q)*w+(tracePair B P-tracePair P Q)/w)/2 := by
+    intro z hz w hwp
+    obtain ⟨s,t,hs,ht,hst,hsw,hts⟩ := independentScales z w hz hwp
+    obtain ⟨hp,hm,lp,lm⟩ := hU s hs
+    obtain ⟨hqp,hqm,lqp,lqm⟩ := hD t ht
+    have hh := twoCoordinateTrace _ _ H hp hm hqp hqm
+    have hl := twoCoordinateTrace _ _ L lp lm lqp lqm
+    calc
+      _ ≤ 2*tracePair (weightedAverage s (B-P) (B-Q)) (weightedAverage t P Q) := by
+        linarith only [hh,hl]
+      _ = _ := by rw [weightedTraceExpansion B P Q s t hs ht,hst,hsw,hts]; ring
+  have hmin := doubleAMGMInf _ _ _ _ _ huP huQ hcrossQ hcrossP hall
+  rw [Real.sqrt_mul huP,Real.sqrt_mul hcrossQ] at hmin
+  have hov := sqrtOverlap (tracePair B Q) (tracePair B P) (tracePair P Q)
+    hw (sub_nonneg.mp hcrossQ) (sub_nonneg.mp hcrossP)
+  rw [Real.sqrt_mul hvQ] at hov
+  nlinarith only [hmin,hov]
+
+/-- The rank-three trace estimate with all scalar pair inequalities derived from
+the twelve families of positive phase tests for the three matrix pairs. -/
+theorem rankThreeFromPhaseTests (B P Q T H12 L12 H13 L13 H23 L23 : Matrix n n ℂ)
+    (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hn : a^2+b^2+c^2=1)
+    (hB : B.PosSemidef) (hP : P.PosSemidef) (hQ : Q.PosSemidef) (hT : T.PosSemidef)
+    (hUP : (B-P).PosSemidef) (hUQ : (B-Q).PosSemidef) (hUT : (B-T).PosSemidef)
+    (hBn : tracePair B B = 1)
+    (hU12 : phaseTests (B-P) (B-Q) H12 L12) (hD12 : phaseTests P Q H12 L12)
+    (hU13 : phaseTests (B-P) (B-T) H13 L13) (hD13 : phaseTests P T H13 L13)
+    (hU23 : phaseTests (B-Q) (B-T) H23 L23) (hD23 : phaseTests Q T H23 L23) :
+    a^2*tracePair (B-P) (B-P)+b^2*tracePair (B-Q) (B-Q)+
+      c^2*tracePair (B-T) (B-T)+
+      2*(a*b*(tracePair H12 H12+tracePair L12 L12)+
+        a*c*(tracePair H13 H13+tracePair L13 L13)+
+        b*c*(tracePair H23 H23+tracePair L23 L23)) ≤ 4/3 := by
+  exact rankThreeFromTraceData B P Q T a b c _ _ _ ha hb hc hn
+    hB hP hQ hT hUP hUQ hUT hBn
+    (pairBoundFromTests B P Q H12 L12 hB hP hQ hUP hUQ hU12 hD12)
+    (pairBoundFromTests B P T H13 L13 hB hP hT hUP hUT hU13 hD13)
+    (pairBoundFromTests B Q T H23 L23 hB hQ hT hUQ hUT hU23 hD23)
 
 end ComplexMatrices
 

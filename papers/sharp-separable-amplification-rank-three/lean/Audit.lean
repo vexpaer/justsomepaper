@@ -33,3 +33,11 @@ import SharpSeparable
 #print axioms SharpSeparable.diagonalDefectGram
 #print axioms SharpSeparable.diagonalDefectEnergy
 #print axioms SharpSeparable.rankThreeFromTraceData
+
+#print axioms SharpSeparable.weightedTraceExpansion
+#print axioms SharpSeparable.independentScales
+#print axioms SharpSeparable.pairBoundFromTests
+#print axioms SharpSeparable.rankThreeFromPhaseTests
+
+#print axioms SharpSeparable.tracePairRealSmulLeft
+#print axioms SharpSeparable.tracePairRealSmulRight

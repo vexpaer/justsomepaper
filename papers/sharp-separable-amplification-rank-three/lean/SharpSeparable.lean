@@ -4118,8 +4118,9 @@ theorem pairedRankThreeRigidity (a : Fin 3 → ℝ) (b : n → ℝ)
   have hKD' : productPositive (1-K') := normalizedOverlap K v hv hKD
   have hEq : (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
       (Matrix.kronecker J' K' *ᵥ pairedVector (fun p => a p.1*b p.2))).re=4/3 := by
-    dsimp [J',K']
-    rw [pairedScale,he]
+    change (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker (u⁻¹ • J) (v⁻¹ • K) *ᵥ pairedVector (fun p => a p.1*b p.2))).re=4/3
+    rw [pairedScale (fun p => a p.1*b p.2) J K u⁻¹ v⁻¹,he]
     field_simp [hu.ne',hv.ne']
   obtain ⟨ht,hs⟩ := pairedRankThreeSaturation a b ha hb han hbn J' K' hJ' hK' hJD' hKD' hEq
   obtain ⟨hf,hw⟩ := saturatedOperatorWernerHolevoBlocks a b (fun i => (ha i).le) hb han hbn K' hK' hKD' hs
@@ -4270,7 +4271,7 @@ theorem overlapAtMostIffUnit (J : Matrix (m × n) (m × n) ℂ)
       exact (Matrix.isHermitian_one.smul hreal).sub hJ
     refine ⟨hh,?_⟩
     intro x y
-    have hreal := hh.star_dotProduct_mulVec_self (productVector x y)
+    have hreal := hh.star_dotProduct_mulVec_comm (productVector x y) (productVector x y)
     apply RCLike.nonneg_iff.mpr
     constructor
     · change 0≤productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y

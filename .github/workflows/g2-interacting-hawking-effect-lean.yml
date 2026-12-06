@@ -1,0 +1,112 @@
+name: G2 interacting Hawking effect — Lean CI and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/g2-interacting-hawking-effect/**'
+      - '.github/workflows/g2-interacting-hawking-effect-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/g2-interacting-hawking-effect/**'
+      - '.github/workflows/g2-interacting-hawking-effect-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build, placeholder check and axiom audit
+        working-directory: formalizations/g2-interacting-hawking-effect/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          source = pathlib.Path("G2_Interacting_Hawking_Effect.lean").read_text()
+          source = re.sub(r"/-.*?-/", "", source, flags=re.S)
+          source = re.sub(r"--.*?$", "", source, flags=re.M)
+          assert not re.search(r"(?m)^\s*(sorry|admit|axiom)\b", source), "forbidden placeholder/custom axiom"
+          assert not re.search(r"\bnative_decide\b", source), "native_decide is forbidden"
+          declarations = re.findall(r"(?m)^theorem\s+([A-Za-z0-9_']+)", source)
+          assert len(declarations) == 11, f"expected 11 theorem declarations, found {len(declarations)}"
+          PY
+          lake build
+          lake env lean G2_Interacting_Hawking_Effect.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          output = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "schwarzschild_lapse_signs", "regge_wheeler_potential_strict_pos",
+              "regge_wheeler_monotone_in_l", "bogoliubov_alpha_gt_beta",
+              "hawking_thermal_ratio_identity", "greybody_unitarity_flux_bound",
+              "first_order_flux_decomposition", "massive_tadpole_barrier_pos",
+              "cert_g2_schwarzschild_rw", "cert_g2_bogoliubov_unruh",
+              "cert_g2_first_order_flux",
+          ]
+          allowed = {"propext", "Quot.sound"}
+          certificates = {
+              "cert_g2_schwarzschild_rw",
+              "cert_g2_bogoliubov_unruh",
+              "cert_g2_first_order_flux",
+          }
+          for name in names:
+              lines = [
+                  line for line in output.splitlines()
+                  if f"G2InteractingHawking.{name}" in line
+                  and ("depends on axioms:" in line or "does not depend on any axioms" in line)
+              ]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              actual = (
+                  {part.strip() for part in match.group(1).split(",") if part.strip()}
+                  if match else set()
+              )
+              if not match:
+                  assert "does not depend on any axioms" in line, line
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+              if name in certificates:
+                  assert not actual and not match, f"{name} must be zero-axiom: {line}"
+          PY
+      - name: Independent Python verification
+        working-directory: formalizations/g2-interacting-hawking-effect
+        run: python3 verify_G2_interacting_hawking.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g2-interacting-hawking-effect-lean-axioms
+          path: formalizations/g2-interacting-hawking-effect/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=g2-interacting-hawking-effect-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=g2-interacting-hawking-effect/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/g2-interacting-hawking-effect"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "G2 interacting Hawking effect — scoped Lean formalization v1.0.0" --notes "Lean-only scoped formalization of standard scalar Schwarzschild, Bogoliubov, grey-body and perturbative coefficient identities. Mathematical priority is not claimed. The official four-dimensional interacting G2 remains Open; this release is not a proof or counterexample for G2."

@@ -4375,4 +4375,98 @@ theorem separableOverlapBound [Nonempty m] [Nonempty n] (J : Matrix (m × n) (m 
 
 end MaximumOverlap
 
+
+section FinalTheorems
+
+variable {p p' q q' : Type*} [Fintype p] [DecidableEq p] [Fintype p'] [DecidableEq p']
+  [Fintype q] [DecidableEq q] [Fintype q'] [DecidableEq q']
+variable [Nonempty p] [Nonempty p'] [Nonempty q] [Nonempty q']
+
+/-- Main theorem with the attained separable overlap itself, rather than
+arbitrary upper bounds on it. -/
+theorem sharpLowRankAmplification (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤
+      amplificationConstant (min X.rank Y.rank)*separableOverlap J*separableOverlap K :=
+  groupedMinimumRankBound X Y hX hY J K (separableOverlap J) (separableOverlap K)
+    (separableOverlapNonneg J hJ) (separableOverlapNonneg K hK) hJ hK
+    (separableOverlapBound J hJ.isHermitian) (separableOverlapBound K hK.isHermitian)
+
+/-- The rank-three equality classification using the actual overlap and
+the original two tester matrices, in the orientation of the smaller rank. -/
+theorem sharpRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : X.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hu : 0<separableOverlap J) (hv : 0<separableOverlap K)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
+      (4/3)*separableOverlap J*separableOverlap K) :
+    ∃ (U : Matrix p (Fin 3) ℂ) (W : Matrix p' (Fin 3) ℂ)
+      (V : Matrix q (Fin Y.rank) ℂ) (Z : Matrix q' (Fin Y.rank) ℂ)
+      (a : Fin 3 → ℝ) (b : Fin Y.rank → ℝ),
+      Uᴴ*U=1 ∧ Wᴴ*W=1 ∧ Vᴴ*V=1 ∧ Zᴴ*Z=1 ∧
+      X=U*Matrix.diagonal (fun k => (a k:ℂ))*Wᴴ ∧
+      Y=V*Matrix.diagonal (fun k => (b k:ℂ))*Zᴴ ∧
+      (∀ j, 0<b j) ∧ (∀ i, a i=1/Real.sqrt 3) ∧
+      ((separableOverlap J)⁻¹ • localCompress U V J)ᵀ =
+        (separableOverlap K)⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K ∧
+      rankThreeNormalForm ((separableOverlap K)⁻¹ • localCompress (conjugateEntries W) (conjugateEntries Z) K) :=
+  groupedRankThreeRigidity X Y hX hY hr J K (separableOverlap J) (separableOverlap K)
+    hu hv hJ hK (separableOverlapBound J hJ.isHermitian) (separableOverlapBound K hK.isHermitian) he
+
+theorem separableOverlapSwap (J : Matrix (p × q) (p × q) ℂ) :
+    separableOverlap (swapParties J)=separableOverlap J := by
+  unfold separableOverlap
+  congr 1
+  ext t
+  constructor
+  · rintro ⟨y,x,hy,hx,h⟩
+    refine ⟨x,y,hx,hy,?_⟩
+    have he : productVector y x=productVector x y ∘ Equiv.prodComm q p := by
+      ext z
+      exact mul_comm _ _
+    unfold productExpectation at h ⊢
+    rw [he,swapParties,quadraticReindex] at h
+    exact h
+  · rintro ⟨x,y,hx,hy,h⟩
+    refine ⟨y,x,hy,hx,?_⟩
+    have he : productVector y x=productVector x y ∘ Equiv.prodComm q p := by
+      ext z
+      exact mul_comm _ _
+    unfold productExpectation at h ⊢
+    rw [he,swapParties,quadraticReindex]
+    exact h
+
+/-- Divisibility is invariant under the party interchange; this explicitly
+covers the case where the second tester has the smaller rank. -/
+theorem sharpMinimumRankThreeDivisibility (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : min X.rank Y.rank=3)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hu : 0<separableOverlap J) (hv : 0<separableOverlap K)
+    (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
+      (4/3)*separableOverlap J*separableOverlap K) :
+    3 ∣ X.rank ∧ 3 ∣ Y.rank := by
+  by_cases h : X.rank≤Y.rank
+  · rw [min_eq_left h] at hr
+    obtain ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hflat,ht,k,W',hcard,_⟩ :=
+      sharpRankThreeRigidity X Y hX hY hr J K hJ hK hu hv he
+    exact ⟨by rw [hr],⟨k,by simpa only [Fintype.card_fin] using hcard⟩⟩
+  · rw [min_eq_right (le_of_not_ge h)] at hr
+    have he' : (star (groupedTester Y X) ⬝ᵥ
+      (Matrix.kronecker (swapParties J) (swapParties K) *ᵥ groupedTester Y X)).re =
+      (4/3)*separableOverlap (swapParties J)*separableOverlap (swapParties K) := by
+      rw [groupedSwapExpectation,separableOverlapSwap,separableOverlapSwap]
+      exact he
+    obtain ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hYa,hXb,hb,hflat,ht,k,W',hcard,_⟩ :=
+      sharpRankThreeRigidity Y X hY hX hr (swapParties J) (swapParties K)
+        (swapPartiesPsd J hJ) (swapPartiesPsd K hK)
+        (by simpa only [separableOverlapSwap] using hu)
+        (by simpa only [separableOverlapSwap] using hv) he'
+    exact ⟨⟨k,by simpa only [Fintype.card_fin] using hcard⟩,by rw [hr]⟩
+
+end FinalTheorems
+
 end SharpSeparable

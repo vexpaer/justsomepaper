@@ -250,3 +250,8 @@ import SharpSeparable
 #print axioms SharpSeparable.separableOverlapGreatest
 #print axioms SharpSeparable.separableOverlapNonneg
 #print axioms SharpSeparable.separableOverlapBound
+
+#print axioms SharpSeparable.sharpLowRankAmplification
+#print axioms SharpSeparable.sharpRankThreeRigidity
+#print axioms SharpSeparable.separableOverlapSwap
+#print axioms SharpSeparable.sharpMinimumRankThreeDivisibility

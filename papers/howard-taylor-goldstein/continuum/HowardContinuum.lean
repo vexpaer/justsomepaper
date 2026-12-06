@@ -1652,7 +1652,8 @@ theorem local_exponent_exists (P : Profile) (delta : ℝ) (hd : 0 < delta)
   change n-p*(1-p)*u^2 = 0
   rw [hpj]
   dsimp [j]
-  field_simp [ne_of_gt hu]
+  have hun : u ≠ 0 := by intro h; simp [h] at hu
+  field_simp [hun] <;> ring
 
 structure LocalPatch (P : Profile) (delta x : ℝ) where
   p : ℝ
@@ -1680,7 +1681,7 @@ theorem local_patch_exists (P : Profile) (delta : ℝ) (hd : 0 < delta)
   let b : ContDiffBump x := ⟨r/2,r,by positivity,by linarith⟩
   have hbc : ContDiff ℝ 2 (fun y => b y) := b.contDiff
   have hbd : Continuous (deriv (fun y => b y)) :=
-    (hbc.deriv (m := 1) (by norm_num)).continuous
+    hbc.continuous_deriv (by norm_num)
   obtain ⟨L,hL1,hLb⟩ := continuous_abs_bound P.D _ hbd.continuousOn
   refine ⟨⟨p,hp,hp2,b,B,hB1,hBb,?_,L,hL1,hLb⟩⟩
   intro z hz hn
@@ -1720,7 +1721,7 @@ theorem local_patch_estimate (P : Profile) (delta k Q : ℝ) (c : ℂ) (W : ℝ 
     linarith
   have hlow : delta/k ≤ c.im := (div_le_iff₀ hk).2 (by linarith)
   have hbc : ContDiff ℝ 2 chi := b.bump.contDiff
-  have hdc : Continuous dchi := (hbc.deriv (m := 1) (by norm_num)).continuous
+  have hdc : Continuous dchi := hbc.continuous_deriv (by norm_num)
   have hlocal := physical_local_cutoff P p k c W hm b.p_nonneg b.p_lt chi dchi
     hbc.continuous.continuousOn hdc.continuousOn
     (fun z _ => (hbc.differentiable (by norm_num) z).hasDerivAt)

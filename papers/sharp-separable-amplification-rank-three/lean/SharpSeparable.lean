@@ -1958,6 +1958,108 @@ theorem unnormalizedRankThreeExpectation (a : Fin 3 → ℝ) (b : n → ℝ)
         _ = _ := by ring
     _ ≤ _ := by nlinarith only [hh]
 
+
+/-- A positive operator with zero homogeneous product overlap is zero. -/
+theorem zeroOverlapOperator (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.PosSemidef) (hD : overlapAtMost J 0) : J=0 := by
+  have hn : productPositive (-J) := by simpa [overlapAtMost] using hD
+  have hblock (i : m) : operatorBlock J i i = 0 := by
+    have hp := diagonalBlockPsd J (psdProductPositive J hJ) i
+    have hm := diagonalBlockPsd (-J) hn i
+    have hm' : (-operatorBlock J i i).PosSemidef := hm
+    exact le_antisymm (neg_nonneg.mp hm'.nonneg) hp.nonneg
+  apply hJ.trace_eq_zero_iff.mp
+  change (∑ p : m × n, J p p)=0
+  rw [Fintype.sum_prod_type]
+  have hh (i : m) (j : n) : J (i,j) (i,j)=0 := by
+    have h := congrArg (fun M : Matrix n n ℂ => M j j) (hblock i)
+    exact h
+  simp [hh]
+
+/-- The exact normalized-to-unnormalized tensor expectation transfer, including
+zero overlap bounds. The normalized estimate is an explicitly quantified premise. -/
+theorem unnormalizedPairedTransfer (w : m × n → ℝ) (C : ℝ)
+    (hnorm : ∀ (J K : Matrix (m × n) (m × n) ℂ),
+      J.PosSemidef → K.PosSemidef → productPositive (1-J) → productPositive (1-K) →
+      (star (pairedVector w) ⬝ᵥ (Matrix.kronecker J K *ᵥ pairedVector w)).re ≤ C)
+    (J K : Matrix (m × n) (m × n) ℂ) (u v : ℝ)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (pairedVector w) ⬝ᵥ (Matrix.kronecker J K *ᵥ pairedVector w)).re ≤ C*u*v := by
+  rcases eq_or_lt_of_le hu with hu0 | hup
+  · have hJ0 := zeroOverlapOperator J hJ (by simpa only [← hu0] using hJD)
+    rw [pairedExpectation,hJ0,← hu0]
+    simp
+  rcases eq_or_lt_of_le hv with hv0 | hvp
+  · have hK0 := zeroOverlapOperator K hK (by simpa only [← hv0] using hKD)
+    rw [pairedExpectation,hK0,← hv0]
+    simp
+  let J' := u⁻¹ • J
+  let K' := v⁻¹ • K
+  have h := hnorm J' K'
+    (hJ.smul (α := ℝ) (inv_nonneg.mpr hu))
+    (hK.smul (α := ℝ) (inv_nonneg.mpr hv))
+    (normalizedOverlap J u hup hJD) (normalizedOverlap K v hvp hKD)
+  rw [pairedExpectation] at h ⊢
+  let E := ∑ p : m × n, ∑ q : m × n,
+    (w p:ℂ)*(w q:ℂ)*J p q*K p q
+  have hscale :
+      (∑ p : m × n, ∑ q : m × n, (w p:ℂ)*(w q:ℂ)*J' p q*K' p q) =
+        ((u⁻¹*v⁻¹:ℝ):ℂ)*E := by
+    dsimp [E]
+    simp only [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro p hp
+    apply Finset.sum_congr rfl
+    intro q hq
+    have hsmul (r : ℝ) (z : ℂ) : r • z = (r:ℂ)*z := by
+      exact RCLike.real_smul_eq_coe_mul (K := ℂ) r z
+    simp only [J',K',Matrix.smul_apply,hsmul,Complex.ofReal_mul]
+    push_cast
+    ring
+  rw [hscale,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] at h
+  change E.re ≤ _
+  have hh := mul_le_mul_of_nonneg_right h (mul_nonneg hu hv)
+  have hcancel : u⁻¹*v⁻¹*(u*v)=1 := by field_simp [hup.ne',hvp.ne']
+  calc
+    E.re = (u⁻¹*v⁻¹*E.re)*(u*v) := by
+      calc
+        _ = (u⁻¹*v⁻¹*(u*v))*E.re := by rw [hcancel,one_mul]
+        _ = _ := by ring
+    _ ≤ _ := by nlinarith only [hh]
+
+theorem unnormalizedPairedRankThree (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) (u v : ℝ)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re ≤ (4/3)*u*v := by
+  exact unnormalizedPairedTransfer (fun p => a p.1*b p.2) (4/3)
+    (fun X Y hX hY hXD hYD => pairedRankThreeExpectation a b ha hb han hbn X Y hX hY hXD hYD)
+    J K u v hu hv hJ hK hJD hKD
+
+theorem unnormalizedPairedGeneralRank (a : m → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (han : ∑ i, a i^2=1) (hbn : ∑ j, b j^2=1) (hr : 2 ≤ Fintype.card m)
+    (J K : Matrix (m × n) (m × n) ℂ) (u v : ℝ)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re ≤
+        ((Fintype.card m:ℝ)/2)*u*v := by
+  apply unnormalizedPairedTransfer _ _ _ J K u v hu hv hJ hK hJD hKD
+  intro X Y hX hY hXD hYD
+  rw [pairedExpectation]
+  have h := tensorSchmidtGeneralRank a b ha hb han hbn hr X Y hX hY hXD hYD
+  have hs (p : m × n) :
+      ((Real.sqrt (a p.1)*Real.sqrt (b p.2):ℝ):ℂ)^2 =
+        ((a p.1*b p.2:ℝ):ℂ) := by
+    rw [← Complex.ofReal_pow,mul_pow,Real.sq_sqrt (ha p.1),Real.sq_sqrt (hb p.2)]
+  simpa only [hs] using h
+
+
 end Bipartite
 
 section LocalCompression

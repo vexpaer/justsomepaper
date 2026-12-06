@@ -147,3 +147,8 @@ import SharpSeparable
 #print axioms SharpSeparable.rankThreeEquality
 
 #print axioms SharpSeparable.twoCoordinateSupport
+
+#print axioms SharpSeparable.zeroOverlapOperator
+#print axioms SharpSeparable.unnormalizedPairedTransfer
+#print axioms SharpSeparable.unnormalizedPairedRankThree
+#print axioms SharpSeparable.unnormalizedPairedGeneralRank

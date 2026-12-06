@@ -25,12 +25,14 @@ jobs:
           mkdir -p papers/sundarrajan-murugan-gap-vertex-petersen/build
           unzip -q papers/sundarrajan-murugan-gap-vertex-petersen/gap_petersen_lean_source.zip -d papers/sundarrajan-murugan-gap-vertex-petersen/build
           test -f papers/sundarrajan-murugan-gap-vertex-petersen/build/gap_petersen_lean/lakefile.toml
-      - uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: papers/sundarrajan-murugan-gap-vertex-petersen/build/gap_petersen_lean
-          auto-config: 'false'
-          build: 'false'
-          test: 'false'
+      - name: Install Lean 4.36.0 with Elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lake" --version
       - name: Generate Lake manifest and build
         working-directory: papers/sundarrajan-murugan-gap-vertex-petersen/build/gap_petersen_lean
         shell: bash

@@ -63,7 +63,7 @@ jobs:
           for name in names:
               lines = [
                   line for line in output.splitlines()
-                  if name in line and (
+                  if ("M16Isomerization." + name + "'") in line and (
                       "depends on axioms:" in line
                       or "does not depend on any axioms" in line
                   )

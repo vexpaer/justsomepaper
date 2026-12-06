@@ -1256,6 +1256,7 @@ theorem jointDiagonalFilter (a : m → ℝ) (b : n → ℝ)
 
 /-- Tensor contraction bound for Schmidt weights, rank three in the first
 local factor, with actual normalized product-overlap constraints on J and K. -/
+set_option maxHeartbeats 1000000 in
 theorem tensorSchmidtRankThree (a : Fin 3 → ℝ) (b : n → ℝ)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
     (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
@@ -1275,6 +1276,7 @@ theorem tensorSchmidtRankThree (a : Fin 3 → ℝ) (b : n → ℝ)
   exact diagonalTensorTransfer (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
     J K (4/3) hJ hK (by norm_num) h1 h2
 
+set_option maxHeartbeats 1000000 in
 theorem tensorSchmidtRankTwo (a : Fin 2 → ℝ) (b : n → ℝ)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
     (han : a 0^2+a 1^2=1) (hbn : ∑ j, b j^2=1)

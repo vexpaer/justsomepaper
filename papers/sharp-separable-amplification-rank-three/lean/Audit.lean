@@ -200,3 +200,9 @@ import SharpSeparable
 #print axioms SharpSeparable.diagonalRightCancel
 #print axioms SharpSeparable.diagonalLeftCancel
 #print axioms SharpSeparable.unfilterProjectionPartition
+
+#print axioms SharpSeparable.psdBlockAnnihilate
+#print axioms SharpSeparable.offDiagonalNilpotent
+#print axioms SharpSeparable.hermitianPartsReconstruct
+#print axioms SharpSeparable.hermitianPartSquare
+#print axioms SharpSeparable.supportedWeightedCommute

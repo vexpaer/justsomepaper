@@ -3263,6 +3263,79 @@ theorem unfilterProjectionPartition (b : n → ℝ) (hb : ∀ i, 0<b i)
       _ = _ := by rw [← Finset.mul_sum,hsum,Matrix.mul_one]
   exact ⟨hidem,horth',fun i => commuteDiagonalSqrt b (E i) (fun j => (hb j).le) (hcomm i)⟩
 
+
+/-- Positivity of a block matrix forces off-diagonal blocks to annihilate
+the kernel of the corresponding diagonal block. -/
+theorem psdBlockAnnihilate {m : Type*} [Fintype m] [DecidableEq m]
+    (J : Matrix (m × n) (m × n) ℂ) (hJ : J.PosSemidef)
+    (i j : m) (P : Matrix n n ℂ) (hP : P.IsHermitian)
+    (hz : operatorBlock J i i*P=0) :
+    P*operatorBlock J i j=0 ∧ operatorBlock J j i*P=0 := by
+  obtain ⟨C,hC⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hJ.nonneg
+  change J=Cᴴ*C at hC
+  let X := gramColumn C i
+  let Y := gramColumn C j
+  rw [hC,gramColumnBlock] at hz
+  have hz' : Xᴴ*X*P=0 := hz
+  have hzero : (X*P)ᴴ*(X*P)=0 := by
+    rw [Matrix.conjTranspose_mul,hP.eq]
+    calc
+      _ = P*(Xᴴ*X*P) := by simp only [Matrix.mul_assoc]
+      _ = 0 := by rw [hz',Matrix.mul_zero]
+  have hXP := Matrix.conjTranspose_mul_self_eq_zero.mp hzero
+  have hPX := congrArg Matrix.conjTranspose hXP
+  rw [Matrix.conjTranspose_mul,hP.eq,Matrix.conjTranspose_zero] at hPX
+  rw [hC,gramColumnBlock,gramColumnBlock]
+  change P*(Xᴴ*Y)=0 ∧ (Yᴴ*X)*P=0
+  constructor
+  · rw [← Matrix.mul_assoc,hPX,Matrix.zero_mul]
+  · rw [Matrix.mul_assoc,hXP,Matrix.mul_zero]
+
+/-- A matrix that is supported between orthogonal projections squares to zero. -/
+theorem offDiagonalNilpotent (E F Z : Matrix n n ℂ)
+    (hEF : E*F=0) (hZ : F*Z*E=Z) :
+    Z*Z=0 := by
+  calc
+    Z*Z=(F*Z*E)*(F*Z*E) := by rw [hZ]
+    _=F*Z*(E*F)*Z*E := by noncomm_ring
+    _=0 := by rw [hEF,Matrix.mul_zero,Matrix.zero_mul,Matrix.zero_mul]
+
+/-- Recover the original complex off-diagonal block from its two
+Hermitian parts. -/
+theorem hermitianPartsReconstruct (Y : Matrix n n ℂ) :
+    hermitianPart Y + Complex.I • imaginaryPart Y=Y := by
+  ext i j
+  simp only [hermitianPart,imaginaryPart,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
+  have h : Complex.I^2 = -1 := Complex.I_sq
+  linear_combination (Y i j - Yᴴ i j)/2 * h
+
+theorem hermitianPartSquare (Y : Matrix n n ℂ)
+    (h1 : Y*Y=0) (h2 : Yᴴ*Yᴴ=0) :
+    (4:ℂ) • (hermitianPart Y*hermitianPart Y)=Y*Yᴴ+Yᴴ*Y := by
+  unfold hermitianPart
+  rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul,smul_smul]
+  norm_num
+  rw [Matrix.add_mul,Matrix.mul_add,Matrix.mul_add,h1,h2,zero_add,add_zero]
+
+/-- Weighted partial-isometry relations imply commutation with the square
+of the positive reference filter. -/
+theorem supportedWeightedCommute (B E F Y : Matrix n n ℂ)
+    (hE : E*E=E) (hF : F*F=F)
+    (hEB : E*B=B*E) (hFB : F*B=B*F)
+    (hY : F*Y=Y) (hY' : Y*E=Y)
+    (h1 : Yᴴ*Y=B*B*E) (h2 : Y*Yᴴ=B*B*F) :
+    Y*(B*B)=(B*B)*Y := by
+  have hEB2 : E*(B*B)=(B*B)*E := by
+    rw [← Matrix.mul_assoc,hEB,Matrix.mul_assoc,hEB,← Matrix.mul_assoc]
+  calc
+    Y*(B*B)=Y*E*(B*B) := by rw [hY']
+    _=Y*(B*B*E) := by rw [Matrix.mul_assoc,hEB2]
+    _=Y*(Yᴴ*Y) := by rw [h1]
+    _=(Y*Yᴴ)*Y := by rw [Matrix.mul_assoc]
+    _=(B*B*F)*Y := by rw [h2]
+    _=(B*B)*Y := by rw [Matrix.mul_assoc,hY]
+
+
 end ProjectionAlgebra
 
 

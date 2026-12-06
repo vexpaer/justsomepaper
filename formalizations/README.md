@@ -38,7 +38,7 @@ The O.W.L. column uses the [repository rating policy](../RATING_POLICY.md); labe
 
 [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml)
 
-| [M16 — Isomerization without dissociation (scoped structural package)](m16-isomerization-structural-lemmas/) | Standard weighted-centering/Lagrange and dipole algebra; discrete path confinement is conditional on an assumed escape-energy lower bound; official M16 remains open | 🟡 Provisional first Lean formalization of this exact integrated package; targeted public GitHub searches found no equivalent | [CI + automatic release](../.github/workflows/m16-isomerization-structural-lemmas-lean.yml) — initial replay pending | 🥚 Pending |
+| [M16 — Isomerization without dissociation (scoped structural package)](m16-isomerization-structural-lemmas/) | Standard weighted-centering/Lagrange and dipole algebra; discrete path confinement is conditional on an assumed escape-energy lower bound; official M16 remains open | 🟡 Provisional first Lean formalization of this exact integrated package; targeted public GitHub searches found no equivalent | [CI + automatic release](../.github/workflows/m16-isomerization-structural-lemmas-lean.yml) — [CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/47596914717) | 🥚 Pending |
 
 ## Previously published formalizations (priority not established)
 

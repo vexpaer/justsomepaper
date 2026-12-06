@@ -4,7 +4,7 @@
 **Mathematical priority:** ❌ Not first; no new mathematical proof of M16 is claimed  
 **Lean priority:** 🟡 Provisional first public Lean formalization of this exact integrated package  
 **Official problem:** [Open Quantum Problems M16](https://openquantumproblems.com/p/M16) — remains Sharp · Open  
-**CI:** [Lean build, full theorem axiom audit and Python checks](../../.github/workflows/m16-isomerization-structural-lemmas-lean.yml)  
+**CI:** [Passed — Lean build, 28-theorem axiom audit and Python checks](https://github.com/vexpaer/justsomepaper/actions/runs/47596914717) · [workflow](../../.github/workflows/m16-isomerization-structural-lemmas-lean.yml)  
 **Release:** [m16-isomerization-structural-lemmas-v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/m16-isomerization-structural-lemmas-v1.0.0)
 
 ## Formalized scope

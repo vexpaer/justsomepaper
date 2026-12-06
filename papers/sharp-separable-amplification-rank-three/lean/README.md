@@ -1,24 +1,22 @@
 # Lean formalization — verified partial scope
 
-Lean 4 verification: [CI run 47634519829](https://github.com/vexpaer/justsomepaper/actions/runs/47634519829), commit [bc6bd20](https://github.com/vexpaer/justsomepaper/commit/bc6bd2019891585b298197fb4f30fdff394e2efc).
+Latest confirmed successful checkpoint: [CI run 47640690810](https://github.com/vexpaer/justsomepaper/actions/runs/47640690810), commit [ad5d558](https://github.com/vexpaer/justsomepaper/commit/ad5d55814da8b305be3386a9b9f3f1e46adb1652).
 
-All 103 theorem declarations in SharpSeparable.lean compile and pass the theorem-level axiom audit (no sorry, admit, or custom axioms).
+At that checkpoint, 134 theorem declarations were audited successfully, without sorry, admit or custom axioms.
 
 ## Verified scope
 
-- Exact scalar rank-one, rank-two and rank-three inequalities and phase-test optimization.
-- Actual finite complex bipartite matrices, product vectors, product positivity, compression, block positivity and trace inequalities.
-- Derivation of the phase tests and filtered energy bounds from PSD operators and the normalized product-positive deficit, rather than assuming scalar pair bounds.
-- Original filtered operator bounds at ranks one, two and three; explicit first- and second-party diagonal filters, trace Cauchy–Schwarz and tensor Schmidt-coordinate contraction bounds.
-- Paired Schmidt vector / Kronecker expectation identity and the rank-three paired expectation bound.
-- Werner–Holevo antisymmetric operator: Hermiticity, PSD, product-positive deficit and exact qutrit trace witness of 4/3.
+- Scalar and finite complex matrix phase tests, PSD bounds, compression and trace inequalities.
+- Filtered and paired Schmidt-coordinate bounds at ranks one, two and three; general-rank r/2 bounds.
+- Unnormalized paired bounds, including zero-overlap operators.
+- Arbitrary local isometric compression and rank-three transfer given local Schmidt coordinates.
+- Rank-three saturation scalar conditions, trace equality, defect partition and two-coordinate support conditions.
+- Werner–Holevo qutrit trace witness.
 
-## Remaining formalization
+## Work in progress
 
-- Reduction from arbitrary tester vectors to the compressed paired Schmidt basis, including overlap normalization for unnormalized input operators.
-- The general-rank r/2 bound.
-- Connect the sharpness witness to the original universal theorem and complete the equality / local-unitary rigidity classification.
+The development source contains 146 audit targets, including the rank-sized matrix Schmidt decomposition, grouped tester reduction and additional saturation support lemmas. See [development CI](https://github.com/vexpaer/justsomepaper/actions/runs/47641769266) for its build status. The last confirmed successful checkpoint is linked above; the larger target count is not a verified count.
 
-The current package is a substantial machine-checked partial formalization, not a claim that the entire paper or its equality theorem is Lean verified.
+Remaining: finish and validate the arbitrary grouped-tester reduction, complete all rank and symmetry cases and the sharpness transfer, and prove the full local-unitary Werner–Holevo rigidity classification. The full paper is not yet end-to-end Lean verified.
 
 Run `lake build` and `lake env lean Audit.lean`.

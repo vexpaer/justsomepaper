@@ -28,8 +28,17 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: papers/sundarrajan-murugan-gap-vertex-petersen/build/gap_petersen_lean
-          build: 'true'
+          auto-config: 'false'
+          build: 'false'
           test: 'false'
+      - name: Generate Lake manifest and build
+        working-directory: papers/sundarrajan-murugan-gap-vertex-petersen/build/gap_petersen_lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake clean
+          lake build
       - name: Audit Lean source and theorem axioms
         shell: bash
         run: |

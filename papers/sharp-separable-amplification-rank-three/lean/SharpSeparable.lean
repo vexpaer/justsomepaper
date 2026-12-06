@@ -1827,7 +1827,7 @@ theorem unnormalizedRankThreeExpectation (a : Fin 3 → ℝ) (b : n → ℝ)
     apply Finset.sum_congr rfl
     intro q hq
     simp only [J',K',Matrix.smul_apply,RCLike.real_smul_eq_coe_mul (K := ℂ),Complex.ofReal_mul]
-    ring
+    ac_rfl
   rw [hscale,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] at h
   change E.re ≤ _
   have hh := mul_le_mul_of_nonneg_right h (mul_nonneg hu.le hv.le)

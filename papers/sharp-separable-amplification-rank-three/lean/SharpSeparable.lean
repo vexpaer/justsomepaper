@@ -3536,7 +3536,12 @@ theorem unfilterWeightedPartialIsometry (b : n → ℝ) (hb : ∀ i, 0<b i)
   have hnorm (P : Matrix n n ℂ) (hPC : P*C=C*P) (hPB : P*B=B*P) (hP : P*P=P) :
       (C*P*C)*(C*P*C)=B*B*P := by
     have hPC' : C*P*C=B*P := by rw [Matrix.mul_assoc, hPC,← Matrix.mul_assoc,hC]
-    rw [hPC',hPC',Matrix.mul_assoc B P (B*P),← Matrix.mul_assoc P B P,hPB,Matrix.mul_assoc B P P,hP,← Matrix.mul_assoc]
+    rw [hPC']
+    calc
+      (B*P)*(B*P)=B*(P*B)*P := by noncomm_ring
+      _=B*(B*P)*P := by rw [hPB]
+      _=B*B*(P*P) := by noncomm_ring
+      _=_ := by rw [hP]
   have h1' : Yᴴ*Y=B*B*E := h1.trans (hnorm E hEC' hEB hE2)
   have h2' : Y*Yᴴ=B*B*F := h2.trans (hnorm F hFC' hFB hF2)
   have hYB2 := supportedWeightedCommute B E F Y hE2 hF2 hEB hFB hFY hYE h1' h2'
@@ -3561,13 +3566,17 @@ theorem unfilterWeightedPartialIsometry (b : n → ℝ) (hb : ∀ i, 0<b i)
   have hZadB : Zᴴ*B=B*Zᴴ := by rw [← hC,← Matrix.mul_assoc,← hZadC,Matrix.mul_assoc,← hZadC,← Matrix.mul_assoc]
   have hn1 : B*B*(Zᴴ*Z)=B*B*E := by
     calc
-      _=(B*Zᴴ)*(B*Z) := by rw [Matrix.mul_assoc B Zᴴ (B*Z),← Matrix.mul_assoc Zᴴ B Z,hZadB,Matrix.mul_assoc B Zᴴ Z,← Matrix.mul_assoc]
-      _=Yᴴ*Y := by rw [hYZ,hYZad]
+      _=B*(B*Zᴴ)*Z := by noncomm_ring
+      _=B*(Zᴴ*B)*Z := by rw [hZadB]
+      _=(B*Zᴴ)*(B*Z) := by noncomm_ring
+      _=Yᴴ*Y := by rw [hYZad,hYZ]
       _=_ := h1'
   have hn2 : B*B*(Z*Zᴴ)=B*B*F := by
     calc
-      _=(B*Z)*(B*Zᴴ) := by rw [Matrix.mul_assoc B Z (B*Zᴴ),← Matrix.mul_assoc Z B Zᴴ,hZB,Matrix.mul_assoc B Z Zᴴ,← Matrix.mul_assoc]
-      _=Y*Yᴴ := by rw [hYZ,hYZad]
+      _=B*(B*Z)*Zᴴ := by noncomm_ring
+      _=B*(Z*B)*Zᴴ := by rw [hZB]
+      _=(B*Z)*(B*Zᴴ) := by noncomm_ring
+      _=Y*Yᴴ := by rw [hYZad,hYZ]
       _=_ := h2'
   have hd (i : n) : (b i:ℂ)≠0 := by exact_mod_cast (hb i).ne'
   have cancel (A D : Matrix n n ℂ) (h : B*B*A=B*B*D) : A=D := by

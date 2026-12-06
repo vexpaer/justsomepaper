@@ -6,7 +6,8 @@ The final conjecture is a proposition, not an asserted theorem.
 -/
 namespace HowardContinuum
 
-open Set MeasureTheory
+open Set MeasureTheory Filter
+open scoped Topology
 
 noncomputable section
 

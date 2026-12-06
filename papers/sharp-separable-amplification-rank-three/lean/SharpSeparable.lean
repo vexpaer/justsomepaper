@@ -3219,7 +3219,8 @@ theorem unfilterProjectionPartition (b : n → ℝ) (hb : ∀ i, 0<b i)
   let B := Matrix.diagonal (fun i => (b i:ℂ))
   have hC : C*C=B := by
     have h := secondDiagonalGram b (fun i => (hb i).le)
-    rw [(realDiagonalHermitian (fun i => Real.sqrt (b i))).eq] at h
+    have hc : (secondDiagonal b).IsHermitian := realDiagonalHermitian _
+    rw [hc.eq] at h
     exact h
   have hc (i : n) : (Real.sqrt (b i):ℂ)≠0 := by exact_mod_cast (Real.sqrt_pos.2 (hb i)).ne'
   have hd (i : n) : (b i:ℂ)≠0 := by exact_mod_cast (hb i).ne'
@@ -3309,7 +3310,9 @@ theorem hermitianPartsReconstruct (Y : Matrix n n ℂ) :
   ext i j
   simp only [hermitianPart,imaginaryPart,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
   have h : Complex.I^2 = -1 := Complex.I_sq
-  linear_combination (Y i j - Yᴴ i j)/2 * h
+  ring_nf
+  rw [Complex.I_sq]
+  ring
 
 theorem hermitianPartSquare (Y : Matrix n n ℂ)
     (h1 : Y*Y=0) (h2 : Yᴴ*Yᴴ=0) :

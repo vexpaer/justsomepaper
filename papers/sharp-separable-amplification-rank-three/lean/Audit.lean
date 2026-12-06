@@ -206,3 +206,6 @@ import SharpSeparable
 #print axioms SharpSeparable.hermitianPartsReconstruct
 #print axioms SharpSeparable.hermitianPartSquare
 #print axioms SharpSeparable.supportedWeightedCommute
+
+#print axioms SharpSeparable.supportedSquareRigidity
+#print axioms SharpSeparable.gramPartialIsometryCoherence

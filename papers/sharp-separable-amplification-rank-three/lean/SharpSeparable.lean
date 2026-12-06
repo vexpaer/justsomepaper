@@ -3336,6 +3336,70 @@ theorem supportedWeightedCommute (B E F Y : Matrix n n ℂ)
     _=(B*B)*Y := by rw [Matrix.mul_assoc,hY]
 
 
+
+/-- Complementary supports and the saturated Hermitian square force
+both weighted partial-isometry equations. -/
+theorem supportedSquareRigidity (P Q Y : Matrix n n ℂ)
+    (hP : P.IsHermitian) (hQ : Q.IsHermitian)
+    (E F : Matrix n n ℂ) (hE : E.IsHermitian) (hF : F.IsHermitian)
+    (hEF : E*F=0) (hFE : F*E=0)
+    (hEP : E*P=P) (hPE : P*E=P) (hFQ : F*Q=Q) (hQF : Q*F=Q)
+    (hEQ : E*Q=0) (hQE : Q*E=0) (hFP : F*P=0) (hPF : P*F=0)
+    (hY : F*Y=Y) (hY' : Y*E=Y)
+    (hH : hermitianPart Y*hermitianPart Y=(1/4:ℂ) • ((P+Q)*(P+Q))) :
+    Yᴴ*Y=P*P ∧ Y*Yᴴ=Q*Q := by
+  have hYad1 := congrArg Matrix.conjTranspose hY
+  rw [Matrix.conjTranspose_mul,hF.eq] at hYad1
+  have hYad2 := congrArg Matrix.conjTranspose hY'
+  rw [Matrix.conjTranspose_mul,hE.eq] at hYad2
+  have hnil := offDiagonalNilpotent E F Y hEF (by rw [hY,hY'])
+  have hnil' := offDiagonalNilpotent F E Yᴴ hFE (by rw [hYad2,hYad1])
+  have hsum := hermitianPartSquare Y hnil hnil'
+  rw [hH,smul_smul] at hsum
+  norm_num at hsum
+  have hEY : E*Y=0 := by
+    calc
+      _ = E*(F*Y) := by rw [hY]
+      _ = 0 := by rw [← Matrix.mul_assoc,hEF,Matrix.zero_mul]
+  have hFYad : F*Yᴴ=0 := by
+    calc
+      _ = F*(E*Yᴴ) := by rw [hYad2]
+      _ = 0 := by rw [← Matrix.mul_assoc,hFE,Matrix.zero_mul]
+  have h1 := congrArg (fun M : Matrix n n ℂ => E*M) hsum
+  have h2 := congrArg (fun M : Matrix n n ℂ => F*M) hsum
+  simp only [Matrix.mul_add,← Matrix.mul_assoc,hEP,hEQ,hEY,hYad2,Matrix.zero_mul,add_zero,zero_add,hPE,hQE] at h1
+  simp only [Matrix.mul_add,← Matrix.mul_assoc,hFP,hFQ,hFYad,hY,Matrix.zero_mul,add_zero,zero_add,hPF,hQF] at h2
+  -- Eliminate the two cross terms by the orthogonal supports.
+  have hpq : P*Q=0 := by rw [← hPE,Matrix.mul_assoc,hEQ,Matrix.mul_zero]
+  have hqp : Q*P=0 := by rw [← hQF,Matrix.mul_assoc,hFP,Matrix.mul_zero]
+  rw [hpq,add_zero] at h1
+  rw [hqp,zero_add] at h2
+  exact ⟨h1.symm,h2.symm⟩
+
+/-- Coherence of extremal partial isometries follows from a PSD Gram matrix.
+This is the algebraic form of the final Werner–Holevo sign constraint. -/
+theorem gramPartialIsometryCoherence (A B C : Matrix n n ℂ)
+    (E F G : Matrix n n ℂ)
+    (hE : E.IsHermitian) (hF : F.IsHermitian) (hG : G.IsHermitian)
+    (hAA : Aᴴ*A=E) (hBB : Bᴴ*B=F) (hCC : Cᴴ*C=G)
+    (U V W : Matrix n n ℂ)
+    (hAB : Bᴴ*A= -U) (hBC : Cᴴ*B= -V) (hAC : Cᴴ*A= -W)
+    (hU : Uᴴ*U=E) (hFU : F*U=U) :
+    W= -V*U := by
+  have hAB' := congrArg Matrix.conjTranspose hAB
+  rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose,Matrix.conjTranspose_neg] at hAB'
+  have hzero : (A+B*U)ᴴ*(A+B*U)=0 := by
+    rw [Matrix.conjTranspose_add,Matrix.conjTranspose_mul,Matrix.add_mul,Matrix.mul_add,Matrix.mul_add]
+    rw [hAA,← Matrix.mul_assoc Aᴴ B U,hAB',Matrix.neg_mul,hU]
+    rw [Matrix.mul_assoc Uᴴ Bᴴ A,hAB,Matrix.mul_neg,hU]
+    rw [Matrix.mul_assoc Uᴴ Bᴴ (B*U),← Matrix.mul_assoc Bᴴ B U,hBB,hFU,hU]
+    abel
+  have h := Matrix.conjTranspose_mul_self_eq_zero.mp hzero
+  have hh := congrArg (fun M : Matrix n n ℂ => Cᴴ*M) h
+  simp only [Matrix.mul_add,← Matrix.mul_assoc,hAC,hBC,Matrix.neg_mul,Matrix.mul_zero] at hh
+  exact neg_eq_iff_eq_neg.mp (eq_neg_of_add_eq_zero_left hh)
+
+
 end ProjectionAlgebra
 
 

@@ -4936,4 +4936,84 @@ theorem qubitStrongMultiplicativity (J : Matrix (p × q) (p × q) ℂ)
 
 end GroupedOverlapCorollary
 
+
+section ExplicitLocalUnitary
+
+variable {n t : Type*} [Fintype n] [DecidableEq n] [Fintype t] [DecidableEq t]
+
+theorem secondLocalCompressBlock (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) (V : Matrix n t ℂ)
+    (i j : Fin 3) :
+    operatorBlock (localCompress (1:Matrix (Fin 3) (Fin 3) ℂ) V J) i j =
+      Vᴴ*operatorBlock J i j*V := by
+  unfold localCompress
+  rw [localEmbeddingAdjoint,Matrix.conjTranspose_one]
+  ext k l
+  simp only [operatorBlock,localEmbedding,Matrix.kronecker,Matrix.kroneckerMap_apply,
+    Matrix.mul_apply,Matrix.one_apply,Fintype.sum_prod_type,ite_mul,one_mul,zero_mul]
+  simp [Finset.sum_ite_eq',Finset.sum_ite_eq]
+
+def spectatorIndex (k : ℕ) : Fin 3 × (Fin 3 × Fin k) ≃ (Fin 3 × Fin 3) × Fin k where
+  toFun p := ((p.1,p.2.1),p.2.2)
+  invFun p := (p.1.1,(p.1.2,p.2))
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+def spectatorWernerHolevo (k : ℕ) :
+    Matrix (Fin 3 × (Fin 3 × Fin k)) (Fin 3 × (Fin 3 × Fin k)) ℂ :=
+  (Matrix.kronecker (wernerHolevo (n:=Fin 3)) (1:Matrix (Fin k) (Fin k) ℂ)).submatrix
+    (spectatorIndex k) (spectatorIndex k)
+
+set_option maxHeartbeats 4000000 in
+/-- Exact local-unitary equivalence to the tensor of the qutrit
+Werner–Holevo operator with the spectator identity, in explicit indices. -/
+theorem rankThreeNormalFormUnitary (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (h : rankThreeNormalForm J) :
+    ∃ (k : ℕ) (V : Matrix n (Fin 3 × Fin k) ℂ),
+      Fintype.card n=3*k ∧ Vᴴ*V=1 ∧ V*Vᴴ=1 ∧
+      localCompress (1:Matrix (Fin 3) (Fin 3) ℂ) V J=spectatorWernerHolevo k := by
+  obtain ⟨k,W,hcard,hW,hV,hdiag,hoff⟩ := h
+  let V : Matrix n (Fin 3 × Fin k) ℂ := fun x p => W p.1 x p.2
+  have hV1 : Vᴴ*V=1 := hV.1
+  have hV2 : V*Vᴴ=1 := hV.2
+  have horth (i j : Fin 3) (a b : Fin k) :
+      ((W i)ᴴ*W j) a b=(1:Matrix (Fin 3 × Fin k) (Fin 3 × Fin k) ℂ) (i,a) (j,b) :=
+    congrArg (fun M : Matrix (Fin 3 × Fin k) (Fin 3 × Fin k) ℂ => M (i,a) (j,b)) hV1
+  have hprod (i j : Fin 3) (p q : Fin 3 × Fin k) :
+      (Vᴴ*(W i*(W j)ᴴ)*V) p q=
+      if p.1=i ∧ q.1=j ∧ p.2=q.2 then 1 else 0 := by
+    have hA (x : Fin 3 × Fin k) (y : Fin k) :
+        (Vᴴ*W i) x y=(1:Matrix (Fin 3 × Fin k) (Fin 3 × Fin k) ℂ) x (i,y) :=
+      horth x.1 i x.2 y
+    have hB (x : Fin k) (y : Fin 3 × Fin k) :
+        ((W j)ᴴ*V) x y=(1:Matrix (Fin 3 × Fin k) (Fin 3 × Fin k) ℂ) (j,x) y :=
+      horth j y.1 x y.2
+    have he : Vᴴ*(W i*(W j)ᴴ)*V=(Vᴴ*W i)*((W j)ᴴ*V) := by simp only [Matrix.mul_assoc]
+    rw [he,Matrix.mul_apply]
+    simp_rw [hA,hB,Matrix.one_apply]
+    rcases p with ⟨p,a⟩
+    rcases q with ⟨q,b⟩
+    by_cases hp : p=i <;> by_cases hq : q=j <;> by_cases hab : a=b
+    all_goals simp [Prod.mk.injEq,hp,hq,hab,eq_comm,ite_mul,mul_ite]
+  refine ⟨k,V,hcard,hV1,hV2,?_⟩
+  ext ⟨i,p⟩ ⟨j,q⟩
+  change operatorBlock (localCompress (1:Matrix (Fin 3) (Fin 3) ℂ) V J) i j p q =
+    spectatorWernerHolevo k (i,p) (j,q)
+  rw [secondLocalCompressBlock]
+  by_cases hij : i=j
+  · subst j
+    rw [hdiag,Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_one,hV1,Matrix.sub_apply,hprod]
+    rcases p with ⟨p,a⟩
+    rcases q with ⟨q,b⟩
+    by_cases hpq : p=q <;> by_cases hp : p=i <;> by_cases hq : q=i <;> by_cases hab : a=b
+    all_goals simp_all [spectatorWernerHolevo,spectatorIndex,Matrix.kronecker,Matrix.kroneckerMap_apply,
+      Matrix.submatrix_apply,wernerHolevo,exchange,Matrix.sub_apply,Matrix.one_apply,Prod.mk.injEq]
+  · rw [hoff i j hij,Matrix.mul_neg,Matrix.neg_mul,Matrix.neg_apply,hprod]
+    rcases p with ⟨p,a⟩
+    rcases q with ⟨q,b⟩
+    by_cases hp : p=j <;> by_cases hq : q=i <;> by_cases hab : a=b
+    all_goals simp_all [spectatorWernerHolevo,spectatorIndex,Matrix.kronecker,Matrix.kroneckerMap_apply,
+      Matrix.submatrix_apply,wernerHolevo,exchange,Matrix.sub_apply,Matrix.one_apply,Prod.mk.injEq]
+
+end ExplicitLocalUnitary
+
 end SharpSeparable

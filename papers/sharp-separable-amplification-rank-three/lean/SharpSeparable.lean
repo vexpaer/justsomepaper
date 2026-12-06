@@ -1841,4 +1841,82 @@ theorem unnormalizedRankThreeExpectation (a : Fin 3 → ℝ) (b : n → ℝ)
 
 end Bipartite
 
+section LocalCompression
+
+variable {p q s t : Type*} [Fintype p] [DecidableEq p] [Fintype q] [DecidableEq q]
+  [Fintype s] [DecidableEq s] [Fintype t] [DecidableEq t]
+
+/-- A product of actual local embeddings, with no restriction to coordinate inclusions. -/
+def localEmbedding (U : Matrix p s ℂ) (V : Matrix q t ℂ) : Matrix (p × q) (s × t) ℂ :=
+  Matrix.kronecker U V
+
+theorem localEmbedding_mulVec (U : Matrix p s ℂ) (V : Matrix q t ℂ)
+    (x : s → ℂ) (y : t → ℂ) :
+    localEmbedding U V *ᵥ productVector x y = productVector (U *ᵥ x) (V *ᵥ y) := by
+  classical
+  ext ⟨i,j⟩
+  change (∑ k : s × t, U i k.1 * V j k.2 * (x k.1*y k.2)) =
+    (∑ k, U i k*x k)*(∑ l, V j l*y l)
+  rw [Fintype.sum_prod_type,Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro l hl
+  ring
+
+theorem localEmbeddingAdjoint (U : Matrix p s ℂ) (V : Matrix q t ℂ) :
+    Matrix.conjTranspose (localEmbedding U V) =
+      localEmbedding (Matrix.conjTranspose U) (Matrix.conjTranspose V) := by
+  simp only [localEmbedding,Matrix.kronecker]
+  exact Matrix.conjTranspose_kronecker U V
+
+theorem localEmbeddingMul {u v : Type*} [Fintype u] [Fintype v]
+    (A : Matrix p s ℂ) (B : Matrix s u ℂ) (C : Matrix q t ℂ) (D : Matrix t v ℂ) :
+    localEmbedding A C * localEmbedding B D = localEmbedding (A*B) (C*D) := by
+  simp only [localEmbedding,Matrix.kronecker]
+  exact (Matrix.mul_kronecker_mul A B C D).symm
+
+theorem localEmbeddingIsometry (U : Matrix p s ℂ) (V : Matrix q t ℂ)
+    (hU : Matrix.conjTranspose U*U=1) (hV : Matrix.conjTranspose V*V=1) :
+    Matrix.conjTranspose (localEmbedding U V)*localEmbedding U V=1 := by
+  rw [localEmbeddingAdjoint,localEmbeddingMul,hU,hV]
+  exact Matrix.one_kronecker_one
+
+/-- Compression along arbitrary local orthonormal systems. -/
+def localCompress (U : Matrix p s ℂ) (V : Matrix q t ℂ)
+    (J : Matrix (p × q) (p × q) ℂ) : Matrix (s × t) (s × t) ℂ :=
+  Matrix.conjTranspose (localEmbedding U V)*J*localEmbedding U V
+
+theorem localCompressPsd (U : Matrix p s ℂ) (V : Matrix q t ℂ)
+    (J : Matrix (p × q) (p × q) ℂ) (hJ : J.PosSemidef) :
+    (localCompress U V J).PosSemidef :=
+  hJ.conjTranspose_mul_mul_same _
+
+theorem localCompressProductPositive (U : Matrix p s ℂ) (V : Matrix q t ℂ)
+    (J : Matrix (p × q) (p × q) ℂ) (hJ : productPositive J) :
+    productPositive (localCompress U V J) := by
+  refine ⟨Matrix.isHermitian_conjTranspose_mul_mul _ hJ.1, ?_⟩
+  intro x y
+  have h := hJ.2 (U *ᵥ x) (V *ᵥ y)
+  rw [← localEmbedding_mulVec U V x y] at h
+  simpa only [localCompress,Matrix.star_mulVec,Matrix.dotProduct_mulVec,Matrix.vecMul_vecMul] using h
+
+theorem localCompressOverlap (U : Matrix p s ℂ) (V : Matrix q t ℂ)
+    (J : Matrix (p × q) (p × q) ℂ) (h : ℝ)
+    (hU : Matrix.conjTranspose U*U=1) (hV : Matrix.conjTranspose V*V=1)
+    (hJ : overlapAtMost J h) : overlapAtMost (localCompress U V J) h := by
+  have hh := localCompressProductPositive U V _ hJ
+  unfold localCompress at hh ⊢
+  unfold overlapAtMost
+  unfold overlapAtMost at hJ
+  change productPositive (Matrix.conjTranspose (localEmbedding U V)*
+      (h • (1 : Matrix (p × q) (p × q) ℂ)-J)*localEmbedding U V) at hh
+  rw [Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.mul_one,
+      Matrix.smul_mul,localEmbeddingIsometry U V hU hV] at hh
+  exact hh
+
+end LocalCompression
+
+
 end SharpSeparable

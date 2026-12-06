@@ -132,3 +132,11 @@ import SharpSeparable
 #print axioms SharpSeparable.productPositiveSmul
 #print axioms SharpSeparable.normalizedOverlap
 #print axioms SharpSeparable.unnormalizedRankThreeExpectation
+
+#print axioms SharpSeparable.localEmbedding_mulVec
+#print axioms SharpSeparable.localEmbeddingAdjoint
+#print axioms SharpSeparable.localEmbeddingMul
+#print axioms SharpSeparable.localEmbeddingIsometry
+#print axioms SharpSeparable.localCompressPsd
+#print axioms SharpSeparable.localCompressProductPositive
+#print axioms SharpSeparable.localCompressOverlap

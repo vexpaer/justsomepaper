@@ -1,0 +1,69 @@
+name: MO 511568 adjunction residues — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo511568-adjunction-residues/**'
+      - '.github/workflows/mo511568-adjunction-residues-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mo511568-adjunction-residues/**'
+      - '.github/workflows/mo511568-adjunction-residues-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/mo511568-adjunction-residues
+        run: |
+          set -euo pipefail
+          unzip -q MO511568_Lean_Source.zip
+          cd mo511568
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' .; then exit 1; fi
+          lake clean
+          lake build
+          lake env lean Main.lean | tee ../lean-axioms.txt
+          python3 verify_mo511568.py
+      - name: Audit axioms
+        working-directory: papers/mo511568-adjunction-residues
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path("lean-axioms.txt").read_text()
+          names = ["all_unit_yoneda_iso_iff_fully_faithful","anchor_obstruction_distinct","extension_identifies_anchor_and_canonical","not_fully_faithful_implies_ext_not_faithful","failure_locus_empty_iff_fully_faithful","edge_locality_invariant","phi_injective","XAct_torsionFree","q3_counterexample_complete","retraction_implies_unit_monic","tier_2_not_implies_tier_1","nat_to_int_torsionFree_unit_monic","tier_3_not_implies_tier_2"]
+          for name in names:
+              lines = [l for l in s.splitlines() if ("MO511568."+name+"'") in l and ("depends on axioms:" in l or "does not depend on any axioms" in l)]
+              assert len(lines) == 1, (name, lines)
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              if m:
+                  assert {x.strip() for x in m.group(1).split(",") if x.strip()} <= {"propext","Classical.choice","Quot.sound"}, lines[0]
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mo511568-lean-axioms
+          path: papers/mo511568-adjunction-residues/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo511568-adjunction-residues-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" "papers/mo511568-adjunction-residues/MO511568_Adjunction_Residues.pdf" "papers/mo511568-adjunction-residues/MO511568_Adjunction_Residues.tex" "papers/mo511568-adjunction-residues/MO511568_Lean_Source.zip" "papers/mo511568-adjunction-residues/verify_mo511568.py" --target "$(git rev-parse HEAD)" --title "MO 511568 adjunction residues v1.0.0" --notes "Provisional mathematical and Lean priority. Lean covers one-step obstruction, edge locality and explicit Q3 counterexample; full iterated tower induction is not separately encoded."

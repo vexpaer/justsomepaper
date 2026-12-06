@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**140 research paper directories · 33 independent formalizations · 173 indexed projects**
+**141 research paper directories · 33 independent formalizations · 174 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 5 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -31,10 +31,11 @@ Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover 
 
 Entries are grouped by subject rather than import date. Mathematical results, release status and verification scope are recorded separately. Provisional, conditional and partial results are identified in their entries and project READMEs. See [PRIORITY.md](PRIORITY.md) for novelty assessments.
 
-### Category theory (1)
+### Category theory (2)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [MO 511568 — Iterated free extensions by adjunction residues](papers/mo511568-adjunction-residues/) | Provisional first Q2 binary stabilization dichotomy and Q3 torsion-free unit counterexample; Q1 edge-locality and prior-art discussion. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo511568-adjunction-residues-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511568-adjunction-residues-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511568-adjunction-residues-lean.yml) One-step obstruction and explicit counterexample; full tower induction not encoded. | 🥚 Pending |
 | [MO 514527 — Int-construction biproducts](papers/mo514527-int-construction-biproducts/) | Provisional original no-shift graded-vector-space counterexample (prime dimension 5); general nonpreservation prior (Hoshino–Katsumata 2009). Not a complete characterization; original denominator hypothesis has a quantifier defect. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514527-int-construction-biproducts-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514527-int-construction-biproducts-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514527-int-construction-biproducts-lean.yml) Concrete graded matrix model only; categorical bridge unformalized. | 🥚 Pending |
 
 ### Group theory (6)

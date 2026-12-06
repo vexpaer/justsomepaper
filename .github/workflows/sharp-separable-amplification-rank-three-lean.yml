@@ -22,6 +22,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/sharp-separable-amplification-rank-three/lean
+          build: 'true'
+          test: 'false'
       - name: Audit
         shell: bash
         run: |

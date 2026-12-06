@@ -4180,7 +4180,7 @@ def unitProductValues (J : Matrix (m × n) (m × n) ℂ) : Set ℝ :=
   {t | ∃ (x : m → ℂ) (y : n → ℂ), vectorNormSq x=1 ∧ vectorNormSq y=1 ∧
       productExpectation J x y=t}
 
-theorem vectorNormSqNonneg (x : m → ℂ) : 0≤vectorNormSq x :=
+theorem vectorNormSqNonneg (x : m → ℂ) : 0 ≤ vectorNormSq x :=
   Finset.sum_nonneg (fun i _ => Complex.normSq_nonneg _)
 
 theorem vectorNormSqZero (x : m → ℂ) (hx : vectorNormSq x=0) : x=0 := by
@@ -4257,11 +4257,11 @@ is precisely the upper-bound property on unit product expectations. -/
 theorem overlapAtMostIffUnit (J : Matrix (m × n) (m × n) ℂ)
     (hJ : J.IsHermitian) (h : ℝ) :
     overlapAtMost J h ↔ ∀ x y, vectorNormSq x=1 → vectorNormSq y=1 →
-      productExpectation J x y≤h := by
+      productExpectation J x y ≤ h := by
   constructor
   · intro hd x y hx hy
     have hh := (RCLike.nonneg_iff.mp (hd.2 x y)).1
-    change 0≤productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y at hh
+    change 0 ≤ productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y at hh
     rw [overlapDeficitExpectation,hx,hy,mul_one,mul_one] at hh
     linarith
   · intro hd
@@ -4277,7 +4277,7 @@ theorem overlapAtMostIffUnit (J : Matrix (m × n) (m × n) ℂ)
     have hreal := hh.star_dotProduct_mulVec_comm (productVector x y) (productVector x y)
     apply RCLike.nonneg_iff.mpr
     constructor
-    · change 0≤productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y
+    · change 0 ≤ productExpectation (h • (1:Matrix (m × n) (m × n) ℂ)-J) x y
       rw [overlapDeficitExpectation]
       by_cases hx : vectorNormSq x=0
       · rw [vectorNormSqZero x hx]
@@ -4321,11 +4321,11 @@ theorem unitVectorCompact : IsCompact {x : m → ℂ | vectorNormSq x=1} := by
   apply (isCompact_closedBall (0 : m → ℂ) 1).of_isClosed_subset (isClosed_eq hcont continuous_const)
   intro x hx
   rw [Metric.mem_closedBall,dist_zero_right]
-  apply (pi_norm_le_iff_of_nonneg (by norm_num : (0:ℝ)≤1)).mpr
+  apply (pi_norm_le_iff_of_nonneg (by norm_num : (0:ℝ) ≤ 1)).mpr
   intro i
   have h := Finset.single_le_sum (f := fun j => Complex.normSq (x j))
     (fun j _ => Complex.normSq_nonneg _) (Finset.mem_univ i)
-  change Complex.normSq (x i)≤vectorNormSq x at h
+  change Complex.normSq (x i) ≤ vectorNormSq x at h
   change vectorNormSq x=1 at hx
   rw [hx,← Complex.sq_norm] at h
   nlinarith only [h,norm_nonneg (x i)]
@@ -4455,7 +4455,7 @@ theorem sharpMinimumRankThreeDivisibility (X : Matrix p p' ℂ) (Y : Matrix q q'
     (he : (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re =
       (4/3)*separableOverlap J*separableOverlap K) :
     3 ∣ X.rank ∧ 3 ∣ Y.rank := by
-  by_cases h : X.rank≤Y.rank
+  by_cases h : X.rank ≤ Y.rank
   · rw [min_eq_left h] at hr
     obtain ⟨U,W,V,Z,a,b,hU,hW,hV,hZ,hXa,hYb,hb,hflat,ht,k,W',hcard,_⟩ :=
       sharpRankThreeRigidity X Y hX hY hr J K hJ hK hu hv he
@@ -4510,7 +4510,7 @@ theorem flatTesterPaired (r : ℕ) (hr : 0<r) :
   by_cases hik : i=k <;> by_cases hjl : j=l
   all_goals simp [groupedTester,flatTester,Matrix.diagonal_apply,pairedVector,hik,hjl,Prod.mk.injEq]
   have hs : (Real.sqrt (r:ℝ):ℂ)^2=(r:ℂ) := by exact_mod_cast Real.sq_sqrt hp.le
-  rw [← pow_two,← inv_pow,hs]
+  rw [← pow_two,inv_pow,hs]
 
 theorem identitySeparableOverlap {m n : Type*} [Fintype m] [DecidableEq m]
     [Fintype n] [DecidableEq n] [Nonempty m] [Nonempty n] :
@@ -4752,7 +4752,7 @@ theorem sharpMinimumRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ
       (4/3)*separableOverlap J*separableOverlap K) :
     (X.rank=3 ∧ rankThreeEqualityWitness X Y J K) ∨
     (Y.rank=3 ∧ rankThreeEqualityWitness Y X (swapParties J) (swapParties K)) := by
-  by_cases h : X.rank≤Y.rank
+  by_cases h : X.rank ≤ Y.rank
   · rw [min_eq_left h] at hr
     exact Or.inl ⟨hr,rankThreeEqualityWitnessOfSaturation X Y hX hY hr J K hJ hK hu hv he⟩
   · rw [min_eq_right (le_of_not_ge h)] at hr
@@ -4764,14 +4764,14 @@ theorem sharpMinimumRankThreeRigidity (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ
       exact he
 
 theorem generalMinimumRankAmplification (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
-    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : 2≤min X.rank Y.rank)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1) (hr : 2 ≤ min X.rank Y.rank)
     (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
     (hJ : J.PosSemidef) (hK : K.PosSemidef) :
     (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤
       ((min X.rank Y.rank:ℕ):ℝ)/2*separableOverlap J*separableOverlap K := by
   have hu := separableOverlapNonneg J hJ
   have hv := separableOverlapNonneg K hK
-  by_cases h : X.rank≤Y.rank
+  by_cases h : X.rank ≤ Y.rank
   · rw [min_eq_left h] at hr ⊢
     exact groupedGeneralRankBound X Y hX hY hr J K _ _ hu hv hJ hK
       (separableOverlapBound J hJ.isHermitian) (separableOverlapBound K hK.isHermitian)
@@ -4784,7 +4784,7 @@ theorem generalMinimumRankAmplification (X : Matrix p p' ℂ) (Y : Matrix q q' �
 
 end CompleteStatement
 
-theorem lowRankIdentitySharpness (r : ℕ) (hr : 0<r) (hr2 : r≤2) :
+theorem lowRankIdentitySharpness (r : ℕ) (hr : 0<r) (hr2 : r ≤ 2) :
     (flatTester r).rank=r ∧ testerNormSq (flatTester r)=1 ∧
     (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ).PosSemidef ∧
     (star (groupedTester (flatTester r) (flatTester r)) ⬝ᵥ
@@ -4889,7 +4889,7 @@ theorem groupedProductOfProducts (J : Matrix (p × q) (p × q) ℂ)
 
 theorem groupedOverlapLower (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
     (hJ : J.PosSemidef) (hK : K.PosSemidef) :
-    separableOverlap J*separableOverlap K≤separableOverlap (groupedOperator J K) := by
+    separableOverlap J*separableOverlap K ≤ separableOverlap (groupedOperator J K) := by
   obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest J).1
   obtain ⟨x',y',hx',hy',he'⟩ := (separableOverlapGreatest K).1
   apply (separableOverlapGreatest (groupedOperator J K)).2
@@ -4902,7 +4902,7 @@ theorem groupedOverlapLower (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' �
 at most three. Rank one and two give exact strong multiplicativity. -/
 theorem groupedOverlapDimensionBound (J : Matrix (p × q) (p × q) ℂ)
     (K : Matrix (p' × q') (p' × q') ℂ) (hJ : J.PosSemidef) (hK : K.PosSemidef)
-    (d : ℕ) (hd : d≤3)
+    (d : ℕ) (hd : d ≤ 3)
     (hcard : min (min (Fintype.card p) (Fintype.card p'))
       (min (Fintype.card q) (Fintype.card q')) ≤ d) :
     separableOverlap (groupedOperator J K) ≤ amplificationConstant d*separableOverlap J*separableOverlap K := by
@@ -4911,16 +4911,16 @@ theorem groupedOverlapDimensionBound (J : Matrix (p × q) (p × q) ℂ)
   let Y : Matrix q q' ℂ := fun i j => y (i,j)
   have hX : testerNormSq X=1 := (vectorMatrixNorm x).trans hx
   have hY : testerNormSq Y=1 := (vectorMatrixNorm y).trans hy
-  have hXc : X.rank≤min (Fintype.card p) (Fintype.card p') :=
+  have hXc : X.rank ≤ min (Fintype.card p) (Fintype.card p') :=
     le_min (Matrix.rank_le_card_height X) (Matrix.rank_le_card_width X)
-  have hYc : Y.rank≤min (Fintype.card q) (Fintype.card q') :=
+  have hYc : Y.rank ≤ min (Fintype.card q) (Fintype.card q') :=
     le_min (Matrix.rank_le_card_height Y) (Matrix.rank_le_card_width Y)
   have hr := (min_le_min hXc hYc).trans hcard
   have h := sharpLowRankAmplification X Y hX hY J K hJ hK
   rw [← groupedProductExpectation J K x y] at h
   rw [he] at h
-  have hc : amplificationConstant (min X.rank Y.rank)≤amplificationConstant d := by
-    have hrd : min X.rank Y.rank≤3 := hr.trans hd
+  have hc : amplificationConstant (min X.rank Y.rank) ≤ amplificationConstant d := by
+    have hrd : min X.rank Y.rank ≤ 3 := hr.trans hd
     interval_cases d <;> interval_cases (min X.rank Y.rank) <;>
       norm_num [amplificationConstant] at *
   exact h.trans (mul_le_mul_of_nonneg_right
@@ -4929,7 +4929,7 @@ theorem groupedOverlapDimensionBound (J : Matrix (p × q) (p × q) ℂ)
 theorem qubitStrongMultiplicativity (J : Matrix (p × q) (p × q) ℂ)
     (K : Matrix (p' × q') (p' × q') ℂ) (hJ : J.PosSemidef) (hK : K.PosSemidef)
     (hcard : min (min (Fintype.card p) (Fintype.card p'))
-      (min (Fintype.card q) (Fintype.card q'))≤2) :
+      (min (Fintype.card q) (Fintype.card q')) ≤ 2) :
     separableOverlap (groupedOperator J K)=separableOverlap J*separableOverlap K := by
   refine le_antisymm ?_ (groupedOverlapLower J K hJ hK)
   simpa [amplificationConstant] using groupedOverlapDimensionBound J K hJ hK 2 (by decide) hcard

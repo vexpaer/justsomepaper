@@ -1007,6 +1007,57 @@ theorem local_cutoff_energy (D sigma k : ℝ) (chi dchi F dF m e : ℝ → ℝ)
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hz] at hle
   exact sub_nonpos.mp hle
 
+
+/-- Finite-cover assembly, without normalization or passage to subsequences.
+Local estimates and a pointwise partition bound imply an explicit global bound. -/
+theorem finite_cutoff_assembly {ι : Type*} (s : Finset ι)
+    (D k C E : ℝ) (m V : ℝ → ℝ) (χ : ι → ℝ → ℝ) (B : ι → ℝ)
+    (hD : 0 < D) (hk : 0 < k) (hC : 0 ≤ C) (hE : 0 ≤ E)
+    (hm : ContinuousOn m (Icc 0 D))
+    (hvm : ContinuousOn (fun z => V z*m z) (Icc 0 D))
+    (hm0 : ∀ z ∈ Ioo 0 D, 0 ≤ m z)
+    (hpos : 0 < ∫ z in (0:ℝ)..D, m z)
+    (hchi : ∀ i ∈ s, ContinuousOn (χ i) (Icc 0 D))
+    (hV : ∀ z ∈ Ioo 0 D, V z ≤ k^2/2+C*k^2*(∑ i ∈ s, (χ i z)^2))
+    (hid : E+k^2*(∫ z in (0:ℝ)..D, m z) = ∫ z in (0:ℝ)..D, V z*m z)
+    (hlocal : ∀ i ∈ s, k*(∫ z in (0:ℝ)..D, (χ i z)^2*m z) ≤
+      B i*(∫ z in (0:ℝ)..D, m z)) :
+    k ≤ 2*C*(∑ i ∈ s, B i) := by
+  classical
+  let N := fun z => ∑ i ∈ s, (χ i z)^2*m z
+  have hN : ContinuousOn N (Icc 0 D) :=
+    continuousOn_finsetSum s (fun i hi => ((hchi i hi).pow 2).mul hm)
+  have hmi : IntervalIntegrable m volume 0 D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ hm)
+  have hvi : IntervalIntegrable (fun z => V z*m z) volume 0 D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ hvm)
+  have hNi : IntervalIntegrable N volume 0 D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ hN)
+  have hci : ∀ i ∈ s, IntervalIntegrable (fun z => (χ i z)^2*m z) volume 0 D :=
+    fun i hi => ContinuousOn.intervalIntegrable
+      (uIcc_of_le hD.le ▸ (((hchi i hi).pow 2).mul hm))
+  have hupper := intervalIntegral.integral_mono_on_of_le_Ioo hD.le hvi
+    ((hmi.const_mul (k^2/2)).add (hNi.const_mul (C*k^2))) (fun z hz => by
+      have h := mul_le_mul_of_nonneg_right (hV z hz) (hm0 z hz)
+      dsimp [N]
+      rw [← Finset.sum_mul]
+      convert h using 1 <;> ring)
+  rw [intervalIntegral.integral_add (hmi.const_mul _) (hNi.const_mul _),
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hupper
+  have hsumI : (∫ z in (0:ℝ)..D, N z) =
+      ∑ i ∈ s, ∫ z in (0:ℝ)..D, (χ i z)^2*m z := by
+    exact intervalIntegral.integral_finsetSum s hci
+  rw [hsumI, ← hid] at hupper
+  have hsum := Finset.sum_le_sum hlocal
+  rw [← Finset.mul_sum, ← Finset.sum_mul] at hsum
+  have hmul := mul_le_mul_of_nonneg_left hsum (mul_nonneg hC hk.le)
+  have htarget : k*(k*(∫ z in (0:ℝ)..D, m z)) ≤
+      (2*C*(∑ i ∈ s, B i))*(k*(∫ z in (0:ℝ)..D, m z)) := by
+    nlinarith
+  exact (mul_le_mul_right₀ (mul_pos hk hpos)).mp htarget
+
+#print axioms finite_cutoff_assembly
+
 #print axioms cross_term_bound
 #print axioms cutoff_flux_pointwise
 #print axioms local_cutoff_energy

@@ -84,4 +84,151 @@ theorem transfer (g j k C : ℝ) (hj : 0 ≤ j) (hk : 0 ≤ k)
   have hp := mul_pos (sub_pos.mpr hn) (add_pos_of_pos_of_nonneg (lt_of_le_of_lt hC hn) hC)
   nlinarith only [hh,hp]
 
+
+open Matrix
+open scoped ComplexOrder MatrixOrder BigOperators
+
+section ComplexMatrices
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Real trace pairing on complex square matrices. -/
+def tracePair (A B : Matrix n n ℂ) : ℝ := (Matrix.trace (A * B)).re
+
+/-- Trace of a product of positive semidefinite matrices is nonnegative.
+This is the positivity input of the two-coordinate trace lemma. -/
+theorem psdTraceProduct (A B : Matrix n n ℂ)
+    (hA : A.PosSemidef) (hB : B.PosSemidef) :
+    0 ≤ Matrix.trace (A * B) := by
+  obtain ⟨C, hC⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hB.nonneg
+  change B = Cᴴ * C at hC
+  rw [hC, Matrix.trace_mul_cycle', ← Matrix.mul_assoc]
+  exact (hA.mul_mul_conjTranspose_same C).trace_nonneg
+
+theorem psdTracePair (A B : Matrix n n ℂ)
+    (hA : A.PosSemidef) (hB : B.PosSemidef) :
+    0 ≤ tracePair A B :=
+  (RCLike.nonneg_iff.mp (psdTraceProduct A B hA hB)).1
+
+/-- The trace argument preceding the two independent scalar minimizations.
+The four PSD tests are the matrix inequalities R ± D and S ± D. -/
+theorem twoCoordinateTrace (R S D : Matrix n n ℂ)
+    (hrp : (R + D).PosSemidef) (hrm : (R - D).PosSemidef)
+    (hsp : (S + D).PosSemidef) (hsm : (S - D).PosSemidef) :
+    tracePair D D ≤ tracePair R S := by
+  have h₁ := psdTracePair (R + D) (S - D) hrp hsm
+  have h₂ := psdTracePair (R - D) (S + D) hrm hsp
+  simp only [tracePair, Matrix.add_mul, Matrix.sub_mul, Matrix.mul_add,
+    Matrix.mul_sub, Matrix.trace_add, Matrix.trace_sub, Complex.add_re,
+    Complex.sub_re] at h₁ h₂ ⊢
+  linarith only [h₁,h₂]
+
+/-- Zero trace of a product of positive matrices forces the product to vanish. -/
+theorem psdTraceZeroProduct (A B : Matrix n n ℂ)
+    (hA : A.PosSemidef) (hB : B.PosSemidef)
+    (ht : Matrix.trace (A * B) = 0) : A * B = 0 := by
+  obtain ⟨C, hC⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hB.nonneg
+  obtain ⟨D, hD⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hA.nonneg
+  change B = Cᴴ * C at hC
+  change A = Dᴴ * D at hD
+  have hpos := hA.mul_mul_conjTranspose_same C
+  have hzero : C * A * Cᴴ = 0 := by
+    apply hpos.trace_eq_zero_iff.mp
+    rw [hC, Matrix.trace_mul_cycle', ← Matrix.mul_assoc] at ht
+    exact ht
+  have hprod : (D * Cᴴ)ᴴ * (D * Cᴴ) = 0 := by
+    rw [hD] at hzero
+    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+    calc
+      C * Dᴴ * (D * Cᴴ) = C * (Dᴴ * D) * Cᴴ := by noncomm_ring
+      _ = 0 := hzero
+  have hz : D * Cᴴ = 0 := Matrix.conjTranspose_mul_self_eq_zero.mp hprod
+  rw [hD,hC]
+  calc
+    (Dᴴ * D) * (Cᴴ * C) = Dᴴ * (D * Cᴴ) * C := by noncomm_ring
+    _ = 0 := by rw [hz, Matrix.mul_zero, Matrix.zero_mul]
+
+/-- The two-coordinate equality argument: both positive products vanish. -/
+theorem twoCoordinateEquality (R S D : Matrix n n ℂ)
+    (hrp : (R + D).PosSemidef) (hrm : (R - D).PosSemidef)
+    (hsp : (S + D).PosSemidef) (hsm : (S - D).PosSemidef)
+    (he : tracePair D D = tracePair R S) :
+    (R + D) * (S - D) = 0 ∧ (R - D) * (S + D) = 0 := by
+  have h₁ := psdTraceProduct (R + D) (S - D) hrp hsm
+  have h₂ := psdTraceProduct (R - D) (S + D) hrm hsp
+  have hr₁ := (RCLike.nonneg_iff.mp h₁).1
+  have hr₂ := (RCLike.nonneg_iff.mp h₂).1
+  have hi₁ := (RCLike.nonneg_iff.mp h₁).2
+  have hi₂ := (RCLike.nonneg_iff.mp h₂).2
+  have hsum :
+      (Matrix.trace ((R + D) * (S - D))).re +
+      (Matrix.trace ((R - D) * (S + D))).re = 0 := by
+    simp only [Matrix.add_mul, Matrix.sub_mul, Matrix.mul_add, Matrix.mul_sub,
+      Matrix.trace_add, Matrix.trace_sub, Complex.add_re, Complex.sub_re]
+    unfold tracePair at he
+    linarith only [he]
+  constructor
+  · apply psdTraceZeroProduct _ _ hrp hsm
+    apply Complex.ext
+    · simp only [Complex.zero_re]
+      linarith only [hr₁,hr₂,hsum]
+    · simpa using hi₁
+  · apply psdTraceZeroProduct _ _ hrm hsp
+    apply Complex.ext
+    · simp only [Complex.zero_re]
+      linarith only [hr₁,hr₂,hsum]
+    · simpa using hi₂
+
+/-- Algebraic consequence of the two vanishing products in the equality proof. -/
+theorem twoCoordinateRigidity (R S D : Matrix n n ℂ)
+    (h₁ : (R+D)*(S-D) = 0) (h₂ : (R-D)*(S+D) = 0) :
+    R*S = D*D ∧ R*D = D*S := by
+  have hsum : (R+D)*(S-D)+(R-D)*(S+D) = 0 := by rw [h₁,h₂,add_zero]
+  have hdiff : (R-D)*(S+D)-(R+D)*(S-D) = 0 := by rw [h₁,h₂,sub_zero]
+  have hs : (R*S-D*D)+(R*S-D*D) = 0 := by
+    calc
+      _ = (R+D)*(S-D)+(R-D)*(S+D) := by noncomm_ring
+      _ = 0 := hsum
+  have hd : (R*D-D*S)+(R*D-D*S) = 0 := by
+    calc
+      _ = (R-D)*(S+D)-(R+D)*(S-D) := by noncomm_ring
+      _ = 0 := hdiff
+  constructor
+  · apply sub_eq_zero.mp
+    ext i j
+    have h := congrArg (fun M : Matrix n n ℂ => M i j) hs
+    simp only [Matrix.add_apply, Matrix.zero_apply] at h
+    linear_combination h / 2
+  · apply sub_eq_zero.mp
+    ext i j
+    have h := congrArg (fun M : Matrix n n ℂ => M i j) hd
+    simp only [Matrix.add_apply, Matrix.zero_apply] at h
+    linear_combination h / 2
+
+/-- Entrywise form of diagonal filtering. -/
+def filtered (d : n → ℂ) (A : Matrix n n ℂ) : Matrix n n ℂ :=
+  fun i j => d i * A i j * d j
+
+/-- Schmidt-basis contraction identity, with the ordinary transpose on J.
+The weights d are square roots of the products of the two Schmidt amplitudes. -/
+theorem schmidtTraceIdentity (d : n → ℂ) (J K : Matrix n n ℂ) :
+    (∑ i, ∑ j, d i^2 * d j^2 * J i j * K i j) =
+      Matrix.trace (filtered d Jᵀ * filtered d K) := by
+  classical
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, filtered,
+    Matrix.transpose_apply]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  ring
+
+/-- Ordinary transpose and compression preserve positive semidefiniteness. -/
+theorem transposeCompression {m : Type*} (J : Matrix n n ℂ)
+    (hJ : J.PosSemidef) (e : m → n) :
+    (Jᵀ.submatrix e e).PosSemidef := hJ.transpose.submatrix e
+
+end ComplexMatrices
+
 end SharpSeparable

@@ -5,3 +5,12 @@ import SharpSeparable
 #print axioms SharpSeparable.threePairBound
 #print axioms SharpSeparable.rankThree
 #print axioms SharpSeparable.transfer
+
+#print axioms SharpSeparable.psdTraceProduct
+#print axioms SharpSeparable.psdTracePair
+#print axioms SharpSeparable.twoCoordinateTrace
+#print axioms SharpSeparable.psdTraceZeroProduct
+#print axioms SharpSeparable.twoCoordinateEquality
+#print axioms SharpSeparable.twoCoordinateRigidity
+#print axioms SharpSeparable.schmidtTraceIdentity
+#print axioms SharpSeparable.transposeCompression

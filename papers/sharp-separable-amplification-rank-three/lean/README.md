@@ -7,6 +7,8 @@ This package formalizes the real scalar optimization in Sections 2–4 of the pa
 - transfer: scalar Cauchy–Schwarz transfer.
 - Audit.lean: theorem-level axiom audit.
 
-Remaining: derive the hypotheses from complex positive matrices and product overlap, handle arbitrary rank, formalize the Schmidt compression and tensor trace identity, prove Werner–Holevo attainment, and prove the complete equality/rigidity classification. CI status must be checked before describing any theorem as verified.
+The complex-matrix layer now includes trace-product positivity, the two-coordinate trace bound, zero-trace product vanishing, the first equality identities, diagonal Schmidt-basis trace contraction and positive transpose/compression. These new results are pending CI.
+
+Remaining: derive the remaining hypotheses from complex positive matrices and product overlap, handle arbitrary rank, formalize the Schmidt compression and tensor trace identity, prove Werner–Holevo attainment, and prove the complete equality/rigidity classification. CI status must be checked before describing any theorem as verified.
 
 Run: lake build; lake env lean Audit.lean

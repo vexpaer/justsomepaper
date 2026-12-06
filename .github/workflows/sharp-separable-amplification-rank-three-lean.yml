@@ -37,7 +37,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          for t in ['rankOne','rankTwo','weightedPairs','threePairBound','rankThree','transfer']:
+          for t in ['rankOne','rankTwo','weightedPairs','threePairBound','rankThree','transfer','psdTraceProduct','psdTracePair','twoCoordinateTrace','psdTraceZeroProduct','twoCoordinateEquality','twoCoordinateRigidity','schmidtTraceIdentity','transposeCompression']:
               name = 'SharpSeparable.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
               assert len(m) == 1, (name, s)

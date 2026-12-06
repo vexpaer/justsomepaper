@@ -583,4 +583,92 @@ theorem rankThreeFromPhaseTests (B P Q T H12 L12 H13 L13 H23 L23 : Matrix n n �
 
 end ComplexMatrices
 
+
+section Bipartite
+
+variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+
+/-- The (i,j) block of a bipartite operator in a product basis. -/
+def operatorBlock (J : Matrix (m × n) (m × n) ℂ) (i j : m) : Matrix n n ℂ :=
+  fun k l => J (i,k) (j,l)
+
+/-- The actual partial quadratic compression by a first-party vector. -/
+def firstCompression (J : Matrix (m × n) (m × n) ℂ) (x : m → ℂ) : Matrix n n ℂ :=
+  fun k l => ∑ i, ∑ j, star (x i) * J (i,k) (j,l) * x j
+
+/-- The natural product-vector embedding y ↦ x ⊗ y. -/
+def productColumn (x : m → ℂ) : Matrix (m × n) n ℂ :=
+  fun p k => if p.2 = k then x p.1 else 0
+
+def productVector (x : m → ℂ) (y : n → ℂ) : m × n → ℂ :=
+  fun p => x p.1 * y p.2
+
+theorem productColumn_mulVec (x : m → ℂ) (y : n → ℂ) :
+    productColumn x *ᵥ y = productVector x y := by
+  classical
+  ext p
+  simp [Matrix.mulVec, dotProduct, productColumn, productVector, ite_mul]
+
+theorem firstCompression_eq (J : Matrix (m × n) (m × n) ℂ) (x : m → ℂ) :
+    firstCompression J x = (productColumn x)ᴴ * J * productColumn x := by
+  classical
+  ext k l
+  simp only [firstCompression, Matrix.mul_apply, Matrix.conjTranspose_apply, productColumn,
+    Fintype.sum_prod_type, star_ite, star_zero, ite_mul, zero_mul, mul_ite, mul_zero]
+  simp only [Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_mul]
+  rw [Finset.sum_comm]
+
+/-- Product positivity is stated for every actual product vector, not for a
+surrogate scalar or an assumed positive phase test. -/
+def productPositive (J : Matrix (m × n) (m × n) ℂ) : Prop :=
+  J.IsHermitian ∧ ∀ (x : m → ℂ) (y : n → ℂ),
+    0 ≤ star (productVector x y) ⬝ᵥ (J *ᵥ productVector x y)
+
+theorem productPositiveCompression (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : productPositive J) (x : m → ℂ) :
+    (firstCompression J x).PosSemidef := by
+  rw [firstCompression_eq]
+  apply Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+  · exact Matrix.isHermitian_conjTranspose_mul_mul _ hJ.1
+  · intro y
+    have h := hJ.2 x y
+    rw [← productColumn_mulVec x y] at h
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+    rw [Matrix.dotProduct_mulVec]
+    rw [← Matrix.star_mulVec, ← Matrix.dotProduct_mulVec]
+    exact h
+
+theorem psdProductPositive (J : Matrix (m × n) (m × n) ℂ) (hJ : J.PosSemidef) :
+    productPositive J :=
+  ⟨hJ.isHermitian, fun x y => hJ.dotProduct_mulVec_nonneg (productVector x y)⟩
+
+theorem firstCompression_single (J : Matrix (m × n) (m × n) ℂ) (i : m) :
+    firstCompression J (Pi.single i 1) = operatorBlock J i i := by
+  classical
+  ext k l
+  simp [firstCompression, operatorBlock, Pi.single_apply, star_ite, ite_mul, mul_ite]
+
+/-- Exact expansion of a two-coordinate product compression. -/
+theorem firstCompression_pair (J : Matrix (m × n) (m × n) ℂ)
+    (i j : m) (p q : ℂ) :
+    firstCompression J (Pi.single i p + Pi.single j q) =
+      (star p*p) • operatorBlock J i i + (star p*q) • operatorBlock J i j +
+      (star q*p) • operatorBlock J j i + (star q*q) • operatorBlock J j j := by
+  classical
+  ext k l
+  simp only [firstCompression,operatorBlock,Pi.add_apply,star_add,Matrix.add_apply,
+    Matrix.smul_apply,smul_eq_mul,add_mul,mul_add,Finset.sum_add_distrib,Pi.single_apply,
+    star_ite,star_zero,ite_mul,mul_ite,zero_mul,mul_zero]
+  simp
+  ring
+
+theorem operatorBlock_adjoint (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.IsHermitian) (i j : m) :
+    (operatorBlock J i j)ᴴ = operatorBlock J j i := by
+  ext k l
+  exact congrFun (congrFun hJ.eq (j,k)) (i,l)
+
+end Bipartite
+
 end SharpSeparable

@@ -41,3 +41,11 @@ import SharpSeparable
 
 #print axioms SharpSeparable.tracePairRealSmulLeft
 #print axioms SharpSeparable.tracePairRealSmulRight
+
+#print axioms SharpSeparable.productColumn_mulVec
+#print axioms SharpSeparable.firstCompression_eq
+#print axioms SharpSeparable.productPositiveCompression
+#print axioms SharpSeparable.psdProductPositive
+#print axioms SharpSeparable.firstCompression_single
+#print axioms SharpSeparable.firstCompression_pair
+#print axioms SharpSeparable.operatorBlock_adjoint

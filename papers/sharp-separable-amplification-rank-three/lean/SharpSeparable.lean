@@ -393,7 +393,7 @@ theorem tracePairRealSmulLeft (t : ℝ) (A B : Matrix n n ℂ) :
     tracePair (t • A) B = t * tracePair A B := by
   unfold tracePair
   rw [Matrix.smul_mul,Matrix.trace_smul]
-  exact RCLike.smul_re t _
+  exact RCLike.smul_re (K := ℂ) t (Matrix.trace (A*B))
 
 theorem tracePairRealSmulRight (t : ℝ) (A B : Matrix n n ℂ) :
     tracePair A (t • B) = t * tracePair A B := by

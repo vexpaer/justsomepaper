@@ -1,106 +1,91 @@
 module
-
 @[expose] public section
 
-namespace ZombiePendant
+namespace BrietzkeCatalan
 
+def nchoose : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => nchoose n k + nchoose n (k + 1)
 
-/-- A finite simple undirected graph on vertex set `Fin n`. -/
-structure FinGraph (n : Nat) where
-  adj : Fin n → Fin n → Bool
-  symm : ∀ u v, adj u v = adj v u
-  irrefl : ∀ u, adj u u = false
+def binom (N : Nat) (m : Int) : Int :=
+  if 0 ≤ m then (nchoose N m.toNat : Int) else 0
 
-namespace FinGraph
+def dTilde (n : Nat) (k : Int) : Int :=
+  binom (2 * n + 1) ((n : Int) - k) - binom (2 * n + 1) ((n : Int) - k - 1)
 
-variable {n : Nat}
-def HasWalk (G : FinGraph n) : Nat → Fin n → Fin n → Prop
-  | 0, u, v => u = v
-  | d + 1, u, v => ∃ w : Fin n, G.adj u w = true ∧ G.HasWalk d w v
+def dTrunc (n : Nat) (k : Int) : Int :=
+  if 0 ≤ k ∧ k ≤ (n : Int) then dTilde n k else 0
 
-def hasWalkBool (G : FinGraph n) : Nat → Fin n → Fin n → Bool
-  | 0, u, v => u == v
-  | d + 1, u, v =>
-    (List.finRange n).any (fun w => G.adj u w && G.hasWalkBool d w v)
+def fib : Nat → Int
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => fib (n + 1) + fib n
 
-def Connected (G : FinGraph n) : Prop :=
-  ∀ u v : Fin n, ∃ d : Nat, d < n ∧ G.HasWalk d u v
+def sumInt (a : Int) : Nat → (Int → Int) → Int
+  | 0, _ => 0
+  | len + 1, f => sumInt a len f + f (a + (len : Int))
 
-def distAux (G : FinGraph n) (u v : Fin n) : Nat → Nat → Nat
-  | _, 0 => n
-  | k, fuel + 1 =>
-    if G.hasWalkBool k u v then k else G.distAux u v (k + 1) fuel
+def aTilde (n : Nat) : Int :=
+  sumInt (-(n : Int) - 1) (2 * n + 3)
+    (fun j => dTilde (2 * n) ((n : Int) + 5 * j + 4) - dTilde (2 * n) ((n : Int) + 5 * j + 3))
 
-def dist (G : FinGraph n) (u v : Fin n) : Nat :=
-  G.distAux u v 0 n
+def aSym (n : Nat) : Int :=
+  sumInt (-(n : Int)) (2 * n + 1)
+    (fun j => dTilde (2 * n) ((n : Int) + 5 * j + 4) - dTilde (2 * n) ((n : Int) + 5 * j + 3))
 
-def IsGeodesicStep (G : FinGraph n) (u u' s : Fin n) : Prop :=
-  if u = s then u' = s else G.adj u u' = true ∧ G.dist u' s + 1 = G.dist u s
+def aTrunc (n : Nat) : Int :=
+  sumInt (-(n : Int) - 1) (2 * n + 3)
+    (fun j => dTrunc (2 * n) ((n : Int) + 5 * j + 4) - dTrunc (2 * n) ((n : Int) + 5 * j + 3))
 
-def IsSurvivorStep (G : FinGraph n) (s s' : Fin n) : Prop :=
-  s' = s ∨ G.adj s s' = true
+theorem aSym_zero : aSym 0 = 0 := by sorry
 
-inductive ZombiesWinFrom (G : FinGraph n) (k : Nat) : (Fin k → Fin n) → Fin n → Prop where
-  | captured {pos : Fin k → Fin n} {s : Fin n} :
-      (∃ i : Fin k, pos i = s) → ZombiesWinFrom G k pos s
-  | captureStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∃ i : Fin k, pos' i = s) →
-      ZombiesWinFrom G k pos s
-  | continueStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∀ s' : Fin n, G.IsSurvivorStep s s' → ZombiesWinFrom G k pos' s') →
-      ZombiesWinFrom G k pos s
+theorem aSym_eq_aTilde_of_pos (n : Nat) (hn : 1 ≤ n) : aSym n = aTilde n := by sorry
 
-def ZombiesWin (G : FinGraph n) (k : Nat) : Prop :=
-  ∃ pos₀ : Fin k → Fin n, ∀ s : Fin n, G.ZombiesWinFrom k pos₀ s
+theorem conjecture_14_fibonacci (q : Nat) :
+    aTilde (5 * q) = fib (20 * q + 1) ∧
+    aTilde (5 * q + 1) = fib (20 * q + 5) ∧
+    aTilde (5 * q + 2) = -fib (20 * q + 7) ∧
+    aTilde (5 * q + 3) = -(fib (20 * q + 13) + fib (20 * q + 10)) ∧
+    aTilde (5 * q + 4) = -fib (20 * q + 15) := by sorry
 
-def addPendant (G : FinGraph n) (v : Fin n) : FinGraph (n + 1) where
-  adj x y :=
-    if hx : x.val < n then
-      if hy : y.val < n then G.adj ⟨x.val, hx⟩ ⟨y.val, hy⟩
-      else x.val == v.val
-    else
-      if hy : y.val < n then y.val == v.val
-      else false
-  symm x y := by
-    by_cases hx : x.val < n <;> by_cases hy : y.val < n
-    · simp only [hx, hy, ↓reduceDIte]; exact G.symm _ _
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-  irrefl x := by
-    by_cases hx : x.val < n
-    · simp only [hx, ↓reduceDIte]; exact G.irrefl _
-    · simp only [hx, ↓reduceDIte]
-end FinGraph
+theorem aTilde_init :
+    aTilde 0 = 1 ∧ aTilde 1 = 5 ∧ aTilde 2 = -13 ∧ aTilde 3 = -288 := by sorry
 
-end ZombiePendant
+theorem aTilde_recurrence (n : Nat) :
+    aTilde (n + 4) - 4 * aTilde (n + 3) + 46 * aTilde (n + 2) + 11 * aTilde (n + 1) + aTilde n = 0 := by sorry
 
-namespace ZombiePendant
+def mulDenCoeff (seq : Nat → Int) : Nat → Int
+  | 0 => seq 0
+  | 1 => seq 1 - 4 * seq 0
+  | 2 => seq 2 - 4 * seq 1 + 46 * seq 0
+  | 3 => seq 3 - 4 * seq 2 + 46 * seq 1 + 11 * seq 0
+  | n + 4 => seq (n + 4) - 4 * seq (n + 3) + 46 * seq (n + 2) + 11 * seq (n + 1) + seq n
 
-namespace FinGraph
+def numCoeffTilde : Nat → Int
+  | 0 => 1
+  | 1 => 1
+  | 2 => 13
+  | 3 => 5
+  | _ + 4 => 0
 
-variable {n : Nat}
+def numCoeffSym : Nat → Int
+  | 0 => 0
+  | 1 => 5
+  | 2 => -33
+  | 3 => -6
+  | 4 => -1
+  | _ + 5 => 0
 
-theorem zombiesWin_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) (k : Nat)
-    (hW : G.ZombiesWin k) : (G.addPendant v).ZombiesWin k := by sorry
+theorem conjecture_14_generating_functions (n : Nat) :
+    mulDenCoeff aTilde n = numCoeffTilde n ∧ mulDenCoeff aSym n = numCoeffSym n := by sorry
 
-theorem zombiesWin_one_iff_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) :
-    (G.addPendant v).ZombiesWin 1 ↔ G.ZombiesWin 1 := by sorry
+theorem conjecture_14_truncated_counterexample :
+    aTrunc 2 = 6 ∧ aTrunc 2 ≠ -fib 7 := by sorry
 
-end FinGraph
+def bSeq (n : Nat) : Int :=
+  sumInt 0 (n + 1) (fun j => dTrunc n (4 * j) - dTrunc n (4 * j + 2))
 
-namespace Counterexample
+theorem conjecture_15 (n : Nat) : bSeq n = (2 : Int) ^ n := by sorry
 
-open FinGraph
-
-theorem bartier_et_al_question_4_1_disproved :
-    ∃ (n : Nat) (G : FinGraph n) (v : Fin n),
-      G.Connected ∧
-      (¬ G.ZombiesWin 2 ∧ G.ZombiesWin 3) ∧
-      (¬ (G.addPendant v).ZombiesWin 1 ∧ (G.addPendant v).ZombiesWin 2) := by sorry
-
-end Counterexample
-
-end ZombiePendant
+end BrietzkeCatalan

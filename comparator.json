@@ -2,13 +2,33 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "BrietzkeCatalan.aSym_zero",
+    "BrietzkeCatalan.aSym_eq_aTilde_of_pos",
+    "BrietzkeCatalan.conjecture_14_fibonacci",
+    "BrietzkeCatalan.aTilde_init",
+    "BrietzkeCatalan.aTilde_recurrence",
+    "BrietzkeCatalan.conjecture_14_generating_functions",
+    "BrietzkeCatalan.conjecture_14_truncated_counterexample",
+    "BrietzkeCatalan.conjecture_15"
   ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "BrietzkeCatalan.nchoose",
+    "BrietzkeCatalan.binom",
+    "BrietzkeCatalan.dTilde",
+    "BrietzkeCatalan.dTrunc",
+    "BrietzkeCatalan.fib",
+    "BrietzkeCatalan.sumInt",
+    "BrietzkeCatalan.aTilde",
+    "BrietzkeCatalan.aSym",
+    "BrietzkeCatalan.aTrunc",
+    "BrietzkeCatalan.mulDenCoeff",
+    "BrietzkeCatalan.numCoeffTilde",
+    "BrietzkeCatalan.numCoeffSym",
+    "BrietzkeCatalan.bSeq"
   ]
 }

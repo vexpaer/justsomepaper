@@ -3829,6 +3829,94 @@ theorem saturatedOperatorCoherence (a : Fin 3 → ℝ) (b : n → ℝ)
     (hZ i j hij).2.2.1 (hZ i j hij).1
 
 
+
+set_option maxHeartbeats 3000000 in
+/-- A Hermitian projection has an orthonormal matrix basis of its range,
+with dimension exactly equal to its rank. -/
+theorem projectionRangeBasis (E : Matrix n n ℂ) (hE : E.IsHermitian) (hi : E*E=E) :
+    ∃ U : Matrix n (Fin E.rank) ℂ, Uᴴ*U=1 ∧ U*Uᴴ=E := by
+  obtain ⟨U,V,a,hU,hV,ha,hsvd⟩ := matrixSchmidtExistence E
+  let D := Matrix.diagonal (fun k => (a k:ℂ))
+  change E=U*D*Vᴴ at hsvd
+  have hev : E*V=U*D := by
+    calc
+      E*V=(U*D*Vᴴ)*V := congrArg (fun M : Matrix n n ℂ => M*V) hsvd
+      _=U*D := by rw [Matrix.mul_assoc (U*D),hV,Matrix.mul_one]
+  have hEUd : (E*U)*D=U*D := by
+    calc
+      _=E*(U*D) := by rw [Matrix.mul_assoc]
+      _=E*(E*V) := by rw [← hev]
+      _=E*V := by rw [← Matrix.mul_assoc,hi]
+      _=_ := hev
+  have hEU : E*U=U := by
+    ext i j
+    have hh := congrArg (fun M : Matrix n (Fin E.rank) ℂ => M i j) hEUd
+    dsimp [D] at hh
+    simp only [Matrix.mul_diagonal] at hh
+    have hn : (a j:ℂ)≠0 := by exact_mod_cast (ha j).ne'
+    exact mul_right_cancel₀ hn hh
+  have hEUU : E*(U*Uᴴ)=U*Uᴴ := by rw [← Matrix.mul_assoc,hEU]
+  have hUUE := congrArg Matrix.conjTranspose hEUU
+  rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose,hE.eq,
+    Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose] at hUUE
+  have hUUE' : (U*Uᴴ)*E=E := by
+    calc
+      _=(U*Uᴴ)*(U*D*Vᴴ) := congrArg (fun M : Matrix n n ℂ => (U*Uᴴ)*M) hsvd
+      _=U*D*Vᴴ := by
+        simp only [Matrix.mul_assoc]
+        rw [← Matrix.mul_assoc Uᴴ U (D*Vᴴ),hU,Matrix.one_mul]
+      _=E := hsvd.symm
+  exact ⟨U,hU,hUUE.symm.trans hUUE'⟩
+
+/-- A rectangular matrix that is both an isometry and a coisometry
+has equal source and target dimensions. -/
+theorem rectangularUnitaryCard {r : Type*} [Fintype r] [DecidableEq r]
+    (W : Matrix n r ℂ) (h1 : Wᴴ*W=1) (h2 : W*Wᴴ=1) :
+    Fintype.card n=Fintype.card r := by
+  have h3 := Matrix.rank_mul_le_left W Wᴴ
+  have h4 := Matrix.rank_mul_le_right Wᴴ W
+  rw [h2,Matrix.rank_one] at h3
+  rw [h1,Matrix.rank_one] at h4
+  exact le_antisymm (h3.trans (Matrix.rank_le_card_width W))
+    (h4.trans (Matrix.rank_le_card_height W))
+
+set_option maxHeartbeats 4000000 in
+/-- Assemble the three orthogonal range bases into a rectangular unitary. -/
+theorem assembleProjectionBases {r : Type*} [Fintype r] [DecidableEq r]
+    (E : Fin 3 → Matrix n n ℂ) (W : Fin 3 → Matrix n r ℂ)
+    (hE : ∀ i, (E i).IsHermitian) (ho : ∀ i j, i≠j → E i*E j=0)
+    (hs : ∑ i, E i=1)
+    (hW1 : ∀ i, (W i)ᴴ*W i=1) (hW2 : ∀ i, W i*(W i)ᴴ=E i) :
+    let V : Matrix n (Fin 3 × r) ℂ := fun x p => W p.1 x p.2
+    Vᴴ*V=1 ∧ V*Vᴴ=1 := by
+  let V : Matrix n (Fin 3 × r) ℂ := fun x p => W p.1 x p.2
+  have hEW (i : Fin 3) : E i*W i=W i := by rw [← hW2,Matrix.mul_assoc,hW1,Matrix.mul_one]
+  have hWE (i : Fin 3) : (W i)ᴴ*E i=(W i)ᴴ := by
+    have h := congrArg Matrix.conjTranspose (hEW i)
+    simpa only [Matrix.conjTranspose_mul,(hE i).eq] using h
+  have hcross (i j : Fin 3) (hij : i≠j) : (W i)ᴴ*W j=0 := by
+    calc
+      _=((W i)ᴴ*E i)*(E j*W j) := by rw [hWE,hEW]
+      _=(W i)ᴴ*(E i*E j)*W j := by simp only [Matrix.mul_assoc]
+      _=0 := by rw [ho i j hij,Matrix.mul_zero,Matrix.zero_mul]
+  constructor
+  · ext ⟨i,k⟩ ⟨j,l⟩
+    change ((W i)ᴴ*W j) k l=(1:Matrix (Fin 3 × r) (Fin 3 × r) ℂ) (i,k) (j,l)
+    by_cases hij : i=j
+    · subst j
+      rw [hW1]
+      simp [Matrix.one_apply]
+    · rw [hcross i j hij]
+      simp [Matrix.one_apply,hij]
+  · ext k l
+    change (∑ z : Fin 3 × r, W z.1 k z.2 * star (W z.1 l z.2))=(1:Matrix n n ℂ) k l
+    rw [Fintype.sum_prod_type]
+    have he (i : Fin 3) : (∑ j, W i k j*star (W i l j))=E i k l := by
+      exact congrArg (fun M : Matrix n n ℂ => M k l) (hW2 i)
+    simp_rw [he]
+    simpa only [Matrix.sum_apply] using congrArg (fun M : Matrix n n ℂ => M k l) hs
+
+
 end ProjectionAlgebra
 
 

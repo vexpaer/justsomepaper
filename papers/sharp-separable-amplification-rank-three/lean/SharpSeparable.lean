@@ -4278,10 +4278,12 @@ theorem overlapAtMostIffUnit (J : Matrix (m × n) (m × n) ℂ)
       rw [overlapDeficitExpectation]
       by_cases hx : vectorNormSq x=0
       · rw [vectorNormSqZero x hx]
-        simp [productExpectation,productVector,vectorNormSq]
+        have hz : productVector (0 : m → ℂ) y=0 := by ext p; simp [productVector]
+        simp [productExpectation,vectorNormSq,hz]
       by_cases hy : vectorNormSq y=0
       · rw [vectorNormSqZero y hy]
-        simp [productExpectation,productVector,vectorNormSq]
+        have hz : productVector x (0 : n → ℂ)=0 := by ext p; simp [productVector]
+        simp [productExpectation,vectorNormSq,hz]
       have hx' : 0<vectorNormSq x := lt_of_le_of_ne (vectorNormSqNonneg x) (Ne.symm hx)
       have hy' : 0<vectorNormSq y := lt_of_le_of_ne (vectorNormSqNonneg y) (Ne.symm hy)
       let s := (Real.sqrt (vectorNormSq x))⁻¹
@@ -4306,7 +4308,8 @@ theorem overlapAtMostIffUnit (J : Matrix (m × n) (m × n) ℂ)
           _=_ := by rw [hc,one_mul]]
     · have hh' := congrArg Complex.im hreal
       simp only [Complex.star_def,Complex.conj_im] at hh'
-      linarith
+      change (star (productVector x y) ⬝ᵥ ((h • (1:Matrix (m × n) (m × n) ℂ)-J) *ᵥ productVector x y)).im=0
+      linarith only [hh']
 
 theorem unitVectorCompact : IsCompact {x : m → ℂ | vectorNormSq x=1} := by
   have hcont : Continuous (vectorNormSq : (m → ℂ) → ℝ) := by

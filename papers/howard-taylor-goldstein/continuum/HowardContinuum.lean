@@ -1781,6 +1781,131 @@ theorem local_patch_estimate (P : Profile) (delta k Q : ℝ) (c : ℂ) (W : ℝ 
 #print axioms local_patch_estimate
 #print axioms activeSet_compact
 
+
+/-! ## End-to-end Howard theorem -/
+
+theorem potential_scaled_bound (P : Profile) (c : ℂ) (k delta M : ℝ) (z : ℝ)
+    (hc : 0 < c.im) (hk : 0 < k) (hd : 0 < delta) (hM : 0 ≤ M)
+    (hbad : delta ≤ k*c.im) (hT : physicalT P z ≤ M) :
+    howardPotential P c z ≤ (M/delta^2)*k^2 := by
+  have h := potential_le (physicalX P c z) c.im (physicalT P z) M hc hM hT
+  apply h.trans
+  have ha := sq_pos_of_pos hc
+  have hd2 := sq_pos_of_pos hd
+  have hsq : delta^2 ≤ (k*c.im)^2 := by
+    have hh := mul_le_mul hbad hbad hd.le (mul_nonneg hk.le hc.le)
+    simpa [pow_two] using hh
+  apply (div_le_iff₀ ha).2
+  have hh := mul_le_mul_of_nonneg_left hsq hM
+  have hmul := mul_le_mul_of_nonneg_left hsq (div_nonneg hM hd2.le)
+  have he : M/delta^2*delta^2 = M := by field_simp [ne_of_gt hd]
+  rw [he] at hmul
+  calc
+    M ≤ (M/delta^2)*(k*c.im)^2 := hmul
+    _ = (M/delta^2)*k^2*c.im^2 := by ring
+  
+set_option maxHeartbeats 6000000 in
+/-- Howard's conjecture for the classical finite-interval Taylor–Goldstein model.
+The proof uses no conditional spectral or compactness hypotheses. -/
+theorem howard_end_to_end (P : Profile) : HowardStatement P := by
+  classical
+  intro delta hd
+  have hTcont : ContinuousOn (physicalT P) (Icc 0 P.D) :=
+    (((profile_deriv_continuous P).1.pow 2).div_const 4).sub P.N2_cont
+  obtain ⟨M,hM,hMb⟩ := continuous_abs_bound P.D _ hTcont
+  obtain ⟨L,hL,hLb⟩ := continuous_abs_bound P.D _ P.U_smooth.continuousOn
+  have hTb : ∀ z ∈ Icc 0 P.D, physicalT P z ≤ M :=
+    fun z hz => (le_abs_self _).trans (hMb z hz)
+  let Q := 2*L+2*M
+  let C := M/delta^2
+  have hQ : 0 ≤ Q := by dsimp [Q]; linarith
+  have hC : 0 ≤ C := div_nonneg (by linarith) (sq_nonneg _)
+  let S := activeSet P delta
+  let b : (x : S) → LocalPatch P delta x :=
+    fun x => Classical.choice (local_patch_exists P delta hd x.property)
+  let O : S → Set ℝ := fun x => Metric.ball (x:ℝ) (b x).bump.rIn
+  have hO : ∀ x : S, IsOpen (O x) := fun _ => Metric.isOpen_ball
+  have hcover : S ⊆ ⋃ x : S, O x := by
+    intro x hx
+    apply mem_iUnion.mpr
+    refine ⟨⟨x,hx⟩,?_⟩
+    change dist x x < (b ⟨x,hx⟩).bump.rIn
+    rw [dist_self]
+    exact (b ⟨x,hx⟩).bump.rIn_pos
+  obtain ⟨s,hs⟩ := (activeSet_compact P delta).elim_finite_subcover O hO hcover
+  let chi : S → ℝ → ℝ := fun x z => (b x).bump z
+  let B : S → ℝ := fun x => (b x).constant Q
+  let T : S → ℝ := fun x => (b x).threshold
+  have hT0 : ∀ x : S, 0 ≤ T x := by
+    intro x
+    unfold T LocalPatch.threshold
+    have hh := sector_cos_positive (b x).p (b x).p_nonneg (b x).p_lt
+    exact div_nonneg (by linarith [(b x).B_pos]) (mul_nonneg hh.le hd.le)
+  have hB0 : ∀ x : S, 0 ≤ B x := by
+    intro x
+    unfold B LocalPatch.constant
+    positivity
+  have hsumT : 0 ≤ ∑ x ∈ s, T x := Finset.sum_nonneg (fun x _ => hT0 x)
+  have hsumB : 0 ≤ ∑ x ∈ s, B x := Finset.sum_nonneg (fun x _ => hB0 x)
+  let K := 1+(∑ x ∈ s, T x)+2*C*(∑ x ∈ s, B x)
+  have hK1 : 1 ≤ K := by dsimp [K]; nlinarith [mul_nonneg hC hsumB]
+  have hKbig : 2*C*(∑ x ∈ s, B x) < K := by dsimp [K]; linarith
+  refine ⟨K,?_⟩
+  intro k hk c W hm
+  by_contra! hbad
+  have hk1 := hK1.trans hk
+  have hgap := uniform_phase_gap P k M L c W hm hk1 hM (by linarith) hTb hLb
+  have hkpos := hm.1
+  have hc := hm.2.1
+  obtain ⟨hmC,_,hVC,hpos,hepos,hid⟩ := physical_mass_identity P k c W hm
+  have hchi : ∀ x ∈ s, ContinuousOn (chi x) (Icc 0 P.D) :=
+    fun x _ => (b x).bump.continuous.continuousOn
+  have hV : ∀ z ∈ Ioo 0 P.D, howardPotential P c z ≤
+      k^2/2+C*k^2*(∑ x ∈ s, (chi x z)^2) := by
+    intro z hz
+    have hz' := Ioo_subset_Icc_self hz
+    by_cases hactive : z ∈ S
+    · have hzO := hs hactive
+      obtain ⟨x,hx⟩ := mem_iUnion.mp hzO
+      obtain ⟨hxs,hzx⟩ := mem_iUnion.mp hx
+      have hone : chi x z = 1 :=
+        (b x).bump.one_of_mem_closedBall (Metric.ball_subset_closedBall hzx)
+      have hsum : 1 ≤ ∑ y ∈ s, (chi y z)^2 := by
+        have h := Finset.single_le_sum (f := fun y => (chi y z)^2)
+          (fun y _ => sq_nonneg (chi y z)) hxs
+        simpa [hone] using h
+      have h := potential_scaled_bound P c k delta M z hc hkpos hd (by linarith) hbad (hTb z hz')
+      have hh := mul_le_mul_of_nonneg_left hsum (mul_nonneg hC (sq_nonneg k))
+      change howardPotential P c z ≤ k^2/2+C*k^2*(∑ x ∈ s, (chi x z)^2)
+      nlinarith [sq_nonneg k]
+    · have ht : physicalT P z ≤ delta^2/2 := by
+        by_contra! hn
+        exact hactive ⟨hz',hn.le⟩
+      have h := potential_scaled_bound P c k delta (delta^2/2) z hc hkpos hd (by positivity) hbad ht
+      have h' : delta^2/2/delta^2*k^2 = k^2/2 := by
+        field_simp [ne_of_gt hd] <;> ring
+      rw [h'] at h
+      have hsum : 0 ≤ ∑ x ∈ s, (chi x z)^2 := Finset.sum_nonneg (fun x _ => sq_nonneg _)
+      nlinarith [mul_nonneg (mul_nonneg hC (sq_nonneg k)) hsum]
+  have hlocal : ∀ x ∈ s, k*(∫ z in (0:ℝ)..P.D, (chi x z)^2*howardMass P c W z) ≤
+      B x*(∫ z in (0:ℝ)..P.D, howardMass P c W z) := by
+    intro x hx
+    have h := Finset.single_le_sum (f := T) (fun y _ => hT0 y) hx
+    have hth : (b x).threshold ≤ k := by
+      change T x ≤ k
+      have h' : (∑ y ∈ s, T y) ≤ K := by dsimp [K]; nlinarith [mul_nonneg hC hsumB]
+      exact h.trans (h'.trans hk)
+    exact local_patch_estimate P delta k Q c W hd hQ hm hbad hgap (b x) hth
+  have hbound := finite_cutoff_assembly s P.D k C
+    (∫ z in (0:ℝ)..P.D, howardGrad P c W z)
+    (howardMass P c W) (howardPotential P c) chi B P.D_pos hkpos hC hepos
+    hmC (hVC.mul hmC)
+    (fun z hz => mul_nonneg (P.rho_pos z (Ioo_subset_Icc_self hz)).le (sq_nonneg _))
+    hpos hchi hV hid hlocal
+  exact (not_lt_of_ge hbound) (hKbig.trans_le hk)
+
+#print axioms howard_end_to_end
+
 #print axioms local_residual_norm_bound
 
 #print axioms physical_power_flux_interior

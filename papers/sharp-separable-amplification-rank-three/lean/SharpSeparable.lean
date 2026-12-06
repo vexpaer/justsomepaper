@@ -1294,9 +1294,9 @@ theorem jointDiagonalFilter (a : m → ℝ) (b : n → ℝ)
   simp only [filtered,Matrix.mul_diagonal,Matrix.diagonal_mul,Complex.ofReal_mul]
   ring
 
+set_option maxHeartbeats 3000000 in
 /-- Tensor contraction bound for Schmidt weights, rank three in the first
 local factor, with actual normalized product-overlap constraints on J and K. -/
-set_option maxHeartbeats 1000000 in
 theorem tensorSchmidtRankThree (a : Fin 3 → ℝ) (b : n → ℝ)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
     (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
@@ -1316,7 +1316,7 @@ theorem tensorSchmidtRankThree (a : Fin 3 → ℝ) (b : n → ℝ)
   exact diagonalTensorTransfer (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
     J K (4/3) hJ hK (by norm_num) h1 h2
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 3000000 in
 theorem tensorSchmidtRankTwo (a : Fin 2 → ℝ) (b : n → ℝ)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
     (han : a 0^2+a 1^2=1) (hbn : ∑ j, b j^2=1)
@@ -1333,8 +1333,8 @@ theorem tensorSchmidtRankTwo (a : Fin 2 → ℝ) (b : n → ℝ)
   have h2 := originalFilteredRankTwo (secondDiagonal b) K a ha han hn hK hKD
   rw [jointDiagonalFilter a b Jᵀ] at h1
   rw [jointDiagonalFilter a b K] at h2
-  exact diagonalTensorTransfer (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
-    J K 1 hJ hK (by norm_num) h1 h2
+  exact diagonalTensorTransfer (n := Fin 2 × n) (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
+    J K 1 hJ hK zero_le_one h1 h2
 
 
 /-- Exchange operator on two identical finite-dimensional factors. -/
@@ -1444,7 +1444,7 @@ theorem originalFilteredRankOne (C : Matrix n n ℂ)
   rw [← pow_two,hn,one_mul]
   exact h
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 3000000 in
 theorem tensorSchmidtRankOne (a : Fin 1 → ℝ) (b : n → ℝ)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
     (han : a 0^2=1) (hbn : ∑ j, b j^2=1)
@@ -1461,8 +1461,8 @@ theorem tensorSchmidtRankOne (a : Fin 1 → ℝ) (b : n → ℝ)
   have h2 := originalFilteredRankOne (secondDiagonal b) K a ha han hn hK hKD
   rw [jointDiagonalFilter a b Jᵀ] at h1
   rw [jointDiagonalFilter a b K] at h2
-  exact diagonalTensorTransfer (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
-    J K 1 hJ hK (by norm_num) h1 h2
+  exact diagonalTensorTransfer (n := Fin 1 × n) (fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2))
+    J K 1 hJ hK zero_le_one h1 h2
 
 theorem pairedRankThreeExpectation (a : Fin 3 → ℝ) (b : n → ℝ)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)

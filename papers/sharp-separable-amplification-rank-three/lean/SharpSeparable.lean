@@ -3917,6 +3917,112 @@ theorem assembleProjectionBases {r : Type*} [Fintype r] [DecidableEq r]
     simpa only [Matrix.sum_apply] using congrArg (fun M : Matrix n n ℂ => M k l) hs
 
 
+
+set_option maxHeartbeats 4000000 in
+/-- Coherent partial isometries identify all three projection ranges
+with one common orthonormal basis. -/
+theorem coherentProjectionBases (E : Fin 3 → Matrix n n ℂ)
+    (Z : Fin 3 → Fin 3 → Matrix n n ℂ)
+    (hE : ∀ i, (E i).IsHermitian) (hi : ∀ i, E i*E i=E i)
+    (hZ : ∀ i j, i≠j → E j*Z i j=Z i j ∧ Z i j*E i=Z i j ∧
+      (Z i j)ᴴ*Z i j=E i ∧ Z i j*(Z i j)ᴴ=E j)
+    (had : ∀ i j, (Z i j)ᴴ=Z j i)
+    (hcoh : ∀ i j k, i≠j → i≠k → j≠k → Z i k= -Z j k*Z i j) :
+    ∃ W : Fin 3 → Matrix n (Fin (E 0).rank) ℂ,
+      (∀ i, (W i)ᴴ*W i=1) ∧ (∀ i, W i*(W i)ᴴ=E i) ∧
+      (∀ i j, i≠j → Z i j= -(W j*(W i)ᴴ)) := by
+  obtain ⟨U,hU,hUU⟩ := projectionRangeBasis (E 0) (hE 0) (hi 0)
+  let W : Fin 3 → Matrix n (Fin (E 0).rank) ℂ :=
+    fun i => if i=0 then U else -(Z 0 i*U)
+  have h0 : W 0=U := by simp [W]
+  have hnon (i : Fin 3) (h : i≠0) : W i= -(Z 0 i*U) := by simp [W,h]
+  have hE0U : E 0*U=U := by rw [← hUU,Matrix.mul_assoc,hU,Matrix.mul_one]
+  have hW1 (i : Fin 3) : (W i)ᴴ*W i=1 := by
+    by_cases h : i=0
+    · subst i; rw [h0]; exact hU
+    · rw [hnon i h,Matrix.conjTranspose_neg,Matrix.neg_mul,Matrix.mul_neg,neg_neg,
+        Matrix.conjTranspose_mul]
+      simp only [Matrix.mul_assoc]
+      rw [← Matrix.mul_assoc (Z 0 i)ᴴ (Z 0 i) U,(hZ 0 i (Ne.symm h)).2.2.1,hE0U,hU]
+  have hW2 (i : Fin 3) : W i*(W i)ᴴ=E i := by
+    by_cases h : i=0
+    · subst i; rw [h0]; exact hUU
+    · rw [hnon i h,Matrix.conjTranspose_neg,Matrix.neg_mul,Matrix.mul_neg,neg_neg,
+        Matrix.conjTranspose_mul]
+      calc
+        _=Z 0 i*(U*Uᴴ)*(Z 0 i)ᴴ := by simp only [Matrix.mul_assoc]
+        _=Z 0 i*(Z 0 i)ᴴ := by rw [hUU,(hZ 0 i (Ne.symm h)).2.1]
+        _=_ := (hZ 0 i (Ne.symm h)).2.2.2
+  have hbase (j : Fin 3) (hj : j≠0) : Z 0 j= -(W j*(W 0)ᴴ) := by
+    rw [h0,hnon j hj,Matrix.neg_mul,neg_neg,Matrix.mul_assoc,hUU,(hZ 0 j (Ne.symm hj)).2.1]
+  refine ⟨W,hW1,hW2,?_⟩
+  intro i j hij
+  by_cases hi0 : i=0
+  · subst i; exact hbase j (Ne.symm hij)
+  by_cases hj0 : j=0
+  · subst j
+    have h := congrArg Matrix.conjTranspose (hbase i hi0)
+    rw [had,Matrix.conjTranspose_neg,Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose] at h
+    exact h
+  have h := hcoh 0 i j (Ne.symm hi0) (Ne.symm hj0) hij
+  have hh' : Z 0 j*(Z 0 i)ᴴ= -(Z i j) := by
+    calc
+      _=(-Z i j*Z 0 i)*(Z 0 i)ᴴ := congrArg (fun M : Matrix n n ℂ => M*(Z 0 i)ᴴ) h
+      _= -Z i j*E i := by rw [Matrix.mul_assoc,(hZ 0 i (Ne.symm hi0)).2.2.2]
+      _= -(Z i j) := by rw [Matrix.neg_mul,(hZ i j hij).2.1]
+  rw [hnon i hi0,hnon j hj0,Matrix.conjTranspose_neg,Matrix.conjTranspose_mul,
+    Matrix.neg_mul,Matrix.mul_neg,neg_neg]
+  symm
+  calc
+    _= -(Z 0 j*(U*Uᴴ)*(Z 0 i)ᴴ) := by simp only [Matrix.mul_assoc]
+    _= -(Z 0 j*(Z 0 i)ᴴ) := by rw [hUU,(hZ 0 j (Ne.symm hj0)).2.1]
+    _=Z i j := by rw [hh',neg_neg]
+
+set_option maxHeartbeats 4000000 in
+/-- The exact rank-three Werner–Holevo rigidity in orthonormal block form.
+The common spectator dimension and all orthonormal bases are constructed. -/
+theorem saturatedOperatorWernerHolevoBlocks (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0<b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J))
+    (he : tracePair (firstFiltered a (secondFiltered (secondDiagonal b) J))
+      (firstFiltered a (secondFiltered (secondDiagonal b) J))=4/3) :
+    (∀ i, a i=1/Real.sqrt 3) ∧ ∃ (k : ℕ) (W : Fin 3 → Matrix n (Fin k) ℂ),
+      Fintype.card n=3*k ∧
+      (∀ i, (W i)ᴴ*W i=1) ∧
+      (let V : Matrix n (Fin 3 × Fin k) ℂ := fun x p => W p.1 x p.2
+       Vᴴ*V=1 ∧ V*Vᴴ=1) ∧
+      (∀ i, operatorBlock J i i=1-W i*(W i)ᴴ) ∧
+      (∀ i j, i≠j → operatorBlock J i j= -(W j*(W i)ᴴ)) := by
+  let E := fun i : Fin 3 => 1-operatorBlock J i i
+  obtain ⟨hflat1,hflat2,hE,hs,hi,ho,hcom⟩ := saturatedOperatorProjections a b ha hb han hbn J hJ hD he
+  have hZ := saturatedOperatorPartialIsometries a b ha hb han hbn J hJ hD he
+  have hcoh := saturatedOperatorCoherence a b ha hb han hbn J hJ hD he
+  obtain ⟨W,hW1,hW2,hW3⟩ := coherentProjectionBases E (operatorBlock J) hE hi
+    (fun i j hij => ⟨(hZ i j hij).1,(hZ i j hij).2.1,(hZ i j hij).2.2.1,(hZ i j hij).2.2.2.1⟩)
+    (operatorBlock_adjoint J hJ.isHermitian) hcoh
+  have hV := assembleProjectionBases E W hE ho hs hW1 hW2
+  have hcard := rectangularUnitaryCard _ hV.1 hV.2
+  have hcard' : Fintype.card n=3*(E 0).rank := by simpa only [Fintype.card_prod,Fintype.card_fin] using hcard
+  have ha2 : (a 0)^2=1/3 := by rw [← hflat2,← hflat1] at han; nlinarith only [han]
+  have hroot : 0<Real.sqrt 3 := by positivity
+  have hroot2 : (Real.sqrt 3)^2=3 := Real.sq_sqrt (by norm_num)
+  have hsquare : (a 0)^2=(1/Real.sqrt 3)^2 := by rw [ha2,div_pow,hroot2]; norm_num
+  have ha0 : a 0=1/Real.sqrt 3 :=
+    le_antisymm (nonnegLeOfSqLe _ _ (by positivity) hsquare.le)
+      (nonnegLeOfSqLe _ _ (ha 0) hsquare.ge)
+  refine ⟨?_,(E 0).rank,W,hcard',hW1,hV,?_,hW3⟩
+  · intro i
+    fin_cases i
+    · exact ha0
+    · exact hflat1.symm.trans ha0
+    · exact hflat2.symm.trans (hflat1.symm.trans ha0)
+  · intro i
+    rw [hW2]
+    simp [E]
+
+
 end ProjectionAlgebra
 
 

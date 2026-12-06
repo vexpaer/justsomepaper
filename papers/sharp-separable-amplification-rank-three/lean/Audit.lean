@@ -227,3 +227,6 @@ import SharpSeparable
 #print axioms SharpSeparable.projectionRangeBasis
 #print axioms SharpSeparable.rectangularUnitaryCard
 #print axioms SharpSeparable.assembleProjectionBases
+
+#print axioms SharpSeparable.coherentProjectionBases
+#print axioms SharpSeparable.saturatedOperatorWernerHolevoBlocks

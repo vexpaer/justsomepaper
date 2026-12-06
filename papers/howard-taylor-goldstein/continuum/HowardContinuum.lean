@@ -122,6 +122,83 @@ theorem continuous_localization {μ : Measure ℝ} (S : Set ℝ)
     integral_const_mul, integral_const_mul, integral_indicator hS] at hle
   linarith
 
+/-!
+## Continuous imaginary-flux identity
+
+Write G = u + i v and F = rho (U-c) G' = P + i Q.
+With x = U-Re(c), a = Im(c), the transformed equation F' = (A+iB)G
+has B = -k² rho a + rho a T/(x²+a²), T = U'²/4 - N².
+The following theorem integrates the imaginary part of (F conj G)'.
+The hypotheses are genuine real derivatives, not a discrete sum identity.
+-/
+
+def energyDensity (rho T x u v du dv : ℝ → ℝ) (a k z : ℝ) : ℝ :=
+  rho z * (du z ^ 2 + dv z ^ 2 + k^2*(u z ^ 2 + v z ^ 2))
+
+def potentialDensity (rho T x u v : ℝ → ℝ) (a z : ℝ) : ℝ :=
+  rho z * (T z / (x z ^ 2 + a^2)) * (u z ^ 2 + v z ^ 2)
+
+theorem flux_derivative_algebra
+    (rho T x a k A u v du dv P Q dP dQ : ℝ)
+    (hP : P = rho*(x*du+a*dv))
+    (hQ : Q = rho*(x*dv-a*du))
+    (hdP : dP = A*u-(-k^2*rho*a+rho*a*(T/(x^2+a^2)))*v)
+    (hdQ : dQ = A*v+(-k^2*rho*a+rho*a*(T/(x^2+a^2)))*u) :
+    dQ*u+Q*du-(dP*v+P*dv) =
+      a*(rho*(T/(x^2+a^2))*(u^2+v^2) -
+        rho*(du^2+dv^2+k^2*(u^2+v^2))) := by
+  rw [hP,hQ,hdP,hdQ]
+  ring
+
+/-- Continuous energy equality obtained from the transformed first-order system.
+All differentiability is on the interior; endpoint continuity suffices for FTC.
+The bridge from the original classical mode via the square-root transform remains
+a separate obligation. -/
+theorem integrated_howard_identity
+    (D a k : ℝ) (rho T x A u v du dv P Q dP dQ : ℝ → ℝ)
+    (hD : 0 < D) (ha : 0 < a)
+    (hu0 : u 0 = 0) (hv0 : v 0 = 0)
+    (huD : u D = 0) (hvD : v D = 0)
+    (hflux : ContinuousOn (fun z => Q z*u z-P z*v z) (Icc 0 D))
+    (hu : ∀ z ∈ Ioo 0 D, HasDerivAt u (du z) z)
+    (hv : ∀ z ∈ Ioo 0 D, HasDerivAt v (dv z) z)
+    (hP : ∀ z ∈ Ioo 0 D, HasDerivAt P (dP z) z)
+    (hQ : ∀ z ∈ Ioo 0 D, HasDerivAt Q (dQ z) z)
+    (hp : ∀ z ∈ Ioo 0 D, P z = rho z*(x z*du z+a*dv z))
+    (hq : ∀ z ∈ Ioo 0 D, Q z = rho z*(x z*dv z-a*du z))
+    (hdp : ∀ z ∈ Ioo 0 D, dP z = A z*u z-
+      (-k^2*rho z*a+rho z*a*(T z/(x z^2+a^2)))*v z)
+    (hdq : ∀ z ∈ Ioo 0 D, dQ z = A z*v z+
+      (-k^2*rho z*a+rho z*a*(T z/(x z^2+a^2)))*u z)
+    (he : IntervalIntegrable (energyDensity rho T x u v du dv a k) volume 0 D)
+    (hpint : IntervalIntegrable (potentialDensity rho T x u v a) volume 0 D) :
+    (∫ z in (0:ℝ)..D, energyDensity rho T x u v du dv a k z) =
+      ∫ z in (0:ℝ)..D, potentialDensity rho T x u v a z := by
+  let E := energyDensity rho T x u v du dv a k
+  let B := potentialDensity rho T x u v a
+  have hder : ∀ z ∈ Ioo 0 D,
+      HasDerivAt (fun y => Q y*u y-P y*v y) (a*(B z-E z)) z := by
+    intro z hz
+    have hd := ((hQ z hz).mul (hu z hz)).sub ((hP z hz).mul (hv z hz))
+    have halg := flux_derivative_algebra (rho z) (T z) (x z) a k (A z)
+      (u z) (v z) (du z) (dv z) (P z) (Q z) (dP z) (dQ z)
+      (hp z hz) (hq z hz) (hdp z hz) (hdq z hz)
+    change HasDerivAt (fun y => Q y*u y-P y*v y)
+      (a*(rho z*(T z/(x z^2+a^2))*(u z^2+v z^2)-
+        rho z*(du z^2+dv z^2+k^2*(u z^2+v z^2)))) z
+    rw [← halg]
+    exact hd
+  have hi : IntervalIntegrable (fun z => a*(B z-E z)) volume 0 D :=
+    (hpint.sub he).const_mul a
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hD.le hflux hder hi
+  simp only [hu0,hv0,huD,hvD,mul_zero,sub_zero] at h
+  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_sub hpint he] at h
+  have hz := (mul_eq_zero.mp h).resolve_left (ne_of_gt ha)
+  exact (sub_eq_zero.mp hz).symm
+
+#print axioms flux_derivative_algebra
+#print axioms integrated_howard_identity
+
 #print axioms gap_ne_zero
 #print axioms howard_transform_jet
 #print axioms potential_le

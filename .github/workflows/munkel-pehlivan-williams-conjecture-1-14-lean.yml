@@ -25,7 +25,7 @@ jobs:
       - name: Extract, build and verify
         run: |
           mkdir -p /tmp/munkel
-          unzip -q 'papers/munkel-pehlivan-williams-conjecture-1-14/munkel_ternary_conjecture114_lean4.zip' -d /tmp/munkel
+          unzip -oq 'papers/munkel-pehlivan-williams-conjecture-1-14/munkel_ternary_conjecture114_lean4.zip' -d /tmp/munkel
           cd /tmp/munkel/munkel_ternary_conjecture114
           lake clean
           lake build
@@ -34,7 +34,7 @@ jobs:
       - name: Prepare release assets
         run: |
           mkdir -p build
-          unzip -q 'papers/munkel-pehlivan-williams-conjecture-1-14/munkel_ternary_conjecture114_lean4.zip' -d /tmp/munkel
+          unzip -oq 'papers/munkel-pehlivan-williams-conjecture-1-14/munkel_ternary_conjecture114_lean4.zip' -d /tmp/munkel
           cp /tmp/munkel/munkel_ternary_conjecture114/manuscript.pdf /tmp/munkel/munkel_ternary_conjecture114/manuscript.tex /tmp/munkel/munkel_ternary_conjecture114/verify.py build/
           cp 'papers/munkel-pehlivan-williams-conjecture-1-14/munkel_ternary_conjecture114_lean4.zip' 'papers/munkel-pehlivan-williams-conjecture-1-14/RELEASE_NOTES.md' build/
       - uses: actions/upload-artifact@v4

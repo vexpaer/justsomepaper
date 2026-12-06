@@ -2938,6 +2938,100 @@ theorem groupedMinimumRankBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
 
 end SwapParties
 
+section Saturation
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Saturation of trace Cauchy–Schwarz under a common positive norm bound
+forces the two actual Hermitian matrices to coincide. -/
+theorem saturatedTraceTransfer (A B : Matrix n n ℂ) (C : ℝ) (hC : 0<C)
+    (hA : A.IsHermitian) (hB : B.IsHermitian)
+    (h1 : tracePair A A ≤ C) (h2 : tracePair B B ≤ C)
+    (he : tracePair A B=C) :
+    tracePair A A=C ∧ tracePair B B=C ∧ A=B := by
+  have ha := tracePairSelfNonneg A hA
+  have hb := tracePairSelfNonneg B hB
+  have hcs := tracePairCauchySchwarz A B hA hB
+  rw [he] at hcs
+  have hle1 := mul_le_mul_of_nonneg_left h2 ha
+  have hle2 := mul_le_mul_of_nonneg_right h1 hb
+  have hA' : tracePair A A=C := by
+    apply le_antisymm h1
+    apply (mul_le_mul_right₀ hC).mp
+    nlinarith only [hcs,hle1]
+  have hB' : tracePair B B=C := by
+    apply le_antisymm h2
+    apply (mul_le_mul_left₀ hC).mp
+    nlinarith only [hcs,hle2]
+  have h : tracePair (A-B) (A-B)=0 := by
+    simp only [tracePairSubLeft,tracePairSubRight,tracePairSymm B A,hA',hB',he]
+    ring
+  let X := A-B
+  have hX : X.IsHermitian := hA.sub hB
+  have hpos := Matrix.posSemidef_conjTranspose_mul_self X
+  rw [hX.eq] at hpos
+  have htrace : Matrix.trace (X*X)=0 := by
+    apply Complex.ext
+    · exact h
+    · simpa using (RCLike.nonneg_iff.mp hpos.trace_nonneg).2
+  have hx := hpos.trace_eq_zero_iff.mp htrace
+  have hz : Xᴴ*X=0 := by rw [hX.eq]; exact hx
+  exact ⟨hA',hB',sub_eq_zero.mp (Matrix.conjTranspose_mul_self_eq_zero.mp hz)⟩
+
+theorem filteredInjective (d : n → ℂ) (hd : ∀ i, d i≠0) :
+    Function.Injective (filtered d) := by
+  intro A B h
+  ext i j
+  have hh := congrArg (fun M : Matrix n n ℂ => M i j) h
+  change d i*A i j*d j=d i*B i j*d j at hh
+  exact mul_left_cancel₀ (hd i) (mul_right_cancel₀ (hd j) hh)
+
+set_option maxHeartbeats 3000000 in
+/-- Saturation of the paired rank-three tensor bound forces both filtered
+energies to saturate and the normalized compressed operators to be transposes. -/
+theorem pairedRankThreeSaturation (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : productPositive (1-J)) (hKD : productPositive (1-K))
+    (he : (star (pairedVector (fun p => a p.1*b p.2)) ⬝ᵥ
+      (Matrix.kronecker J K *ᵥ pairedVector (fun p => a p.1*b p.2))).re=4/3) :
+    Jᵀ=K ∧
+    tracePair (firstFiltered a (secondFiltered (secondDiagonal b) K))
+      (firstFiltered a (secondFiltered (secondDiagonal b) K))=4/3 := by
+  let d : Fin 3 × n → ℝ := fun p => Real.sqrt (a p.1)*Real.sqrt (b p.2)
+  have hJD' : productPositive (1-Jᵀ) := by
+    simpa only [Matrix.transpose_sub,Matrix.transpose_one] using productPositiveTranspose (1-J) hJD
+  have hn := secondDiagonalNorm b (fun i => (hb i).le) hbn
+  have h1 := originalFilteredRankThree (secondDiagonal b) Jᵀ a (fun i => (ha i).le) han hn hJ.transpose hJD'
+  have h2 := originalFilteredRankThree (secondDiagonal b) K a (fun i => (ha i).le) han hn hK hKD
+  rw [jointDiagonalFilter a b Jᵀ] at h1
+  rw [jointDiagonalFilter a b K] at h2
+  let A := filtered (fun i => (d i:ℂ)) Jᵀ
+  let B := filtered (fun i => (d i:ℂ)) K
+  have hA := realFilteredPsd d Jᵀ hJ.transpose
+  have hB := realFilteredPsd d K hK
+  have hE : tracePair A B=4/3 := by
+    rw [pairedExpectation] at he
+    have hs (p : Fin 3 × n) : (d p:ℂ)^2=((a p.1*b p.2:ℝ):ℂ) := by
+      dsimp [d]
+      rw [← Complex.ofReal_pow,mul_pow,Real.sq_sqrt (ha p.1).le,Real.sq_sqrt (hb p.2).le]
+    change (Matrix.trace (A*B)).re=_
+    rw [← schmidtTraceIdentity (fun i => (d i:ℂ)) J K]
+    simpa only [hs] using he
+  obtain ⟨_,hbe,hab⟩ := saturatedTraceTransfer A B (4/3) (by norm_num)
+    hA.isHermitian hB.isHermitian h1 h2 hE
+  have hd (i : Fin 3 × n) : (d i:ℂ)≠0 := by
+    have hp : 0<d i := mul_pos (Real.sqrt_pos.2 (ha i.1)) (Real.sqrt_pos.2 (hb i.2))
+    exact_mod_cast hp.ne'
+  refine ⟨filteredInjective _ hd hab,?_⟩
+  rw [jointDiagonalFilter]
+  exact hbe
+
+end Saturation
+
+
 
 
 

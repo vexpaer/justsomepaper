@@ -187,3 +187,7 @@ import SharpSeparable
 #print axioms SharpSeparable.swapPartiesOverlap
 #print axioms SharpSeparable.groupedSwapExpectation
 #print axioms SharpSeparable.groupedMinimumRankBound
+
+#print axioms SharpSeparable.saturatedTraceTransfer
+#print axioms SharpSeparable.filteredInjective
+#print axioms SharpSeparable.pairedRankThreeSaturation

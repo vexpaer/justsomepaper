@@ -4644,11 +4644,9 @@ theorem rankThreeNormalFormTranspose (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
   · intro i
     have he : operatorBlock Jᵀ i i=(operatorBlock J i i)ᵀ := rfl
     rw [he,hdiag,Matrix.transpose_sub,Matrix.transpose_one,transposeRangeProduct]
-    rfl
   · intro i j hij
     have he : operatorBlock Jᵀ i j=(operatorBlock J j i)ᵀ := rfl
     rw [he,hoff j i (Ne.symm hij),Matrix.transpose_neg,transposeRangeProduct]
-    rfl
 
 /-- All three spectator restrictions are identified by the very same
 partial-isometry bases appearing in the normal form. -/

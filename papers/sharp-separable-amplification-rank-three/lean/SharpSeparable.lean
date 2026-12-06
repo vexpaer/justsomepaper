@@ -2313,5 +2313,129 @@ theorem rankThreeInLocalBases {p' q' : Type*}
 
 end LocalCompression
 
+section SchmidtExistence
+
+variable {p q : Type*} [Fintype p] [DecidableEq p] [Fintype q] [DecidableEq q]
+
+/-- Rectangular Gram diagonalization with the exact number of nonzero
+singular values. This uses Mathlib's Hermitian spectral theorem. -/
+theorem gramSpectralData (X : Matrix p q ℂ) :
+    ∃ (V : Matrix q q ℂ) (l : q → ℝ),
+      Vᴴ*V=1 ∧ V*Vᴴ=1 ∧ (∀ j, 0 ≤ l j) ∧
+      (X*V)ᴴ*(X*V)=Matrix.diagonal (fun j => (l j:ℂ)) ∧
+      Fintype.card {j // l j≠0}=X.rank := by
+  classical
+  let G := Matrix.conjTranspose X*X
+  have hG : G.PosSemidef := Matrix.posSemidef_conjTranspose_mul_self X
+  let hH := hG.isHermitian
+  let V := (hH.eigenvectorUnitary : Matrix q q ℂ)
+  let l := hH.eigenvalues
+  have h1 : Vᴴ*V=1 := Unitary.coe_star_mul_self hH.eigenvectorUnitary
+  have h2 : V*Vᴴ=1 := Unitary.coe_mul_star_self hH.eigenvectorUnitary
+  have hdiag := hH.conjStarAlgAut_star_eigenvectorUnitary
+  change Vᴴ*G*V=Matrix.diagonal (fun j => (l j:ℂ)) at hdiag
+  refine ⟨V,l,h1,h2,fun j => hG.eigenvalues_nonneg j,?_,?_⟩
+  · rw [Matrix.conjTranspose_mul]
+    calc
+      _ = Vᴴ*G*V := by dsimp [G]; noncomm_ring
+      _ = _ := hdiag
+  · rw [← hH.rank_eq_card_non_zero_eigs]
+    exact Matrix.rank_conjTranspose_mul_self X
+
+set_option maxHeartbeats 4000000 in
+/-- Every finite complex matrix has a rank-sized singular-value decomposition.
+The column isometries and positive amplitudes are constructed, not assumed. -/
+theorem matrixSchmidtExistence (X : Matrix p q ℂ) :
+    ∃ (U : Matrix p (Fin X.rank) ℂ) (V : Matrix q (Fin X.rank) ℂ)
+      (a : Fin X.rank → ℝ),
+      Matrix.conjTranspose U*U=1 ∧ Matrix.conjTranspose V*V=1 ∧
+      (∀ k, 0 < a k) ∧
+      X=U*Matrix.diagonal (fun k => (a k:ℂ))*Matrix.conjTranspose V := by
+  classical
+  obtain ⟨W,l,hW1,hW2,hl,hdiag,hcard⟩ := gramSpectralData X
+  let Z := X*W
+  let e : Fin X.rank ≃ {j // l j≠0} :=
+    Fintype.equivOfCardEq (by simpa only [Fintype.card_fin] using hcard.symm)
+  let a : Fin X.rank → ℝ := fun k => Real.sqrt (l (e k).val)
+  let U : Matrix p (Fin X.rank) ℂ := fun i k => (a k:ℂ)⁻¹*Z i (e k).val
+  let V : Matrix q (Fin X.rank) ℂ := fun j k => W j (e k).val
+  have ha (k : Fin X.rank) : 0 < a k :=
+    Real.sqrt_pos.2 (lt_of_le_of_ne (hl (e k).val) (Ne.symm (e k).property))
+  have haC (k : Fin X.rank) : (a k:ℂ)≠0 := by exact_mod_cast (ha k).ne'
+  have ha2 (k : Fin X.rank) : (a k)^2=l (e k).val := Real.sq_sqrt (hl (e k).val)
+  have hZd (i j : q) :
+      (∑ k, star (Z k i)*Z k j) = if i=j then (l i:ℂ) else 0 := by
+    have h := congrArg (fun M : Matrix q q ℂ => M i j) hdiag
+    simpa only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.diagonal_apply] using h
+  have hU : Matrix.conjTranspose U*U=1 := by
+    ext i j
+    change (∑ k, star ((a i:ℂ)⁻¹*Z k (e i).val)*((a j:ℂ)⁻¹*Z k (e j).val)) =
+      (1 : Matrix (Fin X.rank) (Fin X.rank) ℂ) i j
+    have hs (k : Fin X.rank) : star ((a k:ℂ)⁻¹)=(a k:ℂ)⁻¹ := by simp
+    simp only [star_mul,hs]
+    calc
+      _ = ((a i:ℂ)⁻¹*(a j:ℂ)⁻¹) * (∑ k, star (Z k (e i).val)*Z k (e j).val) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro k hk
+        ring
+      _ = _ := by
+        rw [hZd]
+        by_cases hij : i=j
+        · subst j
+          simp only [ite_true,Matrix.one_apply_eq]
+          have hsq : (a i:ℂ)^2=(l (e i).val:ℂ) := by exact_mod_cast ha2 i
+          rw [← hsq]
+          field_simp [haC i]
+        · have heq : (e i).val ≠ (e j).val := fun h => hij (e.injective (Subtype.ext h))
+          simp [heq,Matrix.one_apply,hij]
+  have hV : Matrix.conjTranspose V*V=1 := by
+    ext i j
+    have h := congrArg (fun M : Matrix q q ℂ => M (e i).val (e j).val) hW1
+    change (∑ k, star (W k (e i).val)*W k (e j).val) =
+      (1 : Matrix (Fin X.rank) (Fin X.rank) ℂ) i j
+    rw [Matrix.one_apply]
+    by_cases hij : i=j
+    · subst j
+      simpa only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.one_apply_eq,ite_true] using h
+    · have heq : (e i).val ≠ (e j).val := fun h => hij (e.injective (Subtype.ext h))
+      simpa only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.one_apply,heq,hij,ite_false] using h
+  have hz0 (j : q) (hj : l j=0) : ∀ i, Z i j=0 := by
+    have h := hZd j j
+    rw [if_pos rfl,hj,Complex.ofReal_zero] at h
+    have hvec : star (fun i => Z i j) ⬝ᵥ (fun i => Z i j) = 0 := h
+    have hzero := dotProduct_star_self_eq_zero.mp (by simpa [dotProduct_comm] using hvec)
+    intro i
+    exact congrFun hzero i
+  have hX : X=Z*Wᴴ := by
+    dsimp [Z]
+    rw [Matrix.mul_assoc,hW2,Matrix.mul_one]
+  refine ⟨U,V,a,hU,hV,ha,?_⟩
+  ext i j
+  rw [hX]
+  simp only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.mul_diagonal]
+  have hterm (k : Fin X.rank) :
+      U i k*(a k:ℂ)*star (V j k)=Z i (e k).val*star (W j (e k).val) := by
+    dsimp [U,V]
+    field_simp [haC k] <;> ring
+  simp_rw [hterm]
+  let f : q → ℂ := fun k => Z i k*star (W j k)
+  change (∑ k, f k) = ∑ k : Fin X.rank, f (e k).val
+  calc
+    _ = ∑ k ∈ Finset.univ.filter (fun k => l k≠0), f k := by
+      symm
+      apply Finset.sum_subset (Finset.filter_subset _ _)
+      intro k hk hn
+      have hzero : l k=0 := by simpa using hn
+      simp [f,hz0 k hzero]
+    _ = ∑ k : {j // l j≠0}, f k.val := by
+      apply Finset.sum_subtype
+      intro k
+      simp
+    _ = _ := (Fintype.sum_equiv e (fun k : Fin X.rank => f (e k).val) (fun k : {j // l j≠0} => f k.val) (fun _ => rfl)).symm
+
+end SchmidtExistence
+
+
 
 end SharpSeparable

@@ -155,3 +155,6 @@ import SharpSeparable
 
 #print axioms SharpSeparable.flatThreeValues
 #print axioms SharpSeparable.rankThreeDefectRigidity
+
+#print axioms SharpSeparable.gramSpectralData
+#print axioms SharpSeparable.matrixSchmidtExistence

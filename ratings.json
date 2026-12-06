@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-07",
-  "assessment_note": "168 tracked entries rated; 1 tracked Pending. Indexed projects not yet present in this file display as Pending. Provisional internal assessments; no quotas.",
+  "assessment_note": "168 tracked entries rated; 9 tracked Pending. All 177 indexed projects are represented. Provisional internal assessments; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -12,13 +12,13 @@
     "method_innovation": 5
   },
   "counts": {
-    "T": 9,
-    "D": 35,
-    "P": 103,
+    "O": 2,
     "E": 4,
     "A": 15,
-    "Pending": 1,
-    "O": 2
+    "P": 103,
+    "D": 35,
+    "T": 9,
+    "Pending": 9
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -4679,6 +4679,113 @@
       ],
       "assessment_date": "2026-12-07",
       "assessment_scope": "Complete complex qutrit theorem, all positive copy counts; mathematical proof, no Lean claim, provisional priority."
+    },
+    "formalizations/dilcher-ulas-sparse-poly-conjecture2": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
+      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/dilcher-ulas-sparse-poly-conjecture2"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; no numerical score or grade assigned."
+    },
+    "formalizations/segal-overlay-core-bound": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
+      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/segal-overlay-core-bound"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; no numerical score or grade assigned."
+    },
+    "formalizations/white-guy-scheidler-difference-necklaces": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
+      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/white-guy-scheidler-difference-necklaces"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; no numerical score or grade assigned."
+    },
+    "papers/brietzke-catalan-conjectures": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
+      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/brietzke-catalan-conjectures"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; no numerical score or grade assigned."
+    },
+    "papers/hyqmom-dissipativeness-rigidity": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
+      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/hyqmom-dissipativeness-rigidity"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; no numerical score or grade assigned."
+    },
+    "papers/mo511568-adjunction-residues": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
+      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo511568-adjunction-residues"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; no numerical score or grade assigned."
+    },
+    "papers/mo514527-int-construction-biproducts": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
+      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo514527-int-construction-biproducts"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; no numerical score or grade assigned."
+    },
+    "papers/luca-fibonacci-discriminant-even-k": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: a provisional first proof is scoped to the corrected even-k branch of Luca's Conjecture 1.2; the odd branch is not established and the Lean package does not formalize the discriminant theorem.",
+      "review_note": "Perform the six-dimension O.W.L. assessment after the even-k scope and Lean coverage have been independently reviewed.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/luca-fibonacci-discriminant-even-k",
+        "https://www.fq.math.ca/Papers/59-4/luca10142020.pdf",
+        "https://doi.org/10.1080/00150517.2021.12427503",
+        "https://math.colgate.edu/~integers/s1/s1.pdf"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; partial mathematical result only, no Lean-priority claim, no numerical score assigned."
     }
   }
 }

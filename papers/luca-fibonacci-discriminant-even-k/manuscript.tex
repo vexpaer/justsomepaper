@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\nuTwo}{\nu_2}
+\title{The Even-Order $2$-Adic Discriminant of Pairwise Products of\\ $k$-Generalized Fibonacci Roots}
+\author{Ximing Wang}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f_k(X)=X^k-X^{k-1}-\cdots-X-1=\prod_{i=1}^k(X-\alpha_i)$ and
+$h_k(X)=\prod_{1\le i<j\le k}(X-\alpha_i\alpha_j)$. We prove that for every
+even integer $k\ge4$,
+\[
+\nuTwo(\Disc(h_k))=\frac{k(k-2)(k-3)}4.
+\]
+This is half the even-$k$ expression printed in Conjecture 1.2 of Luca
+(\emph{The Fibonacci Quarterly} 59 (2021), 298--307), and it agrees with
+Luca's own computed values in Table 1. The proof reduces the valuation to a
+count of disjoint pairs of two-element subsets with equal sum modulo $k+1$.
+The odd-$k$ branch of Luca's conjecture is not addressed here.
+\end{abstract}
+
+\section{Statement and prior context}
+For $k\ge3$, let $\alpha_1,\ldots,\alpha_k$ be the roots of $f_k$ in a
+splitting field, and define
+\[
+h_k(X)=\prod_{1\le i<j\le k}(X-\alpha_i\alpha_j)\in\mathbb Z[X].
+\]
+Luca proved that $\nuTwo(\Disc(f_k))=0$ for even $k$ and $k-1$ for odd
+$k$, and recorded the values of $\Disc(h_k)$ for $3\le k\le10$ in Table 1
+of \cite{Luca}. He also notes that the pairwise products $\alpha_i\alpha_j$
+are distinct (using Mignotte's multiplicative-independence result), so they
+are the distinct roots used in the discriminant of $h_k$. His Conjecture 1.2 gives
+\[
+\nuTwo(\Disc(h_k))=\begin{cases}
+ k(k-2)(k-3)/2,& k\text{ even},\\
+ (k-1)(k^2-5)/4,& k\text{ odd}.
+\end{cases}
+\]
+For even $k=4,6,8,10$, however, Table 1 gives exponents
+$2,18,60,140$, respectively, whereas the displayed conjectural expression
+gives $4,36,120,280$. The theorem below proves the formula consistent with
+those tabulated values for every even $k$.
+
+\begin{theorem}\label{thm:main}
+For every even integer $k\ge4$,
+\[
+\boxed{\nuTwo(\Disc(h_k))=\frac{k(k-2)(k-3)}4.}
+\]
+Consequently, the even-$k$ branch of the literal formula in Luca's
+Conjecture 1.2 is false for every even $k\ge4$.
+\end{theorem}
+
+\section{Intersecting and disjoint pairs}
+Write $\mathcal E_k=\{\{i,j\}:1\le i<j\le k\}$. The roots of $h_k$ are
+indexed by $\mathcal E_k$. Split the factors in the discriminant into those
+coming from two distinct members of $\mathcal E_k$ that intersect and those
+that are disjoint:
+\[
+\Disc(h_k)=I_kD_k.
+\]
+For a triple $\{i,j,r\}$, the three intersecting comparisons are
+\[
+\alpha_i\alpha_j-\alpha_i\alpha_r=\alpha_i(\alpha_j-\alpha_r),
+\]
+and the two analogous comparisons with common root $j$ or $r$. Multiplying
+their squares over all triples gives
+\[
+I_k=\left(\prod_{i=1}^k\alpha_i\right)^{(k-1)(k-2)}
+\prod_{1\le r<s\le k}(\alpha_r-\alpha_s)^{2(k-2)}.
+\]
+Since $\prod_i\alpha_i=(-1)^{k+1}$ and $k$ is even, the first factor is $1$.
+Thus $I_k=\Disc(f_k)^{k-2}$. Luca's Theorem 1.1(iii) gives
+$\nuTwo(\Disc(f_k))=0$ for even $k$, so
+\[
+\nuTwo(I_k)=0.\tag{2.1}
+\]
+It remains to compute $\nuTwo(D_k)$.
+
+\section{Valuations for disjoint pairs}
+The polynomial identity
+\[
+(X-1)f_k(X)=X^{k+1}-2X^k+1
+\]
+shows that, modulo $2$, $(X-1)f_k(X)=X^{k+1}-1$. Since $k+1$ is odd,
+$X^{k+1}-1$ is separable over $\mathbb F_2$. It follows that $f_k$ is
+separable modulo $2$, and its roots reduce to the $k$ nontrivial
+$(k+1)$-st roots of unity. Work in an unramified extension of $\mathbb Q_2$
+whose residue field contains these roots, and index them as
+$\bar\alpha_i=\zeta^i$ for a primitive $(k+1)$-st root $\zeta$.
+
+\begin{lemma}\label{lem:valuation}
+Let $k\ge4$ be even, and let $i,j,r,s$ be four distinct indices. Put
+$u=\alpha_i\alpha_j$ and $v=\alpha_r\alpha_s$. Then
+\[
+\nuTwo(u-v)=\begin{cases}
+1,&\zeta^{i+j}=\zeta^{r+s},\\
+0,&\zeta^{i+j}\ne\zeta^{r+s}.
+\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+If the residue products differ, then $u-v$ is a unit. Suppose instead
+that $u\equiv v\pmod2$. Every root $\alpha$ of $f_k$ satisfies
+$(\alpha-2)\alpha^k=-1$, hence
+\[
+(\alpha_i-2)(\alpha_j-2)=u^{-k},\qquad
+(\alpha_r-2)(\alpha_s-2)=v^{-k}.
+\]
+Subtracting and factoring $u^k-v^k$ yields
+\begin{equation}\label{eq:key}
+(u-v)\left(1+\frac{u^{k-1}+u^{k-2}v+\cdots+v^{k-1}}{(uv)^k}\right)
+=2(\alpha_i+\alpha_j-\alpha_r-\alpha_s).
+\end{equation}
+The second factor on the left is congruent modulo $2$ to
+$1+k u^{-k-1}=1$, because $k$ is even. It is therefore a unit.
+The right-hand sum is also a unit: if its residue were zero, then in
+characteristic $2$ the two pairs would have both the same sum and the same
+product. They would therefore be the same unordered pair of roots of the
+quadratic with those elementary symmetric coefficients, contradicting that
+$i,j,r,s$ are distinct. Equation \eqref{eq:key} now gives
+$\nuTwo(u-v)=1$.
+\end{proof}
+
+\section{The residue-pair count}
+For $c\in\mathbb Z/(k+1)\mathbb Z$, let
+\[
+P_c=\{\{i,j\}\in\mathcal E_k:i+j\equiv c\pmod{k+1}\}.
+\]
+Two pair-products have the same residue exactly when their indexing pairs
+belong to the same $P_c$. Because $k+1$ is odd, the map
+$i\mapsto c-i$ on $\mathbb Z/(k+1)\mathbb Z$ is an involution with a unique
+fixed point.
+
+If $c=0$, the nonzero residues split into $k/2$ pairs
+$\{1,k\},\{2,k-1\},\ldots,\{k/2,k/2+1\}$. Hence
+$|P_0|=k/2$. If $c\ne0$, the involution pairs $0$ with $c$ and has one
+additional fixed point $c/2$. Removing these three residues leaves $k-2$
+residues partitioned into $(k-2)/2$ pairs, so $|P_c|=(k-2)/2$. In each case,
+the members of $P_c$ are pairwise disjoint. Therefore the number of unordered
+pairs of disjoint members of $\mathcal E_k$ with equal residue product is
+\[
+N_k=\binom{k/2}{2}+k\binom{(k-2)/2}{2}
+=\frac{k(k-2)(k-3)}8.
+\]
+
+By Lemma \ref{lem:valuation}, exactly these $N_k$ disjoint comparisons have
+valuation $1$; all other disjoint comparisons have valuation $0$. Since
+each difference occurs squared in the discriminant,
+\[
+\nuTwo(D_k)=2N_k=\frac{k(k-2)(k-3)}4.
+\]
+Combining this with (2.1) proves Theorem \ref{thm:main}.
+
+\begin{remark}[Scope]
+This note proves only the even-$k$ branch. No proof of the odd-$k$ formula
+is claimed. The $2$-adic root-cluster analysis for odd-order generalized
+Fibonacci polynomials in Young \cite{Young} is relevant background, but it
+does not itself establish the required discriminant valuations for $h_k$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Luca} F. Luca, \emph{On the discriminant of the $k$-generalized Fibonacci polynomial},
+The Fibonacci Quarterly \textbf{59} (2021), no.~4, 298--307.
+\href{https://doi.org/10.1080/00150517.2021.12427503}{doi:10.1080/00150517.2021.12427503}.
+\bibitem{Young} P. T. Young, \emph{2-adic valuations of generalized Fibonacci numbers of odd order},
+Integers \textbf{18} (2018), A1.
+\href{https://doi.org/10.5281/zenodo.10675486}{doi:10.5281/zenodo.10675486}.
+\end{thebibliography}
+\end{document}

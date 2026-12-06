@@ -1,0 +1,73 @@
+name: Luca even-k Fibonacci discriminant Lean support and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/luca-fibonacci-discriminant-even-k/**'
+      - '.github/workflows/luca-fibonacci-discriminant-even-k-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/luca-fibonacci-discriminant-even-k/**'
+      - '.github/workflows/luca-fibonacci-discriminant-even-k-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit the supplied arithmetic-support project
+        run: |
+          set -euo pipefail
+          unzip -q papers/luca-fibonacci-discriminant-even-k/luca_fibonacci_discriminant_even_k_lean.zip -d "$RUNNER_TEMP/luca"
+          cd "$RUNNER_TEMP/luca/Lean"
+          lake clean
+          lake build
+          if grep -RInE '\b(sorry|admit|axiom|native_decide)\b' --include='*.lean' .; then
+            echo 'Forbidden placeholder or custom axiom found.'
+            exit 1
+          fi
+      - name: Check the exact finite residue-pair counts
+        run: python3 papers/luca-fibonacci-discriminant-even-k/verify_even.py
+      - name: Compile the manuscript PDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra
+          cd papers/luca-fibonacci-discriminant-even-k
+          pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+          pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+      - name: Prepare release assets
+        run: |
+          mkdir -p build
+          cp papers/luca-fibonacci-discriminant-even-k/{README.md,PRIORITY.md,LEAN_SCOPE.md,RELEASE_NOTES.md,manuscript.pdf,manuscript.tex,verify_even.py,luca_fibonacci_discriminant_even_k_lean.zip} build/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luca-even-k-release
+          path: build/
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: luca-even-k-release
+          path: build
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=luca-fibonacci-discriminant-even-k-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Luca even-k Fibonacci discriminant v1.0.0' --notes-file build/RELEASE_NOTES.md build/manuscript.pdf build/manuscript.tex build/verify_even.py build/README.md build/PRIORITY.md build/LEAN_SCOPE.md build/luca_fibonacci_discriminant_even_k_lean.zip
+          fi

@@ -2,7 +2,7 @@
 
 **Author:** Ximing Wang.
 
-**Priority status (2026-12-06):** proof firstness 🟡 provisional; Lean firstness 🟡 provisional. The six-dimension O.W.L. score remains Pending.
+**Priority status (2026-12-06):** proof firstness 🟡 provisional; Lean firstness 🟡 provisional. O.W.L.: 🐈 **P** (57/100, provisional).
 
 **Release:** [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/lamont-smith-bijective-persistence-conjectures-7-8-v1.0.0) · [Lean CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/47596328053)
 

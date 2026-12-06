@@ -244,6 +244,7 @@ theorem threePairEquality (a b c x y z : ℝ)
     by nlinarith only [hxy],by nlinarith only [hyz],ht⟩
 
 
+set_option maxHeartbeats 2000000 in
 /-- Equality in the full scalar rank-three bound forces the pair, Gram and
 variance inequalities to be equalities. This is the first rigidity step. -/
 theorem rankThreeEquality (a b c d e f x y z q12 q13 q23 w12 w13 w23 : ℝ)

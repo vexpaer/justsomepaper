@@ -1,0 +1,6 @@
+import QuotientMultisets.Main
+
+#print axioms QuotientMultisets.main_problem_5_5_complete
+#print axioms QuotientMultisets.main_problem_5_6_class2_dichotomy
+#print axioms QuotientMultisets.main_heisenberg_infinite_obstruction
+#print axioms QuotientMultisets.main_order_27_split

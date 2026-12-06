@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Aliabadi Problems 5.5 & 5.6 — quotient-realizable multisets](papers/aliabadi-quotient-realizable-multisets/PRIORITY.md): mathematics 🟡 provisional first proof of Problem 5.5 and provisional first exact class-2 classification for Problem 5.6; Lean 🟡 provisional first formalization. The full arbitrary-group classification of Problem 5.6 remains open; the earlier Problem 7.6 result is weaker.
+
 - [Bousso et al. — finitely generated AD-rings](papers/bousso-ad-rings/PRIORITY.md): mathematical priority 🟡 provisional first proof; Lean priority 🟡 provisional first formalization of the four scoped counterexamples.
 
 - [Ferrari Lucas discriminator conjecture (2021)](papers/ferrari-lucas-discriminator/PRIORITY.md): mathematical priority 🟡 provisional first complete converse and two-level rigidity; Lean priority 🟡 provisional first end-to-end formalization. Ferrari's sufficiency is prior.

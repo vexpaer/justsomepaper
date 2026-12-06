@@ -1,0 +1,133 @@
+name: Aliabadi quotient-realizable multisets — Lean verification and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/aliabadi-quotient-realizable-multisets/**'
+      - '.github/workflows/aliabadi-quotient-realizable-multisets-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/aliabadi-quotient-realizable-multisets/**'
+      - '.github/workflows/aliabadi-quotient-realizable-multisets-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aliabadi-quotient-realizable-multisets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Extract source package
+        env:
+          SOURCE_DIR: ${{ runner.temp }}/aliabadi-source
+        run: |
+          set -euo pipefail
+          mkdir -p "$SOURCE_DIR"
+          unzip -q papers/aliabadi-quotient-realizable-multisets/source-package.zip -d "$SOURCE_DIR"
+          cp papers/aliabadi-quotient-realizable-multisets/AxiomAudit.lean "$SOURCE_DIR/lean4/AxiomAudit.lean"
+          cp papers/aliabadi-quotient-realizable-multisets/verify_quotient_multisets.py "$SOURCE_DIR/verify_quotient_multisets.py"
+          test -s "$SOURCE_DIR/lean4/lean-toolchain"
+
+      - name: Build Lean and audit source
+        env:
+          SOURCE_DIR: ${{ runner.temp }}/aliabadi-source
+          AUDIT_FILE: ${{ runner.temp }}/axiom-audit.txt
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_DIR/lean4"
+          lake clean
+          lake build
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom|unsafe|native_decide)([[:space:]]|$)' --include='*.lean' .; then
+            echo "Forbidden proof escape or custom axiom found."
+            exit 1
+          fi
+          lake env lean AxiomAudit.lean | tee "$AUDIT_FILE"
+          grep 'depends on axioms:' "$AUDIT_FILE" > "$RUNNER_TEMP/axioms-only.txt"
+          if grep -vF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/axioms-only.txt"; then
+            echo "Unexpected axiom dependency."
+            exit 1
+          fi
+
+      - name: Run exact Python verifier
+        run: |
+          python3 -Werror::SyntaxWarning papers/aliabadi-quotient-realizable-multisets/verify_quotient_multisets.py
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-recommended
+
+      - name: Compile manuscript
+        env:
+          TEX_DIR: ${{ runner.temp }}/aliabadi-tex
+          SOURCE_DIR: ${{ runner.temp }}/aliabadi-source
+        run: |
+          set -euo pipefail
+          mkdir -p "$TEX_DIR"
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$TEX_DIR" "$SOURCE_DIR/manuscript.tex"
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$TEX_DIR" "$SOURCE_DIR/manuscript.tex"
+          test -s "$TEX_DIR/manuscript.pdf"
+
+      - name: Prepare release assets
+        env:
+          TEX_DIR: ${{ runner.temp }}/aliabadi-tex
+          RELEASE_DIR: ${{ runner.temp }}/aliabadi-release
+          AUDIT_FILE: ${{ runner.temp }}/axiom-audit.txt
+        run: |
+          set -euo pipefail
+          mkdir -p "$RELEASE_DIR"
+          cp "$TEX_DIR/manuscript.pdf" "$RELEASE_DIR/"
+          cp papers/aliabadi-quotient-realizable-multisets/manuscript.tex "$RELEASE_DIR/"
+          cp papers/aliabadi-quotient-realizable-multisets/verify_quotient_multisets.py "$RELEASE_DIR/"
+          cp papers/aliabadi-quotient-realizable-multisets/AxiomAudit.lean "$RELEASE_DIR/"
+          cp papers/aliabadi-quotient-realizable-multisets/source-package.zip "$RELEASE_DIR/"
+          cp "$AUDIT_FILE" "$RELEASE_DIR/axiom-audit.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aliabadi-quotient-realizable-multisets-release
+          path: ${{ runner.temp }}/aliabadi-release/
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: aliabadi-quotient-realizable-multisets-release
+          path: build/release/
+
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=aliabadi-quotient-realizable-multisets-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$tag" build/release/manuscript.pdf build/release/manuscript.tex build/release/verify_quotient_multisets.py build/release/AxiomAudit.lean build/release/source-package.zip build/release/axiom-audit.txt --target "$GITHUB_SHA" --title "Aliabadi quotient-realizable multisets v1.0.0" --notes-file papers/aliabadi-quotient-realizable-multisets/RELEASE_NOTES.md --latest=false

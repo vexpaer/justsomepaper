@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**136 research paper directories · 31 independent formalizations · 167 indexed projects**
+**137 research paper directories · 31 independent formalizations · 168 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 83 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 32 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 33 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -31,7 +31,7 @@ Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover 
 
 Entries are grouped by subject rather than import date. Mathematical results, release status and verification scope are recorded separately. Provisional, conditional and partial results are identified in their entries and project READMEs. See [PRIORITY.md](PRIORITY.md) for novelty assessments.
 
-### Group theory (5)
+### Group theory (6)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 495690 — Frobenius embedding obstruction](papers/mo495690-frobenius-embedding/) | Provisional first counterexample family to the current Hall-π-restricted Question 1: for p=3 and q≡1 (mod 3) with (q−1)₂′>3, K_q has no automorphism of order \|C\|. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo495690-frobenius-embedding-v1.0.0) | [![MO 495690](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo495690-frobenius-embedding-lean.yml?branch=main&label=MO%20495690)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo495690-frobenius-embedding-lean.yml) | 🐈 **P** |
 | [MO 343351 — finite groups of cyclicality index 3](papers/mo343351-cyclicality-index-3/) | Provisional first complete classification: every finite group with CI(G)=3 is solvable and belongs to 17 structural families (19 constructors) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo343351-cyclicality-index-3-v1.0.0) | [![MO 343351](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo343351-cyclicality-index-3-lean.yml?branch=main&label=MO%20343351)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo343351-cyclicality-index-3-lean.yml) | 🦌 **A** |
 | [MO 320418 — coproduct/product kernel](papers/mo320418-kernel-relation-module/) | Provisional first relation-module resolution with ranks binom(k,r)(l^r-l); class-two kernel rank binom(k,2)(l^2-l); half-class bound, sharp at class four. Lean package is partial. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo320418-kernel-relation-module-v1.0.0) | [![MO 320418](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo320418-kernel-relation-module-lean.yml?branch=main&label=MO%20320418)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo320418-kernel-relation-module-lean.yml) | 🥚 Pending |
+| [Aliabadi — quotient-realizable multisets (Problems 5.5 & 5.6)](papers/aliabadi-quotient-realizable-multisets/) | 🟡 First complete proof of Problem 5.5: a sharp support-≤3 witness for every finite nonabelian group. Problem 5.6: exact criterion for class-2 groups only; arbitrary groups remain open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/aliabadi-quotient-realizable-multisets-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/aliabadi-quotient-realizable-multisets-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/aliabadi-quotient-realizable-multisets-lean.yml) | 🥚 Pending |
 
 ### Ring and module theory (1)
 

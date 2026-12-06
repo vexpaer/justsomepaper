@@ -3481,6 +3481,98 @@ theorem saturatedOperatorProjections (a : Fin 3 → ℝ) (b : n → ℝ)
   exact ⟨hflat1,hflat2,hE,hsumE,hi,ho,hcom⟩
 
 
+
+/-- Recover a supported off-diagonal block from two vanishing products
+and a three-projection partition of identity. -/
+theorem supportFromPartition (E F G Y : Matrix n n ℂ)
+    (hs : E+F+G=1) (hEY : E*Y=0) (hGY : G*Y=0)
+    (hYF : Y*F=0) (hYG : Y*G=0) :
+    F*Y=Y ∧ Y*E=Y := by
+  have h1 := congrArg (fun M : Matrix n n ℂ => M*Y) hs
+  have h2 := congrArg (fun M : Matrix n n ℂ => Y*M) hs
+  exact ⟨by simpa only [Matrix.add_mul,hEY,hGY,zero_add,add_zero,Matrix.one_mul] using h1,
+    by simpa only [Matrix.mul_add,hYF,hYG,add_zero,Matrix.mul_one] using h2⟩
+
+
+set_option maxHeartbeats 4000000 in
+/-- Removing a strictly positive diagonal filter from weighted partial
+isometries produces actual partial isometries commuting with the filter. -/
+theorem unfilterWeightedPartialIsometry (b : n → ℝ) (hb : ∀ i, 0<b i)
+    (E F Z : Matrix n n ℂ)
+    (hE : E.IsHermitian) (hF : F.IsHermitian)
+    (hE2 : E*E=E) (hF2 : F*F=F)
+    (hEC : E*secondDiagonal b=secondDiagonal b*E)
+    (hFC : F*secondDiagonal b=secondDiagonal b*F)
+    (hFZ : F*Z=Z) (hZE : Z*E=Z)
+    (h1 : (secondDiagonal b*Z*secondDiagonal b)ᴴ*(secondDiagonal b*Z*secondDiagonal b)=
+      (secondDiagonal b*E*secondDiagonal b)*(secondDiagonal b*E*secondDiagonal b))
+    (h2 : (secondDiagonal b*Z*secondDiagonal b)*(secondDiagonal b*Z*secondDiagonal b)ᴴ=
+      (secondDiagonal b*F*secondDiagonal b)*(secondDiagonal b*F*secondDiagonal b)) :
+    Zᴴ*Z=E ∧ Z*Zᴴ=F ∧ Z*secondDiagonal b=secondDiagonal b*Z := by
+  let C := secondDiagonal b
+  let B := Matrix.diagonal (fun i => (b i:ℂ))
+  let Y := C*Z*C
+  have hCh : C.IsHermitian := realDiagonalHermitian _
+  have hC : C*C=B := by
+    have h := secondDiagonalGram b (fun i => (hb i).le)
+    rw [hCh.eq] at h
+    exact h
+  have hEC' : E*C=C*E := hEC
+  have hFC' : F*C=C*F := hFC
+  have hEB : E*B=B*E := by
+    rw [← hC,← Matrix.mul_assoc,hEC',Matrix.mul_assoc,hEC',← Matrix.mul_assoc]
+  have hFB : F*B=B*F := by
+    rw [← hC,← Matrix.mul_assoc,hFC',Matrix.mul_assoc,hFC',← Matrix.mul_assoc]
+  have hFY : F*Y=Y := by
+    dsimp [Y]
+    rw [← Matrix.mul_assoc F (C*Z) C,← Matrix.mul_assoc F C Z,hFC',Matrix.mul_assoc C F Z,hFZ]
+  have hYE : Y*E=Y := by
+    dsimp [Y]
+    rw [Matrix.mul_assoc (C*Z) C E,← hEC',← Matrix.mul_assoc (C*Z) E C,Matrix.mul_assoc C Z E,hZE]
+  have hnorm (P : Matrix n n ℂ) (hPC : P*C=C*P) (hPB : P*B=B*P) (hP : P*P=P) :
+      (C*P*C)*(C*P*C)=B*B*P := by
+    have hPC' : C*P*C=B*P := by rw [Matrix.mul_assoc, hPC,← Matrix.mul_assoc,hC]
+    rw [hPC',hPC',Matrix.mul_assoc B P (B*P),← Matrix.mul_assoc P B P,hPB,Matrix.mul_assoc B P P,hP,← Matrix.mul_assoc]
+  have h1' : Yᴴ*Y=B*B*E := h1.trans (hnorm E hEC' hEB hE2)
+  have h2' : Y*Yᴴ=B*B*F := h2.trans (hnorm F hFC' hFB hF2)
+  have hYB2 := supportedWeightedCommute B E F Y hE2 hF2 hEB hFB hFY hYE h1' h2'
+  have hYB : Y*B=B*Y := commuteDiagonalSq b Y hb hYB2
+  have hYC : Y*C=C*Y := commuteDiagonalSqrt b Y (fun i => (hb i).le) hYB
+  have hc (i : n) : (Real.sqrt (b i):ℂ)≠0 := by exact_mod_cast (Real.sqrt_pos.2 (hb i)).ne'
+  have hZC : Z*C=C*Z := by
+    apply diagonalSandwichInjective _ hc
+    change C*(Z*C)*C=C*(C*Z)*C
+    calc
+      _ = Y*C := by dsimp [Y]; noncomm_ring
+      _ = C*Y := hYC
+      _ = _ := by dsimp [Y]; noncomm_ring
+  have hZadC := congrArg Matrix.conjTranspose hZC
+  rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,hCh.eq] at hZadC
+  have hYZ : Y=B*Z := by dsimp [Y]; rw [Matrix.mul_assoc,hZC,← Matrix.mul_assoc,hC]
+  have hYZad : Yᴴ=B*Zᴴ := by
+    dsimp [Y]
+    rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,hCh.eq]
+    rw [← hZadC,← Matrix.mul_assoc,hC]
+  have hZB : Z*B=B*Z := by rw [← hC,← Matrix.mul_assoc,hZC,Matrix.mul_assoc,hZC,← Matrix.mul_assoc]
+  have hZadB : Zᴴ*B=B*Zᴴ := by rw [← hC,← Matrix.mul_assoc,← hZadC,Matrix.mul_assoc,← hZadC,← Matrix.mul_assoc]
+  have hn1 : B*B*(Zᴴ*Z)=B*B*E := by
+    calc
+      _=(B*Zᴴ)*(B*Z) := by rw [Matrix.mul_assoc B Zᴴ (B*Z),← Matrix.mul_assoc Zᴴ B Z,hZadB,Matrix.mul_assoc B Zᴴ Z,← Matrix.mul_assoc]
+      _=Yᴴ*Y := by rw [hYZ,hYZad]
+      _=_ := h1'
+  have hn2 : B*B*(Z*Zᴴ)=B*B*F := by
+    calc
+      _=(B*Z)*(B*Zᴴ) := by rw [Matrix.mul_assoc B Z (B*Zᴴ),← Matrix.mul_assoc Z B Zᴴ,hZB,Matrix.mul_assoc B Z Zᴴ,← Matrix.mul_assoc]
+      _=Y*Yᴴ := by rw [hYZ,hYZad]
+      _=_ := h2'
+  have hd (i : n) : (b i:ℂ)≠0 := by exact_mod_cast (hb i).ne'
+  have cancel (A D : Matrix n n ℂ) (h : B*B*A=B*B*D) : A=D := by
+    apply diagonalLeftCancel (fun i => (b i:ℂ)) hd
+    apply diagonalLeftCancel (fun i => (b i:ℂ)) hd
+    simpa only [← Matrix.mul_assoc] using h
+  exact ⟨cancel _ _ hn1,cancel _ _ hn2,hZC⟩
+
+
 end ProjectionAlgebra
 
 

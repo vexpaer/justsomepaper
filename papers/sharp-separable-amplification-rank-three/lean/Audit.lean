@@ -213,3 +213,6 @@ import SharpSeparable
 #print axioms SharpSeparable.secondFilteredBlockDiagonal
 #print axioms SharpSeparable.unfilterSupport
 #print axioms SharpSeparable.saturatedOperatorProjections
+
+#print axioms SharpSeparable.supportFromPartition
+#print axioms SharpSeparable.unfilterWeightedPartialIsometry

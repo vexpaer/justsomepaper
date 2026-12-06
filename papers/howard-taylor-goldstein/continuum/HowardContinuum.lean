@@ -444,7 +444,8 @@ theorem physical_flux_interior (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → �
   have hR1 : HasDerivAt (fun y => (P.rho y : ℂ)) ((deriv P.rho z : ℝ) : ℂ) z :=
     (hR.differentiableAt (by norm_num)).hasDerivAt.ofReal_comp
   have hA : HasDerivAt (gap P c) ((deriv P.U z : ℝ) : ℂ) z := by
-    simpa [gap] using hU1.ofReal_comp.sub_const c
+    change HasDerivAt (fun y => (P.U y : ℂ) - c) ((deriv P.U z : ℝ) : ℂ) z
+    exact hU1.ofReal_comp.sub_const c
   have hs := gap_slit P c hc z
   have hn := root_ne_zero (gap_ne_zero P c hc z)
   have hq : HasDerivAt (fun y => root (gap P c y)) (physicalQ1 P c z) z :=
@@ -505,6 +506,7 @@ theorem physicalCoefficient_im (P : Profile) (k : ℝ) (c : ℂ) {z : ℝ}
 
 /-- All regularity at rigid lids is supplied by the original C² assumptions.
 This avoids requiring the arbitrary global extension to be smooth. -/
+set_option maxHeartbeats 2000000 in
 theorem physical_continuous (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
     (hm : UnstableMode P k c W) :
     ContinuousOn (physicalG P c W) (Icc 0 P.D) ∧
@@ -516,9 +518,9 @@ theorem physical_continuous (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
   have hR := P.rho_smooth.continuousOn
   have hU1 := P.U_smooth.continuousOn_derivWithin (uniqueDiffOn_Icc P.D_pos) (by norm_num)
   have hW1 := hWs.continuousOn_derivWithin (uniqueDiffOn_Icc P.D_pos) (by norm_num)
-  have hA : ContinuousOn (gap P c) (Icc 0 P.D) := by
-    unfold gap
-    fun_prop
+  have hUc : ContinuousOn (fun z => (P.U z : ℂ)) (Icc 0 P.D) :=
+    Complex.continuous_ofReal.comp_continuousOn hU
+  have hA : ContinuousOn (gap P c) (Icc 0 P.D) := hUc.sub continuousOn_const
   have hq : ContinuousOn (fun z => root (gap P c z)) (Icc 0 P.D) := by
     exact hA.cpow_const (fun z _ => gap_slit P c hc z)
   have hn : ∀ z ∈ Icc 0 P.D, root (gap P c z) ≠ 0 :=
@@ -527,24 +529,24 @@ theorem physical_continuous (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
     hWs.continuousOn.div hq hn
   have hQ1 : ContinuousOn (fun z =>
       ((derivWithin P.U (Icc 0 P.D) z : ℝ) : ℂ)/(2*root (gap P c z))) (Icc 0 P.D) := by
-    apply ContinuousOn.div
-    · fun_prop
-    · fun_prop
-    · intro z hz
-      exact mul_ne_zero (by norm_num) (hn z hz)
+    have hUc1 : ContinuousOn (fun z => ((derivWithin P.U (Icc 0 P.D) z : ℝ) : ℂ)) (Icc 0 P.D) :=
+      Complex.continuous_ofReal.comp_continuousOn hU1
+    have h2q : ContinuousOn (fun z => (2:ℂ)*root (gap P c z)) (Icc 0 P.D) :=
+      continuousOn_const.mul hq
+    exact hUc1.div h2q (fun z hz => mul_ne_zero (by norm_num) (hn z hz))
   have hG1 : ContinuousOn (physicalG1Closed P c W) (Icc 0 P.D) := by
     exact (hW1.sub (hQ1.mul hG)).div hq hn
   have hF : ContinuousOn (physicalFluxClosed P c W) (Icc 0 P.D) := by
-    unfold physicalFluxClosed
-    fun_prop
+    have hRc : ContinuousOn (fun z => (P.rho z : ℂ)) (Icc 0 P.D) :=
+      Complex.continuous_ofReal.comp_continuousOn hR
+    exact (hRc.mul hA).mul hG1
   have hT : ContinuousOn (physicalT P) (Icc 0 P.D) := by
-    have hN := P.N2_cont
-    unfold physicalT
-    fun_prop
+    exact ((hU1.pow 2).div_const 4).sub P.N2_cont
   exact ⟨hG,hG1,hF,hT⟩
 
 /-- The full integrated Howard identity for the physical unstable eigenmode.
 No transformed equation, extra smoothness, or integration identity is assumed. -/
+set_option maxHeartbeats 2000000 in
 theorem physical_energy_identity (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → ℂ)
     (hm : UnstableMode P k c W) :
     let G := physicalG P c W
@@ -587,13 +589,11 @@ theorem physical_energy_identity (P : Profile) (k : ℝ) (c : ℂ) (W : ℝ → 
         (fun z => (G1 z).re) (fun z => (G1 z).im) c.im k) volume 0 P.D := by
     apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le P.D_pos.le]
-    unfold energyDensity
-    fun_prop
+    exact hR.mul (((hdu.pow 2).add (hdv.pow 2)).add
+      (continuousOn_const.mul ((hu.pow 2).add (hv.pow 2))))
   have hpot : ContinuousOn (fun z => T z/(x z^2+c.im^2)) (Icc 0 P.D) := by
-    apply ContinuousOn.div hT
-    · fun_prop
-    · intro z hz
-      exact ne_of_gt (by positivity : 0 < x z^2+c.im^2)
+    exact hT.div ((hx.pow 2).add continuousOn_const)
+      (fun z _ => ne_of_gt (by positivity : 0 < x z^2+c.im^2))
   have hp : IntervalIntegrable (potentialDensity P.rho T x
         (fun z => (G z).re) (fun z => (G z).im) c.im) volume 0 P.D := by
     apply ContinuousOn.intervalIntegrable

@@ -4992,7 +4992,9 @@ theorem rankThreeNormalFormUnitary (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
     rcases p with ⟨p,a⟩
     rcases q with ⟨q,b⟩
     by_cases hp : p=i <;> by_cases hq : q=j <;> by_cases hab : a=b
-    all_goals simp [Prod.mk.injEq,hp,hq,hab,eq_comm,ite_mul,mul_ite]
+    all_goals try (have hpn : i ≠ p := Ne.symm hp)
+    all_goals try (have hqn : j ≠ q := Ne.symm hq)
+    all_goals simp_all [Prod.mk.injEq,ite_mul,mul_ite,eq_comm]
   refine ⟨k,V,hcard,hV1,hV2,?_⟩
   ext ⟨i,p⟩ ⟨j,q⟩
   change operatorBlock (localCompress (1:Matrix (Fin 3) (Fin 3) ℂ) V J) i j p q =
@@ -5005,13 +5007,13 @@ theorem rankThreeNormalFormUnitary (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
     rcases q with ⟨q,b⟩
     by_cases hpq : p=q <;> by_cases hp : p=i <;> by_cases hq : q=i <;> by_cases hab : a=b
     all_goals simp_all [spectatorWernerHolevo,spectatorIndex,Matrix.kronecker,Matrix.kroneckerMap_apply,
-      Matrix.submatrix_apply,wernerHolevo,exchange,Matrix.sub_apply,Matrix.one_apply,Prod.mk.injEq]
+      Matrix.submatrix_apply,wernerHolevo,exchange,Matrix.sub_apply,Matrix.one_apply,Prod.mk.injEq] <;> aesop
   · rw [hoff i j hij,Matrix.mul_neg,Matrix.neg_mul,Matrix.neg_apply,hprod]
     rcases p with ⟨p,a⟩
     rcases q with ⟨q,b⟩
     by_cases hp : p=j <;> by_cases hq : q=i <;> by_cases hab : a=b
     all_goals simp_all [spectatorWernerHolevo,spectatorIndex,Matrix.kronecker,Matrix.kroneckerMap_apply,
-      Matrix.submatrix_apply,wernerHolevo,exchange,Matrix.sub_apply,Matrix.one_apply,Prod.mk.injEq]
+      Matrix.submatrix_apply,wernerHolevo,exchange,Matrix.sub_apply,Matrix.one_apply,Prod.mk.injEq] <;> aesop
 
 end ExplicitLocalUnitary
 

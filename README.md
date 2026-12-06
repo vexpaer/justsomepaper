@@ -2,7 +2,7 @@
 
 AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
 
-**128 research paper directories · 29 independent formalizations · 157 indexed projects**
+**128 research paper directories · 30 independent formalizations · 158 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -273,6 +273,7 @@ Previously established mathematical results with independently developed Lean 4 
 | [A19 — Mahadev TCF Hadamard-decoding algebra](formalizations/a19-mahadev-hadamard-decoding/) | Mahadev 2018, Eq. (4)–(5), already gives the commitment-state transform and decoding rule; this is a provisional Lean-only formalization of the arbitrary-width algebraic package. A19 remains open. | [v1.0.0 (CI publication)](https://github.com/vexpaer/justsomepaper/releases/tag/a19-mahadev-hadamard-decoding-v1.0.0) | [![A19](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/a19-mahadev-hadamard-decoding-lean.yml?branch=main&label=A19)](https://github.com/vexpaer/justsomepaper/actions/workflows/a19-mahadev-hadamard-decoding-lean.yml) | 🐕 **T** |
 | [G4 — Kerr/Kruskal Hadamard structure](formalizations/g4-kerr-kruskal-hadamard/) | Lean-only scoped package: Kerr identities overlap prior work; 🟡 provisional first Lean formalization claim is limited to Kruskal right-box/reflection and abstract Dirichlet image-kernel algebra. Official G4 remains Improved. | Release on successful CI | [![G4](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/g4-kerr-kruskal-hadamard-lean.yml?branch=main&label=G4)](https://github.com/vexpaer/justsomepaper/actions/workflows/g4-kerr-kruskal-hadamard-lean.yml) | 🥚 Pending |
 | [U4 — memoryless quantum-capacity computability (structural)](formalizations/u4-capacity-computability/) | Lean-only generic superadditivity, bracketing, delayed-sequence and promise-gap algebra; mathematics is prior. The official U4 computability question remains open; no quantum-channel model is formalized. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/u4-capacity-computability-v1.0.0) | [![U4](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/u4-capacity-computability-lean.yml?branch=main&label=U4)](https://github.com/vexpaer/justsomepaper/actions/workflows/u4-capacity-computability-lean.yml) | 🥚 Pending |
+| [M16 — Isomerization without dissociation (scoped structural package)](formalizations/m16-isomerization-structural-lemmas/) | Mathematics not first; selected integer-vector identities and a conditional discrete path criterion only; official M16 remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/m16-isomerization-structural-lemmas-v1.0.0) | [![M16](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/m16-isomerization-structural-lemmas-lean.yml?branch=main&label=M16)](https://github.com/vexpaer/justsomepaper/actions/workflows/m16-isomerization-structural-lemmas-lean.yml) | 🥚 Pending |
 
 ## Ongoing research
 

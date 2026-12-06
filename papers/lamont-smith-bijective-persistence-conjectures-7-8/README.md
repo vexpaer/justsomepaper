@@ -2,8 +2,6 @@
 
 **Priority status (2026-12-06):** proof firstness 🟡 provisional; Lean firstness 🟡 provisional. The six-dimension O.W.L. score remains Pending.
 
-**Release:** [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/lamont-smith-bijective-persistence-conjectures-7-8-v1.0.0) · [Lean CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/47596328053)
-
 ## Original problem
 
 T. Lamont-Smith, “Multiplicative Persistence and Absolute Multiplicative Persistence,” *Journal of Integer Sequences* 24 (2021), Article 21.6.7, §7, p. 22, states Conjectures 7 and 8 for bijective representations.

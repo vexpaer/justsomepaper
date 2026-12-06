@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "132 projects have provisional six-component scores; 25 remain Pending in ratings.json. This registry covers 157 entries, matching the top-level README's 157 indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative.",
+  "assessment_note": "132 projects have provisional six-component scores; 26 remain Pending in ratings.json. This registry covers 158 entries, matching the top-level README's indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 83,
     "D": 29,
     "T": 6,
-    "Pending": 25
+    "Pending": 26
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -4042,6 +4042,25 @@
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/lamont-smith-bijective-persistence-conjectures-7-8",
         "https://github.com/search?q=%22absolute+bijective+persistence%22&type=code",
         "https://github.com/search?q=%22lamont_smith_conjecture_7%22&type=code"
+      ],
+      "assessment_date": "2026-12-06"
+    },
+    "formalizations/m16-isomerization-structural-lemmas": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: mathematical priority is not claimed and Lean priority is provisional for a narrowly scoped structural package; a six-dimension O.W.L. score has not yet been assessed.",
+      "review_note": "Assess after the first collection CI replay and scope review. Keep the official M16 status open; do not score this as a mathematical resolution.",
+      "scope_review_date": "2026-12-06",
+      "evidence": [
+        "https://openquantumproblems.com/p/M16",
+        "https://arxiv.org/abs/1809.06110",
+        "https://arxiv.org/abs/2212.11938",
+        "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/QuantumMechanics/AngularMomentum/MultipoleSumRule.lean",
+        "https://github.com/search?q=%22M16_Isomerization_MountainPass%22&type=code",
+        "https://github.com/search?q=%22dipole_orthogonal_sum_zero%22&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/m16-isomerization-structural-lemmas"
       ],
       "assessment_date": "2026-12-06"
     }

@@ -1,0 +1,111 @@
+name: M16 isomerization structural Lean CI and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/m16-isomerization-structural-lemmas/**'
+      - '.github/workflows/m16-isomerization-structural-lemmas-lean.yml'
+      - 'README.md'
+      - 'formalizations/README.md'
+      - 'PRIORITY.md'
+      - 'ratings.json'
+  pull_request:
+    paths:
+      - 'formalizations/m16-isomerization-structural-lemmas/**'
+      - '.github/workflows/m16-isomerization-structural-lemmas-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit every theorem
+        working-directory: formalizations/m16-isomerization-structural-lemmas/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' M16_Isomerization_MountainPass.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          lake env lean M16_Isomerization_MountainPass.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          output = Path("lean-axioms.txt").read_text()
+          names = [
+              "int_sq_nonneg", "vec3_sq_nonneg", "vec3_sq_pos_of_ne_zero",
+              "finSum_congr", "finSum_add", "finSum_sub", "finSum_mul_left",
+              "finSum_mul_right", "finSum_nonneg", "finSum_le_finSum",
+              "inter_diff_trans_inv", "sqDist3_trans_inv",
+              "centered_charge_sum_zero", "lagrange_com_1d",
+              "diameter_controls_com_inertia", "dipole_orthogonal_sum_zero",
+              "dipole_cannot_be_pos_all_axes", "dipole_even_in_r",
+              "dipole_scaling", "dipole_aligned_attraction",
+              "dipole_ortho_repulsion", "dipole_ortho_repulsion_positive",
+              "pathPeak_ge_mem", "mountain_pass_ge_endpoints",
+              "sub_dissociation_stays_in_ball", "cert_m16_hcn_com_identity",
+              "cert_m16_dipole_axes_cancel", "cert_m16_mountain_pass_ball",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [
+                  line for line in output.splitlines()
+                  if name in line and (
+                      "depends on axioms:" in line
+                      or "does not depend on any axioms" in line
+                  )
+              ]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              actual = (
+                  {part.strip() for part in match.group(1).split(",") if part.strip()}
+                  if match else set()
+              )
+              if not match:
+                  assert "does not depend on any axioms" in line, line
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+          PY
+      - name: Independent exact-integer Python verification
+        working-directory: formalizations/m16-isomerization-structural-lemmas
+        run: python3 verify_M16_isomerization.py | tee verification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m16-isomerization-lean-audit
+          path: |
+            formalizations/m16-isomerization-structural-lemmas/lean/lean-axioms.txt
+            formalizations/m16-isomerization-structural-lemmas/verification.log
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=m16-isomerization-structural-lemmas-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=m16-isomerization-structural-lemmas/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/m16-isomerization-structural-lemmas"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "M16 isomerization structural lemmas — Lean-only v1.0.0" --notes "Lean-only scoped formalization of selected integer-vector, dipole-numerator and conditional discrete-path lemmas. Mathematical priority is not claimed; Lean priority is provisional for this exact package. The official Open Quantum Problems M16 remains open. This release does not solve M16."

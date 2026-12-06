@@ -1,0 +1,6 @@
+name = "M16_Isomerization_MountainPass"
+version = "0.1.0"
+defaultTargets = ["M16_Isomerization_MountainPass"]
+
+[[lean_lib]]
+name = "M16_Isomerization_MountainPass"

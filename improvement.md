@@ -38,6 +38,8 @@ No new P0 defect has been independently established in this initial index-level 
 | IMP-011 | [A19](formalizations/a19-mahadev-hadamard-decoding/) | Formalization index says unnormalized algebraic weights and no protocol soundness. | Normalize the model and formalize the decoding bridge; treat protocol soundness as a separate target. | Open |
 | IMP-012 | [MO 464808](formalizations/mo464808-tao-lie-algebra/) | Formalization index marks priority provisional/contested. | Audit statement equivalence, original proof provenance and earlier submissions; update attribution and priority status with dated evidence. | Audit required |
 
+| IMP-035 | [MO 320418](papers/mo320418-kernel-relation-module/) | The supplied Lean bundle's intake README overstates coverage: the actual RAAG chain complexes, Crowell–Lyndon identification and class-four group witness are not formalized. | Formalize the concrete group-ring resolution and relation-module bridge; add universal-property proofs for the nilpotent models and a group-level class-four witness; update the source package's internal scope documentation. | Open |
+
 ## P2 — mathematical research opportunities
 
 These are documented scope boundaries or research targets, not confirmed errors in the existing results.

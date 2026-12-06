@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-06",
-  "assessment_note": "132 projects have provisional six-component scores; 26 remain Pending in ratings.json. This registry covers 158 entries, matching the top-level README's indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative.",
+  "assessment_note": "132 projects have provisional six-component scores; 26 remain Pending in ratings.json. This registry covers 158 entries, matching the top-level README's indexed projects; no independent proof/priority certification and no quotas. Existing project-specific scope notes remain authoritative. MO320418 is indexed as Pending pending post-CI O.W.L. scoring.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 83,
     "D": 29,
     "T": 6,
-    "Pending": 26
+    "Pending": 27
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -4061,6 +4061,22 @@
         "https://github.com/search?q=%22M16_Isomerization_MountainPass%22&type=code",
         "https://github.com/search?q=%22dipole_orthogonal_sum_zero%22&type=code",
         "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/m16-isomerization-structural-lemmas"
+      ],
+      "assessment_date": "2026-12-06"
+    },
+    "papers/mo320418-kernel-relation-module": {
+      "grade": "Pending",
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: mathematical priority is provisional and the Lean source is a partial formalization; six-dimension O.W.L. score has not yet been assessed.",
+      "review_note": "Assess the six O.W.L. dimensions after the first collection CI replay and a follow-up formalization-scope review.",
+      "scope_review_date": "2026-12-06",
+      "evidence": [
+        "https://mathoverflow.net/questions/320418/map-from-coproduct-of-products-to-product-of-coproducts",
+        "https://github.com/search?q=%22MO320418%22&type=code",
+        "https://github.com/search?q=%22mo-320418%22&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo320418-kernel-relation-module"
       ],
       "assessment_date": "2026-12-06"
     }

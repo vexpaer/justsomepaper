@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,68,124}
+\definecolor{calloutbg}{RGB}{240,245,252}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Kernel and Relation Module of the Map from Coproduct of Products to Product of Coproducts},
+  pdfauthor={Formal Verification Research Project}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{calloutbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\pdim}{pdim}
+
+\title{\textbf{\color{primary}Kernel and Relation Module of the Map from Coproduct of Products to Product of Coproducts}\\[4pt]
+\large Functorial Free Resolution, Class-2 Nilpotent Structure, Half-Class Bound, and Partial Lean 4 Formalization}
+\author{Resolution of \href{https://mathoverflow.net/questions/320418/map-from-coproduct-of-products-to-product-of-coproducts}{MathOverflow 320418} (\href{https://lefttosolve.com/p/mo-320418}{\texttt{mo-320418}})}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a solution to \href{https://mathoverflow.net/questions/320418/map-from-coproduct-of-products-to-product-of-coproducts}{MathOverflow 320418}, which asks for a functorial description of the kernel $K_{k,l}$ and its abelianization for the canonical epimorphism
+\[
+  p_{k,l} : G_{k,l} := \underbrace{\mathbb{Z}^k * \cdots * \mathbb{Z}^k}_{l \text{ times}} \twoheadrightarrow Q_{k,l} := F(l)^{\times k}.
+\]
+For the variety of all groups, the tensor-product free resolution of $Q_{k,l}$ and the amalgamated column-Koszul subcomplex give a quotient complex $D_\bullet^{k,l}$ and a free $\mathbb{Z}[Q_{k,l}]$-resolution of $K_{k,l}^{\mathrm{ab}}$. Its degree-$r$ rank is $\binom{k}{r}(l^r-l)$; in particular, $K_{2,l}^{\mathrm{ab}}$ is free of rank $l(l-1)$. In the class-two nilpotent variety, the kernel is central and free abelian of rank $\binom{k}{2}(l^2-l)$. For every nilpotence class $d$, the kernel has class at most $\lfloor d/2\rfloor$; a truncated unipotent matrix group gives a class-four witness showing that this bound is sharp at $d=4$.
+
+The accompanying Lean 4.36.0 package is a \emph{partial formalization}, not an end-to-end formalization of these results. It verifies abstract short-exact-complex lemmas, combinatorial rank and Euler identities, a coordinate-level class-two model, an abstract lower-central-series lemma, and a matrix Lie-bracket calculation. It does not instantiate the RAAG chain complexes, formalize the Crowell--Lyndon identification, prove the universal properties of the nilpotent product models, or formalize the class-four group witness. The Python checks are finite computational checks and do not replace the general proofs.
+\end{abstract}
+
+\section{Setup and Notation}
+
+Fix integers $k, l \ge 1$ and a $k \times l$ grid of generators $X = \{x_{i,j} : 1 \le i \le k,\; 1 \le j \le l\}$.
+\begin{itemize}
+  \item $G_{k,l} := \mathbb{Z}^k * \cdots * \mathbb{Z}^k$ ($l$ free factors) is the right-angled Artin group (RAAG) in which generators in the \emph{same column} commute: $[x_{i_1, j}, x_{i_2, j}] = 1$ for all $i_1, i_2, j$.
+  \item $Q_{k,l} := F(l)^{\times k}$ is the RAAG in which generators in \emph{different rows} commute: $[x_{i_1, j_1}, x_{i_2, j_2}] = 1$ whenever $i_1 \neq i_2$.
+  \item $p_{k,l} : G_{k,l} \twoheadrightarrow Q_{k,l}$ is the canonical epimorphism sending each $x_{i,j}$ to the $j$-th free generator in the $i$-th direct factor $F(l)$. Its kernel $K_{k,l} := \ker(p_{k,l})$ is the normal closure in $G_{k,l}$ of the cross-row mixed commutators $\{[x_{i_1, j_1}, x_{i_2, j_2}] : i_1 < i_2,\; j_1 \neq j_2\}$.
+\end{itemize}
+In the variety $\mathcal{N}_d$ of nilpotent groups of class $\le d$, the corresponding verbal free product and direct product are $G_{k,l}^{(d)} = G_{k,l} / \gamma_{d+1}(G_{k,l})$ and $Q_{k,l}^{(d)} = Q_{k,l} / \gamma_{d+1}(Q_{k,l})$, with induced epimorphism $p_{k,l}^{(d)} : G_{k,l}^{(d)} \twoheadrightarrow Q_{k,l}^{(d)}$.
+
+\takeaway{Main Conclusion}{In the variety of all groups, $K_{k,l}^{\mathrm{ab}}$ admits a canonical, strictly functorial free $\mathbb{Z}[Q_{k,l}]$-resolution $0 \to D_k^{k,l} \to \cdots \to D_2^{k,l} \to K_{k,l}^{\mathrm{ab}} \to 0$ with $\rank D_r^{k,l} = \binom{k}{r}(l^r - l)$ (free of rank $l(l-1)$ when $k = 2$). In nilpotent class $d$, $\ker(p_{k,l}^{(d)})$ has class $\le \lfloor d/2 \rfloor$ (central free abelian of rank $\binom{k}{2}(l^2 - l)$ for $d = 2$, abelian for $d = 3$, and non-abelian for $d \ge 4$).}
+
+\section{Exact Functorial Free Resolution of \texorpdfstring{$K_{k,l}^{\mathrm{ab}}$}{K\_\{k,l\}\textasciicircum ab} (All Groups)}
+
+For any short exact sequence of groups $1 \to K \to G \xrightarrow{p} Q \to 1$, the Crowell--Lyndon exact sequence identifies the relation module $K^{\mathrm{ab}} = K / [K, K]$ as a left $\mathbb{Z}[Q]$-module via
+\begin{equation}\label{eq:crowell}
+  0 \longrightarrow K^{\mathrm{ab}} \longrightarrow \mathbb{Z}[Q] \otimes_{\mathbb{Z}[G]} I G \xrightarrow{\;\bar{p}\;} I Q \longrightarrow 0,
+\end{equation}
+where $I H = \ker(\varepsilon : \mathbb{Z}[H] \to \mathbb{Z})$ is the augmentation ideal of $H$.
+
+\subsection{The Box-Product Resolution and Column-Koszul Subcomplex}
+
+For each row $1 \le i \le k$, the free group $F(l)$ on $y_{i,1},\dots,y_{i,l}$ has the standard 2-term free resolution $R_\bullet^{(i)} = \bigl(\bigoplus_{j=1}^l \mathbb{Z}[F(l)] e_{i,j} \xrightarrow{d^{(i)}} \mathbb{Z}[F(l)]\bigr)$ of $\mathbb{Z}$, where $d^{(i)}(e_{i,j}) = y_{i,j} - 1$. Their $k$-fold tensor product over $\mathbb{Z}$ gives a canonical free $\mathbb{Z}[Q_{k,l}]$-resolution $R_\bullet(Q_{k,l}) := R_\bullet^{(1)} \otimes_{\mathbb{Z}} \cdots \otimes_{\mathbb{Z}} R_\bullet^{(k)}$ of $\mathbb{Z}$. In degree $r$ ($0 \le r \le k$), $R_r(Q_{k,l})$ has free $\mathbb{Z}[Q_{k,l}]$-basis
+\[
+  \bigl\{\, e_{S, \mathbf{j}} \;\big|\; S = \{s_0 < \dots < s_{r-1}\} \subseteq \{1,\dots,k\},\; \mathbf{j} \in \{1,\dots,l\}^S \,\bigr\}
+\]
+of rank $\binom{k}{r} l^r$, with Koszul-box differential
+\[
+  \partial_r(e_{S, \mathbf{j}}) \;=\; \sum_{t=0}^{r-1} (-1)^t \bigl(y_{s_t, j_{s_t}} - 1\bigr)\, e_{S \setminus \{s_t\},\; \mathbf{j}|_{S \setminus \{s_t\}}}.
+\]
+Because $y_{i_1, j_1}$ and $y_{i_2, j_2}$ commute in $Q_{k,l}$ whenever $i_1 \neq i_2$, we have $\partial_{r-1} \circ \partial_r = 0$ identically.
+
+For each column $j \in \{1,\dots,l\}$, the diagonal subcomplex $K_\bullet^{(j)} \subseteq R_\bullet(Q_{k,l})$ spanned by constant tuples $\mathbf{j} = (j,\dots,j)$ is precisely $\mathbb{Z}[Q_{k,l}] \otimes_{\mathbb{Z}[\mathbb{Z}^k_{(j)}]} K_\bullet(\mathbb{Z}^k_{(j)})$, where $K_\bullet(\mathbb{Z}^k_{(j)})$ is the Koszul resolution of $\mathbb{Z}$ over the $j$-th column subgroup $\mathbb{Z}^k_{(j)} \hookrightarrow Q_{k,l}$. Since $G_{k,l} = *_{j=1}^l \mathbb{Z}^k_{(j)}$, the augmentation ideal splits as $I G_{k,l} \cong \bigoplus_{j=1}^l \mathbb{Z}[G_{k,l}] \otimes_{\mathbb{Z}[\mathbb{Z}^k_{(j)}]} I(\mathbb{Z}^k_{(j)})$. Amalgamating the $l$ degree-$0$ terms of $\bigoplus_{j=1}^l K_\bullet^{(j)}$ into a single copy of $\mathbb{Z}[Q_{k,l}]$ yields a subcomplex $A_\bullet(G_{k,l}) \subseteq R_\bullet(Q_{k,l})$ such that:
+\begin{itemize}
+  \item $A_0(G_{k,l}) = R_0(Q_{k,l})$ and $A_1(G_{k,l}) = R_1(Q_{k,l})$;
+  \item $H_r(A_\bullet(G_{k,l})) = 0$ for all $r \ge 2$ (as $\mathbb{Z}[Q_{k,l}]$ is free over each $\mathbb{Z}[\mathbb{Z}^k_{(j)}]$);
+  \item $H_1(A_\bullet(G_{k,l})) \cong \ker\bigl(\mathbb{Z}[Q_{k,l}] \otimes_{\mathbb{Z}[G_{k,l}]} I G_{k,l} \twoheadrightarrow I Q_{k,l}\bigr) \cong K_{k,l}^{\mathrm{ab}}$ by \eqref{eq:crowell}.
+\end{itemize}
+
+\begin{theorem}[Exact Functorial Free Resolution of $K_{k,l}^{\mathrm{ab}}$]\label{thm:res}
+Let $D_\bullet^{k,l} := R_\bullet(Q_{k,l}) / A_\bullet(G_{k,l})$. Then $D_0^{k,l} = D_1^{k,l} = 0$, and for every $2 \le r \le k$, $D_r^{k,l}$ is the free $\mathbb{Z}[Q_{k,l}]$-module of rank $\binom{k}{r}(l^r - l)$ with basis $\{e_{S,\mathbf{j}} : |S| = r,\; \mathbf{j} \text{ non-constant}\}$. Moreover:
+\begin{enumerate}
+  \item $0 \to D_k^{k,l} \xrightarrow{\partial_k} D_{k-1}^{k,l} \xrightarrow{\partial_{k-1}} \cdots \xrightarrow{\partial_3} D_2^{k,l} \to K_{k,l}^{\mathrm{ab}} \to 0$ is an exact free $\mathbb{Z}[Q_{k,l}]$-resolution of $K_{k,l}^{\mathrm{ab}}$ (hence $\pdim_{\mathbb{Z}[Q_{k,l}]}(K_{k,l}^{\mathrm{ab}}) \le k - 2$), strictly functorial under additions and deletions of rows and columns.
+  \item For $k = 2$ and every $l \ge 1$, $D_3^{2,l} = 0$, so $K_{2,l}^{\mathrm{ab}} \cong D_2^{2,l}$ is a \emph{free} $\mathbb{Z}[F(l) \times F(l)]$-module of rank $l(l - 1)$ with canonical basis $\{[x_{1,j_1}, x_{2,j_2}] : 1 \le j_1 \neq j_2 \le l\}$.
+  \item For all $k \ge 1, l \ge 1$, the alternating Euler characteristic of $D_\bullet^{k,l}$ is
+  \[
+    \sum_{r=2}^k (-1)^r \binom{k}{r}(l^r - l) \;=\; (1 - l)^k + l - 1,
+  \]
+  and the $Q_{k,l}$-coinvariants satisfy $(K_{k,l}^{\mathrm{ab}})_{Q_{k,l}} = K_{k,l} / [G_{k,l}, K_{k,l}] \cong \mathbb{Z}^{\binom{k}{2}(l^2 - l)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Applying the long exact sequence in homology to $0 \to A_\bullet(G_{k,l}) \to R_\bullet(Q_{k,l}) \to D_\bullet^{k,l} \to 0$: since $H_r(R_\bullet) = 0$ for $r \ge 1$ and $H_r(A_\bullet) = 0$ for $r \ge 2$, we obtain $H_r(D_\bullet^{k,l}) \cong H_{r-1}(A_\bullet) = 0$ for all $r \ge 3$ and $H_2(D_\bullet^{k,l}) \cong H_1(A_\bullet) \cong K_{k,l}^{\mathrm{ab}}$. For (3), the binomial theorem gives $\sum_{r=2}^k (-1)^r \binom{k}{r} l^r = (1 - l)^k - (1 - kl)$ and $\sum_{r=2}^k (-1)^r \binom{k}{r} = - (1 - k)$ for $k \ge 1$; subtracting $l$ times the second from the first yields $(1 - l)^k + l - 1$. Tensoring with $\mathbb{Z}$ kills all differentials $\partial_r$, giving $(K_{k,l}^{\mathrm{ab}})_{Q_{k,l}} \cong D_2^{k,l} \otimes_{\mathbb{Z}[Q_{k,l}]} \mathbb{Z} \cong \mathbb{Z}^{\binom{k}{2}(l^2 - l)}$.
+\end{proof}
+
+\section{Nilpotent Varieties \texorpdfstring{$\mathcal{N}_d$}{N\_d}: Exact Class-2 Structure and Half-Class Bound}
+
+\subsection{Complete Concrete Resolution for Class \texorpdfstring{$d = 2$}{d = 2}}
+
+For any $k, l \ge 1$, realize $G_{k,l}^{(2)} = \mathbb{Z}^k *_{\mathcal{N}_2} \cdots *_{\mathcal{N}_2} \mathbb{Z}^k$ concretely on pairs $(u, z)$ where $u : \{1,\dots,k\} \times \{1,\dots,l\} \to \mathbb{Z}$ and $z : \{1,\dots,k\}^2 \times \{(j_1, j_2) : j_1 < j_2\} \to \mathbb{Z}$, with group law
+\[
+  (u_1, z_1) \cdot (u_2, z_2) \;=\; \bigl(\, u_1 + u_2,\;\; z_1 + z_2 + \omega(u_1, u_2) \,\bigr), \qquad
+  \omega(u_1, u_2)_{i_1, i_2, j_1, j_2} = u_1(i_1, j_1)\, u_2(i_2, j_2),
+\]
+and realize $Q_{k,l}^{(2)} = (F(l)/\gamma_3(F(l)))^{\times k}$ on pairs $(u, z')$ retaining only the same-row commutator coordinates $i_1 = i_2$.
+
+\begin{theorem}[Exact Structure of $\ker(p_{k,l}^{(2)})$]\label{thm:nilp2}
+The canonical projection $p_{k,l}^{(2)} : G_{k,l}^{(2)} \twoheadrightarrow Q_{k,l}^{(2)}$ sending $(u, z) \mapsto (u, (z_{i,i,j_1,j_2}))$ is a surjective group homomorphism whose kernel is \emph{central} in $G_{k,l}^{(2)}$ (hence abelian, with trivial $Q_{k,l}^{(2)}$-module action) and canonically isomorphic to the free abelian group
+\[
+  \ker\bigl(p_{k,l}^{(2)}\bigr) \;\cong\; \mathbb{Z}^{\{(i_1, i_2, j_1, j_2) \;:\; i_1 \neq i_2,\; 1 \le j_1 < j_2 \le l\}}
+\]
+of exact rank $k(k - 1)\binom{l}{2} = \binom{k}{2}(l^2 - l)$.
+\end{theorem}
+
+\begin{proof}
+Associativity follows directly from bilinearity of $\omega$; inverses are given by $(u, z)^{-1} = (-u, -z + \omega(u, u))$. If $(u, z) \in \ker(p_{k,l}^{(2)})$, then $u = 0$ and $z_{i,i,j_1,j_2} = 0$, so $\omega(0, u') = \omega(u', 0) = 0$ and $(0, z)$ commutes with every $(u', z') \in G_{k,l}^{(2)}$. Multiplication on $\ker(p_{k,l}^{(2)})$ reduces to coordinatewise addition on the $k(k - 1)\binom{l}{2} = \binom{k}{2}(l^2 - l)$ off-diagonal coordinates $i_1 \neq i_2$, $j_1 < j_2$.
+\end{proof}
+
+\subsection{General Nilpotence Class \texorpdfstring{$d \ge 2$}{d >= 2} and Sharpness at \texorpdfstring{$d = 4$}{d = 4}}
+
+\begin{theorem}[Half-Class Bound, Class-3 Abelianness, and Sharpness at $d = 4$]\label{thm:higher}
+Let $d \ge 2$ and consider $p_{k,l}^{(d)} : G_{k,l}^{(d)} \twoheadrightarrow Q_{k,l}^{(d)}$ in $\mathcal{N}_d$.
+\begin{enumerate}
+  \item \textbf{Half-class bound:} Since $K_{k,l} \subseteq \gamma_2(G_{k,l})$, induction using the Hall--Witt inclusion $[\gamma_a, \gamma_b] \subseteq \gamma_{a+b}$ yields $\gamma_m(K_{k,l}) \subseteq \gamma_{2m}(G_{k,l})$ for every $m \ge 1$. Consequently, $\ker(p_{k,l}^{(d)}) \cong K_{k,l} / (K_{k,l} \cap \gamma_{d+1}(G_{k,l}))$ has nilpotence class at most $\lfloor d / 2 \rfloor$.
+  \item \textbf{Class-3 abelianness:} For both $d = 2$ and $d = 3$, $\gamma_2(\ker(p_{k,l}^{(d)})) \subseteq \gamma_4(G_{k,l}^{(d)}) = \{1\}$, so $\ker(p_{k,l}^{(d)})$ is \emph{abelian}.
+  \item \textbf{Sharpness at $d = 4$:} Let $A_1 = \operatorname{diag}(1,2,3)$, $B_1 = \operatorname{diag}(1,4,9)$, $A_2 = J_3-I_3$, and $B_2=A_2^2$. These pairs commute within each column. The truncated unipotent group construction below shows that the image of $K_{2,2}$ is non-abelian in a group of nilpotency class at most four, so the bound is sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of the class-four witness]
+Let $R=\mathbb{Q}[t]/(t^5)$ and let $U=1+tM_3(R)$, with multiplication inherited from $M_3(R)$. Every element is invertible by a finite geometric series. Put $U_r=1+t^rM_3(R)$. The commutator inclusion $[U_r,U_s]\subseteq U_{r+s}$ and $U_5=\{1\}$ show that $U$ is nilpotent of class at most four.
+
+For a constant integer matrix $A$, write $g_A=I+tA$. Since $[A_1,B_1]_{\mathrm{mat}}=[A_2,B_2]_{\mathrm{mat}}=0$, the pairs $(g_{A_1},g_{B_1})$ and $(g_{A_2},g_{B_2})$ commute. Thus the assignments
+\[
+ x_{1,1}\mapsto g_{A_1},\quad x_{2,1}\mapsto g_{B_1},\quad
+ x_{1,2}\mapsto g_{A_2},\quad x_{2,2}\mapsto g_{B_2}
+\]
+define a homomorphism from $G_{2,2}=\mathbb{Z}^2*\mathbb{Z}^2$ to $U$, which factors through $G_{2,2}^{(4)}$.
+
+Use $[g,h]_{\mathrm{grp}}=ghg^{-1}h^{-1}$ for group commutators and $[A,B]_{\mathrm{mat}}=AB-BA$ for matrix commutators. Modulo terms of degree at least three,
+\[
+ [g_A,g_B]_{\mathrm{grp}}=I+t^2[A,B]_{\mathrm{mat}}+O(t^3).
+\]
+Consequently, for $u=[g_{A_1},g_{B_2}]_{\mathrm{grp}}$ and $v=[g_{B_1},g_{A_2}]_{\mathrm{grp}}$,
+\[
+ [u,v]_{\mathrm{grp}}=I+t^4[[A_1,B_2]_{\mathrm{mat}},[B_1,A_2]_{\mathrm{mat}}]_{\mathrm{mat}}\pmod{t^5}.
+\]
+A direct multiplication gives
+\[
+ [[A_1,B_2]_{\mathrm{mat}},[B_1,A_2]_{\mathrm{mat}}]_{\mathrm{mat}}
+ =\begin{pmatrix}0&-2&2\\2&0&-2\\-2&2&0\end{pmatrix}\neq0.
+\]
+The elements $u$ and $v$ are images of cross-row commutators, hence lie in the image of $K_{2,2}$. Their commutator is nontrivial, so the kernel in the class-four quotient is non-abelian. Together with the half-class bound, its nilpotence class is exactly two.
+\end{proof}
+
+\section{Formalization and Computational Checks}
+
+The supplied source package targets Lean 4.36.0, uses no Mathlib, and reports zero \texttt{sorry} declarations. The supplied build report states that \texttt{lake clean} followed by \texttt{lake build} succeeds. The theorem coverage is nevertheless partial: a successful build checks the declarations present in the source, not the mathematical constructions that the source does not define.
+
+\begin{table}[!htbp]
+\centering
+\caption{Actual scope of the Lean source package and Python checks.}
+\label{tab:verification}
+\small
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module} & \textbf{What is checked} & \textbf{What remains outside the formalization} \\
+\midrule
+\texttt{RelationComplex.lean} & Abstract short-exact-complex exactness and connecting-cycle lemmas; degree-three Koszul calculation; binomial ranks and Euler identity. & No concrete group rings, RAAG resolutions $R_\bullet$, column subcomplex $A_\bullet$, quotient $D_\bullet$, or identification $H_1(A)\cong K^{\mathrm{ab}}$. \\
+\texttt{NilpotentClass2.lean} & A coordinate operation with group axioms for the source model; projection, surjectivity, centrality, and a coordinate description of the kernel. & No universal-property proof identifying the model with the verbal free product; the target coordinate structure is not supplied with a complete group-structure proof or universal-property bridge. \\
+\texttt{NilpotentHigher.lean} & An abstract lower-central-series implication under explicit filtration hypotheses; a nonzero matrix Lie bracket. & No instantiation with the actual group kernel; the matrix Lie bracket alone is not the class-four group witness proved above. \\
+\texttt{Main.lean} & Packages the preceding abstract and coordinate-level statements. & It does not add the missing bridges to the original group-theoretic theorems. \\
+\texttt{verify\_mo320418.py} & Exact-arithmetic checks at finitely many parameter values, arithmetic identities on a finite grid, sample coordinate-law checks, and basis-count checks. & These computations do not prove exactness over $\mathbb{Z}[Q_{k,l}]$, universal group identities for all parameters, or the class-four group witness. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Accordingly, the Lean contribution is recorded as a partial formalization. The full mathematical proof in Sections 2--3 is not claimed to be formally verified end-to-end by this source package. The source package contains 735 Lean lines and 33 theorem declarations; those counts describe the code, not the scope of the verified mathematical result.
+
+\begin{thebibliography}{9}
+\bibitem{MO320418}
+Denis T., \emph{Map from coproduct of products to product of coproducts}, MathOverflow question 320418 (January 8, 2019), \url{https://mathoverflow.net/questions/320418/map-from-coproduct-of-products-to-product-of-coproducts}.
+
+\bibitem{LeftToSolve320418}
+Left to Solve, Problem \texttt{mo-320418}, \url{https://lefttosolve.com/p/mo-320418}.
+
+\bibitem{Brown1982}
+K. S. Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics \textbf{87}, Springer-Verlag, New York, 1982.
+\end{thebibliography}
+
+\end{document}

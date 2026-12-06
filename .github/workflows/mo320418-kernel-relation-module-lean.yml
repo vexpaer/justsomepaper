@@ -1,0 +1,75 @@
+name: MO320418 Kernel and Relation Module
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo320418-kernel-relation-module/**'
+      - '.github/workflows/mo320418-kernel-relation-module-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mo320418-kernel-relation-module/**'
+      - '.github/workflows/mo320418-kernel-relation-module-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract and build Lean bundle
+        run: |
+          mkdir -p /tmp/mo320418
+          unzip -q papers/mo320418-kernel-relation-module/MO320418_Lean_Source.zip -d /tmp/mo320418
+          cd /tmp/mo320418/mo320418
+          lake clean
+          lake build
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' .; then
+            echo "Unexpected proof placeholder or custom axiom declaration detected."
+            exit 1
+          fi
+      - name: Independent finite Python checks
+        run: python3 /tmp/mo320418/mo320418/verify_mo320418.py
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra
+      - name: Compile corrected manuscript
+        run: |
+          cd papers/mo320418-kernel-relation-module
+          pdflatex -halt-on-error -interaction=nonstopmode -jobname=manuscript paper.tex
+          pdflatex -halt-on-error -interaction=nonstopmode -jobname=manuscript paper.tex
+          mkdir -p "$GITHUB_WORKSPACE/build"
+          cp manuscript.pdf paper.tex MO320418_Lean_Source.zip "$GITHUB_WORKSPACE/build/"
+          cp RELEASE_NOTES.md "$GITHUB_WORKSPACE/build/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mo320418-release
+          path: build/
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mo320418-release
+          path: build/
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          TAG=mo320418-kernel-relation-module-v1.0.0
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "MO 320418 Kernel and Relation Module v1.0.0" --notes-file build/RELEASE_NOTES.md build/manuscript.pdf build/paper.tex build/MO320418_Lean_Source.zip
+          else
+            gh release upload "$TAG" build/manuscript.pdf build/paper.tex build/MO320418_Lean_Source.zip --clobber
+          fi

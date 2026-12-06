@@ -16,7 +16,7 @@ AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **V
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 83 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 29 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 6 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 25 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 26 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -31,13 +31,14 @@ Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover 
 
 Entries are grouped by subject rather than import date. Mathematical results, release status and verification scope are recorded separately. Provisional, conditional and partial results are identified in their entries and project READMEs. See [PRIORITY.md](PRIORITY.md) for novelty assessments.
 
-### Group theory (3)
+### Group theory (4)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
 | [MO 512552 — Normal subgroup densities](papers/mo512552-normal-subgroup-density/) | Provisional first complete resolution: every real in [0,1] occurs as an asymptotic normal-subgroup density of an infinite residually finite group | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo512552-normal-subgroup-density-v1.0.0) | [![MO 512552](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo512552-normal-subgroup-density-lean.yml?branch=main&label=MO%20512552)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml) | 🦌 **A** |
 | [MO 495690 — Frobenius embedding obstruction](papers/mo495690-frobenius-embedding/) | Provisional first counterexample family to the current Hall-π-restricted Question 1: for p=3 and q≡1 (mod 3) with (q−1)₂′>3, K_q has no automorphism of order \|C\|. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo495690-frobenius-embedding-v1.0.0) | [![MO 495690](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo495690-frobenius-embedding-lean.yml?branch=main&label=MO%20495690)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo495690-frobenius-embedding-lean.yml) | 🐈 **P** |
 | [MO 343351 — finite groups of cyclicality index 3](papers/mo343351-cyclicality-index-3/) | Provisional first complete classification: every finite group with CI(G)=3 is solvable and belongs to 17 structural families (19 constructors) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo343351-cyclicality-index-3-v1.0.0) | [![MO 343351](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo343351-cyclicality-index-3-lean.yml?branch=main&label=MO%20343351)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo343351-cyclicality-index-3-lean.yml) | 🦌 **A** |
+| [MO 320418 — coproduct/product kernel](papers/mo320418-kernel-relation-module/) | Provisional first relation-module resolution with ranks binom(k,r)(l^r-l); class-two kernel rank binom(k,2)(l^2-l); half-class bound, sharp at class four. Lean package is partial. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo320418-kernel-relation-module-v1.0.0) | [![MO 320418](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo320418-kernel-relation-module-lean.yml?branch=main&label=MO%20320418)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo320418-kernel-relation-module-lean.yml) | 🥚 Pending |
 
 ### Commutative algebra (2)
 

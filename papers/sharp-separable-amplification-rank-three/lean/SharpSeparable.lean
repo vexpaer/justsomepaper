@@ -210,8 +210,9 @@ theorem threePairEquality (a b c x y z : ℝ)
     (mul_nonneg (mul_nonneg ha hb) (sq_nonneg (x*y)))
     (mul_nonneg (mul_nonneg ha hc) (sq_nonneg (x*z))))
     (mul_nonneg (mul_nonneg hb hc) (sq_nonneg (y*z)))
-  have hcs : T^2 ≤ S*Q := weightedPairs (a*b) (a*c) (b*c) (x*y) (x*z) (y*z)
-    (mul_nonneg ha hb) (mul_nonneg ha hc) (mul_nonneg hb hc)
+  have hcs : T^2 ≤ S*Q := by
+    simpa only [T,S,Q,mul_assoc] using weightedPairs (a*b) (a*c) (b*c) (x*y) (x*z) (y*z)
+      (mul_nonneg ha hb) (mul_nonneg ha hc) (mul_nonneg hb hc)
   have hsq := mul_nonneg (sub_nonneg.mpr hs) hq
   have hpair : T^2 ≤ Q := by nlinarith only [hcs,hsq]
   have hv : 3*Q ≤ V^2 := by
@@ -774,14 +775,9 @@ theorem psdAnticommutingZero (P D : Matrix n n ℂ)
   have htrace := congrArg (fun X : Matrix n n ℂ => Matrix.trace (X*D)) h
   rw [Matrix.add_mul,Matrix.trace_add,Matrix.zero_mul,Matrix.trace_zero,
     Matrix.mul_assoc P D D,Matrix.trace_mul_cycle D P D] at htrace
+  rw [Matrix.trace_mul_comm (D*D) P] at htrace
   have ht : Matrix.trace (P*(D*D))=0 := by
-    apply Complex.ext
-    · have hh := congrArg Complex.re htrace
-      simp only [Complex.add_re,Complex.zero_re,Matrix.mul_assoc] at hh
-      linarith only [hh]
-    · have hh := congrArg Complex.im htrace
-      simp only [Complex.add_im,Complex.zero_im,Matrix.mul_assoc] at hh
-      linarith only [hh]
+    exact add_self_eq_zero.mp htrace
   have hd2 := Matrix.posSemidef_conjTranspose_mul_self D
   rw [hD.eq] at hd2
   have hzero := psdTraceZeroProduct P (D*D) hP hd2 ht

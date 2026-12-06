@@ -265,3 +265,9 @@ import SharpSeparable
 #print axioms SharpSeparable.wernerHolevoTranspose
 #print axioms SharpSeparable.qutritGroupedAttains
 #print axioms SharpSeparable.qutritSharpness
+
+#print axioms SharpSeparable.conjugateEntriesCoisometry
+#print axioms SharpSeparable.transposeRangeProduct
+#print axioms SharpSeparable.rankThreeNormalFormTranspose
+#print axioms SharpSeparable.spectatorFilterIntertwines
+#print axioms SharpSeparable.saturatedSpectatorFilter

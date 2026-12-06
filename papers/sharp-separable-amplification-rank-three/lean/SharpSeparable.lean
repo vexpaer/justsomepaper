@@ -4604,4 +4604,100 @@ theorem qutritSharpness :
 
 end Sharpness
 
+
+section UnitaryNormalForm
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem conjugateEntriesCoisometry {r : Type*} [Fintype r] [DecidableEq r]
+    (W : Matrix n r ℂ) (hW : W*Wᴴ=1) :
+    conjugateEntries W*(conjugateEntries W)ᴴ=1 := by
+  ext i j
+  have h := congrArg (fun M : Matrix n n ℂ => M j i) hW
+  simp only [Matrix.mul_apply,Matrix.conjTranspose_apply,conjugateEntries,star_star]
+  simpa only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.one_apply,eq_comm,mul_comm] using h
+
+theorem transposeRangeProduct {r : Type*} [Fintype r]
+    (A B : Matrix n r ℂ) :
+    (A*Bᴴ)ᵀ=conjugateEntries B*(conjugateEntries A)ᴴ := by
+  ext i j
+  simp only [Matrix.transpose_apply,Matrix.mul_apply,Matrix.conjTranspose_apply,
+    conjugateEntries,star_star]
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+/-- Both normalized compressed operators have the same normal form,
+because the explicitly constructed normal form is stable under transpose. -/
+theorem rankThreeNormalFormTranspose (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (h : rankThreeNormalForm J) : rankThreeNormalForm Jᵀ := by
+  obtain ⟨k,W,hcard,hW1,hV,hdiag,hoff⟩ := h
+  let W' := fun i => conjugateEntries (W i)
+  refine ⟨k,W',hcard,fun i => conjugateEntriesIsometry _ (hW1 i),?_,?_,?_⟩
+  · exact ⟨conjugateEntriesIsometry _ hV.1,conjugateEntriesCoisometry _ hV.2⟩
+  · intro i
+    have he : operatorBlock Jᵀ i i=(operatorBlock J i i)ᵀ := rfl
+    rw [he,hdiag,Matrix.transpose_sub,Matrix.transpose_one,transposeRangeProduct]
+    rfl
+  · intro i j hij
+    have he : operatorBlock Jᵀ i j=(operatorBlock J j i)ᵀ := rfl
+    rw [he,hoff j i (Ne.symm hij),Matrix.transpose_neg,transposeRangeProduct]
+    rfl
+
+/-- All three spectator restrictions are identified by the very same
+partial-isometry bases appearing in the normal form. -/
+theorem spectatorFilterIntertwines {r : Type*} [Fintype r] [DecidableEq r]
+    (C : Matrix n n ℂ) (W : Fin 3 → Matrix n r ℂ)
+    (hW : ∀ i, (W i)ᴴ*W i=1)
+    (hcomm : ∀ i j, C*(W i*(W j)ᴴ)=(W i*(W j)ᴴ)*C) :
+    ∃ T : Matrix r r ℂ, ∀ i, C*W i=W i*T := by
+  let T := (W 0)ᴴ*C*W 0
+  refine ⟨T,?_⟩
+  intro i
+  have h := congrArg (fun M : Matrix n n ℂ => M*W 0) (hcomm i 0)
+  have h1 : (C*(W i*(W 0)ᴴ))*W 0=C*W i := by
+    simp only [Matrix.mul_assoc]
+    rw [hW 0,Matrix.mul_one]
+  have h2 : ((W i*(W 0)ᴴ)*C)*W 0=W i*T := by
+    dsimp [T]
+    simp only [Matrix.mul_assoc]
+  exact h1.symm.trans (h.trans h2)
+
+set_option maxHeartbeats 4000000 in
+/-- The saturating filter has the same spectator restriction on each
+of the three orthogonal summands. -/
+theorem saturatedSpectatorFilter (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0<b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J))
+    (he : tracePair (firstFiltered a (secondFiltered (secondDiagonal b) J))
+      (firstFiltered a (secondFiltered (secondDiagonal b) J))=4/3) :
+    ∃ (k : ℕ) (W : Fin 3 → Matrix n (Fin k) ℂ) (T : Matrix (Fin k) (Fin k) ℂ),
+      Fintype.card n=3*k ∧ (∀ i, (W i)ᴴ*W i=1) ∧
+      (let V : Matrix n (Fin 3 × Fin k) ℂ := fun x p => W p.1 x p.2
+       Vᴴ*V=1 ∧ V*Vᴴ=1) ∧
+      (∀ i, operatorBlock J i i=1-W i*(W i)ᴴ) ∧
+      (∀ i j, i≠j → operatorBlock J i j= -(W j*(W i)ᴴ)) ∧
+      (∀ i, secondDiagonal b*W i=W i*T) := by
+  obtain ⟨_,k,W,hcard,hW,hV,hdiag,hoff⟩ :=
+    saturatedOperatorWernerHolevoBlocks a b ha hb han hbn J hJ hD he
+  obtain ⟨_,_,hE,hs,hi,ho,hcom⟩ := saturatedOperatorProjections a b ha hb han hbn J hJ hD he
+  have hZ := saturatedOperatorPartialIsometries a b ha hb han hbn J hJ hD he
+  have hc (i j : Fin 3) :
+      secondDiagonal b*(W i*(W j)ᴴ)=(W i*(W j)ᴴ)*secondDiagonal b := by
+    by_cases hij : i=j
+    · subst j
+      have h := hcom i
+      change (1-operatorBlock J i i)*secondDiagonal b=secondDiagonal b*(1-operatorBlock J i i) at h
+      rw [hdiag,sub_sub_cancel] at h
+      exact h.symm
+    · have h := (hZ j i (Ne.symm hij)).2.2.2.2
+      rw [hoff j i (Ne.symm hij),Matrix.neg_mul,Matrix.mul_neg] at h
+      exact (neg_injective h).symm
+  obtain ⟨T,hT⟩ := spectatorFilterIntertwines (secondDiagonal b) W hW hc
+  exact ⟨k,W,T,hcard,hW,hV,hdiag,hoff,hT⟩
+
+end UnitaryNormalForm
+
 end SharpSeparable

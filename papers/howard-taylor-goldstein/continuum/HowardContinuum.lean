@@ -1046,7 +1046,7 @@ theorem finite_cutoff_assembly {ι : Type*} (s : Finset ι)
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hupper
   have hsumI : (∫ z in (0:ℝ)..D, N z) =
       ∑ i ∈ s, ∫ z in (0:ℝ)..D, (χ i z)^2*m z := by
-    exact intervalIntegral.integral_finsetSum s hci
+    exact intervalIntegral.integral_finsetSum hci
   rw [hsumI, ← hid] at hupper
   have hsum := Finset.sum_le_sum hlocal
   rw [← Finset.mul_sum, ← Finset.sum_mul] at hsum
@@ -1054,7 +1054,8 @@ theorem finite_cutoff_assembly {ι : Type*} (s : Finset ι)
   have htarget : k*(k*(∫ z in (0:ℝ)..D, m z)) ≤
       (2*C*(∑ i ∈ s, B i))*(k*(∫ z in (0:ℝ)..D, m z)) := by
     nlinarith
-  exact (mul_le_mul_right₀ (mul_pos hk hpos)).mp htarget
+  by_contra! hh
+  exact (not_lt_of_ge htarget) (mul_lt_mul_of_pos_right hh (mul_pos hk hpos))
 
 
 def powerMode (P : Profile) (p : ℝ) (c : ℂ) (W : ℝ → ℂ) (z : ℝ) : ℂ :=

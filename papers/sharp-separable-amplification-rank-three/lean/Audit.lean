@@ -180,3 +180,10 @@ import SharpSeparable
 #print axioms SharpSeparable.groupedRankTwoBound
 #print axioms SharpSeparable.testerRankPositive
 #print axioms SharpSeparable.groupedRankBound
+
+#print axioms SharpSeparable.quadraticReindex
+#print axioms SharpSeparable.swapPartiesPsd
+#print axioms SharpSeparable.swapPartiesProductPositive
+#print axioms SharpSeparable.swapPartiesOverlap
+#print axioms SharpSeparable.groupedSwapExpectation
+#print axioms SharpSeparable.groupedMinimumRankBound

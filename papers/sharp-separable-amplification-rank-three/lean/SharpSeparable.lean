@@ -2857,6 +2857,88 @@ theorem groupedRankBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
 
 end GroupedTester
 
+section SwapParties
+
+variable {p q p' q' : Type*} [Fintype p] [DecidableEq p] [Fintype q] [DecidableEq q]
+  [Fintype p'] [DecidableEq p'] [Fintype q'] [DecidableEq q']
+
+/-- Reindex an actual quadratic form along an equivalence of finite coordinates. -/
+theorem quadraticReindex {α β : Type*} [Fintype α] [Fintype β]
+    (e : α ≃ β) (M : Matrix β β ℂ) (x : β → ℂ) :
+    star (x ∘ e) ⬝ᵥ (M.submatrix e e *ᵥ (x ∘ e)) =
+      star x ⬝ᵥ (M *ᵥ x) := by
+  rw [Matrix.submatrix_mulVec_equiv]
+  have hx : (x ∘ e) ∘ e.symm=x := by ext i; simp
+  rw [hx]
+  change (star x ∘ e) ⬝ᵥ ((M *ᵥ x) ∘ e)=_
+  exact comp_equiv_dotProduct_comp_equiv _ _ e
+
+def swapParties (J : Matrix (p × q) (p × q) ℂ) : Matrix (q × p) (q × p) ℂ :=
+  J.submatrix (Equiv.prodComm q p) (Equiv.prodComm q p)
+
+theorem swapPartiesPsd (J : Matrix (p × q) (p × q) ℂ) (hJ : J.PosSemidef) :
+    (swapParties J).PosSemidef := hJ.submatrix _
+
+theorem swapPartiesProductPositive (J : Matrix (p × q) (p × q) ℂ) (hJ : productPositive J) :
+    productPositive (swapParties J) := by
+  refine ⟨hJ.1.submatrix _,?_⟩
+  intro y x
+  have he : productVector y x = productVector x y ∘ Equiv.prodComm q p := by
+    ext z
+    exact mul_comm _ _
+  rw [he,swapParties,quadraticReindex]
+  exact hJ.2 x y
+
+theorem swapPartiesOverlap (J : Matrix (p × q) (p × q) ℂ) (u : ℝ)
+    (hJ : overlapAtMost J u) : overlapAtMost (swapParties J) u := by
+  have h := swapPartiesProductPositive _ hJ
+  have he : swapParties (u • (1:Matrix (p × q) (p × q) ℂ)-J) =
+      u • (1:Matrix (q × p) (q × p) ℂ)-swapParties J := by
+    ext i j
+    simp only [swapParties,Matrix.submatrix_apply,Matrix.sub_apply,Matrix.smul_apply]
+    have h1 : (1:Matrix (p × q) (p × q) ℂ) ((Equiv.prodComm q p) i) ((Equiv.prodComm q p) j) =
+        (1:Matrix (q × p) (q × p) ℂ) i j := by
+      simp only [Matrix.one_apply,Equiv.apply_eq_iff_eq]
+    rw [h1]
+  rw [he] at h
+  exact h
+
+theorem groupedSwapExpectation (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ) :
+    star (groupedTester Y X) ⬝ᵥ
+      (Matrix.kronecker (swapParties J) (swapParties K) *ᵥ groupedTester Y X) =
+      star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y) := by
+  let e := Equiv.prodCongr (Equiv.prodComm q p) (Equiv.prodComm q' p')
+  have he : groupedTester Y X=groupedTester X Y ∘ e := by
+    ext z
+    exact mul_comm _ _
+  have hm : Matrix.kronecker (swapParties J) (swapParties K) =
+      (Matrix.kronecker J K).submatrix e e := rfl
+  rw [he,hm,quadraticReindex]
+
+set_option maxHeartbeats 4000000 in
+/-- The full amplification inequality for the smaller of the two actual
+tester matrix ranks, with arbitrary finite complex bipartite operators. -/
+theorem groupedMinimumRankBound (X : Matrix p p' ℂ) (Y : Matrix q q' ℂ)
+    (hX : testerNormSq X=1) (hY : testerNormSq Y=1)
+    (J : Matrix (p × q) (p × q) ℂ) (K : Matrix (p' × q') (p' × q') ℂ)
+    (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hJ : J.PosSemidef) (hK : K.PosSemidef)
+    (hJD : overlapAtMost J u) (hKD : overlapAtMost K v) :
+    (star (groupedTester X Y) ⬝ᵥ (Matrix.kronecker J K *ᵥ groupedTester X Y)).re ≤
+      amplificationConstant (min X.rank Y.rank)*u*v := by
+  by_cases h : X.rank ≤ Y.rank
+  · rw [min_eq_left h]
+    exact groupedRankBound X Y hX hY J K u v hu hv hJ hK hJD hKD
+  · rw [min_eq_right (le_of_not_ge h)]
+    rw [← groupedSwapExpectation X Y J K]
+    exact groupedRankBound Y X hY hX (swapParties J) (swapParties K) u v hu hv
+      (swapPartiesPsd J hJ) (swapPartiesPsd K hK)
+      (swapPartiesOverlap J u hJD) (swapPartiesOverlap K v hKD)
+
+end SwapParties
+
+
 
 
 

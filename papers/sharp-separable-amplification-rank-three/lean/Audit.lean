@@ -255,3 +255,13 @@ import SharpSeparable
 #print axioms SharpSeparable.sharpRankThreeRigidity
 #print axioms SharpSeparable.separableOverlapSwap
 #print axioms SharpSeparable.sharpMinimumRankThreeDivisibility
+
+#print axioms SharpSeparable.flatTesterRank
+#print axioms SharpSeparable.flatTesterNorm
+#print axioms SharpSeparable.flatTesterPaired
+#print axioms SharpSeparable.identitySeparableOverlap
+#print axioms SharpSeparable.flatIdentityAttains
+#print axioms SharpSeparable.qutritWernerHolevoOverlap
+#print axioms SharpSeparable.wernerHolevoTranspose
+#print axioms SharpSeparable.qutritGroupedAttains
+#print axioms SharpSeparable.qutritSharpness

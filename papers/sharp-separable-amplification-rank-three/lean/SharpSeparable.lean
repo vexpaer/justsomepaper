@@ -4470,4 +4470,139 @@ theorem sharpMinimumRankThreeDivisibility (X : Matrix p p' ℂ) (Y : Matrix q q'
 
 end FinalTheorems
 
+
+section Sharpness
+
+noncomputable def flatTester (r : ℕ) : Matrix (Fin r) (Fin r) ℂ :=
+  Matrix.diagonal (fun _ => ((1/Real.sqrt (r:ℝ):ℝ):ℂ))
+
+theorem flatTesterRank (r : ℕ) (hr : 0<r) : (flatTester r).rank=r := by
+  classical
+  unfold flatTester
+  rw [Matrix.rank_diagonal]
+  have hn : ((1/Real.sqrt (r:ℝ):ℝ):ℂ)≠0 := by
+    exact_mod_cast (one_div_pos.mpr (Real.sqrt_pos.2 (by exact_mod_cast hr))).ne'
+  let e : {i : Fin r // ((1/Real.sqrt (r:ℝ):ℝ):ℂ)≠0} ≃ Fin r :=
+    { toFun := Subtype.val, invFun := fun i => ⟨i,hn⟩,
+      left_inv := fun i => Subtype.ext rfl, right_inv := fun _ => rfl }
+  exact (Fintype.card_congr e).trans (Fintype.card_fin r)
+
+theorem flatTesterNorm (r : ℕ) (hr : 0<r) : testerNormSq (flatTester r)=1 := by
+  let a : Fin r → ℝ := fun _ => 1/Real.sqrt (r:ℝ)
+  have he : flatTester r=(1:Matrix (Fin r) (Fin r) ℂ)*Matrix.diagonal (fun k => (a k:ℂ))*
+    (1:Matrix (Fin r) (Fin r) ℂ)ᴴ := by simp [flatTester,a]
+  rw [svdTesterNorm (flatTester r) 1 1 a (by simp) (by simp) he]
+  have hpos : 0<(r:ℝ) := by exact_mod_cast hr
+  simp only [a,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
+    div_pow,Real.sq_sqrt hpos.le,one_pow]
+  field_simp [hpos.ne']
+
+theorem flatTesterPaired (r : ℕ) (hr : 0<r) :
+    groupedTester (flatTester r) (flatTester r)=
+      pairedVector (fun _ : Fin r × Fin r => 1/(r:ℝ)) := by
+  have hp : 0<(r:ℝ) := by exact_mod_cast hr
+  ext ⟨⟨i,j⟩,⟨k,l⟩⟩
+  by_cases hik : i=k <;> by_cases hjl : j=l
+  all_goals simp [groupedTester,flatTester,Matrix.diagonal_apply,pairedVector,hik,hjl,Prod.mk.injEq]
+  rw [← Complex.ofReal_mul]
+  congr 1
+  rw [← pow_two,div_pow,Real.sq_sqrt hp.le,one_pow]
+
+theorem identitySeparableOverlap {m n : Type*} [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] [Nonempty m] [Nonempty n] :
+    separableOverlap (1:Matrix (m × n) (m × n) ℂ)=1 := by
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest (1:Matrix (m × n) (m × n) ℂ)).1
+  rw [productIdentityExpectation,hx,hy,mul_one] at he
+  exact he.symm
+
+theorem flatIdentityAttains (r : ℕ) (hr : 0<r) :
+    (star (groupedTester (flatTester r) (flatTester r)) ⬝ᵥ
+      (Matrix.kronecker (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) 1 *ᵥ
+        groupedTester (flatTester r) (flatTester r))).re=1 := by
+  rw [flatTesterPaired r hr,pairedExpectation]
+  have hpos : 0<(r:ℝ) := by exact_mod_cast hr
+  have hh : (∑ p : Fin r × Fin r, ∑ q : Fin r × Fin r,
+    ((1/(r:ℝ):ℝ):ℂ)*((1/(r:ℝ):ℝ):ℂ)*
+      (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) p q*
+      (1:Matrix (Fin r × Fin r) (Fin r × Fin r) ℂ) p q) =
+      ((r:ℂ)*(r:ℂ))*(((1/(r:ℝ):ℝ):ℂ)*((1/(r:ℝ):ℝ):ℂ)) := by
+    simp [Matrix.one_apply,Fintype.card_prod]
+    ring
+  rw [hh]
+  have hn : (r:ℂ)≠0 := by exact_mod_cast (Nat.ne_of_gt hr)
+  have he : ((r:ℂ)*(r:ℂ))*(((1/(r:ℝ):ℝ):ℂ)*((1/(r:ℝ):ℝ):ℂ))=1 := by
+    push_cast
+    field_simp [hn]
+  rw [he]
+  norm_num
+
+theorem qutritWernerHolevoOverlap :
+    separableOverlap (wernerHolevo (n:=Fin 3))=1 := by
+  have hu := (overlapAtMostIffUnit (wernerHolevo (n:=Fin 3)) wernerHolevoHermitian 1).mp
+    (by simpa [overlapAtMost] using (wernerHolevoDeficit (n:=Fin 3)))
+  obtain ⟨x,y,hx,hy,he⟩ := (separableOverlapGreatest (wernerHolevo (n:=Fin 3))).1
+  have hle := hu x y hx hy
+  rw [he] at hle
+  apply le_antisymm hle
+  let x0 : Fin 3 → ℂ := fun i => if i=0 then 1 else 0
+  let y1 : Fin 3 → ℂ := fun j => if j=1 then 1 else 0
+  have hxy : productVector x0 y1 = fun p : Fin 3 × Fin 3 => if p=(0,1) then 1 else 0 := by
+    ext ⟨i,j⟩
+    by_cases hi : i=0 <;> by_cases hj : j=1 <;>
+      simp [productVector,x0,y1,hi,hj,Prod.mk.injEq]
+  have he' : productExpectation (wernerHolevo (n:=Fin 3)) x0 y1=1 := by
+    unfold productExpectation
+    rw [hxy]
+    simp [dotProduct,Matrix.mulVec,wernerHolevo,exchange,Matrix.one_apply]
+  exact (separableOverlapGreatest (wernerHolevo (n:=Fin 3))).2
+    ⟨x0,y1,basisVectorNorm 0,basisVectorNorm 1,he'⟩
+
+theorem wernerHolevoTranspose {n : Type*} [Fintype n] [DecidableEq n] :
+    (wernerHolevo (n:=n))ᵀ=wernerHolevo := by
+  ext ⟨i,j⟩ ⟨k,l⟩
+  simp only [Matrix.transpose_apply,wernerHolevo,Matrix.sub_apply,exchange,Matrix.one_apply,Prod.mk.injEq]
+  congr 1 <;> congr 1 <;> exact propext (by aesop)
+
+theorem qutritGroupedAttains :
+    (star (groupedTester (flatTester 3) (flatTester 3)) ⬝ᵥ
+      (Matrix.kronecker (wernerHolevo (n:=Fin 3)) wernerHolevo *ᵥ
+        groupedTester (flatTester 3) (flatTester 3))).re=4/3 := by
+  rw [flatTesterPaired 3 (by decide),pairedExpectation]
+  let J := wernerHolevo (n:=Fin 3)
+  have hsym (p q : Fin 3 × Fin 3) : J p q=J q p := by
+    exact (congrArg (fun M : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ => M q p)
+      (wernerHolevoTranspose (n:=Fin 3)))
+  have he : (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3,
+    ((1/(3:ℝ):ℝ):ℂ)*((1/(3:ℝ):ℝ):ℂ)*J p q*J p q)=Matrix.trace (J*J)/9 := by
+    simp only [Matrix.trace,Matrix.diag_apply,Matrix.mul_apply]
+    rw [div_eq_mul_inv,Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro p hp
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro q hq
+    rw [hsym q p]
+    norm_num
+    <;> ring
+  change (∑ p : Fin 3 × Fin 3, ∑ q : Fin 3 × Fin 3,
+    ((1/(3:ℝ):ℝ):ℂ)*((1/(3:ℝ):ℝ):ℂ)*J p q*J p q).re=_
+  rw [he]
+  exact qutritWernerHolevoAttains
+
+/-- Sharpness at rank three for the identical positive pair and actual
+normalized unit testers and actual maximum separable overlap. -/
+theorem qutritSharpness :
+    (flatTester 3).rank=3 ∧ testerNormSq (flatTester 3)=1 ∧
+      (wernerHolevo (n:=Fin 3)).PosSemidef ∧
+      separableOverlap (wernerHolevo (n:=Fin 3))=1 ∧
+      (star (groupedTester (flatTester 3) (flatTester 3)) ⬝ᵥ
+        (Matrix.kronecker (wernerHolevo (n:=Fin 3)) wernerHolevo *ᵥ
+          groupedTester (flatTester 3) (flatTester 3))).re =
+          (4/3)*separableOverlap (wernerHolevo (n:=Fin 3))*separableOverlap (wernerHolevo (n:=Fin 3)) := by
+  refine ⟨flatTesterRank 3 (by decide),flatTesterNorm 3 (by decide),wernerHolevoPsd,qutritWernerHolevoOverlap,?_⟩
+  rw [qutritWernerHolevoOverlap,mul_one,mul_one]
+  exact qutritGroupedAttains
+
+end Sharpness
+
 end SharpSeparable

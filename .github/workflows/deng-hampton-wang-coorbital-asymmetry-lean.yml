@@ -1,0 +1,84 @@
+name: Deng–Hampton–Wang coorbital asymmetry — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/deng-hampton-wang-coorbital-asymmetry/**'
+      - '.github/workflows/deng-hampton-wang-coorbital-asymmetry-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/deng-hampton-wang-coorbital-asymmetry/**'
+      - '.github/workflows/deng-hampton-wang-coorbital-asymmetry-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python verification dependencies
+        run: python -m pip install --disable-pip-version-check numpy scipy sympy
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean and audit main theorem axioms
+        working-directory: papers/deng-hampton-wang-coorbital-asymmetry
+        run: |
+          set -euo pipefail
+          unzip -q original_delivery.zip -d extracted
+          cd extracted/round26_vortex_coorbital_asymmetry/lean_vortex_asymmetry
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' .; then exit 1; fi
+          lake clean
+          lake build
+          cat > Audit.lean <<'LEAN'
+          import VortexAsym
+          #print axioms VortexAsym.vortex_coorbital_asymmetry
+          #print axioms VortexAsym.newtonian_coorbital_asymmetry
+          #print axioms VortexAsym.homogeneous_coorbital_asymmetry
+          LEAN
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          output = pathlib.Path('lean-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ('vortex_coorbital_asymmetry', 'newtonian_coorbital_asymmetry', 'homogeneous_coorbital_asymmetry'):
+              matches = [line for line in output.splitlines() if f"VortexAsym.{name}'" in line and ('depends on axioms:' in line or 'does not depend on any axioms' in line)]
+              assert len(matches) == 1, (name, matches)
+              match = re.search(r'depends on axioms:\s*\[([^\]]*)\]', matches[0])
+              if match:
+                  actual = {item.strip() for item in match.group(1).split(',') if item.strip()}
+                  assert actual <= allowed, (name, actual)
+          PY
+          cd ../../..
+          python3 verify_coorbital_vortex.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coorbital-lean-axioms
+          path: papers/deng-hampton-wang-coorbital-asymmetry/extracted/round26_vortex_coorbital_asymmetry/lean_vortex_asymmetry/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=deng-hampton-wang-coorbital-asymmetry-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          mkdir -p release-assets
+          cp papers/deng-hampton-wang-coorbital-asymmetry/paper.pdf release-assets/
+          cp papers/deng-hampton-wang-coorbital-asymmetry/original_delivery.zip release-assets/
+          cp papers/deng-hampton-wang-coorbital-asymmetry/verify_coorbital_vortex.py release-assets/
+          cp papers/deng-hampton-wang-coorbital-asymmetry/SCOPE_AUDIT.md release-assets/
+          gh release create "$tag" release-assets/* --target "$(git rev-parse HEAD)" --title 'Deng–Hampton–Wang coorbital asymmetry v1.0.0' --notes 'Provisional priority: variational proof for all even N ≥ 4 and all real s ≥ 2. The Newtonian s = 3 all-even case was proved by Chuang (2026), DOI 10.5281/zenodo.24051852. Lean covers integer s ≥ 2; see SCOPE_AUDIT.md for the precise scope and prior-art distinctions.'

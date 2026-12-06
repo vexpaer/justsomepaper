@@ -289,3 +289,6 @@ import SharpSeparable
 
 #print axioms SharpSeparable.secondLocalCompressBlock
 #print axioms SharpSeparable.rankThreeNormalFormUnitary
+
+#print axioms SharpSeparable.spectatorFilterMatrixForm
+#print axioms SharpSeparable.spectatorFilterSquareForm

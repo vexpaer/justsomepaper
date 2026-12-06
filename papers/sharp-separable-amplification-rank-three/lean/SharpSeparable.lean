@@ -5015,4 +5015,53 @@ theorem rankThreeNormalFormUnitary (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
 
 end ExplicitLocalUnitary
 
+
+section SpectatorDiagonalForm
+
+variable {n r : Type*} [Fintype n] [DecidableEq n] [Fintype r] [DecidableEq r]
+
+/-- The same orthonormal ranges which identify the extremal operator
+also conjugate its Schmidt filter into three identical blocks. -/
+theorem spectatorFilterMatrixForm (C : Matrix n n ℂ)
+    (W : Fin 3 → Matrix n r ℂ) (T : Matrix r r ℂ)
+    (hV : (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)ᴴ*
+      (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)=1)
+    (hT : ∀ i, C*W i=W i*T) :
+    let V : Matrix n (Fin 3 × r) ℂ := fun x p => W p.1 x p.2
+    Vᴴ*C*V=referenceOperator (m:=Fin 3) T := by
+  let V : Matrix n (Fin 3 × r) ℂ := fun x p => W p.1 x p.2
+  have h : C*V=V*referenceOperator (m:=Fin 3) T := by
+    ext x ⟨i,j⟩
+    change (C*W i) x j=_
+    rw [hT i]
+    simp only [Matrix.mul_apply,referenceOperator,Fintype.sum_prod_type,V,mul_ite,mul_zero]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro b hb hbi
+      simp [hbi]
+    · simp
+  change Vᴴ*C*V=_
+  rw [Matrix.mul_assoc,h,← Matrix.mul_assoc,hV,Matrix.one_mul]
+
+theorem spectatorFilterSquareForm (C : Matrix n n ℂ) (W : Fin 3 → Matrix n r ℂ)
+    (T : Matrix r r ℂ)
+    (hV1 : (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)ᴴ*
+      (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)=1)
+    (hV2 : (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)*
+      (fun x (p : Fin 3 × r) => W p.1 x p.2 : Matrix n (Fin 3 × r) ℂ)ᴴ=1)
+    (hT : ∀ i, C*W i=W i*T) :
+    let V : Matrix n (Fin 3 × r) ℂ := fun x p => W p.1 x p.2
+    Vᴴ*(C*C)*V=referenceOperator (m:=Fin 3) (T*T) := by
+  let V : Matrix n (Fin 3 × r) ℂ := fun x p => W p.1 x p.2
+  have h := spectatorFilterMatrixForm C W T hV1 hT
+  change Vᴴ*C*V=referenceOperator (m:=Fin 3) T at h
+  change V*Vᴴ=1 at hV2
+  change Vᴴ*(C*C)*V=_
+  calc
+    _=Vᴴ*C*(V*Vᴴ)*C*V := by rw [hV2,Matrix.mul_one]; noncomm_ring
+    _=(Vᴴ*C*V)*(Vᴴ*C*V) := by noncomm_ring
+    _=_ := by rw [h,referenceMul]
+
+end SpectatorDiagonalForm
+
 end SharpSeparable

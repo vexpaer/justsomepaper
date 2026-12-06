@@ -1037,7 +1037,13 @@ theorem weightedAveragePsd (s : ℝ) (hs : 0 < s) (A B : Matrix n n ℂ)
     (weightedAverage s A B).PosSemidef := by
   have h := (hA.smul (α := ℝ) (show 0 ≤ s/2 by positivity)).add
     (hB.smul (α := ℝ) (show 0 ≤ 1/(2*s) by positivity))
-  simpa only [weightedAverage,RCLike.real_smul_eq_coe_smul (K := ℂ)] using h
+  have he : weightedAverage s A B = (s/2 : ℝ) • A+(1/(2*s):ℝ) • B := by
+    ext i j
+    have hs (r : ℝ) (z : ℂ) : r • z = (r:ℂ)*z := by
+      exact RCLike.real_smul_eq_coe_mul (K := ℂ) r z
+    simp only [weightedAverage,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,hs]
+  rw [he]
+  exact h
 
 /-- A PSD product sum can vanish only when each product vanishes. -/
 theorem psdSumAnnihilate (A B C : Matrix n n ℂ)
@@ -1087,9 +1093,11 @@ theorem saturatedPairSupport (B P Q T H L : Matrix n n ℂ)
   obtain ⟨hsp,hsm,hslp,hslm⟩ := hD 1 (by norm_num)
   have hH : H.IsHermitian := by
     have h := hrp.isHermitian.sub hR.isHermitian
+    change (R+H-R).IsHermitian at h
     simpa only [add_sub_cancel_left] using h
   have hL : L.IsHermitian := by
     have h := hrlp.isHermitian.sub hR.isHermitian
+    change (R+L-R).IsHermitian at h
     simpa only [add_sub_cancel_left] using h
   have hu0 := psdTracePair (B-P) P hUP hP
   have hv0 := psdTracePair B P hB hP

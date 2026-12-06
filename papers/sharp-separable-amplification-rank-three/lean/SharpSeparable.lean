@@ -2570,7 +2570,7 @@ theorem conjugateEntriesIsometry (W : Matrix p s ℂ)
     Matrix.conjTranspose (conjugateEntries W)*conjugateEntries W=1 := by
   ext i j
   have h := congrArg (fun M : Matrix s s ℂ => M j i) hW
-  change (∑ k, W k i * star (W k j)) = (1 : Matrix s s ℂ) i j
+  simp only [Matrix.mul_apply,Matrix.conjTranspose_apply,conjugateEntries,star_star]
   simpa only [Matrix.mul_apply,Matrix.conjTranspose_apply,Matrix.one_apply,eq_comm,
     mul_comm] using h
 
@@ -2578,7 +2578,9 @@ theorem svdEntry (X : Matrix p p' ℂ) (U : Matrix p s ℂ) (W : Matrix p' s ℂ
     (h : X=U*Matrix.diagonal (fun k => (a k:ℂ))*Matrix.conjTranspose W) (i : p) (j : p') :
     X i j=∑ k, (a k:ℂ)*U i k*conjugateEntries W j k := by
   rw [h]
-  simp only [Matrix.mul_apply,Matrix.mul_diagonal,Matrix.conjTranspose_apply,conjugateEntries]
+  change (∑ k, (U*Matrix.diagonal (fun k => (a k:ℂ))) i k*star (W j k)) =
+    ∑ k, (a k:ℂ)*U i k*star (W j k)
+  simp_rw [Matrix.mul_diagonal]
   apply Finset.sum_congr rfl
   intro k hk
   ring
@@ -2634,9 +2636,8 @@ theorem svdTesterNorm (X : Matrix p p' ℂ) (U : Matrix p s ℂ) (W : Matrix p' 
   have h :
       W*(D*Matrix.conjTranspose U)*(U*D*Matrix.conjTranspose W) =
         W*(D*D)*Matrix.conjTranspose W := by
-    calc
-      _ = W*(D*(Matrix.conjTranspose U*U)*D)*Matrix.conjTranspose W := by noncomm_ring
-      _ = _ := by rw [hU,Matrix.mul_one]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc (Matrix.conjTranspose U) U (D*Matrix.conjTranspose W),hU,Matrix.one_mul]
   rw [h,Matrix.trace_mul_comm,← Matrix.mul_assoc,hW,Matrix.one_mul]
   dsimp [D]
   rw [Matrix.diagonal_mul_diagonal,Matrix.trace_diagonal]

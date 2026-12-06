@@ -786,7 +786,7 @@ theorem c1_weighted_multilinear_bound {k n : ℕ}
   have hp : (∏ i : Fin k, ‖c1WeightedDilation t (v i)‖) ≤ t^k := by
     calc
       _ ≤ ∏ _i : Fin k, t :=
-        Finset.prod_le_prod (fun i _ => norm_nonneg _) (fun i _ => hv' i)
+        Finset.prod_le_prod (fun i _ => hv' i)
       _ = _ := by simp
   have hval : ‖T (c1WeightedDilation t y)
       (fun i => c1WeightedDilation t (v i))‖ ≤ C*t^5 := by

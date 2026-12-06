@@ -263,6 +263,109 @@ theorem complex_first_order_energy
   · exact he
   · exact hp
 
+/-! ## Smooth root and second-jet bridge -/
+
+def root (A : ℂ) : ℂ := A ^ ((2 : ℂ)⁻¹)
+
+theorem root_sq (A : ℂ) : root A ^ 2 = A := by
+  simp [root]
+
+theorem root_ne_zero {A : ℂ} (h : A ≠ 0) : root A ≠ 0 := by
+  intro hz
+  apply h
+  rw [← root_sq A, hz]
+  simp
+
+theorem gap_slit (P : Profile) (c : ℂ) (hc : 0 < c.im) (z : ℝ) :
+    gap P c z ∈ Complex.slitPlane := by
+  rw [Complex.mem_slitPlane_iff]
+  right
+  simp [gap, ne_of_gt hc]
+
+/-- The real-parameter derivative of the principal square root, obtained
+from the complex derivative and the exact square identity. -/
+theorem root_hasDerivAt {A : ℝ → ℂ} {b : ℂ} {z : ℝ}
+    (hA : HasDerivAt A b z) (hs : A z ∈ Complex.slitPlane) :
+    HasDerivAt (fun y => root (A y)) (b/(2*root (A z))) z := by
+  have hC := (Complex.hasStrictDerivAt_cpow_const (c := (2 : ℂ)⁻¹) hs).hasDerivAt
+  have h := hC.complexToReal_fderiv.comp_hasDerivAt z hA
+  let q := root (A z)
+  have hq : q ≠ 0 := root_ne_zero (Complex.slitPlane_ne_zero hs)
+  have he : HasDerivAt (fun y => root (A y))
+      (((2:ℂ)⁻¹ * A z ^ ((2:ℂ)⁻¹-1)) * b) z := by
+    simpa [root, Function.comp_def, smul_eq_mul] using h
+  have hsq := he.pow 2
+  have hh : (fun y => root (A y)^2) = A := funext fun y => root_sq (A y)
+  rw [hh] at hsq
+  have hd := hsq.unique hA
+  convert he using 1
+  apply (eq_div_iff (mul_ne_zero (by norm_num : (2:ℂ) ≠ 0) hq)).2
+  change _ * (2 * root (A z)) = b
+  linear_combination hd
+
+/-- Differentiating the square-root derivative once more. -/
+theorem root_second_deriv {A B : ℝ → ℂ} {d : ℂ} {z : ℝ}
+    (hA : HasDerivAt A (B z) z) (hB : HasDerivAt B d z)
+    (hs : A z ∈ Complex.slitPlane) :
+    HasDerivAt (fun y => B y/(2*root (A y)))
+      ((d-2*(B z/(2*root (A z)))^2)/(2*root (A z))) z := by
+  have hq := root_hasDerivAt hA hs
+  have hn := root_ne_zero (Complex.slitPlane_ne_zero hs)
+  have hd := hB.div (hq.const_mul 2) (mul_ne_zero (by norm_num) hn)
+  convert hd using 1 <;> field_simp [hn] <;> ring
+
+/-- W = q G at the level of true first and second derivatives.
+The derivatives of G are obtained by quotient/product differentiation. -/
+theorem quotient_first_jet {W q : ℝ → ℂ} {w1 q1 : ℂ} {z : ℝ}
+    (hW : HasDerivAt W w1 z) (hq : HasDerivAt q q1 z) (hn : q z ≠ 0) :
+    HasDerivAt (fun y => W y/q y)
+      ((w1-q1*(W z/q z))/q z) z := by
+  convert hW.div hq hn using 1 <;> field_simp [hn] <;> ring
+
+theorem quotient_second_jet {W W1 q q1 : ℝ → ℂ} {w2 q2 : ℂ} {z : ℝ}
+    (hW : HasDerivAt W (W1 z) z) (hW1 : HasDerivAt W1 w2 z)
+    (hq : HasDerivAt q (q1 z) z) (hq1 : HasDerivAt q1 q2 z)
+    (hn : q z ≠ 0) :
+    HasDerivAt (fun y => (W1 y-q1 y*(W y/q y))/q y)
+      ((w2-q2*(W z/q z)-2*q1 z*((W1 z-q1 z*(W z/q z))/q z))/q z) z := by
+  have hG := quotient_first_jet hW hq hn
+  have hd := (hW1.sub (hq1.mul hG)).div hq hn
+  convert hd using 1 <;> field_simp [hn] <;> ring
+
+/-- Pointwise transformation of actual original jets, not an assumption
+that the transformed residual is zero. -/
+theorem original_to_howard_jet
+    (r rp A b d n k w w1 w2 q : ℂ)
+    (hq : q^2 = A) (hn : q ≠ 0)
+    (hTG : tgJet r rp A b d n k w w1 w2 = 0) :
+    let q1 := b/(2*q)
+    let q2 := (d-2*q1^2)/(2*q)
+    let g := w/q
+    let g1 := (w1-q1*g)/q
+    let g2 := (w2-q2*g-2*q1*g1)/q
+    howardJet r rp A b d n k g g1 g2 = 0 := by
+  dsimp only
+  let q1 := b/(2*q)
+  let q2 := (d-2*q1^2)/(2*q)
+  let g := w/q
+  let g1 := (w1-q1*g)/q
+  let g2 := (w2-q2*g-2*q1*g1)/q
+  change howardJet r rp A b d n k g g1 g2 = 0
+  have hb : 2*q*q1 = b := by dsimp [q1]; field_simp [hn]
+  have hd : 2*q1^2+2*q*q2 = d := by dsimp [q2]; field_simp [hn]; ring
+  have hw : q*g = w := by dsimp [g]; field_simp [hn]
+  have hw1 : q1*g+q*g1 = w1 := by dsimp [g1]; field_simp [hn]; ring
+  have hw2 : q2*g+2*q1*g1+q*g2 = w2 := by dsimp [g2]; field_simp [hn]; ring
+  have h := howard_transform_jet r rp q q1 q2 n k g g1 g2 hn
+  rw [hq,hb,hd,hw,hw1,hw2,hTG,mul_zero] at h
+  exact h.symm
+
+#print axioms root_hasDerivAt
+#print axioms root_second_deriv
+#print axioms quotient_first_jet
+#print axioms quotient_second_jet
+#print axioms original_to_howard_jet
+
 #print axioms complex_derivative_re
 #print axioms complex_derivative_im
 #print axioms complex_first_order_energy

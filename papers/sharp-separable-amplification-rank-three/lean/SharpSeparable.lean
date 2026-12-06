@@ -3576,6 +3576,143 @@ theorem unfilterWeightedPartialIsometry (b : n → ℝ) (hb : ∀ i, 0<b i)
   exact ⟨cancel _ _ hn1,cancel _ _ hn2,hZC⟩
 
 
+
+/-- A three-projection partition can be permuted in any order. -/
+theorem projectionPartitionPermute (E : Fin 3 → Matrix n n ℂ) (hs : ∑ i, E i=1)
+    (i j k : Fin 3) (hij : i≠j) (hik : i≠k) (hjk : j≠k) :
+    E i+E j+E k=1 := by
+  rw [Fin.sum_univ_three] at hs
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> try contradiction
+  all_goals exact (show _ = E 0+E 1+E 2 by ac_rfl).trans hs
+
+set_option maxHeartbeats 4000000 in
+/-- All off-diagonal blocks of the original normalized extremal operator
+are partial isometries between the three mutually orthogonal projections. -/
+theorem saturatedOperatorPartialIsometries (a : Fin 3 → ℝ) (b : n → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0<b j)
+    (han : a 0^2+a 1^2+a 2^2=1) (hbn : ∑ j, b j^2=1)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J))
+    (he : tracePair (firstFiltered a (secondFiltered (secondDiagonal b) J))
+      (firstFiltered a (secondFiltered (secondDiagonal b) J))=4/3) :
+    let E := fun i : Fin 3 => 1-operatorBlock J i i
+    ∀ i j, i≠j →
+      E j*operatorBlock J i j=operatorBlock J i j ∧
+      operatorBlock J i j*E i=operatorBlock J i j ∧
+      (operatorBlock J i j)ᴴ*operatorBlock J i j=E i ∧
+      operatorBlock J i j*(operatorBlock J i j)ᴴ=E j ∧
+      operatorBlock J i j*secondDiagonal b=secondDiagonal b*operatorBlock J i j := by
+  let C := secondDiagonal b
+  let B := Cᴴ*C
+  let F := secondFiltered C J
+  let E := fun i : Fin 3 => 1-operatorBlock J i i
+  let P := fun i : Fin 3 => B-operatorBlock F i i
+  have hCh : C.IsHermitian := realDiagonalHermitian _
+  have hC : B=C*C := by dsimp [B]; rw [hCh.eq]
+  obtain ⟨_,_,hE,hs,hi,ho,hcom⟩ := saturatedOperatorProjections a b ha hb han hbn J hJ hD he
+  change ∑ i, E i=1 at hs
+  change ∀ i, (E i).IsHermitian at hE
+  change ∀ i, E i*E i=E i at hi
+  change ∀ i j, i≠j → E i*E j=0 at ho
+  change ∀ i, E i*C=C*E i at hcom
+  have hP (i : Fin 3) : P i=C*E i*C := by
+    dsimp [P,E,F,C]
+    rw [secondFilteredBlockDiagonal]
+    change B-secondDiagonal b*operatorBlock J i i*secondDiagonal b =
+      secondDiagonal b*(1-operatorBlock J i i)*secondDiagonal b
+    rw [hC]
+    change secondDiagonal b*secondDiagonal b-secondDiagonal b*operatorBlock J i i*secondDiagonal b=_
+    noncomm_ring
+  have hPB (i : Fin 3) : P i=B*E i := by rw [hP,Matrix.mul_assoc,hcom,← Matrix.mul_assoc,hC]
+  have hYP (i j : Fin 3) : operatorBlock F i j=C*operatorBlock J i j*C :=
+    secondFilteredBlockDiagonal b J i j
+  have hc (i : n) : (Real.sqrt (b i):ℂ)≠0 := by exact_mod_cast (Real.sqrt_pos.2 (hb i)).ne'
+  have hzero (i : Fin 3) : operatorBlock J i i*E i=0 := by
+    have heq : operatorBlock J i i=1-E i := by simp [E]
+    rw [heq,Matrix.sub_mul,Matrix.one_mul,hi,sub_self]
+  obtain ⟨_,_,_,_,_,hsupport⟩ := saturatedFilteredDefects B F a ha han
+    (Matrix.posSemidef_conjTranspose_mul_self C) (secondDiagonalNorm b (fun i => (hb i).le) hbn)
+    (secondFilteredPsd C J hJ) (secondFilteredDeficit C J hD) he
+  intro i j hij
+  obtain ⟨k,hik,hjk⟩ : ∃ k : Fin 3, i≠k ∧ j≠k := by
+    fin_cases i <;> fin_cases j <;> try contradiction <;> decide
+  let Z := operatorBlock J i j
+  let Y := operatorBlock F i j
+  have hYC : Y=C*Z*C := hYP i j
+  have hEiZ : E i*Z=0 := (psdBlockAnnihilate J hJ i j (E i) (hE i) (hzero i)).1
+  have hZEj : Z*E j=0 := (psdBlockAnnihilate J hJ j i (E j) (hE j) (hzero j)).2
+  obtain ⟨hPH,hHP,hPL,hLP,hHs⟩ := hsupport i j k hij hik hjk
+  change P k*hermitianPart Y=0 at hPH
+  change hermitianPart Y*P k=0 at hHP
+  change P k*imaginaryPart Y=0 at hPL
+  change imaginaryPart Y*P k=0 at hLP
+  change hermitianPart Y*hermitianPart Y=(1/4:ℂ) • ((P i+P j)*(P i+P j)) at hHs
+  have hPY : P k*Y=0 := by
+    rw [← hermitianPartsReconstruct Y,Matrix.mul_add,Matrix.mul_smul,hPH,hPL,smul_zero,add_zero]
+  have hYP' : Y*P k=0 := by
+    rw [← hermitianPartsReconstruct Y,Matrix.add_mul,Matrix.smul_mul,hHP,hLP,smul_zero,add_zero]
+  have hEkY : E k*Y=0 := by
+    apply diagonalLeftCancel _ hc
+    change C*(E k*Y)=C*0
+    apply diagonalLeftCancel _ hc
+    change C*(C*(E k*Y))=C*(C*0)
+    simp only [Matrix.mul_zero]
+    calc
+      _=P k*Y := by rw [hP,hcom]; noncomm_ring
+      _=0 := hPY
+  -- derive both complementary zero products directly by cancelling B
+  have hEkZ : E k*Z=0 := by
+    have h' : E k*Y=0 := hEkY
+    rw [hYC] at h'
+    exact unfilterSupport b hb (E k) Z (hcom k) h'
+  have hZEk : Z*E k=0 := by
+    have h' : Y*E k=0 := by
+      apply diagonalRightCancel _ hc
+      change Y*E k*C=0*C
+      apply diagonalRightCancel _ hc
+      change Y*E k*C*C=0*C*C
+      rw [Matrix.zero_mul,Matrix.zero_mul]
+      calc
+        _=Y*P k := by rw [hP,← hcom,Matrix.mul_assoc]; simp only [Matrix.mul_assoc]
+        _=0 := hYP'
+    rw [hYC] at h'
+    apply diagonalSandwichInjective _ hc
+    change C*(Z*E k)*C=C*0*C
+    rw [Matrix.mul_zero,Matrix.zero_mul]
+    calc
+      _=(C*Z*C)*E k := by rw [← hcom]; noncomm_ring
+      _=0 := h'
+  obtain ⟨hEjZ,hZEi⟩ := supportFromPartition (E i) (E j) (E k) Z
+    (projectionPartitionPermute E hs i j k hij hik hjk) hEiZ hEkZ hZEj hZEk
+  have hEjY : E j*Y=Y := by
+    rw [hYC,← Matrix.mul_assoc (E j) (C*Z) C,← Matrix.mul_assoc (E j) C Z,hcom,Matrix.mul_assoc C (E j) Z,hEjZ]
+  have hYEi : Y*E i=Y := by
+    rw [hYC,Matrix.mul_assoc (C*Z) C (E i),← hcom,← Matrix.mul_assoc (C*Z) (E i) C,Matrix.mul_assoc C Z (E i),hZEi]
+  have hPiH (r : Fin 3) : (P r).IsHermitian :=
+    (diagonalDefectPsd B F (secondFilteredDeficit C J hD) r).isHermitian
+  have hEP (r : Fin 3) : E r*P r=P r := by
+    rw [hP,← Matrix.mul_assoc (E r) (C*E r) C,← Matrix.mul_assoc (E r) C (E r),hcom,
+      Matrix.mul_assoc C (E r) (E r),hi]
+  have hPE (r : Fin 3) : P r*E r=P r := by
+    rw [hP,Matrix.mul_assoc (C*E r) C (E r),← hcom,← Matrix.mul_assoc (C*E r) (E r) C,
+      Matrix.mul_assoc C (E r) (E r),hi]
+  have hEP0 (r s : Fin 3) (hrs : r≠s) : E r*P s=0 := by
+    rw [hP,← Matrix.mul_assoc (E r) (C*E s) C,← Matrix.mul_assoc (E r) C (E s),hcom,
+      Matrix.mul_assoc C (E r) (E s),ho r s hrs,Matrix.mul_zero,Matrix.zero_mul]
+  have hPE0 (r s : Fin 3) (hrs : r≠s) : P r*E s=0 := by
+    rw [hP,Matrix.mul_assoc (C*E r) C (E s),← hcom,← Matrix.mul_assoc (C*E r) (E s) C,
+      Matrix.mul_assoc C (E r) (E s),ho r s hrs,Matrix.mul_zero,Matrix.zero_mul]
+  obtain ⟨hY1,hY2⟩ := supportedSquareRigidity (P i) (P j) Y (hPiH i) (hPiH j)
+    (E i) (E j) (hE i) (hE j) (ho i j hij) (ho j i (Ne.symm hij))
+    (hEP i) (hPE i) (hEP j) (hPE j) (hEP0 i j hij) (hPE0 j i (Ne.symm hij))
+    (hEP0 j i (Ne.symm hij)) (hPE0 i j hij) hEjY hYEi hHs
+  rw [hYC,hP,hP] at hY1
+  rw [hYC,hP,hP] at hY2
+  obtain ⟨hZ1,hZ2,hZC⟩ := unfilterWeightedPartialIsometry b hb (E i) (E j) Z
+    (hE i) (hE j) (hi i) (hi j) (hcom i) (hcom j) hEjZ hZEi hY1 hY2
+  exact ⟨hEjZ,hZEi,hZ1,hZ2,hZC⟩
+
+
 end ProjectionAlgebra
 
 

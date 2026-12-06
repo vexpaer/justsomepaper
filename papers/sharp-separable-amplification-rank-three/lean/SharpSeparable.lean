@@ -263,7 +263,8 @@ theorem rankThreeEquality (a b c d e f x y z q12 q13 q23 w12 w13 w23 : ℝ)
     q12=d*e+x*y-w12 ∧ q13=d*f+x*z-w13 ∧ q23=e*f+y*z-w23 ∧
     (a*x^2+b*y^2+c*z^2)^2 =
       a^2*(x^2-d^2)+b^2*(y^2-e^2)+c^2*(z^2-f^2)+
-        2*(a*b*w12+a*c*w13+b*c*w23) := by
+        2*(a*b*w12+a*c*w13+b*c*w23) ∧
+    a*b*x*y+a*c*x*z+b*c*y*z=1/3 := by
   have h₁ := mul_nonneg (mul_nonneg ha hb) (sub_nonneg.mpr h12)
   have h₂ := mul_nonneg (mul_nonneg ha hc) (sub_nonneg.mpr h13)
   have h₃ := mul_nonneg (mul_nonneg hb hc) (sub_nonneg.mpr h23)
@@ -274,7 +275,7 @@ theorem rankThreeEquality (a b c d e f x y z q12 q13 q23 w12 w13 w23 : ℝ)
   have heV : 2*(a*b*x*y+a*c*x*z+b*c*y*z)-
       (a*x^2+b*y^2+c*z^2)^2=1/3 := by
     nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,hv]
-  obtain ⟨hab,hbc,hxy,hyz,_⟩ := threePairEquality a b c x y z ha hb hc hn heV
+  obtain ⟨hab,hbc,hxy,hyz,ht⟩ := threePairEquality a b c x y z ha hb hc hn heV
   have hap : 0<a := by
     by_contra! h
     have haz := le_antisymm h ha
@@ -300,7 +301,34 @@ theorem rankThreeEquality (a b c d e f x y z q12 q13 q23 w12 w13 w23 : ℝ)
   have h23z := (mul_eq_zero.mp h23E).resolve_left (ne_of_gt (mul_pos hbp hcp))
   exact ⟨hab,hbc,by nlinarith only [hde],by nlinarith only [hef],hxy,hyz,
     by linarith only [h12z],by linarith only [h13z],by linarith only [h23z],
-    by nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,heV]⟩
+    by nlinarith only [he,hn,h₁,h₂,h₃,hg,hu,heV],ht⟩
+
+
+/-- Flat Schmidt weights and flat squared second defects at saturation. -/
+theorem flatThreeValues (a b c x y z : ℝ)
+    (ha : 0 ≤ a) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+    (hn : a^2+b^2+c^2=1) (hab : a=b) (hbc : b=c)
+    (hxy : a*x^2=b*y^2) (hyz : b*y^2=c*z^2)
+    (ht : a*b*x*y+a*c*x*z+b*c*y*z=1/3) :
+    a^2=1/3 ∧ b^2=1/3 ∧ c^2=1/3 ∧ x^2=1/3 ∧ y^2=1/3 ∧ z^2=1/3 := by
+  subst c
+  subst b
+  have ha2 : a^2=1/3 := by nlinarith only [hn]
+  have ha0 : a≠0 := by
+    intro h
+    rw [h] at ha2
+    norm_num at ha2
+  have hxy2 : x^2=y^2 := mul_left_cancel₀ ha0 hxy
+  have hyz2 : y^2=z^2 := mul_left_cancel₀ ha0 hyz
+  have hxy' : x=y := le_antisymm (nonnegLeOfSqLe x y hy hxy2.le)
+    (nonnegLeOfSqLe y x hx hxy2.ge)
+  have hyz' : y=z := le_antisymm (nonnegLeOfSqLe y z hz hyz2.le)
+    (nonnegLeOfSqLe z y hy hyz2.ge)
+  subst z
+  subst y
+  have hmul := congrArg (fun t : ℝ => t*x^2) ha2
+  have hx2 : x^2=1/3 := by nlinarith only [ht,hmul]
+  exact ⟨ha2,ha2,ha2,hx2,hx2,hx2⟩
 
 section ComplexMatrices
 
@@ -905,6 +933,96 @@ theorem twoCoordinateSupport (R S D : Matrix n n ℂ)
   have hps0 := congrArg Matrix.conjTranspose hsp0
   rw [Matrix.conjTranspose_mul,hP.isHermitian.eq,hS.isHermitian.eq,Matrix.conjTranspose_zero] at hps0
   exact ⟨hpd,hdp,hps0,hsp0⟩
+
+
+set_option maxHeartbeats 3000000 in
+/-- Saturation of the rank-three filtered trace inequality forces flat
+weights and a partition of the reference filter by its three defects. -/
+theorem rankThreeDefectRigidity (B P Q T : Matrix n n ℂ)
+    (a b c q12 q13 q23 : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hn : a^2+b^2+c^2=1)
+    (hB : B.PosSemidef) (hP : P.PosSemidef) (hQ : Q.PosSemidef)
+    (hT : T.PosSemidef) (hUP : (B-P).PosSemidef)
+    (hUQ : (B-Q).PosSemidef) (hUT : (B-T).PosSemidef)
+    (hBn : tracePair B B = 1)
+    (h12 : q12 ≤ Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q)+
+      Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q)-tracePair P Q)
+    (h13 : q13 ≤ Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-T) T)+
+      Real.sqrt (tracePair B P)*Real.sqrt (tracePair B T)-tracePair P T)
+    (h23 : q23 ≤ Real.sqrt (tracePair (B-Q) Q)*Real.sqrt (tracePair (B-T) T)+
+      Real.sqrt (tracePair B Q)*Real.sqrt (tracePair B T)-tracePair Q T)
+    (he : a^2*tracePair (B-P) (B-P)+b^2*tracePair (B-Q) (B-Q)+
+      c^2*tracePair (B-T) (B-T)+2*(a*b*q12+a*c*q13+b*c*q23)=4/3) :
+    a=b ∧ b=c ∧ tracePair B P=1/3 ∧ tracePair B Q=1/3 ∧ tracePair B T=1/3 ∧
+    P+Q+T=B ∧ tracePair (B-P) P=tracePair (B-Q) Q ∧
+      tracePair (B-Q) Q=tracePair (B-T) T := by
+  have huP := psdTracePair (B-P) P hUP hP
+  have huQ := psdTracePair (B-Q) Q hUQ hQ
+  have huT := psdTracePair (B-T) T hUT hT
+  have hvP := psdTracePair B P hB hP
+  have hvQ := psdTracePair B Q hB hQ
+  have hvT := psdTracePair B T hB hT
+  have hgram := gramThree B P Q T a b c hB.isHermitian hP.isHermitian
+    hQ.isHermitian hT.isHermitian hBn
+  rw [diagonalDefectGram B P,diagonalDefectGram B Q,diagonalDefectGram B T] at hgram
+  have hg :
+    (a*(Real.sqrt (tracePair B P))^2+b*(Real.sqrt (tracePair B Q))^2+
+      c*(Real.sqrt (tracePair B T))^2)^2 ≤
+    a^2*((Real.sqrt (tracePair B P))^2-(Real.sqrt (tracePair (B-P) P))^2)+
+    b^2*((Real.sqrt (tracePair B Q))^2-(Real.sqrt (tracePair (B-Q) Q))^2)+
+    c^2*((Real.sqrt (tracePair B T))^2-(Real.sqrt (tracePair (B-T) T))^2)+
+      2*(a*b*tracePair P Q+a*c*tracePair P T+b*c*tracePair Q T) := by
+    simpa only [Real.sq_sqrt huP,Real.sq_sqrt huQ,Real.sq_sqrt huT,
+      Real.sq_sqrt hvP,Real.sq_sqrt hvQ,Real.sq_sqrt hvT] using hgram
+
+  have he' :
+      a^2*(1-(Real.sqrt (tracePair (B-P) P))^2-(Real.sqrt (tracePair B P))^2)+
+      b^2*(1-(Real.sqrt (tracePair (B-Q) Q))^2-(Real.sqrt (tracePair B Q))^2)+
+      c^2*(1-(Real.sqrt (tracePair (B-T) T))^2-(Real.sqrt (tracePair B T))^2)+
+      2*(a*b*q12+a*c*q13+b*c*q23)=4/3 := by
+    rw [diagonalDefectEnergy B P hBn,diagonalDefectEnergy B Q hBn,diagonalDefectEnergy B T hBn] at he
+    simpa only [Real.sq_sqrt huP,Real.sq_sqrt huQ,Real.sq_sqrt huT,
+      Real.sq_sqrt hvP,Real.sq_sqrt hvQ,Real.sq_sqrt hvT] using he
+  obtain ⟨hab,hbc,hde,hef,hxy,hyz,_,_,_,hge,hTval⟩ := rankThreeEquality a b c
+    (Real.sqrt (tracePair (B-P) P)) (Real.sqrt (tracePair (B-Q) Q)) (Real.sqrt (tracePair (B-T) T))
+    (Real.sqrt (tracePair B P)) (Real.sqrt (tracePair B Q)) (Real.sqrt (tracePair B T))
+    q12 q13 q23 (tracePair P Q) (tracePair P T) (tracePair Q T)
+    ha hb hc hn h12 h13 h23 hg he'
+  obtain ⟨ha2,hb2,hc2,hv1,hv2,hv3⟩ := flatThreeValues a b c
+    (Real.sqrt (tracePair B P)) (Real.sqrt (tracePair B Q)) (Real.sqrt (tracePair B T))
+    ha (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hn hab hbc hxy hyz hTval
+  rw [Real.sq_sqrt hvP] at hv1
+  rw [Real.sq_sqrt hvQ] at hv2
+  rw [Real.sq_sqrt hvT] at hv3
+  have ha0 : a≠0 := by intro h; rw [h] at ha2; norm_num at ha2
+  have hb0 : b≠0 := by intro h; rw [h] at hb2; norm_num at hb2
+  rw [← hab] at hde
+  rw [← hbc] at hef
+  have hdu := mul_left_cancel₀ ha0 hde
+  have heu := mul_left_cancel₀ hb0 hef
+  have hu1 := congrArg (fun t : ℝ => t^2) hdu
+  have hu2 := congrArg (fun t : ℝ => t^2) heu
+  rw [Real.sq_sqrt huP,Real.sq_sqrt huQ] at hu1
+  rw [Real.sq_sqrt huQ,Real.sq_sqrt huT] at hu2
+  rw [Real.sq_sqrt hvP,Real.sq_sqrt hvQ,Real.sq_sqrt hvT,
+    Real.sq_sqrt huP,Real.sq_sqrt huQ,Real.sq_sqrt huT,
+    ← diagonalDefectGram B P,← diagonalDefectGram B Q,← diagonalDefectGram B T] at hge
+  have hAB : tracePair (P+Q+T) B=1 := by
+    simp only [tracePairAddLeft,tracePairSymm P B,tracePairSymm Q B,tracePairSymm T B,hv1,hv2,hv3]
+    norm_num
+  have hAA0 : a^2*tracePair (P+Q+T) (P+Q+T)=a^2 := by
+    rw [← hbc,← hab,hv1,hv2,hv3] at hge
+    simp only [tracePairAddLeft,tracePairAddRight,tracePairSymm Q P,tracePairSymm T P,tracePairSymm T Q]
+    nlinarith only [hge]
+  have hAA : tracePair (P+Q+T) (P+Q+T)=1 := by
+    apply mul_left_cancel₀ (show a^2≠0 by rw [ha2]; norm_num)
+    simpa only [mul_one] using hAA0
+  have hsum := normalizedTraceEquality (P+Q+T) B
+    ((hP.isHermitian.add hQ.isHermitian).add hT.isHermitian) hB.isHermitian hBn
+    (by rw [hAB,hAA]; norm_num)
+  have hsum' : P+Q+T=B := by simpa [hAB] using hsum
+  exact ⟨hab,hbc,hv1,hv2,hv3,hsum',hu1,hu2⟩
+
 
 end ComplexMatrices
 

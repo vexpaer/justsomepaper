@@ -152,3 +152,6 @@ import SharpSeparable
 #print axioms SharpSeparable.unnormalizedPairedTransfer
 #print axioms SharpSeparable.unnormalizedPairedRankThree
 #print axioms SharpSeparable.unnormalizedPairedGeneralRank
+
+#print axioms SharpSeparable.flatThreeValues
+#print axioms SharpSeparable.rankThreeDefectRigidity

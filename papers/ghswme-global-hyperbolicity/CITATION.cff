@@ -1,17 +1,19 @@
 cff-version: 1.2.0
-message: "If you use this research package, cite the corrected manuscript and credit the original model as described in PRIORITY.md."
-title: "Global Hyperbolicity of the Two-Dimensional Shallow Water Moment Equations for Arbitrary Moment Order"
+message: If you use this research package, cite the corrected manuscript and credit the original model as described
+  in PRIORITY.md.
+title: Global Hyperbolicity of the Two-Dimensional Shallow Water Moment Equations for Arbitrary Moment Order
 type: software
 authors:
-  - name: "Formalized Research Archive"
+- family-names: Wang
+  given-names: Ximing
 version: 1.0.0
-repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/ghswme-global-hyperbolicity"
+repository-code: https://github.com/vexpaer/justsomepaper/tree/main/papers/ghswme-global-hyperbolicity
 preferred-citation:
   type: unpublished
-  title: "Global Hyperbolicity of the Two-Dimensional Shallow Water Moment Equations for Arbitrary Moment Order"
+  title: Global Hyperbolicity of the Two-Dimensional Shallow Water Moment Equations for Arbitrary Moment Order
   authors:
-    - family-names: Wang
-      given-names: Ximing
+  - family-names: Wang
+    given-names: Ximing
   year: 2026
-  doi: "10.5281/zenodo.24793897"
-  url: "https://doi.org/10.5281/zenodo.24793897"
+  doi: 10.5281/zenodo.24793897
+  url: https://doi.org/10.5281/zenodo.24793897

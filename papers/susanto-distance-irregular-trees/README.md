@@ -1,5 +1,7 @@
 # Disproof of three conjectures on the distance irregularity strength of trees
 
+**Author:** Ximing Wang.
+
 Susanto et al. (2022), Conjectures 3.1–3.3. Provisional first mathematical disproof and provisional first Lean formalization; see [priority review](PRIORITY.md).
 
 - B(3,2): 24 vertices, n1=9, n2=8, exact dis=10, disproving 3.1 and 3.2.

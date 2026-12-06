@@ -1,5 +1,7 @@
 # The Second Gonality of Crown Graphs
 
+**Author:** Ximing Wang.
+
 Provisional first complete classification of the conjecture in Cenek et al., [Bounds on higher graph gonality](https://arxiv.org/abs/2206.06907) (2022 preprint; Theorem 3.3 already establishes n=5). For n≥3, α₂(Cr₂ₙ)=2; gon₂(Cr₆)=3 and gon₂(Cr₂ₙ)=2n−2 for n≥4. The cycle case is classical; the novelty claim concerns the general crown family. Search of arXiv, web and GitHub code did not locate an earlier full result or matching Lean development as of 2026-12-04 (China time); both priority assessments are provisional.
 
 - [Paper PDF](paper.pdf) and [TeX](paper.tex): original supplied files.

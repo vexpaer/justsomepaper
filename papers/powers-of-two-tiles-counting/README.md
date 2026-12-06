@@ -1,5 +1,9 @@
 # An exponential lower bound for the number of power-of-two tiles
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 Benjamini–Kozma–Tzalik Question 9 was already refuted and the complete size spectrum established by Salem Levinstein on 2026-11-27: [paper and Lean source](https://github.com/s66lem/conjectures/tree/bbb5516bb0881bd7a43b767e404c3caa8c5e1384/results/benjamini-kozma-tzalik-tiles), [DOI](https://doi.org/10.5281/zenodo.24581640). The prior paper also gives small-n exact counts. The admitted contribution is the explicit quantitative counting bound, with provisional priority; underlying coset construction and size spectrum are credited.
 
 ## Theorem

@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\title{\textbf{Bounded Eternal Connected Domination with Arbitrarily Large Clique Covering Number:\\
+A Complete Disproof of Klostermeyer and Mynhardt's Conjecture}}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 2012, Klostermeyer and Mynhardt conjectured that every connected graph $G$ of order $n$ with maximum degree $\Delta(G) < n - 1$ satisfies $\gamma_\infty^c(G) > \theta(G)$, where $\gamma_\infty^c(G)$ is the $1$-guard-moves eternal connected domination number and $\theta(G) = \chi(\overline{G})$ is the clique covering number (\emph{Ars Combinatoria} \textbf{107} (2012), Conjecture~1; reaffirmed as Conjecture~6 in \emph{Applicable Analysis and Discrete Mathematics} \textbf{10}(1) (2016) and Conjecture~10.19 in \texttt{arXiv:1407.5228v3}). We completely disprove this conjecture by an explicit infinite family of connected graphs with constant eternal connected domination number and arbitrarily large clique covering number. Specifically, for every integer $k \ge 5$, let $M_k$ denote the $k$-th Mycielskian graph (starting from $M_2 = K_2$, of order $3 \cdot 2^{k-2} - 1$), and define the graph join
+\[
+G_k \;=\; \overline{M_k} \vee C_4
+\]
+on $n_k = 3 \cdot 2^{k-2} + 3$ vertices. We prove that for every $k \ge 5$, $G_k$ is connected (of diameter $2$), satisfies $\Delta(G_k) = n_k - 2 < n_k - 1$, has exact clique covering number $\theta(G_k) = k$, and satisfies $\gamma_\infty^c(G_k) \le 5$. The smallest counterexample in the family is $G_5$ on $27$ vertices ($\theta(G_5) = 5$, $\gamma_\infty^c(G_5) \le 5$), the smallest strict counterexample is $G_6$ on $51$ vertices ($\theta(G_6) = 6$, $\gamma_\infty^c(G_6) \le 5 < 6$), and as $k \to \infty$ we obtain an unbounded additive gap $\theta(G_k) - \gamma_\infty^c(G_k) \ge k - 5 \to \infty$ and vanishing ratio $\gamma_\infty^c(G_k)/\theta(G_k) \le 5/k \to 0$. Every theorem in this paper is completely formalized and kernel-verified in pure Lean~4.36.0 (1,370 lines, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only), accompanied by an independent zero-dependency Python~3 verifier.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite simple graph of order $n = |V|$. A set $D \subseteq V$ is a \emph{dominating set} of $G$ if every vertex $v \in V \setminus D$ has at least one neighbor in $D$, and a \emph{connected dominating set} if in addition the induced subgraph $G[D]$ is connected. In the $1$-guard-moves \emph{eternal domination} game introduced by Burger, Cockayne, Gr\"undlingh, Mynhardt, van Vuuren, and Winterbach~\cite{Burger2004} and studied by Goddard, Hedetniemi, and Hedetniemi~\cite{GHH2005}, mobile guards occupy a subset $D \subseteq V$ (at most one guard per vertex) and must defend against an infinite sequence of single-vertex attacks. When an attack occurs at an unoccupied vertex $r \in V \setminus D$, a single guard at an adjacent vertex $u \in D \cap N_G(r)$ moves along the edge $ur$ to $r$, producing the new configuration $D' = (D \setminus \{u\}) \cup \{r\}$.
+
+\begin{definition}[Eternal Domination and Eternal Connected Domination]
+Let $G$ be a finite simple graph and $k \ge 1$.
+\begin{itemize}
+  \item A non-empty family $\mathcal{F}$ of $k$-element dominating sets of $G$ is a \emph{$k$-guard eternal dominating family} (under the $1$-guard-moves model) if for every $D \in \mathcal{F}$ and every $r \in V(G) \setminus D$, there exists $u \in D$ with $ur \in E(G)$ such that $(D \setminus \{u\}) \cup \{r\} \in \mathcal{F}$. The \emph{eternal domination number} $\gamma_\infty(G)$ is the minimum $k$ admitting such a family.
+  \item A $k$-guard eternal dominating family $\mathcal{F}$ is a \emph{$k$-guard eternal connected dominating family} if every $D \in \mathcal{F}$ induces a connected subgraph $G[D]$. The \emph{eternal connected domination number} $\gamma_\infty^c(G)$ is the minimum $k$ admitting such a family.
+\end{itemize}
+\end{definition}
+
+Let $\theta(G) = \chi(\overline{G})$ denote the \emph{clique covering number} of $G$, i.e., the minimum number of cliques partitioning $V(G)$, and let $\alpha(G)$ denote the independence number of $G$. For ordinary $1$-guard-moves eternal domination, Goddard, Hedetniemi, and Hedetniemi~\cite{GHH2005} established the fundamental bounds $\alpha(G) \le \gamma_\infty(G) \le \theta(G)$, as well as the striking upper bound
+\begin{equation}\label{eq:ghh}
+\gamma_\infty(G) \;\le\; \binom{\alpha(G)+1}{2}.
+\end{equation}
+In particular, every graph $G$ with $\alpha(G) \le 2$ satisfies $\gamma_\infty(G) \le 3$, regardless of how large $\theta(G)$ may be.
+
+By contrast, Klostermeyer and Mynhardt~\cite{KM2012} investigated the connected variant $\gamma_\infty^c(G)$ and noticed that on small and structured graphs without a universal vertex, enforcing connectivity of the guard set appeared to force $\gamma_\infty^c(G)$ strictly above $\theta(G)$. They formulated the following conjecture in 2012, and reiterated it verbatim in their 2015 preprint and 2016 survey:
+
+\begin{conjecture}[Klostermeyer and Mynhardt, \emph{Ars Combin.} \textbf{107} (2012), Conjecture~1; \emph{AADM} \textbf{10}(1) (2016), Conjecture~6; \texttt{arXiv:1407.5228v3}, Conjecture~10.19]\label{conj:km}
+For all connected graphs $G$ of order $n$ with $\Delta(G) < n - 1$,
+\[
+\gamma_\infty^c(G) \;>\; \theta(G).
+\]
+\end{conjecture}
+
+Note that the condition $\Delta(G) < n - 1$ excludes graphs with a universal vertex (for which $\gamma_\infty^c(G) \le \gamma_\infty(G) + 1$, or even $\gamma_\infty^c(K_n) = 1 = \theta(K_n)$).
+
+\subsection{Main Result}
+
+We show that Conjecture~\ref{conj:km} fails dramatically: not only can $\gamma_\infty^c(G)$ fail to exceed $\theta(G)$, it can remain bounded by the absolute constant $5$ while $\theta(G)$ grows without bound.
+
+\begin{theorem}[Main Disproof]\label{thm:main}
+For every integer $k \ge 5$, let $M_k$ be the $k$-th Mycielskian graph (with $M_2 = K_2$ and $M_{t+1} = \mu(M_t)$ for $t \ge 2$), and define the graph join
+\[
+G_k \;=\; \overline{M_k} \vee C_4
+\]
+on $n_k = |V(M_k)| + 4 = 3 \cdot 2^{k-2} + 3$ vertices. Then:
+\begin{enumerate}
+  \item $G_k$ is connected (with diameter $2$);
+  \item every vertex $v \in V(G_k)$ satisfies $\deg_{G_k}(v) < n_k - 1$ (indeed $\Delta(G_k) = n_k - 2$);
+  \item the clique covering number is exactly $\theta(G_k) = k$;
+  \item the $1$-guard-moves eternal connected domination number satisfies $\gamma_\infty^c(G_k) \le 5$.
+\end{enumerate}
+In particular, $G_5$ ($27$ vertices) satisfies $\gamma_\infty^c(G_5) \le 5 = \theta(G_5)$, refuting Conjecture~\ref{conj:km}; $G_6$ ($51$ vertices) satisfies $\gamma_\infty^c(G_6) \le 5 < 6 = \theta(G_6)$; and as $k \to \infty$,
+\[
+\theta(G_k) - \gamma_\infty^c(G_k) \;\ge\; k - 5 \;\longrightarrow\; \infty, \qquad
+\frac{\gamma_\infty^c(G_k)}{\theta(G_k)} \;\le\; \frac{5}{k} \;\longrightarrow\; 0.
+\]
+\end{theorem}
+
+The key mechanism is an elementary but powerful \emph{join-lifting theorem}: taking the graph join $G_1 \vee G_2$ of two non-empty graphs automatically turns the Cartesian product $\mathcal{F}_1 \times \mathcal{F}_2$ of any $k_1$-guard and $k_2$-guard eternal dominating families into a $(k_1 + k_2)$-guard eternal \emph{connected} dominating family, because every union $D_1 \cup D_2$ contains the complete bipartite subgraph $K_{k_1, k_2}$. Meanwhile, the complement of a graph join is the disjoint union $\overline{G_1 \vee G_2} = \overline{G_1} \sqcup \overline{G_2}$, so $\theta(G_1 \vee G_2) = \chi(\overline{G_1} \sqcup \overline{G_2}) = \max(\theta(G_1), \theta(G_2))$. Taking $G_1 = \overline{M_k}$ (triangle-free complement, hence $\alpha(G_1) = 2$, $\gamma_\infty(G_1) \le 3$, and $\theta(G_1) = \chi(M_k) = k$) and $G_2 = C_4$ (no universal vertex, $\gamma_\infty(C_4) = 2$, $\theta(C_4) = 2$) eliminates all universal vertices while preserving $\theta(G_k) = k$ and pinning $\gamma_\infty^c(G_k) \le 3 + 2 = 5$.
+
+\section{General Join-Lifting and Triangle-Free Complements}
+
+Recall that for vertex-disjoint graphs $G_1 = (V_1, E_1)$ and $G_2 = (V_2, E_2)$, their \emph{join} $G_1 \vee G_2$ has vertex set $V_1 \sqcup V_2$ and edge set $E_1 \cup E_2 \cup \{uv : u \in V_1,\, v \in V_2\}$.
+
+\begin{lemma}[Join-Lifting of Eternal Domination to Eternal Connected Domination]\label{lem:join-ecd}
+Let $G_1$ and $G_2$ be finite simple graphs. Suppose $G_1$ admits a $k_1$-guard eternal dominating family $\mathcal{F}_1$ ($k_1 \ge 1$) and $G_2$ admits a $k_2$-guard eternal dominating family $\mathcal{F}_2$ ($k_2 \ge 1$). Then
+\[
+\mathcal{F} \;=\; \{\, D_1 \cup D_2 : D_1 \in \mathcal{F}_1,\; D_2 \in \mathcal{F}_2 \,\}
+\]
+is a $(k_1 + k_2)$-guard eternal connected dominating family on $G_1 \vee G_2$. Consequently,
+\[
+\gamma_\infty^c(G_1 \vee G_2) \;\le\; \gamma_\infty(G_1) + \gamma_\infty(G_2).
+\]
+\end{lemma}
+
+\begin{proof}
+Because $V_1$ and $V_2$ are disjoint, every $D = D_1 \cup D_2 \in \mathcal{F}$ has size $|D_1| + |D_2| = k_1 + k_2$, and $\mathcal{F}$ is non-empty because $\mathcal{F}_1$ and $\mathcal{F}_2$ are non-empty. Since $k_1, k_2 \ge 1$, both $D_1$ and $D_2$ are non-empty; fix $u_1 \in D_1$ and $u_2 \in D_2$. Every vertex in $V_1$ is adjacent in $G_1 \vee G_2$ to $u_2 \in D$, and every vertex in $V_2$ is adjacent to $u_1 \in D$, so $D$ dominates $G_1 \vee G_2$.
+
+To see that $(G_1 \vee G_2)[D]$ is connected, let $x, y \in D$ be distinct. If $x \in D_1$ and $y \in D_2$ (or vice versa), then $xy \in E(G_1 \vee G_2)$ directly. If $x, y \in D_1$, then $(x, u_2, y)$ is a path of length $2$ in $(G_1 \vee G_2)[D]$. If $x, y \in D_2$, then $(x, u_1, y)$ is a path of length $2$ in $(G_1 \vee G_2)[D]$.
+
+Finally, let $D = D_1 \cup D_2 \in \mathcal{F}$ and let $r \in (V_1 \sqcup V_2) \setminus D$ be an attacked vertex. If $r \in V_1 \setminus D_1$, then since $\mathcal{F}_1$ is an eternal dominating family on $G_1$, there exists $u \in D_1$ adjacent to $r$ in $G_1$ (hence also in $G_1 \vee G_2$) such that $D_1' = (D_1 \setminus \{u\}) \cup \{r\} \in \mathcal{F}_1$. Moving the guard at $u$ to $r$ transforms $D$ into $D_1' \cup D_2 \in \mathcal{F}$ in one valid guard move. The case $r \in V_2 \setminus D_2$ is symmetric.
+\end{proof}
+
+Next, we give a self-contained proof of the $\alpha \le 2$ case of~\eqref{eq:ghh} in a form directly tailored to triangle-free complements.
+
+\begin{lemma}[3-Guard Eternal Domination on Complements of Triangle-Free Graphs]\label{lem:tf-ed3}
+Let $H$ be a triangle-free graph of order $n \ge 3$ with at least one edge. Then $\overline{H}$ admits a $3$-guard $1$-guard-moves eternal dominating family, so $\gamma_\infty(\overline{H}) \le 3$.
+\end{lemma}
+
+\begin{proof}
+Define the family
+\[
+\mathcal{F}_1 \;=\; \{\, \{a, b, c\} \subseteq V(H) : a, b, c \text{ pairwise distinct and } ab \in E(H) \,\}.
+\]
+Since $H$ has an edge $a_0 b_0$ and $n \ge 3$, choosing any $c_0 \in V(H) \setminus \{a_0, b_0\}$ shows that $\mathcal{F}_1 \ne \emptyset$. Every $D = \{a, b, c\} \in \mathcal{F}_1$ has cardinality $3$ and dominates $\overline{H}$: for any $r \in V(H) \setminus \{a, b, c\}$, since $H$ is triangle-free and $ab \in E(H)$, we cannot have both $ar \in E(H)$ and $br \in E(H)$, so at least one of $ar, br$ is an edge of $\overline{H}$.
+
+Now let $D = \{a, b, c\} \in \mathcal{F}_1$ (with $ab \in E(H)$) and let $r \in V(H) \setminus D$ be an attacked vertex.
+\begin{itemize}
+  \item \emph{Case 1: $cr \notin E(H)$.} Then $cr \in E(\overline{H})$, so the guard at $c$ moves to $r$, giving $D' = \{a, b, r\} \in \mathcal{F}_1$ (preserving the $H$-edge $ab$).
+  \item \emph{Case 2: $cr \in E(H)$.} Since $H$ is triangle-free and $ab \in E(H)$, at least one of $a, b$ is non-adjacent to $r$ in $H$. If $ar \notin E(H)$, then $ar \in E(\overline{H})$ and the guard at $a$ moves to $r$, yielding $D' = \{c, r, b\} \in \mathcal{F}_1$ (now anchored by the $H$-edge $cr$). Otherwise $br \notin E(H)$, so $br \in E(\overline{H})$ and the guard at $b$ moves to $r$, yielding $D' = \{c, r, a\} \in \mathcal{F}_1$ (again anchored by $cr$).
+\end{itemize}
+Thus $\mathcal{F}_1$ is a $3$-guard eternal dominating family on $\overline{H}$.
+\end{proof}
+
+\section{The Mycielskian Tower and Proof of Theorem~\ref{thm:main}}
+
+For any graph $G$ on vertex set $\{0, \dots, n-1\}$, its \emph{Mycielskian} $\mu(G)$ is the graph on $2n + 1$ vertices consisting of original vertices $v_0, \dots, v_{n-1}$, shadow vertices $u_0, \dots, u_{n-1}$, and a single apex vertex $w$, with edges:
+\begin{itemize}
+  \item $v_i v_j \in E(\mu(G))$ iff $ij \in E(G)$;
+  \item $v_i u_j \in E(\mu(G))$ iff $ij \in E(G)$ (and symmetrically $u_i v_j$);
+  \item $u_i w \in E(\mu(G))$ for every $0 \le i < n$;
+  \item no edges among $\{u_0, \dots, u_{n-1}\}$ and no edges between $w$ and $\{v_0, \dots, v_{n-1}\}$.
+\end{itemize}
+Starting from $M_2 = K_2$, define $M_{k+1} = \mu(M_k)$ for $k \ge 2$. The order of $M_k$ satisfies $|V(M_2)| = 2$ and $|V(M_{k+1})| = 2|V(M_k)| + 1$, hence $|V(M_k)| = 3 \cdot 2^{k-2} - 1$ for all $k \ge 2$.
+
+\begin{proposition}[Classical Properties of the Mycielskian Tower]\label{prop:mycielski}
+For every integer $k \ge 2$, the graph $M_k$ satisfies:
+\begin{enumerate}
+  \item $M_k$ is triangle-free;
+  \item $M_k$ has no isolated vertices ($\delta(M_k) \ge 1$);
+  \item $\chi(M_k) = k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $k \ge 2$. For $k = 2$, $M_2 = K_2$ is clearly triangle-free, $1$-regular, and $2$-chromatic. For the inductive step from $G = M_k$ to $\mu(G) = M_{k+1}$:
+\begin{enumerate}
+  \item The shadow vertices $\{u_i\}$ form an independent set, and $w$ is adjacent only to $\{u_i\}$, so any triangle in $\mu(G)$ cannot contain $w$ and can contain at most one shadow vertex $u_j$. Replacing $u_j$ (if present) by $v_j$ produces a triangle in $G$, contradicting that $G$ is triangle-free.
+  \item Every $v_i$ retains its neighbors in $G$, every $u_i$ is adjacent to $w$, and $w$ is adjacent to $u_0$.
+  \item Any proper $k$-coloring $c$ of $G$ extends to a proper $(k+1)$-coloring of $\mu(G)$ by setting $c'(v_i) = c'(u_i) = c(i)$ and $c'(w) = k$. Conversely, suppose $\mu(G)$ admits a proper $k$-coloring $c : V(\mu(G)) \to \{0, \dots, k-1\}$. Since every $u_i$ is adjacent to $w$, we have $c(u_i) \ne c(w)$ for all $i$. Define $c'(v_i) = c(u_i)$ if $c(v_i) = c(w)$, and $c'(v_i) = c(v_i)$ otherwise. Then $c'$ uses at most $k - 1$ colors (avoiding $c(w)$). For any edge $ij \in E(G)$, we cannot have $c(v_i) = c(v_j) = c(w)$ since $v_i v_j \in E(\mu(G))$; if $c(v_i) = c(w) \ne c(v_j)$, then $u_i v_j \in E(\mu(G))$ forces $c'(v_i) = c(u_i) \ne c(v_j) = c'(v_j)$; the remaining cases are symmetric or immediate. Hence $G$ would be $(k-1)$-colorable, contradicting $\chi(G) = k$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $k \ge 5$, and set $G_k = \overline{M_k} \vee C_4$ on $n_k = |V(M_k)| + 4 = 3 \cdot 2^{k-2} + 3$ vertices.
+\begin{enumerate}
+  \item \emph{Connectivity:} Since both $V(\overline{M_k})$ and $V(C_4)$ are non-empty, every pair of vertices in opposite halves is directly adjacent, and any two vertices in the same half share a common neighbor in the opposite half. Thus $G_k$ is connected (of diameter $2$).
+  \item \emph{Maximum degree $\Delta(G_k) < n_k - 1$:} For every $v \in V(\overline{M_k})$, Proposition~\ref{prop:mycielski}(2) gives an edge $vw \in E(M_k)$, so $vw \notin E(\overline{M_k})$ and hence $vw \notin E(G_k)$. For every $v \in V(C_4)$, its antipodal vertex $w \in V(C_4)$ is non-adjacent to $v$ in $C_4$ and hence in $G_k$. Therefore every vertex has at least one distinct non-neighbor, so $\Delta(G_k) \le n_k - 2 < n_k - 1$. (In fact, every vertex of $C_4$ has degree $(n_k - 4) + 2 = n_k - 2$, so $\Delta(G_k) = n_k - 2$.)
+  \item \emph{Exact clique covering number $\theta(G_k) = k$:} The complement of $G_k$ is the disjoint union $\overline{G_k} = M_k \sqcup \overline{C_4} = M_k \sqcup 2K_2$. Since $\chi(M_k) = k$ by Proposition~\ref{prop:mycielski}(3) and $\chi(2K_2) = 2 \le k$, we obtain
+  \[
+  \theta(G_k) \;=\; \chi(\overline{G_k}) \;=\; \max\bigl(\chi(M_k),\, \chi(2K_2)\bigr) \;=\; \max(k, 2) \;=\; k.
+  \]
+  (Equivalently, any $k$-coloring of $M_k$ combined with partitioning $C_4$ into the two edges $\{0,1\}$ and $\{2,3\}$ partitions $G_k$ into $k$ cliques, whereas restricting any $t$-clique-cover of $G_k$ to $V(\overline{M_k})$ yields a proper $t$-coloring of $M_k$, forcing $t \ge k$.)
+  \item \emph{Constant upper bound $\gamma_\infty^c(G_k) \le 5$:} Since $k \ge 5$, $|V(M_k)| \ge 23 \ge 3$ and $M_k$ is triangle-free with at least one edge, so Lemma~\ref{lem:tf-ed3} yields $\gamma_\infty(\overline{M_k}) \le 3$. On $C_4$ with cycle $0\text{--}1\text{--}2\text{--}3\text{--}0$, placing one guard in $\{0,1\}$ and one guard in $\{2,3\}$ yields a $2$-guard eternal dominating family, so $\gamma_\infty(C_4) \le 2$. Applying Lemma~\ref{lem:join-ecd} gives
+  \[
+  \gamma_\infty^c(G_k) \;=\; \gamma_\infty^c(\overline{M_k} \vee C_4) \;\le\; 3 + 2 \;=\; 5.
+  \]
+\end{enumerate}
+For $k = 5$, $G_5$ has $n_5 = 23 + 4 = 27$ vertices, $\theta(G_5) = 5$, and $\gamma_\infty^c(G_5) \le 5$, refuting $\gamma_\infty^c > \theta$. For $k = 6$, $G_6$ has $n_6 = 47 + 4 = 51$ vertices, $\theta(G_6) = 6$, and $\gamma_\infty^c(G_6) \le 5 < 6$. For general $k \ge 5$, $\theta(G_k) - \gamma_\infty^c(G_k) \ge k - 5 \to \infty$ and $\gamma_\infty^c(G_k)/\theta(G_k) \le 5/k \to 0$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{First instances of the counterexample family $G_k = \overline{M_k} \vee C_4$.}
+\label{tab:instances}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & $|V(M_k)|$ & $n_k = |V(G_k)|$ & $\Delta(G_k)$ & $\theta(G_k)$ & $\gamma_\infty^c(G_k)$ \\
+\midrule
+$5$ & $23$ & $27$ & $25 < 26$ & $5$ & $\le 5$ (refutes $\gamma_\infty^c > \theta$) \\
+$6$ & $47$ & $51$ & $49 < 50$ & $6$ & $\le 5$ (strict: $\gamma_\infty^c < \theta$) \\
+$7$ & $95$ & $99$ & $97 < 98$ & $7$ & $\le 5$ (gap $\ge 2$) \\
+$k$ & $3 \cdot 2^{k-2} - 1$ & $3 \cdot 2^{k-2} + 3$ & $n_k - 2$ & $k$ & $\le 5$ (gap $\ge k - 5$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pure Lean 4.36.0 Formalization and Independent Verification}
+
+The entire proof of Theorem~\ref{thm:main} has been formally verified in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies (no Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings. The project consists of four Lean modules totaling 1,370 lines:
+\begin{itemize}
+  \item \texttt{EternalConnectedDomination/Basic.lean} (673 lines): self-contained definitions of finite simple graphs, vertex degrees, graph complements, graph joins, paths and induced connectivity, proper colorings, clique covering number $\theta(G)$, $1$-guard-moves eternal domination (\texttt{HasED}), eternal connected domination (\texttt{HasECD}, \texttt{gammaInfC}), and full proofs of Lemma~\ref{lem:join-ecd} (\texttt{SimpleGraph.join\_hasECD}) and Lemma~\ref{lem:tf-ed3} (\texttt{SimpleGraph.hasED\_three\_of\_compl\_triangle\_free}).
+  \item \texttt{EternalConnectedDomination/Mycielski.lean} (334 lines): explicit construction of the Mycielskian operator \texttt{mycielskiStep} and tower \texttt{mycielski}, with complete inductive proofs of triangle-freeness (\texttt{mycielski\_triangle\_free}), absence of isolated vertices (\texttt{mycielski\_no\_isolated}), $k$-colorability (\texttt{mycielski\_colorable}), and non-$(k-1)$-colorability (\texttt{mycielski\_not\_colorable}).
+  \item \texttt{EternalConnectedDomination/Disproof.lean} (351 lines): explicit verification of $C_4$ (\texttt{C4\_has\_nonadj}, \texttt{C4\_hasED\_2}), construction of \texttt{G\_counter}, and complete proofs of \texttt{disproof\_klostermeyer\_mynhardt\_conjecture\_6}, \texttt{smallest\_counterexample\_n27}, and \texttt{strict\_counterexample\_n51}.
+  \item \texttt{EternalConnectedDomination.lean} (12 lines): root module re-exporting the library.
+\end{itemize}
+Running \texttt{lake clean \&\& lake build} completes all 10 build jobs cleanly with 0 errors and 0 warnings, and \texttt{\#print axioms} confirms that every main theorem depends solely on Lean's standard kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}. In addition, an independent zero-dependency Python~3 script (\texttt{verify.py}) constructs $M_2, \dots, M_6$ and $G_3, \dots, G_6$ directly and verifies all graph properties and the explicit $5$-guard eternal connected domination strategy.
+
+\begin{thebibliography}{9}
+\bibitem{Burger2004}
+A.~P.~Burger, E.~J.~Cockayne, W.~R.~Gr\"undlingh, C.~M.~Mynhardt, J.~H.~van Vuuren, and W.~Winterbach,
+\emph{Infinite order domination in graphs},
+J.\ Combin.\ Math.\ Combin.\ Comput.\ \textbf{50} (2004), 179--194.
+
+\bibitem{GHH2005}
+W.~Goddard, S.~M.~Hedetniemi, and S.~T.~Hedetniemi,
+\emph{Eternal security in graphs},
+J.\ Combin.\ Math.\ Combin.\ Comput.\ \textbf{52} (2005), 169--180.
+
+\bibitem{KM2012}
+W.~F.~Klostermeyer and C.~M.~Mynhardt,
+\emph{Eternal total domination in graphs},
+Ars Combinatoria \textbf{107} (2012), 473--492.
+
+\bibitem{KM2015}
+W.~F.~Klostermeyer and C.~M.~Mynhardt,
+\emph{Protecting a graph with mobile guards},
+\texttt{arXiv:1407.5228v3} (2015).
+
+\bibitem{KM2016}
+W.~F.~Klostermeyer and C.~M.~Mynhardt,
+\emph{Protecting a graph with mobile guards},
+Applicable Analysis and Discrete Mathematics \textbf{10}(1) (2016), 1--29.
+\end{thebibliography}
+
+\end{document}

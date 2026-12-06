@@ -1,5 +1,7 @@
 # Burger–de Villiers–van Vuuren secure domination stability
 
+**Author:** Ximing Wang.
+
 **Vexpaer & many AI**
 
 ## Current mathematical result

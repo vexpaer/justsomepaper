@@ -1,5 +1,7 @@
 # Complete Stability Classification of Five Identical Planar Point Vortices: Resolution of Woojin Kim's Conjecture
 
+**Author:** Ximing Wang.
+
 This package contains a complete, self-contained mathematical proof, a pure Lean 4.36.0 formalization (zero Mathlib, zero custom axioms, zero `sorry`, zero `native_decide`), and an independent zero-dependency Python 3 verification script resolving **Woojin Kim's Conjecture on the five-vortex system** (arXiv:2609.15090v2, Remark 1.5, p. 3).
 
 ## Main Result

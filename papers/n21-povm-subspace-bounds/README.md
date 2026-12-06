@@ -1,5 +1,7 @@
 # Improved POVM steering bounds by rank-two subspace reduction
 
+**Author:** Ximing Wang.
+
 **Scope and priority:** Provisional for the explicit improved analytic lower bounds on [N21](https://openquantumproblems.com/p/N21), not the full threshold question. The prior qubit LHS theorems (Zhang–Chitambar, PRL 132, 250201 and Renner, PRL 132, 250202, 2024), and the prior qutrit bounds 8/27 and 43/108, are credited. No full Lean formalization of the LHS model is claimed.
 
 ## Theorem and proof

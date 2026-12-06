@@ -1,8 +1,10 @@
 # Chromatic-Choosable Graphs That Are Not Weakly Enumeratively Chromatic-Choosable for Every Chromatic Number
 
+**Author:** Ximing Wang.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24670768.svg)](https://doi.org/10.5281/zenodo.24670768)
 
-**Author:** Ximing Wang (`vexpaer@gmail.com`)
+**Author:** Ximing Wang (`Ximing Wang@gmail.com`)
 **Date:** November 2026
 
 This directory contains the manuscript and Lean 4 formalization addressing Question 9 of Sarah Allred and Jeffrey A. Mudrock, *Enumerative Chromatic Choosability*, Electronic Journal of Combinatorics **33(4)** (2026), #P4.6 ([article](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i4p6), [PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i4p6/pdf/), [DOI](https://doi.org/10.37236/14176), [arXiv:2505.05662](https://arxiv.org/abs/2505.05662)). In the official published version, the source paper's Theorem 13 and Theorem 30 correspond to the preprint's Lemma 13 and Proposition 29.

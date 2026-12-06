@@ -1,5 +1,7 @@
 # Chartrand–Zhang Conjecture 2.8 — Strong Ramsey numbers with $2K_2$
 
+**Author:** Ximing Wang.
+
 **Novelty scope:** provisional first proof of the corrected all-graph formula and provisional first Lean formalization. The literal conjecture has one boundary exception, $P_3$; see [PRIORITY.md](PRIORITY.md).
 
 ## Main result

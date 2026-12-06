@@ -1,5 +1,7 @@
 # Full Character Spectra of Projective Systems — v1.0.0
 
+**Author:** Ximing Wang.
+
 Complete resolution of Conjecture 1 / Problem 5.1 of Shitao Li, Yang Li and Gaojun Luo, *Extremal character spectra of finite projective systems*, [arXiv:2610.42006v1](https://arxiv.org/abs/2610.42006v1) (2026-10-30).
 
 For any field and integers 1 ≤ r ≤ k ≤ n, an r-FCS projective [n,k] system exists iff n − r + 1 < 2^(k − r + 1). The main new direction is unconditional necessity; the sharp boosted covering bound N ≤ (2^d − 1)(a + 2) and its sharpness are also established.

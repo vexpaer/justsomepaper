@@ -1,5 +1,9 @@
 # Klostermeyer–Mynhardt eternal vertex cover Cartesian-product conjecture
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Priority: provisional first mathematical disproof and provisional first Lean formalization (2026-12-03).** Public literature and GitHub searches found no earlier equivalent counterexample or Lean implementation. This is not a peer-reviewed priority determination.
 
 For friendship graphs F_k and F_l, k,l ≥ 2, each factor has evc = τ, while their Cartesian product has τ = 2kl+2k+2l and evc = τ+1. F_2 × F_2 (25 vertices, τ=16, evc=17) is the smallest instance of this family, not a certified globally minimum counterexample.

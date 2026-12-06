@@ -28,7 +28,7 @@
 \title[Disproof of a Concavity Conjecture of Buri\'c and Elezovi\'c]{Disproof of a Gamma-Ratio Concavity Conjecture of Buri\'c and Elezovi\'c and Necessary Conditions via Asymptotic and Boundary Analysis}
 
 
-\author{Lean Formal Verification Research Project}
+\author{Ximing Wang}
 \date{November 30, 2026}
 
 

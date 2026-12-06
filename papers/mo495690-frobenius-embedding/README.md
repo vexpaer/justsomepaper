@@ -1,5 +1,7 @@
 # MathOverflow 495690 — Frobenius embedding obstruction
 
+**Author:** Ximing Wang.
+
 [MathOverflow Question 1](https://mathoverflow.net/questions/495690) · [Left to Solve](https://lefttosolve.com/p/mo-495690) · [Original Drive archive](https://drive.google.com/drive/folders/1kJBo5vhJLGftnWsYRczosFoYNAX7Xy_b)
 
 **Result:** the current Hall-\(\pi\)-restricted version of Question 1 is false. For \(p=3\) and every prime \(q\equiv1\pmod3\) with \(m=(q-1)_{2'}>3\), the construction gives a Frobenius group \(G_q=K_q\rtimes C_3\) with a one-dimensional central chief factor, while every odd-order automorphism of \(K_q\) coprime to \(q\) has order dividing 3. Therefore \(K_q\) cannot admit a faithful action of the cyclic Hall subgroup \(C_m\), and the requested larger Frobenius group cannot exist.

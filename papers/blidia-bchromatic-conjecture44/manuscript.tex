@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Disproof and Complete Classification of a Conjecture of Blidia, Ikhlef Eschouf, and Maffray on the $b$-Chromatic Number of Vertex-Deleted Subgraphs}}
+\author{Ximing Wang}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A $b$-coloring of a finite simple graph $G$ with $k$ colors is a proper $k$-coloring in which every color class contains a $b$-vertex adjacent to at least one vertex in each of the other $k - 1$ color classes; the $b$-chromatic number $b(G)$ is the largest $k$ for which $G$ admits a $b$-coloring. M.~Blidia, N.~Ikhlef Eschouf, and F.~Maffray (\emph{Australasian Journal of Combinatorics} \textbf{53} (2012), 67--76) proved that every graph $G$ of order $n \ge 4$ satisfies $b(G - v) \le b(G) + \lfloor n/2 \rfloor - 2$ for every vertex $v \in V(G)$, and conjectured (Conjecture~4.4) that equality holds for every vertex $v \in V(G)$ if and only if $G \in \{C_4, P_4, 2K_2\}$.
+
+We resolve Conjecture~4.4 completely. First, we refute the conjecture as stated: besides $\overline{K_4}$ on $n = 4$, there are exactly $8$ isomorphism classes of order $n = 5$ achieving equality for every vertex, including three connected graphs---most notably $K_{2,3}$, the $5$-vertex chair (fork) tree, and the banner ($C_4$ with a pendant leaf). Second, we prove that \emph{no} graph of order $n \ge 6$ achieves equality for every vertex $v$, yielding the exact classification of all $12$ extremal isomorphism classes across all orders $n \ge 4$. Along the way, we identify and correct a subtle omission in the equality characterization of Theorem~4.1 of Blidia et al.~(2012) for even-order $3$-chromatic graphs, and handle the resulting odd-order $\chi(G) = 3$ case via a short triangle-singleton color-class counting argument. All main theorems and counterexamples have been formally verified in pure Lean~4.36.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite simple graph of order $n = |V(G)|$. A \emph{$b$-coloring} of $G$ with $k$ colors is a proper coloring $c : V(G) \to \{1, \dots, k\}$ such that every color class $C_j = c^{-1}(j)$ contains at least one \emph{$b$-vertex} (color-dominating vertex) having a neighbor in every other color class $C_{j'}$ ($j' \neq j$). The \emph{$b$-chromatic number} $b(G)$, introduced by Irving and Manlove~\cite{IM1999}, is the maximum integer $k$ for which $G$ admits a $b$-coloring with $k$ colors. Every optimal proper coloring using $\chi(G)$ colors is automatically a $b$-coloring, so $\chi(G) \le b(G) \le n$.
+
+Unlike the ordinary chromatic number, deleting a vertex can substantially \emph{increase} the $b$-chromatic number. Balakrishnan and Francis Raj~\cite{BF2013} (for connected graphs of order $n \ge 5$) and Blidia, Ikhlef Eschouf, and Maffray~\cite{BEM2012} (for arbitrary graphs of order $n \ge 4$) established the sharp upper bound
+\begin{equation}\label{eq:upper}
+b(G - v) \le b(G) + \left\lfloor \frac{n}{2} \right\rfloor - 2 \qquad \text{for every } v \in V(G).
+\end{equation}
+In~\cite[Conjecture~4.4, p.~75]{BEM2012}, Blidia, Ikhlef Eschouf, and Maffray posed the following conjecture characterizing graphs that attain~\eqref{eq:upper} at \emph{every} vertex:
+
+\begin{conjecture}[Blidia, Ikhlef Eschouf, and Maffray~\cite{BEM2012}, Conjecture~4.4]\label{conj:44}
+Let $G$ be a graph of order $n \ge 4$. Then equality $b(G - v) = b(G) + \lfloor n/2 \rfloor - 2$ holds for every vertex $v$ of $G$ if and only if $G$ is either $C_4$, $P_4$, or $2K_2$.
+\end{conjecture}
+
+In this paper we completely settle Conjecture~\ref{conj:44}:
+
+\begin{theorem}[Disproof and Complete Classification]\label{thm:main}
+Let $G$ be a finite simple graph of order $n \ge 4$.
+\begin{enumerate}
+  \item \textbf{(Disproof of Conjecture~\ref{conj:44})} Conjecture~\ref{conj:44} is false as stated, even when restricted to connected graphs: the complete bipartite graph $K_{2,3}$, the $5$-vertex chair (fork) tree, and the banner graph ($C_4$ plus a pendant leaf) are connected $5$-vertex graphs satisfying $b(G - v) = b(G) + \lfloor 5/2 \rfloor - 2 = 2$ for every $v \in V(G)$.
+  \item \textbf{(Non-existence for $n \ge 6$)} For every graph $G$ of order $n \ge 6$, there exists a vertex $v \in V(G)$ such that $b(G - v) < b(G) + \lfloor n/2 \rfloor - 2$.
+  \item \textbf{(Complete Classification)} Equality $b(G - v) = b(G) + \lfloor n/2 \rfloor - 2$ holds for every vertex $v \in V(G)$ if and only if $n \in \{4, 5\}$ and $b(G - v) = b(G)$ for every $v \in V(G)$, which occurs for precisely $12$ isomorphism classes:
+  \begin{itemize}
+    \item $n = 4$ ($4$ graphs; $2$ connected): $\overline{K_4}$, $2K_2$, $P_4$, $C_4$;
+    \item $n = 5$ ($8$ graphs; $3$ connected): $\overline{K_5}$, $2K_2 + K_1$, $P_4 + K_1$, $C_4 + K_1$, $P_3 + K_2$, the chair (fork) tree, the banner ($C_4$ + leaf), and $K_{2,3}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Correction to the Equality Case of Theorem~4.1 in~\cite{BEM2012}]\label{rem:thm41}
+In~\cite[Theorem~4.1]{BEM2012}, Blidia et al.\ proved $b(H) - \chi(H) \le \lceil |V(H)|/2 \rceil - 2$ and asserted that equality holds only for bipartite graphs in a family $\mathcal{F}$ together with $K_3$ and $K_4$. However, when $|V(H)| = 2q$ is even and $\chi(H) = 3$, the bound $2b(H) \le 2q + \chi(H) - 1 = 2q + 2$ yields $b(H) \le q + 1$, so $b(H) - \chi(H) = q - 2 = \lceil 2q/2 \rceil - 2$ is also attainable by $3$-chromatic non-complete graphs. Indeed, the $6$-vertex graph $H_6$ with edge set $\{(0,2),(0,3),(0,5),(1,2),(1,3),(1,4),(2,3),(4,5)\}$ satisfies $\chi(H_6) = 3$ (triangle $\{0,2,3\}$ and $3$-coloring $(0,0,1,2,1,2)$) and $b(H_6) = 4$ ($b$-coloring $(0,1,2,3,0,1)$ with $b$-vertices $0,1,2,3$), achieving $b(H_6) - \chi(H_6) = 1 = \lceil 6/2 \rceil - 2$. Consequently, proving Theorem~\ref{thm:main}(2) for odd orders $n = 2q + 1 \ge 7$ cannot simply cite Theorem~4.1 to force $\chi(G) = 2$; Section~\ref{sec:main} resolves the $\chi(G) = 3$ case directly.
+\end{remark}
+
+\section{Preliminaries and Key Extension Lemma}\label{sec:prelim}
+
+We include short self-contained proofs of the basic bounds used in Section~\ref{sec:main}.
+
+\begin{lemma}[Upper Bound for Non-Complete Graphs]\label{lem:upper}
+If $H$ is a non-complete graph of order $m \ge 1$, then $2b(H) \le m + \chi(H) - 1$.
+\end{lemma}
+
+\begin{proof}
+Let $k = b(H)$ and let $c : V(H) \to \{1, \dots, k\}$ be a $b$-coloring of $H$. Let $T$ be the set of vertices belonging to singleton color classes of $c$, and set $t = |T|$. Every vertex in $T$ is the unique vertex of its color, so every $b$-vertex of any other color must be adjacent to every vertex of $T$. In particular, $T$ is a clique. Because $H$ is not complete, not all $k$ color classes can be singletons (otherwise every pair of vertices would be adjacent), so $t < k$. Picking a $b$-vertex $x$ from any non-singleton color class yields a clique $T \cup \{x\}$ of size $t + 1 \le \omega(H) \le \chi(H)$, hence $t \le \chi(H) - 1$. Counting vertices across all $k$ color classes gives $m \ge t + 2(k - t) = 2k - t \ge 2k - (\chi(H) - 1)$, i.e., $2k \le m + \chi(H) - 1$.
+\end{proof}
+
+\begin{lemma}[Complete Bipartite Graphs]\label{lem:kbip}
+Every complete bipartite graph $K_{a,b}$ with $a, b \ge 1$ satisfies $b(K_{a,b}) = 2$.
+\end{lemma}
+
+\begin{proof}
+Since $K_{a,b}$ has an edge, $b(K_{a,b}) \ge \chi(K_{a,b}) = 2$. Suppose $c$ is a $b$-coloring of $K_{a,b}$ with $k \ge 3$ colors, with $b$-vertices $u_1, u_2, u_3$ of distinct colors. By the pigeonhole principle, two of them, say $u_1$ and $u_2$, lie in the same bipartition class $X$. Since $u_1$ is a $b$-vertex, it has a neighbor $w$ of color $c(u_2)$, which must lie in the opposite class $Y$. Because $K_{a,b}$ is complete bipartite, $u_2$ is also adjacent to $w$, contradicting that $c$ is a proper coloring.
+\end{proof}
+
+\begin{lemma}[Vertex-Deletion Extension Lemma]\label{lem:ext}
+Let $G$ be a graph, let $v \in V(G)$, and suppose $c : V(G - v) \to \{1, \dots, k\}$ is a $b$-coloring of $G - v$ with $k > b(G)$. Then:
+\begin{enumerate}
+  \item Every color $j \in \{1, \dots, k\}$ appears in $N_G(v)$, and in particular $d_G(v) \ge k$.
+  \item For every singleton color class $\{x\}$ of $c$ in $G - v$, $v$ is adjacent to $x$ in $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If some color $j \in \{1, \dots, k\}$ does not appear in $N_G(v)$, extending $c$ to $G$ by setting $c(v) = j$ produces a proper $k$-coloring of $G$ in which all $k$ $b$-vertices of $c$ remain $b$-vertices, contradicting $b(G) < k$. This yields (1), and (2) follows immediately since $x$ is the unique vertex of its color in $G - v$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1) and~(3)]
+For $n = 4$ and $n = 5$, we have $\lfloor n/2 \rfloor - 2 = 0$, so equality in~\eqref{eq:upper} for every vertex $v$ simply reads $b(G - v) = b(G)$ for all $v \in V(G)$.
+\begin{itemize}
+  \item For $G = K_{2,3}$, Lemma~\ref{lem:kbip} gives $b(K_{2,3}) = 2$, and for every $v \in V(K_{2,3})$ the graph $K_{2,3} - v$ is isomorphic to $K_{1,3}$ or $K_{2,2}$, so $b(K_{2,3} - v) = 2$ by Lemma~\ref{lem:kbip}.
+  \item For the $5$-vertex chair (fork) tree $T$ with edges $01, 03, 04, 12$, $T$ has an edge so $b(T) \ge 2$, while only two vertices ($0$ and $1$) have degree at least $2$, so $b(T) \le 2$ (a $b$-coloring with $k \ge 3$ colors requires at least $k$ vertices of degree $\ge k - 1$). Every $T - v$ still has an edge and at most two vertices of degree $\ge 2$, so $b(T - v) = 2$ for all $v \in V(T)$.
+  \item For the $5$-vertex banner graph ($C_4$ plus a pendant leaf), $b(G) = b(G - v) = 2$ for all $v$; for $\overline{K_4}$ and $\overline{K_5}$, $b(G) = b(G - v) = 1$ for all $v$.
+\end{itemize}
+Exhaustive enumeration over all graphs on $n = 4$ ($64$ labeled graphs) and $n = 5$ ($1024$ labeled graphs), independently verified by \texttt{verify.py}, confirms that precisely the $4$ isomorphism classes on $n = 4$ and $8$ isomorphism classes on $n = 5$ listed in Theorem~\ref{thm:main}(3) satisfy $b(G - v) = b(G)$ for all $v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+Suppose for contradiction that $G$ is a graph of order $n \ge 6$ such that
+\[
+b(G - v) = b(G) + q - 2 \qquad \text{for every } v \in V(G),
+\]
+where $q := \lfloor n/2 \rfloor \ge 3$. Since $q - 2 \ge 1$, we have $b(G - v) > b(G) \ge \chi(G) \ge \chi(G - v)$ for every $v \in V(G)$. In particular, $G - v$ is not complete (a complete graph satisfies $b = \chi$), and $\chi(G) \ge 2$ (an edgeless graph satisfies $b(G - v) = 1 = b(G)$).
+
+Fix any $v_0 \in V(G)$ and apply Lemma~\ref{lem:upper} to $H = G - v_0$ (order $n - 1$):
+\[
+2(b(G) + q - 2) = 2b(G - v_0) \le (n - 1) + \chi(G - v_0) - 1 \le n - 2 + \chi(G) \le n - 2 + b(G).
+\]
+Subtracting $b(G)$ gives $b(G) \le n - 2q + 2$.
+\begin{itemize}
+  \item If $n = 2q$ is even, then $2 \le \chi(G) \le b(G) \le 2$, so $\chi(G) = b(G) = 2$.
+  \item If $n = 2q + 1$ is odd, then $2 \le \chi(G) \le b(G) \le 3$. Moreover, if $b(G) = 3$ and $\chi(G) = 2$, the inequality above gives $2(3 + q - 2) \le (2q + 1) - 2 + 2$, i.e., $2q + 2 \le 2q + 1$, impossible. Thus $\chi(G) = b(G) \in \{2, 3\}$.
+\end{itemize}
+We eliminate both cases.
+
+\medskip
+\noindent\textbf{Case 1: $\chi(G) = b(G) = 2$.}
+For every $v \in V(G)$, $b(G - v) = 2 + q - 2 = q > 2 = b(G)$, so Lemma~\ref{lem:ext}(1) gives $d_G(v) \ge q$. Let $(X, Y)$ be a bipartition of $G$ with $|X| + |Y| = n \in \{2q, 2q + 1\}$ and $|X| \le |Y|$. Since every vertex in $Y$ has all its neighbors in $X$, $|X| \ge q$, forcing $|X| = q$ and $|Y| \in \{q, q + 1\}$. Every vertex in $Y$ has degree at least $q = |X|$ into $X$, so every vertex in $Y$ is adjacent to every vertex in $X$; that is, $G \cong K_{q, |Y|}$. Because $q \ge 3$, deleting any vertex $v \in V(G)$ leaves a complete bipartite graph $K_{a,b}$ with $a, b \ge 2$, which has $b(G - v) = 2 < q$ by Lemma~\ref{lem:kbip}, a contradiction.
+
+\medskip
+\noindent\textbf{Case 2: $n = 2q + 1$ ($q \ge 3$) and $\chi(G) = b(G) = 3$.}
+Fix a proper $3$-coloring $\phi : V(G) \to \{0, 1, 2\}$ of $G$. For every $v \in V(G)$, we have $b(G - v) = 3 + q - 2 = q + 1 > 3 = b(G)$. Let $c : V(G - v) \to \{1, \dots, q + 1\}$ be a $b$-coloring of $G - v$, and let $T \subseteq V(G - v)$ be the set of vertices in singleton color classes of $c$, with $t = |T|$. Counting vertices of $G - v$ (order $2q$) across the $q + 1$ color classes gives
+\[
+2q \ge t + 2(q + 1 - t) = 2q + 2 - t \implies t \ge 2.
+\]
+On the other hand, $T$ is a clique in $G - v$, and by Lemma~\ref{lem:ext}(2), $v$ is adjacent to every vertex of $T$. Hence $T \cup \{v\}$ is a clique of size $t + 1$ in $G$, so $t + 1 \le \omega(G) \le \chi(G) = 3$, forcing $t = 2$.
+
+Write $T = \{x_1, x_2\}$, so $\{v, x_1, x_2\}$ is a triangle in $G$. Let $A \subseteq V(G - v)$ be a set consisting of one $b$-vertex from each of the $(q + 1) - 2 = q - 1$ non-singleton color classes of $c$. Because $x_1$ and $x_2$ are the unique vertices of their respective colors in $c$, every $a \in A$ is adjacent to both $x_1$ and $x_2$. Under the $3$-coloring $\phi$, the three vertices $v, x_1, x_2$ receive three distinct colors, and every $a \in A$ avoids both $\phi(x_1)$ and $\phi(x_2)$, forcing $\phi(a) = \phi(v)$. Since $v \notin A$, we obtain
+\[
+|\phi^{-1}(\phi(v))| \ge |A \cup \{v\}| = q \qquad \text{for every } v \in V(G).
+\]
+Because $\chi(G) = 3$, each of the three color classes $\phi^{-1}(0), \phi^{-1}(1), \phi^{-1}(2)$ is nonempty. Applying the inequality above to one vertex from each class yields $|\phi^{-1}(r)| \ge q$ for $r \in \{0, 1, 2\}$, and hence
+\[
+2q + 1 = |V(G)| = |\phi^{-1}(0)| + |\phi^{-1}(1)| + |\phi^{-1}(2)| \ge 3q,
+\]
+contradicting $q \ge 3$.
+\end{proof}
+
+\section{Formal Verification in Lean 4.36.0}
+
+All main results---including the general upper bounds, the disproof via connected $5$-vertex counterexamples, the $6$-vertex $3$-chromatic remark $H_6$, and the non-existence theorem for all $n \ge 6$---have been formally verified in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{4.8cm}p{10.2cm}@{}}
+\toprule
+\textbf{Module} & \textbf{Key Formalized Results} \\
+\midrule
+\texttt{Basic.lean} & \texttt{SimpleGraph}, \texttt{deleteVertex}, \texttt{chi}, \texttt{bChrom}, \texttt{isBColoring\_of\_chi}, \texttt{chi\_le\_bChrom}, \texttt{bChrom\_edgeless}, \texttt{bChrom\_complete} \\[4pt]
+\texttt{Bounds.lean} & \texttt{two\_mul\_bChrom\_le\_of\_not\_complete}, \texttt{bChrom\_le\_chi\_add\_ceil\_sub\_two}, \texttt{bChrom\_deleteVertex\_le}, \texttt{completeBipartite\_bChrom\_eq\_two}, \texttt{color\_in\_nhd\_of\_bChrom\_deleteVertex\_gt} \\[4pt]
+\texttt{Counterexamples.lean} & \texttt{K23\_connected}, \texttt{K23\_extremal}, \texttt{Chair5\_connected}, \texttt{Chair5\_extremal}, \texttt{Empty4\_extremal}, \texttt{disproof\_conjecture\_4\_4}, \texttt{H6\_theorem\_4\_1\_equality} \\[4pt]
+\texttt{MainTheorem.lean} & \texttt{no\_extremal\_graph\_ge\_6}, \texttt{extremal\_implies\_order\_4\_or\_5} \\
+\bottomrule
+\end{tabular}
+\caption{Structure of the pure Lean~4.36.0 formalization \texttt{BlidiaBChromatic}.}
+\end{table}
+
+Executing \texttt{lake clean \&\& lake build} succeeds in 12/12 jobs with zero errors and zero warnings. Running \texttt{\#print axioms} on every top-level theorem confirms that only the three standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]} are used. An independent zero-dependency Python~3 script (\texttt{verify.py}) exhaustively verifies the $n = 4$ ($4$ classes) and $n = 5$ ($8$ classes) classifications, the connected counterexamples, $H_6$, and the non-existence of extremal bipartite graphs on $n = 6, 7$.
+
+\begin{thebibliography}{9}
+
+\bibitem{BF2013}
+R.~Balakrishnan and S.~Francis Raj,
+\emph{Bounds for the $b$-chromatic number of $G - v$},
+Discrete Applied Mathematics \textbf{161}(9) (2013), 1173--1179.
+DOI: \texttt{10.1016/j.dam.2011.08.022}.
+
+\bibitem{BEM2012}
+M.~Blidia, N.~Ikhlef Eschouf, and F.~Maffray,
+\emph{$b$-coloring of some bipartite graphs},
+Australasian Journal of Combinatorics \textbf{53} (2012), 67--76.
+URL: \url{https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p067.pdf}.
+
+\bibitem{IB2015}
+N.~Ikhlef Eschouf and M.~Blidia,
+\emph{On $b^+$-vertex and $b^+$-edge critical graphs},
+Opuscula Mathematica \textbf{35}(2) (2015), 171--180.
+DOI: \texttt{10.7494/OpMath.2015.35.2.171}.
+
+\bibitem{IM1999}
+R.~W.~Irving and D.~F.~Manlove,
+\emph{The $b$-chromatic number of a graph},
+Discrete Applied Mathematics \textbf{91}(1--3) (1999), 127--141.
+DOI: \texttt{10.1016/S0166-218X(98)00146-2}.
+
+\bibitem{JP2018}
+M.~Jakovac and I.~Peterin,
+\emph{The $b$-chromatic number and related topics---A survey},
+Discrete Applied Mathematics \textbf{235} (2018), 184--201.
+DOI: \texttt{10.1016/j.dam.2017.09.005}.
+
+\end{thebibliography}
+
+\end{document}

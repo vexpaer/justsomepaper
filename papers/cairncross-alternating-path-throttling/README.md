@@ -1,5 +1,7 @@
 # Alternating Path Throttling Conjecture (Cairncross et al., 2022)
 
+**Author:** Ximing Wang.
+
 Provisional first complete proof of Conjecture 4.11, strengthened to every fixed-time bound. The proof reverses forcing schedules on suffixes at through-vertices and inducts on the through-vertex count. Transpose invariance is prior work; see [PRIORITY.md](PRIORITY.md).
 
 - [Manuscript PDF](manuscript.pdf), [TeX](manuscript.tex), [original Lean project ZIP](AlternatingPathThrottling_Lean4_v4.36.0.zip), [Python verifier](verify.py).

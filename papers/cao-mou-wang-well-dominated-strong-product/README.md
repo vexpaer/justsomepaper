@@ -1,5 +1,7 @@
 # Resolution of the Cao–Mou–Wang Conjecture on Well-Dominated Strong Product Graphs
 
+**Author:** Ximing Wang.
+
 **Priority:** provisional first mathematical proof and provisional first Lean formalization (public literature and code search, December 2–3, 2026). AI-assisted research by Vexpaer & many AI.
 
 ## Scope

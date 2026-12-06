@@ -1,5 +1,7 @@
 # E17 — Asymptotic convergence of antisymmetric-state distillable entanglement
 
+**Author:** Ximing Wang.
+
 **Status:** provisional original research on the convergence subproblem; **Improved only**, not a complete solution of E17.
 
 ## Result

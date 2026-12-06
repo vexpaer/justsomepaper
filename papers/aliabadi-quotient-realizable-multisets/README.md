@@ -1,5 +1,7 @@
 # Aliabadi Problems 5.5 & 5.6 — quotient-realizable multisets
 
+**Author:** Ximing Wang.
+
 **Priority:** mathematics 🟡 provisional first proof; Lean 🟡 provisional first formalization. See PRIORITY.md.
 
 This package proves the strengthened product-one obstruction left open in Mohsen Aliabadi, *Quotient-realizable multisets in finite groups: Enumeration and product-one obstructions*, *Utilitas Mathematica* **129** (2026), 105–125, [DOI 10.61091/um129-06](https://doi.org/10.61091/um129-06).

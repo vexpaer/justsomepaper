@@ -1,5 +1,7 @@
 # OEIS A380179
 
+**Author:** Ximing Wang.
+
 An Exact r-Stirling Decomposition of OEIS A380179: Proof and Lean 4 Formalization of Kurkov's Conjecture.
 
 - [Original problem](https://oeis.org/A380179)

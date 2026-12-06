@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\title{\textbf{Bandwidth Upper Bound for Threshold Strong Dimension and a Complete Disproof of Benakli et al.'s Conjecture 3.7}}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\beta(G)$ and $\beta_s(G)$ denote the metric dimension and strong metric dimension of a connected graph $G$, and let $\tau(G)$ and $\tau_s(G)$ denote its threshold dimension and threshold strong dimension, i.e., the minimum of $\beta(H)$ and $\beta_s(H)$ over all connected spanning supergraphs $H \in \mathcal{U}(G)$. In 2020--2021, Benakli, Bong, Dueck (Gosselin), Eroh, Novick, and Oellermann (\emph{Discrete Mathematics} \textbf{344}(7) (2021), 112402; \texttt{arXiv:2008.04282v1}, Section~3.2.1) constructed an infinite family of graphs $G_n$ ($n \ge 1$) of order $21n + 2$ with $\tau(G_n) = 2$, proved $\tau_s(G_1) > 2$, verified computationally that $\tau_s(G_2) = 4$, and posed Conjecture~3.7: for every positive integer $k$, there exists $n \ge 1$ such that $\tau_s(G_n) \ge \tau(G_n) + k$. We completely disprove Conjecture~3.7 by establishing a general structural upper bound: for every graph $G$ of order $N \ge 1$ and bandwidth $\mathrm{bw}(G) \le B$ ($1 \le B \le N$), the $B$-th power of the path $P_N^B$ is a spanning supergraph of $G$ whose strong metric dimension satisfies $\beta_s(P_N^B) \le B$ (witnessed by its first $B$ vertices), whence $\tau_s(G) \le \mathrm{bw}(G)$. Ordering the vertices of $G_n$ by their canonical $(x - y, x)$ diagonal coordinates produces a strictly $21$-periodic linear layout of bandwidth at most $5$ for every $n \ge 1$. Consequently, $\tau_s(G_n) \le 5$ uniformly for all $n \ge 1$. Since $G_n$ contains a triangle, $\tau(G_n) \ge 2$ and therefore $\tau_s(G_n) - \tau(G_n) \le 3$ for every $n \ge 1$, refuting Conjecture~3.7 for every $k \ge 4$. Every definition and theorem in this paper is completely formalized and kernel-verified in pure Lean~4.36.0 (1,042 lines, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only), accompanied by an independent zero-dependency Python~3 verifier.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite simple connected graph of order $N = |V|$, with shortest-path distance $d_G(\cdot, \cdot)$. A vertex $w \in V$ \emph{resolves} two distinct vertices $u, v \in V$ if $d_G(u, w) \ne d_G(v, w)$, and \emph{strongly resolves} $u$ and $v$ (introduced by Seb\H{o} and Tannier~\cite{SeboTannier2004}) if $v$ lies on a shortest $u$--$w$ path or $u$ lies on a shortest $v$--$w$ path, equivalently
+\[
+d_G(u, w) = d_G(u, v) + d_G(v, w) \qquad \text{or} \qquad d_G(v, w) = d_G(v, u) + d_G(u, w).
+\]
+A subset $W \subseteq V$ is a \emph{resolving set} (resp.\ \emph{strong resolving set}) of $G$ if every pair of distinct vertices is resolved (resp.\ strongly resolved) by some $w \in W$. The minimum cardinality of such a set is the \emph{metric dimension} $\beta(G)$ (resp.\ \emph{strong metric dimension} $\beta_s(G)$).
+
+Let $\mathcal{U}(G)$ denote the collection of all connected graphs on vertex set $V(G)$ having $G$ as a spanning subgraph. Mol, Murphy, and Oellermann~\cite{MMO2020} introduced the \emph{threshold dimension}
+\[
+\tau(G) \;=\; \min_{H \in \mathcal{U}(G)} \beta(H),
+\]
+and Benakli, Bong, Dueck (Gosselin), Eroh, Novick, and Oellermann~\cite{Benakli2021} introduced its strong analogue, the \emph{threshold strong dimension}
+\[
+\tau_s(G) \;=\; \min_{H \in \mathcal{U}(G)} \beta_s(H).
+\]
+In~\cite[Section~3.2.1]{Benakli2021}, the authors showed that $\tau_s(G)$ can differ from $\tau(G)$ by exhibiting a $23$-vertex graph $G_1$ (induced in $P_7 \boxtimes P_7$) with $\tau(G_1) = 2$ and $\tau_s(G_1) > 2$. They then chained $n$ copies $G_1^1, \dots, G_1^n$ of $G_1$ into a graph $G_n$ of order $21n + 2$ by identifying the vertices $(w_2, f_1)$ of $G_1^i$ with $(w_1, a_3)$ of $G_1^{i+1}$ and adding the two cross-edges $f_2 b_4$ and $e_1 a_2$ for each $1 \le i < n$. Observing $\tau(G_n) = 2$ and computing $\tau_s(G_2) = 4$ by exhaustive search, they proposed:
+
+\begin{conjecture}[Benakli, Bong, Dueck, Eroh, Novick, and Oellermann, \emph{Discrete Mathematics} \textbf{344}(7) (2021), 112402; \texttt{arXiv:2008.04282v1}, Conjecture~3.7]\label{conj:benakli}
+For every positive integer $k$, there is a positive integer $n$ such that
+\[
+\tau_s(G_n) \;\ge\; \tau(G_n) + k.
+\]
+\end{conjecture}
+
+\subsection{Main Results}
+
+Recall that the \emph{bandwidth} $\mathrm{bw}(G)$ of a graph $G$ on $N$ vertices is the minimum integer $B \ge 0$ for which there exists a bijection $f : V(G) \to \{0, 1, \dots, N - 1\}$ such that $|f(u) - f(v)| \le B$ for every edge $uv \in E(G)$. Our first result shows that bandwidth directly bounds the threshold strong dimension.
+
+\begin{theorem}[Bandwidth Upper Bound on Threshold Strong Dimension]\label{thm:bandwidth}
+For every finite simple graph $G$ of order $N \ge 1$ and every integer $B$ with $1 \le B \le N$, if $\mathrm{bw}(G) \le B$, then
+\[
+\tau_s(G) \;\le\; \beta_s(P_N^B) \;\le\; B.
+\]
+\end{theorem}
+
+Applying Theorem~\ref{thm:bandwidth} to the exact periodic linear layout of $G_n$ yields a complete disproof of Conjecture~\ref{conj:benakli}.
+
+\begin{theorem}[Disproof of Conjecture~\ref{conj:benakli}]\label{thm:disproof}
+For every integer $n \ge 1$, the graph $G_n$ of order $21n + 2$ satisfies:
+\begin{enumerate}
+  \item $\mathrm{bw}(G_n) \le 5$, and hence $\tau_s(G_n) \le 5$;
+  \item $G_n$ contains a triangle, and hence $\tau(G_n) \ge 2$;
+  \item $\tau_s(G_n) - \tau(G_n) \le 3$.
+\end{enumerate}
+In particular, Conjecture~\ref{conj:benakli} is false for every integer $k \ge 4$.
+\end{theorem}
+
+\section{Strong Metric Dimension of Path Powers and Proof of Theorem~\ref{thm:bandwidth}}
+
+For integers $N \ge 1$ and $B \ge 1$, let $P_N^B$ denote the $B$-th power of the path $P_N$, with vertex set $\{0, 1, \dots, N - 1\}$ and edges $uv \in E(P_N^B)$ whenever $1 \le |u - v| \le B$.
+
+\begin{lemma}[Exact Distances in $P_N^B$]\label{lem:pathpower-dist}
+For every $N \ge 1$ and $B \ge 1$, $P_N^B$ is connected and for all $u, v \in \{0, \dots, N - 1\}$,
+\[
+d_{P_N^B}(u, v) \;=\; \left\lceil \frac{|u - v|}{B} \right\rceil \;=\; \left\lfloor \frac{|u - v| + B - 1}{B} \right\rfloor.
+\]
+\end{lemma}
+
+\begin{proof}
+Every edge of $P_N^B$ changes the vertex index by at most $B$, so by induction on walk length any walk of length $d$ between $u$ and $v$ satisfies $|u - v| \le dB$, giving $d \ge \lceil |u - v|/B \rceil$. Conversely, assuming without loss of generality that $u \le v$, stepping repeatedly by $+B$ (and taking a final step of size $(v - u) \bmod B$ if non-zero) produces a walk from $u$ to $v$ of length $\lceil (v - u)/B \rceil$.
+\end{proof}
+
+\begin{lemma}[Strong Dimension of $P_N^B$]\label{lem:pathpower-bs}
+For every $1 \le B \le N$, the set $W = \{0, 1, \dots, B - 1\}$ is a strong resolving set of $P_N^B$. Consequently, $\beta_s(P_N^B) \le B$.
+\end{lemma}
+
+\begin{proof}
+Let $u, v \in \{0, \dots, N - 1\}$ be distinct, and assume without loss of generality that $u < v$. Let $w = u \bmod B \in W$, and write $u = qB + w$ with $q = \lfloor u/B \rfloor \ge 0$. Then $w \le u < v$, so by Lemma~\ref{lem:pathpower-dist},
+\[
+d_{P_N^B}(w, u) \;=\; \left\lceil \frac{u - w}{B} \right\rceil \;=\; \left\lceil \frac{qB}{B} \right\rceil \;=\; q,
+\]
+and
+\[
+d_{P_N^B}(w, v) \;=\; \left\lceil \frac{v - w}{B} \right\rceil \;=\; \left\lceil \frac{qB + (v - u)}{B} \right\rceil \;=\; q + \left\lceil \frac{v - u}{B} \right\rceil \;=\; d_{P_N^B}(w, u) + d_{P_N^B}(u, v).
+\]
+Hence $u$ lies on a shortest $w$--$v$ path in $P_N^B$, so $w \in W$ strongly resolves $u$ and $v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bandwidth}]
+Let $f : V(G) \to \{0, \dots, N - 1\}$ be a bijection witnessing $\mathrm{bw}(G) \le B$, so $|f(u) - f(v)| \le B$ for every $uv \in E(G)$. Define the spanning supergraph $H$ on $V(G)$ by $uv \in E(H) \iff f(u)f(v) \in E(P_N^B)$. Then $H \cong P_N^B$, $H$ is connected, and $G$ is a spanning subgraph of $H$. By Lemma~\ref{lem:pathpower-bs}, $\tau_s(G) \le \beta_s(H) = \beta_s(P_N^B) \le B$.
+\end{proof}
+
+\section{Periodic Bandwidth of $G_n$ and Proof of Theorem~\ref{thm:disproof}}
+
+In~\cite[Example~3.1 and Section~3.2.1]{Benakli2021}, $G_1$ is the $23$-vertex induced subgraph of $P_7 \boxtimes P_7$ on coordinates $(x, y) \in \{-3, \dots, 3\}^2$ (having $60$ edges), and $G_n$ is obtained by translating $n$ copies of $G_1$ by multiples of $(+5, -5)$ in $\mathbb{Z}^2$: identifying $(w_2, f_1) = ((2, -3), (3, -2))$ of copy $q$ with $(w_1, a_3) = ((-3, 2) + (5, -5), (-2, 3) + (5, -5))$ of copy $q + 1$, and noting that the two extra edges $f_2 b_4$ and $e_1 a_2$ are precisely the $\ell_\infty$-distance-$1$ adjacencies between copies $q$ and $q + 1$. Thus $G_n$ is the induced subgraph of $P_{5n+2} \boxtimes P_{5n+2}$ on the $21n + 2$ vertices
+\[
+\mathrm{coord}(21q + r) \;=\; \bigl(x_0(r) + 5q,\; y_0(r) - 5q\bigr), \qquad 0 \le 21q + r \le 21n + 1,
+\]
+where $(x_0(r), y_0(r))$ for $0 \le r \le 20$ lists the $21$ vertices of $G_1 \setminus \{w_2, f_1\}$ in lexicographic $(x - y, x)$ order (Table~\ref{tab:block21}).
+
+\begin{table}[h]
+\centering
+\caption{Canonical $21$-vertex repeating block of $G_n$ in $(x - y, x)$ order.}
+\label{tab:block21}
+\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$r$ & Vertex & $(x_0, y_0)$ & $x_0 - y_0$ & $r$ & Vertex & $(x_0, y_0)$ & $x_0 - y_0$ \\
+\midrule
+0 & $w_1$ & $(-3, 2)$ & $-5$ & 11 & $c_2$ & $(0, 0)$ & $0$ \\
+1 & $a_3$ & $(-2, 3)$ & $-5$ & 12 & $c_1$ & $(0, -1)$ & $1$ \\
+2 & $a_2$ & $(-2, 2)$ & $-4$ & 13 & $d_3$ & $(1, 0)$ & $1$ \\
+3 & $b_4$ & $(-1, 3)$ & $-4$ & 14 & $d_2$ & $(1, -1)$ & $2$ \\
+4 & $a_1$ & $(-2, 1)$ & $-3$ & 15 & $e_3$ & $(2, 0)$ & $2$ \\
+5 & $b_3$ & $(-1, 2)$ & $-3$ & 16 & $d_1$ & $(1, -2)$ & $3$ \\
+6 & $c_5$ & $(0, 3)$ & $-3$ & 17 & $e_2$ & $(2, -1)$ & $3$ \\
+7 & $b_2$ & $(-1, 1)$ & $-2$ & 18 & $f_3$ & $(3, 0)$ & $3$ \\
+8 & $c_4$ & $(0, 2)$ & $-2$ & 19 & $e_1$ & $(2, -2)$ & $4$ \\
+9 & $b_1$ & $(-1, 0)$ & $-1$ & 20 & $f_2$ & $(3, -1)$ & $4$ \\
+10 & $c_3$ & $(0, 1)$ & $-1$ & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Triangle Lower Bound on Threshold Dimension]\label{lem:triangle}
+If a graph $G$ contains a triangle $\{a, b, c\}$, then $\tau(G) \ge 2$.
+\end{lemma}
+
+\begin{proof}
+Let $H \in \mathcal{U}(G)$ be any connected spanning supergraph of $G$. Then $\{a, b, c\}$ is also a triangle in $H$. If $W = \{w\}$ were a resolving set of size $1$, then $d_H(w, a)$, $d_H(w, b)$, and $d_H(w, c)$ would be three pairwise distinct integers. However, since $a, b, c$ are pairwise adjacent in $H$, any two of these three distances differ by at most $1$, a contradiction. Thus $\beta(H) \ge 2$ for every $H \in \mathcal{U}(G)$, so $\tau(G) \ge 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disproof}]
+Fix $n \ge 1$ and label $V(G_n) = \{0, 1, \dots, 21n + 1\}$ via $\mathrm{coord}(i)$ above.
+\begin{enumerate}
+  \item \emph{Bandwidth $\mathrm{bw}(G_n) \le 5$:} Let $u < v$ be adjacent in $G_n$, so $|x(u) - x(v)| \le 1$ and $|y(u) - y(v)| \le 1$. Write $u = 21 q_u + r_u$ and $v = 21 q_v + r_v$ with $0 \le r_u, r_v < 21$ and $q_u \le q_v$. Set $D(i) = x(i) - y(i) = (x_0(r_i) - y_0(r_i)) + 10 q_i$. Since $x_0(r) - y_0(r) \in [-5, 4]$ for all $0 \le r < 21$, we have
+  \[
+  |D(v) - D(u)| \;\le\; |x(v) - x(u)| + |y(v) - y(u)| \;\le\; 2.
+  \]
+  If $q_v \ge q_u + 2$, then $D(v) - D(u) \ge 20 - 9 = 11 > 2$, impossible. Thus either $q_v = q_u$ or $q_v = q_u + 1$. Checking all pairs $(r_u, r_v) \in \{0, \dots, 20\}^2$ in both cases (a finite $21 \times 21$ verification, kernel-checked by \texttt{decide} in Lean~4) confirms $v - u \le 5$. Hence $\mathrm{bw}(G_n) \le 5$. Since $5 \le 21n + 2$, Theorem~\ref{thm:bandwidth} gives $\tau_s(G_n) \le 5$.
+  \item \emph{Lower bound $\tau(G_n) \ge 2$:} Vertices $0, 1, 2$ have coordinates $(-3, 2), (-2, 3), (-2, 2)$, which are pairwise at $\ell_\infty$-distance $1$ and hence form a triangle in $G_n$. Lemma~\ref{lem:triangle} yields $\tau(G_n) \ge 2$.
+  \item \emph{Bounded gap:} Combining (1) and (2), $\tau_s(G_n) - \tau(G_n) \le 5 - 2 = 3$ for every $n \ge 1$, refuting Conjecture~\ref{conj:benakli} for every $k \ge 4$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Pure Lean 4.36.0 Formalization and Independent Verification}
+
+All results in this paper are formally verified in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies (no Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings. The library totals 1,042 lines across four files:
+\begin{itemize}
+  \item \texttt{ThresholdStrongDim/Basic.lean} (519 lines): finite simple graphs, inductive walks \texttt{HasWalk}, shortest-path distances \texttt{dist}, resolving sets, strong resolving sets (with equivalence to shortest-walk containment \texttt{stronglyResolves\_iff\_shortest\_walk}), spanning supergraphs, $\tau(G)$, $\tau_s(G)$, and Lemma~\ref{lem:triangle} (\texttt{triangle\_thresholdDim\_ge\_two}).
+  \item \texttt{ThresholdStrongDim/Bandwidth.lean} (273 lines): path power \texttt{pathPower}, exact distance formula (\texttt{pathPower\_dist\_eq}), prefix strong resolving set (\texttt{pathPower\_hasStrongResolvingSet}), graph pullback isomorphism, and Theorem~\ref{thm:bandwidth} (\texttt{thresholdStrongDim\_le\_bandwidth}).
+  \item \texttt{ThresholdStrongDim/Disproof.lean} (238 lines): exact $21$-periodic graph family \texttt{G\_benakli}, kernel-checked bandwidth proof (\texttt{G\_benakli\_hasBandwidth\_5}), triangle lower bound (\texttt{G\_benakli\_thresholdDim\_ge\_2}), and Theorem~\ref{thm:disproof} (\texttt{G\_benakli\_gap\_le\_3}, \texttt{disproof\_benakli\_conjecture\_3\_7}).
+  \item \texttt{ThresholdStrongDim.lean} (12 lines): root module re-exporting the library.
+\end{itemize}
+Running \texttt{lake clean \&\& lake build} completes all 10 build jobs cleanly with 0 errors and 0 warnings, and \texttt{\#print axioms} confirms that every theorem depends solely on Lean's standard kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}. An independent zero-dependency Python~3 script (\texttt{verify.py}) directly verifies $G_1$ ($23$ vertices, $60$ edges, $d(w_1, w_2) = 5$), $G_n$ for $n = 1, \dots, 6$ (connectivity, triangle $\{0, 1, 2\}$, exact bandwidth $5$), and exact BFS distances and strong resolution on $P_N^B$ across $1 \le B \le 5$.
+
+\begin{thebibliography}{9}
+\bibitem{Benakli2021}
+N.~Benakli, N.~H.~Bong, S.~Dueck (Gosselin), L.~Eroh, B.~Novick, and O.~R.~Oellermann,
+\emph{The threshold strong dimension of a graph},
+Discrete Mathematics \textbf{344}(7) (2021), 112402; preprint \texttt{arXiv:2008.04282v1} (2020).
+
+\bibitem{MMO2020}
+L.~Mol, M.~J.~H.~Murphy, and O.~R.~Oellermann,
+\emph{The threshold dimension of a graph},
+Discrete Applied Mathematics \textbf{287} (2020), 118--133.
+
+\bibitem{SeboTannier2004}
+A.~Seb\H{o} and E.~Tannier,
+\emph{On metric generators of graphs},
+Mathematics of Operations Research \textbf{29}(2) (2004), 383--393.
+\end{thebibliography}
+
+\end{document}

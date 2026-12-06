@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{24,68,128}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={An Unconditional Refutation and Lean 4 Formalization of Question 2 of Erdos Problem 879},
+  pdfauthor={Ximing Wang}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{An Unconditional Refutation and Lean 4 Formalization\\of Question 2 of Erd\H{o}s Problem \#879}}
+\author{Ximing Wang\\\texttt{vexpaer@gmail.com}}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite set $A \subseteq \{1, \dots, n\}$ is called \emph{admissible} if its elements are pairwise coprime. Let $G(n) = \max \sum_{a \in A} a$ be the maximum sum of an admissible subset of $\{1, \dots, n\}$ (OEIS~\href{https://oeis.org/A186736}{A186736}). In 1983--1984, Erd\H{o}s (\emph{Nieuw Archief voor Wiskunde}, Problem~623; \emph{Calcutta Math.\ Soc.\ Jubilee Vol.}, 1984, p.~120) asked two questions about $G(n)$, catalogued as \href{https://www.erdosproblems.com/879}{Erd\H{o}s Problem \#879}. The second question asks whether, for every integer $k \ge 2$ and all sufficiently large $n$, an admissible set attaining $G(n)$ must contain at least one integer with at least $k$ distinct prime factors. Erd\H{o}s and van Lint settled $k = 2$ affirmatively, while the question for $k \ge 3$ remained open.
+
+We refute this conjecture unconditionally. First, using purely elementary Chebyshev prime-counting inequalities (requiring neither the Prime Number Theorem nor real analysis), we prove that for \emph{every} integer $n \ge 1$ and \emph{every} optimal admissible subset $A \subseteq \{1, \dots, n\}$, every element $m \in A$ has at most $14$ distinct prime factors ($\omega(m) \le 14$). The same bound holds under Erd\H{o}s's original strict convention $A \subseteq \{1, \dots, n-1\}$. Second, combining the same replacement mechanism with the Prime Number Theorem, we sharpen the asymptotic bound to $\omega(m) \le 3$ for all sufficiently large $n$. To the best of our knowledge, this work provides the first unconditional refutation and complete Lean~4 formalization of Question~2 of Erd\H{o}s Problem~\#879. All unconditional theorems and the conditional $\omega(m) \le 3$ reduction have been machine-checked in Lean~4.33.1 with Mathlib, compiling with zero errors, zero warnings, zero \texttt{sorry}, and depending only on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+
+Let $n \ge 1$ be a positive integer. Following Erd\H{o}s~\cite{Erdos1984}, call a subset $A \subseteq \{1, \dots, n\}$ \emph{admissible} if $\gcd(a, b) = 1$ for all distinct $a, b \in A$, and define
+\[
+  G(n) \;=\; \max\left\{\,\sum_{a \in A} a \;:\; A \subseteq \{1, \dots, n\}\text{ admissible}\,\right\},
+\]
+which is recorded as sequence \href{https://oeis.org/A186736}{A186736} in the OEIS~\cite{OEIS}. In his 1984 paper~\cite[p.~120]{Erdos1984} (reprising Problem~623 from \emph{Nieuw Archief voor Wiskunde}, 1983, p.~81), Erd\H{o}s introduced the comparison function $H(n) = \sum_{p < n} p + n \pi(n^{1/2})$, noted joint bounds with van Lint showing $H(n) - n^{3/2 - o(1)} < G(n) < H(n)$ and $(H(n) - G(n))/n \to \infty$, and posed two open questions (tracked as \href{https://www.erdosproblems.com/879}{Erd\H{o}s Problem \#879}; see also~\cite{EPAD879,MATHPROG2150}):
+\begin{enumerate}
+  \item Is it true that $G(n) > H(n) - n^{1+o(1)}$?
+  \item Is it true that for every $k \ge 2$ (equivalently $r = k - 1 \ge 1$), if $n$ is sufficiently large, then an admissible set attaining $G(n)$ must contain at least one integer with at least $k$ distinct prime factors?
+\end{enumerate}
+
+\begin{remark}[Endpoint and Prime-Factor Conventions]
+In~\cite[p.~120]{Erdos1984}, Erd\H{o}s wrote the strict upper bound $a_i < n$ and remarked for $r = 1$: \emph{``This is easy for $r = 1$ in fact by a simple computation (which I have not carried out) one could determine the largest $n$ for which all the $a$'s in (29) are powers of primes.''} This confirms that ``more than $r$ prime factors'' refers to \emph{distinct} prime factors $\omega(m) = |\{p \text{ prime} : p \mid m\}|$ (since prime powers have $\omega(m) \le 1$, whereas $\Omega(m)$ already grows unboundedly on $2^a q$). Moreover, an admissible set in the strict convention $A \subseteq \{1, \dots, n-1\}$ is identical to an admissible set in the inclusive convention $A \subseteq \{1, \dots, n-1\}$ for $n-1$, so any uniform bound on $\omega(m)$ for all $n \ge 1$ settles both conventions simultaneously.
+\end{remark}
+
+Erd\H{o}s and van Lint proved Question~2 affirmatively for $k = 2$, and recent computational work~\cite{EPAD879Report} verified that $G(n)$ is achieved using only integers with $\omega(m) \le 2$ for all $1 \le n \le 5{,}000$ as well as sampled values up to $n = 500{,}000$, highlighting the need for a uniform replacement lemma. In this paper, we supply that replacement lemma and establish the following main results.
+
+\takeaway{Main Results}{For \emph{every} $n \ge 1$ and \emph{every} optimal admissible subset $A \subseteq \{1, \dots, n\}$ (or $A \subseteq \{1, \dots, n-1\}$), every element $m \in A$ satisfies $\omega(m) \le 14$ (Theorem~\ref{thm:unconditional}, machine-checked in Lean~4). Under the Prime Number Theorem, this sharpens to $\omega(m) \le 3$ for all sufficiently large $n$ (Theorem~\ref{thm:pnt}). Consequently, Question~2 of Erd\H{o}s Problem~\#879 is \textbf{false}.}
+
+\section{Elementary Prime-Counting and Large-Prime Occupancy}
+
+For integers $a, b \ge 0$, write $\mathcal{P}(a, b) = \{p \in (a, b] : p \text{ is prime}\}$ and $\pi(y) = |\mathcal{P}(0, y)|$. To keep our unconditional proof completely elementary and directly formalizable in pure natural-number arithmetic (with zero real analysis), we use binary logarithms $\lfloor \log_2 y \rfloor$ together with Erd\H{o}s's elementary primorial and central binomial coefficient bounds.
+
+\begin{lemma}[Elementary Pure-$\mathbb{N}$ Chebyshev Bounds]\label{lem:chebyshev}
+\leavevmode
+\begin{enumerate}
+  \item For every integer $y \ge 2$,
+  \[
+    \pi(y) \;\le\; \lfloor \sqrt{y} \rfloor + \left\lfloor \frac{4y}{\lfloor \log_2 y \rfloor} \right\rfloor.
+  \]
+  \item For every integer $M \ge 4$,
+  \[
+    2M \;\le\; \bigl(\lfloor \log_2(2M) \rfloor + 1\bigr)\,\bigl(\pi(2M) + 1\bigr).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), let $s = \lfloor \sqrt{y} \rfloor$ and $L = \lfloor \log_2 y \rfloor \ge 1$. Partition $\mathcal{P}(0, y)$ into $\mathcal{P}(0, s)$ (of size at most $s$) and $S_{\mathrm{hi}} = \mathcal{P}(s, y)$. Every $p \in S_{\mathrm{hi}}$ satisfies $p \ge s + 1$, so $p^2 > y \ge 2^L$. Using the classical Erd\H{o}s primorial bound $\prod_{p \le y} p \le 4^y$ (Mathlib's \texttt{primorial\_le\_four\_pow}),
+\[
+  2^{L \cdot |S_{\mathrm{hi}}|} \;=\; (2^L)^{|S_{\mathrm{hi}}|} \;\le\; \prod_{p \in S_{\mathrm{hi}}} p^2 \;\le\; \left(\prod_{p \le y} p\right)^{\!2} \;\le\; (4^y)^2 \;=\; 2^{4y}.
+\]
+Comparing exponents gives $L \cdot |S_{\mathrm{hi}}| \le 4y$, so $|S_{\mathrm{hi}}| \le \lfloor 4y / L \rfloor$ and $\pi(y) \le s + \lfloor 4y / L \rfloor$.
+
+For (2), let $K = \lfloor \log_2(2M) \rfloor + 1$, so $2M < 2^K$. Every prime power dividing $\binom{2M}{M}$ is at most $2M < 2^K$ (by Kummer's/Legendre's theorem; Mathlib's \texttt{Nat.pow\_factorization\_choose\_le}), and all prime factors of $\binom{2M}{M}$ lie in $\mathcal{P}(0, 2M)$. Hence $\binom{2M}{M} \le (2^K)^{\pi(2M)}$. Combining this with the elementary inequality $4^M < M \binom{2M}{M}$ for $M \ge 4$ (Mathlib's \texttt{Nat.four\_pow\_lt\_mul\_centralBinom}) and $M \le 2^K$ yields
+\[
+  2^{2M} \;=\; 4^M \;<\; M \binom{2M}{M} \;\le\; 2^K \cdot (2^K)^{\pi(2M)} \;=\; 2^{K(\pi(2M)+1)},
+\]
+whence $2M \le K(\pi(2M) + 1)$.
+\end{proof}
+
+\begin{lemma}[{Primes in $(x/8, x]$}]\label{lem:interval}
+Let $n \ge 2^{59}$ and let $x \le n$ satisfy $n^2 < (x + 1)^3$. Then
+\[
+  |\mathcal{P}(\lfloor x / 8 \rfloor, x)| \;>\; \lfloor \sqrt{n} \rfloor + 13.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $(2^{39})^3 = 2^{117} < 2^{118} \le n^2 < (x+1)^3$, we have $x \ge 2^{39}$, so $M = \lfloor x/2 \rfloor \ge 4$, $y = \lfloor x/8 \rfloor \ge 2^{36}$, and $L = \lfloor \log_2 y \rfloor \ge 36$. Moreover $2M \le x < 8 \cdot 2^{L+1} = 2^{L+4}$, so $\lfloor \log_2(2M) \rfloor \le L + 3$.
+
+Suppose for contradiction that $|\mathcal{P}(y, x)| \le \lfloor \sqrt{n} \rfloor + 13$. Since $\pi(2M) \le \pi(y) + |\mathcal{P}(y, x)|$ and $\lfloor \sqrt{y} \rfloor \le \lfloor \sqrt{n} \rfloor$, Lemma~\ref{lem:chebyshev} yields
+\[
+  2M \;\le\; (L+4)\bigl(\pi(y) + \lfloor \sqrt{n} \rfloor + 14\bigr)
+  \quad\text{and}\quad
+  L\,\pi(y) \;\le\; L\lfloor \sqrt{y} \rfloor + 4y.
+\]
+Multiplying the first inequality by $2L$, substituting the second, and using $2M \ge x - 1$ and $8y \le x$ gives
+\[
+  2L(x - 1) \;\le\; (L+4)x + 2L(L+4)(2\lfloor\sqrt{n}\rfloor + 14).
+\]
+Rearranging yields $(L-4)x \le 2L + 2L(L+4)(2\lfloor\sqrt{n}\rfloor + 14)$. Since $L \ge 36$ and $\lfloor \sqrt{n} \rfloor \ge 2^{29}$, we have $2L \le 3(L-4)$ and $2L + 2L(L+4)(2\lfloor\sqrt{n}\rfloor + 14) \le 6L(L+4)\lfloor\sqrt{n}\rfloor$, which cancels $2L$ to give
+\[
+  x \;\le\; 9(L+4)\lfloor\sqrt{n}\rfloor.
+\]
+On the other hand, $x \ge 2^{39}$ implies $(x+1)^3 \le 2x^3$, so $n^2 < 2x^3$ and hence $n^4 < 4x^6$. Combining this with $x^6 \le (9(L+4))^6 n^3$ yields $n < 4(9(L+4))^6$. Letting $K = \lfloor \log_2 n \rfloor \ge 59$, we have $L \le K$ and $2^K \le n$, so $2^K < 4(9(K+4))^6$. However, an elementary induction on $K \ge 59$ shows $4(9(K+4))^6 < 2^K$ (base case $4 \cdot 567^6 < 2^{59}$; inductive step $(K+5)^6 \le 2(K+4)^6$ since $10(K+5) \le 11(K+4)$ and $11^6 < 2 \cdot 10^6$), a contradiction.
+\end{proof}
+
+Next, we bound how many large primes $q > \sqrt{n}$ can be ``occupied'' by composite elements of an admissible set $A$.
+
+\begin{lemma}[Large-Prime Occupancy Bound]\label{lem:badprimes}
+Let $A \subseteq \{1, \dots, n\}$ be admissible, and let
+\[
+  \mathcal{B}(n, A) \;=\; \bigl\{\,q \in \mathcal{P}(\lfloor \sqrt{n} \rfloor, n) \;:\; \exists\, c \in A \text{ composite such that } q \mid c\,\bigr\}.
+\]
+Then $|\mathcal{B}(n, A)| \le \lfloor \sqrt{n} \rfloor$.
+\end{lemma}
+
+\begin{proof}
+For each $q \in \mathcal{B}(n, A)$, choose a composite $c_q \in A$ divisible by $q$. Since $c_q$ is composite and $q$ is prime, $c_q / q \ge 2$, so $c_q / q$ has a prime divisor $f(q) \le c_q / q \le n / q$. Because $q \ge \lfloor \sqrt{n} \rfloor + 1$, we have $f(q) \le \lfloor \sqrt{n} \rfloor$ (otherwise $f(q) q \ge (\lfloor \sqrt{n} \rfloor + 1)^2 > n \ge c_q$, impossible).
+
+We claim that $f : \mathcal{B}(n, A) \to \{1, \dots, \lfloor \sqrt{n} \rfloor\}$ is injective. Indeed, if $f(q_1) = f(q_2) = p$, then $p$ divides both $c_{q_1}$ and $c_{q_2}$. By pairwise coprimality of $A$, we must have $c_{q_1} = c_{q_2}$. If $q_1 \ne q_2$, then the distinct primes $q_1, q_2$ both divide $c_{q_1}$, giving $c_{q_1} \ge q_1 q_2 \ge (\lfloor \sqrt{n} \rfloor + 1)^2 > n$, contradiction. Thus $q_1 = q_2$, so $|\mathcal{B}(n, A)| \le \lfloor \sqrt{n} \rfloor$.
+\end{proof}
+
+\section{The Replacement Lemma and Unconditional Refutation}
+
+\begin{lemma}[General Replacement Lemma]\label{lem:replacement}
+Let $A \subseteq \{1, \dots, n\}$ be an optimal admissible set and let $m \in A$. Suppose there exist $k$ distinct prime divisors $p_1, \dots, p_k$ of $m$ with $p_i \le \lfloor \sqrt{n} \rfloor$, and $k$ distinct primes $q_1, \dots, q_k \in (\lfloor \sqrt{n} \rfloor, n] \setminus \mathcal{B}(n, A)$ such that $p_i q_i \le n$ for all $1 \le i \le k$. Then
+\[
+  \sum_{i=1}^k p_i q_i \;\le\; m + \sum_{i=1}^k q_i.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $Q = \{q_1, \dots, q_k\}$, $R = \{p_1 q_1, \dots, p_k q_k\}$, $A_{\mathrm{base}} = (A \setminus \{m\}) \setminus Q$, and $A' = A_{\mathrm{base}} \cup R$.
+\begin{itemize}
+  \item Since $p_1, \dots, p_k \le \lfloor \sqrt{n} \rfloor < q_1, \dots, q_k$, all $2k$ primes $p_1, \dots, p_k, q_1, \dots, q_k$ are pairwise distinct, so the products $p_i q_i$ are pairwise distinct and pairwise coprime, and each lies in $\{1, \dots, n\}$.
+  \item Take any $x \in A_{\mathrm{base}}$ and any $i \in \{1, \dots, k\}$. Since $x \in A \setminus \{m\}$, we have $\gcd(x, m) = 1$, hence $\gcd(x, p_i) = 1$. Could $q_i \mid x$? If $x$ is prime, then $x = q_i \in Q$, impossible since $x \notin Q$; if $x$ is composite (or $1$), then $q_i \mid x$ contradicts $q_i \notin \mathcal{B}(n, A)$ (or $q_i \ge 2$). Thus $\gcd(x, q_i) = 1$, so $\gcd(x, p_i q_i) = 1$. In particular $A_{\mathrm{base}} \cap R = \emptyset$.
+\end{itemize}
+Hence $A'$ is admissible in $\{1, \dots, n\}$. By optimality of $A$,
+\[
+  \sum_{a \in A_{\mathrm{base}}} a + \sum_{i=1}^k p_i q_i
+  \;=\; \sum_{a \in A'} a
+  \;\le\; \sum_{a \in A} a
+  \;\le\; \sum_{a \in A_{\mathrm{base}}} a + m + \sum_{i=1}^k q_i,
+\]
+and cancelling $\sum_{a \in A_{\mathrm{base}}} a$ yields the claim.
+\end{proof}
+
+\begin{theorem}[Unconditional Uniform Bound $\omega(m) \le 14$]\label{thm:unconditional}
+For \emph{every} integer $n \ge 1$ and \emph{every} optimal admissible subset $A \subseteq \{1, \dots, n\}$, every element $m \in A$ satisfies $\omega(m) \le 14$. The same bound holds for every optimal admissible subset $A \subseteq \{1, \dots, n-1\}$ under Erd\H{o}s's strict convention.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $A \subseteq \{1, \dots, n\}$ is optimal and some $m \in A$ has $\omega(m) \ge 15$. Let $p_1 < p_2 < \dots < p_{15}$ be the $15$ smallest distinct prime divisors of $m$.
+\begin{enumerate}
+  \item \textbf{Automatic lower bound on $n$:} Since the product of the first $15$ primes is $2 \cdot 3 \cdots 47 = 614{,}889{,}782{,}588{,}491{,}410 > 2^{59}$, we automatically have $n \ge m \ge \prod_{i=1}^{15} p_i \ge 2^{59}$.
+  \item \textbf{Upper bound on $p_1, \dots, p_{13}$:} For every $1 \le i \le 13$, $p_i^3 < p_i p_{14} p_{15} \le \prod_{j=1}^{15} p_j \le n$, so $p_i \le \lfloor \sqrt{n} \rfloor$. Setting $x_i = \lfloor n / p_i \rfloor$, we have $(x_i + 1) p_i > n$, whence
+  \[
+    (x_i + 1)^3 \cdot n \;>\; (x_i + 1)^3 p_i^3 \;>\; n^3 \implies n^2 < (x_i + 1)^3.
+  \]
+  In particular $x_i \ge 2^{39}$ and $x_i / 8 > \lfloor \sqrt{n} \rfloor$.
+  \item \textbf{Selecting $13$ free primes:} By Lemma~\ref{lem:interval} and Lemma~\ref{lem:badprimes}, each set
+  \[
+    T_i \;=\; \mathcal{P}(\lfloor x_i / 8 \rfloor, x_i) \setminus \mathcal{B}(n, A) \qquad (1 \le i \le 13)
+  \]
+  has cardinality $|T_i| > (\lfloor \sqrt{n} \rfloor + 13) - \lfloor \sqrt{n} \rfloor = 13$. Greedily selecting one unused element from each $T_i$ produces $13$ pairwise distinct primes $q_1, \dots, q_{13} \in (\lfloor \sqrt{n} \rfloor, n] \setminus \mathcal{B}(n, A)$ with $\lfloor x_i / 8 \rfloor < q_i \le x_i$.
+  \item \textbf{Strict sum increase:} Clearly $p_i q_i \le p_i x_i \le n$, and $q_i \ge \lfloor x_i / 8 \rfloor + 1$ gives $8 q_i \ge x_i + 1$, so $8 p_i q_i \ge p_i (x_i + 1) > n$. For $i = 1$, $p_1 \ge 2$ implies $2(p_1 - 1) \ge p_1$, so $24(p_1 - 1) q_1 \ge 12 p_1 q_1 > n$. For $2 \le i \le 13$, $p_i \ge 3$ implies $3(p_i - 1) \ge 2 p_i$, so $24(p_i - 1) q_i \ge 16 p_i q_i > 2n$. Summing over $i = 1, \dots, 13$ gives
+  \[
+    24 \sum_{i=1}^{13} (p_i q_i - q_i) \;>\; n + 12 \cdot (2n) \;=\; 25n \;>\; 24n \;\ge\; 24m,
+  \]
+  so $\sum_{i=1}^{13} p_i q_i > m + \sum_{i=1}^{13} q_i$, contradicting Lemma~\ref{lem:replacement}.
+\end{enumerate}
+Finally, an optimal set $A \subseteq \{1, \dots, n-1\}$ under the strict convention is simply an optimal set for $n - 1$ under the inclusive convention, so $\omega(m) \le 14$ follows immediately.
+\end{proof}
+
+\begin{corollary}[Unconditional Refutation of Erd\H{o}s Problem \#879, Question 2]\label{cor:refutation}
+In both the inclusive convention ($A \subseteq \{1, \dots, n\}$) and Erd\H{o}s's 1984 strict convention ($A \subseteq \{1, \dots, n-1\}$), it is false that for every $k \ge 2$ and all sufficiently large $n$ there exists an optimal admissible set containing an integer with at least $k$ distinct prime factors.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:unconditional} with $k = 15$.
+\end{proof}
+
+\section{Asymptotic Sharpening to \texorpdfstring{$\omega(m) \le 3$}{omega(m) <= 3} via the Prime Number Theorem}
+
+Replacing the crude factor-$8$ interval $(x/8, x]$ by a narrow interval $((19/20)x, x]$ and using only the two smallest prime factors $p_1 < p_2$ sharpens the bound to $\omega(m) \le 3$.
+
+\begin{theorem}[Conditional Reduction and PNT Sharpening to $\omega(m) \le 3$]\label{thm:pnt}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Machine-verified conditional reduction.)} Let $n \ge 10^6$. Suppose that for every integer $x \le n$ with $n^2 < (x + 1)^3$, the interval $(\lfloor 19x/20 \rfloor, x]$ contains strictly more than $\lfloor \sqrt{n} \rfloor + 2$ primes. Then every optimal admissible subset $A \subseteq \{1, \dots, n\}$ satisfies $\omega(m) \le 3$ for all $m \in A$.
+  \item \emph{(Asymptotic consequence of the Prime Number Theorem.)} By the Prime Number Theorem, the hypothesis of~(1) holds for all sufficiently large $n$. Hence for all sufficiently large $n$, every optimal admissible subset $A \subseteq \{1, \dots, n\}$ satisfies $\omega(m) \le 3$ for all $m \in A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), assume $m \in A$ has $\omega(m) \ge 4$, with four smallest prime divisors $p_1 < p_2 < p_3 < p_4$. Then $p_i^3 < p_i p_3 p_4 \le m \le n$ for $i \in \{1, 2\}$, so $p_1, p_2 \le \lfloor \sqrt{n} \rfloor$ and $x_i = \lfloor n / p_i \rfloor$ satisfies $n^2 < (x_i + 1)^3$. Since $n \ge 10^6$, we have $x_i \ge 9{,}999$ and $\lfloor 19 x_i / 20 \rfloor \ge \lfloor \sqrt{n} \rfloor$. By hypothesis and Lemma~\ref{lem:badprimes}, $|\mathcal{P}(\lfloor 19 x_i / 20 \rfloor, x_i) \setminus \mathcal{B}(n, A)| \ge 2$ for $i = 1, 2$, so we may pick distinct free primes $q_1, q_2$ with $\lfloor 19 x_i / 20 \rfloor < q_i \le x_i$.
+
+Then $20 p_i q_i + 19 p_i \ge 19 n$ for $i \in \{1, 2\}$, while $q_1 \le n / p_1 \le n / 2$ and $q_2 \le n / p_2 \le n / 3$. Multiplying by $3$ yields
+\[
+  60(p_1 q_1 + p_2 q_2) + 57(p_1 + p_2) \;\ge\; 114 n,
+  \qquad
+  60(m + q_1 + q_2) \;\le\; 60n + 30n + 20n \;=\; 110 n.
+\]
+Since $n \ge 10^6$, we have $57(p_1 + p_2) \le 114 \lfloor \sqrt{n} \rfloor \le 114 n / 1000 < 4n$, so $p_1 q_1 + p_2 q_2 > m + q_1 + q_2$, contradicting Lemma~\ref{lem:replacement}.
+
+For (2), by the Prime Number Theorem, for any $x \ge n^{2/3} - 1$ we have
+\[
+  |\mathcal{P}(\lfloor 19x/20 \rfloor, x)| \;=\; \bigl(\tfrac{1}{20} + o(1)\bigr)\frac{x}{\log x} \;\gg\; \frac{n^{2/3}}{\log n},
+\]
+which strictly exceeds $\lfloor \sqrt{n} \rfloor + 2$ for all sufficiently large $n$.
+\end{proof}
+
+\begin{remark}[What Remains Open for $\omega(m) = 3$]
+Our argument also rules out $\omega(m) = 3$ whenever the second-smallest prime factor satisfies $p_2 \le c \sqrt{n}$ for a small constant $c > 0$ (since then $x_2 = \lfloor n / p_2 \rfloor \ge c^{-1}\sqrt{n}$ still provides enough primes in $((19/20)x_2, x_2]$ to beat $\pi(\sqrt{n}) \sim 2\sqrt{n}/\log n$). Whether an optimal admissible set for arbitrarily large $n$ can contain an integer $m = p_1^{a_1} p_2^{a_2} p_3^{a_3}$ with $p_2, p_3 \asymp \sqrt{n}$ and $p_1 = O(1)$ remains an intriguing borderline question, alongside Question~1 of Erd\H{o}s Problem~\#879 ($G(n) > H(n) - n^{1+o(1)}$).
+\end{remark}
+
+\section{Lean 4 Formalization and Verification Summary}
+
+All definitions, intermediate lemmas, unconditional main theorems, and the conditional $\omega(m) \le 3$ reduction have been formalized in a single self-contained Lean~4 file \texttt{Erdos879.lean} (1{,}079 lines) built with Lean~4.33.1 and Mathlib~v4.33.1. The command \texttt{lake build Erdos879} completes with \textbf{0 errors}, \textbf{0 warnings}, and \textbf{0 \texttt{sorry}}, and \texttt{\#print axioms} confirms that every theorem depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[h!]
+\centering
+\caption{One-to-one alignment between paper results and machine-checked Lean~4 declarations in \texttt{Erdos879.lean}.}
+\label{tab:alignment}
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Declaration (\texttt{Erdos879.*})} & \textbf{Status} \\
+\midrule
+Lemma~\ref{lem:chebyshev} & \texttt{card\_primes\_le\_upper}, \texttt{card\_primes\_le\_lower} & Unconditional \\
+Lemma~\ref{lem:interval} & \texttt{card\_primesIn\_div8\_gt} & Unconditional \\
+Lemma~\ref{lem:badprimes} & \texttt{card\_badPrimes\_le} & Unconditional \\
+Lemma~\ref{lem:replacement} & \texttt{replacement\_contradiction} & Unconditional \\
+Theorem~\ref{thm:unconditional} & \texttt{omega\_le\_fourteen\_of\_isOptimal}, \texttt{omega\_le\_fourteen\_of\_isOptimalStrict} & Unconditional \\
+Corollary~\ref{cor:refutation} & \texttt{erdos\_879\_q2\_disproof},\\ \texttt{erdos\_879\_q2\_disproof\_strict} & Unconditional \\
+Theorem~\ref{thm:pnt}(1) & \texttt{omega\_le\_three\_of\_pnt\_interval} & Conditional on PNT \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{4pt}
+\begin{thebibliography}{9}
+
+\bibitem{Erdos1984}
+P.~Erd\H{o}s,
+\emph{On two unconventional number theoretic functions and on some related problems},
+Calcutta Mathematical Society Jubilee Volume, Part~I (1984), pp.~113--121 (problem on p.~120, citing \emph{Nieuw Archief voor Wiskunde} 1983, p.~81, Problem~623).
+Available at \url{https://users.renyi.hu/~p_erdos/1984-16.pdf}.
+
+\bibitem{EP879}
+T.~Bloom (ed.),
+\emph{Erd\H{o}s Problem \#879},
+\url{https://www.erdosproblems.com/879}.
+
+\bibitem{OEIS}
+A.~Niedermaier, M.~B.~Porter, M.~Ready, and O.~Wang,
+\emph{OEIS Sequence A186736: Maximum sum of relatively prime integers no larger than $n$},
+\url{https://oeis.org/A186736}.
+
+\bibitem{EPAD879}
+Erd\H{o}s Problem a Day,
+\emph{Erd\H{o}s Problem \#879 (Open)},
+\url{https://erdosproblemaday.com/problem/879}.
+
+\bibitem{EPAD879Report}
+Erd\H{o}s Problem a Day,
+\emph{Working Report on Erd\H{o}s Problem \#879}, July 28, 2026,
+\url{https://erdosproblemaday.com/report/879}.
+
+\bibitem{MATHPROG2150}
+Grand Challenge Math Programme,
+\emph{ERDOS-CATALOGUE-0879-S01 --- Problem 879: Source and Bounded Research Design}, Issue~\#2150, October~8, 2026,
+\url{https://github.com/grandchallenge/MATH-PROGRAMME/issues/2150}.
+
+\end{thebibliography}
+
+\end{document}

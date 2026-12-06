@@ -1,5 +1,7 @@
 # Maximum square PI index of bicyclic graphs
 
+**Author:** Ximing Wang.
+
 Provisional first complete resolution of Conjecture 4.1 of Alex–Gutman–Heidari–Rostami (2025). For every connected simple bicyclic graph of order n ≥ 5, SPI(G) ≤ n³ − n² − 16n + 58, with equality exactly for K₂,₃ with n−5 leaves attached to a single degree-two core vertex. The original conjecture asked for n ≥ 10.
 
 - [Paper PDF](paper.pdf) · [TeX source](paper.tex) · [Priority and prior work](PRIORITY.md)

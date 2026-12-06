@@ -1,5 +1,7 @@
 # CM-Coset Collapse, Signature-Squaring, and Unconditional Zero-Exclusion for Non-CM Number Fields Across the Unresolved Critical Strip
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** December 1, 2026  
 **Status:** Provisional novelty (no prior equivalent proof identified in the documented searches; see [`novelty_check.md`](novelty_check.md)). **Scope note:** This paper does *not* prove full ERH ($\operatorname{Re} s = \frac{1}{2}$) unconditionally for any individual non-CM number field; rather, it establishes positive unconditional zero-exclusion for $100\%$ of non-CM number fields in natural families across the entire unresolved strip $(\frac{1}{2}, \theta_G]$, strictly sub-Density-Hypothesis zero-density bounds for fixed non-CM $S_3$/$D_4$ fields and arbitrary-level $\mathrm{GL}_2$ cusp forms on $(\frac{3}{4}, \theta_G]$, and sharp unconditional arithmetic consequences approaching full ERH precision.  

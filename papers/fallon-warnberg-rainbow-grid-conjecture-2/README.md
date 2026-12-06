@@ -1,5 +1,7 @@
 # Exact Rainbow Numbers for Fixed-Difference and Parallel APs on Grids
 
+**Author:** Ximing Wang.
+
 [![Lean and release CI](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/fallon-warnberg-rainbow-grid-conjecture-2-lean.yml?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/fallon-warnberg-rainbow-grid-conjecture-2-lean.yml) [![Release](https://img.shields.io/github/v/release/vexpaer/justsomepaper?filter=fallon-warnberg-rainbow-grid-conjecture-2-v*)](https://github.com/vexpaer/justsomepaper/releases/tag/fallon-warnberg-rainbow-grid-conjecture-2-v1.0.0)
 
 **Priority:** mathematical result 🟡 provisional first resolution; Lean formalization 🟡 provisional first formalization of this resolution. See [SCOPE_AUDIT.md](SCOPE_AUDIT.md).

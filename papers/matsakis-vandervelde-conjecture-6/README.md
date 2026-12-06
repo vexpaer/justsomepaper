@@ -1,5 +1,9 @@
 # Matsakis–Vandervelde Conjecture 6 — Generalized Motzkin Numbers
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Mathematics:** 🟡 provisional first proof  
 **Lean:** 🟡 provisional first formalization  
 **O.W.L.:** 🐈 P (57/100)

@@ -1,5 +1,7 @@
 # Parameter-uniform counterexamples to traceless q-commutator inequalities
 
+**Author:** Ximing Wang.
+
 **Scope:** Provisional priority for the parameter-uniform extensions only. TruReTuring already disproved the original positive-q conjecture at q=2 (including both-traceless) and negative-q conjecture at q=-1 in October 2026: [positive](https://www.trureturing.org/research/chruscinski-2022-qdeformed-commutator-traceless-refutation/), [negative](https://www.trureturing.org/research/chruscinski-2022-qdeformed-commutator-negative-q-refutation/). Original problem [arXiv:2202.11520](https://arxiv.org/abs/2202.11520). The original TeX's priority language is superseded by this note.
 
 ## Theorems

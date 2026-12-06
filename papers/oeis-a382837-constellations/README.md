@@ -1,5 +1,7 @@
 # OEIS A382837 — Finite constellations and odd terms
 
+**Author:** Ximing Wang.
+
 Imported 2026-11-30. The original even-gap conjecture has an earlier proof and Lean formalization in [open-math-agents PR 20036](https://github.com/lefttosolve2/open-math-agents/pull/20036), merged 2026-11-28. Credit is due to Jaiswal for the conjecture and KoaOkano/Codex for the earlier formal solution. The finite-constellation, odd-gap and positive-density strengthenings are the focus of this import; their priority is not established.
 
 - [TeX manuscript](Jaiswal_OEIS_A382837_Manuscript.tex) (reviewed version)

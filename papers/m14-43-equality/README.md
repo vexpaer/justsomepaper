@@ -1,5 +1,7 @@
 # Equality characterization for the (4,3) refined BMV trace-power bound
 
+**Author:** Ximing Wang.
+
 The all-dimensional inequality is not new: see [TruReTuring's result](https://www.trureturing.org/research/hagele-2026-refined-bmv-43-all-dimensions/) and [formalization](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV43.html). Hägele [arXiv:2611.00129](https://arxiv.org/abs/2611.00129) treated dimension three. The admitted contribution is the exact equality characterization (provisional priority), not a solution of general [M14](https://openquantumproblems.com/p/M14).
 
 ## Theorem

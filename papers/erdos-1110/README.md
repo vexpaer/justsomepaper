@@ -1,5 +1,7 @@
 # Erdős Problem 1110 — Congruence obstructions and antichain entropy
 
+**Author:** Ximing Wang.
+
 Imported 2026-11-30. The manuscript claims density and pairwise-coprime nonrepresentability results for the parameter regimes described in the paper, leaving (5,2), (9,2), and (5,3) unresolved. This is partial progress, not a complete resolution of the original problem. Mathematical priority has not been independently established.
 
 - [TeX manuscript](Erdos1110_Paper.tex) · [Lean source](Erdos1110.lean) · [Submission documentation](SUBMISSION_README.md)

@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture (Ferrari, 2021)}
+
+\title{Complete Resolution of Ferrari's Conjecture on Prime-Power\\ Fixed Points of the Lucas Discriminator}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $p, q$, let $u(p, q) = \{u_n\}_{n \ge 0}$ be the Lucas sequence defined by $u_0 = 0$, $u_1 = 1$, and $u_{n+2} = p u_{n+1} + q u_n$, and let $D_{u(p,q)}(N)$ denote its discriminator: the smallest positive integer $m$ such that $u_0, u_1, \dots, u_{N-1}$ are pairwise incongruent modulo $m$. In \emph{Binary Recurrences with Prime Powers as Fixed Points of Their Discriminator} (\emph{INTEGERS}, Vol.\ 21, 2021, \#A116, p.\ 3), Matteo Ferrari proved that for every prime $R > 3$, if $(p, q) \equiv (2, R - 1) \pmod{R}$, then $D_{u(p,q)}(R^k) = R^k$ for all $k \ge 0$, and conjectured the converse, verifying it numerically only for $R \in \{5, 7, 11, 13\}$.
+
+We prove Ferrari's Conjecture completely and unconditionally for every prime $R > 3$ using purely elementary modular arithmetic and telescoping recurrence sums, without field extensions or Kummer's valuation theorem. Moreover, we establish two sharper results:
+\begin{enumerate}
+  \item \textbf{Exact Level-1 Classification}: $u_0, \dots, u_{R-1}$ are pairwise incongruent modulo $R$ if and only if either $(p, q) \equiv (2, R - 1) \pmod{R}$, or $q \equiv 0 \pmod{R}$ and $p$ is a primitive root modulo $R$ (yielding exactly $1 + \varphi(R-1)$ pairs modulo $R$).
+  \item \textbf{Two-Level Rigidity}: Having $D_{u(p,q)}(R) = R$ and $D_{u(p,q)}(R^2) = R^2$ already forces $(p, q) \equiv (2, R - 1) \pmod{R}$, and is therefore equivalent to $D_{u(p,q)}(R^k) = R^k$ for all $k \ge 0$.
+\end{enumerate}
+We also give a streamlined, Kummer-free binomial lifting proof of the forward direction, yielding the complete biconditional characterization. Every theorem is formally verified end-to-end in pure Lean 4.36.0 (2,105 lines, 89 theorems, 13 definitions, zero Mathlib, zero \texttt{sorry}, core axioms only), accompanied by an independent Python 3 verification script.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+For a sequence $u = \{u_n\}_{n \ge 0}$ of integers, the \emph{discriminator} $D_u(N)$ is defined for each integer $N \ge 1$ as
+\[
+  D_u(N) := \min\bigl\{\, m \ge 1 : u_0, u_1, \dots, u_{N-1} \text{ are pairwise incongruent modulo } m \,\bigr\}.
+\]
+By the pigeonhole principle, $D_u(N) \ge N$ whenever it exists, so $D_u(N) = N$ holds if and only if $u_0, \dots, u_{N-1}$ are pairwise incongruent modulo $N$.
+
+Extending the $R = 2$ characterization of de Clercq et al.~\cite{deClercq2020}, Matteo Ferrari~\cite{Ferrari2021} studied prime-power fixed points $D_{u(p,q)}(R^k) = R^k$ for the Lucas sequence $u(p, q)$ defined by
+\[
+  u_0 = 0, \qquad u_1 = 1, \qquad u_{n+2} = p u_{n+1} + q u_n \quad (n \ge 0).
+\]
+Ferrari completely characterized the case $R = 3$ and proved the forward implication for all primes $R > 3$: if $(p, q) \equiv (2, R - 1) \pmod{R}$, then $D_{u(p,q)}(R^k) = R^k$ for all $k \ge 0$. The converse was left open:
+
+\begin{conjecture}[{\cite[p.\ 3]{Ferrari2021}}]
+For a Lucas sequence $u(p, q)$, given $R > 3$ prime, if $D_{u(p,q)}(R^k) = R^k$ for all $k \ge 0$, then $(p, q) \equiv (2, R - 1) \pmod{R}$.
+\end{conjecture}
+
+We resolve this conjecture completely and unconditionally, establishing exact level-1 classification and two-level rigidity:
+
+\begin{theorem}[Exact Level-1 Classification]\label{thm:level1}
+Let $R \ge 5$ be a prime and let $p, q \in \mathbb{Z}$. Then $u_0, u_1, \dots, u_{R-1}$ are pairwise incongruent modulo~$R$ if and only if either
+\begin{enumerate}
+  \item $(p, q) \equiv (2, R - 1) \pmod{R}$, or
+  \item $q \equiv 0 \pmod{R}$ and $p$ is a primitive root modulo $R$ (i.e., $R \nmid p$ and $p^0, p^1, \dots, p^{R-2}$ are pairwise incongruent modulo $R$).
+\end{enumerate}
+In particular, there are precisely $1 + \varphi(R - 1)$ residue pairs $(p, q) \in (\mathbb{Z}/R\mathbb{Z})^2$ with $D_{u(p,q)}(R) = R$.
+\end{theorem}
+
+\begin{theorem}[Two-Level Rigidity and Complete Characterization]\label{thm:main}
+Let $R \ge 5$ be a prime and let $p, q \in \mathbb{Z}$. The following three conditions are equivalent:
+\begin{enumerate}
+  \item $D_{u(p,q)}(R^k) = R^k$ for all $k \ge 0$;
+  \item $D_{u(p,q)}(R) = R$ and $D_{u(p,q)}(R^2) = R^2$;
+  \item $(p, q) \equiv (2, R - 1) \pmod{R}$.
+\end{enumerate}
+\end{theorem}
+
+The key insight behind Theorem~\ref{thm:level1} is completely elementary: when $R \nmid q$, the values $u_R, u_{R+1}, u_{R-1} \pmod{R}$ are determined solely by $L := \Delta^{(R-1)/2} \bmod R \in \{0, 1, -1\}$, where $\Delta = p^2 + 4q$. If $L \equiv 1$, then $u_{R-1} \equiv 0 = u_0 \pmod{R}$ gives an immediate collision. If $L \equiv 0$ or $L \equiv -1$, the bijection residue sum $\sum_{n=0}^{R-1} u_n \equiv 0 \pmod{R}$ combined with the telescoping sum of the linear recurrence forces $p \equiv 2 \pmod{R}$ (and hence $q \equiv -1$ when $L \equiv 0$). Finally, in the irreducible case $L \equiv -1$ with $p \equiv 2$, the squares $u_n^2$ satisfy a universal third-order linear recurrence over $\mathbb{Z}$; summing it over $0 \le n < R$ and using $\sum_{n=0}^{R-1} u_n^2 \equiv 0 \pmod{R}$ (valid precisely because $R \ge 5$) forces $4(q + 1) \equiv 0 \pmod{R}$, contradicting $R \nmid \Delta$.
+
+\section{Quadratic Ring Powers and Modulo-\texorpdfstring{$R$}{R} Evaluations}
+
+Let $v(p, q) = \{v_n\}_{n \ge 0}$ be the companion Lucas sequence $v_0 = 2$, $v_1 = p$, $v_{n+2} = p v_{n+1} + q v_n$, and set $\Delta = p^2 + 4q$. To avoid any field extensions, we work directly with integer pairs $(A_n, B_n)$ defined recursively for any $a, b, \Delta \in \mathbb{Z}$ by
+\[
+  (A_0, B_0) = (1, 0), \qquad
+  A_{n+1} = a A_n + \Delta b B_n, \qquad
+  B_{n+1} = b A_n + a B_n,
+\]
+which represent $(a + b\sqrt{\Delta})^n = A_n + B_n\sqrt{\Delta}$ in $\mathbb{Z}[\sqrt{\Delta}]$.
+
+\begin{lemma}[Binomial Expansion and Lucas Correspondence]\label{lem:quad}
+For all $a, b, \Delta \in \mathbb{Z}$ and $n \ge 0$,
+\[
+  A_n = \sum_{\substack{0 \le k \le n \\ k \text{ even}}} \binom{n}{k} a^{n-k} b^k \Delta^{k/2},
+  \qquad
+  B_n = \sum_{\substack{0 \le k \le n \\ k \text{ odd}}} \binom{n}{k} a^{n-k} b^k \Delta^{(k-1)/2}.
+\]
+Furthermore, for all $p, q \in \mathbb{Z}$ and $m, n \ge 0$:
+\begin{enumerate}
+  \item $2 v_{m+n} = v_m v_n + \Delta u_m u_n$ and $2 u_{m+n} = u_m v_n + v_m u_n$; in particular, $2 u_{n+1} = p u_n + v_n$.
+  \item Taking $(a, b) = (v_m, u_m)$ gives $2^n v_{mn} = 2 A_n$ and $2^n u_{mn} = 2 B_n$. In particular, for $m = 1$ (so $(a, b) = (p, 1)$), $2^n v_n = 2 A_n$ and $2^n u_n = 2 B_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The binomial formulas follow by direct induction on $n$ using Pascal's identity $\binom{n+1}{k+1} = \binom{n}{k} + \binom{n}{k+1}$. Part~(1) is a straightforward induction on $n$ from the defining recurrences of $u_n$ and $v_n$, and part~(2) follows by induction on $n$ using part~(1) at $(mn, m)$.
+\end{proof}
+
+\begin{lemma}[Exact Modulo-$R$ Values at a Prime Index]\label{lem:modR}
+Let $R \ge 3$ be an odd prime and $p, q \in \mathbb{Z}$, with $\Delta = p^2 + 4q$ and $L := \Delta^{(R-1)/2}$. Then:
+\[
+  v_R \equiv p, \qquad
+  u_R \equiv L, \qquad
+  2 u_{R+1} \equiv p(L + 1), \qquad
+  2 q u_{R-1} \equiv p(1 - L) \pmod{R}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $(a, b) = (p, 1)$ and $n = R$ in Lemma~\ref{lem:quad}. Since $R \mid \binom{R}{k}$ for every $1 \le k \le R - 1$ and $R$ is odd, only $k = 0$ survives modulo $R$ in $A_R$ and only $k = R$ survives in $B_R$, giving $A_R \equiv p^R \equiv p \pmod{R}$ (by Fermat's Little Theorem) and $B_R \equiv \Delta^{(R-1)/2} = L \pmod{R}$. By Lemma~\ref{lem:quad}(2), $2^R v_R = 2 A_R$ and $2^R u_R = 2 B_R$. Since $2^R \equiv 2 \pmod{R}$ and $\gcd(2, R) = 1$, canceling $2$ yields $v_R \equiv p$ and $u_R \equiv L \pmod{R}$. Substituting into $2 u_{R+1} = p u_R + v_R$ gives $2 u_{R+1} \equiv p(L + 1) \pmod{R}$, and subtracting $2p u_R \equiv 2pL$ from $2 u_{R+1} = 2p u_R + 2q u_{R-1}$ gives $2q u_{R-1} \equiv p(1 - L) \pmod{R}$.
+\end{proof}
+
+\section{Telescoping Identities and Proof of Theorem~\texorpdfstring{\ref{thm:level1}}{1.1}}
+
+\begin{lemma}[First- and Second-Order Telescoping Identities]\label{lem:telescope}
+For all $p, q \in \mathbb{Z}$:
+\begin{enumerate}
+  \item For every $N \ge 1$, setting $S_1(N) := \sum_{n=0}^{N-1} u_n$,
+  \[
+    (1 - p - q)\, S_1(N) = 1 + (p - 1) u_N - u_{N+1}.
+  \]
+  \item For every $n \ge 0$, the squares $u_n^2$ satisfy the third-order linear recurrence
+  \[
+    u_{n+3}^2 = (p^2 + q) u_{n+2}^2 + q(p^2 + q) u_{n+1}^2 - q^3 u_n^2.
+  \]
+  \item For every $N \ge 3$, setting $S_2(N) := \sum_{n=0}^{N-1} u_n^2$,
+  \begin{align*}
+    \bigl(1 - (p^2 + q) - q(p^2 + q) + q^3\bigr)\, S_2(N)
+    &= (1 - q) - u_{N+2}^2 + (p^2 + q - 1) u_{N+1}^2 \\
+    &\quad + \bigl((q + 1)(p^2 + q) - 1\bigr) u_N^2.
+  \end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows by induction on $N \ge 1$ using $u_{N+2} = p u_{N+1} + q u_N$. For part~(2), substituting $u_{n+3} = p u_{n+2} + q u_{n+1}$ gives
+\[
+  u_{n+3}^2 - (p^2 + q) u_{n+2}^2 - q(p^2 + q) u_{n+1}^2 + q^3 u_n^2
+  = -q(u_{n+2} - p u_{n+1})^2 + q^3 u_n^2
+  = -q(q u_n)^2 + q^3 u_n^2 = 0.
+\]
+Part~(3) follows by induction on $N \ge 3$ using part~(2) (with base $N = 3$ checked directly from $u_0 = 0, u_1 = 1, u_2 = p$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:level1}]
+The sufficiency of (1) is immediate since $(p, q) \equiv (2, -1) \pmod{R}$ yields $u_n \equiv n \pmod{R}$ by induction; the sufficiency of (2) is immediate since $q \equiv 0 \pmod{R}$ yields $u_0 = 0$ and $u_{n+1} \equiv p^n \pmod{R}$ for $n \ge 0$.
+
+For necessity, assume $u_0, \dots, u_{R-1}$ are pairwise incongruent modulo $R$. If $R \mid q$, then $u_2 = p \not\equiv 0 = u_0 \pmod{R}$ (since $R \ge 5 > 2$), so $R \nmid p$, and $u_{i+1} \equiv p^i \pmod{R}$ for $0 \le i < R - 1$ implies that $p^0, \dots, p^{R-2}$ are pairwise incongruent modulo $R$, giving~(2).
+
+Assume now that $R \nmid q$. Since $u_0, \dots, u_{R-1}$ form a complete residue system modulo $R$ and $R \ge 5$ is prime (so $\gcd(6, R) = 1$), we have
+\[
+  S_1(R) \equiv \sum_{x=0}^{R-1} x = \frac{R(R-1)}{2} \equiv 0 \pmod{R},
+  \qquad
+  S_2(R) \equiv \sum_{x=0}^{R-1} x^2 = \frac{(R-1)R(2R-1)}{6} \equiv 0 \pmod{R}.
+\]
+Let $L := \Delta^{(R-1)/2}$. By Fermat's Little Theorem, $L^2 = \Delta^{R-1} \equiv 1 \pmod{R}$ when $R \nmid \Delta$, leaving three exhaustive cases:
+\begin{itemize}
+  \item \emph{Case $L \equiv 1 \pmod{R}$}: Lemma~\ref{lem:modR} gives $2q u_{R-1} \equiv p(1 - 1) = 0 \pmod{R}$. Since $R \nmid 2q$, we get $u_{R-1} \equiv 0 = u_0 \pmod{R}$, contradicting pairwise distinctness modulo $R$ (as $0 < R - 1 < R$).
+  \item \emph{Case $R \mid \Delta$ (so $L \equiv 0 \pmod{R}$)}: Lemma~\ref{lem:modR} gives $u_R \equiv 0$ and $2 u_{R+1} \equiv p \pmod{R}$. Multiplying Lemma~\ref{lem:telescope}(1) at $N = R$ by $2$ and using $S_1(R) \equiv 0 \pmod{R}$ yields
+  \[
+    0 \equiv 2 + 2(p - 1) \cdot 0 - p = 2 - p \pmod{R},
+  \]
+  so $p \equiv 2 \pmod{R}$. Then $4(q + 1) = \Delta + (2 - p)(2 + p) \equiv 0 \pmod{R}$, whence $q \equiv -1 \equiv R - 1 \pmod{R}$, giving~(1).
+  \item \emph{Case $L \equiv -1 \pmod{R}$}: Lemma~\ref{lem:modR} gives $u_R \equiv -1$ and $2 u_{R+1} \equiv 0 \pmod{R}$, so $u_{R+1} \equiv 0 \pmod{R}$. Then Lemma~\ref{lem:telescope}(1) at $N = R$ gives
+  \[
+    0 \equiv 1 + (p - 1)(-1) - 0 = 2 - p \pmod{R},
+  \]
+  so $p \equiv 2 \pmod{R}$, and therefore $u_{R+2} = p u_{R+1} + q u_R \equiv -q \pmod{R}$. Substituting $p \equiv 2$, $u_R^2 \equiv 1$, $u_{R+1}^2 \equiv 0$, $u_{R+2}^2 \equiv q^2$, and $S_2(R) \equiv 0 \pmod{R}$ into Lemma~\ref{lem:telescope}(3) at $N = R$ yields
+  \[
+    0 \equiv (1 - q) - q^2 + 0 + \bigl((q + 1)(4 + q) - 1\bigr) \cdot 1 = 4(q + 1) \pmod{R}.
+  \]
+  Hence $R \mid (p - 2)$ and $R \mid 4(q + 1)$, so $R \mid \Delta = (p - 2)(p + 2) + 4(q + 1)$, implying $L = \Delta^{(R-1)/2} \equiv 0 \pmod{R}$, contradicting $L \equiv -1 \pmod{R}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Two-Level Rigidity and Kummer-Free Forward Lifting}
+
+\begin{lemma}[Kummer-Free Binomial Lifting]\label{lem:lift}
+Let $R \ge 5$ be a prime and suppose $(p, q) \equiv (2, R - 1) \pmod{R}$. Then for every integer $k \ge 1$:
+\[
+  v_{R^k} \equiv 2 \pmod{R^{k+1}}, \qquad
+  u_{R^k} \equiv R^k \pmod{R^{k+1}},
+\]
+and consequently $u_{n + R^k} \equiv u_n + R^k \pmod{R^{k+1}}$ for all $n \ge 0$.
+\end{lemma}
+
+\begin{proof}
+Note that $R \mid \Delta = (p - 2)(p + 2) + 4(q + 1)$ and $v_n \equiv 2 \pmod{R}$ for all $n \ge 0$ (by trivial induction). Also, for any $e \ge 1$ and integers $a \equiv b \pmod{R^e}$, writing $a = b + c R^e$ and expanding $(b + c R^e)^R$ shows $a^R \equiv b^R \pmod{R^{e+1}}$, because the $j = 1$ term has factor $R \cdot R^e = R^{e+1}$ and every $j \ge 2$ term has factor $R^{je}$ with $je \ge 2e \ge e + 1$.
+
+We now induct on $k \ge 1$, applying Lemma~\ref{lem:quad}(2) with $n = R$ and $m = R^{k-1}$:
+\[
+  2^R v_{R^k} = 2 A_R(v_m, u_m, \Delta), \qquad 2^R u_{R^k} = 2 B_R(v_m, u_m, \Delta).
+\]
+\emph{Base case $k = 1$ ($m = 1$, $v_1 = p$, $u_1 = 1$)}: In $A_R$, the $j = 0$ term is $p^R \equiv 2^R \pmod{R^2}$. For even $j \ge 2$: when $j = 2$, $R \mid \binom{R}{2}$ and $R \mid \Delta$ give $R^2 \mid \binom{R}{2} \Delta$; when $j \ge 4$, $R^2 \mid \Delta^{j/2}$. Hence $A_R \equiv 2^R \pmod{R^2}$. In $B_R$, the $j = 1$ term is $R p^{R-1} \equiv R \cdot 2^{R-1} \pmod{R^2}$. For odd $j \ge 3$: when $j = 3$, since $R \ge 5$, $R \mid \binom{R}{3}$ and $R \mid \Delta$ give $R^2 \mid \binom{R}{3}\Delta$; when $j \ge 5$, $R^2 \mid \Delta^{(j-1)/2}$. Hence $B_R \equiv R \cdot 2^{R-1} \pmod{R^2}$. Canceling $2^R$ (coprime to $R^2$) gives $v_R \equiv 2$ and $u_R \equiv R \pmod{R^2}$.
+
+\emph{Inductive step $k \to k + 1$ ($k \ge 1$, $m = R^k$)}: By the induction hypothesis, $v_m \equiv 2 \pmod{R^{k+1}}$ and $u_m \equiv m \pmod{R^{k+1}}$ (in particular $R^k \mid u_m$). For every $j \ge 2$, the product $u_m^j \Delta^{\lfloor j/2 \rfloor}$ is divisible by $R^{jk + \lfloor j/2 \rfloor}$, and since $k \ge 1$ and $j \ge 2$, $jk + \lfloor j/2 \rfloor \ge 2k + 1 \ge k + 2$. Thus all $j \ge 2$ terms in both $A_R$ and $B_R$ vanish modulo $R^{k+2}$. The $j = 0$ term of $A_R$ is $v_m^R \equiv 2^R \pmod{R^{k+2}}$, and the $j = 1$ term of $B_R$ is $R v_m^{R-1} u_m \equiv R \cdot 2^{R-1} m = 2^{R-1} R^{k+1} \pmod{R^{k+2}}$. Canceling $2^R$ yields $v_{R^{k+1}} \equiv 2$ and $u_{R^{k+1}} \equiv R^{k+1} \pmod{R^{k+2}}$.
+
+Finally, by Lemma~\ref{lem:quad}(1) and $v_n \equiv 2 \pmod{R}$,
+\[
+  2 u_{n + R^k} = u_{R^k} v_n + v_{R^k} u_n \equiv R^k \cdot 2 + 2 u_n \pmod{R^{k+1}},
+\]
+and canceling $2$ gives $u_{n + R^k} \equiv u_n + R^k \pmod{R^{k+1}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$(1) \Rightarrow (2)$ is trivial.
+
+$(2) \Rightarrow (3)$: By Theorem~\ref{thm:level1}, $D_{u(p,q)}(R) = R$ implies either $(3)$ or $R \mid q$ with $R \nmid p$. Suppose $R \mid q$ and $R \nmid p$. Then $u_{m+1} \equiv p^m \not\equiv 0 \pmod{R}$ for every $m \ge 0$, so $R \nmid u_n$ for all $n \ge 1$. On the other hand, since $D_{u(p,q)}(R^2) = R^2$, the map $n \mapsto u_n \bmod R^2$ is an injection on $\{0, 1, \dots, R^2 - 1\}$, hence surjective. In particular, some $n < R^2$ satisfies $u_n \equiv R \pmod{R^2}$. We cannot have $n = 0$ (as $u_0 = 0 \not\equiv R \pmod{R^2}$), and we cannot have $n \ge 1$ (as $R \mid u_n$ contradicts $R \nmid u_n$). Thus $(3)$ must hold.
+
+$(3) \Rightarrow (1)$: We show by induction on $k \ge 0$ that $u_0, \dots, u_{R^k-1}$ are pairwise incongruent modulo $R^k$ (which is equivalent to $D_{u(p,q)}(R^k) = R^k$ by the pigeonhole principle). The cases $k = 0$ and $k = 1$ ($u_n \equiv n \pmod{R}$) are immediate. For $k + 1$ with $k \ge 1$, suppose $u_i \equiv u_j \pmod{R^{k+1}}$ with $0 \le i, j < R^{k+1}$. Write $i = r_i + q_i R^k$ and $j = r_j + q_j R^k$ with $0 \le r_i, r_j < R^k$ and $0 \le q_i, q_j < R$. Iterating Lemma~\ref{lem:lift} gives $u_i \equiv u_{r_i} + q_i R^k \pmod{R^{k+1}}$ and $u_j \equiv u_{r_j} + q_j R^k \pmod{R^{k+1}}$. Reducing modulo $R^k$ yields $u_{r_i} \equiv u_{r_j} \pmod{R^k}$, so $r_i = r_j$ by the induction hypothesis. Then $(q_i - q_j) R^k \equiv u_i - u_j \equiv 0 \pmod{R^{k+1}}$, so $R \mid (q_i - q_j)$, forcing $q_i = q_j$ and $i = j$.
+\end{proof}
+
+\section{Computational and Formal Verification}
+
+An independent zero-dependency Python~3 script (\texttt{verify.py}) exhaustively verifies: (i)~all identities in Lemmas~\ref{lem:modR} and~\ref{lem:telescope} across all $8{,}244$ triples $(R, p, q)$ across all $12$ primes $5 \le R \le 43$; (ii)~the exact level-1 classification (Theorem~\ref{thm:level1}) across all $14$ primes $5 \le R \le 53$ (Table~\ref{tab:level1}); (iii)~two-level failure modulo $R^2$ for every lift of $(g, 0)$ when $R \in \{5, 7, 11, 13\}$; and (iv)~the forward lifting congruences of Lemma~\ref{lem:lift} for $R \in \{5, 7, 11\}$ and $k \in \{1, 2, 3\}$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact count $1 + \varphi(R - 1)$ of residue pairs $(p, q) \in (\mathbb{Z}/R\mathbb{Z})^2$ with $D_{u(p,q)}(R) = R$ (Theorem~\ref{thm:level1}), and unique surviving pair $(2, R - 1)$ at level $k = 2$ (Theorem~\ref{thm:main}).}
+\label{tab:level1}
+\begin{tabular}{ccccccccccc}
+\toprule
+Prime $R$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 \\
+\midrule
+Primitive roots $\varphi(R - 1)$ & 2 & 2 & 4 & 4 & 8 & 6 & 10 & 12 & 8 & 12 \\
+Level-1 pairs $1 + \varphi(R - 1)$ & 3 & 3 & 5 & 5 & 9 & 7 & 11 & 13 & 9 & 13 \\
+Level-2 surviving pairs & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The entire proof is formally verified end-to-end in pure Lean~4.36.0 (zero Mathlib, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}) across three modular files plus root importer, totaling \textbf{2,105 lines, 89 theorems, and 13 definitions}:
+\begin{itemize}
+  \item \texttt{LucasDiscriminator/Basic.lean} (800 lines, 57 theorems, 10 defs): prime arithmetic, binomial theorem, Fermat's Little Theorem, Euler trichotomy, pigeonhole/surjectivity, and bijection residue sums.
+  \item \texttt{LucasDiscriminator/Converse.lean} (665 lines, 20 theorems, 3 defs): quadratic ring pairs, Lemmas~\ref{lem:modR} and~\ref{lem:telescope}, \texttt{level1\_\allowbreak classification}, \texttt{two\_level\_\allowbreak forces\_\allowbreak congruence}, and \texttt{ferrari\_\allowbreak conjecture}.
+  \item \texttt{LucasDiscriminator/Forward.lean} (637 lines, 12 theorems): Lemma~\ref{lem:lift} (\texttt{lucas\_\allowbreak prime\_\allowbreak pow\_\allowbreak lift}), shift congruences, \texttt{ferrari\_\allowbreak complete\_\allowbreak characterization}, and \texttt{ferrari\_\allowbreak two\_\allowbreak level\_\allowbreak equivalence}.
+\end{itemize}
+A clean build (\texttt{lake clean \&\& lake build}, 10/10 jobs) succeeds with zero warnings, and \texttt{\#print axioms} confirms that all headline theorems depend strictly on Lean's core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\begin{thebibliography}{9}
+\bibitem{deClercq2020}
+A. de Clercq, F. Luca, L. Martirosyan, M. Matthis, P. Moree, M. A. Stoumen, and M. Wei\ss,
+\emph{Binary recurrences for which powers of two are discriminating moduli},
+Journal of Integer Sequences \textbf{23} (2020), Article 20.11.3, 10 pp.
+
+\bibitem{Ferrari2021}
+M. Ferrari,
+\emph{Binary recurrences with prime powers as fixed points of their discriminator},
+INTEGERS \textbf{21} (2021), \#A116, 9 pp.
+\url{https://math.colgate.edu/~integers/v116/v116.pdf}
+\end{thebibliography}
+
+\end{document}

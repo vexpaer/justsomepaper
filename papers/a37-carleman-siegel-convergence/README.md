@@ -8,7 +8,7 @@ The official catalog, checked on 28–29 November 2026, still marks A37 as Open 
 
 This manuscript proves a dimension-free smallness condition (R_{\mathrm{Siegel}}<1), depending only on the Diophantine exponent (\nu), the column sparsity (s), and (\|Q^{-1}F_2 Q^{\otimes 2}\|\sup_t\|Q^{-1}x(t)\|/\Delta), under which the first-block truncation error converges geometrically and (k=O(\log(T/\varepsilon))) suffices. The stated theorem does not assume Jennings' decoupling or oscillating-(F_2) restrictions, and it includes the purely imaginary coupled nondegenerate case highlighted in the official residual. The priority assessment remains provisional pending independent literature and mathematical review. It is not a claim that the official catalog has already marked the problem Solved. See the verification scope below for the exact machine-checked theorems.
 
-Author: Ximing Wang, vexpaer@gmail.com. Date: 28 November 2026.
+Author: Ximing Wang, Ximing Wang@gmail.com. Date: 28 November 2026.
 
 Paper title: *Geometric Convergence of Carleman Linearization for Nonresonant Quadratic Systems in the Siegel Domain*.
 

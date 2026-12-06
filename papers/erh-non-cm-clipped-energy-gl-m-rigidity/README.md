@@ -1,5 +1,7 @@
 # Breaking the Abstract Weil Sharpness Barrier on $\mathrm{GL}_m$: Clipped-Energy Distinct-Zero Bounds, Unconditional Multiplicity--Critical-Line Rigidity, Degree-Weighted Non-CM Dedekind Records, and Truncation Barriers
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** December 2, 2026  
 **Status:** Pure mathematical manuscript with standalone stdlib-only exact integer-interval Python verification (`Q = 10^24`) and 9-point adversarial proof audit (no Lean 4 formalization). Full ERH ($\operatorname{Re} s = \frac{1}{2}$) and global zero-free half-planes beyond Baiying Liu's $\theta_G = 0.8733326\ldots$ remain open for every individual non-CM number field.

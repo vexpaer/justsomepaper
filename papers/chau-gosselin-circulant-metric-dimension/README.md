@@ -1,5 +1,9 @@
 # Exact metric dimension of circulant graphs: Chau–Gosselin Conjecture 4.1.3
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 This package contains a proof of the open even-parameter case of Chau–Gosselin's metric-dimension conjecture, a pure Lean 4.36.0 formalization, and an independent Python verifier.
 
 ## Main theorem

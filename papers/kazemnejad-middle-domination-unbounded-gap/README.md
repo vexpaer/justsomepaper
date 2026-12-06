@@ -1,5 +1,7 @@
 # Exact outer-connected domination gaps for cactus graphs and their middle graphs
 
+**Author:** Ximing Wang.
+
 For the double-hub triangular cactus H(s), s≥1, the two outer-connected domination numbers are exactly 3s+1 and 2s+3. Their difference is s−2 for s≥3 and the ratio tends to 3/2. Myeongjin Kang previously gave an eight-vertex equality counterexample and an infinite equality family. No first-disproof credit is claimed; novelty is provisional only for the exact cactus formulas and unbounded strict reversal.
 
 ## Priority and verification

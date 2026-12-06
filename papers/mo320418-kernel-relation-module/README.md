@@ -1,5 +1,7 @@
 # MO 320418 — Kernel and Relation Module of the Grid Epimorphism
 
+**Author:** Ximing Wang.
+
 <sub>Provisional mathematical priority · Partial Lean 4.36.0 package · 2026-12-06</sub>
 
 Problem: [MathOverflow 320418 — Map from coproduct of products to product of coproducts](https://mathoverflow.net/questions/320418/map-from-coproduct-of-products-to-product-of-coproducts), asked by Denis T. on 2019-01-08.

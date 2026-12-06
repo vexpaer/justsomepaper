@@ -1,5 +1,7 @@
 # MO 511777 — Derived Brick Objects of Cyclic Nakayama Algebras
 
+**Author:** Ximing Wang.
+
 **Mathematical priority:** provisional first proof.  
 **Lean status:** partial supporting formalization; no first-formalization claim.
 

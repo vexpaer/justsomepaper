@@ -1,5 +1,7 @@
 # Volkmann's weak signed Roman 3-domination conjecture
 
+**Author:** Ximing Wang.
+
 **Priority: provisional first mathematical proof of the weak signed bound; provisional first Lean formalization.**
 
 For every finite tree T of order n ≥ 2, every weak signed Roman 3-dominating function f satisfies 5·weight(f) ≥ 4n+7. The nine-state rooted-tree potential proves the universal bound. The extremal family has n = 5t+2 and weight 4t+3.

@@ -1,5 +1,7 @@
 # Boundary convexity of scaled gamma ratios
 
+**Author:** Ximing Wang.
+
 The original Burić–Elezović conjecture ([2011](https://doi.org/10.7153/mia-14-57)) is already refuted by [Qi–Luo (2013), Remark 18](https://doi.org/10.1186/1029-242X-2013-542). Provisional priority is limited to this distinct-parameter boundary obstruction.
 
 ## Theorem

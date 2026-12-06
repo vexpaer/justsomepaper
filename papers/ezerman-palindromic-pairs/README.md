@@ -1,5 +1,7 @@
 # Disproof of Ezerman–Meyer–Solé (2015) Conjecture 4
 
+**Author:** Ximing Wang.
+
 Provisional first complete mathematical disproof and first Lean formalization; see [priority review](PRIORITY.md).
 
 The pair (700077, 88000000858) has neither factor palindromic, satisfies reversal multiplication and has a units-digit carry. The manuscript proves infinite families and arbitrary-base block-lifting theorems under the stated seed hypotheses. The 17-digit example is minimal within the specified two-block family only.

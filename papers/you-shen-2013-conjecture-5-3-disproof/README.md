@@ -1,5 +1,7 @@
 # Disproof of You and Shen (2013) Conjecture 5.3 on sign pattern bases
 
+**Author:** Ximing Wang.
+
 This directory contains a complete disproof of Conjecture 5.3 in Lihua You and Jian Shen, “A survey on bases of sign pattern matrices”, *Linear Algebra and its Applications* 439 (2013), 346–357, [DOI 10.1016/j.laa.2013.03.020](https://doi.org/10.1016/j.laa.2013.03.020), [PDF](https://statics.scnu.edu.cn/pics/userfiles/2024/1211/20241211093944252.pdf).
 
 For a primitive digraph $D$, $\exp_2(D)$ is the least length at which every ordered vertex pair admits two essentially different walks of that length, and $b(D)$ is the minimum base over non-powerful signings of $D$. You and Shen proved $\exp_2(D)\le b(D)$ (Proposition 5.2) and verified equality on two families, then conjectured equality for every primitive digraph (p. 355).

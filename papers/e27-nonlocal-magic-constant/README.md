@@ -1,6 +1,8 @@
 # E27 — Strict Reduction of the Universal Constant in Nonlocal Stabilizer Rényi Entropy
 
-**Author:** Ximing Wang (`vexpaer@gmail.com`)  
+**Author:** Ximing Wang.
+
+**Author:** Ximing Wang (`Ximing Wang@gmail.com`)  
 **Date:** 29 November 2026 (manuscript v2.1)  
 **AI-assisted research:** the manuscript, proofs, Lean formalization, and verification script were produced in an AI-assisted research workflow and reviewed before publication.
 

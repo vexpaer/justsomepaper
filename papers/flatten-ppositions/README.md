@@ -1,6 +1,8 @@
 # Exact Enumeration and Asymptotic Density of P-Positions in Hida's Game of Flatten
 
-**Author:** Ximing Wang (`vexpaer@gmail.com`)
+**Author:** Ximing Wang.
+
+**Author:** Ximing Wang (`Ximing Wang@gmail.com`)
 
 This directory contains the manuscript and Lean 4 formalization for the first family of open questions in Section 4 of Takanori Hida, *The Game of Flatten*, *INTEGERS* 26 (2026), #G6 ([original paper](https://math.colgate.edu/~integers/aag6/aag6.pdf), [DOI](https://doi.org/10.5281/zenodo.24474225)).
 

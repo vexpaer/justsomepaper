@@ -1,5 +1,7 @@
 # Barry–Hall–Wayne weighted vortex instability (2012)
 
+**Author:** Ximing Wang.
+
 **Vexpaer & many AI**
 
 ## Scope and status

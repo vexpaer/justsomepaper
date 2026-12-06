@@ -1,5 +1,7 @@
 # Proof of the Chartrand–Hallas–Zhang tree proper mean index conjecture
 
+**Author:** Ximing Wang.
+
 This directory contains a proof and a pure Lean 4 formalization of Conjecture 1.2 in J. Hallas and P. Zhang, “A note on the proper mean indexes of subdivided stars”, *Discrete Mathematics Letters* 3 (2020), 19–24, [PDF](https://www.dmlett.com/archive/DML20_v3_p19_24.pdf). The conjecture states that every tree $T$ of order $n\ge 3$ has proper mean index $\mu(T)\in\{3,4\}$.
 
 The same bound is the restriction to trees of a question treated in G. Chartrand, J. Hallas, and P. Zhang, “Proper mean colorings of graphs”, *Discrete Mathematics Letters* 3 (2020), 1–8, [PDF](https://www.dmlett.com/archive/DML20_v3_p1_8.pdf).

@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\evc}{\tau_\infty^m}
+
+\title{\textbf{Disproof of the Klostermeyer--Mynhardt Superadditivity Conjecture for Eternal Vertex Covers}}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In their widely cited survey \emph{Protecting a Graph with Mobile Guards} (\emph{Applicable Analysis and Discrete Mathematics} \textbf{10}(1) (2016), 1--29, Conjecture~5; preprint \texttt{arXiv:1407.5228v3}, p.~22, Conjecture~10.17), William F.~Klostermeyer and C.~M.~Mynhardt conjectured that the $m$-eternal vertex cover number $\evc$ is superadditive across any vertex partition whose induced parts have minimum degree at least~$2$: specifically, if $G = (V, E)$ is a connected graph with a subgraph $H$ satisfying $\delta(H) \ge 2$ and $\delta(G[V - V(H)]) \ge 2$, then
+\[
+  \evc(G) \ge \evc(H) + \evc(G[V - V(H)]).
+\]
+
+We disprove this conjecture completely and show that it fails even for induced, connected subgraphs of arbitrarily large minimum degree, and with an unbounded additive deficit. For every pair of integers $r \ge 2$ and $m \ge 1$, we construct a connected graph $G_{r,m}$ on $2m(2r+1)$ vertices whose vertex set partitions into two disjoint induced copies $H \cong m K_{r, r+1}$ and $G_{r,m}[V - V(H)] \cong m K_{r, r+1}$ of minimum degree $\delta(H) = \delta(G_{r,m}[V - V(H)]) = r \ge 2$ (both connected when $m = 1$), linked by a complete bipartite join $K_{mr, mr}$ between their smaller bipartition classes. We prove exact values
+\[
+  \evc(H) = \evc(G_{r,m}[V - V(H)]) = m(r + 1), \qquad
+  \tau(G_{r,m}) = 2mr, \qquad
+  \evc(G_{r,m}) = 2mr + 1,
+\]
+giving the strict violation
+\[
+  \evc(H) + \evc(G_{r,m}[V - V(H)]) - \evc(G_{r,m}) = 2m - 1 \xrightarrow{m \to \infty} \infty.
+\]
+The smallest counterexample ($r = 2, m = 1$) is a $10$-vertex $2$-connected graph $G_{2,1}$ partitioning into two connected induced copies of $K_{2,3}$ ($\delta = 2$, $\evc(K_{2,3}) = 3$) while $\evc(G_{2,1}) = 5 < 3 + 3 = 6$. The entire proof is machine-checked end-to-end in pure Lean~4.36.0 (1,916 lines, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard kernel axioms only) and independently verified by a zero-dependency Python~3 script.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite simple graph. A \emph{vertex cover} of $G$ is a subset $C \subseteq V$ incident with every edge of $G$, and the \emph{vertex cover number} $\tau(G)$ is the minimum cardinality of a vertex cover of $G$.
+
+In the \emph{$m$-eternal vertex cover} (all-guards eternal vertex cover) game introduced by Klostermeyer and Mynhardt~\cite{KM2009}, a defender places $k$ mobile guards on distinct vertices forming a vertex cover $C$. In each round, an attacker chooses an edge $uv \in E(G)$, and the defender simultaneously moves each guard to either its current vertex or an adjacent vertex (maintaining at most one guard per vertex) so that at least one guard traverses the attacked edge $uv$ and the resulting occupied set $C'$ is again a vertex cover. Formally, a \emph{$k$-guard eternal vertex cover family} is a nonempty collection $\mathcal{F}$ of vertex covers of size $k$ such that for every $C \in \mathcal{F}$ and every $uv \in E(G)$, there exist $C' \in \mathcal{F}$ and a bijection $f : C \to C'$ with $f(x) \in N_G[x]$ for all $x \in C$ and either ($u \in C$ and $f(u) = v$) or ($v \in C$ and $f(v) = u$). The minimum $k$ admitting such a family is the \emph{$m$-eternal vertex cover number} $\evc(G)$.
+
+Clearly the static vertex cover number is superadditive across any vertex partition $V(G) = V(H) \sqcup (V \setminus V(H))$: $\tau(G) \ge \tau(H) + \tau(G[V - V(H)])$. For $\evc$, superadditivity can fail when degree-$1$ vertices are present (for example, $P_3$ has $\evc(P_3) = 2$ while adding a single edge between two leaves of two copies of $P_3$ yields $P_6$ with $\evc(P_6) = 3 < 2 + 2$). In their survey~\cite{KM2016}, Klostermeyer and Mynhardt conjectured that forbidding vertices of degree less than~$2$ in both parts restores superadditivity:
+
+\begin{conjecture}[Klostermeyer--Mynhardt~{\cite[Conjecture~5]{KM2016}}; {\cite[Conjecture~10.17, p.~22]{KM2015}}]\label{conj:km5}
+Let $G = (V, E)$ be a connected graph with subgraph $H$ such that $\delta(H) \ge 2$ and $\delta(G[V - V(H)]) \ge 2$. Then
+\[
+  \evc(G) \ge \evc(H) + \evc(G[V - V(H)]).
+\]
+\end{conjecture}
+
+\subsection{Main Result}
+
+We show that Conjecture~\ref{conj:km5} is false in a strong sense: even when both $H$ and $G[V - V(H)]$ are induced subgraphs of arbitrarily large minimum degree $r \ge 2$ (and both connected when $m = 1$), adding edges between $H$ and $G[V - V(H)]$ can connect their unique minimum vertex covers into a single connected minimum vertex cover of $G$, collapsing the extra eternal guard overhead from $2m$ down to~$1$.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every pair of integers $r \ge 2$ and $m \ge 1$, there exists a connected graph $G_{r,m}$ of order $2m(2r+1)$ whose vertex set partitions into two disjoint induced subgraphs $H = G_{r,m}[V_0] \cong m K_{r, r+1}$ and $H' = G_{r,m}[V \setminus V_0] \cong m K_{r, r+1}$ such that:
+\begin{enumerate}
+  \item $\delta(H) = \delta(H') = r \ge 2$ (and both $H$ and $H'$ are connected when $m = 1$);
+  \item $\tau(H) = \tau(H') = mr$ and $\evc(H) = \evc(H') = m(r + 1)$;
+  \item $\tau(G_{r,m}) = 2mr$ and $\evc(G_{r,m}) = 2mr + 1$;
+  \item $\evc(H) + \evc(H') - \evc(G_{r,m}) = 2m - 1 \ge 1$.
+\end{enumerate}
+In particular, $\evc(G_{r,m}) < \evc(H) + \evc(H')$ for all $r \ge 2$ and $m \ge 1$, disproving Conjecture~\ref{conj:km5} with arbitrary minimum degree $r \ge 2$, unbounded additive deficit $2m - 1 \to \infty$, and asymptotic ratio $\evc(G_{2,m}) / (\evc(H) + \evc(H')) = (4m+1)/(6m) \to 2/3$.
+\end{theorem}
+
+\section{General Eternal Vertex Cover Bounds}
+
+We use two standard results from~\cite{KM2009} (both formalized from first principles in \texttt{EternalVertexCoverSubgraph/Basic.lean}).
+
+\begin{lemma}[Missing-Vertex Lower Bound]\label{lem:missing}
+If $uv \in E(G)$ and no minimum vertex cover of $G$ contains $v$, then $\evc(G) \ge \tau(G) + 1$.
+\end{lemma}
+
+\begin{theorem}[Connected Vertex Cover Upper Bound~{\cite[Theorem~4]{KM2009}}]\label{thm:conn-vc}
+If $G$ has no isolated vertices and $C^* \subsetneq V(G)$ is a vertex cover whose induced subgraph $G[C^*]$ is connected, then $\evc(G) \le |C^*| + 1$.
+\end{theorem}
+
+\section{Exact Parameters of $m K_{r, r+1}$}
+
+For integers $r \ge 1$ and $m \ge 1$, let $H_{r,m} = m K_{r, r+1}$ be the disjoint union of $m$ copies of the complete bipartite graph $K_{r, r+1}$, with blocks $V_j = A_j \sqcup B_j$ ($|A_j| = r$, $|B_j| = r + 1$) for $0 \le j < m$.
+
+\begin{lemma}\label{lem:block}
+Let $C$ be any vertex cover of $H_{r,m}$ and $0 \le j < m$. Then $|C \cap V_j| \ge r$. Moreover, if $|C \cap V_j| = r$, then $C \cap B_j = \emptyset$ (i.e., $C \cap V_j = A_j$).
+\end{lemma}
+
+\begin{proof}
+If $A_j \subseteq C$, then $|C \cap V_j| = r + |C \cap B_j| \ge r$, with equality if and only if $C \cap B_j = \emptyset$. If some $a \in A_j \setminus C$, then every $b \in B_j$ is adjacent to $a$ and must lie in $C$, giving $|C \cap V_j| \ge |B_j| = r + 1 > r$.
+\end{proof}
+
+\begin{proposition}\label{prop:mK}
+For all $r \ge 1$ and $m \ge 1$, $\delta(H_{r,m}) = r$, $\tau(H_{r,m}) = mr$, and $\evc(H_{r,m}) = m(r + 1)$. Moreover, $H_{r,1} = K_{r, r+1}$ is connected.
+\end{proposition}
+
+\begin{proof}
+Every vertex in $A_j$ has degree $r + 1$ and every vertex in $B_j$ has degree $r$, so $\delta(H_{r,m}) = r$. When $m = 1$, $K_{r, r+1}$ is connected of diameter~$2$. By Lemma~\ref{lem:block}, $\tau(H_{r,m}) \ge mr$, achieved by $\bigcup_{j=0}^{m-1} A_j$.
+
+For $\evc(H_{r,m}) \ge m(r + 1)$, suppose for contradiction that $\evc(H_{r,m}) < m(r + 1)$, and let $\mathcal{F}$ be an eternal vertex cover family of size $k < m(r + 1)$. Pick $C \in \mathcal{F}$. By the pigeonhole principle, some block $j$ satisfies $|C \cap V_j| \le r$; by Lemma~\ref{lem:block}, $|C \cap V_j| = r$ and $C \cap B_j = \emptyset$. Attack an edge $a_0 b_0$ with $a_0 \in A_j$ and $b_0 \in B_j$, obtaining $C' \in \mathcal{F}$ and a guard move bijection $f : C \to C'$. Because no edge joins $V_j$ to $V \setminus V_j$, $f$ maps $C \setminus V_j$ injectively into $C' \setminus V_j$, so $|C \setminus V_j| \le |C' \setminus V_j|$. Since $|C| = |C'|$, it follows that $|C' \cap V_j| \le |C \cap V_j| = r$. Yet $b_0 \notin C$ forces $f(a_0) = b_0 \in C' \cap B_j$, contradicting Lemma~\ref{lem:block} for $C'$.
+
+For $\evc(H_{r,m}) \le m(r + 1)$, define $\mathcal{F}$ to be the family of all subsets $C$ containing every $A_j$ and exactly one vertex $b_j \in B_j$ for each $0 \le j < m$. Every $C \in \mathcal{F}$ is a vertex cover of size $m(r + 1)$. To defend an edge $a b'$ inside block $j$ with $a \in A_j$ and $b' \in B_j$: if $b' = b_j$, swap the guards on $a$ and $b_j$; if $b' \ne b_j$, move $a \to b'$ and $b_j \to a$ while keeping all other guards fixed, landing in $\mathcal{F}$.
+\end{proof}
+
+\section{Construction and Proof of Theorem~\ref{thm:main}}
+
+Fix $r \ge 2$ and $m \ge 1$. Construct $G_{r,m}$ on $2m(2r+1)$ vertices by taking two disjoint copies $H_0, H_1$ of $H_{r,m} = m K_{r, r+1}$ (with $A$-parts $A^{(0)}, A^{(1)}$ of size $mr$ each and $B$-parts $B^{(0)}, B^{(1)}$ of size $m(r+1)$ each) and adding all $(mr)^2$ edges between $A^{(0)}$ and $A^{(1)}$ (a complete bipartite join $K_{mr, mr}$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Clearly $G_{r,m}[V(H_0)] \cong H_{r,m}$ and $G_{r,m}[V(G_{r,m}) \setminus V(H_0)] = G_{r,m}[V(H_1)] \cong H_{r,m}$, so parts~(1) and~(2) follow immediately from Proposition~\ref{prop:mK}.
+
+Set $C^* = A^{(0)} \cup A^{(1)}$. Then $|C^*| = 2mr$, and $C^*$ is a vertex cover of $G_{r,m}$ because every edge of $G_{r,m}$ has at least one endpoint in $A^{(0)} \cup A^{(1)}$. Moreover, $G_{r,m}[C^*] \cong K_{mr, mr}$ is connected of diameter~$2$, and every vertex in $B^{(0)} \cup B^{(1)}$ has $r \ge 2$ neighbors in $C^*$. In particular, $G_{r,m}$ is connected and has no isolated vertices.
+
+By Theorem~\ref{thm:conn-vc}, $\evc(G_{r,m}) \le |C^*| + 1 = 2mr + 1$. Conversely, any vertex cover $C$ of $G_{r,m}$ restricts to vertex covers of $H_0$ and $H_1$, so $|C| = |C \cap V(H_0)| + |C \cap V(H_1)| \ge mr + mr = 2mr$, proving $\tau(G_{r,m}) = 2mr$. Furthermore, if $|C| = 2mr$, then $|C \cap V(H_0)| = mr$, so every block $j$ of $H_0$ satisfies $|C \cap V_{0,j}| = r$ by Lemma~\ref{lem:block}, which forces $C \cap B_{0,0} = \emptyset$. Thus no minimum vertex cover of $G_{r,m}$ contains $b_0 \in B_{0,0}$. Applying Lemma~\ref{lem:missing} to an edge $a_0 b_0$ inside the first block of $H_0$ gives $\evc(G_{r,m}) \ge 2mr + 1$, establishing $\evc(G_{r,m}) = 2mr + 1$ and part~(3). Finally,
+\[
+  \evc(H_0) + \evc(H_1) - \evc(G_{r,m}) = 2m(r+1) - (2mr + 1) = 2m - 1 \ge 1,
+\]
+proving part~(4) and completing the disproof of Conjecture~\ref{conj:km5}.
+\end{proof}
+
+\begin{remark}
+Even if Conjecture~\ref{conj:km5} were strengthened to require both $H$ and $G[V - V(H)]$ to be $r$-connected induced subgraphs with minimum degree $\ge r$ for any fixed $r \ge 2$, the $m = 1$ subfamily $G_{r,1}$ on $4r + 2$ vertices still refutes it, with smallest instance $G_{2,1}$ on $10$ vertices ($\tau(G_{2,1}) = 4$, $\evc(G_{2,1}) = 5 < 3 + 3 = 6$).
+\end{remark}
+
+\section{Formal Verification in Pure Lean~4.36.0 and Python~3}
+
+The entire proof of Theorem~\ref{thm:main} has been formally verified in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings across 1,916 lines of code:
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Module} & \textbf{Key Formalized Results} & \textbf{Lines} \\
+\midrule
+\texttt{Basic.lean} & \texttt{SimpleGraph}, \texttt{deg}, \texttt{MinDegreeAtLeast}, \texttt{IsConnected}, \texttt{inducedEmbed}, \texttt{tau}, \texttt{evc}, \texttt{evc\_le\_of\_connected\_vc} & 753 \\
+\texttt{DisjointBipartite.lean} & \texttt{mK\_r\_rp1}, \texttt{mK\_minDegree}, \texttt{mK\_connected\_of\_m\_eq\_1}, \texttt{mK\_tau\_eq}, \texttt{mK\_evc\_eq} & 566 \\
+\texttt{Disproof.lean} & \texttt{G\_rm}, \texttt{G\_rm\_inducedLeft/Right}, \texttt{G\_rm\_connected}, \texttt{G\_rm\_evc\_eq}, \texttt{disproof\_klostermeyer\_mynhardt\_conjecture\_5}, \texttt{smallest\_counterexample\_n10} & 586 \\
+\texttt{EternalVertexCoverSubgraph.lean} & Root re-export module & 11 \\
+\midrule
+\textbf{Total} & \texttt{lake clean \&\& lake build} (10/10 jobs, 0 errors, 0 warnings) & \textbf{1,916} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All main theorems depend strictly on the three standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}. Independently, \texttt{verify.py} runs exact configuration-graph fixed-point computation on $K_{2,3}$, $K_{3,4}$, and $G_{2,1}$ ($n = 10$, confirming $\tau = 4, \evc = 5$ with $6$ winning configurations), and verifies $G_{r,m}$ for all $2 \le r \le 6, 1 \le m \le 5$.
+
+\begin{thebibliography}{9}
+
+\bibitem{KM2009}
+W.~F.~Klostermeyer and C.~M.~Mynhardt,
+\emph{Edge protection in graphs},
+Australasian Journal of Combinatorics \textbf{45} (2009), 235--250.
+Available at \url{https://ajc.maths.uq.edu.au/v45.p235}.
+
+\bibitem{KM2015}
+W.~F.~Klostermeyer and C.~M.~Mynhardt,
+\emph{Protecting a graph with mobile guards},
+preprint \texttt{arXiv:1407.5228v3} (2015), \url{https://arxiv.org/pdf/1407.5228}.
+
+\bibitem{KM2016}
+W.~F.~Klostermeyer and C.~M.~Mynhardt,
+\emph{Protecting a graph with mobile guards},
+Applicable Analysis and Discrete Mathematics \textbf{10}(1) (2016), 1--29,
+DOI \texttt{10.2298/AADM151109021K}.
+Accepted PDF: \url{https://pefmath.etf.bg.ac.rs/accepted/rad2335.pdf}.
+
+\end{thebibliography}
+
+\end{document}

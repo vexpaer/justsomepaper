@@ -1,5 +1,7 @@
 # A41 — Quadratic lower bound for permutation-invariant qubit codes (v1.1)
 
+**Author:** Ximing Wang.
+
 [Open Quantum Problem A41](https://openquantumproblems.com/p/A41) · Sharp horizon · partial progress toward the exact conjecture (Improved target).
 
 ## Results and scope
@@ -25,7 +27,7 @@ AI-assisted research and manuscript preparation (Gemini); see original materials
 ## Submitted README (v1.1)
 
 Open Quantum Problem A41 (v1.1): Unconditional Quadratic Lower Bound on Permutation-Invariant Qubit Codes
-Author: Ximing Wang (vexpaer@gmail.com)
+Author: Ximing Wang (Ximing Wang@gmail.com)
 Problem Page: https://openquantumproblems.com/p/A41 (Status: Improved, Horizon: Sharp)
 Target Resolved: Official quadratic growth rate sub-target — proving $n_{\min}(d) \ge c,d^2$ for an explicit constant $c > 0$ (partial progress / Improved toward full A41).
 Main Result

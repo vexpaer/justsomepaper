@@ -1,5 +1,7 @@
 # Off-Line Artin Holomorphy, CM-Core Meromorphic Rigidity, and a Characteristic Trichotomy for Dedekind Zero Multiplicities in $\mathrm{PSL}_2(\mathbb{F}_q)$
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** November 30, 2026  
 **Status:** Provisional novelty (no prior equivalent proof identified in the documented searches; see [`novelty_check.md`](novelty_check.md))  

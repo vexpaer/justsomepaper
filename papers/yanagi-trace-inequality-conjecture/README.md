@@ -1,5 +1,7 @@
 # Disproof of Yanagi's conjecture on left–right multiplication trace inequalities for density matrices
 
+**Author:** Ximing Wang.
+
 This directory contains a manuscript that disproves Kenjiro Yanagi's 2018 conjecture (restated as open in 2024) on trace inequalities for left–right multiplication superoperators acting on strictly positive definite density matrices, together with a *partial* Lean 4 formalization of selected algebraic and spectral calculations.
 
 The official statement, for all $n \ge 3$ and all strictly positive definite density matrices $A,B \in M_{n,+,1}(\mathbb{C})$, was

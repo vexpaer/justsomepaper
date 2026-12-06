@@ -1,6 +1,8 @@
 # Resolution of Four Open Problems on Finitely Generated AD-Rings
 
-By Vexpaer & many AI. Provisional original result; see [priority and scope review](PRIORITY.md).
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+By Ximing Wang (with AI assistance). Provisional original result; see [priority and scope review](PRIORITY.md).
 
 Source: Bousso, Diompy, Diatta and El Moussaouy, *Utilitas Mathematica* 129 (2026), 251–264, [DOI](https://doi.org/10.61091/um129-13).
 

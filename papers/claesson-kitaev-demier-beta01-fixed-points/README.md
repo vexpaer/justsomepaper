@@ -1,5 +1,7 @@
 # Claesson–Kitaev–de Mier Conjecture 13
 
+**Author:** Ximing Wang.
+
 Provisional first complete proof and first located Lean formalization of the fixed-point enumeration of the beta(0,1)-tree involution. For n ≥ 2 the count is 2^(m−1) C_m, m = floor(n/2).
 
 - [Original manuscript TeX](manuscript.tex)

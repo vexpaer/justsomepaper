@@ -1,5 +1,7 @@
 # Disproof of Booher et al. Conjecture 2: higher a-numbers in Zp-towers
 
+**Author:** Ximing Wang.
+
 **Status:** provisional first mathematical disproof; first located Lean formalization of the counterexample at the arithmetic lattice-count level. Original source files are preserved; read the errata below before citing the numerical table. 
 
 For p=7, d=6, r0=4 and r1=36=(4+1)·7+1, the eventual remainder has least period 1 and 2, respectively. The exact formula extends to r_k=(16·7^k−4)/3, n≥k+1, with even-minus-odd jump (7^k−1)/6. The manuscript also gives a positive result when d=1 or 2.

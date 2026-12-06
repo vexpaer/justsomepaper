@@ -1,5 +1,7 @@
 # Valencia Porras Conjecture 55: alcoved hypersimplex dual graphs
 
+**Author:** Ximing Wang.
+
 AI-assisted research note, 2026-12-02. **Priority: provisional first publicly checkable mathematical disproof and Lean formalization of its combinatorial counterexample.** Original: Jerónimo Valencia Porras, *A Combinatorial Proof of an Identity Involving Eulerian Numbers*, EJC 33(1) (2026), #P1.52, https://doi.org/10.37236/14377; arXiv: https://arxiv.org/html/2410.01179 (Conjecture 3.38 in v3; Conjecture 55 in the journal).
 
 ## Results

@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Perfect-Matching Parity Proof of the Metric Dimension of Circulant Graphs $C_{2tk+t+3}(1, 2, \dots, t)$ for Even $t$}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For positive integers $n$ and $t$, let $C_n(1, 2, \dots, t)$ denote the circulant graph on $\mathbb{Z}_n$ with generating set $\{\pm 1, \pm 2, \dots, \pm t\}$. Chau and Gosselin (\emph{Opuscula Mathematica} 37(4), 2017, pp.\ 509--534) posed four conjectures on $\dim(C_n(1, 2, \dots, t))$; of these, Conjecture~4.1.1 was proved by Gao et al.\ (2023), Conjecture~4.1.4 was disproved by Vetr\'ik et al.\ (2023), and Conjecture~4.1.2 was proved by Tapendra BC and Dueck (\emph{Opuscula Mathematica} 45(1), 2025, pp.\ 39--51), leaving Conjecture~4.1.3 (Conjecture~1.6(3) in BC--Dueck) as the sole remaining open case: for even $t \ge 4$ and $k \ge 2$, if $n \equiv t + 3 \pmod{2t}$, then $\dim(C_n(1, 2, \dots, t)) = t + 2$.
+
+We settle Conjecture~4.1.3 completely and prove the extended theorem
+\[
+  \dim\!\left(C_{2tk+t+3}(1, 2, \dots, t)\right) = t + 2
+\]
+for \emph{every} even integer $t \ge 2$ and \emph{every} integer $k \ge 1$. Our proof uncovers a simple structural parity obstruction: in any hypothetical resolving set $W$ of size at most $t + 1$, a consecutive-gap pigeonhole analysis inside the antipodal block $N_{k+1}(w)$ forces $|W| = t + 1$ and forces every $w \in W$ to have a \emph{unique} partner $z \in W$ under the symmetric, irreflexive relation $z \equiv w \pm (jt + 1) \pmod{n}$ ($1 \le j \le k$). This induces a perfect matching on $W$, contradicting that $|W| = t + 1$ is odd when $t$ is even. The entire proof---including the exact shortest-path distance equivalence in $C_n(1, \dots, t)$, the upper bound, the single-cut classification, and the matching-parity contradiction---is machine-checked from scratch in pure Lean~4.36.0 (1,782 lines, zero Mathlib, zero \texttt{sorry}, standard axioms only), and corroborated by an independent zero-dependency Python~3 BFS verifier.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite connected graph with shortest-path distance $d_G(x, y)$. A subset $W \subseteq V(G)$ is a \emph{resolving set} of $G$ if for every pair of distinct vertices $x, y \in V(G)$ there exists $w \in W$ such that $d_G(x, w) \ne d_G(y, w)$. The \emph{metric dimension} $\dim(G)$ is the minimum cardinality of a resolving set of $G$~\cite{HM1976,Slater1975}.
+
+For integers $n \ge 3$ and $1 \le t < n/2$, the circulant graph $G = C_n(1, 2, \dots, t)$ is the Cayley graph $\operatorname{Cay}(\mathbb{Z}_n; \{\pm 1, \dots, \pm t\})$, equivalently the $t$-th power of the cycle $C_n$. Its shortest-path distance is
+\begin{equation}\label{eq:dist}
+  d_G(x, y) = \left\lceil \frac{d_C(x, y)}{t} \right\rceil, \qquad d_C(x, y) = \min\!\big(|x - y|,\, n - |x - y|\big),
+\end{equation}
+where $d_C$ denotes cyclic distance on the outer cycle $C_n$.
+
+Chau and Gosselin~\cite{CG2017} proved that $\dim(C_n(1, \dots, t))$ is eventually periodic in $n$ with period $2t$, established $\dim(C_{2tk+t+3}(1, \dots, t)) = t + 1$ for all \emph{odd} $t \ge 3$, and formulated four conjectures (Conjectures~4.1.1--4.1.4). Three were subsequently resolved: Conjecture~4.1.1 ($n \equiv t \pmod{2t}$, $t$ odd) by Gao et al.~\cite{Gao2023}, Conjecture~4.1.4 by Vetr\'ik et al.~\cite{Vetrik2023}, and Conjecture~4.1.2 ($n \equiv 0 \pmod{2t}$) by Tapendra BC and Dueck~\cite{BCDueck2025}. The sole remaining open problem is:
+
+\begin{conjecture}[Chau and Gosselin~\cite{CG2017}, Conjecture~4.1.3; BC and Dueck~\cite{BCDueck2025}, Conjecture~1.6(3)]\label{conj:413}
+Let $G = C_n(1, 2, \dots, t)$ where $n = 2tk + t + 3$, $t \ge 4$ is even, and $k \ge 2$. Then $\dim(G) = t + 2$.
+\end{conjecture}
+
+Our main result proves Conjecture~\ref{conj:413} in full and extends it to all even $t \ge 2$ and all $k \ge 1$ (recovering also the $t = 2$, $n \equiv 1 \pmod 4$ case of Borchert and Gosselin~\cite{BG2018}):
+
+\begin{theorem}\label{thm:main}
+For every even integer $t \ge 2$ and every integer $k \ge 1$, let $n = 2tk + t + 3$. Then
+\[
+  \dim\!\left(C_n(1, 2, \dots, t)\right) = t + 2.
+\]
+\end{theorem}
+
+\section{Upper Bound: The Canonical Resolving Set $\{0, 1, \dots, t + 1\}$}
+
+For completeness (and to keep our Lean~4 formalization 100\% self-contained), we verify directly that $W_0 = \{0, 1, \dots, t + 1\}$ is a resolving set of $C_{2tk+t+3}(1, \dots, t)$ for all $t \ge 2$ and $k \ge 1$ (cf.~\cite{Grigorious2014}).
+
+\begin{lemma}[Upper Bound]\label{lem:upper}
+For all $t \ge 2$ and $k \ge 1$, with $n = 2tk + t + 3$, the set $W_0 = \{0, 1, \dots, t + 1\}$ is a resolving set of $C_n(1, \dots, t)$ of size $t + 2$.
+\end{lemma}
+
+\begin{proof}
+Vertices $v \in W_0$ are uniquely identified by $d_G(v, v) = 0$. Partition the remaining vertices $\{t+2, \dots, n-1\}$ into three regions:
+\begin{enumerate}
+  \item \emph{Region R} ($t + 2 \le v \le kt$): Here $d_G(v, 0) = q \le k$ and $d_G(v, t) = q - 1 < d_G(v, 0)$. Writing $v = (q - 1)t + r$ with $1 \le r \le t$, we have $d_G(v, w) = q - 1$ for $w = r \in W_0$ and $d_G(v, w) = q$ for $w < r$, uniquely determining $r$ and hence $v$.
+  \item \emph{Region M} ($kt + 1 \le v \le kt + t + 2$): This is the unique region with $d_G(v, 0) = k + 1$. For every $w \in W_0$, $d_G(v, w) \le k$ holds if and only if $v \le kt + w$, uniquely determining $v$.
+  \item \emph{Region L} ($kt + t + 3 \le v \le n - 1$): Here $d_G(v, 0) = q \le k$ and $d_G(v, t) = q + 1 > d_G(v, 0)$. For every $0 \le w \le t$, $d_G(v, w) = q$ holds if and only if $(n - v) + w \le qt$, uniquely determining $n - v$ and hence $v$.
+\end{enumerate}
+Thus $(d_G(v, 0), d_G(v, t))$ separates the three regions, and $W_0$ uniquely determines $v$ within each region.
+\end{proof}
+
+\section{Lower Bound: Single-Cut Structure and Perfect-Matching Parity}
+
+Fix $t \ge 2$ and $k \ge 1$, and set $n = 2tk + t + 3$. Since $C_n(1, \dots, t)$ is vertex-transitive, translation $x \mapsto (x - w) \bmod n$ preserves $d_G$ and resolving sets.
+
+\begin{definition}[Antipodal Block and Way-B Relation]\label{def:wayB}
+For each $w \in \mathbb{Z}_n$:
+\begin{enumerate}
+  \item The \emph{antipodal block} $N_{k+1}(w) = \{x \in \mathbb{Z}_n : d_G(w, x) = k + 1\}$ consists of the $t + 2$ consecutive vertices $v_r(w) = (w + kt + 1 + r) \bmod n$ ($0 \le r \le t + 1$). Its \emph{interior} is $I_w = \{v_1(w), \dots, v_t(w)\}$.
+  \item Define the \emph{Way-B relation} $w \sim z$ (equivalently $z \in B(w)$) by
+  \[
+    z \equiv w + jt + 1 \pmod{n} \quad \text{or} \quad w \equiv z + jt + 1 \pmod{n} \qquad \text{for some } 1 \le j \le k.
+  \]
+\end{enumerate}
+\end{definition}
+
+Clearly $\sim$ is symmetric; since $1 \le jt + 1 \le kt + 1 < n$, it is also irreflexive, and $B(w)$ is disjoint from $\{w\} \cup I_w$ (noting that $v_0(w) = w + kt + 1$ and $v_{t+1}(w) = w - kt - 1$ both lie in $B(w)$ with $j = k$).
+
+We now classify the distance profile $r \mapsto d_G(z, v_r(0))$ on $N_{k+1}(0) = \{v_0, \dots, v_{t+1}\}$ for every $z \in \mathbb{Z}_n$:
+
+\begin{lemma}[Distance Profiles on $N_{k+1}(0)$]\label{lem:profiles}
+Let $n = 2tk + t + 3$ with $t \ge 2$ and $k \ge 1$, and write $v_r = kt + 1 + r$ for $0 \le r \le t + 1$.
+\begin{enumerate}
+  \item \textbf{(Base and Interior)} $d_G(0, v_r) = k + 1$ for all $0 \le r \le t + 1$. For every $u = v_a \in I_0$ ($1 \le a \le t$) and every $0 \le r \le t + 1$ with $r \ne a$, $d_G(v_a, v_r) = 1$.
+  \item \textbf{(Way-B Vertices)} For every $z \in B(0)$, $d_G(z, v_r)$ is constant for all $1 \le r \le t$: specifically, if $z = jt + 1$ or $z = n - (jt + 1)$ ($1 \le j \le k$), then $d_G(z, v_r) = k - j + 1$ for all $1 \le r \le t$.
+  \item \textbf{(Single-Cut Lemma)} For every $z \notin \{0\} \cup I_0 \cup B(0)$, there exist integers $c, d_L, d_R$ such that
+  \[
+    d_G(z, v_r) = \begin{cases} d_L & \text{if } 0 \le r < c, \\ d_R & \text{if } c \le r \le t + 1. \end{cases}
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $1 \le a \le t$ and $0 \le r \le t + 1$ with $r \ne a$, we have $1 \le |r - a| \le \max(a, t + 1 - a) \le t$, so $d_G(v_a, v_r) = 1$.
+
+(2) If $z = jt + 1$ ($1 \le j \le k$), then for $1 \le r \le t$ we have $v_r - z = (k - j)t + r \le kt < n/2$, so $d_G(z, v_r) = \lceil ((k - j)t + r)/t \rceil = k - j + 1$. The case $z = n - (jt + 1)$ is symmetric via $z - v_r = (k - j)t + (t + 1 - r)$.
+
+(3) Since $z \notin \{0\} \cup I_0 \cup B(0)$ and $v_0, v_{t+1} \in B(0)$, either $1 \le z \le kt$ or $kt + t + 3 \le z \le n - 1$. If $1 \le z \le kt$, write $z = qt + s$ with $0 \le s < t$:
+\begin{itemize}
+  \item If $q = 0$ ($1 \le z \le t - 1$), then $v_r - z = kt + 1 + r - z$ lies in $((k-1)t, kt]$ for $r < z$ and in $N_{k+1}(z)$ for $r \ge z$, giving $(c, d_L, d_R) = (z, k, k + 1)$.
+  \item If $q \ge 1$ and $s = 0$, then $v_r - z = (k - q)t + r + 1$, giving $(c, d_L, d_R) = (t, k - q + 1, k - q + 2)$.
+  \item If $q \ge 1$ and $s = 1$, then $z = qt + 1 \in B(0)$, excluded.
+  \item If $q \ge 1$ and $2 \le s \le t - 1$, then $q \le k - 1$ (since $z \le kt$) and $v_r - z = (k - q)t + (r + 1 - s)$, giving $(c, d_L, d_R) = (s, k - q, k - q + 1)$.
+\end{itemize}
+If $kt + t + 3 \le z \le n - 1$, put $d = n - z \in [1, kt]$ and write $d = qt + s$; by reflection $v_r \mapsto v_{t+1-r}$, the same four subcases yield cut points $c = t + 2 - d$ ($q = 0$), $c = 2$ ($q \ge 1, s = 0$), excluded ($q \ge 1, s = 1$), and $c = t + 2 - s$ ($q \ge 1, 2 \le s \le t - 1$).
+\end{proof}
+
+\begin{lemma}[Unique Way-B Partner]\label{lem:unique}
+Let $t \ge 2$ and $k \ge 1$, with $n = 2tk + t + 3$. If $W \subseteq \mathbb{Z}_n$ is a resolving set of $C_n(1, \dots, t)$ with $|W| \le t + 1$, then $|W| = t + 1$ and every $w \in W$ has a \emph{unique} partner $z \in W$ such that $w \sim z$.
+\end{lemma}
+
+\begin{proof}
+By translation invariance, fix $w \in W$ and shift so that $w = 0 \in W$. Let $W_I = W \cap I_0$, $s = |W_I|$, and $W_{\mathrm{rem}} = W \setminus (\{0\} \cup W_I)$, so $|W_{\mathrm{rem}}| = |W| - 1 - s \le t - s$. Let
+\[
+  S = \{r \in \{0, 1, \dots, t + 1\} : v_r \notin W_I\},
+\]
+listed in strictly increasing order $0 = r_0 < r_1 < \cdots < r_m = t + 1$, where $|S| = m + 1 = t + 2 - s$ (note $0, t + 1 \in S$ since $W_I \subseteq I_0$). By Lemma~\ref{lem:profiles}(1), no vertex of $\{0\} \cup W_I$ resolves any pair $(v_{r_i}, v_{r_j})$ ($i \ne j$), so every consecutive gap $p_i = (r_i, r_{i+1})$ ($0 \le i \le m - 1$) must be resolved by at least one vertex $z \in W_{\mathrm{rem}}$.
+
+Partition $W_{\mathrm{rem}}$ into $W_B = W_{\mathrm{rem}} \cap B(0)$ and $W_N = W_{\mathrm{rem}} \setminus B(0)$, so $|W_B| + |W_N| = |W_{\mathrm{rem}}| \le t - s$. By Lemma~\ref{lem:profiles}(3), each $z \in W_N$ has a single cut $c$ on $\{0, \dots, t + 1\}$, so $z$ can resolve at most \emph{one} consecutive gap $(r_i, r_{i+1})$ of the strictly increasing sequence $S$ (namely the unique gap with $r_i < c \le r_{i+1}$, if any).
+
+\begin{itemize}
+  \item \emph{Lower bound $|W_B| \ge 1$}: If $W_B = \emptyset$, then $W_N$ must cover all $m = t + 1 - s$ consecutive gaps of $S$ at most one per vertex, giving $t + 1 - s \le |W_N| \le t - s$, impossible. Hence $|W_B| \ge 1$.
+  \item \emph{Upper bound $|W_B| \le 1$}: Call a consecutive gap $(r_i, r_{i+1})$ \emph{interior} if $1 \le r_i$ and $r_{i+1} \le t$. At most $2$ of the $m = t + 1 - s$ consecutive gaps of $S$ fail to be interior (at most one with $r_i = 0$ and at most one with $r_{i+1} = t + 1$), so there are at least $m - 2 = t - 1 - s$ interior gaps. By Lemma~\ref{lem:profiles}(2), every $z \in W_B$ is constant on $\{v_1, \dots, v_t\}$ and therefore resolves \emph{zero} interior gaps. Thus all interior gaps must be resolved by $W_N$, at most one per vertex, giving $|W_N| \ge t - 1 - s$.
+\end{itemize}
+Combining $|W_B| \ge 1$, $|W_N| \ge t - 1 - s$, and $|W_B| + |W_N| = |W| - 1 - s \le t - s$ yields $|W_B| = 1$ and $|W| = t + 1$. Since $B(0)$ is disjoint from $\{0\} \cup I_0$, we have $|W \cap B(0)| = |W_B| = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The upper bound $\dim(C_n(1, \dots, t)) \le t + 2$ is Lemma~\ref{lem:upper}. For the lower bound, suppose for contradiction that $C_n(1, \dots, t)$ admits a resolving set $W$ with $|W| \le t + 1$. By Lemma~\ref{lem:unique}, $|W| = t + 1$ and the symmetric, irreflexive relation $\sim$ restricts to a $1$-regular graph (perfect matching) on $W$. By the Handshaking Lemma (pairing each $w \in W$ with its unique partner), $|W|$ must be even, contradicting that $|W| = t + 1$ is odd whenever $t$ is even. Hence $\dim(C_n(1, \dots, t)) \ge t + 2$, completing the proof.
+\end{proof}
+
+\begin{remark}[Parity Contrast for Odd $t$]
+When $t \ge 3$ is \emph{odd}, $|W| = t + 1$ is \emph{even}, so the matching-parity obstruction vanishes. Indeed, the arithmetic progression $W = \{0, 2, 4, \dots, 2t\}$ of size $t + 1$ is a resolving set of $C_{2tk+t+3}(1, \dots, t)$ (cf.\ Chau--Gosselin~\cite{CG2017}, Theorem~2.9), and the Way-B relation $\sim$ restricts to a perfect matching on $W$.
+\end{remark}
+
+\section{Formal Verification in Lean~4.36.0 and Independent Python Audit}
+
+The complete proof is machine-checked from scratch in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings, 16/16 Lake jobs) across 1,782 lines:
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module & Lines & Verified Content \\
+\midrule
+\texttt{Graph.lean} & 236 & \texttt{CirculantAdj}, exact shortest-path equivalence (\texttt{exists\_walkLe\_circDist}, \texttt{circDist\_le\_of\_walkLe}) \\
+\texttt{MatchingParity.lean} & 66 & Handshaking / perfect-matching parity lemma (\texttt{even\_length\_of\_unique\_partner}) \\
+\texttt{UpperBound.lean} & 368 & 3-region classification and \texttt{canonResolvingSet\_isResolving} ($\dim \le t + 2$) \\
+\texttt{LowerBound.lean} & 1,061 & Translation invariance, Single-Cut Lemma, Way-B uniqueness, \texttt{lower\_bound\_t\_plus\_2} \\
+\texttt{MainTheorem.lean} & 35 & \texttt{exact\_metric\_dim\_even\_t\_plus\_3}, \texttt{chau\_gosselin\_conjecture\_4\_1\_3\_proved} \\
+\texttt{Verification.lean} & 10 & \texttt{\#print axioms} audit on all 8 main theorems \\
+\bottomrule
+\end{tabular}
+\end{center}
+All eight audited theorems depend strictly on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}. In addition, an independent zero-dependency Python~3 script (\texttt{verify.py}) constructs $C_n(1, \dots, t)$ explicitly, computes all-pairs shortest-path distances via BFS, verifies the upper bound, Way-B, and Single-Cut lemmas across 20 even $(t, k)$ pairs ($t \in \{2,4,6,8,10\}, k \in \{1,2,3,4\}$), exhaustively confirms no resolving set of size $t + 1$ exists for $(t, k) \in \{(2,1), (2,2), (2,3), (4,1), (4,2), (6,1)\}$, and verifies the odd-$t$ matching contrast for $t \in \{3, 5, 7\}$.
+
+\begin{thebibliography}{9}
+\bibitem{BCDueck2025}
+T.~BC and S.~Dueck, \emph{The metric dimension of circulant graphs}, Opuscula Mathematica \textbf{45}(1) (2025), 39--51. \url{https://doi.org/10.7494/OpMath.2025.45.1.39}
+
+\bibitem{BG2018}
+A.~Borchert and S.~Gosselin, \emph{The metric dimension of circulant graphs and Cayley hypergraphs}, Utilitas Mathematica \textbf{106} (2018), 125--147.
+
+\bibitem{CG2017}
+K.~Chau and S.~Gosselin, \emph{The metric dimension of circulant graphs and their Cartesian products}, Opuscula Mathematica \textbf{37}(4) (2017), 509--534. \url{https://doi.org/10.7494/OpMath.2017.37.4.509}
+
+\bibitem{Gao2023}
+Z.~Gao, Y.~Wu, and W.~Liu, \emph{On the metric dimension of circulant graphs}, Canadian Mathematical Bulletin (2023/2024).
+
+\bibitem{Grigorious2014}
+C.~Grigorious, P.~Manuel, M.~Miller, B.~Rajan, and S.~Stephen, \emph{On the metric dimension of circulant and Harary graphs}, Applied Mathematics and Computation \textbf{248} (2014), 47--54.
+
+\bibitem{HM1976}
+F.~Harary and R.~A.~Melter, \emph{On the metric dimension of a graph}, Ars Combinatoria \textbf{2} (1976), 191--195.
+
+\bibitem{Slater1975}
+P.~J.~Slater, \emph{Leaves of trees}, Congressus Numerantium \textbf{14} (1975), 549--559.
+
+\bibitem{Vetrik2023}
+T.~Vetr\'ik, \emph{The metric dimension of the circulant graph with $2k$ generators can be less than $k$}, Journal of King Saud University -- Science \textbf{35} (2023), 102834.
+\end{thebibliography}
+
+\end{document}

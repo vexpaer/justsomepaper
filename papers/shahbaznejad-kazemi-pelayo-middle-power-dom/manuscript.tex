@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Power Domination in Middle Graphs Equals Edge Domination:\\
+Complete Resolution of Conjecture~51 of Shahbaznejad, Kazemi, and Pelayo}
+\author{Ximing Wang\thanks{This research was AI-assisted.}}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In their study of graph families with small power domination number (\emph{Some Families of Graphs with Small Power Domination Number}, arXiv:2106.13496v1), Najibeh Shahbaznejad, Adel~P. Kazemi, and Ignacio~M. Pelayo investigated the power domination number $\gamma_p(M(G))$ of the middle graph $M(G)$ and posed Conjecture~51: \emph{For any graph $G$, $\gamma_p(M(G)) = \gamma'(G)$, where $\gamma'(G)$ is the edge domination number of $G$.}
+
+We completely resolve Conjecture~51 for all finite simple graphs $G = (V, E)$, via a short, elementary fort (zero-forcing barrier) argument:
+\begin{enumerate}
+  \item \textbf{Exact Characterization of Power Dominating Sets of $M(G)$.} A subset $S \subseteq V(M(G)) = V(G) \cup E(G)$ is a power dominating set of $M(G)$ if and only if every isolated vertex of $G$ lies in $S$ and every edge-vertex $e \in E(G)$ lies in the closed neighborhood $N_{M(G)}[S]$.
+  \item \textbf{One-Step Propagation.} Every power dominating set of $M(G)$ observes the entire middle graph $M(G)$ in at most one parallel propagation round.
+  \item \textbf{Universal Exact Identity.} For every finite simple graph $G$,
+  \[
+    \gamma_p\bigl(M(G)\bigr) = \gamma'(G) + i(G),
+  \]
+  where $i(G)$ is the number of isolated vertices of $G$. In particular, Conjecture~51 holds for every graph without isolated vertices (including every connected graph of order $n \ge 2$), and holds for a finite simple graph $G$ if and only if $i(G) = 0$ (failing whenever $i(G) \ge 1$, e.g., $G = K_1$ has $\gamma'(K_1) = 0$ while $\gamma_p(M(K_1)) = 1$).
+\end{enumerate}
+All results are formally verified for arbitrary finite simple graphs in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib, $986$ lines across $5$ source files, \texttt{lake build} $12/12$, zero \texttt{sorry}, zero \texttt{native\_decide}, standard kernel axioms only), alongside an independent zero-dependency Python~3 verifier covering all $1{,}099$ labeled graphs on $n \le 5$ vertices and $40$ larger structured and random graphs.
+\end{abstract}
+
+\section{Introduction and Definitions}
+
+Let $G = (V, E)$ be a finite simple undirected graph. The \emph{middle graph} $M(G)$ of $G$ has vertex set $V(M(G)) = V(G) \cup E(G)$ (disjoint union), where:
+\begin{itemize}
+  \item the original vertices $V(G)$ form an independent set in $M(G)$;
+  \item a vertex $u \in V(G)$ and an edge $e \in E(G)$ are adjacent in $M(G)$ if and only if $u$ is an endpoint of $e$;
+  \item two distinct edges $e_1, e_2 \in E(G)$ are adjacent in $M(G)$ if and only if they share a common endpoint in $G$.
+\end{itemize}
+
+For any graph $H$ and subset $S \subseteq V(H)$, the \emph{zero-forcing closure} $\mathrm{cl}_H(S)$ is obtained from $S$ by iteratively applying the color-change rule: if an observed vertex $u$ has a \emph{unique} unobserved neighbor $v$, then $v$ becomes observed. A subset $S \subseteq V(H)$ is a \emph{power dominating set} (PD-set) of $H$ if $\mathrm{cl}_H(N_H[S]) = V(H)$, where $N_H[S] = S \cup \bigcup_{u \in S} N_H(u)$ is the closed neighborhood of $S$. The \emph{power domination number} $\gamma_p(H)$ is the minimum cardinality of a power dominating set of $H$.
+
+An \emph{edge dominating set} of $G$ is a subset $F \subseteq E(G)$ such that every edge $e \in E(G)$ either belongs to $F$ or shares an endpoint with some edge in $F$. The \emph{edge domination number} $\gamma'(G)$ is the minimum cardinality of an edge dominating set of $G$. We denote by $\mathrm{Iso}(G) = \{v \in V(G) : \deg_G(v) = 0\}$ the set of isolated vertices of $G$, and set $i(G) = |\mathrm{Iso}(G)|$.
+
+Following earlier results on paths, cycles, and stars~\cite{TP2017} and their own analysis of complete graphs and complete bipartite graphs in Section~6 of~\cite{SKP2021}, Shahbaznejad, Kazemi, and Pelayo posed:
+
+\begin{quote}
+\textbf{Conjecture~51 (\cite[Section~6]{SKP2021}).} \emph{For any graph $G$, $\gamma_p(M(G)) = \gamma'(G)$.}
+\end{quote}
+
+We note that~\cite{SKP2021} focuses primarily on connected graphs (Section~1). Our main theorem establishes the exact universal identity $\gamma_p(M(G)) = \gamma'(G) + i(G)$ for all finite simple graphs $G$, thereby proving Conjecture~51 unconditionally for all graphs without isolated vertices (in particular, all connected graphs of order $n \ge 2$) and pinpointing the exact isolated-vertex correction when $i(G) \ge 1$.
+
+\section{The Fort Barrier and Characterization of Power Dominating Sets}
+
+A subset $U \subseteq V(H)$ of a graph $H$ is a \emph{fort} if every vertex $x \in V(H) \setminus U$ that has a neighbor in $U$ has at least two distinct neighbors in $U$.
+
+\begin{lemma}[Fort Barrier Lemma]\label{lem:fort}
+Let $H$ be a finite simple graph, $U \subseteq V(H)$ a fort, and $A \subseteq V(H)$ a subset disjoint from $U$. Then $\mathrm{cl}_H(A) \cap U = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+We induct on the number $k$ of parallel propagation rounds. For $k = 0$, $A_0 = A$ is disjoint from $U$ by hypothesis. Suppose $A_k \cap U = \emptyset$ and let $v \in U$. Since $v \notin A_k$, for $v$ to enter $A_{k+1}$ there must exist $u \in A_k$ adjacent to $v$ such that every neighbor $w \ne v$ of $u$ lies in $A_k$. Because $A_k \cap U = \emptyset$, we have $u \notin U$. By the fort property, $u$ has a second neighbor $z \in U$ with $z \ne v$. Since $z \in U$, we have $z \notin A_k$, a contradiction. Thus $A_{k+1} \cap U = \emptyset$.
+\end{proof}
+
+\begin{theorem}[Exact Characterization and One-Step Propagation]\label{thm:char}
+Let $G = (V, E)$ be any finite simple graph and let $S \subseteq V(M(G))$.
+\begin{enumerate}
+  \item $S$ is a power dominating set of $M(G)$ if and only if
+  \[
+    \mathrm{Iso}(G) \subseteq S \qquad\text{and}\qquad E(G) \subseteq N_{M(G)}[S].
+  \]
+  \item Whenever $S$ is a power dominating set of $M(G)$, every vertex of $M(G)$ is observed in at most one parallel propagation round starting from $N_{M(G)}[S]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{($\Rightarrow$)} Suppose $S$ is a power dominating set of $M(G)$. First, any $u \in \mathrm{Iso}(G)$ has no neighbors in $M(G)$, so $\{u\}$ is a fort; if $u \notin S$, then $\{u\} \cap N_{M(G)}[S] = \emptyset$, contradicting Lemma~\ref{lem:fort}. Hence $\mathrm{Iso}(G) \subseteq S$.
+
+Next, let $B = E(G) \setminus N_{M(G)}[S]$ be the set of edge-vertices outside $N_{M(G)}[S]$, and define
+\[
+  U = B \cup \{u \in V(G) : \exists\, e \in B \text{ incident to } u\}.
+\]
+We verify two properties of $U$:
+\begin{itemize}
+  \item \emph{$U \cap N_{M(G)}[S] = \emptyset$.} By definition, $B \cap N_{M(G)}[S] = \emptyset$. Suppose $u \in U \cap V(G)$ is incident to some $e \in B$. If $u \in S$, then $e \in N_{M(G)}[u] \subseteq N_{M(G)}[S]$, contradicting $e \in B$. If some neighbor $y$ of $u$ in $M(G)$ lies in $S$, then $y$ must be an edge $f \in E(G)$ incident to $u$; hence either $f = e$ or $f$ is adjacent to $e$ in $M(G)$, giving $e \in N_{M(G)}[f] \subseteq N_{M(G)}[S]$, again contradicting $e \in B$. Thus $u \notin N_{M(G)}[S]$.
+  \item \emph{$U$ is a fort in $M(G)$.} Let $x \in V(M(G)) \setminus U$ be adjacent to some $y \in U$.
+  \begin{itemize}
+    \item If $x \in V(G) \setminus U$, then $y$ must be an edge $e \in B$ incident to $x$, which by definition forces $x \in U$, a contradiction.
+    \item If $x = f \in E(G) \setminus B$ and $y = u \in U \cap V(G)$, then $u$ is incident to $f$ and to some $e \in B$. Since $f \notin B$ and $e \in B$, we have $e \ne f$; since $e$ and $f$ share endpoint $u$, $e$ is a second neighbor of $f$ in $U$ distinct from $u$.
+    \item If $x = f \in E(G) \setminus B$ and $y = e \in B$, then $f$ and $e$ share an endpoint $u \in V(G)$. By definition $u \in U$, and $u$ is a second neighbor of $f$ in $U$ distinct from $e$.
+  \end{itemize}
+\end{itemize}
+By Lemma~\ref{lem:fort}, $\mathrm{cl}_{M(G)}(N_{M(G)}[S]) \cap U = \emptyset$. Since $S$ is a power dominating set, $U = \emptyset$, so $B = \emptyset$, i.e., $E(G) \subseteq N_{M(G)}[S]$.
+
+\medskip
+\noindent\textbf{($\Leftarrow$) and One-Step Propagation.} Assume $\mathrm{Iso}(G) \subseteq S$ and $E(G) \subseteq N_{M(G)}[S]$, and set $A_0 = N_{M(G)}[S]$. Every edge-vertex $e \in E(G)$ already lies in $A_0$. Let $u \in V(G) \setminus A_0$. Because $u \notin S$ and $\mathrm{Iso}(G) \subseteq S$, $u$ is not isolated in $G$, so there exists an edge $e = uv \in E(G)$ incident to $u$.
+
+We claim that $u$ is the \emph{unique} neighbor of $e$ outside $A_0$. Indeed, every edge-neighbor of $e$ lies in $E(G) \subseteq A_0$, leaving only the other endpoint $v$ of $e$. Since $e \in A_0 = N_{M(G)}[S]$, either:
+\begin{itemize}
+  \item $e \in S$, which would imply $u \in A_0$, impossible;
+  \item an endpoint $z \in \{u, v\}$ lies in $S$: $z \ne u$ (as $u \notin A_0$), so $z = v \in S \subseteq A_0$;
+  \item an edge $f \in S$ shares an endpoint $z \in \{u, v\}$ with $e$: $z \ne u$ (else $u \in N_{M(G)}[f] \subseteq A_0$), so $z = v \in N_{M(G)}[f] \subseteq A_0$.
+\end{itemize}
+In every case $v \in A_0$. Hence $e \in A_0$ forces $u$ in the very first parallel propagation round. Therefore $A_1 = V(M(G))$, establishing both sufficiency and Part~(2).
+\end{proof}
+
+\section{Universal Identity and Resolution of Conjecture~51}
+
+\begin{theorem}[Universal Exact Identity]\label{thm:main}
+For every finite simple graph $G = (V, E)$,
+\[
+  \gamma_p\bigl(M(G)\bigr) = \gamma'(G) + i(G).
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{Upper bound ($\gamma_p(M(G)) \le \gamma'(G) + i(G)$).} Let $F_0 \subseteq E(G)$ be a minimum edge dominating set of $G$ ($|F_0| = \gamma'(G)$), and set $S_0 = \mathrm{Iso}(G) \cup F_0 \subseteq V(M(G))$. Because $\mathrm{Iso}(G) \subseteq V(G)$ and $F_0 \subseteq E(G)$ are disjoint, $|S_0| = \gamma'(G) + i(G)$. Moreover, $\mathrm{Iso}(G) \subseteq S_0$, and since $F_0$ dominates every edge of $G$, every $e \in E(G)$ lies in $N_{M(G)}[F_0] \subseteq N_{M(G)}[S_0]$. By Theorem~\ref{thm:char}, $S_0$ is a power dominating set of $M(G)$, so $\gamma_p(M(G)) \le \gamma'(G) + i(G)$.
+
+\medskip
+\noindent\textbf{Lower bound ($\gamma'(G) + i(G) \le \gamma_p(M(G))$).} Let $S \subseteq V(M(G))$ be any power dominating set of $M(G)$. By Theorem~\ref{thm:char}, $\mathrm{Iso}(G) \subseteq S \cap V(G)$ and $E(G) \subseteq N_{M(G)}[S]$. Partition $S \cap V(G) = \mathrm{Iso}(G) \sqcup S_{\mathrm{noniso}}$, where $S_{\mathrm{noniso}} = (S \cap V(G)) \setminus \mathrm{Iso}(G)$. Thus
+\[
+  |S| = i(G) + |S_{\mathrm{noniso}}| + |S \cap E(G)|.
+\]
+For each $u \in S_{\mathrm{noniso}}$, choose one edge $e_u \in E(G)$ incident to $u$, and define
+\[
+  F = (S \cap E(G)) \cup \{e_u : u \in S_{\mathrm{noniso}}\} \subseteq E(G).
+\]
+Clearly $|F| \le |S \cap E(G)| + |S_{\mathrm{noniso}}| = |S| - i(G)$. We verify that $F$ is an edge dominating set of $G$. Let $e \in E(G)$. Since $e \in N_{M(G)}[S]$, either:
+\begin{itemize}
+  \item $e \in S \cap E(G) \subseteq F$;
+  \item $e$ shares an endpoint with some $f \in S \cap E(G) \subseteq F$; or
+  \item $e$ is incident to some vertex $u \in S \cap V(G)$. Then $u$ is non-isolated, so $u \in S_{\mathrm{noniso}}$ and $e_u \in F$ shares endpoint $u$ with $e$ (hence $e = e_u$ or $e$ is adjacent to $e_u$).
+\end{itemize}
+Therefore $\gamma'(G) \le |F| \le |S| - i(G)$, i.e., $\gamma'(G) + i(G) \le |S|$. Taking the minimum over all power dominating sets $S$ gives $\gamma'(G) + i(G) \le \gamma_p(M(G))$.
+\end{proof}
+
+\begin{corollary}[Resolution of Conjecture~51]\label{cor:conj51}
+Let $G$ be a finite simple graph.
+\begin{enumerate}
+  \item $\gamma_p(M(G)) = \gamma'(G)$ if and only if $G$ has no isolated vertices ($i(G) = 0$).
+  \item In particular, Conjecture~51 holds for every connected graph $G$ of order $n \ge 2$ (and every graph with minimum degree $\delta(G) \ge 1$).
+  \item Whenever $i(G) \ge 1$, $\gamma_p(M(G)) = \gamma'(G) + i(G) > \gamma'(G)$; for the smallest example $G = K_1$, $\gamma'(K_1) = 0$ whereas $\gamma_p(M(K_1)) = 1$.
+\end{enumerate}
+\end{corollary}
+
+\section{Formal Verification and Literature Scope}
+
+\subsection{Pure Lean~4.36.0 Formalization}
+All definitions and Theorems~\ref{thm:char}--\ref{thm:main}, Lemma~\ref{lem:fort}, and Corollary~\ref{cor:conj51} are formally verified for arbitrary finite simple graphs $G$ on \texttt{Fin n} in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}, zero Mathlib dependencies, $986$ lines across $5$ source files):
+\begin{itemize}
+  \item \texttt{MiddlePowerDom/Basic.lean}: \texttt{SimpleGraph}, \texttt{FinGraph}, \texttt{closedN}, \texttt{zfStep}, \texttt{zfIter}, \texttt{IsPowerDomSet}, \texttt{IsMinPowerDomNumber}, \texttt{IsFort}, and \texttt{fort\_blocks\_zf} (Lemma~\ref{lem:fort}).
+  \item \texttt{MiddlePowerDom/MiddleGraph.lean}: \texttt{Edge}, duplicate-free \texttt{edgeList}, \texttt{middleGraph}, \texttt{card\_middle\_eq}, \texttt{isIsolated}, \texttt{isoCount}, \texttt{IsEdgeDomSet}, and \texttt{IsMinEdgeDomNumber}.
+  \item \texttt{MiddlePowerDom/Theorem.lean}: \texttt{pds\_middle\_iff} (Theorem~\ref{thm:char}(1)), \texttt{pds\_middle\_one\_step} (Theorem~\ref{thm:char}(2)), \texttt{gamma\_p\_middle\_eq\_edge\_dom\_add\_iso} (Theorem~\ref{thm:main}), \texttt{conjecture51\_of\_no\_isolated}, \texttt{conjecture51\_iff\_no\_isolated}, and \texttt{K1\_power\_dom\_middle\_one} (Corollary~\ref{cor:conj51}).
+  \item \texttt{MiddlePowerDom/Main.lean}: unified theorem \texttt{shahbaznejad\_kazemi\_pelayo\_conjecture51\_resolution}.
+\end{itemize}
+Running \texttt{lake build} completes cleanly ($12/12$ jobs, $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}). Axiom auditing via \texttt{\#print axioms} confirms that \texttt{fort\_blocks\_zf}, \texttt{pds\_middle\_iff}, and \texttt{pds\_middle\_one\_step} depend only on \texttt{[propext, Quot.sound]}, and all remaining main theorems depend only on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\subsection{Independent Python Verification, Novelty Check, and AI Disclosure}
+An independent zero-dependency Python~3 script (\texttt{verify\_middle\_power\_dom.py}, exit code~$0$) exhaustively verifies both Theorem~\ref{thm:char} (over all $2^{|V(M(G))|}$ vertex subsets) and Theorem~\ref{thm:main} on all $75$ labeled simple graphs of order $n \le 4$, verifies Theorem~\ref{thm:main} on all $1{,}024$ labeled simple graphs of order $n = 5$, and verifies $40$ structured and random graphs on $n \in \{6, 7, 8, 9\}$ vertices (with and without isolated vertices).
+
+Prior to and following proof discovery (December~2, 2026), we searched arXiv, Google Search, MathDB (\texttt{\#351109}), and public Lean/conjecture repositories (including GitHub searches for \texttt{2106.13496}, \texttt{"middle graph" "power domination"}, \texttt{"power domination" "edge domination"}, \texttt{Shahbaznejad}, \texttt{s66lem/conjectures}, \texttt{vexpaer/justsomepaper}, \texttt{Okidoki9903/unsolved-science}, \texttt{Horace-Maxwell/ai4math-results}, \texttt{the-omega-institute/trureturing}, \texttt{lefttosolve2/open-math-agents}, \texttt{1337isnot1337/solved-conjectures}, and \texttt{google-deepmind/formal-conjectures}), finding no prior resolution of Conjecture~51 of~\cite{SKP2021}. This manuscript, the Python verification script, and the Lean~4 formalization were developed with AI assistance and verified mechanically by the Lean~4.36.0 kernel.
+
+\begin{thebibliography}{9}
+\bibitem{SKP2021}
+N.~Shahbaznejad, A.~P. Kazemi, and I.~M. Pelayo,
+\emph{Some Families of Graphs with Small Power Domination Number},
+arXiv:2106.13496v1 (June 25, 2021).
+
+\bibitem{TP2017}
+B.~Thenmozhi and R.~Prabha,
+\emph{Power domination of middle graph of path, cycle and star},
+International Journal of Pure and Applied Mathematics \textbf{114}(5) (2017), 13--19.
+\end{thebibliography}
+
+\end{document}

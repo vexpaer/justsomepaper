@@ -1,5 +1,9 @@
 # Alexandersson–Kebede cycle-restricted sums and single-cycle support
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Scoped advance; mathematical priority and general Lean priority provisional.** The original conjecture was already refuted in [MathDB 2611.00054v1](https://mathdb.com/pdf/2611.00054v1) (2026-11-07). See [PRIORITY.md](PRIORITY.md).
 
 ## New results

@@ -1,5 +1,7 @@
 # MathOverflow 484461 — Coxeter polynomial of bouncing Dyck paths
 
+**Author:** Ximing Wang.
+
 [MathOverflow question 484461](https://mathoverflow.net/questions/484461) · [Earlier MathOverflow theorem and answer 303487](https://mathoverflow.net/a/311511) · [Left to Solve record](https://lefttosolve.com/p/mo-484461) · [Original Drive archive](https://drive.google.com/drive/folders/1WoRBxP58jE_WiO-xatjeKCPU2Rr8d08k)
 
 ## Scope and priority

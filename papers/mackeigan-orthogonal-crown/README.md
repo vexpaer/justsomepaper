@@ -1,5 +1,7 @@
 # Exact Orthogonal Chromatic Number of Crown Graphs
 
+**Author:** Ximing Wang.
+
 This project solves the maximal-case question explicitly proposed by MacKeigan at the end of Section 2 of *Orthogonal Colourings of Tensor Graphs* (2025, p. 358): determine the exact orthogonal chromatic number of \(K_n \times K_2\).
 
 ## Main results

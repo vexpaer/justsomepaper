@@ -1,5 +1,7 @@
 # Linear-Algebraic Obstructions, Hadamard–Inertia Defects, and Two-Cutoff Analytic Reductions for the Extended Riemann Hypothesis over Non-CM Number Fields
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** December 1, 2026  
 **Status:** Provisional novelty (no prior equivalent proof identified in the documented searches; see [`novelty_check.md`](novelty_check.md)). **Scope note:** This paper does *not* prove ERH unconditionally for any non-CM number field; Theorems 1.1–1.5(2) are unconditional obstruction, classification, and analytic-reduction theorems, and Theorem 1.5(3) isolates non-CM factors using the November 2026 CM/totally real ERH theorems.  

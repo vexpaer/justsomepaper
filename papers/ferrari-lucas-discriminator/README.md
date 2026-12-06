@@ -1,5 +1,9 @@
 # Ferrari's Lucas discriminator conjecture (2021)
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 Provisional first complete resolution, with two-level rigidity and exact level-1 classification. For a prime R > 3 and integer p,q, all prime powers R^k are fixed points of the discriminator iff p ≡ 2 and q ≡ -1 modulo R; checking R and R² suffices.
 
 Original conjecture: [Ferrari, INTEGERS 21 (2021), A116, p. 3](https://math.colgate.edu/~integers/v116/v116.pdf). The forward implication was already known.

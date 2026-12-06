@@ -1,5 +1,7 @@
 # Brent–Glasser–Guttmann A321941 — Casoratian companion integrality
 
+**Author:** Ximing Wang.
+
 This project preserves the Lean 4.36.0 formalization and the accompanying mathematical manuscript for OEIS [A321941](https://oeis.org/A321941), arising from Brent, Glasser and Guttmann's 2019 paper, [*A Conjectured Integer Sequence Arising From the Exponential Integral*](https://arxiv.org/abs/1812.00316).
 
 **Filing scope:** a new companion-series theorem with a provisional first-proof claim, together with a provisional first Lean formalization. The original A321941 integrality conjecture itself is not claimed as a first proof.

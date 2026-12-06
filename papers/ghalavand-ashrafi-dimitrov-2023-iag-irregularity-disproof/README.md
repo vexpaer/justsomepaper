@@ -1,5 +1,7 @@
 # Disproof of the Ghalavand–Ashrafi–Dimitrov (2023) conjecture on arithmetic–geometric mean irregularity
 
+**Author:** Ximing Wang.
+
 This directory contains a complete disproof of Conjecture 1 in Ali Ghalavand, Ali Reza Ashrafi, and Darko Dimitrov, “On the irregularity of graphs based on the arithmetic-geometric mean inequality”, *Mathematical Inequalities & Applications* 26 (2023), no. 1, 151–160, [DOI 10.7153/mia-2023-26-12](https://doi.org/10.7153/mia-2023-26-12), [PDF](https://files.ele-math.com/articles/mia-26-12.pdf), [journal page](https://mia.ele-math.com/26-12). The package also disproves the stronger general-$r$ version anticipated on p. 153.
 
 For a simple graph $G$ of order $n$, size $m$, and degree sequence $(d_1,\dots,d_n)$, the arithmetic–geometric mean irregularity is

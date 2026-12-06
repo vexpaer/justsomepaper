@@ -1,5 +1,9 @@
 # Lucchini — Generalized generating graphs, Questions 4.3 and 5.1
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 Provisional first complete affirmative answers to both questions in [Lucchini, Ars Combinatoria 169 (2026), 45–65](https://doi.org/10.61091/ars169-03), published November 28, 2026.
 
 - Q4.3: for every prime p and positive t, an explicit class-two finite p-group has precisely t non-isolated connected components.

@@ -1,5 +1,5 @@
 ﻿OEIS A395454 & A395452: Resolution and Lean 4 Formalization of Alexandersson's Conjecture
-Author: Ximing Wang (vexpaer@gmail.com)
+Author: Ximing Wang (Ximing Wang@gmail.com)
 Target Entries: OEIS A395454 (Peter Luschny, Apr 23, 2026; Conjecture by Per W. Alexandersson, Jun 27, 2026) and OEIS A395452
 Overview
 This package proves and completely formalizes in Lean 4 the open differential-recurrence conjecture of Per W. Alexandersson in OEIS A395454, via a unified $\lambda$-parametric two-step differential recurrence for binomial-transformed second-order Eulerian polynomials:

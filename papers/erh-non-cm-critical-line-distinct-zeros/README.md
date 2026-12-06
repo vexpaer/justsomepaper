@@ -1,5 +1,7 @@
 # Breaking the CM-Core Critical-Line Ceiling and Sharp Distinct-Zero Proportions for Non-CM Dedekind Zeta Functions and $\mathrm{GL}_2$ $L$-Functions
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** December 1, 2026  
 **Status:** Pure mathematical manuscript with standalone stdlib-only Python verification and 9-point proof audit (no Lean 4 formalization). Full ERH ($\operatorname{Re} s = \frac{1}{2}$) for individual non-CM number fields remains open.

@@ -1,5 +1,7 @@
 # Affirmative Resolution of Zaker's Conjecture on $(\Gamma, b)$-Boundedness of $b$-Monotone Graphs
 
+**Author:** Ximing Wang.
+
 This repository contains the complete mathematical proof, pure Lean 4.36.0 formalization (zero Mathlib), and independent Python 3 verification resolving **Manouchehr Zaker's Conjecture (2020)** in full generality:
 
 - M. Zaker, *"A note concerning the Grundy and $b$-chromatic number of graphs"*, [arXiv:2003.14233](https://arxiv.org/abs/2003.14233) (2020), Conjecture (p. 4).

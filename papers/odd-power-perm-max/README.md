@@ -1,5 +1,7 @@
 # Global Optimality of Shift-and-Reverse Permutations for Odd-Power Displacement Sums
 
+**Author:** Ximing Wang.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24625736.svg)](https://doi.org/10.5281/zenodo.24625736)
 
 Manuscript dated November 27, 2026, by Ximing Wang. AI-assisted research and formalization.

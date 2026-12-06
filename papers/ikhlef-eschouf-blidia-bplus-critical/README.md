@@ -1,5 +1,7 @@
 # Counterexamples and infinite join families for b⁺-vertex and b⁺-edge critical graphs
 
+**Author:** Ximing Wang.
+
 Provisional first resolution of Problems 4.13 and 4.14 of [Ikhlef Eschouf and Blidia (2015)](https://doi.org/10.7494/OpMath.2015.35.2.171), p. 178. The 9-vertex graph C₉(1,3) has b=3; deleting any vertex or edge yields b=4. Its k-fold joins yield simultaneous counterexamples for every k≥1. The manuscript also proves the general edge-critical join theorem for factors that are both vertex- and edge-critical, including the cross-edge lower bound.
 
 ## Priority

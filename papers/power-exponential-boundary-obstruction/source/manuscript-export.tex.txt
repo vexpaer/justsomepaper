@@ -24,7 +24,7 @@
 and Two Associated Claims of Coronel and Huancas (2014)}}
 
 
-\author{Lean Formal Verification Research Project}
+\author{Ximing Wang}
 \date{November 30, 2026}
 
 

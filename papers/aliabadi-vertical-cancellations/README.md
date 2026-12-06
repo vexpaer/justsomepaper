@@ -1,5 +1,7 @@
 # A Quantitative Disproof of Aliabadi's Conjecture on Vertical Cancellable Fractions
 
+**Author:** Ximing Wang.
+
 **Priority review (2026-12-04):** mathematical proof 🟡 provisional first; Lean formalization 🟡 provisional first. See [PRIORITY.md](PRIORITY.md). Earlier work on adjacent multi-cancellations is explicitly credited.
 
 This package contains the English manuscript, exact-arithmetic Python verifier, and pure Lean 4.36.0 formalization of a global disproof of Mohsen Aliabadi's Conjecture 5.1 / Problem 5.4 in *The exponential rarity of vertical cancellable fractions*, JCMCC 131 (2026), 495–514, [DOI 10.61091/jcmcc131-24](https://doi.org/10.61091/jcmcc131-24).

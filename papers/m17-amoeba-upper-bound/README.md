@@ -1,5 +1,7 @@
 # M17 — Amoeba upper bound and half-plane symbols (v2)
 
+**Author:** Ximing Wang.
+
 Imported 2026-11-30. The manuscript presents an upper bound, a logarithmic-potential reduction, and convergence for a restricted half-plane family. General M17 remains open. The mathematical priority of these statements has not been independently established.
 
 - [Manuscript](M17_Amoeba_Upper_Bound_Manuscript_v2.md)

@@ -1,4 +1,7 @@
 Arbitrary Finite Constellations and Odd Terms in OEIS A382837: Resolution of Jaiswal's Conjecture on Atanassov's Alternating Sum-of-Divisors Function
+
+Author: Ximing Wang
+
 Autonomous Mathematical Research Log — Lean Formal Verification Research Project
 Date: November 30, 2026
 

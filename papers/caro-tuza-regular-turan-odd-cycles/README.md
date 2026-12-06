@@ -1,5 +1,7 @@
 # Sharper Counterexamples to Caro–Tuza Conjecture 1
 
+**Author:** Ximing Wang.
+
 This project records three stronger counterexample families for the regular Turán number conjecture on odd cycles.
 
 ## Prior work and scope

@@ -1,5 +1,7 @@
 # Words, Off-Diagonal Ranks, and Signed Ribbon Graphs (MO 338730)
 
+**Author:** Ximing Wang.
+
 **Mathematical status:** provisional first proof candidate for Helfgott's Problem 2 via off-diagonal rank and signed ribbon graphs. Problem 1 was previously solved; no priority claim for it. **Lean status: partial formalization only.** Global dual-spanning-tree counting injection and the unrestricted counting theorem are not fully formalized. Finite checks are not a proof of the general theorem.
 
 - [Original problem](https://mathoverflow.net/questions/338730/words-and-ranks)

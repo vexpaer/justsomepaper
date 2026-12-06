@@ -1,5 +1,7 @@
 # Sharp Extremal Bounds and Refutation of the 5n/2 Claim for f-Exclusive K_{1,2}
 
+**Author:** Ximing Wang.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24625815.svg)](https://doi.org/10.5281/zenodo.24625815)
 
 Manuscript dated November 27, 2026, by Ximing Wang. AI-assisted research and formalization.

@@ -1,5 +1,7 @@
 # Trapezoidal Wave Dynamics and Exact Stable Blocks for $m$-Term Forbidden-Sum Complementary Sequences
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** November 28, 2026
 

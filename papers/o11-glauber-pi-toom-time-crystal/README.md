@@ -1,5 +1,7 @@
 # O11 — Toom sparsity for periodically forced continuous-time Glauber π-Toom dynamics
 
+**Author:** Ximing Wang.
+
 <em>Provisional proof candidate for the official no-inertia intermediate target only.</em>
 
 ## Result and scope

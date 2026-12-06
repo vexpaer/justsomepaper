@@ -1,5 +1,7 @@
 # Clow–Kim–Stacho degenerate induced subgraphs
 
+**Author:** Ximing Wang.
+
 **Vexpaer & many AI**
 
 ## Scope and status

@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RLMv}{\mathrm{RLMv}}
+\newcommand{\EXCv}{\mathrm{EXCv}}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\type}{\mathrm{type}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{\textbf{Universal Disproof of Conjecture 5.2.1 and Exact Support Enumeration for Single-Cycle Monomials in Alexandersson--Getachew Kebede (2023)}}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Section~5.2 (p.~411) of their paper in the \emph{Australasian Journal of Combinatorics} \textbf{86}(3) (2023), 387--413 (\texttt{arXiv:2105.08455}), Per Alexandersson and Frether Getachew Kebede formulated two open problems concerning the refined signed generating function
+\[
+P_{n,k}(\mathbf{x},\mathbf{y})
+:= (-1)^{n-1} \sum_{\substack{\pi \in S_n \\ \min(\type(\pi)) \ge k}} (-1)^{\inv(\pi)}\, x^{\RLMv(\pi)} y^{\EXCv(\pi)},
+\]
+where $\RLMv(\pi)$ and $\EXCv(\pi)$ record the sets of right-to-left minimum values and excedance values of $\pi \in S_n$, respectively.
+First, \textbf{Conjecture~5.2.1} asserted that $P_{n,k}(\mathbf{x},\mathbf{y}) \in \N[x_1,\dots,x_n,y_1,\dots,y_n]$ for all $2 \le k \le n$.
+Second, for the single-cycle specialization $k = n$ (Eq.~(23)), they observed that the number of distinct monomials appearing in $P_{n,n}(\mathbf{x},\mathbf{y})$ appears to match OEIS~\texttt{A124302}, namely $(3^{n-2}+1)/2$.
+
+We completely resolve both problems:
+\begin{enumerate}
+  \item \textbf{Universal Disproof of Conjecture~5.2.1.} For \emph{every} $k \ge 3$ and \emph{every} $n \ge 2k+2$, the coefficient of the explicit monomial $x^{R_{n,k}} y^{E_{n,k}}$ with $R_{n,k} = \{1, k+1\} \cup \{k+3,\dots,n-1\}$ and $E_{n,k} = \{2,\dots,k\} \cup \{k+2, n\}$ is \emph{strictly negative}---in fact, \emph{exactly $-1$}. We prove that the fiber consists of precisely five explicit permutations: two single $n$-cycles (contributing $+1$ each) and three two-cycle permutations differing from one of those cycles by a single transposition (contributing $-1$ each), yielding $+2 - 3 = -1$. Exhaustive computation for $n \le 8$ confirms that $(n,k) = (8,3)$ is the unique minimal counterexample, and we prove sharpness below $2k$: whenever $2 \le k \le n < 2k$, every term has sign $+1$.
+  \item \textbf{Exact Support Characterization and OEIS~\texttt{A124302} Proof.} For every $n \ge 2$, a pair $(R,E)$ of subsets of $\{1,\dots,n\}$ equals $(\RLMv(\pi),\EXCv(\pi))$ for some single $n$-cycle $\pi \in S_n$ if and only if $R \cap E = \emptyset$, $1 \in R$, $n \in E$, and in the interior word $w \in \{R,E,N\}^{n-2}$ on $\{2,\dots,n-1\}$ either every letter is $R$ or the rightmost non-$R$ letter is $E$. Necessity follows from a downward forcing induction, sufficiency from four explicit edge-splitting single-cycle operators, and the prefix recurrence $a_{m+1} = 3a_m - 1$ ($a_0 = 1$) yields $2a_m = 3^m + 1$, hence $a_{n-2} = (3^{n-2}+1)/2$.
+\end{enumerate}
+Every theorem is formalized end-to-end in pure Lean~4.36.0 (zero Mathlib, 3{,}682 lines, 99 theorems, zero \texttt{sorry}, core axioms only) and cross-checked by an independent zero-dependency Python~3 verifier.
+\end{abstract}
+
+\section{Introduction and Preliminaries}
+
+For a permutation $\pi \in S_n$ written in one-line notation $\pi = (\pi(1),\dots,\pi(n))$ on $[n] := \{1,\dots,n\}$, we recall the two set-valued statistics studied by Alexandersson and Getachew Kebede~\cite{AGK2023}:
+\begin{align*}
+\RLMv(\pi) &:= \{\, \pi(i) \in [n] : \pi(i) < \pi(j) \text{ for all } j > i \,\}, \\
+\EXCv(\pi) &:= \{\, \pi(i) \in [n] : \pi(i) > i \,\}.
+\end{align*}
+In other words, $v \in \EXCv(\pi)$ iff $\pi^{-1}(v) < v$, while $v \in \RLMv(\pi)$ iff every position $j > \pi^{-1}(v)$ satisfies $\pi(j) > v$. A basic pigeonhole argument shows that $\RLMv(\pi)$ and $\EXCv(\pi)$ are always disjoint: if $v \in \EXCv(\pi)$, then $\pi^{-1}(v) \le v-1$, so the $v-1$ values $\{1,\dots,v-1\}$ cannot all lie in the at most $v-2$ positions $\{1,\dots,\pi^{-1}(v)-1\}$; at least one value $u < v$ must lie to the right of $\pi^{-1}(v)$, preventing $v \in \RLMv(\pi)$.
+
+Let $\type(\pi)$ denote the cycle-length partition of $\pi$, and write $\min(\type(\pi)) \ge k$ when every cycle of $\pi$ has length at least $k$. Note that the sign factor in $P_{n,k}(\mathbf{x},\mathbf{y})$ satisfies
+\[
+\sigma(\pi) := (-1)^{n - 1 + \inv(\pi)} = (-1)^{c(\pi) - 1},
+\]
+where $c(\pi)$ is the number of disjoint cycles of $\pi$. In particular, every single $n$-cycle has $\sigma(\pi) = +1$, every permutation differing from a single $n$-cycle by a single transposition (a two-cycle permutation) has $\sigma(\pi) = -1$, and multiplying any permutation by a transposition negates $\sigma$.
+
+In Section~5.2 (p.~411) of~\cite{AGK2023}, after constructing a sign-reversing involution for derangements ($k=2$), Alexandersson and Getachew Kebede proposed:
+\begin{quote}
+\textbf{Conjecture 5.2.1 (\cite{AGK2023}, p.~411).} For fixed $2 \le k \le n$, the polynomial
+\[
+P_{n,k}(\mathbf{x},\mathbf{y})
+= (-1)^{n-1} \sum_{\substack{\pi \in S_n \\ \min(\type(\pi)) \ge k}} (-1)^{\inv(\pi)}\, x^{\RLMv(\pi)} y^{\EXCv(\pi)}
+\]
+has nonnegative integer coefficients.
+\end{quote}
+Immediately below Conjecture~5.2.1, they considered the $k = n$ specialization (Eq.~(23), p.~411), where every term is a single $n$-cycle with sign $+1$, and remarked that the number of distinct monomials appearing in $P_{n,n}(\mathbf{x},\mathbf{y})$ appears to follow OEIS~\texttt{A124302}~\cite{OEIS}, i.e.\ $(3^{n-2}+1)/2 = 1, 2, 5, 14, 41, 122, \dots$ for $n = 2,3,4,5,6,7,\dots$.
+
+\section{Universal Disproof of Conjecture 5.2.1}
+
+Throughout this section, let $k \ge 3$ and $n \ge 2k+2$ be integers. Define the disjoint subsets $R_{n,k}, E_{n,k} \subseteq [n]$ (whose union is all of $[n]$) by
+\[
+R_{n,k} := \{1, k+1\} \cup \{k+3,\dots,n-1\}, \qquad
+E_{n,k} := \{2,\dots,k\} \cup \{k+2, n\}.
+\]
+(In 0-based indexing on $\{0,\dots,n-1\}$, as used in our Lean~4 formalization, these are $\{0,k\}\cup\{k+2,\dots,n-2\}$ and $\{1,\dots,k-1\}\cup\{k+1,n-1\}$.)
+
+\begin{theorem}[Universal Disproof of Conjecture~5.2.1]\label{thm:disproof}
+For every integer $k \ge 3$ and every integer $n \ge 2k+2$, the set
+\[
+\mathcal{F}_{n,k} := \{\, \pi \in S_n : \RLMv(\pi) = R_{n,k},\; \EXCv(\pi) = E_{n,k},\; \min(\type(\pi)) \ge k \,\}
+\]
+consists of exactly five pairwise distinct permutations $\pi_1, \pi_2, \pi_3, \pi_4, \pi_5$, all sharing the fixed prefix $\pi(j) = j+1$ ($1 \le j \le k-1$) and fixed suffix $\pi(j) = j-1$ ($k+4 \le j \le n$), and determined on the four middle positions $(k, k+1, k+2, k+3)$ by Table~\ref{tab:five}.
+Consequently, the coefficient of $x^{R_{n,k}} y^{E_{n,k}}$ in $P_{n,k}(\mathbf{x},\mathbf{y})$ is
+\[
+[x^{R_{n,k}} y^{E_{n,k}}]\, P_{n,k}(\mathbf{x},\mathbf{y})
+= \sum_{r=1}^{5} \sigma(\pi_r) = (-1) + (-1) + 1 + (-1) + 1 = -1 < 0.
+\]
+In particular, Conjecture~5.2.1 is false for every $k \ge 3$ and every $n \ge 2k+2$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{The exact five-element fiber $\mathcal{F}_{n,k}$ (1-based indexing, $k \ge 3$, $n \ge 2k+2$). All five share $\pi(j) = j+1$ for $1 \le j \le k-1$ and $\pi(j) = j-1$ for $k+4 \le j \le n$.}
+\label{tab:five}
+\smallskip
+\begin{tabular}{cccccl}
+\toprule
+Perm & $(\pi(k), \pi(k+1), \pi(k+2), \pi(k+3))$ & Cycle type & Relation to $\pi_3$ & $\sigma(\pi)$ \\
+\midrule
+$\pi_1$ & $(1,\; k+2,\; n,\; k+1)$ & $(k,\; n-k)$ & $\pi_1 \circ (k,\, k+1) = \pi_3$ & $-1$ \\
+$\pi_2$ & $(k+2,\; 1,\; k+1,\; n)$ & $(k+2,\; n-k-2)$ & $\pi_2 \circ (k+2,\, k+3) = \pi_3$ & $-1$ \\
+$\pi_3$ & $(k+2,\; 1,\; n,\; k+1)$ & $(n)$ & single $n$-cycle & $+1$ \\
+$\pi_4$ & $(k+2,\; n,\; 1,\; k+1)$ & $(k+1,\; n-k-1)$ & $\pi_4 \circ (k+1,\, k+2) = \pi_3$ & $-1$ \\
+$\pi_5$ & $(n,\; k+2,\; 1,\; k+1)$ & $(n)$ & single $n$-cycle & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We divide the proof into three steps.
+
+\textbf{Step 1 (Prefix and suffix forcing).} Let $\pi \in \mathcal{F}_{n,k}$. Since $\min(\type(\pi)) \ge k \ge 3$, $\pi$ has no fixed points and no $2$-cycles.
+For each $v \in \{2,\dots,k\}$, we have $v \in E_{n,k} = \EXCv(\pi)$, so $\pi^{-1}(v) \le v-1$. By induction on $v = 2,\dots,k$: for $v = 2$, $\pi^{-1}(2) \le 1$ forces $\pi(1) = 2$; having forced $\pi(j) = j+1$ for $1 \le j \le v-2$, position $\pi^{-1}(v) \le v-1$ cannot lie in $\{1,\dots,v-2\}$, so $\pi^{-1}(v) = v-1$, i.e.\ $\pi(v-1) = v$. Thus $\pi(j) = j+1$ for all $1 \le j \le k-1$.
+
+Similarly, for each $v \in \{k+3,\dots,n-1\}$, we have $v \notin E_{n,k} = \EXCv(\pi)$, so $\pi^{-1}(v) \ge v$, and since $\pi$ has no fixed points, $\pi^{-1}(v) \ge v+1$. By downward induction on $v = n-1, n-2, \dots, k+3$: for $v = n-1$, $\pi^{-1}(n-1) \ge n$ forces $\pi(n) = n-1$; having forced $\pi(u+1) = u$ for $v < u \le n-1$, position $\pi^{-1}(v) \ge v+1$ cannot lie in $\{v+2,\dots,n\}$, so $\pi^{-1}(v) = v+1$, i.e.\ $\pi(v+1) = v$. Thus $\pi(j) = j-1$ for all $k+4 \le j \le n$.
+
+\textbf{Step 2 (Exact classification of the four middle entries).}
+By Step~1, the four remaining values $\{1, k+1, k+2, n\}$ must occupy the four middle positions $\{k, k+1, k+2, k+3\}$. We inspect their constraints:
+\begin{itemize}
+  \item Since $k+2 \in E_{n,k}$, $\pi^{-1}(k+2) < k+2$, so $\pi^{-1}(k+2) \in \{k, k+1\}$.
+  \item Since $k+1 \notin E_{n,k}$ and $\pi(k+1) \neq k+1$, $\pi^{-1}(k+1) > k+1$, so $\pi^{-1}(k+1) \in \{k+2, k+3\}$.
+  \item Since $k+1 \in R_{n,k}$, every position strictly to the right of $\pi^{-1}(k+1)$ must hold a value $> k+1$; in particular, $\pi^{-1}(1) < \pi^{-1}(k+1)$.
+\end{itemize}
+We now split on the $2 \times 2$ choices for $(\pi^{-1}(k+2), \pi^{-1}(k+1))$:
+\begin{enumerate}
+  \item If $\pi^{-1}(k+2) = k$ and $\pi^{-1}(k+1) = k+2$, then $\pi^{-1}(1) < k+2$ forces $\pi^{-1}(1) = k+1$ and $\pi^{-1}(n) = k+3$, giving $\pi = \pi_2$.
+  \item If $\pi^{-1}(k+2) = k$ and $\pi^{-1}(k+1) = k+3$, then $\{\pi^{-1}(1), \pi^{-1}(n)\} = \{k+1, k+2\}$ yields $\pi = \pi_3$ or $\pi = \pi_4$.
+  \item If $\pi^{-1}(k+2) = k+1$ and $\pi^{-1}(k+1) = k+2$, then $\pi(k+1) = k+2$ and $\pi(k+2) = k+1$, forming a $2$-cycle $(k+1,\; k+2)$, contradicting $\min(\type(\pi)) \ge k \ge 3$.
+  \item If $\pi^{-1}(k+2) = k+1$ and $\pi^{-1}(k+1) = k+3$, then $\{\pi^{-1}(1), \pi^{-1}(n)\} = \{k, k+2\}$ yields $\pi = \pi_1$ or $\pi = \pi_5$.
+\end{enumerate}
+Hence $\mathcal{F}_{n,k} \subseteq \{\pi_1, \pi_2, \pi_3, \pi_4, \pi_5\}$.
+
+\textbf{Step 3 (Membership, cycle structure, and signs).}
+The five permutations are visibly pairwise distinct on $\{k, k+1, k+2\}$. For each $\pi_r$, the prefix $1 \mapsto 2 \mapsto \cdots \mapsto k$ and suffix $n \mapsto n-1 \mapsto \cdots \mapsto k+3$ together with the four middle values directly verify $\EXCv(\pi_r) = E_{n,k}$ and $\RLMv(\pi_r) = R_{n,k}$ (since $\pi_r^{-1}(1) < \pi_r^{-1}(k+1)$ and every entry to the right of $k+3$ is $\ge k+3 > k+1$).
+
+Tracing the orbits explicitly:
+\begin{itemize}
+  \item $\pi_3$ is the single $n$-cycle $(1,2,\dots,k,k+2,n,n-1,\dots,k+3,k+1)$, so $\sigma(\pi_3) = +1$.
+  \item $\pi_5$ is the single $n$-cycle $(1,2,\dots,k,n,n-1,\dots,k+3,k+1,k+2)$, so $\sigma(\pi_5) = +1$.
+  \item $\pi_1 = \pi_3 \circ (k,\, k+1)$ has two cycles $(1,\dots,k)$ and $(k+1,k+2,n,\dots,k+3)$ of lengths $k$ and $n-k \ge k+2 \ge k$, with $\sigma(\pi_1) = -\sigma(\pi_3) = -1$.
+  \item $\pi_2 = \pi_3 \circ (k+2,\, k+3)$ has two cycles $(1,\dots,k,k+2,k+1)$ and $(n,n-1,\dots,k+3)$ of lengths $k+2$ and $n-k-2 \ge k$, with $\sigma(\pi_2) = -\sigma(\pi_3) = -1$.
+  \item $\pi_4 = \pi_3 \circ (k+1,\, k+2)$ has two cycles $(1,\dots,k,k+2)$ and $(k+1,n,n-1,\dots,k+3)$ of lengths $k+1$ and $n-k-1 \ge k+1 \ge k$, with $\sigma(\pi_4) = -\sigma(\pi_3) = -1$.
+\end{itemize}
+All five lie in $\mathcal{F}_{n,k}$ because $n \ge 2k+2$ ensures $n - k - 2 \ge k$. Thus $\mathcal{F}_{n,k} = \{\pi_1,\pi_2,\pi_3,\pi_4,\pi_5\}$ and $\sum_{r=1}^5 \sigma(\pi_r) = -1$.
+\end{proof}
+
+\begin{remark}[Sharpness and minimal counterexample]
+Why does the threshold $n \ge 2k+2$ appear?
+First, whenever $2 \le k \le n < 2k$, a permutation with all cycle lengths $\ge k$ cannot have two disjoint cycles (their lengths would sum to $\ge 2k > n$), so every valid permutation is a single $n$-cycle with $\sigma(\pi) = +1$, and $P_{n,k}(\mathbf{x},\mathbf{y})$ is trivially nonnegative. (This is formalized as \texttt{conjecture\_521\_sharpness\_below\_2k}.)
+Second, at $n = 2k+1$, the permutation $\pi_2$ acquires a cycle of length $n - k - 2 = k - 1 < k$ and drops out of the fiber, raising the coefficient of $x^{R_{n,k}} y^{E_{n,k}}$ from $-1$ to $0$.
+Third, exhaustive computation over all $n!$ permutations for $2 \le n \le 8$ (verified by \texttt{verify.py}) shows that $P_{n,k}(\mathbf{x},\mathbf{y})$ has all nonnegative coefficients for $n \le 7$ and for $(n,k) = (8,k)$ with $k \neq 3$, while at $(n,k) = (8,3)$ there are exactly two negative monomials, both with coefficient $-1$:
+\[
+x_1 x_4 x_6 x_7 y_2 y_3 y_5 y_8 \quad (\text{our } x^{R_{8,3}} y^{E_{8,3}},\; |\mathcal{F}| = 5)
+\qquad\text{and}\qquad
+x_1 x_3 x_6 x_7 y_2 y_4 y_5 y_8 \quad (|\mathcal{F}| = 9).
+\]
+Thus $(n,k) = (8,3)$ is the unique minimal counterexample to Conjecture~5.2.1.
+\end{remark}
+
+\section{Exact Support Characterization and OEIS \texttt{A124302} Enumeration}
+
+We now resolve the companion problem on p.~411 (Eq.~(23)) of~\cite{AGK2023}: characterizing and counting the distinct monomials $x^{\RLMv(\pi)} y^{\EXCv(\pi)}$ attained as $\pi$ ranges over all $(n-1)!$ single $n$-cycles in $S_n$ ($n \ge 2$).
+
+\begin{definition}[Interior Word and Admissibility]
+For any permutation $\pi \in S_n$ ($n \ge 2$), since $\RLMv(\pi) \cap \EXCv(\pi) = \emptyset$, each interior value $v \in \{2,\dots,n-1\}$ receives a well-defined letter in $\{R, E, N\}$:
+\[
+w_v(\pi) :=
+\begin{cases}
+R & \text{if } v \in \RLMv(\pi), \\
+E & \text{if } v \in \EXCv(\pi), \\
+N & \text{otherwise.}
+\end{cases}
+\]
+Write $w(\pi) := (w_2(\pi),\dots,w_{n-1}(\pi)) \in \{R,E,N\}^{n-2}$. We call a word $w \in \{R,E,N\}^m$ \emph{admissible} if either every letter of $w$ is $R$, or the rightmost non-$R$ letter of $w$ is $E$ (equivalently, $w$ does not end in $N R^t$ for any $t \ge 0$).
+\end{definition}
+
+For any single $n$-cycle $\pi \in S_n$ ($n \ge 2$), we always have $1 \in \RLMv(\pi)$ (since $1$ is the global minimum) and $n \in \EXCv(\pi)$ (since $\pi(n) \neq n$ forces $\pi^{-1}(n) < n$). Hence two single $n$-cycles yield the same monomial $x^{\RLMv(\pi)} y^{\EXCv(\pi)}$ if and only if $w(\pi) = w(\pi')$.
+
+\begin{theorem}[Exact Single-Cycle Support and OEIS~\texttt{A124302}]\label{thm:support}
+For every integer $n \ge 2$:
+\begin{enumerate}
+  \item A word $w \in \{R,E,N\}^{n-2}$ equals $w(\pi)$ for some single $n$-cycle $\pi \in S_n$ if and only if $w$ is admissible.
+  \item Consequently, the exact number of distinct monomials in $P_{n,n}(\mathbf{x},\mathbf{y}) = \sum_{\pi \in S_n,\, \type(\pi)=(n)} x^{\RLMv(\pi)} y^{\EXCv(\pi)}$ is
+  \[
+  a_{n-2} = \frac{3^{n-2} + 1}{2} \qquad (\text{OEIS \texttt{A124302}}: 1, 2, 5, 14, 41, 122, 365, 1094, \dots).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Necessity.} Suppose for contradiction that a single $n$-cycle $\pi$ has an inadmissible word $w(\pi)$, so there exists an interior value $v_0 \in \{2,\dots,n-1\}$ with $w_{v_0}(\pi) = N$ and $w_v(\pi) = R$ for all $v_0 < v \le n-1$. Then $v \notin \EXCv(\pi)$ for every $v \in \{v_0,\dots,n-1\}$. Since $\pi$ has no fixed points, $\pi^{-1}(v) \ge v+1$ for all $v \in \{v_0,\dots,n-1\}$. Exactly as in Step~1 of Theorem~\ref{thm:disproof}, downward induction from $v = n-1$ down to $v = v_0$ forces $\pi^{-1}(v) = v+1$, i.e.\ $\pi(v+1) = v$, for every $v \in \{v_0,\dots,n-1\}$. In particular, $\pi^{-1}(v_0) = v_0 + 1$, and every position $j > v_0 + 1$ has $\pi(j) = j - 1 > v_0$. This implies $v_0 \in \RLMv(\pi)$, contradicting $w_{v_0}(\pi) = N$.
+
+\textbf{Sufficiency.} We construct a single $(m+2)$-cycle realizing every admissible word $w$ of length $m \ge 0$ by induction on $m$, using a general edge-splitting principle: if $\pi \in S_n$ is a single $n$-cycle and $\tilde{\pi} \in S_{n+1}$ is obtained by embedding $[n] \hookrightarrow [n+1]$ avoiding a fresh vertex $z$ and splitting one directed edge $a \to \pi(a)$ into $a \to z \to \pi(a)$, then $\tilde{\pi}$ is a single $(n+1)$-cycle.
+
+For the base case $m = 0$ ($n = 2$, $w = \varepsilon$), take the $2$-cycle $\pi = (2,1)$. For $m \ge 1$, every admissible word $w$ of length $m$ falls into one of four cases (written in one-line notation on $[n]$ with $n = m+1 \ge 2$, producing $\tilde{\pi} \in S_{n+1}$):
+\begin{itemize}
+  \item \emph{$w = u R$} ($u$ admissible): let $\pi \in S_n$ realize $u$. Define $\mathrm{opAppendR}(\pi)$ by replacing value $n$ with $n+1$ and appending $n$ at position $n+1$ (splitting $\pi^{-1}(n) \to n$ into $\pi^{-1}(n) \to n+1 \to n$). This preserves all interior letters on $\{2,\dots,n-1\}$ and sets $w_n(\tilde{\pi}) = R$, yielding $uR$.
+  \item \emph{$w = E$ or $w = u E E$} ($uE$ admissible): let $\pi \in S_n$ realize the prefix of length $m-1$. Define $\mathrm{opAppendE}(\pi) := (\pi(1),\dots,\pi(n-1), n+1, \pi(n))$ (splitting $n \to \pi(n)$ into $n \to n+1 \to \pi(n)$). Moving $\pi(n)$ from position $n$ to $n+1$ keeps it rightmost (hence still in $\RLMv$) and non-excedant, preserves all other letters on $\{2,\dots,n-1\}$, and leaves $\tilde{\pi}^{-1}(n) = \pi^{-1}(n) < n$ so $w_n(\tilde{\pi}) = E$, yielding $w$.
+  \item \emph{$w = u R E$} ($uE$ admissible, $n \ge 3$): let $\pi \in S_n$ realize $uE$. Define $\mathrm{opInsertR}(\pi)$ by replacing value $n-1$ with $n+1$ and appending $n-1$ at position $n+1$ (splitting $\pi^{-1}(n-1) \to n-1$ into $\pi^{-1}(n-1) \to n+1 \to n-1$). Then $n-1$ becomes rightmost ($R$) while $n$ remains an excedance ($E$), yielding $uRE$.
+  \item \emph{$w = u N E$} ($uE$ admissible, $n \ge 3$): let $\pi \in S_n$ realize $uE$. Since $n-1 \in \EXCv(\pi)$ and $\pi(n) \neq n$, we have $\pi(n) < n-1$. Define $\mathrm{opInsertN}(\pi)$ by incrementing values $\ge n-1$ by $+1$ on positions $\{1,\dots,n-1\}$, placing $n-1$ at position $n$, and placing $\pi(n)$ at position $n+1$. (After renaming $n \mapsto n+1$, this splits $\pi^{-1}(n-1) \to n-1$ into $\pi^{-1}(n-1) \to n \to n-1$.) Then $\tilde{\pi}^{-1}(n-1) = n > n-1$ and $\tilde{\pi}(n+1) = \pi(n) < n-1$, so $w_{n-1}(\tilde{\pi}) = N$, while $\tilde{\pi}^{-1}(n) = \pi^{-1}(n-1) < n-1 < n$, so $w_n(\tilde{\pi}) = E$, yielding $uNE$.
+\end{itemize}
+In all four cases $\tilde{\pi}$ is a single $(n+1)$-cycle with $w(\tilde{\pi}) = w$.
+
+\textbf{Enumeration.} Let $a_m$ be the number of admissible words of length $m$. Clearly $a_0 = 1$. For $m \ge 0$, partitioning admissible words of length $m+1$ by their first letter gives:
+\begin{itemize}
+  \item $R t$ is admissible iff $t$ is admissible ($a_m$ words);
+  \item $E t$ is admissible iff $t$ is all-$R$ or $t$ is admissible, which holds iff $t$ is admissible ($a_m$ words);
+  \item $N t$ is admissible iff $t$ is admissible and not all-$R$ ($a_m - 1$ words).
+\end{itemize}
+Hence $a_{m+1} = 3a_m - 1$, and induction immediately yields $2a_m = 3^m + 1$.
+\end{proof}
+
+\section{Formal Verification in Lean 4 and Independent Computation}
+
+All results in Sections~2 and~3 have been formalized from scratch in pure Lean~4.36.0 (toolchain \texttt{leanprover/lean4:v4.36.0}), with zero external dependencies (zero Mathlib) and zero \texttt{sorry}. Table~\ref{tab:lean} summarizes the module architecture.
+
+\begin{table}[ht]
+\centering
+\caption{Pure Lean~4.36.0 formalization summary (3{,}682 lines, 99 theorems/lemmas, 0~\texttt{sorry}, 12/12 build jobs passing).}
+\label{tab:lean}
+\smallskip
+\begin{tabular}{lr>{\raggedright\arraybackslash}p{8.6cm}}
+\toprule
+Module & Lines & Contents \\
+\midrule
+\texttt{Alexandersson/Perm.lean} & 844 & Finite permutations \texttt{Perm n}, \texttt{RLMv}, \texttt{EXCv}, disjointness, inversion count, \texttt{conjSign}, transposition sign flip, orbit lengths, single-cycle sign theorem. \\
+\texttt{Alexandersson/Disproof.lean} & 1{,}389 & Universal disproof family \texttt{pi1..pi5}, exact 5-element fiber uniqueness for all $k \ge 3, n \ge 2k+2$, signed sum $= -1$, and sharpness theorem below $2k$. \\
+\texttt{Alexandersson/SingleCycleSupport.lean} & 1{,}366 & Interior word encoding, admissibility, necessity, general edge-splitting lemma, four operators (\texttt{opAppendR}, \texttt{opAppendE}, \texttt{opInsertR}, \texttt{opInsertN}), sufficiency, and OEIS~\texttt{A124302} count $2|{\rm Adm}(m)| = 3^m + 1$. \\
+\texttt{Alexandersson/MainTheorem.lean} & 79 & Unified exports: \texttt{conjecture\_521\_disproof}, \texttt{conjecture\_521\_minimal\_counterexample\_8\_3}, \texttt{conjecture\_521\_sharpness\_below\_2k}, and \texttt{single\_cycle\_support\_A124302}. \\
+\texttt{Alexandersson.lean} & 4 & Root library import. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Running \texttt{\#print axioms} on all four main theorems confirms that they depend exclusively on the three standard Lean~4 foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}. In addition, the standalone zero-dependency Python~3 script \texttt{verify.py} exhaustively checks $P_{n,k}(\mathbf{x},\mathbf{y})$ over all $S_n$ for $2 \le n \le 8$, verifies the exact 5-element fiber and signed sum $-1$ across all 20 pairs $3 \le k \le 7$, $2k+2 \le n \le 2k+5$ via independent MRV backtracking, and verifies Theorem~\ref{thm:support} exhaustively over all $(n-1)!$ single $n$-cycles for $2 \le n \le 9$ ($40{,}320$ cycles at $n = 9$ producing exactly $1{,}094 = (3^7+1)/2$ distinct monomials).
+
+\begin{thebibliography}{9}
+\bibitem{AGK2023}
+P.~Alexandersson and F.~Getachew Kebede,
+\emph{An involution on derangements preserving excedances and right-to-left minima},
+Australasian Journal of Combinatorics \textbf{86}(3) (2023), 387--413.
+\url{https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p387.pdf}
+(\texttt{arXiv:2105.08455}).
+
+\bibitem{OEIS}
+OEIS Foundation Inc.,
+\emph{The On-Line Encyclopedia of Integer Sequences}, Sequence \texttt{A124302}: $(3^n + 1)/2$.
+\url{https://oeis.org/A124302}.
+\end{thebibliography}
+
+\end{document}

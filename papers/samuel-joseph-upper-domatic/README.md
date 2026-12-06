@@ -1,5 +1,7 @@
 # Disproof of the Samuel–Joseph G₃,₂-Free Upper Domatic Number Conjecture
 
+**Author:** Ximing Wang.
+
 Source: L. C. Samuel and M. Joseph, *Upper domatic number of regular graphs*, Discrete Mathematics Letters 8 (2022), 16–21, online 2021, [DOI](https://doi.org/10.47443/dml.2021.0054), Remark 2.2.
 
 ## Results and attribution

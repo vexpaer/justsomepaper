@@ -1,4 +1,7 @@
 Toom's Sparsity Condition and Absolute Stability for Periodically Forced Continuous-Time Glauber $\pi$-Toom Dynamics (Open Quantum Problem O11 — Official Intermediate Target)
+
+Author: Ximing Wang
+
 Target Problem: Open Quantum Problem O11 (Sharp Catalog: Rigorous absolutely stable time crystal in continuous-time open dynamics)
 Scope & Resolution Status: Provisional proof candidate for the official no-inertia intermediate target of O11. The repository copy corrects the bad-clock probability factor and autocorrelation threshold identified in review. The full continuous-coordinate underdamped Floquet–Langevin model with inertia at fixed drive period τ as T → 0 remains open.
 

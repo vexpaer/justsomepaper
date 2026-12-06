@@ -1,5 +1,7 @@
 # Blecher–Knopfmacher Reservoir Bijections
 
+**Author:** Ximing Wang.
+
 **Date:** 2026-12-04 · **Mathematical priority:** 🟡 provisional first for both open questions · **Lean priority:** 🟡 provisional first.
 
 ## Source questions

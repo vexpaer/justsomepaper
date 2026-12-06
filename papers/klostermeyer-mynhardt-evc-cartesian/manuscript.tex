@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\evc}{\tau_\infty^m}
+\newcommand{\boxprod}{\mathbin{\square}}
+
+\title{\textbf{Disproof of the Klostermeyer--Mynhardt Conjecture on Eternal Vertex Covers of Cartesian Products}}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In their foundational 2009 paper \emph{Edge protection in graphs} (\emph{Australasian Journal of Combinatorics} \textbf{45}, 235--250, p.~248), William F.~Klostermeyer and C.~M.~Mynhardt posed Question~5 and Conjecture~6---later reaffirmed as Conjecture~10.16 in their 2015/2016 survey \emph{Protecting a Graph with Mobile Guards} (\texttt{arXiv:1407.5228v3}; \emph{Applicable Analysis and Discrete Mathematics} \textbf{10})---conjecturing that if two graphs $G$ and $H$ satisfy $\evc(G) = \tau(G)$ and $\evc(H) = \tau(H)$, where $\tau$ denotes the vertex cover number and $\evc$ denotes the all-guards ($m$-)eternal vertex cover number, then their Cartesian product $G \boxprod H$ also satisfies $\evc(G \boxprod H) = \tau(G \boxprod H)$.
+
+We disprove both Question~5 and Conjecture~6 completely by constructing an elementary, connected, two-parameter infinite family of counterexamples: the Cartesian products $F_k \boxprod F_\ell$ of friendship (windmill) graphs for all integers $k \ge 2$ and $\ell \ge 2$. Specifically, we prove that every friendship graph $F_k$ ($k \ge 1$) satisfies $\evc(F_k) = \tau(F_k) = k + 1$, whereas for all $k, \ell \ge 2$ the Cartesian product $F_k \boxprod F_\ell$ of order $(2k+1)(2\ell+1)$ satisfies
+\[
+  \tau(F_k \boxprod F_\ell) = 2k\ell + 2k + 2\ell
+  \qquad\text{and}\qquad
+  \evc(F_k \boxprod F_\ell) = 2k\ell + 2k + 2\ell + 1 = \tau(F_k \boxprod F_\ell) + 1.
+\]
+The smallest counterexample in this family is the $25$-vertex bowtie product $F_2 \boxprod F_2$, for which $\evc(F_2) = \tau(F_2) = 3$, $\tau(F_2 \boxprod F_2) = 16$, and $\evc(F_2 \boxprod F_2) = 17$. The entire proof---including the general connected vertex cover upper bound of Klostermeyer and Mynhardt (Theorem~4 of AJC~45, 2009)---is machine-checked end-to-end in pure Lean~4.36.0 (2,339 lines, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard kernel axioms only) and independently verified by a zero-dependency Python~3 script.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite simple graph. A subset $C \subseteq V(G)$ is a \emph{vertex cover} of $G$ if every edge $uv \in E(G)$ has at least one endpoint in $C$; the minimum cardinality of a vertex cover is the \emph{vertex cover number} $\tau(G)$, which satisfies Gallai's identity $\tau(G) + \alpha(G) = |V(G)|$, where $\alpha(G)$ is the independence number of $G$.
+
+Introduced by Klostermeyer and Mynhardt~\cite{KM2009}, the \emph{$m$-eternal vertex cover} (all-guards eternal vertex cover) game on $G$ places $k$ mobile guards on distinct vertices of $G$ forming a vertex cover $C$. In each round, an attacker selects an edge $uv \in E(G)$, and the defender must move guards in parallel along edges of $G$ (each guard either stays at its current vertex or moves to an adjacent vertex, with at most one guard per vertex after the move) to a new vertex cover $C'$ of size $k$, such that at least one guard traverses the attacked edge $uv$. Equivalently, a \emph{$k$-guard eternal vertex cover strategy} is a nonempty family $\mathcal{F}$ of vertex covers of size $k$ such that for every $C \in \mathcal{F}$ and every $uv \in E(G)$, there exist $C' \in \mathcal{F}$ and a bijection $f : C \to C'$ satisfying $f(x) \in N_G[x]$ for all $x \in C$ and either ($u \in C$ and $f(u) = v$) or ($v \in C$ and $f(v) = u$). The minimum such $k$ is the \emph{$m$-eternal vertex cover number} $\evc(G)$ (denoted $\alpha_\infty^m(G)$ in~\cite{KM2009} and $\mathrm{evc}(G)$ in~\cite{Babu2021}).
+
+Clearly $\tau(G) \le \evc(G) \le 2\tau(G)$ for every graph $G$ without isolated vertices~\cite{KM2009}. Characterizing graphs with $\evc(G) = \tau(G)$ and studying the behavior of $\evc$ under graph products have been central themes since~\cite{KM2009,KM2016,Babu2021}. Recall that the \emph{Cartesian product} $G \boxprod H$ has vertex set $V(G) \times V(H)$, with $(u_1, v_1)$ adjacent to $(u_2, v_2)$ if and only if either ($u_1 u_2 \in E(G)$ and $v_1 = v_2$) or ($u_1 = u_2$ and $v_1 v_2 \in E(H)$). On page~248 of~\cite{KM2009}, Klostermeyer and Mynhardt stated:
+
+\begin{question}[Klostermeyer--Mynhardt~{\cite[Question~5, p.~248]{KM2009}}]\label{q:km5}
+Let $G$ and $H$ be graphs such that $\evc(G) = \tau(G)$. Is it true that $\evc(G \boxprod H) = \tau(G \boxprod H)$?
+\end{question}
+
+\begin{conjecture}[Klostermeyer--Mynhardt~{\cite[Conjecture~6, p.~248]{KM2009}}; {\cite[Conjecture~10.16]{KM2016}}]\label{conj:km6}
+Let $G$ and $H$ be graphs such that $\evc(G) = \tau(G)$ and $\evc(H) = \tau(H)$. Then $\evc(G \boxprod H) = \tau(G \boxprod H)$.
+\end{conjecture}
+
+Note that a counterexample to Conjecture~\ref{conj:km6} automatically answers Question~\ref{q:km5} in the negative as well.
+
+\subsection{Main Result}
+
+For each integer $k \ge 1$, let $F_k$ denote the \emph{friendship} (or \emph{windmill}) graph consisting of $k$ triangles sharing a single common center vertex $0$:
+\[
+  V(F_k) = \{0, 1, 2, \dots, 2k\}, \qquad
+  E(F_k) = \{\{0, x\} : 1 \le x \le 2k\} \cup \{\{2i+1, 2i+2\} : 0 \le i < k\}.
+\]
+Each pair $\{2i+1, 2i+2\}$ ($0 \le i < k$) is called a \emph{blade} of $F_k$.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every integer $k \ge 1$, the connected friendship graph $F_k$ satisfies
+\[
+  \evc(F_k) = \tau(F_k) = k + 1.
+\]
+However, for all integers $k \ge 2$ and $\ell \ge 2$, the connected Cartesian product $F_k \boxprod F_\ell$ on $(2k+1)(2\ell+1)$ vertices satisfies
+\[
+  \tau(F_k \boxprod F_\ell) = 2k\ell + 2k + 2\ell
+  \qquad\text{and}\qquad
+  \evc(F_k \boxprod F_\ell) = 2k\ell + 2k + 2\ell + 1 = \tau(F_k \boxprod F_\ell) + 1.
+\]
+In particular, $\evc(F_k \boxprod F_\ell) \ne \tau(F_k \boxprod F_\ell)$, disproving both Question~\ref{q:km5} and Conjecture~\ref{conj:km6} of Klostermeyer and Mynhardt~\cite{KM2009,KM2016}.
+\end{theorem}
+
+The mechanism behind the disproof is remarkably transparent. Every friendship graph $F_k$ achieves $\evc(F_k) = \tau(F_k) = k + 1$ with a $2^k$-state winning family in which the center $0$ is always occupied and each blade holds one guard. Yet in the Cartesian product $F_k \boxprod F_\ell$ ($k, \ell \ge 2$), the pair of centers $(0,0)$ lies in \emph{every} maximum independent set of $F_k \boxprod F_\ell$---equivalently, $(0,0)$ belongs to \emph{no} minimum vertex cover of $F_k \boxprod F_\ell$. An attack on the edge $\{(1,0), (0,0)\}$ forces a guard onto $(0,0)$, immediately yielding $\evc(F_k \boxprod F_\ell) \ge \tau(F_k \boxprod F_\ell) + 1$. Conversely, the canonical minimum vertex cover $C^* = V(F_k \boxprod F_\ell) \setminus I^*$ is connected, so Klostermeyer and Mynhardt's connected vertex cover bound~\cite[Theorem~4]{KM2009} gives the matching upper bound $\evc(F_k \boxprod F_\ell) \le |C^*| + 1 = \tau(F_k \boxprod F_\ell) + 1$.
+
+\section{General Tools for Eternal Vertex Covers}
+
+We record two general facts from~\cite{KM2009} (both formalized from first principles in \texttt{EternalVertexCoverCartesian/Basic.lean}).
+
+\begin{lemma}[Missing-Vertex Lower Bound]\label{lem:missing}
+Let $G$ be a simple graph and let $uv \in E(G)$. If no minimum vertex cover of $G$ contains $v$, then $\evc(G) \ge \tau(G) + 1$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $\evc(G) = \tau(G)$, and let $\mathcal{F}$ be a $\tau(G)$-guard eternal vertex cover family on $G$. Pick $C \in \mathcal{F}$. By hypothesis, $v \notin C$. When the attacker attacks the edge $uv$, any valid guard move to $C' \in \mathcal{F}$ must move a guard across $uv$; since $v \notin C$, the guard on $u$ must move to $v$, giving $v \in C'$. This contradicts the hypothesis that no minimum vertex cover contains $v$.
+\end{proof}
+
+\begin{theorem}[Connected Vertex Cover Upper Bound~{\cite[Theorem~4]{KM2009}}]\label{thm:conn-vc}
+Let $G$ be a simple graph without isolated vertices, and let $C^* \subsetneq V(G)$ be a vertex cover of $G$ whose induced subgraph $G[C^*]$ is connected. Then $\evc(G) \le |C^*| + 1$.
+\end{theorem}
+
+\begin{proof}
+Define the family $\mathcal{F} = \{C^* \cup \{x\} : x \in V(G) \setminus C^*\}$, which is nonempty because $C^* \subsetneq V(G)$, and consists of vertex covers of size $|C^*| + 1$. Given $D = C^* \cup \{x\} \in \mathcal{F}$ and an attacked edge $uv \in E(G)$:
+\begin{itemize}
+  \item If $u, v \in D$, swap the guards on $u$ and $v$ and keep all other guards fixed, remaining in $D \in \mathcal{F}$.
+  \item Otherwise, without loss of generality $u \in D$ and $v \notin D$. Since $C^*$ is a vertex cover and $v \notin C^*$, we have $u \in C^*$ and $v \in V(G) \setminus C^*$ with $v \ne x$. Because $G$ has no isolated vertices and $C^*$ is a vertex cover, $x$ has a neighbor $x' \in C^*$. Because $G[C^*]$ is connected, there is a simple path $P = (p_0, p_1, \dots, p_r)$ inside $C^*$ with $p_0 = x'$ and $p_r = u$. Appending $x$ at the front and $v$ at the back yields a simple path $L = (x, p_0, p_1, \dots, p_r, v)$ in $G$. Shifting every guard along $L$ by one step ($x \mapsto p_0 \mapsto \dots \mapsto p_r = u \mapsto v$) and keeping all guards outside $L$ fixed produces a valid guard move from $C^* \cup \{x\}$ to $C^* \cup \{v\} \in \mathcal{F}$ in which the guard on $u$ crosses the attacked edge $uv$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Exact Vertex Cover and Eternal Vertex Cover of $F_k$}
+
+\begin{proposition}\label{prop:fk}
+For every integer $k \ge 1$, $\tau(F_k) = \evc(F_k) = k + 1$.
+\end{proposition}
+
+\begin{proof}
+First, $C_0 = \{0\} \cup \{2i + 1 : 0 \le i < k\}$ is a vertex cover of $F_k$ of size $k + 1$, so $\tau(F_k) \le k + 1$. Conversely, let $C$ be any vertex cover of $F_k$. If $0 \in C$, then $C$ must contain at least one vertex from each of the $k$ disjoint blade edges $\{2i+1, 2i+2\}$, so $|C| \ge 1 + k$. If $0 \notin C$, then $C$ must contain all $2k$ neighbors of $0$, so $|C| = 2k \ge k + 1$ since $k \ge 1$. Hence $\tau(F_k) = k + 1$.
+
+For the eternal vertex cover number, define the $2^k$-configuration family
+\[
+  \mathcal{C}_k = \bigl\{ C \subseteq V(F_k) : 0 \in C \text{ and } |C \cap \{2i+1, 2i+2\}| = 1 \text{ for all } 0 \le i < k \bigr\}.
+\]
+Clearly $C_0 \in \mathcal{C}_k$, and every $C \in \mathcal{C}_k$ is a vertex cover of $F_k$ of size $k + 1$. For any $v \in \{1, \dots, 2k\}$, let $\bar{v}$ denote its unique blade partner. Given $C \in \mathcal{C}_k$ and an attacked edge $uv \in E(F_k)$:
+\begin{itemize}
+  \item If $u, v \in C$, swap the guards on $u$ and $v$, staying in $C \in \mathcal{C}_k$.
+  \item Otherwise, without loss of generality $u \in C$ and $v \notin C$. Since $0 \in C$, we have $v \ne 0$ and $\bar{v} \in C$. Set $C' = (C \setminus \{\bar{v}\}) \cup \{v\} \in \mathcal{C}_k$.
+    \begin{itemize}
+      \item If $u = \bar{v}$, move the single guard $\bar{v} \to v$ and fix all other guards.
+      \item If $u \ne \bar{v}$, then $u = 0$ (as $N_{F_k}(v) = \{0, \bar{v}\}$). Move $0 \to v$ along the attacked edge $0v$, simultaneously move $\bar{v} \to 0$ along the edge $\bar{v}0$, and fix all other guards.
+    \end{itemize}
+\end{itemize}
+In every case the move is valid and lands in $\mathcal{C}_k$, so $\evc(F_k) \le k + 1 = \tau(F_k) \le \evc(F_k)$.
+\end{proof}
+
+\section{The Cartesian Product $F_k \boxprod F_\ell$ for $k, \ell \ge 2$}
+
+Fix integers $k \ge 2$ and $\ell \ge 2$. The Cartesian product $G = F_k \boxprod F_\ell$ has $|V(G)| = (2k+1)(2\ell+1) = 4k\ell + 2k + 2\ell + 1$ vertices. Partition $V(G)$ into four disjoint parts:
+\begin{enumerate}
+  \item the single center vertex $(0, 0)$,
+  \item the $k$ horizontal blade pairs $R_i = \{(2i+1, 0), (2i+2, 0)\}$ for $0 \le i < k$,
+  \item the $\ell$ vertical blade pairs $S_j = \{(0, 2j+1), (0, 2j+2)\}$ for $0 \le j < \ell$,
+  \item the $k\ell$ disjoint $4$-cycles $Q_{i,j} = \{2i+1, 2i+2\} \times \{2j+1, 2j+2\}$ for $0 \le i < k$, $0 \le j < \ell$.
+\end{enumerate}
+
+\subsection{Bilinear Independent-Set Upper Bound}
+
+\begin{lemma}[Bilinear Inequality]\label{lem:bilinear}
+For all integers $k, \ell \ge 2$ and $0 \le A \le k$, $0 \le B \le \ell$,
+\[
+  A + B + AB \le \ell A + k B.
+\]
+\end{lemma}
+
+\begin{proof}
+If $A \le k - 1$, then $A \le \ell A$ (since $\ell \ge 2$) and $B + AB = (A + 1)B \le kB$, so adding the two inequalities gives $A + B + AB \le \ell A + kB$. If $A = k$, the inequality reduces to $k + B \le \ell k$; since $B \le \ell$ and $(k - 1)(\ell - 1) \ge 1$, we have $k + B \le k + \ell \le k\ell = \ell k$.
+\end{proof}
+
+\begin{proposition}\label{prop:indep}
+For all $k, \ell \ge 2$, every independent set $I$ of $F_k \boxprod F_\ell$ satisfies $|I| \le 2k\ell + 1$. Moreover, if $(0,0) \notin I$, then $|I| \le 2k\ell$.
+\end{proposition}
+
+\begin{proof}
+For each $0 \le i < k$ and $0 \le j < \ell$, set $a_i = |I \cap R_i|$, $b_j = |I \cap S_j|$, and $q_{i,j} = |I \cap Q_{i,j}|$. Write $A = \sum_{i=0}^{k-1} a_i$, $B = \sum_{j=0}^{\ell-1} b_j$, and $Q = \sum_{i=0}^{k-1}\sum_{j=0}^{\ell-1} q_{i,j}$.
+
+Because each $R_i$ and each $S_j$ induces an edge, $a_i \in \{0, 1\}$ and $b_j \in \{0, 1\}$, so $A \le k$ and $B \le \ell$. Because each $Q_{i,j}$ is a $4$-cycle (partitioned into two horizontal edges or two vertical edges), $q_{i,j} \le 2$. Furthermore:
+\begin{itemize}
+  \item If $a_i = 1$, say $(2i+1, 0) \in I$, then both $(2i+1, 2j+1)$ and $(2i+1, 2j+2)$ are adjacent to $(2i+1, 0)$ and hence excluded from $I$; the remaining two vertices of $Q_{i,j}$ form an edge, so $q_{i,j} \le 1$. The same holds if $(2i+2, 0) \in I$. Thus $q_{i,j} + a_i \le 2$.
+  \item Symmetrically, $q_{i,j} + b_j \le 2$.
+\end{itemize}
+Checking the four cases $(a_i, b_j) \in \{0, 1\}^2$, these three inequalities imply
+\[
+  q_{i,j} + a_i + b_j \le 2 + a_i b_j.
+\]
+Summing over all $0 \le i < k$ and $0 \le j < \ell$ yields
+\[
+  Q + \ell A + k B \le 2k\ell + A B.
+\]
+
+\emph{Case 1: $(0, 0) \notin I$.} Then $|I| = A + B + Q$. Adding Lemma~\ref{lem:bilinear} ($A + B + AB \le \ell A + kB$) to $Q + \ell A + kB \le 2k\ell + AB$ and canceling $\ell A + kB + AB$ gives $|I| = A + B + Q \le 2k\ell$.
+
+\emph{Case 2: $(0, 0) \in I$.} Since $(0, 0)$ is adjacent to every vertex in $\bigcup_i R_i$ and $\bigcup_j S_j$, we have $A = B = 0$, and $q_{i,j} \le 2$ gives $|I| = 1 + Q \le 2k\ell + 1$.
+\end{proof}
+
+\subsection{Exact Values of $\tau(F_k \boxprod F_\ell)$ and $\evc(F_k \boxprod F_\ell)$}
+
+Define the canonical set
+\[
+  I^* = \{(0, 0)\} \cup \{(a, b) : 1 \le a \le 2k,\; 1 \le b \le 2\ell,\; a \equiv b \pmod{2}\}
+\]
+and its complement $C^* = V(F_k \boxprod F_\ell) \setminus I^*$.
+
+\begin{lemma}\label{lem:cstar}
+For all $k, \ell \ge 2$:
+\begin{enumerate}
+  \item $I^*$ is an independent set of $F_k \boxprod F_\ell$ of size $2k\ell + 1$, and $C^*$ is a vertex cover of size $2k\ell + 2k + 2\ell$.
+  \item The induced subgraph $(F_k \boxprod F_\ell)[C^*]$ is connected.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1)} In $I^*$, $(0,0)$ has no neighbor in $I^*$ because no vertex of the form $(a,0)$ ($a \ge 1$) or $(0,b)$ ($b \ge 1$) belongs to $I^*$. Two vertices $(a,b), (c,d) \in I^*$ with $a,b,c,d \ge 1$ cannot be adjacent: if $b = d$ and $ac \in E(F_k)$, then $\{a,c\}$ is a blade so $a \not\equiv c \pmod{2}$, contradicting $a \equiv b = d \equiv c \pmod{2}$; symmetrically if $a = c$ and $bd \in E(F_\ell)$. Each $Q_{i,j}$ contains exactly two vertices of $I^*$ (namely $(2i+1,2j+1)$ and $(2i+2,2j+2)$), so $|I^*| = 1 + 2k\ell$ and $|C^*| = (4k\ell + 2k + 2\ell + 1) - (2k\ell + 1) = 2k\ell + 2k + 2\ell$.
+
+\emph{(2)} Explicitly, $C^*$ consists of all $(a, 0)$ ($a \ge 1$), all $(0, b)$ ($b \ge 1$), and all $(a, b)$ ($a, b \ge 1$, $a \not\equiv b \pmod{2}$). Fix the anchor $r = (1, 0) \in C^*$. Every $v \in C^*$ connects to $r$ inside $C^*$ in at most $5$ edges:
+\begin{itemize}
+  \item $v = (1, 0) = r$: trivial path $(r)$.
+  \item $v = (a, 0)$, $a \ge 3$ odd: $(a, 0) - (a, 2) - (0, 2) - (1, 2) - (1, 0)$.
+  \item $v = (a, 0)$, $a \ge 2$ even: $(a, 0) - (a, 1) - (0, 1) - (0, 2) - (1, 2) - (1, 0)$.
+  \item $v = (0, b)$, $b \ge 2$ even: $(0, b) - (1, b) - (1, 0)$.
+  \item $v = (0, b)$, $b \ge 1$ odd: $(0, b) - (0, b+1) - (1, b+1) - (1, 0)$ (since $b+1 \le 2\ell$ is the blade partner of $b$ and is even).
+  \item $v = (a, b)$, $a, b \ge 1$, $b$ even ($a$ odd): $(a, b) - (0, b) - (1, b) - (1, 0)$.
+  \item $v = (a, b)$, $a, b \ge 1$, $b$ odd ($a$ even): $(a, b) - (0, b) - (0, b+1) - (1, b+1) - (1, 0)$.
+\end{itemize}
+Every intermediate vertex lies in $C^*$, so $(F_k \boxprod F_\ell)[C^*]$ is connected.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:fk} gives $\evc(F_k) = \tau(F_k) = k + 1$ for all $k \ge 1$. Now let $k, \ell \ge 2$. By Proposition~\ref{prop:indep} and Lemma~\ref{lem:cstar}(1), $\alpha(F_k \boxprod F_\ell) = 2k\ell + 1$, so by Gallai's identity,
+\[
+  \tau(F_k \boxprod F_\ell) = |V(F_k \boxprod F_\ell)| - \alpha(F_k \boxprod F_\ell) = 2k\ell + 2k + 2\ell.
+\]
+Moreover, if $C$ is any minimum vertex cover of $F_k \boxprod F_\ell$, then $I = V \setminus C$ is an independent set of size $2k\ell + 1$, so Proposition~\ref{prop:indep} forces $(0,0) \in I$, i.e., $(0,0) \notin C$. Applying Lemma~\ref{lem:missing} to the edge $\{(1,0), (0,0)\}$ gives
+\[
+  \evc(F_k \boxprod F_\ell) \ge \tau(F_k \boxprod F_\ell) + 1 = 2k\ell + 2k + 2\ell + 1.
+\]
+Finally, $C^* \subsetneq V(F_k \boxprod F_\ell)$ is a connected vertex cover by Lemma~\ref{lem:cstar}(2), and $F_k \boxprod F_\ell$ has no isolated vertices. Applying Theorem~\ref{thm:conn-vc} yields $\evc(F_k \boxprod F_\ell) \le |C^*| + 1 = 2k\ell + 2k + 2\ell + 1$, completing the proof.
+\end{proof}
+
+\begin{remark}
+The hypothesis $k, \ell \ge 2$ is sharp. When $k = 1$, $F_1 \cong K_3$, and for $F_1 \boxprod F_\ell$ ($K_3 \boxprod F_\ell$) Lemma~\ref{lem:bilinear} fails at $(A, B) = (1, \ell)$ where $A + B + AB = 1 + 2\ell > \ell + \ell = \ell A + kB$. Indeed, for $F_1 \boxprod F_1 = K_3 \boxprod K_3$, $\tau = \evc = 6$ (and $(0,0)$ belongs to minimum vertex covers); and for $F_1 \boxprod F_2 = K_3 \boxprod F_2$, $\tau = 10$ with $(0,0)$ belonging to minimum vertex covers.
+\end{remark}
+
+\section{Formal Verification in Pure Lean~4.36.0 and Python~3}
+
+The entire proof of Theorem~\ref{thm:main} has been formally verified in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings across 2,339 lines of code:
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Module} & \textbf{Key Formalized Results} & \textbf{Lines} \\
+\midrule
+\texttt{Basic.lean} & \texttt{SimpleGraph}, \texttt{cartesianProd}, \texttt{tau}, \texttt{evc}, \texttt{evc\_ge\_tau\_add\_one\_of\_missing\_vertex}, \texttt{evc\_le\_of\_connected\_vc} & 870 \\
+\texttt{Friendship.lean} & \texttt{Friendship}, \texttt{Friendship\_tau\_eq}, \texttt{Friendship\_hasEVC}, \texttt{Friendship\_evc\_eq\_tau} & 472 \\
+\texttt{ProductDisproof.lean} & \texttt{ProdF\_indep\_bounds}, \texttt{ProdF\_tau\_eq}, \texttt{ProdF\_no\_mvc\_at\_00}, \texttt{C\_star\_connected}, \texttt{ProdF\_evc\_eq}, \texttt{disproof\_klostermeyer\_mynhardt\_conjecture\_6} & 985 \\
+\texttt{EternalVertexCoverCartesian.lean} & Root re-export module & 12 \\
+\midrule
+\textbf{Total} & \texttt{lake clean \&\& lake build} (10/10 jobs, 0 errors, 0 warnings) & \textbf{2,339} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All main theorems (\texttt{disproof\_klostermeyer\_mynhardt\_conjecture\_6}, \texttt{smallest\_counterexample\_F2\_F2}, \texttt{Friendship\_evc\_eq\_tau}, \texttt{ProdF\_tau\_eq}, \texttt{ProdF\_evc\_eq}, and \texttt{SimpleGraph.evc\_le\_of\_connected\_vc}) depend exclusively on the three standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+In addition, the standalone zero-dependency Python~3 script \texttt{verify.py} independently checks: (i) exact $\tau(F_k) = \evc(F_k) = k + 1$ and the $2^k$-state EVC defense on $F_k$ for $1 \le k \le 6$; (ii) exhaustive maximum independent set enumeration on $F_2 \boxprod F_2$ ($25$ vertices, $16$ MIS, all containing $(0,0)$) and $F_2 \boxprod F_3$ ($35$ vertices, $64$ MIS, all containing $(0,0)$); (iii) connectivity of $C^*$ and full $(\tau+1)$-guard path-shift EVC defense closure on $F_k \boxprod F_\ell$ for all $2 \le k, \ell \le 6$; and (iv) the bilinear inequality for all $2 \le k, \ell \le 30$.
+
+\begin{thebibliography}{9}
+
+\bibitem{KM2009}
+W.~F.~Klostermeyer and C.~M.~Mynhardt,
+\emph{Edge protection in graphs},
+Australasian Journal of Combinatorics \textbf{45} (2009), 235--250.
+Available at \url{https://ajc.maths.uq.edu.au/v45.p235}.
+
+\bibitem{KM2016}
+W.~F.~Klostermeyer and C.~M.~Mynhardt,
+\emph{Protecting a graph with mobile guards},
+Applicable Analysis and Discrete Mathematics \textbf{10} (2016), 1--29;
+preprint \texttt{arXiv:1407.5228v3} (2015), \url{https://arxiv.org/pdf/1407.5228}.
+
+\bibitem{Babu2021}
+J.~Babu, L.~S.~Chandran, M.~Francis, V.~P.~Prabhakaran, D.~Rajendraprasad, and J.~N.~Warrier,
+\emph{On graphs whose eternal vertex cover number and vertex cover number coincide},
+Discrete Applied Mathematics \textbf{291} (2021), 1--15;
+conference version CALDAM 2019, \texttt{arXiv:1812.05125}.
+
+\end{thebibliography}
+
+\end{document}

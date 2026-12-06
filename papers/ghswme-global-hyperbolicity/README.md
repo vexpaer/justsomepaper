@@ -1,5 +1,7 @@
 # Global hyperbolicity of 2D-GHSWME at arbitrary moment order
 
+**Author:** Ximing Wang.
+
 [Zenodo preprint v1.0.0](https://doi.org/10.5281/zenodo.24793897) · DOI `10.5281/zenodo.24793897`
 
 The paper proves real diagonalizability of the directional Jacobian of the rotationally invariant two-dimensional Globally Hyperbolic Shallow Water Moment Equations for every integer moment order (N ge 1), positive (gh), and unit direction. It proves strict hyperbolicity when the first velocity moment in that direction is nonzero, and gives a complete eigenbasis at the degenerate states. It treats the intended rotationally invariant formulation of Bauerle–Christlieb–Ding–Huang, with the typesetting correction in the displayed (B_G) entry explained in the paper.

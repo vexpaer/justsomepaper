@@ -1,5 +1,9 @@
 # All-vertex equality in the b-chromatic vertex-deletion bound
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 Blidia–Ikhlef Eschouf–Maffray, Conjecture 4.4 (2012), [original paper](https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p067.pdf), p. 75.
 
 ## Priority and scope

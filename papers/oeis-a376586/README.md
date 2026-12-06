@@ -1,5 +1,5 @@
 OEIS A376586: Complete Resolution and Lean 4 Formalization
-Author: Ximing Wang (vexpaer@gmail.com)
+Author: Ximing Wang (Ximing Wang@gmail.com)
 Target Entry: OEIS A376586 (Mikhail Kurkov, Sep 29, 2024)
 Overview
 This package resolves and completely formalizes in Lean 4 all five open conjectures stated in OEIS A376586 via a unified Master Bivariate Generating Function Theorem in $\mathbb{Z}[z][[x]]$:

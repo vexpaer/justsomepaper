@@ -1,6 +1,8 @@
 # OEIS A395523: Complete Resolution & Lean 4 Formalization of Jianing Song's Conjecture 2
 
-**Author:** Ximing Wang (`vexpaer@gmail.com`)  
+**Author:** Ximing Wang.
+
+**Author:** Ximing Wang (`Ximing Wang@gmail.com`)  
 **Date:** November 27, 2026  
 **Target Conjecture:** [OEIS A395523](https://oeis.org/A395523) (Jianing Song, Apr 27, 2026), Conjecture 2
 

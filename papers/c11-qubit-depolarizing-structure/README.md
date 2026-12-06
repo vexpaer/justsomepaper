@@ -1,5 +1,7 @@
 # C11 — Qubit depolarizing-channel algebra and repetition-code parity
 
+**Author:** Ximing Wang.
+
 This directory records a **scoped partial result** for [Open Quantum Problems C11](https://openquantumproblems.com/p/C11). It is not a solution of the quantum-capacity problem.
 
 ## Mathematical scope

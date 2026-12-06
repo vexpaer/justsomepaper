@@ -1,5 +1,7 @@
 # An Elementary Proof and Pure Lean 4 Formalization of Conjecture 10.3 (Part 2) of Alanazi, Kalita, Mahanta, and Saikia
 
+**Author:** Ximing Wang.
+
 AI-assisted research (Gemini), December 1, 2026.
 
 ## Statement and scope

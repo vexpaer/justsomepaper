@@ -1,5 +1,5 @@
 ﻿Formal Resolution of Kurkov's Conjecture on OEIS A369425
-Author: Ximing Wang (vexpaer@gmail.com)
+Author: Ximing Wang (Ximing Wang@gmail.com)
 Date: November 27, 2026
 Overview
 This package contains the complete mathematical proof, Lean 4 formalization, and publication-ready LaTeX paper resolving Mikhail Kurkov's June 13, 2026 open conjecture on OEIS A369425:

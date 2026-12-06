@@ -1,6 +1,6 @@
 # justsomepaper
 
-AI-assisted mathematical research and reproducible Lean 4 proof artifacts by **Vexpaer & many AI**.
+Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
 **137 research paper directories · 31 independent formalizations · 168 indexed projects**
 

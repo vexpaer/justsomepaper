@@ -1,5 +1,7 @@
 # Unbounded Roman domination gaps in generalized Blanuša snarks
 
+**Author:** Ximing Wang.
+
 For every odd i ≥ 3 and k ≥ 9, the independent [k]-Roman domination number of B_i^1 exceeds the unrestricted number by at least floor((k−7)/2). The earlier public disproof gives B_1^1, k=21 only; the family theorem and unbounded gap are the provisional novel contribution. Pereira's domination bound and Luiz–Vieira's lower-bound framework are credited.
 
 ## Priority and verification

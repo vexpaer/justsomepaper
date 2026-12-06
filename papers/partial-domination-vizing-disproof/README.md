@@ -1,5 +1,7 @@
 # Partial Domination Vizing Conjecture — disproof on connected trees
 
+**Author:** Ximing Wang.
+
 **Priority assessment: provisional first mathematical disproof and provisional first Lean formalization (2026-12-03).**
 
 Original conjecture: B. M. Case, T. Fenstermacher, S. Ganguly, and R. C. Laskar, “Properties of Partial Dominating Sets of Graphs,” *Congressus Numerantium* 234 (2019), 183–194, [arXiv:1906.00135](https://arxiv.org/abs/1906.00135), Section 2. The authors proposed the partial-domination analogue of Vizing’s inequality and stated that they would primarily study \(p=1/2\).

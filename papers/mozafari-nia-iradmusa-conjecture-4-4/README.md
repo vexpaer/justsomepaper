@@ -1,5 +1,9 @@
 # Mozafari-Nia–Iradmusa Conjecture 4.4 — Fractional-power incidence coloring
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Provisional first complete proof** of the incidence-coloring conjecture in the 2023 paper.
 
 ## Theorem

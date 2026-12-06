@@ -1,3 +1,5 @@
+
+**Author:** Ximing Wang.
 Even Cycle Decomposition Index of All Odd-Order 4-Regular Circulants (Diko & Mazák, Conjecture 5, r = 1)
 This package contains a complete elementary proof, a pure Lean 4 (v4.36.0, zero Mathlib) formalization, an independent Python 3 verification script, and a synchronized manuscript resolving the $r = 1$ (4-regular) case of Conjecture 5 and strengthening Corollary 24 from:
 

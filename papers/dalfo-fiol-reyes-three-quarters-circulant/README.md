@@ -1,5 +1,7 @@
 # Exact Extremal Orders of Three-Quarters Circulant Digraphs
 
+**Author:** Ximing Wang.
+
 **Mathematical priority:** 🟡 Provisional first proof of the all-diameter extremal-order theorem and complete resolution of Dalfó–Fiol–Reyes Conjecture 2.3.  
 **Lean priority:** 🟡 Provisional first formalization of the universal optimality bound and exact all-diameter theorem.  
 **Conjecture 2.4:** Its lattice/sector construction is prior work; no priority claim is made for that component.  

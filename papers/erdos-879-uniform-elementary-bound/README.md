@@ -1,5 +1,9 @@
 # A uniform elementary bound for Erdős Problem 879
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Scope:** the all-n elementary quantitative bound omega(m)<=14 is admitted. Kenta Kitamura's September 2026 [paper/code](https://github.com/KitaKen1/erdos-879-lean) already proves the stronger eventual bound omega(m)<=2 using PNT and formalizes it in Lean (see [Formal Conjectures PR #5302](https://github.com/google-deepmind/formal-conjectures/pull/5302)). Neither the first refutation of Part II nor the weaker asymptotic bound <=3 is claimed as new.
 
 ## Theorem and proof summary

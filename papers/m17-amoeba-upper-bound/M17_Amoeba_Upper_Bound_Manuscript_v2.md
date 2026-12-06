@@ -1,4 +1,7 @@
 Universal Amoeba Upper Bound, Potential-Theoretic Reduction, and Exact Amoeba Convergence for Non-Separable Half-Plane Symbols (Open Quantum Problem M17)
+
+Author: Ximing Wang
+
 Catalog Target: Open Quantum Problems M17 — Amoeba formula for two-dimensional open-boundary spectra (Partial Progress / Improved; not a complete resolution of M17)
 Version: v2 (2026-11-30)
 Status: Complete, self-contained analytic proofs of:

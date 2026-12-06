@@ -1,5 +1,7 @@
 # Shiu–Lau Problem 5.2
 
+**Author:** Ximing Wang.
+
 Resolution and strict strengthening of the edge k-product cordial labeling problem for complete bipartite graphs. See [priority review](PRIORITY.md) and [manuscript](paper/paper.pdf).
 
 - If a labeling exists, then k < r₁+r₂ or k > r₁r₂ (r₁=m mod k, r₂=n mod k).

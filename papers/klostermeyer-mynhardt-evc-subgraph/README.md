@@ -1,5 +1,9 @@
 # Klostermeyer–Mynhardt eternal vertex cover subgraph superadditivity
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Priority: provisional first mathematical disproof and provisional first Lean formalization (2026-12-03).** Public literature, MathDB and GitHub searches found no earlier equivalent disproof or Lean implementation. The Cartesian conjecture is a separate result.
 
 For r ≥ 2 and m ≥ 1, take two disjoint copies of m K_{r,r+1} and join their smaller sides by K_{mr,mr}. Each half has minimum degree r and evc = m(r+1), while G is connected, τ = 2mr and evc = 2mr+1. Deficit = 2m−1, unbounded. The halves are connected when m=1.

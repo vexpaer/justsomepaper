@@ -1,6 +1,8 @@
 # Real Dynamics, Measure-Theoretic Dichotomy, and Sequence Realizability in Hida's Additive Variant of Euclid
 
-**Author:** Ximing Wang (`vexpaer@gmail.com`)
+**Author:** Ximing Wang.
+
+**Author:** Ximing Wang (`Ximing Wang@gmail.com`)
 
 This directory contains the English manuscript and Lean 4 formalization for the real-dynamical and sequence-realizability questions in Section 4 of Takanori Hida, *An Additive Variant of the Game Euclid*, *INTEGERS* 26 (2026), #G5 ([PDF](https://math.colgate.edu/~integers/aag5/aag5.pdf), [DOI 10.5281/zenodo.24474166](https://doi.org/10.5281/zenodo.24474166)).
 

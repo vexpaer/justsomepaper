@@ -1,5 +1,7 @@
 # LMR 2011 aligned two-ring instability
 
+**Author:** Ximing Wang.
+
 **Release:** lmr2011-aligned-two-rings-instability-v0.1.0 — provisional research snapshot  
 **Mathematical priority:** 🟡 First located proof candidate; provisional  
 **Lean priority:** 🟡 First located partial formalization; not end-to-end

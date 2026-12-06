@@ -1,5 +1,7 @@
 # Least First Occurrences in Metallic-Mean Beatty Arrays
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** November 28, 2026
 

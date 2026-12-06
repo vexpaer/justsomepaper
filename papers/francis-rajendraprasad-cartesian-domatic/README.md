@@ -1,5 +1,7 @@
 # Francis–Rajendraprasad Cartesian product domatic conjectures
 
+**Author:** Ximing Wang.
+
 **Priority: provisional for the explicit infinite families; not novel for the base counterexample. Lean: provisional first formalization, build reported by Gemini (Lean 4.36.0).**
 
 Original problem: Francis and Rajendraprasad, [arXiv:2103.10713](https://arxiv.org/abs/2103.10713), [published paper](https://doi.org/10.1007/s40840-023-01504-3), Conjectures 6.1, 6.2 and intermediate variant.

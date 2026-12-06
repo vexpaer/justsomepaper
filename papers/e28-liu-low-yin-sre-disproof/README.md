@@ -1,5 +1,7 @@
 # Exponent-dichotomy refutation of the Liu–Low–Yin maximal stabilizer Rényi entropy formula (Open Quantum Problem E28)
 
+**Author:** Ximing Wang.
+
 This directory contains a manuscript that, via a minimax-exponent dichotomy, disproves the Liu–Low–Yin (2025) conjectured formula
 
 $$

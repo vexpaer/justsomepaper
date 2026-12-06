@@ -1,5 +1,7 @@
 # Strengthened Congruences for Generalized Factorial Functions
 
+**Author:** Ximing Wang.
+
 **Date:** 2026-12-05 · **Mathematical priority:** 🟡 provisional first proof of the conjectured congruences (10b)–(10c) · **Lean priority:** 🟡 provisional first formalization.
 
 ## Source problem

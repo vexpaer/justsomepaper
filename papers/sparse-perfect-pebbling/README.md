@@ -1,8 +1,10 @@
 # Unconditional Linear-Edge Perfectly Pebblable Graphs
 
+**Author:** Ximing Wang.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648755.svg)](https://doi.org/10.5281/zenodo.24648755)
 
-**Author:** Ximing Wang (`vexpaer`)  
+**Author:** Ximing Wang (`Ximing Wang`)  
 **Date:** November 28, 2026  
 **Priority status:** Provisional
 

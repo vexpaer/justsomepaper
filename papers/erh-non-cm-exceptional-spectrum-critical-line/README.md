@@ -1,5 +1,7 @@
 # Exceptional-Spectrum Level Averaging, Unconditional Mollifier Length $\frac{25}{107}$, Distinct Critical-Line Zeros, and Improved Selberg Zero-Density on $\mathrm{GL}_2$ and Non-CM Number Fields
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** December 2, 2026  
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex), bibliography: [`references.bib`](references.bib))  

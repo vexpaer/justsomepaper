@@ -1,5 +1,7 @@
 # Howard's Conjecture for General Stratified Parallel Shear Flows
 
+**Author:** Ximing Wang.
+
 **Mathematical status:** provisional proof candidate for high-wavenumber decay of unstable growth rates in the general finite-interval stably stratified Taylor–Goldstein problem, under the manuscript hypotheses. Prior review identified potential priority for the general scope; neither global priority nor peer-reviewed correctness is established. **Lean status: partial formalization only.** Present code covers finite-sum algebraic and variational bounds. Continuous equation, Sobolev compactness, critical-layer blow-up and Bessel exclusion are not formalized.
 
 - [Howard (1961), Note on a paper of John W. Miles](https://doi.org/10.1017/S0022112061000317), p. 511.

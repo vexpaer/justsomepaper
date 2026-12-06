@@ -1,4 +1,7 @@
 ﻿The $(4, 3)$ and $(3, 4)$ Refined Bessis–Moussa–Villani Lower Bounds in All Finite Dimensions (Open Quantum Problem M14)
+
+Author: Ximing Wang
+
 Catalog Target: Open Quantum Problems M14 — Lower bound of the refined Bessis–Moussa–Villani conjecture (Strict Partial Progress / Improved; not a complete resolution of M14 for arbitrary $(n, m)$)
 Date: 2026-11-30
 Main Results:

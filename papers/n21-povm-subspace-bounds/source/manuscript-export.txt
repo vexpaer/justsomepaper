@@ -1,4 +1,7 @@
 ﻿Improved POVM Unsteerability Thresholds for Two-Qutrit and Two-Qudit Isotropic and Werner States via Two-Dimensional Subspace Reduction
+
+Author: Ximing Wang
+
 Catalog Target: Open Quantum Problem N21 (POVM steering threshold of two-qutrit isotropic and Werner states, horizon: Sharp, status as of 2026-11-30: Open).
 Status Claim: Partial Progress (Improved) — strict analytical improvements over the best known POVM local hidden-state (LHS) bounds for both two-qutrit isotropic and two-qutrit Werner states (and all $d \ge 3$ isotropic states, plus $d = 4$ Werner states), exceeding the explicit $\eta = 0.35$ benchmark in the N21 residual and refuting a recent numerical conjecture. The full N21 question (whether POVMs ever beat projective measurements on these states) remains open on the narrowed gaps $[\frac{8275}{23328}, \frac{5}{12}]$ (isotropic) and $[\frac{7}{16}, \frac{2}{3}]$ (Werner).
 Date: 2026-11-30

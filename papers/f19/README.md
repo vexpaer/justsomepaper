@@ -1,5 +1,7 @@
 # A Sharp Wigner–Husimi Inequality for Phase-Invariant Bosonic States
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang · Open Quantum Problem F19
 
 [![Lean verification](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml)

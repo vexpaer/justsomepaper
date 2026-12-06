@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Frat}{\operatorname{Frat}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\title{\textbf{Arbitrary Component Counts and Arbitrary Diameters in Generalized Generating Graphs of Finite $p$-Groups}\\[4pt]
+\large Complete Resolution of Questions 4.3 and 5.1 of Lucchini (\emph{Ars Combinatoria} 169, 2026)}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a finite group and $H \le G$ a subgroup. Following Andrea Lucchini (\emph{Ars Combinatoria} \textbf{169} (2026), 45--65, DOI:\,\texttt{10.61091/ars169-03}), the generalized generating graph $\Gamma_G(H)$ has vertex set $G$ with distinct $x, y \in G$ adjacent if and only if $H \le \langle x, y \rangle$, and $\Delta_G(H)$ denotes the subgraph induced by the non-isolated vertices. Lucchini proved that finite $2$-generated nilpotent groups can realize $2^t$ connected components in $\Delta_G(H)$, constructed finite $2$-groups whose connected $\Delta_G(H)$ has diameter $3$ or $4$, and left open two central problems for finite $p$-groups: whether $\Delta_G(H)$ can have an arbitrary positive number $t$ of connected components (Question~4.3), and whether $\Delta_G(H)$ can be connected of arbitrary positive diameter $t$ (Question~5.1).
+
+We resolve \emph{both} questions affirmatively through a single, elementary algebraic framework of class-$2$, exponent-$p^2$ central $p$-group extensions $1 \to H_0 \oplus E \to G \to V \to 1$ with $H_0 \cong C_p^3$. First, for every prime $p \ge 2$ and every integer $t \ge 1$, we construct an explicit finite $p$-group $G_{p,t}$ of order $p^{2t + 3 + 4\binom{t}{2}}$ with central subgroup $H \cong C_p^3$ such that $\Delta_{G_{p,t}}(H) \cong t \cdot K_{(p-1)|F|}^{(p+1)}$ has precisely $t$ connected components, answering Question~4.3 completely for all primes. Second, for every integer $t \ge 1$, we construct an explicit finite $p$-group ($C_p$ for $t = 1$, and a $2$-group $D_{2,t}$ of order $2^{t + 4 + \binom{t}{2}}$ with central subgroup $H \cong C_2^3$ for $t \ge 2$) whose $\Delta_G(H)$ is connected with exact diameter $t$, answering Question~5.1 completely. Every definition, algebraic identity, subgroup-containment characterization, component count, and diameter bound is formally verified end-to-end in pure Lean~4.36.0 (3,695 lines, 91 theorems, zero Mathlib, zero \texttt{sorry}, core axioms only) and corroborated by an independent Python~3 verifier.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite group $G$ and a subgroup $H \le G$, Lucchini~\cite{Lucchini2026} introduced the \emph{generalized generating graph} $\Gamma_G(H)$ on vertex set $G$, where distinct $x, y \in G$ are adjacent if and only if $H \le \langle x, y \rangle$, and denoted by $\Delta_G(H)$ the subgraph of $\Gamma_G(H)$ induced by its non-isolated vertices. When $H = G$, this recovers the classical generating graph $\Delta(G)$, which for every nontrivial $2$-generated finite $p$-group is connected, regular, and of diameter at most $2$.
+
+In~\cite{Lucchini2026}, Lucchini showed that when $H < G$ in a finite $p$-group, $\Delta_G(H)$ can lose all of these properties. In Section~4, he constructed for every prime $p \ne 3$ a $2$-generated group of order $p^5$ (and for $p = 3$ a group of order $3^6 = 729$) with $H \cong C_p \times C_p$ such that $\Delta_G(H)$ has $2$ connected components (Theorem~4.1), and by taking direct products of $t$ coprime-order factors obtained $2^t$ connected components in a $2$-generated nilpotent group (Theorem~4.2). In Section~5, he constructed finite $2$-groups of orders $16$ and $64$ for which $\Delta_G(H)$ is connected with diameter $3$ and $4$, respectively. These results motivated two explicit open problems~\cite[pp.~53--54]{Lucchini2026}:
+
+\begin{itemize}
+  \item \textbf{Question 4.3.} \emph{Is it possible to construct, for every positive integer $t$, a finite $p$-group $G$ containing a subgroup $H$ such that $\Delta_G(H)$ has precisely $t$ connected components?}
+  \item \textbf{Question 5.1.} \emph{Is it true that for every positive integer $t$ there exists a finite $p$-group $G$ containing a subgroup $H$ such that $\Delta_G(H)$ is connected with diameter $t$?}
+\end{itemize}
+
+In this paper we answer both Question~4.3 and Question~5.1 affirmatively by a single unified method. The key idea is to choose $H \cong C_p^3$ (which is $3$-generated, so $H$ itself contributes no edges) as a central subgroup inside a larger central elementary abelian subgroup $F = H \oplus E \le Z(G)$ of a class-$2$, exponent-$p^2$ extension $1 \to F \to G \to V \to 1$. For any two elements $g_1, g_2 \in G$, the intersection $\langle g_1, g_2 \rangle \cap F$ is spanned by at most three vectors---namely $g_1^p$, $g_2^p$, and $[g_1, g_2]$---so $H \le \langle g_1, g_2 \rangle$ holds if and only if those three vectors have zero $E$-projection and span $H$. Designing the bilinear cocycle into $E$ as an ``obstruction tag'' lets us prescribe the exact family of $2$-planes in $V$ that generate $H$:
+\begin{enumerate}
+  \item Choosing $t$ \emph{pairwise disjoint} $2$-planes $W_0, \dots, W_{t-1}$ inside $V = \F_p^{2t}$ produces precisely $t$ connected components, uniformly for \emph{every} prime $p \ge 2$ (Theorem~\ref{thm:q43}).
+  \item Choosing $t$ \emph{consecutively overlapping} $2$-planes $W_i = \langle e_i, e_{i+1} \rangle$ inside $V = \F_2^{t+1}$ produces the $|F|$-blow-up of a chain of $t$ triangles, which is connected with exact diameter $t$ for every $t \ge 2$ (Theorem~\ref{thm:q51}), while $G = H = C_p$ covers $t = 1$.
+\end{enumerate}
+
+\section{Unified Framework: 2-Cocycle Central $p$-Group Extensions}
+
+Let $p \ge 2$ be a prime, $n \ge 1$ an integer, and $E_{\mathrm{idx}}$ a finite index set of size $m_E$. Set $V = \F_p^n$, $H_0 = \F_p^3$, $E = \F_p^{E_{\mathrm{idx}}}$, and $F = H_0 \oplus E$. Identifying $\F_p$ with $\{0, 1, \dots, p - 1\}$, write $a \oplus_p b := (a + b) \bmod p$ and define the base-$p$ carry $\operatorname{carry}_p(a, b) := \lfloor (a + b) / p \rfloor \in \{0, 1\}$. For all $a, b, c \in \{0, \dots, p - 1\}$, the identity
+\[
+  (a \oplus_p b) + p \operatorname{carry}_p(a, b) = a + b
+\]
+immediately implies the exact integer $2$-cocycle identity
+\begin{equation}\label{eq:carry-cocycle}
+  \operatorname{carry}_p(a, b) + \operatorname{carry}_p(a \oplus_p b, c)
+  = \operatorname{carry}_p(b, c) + \operatorname{carry}_p(a, b \oplus_p c).
+\end{equation}
+
+\begin{definition}[2-Cocycle Central Extension]
+Given an additive map $\lambda_H : \Z_{\ge 0}^n \to \F_p^3$ (mod $p$) and $\F_p$-bilinear maps $\beta_H : V \times V \to \F_p^3$ and $\beta_E : V \times V \to E$, define a binary operation on $G = V \times H_0 \times E$ by
+\[
+  (v, h, e) \cdot (v', h', e')
+  := \bigl(v \oplus_p v',\; h + h' + \lambda_H(\operatorname{carry}_p(v, v')) + \beta_H(v, v'),\; e + e' + \beta_E(v, v')\bigr) \pmod p.
+\]
+Let $F_0 := \{0\} \times H_0 \times E$ and $H := \{0\} \times H_0 \times \{0\} \le F_0$.
+\end{definition}
+
+\begin{proposition}[Group Structure, $p$-th Powers, and Commutators]\label{prop:group-axioms}
+Under the operation above, $G$ is a finite $p$-group of order $p^{n + 3 + m_E}$, nilpotency class at most $2$, and exponent dividing $p^2$. Its identity is $(0, 0, 0)$, $F_0 \le Z(G)$ is a central elementary abelian subgroup of order $p^{3 + m_E}$, and for all $x = (v, h, e), y = (v', h', e') \in G$:
+\begin{align}
+  x^p &= \Bigl(0,\; \lambda_H(v) + \tfrac{p(p-1)}{2}\beta_H(v, v),\; \tfrac{p(p-1)}{2}\beta_E(v, v)\Bigr) \pmod p, \label{eq:pow-p}\\
+  [x, y] := x^{-1} y^{-1} x y &= \bigl(0,\; \beta_H(v, v') - \beta_H(v', v),\; \beta_E(v, v') - \beta_E(v', v)\bigr) \pmod p. \label{eq:comm}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Associativity follows directly from~\eqref{eq:carry-cocycle}, additivity of $\lambda_H$, and bilinearity of $\beta_H, \beta_E$. Since $\operatorname{carry}_p(0, v) = \operatorname{carry}_p(v, 0) = 0$ and $\beta_H, \beta_E$ vanish when either argument is $0$, $(0,0,0)$ is the identity, every element has an explicit inverse, and $F_0$ is central with coordinatewise addition mod $p$. By induction on $k \ge 0$,
+\[
+  x^k = \Bigl(k v \bmod p,\; k h + \lambda_H(\lfloor k v / p \rfloor) + \tbinom{k}{2}\beta_H(v, v),\; k e + \tbinom{k}{2}\beta_E(v, v)\Bigr) \pmod p.
+\]
+Setting $k = p$ gives~\eqref{eq:pow-p}, whence $x^{p^2} = (x^p)^p = (0,0,0)$. Finally, direct expansion yields $x y = y x \cdot (0, \beta_H(v, v') - \beta_H(v', v), \beta_E(v, v') - \beta_E(v', v))$, which implies~\eqref{eq:comm}.
+\end{proof}
+
+Write $p_H(v), p_E(v)$ for the $H_0$- and $E$-components of $(v, 0, 0)^p$ in~\eqref{eq:pow-p}, and $\omega_H(v, v'), \omega_E(v, v')$ for those of $[(v, 0, 0), (v', 0, 0)]$ in~\eqref{eq:comm}.
+
+\begin{theorem}[Exact Subgroup-Containment Criterion]\label{thm:criterion}
+For any $g_1 = (v_1, h_1, e_1)$ and $g_2 = (v_2, h_2, e_2)$ in $G$, we have $H \le \langle g_1, g_2 \rangle$ if and only if all of the following hold:
+\begin{enumerate}
+  \item $v_1$ and $v_2$ are linearly independent in $V = \F_p^n$;
+  \item $p_E(v_1) = p_E(v_2) = \omega_E(v_1, v_2) = 0$ in $E$;
+  \item $\det\bigl(p_H(v_1),\; p_H(v_2),\; \omega_H(v_1, v_2)\bigr) \not\equiv 0 \pmod p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $g_1^p, g_2^p, [g_1, g_2] \in F_0 \le Z(G)$ and $g_2 g_1 = g_1 g_2 [g_1, g_2]^{p-1}$, the set of normal forms
+\[
+  \mathcal{N}(g_1, g_2) := \bigl\{ g_1^a g_2^b (g_1^p)^{c_1} (g_2^p)^{c_2} [g_1, g_2]^{c_3} \mid a, b, c_1, c_2, c_3 \in \Z_{\ge 0} \bigr\}
+\]
+contains $1, g_1, g_2$ and is closed under multiplication and inversion (since $u^{-1} = u^{p^2 - 1}$), so $\langle g_1, g_2 \rangle \subseteq \mathcal{N}(g_1, g_2)$.
+
+\emph{Necessity ($\Rightarrow$).} Suppose $H \le \langle g_1, g_2 \rangle$. First, if $v_1, v_2$ were linearly dependent over $\F_p$, then (after swapping $g_1, g_2$ if necessary) there exists $k \in \Z_{\ge 0}$ such that $z := g_1^k g_2$ has $V$-component $0$, hence $z \in F_0 \le Z(G)$ and $g_2 = g_1^{k(p^2-1)} z$. Every element of $\langle g_1, g_2 \rangle$ then has the form $g_1^m z^r$. If $v_1 = 0$, then $g_1, z \in F_0$ and $\langle g_1, g_2 \rangle \cap F_0$ is spanned by two vectors; if $v_1 \ne 0$, then $g_1^m z^r \in F_0$ forces $p \mid m$, so $g_1^m = (g_1^p)^{m/p}$ and again $\langle g_1, g_2 \rangle \cap F_0$ is spanned by at most two vectors. Either way, $H_0 \cong \F_p^3$ cannot be spanned by two vectors (a $3 \times 3$ matrix with a zero row has determinant $0$), contradiction. Thus (1) holds.
+
+By (1), an element $g_1^a g_2^b (g_1^p)^{c_1} (g_2^p)^{c_2} [g_1, g_2]^{c_3} \in \mathcal{N}(g_1, g_2)$ lies in $F_0$ only when $p \mid a$ and $p \mid b$, so $\langle g_1, g_2 \rangle \cap F_0$ is contained in the $\F_p$-span of $(p_H(v_1), p_E(v_1))$, $(p_H(v_2), p_E(v_2))$, and $(\omega_H(v_1, v_2), \omega_E(v_1, v_2))$. Expressing the three standard basis vectors of $H_0 \times \{0\}$ in this span yields a $3 \times 3$ coefficient matrix $C$ such that $C M \equiv I_3 \pmod p$ (where $M$ has rows $p_H(v_1), p_H(v_2), \omega_H(v_1, v_2)$) and $C \cdot (p_E(v_1)_\iota, p_E(v_2)_\iota, \omega_E(v_1, v_2)_\iota)^T \equiv 0 \pmod p$ for every $\iota \in E_{\mathrm{idx}}$. Taking determinants gives $\det(C)\det(M) \equiv 1 \pmod p$, proving (3) and $\det(C) \not\equiv 0 \pmod p$. Multiplying the $E$-equation on the left by the adjugate $\operatorname{adj}(C)$ gives $\det(C) \cdot (p_E(v_1)_\iota, p_E(v_2)_\iota, \omega_E(v_1, v_2)_\iota)^T \equiv 0 \pmod p$, hence (2).
+
+\emph{Sufficiency ($\Leftarrow$).} If (2) and (3) hold, then $M$ is invertible modulo $p$ via $\det(M)^{-1}\operatorname{adj}(M)$, so every $h \in H_0$ is an $\F_p$-linear combination $c_1 p_H(v_1) + c_2 p_H(v_2) + c_3 \omega_H(v_1, v_2)$. Since the corresponding $E$-components vanish by (2), $(0, h, 0) = (g_1^p)^{c_1} (g_2^p)^{c_2} [g_1, g_2]^{c_3} \in \langle g_1, g_2 \rangle$.
+\end{proof}
+
+\section{Resolution of Question 4.3: Precisely $t$ Connected Components for All Primes $p$}
+
+Fix any prime $p \ge 2$ and any positive integer $t \ge 1$. Set $V = \F_p^{2t} = \bigoplus_{i=0}^{t-1} W_i$, writing each $v \in V$ in $2$-coordinate blocks $v = ((a_0, b_0), \dots, (a_{t-1}, b_{t-1}))$ with $a_i = v_{2i}$ and $b_i = v_{2i+1}$. Set
+\[
+  E_{\mathrm{idx}} := \bigl\{ (i, j, q) \mid 0 \le i < j < t,\; q \in \{0, 1, 2, 3\} \bigr\}, \qquad |E_{\mathrm{idx}}| = 4\binom{t}{2}.
+\]
+Define $G_{p,t}$ via the cocycle specification:
+\begin{align*}
+  \lambda_H(c) &:= \Bigl(\sum_{i=0}^{t-1} c_{2i},\; \sum_{i=0}^{t-1} c_{2i+1},\; 0\Bigr), \\
+  \beta_H(v, v') &:= \Bigl(0,\; 0,\; \sum_{i=0}^{t-1} a_i b'_i\Bigr), \\
+  \beta_E(v, v')_{(i, j, \cdot)} &:= (a_i a'_j,\; a_i b'_j,\; b_i a'_j,\; b_i b'_j) \qquad (0 \le i < j < t).
+\end{align*}
+Then $|G_{p,t}| = p^{2t + 3 + 4\binom{t}{2}}$, $|F_0| = p^{3 + 4\binom{t}{2}}$, and $H = \{0\} \times \F_p^3 \times \{0\} \cong C_p^3$.
+
+\begin{lemma}[Exact Edge Characterization in $G_{p,t}$]\label{lem:q43-edge}
+Two elements $x = (v, h, e)$ and $y = (v', h', e')$ of $G_{p,t}$ are adjacent in $\Gamma_{G_{p,t}}(H)$ if and only if there exists a (necessarily unique) block index $i \in \{0, \dots, t - 1\}$ such that:
+\begin{enumerate}
+  \item $a_j = b_j = a'_j = b'_j = 0$ for all $j \ne i$; and
+  \item $D_i := a_i b'_i - b_i a'_i \not\equiv 0 \pmod p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+($\Rightarrow$) Suppose $x \sim y$ in $\Gamma_{G_{p,t}}(H)$. By Theorem~\ref{thm:criterion}, $\omega_E(v, v') = 0$ and $\det(p_H(v), p_H(v'), \omega_H(v, v')) \not\equiv 0 \pmod p$. Since $\omega_H(v, v') = \bigl(0, 0, \sum_{k=0}^{t-1} (a_k b'_k - b_k a'_k)\bigr)$, nonvanishing of the $3 \times 3$ determinant forces $\sum_{k=0}^{t-1} (a_k b'_k - b_k a'_k) \not\equiv 0 \pmod p$. Hence there exists $i \in \{0, \dots, t - 1\}$ with $D_i = a_i b'_i - b_i a'_i \not\equiv 0 \pmod p$. For any $j \ne i$, the four coordinates of $\omega_E(v, v') = 0$ at the pair $\{i, j\}$ yield
+\[
+  a_i a'_j \equiv a'_i a_j, \quad b_i a'_j \equiv b'_i a_j, \quad a_i b'_j \equiv a'_i b_j, \quad b_i b'_j \equiv b'_i b_j \pmod p.
+\]
+Eliminating via $2 \times 2$ Cramer's rule gives $D_i a'_j \equiv D_i a_j \equiv D_i b'_j \equiv D_i b_j \equiv 0 \pmod p$. Since $p$ is prime and $D_i \not\equiv 0 \pmod p$, we obtain $a_j = b_j = a'_j = b'_j = 0$.
+
+($\Leftarrow$) Conversely, assume (1) and (2). Condition (2) implies $v \ne v'$ (hence $x \ne y$) and linear independence of $v, v'$ in $V$. Every pair $(i_1, i_2)$ with $i_1 < i_2$ has at least one index distinct from $i$, so $p_E(v) = p_E(v') = \omega_E(v, v') = 0$. In $H_0$, we have $p_H(v) = (a_i, b_i, \binom{p}{2} a_i b_i)$, $p_H(v') = (a'_i, b'_i, \binom{p}{2} a'_i b'_i)$, and $\omega_H(v, v') = (0, 0, D_i)$ modulo $p$, so
+\[
+  \det\bigl(p_H(v), p_H(v'), \omega_H(v, v')\bigr) \equiv (a_i b'_i - b_i a'_i) \cdot D_i = D_i^2 \not\equiv 0 \pmod p.
+\]
+By Theorem~\ref{thm:criterion}, $H \le \langle x, y \rangle$, so $x \sim y$.
+\end{proof}
+
+\begin{theorem}[Affirmative Resolution of Question 4.3]\label{thm:q43}
+For every prime $p \ge 2$ and every integer $t \ge 1$, the generalized generating graph $\Delta_{G_{p,t}}(H)$ has precisely $t$ connected components, namely
+\[
+  C_i := (W_i \setminus \{0\}) \times F_0 \qquad (i = 0, 1, \dots, t - 1).
+\]
+Moreover, each component $C_i$ is isomorphic to the complete $(p + 1)$-partite graph $K_{(p-1)|F_0|}^{(p+1)}$ (of diameter $2$), so $\Delta_{G_{p,t}}(H) \cong t \cdot K_{(p-1)|F_0|}^{(p+1)}$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:q43-edge}, a vertex $x = (v, h, e)$ has a neighbor in $\Gamma_{G_{p,t}}(H)$ if and only if $v \in W_i \setminus \{0\}$ for some (unique) $i \in \{0, \dots, t - 1\}$; indeed, if $a_i \ne 0$ then $x$ is adjacent to the basis element $(e_{2i+1}, 0, 0)$, and if $b_i \ne 0$ then $x$ is adjacent to $(e_{2i}, 0, 0)$. Thus $V(\Delta_{G_{p,t}}(H)) = \bigsqcup_{i=0}^{t-1} C_i$, and each $C_i$ is nonempty. By Lemma~\ref{lem:q43-edge}, no edge joins $C_i$ to $C_j$ for $i \ne j$, so every walk stays within a single $C_i$. Within $C_i$, two vertices $(v, h, e)$ and $(v', h', e')$ are adjacent if and only if $v, v' \in W_i \setminus \{0\}$ lie on distinct $1$-dimensional subspaces of $W_i \cong \F_p^2$; hence $C_i \cong K_{(p-1)|F_0|}^{(p+1)}$, which is connected of diameter $2$ because $p + 1 \ge 3$.
+\end{proof}
+
+\section{Resolution of Question 5.1: Connected Graphs of Exact Diameter $t$}
+
+\begin{proposition}[Case $t = 1$]\label{prop:q51-one}
+For every prime $p \ge 2$, taking $G = H = C_p$ yields $\Delta_{C_p}(C_p) \cong K_p$, which is connected with exact diameter $1$.
+\end{proposition}
+
+\begin{proof}
+Every two distinct elements $x, y \in \Z/p\Z$ include at least one nonzero element, which generates $\Z/p\Z$ since $p$ is prime. Hence every distinct pair is adjacent, giving $K_p$ of diameter $1$.
+\end{proof}
+
+Now fix any integer $t \ge 2$, and set $p = 2$, $V = \F_2^{t+1}$, and
+\[
+  E_{\mathrm{idx}} := \bigl\{ (r, s) \in \{0, \dots, t\}^2 \mid r + 2 \le s \bigr\}, \qquad |E_{\mathrm{idx}}| = \binom{t}{2}.
+\]
+Define the class-$2$, exponent-$4$ $2$-group $D_{2,t}$ of order $2^{t + 4 + \binom{t}{2}}$ via the cocycle specification:
+\begin{align*}
+  \lambda_H &:= 0, \\
+  \beta_H(v, v') &:= \Bigl(\sum_{\substack{0 \le r \le t \\ r \text{ even}}} v_r v'_r,\;
+                           \sum_{\substack{0 \le r \le t \\ r \text{ odd}}} v_r v'_r,\;
+                           \sum_{i=0}^{t-1} v_i v'_{i+1}\Bigr), \\
+  \beta_E(v, v')_{(r, s)} &:= v_r v'_s \qquad (r + 2 \le s).
+\end{align*}
+Let $H = \{0\} \times \F_2^3 \times \{0\} \cong C_2^3$. For $v \in \F_2^{t+1}$, write $\supp(v) := \{ r \in \{0, \dots, t\} \mid v_r = 1 \}$.
+
+\begin{lemma}[Exact Edge Characterization in $D_{2,t}$]\label{lem:q51-edge}
+Two elements $x = (v, h, e)$ and $y = (v', h', e')$ of $D_{2,t}$ are adjacent in $\Gamma_{D_{2,t}}(H)$ if and only if $v \ne 0$, $v' \ne 0$, $v \ne v'$, and there exists $i \in \{0, \dots, t - 1\}$ such that $\supp(v) \cup \supp(v') \subseteq \{i, i + 1\}$.
+\end{lemma}
+
+\begin{proof}
+($\Rightarrow$) Suppose $x \sim y$. By Theorem~\ref{thm:criterion}, $v$ and $v'$ are linearly independent over $\F_2$ (hence $v \ne 0$, $v' \ne 0$, $v \ne v'$), and $p_E(v) = p_E(v') = \omega_E(v, v') = 0$. For $p = 2$, $p_E(v)_{(r,s)} = v_r v_s$ and $\omega_E(v, v')_{(r,s)} = v_r v'_s + v'_r v_s \pmod 2$. If there existed $r, s \in \supp(v) \cup \supp(v')$ with $r + 2 \le s$, then:
+\begin{itemize}
+  \item $r, s \in \supp(v)$ contradicts $p_E(v)_{(r,s)} = 0$;
+  \item $r, s \in \supp(v')$ contradicts $p_E(v')_{(r,s)} = 0$;
+  \item otherwise, exactly one of $v_r v'_s$ and $v'_r v_s$ equals $1$, contradicting $\omega_E(v, v')_{(r,s)} = 0$.
+\end{itemize}
+Let $m := \min(\supp(v) \cup \supp(v'))$. Then $\supp(v) \cup \supp(v') \subseteq \{m, m + 1\}$. Moreover $m < t$, since $m = t$ would force $\supp(v) = \supp(v') = \{t\}$ and hence $v = v'$. Taking $i = m$ completes the forward direction.
+
+($\Leftarrow$) Conversely, assume $v, v'$ are distinct nonzero vectors with $\supp(v) \cup \supp(v') \subseteq \{i, i + 1\}$. Then $v, v'$ are linearly independent in $\F_2^{t+1}$ (so $x \ne y$), and for every $(r, s)$ with $r + 2 \le s$, at least one of $r, s$ lies outside $\{i, i + 1\}$, giving $p_E(v) = p_E(v') = \omega_E(v, v') = 0$. Restricting to $\{i, i + 1\}$, one of $i, i + 1$ is even and the other is odd, so $(p_H(v), p_H(v'), \omega_H(v, v'))$ evaluates on the two distinct nonzero pairs $(v_i, v_{i+1}), (v'_i, v'_{i+1}) \in \{(1,0), (0,1), (1,1)\}$ with $\omega_H(v, v') = (0, 0, 1)$ and $3 \times 3$ determinant $\equiv 1 \pmod 2$. By Theorem~\ref{thm:criterion}, $x \sim y$.
+\end{proof}
+
+\begin{theorem}[Affirmative Resolution of Question 5.1]\label{thm:q51}
+For every integer $t \ge 2$, the generalized generating graph $\Delta_{D_{2,t}}(H)$ is connected with exact diameter $t$. Combined with Proposition~\ref{prop:q51-one}, Question~5.1 has an affirmative answer for every positive integer $t \ge 1$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:q51-edge}, $\Delta_{D_{2,t}}(H)$ is the $|F_0|$-blow-up of the base graph $B_t$ on the $2t + 1$ vertices $\{e_0, \dots, e_t\} \cup \{e_0 + e_1, \dots, e_{t-1} + e_t\}$, which is a chain of $t$ triangles $T_i = \{e_i, e_{i+1}, e_i + e_{i+1}\}$ ($0 \le i < t$) glued at the articulation vertices $e_1, \dots, e_{t-1}$.
+
+\emph{Upper bound ($\le t$).} Let $x = (v, h, e)$ and $y = (v', h', e')$ be non-isolated vertices. If $v = v'$, pick any neighbor $x'$ of $x$; then $x \sim x' \sim y$ is a walk of length $2 \le t$. If $v \ne v'$, choose $i, j \in \{0, \dots, t - 1\}$ with $\supp(v) \subseteq \{i, i + 1\}$ and $\supp(v') \subseteq \{j, j + 1\}$, assuming without loss of generality $i \le j$. We prove by induction on $d := j - i$ that $\operatorname{dist}(x, y) \le d + 1$:
+\begin{itemize}
+  \item For $d = 0$ ($i = j$), $x \sim y$ directly by Lemma~\ref{lem:q51-edge}, giving length $1$.
+  \item For $d \ge 1$ ($i < j$), set $z := (e_{i+1}, 0, 0)$. If $v = e_{i+1}$, then $\supp(v) \subseteq \{i + 1, i + 2\}$ and the induction hypothesis on $(i + 1, j)$ yields length $\le d < d + 1$. Otherwise $x \sim z$. If $v' = e_{i+1}$, then $\supp(v') \subseteq \{i, i + 1\}$ and $x \sim y$ directly (length $1$); else the induction hypothesis on $(z, y)$ gives a walk of length $\le d$, so prepending $x \sim z$ yields length $\le d + 1$.
+\end{itemize}
+Since $d = j - i \le t - 1$, every pair of non-isolated vertices is joined by a walk of length at most $t$.
+
+\emph{Lower bound ($\ge t$) and attainment.} Define the potential $\phi(v) := \max \supp(v)$ (with $\phi(0) := 0$). Along any edge $x \sim y$ in $\Delta_{D_{2,t}}(H)$, Lemma~\ref{lem:q51-edge} gives $i$ with $\supp(v) \cup \supp(v') \subseteq \{i, i + 1\}$ and $v \ne 0$, whence $\phi(v) \ge i$ and $\phi(v') \le i + 1$, so $\phi(v') \le \phi(v) + 1$. By induction on walk length, any walk of length $k$ from $(e_0, 0, 0)$ to $(e_t, 0, 0)$ satisfies
+\[
+  t = \phi(e_t) \le \phi(e_0) + k = k.
+\]
+Conversely, $(e_0, 0, 0) \sim (e_1, 0, 0) \sim \dots \sim (e_t, 0, 0)$ is a valid walk of length $t$. Hence $\diam(\Delta_{D_{2,t}}(H)) = t$.
+\end{proof}
+
+\section{Formal Verification in Lean 4.36.0 and Computational Audit}
+
+Both Theorem~\ref{thm:q43} and Theorem~\ref{thm:q51}, together with the full group axioms, exact $p$-th power and commutator formulas, and genuine inductive subgroup-generation criterion (Theorem~\ref{thm:criterion}), have been formally verified end-to-end in pure Lean~4.36.0 with zero external library dependencies (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms).
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the pure Lean~4.36.0 formalization (\texttt{lake clean \&\& lake build}: 14/14 jobs, 0 warnings).}
+\label{tab:lean-summary}
+\small
+\begin{tabular}{@{}lrrp{7.4cm}@{}}
+\toprule
+Module & Lines & Theorems & Primary Formalized Results \\
+\midrule
+\texttt{Basic.lean} & 892 & 43 & \texttt{IsPrime}, \texttt{CocycleSpec} group axioms, \texttt{pow\_p}, \texttt{comm\_formula}, graphs \\
+\texttt{SubgroupCriterion.lean} & 1,091 & 23 & $3\times 3$ \texttt{det3}/\texttt{adj3}, normal-form closure, \texttt{containsH\_iff} (Thm.~\ref{thm:criterion}) \\
+\texttt{Question43.lean} & 847 & 14 & $G_{p,t}$ construction, \texttt{q43\_gammaAdj\_iff}, \texttt{question\_4\_3\_resolved} (Thm.~\ref{thm:q43}) \\
+\texttt{Question51.lean} & 804 & 9 & $C_p$ ($t=1$) and $D_{2,t}$ ($t \ge 2$), \texttt{q51\_gammaAdj\_iff}, \texttt{question\_5\_1\_ge\_two} (Thm.~\ref{thm:q51}) \\
+\texttt{Main.lean} (+ root) & 61 & 2 & Umbrella theorems \texttt{lucchini\_question\_4\_3}, \texttt{lucchini\_question\_5\_1} \\
+\midrule
+\textbf{Total} & \textbf{3,695} & \textbf{91} & \textbf{Axioms:} \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition, an independent zero-dependency Python~3 script (\texttt{verify\_lucchini\_gen\_graph.py}) directly verifies group axioms, exact BFS subgroup closure $\langle x, y \rangle$, component counts, and BFS diameters on concrete instances:
+\begin{itemize}
+  \item For Question~4.3: full-group brute-force subgroup closure on $G_{2,1}$ ($|G|=32$, $|\Delta|=24$, $1$ component), random brute-force spot checks on $G_{2,2}$ ($|G|=2048$) and $G_{3,1}$ ($|G|=243$), and exhaustive $V$-quotient verification for $(p, t) \in \{(2,1), (2,2), (2,3), (3,1), (3,2), (5,1), (5,2)\}$.
+  \item For Question~5.1: full-group verification of $C_2, C_3, C_5$ ($t=1$), plus brute-force subgroup closure and exhaustive $V$-quotient BFS diameter verification on $D_{2,t}$ for $t \in \{2, 3, 4, 5, 6\}$ (confirming $|V(B_t)| = 2t + 1$, connectedness, and exact diameter $t$).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Lucchini2026}
+A.~Lucchini, \emph{A generalization of the generating graph}, Ars Combinatoria \textbf{169} (2026), 45--65.
+DOI:\,\href{https://doi.org/10.61091/ars169-03}{\texttt{10.61091/ars169-03}}.
+\end{thebibliography}
+
+\end{document}

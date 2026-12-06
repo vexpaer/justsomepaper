@@ -1,4 +1,7 @@
 Exact Algebraic, Choi–Jamiołkowski, Cloning-Threshold, and Repetition-Code Structures for the Qubit Depolarizing Channel (Open Quantum Problem C11)
+
+Author: Ximing Wang
+
 Catalogue Entry: C11 · Quantum capacity of the qubit depolarizing channel (Sharp · Improved, Quantum Channels & Shannon Theory)
 Classification & Scope Notice: Improved (Algebraic & Quantum-Information Formalization Progress — Not a Complete Resolution of C11). Determining the exact unassisted memoryless quantum capacity $Q(\mathcal{D}q)$ or the exact positivity threshold $q* = \sup{q \in [0, 3/4] : Q(\mathcal{D}_q) > 0}$ remains open. This manuscript establishes and machine-verifies in standalone Init-only Lean 4.36.0 (C11_Qubit_Depolarizing_Capacity.lean, 749 lines, 37 theorems, 0 sorry, 0 warnings, 0 custom axioms, 0 native_decide) the exact $2 \times 2$ matrix Pauli–Kraus equivalence, semigroup contraction, Choi/partial-transpose entanglement-breaking and Bužek–Hillery cloning antidegradability thresholds, and universal $n$-qubit repetition-code syndrome parity algebra, paired with an independent Python 3 verification suite (verify_C11_depolarizing.py).
 

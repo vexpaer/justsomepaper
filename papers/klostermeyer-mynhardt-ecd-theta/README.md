@@ -1,5 +1,9 @@
 # Klostermeyer–Mynhardt eternal connected domination vs. clique cover
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Status:** valid infinite counterexample family; provisional first explicit disproof and provisional first Lean formalization, as of 2026-12-03. Gemini reports a clean Lean 4.36.0 build; [GitHub CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/47061472468) (Lean build, axiom audit, Python and release step).
 
 ## Result

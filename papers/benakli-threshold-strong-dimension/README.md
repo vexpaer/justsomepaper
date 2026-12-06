@@ -1,5 +1,9 @@
 # Bandwidth upper bound for threshold strong dimension and disproof of Benakli et al. Conjecture 3.7
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Priority (2026-12-03): provisional first mathematical disproof; provisional first Lean formalization.** AI-assisted research by Vexpaer & many AI.
 
 Original problem: N. Benakli, N. H. Bong, S. Dueck (Gosselin), L. Eroh, B. Novick and O. R. Oellermann, *The threshold strong dimension of a graph*, Discrete Mathematics 344(7), 112402 (2021), Conjecture 3.7, [DOI](https://doi.org/10.1016/j.disc.2021.112402), [arXiv:2008.04282v1](https://arxiv.org/abs/2008.04282). The original authors state that τ(G_n)=2 and report τ_s(G_2)=4. Their conjecture concerns this specific chain family, not arbitrary graphs.

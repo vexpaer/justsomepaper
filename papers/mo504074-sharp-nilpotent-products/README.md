@@ -1,5 +1,7 @@
 # MO 504074 — Sharp Bounds for Non-Vanishing Products of Nilpotents
 
+**Author:** Ximing Wang.
+
 **Result:** for every \(k\geq1\) and \(d\geq2\), the exact maximum is
 \[
 M(k,d)=d(k+1)-1.

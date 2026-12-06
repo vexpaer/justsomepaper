@@ -1,5 +1,7 @@
 # Symmetric four-vortex kite stability
 
+**Author:** Ximing Wang.
+
 **Vexpaer & many AI**
 
 The revised manuscript gives a computer-assisted mathematical classification of the symmetric kite relative equilibria with circulations `(1, 1, 1, m)`, including the zero-total-circulation translating case. The nonlinear conclusions use classical Hamiltonian stability and twist theorems.

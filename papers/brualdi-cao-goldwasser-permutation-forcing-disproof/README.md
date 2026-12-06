@@ -1,5 +1,7 @@
 # Disproof and Pure Lean 4 Formalization of Brualdi–Cao–Goldwasser Conjecture 3.1
 
+**Author:** Ximing Wang.
+
 ## Problem & Source
 - **Conjecture 3.1:** *"If $4 < k \le n$ and $A$ is an $n \times n$ $12\cdots k$-permutation forcing $(0,1)$-matrix with fewer than $g(n,k)$ $0$'s, then $A$ is partly decomposable."*
   where $g(n, k) := n(k - 2) - \lfloor (k^2 - 8)/4 \rfloor$ and $f(n, k) := n(k - 2) - k(k - 3)/2$.

@@ -1,6 +1,8 @@
 # Production Matrix Characterization of Sprugnoli Arrays: Resolution of Barry's Conjecture
 
-**Author:** Ximing Wang (`vexpaer@gmail.com`)
+**Author:** Ximing Wang.
+
+**Author:** Ximing Wang (`Ximing Wang@gmail.com`)
 **Date:** November 29, 2026
 
 This directory contains the manuscript and Lean 4 formalization addressing Conjecture 38 of Paul Barry, *A New Group in the Riordan Family of Matrix Groups: the Sprugnoli Group*, *The Electronic Journal of Combinatorics* **33**(4) (2026), #P4.29 ([article](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i4p29), [PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i4p29/pdf/), [DOI](https://doi.org/10.37236/15613), [arXiv:2605.16633](https://arxiv.org/abs/2605.16633)). The source paper was submitted 2026-05-17, accepted 2026-10-17, and published 2026-11-06.

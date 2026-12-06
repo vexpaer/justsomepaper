@@ -1,5 +1,7 @@
 # Universal Dual Bounds and Exact Closed-Form Formulas for the Capacity-c Bridge and Torch Problem
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** November 2026
 

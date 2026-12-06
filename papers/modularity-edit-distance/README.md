@@ -1,5 +1,7 @@
 # Complete Graphs Maximize Modularity Edit Distance
 
+**Author:** Ximing Wang.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24655260.svg)](https://doi.org/10.5281/zenodo.24655260)
 
 **Author:** Ximing Wang. **Priority:** Provisional (mathematical proof and Lean formalization). The literature and public-code search of 2026-11-29 identified no earlier equivalent proof or formalization; global priority is not certified.

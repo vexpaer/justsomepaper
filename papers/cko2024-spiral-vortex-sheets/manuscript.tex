@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Resolution of Conjecture (1.11) of Cie\'slak, Kokocki, and O\.za\'nski on Linear Instability of Symmetric Logarithmic Spiral Vortex Sheets},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\cothop}{\operatorname{coth}}
+
+\title{\textbf{Resolution of Conjecture (1.11) of Cie\'slak, Kokocki, and O\.za\'nski on Linear Instability of Symmetric Logarithmic Spiral Vortex Sheets}}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In their 2024 work on the linearized Birkhoff--Rott dynamics around $M \ge 3$ concentric symmetric logarithmic spiral vortex sheets (Alexander spirals), Cie\'slak, Kokocki, and O\.za\'nski (\emph{J. Math. Fluid Mech.} \textbf{26}(2):21, 2024; \texttt{arXiv:2305.08764v1}) proved that non-collinearity of three complex spectral coefficients $c_0, c^+, c^-$---equivalently, non-vanishing of the real-valued invariant $F_M(a, \alpha) := \Im\bigl(\overline{(b_0(a) - b^-(a, \alpha))}(b_0(a) - b^+(a, \alpha))\bigr)$---yields an unstable eigenvalue $\Re(\lambda) > 0$ of the linearized $2\times 2$ ODE system~(1.17) and polynomial $L^\infty$ Kelvin--Helmholtz growth. They verified this non-collinearity condition only for sufficiently large spiral parameters $a > 0$ and logarithmic frequencies $\alpha$ near $1/(2a)$, and conjectured (Conjecture~(1.11)) that it holds for almost all $a > 0$ and $\alpha \in (0, 1/(2a)) \cup (1/(2a), \infty)$.
+
+We completely resolve Conjecture~(1.11) in a strictly stronger, effective, and sharp form:
+\begin{enumerate}
+  \item \textbf{Effective High-Frequency Instability (Theorem~\ref{thm:effective}):} For \emph{every} $M \ge 3$, \emph{every} $a > 0$, and \emph{every} $\alpha \ge \alpha_0(a, M)$, we prove $F_M(a, \alpha) < -\frac{1}{2}\alpha < 0$, removing the ``sufficiently large $a$'' restriction.
+  \item \textbf{Finiteness and 1D Measure Zero (Theorem~\ref{thm:conjecture}):} For \emph{every} $M \ge 3$ and \emph{every} $a > 0$, the exceptional set $\{\alpha \ge 0 : F_M(a, \alpha) = 0\}$ is \emph{finite} (and hence has 1D Lebesgue outer measure zero), strictly strengthening the conjectured 2D almost-all statement.
+  \item \textbf{Sharpness of ``Almost All'' (Theorem~\ref{thm:sharpness}):} For \emph{every} $M \ge 3$, there exist $a > 0$ and $\alpha_* \in (1/(2a), \alpha_0(a, M))$ such that $F_M(a, \alpha_*) = 0$, proving that genuine collinear zeros occur in the admissible frequency domain for every sheet multiplicity $M \ge 3$.
+\end{enumerate}
+Every theorem, together with the underlying real/complex analysis (Cauchy reals, power series, complex exponential/trigonometric functions, real-analytic identity theorem, Heine--Borel compactness, and intermediate value theorem), is formally verified end-to-end in pure Lean~4.36.0 with zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms (6,287 lines, 283 theorems/lemmas).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Consider $M \ge 3$ symmetric logarithmic spiral vortex sheets with spiral parameter $a > 0$, self-similarity exponent $\mu \in \R$, and nonzero circulation parameter $g \ne 0$, as analyzed by Cie\'slak, Kokocki, and O\.za\'nski~\cite{CKO2024}. For each logarithmic Fourier frequency $\alpha \in (0, \infty) \setminus \{1/(2a)\}$, define the complex arguments
+\begin{equation}\label{eq:AB}
+  A(a) := -\frac{2ai}{a + i}, \qquad
+  B_\pm(a, \alpha) := -a(1 \pm 2i\alpha)\frac{1 + ai}{1 + a^2},
+\end{equation}
+the reduced spectral functions
+\begin{equation}\label{eq:bdef}
+  b_0(a) := \left(1 - \frac{i}{a}\right)\cothop\!\left(\frac{\pi A(a)}{M}\right), \qquad
+  b^\pm(a, \alpha) := (1 \pm 2i\alpha)\cothop\!\left(\frac{\pi B_\pm(a, \alpha)}{M}\right),
+\end{equation}
+and the raw Birkhoff--Rott coefficients $c_0 = \kappa b_0$, $c^\pm = \kappa b^\pm$, where $\kappa(g, a) := g a^2 / (a + i)^2 \ne 0$ (Eq.~(1.9) of~\cite{CKO2024}). Define the complex collinearity product and its imaginary part:
+\begin{equation}\label{eq:WF}
+  W_M(a, \alpha) := \overline{(b_0(a) - b^-(a, \alpha))}\,(b_0(a) - b^+(a, \alpha)), \qquad
+  F_M(a, \alpha) := \Im\bigl(W_M(a, \alpha)\bigr).
+\end{equation}
+Geometrically, $c_0, c^+, c^- \in \C$ are non-collinear if and only if $\Im\bigl(\overline{(c_0 - c^-)}(c_0 - c^+)\bigr) \ne 0$, which by $|\kappa(g, a)|^2 > 0$ is equivalent to $F_M(a, \alpha) \ne 0$.
+
+In~\cite{CKO2024}, the linearized Birkhoff--Rott system reduces at frequency $\alpha$ to the $2\times 2$ ODE system~(1.17) whose characteristic polynomial is
+\begin{equation}\label{eq:charpoly}
+  \lambda^2 - i\gamma \lambda - D = 0, \qquad
+  \gamma := \frac{1 - 2\mu}{a} \in \R, \qquad
+  D := \overline{(c_0 - c^-)}(c_0 - c^+).
+\end{equation}
+Cie\'slak, Kokocki, and O\.za\'nski established non-collinearity only in the asymptotic regime of sufficiently large $a > 0$ and $\alpha$ close to $1/(2a)$, leaving open Conjecture~(1.11): that $F_M(a, \alpha) \ne 0$ holds for almost all $a > 0$ and $\alpha \in (0, 1/(2a)) \cup (1/(2a), \infty)$.
+
+Our four main theorems completely settle Conjecture~(1.11).
+
+\begin{theorem}[Birkhoff--Rott Spectral Instability]\label{thm:br}
+Let $M \in \N$, $g \ne 0$, $a > 0$, $\mu \in \R$, and $\alpha \in \R$. Whenever $F_M(a, \alpha) \ne 0$, the linearized Birkhoff--Rott $2\times 2$ matrix
+\[
+  L := \begin{pmatrix} 0 & 1 \\ D & i\gamma \end{pmatrix}
+\]
+admits exact eigenvalues $\lambda_1, \lambda_2 \in \C$ satisfying $\Re(\lambda_1) > 0$, $\Re(\lambda_2) = -\Re(\lambda_1) < 0$, and $L(1, \lambda_1)^\top = \lambda_1 (1, \lambda_1)^\top$.
+\end{theorem}
+
+\begin{theorem}[Effective Large-$\alpha$ Instability for All $a > 0$]\label{thm:effective}
+For every $M \ge 3$ and every $a > 0$, define the explicit threshold
+\begin{equation}\label{eq:alpha0}
+  \alpha_0(a, M) := 1 + \frac{1}{a} + \left(1 + \frac{1}{a}\right)\left(1 + \frac{M(1 + a^2)}{6a}\right) + \frac{2 M^2 (1 + a^2)^2}{a^4}.
+\end{equation}
+Then for every $\alpha \ge \alpha_0(a, M)$,
+\begin{equation}\label{eq:effective_bound}
+  F_M(a, \alpha) < -\frac{1}{2}\alpha < 0.
+\end{equation}
+In particular, every symmetric $M$-branch logarithmic spiral vortex sheet ($M \ge 3$, $a > 0$ arbitrary) is linearly unstable at all sufficiently high frequencies $\alpha \ge \alpha_0(a, M)$.
+\end{theorem}
+
+\begin{theorem}[Resolution of Conjecture~(1.11): Finiteness and 1D Measure Zero]\label{thm:conjecture}
+For every $M \ge 3$ and every $a > 0$:
+\begin{enumerate}
+  \item The zero set $Z_M(a) := \{\alpha \ge 0 : F_M(a, \alpha) = 0\}$ is \emph{finite}.
+  \item Consequently, $Z_M(a)$ has 1D Lebesgue outer measure zero: for every $\varepsilon > 0$, there exists a finite list of open intervals $\{(p_j, q_j)\}_{j=1}^m$ covering $Z_M(a)$ with $\sum_{j=1}^m (q_j - p_j) < \varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharpness of ``Almost All'']\label{thm:sharpness}
+For every $M \ge 3$, there exist a spiral parameter $a > 0$ and an admissible frequency $\alpha_* \in \bigl(\frac{1}{2a}, \alpha_0(a, M)\bigr)$ such that $F_M(a, \alpha_*) = 0$. Specifically, setting $K := \frac{M}{2\pi}$, $k := \cot(\frac{\pi}{M})$, $B := 1 + K + |k| + \frac{2}{K}$, and $a := \frac{K^2}{1000 B^4}$, we have $F_M(a, \frac{1}{2a}) > 0 > F_M(a, \alpha_0(a, M))$, yielding a collinear zero $\alpha_*$ by continuity.
+\end{theorem}
+
+\section{Proofs of the Main Theorems}
+
+\subsection{Proof of Theorem~\ref{thm:br}}
+Since $g \ne 0$ and $a > 0$, we have $\kappa(g, a) = ga^2/(a+i)^2 \ne 0$, hence $|\kappa(g, a)|^2 > 0$. By sesquilinearity,
+\[
+  \Im(D) = \Im\bigl(\overline{\kappa(b_0 - b^-)}\,\kappa(b_0 - b^+)\bigr) = |\kappa(g, a)|^2 F_M(a, \alpha) \ne 0.
+\]
+The discriminant of~\eqref{eq:charpoly} is $\Delta := -\gamma^2 + 4D$, whose imaginary part is $\Im(\Delta) = 4\Im(D) \ne 0$. Any square root $w = u + iv$ of $\Delta$ satisfies $2uv = \Im(\Delta) \ne 0$, so $u \ne 0$. Choosing the sign with $u > 0$ and setting $\lambda_{1,2} = \frac{1}{2}(i\gamma \pm w)$, we obtain $\Re(\lambda_1) = u/2 > 0$, $\Re(\lambda_2) = -u/2 = -\Re(\lambda_1) < 0$, and both roots satisfy $\lambda^2 - i\gamma\lambda - D = 0$, which is equivalent to $L(1, \lambda_1)^\top = \lambda_1(1, \lambda_1)^\top$. \hfill$\square$
+
+\subsection{Proof of Theorem~\ref{thm:effective}}
+Direct component expansion of~\eqref{eq:AB} gives
+\begin{align}
+  A(a) &= \frac{-2a}{1+a^2} - i\frac{2a^2}{1+a^2}, \\
+  B_+(a, \alpha) &= \frac{a(2a\alpha - 1)}{1+a^2} - i\frac{a(a + 2\alpha)}{1+a^2}, \qquad
+  B_-(a, \alpha) = \frac{-a(1 + 2a\alpha)}{1+a^2} - i\frac{a(a - 2\alpha)}{1+a^2}. \label{eq:Bcomp}
+\end{align}
+We use the elementary hyperbolic cotangent tail bounds valid for all $z \in \C$:
+\begin{lemma}[Effective $\coth$ Tail Bounds]\label{lem:coth_tail}
+If $\Re(z) > 0$, then
+\[
+  |\cothop(z) - 1| \le \frac{1}{\Re(z)^2} \quad \text{and} \quad |\cothop(z) - 1| \le \frac{1}{\Re(z)}.
+\]
+If $\Re(z) < 0$, then $|\cothop(z) + 1| \le \frac{1}{\Re(z)^2}$ and $|\cothop(z) + 1| \le \frac{1}{-\Re(z)}$.
+\end{lemma}
+\begin{proof}
+For $x = \Re(z) > 0$, $|e^{2z}| = e^{2x} \ge 1 + 2x + 2x^2$, so $|e^{2z} - 1| \ge e^{2x} - 1 \ge \max(2x, 2x^2)$. Since $\cothop(z) - 1 = 2/(e^{2z} - 1)$, both inequalities follow immediately. The case $\Re(z) < 0$ follows by $\cothop(-z) = -\cothop(z)$.
+\end{proof}
+
+Now fix $M \ge 3$, $a > 0$, and $\alpha \ge \alpha_0(a, M)$. Let $B_0 := (1 + 1/a)\bigl(1 + \frac{M(1+a^2)}{6a}\bigr)$ and $T_2 := \frac{2M^2(1+a^2)^2}{a^4}$, so that $\alpha \ge 1 + 1/a + B_0 + T_2$. In particular $\alpha > 1$, $a\alpha > 1$, $\alpha > 1 + B_0$, and $\alpha > T_2$.
+
+\textbf{Step 1 (Bound on $|b_0(a)|$).} Set $z_0 := \frac{\pi}{M} A(a)$. Since $\pi > 3$, we have $-\Re(z_0) = \frac{2\pi a}{M(1+a^2)} > \frac{6a}{M(1+a^2)} > 0$. By Lemma~\ref{lem:coth_tail}, $|\cothop(z_0) + 1| \le \frac{1}{-\Re(z_0)} < \frac{M(1+a^2)}{6a}$, whence $|\cothop(z_0)| \le 1 + \frac{M(1+a^2)}{6a}$ and $|b_0(a)| = |1 - i/a|\cdot|\cothop(z_0)| \le B_0$.
+
+\textbf{Step 2 (Asymptotic decay of $b^\pm$).} Set $z_\pm := \frac{\pi}{M} B_\pm(a, \alpha)$ and $L := \frac{3a^2\alpha}{M(1+a^2)} > 0$. Since $a\alpha > 1$ and $\pi > 3$, we have $2a\alpha - 1 > a\alpha$ and $1 + 2a\alpha > a\alpha$, hence $\Re(z_+) > L$ and $-\Re(z_-) > L$. Define the error terms
+\[
+  e_+ := (1 + 2i\alpha)(\cothop(z_+) - 1), \qquad e_- := (1 - 2i\alpha)(\cothop(z_-) + 1).
+\]
+Using $|1 \pm 2i\alpha| \le 1 + 2\alpha < 3\alpha$ and Lemma~\ref{lem:coth_tail}, we obtain
+\[
+  |e_\pm| \le \frac{3\alpha}{L^2} = \frac{M^2(1+a^2)^2}{3 a^4 \alpha} = \frac{T_2}{6\alpha} < \frac{1}{6}.
+\]
+
+\textbf{Step 3 (Dominant term and error control).} Write $u := b_0(a) - 2i\alpha$. Then $b_0 - b^- = (u + 1) - e_-$ and $b_0 - b^+ = (u - 1) - e_+$, so
+\[
+  W_M(a, \alpha) = \overline{(u + 1)}(u - 1) + \mathcal{E}, \qquad
+  \mathcal{E} := -\overline{e_-}(u - 1) - \overline{(u + 1)}e_+ + \overline{e_-}e_+.
+\]
+A direct calculation gives $\Im\bigl(\overline{(u+1)}(u-1)\bigr) = 2\Im(u) = 2\Im(b_0(a)) - 4\alpha$. Since $\Im(b_0(a)) \le |b_0(a)| \le B_0 < \alpha - 1$, we have $2\Im(b_0(a)) - 4\alpha < -2\alpha - 2$. Meanwhile $|u| \le B_0 + 2\alpha < 3\alpha - 1$, so $|u \pm 1| < 3\alpha$, and thus
+\[
+  |\mathcal{E}| \le \frac{1}{6}(3\alpha) + (3\alpha)\frac{1}{6} + \frac{1}{36} = \alpha + \frac{1}{36}.
+\]
+Consequently,
+\[
+  F_M(a, \alpha) = 2\Im(b_0(a)) - 4\alpha + \Im(\mathcal{E}) < (-2\alpha - 2) + \left(\alpha + \frac{1}{36}\right) = -\alpha - \frac{71}{36} < -\frac{1}{2}\alpha < 0. \qquad \square
+\]
+
+\subsection{Proof of Theorem~\ref{thm:conjecture}}
+Fix $M \ge 3$ and $a > 0$. By Theorem~\ref{thm:effective}, $F_M(a, \alpha) < 0$ for all $\alpha \ge \alpha_0(a, M)$, so every zero of $F_M(a, \cdot)$ in $[0, \infty)$ lies in the compact interval $[0, \alpha_0(a, M)]$.
+
+We claim that $\alpha \mapsto W_M(a, \alpha)$ is real-analytic at every $\alpha \ge 0$ (including $\alpha = 1/(2a)$!). Indeed, $z_\pm(\alpha) = \frac{\pi}{M} B_\pm(a, \alpha)$ are affine functions of $\alpha \in \R$, and $\cothop(z) = (e^{2z} + 1)/(e^{2z} - 1)$ is real-analytic wherever $e^{2z} \ne 1$:
+\begin{itemize}
+  \item For $z_-(\alpha)$: $\Re(z_-(\alpha)) = -\frac{\pi a(1 + 2a\alpha)}{M(1+a^2)} < 0$ for all $\alpha \ge 0$, so $|e^{2z_-(\alpha)}| < 1$ and $e^{2z_-(\alpha)} \ne 1$.
+  \item For $z_+(\alpha)$: when $\alpha \ne \frac{1}{2a}$, $\Re(z_+(\alpha)) = \frac{\pi a(2a\alpha - 1)}{M(1+a^2)} \ne 0$, so $|e^{2z_+(\alpha)}| \ne 1$. At $\alpha = \frac{1}{2a}$, we have $B_+(a, \frac{1}{2a}) = -i$, so $2z_+(\frac{1}{2a}) = -i\frac{2\pi}{M}$. Because $M \ge 3$, $0 < \frac{\pi}{M} \le \frac{\pi}{3} < \pi$, hence $\sin(\frac{\pi}{M}) > 0$ and $e^{-2\pi i/M} \ne 1$.
+\end{itemize}
+Thus $b^\pm(a, \cdot)$ and hence $W_M(a, \cdot)$ are real-analytic on $[0, \alpha_0(a, M)]$. Since $F_M(a, \alpha_0(a, M)) < 0$, the real-analytic function $F_M(a, \cdot) = \Im(W_M(a, \cdot))$ is not identically zero on $[0, \alpha_0(a, M)]$. By the real-analytic identity theorem on compact intervals (proved via Heine--Borel open-cover extraction in Lean), the zero set of $F_M(a, \cdot)$ on $[0, \alpha_0(a, M)]$---and therefore on all of $[0, \infty)$---is finite. Every finite subset of $\R$ is covered by finitely many open intervals of arbitrarily small total length $\varepsilon > 0$. \hfill$\square$
+
+\subsection{Proof of Theorem~\ref{thm:sharpness}}
+Fix $M \ge 3$ and set $K := \frac{M}{2\pi} > \frac{3}{8}$, $k := \cot(\frac{\pi}{M})$, $B := 1 + K + |k| + \frac{2}{K} \ge 1$, $B_4 := B^4$, and $a := \frac{K^2}{1000 B_4} \in (0, \frac{1}{1000}]$. At the critical frequency $\alpha_c := \frac{1}{2a}$,~\eqref{eq:Bcomp} yields the exact identities
+\[
+  B_+\!\left(a, \frac{1}{2a}\right) = -i, \qquad B_-\!\left(a, \frac{1}{2a}\right) = i + A(a).
+\]
+Setting $z_0 := \frac{\pi}{M} A(a)$ and $C_0 := \cothop(z_0)$, we have $b^+(a, \alpha_c) = (1 + i/a)(ik)$, and by the addition formula $\cothop(x+y) = \frac{\cothop(x)\cothop(y)+1}{\cothop(x)+\cothop(y)}$ with $\cothop(i\pi/M) = -ik$,
+\[
+  b^-(a, \alpha_c) = \left(1 - \frac{i}{a}\right)\frac{-ik C_0 + 1}{C_0 - ik}.
+\]
+Clearing the positive real denominator $|C_0 - ik|^2 > 0$ gives the exact algebraic identity
+\begin{equation}\label{eq:Wscaled}
+  |C_0 - ik|^2 W_M\!\left(a, \frac{1}{2a}\right)
+  = \overline{(C_0^2 - 1)}\,(C_0 - ik)\left(\left(1 + \frac{1}{a^2}\right)C_0 + \frac{2k}{a} + ik\left(\frac{1}{a^2} - 1\right)\right).
+\end{equation}
+Now $1/z_0 = -\frac{K}{a} + iK$ and $|z_0| = \frac{a}{K\sqrt{1+a^2}} \le \frac{2a}{K} \le \frac{1}{2}$. By the third-order Taylor remainder bound for $e^{\pm z}$, we have $|\cothop(z) - 1/z| \le 2|z|$ for $0 < |z| \le \frac{1}{2}$. Writing $C_0 = -\frac{K}{a} + iK + a(u_x + i u_y)$, we obtain $|u_x|, |u_y| \le \frac{4}{K} \le 2B$. Expanding $a^3 \Im(\text{RHS of \eqref{eq:Wscaled}})$ as an exact polynomial in $(K, k, u_x, u_y, a)$ yields
+\begin{equation}\label{eq:poly_id}
+  a^3 |C_0 - ik|^2 F_M\!\left(a, \frac{1}{2a}\right)
+  = 2K^2 + a\bigl(c_0 + a(c_1 + a(c_2 + a(c_3 + a(c_4 + a c_5))))\bigr),
+\end{equation}
+where
+\begin{align*}
+  c_0 &= 2 K u_y (k^2 - Kk + 1), \\
+  c_1 &= 2\bigl((K - k)^2 + K u_x(k^2 - Kk - 1)\bigr), \\
+  c_2 &= 2 u_y\bigl(K(k^2 - Kk + 1) + u_x(2Kk - k^2 - 1) - k\bigr), \\
+  c_3 &= 2\bigl(K u_x(k^2 - Kk - 1) + k u_x + (u_x^2 - u_y^2)(2Kk - k^2)\bigr), \\
+  c_4 &= 2 u_y\bigl(u_x(k^2 - 2Kk - 1) - k(u_x^2 + u_y^2)\bigr), \\
+  c_5 &= -2 k u_x (u_x^2 + u_y^2).
+\end{align*}
+Using $K \le B$, $|k| \le B$, $|u_x|, |u_y| \le 2B$, and $B \ge 1$, the triangle inequality gives
+\[
+  |c_0| \le 12 B_4, \quad |c_1| \le 20 B_4, \quad |c_2| \le 48 B_4, \quad
+  |c_3| \le 64 B_4, \quad |c_4| \le 64 B_4, \quad |c_5| \le 32 B_4.
+\]
+Since $0 < a \le 1$, the remainder $\mathrm{Rem} := c_0 + a(c_1 + \cdots + a c_5)$ satisfies $|\mathrm{Rem}| \le 240 B_4$, hence
+\[
+  |a\cdot\mathrm{Rem}| \le a \cdot 240 B_4 = \frac{240}{1000} K^2 < K^2.
+\]
+Therefore $a^3 |C_0 - ik|^2 F_M(a, \frac{1}{2a}) > K^2 > 0$, so $F_M(a, \frac{1}{2a}) > 0$. On the other hand, $\frac{1}{2a} < \alpha_0(a, M)$ and $F_M(a, \alpha_0(a, M)) < 0$ by Theorem~\ref{thm:effective}. Since $\alpha \mapsto F_M(a, \alpha)$ is continuous on $[\frac{1}{2a}, \alpha_0(a, M)]$, the intermediate value theorem yields $\alpha_* \in (\frac{1}{2a}, \alpha_0(a, M))$ with $F_M(a, \alpha_*) = 0$. \hfill$\square$
+
+\begin{remark}
+Equation~\eqref{eq:poly_id} in fact shows that $F_M(a, \frac{1}{2a}) = \frac{2}{a} + O_M(1)$ as $a \to 0^+$ for every $M \ge 3$, independent of $M$ in its leading term!
+\end{remark}
+
+\section{Pure Lean 4.36.0 Formalization and Independent Verification}
+
+The entire proof is formalized from first principles in pure Lean~4.36.0 (\texttt{lean\_cko2024/}), with \textbf{zero Mathlib}, \textbf{zero external packages}, \textbf{zero \texttt{sorry}}, \textbf{zero \texttt{native\_decide}}, and \textbf{zero custom axioms}. Table~\ref{tab:lean} summarizes the module architecture.
+
+\begin{table}[htbp]
+\centering
+\caption{Pure Lean 4.36.0 project architecture (\texttt{lake build}: 16/16 jobs, 0 errors, 0 warnings).}
+\label{tab:lean}
+\small\begin{tabular}{lrrp{6.8cm}}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Thms} & \textbf{Formalized Content} \\
+\midrule
+\texttt{CKO2024/CauchyReal.lean} & 1,547 & 101 & Cauchy-sequence reals $\R$, ordered field, $\sqrt{\cdot}$, completeness, IVT, Heine--Borel, outer measure zero \\
+\texttt{CKO2024/Complex.lean} & 609 & 43 & Complex field $\C$, conjugation, norm, square roots, collinearity scaling identity \\
+\texttt{CKO2024/Series.lean} & 759 & 51 & Real/complex infinite series, comparison, geometric tails, absolute convergence, Cauchy products \\
+\texttt{CKO2024/ExpTrig.lean} & 909 & 50 & $\exp$, $\sin$, $\cos$, $\pi$ (first positive zero of $\cos$, $3 < \pi < 4$), $\sin(\pi/M) > 0$, $\coth$ tail bounds \\
+\texttt{CKO2024/RealAnalytic.lean} & 990 & 18 & Real-analyticity closure (sum, product, reciprocal, $\exp$), identity theorem, finite zero sets on $[a, b]$ \\
+\texttt{CKO2024/SpiralInstability.lean} & 1,467 & 20 & Raw Birkhoff--Rott system~(1.17) and complete proofs of Theorems~\ref{thm:br}, \ref{thm:effective}, \ref{thm:conjecture}, and \ref{thm:sharpness} \\
+\texttt{CKO2024.lean} & 6 & 0 & Root import module \\
+\midrule
+\textbf{Total} & \textbf{6,287} & \textbf{283} & \textbf{Axioms:} \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four main theorems were audited with \texttt{\#print axioms}, confirming dependence solely on the three standard Lean core axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}:
+\begin{itemize}
+  \item \texttt{CKO2024.theorem1\_birkhoff\_rott\_instability}
+  \item \texttt{CKO2024.theorem2\_effective\_large\_alpha\_instability}
+  \item \texttt{CKO2024.theorem3\_conjecture\_1\_11\_finite\_and\_measure\_zero}
+  \item \texttt{CKO2024.theorem4\_sharpness\_collinear\_zero}
+\end{itemize}
+
+In addition, the standalone zero-dependency Python~3 script \texttt{verify\_cko2024.py} independently verifies:
+\begin{itemize}
+  \item Theorem~\ref{thm:br} across 720 $(M, g, a, \mu, \alpha)$ parameter tuples (all yielding $\Re(\lambda_1) > 0$);
+  \item Theorem~\ref{thm:effective} across 210 $(M, a, \alpha)$ points with $\alpha \ge \alpha_0(a, M)$ (maximum observed $F_M + \frac{1}{2}\alpha = -88.06 < 0$);
+  \item Theorem~\ref{thm:conjecture} zero-counts on $[0, \alpha_0(a, M)]$ for $M \in \{3, 4, 5, 6, 10\}$ and $a \in \{0.2, 0.5, 1.0, 2.0\}$;
+  \item Theorem~\ref{thm:sharpness} small-$a$ asymptotics $a F_M(a, \frac{1}{2a}) \to 2$ and explicit bisection collinear zeros $\alpha_* \in (\frac{1}{2a}, \alpha_0(a, M))$, summarized in Table~\ref{tab:zeros}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit collinear zeros $\alpha_* \in (\frac{1}{2a}, \alpha_0(a, M))$ verified by \texttt{verify\_cko2024.py} at $a = 0.1$ ($\frac{1}{2a} = 5.0$).}
+\label{tab:zeros}
+\begin{tabular}{rrrrr}
+\toprule
+$M$ & $F_M(0.1, 5.0)$ & $\alpha_*$ & $|F_M(0.1, \alpha_*)|$ & $\alpha_0(0.1, M)$ \\
+\midrule
+3 & $19.4006$ & $12.290204$ & $2.27 \times 10^{-13}$ & $183{,}705.2$ \\
+4 & $19.5610$ & $128.617417$ & $3.18 \times 10^{-12}$ & $326{,}525.0$ \\
+5 & $19.6277$ & $40.523328$ & $4.55 \times 10^{-13}$ & $510{,}129.0$ \\
+6 & $19.6621$ & $192.919854$ & $1.82 \times 10^{-12}$ & $734{,}517.2$ \\
+8 & $19.6951$ & $64.798455$ & $5.91 \times 10^{-12}$ & $1{,}305{,}646.0$ \\
+10 & $19.7100$ & $40.424780$ & $1.82 \times 10^{-12}$ & $2{,}039{,}911.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{1}
+\bibitem{CKO2024}
+T.~Cie\'slak, P.~Kokocki, and W.~S.~O\.za\'nski,
+\emph{Linear Instability of Symmetric Logarithmic Spiral Vortex Sheets},
+Journal of Mathematical Fluid Mechanics \textbf{26}(2), Paper No.~21 (2024), 1--27.
+\href{https://arxiv.org/abs/2305.08764}{\texttt{arXiv:2305.08764}}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Non-Word-Representable $6$-Regular and $7$-Regular Circulant Graphs:\\
+Exact Thresholds, Wheel-Freeness, and Formal Verification}
+\author{Ximing Wang\thanks{This research was AI-assisted.}}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In their recent study of $5$-regular circulant graphs (\emph{On the Word-Representability of 5-Regular Circulant Graphs}, arXiv:2512.05480v1, accepted at CALDAM~2026), Suchanda Roy and Ramesh Hariharasubramanian noted that the smallest known non-word-representable circulant graph from the Srinivasan--Hariharasubramanian construction is the $8$-regular graph $C_{14}(3,4,5,6)$, and posed Problem~3: \emph{determine whether all $6$-regular and $7$-regular circulant graphs are word-representable, or whether these classes also contain counterexamples.}
+
+We completely resolve Problem~3 in the negative for both classes, establishing exact minimum vertex orders, infinite counterexample families, and a sharp structural separation between the two degrees:
+\begin{enumerate}
+  \item \textbf{$7$-Regular Circulant Graphs (Exact Threshold $2m = 10$ and Universal Connected Existence).} While the unique $7$-regular circulant graph on $8$ vertices, $C_8(1,2,3,4) \cong K_8$, is word-representable, for \emph{every} even order $2m \ge 10$ there exists a connected $7$-regular circulant graph that is not word-representable: specifically $C_{10}(1,2,3,5)$, $C_{12}(1,4,5,6)$, and $C_{2m}(1,2,m-2,m)$ for all $m \ge 7$. Each contains an induced $5$-wheel $W_5$.
+  \item \textbf{Structural Barrier ($W_5$-Freeness of All $6$-Regular Circulants).} No $6$-regular circulant graph $C_n(a,b,c)$ ($0 < a < b < c < n/2$) contains an induced $5$-wheel $W_5$. Hence any minimal non-word-representable induced subgraph of a $6$-regular circulant must have at least $7$ vertices.
+  \item \textbf{$6$-Regular Circulant Graphs (Exact Minimum Order $n = 12$ and Infinite Family).} Every $6$-regular circulant graph on $n \in \{7, 8, 9, 10, 11\}$ vertices (all $20$ valid jump triples, falling into $8$ isomorphism classes) is word-representable, with explicit $1$-, $2$-, and $3$-uniform representing words. At $n = 12$, the connected $6$-regular circulant graph $C_{12}(1,3,4)$ is not word-representable because its $7$-vertex induced subgraph $H_7$ on $\{0,1,2,3,5,6,9\}$ admits no semi-transitive orientation. Scaling yields an infinite family $C_{12d}(d,3d,4d)$ ($d \ge 1$) of non-word-representable $6$-regular circulants. We also observe computationally that $C_{13}(1,3,4)$, $C_{15}(1,3,4)$, and $C_{16}(1,3,4)$ are additional connected non-word-representable $6$-regular circulants, whereas $C_{14}(1,3,4)$ is word-representable.
+\end{enumerate}
+All main theorems---including a direct, uniformity-free proof that every word-representable graph admits a first-occurrence semi-transitive orientation---are formally verified end-to-end in pure Lean~4 (\texttt{v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard kernel axioms only), alongside an independent zero-dependency Python~3 verification script.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+A simple undirected graph $G = (V, E)$ is \emph{word-representable} if there exists a finite word $w$ over the alphabet $V$ containing every vertex at least once such that, for any two distinct vertices $u, v \in V$, $uv \in E$ if and only if $u$ and $v$ \emph{alternate} in $w$---that is, deleting all letters other than $u$ and $v$ from $w$ leaves an alternating sequence $uvuv\dots$ or $vuvu\dots$ with no two consecutive identical letters. For a positive integer $n$ and a jump set $R \subseteq \{1, 2, \dots, \lfloor n/2 \rfloor\}$, the undirected \emph{circulant graph} $C_n(R)$ has vertex set $\mathbb{Z}_n = \{0, 1, \dots, n-1\}$ and edge set
+\[
+  E\bigl(C_n(R)\bigr) = \bigl\{\{u, v\} : u \ne v \text{ and } (u - v) \bmod n \in R \cup (-R)\bigr\}.
+\]
+In particular:
+\begin{itemize}
+  \item A $6$-regular circulant graph has the form $C_n(a, b, c)$ with $0 < a < b < c < n/2$ (hence $n \ge 7$ and $2c < n$).
+  \item A $7$-regular circulant graph has even order $2m \ge 8$ and the form $C_{2m}(a, b, c, m)$ with $0 < a < b < c < m$ (the half-turn jump $m$ is self-inverse and contributes degree~$1$, while $\pm a, \pm b, \pm c$ contribute degree~$6$).
+\end{itemize}
+
+Kitaev and Pyatkin~\cite{KP2020} proved that every $4$-regular circulant graph is word-representable, and Srinivasan and Hariharasubramanian~\cite{SH2025} studied $k$-regular circulants for $2 \le k \le 4$ while exhibiting non-word-representable circulants $C_n(r, r+1, \dots, 2r)$ for $2 < (n+1)/5 < r < (n-1)/4$ (whose minimum degree is $8$, achieved at $r = 3, n = 14$ by $C_{14}(3,4,5,6)$). In their subsequent paper on $5$-regular circulant graphs~\cite{RH2025}, Roy and Hariharasubramanian posed the following open problem:
+
+\begin{quote}
+\textbf{Problem~3 (\cite[Section~4]{RH2025}).} \emph{As observed from Theorem~16, setting $n = 14$ yields $r = 3$, which in turn provides an example of an $8$-regular circulant graph, $C_{14}(3,4,5,6)$, that is not word-representable. A natural problem is to determine whether all $6$-regular and $7$-regular circulant graphs are word-representable, or whether these classes also contain counterexamples.}
+\end{quote}
+
+We settle Problem~3 completely for both $6$-regular and $7$-regular circulant graphs.
+
+\section{First-Occurrence Semi-Transitivity Without Uniformity}
+
+Recall from Halld\'orsson, Kitaev, and Pyatkin~\cite{HKP2016} that a \emph{semi-transitive orientation} of a simple graph $G = (V, E)$ is an acyclic orientation of $E$ containing no \emph{shortcut}, i.e., no directed path $v_0 \to v_1 \to \dots \to v_k$ ($k \ge 3$) with $v_0 \to v_k$ an arc such that the induced subgraph on $\{v_0, \dots, v_k\}$ is not a clique. For our non-representability proofs, it suffices to forbid length-$3$ shortcuts ($a \to b \to c \to d$ with $a \to d$ and $\{a,c\} \notin E$ or $\{b,d\} \notin E$).
+
+Standard presentations derive semi-transitive orientability from word-representability by first reducing an arbitrary representing word $w$ to a $k$-uniform representing word. We give a direct, self-contained proof that works for \emph{any} representing word $w$ without passing to a uniform word.
+
+\begin{theorem}[First-Occurrence Semi-Transitivity]\label{thm:first-occ}
+Let $G = (V, E)$ be a finite simple graph represented by a word $w$ over $V$ in which every vertex appears at least once. For each $u \in V$, let $\mathrm{first}_w(u)$ denote the index of the first occurrence of $u$ in $w$. Orienting each edge $\{u, v\} \in E$ as $u \to v$ whenever $\mathrm{first}_w(u) < \mathrm{first}_w(v)$ yields an acyclic orientation of $G$ with no length-$3$ shortcut.
+\end{theorem}
+
+\begin{proof}
+Since every vertex occurs in $w$, the indices $\mathrm{first}_w(u)$ are pairwise distinct, so the orientation is well-defined and strictly increases $\mathrm{first}_w$, hence is acyclic.
+
+Now suppose $a \to b \to c \to d$ and $a \to d$ are directed edges, so $\mathrm{first}_w(a) < \mathrm{first}_w(b) < \mathrm{first}_w(c) < \mathrm{first}_w(d)$ and each of the four pairs $(a,b)$, $(b,c)$, $(c,d)$, $(a,d)$ alternates in $w$. For distinct $u, v \in V$, let $\mathrm{AltSeq}(u, v, s, w')$ denote the predicate that $u$ and $v$ alternate in a suffix $w'$ with next expected symbol $u$ (if $s = \mathrm{true}$) or $v$ (if $s = \mathrm{false}$). Because $\mathrm{first}_w(u) < \mathrm{first}_w(v)$ for each of the four edges, the four-tuple of automaton states $(s_{ab}, s_{bc}, s_{cd}, s_{ad})$ starts at $(\mathrm{T}, \mathrm{T}, \mathrm{T}, \mathrm{T})$ on $w$.
+
+Scanning $w$ left to right, any letter outside $\{a,b,c,d\}$ leaves all four states unchanged, while letters in $\{a,b,c,d\}$ are forced into a deterministic $4$-state cycle:
+\begin{align*}
+  (\mathrm{T},\mathrm{T},\mathrm{T},\mathrm{T}) &\xrightarrow{\,a\,} (\mathrm{F},\mathrm{T},\mathrm{T},\mathrm{F})
+   \xrightarrow{\,b\,} (\mathrm{T},\mathrm{F},\mathrm{T},\mathrm{F})
+   \xrightarrow{\,c\,} (\mathrm{T},\mathrm{T},\mathrm{F},\mathrm{F})
+   \xrightarrow{\,d\,} (\mathrm{T},\mathrm{T},\mathrm{T},\mathrm{T}).
+\end{align*}
+Indeed, in state $(\mathrm{T},\mathrm{T},\mathrm{T},\mathrm{T})$, the symbols $b$, $c$, $d$ are respectively forbidden by $s_{ab}=\mathrm{T}$, $s_{bc}=\mathrm{T}$, $s_{cd}=\mathrm{T}$, so only $a$ may occur; the other three states are checked identically. Across this $4$-cycle, the occurrences of $\{a, c\}$ strictly alternate ($a, c, a, c, \dots$) and the occurrences of $\{b, d\}$ strictly alternate ($b, d, b, d, \dots$). Therefore $\{a, c\}, \{b, d\} \in E$.
+\end{proof}
+
+\begin{corollary}\label{cor:hereditary}
+If $H$ is an induced subgraph of $G$ and $H$ admits no acyclic orientation free of length-$3$ shortcuts, then $G$ is not word-representable.
+\end{corollary}
+
+\section{Two Minimal Obstructions: $W_5$ and $H_7$}
+
+We use two finite obstructions:
+\begin{itemize}
+  \item The $5$-wheel $W_5$ on $6$ vertices $\{0,1,2,3,4,5\}$, consisting of a hub $0$ adjacent to all vertices of the $5$-cycle $1\text{--}2\text{--}3\text{--}4\text{--}5\text{--}1$ ($10$ edges).
+  \item The $7$-vertex graph $H_7$ on $\{0,1,2,3,4,5,6\}$, consisting of an induced $4$-cycle $0\text{--}1\text{--}2\text{--}3\text{--}0$, a triangle $\{4,5,6\}$, and the $6$ cross-edges $\{1,4\}, \{2,4\}, \{2,5\}, \{3,5\}, \{0,6\}, \{1,6\}$ ($13$ edges total).
+\end{itemize}
+
+\begin{proposition}\label{prop:obstructions}
+Neither $W_5$ nor $H_7$ admits an acyclic orientation free of length-$3$ shortcuts. Consequently, neither $W_5$ nor $H_7$ is word-representable.
+\end{proposition}
+
+\begin{proof}
+For $W_5$, non-semi-transitivity is classical~\cite{HKP2016} and is verified exhaustively over all $2^{10} = 1024$ orientations. For $H_7$, an exhaustive check over all $2^{13} = 8192$ orientations shows that every acyclic orientation contains a length-$3$ shortcut. In our Lean~4 formalization (\texttt{CirculantWordRep/Obstructions.lean}), we prove soundness of a recursive backtracking refuter that prunes directed cycles of length $\le 4$ and length-$3$ shortcuts, and certify both $W_5$ and $H_7$ inside the Lean kernel via \texttt{decide} (with zero \texttt{native\_decide}).
+\end{proof}
+
+\section{Complete Resolution for $7$-Regular Circulant Graphs}
+
+\begin{theorem}[$7$-Regular Circulants: Exact Threshold and Universal Connected Family]\label{thm:7reg}
+\begin{enumerate}
+  \item The unique $7$-regular circulant graph on $8$ vertices, $C_8(1,2,3,4) \cong K_8$, is word-representable (represented by the $1$-uniform word $0\,1\,2\,3\,4\,5\,6\,7$).
+  \item For every integer $m \ge 5$ (i.e., every even order $2m \ge 10$), there exists a connected $7$-regular circulant graph on $2m$ vertices that contains an induced $W_5$ and is therefore not word-representable:
+  \begin{itemize}
+    \item For $m = 5$ ($2m = 10$): $C_{10}(1,2,3,5)$ embeds $W_5$ on $(0;\, 1, 3, 5, 7, 9)$.
+    \item For $m = 6$ ($2m = 12$): $C_{12}(1,4,5,6)$ embeds $W_5$ on $(0;\, 1, 6, 11, 4, 8)$.
+    \item For every $m \ge 7$ ($2m \ge 14$): $C_{2m}(1,2,m-2,m)$ embeds $W_5$ on $(0;\, 1, 2, m, 2m-2, 2m-1)$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate since $0 < a < b < c < 4$ forces $(a,b,c) = (1,2,3)$, and any permutation of $\{0,\dots,7\}$ represents $K_8$.
+
+For Part~(2), every graph listed contains jump $1$ and is therefore connected; since $0 < a < b < c < m$, each is $7$-regular. The embeddings for $m = 5$ and $m = 6$ are verified directly by modular differences:
+\begin{itemize}
+  \item In $C_{10}(1,2,3,5)$: $1,3,5,7,9$ all lie in $\{\pm 1, \pm 2, \pm 3, 5\} \bmod 10$; consecutive cycle differences are $\pm 2 \in R$, while diagonal differences are $\pm 4 \notin R$.
+  \item In $C_{12}(1,4,5,6)$: $1,6,11,4,8$ all lie in $\{\pm 1, \pm 4, \pm 5, 6\} \bmod 12$; consecutive cycle differences among $(1,6,11,4,8)$ are $5, 5, 5, 4, 5 \in R$, while the five diagonal differences are $2, 3, 3, 2, 3 \notin R$.
+\end{itemize}
+For $m \ge 7$, consider $C_{2m}(1,2,m-2,m)$ with jump set $R = \{\pm 1, \pm 2, \pm(m-2), m\} \pmod{2m}$ and the $6$-tuple $(0;\, 1, 2, m, 2m-2, 2m-1)$. Because $m \ge 7$, all six vertices are pairwise distinct in $\mathbb{Z}_{2m}$. Each of $1, 2, m, 2m-2, 2m-1$ lies in $R$, so $0$ is adjacent to all five. The five consecutive differences on the cycle $1\text{--}2\text{--}m\text{--}(2m-2)\text{--}(2m-1)\text{--}1$ are $1, m-2, m-2, 1, 2 \in R$. The five diagonal distances in $\mathbb{Z}_{2m}$ (reduced to $[1, m]$) are:
+\begin{align*}
+  d(1, m) &= m - 1, & d(1, 2m-2) &= 3, & d(2, 2m-2) &= 4, \\
+  d(2, 2m-1) &= 3, & d(m, 2m-1) &= m - 1.
+\end{align*}
+Since $m \ge 7$ implies $4 < m - 2 < m - 1 < m$, none of $\{3, 4, m-1\}$ belongs to $\{1, 2, m-2, m\}$. Hence $(0;\, 1, 2, m, 2m-2, 2m-1)$ induces $W_5$. By Proposition~\ref{prop:obstructions} and Corollary~\ref{cor:hereditary}, $C_{2m}(1,2,m-2,m)$ is not word-representable.
+\end{proof}
+
+\section{Structural Barrier: All $6$-Regular Circulant Graphs Are $W_5$-Free}
+
+Before turning to $6$-regular counterexamples, we prove that the $W_5$ mechanism of Theorem~\ref{thm:7reg} can \emph{never} work for a $6$-regular circulant graph.
+
+\begin{theorem}[$W_5$-Freeness of $6$-Regular Circulants]\label{thm:W5-free}
+For every $n \ge 7$ and every $0 < a < b < c < n/2$, the $6$-regular circulant graph $C_n(a,b,c)$ contains no induced $5$-wheel $W_5$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $G = C_n(a,b,c)$ contains an induced $W_5$. By translation invariance of $G$, we may assume the hub is $0$, so five vertices of the $6$-element neighborhood $R = \{a, -a, b, -b, c, -c\} \subset \mathbb{Z}_n$ induce a $5$-cycle $C_5$. Note that $2w \not\equiv 0 \pmod n$ for every $w \in R$ because $0 < a < b < c < n/2$, so negation $\sigma(u) = -u$ is a fixed-point-free involution on $R$ that preserves adjacency in $G$.
+
+Because $5$ is odd, the $5$-element cycle vertex set $S \subset R$ cannot be closed under the fixed-point-free involution $\sigma$. Hence there exists a unique $z \in S$ with $-z \notin S$, and $R = S \cup \{-z\}$. Deleting $z$ from the $5$-cycle $G[S]$ leaves an induced $4$-vertex path $P_4$: $p_1\text{--}p_2\text{--}p_3\text{--}p_4$, where $z$ is adjacent to $p_1$ and $p_4$ and non-adjacent to $p_2$ and $p_3$. Since $\sigma$ maps $S \setminus \{z\} = \{p_1, p_2, p_3, p_4\}$ onto itself, has no fixed points, and preserves adjacency, $\sigma$ must be the unique fixed-point-free automorphism of $P_4$, namely path reversal:
+\[
+  p_4 = -p_1 \qquad\text{and}\qquad p_3 = -p_2.
+\]
+Set $x = p_1$ and $y = p_2$, so $R = \{x, -x, y, -y, z, -z\}$ with $z \sim x$, $z \sim -x$, $z \not\sim y$, $z \not\sim -y$, and $x \not\sim -x$.
+
+Since $z \sim x$, we have $z - x \in R$. We rule out five of the six elements of $R$:
+\begin{itemize}
+  \item $z - x \ne x$, since otherwise $x - (-x) = 2x = z \in R$, contradicting $x \not\sim -x$.
+  \item $z - x \ne -x$ and $z - x \ne z$, since $z \ne 0$ and $x \ne 0$.
+  \item $z - x \ne \pm y$, since otherwise $z - (\pm y) = x \in R$, contradicting $z \not\sim \pm y$.
+\end{itemize}
+Thus $z - x = -z$. By the identical argument applied to $z - (-x) = z + x \in R$:
+\begin{itemize}
+  \item $z + x \ne -x$ (else $(-x) - x = z \in R$, contradicting $x \not\sim -x$);
+  \item $z + x \ne x$ and $z + x \ne z$ (since $z \ne 0$ and $x \ne 0$);
+  \item $z + x \ne \pm y$ (else $z - (\pm y) = -x \in R$, contradicting $z \not\sim \pm y$).
+\end{itemize}
+Thus $z + x = -z$ as well. Comparing $z - x = -z = z + x$ yields $x = -x$, i.e., $2x \equiv 0 \pmod n$, contradicting $x \in R$.
+\end{proof}
+
+\section{Complete Resolution for $6$-Regular Circulant Graphs}
+
+\begin{theorem}[$6$-Regular Circulants: Exact Minimum Order $n = 12$ and Infinite Family]\label{thm:6reg}
+\begin{enumerate}
+  \item \textbf{Sharpness ($7 \le n \le 11$).} Every $6$-regular circulant graph $C_n(a,b,c)$ on $n \in \{7, 8, 9, 10, 11\}$ vertices ($0 < a < b < c < n/2$) is word-representable.
+  \item \textbf{Smallest Counterexample ($n = 12$).} The connected $6$-regular circulant graph $C_{12}(1,3,4)$ contains an induced copy of $H_7$ on $\{0, 1, 2, 3, 5, 6, 9\}$ and is therefore not word-representable.
+  \item \textbf{Infinite Family.} For every integer $d \ge 1$, the $6$-regular circulant graph $C_{12d}(d, 3d, 4d)$ contains an induced copy of $H_7$ on $\{0, d, 2d, 3d, 5d, 6d, 9d\}$ and is therefore not word-representable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part~(1).} There are exactly $20$ valid jump triples $(a,b,c)$ with $7 \le n \le 11$ and $0 < a < b < c < n/2$. Under the multiplicative group $\mathbb{Z}_n^\times$ acting by $x \mapsto ux \bmod n$ (which preserves circulant adjacency and word-representability), these $20$ graphs partition into $8$ isomorphism classes, represented by the graphs in Table~\ref{tab:small6}. For $C_n(1,2,3)$ ($n \ge 7$), placing the two occurrences of vertex $i$ at positions $2i$ and $(2i + 7) \bmod 2n$ yields a $2$-uniform representing word for every $n \ge 7$ (and $C_7(1,2,3) \cong K_7$ is already $1$-uniform). Explicit $2$- and $3$-uniform representing words for the remaining three classes $C_9(1,2,4)$, $C_{10}(1,2,4)$, and $C_{11}(1,2,4)$ are listed in Table~\ref{tab:small6}, and all $12$ non-canonical triples are mapped to their canonical representatives by explicit units $u \in \mathbb{Z}_n^\times$:
+\begin{itemize}
+  \item $n=9$: $(1,3,4) \xrightarrow{\times 2} (1,2,3)$, $(2,3,4) \xrightarrow{\times 4} (1,2,3)$.
+  \item $n=10$: $(1,3,4) \xrightarrow{\times 3} (1,2,3)$, $(2,3,4) \xrightarrow{\times 3} (1,2,4)$.
+  \item $n=11$: $(1,2,5) \xrightarrow{\times 2} (1,2,4)$, $(1,3,4) \xrightarrow{\times 3} (1,2,3)$, $(1,3,5) \xrightarrow{\times 4} (1,2,4)$, $(1,4,5) \xrightarrow{\times 2} (1,2,3)$, $(2,3,4) \xrightarrow{\times 5} (1,2,4)$, $(2,3,5) \xrightarrow{\times 4} (1,2,3)$, $(2,4,5) \xrightarrow{\times 5} (1,2,3)$, $(3,4,5) \xrightarrow{\times 3} (1,2,4)$.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Canonical Graph & $k$ & Explicit Representing Word $w$ \\
+\midrule
+$C_7(1,2,3)$ & $1$ & $0\,1\,2\,3\,4\,5\,6$ \\
+$C_8(1,2,3)$ & $2$ & $0\,5\,1\,6\,2\,7\,3\,0\,4\,1\,5\,2\,6\,3\,7\,4$ \\
+$C_9(1,2,3)$ & $2$ & $0\,6\,1\,7\,2\,8\,3\,0\,4\,1\,5\,2\,6\,3\,7\,4\,8\,5$ \\
+$C_9(1,2,4)$ & $2$ & $4\,5\,2\,8\,6\,3\,0\,4\,1\,7\,8\,2\,5\,0\,3\,6\,7\,1$ \\
+$C_{10}(1,2,3)$ & $2$ & $0\,7\,1\,8\,2\,9\,3\,0\,4\,1\,5\,2\,6\,3\,7\,4\,8\,5\,9\,6$ \\
+$C_{10}(1,2,4)$ & $3$ & $5\,6\,3\,1\,9\,7\,4\,5\,2\,3\,0\,1\,8\,9\,6\,4\,2\,0\,7\,5\,3\,8\,6\,4\,1\,2\,9\,7\,0\,8$ \\
+$C_{11}(1,2,3)$ & $2$ & $0\,8\,1\,9\,2\,10\,3\,0\,4\,1\,5\,2\,6\,3\,7\,4\,8\,5\,9\,6\,10\,7$ \\
+$C_{11}(1,2,4)$ & $3$ & $2\,9\,1\,4\,0\,3\,6\,5\,2\,8\,4\,7\,10\,6\,1\,3\,9\,0\,8\,10\,2\,5\,4\,1\,7\,6\,9\,8\,3\,5\,0\,7\,10$ \\
+\bottomrule
+\end{tabular}
+\caption{Explicit $k$-uniform representing words for all $8$ isomorphism classes of $6$-regular circulant graphs on $7 \le n \le 11$ vertices.}
+\label{tab:small6}
+\end{table}
+
+\textbf{Part~(2).} In $C_{12}(1,3,4)$ (which is connected since $1 \in \{1,3,4\}$ and $6$-regular since $0 < 1 < 3 < 4 < 6$), map the vertices $(0,1,2,3,4,5,6)$ of $H_7$ to $(0,1,2,3,5,6,9) \in \mathbb{Z}_{12}$. Checking all $\binom{7}{2} = 21$ modular differences against $R = \{\pm 1, \pm 3, \pm 4\} \bmod 12$:
+\begin{itemize}
+  \item $13$ edges: $(0,1)\mapsto 1$, $(1,2)\mapsto 1$, $(2,3)\mapsto 1$, $(0,3)\mapsto 3$, $(5,6)\mapsto 1$, $(6,9)\mapsto 3$, $(5,9)\mapsto 4$, $(1,5)\mapsto 4$, $(2,5)\mapsto 3$, $(2,6)\mapsto 4$, $(3,6)\mapsto 3$, $(0,9)\mapsto -3$, $(1,9)\mapsto -4$; all lie in $R$.
+  \item $8$ non-edges: $(0,2)\mapsto 2$, $(1,3)\mapsto 2$, $(0,5)\mapsto 5$, $(0,6)\mapsto 6$, $(1,6)\mapsto 5$, $(2,9)\mapsto -5$, $(3,5)\mapsto 2$, $(3,9)\mapsto 6$; none lies in $R$.
+\end{itemize}
+Hence $C_{12}(1,3,4)[\{0,1,2,3,5,6,9\}] \cong H_7$, and Proposition~\ref{prop:obstructions} with Corollary~\ref{cor:hereditary} implies $C_{12}(1,3,4)$ is not word-representable.
+
+\textbf{Part~(3).} For any $d \ge 1$, scaling every vertex, jump, and modulus by $d$ preserves modular congruence: $(ud + sd) \bmod (12d) = vd \iff (u + s) \bmod 12 = v$. Hence $\{0, d, 2d, 3d, 5d, 6d, 9d\}$ induces $H_7$ in $C_{12d}(d, 3d, 4d)$, so $C_{12d}(d, 3d, 4d)$ is not word-representable.
+\end{proof}
+
+\begin{remark}[Additional Connected $6$-Regular Counterexamples]
+Independent Python computation shows that $C_{13}(1,3,4)$, $C_{15}(1,3,4)$, and $C_{16}(1,3,4)$ are also connected non-word-representable $6$-regular circulant graphs, whereas $C_{14}(1,3,4)$ admits a semi-transitive orientation and is therefore word-representable. (Notably, $C_{12}(1,3,4)$ is the unique connected $6$-regular circulant graph on $n \le 26$ vertices containing $H_7$ as an induced subgraph.)
+\end{remark}
+
+\section{Formal Verification and Literature Scope}
+
+\subsection{Pure Lean~4.36.0 Formalization}
+All definitions and Theorems~\ref{thm:first-occ}, \ref{thm:7reg}, \ref{thm:W5-free}, and~\ref{thm:6reg} (plus Proposition~\ref{prop:obstructions}) are formally verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}, zero Mathlib dependencies, $2{,}077$ lines across $6$ source files):
+\begin{itemize}
+  \item \texttt{CirculantWordRep/Basic.lean}: literal Definition~3 (\texttt{WordRepresentable}), \texttt{wordRepresentable\_of\_iso}, \texttt{wordRepresentable\_implies\_semiTrans} (Theorem~\ref{thm:first-occ}), \texttt{not\_wordRepresentable\_of\_embedding}, \texttt{circulant6}, \texttt{circulant7}, and \texttt{wordRepresentable\_of\_checkWord}.
+  \item \texttt{CirculantWordRep/Obstructions.lean}: \texttt{W5}, \texttt{H7}, kernel-verified backtracking refuter \texttt{refuteEdges\_sound}, \texttt{W5\_not\_wordRepresentable}, and \texttt{H7\_not\_wordRepresentable}.
+  \item \texttt{CirculantWordRep/SevenRegular.lean}: \texttt{seven\_regular\_order8\_all\_wordRepresentable}, \texttt{C10\_1235\_not\_wordRepresentable}, \texttt{C12\_1456\_not\_wordRepresentable}, \texttt{C2m\_1\_2\_mm2\_m\_not\_wordRepresentable}, and \texttt{seven\_regular\_exact\_threshold}.
+  \item \texttt{CirculantWordRep/SixRegular.lean}: \texttt{six\_regular\_W5\_free}, \texttt{six\_regular\_small\_wordRepresentable}, \texttt{C12\_134\_not\_wordRepresentable}, and \texttt{C12d\_d\_3d\_4d\_not\_wordRepresentable}.
+  \item \texttt{CirculantWordRep/Main.lean}: unified theorem \texttt{roy\_hariharasubramanian\_problem3\_resolution}.
+\end{itemize}
+Running \texttt{lake build} completes cleanly ($14/14$ jobs, $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}). Axiom auditing via \texttt{\#print axioms} confirms that every main theorem depends only on the standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\subsection{Literature, Novelty Check, and AI Assistance Disclosure}
+Prior to and following proof discovery (December~2, 2026), we checked arXiv, Google Search, MathDB, and public Lean/conjecture repositories (including GitHub repository/issue searches for \texttt{2512.05480}, \texttt{"6-regular" "circulant" "word-representable"}, \texttt{"7-regular" "circulant" "word-representable"}, \texttt{C\_12(1,3,4)}, \texttt{C\_10(1,2,3,5)}, \texttt{s66lem/conjectures}, \texttt{vexpaer/justsomepaper}, \texttt{Okidoki9903/unsolved-science}, \texttt{Horace-Maxwell/ai4math-results}, \texttt{the-omega-institute/trureturing}, \texttt{lefttosolve2/open-math-agents}, \texttt{1337isnot1337/solved-conjectures}, and \texttt{google-deepmind/formal-conjectures}), finding no prior resolution of Problem~3 of~\cite{RH2025}. This manuscript, the independent Python verification script, and the Lean~4 formalization were developed with AI assistance and verified mechanically by the Lean~4.36.0 kernel.
+
+\begin{thebibliography}{9}
+\bibitem{HKP2016}
+M.~M. Halld\'orsson, S.~Kitaev, and A.~Pyatkin,
+\emph{Semi-transitive orientations and word-representable graphs},
+Discrete Applied Mathematics \textbf{201} (2016), 164--171.
+
+\bibitem{KP2020}
+S.~Kitaev and A.~Pyatkin,
+\emph{On semi-transitive orientability of triangle-free graphs},
+arXiv:2003.06204 (2020).
+
+\bibitem{RH2025}
+S.~Roy and R.~Hariharasubramanian,
+\emph{On the Word-Representability of 5-Regular Circulant Graphs},
+arXiv:2512.05480v1 (December 5, 2025); accepted at CALDAM 2026.
+
+\bibitem{SH2025}
+E.~Srinivasan and R.~Hariharasubramanian,
+\emph{On semi-transitive orientability of circulant graphs},
+Discrete Applied Mathematics \textbf{377} (2025), 498--509.
+\end{thebibliography}
+
+\end{document}

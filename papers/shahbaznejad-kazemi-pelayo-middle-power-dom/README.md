@@ -1,5 +1,9 @@
 # Power Domination in Middle Graphs Equals Edge Domination
 
+[Current manuscript source](manuscript.tex) · [PDF](paper.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 Complete resolution of Shahbaznejad–Kazemi–Pelayo Conjecture 51, [arXiv:2106.13496v1, §6](https://arxiv.org/html/2106.13496#S6), originally posed June 25, 2021.
 
 For every finite simple graph G, the power domination number of its middle graph equals its edge domination number plus its number of isolated vertices. Thus the conjecture holds exactly for graphs without isolated vertices, including all connected graphs of order at least two. The proof characterizes all power dominating sets using a fort barrier and proves that one parallel propagation round suffices.

@@ -1,5 +1,7 @@
 # MO 466063 — Epi-sourced Auslander–Reiten sequences
 
+**Author:** Ximing Wang.
+
 **Priority status (2026-12-05):** provisional first explicit Type-A criterion and elementary obstruction presentation; provisional first Lean formalization of the associated combinatorial model. The original MathOverflow question currently has no posted answer. Exact-title and theorem-identifier searches of public literature and GitHub did not locate an earlier matching classification or Lean project. The Type-A result is a specialization of the classical Butler–Ringel hook/cohook description (1987); general Artin algebras are covered only by necessary obstructions, not a complete classification. The mathematical priority claim is limited to the explicit presentation.
 
 Original question: [MathOverflow 466063](https://mathoverflow.net/questions/466063/auslander-reiten-sequences-where-irreducible-morphisms-are-all-epi-mono).

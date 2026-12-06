@@ -1,8 +1,10 @@
 # Sharp Stability for Maximal Hyperplane Covers of the Hypercube
 
+**Author:** Ximing Wang.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648754.svg)](https://doi.org/10.5281/zenodo.24648754)
 
-**Author:** Ximing Wang (`vexpaer@gmail.com`)  
+**Author:** Ximing Wang (`Ximing Wang@gmail.com`)  
 **Date:** November 2026
 
 This directory contains the manuscript and Lean 4 formalization addressing Question 12 of Shagnik Das, Valjakas Djaljapayan, Yen-chi Roger Lin, and Wei-Hsuan Yu, *Stability for Hyperplane Covers*, Electronic Journal of Combinatorics **33(4)** (2026), #P4.37 ([article](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i4p37), [PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i4p37/pdf/), [DOI](https://doi.org/10.37236/12528), [arXiv:2306.07574](https://arxiv.org/abs/2306.07574)).

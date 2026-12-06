@@ -1,5 +1,7 @@
 # Tanaka — Linear Arboricity of Graph Products
 
+**Author:** Ximing Wang.
+
 Source bundle for Yuina Tanaka, “Towards the linear arboricity conjecture: graph products,” *Journal of Combinatorial Mathematics and Combinatorial Computing* 130 (2026), 79–87. [DOI](https://doi.org/10.61091/jcmcc130-05).
 
 Original Drive folder: [48_Tanaka_Linear_Arboricity_Products](https://drive.google.com/drive/folders/1EhdrGKP_DgjGqUdFvicrab5WbkJVTbxR).

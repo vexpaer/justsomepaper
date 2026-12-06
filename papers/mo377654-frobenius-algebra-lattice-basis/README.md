@@ -1,5 +1,7 @@
 # MO 377654 — Monomial lattice bases of commutative Frobenius algebras
 
+**Author:** Ximing Wang.
+
 **Provisional original results, not a complete classification.** Original manuscript and Lean ZIP are retained verbatim as research artifacts; this README supersedes their overbroad scope claims.
 
 - Q1: universal counterexample A8 = K[x,y,z]/(x²,z²,y²−xz), with no meet of x,y in its unique basis of monomial images. Q2a: non-isomorphic examples sharing B2 over F2/F3 and specified field classes.

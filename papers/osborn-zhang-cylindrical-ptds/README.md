@@ -1,5 +1,7 @@
 # Osborn–Zhang 2026 Problem 2.8 — Proper Total Domination in Odd Cylindrical Graphs
 
+**Author:** Ximing Wang.
+
 **Provisional first complete resolution** of Osborn and Zhang's open Problem 2.8, with a broader exact classification and a pure Lean 4 formalization.
 
 ## Main theorem

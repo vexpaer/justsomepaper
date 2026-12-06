@@ -1,5 +1,7 @@
 # Complete Classification of Icosahedrally Symmetric 60-Vortex Equilibria on the Sphere
 
+**Author:** Ximing Wang.
+
 Complete algebraic resolution and end-to-end pure Lean 4.36.0 formalization of the open conjecture in **P. Pomaro (2026)**, *Octahedrally and Icosahedrally Symmetric Solutions of the $N$-Vortex Problem on the Sphere* (`arXiv:2611.23270`, Section 5.2, p. 27), together with a complete proof of **Remark 5.1** (p. 20).
 
 ## Contents

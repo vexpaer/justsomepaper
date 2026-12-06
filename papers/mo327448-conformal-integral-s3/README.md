@@ -1,5 +1,7 @@
 # MO 327448 — Strict Negativity of a Conformal Boundary Integral
 
+**Author:** Ximing Wang.
+
 **Result.** For every \(d\geq2\), every closed orientable embedded hypersurface
 \(M^{d-1}\subset\mathbb S^d\) whose complement consists of two nonempty
 regions, and either choice of unit normal, there is a positive-measure set of

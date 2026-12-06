@@ -1,5 +1,7 @@
 # Zhou–Wang revised ascent sequences: 2122 ~ 2212
 
+**Author:** Ximing Wang.
+
 **Scope:** Provisional first proof of the second equivalence in Conjecture 7.2 of R. D. P. Zhou and C. Wang (AJC 95(2), 2026, 335–363), and the stronger family 2^s 1 2^r ~ 2^r 1 2^s for positive s,r. Not a resolution of the other three equivalences in Conjecture 7.2.
 
 The explicit composition of per-letter block reversal involutions preserves length, maximum and all letter multiplicities, with an explicit two-sided inverse. This provides an affirmative example for the general question (2), not a classification of all patterns.

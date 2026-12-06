@@ -1,5 +1,9 @@
 # HKY no-slip bottom-at-rest instability
 
+[Current manuscript source](manuscript.tex) · [PDF](paper.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 [Manuscript PDF](paper.pdf) · [Complete source bundle](original.zip) · [Priority review](PRIORITY.md) · [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/hky2020-noslip-shallow-water-instability.yml) · [Release v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/hky2020-noslip-shallow-water-instability-v1.0.0)
 
 ## Main results

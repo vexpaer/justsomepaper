@@ -1,5 +1,9 @@
 # CKO 2024 — Symmetric logarithmic spiral vortex sheets
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 **Priority:** mathematics 🟡 provisional first proof · Lean 🟡 provisional first formalization  
 **Repository section:** papers/ (the proof and Lean formalization are both claimed first; therefore there is one paper entry, not a duplicate formalizations/ entry).
 

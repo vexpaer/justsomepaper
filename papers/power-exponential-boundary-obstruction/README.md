@@ -1,5 +1,7 @@
 # Boundary obstruction for Coronel–Huancas power-exponential inequalities
 
+**Author:** Ximing Wang.
+
 **Scope:** Conjecture 3.3 and the general-n assertion in Theorem 1.4 of [Coronel–Huancas (2014)](https://doi.org/10.1186/1029-242X-2014-509). [Matejíčka (2016)](https://doi.org/10.1186/s13660-016-1092-2) has prior counterexamples to Conjectures 3.1 and 3.2 and the associated Lemma 3.1. No priority claim for those. Provisional priority for the following boundary result only.
 
 ## Theorem

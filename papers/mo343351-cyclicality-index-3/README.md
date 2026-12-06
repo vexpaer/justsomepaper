@@ -1,5 +1,7 @@
 # Complete Classification of Finite Groups of Cyclicality Index 3
 
+**Author:** Ximing Wang.
+
 **MathOverflow 343351** · Provisional first complete classification · Pure Lean 4.36.0 formalization
 
 [Manuscript PDF](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Complete Lean bundle](MO343351_Cyclicality_Index_3_Bundle.zip) · [Original MathOverflow question](https://mathoverflow.net/questions/343351)

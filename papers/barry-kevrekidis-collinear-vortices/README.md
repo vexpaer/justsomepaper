@@ -1,5 +1,7 @@
 # Barry–Kevrekidis collinear alternating-sign point vortices
 
+**Author:** Ximing Wang.
+
 **Version 3.0.0.** The full Lean builds and axiom audit passed for `conjecture45_proved` and `conjecture46_proved`, covering ordered equilibrium existence and uniqueness for every N ≥ 2 and the exact spectrum count of the physical block Jacobian for every N ≥ 3. Mathematical priority and independent review remain provisional. [Lean CI](https://github.com/vexpaer/justsomepaper/actions/runs/46931759881) · [GitHub release](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v3.0.0)
 
 **Zenodo preprint.** [Version DOI 10.5281/zenodo.24757120](https://doi.org/10.5281/zenodo.24757120) · [Concept DOI 10.5281/zenodo.24757119](https://doi.org/10.5281/zenodo.24757119). The deposit includes the PDF and the exact GitHub release source archive. The manuscript and checkpoints below record the status at their respective dates.

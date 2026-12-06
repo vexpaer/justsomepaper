@@ -1,5 +1,7 @@
 # Walk Parities on Polyomino-Tiled Boards and Discriminant-Scaled Self-Convolutions of Higher-Order Fibonacci Numbers
 
+**Author:** Ximing Wang.
+
 **Author:** Ximing Wang  
 **Date:** November 28, 2026
 

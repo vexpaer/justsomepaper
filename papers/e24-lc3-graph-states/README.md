@@ -1,5 +1,7 @@
 # E24 — A 158-qubit graph-state pair separating LC₃ from LC₂
 
+**Author:** Ximing Wang.
+
 Imported 2026-11-30 from the author's research archive. The manuscript establishes the claimed upper bound c(3) ≤ 158; determining the exact value and the general asymptotics remain open. Mathematical and bibliographical review is distinct from formal build verification. No global priority assertion is made here.
 
 - [PDF](e24_lc3_graph_states_158.pdf) · [TeX](e24_lc3_graph_states_158.tex)

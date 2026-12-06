@@ -1,5 +1,7 @@
 # MO 514150 — i-Rigid Modules as Open Orbits
 
+**Author:** Ximing Wang.
+
 **Mathematics priority:** 🟡 Provisional first conceptual resolution of the i-rigid homotopy/open-orbit characterization and universal obstruction sequence.  
 **Lean priority:** 🟡 Provisional first encoding of the limited abstract/combinatorial scope below.  
 **Classification:** papers/ — the mathematical manuscript is the primary result; the accompanying Lean source is partial.  

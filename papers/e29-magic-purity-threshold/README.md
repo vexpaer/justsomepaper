@@ -1,6 +1,8 @@
 # Uniform Improvements on the Multiqubit Magic Purity Threshold via Eigenvalue Pauli Compression
 
-**Author:** Ximing Wang (`vexpaer@gmail.com`)  
+**Author:** Ximing Wang.
+
+**Author:** Ximing Wang (`Ximing Wang@gmail.com`)  
 **Date:** 29 November 2026
 
 This package contains a mathematical proof, a Lean 4 formalization of an abstract coupled recurrence, and a reproducible verification script for a uniform-constant improvement related to [Open Quantum Problem E29](https://openquantumproblems.com/p/E29) (Purity threshold for multiqubit magic).

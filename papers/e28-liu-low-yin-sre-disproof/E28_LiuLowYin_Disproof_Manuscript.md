@@ -1,4 +1,7 @@
 Disproof of the Liu–Low–Yin Maximal Stabilizer Rényi Entropy Conjecture for Multi-Qubit Pure States (Open Quantum Problem E28)
+
+Author: Ximing Wang
+
 Catalog Target: Open Quantum Problems E28 — Maximal stabilizer Rényi entropy without a Weyl–Heisenberg SIC
 Date: 2026-11-30
 Result: Complete, unconditional analytic disproof of the Liu–Low–Yin (2025) conjecture ("for $n \notin {1, 3}$ and $\alpha \ge 2$, $\max_\psi M_\alpha(\psi) = \frac{1}{1 - \alpha}\log\frac{1 + (d - 1)d^{1 - \alpha}}{d}$") for every odd $n \ge 5$ completely from first principles, and for every $n \ge 4$ when combined with the non-existence of multi-qubit Pauli-covariant MUB fiducials.

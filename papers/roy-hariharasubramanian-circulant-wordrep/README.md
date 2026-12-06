@@ -1,5 +1,9 @@
 # Roy–Hariharasubramanian Problem 3: Non-word-representable 6- and 7-regular circulants
 
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+**Author:** Ximing Wang.
+
 Original problem: [arXiv:2512.05480, §4, Problem 3](https://arxiv.org/abs/2512.05480). Both classes contain counterexamples, with exact minimum orders 12 and 10 respectively. All 6-regular circulants are induced-W5-free; the 7-regular examples exist at every even order >=10. The scaled 6-regular family is generally disconnected for d>1.
 
 ## Artifacts

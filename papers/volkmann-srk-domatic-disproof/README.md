@@ -1,5 +1,7 @@
 # Volkmann (2016), Conjecture 3.6
 
+**Author:** Ximing Wang.
+
 Provisional first mathematical disproof and first Lean formalization located as of 2026-12-02. For every k ≥ 2, the construction has n=4k−2, degrees 2k−2 and 2k−1, and exact signed Roman k-domatic numbers 2k−1 and 2k. The sum n+1 refutes the conjecture. Minimum order for k=2 is six.
 
 ## Evidence

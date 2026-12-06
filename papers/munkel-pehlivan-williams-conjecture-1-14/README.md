@@ -1,6 +1,8 @@
 # Münkel–Pehlivan–Williams Conjecture 1.14 — complete elementary proof
 
-By Vexpaer & many AI.
+[Current manuscript source](manuscript.tex) · [PDF](manuscript.pdf). The original archive is retained unchanged for provenance.
+
+By Ximing Wang (with AI assistance).
 
 **Provisional first complete unconditional resolution** of Conjecture 1.14 in Florian Münkel, Lerna Pehlivan and Kenneth S. Williams, “Arithmetic Properties of the Ternary Quadratic Form \(3x^2+6y^2+14z^2+4yz+2zx+2xy\),” *INTEGERS* 22 (2022), #A70, p. 12.
 

@@ -912,6 +912,101 @@ theorem rotated_power_sector (p : ℝ) (hp : 0 ≤ p) (hp2 : p < 1/2)
 #print axioms power_flux_from_jets
 #print axioms rotated_power_sector
 
+/-! ## Direct finite-cover proof: local cutoff energy estimate -/
+
+theorem cross_term_bound (sigma x y f e m : ℝ)
+    (hs : 0 < sigma) (he : 0 ≤ e) (hm : 0 ≤ m) (hf : f^2 ≤ e*m) :
+    0 ≤ sigma/2*x^2*e+2*x*y*f+(2/sigma)*y^2*m := by
+  by_cases h0 : e = 0
+  · have hf0 : f = 0 := by rw [h0,zero_mul] at hf; nlinarith [sq_nonneg f]
+    rw [h0,hf0]
+    simp only [mul_zero, add_zero, zero_add]
+    positivity
+  · have hep : 0 < e := lt_of_le_of_ne he (Ne.symm h0)
+    let t := sigma*e/2
+    have ht : 0 < t := by dsimp [t]; positivity
+    have hcalc :
+        t*(sigma/2*x^2*e+2*x*y*f+(2/sigma)*y^2*m) =
+          (t*x+y*f)^2+y^2*(e*m-f^2) := by
+      dsimp [t]
+      field_simp [ne_of_gt hs] <;> ring
+    have hnn : 0 ≤ t*(sigma/2*x^2*e+2*x*y*f+(2/sigma)*y^2*m) := by
+      rw [hcalc]
+      exact add_nonneg (sq_nonneg _) (mul_nonneg (sq_nonneg _) (sub_nonneg.mpr hf))
+    exact (mul_nonneg_iff_of_pos_left ht).mp hnn
+
+/-- The pointwise cutoff flux derivative inequality, with residual control
+needed only at points where the cutoff is nonzero. -/
+theorem cutoff_flux_pointwise (sigma k x y f df e m : ℝ)
+    (hs : 0 < sigma) (he : 0 ≤ e) (hm : 0 ≤ m) (hf : f^2 ≤ e*m)
+    (hcoer : x ≠ 0 → sigma*e+(sigma/2)*k^2*m ≤ df) :
+    (sigma/2)*k^2*x^2*m-(2/sigma)*y^2*m ≤ 2*x*y*f+x^2*df := by
+  by_cases hx : x = 0
+  · rw [hx]
+    simp only [zero_pow (by decide : (2:ℕ) ≠ 0), mul_zero, zero_mul, add_zero, zero_sub]
+    exact neg_nonpos.mpr (by positivity)
+  · have h1 := cross_term_bound sigma x y f e m hs he hm hf
+    have h2 := mul_le_mul_of_nonneg_left (hcoer hx) (sq_nonneg x)
+    have h3 : 0 ≤ (sigma/2)*x^2*e := by positivity
+    nlinarith
+
+set_option maxHeartbeats 2000000 in
+/-- Local rotated-power cutoff estimate on the physical closed interval.
+It follows by the real FTC applied to chi² times the flux. -/
+theorem local_cutoff_energy (D sigma k : ℝ) (chi dchi F dF m e : ℝ → ℝ)
+    (hD : 0 < D) (hs : 0 < sigma)
+    (hchi : ContinuousOn chi (Icc 0 D)) (hdchi : ContinuousOn dchi (Icc 0 D))
+    (hF : ContinuousOn F (Icc 0 D)) (hdF : ContinuousOn dF (Icc 0 D))
+    (hm : ContinuousOn m (Icc 0 D))
+    (hderchi : ∀ z ∈ Ioo 0 D, HasDerivAt chi (dchi z) z)
+    (hderF : ∀ z ∈ Ioo 0 D, HasDerivAt F (dF z) z)
+    (h0 : (chi 0)^2*F 0 = 0) (hD0 : (chi D)^2*F D = 0)
+    (hm0 : ∀ z ∈ Ioo 0 D, 0 ≤ m z)
+    (he0 : ∀ z ∈ Ioo 0 D, 0 ≤ e z)
+    (hprod : ∀ z ∈ Ioo 0 D, (F z)^2 ≤ e z*m z)
+    (hcoer : ∀ z ∈ Ioo 0 D, chi z ≠ 0 → sigma*e z+(sigma/2)*k^2*m z ≤ dF z) :
+    ((sigma/2)*k^2)*(∫ z in (0:ℝ)..D, (chi z)^2*m z) ≤
+      (2/sigma)*(∫ z in (0:ℝ)..D, (dchi z)^2*m z) := by
+  let H := fun z => (chi z)^2*F z
+  let H1 := fun z => 2*chi z*dchi z*F z+(chi z)^2*dF z
+  let M := fun z => (chi z)^2*m z
+  let N := fun z => (dchi z)^2*m z
+  have hH : ContinuousOn H (Icc 0 D) := (hchi.pow 2).mul hF
+  have hH1 : ContinuousOn H1 (Icc 0 D) :=
+    (((continuousOn_const.mul hchi).mul hdchi).mul hF).add ((hchi.pow 2).mul hdF)
+  have hM : ContinuousOn M (Icc 0 D) := (hchi.pow 2).mul hm
+  have hN : ContinuousOn N (Icc 0 D) := (hdchi.pow 2).mul hm
+  have hderH : ∀ z ∈ Ioo 0 D, HasDerivAt H (H1 z) z := by
+    intro z hz
+    have hh := ((hderchi z hz).pow 2).mul (hderF z hz)
+    convert hh using 1
+    simp [H1, Pi.pow_apply]
+    ring
+  have hI : IntervalIntegrable H1 volume 0 D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ hH1)
+  have hMI : IntervalIntegrable M volume 0 D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ hM)
+  have hNI : IntervalIntegrable N volume 0 D :=
+    ContinuousOn.intervalIntegrable (uIcc_of_le hD.le ▸ hN)
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hD.le hH hderH hI
+  have hz : (∫ z in (0:ℝ)..D, H1 z) = 0 := by
+    rw [hFTC]
+    change (chi D)^2*F D-(chi 0)^2*F 0 = 0
+    rw [h0,hD0,sub_zero]
+  have hi : IntervalIntegrable (fun z => ((sigma/2)*k^2)*M z-(2/sigma)*N z) volume 0 D :=
+    (hMI.const_mul _).sub (hNI.const_mul _)
+  have hle := intervalIntegral.integral_mono_on_of_le_Ioo hD.le hi hI (fun z h =>
+    by simpa [M,N,H1,mul_assoc] using
+      cutoff_flux_pointwise sigma k (chi z) (dchi z) (F z) (dF z) (e z) (m z)
+        hs (he0 z h) (hm0 z h) (hprod z h) (hcoer z h))
+  rw [intervalIntegral.integral_sub (hMI.const_mul _) (hNI.const_mul _),
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hz] at hle
+  exact sub_nonpos.mp hle
+
+#print axioms cross_term_bound
+#print axioms cutoff_flux_pointwise
+#print axioms local_cutoff_energy
+
 #print axioms physical_energy_identity
 
 #print axioms physical_flux_interior

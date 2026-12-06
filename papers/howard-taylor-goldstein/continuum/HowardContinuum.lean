@@ -63,8 +63,7 @@ theorem howard_transform_jet (r rp q q1 q2 n k g g1 g2 : ℂ)
       (q*g) (q1*g+q*g1) (q2*g+2*q1*g1+q*g2) =
     howardJet r rp (q^2) (2*q*q1) (2*q1^2+2*q*q2) n k g g1 g2 := by
   unfold tgJet howardJet
-  field_simp [hq]
-  ring
+  field_simp [hq] <;> ring
 
 /-- Pointwise potential estimate valid also when the numerator is negative. -/
 theorem potential_le (x a B M : ℝ) (ha : 0 < a) (hM : 0 ≤ M)
@@ -195,6 +194,78 @@ theorem integrated_howard_identity
   rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_sub hpint he] at h
   have hz := (mul_eq_zero.mp h).resolve_left (ne_of_gt ha)
   exact (sub_eq_zero.mp hz).symm
+
+/-- Projection of real-parameter complex derivatives onto the real axis. -/
+theorem complex_derivative_re {f : ℝ → ℂ} {d : ℂ} {z : ℝ}
+    (h : HasDerivAt f d z) : HasDerivAt (fun y => (f y).re) d.re z := by
+  simpa [Function.comp_def] using
+    Complex.reCLM.hasFDerivAt.comp_hasDerivAt z h
+
+theorem complex_derivative_im {f : ℝ → ℂ} {d : ℂ} {z : ℝ}
+    (h : HasDerivAt f d z) : HasDerivAt (fun y => (f y).im) d.im z := by
+  simpa [Function.comp_def] using
+    Complex.imCLM.hasFDerivAt.comp_hasDerivAt z h
+
+/-- The integrated identity for an actual complex first-order system.
+The real coefficient A includes the real part of the transformed potential.
+Only the imaginary coefficient is relevant to the energy estimate. -/
+theorem complex_first_order_energy
+    (D a k : ℝ) (rho T x A : ℝ → ℝ)
+    (G G1 F F1 : ℝ → ℂ)
+    (hD : 0 < D) (ha : 0 < a)
+    (h0 : G 0 = 0) (hD0 : G D = 0)
+    (hflux : ContinuousOn (fun z => (F z).im*(G z).re-(F z).re*(G z).im) (Icc 0 D))
+    (hG : ∀ z ∈ Ioo 0 D, HasDerivAt G (G1 z) z)
+    (hF : ∀ z ∈ Ioo 0 D, HasDerivAt F (F1 z) z)
+    (hform : ∀ z ∈ Ioo 0 D,
+      F z = (rho z : ℂ) * (⟨x z, -a⟩ : ℂ) * G1 z)
+    (heq : ∀ z ∈ Ioo 0 D,
+      F1 z = (⟨A z, -k^2*rho z*a+rho z*a*(T z/(x z^2+a^2))⟩ : ℂ) * G z)
+    (he : IntervalIntegrable
+      (energyDensity rho T x (fun z => (G z).re) (fun z => (G z).im)
+        (fun z => (G1 z).re) (fun z => (G1 z).im) a k) volume 0 D)
+    (hp : IntervalIntegrable
+      (potentialDensity rho T x (fun z => (G z).re) (fun z => (G z).im) a) volume 0 D) :
+    (∫ z in (0:ℝ)..D, energyDensity rho T x (fun z => (G z).re) (fun z => (G z).im)
+        (fun z => (G1 z).re) (fun z => (G1 z).im) a k z) =
+      ∫ z in (0:ℝ)..D, potentialDensity rho T x (fun z => (G z).re) (fun z => (G z).im) a z := by
+  apply integrated_howard_identity D a k rho T x A
+    (fun z => (G z).re) (fun z => (G z).im)
+    (fun z => (G1 z).re) (fun z => (G1 z).im)
+    (fun z => (F z).re) (fun z => (F z).im)
+    (fun z => (F1 z).re) (fun z => (F1 z).im)
+    hD ha
+  · simp [h0]
+  · simp [h0]
+  · simp [hD0]
+  · simp [hD0]
+  · exact hflux
+  · exact fun z hz => complex_derivative_re (hG z hz)
+  · exact fun z hz => complex_derivative_im (hG z hz)
+  · exact fun z hz => complex_derivative_re (hF z hz)
+  · exact fun z hz => complex_derivative_im (hF z hz)
+  · intro z hz
+    rw [hform z hz]
+    simp [Complex.mul_re, Complex.mul_im]
+    ring
+  · intro z hz
+    rw [hform z hz]
+    simp [Complex.mul_re, Complex.mul_im]
+    ring
+  · intro z hz
+    change (F1 z).re = _
+    rw [heq z hz]
+    rfl
+  · intro z hz
+    change (F1 z).im = _
+    rw [heq z hz]
+    rfl
+  · exact he
+  · exact hp
+
+#print axioms complex_derivative_re
+#print axioms complex_derivative_im
+#print axioms complex_first_order_energy
 
 #print axioms flux_derivative_algebra
 #print axioms integrated_howard_identity

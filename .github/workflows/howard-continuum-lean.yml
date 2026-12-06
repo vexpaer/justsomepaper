@@ -32,4 +32,18 @@ jobs:
         working-directory: papers/howard-taylor-goldstein/continuum
         run: |
           if grep -En '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]' HowardContinuum.lean; then exit 1; fi
-          lake env lean HowardContinuum.lean
+          set -o pipefail
+          lake env lean HowardContinuum.lean | tee /tmp/howard-axioms.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/howard-axioms.log').read_text()
+          rows = re.findall(r"'HowardContinuum\.howard_end_to_end' depends on axioms: \[([^\]]*)\]", text)
+          assert rows, 'Missing end-to-end main theorem axiom audit'
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for row in rows:
+              axioms = {x.strip() for x in row.split(',') if x.strip()}
+              assert axioms <= allowed, f'Unexpected main theorem axioms: {axioms - allowed}'
+          assert 'sorryAx' not in text, 'Found a placeholder dependency'
+          print('End-to-end main theorem axiom audit passed')
+          PY

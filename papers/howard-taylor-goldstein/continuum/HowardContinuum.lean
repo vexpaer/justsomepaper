@@ -298,10 +298,12 @@ theorem root_hasDerivAt {A : ℝ → ℂ} {b : ℂ} {z : ℝ}
   have hh : (fun y => root (A y)^2) = A := funext fun y => root_sq (A y)
   rw [hh] at hsq
   have hd := hsq.unique hA
-  convert he using 1
-  apply (eq_div_iff (mul_ne_zero (by norm_num : (2:ℂ) ≠ 0) hq)).2
-  change _ * (2 * root (A z)) = b
-  linear_combination hd
+  have hcalc : ((2:ℂ)⁻¹ * A z ^ ((2:ℂ)⁻¹-1)) * b = b/(2*root (A z)) := by
+    apply (eq_div_iff (mul_ne_zero (by norm_num : (2:ℂ) ≠ 0) hq)).2
+    simp only [Nat.cast_ofNat, show (2:ℕ)-1 = 1 by decide, pow_one] at hd
+    linear_combination hd
+  rw [← hcalc]
+  exact he
 
 /-- Differentiating the square-root derivative once more. -/
 theorem root_second_deriv {A B : ℝ → ℂ} {d : ℂ} {z : ℝ}
@@ -351,11 +353,11 @@ theorem original_to_howard_jet
   let g1 := (w1-q1*g)/q
   let g2 := (w2-q2*g-2*q1*g1)/q
   change howardJet r rp A b d n k g g1 g2 = 0
-  have hb : 2*q*q1 = b := by dsimp [q1]; field_simp [hn]
-  have hd : 2*q1^2+2*q*q2 = d := by dsimp [q2]; field_simp [hn]; ring
-  have hw : q*g = w := by dsimp [g]; field_simp [hn]
-  have hw1 : q1*g+q*g1 = w1 := by dsimp [g1]; field_simp [hn]; ring
-  have hw2 : q2*g+2*q1*g1+q*g2 = w2 := by dsimp [g2]; field_simp [hn]; ring
+  have hb : 2*q*q1 = b := by dsimp [q1]; field_simp [hn] <;> ring
+  have hd : 2*q1^2+2*q*q2 = d := by dsimp [q2]; field_simp [hn] <;> ring
+  have hw : q*g = w := by dsimp [g]; field_simp [hn] <;> ring
+  have hw1 : q1*g+q*g1 = w1 := by dsimp [g1]; field_simp [hn] <;> ring
+  have hw2 : q2*g+2*q1*g1+q*g2 = w2 := by dsimp [g2]; field_simp [hn] <;> ring
   have h := howard_transform_jet r rp q q1 q2 n k g g1 g2 hn
   rw [hq,hb,hd,hw,hw1,hw2,hTG,mul_zero] at h
   exact h.symm

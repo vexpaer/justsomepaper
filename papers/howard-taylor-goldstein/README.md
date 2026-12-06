@@ -9,11 +9,15 @@
 - [PDF](paper.pdf), [TeX](paper.tex), [unaltered original delivery](original.zip).
 - Run `lake build` and `python3 verify_howard_conjecture.py` (Lean 4.36.0). The [CI build and independent finite checks passed](https://github.com/vexpaer/justsomepaper/actions/runs/47043984922).
 
+## Mathematical progress (2026-12-06)
+
+[Direct integral proof of critical-layer exclusion](critical-layer-exclusion.md): constructs a zero-free decaying solution using a principal-power integral and ordinary ODE reduction of order. It handles the full line, both half-lines with arbitrary endpoint, and the unstratified limiting case, without Bessel connection or zero theorems. The supplement also clarifies the empty-mode supremum and finite-endpoint trace argument. The original PDF and provisional mathematical status are unchanged; this supplement is not yet formalized.
+
 ## Remaining Lean work
 
 1. Define the continuous Taylor–Goldstein boundary value problem and unstable eigenmodes.
 2. Establish transformed identities and uniform energy/localization estimates.
 3. Prove compactness, nontrivial critical-layer limits and limiting equation.
-4. Formalize Bessel exclusion on the full line and half-lines, derive growth-rate limit, and audit the main theorem's axioms.
+4. Formalize the direct integral exclusion (or the original Bessel route) on the full line and half-lines, derive the growth-rate limit, and audit the main theorem's axioms.
 
 Imported on 2026-12-03 by explicit author request before completion of Lean. Original claims retained in the archive; this README states reviewed scope.

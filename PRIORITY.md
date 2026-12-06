@@ -6,6 +6,9 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [MO 459636 — descriptive set-theoretic complexity of parafinite congruences](papers/mo459636-parafinite-congruences/PRIORITY.md): mathematics 🟡 provisional first complete public resolution of both questions; Lean 🟡 provisional first completed Lean proof of the original finite-language problem. The classical syntactic-congruence construction is prior (Davey et al., 2008); the official OMA statement skeleton still contains sorry.
+
+
 - [Exact all-copy qutrit Werner–Holevo output norm](papers/qutrit-werner-holevo-all-tensor-powers/PRIORITY.md): mathematics 🟡 provisional complete all-copy upper bound; the one-/two-copy values and entangled witness are prior. Exact qubit/qutrit rank-three compression is a separate theorem. No Lean priority claim.
 
 - [Aliabadi Problems 5.5 & 5.6 — quotient-realizable multisets](papers/aliabadi-quotient-realizable-multisets/PRIORITY.md): mathematics 🟡 provisional first proof of Problem 5.5 and provisional first exact class-2 classification for Problem 5.6; Lean 🟡 provisional first formalization. The full arbitrary-group classification of Problem 5.6 remains open; the earlier Problem 7.6 result is weaker.

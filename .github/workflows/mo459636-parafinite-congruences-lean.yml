@@ -1,0 +1,103 @@
+name: MO 459636 — Lean, paper, and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo459636-parafinite-congruences/**'
+      - '.github/workflows/mo459636-parafinite-congruences-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original Lean project
+        run: |
+          mkdir "$RUNNER_TEMP/mo459636"
+          unzip -q papers/mo459636-parafinite-congruences/MO459636_Lean_Source.zip -d "$RUNNER_TEMP/mo459636"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean project and audit theorem axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mo459636/mo459636"
+          lake build
+          lake env lean Main.lean | tee "$RUNNER_TEMP/mo459636/axiom-audit.log"
+          AUDIT_LOG="$RUNNER_TEMP/mo459636/axiom-audit.log" python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          text = Path(os.environ["AUDIT_LOG"]).read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          names = [
+              "MO459636.parafinite_is_sigma03",
+              "MO459636.parafinite_is_borel",
+              "MO459636.Phi_parafinite_iff_infinite",
+              "MO459636.isInf_not_sigma02",
+              "MO459636.parafinite_not_sigma02",
+              "MO459636.mo459636_complete_resolution",
+          ]
+          for name in names:
+              quoted = re.escape("'" + name + "'")
+              m = re.search(quoted + r" depends on axioms: \[([^\]]*)\]", text)
+              if m:
+                  axioms = {x.strip() for x in m.group(1).split(",") if x.strip()}
+              elif re.search(quoted + r" does not depend on any axioms", text):
+                  axioms = set()
+              else:
+                  raise SystemExit(f"Missing axiom audit output for {name}")
+              bad = axioms - allowed
+              if bad:
+                  raise SystemExit(f"Unexpected axioms for {name}: {sorted(bad)}")
+          print("All six main theorem axiom audits passed.")
+          PY
+      - name: Run independent Python verification
+        run: python3 papers/mo459636-parafinite-congruences/verify_mo459636.py
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra
+      - name: Build paper PDF
+        working-directory: papers/mo459636-parafinite-congruences
+        run: |
+          set -euo pipefail
+          pdflatex -interaction=nonstopmode -halt-on-error MO459636_Parafinite_Congruences.tex
+          pdflatex -interaction=nonstopmode -halt-on-error MO459636_Parafinite_Congruences.tex
+          test -s MO459636_Parafinite_Congruences.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mo459636-paper-pdf
+          path: papers/mo459636-parafinite-congruences/MO459636_Parafinite_Congruences.pdf
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mo459636-paper-pdf
+          path: ${{ runner.temp }}/mo459636-release
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo459636-parafinite-congruences-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
+              --title 'Parafinite congruences — MO 459636 — v1.0.0' \
+              --notes 'Provisional first complete public resolution of both original MathOverflow questions. Lean 4.36.0 build, six-theorem axiom audit, Python checks, and PDF build passed. Classical syntactic-congruence terminology is credited to Davey et al. (2008); priority assessments remain provisional.' \
+              "${{ runner.temp }}/mo459636-release/MO459636_Parafinite_Congruences.pdf" \
+              papers/mo459636-parafinite-congruences/MO459636_Parafinite_Congruences.tex \
+              papers/mo459636-parafinite-congruences/MO459636_Lean_Source.zip \
+              papers/mo459636-parafinite-congruences/verify_mo459636.py
+          fi

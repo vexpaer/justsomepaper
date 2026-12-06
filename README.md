@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**142 research paper directories · 33 independent formalizations · 175 indexed projects**
+**142 research paper directories · 34 independent formalizations · 176 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -269,6 +269,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Dilcher–Ulas sparse polynomials, Conjecture 2](formalizations/dilcher-ulas-sparse-poly-conjecture2/) | Prior direct consequence: Cusick–Li–Stănică (2009), Su–Tang–Pott (2012), Dilcher–Ulas (2022); 🟡 provisional Lean priority | CI-triggered dilcher-ulas-sparse-poly-conjecture2-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/dilcher-ulas-sparse-poly-conjecture2-lean.yml) — Gemini build reported passed; replay pending | 🥚 Pending |
 | [Segal — overlay-core bound](formalizations/segal-overlay-core-bound/) | Prior mathematics: [Segal v4 Remark 10.3](https://arxiv.org/html/2606.07668v4#S10); 🟡 provisional Lean priority, core order via edge count | CI-triggered segal-overlay-core-bound-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/segal-overlay-core-bound-lean.yml) | 🥚 Pending |
 | [White–Guy–Scheidler difference necklaces](formalizations/white-guy-scheidler-difference-necklaces/) | Löwenstein–Rautenbach–Soták (2014), Theorems 9–10; 🟡 provisional first equivalent Lean formalization; explicit-bound priority not established | CI-triggered white-guy-scheidler-difference-necklaces-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/white-guy-scheidler-difference-necklaces-lean.yml) | 🥚 Pending |
 | [Zhang–Li uniform prime trees, Question 2](formalizations/zhang-li-uniform-prime-trees/) | Prior mathematics: Zhang–Li (2026-12-01), Theorem 8.89; Kuo–Fu (2010), 41- and 115-term obstructions; 🟡 provisional first Lean formalization of existence | CI-triggered zhang-li-uniform-prime-trees-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/zhang-li-uniform-prime-trees-lean.yml) | 🐇 **D** |

@@ -1,0 +1,60 @@
+name: Dilcher-Ulas Conjecture 2 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/dilcher-ulas-sparse-poly-conjecture2/**'
+      - '.github/workflows/dilcher-ulas-sparse-poly-conjecture2-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original project
+        run: |
+          mkdir "$RUNNER_TEMP/dilcher-c2"
+          unzip -q formalizations/dilcher-ulas-sparse-poly-conjecture2/original.zip -d "$RUNNER_TEMP/dilcher-c2"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dilcher-c2"
+          lake build
+          cat > Audit.lean <<'EOF'
+          import DilcherUlasC2
+          #print axioms DilcherUlasC2.dilcher_ulas_conjecture_2
+          #print axioms DilcherUlasC2.dilcher_ulas_conjecture_2_strict_mono
+          EOF
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          text=open('audit.log').read()
+          for name in ['dilcher_ulas_conjecture_2','dilcher_ulas_conjecture_2_strict_mono']:
+              match=re.search(r"'DilcherUlasC2\."+name+r"' depends on axioms: \[([^\]]*)\]",text)
+              assert match, (name,text)
+              assert set(x.strip() for x in match.group(1).split(',')) <= {'propext','Classical.choice','Quot.sound'}, match.group(1)
+          PY
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=dilcher-ulas-sparse-poly-conjecture2-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false --title 'Dilcher–Ulas Conjecture 2 Lean formalization v1.0.0' --notes 'Provisional first equivalent complete Lean formalization; mathematics follows prior published results (2009, 2012, 2022). Lean build and axiom audit passed.' formalizations/dilcher-ulas-sparse-poly-conjecture2/original.zip formalizations/dilcher-ulas-sparse-poly-conjecture2/paper/manuscript.pdf formalizations/dilcher-ulas-sparse-poly-conjecture2/paper/manuscript.tex formalizations/dilcher-ulas-sparse-poly-conjecture2/verify.py
+          fi

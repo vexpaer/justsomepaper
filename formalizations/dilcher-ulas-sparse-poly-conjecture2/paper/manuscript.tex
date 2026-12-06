@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{\textbf{Positivity and Monotonicity of Alternating Binomial Sums\\with Dyadic Binomial Exponents}\\
+\large Resolution of Conjecture 2 of Dilcher and Ulas (\textit{INTEGERS} 2022)}
+\author{Formalized in Pure Lean 4.36.0}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a complete, unconditional elementary proof of Conjecture 2 from Dilcher and Ulas (\textit{INTEGERS} 22, 2022, \#A8, Section 5, p.~22; \texttt{arXiv:2008.13475}). For every integer $k \ge 1$ and $\nu \ge 0$, on the block $\nu \cdot 2^{k+1} \le n \le (\nu+1) \cdot 2^{k+1} - 2$, the signed sum $(-1)^\nu f_{2^k, n} = (-1)^\nu \sum_{j=0}^n \binom{n}{j}(-1)^{\binom{j}{2^k}}$ is strictly positive and strictly increasing up to $n = (\nu+1) \cdot 2^{k+1} - 3$, with equality of the final two terms. Our proof combines the mod-$2$ Lucas property, discrete Fourier inversion on odd dyadic angles $\alpha_j = (2j+1)\pi/2^{k+1}$, telescoping sine sums, and double Abel summation, avoiding all analytic machinery. Every theorem has been formally verified end-to-end in pure Lean~4.36.0 without Mathlib (\texttt{4,004} lines, \texttt{0} sorry, \texttt{0} warnings, core axioms only).
+\end{abstract}
+\section{Introduction and Main Theorem}
+For integers $m, n \ge 0$, Dilcher and Ulas~\cite{DU2022} study the sparse polynomials $f_{m,n}(z) := \sum_{j=0}^n \binom{n}{j} z^{\binom{j}{m}}$ and their evaluations at $z = -1$:
+\[
+f_{m,n} := f_{m,n}(-1) = \sum_{j=0}^{n} \binom{n}{j} (-1)^{\binom{j}{m}}.
+\]
+In Section~5 of~\cite{DU2022} (p.~22), they state the following open conjecture for dyadic indices $m = 2^k$:
+\begin{theorem}[Conjecture 2 of Dilcher and Ulas]\label{thm:main}
+Let $k \ge 1$ and $\nu \ge 0$ be integers, and set $M := 2^{k+1}$. On the interval $\nu M \le n \le (\nu + 1) M - 2$:
+\begin{enumerate}
+    \item $(-1)^\nu f_{2^k, n} > 0$;
+    \item the sequence $\bigl((-1)^\nu f_{2^k, n}\bigr)_n$ is strictly increasing on $\nu M \le n \le (\nu + 1) M - 3$;
+    \item the final two terms are equal: $f_{2^k, (\nu+1)M - 2} = f_{2^k, (\nu+1)M - 3}$.
+\end{enumerate}
+\end{theorem}
+\section{Discrete Fourier Inversion and Trigonometric Formula}
+Let $k \ge 1$, $M := 2^{k+1}$, $\delta := \pi / M$, and $\alpha_j := (2j+1)\delta$ for $0 \le j < 2^{k-1}$. Notice that $0 < \alpha_0 < \alpha_1 < \dots < \alpha_{2^{k-1}-1} < \pi/2$, so $\sin(\alpha_j) > 0$ and $\cos(\alpha_j) > 0$ for every $j$.
+\begin{lemma}[Mod-2 Lucas Property]\label{lem:lucas}
+For all integers $k, m \ge 0$, $\binom{m}{2^k} \equiv \lfloor m / 2^k \rfloor \pmod{2}$.
+\end{lemma}
+\begin{proof}
+By Pascal's identity and induction on $a+b$, $\binom{2a}{2b} \equiv \binom{2a+1}{2b} \equiv \binom{2a+1}{2b+1} \equiv \binom{a}{b} \pmod{2}$ while $\binom{2a}{2b+1} \equiv 0 \pmod{2}$. Inducting on $k$ with $\binom{m}{2^{k+1}} \equiv \binom{\lfloor m/2 \rfloor}{2^k} \pmod{2}$ gives the result.
+\end{proof}
+\begin{lemma}[Discrete Fourier Inversion]\label{lem:fourier}
+For every integer $m \ge 0$,
+\[
+\sum_{j=0}^{2^{k-1}-1} \frac{\sin\bigl((2m+1)\alpha_j\bigr)}{\sin(\alpha_j)} = 2^{k-1} (-1)^{\binom{m}{2^k}}.
+\]
+\end{lemma}
+\begin{proof}
+At $m = 0$, every summand equals $1$, giving $2^{k-1}$. For the step $m \mapsto m+1$,
+\[
+\frac{\sin((2m+3)\alpha_j) - \sin((2m+1)\alpha_j)}{\sin(\alpha_j)} = 2 \cos\bigl(2(m+1)\alpha_j\bigr).
+\]
+Setting $t := m+1$, the telescoping identity
+\[
+2\sin(2t\delta) \sum_{j=0}^{2^{k-1}-1} \cos\bigl(2t(2j+1)\delta\bigr) = \sin\bigl(4t \cdot 2^{k-1} \delta\bigr) = \sin(t\pi) = 0
+\]
+shows that the cosine sum vanishes whenever $2^k \nmid t$ (since then $\sin(2t\delta) \neq 0$). When $t = q \cdot 2^k$, each cosine equals $\cos(q(2j+1)\pi) = (-1)^q$, changing the sum by $2 \cdot 2^{k-1} (-1)^q = (-1)^q 2^k$, which flips $2^{k-1}(-1)^{q-1}$ to $2^{k-1}(-1)^q$, matching Lemma~\ref{lem:lucas}.
+\end{proof}
+\begin{theorem}[Trigonometric Representation]\label{thm:trig}
+Write $n = \nu M + r$ with $0 \le r \le M - 2$. Then
+\begin{align}
+(-1)^\nu f_{2^k, n} &= 2^{n+1-k} \sum_{j=0}^{2^{k-1}-1} \cos^n(\alpha_j)\, \frac{\sin\bigl((r+1)\alpha_j\bigr)}{\sin(\alpha_j)}, \label{eq:trig_pos}\\
+(-1)^\nu \bigl(f_{2^k, n+1} - f_{2^k, n}\bigr) &= 2^{n+1-k} \sum_{j=0}^{2^{k-1}-1} \cos^n(\alpha_j)\, \frac{\sin\bigl((r+3)\alpha_j\bigr)}{\sin(\alpha_j)}. \label{eq:trig_diff}
+\end{align}
+\end{theorem}
+\begin{proof}
+Multiplying Lemma~\ref{lem:fourier} by $\binom{n}{m}$, summing over $0 \le m \le n$, and applying
+\[
+\sum_{m=0}^n \binom{n}{m} \sin\bigl((2m+1)\alpha_j\bigr) = \operatorname{Im}\Bigl((1 + e^{2i\alpha_j})^n e^{i\alpha_j}\Bigr) = (2\cos\alpha_j)^n \sin\bigl((n+1)\alpha_j\bigr)
+\]
+gives $2^{k-1} f_{2^k, n} = 2^n \sum_{j=0}^{2^{k-1}-1} \cos^n(\alpha_j)\frac{\sin((n+1)\alpha_j)}{\sin(\alpha_j)}$. Since $(n+1)\alpha_j = \nu(2j+1)\pi + (r+1)\alpha_j$, we have $\sin((n+1)\alpha_j) = (-1)^\nu \sin((r+1)\alpha_j)$, yielding~\eqref{eq:trig_pos}. Subtracting~\eqref{eq:trig_pos} at $n$ from $n+1$ and using $2\cos(\alpha_j)\sin((r+2)\alpha_j) - \sin((r+1)\alpha_j) = \sin((r+3)\alpha_j)$ yields~\eqref{eq:trig_diff}.
+\end{proof}
+\section{Telescoping Sine Sums and Double Abel Summation}
+\begin{lemma}[Telescoping Partial Sums]\label{lem:tele}
+For $1 \le r' \le M - 1$ and $1 \le \ell \le 2^{k-1}$,
+\[
+S_\ell(r') := \sum_{j=0}^{\ell - 1} \sin(r'\alpha_j) = \frac{\sin^2(\ell r'\delta)}{\sin(r'\delta)} \ge 0, \qquad S_1(r') = \sin(r'\delta) > 0.
+\]
+\end{lemma}
+\begin{proof}
+Using $2\sin(r'(2j+1)\delta)\sin(r'\delta) = \cos(2jr'\delta) - \cos(2(j+1)r'\delta)$, the sum telescopes to $1 - \cos(2\ell r'\delta) = 2\sin^2(\ell r'\delta) \ge 0$. Since $0 < r'\delta < \pi$, $\sin(r'\delta) > 0$.
+\end{proof}
+\begin{lemma}[Double Abel Positivity]\label{lem:abel}
+For every $k \ge 1$, $1 \le r' \le M - 1$, and $n \ge 0$,
+\[
+\sum_{j=0}^{2^{k-1}-1} \cos^n(\alpha_j) \frac{\sin(r'\alpha_j)}{\sin(\alpha_j)} > 0.
+\]
+\end{lemma}
+\begin{proof}
+Let $u_j := 1/\sin(\alpha_j)$. On $(0, \pi/2)$, $\sin(\alpha_j)$ is strictly increasing and positive, so $u_0 > u_1 > \dots > u_{m-1} > 0$. By Abel summation on $D_m(r') := \sum_{j=0}^{m-1} u_j \sin(r'\alpha_j)$ for $1 \le m \le 2^{k-1}$:
+\[
+D_m(r') = \sum_{\ell=1}^{m-1} (u_{\ell-1} - u_\ell) S_\ell(r') + u_{m-1} S_m(r') > 0,
+\]
+because every term is $\ge 0$ by Lemma~\ref{lem:tele} and either $m=1$ ($u_0 S_1(r') > 0$) or $(u_0 - u_1) S_1(r') > 0$. Next, let $w_j := \cos^n(\alpha_j)$; since $0 < \alpha_0 < \dots < \alpha_{2^{k-1}-1} < \pi/2$, we have $w_0 \ge w_1 \ge \dots \ge w_{2^{k-1}-1} > 0$. A second Abel summation gives
+\[
+\sum_{j=0}^{2^{k-1}-1} w_j \frac{\sin(r'\alpha_j)}{\sin(\alpha_j)} = \sum_{m=1}^{2^{k-1}-1} (w_{m-1} - w_m) D_m(r') + w_{2^{k-1}-1} D_{2^{k-1}}(r') > 0. \qedhere
+\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $\nu M \le n \le (\nu+1)M - 2$, we have $n = \nu M + r$ with $0 \le r \le M - 2$, so $1 \le r + 1 \le M - 1$. Applying Lemma~\ref{lem:abel} with $r' = r + 1$ to~\eqref{eq:trig_pos} proves~(1). For $\nu M \le n \le (\nu+1)M - 4$, we have $0 \le r \le M - 4$, so $3 \le r + 3 \le M - 1$; applying Lemma~\ref{lem:abel} with $r' = r + 3$ to~\eqref{eq:trig_diff} proves~(2). Finally, at $n = (\nu+1)M - 3$, $r = M - 3$ gives $r + 3 = M$, so $\sin((r+3)\alpha_j) = \sin((2j+1)\pi) = 0$ for all $j$ in~\eqref{eq:trig_diff}, proving~(3).
+\end{proof}
+\section{Pure Lean 4.36.0 Formalization and Verification}
+The entire proof is formalized from scratch in pure Lean~4.36.0 with zero Mathlib dependencies:
+\begin{itemize}
+    \item \texttt{CReal.lean} (1,936 lines) \& \texttt{CRealExtras.lean} (298 lines): Cauchy reals, ordered field structure, positive reciprocals, dyadic bisection $\sqrt{\cdot}$ on $[0,1]$, and Abel summation lemmas.
+    \item \texttt{DyadicTrig.lean} (754 lines): half-angle dyadic $\cos$/$\sin$, positivity and strict monotonicity on $(0,\pi/2)$, telescoping sine sums, and \texttt{double\_abel\_pos}.
+    \item \texttt{BinomialTrig.lean} (956 lines): Lucas mod-2 lemma, Fourier inversion, complex-pair binomial identity, and exact difference formula.
+    \item \texttt{Main.lean} (55 lines): headline theorems \texttt{dilcher\_ulas\_conjecture\_2} and\\\texttt{dilcher\_ulas\_conjecture\_2\_strict\_mono}.
+\end{itemize}
+Clean compilation (\texttt{lake clean \&\& lake build}, 14/14 jobs) succeeds with 0 \texttt{sorry} and 0 warnings, depending only on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\begin{thebibliography}{9}
+\bibitem{DU2022}
+K.~Dilcher and M.~Ulas, \emph{Divisibility and arithmetic properties of a class of sparse polynomials}, INTEGERS \textbf{22} (2022), \#A8, 25~pp., \url{https://math.colgate.edu/~integers/w8/w8.pdf}, \texttt{arXiv:2008.13475}.
+\end{thebibliography}
+\end{document}

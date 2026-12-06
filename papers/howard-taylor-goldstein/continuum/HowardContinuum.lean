@@ -294,13 +294,15 @@ theorem root_hasDerivAt {A : ℝ → ℂ} {b : ℂ} {z : ℝ}
   have he : HasDerivAt (fun y => root (A y))
       (((2:ℂ)⁻¹ * A z ^ ((2:ℂ)⁻¹-1)) * b) z := by
     simpa [root, Function.comp_def, smul_eq_mul] using h
-  have hsq := he.pow 2
-  have hh : (fun y => root (A y)^2) = A := funext fun y => root_sq (A y)
+  have hsq := he.mul he
+  have hh : (fun y => root (A y)) * (fun y => root (A y)) = A := by
+    funext y
+    change root (A y) * root (A y) = A y
+    rw [← pow_two, root_sq]
   rw [hh] at hsq
   have hd := hsq.unique hA
   have hcalc : ((2:ℂ)⁻¹ * A z ^ ((2:ℂ)⁻¹-1)) * b = b/(2*root (A z)) := by
     apply (eq_div_iff (mul_ne_zero (by norm_num : (2:ℂ) ≠ 0) hq)).2
-    simp only [Nat.cast_ofNat, show (2:ℕ)-1 = 1 by decide, pow_one] at hd
     linear_combination hd
   rw [← hcalc]
   exact he
@@ -332,7 +334,7 @@ theorem quotient_second_jet {W W1 q q1 : ℝ → ℂ} {w2 q2 : ℂ} {z : ℝ}
       ((w2-q2*(W z/q z)-2*q1 z*((W1 z-q1 z*(W z/q z))/q z))/q z) z := by
   have hG := quotient_first_jet hW hq hn
   have hd := (hW1.sub (hq1.mul hG)).div hq hn
-  convert hd using 1 <;> field_simp [hn] <;> ring
+  convert hd using 1 <;> simp only [Pi.sub_apply, Pi.mul_apply] <;> field_simp [hn] <;> ring
 
 /-- Pointwise transformation of actual original jets, not an assumption
 that the transformed residual is zero. -/

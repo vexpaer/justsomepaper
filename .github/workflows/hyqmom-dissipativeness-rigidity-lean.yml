@@ -1,0 +1,46 @@
+name: HyQMOM dissipativeness rigidity
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/hyqmom-dissipativeness-rigidity/**'
+      - '.github/workflows/hyqmom-dissipativeness-rigidity-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/hyqmom-dissipativeness-rigidity/**'
+      - '.github/workflows/hyqmom-dissipativeness-rigidity-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify algebraic core
+        run: |
+          unzip -q 'papers/hyqmom-dissipativeness-rigidity/round23_hyqmom_rigidity_complete.zip' -d /tmp/hyqmom
+          cd /tmp/hyqmom/round23_hyqmom_rigidity/lean_hyqmom
+          lake build
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' HyQMOM HyQMOM.lean; then exit 1; fi
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=hyqmom-dissipativeness-rigidity-v1.0.0
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "HyQMOM dissipativeness rigidity v1.0.0" --notes-file 'papers/hyqmom-dissipativeness-rigidity/RELEASE_NOTES.md' 'papers/hyqmom-dissipativeness-rigidity/hyqmom_rigidity.pdf' 'papers/hyqmom-dissipativeness-rigidity/round23_hyqmom_rigidity_complete.zip'
+          fi

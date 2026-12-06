@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**138 research paper directories · 31 independent formalizations · 169 indexed projects**
+**139 research paper directories · 31 independent formalizations · 170 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 3 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -217,10 +217,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Explicit $3\times 3$ and all-$n\ge 3$ counterexamples disproving the conjecture, an $n=2$ exact identity with equality iff $[A,B]=0$, and an $\Omega(\log n)$ lower bound showing no dimension-free constant exists | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/yanagi-trace-inequality-conjecture-v1.0.0) | [![Yanagi Trace](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/yanagi-trace-inequality-conjecture-lean.yml?branch=main&label=Yanagi%20Trace)](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml) | 🐈 **P** |
 | [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/q-commutator-parameter-counterexamples-v1.0.0) | [![q-Commutator](https://img.shields.io/badge/Matrix%20Lean%20audit-passed-brightgreen?label=q-Commutator)](https://github.com/vexpaer/justsomepaper/actions/runs/47043984638/job/144039071065) | 🐈 **P** |
 
-### Dynamical systems and fluid mechanics (12)
+### Dynamical systems and fluid mechanics (13)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Generalized HyQMOM — dissipativeness rigidity](papers/hyqmom-dissipativeness-rigidity/) | 🟡 Provisional first necessity proof: Yong condition (III) iff γ=1 for n≥2; explicit high-frequency growth and universal high-Mach instability. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/hyqmom-dissipativeness-rigidity-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/hyqmom-dissipativeness-rigidity-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/hyqmom-dissipativeness-rigidity-lean.yml) Algebraic core; spectral/matrix bridges external. | 🥚 Pending |
 | [2D-GHSWME arbitrary-order hyperbolicity](papers/ghswme-global-hyperbolicity/) | Provisional first all-order proof for the intended rotationally invariant model: global hyperbolicity and strict hyperbolicity off the degenerate first-moment level | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/ghswme-global-hyperbolicity-v1.0.0) | [![2D-GHSWME](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ghswme-global-hyperbolicity.yml?branch=main&label=2D-GHSWME)](https://github.com/vexpaer/justsomepaper/actions/workflows/ghswme-global-hyperbolicity.yml) | 🦌 **A** |
 | [HKY 2020/2022 — no-slip bottom-at-rest instability](papers/hky2020-noslip-shallow-water-instability/) | Provisional first all-order proof of the N≥3 instability problem; exact HSWME/β-HSWME and general SWLME Froude dichotomies, including the quadratic SWLME window 5/17 < Fr² < 5/2. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/hky2020-noslip-shallow-water-instability-v1.0.0) | [![HKY 2020](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/hky2020-noslip-shallow-water-instability.yml?branch=main&label=HKY%202020)](https://github.com/vexpaer/justsomepaper/actions/workflows/hky2020-noslip-shallow-water-instability.yml) | 🦌 **A** |
 | [Roberts four-vortex symmetric kite stability (2018)](papers/roberts-kite-four-vortex-stability/) | Computer-assisted mathematical classification, including nonlinear stability throughout C1’s elliptic region and at its Hamiltonian–Hopf endpoint. Lean verifies the physical C1 reduction, spectral and nonlinear orbital instability results on the unstable branch, and the actual symplectic quartic normal form with a uniform fifth-order remainder. The quartic sign and full nonlinear stability classification remain outside Lean coverage. | [v0.2.1](https://github.com/vexpaer/justsomepaper/releases/tag/roberts-kite-four-vortex-stability-v0.2.1) | [![Roberts 2018](https://img.shields.io/badge/Scoped%20Lean%20audit-passed-brightgreen?label=Roberts%202018)](https://github.com/vexpaer/justsomepaper/actions/runs/47083324691) | 🦌 **A** |

@@ -1027,6 +1027,99 @@ theorem filteredRankTwo (B : Matrix n n ℂ)
     (a 0) (a 1) (ha 0) (ha 1) hn hB hBn hJ hD
   nlinarith only [h]
 
+
+/-- Reference matrix is exactly a Kronecker product with the identity. -/
+theorem referenceKronecker (B : Matrix n n ℂ) :
+    referenceOperator (m := m) B = Matrix.kronecker (1 : Matrix m m ℂ) B := by
+  ext ⟨i,k⟩ ⟨j,l⟩
+  change (if i=j then B k l else 0) = (1 : Matrix m m ℂ) i j * B k l
+  by_cases hij : i=j <;> simp [Matrix.one_apply,hij]
+
+theorem referenceOne :
+    referenceOperator (m := m) (1 : Matrix n n ℂ) = 1 := by
+  rw [referenceKronecker]
+  exact Matrix.one_kronecker_one
+
+theorem referenceAdjoint (B : Matrix n n ℂ) :
+    (referenceOperator (m := m) B)ᴴ = referenceOperator Bᴴ := by
+  rw [referenceKronecker,Matrix.conjTranspose_kronecker,Matrix.conjTranspose_one,
+    ← referenceKronecker]
+
+theorem referenceMul (B C : Matrix n n ℂ) :
+    referenceOperator (m := m) B * referenceOperator C = referenceOperator (B*C) := by
+  rw [referenceKronecker,referenceKronecker,← Matrix.mul_kronecker_mul,Matrix.mul_one,
+    ← referenceKronecker]
+
+theorem referenceMulVec (C : Matrix n n ℂ) (x : m → ℂ) (y : n → ℂ) :
+    referenceOperator C *ᵥ productVector x y = productVector x (C *ᵥ y) := by
+  classical
+  ext ⟨i,k⟩
+  simp only [Matrix.mulVec, dotProduct,referenceOperator,productVector,Fintype.sum_prod_type,
+    ite_mul,zero_mul]
+  rw [Finset.sum_eq_single i]
+  · simp only [ite_true]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro l hl
+    ring
+  · intro j hj hne
+    have hne' : i ≠ j := Ne.symm hne
+    simp [hne']
+  · simp
+
+/-- A second-party congruence preserves positivity on all genuine product vectors. -/
+theorem productPositiveReferenceCongruence (C : Matrix n n ℂ)
+    (J : Matrix (m × n) (m × n) ℂ) (hJ : productPositive J) :
+    productPositive ((referenceOperator C)ᴴ * J * referenceOperator C) := by
+  refine ⟨Matrix.isHermitian_conjTranspose_mul_mul _ hJ.1, ?_⟩
+  intro x y
+  have h := hJ.2 x (C *ᵥ y)
+  rw [← referenceMulVec C x y] at h
+  simpa only [Matrix.star_mulVec,Matrix.dotProduct_mulVec,Matrix.vecMul_vecMul] using h
+
+def secondFiltered (C : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ) :
+    Matrix (m × n) (m × n) ℂ :=
+  (referenceOperator C)ᴴ * J * referenceOperator C
+
+theorem secondFilteredPsd (C : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ)
+    (hJ : J.PosSemidef) : (secondFiltered C J).PosSemidef :=
+  hJ.conjTranspose_mul_mul_same _
+
+/-- The overlap constraint I−J ≥ 0 on product vectors is transported through
+the actual second-party filter, deriving the required I⊗B−J_filtered constraint. -/
+theorem secondFilteredDeficit (C : Matrix n n ℂ) (J : Matrix (m × n) (m × n) ℂ)
+    (hD : productPositive (1-J)) :
+    productPositive (referenceOperator (Cᴴ*C)-secondFiltered C J) := by
+  have h := productPositiveReferenceCongruence C (1-J) hD
+  rw [Matrix.mul_sub,Matrix.mul_one,Matrix.sub_mul,referenceAdjoint,referenceMul] at h
+  unfold secondFiltered
+  rw [referenceAdjoint]
+  exact h
+
+/-- Normalized filtered rank-three inequality directly from the original
+positive bipartite operator and its product-positive identity deficit. -/
+theorem originalFilteredRankThree (C : Matrix n n ℂ)
+    (J : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) (a : Fin 3 → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hn : a 0^2+a 1^2+a 2^2=1)
+    (hC : tracePair (Cᴴ*C) (Cᴴ*C) = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J)) :
+    tracePair (firstFiltered a (secondFiltered C J))
+      (firstFiltered a (secondFiltered C J)) ≤ 4/3 := by
+  exact filteredRankThree (Cᴴ*C) (secondFiltered C J) a ha hn
+    (Matrix.posSemidef_conjTranspose_mul_self C) hC
+    (secondFilteredPsd C J hJ) (secondFilteredDeficit C J hD)
+
+theorem originalFilteredRankTwo (C : Matrix n n ℂ)
+    (J : Matrix (Fin 2 × n) (Fin 2 × n) ℂ) (a : Fin 2 → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hn : a 0^2+a 1^2=1)
+    (hC : tracePair (Cᴴ*C) (Cᴴ*C) = 1)
+    (hJ : J.PosSemidef) (hD : productPositive (1-J)) :
+    tracePair (firstFiltered a (secondFiltered C J))
+      (firstFiltered a (secondFiltered C J)) ≤ 1 := by
+  exact filteredRankTwo (Cᴴ*C) (secondFiltered C J) a ha hn
+    (Matrix.posSemidef_conjTranspose_mul_self C) hC
+    (secondFilteredPsd C J hJ) (secondFilteredDeficit C J hD)
+
 end Bipartite
 
 end SharpSeparable

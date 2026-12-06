@@ -75,3 +75,14 @@ import SharpSeparable
 #print axioms SharpSeparable.filteredTraceSum
 #print axioms SharpSeparable.filteredRankThree
 #print axioms SharpSeparable.filteredRankTwo
+
+#print axioms SharpSeparable.referenceKronecker
+#print axioms SharpSeparable.referenceOne
+#print axioms SharpSeparable.referenceAdjoint
+#print axioms SharpSeparable.referenceMul
+#print axioms SharpSeparable.referenceMulVec
+#print axioms SharpSeparable.productPositiveReferenceCongruence
+#print axioms SharpSeparable.secondFilteredPsd
+#print axioms SharpSeparable.secondFilteredDeficit
+#print axioms SharpSeparable.originalFilteredRankThree
+#print axioms SharpSeparable.originalFilteredRankTwo

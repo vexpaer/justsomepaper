@@ -1085,8 +1085,8 @@ theorem saturatedPairSupport (B P Q T H L : Matrix n n ℂ)
       Real.sqrt (tracePair (B-P) P)*Real.sqrt (tracePair (B-Q) Q)+
       Real.sqrt (tracePair B P)*Real.sqrt (tracePair B Q)-tracePair P Q) :
     T*H=0 ∧ H*T=0 ∧ T*L=0 ∧ L*T=0 ∧ T*P=0 ∧ T*Q=0 ∧
-      H*H=RCLike.ofReal (K := ℂ) (1/4:ℝ) • ((P+Q)*(P+Q)) ∧
-      L*L=RCLike.ofReal (K := ℂ) (1/4:ℝ) • ((P+Q)*(P+Q)) := by
+      H*H=(1/4:ℂ) • ((P+Q)*(P+Q)) ∧
+      L*L=(1/4:ℂ) • ((P+Q)*(P+Q)) := by
   let R := weightedAverage 1 (B-P) (B-Q)
   let S := weightedAverage 1 P Q
   have hR : R.PosSemidef := weightedAveragePsd 1 (by norm_num) _ _ hUP hUQ
@@ -1142,7 +1142,7 @@ theorem saturatedPairSupport (B P Q T H L : Matrix n n ℂ)
   have hRSprod : R*S=S*S := by
     have hR' : R=S+T := by rw [add_comm]; exact sub_eq_iff_eq_add.mp hRS
     rw [hR',Matrix.add_mul,hTS,add_zero]
-  have hSS : S*S=RCLike.ofReal (K := ℂ) (1/4:ℝ) • ((P+Q)*(P+Q)) := by
+  have hSS : S*S=(1/4:ℂ) • ((P+Q)*(P+Q)) := by
     have hS' : S=(1/2:ℂ) • (P+Q) := by
       ext i j
       simp [S,weightedAverage,Matrix.smul_apply,Matrix.add_apply,smul_eq_mul]
@@ -3413,7 +3413,8 @@ theorem secondFilteredBlockDiagonal {m : Type*} [Fintype m] [DecidableEq m]
     operatorBlock (secondFiltered (secondDiagonal b) J) i j =
       secondDiagonal b*operatorBlock J i j*secondDiagonal b := by
   unfold secondFiltered
-  rw [referenceAdjoint,(realDiagonalHermitian (fun i => Real.sqrt (b i))).eq]
+  have hC : (secondDiagonal b).IsHermitian := realDiagonalHermitian _
+  rw [referenceAdjoint,hC.eq]
   unfold secondDiagonal
   rw [referenceDiagonalMatrix]
   ext k l

@@ -3643,6 +3643,12 @@ theorem saturatedOperatorPartialIsometries (a : Fin 3 → ℝ) (b : n → ℝ)
   obtain ⟨_,_,_,_,_,hsupport⟩ := saturatedFilteredDefects B F a ha han
     (Matrix.posSemidef_conjTranspose_mul_self C) (secondDiagonalNorm b (fun i => (hb i).le) hbn)
     (secondFilteredPsd C J hJ) (secondFilteredDeficit C J hD) he
+  change ∀ i j : Fin 3, i≠j →
+    E j*operatorBlock J i j=operatorBlock J i j ∧
+    operatorBlock J i j*E i=operatorBlock J i j ∧
+    (operatorBlock J i j)ᴴ*operatorBlock J i j=E i ∧
+    operatorBlock J i j*(operatorBlock J i j)ᴴ=E j ∧
+    operatorBlock J i j*C=C*operatorBlock J i j
   intro i j hij
   obtain ⟨k,hik,hjk⟩ : ∃ k : Fin 3, i≠k ∧ j≠k := by
     fin_cases i <;> fin_cases j <;> try contradiction <;> decide
@@ -3668,7 +3674,9 @@ theorem saturatedOperatorPartialIsometries (a : Fin 3 → ℝ) (b : n → ℝ)
     change C*(C*(E k*Y))=C*(C*0)
     simp only [Matrix.mul_zero]
     calc
-      _=P k*Y := by rw [hP,hcom]; noncomm_ring
+      _=C*(C*E k)*Y := by noncomm_ring
+      _=C*(E k*C)*Y := by rw [hcom k]
+      _=P k*Y := by rw [hP]; noncomm_ring
       _=0 := hPY
   -- derive both complementary zero products directly by cancelling B
   have hEkZ : E k*Z=0 := by
@@ -3690,7 +3698,9 @@ theorem saturatedOperatorPartialIsometries (a : Fin 3 → ℝ) (b : n → ℝ)
     change C*(Z*E k)*C=C*0*C
     rw [Matrix.mul_zero,Matrix.zero_mul]
     calc
-      _=(C*Z*C)*E k := by rw [← hcom]; noncomm_ring
+      _=C*Z*(E k*C) := by noncomm_ring
+      _=C*Z*(C*E k) := by rw [hcom k]
+      _=(C*Z*C)*E k := by noncomm_ring
       _=0 := h'
   obtain ⟨hEjZ,hZEi⟩ := supportFromPartition (E i) (E j) (E k) Z
     (projectionPartitionPermute E hs i j k hij hik hjk) hEiZ hEkZ hZEj hZEk
@@ -3704,20 +3714,28 @@ theorem saturatedOperatorPartialIsometries (a : Fin 3 → ℝ) (b : n → ℝ)
     rw [hP,← Matrix.mul_assoc (E r) (C*E r) C,← Matrix.mul_assoc (E r) C (E r),hcom,
       Matrix.mul_assoc C (E r) (E r),hi]
   have hPE (r : Fin 3) : P r*E r=P r := by
-    rw [hP,Matrix.mul_assoc (C*E r) C (E r),← hcom,← Matrix.mul_assoc (C*E r) (E r) C,
-      Matrix.mul_assoc C (E r) (E r),hi]
+    rw [hP]
+    calc
+      _=C*E r*(C*E r) := by noncomm_ring
+      _=C*E r*(E r*C) := by rw [hcom r]
+      _=C*(E r*E r)*C := by noncomm_ring
+      _=_ := by rw [hi r]
   have hEP0 (r s : Fin 3) (hrs : r≠s) : E r*P s=0 := by
     rw [hP,← Matrix.mul_assoc (E r) (C*E s) C,← Matrix.mul_assoc (E r) C (E s),hcom,
       Matrix.mul_assoc C (E r) (E s),ho r s hrs,Matrix.mul_zero,Matrix.zero_mul]
   have hPE0 (r s : Fin 3) (hrs : r≠s) : P r*E s=0 := by
-    rw [hP,Matrix.mul_assoc (C*E r) C (E s),← hcom,← Matrix.mul_assoc (C*E r) (E s) C,
-      Matrix.mul_assoc C (E r) (E s),ho r s hrs,Matrix.mul_zero,Matrix.zero_mul]
+    rw [hP]
+    calc
+      _=C*E r*(C*E s) := by noncomm_ring
+      _=C*E r*(E s*C) := by rw [hcom s]
+      _=C*(E r*E s)*C := by noncomm_ring
+      _=0 := by rw [ho r s hrs,Matrix.mul_zero,Matrix.zero_mul]
   obtain ⟨hY1,hY2⟩ := supportedSquareRigidity (P i) (P j) Y (hPiH i) (hPiH j)
     (E i) (E j) (hE i) (hE j) (ho i j hij) (ho j i (Ne.symm hij))
     (hEP i) (hPE i) (hEP j) (hPE j) (hEP0 i j hij) (hPE0 j i (Ne.symm hij))
     (hEP0 j i (Ne.symm hij)) (hPE0 i j hij) hEjY hYEi hHs
-  rw [hYC,hP,hP] at hY1
-  rw [hYC,hP,hP] at hY2
+  rw [hYC,hP i] at hY1
+  rw [hYC,hP j] at hY2
   obtain ⟨hZ1,hZ2,hZC⟩ := unfilterWeightedPartialIsometry b hb (E i) (E j) Z
     (hE i) (hE j) (hi i) (hi j) (hcom i) (hcom j) hEjZ hZEi hY1 hY2
   exact ⟨hEjZ,hZEi,hZ1,hZ2,hZC⟩

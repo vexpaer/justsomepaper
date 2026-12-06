@@ -721,4 +721,33 @@ theorem c1_weighted_remainder_actual_C1_bounds {R : C1Phase → ℝ}
   rw [(c1_weighted_remainder_hasFDerivAt R t y hd).fderiv]
   exact hbd t ht htr y hy
 
+
+/-- The third and fourth full derivatives of the analytic energy remainder
+retain orders three and two, respectively. These are operator-norm
+estimates, not merely radial derivatives. -/
+theorem c1_analytic_remainder_higher_derivative_order {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6) :
+    ((fderiv ℝ (fderiv ℝ (fderiv ℝ R))) =O[𝓝 0] fun x => ‖x‖^3) ∧
+    ((fderiv ℝ (fderiv ℝ (fderiv ℝ (fderiv ℝ R)))) =O[𝓝 0] fun x => ‖x‖^2) := by
+  have h1 : (fderiv ℝ R) =O[𝓝 0] fun x => ‖x‖^5 :=
+    c1_analytic_fderiv_order hA (n := 5) hR
+  have h2 : (fderiv ℝ (fderiv ℝ R)) =O[𝓝 0] fun x => ‖x‖^4 :=
+    c1_analytic_fderiv_order hA.fderiv (n := 4) h1
+  have h3 : (fderiv ℝ (fderiv ℝ (fderiv ℝ R))) =O[𝓝 0] fun x => ‖x‖^3 :=
+    c1_analytic_fderiv_order hA.fderiv.fderiv (n := 3) h2
+  exact ⟨h3, c1_analytic_fderiv_order hA.fderiv.fderiv.fderiv (n := 2) h3⟩
+
+/-- Fifth and sixth derivatives retain orders one and zero. -/
+theorem c1_analytic_remainder_top_derivative_order {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6) :
+    ((fderiv ℝ (fderiv ℝ (fderiv ℝ (fderiv ℝ (fderiv ℝ R))))) =O[𝓝 0]
+      fun x => ‖x‖^1) ∧
+    ((fderiv ℝ (fderiv ℝ (fderiv ℝ (fderiv ℝ (fderiv ℝ (fderiv ℝ R)))))) =O[𝓝 0]
+      fun x => ‖x‖^0) := by
+  obtain ⟨_, h4⟩ := c1_analytic_remainder_higher_derivative_order hA hR
+  have h5 : (fderiv ℝ (fderiv ℝ (fderiv ℝ (fderiv ℝ (fderiv ℝ R))))) =O[𝓝 0]
+      fun x => ‖x‖^1 :=
+    c1_analytic_fderiv_order hA.fderiv.fderiv.fderiv.fderiv (n := 1) h4
+  exact ⟨h5, c1_analytic_fderiv_order hA.fderiv.fderiv.fderiv.fderiv.fderiv (n := 0) h5⟩
+
 end KiteDynamics

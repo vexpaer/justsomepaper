@@ -1,0 +1,61 @@
+name: Bousso AD-rings
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/bousso-ad-rings/**'
+      - '.github/workflows/bousso-ad-rings-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/bousso-ad-rings/**'
+      - '.github/workflows/bousso-ad-rings-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract and build
+        run: |
+          mkdir -p /tmp/bousso-ad
+          unzip -q 'papers/bousso-ad-rings/Bousso_AD_Rings_Complete.zip' -d /tmp/bousso-ad
+          cd /tmp/bousso-ad/lean4
+          lake clean
+          lake build
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' .; then exit 1; fi
+      - name: Prepare release assets
+        run: |
+          mkdir -p build
+          cp /tmp/bousso-ad/manuscript.pdf /tmp/bousso-ad/manuscript.tex /tmp/bousso-ad/verify_ad_rings.py build/
+          cp 'papers/bousso-ad-rings/Bousso_AD_Rings_Complete.zip' 'papers/bousso-ad-rings/RELEASE_NOTES.md' build/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bousso-ad-release
+          path: build/
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bousso-ad-release
+          path: build/
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=bousso-ad-rings-v1.0.0
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Bousso AD-rings v1.0.0" --notes-file build/RELEASE_NOTES.md build/manuscript.pdf build/manuscript.tex build/verify_ad_rings.py build/Bousso_AD_Rings_Complete.zip
+          fi

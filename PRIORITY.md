@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Bousso et al. — finitely generated AD-rings](papers/bousso-ad-rings/PRIORITY.md): mathematical priority 🟡 provisional first proof; Lean priority 🟡 provisional first formalization of the four scoped counterexamples.
+
 - [Ferrari Lucas discriminator conjecture (2021)](papers/ferrari-lucas-discriminator/PRIORITY.md): mathematical priority 🟡 provisional first complete converse and two-level rigidity; Lean priority 🟡 provisional first end-to-end formalization. Ferrari's sufficiency is prior.
 
 - [Lucchini — generalized generating graphs, Questions 4.3 and 5.1](papers/lucchini-generating-graph/PRIORITY.md): mathematical priority 🟡 provisional first complete affirmative resolutions; Lean priority 🟡 provisional first end-to-end formalization. The 2026 source explicitly leaves both questions open.

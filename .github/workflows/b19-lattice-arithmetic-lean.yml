@@ -1,0 +1,102 @@
+name: B19 lattice arithmetic — Lean CI and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/b19-lattice-arithmetic/**'
+      - '.github/workflows/b19-lattice-arithmetic-lean.yml'
+      - 'README.md'
+      - 'formalizations/README.md'
+  pull_request:
+    paths:
+      - 'formalizations/b19-lattice-arithmetic/**'
+      - '.github/workflows/b19-lattice-arithmetic-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: formalizations/b19-lattice-arithmetic/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' B19_Wigner_Jellium_BCC.lean; then
+            echo "Forbidden placeholder or custom axiom declaration found"
+            exit 1
+          fi
+          lake build
+          lake env lean B19_Wigner_Jellium_BCC.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          output = Path("lean-axioms.txt").read_text()
+          names = [
+              "bcc_min_sq_norm", "bcc_min_attained",
+              "fcc_min_sq_norm", "fcc_min_attained",
+              "bcc_fcc_dual_dot_even", "hermite_cube_scale_invariant",
+              "cubic_hermite_ordering", "jellium_coulomb_dominates_iff",
+              "jellium_completed_square_bound", "jellium_cell_neutrality",
+              "cert_b19_bravais_invariants", "cert_b19_madelung_ordering",
+              "cert_b19_wigner_crossover_rs",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [
+                  line for line in output.splitlines()
+                  if name in line and (
+                      "depends on axioms:" in line
+                      or "does not depend on any axioms" in line
+                  )
+              ]
+              assert len(lines) == 1, f"missing or duplicate axiom audit for {name}: {lines}"
+              line = lines[0]
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              actual = (
+                  {part.strip() for part in match.group(1).split(",") if part.strip()}
+                  if match else set()
+              )
+              if not match:
+                  assert "does not depend on any axioms" in line, line
+              assert actual <= allowed, f"unexpected axioms for {name}: {actual}"
+          PY
+      - name: Independent Python smoke checks
+        working-directory: formalizations/b19-lattice-arithmetic
+        run: python3 verify_B19_wigner_jellium.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b19-lattice-arithmetic-lean-audit
+          path: formalizations/b19-lattice-arithmetic/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=b19-lattice-arithmetic-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip --prefix=b19-lattice-arithmetic/ -o "$RUNNER_TEMP/$tag.zip" "HEAD:formalizations/b19-lattice-arithmetic"
+          unzip -tq "$RUNNER_TEMP/$tag.zip"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$(git rev-parse HEAD)" --title "B19 BCC/FCC lattice arithmetic — Lean-only v1.0.0" --notes "Lean-only scoped formalization of selected BCC/FCC integer-lattice and scalar arithmetic statements. Mathematical priority is not claimed. Lean priority is provisional for this exact package only. The artifact does not formalize jellium ground states, translation-symmetry breaking, or BCC periodic order. Official Open Quantum Problem B19 remains open."

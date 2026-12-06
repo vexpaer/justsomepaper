@@ -39,6 +39,7 @@ The O.W.L. column uses the [repository rating policy](../RATING_POLICY.md); labe
 [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/novel-formalizations-lean.yml)
 
 | [M16 — Isomerization without dissociation (scoped structural package)](m16-isomerization-structural-lemmas/) | Standard weighted-centering/Lagrange and dipole algebra; discrete path confinement is conditional on an assumed escape-energy lower bound; official M16 remains open | 🟡 Provisional first Lean formalization of this exact integrated package; targeted public GitHub searches found no equivalent | [CI + automatic release](../.github/workflows/m16-isomerization-structural-lemmas-lean.yml) — [CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/47596914717) | 🥚 Pending |
+| [B19 — scoped BCC/FCC lattice arithmetic](b19-lattice-arithmetic/) | Standard crystallographic BCC/FCC facts and scalar identities; no new mathematical proof. Does not formalize exact dual-lattice equality, the physical jellium energy, or either B19 ground-state conclusion. | 🟡 Provisional first Lean formalization of this exact integer-certificate package; targeted GitHub/OQP/Csirik-repository searches found no equivalent. | [CI + automatic release](../.github/workflows/b19-lattice-arithmetic-lean.yml) | 🥚 Pending |
 
 ## Previously published formalizations (priority not established)
 

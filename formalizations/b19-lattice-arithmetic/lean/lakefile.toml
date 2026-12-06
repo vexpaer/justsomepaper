@@ -1,0 +1,6 @@
+name = "B19_Wigner_Jellium_BCC"
+version = "0.1.0"
+defaultTargets = ["B19_Wigner_Jellium_BCC"]
+
+[[lean_lib]]
+name = "B19_Wigner_Jellium_BCC"

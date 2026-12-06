@@ -1140,7 +1140,7 @@ theorem saturatedPairSupport (B P Q T H L : Matrix n n ℂ)
   have hHS := (twoCoordinateRigidity R S H hH1 hH2).1
   have hLS := (twoCoordinateRigidity R S L hL1 hL2).1
   have hRSprod : R*S=S*S := by
-    have hR' : R=S+T := by exact sub_eq_iff_eq_add.mp hRS
+    have hR' : R=S+T := by rw [add_comm]; exact sub_eq_iff_eq_add.mp hRS
     rw [hR',Matrix.add_mul,hTS,add_zero]
   have hSS : S*S=RCLike.ofReal (K := ℂ) (1/4:ℝ) • ((P+Q)*(P+Q)) := by
     have hS' : S=(1/2:ℂ) • (P+Q) := by
@@ -2424,7 +2424,7 @@ theorem saturatedFilteredDefects (B : Matrix n n ℂ)
   have hperm (i j k : Fin 3) (hij : i≠j) (hik : i≠k) (hjk : j≠k) :
       P i+P j+P k=B := by
     fin_cases i <;> fin_cases j <;> fin_cases k <;> try contradiction
-    all_goals simpa only [add_assoc,add_comm,add_left_comm] using hsum
+    all_goals exact (show _ = P 0+P 1+P 2 by ac_rfl).trans hsum
   have hsup (i j k : Fin 3) (hij : i≠j) (hik : i≠k) (hjk : j≠k) :=
     saturatedPairSupport B (P i) (P j) (P k)
       (hermitianPart (operatorBlock J i j)) (imaginaryPart (operatorBlock J i j))

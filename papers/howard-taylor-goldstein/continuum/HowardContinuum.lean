@@ -761,6 +761,157 @@ theorem no_positive_flux_tail (R0 B f0 c : ℝ) (F dF m e : ℝ → ℝ)
 #print axioms finite_flux_bound
 #print axioms no_positive_flux_tail
 
+/-! ## General constant-power transform for the direct finite-cover proof -/
+
+def realPower (p : ℝ) (A : ℂ) : ℂ := A ^ (p : ℂ)
+
+theorem realPower_ne_zero (p : ℝ) {A : ℂ} (hA : A ≠ 0) :
+    realPower p A ≠ 0 :=
+  Complex.cpow_ne_zero_iff.2 (Or.inl hA)
+
+theorem realPower_hasDerivAt (p : ℝ) {A : ℝ → ℂ} {b : ℂ} {z : ℝ}
+    (hA : HasDerivAt A b z) (hs : A z ∈ Complex.slitPlane) :
+    HasDerivAt (fun y => realPower p (A y))
+      ((p:ℂ)*realPower p (A z)*b/A z) z := by
+  have hC := (Complex.hasStrictDerivAt_cpow_const (c := (p:ℂ)) hs).hasDerivAt
+  have h := hC.complexToReal_fderiv.comp_hasDerivAt z hA
+  have he : HasDerivAt (fun y => realPower p (A y))
+      ((p:ℂ)*A z ^ ((p:ℂ)-1)*b) z := by
+    simpa [realPower, Function.comp_def, smul_eq_mul] using h
+  rw [Complex.cpow_sub _ _ (Complex.slitPlane_ne_zero hs), Complex.cpow_one] at he
+  convert he using 1
+  unfold realPower
+  ring
+
+theorem realPower_second_deriv (p : ℝ) {A B : ℝ → ℂ} {d : ℂ} {z : ℝ}
+    (hA : HasDerivAt A (B z) z) (hB : HasDerivAt B d z)
+    (hs : A z ∈ Complex.slitPlane) :
+    HasDerivAt (fun y => (p:ℂ)*realPower p (A y)*B y/A y)
+      ((p:ℂ)*realPower p (A z)*d/A z +
+       (p:ℂ)*((p:ℂ)-1)*realPower p (A z)*(B z)^2/(A z)^2) z := by
+  have hn := Complex.slitPlane_ne_zero hs
+  have hd := (((realPower_hasDerivAt p hA hs).const_mul (p:ℂ)).mul hB).div hA hn
+  convert hd using 1 <;> simp only [Pi.mul_apply] <;> field_simp [hn] <;> ring
+
+def powerCoefficient (r rp A b d n k p q : ℂ) : ℂ :=
+  q^2*(k^2*r+(1-p)*(rp*b+r*d)/A-r*(n-p*(1-p)*b^2)/A^2)
+
+def powerJet (r rp A b d n k p q v v1 v2 : ℂ) : ℂ :=
+  r*q^2*v2+(rp*q^2+2*r*q^2*p*b/A)*v1-
+    powerCoefficient r rp A b d n k p q*v
+
+/-- Exact transformation for every constant power, before any coercivity bound. -/
+theorem constant_power_jet (r rp A b d n k p q v v1 v2 : ℂ)
+    (hA : A ≠ 0) :
+    let q1 := p*q*b/A
+    let q2 := p*q*d/A+p*(p-1)*q*b^2/A^2
+    q*tgJet r rp A b d n k (q*v) (q1*v+q*v1)
+      (q2*v+2*q1*v1+q*v2) =
+      powerJet r rp A b d n k p q v v1 v2 := by
+  dsimp only
+  unfold tgJet powerJet powerCoefficient
+  field_simp [hA] <;> ring
+
+theorem original_to_power_jet (r rp A b d n k p q w w1 w2 : ℂ)
+    (hA : A ≠ 0) (hq : q ≠ 0)
+    (hTG : tgJet r rp A b d n k w w1 w2 = 0) :
+    let q1 := p*q*b/A
+    let q2 := p*q*d/A+p*(p-1)*q*b^2/A^2
+    let v := w/q
+    let v1 := (w1-q1*v)/q
+    let v2 := (w2-q2*v-2*q1*v1)/q
+    powerJet r rp A b d n k p q v v1 v2 = 0 := by
+  dsimp only
+  let q1 := p*q*b/A
+  let q2 := p*q*d/A+p*(p-1)*q*b^2/A^2
+  let v := w/q
+  let v1 := (w1-q1*v)/q
+  let v2 := (w2-q2*v-2*q1*v1)/q
+  change powerJet r rp A b d n k p q v v1 v2 = 0
+  have hw : q*v = w := by dsimp [v]; field_simp [hq] <;> ring
+  have hw1 : q1*v+q*v1 = w1 := by dsimp [v1]; field_simp [hq] <;> ring
+  have hw2 : q2*v+2*q1*v1+q*v2 = w2 := by dsimp [v2]; field_simp [hq] <;> ring
+  have h := constant_power_jet r rp A b d n k p q v v1 v2 hA
+  change q*tgJet r rp A b d n k (q*v) (q1*v+q*v1)
+      (q2*v+2*q1*v1+q*v2) = _ at h
+  rw [hw,hw1,hw2,hTG,mul_zero] at h
+  exact h.symm
+
+theorem power_flux_from_jets {r A q V V1 : ℝ → ℂ}
+    {rp b d n k p V2 : ℂ} {z : ℝ}
+    (hr : HasDerivAt r rp z)
+    (hq : HasDerivAt q (p*q z*b/A z) z)
+    (hV1 : HasDerivAt V1 V2 z)
+    (hODE : powerJet (r z) rp (A z) b d n k p (q z) (V z) (V1 z) V2 = 0) :
+    HasDerivAt (fun y => r y*(q y)^2*V1 y)
+      (powerCoefficient (r z) rp (A z) b d n k p (q z)*V z) z := by
+  have h := (hr.mul (hq.pow 2)).mul hV1
+  convert h using 1
+  unfold powerJet at hODE
+  simp only [Pi.mul_apply, Pi.pow_apply]
+  norm_num
+  linear_combination -hODE
+
+def powerRotation (p : ℝ) : ℂ := Complex.exp ((Real.pi*p : ℝ) * Complex.I)
+
+theorem powerRotation_norm (p : ℝ) : ‖powerRotation p‖ = 1 := by
+  unfold powerRotation
+  rw [Complex.norm_exp]
+  simp
+
+theorem sector_cos_positive (p : ℝ) (hp : 0 ≤ p) (hp2 : p < 1/2) :
+    0 < Real.cos (Real.pi*p) := by
+  apply Real.cos_pos_of_mem_Ioo
+  constructor
+  · have h := mul_nonneg Real.pi_pos.le hp
+    linarith [Real.pi_pos]
+  · nlinarith [mul_lt_mul_of_pos_left hp2 Real.pi_pos]
+
+/-- Rotation puts the whole lower half-plane power into a strictly
+coercive sector of width less than pi. -/
+theorem rotated_power_sector (p : ℝ) (hp : 0 ≤ p) (hp2 : p < 1/2)
+    (Z : ℂ) (hZ : Z.im < 0) :
+    Real.cos (Real.pi*p)*‖powerRotation p*(realPower p Z)^2‖ ≤
+      (powerRotation p*(realPower p Z)^2).re := by
+  have hn : Z ≠ 0 := by
+    intro hz
+    rw [hz] at hZ
+    simp at hZ
+  let E : ℂ := (Real.pi*p : ℝ)*Complex.I + Complex.log Z*(2*p : ℝ)
+  have he : powerRotation p*(realPower p Z)^2 = Complex.exp E := by
+    unfold powerRotation realPower
+    rw [Complex.cpow_def_of_ne_zero hn, pow_two, ← Complex.exp_add, ← Complex.exp_add]
+    congr 1
+    dsimp [E]
+    push_cast
+    ring
+  have hEim : E.im = Real.pi*p+2*p*Z.arg := by
+    simp [E, Complex.add_im, Complex.mul_im, Complex.log_im]
+    ring
+  have ha0 : Z.arg < 0 := Complex.arg_neg_iff.2 hZ
+  have ha1 := Complex.neg_pi_lt_arg Z
+  have habs : |E.im| ≤ Real.pi*p := by
+    rw [abs_le, hEim]
+    constructor
+    · have h := mul_nonneg hp (show 0 ≤ Z.arg+Real.pi by linarith)
+      nlinarith
+    · have h := mul_nonpos_of_nonneg_of_nonpos hp ha0.le
+      nlinarith
+  have hpi : Real.pi*p ≤ Real.pi := by
+    have h := mul_le_mul_of_nonneg_left (show p ≤ 1 by linarith) Real.pi_pos.le
+    simpa using h
+  have hcos := Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg E.im) hpi habs
+  rw [Real.cos_abs] at hcos
+  rw [he, Complex.norm_exp, Complex.exp_re]
+  linarith [mul_le_mul_of_nonneg_left hcos (Real.exp_nonneg E.re)]
+
+#print axioms realPower_hasDerivAt
+#print axioms realPower_second_deriv
+#print axioms constant_power_jet
+#print axioms original_to_power_jet
+#print axioms power_flux_from_jets
+#print axioms rotated_power_sector
+
 #print axioms physical_energy_identity
 
 #print axioms physical_flux_interior

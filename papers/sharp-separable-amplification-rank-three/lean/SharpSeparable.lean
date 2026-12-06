@@ -2444,13 +2444,15 @@ theorem gramSpectralData (X : Matrix p q ℂ) :
   have h1 : Vᴴ*V=1 := Unitary.coe_star_mul_self hH.eigenvectorUnitary
   have h2 : V*Vᴴ=1 := Unitary.coe_mul_star_self hH.eigenvectorUnitary
   have hdiag := hH.conjStarAlgAut_star_eigenvectorUnitary
+  rw [Unitary.conjStarAlgAut_star_apply] at hdiag
   change Vᴴ*G*V=Matrix.diagonal (fun j => (l j:ℂ)) at hdiag
   refine ⟨V,l,h1,h2,fun j => hG.eigenvalues_nonneg j,?_,?_⟩
   · rw [Matrix.conjTranspose_mul]
     calc
-      _ = Vᴴ*G*V := by dsimp [G]; noncomm_ring
+      _ = Vᴴ*G*V := by simp only [G, Matrix.mul_assoc]
       _ = _ := hdiag
-  · rw [← hH.rank_eq_card_non_zero_eigs]
+  · change Fintype.card {j // hH.eigenvalues j ≠ 0}=X.rank
+    rw [← hH.rank_eq_card_non_zero_eigs]
     exact Matrix.rank_conjTranspose_mul_self X
 
 set_option maxHeartbeats 4000000 in

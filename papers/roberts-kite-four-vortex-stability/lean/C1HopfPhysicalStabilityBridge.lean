@@ -1199,4 +1199,135 @@ theorem c1_hopf_slow_model_uniform_lipschitz (a b d M : ℝ) :
   exact ⟨K,L,fun ρ hρ hρ₁ => ⟨hK ρ hρ hρ₁,hL ρ hρ hρ₁⟩⟩
 
 
+
+/-- The exact time-dependent co-rotating vector field, defined directly
+from the untruncated Hamiltonian, with the fast generator removed. -/
+noncomputable def c1HopfCorotatingField (ρ ω τ : ℝ) (E : C1Phase → ℝ) :
+    C1Phase → C1Phase :=
+  fun z => c1HopfRotatedField (ω*τ/ρ)
+    (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField E)) z -
+      (ω/ρ) • c1HopfRotationGenerator z
+
+/-- Pointwise additivity of the exact canonical Hamiltonian field. -/
+theorem c1_canonical_field_add_at {E N : C1Phase → ℝ} {x : C1Phase}
+    (hE : DifferentiableAt ℝ E x) (hN : DifferentiableAt ℝ N x) :
+    c1CanonicalHamiltonianField (E + N) x =
+      c1CanonicalHamiltonianField E x + c1CanonicalHamiltonianField N x := by
+  rw [c1_canonical_field_as_clm (E+N),c1_canonical_field_as_clm E,
+    c1_canonical_field_as_clm N]
+  change c1CanonicalPoissonCLM (fderiv ℝ (E+N) x) = _
+  rw [fderiv_add hE hN,map_add]
+  rfl
+
+theorem c1_hopf_corotating_decomposition {ρ : ℝ} (hρ : 0 < ρ)
+    (c ω a b d τ : ℝ) {R : C1Phase → ℝ} (z : C1Phase)
+    (hR : DifferentiableAt ℝ R
+      (c1HopfAnisoScale ρ (c1HopfRotation (ω*τ/ρ) z))) :
+    c1HopfCorotatingField ρ ω τ
+      ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R) z =
+      c1HopfSlowModel ρ a b d z +
+        c1HopfRotatedField (ω*τ/ρ)
+          (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R)) z := by
+  let N : C1Phase → ℝ := fun x => eval x (c1HopfModelPoly c ω a b d)
+  let θ := ω*τ/ρ
+  have hN : DifferentiableAt ℝ N (c1HopfAnisoScale ρ (c1HopfRotation θ z)) :=
+    (c1_eval_analytic _ _).differentiableAt
+  have hm := c1_hopf_slow_model_corotating hρ θ c ω a b d z
+  change c1HopfRotatedField θ (c1HopfSlowPullback ρ
+    (c1CanonicalHamiltonianField (N+R))) z -
+      (ω/ρ) • c1HopfRotationGenerator z =
+        c1HopfSlowModel ρ a b d z +
+          c1HopfRotatedField θ (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R)) z
+  unfold c1HopfRotatedField c1HopfSlowPullback at hm ⊢
+  rw [c1_canonical_field_add_at hN hR,map_add,map_add]
+  rw [←hm]
+  abel
+
+/-- A pointwise sum in a neighborhood gives the corresponding Fréchet
+derivative sum. This makes the C¹ error estimate a statement about
+the exact co-rotating Hamiltonian field itself. -/
+theorem c1_hopf_corotating_field_jacobian {ρ : ℝ} (hρ : 0 < ρ)
+    (c ω a b d τ : ℝ) {R : C1Phase → ℝ} (z : C1Phase)
+    (hR : AnalyticAt ℝ R
+      (c1HopfAnisoScale ρ (c1HopfRotation (ω*τ/ρ) z))) :
+    fderiv ℝ (c1HopfCorotatingField ρ ω τ
+      ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R)) z -
+      fderiv ℝ (c1HopfSlowModel ρ a b d) z =
+      fderiv ℝ (c1HopfRotatedField (ω*τ/ρ)
+        (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R))) z := by
+  let P := (c1HopfAnisoScale ρ).comp (c1HopfRotation (ω*τ/ρ))
+  let F := c1HopfCorotatingField ρ ω τ
+    ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R)
+  let G := c1HopfSlowModel ρ a b d
+  let W := c1HopfRotatedField (ω*τ/ρ)
+    (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R))
+  have hR' : AnalyticAt ℝ R (P z) := hR
+  have hnear : ∀ᶠ u in 𝓝 z, AnalyticAt ℝ R (P u) :=
+    P.continuous.continuousAt.eventually hR'.eventually_analyticAt
+  have heq : F =ᶠ[𝓝 z] G+W := by
+    filter_upwards [hnear] with u hu
+    exact c1_hopf_corotating_decomposition hρ c ω a b d τ u hu.differentiableAt
+  have hG : DifferentiableAt ℝ G z := by
+    have h : ContDiff ℝ 2 (fun u : C1Phase =>
+        c1HopfSlowModel ρ a b d u) :=
+      (c1_hopf_slow_model_smooth a b d).comp (by fun_prop)
+    exact h.differentiableAt (by norm_num)
+  have hX : AnalyticAt ℝ (c1CanonicalHamiltonianField R) (P z) := by
+    rw [c1_canonical_field_as_clm]
+    exact (c1CanonicalPoissonCLM.analyticAt _).comp hR'.fderiv
+  have hW : DifferentiableAt ℝ W z := by
+    unfold W c1HopfRotatedField c1HopfSlowPullback
+    exact ((c1HopfRotation (-(ω*τ/ρ))).comp_hasFDerivAt
+      ((c1HopfAnisoSlowInverse ρ).comp_hasFDerivAt
+        (hX.differentiableAt.hasFDerivAt.comp z P.hasFDerivAt))).differentiableAt
+  change fderiv ℝ F z - fderiv ℝ G z = fderiv ℝ W z
+  rw [heq.fderiv_eq (𝕜 := ℝ),fderiv_add hG hW]
+  abel
+
+/-- Uniform perturbation estimates for the exact time-dependent
+co-rotating Hamiltonian vector field, not just for a truncated model
+or for an auxiliary independent remainder equation. -/
+theorem c1_hopf_corotating_exact_bounds (c ω a b d : ℝ)
+    {R : C1Phase → ℝ} (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < δ → ∀ τ : ℝ, ∀ y : C1Phase, ‖y‖ ≤ M →
+        let E := (fun x => eval x (c1HopfModelPoly c ω a b d)) + R
+        ‖c1HopfCorotatingField ρ ω τ E y - c1HopfSlowModel ρ a b d y‖ ≤ C*ρ^2 ∧
+        ‖fderiv ℝ (c1HopfCorotatingField ρ ω τ E) y -
+          fderiv ℝ (c1HopfSlowModel ρ a b d) y‖ ≤ C*ρ^2 := by
+  obtain ⟨C,α,hC,hα,hbounds⟩ := c1_hopf_rotated_slow_remainder_bounds hA hR hM
+  obtain ⟨r,hr,hnear⟩ := Metric.eventually_nhds_iff_ball.mp hA.eventually_analyticAt
+  have hMp : 0 < 2*M+1 := by linarith
+  refine ⟨C,min 1 (min α (r/(2*M+1))),hC,
+    lt_min (by norm_num) (lt_min hα (div_pos hr hMp)),?_⟩
+  intro ρ hρ hδ τ y hy
+  dsimp only
+  have hρ₁ := (lt_of_lt_of_le hδ (min_le_left _ _)).le
+  have hd := lt_of_lt_of_le hδ (min_le_right _ _)
+  have hρα := lt_of_lt_of_le hd (min_le_left _ _)
+  have hρr := lt_of_lt_of_le hd (min_le_right _ _)
+  let θ := ω*τ/ρ
+  have hU : ‖c1HopfRotation θ y‖ ≤ 2*M :=
+    ((c1HopfRotation θ).le_opNorm y).trans
+      (mul_le_mul (c1_hopf_rotation_opNorm θ) hy (norm_nonneg _) (by norm_num))
+  have hnorm : ‖c1HopfAnisoScale ρ (c1HopfRotation θ y)‖ < r := by
+    calc
+      _ ≤ ‖c1HopfAnisoScale ρ‖ * ‖c1HopfRotation θ y‖ :=
+        (c1HopfAnisoScale ρ).le_opNorm _
+      _ ≤ ρ*(2*M) := mul_le_mul (c1_hopf_aniso_scale_norm hρ hρ₁) hU
+        (norm_nonneg _) hρ.le
+      _ < r := by
+        have h := (lt_div_iff₀ hMp).mp hρr
+        nlinarith only [h,hρ]
+  have hAa : AnalyticAt ℝ R (c1HopfAnisoScale ρ (c1HopfRotation θ y)) :=
+    hnear _ (by simpa only [Metric.mem_ball,dist_zero_right] using hnorm)
+  obtain ⟨h1,h2⟩ := hbounds ρ hρ hρα θ y hy
+  constructor
+  · rw [c1_hopf_corotating_decomposition hρ c ω a b d τ y hAa.differentiableAt]
+    simpa only [add_sub_cancel_left] using h1
+  · rw [c1_hopf_corotating_field_jacobian hρ c ω a b d τ y hAa]
+    exact h2
+
+
 end KiteDynamics

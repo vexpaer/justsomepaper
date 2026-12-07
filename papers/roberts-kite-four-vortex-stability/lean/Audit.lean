@@ -663,3 +663,8 @@ import C1Global
 #print axioms KiteDynamics.c1_uniform_family_lipschitz
 #print axioms KiteDynamics.c1_hopf_slow_model_smooth
 #print axioms KiteDynamics.c1_hopf_slow_model_uniform_lipschitz
+
+#print axioms KiteDynamics.c1_canonical_field_add_at
+#print axioms KiteDynamics.c1_hopf_corotating_decomposition
+#print axioms KiteDynamics.c1_hopf_corotating_field_jacobian
+#print axioms KiteDynamics.c1_hopf_corotating_exact_bounds

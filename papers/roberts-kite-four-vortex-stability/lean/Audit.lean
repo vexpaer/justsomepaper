@@ -687,3 +687,6 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_corotating_momentum_drift
 #print axioms KiteDynamics.c1_hopf_aniso_momentum_scale
 #print axioms KiteDynamics.c1_hopf_physical_thin_action_drift
+
+#print axioms KiteDynamics.continuous_first_crossing
+#print axioms KiteDynamics.flow_compare_confined

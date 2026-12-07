@@ -389,4 +389,90 @@ theorem gronwall_equal_initial_uniform {K : ℝ≥0} {T : ℝ}
       _ = _ := mul_comm _ _
 
 
+
+/-- A continuous scalar trajectory which reaches a barrier has a
+first hitting time. Compactness, rather than an unproved choice of
+the first crossing, gives the minimal time. -/
+theorem continuous_first_crossing {F : ℝ → ℝ} {T M : ℝ}
+    (hT : 0 ≤ T) (hF : ContinuousOn F (Icc 0 T))
+    (h0 : F 0 < M) (hT' : M ≤ F T) :
+    ∃ t ∈ Icc 0 T, F t = M ∧ ∀ u ∈ Icc 0 t, F u ≤ M := by
+  let S := Icc (0:ℝ) T ∩ F ⁻¹' ({M} : Set ℝ)
+  have hSclosed : IsClosed S :=
+    hF.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton
+  have hSc : IsCompact S :=
+    isCompact_Icc.of_isClosed_subset hSclosed inter_subset_left
+  obtain ⟨v,hv,hve⟩ := intermediate_value_Icc hT hF
+    (show M ∈ Icc (F 0) (F T) from ⟨h0.le,hT'⟩)
+  have hvS : v ∈ S := ⟨hv,by simpa using hve⟩
+  obtain ⟨t,ht,hmin⟩ := hSc.exists_isMinOn ⟨v,hvS⟩ continuous_id.continuousOn
+  have htI : t ∈ Icc 0 T := ht.1
+  have htM : F t = M := by simpa using ht.2
+  refine ⟨t,htI,htM,?_⟩
+  intro u hu
+  by_contra! hbad
+  have huT : u ∈ Icc 0 T := ⟨hu.1,hu.2.trans htI.2⟩
+  have hFu : ContinuousOn F (Icc 0 u) :=
+    hF.mono (Icc_subset_Icc le_rfl huT.2)
+  obtain ⟨w,hw,hwe⟩ := intermediate_value_Icc hu.1 hFu
+    (show M ∈ Icc (F 0) (F u) from ⟨h0.le,hbad.le⟩)
+  have hwS : w ∈ S := ⟨⟨hw.1,hw.2.trans huT.2⟩,by simpa using hwe⟩
+  have htw : t ≤ w := hmin hwS
+  have hut : u = t := le_antisymm hu.2 (htw.trans hw.2)
+  rw [hut,htM] at hbad
+  exact lt_irrefl _ hbad
+
+/-- Bootstrap the domain hypothesis in local Grönwall comparison.
+If the reference path stays inside a strictly smaller ball, and the
+error bound is smaller than the gap, every existing perturbed
+trajectory remains in the larger ball for the whole time interval.
+No boundedness assumption is imposed on that perturbed path. -/
+theorem flow_compare_confined {F : ℝ → X → X} {G : X → X}
+    {f g : ℝ → X} {T ε B M : ℝ} {K : ℝ≥0}
+    (hT : 0 ≤ T) (hBM : B < M)
+    (hLip : LipschitzOnWith K G (closedBall 0 M))
+    (hf : ∀ t ∈ Icc 0 T, HasDerivAt f (F t (f t)) t)
+    (hg : ∀ t ∈ Icc 0 T, ‖g t‖ ≤ B ∧ HasDerivAt g (G (g t)) t)
+    (hpert : ∀ t ∈ Icc 0 T, ∀ x ∈ closedBall (0:X) M, ‖F t x-G x‖ ≤ ε)
+    (hinit : f 0 = g 0)
+    (hgap : ∀ t ∈ Icc 0 T, gronwallBound 0 K ε t < M-B) :
+    ∀ t ∈ Icc 0 T, ‖f t‖ < M ∧ dist (f t) (g t) ≤ gronwallBound 0 K ε t := by
+  have hgmem (t : ℝ) (ht : t ∈ Icc 0 T) : g t ∈ closedBall (0:X) M := by
+    rw [mem_closedBall,dist_zero_right]
+    exact (hg t ht).1.trans hBM.le
+  have hf0 : ‖f 0‖ < M := by
+    rw [hinit]
+    exact lt_of_le_of_lt (hg 0 ⟨le_rfl,hT⟩).1 hBM
+  have hfc : ContinuousOn (fun t => ‖f t‖) (Icc 0 T) :=
+    (show ContinuousOn f (Icc 0 T) from fun t ht =>
+      (hf t ht).continuousAt.continuousWithinAt).norm
+  have hinside (t : ℝ) (ht : t ∈ Icc 0 T) : ‖f t‖ < M := by
+    by_contra! hbad
+    obtain ⟨u,hu,heq,hprev⟩ := continuous_first_crossing ht.1
+      (hfc.mono (Icc_subset_Icc le_rfl ht.2)) hf0 hbad
+    have huT : u ∈ Icc 0 T := ⟨hu.1,hu.2.trans ht.2⟩
+    have hsub : Icc (0:ℝ) u ⊆ Icc 0 T := Icc_subset_Icc le_rfl huT.2
+    have hcomp := flow_compare_time_dependent (T := u) (δ := 0) (ε := ε)
+      hLip
+      (fun s hs => ⟨by simpa only [mem_closedBall,dist_zero_right] using hprev s hs,
+        hf s (hsub hs)⟩)
+      (fun s hs => ⟨hgmem s (hsub hs),(hg s (hsub hs)).2⟩)
+      (fun s hs => hpert s (hsub hs))
+      (by rw [hinit,dist_self]) u ⟨hu.1,le_rfl⟩
+    have hdist : dist (f u) (g u) < M-B := hcomp.trans_lt (hgap u huT)
+    have hnorm : ‖f u‖ ≤ dist (f u) (g u)+‖g u‖ := by
+      rw [dist_eq_norm]
+      calc
+        _ = ‖(f u-g u)+g u‖ := by rw [sub_add_cancel]
+        _ ≤ _ := norm_add_le _ _
+    linarith [hnorm,(hg u huT).1]
+  have hcomp := flow_compare_time_dependent (δ := 0) (ε := ε)
+    hLip
+    (fun s hs => ⟨by simpa only [mem_closedBall,dist_zero_right] using (hinside s hs).le,
+      hf s hs⟩)
+    (fun s hs => ⟨hgmem s hs,(hg s hs).2⟩)
+    hpert (by rw [hinit,dist_self])
+  exact fun t ht => ⟨hinside t ht,hcomp t ht⟩
+
+
 end KiteDynamics

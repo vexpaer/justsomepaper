@@ -41,10 +41,10 @@ theorem c1_hopf_physical_normal_form_quartic_twist :
             0 < deriv (c1_hopf_physical_return lo mid hi a b d (Real.sqrt s) e) j := by
   obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
     c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
-  have hω : 0 < Real.sqrt (c1ReducedTrace k l / 2) :=
+  have homega : 0 < Real.sqrt (c1ReducedTrace k l / 2) :=
     Real.sqrt_pos.2 hs
   obtain ⟨lo,mid,hi,hlo,hmid,hhi,ε,hε,htwist⟩ :=
-    c1_hopf_actual_quartic_return_twist hpos hω b d 1
+    c1_hopf_actual_quartic_return_twist hpos homega b d 1
   refine ⟨k,l,hk,hl,hwin,hF,a,b,d,hpos,lo,mid,hi,hlo,hmid,hhi,ε,hε,?_⟩
   exact htwist
 
@@ -303,23 +303,23 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
     exact c1_section_energy_analytic_at_kite hz
   have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
     hbase.comp hΘL
-  let ω := Real.sqrt s
+  let omega := Real.sqrt s
   let Q2 : C1Poly :=
     C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
-      C ω * (X 0 * X 3 - X 1 * X 2)
-  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      C omega * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic omega x) =
       fun x => eval x Q2 := by
     funext x
     simp [Q2, c1HopfNormalQuadratic]
     ring
-  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic omega x) 0 := by
     rw [hQ2eq]
     exact c1_eval_analytic Q2 0
   have hP : AnalyticAt ℝ
       (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
     c1_eval_analytic _ 0
   have hN : AnalyticAt ℝ
-      (fun x => c + c1HopfNormalQuadratic ω x +
+      (fun x => c + c1HopfNormalQuadratic omega x +
         eval x (c1HopfStandardQuartic false a b d)) 0 :=
     (analyticAt_const.add hQ).add hP
   have hR_eq : R =
@@ -330,12 +330,12 @@ theorem c1_hopf_physical_normal_form_radial_derivative_order :
     rfl
   have hRanalytic : AnalyticAt ℝ R 0 := by
     rw [hR_eq]
-    simpa only [ω] using hE.sub hN
+    simpa only [omega] using hE.sub hN
   have hR : C1ScalarOrder R 6 := by
-    simpa [R,m,s,ω] using hrem
+    simpa [R,m,s,omega] using hrem
   have hD := c1_analytic_radial_fderiv_order hRanalytic hR
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
-  simpa [R,m,s,ω] using hD
+  simpa [R,m,s,omega] using hD
 
 /-- The radial derivative of the scaled physical remainder is uniformly
 O(h^3) on every fixed bounded set of rescaled states. -/
@@ -421,23 +421,23 @@ theorem c1_hopf_physical_normal_form_full_derivative_order :
     exact c1_section_energy_analytic_at_kite hz
   have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
     hbase.comp hΘL
-  let ω := Real.sqrt s
+  let omega := Real.sqrt s
   let Q2 : C1Poly :=
     C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
-      C ω * (X 0 * X 3 - X 1 * X 2)
-  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      C omega * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic omega x) =
       fun x => eval x Q2 := by
     funext x
     simp [Q2, c1HopfNormalQuadratic]
     ring
-  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic omega x) 0 := by
     rw [hQ2eq]
     exact c1_eval_analytic Q2 0
   have hP : AnalyticAt ℝ
       (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
     c1_eval_analytic _ 0
   have hN : AnalyticAt ℝ
-      (fun x => c + c1HopfNormalQuadratic ω x +
+      (fun x => c + c1HopfNormalQuadratic omega x +
         eval x (c1HopfStandardQuartic false a b d)) 0 :=
     (analyticAt_const.add hQ).add hP
   have hR_eq : R =
@@ -448,9 +448,9 @@ theorem c1_hopf_physical_normal_form_full_derivative_order :
     rfl
   have hRanalytic : AnalyticAt ℝ R 0 := by
     rw [hR_eq]
-    simpa only [ω] using hE.sub hN
+    simpa only [omega] using hE.sub hN
   have hR : C1ScalarOrder R 6 := by
-    simpa [R,m,s,ω] using hrem
+    simpa [R,m,s,omega] using hrem
   have hD : (fderiv ℝ R) =O[𝓝 0] fun x => ‖x‖^5 :=
     c1_analytic_fderiv_order hRanalytic (n := 5) hR
   have hD2 : (fderiv ℝ (fderiv ℝ R)) =O[𝓝 0] fun x => ‖x‖^4 :=
@@ -857,23 +857,23 @@ theorem c1_hopf_physical_normal_form_weighted_C1 :
     exact c1_section_energy_analytic_at_kite hz
   have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
     hbase.comp hΘL
-  let ω := Real.sqrt s
+  let omega := Real.sqrt s
   let Q2 : C1Poly :=
     C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
-      C ω * (X 0 * X 3 - X 1 * X 2)
-  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      C omega * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic omega x) =
       fun x => eval x Q2 := by
     funext x
     simp [Q2, c1HopfNormalQuadratic]
     ring
-  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic omega x) 0 := by
     rw [hQ2eq]
     exact c1_eval_analytic Q2 0
   have hP : AnalyticAt ℝ
       (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
     c1_eval_analytic _ 0
   have hN : AnalyticAt ℝ
-      (fun x => c + c1HopfNormalQuadratic ω x +
+      (fun x => c + c1HopfNormalQuadratic omega x +
         eval x (c1HopfStandardQuartic false a b d)) 0 :=
     (analyticAt_const.add hQ).add hP
   have hR_eq : R =
@@ -884,9 +884,9 @@ theorem c1_hopf_physical_normal_form_weighted_C1 :
     rfl
   have hRanalytic : AnalyticAt ℝ R 0 := by
     rw [hR_eq]
-    simpa only [ω] using hE.sub hN
+    simpa only [omega] using hE.sub hN
   have hR : C1ScalarOrder R 6 := by
-    simpa [R,m,s,ω] using hrem
+    simpa [R,m,s,omega] using hrem
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
   exact ⟨hRanalytic,hR,fun M hM => c1_weighted_remainder_actual_C1_bounds hRanalytic hR hM⟩
 
@@ -1155,9 +1155,7 @@ theorem c1_hopf_outer_turning_force_negative {a b s j x y z : ℝ}
       ((z-x)*(z-y)) z := by
     have hid := hasDerivAt_id' z
     have h := ((hid.sub_const x).mul (hid.sub_const y)).mul (hid.sub_const z)
-    convert h using 1
-    · rfl
-    · simp <;> ring
+    convert h using 1 <;> simp <;> ring
   have hder : 3*z^2+2*α*z-1 = (z-x)*(z-y) :=
     hDL.unique (hDR.congr_of_eventuallyEq (Filter.Eventually.of_forall hfac))
   let q := Real.sqrt (s*z)
@@ -1242,7 +1240,7 @@ theorem c1_local_section_time
       (D.comp ((ContinuousLinearMap.id ℝ C1Phase).prod G)) p :=
     houter.comp p hpair
   have hconst : HasFDerivAt (fun x => F (x,g x)) 0 p :=
-    (hasFDerivAt_const (0 : ℝ) p).congr_of_eventuallyEq (he.mono fun x hx => hx.symm)
+    (hasFDerivAt_const (0 : ℝ) p).congr_of_eventuallyEq (he.mono fun x hx => hx)
   have hmap := hc.unique hconst
   intro u
   have hu : D (u,G u) = 0 := by
@@ -1358,26 +1356,26 @@ theorem c1_quantitative_local_return
 /-- The actual polynomial normal-form model in canonical Cartesian
 coordinates. The same expression is valid at zero angular momentum,
 where a polar chart becomes singular. -/
-noncomputable def c1HopfCartesianModelEnergy (ω a b d : ℝ) (z : C1Phase) : ℝ :=
+noncomputable def c1HopfCartesianModelEnergy (omega a b d : ℝ) (z : C1Phase) : ℝ :=
   let r := z 0*z 0 + z 1*z 1
   let p := z 2*z 2 + z 3*z 3
   let j := z 0*z 3 - z 1*z 2
-  (1/2)*p + ω*j + a*(r*r) + b*(r*j) + d*(j*j)
+  (1/2)*p + omega*j + a*(r*r) + b*(r*j) + d*(j*j)
 
-theorem c1_hopf_cartesian_model_energy_eq (ω a b d : ℝ) (z : C1Phase) :
-    c1HopfCartesianModelEnergy ω a b d z =
-      c1HopfNormalQuadratic ω z + eval z (c1HopfStandardQuartic false a b d) := by
+theorem c1_hopf_cartesian_model_energy_eq (omega a b d : ℝ) (z : C1Phase) :
+    c1HopfCartesianModelEnergy omega a b d z =
+      c1HopfNormalQuadratic omega z + eval z (c1HopfStandardQuartic false a b d) := by
   rw [c1_hopf_standard_quartic_eval]
   simp [c1HopfCartesianModelEnergy,c1HopfNormalQuadratic]
   ring
 
 /-- The explicit vector field is derived from the Fréchet derivative
 of the polynomial, rather than assumed to be Hamiltonian. -/
-theorem c1_hopf_cartesian_model_field (ω a b d : ℝ) (z : C1Phase) :
-    c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy ω a b d) z =
+theorem c1_hopf_cartesian_model_field (omega a b d : ℝ) (z : C1Phase) :
+    c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy omega a b d) z =
       let r := z 0*z 0 + z 1*z 1
       let j := z 0*z 3 - z 1*z 2
-      let k := ω+b*r+2*d*j
+      let k := omega+b*r+2*d*j
       let l := 4*a*r+2*b*j
       ![z 2-k*z 1,z 3+k*z 0,-l*z 0-k*z 3,-l*z 1+k*z 2] := by
   let P (i : Fin 4) : C1Phase →L[ℝ] ℝ := ContinuousLinearMap.proj i
@@ -1386,10 +1384,10 @@ theorem c1_hopf_cartesian_model_field (ω a b d : ℝ) (z : C1Phase) :
   have hr := ((hc 0).mul (hc 0)).add ((hc 1).mul (hc 1))
   have hp := ((hc 2).mul (hc 2)).add ((hc 3).mul (hc 3))
   have hj := ((hc 0).mul (hc 3)).sub ((hc 1).mul (hc 2))
-  have hE := ((((hp.const_mul (1/2 : ℝ)).add (hj.const_mul ω)).add
+  have hE := ((((hp.const_mul (1/2 : ℝ)).add (hj.const_mul omega)).add
     ((hr.mul hr).const_mul a)).add ((hr.mul hj).const_mul b)).add
     ((hj.mul hj).const_mul d)
-  change HasFDerivAt (c1HopfCartesianModelEnergy ω a b d) _ z at hE
+  change HasFDerivAt (c1HopfCartesianModelEnergy omega a b d) _ z at hE
   unfold c1CanonicalHamiltonianField
   rw [hE.fderiv]
   funext i
@@ -1412,11 +1410,11 @@ noncomputable def c1HopfCartesianSlowField (a b d t : ℝ) (z : C1Phase) : C1Pha
 
 /-- Exact anisotropic blow-up and slow-time rescaling. In particular no
 inverse scale occurs in the nonlinear model part. -/
-theorem c1_hopf_cartesian_weighted_split (ω a b d t : ℝ) (ht : t ≠ 0) (z : C1Phase) :
+theorem c1_hopf_cartesian_weighted_split (omega a b d t : ℝ) (ht : t ≠ 0) (z : C1Phase) :
     t⁻¹ • c1WeightedDilation t⁻¹
-      (c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy ω a b d)
+      (c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy omega a b d)
         (c1WeightedDilation t z)) =
-      (ω/t) • c1HopfCartesianRotation z + c1HopfCartesianSlowField a b d t z := by
+      (omega/t) • c1HopfCartesianRotation z + c1HopfCartesianSlowField a b d t z := by
   rw [c1_hopf_cartesian_model_field]
   funext i
   fin_cases i <;>
@@ -1435,19 +1433,19 @@ theorem c1_canonical_field_add {E R : C1Phase → ℝ} {z : C1Phase}
     c1_canonical_differential_to_field_apply,c1_canonical_differential_to_field_apply]
 
 theorem c1_hopf_cartesian_full_weighted_split {R : C1Phase → ℝ}
-    (ω a b d t : ℝ) (ht : t ≠ 0) (z : C1Phase)
+    (omega a b d t : ℝ) (ht : t ≠ 0) (z : C1Phase)
     (hR : DifferentiableAt ℝ R (c1WeightedDilation t z)) :
     t⁻¹ • c1WeightedDilation t⁻¹
-      (c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy ω a b d + R)
+      (c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy omega a b d + R)
         (c1WeightedDilation t z)) =
-      (ω/t) • c1HopfCartesianRotation z + c1HopfCartesianSlowField a b d t z +
+      (omega/t) • c1HopfCartesianRotation z + c1HopfCartesianSlowField a b d t z +
         c1WeightedRemainderField R t z := by
-  have hE : DifferentiableAt ℝ (c1HopfCartesianModelEnergy ω a b d)
+  have hE : DifferentiableAt ℝ (c1HopfCartesianModelEnergy omega a b d)
       (c1WeightedDilation t z) := by
     unfold c1HopfCartesianModelEnergy
     fun_prop
   rw [c1_canonical_field_add hE hR,map_add,smul_add,
-    c1_hopf_cartesian_weighted_split ω a b d t ht z]
+    c1_hopf_cartesian_weighted_split omega a b d t ht z]
   rfl
 
 /-- The slow field is jointly smooth in the scale and state, including
@@ -1456,8 +1454,9 @@ problem for the polynomial part of the comparison field. -/
 theorem c1_hopf_cartesian_slow_field_smooth (a b d : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞ω) (fun p : ℝ × C1Phase =>
       c1HopfCartesianSlowField a b d p.1 p.2) := by
-  unfold c1HopfCartesianSlowField
-  fun_prop
+  apply contDiff_pi.2
+  intro i
+  fin_cases i <;> simp [c1HopfCartesianSlowField] <;> fun_prop
 
 
 /-- Continuous linear generator of simultaneous Cartesian rotations. -/
@@ -1518,7 +1517,7 @@ theorem c1_rotation_map_norm_le (θ : ℝ) (z : C1Phase) :
   rw [c1_rotation_map_apply]
   calc
     _ ≤ ‖Real.cos θ • z‖ + ‖Real.sin θ • c1RotationLinear z‖ := norm_add_le _ _
-    _ = |Real.cos θ|*‖z‖ + |Real.sin θ|*‖c1RotationLinear z‖ := by
+    _ = |Real.cos θ| * ‖z‖ + |Real.sin θ| * ‖c1RotationLinear z‖ := by
       rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs]
     _ ≤ 1*‖z‖ + 1*‖z‖ :=
       add_le_add (mul_le_mul_of_nonneg_right (Real.abs_cos_le_one θ) (norm_nonneg _))
@@ -1537,10 +1536,10 @@ theorem c1_rotating_frame_path_derivative {f : ℝ → C1Phase}
     simpa using (hasDerivAt_id u).const_mul (-ν)
   have hc : HasDerivAt (fun v : ℝ => Real.cos (-ν*v))
       (ν*Real.sin (-ν*u)) u := by
-    convert (Real.hasDerivAt_cos (-ν*u)).comp u hl using 1 <;> ring
+    convert (Real.hasDerivAt_cos (-ν*u)).comp u hl using 1 <;> simp [Function.comp_def] <;> ring
   have hs : HasDerivAt (fun v : ℝ => Real.sin (-ν*v))
       (-ν*Real.cos (-ν*u)) u := by
-    convert (Real.hasDerivAt_sin (-ν*u)).comp u hl using 1 <;> ring
+    convert (Real.hasDerivAt_sin (-ν*u)).comp u hl using 1 <;> simp [Function.comp_def] <;> ring
   have hj := c1RotationLinear.hasFDerivAt.comp_hasDerivAt u hf
   have h := (hc.smul hf).add (hs.smul hj)
   have heq :
@@ -1553,6 +1552,7 @@ theorem c1_rotating_frame_path_derivative {f : ℝ → C1Phase}
     funext i
     simp only [Pi.add_apply,Pi.smul_apply,Pi.neg_apply,smul_eq_mul]
     ring
+  simp only [Function.comp_apply] at h
   rw [heq] at h
   simpa only [c1_rotation_map_apply,Pi.add_apply,Pi.smul_apply,Function.comp_def] using h
 

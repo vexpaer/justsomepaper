@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -418,6 +418,27 @@ jobs:
           s = Path('lean-assembly-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["tSq_zero","ratio_gate","actual_norming_variance_nonneg","actual_all_copy_of_calibration","whRayleigh_all_copy_of_calibration"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual arbitrary-site calibration stationarity
+        if: matrix.module == 'stationarity'
+        run: lake build QutritStationarity
+      - name: Stationarity kernel audit
+        if: matrix.module == 'stationarity'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditStationarity.lean | tee lean-stationarity-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-stationarity-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["sum_splitSite","eTensor_splitSite","determinantTri_site","siteSlice_insert","restTri_zero_third","determinantTri_site_insert","siteInsert_dot","odd_rows_stationarity","actual_cubic_stationary_contract"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

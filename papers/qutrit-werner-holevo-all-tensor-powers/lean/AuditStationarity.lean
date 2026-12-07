@@ -1,0 +1,10 @@
+import QutritStationarity
+#print axioms QutritWernerHolevo.sum_splitSite
+#print axioms QutritWernerHolevo.eTensor_splitSite
+#print axioms QutritWernerHolevo.determinantTri_site
+#print axioms QutritWernerHolevo.siteSlice_insert
+#print axioms QutritWernerHolevo.restTri_zero_third
+#print axioms QutritWernerHolevo.determinantTri_site_insert
+#print axioms QutritWernerHolevo.siteInsert_dot
+#print axioms QutritWernerHolevo.odd_rows_stationarity
+#print axioms QutritWernerHolevo.actual_cubic_stationary_contract

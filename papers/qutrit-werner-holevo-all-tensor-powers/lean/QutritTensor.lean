@@ -196,14 +196,24 @@ theorem eps_swap23 (a b c : Fin 3) :
 theorem eTensor_swap12 (n : ℕ) (a b c : QWord n) :
     eTensor b a c = (-1:ℤ)^n*eTensor a b c := by
   unfold eTensor
-  simp_rw [eps_swap12,← neg_one_mul,Finset.prod_mul_distrib]
-  simp
+  calc
+    _ = ∏ i : Fin n, (-1:ℤ)*eps (a i).val (b i).val (c i).val := by
+      apply Finset.prod_congr rfl
+      intro i _
+      rw [eps_swap12 (a i) (b i) (c i),neg_one_mul]
+    _ = _ := by rw [Finset.prod_mul_distrib]; simp
+
 
 theorem eTensor_swap23 (n : ℕ) (a b c : QWord n) :
     eTensor a c b = (-1:ℤ)^n*eTensor a b c := by
   unfold eTensor
-  simp_rw [eps_swap23,← neg_one_mul,Finset.prod_mul_distrib]
-  simp
+  calc
+    _ = ∏ i : Fin n, (-1:ℤ)*eps (a i).val (b i).val (c i).val := by
+      apply Finset.prod_congr rfl
+      intro i _
+      rw [eps_swap23 (a i) (b i) (c i),neg_one_mul]
+    _ = _ := by rw [Finset.prod_mul_distrib]; simp
+
 
 theorem determinantTri_swap12 (n : ℕ) (x y z : QWord n → ℂ) :
     determinantTri n y x z = (-1:ℂ)^n*determinantTri n x y z := by
@@ -287,7 +297,8 @@ theorem qSwap_product_nonneg (n : ℕ) (x y : QWord n → ℂ) :
     intro j _
     ring
   rw [h]
-  exact (RCLike.nonneg_iff.mp (star_mul_self_nonneg _)).1
+  simp [Complex.mul_re,Complex.star_def]
+  positivity
 
 theorem qword_one_eq (a b : QWord 1) : a 0=b 0 ↔ a=b := by
   constructor
@@ -307,7 +318,9 @@ theorem tensorGram_one : tensorGramKernel 1 = 1-qSwap := by
     Matrix.one_apply,qSwap,Prod.mk.injEq]
   rw [show (default:Fin 1)=0 by decide]
   simp only [qword_one_eq,Int.cast_sub,apply_ite,Int.cast_one,Int.cast_zero]
-  simp [eq_comm]
+  by_cases h₁ : a=c ∧ b=d <;> by_cases h₂ : a=d ∧ b=c <;>
+    have hs : (c=b ∧ d=a) ↔ (a=d ∧ b=c) := by aesop <;>
+    simp [h₁,h₂,hs]
 
 theorem one_copy_product_bound (x y : QWord 1 → ℂ)
     (hx : vecSq x=1) (hy : vecSq y=1) :

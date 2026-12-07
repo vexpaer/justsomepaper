@@ -168,4 +168,87 @@ theorem c1_hopf_rotated_slow_remainder_all_orders
     _ ≤ (2*(ρ^3)⁻¹)*(A*2^k*ρ^5) := by gcongr
     _ = _ := by field_simp [hρ.ne']; ring
 
+
+/-- All spatial derivatives of the exact co-rotating field differ from
+the reference by the corresponding derivatives of the transformed
+remainder. This is a local identity at every regular point. -/
+theorem c1_hopf_corotating_iterated_difference {ρ : ℝ} (hρ : 0 < ρ)
+    (c ω a b d τ : ℝ) {R : C1Phase → ℝ} (z : C1Phase) (k : ℕ)
+    (hR : AnalyticAt ℝ R
+      (c1HopfAnisoScale ρ (c1HopfRotation (ω*τ/ρ) z))) :
+    iteratedFDeriv ℝ k (c1HopfCorotatingField ρ ω τ
+      ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R)) z -
+      iteratedFDeriv ℝ k (c1HopfSlowModel ρ a b d) z =
+      iteratedFDeriv ℝ k (c1HopfRotatedField (ω*τ/ρ)
+        (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R))) z := by
+  let P := (c1HopfAnisoScale ρ).comp (c1HopfRotation (ω*τ/ρ))
+  let F := c1HopfCorotatingField ρ ω τ
+    ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R)
+  let G := c1HopfSlowModel ρ a b d
+  let W := c1HopfRotatedField (ω*τ/ρ)
+    (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R))
+  have hR' : AnalyticAt ℝ R (P z) := hR
+  have hnear : ∀ᶠ u in 𝓝 z, AnalyticAt ℝ R (P u) :=
+    P.continuous.continuousAt.eventually hR'.eventually_analyticAt
+  have heq : F =ᶠ[𝓝 z] G+W := by
+    filter_upwards [hnear] with u hu
+    exact c1_hopf_corotating_decomposition hρ c ω a b d τ u hu.differentiableAt
+  have hG' : ContDiff ℝ (k : WithTop ℕ∞) G := by
+    apply contDiff_pi.mpr
+    intro i
+    fin_cases i <;> simp [G,c1HopfSlowModel,c1HopfModelRadius,c1HopfModelMomentum] <;> fun_prop
+  have hX : AnalyticAt ℝ (c1CanonicalHamiltonianField R) (P z) := by
+    rw [c1_canonical_field_as_clm]
+    exact (c1CanonicalPoissonCLM.analyticAt _).comp hR'.fderiv
+  have hW : AnalyticAt ℝ W z := by
+    change AnalyticAt ℝ
+      ((c1HopfRotation (-(ω*τ/ρ))) ∘
+        (c1HopfAnisoSlowInverse ρ) ∘ (c1CanonicalHamiltonianField R) ∘ P) z
+    exact ((c1HopfRotation (-(ω*τ/ρ))).analyticAt _).comp
+      (((c1HopfAnisoSlowInverse ρ).analyticAt _).comp (hX.comp (P.analyticAt z)))
+  change iteratedFDeriv ℝ k F z - iteratedFDeriv ℝ k G z = iteratedFDeriv ℝ k W z
+  have hEq := (heq.iteratedFDeriv (𝕜 := ℝ) k).self_of_nhds
+  rw [hEq,iteratedFDeriv_add_apply hG'.contDiffAt hW.contDiffAt]
+  abel
+
+/-- The exact co-rotating differential equation is a uniformly small
+spatial C^k perturbation of its reference for every fixed k, without a
+constant growing with the fast angle or time. -/
+theorem c1_hopf_corotating_exact_all_orders (c ω a b d : ℝ)
+    {R : C1Phase → ℝ} (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    (k : ℕ) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < δ → ∀ τ : ℝ, ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖iteratedFDeriv ℝ k (c1HopfCorotatingField ρ ω τ
+          ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R)) y -
+          iteratedFDeriv ℝ k (c1HopfSlowModel ρ a b d) y‖ ≤ C*ρ^2 := by
+  obtain ⟨C,α,hC,hα,hbounds⟩ :=
+    c1_hopf_rotated_slow_remainder_all_orders hA hR k hM
+  obtain ⟨r,hr,hnear⟩ := Metric.eventually_nhds_iff_ball.mp hA.eventually_analyticAt
+  have hMp : 0 < 2*M+1 := by linarith
+  refine ⟨C,min 1 (min α (r/(2*M+1))),hC,
+    lt_min (by norm_num) (lt_min hα (div_pos hr hMp)),?_⟩
+  intro ρ hρ hδ τ y hy
+  have hρ₁ := (lt_of_lt_of_le hδ (min_le_left _ _)).le
+  have hd := lt_of_lt_of_le hδ (min_le_right _ _)
+  have hρα := lt_of_lt_of_le hd (min_le_left _ _)
+  have hρr := lt_of_lt_of_le hd (min_le_right _ _)
+  let θ := ω*τ/ρ
+  have hU : ‖c1HopfRotation θ y‖ ≤ 2*M :=
+    ((c1HopfRotation θ).le_opNorm y).trans
+      (mul_le_mul (c1_hopf_rotation_opNorm θ) hy (norm_nonneg _) (by norm_num))
+  have hn : ‖c1HopfAnisoScale ρ (c1HopfRotation θ y)‖ < r := by
+    calc
+      _ ≤ ‖c1HopfAnisoScale ρ‖ * ‖c1HopfRotation θ y‖ :=
+        (c1HopfAnisoScale ρ).le_opNorm _
+      _ ≤ ρ*(2*M) := mul_le_mul (c1_hopf_aniso_scale_norm hρ hρ₁) hU
+        (norm_nonneg _) hρ.le
+      _ < r := by
+        have h := (lt_div_iff₀ hMp).mp hρr
+        nlinarith only [h,hρ]
+  have hAa : AnalyticAt ℝ R (c1HopfAnisoScale ρ (c1HopfRotation θ y)) :=
+    hnear _ (by simpa only [Metric.mem_ball,dist_zero_right] using hn)
+  rw [c1_hopf_corotating_iterated_difference hρ c ω a b d τ y k hAa]
+  exact hbounds ρ hρ hρα θ y hy
+
 end KiteDynamics

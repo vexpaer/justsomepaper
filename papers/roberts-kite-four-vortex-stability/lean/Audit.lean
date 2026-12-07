@@ -736,3 +736,5 @@ import C1Global
 #print axioms KiteDynamics.section_prod_differential_split
 #print axioms KiteDynamics.section_implicit_time
 #print axioms KiteDynamics.section_implicit_return_map
+#print axioms c1_hopf_corotating_iterated_difference
+#print axioms c1_hopf_corotating_exact_all_orders

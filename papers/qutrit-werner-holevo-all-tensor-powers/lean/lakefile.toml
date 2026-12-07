@@ -98,3 +98,6 @@ name = "QutritLowerInvariant"
 
 [[lean_lib]]
 name = "QutritHaarLower"
+
+[[lean_lib]]
+name = "QutritFramePair"

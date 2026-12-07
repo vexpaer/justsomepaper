@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -271,6 +271,27 @@ jobs:
           s = Path('lean-extremal-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["linear_functional_stationary","determinantTri_third_dot","norming_third_stationary","odd_repeat_third_first","odd_repeat_third_second","odd_norming_third_orthogonal","conjugate_dot_flip","odd_norming_orthogonal","vecSq_dot_complex","odd_norming_reference_marginal","odd_norming_good_site"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build unconditional odd-even recurrence
+        if: matrix.module == 'even'
+        run: lake build QutritEven
+      - name: Even recurrence kernel audit
+        if: matrix.module == 'even'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditEven.lean | tee lean-even-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-even-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["determinantTri_add1","determinantTri_add2","determinantTri_add3","determinantTri_scale1","determinantTri_scale2","determinantTri_scale3","determinantTriLinear_apply","determinantTriLinear_continuous","vecSq_ofLp_unit","norm_toLp_unit","even_norming_diagonal","odd_even_exact"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

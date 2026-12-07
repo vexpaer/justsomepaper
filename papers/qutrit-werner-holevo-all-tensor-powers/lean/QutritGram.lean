@@ -47,7 +47,6 @@ theorem centeredGram_second (G : CoordMatrix) :
   simp only [centeredGram_entry,liftSecond,if_pos rfl,Finset.sum_sub_distrib,← Finset.mul_sum]
   change secondMarginal G i j-(1/3:ℂ)*(∑ a : Fin 3, secondMarginal G i j)=0
   simp [Fin.sum_univ_three]
-  ring
 
 theorem centeredGram_first (G : CoordMatrix)
     (hG : firstMarginal G=1) :

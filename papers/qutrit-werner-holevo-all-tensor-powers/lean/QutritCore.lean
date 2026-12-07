@@ -1788,4 +1788,103 @@ theorem sl_cubic_invariant_classification
     obtain ⟨hf,hr⟩ := sl_trace_weight_support a b c hne
     simp [hT,hf,hr]
 
+
+abbrev M3 := Matrix (Fin 3) (Fin 3) ℂ
+
+def slBasisC (b : Fin 8) : M3 :=
+  fun i j => (slBasisEntry b.val i.val j.val:ℂ)
+
+def slCoords (X : M3) : Fin 8 → ℂ :=
+  ![X 0 1,X 1 0,X 1 2,X 2 1,X 0 2,X 2 0,X 0 0,-X 2 2]
+
+theorem sl_basis_reconstruct (X : M3) (hX : Matrix.trace X=0) :
+    X = ∑ b : Fin 8, slCoords X b • slBasisC b := by
+  simp only [Matrix.trace,Matrix.diag,Fin.sum_univ_three] at hX
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [slCoords,slBasisC,slBasisEntry,Fin.sum_univ_succ,Matrix.sum_apply,Matrix.smul_apply] <;>
+    linear_combination hX
+
+theorem sl_basis_commutator (r b : Fin 8) :
+    slBasisC r * slBasisC b - slBasisC b * slBasisC r =
+      ∑ a : Fin 8, (slAd r.val b.val a.val:ℂ) • slBasisC a := by
+  ext i j
+  have h := sl_commutator_table r b i j
+  simp_rw [sumN_eq_sum_fin] at h
+  have hc := congrArg (fun z : ℤ => (z:ℂ)) h
+  push_cast at hc
+  simpa [slBasisC,Matrix.sub_apply,Matrix.mul_apply,Matrix.sum_apply,
+    Matrix.smul_apply,Finset.sum_sub_distrib] using hc
+
+theorem sl_basis_trace (a b c : Fin 8) :
+    Matrix.trace (slBasisC a * slBasisC b * slBasisC c) =
+      (slTraceF a.val b.val c.val:ℂ) := by
+  have h := sl_trace_table a b c
+  simp_rw [sumN_eq_sum_fin] at h
+  have hc := congrArg (fun z : ℤ => (z:ℂ)) h
+  push_cast at hc
+  symm
+  calc
+    _ = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
+      (slBasisC a i j) * (slBasisC b j k) * (slBasisC c k i) := hc
+    _ = _ := by
+      simp only [Matrix.trace,Matrix.diag,Matrix.mul_apply,Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Finset.sum_comm]
+
+theorem sl_basis_cartan (k : Fin 2) (b : Fin 8) :
+    let r : Fin 8 := ⟨k.val+6,by omega⟩
+    slBasisC r * slBasisC b - slBasisC b * slBasisC r =
+      (slWeight k.val b.val:ℂ) • slBasisC b := by
+  dsimp
+  rw [sl_basis_commutator]
+  simp only [sl_cartan_table]
+  simp [apply_ite,ite_smul]
+
+abbrev CubicLinear := M3 →ₗ[ℂ] M3 →ₗ[ℂ] M3 →ₗ[ℂ] ℂ
+
+/-- Genuine matrix Lie-invariant trilinear forms, on the eight explicit
+basis vectors. This theorem derives the root and Cartan constraints
+from infinitesimal conjugation invariance rather than assuming them. -/
+theorem sl_matrix_invariant_basis (T : CubicLinear)
+    (hinv : ∀ X A B C : M3,
+      T (X*A-A*X) B C + T A (X*B-B*X) C + T A B (X*C-C*X)=0) :
+    ∀ a b c : Fin 8,
+      T (slBasisC a) (slBasisC b) (slBasisC c) =
+        Matrix.trace (slBasisC a*slBasisC b*slBasisC c) *
+          T (slBasisC 0) (slBasisC 2) (slBasisC 5) +
+        Matrix.trace (slBasisC a*slBasisC c*slBasisC b) *
+          T (slBasisC 0) (slBasisC 5) (slBasisC 2) := by
+  let t : Fin 8 → Fin 8 → Fin 8 → ℂ :=
+    fun a b c => T (slBasisC a) (slBasisC b) (slBasisC c)
+  have hcartan : ∀ k : Fin 2, ∀ a b c : Fin 8,
+      (slWeightSum k.val a b c:ℂ)*t a b c=0 := by
+    intro k a b c
+    let r : Fin 8 := ⟨k.val+6,by omega⟩
+    have h := hinv (slBasisC r) (slBasisC a) (slBasisC b) (slBasisC c)
+    have ha := sl_basis_cartan k a
+    have hb := sl_basis_cartan k b
+    have hc := sl_basis_cartan k c
+    change slBasisC r*slBasisC a-slBasisC a*slBasisC r =
+      (slWeight k.val a.val:ℂ) • slBasisC a at ha
+    change slBasisC r*slBasisC b-slBasisC b*slBasisC r =
+      (slWeight k.val b.val:ℂ) • slBasisC b at hb
+    change slBasisC r*slBasisC c-slBasisC c*slBasisC r =
+      (slWeight k.val c.val:ℂ) • slBasisC c at hc
+    rw [ha,hb,hc] at h
+    simp only [map_smul,LinearMap.smul_apply,smul_eq_mul] at h
+    simp only [slWeightSum,Int.cast_add,t]
+    linear_combination h
+  have hroot : ∀ r : Fin 4, ∀ a b c : Fin 8, slDeriv t r a b c=0 := by
+    intro r a b c
+    let R : Fin 8 := ⟨r.val,by omega⟩
+    have h := hinv (slBasisC R) (slBasisC a) (slBasisC b) (slBasisC c)
+    rw [sl_basis_commutator,sl_basis_commutator,sl_basis_commutator] at h
+    simp only [map_sum,map_smul,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul] at h
+    exact h
+  intro a b c
+  rw [sl_basis_trace,sl_basis_trace]
+  exact sl_cubic_invariant_classification t hcartan hroot a b c
+
 end QutritWernerHolevo

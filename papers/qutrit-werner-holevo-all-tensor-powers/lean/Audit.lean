@@ -55,3 +55,8 @@ import QutritCore
 #print axioms QutritWernerHolevo.sl_trace_weight_support
 #print axioms QutritWernerHolevo.sl_cubic_invariant_classification
 #print axioms QutritWernerHolevo.inner_ofLp_dot
+#print axioms QutritWernerHolevo.sl_basis_reconstruct
+#print axioms QutritWernerHolevo.sl_basis_commutator
+#print axioms QutritWernerHolevo.sl_basis_trace
+#print axioms QutritWernerHolevo.sl_basis_cartan
+#print axioms QutritWernerHolevo.sl_matrix_invariant_basis

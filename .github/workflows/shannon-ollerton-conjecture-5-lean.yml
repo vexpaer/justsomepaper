@@ -1,0 +1,64 @@
+name: Shannon-Ollerton Conjecture 5 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/shannon-ollerton-conjecture-5/**'
+      - '.github/workflows/shannon-ollerton-conjecture-5-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/shannon-ollerton-conjecture-5/**'
+      - '.github/workflows/shannon-ollerton-conjecture-5-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and verify full theorem
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shannon"
+          unzip -q 'papers/shannon-ollerton-conjecture-5/shannon_ollerton_conjecture5_lean4.zip' -d "$RUNNER_TEMP/shannon"
+          cd "$RUNNER_TEMP/shannon"
+          lake clean
+          lake build 2>&1 | tee build.log
+          lake env lean ShannonOllerton/Main.lean 2>&1 | tee axioms.log
+          if grep -E 'warning:.*sorry|sorryAx|Lean.ofReduceBool' build.log axioms.log; then exit 1; fi
+          if grep -RInE '^[[:space:]]*(axiom|opaque.*:=.*sorry)([[:space:]]|$)' --include='*.lean' .; then exit 1; fi
+          python3 verify.py
+          mkdir -p "$GITHUB_WORKSPACE/build"
+          cp manuscript.pdf manuscript.tex verify.py "$GITHUB_WORKSPACE/build/"
+          cp "$GITHUB_WORKSPACE/papers/shannon-ollerton-conjecture-5/"{README.md,shannon_ollerton_conjecture5_lean4.zip} "$GITHUB_WORKSPACE/build/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shannon-ollerton-release
+          path: build/
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: shannon-ollerton-release
+          path: build
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=shannon-ollerton-conjecture-5-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Shannon–Ollerton Conjecture 5 v1.0.0' --notes-file build/README.md build/*
+          fi

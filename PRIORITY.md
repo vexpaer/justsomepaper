@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Shannon–Ollerton Conjecture 5](papers/shannon-ollerton-conjecture-5/): 🟡 provisional first explicit complete proof and 🟡 provisional first Lean formalization; see project README for original 2021 conjecture, 2022 finite verification and earlier EGF attribution.
+
 - [MO 195523 — cancellable elements in power semigroups](papers/mo195523-power-semigroup-cancellability/PRIORITY.md): mathematics 🟡 provisional first public resolution of Question 1 and the stated finite-subset/counterexample results for Question 2; not a full classification of unrestricted (P1)/(P2). Lean 🟡 provisional first formalization of the new finite Ore characterization and cancellative counterexamples. The earlier MO 192157 deletion criterion and (P1) ⇒ Right Ore observation, commutative case, and DeepMind's prior power-semigroup formalization are credited.
 
 - [MO 459636 — descriptive set-theoretic complexity of parafinite congruences](papers/mo459636-parafinite-congruences/PRIORITY.md): mathematics 🟡 provisional first complete public resolution of both questions; Lean 🟡 provisional first completed Lean proof of the original finite-language problem. The classical syntactic-congruence construction is prior (Davey et al., 2008); the official OMA statement skeleton still contains sorry.

@@ -23,3 +23,6 @@ name = "QutritTensor"
 
 [[lean_lib]]
 name = "QutritMoment"
+
+[[lean_lib]]
+name = "QutritBanach"

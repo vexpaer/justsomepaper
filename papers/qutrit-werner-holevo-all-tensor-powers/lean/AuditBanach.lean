@@ -1,0 +1,9 @@
+import QutritBanach
+#print axioms QutritWernerHolevo.unitNormed_norm
+#print axioms QutritWernerHolevo.unitNormed_rescale
+#print axioms QutritWernerHolevo.tri_rescale_two
+#print axioms QutritWernerHolevo.inner_rescale_sq
+#print axioms QutritWernerHolevo.cubic_pair_polarization
+#print axioms QutritWernerHolevo.norming_pair_collinear
+#print axioms QutritWernerHolevo.potential_swap23
+#print axioms QutritWernerHolevo.norming_triple_diagonal

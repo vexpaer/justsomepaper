@@ -154,4 +154,108 @@ theorem bell_monogamy_qutrit {k : ℕ} (X : Fin 3 → QWord k → ℂ)
       intro b hb
       exact match_count_cancel s a b _ (sq_nonneg _)
 
+
+section FilteredBell
+
+variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+theorem frob_trace_complex (X : Matrix ι κ ℂ) :
+    (Matrix.trace (X*Xᴴ)).re = ∑ i : ι, ∑ j : κ, ‖X i j‖^2 := by
+  simp only [Matrix.trace,Matrix.diag,Matrix.mul_apply,Matrix.conjTranspose_apply]
+  change Complex.reLm (∑ i : ι, ∑ j : κ, X i j * star (X i j)) = _
+  simp only [map_sum,Complex.reLm_coe]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [Complex.sq_norm]
+  simp [Complex.mul_re,Complex.star_def,Complex.normSq_apply] <;> ring
+
+end FilteredBell
+
+/-- Filtering the reference factor by a unit bipartite tester has
+squared norm exactly 1/3 if the reference marginal is maximally mixed. -/
+theorem filtered_bell_norm {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ : Matrix (Fin 3) (Fin 3) ℂ)
+    (hΨ : Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))
+    (hψ : ∑ a : Fin 3, ∑ b : Fin 3, ‖ψ a b‖^2=1) :
+    (∑ a : Fin 3, ∑ b : QWord k, ‖(ψᴴ*Ψ) a b‖^2) = 1/3 := by
+  have hp : (ψᴴ*Ψ)*(ψᴴ*Ψ)ᴴ = (1/3:ℂ) • (ψᴴ*ψ) := by
+    rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose]
+    calc
+      _ = ψᴴ*(Ψ*Ψᴴ)*ψ := by noncomm_ring
+      _ = _ := by
+        rw [hΨ,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_one]
+  have ht : (Matrix.trace (ψᴴ*ψ)).re=1 := by
+    rw [Matrix.trace_mul_comm,frob_trace_complex,hψ]
+  rw [← frob_trace_complex,hp,Matrix.trace_smul,smul_eq_mul,Complex.mul_re,ht]
+  norm_num
+
+/-- Squared contraction with the bipartite tester on reference and site j,
+summing the complementary physical basis. This is the reduced-density
+expectation expressed directly in amplitudes. -/
+noncomputable def siteTester {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ : Matrix (Fin 3) (Fin 3) ℂ)
+    (j : Fin k) : ℝ :=
+  ∑ b : BellRest j, ‖bellFiber (ψᴴ*Ψ) j b‖^2
+
+/-- The finite-subset reduction bound for actual encoded pure states. -/
+theorem siteTester_sum_bound {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ : Matrix (Fin 3) (Fin 3) ℂ)
+    (hΨ : Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))
+    (hψ : ∑ a : Fin 3, ∑ b : Fin 3, ‖ψ a b‖^2=1)
+    (s : Finset (Fin k)) :
+    (∑ j ∈ s, siteTester Ψ ψ j) ≤ ((s.card:ℝ)+2)/3 := by
+  have h := bell_monogamy_qutrit (ψᴴ*Ψ) s
+  rw [filtered_bell_norm Ψ ψ hΨ hψ] at h
+  unfold siteTester
+  linarith
+
+/-- A finite family of testers cannot all detect a violation at every
+site if the site count exceeds the explicit monogamy bound. -/
+theorem finite_testers_good_site {k : ℕ} {ι : Type*} [Fintype ι]
+    (f : Fin k → ι → ℝ) (e : ℝ) (he : 0 < e)
+    (hmono : ∀ (s : Finset (Fin k)) (a : ι),
+      (∑ j ∈ s, f j a) ≤ ((s.card:ℝ)+2)/3)
+    (hlarge : (Fintype.card ι:ℝ)*(2/3) < (k:ℝ)*e) :
+    ∃ j : Fin k, ∀ a : ι, f j a ≤ 1/3+e := by
+  classical
+  by_contra! h
+  let I : Fin k → ι → ℝ := fun j a =>
+    if 1/3+e < f j a then 1 else 0
+  have hrow (j : Fin k) : 1 ≤ ∑ a : ι, I j a := by
+    obtain ⟨a,ha⟩ := h j
+    have hb := Finset.single_le_sum (f := I j)
+      (fun b _ => by dsimp [I]; split <;> norm_num) (Finset.mem_univ a)
+    simpa [I,ha] using hb
+  have hcol (a : ι) : e*(∑ j : Fin k, I j a) ≤ 2/3 := by
+    let s := Finset.univ.filter (fun j : Fin k => 1/3+e < f j a)
+    have hc : (∑ j : Fin k, I j a) = (s.card:ℝ) := by
+      simp only [I,s,Finset.card_filter]
+      push_cast
+      rfl
+    have hlow : (s.card:ℝ)*(1/3+e) ≤ ∑ j ∈ s, f j a := by
+      calc
+        _ = ∑ j ∈ s, (1/3+e) := by simp
+        _ ≤ _ := by
+          apply Finset.sum_le_sum
+          intro j hj
+          exact (Finset.mem_filter.mp hj).2.le
+    have hm := hmono s a
+    rw [hc]
+    nlinarith only [hlow,hm]
+  have hK : (k:ℝ) ≤ ∑ j : Fin k, ∑ a : ι, I j a := by
+    calc
+      _ = ∑ j : Fin k, (1:ℝ) := by simp
+      _ ≤ _ := Finset.sum_le_sum (fun j _ => hrow j)
+  have hSum : e*(∑ a : ι, ∑ j : Fin k, I j a) ≤
+      (Fintype.card ι:ℝ)*(2/3) := by
+    rw [Finset.mul_sum]
+    calc
+      _ ≤ ∑ a : ι, (2/3:ℝ) := Finset.sum_le_sum (fun a _ => hcol a)
+      _ = _ := by simp
+  rw [Finset.sum_comm] at hSum
+  have hh := mul_le_mul_of_nonneg_left hK he.le
+  nlinarith only [hh,hSum,hlarge]
+
 end QutritWernerHolevo

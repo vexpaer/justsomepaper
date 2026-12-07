@@ -6,3 +6,7 @@ import QutritMonogamy
 #print axioms QutritWernerHolevo.bell_rest_reindex
 #print axioms QutritWernerHolevo.match_count_cancel
 #print axioms QutritWernerHolevo.bell_monogamy_qutrit
+#print axioms QutritWernerHolevo.frob_trace_complex
+#print axioms QutritWernerHolevo.filtered_bell_norm
+#print axioms QutritWernerHolevo.siteTester_sum_bound
+#print axioms QutritWernerHolevo.finite_testers_good_site

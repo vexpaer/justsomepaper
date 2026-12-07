@@ -87,12 +87,14 @@ theorem momTri_weighted_cs (L : MomTensor) (z : MomVec)
     simp only [Finset.sum_mul]
   have hg : (∑ i : Fin 8, ∑ j : Fin 8, ∑ k : Fin 8, L i j k*z k^2) =
       ∑ k : Fin 8, (∑ i : Fin 8, ∑ j : Fin 8, L i j k)*z k^2 := by
-    simp only [Finset.sum_mul]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [Finset.sum_comm]
-    rw [Finset.sum_comm]
+    calc
+      _ = ∑ i : Fin 8, ∑ k : Fin 8, ∑ j : Fin 8, L i j k*z k^2 := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Finset.sum_comm]
+      _ = ∑ k : Fin 8, ∑ i : Fin 8, ∑ j : Fin 8, L i j k*z k^2 := by
+        rw [Finset.sum_comm]
+      _ = _ := by simp only [Finset.sum_mul]
   rw [hf,hg] at h
   exact h
 

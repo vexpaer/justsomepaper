@@ -1375,4 +1375,110 @@ theorem c1_hopf_corotating_flow_compare (c ω a b d : ℝ)
     _ ≤ (D+1)*A*ρ^2 := by nlinarith [mul_nonneg hAp.le (sq_nonneg ρ)]
 
 
+
+/-- Inverse of the anisotropic coordinate scaling, without the slow
+time factor. -/
+noncomputable def c1HopfAnisoInverse (ρ : ℝ) : C1Phase →L[ℝ] C1Phase :=
+  c1HopfDiagonal ![ρ⁻¹,ρ⁻¹,(ρ^2)⁻¹,(ρ^2)⁻¹]
+
+theorem c1_hopf_aniso_inverse_left {ρ : ℝ} (hρ : 0 < ρ) (z : C1Phase) :
+    c1HopfAnisoInverse ρ (c1HopfAnisoScale ρ z) = z := by
+  funext i
+  fin_cases i <;> simp [c1HopfAnisoInverse,c1HopfAnisoScale,c1_hopf_diagonal_apply] <;>
+    field_simp [hρ.ne']
+
+theorem c1_hopf_aniso_inverse_right {ρ : ℝ} (hρ : 0 < ρ) (z : C1Phase) :
+    c1HopfAnisoScale ρ (c1HopfAnisoInverse ρ z) = z := by
+  funext i
+  fin_cases i <;> simp [c1HopfAnisoInverse,c1HopfAnisoScale,c1_hopf_diagonal_apply] <;>
+    field_simp [hρ.ne']
+
+theorem c1_hopf_slow_inverse_time {ρ : ℝ} (hρ : 0 < ρ) (z : C1Phase) :
+    c1HopfAnisoInverse ρ (ρ⁻¹ • z) = c1HopfAnisoSlowInverse ρ z := by
+  funext i
+  fin_cases i <;> simp [c1HopfAnisoInverse,c1HopfAnisoSlowInverse,
+    c1_hopf_diagonal_apply,Pi.smul_apply,smul_eq_mul] <;>
+    field_simp [hρ.ne'] <;> ring
+
+/-- The actual chain rule for a rotating trajectory. The rotation
+generator term is produced by the time derivative of the angle. -/
+theorem c1_hopf_rotation_path_deriv {θ : ℝ → ℝ} {z : ℝ → C1Phase}
+    {t θ' : ℝ} {z' : C1Phase} (hθ : HasDerivAt θ θ' t)
+    (hz : HasDerivAt z z' t) :
+    HasDerivAt (fun s => c1HopfRotation (θ s) (z s))
+      (θ' • c1HopfRotationGenerator (c1HopfRotation (θ t) (z t)) +
+        c1HopfRotation (θ t) z') t := by
+  have hcoord (i : Fin 4) : HasDerivAt (fun s => z s i) (z' i) t :=
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) i).hasFDerivAt.comp_hasDerivAt t hz
+  have hc := hθ.cos
+  have hs := hθ.sin
+  rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_pi']
+  intro i
+  rw [ContinuousLinearMap.comp_toSpanSingleton]
+  rw [←hasDerivAt_iff_hasFDerivAt]
+  fin_cases i
+  · convert (hc.mul (hcoord 0)).sub (hs.mul (hcoord 1)) using 1
+    · funext s; simp [c1_hopf_rotation_apply]
+    · simp [c1HopfRotationGenerator,c1_hopf_rotation_apply,Pi.smul_apply,Pi.add_apply,smul_eq_mul]
+      ring
+  · convert (hs.mul (hcoord 0)).add (hc.mul (hcoord 1)) using 1
+    · funext s; simp [c1_hopf_rotation_apply]
+    · simp [c1HopfRotationGenerator,c1_hopf_rotation_apply,Pi.smul_apply,Pi.add_apply,smul_eq_mul]
+      ring
+  · convert (hc.mul (hcoord 2)).sub (hs.mul (hcoord 3)) using 1
+    · funext s; simp [c1_hopf_rotation_apply]
+    · simp [c1HopfRotationGenerator,c1_hopf_rotation_apply,Pi.smul_apply,Pi.add_apply,smul_eq_mul]
+      ring
+  · convert (hs.mul (hcoord 2)).add (hc.mul (hcoord 3)) using 1
+    · funext s; simp [c1_hopf_rotation_apply]
+    · simp [c1HopfRotationGenerator,c1_hopf_rotation_apply,Pi.smul_apply,Pi.add_apply,smul_eq_mul]
+      ring
+
+/-- The co-rotating scaled trajectory is defined from the actual
+canonical trajectory by a genuine change of coordinates and time. -/
+noncomputable def c1HopfSlowTrajectory (ρ ω : ℝ) (γ : ℝ → C1Phase) :
+    ℝ → C1Phase :=
+  fun τ => c1HopfRotation (-(ω*τ/ρ)) (c1HopfAnisoInverse ρ (γ (τ/ρ)))
+
+theorem c1_hopf_slow_trajectory_reconstruct {ρ : ℝ} (hρ : 0 < ρ)
+    (ω : ℝ) (γ : ℝ → C1Phase) (τ : ℝ) :
+    c1HopfAnisoScale ρ
+      (c1HopfRotation (ω*τ/ρ) (c1HopfSlowTrajectory ρ ω γ τ)) = γ (τ/ρ) := by
+  unfold c1HopfSlowTrajectory
+  have h := c1_hopf_rotation_inverse (-(ω*τ/ρ)) (c1HopfAnisoInverse ρ (γ (τ/ρ)))
+  rw [neg_neg] at h
+  rw [h,c1_hopf_aniso_inverse_right hρ]
+
+/-- Every actual canonical Hamiltonian trajectory satisfies the
+time-dependent co-rotating equation in slow time. This is the dynamical
+connection needed to apply the uniform O(ρ²) comparison to the real
+Hamiltonian, rather than to an independent approximate system. -/
+theorem c1_hopf_slow_trajectory_hasDerivAt {ρ : ℝ} (hρ : 0 < ρ)
+    (ω : ℝ) {E : C1Phase → ℝ} {γ : ℝ → C1Phase} {τ : ℝ}
+    (hγ : HasDerivAt γ (c1CanonicalHamiltonianField E (γ (τ/ρ))) (τ/ρ)) :
+    HasDerivAt (c1HopfSlowTrajectory ρ ω γ)
+      (c1HopfCorotatingField ρ ω τ E (c1HopfSlowTrajectory ρ ω γ τ)) τ := by
+  let z : ℝ → C1Phase := fun s => c1HopfAnisoInverse ρ (γ (s/ρ))
+  let θ : ℝ → ℝ := fun s => -(ω*s/ρ)
+  have htime : HasDerivAt (fun s : ℝ => s/ρ) ρ⁻¹ τ := by
+    simpa [div_eq_mul_inv] using (hasDerivAt_id' τ).mul_const ρ⁻¹
+  have hslow : HasDerivAt (fun s => γ (s/ρ))
+      (ρ⁻¹ • c1CanonicalHamiltonianField E (γ (τ/ρ))) τ :=
+    hγ.scomp τ htime
+  have hz : HasDerivAt z
+      (c1HopfAnisoSlowInverse ρ (c1CanonicalHamiltonianField E (γ (τ/ρ)))) τ := by
+    rw [←c1_hopf_slow_inverse_time hρ]
+    exact (c1HopfAnisoInverse ρ).hasFDerivAt.comp_hasDerivAt τ hslow
+  have hθ : HasDerivAt θ (-(ω/ρ)) τ := by
+    simpa [θ] using (((hasDerivAt_id' τ).const_mul ω).div_const ρ).neg
+  have h := c1_hopf_rotation_path_deriv hθ hz
+  change HasDerivAt (c1HopfSlowTrajectory ρ ω γ) _ τ at h
+  apply h.congr_deriv
+  unfold c1HopfCorotatingField c1HopfRotatedField c1HopfSlowPullback
+  rw [c1_hopf_slow_trajectory_reconstruct hρ]
+  change (-(ω/ρ)) • c1HopfRotationGenerator (c1HopfSlowTrajectory ρ ω γ τ) + _ = _
+  rw [neg_smul]
+  abel
+
+
 end KiteDynamics

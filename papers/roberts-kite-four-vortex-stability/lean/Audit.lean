@@ -672,3 +672,10 @@ import C1Global
 #print axioms KiteDynamics.flow_compare_time_dependent
 #print axioms KiteDynamics.gronwall_equal_initial_uniform
 #print axioms KiteDynamics.c1_hopf_corotating_flow_compare
+
+#print axioms KiteDynamics.c1_hopf_aniso_inverse_left
+#print axioms KiteDynamics.c1_hopf_aniso_inverse_right
+#print axioms KiteDynamics.c1_hopf_slow_inverse_time
+#print axioms KiteDynamics.c1_hopf_rotation_path_deriv
+#print axioms KiteDynamics.c1_hopf_slow_trajectory_reconstruct
+#print axioms KiteDynamics.c1_hopf_slow_trajectory_hasDerivAt

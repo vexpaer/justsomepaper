@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -292,6 +292,27 @@ jobs:
           s = Path('lean-even-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["determinantTri_add1","determinantTri_add2","determinantTri_add3","determinantTri_scale1","determinantTri_scale2","determinantTri_scale3","determinantTriLinear_apply","determinantTriLinear_continuous","vecSq_ofLp_unit","norm_toLp_unit","even_norming_diagonal","odd_even_exact"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual calibrated Gram module
+        if: matrix.module == 'gram'
+        run: lake build QutritGram
+      - name: Gram kernel audit
+        if: matrix.module == 'gram'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditGram.lean | tee lean-gram-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-gram-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["firstMarginal_trace","secondMarginal_lift","firstMarginal_lift","liftSecond_adjoint","centeredGram_second","centeredGram_first","centeredGram_hermitian","liftSecond_mul","liftSecond_trace","trace_mul_liftSecond","centeredGram_trace_sq","centeredGram_variance_nonneg","actualSiteGram_transpose","actualSiteGram_hermitian","actualSiteGram_first","secondMarginal_transpose","trace_square_transpose","siteDensity_scale","secondMarginal_scale","actualSiteGram_variance"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

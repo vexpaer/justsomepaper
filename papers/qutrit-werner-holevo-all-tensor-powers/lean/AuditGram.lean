@@ -1,0 +1,21 @@
+import QutritGram
+#print axioms QutritWernerHolevo.firstMarginal_trace
+#print axioms QutritWernerHolevo.secondMarginal_lift
+#print axioms QutritWernerHolevo.firstMarginal_lift
+#print axioms QutritWernerHolevo.liftSecond_adjoint
+#print axioms QutritWernerHolevo.centeredGram_second
+#print axioms QutritWernerHolevo.centeredGram_first
+#print axioms QutritWernerHolevo.centeredGram_hermitian
+#print axioms QutritWernerHolevo.liftSecond_mul
+#print axioms QutritWernerHolevo.liftSecond_trace
+#print axioms QutritWernerHolevo.trace_mul_liftSecond
+#print axioms QutritWernerHolevo.centeredGram_trace_sq
+#print axioms QutritWernerHolevo.centeredGram_variance_nonneg
+#print axioms QutritWernerHolevo.actualSiteGram_transpose
+#print axioms QutritWernerHolevo.actualSiteGram_hermitian
+#print axioms QutritWernerHolevo.actualSiteGram_first
+#print axioms QutritWernerHolevo.secondMarginal_transpose
+#print axioms QutritWernerHolevo.trace_square_transpose
+#print axioms QutritWernerHolevo.siteDensity_scale
+#print axioms QutritWernerHolevo.secondMarginal_scale
+#print axioms QutritWernerHolevo.actualSiteGram_variance

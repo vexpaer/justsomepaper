@@ -68,3 +68,6 @@ name = "QutritAdjoint"
 
 [[lean_lib]]
 name = "QutritPhase"
+
+[[lean_lib]]
+name = "QutritOperator"

@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -481,6 +481,27 @@ jobs:
           s = Path('lean-phase-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["rowPhase_det","rowPhase_mul_entry","twistRowCubic_phase","u3_phase_integral_zero","twistRowCubic_integral","twistRowCubic_quadratic_integral","twistRowCubic_quadratic_sum_integral"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build genuine mixed-input output operator norm
+        if: matrix.module == 'operator'
+        run: lake build QutritOperator
+      - name: Operator kernel audit
+        if: matrix.module == 'operator'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditOperator.lean | tee lean-operator-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-operator-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["whKernel_adjoint","whPure_hermitian","whPure_normalization_real","whChannel_pure_hermitian","whChannel_pure_psd","whChannel_add","whChannel_smul","whChannel_sum","pureInput_trace","pureInput_scale_real","whPure_opNorm_bound","whPure_opNorm_bound_homogeneous","whMixed_opNorm_bound","whOperator_greatest","whOperatorMax_eq"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

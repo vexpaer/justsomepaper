@@ -1,0 +1,58 @@
+name: Hosoya Conjecture 13 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/florez-hosoya-conjecture13/**'
+      - '.github/workflows/florez-hosoya-conjecture13-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/florez-hosoya-conjecture13
+        run: |
+          set -euo pipefail
+          unzip -q florez_hosoya_conjecture13_lean4.zip -d lean-build
+          cd lean-build
+          lake build
+          lake env lean HosoyaConjecture13/Main.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          rows = re.findall(r"depends on axioms: \[(.*?)\]", Path("audit.log").read_text())
+          assert len(rows) == 5, rows
+          assert all(set(filter(None, map(str.strip, row.split(",")))) <= {"propext", "Classical.choice", "Quot.sound"} for row in rows), rows
+          PY
+          python3 verify.py
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish package
+        working-directory: papers/florez-hosoya-conjecture13
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=florez-hosoya-conjecture13-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" manuscript.pdf manuscript.tex florez_hosoya_conjecture13_lean4.zip verify.py --target "$GITHUB_SHA" --title "Hosoya Conjecture 13 v1.0.0 (provisional)" --notes-file README.md --prerelease --latest=false
+          fi

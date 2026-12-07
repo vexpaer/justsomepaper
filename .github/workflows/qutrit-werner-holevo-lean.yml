@@ -207,7 +207,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-haar-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ["integrable_real_finSum","integral_real_finSum","haarAverage_left","haarAverage_fixed","haarAverage_column_fixed","haarAverage_symmetric","haarAverage_two_invariants","haarAverage_no_invariants","haarAverage_one_invariant"]
+          names = ["integrable_real_finSum","integral_real_finSum","haarAverage_left","haarAverage_fixed","haarAverage_column_fixed","haarAverage_symmetric","haarAverage_two_invariants","haarAverage_no_invariants","haarAverage_one_invariant","haarAverage_fixed_column_dot","haarAverage_two_invariants_left","haarAverage_one_invariant_left"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

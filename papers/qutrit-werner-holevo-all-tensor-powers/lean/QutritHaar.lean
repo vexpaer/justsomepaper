@@ -174,4 +174,86 @@ theorem haarAverage_one_invariant (ρ : G →* Matrix ι ι ℝ)
 
 end HaarProjection
 
+
+section HaarLeftOnly
+
+variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
+  [MeasurableInv G]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable (μ : Measure G) [IsProbabilityMeasure μ] [Measure.IsMulLeftInvariant μ]
+
+/-- Orthogonality of a representation makes fixed vectors fixed under
+transpose, so a left-invariant average already has the required
+projection coefficients without assuming inversion invariance of μ. -/
+theorem haarAverage_fixed_column_dot (ρ : G →* Matrix ι ι ℝ)
+    (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
+    (hInv : ∀ g, ρ g⁻¹=(ρ g)ᵀ)
+    (d : ι → ℝ) (hd : RepFixed ρ d) (j : ι) :
+    (∑ k : ι, d k*haarAverage μ ρ k j)=d j := by
+  change (∑ k : ι, d k*∫ g, ρ g k j ∂μ)=d j
+  simp_rw [← integral_const_mul]
+  rw [← integral_real_finSum μ Finset.univ
+    (fun k g => d k*ρ g k j) (fun k _ => (hInt k j).const_mul _)]
+  have he : (fun g : G => ∑ k : ι, d k*ρ g k j)=fun _ => d j := by
+    funext g
+    have h := congrFun (hd g⁻¹) j
+    rw [hInv g] at h
+    change (∑ k : ι, ρ g k j*d k)=d j at h
+    simpa only [mul_comm] using h
+  rw [he]
+  simp
+
+theorem haarAverage_two_invariants_left (ρ : G →* Matrix ι ι ℝ)
+    (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
+    (hInv : ∀ g, ρ g⁻¹=(ρ g)ᵀ)
+    (d f : ι → ℝ) (hd : RepFixed ρ d) (hf : RepFixed ρ f)
+    (hdd : d ⬝ᵥ d=1) (hff : f ⬝ᵥ f=1) (hdf : d ⬝ᵥ f=0)
+    (hspan : ∀ v : ι → ℝ, RepFixed ρ v →
+      ∃ a b : ℝ, ∀ i, v i=a*d i+b*f i) :
+    ∀ i j, haarAverage μ ρ i j=d i*d j+f i*f j := by
+  intro i j
+  let A := haarAverage μ ρ
+  obtain ⟨a,b,hab⟩ := hspan (fun i => A i j) (haarAverage_column_fixed μ ρ hInt j)
+  have hfd : f ⬝ᵥ d=0 := by rw [dotProduct_comm,hdf]
+  have he (w : ι → ℝ) :
+      (∑ k : ι, w k*A k j)=a*(w ⬝ᵥ d)+b*(w ⬝ᵥ f) := by
+    simp_rw [hab]
+    simp only [dotProduct,Finset.mul_sum,← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro k _
+    ring
+  have ha := haarAverage_fixed_column_dot μ ρ hInt hInv d hd j
+  have hb := haarAverage_fixed_column_dot μ ρ hInt hInv f hf j
+  change (∑ k, d k*A k j)=d j at ha
+  change (∑ k, f k*A k j)=f j at hb
+  rw [he,hdd,hdf,mul_one,mul_zero,add_zero] at ha
+  rw [he,hfd,hff,mul_zero,mul_one,zero_add] at hb
+  change A i j=_
+  rw [hab,ha,hb]
+  ring
+
+theorem haarAverage_one_invariant_left (ρ : G →* Matrix ι ι ℝ)
+    (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
+    (hInv : ∀ g, ρ g⁻¹=(ρ g)ᵀ)
+    (d : ι → ℝ) (hd : RepFixed ρ d) (hdd : d ⬝ᵥ d=1)
+    (hspan : ∀ v : ι → ℝ, RepFixed ρ v →
+      ∃ a : ℝ, ∀ i, v i=a*d i) :
+    ∀ i j, haarAverage μ ρ i j=d i*d j := by
+  intro i j
+  let A := haarAverage μ ρ
+  obtain ⟨a,ha⟩ := hspan (fun i => A i j) (haarAverage_column_fixed μ ρ hInt j)
+  have hv := haarAverage_fixed_column_dot μ ρ hInt hInv d hd j
+  change (∑ k, d k*A k j)=d j at hv
+  simp_rw [ha] at hv
+  have he : (∑ k : ι, d k*(a*d k))=a*(d ⬝ᵥ d) := by
+    simp only [dotProduct,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    ring
+  rw [he,hdd,mul_one] at hv
+  change A i j=_
+  rw [ha,hv,mul_comm]
+
+end HaarLeftOnly
+
 end QutritWernerHolevo

@@ -22,7 +22,7 @@ theorem u3_isCompact : IsCompact (unitary U3Matrix : Set U3Matrix) := by
 noncomputable instance u3Compact : CompactSpace U3 :=
   isCompact_iff_compactSpace.mp u3_isCompact
 
-instance u3Measurable : MeasurableSpace U3 := borel U3
+noncomputable instance u3Measurable : MeasurableSpace U3 := borel U3
 instance u3Borel : BorelSpace U3 := ⟨rfl⟩
 
 noncomputable def u3Haar : Measure U3 :=
@@ -37,7 +37,6 @@ instance u3HaarProbability : IsProbabilityMeasure u3Haar where
 instance u3HaarRegular : u3Haar.Regular := by unfold u3Haar; infer_instance
 instance u3HaarIsHaar : u3Haar.IsHaarMeasure := by unfold u3Haar; infer_instance
 instance u3HaarLeft : u3Haar.IsMulLeftInvariant := by unfold u3Haar; infer_instance
-instance u3HaarInv : u3Haar.IsInvInvariant := by infer_instance
 
 theorem u3Haar_integral_one : (∫ _ : U3, (1:ℝ) ∂u3Haar)=1 := by simp
 
@@ -62,7 +61,7 @@ theorem u3Conj_mul (U : U3) (A B : U3Matrix) :
     u3Conj U (A*B)=u3Conj U A*u3Conj U B := by
   unfold u3Conj
   calc
-    _ = (U:U3Matrix)*A*B*(U:U3Matrix)ᴴ := by rw [Matrix.mul_assoc]
+    _ = (U:U3Matrix)*A*B*(U:U3Matrix)ᴴ := by simp only [Matrix.mul_assoc]
     _ = (U:U3Matrix)*A*((U:U3Matrix)ᴴ*(U:U3Matrix))*B*(U:U3Matrix)ᴴ := by
       rw [u3_right_unitary,Matrix.mul_one]
     _ = _ := by simp only [Matrix.mul_assoc]

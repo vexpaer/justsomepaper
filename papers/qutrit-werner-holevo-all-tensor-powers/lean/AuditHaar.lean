@@ -9,3 +9,6 @@ import QutritHaar
 
 #print axioms QutritWernerHolevo.haarAverage_no_invariants
 #print axioms QutritWernerHolevo.haarAverage_one_invariant
+#print axioms QutritWernerHolevo.haarAverage_fixed_column_dot
+#print axioms QutritWernerHolevo.haarAverage_two_invariants_left
+#print axioms QutritWernerHolevo.haarAverage_one_invariant_left

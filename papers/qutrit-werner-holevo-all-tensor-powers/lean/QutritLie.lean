@@ -1,165 +1,268 @@
 import QutritCore
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Data.Matrix.Basis
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Polynomial.Derivative
 
-open scoped BigOperators Matrix Matrix.Norms.Operator
-open NormedSpace
+open scoped BigOperators Matrix Polynomial
+open Polynomial
 namespace QutritWernerHolevo
-set_option maxRecDepth 4096
+set_option maxRecDepth 8192
 set_option maxHeartbeats 0
-set_option backward.isDefEq.respectTransparency false
 
 abbrev LieMatrix := Matrix (Fin 3) (Fin 3) ℂ
-noncomputable section
-local instance lieNormRing : NormedRing LieMatrix :=
-  Matrix.linftyOpNormedRing
-local instance lieNormAlgebra : NormedAlgebra ℝ LieMatrix :=
-  Matrix.linftyOpNormedAlgebra
-
 abbrev LieCubic := LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] ℂ
-
-/-- A real-continuous realization of a complex multilinear map,
-using finite dimensionality of the actual matrix spaces. -/
-noncomputable def lieInner (T : LieMatrix →ₗ[ℂ] ℂ) : LieMatrix →L[ℝ] ℂ :=
-  (T.restrictScalars ℝ).toContinuousLinearMap
-
-noncomputable def lieMiddle (T : LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] ℂ) :
-    LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ) :=
-  (show LieMatrix →ₗ[ℝ] (LieMatrix →L[ℝ] ℂ) from {
-    toFun A := lieInner (T A)
-    map_add' A B := by
-      ext C
-      change T (A+B) C=T A C+T B C
-      simp
-    map_smul' r A := by
-      ext C
-      change T (r • A) C=r • T A C
-      rw [RCLike.real_smul_eq_coe_smul (K:=ℂ), map_smul,LinearMap.smul_apply]
-      rfl }).toContinuousLinearMap
-
-noncomputable def lieReal (T : LieCubic) : LieMatrix →L[ℝ] (LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ)) :=
-  (show LieMatrix →ₗ[ℝ] (LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ)) from {
-    toFun A := lieMiddle (T A)
-    map_add' A B := by
-      ext C D
-      change T (A+B) C D=T A C D+T B C D
-      simp
-    map_smul' r A := by
-      ext C D
-      change T (r • A) C D=r • T A C D
-      rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),map_smul,LinearMap.smul_apply,LinearMap.smul_apply]
-      rfl }).toContinuousLinearMap
-
-theorem lieReal_apply (T : LieCubic) (A B C : LieMatrix) :
-    lieReal T A B C=T A B C := rfl
-
-/-- For skew-Hermitian X, exp(t X) is an actual unitary for every real t.
-The calculation avoids the determinant-of-exponential theorem, by
-working with U(3), whose conjugation action equals that of SU(3). -/
-theorem lie_exp_unitary (X : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
-    exp (t • X) ∈ Matrix.unitaryGroup (Fin 3) ℂ := by
-  apply Matrix.mem_unitaryGroup_iff.mpr
-  change exp (t • X)*(exp (t • X))ᴴ=1
-  have hstar : (t • X)ᴴ=-(t • X) := by
-    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,Complex.star_def,Complex.conj_ofReal,hX,smul_neg]
-    rfl
-  rw [← Matrix.exp_conjTranspose,hstar,← Matrix.exp_add_of_commute]
-  · simp
-  · exact (Commute.refl _).neg_right
-
-theorem lie_exp_deriv (X : LieMatrix) :
-    HasDerivAt (fun t : ℝ => exp (t • X)) X 0 := by
-  simpa using (hasDerivAt_exp_smul_const X (0:ℝ))
-
-noncomputable def lieCurve (X A : LieMatrix) (t : ℝ) : LieMatrix :=
-  exp (t • X)*A*exp (t • (-X))
-
-theorem lieCurve_zero (X A : LieMatrix) : lieCurve X A 0=A := by
-  simp [lieCurve]
-
-theorem lieCurve_deriv (X A : LieMatrix) :
-    HasDerivAt (lieCurve X A) (X*A-A*X) 0 := by
-  have h1 := (lie_exp_deriv X).mul_const A
-  have h2 := lie_exp_deriv (-X)
-  have h := h1.mul h2
-  simpa only [lieCurve,Pi.mul_apply,zero_smul,exp_zero,Matrix.one_mul,Matrix.mul_one,Matrix.mul_neg,sub_eq_add_neg] using h
-
-theorem lieCurve_conjugation (X A : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
-    lieCurve X A t = exp (t • X)*A*(exp (t • X))ᴴ := by
-  unfold lieCurve
-  rw [← Matrix.exp_conjTranspose]
-  have hstar : (t • X)ᴴ=t • (-X) := by
-    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,Complex.star_def,Complex.conj_ofReal,hX]
-    rfl
-  rw [hstar]
-
-/-- The actual cubic along a matrix exponential conjugation curve has
-the sum-of-commutators derivative; no infinitesimal equation is assumed. -/
-theorem lie_cubic_deriv (T : LieCubic) (X A B C : LieMatrix) :
-    HasDerivAt (fun t : ℝ => T (lieCurve X A t) (lieCurve X B t) (lieCurve X C t))
-      (T (X*A-A*X) B C+T A (X*B-B*X) C+T A B (X*C-C*X)) 0 := by
-  let L := lieReal T
-  have hL : HasDerivAt (fun _ : ℝ => L) 0 0 := hasDerivAt_const _ _
-  have hA := hL.clm_apply (lieCurve_deriv X A)
-  have hB := hA.clm_apply (lieCurve_deriv X B)
-  have hC := hB.clm_apply (lieCurve_deriv X C)
-  simpa [L,lieReal_apply,lieCurve_zero,add_assoc,add_comm,add_left_comm] using hC
 
 def UnitConjInvariant (T : LieCubic) : Prop :=
   ∀ U : Matrix.unitaryGroup (Fin 3) ℂ, ∀ A B C : LieMatrix,
     T ((U:LieMatrix)*A*(U:LieMatrix)ᴴ) ((U:LieMatrix)*B*(U:LieMatrix)ᴴ)
       ((U:LieMatrix)*C*(U:LieMatrix)ᴴ)=T A B C
 
-theorem unitConj_skew_derivative (T : LieCubic) (hT : UnitConjInvariant T)
-    (X A B C : LieMatrix) (hX : Xᴴ=-X) :
-    T (X*A-A*X) B C+T A (X*B-B*X) C+T A B (X*C-C*X)=0 := by
-  have he : (fun t : ℝ => T (lieCurve X A t) (lieCurve X B t) (lieCurve X C t))=
-      fun _ => T A B C := by
-    funext t
-    simp only [lieCurve_conjugation X _ hX t]
-    exact hT ⟨exp (t • X),lie_exp_unitary X hX t⟩ A B C
-  have h := lie_cubic_deriv T X A B C
-  rw [he] at h
-  exact h.unique (hasDerivAt_const _ _)
+/-- A polynomial vanishing on the real axis vanishes identically. -/
+theorem complex_poly_zero_of_real (p : ℂ[X]) (h : ∀ t : ℝ, p.eval (t:ℂ)=0) :
+    p=0 := by
+  classical
+  by_contra hp
+  let f : ℝ → {z : ℂ // z ∈ p.roots.toFinset} := fun t =>
+    ⟨(t:ℂ),Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hp).mpr (h t))⟩
+  have hf : Function.Injective f := by
+    intro a b hab
+    exact Complex.ofReal_injective (congrArg Subtype.val hab)
+  letI : Finite ℝ := Finite.of_injective f hf
+  exact (not_finite ℝ) inferInstance
 
-/-- Every complex matrix is a complex linear combination of two
-skew-Hermitian matrices. Extend the actual unitary invariance derivative
-from skew-Hermitian generators to the whole complex matrix algebra. -/
+/-- Real-parameter polynomial numerator of a unitary Cayley curve.
+Only generators with X^3=-X are needed, so no matrix inverse or
+analytic matrix exponential theorem is involved. -/
+noncomputable def cayleyNumerator (X : LieMatrix) (t : ℂ) : LieMatrix :=
+  (1+t^2) • (1:LieMatrix) + (2*t) • X + (2*t^2) • (X*X)
+
+theorem cayley_adjoint (X : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
+    (cayleyNumerator X t)ᴴ=cayleyNumerator X (-t:ℝ) := by
+  unfold cayleyNumerator
+  simp only [Matrix.conjTranspose_add,Matrix.conjTranspose_smul,Matrix.conjTranspose_one,
+    Matrix.conjTranspose_mul,hX,star_add,star_mul,star_pow,star_one,star_ofNat,
+    Complex.star_def,Complex.conj_ofReal,neg_mul_neg,Complex.ofReal_neg,neg_sq,
+    mul_neg,neg_smul,smul_neg]
+
+theorem cayley_numerator_product (X : LieMatrix) (hX : X*X*X=-X) (t : ℂ) :
+    cayleyNumerator X t*cayleyNumerator X (-t)=(1+t^2)^2 • (1:LieMatrix) := by
+  have h4 : X*X*(X*X)=-(X*X) := by
+    rw [← Matrix.mul_assoc,hX,neg_mul]
+  unfold cayleyNumerator
+  simp only [neg_sq,mul_neg,Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,
+    Matrix.mul_smul,smul_smul,Matrix.one_mul,Matrix.mul_one,Matrix.mul_assoc]
+  -- Normalize each matrix coordinate after reducing the degree-three and
+  -- degree-four products.
+  simp only [← Matrix.mul_assoc,hX,h4]
+  ext i j
+  simp only [Matrix.add_apply,Matrix.smul_apply,Matrix.neg_apply,smul_eq_mul]
+  ring
+
+noncomputable def cayleyUnit (X : LieMatrix) (hX : Xᴴ=-X)
+    (h3 : X*X*X=-X) (t : ℝ) : Matrix.unitaryGroup (Fin 3) ℂ :=
+  ⟨((1+(t:ℂ)^2)⁻¹) • cayleyNumerator X t, by
+    apply Matrix.mem_unitaryGroup_iff.mpr
+    change _*(_ : LieMatrix)ᴴ=1
+    have hd : (1+(t:ℂ)^2)≠0 := by
+      exact_mod_cast (show (1:ℝ)+t^2≠0 by positivity)
+    have hs : star ((1+(t:ℂ)^2)⁻¹)=(1+(t:ℂ)^2)⁻¹ := by simp
+    rw [Matrix.conjTranspose_smul,hs,cayley_adjoint X hX t,
+      Matrix.smul_mul,Matrix.mul_smul,smul_smul,Complex.ofReal_neg,
+      cayley_numerator_product X h3,smul_smul]
+    have he : (1+(t:ℂ)^2)⁻¹*((1+(t:ℂ)^2)⁻¹)*(1+(t:ℂ)^2)^2=1 := by
+      field_simp
+    rw [he,one_smul]⟩
+
+/-- Conjugation numerator written as five coefficients, with coefficient
+one equal to twice the commutator. -/
+def cayleyCoeff (X A : LieMatrix) : Fin 5 → LieMatrix :=
+  ![A,2 • (X*A-A*X),
+    (1+2 • (X*X))*A+A*(1+2 • (X*X))-4 • (X*A*X),
+    2 • (X*A*(1+2 • (X*X))-(1+2 • (X*X))*A*X),
+    (1+2 • (X*X))*A*(1+2 • (X*X))]
+
+theorem cayley_conjugation_polynomial (X A : LieMatrix) (t : ℂ) :
+    cayleyNumerator X t*A*cayleyNumerator X (-t)=
+      ∑ i : Fin 5, t^i.val • cayleyCoeff X A i := by
+  unfold cayleyNumerator cayleyCoeff
+  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,Matrix.cons_val_zero,
+    Matrix.cons_val_succ,neg_sq,Matrix.add_mul,Matrix.mul_add,Matrix.sub_mul,
+    Matrix.mul_sub,Matrix.smul_mul,Matrix.mul_smul,smul_smul,Matrix.one_mul,
+    Matrix.mul_one,Matrix.mul_assoc]
+  ext i j
+  simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,
+    Matrix.neg_apply,Matrix.zero_apply]
+  norm_num
+  ring
+
+noncomputable def cayleyCubicPoly (T : LieCubic) (X A B C : LieMatrix) : ℂ[X] :=
+  ∑ i : Fin 5, ∑ j : Fin 5, ∑ k : Fin 5,
+    Polynomial.C (T (cayleyCoeff X A i) (cayleyCoeff X B j) (cayleyCoeff X C k)) *
+      Polynomial.X^(i.val+j.val+k.val)
+
+theorem cayleyCubicPoly_eval (T : LieCubic) (X A B C : LieMatrix) (t : ℂ) :
+    (cayleyCubicPoly T X A B C).eval t =
+    T (cayleyNumerator X t*A*cayleyNumerator X (-t))
+      (cayleyNumerator X t*B*cayleyNumerator X (-t))
+      (cayleyNumerator X t*C*cayleyNumerator X (-t)) := by
+  simp only [cayley_conjugation_polynomial,cayleyCubicPoly,Polynomial.eval_finset_sum,
+    Polynomial.eval_mul,Polynomial.eval_C,Polynomial.eval_pow,Polynomial.eval_X,
+    map_sum,map_smul,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
+  -- multilinearity expands the three arguments in reverse order.
+  calc
+    _ = ∑ i : Fin 5, ∑ j : Fin 5, ∑ k : Fin 5,
+      t^i.val*(t^j.val*(t^k.val*T (cayleyCoeff X A i)
+        (cayleyCoeff X B j) (cayleyCoeff X C k))) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [pow_add,pow_add]
+      ring
+    _ = _ := by
+      simp only [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro j _
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+
+theorem cayleyCubicPoly_coeff_one (T : LieCubic) (X A B C : LieMatrix) :
+    (cayleyCubicPoly T X A B C).coeff 1 =
+      2*(T (X*A-A*X) B C+T A (X*B-B*X) C+T A B (X*C-C*X)) := by
+  unfold cayleyCubicPoly
+  simp only [Polynomial.finset_sum_coeff,Polynomial.coeff_C_mul_X_pow,
+    Fin.sum_univ_succ,Fin.sum_univ_zero,cayleyCoeff,Matrix.cons_val_zero,
+    Matrix.cons_val_succ]
+  norm_num [map_smul,LinearMap.smul_apply,smul_eq_mul]
+  ring
+
+/-- Actual unitary invariance implies the infinitesimal equation on
+every elementary skew generator. -/
+theorem unitConj_skew_cayley (T : LieCubic) (hT : UnitConjInvariant T)
+    (X A B C : LieMatrix) (hX : Xᴴ=-X) (h3 : X*X*X=-X) :
+    T (X*A-A*X) B C+T A (X*B-B*X) C+T A B (X*C-C*X)=0 := by
+  let p := cayleyCubicPoly T X A B C
+  let q : ℂ[X] := Polynomial.C (T A B C)*(1+Polynomial.X^2)^6
+  have hpq : p=q := by
+    apply sub_eq_zero.mp
+    apply complex_poly_zero_of_real
+    intro t
+    let d : ℂ := 1+(t:ℂ)^2
+    have hd : d≠0 := by
+      dsimp [d]
+      exact_mod_cast (show (1:ℝ)+t^2≠0 by positivity)
+    have hs : star d⁻¹=d⁻¹ := by simp [d]
+    have h := hT (cayleyUnit X hX h3 t) A B C
+    change T ((d⁻¹ • cayleyNumerator X t)*A*(d⁻¹ • cayleyNumerator X t)ᴴ)
+      ((d⁻¹ • cayleyNumerator X t)*B*(d⁻¹ • cayleyNumerator X t)ᴴ)
+      ((d⁻¹ • cayleyNumerator X t)*C*(d⁻¹ • cayleyNumerator X t)ᴴ)=T A B C at h
+    simp only [Matrix.conjTranspose_smul,hs,cayley_adjoint X hX t,
+      Matrix.smul_mul,Matrix.mul_smul,smul_smul,map_smul,LinearMap.smul_apply,
+      smul_eq_mul,Complex.ofReal_neg] at h
+    change (p-q).eval (t:ℂ)=0
+    rw [Polynomial.eval_sub]
+    dsimp [p,q]
+    rw [cayleyCubicPoly_eval]
+    simp only [Polynomial.eval_mul,Polynomial.eval_C,Polynomial.eval_pow,
+      Polynomial.eval_add,Polynomial.eval_one,Polynomial.eval_X]
+    change _-T A B C*d^6=0
+    field_simp [hd] at h
+    linear_combination h
+  have hc := congrArg (fun p : ℂ[X] => p.coeff 1) hpq
+  change (cayleyCubicPoly T X A B C).coeff 1=q.coeff 1 at hc
+  rw [cayleyCubicPoly_coeff_one] at hc
+  have hq : q.coeff 1=0 := by
+    dsimp [q]
+    rw [Polynomial.coeff_C_mul]
+    have hh : ((1+Polynomial.X^2)^6 : ℂ[X]).coeff 1=0 := by
+      have h := congrArg (fun p : ℂ[X] => p.eval 0) (show
+        Polynomial.derivative ((1+Polynomial.X^2)^6 : ℂ[X]) =
+        6*(1+Polynomial.X^2)^5*(2*Polynomial.X) by
+          simp [Polynomial.derivative_pow,Polynomial.derivative_add,Polynomial.derivative_X_pow]
+          ring)
+      simpa [Polynomial.eval_zero,Polynomial.coeff_derivative] using h
+    rw [hh,mul_zero]
+  rw [hq] at hc
+  linear_combination hc/2
+
+noncomputable def skewReal (i j : Fin 3) : LieMatrix :=
+  Matrix.single i j (1:ℂ)-Matrix.single j i 1
+
+noncomputable def skewImag (i j : Fin 3) : LieMatrix :=
+  Complex.I • (Matrix.single i j (1:ℂ)+Matrix.single j i 1)
+
+noncomputable def skewDiag (i : Fin 3) : LieMatrix := Matrix.single i i Complex.I
+
+theorem skewReal_properties (i j : Fin 3) (h : i≠j) :
+    (skewReal i j)ᴴ= -skewReal i j ∧
+      skewReal i j*skewReal i j*skewReal i j= -skewReal i j := by
+  fin_cases i <;> fin_cases j <;> try contradiction <;>
+    constructor <;> ext a b <;> fin_cases a <;> fin_cases b <;>
+    norm_num [skewReal,Matrix.single_apply,Matrix.mul_apply,Matrix.conjTranspose_apply,
+      Fin.sum_univ_three,Matrix.sub_apply,Matrix.neg_apply]
+
+theorem skewImag_properties (i j : Fin 3) (h : i≠j) :
+    (skewImag i j)ᴴ= -skewImag i j ∧
+      skewImag i j*skewImag i j*skewImag i j= -skewImag i j := by
+  fin_cases i <;> fin_cases j <;> try contradiction <;>
+    constructor <;> ext a b <;> fin_cases a <;> fin_cases b <;>
+    norm_num [skewImag,Matrix.single_apply,Matrix.mul_apply,Matrix.conjTranspose_apply,
+      Fin.sum_univ_three,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,Matrix.neg_apply,
+      Complex.star_def,Complex.I_mul_I]
+
+theorem skewDiag_properties (i : Fin 3) :
+    (skewDiag i)ᴴ= -skewDiag i ∧ skewDiag i*skewDiag i*skewDiag i= -skewDiag i := by
+  fin_cases i <;> constructor <;> ext a b <;> fin_cases a <;> fin_cases b <;>
+    norm_num [skewDiag,Matrix.single_apply,Matrix.mul_apply,Matrix.conjTranspose_apply,
+      Fin.sum_univ_three,Matrix.neg_apply,Complex.star_def,Complex.I_mul_I]
+
+def lieDifferential (T : LieCubic) (A B C : LieMatrix) : LieMatrix →ₗ[ℂ] ℂ where
+  toFun X := T (X*A-A*X) B C+T A (X*B-B*X) C+T A B (X*C-C*X)
+  map_add' X Y := by
+    simp only [Matrix.add_mul,Matrix.mul_add,add_sub_add_comm,map_add,LinearMap.add_apply]
+    ring
+  map_smul' r X := by
+    simp only [Matrix.smul_mul,Matrix.mul_smul,← smul_sub,map_smul,LinearMap.smul_apply,smul_eq_mul]
+    ring
+
 theorem unitConj_infinitesimal (T : LieCubic) (hT : UnitConjInvariant T)
     (X A B C : LieMatrix) :
     T (X*A-A*X) B C+T A (X*B-B*X) C+T A B (X*C-C*X)=0 := by
-  let P : LieMatrix := (1/2:ℂ) • (X-Xᴴ)
-  let Q : LieMatrix := (Complex.I/2) • (X+Xᴴ)
-  have hP : Pᴴ=-P := by
-    unfold P
-    rw [Matrix.conjTranspose_smul,Matrix.conjTranspose_sub,Matrix.conjTranspose_conjTranspose]
-    have h : star (1/2:ℂ)=(1/2:ℂ) := by simp
-    rw [h,← smul_neg,neg_sub]
-  have hQ : Qᴴ=-Q := by
-    unfold Q
-    rw [Matrix.conjTranspose_smul,Matrix.conjTranspose_add,Matrix.conjTranspose_conjTranspose]
-    have h : star (Complex.I/2)=-Complex.I/2 := by simp [Complex.star_def]
-    rw [h,add_comm Xᴴ X,neg_div,neg_smul]
-  have hX : X=P+(-Complex.I) • Q := by
-    unfold P Q
-    rw [smul_smul]
-    have h : -Complex.I*(Complex.I/2)=1/2 := by
-      linear_combination (-1/2:ℂ)*Complex.I_mul_I
-    rw [h]
-    ext i j
-    simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
-    ring
-  have hp := unitConj_skew_derivative T hT P A B C hP
-  have hq := unitConj_skew_derivative T hT Q A B C hQ
-  rw [hX]
-  simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul]
-  have hd (P Q A : LieMatrix) (r : ℂ) :
-      P*A+r • (Q*A)-(A*P+r • (A*Q))=(P*A-A*P)+r • (Q*A-A*Q) := by
-    rw [smul_sub]
-    abel
-  rw [hd,hd,hd]
-  simp only [map_add,map_smul,LinearMap.add_apply,LinearMap.smul_apply,smul_eq_mul]
-  linear_combination hp+(-Complex.I)*hq
+  let D := lieDifferential T A B C
+  have hs (i j : Fin 3) (h : i≠j) : D (skewReal i j)=0 :=
+    unitConj_skew_cayley T hT _ A B C (skewReal_properties i j h).1 (skewReal_properties i j h).2
+  have ht (i j : Fin 3) (h : i≠j) : D (skewImag i j)=0 :=
+    unitConj_skew_cayley T hT _ A B C (skewImag_properties i j h).1 (skewImag_properties i j h).2
+  have hu (i : Fin 3) : D (skewDiag i)=0 :=
+    unitConj_skew_cayley T hT _ A B C (skewDiag_properties i).1 (skewDiag_properties i).2
+  have hb (i j : Fin 3) : D (Matrix.single i j (1:ℂ))=0 := by
+    by_cases h : i=j
+    · subst j
+      have he : Matrix.single i i (1:ℂ)=(-Complex.I) • skewDiag i := by
+        unfold skewDiag
+        rw [Matrix.smul_single,smul_eq_mul,neg_mul,Complex.I_mul_I,neg_neg]
+      rw [he,map_smul,hu,smul_zero]
+    · have he : Matrix.single i j (1:ℂ)=(1/2:ℂ) •
+          (skewReal i j+(-Complex.I) • skewImag i j) := by
+        unfold skewReal skewImag
+        rw [smul_smul,neg_mul,Complex.I_mul_I,neg_neg,one_smul]
+        ext a b
+        simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
+        ring
+      rw [he,map_smul,map_add,map_smul,hs i j h,ht i j h,smul_zero,add_zero,smul_zero]
+  change D X=0
+  rw [Matrix.matrix_eq_sum_single X,map_sum]
+  simp_rw [map_sum]
+  have he (i j : Fin 3) : Matrix.single i j (X i j)=
+      X i j • Matrix.single i j (1:ℂ) := by
+    rw [Matrix.smul_single,smul_eq_mul,mul_one]
+  simp_rw [he,map_smul,hb,smul_zero,Finset.sum_const_zero]
 
-end
 end QutritWernerHolevo

@@ -1,6 +1,6 @@
 import QutritGram
 import QutritParity
-import QutritCubicSplit
+import QutritCalibration
 
 open scoped BigOperators Matrix
 namespace QutritWernerHolevo

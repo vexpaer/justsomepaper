@@ -333,7 +333,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-lie-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ["lieReal_apply","lie_exp_unitary","lie_exp_deriv","lieCurve_zero","lieCurve_deriv","lieCurve_conjugation","lie_cubic_deriv","unitConj_skew_derivative","unitConj_infinitesimal"]
+          names = ["complex_poly_zero_of_real","cayley_adjoint","cayley_numerator_product","cayley_conjugation_polynomial","cayleyCubicPoly_eval","cayleyCubicPoly_coeff_one","unitConj_skew_cayley","skewReal_properties","skewImag_properties","skewDiag_properties","unitConj_infinitesimal"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

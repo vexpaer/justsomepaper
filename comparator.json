@@ -2,13 +2,34 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "ForbiddenSumComplementary.echo_law",
+    "ForbiddenSumComplementary.b_star_eq_sum_a_star",
+    "ForbiddenSumComplementary.forbidden_sum_pair_exists",
+    "ForbiddenSumComplementary.forbidden_sum_pair_unique",
+    "ForbiddenSumComplementary.universal_envelope_bounds",
+    "ForbiddenSumComplementary.stable_blocks_exact",
+    "ForbiddenSumComplementary.a394676_complete_resolution"
   ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "ForbiddenSumComplementary.M_val",
+    "ForbiddenSumComplementary.delta_val",
+    "ForbiddenSumComplementary.u_val",
+    "ForbiddenSumComplementary.v_val",
+    "ForbiddenSumComplementary.phaseOf",
+    "ForbiddenSumComplementary.e_star",
+    "ForbiddenSumComplementary.p_star",
+    "ForbiddenSumComplementary.b_star",
+    "ForbiddenSumComplementary.g_star",
+    "ForbiddenSumComplementary.a_star",
+    "ForbiddenSumComplementary.S_block",
+    "ForbiddenSumComplementary.E_block"
+  ],
+  "structure_names": [
+    "ForbiddenSumComplementary.IsForbiddenSumPair"
   ]
 }

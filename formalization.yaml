@@ -1,41 +1,35 @@
 version: v0.4
 project:
-  name: Deterministic zombie number can decrease when attaching a leaf
-  description: For finite connected graphs, a single pendant attachment cannot increase the deterministic
-    zombie number and preserves one-zombie winnability. An explicit finite example falls from three to
-    two; no global minimality or first-disproof claim.
+  name: Forbidden-sum complementary sequences and their specified large equality blocks
+  description: Wave law, envelope, and named exact runs for all m≥3
   authors:
-  - Vexpaer
+  - Ximing Wang
   responsible_maintainers:
-  - Vexpaer
+  - Ximing Wang
   license: MIT
 classification:
   arxiv:
   - math.CO
   msc2020:
-  - 05C57
+  - 11B83
 sources:
-- title: A note on deterministic zombies
-  id: https://arxiv.org/abs/2008.03587v3
-  authors:
-  - Valentin Bartier
-  - Laurine Bénéteau
-  - Marthe Bonamy
-  - Hoang La
-  - Jonathan Narboni
+- title: OEIS A394676
+  id: https://oeis.org/A394676
   relationship: background
-- title: Pinned original Lean implementation
-  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip
+- title: Pinned substantive Lean development
+  id: https://github.com/vexpaer/justsomepaper/blob/305879b9a2712dc5c124311d758df0f9cf984492/papers/forbidden-sum-complementary/ForbiddenSumComplementary.lean
   relationship: adapts
-  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
-    a comparison wrapper.
-- title: Prior cactus counterexample, verification summary
-  id: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md
-  relationship: background
+  type: formalization
+  note: Original Lean Git blob 2f2571bf218ce4a2f7626bc382811a98f90ab544; MIT authorized
+    for this source and isolated derivative Lean only. Cited mathematics, Mathlib,
+    PDF and manuscript rights are separate.
 status:
-  scope: For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie
-    number and preserves one-zombie winnability. An explicit finite example falls from three to two; no
-    global minimality or first-disproof claim.
+  scope: 'For m≥3 the stated complementary pair exists and is unique, with exact echo
+    law and sharp envelope. Each specified stable block is a maximal equality interval
+    with the stated endpoints and length. This is not an enumeration of all equality
+    runs: for m=4, for example, n=16 is a separate isolated equality after the first
+    named block. Credit earlier m=3 work and do not call this a new proof of the m=3
+    result.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -47,27 +41,50 @@ automation:
   - method: agent
     models: []
     framework: OpenAI assistant
-    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
-      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+    tool_setup: Existing AI-assisted Lean ported and packaged, with independently
+      enumerated exact examples.
   spend_usd: not tracked
+  notes: Original formalization AI-assisted; this pack was built, split and audited
+    with OpenAI assistance. Ximing Wang maintains the isolated Lean snapshot and authorized
+    MIT redistribution of the included Lean.
 review:
   status: self-assessed
-  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
-    the proof-side declarations. No official registry verification or submission.
+  notes: Locally built and audited; no official Palomar preflight or submission.
 alignment:
-  namespace: ZombiePendant
+  namespace: ForbiddenSumComplementary
   statements:
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_addPendant
+  - source: Original pinned Lean declaration ForbiddenSumComplementary.echo_law
+    lean: ForbiddenSumComplementary.echo_law
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant
+  - source: Original pinned Lean declaration ForbiddenSumComplementary.b_star_eq_sum_a_star
+    lean: ForbiddenSumComplementary.b_star_eq_sum_a_star
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved
+  - source: Original pinned Lean declaration ForbiddenSumComplementary.forbidden_sum_pair_exists
+    lean: ForbiddenSumComplementary.forbidden_sum_pair_exists
     module: Solution
     status: proved
-repository:
-  role: substantive-development
+  - source: Original pinned Lean declaration ForbiddenSumComplementary.forbidden_sum_pair_unique
+    lean: ForbiddenSumComplementary.forbidden_sum_pair_unique
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration ForbiddenSumComplementary.universal_envelope_bounds
+    lean: ForbiddenSumComplementary.universal_envelope_bounds
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration ForbiddenSumComplementary.stable_blocks_exact
+    lean: ForbiddenSumComplementary.stable_blocks_exact
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration ForbiddenSumComplementary.a394676_complete_resolution
+    lean: ForbiddenSumComplementary.a394676_complete_resolution
+    module: Solution
+    status: proved
+fidelity:
+  divergences: 'For m≥3 the stated complementary pair exists and is unique, with exact
+    echo law and sharp envelope. Each specified stable block is a maximal equality
+    interval with the stated endpoints and length. This is not an enumeration of all
+    equality runs: for m=4, for example, n=16 is a separate isolated equality after
+    the first named block. Credit earlier m=3 work and do not call this a new proof
+    of the m=3 result.'

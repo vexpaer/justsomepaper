@@ -717,3 +717,11 @@ import C1Global
 #print axioms KiteDynamics.c1_section_admissible_of_physical
 #print axioms KiteDynamics.c1_physical_quotient_stable_of_section
 #print axioms KiteDynamics.c1_square_physical_quotient_stable
+
+#print axioms KiteDynamics.c1_baseFrame_continuousAt_kite
+#print axioms KiteDynamics.c1_baseFrame_kite
+#print axioms KiteDynamics.c1_shape_continuousAt_kite
+#print axioms KiteDynamics.c1_shape_kite
+#print axioms KiteDynamics.c1_nearRigidOrbit_of_baseFrame
+#print axioms KiteDynamics.c1_orbitStable_of_quotient
+#print axioms KiteDynamics.c1_square_orbit_stable

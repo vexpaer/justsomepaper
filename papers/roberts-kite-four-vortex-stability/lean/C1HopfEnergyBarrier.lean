@@ -3,6 +3,7 @@ module
 public import C1HopfExactFlowChart
 public import C1UniformEnergyJet
 public import C1Trajectory
+public import VortexScaling
 public import Mathlib.Analysis.Asymptotics.Defs
 
 @[expose] public section
@@ -394,6 +395,99 @@ theorem c1_square_physical_quotient_stable :
       (∀ t ∈ Icc 0 T, SolvesAt (fourCirculations 1) z t) →
       ‖baseFrame (z T)-kite 1 1‖ < ε :=
   c1_physical_quotient_stable_of_section (by norm_num) c1_square_section_stable
+
+
+
+/-- The intrinsic base frame depends continuously on the configuration
+near every normalized kite. The base length is exactly one at the
+reference, so there is no division by zero in this local chart. -/
+theorem c1_baseFrame_continuousAt_kite (k l : ℝ) :
+    ContinuousAt baseFrame (kite k l) := by
+  have ha : ContinuousAt halfBaseX (kite k l) := by unfold halfBaseX; fun_prop
+  have hb : ContinuousAt halfBaseY (kite k l) := by unfold halfBaseY; fun_prop
+  have hr : ContinuousAt (fun z => halfBaseNorm (halfBaseX z) (halfBaseY z)) (kite k l) := by
+    unfold halfBaseNorm
+    exact Real.continuous_sqrt.continuousAt.comp ((ha.pow 2).add (hb.pow 2))
+  have hn : halfBaseNorm (halfBaseX (kite k l)) (halfBaseY (kite k l)) ≠ 0 := by
+    norm_num [halfBaseNorm,halfBaseX,halfBaseY,kite]
+  apply continuousAt_pi.2
+  intro i
+  have hx : ContinuousAt (fun z => rawMidpointX z i) (kite k l) := by unfold rawMidpointX; fun_prop
+  have hy : ContinuousAt (fun z => rawMidpointY z i) (kite k l) := by unfold rawMidpointY; fun_prop
+  unfold baseFrame
+  exact (((ha.div hr hn).mul hx).add ((hb.div hr hn).mul hy)).prodMk
+    (((ha.div hr hn).mul hy).sub ((hb.div hr hn).mul hx))
+
+theorem c1_baseFrame_kite (k l : ℝ) : baseFrame (kite k l) = kite k l := by
+  change baseFrame (gaugeChart 1 0 0 (-k) l) = gaugeChart 1 0 0 (-k) l
+  exact baseFrame_gaugeChart (by norm_num)
+
+theorem c1_shape_continuousAt_kite (k l : ℝ) :
+    ContinuousAt (c1ShapeDisplacement k l) (kite k l) := by
+  have h := continuousAt_pi.1 (c1_baseFrame_continuousAt_kite k l)
+  apply continuousAt_pi.2
+  intro i
+  fin_cases i
+  · simpa [c1ShapeDisplacement] using (h 2).fst
+  · simpa [c1ShapeDisplacement] using (h 3).fst
+  · simpa [c1ShapeDisplacement] using (h 2).snd.add continuousAt_const
+  · simpa [c1ShapeDisplacement] using (h 3).snd.sub continuousAt_const
+
+theorem c1_shape_kite (k l : ℝ) :
+    c1ShapeDisplacement k l (kite k l) = 0 := by
+  unfold c1ShapeDisplacement
+  rw [c1_baseFrame_kite]
+  funext i
+  fin_cases i <;> simp [kite]
+
+/-- Base-frame proximity supplies actual proximity modulo rigid motions,
+with the rotation and translation in the order of NearRigidOrbit. -/
+theorem c1_nearRigidOrbit_of_baseFrame {z : Configuration 4} {k l ε : ℝ}
+    (hz : CollisionFree z) (h : ‖baseFrame z-kite k l‖ < ε) :
+    NearRigidOrbit ε (kite k l) z := by
+  obtain ⟨d,θ,hd⟩ := baseFrame_eq_fixed_rigid z hz
+  refine ⟨rotateVector θ d,θ,?_⟩
+  have he : shiftConfiguration (rotateVector θ d)
+      (fun i => rotateAbout (0,0) θ (z i)) = baseFrame z := by
+    rw [hd]
+    funext i
+    ext <;> simp [shiftConfiguration,rotateAbout,rotateVector] <;> ring
+  rwa [he]
+
+/-- Fixed-impulse quotient stability implies genuine orbital stability
+against arbitrary initial configurations sufficiently close to the kite,
+provided its reference impulse is nonzero. The scaling argument is the
+exact original-vortex ODE symmetry. -/
+theorem c1_orbitStable_of_quotient {m k l : ℝ}
+    (hI : centeredAngularImpulse (fourCirculations m) (kite k l) ≠ 0)
+    (hstable : ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ (z : ℝ → Configuration 4) (T : ℝ),
+      0 ≤ T → ‖c1ShapeDisplacement k l (z 0)‖ < δ →
+      centeredAngularImpulse (fourCirculations m) (z 0) =
+        centeredAngularImpulse (fourCirculations m) (kite k l) →
+      (∀ t ∈ Icc 0 T, SolvesAt (fourCirculations m) z t) →
+      ‖baseFrame (z T)-kite k l‖ < ε) :
+    VortexOrbitStableWithin (fourCirculations m) (kite k l) (fun _ => True) := by
+  apply vortex_orbitStable_of_fixedImpulse hI
+  intro ε hε
+  obtain ⟨η,hη,hbound⟩ := hstable ε hε
+  have hc := (c1_shape_continuousAt_kite k l).norm
+  have hnear : ∀ᶠ p in 𝓝 (kite k l), ‖c1ShapeDisplacement k l p‖ < η :=
+    hc.eventually (gt_mem_nhds (by simpa [c1_shape_kite] using hη))
+  obtain ⟨δ,hδ,hδb⟩ := Metric.eventually_nhds_iff_ball.mp hnear
+  refine ⟨δ,hδ,?_⟩
+  intro z T hT hstart hfix hsol
+  have hp := hδb (z 0) (by simpa [Metric.mem_ball,dist_eq_norm] using hstart)
+  exact c1_nearRigidOrbit_of_baseFrame (hsol T ⟨hT,le_rfl⟩).1
+    (hbound z T hT hp hfix hsol)
+
+/-- The physical equal-strength square is orbitally Lyapunov stable
+for all sufficiently close initial configurations, not only those on
+the same impulse level. -/
+theorem c1_square_orbit_stable :
+    VortexOrbitStableWithin (fourCirculations 1) (kite 1 1) (fun _ => True) := by
+  apply c1_orbitStable_of_quotient _ c1_square_physical_quotient_stable
+  norm_num [centeredAngularImpulse,angularImpulse,circulationCenter,totalCirculation,
+    fourCirculations,kite,Fin.sum_univ_four]
 
 
 end

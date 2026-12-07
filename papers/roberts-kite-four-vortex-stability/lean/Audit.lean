@@ -709,3 +709,7 @@ import C1Global
 #print axioms KiteDynamics.c1_section_stationary_gradient
 #print axioms KiteDynamics.c1_section_positive_hessian_coercive
 #print axioms KiteDynamics.c1_section_dirichlet_stable
+
+#print axioms KiteDynamics.c1_square_section_slope
+#print axioms KiteDynamics.c1_square_hessian_positive
+#print axioms KiteDynamics.c1_square_section_stable

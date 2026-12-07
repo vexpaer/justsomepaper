@@ -203,10 +203,96 @@ theorem c1_section_dirichlet_stable {m k l ω : ℝ} {c : ℝ × ℝ}
       (hγ t ht).2.2.continuousAt.continuousWithinAt).norm
   obtain ⟨t,ht,hcross⟩ := intermediate_value_Icc hT hc
     (show R ∈ Icc ‖γ 0‖ ‖γ T‖ from ⟨hin.le,hRε.le.trans hbad⟩)
-  have hb := hcoerce (γ t) (hcross ▸ hRr)
+  have hb := hcoerce (γ t) (by rw [hcross]; exact hRr)
   have hconst := c1_section_energy_constant_segment hm hm₀ hγ t ht
   rw [hcross,hconst] at hb
   exact (not_le_of_gt hEn) (by dsimp [E] at hEn ⊢; linarith)
+
+
+
+/-- At the equal-strength square, the actual gauge-coordinate Jacobian
+has the following off-diagonal entries. -/
+theorem c1_square_section_slope (w : C1Phase) :
+    ∀ i : Fin 4, c1SectionSlope 1 1 1 w i =
+      ![(7*w 2-w 3)/4,(-w 2+7*w 3)/4,
+        (-5*w 0-w 1)/4,(-w 0-5*w 1)/4] i := by
+  intro i
+  fin_cases i <;>
+    norm_num [c1SectionSlope,c1VelocitySlope,c1WidthSlope,gaugeChart,kite,
+      pairDerivative,Fin.sum_univ_succ,fourCirculations,kiteOmega] <;> ring
+
+/-- The exact Hessian is positive definite at the square. Its entries
+are obtained from the physical directional derivatives and the
+verified Poisson relation, not from a separately posited matrix. -/
+theorem c1_square_hessian_positive (w : C1Phase) :
+    (3/4 : ℝ)*‖w‖^2 ≤ ∑ i : Fin 4, c1EnergyHessian 1 1 1 0 w i*w i := by
+  have hz : CollisionFree (kite 1 1) := kite_collisionFree (by norm_num)
+  let F := c1SectionField 1 1 1
+  have hF : ContDiffAt ℝ 1 F 0 :=
+    c1_section_field_smooth (by simp) (by simpa using hz) 1
+  have hv : HasDerivAt (fun t : ℝ => t • w) w 0 := by
+    simpa using (hasDerivAt_id (0:ℝ)).smul_const w
+  have hd := (hF.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hv (by simp)
+  have hs (i : Fin 4) : fderiv ℝ F 0 w i = c1SectionSlope 1 1 1 w i := by
+    have h := c1_section_directional_derivative (m := 1) hz w i
+    have h' : HasDerivAt (fun t : ℝ => F (t • w) i)
+        (c1SectionSlope 1 1 1 w i) 0 := by simpa [F,Pi.smul_apply,smul_eq_mul] using h
+    exact (hasDerivAt_pi.mp hd i).unique h'
+  let g := c1EnergyHessian 1 1 1 0 w
+  have hJ : fderiv ℝ F 0 = (c1PoissonLinear 1).comp (c1EnergyHessian 1 1 1 0) :=
+    c1_section_jacobian_poisson_hessian (by norm_num) (by norm_num) hz
+  have h (i : Fin 4) : c1Poisson 1 g i =
+      ![(7*w 2-w 3)/4,(-w 2+7*w 3)/4,(-5*w 0-w 1)/4,(-w 0-5*w 1)/4] i := by
+    rw [←c1_poisson_linear_apply]
+    change ((c1PoissonLinear 1).comp (c1EnergyHessian 1 1 1 0)) w i = _
+    rw [←hJ,hs,c1_square_section_slope]
+  have h0 := h 0
+  have h1 := h 1
+  have h2 := h 2
+  have h3 := h 3
+  norm_num [c1Poisson] at h0 h1 h2 h3
+  have g0 : g 0 = (7*w 0-w 1)/8 := by linarith only [h2,h3]
+  have g1 : g 1 = (-w 0+7*w 1)/8 := by linarith only [h2,h3]
+  have g2 : g 2 = (11*w 2-5*w 3)/8 := by linarith only [h0,h1]
+  have g3 : g 3 = (-5*w 2+11*w 3)/8 := by linarith only [h0,h1]
+  let S := (w 0)^2+(w 1)^2+(w 2)^2+(w 3)^2
+  have hS : 0 ≤ S := by dsimp [S]; positivity
+  have hss : (Real.sqrt S)^2 = S := Real.sq_sqrt hS
+  have hn : ‖w‖ ≤ Real.sqrt S := by
+    apply (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg S)).2
+    intro i
+    have hi : (w i)^2 ≤ S := by
+      dsimp [S]
+      fin_cases i <;> nlinarith [sq_nonneg (w 0),sq_nonneg (w 1),
+        sq_nonneg (w 2),sq_nonneg (w 3)]
+    rw [Real.norm_eq_abs]
+    by_contra! hb
+    have hh := mul_pos (sub_pos.mpr hb)
+      (show 0 < |w i| + Real.sqrt S by linarith [Real.sqrt_nonneg S])
+    nlinarith only [hh,hi,hss,sq_abs (w i)]
+  have hn2 : ‖w‖^2 ≤ S := by
+    nlinarith only [hss,mul_nonneg (sub_nonneg.mpr hn)
+      (add_nonneg (Real.sqrt_nonneg S) (norm_nonneg w))]
+  change (3/4 : ℝ)*‖w‖^2 ≤ ∑ i : Fin 4, g i*w i
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  norm_num [g0,g1,g2,g3]
+  dsimp [S] at hn2
+  nlinarith only [hn2,sq_nonneg (w 0-w 1),sq_nonneg (w 2-w 3)]
+
+/-- Lyapunov stability along every admissible exact reduced solution
+segment at the square: the first explicit positive-Hessian case. -/
+theorem c1_square_section_stable :
+    ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ (γ : ℝ → C1Phase) (T : ℝ),
+      0 ≤ T → ‖γ 0‖ < δ →
+      (∀ t ∈ Icc 0 T, 0 < c1SectionRadicand 1 1 1 (γ t) ∧
+        CollisionFree (c1SectionLift 1 1 1 (γ t)) ∧
+        HasDerivAt γ (c1SectionField 1 1 1 (γ t)) t) →
+      ‖γ T‖ < ε := by
+  have hrot : RotatesAt (fourCirculations 1) (kite 1 1) (0,0) (3/2) := by
+    apply (kite_balance 1 1 1 0 (3/2)).mpr
+    norm_num [kiteOmega]
+  exact c1_section_dirichlet_stable (by norm_num) (by norm_num)
+    (kite_collisionFree (by norm_num)) hrot (by norm_num) c1_square_hessian_positive
 
 
 end

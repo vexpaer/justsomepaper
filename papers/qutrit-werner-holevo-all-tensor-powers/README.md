@@ -8,11 +8,5 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 
 - [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Priority and prior work](PRIORITY.md) · [Internal O.W.L. assessment](RATING.md)
 - Run **python verify.py** with Python 3 and SymPy 1.14.0 to replay the finite Casimir and normalization calculations.
-- [Scoped Lean development](lean/QutritCore.lean) · [Axiom audit](lean/Audit.lean) · [CI-verified 32-theorem checkpoint](https://github.com/vexpaer/justsomepaper/actions/runs/47801229552).
-
-### Lean scope
-
-The current development includes exact SU(3) rational-basis commutator, Gram and Casimir certificates, the real quadratic-form spectral bound, a basis-independent polarized quartic trace identity, the centered-SVD scalar inequality, the probability-integral gate under orthogonality and third-moment hypotheses, the quantitative near-separable scalar gate, an abstract compact extension hierarchy argument, the all-copy conditional recurrence, and the arbitrary-copy determinant/Choi kernel. The additional complex-matrix Gram and isometry lemmas on the development branch require CI confirmation.
-
-The full all-copy output-norm theorem is **not yet end-to-end formalized**. Missing bridges include complex tensor injective-norm maximizers and parity, the SU(3) calibration and Haar invariant-tensor moment estimate, the actual quantum symmetric-extension/de Finetti implication and site clustering, and the supremum-level channel bridge. The mathematical v1.0.0 release is unchanged.
-
+- [Lean development status](lean/README.md) · [Core](lean/QutritCore.lean) · [Bell monogamy](lean/QutritMonogamy.lean) · [Cubic invariants](lean/QutritInvariant.lean).
+- The core and monogamy modules have a 71-theorem verified checkpoint. The full all-copy theorem is not yet formalized; see the scoped status and open bridges in the Lean README. The mathematical v1.0.0 release is unchanged.

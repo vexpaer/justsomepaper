@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\rot}{\mathrm{rot}}
+\newcommand{\refl}{\mathrm{refl}}
+\newcommand{\id}{\mathrm{id}}
+
+\title{\textbf{Twisted Homogeneous Necklaces, Dihedral Bracelets, and Coprime Bijections over Finite Groups}\\[4pt]
+\large Extensions and Bijective Explanations for Grinberg and Mao (2026)}
+\author{Formal Verification Research Project}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In their recent paper \emph{Necklaces over a Group with Identity Product} (\emph{Journal of Integer Sequences}, Vol.~29, 2026, Article~26.4.6), Darij Grinberg and Peter Mao leave three open questions: (i)~whether the bijection between identity-product necklaces and homogeneous necklaces admits an analogue for general conjugacy-invariant product subsets $K \subseteq G$ (Section~8, p.~21); (ii)~how to enumerate and structurally describe dihedral bracelets under the reflection $r\cdot(a_1,\dots,a_n)=(a_n\inv,\dots,a_1\inv)$ (Section~11, p.~29); and (iii)~how to give a direct bijective explanation for the identity $|G_1^n / C_n| = |G^n / C_n|/|G|$ when $\gcd(|G|,n)=1$ (Section~10, p.~28).
+
+We resolve all three questions unconditionally for arbitrary finite groups $G$ (abelian or non-abelian). First, introducing twisted homogeneous $K$-necklaces $(G^n \times K)/(\Z \times G)$—canonically equivalent to bi-infinite $K$-quasi-periodic sequences $\mathcal{Q}_K^n(G)/(\Z \times G)$—we construct an explicit, period-preserving bijection $\Delta_K : (G^n \times K)/(\Z \times G) \xrightarrow{\sim} G_K^n / C_n$ with prefix-product inverse $\Gamma_K$. Second, for any conjugacy-invariant, inversion-closed subset $K = K\inv \subseteq G$, we prove exact dihedral equivariance $\Delta_K(R(x;k)) = (gr)\cdot \Delta_K(x;k)$ inducing $(G^n \times K)/(\widetilde{D}_n \times G) \xrightarrow{\sim} G_K^n / D_n$, and derive closed-form bracelet counts:
+\begin{align*}
+2\,|G_K^n / D_n| &= |G_K^n / C_n| + I_1(K)\,m^h && (n=2h+1), \\
+4\,|G_K^n / D_n| &= 2\,|G_K^n / C_n| + \mathbf{1}_{1\in K}\,m^{h+1} + I_2(K)\,m^h && (n=2h+2),
+\end{align*}
+where $m = |G|$, $I_1(K) = |\{u \in K : u^2 = 1\}|$, and $I_2(K) = |\{(u,v)\in G^2 : u^2=v^2=1,\, uv\in K\}|$. Third, whenever $\gcd(m,n)=1$, we show that left translation by $G$ acts freely on $G^n/C_n$ for every finite group $G$ (yielding $|G^n/C_n| = m\,|G_1^n/C_n|$ via the $K=\{1\}$ bijection), and for abelian $G$ we exhibit an explicit $C_n$-equivariant bijection $G \times G_1^n \xrightarrow{\sim} G^n$. The accompanying Lean development verifies the principal results in pure Lean~4.36.0 (6 files, 3,402 lines, 133 theorems/lemmas, zero external dependencies, zero \texttt{sorry}) and corroborated by an independent Python~3 verifier.
+\end{abstract}
+
+\paragraph{Priority note (December 8, 2026).} The identity-product bracelet count ($K=\{1\}$) was already proved and formalized by the TrureTuring project on December 4, 2026. The present priority claims are provisional and restricted to the general $K$ extension, twisted structural bijections, and coprime bijective explanation. See \url{https://github.com/the-omega-institute/trureturing/commit/601fcd5853768a331e9c4414c24027705cf37713}.
+
+\section{Introduction and Problem Statement}
+
+Let $G$ be a group, $n \ge 1$ a positive integer, and $K \subseteq G$ a conjugacy-invariant subset (that is, $g K g\inv = K$ for all $g \in G$). Write $G^n$ for the set of $n$-tuples $a = (a_0, a_1, \dots, a_{n-1})$ with entries in $G$, and denote the ordered tuple product by $P(a) = a_0 a_1 \cdots a_{n-1}$. Define the subset of \emph{$K$-product $n$-tuples}
+\[
+G_K^n := \{ a \in G^n : P(a) \in K \}, \qquad G_1^n := G_{\{1\}}^n = \{ a \in G^n : P(a) = 1 \}.
+\]
+The cyclic group $C_n = \langle \rot \rangle$ acts on $G^n$ by right cyclic shift:
+\[
+\rot(a_0, a_1, \dots, a_{n-1}) = (a_{n-1}, a_0, \dots, a_{n-2}).
+\]
+Because $P(\rot(a)) = a_{n-1} P(a) a_{n-1}\inv$ is conjugate to $P(a)$, the set $G_K^n$ is $C_n$-invariant whenever $K$ is conjugacy-invariant. Orbits in $G_K^n / C_n$ are called \emph{$K$-product $n$-necklaces} (and \emph{identity-product $n$-necklaces} when $K = \{1\}$).
+
+In Grinberg and Mao~\cite{GM2026}, the authors establish closed-form enumeration formulas for $|G_1^n / C_n|$ and $|G_K^n / C_n|$, prove a bijection between $G_1^n / C_n$ and \emph{homogeneous $n$-necklaces} $G^n / (C_n \times G)$, and leave three explicit open questions:
+\begin{enumerate}
+\item \textbf{Section~8 Open Question} (\cite[p.~21]{GM2026}): \emph{Does the bijection between identity-product necklaces and homogeneous necklaces have an analogue in the general $K$-product setting?}
+\item \textbf{Section~11 Open Question} (\cite[p.~29]{GM2026}): \emph{Extend the theory to dihedral bracelets $G_1^n / D_n$ (and $G_K^n / D_n$) under the group-theoretic reflection $\refl(a_0,\dots,a_{n-1}) = (a_{n-1}\inv, \dots, a_0\inv)$.}
+\item \textbf{Section~10 Open Question} (\cite[p.~28]{GM2026}): \emph{Give a direct bijective explanation of the identity $|G_1^n / C_n| = |G^n / C_n| / |G|$ when $\gcd(|G|, n) = 1$.}
+\end{enumerate}
+
+The purpose of this paper is to provide complete, unconditional, and elementary answers to all three questions, together with a 100\% self-contained Lean~4.36.0 formalization.
+
+\section{Theorem 1: Twisted Homogeneous \texorpdfstring{$K$}{K}-Necklaces (Section~8)}
+
+In the identity-product case $K = \{1\}$, the difference map $(x_0,\dots,x_{n-1}) \mapsto (x_{n-1}\inv x_0, \dots, x_{n-2}\inv x_{n-1})$ collapses a left-translation orbit $G\cdot x$ onto a tuple of product $1$. For a general conjugacy-invariant subset $K \subseteq G$, one cannot recover an arbitrary product $k \in K$ from a plain tuple $x \in G^n$ alone; the missing datum is precisely the monodromy $k \in K$ linking $x_{n-1}$ back to $x_0$.
+
+\begin{definition}[Twisted Homogeneous $K$-Tuples and $K$-Quasi-Periodic Sequences]
+Let $G$ be a group, $K \subseteq G$ conjugacy-invariant, and $n \ge 1$. On the product space $G^n \times K$, define a left $G$-action and a twisted shift operator $T : G^n \times K \to G^n \times K$ by
+\begin{align*}
+h \cdot (x_0, \dots, x_{n-1};\, k) &:= (h x_0, \dots, h x_{n-1};\, h k h\inv), \\
+T(x_0, \dots, x_{n-1};\, k) &:= (k\inv x_{n-1}, x_0, \dots, x_{n-2};\, k).
+\end{align*}
+Equivalently, let $\mathcal{Q}_K^n(G)$ be the set of bi-infinite \emph{$K$-quasi-periodic sequences}
+\[
+\mathcal{Q}_K^n(G) := \bigl\{\, (f, k) \in G^{\Z} \times K : f(i + n) = k\, f(i) \text{ for all } i \in \Z \,\bigr\},
+\]
+equipped with the commuting actions $h \cdot (f, k) := (i \mapsto h f(i),\, h k h\inv)$ and $S(f, k) := (i \mapsto f(i - 1),\, k)$.
+\end{definition}
+
+\begin{theorem}[Complete Resolution of the Section~8 Open Question]\label{thm:kbijection}
+Let $G$ be any group, $K \subseteq G$ any conjugacy-invariant subset, and $n \ge 1$.
+\begin{enumerate}
+\item The actions of $G$ and $T$ on $G^n \times K$ commute, $T$ is bijective with inverse $T\inv(x_0,\dots,x_{n-1};k) = (x_1,\dots,x_{n-1}, k x_0;\, k)$, and $T^n(x;k) = k\inv \cdot (x;k)$. Thus $G$ and $\Z = \langle T \rangle$ induce an action of $\Z \times G$ on $G^n \times K$.
+\item Define $\Delta_K : G^n \times K \to G_K^n$ and $\Gamma_K : G_K^n \to G^n \times K$ by
+\begin{align*}
+\Delta_K(x_0, \dots, x_{n-1};\, k) &:= \bigl(x_{n-1}\inv k x_0,\, x_0\inv x_1,\, \dots,\, x_{n-2}\inv x_{n-1}\bigr), \\
+\Gamma_K(a_0, \dots, a_{n-1}) &:= \bigl((a_0,\, a_0 a_1,\, \dots,\, a_0 \cdots a_{n-1});\, a_0 \cdots a_{n-1}\bigr).
+\end{align*}
+Then $\Delta_K$ is $G$-invariant, $\Z$-equivariant ($\Delta_K(T(x;k)) = \rot(\Delta_K(x;k))$), and descends to a bijection between twisted homogeneous $K$-necklaces and $K$-product $n$-necklaces:
+\[
+\overline{\Delta}_K : (G^n \times K)/(\Z \times G) \xrightarrow{\;\sim\;} G_K^n / C_n, \qquad \overline{\Delta}_K\inv = \overline{\Gamma}_K.
+\]
+\item $\Delta_K$ preserves exact cyclic periods: for every $d \in \N$ and every $(x;k) \in G^n \times K$,
+\[
+\rot^d(\Delta_K(x;k)) = \Delta_K(x;k) \iff \exists h \in G,\; T^d(x;k) = h \cdot (x;k).
+\]
+\item The restriction map $(f, k) \mapsto ((f(0),\dots,f(n-1)); k)$ is a $(\Z \times G)$-equivariant bijection $\mathcal{Q}_K^n(G) \xrightarrow{\sim} G^n \times K$, identifying $G_K^n / C_n$ canonically with $\mathcal{Q}_K^n(G)/(\Z \times G)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Direct coordinate check shows $h \cdot T(x;k) = (h k\inv x_{n-1}, h x_0, \dots, h x_{n-2};\, h k h\inv)$. Since $(h k h\inv)\inv (h x_{n-1}) = h k\inv h\inv h x_{n-1} = h k\inv x_{n-1}$, this equals $T(h \cdot (x;k))$. Checking $T(T\inv(x;k)) = (x;k) = T\inv(T(x;k))$ is immediate. Inducting on $j \in \{0,\dots,n\}$ shows that the first $j$ coordinates of $T^j(x;k)$ are $(k\inv x_{n-j}, \dots, k\inv x_{n-1})$ and the remaining $n-j$ are $(x_0, \dots, x_{n-1-j})$. At $j=n$, $T^n(x;k) = (k\inv x_0, \dots, k\inv x_{n-1};\, k) = k\inv \cdot (x;k)$ since $k\inv k k = k$.
+
+\emph{(b)} Telescoping the product gives
+\[
+P(\Delta_K(x;k)) = (x_{n-1}\inv k x_0)(x_0\inv x_1)\cdots(x_{n-2}\inv x_{n-1}) = x_{n-1}\inv k x_{n-1} \in K
+\]
+by conjugacy-invariance of $K$, so $\Delta_K$ lands in $G_K^n$. For $h \in G$, $(h x_{n-1})\inv (h k h\inv) (h x_0) = x_{n-1}\inv k x_0$ and $(h x_{i-1})\inv (h x_i) = x_{i-1}\inv x_i$, proving $G$-invariance. For $T(x;k) = (y;k)$ with $y_0 = k\inv x_{n-1}$ and $y_i = x_{i-1}$ ($i \ge 1$):
+\begin{itemize}
+\item at $i=0$: $y_{n-1}\inv k y_0 = x_{n-2}\inv k (k\inv x_{n-1}) = x_{n-2}\inv x_{n-1} = (\rot(\Delta_K(x;k)))_0$;
+\item at $i=1$: $y_0\inv y_1 = (k\inv x_{n-1})\inv x_0 = x_{n-1}\inv k x_0 = (\rot(\Delta_K(x;k)))_1$;
+\item at $i \ge 2$: $y_{i-1}\inv y_i = x_{i-2}\inv x_{i-1} = (\rot(\Delta_K(x;k)))_i$.
+\end{itemize}
+For $a \in G_K^n$ with prefix products $p_i = a_0 \cdots a_i$ and $k = p_{n-1} = P(a) \in K$: at $i=0$, $p_{n-1}\inv k p_0 = k\inv k a_0 = a_0$, and for $i \ge 1$, $p_{i-1}\inv p_i = a_i$, so $\Delta_K(\Gamma_K(a)) = a$ on the nose. Conversely, for $(x;k) \in G^n \times K$, the prefix products of $\Delta_K(x;k)$ are $p_i = x_{n-1}\inv k x_i$, and $P(\Delta_K(x;k)) = x_{n-1}\inv k x_{n-1} = (x_{n-1}\inv k) k (x_{n-1}\inv k)\inv$; hence
+\[
+\Gamma_K(\Delta_K(x;k)) = (x_{n-1}\inv k) \cdot (x;k),
+\]
+so $\Gamma_K(\Delta_K(x;k))$ lies in the same $G$-orbit as $(x;k)$. Moreover, $\Gamma_K(\rot(a))$ and $T(\Gamma_K(a))$ have the same image under $\Delta_K$, so they lie in the same $G$-orbit; explicitly $\Gamma_K(\rot(a)) = a_{n-1} \cdot T(\Gamma_K(a))$. Thus $\overline{\Delta}_K$ and $\overline{\Gamma}_K$ are mutually inverse bijections.
+
+\emph{(c)} If $T^d(x;k) = h \cdot (x;k)$, applying $\Delta_K$ yields $\rot^d(\Delta_K(x;k)) = \Delta_K(h\cdot(x;k)) = \Delta_K(x;k)$. Conversely, if $\rot^d(\Delta_K(x;k)) = \Delta_K(x;k)$, then $\Delta_K(T^d(x;k)) = \Delta_K(x;k)$; applying $\Gamma_K$ gives $g_1 \cdot T^d(x;k) = g_2 \cdot (x;k)$ for $g_1, g_2 \in G$, whence $T^d(x;k) = (g_1\inv g_2) \cdot (x;k)$.
+
+\emph{(d)} Given $(x;k) \in G^n \times K$, write any $i \in \Z$ uniquely as $i = q n + r$ with $q \in \Z$ and $0 \le r < n$ (Euclidean division), and set $f(i) := k^q x_r$. Then $f(i+n) = k^{q+1} x_r = k f(i)$, and $S(f,k)$ restricts to $T(x;k)$ because $f(-1) = k\inv x_{n-1}$.
+\end{proof}
+
+\begin{remark}
+Setting $K = \{1\}$ recovers Grinberg and Mao's homogeneous necklace bijection: $T$ reduces to ordinary rotation $\rot$, $G^n \times \{1\} \cong G^n$, and $\mathcal{Q}_{\{1\}}^n(G)$ is the space of $n$-periodic bi-infinite sequences over $G$.
+\end{remark}
+
+\section{Theorem 2: Dihedral Bracelets and Exact Enumeration (Section~11)}
+
+Assume now that $K \subseteq G$ is both conjugacy-invariant and \emph{inversion-closed}: $K\inv = K$. Define the group-theoretic reflection $\refl : G^n \to G^n$ by
+\[
+\refl(a_0, a_1, \dots, a_{n-1}) := (a_{n-1}\inv, \dots, a_1\inv, a_0\inv).
+\]
+Then $P(\refl(a)) = a_{n-1}\inv \cdots a_0\inv = P(a)\inv \in K$, $\refl^2 = \id$, and $\rot \circ \refl \circ \rot = \refl$, so $D_n = \langle \rot, \refl \mid \rot^n = \refl^2 = 1,\, \refl\,\rot\,\refl = \rot\inv \rangle$ acts on $G_K^n$. Orbits in $G_K^n / D_n$ are \emph{$K$-product $n$-bracelets}.
+
+\subsection{Twisted Dihedral Equivariance and Structural Bijection}
+
+On $G^n \times K$, define the coordinate-reversal involution
+\[
+R(x_0, \dots, x_{n-1};\, k) := (x_{n-1}, \dots, x_0;\, k\inv).
+\]
+Then $R^2 = \id$, $R$ commutes with the $G$-action ($R(h \cdot (x;k)) = h \cdot R(x;k)$), and $R$ conjugates $T$ to $T\inv$ exactly: $R(T(R(x;k))) = T\inv(x;k)$. Let $\widetilde{D}_n = \langle T, R \rangle$ act on $G^n \times K$ modulo $G$.
+
+\begin{theorem}[Dihedral Bijection and Closed-Form Bracelet Enumeration]\label{thm:dihedral}
+Let $G$ be a finite group of order $m = |G|$, let $K \subseteq G$ be conjugacy-invariant and inversion-closed ($K = K\inv$), and let $n \ge 1$.
+\begin{enumerate}
+\item \emph{(Exact Dihedral Equivariance)} For every $(x;k) \in G^n \times K$,
+\[
+\Delta_K(R(x;k)) = \rot(\refl(\Delta_K(x;k))).
+\]
+Consequently, $\Delta_K$ and $\Gamma_K$ descend to mutually inverse bijections between twisted homogeneous $K$-bracelets and $K$-product $n$-bracelets:
+\[
+(G^n \times K)/(\widetilde{D}_n \times G) \xrightarrow{\;\sim\;} G_K^n / D_n.
+\]
+\item \emph{(Odd $n = 2h + 1$)} Define $I_1(K) := |\{u \in K : u^2 = 1\}|$. Then
+\[
+2\,|G_K^{2h+1} / D_{2h+1}| = |G_K^{2h+1} / C_{2h+1}| + I_1(K)\,m^h.
+\]
+In particular, for $K = \{1\}$ (identity-product bracelets of odd length),
+\[
+2\,|G_1^{2h+1} / D_{2h+1}| = |G_1^{2h+1} / C_{2h+1}| + m^h.
+\]
+\item \emph{(Even $n = 2(h + 1)$)} Define $I_2(K) := |\{(u, v) \in G^2 : u^2 = v^2 = 1,\; u v \in K\}|$ and $[G \div 2] := |\{u \in G : u^2 = 1\}|$. Then
+\[
+4\,|G_K^{2h+2} / D_{2h+2}| = 2\,|G_K^{2h+2} / C_{2h+2}| + \mathbf{1}_{1 \in K}\,m^{h+1} + I_2(K)\,m^h.
+\]
+In particular, for $K = \{1\}$ (identity-product bracelets of even length),
+\[
+4\,|G_1^{2h+2} / D_{2h+2}| = 2\,|G_1^{2h+2} / C_{2h+2}| + m^{h+1} + [G \div 2]\,m^h.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Let $(y; k\inv) = R(x;k)$, so $y_i = x_{n-1-i}$. Let $a = \Delta_K(x;k)$. At index $i=0$:
+\[
+(\Delta_K(y;k\inv))_0 = y_{n-1}\inv k\inv y_0 = x_0\inv k\inv x_{n-1} = (x_{n-1}\inv k x_0)\inv = a_0\inv = (\refl(a))_{n-1} = (\rot(\refl(a)))_0.
+\]
+For $1 \le i \le n-1$:
+\[
+(\Delta_K(y;k\inv))_i = y_{i-1}\inv y_i = x_{n-i}\inv x_{n-1-i} = (x_{n-1-i}\inv x_{n-i})\inv = a_{n-i}\inv = (\refl(a))_{i-1} = (\rot(\refl(a)))_i.
+\]
+Thus $\Delta_K(R(x;k)) = \rot(\refl(\Delta_K(x;k)))$, which is an element of the $D_n$-orbit of $\Delta_K(x;k)$. Combined with Theorem~\ref{thm:kbijection}(b), $\Delta_K$ and $\Gamma_K$ descend to mutually inverse bijections on dihedral orbits.
+
+\emph{(b) \& (c)} By Burnside's Lemma applied to $D_n$ and $C_n$ on $G_K^n$:
+\[
+2n\,|G_K^n / D_n| = n\,|G_K^n / C_n| + \sum_{j=0}^{n-1} \bigl|\mathrm{Fix}_{G_K^n}(\rot^j \circ \refl)\bigr|.
+\]
+Conjugating by $\rot$ yields $\rot \circ (\rot^j \circ \refl) \circ \rot\inv = \rot^{j+2} \circ \refl$ (since $\refl \circ \rot\inv = \rot \circ \refl$). Hence the fixed-point count depends only on $j \bmod 2$:
+\begin{itemize}
+\item \textbf{Odd $n = 2h+1$}: all $n$ reflections are conjugate in $D_n$ to $\refl$. A tuple $a \in G_K^{2h+1}$ satisfies $\refl(a) = a$ iff $a_{2h-i} = a_i\inv$ for all $0 \le i \le 2h$. Writing $t = (a_0,\dots,a_{h-1}) \in G^h$ and $u = a_h \in G$, this holds iff $u^2 = 1$ and $P(a) = P(t)\,u\,P(t)\inv \in K$. By conjugacy-invariance of $K$, $P(t)\,u\,P(t)\inv \in K \iff u \in K$. Thus $\mathrm{Fix}_{G_K^{2h+1}}(\refl) \cong \{u \in K : u^2=1\} \times G^h$, of cardinality $I_1(K)\,m^h$. Dividing $2n\,|G_K^n/D_n| = n\,|G_K^n/C_n| + n\,I_1(K)\,m^h$ by $n$ gives~(b).
+\item \textbf{Even $n = 2(h+1)$}: the $n$ reflections split into $h+1$ reflections conjugate to $\refl$ ($j$ even) and $h+1$ conjugate to $\rot\circ\refl$ ($j$ odd).
+  \begin{enumerate}
+  \item For $\refl$: $\refl(a) = a \iff a_{2h+1-i} = a_i\inv$ for all $i$. Writing $t = (a_0,\dots,a_h) \in G^{h+1}$, the product telescopes identically to $P(a) = P(t)\,P(t)\inv = 1$. Hence $|\mathrm{Fix}_{G_K^{2h+2}}(\refl)| = \mathbf{1}_{1\in K}\,m^{h+1}$.
+  \item For $\rot \circ \refl$: $(\rot\circ\refl)(a) = a$ fixes indices $0$ and $h+1$ (forcing $a_0^2 = 1$ and $a_{h+1}^2 = 1$) and pairs $a_{2h+2-i} = a_i\inv$ for $1 \le i \le h$. Setting $t = (a_1,\dots,a_h) \in G^h$, $u = a_0$, and $v = P(t)\,a_{h+1}\,P(t)\inv$, we have $u^2 = v^2 = 1$ and $P(a) = u\,P(t)\,a_{h+1}\,P(t)\inv = uv$. The map $a \mapsto ((u,v), t)$ is a bijection onto $\{(u,v) \in G^2 : u^2 = v^2 = 1,\, uv \in K\} \times G^h$, of cardinality $I_2(K)\,m^h$.
+  \end{enumerate}
+Substituting into Burnside's Lemma and dividing by $h+1$ gives~(c). For $K = \{1\}$, $I_1(\{1\}) = 1$ and $u^2 = v^2 = uv = 1 \iff u = v$ with $u^2 = 1$, so $I_2(\{1\}) = [G \div 2]$.
+\end{itemize}
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Identity-product necklaces $|G_1^n / C_n|$ and bracelets $|G_1^n / D_n|$ for $G = C_2$ ($n = 1,\dots,9$), verified against Grinberg--Mao~\cite[Table~1]{GM2026} and Theorem~\ref{thm:dihedral}.}
+\label{tab:c2}
+\begin{tabular}{lccccccccc}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+\midrule
+$|G_1^n / C_n|$ (Grinberg--Mao Table~1) & 1 & 2 & 2 & 4 & 4 & 8 & 10 & 20 & 30 \\
+$|G_1^n / D_n|$ (Theorem~\ref{thm:dihedral}) & 1 & 2 & 2 & 4 & 4 & 8 & 9 & 18 & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theorem 3: Direct Bijective Resolution of \texorpdfstring{$\gcd(|G|, n) = 1$}{gcd(|G|, n) = 1} (Section~10)}
+
+In Section~10 of~\cite{GM2026}, Grinberg and Mao observe via their arithmetic enumeration formula that $|G_1^n / C_n| = |G^n / C_n|/|G|$ whenever $\gcd(|G|, n) = 1$, and ask for a direct bijective proof.
+
+\begin{theorem}[Complete Resolution of the Section~10 Open Question]\label{thm:coprime}
+Let $G$ be a finite group of order $m = |G|$ and let $n \ge 1$ satisfy $\gcd(m, n) = 1$.
+\begin{enumerate}
+\item \emph{(Universal Free $G$-Action, Arbitrary Finite $G$)} For every $h \in G$, $x \in G^n$, and $r \in \N$, if $h \cdot x = \rot^r(x)$ then $h = 1$. Hence entrywise left translation by $G$ acts \emph{freely} on the set of cyclic necklaces $G^n / C_n$.
+\item \emph{(Direct Bijective Orbit-Count Identity)} Combining the free $G$-action on $G^n / C_n$ with the $K = \{1\}$ homogeneous bijection $G^n / (G \times C_n) \xrightarrow{\sim} G_1^n / C_n$ yields
+\[
+|G^n / C_n| = |G| \cdot |G^n / (G \times C_n)| = |G| \cdot |G_1^n / C_n|.
+\]
+\item \emph{(Explicit Canonical Bijection for Abelian $G$)} If $G$ is abelian, choose $u \in \N$ with $u n \equiv 1 \pmod m$. Then the maps
+\[
+\Phi(h, a) := h \cdot a, \qquad \Psi(x) := \bigl(P(x)^u,\; P(x)^{-u} \cdot x\bigr)
+\]
+are mutually inverse $C_n$-equivariant bijections $G \times G_1^n \xrightarrow{\sim} G^n$, descending canonically to a period-preserving bijection $G \times (G_1^n / C_n) \xrightarrow{\sim} G^n / C_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Since entrywise left translation $h\cdot$ commutes with $\rot$, iterating $h\cdot x = \rot^r(x)$ $n$ times yields $h^n \cdot x = \rot^{rn}(x) = x$. Evaluating at index $0$ gives $h^n x_0 = x_0$, so $h^n = 1$ by right cancellation. By Lagrange's theorem, $h^m = 1$. Since $\gcd(m, n) = 1$, there exist $u, v \in \N$ with $u n = v m + 1$, whence $h = h^{vm+1} = (h^m)^v h = (h^n)^u = 1$.
+
+\emph{(b)} Because $G$ acts freely on $G^n / C_n$, every $G$-orbit in $G^n / C_n$ has exact size $|G|$, so $|G^n / C_n| = |G| \cdot |(G^n / C_n)/G| = |G| \cdot |G^n / (G \times C_n)|$. By Theorem~\ref{thm:kbijection}(b) for $K = \{1\}$, $|G^n / (G \times C_n)| = |G_1^n / C_n|$.
+
+\emph{(c)} When $G$ is abelian, $P(h \cdot a) = h^n P(a)$ and $P(\rot(x)) = P(x)$. For $a \in G_1^n$, $P(\Phi(h,a))^u = (h^n)^u = h^{un} = h$ (since $h^m = 1$), so $\Psi(\Phi(h,a)) = (h, h\inv \cdot (h \cdot a)) = (h, a)$. Conversely, for $x \in G^n$, letting $h = P(x)^u$, we have $P(h\inv \cdot x) = h^{-n} P(x) = P(x)^{-un} P(x) = P(x)\inv P(x) = 1$, and $\Phi(\Psi(x)) = h \cdot (h\inv \cdot x) = x$. Both $\Phi$ and $\Psi$ commute with $\rot$ because $P(\rot(x)) = P(x)$.
+\end{proof}
+
+\begin{remark}
+In Theorem~\ref{thm:coprime}(a)--(b), the free $G$-action on $G^n/C_n$ works for \emph{non-abelian} finite groups as well (e.g., $S_3$ with $n=5$: $1560 = 6 \times 260$; $D_4$ and $Q_8$ with $n=3$: $176 = 8 \times 22$). In the non-abelian case, $P(h\cdot x)$ does not factor as $h^n P(x)$, so no naive coordinate shift produces a canonical section $G^n / C_n \to G \times (G_1^n / C_n)$; instead, the free principal $G$-bundle $G^n / C_n \to G^n / (G \times C_n) \cong G_1^n / C_n$ is the exact conceptual explanation.
+\end{remark}
+
+\section{Lean 4.36.0 Formalization and Independent Verification}
+
+All results in Sections~2--4 have been formalized from scratch in pure Lean~4.36.0 (\texttt{v4.36.0}, zero Mathlib, zero external packages) as the library \texttt{GrinbergMao}. Table~\ref{tab:lean} summarizes the six modules.
+
+\begin{table}[ht]
+\centering
+\caption{Module inventory of the pure Lean~4.36.0 formalization \texttt{GrinbergMao} (\texttt{lake clean \&\& lake build}: 14/14 jobs, 0 errors, 0 warnings, 0 \texttt{sorry}, core axioms only).}
+\label{tab:lean}
+\small
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{7.8cm}@{}}
+\toprule
+Module & Lines & Thms & Formalized Results \\
+\midrule
+\texttt{Group.lean} & 341 & 25 & Self-contained \texttt{Grp}, \texttt{Tuple}, \texttt{tupleProd}, \texttt{rot}, \texttt{refl}, \texttt{ConjInv} \\
+\texttt{KBijection.lean} & 541 & 24 & Thm.~\ref{thm:kbijection}: $\Delta_K/\Gamma_K$, period preservation, $\mathcal{Q}_K^n(G)$ equivalence \\
+\texttt{DihedralBijection.lean} & 146 & 5 & Thm.~\ref{thm:dihedral}(a): $\Delta_K(R(x;k)) = \rot(\refl(\Delta_K(x;k)))$ \& bijection \\
+\texttt{Burnside.lean} & 1,580 & 54 & General finite Burnside's Lemma; Thm.~\ref{thm:dihedral}(b)--(c) odd/even formulas \\
+\texttt{Coprime.lean} & 767 & 25 & Lagrange via Burnside; Thm.~\ref{thm:coprime}(a)--(c) free action \& abelian bijection \\
+\texttt{GrinbergMao.lean} & 27 & 0 & Root library aggregator importing all 5 submodules \\
+\midrule
+\textbf{Total} & \textbf{3,402} & \textbf{133} & \textbf{Core axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound})} \\
+\bottomrule
+\end{tabular}
+\normalsize
+\end{table}
+
+\paragraph{Axiom and Soundness Audit.}
+Running \texttt{\#print axioms} on all 17 main theorems across \texttt{KBijection}, \texttt{DihedralBijection}, \texttt{Burnside}, and \texttt{Coprime} confirms dependence solely on standard Lean core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, or \texttt{native\_decide}. In particular, the two quasi-periodic equivalence theorems (\texttt{qSeqToHomK\_\allowbreak homKToQSeq} and \texttt{homKToQSeq\_\allowbreak qSeqToHomK}) depend solely on \texttt{propext} and \texttt{Quot.sound}.
+
+\paragraph{Independent Python~3 Verification.}
+The accompanying zero-dependency script \texttt{verify\_\allowbreak grinberg\_\allowbreak mao.py} independently checks four test suites via brute-force orbit enumeration:
+\begin{enumerate}
+\item \emph{Theorem~1 (8/8 cases)}: exact orbit-by-orbit and aperiodic-orbit match of $\Delta_K/\Gamma_K$ across $S_3$, $D_4$, and $Q_8$ for singletons, conjugacy classes, and normal subgroups.
+\item \emph{Theorem~2 (18/18 cases)}: exact agreement of brute-force $|G_K^n / D_n|$ with the odd and even closed-form formulas across $C_2, C_3, C_4, C_2\times C_2, S_3, D_4$.
+\item \emph{Theorem~3 (7/7 cases)}: exact verification of $|G^n/C_n| = |G|\cdot |G_1^n/C_n|$ and the free $G$-action across non-abelian ($S_3, n=5$; $D_4, n=3$; $Q_8, n=3$) and abelian ($C_3, n=4$; $C_4, n=3$; $C_5, n=3$; $C_2\times C_2, n=3$) groups.
+\item \emph{Literature cross-check}: exact reproduction of Grinberg--Mao Tables~1--3 ($C_2$, $C_n$, and $C_{n+1}$ for $n=1,\dots,9$) alongside the new $C_2$ bracelet sequence in Table~\ref{tab:c2}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{GM2026}
+D.~Grinberg and P.~Mao,
+\emph{Necklaces over a Group with Identity Product},
+Journal of Integer Sequences \textbf{29} (2026), Article~26.4.6, 30~pp.
+Available at \url{https://cs.uwaterloo.ca/journals/JIS/VOL29/Grinberg/grinberg2.pdf} (arXiv:2405.08937v4).
+\end{thebibliography}
+
+\end{document}

@@ -58,7 +58,7 @@ theorem cayley_numerator_product (X : LieMatrix) (hX : X*X*X=-X) (t : ℂ) :
   simp only [← Matrix.mul_assoc,hX,h4]
   ext i j
   simp only [Matrix.add_apply,Matrix.smul_apply,Matrix.neg_apply,Pi.neg_apply,smul_eq_mul]
-  have hh : (-(X*X)) i j= -((X*X) i j) := rfl
+  have hh : (X*(-X)) i j= -((X*X) i j) := by rw [Matrix.mul_neg]; rfl
   rw [hh]
   ring
 
@@ -160,10 +160,14 @@ theorem cayleyCubicPoly_coeff_one (T : LieCubic) (X A B C : LieMatrix) :
   change (Polynomial.lcoeff ℂ 1) (∑ i : Fin 5, ∑ j : Fin 5, ∑ k : Fin 5,
     Polynomial.C (T (cayleyCoeff X A i) (cayleyCoeff X B j) (cayleyCoeff X C k)) *
       Polynomial.X^(i.val+j.val+k.val))=_
-  simp only [map_sum,Polynomial.lcoeff_apply,Polynomial.coeff_C_mul_X_pow,
-    Fin.sum_univ_succ,Fin.sum_univ_zero]
-  norm_num [cayleyCoeff,Matrix.cons_val_zero,Matrix.cons_val_succ,map_smul,LinearMap.smul_apply,smul_eq_mul]
+  simp only [map_sum]
+  simp only [Polynomial.lcoeff_apply,Polynomial.coeff_C_mul_X_pow]
+  -- Keep coefficient extraction separate from the normalization of the
+  -- finite sum; avoid expanding the polynomial products first.
+  norm_num [Fin.sum_univ_succ,Fin.sum_univ_zero,cayleyCoeff,Matrix.cons_val_zero,
+    Matrix.cons_val_succ,map_smul,LinearMap.smul_apply,smul_eq_mul]
   ring
+
 
 /-- Actual unitary invariance implies the infinitesimal equation on
 every elementary skew generator. -/
@@ -204,13 +208,16 @@ theorem unitConj_skew_cayley (T : LieCubic) (hT : UnitConjInvariant T)
     dsimp [q]
     rw [Polynomial.coeff_C_mul]
     have hh : ((1+Polynomial.X^2)^6 : ℂ[X]).coeff 1=0 := by
-      have h := congrArg (fun p : ℂ[X] => p.coeff 0) (show
-        Polynomial.derivative ((1+Polynomial.X^2)^6 : ℂ[X]) =
-        6*(1+Polynomial.X^2)^5*(2*Polynomial.X) by
-          simp only [Polynomial.derivative_pow,Polynomial.derivative_add,
-            Polynomial.derivative_one,Polynomial.derivative_X_pow,Polynomial.derivative_X,zero_add,mul_one]
-          ring)
-      simpa [Polynomial.coeff_derivative,Polynomial.coeff_mul] using h
+      have he : ((1+Polynomial.X^2)^6 : ℂ[X]) =
+          Polynomial.C 1 + Polynomial.C 6 * Polynomial.X^2 +
+          Polynomial.C 15 * Polynomial.X^4 + Polynomial.C 20 * Polynomial.X^6 +
+          Polynomial.C 15 * Polynomial.X^8 + Polynomial.C 6 * Polynomial.X^10 +
+          Polynomial.C 1 * Polynomial.X^12 := by
+        simp only [map_one, map_ofNat]
+        ring
+      rw [he]
+      simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_C]
+      norm_num
     rw [hh,mul_zero]
   rw [hq] at hc
   linear_combination hc/2

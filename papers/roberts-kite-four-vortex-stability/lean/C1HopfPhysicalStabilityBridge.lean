@@ -1240,8 +1240,10 @@ theorem c1_local_section_time
   have hc : HasFDerivAt (fun x => F (x,g x))
       (D.comp ((ContinuousLinearMap.id ℝ C1Phase).prod G)) p :=
     houter.comp p hpair
+  have hconst0 : HasFDerivAt (fun _ : C1Phase => (0 : ℝ))
+      (0 : C1Phase →L[ℝ] ℝ) p := hasFDerivAt_const (0 : ℝ) p
   have hconst : HasFDerivAt (fun x => F (x,g x)) 0 p :=
-    (hasFDerivAt_const (0 : ℝ) p).congr_of_eventuallyEq (he.mono fun x hx => hx)
+    hconst0.congr_of_eventuallyEq he
   have hmap := hc.unique hconst
   intro u
   have hu : D (u,G u) = 0 := by
@@ -1555,7 +1557,13 @@ theorem c1_rotating_frame_path_derivative {f : ℝ → C1Phase}
     ring
   simp only [Function.comp_apply] at h
   rw [heq] at h
-  simpa only [c1_rotation_map_apply,Pi.add_apply,Pi.smul_apply,Function.comp_def] using h
+  have hfun : (fun v => c1RotationMap (-ν*v) (f v)) =
+      (fun v => Real.cos (-ν*v)) • f +
+        (fun v => Real.sin (-ν*v)) • (fun v => c1RotationLinear (f v)) := by
+    funext v
+    exact c1_rotation_map_apply (-ν*v) (f v)
+  rw [hfun]
+  exact h
 
 /-- Rotation leaves the two scalar Cartesian invariants entering the
 regular slow field unchanged. -/
@@ -2030,8 +2038,7 @@ theorem c1_covector_field_contract (L : C1Phase →L[ℝ] ℝ) (v : C1Phase) :
     simp [Finset.sum_apply,Pi.smul_apply,Pi.single_apply,smul_eq_mul]
   conv_rhs => rw [←hv,map_sum]
   simp [c1CanonicalTwoForm,c1CanonicalDifferentialToField,
-    Fin.sum_univ_four,map_smul,smul_eq_mul]
-  ring
+    Fin.sum_univ_four,map_smul,smul_eq_mul] <;> ring
 
 theorem c1_canonical_twoform_skew (u v : C1Phase) :
     c1CanonicalTwoForm u v = -c1CanonicalTwoForm v u := by
@@ -2071,7 +2078,7 @@ theorem c1_twoform_path_derivative {f g : ℝ → C1Phase} {s : ℝ} {u v : C1Ph
     (hasFDerivAt_apply i (g s)).comp_hasDerivAt s hg
   have h := ((((df 0).mul (dg 2)).add ((df 1).mul (dg 3))).sub
     ((df 2).mul (dg 0))).sub ((df 3).mul (dg 1))
-  convert h using 1 <;> simp [c1CanonicalTwoForm] <;> ring
+  convert h using 1 <;> (try funext t) <;> simp [c1CanonicalTwoForm,Function.comp_def] <;> ring
 
 /-- Genuine preservation of the canonical two-form along the
 variational equation of the actual Hamiltonian field. No symplecticity
@@ -2212,9 +2219,9 @@ theorem c1_transverse_quotient_comparison
     |a/c-b/d| ≤ E/mu + A*F/mu^2 := by
   have hc0 : c ≠ 0 := abs_pos.mp (hmu.trans_le hc)
   have hd0 : d ≠ 0 := abs_pos.mp (hmu.trans_le hd)
-  have hden : mu^2 ≤ |c| * |d| :=
-    (show mu^2 = mu*mu by ring) ▸
-      mul_le_mul hc hd hmu.le (abs_nonneg c)
+  have hden : mu^2 ≤ |c| * |d| := by
+    rw [pow_two]
+    exact mul_le_mul hc hd hmu.le (abs_nonneg c)
   have heq : a/c-b/d = (a-b)/c + b*(d-c)/(c*d) := by
     field_simp [hc0,hd0] <;> ring
   rw [heq]

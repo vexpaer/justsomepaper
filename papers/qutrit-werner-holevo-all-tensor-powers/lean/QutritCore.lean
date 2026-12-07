@@ -872,4 +872,29 @@ theorem calibrated_gate_integral {Ω : Type*} [MeasurableSpace Ω]
   have hqnon : 0 ≤ ∫ x, q x^2 ∂μ := integral_nonneg (fun x => sq_nonneg _)
   linarith only [hmono,hqnon,hthird]
 
+
+/-- Uniform neighborhood approximation for a decreasing closed extension
+    hierarchy on a compact set. In the quantum application, K is the state
+    space, E_n is the n-extendible set, and the intersection-to-separability
+    inclusion is the quantum de Finetti input, which is not assumed proven here. -/
+theorem extension_hierarchy_uniform
+    {X : Type*} [TopologicalSpace X] (K U : Set X)
+    (hK : IsCompact K) (hU : IsOpen U)
+    (E : ℕ → Set X) (hclosed : ∀ n, IsClosed (E n))
+    (hanti : Antitone E)
+    (hlim : K ∩ (⋂ n, E n) ⊆ U) :
+    ∃ N : ℕ, ∀ n ≥ N, K ∩ E n ⊆ U := by
+  have hdis : Disjoint (K \ U) (⋂ n, E n) := by
+    apply Set.disjoint_left.mpr
+    intro x hx hE
+    exact hx.2 (hlim ⟨hx.1,hE⟩)
+  have hdir : Directed (· ⊇ ·) E := by
+    intro i j
+    exact ⟨max i j, hanti (le_max_left i j), hanti (le_max_right i j)⟩
+  obtain ⟨N,hN⟩ := (hK.diff hU).elim_directed_family_closed E hclosed hdis hdir
+  refine ⟨N, ?_⟩
+  intro n hn x hx
+  by_contra hxU
+  exact Set.disjoint_left.mp hN ⟨hx.1,hxU⟩ (hanti hn hx.2)
+
 end QutritWernerHolevo

@@ -28,3 +28,4 @@ import QutritCore
 #print axioms QutritWernerHolevo.polarized_quartic_trace
 #print axioms QutritWernerHolevo.df_pair_from_polarized
 #print axioms QutritWernerHolevo.calibrated_gate_integral
+#print axioms QutritWernerHolevo.extension_hierarchy_uniform

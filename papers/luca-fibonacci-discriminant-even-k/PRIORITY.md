@@ -16,3 +16,8 @@ Targeted literature searches for Disc(h_k), a_h_k, pairwise products of roots, a
 ## Verification scope
 
 The even-k argument is proved in the manuscript: the intersecting-pair contribution has 2-adic valuation zero, and the disjoint-pair contribution is counted exactly by the involution i ↦ c−i modulo k+1. The Python script checks the finite combinatorial count for even k=4,…,200; it does not replace the proof. The Lean source builds according to Gemini's reported Lean 4.36.0 result, but it formalizes arithmetic identities only. The semantic coverage boundary is recorded in LEAN_SCOPE.md.
+
+
+## Revision 2026-12-07
+
+Odd branch: 🟡 provisional first proof in revised submission, with valuation precision corrections in [review](revision-v1.1.0/README.md). Lean priority remains ❌ for actual discriminant theorem. Earlier v1.0.0 claim preserved.

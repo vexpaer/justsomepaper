@@ -19,3 +19,8 @@ This is a scoped correction and proof of the even branch of Luca's 2021 Conjectu
 **Scope boundary:** the odd-k formula in Luca's conjecture is not proved by this note. The supplied full-resolution draft's odd branch asserts cluster valuation formulas but does not establish the necessary general root-product valuation counts. The accompanying Lean project compiles, but it proves only arithmetic/combinatorial identities and does not formalize f_k, h_k, Disc(h_k), or the claimed discriminant valuation. See LEAN_SCOPE.md.
 
 Original source: Florian Luca, “On the discriminant of the k-generalized Fibonacci polynomial,” The Fibonacci Quarterly 59 (2021), no. 4, 298–307, [DOI](https://doi.org/10.1080/00150517.2021.12427503). The official issue page and original PDF identify the article's printed page range as 298–307.
+
+
+## v1.1.0 — revised odd branch
+
+[Revised manuscript and independent review](revision-v1.1.0/README.md). The corrected odd-branch calculations extend the prior even result; provisional mathematical priority only. The original v1.0.0 note and its release remain unchanged. [Source ZIP including PDF and Lean](revision-v1.1.0/luca_fib_discriminant_lean4.zip) · [TeX](revision-v1.1.0/manuscript.tex) · [Python checker](revision-v1.1.0/verify.py). New release is gated by supporting-code CI; no end-to-end Lean claim.

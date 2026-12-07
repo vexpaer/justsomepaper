@@ -1,0 +1,64 @@
+name: Luca revised discriminant Lean support and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/luca-fibonacci-discriminant-even-k/revision-v1.1.0/**'
+      - '.github/workflows/luca-fibonacci-discriminant-revision-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/luca-fibonacci-discriminant-even-k/revision-v1.1.0/**'
+      - '.github/workflows/luca-fibonacci-discriminant-revision-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build supporting formalization and audit placeholders
+        run: |
+          set -euo pipefail
+          unzip -q papers/luca-fibonacci-discriminant-even-k/revision-v1.1.0/luca_fib_discriminant_lean4.zip -d "$RUNNER_TEMP/luca"
+          cd "$RUNNER_TEMP/luca"
+          lake clean
+          lake build
+          if grep -RInE '\b(sorry|admit|axiom|native_decide)\b' --include='*.lean' LucaFibDisc LucaFibDisc.lean; then
+            exit 1
+          fi
+          python3 verify.py
+          mkdir -p "$GITHUB_WORKSPACE/build"
+          cp manuscript.pdf "$GITHUB_WORKSPACE/build/"
+      - name: Prepare reviewed release
+        run: cp papers/luca-fibonacci-discriminant-even-k/revision-v1.1.0/{README.md,manuscript.tex,verify.py,luca_fib_discriminant_lean4.zip} build/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luca-revised-release
+          path: build/
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: luca-revised-release
+          path: build
+      - name: Publish provisional math revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=luca-fibonacci-discriminant-even-k-v1.1.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Luca discriminant v1.1.0 — provisional odd branch; partial Lean support' --notes-file build/README.md build/manuscript.pdf build/manuscript.tex build/verify.py build/README.md build/luca_fib_discriminant_lean4.zip
+          fi

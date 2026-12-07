@@ -279,7 +279,7 @@ theorem channel_scalar_values (beta : ℝ) (hb : beta^2 = 4/3) (m : ℕ) :
       _ = (beta^2)^m/((2:ℝ)^2)^m := by simp only [pow_mul]
       _ = _ := by rw [← div_pow,hb]; norm_num
   refine ⟨he,?_⟩
-  rw [pow_succ, ← div_div, he]
+  rw [pow_succ (2:ℝ) (2*m), ← div_div, he]
 
 theorem endpoint_rational_certificate :
     (5 : ℚ)^2 * (16/15) > 7 ∧

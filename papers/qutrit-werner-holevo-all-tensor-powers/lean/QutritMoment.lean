@@ -209,8 +209,12 @@ theorem signed_cubic_general
   have hd : 0 ≤ d := Finset.sum_nonneg (fun i _ => sq_nonneg _)
   by_cases h : d=0
   · have hz : ∀ i : Fin 8, w i=0 := by
-      have hh := Finset.sum_sq_eq_zero_iff.mp h
-      exact fun i => hh i (Finset.mem_univ i)
+      intro i
+      have hle := Finset.single_le_sum (f := fun j : Fin 8 => w j^2)
+        (fun j _ => sq_nonneg _) (Finset.mem_univ i)
+      change w i^2 ≤ d at hle
+      rw [h] at hle
+      nlinarith [sq_nonneg (w i)]
     simp [momTri,hz,show (∑ i : Fin 8, w i^2)=0 from h]
   · have hp : 0 < d := lt_of_le_of_ne hd (Ne.symm h)
     let r := Real.sqrt d
@@ -218,7 +222,8 @@ theorem signed_cubic_general
     have hr : 0 < r := Real.sqrt_pos.2 hp
     have hr2 : r^2=d := Real.sq_sqrt hd
     have hzn : ∑ i : Fin 8, z i^2=1 := by
-      simp only [z,div_pow,div_eq_mul_inv,← Finset.sum_mul]
+      simp only [z,div_pow]
+      simp only [div_eq_mul_inv,← Finset.sum_mul]
       change d*(r^2)⁻¹=1
       rw [hr2,mul_inv_cancel₀ h]
     have hz := signed_cubic_from_marginals D F P z hD hF hDp hFp hDm hFm hzn
@@ -400,13 +405,13 @@ theorem sharp_cubic_from_marginals
   have hre : (4*Real.sqrt 8)*
       (2*mu^3+(3/40)*mu*delta+delta*Real.sqrt delta/Real.sqrt 120) =
       x^3+(3/10)*x*y^2+(4/Real.sqrt 15)*y^3 := by
-    rw [hy2,show y^3=delta*Real.sqrt delta by rw [pow_succ,hy2]; rfl,hsprod]
+    rw [hy2,show y^3=delta*Real.sqrt delta by rw [pow_succ,hy2] <;> rfl,hsprod]
     dsimp [x]
+    have h8cube : (Real.sqrt 8)^3=8*Real.sqrt 8 := by rw [pow_succ,hs8]
+    rw [mul_pow,h8cube]
     have h8n : Real.sqrt 8 ≠ 0 := by positivity
     have h15n : Real.sqrt 15 ≠ 0 := by positivity
-    field_simp [h8n,h15n]
-    ring_nf
-    nlinarith only [hs8]
+    field_simp [h8n,h15n] <;> ring
   apply (le_div_iff₀ (by positivity : 0<4*Real.sqrt 8)).2
   have h := mul_le_mul_of_nonneg_left hbound (by positivity : 0≤4*Real.sqrt 8)
   rw [hre] at h

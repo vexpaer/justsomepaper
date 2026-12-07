@@ -673,3 +673,13 @@ import C1Global
 #print axioms KiteDynamics.c1_rotated_remainder_actual_C1_bounds
 #print axioms KiteDynamics.c1_slow_field_jacobian_smooth
 #print axioms KiteDynamics.c1_slow_field_jacobian_uniform
+
+#print axioms KiteDynamics.c1_variational_uniform_bound
+#print axioms KiteDynamics.c1_gronwall_zero_initial_scale
+#print axioms KiteDynamics.c1_rotated_flow_and_variational_comparison
+#print axioms KiteDynamics.c1_covector_field_contract
+#print axioms KiteDynamics.c1_canonical_twoform_skew
+#print axioms KiteDynamics.c1_hamiltonian_jacobian_contract
+#print axioms KiteDynamics.c1_hamiltonian_jacobian_infinitesimal_symplectic
+#print axioms KiteDynamics.c1_twoform_path_derivative
+#print axioms KiteDynamics.c1_actual_hamiltonian_variational_symplectic

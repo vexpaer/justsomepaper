@@ -7,6 +7,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 namespace KiteDynamics
 
@@ -1862,5 +1863,248 @@ theorem c1_slow_field_jacobian_uniform (a b d : ℝ) {M : ℝ} (hM : 0 ≤ M) :
     have hx' : (t,x) ∈ S := ⟨ht,by simpa [Metric.mem_closedBall,dist_zero_right] using hx⟩
     have hy' : (t,y) ∈ S := ⟨ht,by simpa [Metric.mem_closedBall,dist_zero_right] using hy⟩
     simpa only [A,dist_prod_same_left] using hLip.dist_le_mul (t,x) hx' (t,y) hy'
+
+
+/-- Uniform a priori bound on the solution of a linear variational
+equation, on the whole compact time interval. -/
+theorem c1_variational_uniform_bound {T B : ℝ} (hB : 0 ≤ B)
+    (A V : ℝ → C1Phase →L[ℝ] C1Phase)
+    (hA : ∀ u ∈ Set.Icc 0 T, ‖A u‖ ≤ B)
+    (hV : ∀ u ∈ Set.Icc 0 T, HasDerivAt V ((A u).comp (V u)) u) :
+    ∀ u ∈ Set.Icc 0 T, ‖V u‖ ≤ ‖V 0‖ * Real.exp (B*T) := by
+  have hc : ContinuousOn V (Set.Icc 0 T) :=
+    fun u hu => (hV u hu).continuousAt.continuousWithinAt
+  have hd : ∀ u ∈ Set.Ico 0 T, HasDerivWithinAt V
+      ((A u).comp (V u)) (Set.Ici u) u :=
+    fun u hu => (hV u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt
+  have hb : ∀ u ∈ Set.Ico 0 T, ‖(A u).comp (V u)‖ ≤ B*‖V u‖+0 := by
+    intro u hu
+    rw [add_zero]
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_right (hA u ⟨hu.1,hu.2.le⟩) (norm_nonneg _))
+  intro u hu
+  have h := norm_le_gronwallBound_of_norm_deriv_right_le hc hd
+    (show ‖V 0‖ ≤ ‖V 0‖ from le_rfl) hb u hu
+  rw [sub_zero,gronwallBound_ε0] at h
+  exact h.trans (mul_le_mul_of_nonneg_left
+    (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hu.2 hB)) (norm_nonneg _))
+
+/-- The zero-initial-error Grönwall bound is homogeneous in its
+forcing constant. -/
+theorem c1_gronwall_zero_initial_scale (K C q T : ℝ) :
+    gronwallBound 0 K (C*q) T = q*gronwallBound 0 K C T := by
+  by_cases h : K = 0
+  · rw [h,gronwallBound_K0,gronwallBound_K0]
+    ring
+  · rw [gronwallBound_of_K_ne_0 h,gronwallBound_of_K_ne_0 h]
+    ring
+
+/-- Combined state and variational comparison for the regular rotating
+equations. This gives a single quadratic estimate on a fixed slow-time
+interval, independent of the rotation frequency. The tangent paths
+are solutions of the actual spatial variational equations. -/
+theorem c1_rotated_flow_and_variational_comparison
+    {R : C1Phase → ℝ} (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    (a b d : ℝ) {M T N : ℝ} (hM : 0 ≤ M) (hT : 0 ≤ T) (hN : 0 ≤ N) :
+    ∃ G H delta : ℝ, 0 ≤ G ∧ 0 ≤ H ∧ 0 < delta ∧
+      ∀ t : ℝ, 0 < t → t < delta →
+      ∀ (theta : ℝ → ℝ) (f g : ℝ → C1Phase)
+        (U V : ℝ → C1Phase →L[ℝ] C1Phase),
+        (∀ u ∈ Set.Icc 0 T, ‖f u‖ ≤ M ∧ ‖g u‖ ≤ M) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt f
+          (c1HopfCartesianSlowField a b d t (f u) +
+            c1RotatedRemainder R t (theta u) (f u)) u) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt g
+          (c1HopfCartesianSlowField a b d t (g u)) u) →
+        f 0 = g 0 →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt U
+          ((fderiv ℝ (c1HopfCartesianSlowField a b d t) (f u) +
+            fderiv ℝ (c1RotatedRemainder R t (theta u)) (f u)).comp (U u)) u) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt V
+          ((fderiv ℝ (c1HopfCartesianSlowField a b d t) (g u)).comp (V u)) u) →
+        U 0 = V 0 → ‖V 0‖ ≤ N →
+        ∀ u ∈ Set.Icc 0 T, ‖f u-g u‖ ≤ G*t^2 ∧ ‖U u-V u‖ ≤ H*t^2 := by
+  obtain ⟨C,D,r,hC,hD,hr,hRbd⟩ := c1_rotated_remainder_actual_C1_bounds hA hR hM
+  obtain ⟨K,hK⟩ := c1_slow_field_uniform_lipschitz a b d hM
+  obtain ⟨B,L,hJ⟩ := c1_slow_field_jacobian_uniform a b d hM
+  let G := gronwallBound 0 K C T
+  let N' := N * Real.exp ((B : ℝ)*T)
+  let H := gronwallBound 0 ((B : ℝ)+D) (((L : ℝ)*G+D)*N') T
+  have hG : 0 ≤ G := by
+    change 0 ≤ gronwallBound 0 (K : ℝ) C T
+    have h := gronwallBound_mono (δ := 0) (K := (K : ℝ)) (ε := C)
+      (by norm_num) hC.le K.coe_nonneg hT
+    simpa only [gronwallBound_x0] using h
+  have hN' : 0 ≤ N' := by dsimp [N']; positivity
+  have hE : 0 ≤ (L : ℝ)*G+D := by positivity
+  have hH : 0 ≤ H := by
+    change 0 ≤ gronwallBound 0 ((B : ℝ)+D) (((L : ℝ)*G+D)*N') T
+    have h := gronwallBound_mono (δ := 0) (K := (B : ℝ)+D)
+      (ε := ((L : ℝ)*G+D)*N') (by norm_num) (mul_nonneg hE hN')
+      (by positivity) hT
+    simpa only [gronwallBound_x0] using h
+  refine ⟨G,H,min r 1,hG,hH,lt_min hr zero_lt_one,?_⟩
+  intro t ht htδ theta f g U V hstay hf hg h0 hU hV hUV hV0
+  have htr := htδ.trans_le (min_le_left _ _)
+  have ht1 := htδ.trans_le (min_le_right _ _)
+  let F := c1HopfCartesianSlowField a b d t
+  let W u := c1RotatedRemainder R t (theta u)
+  have hLip := hK t ⟨ht.le,ht1.le⟩
+  have hJb := hJ t ⟨ht.le,ht1.le⟩
+  have hcomp := dist_le_of_approx_trajectories_ODE_of_mem
+    (v := fun _ => F) (s := fun _ => {z : C1Phase | ‖z‖ ≤ M})
+    (K := K) (f := f) (g := g)
+    (f' := fun u => F (f u)+W u (f u)) (g' := fun u => F (g u))
+    (a := 0) (b := T) (δ := 0) (εf := C*t^2) (εg := 0)
+    (fun _ _ => hLip)
+    (fun u hu => (hf u hu).continuousAt.continuousWithinAt)
+    (fun u hu => (hf u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt)
+    (by
+      intro u hu
+      rw [dist_eq_norm]
+      simpa [F,W] using (hRbd t ht htr (theta u) (f u) (hstay u ⟨hu.1,hu.2.le⟩).1).1)
+    (fun u hu => (hstay u ⟨hu.1,hu.2.le⟩).1)
+    (fun u hu => (hg u hu).continuousAt.continuousWithinAt)
+    (fun u hu => (hg u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt)
+    (by simp)
+    (fun u hu => (hstay u ⟨hu.1,hu.2.le⟩).2)
+    (by simp [h0])
+  have hstate (u : ℝ) (hu : u ∈ Set.Icc 0 T) : ‖f u-g u‖ ≤ G*t^2 := by
+    have h := hcomp u hu
+    rw [dist_eq_norm,add_zero,sub_zero] at h
+    calc
+      _ ≤ gronwallBound 0 (K : ℝ) (C*t^2) u := h
+      _ ≤ gronwallBound 0 (K : ℝ) (C*t^2) T :=
+        gronwallBound_mono (by norm_num) (by positivity) K.coe_nonneg hu.2
+      _ = _ := by rw [c1_gronwall_zero_initial_scale]; exact mul_comm _ _
+  let P u := fderiv ℝ F (f u) + fderiv ℝ (W u) (f u)
+  let Q u := fderiv ℝ F (g u)
+  have hQ (u : ℝ) (hu : u ∈ Set.Icc 0 T) : ‖Q u‖ ≤ (B : ℝ) :=
+    hJb.1 (g u) (hstay u hu).2
+  have ht2 : t^2 ≤ 1 := by nlinarith [mul_nonneg ht.le (sub_nonneg.mpr ht1.le)]
+  have hP (u : ℝ) (hu : u ∈ Set.Icc 0 T) : ‖P u‖ ≤ (B : ℝ)+D := by
+    have h1 : ‖fderiv ℝ F (f u)‖ ≤ (B : ℝ) := hJb.1 (f u) (hstay u hu).1
+    have h2 := (hRbd t ht htr (theta u) (f u) (hstay u hu).1).2
+    exact (norm_add_le _ _).trans (add_le_add h1
+      (h2.trans (by nlinarith [mul_le_mul_of_nonneg_left ht2 hD.le])))
+  have hPQ (u : ℝ) (hu : u ∈ Set.Icc 0 T) :
+      ‖P u-Q u‖ ≤ ((L : ℝ)*G+D)*t^2 := by
+    have hJlip := hJb.2.dist_le_mul (f u) (hstay u hu).1 (g u) (hstay u hu).2
+    rw [dist_eq_norm,dist_eq_norm] at hJlip
+    have heq : P u-Q u =
+        (fderiv ℝ F (f u)-fderiv ℝ F (g u))+fderiv ℝ (W u) (f u) := by
+      dsimp [P,Q]
+      abel
+    rw [heq]
+    calc
+      _ ≤ ‖fderiv ℝ F (f u)-fderiv ℝ F (g u)‖ + ‖fderiv ℝ (W u) (f u)‖ :=
+        norm_add_le _ _
+      _ ≤ (L : ℝ)*‖f u-g u‖ + D*t^2 :=
+        add_le_add hJlip (hRbd t ht htr (theta u) (f u) (hstay u hu).1).2
+      _ ≤ (L : ℝ)*(G*t^2)+D*t^2 :=
+        add_le_add (mul_le_mul_of_nonneg_left (hstate u hu) L.coe_nonneg) le_rfl
+      _ = _ := by ring
+  have hVbd (u : ℝ) (hu : u ∈ Set.Icc 0 T) : ‖V u‖ ≤ N' :=
+    (c1_variational_uniform_bound B.coe_nonneg Q V hQ hV u hu).trans
+      (mul_le_mul_of_nonneg_right hV0 (Real.exp_pos _).le)
+  have hvar := c1_variational_comparison (by positivity : 0 ≤ (B : ℝ)+D)
+    (by positivity : 0 ≤ ((L : ℝ)*G+D)*t^2) hN'
+    P Q U V hP hPQ hVbd hU hV hUV
+  intro u hu
+  refine ⟨hstate u hu,?_⟩
+  calc
+    _ ≤ gronwallBound 0 ((B : ℝ)+D) ((((L : ℝ)*G+D)*t^2)*N') u := hvar u hu
+    _ ≤ gronwallBound 0 ((B : ℝ)+D) ((((L : ℝ)*G+D)*t^2)*N') T :=
+      gronwallBound_mono (by norm_num) (by positivity) (by positivity) hu.2
+    _ = H*t^2 := by
+      rw [show (((L : ℝ)*G+D)*t^2)*N' = (((L : ℝ)*G+D)*N')*t^2 by ring,
+        c1_gronwall_zero_initial_scale]
+      exact mul_comm _ _
+
+/-- The canonical differential-to-field map pairs with every tangent
+vector as the original covector. -/
+theorem c1_covector_field_contract (L : C1Phase →L[ℝ] ℝ) (v : C1Phase) :
+    c1CanonicalTwoForm (c1CanonicalDifferentialToField L) v = L v := by
+  have hv : (∑ i : Fin 4, v i • Pi.single i (1 : ℝ)) = v := by
+    funext j
+    simp [Finset.sum_apply,Pi.smul_apply,Pi.single_apply,smul_eq_mul]
+  conv_rhs => rw [←hv,map_sum]
+  simp [c1CanonicalTwoForm,c1CanonicalDifferentialToField,
+    Fin.sum_univ_four,map_smul,smul_eq_mul]
+  ring
+
+theorem c1_canonical_twoform_skew (u v : C1Phase) :
+    c1CanonicalTwoForm u v = -c1CanonicalTwoForm v u := by
+  unfold c1CanonicalTwoForm
+  ring
+
+/-- The derivative of the actual Hamiltonian field is infinitesimally
+symplectic whenever the energy has a symmetric second derivative. -/
+theorem c1_hamiltonian_jacobian_contract {E : C1Phase → ℝ} {x : C1Phase}
+    (hE : DifferentiableAt ℝ (fderiv ℝ E) x) (u v : C1Phase) :
+    c1CanonicalTwoForm (fderiv ℝ (c1CanonicalHamiltonianField E) x u) v =
+      fderiv ℝ (fderiv ℝ E) x u v := by
+  have he : c1CanonicalHamiltonianField E =
+      c1CanonicalDifferentialToField ∘ fderiv ℝ E := by
+    funext y
+    exact (c1_canonical_differential_to_field_apply E y).symm
+  rw [he,(c1CanonicalDifferentialToField.hasFDerivAt.comp x hE.hasFDerivAt).fderiv]
+  exact c1_covector_field_contract _ _
+
+theorem c1_hamiltonian_jacobian_infinitesimal_symplectic {E : C1Phase → ℝ} {x : C1Phase}
+    (hE : DifferentiableAt ℝ (fderiv ℝ E) x)
+    (hs : IsSymmSndFDerivAt ℝ E x) (u v : C1Phase) :
+    c1CanonicalTwoForm (fderiv ℝ (c1CanonicalHamiltonianField E) x u) v +
+      c1CanonicalTwoForm u (fderiv ℝ (c1CanonicalHamiltonianField E) x v) = 0 := by
+  rw [c1_hamiltonian_jacobian_contract hE,
+    c1_canonical_twoform_skew u (fderiv ℝ (c1CanonicalHamiltonianField E) x v),
+    c1_hamiltonian_jacobian_contract hE,hs u v,add_neg_cancel]
+
+/-- Differentiation of the symplectic pairing along two tangent paths. -/
+theorem c1_twoform_path_derivative {f g : ℝ → C1Phase} {s : ℝ} {u v : C1Phase}
+    (hf : HasDerivAt f u s) (hg : HasDerivAt g v s) :
+    HasDerivAt (fun q => c1CanonicalTwoForm (f q) (g q))
+      (c1CanonicalTwoForm u (g s)+c1CanonicalTwoForm (f s) v) s := by
+  have df (i : Fin 4) : HasDerivAt (fun q => f q i) (u i) s :=
+    (hasFDerivAt_apply i (f s)).comp_hasDerivAt s hf
+  have dg (i : Fin 4) : HasDerivAt (fun q => g q i) (v i) s :=
+    (hasFDerivAt_apply i (g s)).comp_hasDerivAt s hg
+  have h := ((((df 0).mul (dg 2)).add ((df 1).mul (dg 3))).sub
+    ((df 2).mul (dg 0))).sub ((df 3).mul (dg 1))
+  convert h using 1 <;> simp [c1CanonicalTwoForm] <;> ring
+
+/-- Genuine preservation of the canonical two-form along the
+variational equation of the actual Hamiltonian field. No symplecticity
+of a numerical or truncated flow is assumed. -/
+theorem c1_actual_hamiltonian_variational_symplectic {E : C1Phase → ℝ}
+    {q : ℝ → C1Phase} {T : ℝ}
+    (U : ℝ → C1Phase →L[ℝ] C1Phase)
+    (hE : ∀ s ∈ Set.Icc 0 T, DifferentiableAt ℝ (fderiv ℝ E) (q s) ∧
+      IsSymmSndFDerivAt ℝ E (q s))
+    (hU : ∀ s ∈ Set.Icc 0 T, HasDerivAt U
+      ((fderiv ℝ (c1CanonicalHamiltonianField E) (q s)).comp (U s)) s)
+    (h0 : U 0 = ContinuousLinearMap.id ℝ C1Phase) :
+    ∀ s ∈ Set.Icc 0 T, ∀ u v : C1Phase,
+      c1CanonicalTwoForm (U s u) (U s v) = c1CanonicalTwoForm u v := by
+  intro s hs u v
+  let A t := fderiv ℝ (c1CanonicalHamiltonianField E) (q t)
+  have hd (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      HasDerivAt (fun t => c1CanonicalTwoForm (U t u) (U t v)) 0 t := by
+    have hu : HasDerivAt (fun t => U t u) (A t (U t u)) t := by
+      simpa [A] using (hU t ht).clm_apply (hasDerivAt_const t u)
+    have hv : HasDerivAt (fun t => U t v) (A t (U t v)) t := by
+      simpa [A] using (hU t ht).clm_apply (hasDerivAt_const t v)
+    have heq := c1_hamiltonian_jacobian_infinitesimal_symplectic
+      (hE t ht).1 (hE t ht).2 (U t u) (U t v)
+    have h := c1_twoform_path_derivative hu hv
+    change HasDerivAt _ (c1CanonicalTwoForm (A t (U t u)) (U t v) +
+      c1CanonicalTwoForm (U t u) (A t (U t v))) t at h
+    rw [show c1CanonicalTwoForm (A t (U t u)) (U t v) +
+        c1CanonicalTwoForm (U t u) (A t (U t v)) = 0 from heq] at h
+    exact h
+  have hc := constant_of_has_deriv_right_zero
+    (fun t ht => (hd t ht).continuousAt.continuousWithinAt)
+    (fun t ht => (hd t ⟨ht.1,ht.2.le⟩).hasDerivWithinAt) s hs
+  simpa [h0] using hc
 
 end KiteDynamics

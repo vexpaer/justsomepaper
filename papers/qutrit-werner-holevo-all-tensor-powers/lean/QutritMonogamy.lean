@@ -260,4 +260,165 @@ theorem finite_testers_good_site {k : ℕ} {ι : Type*} [Fintype ι]
   have hh := mul_le_mul_of_nonneg_left hK he.le
   nlinarith only [hh,hSum,hlarge]
 
+
+/-- Compactness converts the finite-witness monogamy estimate to a
+uniform all-tester bound. The cardinality cutoff is independent of the
+global state and site count. -/
+theorem compact_testers_good_site {X : Type*} [MetricSpace X]
+    (K : Set X) (hK : IsCompact K) (L e : ℝ) (hL : 0 ≤ L) (he : 0 < e) :
+    ∃ N : ℕ, ∀ k ≥ N, ∀ f : Fin k → X → ℝ,
+      (∀ j x y, x ∈ K → y ∈ K → f j x ≤ f j y+L*dist x y) →
+      (∀ (s : Finset (Fin k)) (a : X), a ∈ K →
+        (∑ j ∈ s, f j a) ≤ ((s.card:ℝ)+2)/3) →
+      ∃ j : Fin k, ∀ a ∈ K, f j a ≤ 1/3+e := by
+  classical
+  let r := e/(2*(L+1))
+  have hr : 0 < r := by dsimp [r]; positivity
+  have hrEq : (L+1)*r=e/2 := by
+    dsimp [r]
+    have h : L+1 ≠ 0 := by linarith
+    field_simp <;> ring
+  have hLr : L*r ≤ e/2 := by nlinarith [hr.le]
+  let U : K → Set X := fun a => Metric.ball a.val r
+  have hcover : K ⊆ ⋃ a : K, U a := by
+    intro x hx
+    apply Set.mem_iUnion.mpr
+    exact ⟨⟨x,hx⟩,by simpa [U] using hr⟩
+  obtain ⟨s,hs⟩ := hK.elim_finite_subcover U
+    (fun _ => Metric.isOpen_ball) hcover
+  obtain ⟨N,hN⟩ := exists_nat_gt ((s.card:ℝ)*(2/3)/(e/2))
+  refine ⟨N,?_⟩
+  intro k hk f hLip hmono
+  have hlarge : (Fintype.card ↥s:ℝ)*(2/3) < (k:ℝ)*(e/2) := by
+    have hn : ((s.card:ℝ)*(2/3)/(e/2)) < (k:ℝ) :=
+      hN.trans_le (by exact_mod_cast hk)
+    have h := (div_lt_iff₀ (by linarith : 0 < e/2)).mp hn
+    simpa using h
+  obtain ⟨j,hj⟩ := finite_testers_good_site
+    (fun j (a : ↥s) => f j a.val.val) (e/2) (by linarith)
+    (fun t a => hmono t a.val.val a.val.property) hlarge
+  refine ⟨j,?_⟩
+  intro x hx
+  have hmem := hs hx
+  obtain ⟨a,ha⟩ := Set.mem_iUnion.mp hmem
+  obtain ⟨has,hxa⟩ := Set.mem_iUnion.mp ha
+  have hclose : dist x a.val < r := hxa
+  have hdelta : L*dist x a.val ≤ e/2 :=
+    (mul_le_mul_of_nonneg_left hclose.le hL).trans hLr
+  linarith [hLip j x a.val hx a.property,hj ⟨a,has⟩]
+
+theorem filtered_bell_norm_general {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ : Matrix (Fin 3) (Fin 3) ℂ)
+    (hΨ : Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) :
+    (∑ a : Fin 3, ∑ b : QWord k, ‖(ψᴴ*Ψ) a b‖^2) =
+      (∑ a : Fin 3, ∑ b : Fin 3, ‖ψ a b‖^2)/3 := by
+  have hp : (ψᴴ*Ψ)*(ψᴴ*Ψ)ᴴ = (1/3:ℂ) • (ψᴴ*ψ) := by
+    rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose]
+    calc
+      _ = ψᴴ*(Ψ*Ψᴴ)*ψ := by simp only [Matrix.mul_assoc]
+      _ = _ := by rw [hΨ,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_one]
+  rw [← frob_trace_complex,hp,Matrix.trace_smul,smul_eq_mul,Complex.mul_re,
+    Matrix.trace_mul_comm ψᴴ ψ,frob_trace_complex]
+  norm_num <;> ring
+
+noncomputable def siteVec {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ : Matrix (Fin 3) (Fin 3) ℂ)
+    (j : Fin k) : EuclideanSpace ℂ (BellRest j) :=
+  WithLp.toLp 2 (fun b => bellFiber (ψᴴ*Ψ) j b)
+
+theorem siteVec_normSq {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ : Matrix (Fin 3) (Fin 3) ℂ)
+    (j : Fin k) : ‖siteVec Ψ ψ j‖^2=siteTester Ψ ψ j := by
+  rw [EuclideanSpace.norm_sq_eq]
+  simp [siteVec,siteTester]
+
+theorem siteVec_sub {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ φ : Matrix (Fin 3) (Fin 3) ℂ)
+    (j : Fin k) : siteVec Ψ (ψ-φ) j = siteVec Ψ ψ j-siteVec Ψ φ j := by
+  ext b
+  simp [siteVec,bellFiber,Matrix.conjTranspose_sub,Matrix.sub_mul,
+    Matrix.sub_apply,Finset.sum_sub_distrib]
+
+theorem siteTester_single_bound {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ : Matrix (Fin 3) (Fin 3) ℂ)
+    (hΨ : Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))
+    (j : Fin k) :
+    siteTester Ψ ψ j ≤ ∑ a : Fin 3, ∑ b : Fin 3, ‖ψ a b‖^2 := by
+  have h := bell_monogamy_qutrit (ψᴴ*Ψ) ({j}:Finset (Fin k))
+  rw [filtered_bell_norm_general Ψ ψ hΨ] at h
+  simp only [Finset.sum_singleton,Finset.card_singleton,Nat.cast_one] at h
+  unfold siteTester
+  linarith
+
+abbrev QTester := Fin 3 × Fin 3 → ℂ
+
+def asTesterMatrix (x : QTester) : Matrix (Fin 3) (Fin 3) ℂ :=
+  fun a b => x (a,b)
+
+theorem testerMatrix_unit (x : QTester) (hx : vecSq x=1) :
+    (∑ a : Fin 3, ∑ b : Fin 3, ‖asTesterMatrix x a b‖^2)=1 := by
+  simpa [vecSq,Fintype.sum_prod_type,asTesterMatrix,Complex.sq_norm] using hx
+
+theorem testerMatrix_diff_bound (x y : QTester) :
+    (∑ a : Fin 3, ∑ b : Fin 3, ‖(asTesterMatrix x-asTesterMatrix y) a b‖^2) ≤
+      9*(dist x y)^2 := by
+  rw [dist_eq_norm]
+  calc
+    _ ≤ ∑ a : Fin 3, ∑ b : Fin 3, ‖x-y‖^2 := by
+      apply Finset.sum_le_sum
+      intro a _
+      apply Finset.sum_le_sum
+      intro b _
+      exact pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm (x-y) (a,b)) 2
+    _ = _ := by simp <;> ring
+
+theorem siteTester_lipschitz {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ)
+    (hΨ : Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))
+    (j : Fin k) (x y : QTester) (hx : vecSq x=1) (hy : vecSq y=1) :
+    siteTester Ψ (asTesterMatrix x) j ≤
+      siteTester Ψ (asTesterMatrix y) j+6*dist x y := by
+  let u := siteVec Ψ (asTesterMatrix x) j
+  let v := siteVec Ψ (asTesterMatrix y) j
+  have hu2 : ‖u‖^2 ≤ 1 := by
+    dsimp [u]
+    rw [siteVec_normSq]
+    exact (siteTester_single_bound Ψ _ hΨ j).trans (testerMatrix_unit x hx).le
+  have hv2 : ‖v‖^2 ≤ 1 := by
+    dsimp [v]
+    rw [siteVec_normSq]
+    exact (siteTester_single_bound Ψ _ hΨ j).trans (testerMatrix_unit y hy).le
+  have hu : ‖u‖ ≤ 1 := by nlinarith [norm_nonneg u]
+  have hv : ‖v‖ ≤ 1 := by nlinarith [norm_nonneg v]
+  have hdiff2 : ‖u-v‖^2 ≤ 9*(dist x y)^2 := by
+    dsimp [u,v]
+    rw [← siteVec_sub,siteVec_normSq]
+    exact (siteTester_single_bound Ψ _ hΨ j).trans (testerMatrix_diff_bound x y)
+  have hdiff : ‖u-v‖ ≤ 3*dist x y := by
+    nlinarith [norm_nonneg (u-v),dist_nonneg (x:=x) (y:=y)]
+  have ht : ‖u‖-‖v‖ ≤ ‖u-v‖ := norm_sub_norm_le _ _
+  have hprod := mul_le_mul_of_nonneg_right ht
+    (add_nonneg (norm_nonneg u) (norm_nonneg v))
+  have hprod2 := mul_le_mul_of_nonneg_left (show ‖u‖+‖v‖ ≤ 2 by linarith)
+    (norm_nonneg (u-v))
+  change siteTester Ψ (asTesterMatrix x) j ≤ siteTester Ψ (asTesterMatrix y) j+6*dist x y
+  rw [← siteVec_normSq,← siteVec_normSq]
+  change ‖u‖^2 ≤ ‖v‖^2+6*dist x y
+  nlinarith only [hprod,hprod2,hdiff]
+
+/-- Uniform existence of a low reduction-norm site for actual pure
+amplitudes, with no symmetric extension or de Finetti hypothesis. -/
+theorem pure_state_good_site (e : ℝ) (he : 0 < e) :
+    ∃ N : ℕ, ∀ k ≥ N, ∀ Ψ : Matrix (Fin 3) (QWord k) ℂ,
+      Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) →
+      ∃ j : Fin k, ∀ x : QTester, vecSq x=1 →
+        siteTester Ψ (asTesterMatrix x) j ≤ 1/3+e := by
+  obtain ⟨N,hN⟩ := compact_testers_good_site
+    {x : QTester | vecSq x=1} vecSq_unit_compact 6 e (by norm_num) he
+  refine ⟨N,?_⟩
+  intro k hk Ψ hΨ
+  exact hN k hk (fun j x => siteTester Ψ (asTesterMatrix x) j)
+    (fun j x y hx hy => siteTester_lipschitz Ψ hΨ j x y hx hy)
+    (fun s x hx => siteTester_sum_bound Ψ _ hΨ (testerMatrix_unit x hx) s)
+
 end QutritWernerHolevo

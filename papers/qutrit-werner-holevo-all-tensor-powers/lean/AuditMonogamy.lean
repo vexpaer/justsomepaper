@@ -10,3 +10,12 @@ import QutritMonogamy
 #print axioms QutritWernerHolevo.filtered_bell_norm
 #print axioms QutritWernerHolevo.siteTester_sum_bound
 #print axioms QutritWernerHolevo.finite_testers_good_site
+#print axioms QutritWernerHolevo.compact_testers_good_site
+#print axioms QutritWernerHolevo.filtered_bell_norm_general
+#print axioms QutritWernerHolevo.siteVec_normSq
+#print axioms QutritWernerHolevo.siteVec_sub
+#print axioms QutritWernerHolevo.siteTester_single_bound
+#print axioms QutritWernerHolevo.testerMatrix_unit
+#print axioms QutritWernerHolevo.testerMatrix_diff_bound
+#print axioms QutritWernerHolevo.siteTester_lipschitz
+#print axioms QutritWernerHolevo.pure_state_good_site

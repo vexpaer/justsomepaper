@@ -539,7 +539,7 @@ theorem c1_canonical_remainder_field_orders {R : C1Phase → ℝ}
     calc
       ‖P (fderiv ℝ R x)‖ ≤ ‖P‖ * ‖fderiv ℝ R x‖ := P.le_opNorm _
       _ ≤ ‖P‖ * (A * ‖‖x‖ ^ (5 : ℕ)‖) :=
-        mul_le_mul_of_nonneg_left hx (norm_nonneg P)
+        mul_le_mul_of_nonneg_left hx P.opNorm_nonneg
       _ = ‖P‖ * A * ‖‖x‖ ^ (5 : ℕ)‖ := by ring
   · apply IsBigO.of_bound (‖P‖ * B)
     filter_upwards [isBigOWith_iff.mp hB', hA.fderiv.eventually_analyticAt] with x hx ha
@@ -548,7 +548,7 @@ theorem c1_canonical_remainder_field_orders {R : C1Phase → ℝ}
       ‖P ∘L fderiv ℝ (fderiv ℝ R) x‖ ≤ ‖P‖ * ‖fderiv ℝ (fderiv ℝ R) x‖ :=
         P.opNorm_comp_le _
       _ ≤ ‖P‖ * (B * ‖‖x‖ ^ (4 : ℕ)‖) :=
-        mul_le_mul_of_nonneg_left hx (norm_nonneg P)
+        mul_le_mul_of_nonneg_left hx P.opNorm_nonneg
       _ = ‖P‖ * B * ‖‖x‖ ^ (4 : ℕ)‖ := by ring
 
 /-- The difference between the exact and truncated Hamiltonian vector

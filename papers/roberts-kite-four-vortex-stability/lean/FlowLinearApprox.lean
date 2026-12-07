@@ -154,4 +154,89 @@ theorem local_flow_time_exp [CompleteSpace X] {F : X → X}
     simpa [Function.comp_def] using
       (ContinuousLinearMap.apply ℝ X p).hasFDerivAt.comp_hasDerivAt t hx
 
+
+/-- Finite-time comparison of exact solutions of two different fields on
+a common domain. No global Lipschitz extension is needed. -/
+theorem flow_compare_local {F G : X → X} {U : Set X}
+    {f g : ℝ → X} {T ε δ : ℝ} {K : ℝ≥0}
+    (hLip : LipschitzOnWith K G U)
+    (hf : ∀ t ∈ Icc 0 T, f t ∈ U ∧ HasDerivAt f (F (f t)) t)
+    (hg : ∀ t ∈ Icc 0 T, g t ∈ U ∧ HasDerivAt g (G (g t)) t)
+    (hpert : ∀ x ∈ U, ‖F x - G x‖ ≤ ε)
+    (hinit : dist (f 0) (g 0) ≤ δ) :
+    ∀ t ∈ Icc 0 T, dist (f t) (g t) ≤ gronwallBound δ K ε t := by
+  have h := dist_le_of_approx_trajectories_ODE_of_mem
+    (v := fun _ => G) (s := fun _ => U)
+    (f := f) (g := g) (f' := fun t => F (f t)) (g' := fun t => G (g t))
+    (K := K) (a := 0) (b := T) (δ := δ) (εf := ε) (εg := 0)
+    (fun _ _ => hLip)
+    (fun t ht => (hf t ht).2.continuousAt.continuousWithinAt)
+    (fun t ht => (hf t ⟨ht.1,ht.2.le⟩).2.hasDerivWithinAt)
+    (fun t ht => by rw [dist_eq_norm]; exact hpert _ (hf t ⟨ht.1,ht.2.le⟩).1)
+    (fun t ht => (hf t ⟨ht.1,ht.2.le⟩).1)
+    (fun t ht => (hg t ht).2.continuousAt.continuousWithinAt)
+    (fun t ht => (hg t ⟨ht.1,ht.2.le⟩).2.hasDerivWithinAt)
+    (by simp)
+    (fun t ht => (hg t ⟨ht.1,ht.2.le⟩).1)
+    hinit
+  simpa only [add_zero,sub_zero] using h
+
+/-- Compare the variational equations along two actual trajectories.
+The operator mismatch is evaluated on the two trajectories, rather than
+at a common state; it is multiplied by a uniform bound on the varied
+solution. This supplies the second Grönwall estimate for C¹ comparison. -/
+theorem flow_compare_variations {A B : ℝ → X →L[ℝ] X}
+    {u v : ℝ → X} {T ε M δ : ℝ} {K : ℝ≥0}
+    (hB : ∀ t ∈ Icc 0 T, LipschitzWith K (B t))
+    (hu : ∀ t ∈ Icc 0 T, HasDerivAt u (A t (u t)) t ∧ ‖u t‖ ≤ M)
+    (hv : ∀ t ∈ Icc 0 T, HasDerivAt v (B t (v t)) t)
+    (hA : ∀ t ∈ Icc 0 T, ‖A t - B t‖ ≤ ε)
+    (hε : 0 ≤ ε) (hinit : dist (u 0) (v 0) ≤ δ) :
+    ∀ t ∈ Icc 0 T, dist (u t) (v t) ≤ gronwallBound δ K (ε*M) t := by
+  have h := dist_le_of_approx_trajectories_ODE_of_mem
+    (v := fun t => B t) (s := fun _ => Set.univ)
+    (f := u) (g := v) (f' := fun t => A t (u t)) (g' := fun t => B t (v t))
+    (K := K) (a := 0) (b := T) (δ := δ) (εf := ε*M) (εg := 0)
+    (fun t ht => (hB t ⟨ht.1,ht.2.le⟩).lipschitzOnWith)
+    (fun t ht => (hu t ht).1.continuousAt.continuousWithinAt)
+    (fun t ht => (hu t ⟨ht.1,ht.2.le⟩).1.hasDerivWithinAt)
+    (by
+      intro t ht
+      have ht' : t ∈ Icc 0 T := ⟨ht.1,ht.2.le⟩
+      rw [dist_eq_norm]
+      change ‖(A t - B t) (u t)‖ ≤ ε*M
+      calc
+        _ ≤ ‖A t - B t‖ * ‖u t‖ := (A t - B t).le_opNorm _
+        _ ≤ ε * ‖u t‖ := mul_le_mul_of_nonneg_right (hA t ht') (norm_nonneg _)
+        _ ≤ ε*M := mul_le_mul_of_nonneg_left (hu t ht').2 hε)
+    (by simp)
+    (fun t ht => (hv t ht).continuousAt.continuousWithinAt)
+    (fun t ht => (hv t ⟨ht.1,ht.2.le⟩).hasDerivWithinAt)
+    (by simp)
+    (by simp)
+    hinit
+  simpa only [add_zero,sub_zero] using h
+
+/-- An operator perturbation at a common point plus a Lipschitz bound
+on the reference Jacobian yields the mismatch along distinct states.
+This uses the full operator norm, including transverse variations. -/
+theorem flow_jacobian_mismatch {F G : X → X} {U : Set X}
+    {x y : X} {ε : ℝ} {L : ℝ≥0}
+    (hF : ∀ z ∈ U, ‖fderiv ℝ F z - fderiv ℝ G z‖ ≤ ε)
+    (hG : LipschitzOnWith L (fderiv ℝ G) U)
+    (hx : x ∈ U) (hy : y ∈ U) :
+    ‖fderiv ℝ F x - fderiv ℝ G y‖ ≤ ε + L * dist x y := by
+  have h := hG.dist_le_mul x hx y hy
+  rw [dist_eq_norm] at h
+  calc
+    ‖fderiv ℝ F x - fderiv ℝ G y‖ =
+        ‖(fderiv ℝ F x - fderiv ℝ G x) +
+          (fderiv ℝ G x - fderiv ℝ G y)‖ := by
+      congr 1
+      abel
+    _ ≤ ‖fderiv ℝ F x - fderiv ℝ G x‖ +
+        ‖fderiv ℝ G x - fderiv ℝ G y‖ := norm_add_le _ _
+    _ ≤ ε + L * dist x y := add_le_add (hF x hx) h
+
+
 end KiteDynamics

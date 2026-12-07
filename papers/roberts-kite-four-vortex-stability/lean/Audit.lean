@@ -625,3 +625,7 @@ import C1Global
 #print axioms KiteDynamics.c1_canonical_field_perturbation_orders
 #print axioms KiteDynamics.c1_canonical_field_perturbation_scaled
 #print axioms KiteDynamics.c1_hopf_physical_normal_form_field_perturbation
+
+#print axioms KiteDynamics.flow_compare_local
+#print axioms KiteDynamics.flow_compare_variations
+#print axioms KiteDynamics.flow_jacobian_mismatch

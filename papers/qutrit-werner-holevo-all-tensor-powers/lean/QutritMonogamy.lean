@@ -452,9 +452,11 @@ theorem siteTester_density_eq {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)
   have h :
       star x ⬝ᵥ (siteDensity Ψ j *ᵥ x) =
       star ((siteMap Ψ j)ᴴ *ᵥ x) ⬝ᵥ ((siteMap Ψ j)ᴴ *ᵥ x) := by
-    unfold siteDensity
-    rw [← Matrix.mulVec_mulVec,Matrix.dotProduct_mulVec,← Matrix.star_mulVec,
-      Matrix.conjTranspose_conjTranspose]
+    calc
+      _ = (star x ᵥ* siteMap Ψ j) ⬝ᵥ ((siteMap Ψ j)ᴴ *ᵥ x) := by
+        unfold siteDensity
+        rw [← Matrix.mulVec_mulVec,Matrix.dotProduct_mulVec]
+      _ = _ := by rw [Matrix.star_mulVec,Matrix.conjTranspose_conjTranspose]
   rw [h,vecSq_dot]
   unfold siteTester vecSq
   apply Finset.sum_congr rfl

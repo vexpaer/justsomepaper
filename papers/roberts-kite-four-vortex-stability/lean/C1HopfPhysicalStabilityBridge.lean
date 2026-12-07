@@ -1738,4 +1738,129 @@ theorem c1_hopf_full_weighted_flow_comparison
     hstay (fun u hu => (hbd t ht htr (f u) (hstay u hu).1).1)
     hf' hg' h0
 
+
+/-- The rotation has uniformly bounded operator norm at all angles. -/
+theorem c1_rotation_map_opNorm (theta : ℝ) : ‖c1RotationMap theta‖ ≤ 2 := by
+  exact (c1RotationMap theta).opNorm_le_bound (by norm_num)
+    (fun z => c1_rotation_map_norm_le theta z)
+
+/-- Rotating the remainder requires conjugating its derivative, not
+merely rotating the value of the field. The bound is uniform in angle. -/
+noncomputable def c1RotatedRemainder (R : C1Phase → ℝ) (t theta : ℝ) (z : C1Phase) :
+    C1Phase :=
+  c1RotationMap theta (c1WeightedRemainderField R t (c1RotationMap (-theta) z))
+
+theorem c1_rotated_remainder_actual_C1_bounds {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C D delta : ℝ, 0 < C ∧ 0 < D ∧ 0 < delta ∧
+      ∀ t : ℝ, 0 < t → t < delta → ∀ theta : ℝ, ∀ z : C1Phase, ‖z‖ ≤ M →
+        ‖c1RotatedRemainder R t theta z‖ ≤ C*t^2 ∧
+        ‖fderiv ℝ (c1RotatedRemainder R t theta) z‖ ≤ D*t^2 := by
+  obtain ⟨C,D,r,hC,hD,hr,hbd⟩ := c1_weighted_remainder_actual_C1_bounds hA hR
+    (M := 2*M) (by positivity)
+  obtain ⟨s,hs,hnear⟩ := Metric.eventually_nhds_iff.mp hA.fderiv.eventually_analyticAt
+  have hm : 0 < 2*M+1 := by linarith
+  refine ⟨2*C,4*D,min r (min 1 (s/(2*M+1))),by positivity,by positivity,
+    lt_min hr (lt_min zero_lt_one (div_pos hs hm)),?_⟩
+  intro t ht htδ theta z hz
+  have htr := htδ.trans_le (min_le_left _ _)
+  have ht' := htδ.trans_le (min_le_right _ _)
+  have ht1 := ht'.trans_le (min_le_left _ _)
+  have hts := ht'.trans_le (min_le_right _ _)
+  let y := c1RotationMap (-theta) z
+  have hy : ‖y‖ ≤ 2*M :=
+    (c1_rotation_map_norm_le _ _).trans
+      (mul_le_mul_of_nonneg_left hz (by norm_num))
+  have hnorm : ‖c1WeightedDilation t y‖ < s := by
+    calc
+      ‖c1WeightedDilation t y‖ ≤ ‖c1WeightedDilation t‖ * ‖y‖ :=
+        (c1WeightedDilation t).le_opNorm y
+      _ ≤ t*(2*M+1) := mul_le_mul (c1_weighted_dilation_norm t ht ht1)
+        (hy.trans (by linarith)) (norm_nonneg _) ht.le
+      _ < s := (lt_div_iff₀ hm).mp hts
+  have ha : AnalyticAt ℝ (fderiv ℝ R) (c1WeightedDilation t y) :=
+    hnear (by simpa using hnorm)
+  have he : c1CanonicalHamiltonianField R =
+      c1CanonicalDifferentialToField ∘ fderiv ℝ R := by
+    funext x
+    exact (c1_canonical_differential_to_field_apply R x).symm
+  have hd : DifferentiableAt ℝ (c1CanonicalHamiltonianField R)
+      (c1WeightedDilation t y) := by
+    rw [he]
+    exact c1CanonicalDifferentialToField.differentiableAt.comp _ ha.differentiableAt
+  have hyD : DifferentiableAt ℝ (c1WeightedRemainderField R t) y :=
+    (c1_weighted_remainder_hasFDerivAt R t y hd).differentiableAt
+  have hcomp : HasFDerivAt (c1RotatedRemainder R t theta)
+      ((c1RotationMap theta).comp
+        ((fderiv ℝ (c1WeightedRemainderField R t) y).comp (c1RotationMap (-theta)))) z := by
+    have h₁ := hyD.hasFDerivAt.comp z (c1RotationMap (-theta)).hasFDerivAt
+    exact (c1RotationMap theta).hasFDerivAt.comp z h₁
+  obtain ⟨hv,hj⟩ := hbd t ht htr y hy
+  constructor
+  · calc
+      _ ≤ 2*‖c1WeightedRemainderField R t y‖ :=
+        c1_rotation_map_norm_le _ _
+      _ ≤ 2*(C*t^2) := mul_le_mul_of_nonneg_left hv (by norm_num)
+      _ = _ := by ring
+  · rw [hcomp.fderiv]
+    calc
+      _ ≤ ‖c1RotationMap theta‖ *
+          ‖(fderiv ℝ (c1WeightedRemainderField R t) y).comp (c1RotationMap (-theta))‖ :=
+        ContinuousLinearMap.opNorm_comp_le _ _
+      _ ≤ 2*(‖fderiv ℝ (c1WeightedRemainderField R t) y‖ * ‖c1RotationMap (-theta)‖) :=
+        mul_le_mul (c1_rotation_map_opNorm _) (ContinuousLinearMap.opNorm_comp_le _ _)
+          (norm_nonneg _) (by norm_num)
+      _ ≤ 2*((D*t^2)*2) := by
+        apply mul_le_mul_of_nonneg_left _ (by norm_num)
+        exact mul_le_mul hj (c1_rotation_map_opNorm _) (norm_nonneg _) (by positivity)
+      _ = _ := by ring
+
+/-- The spatial Jacobian of the polynomial slow field is jointly C¹
+in the scale and state, including at the singular scale zero. -/
+theorem c1_slow_field_jacobian_smooth (a b d : ℝ) :
+    ContDiff ℝ (1 : ℕ∞ω) (fun p : ℝ × C1Phase =>
+      fderiv ℝ (c1HopfCartesianSlowField a b d p.1) p.2) := by
+  have hbase : ContDiff ℝ (⊤ : ℕ∞ω)
+      (fun p : (ℝ × C1Phase) × C1Phase =>
+        c1HopfCartesianSlowField a b d p.1.1 p.2) := by
+    have hp : ContDiff ℝ (⊤ : ℕ∞ω)
+        (fun p : (ℝ × C1Phase) × C1Phase => (p.1.1,p.2)) := by fun_prop
+    exact (c1_hopf_cartesian_slow_field_smooth a b d).comp hp
+  exact hbase.fderiv contDiff_snd (by simp)
+
+/-- Uniform bounds and a uniform Lipschitz estimate for the actual
+spatial Jacobian, obtained on the same compact family of slow fields. -/
+theorem c1_slow_field_jacobian_uniform (a b d : ℝ) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ B K : ℝ≥0, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      (∀ z : C1Phase, ‖z‖ ≤ M →
+        ‖fderiv ℝ (c1HopfCartesianSlowField a b d t) z‖₊ ≤ B) ∧
+      LipschitzOnWith K (fderiv ℝ (c1HopfCartesianSlowField a b d t))
+        {z | ‖z‖ ≤ M} := by
+  let A : ℝ × C1Phase → C1Phase →L[ℝ] C1Phase := fun p =>
+    fderiv ℝ (c1HopfCartesianSlowField a b d p.1) p.2
+  let S : Set (ℝ × C1Phase) :=
+    Set.Icc (0 : ℝ) 1 ×ˢ Metric.closedBall (0 : C1Phase) M
+  have hsmooth : ContDiff ℝ (1 : ℕ∞ω) A := c1_slow_field_jacobian_smooth a b d
+  have hc : IsCompact S := isCompact_Icc.prod (isCompact_closedBall _ _)
+  have hcv : Convex ℝ S := (convex_Icc _ _).prod (convex_closedBall _ _)
+  have ha : Continuous (fun p => ‖A p‖₊) := hsmooth.continuous.nnNorm
+  have hd : Continuous (fun p : ℝ × C1Phase => ‖fderiv ℝ A p‖₊) :=
+    (hsmooth.continuous_fderiv (by simp)).nnNorm
+  obtain ⟨B,hB⟩ := hc.bddAbove_image ha.continuousOn
+  obtain ⟨K,hK⟩ := hc.bddAbove_image hd.continuousOn
+  have hLip : LipschitzOnWith K A S :=
+    hcv.lipschitzOnWith_of_nnNorm_fderiv_le
+      (fun p _ => hsmooth.differentiable (by simp) p)
+      (fun p hp => hK ⟨p,hp,rfl⟩)
+  refine ⟨B,K,fun t ht => ⟨?_,?_⟩⟩
+  · intro z hz
+    have hz' : (t,z) ∈ S := ⟨ht,by simpa [Metric.mem_closedBall,dist_zero_right] using hz⟩
+    exact hB ⟨(t,z),hz',rfl⟩
+  · rw [lipschitzOnWith_iff_dist_le_mul]
+    intro x hx y hy
+    have hx' : (t,x) ∈ S := ⟨ht,by simpa [Metric.mem_closedBall,dist_zero_right] using hx⟩
+    have hy' : (t,y) ∈ S := ⟨ht,by simpa [Metric.mem_closedBall,dist_zero_right] using hy⟩
+    simpa only [A,dist_prod_same_left] using hLip.dist_le_mul (t,x) hx' (t,y) hy'
+
 end KiteDynamics

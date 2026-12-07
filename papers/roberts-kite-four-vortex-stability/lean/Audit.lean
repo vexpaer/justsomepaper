@@ -668,3 +668,8 @@ import C1Global
 
 #print axioms KiteDynamics.c1_slow_field_uniform_lipschitz
 #print axioms KiteDynamics.c1_hopf_full_weighted_flow_comparison
+
+#print axioms KiteDynamics.c1_rotation_map_opNorm
+#print axioms KiteDynamics.c1_rotated_remainder_actual_C1_bounds
+#print axioms KiteDynamics.c1_slow_field_jacobian_smooth
+#print axioms KiteDynamics.c1_slow_field_jacobian_uniform

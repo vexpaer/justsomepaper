@@ -1137,4 +1137,66 @@ theorem c1_hopf_slow_model_corotating {ρ : ℝ} (hρ : 0 < ρ)
   abel
 
 
+
+/-- Uniform Lipschitz constant for a smooth family on a compact
+parameter interval and a bounded set of four-dimensional states.
+The parameter is held fixed in each Lipschitz inequality. -/
+theorem c1_uniform_family_lipschitz {Y : Type*} [NormedAddCommGroup Y]
+    [NormedSpace ℝ Y] {F : ℝ × C1Phase → Y}
+    (hF : ContDiff ℝ 1 F) (M : ℝ) :
+    ∃ K : NNReal, ∀ ρ : ℝ, 0 ≤ ρ → ρ ≤ 1 →
+      LipschitzOnWith K (fun y : C1Phase => F (ρ,y)) (Metric.closedBall 0 M) := by
+  let U := Metric.closedBall (0 : ℝ × C1Phase) (max 1 M)
+  have hU : IsCompact U := isCompact_closedBall _ _
+  have hcont : Continuous (fun p : ℝ × C1Phase => ‖fderiv ℝ F p‖) :=
+    (hF.continuous_fderiv one_ne_zero).norm
+  obtain ⟨K,hK⟩ := hU.bddAbove_image hcont.continuousOn
+  let L : NNReal := ⟨max K 0,le_max_right _ _⟩
+  have hL : LipschitzOnWith L F U := by
+    apply (convex_closedBall (0 : ℝ × C1Phase) (max 1 M)).lipschitzOnWith_of_nnNorm_hasFDerivWithin_le
+    · intro p _
+      exact (hF.differentiable_one p).hasFDerivAt.hasFDerivWithinAt
+    · intro p hp
+      change ‖fderiv ℝ F p‖ ≤ max K 0
+      exact (hK (Set.mem_image_of_mem _ hp)).trans (le_max_left _ _)
+  refine ⟨L,?_⟩
+  intro ρ hρ hρ₁
+  have hin (y : C1Phase) (hy : y ∈ Metric.closedBall 0 M) : (ρ,y) ∈ U := by
+    change (ρ,y) ∈ Metric.closedBall (0 : ℝ × C1Phase) (max 1 M)
+    rw [Metric.mem_closedBall,dist_zero_right,Prod.norm_mk,max_le_iff]
+    exact ⟨(by rw [Real.norm_of_nonneg hρ]; exact hρ₁.trans (le_max_left _ _)),
+      (by have hh : ‖y‖ ≤ M := by simpa only [Metric.mem_closedBall,dist_zero_right] using hy
+          exact hh.trans (le_max_right _ _))⟩
+  rw [lipschitzOnWith_iff_dist_le_mul]
+  intro x hx y hy
+  have hh := hL.dist_le_mul (ρ,x) (hin x hx) (ρ,y) (hin y hy)
+  simpa only [Prod.dist_eq,dist_self,max_eq_right (dist_nonneg : 0 ≤ dist x y)] using hh
+
+theorem c1_hopf_slow_model_smooth (a b d : ℝ) :
+    ContDiff ℝ 2 (fun p : ℝ × C1Phase => c1HopfSlowModel p.1 a b d p.2) := by
+  apply contDiff_pi.mpr
+  intro i
+  fin_cases i <;> simp [c1HopfSlowModel,c1HopfModelRadius,c1HopfModelMomentum] <;> fun_prop
+
+/-- The bounded co-rotating reference field AND its spatial Jacobian
+have Lipschitz constants independent of the blow-up scale. In particular,
+the Grönwall constants do not include the divergent ω/ρ term. -/
+theorem c1_hopf_slow_model_uniform_lipschitz (a b d M : ℝ) :
+    ∃ K L : NNReal, ∀ ρ : ℝ, 0 ≤ ρ → ρ ≤ 1 →
+      LipschitzOnWith K (c1HopfSlowModel ρ a b d) (Metric.closedBall 0 M) ∧
+      LipschitzOnWith L (fderiv ℝ (c1HopfSlowModel ρ a b d)) (Metric.closedBall 0 M) := by
+  let F : ℝ × C1Phase → C1Phase := fun p => c1HopfSlowModel p.1 a b d p.2
+  have hF : ContDiff ℝ 2 F := c1_hopf_slow_model_smooth a b d
+  have hG : ContDiff ℝ (1+1) (Function.uncurry
+      (fun p : ℝ × C1Phase => c1HopfSlowModel p.1 a b d)) := by
+    change ContDiff ℝ (1+1) (fun p : (ℝ × C1Phase) × C1Phase => F (p.1.1,p.2))
+    exact hF.comp (by fun_prop)
+  have hJ : ContDiff ℝ 1 (fun p : ℝ × C1Phase =>
+      fderiv ℝ (c1HopfSlowModel p.1 a b d) p.2) :=
+    hG.fderiv_succ (by fun_prop)
+  obtain ⟨K,hK⟩ := c1_uniform_family_lipschitz (hF.of_le (by norm_num)) M
+  obtain ⟨L,hL⟩ := c1_uniform_family_lipschitz hJ M
+  exact ⟨K,L,fun ρ hρ hρ₁ => ⟨hK ρ hρ hρ₁,hL ρ hρ hρ₁⟩⟩
+
+
 end KiteDynamics

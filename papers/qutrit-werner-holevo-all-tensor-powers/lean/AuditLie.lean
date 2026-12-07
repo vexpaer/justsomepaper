@@ -1,0 +1,10 @@
+import QutritLie
+#print axioms QutritWernerHolevo.lieReal_apply
+#print axioms QutritWernerHolevo.lie_exp_unitary
+#print axioms QutritWernerHolevo.lie_exp_deriv
+#print axioms QutritWernerHolevo.lieCurve_zero
+#print axioms QutritWernerHolevo.lieCurve_deriv
+#print axioms QutritWernerHolevo.lieCurve_conjugation
+#print axioms QutritWernerHolevo.lie_cubic_deriv
+#print axioms QutritWernerHolevo.unitConj_skew_derivative
+#print axioms QutritWernerHolevo.unitConj_infinitesimal

@@ -668,3 +668,7 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_corotating_decomposition
 #print axioms KiteDynamics.c1_hopf_corotating_field_jacobian
 #print axioms KiteDynamics.c1_hopf_corotating_exact_bounds
+
+#print axioms KiteDynamics.flow_compare_time_dependent
+#print axioms KiteDynamics.gronwall_equal_initial_uniform
+#print axioms KiteDynamics.c1_hopf_corotating_flow_compare

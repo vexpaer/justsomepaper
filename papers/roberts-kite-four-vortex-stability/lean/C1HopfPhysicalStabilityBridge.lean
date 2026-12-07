@@ -1330,4 +1330,49 @@ theorem c1_hopf_corotating_exact_bounds (c ω a b d : ℝ)
     exact h2
 
 
+
+/-- On any fixed bounded slow-time interval, two existing solutions
+with equal initial data stay O(ρ²) apart as long as both remain in the
+scaled bounded domain. The constants are independent of the physical
+fast frequency ω/ρ. -/
+theorem c1_hopf_corotating_flow_compare (c ω a b d : ℝ)
+    {R : C1Phase → ℝ} (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M T : ℝ} (hM : 0 ≤ M) (hT : 0 ≤ T) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < δ → ∀ f g : ℝ → C1Phase,
+        (∀ τ ∈ Set.Icc 0 T, ‖f τ‖ ≤ M ∧ HasDerivAt f
+          (c1HopfCorotatingField ρ ω τ
+            ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R) (f τ)) τ) →
+        (∀ τ ∈ Set.Icc 0 T, ‖g τ‖ ≤ M ∧ HasDerivAt g
+          (c1HopfSlowModel ρ a b d (g τ)) τ) →
+        f 0 = g 0 →
+        ∀ τ ∈ Set.Icc 0 T, dist (f τ) (g τ) ≤ C*ρ^2 := by
+  obtain ⟨A,α,hAp,hα,hbounds⟩ := c1_hopf_corotating_exact_bounds c ω a b d hA hR hM
+  obtain ⟨K,L,hLip⟩ := c1_hopf_slow_model_uniform_lipschitz a b d M
+  obtain ⟨D,hD,hgr⟩ := gronwall_equal_initial_uniform (K := K) hT
+  refine ⟨(D+1)*A,min 1 α,by positivity,lt_min (by norm_num) hα,?_⟩
+  intro ρ hρ hδα f g hf hg hinit τ ht
+  have hρ₁ : ρ ≤ 1 := (lt_of_lt_of_le hδα (min_le_left _ _)).le
+  have hρα := lt_of_lt_of_le hδα (min_le_right _ _)
+  let U := Metric.closedBall (0 : C1Phase) M
+  let E := (fun x => eval x (c1HopfModelPoly c ω a b d)) + R
+  have hf' (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      f t ∈ U ∧ HasDerivAt f (c1HopfCorotatingField ρ ω t E (f t)) t :=
+    ⟨by simpa only [U,Metric.mem_closedBall,dist_zero_right] using (hf t ht).1,
+      (hf t ht).2⟩
+  have hg' (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      g t ∈ U ∧ HasDerivAt g (c1HopfSlowModel ρ a b d (g t)) t :=
+    ⟨by simpa only [U,Metric.mem_closedBall,dist_zero_right] using (hg t ht).1,
+      (hg t ht).2⟩
+  have hpert (t : ℝ) (_ : t ∈ Set.Icc 0 T) (x : C1Phase) (hx : x ∈ U) :
+      ‖c1HopfCorotatingField ρ ω t E x - c1HopfSlowModel ρ a b d x‖ ≤ A*ρ^2 :=
+    (hbounds ρ hρ hρα t x (by simpa only [U,Metric.mem_closedBall,dist_zero_right] using hx)).1
+  have hcomp := flow_compare_time_dependent (K := K) (δ := 0) (ε := A*ρ^2)
+    (hLip ρ hρ.le hρ₁).1 hf' hg' hpert (by rw [hinit,dist_self]) τ ht
+  calc
+    _ ≤ gronwallBound 0 K (A*ρ^2) τ := hcomp
+    _ ≤ D*(A*ρ^2) := hgr _ (by positivity) τ ht
+    _ ≤ (D+1)*A*ρ^2 := by nlinarith [mul_nonneg hAp.le (sq_nonneg ρ)]
+
+
 end KiteDynamics

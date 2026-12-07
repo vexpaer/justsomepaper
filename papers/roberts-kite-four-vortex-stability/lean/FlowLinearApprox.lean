@@ -331,4 +331,62 @@ theorem section_return_point_compare {f g : ℝ → X}
     (add_le_add hclose (hgdist.trans (mul_le_mul_of_nonneg_left htime hV)))
 
 
+
+/-- Finite-time comparison of a time-dependent perturbed field with a
+reference field, with uniform local error on a common domain. -/
+theorem flow_compare_time_dependent {F : ℝ → X → X} {G : X → X} {U : Set X}
+    {f g : ℝ → X} {T ε δ : ℝ} {K : ℝ≥0}
+    (hLip : LipschitzOnWith K G U)
+    (hf : ∀ t ∈ Icc 0 T, f t ∈ U ∧ HasDerivAt f (F t (f t)) t)
+    (hg : ∀ t ∈ Icc 0 T, g t ∈ U ∧ HasDerivAt g (G (g t)) t)
+    (hpert : ∀ t ∈ Icc 0 T, ∀ x ∈ U, ‖F t x - G x‖ ≤ ε)
+    (hinit : dist (f 0) (g 0) ≤ δ) :
+    ∀ t ∈ Icc 0 T, dist (f t) (g t) ≤ gronwallBound δ K ε t := by
+  have h := dist_le_of_approx_trajectories_ODE_of_mem
+    (v := fun _ => G) (s := fun _ => U)
+    (f := f) (g := g) (f' := fun t => F t (f t)) (g' := fun t => G (g t))
+    (K := K) (a := 0) (b := T) (δ := δ) (εf := ε) (εg := 0)
+    (fun _ _ => hLip)
+    (fun t ht => (hf t ht).2.continuousAt.continuousWithinAt)
+    (fun t ht => (hf t ⟨ht.1,ht.2.le⟩).2.hasDerivWithinAt)
+    (fun t ht => by rw [dist_eq_norm]; exact hpert t ⟨ht.1,ht.2.le⟩ _ (hf t ⟨ht.1,ht.2.le⟩).1)
+    (fun t ht => (hf t ⟨ht.1,ht.2.le⟩).1)
+    (fun t ht => (hg t ht).2.continuousAt.continuousWithinAt)
+    (fun t ht => (hg t ⟨ht.1,ht.2.le⟩).2.hasDerivWithinAt)
+    (by simp)
+    (fun t ht => (hg t ⟨ht.1,ht.2.le⟩).1)
+    hinit
+  simpa only [add_zero,sub_zero] using h
+
+/-- For a fixed finite slow-time horizon the Grönwall error for equal
+initial conditions is bounded by one finite constant times the error.
+This isolates the scale-dependent factor from the time horizon. -/
+theorem gronwall_equal_initial_uniform {K : ℝ≥0} {T : ℝ}
+    (hT : 0 ≤ T) :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ ε : ℝ, 0 ≤ ε →
+      ∀ t ∈ Icc 0 T, gronwallBound 0 K ε t ≤ D*ε := by
+  let D := if (K : ℝ) = 0 then T else
+    (Real.exp ((K : ℝ)*T)-1)/(K : ℝ)
+  have hD : 0 ≤ D := by
+    unfold D
+    split
+    · exact hT
+    · exact div_nonneg (sub_nonneg.mpr (Real.one_le_exp (mul_nonneg K.coe_nonneg hT))) K.coe_nonneg
+  refine ⟨D,hD,?_⟩
+  intro ε hε t ht
+  by_cases hk : (K : ℝ) = 0
+  · rw [hk,gronwallBound_K0]
+    simp only [D,hk,if_true,zero_add]
+    simpa only [mul_comm] using mul_le_mul_of_nonneg_left ht.2 hε
+  · rw [gronwallBound_of_K_ne_0 hk]
+    dsimp [D]
+    rw [if_neg hk,zero_mul,zero_add]
+    have he := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2 K.coe_nonneg)
+    have hd := div_le_div_of_nonneg_right (sub_le_sub_right he 1) K.coe_nonneg
+    calc
+      ε * ((Real.exp ((K:ℝ)*t)-1)/(K:ℝ)) ≤
+          ε * ((Real.exp ((K:ℝ)*T)-1)/(K:ℝ)) := mul_le_mul_of_nonneg_left hd hε
+      _ = _ := mul_comm _ _
+
+
 end KiteDynamics

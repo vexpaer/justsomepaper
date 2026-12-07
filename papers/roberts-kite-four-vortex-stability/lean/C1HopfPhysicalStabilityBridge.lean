@@ -971,7 +971,8 @@ theorem c1_variational_comparison
     have hu' : u ∈ Set.Icc 0 T := ⟨hu.1,hu.2.le⟩
     have heq : (P u).comp (U u) - (Q u).comp (V u) =
         (P u).comp (U u - V u) + (P u - Q u).comp (V u) := by
-      ext x
+      apply ContinuousLinearMap.ext
+      intro x
       simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
         ContinuousLinearMap.comp_apply, map_sub]
       abel
@@ -1049,7 +1050,7 @@ theorem c1_weighted_variational_flow_comparison {R : C1Phase → ℝ}
     calc
       _ ≤ L*‖f u-g u‖ + D*t^2 := hdef t ht htδ (A u) (f u) (g u) L (hf u hu) (hLip u hu)
       _ ≤ L*(G*t^2) + D*t^2 :=
-        add_le_add_right (mul_le_mul_of_nonneg_left (hclose u hu) hL) _
+        add_le_add (mul_le_mul_of_nonneg_left (hclose u hu) hL) le_rfl
       _ = _ := by ring
   exact c1_variational_comparison hK (by positivity) hB P Q U V hP hPQ hV hU' hV' h0
 
@@ -1119,7 +1120,7 @@ theorem c1_section_state_comparison {f g : ℝ → C1Phase}
     _ = ‖(f u-g u)+(g u-g τ)‖ := by congr 1; abel
     _ ≤ ‖f u-g u‖+‖g u-g τ‖ := norm_add_le _ _
     _ ≤ E+L*|u-τ| := add_le_add (hclose u hu) (hLip u hu τ hτ)
-    _ ≤ E+L*Q := add_le_add_left (mul_le_mul_of_nonneg_left htime hL) E
+    _ ≤ E+L*Q := add_le_add le_rfl (mul_le_mul_of_nonneg_left htime hL)
 
 /-- At the outer radial turning point the exact quartic-model force is
 strictly inward. The factorization of the turning polynomial provides
@@ -1144,15 +1145,19 @@ theorem c1_hopf_outer_turning_force_negative {a b s j x y z : ℝ}
       _ = _ := by ring
   have hDL : HasDerivAt (c1_hopf_turning_cubic α β)
       (3*z^2+2*α*z-1) z := by
-    convert ((((hasDerivAt_id z).pow 3).add
-      (((hasDerivAt_id z).pow 2).const_mul α)).sub
-      (hasDerivAt_id z)).add_const β using 1 <;>
+    have hid := hasDerivAt_id' z
+    have h := (((hid.pow 3).add ((hid.pow 2).const_mul α)).sub hid).add_const β
+    convert h using 1
+    · funext u
       simp [c1_hopf_turning_cubic] <;> ring
+    · simp <;> ring
   have hDR : HasDerivAt (fun u : ℝ => (u-x)*(u-y)*(u-z))
       ((z-x)*(z-y)) z := by
-    convert (((hasDerivAt_id z).sub_const x).mul
-      ((hasDerivAt_id z).sub_const y)).mul
-      ((hasDerivAt_id z).sub_const z) using 1 <;> simp
+    have hid := hasDerivAt_id' z
+    have h := ((hid.sub_const x).mul (hid.sub_const y)).mul (hid.sub_const z)
+    convert h using 1
+    · rfl
+    · simp <;> ring
   have hder : 3*z^2+2*α*z-1 = (z-x)*(z-y) :=
     hDL.unique (hDR.congr_of_eventuallyEq (Filter.Eventually.of_forall hfac))
   let q := Real.sqrt (s*z)

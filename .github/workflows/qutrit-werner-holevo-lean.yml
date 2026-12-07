@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant]
+        module: [monogamy, invariant, calibration]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -109,3 +109,24 @@ jobs:
           name: qutrit-werner-holevo-invariant-axioms
           path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-invariant-axioms.txt
           if-no-files-found: warn
+      - name: Build cubic calibration module
+        if: matrix.module == 'calibration'
+        run: lake build QutritCalibration
+      - name: Calibration kernel audit
+        if: matrix.module == 'calibration'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditCalibration.lean | tee lean-calibration-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-calibration-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["ePair_swap","eps_last_contraction","eps_middle_contraction","ePair_contract_middle","ePair_contract_two","cubicContract_det","derivative_contract_component","cubicContract_derivative"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY

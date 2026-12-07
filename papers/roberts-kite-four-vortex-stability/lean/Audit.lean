@@ -651,3 +651,11 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_rotation_opNorm
 #print axioms KiteDynamics.c1_hopf_rotated_field_fderiv
 #print axioms KiteDynamics.c1_hopf_rotated_slow_remainder_bounds
+
+#print axioms KiteDynamics.c1_hopf_model_poly_eval
+#print axioms KiteDynamics.c1_hopf_model_field
+#print axioms KiteDynamics.c1_hopf_slow_model_split
+#print axioms KiteDynamics.c1_hopf_rotation_invariants
+#print axioms KiteDynamics.c1_hopf_rotation_generator_equivariant
+#print axioms KiteDynamics.c1_hopf_slow_model_equivariant
+#print axioms KiteDynamics.c1_hopf_slow_model_corotating

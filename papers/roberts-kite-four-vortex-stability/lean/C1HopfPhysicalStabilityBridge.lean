@@ -1033,4 +1033,108 @@ theorem c1_hopf_rotated_slow_remainder_bounds {R : C1Phase → ℝ}
       _ = _ := by ring
 
 
+
+/-- Scalar invariants in canonical (q,p) coordinates. -/
+def c1HopfModelRadius (z : C1Phase) : ℝ := z 0^2+z 1^2
+def c1HopfModelMomentum (z : C1Phase) : ℝ := z 0*z 3-z 1*z 2
+
+/-- Simultaneous infinitesimal rotation of q and p. -/
+def c1HopfRotationGenerator (z : C1Phase) : C1Phase :=
+  ![-z 1,z 0,-z 3,z 2]
+
+noncomputable def c1HopfModelPoly (c ω a b d : ℝ) : C1Poly :=
+  C c + C (1/2)*c1HopfRadialY + C ω*c1HopfAngularJ +
+    c1HopfStandardQuartic false a b d
+
+theorem c1_hopf_model_poly_eval (c ω a b d : ℝ) (z : C1Phase) :
+    eval z (c1HopfModelPoly c ω a b d) =
+      c + c1HopfNormalQuadratic ω z + eval z (c1HopfStandardQuartic false a b d) := by
+  simp [c1HopfModelPoly,c1HopfRadialY,c1HopfAngularJ,c1HopfNormalQuadratic]
+  ring
+
+/-- The canonical model field is calculated from the polynomial partial
+derivatives, not posited as an independent model of the real ODE. -/
+theorem c1_hopf_model_field (c ω a b d : ℝ) (z : C1Phase) :
+    c1CanonicalHamiltonianField (fun x => eval x (c1HopfModelPoly c ω a b d)) z =
+      let r := c1HopfModelRadius z
+      let j := c1HopfModelMomentum z
+      let λ := ω+b*r+2*d*j
+      let μ := 4*a*r+2*b*j
+      ![z 2-λ*z 1,z 3+λ*z 0,-μ*z 0-λ*z 3,-μ*z 1+λ*z 2] := by
+  funext i
+  fin_cases i <;>
+    simp [c1CanonicalHamiltonianField,c1_eval_pderiv,c1HopfModelPoly,
+      c1HopfStandardQuartic,c1HopfRadialX,c1HopfRadialY,c1HopfAngularJ,
+      c1HopfModelRadius,c1HopfModelMomentum,pderiv_mul,pderiv_pow,
+      pderiv_X,Pi.single_apply] <;> ring
+
+/-- The bounded part of the scaled normal form. Its coefficients have
+no negative powers of ρ. -/
+def c1HopfSlowModel (ρ a b d : ℝ) (z : C1Phase) : C1Phase :=
+  let r := c1HopfModelRadius z
+  let j := c1HopfModelMomentum z
+  let λ := b*ρ*r+2*d*ρ^2*j
+  let μ := 4*a*r+2*b*ρ*j
+  ![z 2-λ*z 1,z 3+λ*z 0,-μ*z 0-λ*z 3,-μ*z 1+λ*z 2]
+
+/-- Exact splitting of the anisotropic slow-time model into the
+unbounded simultaneous rotation and a bounded polynomial field. -/
+theorem c1_hopf_slow_model_split {ρ : ℝ} (hρ : 0 < ρ)
+    (c ω a b d : ℝ) (z : C1Phase) :
+    c1HopfSlowPullback ρ
+      (c1CanonicalHamiltonianField (fun x => eval x (c1HopfModelPoly c ω a b d))) z =
+      (ω/ρ) • c1HopfRotationGenerator z + c1HopfSlowModel ρ a b d z := by
+  unfold c1HopfSlowPullback
+  rw [c1_hopf_model_field]
+  have hz (i : Fin 4) : c1HopfAnisoScale ρ z i =
+      ![ρ,ρ,ρ^2,ρ^2] i * z i := c1_hopf_diagonal_apply _ _ _
+  funext i
+  fin_cases i <;>
+    simp [c1HopfAnisoSlowInverse,c1_hopf_diagonal_apply,c1HopfSlowModel,
+      c1HopfRotationGenerator,c1HopfModelRadius,c1HopfModelMomentum,hz,
+      Pi.add_apply,Pi.smul_apply,smul_eq_mul] <;>
+    field_simp [hρ.ne'] <;> ring
+
+theorem c1_hopf_rotation_invariants (θ : ℝ) (z : C1Phase) :
+    c1HopfModelRadius (c1HopfRotation θ z) = c1HopfModelRadius z ∧
+    c1HopfModelMomentum (c1HopfRotation θ z) = c1HopfModelMomentum z := by
+  rw [c1_hopf_rotation_apply]
+  have h : Real.sin θ^2+Real.cos θ^2 = 1 := Real.sin_sq_add_cos_sq θ
+  constructor
+  · simp [c1HopfModelRadius]
+    linear_combination (z 0^2+z 1^2)*h
+  · simp [c1HopfModelMomentum]
+    linear_combination (z 0*z 3-z 1*z 2)*h
+
+theorem c1_hopf_rotation_generator_equivariant (θ : ℝ) (z : C1Phase) :
+    c1HopfRotationGenerator (c1HopfRotation θ z) =
+      c1HopfRotation θ (c1HopfRotationGenerator z) := by
+  rw [c1_hopf_rotation_apply,c1_hopf_rotation_apply]
+  funext i
+  fin_cases i <;> simp [c1HopfRotationGenerator] <;> ring
+
+theorem c1_hopf_slow_model_equivariant (θ ρ a b d : ℝ) (z : C1Phase) :
+    c1HopfSlowModel ρ a b d (c1HopfRotation θ z) =
+      c1HopfRotation θ (c1HopfSlowModel ρ a b d z) := by
+  obtain ⟨hr,hj⟩ := c1_hopf_rotation_invariants θ z
+  unfold c1HopfSlowModel
+  dsimp only
+  rw [hr,hj,c1_hopf_rotation_apply,c1_hopf_rotation_apply]
+  funext i
+  fin_cases i <;> simp <;> ring
+
+/-- Removing the common fast rotation leaves exactly the bounded
+polynomial normal-form field in any co-rotating frame. -/
+theorem c1_hopf_slow_model_corotating {ρ : ℝ} (hρ : 0 < ρ)
+    (θ c ω a b d : ℝ) (z : C1Phase) :
+    c1HopfRotatedField θ (c1HopfSlowPullback ρ
+      (c1CanonicalHamiltonianField (fun x => eval x (c1HopfModelPoly c ω a b d)))) z -
+      (ω/ρ) • c1HopfRotationGenerator z = c1HopfSlowModel ρ a b d z := by
+  unfold c1HopfRotatedField
+  rw [c1_hopf_slow_model_split hρ,map_add,map_smul,
+    c1_hopf_rotation_generator_equivariant,c1_hopf_slow_model_equivariant,
+    c1_hopf_rotation_inverse,c1_hopf_rotation_inverse]
+  abel
+
+
 end KiteDynamics

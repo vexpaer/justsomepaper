@@ -1,106 +1,74 @@
 module
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace ZombiePendant
+namespace MetallicBeatty
 
 
-/-- A finite simple undirected graph on vertex set `Fin n`. -/
-structure FinGraph (n : Nat) where
-  adj : Fin n → Fin n → Bool
-  symm : ∀ u v, adj u v = adj v u
-  irrefl : ∀ u, adj u u = false
+/-- The `c`-th metallic mean `x_c = (c + √(c² + 4)) / 2`. -/
+noncomputable def metallicMean (c : ℕ) : ℝ :=
+  ((c : ℝ) + Real.sqrt ((c : ℝ) ^ 2 + 4)) / 2
 
-namespace FinGraph
+/-- The Galois conjugate `x̄_c = (c - √(c² + 4)) / 2 = -x_c⁻¹`. -/
+noncomputable def metallicConj (c : ℕ) : ℝ :=
+  ((c : ℝ) - Real.sqrt ((c : ℝ) ^ 2 + 4)) / 2
 
-variable {n : Nat}
-def HasWalk (G : FinGraph n) : Nat → Fin n → Fin n → Prop
-  | 0, u, v => u = v
-  | d + 1, u, v => ∃ w : Fin n, G.adj u w = true ∧ G.HasWalk d w v
+/-- The `c`-Fibonacci sequence: `P_0 = 0, P_1 = 1, P_{n+2} = c P_{n+1} + P_n`. -/
+def cFib (c : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => c * cFib c (n + 1) + cFib c n
 
-def hasWalkBool (G : FinGraph n) : Nat → Fin n → Fin n → Bool
-  | 0, u, v => u == v
-  | d + 1, u, v =>
-    (List.finRange n).any (fun w => G.adj u w && G.hasWalkBool d w v)
+/-- The `c`-Lucas sequence: `Q_0 = 2, Q_1 = c, Q_{n+2} = c Q_{n+1} + Q_n`. -/
+def cLucas (c : ℕ) : ℕ → ℕ
+  | 0 => 2
+  | 1 => c
+  | n + 2 => c * cLucas c (n + 1) + cLucas c n
 
-def Connected (G : FinGraph n) : Prop :=
-  ∀ u v : Fin n, ∃ d : Nat, d < n ∧ G.HasWalk d u v
+/-- The golden ratio `φ = (1 + √5) / 2`. -/
+noncomputable def goldenRatio : ℝ := metallicMean 1
 
-def distAux (G : FinGraph n) (u v : Fin n) : Nat → Nat → Nat
-  | _, 0 => n
-  | k, fuel + 1 =>
-    if G.hasWalkBool k u v then k else G.distAux u v (k + 1) fuel
+/-- The classical Lucas sequence `L_0 = 2, L_1 = 1, L_{n+2} = L_{n+1} + L_n`. -/
+def lucas : ℕ → ℕ := cLucas 1
 
-def dist (G : FinGraph n) (u v : Fin n) : Nat :=
-  G.distAux u v 0 n
+/-- `N` lies in the `m`-th row `R_m^(c) = {⌊k x_c^m⌋ : k ≥ 1}`. -/
+def inBeattyRow (c N m : ℕ) : Prop :=
+  ∃ k : ℕ, 1 ≤ k ∧ Nat.floor ((k : ℝ) * (metallicMean c) ^ m) = N
 
-def IsGeodesicStep (G : FinGraph n) (u u' s : Fin n) : Prop :=
-  if u = s then u' = s else G.adj u u' = true ∧ G.dist u' s + 1 = G.dist u s
+/-- The finite set of row indices `m ≥ 1` containing `N` (bounded above by `2N + 2`). -/
+noncomputable def rowFinset (c N : ℕ) : Finset ℕ := by
+  classical
+  exact (Finset.Icc 1 (2 * N + 2)).filter (fun m => inBeattyRow c N m)
 
-def IsSurvivorStep (G : FinGraph n) (s s' : Fin n) : Prop :=
-  s' = s ∨ G.adj s s' = true
+/-- The multiplicity `a_c(N) = #{m ≥ 1 : N ∈ R_m^(c)}`. -/
+noncomputable def occCount (c N : ℕ) : ℕ :=
+  (rowFinset c N).card
 
-inductive ZombiesWinFrom (G : FinGraph n) (k : Nat) : (Fin k → Fin n) → Fin n → Prop where
-  | captured {pos : Fin k → Fin n} {s : Fin n} :
-      (∃ i : Fin k, pos i = s) → ZombiesWinFrom G k pos s
-  | captureStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∃ i : Fin k, pos' i = s) →
-      ZombiesWinFrom G k pos s
-  | continueStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∀ s' : Fin n, G.IsSurvivorStep s s' → ZombiesWinFrom G k pos' s') →
-      ZombiesWinFrom G k pos s
 
-def ZombiesWin (G : FinGraph n) (k : Nat) : Prop :=
-  ∃ pos₀ : Fin k → Fin n, ∀ s : Fin n, G.ZombiesWinFrom k pos₀ s
+theorem conjugate_gap_lemma (c : ℕ) (hc : 1 ≤ c) (a b : ℤ) (hb : b ≠ 0)
+    (hsmall : |(a : ℝ) + (b : ℝ) * metallicMean c| < 1) :
+    metallicMean c ≤ |(a : ℝ) + (b : ℝ) * metallicConj c| ∧
+    (¬((a = -(c : ℤ) ∧ b = 1) ∨ (a = (c : ℤ) ∧ b = -1)) →
+      metallicMean c + 1 ≤ |(a : ℝ) + (b : ℝ) * metallicConj c|) := by
+  sorry
 
-def addPendant (G : FinGraph n) (v : Fin n) : FinGraph (n + 1) where
-  adj x y :=
-    if hx : x.val < n then
-      if hy : y.val < n then G.adj ⟨x.val, hx⟩ ⟨y.val, hy⟩
-      else x.val == v.val
-    else
-      if hy : y.val < n then y.val == v.val
-      else false
-  symm x y := by
-    by_cases hx : x.val < n <;> by_cases hy : y.val < n
-    · simp only [hx, hy, ↓reduceDIte]; exact G.symm _ _
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-  irrefl x := by
-    by_cases hx : x.val < n
-    · simp only [hx, ↓reduceDIte]; exact G.irrefl _
-    · simp only [hx, ↓reduceDIte]
-end FinGraph
+theorem metallic_lower_bound (c v N : ℕ) (hc : 1 ≤ c) (hv : 2 ≤ v)
+    (hocc : v ≤ occCount c N) :
+    cLucas c (4 * v - 5) ≤ N := by
+  sorry
 
-end ZombiePendant
+theorem metallic_least_occurrence (c v : ℕ) (hc : 1 ≤ c) (hv : 2 ≤ v) :
+    occCount c (cLucas c (4 * v - 5)) = v ∧
+    (∀ N : ℕ, occCount c N = v → cLucas c (4 * v - 5) ≤ N) ∧
+    (∀ N : ℕ, v ≤ occCount c N → cLucas c (4 * v - 5) ≤ N) := by
+  sorry
 
-namespace ZombiePendant
+theorem occCount_log_upper_bound (c N : ℕ) (hc : 1 ≤ c) (hN : 1 ≤ N) :
+    4 * (occCount c N : ℝ) - 5 < Real.log ((N : ℝ) + 1) / Real.log (metallicMean c) := by
+  sorry
 
-namespace FinGraph
-
-variable {n : Nat}
-
-theorem zombiesWin_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) (k : Nat)
-    (hW : G.ZombiesWin k) : (G.addPendant v).ZombiesWin k := by sorry
-
-theorem zombiesWin_one_iff_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) :
-    (G.addPendant v).ZombiesWin 1 ↔ G.ZombiesWin 1 := by sorry
-
-end FinGraph
-
-namespace Counterexample
-
-open FinGraph
-
-theorem bartier_et_al_question_4_1_disproved :
-    ∃ (n : Nat) (G : FinGraph n) (v : Fin n),
-      G.Connected ∧
-      (¬ G.ZombiesWin 2 ∧ G.ZombiesWin 3) ∧
-      (¬ (G.addPendant v).ZombiesWin 1 ∧ (G.addPendant v).ZombiesWin 2) := by sorry
-
-end Counterexample
-
-end ZombiePendant
+end MetallicBeatty

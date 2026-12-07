@@ -2,13 +2,25 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "MetallicBeatty.conjugate_gap_lemma",
+    "MetallicBeatty.metallic_lower_bound",
+    "MetallicBeatty.metallic_least_occurrence",
+    "MetallicBeatty.occCount_log_upper_bound"
   ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "MetallicBeatty.metallicMean",
+    "MetallicBeatty.metallicConj",
+    "MetallicBeatty.cFib",
+    "MetallicBeatty.cLucas",
+    "MetallicBeatty.goldenRatio",
+    "MetallicBeatty.lucas",
+    "MetallicBeatty.inBeattyRow",
+    "MetallicBeatty.rowFinset",
+    "MetallicBeatty.occCount"
   ]
 }

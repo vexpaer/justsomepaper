@@ -86,7 +86,7 @@ theorem determinantTriLinear_continuous (n : ℕ) :
     Continuous (fun p : QHilbert n × QHilbert n × QHilbert n =>
       ‖determinantTriLinear n p.1 p.2.1 p.2.2‖) := by
   have hc (i : QWord n) : Continuous (fun x : QHilbert n => WithLp.ofLp x i) :=
-    PiLp.continuous_apply 2 i
+    PiLp.continuous_apply 2 (fun _ : QWord n => ℂ) i
   have hc1 (i : QWord n) : Continuous (fun p : QHilbert n × QHilbert n × QHilbert n =>
       WithLp.ofLp p.1 i) := (hc i).comp continuous_fst
   have hc2 (i : QWord n) : Continuous (fun p : QHilbert n × QHilbert n × QHilbert n =>

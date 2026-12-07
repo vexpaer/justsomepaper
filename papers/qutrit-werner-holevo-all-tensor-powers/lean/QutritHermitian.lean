@@ -39,7 +39,7 @@ theorem hermBasis_reconstruct (A : H3) (hA : Matrix.trace A=0) :
   fin_cases a <;> fin_cases b <;>
     simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,Matrix.trace,Matrix.diag,
       Matrix.mul_apply,Fin.sum_univ_succ,Fin.sum_univ_zero,hermBasis,br,bi,g,h22] <;>
-    norm_num <;> ring_nf <;> simp [Complex.I_mul_I]
+    norm_num <;> try rw [h22] <;> ring_nf <;> try simp [Complex.I_mul_I] <;> try ring
 
 /-- Trace of the product of two Hermitian matrices is real. -/
 theorem herm_trace_real (A B : H3) (hA : Aᴴ=A) (hB : Bᴴ=B) :
@@ -52,7 +52,7 @@ noncomputable def orthoHerm (i : Fin 8) : H3 :=
 theorem orthoHerm_hermitian (i : Fin 8) : (orthoHerm i)ᴴ=orthoHerm i := by
   unfold orthoHerm
   rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,
-    starRingEnd_apply,Complex.star_def,Complex.conj_ofReal,hermBasis_hermitian]
+    Complex.star_def,Complex.conj_ofReal,hermBasis_hermitian]
 
 theorem orthoHerm_traceless (i : Fin 8) : Matrix.trace (orthoHerm i)=0 := by
   unfold orthoHerm
@@ -72,7 +72,9 @@ theorem orthoHerm_trace_pair (i j : Fin 8) :
     have he : (r⁻¹:ℝ)*(r⁻¹:ℝ)*(g i.val:ℝ)=1 := by
       rw [← hr]
       field_simp
-    exact_mod_cast he
+    have he' : (r⁻¹:ℝ)*(r⁻¹*(g i.val:ℝ))=1 := by linarith only [he]
+    change (↑(r⁻¹):ℂ)*(↑(r⁻¹)*(g i.val:ℂ))=1
+    exact_mod_cast he'
   · simp [h]
 
 /-- The orthonormal basis also reconstructs arbitrary complex traceless
@@ -94,7 +96,7 @@ theorem orthoHerm_reconstruct (A : H3) (hA : Matrix.trace A=0) :
       have hr0 : r≠0 := ne_of_gt (Real.sqrt_pos.2 (hermWeight_pos i))
       have he : (g i.val:ℂ)=(r:ℂ)^2 := by exact_mod_cast hr.symm
       rw [he]
-      change _= (r⁻¹:ℝ) * _ * (r⁻¹:ℝ)
+      change Matrix.trace (hermBasis i*A)/(r:ℂ)^2 = (↑(r⁻¹):ℂ)*Matrix.trace (hermBasis i*A)*(↑(r⁻¹):ℂ)
       have hrc : (r:ℂ)≠0 := by exact_mod_cast hr0
       push_cast
       field_simp <;> ring

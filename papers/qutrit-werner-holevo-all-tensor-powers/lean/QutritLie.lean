@@ -10,9 +10,10 @@ set_option maxHeartbeats 0
 set_option backward.isDefEq.respectTransparency false
 
 abbrev LieMatrix := Matrix (Fin 3) (Fin 3) ℂ
-local noncomputable instance lieNormRing : NormedRing LieMatrix :=
+noncomputable section
+local instance lieNormRing : NormedRing LieMatrix :=
   Matrix.linftyOpNormedRing
-local noncomputable instance lieNormAlgebra : NormedAlgebra ℝ LieMatrix :=
+local instance lieNormAlgebra : NormedAlgebra ℝ LieMatrix :=
   Matrix.linftyOpNormedAlgebra
 
 abbrev LieCubic := LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] ℂ
@@ -60,8 +61,7 @@ theorem lie_exp_unitary (X : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
   apply Matrix.mem_unitaryGroup_iff.mpr
   change exp (t • X)*(exp (t • X))ᴴ=1
   have hstar : (t • X)ᴴ=-(t • X) := by
-    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,starRingEnd_apply,
-      Complex.star_def,Complex.conj_ofReal,hX,smul_neg]
+    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,Complex.star_def,Complex.conj_ofReal,hX,smul_neg]
     rfl
   rw [← Matrix.exp_conjTranspose,hstar,← Matrix.exp_add_of_commute]
   · simp
@@ -89,8 +89,7 @@ theorem lieCurve_conjugation (X A : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
   unfold lieCurve
   rw [← Matrix.exp_conjTranspose]
   have hstar : (t • X)ᴴ=t • (-X) := by
-    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,starRingEnd_apply,
-      Complex.star_def,Complex.conj_ofReal,hX]
+    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,Complex.star_def,Complex.conj_ofReal,hX]
     rfl
   rw [hstar]
 
@@ -162,4 +161,5 @@ theorem unitConj_infinitesimal (T : LieCubic) (hT : UnitConjInvariant T)
   simp only [map_add,map_smul,LinearMap.add_apply,LinearMap.smul_apply,smul_eq_mul]
   linear_combination hp+(-Complex.I)*hq
 
+end
 end QutritWernerHolevo

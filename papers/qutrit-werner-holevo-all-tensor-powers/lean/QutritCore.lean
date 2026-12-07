@@ -975,4 +975,65 @@ theorem tensor_gram_expectation (n : ℕ) (v : QWord n × QWord n → ℂ) :
       rw [← tensorMap_gram, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec]
     _ = _ := by rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose]
 
+
+/-- Contraction over the first two indices of one Levi-Civita tensor. -/
+theorem wedge_isometry_coeff (c d : Fin 3) :
+    sumN 3 (fun a => sumN 3 (fun b => eps a b c.val * eps a b d.val)) =
+      if c=d then 2 else 0 := by
+  fin_cases c <;> fin_cases d <;> decide
+
+/-- The analogous column orthogonality holds for every tensor power. -/
+theorem tensor_isometry_coeff (n : ℕ) (c d : QWord n) :
+    (∑ a : QWord n, ∑ b : QWord n, eTensor a b c * eTensor a b d) =
+      if c=d then (2:ℤ)^n else 0 := by
+  calc
+    _ = ∑ a : QWord n, ∑ b : QWord n, ∏ i : Fin n,
+        eps (a i).val (b i).val (c i).val *
+        eps (a i).val (b i).val (d i).val := by
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      simp only [eTensor,Finset.prod_mul_distrib]
+    _ = ∑ a : QWord n, ∏ i : Fin n, ∑ b : Fin 3,
+        eps (a i).val b.val (c i).val *
+        eps (a i).val b.val (d i).val := by
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Fintype.prod_sum]
+    _ = ∏ i : Fin n, ∑ a : Fin 3, ∑ b : Fin 3,
+        eps a.val b.val (c i).val * eps a.val b.val (d i).val := by
+      rw [Fintype.prod_sum]
+    _ = ∏ i : Fin n, if c i = d i then 2 else 0 := by
+      apply Finset.prod_congr rfl
+      intro i _
+      have h := wedge_isometry_coeff (c i) (d i)
+      simp_rw [sumN_eq_sum_fin] at h
+      exact h
+    _ = _ := by
+      by_cases h : c=d
+      · subst d
+        simp
+      · have h' : ∃ i : Fin n, c i ≠ d i := by
+          by_contra! hn
+          exact h (funext hn)
+        obtain ⟨i,hi⟩ := h'
+        rw [if_neg h]
+        exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+
+theorem tensorMap_adjoint_gram (n : ℕ) :
+    (tensorMap n)ᴴ * tensorMap n =
+      (2:ℂ)^n • (1 : Matrix (QWord n) (QWord n) ℂ) := by
+  ext i j
+  change (∑ p : QWord n × QWord n,
+    star (eTensor p.1 p.2 i:ℂ)*(eTensor p.1 p.2 j:ℂ)) = _
+  rw [Fintype.sum_prod_type]
+  simp only [star_intCast]
+  have h := congrArg (fun x : ℤ => (x:ℂ)) (tensor_isometry_coeff n i j)
+  push_cast at h
+  by_cases hh : i=j
+  · subst j
+    simpa [Matrix.smul_apply,Matrix.one_apply] using h
+  · simpa [hh,Matrix.smul_apply,Matrix.one_apply] using h
+
 end QutritWernerHolevo

@@ -33,3 +33,6 @@ import QutritCore
 #print axioms QutritWernerHolevo.tensor_choi_kernel
 #print axioms QutritWernerHolevo.tensorMap_gram
 #print axioms QutritWernerHolevo.tensor_gram_expectation
+#print axioms QutritWernerHolevo.wedge_isometry_coeff
+#print axioms QutritWernerHolevo.tensor_isometry_coeff
+#print axioms QutritWernerHolevo.tensorMap_adjoint_gram

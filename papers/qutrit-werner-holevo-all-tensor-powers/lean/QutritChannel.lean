@@ -54,7 +54,7 @@ theorem whChannel_one (X : Matrix (QWord 1) (QWord 1) ℂ) :
         intro b _
         by_cases h : c=b
         · simp only [h,true_and,if_true,ite_mul,one_mul,zero_mul]
-          rw [Finset.sum_ite_eq]
+          rw [Finset.sum_ite_eq']
           simp
         · simp [h]
       _ = _ := by rw [Finset.sum_ite_eq]; simp
@@ -98,12 +98,14 @@ theorem whOutputExpectation_eq (n : ℕ) (x y : QWord n → ℂ) :
     ring
   unfold whOutputExpectation
   rw [h,whUnnormalized_expectation]
-  have hscale : ((2:ℂ)^n)⁻¹ = (((2:ℝ)^n)⁻¹:ℂ) := by push_cast; norm_num
   let q : ℝ := ((2:ℝ)^n)⁻¹
   let v := star (qProduct n y (star x)) ⬝ᵥ
     (tensorGramKernel n *ᵥ qProduct n y (star x))
   change (((2:ℂ)^n)⁻¹*v).re=v.re/(2:ℝ)^n
-  have hq : ((2:ℂ)^n)⁻¹ = (q:ℂ) := hscale
+  have hq : ((2:ℂ)^n)⁻¹ = Complex.ofReal q := by
+    dsimp [q]
+    push_cast
+    norm_num
   rw [hq]
   change ((q:ℂ)*v).re=v.re/(2:ℝ)^n
   rw [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]

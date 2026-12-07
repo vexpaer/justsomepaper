@@ -205,7 +205,7 @@ theorem determinantTri_general_bound (n : ℕ) (x y z : QWord n → ℂ) :
     ha2,hb2,hc2]
   calc
     _ ≤ (vecSq x*vecSq y*vecSq z)*tSq n :=
-      mul_le_mul_of_nonneg_left he (by positivity)
+      mul_le_mul_of_nonneg_left he (mul_nonneg (mul_nonneg (vecSq_nonneg x) (vecSq_nonneg y)) (vecSq_nonneg z))
     _ = _ := by ring
 
 theorem three_nonneg_product_bound (a b c : ℝ) (ha : 0≤a) (hb : 0≤b) (hc : 0≤c)
@@ -251,18 +251,19 @@ theorem odd_even_lower (m : ℕ) : (4/3)*tSq (2*m+1) ≤ tSq (2*m+2) := by
     norm_num
   let v : Fin 3 → QWord n → ℂ := ![fun i => (r:ℂ)*x i,
     fun i => (r:ℂ)*y i,fun i => (r:ℂ)*z i]
+  have hv0 : v 0=fun i => (r:ℂ)*x i := rfl
+  have hv1 : v 1=fun i => (r:ℂ)*y i := rfl
+  have hv2 : v 2=fun i => (r:ℂ)*z i := rfl
   let u := joinLast n v
   have hu : vecSq u=1 := by
     rw [vecSq_lastCol n,Fin.sum_univ_three]
-    simp only [u,lastCol_joinLast,v,Matrix.cons_val_zero,Matrix.cons_val_one,
-      Matrix.cons_val_two,vecSq_scale_real,hx,hy,hz,mul_one,hr]
+    simp only [u,lastCol_joinLast,hv0,hv1,hv2,vecSq_scale_real,hx,hy,hz,mul_one,hr]
     norm_num
   have h := (tSq_greatest (n+1)).2 ⟨u,u,u,hu,hu,hu,rfl⟩
   change ‖determinantTri (2*m+2) u u u‖^2≤_ at h
   rw [determinantTri_even_diagonal] at h
   change ‖6*determinantTri n (lastCol n u 0) (lastCol n u 1) (lastCol n u 2)‖^2≤_ at h
-  simp only [u,lastCol_joinLast,v,Matrix.cons_val_zero,Matrix.cons_val_one,
-    Matrix.cons_val_two,determinantTri_scale,norm_mul,mul_pow] at h
+  simp only [u,lastCol_joinLast,hv0,hv1,hv2,determinantTri_scale,norm_mul,mul_pow] at h
   have hrnorm : ‖(r:ℂ)‖^2=1/3 := by
     rw [Complex.norm_real,Real.norm_eq_abs,sq_abs,hr]
   rw [hrnorm,← ht] at h

@@ -653,3 +653,15 @@ import C1Global
 #print axioms KiteDynamics.c1_canonical_field_add
 #print axioms KiteDynamics.c1_hopf_cartesian_full_weighted_split
 #print axioms KiteDynamics.c1_hopf_cartesian_slow_field_smooth
+
+#print axioms KiteDynamics.c1_rotation_linear_apply
+#print axioms KiteDynamics.c1_rotation_linear_square
+#print axioms KiteDynamics.c1_rotation_linear_norm_le
+#print axioms KiteDynamics.c1_rotation_map_apply
+#print axioms KiteDynamics.c1_rotation_map_zero
+#print axioms KiteDynamics.c1_rotation_map_inverse
+#print axioms KiteDynamics.c1_rotation_map_norm_le
+#print axioms KiteDynamics.c1_rotating_frame_path_derivative
+#print axioms KiteDynamics.c1_rotation_map_invariants
+#print axioms KiteDynamics.c1_hopf_slow_field_rotation_equivariant
+#print axioms KiteDynamics.c1_frequency_independent_flow_comparison

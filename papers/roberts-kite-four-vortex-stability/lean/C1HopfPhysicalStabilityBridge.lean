@@ -6,6 +6,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace KiteDynamics
 
@@ -1452,5 +1453,190 @@ theorem c1_hopf_cartesian_slow_field_smooth (a b d : ℝ) :
       c1HopfCartesianSlowField a b d p.1 p.2) := by
   unfold c1HopfCartesianSlowField
   fun_prop
+
+
+/-- Continuous linear generator of simultaneous Cartesian rotations. -/
+noncomputable def c1RotationLinear : C1Phase →L[ℝ] C1Phase :=
+  ContinuousLinearMap.pi ![-ContinuousLinearMap.proj (1 : Fin 4),
+    ContinuousLinearMap.proj (0 : Fin 4),
+    -ContinuousLinearMap.proj (3 : Fin 4),ContinuousLinearMap.proj (2 : Fin 4)]
+
+theorem c1_rotation_linear_apply (z : C1Phase) :
+    c1RotationLinear z = c1HopfCartesianRotation z := by
+  funext i
+  fin_cases i <;> simp [c1RotationLinear,c1HopfCartesianRotation]
+
+theorem c1_rotation_linear_square (z : C1Phase) :
+    c1RotationLinear (c1RotationLinear z) = -z := by
+  rw [c1_rotation_linear_apply,c1_rotation_linear_apply]
+  funext i
+  fin_cases i <;> simp [c1HopfCartesianRotation]
+
+theorem c1_rotation_linear_norm_le (z : C1Phase) :
+    ‖c1RotationLinear z‖ ≤ ‖z‖ := by
+  rw [c1_rotation_linear_apply]
+  apply (pi_norm_le_iff_of_nonneg (norm_nonneg z)).2
+  have hz (i : Fin 4) : ‖z i‖ ≤ ‖z‖ :=
+    (pi_norm_le_iff_of_nonneg (norm_nonneg z)).mp le_rfl i
+  intro i
+  fin_cases i
+  · simpa [c1HopfCartesianRotation] using hz 1
+  · simpa [c1HopfCartesianRotation] using hz 0
+  · simpa [c1HopfCartesianRotation] using hz 3
+  · simpa [c1HopfCartesianRotation] using hz 2
+  
+/-- Rotation is a uniformly bounded linear operator in the ambient
+sup norm. Its inverse uses the opposite angle. -/
+noncomputable def c1RotationMap (θ : ℝ) : C1Phase →L[ℝ] C1Phase :=
+  Real.cos θ • ContinuousLinearMap.id ℝ C1Phase + Real.sin θ • c1RotationLinear
+
+theorem c1_rotation_map_apply (θ : ℝ) (z : C1Phase) :
+    c1RotationMap θ z = Real.cos θ • z + Real.sin θ • c1RotationLinear z := by
+  simp [c1RotationMap]
+
+theorem c1_rotation_map_zero (z : C1Phase) : c1RotationMap 0 z = z := by
+  simp [c1RotationMap]
+
+theorem c1_rotation_map_inverse (θ : ℝ) (z : C1Phase) :
+    c1RotationMap (-θ) (c1RotationMap θ z) = z := by
+  rw [c1_rotation_map_apply,c1_rotation_map_apply]
+  simp only [Real.cos_neg,Real.sin_neg,map_add,map_smul,c1_rotation_linear_square]
+  have hc : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := by
+    rw [add_comm]
+    exact Real.sin_sq_add_cos_sq θ
+  funext i
+  simp only [Pi.add_apply,Pi.smul_apply,Pi.neg_apply,smul_eq_mul]
+  linear_combination (z i) * hc
+
+theorem c1_rotation_map_norm_le (θ : ℝ) (z : C1Phase) :
+    ‖c1RotationMap θ z‖ ≤ 2*‖z‖ := by
+  rw [c1_rotation_map_apply]
+  calc
+    _ ≤ ‖Real.cos θ • z‖ + ‖Real.sin θ • c1RotationLinear z‖ := norm_add_le _ _
+    _ = |Real.cos θ|*‖z‖ + |Real.sin θ|*‖c1RotationLinear z‖ := by
+      rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs]
+    _ ≤ 1*‖z‖ + 1*‖z‖ :=
+      add_le_add (mul_le_mul_of_nonneg_right (Real.abs_cos_le_one θ) (norm_nonneg _))
+        (mul_le_mul (Real.abs_sin_le_one θ) (c1_rotation_linear_norm_le z)
+          (norm_nonneg _) (by norm_num))
+    _ = _ := by ring
+
+/-- The time-dependent rotating chart exactly cancels an arbitrarily
+large constant angular term in the differential equation. -/
+theorem c1_rotating_frame_path_derivative {f : ℝ → C1Phase}
+    {u ν : ℝ} {w : C1Phase}
+    (hf : HasDerivAt f (ν • c1RotationLinear (f u) + w) u) :
+    HasDerivAt (fun v => c1RotationMap (-ν*v) (f v))
+      (c1RotationMap (-ν*u) w) u := by
+  have hl : HasDerivAt (fun v : ℝ => -ν*v) (-ν) u := by
+    simpa using (hasDerivAt_id u).const_mul (-ν)
+  have hc : HasDerivAt (fun v : ℝ => Real.cos (-ν*v))
+      (ν*Real.sin (-ν*u)) u := by
+    convert (Real.hasDerivAt_cos (-ν*u)).comp u hl using 1 <;> ring
+  have hs : HasDerivAt (fun v : ℝ => Real.sin (-ν*v))
+      (-ν*Real.cos (-ν*u)) u := by
+    convert (Real.hasDerivAt_sin (-ν*u)).comp u hl using 1 <;> ring
+  have hj := c1RotationLinear.hasFDerivAt.comp_hasDerivAt u hf
+  have h := (hc.smul hf).add (hs.smul hj)
+  have heq :
+      (Real.cos (-ν*u) • (ν • c1RotationLinear (f u) + w) +
+        (ν*Real.sin (-ν*u)) • f u) +
+      (Real.sin (-ν*u) • c1RotationLinear (ν • c1RotationLinear (f u) + w) +
+        (-ν*Real.cos (-ν*u)) • c1RotationLinear (f u)) =
+      c1RotationMap (-ν*u) w := by
+    rw [c1_rotation_map_apply,map_add,map_smul,c1_rotation_linear_square]
+    funext i
+    simp only [Pi.add_apply,Pi.smul_apply,Pi.neg_apply,smul_eq_mul]
+    ring
+  rw [heq] at h
+  simpa only [c1_rotation_map_apply,Pi.add_apply,Pi.smul_apply,Function.comp_def] using h
+
+/-- Rotation leaves the two scalar Cartesian invariants entering the
+regular slow field unchanged. -/
+theorem c1_rotation_map_invariants (θ : ℝ) (z : C1Phase) :
+    let q := c1RotationMap θ z
+    q 0*q 0 + q 1*q 1 = z 0*z 0 + z 1*z 1 ∧
+    q 0*q 3 - q 1*q 2 = z 0*z 3 - z 1*z 2 := by
+  dsimp only
+  have hc : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := by
+    rw [add_comm]
+    exact Real.sin_sq_add_cos_sq θ
+  constructor
+  · simp [c1_rotation_map_apply,c1_rotation_linear_apply,c1HopfCartesianRotation,
+      Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+    linear_combination (z 0*z 0+z 1*z 1)*hc
+  · simp [c1_rotation_map_apply,c1_rotation_linear_apply,c1HopfCartesianRotation,
+      Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+    linear_combination (z 0*z 3-z 1*z 2)*hc
+
+theorem c1_hopf_slow_field_rotation_equivariant (a b d t θ : ℝ) (z : C1Phase) :
+    c1RotationMap θ (c1HopfCartesianSlowField a b d t z) =
+      c1HopfCartesianSlowField a b d t (c1RotationMap θ z) := by
+  obtain ⟨hr,hj⟩ := c1_rotation_map_invariants θ z
+  unfold c1HopfCartesianSlowField
+  dsimp only
+  rw [hr,hj]
+  funext i
+  fin_cases i <;>
+    simp [c1_rotation_map_apply,c1_rotation_linear_apply,c1HopfCartesianRotation,
+      Pi.add_apply,Pi.smul_apply,smul_eq_mul] <;> ring
+
+/-- Grönwall comparison independent of the angular frequency. The fast
+linear part is removed exactly; only a uniform Lipschitz bound for the
+slow field on the doubled ball enters the estimate. Both paths must
+exist on the stated interval and stay in the original ball. -/
+theorem c1_frequency_independent_flow_comparison
+    {M E T ν : ℝ} (hM : 0 ≤ M) (hE : 0 ≤ E) (K : ℝ≥0)
+    (F : C1Phase → C1Phase) (W : ℝ → C1Phase)
+    (f g : ℝ → C1Phase)
+    (hLip : LipschitzOnWith K F {z | ‖z‖ ≤ 2*M})
+    (hrot : ∀ θ z, c1RotationMap θ (F z) = F (c1RotationMap θ z))
+    (hstay : ∀ u ∈ Set.Icc 0 T, ‖f u‖ ≤ M ∧ ‖g u‖ ≤ M)
+    (hW : ∀ u ∈ Set.Icc 0 T, ‖W u‖ ≤ E)
+    (hf : ∀ u ∈ Set.Icc 0 T, HasDerivAt f
+      (ν • c1RotationLinear (f u) + (F (f u)+W u)) u)
+    (hg : ∀ u ∈ Set.Icc 0 T, HasDerivAt g
+      (ν • c1RotationLinear (g u) + F (g u)) u)
+    (h0 : f 0 = g 0) :
+    ∀ u ∈ Set.Icc 0 T, ‖f u-g u‖ ≤ 2*gronwallBound 0 K (2*E) u := by
+  let p : ℝ → C1Phase := fun u => c1RotationMap (-ν*u) (f u)
+  let q : ℝ → C1Phase := fun u => c1RotationMap (-ν*u) (g u)
+  have hp (u : ℝ) (hu : u ∈ Set.Icc 0 T) :
+      HasDerivAt p (F (p u)+c1RotationMap (-ν*u) (W u)) u := by
+    simpa only [p,map_add,hrot] using c1_rotating_frame_path_derivative (hf u hu)
+  have hq (u : ℝ) (hu : u ∈ Set.Icc 0 T) : HasDerivAt q (F (q u)) u := by
+    simpa only [q,hrot] using c1_rotating_frame_path_derivative (hg u hu)
+  have hpM (u : ℝ) (hu : u ∈ Set.Icc 0 T) : ‖p u‖ ≤ 2*M :=
+    (c1_rotation_map_norm_le _ _).trans (mul_le_mul_of_nonneg_left (hstay u hu).1 (by norm_num))
+  have hqM (u : ℝ) (hu : u ∈ Set.Icc 0 T) : ‖q u‖ ≤ 2*M :=
+    (c1_rotation_map_norm_le _ _).trans (mul_le_mul_of_nonneg_left (hstay u hu).2 (by norm_num))
+  have hcomp := dist_le_of_approx_trajectories_ODE_of_mem
+    (v := fun _ => F) (s := fun _ => {z : C1Phase | ‖z‖ ≤ 2*M})
+    (K := K) (f := p) (g := q)
+    (f' := fun u => F (p u)+c1RotationMap (-ν*u) (W u))
+    (g' := fun u => F (q u)) (a := 0) (b := T) (δ := 0) (εf := 2*E) (εg := 0)
+    (fun _ _ => hLip)
+    (fun u hu => (hp u hu).continuousAt.continuousWithinAt)
+    (fun u hu => (hp u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt)
+    (by
+      intro u hu
+      rw [dist_eq_norm]
+      simpa using (c1_rotation_map_norm_le (-ν*u) (W u)).trans
+        (mul_le_mul_of_nonneg_left (hW u ⟨hu.1,hu.2.le⟩) (by norm_num)))
+    (fun u hu => hpM u ⟨hu.1,hu.2.le⟩)
+    (fun u hu => (hq u hu).continuousAt.continuousWithinAt)
+    (fun u hu => (hq u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt)
+    (by simp)
+    (fun u hu => hqM u ⟨hu.1,hu.2.le⟩)
+    (by simp [p,q,h0])
+  intro u hu
+  have heq : c1RotationMap (-(-ν*u)) (p u-q u) = f u-g u := by
+    simp only [p,q,map_sub,c1_rotation_map_inverse]
+  rw [←heq]
+  calc
+    _ ≤ 2*‖p u-q u‖ := c1_rotation_map_norm_le _ _
+    _ ≤ _ := by
+      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+      simpa only [dist_eq_norm,add_zero,sub_zero] using hcomp u hu
 
 end KiteDynamics

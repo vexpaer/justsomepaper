@@ -86,7 +86,7 @@ theorem determinantTriLinear_continuous (n : ℕ) :
     Continuous (fun p : QHilbert n × QHilbert n × QHilbert n =>
       ‖determinantTriLinear n p.1 p.2.1 p.2.2‖) := by
   have hc (i : QWord n) : Continuous (fun x : QHilbert n => WithLp.ofLp x i) :=
-    PiLp.continuous_apply i
+    PiLp.continuous_apply 2 i
   have hc1 (i : QWord n) : Continuous (fun p : QHilbert n × QHilbert n × QHilbert n =>
       WithLp.ofLp p.1 i) := (hc i).comp continuous_fst
   have hc2 (i : QWord n) : Continuous (fun p : QHilbert n × QHilbert n × QHilbert n =>
@@ -146,6 +146,7 @@ theorem odd_even_exact (m : ℕ) :
     tSq (2*m+2)=(4/3)*tSq (2*m+1) := by
   apply odd_even_exact_of_diagonal
   have h := even_norming_diagonal (m+1)
-  simpa only [Nat.mul_add,Nat.mul_one] using h
+  rw [show 2*(m+1)=2*m+2 by omega] at h
+  exact h
 
 end QutritWernerHolevo

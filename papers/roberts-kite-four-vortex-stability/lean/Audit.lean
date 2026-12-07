@@ -683,3 +683,8 @@ import C1Global
 #print axioms KiteDynamics.c1_hamiltonian_jacobian_infinitesimal_symplectic
 #print axioms KiteDynamics.c1_twoform_path_derivative
 #print axioms KiteDynamics.c1_actual_hamiltonian_variational_symplectic
+
+#print axioms KiteDynamics.c1_actual_hamiltonian_variational_energy
+#print axioms KiteDynamics.c1_actual_hamiltonian_local_poincare_symplectic
+#print axioms KiteDynamics.c1_transverse_quotient_comparison
+#print axioms KiteDynamics.c1_return_direction_comparison

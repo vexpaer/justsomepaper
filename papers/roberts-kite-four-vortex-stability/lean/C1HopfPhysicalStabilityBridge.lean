@@ -2107,4 +2107,165 @@ theorem c1_actual_hamiltonian_variational_symplectic {E : C1Phase → ℝ}
     (fun t ht => (hd t ⟨ht.1,ht.2.le⟩).hasDerivWithinAt) s hs
   simpa [h0] using hc
 
+
+/-- The energy differential paired with a solution of the exact
+variational equation is conserved along the Hamiltonian trajectory.
+In particular a fixed-energy tangent vector stays tangent. -/
+theorem c1_actual_hamiltonian_variational_energy {E : C1Phase → ℝ}
+    {q : ℝ → C1Phase} {T : ℝ}
+    (U : ℝ → C1Phase →L[ℝ] C1Phase)
+    (hE : ∀ s ∈ Set.Icc 0 T, DifferentiableAt ℝ (fderiv ℝ E) (q s) ∧
+      IsSymmSndFDerivAt ℝ E (q s))
+    (hq : ∀ s ∈ Set.Icc 0 T, HasDerivAt q (c1CanonicalHamiltonianField E (q s)) s)
+    (hU : ∀ s ∈ Set.Icc 0 T, HasDerivAt U
+      ((fderiv ℝ (c1CanonicalHamiltonianField E) (q s)).comp (U s)) s) :
+    ∀ s ∈ Set.Icc 0 T, ∀ u : C1Phase,
+      fderiv ℝ E (q s) (U s u) = fderiv ℝ E (q 0) (U 0 u) := by
+  intro s hs u
+  let X t := c1CanonicalHamiltonianField E (q t)
+  let A t := fderiv ℝ (c1CanonicalHamiltonianField E) (q t)
+  have hd (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      HasDerivAt (fun t => fderiv ℝ E (q t) (U t u)) 0 t := by
+    have hgrad : HasDerivAt (fun t => fderiv ℝ E (q t))
+        (fderiv ℝ (fderiv ℝ E) (q t) (X t)) t :=
+      (hE t ht).1.hasFDerivAt.comp_hasDerivAt t (hq t ht)
+    have hu : HasDerivAt (fun t => U t u) (A t (U t u)) t := by
+      simpa [A] using (hU t ht).clm_apply (hasDerivAt_const t u)
+    have heq : fderiv ℝ (fderiv ℝ E) (q t) (X t) (U t u) +
+        fderiv ℝ E (q t) (A t (U t u)) = 0 := by
+      rw [(hE t ht).2 (X t) (U t u),← c1_hamiltonian_jacobian_contract (hE t ht).1,
+        ← c1_canonical_field_contract E (q t) (A t (U t u))]
+      change c1CanonicalTwoForm (A t (U t u)) (X t) +
+        c1CanonicalTwoForm (X t) (A t (U t u)) = 0
+      rw [c1_canonical_twoform_skew (X t) (A t (U t u)),add_neg_cancel]
+    have h := hgrad.clm_apply hu
+    rw [heq] at h
+    exact h
+  exact constant_of_has_deriv_right_zero
+    (fun t ht => (hd t ht).continuousAt.continuousWithinAt)
+    (fun t ht => (hd t ⟨ht.1,ht.2.le⟩).hasDerivWithinAt) s hs
+
+/-- A joint differentiable flow chart whose fixed-time derivative
+solves the true Hamiltonian variational equation induces a local
+symplectic Poincaré map on the fixed-energy tangent space.
+
+The hypotheses concern existence of the genuine flow chart and its
+variational equation. The section derivative and its symplecticity
+are conclusions, not additional assumptions. -/
+theorem c1_actual_hamiltonian_local_poincare_symplectic
+    {E : C1Phase → ℝ} {Φ : C1Phase × ℝ → C1Phase} {σ : C1Phase → ℝ}
+    {p : C1Phase} {T d : ℝ} (hT : 0 ≤ T)
+    (hΦ : ContDiffAt ℝ (1 : ℕ∞ω) Φ (p,T))
+    (hσ : ContDiffAt ℝ (1 : ℕ∞ω) σ (Φ (p,T)))
+    (hz : σ (Φ (p,T)) = 0)
+    (hD : HasDerivAt (fun t : ℝ => σ (Φ (p,t))) d T) (hd : d ≠ 0)
+    (q : ℝ → C1Phase) (U : ℝ → C1Phase →L[ℝ] C1Phase)
+    (hq0 : q 0 = p) (hqT : q T = Φ (p,T))
+    (hU0 : U 0 = ContinuousLinearMap.id ℝ C1Phase)
+    (hUT : ∀ u : C1Phase, U T u = fderiv ℝ Φ (p,T) (u,0))
+    (hXt : fderiv ℝ Φ (p,T) (0,1) = c1CanonicalHamiltonianField E (q T))
+    (hE : ∀ s ∈ Set.Icc 0 T, DifferentiableAt ℝ (fderiv ℝ E) (q s) ∧
+      IsSymmSndFDerivAt ℝ E (q s))
+    (hq : ∀ s ∈ Set.Icc 0 T, HasDerivAt q (c1CanonicalHamiltonianField E (q s)) s)
+    (hU : ∀ s ∈ Set.Icc 0 T, HasDerivAt U
+      ((fderiv ℝ (c1CanonicalHamiltonianField E) (q s)).comp (U s)) s) :
+    ∃ g : C1Phase → ℝ, ∃ P : C1Phase → C1Phase,
+      g p = T ∧ P p = q T ∧
+      ContDiffAt ℝ (1 : ℕ∞ω) g p ∧ ContDiffAt ℝ (1 : ℕ∞ω) P p ∧
+      (∀ x, P x = Φ (x,g x)) ∧
+      (∀ᶠ x in 𝓝 p, σ (P x) = 0) ∧
+      ∀ u v : C1Phase, fderiv ℝ E p u = 0 → fderiv ℝ E p v = 0 →
+        c1CanonicalTwoForm (fderiv ℝ P p u) (fderiv ℝ P p v) =
+          c1CanonicalTwoForm u v := by
+  obtain ⟨g,P,hg,hP,hgs,hPs,hgraph,hsection,hunique,hder⟩ :=
+    c1_local_poincare_map hΦ hσ hz hD hd
+  refine ⟨g,P,hg,hP.trans hqT.symm,hgs,hPs,hgraph,hsection,?_⟩
+  let l : C1Phase →L[ℝ] ℝ :=
+    (-d⁻¹) • (fderiv ℝ (σ ∘ Φ) (p,T)).comp (ContinuousLinearMap.inl ℝ C1Phase ℝ)
+  have hTmem : T ∈ Set.Icc 0 T := ⟨hT,le_rfl⟩
+  have hsym := c1_actual_hamiltonian_variational_symplectic U hE hU hU0 T hTmem
+  have hener := c1_actual_hamiltonian_variational_energy U hE hq hU T hTmem
+  have hDP (u : C1Phase) : fderiv ℝ P p u =
+      U T u + l u • c1CanonicalHamiltonianField E (q T) := by
+    rw [hder u,←hUT u,hXt]
+    have hl : l u = -(fderiv ℝ (σ ∘ Φ) (p,T) (u,0)/d) := by
+      simp [l,div_eq_mul_inv,smul_eq_mul]
+      ring
+    rw [hl,neg_smul,sub_eq_add_neg]
+  intro u v hu hv
+  have hu' : fderiv ℝ E (q T) (U T u) = 0 := by
+    rw [hener u,hq0,hU0]
+    simpa using hu
+  have hv' : fderiv ℝ E (q T) (U T v) = 0 := by
+    rw [hener v,hq0,hU0]
+    simpa using hv
+  rw [hDP u,hDP v]
+  exact c1_poincare_time_correction_preserves_form (U T) l hsym hu' hv'
+
+/-- Quantitative division estimate with signed denominators bounded
+away from zero. This handles the transverse-velocity denominator
+in a genuine Poincaré derivative. -/
+theorem c1_transverse_quotient_comparison
+    {a b c d mu A E F : ℝ}
+    (hmu : 0 < mu) (hc : mu ≤ |c|) (hd : mu ≤ |d|)
+    (hb : |b| ≤ A) (hab : |a-b| ≤ E) (hcd : |c-d| ≤ F) :
+    |a/c-b/d| ≤ E/mu + A*F/mu^2 := by
+  have hc0 : c ≠ 0 := abs_pos.mp (hmu.trans_le hc)
+  have hd0 : d ≠ 0 := abs_pos.mp (hmu.trans_le hd)
+  have hden : mu^2 ≤ |c| * |d| :=
+    (show mu^2 = mu*mu by ring) ▸
+      mul_le_mul hc hd hmu.le (abs_nonneg c)
+  have heq : a/c-b/d = (a-b)/c + b*(d-c)/(c*d) := by
+    field_simp [hc0,hd0] <;> ring
+  rw [heq]
+  calc
+    _ ≤ |(a-b)/c| + |b*(d-c)/(c*d)| := abs_add_le _ _
+    _ = |a-b|/|c| + (|b| * |c-d|)/(|c| * |d|) := by
+      rw [abs_div,abs_div,abs_mul,abs_mul,abs_sub_comm d c]
+    _ ≤ E/mu + A*F/mu^2 := by
+      apply add_le_add
+      · exact (div_le_div_of_nonneg_left (abs_nonneg _) hmu hc).trans
+          (div_le_div_of_nonneg_right hab hmu.le)
+      · exact (div_le_div_of_nonneg_left (mul_nonneg (abs_nonneg _) (abs_nonneg _))
+          (sq_pos_of_pos hmu) hden).trans
+          (div_le_div_of_nonneg_right (mul_le_mul hb hcd (abs_nonneg _) (le_trans (abs_nonneg _) hb))
+            (sq_nonneg mu))
+
+/-- An explicit error budget for the derivative correction of a return
+map at two transverse crossing points. The input A,B are fixed-time
+tangent maps applied to a direction; X,Y are crossing velocities. -/
+theorem c1_return_direction_comparison
+    {A B X Y : C1Phase} {a b c d mu EA EX K N E F : ℝ}
+    (hmu : 0 < mu) (hc : mu ≤ |c|) (hd : mu ≤ |d|)
+    (hA : ‖A-B‖ ≤ EA) (hX : ‖X-Y‖ ≤ EX)
+    (hY : ‖Y‖ ≤ K) (ha : |a| ≤ N) (hb : |b| ≤ N)
+    (hab : |a-b| ≤ E) (hcd : |c-d| ≤ F) :
+    ‖(A-(a/c) • X)-(B-(b/d) • Y)‖ ≤
+      EA + (N/mu)*EX + (E/mu+N*F/mu^2)*K := by
+  have hN : 0 ≤ N := (abs_nonneg a).trans ha
+  have hK : 0 ≤ K := (norm_nonneg Y).trans hY
+  have hEX : 0 ≤ EX := (norm_nonneg _).trans hX
+  have hQ := c1_transverse_quotient_comparison hmu hc hd hb hab hcd
+  have hQn : 0 ≤ E/mu+N*F/mu^2 := (abs_nonneg _).trans hQ
+  have hac : |a/c| ≤ N/mu := by
+    rw [abs_div]
+    exact (div_le_div_of_nonneg_left (abs_nonneg _) hmu hc).trans
+      (div_le_div_of_nonneg_right ha hmu.le)
+  have heq : (A-(a/c) • X)-(B-(b/d) • Y) =
+      (A-B)-((a/c) • (X-Y)+(a/c-b/d) • Y) := by
+    simp only [smul_sub,sub_smul]
+    abel
+  rw [heq]
+  calc
+    _ ≤ ‖A-B‖+‖(a/c) • (X-Y)+(a/c-b/d) • Y‖ := norm_sub_le _ _
+    _ ≤ ‖A-B‖+(‖(a/c) • (X-Y)‖+‖(a/c-b/d) • Y‖) :=
+      add_le_add le_rfl (norm_add_le _ _)
+    _ = ‖A-B‖+(|a/c| * ‖X-Y‖+|a/c-b/d| * ‖Y‖) := by
+      rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs]
+    _ ≤ EA+((N/mu)*EX+(E/mu+N*F/mu^2)*K) :=
+      add_le_add hA (add_le_add
+        (mul_le_mul hac hX (norm_nonneg _) (div_nonneg hN hmu.le))
+        (mul_le_mul hQ hY (norm_nonneg _) hQn))
+    _ = _ := by ring
+
 end KiteDynamics

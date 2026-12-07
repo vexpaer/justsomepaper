@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -376,6 +376,27 @@ jobs:
           s = Path('lean-cubicsplit-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["cubicContract_row_scalar","cubicContract_col_scalar","cubicContract_recover_pair","cubicContract_kernel_separate","cubicContract_kernel_separate23","calibrationResidual_kernel"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual traceless Hermitian basis
+        if: matrix.module == 'hermitian'
+        run: lake build QutritHermitian
+      - name: Hermitian basis kernel audit
+        if: matrix.module == 'hermitian'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditHermitian.lean | tee lean-hermitian-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-hermitian-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["hermBasis_hermitian","hermBasis_traceless","hermBasis_trace_pair","hermWeight_pos","hermBasis_reconstruct","herm_trace_real","orthoHerm_hermitian","orthoHerm_traceless","orthoHerm_trace_pair","orthoHerm_reconstruct"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

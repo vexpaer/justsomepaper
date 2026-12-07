@@ -53,3 +53,6 @@ name = "QutritUnitary"
 
 [[lean_lib]]
 name = "QutritCubicSplit"
+
+[[lean_lib]]
+name = "QutritHermitian"

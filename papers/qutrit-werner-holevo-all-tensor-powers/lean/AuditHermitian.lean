@@ -1,0 +1,11 @@
+import QutritHermitian
+#print axioms QutritWernerHolevo.hermBasis_hermitian
+#print axioms QutritWernerHolevo.hermBasis_traceless
+#print axioms QutritWernerHolevo.hermBasis_trace_pair
+#print axioms QutritWernerHolevo.hermWeight_pos
+#print axioms QutritWernerHolevo.hermBasis_reconstruct
+#print axioms QutritWernerHolevo.herm_trace_real
+#print axioms QutritWernerHolevo.orthoHerm_hermitian
+#print axioms QutritWernerHolevo.orthoHerm_traceless
+#print axioms QutritWernerHolevo.orthoHerm_trace_pair
+#print axioms QutritWernerHolevo.orthoHerm_reconstruct

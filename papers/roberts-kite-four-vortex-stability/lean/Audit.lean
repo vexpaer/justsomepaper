@@ -702,3 +702,8 @@ import C1Global
 #print axioms KiteDynamics.c1_flow_time_hasFDerivAt_variational
 #print axioms KiteDynamics.c1_transverse_section_time_regular
 #print axioms KiteDynamics.c1_local_poincare_map_regular
+
+#print axioms KiteDynamics.c1_remainder_field_iterated_order_all
+#print axioms KiteDynamics.c1_weighted_remainder_iterated_bounds_all
+#print axioms KiteDynamics.c1_weighted_remainder_analytic_near
+#print axioms KiteDynamics.c1_rotated_remainder_iterated_bounds_all

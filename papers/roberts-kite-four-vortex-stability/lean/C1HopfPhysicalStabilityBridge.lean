@@ -2424,4 +2424,174 @@ theorem c1_weighted_remainder_iterated_bounds {R : C1Phase → ℝ}
       rw [mul_assoc (C : ℝ),←pow_add,Nat.sub_add_cancel hk]
       field_simp [ht.ne'] <;> ring
 
+/-- Analyticity controls the higher derivatives even above the vanishing
+order. In that regime no vanishing is required of the unscaled jet. -/
+theorem c1_remainder_field_iterated_order_all {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6) (k : ℕ) :
+    (iteratedFDeriv ℝ k (c1CanonicalHamiltonianField R)) =O[𝓝 0]
+      fun x => ‖x‖^(5-k) := by
+  by_cases hk : k ≤ 5
+  · exact c1_remainder_field_iterated_order hA hR k hk
+  · have he : c1CanonicalHamiltonianField R =
+        c1CanonicalDifferentialToField ∘ fderiv ℝ R := by
+      funext x
+      exact (c1_canonical_differential_to_field_apply R x).symm
+    have ha : AnalyticAt ℝ (c1CanonicalHamiltonianField R) 0 := by
+      rw [he]
+      exact (c1CanonicalDifferentialToField.analyticAt _).comp hA.fderiv
+    have hc : ContDiffAt ℝ (k : ℕ∞ω) (c1CanonicalHamiltonianField R) 0 :=
+      ha.contDiffAt
+    have hb : (iteratedFDeriv ℝ k (c1CanonicalHamiltonianField R)) =O[𝓝 0]
+        (fun _ => (1 : ℝ)) :=
+      (hc.continuousAt_iteratedFDeriv (k := k) le_rfl).isBigO
+    simpa only [show 5-k = 0 by omega,pow_zero] using hb
+
+/-- All fixed spatial derivative orders of the actual scaled remainder
+are O(scale²), including orders above five: each additional
+differentiation of the dilation gains a power of the scale. -/
+theorem c1_weighted_remainder_iterated_bounds_all {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    (k : ℕ) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C delta : ℝ, 0 < C ∧ 0 < delta ∧
+      ∀ t : ℝ, 0 < t → t < delta → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖iteratedFDeriv ℝ k (c1WeightedRemainderField R t) y‖ ≤ C*t^2 := by
+  let X := c1CanonicalHamiltonianField R
+  have hX : AnalyticAt ℝ X 0 := by
+    have he : X = c1CanonicalDifferentialToField ∘ fderiv ℝ R := by
+      funext x
+      exact (c1_canonical_differential_to_field_apply R x).symm
+    rw [he]
+    exact (c1CanonicalDifferentialToField.analyticAt _).comp hA.fderiv
+  obtain ⟨s,hs,hnear⟩ := Metric.eventually_nhds_iff.mp hX.eventually_analyticAt
+  obtain ⟨C,r,hC,hr,hr1,hbd⟩ := c1_uniform_linear_scaled_order
+    (c1_remainder_field_iterated_order_all hA hR k)
+    c1WeightedDilation c1_weighted_dilation_norm hM
+  let S := Metric.ball (0 : C1Phase) s
+  have hXs : ContDiffOn ℝ (k : ℕ∞ω) X S :=
+    fun x hx => (hnear hx).contDiffAt.contDiffWithinAt
+  have hm : 0 < M+1 := by linarith
+  refine ⟨C,min r (s/(M+1)),hC,lt_min hr (div_pos hs hm),?_⟩
+  intro t ht htδ y hy
+  have htr := htδ.trans_le (min_le_left _ _)
+  have ht1 := htr.trans_le hr1
+  have hts := htδ.trans_le (min_le_right _ _)
+  let A := c1WeightedDilation t
+  let B : C1Phase →L[ℝ] C1Phase := t⁻¹ • c1WeightedDilation t⁻¹
+  have ha : ‖A‖ ≤ t := c1_weighted_dilation_norm t ht ht1
+  have hb : ‖B‖ ≤ t⁻¹*(t^2)⁻¹ := by
+    dsimp [B]
+    rw [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr ht.le)]
+    exact mul_le_mul_of_nonneg_left (c1_weighted_inverse_norm t ht ht1)
+      (inv_nonneg.mpr ht.le)
+  have hyS : A y ∈ S := by
+    change dist (A y) 0 < s
+    rw [dist_zero_right]
+    calc
+      _ ≤ ‖A‖*‖y‖ := A.le_opNorm _
+      _ ≤ t*(M+1) := mul_le_mul ha (hy.trans (by linarith)) (norm_nonneg _) ht.le
+      _ < s := (lt_div_iff₀ hm).mp hts
+  have hchain := c1_local_iterated_linear_chain Metric.isOpen_ball k hXs A B y hyS
+  have hfun : c1WeightedRemainderField R t = B ∘ X ∘ A := rfl
+  rw [hfun,hchain]
+  have hprod : (∏ _ : Fin k, ‖A‖) ≤ t^k := by
+    simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+    exact pow_le_pow_left₀ (norm_nonneg _) ha k
+  calc
+    _ ≤ ‖B‖ * ‖(iteratedFDeriv ℝ k X (A y)).compContinuousLinearMap (fun _ => A)‖ :=
+      B.norm_compContinuousMultilinearMap_le _
+    _ ≤ (t⁻¹*(t^2)⁻¹) * (‖iteratedFDeriv ℝ k X (A y)‖ * ∏ _ : Fin k, ‖A‖) :=
+      mul_le_mul hb (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _)
+        (norm_nonneg _) (by positivity)
+    _ ≤ (t⁻¹*(t^2)⁻¹) * ((C*t^(5-k))*t^k) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      exact mul_le_mul (hbd t ht htr y hy) hprod (by positivity) (by positivity)
+    _ = (t⁻¹*(t^2)⁻¹) * (C*t^((5-k)+k)) := by
+      rw [mul_assoc (C : ℝ),←pow_add]
+    _ ≤ (t⁻¹*(t^2)⁻¹) * (C*t^5) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      exact mul_le_mul_of_nonneg_left (pow_right_anti₀ ht.le ht1.le (show 5 ≤ (5-k)+k by omega)) hC.le
+    _ = C*t^2 := by field_simp [ht.ne'] <;> ring
+
+
+/-- The actual weighted field is analytic throughout a uniformly
+bounded spatial chart for all sufficiently small positive scales. -/
+theorem c1_weighted_remainder_analytic_near {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ delta : ℝ, 0 < delta ∧ ∀ t : ℝ, 0 < t → t < delta →
+      ∀ z : C1Phase, ‖z‖ ≤ M →
+      AnalyticAt ℝ (c1WeightedRemainderField R t) z := by
+  let X := c1CanonicalHamiltonianField R
+  have he : X = c1CanonicalDifferentialToField ∘ fderiv ℝ R := by
+    funext x
+    exact (c1_canonical_differential_to_field_apply R x).symm
+  have hX : AnalyticAt ℝ X 0 := by
+    rw [he]
+    exact (c1CanonicalDifferentialToField.analyticAt _).comp hA.fderiv
+  obtain ⟨s,hs,hnear⟩ := Metric.eventually_nhds_iff.mp hX.eventually_analyticAt
+  have hM' : 0 < M+1 := by linarith
+  refine ⟨min 1 (s/(M+1)),lt_min zero_lt_one (div_pos hs hM'),?_⟩
+  intro t ht htδ z hz
+  have ht1 := htδ.trans_le (min_le_left _ _)
+  have hts := htδ.trans_le (min_le_right _ _)
+  let A := c1WeightedDilation t
+  let B : C1Phase →L[ℝ] C1Phase := t⁻¹ • c1WeightedDilation t⁻¹
+  have hAz : ‖A z‖ < s := by
+    calc
+      _ ≤ ‖A‖*‖z‖ := A.le_opNorm _
+      _ ≤ t*(M+1) := mul_le_mul (c1_weighted_dilation_norm t ht ht1)
+        (hz.trans (by linarith)) (norm_nonneg _) ht.le
+      _ < s := (lt_div_iff₀ hM').mp hts
+  have ha : AnalyticAt ℝ X (A z) := hnear (by simpa using hAz)
+  change AnalyticAt ℝ (B ∘ X ∘ A) z
+  exact (B.analyticAt _).comp (ha.comp (A.analyticAt z))
+
+/-- Uniform rotated higher-order bounds: conjugating by a rotation
+introduces at most a fixed factor 2^(k+1), independent of angle. -/
+theorem c1_rotated_remainder_iterated_bounds_all {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    (k : ℕ) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C delta : ℝ, 0 < C ∧ 0 < delta ∧
+      ∀ t : ℝ, 0 < t → t < delta → ∀ theta : ℝ, ∀ z : C1Phase, ‖z‖ ≤ M →
+        ‖iteratedFDeriv ℝ k (c1RotatedRemainder R t theta) z‖ ≤ C*t^2 := by
+  obtain ⟨C,r,hC,hr,hbd⟩ := c1_weighted_remainder_iterated_bounds_all hA hR k
+    (M := 2*M) (by positivity)
+  obtain ⟨s,hs,ha⟩ := c1_weighted_remainder_analytic_near hA
+    (M := 2*M+1) (by positivity)
+  refine ⟨2*C*2^k,min r s,by positivity,lt_min hr hs,?_⟩
+  intro t ht htδ theta z hz
+  let A := c1RotationMap (-theta)
+  let B := c1RotationMap theta
+  let X := c1WeightedRemainderField R t
+  let S := Metric.ball (0 : C1Phase) (2*M+1)
+  have hAz : ‖A z‖ ≤ 2*M :=
+    (c1_rotation_map_norm_le _ _).trans
+      (mul_le_mul_of_nonneg_left hz (by norm_num))
+  have hyS : A z ∈ S := by
+    change dist (A z) 0 < 2*M+1
+    rw [dist_zero_right]
+    linarith
+  have hXs : ContDiffOn ℝ (k : ℕ∞ω) X S := by
+    intro x hx
+    have hx' : ‖x‖ ≤ 2*M+1 := by
+      exact le_of_lt (by simpa [S,Metric.mem_ball,dist_zero_right] using hx)
+    exact (ha t ht (htδ.trans_le (min_le_right _ _)) x hx').contDiffAt.contDiffWithinAt
+  have hchain := c1_local_iterated_linear_chain Metric.isOpen_ball k hXs A B z hyS
+  have hfun : c1RotatedRemainder R t theta = B ∘ X ∘ A := rfl
+  rw [hfun,hchain]
+  have hprod : (∏ _ : Fin k, ‖A‖) ≤ (2:ℝ)^k := by
+    simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+    exact pow_le_pow_left₀ (norm_nonneg _) (c1_rotation_map_opNorm _) k
+  calc
+    _ ≤ ‖B‖ * ‖(iteratedFDeriv ℝ k X (A z)).compContinuousLinearMap (fun _ => A)‖ :=
+      B.norm_compContinuousMultilinearMap_le _
+    _ ≤ 2 * (‖iteratedFDeriv ℝ k X (A z)‖ * ∏ _ : Fin k, ‖A‖) :=
+      mul_le_mul (c1_rotation_map_opNorm _) (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _)
+        (norm_nonneg _) (by norm_num)
+    _ ≤ 2*((C*t^2)*2^k) := by
+      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+      exact mul_le_mul (hbd t ht (htδ.trans_le (min_le_left _ _)) (A z) hAz)
+        hprod (by positivity) (by positivity)
+    _ = _ := by ring
+
+
 end KiteDynamics

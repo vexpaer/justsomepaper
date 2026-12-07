@@ -1,3 +1,4 @@
+import C1HopfHighDerivatives
 import C1HopfAnalyticStandard
 import C1HomogeneousMidpoint
 import C1HopfAnalyticQuintic
@@ -725,3 +726,9 @@ import C1Global
 #print axioms KiteDynamics.c1_nearRigidOrbit_of_baseFrame
 #print axioms KiteDynamics.c1_orbitStable_of_quotient
 #print axioms KiteDynamics.c1_square_orbit_stable
+
+#print axioms KiteDynamics.c1_analytic_isometry_order
+#print axioms KiteDynamics.c1_continuous_order_zero
+#print axioms KiteDynamics.c1_analytic_iterated_fderiv_order
+#print axioms KiteDynamics.c1_linear_conjugation_iterated_norm
+#print axioms KiteDynamics.c1_hopf_rotated_slow_remainder_all_orders

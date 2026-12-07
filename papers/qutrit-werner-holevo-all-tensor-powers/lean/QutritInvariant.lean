@@ -215,7 +215,8 @@ theorem sl_zero_weight_cases (a b : Fin 8) :
       (a=7 ∧ b=6 ∧ c=7) ∨
       (a=7 ∧ b=7 ∧ c=6) ∨
       (a=7 ∧ b=7 ∧ c=7) := by
-  fin_cases a <;> fin_cases b <;> decide
+  intro c
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
 
 /-- Every trilinear coefficient tensor invariant under the two Cartan
 directions and four simple root directions lies in the span of

@@ -544,8 +544,8 @@ theorem quad_scale_real (A : Matrix ι ι ℂ) (x : ι → ℂ) (r : ℝ) :
     apply Finset.sum_congr rfl
     intro j _
     ring
-  rw [h,← Complex.ofReal_pow,Complex.mul_re]
-  simp
+  rw [h,← Complex.ofReal_pow]
+  simp [Complex.mul_re]
 
 theorem quad_bound_from_unit (A : Matrix ι ι ℂ) (C : ℝ)
     (h : ∀ x : ι → ℂ, vecSq x=1 → quadRe A x ≤ C) :
@@ -585,6 +585,11 @@ theorem gram_purity_column_sum (M : Matrix ι κ ℂ) :
   change Complex.reLm (∑ b : κ, ∑ i : ι,
     star (M i b) * ∑ j : ι, (∑ a : κ, M i a * star (M j a)) * M j b) = _
   simp only [map_sum,Complex.reLm_coe]
+  apply Finset.sum_congr rfl
+  intro b _
+  change (∑ i : ι, Complex.reLm (star (M i b) * ∑ j : ι, (∑ a : κ, M i a * star (M j a)) * M j b)) = _
+  rw [← map_sum]
+  rfl
 
 theorem gram_purity_bound (M : Matrix ι κ ℂ) (C : ℝ)
     (h : ∀ x : ι → ℂ, vecSq x=1 → quadRe (M*Mᴴ) x ≤ C) :

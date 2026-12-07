@@ -12,7 +12,7 @@ variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
   [MeasurableInv G]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (μ : Measure G) [IsProbabilityMeasure μ]
-variable [Measure.IsMulLeftInvariant μ] [Measure.IsInvInvariant μ]
+variable [Measure.IsMulLeftInvariant μ]
 
 theorem integrable_real_finSum {κ : Type*} (s : Finset κ) (f : κ → G → ℝ)
     (hf : ∀ k ∈ s, Integrable (f k) μ) :
@@ -82,7 +82,7 @@ theorem haarAverage_column_fixed (ρ : G →* Matrix ι ι ℝ)
 
 /-- Orthogonal representations make the Haar average symmetric, using
 inversion invariance of Haar measure. -/
-theorem haarAverage_symmetric (ρ : G →* Matrix ι ι ℝ)
+theorem haarAverage_symmetric [Measure.IsInvInvariant μ] (ρ : G →* Matrix ι ι ℝ)
     (hInv : ∀ g, ρ g⁻¹=(ρ g)ᵀ) :
     (haarAverage μ ρ)ᵀ=haarAverage μ ρ := by
   ext i j
@@ -93,7 +93,7 @@ theorem haarAverage_symmetric (ρ : G →* Matrix ι ι ℝ)
 
 /-- Entrywise orthogonal projection formula for a two-dimensional fixed
 space, with no assumption about irreducibility of other summands. -/
-theorem haarAverage_two_invariants (ρ : G →* Matrix ι ι ℝ)
+theorem haarAverage_two_invariants [Measure.IsInvInvariant μ] (ρ : G →* Matrix ι ι ℝ)
     (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
     (hInv : ∀ g, ρ g⁻¹=(ρ g)ᵀ)
     (d f : ι → ℝ) (hd : RepFixed ρ d) (hf : RepFixed ρ f)
@@ -146,7 +146,7 @@ theorem haarAverage_no_invariants (ρ : G →* Matrix ι ι ℝ)
 
 /-- A one-dimensional fixed space gives the rank-one second moment
 projection after application to a tensor-square representation. -/
-theorem haarAverage_one_invariant (ρ : G →* Matrix ι ι ℝ)
+theorem haarAverage_one_invariant [Measure.IsInvInvariant μ] (ρ : G →* Matrix ι ι ℝ)
     (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
     (hInv : ∀ g, ρ g⁻¹=(ρ g)ᵀ)
     (d : ι → ℝ) (hd : RepFixed ρ d) (hdd : d ⬝ᵥ d=1)

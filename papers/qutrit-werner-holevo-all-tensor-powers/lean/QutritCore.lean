@@ -1052,13 +1052,13 @@ theorem vecSq_l2 (x : ι → ℂ) :
 
 theorem inner_ofLp_dot (X Y : EuclideanSpace ℂ ι) :
     inner ℂ X Y = star (WithLp.ofLp X) ⬝ᵥ WithLp.ofLp Y := by
-  simp [PiLp.inner_apply,RCLike.inner_apply',dotProduct,Pi.star_apply,Complex.star_def]
+  simp [PiLp.inner_apply,dotProduct,Pi.star_apply,Complex.star_def,mul_comm]
 
 theorem vecSq_dot (x : ι → ℂ) :
     (star x ⬝ᵥ x).re = vecSq x := by
   have h := inner_self_eq_norm_sq (𝕜 := ℂ) (WithLp.toLp 2 x : EuclideanSpace ℂ ι)
   rw [← vecSq_l2] at h
-  simpa only [inner_ofLp_dot] using h
+  simpa only [inner_ofLp_dot,RCLike.re_eq_complex_re] using h
 
 theorem vecSq_nonneg (x : ι → ℂ) : 0 ≤ vecSq x := by
   rw [vecSq_l2]
@@ -1121,7 +1121,7 @@ theorem linear_functional_max [Nonempty ι] (w : ι → ℂ) :
           dsimp [Z]
           rw [inner_smul_right,inner_self_eq_norm_sq_to_K]
           have hh : (‖W‖:ℂ) ≠ 0 := by exact_mod_cast hnorm
-          field_simp
+          field_simp <;> rfl
         rw [hi,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg W)]
   · rintro r ⟨z,hz,rfl⟩
     let Z : EuclideanSpace ℂ ι := WithLp.toLp 2 z

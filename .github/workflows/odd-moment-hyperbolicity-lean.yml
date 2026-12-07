@@ -1,0 +1,35 @@
+name: Odd moment hyperbolicity Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/odd-moment-hyperbolicity/**'
+      - '.github/workflows/odd-moment-hyperbolicity-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/odd-moment-hyperbolicity/**'
+      - '.github/workflows/odd-moment-hyperbolicity-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Lean build
+        working-directory: papers/odd-moment-hyperbolicity/lean_odd_moments
+        run: lake build
+      - name: Publish provisional release after successful Lean build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view 'odd-moment-hyperbolicity-v1.0.0' >/dev/null 2>&1; then exit 0; fi
+          cd 'papers/odd-moment-hyperbolicity'
+          zip -q -r odd-moment-hyperbolicity-lean.zip lean_odd_moments -x '*/.lake/*'
+          gh release create 'odd-moment-hyperbolicity-v1.0.0' --target "$GITHUB_SHA" --title 'Odd moment hyperbolicity v1.0.0 (provisional)' --notes-file PRIORITY_AUDIT.md --prerelease paper/odd_moment_hyperbolicity.pdf paper/odd_moment_hyperbolicity.tex verify_odd_moments.py odd-moment-hyperbolicity-lean.zip

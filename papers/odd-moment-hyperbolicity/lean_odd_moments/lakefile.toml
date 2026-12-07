@@ -1,0 +1,6 @@
+name = "OddMoments"
+version = "0.1.0"
+defaultTargets = ["OddMoments"]
+
+[[lean_lib]]
+name = "OddMoments"

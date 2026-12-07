@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\RR}{\mathbb{R}}
+
+\title{\textbf{Global Strict Hyperbolicity, Exact \texorpdfstring{$\eta=1$}{eta=1} Rigidity, and Structural Obstructions for Odd-Order Kinetic Moment Closures}}
+\author{Formalized Mathematical Research Note (Lean 4.36.0)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely resolve the open hyperbolicity and structural problems posed by Bandopadhyay (\emph{arXiv:2606.26032v2}, June 2026) and Morin \& McDonald (\emph{J.\ Comput.\ Phys.}~523, 113659, 2025) for the one-parameter realizability-interior family $C_{\eta,n}$ ($\eta\in[0,1]$) of odd-order ($M = 2n-1$) one-dimensional kinetic moment closures. We establish five end-to-end theorems, all formally verified in pure Lean~4.36.0 (5{,}460 lines, 206 theorems/lemmas, zero Mathlib, zero \texttt{sorry}, core axioms only) and cross-checked symbolically in Python/SymPy:
+(1)~At $M = 5$ ($n = 3$), the Morin--McDonald closure ($\eta = 1$) is \emph{unconditionally globally strictly hyperbolic} on the entire realizability interior $\{U\in\RR^6 : H_2(U) \succ 0\}$---the first analytic global hyperbolicity proof for any affine-covariant odd-order closure beyond $M = 3$---confirming that the near-boundary failures at $\kappa(H_2) > 10^{12}$ in Bandopadhyay's numerical tables are purely floating-point artifacts; conversely, for \emph{every} $\eta \in [0, 1)$, $C_{\eta,3}$ loses hyperbolicity on the explicit symmetric realizable ray $U(r) = (1, 0, 1, 0, 2r^3 + 1, 0)$, proving that $\eta = 1$ is the unique globally hyperbolic member of $C_{\eta,3}$.
+(2)~For \emph{every} odd order $M = 2n - 1 \ge 3$, the Morin--McDonald closure is strictly hyperbolic at Gaussian equilibrium via an exact Christoffel--Darboux identity.
+(3)~For \emph{every} odd order $M = 2n - 1 \ge 5$, \emph{no} closure whose margin depends only on $(\rho, v, \theta)$ can be hyperbolic even at Gaussian equilibrium (extending Bandopadhyay's $M = 5$ result to all odd $M \ge 5$).
+(4)~Every member $C_{\eta,n}$ ($n \ge 2$, $\eta \in \RR$) satisfies exact full affine covariance and density homogeneity via general-$k$ Hankel congruence.
+(5)~An exact Euler-scaling sign obstruction proves that any positive affine-covariant pure Schur margin must have at least one strictly negative lower Schur sensitivity, whereas the non-covariant reference-temperature closure $D(U) = n\theta_0 \sigma_{n-1,n-1}(U)$ ($\theta_0 > 0$) is unconditionally globally strictly hyperbolic for every odd $M = 2n - 1 \ge 3$.
+\end{abstract}
+
+\section{Introduction and Problem Setting}
+
+Consider the one-dimensional moment system of odd order $M = 2n - 1$ ($n \ge 2$) for a nonnegative kinetic distribution $f(t,x,\xi) \ge 0$, with moments $u_k = \int_\RR \xi^k f\,d\xi$ ($0 \le k \le 2n-1$) and state vector $U = (u_0, \dots, u_{2n-1})^\top \in \RR^{2n}$:
+\[
+  \partial_t u_k + \partial_x u_{k+1} = 0, \qquad k = 0, \dots, 2n-1.
+\]
+Closing the system requires prescribing the highest flux $u_{2n} = C(U)$ as a smooth function on the Hamburger realizability interior
+\[
+  \mathcal{R}_n := \bigl\{ U \in \RR^{2n} : H_{n-1}(U) \succ 0 \bigr\},
+\]
+where $H_k(U) = (u_{i+j})_{0 \le i,j \le k}$ is the $(k+1)\times(k+1)$ Hankel matrix. On $\mathcal{R}_n$, let $\sigma_{k,k}(U) = \det H_k(U) / \det H_{k-1}(U) > 0$ ($\sigma_{0,0} = u_0$) denote the Schur complements, $\rho = u_0$, $v = u_1/u_0$, $\theta = \sigma_{1,1}/\sigma_{0,0}$, and let $\{p_k\}_{k=0}^n$ be the monic orthogonal polynomials associated with $U$, satisfying the Jacobi three-term recurrence
+\begin{equation}\label{eq:jacobi}
+  p_0(x) = 1, \qquad p_1(x) = x - a_0, \qquad p_{k+1}(x) = (x - a_k) p_k(x) - b_k p_{k-1}(x),
+\end{equation}
+with $b_k = \sigma_{k,k}/\sigma_{k-1,k-1} > 0$. Writing $u_{\min,2n}(U) = b^\top H_{n-1}(U)^{-1} b$ for the realizability-boundary flux (where $b = (u_n,\dots,u_{2n-1})^\top$), every realizability-interior closure takes the form $u_{2n} = u_{\min,2n}(U) + D(U)$ with positive margin $D(U) > 0$.
+
+By the Hankel--Frobenius characteristic polynomial identity (Morin \& McDonald~\cite{MorinMcDonald2025}; Bandopadhyay~\cite{Bandopadhyay2026}), the flux Jacobian $J(U) = \partial F/\partial U$ has characteristic polynomial
+\begin{equation}\label{eq:charpoly}
+  P_D(\lambda) := \det(\lambda I_{2n} - J(U)) = p_n(\lambda)^2 - \sum_{k=0}^{2n-1} \frac{\partial D}{\partial u_k}(U)\, \lambda^k.
+\end{equation}
+For the one-parameter family $C_{\eta,n}$ ($\eta \in [0,1]$) introduced by Bandopadhyay~\cite{Bandopadhyay2026},
+\begin{equation}\label{eq:Cetan}
+  D_{\eta,n}(U) = n!\,\rho\,\theta^n\, R_{n-1} \Bigl[(1-\eta)\, G_n(R) + \eta\, A_n(R) + S_n(a,\theta)\Bigr],
+\end{equation}
+where $R_j = \sigma_{j,j}/(j!\,\rho\,\theta^j)$ ($j \ge 1$), $A_n(R) = \frac{1}{n}\bigl(1 + \sum_{j=2}^{n-1} (n-j) R_j\bigr)$ (at $n=3$, $A_3 = (2R_2+1)/3$), $G_n(R)$ is the corresponding weighted geometric mean (at $n=3$, $G_3 = R_2^{2/3}$), and $S_n = \frac{1}{n(n-1)\theta}\sum_{\ell=0}^{n-2}(a_{n-1} - a_\ell)^2$. The endpoint $\eta = 1$ recovers the Morin--McDonald polynomial closure~\cite{MorinMcDonald2025}, while $\eta = 0$ is Bandopadhyay's geometric-mean closure.
+
+Bandopadhyay~\cite{Bandopadhyay2026} left five key mathematical questions open:
+\begin{enumerate}
+  \item Whether an analytic proof of global hyperbolicity exists for any affine-covariant odd-order closure beyond $M = 3$, and whether the near-boundary failures at $M = 5$ ($\kappa(H_2) > 10^{12}$, Table~VI) are genuine or numerical artifacts, as well as the sharp hyperbolicity range of $\eta \in [0,1]$ at $M = 5$.
+  \item Analytic proof of equilibrium strict hyperbolicity of Morin--McDonald for all odd $M = 2n-1 \ge 3$ (checked numerically only through $M = 17$).
+  \item Proof that $(\rho,v,\theta)$-only margins fail hyperbolicity at equilibrium for all odd $M = 2n-1 \ge 5$ (proved only for $M = 5$).
+  \item Rigorous proof of full affine covariance and density homogeneity of $C_{\eta,n}$ for arbitrary $n \ge 2$ and $\eta$.
+  \item Structural characterization of why pure Schur margins cannot avoid negative sensitivities, and whether a simple globally strictly hyperbolic closure exists for all odd $M = 2n-1 \ge 3$.
+\end{enumerate}
+We completely resolve all five problems below.
+
+\section{Global Strict Hyperbolicity and Sharp \texorpdfstring{$\eta = 1$}{eta = 1} Rigidity at \texorpdfstring{$M = 5$}{M = 5}}
+
+By Theorem~\ref{thm:affine} (full affine covariance), any realizable state $U \in \mathcal{R}_3$ can be standardized without changing the number or strict separation of real eigenvalues to $\rho = 1$, $v = 0$, $\theta = 1$, leaving three free parameters $(a_1, a_2, b_2) \in \RR^2 \times (0, \infty)$ with $p_2(x) = x^2 - a_1 x - 1$ and $p_3(x) = (x - a_2)p_2(x) - b_2 x$.
+
+\begin{theorem}[Exact $M = 5$ Dichotomy and $\eta = 1$ Rigidity]\label{thm:M5}
+Consider the one-parameter family $C_{\eta,3}$ at $M = 5$ ($n = 3$) on the realizability interior $\mathcal{R}_3 = \{U \in \RR^6 : H_2(U) \succ 0\}$.
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Unconditional Global Strict Hyperbolicity at $\eta = 1$.} For every $U \in \mathcal{R}_3$ (equivalently, every $a_1, a_2 \in \RR$ and $b_2 > 0$), the Morin--McDonald characteristic polynomial $P_{\mathrm{MM}}(\lambda) = p_3(\lambda)^2 - D_{\mathrm{MM}}(\lambda)$ has $6$ strictly real, pairwise distinct eigenvalues, strictly interlacing the $5$ interlaced roots $r_0 < s_0 < r_1 < s_1 < r_2$ of $p_3$ and $p_2$. Consequently, the near-boundary failures ($\kappa(H_2) > 10^{12}$) reported in Table~VI of~\cite{Bandopadhyay2026} at $M = 5$ are purely floating-point conditioning artifacts.
+  \item[\textbf{(b)}] \textbf{Exact $\eta = 1$ Rigidity.} For every $\eta < 1$, there exists $r > 0$ (explicitly $r = \max(2, \tfrac{2}{1-\eta}) + 2$) such that the symmetric moment vector
+  \[
+    U(r) = (1,\, 0,\, 1,\, 0,\, 2r^3 + 1,\, 0) \in \mathcal{R}_3
+  \]
+  is strictly realizable ($v^\top H_2(U(r)) v = (v_0 + v_2)^2 + v_1^2 + 2r^3 v_2^2 > 0$ for all $v \ne 0$) and the closure $C_{\eta,3}$ loses hyperbolicity at $U(r)$ (possessing a purely imaginary eigenvalue pair). Thus $\eta = 1$ is the \emph{unique} globally hyperbolic member of $\{C_{\eta,3} : \eta \in [0,1]\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} In standardized Jacobi coordinates $(a_1, a_2, b_2)$ with $b_2 > 0$, the exact Morin--McDonald characteristic polynomial is $P_{\mathrm{MM}}(\lambda) = p_3(\lambda)^2 - \tfrac{1}{2}\,\widetilde{D}_{\mathrm{MM}}(\lambda)$, where $\widetilde{D}_{\mathrm{MM}} = 2 D_{\mathrm{MM}}$ is a degree-$5$ polynomial in $\lambda$. Since $p_2(0) = -1 < 0$, $p_2$ has two roots $s_0 < 0 < s_1$; then $p_3(s_0) = -b_2 s_0 > 0$ and $p_3(s_1) = -b_2 s_1 < 0$, so $p_3$ has three strictly interlacing roots $r_0 < s_0 < r_1 < s_1 < r_2$.
+
+\emph{Sign at roots of $p_2$.} Using $s^2 = a_1 s + 1$, direct algebraic reduction yields the exact identity
+\begin{equation}\label{eq:PMM_s}
+  P_{\mathrm{MM}}(s) = 2 b_2^2 s^2 > 0 \qquad \text{whenever } p_2(s) = 0,
+\end{equation}
+since $b_2 > 0$ and $s \ne 0$.
+
+\emph{Sign at roots of $p_3$.} At any root $r$ of $p_3(r) = 0$, we have $P_{\mathrm{MM}}(r) = -\tfrac{1}{2}\widetilde{D}_{\mathrm{MM}}(r)$, so it suffices to show $\widetilde{D}_{\mathrm{MM}}(r) > 0$. If $r = 0$, then $p_3(0) = a_2 = 0$, and
+\[
+  \widetilde{D}_{\mathrm{MM}}(0) = a_1^2 + 2 b_2 + 2 > 0.
+\]
+If $r \ne 0$, set $R := r^2 > 0$, $X := b_2 R > 0$, and $y := p_2(r) = R - 1 - a_1 r$. The root relation $p_3(r) = (r - a_2)y - b_2 r = 0$ eliminates $a_2 r y = R y - X$ and $a_1 r = R - 1 - y$, reducing $R\,\widetilde{D}_{\mathrm{MM}}(r)$ identically to the quadratic form in $X$:
+\begin{equation}\label{eq:PMM_r}
+  R\,\widetilde{D}_{\mathrm{MM}}(r) = 6 X^2 - 2 y (2 R + y + 2) X + y^2 \bigl(R^2 + 2 R + (y + 1)^2\bigr).
+\end{equation}
+We prove positivity of~\eqref{eq:PMM_r} for all $R > 0$, $X > 0$, $y \in \RR$ by a three-case sum-of-squares decomposition:
+\begin{itemize}
+  \item \emph{Case 1 ($-2R - 2 \le y \le 0$):} Then $-2y(2R + y + 2)X \ge 0$ and $y^2(R^2 + 2R + (y+1)^2) \ge 0$, while $6X^2 > 0$, so $R\,\widetilde{D}_{\mathrm{MM}}(r) > 0$.
+  \item \emph{Cases 2 \& 3 ($y > 0$ or $y < -2R - 2$):} Completing the square in $X$ gives
+  \[
+    6 R\,\widetilde{D}_{\mathrm{MM}}(r) = \bigl(6X - y(2R + y + 2)\bigr)^2 + y^2\bigl(2R^2 - 4Ry + 4R + 5y^2 + 8y + 2\bigr).
+  \]
+  If $y > 0$ (\emph{Case~2}), the bracket equals $2(R - y)^2 + 3y^2 + 4R + 8y + 2 > 0$. If $y < -2R - 2$ (\emph{Case~3}), then $-y + 1 > 0$ and $-(y + 2) > 0$, and the bracket equals
+  \[
+    2R^2 + 4R(-y + 1) + 5(y + 2)^2 + 12(-(y + 2)) + 6 > 0.
+  \]
+\end{itemize}
+In all cases $P_{\mathrm{MM}}(r_k) < 0 < P_{\mathrm{MM}}(s_\ell)$ while $P_{\mathrm{MM}}(\pm M) > 0$ for large $M$. By the intermediate value theorem on the six intervals $(-M, r_0), (r_0, s_0), (s_0, r_1), (r_1, s_1), (s_1, r_2), (r_2, M)$, $P_{\mathrm{MM}}$ has $6$ strictly ordered real roots.
+
+\textbf{Part (b).} On the symmetric ray $U(r) = (1, 0, 1, 0, 2r^3 + 1, 0)$ with $r > 0$, we have $a_0 = a_1 = a_2 = 0$, $b_1 = 1$, $b_2 = 2r^3 > 0$, $R_2 = r^3$, and $R_2^{2/3} = r^2$ (rational in $r$). By symmetry, $P_{\eta,3}(\lambda) = Q_\eta(\lambda^2)$ for a monic cubic $Q_\eta(\mu)$ with exact constant term
+\[
+  Q_\eta(0) = 2(1-\eta) r^5 - 2\eta r^3 - 5(1-\eta) r^2 - \eta.
+\]
+For any $\eta < 1$, let $r = \max(2, \tfrac{2}{1-\eta}) + 2$. Then $r > 2$ ($r^3 > 8 > 5$) and $(1-\eta)r > 2$, whence
+\[
+  (1-\eta)r^5 > 5(1-\eta)r^2 \qquad \text{and} \qquad (1-\eta)r^5 > 4r^3 > 2r^3 + 1 > 2\eta r^3 + \eta.
+\]
+Adding the two strict inequalities yields $Q_\eta(0) > 0$. Since $Q_\eta$ is a monic cubic, if $Q_\eta(\mu) = \prod_{i=1}^3 (\mu - \mu_i)$ with all $\mu_i \ge 0$, then $Q_\eta(0) = -\mu_1\mu_2\mu_3 \le 0$, a contradiction. Hence $Q_\eta$ has a strictly negative real root $\mu_* < 0$, producing a purely imaginary eigenvalue pair $\lambda = \pm i\sqrt{|\mu_*|}$. (At $\eta = 0, r = 2$, $U(2) = (1,0,1,0,17,0)$ already gives $Q_0(0) = 44 > 0$.)
+\end{proof}
+
+\section{Universal Equilibrium Strict Hyperbolicity for All Odd \texorpdfstring{$M \ge 3$}{M >= 3}}
+
+At standardized Gaussian equilibrium ($\rho = 1, v = 0, \theta = 1$), the orthogonal polynomials are the monic probabilist Hermite polynomials $\He_k(x)$, satisfying $\He_0 = 1$, $\He_1 = x$, $\He_{k+2}(x) = x\He_{k+1}(x) - (k+1)\He_k(x)$.
+
+\begin{theorem}[Universal Equilibrium Strict Hyperbolicity]\label{thm:eq}
+For every integer $n \ge 2$ (every odd moment order $M = 2n - 1 \ge 3$), the Morin--McDonald characteristic polynomial at standardized Gaussian equilibrium satisfies the exact Christoffel--Darboux identity
+\begin{equation}\label{eq:PMM_eq}
+  P_{\mathrm{MM},n}^{\mathrm{eq}}(\lambda) = \He_n(\lambda)^2 - (n + 2)\He_{n-1}(\lambda)^2 + 2(n-2)!\sum_{j=0}^{n-2} \frac{\He_j(\lambda)^2}{j!},
+\end{equation}
+and possesses $2n$ strictly real, pairwise distinct eigenvalues, strictly interlacing the roots of $\He_n$ and $\He_{n-1}$.
+\end{theorem}
+
+\begin{proof}
+Recall the Hermite Christoffel--Darboux (Tur\'an) identity, proved by induction on $n$:
+\[
+  \He_{n-1}(\lambda)^2 - \He_n(\lambda)\He_{n-2}(\lambda) = (n-2)!\sum_{j=0}^{n-2} \frac{\He_j(\lambda)^2}{j!} > 0.
+\]
+Using this identity in~\eqref{eq:PMM_eq}, we evaluate $P_{\mathrm{MM},n}^{\mathrm{eq}}$ at the $2n-1$ strictly interlacing roots $r_0 < s_0 < r_1 < \dots < s_{n-2} < r_{n-1}$ of $\He_n$ and $\He_{n-1}$:
+\begin{itemize}
+  \item At every root $s_k$ of $\He_{n-1}(s_k) = 0$, we have $\He_n(s_k) \ne 0$ and every term $\He_j(s_k)^2/j! \ge 0$ (with $j=0$ giving $1 > 0$), so $P_{\mathrm{MM},n}^{\mathrm{eq}}(s_k) > 0$.
+  \item At every root $r_k$ of $\He_n(r_k) = 0$, the Christoffel--Darboux identity implies that $(n-2)!\sum_{j=0}^{n-2} \He_j(r_k)^2/j!$ equals $\He_{n-1}(r_k)^2$, hence
+  \[
+    P_{\mathrm{MM},n}^{\mathrm{eq}}(r_k) = 0 - (n+2)\He_{n-1}(r_k)^2 + 2\He_{n-1}(r_k)^2 = -n\,\He_{n-1}(r_k)^2 < 0.
+  \]
+\end{itemize}
+Since $P_{\mathrm{MM},n}^{\mathrm{eq}}$ is monic of even degree $2n$, it is strictly positive at $\pm M$ for sufficiently large $M$. The intermediate value theorem across the $2n$ sign-changing intervals yields $2n$ strictly ordered real roots.
+\end{proof}
+
+\section{Universal Non-Hyperbolicity of \texorpdfstring{$(\rho, v, \theta)$}{(rho, v, theta)}-Only Margins}
+
+Bandopadhyay~\cite[Section~II.E]{Bandopadhyay2026} proved at $M = 5$ ($n = 3$) that no closure with a $(\rho, v, \theta)$-only margin $D(U) = D(\rho, v, \theta)$ can be hyperbolic at Gaussian equilibrium. We prove that this failure is \emph{universal across every odd order $M = 2n - 1 \ge 5$}.
+
+\begin{theorem}[Universal Non-Hyperbolicity of $(\rho, v, \theta)$-Only Margins]\label{thm:rvt}
+For every integer $n \ge 3$ (every odd moment order $M = 2n - 1 \ge 5$), any equilibrium-consistent, affine-covariant closure whose margin $D(U) = D(\rho, v, \theta)$ depends only on $(\rho, v, \theta)$ has standardized Gaussian equilibrium characteristic polynomial
+\begin{equation}\label{eq:Prvt}
+  P_{\mathrm{rvt},n}(\lambda) = \He_n(\lambda)^2 + (n - 1) n! - n\cdot n!\,\lambda^2 = Q_{\mathrm{rvt},n}(\lambda^2),
+\end{equation}
+and is \emph{never} hyperbolic: $Q_{\mathrm{rvt},n}$ cannot factor into $n$ nonnegative roots $\mu_i = \lambda_i^2 \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Since $\He_n$ has definite parity $(-1)^n$, $P_{\mathrm{rvt},n}$ is even and equals $Q_{\mathrm{rvt},n}(\lambda^2)$ for a monic degree-$n$ polynomial $Q_{\mathrm{rvt},n}$.
+
+\textbf{Case 1: Odd $n \ge 3$.} Because $\He_n(0) = 0$, we have $Q_{\mathrm{rvt},n}(0) = (n-1)n! > 0$. If $Q_{\mathrm{rvt},n}(\mu) = \prod_{i=1}^n (\mu - \mu_i)$ with all $\mu_i \ge 0$, then since $n$ is odd, $Q_{\mathrm{rvt},n}(0) = -\prod_{i=1}^n \mu_i \le 0$, contradiction.
+
+\textbf{Case 2: Even $n = 2m \ge 4$ ($m \ge 2$).} Set $A_m := (2m-1)!!$ and $R_m := (2m)!/A_m^2$. Induction on $m$ using the Hermite recurrence yields the exact low-degree expansion
+\[
+  \He_{2m}(x) = (-1)^m A_m \left(1 - m x^2 + \frac{m(m-1)}{6} x^4 - \frac{m(m-1)(m-2)}{90} x^6 + O(x^8)\right).
+\]
+Squaring and adding $(2m-1)(2m)! - 2m(2m)!x^2$ gives the exact coefficients $q_k = [\mu^k] Q_{\mathrm{rvt},2m}(\mu)$:
+\begin{align*}
+  q_0 &= A_m^2\bigl(1 + (2m-1)R_m\bigr) > 0, & q_1 &= -2m A_m^2(1 + R_m), \\
+  q_2 &= \frac{m(4m-1)}{3} A_m^2, & q_3 &= -\frac{2m(m-1)(8m-1)}{45} A_m^2.
+\end{align*}
+Since $R_2 = 24/9 = 8/3$ and $R_{m+1}/R_m = \frac{2m+2}{2m+1} > 1$, we have $R_m \ge 8/3$ for all $m \ge 2$. Therefore,
+\begin{align*}
+  \frac{135}{m^2 A_m^4}\left(q_2^2 - \frac{3}{2} q_1 q_3\right)
+  &= 15(4m-1)^2 - 18(m-1)(8m-1)(1 + R_m) \\
+  &\le 15(4m-1)^2 - 66(m-1)(8m-1) \\
+  &= -\bigl(288(m-2)^2 + 678(m-2) + 153\bigr) < 0,
+\end{align*}
+so $2 q_2^2 < 3 q_1 q_3$. On the other hand, if $Q_{\mathrm{rvt},2m}(\mu) = \prod_{i=1}^{2m}(\mu - \mu_i)$ with all $\mu_i \ge 0$, then $q_0 > 0$ forces every $\mu_i > 0$. Setting $y_i := 1/\mu_i > 0$, Vieta's formulas give $q_1 = -q_0 e_1(y)$, $q_2 = q_0 e_2(y)$, $q_3 = -q_0 e_3(y)$. For any nonnegative numbers $y_1, \dots, y_N \ge 0$, the Maclaurin-type elementary symmetric inequality
+\[
+  3 e_1(y) e_3(y) \le 2 e_2(y)^2
+\]
+holds (as $e_1^2 \ge 2 e_2$ and $e_1 e_2 \ge 3 e_3$, or directly by expanding $2 e_2^2 - 3 e_1 e_3$ into nonnegative monomials). Multiplying by $q_0^2 > 0$ yields $3 q_1 q_3 \le 2 q_2^2$, contradicting $2 q_2^2 < 3 q_1 q_3$.
+\end{proof}
+
+\section{Exact Full Affine Covariance and Density Homogeneity}
+
+Under a velocity affine transformation $\xi' = \gamma \xi + \beta$ ($\gamma \ne 0$, $\beta \in \RR$) and density scaling $\alpha > 0$, the transformed moments are
+\[
+  u'_k = \alpha \sum_{j=0}^k \binom{k}{j} \gamma^j \beta^{k-j} u_j.
+\]
+
+\begin{theorem}[Exact General-$k$ Hankel Congruence and $C_{\eta,n}$ Affine Covariance]\label{thm:affine}
+Let $L_k(\gamma,\beta)$ be the $(k+1)\times(k+1)$ lower-triangular matrix with entries $L_{i,j} = \binom{i}{j}\gamma^j \beta^{i-j}$ ($j \le i$). Then:
+\begin{enumerate}
+  \item[\textbf{(a)}] For every $k \ge 0$ and every moment sequence $u$, $H_k(u') = \alpha\, L_k(\gamma,\beta)\, H_k(u)\, L_k(\gamma,\beta)^\top$. In particular, for every $v \in \RR^{k+1}$,
+  \[
+    v^\top H_k(u') v = \alpha\, (L_k(\gamma,\beta)^\top v)^\top H_k(u) (L_k(\gamma,\beta)^\top v),
+  \]
+  preserving the realizability interior $\mathcal{R}_n$ identically.
+  \item[\textbf{(b)}] The Schur complements, temperature, normalized Schur ratios, Jacobi diagonal entries, and Jacobi spread transform as
+  \[
+    \sigma'_{j,j} = \alpha \gamma^{2j} \sigma_{j,j}, \quad \theta' = \gamma^2 \theta, \quad R'_j = R_j, \quad a'_\ell = \gamma a_\ell + \beta, \quad S'_n = S_n.
+  \]
+  \item[\textbf{(c)}] For every $n \ge 2$ and every $\eta \in \RR$, the $C_{\eta,n}$ margin satisfies $D'_{\eta,n} = \alpha \gamma^{2n} D_{\eta,n}$, so the full closure $C_{\eta,n}$ is exactly affine-covariant and homogeneous of degree $1$ in density.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows from Vandermonde's binomial identity $\binom{p+q}{t} = \sum_{r+s=t} \binom{p}{r}\binom{q}{s}$ applied to each entry $u'_{p+q}$ of $H_k(u')$, followed by interchanging the four finite sums in $v^\top H_k(u') v$. Part~(b) follows directly from the determinant and orthogonal-polynomial scaling $\det L_k(\gamma,\beta) = \gamma^{k(k+1)/2}$ and $p'_k(\gamma x + \beta) = \gamma^k p_k(x)$, and Part~(c) follows immediately by substituting $\sigma'_0 = \alpha \sigma_0$, $\theta' = \gamma^2 \theta$, $R'_j = R_j$, and $S'_n = S_n$ into~\eqref{eq:Cetan}.
+\end{proof}
+
+\section{Euler Obstruction and Reference-Temperature Closure}
+
+Why is global hyperbolicity so delicate for affine-covariant odd-order closures? The following theorem identifies a universal structural obstruction for pure Schur margins and exhibits a simple non-covariant closure that achieves unconditional global strict hyperbolicity at \emph{every} odd order.
+
+\begin{theorem}[Euler-Scaling Obstruction and Reference-Temperature Hyperbolicity]\label{thm:euler}
+Let $n \ge 2$ ($M = 2n - 1 \ge 3$).
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Euler-Scaling Sign Obstruction.} Let $\Phi(\sigma_0, \dots, \sigma_{n-1}) > 0$ be any smooth pure Schur margin on $(0,\infty)^n$ that is homogeneous of degree $1$ in density ($\Phi(\alpha\sigma) = \alpha\Phi(\sigma)$) and covariant of degree $2n$ under velocity scaling ($\Phi(\{\gamma^{2j}\sigma_j\}) = \gamma^{2n}\Phi(\sigma)$). Setting $g_j = \partial\Phi/\partial\sigma_j$, Euler's identities
+  \[
+    \sum_{j=0}^{n-1} \sigma_j g_j = \Phi, \qquad \sum_{j=0}^{n-1} (2j)\,\sigma_j g_j = 2n\,\Phi
+  \]
+  imply the exact identity
+  \[
+    \sum_{j=0}^{n-2} (2n - 2 - 2j)\,\sigma_j g_j = -2\Phi < 0.
+  \]
+  Hence at least one lower Schur sensitivity $g_j$ ($0 \le j \le n-2$) must be strictly negative at every realizable state.
+  \item[\textbf{(b)}] \textbf{Unconditional Reference-Temperature Global Strict Hyperbolicity.} For any fixed reference temperature $\theta_0 > 0$, the closure margin $D_{\mathrm{ref}}(U) = n\theta_0\,\sigma_{n-1,n-1}(U)$ depends only on $\sigma_{n-1,n-1}$ (breaking velocity-scaling covariance while retaining Galilean invariance, density homogeneity, and exact equilibrium consistency at $\theta = \theta_0$) and yields the characteristic polynomial
+  \[
+    P_{\mathrm{ref}}(\lambda) = p_n(\lambda)^2 - n\theta_0\, p_{n-1}(\lambda)^2.
+  \]
+  For every $n \ge 2$, every $\theta_0 > 0$, and every realizable state $U \in \mathcal{R}_n$ (any Jacobi coefficients $a_k \in \RR$ and $b_k > 0$), $P_{\mathrm{ref}}$ has $2n$ strictly real, pairwise distinct eigenvalues.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) is obtained by subtracting the second Euler identity from $(2n-2)$ times the first: the $j = n-1$ weight vanishes and all remaining weights $2n - 2 - 2j$ are strictly positive, so $g_j \ge 0$ for all $j \le n-2$ contradicts $-2\Phi < 0$. For Part~(b), induction on $k$ from the positive-definite Jacobi recurrence~\eqref{eq:jacobi} with $b_k > 0$ establishes that $p_n$ and $p_{n-1}$ have $n$ and $n-1$ strictly interlacing real simple roots $r_0 < s_0 < \dots < s_{n-2} < r_{n-1}$ with no common root. Evaluating $P_{\mathrm{ref}}$ gives $P_{\mathrm{ref}}(s_k) = p_n(s_k)^2 > 0$ and $P_{\mathrm{ref}}(r_k) = -n\theta_0\,p_{n-1}(r_k)^2 < 0$, while $P_{\mathrm{ref}}(\pm M) > 0$ for large $M$; the intermediate value theorem yields $2n$ strictly ordered real roots.
+\end{proof}
+
+\clearpage
+\section{Formal Verification in Pure Lean 4.36.0 and Symbolic Audit}
+
+All five theorems above have been formally verified end-to-end in pure Lean~4.36.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, and only the standard core axioms \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:modules} summarizes the formalization architecture; an independent Python~3 / SymPy verification script (\texttt{verify\_odd\_moments.py}) additionally confirms all algebraic identities and Sturm root counts across all five suites.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Lean 4.36.0 Module} & \textbf{Lines} & \textbf{Thms} & \textbf{Verified Content} \\
+\midrule
+\texttt{OddMoments/OrderedField.lean} & 1{,}099 & 102 & Ordered field, IVT, poly bounds, $3e_1e_3 \le 2e_2^2$ \\
+\texttt{OddMoments/HermiteCD.lean} & 815 & 31 & Christoffel--Darboux, interlacing, Thm.~\ref{thm:eq} \\
+\texttt{OddMoments/MorinMcDonaldM5.lean} & 1{,}109 & 12 & 3-case SOS ($M=5$), $\eta < 1$ ray, Thm.~\ref{thm:M5} \\
+\texttt{OddMoments/RVTNonHyperbolicity.lean} & 1{,}161 & 33 & Exact $\He_{2m}$ coeffs, Vieta, Thm.~\ref{thm:rvt} \\
+\texttt{OddMoments/AffineCovariance.lean} & 635 & 12 & Vandermonde, Hankel congruence, Thm.~\ref{thm:affine} \\
+\texttt{OddMoments/EulerAndRefTemp.lean} & 516 & 11 & Euler sign obstruction, Jacobi IVT, Thm.~\ref{thm:euler} \\
+\texttt{OddMoments/MainTheorems.lean} & 118 & 5 & Master integration of Thms.~\ref{thm:M5}--\ref{thm:euler} \\
+\texttt{OddMoments.lean} & 7 & 0 & Root library import \\
+\midrule
+\textbf{Total} & \textbf{5{,}460} & \textbf{206} & \textbf{18/18 \texttt{lake build} jobs, 0 \texttt{sorry}, core axioms} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the pure Lean~4.36.0 formalization (\texttt{lean\_odd\_moments/}).}
+\label{tab:modules}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Bandopadhyay2026}
+S.~Bandopadhyay,
+\emph{A one-parameter family of realizability-interior closures for odd-order kinetic moment systems},
+arXiv:2606.26032v2 (June 28, 2026), \url{https://arxiv.org/abs/2606.26032}.
+
+\bibitem{MorinMcDonald2025}
+W.~Morin and J.~G.~McDonald,
+\emph{Development of globally hyperbolic one-dimensional moment closures based on orthogonal polynomials},
+Journal of Computational Physics \textbf{523} (2025), 113659.
+\end{thebibliography}
+
+\end{document}

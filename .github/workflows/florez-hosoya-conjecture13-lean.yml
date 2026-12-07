@@ -56,3 +56,5 @@ jobs:
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" manuscript.pdf manuscript.tex florez_hosoya_conjecture13_lean4.zip verify.py --target "$GITHUB_SHA" --title "Hosoya Conjecture 13 v1.0.0 (provisional)" --notes-file README.md --prerelease --latest=false
           fi
+          # Refresh the standalone TeX asset if an earlier run created the tag.
+          gh release upload "$tag" manuscript.tex --clobber

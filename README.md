@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**163 research paper directories · 40 independent formalizations · 203 indexed projects**
+**164 research paper directories · 40 independent formalizations · 204 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 104 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 35 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 36 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -222,10 +222,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (21)
+### Quantum information and mathematical physics (22)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [SO2 — Two-bath Lindblad analytic infeasibility witnesses](papers/so2-lindblad-witnesses/) | 🟡 Provisional first explicit two-qubit dual witness and common-spectral-shape non-equilibrium no-go on an open parameter region; all-N equilibrium extension subject to the stated spectral hypotheses. Matches SO2's explicit-witness target; no official acceptance claimed. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/so2-lindblad-witnesses-v1.0.0) (CI-gated) | [![Lean algebraic scope](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/so2-lindblad-witnesses-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/so2-lindblad-witnesses-lean.yml) Supplied Lean 4.36.0 algebraic certificates; full GKSL/Redfield and spectral bridges not formalized. | 🥚 Pending |
 | [MO 518476 — Triangular-lattice line-defect spectrum](papers/mo518476-triangular-line-defect/) | Provisional first explicit all-coupling spectral phase diagram, gap thresholds A > 8 and A < −3; prior general guided-spectrum theory (2017, 2020). | v1.0.0 (CI-gated) | [![Lean algebraic scope](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo518476-triangular-line-defect-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo518476-triangular-line-defect-lean.yml) Pointwise identities, finite-box estimates and phase diagram; Hilbert-space spectrum bridge not encoded. | 🥚 Pending |
 | [PN6 — Three-copy SLD attainability](papers/pn6-three-copy-sld/) | Provisional first affirmative resolution: a rank-4 three-parameter model first saturates at three copies; exact rational separability certificates, one- and two-copy obstructions. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pn6-three-copy-sld-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/pn6-three-copy-sld-lean.yml) Exact algebraic certificates; quantum-mechanical bridge is in the manuscript. | 🥚 Pending |
 | [Exact all-copy qutrit Werner–Holevo output norm](papers/qutrit-werner-holevo-all-tensor-powers/) | Exact grouped determinant norm and maximal output operator norm for every copy count; regularized separable relative entropy and minimum output Rényi-infinity entropy both (log₂ 3)/2. Mathematical priority provisional. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/qutrit-werner-holevo-all-tensor-powers-v1.0.0) (replay-gated) | [Mathematical proof](papers/qutrit-werner-holevo-all-tensor-powers/paper.pdf); exact finite replay, not formalized in Lean. | 🐦‍🔥 **O** |

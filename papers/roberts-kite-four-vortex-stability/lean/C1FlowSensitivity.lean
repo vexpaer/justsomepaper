@@ -59,7 +59,7 @@ theorem c1_flow_initial_sensitivity
     (by simp) (fun u hu => (hg u ⟨hu.1,hu.2.le⟩).1) le_rfl
   intro u hu
   have hh := h u hu
-  rw [add_zero,sub_zero,gronwallBound_ε0,dist_eq_norm,dist_eq_norm] at hh
+  simp only [add_zero,sub_zero,gronwallBound_ε0,dist_eq_norm] at hh
   calc
     _ ≤ ‖f 0-g 0‖ * Real.exp ((K : ℝ)*u) := hh
     _ ≤ ‖f 0-g 0‖ * Real.exp ((K : ℝ)*T) :=
@@ -129,18 +129,19 @@ theorem c1_flow_time_quadratic_linearization
     intro x y
     rw [dist_eq_norm,dist_eq_norm,←map_sub]
     exact (A u).le_opNorm_of_le (mul_le_mul_of_nonneg_right hb (norm_nonneg _))
-  have hcomp := dist_le_of_approx_trajectories_ODE
-    (v := fun u => A u) (K := K)
+  have hcomp := dist_le_of_approx_trajectories_ODE_of_mem
+    (v := fun u => A u) (s := fun _ => (Set.univ : Set X)) (K := K)
     (f := fun u => f u-g u) (g := fun u => U u h)
     (f' := fun u => F u (f u)-F u (g u)) (g' := fun u => A u (U u h))
     (a := 0) (b := T) (δ := 0) (εf := E) (εg := 0)
-    hAK
+    (fun u hu => (hAK u hu).lipschitzOnWith)
     (fun u hu => (hd u hu).continuousAt.continuousWithinAt)
     (fun u hu => (hd u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt)
     (fun u hu => by simpa only [dist_eq_norm] using hdef u ⟨hu.1,hu.2.le⟩)
+    (by simp)
     (fun u hu => (hz u hu).continuousAt.continuousWithinAt)
     (fun u hu => (hz u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt)
-    (by simp) (by simp [hU0,h])
+    (by simp) (by simp) (by simp [hU0,h])
   intro u hu
   have hh := hcomp u hu
   rw [dist_eq_norm,add_zero,sub_zero] at hh

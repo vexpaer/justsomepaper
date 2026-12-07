@@ -1,0 +1,48 @@
+name: Ke Kiechle cyclotomic overlaps Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ke-kiechle-cyclotomic-overlaps/**'
+      - '.github/workflows/ke-kiechle-cyclotomic-overlaps-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/ke-kiechle-cyclotomic-overlaps/**'
+      - '.github/workflows/ke-kiechle-cyclotomic-overlaps-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build supplied algebraic formalization
+        run: |
+          unzip -q papers/ke-kiechle-cyclotomic-overlaps/cyclotomic_overlaps_lean.zip -d "$RUNNER_TEMP/ke-kiechle"
+          cd "$RUNNER_TEMP/ke-kiechle/cyclotomic_overlaps_lean"
+          lake clean
+          lake build
+          printf 'import CyclotomicOverlaps\n#print axioms CyclotomicOverlaps.ke_kiechle_remark_4_14\n#print axioms CyclotomicOverlaps.Ak_subset_Q2k\n' > Audit.lean
+          lake env lean Audit.lean | tee audit.txt
+          if grep -E 'sorryAx|Lean.ofReduceBool|native_decide' audit.txt; then exit 1; fi
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish verified artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view ke-kiechle-cyclotomic-overlaps-v1.0.0 >/dev/null 2>&1; then
+            gh release create ke-kiechle-cyclotomic-overlaps-v1.0.0 --target "$GITHUB_SHA" --title "Ke–Kiechle cyclotomic overlaps v1.0.0" --notes "Provisional first mathematical proof; Lean verifies abstract witness-transfer core, not the cyclotomic norm/prime-ideal bridge." papers/ke-kiechle-cyclotomic-overlaps/manuscript.pdf papers/ke-kiechle-cyclotomic-overlaps/manuscript.tex papers/ke-kiechle-cyclotomic-overlaps/cyclotomic_overlaps_lean.zip papers/ke-kiechle-cyclotomic-overlaps/verify_cyclotomic_overlaps.py
+          fi

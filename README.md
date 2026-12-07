@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**147 research paper directories · 36 independent formalizations · 183 indexed projects**
+**148 research paper directories · 36 independent formalizations · 184 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 13 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 14 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -172,10 +172,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐇 **D** |
 | [A321941 — Casoratian companion integrality](papers/bgg-a321941-ermakov-companion/) | New companion-series coefficient integrality, evenness and mod-32 congruence; the original BGG Conjecture 10 proof and parity are credited to prior work | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bgg-a321941-ermakov-companion-v1.0.0) | [![A321941](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bgg-a321941-lean.yml?branch=main&label=A321941)](https://github.com/vexpaer/justsomepaper/actions/workflows/bgg-a321941-lean.yml) | 🐈 **P** |
 
-### Number theory (13)
+### Number theory (14)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Ke–Kiechle Remark 4.14 — Cyclotomic overlaps](papers/ke-kiechle-cyclotomic-overlaps/) | Provisional first general proof of A_k ⊆ Q_{2k}; all k ≥ 1. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/ke-kiechle-cyclotomic-overlaps-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ke-kiechle-cyclotomic-overlaps-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/ke-kiechle-cyclotomic-overlaps-lean.yml) Algebraic witness-transfer theorem; norm/prime ideal bridge in manuscript only. | 🥚 Pending |
 | [Shannon–Ollerton Conjecture 5 — Fibonacci–Bernoulli recurrence](papers/shannon-ollerton-conjecture-5/) | Provisional first complete proof for all k ≥ 2; prior EGF and finite checks credited. | [v1.0.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/shannon-ollerton-conjecture-5-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/shannon-ollerton-conjecture-5-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/shannon-ollerton-conjecture-5-lean.yml) Full theorem; supplied Lean build passed. | 🥚 Pending |
 | [Luca Conjecture 1.2 — pair-product discriminant](papers/luca-fibonacci-discriminant-even-k/) | 🟡 Provisional corrected even-k formula and revised odd-k cluster proof (see revision review). | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/luca-fibonacci-discriminant-even-k-v1.0.0); v1.1.0 CI-gated | [![Lean support](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/luca-fibonacci-discriminant-revision-lean.yml?branch=main&label=Lean%20support)](https://github.com/vexpaer/justsomepaper/actions/workflows/luca-fibonacci-discriminant-revision-lean.yml) Partial algebra/counting only; no actual discriminant theorem. | 🥚 Pending |
 | [Münkel–Pehlivan–Williams Conjecture 1.14 — ternary quadratic forms](papers/munkel-pehlivan-williams-conjecture-1-14/) | 🟡 Provisional first complete unconditional proof of Conjecture 1.14; original Theorems 1.3/1.4 and the even-n bijection are credited as prior work. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/munkel-pehlivan-williams-conjecture-1-14-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/munkel-pehlivan-williams-conjecture-1-14-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/munkel-pehlivan-williams-conjecture-1-14-lean.yml) | 🐈 **P** |

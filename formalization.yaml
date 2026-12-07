@@ -1,41 +1,35 @@
 version: v0.4
 project:
-  name: Deterministic zombie number can decrease when attaching a leaf
-  description: For finite connected graphs, a single pendant attachment cannot increase the deterministic
-    zombie number and preserves one-zombie winnability. An explicit finite example falls from three to
-    two; no global minimality or first-disproof claim.
+  name: Exact counts and density limits of P-positions in Flatten
+  description: Counts for partitions with exactly or at most k parts, fixed-k probability
+    limits, and global decay.
   authors:
-  - Vexpaer
+  - Ximing Wang
   responsible_maintainers:
-  - Vexpaer
+  - Ximing Wang
   license: MIT
 classification:
   arxiv:
   - math.CO
   msc2020:
-  - 05C57
+  - 91A46
+  - 05A17
 sources:
-- title: A note on deterministic zombies
-  id: https://arxiv.org/abs/2008.03587v3
+- title: The Game of Flatten
+  id: https://doi.org/10.5281/zenodo.24474225
   authors:
-  - Valentin Bartier
-  - Laurine Bénéteau
-  - Marthe Bonamy
-  - Hoang La
-  - Jonathan Narboni
+  - Takanori Hida
   relationship: background
-- title: Pinned original Lean implementation
-  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip
+- title: Pinned substantive Lean development
+  id: https://github.com/vexpaer/justsomepaper/blob/305879b9a2712dc5c124311d758df0f9cf984492/papers/flatten-ppositions/FlattenGame.lean
   relationship: adapts
-  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
-    a comparison wrapper.
-- title: Prior cactus counterexample, verification summary
-  id: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md
-  relationship: background
+  type: formalization
+  note: Original Lean Git blob f8be188720c220a59a6e089d04d97ca0cf4fc405; MIT authorized
+    for this source and isolated derivative Lean only. Cited mathematics, Mathlib,
+    PDF and manuscript rights are separate.
 status:
-  scope: For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie
-    number and preserves one-zombie winnability. An explicit finite example falls from three to two; no
-    global minimality or first-disproof claim.
+  scope: Counts and probability limit statements in the first group of questions;
+    no claims about other variants or a separate formal big-O theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -47,27 +41,50 @@ automation:
   - method: agent
     models: []
     framework: OpenAI assistant
-    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
-      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+    tool_setup: Separated the archived project into Lean modules and ran an independent
+      axioms and type audit.
   spend_usd: not tracked
+  notes: Original formalization AI-assisted; this pack was built, split and audited
+    with OpenAI assistance. Ximing Wang maintains the isolated Lean snapshot and authorized
+    MIT redistribution of the included Lean.
 review:
   status: self-assessed
-  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
-    the proof-side declarations. No official registry verification or submission.
+  notes: Locally built and audited; no official Palomar preflight or submission.
 alignment:
-  namespace: ZombiePendant
+  namespace: FlattenGame
   statements:
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_addPendant
+  - source: Matching P-position declaration in pinned original Lean source.
+    lean: FlattenGame.card_ppos_partsEq
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant
+  - source: Matching P-position declaration in pinned original Lean source.
+    lean: FlattenGame.card_ppos_partsLe
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved
+  - source: Matching P-position declaration in pinned original Lean source.
+    lean: FlattenGame.card_ppos_partsAll
     module: Solution
     status: proved
-repository:
-  role: substantive-development
+  - source: Matching P-position declaration in pinned original Lean source.
+    lean: FlattenGame.prob_partsEq_tendsto
+    module: Solution
+    status: proved
+  - source: Matching P-position declaration in pinned original Lean source.
+    lean: FlattenGame.prob_partsLe_tendsto
+    module: Solution
+    status: proved
+  - source: Matching P-position declaration in pinned original Lean source.
+    lean: FlattenGame.limit_k_bounds
+    module: Solution
+    status: proved
+  - source: Matching P-position declaration in pinned original Lean source.
+    lean: FlattenGame.limit_k_tendsto_zero
+    module: Solution
+    status: proved
+  - source: Matching P-position declaration in pinned original Lean source.
+    lean: FlattenGame.prob_partsAll_tendsto_zero
+    module: Solution
+    status: proved
+fidelity:
+  divergences: Counts and probability limit statements in the first group of questions;
+    no claims about other variants or a separate formal big-O theorem.

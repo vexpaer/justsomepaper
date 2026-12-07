@@ -2,13 +2,30 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "FlattenGame.card_ppos_partsEq",
+    "FlattenGame.card_ppos_partsLe",
+    "FlattenGame.card_ppos_partsAll",
+    "FlattenGame.prob_partsEq_tendsto",
+    "FlattenGame.prob_partsLe_tendsto",
+    "FlattenGame.limit_k_bounds",
+    "FlattenGame.limit_k_tendsto_zero",
+    "FlattenGame.prob_partsAll_tendsto_zero"
   ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "FlattenGame.expNegPartial",
+    "FlattenGame.cThresh",
+    "FlattenGame.isPart",
+    "FlattenGame.minPart",
+    "FlattenGame.ValidMove",
+    "FlattenGame.IsPPos",
+    "FlattenGame.addMToAll",
+    "FlattenGame.partsLe",
+    "FlattenGame.partsEq",
+    "FlattenGame.partsAll"
   ]
 }

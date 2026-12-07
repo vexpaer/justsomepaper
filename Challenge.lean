@@ -1,106 +1,128 @@
 module
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.List.Sort
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace ZombiePendant
+open Filter Topology BigOperators
+
+namespace FlattenGame
+noncomputable def expNegPartial (k : ℕ) : ℝ :=
+  ∑ j ∈ Finset.range k, (-1 : ℝ) ^ j / (j.factorial : ℝ)
+
+noncomputable def cThresh (k : ℕ) : ℝ :=
+  (-1 : ℝ) ^ k * ((k - 1).factorial : ℝ) * (Real.exp (-1) - expNegPartial k)
+
+def isPart (l : List ℕ) : Prop :=
+  l.Pairwise (· ≥ ·) ∧ ∀ x ∈ l, 0 < x
+
+def minPart (l : List ℕ) : ℕ := l.getLastD 0
+
+def ValidMove (l l' : List ℕ) : Prop :=
+  isPart l ∧ isPart l' ∧ l ≠ [] ∧ l' ≠ [] ∧
+  l'.sum = l.sum ∧
+  l.length < l'.length ∧
+  (∀ i < l.length, l'.getD i 0 ≤ l.getD i 0) ∧
+  (∀ i, l.length - 1 ≤ i → i < l'.length - 1 → l'.getD i 0 = minPart l) ∧
+  (l'.getD (l'.length - 1) 0 < minPart l → ∀ i < l'.length - 1, l'.getD i 0 = minPart l)
+
+lemma len_le_sum {l : List ℕ} (hp : isPart l) : l.length ≤ l.sum := by
+  induction l with
+  | nil => simp
+  | cons a t ih =>
+    have hpos := hp.2 a (by simp)
+    have ht : isPart t := ⟨(List.pairwise_cons.1 hp.1).2, fun x hx => hp.2 x (by simp [hx])⟩
+    simp only [List.length_cons, List.sum_cons]
+    have h := ih ht
+    omega
 
 
-/-- A finite simple undirected graph on vertex set `Fin n`. -/
-structure FinGraph (n : Nat) where
-  adj : Fin n → Fin n → Bool
-  symm : ∀ u v, adj u v = adj v u
-  irrefl : ∀ u, adj u u = false
+theorem validMove_wf : WellFounded (fun l' l => ValidMove l l') := by
+  refine Subrelation.wf (r := InvImage (· < ·) (fun l : List ℕ => l.sum - l.length)) ?_
+    (InvImage.wf _ Nat.lt_wfRel.wf)
+  intro l' l h
+  obtain ⟨hpl, hpl', _, _, hsum, hlen, _, _, _⟩ := h
+  have hle' := len_le_sum hpl'
+  show l'.sum - l'.length < l.sum - l.length
+  omega
 
-namespace FinGraph
+def IsPPos : List ℕ → Prop :=
+  validMove_wf.fix (fun l ih => ∀ l', (h : ValidMove l l') → ¬ ih l' h)
 
-variable {n : Nat}
-def HasWalk (G : FinGraph n) : Nat → Fin n → Fin n → Prop
-  | 0, u, v => u = v
-  | d + 1, u, v => ∃ w : Fin n, G.adj u w = true ∧ G.HasWalk d w v
+def addMToAll (k m : ℕ) (l : List ℕ) : List ℕ :=
+  (l ++ List.replicate (k - l.length) 0).map (· + m)
 
-def hasWalkBool (G : FinGraph n) : Nat → Fin n → Fin n → Bool
-  | 0, u, v => u == v
-  | d + 1, u, v =>
-    (List.finRange n).any (fun w => G.adj u w && G.hasWalkBool d w v)
+def partsLe : ℕ → ℕ → Finset (List ℕ)
+  | 0, _ => {[]}
+  | _ + 1, 0 => ∅
+  | n + 1, k + 1 =>
+      partsLe (n + 1) k ∪
+      if k ≤ n then (partsLe (n - k) (k + 1)).image (addMToAll (k + 1) 1) else ∅
+termination_by n k => n + k
 
-def Connected (G : FinGraph n) : Prop :=
-  ∀ u v : Fin n, ∃ d : Nat, d < n ∧ G.HasWalk d u v
+def partsEq (n k : ℕ) : Finset (List ℕ) :=
+  (partsLe n k).filter (fun l => l.length = k)
 
-def distAux (G : FinGraph n) (u v : Fin n) : Nat → Nat → Nat
-  | _, 0 => n
-  | k, fuel + 1 =>
-    if G.hasWalkBool k u v then k else G.distAux u v (k + 1) fuel
+def partsAll (n : ℕ) : Finset (List ℕ) :=
+  partsLe n n
 
-def dist (G : FinGraph n) (u v : Fin n) : Nat :=
-  G.distAux u v 0 n
 
-def IsGeodesicStep (G : FinGraph n) (u u' s : Fin n) : Prop :=
-  if u = s then u' = s else G.adj u u' = true ∧ G.dist u' s + 1 = G.dist u s
+theorem card_ppos_partsEq (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) :
+    ((partsEq n k).filter (fun l => @decide (IsPPos l) (Classical.propDecidable _))).card =
+      if k * (Nat.floor (cThresh k * (n : ℝ)) + 1) ≤ n
+      then (partsLe (n - k * (Nat.floor (cThresh k * (n : ℝ)) + 1)) k).card
+      else 0 := by
+  sorry
 
-def IsSurvivorStep (G : FinGraph n) (s s' : Fin n) : Prop :=
-  s' = s ∨ G.adj s s' = true
+theorem card_ppos_partsLe (n k : ℕ) (hn : 1 ≤ n) :
+    ((partsLe n k).filter (fun l => @decide (IsPPos l) (Classical.propDecidable _))).card =
+      ∑ j ∈ Finset.Icc 1 k,
+        if j * (Nat.floor (cThresh j * (n : ℝ)) + 1) ≤ n
+        then (partsLe (n - j * (Nat.floor (cThresh j * (n : ℝ)) + 1)) j).card
+        else 0 := by
+  sorry
 
-inductive ZombiesWinFrom (G : FinGraph n) (k : Nat) : (Fin k → Fin n) → Fin n → Prop where
-  | captured {pos : Fin k → Fin n} {s : Fin n} :
-      (∃ i : Fin k, pos i = s) → ZombiesWinFrom G k pos s
-  | captureStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∃ i : Fin k, pos' i = s) →
-      ZombiesWinFrom G k pos s
-  | continueStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∀ s' : Fin n, G.IsSurvivorStep s s' → ZombiesWinFrom G k pos' s') →
-      ZombiesWinFrom G k pos s
+theorem card_ppos_partsAll (n : ℕ) (hn : 1 ≤ n) :
+    ((partsAll n).filter (fun l => @decide (IsPPos l) (Classical.propDecidable _))).card =
+      ∑ j ∈ Finset.Icc 1 n,
+        if j * (Nat.floor (cThresh j * (n : ℝ)) + 1) ≤ n
+        then (partsLe (n - j * (Nat.floor (cThresh j * (n : ℝ)) + 1)) j).card
+        else 0 := by
+  sorry
 
-def ZombiesWin (G : FinGraph n) (k : Nat) : Prop :=
-  ∃ pos₀ : Fin k → Fin n, ∀ s : Fin n, G.ZombiesWinFrom k pos₀ s
+theorem prob_partsEq_tendsto (k : ℕ) (hk : 1 ≤ k) :
+    Tendsto (fun n : ℕ =>
+      (((partsEq n k).filter (fun l => @decide (IsPPos l) (Classical.propDecidable _))).card : ℝ) /
+      ((partsEq n k).card : ℝ)) atTop (𝓝 ((cThresh (k + 1)) ^ (k - 1))) := by
+  sorry
 
-def addPendant (G : FinGraph n) (v : Fin n) : FinGraph (n + 1) where
-  adj x y :=
-    if hx : x.val < n then
-      if hy : y.val < n then G.adj ⟨x.val, hx⟩ ⟨y.val, hy⟩
-      else x.val == v.val
-    else
-      if hy : y.val < n then y.val == v.val
-      else false
-  symm x y := by
-    by_cases hx : x.val < n <;> by_cases hy : y.val < n
-    · simp only [hx, hy, ↓reduceDIte]; exact G.symm _ _
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-  irrefl x := by
-    by_cases hx : x.val < n
-    · simp only [hx, ↓reduceDIte]; exact G.irrefl _
-    · simp only [hx, ↓reduceDIte]
-end FinGraph
+theorem prob_partsLe_tendsto (k : ℕ) (hk : 1 ≤ k) :
+    Tendsto (fun n : ℕ =>
+      (((partsLe n k).filter (fun l => @decide (IsPPos l) (Classical.propDecidable _))).card : ℝ) /
+      ((partsLe n k).card : ℝ)) atTop (𝓝 ((cThresh (k + 1)) ^ (k - 1))) := by
+  sorry
 
-end ZombiePendant
+theorem limit_k_bounds (k : ℕ) (hk : 2 ≤ k) :
+    (1 / ((k : ℝ) + 2)) ^ (k - 1) < (cThresh (k + 1)) ^ (k - 1) ∧
+    (cThresh (k + 1)) ^ (k - 1) < (1 / ((k : ℝ) + 1)) ^ (k - 1) := by
+  sorry
 
-namespace ZombiePendant
+theorem limit_k_tendsto_zero :
+    Tendsto (fun k : ℕ => (cThresh (k + 1)) ^ (k - 1)) atTop (𝓝 0) := by
+  sorry
 
-namespace FinGraph
+theorem prob_partsAll_tendsto_zero :
+    Tendsto (fun n : ℕ =>
+      (((partsAll n).filter (fun l => @decide (IsPPos l) (Classical.propDecidable _))).card : ℝ) /
+      ((partsAll n).card : ℝ)) atTop (𝓝 0) := by
+  sorry
 
-variable {n : Nat}
-
-theorem zombiesWin_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) (k : Nat)
-    (hW : G.ZombiesWin k) : (G.addPendant v).ZombiesWin k := by sorry
-
-theorem zombiesWin_one_iff_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) :
-    (G.addPendant v).ZombiesWin 1 ↔ G.ZombiesWin 1 := by sorry
-
-end FinGraph
-
-namespace Counterexample
-
-open FinGraph
-
-theorem bartier_et_al_question_4_1_disproved :
-    ∃ (n : Nat) (G : FinGraph n) (v : Fin n),
-      G.Connected ∧
-      (¬ G.ZombiesWin 2 ∧ G.ZombiesWin 3) ∧
-      (¬ (G.addPendant v).ZombiesWin 1 ∧ (G.addPendant v).ZombiesWin 2) := by sorry
-
-end Counterexample
-
-end ZombiePendant
+end FlattenGame

@@ -12,6 +12,7 @@ def splitSite {n : ℕ} (j : Fin n) : QWord n ≃ BellRest j × Fin 3 where
   toFun a := (⟨Function.update a j 0,Function.update_self _ _ _⟩,a j)
   invFun p := Function.update p.1.val j p.2
   left_inv a := by
+    change Function.update (Function.update a j 0) j (a j)=a
     rw [Function.update_idem]
     exact Function.update_eq_self_iff.mpr rfl
   right_inv p := by
@@ -160,13 +161,28 @@ theorem odd_rows_stationarity (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
   change B y z w=B y z x*(star x ⬝ᵥ w) at hyz
   rw [hs23 x y z] at hxz
   rw [hs23 y x z,hs12 x y z,neg_neg] at hyz
+  have hyx : B y x w = -(B x y z*(star z ⬝ᵥ w)) := by
+    rw [hs12 x y w,hxy]
+  have hzx : B z x w = B x y z*(star y ⬝ᵥ w) := by
+    rw [hs12 x z w,hxz,neg_mul,neg_neg]
+  have hzy : B z y w = -(B x y z*(star x ⬝ᵥ w)) := by
+    rw [hs12 y z w,hyz]
+  have hxx : B x x w=0 := determinantTri_odd_repeat m x w
+  have hyy : B y y w=0 := determinantTri_odd_repeat m y w
+  have hzz : B z z w=0 := determinantTri_odd_repeat m z w
   fin_cases i <;> fin_cases j <;>
-    norm_num [Fin.sum_univ_three,eps,h0,h1,h2] <;>
-    try rw [show B x x w=0 from determinantTri_odd_repeat m x w] <;>
-    try rw [show B y y w=0 from determinantTri_odd_repeat m y w] <;>
-    try rw [show B z z w=0 from determinantTri_odd_repeat m z w] <;>
-    try rw [hs12 x y w] <;> try rw [hs12 x z w] <;> try rw [hs12 y z w] <;>
-    try rw [hxy] <;> try rw [hxz] <;> try rw [hyz] <;> ring
+    norm_num [Fin.sum_univ_three,eps,h0,h1,h2]
+  all_goals first
+    | exact hxx
+    | exact hyy
+    | exact hzz
+    | exact hxy
+    | simpa only [neg_mul] using hxz
+    | exact hyz
+    | exact hyx
+    | exact hzx
+    | exact hzy
+
 
 noncomputable def siteCubic {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
     (j : Fin n) : CubicCoeffs :=

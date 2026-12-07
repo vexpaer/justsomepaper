@@ -545,7 +545,8 @@ theorem section_implicit_time [CompleteSpace X]
     have h1 : (ψ (y,0)).1 = y := congrArg Prod.fst hy
     have h2 : G (ψ (y,0)) = 0 := congrArg Prod.snd hy
     change G (y,(ψ (y,0)).2) = 0
-    rw [←h1]
+    have hp : (y,(ψ (y,0)).2) = ψ (y,0) := Prod.ext h1.symm rfl
+    rw [hp]
     exact h2
   refine ⟨τ,hτ0,hτ,?_⟩
   have h := (hψd.comp x ((hasStrictFDerivAt_id x).prodMk

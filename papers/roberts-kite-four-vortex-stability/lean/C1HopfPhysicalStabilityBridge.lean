@@ -1,3 +1,4 @@
+import FlowLinearApprox
 import C1HopfPhysicalTwist
 import C1HopfAnalyticStandard
 import Mathlib.Analysis.Asymptotics.Defs
@@ -695,5 +696,60 @@ theorem c1_hopf_physical_normal_form_field_perturbation :
   dsimp only
   intro M hM
   exact c1_canonical_field_perturbation_scaled hE hN hR hM
+
+
+/-- A bounded region in scaled normal-form coordinates. This definition
+also accommodates anisotropically scaled subsets of the region. -/
+def c1ScaledDomain (s M : ℝ) : Set C1Phase :=
+  {x | ∃ y : C1Phase, ‖y‖ ≤ M ∧ x = s • y}
+
+/-- A direct finite-time comparison between the exact analytic
+Hamiltonian and its quartic model. The field error is fifth order
+uniformly on the scaled domain. The time dependence of the Grönwall
+factor is kept explicit; this is not a long-return-time estimate. -/
+theorem c1_canonical_scaled_flow_compare {E N : C1Phase → ℝ}
+    (hE : AnalyticAt ℝ E 0) (hN : AnalyticAt ℝ N 0)
+    (hR : C1ScalarOrder (fun x => E x - N x) 6) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ s : ℝ, 0 < s → s < δ →
+        ∀ (K : NNReal) (T : ℝ) (f g : ℝ → C1Phase),
+          LipschitzOnWith K (c1CanonicalHamiltonianField N) (c1ScaledDomain s M) →
+          (∀ τ ∈ Set.Icc 0 T, f τ ∈ c1ScaledDomain s M ∧
+            HasDerivAt f (c1CanonicalHamiltonianField E (f τ)) τ) →
+          (∀ τ ∈ Set.Icc 0 T, g τ ∈ c1ScaledDomain s M ∧
+            HasDerivAt g (c1CanonicalHamiltonianField N (g τ)) τ) →
+          f 0 = g 0 →
+          ∀ τ ∈ Set.Icc 0 T,
+            dist (f τ) (g τ) ≤ gronwallBound 0 K (C*s^5) τ := by
+  obtain ⟨C,δ,hC,hδ,hbounds⟩ := c1_canonical_field_perturbation_scaled hE hN hR hM
+  refine ⟨C,δ,hC,hδ,?_⟩
+  intro s hs hsδ K T f g hLip hf hg h0
+  apply flow_compare_local hLip hf hg
+  · intro x hx
+    obtain ⟨y,hy,rfl⟩ := hx
+    exact (hbounds s hs hsδ y hy).1
+  · rw [h0,dist_self]
+
+/-- The exact canonical Jacobian at one state is close to the reference
+Jacobian at another state in the same scaled domain. This is the input
+to the variational comparison, after the state trajectories have been
+compared. -/
+theorem c1_canonical_scaled_jacobian_compare {E N : C1Phase → ℝ}
+    (hE : AnalyticAt ℝ E 0) (hN : AnalyticAt ℝ N 0)
+    (hR : C1ScalarOrder (fun x => E x - N x) 6) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ s : ℝ, 0 < s → s < δ → ∀ L : NNReal,
+        LipschitzOnWith L (fderiv ℝ (c1CanonicalHamiltonianField N)) (c1ScaledDomain s M) →
+        ∀ x ∈ c1ScaledDomain s M, ∀ y ∈ c1ScaledDomain s M,
+          ‖fderiv ℝ (c1CanonicalHamiltonianField E) x -
+            fderiv ℝ (c1CanonicalHamiltonianField N) y‖ ≤ C*s^4 + L * dist x y := by
+  obtain ⟨C,δ,hC,hδ,hbounds⟩ := c1_canonical_field_perturbation_scaled hE hN hR hM
+  refine ⟨C,δ,hC,hδ,?_⟩
+  intro s hs hsδ L hLip x hx y hy
+  apply flow_jacobian_mismatch (U := c1ScaledDomain s M) ?_ hLip hx hy
+  intro z hz
+  obtain ⟨w,hw,rfl⟩ := hz
+  exact (hbounds s hs hsδ w hw).2
+
 
 end KiteDynamics

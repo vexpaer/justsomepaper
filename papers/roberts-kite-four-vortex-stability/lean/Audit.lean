@@ -629,3 +629,6 @@ import C1Global
 #print axioms KiteDynamics.flow_compare_local
 #print axioms KiteDynamics.flow_compare_variations
 #print axioms KiteDynamics.flow_jacobian_mismatch
+
+#print axioms KiteDynamics.c1_canonical_scaled_flow_compare
+#print axioms KiteDynamics.c1_canonical_scaled_jacobian_compare

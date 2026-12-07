@@ -1,0 +1,52 @@
+name: MO515405 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo515405-abelian-pgroup-orbit-poset/**'
+      - '.github/workflows/mo515405-abelian-pgroup-orbit-poset-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mo515405-abelian-pgroup-orbit-poset/**'
+      - '.github/workflows/mo515405-abelian-pgroup-orbit-poset-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          unzip -q 'papers/mo515405-abelian-pgroup-orbit-poset/MO515405_Lean_Source.zip' -d "$RUNNER_TEMP/mo515405"
+          cd "$RUNNER_TEMP/mo515405"
+          if grep -RInE '^[[:space:]]*axiom[[:space:]]' --include='*.lean' .; then exit 1; fi
+          lake clean
+          lake build 2>&1 | tee build.log
+          printf '%s\n' 'import MO515405.Main' '#print axioms MO515405.mo515405_classification' '#print axioms MO515405.mo515405_negative_answer' '#print axioms MO515405.mo515405_not_even_lattice' '#print axioms MO515405.mo515405_gap_le_one_iso' > Audit.lean
+          lake env lean Audit.lean 2>&1 | tee axioms.log
+          if grep -E 'sorryAx|warning:.*sorry' build.log axioms.log; then exit 1; fi
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo515405-abelian-pgroup-orbit-poset-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'MO 515405 — Abelian p-group subgroup orbit posets v1.0.0' --notes-file 'papers/mo515405-abelian-pgroup-orbit-poset/PRIORITY.md' 'papers/mo515405-abelian-pgroup-orbit-poset/MO515405_Abelian_pGroup_Orbit_Poset.pdf' 'papers/mo515405-abelian-pgroup-orbit-poset/MO515405_Abelian_pGroup_Orbit_Poset.tex' 'papers/mo515405-abelian-pgroup-orbit-poset/MO515405_Lean_Source.zip' 'papers/mo515405-abelian-pgroup-orbit-poset/verify_mo515405.py'
+          fi

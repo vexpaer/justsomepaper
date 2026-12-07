@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**150 research paper directories · 36 independent formalizations · 186 indexed projects**
+**151 research paper directories · 36 independent formalizations · 187 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 16 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 17 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -38,10 +38,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 511568 — Iterated free extensions by adjunction residues](papers/mo511568-adjunction-residues/) | Provisional first Q2 binary stabilization dichotomy and Q3 torsion-free unit counterexample; Q1 edge-locality and prior-art discussion. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo511568-adjunction-residues-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511568-adjunction-residues-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511568-adjunction-residues-lean.yml) One-step obstruction and explicit counterexample; full tower induction not encoded. | 🥚 Pending |
 | [MO 514527 — Int-construction biproducts](papers/mo514527-int-construction-biproducts/) | Provisional original no-shift graded-vector-space counterexample (prime dimension 5); general nonpreservation prior (Hoshino–Katsumata 2009). Not a complete characterization; original denominator hypothesis has a quantifier defect. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514527-int-construction-biproducts-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514527-int-construction-biproducts-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514527-int-construction-biproducts-lean.yml) Concrete graded matrix model only; categorical bridge unformalized. | 🥚 Pending |
 
-### Group theory (6)
+### Group theory (7)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [MO 515405 — Abelian p-group subgroup orbit posets](papers/mo515405-abelian-pgroup-orbit-poset/) | Provisional first complete distributive-lattice classification: exponent gap ≤ 1; Young-lattice product and minimal counterexamples. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo515405-abelian-pgroup-orbit-poset-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo515405-abelian-pgroup-orbit-poset-lean.yml) Supplied Lean 4.36.0 build passed; CI verifies. | 🥚 Pending |
 | [Lucchini Questions 4.3 & 5.1 — generalized generating graphs](papers/lucchini-generating-graph/) | Provisional first complete affirmative answers: arbitrary component counts for every prime and arbitrary connected diameters for finite 2-groups. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/lucchini-generating-graph-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/lucchini-generating-graph-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/lucchini-generating-graph-lean.yml) | 🐈 **P** |
 | [MO 512552 — Normal subgroup densities](papers/mo512552-normal-subgroup-density/) | Provisional first complete resolution: every real in [0,1] occurs as an asymptotic normal-subgroup density of an infinite residually finite group | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo512552-normal-subgroup-density-v1.0.0) | [![MO 512552](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo512552-normal-subgroup-density-lean.yml?branch=main&label=MO%20512552)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo512552-normal-subgroup-density-lean.yml) | 🦌 **A** |
 | [MO 495690 — Frobenius embedding obstruction](papers/mo495690-frobenius-embedding/) | Provisional first counterexample family to the current Hall-π-restricted Question 1: for p=3 and q≡1 (mod 3) with (q−1)₂′>3, K_q has no automorphism of order \|C\|. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo495690-frobenius-embedding-v1.0.0) | [![MO 495690](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo495690-frobenius-embedding-lean.yml?branch=main&label=MO%20495690)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo495690-frobenius-embedding-lean.yml) | 🐈 **P** |

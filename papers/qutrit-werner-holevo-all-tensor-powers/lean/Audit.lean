@@ -20,3 +20,8 @@ import QutritCore
 #print axioms QutritWernerHolevo.centered_cubic_unit
 #print axioms QutritWernerHolevo.centered_svd_delta_bound
 #print axioms QutritWernerHolevo.channel_scalar_values
+#print axioms QutritWernerHolevo.sumN_eq_sum_fin
+#print axioms QutritWernerHolevo.gram36_positive
+#print axioms QutritWernerHolevo.gram_square_certificate
+#print axioms QutritWernerHolevo.gram_square_real
+#print axioms QutritWernerHolevo.casimir_quadratic_bound

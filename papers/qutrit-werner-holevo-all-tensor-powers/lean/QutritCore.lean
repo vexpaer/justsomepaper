@@ -640,4 +640,144 @@ theorem casimir_polynomial (i : Fin 36) :
 
 theorem casimir_trace : sumN 36 (fun i => K8 i i) = -48 := by decide
 
+
+open scoped BigOperators
+
+/-- Connect the executable integer sums to mathematical finite sums. -/
+theorem sumN_eq_sum_fin (n : ℕ) (f : ℕ → ℤ) :
+    sumN n f = ∑ i : Fin n, f i.val := by
+  induction n with
+  | zero => simp [sumN]
+  | succ n ih =>
+    rw [Fin.sum_univ_castSucc]
+    simp only [Fin.val_castSucc, Fin.val_last]
+    change (List.range (n+1)).foldl (fun s i => s+f i) 0 = _
+    rw [List.range_succ, List.foldl_append]
+    change sumN n f + f n = _
+    rw [ih]
+
+def diffK (i j : ℕ) : ℤ := K8 i j - 6*diag i j
+
+def metricWeight (i : ℕ) : ℤ := if i < 8 then g i else 0
+
+theorem gram36_positive (i : Fin 36) : 0 < gram36 i.val := by
+  fin_cases i <;> decide
+
+/-- Direct weighted Gram certificate:
+    (8K-6I)^T D (8K-6I) = 10 D(6I-8K)+12 vv^T,
+    where v is the weighted metric coordinate vector. -/
+theorem gram_square_certificate (i : Fin 36) :
+    ∀ j : Fin 36,
+      sumN 36 (fun l => gram36 l * diffK l i.val * diffK l j.val) =
+        10*gram36 i.val*(6*diag i.val j.val-K8 i.val j.val) +
+        12*metricWeight i.val*metricWeight j.val := by
+  fin_cases i <;> decide
+
+theorem gram_square_real (i j : Fin 36) :
+    (∑ l : Fin 36, (gram36 l.val:ℝ)*(diffK l.val i.val:ℝ)*
+      (diffK l.val j.val:ℝ)) =
+      10*(gram36 i.val:ℝ)*(6*(diag i.val j.val:ℝ)-(K8 i.val j.val:ℝ)) +
+      12*(metricWeight i.val:ℝ)*(metricWeight j.val:ℝ) := by
+  have h := gram_square_certificate i j
+  rw [sumN_eq_sum_fin] at h
+  have hc := congrArg (fun z : ℤ => (z:ℝ)) h
+  push_cast at hc
+  exact hc
+
+/-- Actual real quadratic-form bound on the 36-dimensional symmetric square,
+    orthogonal to the metric vector. This is the scaled Casimir bound
+    K ≤ 3/4 on that subspace, not merely a check of its characteristic roots. -/
+theorem casimir_quadratic_bound (w : Fin 36 → ℝ)
+    (horth : ∑ i : Fin 36, (metricWeight i.val:ℝ)*w i = 0) :
+    (∑ i : Fin 36, ∑ j : Fin 36,
+      (gram36 i.val:ℝ)*w i*(K8 i.val j.val:ℝ)*w j)
+      ≤ 6*∑ i : Fin 36, (gram36 i.val:ℝ)*(w i)^2 := by
+  have hnon : 0 ≤ ∑ l : Fin 36, (gram36 l.val:ℝ)*
+      (∑ i : Fin 36, (diffK l.val i.val:ℝ)*w i)^2 := by
+    apply Finset.sum_nonneg
+    intro l _
+    have hd : 0 ≤ (gram36 l.val:ℝ) := by
+      exact_mod_cast (le_of_lt (gram36_positive l))
+    exact mul_nonneg hd (sq_nonneg _)
+  have hdiag :
+      (∑ i : Fin 36, ∑ j : Fin 36,
+        (gram36 i.val:ℝ)*(diag i.val j.val:ℝ)*w i*w j) =
+      ∑ i : Fin 36, (gram36 i.val:ℝ)*(w i)^2 := by
+    apply Finset.sum_congr rfl
+    intro i _
+    have hterm (j : Fin 36) :
+        (gram36 i.val:ℝ)*(diag i.val j.val:ℝ)*w i*w j =
+          if i=j then (gram36 i.val:ℝ)*(w i)^2 else 0 := by
+      by_cases h : i=j
+      · subst j
+        simp [diag,pow_two] <;> ring
+      · have hv : i.val ≠ j.val := fun hh => h (Fin.ext hh)
+        simp [diag,hv,h]
+    simp_rw [hterm]
+    simp
+  have hmetric :
+      (∑ i : Fin 36, ∑ j : Fin 36,
+        (metricWeight i.val:ℝ)*(metricWeight j.val:ℝ)*w i*w j) =
+      (∑ i : Fin 36, (metricWeight i.val:ℝ)*w i)^2 := by
+    rw [pow_two, Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  have hsq :
+      (∑ l : Fin 36, (gram36 l.val:ℝ)*
+        (∑ i : Fin 36, (diffK l.val i.val:ℝ)*w i)^2) =
+      ∑ i : Fin 36, ∑ j : Fin 36,
+        (10*(gram36 i.val:ℝ)*(6*(diag i.val j.val:ℝ)-(K8 i.val j.val:ℝ)) +
+        12*(metricWeight i.val:ℝ)*(metricWeight j.val:ℝ))*w i*w j := by
+    calc
+      _ = ∑ l : Fin 36, ∑ i : Fin 36, ∑ j : Fin 36,
+          (gram36 l.val:ℝ)*(diffK l.val i.val:ℝ)*
+          (diffK l.val j.val:ℝ)*w i*w j := by
+        apply Finset.sum_congr rfl
+        intro l _
+        simp only [pow_two, Finset.mul_sum, Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro i _
+        apply Finset.sum_congr rfl
+        intro j _
+        ring
+      _ = ∑ i : Fin 36, ∑ j : Fin 36, ∑ l : Fin 36,
+          (gram36 l.val:ℝ)*(diffK l.val i.val:ℝ)*
+          (diffK l.val j.val:ℝ)*w i*w j := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Finset.sum_comm]
+      _ = ∑ i : Fin 36, ∑ j : Fin 36,
+          (∑ l : Fin 36, (gram36 l.val:ℝ)*(diffK l.val i.val:ℝ)*
+            (diffK l.val j.val:ℝ))*w i*w j := by
+        simp only [Finset.sum_mul]
+      _ = _ := by simp_rw [gram_square_real]
+  have hlin :
+      (∑ i : Fin 36, ∑ j : Fin 36,
+        (10*(gram36 i.val:ℝ)*(6*(diag i.val j.val:ℝ)-(K8 i.val j.val:ℝ)) +
+          12*(metricWeight i.val:ℝ)*(metricWeight j.val:ℝ))*w i*w j) =
+      60*(∑ i : Fin 36, ∑ j : Fin 36,
+        (gram36 i.val:ℝ)*(diag i.val j.val:ℝ)*w i*w j) -
+      10*(∑ i : Fin 36, ∑ j : Fin 36,
+        (gram36 i.val:ℝ)*w i*(K8 i.val j.val:ℝ)*w j) +
+      12*(∑ i : Fin 36, ∑ j : Fin 36,
+        (metricWeight i.val:ℝ)*(metricWeight j.val:ℝ)*w i*w j) := by
+    calc
+      _ = ∑ i : Fin 36, ∑ j : Fin 36,
+          (60*((gram36 i.val:ℝ)*(diag i.val j.val:ℝ)*w i*w j) -
+          10*((gram36 i.val:ℝ)*w i*(K8 i.val j.val:ℝ)*w j) +
+          12*((metricWeight i.val:ℝ)*(metricWeight j.val:ℝ)*w i*w j)) := by
+        apply Finset.sum_congr rfl
+        intro i _
+        apply Finset.sum_congr rfl
+        intro j _
+        ring
+      _ = _ := by simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum]
+  rw [hsq,hlin,hdiag,hmetric,horth] at hnon
+  linarith only [hnon]
+
 end QutritWernerHolevo

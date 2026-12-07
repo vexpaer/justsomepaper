@@ -883,7 +883,7 @@ theorem c1_hopf_slow_remainder_bounds {R : C1Phase → ℝ}
     calc
       _ ≤ ‖P‖ * ‖F (S y)‖ := P.le_opNorm _
       _ ≤ (ρ^3)⁻¹ * (A*ρ^5) := mul_le_mul hP hXS (norm_nonneg _) (by positivity)
-      _ = A*ρ^2 := by field_simp [hρ.ne']; ring
+      _ = A*ρ^2 := by field_simp [hρ.ne'] <;> ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)
   · rw [c1_hopf_slow_pullback_fderiv hFd]
     change ‖P.comp ((fderiv ℝ F (S y)).comp S)‖ ≤ max A B * ρ^2
@@ -893,7 +893,7 @@ theorem c1_hopf_slow_remainder_bounds {R : C1Phase → ℝ}
         apply mul_le_mul hP _ (norm_nonneg _) (by positivity)
         exact ((fderiv ℝ F (S y)).opNorm_comp_le S).trans
           (mul_le_mul hDXS hS (norm_nonneg _) (by positivity))
-      _ = B*ρ^2 := by field_simp [hρ.ne']; ring
+      _ = B*ρ^2 := by field_simp [hρ.ne'] <;> ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg _)
 
 

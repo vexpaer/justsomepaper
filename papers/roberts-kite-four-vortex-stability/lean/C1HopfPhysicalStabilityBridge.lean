@@ -375,8 +375,7 @@ theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
       have := Finset.mem_range.mp hj
       omega
     have hz : q (j+1) = 0 := by simp [q,hj']
-    rw [q.derivSeries_eq_zero hz]
-    rfl
+    rw [q.derivSeries_eq_zero hz] <;> rfl
   exact ⟨⟨q.derivSeries,hd⟩, by
     simpa [hpartial] using hd.isBigO_sub_partialSum_pow n⟩
 
@@ -413,8 +412,7 @@ theorem c1_order_bounded_scale {F : Type*} [NormedAddCommGroup F]
     simpa using hbound (by simpa using hnorm)
   have hp : ‖t • y‖^n ≤ t^n * (M+1)^n := by
     rw [norm_smul,Real.norm_of_nonneg ht.le,← mul_pow]
-    gcongr
-    linarith
+    gcongr <;> linarith
   calc
     ‖f (t • y)‖ ≤ C * ‖t • y‖^n := hraw
     _ ≤ C * (t^n*(M+1)^n) := mul_le_mul_of_nonneg_left hp hCpos.le

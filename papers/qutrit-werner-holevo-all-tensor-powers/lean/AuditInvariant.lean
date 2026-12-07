@@ -10,3 +10,4 @@ import QutritInvariant
 #print axioms QutritWernerHolevo.sl_basis_cartan
 #print axioms QutritWernerHolevo.sl_matrix_invariant_basis
 #print axioms QutritWernerHolevo.sl_zero_weight_cases
+#print axioms QutritWernerHolevo.sl_matrix_invariant_traceless

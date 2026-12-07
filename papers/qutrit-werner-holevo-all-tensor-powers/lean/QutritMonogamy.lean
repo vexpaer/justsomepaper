@@ -421,4 +421,91 @@ theorem pure_state_good_site (e : ℝ) (he : 0 < e) :
     (fun j x y hx hy => siteTester_lipschitz Ψ hΨ j x y hx hy)
     (fun s x hx => siteTester_sum_bound Ψ _ hΨ (testerMatrix_unit x hx) s)
 
+
+/-- Matrix of amplitudes with reference and site j grouped as rows. -/
+def siteMap {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ) (j : Fin k) :
+    Matrix (Fin 3 × Fin 3) (BellRest j) ℂ :=
+  fun p b => Ψ p.1 (Function.update b.val j p.2)
+
+def siteDensity {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ) (j : Fin k) :
+    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=
+  siteMap Ψ j * (siteMap Ψ j)ᴴ
+
+theorem site_contraction_eq {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)
+    (x : QTester) (j : Fin k) (b : BellRest j) :
+    bellFiber ((asTesterMatrix x)ᴴ*Ψ) j b =
+      star (((siteMap Ψ j)ᴴ *ᵥ x) b) := by
+  simp only [bellFiber,asTesterMatrix,Matrix.mul_apply,Matrix.conjTranspose_apply,
+    Matrix.mulVec, dotProduct,siteMap,star_sum,star_mul,star_star,Fintype.sum_prod_type]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro c _
+  ring
+
+/-- The Bell test is exactly the complex reduced-density quadratic form. -/
+theorem siteTester_density_eq {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)
+    (x : QTester) (j : Fin k) :
+    siteTester Ψ (asTesterMatrix x) j =
+      (star x ⬝ᵥ (siteDensity Ψ j *ᵥ x)).re := by
+  have h :
+      star x ⬝ᵥ (siteDensity Ψ j *ᵥ x) =
+      star ((siteMap Ψ j)ᴴ *ᵥ x) ⬝ᵥ ((siteMap Ψ j)ᴴ *ᵥ x) := by
+    unfold siteDensity
+    rw [← Matrix.mulVec_mulVec,Matrix.dotProduct_mulVec,← Matrix.star_mulVec,
+      Matrix.conjTranspose_conjTranspose]
+  rw [h,vecSq_dot]
+  unfold siteTester vecSq
+  apply Finset.sum_congr rfl
+  intro b _
+  rw [site_contraction_eq,Complex.sq_norm]
+  simp [Complex.star_def,Complex.normSq_conj]
+
+theorem siteMap_norm {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)
+    (j : Fin k) :
+    (∑ p : Fin 3 × Fin 3, ∑ b : BellRest j, ‖siteMap Ψ j p b‖^2) =
+      ∑ c : Fin 3, ∑ b : QWord k, ‖Ψ c b‖^2 := by
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro c _
+  calc
+    _ = ∑ a : Fin 3, ∑ b : QWord k, if b j=a then ‖Ψ c b‖^2 else 0 := by
+      apply Finset.sum_congr rfl
+      intro a _
+      exact bell_rest_reindex j a (fun b => ‖Ψ c b‖^2)
+    _ = _ := by rw [Finset.sum_comm]; simp [eq_comm]
+
+theorem siteDensity_trace {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)
+    (hΨ : Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))
+    (j : Fin k) : (Matrix.trace (siteDensity Ψ j)).re=1 := by
+  unfold siteDensity
+  rw [frob_trace_complex,siteMap_norm,← frob_trace_complex,hΨ,
+    Matrix.trace_smul,Matrix.trace_one]
+  norm_num
+
+theorem siteDensity_unit_bound {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (j : Fin k) (e : ℝ)
+    (h : ∀ x : QTester, vecSq x=1 →
+      siteTester Ψ (asTesterMatrix x) j ≤ 1/3+e) :
+    ∀ x : QTester, vecSq x=1 →
+      (star x ⬝ᵥ (siteDensity Ψ j *ᵥ x)).re ≤ 1/3+e := by
+  intro x hx
+  rw [← siteTester_density_eq]
+  exact h x hx
+
+/-- Low reduction norm for the actual reference-site density, uniformly
+over all unit complex vectors. -/
+theorem pure_state_density_good_site (e : ℝ) (he : 0 < e) :
+    ∃ N : ℕ, ∀ k ≥ N, ∀ Ψ : Matrix (Fin 3) (QWord k) ℂ,
+      Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) →
+      ∃ j : Fin k, (Matrix.trace (siteDensity Ψ j)).re=1 ∧
+        ∀ x : QTester, vecSq x=1 →
+          (star x ⬝ᵥ (siteDensity Ψ j *ᵥ x)).re ≤ 1/3+e := by
+  obtain ⟨N,hN⟩ := pure_state_good_site e he
+  refine ⟨N,?_⟩
+  intro k hk Ψ hΨ
+  obtain ⟨j,hj⟩ := hN k hk Ψ hΨ
+  exact ⟨j,siteDensity_trace Ψ hΨ j,siteDensity_unit_bound Ψ j e hj⟩
+
 end QutritWernerHolevo

@@ -19,3 +19,9 @@ import QutritMonogamy
 #print axioms QutritWernerHolevo.testerMatrix_diff_bound
 #print axioms QutritWernerHolevo.siteTester_lipschitz
 #print axioms QutritWernerHolevo.pure_state_good_site
+#print axioms QutritWernerHolevo.site_contraction_eq
+#print axioms QutritWernerHolevo.siteTester_density_eq
+#print axioms QutritWernerHolevo.siteMap_norm
+#print axioms QutritWernerHolevo.siteDensity_trace
+#print axioms QutritWernerHolevo.siteDensity_unit_bound
+#print axioms QutritWernerHolevo.pure_state_density_good_site

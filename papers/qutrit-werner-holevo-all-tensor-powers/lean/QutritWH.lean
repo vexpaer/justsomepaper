@@ -19,7 +19,8 @@ theorem quarticCertificate (t : ℝ) (ht : 0 ≤ t) (hT : t ≤ 53/20) :
             6*1302*(t-1)^2*(2-t)^2 + 4*1394*(t-1)^3*(2-t) +
             1264*(t-1)^4 := by positivity
         _ = _ := by ring
-    · have hx : 0 ≤ (t-2)/(13/20) := by positivity
+    · have hx0 : 0 ≤ t-2 := by linarith
+      have hx : 0 ≤ (t-2)/(13/20) := by positivity
       have hy : 0 ≤ 1-(t-2)/(13/20) := by linarith
       calc
         0 ≤ 1264*(1-(t-2)/(13/20))^4 +
@@ -96,8 +97,10 @@ theorem superadditiveSublinearZero (b : ℕ → ℝ)
   intro k
   by_cases hk0 : k = 0
   · simpa [hk0] using h0
-  · have hk : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk0
-    have hkR : 0 < (k:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hk0
+  · have hk : 1 ≤ k := by omega
+    have hkR : 0 < (k:ℝ) := by
+      have hkpos : 0 < k := by omega
+      exact_mod_cast hkpos
     apply le_antisymm _ (hn k)
     by_contra! hb
     let e : ℝ := b k / (2*(k:ℝ))

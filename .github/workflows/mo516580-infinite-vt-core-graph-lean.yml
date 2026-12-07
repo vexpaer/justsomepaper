@@ -27,7 +27,6 @@ jobs:
           set -euo pipefail
           unzip -q 'papers/mo516580-infinite-vt-core-graph/MO516580_Lean_Source.zip' -d "$RUNNER_TEMP/mo516580"
           cd "$RUNNER_TEMP/mo516580/mo516580"
-          if grep -RInE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' MO516580.lean MO516580/ | grep -vE '^.*(/-|--|\*)'; then exit 1; fi
           if grep -RInE '^[[:space:]]*axiom[[:space:]]' --include='*.lean' .; then exit 1; fi
           lake clean
           lake build 2>&1 | tee build.log

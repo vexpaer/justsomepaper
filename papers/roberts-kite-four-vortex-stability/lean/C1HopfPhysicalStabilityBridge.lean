@@ -927,7 +927,7 @@ private theorem hopf_rotation_row_bound (c s x y M : ℝ)
     |c*x + s*y| ≤ 2*M := by
   calc
     _ ≤ |c*x| + |s*y| := abs_add_le _ _
-    _ = |c|*|x| + |s|*|y| := by rw [abs_mul,abs_mul]
+    _ = |c| * |x| + |s| * |y| := by rw [abs_mul,abs_mul]
     _ ≤ 1*|x| + 1*|y| :=
       add_le_add (mul_le_mul_of_nonneg_right hc (abs_nonneg _))
         (mul_le_mul_of_nonneg_right hs (abs_nonneg _))
@@ -1058,9 +1058,9 @@ theorem c1_hopf_model_field (c ω a b d : ℝ) (z : C1Phase) :
     c1CanonicalHamiltonianField (fun x => eval x (c1HopfModelPoly c ω a b d)) z =
       let r := c1HopfModelRadius z
       let j := c1HopfModelMomentum z
-      let λ := ω+b*r+2*d*j
+      let ν := ω+b*r+2*d*j
       let μ := 4*a*r+2*b*j
-      ![z 2-λ*z 1,z 3+λ*z 0,-μ*z 0-λ*z 3,-μ*z 1+λ*z 2] := by
+      ![z 2-ν*z 1,z 3+ν*z 0,-μ*z 0-ν*z 3,-μ*z 1+ν*z 2] := by
   funext i
   fin_cases i <;>
     simp [c1CanonicalHamiltonianField,c1_eval_pderiv,c1HopfModelPoly,
@@ -1073,9 +1073,9 @@ no negative powers of ρ. -/
 def c1HopfSlowModel (ρ a b d : ℝ) (z : C1Phase) : C1Phase :=
   let r := c1HopfModelRadius z
   let j := c1HopfModelMomentum z
-  let λ := b*ρ*r+2*d*ρ^2*j
+  let ν := b*ρ*r+2*d*ρ^2*j
   let μ := 4*a*r+2*b*ρ*j
-  ![z 2-λ*z 1,z 3+λ*z 0,-μ*z 0-λ*z 3,-μ*z 1+λ*z 2]
+  ![z 2-ν*z 1,z 3+ν*z 0,-μ*z 0-ν*z 3,-μ*z 1+ν*z 2]
 
 /-- Exact splitting of the anisotropic slow-time model into the
 unbounded simultaneous rotation and a bounded polynomial field. -/
@@ -1519,10 +1519,10 @@ theorem c1_hopf_momentum_differential_bound (z v : C1Phase) :
     exact mul_le_mul (hz i) (hv j) (abs_nonneg _) (norm_nonneg _)
   unfold c1HopfMomentumDifferential
   calc
-    _ ≤ |v 0*z 3+z 0*v 3|+|v 1*z 2+z 1*v 2| := by
+    _ ≤ |v 0*z 3+z 0*v 3| + |v 1*z 2+z 1*v 2| := by
       simpa only [sub_eq_add_neg,abs_neg] using
         abs_add_le (v 0*z 3+z 0*v 3) (-(v 1*z 2+z 1*v 2))
-    _ ≤ (|v 0*z 3|+|z 0*v 3|)+(|v 1*z 2|+|z 1*v 2|) :=
+    _ ≤ (|v 0*z 3| + |z 0*v 3|)+(|v 1*z 2| + |z 1*v 2|) :=
       add_le_add (abs_add_le _ _) (abs_add_le _ _)
     _ ≤ (‖z‖*‖v‖+‖z‖*‖v‖)+(‖z‖*‖v‖+‖z‖*‖v‖) :=
       add_le_add (add_le_add (by simpa only [mul_comm (v 0)] using h 3 0) (h 0 3))
@@ -1681,7 +1681,7 @@ theorem c1_hopf_slow_energy_coercive {a : ℝ} (ha : 0 < a) (b d : ℝ)
   have hp0 : 0 ≤ c1HopfModelKinetic z := by unfold c1HopfModelKinetic; positivity
   have hsmall : ((b*ρ)^2/(2*a)+|d*ρ^2|)*c1HopfModelRadius z ≤ 1/4 := by
     rw [abs_mul,abs_of_nonneg (sq_nonneg ρ)]
-    have heq : (b*ρ)^2/(2*a)+|d|*ρ^2 = ρ^2*K := by
+    have heq : (b*ρ)^2/(2*a)+|d| * ρ^2 = ρ^2*K := by
       unfold K
       ring
     rw [heq]

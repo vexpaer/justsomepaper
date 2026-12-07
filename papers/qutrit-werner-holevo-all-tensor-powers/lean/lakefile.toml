@@ -83,3 +83,6 @@ name = "QutritFixedCube"
 
 [[lean_lib]]
 name = "QutritTraceNorm"
+
+[[lean_lib]]
+name = "QutritActualCalibration"

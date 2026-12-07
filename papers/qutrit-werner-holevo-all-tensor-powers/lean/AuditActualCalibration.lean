@@ -1,0 +1,12 @@
+import QutritActualCalibration
+#print axioms QutritWernerHolevo.restTensor_even_swap12
+#print axioms QutritWernerHolevo.restTensor_even_swap23
+#print axioms QutritWernerHolevo.restTri_even_swap12
+#print axioms QutritWernerHolevo.restTri_even_swap23
+#print axioms QutritWernerHolevo.siteCubic_symmetric
+#print axioms QutritWernerHolevo.ePair_swap23
+#print axioms QutritWernerHolevo.detCoeffs_symmetric
+#print axioms QutritWernerHolevo.detDerivativeCoeffs_symmetric
+#print axioms QutritWernerHolevo.calibrationResidual_symmetric
+#print axioms QutritWernerHolevo.actualSiteGram_marginals
+#print axioms QutritWernerHolevo.actual_calibrationResidual_kernel

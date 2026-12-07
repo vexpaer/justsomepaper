@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -586,6 +586,27 @@ jobs:
           s = Path('lean-tracenorm-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["hTraceReZ_eq","hTraceImZ_eq","normWeight_sq","normalizedTrace_eq","normTraceRe_eq","normTraceIm_eq","reSlice_certificate","imSlice_certificate","crossSlice_certificate","normTraceRe_sq","normTraceIm_sq","normTrace_cross","normTraceRe_slice","normTraceIm_slice","normTrace_cross_slice","normTraceRe_total","normTraceIm_total","normTrace_cross_total"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual stationary calibration kernel
+        if: matrix.module == 'actualcalibration'
+        run: lake build QutritActualCalibration
+      - name: Actual calibration kernel audit
+        if: matrix.module == 'actualcalibration'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditActualCalibration.lean | tee lean-actualcalibration-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-actualcalibration-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["restTensor_even_swap12","restTensor_even_swap23","restTri_even_swap12","restTri_even_swap23","siteCubic_symmetric","ePair_swap23","detCoeffs_symmetric","detDerivativeCoeffs_symmetric","calibrationResidual_symmetric","actualSiteGram_marginals","actual_calibrationResidual_kernel"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

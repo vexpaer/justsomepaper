@@ -183,7 +183,7 @@ theorem filtered_bell_norm {k : ℕ}
   have hp : (ψᴴ*Ψ)*(ψᴴ*Ψ)ᴴ = (1/3:ℂ) • (ψᴴ*ψ) := by
     rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose]
     calc
-      _ = ψᴴ*(Ψ*Ψᴴ)*ψ := by noncomm_ring
+      _ = ψᴴ*(Ψ*Ψᴴ)*ψ := by simp only [Matrix.mul_assoc]
       _ = _ := by
         rw [hΨ,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_one]
   have ht : (Matrix.trace (ψᴴ*ψ)).re=1 := by
@@ -227,7 +227,9 @@ theorem finite_testers_good_site {k : ℕ} {ι : Type*} [Fintype ι]
     obtain ⟨a,ha⟩ := h j
     have hb := Finset.single_le_sum (f := I j)
       (fun b _ => by dsimp [I]; split <;> norm_num) (Finset.mem_univ a)
-    simpa [I,ha] using hb
+    have hI : I j a=1 := if_pos ha
+    rw [hI] at hb
+    exact hb
   have hcol (a : ι) : e*(∑ j : Fin k, I j a) ≤ 2/3 := by
     let s := Finset.univ.filter (fun j : Fin k => 1/3+e < f j a)
     have hc : (∑ j : Fin k, I j a) = (s.card:ℝ) := by
@@ -236,7 +238,7 @@ theorem finite_testers_good_site {k : ℕ} {ι : Type*} [Fintype ι]
         _ = _ := by simp
     have hlow : (s.card:ℝ)*(1/3+e) ≤ ∑ j ∈ s, f j a := by
       calc
-        _ = ∑ j ∈ s, (1/3+e) := by simp
+        _ = ∑ j ∈ s, (1/3+e) := by simp [mul_add]
         _ ≤ _ := by
           apply Finset.sum_le_sum
           intro j hj

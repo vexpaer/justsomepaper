@@ -65,3 +65,6 @@ name = "QutritStationarity"
 
 [[lean_lib]]
 name = "QutritAdjoint"
+
+[[lean_lib]]
+name = "QutritPhase"

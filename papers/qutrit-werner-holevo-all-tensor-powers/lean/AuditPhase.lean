@@ -1,0 +1,8 @@
+import QutritPhase
+#print axioms QutritWernerHolevo.rowPhase_det
+#print axioms QutritWernerHolevo.rowPhase_mul_entry
+#print axioms QutritWernerHolevo.twistRowCubic_phase
+#print axioms QutritWernerHolevo.u3_phase_integral_zero
+#print axioms QutritWernerHolevo.twistRowCubic_integral
+#print axioms QutritWernerHolevo.twistRowCubic_quadratic_integral
+#print axioms QutritWernerHolevo.twistRowCubic_quadratic_sum_integral

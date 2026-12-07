@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -460,6 +460,27 @@ jobs:
           s = Path('lean-adjoint-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["adjEntry_complex","adjEntry_expand","u3Conj_sum","trace_mul_ortho_sum","adjEntry_one","adjEntry_mul","adjRep_apply","trace_ortho_expansion","adjRep_transpose_mul","adjRep_inv","adjEntry_continuous","adjRep_integrable","productRep_apply","productRep_inv","adjRep2_inv","adjRep3_inv","adjRep2_integrable","adjRep3_integrable"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build determinant-twisted Haar orthogonality
+        if: matrix.module == 'phase'
+        run: lake build QutritPhase
+      - name: Phase kernel audit
+        if: matrix.module == 'phase'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditPhase.lean | tee lean-phase-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-phase-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["rowPhase_det","rowPhase_mul_entry","twistRowCubic_phase","u3_phase_integral_zero","twistRowCubic_integral","twistRowCubic_quadratic_integral","twistRowCubic_quadratic_sum_integral"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

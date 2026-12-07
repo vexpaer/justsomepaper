@@ -8,13 +8,13 @@ set_option maxHeartbeats 0
 /-- Integer trace coefficients in the rational Hermitian basis. -/
 def hTraceReZ (i j k : Fin 8) : ℤ :=
   ∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
-    (br i.val a.val b.val*br j.val b.val c.val-bi i.val a.val b.val*bi j.val b.val c.val)*br k.val c.val a.val-
-    (br i.val a.val b.val*bi j.val b.val c.val+bi i.val a.val b.val*br j.val b.val c.val)*bi k.val c.val a.val
+    ((br i.val a.val b.val*br j.val b.val c.val-bi i.val a.val b.val*bi j.val b.val c.val)*br k.val c.val a.val-
+    (br i.val a.val b.val*bi j.val b.val c.val+bi i.val a.val b.val*br j.val b.val c.val)*bi k.val c.val a.val)
 
 def hTraceImZ (i j k : Fin 8) : ℤ :=
   ∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
     (br i.val a.val b.val*br j.val b.val c.val-bi i.val a.val b.val*bi j.val b.val c.val)*bi k.val c.val a.val+
-    (br i.val a.val b.val*bi j.val b.val c.val+bi i.val a.val b.val*br j.val b.val c.val)*br k.val c.val a.val
+    (br i.val a.val b.val*bi j.val b.val c.val+bi i.val a.val b.val*br j.val b.val c.val)*br k.val c.val a.val)
 
 theorem hTraceReZ_eq (i j k : Fin 8) :
     (Matrix.trace (hermBasis i*hermBasis j*hermBasis k)).re=(hTraceReZ i j k:ℝ) := by
@@ -46,7 +46,7 @@ theorem normalizedTrace_eq (i j k : Fin 8) :
   unfold orthoHerm normWeight
   simp only [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.smul_mul,Matrix.mul_smul,
     Matrix.trace_smul,smul_eq_mul,Complex.ofReal_mul]
-  ring
+  simp only [mul_comm, mul_left_comm, mul_assoc]
 
 noncomputable def normTraceRe (i j k : Fin 8) : ℝ :=
   (Matrix.trace (orthoHerm i*orthoHerm j*orthoHerm k)).re
@@ -80,11 +80,11 @@ def crossSliceQ (i : Fin 8) : ℚ :=
     ((g i.val:ℚ)*(g j.val:ℚ)*(g k.val:ℚ))
 
 theorem reSlice_certificate (i : Fin 8) : reSliceQ i=5/24 := by
-  fin_cases i <;> decide
+  fin_cases i <;> norm_num [reSliceQ,imSliceQ,crossSliceQ,hTraceReZ,hTraceImZ,Fin.sum_univ_succ,Fin.sum_univ_zero,br,bi,g]
 theorem imSlice_certificate (i : Fin 8) : imSliceQ i=3/8 := by
-  fin_cases i <;> decide
+  fin_cases i <;> norm_num [reSliceQ,imSliceQ,crossSliceQ,hTraceReZ,hTraceImZ,Fin.sum_univ_succ,Fin.sum_univ_zero,br,bi,g]
 theorem crossSlice_certificate (i : Fin 8) : crossSliceQ i=0 := by
-  fin_cases i <;> decide
+  fin_cases i <;> norm_num [reSliceQ,imSliceQ,crossSliceQ,hTraceReZ,hTraceImZ,Fin.sum_univ_succ,Fin.sum_univ_zero,br,bi,g]
 
 theorem normTraceRe_sq (i j k : Fin 8) :
     normTraceRe i j k^2 = (hTraceReZ i j k:ℝ)^2 /

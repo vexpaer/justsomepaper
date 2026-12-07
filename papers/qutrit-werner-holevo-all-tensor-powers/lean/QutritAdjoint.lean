@@ -70,11 +70,7 @@ theorem trace_ortho_expansion (a b : Fin 8 → ℂ) :
   apply Finset.sum_congr rfl
   intro i _
   rw [Finset.mul_sum]
-  have he (j : Fin 8) : a i*(b j*(if i=j then (1:ℂ) else 0)) =
-      if i=j then a i*b j else 0 := by
-    by_cases h : i=j <;> simp [h]
-  simp_rw [he]
-  simp
+  simp [mul_ite,ite_mul]
 
 theorem adjRep_transpose_mul (U : U3) : (adjRep U)ᵀ*adjRep U=1 := by
   ext i j

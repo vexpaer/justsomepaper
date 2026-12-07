@@ -166,7 +166,7 @@ theorem cayleyCubicPoly_coeff_one (T : LieCubic) (X A B C : LieMatrix) :
   -- finite sum; avoid expanding the polynomial products first.
   norm_num [Fin.sum_univ_succ,Fin.sum_univ_zero,cayleyCoeff,Matrix.cons_val_zero,
     Matrix.cons_val_succ,map_smul,LinearMap.smul_apply,smul_eq_mul]
-  simp only [← two_smul ℂ, map_smul, map_sub, LinearMap.smul_apply, LinearMap.sub_apply, smul_eq_mul]
+  simp only [two_mul, map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply]
   ring
 
 

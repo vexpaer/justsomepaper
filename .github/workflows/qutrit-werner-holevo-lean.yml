@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -439,6 +439,27 @@ jobs:
           s = Path('lean-stationarity-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["sum_splitSite","eTensor_splitSite","determinantTri_site","siteSlice_insert","restTri_zero_third","determinantTri_site_insert","siteInsert_dot","odd_rows_stationarity","actual_cubic_stationary_contract"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual adjoint representation and tensor powers
+        if: matrix.module == 'adjoint'
+        run: lake build QutritAdjoint
+      - name: Adjoint kernel audit
+        if: matrix.module == 'adjoint'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditAdjoint.lean | tee lean-adjoint-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-adjoint-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["adjEntry_complex","adjEntry_expand","u3Conj_sum","trace_mul_ortho_sum","adjEntry_one","adjEntry_mul","adjRep_apply","trace_ortho_expansion","adjRep_transpose_mul","adjRep_inv","adjEntry_continuous","adjRep_integrable","productRep_apply","productRep_inv","adjRep2_inv","adjRep3_inv","adjRep2_integrable","adjRep3_integrable"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

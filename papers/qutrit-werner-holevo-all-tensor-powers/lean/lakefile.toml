@@ -62,3 +62,6 @@ name = "QutritAssembly"
 
 [[lean_lib]]
 name = "QutritStationarity"
+
+[[lean_lib]]
+name = "QutritAdjoint"

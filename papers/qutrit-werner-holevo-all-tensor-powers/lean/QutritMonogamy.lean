@@ -438,11 +438,6 @@ theorem site_contraction_eq {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)
   simp only [bellFiber,asTesterMatrix,Matrix.mul_apply,Matrix.conjTranspose_apply,
     Matrix.mulVec, dotProduct,siteMap,star_sum,star_mul,star_star,Fintype.sum_prod_type]
   rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro a _
-  apply Finset.sum_congr rfl
-  intro c _
-  ring
 
 /-- The Bell test is exactly the complex reduced-density quadratic form. -/
 theorem siteTester_density_eq {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)

@@ -632,3 +632,7 @@ import C1Global
 
 #print axioms KiteDynamics.c1_canonical_scaled_flow_compare
 #print axioms KiteDynamics.c1_canonical_scaled_jacobian_compare
+
+#print axioms KiteDynamics.section_time_slope
+#print axioms KiteDynamics.section_crossing_perturbation
+#print axioms KiteDynamics.section_return_point_compare

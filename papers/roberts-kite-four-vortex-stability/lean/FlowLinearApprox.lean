@@ -239,4 +239,96 @@ theorem flow_jacobian_mismatch {F G : X → X} {U : Set X}
     _ ≤ ε + L * dist x y := add_le_add (hF x hx) h
 
 
+
+/-- Quantitative transversality on a closed time interval. A positive
+lower bound on the normal velocity gives a lower bound on the change
+of the scalar section function. -/
+theorem section_time_slope {g : ℝ → ℝ} {a b μ : ℝ}
+    (hg : ∀ t ∈ Icc a b, DifferentiableAt ℝ g t)
+    (hμ : ∀ t ∈ Icc a b, μ ≤ deriv g t) :
+    ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, x ≤ y →
+      μ * (y-x) ≤ g y - g x := by
+  have hcont : ContinuousOn g (Icc a b) :=
+    fun t ht => (hg t ht).continuousAt.continuousWithinAt
+  have hint : interior (Icc a b) ⊆ Icc a b := interior_subset
+  exact (convex_Icc a b).mul_sub_le_image_sub_of_le_deriv hcont
+    (fun t ht => (hg t (hint ht)).differentiableWithinAt)
+    (fun t ht => hμ t (hint ht))
+
+/-- Existence, uniqueness and displacement of a transverse crossing
+under a uniform error in the scalar section function. Both crossings
+are on the given interval. No global return-map assertion is needed. -/
+theorem section_crossing_perturbation {f g : ℝ → ℝ}
+    {a b t₀ μ ν ε : ℝ}
+    (ht₀ : t₀ ∈ Icc a b) (hg0 : g t₀ = 0)
+    (hμ : 0 < μ) (hν : 0 < ν)
+    (hg : ∀ t ∈ Icc a b, DifferentiableAt ℝ g t)
+    (hg' : ∀ t ∈ Icc a b, μ ≤ deriv g t)
+    (hf : ∀ t ∈ Icc a b, DifferentiableAt ℝ f t)
+    (hf' : ∀ t ∈ Icc a b, ν ≤ deriv f t)
+    (herr : ∀ t ∈ Icc a b, |f t - g t| ≤ ε)
+    (hleft : ε < μ*(t₀-a)) (hright : ε < μ*(b-t₀)) :
+    ∃ t ∈ Icc a b, f t = 0 ∧ |t-t₀| ≤ ε/μ ∧
+      ∀ u ∈ Icc a b, f u = 0 → u = t := by
+  have hab : a ≤ b := ht₀.1.trans ht₀.2
+  have ha : a ∈ Icc a b := ⟨le_rfl,hab⟩
+  have hb : b ∈ Icc a b := ⟨hab,le_rfl⟩
+  have hga := section_time_slope hg hg' a ha t₀ ht₀ ht₀.1
+  have hgb := section_time_slope hg hg' t₀ ht₀ b hb ht₀.2
+  rw [hg0] at hga hgb
+  have hfa : f a < 0 := by
+    have he := (abs_le.mp (herr a ha)).2
+    linarith
+  have hfb : 0 < f b := by
+    have he := (abs_le.mp (herr b hb)).1
+    linarith
+  have hcont : ContinuousOn f (Icc a b) :=
+    fun t ht => (hf t ht).continuousAt.continuousWithinAt
+  obtain ⟨t,ht,hzero⟩ := intermediate_value_Icc hab hcont
+    (show (0:ℝ) ∈ Icc (f a) (f b) from ⟨hfa.le,hfb.le⟩)
+  have he := herr t ht
+  rw [hzero,zero_sub,abs_neg] at he
+  have hdist : |t-t₀| ≤ ε/μ := by
+    apply (le_div_iff₀ hμ).2
+    rcases le_total t₀ t with h | h
+    · have hh := section_time_slope hg hg' t₀ ht₀ t ht h
+      rw [hg0,sub_zero] at hh
+      rw [abs_of_nonneg (sub_nonneg.mpr h)]
+      have hge := (abs_le.mp he).2
+      linarith
+    · have hh := section_time_slope hg hg' t ht t₀ ht₀ h
+      rw [hg0,zero_sub] at hh
+      rw [abs_of_nonpos (sub_nonpos.mpr h)]
+      have hge := (abs_le.mp he).1
+      linarith
+  refine ⟨t,ht,hzero,hdist,?_⟩
+  intro u hu hu0
+  rcases lt_trichotomy u t with h | h | h
+  · have hh := section_time_slope hf hf' u hu t ht h.le
+    rw [hu0,hzero,sub_self] at hh
+    exact False.elim ((not_le_of_gt (mul_pos hν (sub_pos.mpr h))) hh)
+  · exact h
+  · have hh := section_time_slope hf hf' t ht u hu h.le
+    rw [hu0,hzero,sub_self] at hh
+    exact False.elim ((not_le_of_gt (mul_pos hν (sub_pos.mpr h))) hh)
+
+/-- Return-point displacement consists of the equal-time trajectory
+error plus the speed bound times the crossing-time error. -/
+theorem section_return_point_compare {f g : ℝ → X}
+    {a b t t₀ ε V d : ℝ}
+    (ht : t ∈ Icc a b) (ht₀ : t₀ ∈ Icc a b)
+    (hclose : dist (f t) (g t) ≤ ε)
+    (hV : 0 ≤ V)
+    (hg : ∀ s ∈ Icc a b, DifferentiableAt ℝ g s)
+    (hvg : ∀ s ∈ Icc a b, ‖deriv g s‖ ≤ V)
+    (htime : |t-t₀| ≤ d) :
+    dist (f t) (g t₀) ≤ ε + V*d := by
+  have h := (convex_Icc a b).norm_image_sub_le_of_norm_deriv_le hg hvg ht₀ ht
+  have hgdist : dist (g t) (g t₀) ≤ V*|t-t₀| := by
+    rw [dist_eq_norm]
+    simpa only [Real.norm_eq_abs] using h
+  exact (dist_triangle (f t) (g t) (g t₀)).trans
+    (add_le_add hclose (hgdist.trans (mul_le_mul_of_nonneg_left htime hV)))
+
+
 end KiteDynamics

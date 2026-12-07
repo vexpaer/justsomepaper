@@ -804,4 +804,72 @@ theorem df_pair_from_polarized (p q r : ℝ)
     3*((p+q)/2-r^2/3)+(p-q)/2 = 1/2 := by
   nlinarith only [h]
 
+
+open MeasureTheory
+
+/-- The integrated calibrated moment inequality on a genuine probability
+    measure. In the intended complex calibration, q is the real part of
+    the orthogonal remainder; discarding the imaginary square suffices. -/
+theorem calibrated_gate_integral {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (Y q : Ω → ℝ) (R v : ℝ)
+    (hY : Integrable Y μ) (hY2 : Integrable (fun x => Y x^2) μ)
+    (hY3 : Integrable (fun x => Y x^3) μ)
+    (hq : Integrable q μ) (hq2 : Integrable (fun x => q x^2) μ)
+    (hYq : Integrable (fun x => Y x*q x) μ)
+    (hm : (∫ x, Y x ∂μ) = 0) (hv : (∫ x, Y x^2 ∂μ) = v)
+    (hqm : (∫ x, q x ∂μ) = 0) (hYqm : (∫ x, Y x*q x ∂μ) = 0)
+    (hthird : (∫ x, Y x^3 ∂μ) ≤ 2*v*Real.sqrt v)
+    (hpoint : ∀ᵐ x ∂μ, (R*(1+2*Y x)+q x)^2 ≤ (1+Y x)^3) :
+    R^2*(1+4*v) ≤ 1+3*v+2*v*Real.sqrt v := by
+  let f0 : Ω → ℝ := fun _ => R^2
+  let f1 : Ω → ℝ := fun x => (4*R^2)*Y x
+  let f2 : Ω → ℝ := fun x => (4*R^2)*Y x^2
+  let f3 : Ω → ℝ := fun x => (2*R)*q x
+  let f4 : Ω → ℝ := fun x => (4*R)*(Y x*q x)
+  let f5 : Ω → ℝ := fun x => q x^2
+  have hf0 : Integrable f0 μ := integrable_const _
+  have hf1 : Integrable f1 μ := hY.const_mul _
+  have hf2 : Integrable f2 μ := hY2.const_mul _
+  have hf3 : Integrable f3 μ := hq.const_mul _
+  have hf4 : Integrable f4 μ := hYq.const_mul _
+  have hf5 : Integrable f5 μ := hq2
+  have hpoly : (fun x => (R*(1+2*Y x)+q x)^2) =
+      f0+f1+f2+f3+f4+f5 := by
+    funext x
+    simp only [Pi.add_apply,f0,f1,f2,f3,f4,f5]
+    ring
+  have hlInt : Integrable (fun x => (R*(1+2*Y x)+q x)^2) μ := by
+    rw [hpoly]
+    exact ((((hf0.add hf1).add hf2).add hf3).add hf4).add hf5
+  have hl : (∫ x, (R*(1+2*Y x)+q x)^2 ∂μ) =
+      R^2*(1+4*v)+(∫ x, q x^2 ∂μ) := by
+    rw [hpoly, integral_add' ((((hf0.add hf1).add hf2).add hf3).add hf4) hf5,
+      integral_add' (((hf0.add hf1).add hf2).add hf3) hf4,
+      integral_add' ((hf0.add hf1).add hf2) hf3,
+      integral_add' (hf0.add hf1) hf2, integral_add' hf0 hf1]
+    simp [f0,f1,f2,f3,f4,f5,integral_const_mul,hm,hv,hqm,hYqm] <;> ring
+  let u0 : Ω → ℝ := fun _ => 1
+  let u1 : Ω → ℝ := fun x => 3*Y x
+  let u2 : Ω → ℝ := fun x => 3*Y x^2
+  let u3 : Ω → ℝ := fun x => Y x^3
+  have hu0 : Integrable u0 μ := integrable_const _
+  have hu1 : Integrable u1 μ := hY.const_mul _
+  have hu2 : Integrable u2 μ := hY2.const_mul _
+  have hu3 : Integrable u3 μ := hY3
+  have hcube : (fun x => (1+Y x)^3) = u0+u1+u2+u3 := by
+    funext x
+    simp only [Pi.add_apply,u0,u1,u2,u3]
+    ring
+  have huInt : Integrable (fun x => (1+Y x)^3) μ := by
+    rw [hcube]
+    exact ((hu0.add hu1).add hu2).add hu3
+  have hu : (∫ x, (1+Y x)^3 ∂μ) = 1+3*v+(∫ x, Y x^3 ∂μ) := by
+    rw [hcube, integral_add' ((hu0.add hu1).add hu2) hu3,
+      integral_add' (hu0.add hu1) hu2, integral_add' hu0 hu1]
+    simp [u0,u1,u2,u3,integral_const_mul,hm,hv]
+  have hmono := integral_mono_ae hlInt huInt hpoint
+  rw [hl,hu] at hmono
+  have hqnon : 0 ≤ ∫ x, q x^2 ∂μ := integral_nonneg (fun x => sq_nonneg _)
+  linarith only [hmono,hqnon,hthird]
+
 end QutritWernerHolevo

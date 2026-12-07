@@ -1825,23 +1825,36 @@ theorem c1_rotated_remainder_actual_C1_bounds {R : C1Phase → ℝ}
         exact mul_le_mul hj (c1_rotation_map_opNorm _) (norm_nonneg _) (by positivity)
       _ = _ := by ring
 
-/-- The spatial Jacobian of the polynomial slow field is jointly C¹
-in the scale and state, including at the singular scale zero. -/
-set_option maxHeartbeats 2000000 in
-set_option maxRecDepth 2048 in
+/-- Restrict the derivative of the joint polynomial field to a
+spatial tangent. This avoids elaborating a higher-order partial
+derivative through an auxiliary curried field. -/
 theorem c1_slow_field_jacobian_smooth (a b d : ℝ) :
     ContDiff ℝ (1 : ℕ∞ω) (fun p : ℝ × C1Phase =>
       fderiv ℝ (c1HopfCartesianSlowField a b d p.1) p.2) := by
-  let F : (ℝ × C1Phase) → C1Phase → C1Phase :=
-    fun p z => c1HopfCartesianSlowField a b d p.1 z
-  have hsmooth : ContDiff ℝ (2 : ℕ∞ω)
-      (fun p : ℝ × C1Phase => c1HopfCartesianSlowField a b d p.1 p.2) :=
+  let F : ℝ × C1Phase → C1Phase :=
+    fun p => c1HopfCartesianSlowField a b d p.1 p.2
+  let I : C1Phase →L[ℝ] (ℝ × C1Phase) :=
+    ContinuousLinearMap.inr ℝ ℝ C1Phase
+  have hF : ContDiff ℝ (2 : ℕ∞ω) F :=
     (c1_hopf_cartesian_slow_field_smooth a b d).of_le (by simp)
-  have hp : ContDiff ℝ (2 : ℕ∞ω)
-      (fun p : (ℝ × C1Phase) × C1Phase => (p.1.1,p.2)) := by fun_prop
-  have hbase : ContDiff ℝ (2 : ℕ∞ω) (Function.uncurry F) := hsmooth.comp hp
-  have hg : ContDiff ℝ (1 : ℕ∞ω) (Prod.snd : ℝ × C1Phase → C1Phase) := contDiff_snd
-  exact ContDiff.fderiv (f := F) (g := Prod.snd) hbase hg (by norm_num)
+  have hDF : ContDiff ℝ (1 : ℕ∞ω) (fderiv ℝ F) :=
+    hF.fderiv_right (by norm_num)
+  have hI : ContDiff ℝ (1 : ℕ∞ω) (fun _ : ℝ × C1Phase => I) :=
+    contDiff_const
+  have hcomp : ContDiff ℝ (1 : ℕ∞ω)
+      (fun p : ℝ × C1Phase => (fderiv ℝ F p).comp I) :=
+    hDF.clm_comp hI
+  have he : (fun p : ℝ × C1Phase =>
+      fderiv ℝ (c1HopfCartesianSlowField a b d p.1) p.2) =
+      (fun p => (fderiv ℝ F p).comp I) := by
+    funext p
+    have hf : HasFDerivAt F (fderiv ℝ F p) p :=
+      (hF.differentiable (by norm_num) p).hasFDerivAt
+    have hp : HasFDerivAt (fun z : C1Phase => (p.1,z)) I p.2 :=
+      hasFDerivAt_prodMk_right p.1 p.2
+    exact (hf.comp p.2 hp).fderiv
+  rw [he]
+  exact hcomp
 
 /-- Uniform bounds and a uniform Lipschitz estimate for the actual
 spatial Jacobian, obtained on the same compact family of slow fields. -/

@@ -80,5 +80,56 @@ theorem c1_energy_uniform_quartic {m k l : ℝ} (hz : CollisionFree (kite k l)) 
     exact sum_congr rfl fun _ hj => c1_series_diagonal hz hp w (mem_range.mp hj)
   simpa only [zero_add,he] using hp.isBigO_sub_partialSum_pow 5
 
+
+/-- The true section energy has its constant, linear and quadratic
+Taylor polynomials with a single uniform cubic remainder. -/
+theorem c1_energy_uniform_quadratic {m k l : ℝ} (hz : CollisionFree (kite k l)) :
+    (fun w : Fin 4 → ℝ => c1SectionEnergy m k l w -
+      ∑ j ∈ range 3, eval w (c1EnergyHomogeneous m k l j)) =O[𝓝 0] fun w => ‖w‖^3 := by
+  obtain ⟨p,hp⟩ := c1_section_energy_analytic_at_kite (m := m) hz
+  have he (w : Fin 4 → ℝ) : p.partialSum 3 w =
+      ∑ j ∈ range 3, eval w (c1EnergyHomogeneous m k l j) := by
+    exact sum_congr rfl fun j hj => c1_series_diagonal hz hp w (by
+      have := mem_range.mp hj
+      omega)
+  simpa only [zero_add,he] using hp.isBigO_sub_partialSum_pow 3
+
+theorem c1_energy_jet_zero_one {m k l : ℝ} (hz : CollisionFree (kite k l))
+    (w : Fin 4 → ℝ) :
+    eval w (c1EnergyHomogeneous m k l 0) = c1SectionEnergy m k l 0 ∧
+    eval w (c1EnergyHomogeneous m k l 1) =
+      fderiv ℝ (c1SectionEnergy m k l) 0 w := by
+  have hc := c1_energy_homogeneous_taylor (m := m) hz w (n := 0) (by decide)
+  have h₁ := c1_energy_homogeneous_taylor (m := m) hz w (n := 1) (by decide)
+  let S : ℝ →L[ℝ] (Fin 4 → ℝ) := (1 : ℝ →L[ℝ] ℝ).smulRight w
+  have hS (t : ℝ) : S t = t • w := rfl
+  have hw : HasDerivAt (fun t : ℝ => S t) w 0 := by
+    have ho : S 1 = w := by rw [hS,one_smul]
+    rw [←ho]
+    exact (S.hasFDerivAt (x := 0)).hasDerivAt
+  have hD := ((c1_section_energy_analytic_at_kite (m := m) hz).differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq 0 hw
+    (show (0 : Fin 4 → ℝ) = S 0 by simp)).deriv
+  change deriv (fun t : ℝ => c1SectionEnergy m k l (t • w)) 0 = _ at hD
+  refine ⟨?_,?_⟩
+  · simpa using hc.symm
+  · rw [iteratedDeriv_one,hD] at h₁
+    simpa using h₁.symm
+
+/-- A stationary section energy has a quadratic Taylor jet without a
+linear term. The estimate is in the actual phase-space norm. -/
+theorem c1_energy_stationary_quadratic {m k l : ℝ} (hz : CollisionFree (kite k l))
+    (hstat : fderiv ℝ (c1SectionEnergy m k l) 0 = 0) :
+    (fun w : Fin 4 → ℝ => c1SectionEnergy m k l w -
+      (c1SectionEnergy m k l 0 + eval w (c1EnergyHomogeneous m k l 2)))
+      =O[𝓝 0] fun w => ‖w‖^3 := by
+  have he (w : Fin 4 → ℝ) :
+      (∑ j ∈ range 3, eval w (c1EnergyHomogeneous m k l j)) =
+      c1SectionEnergy m k l 0 + eval w (c1EnergyHomogeneous m k l 2) := by
+    obtain ⟨h0,h1⟩ := c1_energy_jet_zero_one (m := m) hz w
+    rw [hstat,ContinuousLinearMap.zero_apply] at h1
+    simp [Finset.sum_range_succ,h0,h1]
+  simpa only [he] using c1_energy_uniform_quadratic (m := m) hz
+
+
 end
 end KiteDynamics

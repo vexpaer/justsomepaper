@@ -700,3 +700,12 @@ import C1Global
 
 #print axioms KiteDynamics.c1_hopf_corotating_confined_compare
 #print axioms KiteDynamics.c1_hopf_physical_corotating_normal_form
+
+#print axioms KiteDynamics.c1_energy_uniform_quadratic
+#print axioms KiteDynamics.c1_energy_jet_zero_one
+#print axioms KiteDynamics.c1_energy_stationary_quadratic
+#print axioms KiteDynamics.c1_section_energy_contract
+#print axioms KiteDynamics.c1_section_energy_constant_segment
+#print axioms KiteDynamics.c1_section_stationary_gradient
+#print axioms KiteDynamics.c1_section_positive_hessian_coercive
+#print axioms KiteDynamics.c1_section_dirichlet_stable

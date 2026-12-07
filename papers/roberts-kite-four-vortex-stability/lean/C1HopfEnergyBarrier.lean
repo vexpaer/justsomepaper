@@ -1,11 +1,15 @@
 module
 
 public import C1HopfExactFlowChart
+public import C1UniformEnergyJet
+public import C1Trajectory
+public import Mathlib.Analysis.Asymptotics.Defs
 
 @[expose] public section
 
 namespace KiteDynamics
-open Set Filter
+open Set Filter Asymptotics
+open scoped Topology
 
 noncomputable section
 
@@ -77,6 +81,133 @@ theorem c1_canonical_stable_of_level_barriers
   exact lt_of_not_ge (fun hbad =>
     c1_signed_barrier_no_crossing hT hBγ hB0 hBi
       (hout (γ T) (hγ T (right_mem_Icc.mpr hT)).1 (hconst T (right_mem_Icc.mpr hT)) hbad))
+
+
+/-- Exact section energy conservation, directly from the verified
+reduced Poisson identity. -/
+theorem c1_section_energy_contract {m k l : ℝ}
+    (hm : m+3 ≠ 0) (hm₀ : m ≠ 0) {p : C1Phase}
+    (hp : 0 < c1SectionRadicand m k l p)
+    (hz : CollisionFree (c1SectionLift m k l p)) (w : C1Phase) :
+    c1SectionTwoForm m (c1SectionField m k l p) w =
+      fderiv ℝ (c1SectionEnergy m k l) p w := by
+  rw [c1_section_field_eq_poisson hm hm₀ hp hz,c1_poisson_contract hm hm₀]
+  have hw : (∑ i : Fin 4, w i • Pi.single i (1:ℝ)) = w := by
+    funext j
+    simp [Finset.sum_apply,Pi.smul_apply,Pi.single_apply,smul_eq_mul]
+  conv_rhs => rw [←hw]
+  rw [map_sum]
+  simp only [c1EnergyGradient,map_smul,smul_eq_mul,mul_comm]
+
+theorem c1_section_energy_constant_segment {m k l : ℝ}
+    (hm : m+3 ≠ 0) (hm₀ : m ≠ 0) {γ : ℝ → C1Phase} {T : ℝ}
+    (hγ : ∀ t ∈ Icc 0 T, 0 < c1SectionRadicand m k l (γ t) ∧
+      CollisionFree (c1SectionLift m k l (γ t)) ∧
+      HasDerivAt γ (c1SectionField m k l (γ t)) t) :
+    ∀ t ∈ Icc 0 T, c1SectionEnergy m k l (γ t) = c1SectionEnergy m k l (γ 0) := by
+  have hd (t : ℝ) (ht : t ∈ Icc 0 T) :
+      HasDerivAt (fun u => c1SectionEnergy m k l (γ u)) 0 t := by
+    obtain ⟨hp,hz,h⟩ := hγ t ht
+    have he := (c1_section_energy_analytic hp hz).differentiableAt.hasFDerivAt.comp_hasDerivAt t h
+    rw [←c1_section_energy_contract hm hm₀ hp hz] at he
+    have hs (v : C1Phase) : c1SectionTwoForm m v v = 0 := by
+      unfold c1SectionTwoForm
+      ring
+    rw [hs] at he
+    exact he
+  exact constant_of_has_deriv_right_zero
+    (fun t ht => (hd t ht).continuousAt.continuousWithinAt)
+    (fun t ht => (hd t ⟨ht.1,ht.2.le⟩).hasDerivWithinAt)
+
+theorem c1_section_stationary_gradient {m k l ω : ℝ} {c : ℝ × ℝ}
+    (hm : m+3 ≠ 0) (hm₀ : m ≠ 0) (hz : CollisionFree (kite k l))
+    (hrot : RotatesAt (fourCirculations m) (kite k l) c ω) :
+    fderiv ℝ (c1SectionEnergy m k l) 0 = 0 := by
+  ext w
+  have hfield := c1_rotating_kite_section_equilibrium hm hz hrot
+  have hc := c1_section_energy_contract (k := k) (l := l) hm hm₀
+    (p := (0:C1Phase)) (by simp) (by simpa using hz) w
+  rw [hfield] at hc
+  rw [←hc]
+  simp [c1SectionTwoForm]
+
+/-- Strict positive quadratic energy gives a verified local coercive
+bound for the exact analytic energy, with its cubic error included. -/
+theorem c1_section_positive_hessian_coercive {m k l : ℝ}
+    (hz : CollisionFree (kite k l))
+    (hstat : fderiv ℝ (c1SectionEnergy m k l) 0 = 0)
+    {A : ℝ} (hA : 0 < A)
+    (hpos : ∀ w : C1Phase,
+      A*‖w‖^2 ≤ ∑ i : Fin 4, c1EnergyHessian m k l 0 w i*w i) :
+    ∃ r : ℝ, 0 < r ∧ ∀ w : C1Phase, ‖w‖ < r →
+      (A/4)*‖w‖^2 ≤ c1SectionEnergy m k l w-c1SectionEnergy m k l 0 := by
+  obtain ⟨C,hC,hbig⟩ := (c1_energy_stationary_quadratic hz hstat).exists_pos
+  obtain ⟨r,hr,hbound⟩ := Metric.eventually_nhds_iff.mp (isBigOWith_iff.mp hbig)
+  refine ⟨min r (A/(4*C)),lt_min hr (div_pos hA (by positivity)),?_⟩
+  intro w hw
+  have hwr := lt_of_lt_of_le hw (min_le_left _ _)
+  have hwC := lt_of_lt_of_le hw (min_le_right _ _)
+  have hraw := hbound (show dist w 0 < r by simpa only [dist_zero_right] using hwr)
+  have herr : |c1SectionEnergy m k l w -
+      (c1SectionEnergy m k l 0 + MvPolynomial.eval w (c1EnergyHomogeneous m k l 2))|
+      ≤ C*‖w‖^3 := by
+    simpa only [Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (norm_nonneg w) _)] using hraw
+  have hquad := c1_hessian_quadratic_energy (m := m) hz w
+  have hq := hpos w
+  rw [hquad] at hq
+  have hh : C*‖w‖^3 ≤ (A/4)*‖w‖^2 := by
+    have he := (lt_div_iff₀ (show 0 < 4*C by positivity)).mp hwC
+    have he' : C*‖w‖ ≤ A/4 := by nlinarith only [he]
+    nlinarith only [mul_le_mul_of_nonneg_right he' (sq_nonneg ‖w‖)]
+  have hlo := (abs_le.mp herr).1
+  linarith only [hlo,hq,hh]
+
+/-- Dirichlet stability for the REAL reduced four-vortex section. The
+criterion is a lower bound on the actual physical Hessian, not a model
+Hessian. This covers the logical stability step of positive-definite
+branches once their parameter-wide Hessian certificates are proved. -/
+theorem c1_section_dirichlet_stable {m k l ω : ℝ} {c : ℝ × ℝ}
+    (hm : m+3 ≠ 0) (hm₀ : m ≠ 0) (hz : CollisionFree (kite k l))
+    (hrot : RotatesAt (fourCirculations m) (kite k l) c ω)
+    {A : ℝ} (hA : 0 < A)
+    (hpos : ∀ w : C1Phase,
+      A*‖w‖^2 ≤ ∑ i : Fin 4, c1EnergyHessian m k l 0 w i*w i) :
+    ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ (γ : ℝ → C1Phase) (T : ℝ),
+      0 ≤ T → ‖γ 0‖ < δ →
+      (∀ t ∈ Icc 0 T, 0 < c1SectionRadicand m k l (γ t) ∧
+        CollisionFree (c1SectionLift m k l (γ t)) ∧
+        HasDerivAt γ (c1SectionField m k l (γ t)) t) →
+      ‖γ T‖ < ε := by
+  obtain ⟨r,hr,hcoerce⟩ := c1_section_positive_hessian_coercive hz
+    (c1_section_stationary_gradient hm hm₀ hz hrot) hA hpos
+  intro ε hε
+  let R := min ε r / 2
+  have hR : 0 < R := half_pos (lt_min hε hr)
+  have hRr : R < r := (half_lt_self (lt_min hε hr)).trans_le (min_le_right _ _)
+  have hRε : R < ε := (half_lt_self (lt_min hε hr)).trans_le (min_le_left _ _)
+  let E := c1SectionEnergy m k l
+  have hE : ContinuousAt E 0 := (c1_section_energy_analytic_at_kite hz).continuousAt
+  have hnear : ∀ᶠ w in 𝓝 (0:C1Phase), E w < E 0+(A/4)*R^2 :=
+    hE.eventually (gt_mem_nhds (by dsimp; positivity))
+  obtain ⟨s,hs,hbound⟩ := Metric.eventually_nhds_iff_ball.mp hnear
+  refine ⟨min s R,lt_min hs hR,?_⟩
+  intro γ T hT hinit hγ
+  have hin : ‖γ 0‖ < R := lt_of_lt_of_le hinit (min_le_right _ _)
+  have hEn : E (γ 0) < E 0+(A/4)*R^2 :=
+    hbound _ (by
+      rw [Metric.mem_ball,dist_zero_right]
+      exact lt_of_lt_of_le hinit (min_le_left _ _))
+  by_contra! hbad
+  have hc : ContinuousOn (fun t => ‖γ t‖) (Icc 0 T) :=
+    (show ContinuousOn γ (Icc 0 T) from fun t ht =>
+      (hγ t ht).2.2.continuousAt.continuousWithinAt).norm
+  obtain ⟨t,ht,hcross⟩ := intermediate_value_Icc hT hc
+    (show R ∈ Icc ‖γ 0‖ ‖γ T‖ from ⟨hin.le,hRε.le.trans hbad⟩)
+  have hb := hcoerce (γ t) (hcross ▸ hRr)
+  have hconst := c1_section_energy_constant_segment hm hm₀ hγ t ht
+  rw [hcross,hconst] at hb
+  exact (not_le_of_gt hEn) (by dsimp [E] at hEn ⊢; linarith)
+
 
 end
 end KiteDynamics

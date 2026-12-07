@@ -942,4 +942,112 @@ theorem c1_weighted_gronwall_factor (K C T t : ℝ) :
   · rw [gronwallBound_of_K_ne_0 hk, if_neg hk]
     ring
 
+
+/-- Comparison of the variational equations along two trajectories. The
+coefficient defect, not a derivative of the trajectory error, controls
+the difference of their tangent evolutions. -/
+theorem c1_variational_comparison
+    {T K E B : ℝ} (hK : 0 ≤ K) (hE : 0 ≤ E) (hB : 0 ≤ B)
+    (P Q U V : ℝ → C1Phase →L[ℝ] C1Phase)
+    (hP : ∀ u ∈ Set.Icc 0 T, ‖P u‖ ≤ K)
+    (hPQ : ∀ u ∈ Set.Icc 0 T, ‖P u - Q u‖ ≤ E)
+    (hV : ∀ u ∈ Set.Icc 0 T, ‖V u‖ ≤ B)
+    (hU' : ∀ u ∈ Set.Icc 0 T, HasDerivAt U ((P u).comp (U u)) u)
+    (hV' : ∀ u ∈ Set.Icc 0 T, HasDerivAt V ((Q u).comp (V u)) u)
+    (h0 : U 0 = V 0) :
+    ∀ u ∈ Set.Icc 0 T, ‖U u - V u‖ ≤ gronwallBound 0 K (E*B) u := by
+  have hcont : ContinuousOn (fun u => U u - V u) (Set.Icc 0 T) :=
+    fun u hu => ((hU' u hu).sub (hV' u hu)).continuousAt.continuousWithinAt
+  have hd : ∀ u ∈ Set.Ico 0 T, HasDerivWithinAt (fun u => U u - V u)
+      ((P u).comp (U u) - (Q u).comp (V u)) (Set.Ici u) u :=
+    fun u hu => ((hU' u ⟨hu.1,hu.2.le⟩).sub
+      (hV' u ⟨hu.1,hu.2.le⟩)).hasDerivWithinAt
+  have hbd : ∀ u ∈ Set.Ico 0 T,
+      ‖(P u).comp (U u) - (Q u).comp (V u)‖ ≤ K*‖U u - V u‖ + E*B := by
+    intro u hu
+    have hu' : u ∈ Set.Icc 0 T := ⟨hu.1,hu.2.le⟩
+    have heq : (P u).comp (U u) - (Q u).comp (V u) =
+        (P u).comp (U u - V u) + (P u - Q u).comp (V u) := by
+      ext x
+      simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
+        ContinuousLinearMap.comp_apply, map_sub]
+      abel
+    rw [heq]
+    calc
+      _ ≤ ‖(P u).comp (U u - V u)‖ + ‖(P u - Q u).comp (V u)‖ :=
+        norm_add_le _ _
+      _ ≤ ‖P u‖ * ‖U u - V u‖ + ‖P u - Q u‖ * ‖V u‖ :=
+        add_le_add (ContinuousLinearMap.opNorm_comp_le _ _)
+          (ContinuousLinearMap.opNorm_comp_le _ _)
+      _ ≤ K*‖U u - V u‖ + E*B :=
+        add_le_add (mul_le_mul_of_nonneg_right (hP u hu') (norm_nonneg _))
+          (mul_le_mul (hPQ u hu') (hV u hu') (norm_nonneg _) hE)
+  intro u hu
+  have hz : ‖U 0 - V 0‖ ≤ (0 : ℝ) := by simp [h0]
+  simpa only [sub_zero] using
+    (norm_le_gronwallBound_of_norm_deriv_right_le hcont hd hz hbd u hu)
+
+/-- The actual weighted Hamiltonian remainder gives a quadratic-in-scale
+defect between the variational coefficients along two close paths.
+The base coefficient field must have a uniform spatial Lipschitz bound
+on the paths under consideration. -/
+theorem c1_weighted_variational_coefficient_defect {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ D δ : ℝ, 0 < D ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ →
+      ∀ (A : C1Phase → C1Phase →L[ℝ] C1Phase)
+        (x y : C1Phase) (L : ℝ),
+        ‖x‖ ≤ M →
+        ‖A x - A y‖ ≤ L * ‖x-y‖ →
+        ‖(A x + fderiv ℝ (c1WeightedRemainderField R t) x) - A y‖
+          ≤ L * ‖x-y‖ + D*t^2 := by
+  obtain ⟨C,D,δ,hC,hD,hδ,hbd⟩ := c1_weighted_remainder_actual_C1_bounds hA hR hM
+  refine ⟨D,δ,hD,hδ,?_⟩
+  intro t ht htδ A x y L hx hLip
+  have heq : A x + fderiv ℝ (c1WeightedRemainderField R t) x - A y =
+      (A x - A y) + fderiv ℝ (c1WeightedRemainderField R t) x := by abel
+  rw [heq]
+  exact (norm_add_le _ _).trans (add_le_add hLip (hbd t ht htδ x hx).2)
+
+/-- On a common finite interval, a quadratic-in-scale trajectory error
+and a uniformly Lipschitz base Jacobian imply a quadratic variational
+error, provided the tangent paths solve their exact variational equations.
+This is a comparison result, not an existence or differentiability
+assertion for a first-return map. -/
+theorem c1_weighted_variational_flow_comparison {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ D δ : ℝ, 0 < D ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ →
+      ∀ (T K L G B : ℝ) (hK : 0 ≤ K) (hL : 0 ≤ L)
+        (hG : 0 ≤ G) (hB : 0 ≤ B)
+        (A : ℝ → C1Phase → C1Phase →L[ℝ] C1Phase)
+        (f g : ℝ → C1Phase) (U V : ℝ → C1Phase →L[ℝ] C1Phase),
+        (∀ u ∈ Set.Icc 0 T, ‖f u‖ ≤ M) →
+        (∀ u ∈ Set.Icc 0 T, ‖f u-g u‖ ≤ G*t^2) →
+        (∀ u ∈ Set.Icc 0 T, ‖A u (f u)-A u (g u)‖ ≤ L*‖f u-g u‖) →
+        (∀ u ∈ Set.Icc 0 T, ‖A u (f u) +
+          fderiv ℝ (c1WeightedRemainderField R t) (f u)‖ ≤ K) →
+        (∀ u ∈ Set.Icc 0 T, ‖V u‖ ≤ B) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt U
+          ((A u (f u) + fderiv ℝ (c1WeightedRemainderField R t) (f u)).comp (U u)) u) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt V ((A u (g u)).comp (V u)) u) →
+        U 0 = V 0 →
+        ∀ u ∈ Set.Icc 0 T,
+          ‖U u-V u‖ ≤ gronwallBound 0 K (((L*G+D)*t^2)*B) u := by
+  obtain ⟨D,δ,hD,hδ,hdef⟩ := c1_weighted_variational_coefficient_defect hA hR hM
+  refine ⟨D,δ,hD,hδ,?_⟩
+  intro t ht htδ T K L G B hK hL hG hB A f g U V hf hclose hLip hP hV hU' hV' h0
+  let P u := A u (f u) + fderiv ℝ (c1WeightedRemainderField R t) (f u)
+  let Q u := A u (g u)
+  have hPQ : ∀ u ∈ Set.Icc 0 T, ‖P u-Q u‖ ≤ (L*G+D)*t^2 := by
+    intro u hu
+    calc
+      _ ≤ L*‖f u-g u‖ + D*t^2 := hdef t ht htδ (A u) (f u) (g u) L (hf u hu) (hLip u hu)
+      _ ≤ L*(G*t^2) + D*t^2 :=
+        add_le_add_right (mul_le_mul_of_nonneg_left (hclose u hu) hL) _
+      _ = _ := by ring
+  exact c1_variational_comparison hK (by positivity) hB P Q U V hP hPQ hV hU' hV' h0
+
 end KiteDynamics

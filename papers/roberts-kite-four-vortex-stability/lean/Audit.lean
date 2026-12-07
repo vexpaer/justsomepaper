@@ -633,3 +633,7 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_physical_normal_form_weighted_C1
 #print axioms KiteDynamics.c1_weighted_remainder_flow_comparison
 #print axioms KiteDynamics.c1_weighted_gronwall_factor
+
+#print axioms KiteDynamics.c1_variational_comparison
+#print axioms KiteDynamics.c1_weighted_variational_coefficient_defect
+#print axioms KiteDynamics.c1_weighted_variational_flow_comparison

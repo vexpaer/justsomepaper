@@ -89,3 +89,6 @@ name = "QutritActualCalibration"
 
 [[lean_lib]]
 name = "QutritHaarThird"
+
+[[lean_lib]]
+name = "QutritCalEval"

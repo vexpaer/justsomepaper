@@ -1,0 +1,10 @@
+import QutritCalEval
+#print axioms QutritWernerHolevo.calEval_det
+#print axioms QutritWernerHolevo.calAdjugate_mul
+#print axioms QutritWernerHolevo.calAdjugate_unitary
+#print axioms QutritWernerHolevo.calPair_swap23
+#print axioms QutritWernerHolevo.calEval_derivative_three
+#print axioms QutritWernerHolevo.calDerivativeFirst_adjugate
+#print axioms QutritWernerHolevo.calEval_derivative_unitary
+#print axioms QutritWernerHolevo.calDet_unitary
+#print axioms QutritWernerHolevo.calEval_residual

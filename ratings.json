@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-07",
-  "assessment_note": "169 tracked entries rated; 11 tracked Pending. 180 projects represented in ratings.json. Provisional internal assessments; no quotas.",
+  "assessment_note": "169 tracked entries rated; 12 tracked Pending. 181 projects represented in ratings.json. Provisional internal assessments; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -18,7 +18,7 @@
     "P": 104,
     "D": 35,
     "T": 9,
-    "Pending": 11
+    "Pending": 12
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -4847,6 +4847,22 @@
       ],
       "assessment_date": "2026-12-07",
       "assessment_scope": "Provisional scope-based assessment from the submitted manuscript, source-level Lean coverage audit, 5/5 Python verification suites, current MathOverflow page and targeted literature/GitHub searches. Mathematical priority is not globally certified; Lean compilation is distinct from semantic coverage."
+    },
+    "papers/po4-battery-locality-partial-bounds": {
+      "grade": null,
+      "assessment": "pending",
+      "preliminary_total": null,
+      "dimensions": null,
+      "basis": "Pending: scoped partial PO4 advance; assess after the restricted-class proof scope and Lean coverage are reviewed.",
+      "review_note": "Perform the six-dimension O.W.L. assessment separately from mathematical/Lean priority; official PO4 remains open.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/po4-battery-locality-partial-bounds",
+        "https://openquantumproblems.com/np/PO4",
+        "https://arxiv.org/abs/2609.06104v1",
+        "https://doi.org/10.1007/BF01303202"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Pending; partial mathematical result and scoped auxiliary Lean package only, no numerical score assigned."
     }
   }
 }

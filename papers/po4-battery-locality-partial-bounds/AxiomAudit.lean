@@ -1,0 +1,13 @@
+import PO4_Battery_Locality
+
+#print axioms PO4BatteryLocality.intersecting_weight_monotone
+#print axioms PO4BatteryLocality.quad_disc_id
+#print axioms PO4BatteryLocality.sq_nonneg_int
+#print axioms PO4BatteryLocality.anticommuting_discriminant_identity
+#print axioms PO4BatteryLocality.anticommuting_norm_ceiling
+#print axioms PO4BatteryLocality.anticommuting_uniform_saturation
+#print axioms PO4BatteryLocality.anticommuting_bracketing_strict
+#print axioms PO4BatteryLocality.furedi_bernstein_sharpening
+#print axioms PO4BatteryLocality.furedi_bernstein_k2
+#print axioms PO4BatteryLocality.ancilla_free_spread_bound
+#print axioms PO4BatteryLocality.cert_po4_k4_algebra

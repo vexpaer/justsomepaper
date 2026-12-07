@@ -1,0 +1,85 @@
+name: PO4 partial battery-locality bounds — Lean and finite checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/po4-battery-locality-partial-bounds/**'
+      - '.github/workflows/po4-battery-locality-partial-bounds.yml'
+  pull_request:
+    paths:
+      - 'papers/po4-battery-locality-partial-bounds/**'
+      - '.github/workflows/po4-battery-locality-partial-bounds.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/po4-battery-locality-partial-bounds
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit all Lean declarations
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean -o PO4_Battery_Locality.olean PO4_Battery_Locality.lean
+          LEAN_PATH=. lean AxiomAudit.lean 2>&1 | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('AxiomAudit.lean')
+          expected = sum(l.startswith('#print axioms') for l in p.read_text().splitlines())
+          lines = [l for l in pathlib.Path('lean-axioms.txt').read_text().splitlines() if 'depends on axioms:' in l or 'does not depend on any axioms' in l]
+          assert len(lines) == expected, (len(lines), expected, lines)
+          for l in lines:
+              if 'depends on axioms:' in l:
+                  names = set(re.findall(r'[A-Za-z_][A-Za-z0-9_.]*', l.split('depends on axioms:',1)[1]))
+                  assert not names - {'propext','Classical.choice','Quot.sound'}, l
+          for f in pathlib.Path('.').rglob('*.lean'):
+              src = re.sub(r'/\-.*?\-/', '', f.read_text(), flags=re.S)
+              src = re.sub(r'--[^\n]*', '', src)
+              assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe)\b', src), str(f)
+          PY
+      - name: Run finite/numerical spot checks
+        run: |
+          python3 -m pip install --disable-pip-version-check numpy
+          python3 verify_PO4_battery_locality.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: po4-partial-lean-axiom-audit
+          path: papers/po4-battery-locality-partial-bounds/lean-axioms.txt
+          if-no-files-found: warn
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish source release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag='po4-battery-locality-partial-bounds-v0.1.0'
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title 'PO4 — Partial bounds for anticommuting and intersecting quantum batteries' \
+              --notes-file 'papers/po4-battery-locality-partial-bounds/PRIORITY.md' \
+              'papers/po4-battery-locality-partial-bounds/README.md' \
+              'papers/po4-battery-locality-partial-bounds/PO4_Battery_Locality_Manuscript.md' \
+              'papers/po4-battery-locality-partial-bounds/PO4_Battery_Locality.lean' \
+              'papers/po4-battery-locality-partial-bounds/verify_PO4_battery_locality.py'
+          fi

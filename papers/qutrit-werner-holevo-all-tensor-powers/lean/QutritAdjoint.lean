@@ -72,7 +72,7 @@ theorem trace_ortho_expansion (a b : Fin 8 → ℂ) :
   rw [Finset.mul_sum]
   have he (j : Fin 8) : a i*(b j*(if i=j then (1:ℂ) else 0)) =
       if i=j then a i*b j else 0 := by
-    split <;> simp [*]
+    by_cases h : i=j <;> simp [h]
   simp_rw [he]
   simp
 
@@ -126,6 +126,8 @@ noncomputable def productRep (ρ : G →* Matrix ι ι ℝ)
     ext p q
     rcases p with ⟨i,j⟩
     rcases q with ⟨a,b⟩
+    change (ρ (g*h) i a)*(σ (g*h) j b)=
+      ∑ p : ι × κ, (ρ g i p.1*σ g j p.2)*(ρ h p.1 a*σ h p.2 b)
     simp only [map_mul,Matrix.mul_apply,Fintype.sum_prod_type]
     rw [Finset.sum_mul]
     apply Finset.sum_congr rfl

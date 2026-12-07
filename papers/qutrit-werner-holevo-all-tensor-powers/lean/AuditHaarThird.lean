@@ -1,0 +1,14 @@
+import QutritHaarThird
+#print axioms QutritWernerHolevo.traceCycleRe_norm
+#print axioms QutritWernerHolevo.traceCycleIm_norm
+#print axioms QutritWernerHolevo.traceCycle_cross
+#print axioms QutritWernerHolevo.repFixed_scale
+#print axioms QutritWernerHolevo.traceD_fixed
+#print axioms QutritWernerHolevo.traceF_fixed
+#print axioms QutritWernerHolevo.traceD_unit
+#print axioms QutritWernerHolevo.traceF_unit
+#print axioms QutritWernerHolevo.traceDF_orthogonal
+#print axioms QutritWernerHolevo.adjRep3_fixed_span_normalized
+#print axioms QutritWernerHolevo.actual_adjoint_third_moment
+#print axioms QutritWernerHolevo.adjTest_continuous
+#print axioms QutritWernerHolevo.adjTest_third_moment

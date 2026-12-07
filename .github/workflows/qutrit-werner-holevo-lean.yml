@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -607,6 +607,27 @@ jobs:
           s = Path('lean-actualcalibration-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["restTensor_even_swap12","restTensor_even_swap23","restTri_even_swap12","restTri_even_swap23","siteCubic_symmetric","ePair_swap23","detCoeffs_symmetric","detDerivativeCoeffs_symmetric","calibrationResidual_symmetric","actualSiteGram_marginals","actual_calibrationResidual_kernel"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual normalized adjoint third Haar moment
+        if: matrix.module == 'haarthird'
+        run: lake build QutritHaarThird
+      - name: Third Haar moment kernel audit
+        if: matrix.module == 'haarthird'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditHaarThird.lean | tee lean-haarthird-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-haarthird-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["traceCycleRe_norm","traceCycleIm_norm","traceCycle_cross","repFixed_scale","traceD_fixed","traceF_fixed","traceD_unit","traceF_unit","traceDF_orthogonal","adjRep3_fixed_span_normalized","actual_adjoint_third_moment","adjTest_continuous","adjTest_third_moment"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

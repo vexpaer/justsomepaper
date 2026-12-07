@@ -86,3 +86,6 @@ name = "QutritTraceNorm"
 
 [[lean_lib]]
 name = "QutritActualCalibration"
+
+[[lean_lib]]
+name = "QutritHaarThird"

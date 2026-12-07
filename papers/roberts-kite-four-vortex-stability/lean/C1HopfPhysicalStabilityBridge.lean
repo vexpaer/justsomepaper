@@ -1644,4 +1644,98 @@ theorem c1_frequency_independent_flow_comparison
       apply mul_le_mul_of_nonneg_left _ (by norm_num)
       simpa only [dist_eq_norm,add_zero,sub_zero] using hcomp u hu
 
+
+/-- A jointly smooth finite-dimensional model admits a single spatial
+Lipschitz constant on a compact parameter interval and bounded state
+ball. In particular the constant does not depend on the small scale. -/
+theorem c1_slow_field_uniform_lipschitz (a b d : ℝ) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ K : ℝ≥0, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      LipschitzOnWith K (c1HopfCartesianSlowField a b d t) {z | ‖z‖ ≤ M} := by
+  let F : ℝ × C1Phase → C1Phase := fun p =>
+    c1HopfCartesianSlowField a b d p.1 p.2
+  let S : Set (ℝ × C1Phase) :=
+    Set.Icc (0 : ℝ) 1 ×ˢ Metric.closedBall (0 : C1Phase) M
+  have hsmooth : ContDiff ℝ (⊤ : ℕ∞ω) F :=
+    c1_hopf_cartesian_slow_field_smooth a b d
+  have hc : IsCompact S := isCompact_Icc.prod (isCompact_closedBall _ _)
+  have hcv : Convex ℝ S := (convex_Icc _ _).prod (convex_closedBall _ _)
+  have hd : Continuous (fun p : ℝ × C1Phase => ‖fderiv ℝ F p‖₊) :=
+    (hsmooth.continuous_fderiv (by simp)).nnNorm
+  obtain ⟨K,hK⟩ := hc.bddAbove_image hd.continuousOn
+  have hLip : LipschitzOnWith K F S :=
+    hcv.lipschitzOnWith_of_nnNorm_fderiv_le
+      (fun p _ => hsmooth.differentiable (by simp) p)
+      (fun p hp => hK ⟨p,hp,rfl⟩)
+  refine ⟨K,fun t ht => ?_⟩
+  rw [lipschitzOnWith_iff_dist_le_mul]
+  intro x hx y hy
+  have hx' : (t,x) ∈ S := ⟨ht,by simpa [Metric.mem_closedBall,dist_zero_right] using hx⟩
+  have hy' : (t,y) ∈ S := ⟨ht,by simpa [Metric.mem_closedBall,dist_zero_right] using hy⟩
+  simpa only [F,dist_prod_same_left] using hLip.dist_le_mul (t,x) hx' (t,y) hy'
+
+/-- The frequency-independent trajectory estimate for the full weighted
+Hamiltonian and its actual polynomial truncation. The Lipschitz
+constant is chosen once on the compact scale interval, not separately
+for each trajectory or fast frequency. Both solutions must remain
+in the indicated bounded chart on their common time interval. -/
+theorem c1_hopf_full_weighted_flow_comparison
+    {R : C1Phase → ℝ} (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    (a b d : ℝ) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧ ∃ K : ℝ≥0,
+      ∀ t : ℝ, 0 < t → t < δ → ∀ (omega T : ℝ)
+        (f g : ℝ → C1Phase),
+        (∀ u ∈ Set.Icc 0 T, ‖f u‖ ≤ M ∧ ‖g u‖ ≤ M) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt f
+          (t⁻¹ • c1WeightedDilation t⁻¹
+            (c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy omega a b d + R)
+              (c1WeightedDilation t (f u)))) u) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt g
+          (t⁻¹ • c1WeightedDilation t⁻¹
+            (c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy omega a b d)
+              (c1WeightedDilation t (g u)))) u) →
+        f 0 = g 0 →
+        ∀ u ∈ Set.Icc 0 T, ‖f u-g u‖ ≤ 2*gronwallBound 0 K (2*(C*t^2)) u := by
+  obtain ⟨K,hK⟩ := c1_slow_field_uniform_lipschitz a b d
+    (M := 2*M) (by positivity)
+  obtain ⟨C,D,r,hC,hD,hr,hbd⟩ := c1_weighted_remainder_actual_C1_bounds hA hR hM
+  obtain ⟨s,hs,hnear⟩ := Metric.eventually_nhds_iff.mp hA.eventually_analyticAt
+  have hm : 0 < M+1 := by linarith
+  refine ⟨C,min r (min 1 (s/(M+1))),hC,
+    lt_min hr (lt_min zero_lt_one (div_pos hs hm)),K,?_⟩
+  intro t ht htδ omega T f g hstay hf hg h0
+  have htr := htδ.trans_le (min_le_left _ _)
+  have ht' := htδ.trans_le (min_le_right _ _)
+  have ht1 := ht'.trans_le (min_le_left _ _)
+  have hts := ht'.trans_le (min_le_right _ _)
+  have hdiff (y : C1Phase) (hy : ‖y‖ ≤ M) :
+      DifferentiableAt ℝ R (c1WeightedDilation t y) := by
+    have hn : ‖c1WeightedDilation t y‖ < s := by
+      calc
+        ‖c1WeightedDilation t y‖ ≤ ‖c1WeightedDilation t‖ * ‖y‖ :=
+          (c1WeightedDilation t).le_opNorm y
+        _ ≤ t*(M+1) := mul_le_mul (c1_weighted_dilation_norm t ht ht1)
+          (hy.trans (by linarith)) (norm_nonneg _) ht.le
+        _ < s := (lt_div_iff₀ hm).mp hts
+    exact (hnear (by simpa using hn)).differentiableAt
+  have hLip := hK t ⟨ht.le,ht1.le⟩
+  have hf' (u : ℝ) (hu : u ∈ Set.Icc 0 T) :
+      HasDerivAt f ((omega/t) • c1RotationLinear (f u) +
+        (c1HopfCartesianSlowField a b d t (f u) +
+          c1WeightedRemainderField R t (f u))) u := by
+    have h := hf u hu
+    rw [c1_hopf_cartesian_full_weighted_split omega a b d t ht.ne' (f u)
+      (hdiff (f u) (hstay u hu).1)] at h
+    simpa only [c1_rotation_linear_apply,add_assoc] using h
+  have hg' (u : ℝ) (hu : u ∈ Set.Icc 0 T) :
+      HasDerivAt g ((omega/t) • c1RotationLinear (g u) +
+        c1HopfCartesianSlowField a b d t (g u)) u := by
+    have h := hg u hu
+    rw [c1_hopf_cartesian_weighted_split omega a b d t ht.ne' (g u)] at h
+    simpa only [c1_rotation_linear_apply] using h
+  exact c1_frequency_independent_flow_comparison hM (by positivity) K
+    (c1HopfCartesianSlowField a b d t) (fun u => c1WeightedRemainderField R t (f u))
+    f g hLip (fun theta z => c1_hopf_slow_field_rotation_equivariant a b d t theta z)
+    hstay (fun u hu => (hbd t ht htr (f u) (hstay u hu).1).1)
+    hf' hg' h0
+
 end KiteDynamics

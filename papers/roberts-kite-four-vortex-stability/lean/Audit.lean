@@ -665,3 +665,6 @@ import C1Global
 #print axioms KiteDynamics.c1_rotation_map_invariants
 #print axioms KiteDynamics.c1_hopf_slow_field_rotation_equivariant
 #print axioms KiteDynamics.c1_frequency_independent_flow_comparison
+
+#print axioms KiteDynamics.c1_slow_field_uniform_lipschitz
+#print axioms KiteDynamics.c1_hopf_full_weighted_flow_comparison

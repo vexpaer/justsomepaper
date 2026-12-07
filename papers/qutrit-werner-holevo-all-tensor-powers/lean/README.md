@@ -1,41 +1,37 @@
 # Lean development status — 2026-12-07
 
-**140 distinct audited theorems verified across successful module checkpoints.** This is a modular verification record, not a claim that the full paper or the current combined branch builds. The latest development includes additional proof candidates under CI. No change to the mathematical v1.0.0 release or main branch.
-
-## Verified scope
+**192 distinct named theorems have passed module builds and kernel axiom audits at successful checkpoints.** The full paper is not yet formalized, and the latest combined branch is not certified green. No change to main or the mathematical release.
 
 | Module | Audited theorems | Successful CI |
 | --- | ---: | --- |
-| QutritCore | 51 | [Core audit in monogamy job](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009592) |
-| QutritMonogamy | 36 | [Monogamy](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009592) |
-| QutritTensor | 13 | [Tensor](https://github.com/vexpaer/justsomepaper/actions/runs/47827258322/job/146656671332) |
-| QutritInvariant | 11 | [Invariant](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009068) |
-| QutritCalibration | 8 | [Calibration](https://github.com/vexpaer/justsomepaper/actions/runs/47828311046/job/146660267631) |
-| QutritMoment | 14 | [Moment](https://github.com/vexpaer/justsomepaper/actions/runs/47828595879/job/146661226012) |
-| QutritHaar | 7 | [Haar](https://github.com/vexpaer/justsomepaper/actions/runs/47829469005/job/146664234896) |
-| **Total** | **140** | |
+| Core | 51 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009592) |
+| Monogamy | 36 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009592) |
+| Tensor | 30 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47830293744/job/146667100293) |
+| Invariant | 11 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009068) |
+| Calibration | 8 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47828311046/job/146660267631) |
+| Moment | 14 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47828595879/job/146661226012) |
+| Haar | 9 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47830293744/job/146667100138) |
+| Banach | 9 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47830293744/job/146667100214) |
+| Channel | 9 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47832178572/job/146673635214) |
+| Parity | 15 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47832178572/job/146673635910) |
+| **Total** | **192** | |
 
-- Core: exact finite identities, Casimir quadratic form, scalar centered cubic inequality, calibrated integration gate under moment hypotheses, arbitrary-copy Choi kernel and complex Gram/isometry identities, and equality of attained complex triple-product and Gram product-tester maxima.
-- Monogamy: finite-subset Bell contraction bound, filtering, witness counting, compactness, actual reduced-density quadratic forms, and the variance bound `1/4+9ε/8` for a pure state with maximally mixed reference.
-- Tensor: actual determinant trilinear form, attained squared injective norm, equality with the Gram maximum, grouped-copy splitting and supermultiplicativity.
-- Invariant: exact root/weight elimination for cubic infinitesimal invariants in explicit complex matrix coordinates, with the two trace cycles on the basis. Extension to arbitrary traceless matrices is a candidate.
-- Calibration: finite epsilon-contraction identities for the determinant and its derivative.
-- Moment: weighted Cauchy–Schwarz and sharp centered signed cubic bound from the stated tensor marginal and pair quadratic hypotheses.
-- Haar: entrywise averaging of an integrable real matrix group representation, and orthogonal projection onto a prescribed two-dimensional invariant space. This is a general conditional projection theorem, not an instantiated SU(3) computation.
+## Verified scope and boundaries
 
-Lean 4.36.0 and pinned Mathlib. The successful module CI jobs check listed kernel dependencies against the standard allowance (propext, Classical.choice, Quot.sound). Counts refer to distinct named audited results, not a percentage of the main theorem.
+- Actual grouped determinant tensor and its attained squared maximum; supermultiplicativity, parity symmetry and single-copy value.
+- Uniform good-site variance bound using elementary Bell monogamy and compactness, for pure states with maximally mixed reference.
+- Coordinate infinitesimal invariant classification; determinant/derivative epsilon contractions; finite sharp cubic bound conditional on the stated marginal and pair quadratic hypotheses.
+- Haar averaging projections onto specified invariant spaces of dimensions zero, one and two. Actual SU(3) instantiation remains necessary.
+- Banach diagonal maximization for continuous symmetric complex trilinear forms with an attained norm in a proper Hilbert space.
+- Actual Werner–Holevo entrywise channel and pure-input Rayleigh maximum equal to the squared determinant maximum divided by 2^n; the spectral operator-norm connection remains.
+- Last-site three-column splitting, alternating six-term diagonal expansion, AM–GM upper bound, sharp lower bound, and exact odd-to-even squared recurrence conditional on diagonal attainment.
 
-## Elementary alternative to quantum de Finetti
+## Active candidates, not counted above
 
-For a set S of physical qutrit sites, let the matching count m(a,b) be the number of j in S with b_j = a. Along the three possible matching values at a fixed site j, the sum of the matching counts is |S|+2. Weighted Cauchy–Schwarz bounds each squared Bell contraction by (|S|+2) times the squared amplitudes divided by their matching counts. Summing over j cancels the denominators. Thus the summed unnormalized Bell expectations are bounded by (|S|+2) times the global squared norm.
+- QutritEven: concrete Euclidean trilinear map, application of Banach, and unconditional odd-to-even recurrence.
+- QutritExtremal: stationarity and automatic orthogonality of odd norming triples; maximally mixed reference and good-site variance.
+- QutritInvariant: extension of the checked coordinate classification to arbitrary traceless matrices.
 
-For reference marginal I/3, a unit tester yields filtered squared norm 1/3. Finite witness counting and compactness give a site at which all unit testers have expectation at most 1/3+ε. The actual reduced-density and purity bridge yields the variance estimate above. It remains to identify this expression with the calibrated Gram of an extremizing triple.
+## Remaining main-theorem work
 
-## Remaining work
-
-- Finish the candidate one-copy/parity tensor lemmas and Banach diagonal maximizer proof, and derive the exact odd/even norm recurrence (not merely parity symmetry).
-- Connect actual SU(3) conjugation to infinitesimal invariance; instantiate the Haar projections, second and third moment tensors, their marginals and the arbitrary-basis Casimir estimate.
-- Establish calibration orthogonality and the bridge from actual maximizing triples to the calibrated Gram and verified site-variance estimate.
-- Prove the operational channel maximum-output-norm equivalence and assemble an unconditional all-copy main theorem.
-
-Run `lake build QutritCore` and the individual module targets followed by matching Audit files. Candidate modules should not be treated as verified until their specific CI build and axiom audit both pass.
+Verify these active candidates; identify the calibrated Gram with the actual extremal-state marginals; instantiate the SU(3) Haar and adjoint moment estimates, including calibration orthogonality; connect the output Rayleigh maximum with the operator norm and assemble the all-copy theorem. All audited results use Lean 4.36.0 and pinned Mathlib, with only the standard kernel axioms allowed. Do not infer a percentage of proof completion from theorem counts.

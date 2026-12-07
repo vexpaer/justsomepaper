@@ -636,3 +636,12 @@ import C1Global
 #print axioms KiteDynamics.section_time_slope
 #print axioms KiteDynamics.section_crossing_perturbation
 #print axioms KiteDynamics.section_return_point_compare
+
+#print axioms KiteDynamics.c1_hopf_diagonal_apply
+#print axioms KiteDynamics.c1_hopf_diagonal_norm_le
+#print axioms KiteDynamics.c1_hopf_aniso_scale_factor
+#print axioms KiteDynamics.c1_hopf_aniso_unit_norm
+#print axioms KiteDynamics.c1_hopf_aniso_scale_norm
+#print axioms KiteDynamics.c1_hopf_aniso_slow_inverse_norm
+#print axioms KiteDynamics.c1_hopf_slow_pullback_fderiv
+#print axioms KiteDynamics.c1_hopf_slow_remainder_bounds

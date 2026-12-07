@@ -752,4 +752,149 @@ theorem c1_canonical_scaled_jacobian_compare {E N : C1Phase → ℝ}
   exact (hbounds s hs hsδ w hw).2
 
 
+
+/-- Diagonal operators on the four physical phase coordinates. -/
+noncomputable def c1HopfDiagonal (w : Fin 4 → ℝ) : C1Phase →L[ℝ] C1Phase :=
+  ContinuousLinearMap.pi (fun i => w i •
+    ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) i)
+
+theorem c1_hopf_diagonal_apply (w : Fin 4 → ℝ) (x : C1Phase) (i : Fin 4) :
+    c1HopfDiagonal w x i = w i * x i := by
+  simp [c1HopfDiagonal, smul_eq_mul]
+
+theorem c1_hopf_diagonal_norm_le (w : Fin 4 → ℝ) {B : ℝ}
+    (hB : 0 ≤ B) (hw : ∀ i, |w i| ≤ B) :
+    ‖c1HopfDiagonal w‖ ≤ B := by
+  apply ContinuousLinearMap.opNorm_le_bound _ hB
+  intro x
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg hB (norm_nonneg x))).2
+  intro i
+  rw [c1_hopf_diagonal_apply, Real.norm_eq_abs, abs_mul]
+  exact (mul_le_mul_of_nonneg_right (hw i) (abs_nonneg _)).trans
+    (mul_le_mul_of_nonneg_left (by simpa only [Real.norm_eq_abs] using norm_le_pi_norm x i) hB)
+
+/-- q = ρ Q, p = ρ² P, the natural nilpotent-Hopf blow-up. -/
+noncomputable def c1HopfAnisoScale (ρ : ℝ) : C1Phase →L[ℝ] C1Phase :=
+  c1HopfDiagonal ![ρ,ρ,ρ^2,ρ^2]
+
+noncomputable def c1HopfAnisoUnit (ρ : ℝ) : C1Phase →L[ℝ] C1Phase :=
+  c1HopfDiagonal ![1,1,ρ,ρ]
+
+/-- Inverse coordinate blow-up followed by the slow time factor 1/ρ. -/
+noncomputable def c1HopfAnisoSlowInverse (ρ : ℝ) : C1Phase →L[ℝ] C1Phase :=
+  c1HopfDiagonal ![(ρ^2)⁻¹,(ρ^2)⁻¹,(ρ^3)⁻¹,(ρ^3)⁻¹]
+
+theorem c1_hopf_aniso_scale_factor (ρ : ℝ) (y : C1Phase) :
+    c1HopfAnisoScale ρ y = ρ • c1HopfAnisoUnit ρ y := by
+  funext i
+  simp only [c1HopfAnisoScale,c1HopfAnisoUnit,Pi.smul_apply,smul_eq_mul,c1_hopf_diagonal_apply]
+  fin_cases i <;> simp <;> ring
+
+theorem c1_hopf_aniso_unit_norm {ρ : ℝ} (hρ : 0 < ρ) (hρ₁ : ρ ≤ 1) :
+    ‖c1HopfAnisoUnit ρ‖ ≤ 1 := by
+  apply c1_hopf_diagonal_norm_le _ (by norm_num)
+  intro i
+  fin_cases i <;> simp [abs_of_nonneg hρ.le,hρ₁]
+
+theorem c1_hopf_aniso_scale_norm {ρ : ℝ} (hρ : 0 < ρ) (hρ₁ : ρ ≤ 1) :
+    ‖c1HopfAnisoScale ρ‖ ≤ ρ := by
+  apply c1_hopf_diagonal_norm_le _ hρ.le
+  intro i
+  have hsq : ρ^2 ≤ ρ := by nlinarith [mul_nonneg hρ.le (sub_nonneg.mpr hρ₁)]
+  fin_cases i <;> simp [abs_of_nonneg hρ.le,abs_of_nonneg (sq_nonneg ρ),hsq]
+
+theorem c1_hopf_aniso_slow_inverse_norm {ρ : ℝ} (hρ : 0 < ρ) (hρ₁ : ρ ≤ 1) :
+    ‖c1HopfAnisoSlowInverse ρ‖ ≤ (ρ^3)⁻¹ := by
+  have h2 : 0 < ρ^2 := pow_pos hρ _
+  have h3 : 0 < ρ^3 := pow_pos hρ _
+  have h32 : ρ^3 ≤ ρ^2 := by
+    have h := mul_le_mul_of_nonneg_left hρ₁ (sq_nonneg ρ)
+    nlinarith only [h]
+  have hinv : (ρ^2)⁻¹ ≤ (ρ^3)⁻¹ := inv_le_inv₀ h2 h3 |>.2 h32
+  apply c1_hopf_diagonal_norm_le _ (inv_nonneg.mpr h3.le)
+  intro i
+  fin_cases i <;> simp [abs_of_nonneg (inv_nonneg.mpr h2.le),
+    abs_of_nonneg (inv_nonneg.mpr h3.le),hinv]
+
+/-- The actual autonomous field in the anisotropic coordinates and slow
+time, prior to removing its fast simultaneous rotation. -/
+noncomputable def c1HopfSlowPullback (ρ : ℝ) (F : C1Phase → C1Phase) :
+    C1Phase → C1Phase :=
+  fun y => c1HopfAnisoSlowInverse ρ (F (c1HopfAnisoScale ρ y))
+
+theorem c1_hopf_slow_pullback_fderiv {ρ : ℝ} {F : C1Phase → C1Phase} {y : C1Phase}
+    (hF : DifferentiableAt ℝ F (c1HopfAnisoScale ρ y)) :
+    fderiv ℝ (c1HopfSlowPullback ρ F) y =
+      (c1HopfAnisoSlowInverse ρ).comp
+        ((fderiv ℝ F (c1HopfAnisoScale ρ y)).comp (c1HopfAnisoScale ρ)) := by
+  exact ((c1HopfAnisoSlowInverse ρ).comp_hasFDerivAt
+    (hF.hasFDerivAt.comp y (c1HopfAnisoScale ρ).hasFDerivAt)).fderiv
+
+/-- The sixth-order energy remainder produces a uniformly O(ρ²) slow
+vector field error and O(ρ²) slow Jacobian error, on every bounded set
+of the nilpotent-Hopf blow-up coordinates. This accounts for BOTH
+the anisotropy and the slow time; the isotropic estimate alone does not. -/
+theorem c1_hopf_slow_remainder_bounds {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R) y‖ ≤ C*ρ^2 ∧
+        ‖fderiv ℝ (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R)) y‖ ≤ C*ρ^2 := by
+  let F := c1CanonicalHamiltonianField R
+  obtain ⟨hF,hDF⟩ := c1_canonical_remainder_field_orders hA hR
+  obtain ⟨A,α,hApos,hα,h1⟩ := c1_order_bounded_scale hF hM
+  obtain ⟨B,β,hBpos,hβ,h2⟩ := c1_order_bounded_scale hDF hM
+  have hFa : AnalyticAt ℝ F 0 := by
+    rw [show F = c1CanonicalHamiltonianField R from rfl,c1_canonical_field_as_clm]
+    exact (c1CanonicalPoissonCLM.analyticAt _).comp hA.fderiv
+  obtain ⟨r,hr,hnear⟩ := Metric.eventually_nhds_iff_ball.mp hFa.eventually_analyticAt
+  have hMp : 0 < M+1 := by linarith
+  refine ⟨max A B,min 1 (min α (min β (r/(M+1)))),
+    lt_of_lt_of_le hApos (le_max_left _ _),
+    lt_min (by norm_num) (lt_min hα (lt_min hβ (div_pos hr hMp))),?_⟩
+  intro ρ hρ hδ y hy
+  have hρ₁ : ρ ≤ 1 := (lt_of_lt_of_le hδ (min_le_left _ _)).le
+  have hδ' := lt_of_lt_of_le hδ (min_le_right _ _)
+  have hρα := lt_of_lt_of_le hδ' (min_le_left _ _)
+  have hδ'' := lt_of_lt_of_le hδ' (min_le_right _ _)
+  have hρβ := lt_of_lt_of_le hδ'' (min_le_left _ _)
+  have hρr := lt_of_lt_of_le hδ'' (min_le_right _ _)
+  let S := c1HopfAnisoScale ρ
+  let P := c1HopfAnisoSlowInverse ρ
+  let z := c1HopfAnisoUnit ρ y
+  have hz : ‖z‖ ≤ M := by
+    calc
+      ‖z‖ ≤ ‖c1HopfAnisoUnit ρ‖ * ‖y‖ := (c1HopfAnisoUnit ρ).le_opNorm _
+      _ ≤ 1 * ‖y‖ := mul_le_mul_of_nonneg_right (c1_hopf_aniso_unit_norm hρ hρ₁) (norm_nonneg _)
+      _ ≤ M := by simpa using hy
+  have hSz : S y = ρ • z := c1_hopf_aniso_scale_factor ρ y
+  have hSn : ‖S y‖ < r := by
+    rw [hSz,norm_smul,Real.norm_of_nonneg hρ.le]
+    have hh := (lt_div_iff₀ hMp).mp hρr
+    exact (mul_le_mul_of_nonneg_left (show ‖z‖ ≤ M+1 by linarith) hρ.le).trans_lt hh
+  have hFd : DifferentiableAt ℝ F (S y) :=
+    (hnear _ (by simpa only [Metric.mem_ball,dist_zero_right] using hSn)).differentiableAt
+  have hXS : ‖F (S y)‖ ≤ A*ρ^5 := by rw [hSz]; exact h1 ρ hρ hρα z hz
+  have hDXS : ‖fderiv ℝ F (S y)‖ ≤ B*ρ^4 := by rw [hSz]; exact h2 ρ hρ hρβ z hz
+  have hP : ‖P‖ ≤ (ρ^3)⁻¹ := c1_hopf_aniso_slow_inverse_norm hρ hρ₁
+  have hS : ‖S‖ ≤ ρ := c1_hopf_aniso_scale_norm hρ hρ₁
+  constructor
+  · change ‖P (F (S y))‖ ≤ max A B * ρ^2
+    calc
+      _ ≤ ‖P‖ * ‖F (S y)‖ := P.le_opNorm _
+      _ ≤ (ρ^3)⁻¹ * (A*ρ^5) := mul_le_mul hP hXS (norm_nonneg _) (by positivity)
+      _ = A*ρ^2 := by field_simp [hρ.ne']; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)
+  · rw [c1_hopf_slow_pullback_fderiv hFd]
+    change ‖P.comp ((fderiv ℝ F (S y)).comp S)‖ ≤ max A B * ρ^2
+    calc
+      _ ≤ ‖P‖ * ‖(fderiv ℝ F (S y)).comp S‖ := P.opNorm_comp_le _
+      _ ≤ (ρ^3)⁻¹ * (B*ρ^4 * ρ) := by
+        apply mul_le_mul hP _ (norm_nonneg _) (by positivity)
+        exact ((fderiv ℝ F (S y)).opNorm_comp_le S).trans
+          (mul_le_mul hDXS hS (norm_nonneg _) (by positivity))
+      _ = B*ρ^2 := by field_simp [hρ.ne']; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg _)
+
+
 end KiteDynamics

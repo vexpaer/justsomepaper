@@ -10,8 +10,12 @@ set_option maxHeartbeats 0
 set_option backward.isDefEq.respectTransparency false
 
 abbrev LieMatrix := Matrix (Fin 3) (Fin 3) ℂ
+local noncomputable instance lieNormRing : NormedRing LieMatrix :=
+  Matrix.linftyOpNormedRing
+local noncomputable instance lieNormAlgebra : NormedAlgebra ℝ LieMatrix :=
+  Matrix.linftyOpNormedAlgebra
+
 abbrev LieCubic := LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] ℂ
-abbrev LieRealCLM := LieMatrix →L[ℝ] (LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ))
 
 /-- A real-continuous realization of a complex multilinear map,
 using finite dimensionality of the actual matrix spaces. -/
@@ -32,7 +36,7 @@ noncomputable def lieMiddle (T : LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] ℂ
       rw [RCLike.real_smul_eq_coe_smul (K:=ℂ), map_smul,LinearMap.smul_apply]
       rfl }).toContinuousLinearMap
 
-noncomputable def lieReal (T : LieCubic) : LieRealCLM :=
+noncomputable def lieReal (T : LieCubic) : LieMatrix →L[ℝ] (LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ)) :=
   (show LieMatrix →ₗ[ℝ] (LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ)) from {
     toFun A := lieMiddle (T A)
     map_add' A B := by
@@ -56,8 +60,8 @@ theorem lie_exp_unitary (X : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
   apply Matrix.mem_unitaryGroup_iff.mpr
   change exp (t • X)*(exp (t • X))ᴴ=1
   have hstar : (t • X)ᴴ=-(t • X) := by
-    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,Complex.star_def,
-      Complex.conj_ofReal,hX,smul_neg]
+    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,starRingEnd_apply,
+      Complex.star_def,Complex.conj_ofReal,hX,smul_neg]
     rfl
   rw [← Matrix.exp_conjTranspose,hstar,← Matrix.exp_add_of_commute]
   · simp
@@ -85,8 +89,8 @@ theorem lieCurve_conjugation (X A : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
   unfold lieCurve
   rw [← Matrix.exp_conjTranspose]
   have hstar : (t • X)ᴴ=t • (-X) := by
-    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,Complex.star_def,
-      Complex.conj_ofReal,hX]
+    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,starRingEnd_apply,
+      Complex.star_def,Complex.conj_ofReal,hX]
     rfl
   rw [hstar]
 

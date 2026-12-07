@@ -186,7 +186,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-banach-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ["unitNormed_norm","unitNormed_rescale","tri_rescale_two","inner_rescale_sq","cubic_pair_polarization","norming_pair_collinear","potential_swap23","norming_triple_diagonal"]
+          names = ["unitNormed_norm","unitNormed_rescale","tri_rescale_two","inner_rescale_sq","cubic_pair_polarization","norming_pair_collinear","potential_swap23","norming_triple_diagonal","banach_cubic_diagonal"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
@@ -207,7 +207,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-haar-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ["integrable_real_finSum","integral_real_finSum","haarAverage_left","haarAverage_fixed","haarAverage_column_fixed","haarAverage_symmetric","haarAverage_two_invariants"]
+          names = ["integrable_real_finSum","integral_real_finSum","haarAverage_left","haarAverage_fixed","haarAverage_column_fixed","haarAverage_symmetric","haarAverage_two_invariants","haarAverage_no_invariants","haarAverage_one_invariant"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

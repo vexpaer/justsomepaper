@@ -178,6 +178,45 @@ theorem norming_triple_diagonal (T : ComplexTri E)
   rw [he,hf] at hMax
   simpa [map_smul,LinearMap.smul_apply,smul_eq_mul,norm_mul,hrn,hsn] using hMax
 
+/-- Compactness supplies the overlap-maximal norming triple used in
+the diagonal argument. Continuity is stated explicitly to permit any
+finite-dimensional Hilbert space realization of the trilinear form. -/
+theorem banach_cubic_diagonal [ProperSpace E] (T : ComplexTri E)
+    (hCont : Continuous (fun p : E × E × E => ‖T p.1 p.2.1 p.2.2‖))
+    (h12 : ∀ x y z, T x y z=T y x z)
+    (h23 : ∀ x y z, T x y z=T x z y)
+    (M : ℝ)
+    (hBound : ∀ a b c : E, ‖a‖=1 → ‖b‖=1 → ‖c‖=1 → ‖T a b c‖≤M)
+    (hExists : ∃ x y z : E, ‖x‖=1 ∧ ‖y‖=1 ∧ ‖z‖=1 ∧ ‖T x y z‖=M) :
+    ∃ w : E, ‖w‖=1 ∧ ‖T w w w‖=M := by
+  let K : Set (E × E × E) :=
+    {p | ‖p.1‖=1 ∧ ‖p.2.1‖=1 ∧ ‖p.2.2‖=1 ∧ ‖T p.1 p.2.1 p.2.2‖=M}
+  have hc1 : Continuous (fun p : E × E × E => ‖p.1‖) := by fun_prop
+  have hc2 : Continuous (fun p : E × E × E => ‖p.2.1‖) := by fun_prop
+  have hc3 : Continuous (fun p : E × E × E => ‖p.2.2‖) := by fun_prop
+  have hclosed : IsClosed K :=
+    (isClosed_eq hc1 continuous_const).inter
+      ((isClosed_eq hc2 continuous_const).inter
+        ((isClosed_eq hc3 continuous_const).inter (isClosed_eq hCont continuous_const)))
+  have hK : IsCompact K := by
+    apply ((isCompact_closedBall (0:E) 1).prod
+      ((isCompact_closedBall (0:E) 1).prod (isCompact_closedBall (0:E) 1))).of_isClosed_subset hclosed
+    intro p hp
+    rcases hp with ⟨hx,hy,hz,hm⟩
+    simp [Metric.mem_closedBall,dist_zero_right,hx,hy,hz]
+  have hn : K.Nonempty := by
+    obtain ⟨x,y,z,hx,hy,hz,hm⟩ := hExists
+    exact ⟨(x,y,z),hx,hy,hz,hm⟩
+  have hpot : Continuous (fun p : E × E × E => triPotential p.1 p.2.1 p.2.2) := by
+    unfold triPotential
+    fun_prop
+  obtain ⟨p,hp,hmax⟩ := hK.exists_isMaxOn hn hpot.continuousOn
+  rcases hp with ⟨hx,hy,hz,hm⟩
+  refine ⟨p.1,hx,norming_triple_diagonal T h12 h23 M hBound
+    p.1 p.2.1 p.2.2 hx hy hz hm ?_⟩
+  intro a b c ha hb hc hab
+  exact hmax (show (a,b,c) ∈ K from ⟨ha,hb,hc,hab⟩)
+
 end BanachCubic
 
 end QutritWernerHolevo

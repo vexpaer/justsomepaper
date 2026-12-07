@@ -7,3 +7,5 @@ import QutritBanach
 #print axioms QutritWernerHolevo.norming_pair_collinear
 #print axioms QutritWernerHolevo.potential_swap23
 #print axioms QutritWernerHolevo.norming_triple_diagonal
+
+#print axioms QutritWernerHolevo.banach_cubic_diagonal

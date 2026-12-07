@@ -6,3 +6,6 @@ import QutritHaar
 #print axioms QutritWernerHolevo.haarAverage_column_fixed
 #print axioms QutritWernerHolevo.haarAverage_symmetric
 #print axioms QutritWernerHolevo.haarAverage_two_invariants
+
+#print axioms QutritWernerHolevo.haarAverage_no_invariants
+#print axioms QutritWernerHolevo.haarAverage_one_invariant

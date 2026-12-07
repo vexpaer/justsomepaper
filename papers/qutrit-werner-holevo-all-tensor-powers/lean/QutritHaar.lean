@@ -135,6 +135,43 @@ theorem haarAverage_two_invariants (ρ : G →* Matrix ι ι ℝ)
   rw [hab,ha,hb]
   ring
 
+/-- A representation without nonzero fixed vectors has zero first moment. -/
+theorem haarAverage_no_invariants (ρ : G →* Matrix ι ι ℝ)
+    (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
+    (hspan : ∀ v : ι → ℝ, RepFixed ρ v → v=0) :
+    haarAverage μ ρ=0 := by
+  ext i j
+  exact congrFun (hspan (fun i => haarAverage μ ρ i j)
+    (haarAverage_column_fixed μ ρ hInt j)) i
+
+/-- A one-dimensional fixed space gives the rank-one second moment
+projection after application to a tensor-square representation. -/
+theorem haarAverage_one_invariant (ρ : G →* Matrix ι ι ℝ)
+    (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
+    (hInv : ∀ g, ρ g⁻¹=(ρ g)ᵀ)
+    (d : ι → ℝ) (hd : RepFixed ρ d) (hdd : d ⬝ᵥ d=1)
+    (hspan : ∀ v : ι → ℝ, RepFixed ρ v →
+      ∃ a : ℝ, ∀ i, v i=a*d i) :
+    ∀ i j, haarAverage μ ρ i j=d i*d j := by
+  intro i j
+  let A := haarAverage μ ρ
+  have hA : Aᵀ=A := haarAverage_symmetric μ ρ hInv
+  have hAd : A *ᵥ d=d := haarAverage_fixed μ ρ hInt d hd
+  obtain ⟨a,ha⟩ := hspan (fun i => A i j) (haarAverage_column_fixed μ ρ hInt j)
+  have hs (k : ι) : A k j=A j k := by
+    exact congrArg (fun B : Matrix ι ι ℝ => B j k) hA
+  have hv := congrFun hAd j
+  change (∑ k : ι, A j k*d k)=d j at hv
+  simp_rw [← hs,ha] at hv
+  have he : (∑ k : ι, (a*d k)*d k)=a*(d ⬝ᵥ d) := by
+    simp only [dotProduct,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    ring
+  rw [he,hdd,mul_one] at hv
+  change A i j=_
+  rw [ha,hv,mul_comm]
+
 end HaarProjection
 
 end QutritWernerHolevo

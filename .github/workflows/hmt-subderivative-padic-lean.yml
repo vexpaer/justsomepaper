@@ -1,0 +1,69 @@
+name: HMT arithmetic subderivatives — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/hmt-subderivative-padic/**'
+      - '.github/workflows/hmt-subderivative-padic-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/hmt-subderivative-padic/**'
+      - '.github/workflows/hmt-subderivative-padic-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay original Lean project
+        working-directory: formalizations/hmt-subderivative-padic
+        run: |
+          set -euo pipefail
+          unzip -q merikoski_subderivative_padic_lean4.zip -d original
+          cmp manuscript.pdf original/manuscript.pdf
+          cd original
+          lean --version
+          lake clean
+          lake build
+          lake env lean AxiomCheck.lean | tee ../lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          out = pathlib.Path("../lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ["thm_subderiv_p_discontinuous","conj15_D_q_p_discontinuous","conj21_D_S_p_discontinuous","refute_thm19_continuity","thm11_D_p_p_continuous"]:
+              lines = [line for line in out.splitlines() if name in line and ("depends on axioms:" in line or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, (name, lines)
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              actual = {p.strip() for p in m.group(1).split(",") if p.strip()} if m else set()
+              assert actual <= allowed, (name, actual)
+          PY
+          python3 verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hmt-subderivative-axioms
+          path: formalizations/hmt-subderivative-padic/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=hmt-subderivative-padic-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          unzip -q formalizations/hmt-subderivative-padic/merikoski_subderivative_padic_lean4.zip -d original
+          gh release create "$tag" formalizations/hmt-subderivative-padic/merikoski_subderivative_padic_lean4.zip formalizations/hmt-subderivative-padic/manuscript.pdf original/manuscript.tex original/verify.py --target "$(git rev-parse HEAD)" --title "HMT p-adic subderivatives — Lean formalization v1.0.0" --notes "Prior mathematics: Emmons and Xiao (2024), Corollary 5.10, Theorem 5.12. Provisional Lean priority for finite prime sets only; original bundle verified by CI."

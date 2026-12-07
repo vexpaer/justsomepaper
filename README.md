@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**156 research paper directories · 37 independent formalizations · 193 indexed projects**
+**156 research paper directories · 38 independent formalizations · 194 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 25 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 26 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -294,6 +294,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [HMT — arithmetic subderivatives, p-adic discontinuity](formalizations/hmt-subderivative-padic/) | Prior mathematics: [Emmons–Xiao (2024)](https://doi.org/10.7546/nntdm.2024.30.2.357-382), Corollary 5.10 and Theorem 5.12; 🟡 provisional first finite-set Lean formalization | CI-triggered hmt-subderivative-padic-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/hmt-subderivative-padic-lean.yml) — Gemini build reported passed; replay pending | 🥚 Pending |
 | [MO 514865 — 3-dense hypercube snakes](formalizations/mo514865-dense-hypercube-snakes/) | Prior mathematics: Wojciechowski (1994), Evdokimov (2014); 🟡 provisional first equivalent all-n Lean formalization | CI-triggered mo514865-dense-hypercube-snakes-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514865-dense-hypercube-snakes-lean.yml) — Gemini build reported passed; replay pending | 🥚 Pending |
 | [Dilcher–Ulas sparse polynomials, Conjecture 2](formalizations/dilcher-ulas-sparse-poly-conjecture2/) | Prior direct consequence: Cusick–Li–Stănică (2009), Su–Tang–Pott (2012), Dilcher–Ulas (2022); 🟡 provisional Lean priority | CI-triggered dilcher-ulas-sparse-poly-conjecture2-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/dilcher-ulas-sparse-poly-conjecture2-lean.yml) — Gemini build reported passed; replay pending | 🥚 Pending |
 | [Segal — overlay-core bound](formalizations/segal-overlay-core-bound/) | Prior mathematics: [Segal v4 Remark 10.3](https://arxiv.org/html/2606.07668v4#S10); 🟡 provisional Lean priority, core order via edge count | CI-triggered segal-overlay-core-bound-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/segal-overlay-core-bound-lean.yml) | 🥚 Pending |

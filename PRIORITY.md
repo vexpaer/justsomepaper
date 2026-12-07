@@ -193,6 +193,8 @@ These projects had no separate priority column in the previous root index; the f
 
 ## Independent formalizations
 
+- [HMT p-adic subderivatives](formalizations/hmt-subderivative-padic/): mathematics ❌ prior (Emmons–Xiao 2024, [Corollary 5.10, Theorem 5.12](https://doi.org/10.7546/nntdm.2024.30.2.357-382)); Lean 🟡 provisional first equivalent finite-set formalization.
+
 | Formalization | Mathematical priority | Lean priority |
 | [MO 495803 — cyclic-subgroup kernel avoidance](formalizations/mo495803-irreducible-kernel-cyclic-subgroup/) | Not first: Caprace–Janssens–Thilmany (2026), [arXiv:2601.15266](https://arxiv.org/abs/2601.15266), Theorem 1.2 and Corollary 1.3 imply the result | 🟡 Provisional first Lean formalization; targeted GitHub and Mathlib searches found no equivalent artifact |
 | --- | --- | --- |

@@ -1761,4 +1761,115 @@ theorem c1_hopf_slow_reference_confined {a : ℝ} (ha : 0 < a) (b d : ℝ)
   exact (ne_of_lt hn) huM
 
 
+
+/-- Bootstrap comparison in the co-rotating frame. Unlike the earlier
+conditional local comparison, boundedness of either path throughout the
+interval is not an assumption: the reference bound follows from its
+Hamiltonian, and the true path bound follows by first-exit comparison.
+Existence of the two trajectories on the given interval is still
+explicit. -/
+theorem c1_hopf_corotating_confined_compare (c ω : ℝ) {a : ℝ} (ha : 0 < a)
+    (b d : ℝ) {R : C1Phase → ℝ} (hA : AnalyticAt ℝ R 0)
+    (hR : C1ScalarOrder R 6) {B M T : ℝ} (hB : 0 < B)
+    (hBM : B < M) (hT : 0 ≤ T) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < δ → ∀ f g : ℝ → C1Phase,
+        f 0 = g 0 → ‖g 0‖ < B →
+        c1HopfSlowEnergy ρ a b d (g 0) < min ((a/2)*B^4) (B^2/4) →
+        (∀ t ∈ Set.Icc 0 T, HasDerivAt f
+          (c1HopfCorotatingField ρ ω t
+            ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R) (f t)) t) →
+        (∀ t ∈ Set.Icc 0 T, HasDerivAt g (c1HopfSlowModel ρ a b d (g t)) t) →
+        ∀ t ∈ Set.Icc 0 T, ‖f t‖ < M ∧ dist (f t) (g t) ≤ C*ρ^2 := by
+  have hM : 0 ≤ M := (hB.trans hBM).le
+  obtain ⟨A,α,hAp,hα,hbounds⟩ := c1_hopf_corotating_exact_bounds c ω a b d hA hR hM
+  obtain ⟨β,hβ,href⟩ := c1_hopf_slow_reference_confined ha b d hB
+  obtain ⟨K,L,hLip⟩ := c1_hopf_slow_model_uniform_lipschitz a b d M
+  obtain ⟨D,hD,hgr⟩ := gronwall_equal_initial_uniform (K := K) hT
+  let C := (D+1)*A
+  have hC : 0 < C := by dsimp [C]; positivity
+  let η := (M-B)/(C+1)
+  have hη : 0 < η := div_pos (sub_pos.mpr hBM) (by positivity)
+  refine ⟨C,min 1 (min α (min β η)),hC,
+    lt_min (by norm_num) (lt_min hα (lt_min hβ hη)),?_⟩
+  intro ρ hρ hδ f g hinit hg0 henergy hf hg t ht
+  have hρ₁ := (lt_of_lt_of_le hδ (min_le_left _ _)).le
+  have hd := lt_of_lt_of_le hδ (min_le_right _ _)
+  have hρα := lt_of_lt_of_le hd (min_le_left _ _)
+  have hd' := lt_of_lt_of_le hd (min_le_right _ _)
+  have hρβ := lt_of_lt_of_le hd' (min_le_left _ _)
+  have hρη := lt_of_lt_of_le hd' (min_le_right _ _)
+  have hsq : ρ^2 ≤ ρ := by nlinarith [mul_nonneg hρ.le (sub_nonneg.mpr hρ₁)]
+  have hsmall : C*ρ^2 < M-B := by
+    have hh : ρ*(C+1) < M-B :=
+      (lt_div_iff₀ (show 0 < C+1 by positivity)).mp hρη
+    exact (mul_le_mul_of_nonneg_left hsq hC.le).trans_lt (by nlinarith only [hh,hρ])
+  let E := (fun x => eval x (c1HopfModelPoly c ω a b d)) + R
+  have hgB (s : ℝ) (hs : s ∈ Set.Icc 0 T) : ‖g s‖ ≤ B :=
+    (href ρ hρ hρβ g T hT hg0 henergy hg s hs).le
+  have hpert (s : ℝ) (_ : s ∈ Set.Icc 0 T) (x : C1Phase)
+      (hx : x ∈ Metric.closedBall 0 M) :
+      ‖c1HopfCorotatingField ρ ω s E x-c1HopfSlowModel ρ a b d x‖ ≤ A*ρ^2 :=
+    (hbounds ρ hρ hρα s x (by simpa only [Metric.mem_closedBall,dist_zero_right] using hx)).1
+  have hgr' (s : ℝ) (hs : s ∈ Set.Icc 0 T) :
+      gronwallBound 0 K (A*ρ^2) s ≤ C*ρ^2 :=
+    (hgr _ (by positivity) s hs).trans (by dsimp [C]; nlinarith [mul_nonneg hAp.le (sq_nonneg ρ)])
+  have hcomp := flow_compare_confined hT hBM (hLip ρ hρ.le hρ₁).1 hf
+    (fun s hs => ⟨hgB s hs,hg s hs⟩) hpert hinit
+    (fun s hs => (hgr' s hs).trans_lt hsmall) t ht
+  exact ⟨hcomp.1,hcomp.2.trans (hgr' t ht)⟩
+
+/-- The physical C1 Hopf chart admits the actual analytic sixth-order
+remainder of the explicit model polynomial. The theorem retains the
+local symplectic field transport to the exact vortex section. -/
+theorem c1_hopf_physical_corotating_normal_form :
+    ∃ k l : ℝ, k ∈ c1K ∧ l ∈ c1L ∧ hopfWindowL.contains l ∧ kiteCurve k l = 0 ∧
+      let m := kiteCirculation k l
+      let s := c1ReducedTrace k l / 2
+      0 < s ∧
+      ∃ Θ : C1Phase → C1Phase, Θ 0 = 0 ∧ AnalyticAt ℝ Θ 0 ∧
+        fderiv ℝ Θ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+        (∀ᶠ z in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+          c1SectionTwoForm m (fderiv ℝ Θ z u) (fderiv ℝ Θ z v) = c1SectionTwoForm m u v) ∧
+        (∃ f : OpenPartialHomeomorph C1Phase C1Phase,
+          (f : C1Phase → C1Phase) = Θ ∧ 0 ∈ f.source ∧ f 0 = 0 ∧ AnalyticAt ℝ f.symm 0) ∧
+        ∃ L : C1Phase ≃ₗ[ℝ] C1Phase,
+          (∀ u v : C1Phase, c1SectionTwoForm m (L u) (L v) = c1CanonicalTwoForm u v) ∧
+          (∀ x : C1Phase, c1PhysicalMatrix k l *ᵥ L x =
+            L (c1HopfNormalizedMatrix (Real.sqrt s) *ᵥ x)) ∧
+          (let T := Θ ∘ L
+           ∀ᶠ x in 𝓝 (0 : C1Phase),
+             fderiv ℝ T x (c1CanonicalHamiltonianField (c1SectionEnergy m k l ∘ T) x) =
+               c1SectionField m k l (T x)) ∧
+          ∃ c a b d : ℝ, 0 < a ∧
+            ∃ R : C1Phase → ℝ, AnalyticAt ℝ R 0 ∧ C1ScalarOrder R 6 ∧
+              c1SectionEnergy m k l ∘ (Θ ∘ L) =
+                (fun x => eval x (c1HopfModelPoly c (Real.sqrt s) a b d)) + R := by
+  obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
+    c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
+  let m := kiteCirculation k l
+  let s := c1ReducedTrace k l / 2
+  let E := c1SectionEnergy m k l ∘ (Θ ∘ L)
+  let N : C1Phase → ℝ := fun x => eval x (c1HopfModelPoly c (Real.sqrt s) a b d)
+  let R := E-N
+  have hz : CollisionFree (kite k l) := kite_collisionFree ((c1_rotation_nonzero hk hl).1.ne')
+  have hLanalytic : AnalyticAt ℝ (fun x : C1Phase => L x) 0 :=
+    L.toLinearMap.toContinuousLinearMap.analyticAt 0
+  have hΘa' : AnalyticAt ℝ Θ (L 0) := by simpa only [map_zero] using hΘa
+  have hΘL : AnalyticAt ℝ (fun x : C1Phase => Θ (L x)) 0 := hΘa'.comp hLanalytic
+  have hzero : (Θ ∘ L) 0 = 0 := by simp [hΘ0]
+  have hbase : AnalyticAt ℝ (c1SectionEnergy m k l) ((Θ ∘ L) 0) := by
+    rw [hzero]
+    exact c1_section_energy_analytic_at_kite hz
+  have hEa : AnalyticAt ℝ E 0 := hbase.comp hΘL
+  have hNa : AnalyticAt ℝ N 0 := c1_eval_analytic _ _
+  have hRa : AnalyticAt ℝ R 0 := hEa.sub hNa
+  have hR : C1ScalarOrder R 6 := by
+    simpa [R,E,N,m,s,c1_hopf_model_poly_eval,Function.comp_def,Pi.sub_apply] using hrem
+  refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,?_,hLd,hFlow,c,a,b,d,hpos,R,hRa,hR,?_⟩
+  · exact hLsym
+  · change E = N+(E-N)
+    abel
+
+
 end KiteDynamics

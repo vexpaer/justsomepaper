@@ -697,3 +697,6 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_slow_energy_coercive
 #print axioms KiteDynamics.c1_hopf_slow_energy_constant
 #print axioms KiteDynamics.c1_hopf_slow_reference_confined
+
+#print axioms KiteDynamics.c1_hopf_corotating_confined_compare
+#print axioms KiteDynamics.c1_hopf_physical_corotating_normal_form

@@ -148,7 +148,7 @@ theorem norming_pair_collinear (T : ComplexTri E)
   nlinarith [norm_nonneg (inner ℂ x y)]
 
 theorem potential_swap23 (x y z : E) : triPotential x z y=triPotential x y z := by
-  have h : ‖inner ℂ z y‖=‖inner ℂ y z‖ := by rw [← inner_conj_symm]; simp
+  have h : ‖inner ℂ z y‖=‖inner ℂ y z‖ := norm_inner_symm _ _ _
   unfold triPotential
   rw [h]
   ring
@@ -167,12 +167,12 @@ theorem norming_triple_diagonal (T : ComplexTri E)
     ‖T x x x‖=M := by
   have hxy := norming_pair_collinear T h12 M hBound x y z hx hy hz hMax hPot
   have hxz := norming_pair_collinear T h12 M hBound x z y hx hz hy
-    (by rw [h23 x z y,hMax]) (by intro a b c ha hb hc hm; rw [potential_swap23]; exact hPot a b c ha hb hc hm)
+    (by rw [h23 x z y,hMax]) (by intro a b c ha hb hc hm; rw [potential_swap23 x y z]; exact hPot a b c ha hb hc hm)
   have hx0 : x≠0 := by intro h; simp [h] at hx
   have hy0 : y≠0 := by intro h; simp [h] at hy
   have hz0 : z≠0 := by intro h; simp [h] at hz
-  obtain ⟨r,hr,he⟩ := (norm_inner_eq_norm_iff ℂ hx0 hy0).1 (by simpa [hx,hy] using hxy)
-  obtain ⟨s,hs,hf⟩ := (norm_inner_eq_norm_iff ℂ hx0 hz0).1 (by simpa [hx,hz] using hxz)
+  obtain ⟨r,hr,he⟩ := (norm_inner_eq_norm_iff (𝕜:=ℂ) hx0 hy0).1 (by simpa [hx,hy] using hxy)
+  obtain ⟨s,hs,hf⟩ := (norm_inner_eq_norm_iff (𝕜:=ℂ) hx0 hz0).1 (by simpa [hx,hz] using hxz)
   have hrn : ‖r‖=1 := by rw [he,norm_smul,hx,mul_one] at hy; exact hy
   have hsn : ‖s‖=1 := by rw [hf,norm_smul,hx,mul_one] at hz; exact hz
   rw [he,hf] at hMax

@@ -319,12 +319,12 @@ theorem tensorGram_one : tensorGramKernel 1 = 1-qSwap := by
   simp only [tensorGramKernel,Fintype.prod_unique,oneCopyKernel,Matrix.sub_apply,
     Matrix.one_apply,qSwap,Prod.mk.injEq]
   rw [show (default:Fin 1)=0 by decide]
-  simp only [qword_one_eq,Int.cast_sub,apply_ite,Int.cast_one,Int.cast_zero]
+  simp only [qword_one_eq,Int.cast_sub,Int.cast_one,Int.cast_zero]
   have hs : (c=b ∧ d=a) ↔ (a=d ∧ b=c) := by
     constructor <;> rintro ⟨h₁,h₂⟩ <;> exact ⟨h₂.symm,h₁.symm⟩
-  rw [hs]
   by_cases h₁ : a=c ∧ b=d <;> by_cases h₂ : a=d ∧ b=c <;>
-    simp only [h₁,h₂,if_true,if_false] <;> norm_num
+    by_cases h₃ : c=b ∧ d=a <;>
+    simp only [h₁,h₂,h₃,if_true,if_false] <;> norm_num <;> tauto
 
 theorem one_copy_product_bound (x y : QWord 1 → ℂ)
     (hx : vecSq x=1) (hy : vecSq y=1) :

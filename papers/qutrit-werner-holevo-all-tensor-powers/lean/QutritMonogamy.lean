@@ -508,4 +508,181 @@ theorem pure_state_density_good_site (e : ℝ) (he : 0 < e) :
   obtain ⟨j,hj⟩ := hN k hk Ψ hΨ
   exact ⟨j,siteDensity_trace Ψ hΨ j,siteDensity_unit_bound Ψ j e hj⟩
 
+
+section PurityBound
+
+variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+theorem vecSq_scale_real (r : ℝ) (x : ι → ℂ) :
+    vecSq (fun i => (r:ℂ)*x i)=r^2*vecSq x := by
+  unfold vecSq
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Complex.normSq_mul,Complex.normSq_ofReal]
+  ring
+
+theorem vecSq_zero_iff (x : ι → ℂ) : vecSq x=0 ↔ x=0 := by
+  rw [vecSq_l2,sq_eq_zero_iff,norm_eq_zero]
+  constructor
+  · intro h
+    exact congrArg (WithLp.ofLp : EuclideanSpace ℂ ι → (ι → ℂ)) h
+  · intro h
+    rw [h]
+    rfl
+
+noncomputable def quadRe (A : Matrix ι ι ℂ) (x : ι → ℂ) : ℝ :=
+  (star x ⬝ᵥ (A *ᵥ x)).re
+
+theorem quad_scale_real (A : Matrix ι ι ℂ) (x : ι → ℂ) (r : ℝ) :
+    quadRe A (fun i => (r:ℂ)*x i)=r^2*quadRe A x := by
+  unfold quadRe
+  have h :
+      star (fun i => (r:ℂ)*x i) ⬝ᵥ (A *ᵥ fun i => (r:ℂ)*x i) =
+        (r:ℂ)^2*(star x ⬝ᵥ (A *ᵥ x)) := by
+    simp only [dotProduct,Matrix.mulVec,Pi.star_apply,star_mul,Complex.star_def,
+      Complex.conj_ofReal,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  rw [h,← Complex.ofReal_pow,Complex.mul_re]
+  simp
+
+theorem quad_bound_from_unit (A : Matrix ι ι ℂ) (C : ℝ)
+    (h : ∀ x : ι → ℂ, vecSq x=1 → quadRe A x ≤ C) :
+    ∀ x : ι → ℂ, quadRe A x ≤ C*vecSq x := by
+  intro x
+  by_cases hz : vecSq x=0
+  · have hx := (vecSq_zero_iff x).mp hz
+    rw [hz,hx]
+    simp [quadRe]
+  · have hx : 0 < vecSq x := lt_of_le_of_ne (vecSq_nonneg x) (Ne.symm hz)
+    let r := (Real.sqrt (vecSq x))⁻¹
+    have hr : r^2*vecSq x=1 := by
+      dsimp [r]
+      rw [inv_pow,Real.sq_sqrt hx.le,inv_mul_cancel₀ hz]
+    have ht := h (fun i => (r:ℂ)*x i) (by rw [vecSq_scale_real,hr])
+    rw [quad_scale_real] at ht
+    have hmul := mul_le_mul_of_nonneg_left ht hx.le
+    have hru : vecSq x*r^2=1 := by rw [mul_comm,hr]
+    calc
+      _ = (vecSq x*r^2)*quadRe A x := by rw [hru,one_mul]
+      _ = vecSq x*(r^2*quadRe A x) := by ring
+      _ ≤ vecSq x*C := hmul
+      _ = _ := mul_comm _ _
+
+/-- The trace of the square of a Gram matrix equals the sum of its
+quadratic forms on the columns of the factor. -/
+theorem gram_purity_column_sum (M : Matrix ι κ ℂ) :
+    (Matrix.trace ((M*Mᴴ)*(M*Mᴴ))).re =
+      ∑ b : κ, quadRe (M*Mᴴ) (fun i => M i b) := by
+  have h : Matrix.trace ((M*Mᴴ)*(M*Mᴴ)) =
+      Matrix.trace (Mᴴ*((M*Mᴴ)*M)) := by
+    rw [← Matrix.mul_assoc (M*Mᴴ) M Mᴴ,Matrix.trace_mul_comm]
+  rw [h]
+  unfold quadRe
+  simp only [Matrix.trace,Matrix.diag,Matrix.mul_apply,Matrix.conjTranspose_apply,
+    dotProduct,Matrix.mulVec,Pi.star_apply]
+  change Complex.reLm (∑ b : κ, ∑ i : ι,
+    star (M i b) * ∑ j : ι, (∑ a : κ, M i a * star (M j a)) * M j b) = _
+  simp only [map_sum,Complex.reLm_coe]
+
+theorem gram_purity_bound (M : Matrix ι κ ℂ) (C : ℝ)
+    (h : ∀ x : ι → ℂ, vecSq x=1 → quadRe (M*Mᴴ) x ≤ C) :
+    (Matrix.trace ((M*Mᴴ)*(M*Mᴴ))).re ≤
+      C*(Matrix.trace (M*Mᴴ)).re := by
+  rw [gram_purity_column_sum,frob_trace_complex]
+  calc
+    _ ≤ ∑ b : κ, C*vecSq (fun i => M i b) := by
+      apply Finset.sum_le_sum
+      intro b _
+      exact quad_bound_from_unit _ C h _
+    _ = _ := by
+      rw [← Finset.mul_sum]
+      congr 1
+      simp only [vecSq,Complex.sq_norm]
+      rw [Finset.sum_comm]
+
+end PurityBound
+
+def secondMarginal (A : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) :
+    Matrix (Fin 3) (Fin 3) ℂ :=
+  fun a b => ∑ c : Fin 3, A (c,a) (c,b)
+
+theorem secondMarginal_trace (A : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) :
+    Matrix.trace (secondMarginal A)=Matrix.trace A := by
+  simp only [Matrix.trace,Matrix.diag,secondMarginal,Fintype.sum_prod_type]
+  rw [Finset.sum_comm]
+
+theorem secondMarginal_adjoint (A : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ)
+    (hA : Aᴴ=A) : (secondMarginal A)ᴴ=secondMarginal A := by
+  ext a b
+  simp only [secondMarginal,Matrix.conjTranspose_apply,star_sum]
+  apply Finset.sum_congr rfl
+  intro c _
+  exact congrArg (fun M : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ => M (c,a) (c,b)) hA
+
+theorem hermitian_qutrit_trace_sq_lower (A : Matrix (Fin 3) (Fin 3) ℂ)
+    (hA : Aᴴ=A) :
+    (Matrix.trace A).re^2/3 ≤ (Matrix.trace (A*A)).re := by
+  have htrace : (Matrix.trace A).re = ∑ i : Fin 3, (A i i).re := by
+    change Complex.reLm (∑ i : Fin 3, A i i) = _
+    simp only [map_sum,Complex.reLm_coe]
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+    (fun i : Fin 3 => (A i i).re) (fun _ => (1:ℝ))
+  simp at hcs
+  have hdiag : (∑ i : Fin 3, (A i i).re^2) ≤ ∑ i : Fin 3, ∑ j : Fin 3, ‖A i j‖^2 := by
+    apply Finset.sum_le_sum
+    intro i _
+    have h := Finset.single_le_sum (f := fun j : Fin 3 => ‖A i j‖^2)
+      (fun j _ => sq_nonneg _) (Finset.mem_univ i)
+    apply le_trans _ h
+    rw [Complex.sq_norm,Complex.normSq_apply]
+    nlinarith [sq_nonneg (A i i).im]
+  rw [htrace]
+  -- Use the original Hermitian relation to express the square as a Gram.
+  have hgram : (Matrix.trace (A*A)).re=∑ i : Fin 3,∑ j : Fin 3, ‖A i j‖^2 := by
+    rw [← frob_trace_complex,hA]
+  rw [hgram]
+  apply (div_le_iff₀ (by norm_num : (0:ℝ)<3)).2
+  linarith only [hcs,hdiag]
+
+/-- The variance entering the paper's calibrated gate, for the actual
+reference-site density scaled by three. -/
+noncomputable def siteVariance {k : ℕ}
+    (Ψ : Matrix (Fin 3) (QWord k) ℂ) (j : Fin k) : ℝ :=
+  let D := siteDensity Ψ j
+  let B := secondMarginal D
+  (9*(Matrix.trace (D*D)).re-3*(Matrix.trace (B*B)).re)/8
+
+theorem pure_state_variance_good_site (e : ℝ) (he : 0 < e) :
+    ∃ N : ℕ, ∀ k ≥ N, ∀ Ψ : Matrix (Fin 3) (QWord k) ℂ,
+      Ψ*Ψᴴ = (1/3:ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) →
+      ∃ j : Fin k, siteVariance Ψ j ≤ 1/4+9*e/8 := by
+  obtain ⟨N,hN⟩ := pure_state_density_good_site e he
+  refine ⟨N,?_⟩
+  intro k hk Ψ hΨ
+  obtain ⟨j,htrace,hunit⟩ := hN k hk Ψ hΨ
+  let D := siteDensity Ψ j
+  let B := secondMarginal D
+  have hD : Dᴴ=D := by
+    dsimp [D,siteDensity]
+    rw [Matrix.conjTranspose_mul,Matrix.conjTranspose_conjTranspose]
+  have hB : Bᴴ=B := secondMarginal_adjoint D hD
+  have htrB : (Matrix.trace B).re=1 := by
+    dsimp [B,D]
+    rw [secondMarginal_trace,htrace]
+  have hBpur := hermitian_qutrit_trace_sq_lower B hB
+  rw [htrB] at hBpur
+  have hDpur : (Matrix.trace (D*D)).re ≤ 1/3+e := by
+    have hp := gram_purity_bound (siteMap Ψ j) (1/3+e) hunit
+    change (Matrix.trace (D*D)).re ≤ (1/3+e)*(Matrix.trace D).re at hp
+    change (Matrix.trace D).re=1 at htrace
+    rwa [htrace,mul_one] at hp
+  refine ⟨j,?_⟩
+  change (9*(Matrix.trace (D*D)).re-3*(Matrix.trace (B*B)).re)/8 ≤ _
+  linarith only [hBpur,hDpur]
+
 end QutritWernerHolevo

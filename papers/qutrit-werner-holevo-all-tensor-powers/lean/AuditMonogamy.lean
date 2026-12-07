@@ -25,3 +25,13 @@ import QutritMonogamy
 #print axioms QutritWernerHolevo.siteDensity_trace
 #print axioms QutritWernerHolevo.siteDensity_unit_bound
 #print axioms QutritWernerHolevo.pure_state_density_good_site
+#print axioms QutritWernerHolevo.vecSq_scale_real
+#print axioms QutritWernerHolevo.vecSq_zero_iff
+#print axioms QutritWernerHolevo.quad_scale_real
+#print axioms QutritWernerHolevo.quad_bound_from_unit
+#print axioms QutritWernerHolevo.gram_purity_column_sum
+#print axioms QutritWernerHolevo.gram_purity_bound
+#print axioms QutritWernerHolevo.secondMarginal_trace
+#print axioms QutritWernerHolevo.secondMarginal_adjoint
+#print axioms QutritWernerHolevo.hermitian_qutrit_trace_sq_lower
+#print axioms QutritWernerHolevo.pure_state_variance_good_site

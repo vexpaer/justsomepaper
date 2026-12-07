@@ -71,3 +71,6 @@ name = "QutritPhase"
 
 [[lean_lib]]
 name = "QutritOperator"
+
+[[lean_lib]]
+name = "QutritRowPolar"

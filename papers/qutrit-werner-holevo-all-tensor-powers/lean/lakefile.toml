@@ -47,3 +47,6 @@ name = "QutritGram"
 
 [[lean_lib]]
 name = "QutritLie"
+
+[[lean_lib]]
+name = "QutritUnitary"

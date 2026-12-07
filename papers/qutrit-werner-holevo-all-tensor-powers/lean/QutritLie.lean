@@ -28,7 +28,7 @@ theorem complex_poly_zero_of_real (p : ℂ[X]) (h : ∀ t : ℝ, p.eval (t:ℂ)=
     intro a b hab
     exact Complex.ofReal_injective (congrArg Subtype.val hab)
   letI : Finite ℝ := Finite.of_injective f hf
-  exact (not_finite ℝ) inferInstance
+  exact not_finite ℝ
 
 /-- Real-parameter polynomial numerator of a unitary Cayley curve.
 Only generators with X^3=-X are needed, so no matrix inverse or
@@ -43,6 +43,8 @@ theorem cayley_adjoint (X : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
     Matrix.conjTranspose_mul,hX,star_add,star_mul,star_pow,star_one,star_ofNat,
     Complex.star_def,Complex.conj_ofReal,neg_mul_neg,Complex.ofReal_neg,neg_sq,
     mul_neg,neg_smul,smul_neg]
+  simp only [neg_mul,smul_neg,neg_neg]
+  rw [mul_comm (↑t:ℂ) 2,mul_comm ((↑t:ℂ)^2) 2]
 
 theorem cayley_numerator_product (X : LieMatrix) (hX : X*X*X=-X) (t : ℂ) :
     cayleyNumerator X t*cayleyNumerator X (-t)=(1+t^2)^2 • (1:LieMatrix) := by
@@ -55,7 +57,7 @@ theorem cayley_numerator_product (X : LieMatrix) (hX : X*X*X=-X) (t : ℂ) :
   -- degree-four products.
   simp only [← Matrix.mul_assoc,hX,h4]
   ext i j
-  simp only [Matrix.add_apply,Matrix.smul_apply,Matrix.neg_apply,smul_eq_mul]
+  simp only [Matrix.add_apply,Matrix.smul_apply,Matrix.neg_apply,Pi.neg_apply,smul_eq_mul]
   ring
 
 noncomputable def cayleyUnit (X : LieMatrix) (hX : Xᴴ=-X)
@@ -105,10 +107,14 @@ theorem cayleyCubicPoly_eval (T : LieCubic) (X A B C : LieMatrix) (t : ℂ) :
     T (cayleyNumerator X t*A*cayleyNumerator X (-t))
       (cayleyNumerator X t*B*cayleyNumerator X (-t))
       (cayleyNumerator X t*C*cayleyNumerator X (-t)) := by
-  simp only [cayley_conjugation_polynomial,cayleyCubicPoly,Polynomial.eval_finset_sum,
-    Polynomial.eval_mul,Polynomial.eval_C,Polynomial.eval_pow,Polynomial.eval_X,
-    map_sum,map_smul,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
-  -- multilinearity expands the three arguments in reverse order.
+  unfold cayleyCubicPoly
+  change (Polynomial.evalRingHom t) (∑ i : Fin 5, ∑ j : Fin 5, ∑ k : Fin 5,
+    Polynomial.C (T (cayleyCoeff X A i) (cayleyCoeff X B j) (cayleyCoeff X C k)) *
+      Polynomial.X^(i.val+j.val+k.val))=_
+  simp only [map_sum,Polynomial.coe_evalRingHom]
+  simp only [Polynomial.eval_mul,Polynomial.eval_C,Polynomial.eval_pow,Polynomial.eval_X,
+    cayley_conjugation_polynomial,map_sum,map_smul,LinearMap.sum_apply,
+    LinearMap.smul_apply,smul_eq_mul]
   calc
     _ = ∑ i : Fin 5, ∑ j : Fin 5, ∑ k : Fin 5,
       t^i.val*(t^j.val*(t^k.val*T (cayleyCoeff X A i)
@@ -121,23 +127,35 @@ theorem cayleyCubicPoly_eval (T : LieCubic) (X A B C : LieMatrix) (t : ℂ) :
       intro k _
       rw [pow_add,pow_add]
       ring
+    _ = ∑ k : Fin 5, ∑ j : Fin 5, ∑ i : Fin 5,
+      t^i.val*(t^j.val*(t^k.val*T (cayleyCoeff X A i)
+        (cayleyCoeff X B j) (cayleyCoeff X C k))) := by
+      calc
+        _ = ∑ j : Fin 5, ∑ i : Fin 5, ∑ k : Fin 5, _ := by rw [Finset.sum_comm]
+        _ = ∑ j : Fin 5, ∑ k : Fin 5, ∑ i : Fin 5, _ := by
+          apply Finset.sum_congr rfl
+          intro j _
+          rw [Finset.sum_comm]
+        _ = _ := by rw [Finset.sum_comm]
     _ = _ := by
       simp only [Finset.mul_sum]
-      rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro k _
-      rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro j _
       apply Finset.sum_congr rfl
       intro i _
       ring
 
+
 theorem cayleyCubicPoly_coeff_one (T : LieCubic) (X A B C : LieMatrix) :
     (cayleyCubicPoly T X A B C).coeff 1 =
       2*(T (X*A-A*X) B C+T A (X*B-B*X) C+T A B (X*C-C*X)) := by
   unfold cayleyCubicPoly
-  simp only [Polynomial.finset_sum_coeff,Polynomial.coeff_C_mul_X_pow,
+  change (Polynomial.lcoeff ℂ 1) (∑ i : Fin 5, ∑ j : Fin 5, ∑ k : Fin 5,
+    Polynomial.C (T (cayleyCoeff X A i) (cayleyCoeff X B j) (cayleyCoeff X C k)) *
+      Polynomial.X^(i.val+j.val+k.val))=_
+  simp only [map_sum,Polynomial.lcoeff_apply,Polynomial.coeff_C_mul_X_pow,
     Fin.sum_univ_succ,Fin.sum_univ_zero,cayleyCoeff,Matrix.cons_val_zero,
     Matrix.cons_val_succ]
   norm_num [map_smul,LinearMap.smul_apply,smul_eq_mul]
@@ -182,12 +200,13 @@ theorem unitConj_skew_cayley (T : LieCubic) (hT : UnitConjInvariant T)
     dsimp [q]
     rw [Polynomial.coeff_C_mul]
     have hh : ((1+Polynomial.X^2)^6 : ℂ[X]).coeff 1=0 := by
-      have h := congrArg (fun p : ℂ[X] => p.eval 0) (show
+      have h := congrArg (fun p : ℂ[X] => p.coeff 0) (show
         Polynomial.derivative ((1+Polynomial.X^2)^6 : ℂ[X]) =
         6*(1+Polynomial.X^2)^5*(2*Polynomial.X) by
-          simp [Polynomial.derivative_pow,Polynomial.derivative_add,Polynomial.derivative_X_pow]
+          simp only [Polynomial.derivative_pow,Polynomial.derivative_add,
+            Polynomial.derivative_one,Polynomial.derivative_X_pow,zero_add]
           ring)
-      simpa [Polynomial.eval_zero,Polynomial.coeff_derivative] using h
+      simpa [Polynomial.coeff_derivative,Polynomial.coeff_mul] using h
     rw [hh,mul_zero]
   rw [hq] at hc
   linear_combination hc/2
@@ -203,7 +222,8 @@ noncomputable def skewDiag (i : Fin 3) : LieMatrix := Matrix.single i i Complex.
 theorem skewReal_properties (i j : Fin 3) (h : i≠j) :
     (skewReal i j)ᴴ= -skewReal i j ∧
       skewReal i j*skewReal i j*skewReal i j= -skewReal i j := by
-  fin_cases i <;> fin_cases j <;> try contradiction <;>
+  fin_cases i <;> fin_cases j <;> try contradiction
+  all_goals
     constructor <;> ext a b <;> fin_cases a <;> fin_cases b <;>
     norm_num [skewReal,Matrix.single_apply,Matrix.mul_apply,Matrix.conjTranspose_apply,
       Fin.sum_univ_three,Matrix.sub_apply,Matrix.neg_apply]
@@ -211,7 +231,8 @@ theorem skewReal_properties (i j : Fin 3) (h : i≠j) :
 theorem skewImag_properties (i j : Fin 3) (h : i≠j) :
     (skewImag i j)ᴴ= -skewImag i j ∧
       skewImag i j*skewImag i j*skewImag i j= -skewImag i j := by
-  fin_cases i <;> fin_cases j <;> try contradiction <;>
+  fin_cases i <;> fin_cases j <;> try contradiction
+  all_goals
     constructor <;> ext a b <;> fin_cases a <;> fin_cases b <;>
     norm_num [skewImag,Matrix.single_apply,Matrix.mul_apply,Matrix.conjTranspose_apply,
       Fin.sum_univ_three,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,Matrix.neg_apply,
@@ -229,7 +250,7 @@ def lieDifferential (T : LieCubic) (A B C : LieMatrix) : LieMatrix →ₗ[ℂ] �
     simp only [Matrix.add_mul,Matrix.mul_add,add_sub_add_comm,map_add,LinearMap.add_apply]
     ring
   map_smul' r X := by
-    simp only [Matrix.smul_mul,Matrix.mul_smul,← smul_sub,map_smul,LinearMap.smul_apply,smul_eq_mul]
+    simp only [Matrix.smul_mul,Matrix.mul_smul,← smul_sub,map_smul,LinearMap.smul_apply,smul_eq_mul,RingHom.id_apply]
     ring
 
 theorem unitConj_infinitesimal (T : LieCubic) (hT : UnitConjInvariant T)

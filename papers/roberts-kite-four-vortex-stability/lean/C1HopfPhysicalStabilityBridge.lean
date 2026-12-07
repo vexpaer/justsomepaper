@@ -4,6 +4,7 @@ import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 namespace KiteDynamics
 
@@ -1049,5 +1050,133 @@ theorem c1_weighted_variational_flow_comparison {R : C1Phase → ℝ}
         add_le_add_right (mul_le_mul_of_nonneg_left (hclose u hu) hL) _
       _ = _ := by ring
   exact c1_variational_comparison hK (by positivity) hB P Q U V hP hPQ hV hU' hV' h0
+
+
+/-- A quantitative transverse section lemma. A uniformly positive time
+derivative and a small residual at the model crossing give existence,
+uniqueness and an explicit time error for the nearby crossing. -/
+theorem c1_transverse_section_crossing {F : ℝ → ℝ} {a b τ μ ε : ℝ}
+    (hτ : τ ∈ Set.Icc a b) (hμ : 0 < μ)
+    (hF : ∀ u ∈ Set.Icc a b, DifferentiableAt ℝ F u)
+    (hD : ∀ u ∈ Set.Icc a b, μ ≤ deriv F u)
+    (hres : |F τ| ≤ ε) (hleft : ε < μ*(τ-a))
+    (hright : ε < μ*(b-τ)) :
+    ∃ u ∈ Set.Icc a b, F u = 0 ∧
+      |u-τ| ≤ ε/μ ∧
+      ∀ v ∈ Set.Icc a b, F v = 0 → v = u := by
+  have hc : ContinuousOn F (Set.Icc a b) :=
+    fun x hx => (hF x hx).continuousAt.continuousWithinAt
+  have hdiff : DifferentiableOn ℝ F (interior (Set.Icc a b)) :=
+    fun x hx => (hF x (interior_subset hx)).differentiableWithinAt
+  have hslope : ∀ x ∈ Set.Icc a b, ∀ y ∈ Set.Icc a b, x ≤ y →
+      μ*(y-x) ≤ F y-F x :=
+    (convex_Icc a b).mul_sub_le_image_sub_of_le_deriv hc hdiff
+      (fun x hx => hD x (interior_subset hx))
+  have hab : a ≤ b := hτ.1.trans hτ.2
+  have ha : a ∈ Set.Icc a b := ⟨le_rfl,hab⟩
+  have hb : b ∈ Set.Icc a b := ⟨hab,le_rfl⟩
+  have hres' := abs_le.mp hres
+  have hfa : F a < 0 := by
+    have h := hslope a ha τ hτ hτ.1
+    linarith
+  have hfb : 0 < F b := by
+    have h := hslope τ hτ b hb hτ.2
+    linarith
+  obtain ⟨u,hu,hzero⟩ := intermediate_value_Icc hab hc
+    (show (0 : ℝ) ∈ Set.Icc (F a) (F b) from ⟨hfa.le,hfb.le⟩)
+  refine ⟨u,hu,hzero,?_,?_⟩
+  · by_cases h : τ ≤ u
+    · have hs := hslope τ hτ u hu h
+      rw [abs_of_nonneg (sub_nonneg.mpr h)]
+      apply (le_div_iff₀ hμ).2
+      rw [hzero] at hs
+      linarith
+    · have h' : u ≤ τ := le_of_lt (lt_of_not_ge h)
+      have hs := hslope u hu τ hτ h'
+      rw [abs_of_nonpos (sub_nonpos.mpr h')]
+      apply (le_div_iff₀ hμ).2
+      rw [hzero] at hs
+      linarith
+  · intro v hv hvzero
+    have hm : StrictMonoOn F (Set.Icc a b) :=
+      strictMonoOn_of_deriv_pos (convex_Icc a b) hc
+        (fun x hx => hμ.trans_le (hD x (interior_subset hx)))
+    exact hm.injOn hv hu (hvzero.trans hzero.symm)
+
+/-- Variable crossing times preserve a quantitative trajectory comparison,
+with the additional error controlled by the reference path's speed. -/
+theorem c1_section_state_comparison {f g : ℝ → C1Phase}
+    {a b u τ E L Q : ℝ}
+    (hu : u ∈ Set.Icc a b) (hτ : τ ∈ Set.Icc a b)
+    (hclose : ∀ v ∈ Set.Icc a b, ‖f v-g v‖ ≤ E)
+    (hLip : ∀ v ∈ Set.Icc a b, ∀ w ∈ Set.Icc a b,
+      ‖g v-g w‖ ≤ L*|v-w|)
+    (hL : 0 ≤ L) (htime : |u-τ| ≤ Q) :
+    ‖f u-g τ‖ ≤ E+L*Q := by
+  calc
+    _ = ‖(f u-g u)+(g u-g τ)‖ := by congr 1; abel
+    _ ≤ ‖f u-g u‖+‖g u-g τ‖ := norm_add_le _ _
+    _ ≤ E+L*|u-τ| := add_le_add (hclose u hu) (hLip u hu τ hτ)
+    _ ≤ E+L*Q := add_le_add_left (mul_le_mul_of_nonneg_left htime hL) E
+
+/-- At the outer radial turning point the exact quartic-model force is
+strictly inward. The factorization of the turning polynomial provides
+a nonzero transverse velocity for the radial-momentum section. -/
+theorem c1_hopf_outer_turning_force_negative {a b s j x y z : ℝ}
+    (ha : 0 < a) (hs : 0 < s) (hx : x < 0) (hy : 0 < y) (hyz : y < z)
+    (hfac : ∀ u, c1_hopf_turning_cubic (b*j/(a*s)) (j^2/(2*a*s^3)) u =
+      (u-x)*(u-y)*(u-z)) :
+    c1_hopf_travel_force a b j (Real.sqrt (s*z)) < 0 := by
+  have hz : 0 < z := hy.trans hyz
+  let α := b*j/(a*s)
+  let β := j^2/(2*a*s^3)
+  have hroot : z^3 + α*z^2-z+β = 0 := by
+    simpa [c1_hopf_turning_cubic,α,β] using hfac z
+  have hroot' : j^2 = -(2*a*s^3)*(z^3+α*z^2-z) := by
+    have he : j^2/(2*a*s^3) = -(z^3+α*z^2-z) := by
+      change β = _
+      linarith
+    have hden : 2*a*s^3 ≠ 0 := by positivity
+    calc
+      j^2 = -(z^3+α*z^2-z)*(2*a*s^3) := (div_eq_iff hden).mp he
+      _ = _ := by ring
+  have hDL : HasDerivAt (c1_hopf_turning_cubic α β)
+      (3*z^2+2*α*z-1) z := by
+    convert ((((hasDerivAt_id z).pow 3).add
+      (((hasDerivAt_id z).pow 2).const_mul α)).sub
+      (hasDerivAt_id z)).add_const β using 1 <;>
+      simp [c1_hopf_turning_cubic] <;> ring
+  have hDR : HasDerivAt (fun u : ℝ => (u-x)*(u-y)*(u-z))
+      ((z-x)*(z-y)) z := by
+    convert (((hasDerivAt_id z).sub_const x).mul
+      ((hasDerivAt_id z).sub_const y)).mul
+      ((hasDerivAt_id z).sub_const z) using 1 <;> simp
+  have hder : 3*z^2+2*α*z-1 = (z-x)*(z-y) :=
+    hDL.unique (hDR.congr_of_eventuallyEq (Filter.Eventually.of_forall hfac))
+  let q := Real.sqrt (s*z)
+  have hq : 0 < q := Real.sqrt_pos.2 (mul_pos hs hz)
+  have hq2 : q^2 = s*z := Real.sq_sqrt (mul_nonneg hs.le hz.le)
+  have hq4 : q^4 = (s*z)^2 := by
+    rw [show q^4 = (q^2)^2 by ring,hq2]
+  have hq6 : q^6 = (s*z)^3 := by
+    rw [show q^6 = (q^2)^3 by ring,hq2]
+  have hforce : c1_hopf_travel_force a b j q * q^3 =
+      -(2*a*s^3*z)*((z-x)*(z-y)) := by
+    rw [← hder]
+    calc
+      _ = j^2-4*a*q^6-2*b*j*q^4 := by
+        unfold c1_hopf_travel_force
+        field_simp [hq.ne'] <;> ring
+      _ = _ := by
+        rw [hq6,hq4,hroot']
+        dsimp [α]
+        field_simp [ha.ne',hs.ne'] <;> ring
+  have hpos : 0 < (2*a*s^3*z)*((z-x)*(z-y)) :=
+    mul_pos (by positivity) (mul_pos (sub_pos.mpr (hx.trans hz)) (sub_pos.mpr hyz))
+  change c1_hopf_travel_force a b j q < 0
+  by_contra! hn
+  have hnon := mul_nonneg hn (pow_nonneg hq.le 3)
+  rw [hforce] at hnon
+  linarith
 
 end KiteDynamics

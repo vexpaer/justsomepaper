@@ -637,3 +637,7 @@ import C1Global
 #print axioms KiteDynamics.c1_variational_comparison
 #print axioms KiteDynamics.c1_weighted_variational_coefficient_defect
 #print axioms KiteDynamics.c1_weighted_variational_flow_comparison
+
+#print axioms KiteDynamics.c1_transverse_section_crossing
+#print axioms KiteDynamics.c1_section_state_comparison
+#print axioms KiteDynamics.c1_hopf_outer_turning_force_negative

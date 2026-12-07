@@ -43,7 +43,7 @@ def ActualCalibrationGate : Prop :=
 
 theorem actual_norming_variance_nonneg (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
     (j : Fin (2*m+1)) :
-    0≤siteVariance ((((Real.sqrt 3)⁻¹:ℝ):ℂ) • normingRows m x y z) j := by
+    0 ≤ siteVariance ((((Real.sqrt 3)⁻¹:ℝ):ℂ) • normingRows m x y z) j := by
   rw [← actualSiteGram_variance]
   exact centeredGram_variance_nonneg _ (actualSiteGram_hermitian _ _)
 

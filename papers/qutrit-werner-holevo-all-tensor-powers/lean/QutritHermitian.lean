@@ -39,7 +39,9 @@ theorem hermBasis_reconstruct (A : H3) (hA : Matrix.trace A=0) :
   fin_cases a <;> fin_cases b <;>
     simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,Matrix.trace,Matrix.diag,
       Matrix.mul_apply,Fin.sum_univ_succ,Fin.sum_univ_zero,hermBasis,br,bi,g,h22] <;>
-    norm_num <;> try rw [h22] <;> ring_nf <;> try simp [Complex.I_mul_I] <;> try ring
+    norm_num <;> try rw [h22] <;>
+    try (linear_combination (A 0 1 / 2) * Complex.I_mul_I) <;>
+    ring_nf <;> try rw [show Complex.I^2 = -1 by exact Complex.I_sq] <;> ring
 
 /-- Trace of the product of two Hermitian matrices is real. -/
 theorem herm_trace_real (A B : H3) (hA : Aᴴ=A) (hB : Bᴴ=B) :
@@ -51,8 +53,9 @@ noncomputable def orthoHerm (i : Fin 8) : H3 :=
 
 theorem orthoHerm_hermitian (i : Fin 8) : (orthoHerm i)ᴴ=orthoHerm i := by
   unfold orthoHerm
-  rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,
-    Complex.star_def,Complex.conj_ofReal,hermBasis_hermitian]
+  rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul]
+  have h : star (↑((Real.sqrt (g i.val:ℝ))⁻¹):ℂ) = (↑((Real.sqrt (g i.val:ℝ))⁻¹):ℂ) := by simp
+  rw [h,hermBasis_hermitian]
 
 theorem orthoHerm_traceless (i : Fin 8) : Matrix.trace (orthoHerm i)=0 := by
   unfold orthoHerm
@@ -73,6 +76,7 @@ theorem orthoHerm_trace_pair (i j : Fin 8) :
       rw [← hr]
       field_simp
     have he' : (r⁻¹:ℝ)*(r⁻¹*(g i.val:ℝ))=1 := by linarith only [he]
+    simp only [ite_true]
     change (↑(r⁻¹):ℂ)*(↑(r⁻¹)*(g i.val:ℂ))=1
     exact_mod_cast he'
   · simp [h]

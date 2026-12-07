@@ -5,6 +5,7 @@ import C1HopfFiniteHomological
 import C1HopfPhysicalTwist
 import C1HopfPhysicalStabilityBridge
 import C1FlowSensitivity
+import C1FlowJet
 import C1HopfRadialTravel
 import C1HopfTwistScale
 import C1HopfRegularIntegrals
@@ -707,3 +708,9 @@ import C1Global
 #print axioms KiteDynamics.c1_weighted_remainder_iterated_bounds_all
 #print axioms KiteDynamics.c1_weighted_remainder_analytic_near
 #print axioms KiteDynamics.c1_rotated_remainder_iterated_bounds_all
+
+#print axioms KiteDynamics.c1_jet_lift_regular
+#print axioms KiteDynamics.c1_jet_lift_solution
+#print axioms KiteDynamics.c1_jet_lift_perturbation
+#print axioms KiteDynamics.c1_jet_lift_lipschitz
+#print axioms KiteDynamics.c1_second_flow_derivative_from_lift

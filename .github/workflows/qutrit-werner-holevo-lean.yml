@@ -144,7 +144,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-tensor-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ["determinantTester_eq_tri","triValues_eq","tSq_greatest","tSq_nonneg","tSq_eq_gram","joinedVec_sq","eTensor_split","splitWord_inv_castAdd","splitWord_inv_natAdd","sum_splitWord","sum_factor_six","determinantTri_joined","tSq_supermultiplicative"]
+          names = ["determinantTester_eq_tri","triValues_eq","tSq_greatest","tSq_nonneg","tSq_eq_gram","joinedVec_sq","eTensor_split","splitWord_inv_castAdd","splitWord_inv_natAdd","sum_splitWord","sum_factor_six","determinantTri_joined","tSq_supermultiplicative","eps_swap12","eps_swap23","eTensor_swap12","eTensor_swap23","determinantTri_swap12","determinantTri_swap23","determinantTri_odd_repeat","determinantTri_even_symmetric","qSwap_mulVec","qProduct_vecSq","qSwap_product_nonneg","qword_one_eq","tensorGram_one","one_copy_product_bound","determinantTri_basis_eval","tSq_one","tSq_positive"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

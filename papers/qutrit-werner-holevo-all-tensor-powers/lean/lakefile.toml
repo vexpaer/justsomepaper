@@ -92,3 +92,6 @@ name = "QutritHaarThird"
 
 [[lean_lib]]
 name = "QutritCalEval"
+
+[[lean_lib]]
+name = "QutritLowerInvariant"

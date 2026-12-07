@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -649,6 +649,27 @@ jobs:
           s = Path('lean-caleval-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["calEval_det","calAdjugate_mul","calAdjugate_unitary","calPair_swap23","calEval_derivative_three","calDerivativeFirst_adjugate","calEval_derivative_unitary","calDet_unitary","calEval_residual"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual lower-degree invariant classification
+        if: matrix.module == 'lowerinvariant'
+        run: lake build QutritLowerInvariant
+      - name: Lower invariant kernel audit
+        if: matrix.module == 'lowerinvariant'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditLowerInvariant.lean | tee lean-lowerinvariant-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-lowerinvariant-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["bracketLin_apply","bracketLin_antisymmetric","bracketLin_trace","bracketLin_conj","slBasisC_traceless","slBasisC_bracket","bracketCubic_apply","bracketCubic_invariant","unitConj_bilinear_traceless","bracketBilinear_apply","unitConj_linear_traceless"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

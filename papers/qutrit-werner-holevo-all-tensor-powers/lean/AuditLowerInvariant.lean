@@ -1,0 +1,12 @@
+import QutritLowerInvariant
+#print axioms QutritWernerHolevo.bracketLin_apply
+#print axioms QutritWernerHolevo.bracketLin_antisymmetric
+#print axioms QutritWernerHolevo.bracketLin_trace
+#print axioms QutritWernerHolevo.bracketLin_conj
+#print axioms QutritWernerHolevo.slBasisC_traceless
+#print axioms QutritWernerHolevo.slBasisC_bracket
+#print axioms QutritWernerHolevo.bracketCubic_apply
+#print axioms QutritWernerHolevo.bracketCubic_invariant
+#print axioms QutritWernerHolevo.unitConj_bilinear_traceless
+#print axioms QutritWernerHolevo.bracketBilinear_apply
+#print axioms QutritWernerHolevo.unitConj_linear_traceless

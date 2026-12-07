@@ -5,11 +5,12 @@ import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.ImplicitContDiff
 
 namespace KiteDynamics
 
 open MvPolynomial Matrix Filter Asymptotics
-open scoped Topology NNReal
+open scoped Topology NNReal ContDiff
 
 set_option maxHeartbeats 800000
 
@@ -1178,5 +1179,173 @@ theorem c1_hopf_outer_turning_force_negative {a b s j x y z : ℝ}
   have hnon := mul_nonneg hn (pow_nonneg hq.le 3)
   rw [hforce] at hnon
   linarith
+
+
+/-- A transverse zero of a jointly C¹ section function determines a
+genuine local C¹ hitting-time function. The last identity is obtained
+by differentiating the actual section equation. -/
+theorem c1_local_section_time
+    {F : C1Phase × ℝ → ℝ} {p : C1Phase} {τ d : ℝ}
+    (hF : ContDiffAt ℝ (1 : ℕ∞ω) F (p,τ))
+    (hz : F (p,τ) = 0)
+    (hD : HasDerivAt (fun t : ℝ => F (p,t)) d τ)
+    (hd : d ≠ 0) :
+    ∃ g : C1Phase → ℝ, g p = τ ∧
+      ContDiffAt ℝ (1 : ℕ∞ω) g p ∧
+      (∀ᶠ x in 𝓝 p, F (x,g x) = 0) ∧
+      (∀ᶠ v in 𝓝 (p,τ), F v = 0 ↔ g v.1 = v.2) ∧
+      ∀ u : C1Phase,
+        fderiv ℝ g p u = -(fderiv ℝ F (p,τ) (u,0))/d := by
+  let L := fderiv ℝ F (p,τ) ∘L ContinuousLinearMap.inr ℝ C1Phase ℝ
+  let inv : ℝ →L[ℝ] ℝ := d⁻¹ • ContinuousLinearMap.id ℝ ℝ
+  have h0 : HasFDerivAt F (fderiv ℝ F (p,τ)) (p,τ) :=
+    (hF.differentiableAt (by simp)).hasFDerivAt
+  have h1 : HasFDerivAt (fun t : ℝ => F (p,t)) L τ :=
+    h0.comp τ (hasFDerivAt_prodMk_right p τ)
+  have hL1 : L 1 = d := h1.hasDerivAt.unique hD
+  have hLt (t : ℝ) : L t = t*d := by
+    calc
+      L t = L (t • (1 : ℝ)) := by simp
+      _ = t*d := by rw [map_smul,hL1,smul_eq_mul]
+  have hInv (t : ℝ) : inv t = d⁻¹*t := rfl
+  have hi : L.IsInvertible := by
+    apply ContinuousLinearMap.IsInvertible.of_inverse (g := inv)
+    · apply ContinuousLinearMap.ext
+      intro t
+      simp only [ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply,hLt,hInv]
+      field_simp [hd]
+    · apply ContinuousLinearMap.ext
+      intro t
+      simp only [ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply,hInv,hLt]
+      field_simp [hd]
+  let g := hF.implicitFunction (by simp) hi
+  have hg0 : g p = τ := hF.implicitFunction_apply_self _ _
+  have hgs : ContDiffAt ℝ (1 : ℕ∞ω) g p := hF.contDiffAt_implicitFunction _ _
+  have he : ∀ᶠ x in 𝓝 p, F (x,g x) = 0 := by
+    simpa only [g,hz] using hF.eventually_apply_implicitFunction (by simp) hi
+  have heq : ∀ᶠ v in 𝓝 (p,τ), F v = 0 ↔ g v.1 = v.2 := by
+    simpa only [g,hz] using hF.eventually_apply_eq_iff_implicitFunction (by simp) hi
+  refine ⟨g,hg0,hgs,he,heq,?_⟩
+  let D := fderiv ℝ F (p,τ)
+  let G := fderiv ℝ g p
+  have hpair : HasFDerivAt (fun x : C1Phase => (x,g x))
+      ((ContinuousLinearMap.id ℝ C1Phase).prod G) p :=
+    (hasFDerivAt_id p).prodMk (hgs.differentiableAt (by simp)).hasFDerivAt
+  have houter : HasFDerivAt F D (p,g p) := by rw [hg0]; exact h0
+  have hc : HasFDerivAt (fun x => F (x,g x))
+      (D.comp ((ContinuousLinearMap.id ℝ C1Phase).prod G)) p :=
+    houter.comp p hpair
+  have hconst : HasFDerivAt (fun x => F (x,g x)) 0 p :=
+    (hasFDerivAt_const (0 : ℝ) p).congr_of_eventuallyEq (he.mono fun x hx => hx.symm)
+  have hmap := hc.unique hconst
+  intro u
+  have hu : D (u,G u) = 0 := by
+    simpa using congrArg (fun A : C1Phase →L[ℝ] ℝ => A u) hmap
+  have hsplit : D (u,G u) = D (u,0) + (G u)*d := by
+    rw [show (u,G u) = (u,0)+(0,G u) by simp,map_add]
+    have ht : D (0,G u) = L (G u) := rfl
+    rw [ht,hLt]
+  change G u = -D (u,0)/d
+  apply (eq_div_iff hd).2
+  linarith [hu,hsplit]
+
+/-- Construct the actual local section map of a given joint C¹ flow
+chart. Its derivative is the fixed-time derivative plus the time
+correction determined by the section equation. No approximate flow
+map or merely formal differential is used. -/
+theorem c1_local_poincare_map
+    {Φ : C1Phase × ℝ → C1Phase} {σ : C1Phase → ℝ}
+    {p : C1Phase} {τ d : ℝ}
+    (hΦ : ContDiffAt ℝ (1 : ℕ∞ω) Φ (p,τ))
+    (hσ : ContDiffAt ℝ (1 : ℕ∞ω) σ (Φ (p,τ)))
+    (hz : σ (Φ (p,τ)) = 0)
+    (hD : HasDerivAt (fun t : ℝ => σ (Φ (p,t))) d τ)
+    (hd : d ≠ 0) :
+    ∃ g : C1Phase → ℝ, ∃ P : C1Phase → C1Phase,
+      g p = τ ∧ P p = Φ (p,τ) ∧
+      ContDiffAt ℝ (1 : ℕ∞ω) g p ∧
+      ContDiffAt ℝ (1 : ℕ∞ω) P p ∧
+      (∀ x, P x = Φ (x,g x)) ∧
+      (∀ᶠ x in 𝓝 p, σ (P x) = 0) ∧
+      (∀ᶠ v in 𝓝 (p,τ), σ (Φ v) = 0 ↔ g v.1 = v.2) ∧
+      ∀ u : C1Phase,
+        fderiv ℝ P p u =
+          fderiv ℝ Φ (p,τ) (u,0) -
+          (fderiv ℝ (σ ∘ Φ) (p,τ) (u,0)/d) •
+            fderiv ℝ Φ (p,τ) (0,1) := by
+  have hF : ContDiffAt ℝ (1 : ℕ∞ω) (σ ∘ Φ) (p,τ) := hσ.comp (p,τ) hΦ
+  obtain ⟨g,hg0,hgs,he,heq,hgD⟩ :=
+    c1_local_section_time (F := σ ∘ Φ) hF hz hD hd
+  let P : C1Phase → C1Phase := fun x => Φ (x,g x)
+  have hpair : ContDiffAt ℝ (1 : ℕ∞ω) (fun x : C1Phase => (x,g x)) p :=
+    contDiffAt_id.prodMk hgs
+  have hΦ' : ContDiffAt ℝ (1 : ℕ∞ω) Φ (p,g p) := by rw [hg0]; exact hΦ
+  have hP : ContDiffAt ℝ (1 : ℕ∞ω) P p := hΦ'.comp p hpair
+  refine ⟨g,P,hg0,by simp [P,hg0],hgs,hP,fun _ => rfl,he,heq,?_⟩
+  let G := fderiv ℝ g p
+  let A := fderiv ℝ Φ (p,τ)
+  have hpD : HasFDerivAt (fun x : C1Phase => (x,g x))
+      ((ContinuousLinearMap.id ℝ C1Phase).prod G) p :=
+    (hasFDerivAt_id p).prodMk (hgs.differentiableAt (by simp)).hasFDerivAt
+  have hΦD : HasFDerivAt Φ A (p,g p) := by
+    rw [hg0]
+    exact (hΦ.differentiableAt (by simp)).hasFDerivAt
+  have hPD : HasFDerivAt P (A.comp ((ContinuousLinearMap.id ℝ C1Phase).prod G)) p :=
+    hΦD.comp p hpD
+  intro u
+  have hu : fderiv ℝ P p u = A (u,G u) := by rw [hPD.fderiv]; rfl
+  have heq' : A (u,G u) = A (u,0) + (G u) • A (0,1) := by
+    rw [show (u,G u) = (u,0)+(G u) • ((0,1) : C1Phase × ℝ) by simp,
+      map_add,map_smul]
+  rw [hu,heq',show G u = -(fderiv ℝ (σ ∘ Φ) (p,τ) (u,0))/d from hgD u]
+  rw [neg_div,neg_smul,sub_eq_add_neg]
+
+/-- The time correction in a section derivative does not change the
+symplectic pairing of fixed-energy tangent vectors. This is the
+algebraic step behind preservation of the induced section area form. -/
+theorem c1_poincare_time_correction_preserves_form
+    {E : C1Phase → ℝ} {q : C1Phase}
+    (A : C1Phase →L[ℝ] C1Phase) (ℓ : C1Phase →L[ℝ] ℝ)
+    (hA : ∀ u v, c1CanonicalTwoForm (A u) (A v) = c1CanonicalTwoForm u v)
+    {u v : C1Phase}
+    (hu : fderiv ℝ E q (A u) = 0) (hv : fderiv ℝ E q (A v) = 0) :
+    c1CanonicalTwoForm
+      (A u + ℓ u • c1CanonicalHamiltonianField E q)
+      (A v + ℓ v • c1CanonicalHamiltonianField E q) =
+        c1CanonicalTwoForm u v := by
+  let X := c1CanonicalHamiltonianField E q
+  have hXu : c1CanonicalTwoForm X (A u) = 0 :=
+    (c1_canonical_field_contract E q (A u)).trans hu
+  have hXv : c1CanonicalTwoForm X (A v) = 0 :=
+    (c1_canonical_field_contract E q (A v)).trans hv
+  calc
+    _ = c1CanonicalTwoForm (A u) (A v) +
+        ℓ u * c1CanonicalTwoForm X (A v) -
+        ℓ v * c1CanonicalTwoForm X (A u) := by
+      change c1CanonicalTwoForm (A u + ℓ u • X) (A v + ℓ v • X) = _
+      simp only [c1CanonicalTwoForm,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+      ring
+    _ = _ := by rw [hXu,hXv,hA]; ring
+
+/-- Uniformly transverse section crossings turn fixed-time closeness
+into actual return-state closeness, with an explicit constant. -/
+theorem c1_quantitative_local_return
+    {f g : ℝ → C1Phase} {σ : C1Phase → ℝ}
+    {a b τ μ ε E L : ℝ}
+    (hτ : τ ∈ Set.Icc a b) (hμ : 0 < μ)
+    (hF : ∀ u ∈ Set.Icc a b, DifferentiableAt ℝ (σ ∘ f) u)
+    (hD : ∀ u ∈ Set.Icc a b, μ ≤ deriv (σ ∘ f) u)
+    (hres : |σ (f τ)| ≤ ε)
+    (hleft : ε < μ*(τ-a)) (hright : ε < μ*(b-τ))
+    (hclose : ∀ v ∈ Set.Icc a b, ‖f v-g v‖ ≤ E)
+    (hLip : ∀ v ∈ Set.Icc a b, ∀ w ∈ Set.Icc a b,
+      ‖g v-g w‖ ≤ L*|v-w|)
+    (hL : 0 ≤ L) :
+    ∃ u ∈ Set.Icc a b, σ (f u) = 0 ∧
+      |u-τ| ≤ ε/μ ∧ ‖f u-g τ‖ ≤ E+L*(ε/μ) ∧
+      ∀ v ∈ Set.Icc a b, σ (f v) = 0 → v = u := by
+  obtain ⟨u,hu,hzero,htime,hunique⟩ :=
+    c1_transverse_section_crossing (F := σ ∘ f) hτ hμ hF hD hres hleft hright
+  exact ⟨u,hu,hzero,htime,c1_section_state_comparison hu hτ hclose hLip hL htime,hunique⟩
 
 end KiteDynamics

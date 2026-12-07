@@ -641,3 +641,8 @@ import C1Global
 #print axioms KiteDynamics.c1_transverse_section_crossing
 #print axioms KiteDynamics.c1_section_state_comparison
 #print axioms KiteDynamics.c1_hopf_outer_turning_force_negative
+
+#print axioms KiteDynamics.c1_local_section_time
+#print axioms KiteDynamics.c1_local_poincare_map
+#print axioms KiteDynamics.c1_poincare_time_correction_preserves_form
+#print axioms KiteDynamics.c1_quantitative_local_return

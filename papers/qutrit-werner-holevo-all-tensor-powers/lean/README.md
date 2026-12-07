@@ -1,27 +1,41 @@
 # Lean development status — 2026-12-07
 
-This development branch has a **71-theorem verified checkpoint** (51 core and 20 Bell-monogamy theorems), on commit `c850405b31060e849807a67d834560c4fe2e9473`, verified by the [monogamy matrix job](https://github.com/vexpaer/justsomepaper/actions/runs/47821299136). The invariant job is separate and was still running at the time of this update. No full-paper formalization claim is made.
+**140 distinct audited theorems verified across successful module checkpoints.** This is a modular verification record, not a claim that the full paper or the current combined branch builds. The latest development includes additional proof candidates under CI. No change to the mathematical v1.0.0 release or main branch.
 
 ## Verified scope
 
-- QutritCore: exact finite identities, Casimir quadratic form, scalar centered cubic inequality, calibrated integration gate under moment hypotheses, arbitrary tensor-copy Choi kernel and complex Gram/isometry identities, and the exact equality of the attained complex triple-product squared maximum and the Gram product-tester maximum.
-- QutritMonogamy: the finite-subset Bell contraction inequality, filtering against a maximally mixed reference, finite witness counting, compactness of the unit tester sphere, and the uniform existence of a site with every normalized tester expectation bounded by 1/3 + epsilon.
+| Module | Audited theorems | Successful CI |
+| --- | ---: | --- |
+| QutritCore | 51 | [Core audit in monogamy job](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009592) |
+| QutritMonogamy | 36 | [Monogamy](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009592) |
+| QutritTensor | 13 | [Tensor](https://github.com/vexpaer/justsomepaper/actions/runs/47827258322/job/146656671332) |
+| QutritInvariant | 11 | [Invariant](https://github.com/vexpaer/justsomepaper/actions/runs/47826475969/job/146654009068) |
+| QutritCalibration | 8 | [Calibration](https://github.com/vexpaer/justsomepaper/actions/runs/47828311046/job/146660267631) |
+| QutritMoment | 14 | [Moment](https://github.com/vexpaer/justsomepaper/actions/runs/47828595879/job/146661226012) |
+| QutritHaar | 7 | [Haar](https://github.com/vexpaer/justsomepaper/actions/runs/47829469005/job/146664234896) |
+| **Total** | **140** | |
 
-The project uses Lean 4.36.0 and pinned Mathlib. The CI checks each listed theorem's kernel dependencies against the standard allowance (propext, Classical.choice, Quot.sound).
+- Core: exact finite identities, Casimir quadratic form, scalar centered cubic inequality, calibrated integration gate under moment hypotheses, arbitrary-copy Choi kernel and complex Gram/isometry identities, and equality of attained complex triple-product and Gram product-tester maxima.
+- Monogamy: finite-subset Bell contraction bound, filtering, witness counting, compactness, actual reduced-density quadratic forms, and the variance bound `1/4+9ε/8` for a pure state with maximally mixed reference.
+- Tensor: actual determinant trilinear form, attained squared injective norm, equality with the Gram maximum, grouped-copy splitting and supermultiplicativity.
+- Invariant: exact root/weight elimination for cubic infinitesimal invariants in explicit complex matrix coordinates, with the two trace cycles on the basis. Extension to arbitrary traceless matrices is a candidate.
+- Calibration: finite epsilon-contraction identities for the determinant and its derivative.
+- Moment: weighted Cauchy–Schwarz and sharp centered signed cubic bound from the stated tensor marginal and pair quadratic hypotheses.
+- Haar: entrywise averaging of an integrable real matrix group representation, and orthogonal projection onto a prescribed two-dimensional invariant space. This is a general conditional projection theorem, not an instantiated SU(3) computation.
 
-## New proof route: eliminate the quantum de Finetti dependency
+Lean 4.36.0 and pinned Mathlib. The successful module CI jobs check listed kernel dependencies against the standard allowance (propext, Classical.choice, Quot.sound). Counts refer to distinct named audited results, not a percentage of the main theorem.
 
-For any set S of physical qutrit sites, define the matching count m(a,b) = number of j in S with b_j = a. For the unnormalized Bell contraction on j, fix the other coordinates of b. Along the three possible matching values a the sum of the matching counts is exactly |S|+2: the j-th site contributes 3 and each other site contributes 1. Weighted Cauchy–Schwarz bounds the squared contraction by (|S|+2) times the sum of the individual squared amplitudes divided by their matching counts. Summing over j counts each basis amplitude m times, cancelling the denominator. Thus the sum of unnormalized Bell expectations is at most (|S|+2) times the global squared norm.
+## Elementary alternative to quantum de Finetti
 
-If the reference marginal of Psi is I/3, filtering with a unit tester psi has squared global norm 1/3. Therefore for each fixed tester the sum of its reference–site expectations over S is at most (|S|+2)/3. For any finite tester family, the number of sites violating 1/3+epsilon for at least one family member is bounded by the family cardinality times 2/(3 epsilon). Compactness and a uniform Lipschitz estimate extend this to all unit testers. The theorem `pure_state_good_site` formalizes this conclusion.
+For a set S of physical qutrit sites, let the matching count m(a,b) be the number of j in S with b_j = a. Along the three possible matching values at a fixed site j, the sum of the matching counts is |S|+2. Weighted Cauchy–Schwarz bounds each squared Bell contraction by (|S|+2) times the squared amplitudes divided by their matching counts. Summing over j cancels the denominators. Thus the summed unnormalized Bell expectations are bounded by (|S|+2) times the global squared norm.
 
-The subsequent candidate density and purity bridge identifies these expectations with actual reduced-density quadratic forms and derives the manuscript's variance bound 1/4+9 epsilon/8. It remains subject to CI confirmation.
+For reference marginal I/3, a unit tester yields filtered squared norm 1/3. Finite witness counting and compactness give a site at which all unit testers have expectation at most 1/3+ε. The actual reduced-density and purity bridge yields the variance estimate above. It remains to identify this expression with the calibrated Gram of an extremizing triple.
 
 ## Remaining work
 
-- Verify the candidate density/purity extension and identify its variance expression with the manuscript's calibrated Gram.
-- Verify QutritInvariant: exact weight-zero elimination showing the cubic infinitesimal invariants lie in the two trace-cycle span, with complex matrix commutator coordinates. Then connect SU(3) conjugation invariance to infinitesimal invariance and Haar projection; establish the sharp signed third-moment estimate and calibration.
-- Define the true regrouped determinant injective norm, prove its elementary parity and supermultiplicativity properties, and connect actual maximizing triples to the calibrated Gram.
-- Prove the actual operational channel maximum-output-norm equivalence and combine every step into an unconditional all-copy main theorem.
+- Finish the candidate one-copy/parity tensor lemmas and Banach diagonal maximizer proof, and derive the exact odd/even norm recurrence (not merely parity symmetry).
+- Connect actual SU(3) conjugation to infinitesimal invariance; instantiate the Haar projections, second and third moment tensors, their marginals and the arbitrary-basis Casimir estimate.
+- Establish calibration orthogonality and the bridge from actual maximizing triples to the calibrated Gram and verified site-variance estimate.
+- Prove the operational channel maximum-output-norm equivalence and assemble an unconditional all-copy main theorem.
 
-No change to the mathematical v1.0.0 release. Run `lake build QutritCore`, `lake build QutritMonogamy`, `lake build QutritInvariant` and the matching Audit files to check individual scopes.
+Run `lake build QutritCore` and the individual module targets followed by matching Audit files. Candidate modules should not be treated as verified until their specific CI build and axiom audit both pass.

@@ -48,7 +48,16 @@ theorem whChannel_one (X : Matrix (QWord 1) (QWord 1) ℂ) :
     · simp [h]
   have h₂ : (∑ b : QWord 1, ∑ d : QWord 1,
       (if c=b ∧ d=a then (1:ℂ) else 0)*X b d) = X c a := by
-    simp [ite_mul,eq_comm]
+    calc
+      _ = ∑ b : QWord 1, if c=b then X b a else 0 := by
+        apply Finset.sum_congr rfl
+        intro b _
+        by_cases h : c=b
+        · simp only [h,true_and,if_true,ite_mul,one_mul,zero_mul]
+          rw [Finset.sum_ite_eq]
+          simp
+        · simp [h]
+      _ = _ := by rw [Finset.sum_ite_eq]; simp
   rw [h₁,h₂]
   by_cases h : a=c <;> simp [h] <;> ring
 
@@ -90,7 +99,15 @@ theorem whOutputExpectation_eq (n : ℕ) (x y : QWord n → ℂ) :
   unfold whOutputExpectation
   rw [h,whUnnormalized_expectation]
   have hscale : ((2:ℂ)^n)⁻¹ = (((2:ℝ)^n)⁻¹:ℂ) := by push_cast; norm_num
-  rw [hscale,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+  let q : ℝ := ((2:ℝ)^n)⁻¹
+  let v := star (qProduct n y (star x)) ⬝ᵥ
+    (tensorGramKernel n *ᵥ qProduct n y (star x))
+  change (((2:ℂ)^n)⁻¹*v).re=v.re/(2:ℝ)^n
+  have hq : ((2:ℂ)^n)⁻¹ = (q:ℂ) := hscale
+  rw [hq]
+  change ((q:ℂ)*v).re=v.re/(2:ℝ)^n
+  rw [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+  dsimp [q]
   ring
 
 theorem whOutputExpectation_nonneg (n : ℕ) (x y : QWord n → ℂ) :

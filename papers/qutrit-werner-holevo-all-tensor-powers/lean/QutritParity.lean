@@ -137,7 +137,7 @@ theorem determinantTri_even_diagonal (m : ℕ) (x : QWord (2*m+2) → ℂ) :
   have h4 := determinantTri_odd_swap23 m b a c
   have h5 := determinantTri_odd_swap12 m b c a
   dsimp [a,b,c,n] at *
-  linear_combination -h1-h2+h3+h4-h5
+  linear_combination -2*h1-3*h2+h3+2*h4-h5
 
 theorem determinantTri_scale (n : ℕ) (x y z : QWord n → ℂ) (r s t : ℂ) :
     determinantTri n (fun i => r*x i) (fun i => s*y i) (fun i => t*z i) =

@@ -148,7 +148,7 @@ theorem norming_pair_collinear (T : ComplexTri E)
   nlinarith [norm_nonneg (inner ℂ x y)]
 
 theorem potential_swap23 (x y z : E) : triPotential x z y=triPotential x y z := by
-  have h : ‖inner ℂ z y‖=‖inner ℂ y z‖ := norm_inner_symm _ _ _
+  have h : ‖inner ℂ z y‖=‖inner ℂ y z‖ := norm_inner_symm (𝕜:=ℂ) z y
   unfold triPotential
   rw [h]
   ring

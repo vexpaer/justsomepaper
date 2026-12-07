@@ -324,7 +324,10 @@ theorem tensorGram_one : tensorGramKernel 1 = 1-qSwap := by
     constructor <;> rintro ⟨h₁,h₂⟩ <;> exact ⟨h₂.symm,h₁.symm⟩
   by_cases h₁ : a=c ∧ b=d <;> by_cases h₂ : a=d ∧ b=c <;>
     by_cases h₃ : c=b ∧ d=a <;>
-    simp only [h₁,h₂,h₃,if_true,if_false] <;> norm_num <;> tauto
+    (first | simp only [if_pos h₁] | simp only [if_neg h₁]) <;>
+    (first | simp only [if_pos h₂] | simp only [if_neg h₂]) <;>
+    (first | simp only [if_pos h₃] | simp only [if_neg h₃]) <;>
+    norm_num <;> tauto
 
 theorem one_copy_product_bound (x y : QWord 1 → ℂ)
     (hx : vecSq x=1) (hy : vecSq y=1) :

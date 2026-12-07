@@ -31,3 +31,5 @@ import QutritCore
 #print axioms QutritWernerHolevo.extension_hierarchy_uniform
 #print axioms QutritWernerHolevo.tensor_wedge_contraction
 #print axioms QutritWernerHolevo.tensor_choi_kernel
+#print axioms QutritWernerHolevo.tensorMap_gram
+#print axioms QutritWernerHolevo.tensor_gram_expectation

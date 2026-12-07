@@ -940,4 +940,39 @@ theorem tensor_choi_kernel (n : ℕ) (a b c d : Fin n → Fin 3) :
   rw [h]
   simp [Finset.prod_div_distrib]
 
+
+open scoped Matrix
+
+abbrev QWord (n : ℕ) := Fin n → Fin 3
+
+/-- The determinant tensor as a genuine complex matrix from its third
+    party into the product of its first two parties. -/
+def tensorMap (n : ℕ) : Matrix (QWord n × QWord n) (QWord n) ℂ :=
+  fun i z => (eTensor i.1 i.2 z:ℂ)
+
+def tensorGramKernel (n : ℕ) : Matrix (QWord n × QWord n) (QWord n × QWord n) ℂ :=
+  fun i j => ∏ l : Fin n, (oneCopyKernel (i.1 l) (i.2 l) (j.1 l) (j.2 l):ℂ)
+
+/-- All-copy Gram equality for the complex determinant tensor matrix. -/
+theorem tensorMap_gram (n : ℕ) :
+    tensorMap n * (tensorMap n)ᴴ = tensorGramKernel n := by
+  ext i j
+  change (∑ z : QWord n, (eTensor i.1 i.2 z:ℂ) *
+    star (eTensor j.1 j.2 z:ℂ)) =
+    ∏ l : Fin n, (oneCopyKernel (i.1 l) (i.2 l) (j.1 l) (j.2 l):ℂ)
+  have h := congrArg (fun x : ℤ => (x:ℂ))
+    (tensor_wedge_contraction n i.1 i.2 j.1 j.2)
+  push_cast at h
+  simpa only [star_intCast] using h
+
+/-- Actual complex quadratic-form identity for every vector, in particular
+    for a product tester. No optimality or unit-vector assertion is assumed. -/
+theorem tensor_gram_expectation (n : ℕ) (v : QWord n × QWord n → ℂ) :
+    star v ⬝ᵥ (tensorGramKernel n *ᵥ v) =
+      star ((tensorMap n)ᴴ *ᵥ v) ⬝ᵥ ((tensorMap n)ᴴ *ᵥ v) := by
+  calc
+    _ = (star v ᵥ* tensorMap n) ⬝ᵥ ((tensorMap n)ᴴ *ᵥ v) := by
+      rw [← tensorMap_gram, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec]
+    _ = _ := by rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose]
+
 end QutritWernerHolevo

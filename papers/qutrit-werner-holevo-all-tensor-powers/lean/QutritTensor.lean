@@ -78,7 +78,7 @@ noncomputable def joinedVec (n k : ℕ) (x : QWord n → ℂ) (y : QWord k → �
 
 theorem joinedVec_sq (n k : ℕ) (x : QWord n → ℂ) (y : QWord k → ℂ) :
     vecSq (joinedVec n k x y)=vecSq x*vecSq y := by
-  unfold vecSq
+  unfold vecSq joinedVec
   rw [Fintype.sum_equiv (splitWord n k) _
     (fun p => Complex.normSq (x p.1*y p.2)) (fun _ => rfl)]
   rw [Fintype.sum_prod_type,Finset.sum_mul]
@@ -110,9 +110,11 @@ theorem splitWord_inv_natAdd (n k : ℕ) (p : QWord n × QWord k) (i : Fin k) :
 theorem sum_splitWord (n k : ℕ) (f : QWord (n+k) → ℂ) :
     (∑ a : QWord (n+k), f a) =
       ∑ a : QWord n, ∑ b : QWord k, f ((splitWord n k).symm (a,b)) := by
-  rw [← Fintype.sum_prod_type]
-  exact Fintype.sum_equiv (splitWord n k) f
-    (fun p => f ((splitWord n k).symm p)) (fun a => by simp)
+  calc
+    _ = ∑ p : QWord n × QWord k, f ((splitWord n k).symm p) :=
+      Fintype.sum_equiv (splitWord n k) f
+        (fun p => f ((splitWord n k).symm p)) (fun a => by simp)
+    _ = _ := Fintype.sum_prod_type _
 
 /-- Separate the six independent sums after the regrouping of sites. -/
 theorem sum_factor_six {A B : Type*} [Fintype A] [Fintype B]
@@ -121,18 +123,31 @@ theorem sum_factor_six {A B : Type*} [Fintype A] [Fintype B]
       f a b c*g a' b' c') =
       (∑ a : A, ∑ b : A, ∑ c : A, f a b c) *
       (∑ a' : B, ∑ b' : B, ∑ c' : B, g a' b' c') := by
-  simp only [Finset.mul_sum,Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro b _
-  apply Finset.sum_congr rfl
-  intro a' _
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro c _
-  rw [Finset.sum_comm]
+  calc
+    _ = ∑ a : A, ∑ b : A, ∑ a' : B, ∑ b' : B, ∑ c : A, ∑ c' : B,
+        f a b c*g a' b' c' := by
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.sum_comm]
+    _ = ∑ a : A, ∑ b : A, ∑ a' : B, ∑ c : A, ∑ b' : B, ∑ c' : B,
+        f a b c*g a' b' c' := by
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      apply Finset.sum_congr rfl
+      intro a' _
+      rw [Finset.sum_comm]
+    _ = ∑ a : A, ∑ b : A, ∑ c : A, ∑ a' : B, ∑ b' : B, ∑ c' : B,
+        f a b c*g a' b' c' := by
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      rw [Finset.sum_comm]
+    _ = _ := by
+      simp only [Finset.sum_mul]
+      simp only [Finset.mul_sum]
 
 /-- Exact tensor product of the actual complex determinant form, for
 arbitrary vectors inside each grouped party. -/

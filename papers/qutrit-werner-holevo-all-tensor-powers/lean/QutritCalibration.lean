@@ -133,18 +133,20 @@ theorem cubicContract_derivative (H : CoordMatrix)
       (∑ r : Coord, ∑ s : Coord, (ePair r s k:ℂ)*
         ∑ a : Coord, (ePair r s a:ℂ)*H a l) = 4*H k l := by
     calc
-      _ = ∑ a : Coord, (∑ r : Coord, ∑ s : Coord,
-          (ePair r s k:ℂ)*(ePair r s a:ℂ))*H a l := by
-        simp only [Finset.mul_sum,Finset.sum_mul]
-        rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro s _
-        rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro a _
+      _ = ∑ r : Coord, ∑ s : Coord, ∑ a : Coord,
+          (ePair r s k:ℂ)*(ePair r s a:ℂ)*H a l := by
+        simp only [Finset.mul_sum,mul_assoc]
+      _ = ∑ r : Coord, ∑ a : Coord, ∑ s : Coord,
+          (ePair r s k:ℂ)*(ePair r s a:ℂ)*H a l := by
         apply Finset.sum_congr rfl
         intro r _
-        ring
+        rw [Finset.sum_comm]
+      _ = ∑ a : Coord, ∑ r : Coord, ∑ s : Coord,
+          (ePair r s k:ℂ)*(ePair r s a:ℂ)*H a l := by
+        rw [Finset.sum_comm]
+      _ = ∑ a : Coord, (∑ r : Coord, ∑ s : Coord,
+          (ePair r s k:ℂ)*(ePair r s a:ℂ))*H a l := by
+        simp only [Finset.sum_mul]
       _ = _ := by
         have hh (a : Coord) :
             (∑ r : Coord, ∑ s : Coord, (ePair r s k:ℂ)*(ePair r s a:ℂ)) =
@@ -158,8 +160,20 @@ theorem cubicContract_derivative (H : CoordMatrix)
     (((∑ a : Coord, (ePair a s l:ℂ)*H a r) +
       (∑ a : Coord, (ePair r a l:ℂ)*H a s) +
       (∑ a : Coord, (ePair r s a:ℂ)*H a l))/6)) = H k l
-  simp only [div_eq_mul_inv,← mul_assoc,Finset.sum_mul,mul_add,Finset.sum_add_distrib]
-  rw [h₁,h₂,h₃]
+  have hsum :
+      (∑ r : Coord, ∑ s : Coord, (ePair r s k:ℂ)*
+        (((∑ a : Coord, (ePair a s l:ℂ)*H a r) +
+          (∑ a : Coord, (ePair r a l:ℂ)*H a s) +
+          (∑ a : Coord, (ePair r s a:ℂ)*H a l))/6)) =
+      ((∑ r : Coord, ∑ s : Coord, (ePair r s k:ℂ)*
+        ∑ a : Coord, (ePair a s l:ℂ)*H a r) +
+       (∑ r : Coord, ∑ s : Coord, (ePair r s k:ℂ)*
+        ∑ a : Coord, (ePair r a l:ℂ)*H a s) +
+       (∑ r : Coord, ∑ s : Coord, (ePair r s k:ℂ)*
+        ∑ a : Coord, (ePair r s a:ℂ)*H a l))/6 := by
+    simp only [div_eq_mul_inv,← mul_assoc,mul_add,add_mul,
+      Finset.sum_add_distrib,Finset.sum_mul]
+  rw [hsum,h₁,h₂,h₃]
   ring
 
 end QutritWernerHolevo

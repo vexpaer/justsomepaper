@@ -780,4 +780,28 @@ theorem casimir_quadratic_bound (w : Fin 36 → ℝ)
   rw [hsq,hlin,hdiag,hmetric,horth] at hnon
   linarith only [hnon]
 
+
+/-- Universal polarized quartic trace identity in dimension three.
+    The matrices are arbitrary traceless complex matrices, not just the
+    fixed rational Hermitian basis. -/
+theorem polarized_quartic_trace (X Y : Matrix (Fin 3) (Fin 3) ℂ)
+    (hX : Matrix.trace X = 0) (hY : Matrix.trace Y = 0) :
+    4*Matrix.trace ((X*X)*(Y*Y)) + 2*Matrix.trace ((X*Y)*(X*Y)) =
+      Matrix.trace (X*X)*Matrix.trace (Y*Y) + 2*(Matrix.trace (X*Y))^2 := by
+  have hx : X 2 2 = -X 0 0-X 1 1 := by
+    simp only [Matrix.trace, Fin.sum_univ_three] at hX
+    linear_combination hX
+  have hy : Y 2 2 = -Y 0 0-Y 1 1 := by
+    simp only [Matrix.trace, Fin.sum_univ_three] at hY
+    linear_combination hY
+  simp only [Matrix.trace, Matrix.mul_apply, Fin.sum_univ_three, hx, hy]
+  ring
+
+/-- Scalar relation yielding 3D_ij+F_ij=1/2 in an orthonormal
+    traceless Hermitian basis, including the coincident-index case. -/
+theorem df_pair_from_polarized (p q r : ℝ)
+    (h : 4*p+2*q = 1+2*r^2) :
+    3*((p+q)/2-r^2/3)+(p-q)/2 = 1/2 := by
+  nlinarith only [h]
+
 end QutritWernerHolevo

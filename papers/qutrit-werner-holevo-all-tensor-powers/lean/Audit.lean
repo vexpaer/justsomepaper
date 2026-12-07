@@ -25,3 +25,5 @@ import QutritCore
 #print axioms QutritWernerHolevo.gram_square_certificate
 #print axioms QutritWernerHolevo.gram_square_real
 #print axioms QutritWernerHolevo.casimir_quadratic_bound
+#print axioms QutritWernerHolevo.polarized_quartic_trace
+#print axioms QutritWernerHolevo.df_pair_from_polarized

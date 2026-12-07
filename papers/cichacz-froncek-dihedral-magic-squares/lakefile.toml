@@ -1,0 +1,6 @@
+name = "DihedralMagic"
+version = "0.1.0"
+defaultTargets = ["DihedralMagic"]
+
+[[lean_lib]]
+name = "DihedralMagic"

@@ -1,0 +1,46 @@
+name: Cichacz-Froncek dihedral magic squares Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/cichacz-froncek-dihedral-magic-squares/**'
+      - '.github/workflows/cichacz-froncek-dihedral-magic-squares-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/cichacz-froncek-dihedral-magic-squares/**'
+      - '.github/workflows/cichacz-froncek-dihedral-magic-squares-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and verify
+        working-directory: papers/cichacz-froncek-dihedral-magic-squares
+        run: |
+          lake clean
+          lake build
+          python3 verify_dihedral_magic.py
+          if grep -nE '^[[:space:]]*(sorry|admit|axiom)[[:space:]]' DihedralMagic.lean DihedralMagic/*.lean; then exit 1; fi
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=cichacz-froncek-dihedral-magic-squares-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" "papers/cichacz-froncek-dihedral-magic-squares/manuscript.pdf" --target "$GITHUB_SHA" --title "Cichacz–Froncek dihedral magic squares v1.0.0" --notes "Provisional first complete solution of Problems 1.3 and 1.4; Lean build and Python checks passed in CI."
+          fi

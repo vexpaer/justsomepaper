@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**145 research paper directories · 36 independent formalizations · 181 indexed projects**
+**146 research paper directories · 36 independent formalizations · 182 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 11 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 12 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -128,10 +128,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
 | [Sundarrajan–Murugan Conjecture 4.1 — generalized Petersen vertex-gap numbers](papers/sundarrajan-murugan-gap-vertex-petersen/) | 🟡 Provisional first complete resolution of the 2026 conjecture: exact vertex-gap number 2, 3 or 4 for every generalized Petersen graph. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sundarrajan-murugan-gap-vertex-petersen-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sundarrajan-murugan-gap-vertex-petersen.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sundarrajan-murugan-gap-vertex-petersen.yml) · [Python verifier](papers/sundarrajan-murugan-gap-vertex-petersen/verify_gap_petersen.py) | 🥚 Pending |
 
-### Combinatorics and discrete mathematics (21)
+### Combinatorics and discrete mathematics (22)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Cichacz–Froncek Problems 1.3 & 1.4 — Dihedral magic squares](papers/cichacz-froncek-dihedral-magic-squares/) | 🟡 Provisional first complete solution for all even orders n ≥ 4; identity-constant linear magic squares. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/cichacz-froncek-dihedral-magic-squares-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/cichacz-froncek-dihedral-magic-squares-lean.yml) Supplied full Lean 4.36.0 verification, 0 sorry; Python checks passed. | 🥚 Pending |
 | [Brietzke Conjectures 14 & 15 — Catalan triangle](papers/brietzke-catalan-conjectures/) | Provisional first resolution: counterexample to the ordinary truncated C14, proof of the corrected signed symmetric sum (Fibonacci and generating function), and unconditional C15. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/brietzke-catalan-conjectures-v1.0.0) | [![Brietzke](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/brietzke-catalan-conjectures-lean.yml?branch=main&label=Brietzke)](https://github.com/vexpaer/justsomepaper/actions/workflows/brietzke-catalan-conjectures-lean.yml) | 🥚 Pending |
 | [Fallon-Warnberg Conjecture 2 - exact rainbow numbers on grids](papers/fallon-warnberg-rainbow-grid-conjecture-2/) | 🟡 Provisional first resolution: exact fixed-δ formula; Conjecture 2 holds iff every δ-diagonal has length ≤5. Parallel-direction additivity also proved. Lean scope: nonnegative directions; parallel theorem conditional on awVal. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/fallon-warnberg-rainbow-grid-conjecture-2-v1.0.0) | [![Lean and release CI](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/fallon-warnberg-rainbow-grid-conjecture-2-lean.yml?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/fallon-warnberg-rainbow-grid-conjecture-2-lean.yml) | 🐈 **P** |
 | [Matsakis–Vandervelde Conjecture 6 — generalized Motzkin numbers](papers/matsakis-vandervelde-conjecture-6/) | Affirmative resolution for all distinct $m_1,m_2\ge2$; for $m_1<m_2$, the larger parameter eventually dominates for every $n\ge N_0$ via a three-phase balanced-block injection | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/matsakis-vandervelde-conjecture-6-v1.0.0) | [![Motzkin](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/matsakis-vandervelde-conjecture-6-lean.yml?branch=main&label=Motzkin)](https://github.com/vexpaer/justsomepaper/actions/workflows/matsakis-vandervelde-conjecture-6-lean.yml) | 🐈 **P** |

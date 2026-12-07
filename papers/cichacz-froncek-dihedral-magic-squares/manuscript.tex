@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\SMS}{\mathrm{SMS}}
+\newcommand{\LSMS}{\mathrm{LSMS}}
+\newcommand{\MS}{\mathrm{MS}}
+\newcommand{\LMS}{\mathrm{LMS}}
+
+\title{\textbf{Linearly Dihedral-Magic Squares of Every Even Order $n \ge 4$:\\
+Complete Resolution of Cichacz and Froncek's Problems 1.3 and 1.4}}
+\author{Formal Verification Research Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that for every integer $n \ge 1$ and the dihedral group $D_l$ of order $2l = n^2$, a \emph{linearly $D_l$-magic square} $\LMS_{D_l}(n)$---an $n \times n$ bijection onto $D_l$ in which every row (read left-to-right), every column (read bottom-to-top), the main diagonal (read top-left to bottom-right), and the backward diagonal (read bottom-left to top-right) all multiply to the identity element $\mu = r^0$---exists if and only if $n$ is even and $n \ge 4$. This simultaneously settles Problems~1.3 and~1.4 of Cichacz and Froncek (\emph{Discrete Math.}\ 350(2), 2027, 115447; restated in Cichacz, \emph{Utilitas Math.}\ 129, 2026, 481--491) for all even $n \ge 4$, closing the previously open congruence class $n \equiv 2 \pmod{4}$ for both $\LSMS$ and $\MS$ and upgrading every even $n \ge 4$ (including $n \equiv 4 \pmod{8}$) to full linear magicness $\LMS_{D_{n^2/2}}(n)$. The proof combines an explicit $4 \times 4$ base square, two universal symbolic cores of orders $6$ and $8$ valid over $D_{2h}$ for all $h \ge 9$ and $h \ge 16$ respectively, and an inductive concentric-ring bordering engine built from ten pure $2 \times 2$ rotation and reflection blocks. Every step of the proof is formally verified in pure Lean~4.36.0 (zero Mathlib, 4,268 lines, 160 theorems and lemmas, zero \texttt{sorry}, core axioms only) and cross-checked by a standalone Python~3 script for $n = 2$ and all even $n \in \{4, 6, \dots, 50\}$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\Gamma$ be a finite group of order $n^2$, written multiplicatively. Following Cichacz and Froncek~\cite{CF2027} and Cichacz~\cite{Cichacz2026}, we recall the four nested notions of $\Gamma$-magic squares of order $n$.
+
+\begin{definition}\label{def:magic}
+Let $A = (a_{i,j})_{0 \le i,j < n}$ be an $n \times n$ array whose entries are a bijection onto a finite group $\Gamma$ of order $n^2$, and let $\mu \in \Gamma$.
+\begin{enumerate}
+  \item $A$ is a \emph{$\Gamma$-semi-magic square}, denoted $\SMS_\Gamma(n)$, if for every row $i$ there exists a permutation $\pi_i \in S_n$ with $\prod_{t=0}^{n-1} a_{i,\pi_i(t)} = \mu$, and for every column $j$ there exists a permutation $\sigma_j \in S_n$ with $\prod_{t=0}^{n-1} a_{\sigma_j(t),j} = \mu$.
+  \item $A$ is a \emph{linearly $\Gamma$-semi-magic square}, denoted $\LSMS_\Gamma(n)$, if every row read left-to-right and every column read bottom-to-top multiply to $\mu$:
+  \[
+    \prod_{j=0}^{n-1} a_{i,j} = \mu \quad (0 \le i < n), \qquad
+    \prod_{t=0}^{n-1} a_{n-1-t,\,j} = \mu \quad (0 \le j < n).
+  \]
+  \item $A$ is a \emph{$\Gamma$-magic square}, denoted $\MS_\Gamma(n)$, if it is an $\SMS_\Gamma(n)$ and there exist permutations $\alpha, \beta \in S_n$ such that $\prod_{t=0}^{n-1} a_{\alpha(t),\alpha(t)} = \mu$ and $\prod_{t=0}^{n-1} a_{\beta(t),\,n-1-\beta(t)} = \mu$.
+  \item $A$ is a \emph{linearly $\Gamma$-magic square}, denoted $\LMS_\Gamma(n)$, if it is an $\LSMS_\Gamma(n)$ and both diagonals multiply linearly to $\mu$:
+  \[
+    \prod_{t=0}^{n-1} a_{t,t} = \mu \qquad\text{and}\qquad
+    \prod_{t=0}^{n-1} a_{n-1-t,\,t} = \mu.
+  \]
+\end{enumerate}
+\end{definition}
+
+Clearly $\LMS_\Gamma(n) \implies \LSMS_\Gamma(n) \implies \SMS_\Gamma(n)$ and $\LMS_\Gamma(n) \implies \MS_\Gamma(n) \implies \SMS_\Gamma(n)$.
+
+We work with the dihedral group of order $2l$,
+\[
+  D_l = \langle r, s \mid r^l = s^2 = 1,\ s r = r^{-1} s \rangle,
+\]
+whose elements are uniquely written as $r^e$ (rotations) and $r^e s$ (reflections) with $e \in \mathbb{Z}/l\mathbb{Z}$, obeying
+\[
+  r^a \cdot (r^b s^c) = r^{a+b} s^c, \qquad (r^a s) \cdot (r^b s^c) = r^{a-b} s^{1-c} \qquad (c \in \{0,1\}).
+\]
+For $D_l$ to have order $n^2$, we must have $2l = n^2$, which already forces $n$ to be even and $l = n^2/2$.
+
+Cichacz and Froncek~\cite{CF2027} proved that an $\SMS_{D_{n^2/2}}(n)$ exists if and only if $n$ is even and $n \ge 4$ (see also Froncek~\cite{Froncek2026} for $n \equiv 0 \pmod{4}$), and posed the following two open problems (restated verbatim in~\cite[p.~483]{Cichacz2026}):
+
+\begin{problem}[{\cite[Problem~1.3]{CF2027}, \cite[Problem~1.3]{Cichacz2026}}]\label{prob:1.3}
+Construct linearly $\Gamma$-semi-magic squares $\LSMS_\Gamma(n)$, where $\Gamma$ is a dihedral group of order $n^2$, for every even $n \ge 4$.
+\end{problem}
+
+\begin{problem}[{\cite[Problem~1.4]{CF2027}, \cite[Problem~1.4]{Cichacz2026}}]\label{prob:1.4}
+Construct $\Gamma$-magic squares $\MS_\Gamma(n)$, where $\Gamma$ is a dihedral group of order $n^2$, for every even $n \ge 4$.
+\end{problem}
+
+In December~2026, Cichacz~\cite{Cichacz2026} constructed $\LSMS_{D_{n^2/2}}(n)$ for all $n \equiv 0 \pmod{4}$, $\LMS_{D_{n^2/2}}(n)$ for all $n \equiv 0 \pmod{8}$, and non-linear $\MS_{D_{n^2/2}}(n)$ for all $n \equiv 4 \pmod{8}$. Thus the entire congruence class $n \equiv 2 \pmod{4}$ ($n \ge 6$) remained open for both Problems~\ref{prob:1.3} and~\ref{prob:1.4}, and full linear magicness $\LMS_{D_{n^2/2}}(n)$ remained open for both $n \equiv 2 \pmod{4}$ and $n \equiv 4 \pmod{8}$.
+
+Our main result resolves both problems completely and collapses the entire hierarchy to the single sharp threshold $n \ge 4$ even.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Let $n \ge 1$ and $l \ge 1$ satisfy $2l = n^2$. The following are equivalent:
+\begin{enumerate}
+  \item $n$ is even and $n \ge 4$;
+  \item there exists an $\SMS_{D_l}(n)$;
+  \item there exists an $\LSMS_{D_l}(n)$;
+  \item there exists an $\MS_{D_l}(n)$;
+  \item there exists an $\LMS_{D_l}(n)$ (in fact, with magic constant $\mu = r^0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:problems}
+Problems~\ref{prob:1.3} and~\ref{prob:1.4} hold affirmatively for every even $n \ge 4$; moreover, every even $n \ge 4$ admits a full linearly $D_{n^2/2}$-magic square $\LMS_{D_{n^2/2}}(n)$ with magic constant $\mu = r^0$.
+\end{corollary}
+
+\section{Necessity}
+
+\begin{proposition}\label{prop:necessity}
+If $n \ge 1$, $2l = n^2$, and there exists an $\SMS_{D_l}(n)$, then $n$ is even and $n \ge 4$.
+\end{proposition}
+
+\begin{proof}
+Since $n^2 = 2l$ is even, $n$ must be even, so $n \ge 2$. Suppose for contradiction that $n = 2$, so $l = 2$ and $D_2 = \{r^0, r^1, s, r^1 s\} \cong \mathbb{Z}_2 \times \mathbb{Z}_2$ is abelian. Let $A = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$ be an $\SMS_{D_2}(2)$ with magic constant $\mu$. Because $D_2$ is abelian, every row and column permutation produces the same product:
+\[
+  ab = \mu, \qquad cd = \mu, \qquad ac = \mu, \qquad bd = \mu.
+\]
+From $ab = ac$, left cancellation in $D_2$ gives $b = c$, contradicting bijectivity of $A$. Hence $n \ge 4$.
+\end{proof}
+
+\section{Explicit Base Square and Universal Symbolic Cores}
+
+Write $n = 2M$ for an integer $M \ge 2$, so that $l = 2M^2$. We set $h = M^2$, so $D_l = D_{2h}$ has order $4h = 4M^2$. We handle $M = 2$ ($n = 4$) directly, and for $M \ge 3$ we construct two universal symbolic cores: a $6 \times 6$ core valid for every $h \ge 9$ (serving all odd $M = 2K + 3$) and an $8 \times 8$ core valid for every $h \ge 16$ (serving all even $M = 2K + 4$).
+
+\subsection{Order $n = 4$ ($D_8$)}
+
+The following $4 \times 4$ checkerboard array over $D_8$ is an $\LMS_{D_8}(4)$ with magic constant $\mu = r^0$ (upgrading the non-linear $\MS_{D_8}(4)$ of~\cite[Theorem~2.9]{Cichacz2026}):
+\[
+  B_4 = \begin{pmatrix}
+    r^0 & r^0 s & r^1 & r^7 s \\
+    r^5 s & r^3 & r^4 s & r^2 \\
+    r^4 & r^6 s & r^7 & r^3 s \\
+    r^1 s & r^5 & r^2 s & r^6
+  \end{pmatrix}.
+\]
+Direct multiplication confirms that all 16 elements of $D_8$ appear exactly once, and every row (L$\to$R), column (B$\to$T), main diagonal (TL$\to$BR), and backward diagonal (BL$\to$TR) equals $r^0$.
+
+\subsection{Universal Symbolic $6 \times 6$ Core ($h \ge 9$)}
+
+For any integer $h \ge 9$, define the $6 \times 6$ array $C_6(h)$ over $D_{2h}$ by
+\[
+  C_6(h) = \begin{pmatrix}
+    r^4 & r^3 s & r^8 & r^8 s & r^7 & r^2 \\
+    r^{h+8} s & r^{-3} & r^{-1} & r^5 s & r^{-7} & r^h \\
+    r^3 & r^{-6} & r^{-5} & r^6 & r^{h+6} s & r^{h+4} s \\
+    r^{h+1} s & r^4 s & r^{-4} & r^0 & r^7 s & r^h s \\
+    r^1 & r^{-2} & r^0 s & r^{h+5} s & r^{h+7} s & r^1 s \\
+    r^5 & r^{-8} & r^2 s & r^{h+2} s & r^6 s & r^{h+3} s
+  \end{pmatrix}.
+\]
+
+\begin{lemma}\label{lem:core6}
+For every $h \ge 9$, $C_6(h)$ satisfies:
+\begin{enumerate}
+  \item Every row (L$\to$R), every column (B$\to$T), the main diagonal (TL$\to$BR), and the backward diagonal (BL$\to$TR) multiply to $r^0$ in $D_{2h}$.
+  \item The 36 entries of $C_6(h)$ are pairwise distinct and form a bijection onto the subset $\mathcal{C}_6(h) \subset D_{2h}$ consisting of:
+  \begin{itemize}
+    \item all rotations $r^e$ with $e \in \{0,\dots,8\} \cup \{h\} \cup \{2h-8,\dots,2h-1\}$ (18 rotations);
+    \item all reflections $r^e s$ with $e \in \{0,\dots,8\} \cup \{h,\dots,h+8\}$ (18 reflections).
+  \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each row, column, and diagonal contains an even number of reflections, so its product is a rotation $r^E$ whose exponent $E$ is a linear combination of constants and $h$. Direct symbolic evaluation shows that every row, column, and diagonal exponent $E$ is identically $0$ or $\pm 2h \equiv 0 \pmod{2h}$: for example, Row~0 gives $4 + (3 - 8 - 8) + 7 + 2 = 0$, Row~1 gives $(h+8) - (-3 - 1 + 5) + (-7) + h = 2h \equiv 0$, the main diagonal gives $4 + (-3) + (-5) + 0 + (h+7) - (h+3) = 0$, and the backward diagonal gives $5 + (-2) + (-4) + 6 + (-7) + 2 = 0$. Since $h \ge 9$, the three rotation intervals $[0,8]$, $\{h\}$, $[2h-8, 2h-1]$ are pairwise disjoint in $[0, 2h-1]$, as are the two reflection intervals $[0,8]$ and $[h, h+8]$; hence the 36 entries biject onto $\mathcal{C}_6(h)$.
+\end{proof}
+
+\subsection{Universal Symbolic $8 \times 8$ Core ($h \ge 16$)}
+
+For any integer $h \ge 16$, define the $8 \times 8$ array $C_8(h)$ over $D_{2h}$ by
+\[
+  C_8(h) = \setlength{\arraycolsep}{3.2pt}\begin{pmatrix}
+    r^{-5} & r^{-14} & r^{10} & r^5 & r^{10} s & r^{h+6} s & r^{h+2} s & r^2 s \\
+    r^8 & r^{-6} & r^0 & r^{-8} & r^{h+1} s & r^{h-1} s & r^9 s & r^5 s \\
+    r^{h+7} s & r^h s & r^4 & r^1 & r^6 & r^{-1} & r^{h-4} s & r^{h+13} s \\
+    r^{h+9} s & r^{h+12} s & r^{-11} & r^{15} & r^{-4} & r^h & r^7 s & r^{h+4} s \\
+    r^{h+3} s & r^4 s & r^{11} s & r^{h+11} s & r^{14} & r^{12} & r^{-13} & r^{-12} \\
+    r^{h-2} s & r^1 s & r^{h+14} s & r^6 s & r^{-10} & r^{-15} & r^{11} & r^9 \\
+    r^3 & r^{-2} & r^3 s & r^{h+8} s & r^{h+5} s & r^{-1} s & r^{-9} & r^7 \\
+    r^{-3} & r^{13} & r^{h-3} s & r^0 s & r^8 s & r^{h+10} s & r^{-7} & r^2
+  \end{pmatrix}.
+\]
+
+\begin{lemma}\label{lem:core8}
+For every $h \ge 16$, $C_8(h)$ satisfies:
+\begin{enumerate}
+  \item Every row (L$\to$R), every column (B$\to$T), the main diagonal (TL$\to$BR), and the backward diagonal (BL$\to$TR) multiply to $r^0$ in $D_{2h}$.
+  \item The 64 entries of $C_8(h)$ are pairwise distinct and form a bijection onto the subset $\mathcal{C}_8(h) \subset D_{2h}$ consisting of:
+  \begin{itemize}
+    \item all rotations $r^e$ with $e \in \{0,\dots,15\} \cup \{h\} \cup \{2h-15,\dots,2h-1\}$ (32 rotations);
+    \item all reflections $r^e s$ with $e \in \{0,\dots,11\} \cup \{2h-1\} \cup \{h-4,\dots,h+14\}$ (32 reflections).
+  \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Again every line has an even number of reflections, and symbolic evaluation reduces every row, column, and diagonal exponent to $0 \pmod{2h}$ (verified symbolically for all $h \ge 16$ in \texttt{DihedralMagic/Core8.lean}). Because $h \ge 16$, we have $15 < h < 2h-15$ and $11 < h-4 \le h+14 < 2h-1$, so the index intervals are pairwise disjoint and the 64 entries biject onto $\mathcal{C}_8(h)$.
+\end{proof}
+
+\section{Pure $2 \times 2$ Blocks and the Concentric-Ring Engine}
+
+To grow a $(2m) \times (2m)$ array into a $(2m+4) \times (2m+4)$ array, we border it with a ring of $4(m+1)$ pure $2 \times 2$ blocks: $2(m+1)$ \emph{pure rotation blocks} built on symmetric rotation quadruples
+\[
+  Q_R(a) = \{r^a,\ r^{a+1},\ r^{-a},\ r^{-(a+1)}\} \qquad (1 \le a,\ a+1 < h)
+\]
+and $2(m+1)$ \emph{pure reflection blocks} built on consecutive reflection quadruples
+\[
+  Q_S(c) = \{r^c s,\ r^{c+1} s,\ r^{c+2} s,\ r^{c+3} s\} \qquad (c + 3 < 2h).
+\]
+Crucially, the product of any two elements in a pure $2 \times 2$ block is always a rotation $r^\delta$ whose exponent $\delta$ is \emph{independent of the parameter $a$ or $c$}. Table~\ref{tab:blocks} lists all ten block types and their exact pair-product exponents.
+
+\begin{table}[htbp]
+\centering
+\caption{The ten pure $2 \times 2$ block types over $D_{2h}$ and their parameter-independent pair-product exponents (rows read L$\to$R, columns read B$\to$T, diagonals TL$\to$BR and BL$\to$TR).}\label{tab:blocks}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Block & Entries $\bigl[\begin{smallmatrix} (0,0) & (0,1) \\ (1,0) & (1,1) \end{smallmatrix}\bigr]$ & Row 0 & Row 1 & Col 0 & Col 1 & Main D. & Back D. \\
+\midrule
+$R^+(a)$ & $\bigl[\begin{smallmatrix} r^a & r^{-a} \\ r^{-(a+1)} & r^{a+1} \end{smallmatrix}\bigr]$ & $0$ & $0$ & $-1$ & $+1$ & -- & -- \\
+$R^-(a)$ & $\bigl[\begin{smallmatrix} r^{-a} & r^a \\ r^{a+1} & r^{-(a+1)} \end{smallmatrix}\bigr]$ & $0$ & $0$ & $+1$ & $-1$ & -- & -- \\
+$R^{T+}(a)$ & $\bigl[\begin{smallmatrix} r^a & r^{-(a+1)} \\ r^{-a} & r^{a+1} \end{smallmatrix}\bigr]$ & $-1$ & $+1$ & $0$ & $0$ & -- & -- \\
+$R^{T-}(a)$ & $\bigl[\begin{smallmatrix} r^{-a} & r^{a+1} \\ r^a & r^{-(a+1)} \end{smallmatrix}\bigr]$ & $+1$ & $-1$ & $0$ & $0$ & -- & -- \\
+\midrule
+$S_{++}(c)$ & $\bigl[\begin{smallmatrix} r^c s & r^{c+1} s \\ r^{c+2} s & r^{c+3} s \end{smallmatrix}\bigr]$ & $-1$ & $-1$ & $+2$ & $+2$ & $-3$ & $+1$ \\
+$S_{-+}(c)$ & $\bigl[\begin{smallmatrix} r^{c+1} s & r^c s \\ r^{c+3} s & r^{c+2} s \end{smallmatrix}\bigr]$ & $+1$ & $+1$ & $+2$ & $+2$ & $-1$ & $+3$ \\
+$S_{+-}(c)$ & $\bigl[\begin{smallmatrix} r^{c+2} s & r^{c+3} s \\ r^c s & r^{c+1} s \end{smallmatrix}\bigr]$ & $-1$ & $-1$ & $-2$ & $-2$ & $+1$ & $-3$ \\
+$S_{--}(c)$ & $\bigl[\begin{smallmatrix} r^{c+3} s & r^{c+2} s \\ r^{c+1} s & r^c s \end{smallmatrix}\bigr]$ & $+1$ & $+1$ & $-2$ & $-2$ & $+3$ & $-1$ \\
+$ST_{++}(c)$ & $\bigl[\begin{smallmatrix} r^c s & r^{c+2} s \\ r^{c+1} s & r^{c+3} s \end{smallmatrix}\bigr]$ & $-2$ & $-2$ & $+1$ & $+1$ & -- & -- \\
+$ST_{-+}(c)$ & $\bigl[\begin{smallmatrix} r^{c+2} s & r^c s \\ r^{c+3} s & r^{c+1} s \end{smallmatrix}\bigr]$ & $+2$ & $+2$ & $+1$ & $+1$ & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because every pair product in Table~\ref{tab:blocks} lies in the abelian rotation subgroup $\langle r \rangle$, the product of any line through the ring reduces to an ordinary integer sum of pair-product exponents.
+
+\begin{theorem}[Concentric-Ring Bordering Theorem]\label{thm:ring}
+Let $m \ge 3$ and $h \ge 1$. Suppose $A$ is a $(2m) \times (2m)$ array over $D_{2h}$ whose rows (L$\to$R), columns (B$\to$T), main diagonal (TL$\to$BR), and backward diagonal (BL$\to$TR) all multiply to $r^0$, and suppose $A$ bijects onto a subset $\mathcal{I} \subset D_{2h}$. Let $(a_0,\dots,a_{2m+1})$ and $(c_0,\dots,c_{2m+1})$ be parameter sequences with $1 \le a_j,\ a_j+1 < h$ and $c_j+3 < 2h$ such that the $4m+4$ quadruples $Q_R(a_j)$ and $Q_S(c_j)$ are pairwise disjoint and disjoint from $\mathcal{I}$.
+
+Define the $(2m+4) \times (2m+4)$ bordered array $\mathrm{AddRing}(A)$ by placing $A$ in rows and columns $2,\dots,2m+1$, and placing $2 \times 2$ blocks at block-coordinates $(\mathrm{br}, \mathrm{bc}) \in \{0,\dots,m+1\}^2 \setminus \{1,\dots,m\}^2$ as follows:
+\begin{itemize}
+  \item \textbf{Four corners:} $(0,0) \mapsto S_{++}(c_0)$, $(m+1,m+1) \mapsto S_{--}(c_1)$, $(0,m+1) \mapsto S_{-+}(c_2)$, $(m+1,0) \mapsto S_{+-}(c_3)$.
+  \item \textbf{Top and bottom edges} ($0 \le j < m$): $(0,j+1) \mapsto R^+(a_j)$ and $(m+1,j+1) \mapsto R^-(a_{m+j})$.
+  \item \textbf{Block-row $1$ sides:} $(1,0) \mapsto R^{T+}(a_{2m})$ and $(1,m+1) \mapsto R^{T-}(a_{2m+1})$.
+  \item \textbf{Block-rows $2 \le k+2 \le m$ sides} ($0 \le k < m-1$): place $L_m(k, c_{4+2k})$ at $(k+2,0)$ and $R_m(k, c_{5+2k})$ at $(k+2,m+1)$, where:
+  \begin{itemize}
+    \item if $m$ is odd ($m-1$ is even): $L_m(k,\cdot)$ alternates $S_{++}, S_{+-}, S_{++}, S_{+-}, \dots$ and $R_m(k,\cdot)$ alternates $S_{-+}, S_{--}, S_{-+}, S_{--}, \dots$;
+    \item if $m$ is even ($m-1 \ge 3$ is odd): $L_m(k,\cdot)$ uses $ST_{++}, ST_{++}, S_{+-}$ for $k=0,1,2$ and then alternates $S_{++}, S_{+-}, \dots$; $R_m(k,\cdot)$ uses $ST_{-+}, ST_{-+}, S_{--}$ for $k=0,1,2$ and then alternates $S_{-+}, S_{--}, \dots$.
+  \end{itemize}
+\end{itemize}
+Then $\mathrm{AddRing}(A)$ has all rows (L$\to$R), columns (B$\to$T), main diagonal (TL$\to$BR), and backward diagonal (BL$\to$TR) equal to $r^0$, and bijects onto $\mathcal{I} \cup \bigcup_{j=0}^{2m+1} \bigl(Q_R(a_j) \cup Q_S(c_j)\bigr)$.
+\end{theorem}
+
+\begin{proof}
+Every $2 \times 2$ block bijects onto its quadruple $Q_R(a_j)$ or $Q_S(c_j)$, so the pairwise disjointness hypotheses immediately give bijectivity onto $\mathcal{I} \cup \bigcup_j (Q_R(a_j) \cup Q_S(c_j))$. For the magic products:
+\begin{itemize}
+  \item \textbf{Top two rows ($\mathrm{br}=0$):} $S_{++}$ gives $-1$, each $R^+$ gives $0$, and $S_{-+}$ gives $+1$; total $-1 + 0 + 1 = 0$.
+  \item \textbf{Bottom two rows ($\mathrm{br}=m+1$):} $S_{+-}$ gives $-1$, each $R^-$ gives $0$, and $S_{--}$ gives $+1$; total $-1 + 0 + 1 = 0$.
+  \item \textbf{Inner rows ($\mathrm{br}=1$):} $R^{T+}$ gives $(-1,+1)$, the inner row of $A$ gives $r^0$, and $R^{T-}$ gives $(+1,-1)$; total $0$ in both rows.
+  \item \textbf{Inner rows ($2 \le \mathrm{br} \le m$):} every left/right pair $(L_m, R_m)$ has opposite row exponents: $(-1)+(+1) = 0$ for $(S_{++},S_{-+})$ and $(S_{+-},S_{--})$, and $(-2)+(+2) = 0$ for $(ST_{++},ST_{-+})$; sandwiched around $r^0$ from $A$, the product is $r^0$.
+  \item \textbf{Inner columns ($1 \le \mathrm{bc} \le m$):} bottom $R^-$ gives $(+1,-1)$, the inner column of $A$ gives $r^0$, and top $R^+$ gives $(-1,+1)$; total $0$ in both columns.
+  \item \textbf{Left two columns ($\mathrm{bc}=0$, read B$\to$T):} bottom corner $S_{+-}$ gives $-2$, top corner $S_{++}$ gives $+2$, and $R^{T+}$ gives $0$. The remaining $m-1$ blocks $L_m(k,\cdot)$ have column exponents summing to $0$: when $m$ is odd, they form $(m-1)/2$ alternating pairs $(+2,-2)$; when $m$ is even, the first three give $+1 + 1 - 2 = 0$ and the remaining $m-4$ form $(m-4)/2$ alternating pairs $(+2,-2)$. Total: $-2 + 0 + 0 + 2 = 0$.
+  \item \textbf{Right two columns ($\mathrm{bc}=m+1$, read B$\to$T):} bottom corner $S_{--}$ gives $-2$, top corner $S_{-+}$ gives $+2$, $R^{T-}$ gives $0$, and the $m-1$ blocks $R_m(k,\cdot)$ have the exact same column exponents as $L_m(k,\cdot)$, summing to $0$.
+  \item \textbf{Main diagonal (TL$\to$BR):} corner $S_{++}$ gives $-3$, inner main diagonal of $A$ gives $r^0$, corner $S_{--}$ gives $+3$; total $-3 + 0 + 3 = 0$.
+  \item \textbf{Backward diagonal (BL$\to$TR):} corner $S_{+-}$ gives $-3$, inner backward diagonal of $A$ gives $r^0$, corner $S_{-+}$ gives $+3$; total $-3 + 0 + 3 = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The implications $(5) \Rightarrow (3) \Rightarrow (2)$ and $(5) \Rightarrow (4) \Rightarrow (2)$ are immediate from Definition~\ref{def:magic}, and $(2) \Rightarrow (1)$ is Proposition~\ref{prop:necessity}. It remains to prove $(1) \Rightarrow (5)$ with $\mu = r^0$.
+
+If $n = 4$, then $l = 8$ and $B_4$ is an $\LMS_{D_8}(4)$ with magic constant $r^0$.
+
+Now let $n = 2M$ with $M \ge 3$, so $h = M^2$ and $l = 2h$. Starting from a core of block-size $m_0 \in \{3,4\}$, wrapping $k$ concentric rings via Theorem~\ref{thm:ring} produces a square of order $2(m_0 + 2k)$ using
+\[
+  \mathrm{off}(m_0, k) = \sum_{t=0}^{k-1} \bigl(2(m_0 + 2t) + 2\bigr) = 2k(m_0 + k)
+\]
+rotation quadruples and $2k(m_0 + k)$ reflection quadruples.
+
+\smallskip
+\noindent\textbf{Case 1: $M = 2K + 3$ is odd ($K \ge 0$).}
+Set $m_0 = 3$, so $h = M^2 = 9 + 4K(K+3) \ge 9$, $\mathrm{off}(3,K) = 2K(K+3) = (h-9)/2$, and let $h_q = (h-9)/4 = K(K+3)$. Define the global quadruple starts for $0 \le q < 2h_q$:
+\[
+  a(q) = 9 + 2q, \qquad
+  c(q) = \begin{cases}
+    9 + 4q & \text{if } q < h_q, \\
+    h + 9 + 4(q - h_q) & \text{if } h_q \le q < 2h_q.
+  \end{cases}
+\]
+As $q$ ranges over $\{0,\dots,2h_q-1\}$, the quadruples $Q_R(a(q))$ partition all rotations with $e \in [9, h-1] \cup [h+1, 2h-9]$, which is the exact complement of the rotation set of $\mathcal{C}_6(h)$. Likewise, the quadruples $Q_S(c(q))$ partition all reflections with $e \in [9, h-1] \cup [h+9, 2h-1]$, the exact complement of the reflection set of $\mathcal{C}_6(h)$. Starting from $C_6(h)$ (Lemma~\ref{lem:core6}) and applying Theorem~\ref{thm:ring} $K$ times with ring $t$ consuming indices $q \in [\mathrm{off}(3,t), \mathrm{off}(3,t+1))$ yields an $\LMS_{D_{2h}}(2M)$ with $\mu = r^0$.
+
+\smallskip
+\noindent\textbf{Case 2: $M = 2K + 4$ is even ($K \ge 0$).}
+Set $m_0 = 4$, so $h = M^2 = 16 + 4K(K+4) \ge 16$, $\mathrm{off}(4,K) = 2K(K+4) = (h-16)/2$, and let $h_q = (h-16)/4 = K(K+4)$. Define for $0 \le q < 2h_q$:
+\[
+  a(q) = 16 + 2q, \qquad
+  c(q) = \begin{cases}
+    12 + 4q & \text{if } q < h_q, \\
+    h + 15 + 4(q - h_q) & \text{if } h_q \le q < 2h_q.
+  \end{cases}
+\]
+The quadruples $Q_R(a(q))$ partition all rotations with $e \in [16, h-1] \cup [h+1, 2h-16]$, and the quadruples $Q_S(c(q))$ partition all reflections with $e \in [12, h-5] \cup [h+15, 2h-2]$, which together form the exact complement of $\mathcal{C}_8(h)$ in $D_{2h}$. Starting from $C_8(h)$ (Lemma~\ref{lem:core8}) and applying Theorem~\ref{thm:ring} $K$ times yields an $\LMS_{D_{2h}}(2M)$ with $\mu = r^0$.
+\end{proof}
+
+\section{Formal Verification in Pure Lean~4.36.0 and Independent Python Audit}
+
+The entire proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:problems} has been formalized from scratch in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies (zero Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and zero compiler warnings. A full \texttt{lake clean \&\& lake build} passes all 20/20 build jobs. Table~\ref{tab:lean} summarizes the module architecture.
+
+\begin{table}[htbp]
+\centering
+\caption{Pure Lean~4.36.0 formalization inventory (\texttt{dihedral\_magic\_lean/}).}\label{tab:lean}
+\small
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\toprule
+Module & Lines & Thms & Contents \\
+\midrule
+\texttt{DihedralMagic/Group.lean} & 335 & 24 & $D_l$, multiplication, associativity, $\SMS$/$\LSMS$/$\MS$/$\LMS$ \\
+\texttt{DihedralMagic/Necessity.lean} & 94 & 7 & $D_2$ impossibility (\texttt{no\_sms\_two}) and \texttt{sms\_necessity} \\
+\texttt{DihedralMagic/Base4.lean} & 53 & 7 & Explicit $B_4$ and \texttt{isLMS\_base4} over $D_8$ \\
+\texttt{DihedralMagic/Blocks.lean} & 522 & 59 & All 10 pure $2 \times 2$ blocks, pair products, bijections \\
+\texttt{DihedralMagic/Core6.lean} & 528 & 15 & Universal symbolic $C_6(h)$ ($h \ge 9$) magicness \& bijection \\
+\texttt{DihedralMagic/Core8.lean} & 825 & 15 & Universal symbolic $C_8(h)$ ($h \ge 16$) magicness \& bijection \\
+\texttt{DihedralMagic/Bordering.lean} & 1,387 & 21 & \texttt{addRing} rows, cols, diagonals, and \texttt{addRing\_bij} \\
+\texttt{DihedralMagic/Main.lean} & 516 & 12 & \texttt{iterRings}, \texttt{main\_lms\_iff}, \texttt{problem\_1\_3\_lsms}, \texttt{problem\_1\_4\_ms}, \texttt{main\_hierarchy\_iff} \\
+\texttt{DihedralMagic.lean} & 8 & 0 & Root umbrella module \\
+\midrule
+\textbf{Total} & \textbf{4,268} & \textbf{160} & \textbf{0 \texttt{sorry}, 0 warnings, 20/20 build jobs passing} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Axiom auditing via \texttt{\#print axioms} on all five master theorems (\texttt{lms\_exists\_of\_even\_ge\_four}, \texttt{main\_lms\_iff}, \texttt{problem\_1\_3\_lsms}, \texttt{problem\_1\_4\_ms}, and \texttt{main\_hierarchy\_iff}) confirms that every theorem depends strictly on Lean's standard core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+In addition, the standalone zero-dependency Python~3 script \texttt{verify\_dihedral\_magic.py} independently checks: (i) exhaustive impossibility of $\SMS_{D_2}(2)$ across all $4! = 24$ bijections, and (ii) full bijectivity and linear row, column, main-diagonal, and backward-diagonal magicness ($\mu = r^0$) of the constructed $\LMS_{D_{n^2/2}}(n)$ for every even $n \in \{4, 6, 8, \dots, 50\}$ (24 squares, up to $D_{1250}$ of order $2,500$). All checks pass with exit code~0.
+
+\begin{thebibliography}{9}
+
+\bibitem{CF2027}
+S.~Cichacz and D.~Froncek,
+\emph{Semi-magic dihedral squares},
+Discrete Mathematics \textbf{350}(2) (2027), 115447.
+\href{https://doi.org/10.1016/j.disc.2026.115447}{doi:10.1016/j.disc.2026.115447};
+preprint \href{https://arxiv.org/abs/2602.20774}{arXiv:2602.20774v2}.
+
+\bibitem{Froncek2026}
+D.~Froncek,
+\emph{Semi-magic dihedral squares of side $n \equiv 0 \pmod{4}$},
+Utilitas Mathematica \textbf{128} (2026), 249--270.
+\href{https://doi.org/10.61091/um128-13}{doi:10.61091/um128-13}.
+
+\bibitem{Cichacz2026}
+S.~Cichacz,
+\emph{Note on a magic rectangle set on the dihedral group},
+Utilitas Mathematica \textbf{129} (2026), 481--491 (published online December~4, 2026).
+\href{https://doi.org/10.61091/um129-22}{doi:10.61091/um129-22};
+preprint \href{https://arxiv.org/abs/2605.13393}{arXiv:2605.13393v1}.
+
+\end{thebibliography}
+
+\end{document}

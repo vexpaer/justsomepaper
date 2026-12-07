@@ -35,3 +35,6 @@ name = "QutritChannel"
 
 [[lean_lib]]
 name = "QutritParity"
+
+[[lean_lib]]
+name = "QutritExtremal"

@@ -1,0 +1,436 @@
+import Mathlib
+
+/-! Exact scalar and finite-dimensional certificate for the qutrit
+Werner--Holevo manuscript, Sections 3 and 4. The analytic representation
+and de Finetti bridges are not established in this file. -/
+
+namespace QutritWernerHolevo
+
+theorem separable_gate (R v : ℝ) (hR : 1 ≤ R) (hv : 0 ≤ v)
+    (hv4 : v ≤ 1 / 4)
+    (hgate : R^2 * (1 + 4*v) ≤ 1 + 3*v + 2*v*Real.sqrt v) :
+    R = 1 := by
+  have hs0 := Real.sqrt_nonneg v
+  have hs2 := Real.sq_sqrt hv
+  have hs : Real.sqrt v ≤ 1 / 2 := by
+    by_contra! h
+    have hm := mul_pos (sub_pos.mpr h) (show 0 < Real.sqrt v + 1/2 by linarith)
+    nlinarith
+  have hvprod := mul_nonneg hv (show 0 ≤ 1 - 2*Real.sqrt v by linarith)
+  apply le_antisymm ?_ hR
+  by_contra! h
+  have hrprod := mul_pos (sub_pos.mpr h) (show 0 < R + 1 by linarith)
+  have hr2 : 0 < R^2 - 1 := by nlinarith
+  have hprod := mul_pos hr2 (show 0 < 1 + 4*v by linarith)
+  nlinarith
+
+/-- A telescoping alternative to the manuscript's Cesaro/Fekete step.
+    No compactness, quantum state, or representation theory is assumed here. -/
+theorem superadditive_exact_of_small_increments (f : ℕ → ℝ)
+    (hnonneg : ∀ n, 0 ≤ f n)
+    (hsuper : ∀ n k, f n + f k ≤ f (n+k))
+    (htail : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n ≥ N, f (n+1) - f n ≤ e) :
+    ∀ k, f k = 0 := by
+  intro k
+  apply le_antisymm ?_ (hnonneg k)
+  by_contra! hp
+  let e : ℝ := f k / ((k : ℝ) + 1)
+  have he : 0 < e := div_pos hp (by positivity)
+  have hd : (k : ℝ) + 1 ≠ 0 := by positivity
+  have heq : e * ((k : ℝ) + 1) = f k := by
+    dsimp [e]
+    field_simp
+  obtain ⟨N, hN⟩ := htail e he
+  have htel : ∀ j : ℕ, f (N+j) ≤ f N + (j : ℝ)*e := by
+    intro j
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      have hj : N ≤ N+j := by omega
+      have hstep := hN (N+j) hj
+      have hstep' : f (N + Nat.succ j) - f (N+j) ≤ e := by
+        simpa [Nat.succ_eq_add_one, Nat.add_assoc] using hstep
+      push_cast
+      nlinarith
+  have hs := hsuper N k
+  have ht := htel k
+  nlinarith [heq]
+
+theorem multiplicative_exact_of_small_log_increments (a : ℕ → ℝ)
+    (ha : ∀ n, 1 ≤ a n)
+    (hmul : ∀ n k, a n * a k ≤ a (n+k))
+    (htail : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n ≥ N,
+      Real.log (a (n+1)) - Real.log (a n) ≤ e) :
+    ∀ n, a n = 1 := by
+  have hpos (n : ℕ) : 0 < a n := by linarith [ha n]
+  have hsuper (n k : ℕ) :
+      Real.log (a n) + Real.log (a k) ≤ Real.log (a (n+k)) := by
+    rw [← Real.log_mul (ne_of_gt (hpos n)) (ne_of_gt (hpos k))]
+    exact Real.log_le_log (mul_pos (hpos n) (hpos k)) (hmul n k)
+  intro n
+  have h := superadditive_exact_of_small_increments (fun k => Real.log (a k))
+    (fun k => Real.log_nonneg (ha k)) hsuper htail n
+  change Real.log (a n) = 0 at h
+  have h' := congrArg Real.exp h
+  rwa [Real.exp_log (hpos n), Real.exp_zero] at h'
+
+theorem endpoint_rational_certificate :
+    (5 : ℚ)^2 * (16/15) > 7 ∧
+    (28 : ℚ)^2 * (7/15) < (96/5)^2 ∧
+    (31/10 + 96/5 : ℚ)^2 < 512 := by norm_num
+
+/-- Integer Levi-Civita coordinates. -/
+def eps (a b c : ℕ) : ℤ :=
+  if a = b ∨ a = c ∨ b = c then 0
+  else if (a < b ∧ b < c) ∨ (b < c ∧ c < a) ∨ (c < a ∧ a < b) then 1 else -1
+
+def sumN (n : ℕ) (f : ℕ → ℤ) : ℤ :=
+  (List.range n).foldl (fun s i => s + f i) 0
+
+set_option maxRecDepth 4096
+set_option maxHeartbeats 0
+
+theorem wedge_contraction (a b c d : Fin 3) :
+    sumN 3 (fun k => eps a.val b.val k * eps c.val d.val k) =
+      (if a = c ∧ b = d then 1 else 0) -
+      (if a = d ∧ b = c then 1 else 0) := by
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> decide
+
+theorem wedge_norm :
+    sumN 3 (fun a => sumN 3 (fun b => sumN 3 (fun c => eps a b c ^ 2))) = 6 := by
+  decide
+
+/-- Gram weights of the rational Hermitian basis in verify.py. -/
+def g (i : ℕ) : ℤ := if i = 7 then 6 else 2
+
+/-- Real and imaginary parts of the eight Hermitian basis matrices. -/
+def br : ℕ → ℕ → ℕ → ℤ
+  | 0, 0, 1 | 0, 1, 0 | 2, 0, 2 | 2, 2, 0 | 4, 1, 2 | 4, 2, 1 => 1
+  | 6, 0, 0 | 7, 0, 0 | 7, 1, 1 => 1
+  | 6, 1, 1 => -1
+  | 7, 2, 2 => -2
+  | _, _, _ => 0
+
+def bi : ℕ → ℕ → ℕ → ℤ
+  | 1, 0, 1 | 3, 0, 2 | 5, 1, 2 => 1
+  | 1, 1, 0 | 3, 2, 0 | 5, 2, 1 => -1
+  | _, _, _ => 0
+
+/-- Coefficients of -i[B_k,B_b] in that basis. -/
+def adj : ℕ → ℕ → ℕ → ℤ
+  | 0, 1, 6 => 2
+  | 0, 2, 5 => 1
+  | 0, 3, 4 => (-1)
+  | 0, 4, 3 => 1
+  | 0, 5, 2 => (-1)
+  | 0, 6, 1 => (-2)
+  | 1, 0, 6 => (-2)
+  | 1, 2, 4 => 1
+  | 1, 3, 5 => 1
+  | 1, 4, 2 => (-1)
+  | 1, 5, 3 => (-1)
+  | 1, 6, 0 => 2
+  | 2, 0, 5 => (-1)
+  | 2, 1, 4 => (-1)
+  | 2, 3, 6 => 1
+  | 2, 3, 7 => 3
+  | 2, 4, 1 => 1
+  | 2, 5, 0 => 1
+  | 2, 6, 3 => (-1)
+  | 2, 7, 3 => (-1)
+  | 3, 0, 4 => 1
+  | 3, 1, 5 => (-1)
+  | 3, 2, 6 => (-1)
+  | 3, 2, 7 => (-3)
+  | 3, 4, 0 => (-1)
+  | 3, 5, 1 => 1
+  | 3, 6, 2 => 1
+  | 3, 7, 2 => 1
+  | 4, 0, 3 => (-1)
+  | 4, 1, 2 => 1
+  | 4, 2, 1 => (-1)
+  | 4, 3, 0 => 1
+  | 4, 5, 6 => (-1)
+  | 4, 5, 7 => 3
+  | 4, 6, 5 => 1
+  | 4, 7, 5 => (-1)
+  | 5, 0, 2 => 1
+  | 5, 1, 3 => 1
+  | 5, 2, 0 => (-1)
+  | 5, 3, 1 => (-1)
+  | 5, 4, 6 => 1
+  | 5, 4, 7 => (-3)
+  | 5, 6, 4 => (-1)
+  | 5, 7, 4 => 1
+  | 6, 0, 1 => 2
+  | 6, 1, 0 => (-2)
+  | 6, 2, 3 => 1
+  | 6, 3, 2 => (-1)
+  | 6, 4, 5 => (-1)
+  | 6, 5, 4 => 1
+  | 7, 2, 3 => 3
+  | 7, 3, 2 => (-3)
+  | 7, 4, 5 => 3
+  | 7, 5, 4 => (-3)
+  | _, _, _ => 0
+
+def commRe (k b i j : ℕ) : ℤ :=
+  sumN 3 (fun l => br k i l * bi b l j + bi k i l * br b l j -
+    br b i l * bi k l j - bi b i l * br k l j)
+
+def commIm (k b i j : ℕ) : ℤ :=
+  sumN 3 (fun l => -(br k i l * br b l j - bi k i l * bi b l j -
+    br b i l * br k l j + bi b i l * bi k l j))
+
+theorem commutator_coordinates (k b : Fin 8) :
+    ∀ i j : Fin 3,
+      commRe k.val b.val i.val j.val =
+        sumN 8 (fun a => adj k.val a b.val * br a i.val j.val) ∧
+      commIm k.val b.val i.val j.val =
+        sumN 8 (fun a => adj k.val a b.val * bi a i.val j.val) := by
+  fin_cases k <;> fin_cases b <;> decide
+
+theorem basis_gram (a b : Fin 8) :
+    sumN 3 (fun i => sumN 3 (fun j =>
+      br a.val i j * br b.val j i - bi a.val i j * bi b.val j i)) =
+      (if a = b then g a.val else 0) := by
+  fin_cases a <;> fin_cases b <;> decide
+
+/-- Twice the single-adjoint Casimir sum (the eighth weight is 6). -/
+def single (a b : ℕ) : ℤ :=
+  sumN 7 (fun k => sumN 8 (fun l => adj k a l * adj k l b)) +
+  sumN 8 (fun l => adj 7 a l * (adj 7 l b / 3))
+
+theorem single_casimir (a b : Fin 8) :
+    single a.val b.val = (if a = b then -12 else 0) := by
+  fin_cases a <;> fin_cases b <;> decide
+
+def symPair : ℕ → ℕ × ℕ
+  | 0 => (0, 0)
+  | 1 => (1, 1)
+  | 2 => (2, 2)
+  | 3 => (3, 3)
+  | 4 => (4, 4)
+  | 5 => (5, 5)
+  | 6 => (6, 6)
+  | 7 => (7, 7)
+  | 8 => (0, 1)
+  | 9 => (0, 2)
+  | 10 => (0, 3)
+  | 11 => (0, 4)
+  | 12 => (0, 5)
+  | 13 => (0, 6)
+  | 14 => (0, 7)
+  | 15 => (1, 2)
+  | 16 => (1, 3)
+  | 17 => (1, 4)
+  | 18 => (1, 5)
+  | 19 => (1, 6)
+  | 20 => (1, 7)
+  | 21 => (2, 3)
+  | 22 => (2, 4)
+  | 23 => (2, 5)
+  | 24 => (2, 6)
+  | 25 => (2, 7)
+  | 26 => (3, 4)
+  | 27 => (3, 5)
+  | 28 => (3, 6)
+  | 29 => (3, 7)
+  | 30 => (4, 5)
+  | 31 => (4, 6)
+  | 32 => (4, 7)
+  | 33 => (5, 6)
+  | 34 => (5, 7)
+  | 35 => (6, 7)
+  | _ => (0, 0)
+
+def k8Entry (a b c d : ℕ) : ℤ :=
+  sumN 7 (fun k => adj k a c * adj k b d) +
+  adj 7 a c * (adj 7 b d / 3)
+
+def symK8 (i j : ℕ) : ℤ :=
+  let (a,b) := symPair i
+  let (c,d) := symPair j
+  k8Entry a b c d + if c = d then 0 else k8Entry a b d c
+
+/-- Sparse integer matrix 8K on the symmetric square. -/
+def K8 : ℕ → ℕ → ℤ
+  | 0, 1 => 4
+  | 0, 2 => 1
+  | 0, 3 => 1
+  | 0, 4 => 1
+  | 0, 5 => 1
+  | 0, 6 => 4
+  | 1, 0 => 4
+  | 1, 2 => 1
+  | 1, 3 => 1
+  | 1, 4 => 1
+  | 1, 5 => 1
+  | 1, 6 => 4
+  | 2, 0 => 1
+  | 2, 1 => 1
+  | 2, 3 => 4
+  | 2, 4 => 1
+  | 2, 5 => 1
+  | 2, 6 => 1
+  | 2, 7 => 9
+  | 2, 35 => 6
+  | 3, 0 => 1
+  | 3, 1 => 1
+  | 3, 2 => 4
+  | 3, 4 => 1
+  | 3, 5 => 1
+  | 3, 6 => 1
+  | 3, 7 => 9
+  | 3, 35 => 6
+  | 4, 0 => 1
+  | 4, 1 => 1
+  | 4, 2 => 1
+  | 4, 3 => 1
+  | 4, 5 => 4
+  | 4, 6 => 1
+  | 4, 7 => 9
+  | 4, 35 => (-6)
+  | 5, 0 => 1
+  | 5, 1 => 1
+  | 5, 2 => 1
+  | 5, 3 => 1
+  | 5, 4 => 4
+  | 5, 6 => 1
+  | 5, 7 => 9
+  | 5, 35 => (-6)
+  | 6, 0 => 4
+  | 6, 1 => 4
+  | 6, 2 => 1
+  | 6, 3 => 1
+  | 6, 4 => 1
+  | 6, 5 => 1
+  | 7, 2 => 1
+  | 7, 3 => 1
+  | 7, 4 => 1
+  | 7, 5 => 1
+  | 8, 8 => (-4)
+  | 9, 9 => (-1)
+  | 9, 16 => 3
+  | 9, 31 => (-3)
+  | 9, 32 => (-3)
+  | 10, 10 => (-1)
+  | 10, 15 => (-3)
+  | 10, 33 => (-3)
+  | 10, 34 => (-3)
+  | 11, 11 => (-1)
+  | 11, 18 => (-3)
+  | 11, 24 => 3
+  | 11, 25 => (-3)
+  | 12, 12 => (-1)
+  | 12, 17 => 3
+  | 12, 28 => 3
+  | 12, 29 => (-3)
+  | 13, 13 => (-4)
+  | 14, 22 => 2
+  | 14, 27 => 2
+  | 15, 10 => (-3)
+  | 15, 15 => (-1)
+  | 15, 33 => 3
+  | 15, 34 => 3
+  | 16, 9 => 3
+  | 16, 16 => (-1)
+  | 16, 31 => (-3)
+  | 16, 32 => (-3)
+  | 17, 12 => 3
+  | 17, 17 => (-1)
+  | 17, 28 => 3
+  | 17, 29 => (-3)
+  | 18, 11 => (-3)
+  | 18, 18 => (-1)
+  | 18, 24 => (-3)
+  | 18, 25 => 3
+  | 19, 19 => (-4)
+  | 20, 23 => (-2)
+  | 20, 26 => 2
+  | 21, 21 => (-4)
+  | 22, 14 => 6
+  | 22, 22 => (-1)
+  | 22, 27 => 3
+  | 23, 20 => (-6)
+  | 23, 23 => (-1)
+  | 23, 26 => (-3)
+  | 24, 11 => 3
+  | 24, 18 => (-3)
+  | 24, 24 => (-1)
+  | 24, 25 => (-3)
+  | 25, 11 => (-1)
+  | 25, 18 => 1
+  | 25, 24 => (-1)
+  | 25, 25 => (-3)
+  | 26, 20 => 6
+  | 26, 23 => (-3)
+  | 26, 26 => (-1)
+  | 27, 14 => 6
+  | 27, 22 => 3
+  | 27, 27 => (-1)
+  | 28, 12 => 3
+  | 28, 17 => 3
+  | 28, 28 => (-1)
+  | 28, 29 => (-3)
+  | 29, 12 => (-1)
+  | 29, 17 => (-1)
+  | 29, 28 => (-1)
+  | 29, 29 => (-3)
+  | 30, 30 => (-4)
+  | 31, 9 => (-3)
+  | 31, 16 => (-3)
+  | 31, 31 => (-1)
+  | 31, 32 => 3
+  | 32, 9 => (-1)
+  | 32, 16 => (-1)
+  | 32, 31 => 1
+  | 32, 32 => (-3)
+  | 33, 10 => (-3)
+  | 33, 15 => 3
+  | 33, 33 => (-1)
+  | 33, 34 => 3
+  | 34, 10 => (-1)
+  | 34, 15 => 1
+  | 34, 33 => 1
+  | 34, 34 => (-3)
+  | 35, 2 => 1
+  | 35, 3 => 1
+  | 35, 4 => (-1)
+  | 35, 5 => (-1)
+  | _, _ => 0
+
+theorem symmetric_square_coordinates (i : Fin 36) :
+    ∀ j : Fin 36, K8 i.val j.val = symK8 i.val j.val := by
+  fin_cases i <;> decide
+
+def diag (i j : ℕ) : ℤ := if i = j then 1 else 0
+
+def gram36 (i : ℕ) : ℤ :=
+  let (a,b) := symPair i
+  g a * g b * (if a = b then 1 else 2)
+
+def proj96 (i j : ℕ) : ℤ :=
+  if i < 8 ∧ j < 8 then 12 * g j / g i else 0
+
+def omega6 (i : ℕ) : ℤ := if i < 8 then 6 / g i else 0
+
+theorem weighted_self_adjoint (i : Fin 36) :
+    ∀ j : Fin 36, gram36 i.val * K8 i.val j.val =
+      K8 j.val i.val * gram36 j.val := by
+  fin_cases i <;> decide
+
+theorem scalar_eigenvector (i : Fin 36) :
+    sumN 36 (fun j => K8 i.val j * omega6 j) = 12 * omega6 i.val := by
+  fin_cases i <;> decide
+
+/-- (8K-6I)(8K+4I)=96P: scaled polynomial spectral certificate. -/
+theorem casimir_polynomial (i : Fin 36) :
+    ∀ j : Fin 36,
+      sumN 36 (fun l => (K8 i.val l - 6 * diag i.val l) *
+        (K8 l j.val + 4 * diag l j.val)) = proj96 i.val j.val := by
+  fin_cases i <;> decide
+
+theorem casimir_trace : sumN 36 (fun i => K8 i i) = -48 := by decide
+
+end QutritWernerHolevo

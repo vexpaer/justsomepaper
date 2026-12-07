@@ -1,0 +1,52 @@
+name: Qutrit Werner-Holevo scoped Lean certificate
+on:
+  push:
+    branches: [main, qutrit-werner-holevo-lean]
+    paths:
+      - 'papers/qutrit-werner-holevo-all-tensor-powers/lean/**'
+      - '.github/workflows/qutrit-werner-holevo-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/qutrit-werner-holevo-all-tensor-powers/lean/**'
+      - '.github/workflows/qutrit-werner-holevo-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
+          build: 'true'
+          test: 'false'
+      - name: Kernel axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' *.lean; then exit 1; fi
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ['separable_gate','superadditive_exact_of_small_increments','multiplicative_exact_of_small_log_increments','endpoint_rational_certificate','wedge_contraction','wedge_norm','commutator_coordinates','basis_gram','single_casimir','symmetric_square_coordinates','weighted_self_adjoint','scalar_eigenvector','casimir_polynomial','casimir_trace']
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qutrit-werner-holevo-lean-axioms
+          path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-axioms.txt
+          if-no-files-found: warn

@@ -1,0 +1,15 @@
+import QutritCore
+#print axioms QutritWernerHolevo.separable_gate
+#print axioms QutritWernerHolevo.superadditive_exact_of_small_increments
+#print axioms QutritWernerHolevo.multiplicative_exact_of_small_log_increments
+#print axioms QutritWernerHolevo.endpoint_rational_certificate
+#print axioms QutritWernerHolevo.wedge_contraction
+#print axioms QutritWernerHolevo.wedge_norm
+#print axioms QutritWernerHolevo.commutator_coordinates
+#print axioms QutritWernerHolevo.basis_gram
+#print axioms QutritWernerHolevo.single_casimir
+#print axioms QutritWernerHolevo.symmetric_square_coordinates
+#print axioms QutritWernerHolevo.weighted_self_adjoint
+#print axioms QutritWernerHolevo.scalar_eigenvector
+#print axioms QutritWernerHolevo.casimir_polynomial
+#print axioms QutritWernerHolevo.casimir_trace

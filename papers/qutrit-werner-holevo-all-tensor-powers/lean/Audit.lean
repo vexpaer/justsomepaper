@@ -1,4 +1,4 @@
-import QutritCore
+import QutritInvariant
 #print axioms QutritWernerHolevo.separable_gate
 #print axioms QutritWernerHolevo.superadditive_exact_of_small_increments
 #print axioms QutritWernerHolevo.multiplicative_exact_of_small_log_increments

@@ -1,0 +1,11 @@
+import QutritInvariant
+#print axioms QutritWernerHolevo.sl_commutator_table
+#print axioms QutritWernerHolevo.sl_trace_table
+#print axioms QutritWernerHolevo.sl_cartan_table
+#print axioms QutritWernerHolevo.sl_trace_weight_support
+#print axioms QutritWernerHolevo.sl_cubic_invariant_classification
+#print axioms QutritWernerHolevo.sl_basis_reconstruct
+#print axioms QutritWernerHolevo.sl_basis_commutator
+#print axioms QutritWernerHolevo.sl_basis_trace
+#print axioms QutritWernerHolevo.sl_basis_cartan
+#print axioms QutritWernerHolevo.sl_matrix_invariant_basis

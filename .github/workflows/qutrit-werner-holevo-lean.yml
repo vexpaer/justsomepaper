@@ -26,18 +26,18 @@ jobs:
           lake-package-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
           build: 'true'
           test: 'false'
-      - name: Kernel axiom audit
+      - name: Core kernel axiom audit
         shell: bash
         run: |
           set -euo pipefail
           if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' *.lean; then exit 1; fi
-          lake env lean Audit.lean | tee lean-axioms.txt
+          lake env lean AuditCore.lean | tee lean-core-axioms.txt
           python3 - <<'PY'
           import re
           from pathlib import Path
-          s = Path('lean-axioms.txt').read_text()
+          s = Path('lean-core-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ['separable_gate','superadditive_exact_of_small_increments','multiplicative_exact_of_small_log_increments','endpoint_rational_certificate','wedge_contraction','wedge_norm','commutator_coordinates','basis_gram','single_casimir','symmetric_square_coordinates','weighted_self_adjoint','scalar_eigenvector','casimir_polynomial','casimir_trace','near_separable_gate','all_copy_from_parity_and_small_ratios','all_copy_from_near_separable_variance','centered_cubic_squared','centered_cubic_unit','centered_svd_delta_bound','channel_scalar_values','sumN_eq_sum_fin','gram36_positive','gram_square_certificate','gram_square_real','casimir_quadratic_bound','polarized_quartic_trace','df_pair_from_polarized','calibrated_gate_integral','extension_hierarchy_uniform','tensor_wedge_contraction','tensor_choi_kernel','tensorMap_gram','tensor_gram_expectation','wedge_isometry_coeff','tensor_isometry_coeff','tensorMap_adjoint_gram','vecSq_l2','vecSq_dot','vecSq_nonneg','vecSq_star','vecSq_unit_compact','vecSq_basis','linear_functional_max','gramValues_subset_determinant','determinant_le_gram','determinantValues_compact','gramValues_compact','gramValues_nonempty','determinant_gram_max_eq','sl_commutator_table','sl_trace_table','sl_cartan_table','sl_trace_weight_support','sl_cubic_invariant_classification','inner_ofLp_dot','sl_basis_reconstruct','sl_basis_commutator','sl_basis_trace','sl_basis_cartan','sl_matrix_invariant_basis']
+          names = ["separable_gate","superadditive_exact_of_small_increments","multiplicative_exact_of_small_log_increments","endpoint_rational_certificate","wedge_contraction","wedge_norm","commutator_coordinates","basis_gram","single_casimir","symmetric_square_coordinates","weighted_self_adjoint","scalar_eigenvector","casimir_polynomial","casimir_trace","near_separable_gate","all_copy_from_parity_and_small_ratios","all_copy_from_near_separable_variance","centered_cubic_squared","centered_cubic_unit","centered_svd_delta_bound","channel_scalar_values","sumN_eq_sum_fin","gram36_positive","gram_square_certificate","gram_square_real","casimir_quadratic_bound","polarized_quartic_trace","df_pair_from_polarized","calibrated_gate_integral","extension_hierarchy_uniform","tensor_wedge_contraction","tensor_choi_kernel","tensorMap_gram","tensor_gram_expectation","wedge_isometry_coeff","tensor_isometry_coeff","tensorMap_adjoint_gram","vecSq_l2","vecSq_dot","vecSq_nonneg","vecSq_star","vecSq_unit_compact","vecSq_basis","linear_functional_max","gramValues_subset_determinant","determinant_le_gram","determinantValues_compact","gramValues_compact","gramValues_nonempty","determinant_gram_max_eq","inner_ofLp_dot"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
@@ -47,6 +47,32 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qutrit-werner-holevo-lean-axioms
-          path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-axioms.txt
+          name: qutrit-werner-holevo-core-axioms
+          path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-core-axioms.txt
+          if-no-files-found: warn
+      - name: Build cubic invariant module
+        run: lake build QutritInvariant
+      - name: Invariant kernel axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' *.lean; then exit 1; fi
+          lake env lean AuditInvariant.lean | tee lean-invariant-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-invariant-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["sl_commutator_table","sl_trace_table","sl_cartan_table","sl_trace_weight_support","sl_cubic_invariant_classification","sl_basis_reconstruct","sl_basis_commutator","sl_basis_trace","sl_basis_cartan","sl_matrix_invariant_basis"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qutrit-werner-holevo-invariant-axioms
+          path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-invariant-axioms.txt
           if-no-files-found: warn

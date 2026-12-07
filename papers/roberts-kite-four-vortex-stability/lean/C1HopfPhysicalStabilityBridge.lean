@@ -3,11 +3,12 @@ import C1HopfAnalyticStandard
 import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Analysis.ODE.Gronwall
 
 namespace KiteDynamics
 
 open MvPolynomial Matrix Filter Asymptotics
-open scoped Topology
+open scoped Topology NNReal
 
 set_option maxHeartbeats 800000
 
@@ -803,5 +804,142 @@ theorem c1_weighted_multilinear_bound {k n : ℕ}
       mul_le_mul_of_nonneg_left ((c1WeightedDilation t⁻¹).le_opNorm _) (inv_nonneg.mpr ht.le)
     _ ≤ t⁻¹ * ((t^2)⁻¹ * (C*t^5)) := by gcongr
     _ = C*t^2 := by field_simp [ne_of_gt ht] <;> ring
+
+
+/-- The uniform weighted C¹ estimates hold for the actual analytic physical
+normal form at the C1 Hopf point, not just an arbitrary remainder. -/
+theorem c1_hopf_physical_normal_form_weighted_C1 :
+    ∃ k l : ℝ, k ∈ c1K ∧ l ∈ c1L ∧ hopfWindowL.contains l ∧ kiteCurve k l = 0 ∧
+      let s := c1ReducedTrace k l / 2
+      0 < s ∧
+      ∃ Θ : C1Phase → C1Phase, Θ 0 = 0 ∧ AnalyticAt ℝ Θ 0 ∧
+        fderiv ℝ Θ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+        (∀ᶠ z in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+          c1SectionTwoForm (kiteCirculation k l)
+            (fderiv ℝ Θ z u) (fderiv ℝ Θ z v) =
+          c1SectionTwoForm (kiteCirculation k l) u v) ∧
+        ∃ L : C1Phase ≃ₗ[ℝ] C1Phase,
+          (∀ u v : C1Phase, c1SectionTwoForm (kiteCirculation k l) (L u) (L v) =
+            u 0*v 2 + u 1*v 3 - u 2*v 0 - u 3*v 1) ∧
+          (∀ x : C1Phase, c1PhysicalMatrix k l *ᵥ L x =
+            L (c1HopfNormalizedMatrix (Real.sqrt s) *ᵥ x)) ∧
+          ∃ c a b d : ℝ, 0 < a ∧
+            let R : C1Phase → ℝ := fun z =>
+              c1SectionEnergy (kiteCirculation k l) k l (Θ (L z)) -
+                (c + c1HopfNormalQuadratic (Real.sqrt s) z +
+                  eval z (c1HopfStandardQuartic false a b d))
+            AnalyticAt ℝ R 0 ∧ C1ScalarOrder R 6 ∧
+              ∀ M : ℝ, 0 ≤ M →
+                ∃ C D δ : ℝ, 0 < C ∧ 0 < D ∧ 0 < δ ∧
+                  ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+                    ‖c1WeightedRemainderField R t y‖ ≤ C*t^2 ∧
+                    ‖fderiv ℝ (c1WeightedRemainderField R t) y‖ ≤ D*t^2 := by
+  obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
+    c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
+  let m := kiteCirculation k l
+  let s := c1ReducedTrace k l / 2
+  let R : C1Phase → ℝ := fun x =>
+    c1SectionEnergy m k l (Θ (L x)) -
+      (c + c1HopfNormalQuadratic (Real.sqrt s) x +
+        eval x (c1HopfStandardQuartic false a b d))
+  have hz : CollisionFree (kite k l) := kite_collisionFree ((c1_rotation_nonzero hk hl).1.ne')
+  have hLanalytic : AnalyticAt ℝ (fun x : C1Phase => L x) 0 :=
+    L.toLinearMap.toContinuousLinearMap.analyticAt 0
+  have hΘa' : AnalyticAt ℝ Θ (L 0) := by
+    simpa only [map_zero] using hΘa
+  have hΘL : AnalyticAt ℝ (fun x : C1Phase => Θ (L x)) 0 := hΘa'.comp hLanalytic
+  have hzero : (Θ ∘ L) 0 = 0 := by simp [hΘ0]
+  have hbase : AnalyticAt ℝ (c1SectionEnergy m k l) ((Θ ∘ L) 0) := by
+    rw [hzero]
+    exact c1_section_energy_analytic_at_kite hz
+  have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
+    hbase.comp hΘL
+  let ω := Real.sqrt s
+  let Q2 : C1Poly :=
+    C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
+      C ω * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      fun x => eval x Q2 := by
+    funext x
+    simp [Q2, c1HopfNormalQuadratic]
+    ring
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+    rw [hQ2eq]
+    exact c1_eval_analytic Q2 0
+  have hP : AnalyticAt ℝ
+      (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    c1_eval_analytic _ 0
+  have hN : AnalyticAt ℝ
+      (fun x => c + c1HopfNormalQuadratic ω x +
+        eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    (analyticAt_const.add hQ).add hP
+  have hR_eq : R =
+      (fun x => c1SectionEnergy m k l (Θ (L x))) -
+        (fun x => c + c1HopfNormalQuadratic (Real.sqrt s) x +
+          eval x (c1HopfStandardQuartic false a b d)) := by
+    funext x
+    rfl
+  have hRanalytic : AnalyticAt ℝ R 0 := by
+    rw [hR_eq]
+    simpa only [ω] using hE.sub hN
+  have hR : C1ScalarOrder R 6 := by
+    simpa [R,m,s,ω] using hrem
+  refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
+  exact ⟨hRanalytic,hR,fun M hM => c1_weighted_remainder_actual_C1_bounds hRanalytic hR hM⟩
+
+/-- A uniform perturbation bound gives a finite-time comparison of actual
+trajectories. The unperturbed field may be time dependent, so this can also
+be used in a frame that removes the fast rotation. Both trajectories are
+required to remain in the bounded comparison region. -/
+theorem c1_weighted_remainder_flow_comparison {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ →
+      ∀ (T : ℝ) (K : ℝ≥0) (V : ℝ → C1Phase → C1Phase)
+        (f g : ℝ → C1Phase),
+        (∀ u ∈ Set.Ico 0 T, LipschitzOnWith K (V u) {y | ‖y‖ ≤ M}) →
+        (∀ u ∈ Set.Icc 0 T, ‖f u‖ ≤ M ∧ ‖g u‖ ≤ M) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt f
+          (V u (f u) + c1WeightedRemainderField R t (f u)) u) →
+        (∀ u ∈ Set.Icc 0 T, HasDerivAt g (V u (g u)) u) →
+        f 0 = g 0 →
+        ∀ u ∈ Set.Icc 0 T,
+          dist (f u) (g u) ≤ gronwallBound 0 K (C*t^2) u := by
+  obtain ⟨C,D,δ,hC,hD,hδ,hbd⟩ := c1_weighted_remainder_actual_C1_bounds hA hR hM
+  refine ⟨C,δ,hC,hδ,?_⟩
+  intro t ht htδ T K V f g hLip hstay hf hg h0 u hu
+  have hcomp := dist_le_of_approx_trajectories_ODE_of_mem
+    (v := V) (s := fun _ => {y : C1Phase | ‖y‖ ≤ M})
+    (K := K) (f := f) (g := g)
+    (f' := fun u => V u (f u) + c1WeightedRemainderField R t (f u))
+    (g' := fun u => V u (g u))
+    (a := 0) (b := T) (δ := 0) (εf := C*t^2) (εg := 0)
+    hLip
+    (fun u hu => (hf u hu).continuousAt.continuousWithinAt)
+    (fun u hu => (hf u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt)
+    (by
+      intro u hu
+      rw [dist_eq_norm]
+      simpa using (hbd t ht htδ (f u) (hstay u ⟨hu.1,hu.2.le⟩).1).1)
+    (fun u hu => (hstay u ⟨hu.1,hu.2.le⟩).1)
+    (fun u hu => (hg u hu).continuousAt.continuousWithinAt)
+    (fun u hu => (hg u ⟨hu.1,hu.2.le⟩).hasDerivWithinAt)
+    (by simp)
+    (fun u hu => (hstay u ⟨hu.1,hu.2.le⟩).2)
+    (by simp [h0]) u hu
+  simpa only [add_zero, sub_zero] using hcomp
+
+/-- At a fixed comparison time and fixed Lipschitz constant the Grönwall
+error is exactly quadratic in the small scaling parameter. -/
+theorem c1_weighted_gronwall_factor (K C T t : ℝ) :
+    gronwallBound 0 K (C*t^2) T =
+      (if K = 0 then T else (Real.exp (K*T)-1)/K) * C*t^2 := by
+  by_cases hk : K = 0
+  · rw [hk, gronwallBound_K0]
+    simp
+    ring
+  · rw [gronwallBound_of_K_ne_0 hk, if_neg hk]
+    ring
 
 end KiteDynamics

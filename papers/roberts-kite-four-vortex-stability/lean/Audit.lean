@@ -629,3 +629,7 @@ import C1Global
 #print axioms KiteDynamics.c1_analytic_remainder_higher_derivative_order
 #print axioms KiteDynamics.c1_analytic_remainder_top_derivative_order
 #print axioms KiteDynamics.c1_weighted_multilinear_bound
+
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_weighted_C1
+#print axioms KiteDynamics.c1_weighted_remainder_flow_comparison
+#print axioms KiteDynamics.c1_weighted_gronwall_factor

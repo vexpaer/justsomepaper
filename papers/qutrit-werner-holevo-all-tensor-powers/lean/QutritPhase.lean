@@ -40,6 +40,7 @@ theorem twistRowCubic_phase (U : U3) (a b c : Fin 3) :
     rw [Matrix.det_mul,rowPhase_det]
   rw [hd,rowPhase_mul_entry,rowPhase_mul_entry,rowPhase_mul_entry]
   simp only [rowPhase,if_pos rfl,star_mul,Complex.star_def,Complex.conj_I]
+  simp only [ite_true]
   ring_nf
   rw [show Complex.I^4=1 by calc
     Complex.I^4=(Complex.I^2)^2 := by ring
@@ -75,7 +76,7 @@ theorem twistRowCubic_quadratic_integral (a b c i j p q : Fin 3) :
   let r : ℂ := -star (rowPhase i)*rowPhase j
   have hr : r≠1 := by
     fin_cases i <;> fin_cases j <;>
-      norm_num [r,rowPhase,Complex.star_def,Complex.I_mul_I,Complex.I_ne_one]
+      norm_num [r,rowPhase,Complex.star_def,Complex.I_mul_I,Complex.ext_iff]
   apply u3_phase_integral_zero _ rowPhaseUnit r hr
   intro U
   simp only [twistRowCubic_phase,rowPhase_mul_entry,star_mul]
@@ -92,22 +93,23 @@ theorem twistRowCubic_quadratic_sum_integral (a b c : Fin 3)
   have hcont (r s : Fin 3 × Fin 3) : Continuous (fun U : U3 =>
       H r s*(twistRowCubic U a b c*star ((U:U3Matrix) r.1 r.2)*(U:U3Matrix) s.1 s.2)) := by
     have hU : Continuous (fun U : U3 => (U:U3Matrix)) := continuous_subtype_val
-    have he (i j : Fin 3) : Continuous (fun U : U3 => (U:U3Matrix) i j) := by fun_prop
+    have he (i j : Fin 3) : Continuous (fun U : U3 => (U:U3Matrix) i j) :=
+      (continuous_apply j).comp ((continuous_apply i).comp hU)
     have hd : Continuous (fun U : U3 => Matrix.det (U:U3Matrix)) := by fun_prop
     unfold twistRowCubic
-    fun_prop
+    exact continuous_const.mul ((((hd.star.mul (he 0 a)).mul (he 0 b)).mul (he 0 c)).mul (he r.1 r.2).star |>.mul (he s.1 s.2))
   have hint (r s : Fin 3 × Fin 3) : Integrable (fun U : U3 =>
       H r s*(twistRowCubic U a b c*star ((U:U3Matrix) r.1 r.2)*(U:U3Matrix) s.1 s.2)) u3Haar :=
     (hcont r s).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · apply Finset.sum_eq_zero
     intro r _
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_eq_zero
       intro s _
       rw [integral_const_mul,twistRowCubic_quadratic_integral,mul_zero]
     · exact fun s _ => hint r s
   · intro r _
-    exact integrable_finset_sum _ (fun s _ => hint r s)
+    exact integrable_finsetSum _ (fun s _ => hint r s)
 
 end QutritWernerHolevo

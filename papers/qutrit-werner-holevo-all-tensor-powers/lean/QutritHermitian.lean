@@ -40,14 +40,9 @@ theorem hermBasis_reconstruct (A : H3) (hA : Matrix.trace A=0) :
     simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,Matrix.trace,Matrix.diag,
       Matrix.mul_apply,Fin.sum_univ_succ,Fin.sum_univ_zero,hermBasis,br,bi,g,h22] <;>
     norm_num <;> try rw [h22]
-  all_goals first
-    | ring
-    | linear_combination ((A 0 1-A 1 0)/2)*Complex.I_mul_I
-    | linear_combination ((A 1 0-A 0 1)/2)*Complex.I_mul_I
-    | linear_combination ((A 0 2-A 2 0)/2)*Complex.I_mul_I
-    | linear_combination ((A 2 0-A 0 2)/2)*Complex.I_mul_I
-    | linear_combination ((A 1 2-A 2 1)/2)*Complex.I_mul_I
-    | linear_combination ((A 2 1-A 1 2)/2)*Complex.I_mul_I
+  all_goals ring_nf
+  all_goals rw [Complex.I_sq] <;> ring
+
 
 /-- Trace of the product of two Hermitian matrices is real. -/
 theorem herm_trace_real (A B : H3) (hA : Aᴴ=A) (hB : Bᴴ=B) :

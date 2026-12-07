@@ -5,7 +5,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.InnerProductSpace.Positive
 
-open scoped BigOperators Matrix Matrix.Norms.L2Operator InnerProductSpace
+open scoped BigOperators Matrix Matrix.Norms.L2Operator InnerProductSpace ComplexOrder
 namespace QutritWernerHolevo
 set_option maxRecDepth 4096
 set_option maxHeartbeats 0
@@ -36,7 +36,6 @@ theorem whChannel_pure_hermitian (n : ℕ) (x : QWord n → ℂ) :
   unfold whChannel
   rw [Matrix.conjTranspose_smul,whPure_hermitian,whPure_normalization_real]
   congr 1
-  simp
 
 theorem whChannel_pure_psd (n : ℕ) (x : QWord n → ℂ) :
     (whChannel n (pureInput x)).PosSemidef := by
@@ -105,7 +104,7 @@ theorem whPure_opNorm_bound (n : ℕ) (x : QWord n → ℂ) (hx : vecSq x=1) :
     change (T.toLinearMap).IsSymmetric
     rw [Matrix.coe_toEuclideanCLM_eq_toEuclideanLin]
     exact Matrix.isSymmetric_toEuclideanLin_iff.mpr hHerm
-  have hmax : 0≤whRayleighMax n := by rw [whRayleighMax_eq]; positivity
+  have hmax : 0≤whRayleighMax n := by rw [whRayleighMax_eq]; exact div_nonneg (tSq_nonneg n) (by positivity)
   have hbound : ∀ y : QWord n → ℂ, quadRe M y≤whRayleighMax n*vecSq y := by
     apply quad_bound_from_unit
     intro y hy
@@ -119,8 +118,8 @@ theorem whPure_opNorm_bound (n : ℕ) (x : QWord n → ℂ) (hx : vecSq x=1) :
   have hden : vecSq v=‖y‖^2 := vecSq_l2 v
   have he : T.reApplyInnerSelf y=quadRe M v := by
     unfold ContinuousLinearMap.reApplyInnerSelf quadRe
-    rw [← inner_ofLp_dot y (T y),← inner_conj_symm]
-    simp
+    rw [← Complex.conj_re (inner ℂ (T y) y),inner_conj_symm,inner_ofLp_dot]
+    rfl
   change |T.reApplyInnerSelf y / ‖y‖^2|≤whRayleighMax n
   rw [he,← hden]
   have hnon : 0≤quadRe M v := whOutputExpectation_nonneg n x v
@@ -133,7 +132,10 @@ theorem whPure_opNorm_bound_homogeneous (n : ℕ) (x : QWord n → ℂ) :
     ‖whChannel n (pureInput x)‖≤whRayleighMax n*vecSq x := by
   by_cases h : vecSq x=0
   · rw [h,(vecSq_zero_iff x).mp h]
-    simp [whChannel,whUnnormalized,pureInput]
+    have hz : whUnnormalized n (pureInput (0 : QWord n → ℂ))=0 := by
+      ext a b
+      simp [whUnnormalized,pureInput]
+    simp [whChannel,hz]
   · have hp := lt_of_le_of_ne (vecSq_nonneg x) (Ne.symm h)
     let r := (Real.sqrt (vecSq x))⁻¹
     have hr : r^2*vecSq x=1 := by
@@ -183,8 +185,8 @@ theorem whOperator_greatest (n : ℕ) :
   have hY : ‖Y‖=1 := norm_toLp_unit n y hy
   have hq : T.reApplyInnerSelf Y=whOutputExpectation n x y := by
     unfold ContinuousLinearMap.reApplyInnerSelf whOutputExpectation
-    rw [← inner_ofLp_dot Y (T Y),← inner_conj_symm]
-    simp [T,Y,M]
+    rw [← Complex.conj_re (inner ℂ (T Y) Y),inner_conj_symm,inner_ofLp_dot]
+    rfl
   have hlo : whRayleighMax n≤‖M‖ := by
     rw [whRayleighMax_eq,he,← hq]
     have h := T.rayleighQuotient_le_norm Y
@@ -194,7 +196,7 @@ theorem whOperator_greatest (n : ℕ) :
   have hup := whPure_opNorm_bound n x hx
   constructor
   · refine ⟨pureInput x,?_,?_,le_antisymm hlo hup⟩
-    · exact Matrix.posSemidef_vecMulVec_self x
+    · exact Matrix.posSemidef_vecMulVec_self_star x
     · rw [pureInput_trace,hx]
       norm_num
   · rintro r ⟨ρ,hρ,ht,rfl⟩

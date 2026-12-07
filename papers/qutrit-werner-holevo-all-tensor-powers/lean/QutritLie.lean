@@ -58,6 +58,8 @@ theorem cayley_numerator_product (X : LieMatrix) (hX : X*X*X=-X) (t : ℂ) :
   simp only [← Matrix.mul_assoc,hX,h4]
   ext i j
   simp only [Matrix.add_apply,Matrix.smul_apply,Matrix.neg_apply,Pi.neg_apply,smul_eq_mul]
+  have hh : (-(X*X)) i j= -((X*X) i j) := rfl
+  rw [hh]
   ring
 
 noncomputable def cayleyUnit (X : LieMatrix) (hX : Xᴴ=-X)
@@ -130,13 +132,16 @@ theorem cayleyCubicPoly_eval (T : LieCubic) (X A B C : LieMatrix) (t : ℂ) :
     _ = ∑ k : Fin 5, ∑ j : Fin 5, ∑ i : Fin 5,
       t^i.val*(t^j.val*(t^k.val*T (cayleyCoeff X A i)
         (cayleyCoeff X B j) (cayleyCoeff X C k))) := by
+      let F := fun i j k : Fin 5 => t^i.val*(t^j.val*(t^k.val*T
+        (cayleyCoeff X A i) (cayleyCoeff X B j) (cayleyCoeff X C k)))
+      change (∑ i,∑ j,∑ k,F i j k) = ∑ k,∑ j,∑ i,F i j k
       calc
-        _ = ∑ j : Fin 5, ∑ i : Fin 5, ∑ k : Fin 5, _ := by rw [Finset.sum_comm]
-        _ = ∑ j : Fin 5, ∑ k : Fin 5, ∑ i : Fin 5, _ := by
+        _ = ∑ j : Fin 5,∑ i : Fin 5,∑ k : Fin 5,F i j k := Finset.sum_comm
+        _ = ∑ j : Fin 5,∑ k : Fin 5,∑ i : Fin 5,F i j k := by
           apply Finset.sum_congr rfl
           intro j _
-          rw [Finset.sum_comm]
-        _ = _ := by rw [Finset.sum_comm]
+          exact Finset.sum_comm
+        _ = _ := Finset.sum_comm
     _ = _ := by
       simp only [Finset.mul_sum]
       apply Finset.sum_congr rfl
@@ -156,9 +161,8 @@ theorem cayleyCubicPoly_coeff_one (T : LieCubic) (X A B C : LieMatrix) :
     Polynomial.C (T (cayleyCoeff X A i) (cayleyCoeff X B j) (cayleyCoeff X C k)) *
       Polynomial.X^(i.val+j.val+k.val))=_
   simp only [map_sum,Polynomial.lcoeff_apply,Polynomial.coeff_C_mul_X_pow,
-    Fin.sum_univ_succ,Fin.sum_univ_zero,cayleyCoeff,Matrix.cons_val_zero,
-    Matrix.cons_val_succ]
-  norm_num [map_smul,LinearMap.smul_apply,smul_eq_mul]
+    Fin.sum_univ_succ,Fin.sum_univ_zero]
+  norm_num [cayleyCoeff,Matrix.cons_val_zero,Matrix.cons_val_succ,map_smul,LinearMap.smul_apply,smul_eq_mul]
   ring
 
 /-- Actual unitary invariance implies the infinitesimal equation on
@@ -204,7 +208,7 @@ theorem unitConj_skew_cayley (T : LieCubic) (hT : UnitConjInvariant T)
         Polynomial.derivative ((1+Polynomial.X^2)^6 : ℂ[X]) =
         6*(1+Polynomial.X^2)^5*(2*Polynomial.X) by
           simp only [Polynomial.derivative_pow,Polynomial.derivative_add,
-            Polynomial.derivative_one,Polynomial.derivative_X_pow,zero_add]
+            Polynomial.derivative_one,Polynomial.derivative_X_pow,Polynomial.derivative_X,zero_add,mul_one]
           ring)
       simpa [Polynomial.coeff_derivative,Polynomial.coeff_mul] using h
     rw [hh,mul_zero]

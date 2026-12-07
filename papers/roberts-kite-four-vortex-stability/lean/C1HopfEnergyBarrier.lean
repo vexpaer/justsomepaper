@@ -295,5 +295,106 @@ theorem c1_square_section_stable :
     (kite_collisionFree (by norm_num)) hrot (by norm_num) c1_square_hessian_positive
 
 
+
+/-- Every actual collision-free solution on the reference impulse
+level belongs to the admissible section, with an exact reconstruction
+of the translation/rotation quotient. -/
+theorem c1_section_admissible_of_physical {m k l t : ℝ}
+    (hm : m+3 ≠ 0) {z : ℝ → Configuration 4}
+    (hsol : SolvesAt (fourCirculations m) z t)
+    (hI : centeredAngularImpulse (fourCirculations m) (z t) =
+      centeredAngularImpulse (fourCirculations m) (kite k l)) :
+    let p := c1ShapeDisplacement k l (z t)
+    0 < c1SectionRadicand m k l p ∧
+      c1SectionLift m k l p = baseFrame (z t) ∧
+      CollisionFree (c1SectionLift m k l p) := by
+  let p := c1ShapeDisplacement k l (z t)
+  let q := halfBaseNorm (halfBaseX (z t)) (halfBaseY (z t))
+  obtain ⟨hq,hchart⟩ := baseFrame_chart (z t) hsol.1
+  have hw := c1_width_on_actual_impulse hm hsol.1 hI
+  change q = c1FixedWidth m k l (baseFrame (z t) 2).1
+    (baseFrame (z t) 3).1 (baseFrame (z t) 2).2 (baseFrame (z t) 3).2 at hw
+  have hcoords : p 0 = (baseFrame (z t) 2).1 ∧
+      p 1 = (baseFrame (z t) 3).1 ∧
+      -k+p 2 = (baseFrame (z t) 2).2 ∧
+      l+p 3 = (baseFrame (z t) 3).2 := by
+    simp [p,c1ShapeDisplacement] <;> ring
+  obtain ⟨hx,hX,hy,hY⟩ := hcoords
+  rw [←hx,←hX,←hy,←hY] at hw
+  change q = Real.sqrt (c1SectionRadicand m k l p) at hw
+  have hp : 0 < c1SectionRadicand m k l p := Real.sqrt_pos.mp (by rw [←hw]; exact hq)
+  have he : c1SectionLift m k l p = baseFrame (z t) := by
+    unfold c1SectionLift
+    dsimp only
+    change gaugeChart (Real.sqrt (c1SectionRadicand m k l p))
+      (p 0) (p 1) (-k+p 2) (l+p 3) = _
+    rw [←hw,hx,hX,hy,hY]
+    exact hchart.symm
+  obtain ⟨d,θ,hd⟩ := baseFrame_eq_fixed_rigid (z t) hsol.1
+  have hf := (solvesAt_rotate (solvesAt_shift hsol d) (0,0) θ).1
+  change CollisionFree (fun j => rotateAbout (0,0) θ
+    (shiftConfiguration d (z t) j)) at hf
+  exact ⟨hp,he,by rw [he,hd]; exact hf⟩
+
+/-- Fixed-reference-impulse stability of the physical quotient follows
+from stability of the exact section. Unlike a model-only conclusion,
+the quantified trajectories here solve the original point-vortex ODE. -/
+theorem c1_physical_quotient_stable_of_section {m k l : ℝ}
+    (hm : m+3 ≠ 0)
+    (hstable : ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ (γ : ℝ → C1Phase) (T : ℝ),
+      0 ≤ T → ‖γ 0‖ < δ →
+      (∀ t ∈ Icc 0 T, 0 < c1SectionRadicand m k l (γ t) ∧
+        CollisionFree (c1SectionLift m k l (γ t)) ∧
+        HasDerivAt γ (c1SectionField m k l (γ t)) t) →
+      ‖γ T‖ < ε) :
+    ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ (z : ℝ → Configuration 4) (T : ℝ),
+      0 ≤ T → ‖c1ShapeDisplacement k l (z 0)‖ < δ →
+      centeredAngularImpulse (fourCirculations m) (z 0) =
+        centeredAngularImpulse (fourCirculations m) (kite k l) →
+      (∀ t ∈ Icc 0 T, SolvesAt (fourCirculations m) z t) →
+      ‖baseFrame (z T)-kite k l‖ < ε := by
+  intro ε hε
+  have hc : ContinuousAt (c1SectionLift m k l) (0:C1Phase) :=
+    (c1_section_lift_smooth 1 (by simp)).continuousAt
+  have hnear : ∀ᶠ p in 𝓝 (0:C1Phase), ‖c1SectionLift m k l p-kite k l‖ < ε := by
+    have he : ContinuousAt (fun p : C1Phase => ‖c1SectionLift m k l p-kite k l‖) 0 :=
+      (hc.sub continuousAt_const).norm
+    exact he.eventually (gt_mem_nhds (by simpa using hε))
+  obtain ⟨η,hη,hlift⟩ := Metric.eventually_nhds_iff_ball.mp hnear
+  obtain ⟨δ,hδ,hbound⟩ := hstable η hη
+  refine ⟨δ,hδ,?_⟩
+  intro z T hT hinit hI hsol
+  let γ : ℝ → C1Phase := fun t => c1ShapeDisplacement k l (z t)
+  have hadm (t : ℝ) (ht : t ∈ Icc 0 T) :
+      0 < c1SectionRadicand m k l (γ t) ∧
+      c1SectionLift m k l (γ t) = baseFrame (z t) ∧
+      CollisionFree (c1SectionLift m k l (γ t)) :=
+    c1_section_admissible_of_physical hm (hsol t ht)
+      ((centeredAngularImpulse_constantOn hsol ht ⟨le_rfl,hT⟩).trans hI)
+  have hγ (t : ℝ) (ht : t ∈ Icc 0 T) :
+      0 < c1SectionRadicand m k l (γ t) ∧
+      CollisionFree (c1SectionLift m k l (γ t)) ∧
+      HasDerivAt γ (c1SectionField m k l (γ t)) t := by
+    refine ⟨(hadm t ht).1,(hadm t ht).2.2,?_⟩
+    apply hasDerivAt_pi.mpr
+    intro i
+    exact c1_solution_satisfies_section_on hm hsol hT hI ht i
+  have hfinal : ‖γ T‖ < η := hbound γ T hT hinit hγ
+  have h := hlift (γ T) (by simpa [Metric.mem_ball,dist_zero_right] using hfinal)
+  rw [(hadm T ⟨hT,le_rfl⟩).2.1] at h
+  exact h
+
+/-- Actual physical square trajectories on the reference impulse level
+are stable modulo base-frame rigid motions. -/
+theorem c1_square_physical_quotient_stable :
+    ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ (z : ℝ → Configuration 4) (T : ℝ),
+      0 ≤ T → ‖c1ShapeDisplacement 1 1 (z 0)‖ < δ →
+      centeredAngularImpulse (fourCirculations 1) (z 0) =
+        centeredAngularImpulse (fourCirculations 1) (kite 1 1) →
+      (∀ t ∈ Icc 0 T, SolvesAt (fourCirculations 1) z t) →
+      ‖baseFrame (z T)-kite 1 1‖ < ε :=
+  c1_physical_quotient_stable_of_section (by norm_num) c1_square_section_stable
+
+
 end
 end KiteDynamics

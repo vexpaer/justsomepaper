@@ -713,3 +713,7 @@ import C1Global
 #print axioms KiteDynamics.c1_square_section_slope
 #print axioms KiteDynamics.c1_square_hessian_positive
 #print axioms KiteDynamics.c1_square_section_stable
+
+#print axioms KiteDynamics.c1_section_admissible_of_physical
+#print axioms KiteDynamics.c1_physical_quotient_stable_of_section
+#print axioms KiteDynamics.c1_square_physical_quotient_stable

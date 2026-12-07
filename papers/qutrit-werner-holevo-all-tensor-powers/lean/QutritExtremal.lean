@@ -17,6 +17,7 @@ theorem linear_functional_stationary (w z : ι → ℂ) (hz : vecSq z=1)
   by_cases hw : w=0
   · subst w
     simp [dotProduct]
+    rfl
   let W : EuclideanSpace ℂ ι := WithLp.toLp 2 w
   let Z : EuclideanSpace ℂ ι := WithLp.toLp 2 z
   have hW : W≠0 := by
@@ -89,6 +90,9 @@ theorem norming_third_stationary (n : ℕ) (x y z : QWord n → ℂ)
   change star f ⬝ᵥ w=_
   conv_lhs => rw [hf]
   simp only [dotProduct,Pi.star_apply,star_mul,star_star,Finset.mul_sum,mul_assoc]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
 
 theorem odd_repeat_third_first (m : ℕ) (x y : QWord (2*m+1) → ℂ) :
     determinantTri (2*m+1) x y x=0 := by
@@ -122,9 +126,6 @@ theorem odd_norming_third_orthogonal (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
 theorem conjugate_dot_flip {ι : Type*} [Fintype ι] (x y : ι → ℂ) :
     star (star x ⬝ᵥ y)=star y ⬝ᵥ x := by
   simp only [dotProduct,star_sum,star_mul,Pi.star_apply,star_star]
-  apply Finset.sum_congr rfl
-  intro i _
-  ring
 
 /-- Every odd-copy norming triple is already orthonormal; Gram--Schmidt
 is unnecessary for a positive extremal alternating form. -/
@@ -146,8 +147,12 @@ theorem vecSq_dot_complex {ι : Type*} [Fintype ι] (x : ι → ℂ) :
     star x ⬝ᵥ x=(vecSq x:ℂ) := by
   have h := inner_self_eq_norm_sq_to_K (𝕜:=ℂ)
     (WithLp.toLp 2 x : EuclideanSpace ℂ ι)
-  rw [← vecSq_l2] at h
-  simpa only [inner_ofLp_dot] using h
+  have h' : inner ℂ (WithLp.toLp 2 x : EuclideanSpace ℂ ι) (WithLp.toLp 2 x) =
+      Complex.ofReal (‖(WithLp.toLp 2 x : EuclideanSpace ℂ ι)‖^2) := by
+    rw [Complex.ofReal_pow]
+    exact h
+  rw [← vecSq_l2 x] at h'
+  simpa only [inner_ofLp_dot] using h'
 
 def normingRows (m : ℕ) (x y z : QWord (2*m+1) → ℂ) :
     Matrix (Fin 3) (QWord (2*m+1)) ℂ :=

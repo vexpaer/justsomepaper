@@ -314,4 +314,188 @@ theorem c1_hopf_physical_normal_form_scaled_radial_derivative :
   intro h hh hhδ y hy
   simpa [R] using hbound h hh hhδ y hy
 
+
+/-- An analytic remainder of order n+1 has a full Fréchet derivative of
+order n, in operator norm. Replace the given power series by one with
+literally zero low-degree coefficients: only the diagonal values of the
+original coefficients need vanish. This avoids an unjustified assumption
+that the given multilinear coefficients are symmetric. -/
+theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [CompleteSpace F] {f : C1Phase → F}
+    (hf : AnalyticAt ℝ f 0) {n : ℕ}
+    (hord : f =O[𝓝 0] fun x => ‖x‖ ^ (n+1)) :
+    AnalyticAt ℝ (fderiv ℝ f) 0 ∧
+      (fderiv ℝ f =O[𝓝 0] fun x => ‖x‖ ^ n) := by
+  obtain ⟨p,hp⟩ := hf
+  have ht (j : ℕ) : (fun x => f x-p.partialSum j x) =O[𝓝 0]
+      (fun x => ‖x‖ ^ j) := by
+    simpa only [zero_add] using hp.isBigO_sub_partialSum_pow j
+  have hterm (j : ℕ) (hj : j < n+1) : ∀ x, p j (fun _ => x) = 0 := by
+    induction j using Nat.strong_induction_on with
+    | ind j ih =>
+      have hsum : p.partialSum (j+1) = fun x => p j (fun _ => x) := by
+        funext x
+        change (∑ i ∈ Finset.range (j+1), p i (fun _ => x)) = _
+        apply Finset.sum_eq_single_of_mem j (Finset.mem_range.mpr (by omega))
+        intro i hi hij
+        exact ih i (by have := Finset.mem_range.mp hi; omega)
+          (by have := Finset.mem_range.mp hi; omega) x
+      have hre := ht (j+1)
+      rw [hsum] at hre
+      have hh := (hord.trans (c1_norm_power_order (j+1) (n+1) (by omega))).sub hre
+      have hsmall : (fun x => p j (fun _ => x)) =O[𝓝 0]
+          (fun x => ‖x‖ ^ (j+1)) :=
+        hh.congr' (Eventually.of_forall fun x => by dsimp; abel) EventuallyEq.rfl
+      exact hsmall.continuousMultilinearMap_apply_eq_zero
+  let q : FormalMultilinearSeries ℝ C1Phase F :=
+    fun j => if j < n+1 then 0 else p j
+  have hrad : p.radius ≤ q.radius := by
+    apply FormalMultilinearSeries.radius_le_of_le
+    intro j
+    by_cases hj : j < n+1
+    · simp [q,hj]
+    · simp [q,hj]
+  obtain ⟨r,hr⟩ := hp
+  have hq : HasFPowerSeriesOnBall f q 0 r := by
+    refine ⟨hr.r_le.trans hrad, hr.r_pos, ?_⟩
+    intro y hy
+    apply (hr.hasSum hy).congr
+    intro j
+    by_cases hj : j < n+1
+    · simp [q,hj,hterm j hj]
+    · simp [q,hj]
+  have hd : HasFPowerSeriesAt (fderiv ℝ f) q.derivSeries 0 :=
+    ⟨r,hq.fderiv⟩
+  have hpartial : q.derivSeries.partialSum n = 0 := by
+    funext x
+    change (∑ j ∈ Finset.range n, q.derivSeries j (fun _ => x)) = 0
+    apply Finset.sum_eq_zero
+    intro j hj
+    have hj' : j+1 < n+1 := by
+      have := Finset.mem_range.mp hj
+      omega
+    have hz : q (j+1) = 0 := by simp [q,hj']
+    rw [q.derivSeries_eq_zero hz]
+    rfl
+  exact ⟨⟨q.derivSeries,hd⟩, by
+    simpa [hpartial] using hd.isBigO_sub_partialSum_pow n⟩
+
+/-- The gradient and Hessian of an analytic order-six remainder satisfy
+order five and order four in their respective operator norms. -/
+theorem c1_analytic_order_six_full_derivatives {f : C1Phase → ℝ}
+    (hf : AnalyticAt ℝ f 0) (hR : C1ScalarOrder f 6) :
+    (fderiv ℝ f =O[𝓝 0] fun x => ‖x‖ ^ (5 : ℕ)) ∧
+    (fderiv ℝ (fderiv ℝ f) =O[𝓝 0] fun x => ‖x‖ ^ (4 : ℕ)) := by
+  obtain ⟨hA,hD⟩ := c1_analytic_fderiv_order (n := 5) hf hR
+  exact ⟨hD,(c1_analytic_fderiv_order (n := 4) hA hD).2⟩
+
+/-- Uniform operator-norm estimate on every bounded set of blow-up
+coordinates. The exponent is generic and the scaling need not be a
+square root. -/
+theorem c1_order_bounded_scale {F : Type*} [NormedAddCommGroup F]
+    {f : C1Phase → F} {n : ℕ}
+    (hf : f =O[𝓝 0] fun x => ‖x‖ ^ n) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖f (t • y)‖ ≤ C * t^n := by
+  obtain ⟨C,hCpos,hC⟩ := hf.exists_pos
+  obtain ⟨r,hr,hbound⟩ :=
+    Metric.eventually_nhds_iff.mp (isBigOWith_iff.mp hC)
+  have hM1 : 0 < M+1 := by linarith
+  refine ⟨C*(M+1)^n,r/(M+1),mul_pos hCpos (pow_pos hM1 _),
+    div_pos hr hM1,?_⟩
+  intro t ht htr y hy
+  have htr' : t*(M+1) < r := (lt_div_iff₀ hM1).mp htr
+  have hnorm : ‖t • y‖ < r := by
+    rw [norm_smul,Real.norm_of_nonneg ht.le]
+    exact (mul_le_mul_of_nonneg_left (show ‖y‖ ≤ M+1 by linarith) ht.le).trans_lt htr'
+  have hraw : ‖f (t • y)‖ ≤ C * ‖t • y‖^n := by
+    simpa using hbound (by simpa using hnorm)
+  have hp : ‖t • y‖^n ≤ t^n * (M+1)^n := by
+    rw [norm_smul,Real.norm_of_nonneg ht.le,← mul_pow]
+    gcongr
+    linarith
+  calc
+    ‖f (t • y)‖ ≤ C * ‖t • y‖^n := hraw
+    _ ≤ C * (t^n*(M+1)^n) := mul_le_mul_of_nonneg_left hp hCpos.le
+    _ = C*(M+1)^n*t^n := by ring
+
+
+/-- The exact physical C1 Hamiltonian remainder has full first and second derivative control, not just radial control. -/
+theorem c1_hopf_physical_normal_form_full_derivative_orders :
+    ∃ k l : ℝ, k ∈ c1K ∧ l ∈ c1L ∧ hopfWindowL.contains l ∧ kiteCurve k l = 0 ∧
+      let s := c1ReducedTrace k l / 2
+      0 < s ∧
+      ∃ Θ : C1Phase → C1Phase, Θ 0 = 0 ∧ AnalyticAt ℝ Θ 0 ∧
+        fderiv ℝ Θ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+        (∀ᶠ z in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+          c1SectionTwoForm (kiteCirculation k l)
+            (fderiv ℝ Θ z u) (fderiv ℝ Θ z v) =
+          c1SectionTwoForm (kiteCirculation k l) u v) ∧
+        ∃ L : C1Phase ≃ₗ[ℝ] C1Phase,
+          (∀ u v : C1Phase, c1SectionTwoForm (kiteCirculation k l) (L u) (L v) =
+            u 0*v 2 + u 1*v 3 - u 2*v 0 - u 3*v 1) ∧
+          (∀ x : C1Phase, c1PhysicalMatrix k l *ᵥ L x =
+            L (c1HopfNormalizedMatrix (Real.sqrt s) *ᵥ x)) ∧
+          ∃ c a b d : ℝ, 0 < a ∧
+            let R : C1Phase → ℝ := fun z =>
+              c1SectionEnergy (kiteCirculation k l) k l (Θ (L z)) -
+                (c + c1HopfNormalQuadratic (Real.sqrt s) z +
+                  eval z (c1HopfStandardQuartic false a b d))
+            (fderiv ℝ R =O[𝓝 0] fun x => ‖x‖ ^ (5 : ℕ)) ∧
+              (fderiv ℝ (fderiv ℝ R) =O[𝓝 0] fun x => ‖x‖ ^ (4 : ℕ)) := by
+  obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
+    c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
+  let m := kiteCirculation k l
+  let s := c1ReducedTrace k l / 2
+  let R : C1Phase → ℝ := fun x =>
+    c1SectionEnergy m k l (Θ (L x)) -
+      (c + c1HopfNormalQuadratic (Real.sqrt s) x +
+        eval x (c1HopfStandardQuartic false a b d))
+  have hz : CollisionFree (kite k l) := kite_collisionFree ((c1_rotation_nonzero hk hl).1.ne')
+  have hLanalytic : AnalyticAt ℝ (fun x : C1Phase => L x) 0 :=
+    L.toLinearMap.toContinuousLinearMap.analyticAt 0
+  have hΘa' : AnalyticAt ℝ Θ (L 0) := by
+    simpa only [map_zero] using hΘa
+  have hΘL : AnalyticAt ℝ (fun x : C1Phase => Θ (L x)) 0 := hΘa'.comp hLanalytic
+  have hzero : (Θ ∘ L) 0 = 0 := by simp [hΘ0]
+  have hbase : AnalyticAt ℝ (c1SectionEnergy m k l) ((Θ ∘ L) 0) := by
+    rw [hzero]
+    exact c1_section_energy_analytic_at_kite hz
+  have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
+    hbase.comp hΘL
+  let ω := Real.sqrt s
+  let Q2 : C1Poly :=
+    C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
+      C ω * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      fun x => eval x Q2 := by
+    funext x
+    simp [Q2, c1HopfNormalQuadratic]
+    ring
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+    rw [hQ2eq]
+    exact c1_eval_analytic Q2 0
+  have hP : AnalyticAt ℝ
+      (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    c1_eval_analytic _ 0
+  have hN : AnalyticAt ℝ
+      (fun x => c + c1HopfNormalQuadratic ω x +
+        eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    (analyticAt_const.add hQ).add hP
+  have hR_eq : R =
+      (fun x => c1SectionEnergy m k l (Θ (L x))) -
+        (fun x => c + c1HopfNormalQuadratic (Real.sqrt s) x +
+          eval x (c1HopfStandardQuartic false a b d)) := by
+    funext x
+    rfl
+  have hRanalytic : AnalyticAt ℝ R 0 := by
+    rw [hR_eq]
+    simpa only [ω] using hE.sub hN
+  have hR : C1ScalarOrder R 6 := by
+    simpa [R,m,s,ω] using hrem
+  have hD := c1_analytic_order_six_full_derivatives hRanalytic hR
+  refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
+  simpa [R,m,s,ω] using hD
+
 end KiteDynamics

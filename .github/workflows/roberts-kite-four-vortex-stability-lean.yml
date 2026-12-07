@@ -1,7 +1,7 @@
 name: roberts-kite-four-vortex-stability Lean and release
 on:
   push:
-    branches: [main]
+    branches: [main, roberts-full-derivative-bounds]
     paths:
       - 'papers/roberts-kite-four-vortex-stability/**'
       - '.github/workflows/roberts-kite-four-vortex-stability-lean.yml'

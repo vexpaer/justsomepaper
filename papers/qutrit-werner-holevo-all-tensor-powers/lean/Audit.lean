@@ -36,3 +36,16 @@ import QutritCore
 #print axioms QutritWernerHolevo.wedge_isometry_coeff
 #print axioms QutritWernerHolevo.tensor_isometry_coeff
 #print axioms QutritWernerHolevo.tensorMap_adjoint_gram
+#print axioms QutritWernerHolevo.vecSq_l2
+#print axioms QutritWernerHolevo.vecSq_dot
+#print axioms QutritWernerHolevo.vecSq_nonneg
+#print axioms QutritWernerHolevo.vecSq_star
+#print axioms QutritWernerHolevo.vecSq_unit_compact
+#print axioms QutritWernerHolevo.vecSq_basis
+#print axioms QutritWernerHolevo.linear_functional_max
+#print axioms QutritWernerHolevo.gramValues_subset_determinant
+#print axioms QutritWernerHolevo.determinant_le_gram
+#print axioms QutritWernerHolevo.determinantValues_compact
+#print axioms QutritWernerHolevo.gramValues_compact
+#print axioms QutritWernerHolevo.gramValues_nonempty
+#print axioms QutritWernerHolevo.determinant_gram_max_eq

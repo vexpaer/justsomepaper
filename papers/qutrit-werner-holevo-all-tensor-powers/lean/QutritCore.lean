@@ -1036,4 +1036,191 @@ theorem tensorMap_adjoint_gram (n : ℕ) :
     simpa [Matrix.smul_apply,Matrix.one_apply] using h
   · simpa [hh,Matrix.smul_apply,Matrix.one_apply] using h
 
+
+open scoped InnerProductSpace
+
+section NormBridge
+
+variable {ι : Type*} [Fintype ι]
+
+noncomputable def vecSq (x : ι → ℂ) : ℝ := ∑ i, Complex.normSq (x i)
+
+theorem vecSq_l2 (x : ι → ℂ) :
+    vecSq x = ‖(WithLp.toLp 2 x : EuclideanSpace ℂ ι)‖^2 := by
+  rw [EuclideanSpace.norm_sq_eq]
+  simp only [vecSq,WithLp.toLp_apply,Complex.sq_norm]
+
+theorem vecSq_dot (x : ι → ℂ) :
+    (star x ⬝ᵥ x).re = vecSq x := by
+  have h := inner_self_eq_norm_sq (𝕜 := ℂ) (WithLp.toLp 2 x : EuclideanSpace ℂ ι)
+  rw [← vecSq_l2] at h
+  exact h
+
+theorem vecSq_nonneg (x : ι → ℂ) : 0 ≤ vecSq x := by
+  rw [vecSq_l2]
+  positivity
+
+theorem vecSq_star (x : ι → ℂ) : vecSq (star x) = vecSq x := by
+  simp only [vecSq,Pi.star_apply,Complex.star_def,Complex.normSq_conj]
+
+theorem vecSq_unit_compact : IsCompact {x : ι → ℂ | vecSq x=1} := by
+  have hcont : Continuous (vecSq : (ι → ℂ) → ℝ) := by
+    unfold vecSq
+    fun_prop
+  apply (isCompact_closedBall (0 : ι → ℂ) 1).of_isClosed_subset
+    (isClosed_eq hcont continuous_const)
+  intro x hx
+  rw [Metric.mem_closedBall,dist_zero_right]
+  apply (pi_norm_le_iff_of_nonneg (by norm_num : (0:ℝ) ≤ 1)).mpr
+  intro i
+  have h := Finset.single_le_sum (f := fun j => Complex.normSq (x j))
+    (fun j _ => Complex.normSq_nonneg _) (Finset.mem_univ i)
+  change Complex.normSq (x i) ≤ vecSq x at h
+  change vecSq x = 1 at hx
+  rw [hx,← Complex.sq_norm] at h
+  nlinarith only [h,norm_nonneg (x i)]
+
+theorem vecSq_basis [DecidableEq ι] (i : ι) :
+    vecSq (fun j => if j=i then (1:ℂ) else 0) = 1 := by
+  simp [vecSq,apply_ite,Complex.normSq_one,Complex.normSq_zero]
+
+/-- The squared modulus of the linear functional attains exactly its
+    Hilbert-space norm on the unit sphere, including the zero vector. -/
+theorem linear_functional_max [Nonempty ι] (w : ι → ℂ) :
+    IsGreatest {r : ℝ | ∃ z : ι → ℂ, vecSq z=1 ∧
+      r = ‖star w ⬝ᵥ z‖^2} (vecSq w) := by
+  classical
+  let W : EuclideanSpace ℂ ι := WithLp.toLp 2 w
+  have hw : vecSq w = ‖W‖^2 := vecSq_l2 w
+  constructor
+  · by_cases h : W = 0
+    · let i : ι := Classical.choice inferInstance
+      refine ⟨fun j => if j=i then 1 else 0, vecSq_basis i, ?_⟩
+      have hz : w=0 := by
+        have hh := congrArg (WithLp.ofLp : EuclideanSpace ℂ ι → (ι → ℂ)) h
+        exact hh
+      simp [hz,vecSq,dotProduct]
+    · let Z : EuclideanSpace ℂ ι := ((‖W‖:ℂ)⁻¹) • W
+      have hnorm : ‖W‖ ≠ 0 := norm_ne_zero_iff.mpr h
+      have hz : ‖Z‖ = 1 := by
+        dsimp [Z]
+        rw [norm_smul,norm_inv,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg W)]
+        exact inv_mul_cancel₀ hnorm
+      refine ⟨WithLp.ofLp Z, ?_, ?_⟩
+      · rw [vecSq_l2]
+        change ‖Z‖^2=1
+        simp [hz]
+      · change vecSq w = ‖inner ℂ W Z‖^2
+        rw [hw]
+        have hi : inner ℂ W Z = (‖W‖:ℂ) := by
+          dsimp [Z]
+          rw [inner_smul_right,inner_self_eq_norm_sq_to_K]
+          have hh : (‖W‖:ℂ) ≠ 0 := by exact_mod_cast hnorm
+          field_simp
+        rw [hi,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg W)]
+  · rintro r ⟨z,hz,rfl⟩
+    let Z : EuclideanSpace ℂ ι := WithLp.toLp 2 z
+    have hZ : ‖Z‖^2=1 := (vecSq_l2 z).symm.trans hz
+    have hZ1 : ‖Z‖=1 := by nlinarith [norm_nonneg Z]
+    have hb := norm_inner_le_norm (𝕜 := ℂ) W Z
+    rw [hZ1,mul_one] at hb
+    change ‖inner ℂ W Z‖^2 ≤ vecSq w
+    rw [hw]
+    exact pow_le_pow_left₀ (norm_nonneg _) hb 2
+
+end NormBridge
+
+noncomputable def qProduct (n : ℕ) (x y : QWord n → ℂ) : QWord n × QWord n → ℂ :=
+  fun p => x p.1 * y p.2
+
+/-- The conjugate-linear tester convention is equivalent to the trilinear
+    determinant convention by conjugating the first two vectors. -/
+noncomputable def determinantTester (n : ℕ) (x y z : QWord n → ℂ) : ℂ :=
+  star ((tensorMap n)ᴴ *ᵥ qProduct n x y) ⬝ᵥ z
+
+noncomputable def determinantValuesSq (n : ℕ) : Set ℝ :=
+  {r | ∃ x y z : QWord n → ℂ, vecSq x=1 ∧ vecSq y=1 ∧ vecSq z=1 ∧
+    r = ‖determinantTester n x y z‖^2}
+
+noncomputable def gramValues (n : ℕ) : Set ℝ :=
+  {r | ∃ x y : QWord n → ℂ, vecSq x=1 ∧ vecSq y=1 ∧
+    r = (star (qProduct n x y) ⬝ᵥ (tensorGramKernel n *ᵥ qProduct n x y)).re}
+
+/-- Every product-tester expectation is attained by a third unit vector. -/
+theorem gramValues_subset_determinant (n : ℕ) :
+    gramValues n ⊆ determinantValuesSq n := by
+  rintro r ⟨x,y,hx,hy,rfl⟩
+  let w := (tensorMap n)ᴴ *ᵥ qProduct n x y
+  have h := (linear_functional_max w).1
+  obtain ⟨z,hz,he⟩ := h
+  refine ⟨x,y,z,hx,hy,hz,?_⟩
+  rw [tensor_gram_expectation,vecSq_dot]
+  exact he
+
+/-- Every triple product tester is bounded by the corresponding Gram
+    expectation, with no restriction on correlations within a party. -/
+theorem determinant_le_gram (n : ℕ) :
+    ∀ r ∈ determinantValuesSq n, ∃ s ∈ gramValues n, r ≤ s := by
+  rintro r ⟨x,y,z,hx,hy,hz,rfl⟩
+  refine ⟨_,⟨x,y,hx,hy,rfl⟩,?_⟩
+  rw [tensor_gram_expectation,vecSq_dot]
+  exact (linear_functional_max ((tensorMap n)ᴴ *ᵥ qProduct n x y)).2
+    ⟨z,hz,rfl⟩
+
+theorem determinantValues_compact (n : ℕ) :
+    IsCompact (determinantValuesSq n) := by
+  let U : Set (QWord n → ℂ) := {x | vecSq x=1}
+  let F : ((QWord n → ℂ) × (QWord n → ℂ) × (QWord n → ℂ)) → ℝ :=
+    fun p => ‖determinantTester n p.1 p.2.1 p.2.2‖^2
+  have hc : IsCompact U := vecSq_unit_compact
+  have hF : Continuous F := by
+    unfold F determinantTester qProduct
+    simp only [dotProduct,Matrix.mulVec,Pi.star_apply]
+    fun_prop
+  have he : determinantValuesSq n = F '' (U ×ˢ (U ×ˢ U)) := by
+    ext r
+    constructor
+    · rintro ⟨x,y,z,hx,hy,hz,hr⟩
+      exact ⟨(x,y,z),⟨hx,hy,hz⟩,hr.symm⟩
+    · rintro ⟨⟨x,y,z⟩,⟨hx,hy,hz⟩,hr⟩
+      exact ⟨x,y,z,hx,hy,hz,hr.symm⟩
+  rw [he]
+  exact (hc.prod (hc.prod hc)).image hF
+
+theorem gramValues_compact (n : ℕ) : IsCompact (gramValues n) := by
+  let U : Set (QWord n → ℂ) := {x | vecSq x=1}
+  let F : ((QWord n → ℂ) × (QWord n → ℂ)) → ℝ := fun p =>
+    (star (qProduct n p.1 p.2) ⬝ᵥ (tensorGramKernel n *ᵥ qProduct n p.1 p.2)).re
+  have hc : IsCompact U := vecSq_unit_compact
+  have hF : Continuous F := by
+    unfold F qProduct
+    simp only [dotProduct,Matrix.mulVec,Pi.star_apply]
+    fun_prop
+  have he : gramValues n = F '' (U ×ˢ U) := by
+    ext r
+    constructor
+    · rintro ⟨x,y,hx,hy,hr⟩
+      exact ⟨(x,y),⟨hx,hy⟩,hr.symm⟩
+    · rintro ⟨⟨x,y⟩,⟨hx,hy⟩,hr⟩
+      exact ⟨x,y,hx,hy,hr.symm⟩
+  rw [he]
+  exact (hc.prod hc).image hF
+
+theorem gramValues_nonempty (n : ℕ) : (gramValues n).Nonempty := by
+  classical
+  let b : QWord n → ℂ := fun j => if j=(fun _ => 0 : QWord n) then 1 else 0
+  have h : vecSq b=1 := vecSq_basis (fun _ => 0)
+  exact ⟨_,b,b,h,h,rfl⟩
+
+/-- The exact maximum-product Choi bridge at every copy number. -/
+theorem determinant_gram_max_eq (n : ℕ) :
+    sSup (determinantValuesSq n) = sSup (gramValues n) := by
+  have hg := (gramValues_compact n).isGreatest_sSup (gramValues_nonempty n)
+  have hd := (determinantValues_compact n).isGreatest_sSup
+    ((gramValues_nonempty n).mono (gramValues_subset_determinant n))
+  apply le_antisymm
+  · obtain ⟨s,hs,hle⟩ := determinant_le_gram n _ hd.1
+    exact hle.trans (hg.2 hs)
+  · exact hd.2 (gramValues_subset_determinant n hg.1)
+
 end QutritWernerHolevo

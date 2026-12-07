@@ -165,7 +165,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-moment-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ["momTri_swap12","momTri_swap23","momTri_add1","momTri_add2","momTri_add3","momTri_add_tensor","momTri_weighted_cs","momPair_affine","moment_sqrt_combination","signed_cubic_from_marginals"]
+          names = ["momTri_swap12","momTri_swap23","momTri_add1","momTri_add2","momTri_add3","momTri_add_tensor","momTri_weighted_cs","momPair_affine","moment_sqrt_combination","signed_cubic_from_marginals","momTri_scale","signed_cubic_general","momTri_centered_expansion","sharp_cubic_from_marginals"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

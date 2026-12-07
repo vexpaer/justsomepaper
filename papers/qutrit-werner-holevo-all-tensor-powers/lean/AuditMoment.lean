@@ -9,3 +9,7 @@ import QutritMoment
 #print axioms QutritWernerHolevo.momPair_affine
 #print axioms QutritWernerHolevo.moment_sqrt_combination
 #print axioms QutritWernerHolevo.signed_cubic_from_marginals
+#print axioms QutritWernerHolevo.momTri_scale
+#print axioms QutritWernerHolevo.signed_cubic_general
+#print axioms QutritWernerHolevo.momTri_centered_expansion
+#print axioms QutritWernerHolevo.sharp_cubic_from_marginals

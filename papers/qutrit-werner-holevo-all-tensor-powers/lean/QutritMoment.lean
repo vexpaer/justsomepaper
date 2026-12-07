@@ -180,4 +180,236 @@ theorem signed_cubic_from_marginals
   rw [momTri_add_tensor]
   exact (add_le_add h1 h2).trans (moment_sqrt_combination b (by linarith) (by linarith))
 
+
+theorem momTri_scale (L : MomTensor) (z : MomVec) (r : ℝ) :
+    momTri L (fun i => r*z i) (fun i => r*z i) (fun i => r*z i) =
+      r^3*momTri L z z z := by
+  unfold momTri
+  simp only [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro k _
+  ring
+
+/-- Homogeneous version of the signed cubic bound. -/
+theorem signed_cubic_general
+    (D F : MomTensor) (P : MomMatrix) (w : MomVec)
+    (hD : ∀ i j k, 0 ≤ D i j k) (hF : ∀ i j k, 0 ≤ F i j k)
+    (hDp : ∀ i j, ∑ k : Fin 8, D i j k=1/40-P i j/20)
+    (hFp : ∀ i j, ∑ k : Fin 8, F i j k=P i j/12)
+    (hDm : ∀ k, ∑ i : Fin 8, ∑ j : Fin 8, D i j k=1/8)
+    (hFm : ∀ k, ∑ i : Fin 8, ∑ j : Fin 8, F i j k=1/8) :
+    momTri (fun i j k => D i j k+F i j k) w w w ≤
+      (∑ i : Fin 8, w i^2)*Real.sqrt (∑ i : Fin 8, w i^2)/Real.sqrt 120 := by
+  let d := ∑ i : Fin 8, w i^2
+  let L : MomTensor := fun i j k => D i j k+F i j k
+  have hd : 0 ≤ d := Finset.sum_nonneg (fun i _ => sq_nonneg _)
+  by_cases h : d=0
+  · have hz : ∀ i : Fin 8, w i=0 := by
+      have hh := Finset.sum_sq_eq_zero_iff.mp h
+      exact fun i => hh i (Finset.mem_univ i)
+    simp [momTri,hz,show (∑ i : Fin 8, w i^2)=0 from h]
+  · have hp : 0 < d := lt_of_le_of_ne hd (Ne.symm h)
+    let r := Real.sqrt d
+    let z : MomVec := fun i => w i/r
+    have hr : 0 < r := Real.sqrt_pos.2 hp
+    have hr2 : r^2=d := Real.sq_sqrt hd
+    have hzn : ∑ i : Fin 8, z i^2=1 := by
+      simp only [z,div_pow,div_eq_mul_inv,← Finset.sum_mul]
+      change d*(r^2)⁻¹=1
+      rw [hr2,mul_inv_cancel₀ h]
+    have hz := signed_cubic_from_marginals D F P z hD hF hDp hFp hDm hFm hzn
+    have hw : (fun i => r*z i)=w := by
+      funext i
+      dsimp [z]
+      field_simp [ne_of_gt hr]
+    have hs := momTri_scale L z r
+    rw [hw] at hs
+    change momTri L w w w ≤ d*r/Real.sqrt 120
+    rw [hs]
+    change momTri L z z z ≤ 1/Real.sqrt 120 at hz
+    have hmul := mul_le_mul_of_nonneg_left hz (pow_nonneg hr.le 3)
+    have hpow : r^3=d*r := by rw [pow_succ,hr2]
+    rw [hpow] at hmul
+    calc
+      _ ≤ d*r*(1/Real.sqrt 120) := by rw [hpow]; exact hmul
+      _ = _ := by ring
+
+/-- Centered cubic expansion using only pair and one-factor marginals.
+All coefficients of the expansion are derived by trilinearity and symmetry. -/
+theorem momTri_centered_expansion (L : MomTensor) (P : MomMatrix)
+    (mu : ℝ) (w : MomVec)
+    (h12 : ∀ i j k, L i j k=L j i k)
+    (h23 : ∀ i j k, L i j k=L i k j)
+    (hp : ∀ i j, ∑ k : Fin 8, L i j k=1/40+P i j/30)
+    (hm : ∀ k, ∑ i : Fin 8, ∑ j : Fin 8, L i j k=1/4)
+    (hw : ∑ i : Fin 8, w i=0) :
+    momTri L ((fun _ => mu)+w) ((fun _ => mu)+w) ((fun _ => mu)+w) =
+      2*mu^3+(mu/10)*momPair P w w+momTri L w w w := by
+  let c : MomVec := fun _ => mu
+  have hccc : momTri L c c c=2*mu^3 := by
+    unfold momTri
+    simp only [c]
+    have he :
+        (∑ i : Fin 8, ∑ j : Fin 8, ∑ k : Fin 8, L i j k*mu*mu*mu) =
+          ∑ k : Fin 8, (∑ i : Fin 8, ∑ j : Fin 8, L i j k)*mu*mu*mu := by
+      simp only [Finset.sum_mul]
+      calc
+        _ = ∑ i : Fin 8, ∑ k : Fin 8, ∑ j : Fin 8, L i j k*mu*mu*mu := by
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [Finset.sum_comm]
+        _ = _ := by rw [Finset.sum_comm]
+    rw [he]
+    simp [hm]
+    ring
+  have hccw : momTri L c c w=0 := by
+    unfold momTri
+    simp only [c]
+    have he :
+        (∑ i : Fin 8, ∑ j : Fin 8, ∑ k : Fin 8, L i j k*mu*mu*w k) =
+          ∑ k : Fin 8, (∑ i : Fin 8, ∑ j : Fin 8, L i j k)*mu*mu*w k := by
+      simp only [Finset.sum_mul]
+      calc
+        _ = ∑ i : Fin 8, ∑ k : Fin 8, ∑ j : Fin 8, L i j k*mu*mu*w k := by
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [Finset.sum_comm]
+        _ = _ := by rw [Finset.sum_comm]
+    rw [he]
+    simp_rw [hm,← Finset.mul_sum,hw,mul_zero]
+  have hcwc : momTri L c w c=0 := by
+    rw [momTri_swap23 L c w c h23,hccw]
+  have hwcc : momTri L w c c=0 := by
+    rw [momTri_swap12 L w c c h12,hcwc]
+  have hwwc : momTri L w w c=(mu/30)*momPair P w w := by
+    unfold momTri
+    simp only [c]
+    have he :
+        (∑ i : Fin 8, ∑ j : Fin 8, ∑ k : Fin 8, L i j k*w i*w j*mu) =
+          (∑ i : Fin 8, ∑ j : Fin 8, (∑ k : Fin 8, L i j k)*w i*w j)*mu := by
+      simp only [Finset.sum_mul]
+    rw [he]
+    simp_rw [hp]
+    have h := momPair_affine P w (1/40) (1/30)
+    rw [hw] at h
+    rw [show (∑ i : Fin 8, ∑ j : Fin 8, (1/40+P i j/30)*w i*w j) =
+      (∑ i : Fin 8, ∑ j : Fin 8, (1/40+(1/30)*P i j)*w i*w j) by
+        apply Finset.sum_congr rfl
+        intro i _
+        apply Finset.sum_congr rfl
+        intro j _
+        ring,h]
+    ring
+  have hwcw : momTri L w c w=(mu/30)*momPair P w w := by
+    rw [momTri_swap23 L w c w h23,hwwc]
+  have hcww : momTri L c w w=(mu/30)*momPair P w w := by
+    rw [momTri_swap12 L c w w h12,hwcw]
+  change momTri L (c+w) (c+w) (c+w)=_
+  simp only [momTri_add1,momTri_add2,momTri_add3,hccc,hccw,hcwc,hwcc,hwwc,hwcw,hcww]
+  ring
+
+/-- Purely finite sharp normalized cubic bound, assuming the actual
+two tensor marginal tables and the zero-sum pair quadratic bound. -/
+theorem sharp_cubic_from_marginals
+    (D F : MomTensor) (P : MomMatrix) (s : MomVec)
+    (hD : ∀ i j k, 0 ≤ D i j k) (hF : ∀ i j k, 0 ≤ F i j k)
+    (hDp : ∀ i j, ∑ k : Fin 8, D i j k=1/40-P i j/20)
+    (hFp : ∀ i j, ∑ k : Fin 8, F i j k=P i j/12)
+    (hDm : ∀ k, ∑ i : Fin 8, ∑ j : Fin 8, D i j k=1/8)
+    (hFm : ∀ k, ∑ i : Fin 8, ∑ j : Fin 8, F i j k=1/8)
+    (h12 : ∀ i j k, D i j k+F i j k=D j i k+F j i k)
+    (h23 : ∀ i j k, D i j k+F i j k=D i k j+F i k j)
+    (hP : ∀ w : MomVec, (∑ i : Fin 8, w i)=0 →
+      momPair P w w ≤ (3/4)*∑ i : Fin 8, w i^2)
+    (hs : ∀ i, 0 ≤ s i) (hsq : ∑ i : Fin 8, s i^2=1) :
+    momTri (fun i j k => D i j k+F i j k) s s s ≤ 1/(4*Real.sqrt 8) := by
+  let L : MomTensor := fun i j k => D i j k+F i j k
+  let mu := (∑ i : Fin 8, s i)/8
+  let w : MomVec := fun i => s i-mu
+  let delta := ∑ i : Fin 8, w i^2
+  have hmu : 0 ≤ mu := div_nonneg (Finset.sum_nonneg (fun i _ => hs i)) (by norm_num)
+  have hsum : ∑ i : Fin 8, s i=8*mu := by dsimp [mu]; ring
+  have hw : ∑ i : Fin 8, w i=0 := by
+    simp only [w,Finset.sum_sub_distrib,Finset.sum_const,Finset.card_univ,
+      Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
+    linarith
+  have hdelta : 0 ≤ delta := Finset.sum_nonneg (fun i _ => sq_nonneg _)
+  have hdeltaEq : delta=1-8*mu^2 := by
+    have h : delta = ∑ i : Fin 8, (s i^2-2*mu*s i+mu^2) := by
+      unfold delta
+      apply Finset.sum_congr rfl
+      intro i _
+      dsimp [w]
+      ring
+    rw [h]
+    simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,
+      Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
+    rw [hsq,hsum]
+    ring
+  have h8 : 1 ≤ (∑ i : Fin 8, s i)^2 := by
+    have h := Finset.sum_sq_le_sq_sum_of_nonneg (s:=Finset.univ) (f:=s)
+      (fun i _ => hs i)
+    simpa [hsq] using h
+  rw [hsum] at h8
+  have hd7 : delta ≤ 7/8 := by nlinarith only [h8,hdeltaEq]
+  have hp : ∀ i j, ∑ k : Fin 8, L i j k=1/40+P i j/30 := by
+    intro i j
+    simp only [L,Finset.sum_add_distrib,hDp,hFp]
+    ring
+  have hm : ∀ k, ∑ i : Fin 8, ∑ j : Fin 8, L i j k=1/4 := by
+    intro k
+    simp only [L,Finset.sum_add_distrib,hDm,hFm]
+    norm_num
+  have he := momTri_centered_expansion L P mu w h12 h23 hp hm hw
+  have hsw : (fun _ : Fin 8 => mu)+w=s := by
+    funext i
+    simp [w]
+  rw [hsw] at he
+  have hb := signed_cubic_general D F P w hD hF hDp hFp hDm hFm
+  change momTri L w w w ≤ delta*Real.sqrt delta/Real.sqrt 120 at hb
+  have hQ := mul_le_mul_of_nonneg_left (hP w hw) (show 0 ≤ mu/10 by positivity)
+  have hbound : momTri L s s s ≤
+      2*mu^3+(3/40)*mu*delta+delta*Real.sqrt delta/Real.sqrt 120 := by
+    linarith only [he,hb,hQ]
+  let x := Real.sqrt 8*mu
+  let y := Real.sqrt delta
+  have hx2 : x^2=1-delta := by
+    dsimp [x]
+    rw [mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ)≤8)]
+    linarith
+  have hy2 : y^2=delta := Real.sq_sqrt hdelta
+  have hx : 0 < x := by
+    have hmpos : 0 < mu := by
+      by_contra! h
+      have hz : mu=0 := le_antisymm h hmu
+      rw [hz] at h8
+      norm_num at h8
+    exact mul_pos (Real.sqrt_pos.2 (by norm_num)) hmpos
+  have hy : 0 ≤ y := Real.sqrt_nonneg _
+  have hunit : x^2+y^2=1 := by rw [hx2,hy2]; ring
+  have hy7 : y^2≤7*x^2 := by rw [hx2,hy2]; linarith
+  have hcenter := centered_cubic_unit x y hx hy hunit hy7
+  have hs8 : (Real.sqrt 8)^2=8 := Real.sq_sqrt (by norm_num)
+  have hsprod : Real.sqrt 120=Real.sqrt 8*Real.sqrt 15 := by
+    rw [← Real.sqrt_mul (by norm_num : (0:ℝ)≤8)]
+    norm_num
+  have hre : (4*Real.sqrt 8)*
+      (2*mu^3+(3/40)*mu*delta+delta*Real.sqrt delta/Real.sqrt 120) =
+      x^3+(3/10)*x*y^2+(4/Real.sqrt 15)*y^3 := by
+    rw [hy2,show y^3=delta*Real.sqrt delta by rw [pow_succ,hy2]; rfl,hsprod]
+    dsimp [x]
+    have h8n : Real.sqrt 8 ≠ 0 := by positivity
+    have h15n : Real.sqrt 15 ≠ 0 := by positivity
+    field_simp [h8n,h15n]
+    ring_nf
+    nlinarith only [hs8]
+  apply (le_div_iff₀ (by positivity : 0<4*Real.sqrt 8)).2
+  have h := mul_le_mul_of_nonneg_left hbound (by positivity : 0≤4*Real.sqrt 8)
+  rw [hre] at h
+  linarith only [h,hcenter]
+
 end QutritWernerHolevo

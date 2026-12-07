@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**156 research paper directories · 38 independent formalizations · 194 indexed projects**
+**157 research paper directories · 38 independent formalizations · 195 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -13,7 +13,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 2 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 15 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 104 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 26 |
@@ -131,7 +131,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
 | [Sundarrajan–Murugan Conjecture 4.1 — generalized Petersen vertex-gap numbers](papers/sundarrajan-murugan-gap-vertex-petersen/) | 🟡 Provisional first complete resolution of the 2026 conjecture: exact vertex-gap number 2, 3 or 4 for every generalized Petersen graph. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sundarrajan-murugan-gap-vertex-petersen-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sundarrajan-murugan-gap-vertex-petersen.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sundarrajan-murugan-gap-vertex-petersen.yml) · [Python verifier](papers/sundarrajan-murugan-gap-vertex-petersen/verify_gap_petersen.py) | 🥚 Pending |
 
-### Combinatorics and discrete mathematics (22)
+### Combinatorics and discrete mathematics (23)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -158,6 +158,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 484461 — Coxeter polynomial of bouncing Dyck paths](papers/mo484461-coxeter-polynomial-bouncing-dyck-paths/) | Provisional first elementary determinant proof of the recurrence and exact cofactor identity; the geometric-sum polynomial is prior (MO 303487); refutes Zaimi's entrywise matrix formula at $D=[2,2,2,1]$ | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo484461-coxeter-polynomial-bouncing-dyck-paths-v1.0.0) | [![MO 484461](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo484461-coxeter-polynomial-bouncing-dyck-paths-lean.yml?branch=main&label=MO%20484461)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo484461-coxeter-polynomial-bouncing-dyck-paths-lean.yml) | 🐈 **P** |
 
 | [Blecher–Knopfmacher — reservoir bijections](papers/blecher-knopfmacher-reservoirs-bijections/) | Provisional first explicit bijections resolving both DML open questions: Quicksort comparisons ↔ reservoirs, and modified-permutation water cells × {L,R} ↔ wet columns; refined span/position and height/column laws | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/blecher-knopfmacher-reservoirs-bijections-v1.0.0) | [![Blecher–Knopfmacher](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/blecher-knopfmacher-reservoirs-bijections-lean.yml?branch=main&label=Reservoirs)](https://github.com/vexpaer/justsomepaper/actions/workflows/blecher-knopfmacher-reservoirs-bijections-lean.yml) | 🐈 **P** |
+| [MO 516263 — Hodge-isospectral simplicial complexes](papers/mo516263-simplicial-hodge-torsion/) | 🟡 Provisional first affirmative construction: identical unweighted combinatorial Hodge spectra in every degree with distinct integral $H_1$-torsion; includes a $\mathbb{Q}$-acyclic rigidity identity. The supplied Lean formalization is partial; see the scope audit. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo516263-simplicial-hodge-torsion-v1.0.0) | [![MO516263 Lean](https://github.com/vexpaer/justsomepaper/actions/workflows/mo516263-simplicial-hodge-torsion-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo516263-simplicial-hodge-torsion-lean.yml) Lean CI checks compilation; Python 5/5 suites passed. | 🐈 **P** |
 
 ### OEIS and sequence identities (11)
 

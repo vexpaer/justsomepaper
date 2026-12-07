@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.2",
   "assessment_date": "2026-12-07",
-  "assessment_note": "168 tracked entries rated; 11 tracked Pending. 179 projects represented in ratings.json. Provisional internal assessments; no quotas.",
+  "assessment_note": "169 tracked entries rated; 11 tracked Pending. 180 projects represented in ratings.json. Provisional internal assessments; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,7 +15,7 @@
     "O": 2,
     "E": 4,
     "A": 15,
-    "P": 103,
+    "P": 104,
     "D": 35,
     "T": 9,
     "Pending": 11
@@ -4817,6 +4817,36 @@
       },
       "assessment_date": "2026-12-07",
       "basis": "Imported after provisional mathematics/Lean priority review on 2026-12-04; detailed rating pending. Core counterexample and connected family are stated in Lean; planarity, 3-connectivity and minimality are not in the Lean main statements."
+    },
+    "papers/mo516263-simplicial-hodge-torsion": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 18,
+        "importance": 9,
+        "reach": 11,
+        "history_attention": 3,
+        "method_innovation": 4
+      },
+      "basis": "Provisional first affirmative construction for MathOverflow 516263: regular-representation Gassmann pairs with non-isomorphic abelianizations, barycentric-join quotients, and rational similarity of all unweighted combinatorial Hodge Laplacians. The auxiliary Q-acyclic torsion-order identity is related to simplicial matrix-tree theory. Lean formalization is partial and is not counted as end-to-end verification.",
+      "total": 62,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://mathoverflow.net/questions/516263/can-two-simplicial-complexes-have-identical-hodge-spectra-but-different-integral",
+        "https://academic.oup.com/jtopol/article-abstract/9/4/1237/2498801",
+        "https://arxiv.org/abs/0802.2576",
+        "https://arxiv.org/abs/1211.6775",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo516263-simplicial-hodge-torsion",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/mo516263-simplicial-hodge-torsion-lean.yml"
+      ],
+      "assessment_date": "2026-12-07",
+      "assessment_scope": "Provisional scope-based assessment from the submitted manuscript, source-level Lean coverage audit, 5/5 Python verification suites, current MathOverflow page and targeted literature/GitHub searches. Mathematical priority is not globally certified; Lean compilation is distinct from semantic coverage."
     }
   }
 }

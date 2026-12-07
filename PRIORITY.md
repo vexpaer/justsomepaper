@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [MO 516263 — Hodge-isospectral finite simplicial complexes](papers/mo516263-simplicial-hodge-torsion/PRIORITY.md): mathematics 🟡 provisional first affirmative construction; Lean 🟡 partial first formalization, not end-to-end. Related prior art: Bartel–Page (2016) on manifolds, Duval–Klivans–Martin (2009) on simplicial matrix-tree theory, and Parzanchevski–Rosenthal (2012) on simplicial spectra/homology. The MathOverflow question had no public answer at the 2026-12-07 check; no direct equivalent was found in targeted literature or repository searches.
+
 - [Bock et al. (2023) — majority edge-coloring disproof](papers/bock-majority-edge-coloring-disproof/PRIORITY.md): mathematics 🟡 provisional first counterexample and connected infinite family; Lean 🟡 provisional first formalization of the stated core graph-coloring results. Prior 2026-12-04 review; planarity, 3-connectivity and minimality not in the main Lean statements.
 
 - [MO 516580](papers/mo516580-infinite-vt-core-graph/PRIORITY.md): 🟡 provisional first finite-degree construction and exact endomorphism classification; 🟡 provisional first Lean formalization. Countable-degree prior art credited.

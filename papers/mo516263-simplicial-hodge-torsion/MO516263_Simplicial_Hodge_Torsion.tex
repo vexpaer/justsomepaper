@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{charter}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,74,117}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Hodge-Isospectral Finite Simplicial Complexes with Distinct Integral Homology Torsion},
+  pdfauthor={Ximing Wang}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{primary}{MathOverflow 516263 --- Combinatorial Hodge Spectra and Integral Homology Torsion}}
+\rhead{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sd}{\operatorname{Sd}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\Heis}{\operatorname{Heis}}
+
+\title{\vspace{-12pt}\textbf{\Large Hodge-Isospectral Finite Abstract Simplicial Complexes with Distinct Integral Homology Torsion}\\[6pt]
+\large A Combinatorial Resolution with a Scoped Lean~4.36.0 Formalization}
+
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We answer MathOverflow~516263 in the affirmative: for every prime $p \ge 2$, there exist finite $2$-dimensional abstract simplicial complexes $K_1, K_2$ whose unweighted combinatorial Hodge Laplacians $L_i(K_1)$ and $L_i(K_2)$ ($L_i = \partial_{i+1}\partial_{i+1}^T + \partial_i^T\partial_i$) are $\Q$-similar---and hence have identical spectra $\Spec(L_i(K_1)) = \Spec(L_i(K_2))$ with multiplicities and identical heat traces $\Tr(e^{-t L_i(K_1)}) = \Tr(e^{-t L_i(K_2)})$ in every degree $i \ge 0$---while their integral first homology torsion subgroups are non-isomorphic ($T_1(K_1) \not\cong T_1(K_2)$).
+Our construction is purely combinatorial and algebraic, requiring no smooth manifolds or analytic heat-kernel estimates: given any Gassmann triple $(G, H_1, H_2)$ with $H_1^\ab \not\cong H_2^\ab$, we form the quotients $K_{H_r} = \Sd(G * G * G)/H_r$ of the first barycentric subdivision of the $3$-fold simplicial join $G * G * G$. We prove that $\Sd(G * G * G)$ satisfies $3$-step separation $d(\sigma, h\sigma) \ge 3$ and strict orbit-simplex uniqueness, so $K_{H_r}$ is a genuine finite abstract simplicial complex with $H_1(K_{H_r}; \Z) \cong H_r^\ab$, while a combinatorial Sunada--Hodge theorem conjugates $L_i(K_{H_2})$ to $L_i(K_{H_1})$ over $\Q$ in every degree.
+Explicitly, the order-$16$ pair $H_1 = \Z/4\Z \times (\Z/2\Z)^2$ vs.\ $H_2 = D_8 * C_4$ inside $S_{16}$ gives $T_1(K_1) \cong \Z/4\Z \oplus (\Z/2\Z)^2$ (order $16$) vs.\ $T_1(K_2) \cong (\Z/2\Z)^3$ (order $8$), and for every odd prime $p$, the pair $\Heis_p$ vs.\ $(\Z/p\Z)^3$ inside $S_{p^3}$ gives $T_1(K_1) \cong (\Z/p\Z)^2$ (order $p^2$) vs.\ $T_1(K_2) \cong (\Z/p\Z)^3$ (order $p^3$).
+Complementing this affirmative answer, we prove a spectral rigidity theorem for $\Q$-acyclic $2$-complexes ($\beta_0 = 1$, $\beta_1 = \beta_2 = 0$): $|T_1(K)|^2 = f_0(K)\det(L_2(K))/\operatorname{Det}'(L_0(K))$ is uniquely determined by $\Spec(L_0)$ and $\Spec(L_2)$, explaining why positive higher Betti numbers ($\beta_2(K_{H_r}) > 0$) and the resulting $H_2$-regulator are essential.
+A standalone Python~3 verifier checks five finite test suites (5/5 passing). The accompanying Lean~4.36.0 project formalizes selected supporting components, but does not yet formalize the complete proof of the main isospectrality statement.
+\end{abstract}
+
+\takeaway{Main Results (MathOverflow 516263)}{%
+\textbf{Main Question (YES):} For every prime $p \ge 2$, the finite $2$-dimensional abstract simplicial complexes $K_{H_r} = \Sd(G * G * G)/H_r$ attached to the regular-representation Gassmann triples $(S_{16}, \Z/4\Z \times (\Z/2\Z)^2, D_8 * C_4)$ and $(S_{p^3}, \Heis_p, (\Z/p\Z)^3)$ have $\Q$-similar combinatorial Hodge Laplacians $L_i(K_{H_1}) \sim_\Q L_i(K_{H_2})$ in all degrees $i \ge 0$, yet $T_1(K_{H_1}) \not\cong T_1(K_{H_2})$ (even with different torsion orders: $16$ vs.\ $8$, and $p^2$ vs.\ $p^3$). \quad
+\textbf{Rigidity Class (NO):} For $\Q$-acyclic $2$-complexes ($\beta_0=1, \beta_1=\beta_2=0$), $|T_1(K)|$ is uniquely determined by $\Spec(L_0)$ and $\Spec(L_2)$ (and hence $T_1(K)$ is determined up to isomorphism whenever $|T_1(K)|$ is squarefree).}
+
+\section{Introduction and Problem Statement}
+
+For a finite abstract simplicial complex $K$, equip its real chain groups $C_i(K;\R)$ with the standard inner product in which the oriented $i$-simplices form an orthonormal basis, and define the unweighted combinatorial Hodge Laplacians
+\[
+L_i(K) \;=\; \partial_{i+1}\partial_{i+1}^T + \partial_i^T \partial_i \qquad (i \ge 0).
+\]
+By combinatorial Hodge theory, $\dim_\R \ker L_i(K) = \beta_i(K)$ recovers the rational Betti numbers, while the integral homology decomposes as $H_i(K;\Z) \cong \Z^{\beta_i(K)} \oplus T_i(K)$ with finite torsion subgroup $T_i(K)$. MathOverflow~516263~\cite{MO516263} asks:
+\begin{enumerate}
+  \item[\textbf{Q1.}] Do there exist two finite abstract simplicial complexes $K, K'$ such that $\Spec(L_i(K)) = \Spec(L_i(K'))$ for every $i \ge 0$ (counted with multiplicity), equivalently $\Tr(e^{-t L_i(K)}) = \Tr(e^{-t L_i(K')})$ for all $i \ge 0$ and $t > 0$, yet $T_j(K) \not\cong T_j(K')$ for some degree $j$?
+  \item[\textbf{Q2.}] Are there natural classes of finite simplicial complexes for which the answer is negative (i.e.\ the Hodge spectra determine integral torsion)?
+\end{enumerate}
+
+In the smooth Riemannian setting, Bartel and Page~\cite{BartelPage2016} constructed strongly isospectral manifolds with different homology torsion via Sunada's method~\cite{Sunada1985} and regulator compensation. In the combinatorial setting, Duval, Klivans, and Martin~\cite{DKM2009} established simplicial matrix-tree theorems linking Hodge pseudo-determinants to torsion-weighted spanning-tree counts. Here we give a completely self-contained, purely algebraic resolution of both Q1 and Q2 directly for unweighted combinatorial Hodge Laplacians of finite abstract simplicial complexes.
+
+\section{Gassmann Triples with Non-Isomorphic Abelianizations}
+
+Recall that a triple $(G, H_1, H_2)$ consisting of a finite group $G$ and two subgroups $H_1, H_2 \le G$ is a \emph{Gassmann triple} if for every conjugacy class $C \subseteq G$, $|C \cap H_1| = |C \cap H_2|$.
+
+\begin{lemma}[Regular-Representation Gassmann Criterion]\label{lem:reg-gassmann}
+Let $H_1, H_2$ be finite groups of the same order $n$ having the same number of elements of each order $d \ge 1$. Then their left regular embeddings $\lambda_1(H_1), \lambda_2(H_2) \le S_n$ form a Gassmann triple $(S_n, \lambda_1(H_1), \lambda_2(H_2))$.
+\end{lemma}
+
+\begin{proof}
+For each $h \in H_r$ of order $d$, left multiplication $\lambda_r(h)$ acts freely on $H_r$ and therefore decomposes as a product of $n/d$ disjoint $d$-cycles in $S_n$. Two permutations in $S_n$ are conjugate if and only if they share the same cycle type. Hence every conjugacy class $C \subseteq S_n$ either contains no regular elements or consists of all $(n/d)$-fold products of disjoint $d$-cycles, in which case $|C \cap \lambda_r(H_r)|$ equals the number of elements of $H_r$ of order $d$.
+\end{proof}
+
+\begin{proposition}[Explicit Families with Distinct Abelianizations]\label{prop:gassmann-families}
+The following pairs of finite groups have identical element-order profiles (and hence yield Gassmann triples in $S_n$ by Lemma~\ref{lem:reg-gassmann}) but non-isomorphic abelianizations of strictly different orders:
+\begin{enumerate}
+  \item \textbf{Order $n = 16$ ($p = 2$):} Let $H_1 = \Z/4\Z \times \Z/2\Z \times \Z/2\Z$ and let $H_2 = D_8 * C_4$ be the central product realized on $\Z/4\Z \times \Z/2\Z \times \Z/2\Z$ with multiplication
+  \[
+    (a_1, b_1, c_1) \cdot (a_2, b_2, c_2) = (a_1 + a_2 + 2 b_1 c_2 \bmod 4,\; b_1 + b_2 \bmod 2,\; c_1 + c_2 \bmod 2).
+  \]
+  Both $H_1$ and $H_2$ have element-order profile $\{1:1,\; 2:7,\; 4:8\}$, while $H_1^\ab \cong \Z/4\Z \oplus (\Z/2\Z)^2$ (order $16$) and $[H_2, H_2] = \langle (2,0,0) \rangle \cong \Z/2\Z$, so $H_2^\ab \cong (\Z/2\Z)^3$ (order $8$).
+  \item \textbf{Order $n = p^3$ (every odd prime $p \ge 3$):} Let $H_1^{(p)} = (\Z/p\Z)^3$ and let $H_2^{(p)} = \Heis_p$ be the Heisenberg group on $(\Z/p\Z)^3$ with multiplication
+  \[
+    (a_1, b_1, c_1) \cdot (a_2, b_2, c_2) = (a_1 + a_2 + b_1 c_2,\; b_1 + b_2,\; c_1 + c_2) \pmod p.
+  \]
+  By induction, $(a,b,c)^k = \bigl(ka + \binom{k}{2}bc,\; kb,\; kc\bigr) \pmod p$. Since $p$ is odd, $p \mid \binom{p}{2}$, so every non-identity element of $\Heis_p$ has order $p$. Both groups have element-order profile $\{1:1,\; p:p^3-1\}$, while $(H_1^{(p)})^\ab \cong (\Z/p\Z)^3$ (order $p^3$) and $[\Heis_p, \Heis_p] = \langle (1,0,0) \rangle \cong \Z/p\Z$, so $(\Heis_p)^\ab \cong (\Z/p\Z)^2$ (order $p^2$).
+\end{enumerate}
+\end{proposition}
+
+\begin{lemma}[{Gassmann $\implies$ $\Q[G]$-Module Isomorphism}]\label{lem:gassmann-iso}
+If $(G, H_1, H_2)$ is a Gassmann triple, then $\Q[G/H_1] \cong \Q[G/H_2]$ as $\Q[G]$-modules.
+\end{lemma}
+
+\begin{proof}
+The permutation character $\chi_{G/H}(g) = |(G/H)^g|$ satisfies $|H|\,\chi_{G/H}(g) = |\{x \in G : x^{-1}gx \in H\}| = |C_G(g)| \cdot |C_g \cap H|$ (since every $h \in C_g \cap H$ has $|C_G(h)| = |C_G(g)|$). Because $|H_1| = |H_2|$ (take $g = 1$) and $|C_g \cap H_1| = |C_g \cap H_2|$ for all $g \in G$, we have $\chi_{G/H_1} = \chi_{G/H_2}$. In characteristic $0$, finite-dimensional $\Q[G]$-modules are determined up to isomorphism by their characters (by Maschke's theorem and Wedderburn orthogonality), hence $\Q[G/H_1] \cong \Q[G/H_2]$.
+\end{proof}
+
+\section{The Barycentric Join Quotient $K_H = \Sd(G * G * G)/H$}
+
+For any finite group $G$ with $|G| \ge 2$, let $X_0(G) = G * G * G$ be the $3$-fold simplicial join: its vertices are $G \times \{0,1,2\}$, and its simplices are the nonempty subsets containing at most one vertex in each layer $G \times \{j\}$. Let $\widetilde{X}(G) = \Sd(G * G * G)$ be its first barycentric subdivision:
+\begin{itemize}
+  \item vertices of $\widetilde{X}(G)$ are the nonempty simplices $\sigma$ of $X_0(G)$;
+  \item $k$-simplices of $\widetilde{X}(G)$ ($k \in \{0,1,2\}$) are strictly increasing chains $\sigma_0 \subsetneq \cdots \subsetneq \sigma_k$, canonically oriented by strictly increasing dimension $\dim(\sigma_0) < \cdots < \dim(\sigma_k)$.
+\end{itemize}
+Left multiplication $h \cdot (g, j) = (hg, j)$ induces a simplicial $G$-action on $\widetilde{X}(G)$ preserving $\dim(\sigma)$ and hence preserving the canonical orientation of every simplex.
+
+\begin{theorem}[Strict Simplicial Quotient and $3$-Step Separation]\label{thm:strict-quotient}
+For every finite group $G$ and every subgroup $H \le G$:
+\begin{enumerate}
+  \item \textbf{Free $3$-step separation:} For every $h \in H \setminus \{1\}$ and every vertex $\sigma$ of $\widetilde{X}(G)$, $\sigma$ and $h\sigma$ are neither adjacent nor share a common neighbor in $\widetilde{X}(G)$, i.e.\ $d_{\widetilde{X}(G)}(\sigma, h\sigma) \ge 3$.
+  \item \textbf{Strict orbit-simplex uniqueness:} If $\sigma_0 \subsetneq \sigma_1$ and $h_0\sigma_0 \subsetneq h_1\sigma_1$ ($h_0, h_1 \in H$), then $h_0 = h_1$. Likewise, if $\sigma_0 \subsetneq \sigma_1 \subsetneq \sigma_2$ and $h_0\sigma_0 \subsetneq h_1\sigma_1 \subsetneq h_2\sigma_2$, then $h_0 = h_1 = h_2$.
+  \item Consequently, the $H$-orbit quotient $K_H := \widetilde{X}(G)/H$ is a genuine finite abstract $2$-dimensional simplicial complex with $f$-vector
+  \[
+    \bigl(f_0, f_1, f_2\bigr) \;=\; \frac{1}{|H|}\bigl(|G|^3 + 3|G|^2 + 3|G|,\; 6|G|^3 + 6|G|^2,\; 6|G|^3\bigr),
+  \]
+  and $\pi_H : \widetilde{X}(G) \to K_H$ is a regular simplicial covering of degree $|H|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every nonempty simplex $\sigma$ of $X_0(G)$ contains at least one vertex $(g, l)$ and at most one vertex in each layer $l \in \{0,1,2\}$.
+For (2), if $\sigma_0 \subsetneq \sigma_1$ and $h_0\sigma_0 \subsetneq h_1\sigma_1$, pick $(g,l) \in \sigma_0 \subset \sigma_1$. Then both $(h_0 g, l) \in h_0\sigma_0 \subset h_1\sigma_1$ and $(h_1 g, l) \in h_1\sigma_1$ lie in the same layer $l$ of $h_1\sigma_1$, so $h_0 g = h_1 g$, giving $h_0 = h_1$.
+For (1), $\dim(h\sigma) = \dim(\sigma)$ rules out adjacency and any chain $\sigma \subsetneq \tau \subsetneq h\sigma$ or $h\sigma \subsetneq \tau \subsetneq \sigma$. If $\sigma, h\sigma \subsetneq \tau$, picking $(g,l) \in \sigma$ yields $(g,l), (hg,l) \in \tau$, forcing $h = 1$; if $\tau \subsetneq \sigma, h\sigma$, picking $(g,l) \in \tau$ yields $(g,l), (hg,l) \in h\sigma$, again forcing $h = 1$.
+Thus distinct $H$-orbits of simplices have distinct sets of vertex orbits and no degenerate simplices occur, proving (3).
+\end{proof}
+
+\section{Combinatorial Sunada--Hodge Isospectrality and Integral Homology}
+
+\begin{theorem}[Combinatorial Sunada--Hodge Similarity]\label{thm:sunada-hodge}
+Let $G$ be a finite group acting freely and orientation-preservingly on a finite abstract simplicial complex $\widetilde{X}$ satisfying the strict quotient condition of Theorem~\ref{thm:strict-quotient}. If $(G, H_1, H_2)$ is a Gassmann triple, then for every degree $i \ge 0$, the unweighted combinatorial Hodge Laplacians $L_i(\widetilde{X}/H_1)$ and $L_i(\widetilde{X}/H_2)$ are $\Q$-similar: there exists an invertible rational linear map $\Theta_i : C_i(\widetilde{X}/H_2;\Q) \xrightarrow{\sim} C_i(\widetilde{X}/H_1;\Q)$ such that
+\[
+\Theta_i \circ L_i(\widetilde{X}/H_2) \;=\; L_i(\widetilde{X}/H_1) \circ \Theta_i.
+\]
+In particular, $\Spec(L_i(\widetilde{X}/H_1)) = \Spec(L_i(\widetilde{X}/H_2))$ (with multiplicities) and $\Tr(e^{-t L_i(\widetilde{X}/H_1)}) = \Tr(e^{-t L_i(\widetilde{X}/H_2)})$ for all $i \ge 0$ and all $t > 0$.
+\end{theorem}
+
+\begin{proof}
+Because $G$ preserves the canonical orientation, the $G$-action on $C_i(\widetilde{X};\Q)$ is orthogonal and commutes with $\partial_i$, $\partial_i^T$, and $L_i(\widetilde{X})$. For any subgroup $H \le G$, define the pullback $\iota_H : C_i(\widetilde{X}/H;\Q) \to C_i(\widetilde{X};\Q)^H$ by $(\iota_H u)(s) = u(\pi_H(s))$. Since every fiber $\pi_H^{-1}(y)$ has cardinality $|H|$, $\iota_H$ is a linear isomorphism satisfying $\langle \iota_H u, \iota_H v \rangle_{\widetilde{X}} = |H|\,\langle u, v \rangle_{\widetilde{X}/H}$ and intertwining $\partial_i$ and $\partial_i^T$, hence
+\[
+\iota_H \circ L_i(\widetilde{X}/H) \;=\; L_i(\widetilde{X}) \circ \iota_H \qquad (\forall i \ge 0).
+\]
+By Lemma~\ref{lem:gassmann-iso}, there is a $\Q[G]$-module isomorphism $\Phi : \Q[G/H_1] \xrightarrow{\sim} \Q[G/H_2]$. Under the canonical identification $M^H \cong \operatorname{Hom}_{\Q[G]}(\Q[G/H], M)$ applied to $M = C_i(\widetilde{X};\Q)$, $\Phi$ induces a linear isomorphism $\Psi_i : C_i(\widetilde{X};\Q)^{H_2} \xrightarrow{\sim} C_i(\widetilde{X};\Q)^{H_1}$ commuting with every $\Q[G]$-endomorphism of $C_i(\widetilde{X};\Q)$, and in particular with $L_i(\widetilde{X})$. Setting $\Theta_i := \iota_{H_1}^{-1} \circ \Psi_i \circ \iota_{H_2}$ gives $\Theta_i \circ L_i(\widetilde{X}/H_2) = L_i(\widetilde{X}/H_1) \circ \Theta_i$.
+\end{proof}
+
+\begin{theorem}[Integral First Homology $H_1(K_H;\Z) \cong H^\ab$]\label{thm:H1}
+For every finite group $G$ ($|G| \ge 2$) and every subgroup $H \le G$, the simplicial complex $K_H = \Sd(G * G * G)/H$ is connected and satisfies
+\[
+H_1(K_H; \Z) \;\cong\; H^\ab = H/[H,H],
+\]
+so $\beta_1(K_H) = 0$ and $T_1(K_H) \cong H^\ab$.
+\end{theorem}
+
+\begin{proof}
+Since $G * G * G$ is a $3$-fold join of discrete spaces of size $|G| \ge 2$, it is homotopy equivalent to a wedge of $(|G|-1)^3$ copies of $S^2$, hence simply connected ($\pi_1(\widetilde{X}(G)) = 1$). Because $\pi_H : \widetilde{X}(G) \to K_H$ is a regular covering with deck group $H$, $\pi_1(K_H) \cong H$ and by Hurewicz $H_1(K_H;\Z) \cong H^\ab$.
+
+We also give a purely algebraic chain-level proof of the surjection $H_1(K_H;\Z) \twoheadrightarrow H^\ab$ (the cocycle boundary and loop-evaluation calculations are formalized in \texttt{IntegralHomology.lean}; the Lean project does not define the homology group or prove this isomorphism): choose a right-coset section $s : G \to G$ with $s(hg) = s(g)$ and $\alpha(g) := g s(g)^{-1} \in H$, let $g_0(\sigma) \in G$ be the first-layer element of $\sigma \in \widetilde{X}(G)_0$, and for any homomorphism $\chi : H \to A$ into an abelian group $A$, define the $1$-cochain
+\[
+\omega(\sigma_0, \sigma_1) := \chi(\alpha(g_0(\sigma_1))) - \chi(\alpha(g_0(\sigma_0))).
+\]
+Because $\alpha(hg) = h\,\alpha(g)$, $\omega$ is $H$-invariant and descends to $C_1(K_H;\Z) \to A$; it telescopes to $0$ on every $2$-simplex boundary $\partial_2(\sigma_0 \subsetneq \sigma_1 \subsetneq \sigma_2)$; and on the closed $4$-edge loop $(1,0) \to \{(1,0),(1,1)\} \to (1,1) \to \{(h,0),(1,1)\} \to (h,0) \equiv (1,0)$ in $K_H$, $\omega$ evaluates to $\chi(h)$.
+\end{proof}
+
+\begin{corollary}[Affirmative Resolution of MathOverflow 516263]\label{cor:main}
+Combining Proposition~\ref{prop:gassmann-families} and Theorems~\ref{thm:strict-quotient}--\ref{thm:H1} yields:
+\begin{itemize}
+  \item for $p = 2$, finite $2$-dimensional simplicial complexes $K_1, K_2$ with $L_i(K_1) \sim_\Q L_i(K_2)$ for all $i \ge 0$, yet $T_1(K_1) \cong \Z/4\Z \oplus (\Z/2\Z)^2$ ($|T_1|=16$) and $T_1(K_2) \cong (\Z/2\Z)^3$ ($|T_1|=8$);
+  \item for every odd prime $p \ge 3$, finite $2$-dimensional simplicial complexes $K_1^{(p)}, K_2^{(p)}$ with $L_i(K_1^{(p)}) \sim_\Q L_i(K_2^{(p)})$ for all $i \ge 0$, yet $T_1(K_1^{(p)}) \cong (\Z/p\Z)^3$ ($|T_1|=p^3$) and $T_1(K_2^{(p)}) \cong (\Z/p\Z)^2$ ($|T_1|=p^2$).
+\end{itemize}
+\end{corollary}
+
+\section{Negative Case: Spectral Rigidity for $\Q$-Acyclic $2$-Complexes}
+
+To address Q2 and explain why $\beta_2(K_H) = \frac{|G|^3 - 3|G|^2 + 3|G|}{|H|} - 1 > 0$ is unavoidable in our examples, we prove a sharp rigidity theorem in the $\Q$-acyclic regime.
+
+\begin{theorem}[Spectral Rigidity of Torsion Order for $\Q$-Acyclic $2$-Complexes]\label{thm:rigidity}
+Let $K$ be a connected finite $2$-dimensional abstract simplicial complex that is $\Q$-acyclic ($\beta_0(K) = 1$, $\beta_1(K) = \beta_2(K) = 0$). Then the order $|T_1(K)|$ of the integral homology torsion is uniquely determined by $\Spec(L_0(K))$ and $\Spec(L_2(K))$ via
+\[
+|T_1(K)|^2 \;=\; \frac{f_0(K)\,\det(L_2(K))}{\operatorname{Det}'(L_0(K))},
+\]
+where $\operatorname{Det}'(L_0(K))$ is the product of the $f_0(K) - 1$ nonzero eigenvalues of $L_0(K)$. In particular, if $|T_1(K)|$ is squarefree (e.g.\ $T_1 = 0, \Z/2\Z, \Z/3\Z, \Z/6\Z$, such as $\R P^2$), then $T_1(K)$ is completely determined up to isomorphism by the Hodge spectra.
+\end{theorem}
+
+\begin{proof}
+Since $K$ is connected with $\beta_1 = \beta_2 = 0$, we have $f_2 = f_1 - f_0 + 1$, $\operatorname{Im}(\partial_1) = \Z^{f_0}_0 = \{x \in \Z^{f_0} : \sum_v x_v = 0\}$, and $\partial_2 : \Z^{f_2} \to \ker(\partial_1) \subset \Z^{f_1}$ is injective with finite cokernel $T_1(K) = H_1(K;\Z)$. Let $B$ be a $\Z$-basis matrix for the saturated sublattice $\ker(\partial_1) \subset \Z^{f_1}$; then $\partial_2 = B U$ for an $f_2 \times f_2$ integer matrix $U$ with $|\det U| = |T_1(K)|$, so
+\[
+\det(L_2(K)) = \det(\partial_2^T \partial_2) = (\det U)^2 \det(B^T B) = |T_1(K)|^2 \det(B^T B).
+\]
+By orthogonality of $\ker(\partial_1)$ and $\operatorname{Im}(\partial_1^T)$ (or the Cauchy--Binet / Kirchhoff matrix-tree theorem), $\det(B^T B)$ equals the number of spanning trees $\kappa(K^{(1)}) = \operatorname{Det}'(L_0(K))/f_0(K)$ of the $1$-skeleton $K^{(1)}$. Rearranging gives $|T_1(K)|^2 = f_0(K)\det(L_2(K))/\operatorname{Det}'(L_0(K))$.
+\end{proof}
+
+For the minimal $6$-vertex triangulation $\R P^2_6$ ($f=(6,15,10)$, $T_1 = \Z/2\Z$), we have $\operatorname{Det}'(L_0) = 6^5 = 7776$ and $\det(L_2) = 5184$, giving $6 \cdot 5184 / 7776 = 4 = 2^2$. In contrast, for $K_{H_r} = \Sd(G*G*G)/H_r$, $\beta_2(K_{H_r}) > 0$, so the harmonic $H_2$-regulator absorbs the torsion ratio $|T_1(K_{H_1})|/|T_1(K_{H_2})|$ without altering $\Spec(L_i)$.
+
+\section{Lean~4.36.0 Partial Formalization and Independent Python Checks}
+
+The submitted Lean archive contains 1,358 lines and 58 declarations in its supplied snapshot. Its accompanying README reports \texttt{lake build} 14/14 passing, with no Mathlib dependency and no \texttt{sorry}. A source-level coverage audit shows that the archive proves selected supporting statements, not the complete main theorem. The repository CI separately replays the build and the finite Python checks.
+
+\begin{table}[!htbp]
+\centering
+\caption{Actual scope of the supplied Lean~4.36.0 project.}
+\label{tab:lean}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Module & Actually formalized content \\
+\midrule
+\texttt{FiniteGroup.lean} & Finite-group operations; selected order-profile and commutator facts for the order-$16$ pair; power and non-abelian calculations for the odd-$p$ Heisenberg multiplication. The general regular-embedding-to-Gassmann argument and the complete odd-$p$ group comparison are not proved. \\
+\texttt{SimplicialJoin.lean} & The abstract join-simplex representation, left action, dimension preservation, three-step separation and strict-chain uniqueness lemmas. It does not construct the quotient complex or its covering map. \\
+\texttt{HodgeSunada.lean} & Abstract chain-complex Hodge operators, regular-covering pullback intertwinings, and a conditional similarity construction whose module isomorphisms and intertwining maps are assumptions. \\
+\texttt{IntegralHomology.lean} & A concrete $\operatorname{AGL}_1(\Z/8\Z)$ Gassmann triple; coset-section and cocycle boundary/loop-evaluation identities; two finite arithmetic checks. It does not define simplicial homology or prove $H_1(K_H;\Z)\cong H^\ab$. \\
+\texttt{Main.lean} & A conjunction of the above component statements, including conditional covering intertwinings and finite arithmetic identities; it is not an end-to-end formalization of the paper's main theorem. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In particular, the Lean project does not formalize (i) the general Gassmann permutation-module isomorphism and its application to the proposed subgroup pairs, (ii) the construction and covering verification for $K_H=\Sd(G*G*G)/H$, (iii) the topological identification $H_1(K_H;\Z)\cong H^\ab$, or (iv) the instantiation of the abstract similarity lemma for the quotient Hodge Laplacians. Thus the reported successful build establishes compilation of the supplied declarations, not formal verification of the complete mathematical argument.
+
+The independent Python script \texttt{verify\_mo516263.py} passes all five supplied suites, including one concrete $32$-element Gassmann example, small cyclic quotient examples, exact characteristic-polynomial comparisons, and finite determinant checks. These finite tests are reproducibility checks and do not prove the general all-prime construction.
+
+\begin{thebibliography}{9}
+\bibitem{MO516263}
+T.~Park, \emph{Can two simplicial complexes have identical Hodge spectra but different integral homology torsion?}, MathOverflow Question 516263, October 22, 2026. \url{https://mathoverflow.net/questions/516263/can-two-simplicial-complexes-have-identical-hodge-spectra-but-different-integral}
+
+\bibitem{BartelPage2016}
+A.~Bartel and A.~Page, \emph{Torsion homology and regulators of isospectral manifolds}, Journal of Topology \textbf{9} (2016), no.~4, 1237--1256.
+
+\bibitem{Sunada1985}
+T.~Sunada, \emph{Riemannian coverings and isospectral manifolds}, Annals of Mathematics \textbf{121} (1985), no.~1, 169--186.
+
+\bibitem{DKM2009}
+A.~M.~Duval, C.~J.~Klivans, and J.~L.~Martin, \emph{Simplicial matrix-tree theorems}, Transactions of the American Mathematical Society \textbf{361} (2009), no.~11, 6073--6114.
+\end{thebibliography}
+
+\end{document}

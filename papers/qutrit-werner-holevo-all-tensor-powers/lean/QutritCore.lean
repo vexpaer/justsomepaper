@@ -897,4 +897,47 @@ theorem extension_hierarchy_uniform
   by_contra hxU
   exact Set.disjoint_left.mp hN ⟨hx.1,hxU⟩ (hanti hn hx.2)
 
+
+/-- Integer coefficients of the regrouped n-copy determinant tensor. -/
+def eTensor {n : ℕ} (a b c : Fin n → Fin 3) : ℤ :=
+  ∏ i : Fin n, eps (a i).val (b i).val (c i).val
+
+/-- Twice the unnormalized one-copy antisymmetric projector kernel. -/
+def oneCopyKernel (a b c d : Fin 3) : ℤ :=
+  (if a = c ∧ b = d then 1 else 0) -
+  (if a = d ∧ b = c then 1 else 0)
+
+/-- All-copy contraction of the third tensor party; arbitrary copy count
+    and arbitrary tensor-product basis indices. -/
+theorem tensor_wedge_contraction (n : ℕ) (a b c d : Fin n → Fin 3) :
+    (∑ z : Fin n → Fin 3, eTensor a b z * eTensor c d z) =
+    ∏ i : Fin n, oneCopyKernel (a i) (b i) (c i) (d i) := by
+  calc
+    _ = ∑ z : Fin n → Fin 3, ∏ i : Fin n,
+        eps (a i).val (b i).val (z i).val *
+        eps (c i).val (d i).val (z i).val := by
+      apply Finset.sum_congr rfl
+      intro z _
+      simp only [eTensor,Finset.prod_mul_distrib]
+    _ = ∏ i : Fin n, ∑ k : Fin 3,
+        eps (a i).val (b i).val k.val *
+        eps (c i).val (d i).val k.val := by
+      rw [Fintype.prod_sum]
+    _ = _ := by
+      apply Finset.prod_congr rfl
+      intro i _
+      have h := wedge_contraction (a i) (b i) (c i) (d i)
+      rw [sumN_eq_sum_fin] at h
+      exact h
+
+/-- Exact all-copy Choi kernel identity after the 2^n normalization.
+    The remaining channel bridge is the optimization over complex unit vectors. -/
+theorem tensor_choi_kernel (n : ℕ) (a b c d : Fin n → Fin 3) :
+    (∑ z : Fin n → Fin 3, (eTensor a b z:ℝ)*(eTensor c d z:ℝ))/(2:ℝ)^n =
+      ∏ i : Fin n, (oneCopyKernel (a i) (b i) (c i) (d i):ℝ)/2 := by
+  have h := congrArg (fun x : ℤ => (x:ℝ)) (tensor_wedge_contraction n a b c d)
+  push_cast at h
+  rw [h]
+  simp [Finset.prod_div_distrib]
+
 end QutritWernerHolevo

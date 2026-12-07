@@ -29,3 +29,5 @@ import QutritCore
 #print axioms QutritWernerHolevo.df_pair_from_polarized
 #print axioms QutritWernerHolevo.calibrated_gate_integral
 #print axioms QutritWernerHolevo.extension_hierarchy_uniform
+#print axioms QutritWernerHolevo.tensor_wedge_contraction
+#print axioms QutritWernerHolevo.tensor_choi_kernel

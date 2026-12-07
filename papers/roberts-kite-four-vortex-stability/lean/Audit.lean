@@ -619,3 +619,9 @@ import C1Global
 #print axioms KiteDynamics.c1_analytic_order_six_full_derivatives
 #print axioms KiteDynamics.c1_order_bounded_scale
 #print axioms KiteDynamics.c1_hopf_physical_normal_form_full_derivative_orders
+
+#print axioms KiteDynamics.c1_canonical_field_as_clm
+#print axioms KiteDynamics.c1_canonical_remainder_field_orders
+#print axioms KiteDynamics.c1_canonical_field_perturbation_orders
+#print axioms KiteDynamics.c1_canonical_field_perturbation_scaled
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_field_perturbation

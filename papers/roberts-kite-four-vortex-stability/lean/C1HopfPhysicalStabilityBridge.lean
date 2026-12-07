@@ -367,8 +367,7 @@ theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
       funext j
       change (if j < n+1 then 0 else p j) (fun _ => y) = p j (fun _ => y)
       by_cases hj : j < n+1
-      · rw [if_pos hj, hterm j hj y]
-        rfl
+      · rw [if_pos hj, hterm j hj y] <;> rfl
       · rw [if_neg hj]
     rw [heq]
     exact hr.hasSum hy
@@ -505,5 +504,191 @@ theorem c1_hopf_physical_normal_form_full_derivative_orders :
   have hD := c1_analytic_order_six_full_derivatives hRanalytic hR
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
   simpa [R,m,s,ω] using hD
+
+
+/-- The constant canonical Poisson operator, acting directly on the
+Fréchet derivative of the Hamiltonian. -/
+noncomputable def c1CanonicalPoissonCLM : (C1Phase →L[ℝ] ℝ) →L[ℝ] C1Phase :=
+  let E := fun i : Fin 4 => ContinuousLinearMap.apply ℝ ℝ (Pi.single i (1:ℝ))
+  ContinuousLinearMap.pi ![E 2,E 3,-E 0,-E 1]
+
+theorem c1_canonical_field_as_clm (H : C1Phase → ℝ) :
+    c1CanonicalHamiltonianField H = c1CanonicalPoissonCLM ∘ fderiv ℝ H := by
+  funext x i
+  fin_cases i <;> simp [c1CanonicalPoissonCLM,c1CanonicalHamiltonianField,Function.comp_def]
+
+/-- The true canonical vector field produced by an analytic sixth-order
+energy remainder is fifth order; its full Jacobian is fourth order. -/
+theorem c1_canonical_remainder_field_orders {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6) :
+    (c1CanonicalHamiltonianField R =O[𝓝 0] fun x => ‖x‖ ^ (5 : ℕ)) ∧
+      (fderiv ℝ (c1CanonicalHamiltonianField R) =O[𝓝 0]
+        fun x => ‖x‖ ^ (4 : ℕ)) := by
+  obtain ⟨hD,hDD⟩ := c1_analytic_order_six_full_derivatives hA hR
+  let P := c1CanonicalPoissonCLM
+  have hfield : c1CanonicalHamiltonianField R = P ∘ fderiv ℝ R :=
+    c1_canonical_field_as_clm R
+  obtain ⟨A,hApos,hA'⟩ := hD.exists_pos
+  obtain ⟨B,hBpos,hB'⟩ := hDD.exists_pos
+  constructor
+  · apply IsBigO.of_bound (‖P‖ * A)
+    filter_upwards [isBigOWith_iff.mp hA'] with x hx
+    rw [hfield]
+    change ‖P (fderiv ℝ R x)‖ ≤ ‖P‖ * A * ‖‖x‖ ^ (5 : ℕ)‖
+    calc
+      ‖P (fderiv ℝ R x)‖ ≤ ‖P‖ * ‖fderiv ℝ R x‖ := P.le_opNorm _
+      _ ≤ ‖P‖ * (A * ‖‖x‖ ^ (5 : ℕ)‖) :=
+        mul_le_mul_of_nonneg_left hx (norm_nonneg _)
+      _ = ‖P‖ * A * ‖‖x‖ ^ (5 : ℕ)‖ := by ring
+  · apply IsBigO.of_bound (‖P‖ * B)
+    filter_upwards [isBigOWith_iff.mp hB', hA.fderiv.eventually_analyticAt] with x hx ha
+    rw [hfield, P.fderiv_comp_left ha.differentiableAt]
+    calc
+      ‖P ∘L fderiv ℝ (fderiv ℝ R) x‖ ≤ ‖P‖ * ‖fderiv ℝ (fderiv ℝ R) x‖ :=
+        P.opNorm_comp_le _
+      _ ≤ ‖P‖ * (B * ‖‖x‖ ^ (4 : ℕ)‖) :=
+        mul_le_mul_of_nonneg_left hx (norm_nonneg _)
+      _ = ‖P‖ * B * ‖‖x‖ ^ (4 : ℕ)‖ := by ring
+
+/-- The difference between the exact and truncated Hamiltonian vector
+fields, and between their Jacobians, is controlled on the actual
+neighborhood. No invariance of the truncated angular momentum under the
+exact flow is assumed. -/
+theorem c1_canonical_field_perturbation_orders {E N : C1Phase → ℝ}
+    (hE : AnalyticAt ℝ E 0) (hN : AnalyticAt ℝ N 0)
+    (hR : C1ScalarOrder (fun x => E x - N x) 6) :
+    ((fun x => c1CanonicalHamiltonianField E x - c1CanonicalHamiltonianField N x)
+      =O[𝓝 0] fun x => ‖x‖ ^ (5 : ℕ)) ∧
+    ((fun x => fderiv ℝ (c1CanonicalHamiltonianField E) x -
+      fderiv ℝ (c1CanonicalHamiltonianField N) x)
+      =O[𝓝 0] fun x => ‖x‖ ^ (4 : ℕ)) := by
+  let R : C1Phase → ℝ := fun x => E x - N x
+  have hRa : AnalyticAt ℝ R 0 := hE.sub hN
+  obtain ⟨hX,hDX⟩ := c1_canonical_remainder_field_orders hRa hR
+  have hEq : c1CanonicalHamiltonianField R =ᶠ[𝓝 0]
+      fun x => c1CanonicalHamiltonianField E x - c1CanonicalHamiltonianField N x := by
+    filter_upwards [hE.eventually_analyticAt,hN.eventually_analyticAt] with x he hn
+    rw [c1_canonical_field_as_clm R,c1_canonical_field_as_clm E,c1_canonical_field_as_clm N]
+    change c1CanonicalPoissonCLM (fderiv ℝ (fun x => E x - N x) x) =
+      c1CanonicalPoissonCLM (fderiv ℝ E x) - c1CanonicalPoissonCLM (fderiv ℝ N x)
+    rw [fderiv_sub he.differentiableAt hn.differentiableAt,map_sub]
+  have hEa : AnalyticAt ℝ (c1CanonicalHamiltonianField E) 0 := by
+    rw [c1_canonical_field_as_clm]
+    exact (c1CanonicalPoissonCLM.analyticAt _).comp hE.fderiv
+  have hNa : AnalyticAt ℝ (c1CanonicalHamiltonianField N) 0 := by
+    rw [c1_canonical_field_as_clm]
+    exact (c1CanonicalPoissonCLM.analyticAt _).comp hN.fderiv
+  have hDEq : fderiv ℝ (c1CanonicalHamiltonianField R) =ᶠ[𝓝 0]
+      fun x => fderiv ℝ (c1CanonicalHamiltonianField E) x -
+        fderiv ℝ (c1CanonicalHamiltonianField N) x := by
+    filter_upwards [hEq.fderiv (𝕜 := ℝ),hEa.eventually_analyticAt,
+      hNa.eventually_analyticAt] with x hx he hn
+    rw [hx,fderiv_sub he.differentiableAt hn.differentiableAt]
+  exact ⟨hX.congr' hEq EventuallyEq.rfl,hDX.congr' hDEq EventuallyEq.rfl⟩
+
+/-- Uniform field and Jacobian error bounds on shrinking bounded
+neighborhoods, with the same positive constants and scale range. -/
+theorem c1_canonical_field_perturbation_scaled {E N : C1Phase → ℝ}
+    (hE : AnalyticAt ℝ E 0) (hN : AnalyticAt ℝ N 0)
+    (hR : C1ScalarOrder (fun x => E x - N x) 6) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖c1CanonicalHamiltonianField E (t • y) -
+          c1CanonicalHamiltonianField N (t • y)‖ ≤ C*t^5 ∧
+        ‖fderiv ℝ (c1CanonicalHamiltonianField E) (t • y) -
+          fderiv ℝ (c1CanonicalHamiltonianField N) (t • y)‖ ≤ C*t^4 := by
+  obtain ⟨hX,hDX⟩ := c1_canonical_field_perturbation_orders hE hN hR
+  obtain ⟨A,α,hA,hα,h1⟩ := c1_order_bounded_scale hX hM
+  obtain ⟨B,β,hB,hβ,h2⟩ := c1_order_bounded_scale hDX hM
+  refine ⟨max A B,min α β,lt_of_lt_of_le hA (le_max_left _ _),
+    lt_min hα hβ,?_⟩
+  intro t ht hδ y hy
+  exact ⟨(h1 t ht (lt_of_lt_of_le hδ (min_le_left _ _)) y hy).trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)),
+    (h2 t ht (lt_of_lt_of_le hδ (min_le_right _ _)) y hy).trans
+      (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))⟩
+
+
+/-- Uniform C1 field perturbation bounds for the exact physical Hopf Hamiltonian and its quartic model. -/
+theorem c1_hopf_physical_normal_form_field_perturbation :
+    ∃ k l : ℝ, k ∈ c1K ∧ l ∈ c1L ∧ hopfWindowL.contains l ∧ kiteCurve k l = 0 ∧
+      let s := c1ReducedTrace k l / 2
+      0 < s ∧
+      ∃ Θ : C1Phase → C1Phase, Θ 0 = 0 ∧ AnalyticAt ℝ Θ 0 ∧
+        fderiv ℝ Θ 0 = ContinuousLinearMap.id ℝ C1Phase ∧
+        (∀ᶠ z in 𝓝 (0 : C1Phase), ∀ u v : C1Phase,
+          c1SectionTwoForm (kiteCirculation k l)
+            (fderiv ℝ Θ z u) (fderiv ℝ Θ z v) =
+          c1SectionTwoForm (kiteCirculation k l) u v) ∧
+        ∃ L : C1Phase ≃ₗ[ℝ] C1Phase,
+          (∀ u v : C1Phase, c1SectionTwoForm (kiteCirculation k l) (L u) (L v) =
+            u 0*v 2 + u 1*v 3 - u 2*v 0 - u 3*v 1) ∧
+          (∀ x : C1Phase, c1PhysicalMatrix k l *ᵥ L x =
+            L (c1HopfNormalizedMatrix (Real.sqrt s) *ᵥ x)) ∧
+          ∃ c a b d : ℝ, 0 < a ∧
+            let E : C1Phase → ℝ := fun z =>
+              c1SectionEnergy (kiteCirculation k l) k l (Θ (L z))
+            let N : C1Phase → ℝ := fun z =>
+              c + c1HopfNormalQuadratic (Real.sqrt s) z +
+                eval z (c1HopfStandardQuartic false a b d)
+            ∀ M : ℝ, 0 ≤ M → ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+              ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+                ‖c1CanonicalHamiltonianField E (t • y) -
+                  c1CanonicalHamiltonianField N (t • y)‖ ≤ C*t^5 ∧
+                ‖fderiv ℝ (c1CanonicalHamiltonianField E) (t • y) -
+                  fderiv ℝ (c1CanonicalHamiltonianField N) (t • y)‖ ≤ C*t^4 := by
+  obtain ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,hLsym,hLd,hFlow,
+    c,a,b,d,hpos,hrem⟩ := c1_hopf_physical_analytic_standard_normal_form false
+  let m := kiteCirculation k l
+  let s := c1ReducedTrace k l / 2
+  let R : C1Phase → ℝ := fun x =>
+    c1SectionEnergy m k l (Θ (L x)) -
+      (c + c1HopfNormalQuadratic (Real.sqrt s) x +
+        eval x (c1HopfStandardQuartic false a b d))
+  have hz : CollisionFree (kite k l) := kite_collisionFree ((c1_rotation_nonzero hk hl).1.ne')
+  have hLanalytic : AnalyticAt ℝ (fun x : C1Phase => L x) 0 :=
+    L.toLinearMap.toContinuousLinearMap.analyticAt 0
+  have hΘa' : AnalyticAt ℝ Θ (L 0) := by
+    simpa only [map_zero] using hΘa
+  have hΘL : AnalyticAt ℝ (fun x : C1Phase => Θ (L x)) 0 := hΘa'.comp hLanalytic
+  have hzero : (Θ ∘ L) 0 = 0 := by simp [hΘ0]
+  have hbase : AnalyticAt ℝ (c1SectionEnergy m k l) ((Θ ∘ L) 0) := by
+    rw [hzero]
+    exact c1_section_energy_analytic_at_kite hz
+  have hE : AnalyticAt ℝ (fun x => c1SectionEnergy m k l (Θ (L x))) 0 :=
+    hbase.comp hΘL
+  let ω := Real.sqrt s
+  let Q2 : C1Poly :=
+    C (1/2) * (X 2)^2 + C (1/2) * (X 3)^2 +
+      C ω * (X 0 * X 3 - X 1 * X 2)
+  have hQ2eq : (fun x : C1Phase => c1HopfNormalQuadratic ω x) =
+      fun x => eval x Q2 := by
+    funext x
+    simp [Q2, c1HopfNormalQuadratic]
+    ring
+  have hQ : AnalyticAt ℝ (fun x => c1HopfNormalQuadratic ω x) 0 := by
+    rw [hQ2eq]
+    exact c1_eval_analytic Q2 0
+  have hP : AnalyticAt ℝ
+      (fun x => eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    c1_eval_analytic _ 0
+  have hN : AnalyticAt ℝ
+      (fun x => c + c1HopfNormalQuadratic ω x +
+        eval x (c1HopfStandardQuartic false a b d)) 0 :=
+    (analyticAt_const.add hQ).add hP
+  have hR_eq : R =
+      (fun x => c1SectionEnergy m k l (Θ (L x))) -
+        (fun x => c + c1HopfNormalQuadratic (Real.sqrt s) x +
+          eval x (c1HopfStandardQuartic false a b d)) := by
+    funext x
+    rfl
+  have hRanalytic : AnalyticAt ℝ R 0 := by
+    rw [hR_eq]
+    simpa only [ω] using hE.sub hN
+  have hR : C1ScalarOrder R 6 := by
+    simpa [R,m,s,ω] using hrem
+  refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
+  intro M hM
+  exact c1_canonical_field_perturbation_scaled hE hN hR hM
 
 end KiteDynamics

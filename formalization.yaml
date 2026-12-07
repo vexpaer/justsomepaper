@@ -1,41 +1,35 @@
 version: v0.4
 project:
-  name: Deterministic zombie number can decrease when attaching a leaf
-  description: For finite connected graphs, a single pendant attachment cannot increase the deterministic
-    zombie number and preserves one-zombie winnability. An explicit finite example falls from three to
-    two; no global minimality or first-disproof claim.
+  name: Signed walks on tiled rectangles and higher-order Fibonacci self-convolutions
+  description: Walk parity and exact reduced-denominator identities
   authors:
-  - Vexpaer
+  - Ximing Wang
   responsible_maintainers:
-  - Vexpaer
+  - Ximing Wang
   license: MIT
 classification:
   arxiv:
   - math.CO
   msc2020:
-  - 05C57
+  - 11B39
 sources:
-- title: A note on deterministic zombies
-  id: https://arxiv.org/abs/2008.03587v3
-  authors:
-  - Valentin Bartier
-  - Laurine Bénéteau
-  - Marthe Bonamy
-  - Hoang La
-  - Jonathan Narboni
+- title: Walks in Tiled Rectangles and Self-Convolutions of Higher-Order Fibonacci
+    Numbers
+  id: https://cs.uwaterloo.ca/journals/JIS/VOL29/Slavik/slavik4.pdf#page=13
   relationship: background
-- title: Pinned original Lean implementation
-  id: https://github.com/vexpaer/justsomepaper/blob/1d6fdae528a84b91b1aa8ee8c9c52231dbab25e8/formalizations/bartier-deterministic-zombies-pendant/original.zip
+- title: Pinned substantive Lean development
+  id: https://github.com/vexpaer/justsomepaper/blob/305879b9a2712dc5c124311d758df0f9cf984492/papers/higher-order-fib-convolutions/HigherOrderFibConvolutions.lean
   relationship: adapts
-  note: Pinned upstream source; this snapshot contains the authorized Lean development itself, not only
-    a comparison wrapper.
-- title: Prior cactus counterexample, verification summary
-  id: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification_astra/SUMMARY.md
-  relationship: background
+  type: formalization
+  note: Original Lean Git blob 04cafe0f6d1214cd4d318eb1eb8ec7b95b75d39f; MIT authorized
+    for this source and isolated derivative Lean only. Cited mathematics, Mathlib,
+    PDF and manuscript rights are separate.
 status:
-  scope: For finite connected graphs, a single pendant attachment cannot increase the deterministic zombie
-    number and preserves one-zombie winnability. An explicit finite example falls from three to two; no
-    global minimality or first-disproof claim.
+  scope: All-order signed-walk formula, integer polynomial Bézout and convolution
+    identities, and the stated denominator reduction and coprimality conditions. The
+    signed-walk Lean model is a combinatorial sum over upward-step positions. The
+    discriminant quantity is represented by its integer formula rather than a separate
+    abstract polynomial-discriminant equivalence. Credits Jan Sedlák and Antonín Slavík.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -47,27 +41,57 @@ automation:
   - method: agent
     models: []
     framework: OpenAI assistant
-    tool_setup: Existing AI-assisted Lean source reorganized to a standalone Challenge and matching Solution;
-      local Lean builds and transitive axiom audit. No external proof implementation redistributed.
+    tool_setup: Existing AI-assisted Lean ported and privately packaged with independent
+      finite arithmetic replay.
   spend_usd: not tracked
+  notes: Original formalization AI-assisted; this pack was built, split and audited
+    with OpenAI assistance. Ximing Wang maintains the isolated Lean snapshot and authorized
+    MIT redistribution of the included Lean.
 review:
   status: self-assessed
-  notes: Local Lean 4.36.0 build and standard-axiom audit; all listed theorem statements checked against
-    the proof-side declarations. No official registry verification or submission.
+  notes: Locally built and audited; no official Palomar preflight or submission.
 alignment:
-  namespace: ZombiePendant
+  namespace: HigherOrderFibConvolutions
   statements:
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_addPendant
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.odd_length_even_eq_odd
+    lean: HigherOrderFibConvolutions.odd_length_even_eq_odd
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.even_sub_odd_formula
+    lean: HigherOrderFibConvolutions.even_sub_odd_formula
     module: Solution
     status: proved
-  - source: Matching selected theorem in original Lean project.
-    lean: ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.tribonacci_even_sub_odd
+    lean: HigherOrderFibConvolutions.tribonacci_even_sub_odd
     module: Solution
     status: proved
-repository:
-  role: substantive-development
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.discMag_mul_sq
+    lean: HigherOrderFibConvolutions.discMag_mul_sq
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.bezout_identity_Q
+    lean: HigherOrderFibConvolutions.bezout_identity_Q
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.self_convolution_discriminant_identity
+    lean: HigherOrderFibConvolutions.self_convolution_discriminant_identity
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.minimal_denominator_coprime
+    lean: HigherOrderFibConvolutions.minimal_denominator_coprime
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.slavik_denominators
+    lean: HigherOrderFibConvolutions.slavik_denominators
+    module: Solution
+    status: proved
+  - source: Original pinned Lean declaration HigherOrderFibConvolutions.self_convolution_minimal_denominator_identity
+    lean: HigherOrderFibConvolutions.self_convolution_minimal_denominator_identity
+    module: Solution
+    status: proved
+fidelity:
+  divergences: All-order signed-walk formula, integer polynomial Bézout and convolution
+    identities, and the stated denominator reduction and coprimality conditions. The
+    signed-walk Lean model is a combinatorial sum over upward-step positions. The
+    discriminant quantity is represented by its integer formula rather than a separate
+    abstract polynomial-discriminant equivalence. Credits Jan Sedlák and Antonín Slavík.

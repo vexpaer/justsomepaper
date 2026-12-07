@@ -2,13 +2,35 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "HigherOrderFibConvolutions.odd_length_even_eq_odd",
+    "HigherOrderFibConvolutions.even_sub_odd_formula",
+    "HigherOrderFibConvolutions.tribonacci_even_sub_odd",
+    "HigherOrderFibConvolutions.discMag_mul_sq",
+    "HigherOrderFibConvolutions.bezout_identity_Q",
+    "HigherOrderFibConvolutions.self_convolution_discriminant_identity",
+    "HigherOrderFibConvolutions.minimal_denominator_coprime",
+    "HigherOrderFibConvolutions.slavik_denominators",
+    "HigherOrderFibConvolutions.self_convolution_minimal_denominator_identity"
   ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "HigherOrderFibConvolutions.tilingCount",
+    "HigherOrderFibConvolutions.tInt",
+    "HigherOrderFibConvolutions.evenWalks",
+    "HigherOrderFibConvolutions.oddWalks",
+    "HigherOrderFibConvolutions.Q_poly",
+    "HigherOrderFibConvolutions.discMag",
+    "HigherOrderFibConvolutions.S_poly",
+    "HigherOrderFibConvolutions.R_poly",
+    "HigherOrderFibConvolutions.q_poly",
+    "HigherOrderFibConvolutions.U_raw",
+    "HigherOrderFibConvolutions.V_raw",
+    "HigherOrderFibConvolutions.U_poly",
+    "HigherOrderFibConvolutions.V_poly",
+    "HigherOrderFibConvolutions.D_min"
   ]
 }

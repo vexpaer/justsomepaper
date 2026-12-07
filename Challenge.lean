@@ -1,106 +1,98 @@
 module
-
+public import Mathlib.Tactic
+public import Mathlib.Data.List.Perm.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Int.GCD
 @[expose] public section
 
-namespace ZombiePendant
+namespace HigherOrderFibConvolutions
+open Finset Polynomial PowerSeries
+def tilingCount (m : ℕ) : ℕ → ℕ
+  | 0 => 1
+  | n + 1 =>
+    (Finset.Icc 1 (min m (n + 1))).attach.sum fun k => tilingCount m (n + 1 - k.1)
+termination_by n => n
+decreasing_by
+  have hk := (Finset.mem_Icc.mp k.2).1
+  omega
 
+def tInt (m : ℕ) (n : ℤ) : ℤ :=
+  if 0 ≤ n then (tilingCount m n.toNat : ℤ) else 0
 
-/-- A finite simple undirected graph on vertex set `Fin n`. -/
-structure FinGraph (n : Nat) where
-  adj : Fin n → Fin n → Bool
-  symm : ∀ u v, adj u v = adj v u
-  irrefl : ∀ u, adj u u = false
+def evenWalks (m n : ℕ) : ℕ :=
+  ∑ j ∈ Finset.range (n / 2 + 1), tilingCount m (2 * j) * tilingCount m (n - 2 * j)
 
-namespace FinGraph
+def oddWalks (m n : ℕ) : ℕ :=
+  ∑ j ∈ Finset.range ((n + 1) / 2), tilingCount m (2 * j + 1) * tilingCount m (n - (2 * j + 1))
 
-variable {n : Nat}
-def HasWalk (G : FinGraph n) : Nat → Fin n → Fin n → Prop
-  | 0, u, v => u = v
-  | d + 1, u, v => ∃ w : Fin n, G.adj u w = true ∧ G.HasWalk d w v
+noncomputable def Q_poly (m : ℕ) : Polynomial ℤ :=
+  1 - ∑ k ∈ Finset.Icc 1 m, Polynomial.X ^ k
 
-def hasWalkBool (G : FinGraph n) : Nat → Fin n → Fin n → Bool
-  | 0, u, v => u == v
-  | d + 1, u, v =>
-    (List.finRange n).any (fun w => G.adj u w && G.hasWalkBool d w v)
+def discMag (m : ℕ) : ℤ :=
+  ((m : ℤ) + 1) ^ (m - 1) +
+  2 * ∑ r ∈ Finset.Icc 2 m, ((Nat.choose m r : ℤ) * ((m : ℤ) - 1) ^ (r - 2) * ((m : ℤ) + 1) ^ (m - r))
 
-def Connected (G : FinGraph n) : Prop :=
-  ∀ u v : Fin n, ∃ d : Nat, d < n ∧ G.HasWalk d u v
+noncomputable def S_poly (m : ℕ) : Polynomial ℤ :=
+  ∑ j ∈ Finset.range m, Polynomial.C (((m : ℤ) + 1) ^ (m - 1 - j) * (2 * (m : ℤ)) ^ j) * Polynomial.X ^ j
 
-def distAux (G : FinGraph n) (u v : Fin n) : Nat → Nat → Nat
-  | _, 0 => n
-  | k, fuel + 1 =>
-    if G.hasWalkBool k u v then k else G.distAux u v (k + 1) fuel
+noncomputable def R_poly (m : ℕ) : Polynomial ℤ :=
+  1 - Polynomial.C 2 * Polynomial.X + Polynomial.X ^ (m + 1)
 
-def dist (G : FinGraph n) (u v : Fin n) : Nat :=
-  G.distAux u v 0 n
+noncomputable def q_poly (m : ℕ) : Polynomial ℤ :=
+  Polynomial.C (((m : ℤ) + 1) * (2 * (m : ℤ)) ^ (m - 2) * (3 * (m : ℤ) - 1)) -
+  Polynomial.C (((m : ℤ) + 1) * (2 * (m : ℤ)) ^ (m - 1)) * Polynomial.X
 
-def IsGeodesicStep (G : FinGraph n) (u u' s : Fin n) : Prop :=
-  if u = s then u' = s else G.adj u u' = true ∧ G.dist u' s + 1 = G.dist u s
+noncomputable def U_raw (m : ℕ) : Polynomial ℤ :=
+  (1 - Polynomial.X) * (Polynomial.C (((m : ℤ) + 1) ^ 2) * S_poly m) -
+  (Polynomial.C ((2 * (m : ℤ)) ^ m) - Polynomial.C ((m : ℤ) + 1) * Polynomial.X * S_poly m) +
+  q_poly m * Polynomial.derivative (Q_poly m)
 
-def IsSurvivorStep (G : FinGraph n) (s s' : Fin n) : Prop :=
-  s' = s ∨ G.adj s s' = true
+noncomputable def V_raw (m : ℕ) : Polynomial ℤ :=
+  (1 - Polynomial.X) *
+    (Polynomial.C ((2 * (m : ℤ)) ^ m) - Polynomial.C ((m : ℤ) + 1) * Polynomial.X * S_poly m) -
+  q_poly m * Q_poly m
 
-inductive ZombiesWinFrom (G : FinGraph n) (k : Nat) : (Fin k → Fin n) → Fin n → Prop where
-  | captured {pos : Fin k → Fin n} {s : Fin n} :
-      (∃ i : Fin k, pos i = s) → ZombiesWinFrom G k pos s
-  | captureStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∃ i : Fin k, pos' i = s) →
-      ZombiesWinFrom G k pos s
-  | continueStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∀ s' : Fin n, G.IsSurvivorStep s s' → ZombiesWinFrom G k pos' s') →
-      ZombiesWinFrom G k pos s
+noncomputable def U_poly (m : ℕ) : Polynomial ℤ :=
+  ∑ k ∈ (U_raw m).support, Polynomial.C ((U_raw m).coeff k / ((m : ℤ) - 1) ^ 2) * Polynomial.X ^ k
 
-def ZombiesWin (G : FinGraph n) (k : Nat) : Prop :=
-  ∃ pos₀ : Fin k → Fin n, ∀ s : Fin n, G.ZombiesWinFrom k pos₀ s
+noncomputable def V_poly (m : ℕ) : Polynomial ℤ :=
+  ∑ k ∈ (V_raw m).support, Polynomial.C ((V_raw m).coeff k / ((m : ℤ) - 1) ^ 2) * Polynomial.X ^ k
 
-def addPendant (G : FinGraph n) (v : Fin n) : FinGraph (n + 1) where
-  adj x y :=
-    if hx : x.val < n then
-      if hy : y.val < n then G.adj ⟨x.val, hx⟩ ⟨y.val, hy⟩
-      else x.val == v.val
-    else
-      if hy : y.val < n then y.val == v.val
-      else false
-  symm x y := by
-    by_cases hx : x.val < n <;> by_cases hy : y.val < n
-    · simp only [hx, hy, ↓reduceDIte]; exact G.symm _ _
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-  irrefl x := by
-    by_cases hx : x.val < n
-    · simp only [hx, ↓reduceDIte]; exact G.irrefl _
-    · simp only [hx, ↓reduceDIte]
-end FinGraph
+def D_min (m : ℕ) : ℤ :=
+  if m % 2 = 0 then discMag m else discMag m / (2 : ℤ) ^ (m - 2)
 
-end ZombiePendant
-
-namespace ZombiePendant
-
-namespace FinGraph
-
-variable {n : Nat}
-
-theorem zombiesWin_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) (k : Nat)
-    (hW : G.ZombiesWin k) : (G.addPendant v).ZombiesWin k := by sorry
-
-theorem zombiesWin_one_iff_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) :
-    (G.addPendant v).ZombiesWin 1 ↔ G.ZombiesWin 1 := by sorry
-
-end FinGraph
-
-namespace Counterexample
-
-open FinGraph
-
-theorem bartier_et_al_question_4_1_disproved :
-    ∃ (n : Nat) (G : FinGraph n) (v : Fin n),
-      G.Connected ∧
-      (¬ G.ZombiesWin 2 ∧ G.ZombiesWin 3) ∧
-      (¬ (G.addPendant v).ZombiesWin 1 ∧ (G.addPendant v).ZombiesWin 2) := by sorry
-
-end Counterexample
-
-end ZombiePendant
+open Finset Polynomial PowerSeries
+theorem odd_length_even_eq_odd (m k : ℕ) :
+    evenWalks m (2 * k + 1) = oddWalks m (2 * k + 1) := by sorry
+theorem even_sub_odd_formula (m k : ℕ) :
+    (evenWalks m (2 * k) : ℤ) - (oddWalks m (2 * k) : ℤ) =
+    ∑ j ∈ Finset.range (k + 1), (tilingCount (m / 2) (k - j) : ℤ) * (tilingCount m (2 * j) : ℤ) := by sorry
+theorem tribonacci_even_sub_odd (k : ℕ) :
+    (evenWalks 3 (2 * k) : ℤ) - (oddWalks 3 (2 * k) : ℤ) =
+    ∑ j ∈ Finset.range (k + 1), (tilingCount 3 (2 * j) : ℤ) := by sorry
+theorem discMag_mul_sq (m : ℕ) (hm : 2 ≤ m) :
+    ((m : ℤ) - 1) ^ 2 * discMag m = 2 ^ (m + 1) * (m : ℤ) ^ m - ((m : ℤ) + 1) ^ (m + 1) := by sorry
+theorem bezout_identity_Q (m : ℕ) (hm : 2 ≤ m) :
+    U_poly m * Q_poly m + V_poly m * Polynomial.derivative (Q_poly m) = -Polynomial.C (discMag m) := by sorry
+theorem self_convolution_discriminant_identity (m n : ℕ) (hm : 2 ≤ m) :
+    discMag m * (∑ i ∈ Finset.range (n + 1), (tilingCount m i : ℤ) * (tilingCount m (n - i) : ℤ)) =
+    ∑ k ∈ Finset.range m, (V_poly m).coeff k * ((n : ℤ) + 1 - k) * tInt m ((n : ℤ) + 1 - k) -
+    ∑ k ∈ Finset.range (m - 1), (U_poly m).coeff k * tInt m ((n : ℤ) - k) := by sorry
+theorem minimal_denominator_coprime (m : ℕ) (hm : 2 ≤ m) :
+    IsCoprime (if m % 2 = 0 then (2 * (m : ℤ)) ^ (m - 2) else (m : ℤ) ^ (m - 2)) (D_min m) := by sorry
+theorem slavik_denominators :
+    discMag 2 = 5 ∧ D_min 2 = 5 ∧
+    discMag 3 = 44 ∧ D_min 3 = 22 ∧
+    discMag 4 = 563 ∧ D_min 4 = 563 ∧
+    discMag 5 = 9584 ∧ D_min 5 = 1198 ∧
+    discMag 6 = 205937 ∧ D_min 6 = 205937 := by sorry
+theorem self_convolution_minimal_denominator_identity (m n : ℕ) (hm : 2 ≤ m) :
+    let g : ℤ := if m % 2 = 0 then 1 else (2 : ℤ) ^ (m - 2)
+    D_min m * (∑ i ∈ Finset.range (n + 1), (tilingCount m i : ℤ) * (tilingCount m (n - i) : ℤ)) =
+    ∑ k ∈ Finset.range m, ((V_poly m).coeff k / g) * ((n : ℤ) + 1 - k) * tInt m ((n : ℤ) + 1 - k) -
+    ∑ k ∈ Finset.range (m - 1), ((U_poly m).coeff k / g) * tInt m ((n : ℤ) - k) := by sorry
+end HigherOrderFibConvolutions

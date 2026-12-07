@@ -646,3 +646,10 @@ import C1Global
 #print axioms KiteDynamics.c1_local_poincare_map
 #print axioms KiteDynamics.c1_poincare_time_correction_preserves_form
 #print axioms KiteDynamics.c1_quantitative_local_return
+
+#print axioms KiteDynamics.c1_hopf_cartesian_model_energy_eq
+#print axioms KiteDynamics.c1_hopf_cartesian_model_field
+#print axioms KiteDynamics.c1_hopf_cartesian_weighted_split
+#print axioms KiteDynamics.c1_canonical_field_add
+#print axioms KiteDynamics.c1_hopf_cartesian_full_weighted_split
+#print axioms KiteDynamics.c1_hopf_cartesian_slow_field_smooth

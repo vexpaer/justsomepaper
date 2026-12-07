@@ -1348,4 +1348,109 @@ theorem c1_quantitative_local_return
     c1_transverse_section_crossing (F := σ ∘ f) hτ hμ hF hD hres hleft hright
   exact ⟨u,hu,hzero,htime,c1_section_state_comparison hu hτ hclose hLip hL htime,hunique⟩
 
+
+/-- The actual polynomial normal-form model in canonical Cartesian
+coordinates. The same expression is valid at zero angular momentum,
+where a polar chart becomes singular. -/
+noncomputable def c1HopfCartesianModelEnergy (ω a b d : ℝ) (z : C1Phase) : ℝ :=
+  let r := z 0*z 0 + z 1*z 1
+  let p := z 2*z 2 + z 3*z 3
+  let j := z 0*z 3 - z 1*z 2
+  (1/2)*p + ω*j + a*(r*r) + b*(r*j) + d*(j*j)
+
+theorem c1_hopf_cartesian_model_energy_eq (ω a b d : ℝ) (z : C1Phase) :
+    c1HopfCartesianModelEnergy ω a b d z =
+      c1HopfNormalQuadratic ω z + eval z (c1HopfStandardQuartic false a b d) := by
+  rw [c1_hopf_standard_quartic_eval]
+  simp [c1HopfCartesianModelEnergy,c1HopfNormalQuadratic]
+  ring
+
+/-- The explicit vector field is derived from the Fréchet derivative
+of the polynomial, rather than assumed to be Hamiltonian. -/
+theorem c1_hopf_cartesian_model_field (ω a b d : ℝ) (z : C1Phase) :
+    c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy ω a b d) z =
+      let r := z 0*z 0 + z 1*z 1
+      let j := z 0*z 3 - z 1*z 2
+      let k := ω+b*r+2*d*j
+      let l := 4*a*r+2*b*j
+      ![z 2-k*z 1,z 3+k*z 0,-l*z 0-k*z 3,-l*z 1+k*z 2] := by
+  let P (i : Fin 4) : C1Phase →L[ℝ] ℝ := ContinuousLinearMap.proj i
+  have hc (i : Fin 4) : HasFDerivAt (fun x : C1Phase => x i) (P i) z :=
+    (P i).hasFDerivAt
+  have hr := ((hc 0).mul (hc 0)).add ((hc 1).mul (hc 1))
+  have hp := ((hc 2).mul (hc 2)).add ((hc 3).mul (hc 3))
+  have hj := ((hc 0).mul (hc 3)).sub ((hc 1).mul (hc 2))
+  have hE := ((((hp.const_mul (1/2 : ℝ)).add (hj.const_mul ω)).add
+    ((hr.mul hr).const_mul a)).add ((hr.mul hj).const_mul b)).add
+    ((hj.mul hj).const_mul d)
+  change HasFDerivAt (c1HopfCartesianModelEnergy ω a b d) _ z at hE
+  unfold c1CanonicalHamiltonianField
+  rw [hE.fderiv]
+  funext i
+  fin_cases i <;>
+    simp [P,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.smul_apply,Pi.single_apply,smul_eq_mul] <;> ring
+
+/-- Constant angular generator in the Cartesian chart. -/
+def c1HopfCartesianRotation (z : C1Phase) : C1Phase :=
+  ![-z 1,z 0,-z 3,z 2]
+
+/-- The slow polynomial part of the weighted field extends regularly
+to scale zero. The only singular term is the constant fast rotation. -/
+noncomputable def c1HopfCartesianSlowField (a b d t : ℝ) (z : C1Phase) : C1Phase :=
+  let r := z 0*z 0 + z 1*z 1
+  let j := z 0*z 3 - z 1*z 2
+  let k := b*t*r+2*d*t^2*j
+  let l := 4*a*r+2*b*t*j
+  ![z 2-k*z 1,z 3+k*z 0,-l*z 0-k*z 3,-l*z 1+k*z 2]
+
+/-- Exact anisotropic blow-up and slow-time rescaling. In particular no
+inverse scale occurs in the nonlinear model part. -/
+theorem c1_hopf_cartesian_weighted_split (ω a b d t : ℝ) (ht : t ≠ 0) (z : C1Phase) :
+    t⁻¹ • c1WeightedDilation t⁻¹
+      (c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy ω a b d)
+        (c1WeightedDilation t z)) =
+      (ω/t) • c1HopfCartesianRotation z + c1HopfCartesianSlowField a b d t z := by
+  rw [c1_hopf_cartesian_model_field]
+  funext i
+  fin_cases i <;>
+    norm_num [c1HopfCartesianRotation,c1HopfCartesianSlowField,
+      c1_weighted_dilation_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul] <;>
+    field_simp [ht] <;> ring
+
+/-- The complete Hamiltonian vector field admits the same split with the
+true analytic remainder, using linearity of the actual differential. -/
+theorem c1_canonical_field_add {E R : C1Phase → ℝ} {z : C1Phase}
+    (hE : DifferentiableAt ℝ E z) (hR : DifferentiableAt ℝ R z) :
+    c1CanonicalHamiltonianField (E+R) z =
+      c1CanonicalHamiltonianField E z + c1CanonicalHamiltonianField R z := by
+  rw [← c1_canonical_differential_to_field_apply,
+    (hE.hasFDerivAt.add hR.hasFDerivAt).fderiv,map_add,
+    c1_canonical_differential_to_field_apply,c1_canonical_differential_to_field_apply]
+
+theorem c1_hopf_cartesian_full_weighted_split {R : C1Phase → ℝ}
+    (ω a b d t : ℝ) (ht : t ≠ 0) (z : C1Phase)
+    (hR : DifferentiableAt ℝ R (c1WeightedDilation t z)) :
+    t⁻¹ • c1WeightedDilation t⁻¹
+      (c1CanonicalHamiltonianField (c1HopfCartesianModelEnergy ω a b d + R)
+        (c1WeightedDilation t z)) =
+      (ω/t) • c1HopfCartesianRotation z + c1HopfCartesianSlowField a b d t z +
+        c1WeightedRemainderField R t z := by
+  have hE : DifferentiableAt ℝ (c1HopfCartesianModelEnergy ω a b d)
+      (c1WeightedDilation t z) := by
+    unfold c1HopfCartesianModelEnergy
+    fun_prop
+  rw [c1_canonical_field_add hE hR,map_add,smul_add,
+    c1_hopf_cartesian_weighted_split ω a b d t ht z]
+  rfl
+
+/-- The slow field is jointly smooth in the scale and state, including
+at scale zero. This removes the fast frequency from the regularity
+problem for the polynomial part of the comparison field. -/
+theorem c1_hopf_cartesian_slow_field_smooth (a b d : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞ω) (fun p : ℝ × C1Phase =>
+      c1HopfCartesianSlowField a b d p.1 p.2) := by
+  unfold c1HopfCartesianSlowField
+  fun_prop
+
 end KiteDynamics

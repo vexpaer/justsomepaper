@@ -1,6 +1,6 @@
 # Lean development status — 2026-12-07
 
-**255 distinct named theorems have passed module builds and kernel axiom audits at successful checkpoints.** The full paper is not yet formalized, and the latest combined branch is not certified green. No change to main or the mathematical release.
+**292 distinct named theorems have passed module builds and kernel axiom audits at successful checkpoints.** The full paper is not yet formalized, and the latest combined branch is not certified green. No change to main or the mathematical release.
 
 | Module | Audited theorems | Successful CI |
 | --- | ---: | --- |
@@ -18,7 +18,12 @@
 | Even | 12 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47837461200/job/146692048293) |
 | Gram | 21 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47837461200/job/146692048574) |
 | Unitary | 15 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47837461200/job/146692048701) |
-| **Total** | **255** | |
+| CubicSplit | 6 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47849517803/job/146734196807) |
+| Stationarity | 9 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47849517803/job/146734197025) |
+| Assembly | 5 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47849517803/job/146734197068) |
+| Hermitian | 10 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47859644481/job/146769954127) |
+| Phase | 7 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47859644481/job/146769954431) |
+| **Total** | **292** | |
 
 ## Verified scope and boundaries
 
@@ -36,16 +41,16 @@ The arbitrary-traceless-matrix invariant classification and actual odd norming t
 
 The genuine compact U(3) probability Haar measure, left-only projection formulas, concrete centered Gram/site variance equality, and unconditional odd-to-even squared recurrence now also pass their module builds and kernel audits at the recorded checkpoint.
 
+Additional certified scope: exact cubic contraction kernel decomposition, actual arbitrary-site norming stationarity and M(T)=2PG, all-copy tensor and Rayleigh assembly conditional only on the actual calibrated gate, normalized traceless Hermitian matrix basis, and genuine determinant-twisted single-row cubic Haar orthogonality to every quadratic matrix coefficient. The Assembly theorem remains conditional.
+
 ## Active candidates (not counted as verified)
 
-- QutritLie: replaced the norm-sensitive exponential calculus with an elementary unitary Cayley polynomial certificate; real-axis polynomial equality gives the infinitesimal invariance equations. Initial errors have been diagnosed and a repair committed; latest CI pending.
-- QutritHermitian: explicit normalized traceless Hermitian basis and complex completeness; repaired reconstruction and adjoint coercion, awaiting CI.
-- QutritCubicSplit: finite double-epsilon kernel decomposition and scalar partial-trace constraints; explicit symmetry rewrites submitted.
-- QutritStationarity: actual arbitrary-site splitting and M(T)=2PG identity; latest corrections to dependent equivalence and stationary row cases awaiting CI.
-- QutritAdjoint: real orthogonal adjoint monoid homomorphism and its tensor square/cube, continuity and genuine Haar integrability.
-- QutritPhase: determinant-twisted one-row cubic Haar orthogonality to constants and entrywise quadratic coefficients, using a diagonal unitary phase. Extension to general separately symmetric residual remains necessary.
-- QutritAssembly: exact determinant and Rayleigh conclusions conditional on `ActualCalibrationGate`. Not the unconditional main theorem.
-- QutritOperator: actual L2 operator norm and all PSD trace-one inputs, using Mathlib's PSD rank-one decomposition, submitted for CI.
+- QutritLie: Cayley polynomial certificate for infinitesimal unitary invariance. Latest correction separates coefficient extraction and exact binomial expansion.
+- QutritAdjoint: real orthogonal adjoint action and tensor-square/cube representations. Latest correction addresses the two remaining errors seen in the previous build.
+- QutritRowPolar: arbitrary-row Haar cancellation via orthonormal extension and left translation.
+- QutritResidual: full separately symmetric cubic kernel Haar orthogonality via polarization and finite summation, dependent on RowPolar.
+- QutritFixedCube: actual adjoint cube invariant space classification via the verified traceless-matrix classification and Cayley bridge. Normalized projector and sharp arbitrary-basis moment estimates remain.
+- QutritOperator: actual L2 output norm and PSD trace-one input reduction; latest repairs in CI.
 
 ## Full-paper verification acceptance criteria
 
@@ -55,4 +60,4 @@ The genuine compact U(3) probability Haar measure, left-only projection formulas
 4. State and prove the unconditional full all-copy norm theorem, including the operator-norm and mixed-input equivalence for the actual channel.
 5. Audit the final main theorem and all dependencies, and require green CI on the exact final commit before any full Lean Verified claim, merge or release.
 
-Latest code checkpoint: `6a7fb8839a5312167513e826b7d22a0c01e0445e`. [Latest CI](https://github.com/vexpaer/justsomepaper/actions/runs/47849517803). The certified count refers only to successful module checkpoints above. Earlier failed builds and pending corrections are not counted.
+Latest code checkpoint: `b11a940a9f59b5e6007ebffa3044d88a9167b7c0`. [Most recent completed audited modules](https://github.com/vexpaer/justsomepaper/actions/runs/47859644481). The certified count refers only to successful module checkpoints above. Earlier failed builds and pending corrections are not counted.

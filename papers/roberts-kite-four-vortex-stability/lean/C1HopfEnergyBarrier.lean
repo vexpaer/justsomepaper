@@ -189,7 +189,8 @@ theorem c1_section_dirichlet_stable {m k l ω : ℝ} {c : ℝ × ℝ}
   let E := c1SectionEnergy m k l
   have hE : ContinuousAt E 0 := (c1_section_energy_analytic_at_kite hz).continuousAt
   have hnear : ∀ᶠ w in 𝓝 (0:C1Phase), E w < E 0+(A/4)*R^2 :=
-    hE.eventually (gt_mem_nhds (by dsimp; positivity))
+    hE.eventually (gt_mem_nhds (show E 0 < E 0+(A/4)*R^2 by
+      linarith [mul_pos (div_pos hA (by norm_num : (0:ℝ)<4)) (sq_pos_of_pos hR)]))
   obtain ⟨s,hs,hbound⟩ := Metric.eventually_nhds_iff_ball.mp hnear
   refine ⟨min s R,lt_min hs hR,?_⟩
   intro γ T hT hinit hγ
@@ -204,6 +205,7 @@ theorem c1_section_dirichlet_stable {m k l ω : ℝ} {c : ℝ × ℝ}
       (hγ t ht).2.2.continuousAt.continuousWithinAt).norm
   obtain ⟨t,ht,hcross⟩ := intermediate_value_Icc hT hc
     (show R ∈ Icc ‖γ 0‖ ‖γ T‖ from ⟨hin.le,hRε.le.trans hbad⟩)
+  change ‖γ t‖ = R at hcross
   have hb := hcoerce (γ t) (by rw [hcross]; exact hRr)
   have hconst := c1_section_energy_constant_segment hm hm₀ hγ t ht
   rw [hcross,hconst] at hb
@@ -237,7 +239,10 @@ theorem c1_square_hessian_positive (w : C1Phase) :
   have hs (i : Fin 4) : fderiv ℝ F 0 w i = c1SectionSlope 1 1 1 w i := by
     have h := c1_section_directional_derivative (m := 1) hz w i
     have h' : HasDerivAt (fun t : ℝ => F (t • w) i)
-        (c1SectionSlope 1 1 1 w i) 0 := by simpa [F,Pi.smul_apply,smul_eq_mul] using h
+        (c1SectionSlope 1 1 1 w i) 0 := by
+      change HasDerivAt (fun t : ℝ => c1SectionField 1 1 1 (fun j => t*w j) i)
+        (c1SectionSlope 1 1 1 w i) 0
+      exact h
     exact (hasDerivAt_pi.mp hd i).unique h'
   let g := c1EnergyHessian 1 1 1 0 w
   have hJ : fderiv ℝ F 0 = (c1PoissonLinear 1).comp (c1EnergyHessian 1 1 1 0) :=
@@ -263,9 +268,15 @@ theorem c1_square_hessian_positive (w : C1Phase) :
     apply (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg S)).2
     intro i
     have hi : (w i)^2 ≤ S := by
-      dsimp [S]
-      fin_cases i <;> nlinarith [sq_nonneg (w 0),sq_nonneg (w 1),
-        sq_nonneg (w 2),sq_nonneg (w 3)]
+      fin_cases i
+      · change (w 0)^2 ≤ S
+        dsimp [S]; nlinarith [sq_nonneg (w 1),sq_nonneg (w 2),sq_nonneg (w 3)]
+      · change (w 1)^2 ≤ S
+        dsimp [S]; nlinarith [sq_nonneg (w 0),sq_nonneg (w 2),sq_nonneg (w 3)]
+      · change (w 2)^2 ≤ S
+        dsimp [S]; nlinarith [sq_nonneg (w 0),sq_nonneg (w 1),sq_nonneg (w 3)]
+      · change (w 3)^2 ≤ S
+        dsimp [S]; nlinarith [sq_nonneg (w 0),sq_nonneg (w 1),sq_nonneg (w 2)]
     rw [Real.norm_eq_abs]
     by_contra! hb
     have hh := mul_pos (sub_pos.mpr hb)

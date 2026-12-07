@@ -26,3 +26,6 @@ name = "QutritMoment"
 
 [[lean_lib]]
 name = "QutritBanach"
+
+[[lean_lib]]
+name = "QutritHaar"

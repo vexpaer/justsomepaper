@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Bock et al. (2023) — majority edge-coloring disproof](papers/bock-majority-edge-coloring-disproof/PRIORITY.md): mathematics 🟡 provisional first counterexample and connected infinite family; Lean 🟡 provisional first formalization of the stated core graph-coloring results. Prior 2026-12-04 review; planarity, 3-connectivity and minimality not in the main Lean statements.
+
 - [MO 516580](papers/mo516580-infinite-vt-core-graph/PRIORITY.md): 🟡 provisional first finite-degree construction and exact endomorphism classification; 🟡 provisional first Lean formalization. Countable-degree prior art credited.
 
 - [Shannon–Ollerton Conjecture 5](papers/shannon-ollerton-conjecture-5/): 🟡 provisional first explicit complete proof and 🟡 provisional first Lean formalization; see project README for original 2021 conjecture, 2022 finite verification and earlier EGF attribution.

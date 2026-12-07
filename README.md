@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**153 research paper directories · 37 independent formalizations · 190 indexed projects**
+**156 research paper directories · 37 independent formalizations · 193 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 20 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 25 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -78,10 +78,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 466063 — epi-sourced Auslander–Reiten sequences](papers/mo466063-epi-sourced-ar-sequences/) | Provisional first explicit Type $A_n$ criterion (classical hook/cohook specialization) and elementary Artin-algebra obstructions; no general classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo466063-epi-sourced-ar-sequences-v1.0.0) | [![MO466063](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo466063-epi-sourced-ar-sequences.yml?branch=main&label=MO%20466063)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo466063-epi-sourced-ar-sequences.yml) Python + manuscript + Lean model CI configured; original Lean ZIP recovered, Gemini build reported; combinatorial/abstract model only. | 🐇 **D** |
 | [MO 514150 — i-rigid modules as open orbits](papers/mo514150-irigid-modules/) | Universal obstruction sequence and projective-to-injective homotopy-rigidity criterion, self-duality and sharp examples; the $2n$ bound is already in the question. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514150-irigid-modules-v1.0.1) | [![MO514150](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514150-irigid-modules.yml?branch=main&label=MO%20514150)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514150-irigid-modules.yml) Partial abstract Lean and combinatorial encodings only; no concrete mod(A) or orbit geometry. | 🐈 **P** |
 
-### Graph theory (45)
+### Graph theory (46)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Bock et al. (2023) — majority edge-coloring conjecture disproof](papers/bock-majority-edge-coloring-disproof/) | Provisional first disproof via the 5-wheel; parity obstruction, infinite connected counterexample family, and exact wheel classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bock-majority-edge-coloring-disproof-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bock-majority-edge-coloring-disproof-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/bock-majority-edge-coloring-disproof-lean.yml) Supplied 16/16 build; CI pending. Planarity, 3-connectivity and minimum-order proof outside the Lean main statements. | 🥚 Pending |
 | [MO 516580 — Infinite vertex-transitive core graph](papers/mo516580-infinite-vt-core-graph/) | 🟡 Provisional first finite-degree construction and exact dihedral endomorphism classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo516580-infinite-vt-core-graph-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo516580-infinite-vt-core-graph-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo516580-infinite-vt-core-graph-lean.yml) Supplied full build reported; CI replay configured. | 🥚 Pending |
 | [Dalfó–Fiol–Reyes — exact extremal orders of three-quarters circulants](papers/dalfo-fiol-reyes-three-quarters-circulant/) | Provisional first all-diameter extremal theorem: exact maximum for every $k\geq1$, fully resolving Conjecture 2.3 and extending to odd diameters. Conjecture 2.4's sector/lattice component is prior; its $k=1$ degree-two clause is degenerate. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/dalfo-fiol-reyes-three-quarters-circulant-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/dalfo-fiol-reyes-three-quarters-circulant-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/dalfo-fiol-reyes-three-quarters-circulant-lean.yml) · [Python verifier](papers/dalfo-fiol-reyes-three-quarters-circulant/verify_three_quarters_circulant.py) | 🐈 **P** |
 | [Shiu–Lau Problem 5.2 — edge k-product cordial complete bipartite graphs](papers/shiu-lau-problem-5-2/) | Provisional first valid general proof, strict residue-bound strengthening, nonexistence when both parts are at least k; sharpness witnesses. | Release requires repository `RELEASE_TOKEN` | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/shiu-lau-problem-5-2-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/shiu-lau-problem-5-2-lean.yml) | 🐈 **P** |

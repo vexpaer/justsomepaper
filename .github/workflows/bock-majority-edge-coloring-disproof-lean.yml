@@ -1,0 +1,75 @@
+name: Bock majority edge coloring — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/bock-majority-edge-coloring-disproof/**'
+      - '.github/workflows/bock-majority-edge-coloring-disproof-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/bock-majority-edge-coloring-disproof/**'
+      - '.github/workflows/bock-majority-edge-coloring-disproof-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit original project
+        working-directory: papers/bock-majority-edge-coloring-disproof
+        run: |
+          set -euo pipefail
+          unzip -q Bock2023_Majority_Edge_Coloring_Disproof.zip -d original
+          cmp manuscript.pdf original/manuscript.pdf
+          cd original
+          lean --version
+          lake clean
+          lake build
+          cat > Audit.lean <<'EOF'
+          import MajorityEdgeColoring
+          #print axioms MajorityEdgeColoring.main_W5_disproof
+          #print axioms MajorityEdgeColoring.main_infinite_family_disproof
+          #print axioms MajorityEdgeColoring.main_wheel_characterization
+          EOF
+          lake env lean Audit.lean | tee ../lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          out = pathlib.Path("../lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ["main_W5_disproof", "main_infinite_family_disproof", "main_wheel_characterization"]:
+              lines = [line for line in out.splitlines() if name in line and ("depends on axioms:" in line or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, (name, lines)
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              actual = {p.strip() for p in m.group(1).split(",") if p.strip()} if m else set()
+              assert actual <= allowed, (name, actual)
+          PY
+          python3 verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bock-lean-axioms
+          path: papers/bock-majority-edge-coloring-disproof/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=bock-majority-edge-coloring-disproof-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          unzip -q papers/bock-majority-edge-coloring-disproof/Bock2023_Majority_Edge_Coloring_Disproof.zip -d original
+          gh release create "$tag" papers/bock-majority-edge-coloring-disproof/Bock2023_Majority_Edge_Coloring_Disproof.zip papers/bock-majority-edge-coloring-disproof/manuscript.pdf original/manuscript.tex original/verify.py --target "$(git rev-parse HEAD)" --title "Bock Majority Edge Coloring Disproof v1.0.0" --notes "Provisional mathematical and Lean priority. Original bundle reproduced by CI; scope exclusions in SCOPE_AUDIT.md."

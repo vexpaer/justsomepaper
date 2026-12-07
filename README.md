@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**152 research paper directories · 37 independent formalizations · 189 indexed projects**
+**153 research paper directories · 37 independent formalizations · 190 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 103 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 19 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 20 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -216,10 +216,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (18)
+### Quantum information and mathematical physics (19)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [PN6 — Three-copy SLD attainability](papers/pn6-three-copy-sld/) | Provisional first affirmative resolution: a rank-4 three-parameter model first saturates at three copies; exact rational separability certificates, one- and two-copy obstructions. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pn6-three-copy-sld-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/pn6-three-copy-sld-lean.yml) Exact algebraic certificates; quantum-mechanical bridge is in the manuscript. | 🥚 Pending |
 | [Exact all-copy qutrit Werner–Holevo output norm](papers/qutrit-werner-holevo-all-tensor-powers/) | Exact grouped determinant norm and maximal output operator norm for every copy count; regularized separable relative entropy and minimum output Rényi-infinity entropy both (log₂ 3)/2. Mathematical priority provisional. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/qutrit-werner-holevo-all-tensor-powers-v1.0.0) (replay-gated) | [Mathematical proof](papers/qutrit-werner-holevo-all-tensor-powers/paper.pdf); exact finite replay, not formalized in Lean. | 🐦‍🔥 **O** |
 | [Sharp separable-overlap amplification through local rank three](papers/sharp-separable-amplification-rank-three/) | Strong multiplicativity for every positive qubit–qudit operator; sharp qutrit amplification 4/3 and Werner–Holevo rigidity. Provisional priority. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sharp-separable-amplification-rank-three-v1.0.0) (replay-gated) | [Mathematical proof](papers/sharp-separable-amplification-rank-three/paper.pdf); [Lean verified main theorem (241 audited theorems; sharpness and equality rigidity)](papers/sharp-separable-amplification-rank-three/lean/README.md) | 🐦‍🔥 **O** |
 | [O13 — Entanglement-depth speed frontier for complete quantum battery charging](papers/o13-battery-entanglement-depth/) | First publicly checkable self-contained proof and Lean 4 formalization of official O13 | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/o13-battery-entanglement-depth-v1.0.0) | [![O13](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/o13-battery-entanglement-depth-lean.yml?branch=main&label=O13)](https://github.com/vexpaer/justsomepaper/actions/workflows/o13-battery-entanglement-depth-lean.yml) | 🐈 **P** |

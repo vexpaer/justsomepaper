@@ -1827,16 +1827,21 @@ theorem c1_rotated_remainder_actual_C1_bounds {R : C1Phase → ℝ}
 
 /-- The spatial Jacobian of the polynomial slow field is jointly C¹
 in the scale and state, including at the singular scale zero. -/
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 2048 in
 theorem c1_slow_field_jacobian_smooth (a b d : ℝ) :
     ContDiff ℝ (1 : ℕ∞ω) (fun p : ℝ × C1Phase =>
       fderiv ℝ (c1HopfCartesianSlowField a b d p.1) p.2) := by
-  have hbase : ContDiff ℝ (⊤ : ℕ∞ω)
-      (fun p : (ℝ × C1Phase) × C1Phase =>
-        c1HopfCartesianSlowField a b d p.1.1 p.2) := by
-    have hp : ContDiff ℝ (⊤ : ℕ∞ω)
-        (fun p : (ℝ × C1Phase) × C1Phase => (p.1.1,p.2)) := by fun_prop
-    exact (c1_hopf_cartesian_slow_field_smooth a b d).comp hp
-  exact hbase.fderiv contDiff_snd (by simp)
+  let F : (ℝ × C1Phase) → C1Phase → C1Phase :=
+    fun p z => c1HopfCartesianSlowField a b d p.1 z
+  have hsmooth : ContDiff ℝ (2 : ℕ∞ω)
+      (fun p : ℝ × C1Phase => c1HopfCartesianSlowField a b d p.1 p.2) :=
+    (c1_hopf_cartesian_slow_field_smooth a b d).of_le (by simp)
+  have hp : ContDiff ℝ (2 : ℕ∞ω)
+      (fun p : (ℝ × C1Phase) × C1Phase => (p.1.1,p.2)) := by fun_prop
+  have hbase : ContDiff ℝ (2 : ℕ∞ω) (Function.uncurry F) := hsmooth.comp hp
+  have hg : ContDiff ℝ (1 : ℕ∞ω) (Prod.snd : ℝ × C1Phase → C1Phase) := contDiff_snd
+  exact ContDiff.fderiv (f := F) (g := Prod.snd) hbase hg (by norm_num)
 
 /-- Uniform bounds and a uniform Lipschitz estimate for the actual
 spatial Jacobian, obtained on the same compact family of slow fields. -/
@@ -2274,5 +2279,136 @@ theorem c1_return_direction_comparison
         (mul_le_mul hac hX (norm_nonneg _) (div_nonneg hN hmu.le))
         (mul_le_mul hQ hY (norm_nonneg _) hQn))
     _ = _ := by ring
+
+
+/-- Analytic vanishing order descends through actual iterated Fréchet
+derivatives in the continuous multilinear operator norm. This is the
+arbitrary-order version of the nested first-derivative estimates. -/
+theorem c1_analytic_iterated_derivative_order {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    {f : C1Phase → F} (hf : AnalyticAt ℝ f 0) (k n : ℕ)
+    (hord : f =O[𝓝 0] fun x => ‖x‖^(n+k)) :
+    (iteratedFDeriv ℝ k f) =O[𝓝 0] fun x => ‖x‖^n := by
+  induction k generalizing F n with
+  | zero =>
+    obtain ⟨C,hC⟩ := isBigO_iff.mp hord
+    refine isBigO_iff.mpr ⟨C,?_⟩
+    filter_upwards [hC] with x hx
+    simpa only [norm_iteratedFDeriv_zero,Nat.add_zero] using hx
+  | succ k ih =>
+    have hd : (fderiv ℝ f) =O[𝓝 0] fun x => ‖x‖^(n+k) :=
+      c1_analytic_fderiv_order hf (n := n+k) hord
+    have hi := ih hf.fderiv n hd
+    obtain ⟨C,hC⟩ := isBigO_iff.mp hi
+    refine isBigO_iff.mpr ⟨C,?_⟩
+    filter_upwards [hC] with x hx
+    rwa [norm_iteratedFDeriv_fderiv] at hx
+
+/-- All actual spatial derivatives up to order five of the canonical
+Hamiltonian remainder have their correct vanishing orders. -/
+theorem c1_remainder_field_iterated_order {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    (k : ℕ) (hk : k ≤ 5) :
+    (iteratedFDeriv ℝ k (c1CanonicalHamiltonianField R)) =O[𝓝 0]
+      fun x => ‖x‖^(5-k) := by
+  have he : c1CanonicalHamiltonianField R =
+      c1CanonicalDifferentialToField ∘ fderiv ℝ R := by
+    funext x
+    exact (c1_canonical_differential_to_field_apply R x).symm
+  have ha : AnalyticAt ℝ (c1CanonicalHamiltonianField R) 0 := by
+    rw [he]
+    exact (c1CanonicalDifferentialToField.analyticAt _).comp hA.fderiv
+  have hX := (c1_analytic_hamiltonian_field_remainder_order hA hR).1
+  have hX' : (c1CanonicalHamiltonianField R) =O[𝓝 0] fun x => ‖x‖^((5-k)+k) := by
+    rwa [Nat.sub_add_cancel hk]
+  exact c1_analytic_iterated_derivative_order ha k (5-k) hX'
+
+/-- A local chain rule for arbitrary fixed continuous linear changes
+of coordinates. The open neighborhood formulation avoids assuming
+global differentiability of the actual vortex energy. -/
+theorem c1_local_iterated_linear_chain {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    {X : C1Phase → F} {S : Set C1Phase} (hS : IsOpen S)
+    (k : ℕ) (hX : ContDiffOn ℝ (k : ℕ∞ω) X S)
+    (A : C1Phase →L[ℝ] C1Phase) (B : F →L[ℝ] C1Phase)
+    (y : C1Phase) (hy : A y ∈ S) :
+    iteratedFDeriv ℝ k (B ∘ X ∘ A) y =
+      B.compContinuousMultilinearMap
+        ((iteratedFDeriv ℝ k X (A y)).compContinuousLinearMap (fun _ => A)) := by
+  have hpre : IsOpen (A ⁻¹' S) := hS.preimage A.continuous
+  have hy' : y ∈ A ⁻¹' S := hy
+  have hXA : ContDiffWithinAt ℝ (k : ℕ∞ω) (X ∘ A) (A ⁻¹' S) y :=
+    (hX (A y) hy).comp y A.contDiff.contDiffWithinAt (fun _ hx => hx)
+  have hA : ContDiffAt ℝ (k : ℕ∞ω) (X ∘ A) y :=
+    hXA.contDiffAt (hpre.mem_nhds hy')
+  have hright := A.iteratedFDerivWithin_comp_right hX hS.uniqueDiffOn
+    hpre.uniqueDiffOn hy (i := k) le_rfl
+  rw [iteratedFDerivWithin_of_isOpen k hpre hy',
+    iteratedFDerivWithin_of_isOpen k hS hy] at hright
+  rw [show B ∘ X ∘ A = B ∘ (X ∘ A) by rfl,
+    B.iteratedFDeriv_comp_left hA (i := k) le_rfl,hright]
+
+/-- The full weighted remainder has genuine O(scale²) bounds on every
+spatial Fréchet derivative through order five. The derivative is that
+of the actual rescaled Hamiltonian vector field. -/
+theorem c1_weighted_remainder_iterated_bounds {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    (k : ℕ) (hk : k ≤ 5) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C delta : ℝ, 0 < C ∧ 0 < delta ∧
+      ∀ t : ℝ, 0 < t → t < delta → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖iteratedFDeriv ℝ k (c1WeightedRemainderField R t) y‖ ≤ C*t^2 := by
+  let X := c1CanonicalHamiltonianField R
+  have hX : AnalyticAt ℝ X 0 := by
+    have he : X = c1CanonicalDifferentialToField ∘ fderiv ℝ R := by
+      funext x
+      exact (c1_canonical_differential_to_field_apply R x).symm
+    rw [he]
+    exact (c1CanonicalDifferentialToField.analyticAt _).comp hA.fderiv
+  obtain ⟨s,hs,hnear⟩ := Metric.eventually_nhds_iff.mp hX.eventually_analyticAt
+  obtain ⟨C,r,hC,hr,hr1,hbd⟩ := c1_uniform_linear_scaled_order
+    (c1_remainder_field_iterated_order hA hR k hk)
+    c1WeightedDilation c1_weighted_dilation_norm hM
+  let S := Metric.ball (0 : C1Phase) s
+  have hXs : ContDiffOn ℝ (k : ℕ∞ω) X S :=
+    fun x hx => (hnear hx).contDiffAt.contDiffWithinAt
+  have hm : 0 < M+1 := by linarith
+  refine ⟨C,min r (s/(M+1)),hC,lt_min hr (div_pos hs hm),?_⟩
+  intro t ht htδ y hy
+  have htr := htδ.trans_le (min_le_left _ _)
+  have ht1 := htr.trans_le hr1
+  have hts := htδ.trans_le (min_le_right _ _)
+  let A := c1WeightedDilation t
+  let B : C1Phase →L[ℝ] C1Phase := t⁻¹ • c1WeightedDilation t⁻¹
+  have ha : ‖A‖ ≤ t := c1_weighted_dilation_norm t ht ht1
+  have hb : ‖B‖ ≤ t⁻¹*(t^2)⁻¹ := by
+    dsimp [B]
+    rw [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr ht.le)]
+    exact mul_le_mul_of_nonneg_left (c1_weighted_inverse_norm t ht ht1)
+      (inv_nonneg.mpr ht.le)
+  have hyS : A y ∈ S := by
+    change dist (A y) 0 < s
+    rw [dist_zero_right]
+    calc
+      _ ≤ ‖A‖*‖y‖ := A.le_opNorm _
+      _ ≤ t*(M+1) := mul_le_mul ha (hy.trans (by linarith)) (norm_nonneg _) ht.le
+      _ < s := (lt_div_iff₀ hm).mp hts
+  have hchain := c1_local_iterated_linear_chain Metric.isOpen_ball k hXs A B y hyS
+  have hfun : c1WeightedRemainderField R t = B ∘ X ∘ A := rfl
+  rw [hfun,hchain]
+  have hprod : (∏ _ : Fin k, ‖A‖) ≤ t^k := by
+    simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+    exact pow_le_pow_left₀ (norm_nonneg _) ha k
+  calc
+    _ ≤ ‖B‖ * ‖(iteratedFDeriv ℝ k X (A y)).compContinuousLinearMap (fun _ => A)‖ :=
+      B.norm_compContinuousMultilinearMap_le _
+    _ ≤ (t⁻¹*(t^2)⁻¹) * (‖iteratedFDeriv ℝ k X (A y)‖ * ∏ _ : Fin k, ‖A‖) :=
+      mul_le_mul hb (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _)
+        (norm_nonneg _) (by positivity)
+    _ ≤ (t⁻¹*(t^2)⁻¹) * ((C*t^(5-k))*t^k) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      exact mul_le_mul (hbd t ht htr y hy) hprod (by positivity) (by positivity)
+    _ = C*t^2 := by
+      rw [mul_assoc (C : ℝ),←pow_add,Nat.sub_add_cancel hk]
+      field_simp [ht.ne'] <;> ring
 
 end KiteDynamics

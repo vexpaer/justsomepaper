@@ -688,3 +688,8 @@ import C1Global
 #print axioms KiteDynamics.c1_actual_hamiltonian_local_poincare_symplectic
 #print axioms KiteDynamics.c1_transverse_quotient_comparison
 #print axioms KiteDynamics.c1_return_direction_comparison
+
+#print axioms KiteDynamics.c1_analytic_iterated_derivative_order
+#print axioms KiteDynamics.c1_remainder_field_iterated_order
+#print axioms KiteDynamics.c1_local_iterated_linear_chain
+#print axioms KiteDynamics.c1_weighted_remainder_iterated_bounds

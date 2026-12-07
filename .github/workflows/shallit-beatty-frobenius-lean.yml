@@ -1,0 +1,58 @@
+name: Shallit Beatty Frobenius Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/shallit-beatty-frobenius/**'
+      - '.github/workflows/shallit-beatty-frobenius-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify package
+        working-directory: papers/shallit-beatty-frobenius
+        run: |
+          set -euo pipefail
+          unzip -q round83_shallit_beatty_frobenius.zip -d lean-build
+          cd lean-build
+          lake build
+          lake env lean BeattyFrobenius/Main.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          rows = re.findall(r"depends on axioms: \[(.*?)\]", Path("audit.log").read_text())
+          assert len(rows) == 6, rows
+          assert all(set(filter(None, map(str.strip, row.split(",")))) <= {"propext", "Classical.choice", "Quot.sound"} for row in rows), rows
+          PY
+          python3 verify.py
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish package
+        working-directory: papers/shallit-beatty-frobenius
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          tag=shallit-beatty-frobenius-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" round83_shallit_beatty_frobenius.zip manuscript.pdf verify.py --target "$GITHUB_SHA" --title "Shallit Beatty Frobenius v1.0.0" --notes-file README.md --prerelease --latest=false
+          fi

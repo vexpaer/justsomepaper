@@ -223,11 +223,11 @@ theorem cubic_kernel_quadratic_integral (T : CubicCoeffs)
     apply Continuous.mul
     · apply Continuous.mul
       · apply Continuous.mul u3_det_continuous.star
-        apply continuous_finset_sum
+        apply continuous_finsetSum
         intro r _
-        apply continuous_finset_sum
+        apply continuous_finsetSum
         intro s _
-        apply continuous_finset_sum
+        apply continuous_finsetSum
         intro t _
         exact (((continuous_const.mul (u3_entry_continuous r a)).mul
           (u3_entry_continuous s b)).mul (u3_entry_continuous t c))

@@ -118,6 +118,7 @@ theorem whPure_opNorm_bound (n : ℕ) (x : QWord n → ℂ) (hx : vecSq x=1) :
   have hden : vecSq v=‖y‖^2 := vecSq_l2 v
   have he : T.reApplyInnerSelf y=quadRe M v := by
     unfold ContinuousLinearMap.reApplyInnerSelf quadRe
+    change (inner ℂ (T y) y).re = _
     rw [← Complex.conj_re (inner ℂ (T y) y),inner_conj_symm,inner_ofLp_dot]
     rfl
   change |T.reApplyInnerSelf y / ‖y‖^2|≤whRayleighMax n
@@ -185,6 +186,7 @@ theorem whOperator_greatest (n : ℕ) :
   have hY : ‖Y‖=1 := norm_toLp_unit n y hy
   have hq : T.reApplyInnerSelf Y=whOutputExpectation n x y := by
     unfold ContinuousLinearMap.reApplyInnerSelf whOutputExpectation
+    change (inner ℂ (T Y) Y).re = _
     rw [← Complex.conj_re (inner ℂ (T Y) Y),inner_conj_symm,inner_ofLp_dot]
     rfl
   have hlo : whRayleighMax n≤‖M‖ := by

@@ -35,9 +35,9 @@ theorem unitary_extend_row (w : Fin 3 → ℂ) (hw : vecSq w=1) :
   intro a
   have h0 : B 0=W := hB 0 (by simp)
   change Cᴴ 0 a=w a
-  simp only [Matrix.conjTranspose_apply,C,Basis.toMatrix_apply,
-    OrthonormalBasis.coe_toBasis_repr_apply,EuclideanSpace.basisFun_repr,h0,W,
-    WithLp.ofLp_toLp,Pi.star_apply,star_star]
+  change star (((EuclideanSpace.basisFun (Fin 3) ℂ).toBasis.repr (B 0)) a)=w a
+  rw [h0]
+  rfl
 
 theorem u3_entry_continuous (i j : Fin 3) : Continuous (fun U : U3 => (U:U3Matrix) i j) :=
   (continuous_apply j).comp ((continuous_apply i).comp continuous_subtype_val)
@@ -52,7 +52,7 @@ noncomputable def rowLinear (w : Fin 3 → ℂ) (U : U3) (a : Fin 3) : ℂ :=
 theorem rowLinear_continuous (w : Fin 3 → ℂ) (a : Fin 3) :
     Continuous (fun U : U3 => rowLinear w U a) := by
   unfold rowLinear
-  exact continuous_finset_sum _ (fun i _ => continuous_const.mul (u3_entry_continuous i a))
+  exact continuous_finsetSum _ (fun i _ => continuous_const.mul (u3_entry_continuous i a))
 
 noncomputable def twistLinearCubic (w : Fin 3 → ℂ) (U : U3) (a b c : Fin 3) : ℂ :=
   star (U:U3Matrix).det*rowLinear w U a*rowLinear w U b*rowLinear w U c
@@ -103,9 +103,8 @@ theorem twistUnitRow_quadratic_integral (w : Fin 3 → ℂ) (hw : vecSq w=1)
     funext U
     have hw' : w=(fun k => (V:U3Matrix) 0 k) := funext fun k => (hV k).symm
     simp only [f,hw',twistLinearCubic_translate,mul_inv_cancel_left]
-    change (V:U3Matrix).det*twistRowCubic U a b c*
-      star (((V⁻¹:U3):U3Matrix)*(U:U3Matrix)) i p*
-      (((V⁻¹:U3):U3Matrix)*(U:U3Matrix)) j q = _
+    have hm : ((V⁻¹*U:U3):U3Matrix)=((V⁻¹:U3):U3Matrix)*(U:U3Matrix) := rfl
+    rw [hm]
     simp only [Matrix.mul_apply,star_sum,star_mul,Fintype.sum_prod_type,H]
     -- Sum only over the specified two columns.
     have hsum (r s : Fin 3) :

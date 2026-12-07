@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -473,6 +474,115 @@ theorem flow_compare_confined {F : ℝ → X → X} {G : X → X}
     (fun s hs => ⟨hgmem s hs,(hg s hs).2⟩)
     hpert (by rw [hinit,dist_self])
   exact fun t ht => ⟨hinside t ht,hcomp t ht⟩
+
+
+
+/-- A linear differential on state-time space splits into its state and
+time contributions. -/
+theorem section_prod_differential_split
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (D : (X × ℝ) →L[ℝ] Y) (u : X) (t : ℝ) :
+    D (u,t) = D (u,0) + t • D (0,1) := by
+  have hp : (u,t) = (u,0)+(t • ((0,1):X × ℝ)) := by simp
+  conv_lhs => rw [hp,map_add,map_smul]
+
+/-- A transverse scalar section admits a local differentiable
+crossing-time function by the inverse function theorem on the true
+joint state-time map. The inverse triangular differential is constructed
+explicitly from the nonzero time derivative. -/
+theorem section_implicit_time [CompleteSpace X]
+    {G : X × ℝ → ℝ} {D : (X × ℝ) →L[ℝ] ℝ}
+    {x : X} {t : ℝ}
+    (hG : HasStrictFDerivAt G D (x,t)) (hzero : G (x,t) = 0)
+    (htrans : D (0,1) ≠ 0) :
+    ∃ τ : X → ℝ, τ x = t ∧
+      (∀ᶠ y in 𝓝 x, G (y,τ y) = 0) ∧
+      HasStrictFDerivAt τ
+        ((-(D (0,1))⁻¹) • (D.comp (ContinuousLinearMap.inl ℝ X ℝ))) x := by
+  let Lx := ContinuousLinearMap.fst ℝ X ℝ
+  let Lt := ContinuousLinearMap.snd ℝ X ℝ
+  let A := D.comp (ContinuousLinearMap.inl ℝ X ℝ)
+  let a := D (0,1)
+  have ha : a ≠ 0 := htrans
+  let T := Lx.prod D
+  let Ti := Lx.prod (a⁻¹ • (Lt - A.comp Lx))
+  have hsplit (u : X) (s : ℝ) : D (u,s) = A u+s*a := by
+    exact section_prod_differential_split D u s
+  have hleft : Function.LeftInverse Ti T := by
+    rintro ⟨u,s⟩
+    apply Prod.ext
+    · rfl
+    · change a⁻¹*(D (u,s)-A u) = s
+      rw [hsplit]
+      field_simp [ha] <;> ring
+  have hright : Function.RightInverse Ti T := by
+    rintro ⟨u,s⟩
+    apply Prod.ext
+    · rfl
+    · change D (u,a⁻¹*(s-A u)) = s
+      rw [hsplit]
+      field_simp [ha] <;> ring
+  let L := ContinuousLinearEquiv.equivOfInverse T Ti hleft hright
+  let Ψ : X × ℝ → X × ℝ := fun z => (z.1,G z)
+  have hd : HasStrictFDerivAt Ψ (L : (X × ℝ) →L[ℝ] (X × ℝ)) (x,t) :=
+    hasStrictFDerivAt_fst.prodMk hG
+  let ψ := hd.localInverse Ψ L (x,t)
+  have hψ0 : ψ (x,0) = (x,t) := by
+    simpa only [ψ,Ψ,hzero] using hd.localInverse_apply_image
+  have hψd : HasStrictFDerivAt ψ
+      (L.symm : (X × ℝ) →L[ℝ] (X × ℝ)) (x,0) := by
+    simpa only [ψ,Ψ,hzero] using hd.to_localInverse
+  let τ : X → ℝ := fun y => (ψ (y,0)).2
+  have hτ0 : τ x = t := congrArg Prod.snd hψ0
+  have hcont : ContinuousAt (fun y : X => (y,(0:ℝ))) x :=
+    continuousAt_id.prodMk continuousAt_const
+  have hevent : ∀ᶠ p : X × ℝ in 𝓝 (x,(0:ℝ)), Ψ (ψ p) = p := by
+    simpa only [ψ,Ψ,hzero] using hd.eventually_right_inverse
+  have he : ∀ᶠ y : X in 𝓝 x, Ψ (ψ (y,0)) = (y,0) :=
+    hcont.eventually hevent
+  have hτ : ∀ᶠ y in 𝓝 x, G (y,τ y) = 0 := by
+    filter_upwards [he] with y hy
+    have h1 : (ψ (y,0)).1 = y := congrArg Prod.fst hy
+    have h2 : G (ψ (y,0)) = 0 := congrArg Prod.snd hy
+    change G (y,(ψ (y,0)).2) = 0
+    rw [←h1]
+    exact h2
+  refine ⟨τ,hτ0,hτ,?_⟩
+  have h := (hψd.comp x ((hasStrictFDerivAt_id x).prodMk
+    (hasStrictFDerivAt_const x (0:ℝ)))).snd
+  convert h using 1
+  ext u
+  change (-a⁻¹)*A u = a⁻¹*(0-A u)
+  ring
+
+/-- The exact derivative of a locally defined Poincaré section map.
+The time correction is the rank-one operator dictated by
+transversality; it cannot be omitted when comparing return maps. -/
+theorem section_implicit_return_map [CompleteSpace X]
+    {Φ : X × ℝ → X} {D : (X × ℝ) →L[ℝ] X}
+    {x : X} {t : ℝ} (ℓ : X →L[ℝ] ℝ)
+    (hΦ : HasStrictFDerivAt Φ D (x,t)) (hzero : ℓ (Φ (x,t)) = 0)
+    (htrans : ℓ (D (0,1)) ≠ 0) :
+    let A := D.comp (ContinuousLinearMap.inl ℝ X ℝ)
+    let v := D (0,1)
+    ∃ τ : X → ℝ, τ x = t ∧
+      (∀ᶠ y in 𝓝 x, ℓ (Φ (y,τ y)) = 0) ∧
+      HasStrictFDerivAt (fun y => Φ (y,τ y))
+        (A + (((-(ℓ v)⁻¹) • (ℓ.comp A)).smulRight v)) x := by
+  let A := D.comp (ContinuousLinearMap.inl ℝ X ℝ)
+  let v := D (0,1)
+  let B := (-(ℓ v)⁻¹) • (ℓ.comp A)
+  have hG : HasStrictFDerivAt (ℓ ∘ Φ) (ℓ.comp D) (x,t) :=
+    ℓ.hasStrictFDerivAt.comp (x,t) hΦ
+  obtain ⟨τ,hτ0,hτ,hτD⟩ := section_implicit_time hG hzero htrans
+  have hB : HasStrictFDerivAt τ B x := hτD
+  refine ⟨τ,hτ0,hτ,?_⟩
+  have hΦ' : HasStrictFDerivAt Φ D (x,τ x) := by rw [hτ0]; exact hΦ
+  have h := hΦ'.comp x ((hasStrictFDerivAt_id x).prodMk hB)
+  convert h using 1
+  ext u
+  change D (u,0) + (B u) • D (0,1) = D (u,B u)
+  exact (section_prod_differential_split D u (B u)).symm
 
 
 end KiteDynamics

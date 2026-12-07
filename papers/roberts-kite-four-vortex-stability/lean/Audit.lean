@@ -732,3 +732,7 @@ import C1Global
 #print axioms KiteDynamics.c1_analytic_iterated_fderiv_order
 #print axioms KiteDynamics.c1_linear_conjugation_iterated_norm
 #print axioms KiteDynamics.c1_hopf_rotated_slow_remainder_all_orders
+
+#print axioms KiteDynamics.section_prod_differential_split
+#print axioms KiteDynamics.section_implicit_time
+#print axioms KiteDynamics.section_implicit_return_map

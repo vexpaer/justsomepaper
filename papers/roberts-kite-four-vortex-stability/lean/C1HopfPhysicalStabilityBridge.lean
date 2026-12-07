@@ -1619,4 +1619,146 @@ theorem c1_hopf_physical_thin_action_drift (c ω a b d : ℝ)
     _ = _ := by ring
 
 
+
+/-- Slow reference energy in the rotating frame. It is a genuine
+Hamiltonian of the bounded reference field, not an approximate
+conserved quantity of the full time-dependent system. -/
+noncomputable def c1HopfSlowEnergy (ρ a b d : ℝ) : C1Phase → ℝ :=
+  fun z => eval z (c1HopfModelPoly 0 0 a (b*ρ) (d*ρ^2))
+
+def c1HopfModelKinetic (z : C1Phase) : ℝ := z 2^2+z 3^2
+
+theorem c1_hopf_slow_energy_eval (ρ a b d : ℝ) (z : C1Phase) :
+    c1HopfSlowEnergy ρ a b d z =
+      c1HopfModelKinetic z/2+a*(c1HopfModelRadius z)^2+
+        (b*ρ)*c1HopfModelRadius z*c1HopfModelMomentum z+
+        (d*ρ^2)*(c1HopfModelMomentum z)^2 := by
+  simp [c1HopfSlowEnergy,c1HopfModelPoly,c1HopfStandardQuartic,c1HopfRadialX,
+    c1HopfRadialY,c1HopfAngularJ,c1HopfModelRadius,c1HopfModelMomentum,
+    c1HopfModelKinetic]
+  ring
+
+theorem c1_hopf_slow_model_hamiltonian (ρ a b d : ℝ) (z : C1Phase) :
+    c1CanonicalHamiltonianField (c1HopfSlowEnergy ρ a b d) z =
+      c1HopfSlowModel ρ a b d z := by
+  unfold c1HopfSlowEnergy
+  rw [c1_hopf_model_field]
+  funext i
+  fin_cases i <;> simp [c1HopfSlowModel,c1HopfModelRadius,c1HopfModelMomentum] <;> ring
+
+theorem c1_hopf_momentum_cauchy (z : C1Phase) :
+    (c1HopfModelMomentum z)^2 ≤ c1HopfModelRadius z*c1HopfModelKinetic z := by
+  unfold c1HopfModelMomentum c1HopfModelRadius c1HopfModelKinetic
+  nlinarith [sq_nonneg (z 0*z 2+z 1*z 3)]
+
+/-- The slow reference energy is uniformly coercive on a prescribed
+bounded domain, for all sufficiently small positive scales. -/
+theorem c1_hopf_slow_energy_coercive {a : ℝ} (ha : 0 < a) (b d : ℝ)
+    {M : ℝ} (hM : 0 ≤ M) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ ρ : ℝ, 0 < ρ → ρ < δ →
+      ∀ z : C1Phase, ‖z‖ ≤ M →
+        (a/2)*(c1HopfModelRadius z)^2+c1HopfModelKinetic z/4 ≤
+          c1HopfSlowEnergy ρ a b d z := by
+  let K := b^2/(2*a)+|d|
+  have hK : 0 ≤ K := by unfold K; positivity
+  let δ := 1/(8*K*M^2+1)
+  have hden : 0 < 8*K*M^2+1 := by positivity
+  refine ⟨δ,div_pos zero_lt_one hden,?_⟩
+  intro ρ hρ hρδ z hz
+  have hρ' := (lt_div_iff₀ hden).mp hρδ
+  have hprod : 0 ≤ ρ*(8*K*M^2) := by positivity
+  have hρ1 : ρ ≤ 1 := by linarith only [hρ',hprod]
+  have hsq : ρ^2 ≤ ρ := by nlinarith [mul_nonneg hρ.le (sub_nonneg.mpr hρ1)]
+  have hnorm (i : Fin 4) : |z i| ≤ M :=
+    (by simpa only [Real.norm_eq_abs] using norm_le_pi_norm z i : |z i| ≤ ‖z‖).trans hz
+  have hs (i : Fin 4) : z i^2 ≤ M^2 := by
+    have h := hnorm i
+    nlinarith [(abs_le.mp h).1,(abs_le.mp h).2, sq_nonneg (M-z i),sq_nonneg (M+z i)]
+  have hr : c1HopfModelRadius z ≤ 2*M^2 := by
+    unfold c1HopfModelRadius
+    linarith [hs 0,hs 1]
+  have hr0 : 0 ≤ c1HopfModelRadius z := by unfold c1HopfModelRadius; positivity
+  have hp0 : 0 ≤ c1HopfModelKinetic z := by unfold c1HopfModelKinetic; positivity
+  have hsmall : ((b*ρ)^2/(2*a)+|d*ρ^2|)*c1HopfModelRadius z ≤ 1/4 := by
+    rw [abs_mul,abs_of_nonneg (sq_nonneg ρ)]
+    have heq : (b*ρ)^2/(2*a)+|d|*ρ^2 = ρ^2*K := by
+      unfold K
+      ring
+    rw [heq]
+    calc
+      _ ≤ (ρ^2*K)*(2*M^2) := mul_le_mul_of_nonneg_left hr (by positivity)
+      _ ≤ (ρ*K)*(2*M^2) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hsq hK) (by positivity)
+      _ ≤ 1/4 := by nlinarith only [hρ',hρ]
+  rw [c1_hopf_slow_energy_eval]
+  exact c1_hopf_truncated_reduced_coercive ha hp0 (c1_hopf_momentum_cauchy z) hsmall
+
+theorem c1_hopf_slow_energy_constant (ρ a b d : ℝ) {g : ℝ → C1Phase} {T : ℝ}
+    (hg : ∀ t ∈ Set.Icc 0 T, HasDerivAt g (c1HopfSlowModel ρ a b d (g t)) t) :
+    ∀ t ∈ Set.Icc 0 T,
+      c1HopfSlowEnergy ρ a b d (g t) = c1HopfSlowEnergy ρ a b d (g 0) := by
+  apply c1_canonical_energy_constant_segment
+  intro t ht
+  refine ⟨(c1_eval_analytic _ _).differentiableAt,?_⟩
+  rw [c1_hopf_slow_model_hamiltonian]
+  exact hg t ht
+
+/-- A small reference energy and initially interior point keep every
+existing reference trajectory strictly inside the prescribed ball.
+The proof uses the first energy barrier crossing, not assumed global
+boundedness of the slow reference model. -/
+theorem c1_hopf_slow_reference_confined {a : ℝ} (ha : 0 < a) (b d : ℝ)
+    {M : ℝ} (hM : 0 < M) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ ρ : ℝ, 0 < ρ → ρ < δ →
+      ∀ (g : ℝ → C1Phase) (T : ℝ), 0 ≤ T →
+        ‖g 0‖ < M →
+        c1HopfSlowEnergy ρ a b d (g 0) < min ((a/2)*M^4) (M^2/4) →
+        (∀ t ∈ Set.Icc 0 T, HasDerivAt g (c1HopfSlowModel ρ a b d (g t)) t) →
+        ∀ t ∈ Set.Icc 0 T, ‖g t‖ < M := by
+  obtain ⟨δ,hδ,hcoerce⟩ := c1_hopf_slow_energy_coercive ha b d hM.le
+  refine ⟨δ,hδ,?_⟩
+  intro ρ hρ hρδ g T hT h0 he hg t ht
+  by_contra! hbad
+  have hc : ContinuousOn (fun s => ‖g s‖) (Set.Icc 0 t) :=
+    (show ContinuousOn g (Set.Icc 0 t) from fun s hs =>
+      (hg s ⟨hs.1,hs.2.trans ht.2⟩).continuousAt.continuousWithinAt).norm
+  obtain ⟨u,hu,huM⟩ := intermediate_value_Icc ht.1 hc
+    (show M ∈ Set.Icc ‖g 0‖ ‖g t‖ from ⟨h0.le,hbad⟩)
+  have huT : u ∈ Set.Icc 0 T := ⟨hu.1,hu.2.trans ht.2⟩
+  have hbound := hcoerce ρ hρ hρδ (g u) huM.le
+  rw [c1_hopf_slow_energy_constant ρ a b d hg u huT] at hbound
+  have hr0 : 0 ≤ c1HopfModelRadius (g u) := by unfold c1HopfModelRadius; positivity
+  have hp0 : 0 ≤ c1HopfModelKinetic (g u) := by unfold c1HopfModelKinetic; positivity
+  have hr4 : (a/2)*(c1HopfModelRadius (g u))^2 < (a/2)*M^4 := by
+    have h := lt_of_lt_of_le he (min_le_left _ _)
+    linarith only [h,hbound,hp0]
+  have hp2 : c1HopfModelKinetic (g u) < M^2 := by
+    have h := lt_of_lt_of_le he (min_le_right _ _)
+    nlinarith only [h,hbound,mul_nonneg (show 0 ≤ a/2 by positivity) (sq_nonneg (c1HopfModelRadius (g u)))]
+  have hr2 : c1HopfModelRadius (g u) < M^2 := by
+    by_contra! hge
+    have hs : M^4 ≤ (c1HopfModelRadius (g u))^2 := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hge)
+        (add_nonneg hr0 (sq_nonneg M))]
+    exact (not_le_of_gt hr4) (mul_le_mul_of_nonneg_left hs (by positivity))
+  have hn : ‖g u‖ < M := by
+    apply (pi_norm_lt_iff hM).2
+    intro i
+    rw [Real.norm_eq_abs]
+    have hsq : (g u i)^2 < M^2 := by
+      fin_cases i
+      · unfold c1HopfModelRadius at hr2
+        nlinarith [sq_nonneg (g u 1)]
+      · unfold c1HopfModelRadius at hr2
+        nlinarith [sq_nonneg (g u 0)]
+      · unfold c1HopfModelKinetic at hp2
+        nlinarith [sq_nonneg (g u 3)]
+      · unfold c1HopfModelKinetic at hp2
+        nlinarith [sq_nonneg (g u 2)]
+    by_contra! hge
+    have ha := sq_abs (g u i)
+    nlinarith [mul_nonneg (sub_nonneg.mpr hge) (add_nonneg (abs_nonneg (g u i)) hM.le)]
+  exact (ne_of_lt hn) huM
+
+
 end KiteDynamics

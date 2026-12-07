@@ -690,3 +690,10 @@ import C1Global
 
 #print axioms KiteDynamics.continuous_first_crossing
 #print axioms KiteDynamics.flow_compare_confined
+
+#print axioms KiteDynamics.c1_hopf_slow_energy_eval
+#print axioms KiteDynamics.c1_hopf_slow_model_hamiltonian
+#print axioms KiteDynamics.c1_hopf_momentum_cauchy
+#print axioms KiteDynamics.c1_hopf_slow_energy_coercive
+#print axioms KiteDynamics.c1_hopf_slow_energy_constant
+#print axioms KiteDynamics.c1_hopf_slow_reference_confined

@@ -36,8 +36,9 @@ theorem unitary_extend_row (w : Fin 3 → ℂ) (hw : vecSq w=1) :
   have h0 : B 0=W := hB 0 (by simp)
   change Cᴴ 0 a=w a
   change star (((EuclideanSpace.basisFun (Fin 3) ℂ).toBasis.repr (B 0)) a)=w a
-  rw [h0]
-  rfl
+  rw [h0,OrthonormalBasis.coe_toBasis_repr_apply,EuclideanSpace.basisFun_repr]
+  change star (star (w a))=w a
+  exact star_star _
 
 theorem u3_entry_continuous (i j : Fin 3) : Continuous (fun U : U3 => (U:U3Matrix) i j) :=
   (continuous_apply j).comp ((continuous_apply i).comp continuous_subtype_val)
@@ -95,7 +96,7 @@ theorem twistUnitRow_quadratic_integral (w : Fin 3 → ℂ) (hw : vecSq w=1)
   rw [← hshift]
   let H : (Fin 3 × Fin 3) → (Fin 3 × Fin 3) → ℂ := fun r s =>
     if r.2=p ∧ s.2=q then
-      (V:U3Matrix).det*star ((V⁻¹:U3):U3Matrix) i r.1*((V⁻¹:U3):U3Matrix) j s.1
+      (V:U3Matrix).det*star (((V⁻¹:U3):U3Matrix) i r.1)*((V⁻¹:U3):U3Matrix) j s.1
     else 0
   have he : (fun U : U3 => f (V⁻¹*U))=fun U =>
       ∑ r : Fin 3 × Fin 3, ∑ s : Fin 3 × Fin 3,
@@ -118,15 +119,19 @@ theorem twistUnitRow_quadratic_integral (w : Fin 3 → ℂ) (hw : vecSq w=1)
       simp [ite_mul,ite_and,Finset.sum_ite_eq,Finset.sum_ite_eq']
     simp only [Finset.mul_sum,Finset.sum_mul]
     calc
-      _ = ∑ r : Fin 3,∑ s : Fin 3,
+      _ = ∑ s : Fin 3,∑ r : Fin 3,
         (V:U3Matrix).det*star (((V⁻¹:U3):U3Matrix) i r)*
           ((V⁻¹:U3):U3Matrix) j s*
           (twistRowCubic U a b c*star ((U:U3Matrix) r p)*(U:U3Matrix) s q) := by
         apply Finset.sum_congr rfl
-        intro r _
-        apply Finset.sum_congr rfl
         intro s _
+        apply Finset.sum_congr rfl
+        intro r _
         ring
+      _ = ∑ r : Fin 3,∑ s : Fin 3,
+        (V:U3Matrix).det*star (((V⁻¹:U3):U3Matrix) i r)*
+          ((V⁻¹:U3):U3Matrix) j s*
+          (twistRowCubic U a b c*star ((U:U3Matrix) r p)*(U:U3Matrix) s q) := Finset.sum_comm
       _ = _ := by
         apply Finset.sum_congr rfl
         intro r _

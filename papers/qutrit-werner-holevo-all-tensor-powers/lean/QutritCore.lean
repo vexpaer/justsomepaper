@@ -74,6 +74,113 @@ theorem multiplicative_exact_of_small_log_increments (a : ℕ → ℝ)
   have h' := congrArg Real.exp h
   rwa [Real.exp_log (hpos n), Real.exp_zero] at h'
 
+/-- Quantitative version of the separable variance gate. A variance excess
+    delta forces at most delta/4 excess in the odd/even norm ratio. -/
+theorem near_separable_gate (R v delta : ℝ) (hR : 1 ≤ R) (hv : 0 ≤ v)
+    (hd : 0 ≤ delta) (hv4 : v ≤ 1 / 4 + delta)
+    (hgate : R^2 * (1 + 4*v) ≤ 1 + 3*v + 2*v*Real.sqrt v) :
+    R ≤ 1 + delta/4 := by
+  have hs0 := Real.sqrt_nonneg v
+  have hs2 := Real.sq_sqrt hv
+  have hs : Real.sqrt v ≤ 1/2 + delta := by
+    by_contra! h
+    have hm := mul_pos (sub_pos.mpr h)
+      (show 0 < Real.sqrt v + (1/2 + delta) by linarith)
+    nlinarith [sq_nonneg delta]
+  have hp := mul_nonneg hv
+    (show 0 ≤ 1 + 2*delta - 2*Real.sqrt v by linarith)
+  have hg : (R^2-1)*(1+4*v) ≤ 2*v*delta := by nlinarith
+  have hc : 2*v*delta ≤ (delta/2)*(1+4*v) := by nlinarith
+  have hr : R^2-1 ≤ delta/2 := by
+    by_contra! h
+    have hm := mul_pos (sub_pos.mpr h) (show 0 < 1+4*v by linarith)
+    nlinarith only [hg,hc,hm]
+  nlinarith [sq_nonneg (R-1)]
+
+/-- Exact all-copy values from the parity identity and asymptotically small
+    odd/even ratios. This theorem does not assume the desired finite-copy
+    answer, nor does it require a limit of nth roots. -/
+theorem all_copy_from_parity_and_small_ratios
+    (t : ℕ → ℝ) (beta : ℝ) (hb : 0 < beta)
+    (hpos : ∀ n, 0 < t n) (h0 : t 0 = 1) (h1 : t 1 = 1)
+    (hsuper : ∀ n k, t n * t k ≤ t (n+k))
+    (hparity : ∀ m, t (2*m+2) = beta * t (2*m+1))
+    (htail : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ m ≥ N,
+      t (2*m+1) / t (2*m) ≤ 1+e) :
+    ∀ m, t (2*m) = beta^m ∧ t (2*m+1) = beta^m := by
+  let a : ℕ → ℝ := fun m => t (2*m) / beta^m
+  have hb0 : beta ≠ 0 := ne_of_gt hb
+  have ht2 : t 2 = beta := by simpa [h1] using hparity 0
+  have hlow (m : ℕ) : beta^m ≤ t (2*m) := by
+    induction m with
+    | zero => simpa [h0]
+    | succ m ih =>
+      have h := hsuper (2*m) 2
+      rw [ht2] at h
+      have h' := (mul_le_mul_of_nonneg_right ih hb.le).trans h
+      simpa [pow_succ, Nat.succ_eq_add_one, Nat.mul_add] using h'
+  have ha (m : ℕ) : 1 ≤ a m := by
+    dsimp [a]
+    exact (le_div_iff₀ (pow_pos hb m)).2 (by simpa using hlow m)
+  have haPos (m : ℕ) : 0 < a m := by linarith [ha m]
+  have hmul (n k : ℕ) : a n * a k ≤ a (n+k) := by
+    have h : t (2*n) * t (2*k) ≤ t (2*(n+k)) := by
+      simpa [Nat.mul_add] using hsuper (2*n) (2*k)
+    dsimp [a]
+    rw [div_mul_div_comm, pow_add]
+    exact div_le_div_of_nonneg_right h (by positivity)
+  have hratio (m : ℕ) : a (m+1) / a m = t (2*m+1)/t (2*m) := by
+    dsimp [a]
+    rw [show 2*(m+1) = 2*m+2 by omega, hparity m, pow_succ]
+    field_simp [hb0, ne_of_gt (hpos (2*m))] <;> ring
+  have hlogtail : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ m ≥ N,
+      Real.log (a (m+1)) - Real.log (a m) ≤ e := by
+    intro e he
+    obtain ⟨N, hN⟩ := htail e he
+    refine ⟨N, ?_⟩
+    intro m hm
+    rw [← Real.log_div (ne_of_gt (haPos (m+1))) (ne_of_gt (haPos m))]
+    calc
+      Real.log (a (m+1) / a m) ≤ a (m+1) / a m - 1 :=
+        Real.log_le_sub_one_of_pos (div_pos (haPos (m+1)) (haPos m))
+      _ ≤ e := by rw [hratio]; linarith [hN m hm]
+  have hexact := multiplicative_exact_of_small_log_increments a ha hmul hlogtail
+  have heven (m : ℕ) : t (2*m) = beta^m := by
+    have h := hexact m
+    change t (2*m) / beta^m = 1 at h
+    simpa using (div_eq_iff (pow_ne_zero m hb0)).1 h
+  intro m
+  refine ⟨heven m, ?_⟩
+  have h := heven (m+1)
+  rw [show 2*(m+1) = 2*m+2 by omega, hparity m, pow_succ] at h
+  have hz : beta * (t (2*m+1) - beta^m) = 0 := by nlinarith only [h]
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left hb0)
+
+/-- The complete abstract reduction from near-separable variances and the
+    calibrated moment inequality to all finite-copy injective-norm values.
+    The hypotheses must be proved for the actual complex qutrit forms. -/
+theorem all_copy_from_near_separable_variance
+    (t : ℕ → ℝ) (beta : ℝ) (v : ℕ → ℝ) (hb : 0 < beta)
+    (hpos : ∀ n, 0 < t n) (h0 : t 0 = 1) (h1 : t 1 = 1)
+    (hsuper : ∀ n k, t n * t k ≤ t (n+k))
+    (hparity : ∀ m, t (2*m+2) = beta * t (2*m+1))
+    (hv : ∀ m, 0 ≤ v m)
+    (hgate : ∀ m, (t (2*m+1)/t (2*m))^2 * (1+4*v m) ≤
+      1+3*v m+2*v m*Real.sqrt (v m))
+    (htail : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ m ≥ N, v m ≤ 1/4+e) :
+    ∀ m, t (2*m) = beta^m ∧ t (2*m+1) = beta^m := by
+  apply all_copy_from_parity_and_small_ratios t beta hb hpos h0 h1 hsuper hparity
+  intro e he
+  obtain ⟨N, hN⟩ := htail (4*e) (by linarith)
+  refine ⟨N, ?_⟩
+  intro m hm
+  have hR : 1 ≤ t (2*m+1)/t (2*m) := by
+    apply (le_div_iff₀ (hpos (2*m))).2
+    simpa [h1] using hsuper (2*m) 1
+  have h := near_separable_gate (t (2*m+1)/t (2*m)) (v m) (4*e)
+    hR (hv m) (by linarith) (hN m hm) (hgate m)
+  linarith
+
 theorem endpoint_rational_certificate :
     (5 : ℚ)^2 * (16/15) > 7 ∧
     (28 : ℚ)^2 * (7/15) < (96/5)^2 ∧

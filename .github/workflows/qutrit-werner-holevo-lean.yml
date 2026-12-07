@@ -37,7 +37,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ['separable_gate','superadditive_exact_of_small_increments','multiplicative_exact_of_small_log_increments','endpoint_rational_certificate','wedge_contraction','wedge_norm','commutator_coordinates','basis_gram','single_casimir','symmetric_square_coordinates','weighted_self_adjoint','scalar_eigenvector','casimir_polynomial','casimir_trace']
+          names = ['separable_gate','superadditive_exact_of_small_increments','multiplicative_exact_of_small_log_increments','endpoint_rational_certificate','wedge_contraction','wedge_norm','commutator_coordinates','basis_gram','single_casimir','symmetric_square_coordinates','weighted_self_adjoint','scalar_eigenvector','casimir_polynomial','casimir_trace','near_separable_gate','all_copy_from_parity_and_small_ratios','all_copy_from_near_separable_variance']
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

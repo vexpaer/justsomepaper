@@ -13,3 +13,6 @@ import QutritCore
 #print axioms QutritWernerHolevo.scalar_eigenvector
 #print axioms QutritWernerHolevo.casimir_polynomial
 #print axioms QutritWernerHolevo.casimir_trace
+#print axioms QutritWernerHolevo.near_separable_gate
+#print axioms QutritWernerHolevo.all_copy_from_parity_and_small_ratios
+#print axioms QutritWernerHolevo.all_copy_from_near_separable_variance

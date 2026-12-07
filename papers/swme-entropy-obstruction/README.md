@@ -1,0 +1,11 @@
+# SWME — Linear-profile entropy obstruction (provisional)
+
+Original Gemini Round 31 package: [paper.pdf](paper.pdf), [original.zip](original.zip). The upstream manuscript is retained unchanged; this README controls the repository's scoped claim.
+
+**Mathematical priority: provisional first for the negative entropy-obstruction identities (Theorem 2.1 / Corollary 2.2 and the stated N=2 cases), not a complete hyperbolicity–entropy classification.** The N=2 beta-HSWME interval beta > -1/3 is not covered by the beta-family obstruction; the paper's uniqueness claim is not established. Interpret strict convexity as positive-definite Hessian, and note the obstruction at the specified hyperplanes/equilibrium. The N=2 HSWME regularity C3 deserves review because the proof differentiates curl identities twice. The SWLME physical energy conservation and positive-definite entropy Hessian are prior work; the advected family requires separate novelty assessment. No equivalent published obstruction found in the searches as of 2026-12-07.
+
+**Lean priority: provisional first scoped algebraic formalization.** The supplied report states Lean 4.36.0, 16/16 jobs, 203 theorems/lemmas, 0 sorry and core axioms only; accepted without local compilation. The source uses abstract OrdField/DiffAlg hypotheses, not a concrete real C^k instantiation; master theorem 4 does not encode N=2 or global hyperbolicity. The formalization is therefore not evidence of an all-parameter classification. CI replays the supplied code. No matching SwmeEntropy code surfaced in GitHub search.
+
+Prior work: [Koellermeier 2026, Sec. 7](https://arxiv.org/html/2505.17216v2); [Careaga et al. 2026, Sec. 2 and App. C](https://arxiv.org/html/2602.06513v2); [Koellermeier 2026 SWLME energy](https://arxiv.org/abs/2602.02247); [Koellermeier–Rominger 2020](https://research.rug.nl/en/publications/analysis-and-numerical-simulation-of-hyperbolic-shallow-water-momen/); [prior numerical code](https://github.com/patrickersing/paper-2026-swme_dg). [GitHub search](https://github.com/search?q=SwmeEntropy&type=code).
+
+Reproduce: unzip original.zip; cd round31_swme_entropy_obstruction/lean_swme_entropy; lake build. Python verifier is in the original archive.

@@ -1,0 +1,1 @@
+Provisional scoped research artifact. Read README.md for priority, mathematical limitations, and formalization scope. Original manuscript is retained unchanged. No claim of a complete all-parameter hyperbolicity–entropy dichotomy. CI verifies the supplied abstract Lean model, not a concrete PDE realization.

@@ -1,0 +1,67 @@
+name: SWME entropy obstruction Lean and provisional release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/swme-entropy-obstruction/**'
+      - '.github/workflows/swme-entropy-obstruction-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/swme-entropy-obstruction
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build supplied formalization
+        run: |
+          unzip -q original.zip -d extracted
+          cd extracted/round31_swme_entropy_obstruction/lean_swme_entropy
+          lake build
+          if grep -RE '^[[:space:]]*(sorry|admit|axiom)[[:space:]]' SwmeEntropy; then exit 1; fi
+          cat > Audit.lean <<'LEAN'
+          import SwmeEntropy
+          #print axioms SwmeEntropy.master_theorem1_universal_N3_obstruction
+          #print axioms SwmeEntropy.master_theorem2_borderline_N2_obstruction
+          #print axioms SwmeEntropy.master_theorem3_swlme_positive_counterpart
+          #print axioms SwmeEntropy.master_theorem4_hyperbolicity_entropy_dichotomy
+          LEAN
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          rows = re.findall(r"depends on axioms: \[(.*?)\]", Path("audit.log").read_text())
+          assert len(rows) == 4, rows
+          for row in rows:
+              assert set(filter(None, map(str.strip, row.split(",")))) <= {"propext","Classical.choice","Quot.sound"}, row
+          PY
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish provisional scoped package
+        working-directory: papers/swme-entropy-obstruction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=swme-entropy-obstruction-v0.1.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" paper.pdf original.zip --target "$GITHUB_SHA" --title "SWME entropy obstruction v0.1.0 (provisional)" --notes-file RELEASE_NOTES.md --prerelease --latest=false
+          fi

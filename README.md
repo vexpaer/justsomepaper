@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**157 research paper directories · 38 independent formalizations · 195 indexed projects**
+**158 research paper directories · 38 independent formalizations · 196 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 104 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 27 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 28 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -243,10 +243,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Explicit $3\times 3$ and all-$n\ge 3$ counterexamples disproving the conjecture, an $n=2$ exact identity with equality iff $[A,B]=0$, and an $\Omega(\log n)$ lower bound showing no dimension-free constant exists | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/yanagi-trace-inequality-conjecture-v1.0.0) | [![Yanagi Trace](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/yanagi-trace-inequality-conjecture-lean.yml?branch=main&label=Yanagi%20Trace)](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml) | 🐈 **P** |
 | [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/q-commutator-parameter-counterexamples-v1.0.0) | [![q-Commutator](https://img.shields.io/badge/Matrix%20Lean%20audit-passed-brightgreen?label=q-Commutator)](https://github.com/vexpaer/justsomepaper/actions/runs/47043984638/job/144039071065) | 🐈 **P** |
 
-### Dynamical systems and fluid mechanics (16)
+### Dynamical systems and fluid mechanics (17)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [SWME — Linear-profile entropy obstruction](papers/swme-entropy-obstruction/) | Provisional first scoped entropy obstruction for PHSWME/PMHSWME/HSWME (N≥3 and specified N=2 cases); β-HSWME N=2 general parameter classification remains open; SWLME energy conservation is prior. | v0.1.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/swme-entropy-obstruction-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/swme-entropy-obstruction-lean.yml) Abstract differential-algebra scope; supplied build accepted. | 🥚 Pending |
 | [Odd-order kinetic moment closure hyperbolicity](papers/odd-moment-hyperbolicity/) | Provisional M=5 Morin–McDonald global strict hyperbolicity and sharp η=1 rigidity; all-order algebraic extensions; source-formula caveat in audit. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/odd-moment-hyperbolicity-v1.0.0) (CI-gated prerelease) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/odd-moment-hyperbolicity-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/odd-moment-hyperbolicity-lean.yml) Algebraic polynomial theorems; physical Jacobian bridge not encoded. | 🥚 Pending |
 | [SGSWLME — global hyperbolicity and sharp minimal regularization](papers/sgswlme-hyperbolicity/) | Provisional first general-order commuting symmetrization, minimal regularization and exact spectrum, sharpness counterexamples, skewed K=1 extension (arXiv:2607.14750). | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sgswlme-hyperbolicity-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sgswlme-hyperbolicity-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sgswlme-hyperbolicity-lean.yml) Gemini-reported pass; spectral multiplicities not explicitly encoded in master statement. | 🥚 Pending |
 | [Generalized HyQMOM — dissipativeness rigidity](papers/hyqmom-dissipativeness-rigidity/) | 🟡 Provisional first necessity proof: Yong condition (III) iff γ=1 for n≥2; explicit high-frequency growth and universal high-Mach instability. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/hyqmom-dissipativeness-rigidity-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/hyqmom-dissipativeness-rigidity-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/hyqmom-dissipativeness-rigidity-lean.yml) Algebraic core; spectral/matrix bridges external. | 🥚 Pending |

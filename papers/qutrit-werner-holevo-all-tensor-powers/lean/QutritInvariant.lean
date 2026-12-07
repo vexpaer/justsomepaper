@@ -674,6 +674,19 @@ theorem sl_matrix_invariant_basis (T : CubicLinear)
   exact sl_cubic_invariant_classification t hcartan hroot a b c
 
 
+private theorem invariant_sum_reverse (F : Fin 8 → Fin 8 → Fin 8 → ℂ) :
+    (∑ k, ∑ j, ∑ i, F i j k) = ∑ i, ∑ j, ∑ k, F i j k := by
+  calc
+    _ = ∑ k, ∑ i, ∑ j, F i j k := by
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [Finset.sum_comm]
+    _ = ∑ i, ∑ k, ∑ j, F i j k := by rw [Finset.sum_comm]
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Finset.sum_comm]
+
 /-- Extend the checked coordinate classification to arbitrary traceless
 complex matrices by their exact basis expansion. -/
 theorem sl_matrix_invariant_traceless (T : CubicLinear)
@@ -699,40 +712,54 @@ theorem sl_matrix_invariant_traceless (T : CubicLinear)
     conv_lhs => rw [ha,hb,hc]
     simp only [map_sum,map_smul,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul,
       Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
-    apply Finset.sum_congr rfl
-    intro k _
-    ring
+    calc
+      _ = ∑ k : Fin 8, ∑ j : Fin 8, ∑ i : Fin 8, a i*b j*c k*T (slBasisC i) (slBasisC j) (slBasisC k) := by
+        apply Finset.sum_congr rfl
+        intro k _
+        apply Finset.sum_congr rfl
+        intro j _
+        apply Finset.sum_congr rfl
+        intro i _
+        ring
+      _ = _ := invariant_sum_reverse _
   have htr₁ :
       Matrix.trace (A*B*C)=∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,
         a i*b j*c k*Matrix.trace (slBasisC i*slBasisC j*slBasisC k) := by
     conv_lhs => rw [ha,hb,hc]
     simp only [Matrix.sum_mul,Matrix.mul_sum,Matrix.smul_mul,Matrix.mul_smul,
       Matrix.trace_sum,Matrix.trace_smul,smul_eq_mul,Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
-    apply Finset.sum_congr rfl
-    intro k _
-    ring
+    calc
+      _ = ∑ k : Fin 8, ∑ j : Fin 8, ∑ i : Fin 8, a i*b j*c k*Matrix.trace (slBasisC i*slBasisC j*slBasisC k) := by
+        apply Finset.sum_congr rfl
+        intro k _
+        apply Finset.sum_congr rfl
+        intro j _
+        apply Finset.sum_congr rfl
+        intro i _
+        ring
+      _ = _ := invariant_sum_reverse _
   have htr₂ :
       Matrix.trace (A*C*B)=∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,
         a i*b j*c k*Matrix.trace (slBasisC i*slBasisC k*slBasisC j) := by
     conv_lhs => rw [ha,hb,hc]
     simp only [Matrix.sum_mul,Matrix.mul_sum,Matrix.smul_mul,Matrix.mul_smul,
       Matrix.trace_sum,Matrix.trace_smul,smul_eq_mul,Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro j _
-    apply Finset.sum_congr rfl
-    intro k _
-    ring
+    calc
+      _ = ∑ j : Fin 8, ∑ k : Fin 8, ∑ i : Fin 8,
+          a i*b j*c k*Matrix.trace (slBasisC i*slBasisC k*slBasisC j) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        apply Finset.sum_congr rfl
+        intro k _
+        apply Finset.sum_congr rfl
+        intro i _
+        ring
+      _ = ∑ j : Fin 8, ∑ i : Fin 8, ∑ k : Fin 8,
+          a i*b j*c k*Matrix.trace (slBasisC i*slBasisC k*slBasisC j) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [Finset.sum_comm]
+      _ = _ := by rw [Finset.sum_comm]
   rw [ht,htr₁,htr₂]
   simp only [Finset.sum_mul,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl

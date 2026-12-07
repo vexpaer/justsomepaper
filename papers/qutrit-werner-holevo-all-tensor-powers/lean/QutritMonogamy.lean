@@ -37,7 +37,7 @@ theorem matchCount_fiber_sum {k : ℕ} (s : Finset (Fin k)) (j : Fin k)
       1 + if i=j then 2 else 0 := by
     by_cases h : i=j
     · subst i
-      simp
+      norm_num
     · simp [Function.update_of_ne h,h,eq_comm]
   simp_rw [he]
   rw [Finset.sum_add_distrib]
@@ -72,11 +72,11 @@ def bellRestEquiv {k : ℕ} (j : Fin k) (a : Fin 3) :
   left_inv b := by
     apply Subtype.ext
     simp only [Function.update_idem]
-    rw [← b.property,Function.update_eq_self]
+    exact Function.update_eq_self_iff.mpr b.property.symm
   right_inv b := by
     apply Subtype.ext
     simp only [Function.update_idem]
-    rw [← b.property,Function.update_eq_self]
+    exact Function.update_eq_self_iff.mpr b.property.symm
 
 theorem bell_rest_reindex {k : ℕ} (j : Fin k) (a : Fin 3) (F : QWord k → ℝ) :
     (∑ b : BellRest j, F (Function.update b.val j a)) =

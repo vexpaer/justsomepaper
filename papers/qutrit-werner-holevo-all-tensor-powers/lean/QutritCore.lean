@@ -181,6 +181,106 @@ theorem all_copy_from_near_separable_variance
     hR (hv m) (by linarith) (hN m hm) (hgate m)
   linarith
 
+/-- Algebraic certificate replacing the centered-SVD derivative argument.
+    It proves the scalar estimate on the entire interval t^2 ≤ 7. -/
+theorem centered_cubic_squared (t : ℝ) (ht : 0 ≤ t) (ht2 : t^2 ≤ 7) :
+    (1+(3/10)*t^2+(4/Real.sqrt 15)*t^3)^2 ≤ (1+t^2)^3 := by
+  let b : ℝ := 4/Real.sqrt 15
+  have hb2 : b^2 = 16/15 := by
+    dsimp [b]
+    rw [div_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 15)]
+    norm_num
+  have hb0 : 0 ≤ b := by dsimp [b]; positivity
+  have hb : b ≤ 21/20 := by
+    by_contra! h
+    have hp := mul_pos (sub_pos.mpr h) (show 0 < b+21/20 by linarith)
+    nlinarith only [hb2,hp]
+  have htmax : t ≤ 8/3 := by
+    by_contra! h
+    have hp := mul_pos (sub_pos.mpr h) (show 0 < t+8/3 by linarith)
+    nlinarith only [ht2,hp]
+  have hbt : 2*b*t ≤ (21/10)*t := by
+    have hp := mul_nonneg ht (sub_nonneg.mpr hb)
+    nlinarith only [hp]
+  have ht3 : t^3 ≤ (8/3)*t^2 := by
+    have hp := mul_nonneg (sq_nonneg t) (sub_nonneg.mpr htmax)
+    nlinarith only [hp]
+  have hbt3 : (3/5)*b*t^3 ≤ (42/25)*t^2 := by
+    have hp := mul_nonneg (pow_nonneg ht 3) (sub_nonneg.mpr hb)
+    nlinarith only [hp,ht3]
+  have ht4 : t^4 ≤ 7*t^2 := by
+    have hp := mul_nonneg (sq_nonneg t) (sub_nonneg.mpr ht2)
+    nlinarith only [hp]
+  have hpoly : 0 ≤ (12/5:ℝ)-2*b*t+(291/100)*t^2-(3/5)*b*t^3-t^4/15 := by
+    nlinarith only [hbt,hbt3,ht4,sq_nonneg (t-7/5),sq_nonneg t]
+  have hnon := mul_nonneg (sq_nonneg t) hpoly
+  have hpow := congrArg (fun x : ℝ => x*t^6) hb2
+  change b^2*t^6 = (16/15)*t^6 at hpow
+  change (1+(3/10)*t^2+b*t^3)^2 ≤ (1+t^2)^3
+  nlinarith only [hnon,hpow]
+
+/-- The centered-SVD estimate on the positive unit quadrant. -/
+theorem centered_cubic_unit (x y : ℝ) (hx : 0 < x) (hy : 0 ≤ y)
+    (hunit : x^2+y^2 = 1) (hy7 : y^2 ≤ 7*x^2) :
+    x^3+(3/10)*x*y^2+(4/Real.sqrt 15)*y^3 ≤ 1 := by
+  let t : ℝ := y/x
+  have ht : 0 ≤ t := div_nonneg hy hx.le
+  have ht2 : t^2 ≤ 7 := by
+    dsimp [t]
+    rw [div_pow]
+    exact (div_le_iff₀ (pow_pos hx 2)).2 hy7
+  have h := centered_cubic_squared t ht ht2
+  have hmul := mul_le_mul_of_nonneg_left h (pow_nonneg hx.le 6)
+  have hleft : x^6 * (1+(3/10)*t^2+(4/Real.sqrt 15)*t^3)^2 =
+      (x^3+(3/10)*x*y^2+(4/Real.sqrt 15)*y^3)^2 := by
+    dsimp [t]
+    field_simp [ne_of_gt hx] <;> ring
+  have hright : x^6 * (1+t^2)^3 = 1 := by
+    calc
+      x^6 * (1+t^2)^3 = (x^2+y^2)^3 := by
+        dsimp [t]
+        field_simp [ne_of_gt hx] <;> ring
+      _ = 1 := by rw [hunit]; norm_num
+  rw [hleft,hright] at hmul
+  by_contra! hn
+  have hp := mul_pos (sub_pos.mpr hn)
+    (show 0 < (x^3+(3/10)*x*y^2+(4/Real.sqrt 15)*y^3)+1 by linarith)
+  nlinarith only [hp,hmul]
+
+/-- The actual scalar bound used in the manuscript, parameterized by Delta. -/
+theorem centered_svd_delta_bound (d : ℝ) (hd : 0 ≤ d) (hd7 : d ≤ 7/8) :
+    (1-d)*Real.sqrt (1-d)+(3/10)*d*Real.sqrt (1-d)+
+      (4/Real.sqrt 15)*d*Real.sqrt d ≤ 1 := by
+  let x := Real.sqrt (1-d)
+  let y := Real.sqrt d
+  have hx : 0 < x := Real.sqrt_pos.2 (by linarith)
+  have hy : 0 ≤ y := Real.sqrt_nonneg d
+  have hx2 : x^2 = 1-d := Real.sq_sqrt (by linarith)
+  have hy2 : y^2 = d := Real.sq_sqrt hd
+  have hunit : x^2+y^2 = 1 := by rw [hx2,hy2]; ring
+  have hy7 : y^2 ≤ 7*x^2 := by rw [hx2,hy2]; linarith
+  have h := centered_cubic_unit x y hx hy hunit hy7
+  have hrewrite : x^3+(3/10)*x*y^2+(4/Real.sqrt 15)*y^3 =
+      (1-d)*x+(3/10)*d*x+(4/Real.sqrt 15)*d*y := by
+    calc
+      _ = x^2*x+(3/10)*y^2*x+(4/Real.sqrt 15)*y^2*y := by ring
+      _ = _ := by rw [hx2,hy2]
+  rw [hrewrite] at h
+  exact h
+
+/-- Exact normalization of injective-norm powers to the channel formula,
+    once the Choi/isometry bridge has been established. -/
+theorem channel_scalar_values (beta : ℝ) (hb : beta^2 = 4/3) (m : ℕ) :
+    (beta^m)^2/(2:ℝ)^(2*m) = (1/3:ℝ)^m ∧
+    (beta^m)^2/(2:ℝ)^(2*m+1) = (1/3:ℝ)^m/2 := by
+  have he : (beta^m)^2/(2:ℝ)^(2*m) = (1/3:ℝ)^m := by
+    calc
+      _ = beta^(2*m)/(2:ℝ)^(2*m) := by rw [← pow_mul, Nat.mul_comm m 2]
+      _ = (beta^2)^m/((2:ℝ)^2)^m := by simp only [pow_mul]
+      _ = _ := by rw [← div_pow,hb]; norm_num
+  refine ⟨he,?_⟩
+  rw [pow_succ, ← div_div, he]
+
 theorem endpoint_rational_certificate :
     (5 : ℚ)^2 * (16/15) > 7 ∧
     (28 : ℚ)^2 * (7/15) < (96/5)^2 ∧

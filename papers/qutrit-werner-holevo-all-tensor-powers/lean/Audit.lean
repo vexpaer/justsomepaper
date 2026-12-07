@@ -16,3 +16,7 @@ import QutritCore
 #print axioms QutritWernerHolevo.near_separable_gate
 #print axioms QutritWernerHolevo.all_copy_from_parity_and_small_ratios
 #print axioms QutritWernerHolevo.all_copy_from_near_separable_variance
+#print axioms QutritWernerHolevo.centered_cubic_squared
+#print axioms QutritWernerHolevo.centered_cubic_unit
+#print axioms QutritWernerHolevo.centered_svd_delta_bound
+#print axioms QutritWernerHolevo.channel_scalar_values

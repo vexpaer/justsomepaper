@@ -382,11 +382,11 @@ theorem gronwall_equal_initial_uniform {K : ℝ≥0} {T : ℝ}
     dsimp [D]
     rw [if_neg hk,zero_mul,zero_add]
     have he := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2 K.coe_nonneg)
-    have hd := div_le_div_of_nonneg_right (sub_le_sub_right he 1) K.coe_nonneg
     calc
-      ε * ((Real.exp ((K:ℝ)*t)-1)/(K:ℝ)) ≤
-          ε * ((Real.exp ((K:ℝ)*T)-1)/(K:ℝ)) := mul_le_mul_of_nonneg_left hd hε
-      _ = _ := mul_comm _ _
+      ε / (K:ℝ) * (Real.exp ((K:ℝ)*t)-1) ≤
+          ε / (K:ℝ) * (Real.exp ((K:ℝ)*T)-1) :=
+        mul_le_mul_of_nonneg_left (sub_le_sub_right he 1) (div_nonneg hε K.coe_nonneg)
+      _ = _ := by ring
 
 
 

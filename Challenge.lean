@@ -1,106 +1,166 @@
 module
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Topology.Instances.Irrational
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace ZombiePendant
+open MeasureTheory Set Filter Topology
+
+namespace AdditiveEuclidReal
+
+def XR : Set (ℝ × ℝ) := {p | p.1 < 1 ∧ p.2 ≤ p.1 ∧ 0 ≤ p.2}
+
+noncomputable def stepMult (x₁ x₂ : ℝ) : ℕ := Int.toNat ⌈(1 - x₁) / x₂⌉
+
+noncomputable def step (p : ℝ × ℝ) : ℝ × ℝ :=
+  if p.2 = 0 then p
+  else (p.2, p.1 + (stepMult p.1 p.2 : ℝ) * p.2 - 1)
+
+noncomputable def traj (p : ℝ × ℝ) (k : ℕ) : ℝ × ℝ := step^[k] p
+
+noncomputable def assocSeq (p : ℝ × ℝ) (k : ℕ) : ℕ :=
+  stepMult (traj p k).1 (traj p k).2
+
+def E : Set (ℝ × ℝ) := {p ∈ XR | ∃ k : ℕ, (traj p k).2 = 0}
+
+def Q2 : Set (ℝ × ℝ) := {p | ∃ q₁ q₂ : ℚ, p = ((q₁ : ℝ), (q₂ : ℝ))}
+
+def E_irrat : Set (ℝ × ℝ) := E \ Q2
+
+def backAffine : List ℕ → ℝ → ℝ × ℝ
+  | [], t => (t, 0)
+  | a :: rest, t =>
+    let q := backAffine rest t
+    (1 - (a : ℝ) * q.1 + q.2, q.1)
+
+def backCoeffs : List ℕ → ℤ × ℤ × ℤ × ℤ
+  | [] => (1, 0, 0, 0)
+  | a :: rest =>
+    let (m1, b1, m2, b2) := backCoeffs rest
+    (-(a : ℤ) * m1 + m2, 1 - (a : ℤ) * b1 + b2, m1, b1)
+
+def backValid : List ℕ → ℝ → Prop
+  | [], t => 0 ≤ t ∧ t < 1
+  | a :: rest, t =>
+    1 ≤ a ∧
+    backValid rest t ∧
+    let q := backAffine rest t
+    0 < q.1 ∧ (1 - (a : ℝ) * q.1 + q.2) < 1 ∧ q.1 ≤ 1 - (a : ℝ) * q.1 + q.2 ∧ q.2 < q.1
+
+def backValidStrict : List ℕ → ℝ → Prop
+  | [], t => 0 < t ∧ t < 1
+  | a :: rest, t =>
+    1 ≤ a ∧
+    backValidStrict rest t ∧
+    let q := backAffine rest t
+    0 < q.1 ∧ (1 - (a : ℝ) * q.1 + q.2) < 1 ∧ q.1 < 1 - (a : ℝ) * q.1 + q.2 ∧ q.2 < q.1
+
+def cfP (a : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 1
+  | 1 => 0
+  | k + 2 => cfP a k + a k * cfP a (k + 1)
+
+def cfQ (a : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | 1 => 1
+  | k + 2 => cfQ a k + a k * cfQ a (k + 1)
+
+noncomputable def cfConv (a : ℕ → ℕ) (k : ℕ) : ℝ := (cfP a k : ℝ) / (cfQ a k : ℝ)
+
+noncomputable def cfAlpha (a : ℕ → ℕ) : ℝ := ⨆ m : ℕ, cfConv a (2 * m + 1)
+
+noncomputable def cfTheta (a : ℕ → ℕ) (k : ℕ) : ℝ :=
+  (-1 : ℝ) ^ k * ((cfP a k : ℝ) - cfAlpha a * (cfQ a k : ℝ))
+
+noncomputable def cfTailSum (a : ℕ → ℕ) (k : ℕ) : ℝ := ∑' j : ℕ, cfTheta a (k + j)
+
+noncomputable def cfThresh (a : ℕ → ℕ) (k : ℕ) : ℝ :=
+  cfTailSum a (k + 1) / (cfTheta a k + cfTheta a (k + 1))
 
 
-/-- A finite simple undirected graph on vertex set `Fin n`. -/
-structure FinGraph (n : Nat) where
-  adj : Fin n → Fin n → Bool
-  symm : ∀ u v, adj u v = adj v u
-  irrefl : ∀ u, adj u u = false
+lemma terminating_iff_backValid {p : ℝ × ℝ} :
+    p ∈ E ↔ ∃ (l : List ℕ) (t : ℝ), backValid l t ∧ p = backAffine l t := by
+  sorry
 
-namespace FinGraph
+theorem E_measurableSet_and_volume_zero : MeasurableSet E ∧ volume E = 0 := by
+  sorry
 
-variable {n : Nat}
-def HasWalk (G : FinGraph n) : Nat → Fin n → Fin n → Prop
-  | 0, u, v => u = v
-  | d + 1, u, v => ∃ w : Fin n, G.adj u w = true ∧ G.HasWalk d w v
+theorem E_irrat_measurableSet_and_volume_zero :
+    MeasurableSet E_irrat ∧ volume E_irrat = 0 := by
+  sorry
 
-def hasWalkBool (G : FinGraph n) : Nat → Fin n → Fin n → Bool
-  | 0, u, v => u == v
-  | d + 1, u, v =>
-    (List.finRange n).any (fun w => G.adj u w && G.hasWalkBool d w v)
+theorem E_irrat_dense : ∀ p ∈ XR, ∀ ε > 0,
+    ∃ q ∈ E_irrat, |q.1 - p.1| < ε ∧ |q.2 - p.2| < ε := by
+  sorry
 
-def Connected (G : FinGraph n) : Prop :=
-  ∀ u v : Fin n, ∃ d : Nat, d < n ∧ G.HasWalk d u v
+theorem bounded_seq_not_realizable (a : ℕ → ℕ) (M : ℕ) (hbdd : ∀ k, a k ≤ M) :
+    ¬∃ p ∈ XR, p ∉ E ∧ assocSeq p = a := by
+  sorry
 
-def distAux (G : FinGraph n) (u v : Fin n) : Nat → Nat → Nat
-  | _, 0 => n
-  | k, fuel + 1 =>
-    if G.hasWalkBool k u v then k else G.distAux u v (k + 1) fuel
+theorem strictly_increasing_not_realizable (c : ℕ) (hc : 12 ≤ c) :
+    ¬∃ p ∈ XR, p ∉ E ∧
+      assocSeq p 0 = 1 ∧ assocSeq p 1 = 2 ∧ assocSeq p 2 = c ∧ assocSeq p 3 = c + 1 := by
+  sorry
 
-def dist (G : FinGraph n) (u v : Fin n) : Nat :=
-  G.distAux u v 0 n
+theorem conservation_law {p : ℝ × ℝ} (hp : p ∈ XR) (hnt : p ∉ E) (k : ℕ) :
+    let a := assocSeq p
+    cfTheta a (k + 1) * (traj p k).1 + cfTheta a k * (traj p k).2 = cfTailSum a (k + 1) := by
+  sorry
 
-def IsGeodesicStep (G : FinGraph n) (u u' s : Fin n) : Prop :=
-  if u = s then u' = s else G.adj u u' = true ∧ G.dist u' s + 1 = G.dist u s
+theorem algebraic_growth_realizable (a : ℕ → ℕ)
+    (ha2 : ∀ k, 2 ≤ a k)
+    (hinc : ∀ k, a k + 1 ≤ a (k + 1))
+    (halg : ∀ k ≥ 1,
+      ((a k : ℝ) + 1 - (a (k - 1) : ℝ)) / ((a k : ℝ) * (a (k - 1) : ℝ)) ≤
+        1 - (((a k : ℝ) + 1) * (a (k + 2) : ℝ)) / (((a (k + 1) : ℝ) + 1) * ((a (k + 2) : ℝ) - 1))) :
+    let U := min 1 ((cfTailSum a 1 - cfThresh a 1) / cfAlpha a)
+    cfThresh a 0 < U ∧
+    ∀ x₁ ∈ Set.Ioo (cfThresh a 0) U,
+      let p : ℝ × ℝ := (x₁, cfTailSum a 1 - cfAlpha a * x₁)
+      p ∈ XR ∧ p ∉ E ∧ assocSeq p = a := by
+  sorry
 
-def IsSurvivorStep (G : FinGraph n) (s s' : Fin n) : Prop :=
-  s' = s ∨ G.adj s s' = true
+theorem realizable_mul3 :
+    let a : ℕ → ℕ := fun k => 3 * (k + 1)
+    let U := min 1 ((cfTailSum a 1 - cfThresh a 1) / cfAlpha a)
+    cfThresh a 0 < U ∧
+    ∀ x₁ ∈ Set.Ioo (cfThresh a 0) U,
+      let p : ℝ × ℝ := (x₁, cfTailSum a 1 - cfAlpha a * x₁)
+      p ∈ XR ∧ p ∉ E ∧ assocSeq p = a := by
+  sorry
 
-inductive ZombiesWinFrom (G : FinGraph n) (k : Nat) : (Fin k → Fin n) → Fin n → Prop where
-  | captured {pos : Fin k → Fin n} {s : Fin n} :
-      (∃ i : Fin k, pos i = s) → ZombiesWinFrom G k pos s
-  | captureStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∃ i : Fin k, pos' i = s) →
-      ZombiesWinFrom G k pos s
-  | continueStep {pos : Fin k → Fin n} {s : Fin n} (pos' : Fin k → Fin n) :
-      (∀ i : Fin k, G.IsGeodesicStep (pos i) (pos' i) s) →
-      (∀ s' : Fin n, G.IsSurvivorStep s s' → ZombiesWinFrom G k pos' s') →
-      ZombiesWinFrom G k pos s
+theorem realizable_pow2_even :
+    let a : ℕ → ℕ := fun k => 2 ^ (k + 1)
+    let U := min 1 ((cfTailSum a 1 - cfThresh a 1) / cfAlpha a)
+    cfThresh a 0 < U ∧
+    ∀ x₁ ∈ Set.Ioo (cfThresh a 0) U,
+      let p : ℝ × ℝ := (x₁, cfTailSum a 1 - cfAlpha a * x₁)
+      p ∈ XR ∧ p ∉ E ∧ assocSeq p = a := by
+  sorry
 
-def ZombiesWin (G : FinGraph n) (k : Nat) : Prop :=
-  ∃ pos₀ : Fin k → Fin n, ∀ s : Fin n, G.ZombiesWinFrom k pos₀ s
+theorem realizable_all_odd :
+    let a : ℕ → ℕ := fun k => 4 * (k + 1) + 1
+    let U := min 1 ((cfTailSum a 1 - cfThresh a 1) / cfAlpha a)
+    cfThresh a 0 < U ∧
+    ∀ x₁ ∈ Set.Ioo (cfThresh a 0) U,
+      let p : ℝ × ℝ := (x₁, cfTailSum a 1 - cfAlpha a * x₁)
+      p ∈ XR ∧ p ∉ E ∧ assocSeq p = a := by
+  sorry
 
-def addPendant (G : FinGraph n) (v : Fin n) : FinGraph (n + 1) where
-  adj x y :=
-    if hx : x.val < n then
-      if hy : y.val < n then G.adj ⟨x.val, hx⟩ ⟨y.val, hy⟩
-      else x.val == v.val
-    else
-      if hy : y.val < n then y.val == v.val
-      else false
-  symm x y := by
-    by_cases hx : x.val < n <;> by_cases hy : y.val < n
-    · simp only [hx, hy, ↓reduceDIte]; exact G.symm _ _
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-    · simp only [hx, hy, ↓reduceDIte]
-  irrefl x := by
-    by_cases hx : x.val < n
-    · simp only [hx, ↓reduceDIte]; exact G.irrefl _
-    · simp only [hx, ↓reduceDIte]
-end FinGraph
+theorem realizable_shifted_fib :
+    let a : ℕ → ℕ := fun k => Nat.fib (k + 4)
+    let U := min 1 ((cfTailSum a 1 - cfThresh a 1) / cfAlpha a)
+    cfThresh a 0 < U ∧
+    ∀ x₁ ∈ Set.Ioo (cfThresh a 0) U,
+      let p : ℝ × ℝ := (x₁, cfTailSum a 1 - cfAlpha a * x₁)
+      p ∈ XR ∧ p ∉ E ∧ assocSeq p = a := by
+  sorry
 
-end ZombiePendant
+theorem assocSeq_not_injective :
+    ∃ p q : ℝ × ℝ, p ∈ XR ∧ p ∉ E ∧ q ∈ XR ∧ q ∉ E ∧ p ≠ q ∧ assocSeq p = assocSeq q := by
+  sorry
 
-namespace ZombiePendant
-
-namespace FinGraph
-
-variable {n : Nat}
-
-theorem zombiesWin_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) (k : Nat)
-    (hW : G.ZombiesWin k) : (G.addPendant v).ZombiesWin k := by sorry
-
-theorem zombiesWin_one_iff_addPendant (G : FinGraph n) (hC : G.Connected) (v : Fin n) :
-    (G.addPendant v).ZombiesWin 1 ↔ G.ZombiesWin 1 := by sorry
-
-end FinGraph
-
-namespace Counterexample
-
-open FinGraph
-
-theorem bartier_et_al_question_4_1_disproved :
-    ∃ (n : Nat) (G : FinGraph n) (v : Fin n),
-      G.Connected ∧
-      (¬ G.ZombiesWin 2 ∧ G.ZombiesWin 3) ∧
-      (¬ (G.addPendant v).ZombiesWin 1 ∧ (G.addPendant v).ZombiesWin 2) := by sorry
-
-end Counterexample
-
-end ZombiePendant
+end AdditiveEuclidReal

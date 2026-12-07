@@ -2,13 +2,44 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZombiePendant.FinGraph.zombiesWin_addPendant",
-    "ZombiePendant.FinGraph.zombiesWin_one_iff_addPendant",
-    "ZombiePendant.Counterexample.bartier_et_al_question_4_1_disproved"
+    "AdditiveEuclidReal.terminating_iff_backValid",
+    "AdditiveEuclidReal.E_measurableSet_and_volume_zero",
+    "AdditiveEuclidReal.E_irrat_measurableSet_and_volume_zero",
+    "AdditiveEuclidReal.E_irrat_dense",
+    "AdditiveEuclidReal.bounded_seq_not_realizable",
+    "AdditiveEuclidReal.strictly_increasing_not_realizable",
+    "AdditiveEuclidReal.conservation_law",
+    "AdditiveEuclidReal.algebraic_growth_realizable",
+    "AdditiveEuclidReal.realizable_mul3",
+    "AdditiveEuclidReal.realizable_pow2_even",
+    "AdditiveEuclidReal.realizable_all_odd",
+    "AdditiveEuclidReal.realizable_shifted_fib",
+    "AdditiveEuclidReal.assocSeq_not_injective"
   ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "AdditiveEuclidReal.XR",
+    "AdditiveEuclidReal.stepMult",
+    "AdditiveEuclidReal.step",
+    "AdditiveEuclidReal.traj",
+    "AdditiveEuclidReal.assocSeq",
+    "AdditiveEuclidReal.E",
+    "AdditiveEuclidReal.Q2",
+    "AdditiveEuclidReal.E_irrat",
+    "AdditiveEuclidReal.backAffine",
+    "AdditiveEuclidReal.backCoeffs",
+    "AdditiveEuclidReal.backValid",
+    "AdditiveEuclidReal.backValidStrict",
+    "AdditiveEuclidReal.cfP",
+    "AdditiveEuclidReal.cfQ",
+    "AdditiveEuclidReal.cfConv",
+    "AdditiveEuclidReal.cfAlpha",
+    "AdditiveEuclidReal.cfTheta",
+    "AdditiveEuclidReal.cfTailSum",
+    "AdditiveEuclidReal.cfThresh"
   ]
 }

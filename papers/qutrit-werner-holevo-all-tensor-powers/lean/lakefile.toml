@@ -77,3 +77,6 @@ name = "QutritRowPolar"
 
 [[lean_lib]]
 name = "QutritResidual"
+
+[[lean_lib]]
+name = "QutritFixedCube"

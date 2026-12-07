@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -544,6 +544,27 @@ jobs:
           s = Path('lean-residual-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["rowLinear_add","rowLinear_single","symRowProd_polarize","symRowProd_quadratic_integral","symmetric_weight_six","cubic_kernel_row12","cubic_kernel_row23","cubic_kernel_columns_quadratic_integral","cubic_kernel_quadratic_integral"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual adjoint cube invariant classification
+        if: matrix.module == 'fixedcube'
+        run: lake build QutritFixedCube
+      - name: Fixed cube kernel audit
+        if: matrix.module == 'fixedcube'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditFixedCube.lean | tee lean-fixedcube-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-fixedcube-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["adjCoord_apply","adjCoord_basis","adjCoord_conj","adjCubic_apply","adjCubic_basis","adjRep3_entry","adjCubic_invariant","traceCycle_reverse","adjRep3_fixed_span","traceCycle_transform","traceCycleRe_fixed","traceCycleIm_fixed"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

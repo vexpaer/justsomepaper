@@ -1,0 +1,63 @@
+name: MO 514865 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/mo514865-dense-hypercube-snakes/**'
+      - '.github/workflows/mo514865-dense-hypercube-snakes-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original project
+        run: |
+          mkdir "$RUNNER_TEMP/mo514865"
+          unzip -q formalizations/mo514865-dense-hypercube-snakes/original.zip -d "$RUNNER_TEMP/mo514865"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mo514865"
+          lake build
+          cat > Audit.lean <<'EOF'
+          import MO514865
+          #print axioms MO514865.mo514865_induced_cycle
+          #print axioms MO514865.mo514865_induced_path
+          #print axioms MO514865.mo514865_universal_constant
+          #print axioms MO514865.mo514865_no_0_dense_cycle
+          EOF
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          text=open('audit.log').read()
+          for name in ['mo514865_induced_cycle','mo514865_induced_path','mo514865_universal_constant','mo514865_no_0_dense_cycle']:
+              match=re.search(r"'MO514865\."+name+r"' depends on axioms: \[([^\]]*)\]",text)
+              assert match, (name,text)
+              assert set(x.strip() for x in match.group(1).split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, match.group(1)
+          PY
+          python3 verify_mo514865.py
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo514865-dense-hypercube-snakes-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false --title 'MO 514865 — 3-dense hypercube snakes Lean v1.0.0' --notes 'Provisional first equivalent complete Lean formalization. Mathematical result follows prior work by Wojciechowski (1994) and Evdokimov (2014). Lean build and axiom audit passed.' formalizations/mo514865-dense-hypercube-snakes/original.zip formalizations/mo514865-dense-hypercube-snakes/paper/manuscript.pdf formalizations/mo514865-dense-hypercube-snakes/paper/manuscript.tex formalizations/mo514865-dense-hypercube-snakes/verify.py formalizations/mo514865-dense-hypercube-snakes/README.md
+          fi

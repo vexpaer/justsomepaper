@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -523,6 +523,27 @@ jobs:
           s = Path('lean-rowpolar-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["unitary_extend_row","u3_entry_continuous","u3_det_continuous","rowLinear_continuous","twistLinearCubic_continuous","twistLinearCubic_translate","twistUnitRow_quadratic_integral","twistLinearCubic_scale","twistLinearCubic_quadratic_integral"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual symmetric cubic Haar orthogonality
+        if: matrix.module == 'residual'
+        run: lake build QutritResidual
+      - name: Residual kernel audit
+        if: matrix.module == 'residual'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditResidual.lean | tee lean-residual-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-residual-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["rowLinear_add","rowLinear_single","symRowProd_polarize","symRowProd_quadratic_integral","symmetric_weight_six","cubic_kernel_row12","cubic_kernel_row23","cubic_kernel_columns_quadratic_integral","cubic_kernel_quadratic_integral"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

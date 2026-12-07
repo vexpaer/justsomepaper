@@ -74,3 +74,6 @@ name = "QutritOperator"
 
 [[lean_lib]]
 name = "QutritRowPolar"
+
+[[lean_lib]]
+name = "QutritResidual"

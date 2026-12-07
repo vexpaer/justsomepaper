@@ -1,0 +1,10 @@
+import QutritResidual
+#print axioms QutritWernerHolevo.rowLinear_add
+#print axioms QutritWernerHolevo.rowLinear_single
+#print axioms QutritWernerHolevo.symRowProd_polarize
+#print axioms QutritWernerHolevo.symRowProd_quadratic_integral
+#print axioms QutritWernerHolevo.symmetric_weight_six
+#print axioms QutritWernerHolevo.cubic_kernel_row12
+#print axioms QutritWernerHolevo.cubic_kernel_row23
+#print axioms QutritWernerHolevo.cubic_kernel_columns_quadratic_integral
+#print axioms QutritWernerHolevo.cubic_kernel_quadratic_integral

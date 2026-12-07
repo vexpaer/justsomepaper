@@ -1048,13 +1048,17 @@ noncomputable def vecSq (x : ι → ℂ) : ℝ := ∑ i, Complex.normSq (x i)
 theorem vecSq_l2 (x : ι → ℂ) :
     vecSq x = ‖(WithLp.toLp 2 x : EuclideanSpace ℂ ι)‖^2 := by
   rw [EuclideanSpace.norm_sq_eq]
-  simp only [vecSq,WithLp.toLp_apply,Complex.sq_norm]
+  simp only [vecSq,PiLp.toLp_apply,Complex.sq_norm]
+
+theorem inner_ofLp_dot (X Y : EuclideanSpace ℂ ι) :
+    inner ℂ X Y = star (WithLp.ofLp X) ⬝ᵥ WithLp.ofLp Y := by
+  simp [PiLp.inner_apply,RCLike.inner_apply',dotProduct,Pi.star_apply,Complex.star_def]
 
 theorem vecSq_dot (x : ι → ℂ) :
     (star x ⬝ᵥ x).re = vecSq x := by
   have h := inner_self_eq_norm_sq (𝕜 := ℂ) (WithLp.toLp 2 x : EuclideanSpace ℂ ι)
   rw [← vecSq_l2] at h
-  exact h
+  simpa only [inner_ofLp_dot] using h
 
 theorem vecSq_nonneg (x : ι → ℂ) : 0 ≤ vecSq x := by
   rw [vecSq_l2]
@@ -1110,7 +1114,8 @@ theorem linear_functional_max [Nonempty ι] (w : ι → ℂ) :
       · rw [vecSq_l2]
         change ‖Z‖^2=1
         simp [hz]
-      · change vecSq w = ‖inner ℂ W Z‖^2
+      · change vecSq w = ‖star (WithLp.ofLp W) ⬝ᵥ WithLp.ofLp Z‖^2
+        rw [← inner_ofLp_dot]
         rw [hw]
         have hi : inner ℂ W Z = (‖W‖:ℂ) := by
           dsimp [Z]
@@ -1124,7 +1129,8 @@ theorem linear_functional_max [Nonempty ι] (w : ι → ℂ) :
     have hZ1 : ‖Z‖=1 := by nlinarith [norm_nonneg Z]
     have hb := norm_inner_le_norm (𝕜 := ℂ) W Z
     rw [hZ1,mul_one] at hb
-    change ‖inner ℂ W Z‖^2 ≤ vecSq w
+    change ‖star (WithLp.ofLp W) ⬝ᵥ WithLp.ofLp Z‖^2 ≤ vecSq w
+    rw [← inner_ofLp_dot]
     rw [hw]
     exact pow_le_pow_left₀ (norm_nonneg _) hb 2
 

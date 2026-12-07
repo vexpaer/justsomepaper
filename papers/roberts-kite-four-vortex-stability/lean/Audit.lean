@@ -679,3 +679,11 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_rotation_path_deriv
 #print axioms KiteDynamics.c1_hopf_slow_trajectory_reconstruct
 #print axioms KiteDynamics.c1_hopf_slow_trajectory_hasDerivAt
+
+#print axioms KiteDynamics.c1_hopf_momentum_path_deriv
+#print axioms KiteDynamics.c1_hopf_momentum_differential_add
+#print axioms KiteDynamics.c1_hopf_slow_model_preserves_momentum
+#print axioms KiteDynamics.c1_hopf_momentum_differential_bound
+#print axioms KiteDynamics.c1_hopf_corotating_momentum_drift
+#print axioms KiteDynamics.c1_hopf_aniso_momentum_scale
+#print axioms KiteDynamics.c1_hopf_physical_thin_action_drift

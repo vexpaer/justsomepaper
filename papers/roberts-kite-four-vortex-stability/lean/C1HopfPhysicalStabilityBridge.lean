@@ -1481,4 +1481,142 @@ theorem c1_hopf_slow_trajectory_hasDerivAt {ρ : ℝ} (hρ : 0 < ρ)
   abel
 
 
+
+/-- Spatial differential of the angular momentum in canonical
+coordinates, evaluated on a velocity. -/
+def c1HopfMomentumDifferential (z v : C1Phase) : ℝ :=
+  v 0*z 3+z 0*v 3-(v 1*z 2+z 1*v 2)
+
+theorem c1_hopf_momentum_path_deriv {z : ℝ → C1Phase} {v : C1Phase} {t : ℝ}
+    (h : HasDerivAt z v t) :
+    HasDerivAt (fun s => c1HopfModelMomentum (z s))
+      (c1HopfMomentumDifferential (z t) v) t := by
+  have hc (i : Fin 4) : HasDerivAt (fun s => z s i) (v i) t :=
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) i).hasFDerivAt.comp_hasDerivAt t h
+  exact ((hc 0).mul (hc 3)).sub ((hc 1).mul (hc 2))
+
+theorem c1_hopf_momentum_differential_add (z u v : C1Phase) :
+    c1HopfMomentumDifferential z (u+v) =
+      c1HopfMomentumDifferential z u+c1HopfMomentumDifferential z v := by
+  simp [c1HopfMomentumDifferential,Pi.add_apply]
+  ring
+
+theorem c1_hopf_slow_model_preserves_momentum (ρ a b d : ℝ) (z : C1Phase) :
+    c1HopfMomentumDifferential z (c1HopfSlowModel ρ a b d z) = 0 := by
+  simp [c1HopfMomentumDifferential,c1HopfSlowModel,c1HopfModelRadius,c1HopfModelMomentum]
+  ring
+
+/-- The angular momentum derivative depends linearly on the perturbing
+velocity, and vanishes for the polynomial slow model. -/
+theorem c1_hopf_momentum_differential_bound (z v : C1Phase) :
+    |c1HopfMomentumDifferential z v| ≤ 4*‖z‖*‖v‖ := by
+  have hz (i : Fin 4) : |z i| ≤ ‖z‖ := by
+    simpa only [Real.norm_eq_abs] using norm_le_pi_norm z i
+  have hv (i : Fin 4) : |v i| ≤ ‖v‖ := by
+    simpa only [Real.norm_eq_abs] using norm_le_pi_norm v i
+  have h (i j : Fin 4) : |z i*v j| ≤ ‖z‖*‖v‖ := by
+    rw [abs_mul]
+    exact mul_le_mul (hz i) (hv j) (abs_nonneg _) (norm_nonneg _)
+  unfold c1HopfMomentumDifferential
+  calc
+    _ ≤ |v 0*z 3+z 0*v 3|+|v 1*z 2+z 1*v 2| := by
+      simpa only [sub_eq_add_neg,abs_neg] using
+        abs_add_le (v 0*z 3+z 0*v 3) (-(v 1*z 2+z 1*v 2))
+    _ ≤ (|v 0*z 3|+|z 0*v 3|)+(|v 1*z 2|+|z 1*v 2|) :=
+      add_le_add (abs_add_le _ _) (abs_add_le _ _)
+    _ ≤ (‖z‖*‖v‖+‖z‖*‖v‖)+(‖z‖*‖v‖+‖z‖*‖v‖) :=
+      add_le_add (add_le_add (by simpa only [mul_comm (v 0)] using h 3 0) (h 0 3))
+        (add_le_add (by simpa only [mul_comm (v 1)] using h 2 1) (h 1 2))
+    _ = _ := by ring
+
+/-- Uniform angular-momentum drift along true co-rotating trajectories.
+The bound uses no false conservation assertion for the full remainder. -/
+theorem c1_hopf_corotating_momentum_drift (c ω a b d : ℝ)
+    {R : C1Phase → ℝ} (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M T : ℝ} (hM : 0 ≤ M) (hT : 0 ≤ T) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < δ → ∀ f : ℝ → C1Phase,
+        (∀ τ ∈ Set.Icc 0 T, ‖f τ‖ ≤ M ∧ HasDerivAt f
+          (c1HopfCorotatingField ρ ω τ
+            ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R) (f τ)) τ) →
+        ∀ τ ∈ Set.Icc 0 T,
+          |c1HopfModelMomentum (f τ)-c1HopfModelMomentum (f 0)| ≤ C*ρ^2*τ := by
+  obtain ⟨A,α,hAp,hα,hbounds⟩ := c1_hopf_corotating_exact_bounds c ω a b d hA hR hM
+  refine ⟨4*(M+1)*A,α,by positivity,hα,?_⟩
+  intro ρ hρ hρα f hf τ ht
+  let E := (fun x => eval x (c1HopfModelPoly c ω a b d)) + R
+  let J := fun t => c1HopfModelMomentum (f t)
+  have hd (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      HasDerivAt J (c1HopfMomentumDifferential (f t)
+        (c1HopfCorotatingField ρ ω t E (f t))) t :=
+    c1_hopf_momentum_path_deriv (hf t ht).2
+  have hb (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      ‖deriv J t‖ ≤ 4*(M+1)*A*ρ^2 := by
+    rw [(hd t ht).deriv,Real.norm_eq_abs]
+    let G := c1HopfSlowModel ρ a b d (f t)
+    let v := c1HopfCorotatingField ρ ω t E (f t)-G
+    have heq : c1HopfCorotatingField ρ ω t E (f t) = G+v := by
+      dsimp [v]; abel
+    have hv : ‖v‖ ≤ A*ρ^2 := (hbounds ρ hρ hρα t (f t) (hf t ht).1).1
+    rw [heq,c1_hopf_momentum_differential_add,
+      show c1HopfMomentumDifferential (f t) G = 0 from
+        c1_hopf_slow_model_preserves_momentum ρ a b d (f t),zero_add]
+    calc
+      _ ≤ 4*‖f t‖*‖v‖ := c1_hopf_momentum_differential_bound _ _
+      _ ≤ (4*(M+1))*(A*ρ^2) :=
+        mul_le_mul (by linarith [(hf t ht).1]) hv (norm_nonneg _) (by positivity)
+      _ = _ := by ring
+  have h := (convex_Icc (0:ℝ) T).norm_image_sub_le_of_norm_deriv_le
+    (fun t ht => (hd t ht).differentiableAt) hb ⟨le_rfl,hT⟩ ht
+  simpa only [J,Real.norm_eq_abs,sub_zero,abs_of_nonneg ht.1] using h
+
+theorem c1_hopf_aniso_momentum_scale (ρ : ℝ) (z : C1Phase) :
+    c1HopfModelMomentum (c1HopfAnisoScale ρ z) =
+      ρ^3*c1HopfModelMomentum z := by
+  simp [c1HopfModelMomentum,c1HopfAnisoScale,c1_hopf_diagonal_apply]
+  ring
+
+/-- In physical coordinates, j = ρ³ J. Therefore the normalized action
+j/ρ⁴ of the thin energy annulus changes by only O(ρ) over bounded slow
+time. The exact angular momentum is not asserted to be conserved. -/
+theorem c1_hopf_physical_thin_action_drift (c ω a b d : ℝ)
+    {R : C1Phase → ℝ} (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6)
+    {M T : ℝ} (hM : 0 ≤ M) (hT : 0 ≤ T) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < δ → ∀ γ : ℝ → C1Phase,
+        (∀ τ ∈ Set.Icc 0 T,
+          ‖c1HopfSlowTrajectory ρ ω γ τ‖ ≤ M ∧
+          HasDerivAt γ (c1CanonicalHamiltonianField
+            ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R) (γ (τ/ρ))) (τ/ρ)) →
+        ∀ τ ∈ Set.Icc 0 T,
+          |c1HopfModelMomentum (γ (τ/ρ))/ρ^4-c1HopfModelMomentum (γ 0)/ρ^4|
+            ≤ C*ρ*τ := by
+  obtain ⟨C,δ,hC,hδ,hb⟩ := c1_hopf_corotating_momentum_drift c ω a b d hA hR hM hT
+  refine ⟨C,δ,hC,hδ,?_⟩
+  intro ρ hρ hρδ γ hγ τ ht
+  let f := c1HopfSlowTrajectory ρ ω γ
+  have hf (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      ‖f t‖ ≤ M ∧ HasDerivAt f (c1HopfCorotatingField ρ ω t
+        ((fun x => eval x (c1HopfModelPoly c ω a b d)) + R) (f t)) t :=
+    ⟨(hγ t ht).1,c1_hopf_slow_trajectory_hasDerivAt hρ ω (hγ t ht).2⟩
+  have h := hb ρ hρ hρδ f hf τ ht
+  have hscale (t : ℝ) : c1HopfModelMomentum (γ (t/ρ)) =
+      ρ^3*c1HopfModelMomentum (f t) := by
+    rw [←c1_hopf_slow_trajectory_reconstruct hρ ω γ t,c1_hopf_aniso_momentum_scale,
+      (c1_hopf_rotation_invariants (ω*t/ρ) (f t)).2]
+  have hzero : c1HopfModelMomentum (γ 0) = ρ^3*c1HopfModelMomentum (f 0) := by
+    simpa only [zero_div] using hscale 0
+  rw [hscale τ,hzero]
+  have heq : ρ^3*c1HopfModelMomentum (f τ)/ρ^4-
+      ρ^3*c1HopfModelMomentum (f 0)/ρ^4 =
+        (c1HopfModelMomentum (f τ)-c1HopfModelMomentum (f 0))/ρ := by
+    field_simp [hρ.ne']
+    ring
+  rw [heq,abs_div,abs_of_pos hρ]
+  apply (div_le_iff₀ hρ).2
+  calc
+    _ ≤ C*ρ^2*τ := h
+    _ = _ := by ring
+
+
 end KiteDynamics

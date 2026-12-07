@@ -14,6 +14,10 @@ permissions:
   contents: read
 jobs:
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [monogamy, invariant]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -47,12 +51,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qutrit-werner-holevo-core-axioms
+          name: qutrit-werner-holevo-core-axioms-${{ matrix.module }}
           path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-core-axioms.txt
           if-no-files-found: warn
       - name: Build Bell monogamy module
+        if: matrix.module == 'monogamy'
         run: lake build QutritMonogamy
       - name: Bell monogamy kernel audit
+        if: matrix.module == 'monogamy'
         shell: bash
         run: |
           set -euo pipefail
@@ -70,14 +76,16 @@ jobs:
               assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.module == 'monogamy'
         with:
           name: qutrit-werner-holevo-monogamy-axioms
           path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-monogamy-axioms.txt
           if-no-files-found: warn
       - name: Build cubic invariant module
+        if: matrix.module == 'invariant'
         run: lake build QutritInvariant
       - name: Invariant kernel axiom audit
+        if: matrix.module == 'invariant'
         shell: bash
         run: |
           set -euo pipefail
@@ -96,7 +104,7 @@ jobs:
               assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.module == 'invariant'
         with:
           name: qutrit-werner-holevo-invariant-axioms
           path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-invariant-axioms.txt

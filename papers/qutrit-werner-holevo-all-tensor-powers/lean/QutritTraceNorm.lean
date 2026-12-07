@@ -13,7 +13,7 @@ def hTraceReZ (i j k : Fin 8) : ℤ :=
 
 def hTraceImZ (i j k : Fin 8) : ℤ :=
   ∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
-    (br i.val a.val b.val*br j.val b.val c.val-bi i.val a.val b.val*bi j.val b.val c.val)*bi k.val c.val a.val+
+    ((br i.val a.val b.val*br j.val b.val c.val-bi i.val a.val b.val*bi j.val b.val c.val)*bi k.val c.val a.val+
     (br i.val a.val b.val*bi j.val b.val c.val+bi i.val a.val b.val*br j.val b.val c.val)*br k.val c.val a.val)
 
 theorem hTraceReZ_eq (i j k : Fin 8) :

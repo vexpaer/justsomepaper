@@ -231,9 +231,9 @@ theorem finite_testers_good_site {k : ℕ} {ι : Type*} [Fintype ι]
   have hcol (a : ι) : e*(∑ j : Fin k, I j a) ≤ 2/3 := by
     let s := Finset.univ.filter (fun j : Fin k => 1/3+e < f j a)
     have hc : (∑ j : Fin k, I j a) = (s.card:ℝ) := by
-      simp only [I,s,Finset.card_filter]
-      push_cast
-      rfl
+      calc
+        _ = ∑ j ∈ s, (1:ℝ) := by simp [I,s,Finset.sum_filter]
+        _ = _ := by simp
     have hlow : (s.card:ℝ)*(1/3+e) ≤ ∑ j ∈ s, f j a := by
       calc
         _ = ∑ j ∈ s, (1/3+e) := by simp

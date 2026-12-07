@@ -88,7 +88,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-invariant-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ["sl_commutator_table","sl_trace_table","sl_cartan_table","sl_trace_weight_support","sl_cubic_invariant_classification","sl_basis_reconstruct","sl_basis_commutator","sl_basis_trace","sl_basis_cartan","sl_matrix_invariant_basis"]
+          names = ["sl_commutator_table","sl_trace_table","sl_cartan_table","sl_trace_weight_support","sl_cubic_invariant_classification","sl_basis_reconstruct","sl_basis_commutator","sl_basis_trace","sl_basis_cartan","sl_matrix_invariant_basis","sl_zero_weight_cases"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

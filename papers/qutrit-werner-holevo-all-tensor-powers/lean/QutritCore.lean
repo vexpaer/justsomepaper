@@ -1724,62 +1724,62 @@ theorem sl_cubic_invariant_classification
   · fin_cases a <;> fin_cases b <;> fin_cases c
     all_goals norm_num [slWeightSum,slWeight] at hz
     all_goals norm_num [slTraceF] <;> first
-      | exact hT016
-      | exact hT017
-      | exact hT025
-      | exact hT052
-      | exact hT061
-      | exact hT071
-      | exact hT106
-      | exact hT107
-      | exact hT134
-      | exact hT143
-      | exact hT160
-      | exact hT170
-      | exact hT205
-      | exact hT236
-      | exact hT237
-      | exact hT250
-      | exact hT263
-      | exact hT273
-      | exact hT314
-      | exact hT326
-      | exact hT327
-      | exact hT341
-      | exact hT362
-      | exact hT372
-      | exact hT413
-      | exact hT431
-      | exact hT456
-      | exact hT457
-      | exact hT465
-      | exact hT475
-      | exact hT502
-      | exact hT520
-      | exact hT546
-      | exact hT547
-      | exact hT564
-      | exact hT574
-      | exact hT601
-      | exact hT610
-      | exact hT623
-      | exact hT632
-      | exact hT645
-      | exact hT654
-      | exact hT666
-      | exact hT667
-      | exact hT676
-      | exact hT677
-      | exact hT701
-      | exact hT710
-      | exact hT723
-      | exact hT732
-      | exact hT745
-      | exact hT754
-      | exact hT766
-      | exact hT767
-      | exact hT776
-      | exact hT777
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT016
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT017
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT025
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT052
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT061
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT071
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT106
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT107
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT134
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT143
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT160
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT170
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT205
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT236
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT237
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT250
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT263
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT273
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT314
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT326
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT327
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT341
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT362
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT372
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT413
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT431
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT456
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT457
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT465
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT475
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT502
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT520
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT546
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT547
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT564
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT574
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT601
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT610
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT623
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT632
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT645
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT654
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT666
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT667
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT676
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT677
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT701
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT710
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT723
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT732
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT745
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT754
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT766
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT767
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT776
+      | simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT777
   · have hne : slWeightSum 0 a b c ≠ 0 ∨ slWeightSum 1 a b c ≠ 0 := by tauto
     have hT : T a b c=0 := by
       rcases hne with h | h

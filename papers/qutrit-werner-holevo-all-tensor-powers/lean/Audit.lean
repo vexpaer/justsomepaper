@@ -54,3 +54,4 @@ import QutritCore
 #print axioms QutritWernerHolevo.sl_cartan_table
 #print axioms QutritWernerHolevo.sl_trace_weight_support
 #print axioms QutritWernerHolevo.sl_cubic_invariant_classification
+#print axioms QutritWernerHolevo.inner_ofLp_dot

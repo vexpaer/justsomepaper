@@ -173,6 +173,7 @@ theorem cubicContract_derivative (H : CoordMatrix)
         ∑ a : Coord, (ePair r s a:ℂ)*H a l))/6 := by
     simp only [div_eq_mul_inv,← mul_assoc,mul_add,add_mul,
       Finset.sum_add_distrib,Finset.sum_mul]
+    simp only [Finset.mul_sum,Finset.sum_mul,mul_assoc]
   rw [hsum,h₁,h₂,h₃]
   ring
 

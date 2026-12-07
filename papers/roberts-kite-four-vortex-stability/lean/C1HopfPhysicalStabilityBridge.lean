@@ -353,17 +353,25 @@ theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
     apply FormalMultilinearSeries.radius_le_of_le
     intro j
     by_cases hj : j < n+1
-    · simp [q,hj]
-    · simp [q,hj]
+    · change ‖(if j < n+1 then 0 else p j)‖ ≤ ‖p j‖
+      rw [if_pos hj, norm_zero]
+      exact norm_nonneg _
+    · change ‖(if j < n+1 then 0 else p j)‖ ≤ ‖p j‖
+      rw [if_neg hj]
   obtain ⟨r,hr⟩ := hp
   have hq : HasFPowerSeriesOnBall f q 0 r := by
     refine ⟨hr.r_le.trans hrad, hr.r_pos, ?_⟩
     intro y hy
-    apply (hr.hasSum hy).congr
-    intro j
-    by_cases hj : j < n+1
-    · simp [q,hj,hterm j hj]
-    · simp [q,hj]
+    have heq : (fun j : ℕ => q j (fun _ => y)) =
+        (fun j : ℕ => p j (fun _ => y)) := by
+      funext j
+      change (if j < n+1 then 0 else p j) (fun _ => y) = p j (fun _ => y)
+      by_cases hj : j < n+1
+      · rw [if_pos hj, hterm j hj y]
+        rfl
+      · rw [if_neg hj]
+    rw [heq]
+    exact hr.hasSum hy
   have hd : HasFPowerSeriesAt (fderiv ℝ f) q.derivSeries 0 :=
     ⟨r,hq.fderiv⟩
   have hpartial : q.derivSeries.partialSum n = 0 := by
@@ -374,7 +382,9 @@ theorem c1_analytic_fderiv_order {F : Type*} [NormedAddCommGroup F]
     have hj' : j+1 < n+1 := by
       have := Finset.mem_range.mp hj
       omega
-    have hz : q (j+1) = 0 := by simp [q,hj']
+    have hz : q (j+1) = 0 := by
+      change (if j+1 < n+1 then 0 else p (j+1)) = 0
+      rw [if_pos hj']
     rw [q.derivSeries_eq_zero hz] <;> rfl
   exact ⟨⟨q.derivSeries,hd⟩, by
     simpa [hpartial] using hd.isBigO_sub_partialSum_pow n⟩

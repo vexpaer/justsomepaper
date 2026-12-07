@@ -11,3 +11,6 @@ name = "QutritCore"
 
 [[lean_lib]]
 name = "QutritInvariant"
+
+[[lean_lib]]
+name = "QutritMonogamy"

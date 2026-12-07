@@ -1,0 +1,8 @@
+import QutritMonogamy
+#print axioms QutritWernerHolevo.matchCount_nonneg
+#print axioms QutritWernerHolevo.matchCount_update_pos
+#print axioms QutritWernerHolevo.matchCount_fiber_sum
+#print axioms QutritWernerHolevo.bell_fiber_bound
+#print axioms QutritWernerHolevo.bell_rest_reindex
+#print axioms QutritWernerHolevo.match_count_cancel
+#print axioms QutritWernerHolevo.bell_monogamy_qutrit

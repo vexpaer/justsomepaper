@@ -50,6 +50,31 @@ jobs:
           name: qutrit-werner-holevo-core-axioms
           path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-core-axioms.txt
           if-no-files-found: warn
+      - name: Build Bell monogamy module
+        run: lake build QutritMonogamy
+      - name: Bell monogamy kernel audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditMonogamy.lean | tee lean-monogamy-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-monogamy-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["matchCount_nonneg","matchCount_update_pos","matchCount_fiber_sum","bell_fiber_bound","bell_rest_reindex","match_count_cancel","bell_monogamy_qutrit"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qutrit-werner-holevo-monogamy-axioms
+          path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-monogamy-axioms.txt
+          if-no-files-found: warn
       - name: Build cubic invariant module
         run: lake build QutritInvariant
       - name: Invariant kernel axiom audit

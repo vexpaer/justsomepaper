@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**162 research paper directories · 39 independent formalizations · 201 indexed projects**
+**162 research paper directories · 40 independent formalizations · 202 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 104 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 33 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 34 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -301,6 +301,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [MO 518117 — Parity codes and even-modulus collapse](formalizations/mo518117-parity-codes/) | Prior: [siddsg7, 2026-12-02](https://gist.github.com/siddsg7/90d0501cc82f577ba62b2cf7fbd87d60); 🟡 provisional first Lean artifact for exact even-modulus distance, short periods, explicit odd lifting and finite exceptions; eventual odd-modulus equidistribution not formalized | CI-triggered mo518117-parity-codes-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo518117-parity-codes-lean.yml) — Gemini reported build passed; replay pending | 🥚 Pending |
 | [Barrientos — Type III alpha-labeling chains](formalizations/barrientos-type3-alpha-chain/) | Prior mathematics: [Barrientos (2002), as surveyed by Gallian](https://www.combinatorics.org/files/Surveys/ds6/ds6v26-2023.pdf#page=54); 🟡 provisional first equivalent Lean formalization | CI-triggered barrientos-type3-alpha-chain-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/barrientos-type3-alpha-chain-lean.yml) — supplied build passed; replay pending | 🥚 Pending |
 | [HMT — arithmetic subderivatives, p-adic discontinuity](formalizations/hmt-subderivative-padic/) | Prior mathematics: [Emmons–Xiao (2024)](https://doi.org/10.7546/nntdm.2024.30.2.357-382), Corollary 5.10 and Theorem 5.12; 🟡 provisional first finite-set Lean formalization | CI-triggered hmt-subderivative-padic-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/hmt-subderivative-padic-lean.yml) — Gemini build reported passed; replay pending | 🥚 Pending |
 | [MO 514865 — 3-dense hypercube snakes](formalizations/mo514865-dense-hypercube-snakes/) | Prior mathematics: Wojciechowski (1994), Evdokimov (2014); 🟡 provisional first equivalent all-n Lean formalization | CI-triggered mo514865-dense-hypercube-snakes-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514865-dense-hypercube-snakes-lean.yml) — Gemini build reported passed; replay pending | 🥚 Pending |

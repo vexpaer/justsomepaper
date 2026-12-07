@@ -509,7 +509,8 @@ theorem c1_hopf_physical_normal_form_full_derivative_orders :
 /-- The constant canonical Poisson operator, acting directly on the
 Fréchet derivative of the Hamiltonian. -/
 noncomputable def c1CanonicalPoissonCLM : (C1Phase →L[ℝ] ℝ) →L[ℝ] C1Phase :=
-  let E := fun i : Fin 4 => ContinuousLinearMap.apply ℝ ℝ (Pi.single i (1:ℝ))
+  let E : Fin 4 → (C1Phase →L[ℝ] ℝ) →L[ℝ] ℝ :=
+    fun i => ContinuousLinearMap.apply ℝ ℝ (Pi.single i (1:ℝ) : C1Phase)
   ContinuousLinearMap.pi ![E 2,E 3,-E 0,-E 1]
 
 theorem c1_canonical_field_as_clm (H : C1Phase → ℝ) :
@@ -538,7 +539,7 @@ theorem c1_canonical_remainder_field_orders {R : C1Phase → ℝ}
     calc
       ‖P (fderiv ℝ R x)‖ ≤ ‖P‖ * ‖fderiv ℝ R x‖ := P.le_opNorm _
       _ ≤ ‖P‖ * (A * ‖‖x‖ ^ (5 : ℕ)‖) :=
-        mul_le_mul_of_nonneg_left hx (norm_nonneg _)
+        mul_le_mul_of_nonneg_left hx (norm_nonneg P)
       _ = ‖P‖ * A * ‖‖x‖ ^ (5 : ℕ)‖ := by ring
   · apply IsBigO.of_bound (‖P‖ * B)
     filter_upwards [isBigOWith_iff.mp hB', hA.fderiv.eventually_analyticAt] with x hx ha
@@ -547,7 +548,7 @@ theorem c1_canonical_remainder_field_orders {R : C1Phase → ℝ}
       ‖P ∘L fderiv ℝ (fderiv ℝ R) x‖ ≤ ‖P‖ * ‖fderiv ℝ (fderiv ℝ R) x‖ :=
         P.opNorm_comp_le _
       _ ≤ ‖P‖ * (B * ‖‖x‖ ^ (4 : ℕ)‖) :=
-        mul_le_mul_of_nonneg_left hx (norm_nonneg _)
+        mul_le_mul_of_nonneg_left hx (norm_nonneg P)
       _ = ‖P‖ * B * ‖‖x‖ ^ (4 : ℕ)‖ := by ring
 
 /-- The difference between the exact and truncated Hamiltonian vector
@@ -571,6 +572,7 @@ theorem c1_canonical_field_perturbation_orders {E N : C1Phase → ℝ}
     rw [c1_canonical_field_as_clm R,c1_canonical_field_as_clm E,c1_canonical_field_as_clm N]
     change c1CanonicalPoissonCLM (fderiv ℝ (fun x => E x - N x) x) =
       c1CanonicalPoissonCLM (fderiv ℝ E x) - c1CanonicalPoissonCLM (fderiv ℝ N x)
+    change c1CanonicalPoissonCLM (fderiv ℝ (E - N) x) = _
     rw [fderiv_sub he.differentiableAt hn.differentiableAt,map_sub]
   have hEa : AnalyticAt ℝ (c1CanonicalHamiltonianField E) 0 := by
     rw [c1_canonical_field_as_clm]
@@ -583,7 +585,9 @@ theorem c1_canonical_field_perturbation_orders {E N : C1Phase → ℝ}
         fderiv ℝ (c1CanonicalHamiltonianField N) x := by
     filter_upwards [hEq.fderiv (𝕜 := ℝ),hEa.eventually_analyticAt,
       hNa.eventually_analyticAt] with x hx he hn
-    rw [hx,fderiv_sub he.differentiableAt hn.differentiableAt]
+    rw [hx]
+    change fderiv ℝ (c1CanonicalHamiltonianField E - c1CanonicalHamiltonianField N) x = _
+    exact fderiv_sub he.differentiableAt hn.differentiableAt
   exact ⟨hX.congr' hEq EventuallyEq.rfl,hDX.congr' hDEq EventuallyEq.rfl⟩
 
 /-- Uniform field and Jacobian error bounds on shrinking bounded
@@ -688,6 +692,7 @@ theorem c1_hopf_physical_normal_form_field_perturbation :
   have hR : C1ScalarOrder R 6 := by
     simpa [R,m,s,ω] using hrem
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,L,hLsym,hLd,c,a,b,d,hpos,?_⟩
+  dsimp only
   intro M hM
   exact c1_canonical_field_perturbation_scaled hE hN hR hM
 

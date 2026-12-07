@@ -297,8 +297,10 @@ theorem qSwap_product_nonneg (n : ℕ) (x y : QWord n → ℂ) :
     intro j _
     ring
   rw [h]
-  simp [Complex.mul_re,Complex.star_def]
-  positivity
+  let u := ∑ i : QWord n, x i*star (y i)
+  change 0 ≤ (star u*u).re
+  simp only [Complex.star_def,Complex.mul_re,Complex.conj_re,Complex.conj_im]
+  nlinarith [sq_nonneg u.re,sq_nonneg u.im]
 
 theorem qword_one_eq (a b : QWord 1) : a 0=b 0 ↔ a=b := by
   constructor
@@ -318,9 +320,11 @@ theorem tensorGram_one : tensorGramKernel 1 = 1-qSwap := by
     Matrix.one_apply,qSwap,Prod.mk.injEq]
   rw [show (default:Fin 1)=0 by decide]
   simp only [qword_one_eq,Int.cast_sub,apply_ite,Int.cast_one,Int.cast_zero]
+  have hs : (c=b ∧ d=a) ↔ (a=d ∧ b=c) := by
+    constructor <;> rintro ⟨h₁,h₂⟩ <;> exact ⟨h₂.symm,h₁.symm⟩
+  rw [hs]
   by_cases h₁ : a=c ∧ b=d <;> by_cases h₂ : a=d ∧ b=c <;>
-    have hs : (c=b ∧ d=a) ↔ (a=d ∧ b=c) := by aesop <;>
-    simp [h₁,h₂,hs]
+    simp only [h₁,h₂,if_true,if_false] <;> norm_num
 
 theorem one_copy_product_bound (x y : QWord 1 → ℂ)
     (hx : vecSq x=1) (hy : vecSq y=1) :

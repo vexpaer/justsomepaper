@@ -1,0 +1,44 @@
+name: Qutrit Werner-Holevo Lean development
+on:
+  push:
+    branches: [qutrit-wh-lean, main]
+    paths:
+      - 'papers/qutrit-werner-holevo-all-tensor-powers/lean/**'
+      - '.github/workflows/qutrit-wh-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/qutrit-werner-holevo-all-tensor-powers/lean/**'
+      - '.github/workflows/qutrit-wh-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
+          build: 'true'
+          test: 'false'
+      - name: Audit theorem dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit)\b' *.lean; then exit 1; fi
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-axioms.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in ['quarticCertificate','cubicEndpointSquared','cubicCoefficient','cubicMomentScalar','varianceBound','noGain','superadditiveSublinearZero']:
+              matches = re.findall(r"'QutritWH\." + name + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(matches) == 1, (name, s)
+              assert {x.strip() for x in matches[0].split(',') if x.strip()} <= allowed, (name, matches)
+          PY

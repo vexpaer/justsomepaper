@@ -789,12 +789,12 @@ theorem polarized_quartic_trace (X Y : Matrix (Fin 3) (Fin 3) ℂ)
     4*Matrix.trace ((X*X)*(Y*Y)) + 2*Matrix.trace ((X*Y)*(X*Y)) =
       Matrix.trace (X*X)*Matrix.trace (Y*Y) + 2*(Matrix.trace (X*Y))^2 := by
   have hx : X 2 2 = -X 0 0-X 1 1 := by
-    simp only [Matrix.trace, Fin.sum_univ_three] at hX
+    simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_three] at hX
     linear_combination hX
   have hy : Y 2 2 = -Y 0 0-Y 1 1 := by
-    simp only [Matrix.trace, Fin.sum_univ_three] at hY
+    simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_three] at hY
     linear_combination hY
-  simp only [Matrix.trace, Matrix.mul_apply, Fin.sum_univ_three, hx, hy]
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_three, hx, hy]
   ring
 
 /-- Scalar relation yielding 3D_ij+F_ij=1/2 in an orthonormal

@@ -804,4 +804,25 @@ theorem c1_weighted_multilinear_bound {k n : ℕ}
     _ ≤ t⁻¹ * ((t^2)⁻¹ * (C*t^5)) := by gcongr
     _ = C*t^2 := by field_simp [ne_of_gt ht] <;> ring
 
+/-- Operator-norm version of the weighted estimate, for the actual derivative
+once its multilinear chain-rule identity has been established. -/
+theorem c1_weighted_multilinear_opNorm_bound {k n : ℕ}
+    {T : C1Phase → ContinuousMultilinearMap ℝ (fun _ : Fin k => C1Phase) C1Phase}
+    (hT : T =O[𝓝 0] fun x => ‖x‖^n)
+    (hk : n + k = 5) {M : ℝ} (hM : 0 ≤ M)
+    (S : ℝ → C1Phase → ContinuousMultilinearMap ℝ (fun _ : Fin k => C1Phase) C1Phase)
+    (hS : ∀ t y v, S t y v = t⁻¹ • c1WeightedDilation t⁻¹
+      (T (c1WeightedDilation t y) (fun i => c1WeightedDilation t (v i)))) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ t : ℝ, 0 < t → t < δ → ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖S t y‖ ≤ C*t^2 := by
+  obtain ⟨C, δ, hC, hδ, hbd⟩ := c1_weighted_multilinear_bound hT hk hM
+  refine ⟨C, δ, hC, hδ, ?_⟩
+  intro t ht htδ y hy
+  apply ContinuousMultilinearMap.opNorm_le_bound_of_unit_norm
+  · positivity
+  · intro v hv
+    rw [hS]
+    exact hbd t ht htδ y hy v hv
+
 end KiteDynamics

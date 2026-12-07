@@ -4,6 +4,7 @@ import C1HopfAnalyticQuintic
 import C1HopfFiniteHomological
 import C1HopfPhysicalTwist
 import C1HopfPhysicalStabilityBridge
+import C1FlowSensitivity
 import C1HopfRadialTravel
 import C1HopfTwistScale
 import C1HopfRegularIntegrals
@@ -693,3 +694,11 @@ import C1Global
 #print axioms KiteDynamics.c1_remainder_field_iterated_order
 #print axioms KiteDynamics.c1_local_iterated_linear_chain
 #print axioms KiteDynamics.c1_weighted_remainder_iterated_bounds
+
+#print axioms KiteDynamics.c1_quadratic_taylor_defect
+#print axioms KiteDynamics.c1_flow_initial_sensitivity
+#print axioms KiteDynamics.c1_sensitivity_gronwall_factor
+#print axioms KiteDynamics.c1_flow_time_quadratic_linearization
+#print axioms KiteDynamics.c1_flow_time_hasFDerivAt_variational
+#print axioms KiteDynamics.c1_transverse_section_time_regular
+#print axioms KiteDynamics.c1_local_poincare_map_regular

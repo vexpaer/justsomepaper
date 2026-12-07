@@ -1,0 +1,54 @@
+name: MO516580 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo516580-infinite-vt-core-graph/**'
+      - '.github/workflows/mo516580-infinite-vt-core-graph-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mo516580-infinite-vt-core-graph/**'
+      - '.github/workflows/mo516580-infinite-vt-core-graph-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit supplied formalization
+        run: |
+          set -euo pipefail
+          unzip -q 'papers/mo516580-infinite-vt-core-graph/MO516580_Lean_Source.zip' -d "$RUNNER_TEMP/mo516580"
+          cd "$RUNNER_TEMP/mo516580/mo516580"
+          if grep -RInE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' --include='*.lean' MO516580.lean MO516580/ | grep -vE '^.*(/-|--|\*)'; then exit 1; fi
+          if grep -RInE '^[[:space:]]*axiom[[:space:]]' --include='*.lean' .; then exit 1; fi
+          lake clean
+          lake build 2>&1 | tee build.log
+          lake env lean Main.lean 2>&1 | tee axioms.log
+          if grep -E 'sorryAx|warning:.*sorry' build.log axioms.log; then exit 1; fi
+          .lake/build/bin/mo516580
+          python3 verify_mo516580.py
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo516580-infinite-vt-core-graph-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'MO 516580 — Infinite vertex-transitive core graph v1.0.0' --notes-file 'papers/mo516580-infinite-vt-core-graph/PRIORITY.md' 'papers/mo516580-infinite-vt-core-graph/MO516580_Infinite_VT_Core_Graph.pdf' 'papers/mo516580-infinite-vt-core-graph/MO516580_Infinite_VT_Core_Graph.tex' 'papers/mo516580-infinite-vt-core-graph/MO516580_Lean_Source.zip' 'papers/mo516580-infinite-vt-core-graph/verify_mo516580.py'
+          fi

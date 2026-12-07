@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{24,74,126}
+\definecolor{muted}{RGB}{90,98,110}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Infinite Vertex-Transitive Core Graphs of Finite Degree (MathOverflow 516580)},
+  pdfauthor={Left to Solve Research Series}
+}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{muted}{Infinite Vertex-Transitive Core Graphs of Finite Degree}}
+\rhead{\small\textcolor{muted}{MathOverflow 516580}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+\title{\textbf{Infinite Vertex-Transitive Core Graphs of Finite Degree}\\[4pt]
+\large Complete Resolution and Pure Lean~4.36.0 Formalization of MathOverflow~516580}
+\author{Left to Solve Research Series --- Round~52}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We completely resolve \href{https://mathoverflow.net/questions/516580/infinite-vertex-transitive-core-graphs-of-finite-degree}{MathOverflow~516580} (asked by \texttt{bof} on October~31, 2026): \emph{``Are there vertex-transitive infinite core graphs of finite or countable degree?''} The answer is \textbf{YES} for both finite and countable degree. For the main open case of finite degree, we construct the explicit $10$-regular Cayley graph
+\[
+  G_{10} := \Cay\bigl(\Z,\; \{\pm 3, \pm 8, \pm 9, \pm 10, \pm 14\}\bigr)
+\]
+and prove completely elementarily that $G_{10}$ is an infinite, connected, vertex-transitive, triangle-free core graph (every graph endomorphism is a graph automorphism), with exact endomorphism monoid $\End(G_{10}) = \Aut(G_{10}) = \{ n \mapsto k + \varepsilon n \mid k \in \Z,\; \varepsilon \in \{\pm 1\} \} \cong D_\infty$. The proof combines local $C_5$-rigidity, constructive fiber-count invariance on the $880$ rooted oriented $5$-cycles at each vertex (yielding pairwise distinct edge-$5$-cycle counts $84, 90, 72, 124, 70$ across the five generator orbits), and three explicit $5$-cycle sign-lock equations. We also establish the underlying general $5$-cycle covering rigidity criterion, sharpness contrasts (showing connectedness and non-$C_5$-colorability are essential), and the countable-degree answer. Every theorem for $G_{10}$ and all sharpness contrasts are formally verified verbatim in pure Lean~4.36.0 with zero Mathlib dependencies ($1{,}091$ lines, $49$ theorems, $0$ \texttt{sorry}, $0$ warnings, core axioms only) and cross-checked by an independent Python~3 suite ($5/5$ passed).
+\end{abstract}
+\takeaway{Main Verdict (MO 516580)}{\textbf{YES.} The explicit $10$-regular Cayley graph $G_{10} = \Cay(\Z, \{\pm 3, \pm 8, \pm 9, \pm 10, \pm 14\})$ is an infinite, connected, vertex-transitive, triangle-free core graph satisfying $\End(G_{10}) = \Aut(G_{10}) \cong D_\infty$. For countable degree, the answer is likewise \textbf{YES} (e.g., the rational unit-distance graph $U(\Q^d)$ for $d \ge 5$).}
+\section{Definitions, Context, and Sharpness Obstructions}
+Let $G = (V, E)$ be a simple undirected graph (symmetric, irreflexive adjacency relation $\sim$). An \emph{endomorphism} of $G$ is a map $f : V \to V$ preserving edges ($u \sim v \implies f(u) \sim f(v)$). An \emph{automorphism} of $G$ is a bijection $f : V \to V$ preserving both edges and non-edges ($u \sim v \iff f(u) \sim f(v)$). Following MathOverflow~516191 and~516580, $G$ is a \emph{core graph} (also called \emph{almost rigid}) if every endomorphism of $G$ is an automorphism, i.e., $\End(G) = \Aut(G)$.
+As noted in \cite{MO516580}, the Beckman--Quarles theorem implies that for $n \ge 2$ the unit-distance graph of $\R^n$ is an infinite vertex-transitive core graph of uncountable degree $2^{\aleph_0}$. Similarly, for countable degree $\aleph_0$, the rational unit-distance graph $U(\Q^d)$ for $d \ge 5$ (and algebraic unit-distance graphs over $\overline{\Q}^n$) are vertex-transitive core graphs by rational Beckman--Quarles rigidity \cite{Tyszka2000, Zaks2005}. By contrast, constructing an infinite vertex-transitive core graph of \emph{finite degree} must overcome several sharp obstructions:
+\begin{proposition}[Necessity of Connectedness and Non-Core Contrasts]
+\label{prop:contrasts}\leavevmode
+\begin{enumerate}
+  \item \textbf{Connectedness is necessary:} If $G = \bigsqcup_{i \in I} H$ is a disjoint union of $|I| \ge 2$ copies of a nonempty graph $H$, then $G$ is not a core (the projection $(i, v) \mapsto (i_0, v)$ is a non-injective endomorphism).
+  \item \textbf{Bipartite / folding obstruction:} $\Cay(\Z, \{\pm 1\})$ is infinite, connected, $2$-regular, and vertex-transitive, but fails to be a core via $n \mapsto |n|$.
+  \item \textbf{Local $C_5$-rigidity alone is insufficient:} $\Cay(\Z, \{\pm 1, \pm 4\})$ is infinite, connected, $4$-regular, vertex-transitive, and triangle-free, and every $2$-path lies on a $5$-cycle; yet it fails to be a core via $n \mapsto n \bmod 5$, which maps it homomorphically onto a $5$-cycle subgraph.
+\end{enumerate}
+\end{proposition}
+\section{General Fiber-Count Invariance and \texorpdfstring{$C_5$}{C5}-Rigidity Principle}
+Before specializing to $G_{10}$, we record the elementary finite-counting principle that drives our proof.
+\begin{lemma}[Constructive Fiber-Count Invariance]
+\label{lem:fiber}
+Let $S$ be a finite set, $\sigma : S \to S$ an injective self-map, and $w : S \to \N$ a weight function satisfying $w(s) \le w(\sigma(s))$ for every $s \in S$. Then $w(\sigma(s)) = w(s)$ for every $s \in S$.
+\end{lemma}
+\begin{proof}
+Since $S$ is finite and $\sigma : S \to S$ is injective, $\sigma$ is a bijection, so $\sum_{s \in S} w(\sigma(s)) = \sum_{s \in S} w(s)$. Since $w(\sigma(s)) - w(s) \ge 0$ for every $s \in S$ and the sum of these nonnegative integers is $0$, every term vanishes: $w(\sigma(s)) = w(s)$.
+\end{proof}
+\begin{lemma}[Local Injectivity from Triangle-Freeness and Local $C_5$-Rigidity]
+\label{lem:local-inj}
+Let $G$ be a triangle-free simple graph such that for every vertex $v$ and every pair of distinct neighbors $u, w \in N(v)$, there exists a $3$-edge path $u - x - y - w$ in $G$ (in particular, if every $2$-path $u - v - w$ extends to a $5$-cycle). Then every endomorphism $f \in \End(G)$ is injective on $N(v)$ for every $v \in V(G)$.
+\end{lemma}
+\begin{proof}
+If $u, w \in N(v)$ are distinct and $f(u) = f(w)$, let $u - x - y - w$ be a $3$-edge path in $G$. Then $f(u) \sim f(x) \sim f(y) \sim f(w) = f(u)$ is a triangle in $G$, contradicting triangle-freeness.
+\end{proof}
+\section{The 10-Regular Infinite Core Graph \texorpdfstring{$G_{10}$}{G\_10}}
+\begin{definition}[The Cayley Graph $G_{10}$]
+Let $S_{10} := \{\pm 3, \pm 8, \pm 9, \pm 10, \pm 14\} \subset \Z$ and define $G_{10} := \Cay(\Z, S_{10})$, the simple undirected graph on vertex set $\Z$ with adjacency $u \sim v \iff v - u \in S_{10}$.
+\end{definition}
+\begin{proposition}[Basic Properties of $G_{10}$]
+\label{prop:basic}
+The graph $G_{10}$ is infinite, connected, $10$-regular, vertex-transitive, and triangle-free.
+\end{proposition}
+\begin{proof}
+The vertex set $\Z$ is infinite, $S_{10} = -S_{10}$ has size $10$ with $0 \notin S_{10}$ (giving $10$-regularity and irreflexivity), and translations $n \mapsto n + k$ are automorphisms (giving vertex-transitivity). Connectedness follows from $1 = 10 + (-9)$ (so $v \to v + 10 \to v + 1$ is a $2$-step path for all $v \in \Z$). Exhaustive verification over all $10^3 = 1{,}000$ triples $(a, b, c) \in S_{10}^3$ shows $a + b + c \neq 0$, hence $G_{10}$ is triangle-free.
+\end{proof}
+\begin{lemma}[Local $C_5$-Rigidity and Rooted $5$-Cycle Spectrum of $G_{10}$]
+\label{lem:c5-spectrum}
+\begin{enumerate}
+  \item For every pair of distinct steps $a, b \in S_{10}$ (all $90$ ordered pairs), there exist $s_3, s_4 \in S_{10}$ such that $a - b - s_3 - s_4 \in S_{10}$. Hence every $f \in \End(G_{10})$ satisfies $f(v + a) = f(v + b) \implies a = b$ for all $v \in \Z$ and $a, b \in S_{10}$.
+  \item For each $s_1 \in S_{10}$, let $\mathcal{C}_5(s_1)$ denote the set of $4$-tuples $(s_2, s_3, s_4, s_5) \in S_{10}^4$ forming a simple rooted oriented $5$-cycle $(0, s_1, s_1+s_2, s_1+s_2+s_3, s_1+s_2+s_3+s_4, 0)$ in $G_{10}$, and let $c(s_1) := |\mathcal{C}_5(s_1)|$. Then $\sum_{s \in S_{10}} c(s) = 880$, and the exact values of $c(s)$ are:
+  \[
+    c(\pm 3) = 84, \quad c(\pm 8) = 90, \quad c(\pm 9) = 72, \quad c(\pm 10) = 124, \quad c(\pm 14) = 70.
+  \]
+  In particular, the five counts $(84, 90, 72, 124, 70)$ are pairwise distinct.
+\end{enumerate}
+\end{lemma}
+\begin{lemma}[Exact Preservation of Edge-$5$-Cycle Counts and Sign-Only Steps]
+\label{lem:step-pm}
+For every $f \in \End(G_{10})$, every $v \in \Z$, and every $s \in S_{10}$:
+\[
+  c\bigl(f(v + s) - f(v)\bigr) = c(s), \qquad\text{and consequently}\qquad f(v + s) - f(v) \in \{+s, -s\}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $v \in \Z$ and define $\sigma_v : S_{10} \to S_{10}$ by $\sigma_v(s) := f(v + s) - f(v)$. By Lemma~\ref{lem:c5-spectrum}(1), $\sigma_v$ is injective on $S_{10}$. For each $s_1 \in S_{10}$ and each tail $t = (s_2, s_3, s_4, s_5) \in \mathcal{C}_5(s_1)$, write $v_0 = v$, $v_1 = v + s_1$, $v_2 = v_1 + s_2$, $v_3 = v_2 + s_3$, $v_4 = v_3 + s_4$ (so $v_4 + s_5 = v_0$), and define the pushed-forward tail
+\[
+  \Phi_{v, s_1}(t) := \bigl(f(v_2) - f(v_1),\; f(v_3) - f(v_2),\; f(v_4) - f(v_3),\; f(v_0) - f(v_4)\bigr).
+\]
+Each coordinate lies in $S_{10}$ because $f \in \End(G_{10})$, and the five step differences sum to $0$. Moreover, every pair of non-adjacent vertices on the $5$-cycle $(v_0, v_1, v_2, v_3, v_4)$ shares a common neighbor on the cycle, so Lemma~\ref{lem:c5-spectrum}(1) guarantees that $f(v_0), f(v_1), f(v_2), f(v_3), f(v_4)$ are pairwise distinct. Hence $\Phi_{v, s_1}(t) \in \mathcal{C}_5(\sigma_v(s_1))$.
+Furthermore, $\Phi_{v, s_1}$ is injective on $\mathcal{C}_5(s_1)$: if $\Phi_{v, s_1}(t) = \Phi_{v, s_1}(t')$, then $f(v_1 + s_2) = f(v_1 + s'_2) \implies s_2 = s'_2$ by Lemma~\ref{lem:c5-spectrum}(1), and inductively $s_3 = s'_3$, $s_4 = s'_4$, and $s_5 = s'_5$. Therefore $c(s_1) \le c(\sigma_v(s_1))$ for all $s_1 \in S_{10}$. Applying Lemma~\ref{lem:fiber} yields $c(\sigma_v(s)) = c(s)$ for every $s \in S_{10}$. Since the five pairs $\{\pm 3\}, \{\pm 8\}, \{\pm 9\}, \{\pm 10\}, \{\pm 14\}$ have pairwise distinct $c$-values $(84, 90, 72, 124, 70)$, we immediately obtain $\sigma_v(s) \in \{+s, -s\}$.
+\end{proof}
+\begin{theorem}[Main Theorem: $G_{10}$ is a Core Graph with $\End(G_{10}) = \Aut(G_{10}) \cong D_\infty$]
+\label{thm:main}
+Every endomorphism $f \in \End(G_{10})$ has the form
+\[
+  f(n) = f(0) + \varepsilon n \qquad (\forall n \in \Z)
+\]
+for a unique global sign $\varepsilon \in \{+1, -1\}$. In particular, $G_{10}$ is an infinite, connected, $10$-regular, vertex-transitive core graph, and $\End(G_{10}) = \Aut(G_{10}) \cong D_\infty$.
+\end{theorem}
+\begin{proof}
+Let $f \in \End(G_{10})$. By Lemma~\ref{lem:step-pm}, for every $v \in \Z$ and $s \in S_{10}$, $f(v + s) - f(v) \in \{+s, -s\}$. Consider the three explicit $5$-cycles starting at an arbitrary vertex $v \in \Z$:
+\begin{align*}
+  R_5(v) &: (8, 8, 8, -10, -14) && \text{gives } \varepsilon_1 \cdot 8 + \varepsilon_2 \cdot 8 + \varepsilon_3 \cdot 8 + \varepsilon_4 \cdot 10 + \varepsilon_5 \cdot 14 = 0, \\
+  R_1(v) &: (9, 9, 10, -14, -14) && \text{gives } \eta_1 \cdot 9 + \eta_2 \cdot 9 + \eta_3 \cdot 10 + \eta_4 \cdot 14 + \eta_5 \cdot 14 = 0, \\
+  R_3(v) &: (3, 8, 9, -10, -10) && \text{gives } \theta_1 \cdot 3 + \theta_2 \cdot 8 + \theta_3 \cdot 9 + \theta_4 \cdot 10 + \theta_5 \cdot 10 = 0,
+\end{align*}
+with all signs in $\{\pm 1\}$. Because $8 + 8 + 8 = 10 + 14$, $9 + 9 + 10 = 14 + 14$, and $3 + 8 + 9 = 10 + 10$ are the \emph{unique} balanced partitions of each $5$-tuple of magnitudes into two equal sums, each equation admits only the two globally locked solutions $(\varepsilon, \varepsilon, \varepsilon, -\varepsilon, -\varepsilon)$ ($\varepsilon \in \{\pm 1\}$).
+Define the local sign predicate $P_{s}(v) :\iff f(v + s) - f(v) = +s$ for $s \in \{9, 10, 14\}$. From the three sign locks:
+\begin{itemize}
+  \item $R_1(v)$ yields $P_{14}(v) \iff P_9(v) \iff P_9(v + 9)$ and $P_{14}(v) \iff P_{14}(v + 14)$;
+  \item $R_5(v - 14)$ together with $R_1(v - 14)$ yields $P_{14}(v) \iff P_{14}(v - 14) \iff P_{10}(v)$;
+  \item $R_3(v)$ yields $P_{10}(v) \iff P_{10}(v + 10)$.
+\end{itemize}
+Chaining these equivalences gives unit-shift invariance for every $v \in \Z$:
+\[
+  P_{14}(v + 1) \iff P_9(v + 1) \iff P_9(v + 10) \iff P_{14}(v + 10) \iff P_{10}(v + 10) \iff P_{10}(v) \iff P_{14}(v).
+\]
+By induction on $\Z$, $P_{14}(v)$ has a constant truth value for all $v \in \Z$, so there is a global sign $\varepsilon \in \{+1, -1\}$ such that $f(v + 10) - f(v) = 10\varepsilon$ and $f(v + 9) - f(v) = 9\varepsilon$ for every $v \in \Z$. Subtracting $f(v + 10) - f(v + 1) = 9\varepsilon$ from $f(v + 10) - f(v) = 10\varepsilon$ gives
+\[
+  f(v + 1) - f(v) = \varepsilon \qquad (\forall v \in \Z),
+\]
+whence $f(n) = f(0) + \varepsilon n$ for all $n \in \Z$. Finally, every affine map $n \mapsto k + \varepsilon n$ ($\varepsilon \in \{\pm 1\}$) is manifestly a bijection preserving $S_{10} = -S_{10}$, hence an automorphism of $G_{10}$.
+\end{proof}
+\begin{remark}[Simple Connectivity of the $5$-Cycle $2$-Complex]
+Our proof of Theorem~\ref{thm:main} bypasses algebraic topology completely via the distinct edge-$5$-cycle counts. Nevertheless, $G_{10}$ also satisfies the conceptual covering-rigidity criterion: all $10$ pairwise commutators $[s_i, s_j] = 1$ follow in one step by swapping the first two letters of explicit $5$-cycles, and the $5$-cycle relations reduce all five generators to exact multiples of $x = 10 - 9$, so $\pi_1(G_{10}) / \langle\langle C_5 \rangle\rangle = 1$.
+\end{remark}
+\section{Formal Verification in Pure Lean~4.36.0 and Python Cross-Check}
+Every definition and theorem in Sections~1--3 is formalized verbatim in pure Lean~4.36.0 (toolchain \texttt{v4.36.0}, zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, $15/15$ build jobs green). Table~\ref{tab:lean-inventory} summarizes the module inventory and axiom audit via \texttt{\#print axioms}.
+\begin{table}[!htbp]
+\centering
+\caption{Pure Lean~4.36.0 formalization inventory and axiom audit for MathOverflow~516580.}
+\label{tab:lean-inventory}
+\small
+\begin{tabularx}{\linewidth}{lrr>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Theorems} & \textbf{Key Formalized Results \& Axiom Audit} \\
+\midrule
+\texttt{CoreGraph.lean} & 331 & 16 & Exact definitions (\texttt{SimpleGraph}, \texttt{IsEndo}, \texttt{IsAuto}, \texttt{IsCore}, \texttt{IsVertexTransitive}, \texttt{IsFiniteRegular}, \texttt{IsInfinite}, \texttt{IsConnected}), sharpness contrasts (\texttt{disconnected\_copy\_not\_core}, \texttt{cayley\_Z\_1\_not\_core}, \texttt{cayley\_Z\_1\_4\_not\_core}), constructive \texttt{fiber\_count\_invariant} \\
+\texttt{CayleyCore.lean} & 704 & 32 & \texttt{G10}, \texttt{G10\_infinite}, \texttt{G10\_regular\_10}, \texttt{G10\_vertexTransitive}, \texttt{G10\_triangleFree} (\texttt{[propext, Quot.sound]}), \texttt{G10\_connected}, \texttt{G10\_endo\_local\_inj}, \texttt{countC5\_vals} (by \texttt{rfl}), \texttt{G10\_endo\_preserves\_countC5}, \texttt{sign\_lock\_R5}/\texttt{R1}/\texttt{R3}, \texttt{G10\_isCore}, \texttt{G10\_endo\_iff\_dihedral} \\
+\texttt{MO516580.lean} \& \texttt{Main.lean} & 56 & 1 & Combined \texttt{mo516580\_complete\_resolution} (\texttt{[propext, Classical.choice, Quot.sound]}), executable audit \\
+\midrule
+\textbf{Total} & \textbf{1,091} & \textbf{49} & \textbf{0 \texttt{sorry}, 0 warnings, 0 forbidden tokens, core axioms only} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+An independent zero-dependency Python~3 script (\texttt{verify\_mo516580.py}) cross-checks all five test suites (basic structure and triangle-freeness over $1{,}000$ triples, exhaustive enumeration of all $880$ rooted oriented $5$-cycles and $90/90$ local $2$-paths, exhaustive $2^5$-case verification of all three sign locks, all $10$ direct $5$-cycle commutators and $5$ generator relations, and all sharpness contrasts), passing $5/5$ suites with zero discrepancies.
+\begin{thebibliography}{9}
+\bibitem{MO516580}
+\texttt{bof}, \emph{Infinite vertex-transitive core graphs of finite degree}, MathOverflow question~516580, October~31, 2026. \url{https://mathoverflow.net/questions/516580/infinite-vertex-transitive-core-graphs-of-finite-degree}
+\bibitem{Tyszka2000}
+A.~Tyszka, \emph{Discrete versions of the Beckman--Quarles theorem}, Aequationes Mathematicae \textbf{59} (2000), 124--133.
+\bibitem{Zaks2005}
+J.~Zaks, \emph{On mappings of $\mathbb{Q}^d$ to $\mathbb{Q}^d$ that preserve distances $1$ and $\sqrt{2}$ and the Beckman--Quarles theorem}, Journal of Geometry \textbf{82} (2005), 195--203.
+\end{thebibliography}
+\end{document}

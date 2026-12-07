@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [MO 516580](papers/mo516580-infinite-vt-core-graph/PRIORITY.md): 🟡 provisional first finite-degree construction and exact endomorphism classification; 🟡 provisional first Lean formalization. Countable-degree prior art credited.
+
 - [Shannon–Ollerton Conjecture 5](papers/shannon-ollerton-conjecture-5/): 🟡 provisional first explicit complete proof and 🟡 provisional first Lean formalization; see project README for original 2021 conjecture, 2022 finite verification and earlier EGF attribution.
 
 - [MO 195523 — cancellable elements in power semigroups](papers/mo195523-power-semigroup-cancellability/PRIORITY.md): mathematics 🟡 provisional first public resolution of Question 1 and the stated finite-subset/counterexample results for Question 2; not a full classification of unrestricted (P1)/(P2). Lean 🟡 provisional first formalization of the new finite Ore characterization and cancellative counterexamples. The earlier MO 192157 deletion criterion and (P1) ⇒ Right Ore observation, commutative case, and DeepMind's prior power-semigroup formalization are credited.

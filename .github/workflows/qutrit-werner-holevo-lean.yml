@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -355,6 +355,27 @@ jobs:
           s = Path('lean-unitary-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["u3_isCompact","u3Haar_integral_one","u3Haar_integrable_continuous","u3_left_unitary","u3_right_unitary","u3Conj_trace","u3Conj_mul","u3Conj_adjoint","u3Conj_comp","u3Conj_one","u3Conj_add","u3Conj_smul","u3Conj_continuous","u3Conj_trace_pair","u3Conj_trace_triple"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build exact cubic contraction kernel decomposition
+        if: matrix.module == 'cubicsplit'
+        run: lake build QutritCubicSplit
+      - name: Cubic split kernel audit
+        if: matrix.module == 'cubicsplit'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditCubicSplit.lean | tee lean-cubicsplit-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-cubicsplit-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["cubicContract_row_scalar","cubicContract_col_scalar","cubicContract_recover_pair","cubicContract_kernel_separate","cubicContract_kernel_separate23","calibrationResidual_kernel"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

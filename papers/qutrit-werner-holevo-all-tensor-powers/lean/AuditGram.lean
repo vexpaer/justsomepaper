@@ -19,3 +19,4 @@ import QutritGram
 #print axioms QutritWernerHolevo.siteDensity_scale
 #print axioms QutritWernerHolevo.secondMarginal_scale
 #print axioms QutritWernerHolevo.actualSiteGram_variance
+#print axioms QutritWernerHolevo.centeredGram_entry

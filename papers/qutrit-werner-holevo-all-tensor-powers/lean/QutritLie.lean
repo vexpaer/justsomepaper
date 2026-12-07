@@ -7,10 +7,11 @@ open NormedSpace
 namespace QutritWernerHolevo
 set_option maxRecDepth 4096
 set_option maxHeartbeats 0
+set_option backward.isDefEq.respectTransparency false
 
 abbrev LieMatrix := Matrix (Fin 3) (Fin 3) ℂ
 abbrev LieCubic := LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] ℂ
-abbrev LieRealCLM := LieMatrix →L[ℝ] LieMatrix →L[ℝ] LieMatrix →L[ℝ] ℂ
+abbrev LieRealCLM := LieMatrix →L[ℝ] (LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ))
 
 /-- A real-continuous realization of a complex multilinear map,
 using finite dimensionality of the actual matrix spaces. -/
@@ -18,8 +19,8 @@ noncomputable def lieInner (T : LieMatrix →ₗ[ℂ] ℂ) : LieMatrix →L[ℝ]
   (T.restrictScalars ℝ).toContinuousLinearMap
 
 noncomputable def lieMiddle (T : LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] ℂ) :
-    LieMatrix →L[ℝ] LieMatrix →L[ℝ] ℂ :=
-  (show LieMatrix →ₗ[ℝ] LieMatrix →L[ℝ] ℂ from {
+    LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ) :=
+  (show LieMatrix →ₗ[ℝ] (LieMatrix →L[ℝ] ℂ) from {
     toFun A := lieInner (T A)
     map_add' A B := by
       ext C
@@ -28,11 +29,11 @@ noncomputable def lieMiddle (T : LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] ℂ
     map_smul' r A := by
       ext C
       change T (r • A) C=r • T A C
-      rw [← Complex.ofReal_smul, map_smul,LinearMap.smul_apply]
+      rw [RCLike.real_smul_eq_coe_smul (K:=ℂ), map_smul,LinearMap.smul_apply]
       rfl }).toContinuousLinearMap
 
 noncomputable def lieReal (T : LieCubic) : LieRealCLM :=
-  (show LieMatrix →ₗ[ℝ] LieMatrix →L[ℝ] LieMatrix →L[ℝ] ℂ from {
+  (show LieMatrix →ₗ[ℝ] (LieMatrix →L[ℝ] (LieMatrix →L[ℝ] ℂ)) from {
     toFun A := lieMiddle (T A)
     map_add' A B := by
       ext C D
@@ -41,7 +42,7 @@ noncomputable def lieReal (T : LieCubic) : LieRealCLM :=
     map_smul' r A := by
       ext C D
       change T (r • A) C D=r • T A C D
-      rw [← Complex.ofReal_smul,map_smul,LinearMap.smul_apply,LinearMap.smul_apply]
+      rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),map_smul,LinearMap.smul_apply,LinearMap.smul_apply]
       rfl }).toContinuousLinearMap
 
 theorem lieReal_apply (T : LieCubic) (A B C : LieMatrix) :
@@ -55,7 +56,7 @@ theorem lie_exp_unitary (X : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
   apply Matrix.mem_unitaryGroup_iff.mpr
   change exp (t • X)*(exp (t • X))ᴴ=1
   have hstar : (t • X)ᴴ=-(t • X) := by
-    rw [← Complex.ofReal_smul,Matrix.conjTranspose_smul,Complex.star_def,
+    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,Complex.star_def,
       Complex.conj_ofReal,hX,smul_neg]
     rfl
   rw [← Matrix.exp_conjTranspose,hstar,← Matrix.exp_add_of_commute]
@@ -77,14 +78,14 @@ theorem lieCurve_deriv (X A : LieMatrix) :
   have h1 := (lie_exp_deriv X).mul_const A
   have h2 := lie_exp_deriv (-X)
   have h := h1.mul h2
-  simpa [lieCurve,sub_eq_add_neg] using h
+  simpa only [lieCurve,Pi.mul_apply,zero_smul,exp_zero,Matrix.one_mul,Matrix.mul_one,Matrix.mul_neg,sub_eq_add_neg] using h
 
 theorem lieCurve_conjugation (X A : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
     lieCurve X A t = exp (t • X)*A*(exp (t • X))ᴴ := by
   unfold lieCurve
   rw [← Matrix.exp_conjTranspose]
   have hstar : (t • X)ᴴ=t • (-X) := by
-    rw [← Complex.ofReal_smul,Matrix.conjTranspose_smul,Complex.star_def,
+    rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.conjTranspose_smul,Complex.star_def,
       Complex.conj_ofReal,hX]
     rfl
   rw [hstar]

@@ -12,7 +12,7 @@ def firstMarginal (G : CoordMatrix) : Matrix (Fin 3) (Fin 3) ℂ :=
 def liftSecond (B : Matrix (Fin 3) (Fin 3) ℂ) : CoordMatrix :=
   fun p q => if p.1=q.1 then B p.2 q.2 else 0
 
-def centeredGram (G : CoordMatrix) : CoordMatrix :=
+noncomputable def centeredGram (G : CoordMatrix) : CoordMatrix :=
   G - (1/3:ℂ) • liftSecond (secondMarginal G)
 
 theorem firstMarginal_trace (G : CoordMatrix) :
@@ -33,17 +33,20 @@ theorem liftSecond_adjoint (B : Matrix (Fin 3) (Fin 3) ℂ) :
     (liftSecond B)ᴴ=liftSecond Bᴴ := by
   ext p q
   by_cases h : p.1=q.1
-  · simp [liftSecond,Matrix.conjTranspose_apply,h,h.symm]
+  · simp only [liftSecond,Matrix.conjTranspose_apply,if_pos h,if_pos h.symm]
   · have h' : q.1≠p.1 := Ne.symm h
-    simp [liftSecond,Matrix.conjTranspose_apply,h,h']
+    simp only [liftSecond,Matrix.conjTranspose_apply,if_neg h,if_neg h',star_zero]
+
+theorem centeredGram_entry (G : CoordMatrix) (p q : Coord) :
+    centeredGram G p q=G p q-(1/3:ℂ)*liftSecond (secondMarginal G) p q := rfl
 
 theorem centeredGram_second (G : CoordMatrix) :
     secondMarginal (centeredGram G)=0 := by
   ext i j
-  unfold centeredGram secondMarginal liftSecond
-  simp only [Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,if_true,
-    Finset.sum_sub_distrib,← Finset.mul_sum,Finset.sum_const,Finset.card_univ,
-    Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat,Matrix.zero_apply]
+  change (∑ a : Fin 3, centeredGram G (a,i) (a,j))=0
+  simp only [centeredGram_entry,liftSecond,if_pos rfl,Finset.sum_sub_distrib,← Finset.mul_sum]
+  change secondMarginal G i j-(1/3:ℂ)*(∑ a : Fin 3, secondMarginal G i j)=0
+  simp [Fin.sum_univ_three]
   ring
 
 theorem centeredGram_first (G : CoordMatrix)
@@ -53,19 +56,13 @@ theorem centeredGram_first (G : CoordMatrix)
     rw [← firstMarginal_trace,hG,Matrix.trace_one]
     norm_num
   ext i j
-  have h := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℂ => M i j) hG
-  change (∑ a : Fin 3, G (i,a) (j,a))=(1 : Matrix (Fin 3) (Fin 3) ℂ) i j at h
-  unfold firstMarginal centeredGram liftSecond
-  simp only [Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,
-    Finset.sum_sub_distrib,← Finset.mul_sum,Matrix.zero_apply]
-  rw [h]
-  by_cases hh : i=j
-  · simp only [hh,if_true,Matrix.one_apply]
-    have ht' := secondMarginal_trace G
-    change (∑ a : Fin 3, secondMarginal G a a)=Matrix.trace G at ht'
-    rw [ht',ht]
-    norm_num
-  · simp [hh,Matrix.one_apply]
+  change (∑ a : Fin 3, centeredGram G (i,a) (j,a))=0
+  simp only [centeredGram_entry,Finset.sum_sub_distrib,← Finset.mul_sum]
+  change firstMarginal G i j-(1/3:ℂ)*(∑ a : Fin 3, liftSecond (secondMarginal G) (i,a) (j,a))=0
+  change firstMarginal G i j-(1/3:ℂ)*firstMarginal (liftSecond (secondMarginal G)) i j=0
+  rw [hG,firstMarginal_lift,secondMarginal_trace,ht]
+  change (1 : Matrix (Fin 3) (Fin 3) ℂ) i j-(1/3:ℂ)*(3*(1 : Matrix (Fin 3) (Fin 3) ℂ) i j)=0
+  ring
 
 theorem centeredGram_hermitian (G : CoordMatrix) (hG : Gᴴ=G) :
     (centeredGram G)ᴴ=centeredGram G := by

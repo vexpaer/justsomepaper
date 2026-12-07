@@ -312,7 +312,7 @@ jobs:
           from pathlib import Path
           s = Path('lean-gram-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
-          names = ["firstMarginal_trace","secondMarginal_lift","firstMarginal_lift","liftSecond_adjoint","centeredGram_second","centeredGram_first","centeredGram_hermitian","liftSecond_mul","liftSecond_trace","trace_mul_liftSecond","centeredGram_trace_sq","centeredGram_variance_nonneg","actualSiteGram_transpose","actualSiteGram_hermitian","actualSiteGram_first","secondMarginal_transpose","trace_square_transpose","siteDensity_scale","secondMarginal_scale","actualSiteGram_variance"]
+          names = ["firstMarginal_trace","secondMarginal_lift","firstMarginal_lift","liftSecond_adjoint","centeredGram_second","centeredGram_first","centeredGram_hermitian","liftSecond_mul","liftSecond_trace","trace_mul_liftSecond","centeredGram_trace_sq","centeredGram_variance_nonneg","actualSiteGram_transpose","actualSiteGram_hermitian","actualSiteGram_first","secondMarginal_transpose","trace_square_transpose","siteDensity_scale","secondMarginal_scale","actualSiteGram_variance","centeredGram_entry"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

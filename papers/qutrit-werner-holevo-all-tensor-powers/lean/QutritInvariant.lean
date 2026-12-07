@@ -156,66 +156,13 @@ theorem sl_trace_weight_support (a b c : Fin 8) :
       slTraceF a.val b.val c.val=0 ∧ slTraceF a.val c.val b.val=0 := by
   fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
 
+def slZeroTriples : List (Fin 8 × Fin 8 × Fin 8) :=
+  [(0,1,6),(0,1,7),(0,2,5),(0,5,2),(0,6,1),(0,7,1),(1,0,6),(1,0,7),(1,3,4),(1,4,3),(1,6,0),(1,7,0),(2,0,5),(2,3,6),(2,3,7),(2,5,0),(2,6,3),(2,7,3),(3,1,4),(3,2,6),(3,2,7),(3,4,1),(3,6,2),(3,7,2),(4,1,3),(4,3,1),(4,5,6),(4,5,7),(4,6,5),(4,7,5),(5,0,2),(5,2,0),(5,4,6),(5,4,7),(5,6,4),(5,7,4),(6,0,1),(6,1,0),(6,2,3),(6,3,2),(6,4,5),(6,5,4),(6,6,6),(6,6,7),(6,7,6),(6,7,7),(7,0,1),(7,1,0),(7,2,3),(7,3,2),(7,4,5),(7,5,4),(7,6,6),(7,6,7),(7,7,6),(7,7,7)]
+
 /-- Exact list of zero-weight triples. -/
-theorem sl_zero_weight_cases (a b : Fin 8) :
-    ∀ c : Fin 8, slWeightSum 0 a b c=0 ∧ slWeightSum 1 a b c=0 →
-      (a=0 ∧ b=1 ∧ c=6) ∨
-      (a=0 ∧ b=1 ∧ c=7) ∨
-      (a=0 ∧ b=2 ∧ c=5) ∨
-      (a=0 ∧ b=5 ∧ c=2) ∨
-      (a=0 ∧ b=6 ∧ c=1) ∨
-      (a=0 ∧ b=7 ∧ c=1) ∨
-      (a=1 ∧ b=0 ∧ c=6) ∨
-      (a=1 ∧ b=0 ∧ c=7) ∨
-      (a=1 ∧ b=3 ∧ c=4) ∨
-      (a=1 ∧ b=4 ∧ c=3) ∨
-      (a=1 ∧ b=6 ∧ c=0) ∨
-      (a=1 ∧ b=7 ∧ c=0) ∨
-      (a=2 ∧ b=0 ∧ c=5) ∨
-      (a=2 ∧ b=3 ∧ c=6) ∨
-      (a=2 ∧ b=3 ∧ c=7) ∨
-      (a=2 ∧ b=5 ∧ c=0) ∨
-      (a=2 ∧ b=6 ∧ c=3) ∨
-      (a=2 ∧ b=7 ∧ c=3) ∨
-      (a=3 ∧ b=1 ∧ c=4) ∨
-      (a=3 ∧ b=2 ∧ c=6) ∨
-      (a=3 ∧ b=2 ∧ c=7) ∨
-      (a=3 ∧ b=4 ∧ c=1) ∨
-      (a=3 ∧ b=6 ∧ c=2) ∨
-      (a=3 ∧ b=7 ∧ c=2) ∨
-      (a=4 ∧ b=1 ∧ c=3) ∨
-      (a=4 ∧ b=3 ∧ c=1) ∨
-      (a=4 ∧ b=5 ∧ c=6) ∨
-      (a=4 ∧ b=5 ∧ c=7) ∨
-      (a=4 ∧ b=6 ∧ c=5) ∨
-      (a=4 ∧ b=7 ∧ c=5) ∨
-      (a=5 ∧ b=0 ∧ c=2) ∨
-      (a=5 ∧ b=2 ∧ c=0) ∨
-      (a=5 ∧ b=4 ∧ c=6) ∨
-      (a=5 ∧ b=4 ∧ c=7) ∨
-      (a=5 ∧ b=6 ∧ c=4) ∨
-      (a=5 ∧ b=7 ∧ c=4) ∨
-      (a=6 ∧ b=0 ∧ c=1) ∨
-      (a=6 ∧ b=1 ∧ c=0) ∨
-      (a=6 ∧ b=2 ∧ c=3) ∨
-      (a=6 ∧ b=3 ∧ c=2) ∨
-      (a=6 ∧ b=4 ∧ c=5) ∨
-      (a=6 ∧ b=5 ∧ c=4) ∨
-      (a=6 ∧ b=6 ∧ c=6) ∨
-      (a=6 ∧ b=6 ∧ c=7) ∨
-      (a=6 ∧ b=7 ∧ c=6) ∨
-      (a=6 ∧ b=7 ∧ c=7) ∨
-      (a=7 ∧ b=0 ∧ c=1) ∨
-      (a=7 ∧ b=1 ∧ c=0) ∨
-      (a=7 ∧ b=2 ∧ c=3) ∨
-      (a=7 ∧ b=3 ∧ c=2) ∨
-      (a=7 ∧ b=4 ∧ c=5) ∨
-      (a=7 ∧ b=5 ∧ c=4) ∨
-      (a=7 ∧ b=6 ∧ c=6) ∨
-      (a=7 ∧ b=6 ∧ c=7) ∨
-      (a=7 ∧ b=7 ∧ c=6) ∨
-      (a=7 ∧ b=7 ∧ c=7) := by
-  intro c
+theorem sl_zero_weight_cases (a b c : Fin 8) :
+    slWeightSum 0 a b c=0 ∧ slWeightSum 1 a b c=0 →
+      (a,b,c) ∈ slZeroTriples := by
   fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
 
 /-- Every trilinear coefficient tensor invariant under the two Cartan
@@ -560,7 +507,9 @@ theorem sl_cubic_invariant_classification
     linear_combination hE96 + hE90 + hE0 + (-4 / 8 : ℂ) * hE37 + (-1) * hE80 + hE79 + (-1) * hE20 + (-1) * hE38 + hE36 + (-1) * hE92 + hE88 + (-4 / 8 : ℂ) * hE76 + (2 / 8 : ℂ) * hE45 + hE94 + (16 / 8 : ℂ) * hE25 + (-32 / 8 : ℂ) * hE52 + (-16 / 8 : ℂ) * hE21 + hE95 + hE87 + (16 / 8 : ℂ) * hE18 + hE89 + (-1) * hE82 + hE78 + (-1) * hE19 + (-1) * hE41 + (-1) * hE75 + (-1) * hE3 + hE73 + (-4 / 8 : ℂ) * hE8 + (4 / 8 : ℂ) * hE28 + (2 / 8 : ℂ) * hE27 + (-1) * hE91
   intro a b c
   by_cases hz : slWeightSum 0 a b c = 0 ∧ slWeightSum 1 a b c = 0
-  · rcases sl_zero_weight_cases a b c hz with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
+  · have hcase := sl_zero_weight_cases a b c hz
+    simp only [slZeroTriples,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at hcase
+    rcases hcase with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
     · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT016
     · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT017
     · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT025

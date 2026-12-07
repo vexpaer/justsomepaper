@@ -544,8 +544,8 @@ theorem quad_scale_real (A : Matrix ι ι ℂ) (x : ι → ℂ) (r : ℝ) :
     apply Finset.sum_congr rfl
     intro j _
     ring
-  rw [h,← Complex.ofReal_pow]
-  simp [Complex.mul_re]
+  have hpow : (r:ℂ)^2 = ((r^2:ℝ):ℂ) := by push_cast; rfl
+  rw [h,hpow,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
 
 theorem quad_bound_from_unit (A : Matrix ι ι ℂ) (C : ℝ)
     (h : ∀ x : ι → ℂ, vecSq x=1 → quadRe A x ≤ C) :

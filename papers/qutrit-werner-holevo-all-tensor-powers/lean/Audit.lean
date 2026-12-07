@@ -49,3 +49,8 @@ import QutritCore
 #print axioms QutritWernerHolevo.gramValues_compact
 #print axioms QutritWernerHolevo.gramValues_nonempty
 #print axioms QutritWernerHolevo.determinant_gram_max_eq
+#print axioms QutritWernerHolevo.sl_commutator_table
+#print axioms QutritWernerHolevo.sl_trace_table
+#print axioms QutritWernerHolevo.sl_cartan_table
+#print axioms QutritWernerHolevo.sl_trace_weight_support
+#print axioms QutritWernerHolevo.sl_cubic_invariant_classification

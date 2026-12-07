@@ -20,3 +20,6 @@ name = "QutritCalibration"
 
 [[lean_lib]]
 name = "QutritTensor"
+
+[[lean_lib]]
+name = "QutritMoment"

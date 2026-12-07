@@ -1,0 +1,19 @@
+import QutritTraceNorm
+#print axioms QutritWernerHolevo.hTraceReZ_eq
+#print axioms QutritWernerHolevo.hTraceImZ_eq
+#print axioms QutritWernerHolevo.normWeight_sq
+#print axioms QutritWernerHolevo.normalizedTrace_eq
+#print axioms QutritWernerHolevo.normTraceRe_eq
+#print axioms QutritWernerHolevo.normTraceIm_eq
+#print axioms QutritWernerHolevo.reSlice_certificate
+#print axioms QutritWernerHolevo.imSlice_certificate
+#print axioms QutritWernerHolevo.crossSlice_certificate
+#print axioms QutritWernerHolevo.normTraceRe_sq
+#print axioms QutritWernerHolevo.normTraceIm_sq
+#print axioms QutritWernerHolevo.normTrace_cross
+#print axioms QutritWernerHolevo.normTraceRe_slice
+#print axioms QutritWernerHolevo.normTraceIm_slice
+#print axioms QutritWernerHolevo.normTrace_cross_slice
+#print axioms QutritWernerHolevo.normTraceRe_total
+#print axioms QutritWernerHolevo.normTraceIm_total
+#print axioms QutritWernerHolevo.normTrace_cross_total

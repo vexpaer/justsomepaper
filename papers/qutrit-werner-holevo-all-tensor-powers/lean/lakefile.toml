@@ -80,3 +80,6 @@ name = "QutritResidual"
 
 [[lean_lib]]
 name = "QutritFixedCube"
+
+[[lean_lib]]
+name = "QutritTraceNorm"

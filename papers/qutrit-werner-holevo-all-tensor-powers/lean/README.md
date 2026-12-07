@@ -1,6 +1,6 @@
 # Lean development status — 2026-12-07
 
-**204 distinct named theorems have passed module builds and kernel axiom audits at successful checkpoints.** The full paper is not yet formalized, and the latest combined branch is not certified green. No change to main or the mathematical release.
+**255 distinct named theorems have passed module builds and kernel axiom audits at successful checkpoints.** The full paper is not yet formalized, and the latest combined branch is not certified green. No change to main or the mathematical release.
 
 | Module | Audited theorems | Successful CI |
 | --- | ---: | --- |
@@ -10,12 +10,15 @@
 | Invariant | 12 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47832855017/job/146675987808) |
 | Calibration | 8 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47828311046/job/146660267631) |
 | Moment | 14 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47828595879/job/146661226012) |
-| Haar | 9 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47830293744/job/146667100138) |
+| Haar | 12 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47837461200/job/146692048443) |
 | Banach | 9 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47830293744/job/146667100214) |
 | Channel | 9 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47832178572/job/146673635214) |
 | Parity | 15 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47832178572/job/146673635910) |
 | Extremal | 11 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47832578014/job/146675015778) |
-| **Total** | **204** | |
+| Even | 12 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47837461200/job/146692048293) |
+| Gram | 21 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47837461200/job/146692048574) |
+| Unitary | 15 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47837461200/job/146692048701) |
+| **Total** | **255** | |
 
 ## Verified scope and boundaries
 
@@ -31,16 +34,18 @@
 
 The arbitrary-traceless-matrix invariant classification and actual odd norming triple stationarity, orthonormality, normalized reference marginal and good-site variance have passed the above independent module checkpoints.
 
+The genuine compact U(3) probability Haar measure, left-only projection formulas, concrete centered Gram/site variance equality, and unconditional odd-to-even squared recurrence now also pass their module builds and kernel audits at the recorded checkpoint.
+
 ## Active candidates (not counted as verified)
 
-- QutritEven: concrete Euclidean trilinear map and unconditional odd-to-even squared recurrence. Earlier CI failed on dependent index transport and evaluation continuity; latest correction is queued.
-- QutritGram: actual site Gram, centered partial traces and exact variance bridge. The last checked error was a redundant tactic; its removal awaits CI.
-- QutritLie: derivation of infinitesimal invariance from genuine unitary conjugation via matrix exponential curves. Local norm/continuous linear-map elaboration repairs await CI.
-- QutritUnitary and extended QutritHaar: genuine compact U(3) Haar probability measure and projection using left invariance alone. The old inversion-invariance typeclass scope has been narrowed; CI pending.
-- QutritHermitian: explicit normalized traceless Hermitian basis and complex completeness. The latest coercion repairs await CI.
-- QutritCubicSplit: finite double-epsilon kernel decomposition and scalar partial-trace constraints on symmetric cubics.
-- QutritStationarity: actual arbitrary-site splitting and M(T)=2PG contraction for the norming triple.
-- QutritAssembly: exact determinant and Rayleigh conclusions conditional on `ActualCalibrationGate`, using the actual extremal triple and the near-separable variance estimate. This is **not** the unconditional theorem, even if it compiles.
+- QutritLie: replaced the norm-sensitive exponential calculus with an elementary unitary Cayley polynomial certificate; real-axis polynomial equality gives the infinitesimal invariance equations. Initial errors have been diagnosed and a repair committed; latest CI pending.
+- QutritHermitian: explicit normalized traceless Hermitian basis and complex completeness; repaired reconstruction and adjoint coercion, awaiting CI.
+- QutritCubicSplit: finite double-epsilon kernel decomposition and scalar partial-trace constraints; explicit symmetry rewrites submitted.
+- QutritStationarity: actual arbitrary-site splitting and M(T)=2PG identity; latest corrections to dependent equivalence and stationary row cases awaiting CI.
+- QutritAdjoint: real orthogonal adjoint monoid homomorphism and its tensor square/cube, continuity and genuine Haar integrability.
+- QutritPhase: determinant-twisted one-row cubic Haar orthogonality to constants and entrywise quadratic coefficients, using a diagonal unitary phase. Extension to general separately symmetric residual remains necessary.
+- QutritAssembly: exact determinant and Rayleigh conclusions conditional on `ActualCalibrationGate`. Not the unconditional main theorem.
+- QutritOperator: actual L2 operator norm and all PSD trace-one inputs, using Mathlib's PSD rank-one decomposition, submitted for CI.
 
 ## Full-paper verification acceptance criteria
 
@@ -50,4 +55,4 @@ The arbitrary-traceless-matrix invariant classification and actual odd norming t
 4. State and prove the unconditional full all-copy norm theorem, including the operator-norm and mixed-input equivalence for the actual channel.
 5. Audit the final main theorem and all dependencies, and require green CI on the exact final commit before any full Lean Verified claim, merge or release.
 
-Latest code checkpoint: `849b3493a2d58e330d3a653f2a34a49df69e296c`. [Latest CI](https://github.com/vexpaer/justsomepaper/actions/runs/47837461200). The queue includes earlier attempts; successful checkpoints above are the only results certified in this document.
+Latest code checkpoint: `6a7fb8839a5312167513e826b7d22a0c01e0445e`. [Latest CI](https://github.com/vexpaer/justsomepaper/actions/runs/47849517803). The certified count refers only to successful module checkpoints above. Earlier failed builds and pending corrections are not counted.

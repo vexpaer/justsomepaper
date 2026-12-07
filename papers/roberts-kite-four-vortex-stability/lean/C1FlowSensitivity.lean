@@ -31,8 +31,9 @@ theorem c1_quadratic_taylor_defect {F : X → X} {S : Set X}
       ‖fderiv ℝ F z - fderiv ℝ F x‖ ≤ L*‖y-x‖ := by
     exact (hD z hz.1 x hx).trans (mul_le_mul_of_nonneg_left
       (by simpa [mem_closedBall,dist_eq_norm] using hz.2) hL)
-  have hh := hV.norm_image_sub_le_of_norm_fderiv_le'
-    (fun z hz => hF z hz.1) hbound hxV hyV
+  have hh := Convex.norm_image_sub_le_of_norm_fderiv_le' (s := V)
+    (f := F) (φ := fderiv ℝ F x)
+    (fun z hz => hF z hz.1) hbound hV hxV hyV
   calc
     _ ≤ (L*‖y-x‖)*‖y-x‖ := hh
     _ = _ := by ring
@@ -128,7 +129,8 @@ theorem c1_flow_time_quadratic_linearization
     apply LipschitzWith.of_dist_le_mul
     intro x y
     rw [dist_eq_norm,dist_eq_norm,←map_sub]
-    exact (A u).le_opNorm_of_le (mul_le_mul_of_nonneg_right hb (norm_nonneg _))
+    exact ((A u).le_opNorm (x-y)).trans
+      (mul_le_mul_of_nonneg_right hb (norm_nonneg (x-y)))
   have hcomp := dist_le_of_approx_trajectories_ODE_of_mem
     (v := fun u => A u) (s := fun _ => (Set.univ : Set X)) (K := K)
     (f := fun u => f u-g u) (g := fun u => U u h)

@@ -17,3 +17,6 @@ name = "QutritMonogamy"
 
 [[lean_lib]]
 name = "QutritCalibration"
+
+[[lean_lib]]
+name = "QutritTensor"

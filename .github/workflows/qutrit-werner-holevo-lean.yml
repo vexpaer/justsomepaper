@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration]
+        module: [monogamy, invariant, calibration, tensor]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -124,6 +124,27 @@ jobs:
           s = Path('lean-calibration-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["ePair_swap","eps_last_contraction","eps_middle_contraction","ePair_contract_middle","ePair_contract_two","cubicContract_det","derivative_contract_component","cubicContract_derivative"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build tensor module
+        if: matrix.module == 'tensor'
+        run: lake build QutritTensor
+      - name: Tensor kernel audit
+        if: matrix.module == 'tensor'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditTensor.lean | tee lean-tensor-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-tensor-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["determinantTester_eq_tri","triValues_eq","tSq_greatest","tSq_nonneg","tSq_eq_gram","joinedVec_sq","eTensor_split","splitWord_inv_castAdd","splitWord_inv_natAdd","sum_splitWord","sum_factor_six","determinantTri_joined","tSq_supermultiplicative"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

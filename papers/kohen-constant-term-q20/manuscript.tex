@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\ct}{ct}
+
+\title{Non-Recurrence of Constant-Term Sequences Modulo Prime Powers:\\
+Complete Resolution of Kohen's Question~20}
+\author{Formal Verification Research Project}
+\date{December 7, 2026 (verification-scope correction: December 8, 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p$ be a prime, $a \ge 1$ an integer, and $P, Q \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$ be $r$-variable integer Laurent polynomials ($r \ge 1$). In his paper on linear representations of constant-term sequences modulo prime powers (\emph{Journal of Integer Sequences}, Vol.~29 (2026), Article~26.4.2; \texttt{arXiv:2503.21988}), Nadav Kohen proved (Proposition~19) that if there exists $n_0 \ge 1$ with $p \nmid \ct[P^{n_0}]$, then the sequence $b_n = \ct[P^n Q] \bmod p$ is recurrent, and asked (Question~20, p.~12) what can be said about the recurrence or non-recurrence of $\ct[P^n Q]$ when $\ct[P^n] \equiv 0 \pmod{p}$ for all $n \ge 1$.
+
+We completely resolve Question~20 for all primes $p$, all prime powers $p^a$ ($a \ge 1$), and all multivariate integer Laurent polynomials $P, Q \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$: whenever $\ct[P^n] \equiv 0 \pmod{p}$ for all $n \ge 1$, the sequence $b_n = \ct[P^n Q] \bmod p^a$ is recurrent if and only if $b_n = 0$ for all $n \in \mathbb{N}$. Combined with Kohen's Proposition~19, this yields a complete recurrence dichotomy modulo $p$: for any non-identically-zero sequence $b_n = \ct[P^n Q] \bmod p$, recurrence holds if and only if $\exists\, n_0 \ge 1$ with $p \nmid \ct[P^{n_0}]$. We further exhibit explicit sharpness witnesses for Kohen's family $P(x) = x^{p-1} + x^{-1}$ (including $Q(x) = x$, which has infinitely many nonzero terms yet is non-recurrent modulo every $p^a$) and for a two-variable family. The prime-power non-recurrence theorem, its modulo-$p$ specialization, and the basic one-variable non-recurrence witnesses have been formally verified in pure Lean~4.36.0 (zero Mathlib, 1,962 lines, 96 theorems, 0 \texttt{sorry}, core axioms only) alongside an independent Python~3 verifier.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+For a multivariate integer Laurent polynomial $F \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$, let $\ct[F] \in \mathbb{Z}$ denote its constant term (the coefficient of $x_1^0 \cdots x_r^0$). Given $P, Q \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$, a prime $p$, and an integer $a \ge 1$, we consider the constant-term sequence reduced modulo $p^a$,
+\[
+  b_n \;=\; \ct[P^n Q] \bmod p^a \;\in\; \{0, 1, \dots, p^a - 1\} \qquad (n \in \mathbb{N}).
+\]
+Following Kohen~\cite[Definition~18]{kohen2026}, a sequence $b : \mathbb{N} \to \Sigma$ over any alphabet $\Sigma$ is called \emph{recurrent} if every finite factor occurring in $b$ occurs again strictly later:
+\begin{equation}\label{eq:def-recurrent}
+  \forall\, i, \ell \in \mathbb{N},\; \exists\, j > 0,\; \forall\, t < \ell,\; b(i + j + t) = b(i + t).
+\end{equation}
+
+In \cite[Proposition~19]{kohen2026}, Kohen established that when $a = 1$ (modulo a prime $p$), if there exists $n_0 \ge 1$ such that $\ct[P^{n_0}] \not\equiv 0 \pmod{p}$, then $b_n = \ct[P^n Q] \bmod p$ is recurrent. This left open the complementary regime in which $\ct[P^n] \equiv 0 \pmod{p}$ for every positive integer $n$, stated explicitly as \cite[Question~20, p.~12]{kohen2026}:
+\begin{quote}
+\emph{``What can be said about the recurrence (or non-recurrence) of $\ct[P^n Q]$ when $\ct[P^n] \equiv 0$ for all $n > 0$? For example, $\ct[P^n] \equiv 0$ for all $n > 0$ when $P(x) = x^{p-1} + x^{-1}$.''}
+\end{quote}
+
+The purpose of this paper is to give a complete, unconditional, and elementary answer to Question~20, valid not only modulo $p$ but modulo every prime power $p^a$ ($a \ge 1$) and in any number of variables $r \ge 1$.
+
+\begin{theorem}[Resolution of Kohen's Question~20]\label{thm:main}
+Let $p$ be a prime, $a \ge 1$, $r \ge 1$, and $P, Q \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$. Suppose that
+\[
+  \ct[P^n] \equiv 0 \pmod{p} \qquad \text{for all } n \ge 1.
+\]
+Then $b_n = \ct[P^n Q] \bmod p^a$ is recurrent if and only if $b_n = 0$ for all $n \in \mathbb{N}$.
+\end{theorem}
+
+Specializing Theorem~\ref{thm:main} to $a = 1$ and combining it with Kohen's Proposition~19~\cite[p.~11]{kohen2026} immediately yields a complete characterization of recurrence for constant-term sequences modulo a prime.
+
+\begin{corollary}[Complete Recurrence Dichotomy Modulo $p$]\label{cor:dichotomy}
+Let $p$ be a prime and $P, Q \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$ be such that the sequence $b_n = \ct[P^n Q] \bmod p$ is not identically zero. Then $b$ is recurrent if and only if there exists $n_0 \ge 1$ such that $p \nmid \ct[P^{n_0}]$.
+\end{corollary}
+
+The proof of Theorem~\ref{thm:main} requires no heavy machinery: it combines a purely combinatorial \emph{Recurrence Alignment Lemma} (Theorem~\ref{thm:alignment}) with a \emph{Prime-Power Frobenius Splitting Identity} (Theorem~\ref{thm:splitting}) and an elementary $p$-adic valuation contradiction.
+
+\section{The Recurrence Alignment Lemma}
+
+We first show that in any recurrent sequence, every finite prefix recurs at a positive multiple of any prescribed modulus $M \ge 1$.
+
+\begin{theorem}[Recurrence Alignment Lemma]\label{thm:alignment}
+Let $b : \mathbb{N} \to \Sigma$ be a recurrent sequence. For every integer $M \ge 1$ and every prefix length $L \in \mathbb{N}$, there exists a positive integer $v \ge 1$ such that
+\[
+  b(v M + i) = b(i) \qquad \text{for all } 0 \le i < L.
+\]
+\end{theorem}
+
+\begin{proof}
+We construct positive integers $t_0, \dots, t_{M-1} \ge 1$ and prefix lengths $\ell_0, \dots, \ell_M \in \mathbb{N}$ inductively as follows. Set $\ell_0 = L$. Given $\ell_k$ ($0 \le k < M$), recurrence of $b$ applied to the prefix of length $\ell_k$ starting at $0$ gives an integer $t_k \ge 1$ such that
+\begin{equation}\label{eq:nested}
+  b(t_k + x) = b(x) \qquad \text{for all } 0 \le x < \ell_k.
+\end{equation}
+Define $\ell_{k+1} = t_k + \ell_k$. Let $S_r = \sum_{k=0}^{r-1} t_k$ for $0 \le r \le M$ (with $S_0 = 0$). Since every $t_k \ge 1$, the sequence $0 = S_0 < S_1 < \dots < S_M$ is strictly increasing, and by induction $\ell_r = S_r + L \ge L$ for all $0 \le r \le M$.
+
+We claim that for all $0 \le r_1 \le r_2 \le M$ and all $0 \le x < \ell_{r_1}$,
+\begin{equation}\label{eq:shift-diff}
+  b\bigl((S_{r_2} - S_{r_1}) + x\bigr) = b(x).
+\end{equation}
+We proceed by induction on $r_2$ (for fixed $r_1$). The base case $r_2 = r_1$ is trivial since $S_{r_1} - S_{r_1} = 0$. For the inductive step from $r_2$ to $r_2 + 1$ (with $r_1 \le r_2 < M$), observe that
+\[
+  (S_{r_2+1} - S_{r_1}) + x = t_{r_2} + \bigl((S_{r_2} - S_{r_1}) + x\bigr).
+\]
+Because $x < \ell_{r_1} = S_{r_1} + L$, we have $(S_{r_2} - S_{r_1}) + x < S_{r_2} + L = \ell_{r_2}$. Applying~\eqref{eq:nested} at index $r_2$ and then the induction hypothesis gives
+\[
+  b\bigl((S_{r_2+1} - S_{r_1}) + x\bigr) = b\bigl((S_{r_2} - S_{r_1}) + x\bigr) = b(x),
+\]
+proving~\eqref{eq:shift-diff}.
+
+Finally, consider the $M + 1$ residues $S_0 \bmod M, S_1 \bmod M, \dots, S_M \bmod M$ in $\{0, 1, \dots, M - 1\}$. By the pigeonhole principle, there exist $0 \le r_1 < r_2 \le M$ with $S_{r_1} \equiv S_{r_2} \pmod{M}$. Since $S_{r_2} > S_{r_1}$, the difference $S_{r_2} - S_{r_1}$ is a positive multiple $v M$ ($v \ge 1$) of $M$. As $L \le \ell_{r_1}$, \eqref{eq:shift-diff} gives $b(v M + i) = b(i)$ for all $0 \le i < L$.
+\end{proof}
+
+\section{Prime-Power Frobenius Splitting Identity}
+
+For a Laurent polynomial $F(\mathbf{x}) = \sum_{\mathbf{m} \in \mathbb{Z}^r} c_{\mathbf{m}} \mathbf{x}^{\mathbf{m}} \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$, we write $\deg_{\infty}(F) \le d$ if every nonzero term $c_{\mathbf{m}} \mathbf{x}^{\mathbf{m}}$ of $F$ satisfies $\|\mathbf{m}\|_{\infty} = \max_{1 \le i \le r} |m_i| \le d$. Clearly $\deg_{\infty}(FG) \le \deg_{\infty}(F) + \deg_{\infty}(G)$ and $\deg_{\infty}(P^n) \le n \deg_{\infty}(P)$. For any $k \in \mathbb{Z}$, let $F(\mathbf{x}^k) = \sum_{\mathbf{m}} c_{\mathbf{m}} \mathbf{x}^{k \mathbf{m}}$ denote the substitution $x_i \mapsto x_i^k$.
+
+\begin{lemma}[Constant-Term Splitting]\label{lem:ct-split}
+Let $M \ge 1$ and $d \in \mathbb{N}$ satisfy $d < M$. Then for all $A, R \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$ with $\deg_{\infty}(R) \le d$,
+\[
+  \ct\bigl[A(\mathbf{x}^M)\, R(\mathbf{x})\bigr] = \ct[A]\, \ct[R].
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding $A(\mathbf{x}^M) R(\mathbf{x}) = \sum_{\mathbf{m}, \mathbf{n}} a_{\mathbf{m}} r_{\mathbf{n}} \mathbf{x}^{M\mathbf{m} + \mathbf{n}}$, a pair $(\mathbf{m}, \mathbf{n})$ contributes to the constant term if and only if $M m_i + n_i = 0$ for every $1 \le i \le r$. Whenever $r_{\mathbf{n}} \ne 0$, we have $|n_i| \le d < M$, so $M |m_i| = |n_i| < M$, which forces $m_i = 0$ and consequently $n_i = 0$ for every $i$. Thus the unique contributing pair is $(\mathbf{0}, \mathbf{0})$, yielding $a_{\mathbf{0}} r_{\mathbf{0}} = \ct[A] \ct[R]$.
+\end{proof}
+
+\begin{lemma}[Prime-Power Lifting]\label{lem:lift}
+Let $p$ be a prime, $s \ge 1$, and $A, B \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$. If $A \equiv B \pmod{p^s}$ coefficientwise, then $A^p \equiv B^p \pmod{p^{s+1}}$. Consequently, if $A \equiv B \pmod{p}$, then $A^{p^t} \equiv B^{p^t} \pmod{p^{t+1}}$ for all $t \in \mathbb{N}$.
+\end{lemma}
+
+\begin{proof}
+Write $A = B + C$ with $C \equiv 0 \pmod{p^s}$. By the binomial theorem in the commutative ring $\mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$,
+\[
+  A^p = (B + C)^p = B^p + \sum_{j=1}^{p-1} \binom{p}{j} B^{p-j} C^j + C^p.
+\]
+For $1 \le j \le p - 1$, $p \mid \binom{p}{j}$ and $p^s \mid C^j$, so $p^{s+1} \mid \binom{p}{j} B^{p-j} C^j$. For the last term, $p^{sp} \mid C^p$, and since $p \ge 2$ and $s \ge 1$ we have $sp \ge 2s \ge s + 1$, so $p^{s+1} \mid C^p$. Hence $A^p \equiv B^p \pmod{p^{s+1}}$. Iterating $t$ times from $s = 1$ yields $A^{p^t} \equiv B^{p^t} \pmod{p^{t+1}}$.
+\end{proof}
+
+\begin{theorem}[Prime-Power Frobenius Splitting Identity]\label{thm:splitting}
+Let $p$ be a prime, $t \in \mathbb{N}$ (so $a = t + 1 \ge 1$), and $P, Q \in \mathbb{Z}[x_1^{\pm 1}, \dots, x_r^{\pm 1}]$ with $\deg_{\infty}(P) \le d_P$ and $\deg_{\infty}(Q) \le d_Q$. For any $n_0, k, v \in \mathbb{N}$ satisfying $n_0 d_P + d_Q < p^k$,
+\[
+  \ct\bigl[P^{v p^{k+t} + n_0} Q\bigr] \;\equiv\; \ct\bigl[P^{v p^t}\bigr] \cdot \ct\bigl[P^{n_0} Q\bigr] \pmod{p^{t+1}}.
+\]
+\end{theorem}
+
+\begin{proof}
+By the multivariate Freshman's Dream (using $p \mid \binom{p}{j}$ for $0 < j < p$ and Fermat's Little Theorem $c^p \equiv c \pmod{p}$ on $\mathbb{Z}$), induction on $k$ gives
+\[
+  P(\mathbf{x})^{p^k} \equiv P(\mathbf{x}^{p^k}) \pmod{p}.
+\]
+Applying Lemma~\ref{lem:lift} $t$ times yields
+\[
+  P(\mathbf{x})^{p^{k+t}} = \bigl(P(\mathbf{x})^{p^k}\bigr)^{p^t} \equiv P(\mathbf{x}^{p^k})^{p^t} \pmod{p^{t+1}}.
+\]
+Raising both sides to the $v$-th power and noting that $(P(\mathbf{x}^{p^k}))^{v p^t} = (P^{v p^t})(\mathbf{x}^{p^k})$, we obtain
+\[
+  P(\mathbf{x})^{v p^{k+t}} \equiv (P^{v p^t})(\mathbf{x}^{p^k}) \pmod{p^{t+1}}.
+\]
+Multiplying both sides by $R(\mathbf{x}) := P(\mathbf{x})^{n_0} Q(\mathbf{x})$ and extracting the constant term gives
+\[
+  \ct\bigl[P^{v p^{k+t} + n_0} Q\bigr] \equiv \ct\bigl[(P^{v p^t})(\mathbf{x}^{p^k})\, R(\mathbf{x})\bigr] \pmod{p^{t+1}}.
+\]
+Since $\deg_{\infty}(R) \le n_0 d_P + d_Q < p^k$, Lemma~\ref{lem:ct-split} evaluates the right-hand side as $\ct[P^{v p^t}] \cdot \ct[P^{n_0} Q]$, completing the proof.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:dichotomy}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $b_n = 0$ for all $n \in \mathbb{N}$, then $b$ is constant and therefore recurrent (taking $j = 1$ in~\eqref{eq:def-recurrent}).
+
+Conversely, assume that $b_n = \ct[P^n Q] \bmod p^a$ is recurrent, and suppose for the sake of contradiction that there exists $n_0 \in \mathbb{N}$ with $b_{n_0} \ne 0$, i.e., $p^a \nmid \ct[P^{n_0} Q]$. Let $s \in \{0, 1, \dots, a - 1\}$ be the largest integer such that $p^s \mid \ct[P^{n_0} Q]$, so that
+\begin{equation}\label{eq:val-s}
+  p^s \mid \ct[P^{n_0} Q] \qquad \text{and} \qquad p^{s+1} \nmid \ct[P^{n_0} Q].
+\end{equation}
+Choose degree bounds $d_P = \deg_{\infty}(P)$ and $d_Q = \deg_{\infty}(Q)$, and choose $k \in \mathbb{N}$ large enough that $n_0 d_P + d_Q < p^k$ (possible since $p \ge 2$). Set $t = a - 1 \ge 0$ and $M = p^{k+t} \ge 1$.
+
+Applying Theorem~\ref{thm:alignment} to the recurrent sequence $b$ with modulus $M = p^{k+t}$ and prefix length $L = n_0 + 1$, we obtain an integer $v \ge 1$ such that
+\begin{equation}\label{eq:align-n0}
+  b_{v p^{k+t} + n_0} = b_{n_0}, \qquad\text{hence}\qquad \ct[P^{v p^{k+t} + n_0} Q] \equiv \ct[P^{n_0} Q] \pmod{p^a}.
+\end{equation}
+On the other hand, Theorem~\ref{thm:splitting} gives
+\begin{equation}\label{eq:split-n0}
+  \ct[P^{v p^{k+t} + n_0} Q] \equiv \ct[P^{v p^t}] \cdot \ct[P^{n_0} Q] \pmod{p^a}.
+\end{equation}
+Because $v \ge 1$ and $p^t \ge 1$, the exponent $v p^t$ is at least $1$, so by hypothesis $p \mid \ct[P^{v p^t}]$. Combining this with $p^s \mid \ct[P^{n_0} Q]$ from~\eqref{eq:val-s} gives
+\[
+  p^{s+1} \mid \ct[P^{v p^t}] \cdot \ct[P^{n_0} Q].
+\]
+Since $s + 1 \le a$, we have $p^{s+1} \mid p^a$. Combining~\eqref{eq:align-n0} and~\eqref{eq:split-n0} modulo $p^{s+1}$ therefore yields $p^{s+1} \mid \ct[P^{n_0} Q]$, contradicting~\eqref{eq:val-s}. Hence $b_{n_0} = 0$ for all $n_0 \in \mathbb{N}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dichotomy}]
+If $\exists\, n_0 \ge 1$ with $p \nmid \ct[P^{n_0}]$, then $b$ is recurrent by Kohen~\cite[Proposition~19]{kohen2026}. Conversely, if $p \mid \ct[P^n]$ for all $n \ge 1$, then Theorem~\ref{thm:main} with $a = 1$ implies that $b$ cannot be recurrent because $b$ is not identically zero.
+\end{proof}
+
+\begin{remark}[Prime-power dichotomy]
+The positive direction is also known for every prime power by Kohen's Proposition~35. Consequently, for every $a\ge 1$ and every non-identically-zero sequence $\ct[P^nQ]\bmod p^a$, ordinary recurrence is equivalent to the existence of a positive $n_0$ with $p\nmid\ct[P^{n_0}]$. This statement concerns recurrence, not uniform recurrence; the latter is governed by the stronger hypothesis in Kohen's Theorem~33. The supplied Lean project formalizes the new negative direction, not the previously published positive direction.
+\end{remark}
+
+\section{Sharpness Witnesses and Kohen's Family}
+
+We now analyze Kohen's motivating example $P(x) = x^{p-1} + x^{-1}$ (\cite[Question~20, p.~12]{kohen2026}) and a multivariate family, confirming that every branch of Theorem~\ref{thm:main} is realized.
+
+\begin{proposition}[Kohen's Example $P(x) = x^{p-1} + x^{-1}$]\label{prop:kohen-ex}
+Let $p$ be a prime and $a \ge 1$, and set $P(x) = x^{p-1} + x^{-1} \in \mathbb{Z}[x^{\pm 1}]$.
+\begin{enumerate}
+  \item For every $n \ge 1$, $\ct[P^n] \equiv 0 \pmod{p}$.
+  \item For $Q(x) = 1$, $b_0 = 1$ and $b_n = 0$ for all $n \ge 1$ modulo $p$; the sequence $b_n = \ct[P^n] \bmod p^a$ is not recurrent.
+  \item For $Q(x) = x$, we have $\ct[P^n x] = \binom{n}{j}$ whenever $n = p j + 1$ ($j \ge 0$) and $0$ otherwise. In particular, modulo $p$, $b_n = 1$ at the infinitely many indices $n = (p^k - 1)/(p - 1)$ ($k \ge 1$), yet $b_n = \ct[P^n x] \bmod p^a$ is not recurrent for any $a \ge 1$.
+  \item For $Q(x) = 0$, $b_n = 0$ identically, which is recurrent.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding $P(x)^n = \sum_{j=0}^n \binom{n}{j} x^{j p - n}$, the coefficient of $x^e$ is $\binom{n}{j}$ if $e = j p - n$ with $0 \le j \le n$, and $0$ otherwise.
+\begin{enumerate}
+  \item For $e = 0$ and $n \ge 1$, a nonzero constant term requires $n = j p$ with $j \ge 1$, giving $\ct[P^{jp}] = \binom{jp}{j}$. By the absorption identity $j \binom{jp}{j} = j p \binom{jp - 1}{j - 1}$ and cancellation of $j \ge 1$, we obtain $\binom{jp}{j} = p \binom{jp - 1}{j - 1} \equiv 0 \pmod{p}$.
+  \item At $n = 0$, $\ct[P^0 \cdot 1] = 1 \not\equiv 0 \pmod{p^a}$, so Theorem~\ref{thm:main} implies non-recurrence.
+  \item Here $\ct[P^n x]$ is the coefficient of $x^{-1}$ in $P^n$, so $j p - n = -1$, i.e., $n = p j + 1$. At $n = 1$ ($j = 0$), $\ct[P x] = 1 \not\equiv 0 \pmod{p^a}$, so Theorem~\ref{thm:main} implies non-recurrence modulo every $p^a$. Moreover, for $n_k = (p^k - 1)/(p - 1) = 1 + p + \dots + p^{k-1}$ ($k \ge 1$), we have $j_k = (n_k - 1)/p = 1 + p + \dots + p^{k-2}$, whose base-$p$ digits are all $1$ and dominated digitwise by those of $n_k$; hence Lucas's theorem gives $\binom{n_k}{j_k} \equiv 1 \pmod{p}$ for every $k \ge 1$, showing that non-recurrence persists even with infinitely many nonzero terms.
+  \item Immediate since $b_n = 0$ for all $n$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{example}[Two-Variable Family]
+For any prime $p$, consider $P(x, y) = x^{-1} + x^{p-1}(y + y^{-1}) \in \mathbb{Z}[x^{\pm 1}, y^{\pm 1}]$. In $P(x, y)^n$, the coefficient of $x^0$ requires $n = j p$, in which case $\ct[P^{jp}] = \binom{jp}{j} \ct[(y + y^{-1})^j]$, which is divisible by $p$ for every $j \ge 1$ because $p \mid \binom{jp}{j}$. Choosing $Q(x, y) = x$ gives $\ct[P^1 Q] = 1 \not\equiv 0 \pmod{p^a}$, so $\ct[P^n Q] \bmod p^a$ is non-recurrent by Theorem~\ref{thm:main}.
+\end{example}
+
+\section{Formalization in Pure Lean~4.36.0 and Independent Verification}
+
+The recurrence alignment lemma, constant-term splitting, prime-power Frobenius lifting, the main theorem and its modulo-$p$ specialization, and the basic one-variable witnesses have been formalized in pure Lean~4.36.0 (\texttt{KohenQ20}, zero external dependencies and zero Mathlib), verified via \texttt{lake clean \&\& lake build} (12/12 build jobs, 0 errors, 0 warnings, 0 \texttt{sorry}/\texttt{admit}/\texttt{axiom}/\texttt{native\_decide}). The supplied verification report states that every exported theorem depends only on the standard Lean~4 core axioms \texttt{[propext, Classical.choice, Quot.sound]} (with \texttt{ct\_mul\_substPow\_eq} and \texttt{kohen\_example\_Q0\_recurrent} purely constructive on \texttt{[propext, Quot.sound]}). The positive direction of Corollary~\ref{cor:dichotomy} uses Kohen's Proposition~19 externally; the Lucas-theorem infinitude assertion and the specific two-variable example are mathematical consequences, not separately formalized witness theorems. Table~\ref{tab:lean} summarizes the module architecture.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Pure Lean~4.36.0 (\texttt{KohenQ20}) module inventory (1,962 lines, 96 theorems, 0 \texttt{sorry}).}
+\label{tab:lean}
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+Module & Lines & Thms & Key Formalized Results \\
+\midrule
+\texttt{Recurrence.lean} & 225 & 8 & Def.~18, pigeonhole, Theorem~\ref{thm:alignment} (\texttt{recurrent\_aligned\_prefix}) \\
+\texttt{Laurent.lean} & 516 & 40 & $r$-var \texttt{LPoly r}, \texttt{ct}, \texttt{degBound}, Lemma~\ref{lem:ct-split} (\texttt{ct\_mul\_substPow\_eq}) \\
+\texttt{Frobenius.lean} & 817 & 36 & B\'ezout, Euclid, FLT, Freshman's Dream, Lemma~\ref{lem:lift}, Theorem~\ref{thm:splitting} \\
+\texttt{Main.lean} & 400 & 12 & Theorem~\ref{thm:main} (mod $p^a$ \& mod $p$), Prop.~\ref{prop:kohen-ex} witnesses \\
+\texttt{KohenQ20.lean} & 4 & 0 & Root module importing all four submodules \\
+\midrule
+\textbf{Total} & \textbf{1,962} & \textbf{96} & \textbf{12/12 build jobs, 0 warnings, core axioms only} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition, an independent Python~3 verification script (\texttt{verify\_kohen\_q20.py}) checks four computational test suites (4/4 passing): (1)~constructive Recurrence Alignment on the Thue--Morse sequence across 20 pairs $(M, L)$; (2)~exact equality in Theorem~\ref{thm:splitting} across 9 univariate and two-variable prime-power cases ($p \in \{2, 3, 5\}$, $a \in \{1, 2, 3\}$); (3)~Kohen's family $P(x) = x^{p-1} + x^{-1}$ for $p \in \{2, 3, 5, 7\}$, verifying $\ct[P^n] \equiv 0 \pmod{p}$ ($1 \le n \le 60$), the exact nonzero support $n = (p^k - 1)/(p - 1)$ for $Q(x) = x$, and the $p$-adic valuation drop modulo $p^2$; and (4)~the two-variable family $P(x, y) = x^{-1} + x^{p-1}(y + y^{-1})$ for $p \in \{2, 3\}$.
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{kohen2026}
+Nadav Kohen,
+\emph{A Linear Representation for Constant Term Sequences mod $p^a$ with Applications to Uniform Recurrence},
+Journal of Integer Sequences \textbf{29} (2026), Article~26.4.2;
+\texttt{arXiv:2503.21988v1} (2025).
+\url{https://cs.uwaterloo.ca/journals/JIS/VOL29/Kohen/kohen9.pdf}
+\end{thebibliography}
+}
+
+\end{document}

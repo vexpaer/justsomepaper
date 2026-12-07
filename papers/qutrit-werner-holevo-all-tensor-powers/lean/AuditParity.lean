@@ -1,0 +1,16 @@
+import QutritParity
+#print axioms QutritWernerHolevo.sum_splitLast
+#print axioms QutritWernerHolevo.eTensor_splitLast
+#print axioms QutritWernerHolevo.vecSq_lastCol
+#print axioms QutritWernerHolevo.sum_reorder_last
+#print axioms QutritWernerHolevo.determinantTri_last
+#print axioms QutritWernerHolevo.determinantTri_odd_swap12
+#print axioms QutritWernerHolevo.determinantTri_odd_swap23
+#print axioms QutritWernerHolevo.determinantTri_even_diagonal
+#print axioms QutritWernerHolevo.determinantTri_scale
+#print axioms QutritWernerHolevo.determinantTri_general_bound
+#print axioms QutritWernerHolevo.three_nonneg_product_bound
+#print axioms QutritWernerHolevo.even_diagonal_bound
+#print axioms QutritWernerHolevo.lastCol_joinLast
+#print axioms QutritWernerHolevo.odd_even_lower
+#print axioms QutritWernerHolevo.odd_even_exact_of_diagonal

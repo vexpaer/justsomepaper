@@ -32,3 +32,6 @@ name = "QutritHaar"
 
 [[lean_lib]]
 name = "QutritChannel"
+
+[[lean_lib]]
+name = "QutritParity"

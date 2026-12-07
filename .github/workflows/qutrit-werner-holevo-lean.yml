@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -229,6 +229,27 @@ jobs:
           s = Path('lean-channel-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["whChannel_entries","whChannel_one","whUnnormalized_expectation","whOutputExpectation_eq","whOutputExpectation_nonneg","whRayleighValues_eq","whRayleigh_greatest","whRayleighMax_eq","whRayleighMax_one"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build exact parity module
+        if: matrix.module == 'parity'
+        run: lake build QutritParity
+      - name: Parity kernel audit
+        if: matrix.module == 'parity'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditParity.lean | tee lean-parity-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-parity-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["sum_splitLast","eTensor_splitLast","vecSq_lastCol","sum_reorder_last","determinantTri_last","determinantTri_odd_swap12","determinantTri_odd_swap23","determinantTri_even_diagonal","determinantTri_scale","determinantTri_general_bound","three_nonneg_product_bound","even_diagonal_bound","lastCol_joinLast","odd_even_lower","odd_even_exact_of_diagonal"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

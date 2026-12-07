@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -208,6 +208,27 @@ jobs:
           s = Path('lean-haar-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["integrable_real_finSum","integral_real_finSum","haarAverage_left","haarAverage_fixed","haarAverage_column_fixed","haarAverage_symmetric","haarAverage_two_invariants","haarAverage_no_invariants","haarAverage_one_invariant"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build operational channel module
+        if: matrix.module == 'channel'
+        run: lake build QutritChannel
+      - name: Channel kernel audit
+        if: matrix.module == 'channel'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditChannel.lean | tee lean-channel-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-channel-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["whChannel_entries","whChannel_one","whUnnormalized_expectation","whOutputExpectation_eq","whOutputExpectation_nonneg","whRayleighValues_eq","whRayleigh_greatest","whRayleighMax_eq","whRayleighMax_one"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

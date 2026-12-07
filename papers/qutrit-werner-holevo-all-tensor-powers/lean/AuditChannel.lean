@@ -1,0 +1,10 @@
+import QutritChannel
+#print axioms QutritWernerHolevo.whChannel_entries
+#print axioms QutritWernerHolevo.whChannel_one
+#print axioms QutritWernerHolevo.whUnnormalized_expectation
+#print axioms QutritWernerHolevo.whOutputExpectation_eq
+#print axioms QutritWernerHolevo.whOutputExpectation_nonneg
+#print axioms QutritWernerHolevo.whRayleighValues_eq
+#print axioms QutritWernerHolevo.whRayleigh_greatest
+#print axioms QutritWernerHolevo.whRayleighMax_eq
+#print axioms QutritWernerHolevo.whRayleighMax_one

@@ -645,3 +645,9 @@ import C1Global
 #print axioms KiteDynamics.c1_hopf_aniso_slow_inverse_norm
 #print axioms KiteDynamics.c1_hopf_slow_pullback_fderiv
 #print axioms KiteDynamics.c1_hopf_slow_remainder_bounds
+
+#print axioms KiteDynamics.c1_hopf_rotation_apply
+#print axioms KiteDynamics.c1_hopf_rotation_inverse
+#print axioms KiteDynamics.c1_hopf_rotation_opNorm
+#print axioms KiteDynamics.c1_hopf_rotated_field_fderiv
+#print axioms KiteDynamics.c1_hopf_rotated_slow_remainder_bounds

@@ -897,4 +897,140 @@ theorem c1_hopf_slow_remainder_bounds {R : C1Phase → ℝ}
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg _)
 
 
+
+/-- Simultaneous rotation of the two canonical coordinate pairs. -/
+noncomputable def c1HopfRotation (θ : ℝ) : C1Phase →L[ℝ] C1Phase :=
+  let P := fun i : Fin 4 => ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) i
+  ContinuousLinearMap.pi ![Real.cos θ • P 0 - Real.sin θ • P 1,
+    Real.sin θ • P 0 + Real.cos θ • P 1,
+    Real.cos θ • P 2 - Real.sin θ • P 3,
+    Real.sin θ • P 2 + Real.cos θ • P 3]
+
+theorem c1_hopf_rotation_apply (θ : ℝ) (y : C1Phase) :
+    c1HopfRotation θ y =
+      ![Real.cos θ*y 0-Real.sin θ*y 1,Real.sin θ*y 0+Real.cos θ*y 1,
+        Real.cos θ*y 2-Real.sin θ*y 3,Real.sin θ*y 2+Real.cos θ*y 3] := by
+  funext i
+  fin_cases i <;> simp [c1HopfRotation,smul_eq_mul]
+
+theorem c1_hopf_rotation_inverse (θ : ℝ) (y : C1Phase) :
+    c1HopfRotation (-θ) (c1HopfRotation θ y) = y := by
+  rw [c1_hopf_rotation_apply,c1_hopf_rotation_apply]
+  have h := Real.sin_sq_add_cos_sq θ
+  funext i
+  fin_cases i <;> simp [Real.cos_neg,Real.sin_neg] <;> nlinarith only [h,
+    congrArg (fun t : ℝ => t*y 0) h, congrArg (fun t : ℝ => t*y 1) h,
+    congrArg (fun t : ℝ => t*y 2) h, congrArg (fun t : ℝ => t*y 3) h]
+
+private theorem hopf_rotation_row_bound (c s x y M : ℝ)
+    (hc : |c| ≤ 1) (hs : |s| ≤ 1) (hx : |x| ≤ M) (hy : |y| ≤ M) :
+    |c*x + s*y| ≤ 2*M := by
+  calc
+    _ ≤ |c*x| + |s*y| := abs_add_le _ _
+    _ = |c|*|x| + |s|*|y| := by rw [abs_mul,abs_mul]
+    _ ≤ 1*|x| + 1*|y| :=
+      add_le_add (mul_le_mul_of_nonneg_right hc (abs_nonneg _))
+        (mul_le_mul_of_nonneg_right hs (abs_nonneg _))
+    _ ≤ 2*M := by linarith
+
+theorem c1_hopf_rotation_opNorm (θ : ℝ) : ‖c1HopfRotation θ‖ ≤ 2 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+  intro y
+  rw [c1_hopf_rotation_apply]
+  apply (pi_norm_le_iff_of_nonneg (by positivity)).2
+  intro i
+  have h (j : Fin 4) : |y j| ≤ ‖y‖ := by
+    simpa only [Real.norm_eq_abs] using norm_le_pi_norm y j
+  have hc := Real.abs_cos_le_one θ
+  have hs := Real.abs_sin_le_one θ
+  fin_cases i
+  · simp only [Matrix.cons_val_zero,Real.norm_eq_abs,sub_eq_add_neg,← neg_mul]
+    exact hopf_rotation_row_bound _ _ _ _ _ hc (by simpa using hs) (h 0) (h 1)
+  · simp only [Matrix.cons_val_one,Real.norm_eq_abs]
+    exact hopf_rotation_row_bound _ _ _ _ _ hs hc (h 0) (h 1)
+  · change |Real.cos θ*y 2-Real.sin θ*y 3| ≤ 2*‖y‖
+    rw [sub_eq_add_neg,← neg_mul]
+    exact hopf_rotation_row_bound _ _ _ _ _ hc (by simpa using hs) (h 2) (h 3)
+  · change |Real.sin θ*y 2+Real.cos θ*y 3| ≤ 2*‖y‖
+    exact hopf_rotation_row_bound _ _ _ _ _ hs hc (h 2) (h 3)
+
+/-- Rotation acts on a vector field by conjugation. Its angle is fixed
+when differentiating in the spatial variable; it may depend arbitrarily
+on the slow time. -/
+noncomputable def c1HopfRotatedField (θ : ℝ) (F : C1Phase → C1Phase) :
+    C1Phase → C1Phase :=
+  fun y => c1HopfRotation (-θ) (F (c1HopfRotation θ y))
+
+theorem c1_hopf_rotated_field_fderiv {θ : ℝ} {F : C1Phase → C1Phase} {y : C1Phase}
+    (hF : DifferentiableAt ℝ F (c1HopfRotation θ y)) :
+    fderiv ℝ (c1HopfRotatedField θ F) y =
+      (c1HopfRotation (-θ)).comp
+        ((fderiv ℝ F (c1HopfRotation θ y)).comp (c1HopfRotation θ)) := by
+  exact ((c1HopfRotation (-θ)).comp_hasFDerivAt
+    (hF.hasFDerivAt.comp y (c1HopfRotation θ).hasFDerivAt)).fderiv
+
+/-- The anisotropic remainder remains O(ρ²) in the rotating frame,
+uniformly in the rotation angle, even when θ = ω τ/ρ is unbounded.
+The differentiated conjugation includes both rotation operators. -/
+theorem c1_hopf_rotated_slow_remainder_bounds {R : C1Phase → ℝ}
+    (hA : AnalyticAt ℝ R 0) (hR : C1ScalarOrder R 6) {M : ℝ} (hM : 0 ≤ M) :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < δ → ∀ θ : ℝ, ∀ y : C1Phase, ‖y‖ ≤ M →
+        ‖c1HopfRotatedField θ
+            (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R)) y‖ ≤ C*ρ^2 ∧
+        ‖fderiv ℝ (c1HopfRotatedField θ
+            (c1HopfSlowPullback ρ (c1CanonicalHamiltonianField R))) y‖ ≤ C*ρ^2 := by
+  let F := c1CanonicalHamiltonianField R
+  have hFa : AnalyticAt ℝ F 0 := by
+    rw [show F = c1CanonicalHamiltonianField R from rfl,c1_canonical_field_as_clm]
+    exact (c1CanonicalPoissonCLM.analyticAt _).comp hA.fderiv
+  obtain ⟨r,hr,hnear⟩ := Metric.eventually_nhds_iff_ball.mp hFa.eventually_analyticAt
+  obtain ⟨A,α,hAp,hα,hb⟩ := c1_hopf_slow_remainder_bounds hA hR
+    (show 0 ≤ 2*M by positivity)
+  have hMp : 0 < 2*M+1 := by linarith
+  refine ⟨4*A,min 1 (min α (r/(2*M+1))),by positivity,
+    lt_min (by norm_num) (lt_min hα (div_pos hr hMp)),?_⟩
+  intro ρ hρ hδ θ y hy
+  have hρ₁ := (lt_of_lt_of_le hδ (min_le_left _ _)).le
+  have hd := lt_of_lt_of_le hδ (min_le_right _ _)
+  have hρα := lt_of_lt_of_le hd (min_le_left _ _)
+  have hρr := lt_of_lt_of_le hd (min_le_right _ _)
+  let U := c1HopfRotation θ
+  let V := c1HopfRotation (-θ)
+  let W := c1HopfSlowPullback ρ F
+  have hU : ‖U y‖ ≤ 2*M := by
+    calc
+      _ ≤ ‖U‖*‖y‖ := U.le_opNorm _
+      _ ≤ 2*M := mul_le_mul (c1_hopf_rotation_opNorm θ) hy (norm_nonneg _) (by norm_num)
+  have hnorm : ‖c1HopfAnisoScale ρ (U y)‖ < r := by
+    calc
+      _ ≤ ‖c1HopfAnisoScale ρ‖ * ‖U y‖ := (c1HopfAnisoScale ρ).le_opNorm _
+      _ ≤ ρ*(2*M) := mul_le_mul (c1_hopf_aniso_scale_norm hρ hρ₁) hU
+        (norm_nonneg _) hρ.le
+      _ < r := by
+        have h := (lt_div_iff₀ hMp).mp hρr
+        nlinarith only [h,hρ]
+  have hFa' : DifferentiableAt ℝ F (c1HopfAnisoScale ρ (U y)) :=
+    (hnear _ (by simpa only [Metric.mem_ball,dist_zero_right] using hnorm)).differentiableAt
+  have hW : DifferentiableAt ℝ W (U y) :=
+    ((c1HopfAnisoSlowInverse ρ).comp_hasFDerivAt
+      (hFa'.hasFDerivAt.comp (U y) (c1HopfAnisoScale ρ).hasFDerivAt)).differentiableAt
+  obtain ⟨h1,h2⟩ := hb ρ hρ hρα (U y) hU
+  constructor
+  · change ‖V (W (U y))‖ ≤ 4*A*ρ^2
+    calc
+      _ ≤ ‖V‖*‖W (U y)‖ := V.le_opNorm _
+      _ ≤ 2*(A*ρ^2) := mul_le_mul (c1_hopf_rotation_opNorm (-θ)) h1 (norm_nonneg _) (by norm_num)
+      _ ≤ _ := by nlinarith [mul_nonneg hAp.le (sq_nonneg ρ)]
+  · rw [c1_hopf_rotated_field_fderiv hW]
+    change ‖V.comp ((fderiv ℝ W (U y)).comp U)‖ ≤ 4*A*ρ^2
+    calc
+      _ ≤ ‖V‖*‖(fderiv ℝ W (U y)).comp U‖ := V.opNorm_comp_le _
+      _ ≤ 2*(A*ρ^2*2) := by
+        apply mul_le_mul (c1_hopf_rotation_opNorm (-θ)) _ (norm_nonneg _) (by norm_num)
+        exact ((fderiv ℝ W (U y)).opNorm_comp_le U).trans
+          (mul_le_mul h2 (c1_hopf_rotation_opNorm θ) (norm_nonneg _) (by positivity))
+      _ = _ := by ring
+
+
 end KiteDynamics

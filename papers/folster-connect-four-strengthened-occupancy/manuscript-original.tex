@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rpos}{\mathcal{R}}
+\newcommand{\Eset}{\mathcal{E}}
+\newcommand{\Bset}{\mathcal{B}}
+
+\title{\textbf{Resolution of Folster's Conjecture 4.6 and Strengthened Column-Occupancy Conjecture for Simplified Connect Four}}
+\author{Formal Verification Research Project}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Conjecture~4.6 and its strengthened column-occupancy form posed by Alistair Hartley Folster (\emph{J.~Combin.\ Math.\ Combin.\ Comput.} \textbf{131} (2026), 57--65, arXiv:2609.33068v1) on the number $F(n,k)$ of reachable positions on an $n$-column infinite-height board after $k$ color-alternating Connect Four moves, and the number $T_{k,n}$ of such positions with every column nonempty. By a purely elementary suffix-splitting double-counting argument, we prove the explicit universal inequality
+\[
+  k \cdot F(n-1,k) \le (n-1)^2 F(n,k)
+  \qquad\text{and}\qquad
+  1 - \frac{n(n-1)^2}{k} \le \frac{T_{k,n}}{F(n,k)} \le 1
+\]
+for all $n \ge 2$ and $k \ge 1$, establishing $F(n-1,k) = o(F(n,k))$ and $T_{k,n} \sim F(n,k)$ as $k \to \infty$ (Conjecture~4.6) without any assumptions on the growth rates $\lambda_n$. Furthermore, letting $\Eset_b(n,k)$ denote the set of reachable positions whose last column has height $b$, we establish the universal inductive recurrence
+\[
+  M \cdot |\Eset_b(n,k)| \le (n-1)^2 F(n,k) + M^2 \cdot |\Eset_{b-1}(n,k)|
+\]
+valid for all $n \ge 2$, $k \ge 1$, $b \ge 1$, and $M \ge 1$. Induction on $b$ yields $|\Eset_b(n,k)| / F(n,k) = O_{n,b}(k^{-1/2^b}) \to 0$, proving Folster's Strengthened Conjecture: for every fixed $n \ge 1$ and $m \ge 1$, the proportion of reachable $n$-column positions of size $k$ with at least $m$ tokens in every column approaches $1$ as $k \to \infty$. Every step holds verbatim for an arbitrary color schedule $\chi : \N \to C$ (including any $c \ge 1$ alternating colors, answering Section~5(1) of Folster's paper in this direction). All main theorems are formally verified in 100\% pure Lean~4.36.0 (zero Mathlib, 1,761 lines, 72 theorems, 0~\texttt{sorry}, core axioms only), accompanied by an independent Python~3 verifier.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In~\cite{Folster2026}, Alistair Hartley Folster studies a simplified model of Connect Four on an $n$-column board of infinite height without a win condition. Starting from the empty board, tokens are dropped sequentially into columns, alternating globally between red ($R$) and yellow ($Y$) starting with red. Let $F(n,k)$ denote the number of distinct board positions reachable after $k$ moves, and let $T_{k,i}$ denote the number of reachable positions of size $k$ with a fixed set of $i$ columns nonempty (and all other columns empty). Folster proves the inclusion--exclusion identity
+\begin{equation}\label{eq:inc-exc}
+  F(n,k) = \sum_{i=1}^{n} \binom{n}{i} T_{k,i} \qquad (n \ge 1,\ k \ge 1),
+\end{equation}
+establishes submultiplicative growth rates $\lambda_n = \lim_{k\to\infty} F(n,k)^{1/k}$ satisfying $1.73322 \le \lambda_n \le 2$ and $\lim_{n\to\infty} \lambda_n = 2$, and poses the following open problems in Section~4.2 (pp.~63--64):
+
+\begin{itemize}
+  \item \textbf{Conjecture~4.6 (Folster~\cite{Folster2026}, p.~63).} \emph{For fixed $n \ge 1$, $T_{k,n} \sim F(n,k)$ as $k \to \infty$. Equivalently: (1) the $i=n$ term in~\eqref{eq:inc-exc} dominates; (2) $F(n-1,k) = o(F(n,k))$; (3) the proportion of reachable positions with tokens in every column approaches $1$ as $k \to \infty$.}
+  \item \textbf{Strengthened Conjecture (Folster~\cite{Folster2026}, pp.~63--64).} \emph{For any fixed $n \ge 1$ and any fixed $m \ge 1$, as $k \to \infty$, the proportion of reachable $n$-column positions of size $k$ in which every column contains at least $m$ tokens approaches $1$.}
+\end{itemize}
+
+Folster remarks (p.~64) that $F(n-1,k) = o(F(n,k))$ would follow immediately if the exponential growth rates $\lambda_n$ were strictly increasing in $n$, which remains open (Remark~4.5, p.~63). Remarkably, our proof bypasses exponential growth rates entirely and establishes both Conjecture~4.6 and the Strengthened Conjecture unconditionally, with explicit quantitative error bounds, for \emph{any} fixed color schedule $\chi : \N \to C$.
+
+\begin{definition}[Generalized Simplified Connect Four Model]\label{def:model}
+Fix a color alphabet $C$ and an arbitrary color schedule $\chi : \N \to C$ (for Folster's model, $C = \{R,Y\}$ with $\chi(t) = R$ for even $t$ and $\chi(t) = Y$ for odd $t$ in $0$-based indexing; for $c$-color alternation, $\chi(t) = t \bmod c$). For $n \ge 1$ and a move sequence $s = (s_0,\dots,s_{k-1}) \in \{0,\dots,n-1\}^k$, the resulting board position $\mathrm{pos}_\chi(s) = (w_0,\dots,w_{n-1}) \in (C^*)^n$ assigns to each column $j$ the word $w_j$ obtained by listing $\chi(t)$ over all $t \in \{0,\dots,k-1\}$ with $s_t = j$ in increasing order of $t$. Define:
+\begin{align*}
+  \Rpos_\chi(n,k) &= \{\mathrm{pos}_\chi(s) : s \in \{0,\dots,n-1\}^k\}, & F_\chi(n,k) &= |\Rpos_\chi(n,k)|, \\
+  \Eset_{\chi,b}(n,k) &= \{P \in \Rpos_\chi(n,k) : |P_{n-1}| = b\}, & T_{\chi,k,n} &= |\{P \in \Rpos_\chi(n,k) : \forall j,\, |P_j| \ge 1\}|, \\
+  \Bset_\chi(n,k,m) &= \{P \in \Rpos_\chi(n,k) : \exists j,\, |P_j| < m\}.
+\end{align*}
+When $\chi$ is fixed, we suppress the subscript $\chi$.
+\end{definition}
+
+Our three main results are as follows.
+
+\begin{theorem}[Quantitative Resolution of Conjecture~4.6]\label{thm:conj46}
+For every color schedule $\chi : \N \to C$, every $n \ge 2$, and every $k \ge 1$,
+\begin{equation}\label{eq:thm1}
+  k \cdot F_\chi(n-1,k) \le (n-1)^2 F_\chi(n,k)
+  \qquad\text{and}\qquad
+  k \cdot \bigl(F_\chi(n,k) - T_{\chi,k,n}\bigr) \le n(n-1)^2 F_\chi(n,k).
+\end{equation}
+Consequently, for every fixed $n \ge 1$ (noting $T_{\chi,k,1} = F_\chi(1,k) = 1$ for all $k \ge 1$),
+\[
+  \lim_{k\to\infty} \frac{T_{\chi,k,n}}{F_\chi(n,k)} = 1
+  \qquad\text{and}\qquad
+  \lim_{k\to\infty} \frac{F_\chi(n-1,k)}{F_\chi(n,k)} = 0 \quad (n \ge 2).
+\]
+\end{theorem}
+
+\begin{theorem}[Universal Inductive Recurrence for $\Eset_b(n,k)$]\label{thm:recurrence}
+For every color schedule $\chi : \N \to C$, every $n \ge 2$, $k \ge 1$, $b \ge 1$, and $M \ge 1$,
+\begin{equation}\label{eq:thm2}
+  M \cdot |\Eset_{\chi,b}(n,k)| \le (n-1)^2 F_\chi(n,k) + M^2 \cdot |\Eset_{\chi,b-1}(n,k)|.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Resolution of the Strengthened Conjecture]\label{thm:strengthened}
+For every color schedule $\chi : \N \to C$, every fixed $n \ge 1$, and every fixed $m \ge 1$,
+\[
+  \lim_{k\to\infty} \frac{|\Bset_\chi(n,k,m)|}{F_\chi(n,k)} = 0,
+\]
+i.e., the proportion of reachable $n$-column positions of size $k$ in which every column contains at least $m$ tokens converges to $1$ as $k \to \infty$. More quantitatively, for $n \ge 2$ and every $b \ge 0$, $|\Eset_{\chi,b}(n,k)| / F_\chi(n,k) = O_{n,b}(k^{-1/2^b})$, whence $|\Bset_\chi(n,k,m)| / F_\chi(n,k) = O_{n,m}(k^{-1/2^{m-1}})$.
+\end{theorem}
+
+\section{Symmetry, Suffix Redirection, and Proof of Theorem~\ref{thm:conj46}}
+
+We begin with two elementary structural properties of $\Rpos(n,k)$.
+
+\begin{lemma}[Column-Swap Symmetry and Base Bijection]\label{lem:sym}
+For any color schedule $\chi$, $n \ge 1$, $k \ge 0$, and $m \ge 0$:
+\begin{enumerate}
+  \item For every column $j \in \{0,\dots,n-1\}$ and every $b \ge 0$, swapping columns $j$ and $n-1$ induces a bijection on $\Rpos(n,k)$, so $|\{P \in \Rpos(n,k) : |P_j| = b\}| = |\Eset_b(n,k)|$.
+  \item By a union bound over $j \in \{0,\dots,n-1\}$ and $b \in \{0,\dots,m-1\}$,
+  \begin{equation}\label{eq:union}
+    |\Bset(n,k,m)| \le n \sum_{b=0}^{m-1} |\Eset_b(n,k)|.
+  \end{equation}
+  In particular, for $m = 1$, $F(n,k) - T_{k,n} = |\Bset(n,k,1)| \le n |\Eset_0(n,k)|$.
+  \item For $n \ge 2$, dropping the empty last column yields a bijection $\Eset_0(n,k) \xrightarrow{\sim} \Rpos(n-1,k)$, so $|\Eset_0(n,k)| = F(n-1,k)$.
+\end{enumerate}
+\end{lemma}
+
+The engine of our proof is the following exact algebraic identity for redirecting a suffix of moves from a column $i^*$ into column $n-1$ whenever column $n-1$ does not appear in that suffix.
+
+\begin{lemma}[Suffix Redirection Identity]\label{lem:redirect}
+Let $n \ge 2$, fix $i^* \in \{0,\dots,n-2\}$, and let $s = u \mathbin{\Vert} v \in \{0,\dots,n-1\}^k$ be a move sequence whose suffix $v$ contains no occurrences of $n-1$. Define $s' = u \mathbin{\Vert} v'$ by replacing every occurrence of $i^*$ in $v$ with $n-1$ (leaving all other moves unchanged). Put $P = \mathrm{pos}(s)$, $Q = \mathrm{pos}(s')$, and $b = |P_{n-1}|$. Then:
+\begin{enumerate}
+  \item $Q \in \Rpos(n,k)$ with $Q_{n-1} = P_{n-1} \mathbin{\Vert} w$, where $w$ is the word of tokens placed into column $i^*$ during $v$ (hence $|w| = \mathrm{count}_{i^*}(v)$);
+  \item $P_{n-1} = Q_{n-1}[0 \mathbin{:} b]$ (the length-$b$ prefix of $Q_{n-1}$) and $P_{i^*} = Q_{i^*} \mathbin{\Vert} Q_{n-1}[b \mathbin{:} ]$;
+  \item $Q_j = P_j$ for all $j \notin \{i^*, n-1\}$.
+\end{enumerate}
+In particular, for fixed $b$, the pair $(Q, i^*)$ uniquely determines both $P$ and $\mathrm{count}_{i^*}(v) = |Q_{n-1}| - b$.
+\end{lemma}
+
+\begin{proof}
+Since $n-1$ does not occur in $v$, all $b$ tokens of $P_{n-1}$ are placed during $u$. In $s' = u \mathbin{\Vert} v'$, the prefix $u$ is unchanged, while during $v'$ a move lands in column $n-1$ if and only if the corresponding move in $v$ landed in column $i^*$, so the tokens $w$ that went to column $i^*$ during $v$ are appended directly on top of $P_{n-1}$ with zero interleaving. Meanwhile, column $i^*$ receives no tokens during $v'$, so $Q_{i^*}$ is the prefix of $P_{i^*}$ placed during $u$, and $Q_{i^*} \mathbin{\Vert} w = P_{i^*}$. Every other column $j \notin \{i^*, n-1\}$ is untouched. Since $|P_{n-1}| = b$, taking the prefix and suffix of $Q_{n-1}$ at position $b$ recovers $P_{n-1}$ and $w$, hence $P$ and $|w| = \mathrm{count}_{i^*}(v)$.
+\end{proof}
+
+\begin{proposition}[Universal Suffix-Splitting Double-Counting Bound]\label{prop:suffix-dc}
+Let $n \ge 2$, $k, b, M \ge 0$, and let $S \subseteq \Eset_b(n,k)$ be any subset such that every $P \in S$ admits a realizing sequence $s = u \mathbin{\Vert} v \in \{0,\dots,n-1\}^k$ with $n-1 \notin v$ and $|v| \ge M$. Then
+\[
+  M \cdot |S| \le (n-1)^2 F(n,k).
+\]
+\end{proposition}
+
+\begin{proof}
+For each $P \in S$, fix one realizing decomposition $s(P) = u(P) \mathbin{\Vert} v(P)$ with $n-1 \notin v(P)$ and $|v(P)| \ge M$. Because $n-1 \notin v(P)$, all $|v(P)|$ entries of $v(P)$ belong to $\{0,\dots,n-2\}$. By the pigeonhole principle, there exists $i^*(P) \in \{0,\dots,n-2\}$ such that $h(P) := \mathrm{count}_{i^*(P)}(v(P))$ satisfies
+\[
+  (n-1) h(P) \ge |v(P)| \ge M.
+\]
+Consider the finite set of pairs $\Omega = \{(P, r) : P \in S,\ 1 \le r \le h(P)\}$. Clearly
+\[
+  (n-1) |\Omega| = \sum_{P \in S} (n-1) h(P) \ge M \cdot |S|.
+\]
+For each $(P, r) \in \Omega$, split $v(P) = v_1 \mathbin{\Vert} v_2$ so that $v_2$ contains exactly the last $r$ occurrences of $i^*(P)$ in $v(P)$ (so $\mathrm{count}_{i^*(P)}(v_2) = r$ and $n-1 \notin v_2$). Applying Lemma~\ref{lem:redirect} to the decomposition $s(P) = (u(P) \mathbin{\Vert} v_1) \mathbin{\Vert} v_2$ with column $i^*(P)$ produces a position $Q(P,r) \in \Rpos(n,k)$. Define
+\[
+  \Phi : \Omega \longrightarrow \Rpos(n,k) \times \{0,\dots,n-2\},
+  \qquad
+  \Phi(P, r) = \bigl(Q(P, r),\, i^*(P)\bigr).
+\]
+By Lemma~\ref{lem:redirect}, $(Q(P,r), i^*(P))$ uniquely recovers $P$ and $r = |Q(P,r)_{n-1}| - b$. Thus $\Phi$ is injective, giving $|\Omega| \le (n-1) F(n,k)$. Multiplying by $n-1$ yields $M \cdot |S| \le (n-1) |\Omega| \le (n-1)^2 F(n,k)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj46}]
+Take $S = \Eset_0(n,k)$, $b = 0$, and $M = k$. For every $P \in \Eset_0(n,k)$ with realizing sequence $s$, we have $n-1 \notin s$, so $s = \varepsilon \mathbin{\Vert} s$ satisfies the hypotheses of Proposition~\ref{prop:suffix-dc} with $M = k$. Therefore
+\[
+  k \cdot F(n-1,k) = k \cdot |\Eset_0(n,k)| \le (n-1)^2 F(n,k)
+\]
+by Lemma~\ref{lem:sym}(3). Combining with Lemma~\ref{lem:sym}(2) yields
+\[
+  k \cdot \bigl(F(n,k) - T_{k,n}\bigr) \le k \cdot n F(n-1,k) \le n(n-1)^2 F(n,k).
+\]
+Dividing by $k F(n,k)$ (valid since $F(n,k) \ge 1$) establishes both asymptotic statements for all $n \ge 2$; the case $n = 1$ is immediate since $T_{k,1} = F(1,k) = 1$ for all $k \ge 1$.
+\end{proof}
+
+\section{Inductive Recurrence and Proof of the Strengthened Conjecture}
+
+To extend Theorem~\ref{thm:conj46} from empty columns ($b = 0$) to arbitrary bounded height $b \ge 1$, we split $\Eset_b(n,k)$ according to whether the last move in column $n-1$ occurs far from or close to the end of the move sequence.
+
+\begin{lemma}[Single Last-Move Redirection]\label{lem:case2}
+Let $n \ge 2$, $b \ge 1$, and let $s = s_1 \mathbin{\Vert} [n-1] \mathbin{\Vert} s_2 \in \{0,\dots,n-1\}^k$ be a move sequence with $n-1 \notin s_2$ and $|P_{n-1}| = b$, where $P = \mathrm{pos}(s)$. Let $s' = s_1 \mathbin{\Vert} [0] \mathbin{\Vert} s_2$ and $Q = \mathrm{pos}(s')$. Put $\mathrm{offset} = \mathrm{count}_0(s_2) \le |s_2|$ and $\mathrm{idx} = |Q_0| - 1 - \mathrm{offset}$. Then:
+\begin{enumerate}
+  \item $Q \in \Eset_{b-1}(n,k)$;
+  \item Deleting the single token $x$ at index $\mathrm{idx}$ from $Q_0$ yields $P_0$, and appending $x$ to $Q_{n-1}$ yields $P_{n-1}$;
+  \item $Q_j = P_j$ for all $j \notin \{0, n-1\}$.
+\end{enumerate}
+In particular, the pair $(Q, \mathrm{offset})$ uniquely determines $P$.
+\end{lemma}
+
+\begin{proof}
+Since $n \ge 2$, columns $0$ and $n-1$ are distinct. Because $n-1 \notin s_2$, replacing the final occurrence of $n-1$ at time $|s_1|$ with $0$ removes the top token $x = \chi(|s_1|)$ from column $n-1$ (so $P_{n-1} = Q_{n-1} \mathbin{\Vert} [x]$ and $|Q_{n-1}| = b - 1$, giving $Q \in \Eset_{b-1}(n,k)$) and inserts $x$ into column $0$ immediately before the $\mathrm{offset} = \mathrm{count}_0(s_2)$ tokens placed into column $0$ during $s_2$. Thus $Q_0 = a \mathbin{\Vert} [x] \mathbin{\Vert} c$ with $|c| = \mathrm{offset}$ and $P_0 = a \mathbin{\Vert} c$, so $\mathrm{idx} = |Q_0| - 1 - \mathrm{offset} = |a|$ pinpoints $x$ inside $Q_0$, uniquely recovering $x$, $P_0$, and $P_{n-1}$. All other columns are unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recurrence}]
+Fix $n \ge 2$, $k \ge 1$, $b \ge 1$, and $M \ge 1$. Partition $\Eset_b(n,k) = S_1 \sqcup S_2$, where $S_1$ consists of all $P \in \Eset_b(n,k)$ admitting a realizing sequence $s = s_1 \mathbin{\Vert} [n-1] \mathbin{\Vert} s_2$ with $n-1 \notin s_2$ and $|s_2| \ge M$, and $S_2 = \Eset_b(n,k) \setminus S_1$.
+\begin{itemize}
+  \item \emph{Case 1 ($S_1$).} Every $P \in S_1$ has a realizing decomposition $(s_1 \mathbin{\Vert} [n-1]) \mathbin{\Vert} s_2$ with $n-1 \notin s_2$ and $|s_2| \ge M$. Proposition~\ref{prop:suffix-dc} directly yields
+  \[
+    M \cdot |S_1| \le (n-1)^2 F(n,k).
+  \]
+  \item \emph{Case 2 ($S_2$).} Every $P \in S_2$ has $|P_{n-1}| = b \ge 1$, so any realizing sequence $s$ contains $n-1$ and therefore decomposes at its last occurrence of $n-1$ as $s = s_1 \mathbin{\Vert} [n-1] \mathbin{\Vert} s_2$ with $n-1 \notin s_2$. Because $P \notin S_1$, we necessarily have $|s_2| < M$, hence $\mathrm{offset} = \mathrm{count}_0(s_2) \in \{0,\dots,M-1\}$. By Lemma~\ref{lem:case2}, the map $P \mapsto (Q, \mathrm{offset})$ injects $S_2$ into $\Eset_{b-1}(n,k) \times \{0,\dots,M-1\}$, giving
+  \[
+    |S_2| \le M \cdot |\Eset_{b-1}(n,k)|.
+  \]
+\end{itemize}
+Combining both bounds gives $M |\Eset_b(n,k)| = M |S_1| + M |S_2| \le (n-1)^2 F(n,k) + M^2 |\Eset_{b-1}(n,k)|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strengthened}]
+For $n = 1$, every position of size $k \ge m$ has its single column of height $k \ge m$, so $|\Bset(1,k,m)| = 0$. Assume $n \ge 2$. We first show by induction on $b \ge 0$ that for every integer $A \ge 1$, there exists $K_0(n,b,A)$ such that
+\begin{equation}\label{eq:vanish-N}
+  A \cdot |\Eset_b(n,k)| \le F(n,k) \qquad \text{for all } k \ge K_0(n,b,A).
+\end{equation}
+For $b = 0$, Theorem~\ref{thm:conj46} gives~\eqref{eq:vanish-N} with $K_0(n,0,A) = \max(1, A(n-1)^2)$. For the inductive step $b \to b+1$, given $A \ge 1$, set $M = \max(1, 2A(n-1)^2)$ and apply the induction hypothesis at height $b$ with multiplier $2AM$ to obtain $K_0 = K_0(n,b,2AM)$ such that $2AM |\Eset_b(n,k)| \le F(n,k)$ for all $k \ge K_0$. Multiplying~\eqref{eq:thm2} by $2A$ yields, for all $k \ge K_0$,
+\begin{align*}
+  2AM \cdot |\Eset_{b+1}(n,k)|
+  &\le 2A(n-1)^2 F(n,k) + M \cdot \bigl(2AM |\Eset_b(n,k)|\bigr) \\
+  &\le M F(n,k) + M F(n,k) = 2M F(n,k).
+\end{align*}
+Canceling $2M > 0$ gives $A |\Eset_{b+1}(n,k)| \le F(n,k)$.
+
+To extract the explicit rate $O_{n,b}(k^{-1/2^b})$, note that the base case gives $|\Eset_0(n,k)| / F(n,k) \le (n-1)^2 k^{-1}$; inductively, if $|\Eset_{b-1}(n,k)| / F(n,k) \le C_{n,b-1} k^{-\alpha}$, choosing $M = \lceil k^{\alpha/2} \rceil$ in~\eqref{eq:thm2} yields
+\[
+  \frac{|\Eset_b(n,k)|}{F(n,k)} \le \frac{(n-1)^2}{M} + M \cdot C_{n,b-1} k^{-\alpha} = O_{n,b}(k^{-\alpha/2}),
+\]
+giving $\alpha_b = 2^{-b}$ by induction. Finally, applying Lemma~\ref{lem:sym}(2) to the finite sum $\sum_{b=0}^{m-1} |\Eset_b(n,k)|$ yields $|\Bset(n,k,m)| / F(n,k) \le n \sum_{b=0}^{m-1} |\Eset_b(n,k)| / F(n,k) = O_{n,m}(k^{-1/2^{m-1}}) \to 0$.
+\end{proof}
+
+\begin{remark}[Independence of the Color Schedule]
+Neither Lemma~\ref{lem:redirect} nor Lemma~\ref{lem:case2} uses any periodicity or alternation property of $\chi$: the redirections preserve the global move index $t$ of every moved token, so every token retains its exact color $\chi(t)$ in its new column. Thus Theorems~\ref{thm:conj46}--\ref{thm:strengthened} hold verbatim for monochrome tokens, for any $c \ge 1$ alternating colors (Section~5(1) of~\cite{Folster2026}), and even for arbitrary aperiodic schedules such as the Thue--Morse sequence.
+\end{remark}
+
+\section{Computational Verification and Pure Lean~4 Formalization}
+
+\subsection{Independent Python~3 Verification}
+An independent Python~3 script (\texttt{verify\_connect\_four.py}) computes $\Rpos_\chi(n,k)$ by exact state-space BFS and verifies all four test suites:
+\begin{enumerate}
+  \item \textbf{Exact counts and OEIS cross-checks:} Reproduces OEIS~\texttt{A320452} ($F(2,k)$ for $0 \le k \le 14$: 1, 2, 4, 8, 15, 28, 52, 96, 177, 326, 600, 1104, 2030, 3732, 6858) and OEIS~\texttt{A320731} ($F(3,k)$ for $0 \le k \le 9$: 1, 3, 9, 24, 60, 141, 328, 738, 1647, 3618), computes $F(4,k)$ for $0 \le k \le 7$ (1, 4, 16, 52, 160, 440, 1204, 3080), and confirms~\eqref{eq:inc-exc} and $|\Eset_0(n,k)| = F(n-1,k)$ across all tested $(n,k)$.
+  \item \textbf{Exhaustive inequality checks:} Confirms Theorem~\ref{thm:conj46} on 30/30 exact $(n,k)$ pairs and Theorem~\ref{thm:recurrence} on 1,796/1,796 exact $(n,k,b,M)$ quadruples.
+  \item \textbf{Direct constructive map simulation:} Explicitly constructs the redirection maps of Proposition~\ref{prop:suffix-dc} and Lemma~\ref{lem:case2} on every reachable position for $(n,k)$ up to $(2,10)$ and $(3,7)$, verifying 100\% injectivity and exact algebraic recovery.
+  \item \textbf{General color schedules:} Confirms Theorems~\ref{thm:conj46} and~\ref{thm:recurrence} across 1-color (monochrome), 3-color alternating, 4-color alternating, and aperiodic Thue--Morse schedules.
+\end{enumerate}
+
+Table~\ref{tab:ratios} displays exact values of $F(n,k)$, $T_{k,n}$, and the occupancy ratio $T_{k,n}/F(n,k)$ for Folster's 2-color alternating model.
+
+\begin{table}[ht]
+\centering
+\caption{Exact values of $F(n,k)$, $T_{k,n}$, and occupancy ratio $T_{k,n}/F(n,k)$ for 2-color alternating Connect Four.}
+\label{tab:ratios}
+\vspace{4pt}
+\begin{tabular}{@{}rrrr@{\hspace{18pt}}rrrr@{\hspace{18pt}}rrrr@{}}
+\toprule
+\multicolumn{4}{c}{$n=2$ (OEIS A320452)} & \multicolumn{4}{c}{$n=3$ (OEIS A320731)} & \multicolumn{4}{c}{$n=4$} \\
+\cmidrule(r{14pt}){1-4}\cmidrule(r{14pt}){5-8}\cmidrule{9-12}
+$k$ & $F(2,k)$ & $T_{k,2}$ & Ratio & $k$ & $F(3,k)$ & $T_{k,3}$ & Ratio & $k$ & $F(4,k)$ & $T_{k,4}$ & Ratio \\
+\midrule
+10 & 600  & 598  & 0.9967 & 5 & 141  & 60   & 0.4255 & 3 & 52   & 0   & 0.0000 \\
+11 & 1104 & 1102 & 0.9982 & 6 & 328  & 175  & 0.5335 & 4 & 160  & 6   & 0.0375 \\
+12 & 2030 & 2028 & 0.9990 & 7 & 738  & 453  & 0.6138 & 5 & 440  & 40  & 0.0909 \\
+13 & 3732 & 3730 & 0.9995 & 8 & 1647 & 1119 & 0.6794 & 6 & 1204 & 200 & 0.1661 \\
+14 & 6858 & 6856 & 0.9997 & 9 & 3618 & 2643 & 0.7305 & 7 & 3080 & 700 & 0.2273 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pure Lean~4.36.0 Formalization}
+All results are formally verified in 100\% pure Lean~4.36.0 (zero Mathlib, zero external dependencies) in the project \texttt{ConnectFour} (5 files, 1,761 lines, 72 theorems). A clean rebuild (\texttt{lake clean \&\& lake build}) completes 12/12 build jobs with 0 errors, 0 warnings, and 0 occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide}. Running \texttt{\#print axioms} on all 14 main theorems confirms dependence solely on Lean's standard core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[ht]
+\centering
+\caption{Module inventory of the pure Lean~4.36.0 formalization (\texttt{ConnectFour}).}
+\label{tab:lean}
+\vspace{4pt}
+{\small
+\begin{tabular}{@{}lrrp{7.4cm}@{}}
+\toprule
+Module & Lines & Thms & Contents \\
+\midrule
+\texttt{ConnectFour/Basic.lean} & 736 & 42 & Board model, finite counting, column-swap symmetry, $|\Eset_0| = F(n-1,k)$ \\
+\texttt{ConnectFour/SuffixSplit.lean} & 528 & 15 & Suffix redirection, double counting, Theorem~\ref{thm:conj46} (Conjecture~4.6) \\
+\texttt{ConnectFour/Strengthened.lean} & 402 & 8 & Case~2 injection, Theorem~\ref{thm:recurrence}, Theorem~\ref{thm:strengthened} (Strengthened Conjecture) \\
+\texttt{ConnectFour/Main.lean} & 91 & 7 & Folster 2-color specialization \& $c$-color alternating corollaries \\
+\texttt{ConnectFour.lean} & 4 & 0 & Root library import module \\
+\midrule
+\textbf{Total} & \textbf{1,761} & \textbf{72} & \textbf{Pure Lean~4.36.0, 0 Mathlib, 0 \texttt{sorry}, 12/12 jobs green} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Folster2026}
+A.~H.~Folster, \emph{Counting reachable positions in a simplified model of connect four}, J.~Combin.\ Math.\ Combin.\ Comput.\ \textbf{131} (2026), 57--65. DOI: \href{https://doi.org/10.61091/jcmcc131-04}{10.61091/jcmcc131-04}; \href{https://arxiv.org/abs/2609.33068}{arXiv:2609.33068v1}.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entries \href{https://oeis.org/A320452}{\texttt{A320452}} and \href{https://oeis.org/A320731}{\texttt{A320731}}, \url{https://oeis.org}.
+\end{thebibliography}
+
+\end{document}

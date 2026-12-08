@@ -119,3 +119,6 @@ name = "QutritFrameCasimir"
 
 [[lean_lib]]
 name = "QutritSVD"
+
+[[lean_lib]]
+name = "QutritTraceCross"

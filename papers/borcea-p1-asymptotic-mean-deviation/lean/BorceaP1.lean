@@ -730,7 +730,10 @@ theorem eval_derivative_root_product {ι : Type*} [DecidableEq ι]
     (∏ j ∈ S, (Polynomial.X-Polynomial.C (z j))).derivative.eval b =
       ∑ i ∈ S, ∏ j ∈ S.erase i, (b-z j) := by
   rw [Polynomial.derivative_prod_finset]
-  simp [Polynomial.eval_prod, Polynomial.eval_sum]
+  simp only [← Polynomial.evalRingHom_apply, map_sum, map_mul, map_prod,
+    Polynomial.derivative_sub, Polynomial.derivative_X, Polynomial.derivative_C,
+    sub_zero, map_one, mul_one, map_sub, Polynomial.evalRingHom_apply,
+    Polynomial.eval_X, Polynomial.eval_C]
 
 /-- Transfer the verified deletion bound to the derivative of a polynomial
     from its enumerated roots, under the geometric-median certificate. -/
@@ -872,5 +875,63 @@ theorem walsh_disk_inclusion {ι : Type*} (S : Finset ι) (q : ι → ℂ)
 
 #print axioms inverse_disk_average
 #print axioms walsh_disk_inclusion
+
+
+/-- Pointwise second-moment inequality, with no Taylor remainder. -/
+theorem complex_im_sq_bound {v : ℂ} {r : ℝ} (hr : 0 ≤ r) (hv : ‖v‖ ≤ r) :
+    v.im^2 ≤ 2*(1+r)*(‖(1 : ℂ)-v‖-1+v.re) := by
+  have hx : |v.re| ≤ r := (Complex.abs_re_le_norm v).trans hv
+  have hL : ‖(1:ℂ)-v‖ ≤ 1+r := by
+    have h := norm_sub_le (1:ℂ) v
+    rw [norm_one] at h
+    linarith
+  have hRe : 1-v.re ≤ ‖(1:ℂ)-v‖ := by
+    have h := Complex.abs_re_le_norm ((1:ℂ)-v)
+    rw [Complex.sub_re, Complex.one_re] at h
+    exact (le_abs_self _).trans h
+  have hsq : ‖(1:ℂ)-v‖^2 = (1-v.re)^2+v.im^2 := by
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re,
+      Complex.sub_im, Complex.one_re, Complex.one_im]
+    ring
+  have hfactor : 0 ≤ ‖(1:ℂ)-v‖-1+v.re := by linarith
+  have hfactor2 : ‖(1:ℂ)-v‖+1-v.re ≤ 2*(1+r) := by
+    linarith [(abs_le.mp hx).1]
+  have hp := mul_le_mul_of_nonneg_left hfactor2 hfactor
+  nlinarith
+
+/-- Global exponential bound on each linear factor, valid even when it vanishes. -/
+theorem complex_linear_exp_bound (v : ℂ) (t : ℝ) :
+    ‖(1:ℂ)-(t:ℂ)*v‖ ≤ Real.exp (-t*v.re+t^2*‖v‖^2/2) := by
+  let d := ‖(1:ℂ)-(t:ℂ)*v‖
+  by_cases hz : d = 0
+  · change d ≤ _
+    rw [hz]
+    exact (Real.exp_pos _).le
+  have hd : 0 < d := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hz)
+  have hsq : d^2 = 1-2*t*v.re+t^2*‖v‖^2 := by
+    dsimp [d]
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re,
+      Complex.sub_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+      Complex.ofReal_im, Complex.one_re, Complex.one_im]
+    ring
+  have h := potential_nonpos hd
+  unfold potential at h
+  rw [hsq] at h
+  have hh : Real.log d ≤ -t*v.re+t^2*‖v‖^2/2 := by linarith
+  have hExp := Real.exp_le_exp.mpr hh
+  rw [Real.exp_log hd] at hExp
+  exact hExp
+
+theorem product_linear_exp_bound {ι : Type*} (S : Finset ι)
+    (v : ι → ℂ) (t : ℝ) :
+    ‖∏ j ∈ S, ((1:ℂ)-(t:ℂ)*v j)‖ ≤
+      Real.exp (∑ j ∈ S, (-t*(v j).re+t^2*‖v j‖^2/2)) := by
+  rw [Complex.norm_prod, Real.exp_sum]
+  apply Finset.prod_le_prod
+  · exact fun _ _ => norm_nonneg _
+  · exact fun j _ => complex_linear_exp_bound (v j) t
+
+#print axioms complex_im_sq_bound
+#print axioms product_linear_exp_bound
 
 end BorceaP1

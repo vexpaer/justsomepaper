@@ -204,6 +204,8 @@ These projects had no separate priority column in the previous root index; the f
 
 ## Independent formalizations
 
+- [Caro–Tuza–Zarb H-exact graphs](formalizations/caro-tuza-zarb-incomparable-graphs/): mathematics ❌ prior Theorem 5.1 and Fact 2.1(g); Lean 🟡 provisional first equivalent proof of scoped lower bound and refutations, not arbitrary-tree exact values.
+
 - [HMT p-adic subderivatives](formalizations/hmt-subderivative-padic/): mathematics ❌ prior (Emmons–Xiao 2024, [Corollary 5.10, Theorem 5.12](https://doi.org/10.7546/nntdm.2024.30.2.357-382)); Lean 🟡 provisional first equivalent finite-set formalization.
 
 | Formalization | Mathematical priority | Lean priority |

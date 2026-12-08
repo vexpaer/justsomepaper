@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**173 research paper directories · 41 independent formalizations · 214 indexed projects**
+**173 research paper directories · 42 independent formalizations · 215 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -313,6 +313,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Caro–Tuza–Zarb — H-exact graphs, Section 7](formalizations/caro-tuza-zarb-incomparable-graphs/) | Prior mathematics: [Theorem 5.1 and Fact 2.1(g)](https://arxiv.org/html/2605.22077v2); 🟡 provisional first Lean formalization of connected-graph lower bound and explicit 7(a)/(b) refutations | CI-triggered caro-tuza-zarb-incomparable-graphs-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/caro-tuza-zarb-incomparable-graphs-lean.yml) — supplied 14/14 build passed; replay pending | 🥚 Pending |
 | [MO 518349 — Loopless polynomial-power graphs](formalizations/mo518349-binomial-bipartite/) | Prior: [siddsg7, 2026-12-02](https://gist.github.com/siddsg7/a71920d7ae9b024edef0acd4f9273635); 🟡 provisional first complete Lean for MO 518349; bonus MO 518368 prior | CI-triggered mo518349-binomial-bipartite-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo518349-binomial-bipartite-lean.yml) — supplied build passed; replay pending | 🥚 Pending |
 | [MO 518117 — Parity codes and even-modulus collapse](formalizations/mo518117-parity-codes/) | Prior: [siddsg7, 2026-12-02](https://gist.github.com/siddsg7/90d0501cc82f577ba62b2cf7fbd87d60); 🟡 provisional first Lean artifact for exact even-modulus distance, short periods, explicit odd lifting and finite exceptions; eventual odd-modulus equidistribution not formalized | CI-triggered mo518117-parity-codes-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo518117-parity-codes-lean.yml) — Gemini reported build passed; replay pending | 🐇 **D** |
 | [Barrientos — Type III alpha-labeling chains](formalizations/barrientos-type3-alpha-chain/) | Prior mathematics: [Barrientos (2002), as surveyed by Gallian](https://www.combinatorics.org/files/Surveys/ds6/ds6v26-2023.pdf#page=54); 🟡 provisional first equivalent Lean formalization | CI-triggered barrientos-type3-alpha-chain-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/barrientos-type3-alpha-chain-lean.yml) — supplied build passed; replay pending | 🐇 **D** |

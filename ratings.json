@@ -2,8 +2,13 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-08",
-  "assessment_note": "174 tracked entries rated; 10 tracked Pending. 184 projects represented in ratings.json. Provisional internal assessments; no quotas.",
-  "score_scale": {"type": "open_ended", "total_max": null, "component_max": null, "weights_semantics": "legacy_reference_points"},
+  "assessment_note": "212 tracked entries rated; 0 tracked Pending. 212 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "score_scale": {
+    "type": "open_ended",
+    "total_max": null,
+    "component_max": null,
+    "weights_semantics": "legacy_reference_points"
+  },
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -15,11 +20,11 @@
   "counts": {
     "O": 3,
     "E": 4,
-    "A": 15,
-    "P": 108,
-    "D": 35,
-    "T": 9,
-    "Pending": 10
+    "A": 17,
+    "P": 132,
+    "D": 45,
+    "T": 11,
+    "Pending": 0
   },
   "projects": {
     "formalizations/a10-qma-search-to-decision": {
@@ -283,6 +288,33 @@
       "assessment_date": "2026-12-05",
       "assessment_scope": "Preliminary six-component estimate for the scoped Lean formalization only; mathematical priority is not claimed and global Lean priority remains provisional. Based on the original source, reported Lean 4.36.0 verification, executed Python verifier, and targeted literature/GitHub searches. GitHub Actions run 47430512038 passed the Lean build, 18 theorem axiom audits and Python verifier."
     },
+    "formalizations/barrientos-type3-alpha-chain": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 42,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 10,
+        "importance": 7,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 42,
+      "basis": "Lean-only: general quotient-chain graph labeling and edge-weight bijection with distinct terminals. Barrientos 2002 and classical subdivided-star obstruction prior; explicit formula novelty unestablished.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/barrientos-type3-alpha-chain/README.md",
+        "https://www.combinatorics.org/files/Surveys/ds6/ds6v26-2023.pdf#page=54",
+        "https://doi.org/10.61091/cn238-03"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
+    },
     "formalizations/bartier-deterministic-zombies-pendant": {
       "grade": "D",
       "assessment": "provisional",
@@ -363,17 +395,32 @@
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Assess after the project-specific priority and verification review."
     },
     "formalizations/dilcher-ulas-sparse-poly-conjecture2": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
-      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 40,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 9,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 40,
+      "basis": "Lean-only: explicit integer binomial sums, positivity and all-pairs strict monotonicity with equality endpoint. Prior sign lemma and trigonometric formula imply mathematics.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/dilcher-ulas-sparse-poly-conjecture2"
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/dilcher-ulas-sparse-poly-conjecture2/README.md",
+        "https://doi.org/10.1515/JMC.2009.017",
+        "https://arxiv.org/abs/1203.1418",
+        "https://math.colgate.edu/~integers/w8/w8.pdf"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; no numerical score or grade assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
     },
     "formalizations/f12-reversible-correlating": {
       "grade": "P",
@@ -401,6 +448,33 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "D",
       "previous_preliminary_total": null
+    },
+    "formalizations/g2-interacting-hawking-effect": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 17,
+      "dimensions": {
+        "difficulty": 4,
+        "originality": 5,
+        "importance": 3,
+        "reach": 3,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "total": 17,
+      "basis": "Lean-only: standard scalar potential signs, assumed Bogoliubov/grey-body relations and product coefficient identity; no interacting dynamics, renormalization or late-time convergence. Scope is elementary despite major parent problem.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/g2-interacting-hawking-effect/README.md",
+        "https://openquantumproblems.com/p/G2",
+        "https://arxiv.org/abs/1810.07671"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
     },
     "formalizations/g4-kerr-kruskal-hadamard": {
       "grade": "D",
@@ -434,6 +508,33 @@
         "O": "not assessed; total below threshold"
       },
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Assess after the first collection CI replay and independent Lean audit; preserve the distinction between Kerr prior art and the narrow Kruskal-box/Dirichlet-kernel formalization scope."
+    },
+    "formalizations/hmt-subderivative-padic": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 44,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 10,
+        "importance": 8,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 44,
+      "basis": "Lean-only: constructive rationals, prime valuations and sequential p-adic continuity, finite-set theorem. Earlier Emmons–Xiao stronger infinite-set result excluded from novelty.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/hmt-subderivative-padic/README.md",
+        "https://doi.org/10.7546/nntdm.2024.30.2.357-382",
+        "https://arxiv.org/abs/2307.04912"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
     },
     "formalizations/lucky-spots-parking-functions": {
       "grade": "D",
@@ -603,6 +704,61 @@
       },
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Perform the six-dimension O.W.L. assessment after the first collection CI replay and independent Lean audit."
     },
+    "formalizations/mo514865-dense-hypercube-snakes": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 49,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 11,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 2
+      },
+      "total": 49,
+      "basis": "Lean-only: genuine all-n radius-3 induced paths/cycles and explicit construction; prior Wojciechowski/Evdokimov imply theorem. Reusable graph construction machinery, not a new mathematical solution.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/mo514865-dense-hypercube-snakes/README.md",
+        "https://mathoverflow.net/questions/514865/snake-in-the-box-with-bounded-covering-radius",
+        "https://math.wvu.edu/~jwojciec/research/10erdos.pdf",
+        "https://arxiv.org/abs/2609.27483"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
+    },
+    "formalizations/mo518117-parity-codes": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 38,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 9,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "total": 38,
+      "basis": "Lean-only: actual modular recurrence, even exact distances and odd explicit families; earlier proof stronger on eventual odd moduli, equidistribution not formalized. No mathematical originality credit.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/mo518117-parity-codes/README.md",
+        "https://mathoverflow.net/questions/518117",
+        "https://gist.github.com/siddsg7/90d0501cc82f577ba62b2cf7fbd87d60"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
+    },
     "formalizations/oeis-a277220-log-balancedness": {
       "grade": "D",
       "assessment": "provisional",
@@ -738,6 +894,33 @@
       "previous_grade": "T",
       "previous_preliminary_total": null
     },
+    "formalizations/qg2-graviton-smatrix-bootstrap": {
+      "grade": "T",
+      "assessment": "provisional",
+      "preliminary_total": 23,
+      "dimensions": {
+        "difficulty": 6,
+        "originality": 6,
+        "importance": 4,
+        "reach": 5,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "total": 23,
+      "basis": "Lean-only: standard Mandelstam identities, finite discrete moment inequalities and scalar unitarity disk; existing Mathlib Cauchy–Schwarz and known numerical interval excluded. No full bootstrap space or alpha bound.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/qg2-graviton-smatrix-bootstrap/README.md",
+        "https://openquantumproblems.com/p/QG2",
+        "https://arxiv.org/abs/2102.02847"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
+    },
     "formalizations/rivera-kth-roots-parity": {
       "grade": "D",
       "assessment": "provisional",
@@ -766,17 +949,31 @@
       "previous_preliminary_total": null
     },
     "formalizations/segal-overlay-core-bound": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
-      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 32,
+      "dimensions": {
+        "difficulty": 10,
+        "originality": 8,
+        "importance": 6,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 1
+      },
+      "total": 32,
+      "basis": "Lean-only: scoped sharpness, disjointness and Cartesian/lift constructions; prior author v4 resolves sharpness. Actual quotient graph isomorphism absent; count definition only.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/segal-overlay-core-bound"
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/segal-overlay-core-bound/README.md",
+        "https://arxiv.org/html/2606.07668v4#S10",
+        "https://doi.org/10.61091/ars169-04"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; no numerical score or grade assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
     },
     "formalizations/ta-linear-quandle-good-involutions": {
       "grade": "D",
@@ -896,17 +1093,31 @@
       "previous_preliminary_total": null
     },
     "formalizations/white-guy-scheidler-difference-necklaces": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
-      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 44,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 10,
+        "importance": 8,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 44,
+      "basis": "Lean-only: universal Hamiltonian cycle construction and explicit Frobenius thresholds within b<2a, parity obstruction. Prior 2014 existence and merging methods; no priority for quantitative improvement established.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/white-guy-scheidler-difference-necklaces"
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/formalizations/white-guy-scheidler-difference-necklaces/README.md",
+        "https://doi.org/10.46298/dmtcs.1261",
+        "https://arxiv.org/abs/2006.15250"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; no numerical score or grade assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 scope assessment of formalization contribution only; based on project scope/priority audit and linked prior results, not fresh end-to-end Lean replay or mathematical priority certification."
     },
     "formalizations/zhang-li-uniform-prime-trees": {
       "grade": "D",
@@ -1483,17 +1694,31 @@
       "previous_preliminary_total": null
     },
     "papers/brietzke-catalan-conjectures": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
-      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 45,
+      "dimensions": {
+        "difficulty": 10,
+        "originality": 15,
+        "importance": 9,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 1
+      },
+      "total": 45,
+      "basis": "Literal C14 refutation and corrected signed sum, C15 unconditional proof. Classical Pascal multisections are prior, not a novel general technique.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/brietzke-catalan-conjectures"
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/brietzke-catalan-conjectures/README.md",
+        "https://cs.uwaterloo.ca/journals/JIS/VOL27/Brietzke/bri3.pdf#page=18",
+        "https://oeis.org/A039598/internal"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; no numerical score or grade assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/brualdi-cao-goldwasser-permutation-forcing-disproof": {
       "grade": "P",
@@ -1794,6 +2019,33 @@
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional six-dimension research-value assessment based on the original conjecture, its 2025 restatement, the reviewed manuscript, the complete Lean source package, and independent Python checks. Global priority remains provisional."
     },
+    "papers/cichacz-froncek-dihedral-magic-squares": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 59,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 18,
+        "importance": 11,
+        "reach": 9,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "total": 59,
+      "basis": "Universal symbolic cores and concentric bordering close missing congruence classes and strengthen to identity-constant linear magic squares; published two problems, specialist scope.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/cichacz-froncek-dihedral-magic-squares/README.md",
+        "https://doi.org/10.1016/j.disc.2026.115447",
+        "https://doi.org/10.61091/um129-22"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
     "papers/cko2024-spiral-vortex-sheets": {
       "grade": "P",
       "assessment": "provisional",
@@ -1903,6 +2155,33 @@
         "O": "not assessed; total below threshold"
       },
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Assess after the first CI/release and full proof review. Exclude the prior Conjecture 2.4 construction from novelty credit."
+    },
+    "papers/deng-hampton-wang-coorbital-asymmetry": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 15,
+        "importance": 12,
+        "reach": 11,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 62,
+      "basis": "Uniform all-even real s>=2 existence via chamber minimization and antisymmetric kernel perturbation; Newtonian s=3 all-even theorem prior. No credit for s<2; Lean only integer-exponent custom-field version.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/deng-hampton-wang-coorbital-asymmetry/README.md",
+        "https://arxiv.org/abs/2203.00163",
+        "https://doi.org/10.5281/zenodo.24051852"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/diko-mazak-circulant-ecd": {
       "grade": "P",
@@ -2148,6 +2427,33 @@
       "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
       "previous_grade": "A",
       "previous_preliminary_total": null
+    },
+    "papers/eqmom-skewed-stability": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 63,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 12,
+        "reach": 10,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 63,
+      "basis": "Nondegenerate two-node skewed equilibrium criterion, sharp skewness obstruction and stable mixture; extends even-kernel theorem. Degenerate branches excluded, manuscript errata and integral-to-matrix bridge limit confidence.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/eqmom-skewed-stability/README.md",
+        "https://doi.org/10.1137/23M157911X",
+        "https://arxiv.org/abs/2306.07945"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/erdos-1110": {
       "grade": "P",
@@ -2532,6 +2838,59 @@
       "previous_grade": "P",
       "previous_preliminary_total": null
     },
+    "papers/florez-hosoya-conjecture13": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 50,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 16,
+        "importance": 8,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 2
+      },
+      "total": 50,
+      "basis": "Universal literal refutation and corrected endpoint length-seven obstruction plus nondivisor and prime-Lucas classifications. Prior length-three case excluded; general composite classification open.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/florez-hosoya-conjecture13/README.md",
+        "https://cs.uwaterloo.ca/journals/JIS/VOL17/Florez/florez3.pdf"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
+    "papers/folster-connect-four-strengthened-occupancy": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 43,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 12,
+        "importance": 8,
+        "reach": 7,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "total": 43,
+      "basis": "New fixed-height recurrence and all-fixed-m asymptotic with explicit rate; Conjecture 4.6, base bound and immediate arbitrary-schedule splitting prior. Explicit rate not separately Lean formalized.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/folster-connect-four-strengthened-occupancy/README.md",
+        "https://doi.org/10.61091/jcmcc131-04",
+        "https://github.com/LuminaBench/solved-conjectures/tree/aef8a4a7fbb399358cd3453c510f00357a8c17c7/solves/column-splitting"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
     "papers/forbidden-sum-complementary": {
       "grade": "P",
       "assessment": "provisional",
@@ -2669,6 +3028,33 @@
       "previous_grade": "A",
       "previous_preliminary_total": 73
     },
+    "papers/grinberg-mao-group-necklaces": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 56,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 14,
+        "importance": 11,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "total": 56,
+      "basis": "General conjugacy-invariant K twisted quotient and inverse-closed K bracelet formulas; identity-product bracelet count and numerical coprime identity prior. Credit quotient bijections and general counting scope only.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/grinberg-mao-group-necklaces/README.md",
+        "https://arxiv.org/abs/2405.08937",
+        "https://github.com/the-omega-institute/trureturing/commit/601fcd5853768a331e9c4414c24027705cf37713"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
     "papers/higher-order-fib-convolutions": {
       "grade": "P",
       "assessment": "provisional",
@@ -2756,17 +3142,31 @@
       "assessment_scope": "Provisional six-dimension research-value assessment; full stated theorem is Lean verified, with only propext, Classical.choice and Quot.sound. Mathematical priority remains provisional; no external recognition claimed."
     },
     "papers/hyqmom-dissipativeness-rigidity": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
-      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 16,
+        "importance": 12,
+        "reach": 10,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 60,
+      "basis": "New necessity gamma=1 and high-Mach instability, sufficiency and characteristic polynomial prior. Final journal text unavailable for priority comparison; actual Fourier eigenvalue limit not Lean verified.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/hyqmom-dissipativeness-rigidity"
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/hyqmom-dissipativeness-rigidity/README.md",
+        "https://arxiv.org/abs/2406.13931",
+        "https://doi.org/10.1007/s10955-026-03706-y"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; no numerical score or grade assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/ikhlef-eschouf-blidia-bplus-critical": {
       "grade": "P",
@@ -2821,6 +3221,33 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional estimate for independent strengthened theorem, excluding prior conjecture disproof; priority and verification separately tracked."
+    },
+    "papers/ke-kiechle-cyclotomic-overlaps": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 50,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 16,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 50,
+      "basis": "General witness-transfer proof of exceptional-prime containment extending special cases; mathematical bridge in TeX, actual norms/prime ideals absent from Lean. Focused nearring result.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/ke-kiechle-cyclotomic-overlaps/README.md",
+        "https://doi.org/10.61091/um128-17",
+        "https://arxiv.org/abs/2307.07303"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/kim-five-vortex-stability": {
       "grade": "P",
@@ -3069,20 +3496,31 @@
       "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
     },
     "papers/luca-fibonacci-discriminant-even-k": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: a provisional first proof is scoped to the corrected even-k branch of Luca's Conjecture 1.2; the odd branch is not established and the Lean package does not formalize the discriminant theorem.",
-      "review_note": "Perform the six-dimension O.W.L. assessment after the even-k scope and Lean coverage have been independently reviewed.",
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 17,
+        "importance": 11,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 62,
+      "basis": "Corrected even formula and revised odd-branch p-adic cluster valuation argument, including reviewed precision corrections. Table already suggested corrected even values. Discriminant itself not formalized; priority remains provisional.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/luca-fibonacci-discriminant-even-k",
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/luca-fibonacci-discriminant-even-k/README.md",
         "https://www.fq.math.ca/Papers/59-4/luca10142020.pdf",
-        "https://doi.org/10.1080/00150517.2021.12427503",
         "https://math.colgate.edu/~integers/s1/s1.pdf"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; partial mathematical result only, no Lean-priority claim, no numerical score assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/lucchini-generating-graph": {
       "grade": "P",
@@ -3393,30 +3831,31 @@
       "assessment_scope": "Provisional six-dimension estimate for the mathematical result only; the MathOverflow index snapshots disagree about answer counts, and the claim is not certified worldwide. No Lean verification credit."
     },
     "papers/mo338730-helfgott-words-ranks": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: global counting injection and unrestricted theorem not independently assessable; finite/rank-boundary checks do not justify rating full candidate.",
-      "review_note": "Check global counting injection and unrestricted theorem.",
-      "scope_review_date": "2026-12-04",
-      "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo338730-helfgott-words-ranks",
-        "https://mathoverflow.net/questions/338730/words-and-ranks"
-      ],
-      "projected_total": 68,
-      "projected_grade": "A",
-      "projected_dimensions": {
-        "difficulty": 20,
-        "originality": 18,
-        "importance": 12,
-        "reach": 10,
-        "history_attention": 4,
-        "method_innovation": 4
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 40,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 8,
+        "importance": 8,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 2
       },
-      "projection_basis": "Projected value if unrestricted signed ribbon-graph counting injection and general theorem are established; no completed rating yet.",
-      "projection_date": "2026-12-04",
-      "assessment_date": "2026-12-06"
+      "total": 40,
+      "basis": "Scope-limited assessment of the supported algebraic/Lean core: off-diagonal rank reduction and explicit boundary-color encoding. Diagonal completion and Cohn–Lempel equality have prior antecedents. Global dual-tree injection and unrestricted count remain proof candidate; no credit for resolving Problem 2.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo338730-helfgott-words-ranks/README.md",
+        "https://mathoverflow.net/questions/338730/words-and-ranks",
+        "https://arxiv.org/abs/0903.4405"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/mo343351-cyclicality-index-3": {
       "grade": "A",
@@ -3497,6 +3936,33 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/mo459636-parafinite-congruences": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 62,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 12,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "total": 62,
+      "basis": "Both questions resolved in finite finitary languages: universal Sigma03 upper bound and explicit Pi02-hard algebra via continuous reduction. Syntactic congruence prior, countable-language extension not separately Lean formalized.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo459636-parafinite-congruences/README.md",
+        "https://mathoverflow.net/questions/459636",
+        "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-459636.lean"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/mo466063-epi-sourced-ar-sequences": {
       "grade": "D",
@@ -3614,18 +4080,58 @@
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional six-component research-value estimate from the manuscript, original MO problem, and targeted priority search; not independent peer review or global priority certification."
     },
-    "papers/mo511568-adjunction-residues": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
-      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+    "papers/mo507808-ufd-polynomial-descent": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 53,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 16,
+        "importance": 10,
+        "reach": 7,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 53,
+      "basis": "Inseparable characteristic-two conic counterexample; classical Nagata and linear disjointness tools. Separable case prior, no general iff for inseparable extensions. Concrete UFD and field embedding not formalized end-to-end.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo511568-adjunction-residues"
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo507808-ufd-polynomial-descent/README.md",
+        "https://mathoverflow.net/questions/507808/descent-of-isomorphisms-between-quotients-of-polynomial-algebras",
+        "https://stacks.math.columbia.edu/tag/09IC"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; no numerical score or grade assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
+    "papers/mo511568-adjunction-residues": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 58,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 16,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 58,
+      "basis": "New stabilization dichotomy and torsion-free act counterexample using anchor counts and coends; ordinary cocompletion prior. Full tower induction is manuscript-only; Q1 not a complete classification.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo511568-adjunction-residues/README.md",
+        "https://mathoverflow.net/questions/511568/iterated-free-extensions-of-categories-by-adjunction-residues"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/mo511777-derived-brick-nakayama": {
       "grade": "P",
@@ -3715,17 +4221,113 @@
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Assess the six O.W.L. dimensions after repository CI replay. Do not award end-to-end Lean credit: no concrete mod(A) category, Ext vector-space sequence, or algebraic-group/orbit geometry is formalized. The 2n bound is already stated in MathOverflow 514150. Related literature also includes Bautista–Pérez (2006) and Smalø (2007) on top-plus-first-syzygy determination for rigid modules; this is a different invariant from top-plus-socle."
     },
     "papers/mo514527-int-construction-biproducts": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: the project is indexed in the research README but has not received a completed six-component O.W.L. assessment.",
-      "review_note": "Perform the six-dimension assessment after reviewing the current project scope and evidence.",
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 39,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 10,
+        "importance": 8,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "total": 39,
+      "basis": "Specific graded F2 no-shift product counterexample via prime dimension five; general nonpreservation and off-diagonal obstruction prior. Denominator quantifier defect and missing categorical bridge exclude broader claims.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo514527-int-construction-biproducts"
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo514527-int-construction-biproducts/README.md",
+        "https://mathoverflow.net/questions/514527",
+        "https://arxiv.org/abs/math/0604542",
+        "https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1676.pdf"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; no numerical score or grade assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
+    "papers/mo515405-abelian-pgroup-orbit-poset": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 58,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 10,
+        "reach": 9,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 58,
+      "basis": "Complete exponent-gap classification of distributivity, Young-lattice product, and explicit minimal obstructions; specialist algebraic structure theorem, recent question.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo515405-abelian-pgroup-orbit-poset/README.md",
+        "https://mathoverflow.net/questions/515405/automorphism-orbits-of-subgroups-of-abelian-p-groups",
+        "https://arxiv.org/abs/2511.00433"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
+    "papers/mo515722-tensor-contraction-recovery": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 56,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 15,
+        "importance": 11,
+        "reach": 10,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 56,
+      "basis": "Global surjectivity reduction to (1,1), finite projectivity of torsionless quotient and noncoherent-ring free-module witness. Dual-basis theory prior; unrestricted injectivity classification excluded.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo515722-tensor-contraction-recovery/README.md",
+        "https://mathoverflow.net/questions/515722/when-are-contractions-enough-to-recover-a-tensor-element-fully"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
+    "papers/mo516137-adequate-bezout-good-factorization": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 56,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 17,
+        "importance": 11,
+        "reach": 9,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 56,
+      "basis": "Ideal-radical good factorization iff adequacy plus dimension <=1, with rank-two obstruction; classical valuation construction and prior Jacobson-radical results excluded.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo516137-adequate-bezout-good-factorization/README.md",
+        "https://mathoverflow.net/questions/516137/",
+        "https://arxiv.org/abs/2610.23799",
+        "https://arxiv.org/abs/1604.05922"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/mo516263-simplicial-hodge-torsion": {
       "grade": "P",
@@ -3756,6 +4358,60 @@
       ],
       "assessment_date": "2026-12-07",
       "assessment_scope": "Provisional scope-based assessment from the submitted manuscript, source-level Lean coverage audit, 5/5 Python verification suites, current MathOverflow page and targeted literature/GitHub searches. Mathematical priority is not globally certified; Lean compilation is distinct from semantic coverage."
+    },
+    "papers/mo516580-infinite-vt-core-graph": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 55,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 17,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 55,
+      "basis": "Explicit finite-degree infinite Cayley core, exact dihedral endomorphisms via C5 lifting, distinct counts and sign locks. Countable-degree solutions prior; recent specialist question.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo516580-infinite-vt-core-graph/README.md",
+        "https://mathoverflow.net/questions/516580"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
+    "papers/mo518476-triangular-line-defect": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 53,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 16,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 53,
+      "basis": "Exact all-coupling spectral band and detachment thresholds for particular lattice defect; guided-spectrum theory prior. Erratum respected, Hilbert-space spectral bridge not formalized.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/mo518476-triangular-line-defect/README.md",
+        "https://mathoverflow.net/questions/518476",
+        "https://arxiv.org/abs/1612.05458",
+        "https://doi.org/10.7153/oam-2020-14-40"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/modularity-edit-distance": {
       "grade": "P",
@@ -3923,6 +4579,33 @@
       "assessment_scope": "Provisional research-value estimate from project summary and selected project README; no independent proof or priority audit.",
       "previous_grade": "P",
       "previous_preliminary_total": null
+    },
+    "papers/odd-moment-hyperbolicity": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 59,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 16,
+        "importance": 12,
+        "reach": 9,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "total": 59,
+      "basis": "M=5 global MM hyperbolicity and eta rigidity via SOS and explicit ray. Restrict all-order credit to supported algebraic pieces; manuscript general-order mean differs from source, so no unconditional credit for unbridged general closure. Lean polynomial identities only.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/odd-moment-hyperbolicity/README.md",
+        "https://arxiv.org/abs/2606.26032",
+        "https://publications.rwth-aachen.de/record/1035026"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/odd-power-perm-max": {
       "grade": "P",
@@ -4223,21 +4906,61 @@
       "previous_grade": "P",
       "previous_preliminary_total": null
     },
-    "papers/po4-battery-locality-partial-bounds": {
-      "grade": null,
-      "assessment": "pending",
-      "preliminary_total": null,
-      "dimensions": null,
-      "basis": "Pending: scoped partial PO4 advance; assess after the restricted-class proof scope and Lean coverage are reviewed.",
-      "review_note": "Perform the six-dimension O.W.L. assessment separately from mathematical/Lean priority; official PO4 remains open.",
+    "papers/pn6-three-copy-sld": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 69,
+      "dimensions": {
+        "difficulty": 19,
+        "originality": 19,
+        "importance": 14,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 4
+      },
+      "total": 69,
+      "basis": "Exact three-copy attainability certificate and one/two-copy obstruction for the same model, beyond prior two-copy example. Novel rational certificate construction within known separability criterion; corrected model/POVM derivations not end-to-end Lean. Recent proposed question, no official acceptance.",
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not eligible; total below 90"
+      },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/po4-battery-locality-partial-bounds",
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/pn6-three-copy-sld/README.md",
+        "https://openquantumproblems.com/np/PN6",
+        "https://arxiv.org/abs/2208.07386v4",
+        "https://arxiv.org/abs/2609.35975v1"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
+    "papers/po4-battery-locality-partial-bounds": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 14,
+        "importance": 13,
+        "reach": 10,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "total": 60,
+      "basis": "Restricted anticommuting/intersecting-support bounds and ancilla-free charger ceiling; general exponent remains open. Mathew lower construction and commuting bound, and weighted FKS theorem prior. Only scalar/parity core formalized.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/po4-battery-locality-partial-bounds/README.md",
         "https://openquantumproblems.com/np/PO4",
         "https://arxiv.org/abs/2609.06104v1",
         "https://doi.org/10.1007/BF01303202"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Pending; partial mathematical result and scoped auxiliary Lean package only, no numerical score assigned."
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/pomaro-icosahedral-60-vortex": {
       "grade": "P",
@@ -4519,6 +5242,33 @@
       },
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Perform the six-dimension O.W.L. assessment after the first collection CI replay and independent source audit."
     },
+    "papers/sgswlme-hyperbolicity": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 66,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 12,
+        "reach": 12,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "total": 66,
+      "basis": "General-order commuting-algebra symmetrization, sharp minimal regularization, spectral formula and skewed K=1 extension to prior linear case. Reusable structural framework; Lean master excludes nonreal pairs/Jordan chains but does not explicitly give complete real eigenbasis.",
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/sgswlme-hyperbolicity/README.md",
+        "https://arxiv.org/abs/2607.14750",
+        "https://doi.org/10.1137/20M1360736"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
     "papers/shahbaznejad-kazemi-pelayo-middle-power-dom": {
       "grade": "P",
       "assessment": "provisional",
@@ -4545,6 +5295,61 @@
       "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
       "previous_grade": "P",
       "previous_preliminary_total": null
+    },
+    "papers/shallit-beatty-frobenius": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 63,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 12,
+        "reach": 10,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 63,
+      "basis": "General irrational-slope tail Frobenius asymptotic with bounded error, beyond prior Wythoff slopes; rational obstructions clarify domain. Sustained specialist Beatty/Frobenius literature; not a major cross-field breakthrough.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/shallit-beatty-frobenius/README.md",
+        "https://arxiv.org/abs/2103.10904",
+        "https://arxiv.org/abs/2402.08331"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
+    "papers/shannon-ollerton-conjecture-5": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 43,
+      "dimensions": {
+        "difficulty": 9,
+        "originality": 14,
+        "importance": 9,
+        "reach": 6,
+        "history_attention": 4,
+        "method_innovation": 1
+      },
+      "total": 43,
+      "basis": "First explicit proof of exact Bernoulli recurrence using coefficient extraction from known EGF; independent finite checks and prior EGF excluded. Prior authors recorded difficulty; method itself standard.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/shannon-ollerton-conjecture-5/README.md",
+        "https://www.fq.math.ca/Papers/59-1/shannon04022020.pdf",
+        "https://math.colgate.edu/~integers/w105/w105.pdf",
+        "https://www.fq.math.ca/Papers1/60-5/hendel.pdf"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/sharp-separable-amplification-rank-three": {
       "grade": "O",
@@ -4600,6 +5405,34 @@
       },
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Assess after the project-specific priority and verification review."
     },
+    "papers/so2-lindblad-witnesses": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 60,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 16,
+        "importance": 13,
+        "reach": 9,
+        "history_attention": 3,
+        "method_innovation": 3
+      },
+      "total": 60,
+      "basis": "Explicit two-entry dual witness and common-spectral-shape two-bath open-region no-go; numerical SDP limitations prior. All-N extension conditional; physical model bridges outside Lean. Scoped witness target, not universal classification.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/so2-lindblad-witnesses/README.md",
+        "https://openquantumproblems.com/np/SO2",
+        "https://arxiv.org/abs/2602.01794",
+        "https://arxiv.org/abs/2105.12091"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
     "papers/sparse-perfect-pebbling": {
       "grade": "P",
       "assessment": "provisional",
@@ -4654,6 +5487,32 @@
       "previous_grade": "P",
       "previous_preliminary_total": null
     },
+    "papers/sundarrajan-murugan-gap-vertex-petersen": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 52,
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 17,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "total": 52,
+      "basis": "Full generalized Petersen gap-vertex classification with two exceptional graphs, covering open nonbipartite cases; existing bipartite cases excluded. Specialized constructive graph-labeling result.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/sundarrajan-murugan-gap-vertex-petersen/README.md",
+        "https://doi.org/10.61091/ars168-08"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+    },
     "papers/susanto-distance-irregular-trees": {
       "grade": "P",
       "assessment": "provisional",
@@ -4678,6 +5537,34 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/swme-entropy-obstruction": {
+      "grade": "P",
+      "assessment": "provisional",
+      "preliminary_total": 54,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 14,
+        "importance": 11,
+        "reach": 9,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 54,
+      "basis": "Scoped Hessian entropy obstruction for listed models/orders; beta N=2 range and uniqueness excluded, N=2 regularity caveat retained. Prior SWLME energy result excluded; abstract differentiation hypotheses in Lean.",
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not eligible; total below 90"
+      },
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/swme-entropy-obstruction/README.md",
+        "https://arxiv.org/abs/2505.17216",
+        "https://arxiv.org/abs/2602.06513",
+        "https://arxiv.org/abs/2602.02247"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/taletskii-pereyra-distance2-mdis": {
       "grade": "P",

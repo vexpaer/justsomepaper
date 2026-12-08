@@ -1,6 +1,6 @@
 # Lean development status — 2026-12-08
 
-**307 distinct named theorems have passed module builds and kernel axiom audits at successful checkpoints.** The full paper is not yet formalized, and the latest combined branch is not certified green. No change to main or the mathematical release.
+**345 distinct named theorems have passed module builds and kernel axiom audits at successful checkpoints.** The full paper is not yet formalized, and the latest combined branch is not certified green. No change to main or the mathematical release.
 
 | Module | Audited theorems | Successful CI |
 | --- | ---: | --- |
@@ -24,7 +24,10 @@
 | Hermitian | 10 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47859644481/job/146769954127) |
 | Phase | 7 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47859644481/job/146769954431) |
 | Operator | 15 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/47863357078/job/146783052096) |
-| **Total** | **307** | |
+| Lie | 11 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/48059363749/job/147453110844) |
+| RowPolar | 9 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/48059363749/job/147453110881) |
+| Adjoint | 18 | [CI](https://github.com/vexpaer/justsomepaper/actions/runs/48059363749/job/147453111088) |
+| **Total** | **345** | |
 
 ## Verified scope and boundaries
 
@@ -46,15 +49,17 @@ Additional certified scope: exact cubic contraction kernel decomposition, actual
 
 The actual mixed-input output L2 operator norm is now verified: the maximum over all positive semidefinite trace-one input matrices equals the pure-input Rayleigh maximum, hence `whOperatorMax n = tSq n / 2^n`. This is an unconditional equivalence, not yet the exact all-copy value.
 
+The actual U(3) conjugation-to-infinitesimal invariance bridge, arbitrary-row Haar cancellation, and the real orthogonal eight-dimensional adjoint representation with its tensor powers and integrability have also passed their separate builds and kernel audits.
+
 ## Active candidates (not counted as verified)
 
-- QutritLie and QutritAdjoint: latest repairs address the remaining linearity and finite trace sum errors; corrected commits await fresh CI.
-- QutritRowPolar and QutritResidual: arbitrary-row Haar cancellation and general symmetric kernel orthogonality; fixed explicit entry conjugation, basis evaluation and finite sum order after reading failed CI.
+- QutritResidual: general symmetric kernel orthogonality, now built on independently audited arbitrary-row Haar cancellation; repairs to integral addition and finite summation await CI.
 - QutritActualCalibration: actual norming Gram marginals and symmetric contraction-kernel residual.
 - QutritCalEval: exact cubic determinant evaluation, derivative via the actual unitary adjugate, and the determinant-twisted residual formula.
-- QutritFixedCube, QutritTraceNorm and QutritHaarThird: genuine adjoint cube invariant classification, rational trace-cycle normalization certificates and third Haar projector.
+- QutritFixedCube, QutritTraceNorm and QutritHaarThird: genuine adjoint cube invariant classification and third Haar projector. Corrected raw trace-cycle square norms to 20/3 and 12 (previous candidate constants were incorrect).
 - QutritLowerInvariant and QutritHaarLower: first and second invariant classifications via explicit commutator spanning, and corresponding genuine Haar moment formulas.
-- QutritFramePair: arbitrary complete orthonormal traceless Hermitian frame trace Parseval and pair marginal relation; proof of transport to arbitrary singular bases and the zero-sum Casimir bound remain.
+- QutritFramePair: arbitrary complete orthonormal traceless Hermitian frame trace Parseval and pair marginal relation; fixed remaining binding and reassociation errors.
+- QutritCasimirTrace and QutritSymmetricSum: actual imaginary trace tensor coefficient contraction and symmetric-pair coordinate reduction to the audited Casimir bound; independently checked all 1296 integer coefficient identities outside Lean, but Lean CI is pending. Arbitrary frame coordinate transport and SVD are not yet closed.
 
 ## Full-paper verification acceptance criteria
 
@@ -64,4 +69,4 @@ The actual mixed-input output L2 operator norm is now verified: the maximum over
 4. State and prove the unconditional full all-copy norm theorem, including the operator-norm and mixed-input equivalence for the actual channel.
 5. Audit the final main theorem and all dependencies, and require green CI on the exact final commit before any full Lean Verified claim, merge or release.
 
-Latest code checkpoint: `d273c042403095bc951fe4a8e51957d69a988af0`. [Operator audit](https://github.com/vexpaer/justsomepaper/actions/runs/47863357078/job/146783052096). [Recent candidate CI](https://github.com/vexpaer/justsomepaper/actions/runs/47873107510). The certified count refers only to successful module checkpoints above, not to unverified candidate code or the full final commit.
+Latest code checkpoint: `ae9f289073dadfe4c0d27dc1dcccc51a6f838a02`. [Latest successful Lie/RowPolar/Adjoint checkpoints](https://github.com/vexpaer/justsomepaper/actions/runs/48059363749). [Casimir candidate CI](https://github.com/vexpaer/justsomepaper/actions/runs/48059879020). The certified count refers only to successful module checkpoints above, not to unverified candidate code or the full final commit.

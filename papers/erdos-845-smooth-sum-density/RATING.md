@@ -20,3 +20,5 @@
 **v1.4 refinement:** generic nonexistence of natural density below \(1+\sqrt{593}/9\), two positive-density atoms, a mixed absolutely continuous/atomic limit law, and a finite compactness characterization of density one extend the original classification. The project remains one provisional O/92 entry. The two optimal endpoints are not determined.
 
 **v1.5 refinement:** a positive-density atom at \(3^{46}/2^{71}\) strengthens both optimal-spread lower bounds, and the scale jump at \(C=18/5\) is now explicit. These extend the same provisional O/92 project without resolving either exact threshold.
+
+**v1.6 refinement:** both limiting spread thresholds are at least \(2^{21}/3^{12}\), with a closed obstruction at \(3.946\) and two further positive-density atoms. It also removes the countable resonance exceptions below \(1+\sqrt5\). This strengthens the one existing provisional O/92 project. It does not determine the exact constants.

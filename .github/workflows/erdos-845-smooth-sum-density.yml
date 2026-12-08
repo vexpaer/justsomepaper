@@ -31,6 +31,8 @@ jobs:
           diff -u atoms-expected.txt replay-atoms.txt
           python3 verify_followup.py > replay-followup.txt
           diff -u followup-expected.txt replay-followup.txt
+          python3 verify_deep_profile.py > replay-deep.txt
+          diff -u deep-expected.txt replay-deep.txt
       - name: Check the scoped Lean seed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,7 +64,9 @@ jobs:
           pdflatex -interaction=nonstopmode -halt-on-error phase-jumps.tex
           pdflatex -interaction=nonstopmode -halt-on-error stronger-density-obstruction.tex
           pdflatex -interaction=nonstopmode -halt-on-error stronger-density-obstruction.tex
-          zip -q erdos-845-smooth-sum-density-v1.5.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex nearcritical.tex Snug845Seed.lean snug_boris_certificate.py snug_general.py snug_power2.py snug_optimize.py verify_phase.py numerics.py phase-expected.txt seed-expected.txt populations.tex Snug845PopulationSeed.lean verify_populations.py populations-expected.txt extremal.tex verify_lift.py lift-expected.txt atoms.tex verify_atoms.py atoms-expected.txt phase-jumps.tex stronger-density-obstruction.tex verify_followup.py followup-expected.txt
+          pdflatex -interaction=nonstopmode -halt-on-error near-four-obstruction.tex
+          pdflatex -interaction=nonstopmode -halt-on-error near-four-obstruction.tex
+          zip -q erdos-845-smooth-sum-density-v1.6.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex nearcritical.tex Snug845Seed.lean snug_boris_certificate.py snug_general.py snug_power2.py snug_optimize.py verify_phase.py numerics.py phase-expected.txt seed-expected.txt populations.tex Snug845PopulationSeed.lean verify_populations.py populations-expected.txt extremal.tex verify_lift.py lift-expected.txt atoms.tex verify_atoms.py atoms-expected.txt phase-jumps.tex stronger-density-obstruction.tex verify_followup.py followup-expected.txt near-four-obstruction.tex verify_deep_profile.py deep-expected.txt
       - uses: actions/upload-artifact@v4
         with:
           name: erdos-845-smooth-sum-density
@@ -75,7 +79,8 @@ jobs:
             papers/erdos-845-smooth-sum-density/atoms.pdf
             papers/erdos-845-smooth-sum-density/phase-jumps.pdf
             papers/erdos-845-smooth-sum-density/stronger-density-obstruction.pdf
-            papers/erdos-845-smooth-sum-density/erdos-845-smooth-sum-density-v1.5.0.zip
+            papers/erdos-845-smooth-sum-density/near-four-obstruction.pdf
+            papers/erdos-845-smooth-sum-density/erdos-845-smooth-sum-density-v1.6.0.zip
   release:
     needs: verify
     if: github.ref == 'refs/heads/main'
@@ -86,11 +91,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: erdos-845-smooth-sum-density
-      - name: Publish version 1.5.0
+      - name: Publish version 1.6.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=erdos-845-smooth-sum-density-v1.5.0
+          tag=erdos-845-smooth-sum-density-v1.6.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" paper.pdf nearcritical.pdf populations.pdf extremal.pdf atoms.pdf phase-jumps.pdf stronger-density-obstruction.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "The exact density threshold for short smooth sums v1.5.0" --notes "Two new positive-density atoms: 8192/2187 and 3^46/2^71 (approximately 3.7536002984). Every smaller ratio misses a positive proportion, strengthening both the density-one and eventual universal lower bounds. An explicit upward jump at normalized target 5/9 for ratio 18/5 is at least 3^-15. The exact density-one and eventual universal thresholds remain open. New finite certificates are replayed in exact Python; earlier scoped Lean verification is unchanged."
+          gh release create "$tag" paper.pdf nearcritical.pdf populations.pdf extremal.pdf atoms.pdf phase-jumps.pdf stronger-density-obstruction.pdf near-four-obstruction.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "The exact density threshold for short smooth sums v1.6.0" --notes "Both spread thresholds are in [2^21/3^12, 4], with lower endpoint approximately 3.94616147418. Two new positive-density atoms occur at 3^29/2^44 and 2^21/3^12. There is an explicit closed obstruction at 3.946. Natural density fails without resonance exceptions on 3 < C < 1+sqrt(5). The finite threshold for a specified residue admits an exact polynomial-time algorithm. The exact limiting thresholds remain open. New finite certificates are replayed in exact Python; earlier scoped Lean verification is unchanged."

@@ -1,0 +1,242 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\ldens}{\underline d}
+\title{Positive-density obstructions near spread four in Erd\H{o}s Problem 845}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For representations by distinct $3$-smooth summands, both
+the density-one and eventual universal spread thresholds lie in
+$[2^{21}/3^{12},4]$, where $2^{21}/3^{12}=3.94616147418\ldots$.
+This exact spread occurs as the optimal spread with positive lower
+density, as does $3^{29}/2^{44}$. We also give a closed obstruction
+at $3.946$ and an exact polynomial-time algorithm for the finite
+phase threshold of a specified residue. Natural density fails at
+every ratio $3<C<1+\sqrt5$, with no arithmetic exceptions.
+\end{abstract}
+
+Write $\rho(n)$ for the least spread (largest divided by smallest
+summand) in a representation of $n$ by distinct $2^i3^j$, $i,j\ge0$.
+Erd\H{o}s's original density-zero question was answered negatively by
+van Doorn and Everts \cite{vd} at spread $6$. Its quantitative
+follow-up asks for the smallest bound sufficient for almost all
+integers or for all sufficiently large integers. Those are distinct
+thresholds. The companion proofs \cite{profile,prior} give the common
+upper bound $4$ and the previous common lower bound
+$3^{46}/2^{71}=3.7536002984\ldots$.
+
+\begin{theorem}\label{th:atoms}
+For $D_5=3^{29}/2^{44}$ and $D_6=2^{21}/3^{12}$,
+\[
+ \ldens\{n:\rho(n)=D_5\}\ge\frac{1}{600\cdot3^{308}},
+ \qquad
+ \ldens\{n:\rho(n)=D_6\}\ge\frac{1}{600\cdot3^{447}} .
+\]
+Consequently any bound $C<D_6$ misses a positive proportion of
+integers, and neither of the two thresholds can be below $D_6$.
+In addition the closed bound $C=1973/500=3.946$ itself has upper
+density at most $1-1/(600\cdot3^{447})$ of covered integers.
+We do not decide coverage at $D_6$ or equality of the two thresholds.
+\end{theorem}
+
+\begin{proof}
+Use target scale $V_k=k2^k/\log3$, so for $t=n/V_k$ the limiting
+target band at phase $x$ is $[x,(C-2)x]$ \cite{profile}. The finite
+tests use rational coins $2^i3^j$ with $i\in\mathbb Z$, $0\le j<h$,
+viewed modulo $3^h$ by inverting powers of two. The entries $R_i$
+below are the specified ternary residues; the line breaks in their
+decimal expansions are only for typesetting.
+\begin{align*}
+ R_5={}&\texttt{124117620368554376111317876470820130219364376254742906713463966}\\[-1mm]
+       &\texttt{828560568364338282742367057765352965581273430841784322301207817}\\[-1mm]
+       &\texttt{458153066882314528652},\\
+ R_6={}&\texttt{877838848211956079262036649302351670664330810266133911047525258}\\[-1mm]
+       &\texttt{204759616877651209428865206059230402800645014862047421871847457}\\[-1mm]
+       &\texttt{527555635697400737414270070458543221995582513547784142234042860}\\[-1mm]
+       &\texttt{344019524622430604770622}.
+\end{align*}
+The data for the exclusion and lock checks are
+\[
+\begin{array}{r|r|c|c|r|r}
+  &h&[A,B]&x_0& \text{lock height}&\text{lock population}\\ \hline
+ D_5&308&[.529,.531]&3^{36}/2^{58}&81&4\\
+ D_6&447&[.549,.551]&3^{14}/2^{24}&28&4
+\end{array}
+\]
+For each row, throughout the whole \emph{closed} phase interval
+$[A/(D_i-2),B]$, the required residue $R_i$ is absent from sums in
+the \emph{strict} window $[x,D_i x)$ through height $h$.
+For $D_5$ the finite test uses 892 coins and 631 equality or
+open-cell samples; for $D_6$ it uses 1318 coins and 891 samples.
+The endpoints and all internal walls $w,w/D_i$ must be checked even
+for the strict window, since the least summand is included.
+The verifier follows two exact routines independently: explicit
+low-row subset sums, filtered by the next ternary digit, and
+arithmetic-interval endpoints computed by the carry recurrence of
+\cite{profile}. It checks that the two agree at every visited row.
+
+The closed fixed phases $x_0$ lock after a radix-two row, with
+\[
+\begin{aligned}
+ R_5\bmod3^{81}&=321390173818988259353655010963292065576,\\
+ R_6\bmod3^{28}&=2558567588242 .
+\end{aligned}
+\]
+The lock criterion from \cite{atoms} guarantees p-adic survival
+for every extension of these prefixes. The smaller target intervals
+$[a,b]=[.5291,.5309]$ and $[.54905,.55095]$ are strictly interior
+to the outer intervals and to the closed bands of the respective
+$x_0$. By endpoint concentration and the phase-localization theorem
+in \cite{profile}, all strict-window representations in the progression
+$n\equiv 2^kR_i\pmod{3^h}$ are excluded, and the closed fixed phase
+attains all but $o(V_k)$ of the integers in that progression and
+inner target band. Strict versus closed bounds in the limiting
+target inequalities cause no ambiguity because of these margins.
+Thus there are $(b-a)V_k/3^h+o(V_k)$ exact optima on this band.
+Since $V_{k+1}/V_k\to2$, the lower density is at least
+$(b-a)/(2b\,3^h)>1/(600\cdot3^h)$.
+
+For the additional closed obstruction use $C=1973/500$,
+$[A,B]=[.549,.551]$, $h=447$, and $R_6$.
+A separate \emph{closed} replay in $[A/(C-2),B]$ checks 1318
+coins and 1735 wall or open-cell samples, with no survivors.
+The same counting argument with the smaller target band rules out
+the displayed positive proportion. The result at $D_6$ does not
+claim a closed obstruction there, since the exact-optimum integers
+are represented in the closed window at $D_6$.
+\end{proof}
+
+\begin{theorem}
+For every $3<C<1+\sqrt5$, the integers of optimal spread at
+most $C$ have no natural density. There is no excluded set of
+arithmetic resonances in this interval.
+\end{theorem}
+
+\begin{proof}
+The proof uses the one-sided scale-profile jump formula of
+\cite{jumps}. In the units $t=n/V_k$, component starts of a
+residue's covered set lie in $(1/C)\mathcal W$, and ends lie
+in $(C-2)\mathcal W$, where
+$\mathcal W=\{2^i3^j:i\in\mathbb Z,\ j\ge0\}$.
+At a knot not shared by the two sets, all residue
+contributions have the same sign. This remains true if the
+sets intersect at \emph{other} knots, by the pure-jump
+derivative theorem.
+
+Let $t_L=2/C$ and $t_R=(C-2)/2$. The hypothesis gives
+$1/2<t_R<t_L$. For $t$ sufficiently close to $t_L$ from
+below, every eligible phase $x\in[t/(C-2),t]$ lies strictly
+between $1/2$ and $2/C$. Its zeroth row, consisting of
+dyadic powers in $[x,Cx]$, contains only $1$. Hence the
+residue $2\bmod3$ cannot occur. At the fixed phase $2/C$,
+the zeroth row instead includes $1,2$ and admits residue
+$2$. For a positive measure of extensions of this residue,
+the phase survives: from any positive finite population one
+can choose successive digits attaining ceiling updates to
+reach arbitrarily large population length by the positive
+drift for $C>3$, then use the bounded-increment late-death
+estimate \cite{profile}. This fixed phase covers targets
+immediately to the right of $t_L$. Thus a positive measure
+of residues give an upward jump at $t_L$.
+
+Similarly, for $t$ just above $t_R$ every eligible phase
+lies in $(1/2,2/C)$, so residue $2\bmod3$ is absent. The
+fixed closed phase $1/2$ has zeroth row including $1/2$
+and $1$; the former has residue $2\bmod3$. A positive
+measure of extensions survive and give a downward jump at
+$t_R$.
+
+If $C(C-2)\notin 2^{\mathbb Z}3^{\mathbb Z}$, neither
+knot is shared. Otherwise write $C(C-2)=2^\alpha3^\beta$,
+with $\alpha,\beta$ integers. If $\beta>0$, the upward
+knot $t_L=2/C$ cannot also belong to $(C-2)\mathcal W$,
+since that would require a negative 3-exponent there.
+If $\beta<0$, the downward knot $t_R=(C-2)/2$ cannot
+belong to $(1/C)\mathcal W$, for the analogous reason.
+Finally $\beta=0$ is impossible, because $3<C(C-2)<4$
+contains no power of two. In all cases an uncancelled
+nonzero jump remains in the average profile.
+A natural density would force the profile to be constant
+almost everywhere, by \cite{profile}. This proves the claim.
+\end{proof}
+
+\begin{proposition}
+Given height $h$, a ternary residue, and a rational target $t$
+in a fixed compact positive range, the smallest feasible closed
+ratio in a fixed bounded rational search interval with lower
+endpoint greater than $3$ is computable in polynomial bit
+complexity and is rational, if it exists. With a fixed rational
+target band in place of a point, the smallest ratio covering
+the full band has degree at most two and is again computable
+in polynomial bit complexity. In each case the algorithm uses
+$O(h^2\log(h+2))$ arithmetic operations on numbers of polynomial
+bit size, or degree-two algebraic numbers represented exactly.
+\end{proposition}
+
+\begin{proof}
+The lower phase is between two fixed positive constants throughout
+the combined ratio and target ranges. There are only $O(h)$ weights
+between the extreme admissible coin cutoffs, with $O(h)$ bits per
+weight. Each nonempty feasible prefix subset with least and greatest
+coins $\ell,u$ admits a phase for target $t$ precisely when
+\[
+ C\ge u/\ell,\qquad u/C\le t\le(C-2)\ell.
+\]
+This follows by intersecting the phase interval $[u/C,\ell]$
+with the target-imposed interval $[t/(C-2),t]$. The empty
+subset, when congruent to the prescribed residue, imposes no
+additional constraint. In the one-target case all thresholds
+are therefore among the rational values $u/\ell$, $u/t$,
+$2+t/\ell$, or a search endpoint. In the band case, as $C$
+varies the active target intervals can only change their covering
+status when one turns on, when an endpoint crosses a target-band
+endpoint, or when the order of two opposing interval endpoints
+switches. The last condition is $C(C-2)=u/\ell$, so accounts
+for a degree-two candidate. The quotient $u/\ell$ is a $2,3$-unit
+with 3-exponent of size $O(h)$ and only $O(1)$ admissible 2-exponents
+per 3-exponent in any fixed compact positive range of the quotient.
+There are accordingly $O(h)$ distinct candidates of either type;
+they can be generated without listing the subsets or all coin pairs.
+
+At a candidate ratio, enumerate the $O(h)$ endpoints and cells
+of the phase partition. The carry recurrence computes feasibility
+for each cell in $O(h)$ arithmetic operations for this single
+residue. For a feasible phase cell with closure $[x_l,x_r]$,
+the corresponding targets form the interval
+$[x_l,(C-2)x_r]$. Closed feasibility at the boundaries is retained
+since every coin allowed on the interior persists at the endpoint
+where equality holds. Singleton wall cells are also checked.
+Take the union of the resulting intervals and test coverage.
+Binary search is valid because both coin feasibility and the target
+band for each phase are monotone in $C$. Arithmetic comparisons
+of degree-two candidates and dyadic coins are exact. This does not
+apply the complexity bound to a simultaneous test of all $3^h$
+residues or to a limiting threshold as $h\to\infty$.
+\end{proof}
+
+The finite checks are executable exact arithmetic; no new Lean
+verification is claimed. The limiting arguments are paper proofs.
+
+\begin{thebibliography}{9}
+\bibitem{vd} W. van Doorn and A. R. F. Everts,
+\emph{Smooth sums with small spacings}, arXiv:2511.04585.
+Original problem and discussion: \url{https://www.erdosproblems.com/845}.
+\bibitem{profile} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums: a radix population
+process and an almost-everywhere obstruction}, \texttt{populations.tex}.
+\bibitem{atoms} X. Wang (with AI assistance),
+\emph{Atoms in the optimal-spread law for smooth sums}, \texttt{atoms.tex}.
+\bibitem{jumps} X. Wang (with AI assistance),
+\emph{Log-periodic jumps and nonexistence of natural density for short smooth sums},
+\texttt{phase-jumps.tex}.
+\bibitem{prior} X. Wang (with AI assistance),
+\emph{A larger positive-density obstruction for Erd\H{o}s Problem 845},
+\texttt{stronger-density-obstruction.tex}.
+\end{thebibliography}
+\end{document}

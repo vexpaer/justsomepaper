@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\IR}{IR}
+\DeclareMathOperator{\supp}{supp}
+\title{Upper irredundance in products of complete multipartite graphs}
+\author{Ximing Wang\\\small With AI assistance}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the upper irredundance number of a direct product of arbitrary complete multipartite graphs equals its independence number. This resolves the unbalanced conjecture of Alon and Defant and the remaining balanced cases of Burcroff's conjecture. We refine the private-neighbor rank bound by a tensor orthogonality quotient and combine it with rank-nonincreasing compression and Boolean complement completion. The proof gives a strict replacement theorem for products of at least three factors with at least three parts each. We give an exact formula for the common graph parameter and an explicit vertex boundary profile when each factor has a part containing at least half its vertices.
+\end{abstract}
+
+\section{Statement and setup}
+The direct product has vertex set the product of the factor vertex sets; two vertices are adjacent if they are adjacent in every factor. For an irredundant set $S$, each vertex with a neighbor in $S$ must have an external private neighbor, adjacent to that vertex and no other element of $S$. An isolated vertex in the induced subgraph may witness its own irredundance. Write $S=L\sqcup U$ for the isolated and nonisolated vertices in $S$, respectively.
+
+\begin{theorem}
+If $G$ is a finite direct product of complete multipartite graphs, then
+\[
+\IR(G)=\Gamma(G)=\alpha(G).
+\]
+If the product has at least three factors with at least three parts each, and no other factors, every nonindependent irredundant set is strictly smaller than some independent set. Given the factor partitions and an irredundant set, the independent set of no smaller cardinality can be constructed in time polynomial in the explicit product size.
+\end{theorem}
+The equality settles Alon--Defant's Conjecture 1.2 and hence their Conjecture 1.1, the balanced conjecture of Burcroff \cite{AD,B}. In the balanced case Alon--Defant established the equality outside a list of 37 exceptions. This also yields the older upper domination assertion of Defant--Iyer \cite{DI} by the general inequalities $\alpha\le\Gamma\le\IR$.
+
+In a product with a one-part factor there are no edges. Empty graphs and the one-vertex nullary product are immediate. For a bipartite graph with sides $A,B$, take all of $L$, all of $U\cap A$ and one external private neighbor for each vertex of $U\cap B$. These are distinct, are not adjacent to $L$, and the non-$L$ vertices lie in $A$. This handles any factor with two parts. A single complete multipartite graph is immediate: if a nonindependent irredundant set meets two parts, the private neighbor for either of two vertices in different parts must have all the other selected vertices in its own part. Consequently such a set has size at most two; in a complete graph it has size at most one. Below, assume $d\ge2$ factors, each with at least three parts.
+
+Index part sizes in factor $i$ as $w_i(0)\ge w_i(1)\ge\cdots>0$. Map each vertex to its word $x$ of part indices; adjacency means disagreement in every coordinate. A word represents a cell of $\prod_i w_i(x_i)$ vertices.
+
+\section{An orthogonality quotient}
+In $E=(\mathbb Q^2)^{\otimes d}$ put $v(x)=\bigotimes_i(1,x_i)$, and equip $E$ with the tensor product of the two-dimensional determinant pairings. Its bilinear form $B$ is nondegenerate and satisfies $B(a,b)=(-1)^d B(b,a)$. We have
+\[
+ B(v(x),v(y))=\prod_i(y_i-x_i),
+\]
+which is nonzero exactly for adjacent part-words. Let $W$ be the span of the vectors belonging to $L$ and let $r=\dim W$. The subspace $W$ is totally isotropic, so $W\subset W^\perp$ and the induced pairing on $W^\perp/W$ is nondegenerate of dimension $2^d-2r$. The vectors of $U$ and of their distinct external private neighbors both lie in $W^\perp$. Pairing these lists gives a diagonal matrix with nonzero diagonal. Thus
+\begin{equation}\label{rank}
+ |U|\le 2^d-2r.
+\end{equation}
+This charges two dimensions per isolated-span direction in the separable rank argument of \cite[Theorem 1.3]{AD}.
+
+\section{Rank-nonincreasing compression}
+Let $F$ consist of the distinct part-words of $L$. Its cell weight is at least $|L|$, and any two of its words agree in some coordinate. In one coordinate compress each fiber of size $m$ to $\{0,\ldots,m-1\}$, increasing its cell weight. Agreement is preserved: if two background words disagree everywhere, their two original nonempty fibers necessarily were the same singleton, and are now both $\{0\}$.
+
+This operation does not increase tensor rank. In the selected coordinate write the tensor space as $\mathbb Q^2\otimes E'$. Let $A$ be the span of background tensors of nonempty fibers and let $C$ be the span of those of size at least two. Projection onto the first coefficient maps the old span onto $A$; its kernel contains $(0,1)\otimes C$ by differences within fibers. The compressed span is exactly $(1,0)\otimes A\oplus(0,1)\otimes C$, so its dimension is at most the old dimension. Repetition terminates at a coordinatewise downset $F'$, since every nontrivial compression strictly decreases the sum of all entries of its words.
+
+Let $D$ be the downset of supports of $F'$, where $\supp(x)=\{i:x_i>0\}$. Each support in $D$ supplies the corresponding $0/1$ word in $F'$. Its tensor belongs to the basis built from $(1,0),(1,1)$ in each coordinate; hence $|D|\le r$. No two members of $D$ have union $[d]$, since by lowering one of them this would give a complementary pair, and their $0/1$ words would disagree everywhere.
+
+\section{Completion and proof of the theorem}
+Extend $D$ by choosing an inclusion-minimal support $A$ such that neither $A$ nor $A^c$ is present. The strict subsets of $A$ already belong to $D$: otherwise by minimality the complement of a missing strict subset would lie in $D$, forcing $A^c$ into it. Adding $A$ preserves the downset and the absence of complementary pairs. At termination a downset $D^*$ of size $2^{d-1}$ contains one member per pair. All part-words with supports in $D^*$ give an independent set, because any two supports miss a common coordinate.
+
+If $L\ne\emptyset$, the empty support is already in $D$. Each new support contributes at least two vertices: its weight is
+\[
+ W(A)=\prod_{i\notin A}w_i(0)\prod_{i\in A}\sum_{a>0}w_i(a),
+\]
+and it has a nonzero coordinate in a factor with at least two nonzero parts. Thus the independent set has size at least $|L|+2(2^{d-1}-|D|)\ge |S|$ by \eqref{rank}. If $d\ge3$ and $U\ne\emptyset$, some complementary pair remains missing, and a member of that pair has size at least two. First adjoin its down-closure, which maintains the absence of complements because the original downset omitted its complement. This support contributes at least four; the bound is then strict.
+
+If $L=\emptyset$, \eqref{rank} bounds $|S|$ by $2^d$, while a slab fixing one part has size at least $3^{d-1}>2^d$ when $d\ge3$. For $d=2$ such a slab has size at least four if either factor has at least four vertices. It remains to exclude four vertices in $K_3\times K_3$ when $L$ is empty. In the $3\times3$ grid, three selected cells in one row prevent any external private witness for the fourth cell (outside the row). If two cells lie in each of two rows, choose a column common to the two rows' selected columns and a selected cell $v$ outside that column in the first row. To avoid the other selected cell in its row, the witness for $v$ must use that common column but another row, in which it is either selected or sees the other selected cell of the second row. Otherwise the row counts, and by transposing also the column counts, are $(2,1,1)$. If the doubled row and column meet in a selected cell, the four cells are equivalent to $(0,0),(0,1),(1,0),(2,2)$ and the last cell has no external private neighbor. If the intersection is unselected, the cells are $(0,1),(0,2),(1,0),(2,0)$ and a putative private neighbor of $(0,1)$ in column 2 sees one of $(1,0),(2,0)$. This completes the proof. The compression potential and the at most $2^d$ Boolean masks both have size polynomial in the explicit product size.
+
+\section{Exact values and extremizers}
+Put $p_i=w_i(0)/|V(H_i)|$ and $H=\{i:p_i\ge 1/2\}$, assuming no one-part factor. Compression and completion of independent sets show that their maximum normalized size is the maximum product probability of an increasing self-dual Boolean family on the coordinates lying in a largest part. If $H\ne\emptyset$, let $h(B)=\prod_{i\in B}p_i\prod_{i\in H\setminus B}(1-p_i)$ for $B\subseteq H$. Then
+\[
+ \frac{\alpha(G)}{|V(G)|}=\sum_{\{B,H\setminus B\}}\max\{h(B),h(H\setminus B)\},
+\]
+summing once per pair. Indeed, raise the outside biases to $1/2$; an increasing family can only gain. Then its pair weights are bounded by the larger heavy-coordinate orientation. On the original biases choose exactly that orientation on $H$, ignoring all other coordinates. This is a monotone log-odds threshold, with ties resolved in favor of containing any fixed coordinate of $H$.
+
+If $H=\emptyset$, the value is $p=\max_i p_i$. For completeness, set $\kappa=\log_2(1/p)>1$ and use the nonzero support downset. Its measure is bounded by the homogeneous $(1-p)$-biased measure, which is at most $(|D|/2^d)^\kappa$. Induct over the slices of a downset using
+\[
+ p a^\kappa+(1-p)b^\kappa\le ((a+b)/2)^\kappa\qquad(0\le b\le a).
+\]
+For $0<x=b/a\le1$, the quotient $((1+x)^\kappa-1)/x^\kappa$ is decreasing, by differentiation, and is at least $2^\kappa-1$. Since $|D|\le2^{d-1}$ the bound is $p$, attained by a slab. Equality in the slice inequality forces the slices to be identical or the upper one empty, so a maximizing compressed family is a full slab. When each factor has at least three parts, reversing compression preserves this description: non-slab coordinates had full or empty fibers, and in the slab coordinate the singleton fiber must be constant on the connected graph of backgrounds (any two words have a common neighbor, obtained by differing from both coordinatewise). The largest-part fraction of the slab is $p$.
+
+The product-measure problem on intersecting families goes back to \cite{Fish}; its at-most-two-dominant-coordinate case is also discussed in \cite{WF}, with stronger results for multiple intersection. We use only one intersection. We do not claim novelty of the classical low-bias case.
+
+\section{A dominant-part boundary profile}
+Alon--Defant's Boolean boundary reduction \cite[Section 4]{AD} states that for a compressed family on support downset $D$, the open-neighborhood weight is $\sum_{A\in D}W(A^c)$. Indeed a word of support $B$ has a neighbor precisely when the canonical word of support $B^c$ is present. Compression cannot increase boundary weight: above each background, the set of neighboring symbols is empty, all symbols but one common singleton, or the full alphabet; compression in the latter two cases can only shrink the total weight. Filling support cells leaves the boundary unchanged. If each $p_i\ge1/2$, order supports $A_j$ by decreasing $W(A_j)$, ties by increasing cardinality. Prefixes are downsets, and $W(A)W(A^c)$ is constant. For minimum required size $\nu |V(G)|$, the shortest prefix whose weight reaches this threshold also minimizes neighborhood weight: fewer masks cannot reach it and the same ordering takes cheapest boundary weights. This gives the explicit profile $|V(G)|^{-1}\sum_{j\le r}W(A_j^c)$ for that prefix length $r$, even where the folding hypothesis of \cite[Theorem 1.4]{AD} fails.
+
+\begin{thebibliography}{9}
+\bibitem{AD} N. Alon and C. Defant, Isoperimetry, stability, and irredundance in direct products, \emph{Discrete Math.} 343 (2020), 111902. \href{https://arxiv.org/abs/1904.02595}{arXiv:1904.02595}.
+\bibitem{B} A. Burcroff, Domination parameters of the unitary Cayley graph of $\mathbb Z/n\mathbb Z$. \href{https://arxiv.org/abs/1809.04769}{arXiv:1809.04769}.
+\bibitem{DI} C. Defant and S. Iyer, Domination and upper domination of direct product graphs, \emph{Discrete Math.} 341 (2018), 2742--2752. \href{https://arxiv.org/abs/1708.01305}{arXiv:1708.01305}.
+\bibitem{Fish} P. Fishburn, P. Frankl, D. Freed, J. Lagarias and A. Odlyzko, Probabilities for intersecting systems and random subsets of finite sets, \emph{SIAM J. Algebraic Discrete Methods} 7 (1986), 73--79. \href{https://doi.org/10.1137/0607009}{DOI:10.1137/0607009}.
+\bibitem{WF} Y. Wu and L. Feng, The Suda--Tanaka--Tokushige conjecture for $\mathbf p$-biased intersecting families. \href{https://arxiv.org/abs/2606.26521}{arXiv:2606.26521}.
+\end{thebibliography}
+\end{document}

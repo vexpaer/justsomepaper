@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**170 research paper directories · 40 independent formalizations · 210 indexed projects**
+**171 research paper directories · 40 independent formalizations · 211 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 2 |
+| 🐦‍🔥 **O** | 90–100 | Dumbledore's phoenix — from the ashes, a little impossible magic. | 3 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 15 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 104 |
@@ -82,10 +82,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 466063 — epi-sourced Auslander–Reiten sequences](papers/mo466063-epi-sourced-ar-sequences/) | Provisional first explicit Type $A_n$ criterion (classical hook/cohook specialization) and elementary Artin-algebra obstructions; no general classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo466063-epi-sourced-ar-sequences-v1.0.0) | [![MO466063](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo466063-epi-sourced-ar-sequences.yml?branch=main&label=MO%20466063)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo466063-epi-sourced-ar-sequences.yml) Python + manuscript + Lean model CI configured; original Lean ZIP recovered, Gemini build reported; combinatorial/abstract model only. | 🐇 **D** |
 | [MO 514150 — i-rigid modules as open orbits](papers/mo514150-irigid-modules/) | Universal obstruction sequence and projective-to-injective homotopy-rigidity criterion, self-duality and sharp examples; the $2n$ bound is already in the question. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514150-irigid-modules-v1.0.1) | [![MO514150](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514150-irigid-modules.yml?branch=main&label=MO%20514150)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514150-irigid-modules.yml) Partial abstract Lean and combinatorial encodings only; no concrete mod(A) or orbit geometry. | 🐈 **P** |
 
-### Graph theory (47)
+### Graph theory (48)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Alon–Defant — Upper irredundance of multipartite graph products](papers/alon-defant-multipartite-irredundance/) | Provisional first complete proof of Conjecture 1.2 for arbitrary part sizes, settling all 37 balanced cases; strict replacement and exact parameter formula. | v1.0.0 (release workflow) | Mathematical proof; finite replay; not Lean-formalized. | 🐦‍🔥 **O** |
 | [Taletskii–Pereyra Problem 5.1 (k=2)](papers/taletskii-pereyra-distance2-mdis/) | 🟡 Provisional first proof of γ₂(n)=Θ(√n); deterministic finite-field construction, all n≥2. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/taletskii-pereyra-distance2-mdis-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/taletskii-pereyra-distance2-mdis-lean.yml) Gemini-reported 16/16; exact master theorem inspected. | 🥚 Pending |
 | [Bock et al. (2023) — majority edge-coloring conjecture disproof](papers/bock-majority-edge-coloring-disproof/) | Provisional first disproof via the 5-wheel; parity obstruction, infinite connected counterexample family, and exact wheel classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bock-majority-edge-coloring-disproof-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bock-majority-edge-coloring-disproof-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/bock-majority-edge-coloring-disproof-lean.yml) Supplied 16/16 build; CI pending. Planarity, 3-connectivity and minimum-order proof outside the Lean main statements. | 🥚 Pending |
 | [MO 516580 — Infinite vertex-transitive core graph](papers/mo516580-infinite-vt-core-graph/) | 🟡 Provisional first finite-degree construction and exact dihedral endomorphism classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo516580-infinite-vt-core-graph-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo516580-infinite-vt-core-graph-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo516580-infinite-vt-core-graph-lean.yml) Supplied full build reported; CI replay configured. | 🥚 Pending |

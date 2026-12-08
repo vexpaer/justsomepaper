@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "policy_version": "1.2",
-  "assessment_date": "2026-12-07",
-  "assessment_note": "169 tracked entries rated; 12 tracked Pending. 181 projects represented in ratings.json. Provisional internal assessments; no quotas.",
+  "assessment_date": "2026-12-08",
+  "assessment_note": "170 tracked entries rated; 12 tracked Pending. 182 projects represented in ratings.json. Provisional internal assessments; no quotas.",
   "weights": {
     "difficulty": 25,
     "originality": 25,
@@ -12,7 +12,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 2,
+    "O": 3,
     "E": 4,
     "A": 15,
     "P": 104,
@@ -821,6 +821,35 @@
       ],
       "assessment_date": "2026-12-04",
       "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
+    },
+    "papers/alon-defant-multipartite-irredundance": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 90,
+      "dimensions": {
+        "difficulty": 22,
+        "originality": 23,
+        "importance": 18,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Full proof of the published unbalanced Alon–Defant conjecture using private-neighbor rank quotients and rank-preserving Boolean completion; all 37 balanced residual cases, strict replacement, exact parameter formula, and dominant-part boundary profile. No credit for earlier rank bound or classical low-bias result.",
+      "total": 90,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: published unbalanced conjecture and balanced/upper-domination specializations fully resolved, with constructive extensions"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1904.02595",
+        "https://arxiv.org/abs/1809.04769",
+        "https://arxiv.org/abs/1708.01305",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/RATING.md"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Finite direct products with arbitrary, potentially unequal multipartite part sizes. Complete mathematical proof, not Lean-formalized; priority provisional."
     },
     "papers/barry-hall-wayne-vortex-instability": {
       "grade": "D",

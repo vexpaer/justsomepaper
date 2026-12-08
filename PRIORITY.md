@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Alon–Defant — upper irredundance of arbitrary multipartite graph products](papers/alon-defant-multipartite-irredundance/PRIORITY.md): mathematics 🟡 provisional first full proof of Conjecture 1.2, including Burcroff’s 37 residual balanced cases; no Lean artifact or formalization-priority claim.
+
 - [Shallit 2021 — tail Beatty Frobenius conjecture](papers/shallit-beatty-frobenius/PRIORITY.md): mathematics 🟡 provisional first full irrational-slope limit and bounded-error strengthening; Lean 🟡 provisional first complete formalization. Wythoff special cases and prior sumset results credited.
 
 - [MO 516263 — Hodge-isospectral finite simplicial complexes](papers/mo516263-simplicial-hodge-torsion/PRIORITY.md): mathematics 🟡 provisional first affirmative construction; Lean 🟡 partial first formalization, not end-to-end. Related prior art: Bartel–Page (2016) on manifolds, Duval–Klivans–Martin (2009) on simplicial matrix-tree theory, and Parzanchevski–Rosenthal (2012) on simplicial spectra/homology. The MathOverflow question had no public answer at the 2026-12-07 check; no direct equivalent was found in targeted literature or repository searches.

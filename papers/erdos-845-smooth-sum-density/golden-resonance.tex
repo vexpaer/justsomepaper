@@ -17,8 +17,7 @@ scale profile has a downward jump greater than $1/250$ at the
 coincident-knot ratio $C=1+\sqrt5$. Natural density fails on
 $(3,1+\sqrt5]$ and on a right neighborhood of its endpoint.
 For $3<C<2^{21}/3^{12}$ it fails at all rational ratios; the
-possible exceptions form a relatively closed, countable, nowhere
-dense set of irrational quadratic numbers. The proof at the
+possible exceptions form a finite set of irrational quadratic numbers. The proof at the
 coincident knot uses a finite exact computation with a uniform
 tail bound. The two optimal coverage thresholds are unchanged.
 \end{abstract}
@@ -89,7 +88,7 @@ $(p_L-p_R-B)/3$.
 
 Here is the exact calculation, including a tail majorant.
 In row $j\ge1$ write $L_j=3^js_j$ for the smallest weight,
-$s_j$ a power of two, and $r_j=s_{j-1}/s_j\in\{1,2\}$.
+$s_j$ a power of two, and $r_j=s_{j-1}/s_j\in\{2,4\}$.
 There are one or two weights; their subset sums run from
 $0$ to $(Q_j-1)L_j$, with $Q_j=2$ or $4$.
 Given previous population $n>0$, the admissible count is
@@ -174,11 +173,9 @@ for the lower bound. This gives $(p_L-p_R-B)/3>1/250$.
 \end{proof}
 
 \begin{theorem}\label{th:structure}
-In $(3,D)$ every rational $C$ fails natural density. The set of
-possible natural-density ratios there is relatively closed and
-countable with empty interior, and consists only of irrational
-quadratics. Natural density also fails on an open neighborhood
-of $C_0$.
+In $(3,D)$ every rational $C$ fails natural density.
+The only possible exceptions are irrational quadratics with
+$C(C-2)\in 2^{\mathbb Z}3^{\mathbb Z}$.
 \end{theorem}
 
 \begin{proof}
@@ -196,65 +193,82 @@ supported on $\{2,3\}$, so one is $1$. But $1<C/2<2$ rules
 out $A=1$ and $E=1$, and $3/2<C/2<2$ rules out $A-E=1$.
 Thus every resonance in $(3,4)$ is an irrational quadratic,
 and is not an atom of the spread law \cite{atoms}.
-This proves the rational assertion and countability.
-
-For relative closedness, suppose $C_i\to C$ and $F_{C_i}$
-is linear for every $i$. At a resonance $C$, the absence of an
-atom in the limiting spread distribution gives continuity of
-$F_C(z)$ in $C$ for every fixed $z$. It first gives continuity
-on an octave; multiplicative periodicity, or comparison with
-a compact union of octaves and a negligible interval at zero,
-gives it for every $z$. Equivalently, the jump in the measure
-of represented targets at a given $z$ is bounded by that on
-finitely many whole octaves, plus an arbitrarily small remainder.
-Pointwise limits of linear functions are linear.
-
-For a nonresonant $C$ approached from above the same conclusion
-uses right continuity of the limiting law (or compactness of
-the closed phase tests). From below, the pointwise limit is the
-integrated \emph{strict} profile at $C$. To justify this
-identification, use finite determination simultaneously on
-compact phase and ratio ranges bounded away from $3$.
-Through height $h$ the configurations of $O(h)$ weights
-are cut out by $x=w$ and $Cx=w$; the number of cells, walls and
-intersections is polynomial in $h$. The uniform exponential
-fixed-phase late-death estimate from \cite{profile,jumps}
-and the union bound thus give an almost surely finite common
-determination height. This applies to strict upper endpoints
-as well, by the same population drift and increment bounds.
-An eligible strict phase in a finite surviving test has positive
-margin for its chosen upper coins. For almost every target of
-its target interval the band inequalities are also strict.
-Decreasing $C$ slightly preserves these margins and therefore
-preserves survival. The reverse inclusion follows by
-monotonicity. Integration on compact ranges and trimming the
-interval near zero proves the claim.
-
-The integrated strict profile cannot be linear at a nonresonant
-$C<D$. At the finite height each feasible subset with min $l$
-and max $u$ gives the phase interval $(u/C,l]$, hence the same
-target endpoint sets as in the closed test, up to the inclusion
-or exclusion of endpoints. The pure-jump proof of \cite{jumps}
-therefore applies, with the same single-sign conclusion at
-each endpoint off resonance. At phase $1$ a positive measure
-of units survives the strict test: $1$ is allowed and the
-successive upper rounding and positive-drift argument of
-\cite{jumps} applies to the strict layouts. Doubling is ergodic
-on each ternary valuation shell; the positive-measure
-survival event on every shell follows by scaling by powers
-of $3$, exactly as for the closed profile. Thus a constant
-strict profile could only be $1$, contrary to the positive
-deficit even for the closed ratio $C<D$. Hence a sequence
-of linear profiles cannot converge to a nonresonant $C$ from
-either direction. This proves relative closedness, and the
-countable closed exceptional set is nowhere dense.
-
-Finally $C_0$ is not an atom, so choose two $z$ at which the
-ratios $F_{C_0}(z)/z$ differ by Theorem~\ref{th:golden}.
-Their inequality persists near $C_0$ by the same continuity.
+This proves the rational assertion and the quadratic restriction.
 \end{proof}
 
-\clearpage
+\begin{theorem}\label{th:finite}
+Only finitely many spread ratios in $(3,D)$ can have natural
+density. In particular the possible exceptional irrational
+quadratics in Theorem~\ref{th:structure} do not accumulate even
+at the endpoints of that interval. Natural density fails on an open
+neighborhood of $C_0$.
+\end{theorem}
+
+\begin{proof}
+Ratios at or below $C_0$ in the stated interval have already
+been excluded. For $C_0\le C<D$ there is a single $\delta>0$
+such that
+\[
+ \int_0^1(1-\theta_C(t))\,dt\ \ge\ \delta.
+\]
+Indeed, every ratio $C<D$ excludes all exact-$D$ optima, whose
+lower natural density is positive by \cite{near}. Take
+$0<\delta<1$ no larger than this lower density. Removing
+$[0,\delta/4)$ from the integral loses at most $\delta/4$.
+Thus for each~$C$, on a set of residues of Haar measure
+at least $3\delta/4$, the uncovered part of $[\delta/4,1]$
+has positive measure, by Fubini and the length bound $1$.
+
+For almost every residue its covered set at $C_0$ has positive
+measure somewhere in $(0,\infty)$. This is the phase-$1$ and
+ternary-shell ergodicity argument of \cite{jumps}; it does not
+require nonresonance. By compact exhaustion there is one
+compact target interval $I$ containing $[\delta/4,1]$ in its
+interior such that fewer than $\delta/4$ of residues have no
+positive covered measure on $I$ at $C_0$. The same bound holds
+uniformly for larger ratios, by monotonicity. Consequently for
+each $C_0\le C<D$ at least $\delta/2$ of residues have both
+covered and uncovered positive measure on $I$.
+
+Use a compact phase range containing every eligible phase
+for $(t,C)\in I\times[C_0,D]$ in its interior. By the uniform
+finite-determination argument above, the common residue
+height $H(r)$ has an exponential tail over this whole
+range: through any height $h$ the configurations of $O(h)$
+weights are cut out by $x=w$ and $Cx=w$, giving polynomially
+many configurations including boundary cases. The uniform
+exponential fixed-phase late-death bound from \cite{profile}
+and the union bound apply over all these configurations.
+Choose $H_0$ such that $\Pr(H>H_0)<\delta/4$.
+Then at least $\delta/4$ of residues have a genuine component
+endpoint in the interior of $I$ decided by height $H_0$.
+Indeed, there the covered set is a finite union of intervals
+and has both covered and uncovered positive measure.
+Let $N_0\ge1$ be the number of weights of ternary exponent
+less than $H_0$ in the fixed compact annulus of relevant
+weights. Each of those genuine jumps belongs to one of
+at most $2N_0$ oriented knots, so one knot and orientation
+has mass at least $\delta/(8N_0)$, at each fixed $C$.
+
+Choose $H_1\ge H_0$ with $\Pr(H>H_1)<\delta/(8N_0)$.
+For the average profile to be constant, the chosen oriented
+jump must be cancelled by the opposite orientation at the
+same knot. A contribution from a single residue is at most
+one in absolute value, so the cancelling mass cannot all
+come from residues with $H>H_1$. Thus there must be an
+opposite knot arising from a weight of exponent less than
+$H_1$ in the fixed annulus. This forces
+$C(C-2)=u/l$ for weights $u,l$ from that finite list.
+Each quotient gives at most one admissible $C$. The
+height choices and annulus are uniform in $C$, so this gives
+a finite candidate set, rather than just a countable one.
+The argument does not assert that any such candidate has
+natural density or determine its cardinality.
+The finite candidate set cannot have $C_0$ as an accumulation
+point, and $C_0$ itself was excluded in Theorem~\ref{th:golden}.
+Together with \cite{near}, this gives the asserted neighborhood.
+\end{proof}
+
 \paragraph{Reproduction.}
 From the source directory, compile and run
 \begin{verbatim}

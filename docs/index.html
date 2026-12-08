@@ -10,11 +10,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="tokens.css?v=17">
-  <link rel="stylesheet" href="styles.css?v=17">
-  <script>(function(){try{var t=localStorage.getItem("justsomepaper-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="tokens.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=18">
+  <script>(function(){try{var t=localStorage.getItem("justsomepaper-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");}if(window.location.hash||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("skip-intro");}}catch(e){}})();</script>
 </head>
 <body>
+  <div id="intro-curtain" class="intro-curtain" aria-hidden="true">
+    <img id="intro-img" class="intro-img" src="" alt="" decoding="async">
+    <div class="intro-scrim"></div>
+    <div class="intro-content">
+      <div class="intro-word">justsomepaper</div>
+      <div class="intro-rule"></div>
+      <div id="intro-caption" class="intro-caption"></div>
+    </div>
+  </div>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
@@ -36,12 +45,7 @@
 
   <main id="main-content">
     <section id="top" class="hero">
-      <div id="hero-canvas" class="hero-canvas" aria-hidden="true">
-        <img id="hero-plate-img" class="hero-canvas-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Astronomer_-_1668.jpg?width=1400" alt="" loading="eager" decoding="async">
-        <div class="hero-canvas-veil"></div>
-      </div>
-
-      <div class="container hero-inner">
+      <div class="container">
         <div class="poster-stage" aria-hidden="true">
           <div class="guide-line guide-line--cap"><span class="guide-label">Cap height</span></div>
           <div class="guide-line guide-line--x"><span class="guide-label">x-height</span></div>
@@ -58,11 +62,6 @@
               <a class="btn btn--secondary" href="#owl">O.W.L. ratings</a>
             </div>
           </div>
-        </div>
-
-        <div class="hero-credit">
-          <span id="hero-plate-meta" class="hero-credit-text">The Astronomer — Johannes Vermeer, 1668</span>
-          <button id="hero-plate-next" type="button" class="hero-credit-btn">Switch canvas</button>
         </div>
       </div>
     </section>
@@ -314,7 +313,7 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="reveal.js?v=17" defer></script>
+  <script src="reveal.js?v=18" defer></script>
   <script src="app.js?v=15" defer></script>
 </body>
 </html>

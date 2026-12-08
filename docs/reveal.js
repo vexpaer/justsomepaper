@@ -159,13 +159,17 @@
 
   window.JUSTSOMEPAPER_REFRESH_REVEAL = bindReveals;
 
-  // Randomized Public-Domain Classical Oil Painting fused into Hero Paper Canvas
-  (function initHeroPainting() {
-    var canvasEl = document.getElementById("hero-canvas");
-    var imgEl = document.getElementById("hero-plate-img");
-    var metaEl = document.getElementById("hero-plate-meta");
-    var nextBtn = document.getElementById("hero-plate-next");
-    if (!canvasEl || !imgEl) return;
+  // ~1s Fullscreen Classical Oil Painting Opening Curtain -> Pure Specimen Homepage
+  (function initIntroCurtain() {
+    var curtain = document.getElementById("intro-curtain");
+    var imgEl = document.getElementById("intro-img");
+    var capEl = document.getElementById("intro-caption");
+    if (!curtain) return;
+
+    if (document.documentElement.classList.contains("skip-intro") || motionQuery.matches || !hasGSAP) {
+      curtain.style.display = "none";
+      return;
+    }
 
     var PLATES = [
       {
@@ -180,7 +184,7 @@
       },
       {
         label: "The School of Athens — Raphael, 1509–1511",
-        pos: "50% 56%",
+        pos: "50% 54%",
         src: "https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=1600"
       },
       {
@@ -200,89 +204,41 @@
       }
     ];
 
-    function targetOpacity() {
-      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (window.innerWidth <= 600) return isDark ? 0.24 : 0.2;
-      return isDark ? 0.28 : 0.24;
+    var pick = PLATES[Math.floor(Math.random() * PLATES.length)];
+    if (imgEl) {
+      imgEl.style.objectPosition = pick.pos;
+      imgEl.src = pick.src;
+    }
+    if (capEl) capEl.textContent = pick.label;
+
+    var gsap = window.gsap;
+    var wordEl = curtain.querySelector(".intro-word");
+    var ruleEl = curtain.querySelector(".intro-rule");
+    var done = false;
+
+    function finish() {
+      if (done) return;
+      done = true;
+      curtain.style.display = "none";
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     }
 
-    var currentIdx = Math.floor(Math.random() * PLATES.length);
+    gsap.set(imgEl, { opacity: 0, scale: 1.08 });
+    gsap.set(wordEl, { autoAlpha: 0, y: 18 });
+    gsap.set(ruleEl, { scaleX: 0 });
+    gsap.set(capEl, { autoAlpha: 0, y: 10 });
 
-    function applyPlate(idx, animateSwitch) {
-      var p = PLATES[idx];
-      imgEl.style.objectPosition = p.pos;
-      if (metaEl) metaEl.textContent = p.label;
-      canvasEl.hidden = false;
+    var tl = gsap.timeline({ onComplete: finish });
+    tl.to(imgEl, { opacity: 0.78, scale: 1, duration: 0.95, ease: "power2.out" }, 0)
+      .to(wordEl, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.08)
+      .to(ruleEl, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.22)
+      .to(capEl, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3)
+      .to(curtain, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, 0.95);
 
-      if (animateSwitch && hasGSAP && !motionQuery.matches) {
-        var gsap = window.gsap;
-        gsap.killTweensOf(imgEl);
-        gsap.to(imgEl, {
-          opacity: 0,
-          duration: 0.35,
-          ease: "power2.in",
-          onComplete: function () {
-            imgEl.src = p.src;
-            gsap.fromTo(
-              imgEl,
-              { opacity: 0, scale: 1.05 },
-              { opacity: targetOpacity(), scale: 1, duration: 1.35, ease: "power2.out", clearProps: "opacity" }
-            );
-          }
-        });
-      } else {
-        imgEl.src = p.src;
-      }
-    }
-
-    imgEl.addEventListener("error", function () {
-      canvasEl.hidden = true;
+    curtain.addEventListener("click", function () {
+      tl.kill();
+      gsap.to(curtain, { yPercent: -100, duration: 0.4, ease: "power3.inOut", onComplete: finish });
     });
-
-    applyPlate(currentIdx, false);
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        currentIdx = (currentIdx + 1) % PLATES.length;
-        applyPlate(currentIdx, true);
-      });
-    }
-
-    // Soft ink-soak bloom entrance + subtle scroll drift
-    if (hasGSAP && !motionQuery.matches) {
-      var gsap = window.gsap;
-      var guides = document.querySelectorAll(".hero .guide-line");
-      var posterText = document.querySelector(".poster-word-text");
-      var heroItems = document.querySelectorAll(".hero-headline, .hero-copy-col, .hero-credit");
-
-      var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      gsap.set(imgEl, { opacity: 0, scale: 1.06 });
-      gsap.set(guides, { scaleX: 0, transformOrigin: "left center" });
-      if (posterText) gsap.set(posterText, { autoAlpha: 0, y: 18 });
-      gsap.set(heroItems, { autoAlpha: 0, y: 16 });
-
-      tl.to(imgEl, { opacity: targetOpacity(), scale: 1, duration: 1.8, ease: "power2.out", clearProps: "opacity" }, 0)
-        .to(guides, { scaleX: 1, duration: 0.9, stagger: 0.08 }, 0.15)
-        .to(posterText, { autoAlpha: 1, y: 0, duration: 1.0 }, 0.25)
-        .to(heroItems, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.09 }, 0.45);
-
-      if (window.innerWidth > 600) {
-        gsap.fromTo(
-          imgEl,
-          { yPercent: -4 },
-          {
-            yPercent: 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".hero",
-              start: "top top",
-              end: "bottom top",
-              scrub: true
-            }
-          }
-        );
-      }
-    }
   })();
 
   // Day / Night theme toggle synced via localStorage

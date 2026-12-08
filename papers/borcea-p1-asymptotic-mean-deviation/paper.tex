@@ -26,11 +26,12 @@
 
 \begin{document}
 \maketitle
+\noindent\textbf{Repair draft: main theorem not established.} The statements below are retained as research targets pending rigorous proofs of the auxiliary estimates, large-offset regime and full certificate soundness. See \texttt{REPAIR.md}.\par\medskip
 
 \begin{abstract}
 For a complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge 2$, define its $p$-variance ($1 \le p < \infty$) by $\sigma_p(P) := \inf_{w \in \C} \bigl(\frac{1}{n}\sum_{j=1}^n |z_j - w|^p\bigr)^{1/p}$ and $\sigma_\infty(P) := \inf_{w \in \C} \max_{1 \le j \le n} |z_j - w|$. Borcea's $p$-variance conjectures (Khavinson--Pereira--Putinar--Saff--Shimorin, 2011) assert that for every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ satisfying $|a - \zeta| \le \sigma_p(P)$. By monotonicity of normalized $\ell^p$-norms, the mean deviation case $p=1$ is the strongest member of the entire family ($1 \le p \le \infty$). While Sendov's conjecture ($p=\infty$) and Borcea's quadratic variance conjecture ($p=2$) have been resolved, the case $p=1$ has remained completely open for all $n \ge 4$, including asymptotically for large $n$.
 
-We prove that Borcea's $p=1$ mean deviation conjecture holds for all complex polynomials of degree $n \ge N_0 := 10^{3500}$. By $\ell^p$-norm monotonicity, this simultaneously establishes Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$, resolving the previously open asymptotic regime $p \in [1, 2)$ and tightening the explicit asymptotic threshold for Sendov's conjecture ($p=\infty$) from $10^{200000}$ to $10^{3500}$. Our proof replaces the Hilbert-space centroid and Schoenberg $L^2$ majorization (which fail in $L^1$) by Malamud--Pereira $L^1$ convex majorization around the geometric median $b$, combined with exact variance-sharpened AM--GM decay, a scale-invariant Path~1 / Path~2 dichotomy, quadratic AM--GM and $L^1$ second-moment inequalities, two-sided integration by parts near $r_1 \to 0^+$, and an IEEE-754 hardware directed-rounding (\texttt{FE\_UPWARD}) C99 interval-arithmetic certification across the compact intermediate range $r_1 \in [0.0005, 40]$. No Lean formalization is claimed; all analytic inequalities and hardware-rounded certificates are fully self-contained and reproducible.
+We investigate the claim that Borcea's $p=1$ mean deviation conjecture holds for all complex polynomials of degree $n \ge N_0 := 10^{3500}$. By $\ell^p$-norm monotonicity, this simultaneously establishes Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$, resolving the previously open asymptotic regime $p \in [1, 2)$ and tightening the explicit asymptotic threshold for Sendov's conjecture ($p=\infty$) from $10^{200000}$ to $10^{3500}$. Our proof replaces the Hilbert-space centroid and Schoenberg $L^2$ majorization (which fail in $L^1$) by Malamud--Pereira $L^1$ convex majorization around the geometric median $b$, combined with exact variance-sharpened AM--GM decay, a scale-invariant Path~1 / Path~2 dichotomy, quadratic AM--GM and $L^1$ second-moment inequalities, two-sided integration by parts near $r_1 \to 0^+$, and an IEEE-754 hardware directed-rounding (\texttt{FE\_UPWARD}) C99 interval-arithmetic certification across the compact intermediate range $r_1 \in [0.0005, 40]$. The present repair draft contains unresolved proof obligations; the numerical checks are not an end-to-end mathematical certificate.
 \end{abstract}
 
 \section{Introduction and Main Result}
@@ -72,12 +73,12 @@ Suppose for contradiction that Theorem~\ref{thm:main} fails for a polynomial $P$
 \[
 P(z) = (z - a)\prod_{j=2}^n (z - z_j), \quad \sum_{j=1}^n z_j = \sum_{k=1}^m \zeta_k = 0, \quad \sum_{j=1}^n |z_j - b| = n, \quad |a - \zeta_k| > 1 \;\; (1 \le k \le m),
 \]
-where $b \in \C$ is a geometric median of $\{z_1, \dots, z_n\}$ and $z_1 := a \ge 0$. Set
+where $b \in \C$ is a geometric median of $\{z_1, \dots, z_n\}$ and $z_1 := a \ge 0$. If $a=b$, majorization gives $m^{-1}\sum_k|a-\zeta_k|\le1$, contradicting the normalized counterexample. Thus $a\ne b$. Set
 \[
-\rho := |b|, \qquad c := a - b, \qquad r_1 := |c|, \qquad \hat{c} := \frac{c}{r_1}, \qquad \alpha := \RePart(\hat{c}\, a) = r_1 + \RePart(\hat{c}\, b),
+\rho := |b|, \qquad c := a - b, \qquad r_1 := |c|, \qquad \hat{c} := \frac{c}{r_1}, \qquad \alpha := \RePart(\overline{\hat{c}}\, a) = r_1 + \RePart(\overline{\hat{c}}\, b),
 \]
 \[
-\varepsilon_b := 1 - (r_1 - \alpha) = 1 + \RePart(\hat{c}\, b) \in [0, 2], \qquad q_k := \frac{1}{a - \zeta_k} \in \D, \qquad \mu := \frac{1}{m}\sum_{k=1}^m q_k, \qquad s := \frac{1}{m}\sum_{k=1}^m |q_k|^2 < 1,
+\varepsilon_b := 1 - (r_1 - \alpha) = 1 + \RePart(\overline{\hat{c}}\, b) \in [0, 2], \qquad q_k := \frac{1}{a - \zeta_k} \in \D, \qquad \mu := \frac{1}{m}\sum_{k=1}^m q_k, \qquad s := \frac{1}{m}\sum_{k=1}^m |q_k|^2 < 1,
 \]
 and $v := s - |\mu|^2 \ge 0$, $Z := m c \mu = Z_1 + i Z_2$, $\Gamma := m c^2 \mu_2 := \sum_{k=1}^m c^2 q_k^2$.
 
@@ -100,7 +101,7 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 (a) By the Malamud--Pereira theorem \cite{Per03,Mal05}, the vector of critical points $(\zeta_k)$ is majorized by $(z_j)$ via a doubly stochastic matrix; since $z \mapsto |z - b|$ is convex, $\frac{1}{m}\sum |\zeta_k - b| \le \frac{1}{n}\sum |z_j - b| = 1$.
 (b) By Walsh's two-circle theorem applied to the disk $D(b, R)$ containing a majority of zeros, $|a - b| > n/2$ would force a critical point inside $D(a, 1)$ since $\sum_{j=2}^n |z_j - b| = n - r_1 < n/2$.
 (c) Writing $w_k := a - \zeta_k$ ($|w_k| > 1$, $\frac{1}{m}\sum w_k = a$), we have $\mu - a = \frac{1}{m}\sum \bar{w}_k(|w_k|^{-2} - 1)$, whence $|\mu - a| \le \frac{1}{m}\sum (|w_k| - |w_k|^{-1}) \le \frac{2}{m}\sum (|w_k| - 1) \le \frac{2}{m}\sum (|\zeta_k - b| + r_1 - 1) \le 2 r_1$.
-(d) Cauchy--Schwarz on $1 = \frac{1}{m}\sum q_k w_k$ gives $s^{-1} \le (\frac{1}{m}\sum |w_k|)^2 \le (1 + r_1)^2$. For $r_1 > 1$, $|w_k| \ge \max(1, r_1 - |\zeta_k - b|)$ yields $s \le (r_1+2)/r_1^2$. For $r_1 \le 1$, $|u_k + r_1|^2 - (1 + r_1 x_k)^2 = (|u_k|^2 - 1)(1 - r_1^2) + r_1^2 y_k^2 \ge 0$ for $u_k = \hat{c}(\zeta_k - a)$ forces $\alpha > 0$.
+(d) Jensen's inequality for the convex function $u\mapsto u^{-2}$ on $(0,\infty)$ gives $s=\frac1m\sum_k|w_k|^{-2}\ge(\frac1m\sum_k|w_k|)^{-2}\ge(1+r_1)^{-2}$. For $r_1 > 1$, $|w_k| \ge \max(1, r_1 - |\zeta_k - b|)$ yields $s \le (r_1+2)/r_1^2$. For $r_1 \le 1$, $|u_k + r_1|^2 - (1 + r_1 x_k)^2 = (|u_k|^2 - 1)(1 - r_1^2) + r_1^2 y_k^2 \ge 0$ for $u_k = \overline{\hat{c}}(\zeta_k - a)$ forces $\alpha > 0$.
 (e) Integrating $P'(a - c t)$ over $t \in [0, 1]$ gives $P(a) - P(b) = c P'(a) \int_0^1 F(t)\,dt$; since $P(a)=0$, $|P(b)| = r_1 \prod_{j=2}^n |b - z_j| \le r_1 (\frac{n - r_1}{m})^m$ by AM--GM, and $|P'(a)| = n \prod_{k=1}^m |q_k|^{-1} \ge n s^{-m/2}$.
 (f) Follows from the exact variance-constrained AM--GM maximization of $\prod_{k=1}^m d_k$ subject to $\sum d_k \le m$ and $\sum (d_k - 1)^2 \ge m \rho^2$ (verified in \texttt{verify/}).
 \end{proof}
@@ -108,7 +109,7 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 \section{Analytic Closure of the Two Extreme Regimes}
 
 \subsection{Regime 1: Large Offset $r_1 \in [40, n/2]$ (Theorem~27)}
-For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1^2 s \le 1 + 2/r_1 \le 1.05$ and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) eliminates all $r_1 \in [40, n/2]$ for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
+For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1 s \le 1 + 2/r_1 \le 1.05$ (the corresponding bound for $r_1^2s$ is $r_1+2$) and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) eliminates all $r_1 \in [40, n/2]$ for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
 
 \subsection{Regime 0: Small Offset $r_1 \in (0, 0.0005]$ (Theorems~52, 53, 54)}
 We now prove four elementary closed-form inequalities that completely eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
@@ -140,7 +141,18 @@ Consequently, for every normalized counterexample with $r_1 \in (0, 0.0005]$ (wh
 \end{equation}
 \end{lemma}
 \begin{proof}
-For fixed $d \ge 0$, $f(d, x) := \frac{1}{2}\log(d^2 - 2 r_1 x + r_1^2) - (d - 1) + r_1 x$ has $\partial_x f = r_1(1 - (d^2 - 2 r_1 x + r_1^2)^{-1})$, which attains its maximum over $x \in [-d, d]$ at the endpoints $x = \pm d$. Maximizing $f(d, -d) = \log(d+r_1) - (1+r_1)d + 1$ gives $r_1(1+r_1) - \log(1+r_1) < c_+(r_1) r_1^2$, and maximizing $f(d, +d) = \log|d-r_1| - (1-r_1)d + 1$ at $d = (1-r_1)^{-1} + r_1$ gives $c_+(r_1) r_1^2$. Summing over $w_j = z_j - b$ ($j = 2, \dots, n$) with $\sum_{j=2}^n |w_j| = n - r_1$ and $\sum_{j=2}^n \RePart(\hat{c} w_j) = -n(\alpha - r_1) - r_1$, and using $\ln n \le \ln |P'(a)| = \sum_{j=2}^n \log|c - w_j|$, yields \eqref{eq:t53}.
+Write $r=r_1$, $y_0=|r-w|$ and $d=|w|$. If $y_0=0$ the bound holds in the extended-real sense, so assume $y_0>0$. Since $r x=(d^2+r^2-y_0^2)/2$, the difference between the left side and $(d-1)-rx$ equals
+\[
+\frac{(d-1)^2+r^2}{2}+g(y_0),\qquad
+g(u)=\log u-\frac{u^2-1}{2}.
+\]
+Here $g(1)=0$, $g$ increases on $(0,1]$ and decreases on $[1,\infty)$, by $g'(u)=1/u-u$. Also $|d-r|\le y_0\le d+r$.
+If $1-r\le d\le 1+r$, the expression is at most $r^2$.
+If $d<1-r$, then $y_0\le d+r<1$ and the expression is at most
+$\log(d+r)-(1+r)d+1$. By $\log v\le v-1$ applied to $v=(1+r)(d+r)$, this is at most $r(1+r)-\log(1+r)$.
+If $d>1+r$, then $y_0\ge d-r>1$ and the expression is at most
+$\log(d-r)-(1-r)d+1$. Applying the same logarithm inequality to $v=(1-r)(d-r)$ bounds this by $-\log(1-r)-r(1-r)$.
+The latter bound dominates $r^2$ since $-\log(1-r)\ge r$, and dominates the former since $\log((1+r)/(1-r))\ge 2r$ (integrate $2/(1-u^2)\ge2$ from $0$ to $r$). This proves the scalar inequality, including its interior maximum case. The series $c_+(r)=1+\sum_{k\ge2}r^{k-2}/k$ gives $c_+(r)\le 3/2+r/[3(1-r)]$, which implies both numerical constants in the statement. Summing over $w_j = z_j - b$ ($j = 2, \dots, n$) with $\sum_{j=2}^n |w_j| = n - r_1$ and $\sum_{j=2}^n \RePart(\overline{\hat{c}} w_j) = -n(\alpha - r_1) - r_1$, and using $\ln n \le \ln |P'(a)| = \sum_{j=2}^n \log|c - w_j|$, yields \eqref{eq:t53}.
 \end{proof}
 
 \begin{lemma}[Sharp Theorem~21g for Small $r_1$]\label{lem:21g}

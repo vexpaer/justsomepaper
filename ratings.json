@@ -5926,7 +5926,7 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/gaussian-aspect.tex"
       ],
       "assessment_date": "2026-12-08",
-      "assessment_scope": "Sharp joint high-flag threshold; unrestricted lower bound 1/15 and limsup upper bound 1/4, not the exact unrestricted optimum. Gaussian-family all-aspect curve is exact, not the finite-aspect minimax. Finite N22 remains open. No Lean."
+      "assessment_scope": "Sharp joint high-flag threshold; unrestricted lower bound 1/15 and limsup upper bound 1/4, not the exact unrestricted optimum. Pure Lean 4.33.1 formally verifies the algebraic/convex/certificate core (173 theorems, 0 sorry, standard axioms only, local build: pooled repair Lemma 1, elementary 1/d protocol, state-discrimination corollary, paper.tex §2 flagged calibration f/(4f+3m) -> 1/4, native-lower.tex §3–§4 analytic bound, exact convexity/rounding, 2,977-case 16<=d<50 kernel certificate, all-d>=50 1/15 bound, 17500/259863 asymptotic bound, and deterministic Gaussian algebra); external MSS paving, Hilbert-space compactness/dilation, probabilistic Lemma 1, and gaussian-aspect.tex remain manuscript + Python replay. Gaussian-family all-aspect curve is exact, not the finite-aspect minimax. Finite N22 remains open."
     },
     "papers/borcea-p1-asymptotic-mean-deviation": {
       "grade": "O",

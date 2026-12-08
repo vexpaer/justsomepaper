@@ -1,0 +1,2 @@
+exact root bracket 19657549/5000000 39315099/10000000
+last resonance finite height 438 competitor phases 1664 latest death 438 winner population 121

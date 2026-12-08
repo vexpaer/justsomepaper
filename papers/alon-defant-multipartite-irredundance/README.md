@@ -6,7 +6,8 @@ For every finite direct product of complete multipartite graphs, including arbit
 
 - [Manuscript source](paper.tex), [expanded irredundance proof](proof.md), and [mixed-profile notes](mixed-profile.md)
 - [Priority and subsequent scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- Replay: run `python3 verify.py` and `python3 verify_mixed.py` from this directory. The tests corroborate small cases and support calculations; they do not substitute for the general proof. There is no Lean formalization.
+- Replay: run `python3 verify.py` and `python3 verify_mixed.py` from this directory. The tests corroborate small cases and support calculations; they do not substitute for the general proof.
+- **Lean 4 formalization**: [lean/](lean/README.md) (pure Lean `v4.33.1`, zero Mathlib, 206 theorems, 0 errors, 0 warnings, 0 `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`; build & axiom audit log in [lean/lake_build.log](lean/lake_build.log)). Formally verifies Theorem 1 (Alon–Defant Conjecture 1.2 for arbitrary unequal positive part sizes and strict replacement for $d \ge 3$, $t_i \ge 3$) and §7 vertex-deletion robustness. Sections 5–6 and `stability.tex` remain in the mathematical manuscripts and Python replay scripts.
 - Build the PDF with `pdflatex paper.tex` twice, or `tectonic paper.tex`.
 
 The first-public-proof assessment is provisional, not a claim of peer review or exhaustive priority. The proof credits Alon–Defant's previous rank bound and Boolean reduction explicitly.

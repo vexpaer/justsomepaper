@@ -1450,7 +1450,7 @@
         "https://doi.org/10.1007/s00493-008-2318-9"
       ],
       "assessment_date": "2026-12-08",
-      "assessment_scope": "Finite direct products of complete multipartite factors, including unbalanced part sizes. Quantitative stability states its regime and gap parameters explicitly. Complete mathematical proof; not Lean-formalized; provisional priority."
+      "assessment_scope": "Finite direct products of complete multipartite factors, including unbalanced part sizes. Quantitative stability states its regime and gap parameters explicitly. Core Theorem 1 (Alon–Defant Conjecture 1.2 & strict replacement) and §7 vertex-deletion robustness formally verified in pure Lean 4.33.1 (206 theorems, 0 sorry, standard axioms only, local build); §5–§6 and stability.tex remain manuscript + Python replay; provisional priority."
     },
     "papers/barry-hall-wayne-vortex-instability": {
       "grade": "D",

@@ -1,0 +1,515 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.70in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\ketbra}[1]{|#1\rangle\!\langle#1|}
+\title{The exact effect of a Bell ancilla on PPT relative entropy}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How does the one-copy PPT relative entropy of entanglement
+change upon tensoring with a maximally entangled state?
+Subtracting the ancilla entropy, we express the answer
+exactly as a relative-entropy minimization over a single-system
+semidefinite reference set. The residual converges to the
+relative entropy to the unit ball of $\kappa$-negativity, with
+the sharp, dimension-independent error $\log(1+1/d)$ for
+ancillary Schmidt rank $d$. We give the exact stabilization
+criterion at the Rains value and distinguish finite
+stabilization, inverse-rank and inverse-square convergence.
+We solve all finite-rank assisted Werner cases and certify
+four strictly ordered values on an explicit full-rank
+two-qutrit input: Rains, infinite-ancilla, Bell-pair-assisted,
+and unassisted PPT relative entropy.
+\end{abstract}
+
+\paragraph{Notation and scope.}
+Write $\Gamma$ for partial transpose on the second party.
+Use nats and $D(\rho\Vert X)=\Tr\rho(\log\rho-\log X)$
+for a positive, not necessarily normalized $X$, with the
+usual support convention. Let $E_{\PPT}$ be the minimum of
+this divergence over trace-one PPT references and $R$ its
+minimum over $X\succeq0$ with $\|X^\Gamma\|_1\le1$.
+Let $\Phi_d$ be the normalized maximally entangled projector
+of Schmidt rank $d$, and set
+\[
+ F_d(\rho)=E_{\PPT}(\Phi_d\otimes\rho)-\log d.
+\]
+This is an identity about entanglement measures, not an
+operational claim about a catalyst that is returned. The
+one-copy and regularized quantities must be distinguished:
+general nonadditivity was already known
+\cite{audenaert,wangduan,zoo}, and the correlated-catalytic
+regularized theory is treated in \cite{guo}. Our comparison
+set at infinite ancilla rank is the unit ball of the known
+$\kappa$ gauge \cite{wangwilde,errata}; we make no use of the
+withdrawn tensor-additivity claim for that gauge.
+
+\section{Exact single-system reduction and sharp uniform bound}
+For real $\epsilon\in[0,1]$ put
+\begin{equation}\label{eq:set}
+ \mathcal K_\epsilon=
+ \{X\succeq0:\exists S=S^*,\ \Tr S\le1,\quad
+ S\succeq\epsilon X,\quad S^\Gamma\succeq \pm X^\Gamma\},
+ \qquad K_\epsilon(\rho)=\min_{X\in\mathcal K_\epsilon}D(\rho\Vert X).
+\end{equation}
+Both signs are required. Write $K=K_0$. These are compact
+convex reference sets: $S\succeq0$, $S^\Gamma\succeq0$,
+and $\Tr X\le\|X^\Gamma\|_1\le\Tr S\le1$.
+The set $\mathcal K_0$ is the unit ball of the $\kappa$ gauge
+itself, not the Rains ball, nor a relabeling of
+$\mathrm{PPT}_2$ in the partial-transpose hierarchy of
+\cite{guo,wjz}. In that hierarchy $\mathcal K_0$ is a subset
+of every level: use the PPT operator $S^\Gamma$ as the
+recursive majorant.
+
+\begin{theorem}\label{thm:main}
+For every finite-dimensional bipartite state and $d\ge1$,
+\[
+ F_d(\rho)=K_{1/d}(\rho),\qquad
+ 0\le F_d(\rho)-K(\rho)\le \log(1+1/d).
+\]
+The sequence is nonincreasing and its limit is $K$.
+For each fixed $d$, the upper error bound is the supremum
+over all finite dimensions and states. In particular
+$0\le E_{\PPT}(\rho)-K(\rho)\le\log2$.
+\end{theorem}
+
+\begin{proof}
+Twirling by $U\otimes\bar U$ in the ancillary systems is
+local and preserves PPT. By data processing it suffices to
+use references $\Phi_d\otimes T+(I-\Phi_d)/(d^2-1)\otimes Y$,
+with $T,Y\succeq0$ and $\Tr(T+Y)=1$. The input has
+support in the first block. The swap eigenvalues after
+partial transpose give the two inequalities
+$Y^\Gamma\succeq (d-1)T^\Gamma$ and
+$Y^\Gamma\succeq -(d+1)T^\Gamma$.
+Set $X=dT$ and $S=T+Y$. These are precisely
+\eqref{eq:set} at $\epsilon=1/d$ with equality in the trace;
+a smaller trace can be padded with a positive PPT identity.
+The divergence in the supported block is
+$D(\rho\Vert T)=D(\rho\Vert X)+\log d$.
+For $d=1$, any witness $S$ is PPT and dominates $X$,
+so logarithm monotonicity gives $K_1=E_{\PPT}$.
+
+The sets are nested. Given $X,S$ feasible at $\epsilon=0$,
+define
+\[
+ X_d=\frac{dX+S}{d+1},\qquad S_d=\frac{dS+X}{d+1}.
+\]
+Their sum and difference are positive multiples of
+$S+X$ and $S-X$ after partial transpose. Also
+$S_d-X_d/d=(1-1/d)S\succeq0$ and
+$\Tr S_d\le1$. Finally $X_d\succeq dX/(d+1)$, proving
+the bound by operator monotonicity of log. Sharpness will
+follow from Theorem~\ref{thm:werner}.
+\end{proof}
+
+The reduction and uniform bound also hold for the Petz
+Rényi divergences of orders $0<\alpha\le2$ and sandwiched
+Rényi divergences of orders $1/2\le\alpha\le\infty$, with
+$K_\epsilon$ and $E_{\PPT}$ taken for the same divergence.
+Data processing justifies twirling, the orthogonal
+supported block gives the scaling identity, and the
+reference argument is order decreasing (for Petz use
+operator monotonicity of $x^{1-\alpha}$ with the correct
+sign; for sandwiched use
+$x^{(1-\alpha)/\alpha}$ in the equivalent trace formula
+sandwiching by $\rho^{1/2}$). The exponent used for the
+sandwiched case lies in $[-1,1]$. The endpoints follow
+also by their defining exact expressions. The uniform bound
+is sharp for these extensions as well, because on the
+antisymmetric Werner input every listed divergence is
+$-\log x$ for a twirled reference of antisymmetric weight $x$.
+For $\alpha=1$
+this is the Umegaki case treated hereafter.
+
+Two consequences of the uniform one-bit bound are
+$K^\infty=E_{\PPT}^\infty$ and
+$K(\Phi_d\otimes\rho)=\log d+K(\rho)$.
+The first follows by applying the bound to $\rho^{\otimes n}$
+and dividing by $n$. For the second take the infinite
+ancilla limit, using that $\Phi_d\otimes\Phi_e$ is
+locally equivalent to $\Phi_{de}$.
+
+\section{Stabilization and exact first-order regime}
+\begin{theorem}\label{thm:stab}
+For every $\rho$, $F_d(\rho)=R(\rho)$ if and only if
+some Rains minimizer $\tau$ satisfies
+\begin{equation}\label{eq:stabilize}
+ |\tau^\Gamma|^\Gamma\succeq\tau/d .
+\end{equation}
+Suppose $\rho\succ0$, and let $X_*$ be its unique $K$
+minimizer. There is a right derivative $a$ of
+$K_\epsilon(\rho)$ at $\epsilon=0$, so
+$F_d=K+a/d+o(1/d)$.
+Put $G=D\log_{X_*}(\rho)$. Let $\mathcal D$ be the
+set of positive triples $(P,Q,C)$ such that
+\[
+ (P-Q)^\Gamma=G,\qquad (P+Q)^\Gamma+C=I.
+\]
+Then $a=\max_{(P,Q,C)\in\mathcal D}\Tr(CX_*)$.
+If $K>R$ then $a>0$. Moreover $F_{d_2}<F_{d_1}$ whenever
+$d_2>d_1$ and $F_{d_1}>K$.
+\end{theorem}
+
+\begin{proof}
+For a Hermitian $A$, if $B\succeq\pm A$ then
+$\Tr B\ge\|A\|_1$, with equality only at $B=|A|$.
+In the sign blocks of $A$, each diagonal difference from
+$|A|$ is positive. If their total trace is zero both
+differences vanish; positivity of $B\pm A$ then kills
+the off-diagonal block. Assign a possible zero eigenspace
+to the positive block. Apply this with $A=\tau^\Gamma$,
+$B=S^\Gamma$. A Rains minimizer must have trace norm 1 by
+scale monotonicity of $D$. Thus it can be in
+$\mathcal K_{1/d}$ only with $S=|\tau^\Gamma|^\Gamma$,
+giving the criterion and its converse.
+
+Write $f(X)=D(\rho\Vert X)$. Strict convexity on the
+positive matrices for full-rank $\rho$ makes $X_*$ unique.
+The support inequality at this optimum is $\Tr(GX)\le1$
+on $\mathcal K_0$, with $\Tr(GX_*)=1$ by the derivative's
+scaling identity. Slater duality gives $\mathcal D$ above,
+where positivity slack for $X$ drops out since $X_*\succ0$.
+Equivalently these are the optimal Lagrange multipliers
+for the three matrix inequalities at $\epsilon=0$;
+the multiplier for trace is 1 by homogeneity.
+For a feasible pair at $\epsilon$, dual pairing gives
+$\Tr(GX)\le1-\Tr(CS)\le1-\epsilon\Tr(CX)$.
+Thus if $X_\epsilon$ minimizes at $\epsilon$,
+\[
+ K_\epsilon-K\ge\epsilon\Tr(CX_\epsilon)
+ \quad ((P,Q,C)\in\mathcal D).
+\]
+All $X_\epsilon$ tend to $X_*$ as $\epsilon\downarrow0$
+by compactness, the uniform upper bound, lower
+semicontinuity, and uniqueness.
+
+For the reverse derivative inequality choose optimal
+multipliers $(P_\epsilon,Q_\epsilon,C_\epsilon)$ and
+$\nu_\epsilon$ for the trace constraint. They are
+uniformly bounded for $\epsilon$ near zero: a fixed
+positive multiple of identity for $X$, and a larger fixed
+positive multiple for $S$, give uniform strict Slater
+slack in all four constraints. Evaluating the dual
+Lagrangian there bounds the sum of the traces of the
+positive multipliers and $\nu_\epsilon$ by a constant
+(independent of $\epsilon$). In particular
+$\mathcal D$ is compact. Every converging subsequence of
+multipliers limits to an optimum at zero, by stationarity
+at $X_\epsilon$, convergence of $X_\epsilon$, and
+complementarity (use a convergent subsequence of $S_\epsilon$).
+Evaluating the $\epsilon$ dual Lagrangian at a
+zero-optimal pair gives
+$K_\epsilon-K\le\epsilon\Tr(C_\epsilon X_*)$:
+all other residual terms there are nonpositive.
+Together these inequalities give the derivative formula.
+If $C=0$ at a zero-optimal dual point then
+$\Tr(GX)\le\|X^\Gamma\|_1$ by the same pairing (use
+$S=|X^\Gamma|^\Gamma$, not necessarily positive). This
+would make $X_*$ Rains optimal by convexity, contradicting
+$K>R$. Therefore in that case the positive $C$ is nonzero
+and its pairing with $X_*$ is strictly positive.
+
+If $d_2>d_1$, an optimal pair at $d_1$ has strictly
+positive slack in $S-X/d_2$, since $X\succ0$.
+Mix the pair slightly with a $K$ optimizer and its
+witness. This stays feasible at $d_2$ and strictly
+reduces the objective by convexity if $F_{d_1}>K$.
+\end{proof}
+
+\begin{theorem}\label{thm:quadratic}
+Suppose $\rho\succ0$, $K=R$, and the (unique) Rains
+minimizer $\tau$ has invertible partial transpose.
+If $B_0=|\tau^\Gamma|^\Gamma\succ0$, equality
+$F_d=K$ holds for all sufficiently large $d$, with exact
+threshold given by \eqref{eq:stabilize}. If $B_0$ is
+singular, then $F_d-K=\Theta(d^{-2})$ as $d\to\infty$,
+and equality never holds at finite $d$.
+The quadratic lower bound in the singular case does
+not require invertibility of $\tau^\Gamma$.
+\end{theorem}
+
+\begin{proof}
+Full rank implies strictly positive minimizers and
+uniqueness in both convex programs. If $K=R$,
+$X_*=\tau$ and $B_0\succeq0$ by trace equality. The
+stabilization assertion follows from \eqref{eq:stabilize}.
+
+For the upper bound when $\tau^\Gamma$ is invertible, the
+gradient $G=D\log_\tau(\rho)$ is positive definite and
+equals $\operatorname{sign}(\tau^\Gamma)^\Gamma$.
+Indeed, at the positive-definite minimizer the trace-norm
+constraint is smooth, its gradient is this matrix, and
+the multiplier is 1 (pair with $\tau$).
+Set $Z_t=(1-t)\tau+tI/\Tr G$. For all sufficiently small
+$t\ge0$ the sign blocks remain unchanged and
+$\|Z_t^\Gamma\|_1=\Tr(GZ_t)=1$.
+The positive majorant is then
+$B_t=|Z_t^\Gamma|^\Gamma=(1-t)B_0+tG/\Tr G$.
+Its smallest eigenvalue is at least
+$t\lambda_{\min}(G)/\Tr G$.
+Choose $t=\epsilon\Tr G/\lambda_{\min}(G)$ at
+$\epsilon=1/d$. Since $Z_t\preceq I$, this pair is
+feasible at $\epsilon$. The first derivative of
+$f(Z_t)$ at zero vanishes by $\Tr(GZ_t)=1$;
+Taylor's theorem near the positive $\tau$ proves the
+quadratic upper bound.
+
+For the lower bound write $g=f(X)-R$ at an optimal
+pair $(X,S)$ for $\epsilon$. The Hessian of
+$-\Tr\rho\log X$ on positive matrices of trace at
+most 1 is bounded below by
+$m\|Y\|_F^2$ in a Hermitian direction $Y$, where
+$m=\lambda_{\min}(\rho)>0$. This follows by inserting
+the resolvent integral for log; on diagonalizing $X$,
+each term in the trace with $\rho$ replaced by $mI$
+is at least $m(1+t)^{-3}|Y_{ij}|^2$ before the
+factor 2 and integration in $t$. The support plane
+at $\tau$ therefore gives $\|X-\tau\|_F\le\sqrt{2g/m}$.
+The Rains supporting gradient $G$ also satisfies
+$\Tr(GX)\le\|X^\Gamma\|_1$ by homogeneity, so
+$0\le\Delta=\Tr S-\|X^\Gamma\|_1\le g$.
+
+With $A=X^\Gamma$ and $B=S^\Gamma$, the sign-block
+diagonal differences in $B-|A|$ are positive
+and have total trace $\Delta$. The off-diagonal
+block $C_{+-}$ has
+$\|C_{+-}\|_F^2\le(2+\Delta)\Delta$ by
+positivity of $B+A$ and its two diagonal traces.
+Thus $\|B-|A|\|_F\le\sqrt{7\Delta}$ for
+$\Delta\le1$. The absolute value of Hermitian matrices
+is 1-Lipschitz in Frobenius norm: expand the squared
+difference in the two eigenbases and use
+$||x|-|y||\le|x-y|$ entrywise on scalar eigenvalues.
+Partial transpose is an isometry for this norm. Consequently
+$\|S-B_0\|_F\le(\sqrt7+\sqrt{2/m})\sqrt g$.
+In a unit kernel vector of $B_0$, use $S\succeq\epsilon X$
+and $\lambda_{\min}X\ge\lambda_{\min}\tau/2$ for
+small $\epsilon$ to get $g=\Omega(\epsilon^2)$.
+\end{proof}
+
+Thus for faithful inputs with an invertible Rains-reference
+partial transpose there are three possibilities:
+$K>R$ gives inverse-rank convergence;
+$K=R$ at a singular binegativity boundary gives
+inverse-square convergence; positive definite binegativity
+gives finite stabilization. The middle case is not a
+formal possibility only: Section~\ref{sec:example} gives an
+exact instance.
+
+\section{Closed forms for Werner partners}\label{sec:werner}
+Let $\omega_\pm$ be the normalized symmetric and antisymmetric
+Werner states in $n\times n$, and
+$\omega(p)=p\omega_-+(1-p)\omega_+$.
+\begin{theorem}\label{thm:werner}
+For $n>2$, $d\ge1$, and $p>1/2$, define
+\[
+ u_d=\min\left(\frac n{n+2},\frac{d(n-1)}{nd+n-2}\right),\quad
+ x=\min\left(u_d,\max\left(\tfrac12,\frac{np}{n+2}\right)\right),
+ \qquad y=\frac{n-(n+2)x}{n-2}.
+\]
+Then $F_d(\omega(p))=p\log(p/x)+(1-p)\log((1-p)/y)$.
+For $p\le1/2$ it is zero. For $n=2$ it is independent
+of $d$, equal to $E_{\PPT}(\omega(p))$.
+In particular, for the antisymmetric state,
+\[
+ F_d(\omega_-)=
+ \begin{cases}
+ \log\dfrac{nd+n-2}{d(n-1)} & d\le n,\\[3pt]
+ \log(1+2/n)&d\ge n .
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Twirling the partner by $U\otimes U$ preserves all
+constraints. Put $X=x\omega_-+y\omega_+$ and
+$S=a\omega_-+(1-a)\omega_+$.
+The eigenvalues of $X^\Gamma$ are $(y-x)/n$ in the
+maximally entangled sector and
+$n^{-1}[x/(n-1)+y/(n+1)]$ on its complement, with
+the same formula for $S$. The constraints are therefore
+\[
+ a\ge x/d,\quad a\le1-y/d,\quad
+ a\le(1-|x-y|)/2,\quad
+ 2a\ge(n+1)x+(n-1)y-(n-1).
+\]
+If $x<y$, the objective cannot beat $(1/2,1/2)$ when
+$p>1/2$ because $x+y\le1$. In $x\ge y$ the bound
+$a\le1-y/d$ is redundant, and the remaining conditions become
+$y\ge(1+2/d)x-1$, $y\le x$, and
+$(n+2)x+(n-2)y\le n$.
+One need only maximize $p\log x+(1-p)\log y$ for
+$x\ge1/2$ on the upper line. The upper endpoint is
+$u_d$, and unconstrained maximization gives $np/(n+2)$.
+This proves the formula, including $p=1$ by continuity.
+For $p\le1/2$, the state is PPT. In dimension 2 use
+the qubit-side equality of Rains and PPT relative entropy
+\cite{ggf}. Finally the antisymmetric formula has
+$K=\log(1+2/n)$; for fixed $d$ and $n\to\infty$ its
+gap to $K$ tends to $\log(1+1/d)$. This proves
+sharpness in Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Certified two-qutrit separation}\label{sec:example}
+Let $P^-_{ij}$ be the antisymmetric projector in the
+span of $|ij\rangle,|ji\rangle$. Put
+\[
+ T_0=\tfrac1{20}I+\tfrac1{25}P^-_{12}
+        +\tfrac75(P^-_{13}+P^-_{23}),\quad
+ \tau=100T_0/519,\quad
+ w=(5|11\rangle+5|22\rangle+7|33\rangle)/\sqrt{99},\quad
+ \rho=\tau(I-2\ketbra w^\Gamma).
+\]
+Here $\ketbra w^\Gamma$ denotes the partial transpose
+of the projector. On the diagonal sector the partially
+transposed $T_0$ is $I/20$ minus a nonnegative
+adjacency matrix of edge weights $1/50,7/10,7/10$;
+its eigenvalues before the subtraction are
+$1,-49/50,-1/50$. The only negative eigenvector
+of $\tau^\Gamma$ is $w$ and $\|\tau^\Gamma\|_1=1$.
+The operators defining $\rho$ commute; the positive ratio
+$G_0=I-2\ketbra w^\Gamma$ supports the Rains ball
+and gives $R(\rho)=\Tr\rho\log G_0$. The six distinct
+input entries, in the order used below, are
+$(245,5,1341,245,24505,145)/51381$.
+All use multiplicities $(2,1,1,1,2,2)$, in order:
+diagonal levels 1,2; diagonal level 3; antisymmetric
+edge 12; symmetric edge 12; antisymmetric edges 13,23;
+symmetric edges 13,23.
+
+For any feasible reference set with a positive
+commuting support witness $G$ (all references satisfy
+$\Tr GX\le1$), the value is at least $\Tr\rho\log G$:
+dephase in a joint eigenbasis of $\rho,G$ and apply the
+classical normalized log-sum inequality.
+Here are exact primal and dual certificates, with no
+numerical solver trusted. The supplied Python program
+checks the small matrices and rational log intervals.
+
+\paragraph{Infinite-ancilla lower and upper bounds.}
+Put $J=(P^-_{12})^\Gamma$ and
+$L=(1-\eta^2)I-\eta J/2$ with $\eta=1/50$.
+Use the support witness $G=(L\,\operatorname{sign}
+(\tau^\Gamma)L)^\Gamma$. Indeed, conjugate the
+positive and negative sign projections by $L$.
+Their sum is $L^2$, and $(L^2)^\Gamma\preceq I$
+because $J^\Gamma=P^-_{12}$ and
+$J^2$ is one fourth of the diagonal projector onto
+the $2\times2$ sub-block. Their difference gives
+the claimed witness against $\mathcal K_0$.
+The witness commutes with $\rho$, is positive,
+and gives $K>0.504>R$.
+A feasible upper pair before common trace normalization
+has spectral entries
+\[
+ X=(286,301,510,286,2495,318)/10000,quad
+ S=(800,1990,0,800,1574,1250)/10000.
+\]
+Check $S\succeq0$ and $(S\pm X)^\Gamma\succeq0$;
+after dividing both by $\Tr S$, it gives $K<0.565$.
+
+\paragraph{Bell-pair lower and upper bounds.}
+For a witness at $\epsilon=1/2$ use two positive matrices
+$P,Q$ in partial-transpose coordinates. Their diagonal-sector
+blocks, in units of $1/10000$, are
+\[
+ P:\begin{pmatrix}5435&3686&-4777\\3686&5435&-4777\\-4777&-4777&5006\end{pmatrix},
+ \quad
+ Q:\begin{pmatrix}4569&4567&4777\\4567&4569&4777\\4777&4777&4998\end{pmatrix}.
+\]
+Elsewhere $P$ has scalar $1747/10000$ on oriented edge 12
+and $1$ on the other oriented edges, and $Q$ is zero.
+Set $C=(8253/5000)P^-_{12}$. Divide $P,Q,C$ by $501/500$:
+then $(P+Q)^\Gamma+C\preceq I$.
+The witness $(P-Q)^\Gamma+C/2$ is positive,
+commutes with $\rho$, and gives $F_2>0.586$.
+The upper pair before normalization is
+\[
+ X=(55,129,24,55,244,63)/1000,\quad
+ S=(68,174,12,68,222,87)/1000.
+\]
+It satisfies $S\succeq X/2$ and
+$(S\pm X)^\Gamma\succeq0$, giving $F_2<0.597$.
+
+\paragraph{Ordinary PPT lower bound.}
+Let $u=26/25$, $v=(999/1000)/u^2$.
+Use the support witness with entries
+$(1-v,1-vu^2,1+v,1-v,1+vu,1-vu)$.
+It is $I$ minus the partial transpose of the positive
+operator $v\ketbra{\xi}$ with
+$\xi=|11\rangle+|22\rangle+u|33\rangle$,
+and gives $E_{\PPT}>0.603$.
+Overall, the four values satisfy
+\[
+ R<0.504<K<0.565<0.586<F_2<0.597<0.603<E_{\PPT}.
+\]
+The script bounds logarithms by the rational power
+series for $2\operatorname{arctanh}((x-1)/(x+1))$
+after power-of-two range reduction. By the
+qubit-side theorem of \cite{ggf}, no strict ladder can
+occur with a partner subsystem of dimension 2.
+
+\paragraph{Exact boundary state.}
+Replace $1/20$ in $T_0$ by
+$\delta=1151/3725$ and renormalize $\tau$ by
+$\|T_0^\Gamma\|_1$ as above. The same sign witness and
+definition of $\rho$ apply. The partial transpose is
+still invertible with just the one negative eigenvector.
+In the antisymmetric edge 12 the eigenvalue of
+$|T_0^\Gamma|^\Gamma$ is
+\[
+ \delta+1/25-2(1-\delta)25/99=0,
+\]
+while every other eigenvalue is positive.
+This certifies the quadratic, nonstabilizing regime
+on a faithful input with $R=K$. In the same family choose
+$\delta=2/5$ instead. All binegativity eigenvalues are then
+positive, and the largest ratio of reference eigenvalue to
+binegativity eigenvalue occurs on the antisymmetric edge 12:
+$(11/25)/(11/25-10/33)$ lies strictly between 3 and 4.
+Thus the exact minimum ancillary Schmidt rank for stabilization
+in this instance is 4.
+
+\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\bibitem{audenaert} K. Audenaert, B. De Moor,
+K. G. H. Vollbrecht and R. F. Werner,
+Asymptotic relative entropy of entanglement for orthogonally
+invariant states, Phys. Rev. A 66, 032310 (2002),
+\url{https://arxiv.org/abs/quant-ph/0204143}.
+\bibitem{wangduan} X. Wang and R. Duan,
+Nonadditivity of Rains' bound for distillable entanglement,
+Phys. Rev. A 95, 062322 (2017),
+\url{https://arxiv.org/abs/1605.00348}.
+\bibitem{zoo} QIQCOP, \emph{Additivity of the relative entropy of entanglement},
+\href{https://qiqc-op.com/problem/op_a381e2ccd80cec9c/}{problem record}.
+\bibitem{guo} J. Ao, A. Philip and A. Streltsov,
+PPT entanglement with correlated catalysis: monotones and
+irreversibility, \url{https://arxiv.org/abs/2608.20063}.
+\bibitem{wangwilde} X. Wang and M. M. Wilde,
+Cost of quantum entanglement simplified,
+Phys. Rev. Lett. 125, 040502 (2020),
+\url{https://arxiv.org/abs/2007.14270}.
+\bibitem{errata} X. Wang and M. M. Wilde,
+Errata on the $\kappa$-entanglement,
+\href{https://doi.org/10.5281/zenodo.11061607}{Zenodo (2024)}.
+\bibitem{wjz} X. Wang, M. Jing and C. Zhu,
+Computable and faithful lower bound on entanglement cost,
+Phys. Rev. Lett. 134, 190202 (2025),
+\url{https://doi.org/10.1103/PhysRevLett.134.190202}.
+\bibitem{ggf} M. W. Girard, G. Gour and S. Friedland,
+On convex optimization problems in quantum information theory,
+J. Phys. A 47, 505302 (2014),
+\url{https://arxiv.org/abs/1402.0034}.
+\end{thebibliography}
+\end{document}

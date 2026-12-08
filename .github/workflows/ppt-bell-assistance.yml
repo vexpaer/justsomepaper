@@ -1,0 +1,52 @@
+name: Bell ancilla PPT relative entropy
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ppt-bell-assistance/**'
+      - '.github/workflows/ppt-bell-assistance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: papers/ppt-bell-assistance
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact inequalities and build the manuscript
+        run: |
+          python3 verify.py > actual.txt
+          diff -u expected.txt actual.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-recommended
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          zip -q ppt-bell-assistance-v1.0.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex verify.py expected.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ppt-bell-assistance
+          if-no-files-found: error
+          path: |
+            papers/ppt-bell-assistance/paper.pdf
+            papers/ppt-bell-assistance/ppt-bell-assistance-v1.0.0.zip
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ppt-bell-assistance
+      - name: Publish verified manuscript and source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=ppt-bell-assistance-v1.0.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" paper.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact Bell-ancilla PPT relative entropy v1.0.0" --notes "Single-system variational formula; sharp log(1+1/d) dimension-independent error; finite/linear/quadratic convergence regimes, exact assisted Werner values, and certified full-rank qutrit separations. Analytic proofs and rational replay; no Lean claim."

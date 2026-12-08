@@ -14,6 +14,7 @@ permissions:
   contents: read
 jobs:
   verify:
+    if: github.ref_name != 'qutrit-werner-holevo-lean' || github.event_name != 'push'
     strategy:
       fail-fast: false
       matrix:
@@ -996,4 +997,30 @@ jobs:
         with:
           name: qutrit-werner-holevo-full-axioms
           path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-full-axioms.txt
+          if-no-files-found: warn
+
+  development-full:
+    if: github.ref_name == 'qutrit-werner-holevo-lean' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    concurrency:
+      group: qutrit-werner-holevo-development-full
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
+          build: 'true'
+          test: 'false'
+      - name: Build all libraries and audit every theorem file
+        run: python3 audit_all.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qutrit-werner-holevo-all-audits
+          path: papers/qutrit-werner-holevo-all-tensor-powers/lean/audit-logs/
           if-no-files-found: warn

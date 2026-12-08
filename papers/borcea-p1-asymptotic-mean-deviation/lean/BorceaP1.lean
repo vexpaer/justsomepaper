@@ -211,7 +211,10 @@ theorem log_rational_bounds {y : ℝ} (hy : 1 ≤ y) :
   norm_num at hupp
   rw [heq, hrat] at hupp
   constructor
-  · change 2*x ≤ Real.log y
+  · have hx' : 2*(y-1)/(y+1) = 2*x := by
+      dsimp [x]
+      ring
+    rw [hx']
     linarith
   · have hrat2 : (y^2-1)/(2*y) = 2*((y^2-1)/(4*y)) := by
       field_simp [ne_of_gt hyp] <;> ring

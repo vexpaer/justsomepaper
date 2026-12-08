@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An infinite family requiring spread $8192/2187$}
+\author{Ximing Wang\quad(with AI assistance)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a family of unbounded integers whose optimal largest-to-smallest
+ratio in a sum of distinct $3$-smooth integers is exactly
+$8192/2187=3.7457704618\ldots$. This raises the eventual universal
+lower bound in the bounded-spread refinement of Erdős Problem \#845.
+The proof extends the parity descent used for Alexeev's earlier family
+and depends on a finite seed with two modular exclusions, replayed in
+two exact carry orientations. The density-one lower bound from the
+companion supplement remains a separate result.
+\end{abstract}
+
+\section{The family}
+For an integer $n>0$, write $\rho(n)$ for the least ratio of largest
+to smallest summands among all representations of $n$ as sums of
+distinct integers $2^i3^j$ ($i,j\ge0$). Existence and a strict universal
+upper bound $4$ are available from the companion paper \cite{base};
+the earlier upper bound $6$ and the solution of the original
+existence question are due to van Doorn and Everts \cite{de}.
+
+\begin{theorem}\label{thm:main}
+Take
+\[
+ \begin{aligned}
+ n_0&=591400663683884607830,\
+ a&=7487812485248974848,\
+ b&=28047626830891450368.
+ \end{aligned}
+\]
+For each $t\ge1$, put $x_t=\max\{3^j:3^j\le2^t b\}$ and
+$n_t=2n_{t-1}+x_t$. Then
+\[
+             \rho(n_t)=\rho(n_0)=b/a=8192/2187
+             \qquad(t\ge0).
+\]
+In particular the infimum of ratios sufficient for all sufficiently
+large positive integers is at least $8192/2187$ and at most $4$.
+\end{theorem}
+
+For comparison, Alexeev's original seed and proposed dyadic lift
+in the public discussion \cite{discussion} yield ratio
+$59049/16384=3.604064\ldots$, proved in \cite{base}.
+The companion density supplement \cite{profile} improves the
+lower bound for representing \emph{almost every} integer to
+$1+\sqrt{593}/9=3.705732\ldots$. The infinite family here gives
+a larger lower bound for the \emph{universal} question, not
+a further statement about the density of failures.
+
+\section{Finite seed conditions}
+Set $C=b/a$, $A=b/3=9349208943630483456$, and
+$P=3^{40}=12157665459056928801$, the least power of $3$ greater
+than $2a/3$. The exact certificate gives:
+\begin{enumerate}
+ \item $n_0$ has a representation on $[a,b]$.
+ \item $n_0$ has no representation using only summands $>A$.
+ The canonical minimum above $A$ in its residue modulo
+ $s_0=18446744073709551616$ is $609847407757594159446>n_0$.
+ \item The sum of all $3$-smooth integers $\le A$ is
+ $538260509250112573572<n_0$.
+ \item No sum $r\ge n_0$ with $r\equiv n_0\pmod P$ uses a
+ strict spread $<C$, least term $>a/3$ and largest term $\le b$.
+ \item No sum $r\equiv n_0\pmod P$ uses a strict spread $<C$,
+ least term $>a$ and largest term $\le C A$.
+\end{enumerate}
+The canonical minimum modulo the least power of $2$ at or above
+a cutoff is the least nonnegative sum in that residue using
+only terms at or above the cutoff. It can be constructed using
+the lowest admissible term at each $2$-valuation and matching
+one residue digit at a time, as in \cite{base}. For the integer
+cutoff $A+1$ these chosen weights are the unique weights of
+their respective valuations in $[A+1,3(A+1))$;
+the value is intrinsic to the whole set of allowed terms.
+
+For clarity, the finite checks for the last two conditions use
+this specification. Enumerate every smooth least term $u$
+in the stated range. Its allowable window ends at
+$v=\min\{\text{stated cap},\lceil C u\rceil-1\}$, rounding a
+nonintegral cap down. Test every integer of the prescribed residue
+modulo $P$ up to the total mass of weights in $[u,v]$, also
+respecting the stated lower bound if any. There are 141 windows
+for condition 4 and 91 for condition 5, with 9859 candidate sums
+tested in all. The replay checks rejection by two independent
+exact methods: descending carries using residues modulo powers
+of $2$ in \cite{base}, and the ascending ternary arithmetic
+interval rule in \cite{profile}. The latter maintains all
+attained partial sums in the prescribed ternary residue as one
+arithmetic interval and checks if the exact integer belongs
+to the final interval; its validity holds for windows with
+full ratio greater than $3$ because each row digit box bridges
+consecutive earlier positions. In a capped terminal window
+used here one can equivalently keep $[u,Cu)$ and disallow the
+weights exceeding the cap: for these particular windows the
+required bridging inequalities are verified by the replay.
+The seed representation in condition 1 is directly reconstructed
+by the descending carry procedure. Conditions 2 and 3 are
+also independently checked by their explicit formulas.
+
+\section{Parity descent}
+Write $A_s=2^s A$ and $b_s=2^s b$, so
+$x_s\in(A_s,b_s]$. The seed representation, scaled by $2^t$
+and supplemented by each shifted odd term, gives a representation
+of $n_t$ on $[2^t a,2^t b]$: the newly added term is odd and every
+older term at that step is even. It follows that $\rho(n_t)\le C$.
+
+First, no representation of $n_t$ uses only weights $>A_t$.
+Otherwise the canonical minimum in the residue modulo $2^t s_0$
+would be at most $n_t$, with all terms in $(A_t,b_t]$.
+Indeed the cutoff can be taken as $A_t+\varepsilon$ for small
+$\varepsilon>0$, and the companion canonical annulus $[x,3x)$
+then contains only integers $>A_t$ and $\le3A_t$.
+For $t\ge1$ the residue is odd, and the only odd weight in
+$(A_t,b_t]$ is $x_t$. Remove it and halve; the residue modulus
+halves, and the resulting sum is congruent to $n_{t-1}$ modulo
+$2^{t-1}s_0$ and at most $n_{t-1}$. At stage zero this contradicts
+condition 2. Thus the scaled least term of any representation
+of $n_t$ is at most $A$.
+
+Suppose now that a representation has strict spread $<C$.
+Let $\alpha,\beta$ be its least and largest terms divided by $2^t$,
+so $\alpha\le A$ and $\beta<C\alpha$. Starting with its sum $r_t=n_t$,
+remove the sum $\sigma_s$ of the odd weights at each stage
+$s=t,t-1,\dots,1$ and halve the remaining even terms. The remaining
+sum $r_{s-1}$ uses weights in
+$[2^{s-1}\alpha,2^{s-1}\beta]$, and
+\[
+ D_{s-1}=(D_s+x_s-\sigma_s)/2,\qquad D_s=r_s-n_s,\qquad D_t=0.
+\]
+
+If $\beta\le b$, induction gives $D_s\ge0$.
+Every odd weight at stage $s$ is at most $x_s$. There are at
+most two such weights, since $C<9$. If $\sigma_s>x_s$, they must
+be $x_s$ and $x_s/3$. Now $2^s\alpha>x_s/C>x_s/9$, so all
+odd weights stripped at stages $u\ge s$ are divisible by $x_s/3$,
+as are $x_u$ for $u\ge s$. Working backward from $D_t=0$
+shows $x_s/3$ divides $D_s$, since division by $2$ preserves
+divisibility by this odd integer. Also $D_s$ is odd because
+$r_s$ is even in the two-odd-term case and $n_s$ is odd.
+Thus the inductive $D_s\ge0$ implies $D_s\ge x_s/3$ and
+$D_{s-1}\ge0$. In the other case $\sigma_s\le x_s$ this is
+immediate. In particular $r_0\ge n_0$ when $\beta\le b$.
+
+If $\beta\le A$, condition 3 now rules out $r_0$. If
+$A<\beta\le b$, then $\alpha>\beta/C>a/3$. If $\beta>b$,
+then instead $\alpha>a$ and $\beta<CA$.
+In either of those last two cases every stripped odd term at
+$s\ge1$ exceeds $2a/3$, hence is a multiple of $P$; the same
+is true of each $x_s$ since $x_s>2^s A>2a/3$. The difference
+recurrence thus gives $r_0\equiv n_0\pmod P$, regardless of
+its sign relative to $n_0$. The two remaining cases contradict
+conditions 4 and 5 respectively. This excludes strict spread
+$<C$ for every $t$ and proves Theorem~\ref{thm:main}.
+
+\paragraph{Verification scope.}
+All new finite lift checks are executable exact integer arithmetic.
+The infinite parity descent and the new finite lift checks are not
+claimed as Lean formalizations; the archive's Lean statements still
+cover the previously specified finite certificates only.
+
+\begin{thebibliography}{9}
+\bibitem{de} W. van Doorn and A. R. F. Everts.
+\emph{Smooth sums with small spacings}.
+\href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585}, 2025.
+\bibitem{discussion} T. Bloom, B. Alexeev, S. Cambie and contributors.
+\href{https://www.erdosproblems.com/forum/thread/845}{Erdős Problem \#845 discussion},
+2025--26.
+\bibitem{base} X. Wang (with AI assistance).
+\emph{The exact density threshold for short smooth sums},
+version 1.1.0, 2026.
+\bibitem{profile} X. Wang (with AI assistance).
+\emph{The distribution of short smooth sums: a radix population process
+and an almost-everywhere obstruction}, version 1.2.0, 2026.
+\end{thebibliography}
+\end{document}

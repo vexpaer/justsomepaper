@@ -14,3 +14,5 @@
 **O gate:** exact family-wide classification by \(C\) of the quantitative density threshold in the recognized Erdős question, with matching logarithmic exponents at its boundary. The exact unrestricted universal ratio is not counted as solved. Proof scope, priority and Lean verification are documented [independently](PRIORITY.md).
 
 **v1.2 refinement:** exact multiplicative limiting profile, quadratic effective onset, and a positive-proportion obstruction up to \(1+\sqrt{593}/9\) refuting the proposed universal optimum \(59049/16384\) add evidence to the existing assessment; the project remains one provisional O/92 entry, not a second rated result.
+
+**v1.3 refinement:** the exact infinite family at \(8192/2187\) improves the eventual universal bound without claiming the exact optimum or adding a separate O.W.L. project.

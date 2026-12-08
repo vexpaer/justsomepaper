@@ -565,4 +565,92 @@ theorem deletion_product_bound {ι : Type*} [DecidableEq ι] (S : Finset ι)
 #print axioms deletion_entropy_bound
 #print axioms deletion_product_bound
 
+
+/-- Exact complex squared-chord identity, used in the uniform envelope. -/
+theorem complex_chord_sq (v : ℂ) (t : ℝ) :
+    ‖(1 : ℂ)-(t : ℂ)*v‖^2 =
+      (1-t)+t*‖(1 : ℂ)-v‖^2-t*(1-t)*‖v‖^2 := by
+  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re,
+    Complex.sub_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.one_re, Complex.one_im]
+  ring
+
+/-- The quadratic gap in the unit disk. -/
+theorem complex_unit_disk_gap {v : ℂ} (hv : ‖v‖ ≤ 1) :
+    ‖(1 : ℂ)-v‖^2/2 ≤ 1-v.re := by
+  have hs : ‖v‖^2 ≤ 1 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hv)
+      (show 0 ≤ 1+‖v‖ by positivity)]
+  rw [Complex.sq_norm] at hs
+  simp only [Complex.normSq_apply] at hs
+  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re,
+    Complex.sub_im, Complex.one_re, Complex.one_im]
+  nlinarith
+
+/-- The two nontrivial coefficient gaps used in the finite-cluster estimate. -/
+theorem cluster_two_three_gap (v : ℂ) (hv : ‖v‖ ≤ 1) :
+    ‖(1 : ℂ)-v‖^2 ≤ 2*(‖(1 : ℂ)-v^2‖^2+‖(1 : ℂ)-v^3‖^2) := by
+  have he : (1 : ℂ)-v = (1-v^3)-v*(1-v^2) := by ring
+  have hnorm : ‖(1 : ℂ)-v‖ ≤ ‖(1 : ℂ)-v^3‖+‖(1 : ℂ)-v^2‖ := by
+    calc
+      ‖(1 : ℂ)-v‖ = ‖(1-v^3)-v*(1-v^2)‖ := congrArg norm he
+      _ ≤ ‖(1 : ℂ)-v^3‖+‖v*(1-v^2)‖ := norm_sub_le _ _
+      _ ≤ ‖(1 : ℂ)-v^3‖+‖(1 : ℂ)-v^2‖ := by
+        rw [norm_mul]
+        nlinarith [mul_nonneg (sub_nonneg.mpr hv)
+          (norm_nonneg ((1 : ℂ)-v^2))]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hnorm)
+    (show 0 ≤ ‖(1 : ℂ)-v‖+‖(1 : ℂ)-v^3‖+‖(1 : ℂ)-v^2‖ by positivity),
+    sq_nonneg (‖(1 : ℂ)-v^3‖-‖(1 : ℂ)-v^2‖)]
+
+/-- A scalar squared-chord envelope without a small-radius restriction.
+The hypotheses are exact Euclidean chord geometry. -/
+theorem uniform_chord_envelope {r e Q S t : ℝ}
+    (hr : 0 ≤ r) (he : 0 ≤ e) (heupper : e ≤ 1+r)
+    (hQ : 0 ≤ Q) (ht : 0 ≤ t) (ht1 : t ≤ 1)
+    (hS : (e-1)^2 ≤ S)
+    (hgeom : Q^2 = (1-t)+t*e^2-t*(1-t)*S) :
+    Q ≤ Real.exp (t*(e-1) -
+      (t^2*(e-1)^2+t*(1-t)*(S-(e-1)^2))/(2*(1+r)^2)) := by
+  by_cases hz : Q = 0
+  · rw [hz]
+    exact (Real.exp_pos _).le
+  have hQpos : 0 < Q := lt_of_le_of_ne hQ (Ne.symm hz)
+  let X := (1-t)+t*e
+  have hX0 : 0 ≤ X := by
+    dsimp [X]
+    positivity
+  have hD : X^2-Q^2 = t*(1-t)*(S-(e-1)^2) := by
+    dsimp [X]
+    rw [hgeom]
+    ring
+  have hD0 : 0 ≤ X^2-Q^2 := by
+    rw [hD]
+    positivity
+  have hQX : Q ≤ X := by
+    by_contra! hh
+    nlinarith [mul_pos (sub_pos.mpr hh) (show 0 < Q+X by linarith)]
+  have hX : 0 < X := lt_of_lt_of_le hQpos hQX
+  have hXupper : X ≤ 1+r := by
+    dsimp [X]
+    nlinarith [mul_nonneg ht (sub_nonneg.mpr heupper),
+      mul_nonneg (show 0 ≤ 1-t by linarith) hr]
+  have hgap := log_chord_gap (show (0 : ℝ) < 1 by norm_num)
+    hX hQpos hQX (show 1 ≤ 1+r by linarith) hXupper
+  have hnum : (X-1)^2+(X^2-Q^2) =
+      t^2*(e-1)^2+t*(1-t)*(S-(e-1)^2) := by
+    rw [hD]
+    dsimp [X]
+    ring
+  rw [hnum] at hgap
+  have hlin : (X-1)/1 = t*(e-1) := by dsimp [X]; ring
+  rw [hlin, div_one] at hgap
+  have hh := Real.exp_le_exp.mpr hgap
+  rwa [Real.exp_log hQpos] at hh
+
+#print axioms complex_chord_sq
+#print axioms complex_unit_disk_gap
+#print axioms cluster_two_three_gap
+#print axioms uniform_chord_envelope
+
 end BorceaP1

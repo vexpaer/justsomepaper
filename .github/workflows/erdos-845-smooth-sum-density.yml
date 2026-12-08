@@ -42,6 +42,16 @@ jobs:
           diff -u last-resonance-expected.txt replay-last-resonance.txt
           python3 verify_no_density.py > replay-no-density.txt
           diff -u no-density-expected.txt replay-no-density.txt
+          python3 verify_endpoint_count.py > replay-endpoint.txt
+          diff -u endpoint-expected.txt replay-endpoint.txt
+          python3 verify_endpoint_count.py --upper > replay-endpoint-upper.txt
+          diff -u endpoint-expected.txt replay-endpoint-upper.txt
+          python3 verify_endpoint_atom.py > replay-endpoint-atom.txt
+          diff -u endpoint-atom-expected.txt replay-endpoint-atom.txt
+          python3 count_endpoint_atom.py > replay-endpoint-count-atom.txt
+          diff -u endpoint-count-atom-expected.txt replay-endpoint-count-atom.txt
+          python3 count_endpoint_atom.py --upper > replay-endpoint-count-atom-upper.txt
+          diff -u endpoint-count-atom-expected.txt replay-endpoint-count-atom-upper.txt
       - name: Check the scoped Lean seed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,7 +93,10 @@ jobs:
           pdflatex -interaction=nonstopmode -halt-on-error last-resonance.tex
           pdflatex -interaction=nonstopmode -halt-on-error density-classification.tex
           pdflatex -interaction=nonstopmode -halt-on-error density-classification.tex
-          zip -q erdos-845-smooth-sum-density-v1.11.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex nearcritical.tex Snug845Seed.lean snug_boris_certificate.py snug_general.py snug_power2.py snug_optimize.py verify_phase.py numerics.py phase-expected.txt seed-expected.txt populations.tex Snug845PopulationSeed.lean verify_populations.py populations-expected.txt extremal.tex verify_lift.py lift-expected.txt atoms.tex verify_atoms.py atoms-expected.txt phase-jumps.tex stronger-density-obstruction.tex verify_followup.py followup-expected.txt near-four-obstruction.tex verify_deep_profile.py deep-expected.txt golden-resonance.tex phi_exact_layout.py phi_proof_input.py phi_joint_bound.cpp oriented-jumps.tex verify_jump_intervals.py jump-intervals.tsv jump-intervals-expected.txt remaining-resonances.tsv last-resonance.tex verify_last_resonance.py last-resonance-expected.txt density-classification.tex verify_no_density.py no-density-expected.txt
+          pdflatex -interaction=nonstopmode -halt-on-error endpoint-coverage.tex
+          pdflatex -interaction=nonstopmode -halt-on-error endpoint-coverage.tex
+          zip -q erdos-845-smooth-sum-density-v1.12.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex nearcritical.tex Snug845Seed.lean snug_boris_certificate.py snug_general.py snug_power2.py snug_optimize.py verify_phase.py numerics.py phase-expected.txt seed-expected.txt populations.tex Snug845PopulationSeed.lean verify_populations.py populations-expected.txt extremal.tex verify_lift.py lift-expected.txt atoms.tex verify_atoms.py atoms-expected.txt phase-jumps.tex stronger-density-obstruction.tex verify_followup.py followup-expected.txt near-four-obstruction.tex verify_deep_profile.py deep-expected.txt golden-resonance.tex phi_exact_layout.py phi_proof_input.py phi_joint_bound.cpp oriented-jumps.tex verify_jump_intervals.py jump-intervals.tsv jump-intervals-expected.txt remaining-resonances.tsv last-resonance.tex verify_last_resonance.py last-resonance-expected.txt density-classification.tex verify_no_density.py no-density-expected.txt endpoint-coverage.tex endpoint_count.cpp verify_endpoint_count.py endpoint-expected.txt endpoint-deep-expected.txt verify_endpoint_atom.py endpoint-atom-expected.txt count_endpoint_atom.py endpoint-count-atom-expected.txt
+          git ls-files lean/ | zip -q erdos-845-smooth-sum-density-v1.12.0.zip -@
       - uses: actions/upload-artifact@v4
         with:
           name: erdos-845-smooth-sum-density
@@ -101,9 +114,29 @@ jobs:
             papers/erdos-845-smooth-sum-density/oriented-jumps.pdf
             papers/erdos-845-smooth-sum-density/last-resonance.pdf
             papers/erdos-845-smooth-sum-density/density-classification.pdf
-            papers/erdos-845-smooth-sum-density/erdos-845-smooth-sum-density-v1.11.0.zip
+            papers/erdos-845-smooth-sum-density/endpoint-coverage.pdf
+            papers/erdos-845-smooth-sum-density/erdos-845-smooth-sum-density-v1.12.0.zip
+  endpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        band: [0, 1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: papers/erdos-845-smooth-sum-density
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the 500-row endpoint count
+        env:
+          ENDPOINT_BAND: ${{ matrix.band }}
+        run: |
+          python3 verify_endpoint_count.py --deep --bin "$ENDPOINT_BAND" > replay-endpoint-deep.txt
+          sed -n "$((ENDPOINT_BAND+1))p" endpoint-deep-expected.txt > expected-this-band.txt
+          diff -u expected-this-band.txt replay-endpoint-deep.txt
   release:
-    needs: verify
+    needs: [verify, endpoint]
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
@@ -112,11 +145,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: erdos-845-smooth-sum-density
-      - name: Publish version 1.11.0
+      - name: Publish version 1.12.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=erdos-845-smooth-sum-density-v1.11.0
+          tag=erdos-845-smooth-sum-density-v1.12.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" paper.pdf nearcritical.pdf populations.pdf extremal.pdf atoms.pdf phase-jumps.pdf stronger-density-obstruction.pdf near-four-obstruction.pdf golden-resonance.pdf oriented-jumps.pdf last-resonance.pdf density-classification.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "The exact density threshold for short smooth sums v1.11.0" --notes "Natural density fails for every ratio strictly between 3 and 2^21/3^12, with no arithmetic exceptions. An exact finite oriented modular certificate excludes the last resonance 1+sqrt(275/32). The upper endpoint and both optimal coverage thresholds are not determined. No new Lean scope."
+          gh release create "$tag" paper.pdf nearcritical.pdf populations.pdf extremal.pdf atoms.pdf phase-jumps.pdf stronger-density-obstruction.pdf near-four-obstruction.pdf golden-resonance.pdf oriented-jumps.pdf last-resonance.pdf density-classification.pdf endpoint-coverage.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "The exact density threshold for short smooth sums v1.12.0" --notes "An exact quantitative upper bound for the closed-endpoint coverage deficit, a wider positive-density band of exact-spread witnesses, and a structural obstruction to using finite lock-only proofs for full coverage. The density at the endpoint and both optimal coverage thresholds remain unresolved. No additional Lean scope."

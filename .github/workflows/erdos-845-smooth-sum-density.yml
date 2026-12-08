@@ -36,6 +36,8 @@ jobs:
           set -o pipefail
           g++ -O3 -std=c++17 phi_joint_bound.cpp -o "$RUNNER_TEMP/phi_joint_bound"
           python3 phi_proof_input.py 80 900 44000 | "$RUNNER_TEMP/phi_joint_bound"
+          python3 verify_jump_intervals.py > replay-jump-intervals.txt
+          diff -u jump-intervals-expected.txt replay-jump-intervals.txt
       - name: Check the scoped Lean seed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -71,7 +73,9 @@ jobs:
           pdflatex -interaction=nonstopmode -halt-on-error near-four-obstruction.tex
           pdflatex -interaction=nonstopmode -halt-on-error golden-resonance.tex
           pdflatex -interaction=nonstopmode -halt-on-error golden-resonance.tex
-          zip -q erdos-845-smooth-sum-density-v1.8.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex nearcritical.tex Snug845Seed.lean snug_boris_certificate.py snug_general.py snug_power2.py snug_optimize.py verify_phase.py numerics.py phase-expected.txt seed-expected.txt populations.tex Snug845PopulationSeed.lean verify_populations.py populations-expected.txt extremal.tex verify_lift.py lift-expected.txt atoms.tex verify_atoms.py atoms-expected.txt phase-jumps.tex stronger-density-obstruction.tex verify_followup.py followup-expected.txt near-four-obstruction.tex verify_deep_profile.py deep-expected.txt golden-resonance.tex phi_exact_layout.py phi_proof_input.py phi_joint_bound.cpp
+          pdflatex -interaction=nonstopmode -halt-on-error oriented-jumps.tex
+          pdflatex -interaction=nonstopmode -halt-on-error oriented-jumps.tex
+          zip -q erdos-845-smooth-sum-density-v1.9.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex nearcritical.tex Snug845Seed.lean snug_boris_certificate.py snug_general.py snug_power2.py snug_optimize.py verify_phase.py numerics.py phase-expected.txt seed-expected.txt populations.tex Snug845PopulationSeed.lean verify_populations.py populations-expected.txt extremal.tex verify_lift.py lift-expected.txt atoms.tex verify_atoms.py atoms-expected.txt phase-jumps.tex stronger-density-obstruction.tex verify_followup.py followup-expected.txt near-four-obstruction.tex verify_deep_profile.py deep-expected.txt golden-resonance.tex phi_exact_layout.py phi_proof_input.py phi_joint_bound.cpp oriented-jumps.tex verify_jump_intervals.py jump-intervals.tsv jump-intervals-expected.txt remaining-resonances.tsv
       - uses: actions/upload-artifact@v4
         with:
           name: erdos-845-smooth-sum-density
@@ -86,7 +90,8 @@ jobs:
             papers/erdos-845-smooth-sum-density/stronger-density-obstruction.pdf
             papers/erdos-845-smooth-sum-density/near-four-obstruction.pdf
             papers/erdos-845-smooth-sum-density/golden-resonance.pdf
-            papers/erdos-845-smooth-sum-density/erdos-845-smooth-sum-density-v1.8.0.zip
+            papers/erdos-845-smooth-sum-density/oriented-jumps.pdf
+            papers/erdos-845-smooth-sum-density/erdos-845-smooth-sum-density-v1.9.0.zip
   release:
     needs: verify
     if: github.ref == 'refs/heads/main'
@@ -97,11 +102,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: erdos-845-smooth-sum-density
-      - name: Publish version 1.8.0
+      - name: Publish version 1.9.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=erdos-845-smooth-sum-density-v1.8.0
+          tag=erdos-845-smooth-sum-density-v1.9.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" paper.pdf nearcritical.pdf populations.pdf extremal.pdf atoms.pdf phase-jumps.pdf stronger-density-obstruction.pdf near-four-obstruction.pdf golden-resonance.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "The exact density threshold for short smooth sums v1.8.0" --notes "Natural density fails at the golden resonance C=1+sqrt(5), with a downward profile jump larger than 1/250. Only finitely many ratios between 3 and 2^21/3^12 can have natural density, and all candidates are irrational quadratics. An expanded exact replay strengthens the lower-density coefficient of the same near-four atom without changing either threshold bound. Exact Python/C++ checks accompany the analytic arguments. The earlier scoped Lean verification is unchanged."
+          gh release create "$tag" paper.pdf nearcritical.pdf populations.pdf extremal.pdf atoms.pdf phase-jumps.pdf stronger-density-obstruction.pdf near-four-obstruction.pdf golden-resonance.pdf oriented-jumps.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "The exact density threshold for short smooth sums v1.9.0" --notes "Natural density fails for every 3 < C <= 3^29/2^44 (about 3.901185287) without resonance exceptions. In 3^29/2^44 < C < 2^21/3^12, a fully reproduced arithmetic enumeration leaves at most 363 candidate ratios. The source includes their exact exponents and the oriented jump certificate table. Neither coverage threshold is changed, and there is no new Lean scope."

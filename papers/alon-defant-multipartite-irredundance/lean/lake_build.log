@@ -1,0 +1,27 @@
+=== Environment ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+
+=== Clean Full Build (lake clean && lake build) ===
+✔ [2/10] Built AlonDefant.RatLinAlg (2.4s)
+✔ [3/10] Built AlonDefant.TensorRank (2.6s)
+✔ [4/10] Built AlonDefant.Compression (1.3s)
+✔ [5/10] Built AlonDefant.FullCompression (1.5s)
+✔ [6/10] Built AlonDefant.Completion (1.1s)
+✔ [7/10] Built AlonDefant.GraphProduct (3.8s)
+✔ [8/10] Built AlonDefant.MainTheorem (3.9s)
+✔ [9/10] Built AlonDefant (301ms)
+Build completed successfully (10 jobs).
+
+=== Axiom Audit (lake env lean Audit.lean) ===
+'AlonDefant.alon_defant_conjecture_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.strict_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.vertex_deletion_robustness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.orthogonality_quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.rank_compress_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.exists_compressed_downset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.exists_complete_downset_with_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.k3_x_k3_no_4_social' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Forbidden Token Scan (sorry / admit / axiom / native_decide / unsafe) ===
+NONE FOUND (0 matches)

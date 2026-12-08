@@ -36,7 +36,7 @@ For $D_5=3^{29}/2^{44}$ and $D_6=2^{21}/3^{12}$,
 \[
  \ldens\{n:\rho(n)=D_5\}\ge\frac{1}{600\cdot3^{308}},
  \qquad
- \ldens\{n:\rho(n)=D_6\}\ge\frac{1}{600\cdot3^{447}} .
+ \ldens\{n:\rho(n)=D_6\}>\frac{1}{84\cdot3^{447}} .
 \]
 Consequently any bound $C<D_6$ misses a positive proportion of
 integers, and neither of the two thresholds can be below $D_6$.
@@ -101,6 +101,26 @@ target inequalities cause no ambiguity because of these margins.
 Thus there are $(b-a)V_k/3^h+o(V_k)$ exact optima on this band.
 Since $V_{k+1}/V_k\to2$, the lower density is at least
 $(b-a)/(2b\,3^h)>1/(600\cdot3^h)$.
+
+The $D_6$ lower density can be improved by keeping the same closed
+lock while enlarging the strict exclusion band to
+$[A,B]=[.548,.556]$. The replay now tests $1323$ coins and $901$
+equality or open-cell phases, with no survivors. In the inner
+target band $[a,b]=[.5481,.5547]$, the same localization proof
+gives $(b-a)V_k/M+o(V_k)$ exact optima, with $M=3^{447}$.
+Here the lower band remains strictly inside $[x_0,(D_6-2)x_0]$.
+
+For completeness, the geometric bands improve the summation as
+well. At $X=tV_k$, $a\le t\le b$, the portion of the current
+band up to $X$ contributes at least $(t-a)V_k/M+o(V_k)$,
+uniformly in $t$, since the whole band's missed count is $o(V_k)$.
+The preceding $J$ disjoint bands contribute
+$(b-a)V_k\sum_{j=1}^J2^{-j}/M+o(V_k)$ for fixed $J$.
+Take the lower limit first, then $J\to\infty$; division by $X$
+gives a lower bound $(t-a+b-a)/(tM)$, minimized at $t=a$.
+In the gap after $bV_k$, include the full current band and use
+$X\le(2a+o(1))V_k$, giving the same bound $(b-a)/(aM)$.
+Finally $(b-a)/a=66/5481>1/84$.
 
 For the additional closed obstruction use $C=1973/500$,
 $[A,B]=[.549,.551]$, $h=447$, and $R_6$.

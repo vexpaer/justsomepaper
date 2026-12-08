@@ -62,7 +62,7 @@ R6 = int(
 )
 
 def check(C,h,R,a,b,inner_a,inner_b,x,lock_h,lock_r,expected):
-    assert x<a<inner_a<inner_b<b<(C-2)*x
+    assert a<inner_a<inner_b<b and x<inner_a<inner_b<(C-2)*x
     assert (inner_b-inner_a)/(2*inner_b)>F(1,600)
     assert R%3**lock_h==lock_r
     assert locked(C,x,lock_h,lock_r)==4
@@ -74,6 +74,10 @@ def main():
           F(3)**36/2**58,81,321390173818988259353655010963292065576,(892,631,308))
     check(F(2**21,3**12),447,R6,F(".549"),F(".551"),F(".54905"),F(".55095"),
           F(3**14,2**24),28,2558567588242,(1318,891,447))
+    wide_a,wide_b=F(".5481"),F(".5547")
+    assert (wide_b-wide_a)/wide_a>F(1,84)
+    check(F(2**21,3**12),447,R6,F(".548"),F(".556"),wide_a,wide_b,
+          F(3**14,2**24),28,2558567588242,(1323,901,447))
     C=F(1973,500);a,b=F(".549"),F(".551")
     assert audit(C,447,R6,a/(C-2),b)==(1318,1735,447,[])
     print(f"Closed obstruction C={C}; 1318 weights, 1735 phase tests, death at most row 447.")

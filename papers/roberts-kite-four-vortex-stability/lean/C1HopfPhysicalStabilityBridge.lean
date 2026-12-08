@@ -1,6 +1,7 @@
 import FlowLinearApprox
 import C1HopfPhysicalTwist
 import C1HopfAnalyticStandard
+import C1HopfEnergyBarrier
 import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
@@ -1153,7 +1154,8 @@ theorem c1_uniform_family_lipschitz {Y : Type*} [NormedAddCommGroup Y]
   obtain ⟨K,hK⟩ := hU.bddAbove_image hcont.continuousOn
   let L : NNReal := ⟨max K 0,le_max_right _ _⟩
   have hL : LipschitzOnWith L F U := by
-    apply (convex_closedBall (0 : ℝ × C1Phase) (max 1 M)).lipschitzOnWith_of_nnNorm_hasFDerivWithin_le
+    have hconv : Convex ℝ U := convex_closedBall _ _
+    refine hconv.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le (f' := fun p => fderiv ℝ F p) ?_ ?_
     · intro p _
       exact (hF.differentiable_one p).hasFDerivAt.hasFDerivWithinAt
     · intro p hp
@@ -1174,6 +1176,14 @@ theorem c1_uniform_family_lipschitz {Y : Type*} [NormedAddCommGroup Y]
 
 theorem c1_hopf_slow_model_smooth (a b d : ℝ) :
     ContDiff ℝ 2 (fun p : ℝ × C1Phase => c1HopfSlowModel p.1 a b d p.2) := by
+  apply contDiff_pi.mpr
+  intro i
+  fin_cases i <;> simp [c1HopfSlowModel,c1HopfModelRadius,c1HopfModelMomentum] <;> fun_prop
+
+/-- The spatial reference field is polynomial and smooth at every order,
+with the blow-up parameter held fixed. -/
+theorem c1_hopf_slow_model_spatial_smooth (ρ a b d : ℝ) :
+    ContDiff ℝ ⊤ (c1HopfSlowModel ρ a b d) := by
   apply contDiff_pi.mpr
   intro i
   fin_cases i <;> simp [c1HopfSlowModel,c1HopfModelRadius,c1HopfModelMomentum] <;> fun_prop
@@ -1246,6 +1256,7 @@ theorem c1_hopf_corotating_decomposition {ρ : ℝ} (hρ : 0 < ρ)
 /-- A pointwise sum in a neighborhood gives the corresponding Fréchet
 derivative sum. This makes the C¹ error estimate a statement about
 the exact co-rotating Hamiltonian field itself. -/
+set_option maxHeartbeats 2400000 in
 theorem c1_hopf_corotating_field_jacobian {ρ : ℝ} (hρ : 0 < ρ)
     (c ω a b d τ : ℝ) {R : C1Phase → ℝ} (z : C1Phase)
     (hR : AnalyticAt ℝ R
@@ -1267,11 +1278,8 @@ theorem c1_hopf_corotating_field_jacobian {ρ : ℝ} (hρ : 0 < ρ)
   have heq : F =ᶠ[𝓝 z] G+W := by
     filter_upwards [hnear] with u hu
     exact c1_hopf_corotating_decomposition hρ c ω a b d τ u hu.differentiableAt
-  have hG : DifferentiableAt ℝ G z := by
-    have h : ContDiff ℝ 2 (fun u : C1Phase =>
-        c1HopfSlowModel ρ a b d u) :=
-      (c1_hopf_slow_model_smooth a b d).comp (by fun_prop)
-    exact h.differentiableAt (by norm_num)
+  have hG : DifferentiableAt ℝ G z :=
+    (c1_hopf_slow_model_spatial_smooth ρ a b d).differentiableAt (by simp)
   have hX : AnalyticAt ℝ (c1CanonicalHamiltonianField R) (P z) := by
     rw [c1_canonical_field_as_clm]
     exact (c1CanonicalPoissonCLM.analyticAt _).comp hR'.fderiv
@@ -1470,7 +1478,12 @@ theorem c1_hopf_slow_trajectory_hasDerivAt {ρ : ℝ} (hρ : 0 < ρ)
     rw [←c1_hopf_slow_inverse_time hρ]
     exact (c1HopfAnisoInverse ρ).hasFDerivAt.comp_hasDerivAt τ hslow
   have hθ : HasDerivAt θ (-(ω/ρ)) τ := by
-    simpa [θ] using (((hasDerivAt_id' τ).const_mul ω).div_const ρ).neg
+    have hθ' : HasDerivAt (fun s : ℝ => (-(ω/ρ))*s) (-(ω/ρ)) τ := by
+      simpa only [mul_one] using (hasDerivAt_id' τ).const_mul (-(ω/ρ))
+    convert hθ' using 1
+    funext s
+    dsimp [θ]
+    ring
   have h := c1_hopf_rotation_path_deriv hθ hz
   change HasDerivAt (c1HopfSlowTrajectory ρ ω γ) _ τ at h
   apply h.congr_deriv
@@ -1868,7 +1881,8 @@ theorem c1_hopf_physical_corotating_normal_form :
   have hNa : AnalyticAt ℝ N 0 := c1_eval_analytic _ _
   have hRa : AnalyticAt ℝ R 0 := hEa.sub hNa
   have hR : C1ScalarOrder R 6 := by
-    simpa [R,E,N,m,s,c1_hopf_model_poly_eval,Function.comp_def,Pi.sub_apply] using hrem
+    change C1ScalarOrder (fun x => E x - N x) 6
+    simpa [E,N,m,s,c1_hopf_model_poly_eval,Function.comp_def] using hrem
   refine ⟨k,l,hk,hl,hwin,hF,hs,Θ,hΘ0,hΘa,hΘd,hΘs,hchart,L,?_,hLd,hFlow,c,a,b,d,hpos,R,hRa,hR,?_⟩
   · exact hLsym
   · change E = N+(E-N)

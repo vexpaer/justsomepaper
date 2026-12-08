@@ -116,3 +116,6 @@ name = "QutritFrameTransport"
 
 [[lean_lib]]
 name = "QutritFrameCasimir"
+
+[[lean_lib]]
+name = "QutritSVD"

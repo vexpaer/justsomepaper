@@ -1,0 +1,37 @@
+name: Borcea p1 partial Lean
+on:
+  push:
+    branches: [borcea-p1-proof-repair-lean]
+    paths:
+      - 'papers/borcea-p1-asymptotic-mean-deviation/lean/**'
+      - '.github/workflows/borcea-p1-partial-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/borcea-p1-asymptotic-mean-deviation/lean/**'
+      - '.github/workflows/borcea-p1-partial-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scalar-lemmas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: papers/borcea-p1-asymptotic-mean-deviation/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build scalar lemmas
+        run: |
+          lake update
+          lake exe cache get
+          lake build
+          lake env lean BorceaP1.lean
+      - name: Reject proof placeholders
+        run: |
+          if grep -En '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' BorceaP1.lean; then
+            exit 1
+          fi

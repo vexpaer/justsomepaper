@@ -1,0 +1,10 @@
+name = "BorceaP1"
+defaultTargets = ["BorceaP1"]
+
+[[lean_lib]]
+name = "BorceaP1"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"

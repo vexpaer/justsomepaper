@@ -36,7 +36,7 @@ static int certify_3du_box(double N0, Box3DU b) {
     return certify_3de_box(N0, (Box3DE){b.rlo, b.rhi, b.elo, b.ehi, s.lo, s.hi});
 }
 
-static void run_3du_bnb(const char *label, double N0, Box3DU init, int max_boxes) {
+static int run_3du_bnb(const char *label, double N0, Box3DU init, int max_boxes) {
     Box3DU *st = (Box3DU *)malloc((size_t)(max_boxes + 16) * sizeof(Box3DU));
     int top = 0, cert = 0;
     st[top++] = init;
@@ -71,6 +71,7 @@ static void run_3du_bnb(const char *label, double N0, Box3DU init, int max_boxes
     }
     fflush(stdout);
     free(st);
+    return top == 0 ? 0 : 1;
 }
 
 int main(int argc, char **argv) {
@@ -83,6 +84,5 @@ int main(int argc, char **argv) {
     double uhi = 1.0 + 2.0 / rlo + 0.01;
     char lbl[64];
     snprintf(lbl, sizeof(lbl), "3DU r1=[%.1f,%.1f] N0=%.0e", rlo, rhi, N0);
-    run_3du_bnb(lbl, N0, (Box3DU){rlo, rhi, 0.0, 2.0, ulo, uhi}, mb);
-    return 0;
+    return run_3du_bnb(lbl, N0, (Box3DU){rlo, rhi, 0.0, 2.0, ulo, uhi}, mb);
 }

@@ -552,7 +552,7 @@ theorem section_implicit_time [CompleteSpace X]
   have hi : HasStrictFDerivAt (fun y : X => (y,(0:ℝ)))
       (ContinuousLinearMap.inl ℝ X ℝ) x := by
     have hc : HasStrictFDerivAt (fun _ : X => (0 : ℝ)) 0 x :=
-      hasStrictFDerivAt_const (0 : ℝ) x
+      hasStrictFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x
     convert (hasStrictFDerivAt_id x).prodMk hc using 1 <;> try rfl
   have h := (hψd.comp x hi).snd
   change HasStrictFDerivAt τ _ x at h

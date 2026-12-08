@@ -131,3 +131,6 @@ name = "QutritFrameRotate"
 
 [[lean_lib]]
 name = "QutritRotatedMarginals"
+
+[[lean_lib]]
+name = "QutritSharpHaar"

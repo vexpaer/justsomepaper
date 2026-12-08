@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise, frametransport]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise, frametransport, framecasimir]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -796,6 +796,27 @@ jobs:
           s = Path('lean-frametransport-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["frameCoord_complex","frame_expand","frameCoord_cols","frameCoord_rows","frame_expand_raw","frameRawCoord_cols","frameRawSym_symmetric","frameRawSym_trace","frameRawSym_norm","frame_imag_pair_independent","frameF_pair_raw"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build arbitrary-frame Casimir moment estimate
+        if: matrix.module == 'framecasimir'
+        run: lake build QutritFrameCasimir
+      - name: Frame Casimir kernel audit
+        if: matrix.module == 'framecasimir'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditFrameCasimir.lean | tee lean-framecasimir-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-framecasimir-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["frameF_raw_expand","sum_pair_blocks","framePairP_transport","framePairP_casimir","frameDWeight_pair","frameFWeight_pair"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

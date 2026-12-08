@@ -113,3 +113,6 @@ name = "QutritPointwise"
 
 [[lean_lib]]
 name = "QutritFrameTransport"
+
+[[lean_lib]]
+name = "QutritFrameCasimir"

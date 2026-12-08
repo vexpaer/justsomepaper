@@ -442,9 +442,9 @@ theorem c1_shape_continuousAt_kite (k l : ℝ) :
   · simpa [c1ShapeDisplacement] using (h 2).fst
   · simpa [c1ShapeDisplacement] using (h 3).fst
   · change ContinuousAt (fun y => (baseFrame y 2).2 + k) (kite k l)
-    exact (h 2).snd.add (continuousAt_const (c := k))
+    exact (h 2).snd.add (continuousAt_const (y := k))
   · change ContinuousAt (fun y => (baseFrame y 3).2 - l) (kite k l)
-    exact (h 3).snd.sub (continuousAt_const (c := l))
+    exact (h 3).snd.sub (continuousAt_const (y := l))
 
 theorem c1_shape_kite (k l : ℝ) :
     c1ShapeDisplacement k l (kite k l) = 0 := by

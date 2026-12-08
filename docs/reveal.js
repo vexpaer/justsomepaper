@@ -159,88 +159,84 @@
 
   window.JUSTSOMEPAPER_REFRESH_REVEAL = bindReveals;
 
-  // Randomized Public-Domain Classical Oil Painting Frontispiece & Entrance Choreography
+  // Randomized Public-Domain Classical Oil Painting fused into Hero Paper Canvas
   (function initHeroPainting() {
-    var plateEl = document.getElementById("hero-plate");
-    var frameEl = plateEl ? plateEl.querySelector(".hero-plate-frame") : null;
+    var canvasEl = document.getElementById("hero-canvas");
     var imgEl = document.getElementById("hero-plate-img");
-    var numEl = document.getElementById("hero-plate-num");
-    var titleEl = document.getElementById("hero-plate-title");
     var metaEl = document.getElementById("hero-plate-meta");
     var nextBtn = document.getElementById("hero-plate-next");
-    if (!plateEl || !frameEl || !imgEl) return;
+    if (!canvasEl || !imgEl) return;
 
     var PLATES = [
       {
-        num: "Plate I",
-        title: "The Astronomer",
-        meta: "Johannes Vermeer, 1668 — Musée du Louvre",
+        label: "The Astronomer — Johannes Vermeer, 1668",
         pos: "50% 34%",
         src: "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Astronomer_-_1668.jpg?width=1400"
       },
       {
-        num: "Plate II",
-        title: "The Geographer",
-        meta: "Johannes Vermeer, 1668–1669 — Städel Museum",
+        label: "The Geographer — Johannes Vermeer, 1668–1669",
         pos: "50% 32%",
         src: "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg?width=1400"
       },
       {
-        num: "Plate III",
-        title: "The School of Athens",
-        meta: "Raphael, 1509–1511 — Apostolic Palace, Vatican",
+        label: "The School of Athens — Raphael, 1509–1511",
         pos: "50% 56%",
         src: "https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=1600"
       },
       {
-        num: "Plate IV",
-        title: "A Philosopher Lecturing on the Orrery",
-        meta: "Joseph Wright of Derby, c. 1766 — Derby Museum",
+        label: "A Philosopher Lecturing on the Orrery — Joseph Wright of Derby, c. 1766",
         pos: "50% 42%",
         src: "https://commons.wikimedia.org/wiki/Special:FilePath/Wright_of_Derby,_The_Orrery.jpg?width=1600"
       },
       {
-        num: "Plate V",
-        title: "Philosopher in Meditation",
-        meta: "Rembrandt, 1632 — Musée du Louvre",
+        label: "Philosopher in Meditation — Rembrandt, 1632",
         pos: "48% 48%",
         src: "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_The_Philosopher_in_Meditation_(cleaned).jpg?width=1400"
       },
       {
-        num: "Plate VI",
-        title: "Wanderer above the Sea of Fog",
-        meta: "Caspar David Friedrich, c. 1818 — Hamburger Kunsthalle",
+        label: "Wanderer above the Sea of Fog — Caspar David Friedrich, c. 1818",
         pos: "50% 28%",
         src: "https://commons.wikimedia.org/wiki/Special:FilePath/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?width=1400"
       }
     ];
+
+    function targetOpacity() {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (window.innerWidth <= 600) return isDark ? 0.24 : 0.2;
+      return isDark ? 0.28 : 0.24;
+    }
 
     var currentIdx = Math.floor(Math.random() * PLATES.length);
 
     function applyPlate(idx, animateSwitch) {
       var p = PLATES[idx];
       imgEl.style.objectPosition = p.pos;
-      imgEl.alt = p.title + " — " + p.meta;
-      if (numEl) numEl.textContent = p.num;
-      if (titleEl) titleEl.textContent = p.title;
-      if (metaEl) metaEl.textContent = p.meta;
-      plateEl.hidden = false;
+      if (metaEl) metaEl.textContent = p.label;
+      canvasEl.hidden = false;
 
       if (animateSwitch && hasGSAP && !motionQuery.matches) {
         var gsap = window.gsap;
-        gsap.killTweensOf([frameEl, imgEl]);
-        gsap.set(frameEl, { clipPath: "inset(0% 0% 100% 0%)" });
-        gsap.set(imgEl, { scale: 1.07 });
-        imgEl.src = p.src;
-        gsap.to(frameEl, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut", clearProps: "clipPath" });
-        gsap.to(imgEl, { scale: 1, duration: 1.15, ease: "power3.out" });
+        gsap.killTweensOf(imgEl);
+        gsap.to(imgEl, {
+          opacity: 0,
+          duration: 0.35,
+          ease: "power2.in",
+          onComplete: function () {
+            imgEl.src = p.src;
+            gsap.fromTo(
+              imgEl,
+              { opacity: 0, scale: 1.05 },
+              { opacity: targetOpacity(), scale: 1, duration: 1.35, ease: "power2.out", clearProps: "opacity" }
+            );
+          }
+        });
       } else {
         imgEl.src = p.src;
       }
     }
 
     imgEl.addEventListener("error", function () {
-      plateEl.hidden = true;
+      canvasEl.hidden = true;
     });
 
     applyPlate(currentIdx, false);
@@ -252,37 +248,34 @@
       });
     }
 
-    // Hero entrance choreography + subtle scroll parallax
+    // Soft ink-soak bloom entrance + subtle scroll drift
     if (hasGSAP && !motionQuery.matches) {
       var gsap = window.gsap;
-      var ScrollTrigger = window.ScrollTrigger;
       var guides = document.querySelectorAll(".hero .guide-line");
       var posterText = document.querySelector(".poster-word-text");
-      var heroItems = document.querySelectorAll(".hero-plate-bar, .hero-headline, .hero-copy-col");
+      var heroItems = document.querySelectorAll(".hero-headline, .hero-copy-col, .hero-credit");
 
       var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      gsap.set(frameEl, { clipPath: "inset(100% 0% 0% 0%)" });
-      gsap.set(imgEl, { scale: 1.09 });
+      gsap.set(imgEl, { opacity: 0, scale: 1.06 });
       gsap.set(guides, { scaleX: 0, transformOrigin: "left center" });
-      if (posterText) gsap.set(posterText, { autoAlpha: 0, y: 20 });
-      gsap.set(heroItems, { autoAlpha: 0, y: 18 });
+      if (posterText) gsap.set(posterText, { autoAlpha: 0, y: 18 });
+      gsap.set(heroItems, { autoAlpha: 0, y: 16 });
 
-      tl.to(frameEl, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power3.inOut", clearProps: "clipPath" }, 0)
-        .to(imgEl, { scale: 1, duration: 1.55, ease: "power3.out" }, 0)
-        .to(guides, { scaleX: 1, duration: 0.85, stagger: 0.08 }, 0.2)
-        .to(posterText, { autoAlpha: 1, y: 0, duration: 0.95 }, 0.28)
-        .to(heroItems, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.09 }, 0.5);
+      tl.to(imgEl, { opacity: targetOpacity(), scale: 1, duration: 1.8, ease: "power2.out", clearProps: "opacity" }, 0)
+        .to(guides, { scaleX: 1, duration: 0.9, stagger: 0.08 }, 0.15)
+        .to(posterText, { autoAlpha: 1, y: 0, duration: 1.0 }, 0.25)
+        .to(heroItems, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.09 }, 0.45);
 
       if (window.innerWidth > 600) {
         gsap.fromTo(
           imgEl,
-          { yPercent: -5 },
+          { yPercent: -4 },
           {
-            yPercent: 5,
+            yPercent: 6,
             ease: "none",
             scrollTrigger: {
-              trigger: frameEl,
-              start: "top bottom",
+              trigger: ".hero",
+              start: "top top",
               end: "bottom top",
               scrub: true
             }

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="tokens.css?v=16">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="tokens.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=17">
   <script>(function(){try{var t=localStorage.getItem("justsomepaper-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
@@ -36,27 +36,18 @@
 
   <main id="main-content">
     <section id="top" class="hero">
-      <div class="container">
+      <div id="hero-canvas" class="hero-canvas" aria-hidden="true">
+        <img id="hero-plate-img" class="hero-canvas-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Astronomer_-_1668.jpg?width=1400" alt="" loading="eager" decoding="async">
+        <div class="hero-canvas-veil"></div>
+      </div>
+
+      <div class="container hero-inner">
         <div class="poster-stage" aria-hidden="true">
           <div class="guide-line guide-line--cap"><span class="guide-label">Cap height</span></div>
           <div class="guide-line guide-line--x"><span class="guide-label">x-height</span></div>
           <div class="guide-line guide-line--base"><span class="guide-label">Baseline</span></div>
           <div class="poster-word"><span class="poster-word-text">justsomepaper</span></div>
         </div>
-
-        <figure id="hero-plate" class="hero-plate">
-          <div class="hero-plate-frame">
-            <img id="hero-plate-img" class="hero-plate-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Astronomer_-_1668.jpg?width=1400" alt="The Astronomer by Johannes Vermeer (1668)" loading="eager" decoding="async">
-          </div>
-          <figcaption class="hero-plate-bar">
-            <div class="hero-plate-caption">
-              <span id="hero-plate-num" class="mono">Plate I</span>
-              <span id="hero-plate-title" class="hero-plate-work">The Astronomer</span>
-              <span id="hero-plate-meta" class="hero-plate-artist">Johannes Vermeer, 1668 — Musée du Louvre</span>
-            </div>
-            <button id="hero-plate-next" type="button" class="plate-next-btn">Next plate</button>
-          </figcaption>
-        </figure>
 
         <div class="hero-split">
           <h1 class="hero-headline">Low hanging fruit, picked by vexpaer's ai</h1>
@@ -67,6 +58,11 @@
               <a class="btn btn--secondary" href="#owl">O.W.L. ratings</a>
             </div>
           </div>
+        </div>
+
+        <div class="hero-credit">
+          <span id="hero-plate-meta" class="hero-credit-text">The Astronomer — Johannes Vermeer, 1668</span>
+          <button id="hero-plate-next" type="button" class="hero-credit-btn">Switch canvas</button>
         </div>
       </div>
     </section>
@@ -318,7 +314,7 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="reveal.js?v=16" defer></script>
+  <script src="reveal.js?v=17" defer></script>
   <script src="app.js?v=15" defer></script>
 </body>
 </html>

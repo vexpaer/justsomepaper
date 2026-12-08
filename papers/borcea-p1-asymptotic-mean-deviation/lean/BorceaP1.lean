@@ -4,7 +4,7 @@ import Mathlib
     This file deliberately does not claim the asymptotic Borcea theorem. -/
 namespace BorceaP1
 
-def potential (y : ℝ) : ℝ := Real.log y - (y^2 - 1)/2
+noncomputable def potential (y : ℝ) : ℝ := Real.log y - (y^2 - 1)/2
 
 theorem potential_nonpos {y : ℝ} (hy : 0 < y) : potential y ≤ 0 := by
   unfold potential
@@ -105,8 +105,9 @@ theorem large_offset_scaling {r s : ℝ} (hr : 0 < r)
   have h := (le_div_iff₀ (show 0 < r^2 by positivity)).1 hs
   have he : r * (1 + 2/r) = r+2 := by
     field_simp [ne_of_gt hr] <;> ring
-  apply (mul_le_mul_left₀ hr).1
-  rw [he]
+  by_contra! hn
+  have hh := mul_lt_mul_of_pos_left hn hr
+  rw [he] at hh
   nlinarith
 
 #print axioms scalar_log_bound

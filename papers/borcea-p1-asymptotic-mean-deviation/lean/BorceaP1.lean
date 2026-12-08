@@ -293,7 +293,7 @@ theorem log_chord_gap {d X Q M : ℝ} (hd : 0 < d) (hX : 0 < X)
   unfold potential at hp
   have he : ((Q/X)^2-1)/2 = -(X^2-Q^2)/(2*X^2) := by
     field_simp [ne_of_gt hX] <;> ring
-  rw [he] at hp
+  rw [he, neg_div] at hp
   have hdiff : 0 ≤ X^2-Q^2 := by
     nlinarith [mul_nonneg (sub_nonneg.mpr hQX) (show 0 ≤ X+Q by positivity)]
   have hX2 : X^2 ≤ M^2 := by

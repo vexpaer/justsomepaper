@@ -1,0 +1,23 @@
+✔ [2/8] Built Erdos845.Basic (1.1s)
+✔ [3/8] Built Erdos845.SeedCert (4.1s)
+✔ [4/8] Built Erdos845.Canonical (4.8s)
+✔ [5/8] Built Erdos845.AlexeevFamily (5.8s)
+✔ [6/8] Built Erdos845.UniformBound (9.5s)
+✔ [7/8] Built Erdos845 (359ms)
+Build completed successfully (8 jobs).
+=== AXIOM AUDIT ===
+'Erdos845.canonicalRep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.canonicalVal_le_of_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.exists_pqRep_ge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.maxLeastTerm_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_uniform_3smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_uniform_odd_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.total_smooth_le_A_lt_n0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.cutoff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.seed_ratio_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.high_ratio_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.alexeev_upper_rep' depends on axioms: [propext, Quot.sound]
+'Erdos845.alexeev_maxLeastTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.alexeev_no_smaller_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_alexeev_exact_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

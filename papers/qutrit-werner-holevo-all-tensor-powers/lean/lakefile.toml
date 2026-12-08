@@ -137,3 +137,6 @@ name = "QutritSharpHaar"
 
 [[lean_lib]]
 name = "QutritGateIntegrals"
+
+[[lean_lib]]
+name = "QutritFull"

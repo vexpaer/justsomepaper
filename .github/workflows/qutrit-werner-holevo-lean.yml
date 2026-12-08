@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise, frametransport, framecasimir, svd, tracecross, gramadjoint, framerotate, rotatedmarginals, sharphaar, gateintegrals]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise, frametransport, framecasimir, svd, tracecross, gramadjoint, framerotate, rotatedmarginals, sharphaar, gateintegrals, full]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -970,3 +970,30 @@ jobs:
               assert len(m) == 1, (name, s)
               assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
           PY
+      - name: Build full unconditional theorem
+        if: matrix.module == 'full'
+        run: lake build QutritFull
+      - name: Final end-to-end kernel audit
+        if: matrix.module == 'full'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditFull.lean | tee lean-full-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-full-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["unitary_det_norm","complex_re_sq_le_norm_sq","actual_calibration_gate","qutrit_determinant_all_tensor_powers","qutrit_werner_holevo_all_tensor_powers"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.module == 'full'
+        with:
+          name: qutrit-werner-holevo-full-axioms
+          path: papers/qutrit-werner-holevo-all-tensor-powers/lean/lean-full-axioms.txt
+          if-no-files-found: warn

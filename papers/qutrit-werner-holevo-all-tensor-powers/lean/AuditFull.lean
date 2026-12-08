@@ -1,0 +1,6 @@
+import QutritFull
+#print axioms QutritWernerHolevo.unitary_det_norm
+#print axioms QutritWernerHolevo.complex_re_sq_le_norm_sq
+#print axioms QutritWernerHolevo.actual_calibration_gate
+#print axioms QutritWernerHolevo.qutrit_determinant_all_tensor_powers
+#print axioms QutritWernerHolevo.qutrit_werner_holevo_all_tensor_powers

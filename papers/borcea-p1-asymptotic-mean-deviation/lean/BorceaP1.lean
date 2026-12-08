@@ -653,4 +653,113 @@ theorem uniform_chord_envelope {r e Q S t : ℝ}
 #print axioms cluster_two_three_gap
 #print axioms uniform_chord_envelope
 
+
+/-- The geometric median subgradient certificate gives the required total
+    radial deviation, using the actual complex root vectors. -/
+theorem root_deviation_bound {ι : Type*} (S : Finset ι)
+    (z u : ι → ℂ) (b : ℂ) (d : ι → ℝ)
+    (hz : ∑ j ∈ S, z j = 0) (hu : ∑ j ∈ S, u j = 0)
+    (hvec : ∀ j ∈ S, z j-b = (d j : ℂ)*u j)
+    (hun : ∀ j ∈ S, ‖u j‖ ≤ 1) :
+    (S.card : ℝ)*‖b‖ ≤ ∑ j ∈ S, |d j-1| := by
+  have hsum : ∑ j ∈ S, (z j-b-u j) = -(S.card : ℂ)*b := by
+    simp [Finset.sum_sub_distrib, hz, hu, nsmul_eq_mul]
+  have hvec' : ∀ j ∈ S, z j-b-u j = ((d j-1 : ℝ) : ℂ)*u j := by
+    intro j hj
+    rw [hvec j hj]
+    push_cast
+    ring
+  have h := norm_sum_le S (fun j => z j-b-u j)
+  rw [hsum, norm_mul, norm_neg, Complex.norm_natCast] at h
+  refine h.trans (Finset.sum_le_sum fun j hj => ?_)
+  rw [hvec' j hj, norm_mul, Complex.norm_real]
+  simpa using mul_le_mul_of_nonneg_left (hun j hj) (abs_nonneg (d j-1))
+
+/-- The finite-product envelope, including zero factors and endpoint t=1. -/
+theorem product_chord_envelope {ι : Type*} (S : Finset ι)
+    (v : ι → ℂ) {r t : ℝ} (hr : 0 ≤ r) (ht : 0 ≤ t) (ht1 : t ≤ 1)
+    (hv : ∀ j ∈ S, ‖v j‖ ≤ r) :
+    ‖∏ j ∈ S, ((1 : ℂ)-(t : ℂ)*v j)‖ ≤
+      Real.exp (∑ j ∈ S,
+        (t*(‖(1 : ℂ)-v j‖-1) -
+          (t^2*(‖(1 : ℂ)-v j‖-1)^2 +
+            t*(1-t)*(‖v j‖^2-(‖(1 : ℂ)-v j‖-1)^2))/(2*(1+r)^2))) := by
+  rw [Complex.norm_prod, Real.exp_sum]
+  apply Finset.prod_le_prod
+  · intro j _
+    exact norm_nonneg _
+  · intro j hj
+    have he : ‖(1 : ℂ)-v j‖ ≤ 1+r := by
+      calc
+        ‖(1 : ℂ)-v j‖ ≤ ‖(1 : ℂ)‖+‖v j‖ := norm_sub_le _ _
+        _ ≤ 1+r := by simpa using add_le_add_left (hv j hj) 1
+    have h1 : ‖(1 : ℂ)-v j‖-1 ≤ ‖v j‖ := by
+      have hh := norm_sub_le (1:ℂ) (v j)
+      rw [norm_one] at hh
+      linarith
+    have h2 : 1-‖(1 : ℂ)-v j‖ ≤ ‖v j‖ := by
+      have hh := norm_add_le ((1:ℂ)-v j) (v j)
+      rw [sub_add_cancel, norm_one] at hh
+      linarith
+    have hsq : (‖(1 : ℂ)-v j‖-1)^2 ≤ ‖v j‖^2 := by
+      nlinarith [mul_nonneg (show 0 ≤ ‖v j‖-(‖(1 : ℂ)-v j‖-1) by linarith)
+        (show 0 ≤ ‖v j‖+(‖(1 : ℂ)-v j‖-1) by linarith)]
+    exact uniform_chord_envelope hr (norm_nonneg _) he (norm_nonneg _) ht ht1 hsq
+      (complex_chord_sq (v j) t)
+
+/-- Polynomial-root statement to be discharged by the completed proof.
+    This is a proposition definition, not an assertion of the conjecture. -/
+def BorceaTarget : Prop :=
+  ∀ (P : Polynomial ℂ), 10^3500 ≤ P.natDegree →
+    ∀ a : ℂ, P.eval a = 0 →
+      ∃ ζ : ℂ, P.derivative.eval ζ = 0 ∧
+        ∀ b : ℂ, ‖a-ζ‖ ≤
+          ((P.roots.map (fun z => ‖z-b‖)).sum)/(P.natDegree : ℝ)
+
+/-- A direct bridge from the root factorization to the product formula
+    for the value of a monic polynomial with enumerated roots. -/
+theorem eval_root_product {ι : Type*} (S : Finset ι) (z : ι → ℂ) (b : ℂ) :
+    (∏ j ∈ S, (Polynomial.X-Polynomial.C (z j))).eval b =
+      ∏ j ∈ S, (b-z j) := by
+  classical
+  simp [Polynomial.eval_prod]
+
+/-- The derivative at any point is a sum of root-deletion products. -/
+theorem eval_derivative_root_product {ι : Type*} [DecidableEq ι]
+    (S : Finset ι) (z : ι → ℂ) (b : ℂ) :
+    (∏ j ∈ S, (Polynomial.X-Polynomial.C (z j))).derivative.eval b =
+      ∑ i ∈ S, ∏ j ∈ S.erase i, (b-z j) := by
+  rw [Polynomial.derivative_prod_finset]
+  simp [Polynomial.eval_prod, Polynomial.eval_sum]
+
+/-- Transfer the verified deletion bound to the derivative of a polynomial
+    from its enumerated roots, under the geometric-median certificate. -/
+theorem derivative_entropy_bound {ι : Type*} [DecidableEq ι]
+    (S : Finset ι) (z u : ι → ℂ) (b : ℂ)
+    (hz : ∑ j ∈ S, z j = 0) (hu : ∑ j ∈ S, u j = 0)
+    (hvec : ∀ j ∈ S, z j-b = (‖z j-b‖ : ℂ)*u j)
+    (hun : ∀ j ∈ S, ‖u j‖ ≤ 1)
+    (hsum : ∑ j ∈ S, ‖z j-b‖ = (S.card : ℝ)) :
+    ‖(∏ j ∈ S, (Polynomial.X-Polynomial.C (z j))).derivative.eval b‖ ≤
+      (S.card : ℝ)*Real.exp (1-(S.card : ℝ)*‖b‖^2/8) := by
+  have hdev := root_deviation_bound S z u b (fun j => ‖z j-b‖) hz hu hvec hun
+  rw [eval_derivative_root_product]
+  refine (norm_sum_le S _).trans ?_
+  calc
+    (∑ i ∈ S, ‖∏ j ∈ S.erase i, (b-z j)‖) ≤
+        ∑ _i ∈ S, Real.exp (1-(S.card : ℝ)*‖b‖^2/8) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      rw [Complex.norm_prod]
+      have hp := deletion_product_bound S (fun j => ‖z j-b‖) hi (norm_nonneg b)
+        (fun j _ => norm_nonneg _) hsum hdev
+      simp_rw [norm_sub_rev b] -- rewrites the root distances
+      exact hp.trans (Real.exp_le_exp.mpr (by linarith [norm_nonneg (z i-b)]))
+    _ = _ := by simp [nsmul_eq_mul]
+
+#print axioms root_deviation_bound
+#print axioms product_chord_envelope
+#print axioms eval_derivative_root_product
+#print axioms derivative_entropy_bound
+
 end BorceaP1

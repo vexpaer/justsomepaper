@@ -1,0 +1,33 @@
+name: MHSWME equilibrium stability Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/zhou-mhswme-stability/**'
+      - '.github/workflows/zhou-mhswme-stability-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack supplied Lean source
+        run: |
+          mkdir -p "$RUNNER_TEMP/mhswme"
+          unzip -q 'papers/zhou-mhswme-stability/Round42_MHSWME_Stability_Lean.zip' -d "$RUNNER_TEMP/mhswme"
+      - name: Install Lean and build
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/mhswme"
+          lake build
+      - name: Publish scoped prerelease
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'zhou-mhswme-stability-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'zhou-mhswme-stability-v1.0.0' --target "$GITHUB_SHA" --prerelease --title 'MHSWME equilibrium stability v1.0.0' --notes 'Provisional scoped result. See PRIORITY.md for source normalization and nonlinear stability limitations. CI builds the supplied Lean archive.' 'papers/zhou-mhswme-stability/round42_mhswme_stability.pdf' 'papers/zhou-mhswme-stability/Round42_MHSWME_Stability_Lean.zip' 'papers/zhou-mhswme-stability/verify_mhswme_stability.py'
+          fi

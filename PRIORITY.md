@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Zhou–Huang–Christlieb MHSWME equilibrium stability](papers/zhou-mhswme-stability/PRIORITY.md): mathematics 🟡 provisional first scoped sharp effective-wall-closure dissipation threshold and frozen 2D spectral stability; Lean 🟡 provisional first abstract algebraic formalization, reported build accepted; physical source normalization and nonlinear Yong scope corrected in audit.
+
 - [Erdős #845 — exact density threshold for short smooth sums](papers/erdos-845-smooth-sum-density/PRIORITY.md): mathematics 🟡 provisional first exact zero/positive-lower-density threshold, critical logarithmic exponent, universal bound 4, and proof of Alexeev's infinite tight family. Credits van Doorn–Everts for original existence and Alexeev for the proposed sequence. v1.2 adds the exact multiplicative density profile and disproves the proposed optimum 59049/16384: every ratio below 1+√593/9 (about 3.705732) misses positive proportion. v1.3 proves an infinite family with exact spread 8192/2187, raising the eventual universal lower bound to 3.745770. Lean checks only the previously specified finite certificates and local lemmas; the exact optimum is open.
 
 - [Highly flagged POVMs — sharp quarter visibility](papers/flagged-povm-quarter-threshold/PRIORITY.md): mathematics 🟡 provisional first matching quarter in the joint high-flag regime, with unrestricted upper limsup 1/4. Credits He's earlier all-dimensional bound and mean-rank constraint; no Lean claim. v1.1.0 adds the provisional unrestricted native guarantee 1/15, crediting the previous 0.02 guarantee and dimension-deficient Naimark implementation.

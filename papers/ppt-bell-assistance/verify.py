@@ -107,3 +107,13 @@ r12=edge12/(edge12-2*(1-fast)*F(25,99))
 r13=edge13/(edge13-2*(1-fast)*F(35,99))
 assert 1<r13<3<r12<4
 print('Positive-binegativity example: exact minimum Bell Schmidt rank for stabilization is 4.')
+
+sim = tuple(F(z, 1225) for z in (24,51,50,98,300,90))
+z = icon((7,7,-10))
+corr,other = diag_block(sim)
+assert all(corr[i][j] == (-w[i]*w[j]+z[i]*z[j])/1225 for i in range(3) for j in range(3))
+assert sum(a*b for a,b in zip(w,z))==0 and min(other)>0
+assert tr(sim)+F(198,1225)==1
+assert sim[2]-F(2*25,1225)==0 and sim[4]-F(2*35,1225)>0
+assert tr(tuple(a*b for a,b in zip(sim,g)))==1
+print('Simultaneous-singularity example: partial transpose and binegativity each have a kernel; the input is faithful.')

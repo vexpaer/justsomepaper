@@ -1,3 +1,4 @@
 Exact certificates: R < 0.504 < K < 0.565 < 0.586 < F_2 < 0.597 < 0.603 < E_PPT.
 Boundary example: positive input and reference, nonsingular partial transpose, one-dimensional binegativity kernel.
 Positive-binegativity example: exact minimum Bell Schmidt rank for stabilization is 4.
+Simultaneous-singularity example: partial transpose and binegativity each have a kernel; the input is faithful.

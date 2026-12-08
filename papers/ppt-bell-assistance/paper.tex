@@ -226,15 +226,14 @@ reduces the objective by convexity if $F_{d_1}>K$.
 \end{proof}
 
 \begin{theorem}\label{thm:quadratic}
-Suppose $\rho\succ0$, $K=R$, and the (unique) Rains
-minimizer $\tau$ has invertible partial transpose.
+Suppose $\rho\succ0$ and $K=R$. Write $\tau$ for the
+unique Rains minimizer.
 If $B_0=|\tau^\Gamma|^\Gamma\succ0$, equality
 $F_d=K$ holds for all sufficiently large $d$, with exact
 threshold given by \eqref{eq:stabilize}. If $B_0$ is
 singular, then $F_d-K=\Theta(d^{-2})$ as $d\to\infty$,
-and equality never holds at finite $d$.
-The quadratic lower bound in the singular case does
-not require invertibility of $\tau^\Gamma$.
+and equality never holds at finite $d$. No invertibility of
+$\tau^\Gamma$ is required.
 \end{theorem}
 
 \begin{proof}
@@ -243,24 +242,49 @@ uniqueness in both convex programs. If $K=R$,
 $X_*=\tau$ and $B_0\succeq0$ by trace equality. The
 stabilization assertion follows from \eqref{eq:stabilize}.
 
-For the upper bound when $\tau^\Gamma$ is invertible, the
-gradient $G=D\log_\tau(\rho)$ is positive definite and
-equals $\operatorname{sign}(\tau^\Gamma)^\Gamma$.
-Indeed, at the positive-definite minimizer the trace-norm
-constraint is smooth, its gradient is this matrix, and
-the multiplier is 1 (pair with $\tau$).
-Set $Z_t=(1-t)\tau+tI/\Tr G$. For all sufficiently small
-$t\ge0$ the sign blocks remain unchanged and
-$\|Z_t^\Gamma\|_1=\Tr(GZ_t)=1$.
-The positive majorant is then
-$B_t=|Z_t^\Gamma|^\Gamma=(1-t)B_0+tG/\Tr G$.
-Its smallest eigenvalue is at least
-$t\lambda_{\min}(G)/\Tr G$.
-Choose $t=\epsilon\Tr G/\lambda_{\min}(G)$ at
-$\epsilon=1/d$. Since $Z_t\preceq I$, this pair is
-feasible at $\epsilon$. The first derivative of
-$f(Z_t)$ at zero vanishes by $\Tr(GZ_t)=1$;
-Taylor's theorem near the positive $\tau$ proves the
+For the upper bound, let \(A=\tau^\Gamma\), with sign
+projections \(P_+,P_-,P_0\), and let \(\Pi\) project onto
+\(\ker B_0\). The logarithmic gradient
+\(G=D\log_\tau(\rho)\) is a support functional on the Rains ball.
+Since \(\tau\succ0\) and the pairing at \(\tau\) is 1,
+\(G^\Gamma\) is a subgradient of the trace norm at \(A\).
+It is identity on the positive space, minus identity on the
+negative space, and a contraction on the zero space, without
+cross blocks.
+
+There is a Hermitian \(V\) with
+\(\Tr V=0\), \(P_0 V^\Gamma P_0=0\), and
+\(\Pi V\Pi\succ0\) on \(\ker B_0\).
+Indeed, otherwise a nonzero \(C\succeq0\) supported there
+annihilates the linear image of these first two constraints.
+This separation gives \(C=\nu I+J^\Gamma\) with \(J\)
+supported on \(P_0\). Pairing with \(B_0\) gives \(\nu=0\),
+since \(B_0^\Gamma=|A|\) and \(\Tr B_0=1\).
+Pairing with \(\tau\) then gives \(\Tr C\tau=0\), which
+contradicts \(\tau\succ0\).
+
+Write \(W=V^\Gamma\); choose \(Y^\Gamma\) in these same
+three blocks by
+\[
+ (Y^\Gamma)_{++}=W_{++},\quad (Y^\Gamma)_{--}=-W_{--},
+ \quad (Y^\Gamma)_{+0}=W_{+0},\quad (Y^\Gamma)_{-0}=-W_{-0},
+ \quad (Y^\Gamma)_{00}=(Y^\Gamma)_{+-}=0 .
+\]
+The conjugate entries are understood. Then
+\(W\pm Y^\Gamma\) has zero compression on the kernel of
+\(|A|\pm A\), respectively, and
+\(\Tr GY=\Tr W=0\).
+Set \(X_t=\tau+tY\) and \(S_t=B_0+tV+c t^2I\).
+By Schur complements a fixed sufficiently large \(c\)
+makes \(S_t^\Gamma\pm X_t^\Gamma\succeq0\) for all
+sufficiently small \(t\): off-diagonal coupling to the
+strictly positive complementary block costs only order
+\(t^2\). The same argument, using \(\Pi V\Pi\succ0\),
+gives \(S_t\succeq c_0t I\) for some \(c_0>0\).
+Take \(t\) proportional to \(\epsilon\) so that
+\(S_t\succeq\epsilon X_t\), and divide both by
+\(\Tr S_t=1+O(t^2)\). Taylor expansion at \(\tau\)
+and the vanishing derivative \(-\Tr GY=0\) give the
 quadratic upper bound.
 
 For the lower bound write $g=f(X)-R$ at an optimal
@@ -296,8 +320,7 @@ and $\lambda_{\min}X\ge\lambda_{\min}\tau/2$ for
 small $\epsilon$ to get $g=\Omega(\epsilon^2)$.
 \end{proof}
 
-Thus for faithful inputs with an invertible Rains-reference
-partial transpose there are three possibilities:
+Thus for every faithful input there are three possibilities:
 $K>R$ gives inverse-rank convergence;
 $K=R$ at a singular binegativity boundary gives
 inverse-square convergence; positive definite binegativity
@@ -478,6 +501,25 @@ binegativity eigenvalue occurs on the antisymmetric edge 12:
 $(11/25)/(11/25-10/33)$ lies strictly between 3 and 4.
 Thus the exact minimum ancillary Schmidt rank for stabilization
 in this instance is 4.
+
+There is also a simultaneous-singularity instance. Take the
+same eigenbasis and reference weights
+\((24,51,50,98,300,90)/1225\), and put
+\(\rho=\tau(I-2(\ketbra w)^\Gamma)\) as before.
+Before normalization by \(1225/99\), the partial transpose
+on the diagonal sector is
+\(-\ketbra w+2\ketbra z\), with
+\(z=(7|11\rangle+7|22\rangle-10|33\rangle)/\sqrt{198}\).
+All other PT eigenvalues are positive, and its trace norm
+is 1 after normalization. Thus \(\tau^\Gamma\) has a zero
+eigenvalue on the diagonal sector. The binegativity has
+a zero eigenvalue on the antisymmetric edge 12, since the
+reference weight there is precisely canceled by the swap
+term. It is positive on every other direction. The same
+sign support witness remains valid by choosing \(+1\) on
+the PT kernel. This example is full rank as an input and
+satisfies \(R=K\), so the simultaneous-singularity case
+also realizes the quadratic rate.
 
 \footnotesize
 \begin{thebibliography}{99}

@@ -12,3 +12,5 @@ The historical setting is the additivity problem for relative entropy of entangl
 - The inspected literature, public catalogues and indexed source repositories did not reveal the exact finite-Bell-rank reference identity, its sharp dimension-free error, the stabilization and rate formulae, or the certified full-rank four-value ladder in this manuscript. This is a targeted check, not certification of global priority. No operational claim about returning an ancilla is made.
 
 Verification: analytic proofs, with exact rational replay for the explicit separations. No Lean source or formalization priority claim.
+
+**v1.1 proof refinement.** The quadratic regime requires no invertibility of the reference partial transpose: a tangent-space separation on its zero eigenspace supplies the required feasible second-order deformation. The shell of reference constraints and the exact examples are unchanged.

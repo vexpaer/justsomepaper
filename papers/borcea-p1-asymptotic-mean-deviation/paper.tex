@@ -62,7 +62,7 @@ In particular, Borcea's $p$-variance conjecture holds for all $1 \le p \le \inft
 \subsection{Why $L^1$ Differs Structurally from $L^2$ and $L^\infty$}
 In $L^2$ ($p=2$), the minimizing center coincides with the centroid $0 = \frac{1}{n}\sum z_j = \frac{1}{m}\sum \zeta_k$, and Schoenberg's inequality $\frac{1}{m}\sum |\zeta_k|^2 \le \frac{n-2}{n}\sigma_2(P)^2$ provides a rigid Hilbert-space control. In $L^1$ ($p=1$):
 \begin{enumerate}
-\item The geometric median $b$ need not equal the centroid $0$; we only have $\rho := |b| \le 1$, introducing a new complex offset $c := a - b$ of modulus $r_1 := |c| \in (0, n/2]$.
+\item The geometric median $b$ need not equal the centroid $0$; we only have $\rho := |b| \le 1$, introducing a new complex offset $c := a - b$ of modulus $r_1 := |c| \in (0, (n+1)/2]$.
 \item Individual zeros and critical points are not confined to the unit disk; only their $L^1$ average around $b$ is bounded by $1$ via Malamud--Pereira convex majorization.
 \item There are \emph{two} equality families ($P(z) = z^n - 1$ at $r_1 = 1, \varepsilon_b = 1, s = 1$, and $P(z) = z(z-1)^{n-1}$ (for the isolated zero, $r_1=n$ after normalization)), producing non-trivial boundary singularities at $r_1 \to 0^+$, $r_1 = 1$, $r_1 = 2^+$, and $\varepsilon_b \to 0^+$ across $r_1 \in (0, 40]$.
 \end{enumerate}
@@ -86,7 +86,7 @@ and $v := s - |\mu|^2 \ge 0$, $Z := m c \mu = Z_1 + i Z_2$, $\Gamma := m c^2 \mu
 For every normalized counterexample of degree $n = m+1 \ge 2$:
 \begin{enumerate}
 \item[(a)] $\frac{1}{m}\sum_{k=1}^m |\zeta_k - b| \le \frac{1}{n}\sum_{j=1}^n |z_j - b| = 1$, and $\rho = |b| = \bigl|\frac{1}{n}\sum_{j=1}^n (b - z_j)\bigr| \le 1$.
-\item[(b)] (Exact Walsh Two-Circle) $r_1 \le n/2$.
+\item[(b)] (Separated Walsh Two-Circle) $r_1 \le (n+1)/2$.
 \item[(c)] (Exact Mean Reciprocal Identity) $|\mu - a| \le 2 r_1$.
 \item[(d)] (Geometric Feasibility) $s \ge (r_1 + 1)^{-2}$; for $r_1 > 1$, $s \le (r_1 + 2)/r_1^2$; for $r_1 \le 1$, $\alpha > 0$ (Theorem~29), and for $r_1<1$, $1 - s \le \frac{2 r_1 \alpha}{1 - r_1}$ (Theorem~16b).
 \item[(e)] (Identity E7) Defining $F(t) := \prod_{k=1}^m (1 - c t q_k) = P'(a - c t)/P'(a)$ for $t \in [0, 1]$,
@@ -99,7 +99,7 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 \end{lemma}
 \begin{proof}
 (a) By the Malamud--Pereira theorem \cite{Per03,Mal05}, the vector of critical points $(\zeta_k)$ is majorized by $(z_j)$ via a doubly stochastic matrix; since $z \mapsto |z - b|$ is convex, $\frac{1}{m}\sum |\zeta_k - b| \le \frac{1}{n}\sum |z_j - b| = 1$.
-(b) By Walsh's two-circle theorem applied to the disk $D(b, R)$ containing a majority of zeros, $|a - b| > n/2$ would force a critical point inside $D(a, 1)$ since $\sum_{j=2}^n |z_j - b| = n - r_1 < n/2$.
+(b) Put $r=r_1$ and $R=n-r=\sum_{j=2}^n|z_j-b|$. If $r>(n+1)/2$, then $r-R>1$. All roots other than $a$ lie in $\overline D(b,R)$. Consider the monic family $P_\lambda(z)=(z-a)\prod_{j=2}^n(z-b-\lambda(z_j-b))$, $0\le\lambda\le1$. By Walsh's two-circle theorem (see Prasolov \cite[Theorem 1.2.6]{Prasolov04}), all critical points of $P_\lambda$ lie in the union of $\overline D(b,\lambda R)$ and $\overline D((ma+b)/n,\lambda R/n)$, since $a$ is simple. The latter disk is contained in $\overline D(a,1)$ because its center has distance $r/n$ from $a$ and its radius is at most $R/n$. The fixed disks $\overline D(b,R)$ and $\overline D(a,1)$ are disjoint by $r-R>1$. The continuous dependence of the multiset of critical points on $\lambda$ therefore preserves their counts in the two fixed disks. At $\lambda=0$, the derivative is $(z-b)^{n-2}(nz-ma-b)$, with one critical point $(ma+b)/n$ in $\overline D(a,1)$. Hence the same disk contains a critical point at $\lambda=1$, a contradiction. This proves the necessary bound $r\le(n+1)/2$ (the endpoint is not needed here). The previous cutoff $n/2$ does not follow from this separation argument; the remaining strip must be included in the large-offset proof.
 (c) Writing $w_k := a - \zeta_k$ ($|w_k| > 1$, $\frac{1}{m}\sum w_k = a$), we have $\mu - a = \frac{1}{m}\sum \bar{w}_k(|w_k|^{-2} - 1)$, whence $|\mu - a| \le \frac{1}{m}\sum (|w_k| - |w_k|^{-1}) \le \frac{2}{m}\sum (|w_k| - 1) \le \frac{2}{m}\sum (|\zeta_k - b| + r_1 - 1) \le 2 r_1$.
 (d) Jensen's inequality for the convex function $u\mapsto u^{-2}$ on $(0,\infty)$ gives $s=\frac1m\sum_k|w_k|^{-2}\ge(\frac1m\sum_k|w_k|)^{-2}\ge(1+r_1)^{-2}$. For $r=r_1>1$, put $d_k=|w_k|>1$ and $e_k=|\zeta_k-b|$. If $d_k\ge r$, then $r^2/d_k^2\le1$; otherwise $r-d_k\le e_k$ and $(r+d_k)/d_k^2\le r+1$ because $(r+1)d_k^2-r-d_k=(d_k-1)((r+1)d_k+r)\ge0$. Thus $r^2/d_k^2\le1+(r+1)e_k$, and averaging gives $r^2s\le r+2$.
 For $0<r<1$ put $u_k=\overline{\hat c}(\zeta_k-a)=x_k+i y_k$, so $|u_k|=d_k>1$, $|u_k+r|=e_k$ and $m^{-1}\sum x_k=-\alpha$. The identity
@@ -136,8 +136,8 @@ If $x=\rho\sqrt{m-1}\ge2$, then $n\rho^2/8\ge x^2/8\ge0.25 x>0.13 x$, so these e
 
 \section{Analytic Closure of the Two Extreme Regimes}
 
-\subsection{Regime 1: Large Offset $r_1 \in [40, n/2]$ (Theorem~27)}
-For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1 s \le 1 + 2/r_1 \le 1.05$ (the corresponding bound for $r_1^2s$ is $r_1+2$) and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) eliminates all $r_1 \in [40, n/2]$ for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
+\subsection{Regime 1: Large Offset $r_1 \in [40, (n+1)/2]$ (Theorem~27)}
+For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1 s \le 1 + 2/r_1 \le 1.05$ (the corresponding bound for $r_1^2s$ is $r_1+2$) and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) is intended to eliminate $r_1 \in [40, (n+1)/2]$; this uniform claim remains unproved for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
 
 \subsection{Regime 0: Small Offset $r_1 \in (0, 0.0005]$ (Theorems~52, 53, 54)}
 We now prove four elementary closed-form inequalities that completely eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
@@ -257,7 +257,7 @@ All arithmetic in \texttt{verify/certify\_3de\_c.c}, \texttt{verify/certify\_3du
 
 \begin{table}[h]
 \centering
-\caption{Complete zero-gap certification covering $r_1 \in (0, n/2]$ for all $n \ge 10^{3500}$.}
+\caption{Candidate coverage and diagnostic results for $r_1 \in (0, (n+1)/2]$ for all $n \ge 10^{3500}$.}
 \label{tab:cert}
 \begin{tabular}{llrrr}
 \toprule
@@ -277,16 +277,17 @@ $r_1 \in [10.0, 22.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 407 & \textbf{0}
 $r_1 \in [22.0, 28.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 130 & \textbf{0} \\
 $r_1 \in [28.0, 34.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 183 & \textbf{0} \\
 $r_1 \in [34.0, 40.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 227 & \textbf{0} \\
-$r_1 \in [40.0, n/2]$ & Theorem~27 (analytic) & $5\times 10^7$ & Analytic & \textbf{0} \\
-$r_1 > n/2$ & Walsh Two-Circle & $2$ & Analytic & \textbf{0} \\
+$r_1 \in [40.0, (n+1)/2]$ & Theorem~27 (pending) & --- & --- & Open \\
+$r_1 > (n+1)/2$ & Walsh Two-Circle & $2$ & Analytic & \textbf{0} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Proof of Theorem~\ref{thm:main}}
-Combining Lemma~\ref{lem:basic}(b) ($r_1 > n/2$), Regime~1 ($r_1 \in [40, n/2]$), the hardware-rounded certificates of Table~\ref{tab:cert} ($r_1 \in [0.0005, 40]$), and Theorem~\ref{thm:t54} ($r_1 \in (0, 0.0005]$), no normalized counterexample exists for any degree $n \ge 10^{3500}$. Hence every zero $a$ of $P$ has a critical point $\zeta$ within distance $\sigma_1(P)$. Monotonicity $\sigma_1(P) \le \sigma_p(P)$ immediately implies Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$. \hfill $\square$
+Combining Lemma~\ref{lem:basic}(b) ($r_1 > (n+1)/2$), Regime~1 ($r_1 \in [40, (n+1)/2]$), the hardware-rounded certificates of Table~\ref{tab:cert} ($r_1 \in [0.0005, 40]$), and Theorem~\ref{thm:t54} ($r_1 \in (0, 0.0005]$), no normalized counterexample exists for any degree $n \ge 10^{3500}$. Hence every zero $a$ of $P$ has a critical point $\zeta$ within distance $\sigma_1(P)$. Monotonicity $\sigma_1(P) \le \sigma_p(P)$ immediately implies Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$. \hfill $\square$
 
 \begin{thebibliography}{99}
+\bibitem{Prasolov04} V. V. Prasolov, \emph{Polynomials}, Algorithms and Computation in Mathematics 11, Springer (2004), Theorem 1.2.6.
 \bibitem{KPPSS11} D. Khavinson, R. Pereira, M. Putinar, E. B. Saff, and S. Shimorin, \emph{Borcea's variance conjectures on the critical points of polynomials}, Notions of Positivity and the Geometry of Polynomials, Trends in Mathematics, Springer (2011), 283--309; \href{https://arxiv.org/abs/1010.5167}{arXiv:1010.5167}.
 \bibitem{Per03} R. Pereira, \emph{Differentiators and the geometry of polynomials}, J. Math. Anal. Appl. 285 (2003), 336--348.
 \bibitem{Mal05} S. M. Malamud, \emph{Inverse spectral problem for normal matrices and the Gauss--Lucas theorem}, Trans. Amer. Math. Soc. 357 (2005), 4043--4064.

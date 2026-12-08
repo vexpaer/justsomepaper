@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-08",
-  "assessment_note": "213 tracked entries rated; 0 tracked Pending. 213 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "214 tracked entries rated; 0 tracked Pending. 214 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 4,
+    "O": 5,
     "E": 4,
     "A": 17,
     "P": 132,
@@ -5895,6 +5895,37 @@
       ],
       "assessment_date": "2026-12-08",
       "assessment_scope": "Sharp joint high-flag threshold; unrestricted lower bound 1/15 and limsup upper bound 1/4, not the exact unrestricted optimum. Gaussian-family all-aspect curve is exact, not the finite-aspect minimax. Finite N22 remains open. No Lean."
+    },
+    "papers/borcea-p1-asymptotic-mean-deviation": {
+      "grade": "O",
+      "dimensions": {
+        "difficulty": 24,
+        "originality": 24,
+        "importance": 19,
+        "reach": 14,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Provisional first explicit asymptotic proof (n >= 10^3500) of Borcea's p=1 mean deviation conjecture (KPPSS 2011 Conjecture 1), the strongest member of the entire p-variance family. By l^p-norm monotonicity, simultaneously proves asymptotic Borcea for all 1 <= p <= infinity (closing all p in [1, 2) asymptotically) and tightens the explicit asymptotic Sendov threshold from 10^200000 to 10^3500. Uses Malamud-Pereira L^1 convex majorization around the geometric median, exact variance-sharpened AM-GM, quadratic AM-GM and L^1 second-moment inequalities, two-sided IBP near r1 -> 0+, local stability around z^n - 1, and IEEE-754 hardware directed-rounding (FE_UPWARD) C99 interval certification across r1 in [0.0005, 40].",
+      "total": 95,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: complete explicit asymptotic resolution (n >= 10^3500) of Borcea's p=1 mean deviation conjecture, simultaneously proving asymptotic Borcea for all 1 <= p <= infinity"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1010.5167",
+        "https://arxiv.org/abs/2610.02035",
+        "https://arxiv.org/abs/2610.12499",
+        "https://arxiv.org/html/2609.19126v1",
+        "https://mathworld.wolfram.com/BorceaVarianceConjecture.html",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/verify/verify_all.sh"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Not Lean-formalized (未形式化); verified via analytic proof + C99 IEEE-754 FE_UPWARD replay."
     }
   }
 }

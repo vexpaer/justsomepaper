@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**173 research paper directories · 42 independent formalizations · 215 indexed projects**
+**174 research paper directories · 42 independent formalizations · 216 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 4 |
+| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 5 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 17 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
@@ -293,10 +293,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/) | Provisional first proof of strict negativity for a conformal boundary integral on every closed orientable separating hypersurface in $\mathbb S^d$, $d\geq2$; no minimality assumption | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo327448-conformal-integral-s3-v1.0.0) | [Python + PDF CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo327448-conformal-integral-s3.yml); no end-to-end Lean formalization | 🐈 **P** |
 
-### Analysis and inequalities (3)
+### Analysis and inequalities (4)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Asymptotic Borcea $p=1$ mean deviation conjecture](papers/borcea-p1-asymptotic-mean-deviation/) | Provisional first explicit asymptotic proof ($n \ge 10^{3500}$) of Borcea's $p=1$ mean deviation conjecture (and hence all $1 \le p \le \infty$, tightening explicit Sendov from $10^{200000}$ to $10^{3500}$); finite range $4 \le n < 10^{3500}$ remains open | — | Mathematical proof + C99 IEEE-754 `FE_UPWARD` replay (`verify/verify_all.sh`); not Lean-formalized (未形式化) | 🐦‍🔥 **O** |
 | [MO 439179 — Generalized Hausdorff dimension](papers/mo439179-generalized-hausdorff-dimension/) | Provisional first identification of Taghavi's variable-exponent definition with local Hausdorff dimension; classical local dimension credited as prior work | Release on successful CI | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo439179-generalized-hausdorff-dimension-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo439179-generalized-hausdorff-dimension-lean.yml) | 🐇 **D** |
 | [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/power-exponential-boundary-obstruction-v1.1.0) | [![Coronel–Huancas](https://img.shields.io/badge/Boundary%20Lean%20audit-passed-brightgreen?label=Coronel%E2%80%93Huancas)](https://github.com/vexpaer/justsomepaper/actions/runs/47044860793/job/144042000404) | 🐇 **D** |
 | [Gamma-ratio boundary convexity](papers/gamma-ratio-boundary-convexity/) | Failure of concavity even under growth exponent 0<=alpha<=1 | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/gamma-ratio-boundary-convexity-v1.1.0) | [![Gamma Ratio](https://img.shields.io/badge/Boundary%20Lean%20audit-passed-brightgreen?label=Gamma%20Ratio)](https://github.com/vexpaer/justsomepaper/actions/runs/46652142840/job/142658842691) | 🐇 **D** |

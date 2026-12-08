@@ -1,24 +1,28 @@
 # Proof repair status — 2026-12-08
 
-**Research in progress; the main asymptotic theorem is not established by this draft.** No end-to-end Lean verification or independently checked continuum certificate is claimed.
+**Analytic proof candidate; independent audit and end-to-end Lean formalization pending.** The revised manuscript now contains analytic arguments for all three offset regimes. It does not rely on the former C99 interval certificates. This status is not a claim that the main theorem is Lean-verified.
 
-## Repaired
-- Theorem 53: replace the incorrect endpoint-maximum argument by the scalar potential g(u)=log(u)-(u²-1)/2 and its two monotonicity regions. This gives an exact three-region estimate; comparison of constants and the series estimate establish the stated scalar bound.
-- Correct the complex projection to Re(conj(c/|c|) a), handle a=b directly by majorization, and use Jensen rather than an invalid Cauchy–Schwarz step for the lower bound on s.
-- In the large-offset section, the stated bound implies r*s <= 1+2/r, not r²*s <= 1+2/r. This fixes the algebra, but does not by itself recover Theorem 27.
-- Three-dimensional certifiers return failure on remaining boxes; the wrapper checks actual completion output; target-domain Python smoke-test failures propagate.
-- Lean scalar potential, endpoint estimates, three-region bound and corrected large-offset scaling: CI passed at f989ba91b59afb0ce6e645a327c315b7276825c2 (run 48059955364), with only propext, Classical.choice and Quot.sound for the printed principal theorems. Additional exact-constant, interpolation and reciprocal-radius lemmas are on the development branch; their build is pending.
-- Theorem 21g: replace the nonuniform Taylor/sampling argument with squared-norm interpolation and a quantitative logarithmic tangent bound, valid for every t in [0,1] and r in (0,0.0005].
-- Theorem 8: derive a stronger decay exp(-n*rho^2/8) from root geometric-median directional optimality and entropy bounds on the product excluding any single root. This avoids assuming critical-point distance variance follows from a centroid offset.
-- Geometric feasibility: give pointwise and averaged reciprocal bounds, and treat r=1 separately from the bound with denominator 1-r.
+## Mathematical changes
 
-## Outstanding obligations (blockers to main theorem)
-1. Prove the large-offset regime uniformly for r in [40,n/2], including r proportional to n; sampled quadrature and a few degrees cannot establish uniform bounds. Audit all dependencies on the erroneous r²*s scaling.
-2. Theorem 8 has a new analytic proof; independently formalize its root-median and product bridges. Supply remaining missing auxiliary lemmas (including Theorems 15, 16c/16g, 19, 30, 36, 37, 49) with precise hypotheses and proofs.
-3. Theorem 21g now has a uniform analytic proof. The Gaussian approximation, integration-by-parts constants and other continuum estimates in Theorem 54 still need rigorous bounds and Lean bridges.
-4. Audit interval code against exact real arithmetic, especially transcendental enclosures, initialization at nonrepresentable decimal endpoints, midpoint rounding and integral weights. Prefer MPFR directed rounding or exact rational Taylor enclosures and independently checked certificates. Successful diagnostics are not a proof.
-5. Verify the polynomial-to-scalar reduction and formalize all remaining analytic and certificate bridges before stating a Lean theorem for Borcea itself.
+- Corrected normalization, complex projection, reciprocal estimates and the Walsh cutoff to (n+1)/2.
+- Replaced the endpoint argument in Theorem 53 by a scalar logarithmic potential.
+- Established the exact root-median entropy estimate and deletion-product bound, yielding decay exp(-n*rho²/8) for all rho.
+- Replaced the Taylor/sampling argument in Theorem 21g with a uniform squared-chord estimate.
+- Small offset (0, 0.0005]: explicit three-case estimates and a quantitative analytic complex Gaussian nonvanishing argument; the old four-dimensional interval certificate is no longer used.
+- Compact offset [0.0005, 10^20]: uniform chord envelope, Gaussian approximation and integration by parts, endpoint control, and a separate centered product stability argument near equality.
+- Large offset [10^20, (n+1)/2]: scaled integration by parts and Gaussian approximation for small r/m; finite-cluster polynomial estimates for larger r/m. An elementary disk-polarization proof transfers diagonal nonvanishing to the multiaffine polynomial.
+- The old numerical suite is retained for historical diagnostics only; its output is not a proof of the revised argument.
 
-## Lean
-`cd lean && lake update && lake exe cache get && lake build`
-The pinned toolchain is Lean 4.36.0. The module only targets scalar lemmas; compiling it would not establish the main theorem. The first scalar build is verified; later additions must be checked separately.
+## Lean verification
+
+The latest independently observed successful build of the scalar/entropy core is commit `af047e4199a52271011a103f8d6eb23f3213cffc`, [CI run 48062432710](https://github.com/vexpaer/justsomepaper/actions/runs/48062432710). Printed theorem dependencies are only propext, Classical.choice and Quot.sound. The development branch adds complex squared-chord geometry, the two/three-power disk gap and a general chord envelope; these additions require their own successful build.
+
+## Remaining end-to-end obligations
+
+1. Independently audit the revised analytic argument and its numerical constants, including all quantifiers and strict boundaries.
+2. Formalize the original polynomial statement, normalization, root/critical-point identities and majorization, geometric-median optimality, and separated Walsh counting.
+3. Connect the verified entropy, chord and disk estimates to finite products and the original polynomial integrals.
+4. Formalize complex Gaussian nonvanishing (contour rotation, reflection, sine pairing, real moments), scaled integration-by-parts estimates and centered product stability.
+5. Formalize finite-cluster diagonal coefficient bounds and disk polarization, then assemble all three regimes into the actual Borcea theorem without unproved premises, sorry or custom axioms.
+
+Reproduce the partial Lean build with `cd lean && lake update && lake exe cache get && lake build`. The pinned toolchain is Lean 4.36.0. No full-theorem badge, release or verified rating upgrade should be made until the obligations above are discharged.

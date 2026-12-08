@@ -5865,17 +5865,17 @@
     "papers/flagged-povm-quarter-threshold": {
       "grade": "O",
       "assessment": "provisional",
-      "preliminary_total": 92,
+      "preliminary_total": 93,
       "dimensions": {
         "difficulty": 23,
         "originality": 24,
-        "importance": 17,
+        "importance": 18,
         "reach": 15,
         "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "Sharp joint asymptotic worst threshold for highly flagged POVMs using replicated-ray paving and an independent robust Gaussian subframe obstruction; unrestricted upper limsup improved from the directly relevant 5/8 benchmark to 1/4.",
-      "total": 92,
+      "basis": "Sharp joint asymptotic worst threshold for highly flagged POVMs using replicated-ray paving and an independent robust Gaussian subframe obstruction; unrestricted upper limsup improved from the directly relevant 5/8 benchmark to 1/4. Version 1.1.0 adds the all-dimensional native lower guarantee 1/15 (earlier 0.02) and improves the large-dimension lower bound to 17500/259863.",
+      "total": 93,
       "gate_checks": {
         "E": true,
         "A": true,
@@ -5886,10 +5886,12 @@
         "https://arxiv.org/abs/2508.03652",
         "https://arxiv.org/abs/1306.3969",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/paper.tex",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/RATING.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/RATING.md",
+        "https://arxiv.org/abs/2501.09339",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/native-lower.tex"
       ],
       "assessment_date": "2026-12-08",
-      "assessment_scope": "Joint limit of growing core dimension and flag/core ratio, and unrestricted limsup upper bound only. Finite N22 and unrestricted lower bound are not claimed; no Lean."
+      "assessment_scope": "Sharp joint high-flag threshold; unrestricted lower bound 1/15 and limsup upper bound 1/4, not the exact unrestricted optimum. Finite N22 remains open. No Lean."
     }
   }
 }

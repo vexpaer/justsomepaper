@@ -6,7 +6,7 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
-- [Highly flagged POVMs — sharp quarter visibility](papers/flagged-povm-quarter-threshold/PRIORITY.md): mathematics 🟡 provisional first matching quarter in the joint high-flag regime, with unrestricted upper limsup 1/4. Credits He's earlier all-dimensional bound and mean-rank constraint; no Lean claim.
+- [Highly flagged POVMs — sharp quarter visibility](papers/flagged-povm-quarter-threshold/PRIORITY.md): mathematics 🟡 provisional first matching quarter in the joint high-flag regime, with unrestricted upper limsup 1/4. Credits He's earlier all-dimensional bound and mean-rank constraint; no Lean claim. v1.1.0 adds the provisional unrestricted native guarantee 1/15, crediting the previous 0.02 guarantee and dimension-deficient Naimark implementation.
 
 - [Thanatipanonda–Wong 2018 n=4 floor sum lower bound](papers/thanatipanonda-wong-floor-sums-n4/): mathematics 🟡 provisional first all-modulus lower-bound proof; Lean 🟡 provisional first formalization of the scoped theorem. General Conjecture 17 global extrema and equality classification not established. See project README for source errata and the 2025 follow-up.
 

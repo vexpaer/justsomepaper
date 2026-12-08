@@ -113,4 +113,71 @@ theorem large_offset_scaling {r s : ℝ} (hr : 0 < r)
 #print axioms scalar_log_bound
 #print axioms large_offset_scaling
 
+
+/-- Comparison of the two endpoint constants in Theorem 53. -/
+theorem endpoint_comparison {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
+    r*(1+r)-Real.log (1+r) ≤ -Real.log (1-r)-r*(1-r) := by
+  have hp : 0 < 1+r := by linarith
+  have hm : 0 < 1-r := by linarith
+  have h := Real.sum_range_le_log_div hr hr1 1
+  simp at h
+  rw [Real.log_div (ne_of_gt hp) (ne_of_gt hm)] at h
+  nlinarith
+
+/-- The exact constant in the repaired scalar part of Theorem 53. -/
+theorem scalar_log_bound_exact {r d y x : ℝ} (hr : 0 < r) (hr1 : r < 1)
+    (hd : 0 ≤ d) (hy : 0 < y) (hlo : d-r ≤ y) (hhi : y ≤ d+r)
+    (hgeom : 2*r*x = d^2+r^2-y^2) :
+    Real.log y - (d-1) + r*x ≤ -Real.log (1-r)-r*(1-r) := by
+  have h := scalar_log_bound hr hr1 hd hy hlo hhi hgeom
+  have hlog := Real.log_le_sub_one_of_pos (show 0 < 1-r by linarith)
+  have hcentral : r^2 ≤ -Real.log (1-r)-r*(1-r) := by nlinarith
+  exact h.trans (max_le hcentral (max_le (endpoint_comparison hr.le hr1) le_rfl))
+
+/-- The weighted squared-norm interpolation gap dominates the smaller
+    of the two coefficients; no sampling or asymptotic remainder. -/
+theorem interpolation_gap {r d e t : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1)
+    (hde : (d-e)^2 ≤ r^2) :
+    r^2 * min (t^2) (t*(1-t)) ≤
+      t^2*(d-e)^2 + t*(1-t)*(r^2-(d-e)^2) := by
+  have h1 := mul_le_mul_of_nonneg_right
+    (min_le_left (t^2) (t*(1-t))) (sq_nonneg (d-e))
+  have h2 := mul_le_mul_of_nonneg_right
+    (min_le_right (t^2) (t*(1-t))) (sub_nonneg.mpr hde)
+  nlinarith
+
+theorem small_radius_coefficient {r d : ℝ}
+    (hr : 0 ≤ r) (hr1 : r ≤ 1/2000) (hd : 1 ≤ d)
+    (hdu : d ≤ 1+r) :
+    (49/100 : ℝ) ≤ 1/(2*(d+r)^2) := by
+  have hp : 0 < 2*(d+r)^2 := by positivity
+  apply (le_div_iff₀ hp).2
+  have hsq : (d+r)^2 ≤ (1001/1000 : ℝ)^2 := by
+    nlinarith [mul_nonneg (show 0 ≤ 1001/1000-(d+r) by linarith)
+      (show 0 ≤ 1001/1000+(d+r) by linarith)]
+  nlinarith
+
+/-- Pointwise large-offset estimate used in the geometric feasibility lemma. -/
+theorem reciprocal_radius_bound {r d e : ℝ} (hr : 1 < r)
+    (hd : 1 ≤ d) (he : 0 ≤ e) (htriangle : r-d ≤ e) :
+    r^2/d^2 ≤ 1+(r+1)*e := by
+  have hdpos : 0 < d := by linarith
+  apply (div_le_iff₀ (show 0 < d^2 by positivity)).2
+  by_cases hrd : r ≤ d
+  · have hh : r^2 ≤ d^2 := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hrd) (show 0 ≤ d+r by linarith)]
+    have hx : 0 ≤ (r+1)*e*d^2 := by positivity
+    nlinarith
+  · have hfac : r+d ≤ (r+1)*d^2 := by
+      nlinarith [mul_nonneg (show 0 ≤ d-1 by linarith)
+        (show 0 ≤ (r+1)*d+r by positivity)]
+    have h1 := mul_le_mul_of_nonneg_left hfac (show 0 ≤ r-d by linarith)
+    have h2 := mul_le_mul_of_nonneg_right htriangle
+      (show 0 ≤ (r+1)*d^2 by positivity)
+    nlinarith
+
+#print axioms scalar_log_bound_exact
+#print axioms interpolation_gap
+#print axioms reciprocal_radius_bound
+
 end BorceaP1

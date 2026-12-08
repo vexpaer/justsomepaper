@@ -1,0 +1,9 @@
+name = "MO513798"
+version = "0.1.0"
+defaultTargets = ["MO513798"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "MO513798"

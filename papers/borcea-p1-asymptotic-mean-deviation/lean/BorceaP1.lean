@@ -102,10 +102,10 @@ theorem scalar_log_bound {r d y x : ℝ} (hr : 0 < r) (hr1 : r < 1)
 /-- The corrected large-offset scaling is r*s, not r^2*s. -/
 theorem large_offset_scaling {r s : ℝ} (hr : 0 < r)
     (hs : s ≤ (r+2)/r^2) : r*s ≤ 1+2/r := by
-  have h := (le_div_iff₀ (sq_pos_of_pos hr)).1 hs
+  have h := (le_div_iff₀ (show 0 < r^2 by positivity)).1 hs
   have he : r * (1 + 2/r) = r+2 := by
-    field_simp [ne_of_gt hr]
-  apply (le_of_mul_le_mul_left ?_ hr)
+    field_simp [ne_of_gt hr] <;> ring
+  apply (mul_le_mul_left₀ hr).1
   rw [he]
   nlinarith
 

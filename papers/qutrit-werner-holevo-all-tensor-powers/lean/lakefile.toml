@@ -128,3 +128,6 @@ name = "QutritGramAdjoint"
 
 [[lean_lib]]
 name = "QutritFrameRotate"
+
+[[lean_lib]]
+name = "QutritRotatedMarginals"

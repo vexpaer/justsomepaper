@@ -1,0 +1,11 @@
+import QutritRotatedMarginals
+#print axioms QutritWernerHolevo.normTraceRe_cycle
+#print axioms QutritWernerHolevo.normTraceIm_cycle
+#print axioms QutritWernerHolevo.normTraceRe_cross_last
+#print axioms QutritWernerHolevo.normTraceIm_cross_last
+#print axioms QutritWernerHolevo.real_rect_mulVec_pair
+#print axioms QutritWernerHolevo.rotateTensor_slice
+#print axioms QutritWernerHolevo.rotatedDWeight_slice
+#print axioms QutritWernerHolevo.rotatedFWeight_slice
+#print axioms QutritWernerHolevo.frameF_swap12
+#print axioms QutritWernerHolevo.rotated_frame_sharp_cubic

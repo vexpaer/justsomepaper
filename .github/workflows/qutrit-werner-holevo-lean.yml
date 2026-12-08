@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise, frametransport, framecasimir, svd, tracecross, gramadjoint, framerotate]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise, frametransport, framecasimir, svd, tracecross, gramadjoint, framerotate, rotatedmarginals]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -901,6 +901,27 @@ jobs:
           s = Path('lean-framerotate-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["rotateHerm_hermitian","rotateHerm_traceless","rotateHerm_trace_pair","rotateHerm_trace_coord","rotateHerm_reconstruct","rotateHerm_trace_triple","rotateHerm_D","rotateHerm_F","kronecker_transpose_real","kronecker_row_orthogonal","orthogonal_transpose_norm"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build normalized rotated frame sharp cubic
+        if: matrix.module == 'rotatedmarginals'
+        run: lake build QutritRotatedMarginals
+      - name: Rotated marginal kernel audit
+        if: matrix.module == 'rotatedmarginals'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditRotatedMarginals.lean | tee lean-rotatedmarginals-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-rotatedmarginals-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["normTraceRe_cycle","normTraceIm_cycle","normTraceRe_cross_last","normTraceIm_cross_last","real_rect_mulVec_pair","rotateTensor_slice","rotatedDWeight_slice","rotatedFWeight_slice","frameF_swap12","rotated_frame_sharp_cubic"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

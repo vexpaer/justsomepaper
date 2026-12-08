@@ -4,7 +4,7 @@ title: "The exact density threshold for short smooth sums"
 authors:
   - given-names: Ximing
     family-names: Wang
-date-released: "2026-12-08"
-version: "1.4.0"
+date-released: "2026-12-09"
+version: "1.5.0"
 repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-845-smooth-sum-density"
 type: article

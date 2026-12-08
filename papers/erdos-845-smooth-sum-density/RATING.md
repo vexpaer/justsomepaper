@@ -18,3 +18,5 @@
 **v1.3 refinement:** the exact infinite family at \(8192/2187\) improves the eventual universal bound without claiming the exact optimum or adding a separate O.W.L. project.
 
 **v1.4 refinement:** generic nonexistence of natural density below \(1+\sqrt{593}/9\), two positive-density atoms, a mixed absolutely continuous/atomic limit law, and a finite compactness characterization of density one extend the original classification. The project remains one provisional O/92 entry. The two optimal endpoints are not determined.
+
+**v1.5 refinement:** a positive-density atom at \(3^{46}/2^{71}\) strengthens both optimal-spread lower bounds, and the scale jump at \(C=18/5\) is now explicit. These extend the same provisional O/92 project without resolving either exact threshold.

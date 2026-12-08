@@ -1,0 +1,3 @@
+Third atom: C=8192/2187, 73 coins, 57 cells, mod 3^27, residue 4284596748320; lock at row 23.
+Fourth atom: C=8862938119652501095929/2361183241434822606848, 189 coins, 189 cells, mod 3^70, residue 1343203533503323523479193132241080; lock at row 70.
+Scale jump: C=18/5, t=5/9, 37 coins, 44 cells, death by row 14; at least 3^-15.

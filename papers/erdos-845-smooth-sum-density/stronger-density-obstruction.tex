@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dens}{\underline d}
+\title{A larger positive-density obstruction for Erd\H{o}s Problem 845}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The infimum spread sufficient for density-one representation by
+distinct $3$-smooth summands is at least
+$3^{46}/2^{71}=3.7536002984\ldots$. The optimum equals this exact
+value on a set of lower natural density at least $1/(600\cdot3^{70})$.
+The previously known infinite-family spread $8192/2187$
+also occurs with positive lower density. Separately, at spread
+$18/5$ the scale profile has an explicit upward jump of size
+at least $3^{-15}$ at the normalized scale $5/9$.
+\end{abstract}
+
+Let $\rho(n)$ be the smallest largest-to-smallest ratio over
+representations of $n$ as sums of distinct positive $2^i3^j$,
+$i,j\ge0$. Van Doorn and Everts \cite{vd} answered the original
+Erd\H{o}s density-zero question negatively by proving that spread
+strictly less than $6$ is possible for every $n$. The least
+sufficient spread for all sufficiently large integers, and that
+for density-one coverage, are separate follow-up questions.
+Companion papers \cite{profile,extremal,atoms} give an upper bound
+$4$ for both, and lower bounds $8192/2187$ for eventual coverage
+and $1+\sqrt{593}/9$ for density-one coverage. We improve both
+lower bounds.
+
+\begin{theorem}\label{thm:bounds}
+Write $C_3=8192/2187$ and $C_4=3^{46}/2^{71}$. Then
+\[
+ \dens\{n:\rho(n)=C_3\}\ \ge\frac{1}{1000\cdot3^{27}},
+ \qquad
+ \dens\{n:\rho(n)=C_4\}\ \ge\frac{1}{600\cdot3^{70}} .
+\]
+In particular, every closed bound $C<C_4$ misses a positive
+proportion of all integers, and $C_4$ is a lower bound both
+for the density-one threshold and for the eventual universal
+threshold. We do not decide either threshold, or whether the
+closed bound $C_4$ itself suffices.
+\end{theorem}
+
+\begin{proof}
+Use the scaling $V_k=k2^k/\log3$ and the phase test of
+\cite{profile,atoms}. In normalized target units $t=n/V_k$,
+the limiting target band for phase $x$ is $[x,(C-2)x]$.
+For each fixed compact positive target interval the phase
+localization estimate applies to strict windows $[x,Cx)$
+as well as closed windows. In particular outside $o(V_k)$
+integers in a compact interval, all strict representations
+satisfy the target inequalities up to an arbitrarily small
+fixed error. At an interior target for a fixed closed phase,
+survival of all scaled residue stages in the relevant cylinder
+implies actual attainment with at most $o(V_k)$ failures,
+by endpoint concentration and the late-death estimate of
+\cite{profile}.
+
+For each of the two ratios the following table gives a
+height $h$, a residue $R$ modulo $3^h$, an outer target interval
+$[A,B]$, and a single closed phase $x_0$.
+\[
+\begin{array}{c|r|l|c|c}
+ C& h &R &[A,B]&x_0\\ \hline
+ C_3&27&4284596748320&[.889,.891]&2187/4096\\
+ C_4&70&1343203533503323523479193132241080&
+           [.528,.532]&27/64
+\end{array}
+\]
+For each row, no $x$ in the whole closed phase interval
+$[A/(C-2),B]$ attains $R$ modulo $3^h$ in the \emph{strict}
+window $[x,Cx)$ through the first $h$ rows. The finite replay
+in \texttt{verify\_followup.py} lists all candidate weights
+in $[A/(C-2),CB]$ in those rows, checks both endpoints,
+every interior wall $w,w/C$, and an interior point of each
+remaining interval. There are 73 weights and 57 cases for
+$C_3$, and 189 weights and 189 cases for $C_4$.
+In each case explicit subset sums filtered by the next ternary
+digit agree exactly with the endpoints of the independent
+carry-interval recurrence. For the closed phase $x_0$ the
+finite populations after a radix-two step are four at height
+23 for the first row (using $R\bmod3^{23}=48153701105$),
+and six at height 70 for the second. The lock lemma of
+\cite{atoms} ensures survival for all residue extensions.
+
+Choose inner target intervals $[a,b]=[.88905,.89095]$ and
+$[.529,.531]$ respectively. Both lie strictly inside their
+outer intervals and strictly inside the band of $x_0$.
+For the progression $n\equiv 2^kR\pmod{3^h}$, both
+concentration conclusions therefore apply with positive slack:
+the strict representations are excluded and the closed ones
+exist, except for $o(V_k)$ integers. There are
+$(b-a)V_k/3^h+o(V_k)$ integers in this progression and target
+interval. Since $V_{k+1}/V_k\to2$, the lower density of the
+optima at the stated ratio is at least
+$(b-a)/(2b\,3^h)$, which gives each displayed bound.
+\end{proof}
+
+The discovery search compared joint phase states modulo successive
+powers of three, identifying states that differ by a common
+translation of the surviving minima. The proof uses only the
+resulting residues, not completeness of the search.
+
+\begin{theorem}\label{thm:jump}
+For the fixed ratio $C=18/5$ and target scale $t=n/V_k$, the
+profile has an upward jump of size at least $3^{-15}$ at
+$t_0=5/9$.
+\end{theorem}
+\begin{proof}
+For each target in $(13/25,5/9)$ the possible phases are
+contained in $[13/40,5/9)$. The residue $859430$ modulo
+$3^{14}$ is absent throughout this phase interval in the
+\emph{closed} window with ratio $18/5$: the exact replay
+checks 37 weights, 44 phase cases and every interior wall.
+At the phase $5/9$ itself, the closed annulus contains the
+upper coin $2$. For each of the three distinct lifts
+\[
+ 859430,\quad10425368,\quad19991306\pmod {3^{16}}
+\]
+the population after the radix-two row at height 16 is four.
+Thus at this fixed phase every one of those cylinders
+survives. For targets just to the right of $t_0$, the fixed
+phase is admissible: its target interval is $[5/9,8/9]$.
+Each listed cylinder therefore contributes a positive unit
+jump to its individual phase-coverage function.
+
+In the normalized scale the left and right knot sets are
+$(1/C)\mathcal W$ and $(C-2)\mathcal W$, where
+$\mathcal W=\{2^i3^j:i\in\mathbb Z,j\ge0\}$, by
+\cite{jumps}. They are disjoint since $C(C-2)=144/25$
+is not a $2,3$-unit. Thus no other residue can contribute
+a negative jump at this same knot. The measure of the three
+cylinders is $3/3^{16}$, proving the lower bound.
+\end{proof}
+
+All analytic and infinite-step results here are paper proofs.
+The executable supplement checks the finite certificates in
+exact arithmetic; no new Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{vd} W. van Doorn and A. R. F. Everts,
+\emph{Smooth sums with small spacings}, arXiv:2511.04585.
+\bibitem{profile} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums: a radix population
+process and an almost-everywhere obstruction}, companion file
+\texttt{populations.tex}.
+\bibitem{extremal} X. Wang (with AI assistance),
+\emph{An infinite family requiring spread $8192/2187$},
+companion file \texttt{extremal.tex}. See also the original
+discussion, \url{https://www.erdosproblems.com/forum/thread/845}.
+\bibitem{atoms} X. Wang (with AI assistance),
+\emph{Atoms in the optimal-spread law for smooth sums},
+companion file \texttt{atoms.tex}.
+\bibitem{jumps} X. Wang (with AI assistance),
+\emph{Log-periodic jumps and nonexistence of natural density
+for short smooth sums}, companion file \texttt{phase-jumps.tex}.
+\end{thebibliography}
+\end{document}

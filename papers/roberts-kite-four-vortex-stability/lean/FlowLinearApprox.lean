@@ -549,8 +549,12 @@ theorem section_implicit_time [CompleteSpace X]
     rw [hp]
     exact h2
   refine ⟨τ,hτ0,hτ,?_⟩
-  have h := (hψd.comp x ((hasStrictFDerivAt_id x).prodMk
-    (hasStrictFDerivAt_const x (0:ℝ)))).snd
+  have hi : HasStrictFDerivAt (fun y : X => (y,(0:ℝ)))
+      (ContinuousLinearMap.inl ℝ X ℝ) x := by
+    convert (hasStrictFDerivAt_id x).prodMk
+      (hasStrictFDerivAt_const x (0:ℝ)) using 1 <;> try rfl
+  have h := (hψd.comp x hi).snd
+  change HasStrictFDerivAt τ _ x at h
   convert h using 1
   ext u
   change (-a⁻¹)*A u = a⁻¹*(0-A u)
@@ -579,7 +583,11 @@ theorem section_implicit_return_map [CompleteSpace X]
   have hB : HasStrictFDerivAt τ B x := hτD
   refine ⟨τ,hτ0,hτ,?_⟩
   have hΦ' : HasStrictFDerivAt Φ D (x,τ x) := by rw [hτ0]; exact hΦ
-  have h := hΦ'.comp x ((hasStrictFDerivAt_id x).prodMk hB)
+  have hi : HasStrictFDerivAt (fun y : X => (y,τ y))
+      ((ContinuousLinearMap.id ℝ X).prod B) x :=
+    (hasStrictFDerivAt_id x).prodMk hB
+  have h := hΦ'.comp x hi
+  change HasStrictFDerivAt (fun y => Φ (y,τ y)) _ x at h
   convert h using 1
   ext u
   change D (u,0) + (B u) • D (0,1) = D (u,B u)

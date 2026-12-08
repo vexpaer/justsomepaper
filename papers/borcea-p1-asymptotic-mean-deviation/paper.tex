@@ -350,51 +350,170 @@ The scaled integral on $[6/R,b_0]$ has modulus less than $10^{-8}$: use the tail
 Thus $|RI-\int_0^6e^{-zu-\gamma u^2/2}du|<3.5\cdot10^{-5}$. By \eqref{eq:E7}, $|RI|\le re/\sqrt n<10^{-6}$, contradicting Lemma~\ref{lem:gaussian}. This completes the small-offset proof.
 \end{proof}
 
-\section{Intermediate Range $r_1 \in [0.0005, 40]$: Local Stability and Hardware-Rounded Certification}
+\section{Intermediate range: an analytic replacement for the interval certifiers}
 
-On the compact intermediate range $r_1 \in [0.0005, 40]$, all bounds are monotonically valid for all $n \ge N_0^{\mathrm{mid}}$ (with $N_0^{\mathrm{mid}} \le 10^{13} \ll 10^{3500}$). We parameterize the space in axis-aligned 3D coordinates $(r_1, \varepsilon_b, s)$ on $[0.0005, 4]$ and $(r_1, \varepsilon_b, u_s := r_1 s)$ on $[4, 40]$ to eliminate diagonal splitting along $\alpha = r_1 - 1$ and $r_1 s = 1$.
+In this section $0.0005\le r=r_1\le40$ and $n\ge10^{3500}$. Write
+\[
+v_k=cq_k,\quad p=\frac1m\sum_kv_k,\quad A=\RePart p,\quad
+S=\frac1m\sum_k|v_k|^2=r^2s,\quad Z=mp,\quad R=\sqrt{mS}.
+\]
+Let $L_k=|1-v_k|$, $d_k=|w_k|>1$, $e_k=|w_k-c|=d_kL_k$, $D=1-m^{-1}\sum L_k\ge0$, $V=m^{-1}\sum (L_k-1)^2$, and $\nu=s-|\mu|^2\ge0$. The following estimates also apply whenever the displayed expressions are well defined outside this range.
 
-\subsection{Key Analytic Ingredients Used Inside the Certifiers}
-\begin{itemize}
-\item \textbf{Theorem~49 (Local Stability around $P(z) = z^n - 1$)}: On $|r_1 - 1| \le 0.03$, $|\varepsilon_b - 1| \le 0.03$, $s \in [0.97, 1)$, and $m \ge 10^4$, we have $\RePart(c\mu) \ge 0.413$ and $1 - \gamma_1 \ge 0.100$ (Theorem~30), so $|1 - c\mu| \le \gamma_1 \le 0.900$. Exact cancellation of $e^\eta \cdot e^{-\eta} = 1$ at $r_1 = 1 + \eta$ yields $\text{RHS} \le \frac{m}{m+1}\exp(-\frac{m+1}{2}\delta - \frac{1}{2}v)$ ($\delta = 1-s > 0$). For $\rho \ge 100/\sqrt{m}$, Theorem~8 kills the RHS by $e^{-13}$; for $\rho < 100/\sqrt{m}$, strict convexity of the geometric median functional around the $n$-th roots of unity yields $\rho = O(\sqrt{\delta + v})$, so $|1 - c\mu|^{m+1} \le (C\sqrt{\delta + v})^{m+1} \ll \frac{m+1}{2}\delta + \frac{1}{2}v$, while the finite-$m$ Parseval centered bound (Theorem~37) bounds the centered integral error by $\frac{12 v}{m} \ll \frac{1}{4} v$. This closes the entire neighborhood of $z^n - 1$ strictly down to $s \to 1^-$.
-\item \textbf{Theorem~48 (Shifted-Endpoint Closure at $r_1 = 2^+, s \to 1^-$)}: Integrates to $t_{\mathrm{end}} = \frac{2}{r_1} - \frac{35}{m}$ to bypass the $1 - 2/r_1 \to 0$ singularity via Theorem~8.
-\item \textbf{Theorems~46A and 46B}: Scale-invariant lower bound $s \ge \frac{1}{r_1^2} - \frac{16}{19 r_1^3}(\varepsilon_b + \frac{3}{8})$ (valid globally on $\C \setminus \{0\}$) and $r_1$-direct lower bound on $\RePart(c\mu)$ on $[1.0, 1.5]$.
-\item \textbf{Theorem~51 (Log-Derivative Bound near $t=1$)}: $|F(1-u)| \le |F(1)|\exp(m(|c\mu| + \frac{r_1^2}{1-r_1})u)$ combined with a geometric $\rho$-partition using Lemma~\ref{lem:basic}(c).
-\item \textbf{Path~1 / Path~2 Scale-Invariant Dichotomy}: Combines $\eta$-sharpened Theorem~15, Theorems~16c/16g/19/19b/20a/21b/21d--g/22a--b/26/28/30--36/40b/41 with zero 2D grids and zero LPs.
-\end{itemize}
+\begin{lemma}[Uniform chord envelope]\label{lem:chord-all}
+One has $A\ge D\ge0$, $V=S-2A+2D$, and
+\[
+m^{-1}\sum(\ImPart v_k)^2\le2(1+r)A,\qquad
+\RePart\Gamma/m\ge S-4(1+r)A.
+\]
+For $0\le t\le1$,
+\[
+|F(t)|\le\exp\left(-mDt-\frac{m}{2(1+r)^2}
+ \left[t^2V+t(1-t)(S-V)\right]\right).
+\]
+\end{lemma}
+\begin{proof}
+Since $L_k\ge1-\RePart v_k$, averaging gives $A\ge D$. The identity $L_k^2=1-2\RePart v_k+|v_k|^2$ gives the formula for $V$ and $0\le V\le S$ by the reverse triangle inequality. Also
+\[
+(\ImPart v_k)^2=(L_k-1+\RePart v_k)(L_k+1-\RePart v_k)
+\le2(1+r)(L_k-1+\RePart v_k).
+\]
+This yields the moment bounds. For the envelope apply the logarithmic tangent estimate used in Lemma~\ref{lem:21g} with $d=1$, $e=L_k$, $Q=|1-tv_k|$ and $X=(1-t)+tL_k$. The squared-norm gap is $X^2-Q^2=t(1-t)(|v_k|^2-(L_k-1)^2)$. The resulting pointwise estimate is
+\[
+\log Q\le t(L_k-1)-
+\frac{t^2(L_k-1)^2+t(1-t)(|v_k|^2-(L_k-1)^2)}{2(1+r)^2}.
+\]
+A zero factor is handled directly on exponentiating, and endpoints follow by continuity. Multiply the pointwise exponential bounds.
+\end{proof}
 
-\subsection{IEEE-754 Hardware Directed-Rounding Certification Summary}
-All arithmetic in \texttt{verify/certify\_3de\_c.c}, \texttt{verify/certify\_3du\_c.c}, and \texttt{verify/certify\_c2\_gauss.c} is compiled with \texttt{gcc -O2 -frounding-math} with hardware rounding permanently set to \texttt{FE\_UPWARD} (\texttt{\#pragma STDC FENV\_ACCESS ON}). Transcendental functions (\texttt{exp}, \texttt{log}, \texttt{sqrt}, \texttt{cos}, \texttt{sin}) are widened outward by $10^{-13}(1 + |v|)$ ($>400\times$ worst-case \texttt{libm} ULP), with exact boundary preservation $\log(1) = 0$ and $\log(x) \le 0$ for $x < 1$. Table~\ref{tab:cert} records the full zero-gap replay executed on 2026-12-08.
+In particular $10^{-7}<S\le1600$, and hence with $\lambda=10^{-11}$,
+\begin{equation}\label{eq:compact-envelope}
+|F(t)|\le e^{-\lambda m\min(t^2,t(1-t))}.
+\end{equation}
+The elementary logarithmic estimate
+\begin{equation}\label{eq:linear-all}
+|F(t)|\le e^{-mAt+mSt^2/2}
+\end{equation}
+follows from $\log|1-tv_k|\le -t\RePart v_k+t^2|v_k|^2/2$, including zero factors by continuity. Whenever $rt\le1/2$, the rational log derivative is defined and
+\begin{equation}\label{eq:W-compact}
+|W-Z|\le2R^2t,\qquad |W'|\le4R^2 .
+\end{equation}
+We use explicit but deliberately loose estimates justified by $m>10^{3000}$: for any $c_0\ge10^{-100}$ and integer $0\le j\le10$, $m^j e^{-c_0m}<10^{-1000}$, since $e^{c_0m}\ge(c_0m)^{j+1}/(j+1)!$.
 
-\begin{table}[h]
-\centering
-\caption{Candidate coverage and diagnostic results for $r_1 \in (0, (n+1)/2]$ for all $n \ge 10^{3500}$.}
-\label{tab:cert}
-\begin{tabular}{llrrr}
-\toprule
-Domain & Method & Valid $n \ge$ & Boxes & Remaining \\
-\midrule
-$r_1 \in (0, 0.0005]$ & Theorem~54 (analytic repair) & $10^{3500}$ & Analytic & --- \\
-$r_1 \in [0.0005, 0.001]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 79 & \textbf{0} \\
-$r_1 \in [0.001, 0.003]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 79 & \textbf{0} \\
-$r_1 \in [0.003, 0.01]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 103 & \textbf{0} \\
-$r_1 \in [0.01, 0.04]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 94 & \textbf{0} \\
-$r_1 \in [0.04, 1.05]$ & \texttt{certify\_3de\_c} & $10^{11}$ & 1,489 & \textbf{0} \\
-$r_1 \in [1.05, 2.00]$ & \texttt{certify\_3de\_c} & $10^{11}$ & 172 & \textbf{0} \\
-$r_1 \in [2.00, 4.00]$ & \texttt{certify\_3de\_c} & $5\times 10^7$ & 67,293 & \textbf{0} \\
-$r_1 \in [4.00, 10.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 219 & \textbf{0} \\
-$r_1 \in [10.0, 22.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 407 & \textbf{0} \\
-$r_1 \in [22.0, 28.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 130 & \textbf{0} \\
-$r_1 \in [28.0, 34.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 183 & \textbf{0} \\
-$r_1 \in [34.0, 40.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 227 & \textbf{0} \\
-$r_1 \in [40.0, (n+1)/2]$ & Theorem~27 (pending) & --- & --- & Open \\
-$r_1 > (n+1)/2$ & Walsh Two-Circle & $2$ & Analytic & \textbf{0} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{lemma}[Small mean projection on the compact range]\label{lem:compact-smallA}
+A normalized counterexample cannot satisfy $A\le S/[100(1+r)]$.
+\end{lemma}
+\begin{proof}
+The preceding lemma gives $V\ge0.98S$, $\RePart\Gamma\ge0.96R^2$, and
+\[
+|F(t)|\le e^{-0.00025R^2t^2},\qquad
+|p|^2\le0.0201S.
+\]
+Indeed $(\ImPart p)^2\le2(1+r)A\le0.02S$ and $A^2/S\le S/[10^4(1+r)^2]\le0.0001$. Thus by \eqref{eq:E7}, $|ZI|\le0.142\,r e^{1-r}s^{(m+1)/2}<0.142$.
 
-\section{Proof of Theorem~\ref{thm:main}}
-Combining Lemma~\ref{lem:basic}(b) ($r_1 > (n+1)/2$), Regime~1 ($r_1 \in [40, (n+1)/2]$), the hardware-rounded certificates of Table~\ref{tab:cert} ($r_1 \in [0.0005, 40]$), and Theorem~\ref{thm:t54} ($r_1 \in (0, 0.0005]$), no normalized counterexample exists for any degree $n \ge 10^{3500}$. Hence every zero $a$ of $P$ has a critical point $\zeta$ within distance $\sigma_1(P)$. Monotonicity $\sigma_1(P) \le \sigma_p(P)$ immediately implies Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$. \hfill $\square$
+Put $z=Z/R$, $\gamma=\Gamma/R^2$, $M=10^7$. If $|z|\ge M$, apply the two-step identity used in Theorem~\ref{thm:t54} on $[0,1/80]$ using \eqref{eq:W-compact}. The two integrals in its error bound are at most
+\[
+4R^2\int_0^\infty e^{-0.00025R^2t^2}dt+
+4R^4\int_0^\infty t^2e^{-0.00025R^2t^2}dt<5\cdot10^5R.
+\]
+The endpoint errors and $|Z|\int_{1/80}^1|F|$ are smaller than $10^{-1000}$ using the Gaussian envelope and $R^2=mS>10^{-7}m$. Consequently $|ZI-1|<0.051$, a contradiction.
+
+If $|z|<M$, set $U=10^5$. On $[0,U]$ the rescaled log expansion is
+\[
+F(u/R)=\exp(-zu-\gamma u^2/2+E(u)),\quad
+|E(u)|\le\frac{40u^3}{3R(1-40U/R)}<40u^3/R .
+\]
+This uses $\sum |v_k|^3\le40R^2$. Since $R>10^{1496}$, the integrated approximation error is less than $80U^4/R<10^{-1000}$. The scaled tails of both integrals are less than $10^{-1000}$ by their Gaussian envelopes. For $|z|\le10$ the proof of Lemma~\ref{lem:gaussian} gives the infinite Gaussian integral modulus greater than $1.7\cdot10^{-4}$. For $10<|z|<M$, integration by parts twice for $g(u)=e^{-\gamma u^2/2}$ (with $g'(0)=0$) gives
+\[
+\left|z\int_0^\infty e^{-zu}g(u)du-1\right|
+\le |z|^{-1}\int_0^\infty(1+u^2)e^{-0.48u^2}du<4/|z|.
+\]
+Thus in either case $|RI|>5\cdot10^{-8}$. But \eqref{eq:E7} gives $|RI|\le40e/\sqrt n$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Large mean projection, first-order approximation]\label{lem:compact-largeA}
+If $A>S/[100(1+r)]$, then $|ZI-1|<10^{-8}$.
+\end{lemma}
+\begin{proof}
+Set $\tau=1/5000$. Then $A>S\tau$ and $A>10^{-11}$. On $[0,\tau]$, \eqref{eq:linear-all} gives $|F(t)|\le e^{-mAt/2}$, and \eqref{eq:W-compact} and \eqref{eq:ibpone} imply
+\[
+\left|Z\int_0^\tau F-1\right|
+\le |F(\tau)|+8S/(mA^2)<10^{-1000}.
+\]
+The normalized integral over $[\tau,1/2]$ is less than $10^{-1000}$ by \eqref{eq:compact-envelope}, since $\lambda\tau^2>10^{-100}$ and $|Z|\le40m$.
+
+To bound the remaining endpoint, first if $D\ge10^{-20}$ or $V\ge10^{-20}$, Lemma~\ref{lem:chord-all} directly gives exponential decay $|F(t)|\le e^{-10^{-25}m}$ on $[1/2,1]$. Otherwise $D,V<10^{-20}$. Set $B_d=m^{-1}\sum(d_k-1)$. Since $m^{-1}\sum (d_k-1)L_k\le D$, indices with $L_k\ge1/2$ contribute at most $2D$ to $B_d$. The other indices have relative count at most $4V$ and $d_k<2r\le80$ (because $|v_k|\ge1-L_k>1/2$). Thus $B_d\le2D+320V$. Also $1-s\le2B_d$, $|A-r\alpha|\le2rB_d$ by the reciprocal identity, and $A=S/2+D-V/2$. Hence
+\[
+|\alpha-r/2|\le(r+2)B_d+(D+V/2)/r<2\cdot10^{-16}.
+\]
+It follows that $\rho\ge r-\alpha\ge r/3\ge1/6000$. Lemma~\ref{lem:basic}(f), with its strengthened estimate, gives $|F(1)|\le e^{1-n/(3\cdot10^8)}$.
+
+For a direct endpoint estimate put $H=10^{15}$ and $\epsilon=10^{-30}$. On $[1/2,1-H/m]$, \eqref{eq:compact-envelope} bounds the normalized integral by $(80/\lambda)e^{-\lambda H/2}<10^{-1000}$. For $0\le u=1-t\le H/m$, if some $L_j\le\epsilon$, then $|1-tv_j|\le\epsilon+40H/m$, while $\sum_k|1-tv_k|\le m$. AM--GM on the other $m-1$ factors shows $|F(t)|\le e(\epsilon+40H/m)$. The normalized integral on this interval is therefore at most $40eH(\epsilon+40H/m)<10^{-12}$. If every $L_j>\epsilon$, then
+\[
+|F(1-u)|\le\prod_j(L_j+40u)
+\le |F(1)|e^{40mu/\epsilon}
+\le e^{1-n/(3\cdot10^8)+40H/\epsilon},
+\]
+which again gives a negligible normalized integral. Combining all bounds yields the claim.
+\end{proof}
+
+\begin{lemma}[Local stability near equality]\label{lem:compact-local}
+No normalized counterexample can satisfy simultaneously
+\[
+0.99\le r\le1.01,\quad s\ge0.9999,\quad
+\nu\le10^{-4},\quad \rho\le0.001 .
+\]
+\end{lemma}
+\begin{proof}
+We first show $|1-p|\le0.52$. Since $|\mu|^2=s-\nu\ge0.9998$, put $w_0=1/\mu$. The relative count of indices with $|q_k-\mu|>0.1$ is at most $0.01$ by the variance bound. For the remaining good indices $|q_k|\ge|\mu|-0.1$ and $|w_k-w_0|\le1.12|q_k-\mu|$. Their average total error, with denominator $m$, is at most $0.0112$. If $f_g\ge0.99$ is their relative count, their contribution to $m^{-1}\sum|w_k-c|$ is at least $f_g|w_0-c|-0.0112$. Since $m^{-1}\sum(w_k-c)=b$, the remaining contribution is at least $f_g|w_0-c|-0.0112-\rho$. Thus $2f_g|w_0-c|\le1+0.0224+\rho$, proving $|1-p|=|\mu||w_0-c|<0.52$.
+
+Let $\delta_k=v_k-p$, so $\sum\delta_k=0$ and $V_c=m^{-1}\sum|\delta_k|^2=r^2\nu\le1.0201\cdot10^{-4}$. Then $\bar L\le |1-p|+\sqrt{V_c}<0.54$. We prove the finite centered integral bound
+\begin{equation}\label{eq:compact-centered}
+\left|npI-\bigl(1-(1-p)^n\bigr)\right|\le1000\nu/m .
+\end{equation}
+On $0\le t\le1/20$, $|1-pt|>0.94$, $|\delta_k|\le2.02$ and $|t\delta_k/(1-pt)|<0.108$. Summing the logarithmic series, the linear term cancels, so
+\[
+F(t)=(1-pt)^m e^{E_t},\qquad
+|E_t|\le\frac{mV_ct^2}{2(0.94)^2(1-0.108)}<mV_ct^2 .
+\]
+Also $|1-pt|\le1-0.48t$, so $|F(t)-(1-pt)^m|\le mV_ct^2 e^{-0.4mt}$. Its integral is at most $31.25 V_c/m^2$.
+
+For $t\ge1/20$, interpolate $F_\theta(t)=\prod_k(1-pt-\theta t\delta_k)$ for $0\le\theta\le1$. The first derivative at zero vanishes. The average of the factor moduli is at most $1-0.4t$ by convexity and $\bar L<0.54$. AM--GM on the $m-2$ factors remaining in each term of the second derivative yields
+\[
+|\partial_\theta^2F_\theta(t)|
+\le e^2m^2 V_ct^2 (1-0.4t)^{m-2}.
+\]
+Taylor's integral remainder gives an integrated error bounded by $\tfrac12 e^2m^2 V_c e^{-0.02(m-2)}$. Multiplication by $n|p|\le2.02m$ and the exact integral of $(1-pt)^m$ prove \eqref{eq:compact-centered}.
+
+For the upper bound, the strengthened \eqref{eq:E7} implies
+\[
+n|p||I|\le r e^{1-r}s^{n/2}\sqrt{1-\nu/s}\,e^{-n\rho^2/8}\le e^{-B},
+\quad B=0.49(r-1)^2+n(1-s)/2+\nu/2+n\rho^2/8.
+\]
+Here $r-1-\log r\ge0.49(r-1)^2$ follows from the two entropy inequalities in Lemma~\ref{lem:basic}(f) on the indicated interval, and $\log s\le s-1$. Since $s<1$, $B>0$. If $B\ge0.001$, the gap $1-e^{-B}>0.0009$ is greater than $0.52^n+1000\nu/m$.
+
+If $0<B<0.001$, write $\delta=1-s$. Then $m\delta<0.002$, so every $|q_k|^2\ge1-m\delta>0.998$ and $d_k-1\le2(1-|q_k|^2)$. The reciprocal identity yields $|\mu-a|\le4\delta$. Since $a$ is real and $a-c=b$, $|ca-r^2|=r\rho$. Hence
+\[
+|1-p|\le3|r-1|+2\rho+5\delta,\qquad
+|1-p|^2\le27(r-1)^2+12\rho^2+75\delta^2<100B.
+\]
+Using $|1-p|<0.52$ gives $|1-p|^n<100(0.52)^{n-2} B<B/10$; also $1000\nu/m<B/10$. Since $1-e^{-B}\ge B/2$, \eqref{eq:compact-centered} contradicts the upper bound in both cases.
+\end{proof}
+
+\begin{theorem}[Analytic closure of the intermediate range]\label{thm:compact}
+No normalized counterexample exists with $0.0005\le r\le40$ and $n\ge10^{3500}$.
+\end{theorem}
+\begin{proof}
+The small-projection case is Lemma~\ref{lem:compact-smallA}. In the large-projection case, if all conditions of Lemma~\ref{lem:compact-local} hold, that lemma applies. Otherwise
+\[
+|ZI|\le \frac{m}{n}r e^{1-r}s^{n/2}\sqrt{1-\nu/s}e^{-n\rho^2/8}\le1-10^{-6}.
+\]
+Indeed each factor is at most one; if $|r-1|>0.01$, the unimodality of $r e^{1-r}$ and the entropy lower bound at $0.99,1.01$ give a gap greater than $10^{-6}$. If $s<0.9999$, $\nu>10^{-4}$ or $\rho>0.001$, the corresponding factor individually supplies this gap. This contradicts Lemma~\ref{lem:compact-largeA}.
+\end{proof}
+
+The revised compact proof replaces the earlier C99 interval-certification and the unspecified local-stability auxiliary results. It requires independent mathematical review and formalization. The remaining large-offset regime is explicitly open in this repair draft.
+
+\section{Remaining main-theorem obligation}
+If the pending large-offset regime is proved, combining Lemma~\ref{lem:basic}(b) ($r_1 > (n+1)/2$), Regime~1 ($r_1 \in [40, (n+1)/2]$), Theorem~\ref{thm:compact} ($r_1 \in [0.0005, 40]$), and Theorem~\ref{thm:t54} ($r_1 \in (0, 0.0005]$), no normalized counterexample exists for any degree $n \ge 10^{3500}$. Hence every zero $a$ of $P$ has a critical point $\zeta$ within distance $\sigma_1(P)$. Monotonicity $\sigma_1(P) \le \sigma_p(P)$ immediately implies Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$. \hfill $\square$
 
 \begin{thebibliography}{99}
 \bibitem{Prasolov04} V. V. Prasolov, \emph{Polynomials}, Algorithms and Computation in Mathematics 11, Springer (2004), Theorem 1.2.6.

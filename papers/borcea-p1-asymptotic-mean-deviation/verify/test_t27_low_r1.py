@@ -121,6 +121,7 @@ def check_r1_analytic(m, r1, lam=0.25):
     ok = (max_band < 0.99 and err_B2 < 0.99 and rB1 < 0.99)
     return ok, f"bands<={max_band:.3f}, B1={rB1:.3f}, B2={err_B2:.3f}"
 
+failed_target = False
 for m in [50000000.0, 500000000.0]:
     print(f"=== m = {m:.0e} ===")
     for r1 in [15, 20, 25, 30, 40, 60, 100]:
@@ -134,3 +135,7 @@ for m in [50000000.0, 500000000.0]:
         else:
             _, msg = check_r1_analytic(m, r1, 0.25)
             print(f"  r1={r1:3d}: FAIL ({msg})")
+            if r1 >= 40:
+                failed_target = True
+if failed_target:
+    raise SystemExit("Target-domain numerical smoke test failed")

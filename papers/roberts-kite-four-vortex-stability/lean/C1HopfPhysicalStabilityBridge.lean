@@ -1610,8 +1610,7 @@ theorem c1_hopf_physical_thin_action_drift (c ω a b d : ℝ)
   have heq : ρ^3*c1HopfModelMomentum (f τ)/ρ^4-
       ρ^3*c1HopfModelMomentum (f 0)/ρ^4 =
         (c1HopfModelMomentum (f τ)-c1HopfModelMomentum (f 0))/ρ := by
-    field_simp [hρ.ne']
-    ring
+    field_simp [hρ.ne'] <;> ring
   rw [heq,abs_div,abs_of_pos hρ]
   apply (div_le_iff₀ hρ).2
   calc
@@ -1644,7 +1643,7 @@ theorem c1_hopf_slow_model_hamiltonian (ρ a b d : ℝ) (z : C1Phase) :
   unfold c1HopfSlowEnergy
   rw [c1_hopf_model_field]
   funext i
-  fin_cases i <;> simp [c1HopfSlowModel,c1HopfModelRadius,c1HopfModelMomentum] <;> ring
+  fin_cases i <;> simp [c1HopfSlowModel,c1HopfModelRadius,c1HopfModelMomentum] <;> try ring <;> simp
 
 theorem c1_hopf_momentum_cauchy (z : C1Phase) :
     (c1HopfModelMomentum z)^2 ≤ c1HopfModelRadius z*c1HopfModelKinetic z := by
@@ -1748,13 +1747,17 @@ theorem c1_hopf_slow_reference_confined {a : ℝ} (ha : 0 < a) (b d : ℝ)
     have hsq : (g u i)^2 < M^2 := by
       fin_cases i
       · unfold c1HopfModelRadius at hr2
-        nlinarith [sq_nonneg (g u 1)]
+        change (g u 0)^2 < M^2
+        linarith only [hr2,sq_nonneg (g u 1)]
       · unfold c1HopfModelRadius at hr2
-        nlinarith [sq_nonneg (g u 0)]
+        change (g u 1)^2 < M^2
+        linarith only [hr2,sq_nonneg (g u 0)]
       · unfold c1HopfModelKinetic at hp2
-        nlinarith [sq_nonneg (g u 3)]
+        change (g u 2)^2 < M^2
+        linarith only [hp2,sq_nonneg (g u 3)]
       · unfold c1HopfModelKinetic at hp2
-        nlinarith [sq_nonneg (g u 2)]
+        change (g u 3)^2 < M^2
+        linarith only [hp2,sq_nonneg (g u 2)]
     by_contra! hge
     have ha := sq_abs (g u i)
     nlinarith [mul_nonneg (sub_nonneg.mpr hge) (add_nonneg (abs_nonneg (g u i)) hM.le)]

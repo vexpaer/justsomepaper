@@ -24,14 +24,17 @@ jobs:
           sudo apt-get install -y -qq texlive-latex-recommended
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
-          zip -q two-qubit-ree-additivity-v1.0.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex verify_example.py example-expected.txt
+          pdflatex -interaction=nonstopmode -halt-on-error all-ranks.tex
+          pdflatex -interaction=nonstopmode -halt-on-error all-ranks.tex
+          zip -q two-qubit-ree-additivity-v1.1.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex all-ranks.tex verify_example.py example-expected.txt
       - uses: actions/upload-artifact@v4
         with:
           name: two-qubit-ree-additivity
           if-no-files-found: error
           path: |
             papers/two-qubit-ree-additivity/paper.pdf
-            papers/two-qubit-ree-additivity/two-qubit-ree-additivity-v1.0.0.zip
+            papers/two-qubit-ree-additivity/all-ranks.pdf
+            papers/two-qubit-ree-additivity/two-qubit-ree-additivity-v1.1.0.zip
   release:
     needs: verify
     if: github.ref == 'refs/heads/main'
@@ -42,11 +45,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: two-qubit-ree-additivity
-      - name: Publish v1.0.0
+      - name: Publish v1.1.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=two-qubit-ree-additivity-v1.0.0
+          tag=two-qubit-ree-additivity-v1.1.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" paper.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact product additivity of two-qubit relative entropy of entanglement v1.0.0" --notes "Exact product-additivity classification for full-rank two-qubit states, with strict two-copy nonadditivity outside the commuting families. Includes a rational witness, an exact auxiliary gap certificate, and algebraic obstructions for the optimizer. No Lean formalization."
+          gh release create "$tag" paper.pdf all-ranks.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact product additivity of two-qubit relative entropy of entanglement v1.1.0" --notes "Adds an explicit identical-copy classification for two-qubit states at every rank, with strict failure at two copies outside three local-unitary classes; the same result holds for PPT and Rains. Includes a singular rank-three exact witness. Retains the full-rank mixed-product result and original verification files. No Lean formalization."

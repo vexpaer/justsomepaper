@@ -12,3 +12,12 @@
 Searches used exact phrases around “two-qubit relative entropy of entanglement,” “strict two-copy subadditivity,” “commuting closest separable state,” and “algebraic/semialgebraic optimizer,” together with the cited papers and the repository index. No earlier statement of the complete full-rank product classification or algebraic optimizer dichotomy was found in the sources checked. This is not a claim to have exhausted the literature. The underlying KKT inverse map, known special-family values, and modular representation are credited to their original sources.
 
 Verification is paper proof plus an exact rational replay for the auxiliary quantitative example. No Lean coverage or peer review is claimed.
+
+## v1.1: identical copies at every rank
+
+The new result is the necessary-and-sufficient classification for all two-qubit ranks, not the known additivity of individual symmetry classes. The rank-three supporting-face circle and the no-cancellation argument for repeated modular gaps provide the missing necessity; the rank-two closest-state argument identifies the maximally correlated exception to naive necessity of commutation.
+
+- [Rains, Theorem 9](https://arxiv.org/abs/quant-ph/9809082) already gave identical-copy additivity for maximally correlated states. [Rubboli–Tomamichel, Theorem 9](https://arxiv.org/abs/2211.12804) prove a stronger mixed-partner result for this class in the separable-reference measure.
+- [Friedland–Gour, Lemma 6 and Theorem 7](https://arxiv.org/abs/1007.4544) already handle the singular logarithmic derivative and inverse optimizer description. We use that derivative, not claim it as new.
+- [Beigi–Rubboli–Tomamichel](https://arxiv.org/abs/2507.05696) give an implicit Rains criterion and expressly exclude SEP/PPT from their polar hypothesis. The supplement makes the two-qubit criterion explicit and proves its sharp two-copy SEP converse without the polar assumption.
+- The [IQOQI closed-value problem](https://oqp.iqoqi.oeaw.ac.at/qubit-formula-for-relative-entropy-of-entanglement) stays open in this work. Arbitrary distinct rank-deficient factors are not given a full heterogeneous iff. No Lean claim.

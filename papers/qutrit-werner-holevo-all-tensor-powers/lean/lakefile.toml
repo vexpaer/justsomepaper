@@ -107,3 +107,6 @@ name = "QutritCasimirTrace"
 
 [[lean_lib]]
 name = "QutritSymmetricSum"
+
+[[lean_lib]]
+name = "QutritPointwise"

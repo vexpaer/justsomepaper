@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -754,6 +754,27 @@ jobs:
           s = Path('lean-symmetricsum-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["symPair_sum","symPair_metric_trace","symPair_metric_norm","symPair_trace_contraction","trace_casimir_full_matrix"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual calibration pointwise inequality
+        if: matrix.module == 'pointwise'
+        run: lake build QutritPointwise
+      - name: Pointwise kernel audit
+        if: matrix.module == 'pointwise'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditPointwise.lean | tee lean-pointwise-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-pointwise-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["restTensor_reindex","restTri_reindex","restVecSq_reindex","restTri_general_bound","siteCubic_eval","siteCombination_quad","calQuadratic_one","calQuadratic_add","actual_calibration_X","actual_calibration_pointwise"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

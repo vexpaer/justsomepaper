@@ -1,0 +1,11 @@
+import QutritPointwise
+#print axioms QutritWernerHolevo.restTensor_reindex
+#print axioms QutritWernerHolevo.restTri_reindex
+#print axioms QutritWernerHolevo.restVecSq_reindex
+#print axioms QutritWernerHolevo.restTri_general_bound
+#print axioms QutritWernerHolevo.siteCubic_eval
+#print axioms QutritWernerHolevo.siteCombination_quad
+#print axioms QutritWernerHolevo.calQuadratic_one
+#print axioms QutritWernerHolevo.calQuadratic_add
+#print axioms QutritWernerHolevo.actual_calibration_X
+#print axioms QutritWernerHolevo.actual_calibration_pointwise

@@ -78,7 +78,7 @@ theorem frame_trace_reverse (E : HermFrame) (i j k : Fin 8) :
     Matrix.trace (E.e i*E.e k*E.e j)=star (Matrix.trace (E.e i*E.e j*E.e k)) := by
   rw [← Matrix.trace_conjTranspose,Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,
     E.herm,E.herm,E.herm]
-  rw [Matrix.trace_mul_comm]
+  rw [← Matrix.mul_assoc (E.e j) (E.e i) (E.e k),Matrix.trace_mul_comm]
 
 theorem frameD_swap12 (E : HermFrame) (i j k : Fin 8) :
     frameD E i j k=frameD E j i k := by
@@ -130,7 +130,7 @@ theorem frameDF_pair_relation (E : HermFrame) (i j : Fin 8) :
   simp_rw [he,Complex.normSq_apply] at hn
   rw [ht,show Matrix.trace Z=(r:ℂ) from hr] at hn
   simp only [Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_add,add_zero] at hn
-  change (∑ k : Fin 8,frameD E i j k*frameD E i j k+frameF E i j k*frameF E i j k)=p-r*r/3 at hn
+  change (∑ k : Fin 8,(frameD E i j k*frameD E i j k+frameF E i j k*frameF E i j k))=p-r*r/3 at hn
   have hq := frame_trace_parseval E Z Z
   simp_rw [he] at hq
   rw [show Matrix.trace Z=(r:ℂ) from hr] at hq
@@ -139,7 +139,7 @@ theorem frameDF_pair_relation (E : HermFrame) (i j : Fin 8) :
   -- Re-express the real part before splitting complex division.
   have hqr' := congrArg Complex.re hq
   simp only [Complex.re_sum,Complex.sub_re,hdiv,Complex.mul_re] at hqr'
-  change (∑ k : Fin 8,frameD E i j k*frameD E i j k-frameF E i j k*frameF E i j k)=q-r*r/3 at hqr'
+  change (∑ k : Fin 8,(frameD E i j k*frameD E i j k-frameF E i j k*frameF E i j k))=q-r*r/3 at hqr'
   have hpol := polarized_quartic_trace X Y (E.traceless i) (E.traceless j)
   rw [hxx,hyy,hr] at hpol
   have hpolR := congrArg Complex.re hpol

@@ -840,7 +840,7 @@ theorem inverse_disk_average {ι : Type*} (S : Finset ι) (q : ι → ℂ)
   have hf : (1 : ℂ)-W*(Q/(m : ℂ)) = ((m : ℂ)-W*Q)/(m : ℂ) := by
     field_simp [hmc]
   change ‖(1 : ℂ)-W*(Q/(m : ℂ))‖ ≤ R*‖Q/(m : ℂ)‖
-  rw [hf, norm_div, norm_div, Complex.norm_real, abs_of_pos hm]
+  rw [hf, norm_div, norm_div, Complex.norm_of_nonneg hm.le]
   calc
     ‖(m : ℂ)-W*Q‖/m ≤ (R*‖Q‖)/m := div_le_div_of_nonneg_right hn hm.le
     _ = R*(‖Q‖/m) := by ring

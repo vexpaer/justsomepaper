@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**176 research paper directories · 42 independent formalizations · 218 indexed projects**
+**177 research paper directories · 42 independent formalizations · 219 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 45 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 5 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -39,10 +39,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 511568 — Iterated free extensions by adjunction residues](papers/mo511568-adjunction-residues/) | Provisional first Q2 binary stabilization dichotomy and Q3 torsion-free unit counterexample; Q1 edge-locality and prior-art discussion. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo511568-adjunction-residues-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511568-adjunction-residues-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511568-adjunction-residues-lean.yml) One-step obstruction and explicit counterexample; full tower induction not encoded. | 🐈 **P** |
 | [MO 514527 — Int-construction biproducts](papers/mo514527-int-construction-biproducts/) | Provisional original no-shift graded-vector-space counterexample (prime dimension 5); general nonpreservation prior (Hoshino–Katsumata 2009). Not a complete characterization; original denominator hypothesis has a quantifier defect. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514527-int-construction-biproducts-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514527-int-construction-biproducts-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514527-int-construction-biproducts-lean.yml) Concrete graded matrix model only; categorical bridge unformalized. | 🐇 **D** |
 
-### Group theory (8)
+### Group theory (9)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Hulku–Gulliver–Deveci Conjecture 2.9 — Polyhedral Fibonacci periods](papers/hulku-polyhedral-fibonacci/) | Provisional first complete resolution of (i) prime-power lifting, (ii) CRT decomposition and (iii) divisibility by 8; Table 1 correction at (2,2,27): 336 → 2592. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/hulku-polyhedral-fibonacci-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/hulku-polyhedral-fibonacci-lean.yml) Gemini-reported complete Lean 4.36.0 build; independent CI pending. | 🥚 Pending |
 | [Grinberg–Mao — Group necklaces](papers/grinberg-mao-group-necklaces/) | Provisional general K twisted quotient and bracelet formulas; coprime bijective explanation. K={1} bracelet count prior (TrureTuring). | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/grinberg-mao-group-necklaces-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/grinberg-mao-group-necklaces-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/grinberg-mao-group-necklaces-lean.yml) Gemini reported build passed; CI pending. | 🐈 **P** |
 | [MO 515405 — Abelian p-group subgroup orbit posets](papers/mo515405-abelian-pgroup-orbit-poset/) | Provisional first complete distributive-lattice classification: exponent gap ≤ 1; Young-lattice product and minimal counterexamples. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo515405-abelian-pgroup-orbit-poset-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo515405-abelian-pgroup-orbit-poset-lean.yml) Supplied Lean 4.36.0 build passed; CI verifies. | 🐈 **P** |
 | [Lucchini Questions 4.3 & 5.1 — generalized generating graphs](papers/lucchini-generating-graph/) | Provisional first complete affirmative answers: arbitrary component counts for every prime and arbitrary connected diameters for finite 2-groups. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/lucchini-generating-graph-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/lucchini-generating-graph-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/lucchini-generating-graph-lean.yml) | 🐈 **P** |

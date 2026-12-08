@@ -249,4 +249,145 @@ theorem entropy_below {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) :
 #print axioms entropy_above
 #print axioms entropy_below
 
+
+/-- Uniform logarithmic tangent estimate with a common upper bound on both lengths. -/
+theorem log_div_tangent_gap {d X M : ℝ} (hd : 0 < d) (hX : 0 < X)
+    (hdM : d ≤ M) (hXM : X ≤ M) :
+    Real.log (X/d) ≤ (X-d)/d - (X-d)^2/(2*M^2) := by
+  have hM : 0 < M := lt_of_lt_of_le hd hdM
+  have hu : 0 < X/d := div_pos hX hd
+  have hsq : 0 ≤ (X-d)^2 := sq_nonneg _
+  have hdiff : X/d-1 = (X-d)/d := by field_simp [ne_of_gt hd]
+  by_cases h : d ≤ X
+  · have hu1 : 1 ≤ X/d := (le_div_iff₀ hd).2 (by simpa using h)
+    have hh := entropy_above hu1
+    have he : (X/d-1)^2/(2*(X/d)) = (X-d)^2/(2*d*X) := by
+      field_simp [ne_of_gt hd, ne_of_gt hX] <;> ring
+    rw [he, hdiff] at hh
+    have hdX : d*X ≤ M^2 := by
+      calc
+        d*X ≤ M*X := mul_le_mul_of_nonneg_right hdM hX.le
+        _ ≤ M*M := mul_le_mul_of_nonneg_left hXM hM.le
+        _ = M^2 := by ring
+    have hpen : (X-d)^2/(2*M^2) ≤ (X-d)^2/(2*d*X) :=
+      div_le_div_of_nonneg_left hsq (by positivity) (by nlinarith)
+    linarith
+  · have hu1 : X/d ≤ 1 := (div_le_iff₀ hd).2 (by linarith)
+    have hh := entropy_below hu hu1
+    have he : (1-X/d)^2/2 = (X-d)^2/(2*d^2) := by
+      field_simp [ne_of_gt hd] <;> ring
+    rw [he, hdiff] at hh
+    have hd2 : d^2 ≤ M^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hdM) (show 0 ≤ M+d by positivity)]
+    have hpen : (X-d)^2/(2*M^2) ≤ (X-d)^2/(2*d^2) :=
+      div_le_div_of_nonneg_left hsq (by positivity) (by nlinarith)
+    linarith
+
+/-- Quantitative norm interpolation: the logarithm of the chord length
+    is bounded by the tangent minus the full squared interpolation defect. -/
+theorem log_chord_gap {d X Q M : ℝ} (hd : 0 < d) (hX : 0 < X)
+    (hQ : 0 < Q) (hQX : Q ≤ X) (hdM : d ≤ M) (hXM : X ≤ M) :
+    Real.log (Q/d) ≤ (X-d)/d - ((X-d)^2+(X^2-Q^2))/(2*M^2) := by
+  have hM : 0 < M := lt_of_lt_of_le hd hdM
+  have h := log_div_tangent_gap hd hX hdM hXM
+  have hp := potential_nonpos (div_pos hQ hX)
+  unfold potential at hp
+  have he : ((Q/X)^2-1)/2 = -(X^2-Q^2)/(2*X^2) := by
+    field_simp [ne_of_gt hX] <;> ring
+  rw [he] at hp
+  have hdiff : 0 ≤ X^2-Q^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hQX) (show 0 ≤ X+Q by positivity)]
+  have hX2 : X^2 ≤ M^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hXM) (show 0 ≤ M+X by positivity)]
+  have hpen : (X^2-Q^2)/(2*M^2) ≤ (X^2-Q^2)/(2*X^2) :=
+    div_le_div_of_nonneg_left hdiff (by positivity) (by nlinarith)
+  have hlog : Real.log (Q/d) = Real.log (Q/X) + Real.log (X/d) := by
+    rw [Real.log_div (ne_of_gt hQ) (ne_of_gt hd),
+      Real.log_div (ne_of_gt hQ) (ne_of_gt hX),
+      Real.log_div (ne_of_gt hX) (ne_of_gt hd)]
+    ring
+  rw [hlog]
+  rw [add_div]
+  linarith
+
+/-- Pointwise Theorem 21g, expressed in lengths satisfying the exact
+    squared Euclidean chord identity. No numerical approximation. -/
+theorem small_offset_log_chord {r d e Q t : ℝ} (hr : 0 < r) (hr1 : r ≤ 1/2000)
+    (hd : 1 < d) (he : 0 ≤ e) (hQ : 0 < Q) (ht : 0 ≤ t) (ht1 : t ≤ 1)
+    (hlo : d-r ≤ e) (hhi : e ≤ d+r)
+    (hgeom : Q^2 = (1-t)*d^2+t*e^2-t*(1-t)*r^2) :
+    Real.log (Q/d) ≤ t*(e-1)-(49/100)*r^2*min (t^2) (t*(1-t)) := by
+  have hdpos : 0 < d := by linarith
+  have hepos : 0 < e := by linarith
+  let X := (1-t)*d+t*e
+  have hX : 0 < X := by
+    dsimp [X]
+    by_cases hz : t = 0
+    · simp [hz, hdpos]
+    · have htpos : 0 < t := lt_of_le_of_ne ht (Ne.symm hz)
+      exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) hdpos.le) (mul_pos htpos hepos)
+  have hXupper : X ≤ d+r := by
+    dsimp [X]
+    nlinarith [mul_nonneg ht (show 0 ≤ d+r-e by linarith),
+      mul_nonneg (show 0 ≤ 1-t by linarith) hr.le]
+  have hde : (d-e)^2 ≤ r^2 := by
+    nlinarith [mul_nonneg (show 0 ≤ r-(d-e) by linarith)
+      (show 0 ≤ r+(d-e) by linarith)]
+  have hD : X^2-Q^2 = t*(1-t)*(r^2-(d-e)^2) := by
+    dsimp [X]
+    rw [hgeom]
+    ring
+  have hDpos : 0 ≤ X^2-Q^2 := by
+    rw [hD]
+    positivity
+  have hQX : Q ≤ X := by
+    by_contra! hn
+    nlinarith [mul_pos (sub_pos.mpr hn) (show 0 < Q+X by positivity)]
+  have hgap := log_chord_gap hdpos hX hQ hQX (show d ≤ d+r by linarith) hXupper
+  have hnum : (X-d)^2+(X^2-Q^2) =
+      t^2*(d-e)^2+t*(1-t)*(r^2-(d-e)^2) := by
+    rw [hD]
+    dsimp [X]
+    ring
+  rw [hnum] at hgap
+  have hlin : (X-d)/d = t*(e-1)-t*e*(d-1)/d := by
+    dsimp [X]
+    field_simp [ne_of_gt hdpos] <;> ring
+  rw [hlin] at hgap
+  have hmin : 0 ≤ min (t^2) (t*(1-t)) := le_min (sq_nonneg _) (mul_nonneg ht (by linarith))
+  have hminle : min (t^2) (t*(1-t)) ≤ t :=
+    (min_le_left _ _).trans (by nlinarith [mul_nonneg ht (show 0 ≤ 1-t by linarith)])
+  have hnumlo := interpolation_gap ht ht1 hde
+  have hnumpos : 0 ≤ t^2*(d-e)^2+t*(1-t)*(r^2-(d-e)^2) :=
+    (mul_nonneg (sq_nonneg _) hmin).trans hnumlo
+  have hden : 0 < 2*(d+r)^2 := by positivity
+  have hlinpos : 0 ≤ t*e*(d-1)/d := by positivity
+  by_cases hnear : d ≤ 1+r
+  · have hc := small_radius_coefficient hr.le hr1 hd.le hnear
+    have h1 := mul_le_mul_of_nonneg_right hc (mul_nonneg (sq_nonneg r) hmin)
+    have h2 := div_le_div_of_nonneg_right hnumlo hden.le
+    have heq : 1/(2*(d+r)^2)*(r^2*min (t^2) (t*(1-t))) =
+        r^2*min (t^2) (t*(1-t))/(2*(d+r)^2) := by ring
+    rw [heq] at h1
+    linarith
+  · have hed : 1-r ≤ e/d := by
+      apply (le_div_iff₀ hdpos).2
+      nlinarith [mul_nonneg hr.le (show 0 ≤ d-1 by linarith)]
+    have hrr : (49/100)*r^2 ≤ r*(1-r) := by
+      nlinarith [mul_nonneg hr.le (show 0 ≤ 1-(149/100 : ℝ)*r by linarith)]
+    have h1 := mul_le_mul_of_nonneg_right hed (show 0 ≤ d-1 by linarith)
+    have h2 := mul_le_mul_of_nonneg_left (show r ≤ d-1 by linarith) (show 0 ≤ 1-r by linarith)
+    have h3 : r*(1-r) ≤ (e/d)*(d-1) := by nlinarith
+    have h4 := mul_le_mul_of_nonneg_left h3 ht
+    have h5 := mul_le_mul_of_nonneg_left hminle (show 0 ≤ (49/100)*r^2 by positivity)
+    have h6 := mul_le_mul_of_nonneg_right hrr ht
+    have hEq : t*(e/d*(d-1)) = t*e*(d-1)/d := by ring
+    rw [hEq] at h4
+    have hpen : 0 ≤ (t^2*(d-e)^2+t*(1-t)*(r^2-(d-e)^2))/(2*(d+r)^2) :=
+      div_nonneg hnumpos hden.le
+    linarith
+
+#print axioms log_div_tangent_gap
+#print axioms log_chord_gap
+#print axioms small_offset_log_chord
+
 end BorceaP1

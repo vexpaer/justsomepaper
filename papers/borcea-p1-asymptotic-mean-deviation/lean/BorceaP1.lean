@@ -933,4 +933,41 @@ theorem product_linear_exp_bound {ι : Type*} (S : Finset ι)
 #print axioms complex_im_sq_bound
 #print axioms product_linear_exp_bound
 
+
+/-- Rectangular compression weights imply normalized critical-point
+    mean-deviation majorization. The Schur basis construction remains
+    a separate obligation. -/
+theorem weighted_deviation_bound {ι κ : Type*}
+    (S : Finset ι) (T : Finset κ) (z : ι → ℂ) (ζ : κ → ℂ)
+    (A : κ → ι → ℝ) (b : ℂ) (c : ℝ)
+    (hA : ∀ k ∈ T, ∀ j ∈ S, 0 ≤ A k j)
+    (hrow : ∀ k ∈ T, ∑ j ∈ S, A k j = 1)
+    (hcol : ∀ j ∈ S, ∑ k ∈ T, A k j = c)
+    (hz : ∀ k ∈ T, ζ k = ∑ j ∈ S, (A k j : ℂ)*z j) :
+    (∑ k ∈ T, ‖ζ k-b‖) ≤ c*∑ j ∈ S, ‖z j-b‖ := by
+  have hpoint : ∀ k ∈ T, ‖ζ k-b‖ ≤ ∑ j ∈ S, A k j*‖z j-b‖ := by
+    intro k hk
+    have hc : ∑ j ∈ S, (A k j : ℂ) = 1 := by
+      exact_mod_cast hrow k hk
+    have he : ζ k-b = ∑ j ∈ S, (A k j : ℂ)*(z j-b) := by
+      simp_rw [mul_sub]
+      rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hc, one_mul, ← hz k hk]
+    rw [he]
+    refine (norm_sum_le S _).trans ?_
+    apply Finset.sum_le_sum
+    intro j hj
+    rw [norm_mul, Complex.norm_real, abs_of_nonneg (hA k hk j hj)]
+  calc
+    (∑ k ∈ T, ‖ζ k-b‖) ≤ ∑ k ∈ T, ∑ j ∈ S, A k j*‖z j-b‖ :=
+      Finset.sum_le_sum hpoint
+    _ = c*∑ j ∈ S, ‖z j-b‖ := by
+      rw [Finset.sum_comm]
+      simp_rw [← Finset.sum_mul]
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [hcol j hj]
+
+#print axioms weighted_deviation_bound
+
 end BorceaP1

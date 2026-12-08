@@ -1,0 +1,4 @@
+Verified 861 spectral-perspective tests and 3 soft-edge coefficient checks.
+Verified 71 monotone clipping roots and their strict flag-dimension slack.
+Verified 200 complex native dilations and 800 scaled distance identities.
+These finite checks supplement the analytic proof; they do not estimate a limit.

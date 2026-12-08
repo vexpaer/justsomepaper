@@ -14,3 +14,5 @@
 **O gate:** a precise matching asymptotic theorem on a canonical class of quantum measurements, and an unrestricted upper bound improving the directly relevant \(5/8\) asymptotic benchmark to \(1/4\). This rating is for the theoretical result, not a claim of solving finite N22, certifying global priority, or receiving external recognition.
 
 **v1.1.0 scope review.** The companion theorem strengthens the unrestricted lower side from the earlier dimension-independent 0.02 guarantee to 1/15. The proof adds a native pooled-repair mechanism which avoids paying a product of two visibility costs. The point change reflects the broader unrestricted result, not an extra O entry or a solution of finite N22.
+
+**v1.2.0 scope review.** The same O/93 project now includes the exact fixed-aspect curve for diffuse Gaussian POVMs, a constructive matching lower bound for all flag splittings, and an explicit unrestricted finite-dimension convergence bound. This is not another rated entry; no automatic score increment has been applied. The exact finite-aspect minimax and finite N22 are not claimed.

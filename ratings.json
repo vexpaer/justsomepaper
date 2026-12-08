@@ -5876,7 +5876,7 @@
         "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "Sharp joint asymptotic worst threshold for highly flagged POVMs using replicated-ray paving and an independent robust Gaussian subframe obstruction; unrestricted upper limsup improved from the directly relevant 5/8 benchmark to 1/4. Version 1.1.0 adds the all-dimensional native lower guarantee 1/15 (earlier 0.02) and improves the large-dimension lower bound to 17500/259863.",
+      "basis": "Sharp joint asymptotic worst threshold for highly flagged POVMs using replicated-ray paving and an independent robust Gaussian subframe obstruction; unrestricted upper limsup improved from the directly relevant 5/8 benchmark to 1/4. Version 1.1.0 adds the all-dimensional native lower guarantee 1/15 (earlier 0.02) and improves the large-dimension lower bound to 17500/259863. Version 1.2.0 proves the exact all-aspect visibility curve for diffuse Gaussian POVMs and a finite-dimension upper rate.",
       "total": 93,
       "gate_checks": {
         "E": true,
@@ -5890,10 +5890,11 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/RATING.md",
         "https://arxiv.org/abs/2501.09339",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/native-lower.tex"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/native-lower.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/gaussian-aspect.tex"
       ],
       "assessment_date": "2026-12-08",
-      "assessment_scope": "Sharp joint high-flag threshold; unrestricted lower bound 1/15 and limsup upper bound 1/4, not the exact unrestricted optimum. Finite N22 remains open. No Lean."
+      "assessment_scope": "Sharp joint high-flag threshold; unrestricted lower bound 1/15 and limsup upper bound 1/4, not the exact unrestricted optimum. Gaussian-family all-aspect curve is exact, not the finite-aspect minimax. Finite N22 remains open. No Lean."
     }
   }
 }

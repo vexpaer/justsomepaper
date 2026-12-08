@@ -390,4 +390,179 @@ theorem small_offset_log_chord {r d e Q t : ℝ} (hr : 0 < r) (hr1 : r ≤ 1/200
 #print axioms log_chord_gap
 #print axioms small_offset_log_chord
 
+
+open scoped BigOperators
+
+/-- Weighted Cauchy–Schwarz with a finite entropy budget.
+    This is the finite-sum step of the sharpened AM–GM argument. -/
+theorem entropy_budget {ι : Type*} (S : Finset ι) (v w H : ι → ℝ)
+    {n ρ : ℝ} (hn : 0 < n) (hρ : 0 ≤ ρ)
+    (hv : n*ρ/2 ≤ ∑ j ∈ S, v j)
+    (hw : ∑ j ∈ S, w j ≤ n)
+    (hw0 : ∀ j ∈ S, 0 ≤ w j)
+    (hH : ∀ j ∈ S, 0 ≤ H j)
+    (hpoint : ∀ j ∈ S, (v j)^2 ≤ w j*(2*H j)) :
+    n*ρ^2/8 ≤ ∑ j ∈ S, H j := by
+  have hcs := Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul S hw0
+    (fun j hj => mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (hH j hj)) hpoint
+  rw [← Finset.mul_sum] at hcs
+  have hS : 0 ≤ ∑ j ∈ S, H j := Finset.sum_nonneg hH
+  have hv0 : 0 ≤ ∑ j ∈ S, v j := (by positivity : 0 ≤ n*ρ/2).trans hv
+  have hvsq : (n*ρ/2)^2 ≤ (∑ j ∈ S, v j)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hv)
+      (show 0 ≤ (∑ j ∈ S, v j)+n*ρ/2 by positivity)]
+  have hmul := mul_le_mul_of_nonneg_right hw (show 0 ≤ 2*(∑ j ∈ S, H j) by positivity)
+  by_contra! hh
+  have hbad := mul_pos hn (sub_pos.mpr hh)
+  nlinarith
+
+noncomputable def entropy (d : ℝ) : ℝ := d-1-Real.log d
+
+theorem entropy_nonneg {d : ℝ} (hd : 0 < d) : 0 ≤ entropy d := by
+  unfold entropy
+  linarith [Real.log_le_sub_one_of_pos hd]
+
+theorem neg_deviation_sq {d : ℝ} (hd : 0 < d) :
+    (max (1-d) 0)^2 ≤ 1*(2*entropy d) := by
+  by_cases h : d ≤ 1
+  · rw [max_eq_left (by linarith : 0 ≤ 1-d)]
+    have hh := entropy_below hd h
+    unfold entropy
+    linarith
+  · rw [max_eq_right (by linarith : 1-d ≤ 0)]
+    nlinarith [entropy_nonneg hd]
+
+theorem pos_deviation_sq {d : ℝ} (hd : 0 < d) :
+    (max (d-1) 0)^2 ≤ d*(2*entropy d) := by
+  by_cases h : 1 ≤ d
+  · rw [max_eq_left (by linarith : 0 ≤ d-1)]
+    have hh := (div_le_iff₀ (show 0 < 2*d by positivity)).1 (entropy_above h)
+    unfold entropy
+    nlinarith
+  · rw [max_eq_right (by linarith : d-1 ≤ 0)]
+    have hh := mul_nonneg hd.le (entropy_nonneg hd)
+    nlinarith
+
+/-- Positive and negative deviations balance at a normalized mean of one. -/
+theorem deviation_balance {ι : Type*} (S : Finset ι) (d : ι → ℝ)
+    (hsum : ∑ j ∈ S, d j = (S.card : ℝ)) :
+    (∑ j ∈ S, max (d j-1) 0) = (∑ j ∈ S, |d j-1|)/2 ∧
+    (∑ j ∈ S, max (1-d j) 0) = (∑ j ∈ S, |d j-1|)/2 := by
+  have hdiff : (∑ j ∈ S, max (d j-1) 0) -
+      (∑ j ∈ S, max (1-d j) 0) = 0 := by
+    rw [← Finset.sum_sub_distrib]
+    calc
+      (∑ j ∈ S, (max (d j-1) 0-max (1-d j) 0)) =
+          ∑ j ∈ S, (d j-1) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        by_cases h : 1 ≤ d j
+        · rw [max_eq_left (by linarith : 0 ≤ d j-1),
+              max_eq_right (by linarith : 1-d j ≤ 0)]
+          ring
+        · rw [max_eq_right (by linarith : d j-1 ≤ 0),
+              max_eq_left (by linarith : 0 ≤ 1-d j)]
+          ring
+      _ = 0 := by simp [Finset.sum_sub_distrib, hsum]
+  have habs : (∑ j ∈ S, max (d j-1) 0) +
+      (∑ j ∈ S, max (1-d j) 0) = ∑ j ∈ S, |d j-1| := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    by_cases h : 1 ≤ d j
+    · rw [max_eq_left (by linarith : 0 ≤ d j-1),
+          max_eq_right (by linarith : 1-d j ≤ 0),
+          abs_of_nonneg (by linarith : 0 ≤ d j-1)]
+      ring
+    · rw [max_eq_right (by linarith : d j-1 ≤ 0),
+          max_eq_left (by linarith : 0 ≤ 1-d j),
+          abs_of_nonpos (by linarith : d j-1 ≤ 0)]
+      ring
+  constructor <;> linarith
+
+/-- The improved deletion AM–GM bound, with the root-median geometric
+    lower bound on total deviation made explicit. -/
+theorem deletion_entropy_bound {ι : Type*} [DecidableEq ι] (S : Finset ι)
+    (d : ι → ℝ) {i : ι} (hi : i ∈ S) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hd : ∀ j ∈ S, 0 ≤ d j)
+    (hsum : ∑ j ∈ S, d j = (S.card : ℝ))
+    (hdev : (S.card : ℝ)*ρ ≤ ∑ j ∈ S, |d j-1|)
+    (hpos : ∀ j ∈ S.erase i, 0 < d j) :
+    (S.card : ℝ)*ρ^2/8 ≤ ∑ j ∈ S.erase i, entropy (d j) := by
+  have hn : (0:ℝ) < S.card := by
+    exact_mod_cast Finset.card_pos.mpr ⟨i, hi⟩
+  have hd_i := hd i hi
+  have hH : ∀ j ∈ S.erase i, 0 ≤ entropy (d j) :=
+    fun j hj => entropy_nonneg (hpos j hj)
+  have hbal := deviation_balance S d hsum
+  by_cases h : 1 ≤ d i
+  · let v : ι → ℝ := fun j => max (1-d j) 0
+    have hzero : v i = 0 := max_eq_right (by linarith)
+    have hvsum : ∑ j ∈ S.erase i, v j = ∑ j ∈ S, v j := by
+      have hh := Finset.sum_erase_add S v hi
+      rw [hzero, add_zero] at hh
+      exact hh
+    have hv : (S.card : ℝ)*ρ/2 ≤ ∑ j ∈ S.erase i, v j := by
+      rw [hvsum]
+      change (S.card : ℝ)*ρ/2 ≤ ∑ j ∈ S, max (1-d j) 0
+      rw [hbal.2]
+      linarith
+    have hw : ∑ j ∈ S.erase i, (1:ℝ) ≤ (S.card : ℝ) := by
+      simp only [Finset.sum_const, nsmul_eq_mul, mul_one]
+      exact_mod_cast Finset.card_le_card (Finset.erase_subset i S)
+    exact entropy_budget (S.erase i) v (fun _ => 1) (fun j => entropy (d j))
+      hn hρ hv hw (fun _ _ => zero_le_one) hH
+      (fun j hj => neg_deviation_sq (hpos j hj))
+  · let v : ι → ℝ := fun j => max (d j-1) 0
+    have hzero : v i = 0 := max_eq_right (by linarith)
+    have hvsum : ∑ j ∈ S.erase i, v j = ∑ j ∈ S, v j := by
+      have hh := Finset.sum_erase_add S v hi
+      rw [hzero, add_zero] at hh
+      exact hh
+    have hv : (S.card : ℝ)*ρ/2 ≤ ∑ j ∈ S.erase i, v j := by
+      rw [hvsum]
+      change (S.card : ℝ)*ρ/2 ≤ ∑ j ∈ S, max (d j-1) 0
+      rw [hbal.1]
+      linarith
+    have hw : ∑ j ∈ S.erase i, d j ≤ (S.card : ℝ) := by
+      have hh := Finset.sum_erase_add S d hi
+      linarith
+    exact entropy_budget (S.erase i) v d (fun j => entropy (d j))
+      hn hρ hv hw (fun j hj => (hpos j hj).le) hH
+      (fun j hj => pos_deviation_sq (hpos j hj))
+
+theorem deletion_product_bound {ι : Type*} [DecidableEq ι] (S : Finset ι)
+    (d : ι → ℝ) {i : ι} (hi : i ∈ S) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hd : ∀ j ∈ S, 0 ≤ d j)
+    (hsum : ∑ j ∈ S, d j = (S.card : ℝ))
+    (hdev : (S.card : ℝ)*ρ ≤ ∑ j ∈ S, |d j-1|) :
+    (∏ j ∈ S.erase i, d j) ≤ Real.exp (1-d i-(S.card : ℝ)*ρ^2/8) := by
+  by_cases hpos : ∀ j ∈ S.erase i, 0 < d j
+  · have hp := deletion_entropy_bound S d hi hρ hd hsum hdev hpos
+    have hsumdiff : ∑ j ∈ S.erase i, (d j-1) = 1-d i := by
+      have htotal : ∑ j ∈ S, (d j-1) = 0 := by
+        simp [Finset.sum_sub_distrib, hsum]
+      have hh := Finset.sum_erase_add S (fun j => d j-1) hi
+      linarith
+    unfold entropy at hp
+    rw [Finset.sum_sub_distrib, hsumdiff] at hp
+    have hlog := Real.log_prod (s := S.erase i) (f := d)
+      (fun j hj => ne_of_gt (hpos j hj))
+    have hprod : 0 < ∏ j ∈ S.erase i, d j := Finset.prod_pos hpos
+    have hh : Real.log (∏ j ∈ S.erase i, d j) ≤
+        1-d i-(S.card : ℝ)*ρ^2/8 := by
+      rw [hlog]
+      linarith
+    have h := Real.exp_le_exp.mpr hh
+    rwa [Real.exp_log hprod] at h
+  · push_neg at hpos
+    obtain ⟨j, hj, hj0⟩ := hpos
+    have hz : d j = 0 := le_antisymm hj0 (hd j (Finset.mem_of_mem_erase hj))
+    rw [Finset.prod_eq_zero hj hz]
+    exact (Real.exp_pos _).le
+
+#print axioms entropy_budget
+#print axioms deletion_entropy_bound
+#print axioms deletion_product_bound
+
 end BorceaP1

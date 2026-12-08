@@ -1,0 +1,10 @@
+cff-version: 1.3.0
+message: "If you use this work, please cite the manuscript."
+title: "Exact product additivity of the relative entropy of entanglement for two qubits"
+authors:
+  - given-names: Ximing
+    family-names: Wang
+date-released: "2026-12-09"
+version: "1.0.0"
+type: article
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/two-qubit-ree-additivity"

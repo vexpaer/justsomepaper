@@ -1,0 +1,461 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Exact product additivity of the relative entropy of entanglement for two qubits}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any finite product of full-rank two-qubit states, the relative
+entropy of entanglement is additive if and only if at most one factor
+fails to commute with its closest separable state. Among full-rank
+entangled states, the commuting ones are precisely the local-unitary
+Bell-diagonal and generalized Horodecki families. In particular,
+every other full-rank entangled two-qubit state is strictly nonadditive
+already on two copies. The proof uses a separable supporting-face
+direction and positive covariance for modular logarithm derivatives.
+We also characterize algebraicity of the optimizer for algebraic inputs
+and prove that its graph is nowhere locally semialgebraic.
+\end{abstract}
+
+Let $\Gamma$ denote partial transpose and let $U$ be the set of
+positive definite, trace-one, entangled states on $\mathbb C^2\otimes
+\mathbb C^2$. We identify Hermitian trace-one matrices with a real
+affine space of dimension $15$. Let $S(\rho)$ denote the minimizer
+of $f_\rho(\sigma)=-\Tr(\rho\log\sigma)$ among trace-one
+$\sigma\succeq0$ with $\sigma^\Gamma\succeq0$. By the two-qubit
+PPT theorem \cite{peres,hhh} this convex set is exactly the set of separable states.
+The natural logarithm is used throughout.
+
+\paragraph{Prior scope.}
+The one-copy inverse characterization and commuting sufficient
+condition are due to Miranowicz and Ishizaka \cite{mi}.
+Forward formulas for named symmetry families have also been
+obtained before \cite{kim,rt}. The modular representation in
+\cite{brt} gives additivity criteria for families whose positive
+polar sets tensorize; the family of separable states is explicitly
+outside their general scope. We use the modular derivative
+directly on a separable direction, without assuming polar
+tensor closure. Related supporting-face methods for the
+distinct resource theory of magic occur in \cite{magic}. Wang and Duan \cite{wd} demonstrated two-copy Rains and PPT
+nonadditivity for a particular two-qubit family via numerical PPT
+upper bounds. Neither the PPT feasible point nor the Rains bound
+by itself gives a separable two-copy direction or an exact criterion. The
+algebraic obstruction below concerns the closest state in
+the general formula problem \cite{oqp}, not the availability
+of transcendental formulas for the value.
+
+\begin{lemma}[Inverse parametrization and regularity]
+For each $\rho\in U$ the minimizer $\sigma=S(\rho)$ is positive
+definite and unique, and $\ker\sigma^\Gamma$ is an entangled line.
+Writing $P$ for its orthogonal rank-one projector and $W=P^\Gamma$,
+there is $\lambda>0$ such that
+\[
+ \rho=\sigma-\lambda\,D\log(\sigma)^{-1}[W].
+ \tag{1}
+\]
+Conversely, whenever a positive definite PPT boundary $\sigma$ of
+trace one and $\lambda>0$ make the right side of (1) positive
+definite, it is in $U$ and $S(\rho)=\sigma$.
+The map $S$ is real analytic on $U$.
+\end{lemma}
+\begin{proof}
+The objective diverges when a positive definite input is compared
+to a sequence of density matrices with least eigenvalue tending to
+zero. The identity matrix divided by four gives a finite trial.
+For nonzero Hermitian $H$ the Hessian of $f_\rho$ on positive
+definite matrices is
+\[
+ 2\int_0^\infty\Tr\rho R_s H R_s H R_s\,\mathrm ds>0,
+ \qquad R_s=(\sigma+sI)^{-1}.
+\]
+Indeed $R_s H R_s H R_s$ is a nonzero positive semidefinite
+matrix. This proves uniqueness. Slater's condition applies at
+$I/4$; the positive cone for $\sigma$ is inactive at the optimizer.
+The dual multiplier for $\sigma^\Gamma\succeq0$ cannot be zero
+since otherwise the logarithmic derivative would give
+$\rho=\sigma$. It is supported on the kernel of $\sigma^\Gamma$.
+There is no product vector in this kernel, by positivity of
+$\sigma$ after conjugating the second factor. Every complex
+two-dimensional subspace of two-qubit vectors contains a product
+vector, since the determinant on the corresponding pencil of
+$2\times2$ matrices is a homogeneous quadratic in two variables
+and has a projective zero. The kernel is therefore one-dimensional.
+Tracing stationarity against $\sigma$ fixes the trace multiplier
+to one, giving (1), the Miranowicz--Ishizaka inverse relation \cite{mi}.
+For the converse, $\Tr(\sigma W)=0$ preserves trace one, and
+(1) is the sufficient convex KKT condition; $\rho\ne\sigma$
+then excludes separability.
+
+The simple zero eigenvalue $g(\sigma)=\lambda_{\min}(\sigma^\Gamma)$
+is analytic locally and concave, and $Dg=W$ there at the
+optimizer. It is not proportional to the trace functional.
+On trace-one matrices the KKT Jacobian with respect to
+$(\sigma,\lambda)$ is a saddle matrix, with positive definite
+Hessian $D^2 f_\rho-\lambda D^2g$ and a nonzero constraint
+gradient. It is nonsingular by the standard elimination using
+the constraint row. The analytic implicit-function theorem
+and uniqueness prove the asserted analyticity.
+\end{proof}
+
+\begin{theorem}
+For a full-rank entangled two-qubit input with algebraic matrix
+entries, all entries of the closest separable state are algebraic
+if and only if $[\rho,S(\rho)]=0$.
+There is an open dense subset of $U$ on which this commutation
+fails. In particular, every algebraic input in that subset has
+a transcendental optimizer entry.
+\end{theorem}
+\begin{proof}
+Suppose $\sigma$ is algebraic. Then $P$, $W$, and an orthonormal
+eigenbasis of $\sigma$ can be obtained algebraically. In that
+eigenbasis inverse differentiation multiplies the $ij$ entry of
+$W$ by $s_i$ if $s_i=s_j$, and otherwise by
+$(s_i-s_j)/(\log s_i-\log s_j)$. The trace of $W$ is one, so
+some $W_{ii}\ne0$, and the diagonal equation in (1) makes
+$\lambda$ algebraic. A nonzero $W_{ij}$ at two distinct
+eigenvalues would then force the nonzero logarithm of the
+positive algebraic number $s_i/s_j$ to be algebraic. This
+contradicts Hermite--Lindemann. Hence $[\sigma,W]=0$, equivalent
+by (1) to $[\sigma,\rho]=0$.
+
+Conversely, when these commute, (1) reduces to
+$\rho=\sigma-\lambda\sigma W$. This identity with
+$P=P^*=P^2$, $\Tr P=1$, $P\sigma^\Gamma=0$, $W=P^\Gamma$,
+$[\sigma,W]=0$, $\lambda>0$, and positive/PPT and trace conditions on
+$\sigma$, is semialgebraic over the field of real algebraic
+numbers. Its projection to $\sigma$ is a singleton by KKT
+sufficiency and uniqueness. Every coordinate of that singleton
+is algebraic by real quantifier elimination.
+
+\end{proof}
+
+\begin{theorem}[Complete commuting locus]
+A full-rank entangled two-qubit state commutes with its closest
+separable state if and only if it is locally Bell-diagonal or is
+locally equivalent to a state diagonal in
+\[
+ |00\rangle,\quad |11\rangle,\quad
+ (|01\rangle+|10\rangle)/\sqrt2,\quad
+ (|01\rangle-|10\rangle)/\sqrt2.
+\]
+This locus has real semialgebraic dimension $9$ in the
+$15$-dimensional full-rank entangled domain.
+\end{theorem}
+\begin{proof}
+If the kernel vector is not maximally entangled, take its Schmidt
+bases (conjugating the second basis where required by partial
+transpose). The four distinct eigenvalues of $W$ are
+$a^2,b^2,ab,-ab$ with precisely the four displayed eigenvectors.
+Under commutation in (1), $[\rho,W]=0$, so $\rho$ has the
+claimed form. Conversely states of that form are invariant
+under the same diagonal phase on both qubits and under swap.
+Both symmetries preserve the feasible set and objective, so
+they fix the unique optimizer. This forces it to be diagonal
+in the same four-vector basis.
+
+For the maximally entangled kernel, reduce it to
+$|\Phi^+\rangle=\operatorname{vec}(I)/\sqrt2$, so $W=F/2$
+where $F$ is swap. Write $\sigma=\sigma_++\sigma_-$ in its
+triplet and singlet blocks and likewise $\rho$. The
+complementarity $\Tr(\sigma W)=0$ gives each block trace
+one-half; the one-dimensional singlet block has marginal
+$I/4$. The vectorization identity
+$\sigma^\Gamma\operatorname{vec}(I)=
+ \operatorname{vec}(\Tr_2(\sigma F))$ implies
+$\Tr_2\sigma_+=\Tr_2\sigma_-=I/4$. By (1) each block
+is scaled to obtain $\rho$; its first marginal is therefore
+$I/2$, and its second is the same by swap. A two-qubit
+state with maximally mixed marginals is locally Bell-diagonal
+by taking a signed singular value decomposition of its real
+correlation matrix. Conversely the Bell-diagonal optimizer
+can be chosen Bell-diagonal by a local Pauli twirl and
+uniqueness, so it commutes.
+
+Locally Bell-diagonal states have maximally mixed marginals,
+a real affine space of dimension $9$ with a nonempty relatively
+open full-rank entangled part. The other family is a
+semialgebraic image of three weights and two local
+$\mathrm{SU}(2)$ factors and hence has dimension at most $9$.
+Thus the union has dimension $9$ and empty interior. It is
+closed relative to $U$ because $S$ is continuous. This proves
+the genericity assertion in the preceding theorem.
+\end{proof}
+
+\begin{theorem}[Product additivity]\label{thm:product}
+Let $\rho_1,\ldots,\rho_n$ be full-rank two-qubit states and write
+$\sigma_i=S(\rho_i)$. Then
+\[
+ E_R(\rho_1\otimes\cdots\otimes\rho_n)=\sum_i E_R(\rho_i)
+ \quad\Longleftrightarrow\quad
+ \#\{i:[\rho_i,\sigma_i]\ne0\}\le1.
+\]
+The same equivalence holds for relative entropy minimized over
+PPT states and for the Rains bound on the aggregate bipartition.
+In particular two-copy, all-power, and regularized equality for
+a full-rank two-qubit state are equivalent to $[\rho,S(\rho)]=0$.
+\end{theorem}
+\begin{proof}
+Separable factors can be added or discarded without cost:
+use the product of feasible states in one direction and
+partial trace and data processing in the other. Equivalently,
+an individual separable full-rank factor has $\sigma_i=\rho_i$.
+For a fixed entangled factor suppress its index and take
+$\sigma,W,P,\lambda$ as in (1).
+Set
+\[
+ \beta(t)=\frac{\pi}{2+2\cosh\pi t},\quad
+ A_t=\sigma^{-(1+it)/2}\rho\sigma^{-(1-it)/2}.
+\]
+The modular derivative identity \cite[Eq.~(42)]{brt} gives
+\[
+ D\log(\sigma)[\rho]=\int_{\mathbb R} A_t\beta(t)\,\mathrm dt
+ = I-\lambda W.
+ \tag{2}
+\]
+Here $\beta$ is a probability density, with characteristic function
+$\varphi(u)=u/\sinh u$, continuously extended at zero.
+For the tensor product the same formula integrates
+$\bigotimes_i A_{i,t}$ at one \emph{common} time $t$.
+
+When all but at most one factor commute with their respective
+optimizers, all but at most one $A_{i,t}$ are constant. The
+tensor derivative is then exactly $\bigotimes_i \overline A_i$,
+where $\overline A_i=I-\lambda_i W_i$ for entangled factors
+and $\overline A_i=I$ for separable ones. Positivity of
+$D\log(\sigma_i)[\rho_i]$ and $\lambda_{\max}(W_i)\ge1/2$
+give $0<\lambda_i<2$ for entangled factors. Hence
+$\|\overline A_i^\Gamma\|_\infty\le1$ (it is $\|I-\lambda_iP_i\|_\infty$ in the entangled case).
+This also identifies the one-copy Rains optimizer:
+on the Rains set $\tau\succeq0,\|\tau^\Gamma\|_1\le1$,
+the gradient expectation is at most
+$\|\tau^\Gamma\|_1\|\overline A_i^\Gamma\|_\infty\le1$.
+For every aggregate PPT or Rains-feasible $\tau$,
+\[
+ \Tr\Big(\tau\bigotimes_i \overline A_i\Big)
+ =\Tr\Big(\tau^\Gamma\bigotimes_i \overline A_i^\Gamma\Big)
+ \le1 .
+\]
+This is precisely the derivative criterion for the separable
+product optimizer, so equality holds for all three feasible sets.
+
+To prove strictness it suffices by subadditivity to consider
+two factors, both noncommuting. For each choose the explicit
+separable state $\tau=(I-W)/3$. This is positive because
+$\lambda_{\max}(W)\le1$, has trace one, and
+$\tau^\Gamma=(I-P)/3\succeq0$. Partial transpose preserves
+the Hilbert--Schmidt norm, so $\Tr W^2=\Tr P^2=1$ and
+$\Tr\tau W=0$. Write $B_t=(I-A_t)/\lambda$; then
+$\Tr B_t=1$ and $\int B_t\beta=W$. In the $\sigma$ eigenbasis
+the $ij$ entry of $B_t$ is the $ij$ entry of $W$ times
+$e^{-itd_{ij}/2}m_{ij}$, where
+\[
+ d_{ij}=\log(s_i/s_j),\qquad
+ m_{ij}=\frac{\sinh(d_{ij}/2)}{d_{ij}/2}
+\]
+with limiting value one. Thus
+\[
+ f(t):=\Tr(\tau A_t)=1+\frac{\lambda}{3}(\Tr(WB_t)-1).
+\]
+Expanding the trace, $f(t)-1$ is a sum of centered cosines
+$\cos(qt)-\varphi(q)$ with nonnegative coefficients and
+frequencies $q=|d_{ij}|/2>0$. Each such coefficient is
+$2\lambda m_{ij}|W_{ij}|^2/3$ for an unordered pair;
+there is a positive coefficient whenever $[\rho,\sigma]\ne0$.
+The diagonal and equal-eigenvalue entries drop out because
+$m_{ij}\varphi(q)=1$.
+
+For any $a,b>0$ one has strict positive covariance
+\[
+ \frac{\varphi(a+b)+\varphi(a-b)}2-\varphi(a)\varphi(b)>0 .
+ \tag{3}
+\]
+Indeed the Euler product for $\sinh$ represents
+$\varphi(u)=\mathbb E e^{-u^2 V}$, where
+$V=\sum_{k\ge1}Z_k/(\pi k)^2$ and the $Z_k$ are independent
+mean-one exponentials. The sum is finite and strictly positive
+almost surely. The first term of (3) equals
+$\mathbb E[e^{-(a^2+b^2)V}\cosh(2abV)]$ and is strictly
+larger than $\mathbb E e^{-(a^2+b^2)V}$, which is at least
+$\mathbb E e^{-a^2V}\,\mathbb E e^{-b^2V}$ by
+same-direction covariance of functions of $V$.
+
+Consequently $\int f_1f_2\beta>1$ for the two noncommuting
+factors. By the common-time tensor identity this is the
+expectation of the logarithmic derivative against
+$\tau_1\otimes\tau_2$, a separable state. The derivative of
+the relative-entropy objective from $\sigma_1\otimes\sigma_2$
+toward it is negative; hence strict subadditivity for each of the
+three feasible sets, which have the same one-copy optimum here.
+Subadditivity propagates the result to larger products and,
+for repeated copies, to the regularized value.
+\end{proof}
+
+\paragraph{A rational witness.}
+Take
+$16\rho=\begin{pmatrix}7&0&0&3\\0&2&0&0\\0&0&2&0\\3&0&0&5\end{pmatrix}$.
+The outer block has positive determinant, and the middle
+partial-transpose block has eigenvalue $-1$. Uniqueness and
+the diagonal opposing-phase local symmetry, together with
+complex conjugation, force the optimizer to be real with only
+its outer off-diagonal potentially nonzero. The PPT kernel
+lies in the middle two coordinates and its $W$ has nonzero
+outer off-diagonal and zero outer diagonal. If $\sigma$
+commuted with $W$, its outer diagonal entries would coincide;
+its product with $W$ would then also have equal outer diagonal
+entries. By (1) the same would hold for $\rho$, contrary to
+$7\ne5$.
+Here an explicit two-copy descent direction is already
+$\tau^{\otimes2}$ with $\tau=|00\rangle\langle00|$.
+In the outer $2\times2$ block write
+$\sigma=mI+wX+sZ$ and $W=-kX$ with $w,k>0$ and $s\ne0$.
+The component of $W$ longitudinal to $(w,0,s)$ is unchanged
+in $B_0$, while its transverse component is scaled by the
+strictly larger-than-one factor $m_{+-}$. Hence
+\[
+ \langle00|(B_0-W)|00\rangle
+ =(m_{+-}-1)\frac{kws}{w^2+s^2}\ne0.
+\]
+The sign $w>0$ follows by flipping the sign of the optimizer's
+outer coherence if necessary: its feasibility and spectrum
+are unchanged, whereas the off-diagonal entry of $\log\sigma$
+has the same sign as $w$ and the input's outer coherence is
+positive. Thus the particular rational $\rho$ needs neither a
+numerical optimizer nor a product-vector search to certify
+strict subadditivity.
+
+
+\paragraph{A fully explicit gap certificate.}
+Take a different input defined by (1), with $\lambda=1/2$,
+$\sigma$ having middle diagonals $1/8,1/8$ and outer block
+$mI+wX+sZ$, where $(m,w,s)=(3/8,1/8,3/32)$.
+Then $W$ has outer block $-X/2$, middle diagonals $1/2,1/2$.
+The outer eigenvalues are $17/32,7/32$, and the axis is
+$(4/5,0,3/5)$. The input is positive definite:
+$D\log(\sigma)^{-1}[W]=\int_0^1\sigma^v W\sigma^{1-v}\,\mathrm dv$
+has outer-block norm at most $(17/32)(1/2)$, while the
+two new middle entries equal $3/32$.
+Here $\sigma$ is the one-copy optimizer by (1).
+For $\tau=|00\rangle\langle00|$, modular rotation gives
+\[
+ \Tr(\tau A_t)=1-\frac{3}{25}\left(
+   \frac{\sinh q}{q}\cos(qt)-1\right),
+ \qquad q=\tfrac12\log(17/7).
+\]
+This follows by keeping the longitudinal component of $-X/2$
+and rotating its transverse component around the eigenaxis;
+the sine component has zero diagonal. Since
+$\sinh^2 q=25/119$ and $\sinh(2q)=120/119$, the variance
+under $\beta$ equals
+\[
+ v=\frac{9}{625}\left(\frac{25}{238q^2}+
+                         \frac{5}{24q}-1\right)>\frac1{25000}.
+\]
+The final comparison uses the geometric remainder bound for
+the $\operatorname{arctanh}(5/12)$ series and is replayed in
+\texttt{verify\_example.py}.
+Along the segment from $\sigma^{\otimes2}$ toward
+$\tau^{\otimes2}$ through parameter $10^{-9}$,
+the least eigenvalue is at least $1/128$, and the direction
+has operator norm at most one. The resolvent Hessian bound
+is therefore $128^2$. At that parameter the objective drops by
+more than $3\cdot10^{-14}$ nats below $2E_R(\rho)$.
+This auxiliary quantitative certificate is not needed for
+the rational-input or product-classification theorems.
+
+\begin{theorem}
+The optimizer graph is not semialgebraic on any nonempty open
+subset of $U$, with arbitrary real coefficients allowed.
+\end{theorem}
+\begin{proof}
+First use the algebraic PPT-boundary curve with middle entries
+$1/8,1/8$ and outer block
+\[ \begin{pmatrix}3/8+t&1/8\\1/8&3/8-t\end{pmatrix}. \]
+For $1/16<t<1/8$ the curve is positive definite, and the
+partial transpose has constant kernel
+$(|01\rangle-|10\rangle)/\sqrt2$.
+Fix a sufficiently small positive $\eta$ in (1) and call
+the resulting input $\rho(t)$. The fixed middle entry
+$\rho_{22}=(1/8)(1-\eta/2)$ forces $\lambda=\eta$ whenever
+the CSS is this $\sigma(t)$. A semialgebraic graph for $S$,
+restricted by these polynomial conditions and projected,
+would make $\rho(t)$ semialgebraic.
+The algebraic spectral projectors of the outer block onto
+$s_\pm=3/8\pm\sqrt{t^2+1/64}$ have $P_+WP_-\ne0$ for
+$t>0$. Taking the ratio of Frobenius inner products of the
+projected (1) extracts $(s_+-s_-)/(\log s_+-\log s_-)$
+from $\rho(t)$ by semialgebraic operations. Therefore
+$L(t)=\log(s_+/s_-)$ would be a Nash function.
+Its polynomial relation would extend analytically to
+$0<t<T=\sqrt{1/8}$, where $s_-$ vanishes simply and
+$L(t)\sim-\log(T-t)$. But in a purported relation
+$\sum_i a_i(t)L(t)^i=0$, divide by the smallest coefficient
+vanishing order in $T-t$, and by the largest power of $L$
+among coefficients with that vanishing order. Every term
+then tends to zero except one nonzero constant. This is
+impossible. Hence the graph is not globally semialgebraic.
+
+To strengthen to every open region, note that $U$ is
+connected. Each $\rho$ lies in a negative half-space
+$\Tr\rho P^\Gamma<0$ of an entangled rank-one witness.
+A negative eigenvector of that witness is maximally
+entangled and its sufficiently lightly white-noised state
+lies in that half-space; connect to it by a straight line.
+These lightly white-noised states lie in the connected
+family of white-noised maximally entangled states below
+noise fraction $2/3$. If the analytic map $S$ were
+semialgebraic on any nonempty open ball, its coordinates
+would each satisfy a nonzero polynomial identity there,
+hence everywhere on $U$ by real analytic continuation.
+An analytic algebraic function on an open semialgebraic
+set is Nash and is semialgebraic \cite[Chapter~8]{bcr}. Applied coordinatewise,
+this contradicts the global obstruction.
+\end{proof}
+
+\paragraph{Scope.} No elementary/logarithmic formula for the value
+of $E_R$ is decided by these results. In particular, the unrestricted closed-form problem is distinct from the product-additivity classification. In the commuting algebraic
+case only, the value is a positive linear form with algebraic
+coefficients in logarithms of algebraic positive eigenvalues,
+so it is transcendental by Baker's theorem \cite{baker}. The generic
+transcendental-entry claim concerns the optimizer itself.
+
+
+\clearpage\begin{thebibliography}{10}
+\bibitem{peres} A. Peres, Separability criterion for density matrices,
+Phys. Rev. Lett. 77, 1413 (1996).
+\bibitem{hhh} M. Horodecki, P. Horodecki, and R. Horodecki,
+Separability of mixed states: necessary and sufficient conditions,
+Phys. Lett. A 223, 1--8 (1996).
+\bibitem{mi} A. Miranowicz and S. Ishizaka,
+Closed formula for the relative entropy of entanglement,
+Phys. Rev. A 78, 032310 (2008), arXiv:0805.3134.
+\bibitem{kim} H. Kim, M.-R. Hwang, E. Jung, and D. Park,
+Difficulties in analytic computation for relative entropy of entanglement,
+Phys. Rev. A 81, 052325 (2010), arXiv:1002.4695.
+\bibitem{brt} S. Beigi, R. Rubboli, and M. Tomamichel,
+Additivity of quantum relative entropies as a single-copy criterion,
+Commun. Math. Phys. 407, 134 (2026), arXiv:2507.05696.
+\bibitem{rt} R. Rubboli and M. Tomamichel,
+New additivity properties of the relative entropy of entanglement and its generalizations,
+Commun. Math. Phys. 405 (2024), arXiv:2211.12804.
+\bibitem{magic} C. Deckers, J. Neumann, H. Kampermann, and D. Bruß,
+The relative entropy of magic and its nonadditivity,
+arXiv:2605.22392 (2026).
+\bibitem{wd} X. Wang and R. Duan,
+Nonadditivity of Rains' bound for distillable entanglement,
+Phys. Rev. A 95, 062322 (2017), arXiv:1605.00348.
+\bibitem{bcr} J. Bochnak, M. Coste, and M.-F. Roy,
+\emph{Real Algebraic Geometry}, Springer, 1998.
+\bibitem{baker} A. Baker, Linear forms in the logarithms of
+algebraic numbers (III), Mathematika 14, 220--228 (1967).
+\bibitem{oqp} IQOQI Vienna, Open Quantum Problem 8,
+\emph{Qubit formula for Relative Entropy of Entanglement},
+\url{https://oqp.iqoqi.oeaw.ac.at/qubit-formula-for-relative-entropy-of-entanglement}.
+\end{thebibliography}
+
+\end{document}

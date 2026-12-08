@@ -39,7 +39,7 @@
         "history_attention": 9,
         "method_innovation": 5
       },
-      "basis": "Exact density threshold for Erdős short smooth sums, sharp logarithmic exponent at criticality, extension to all coprime bases, linear uniform odd-base bound, and rigorous infinite lower family. Credits prior existence and Alexeev's proposed sequence.",
+      "basis": "Exact density threshold for Erdős short smooth sums, sharp logarithmic exponent at criticality, extension to all coprime bases, linear uniform odd-base bound, and rigorous infinite lower family. Credits prior existence and Alexeev's proposed sequence. Exact multiplicative profile; 3.705732 lower bound refutes the earlier candidate even for almost-everywhere coverage.",
       "total": 92,
       "gate_checks": {
         "E": true,
@@ -51,6 +51,7 @@
         "https://arxiv.org/abs/2511.04585",
         "https://www.erdosproblems.com/forum/thread/845",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/populations.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/RATING.md"
       ],

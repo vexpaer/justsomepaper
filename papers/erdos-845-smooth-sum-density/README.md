@@ -6,9 +6,12 @@ For distinct summands of the form \(2^i3^j\), constrain the largest-to-smallest 
 
 The universal strict bound for distinct \(3\)-smooth summands drops from \(6\) to \(4\); the corresponding bound is less than \(2p\) for every odd \(p\), settling the linear-order question in [van Doorn–Everts](https://arxiv.org/abs/2511.04585). In the other direction, [Alexeev's proposed infinite family](https://www.erdosproblems.com/forum/thread/845) needs exactly \(59049/16384\) at every index. The exact unrestricted eventual uniform ratio is different from the density threshold and remains open.
 
+**v1.2.0:** the [radix-population supplement](populations.tex) gives an exact multiplicative limiting profile for every closed ratio above the threshold, improves the near-threshold lower density to \(\gg(C-p)^2\), and removes the log-log loss on the critical lower bound. For distinct \(3\)-smooth summands, every ratio below \(1+\sqrt{593}/9=3.705732\ldots\) misses a positive proportion. This disproves the proposed optimum \(59049/16384\); the new lower endpoint and optimal universal upper bound remain open. The modulo-\(3^{14}\) and modulo-\(3^{31}\) certificates are checked in Lean for the 37 and 97 finite windows, respectively; the analytic density theorems remain paper proofs.
+
 **v1.1.0:** the [quantitative supplement](nearcritical.tex) gives a lower-density bound of order at least \(\delta^4/(\log(2/\delta))^{3/2}\), with \(\delta\) proportional to \(C-p\) near the threshold. The proof needs no Diophantine approximation estimate for the bases.
 
 - [Manuscript source](paper.tex) · [Priority and scope](PRIORITY.md) · [Provisional O.W.L. rating](RATING.md)
 - Run `python3 verify_phase.py` for the digit, martingale-transition, subset-sum and gap-ancestry replays. Run `python3 snug_boris_certificate.py` for the finite seed of the infinite lower bound.
+- Run `python3 verify_populations.py` and `lean Snug845PopulationSeed.lean` for the new finite certificate.
 - Run `lean Snug845Seed.lean` under Lean 4.36.0 to check the finite seed and its soundness lemmas, smooth enumeration, and the row interpolation lemma. The density theorems and infinite descent are paper proofs, not end-to-end Lean.
 - Build the manuscript by running `pdflatex -interaction=nonstopmode -halt-on-error paper.tex` twice. `snug_optimize.py` gives a polynomial-bit-time exact optimizer for fixed bases using the carry method; the other Python scripts reproduce the construction or optional finite counts.

@@ -1,0 +1,3 @@
++ weight 617673396283947/281474976710656 strict competitor phase tests 880 winner population 76
+- weight 9/32 strict competitor phase tests 882 winner population 134
+only remaining candidate (a,b) (-5, 5)

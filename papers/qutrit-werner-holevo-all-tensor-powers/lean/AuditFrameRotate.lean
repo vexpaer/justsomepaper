@@ -1,0 +1,12 @@
+import QutritFrameRotate
+#print axioms QutritWernerHolevo.rotateHerm_hermitian
+#print axioms QutritWernerHolevo.rotateHerm_traceless
+#print axioms QutritWernerHolevo.rotateHerm_trace_pair
+#print axioms QutritWernerHolevo.rotateHerm_trace_coord
+#print axioms QutritWernerHolevo.rotateHerm_reconstruct
+#print axioms QutritWernerHolevo.rotateHerm_trace_triple
+#print axioms QutritWernerHolevo.rotateHerm_D
+#print axioms QutritWernerHolevo.rotateHerm_F
+#print axioms QutritWernerHolevo.kronecker_transpose_real
+#print axioms QutritWernerHolevo.kronecker_row_orthogonal
+#print axioms QutritWernerHolevo.orthogonal_transpose_norm

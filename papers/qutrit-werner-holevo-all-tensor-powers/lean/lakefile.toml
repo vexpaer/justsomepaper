@@ -125,3 +125,6 @@ name = "QutritTraceCross"
 
 [[lean_lib]]
 name = "QutritGramAdjoint"
+
+[[lean_lib]]
+name = "QutritFrameRotate"

@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\mdi}{\operatorname{mdi}}
+\newcommand{\MDI}{\operatorname{MDI}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Optimal $\Theta(\sqrt{n})$ Bounds for the Minimum Number of Maximal Distance-2 Independent Sets in Isolate-Free Graphs}
+\author{Resolution of Problem 5.1 ($k=2$) of Taletskii and Pereyra (2026)}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\gamma_2(n)$ denote the minimum number of maximal distance-2 independent sets ($\mdi_2(G)$) over all isolate-free graphs $G$ on $n$ vertices. In \emph{Utilitas Mathematica} \textbf{129} (2026), 39--53, Taletskii and Pereyra proved the lower bound $\gamma_2(n) \ge \sqrt{n/2}$ and gave a probabilistic/circulant construction achieving $\gamma_2(n) = O(\sqrt{n \log n})$, posing Problem~5.1 (p.~52): determine the true order of magnitude of $\gamma_2(n)$ and whether the $\sqrt{\log n}$ factor is necessary. We resolve Problem~5.1 ($k=2$) unconditionally in the negative: no logarithmic factor is needed, and $\gamma_2(n) = \Theta(\sqrt{n})$ for all $n \ge 2$. Specifically, for every prime $q \ge 5$ and integer $m \in [5q, q^2]$, we construct a deterministic graph $G_{q,m}$ on $mq$ vertices with $\mdi_2(G_{q,m}) = m$ whose maximal distance-2 independent sets partition the vertex set. Combining $G_{q,m}$ with Bertrand's postulate and open-twin padding yields $\gamma_2(n) \le 6\sqrt{n}$ for all $n \ge 10580$, and $\sqrt{n/2} \le \gamma_2(n) \le 103\sqrt{n}$ for all $n \ge 2$. All results---including an elementary proof of Bertrand's postulate, the algebraic graph construction, open-twin padding, and the matching lower bound---are formally verified in pure Lean~4.36.0 (4,418 lines, 110 theorems/lemmas, zero Mathlib, zero \texttt{sorry}, core axioms only) alongside an independent zero-dependency Python~3 verifier.
+\end{abstract}
+
+\section{Introduction}
+
+For a simple undirected graph $G = (V, E)$ and an integer $k \ge 1$, a subset $S \subseteq V$ is a \emph{distance-$k$ independent set} if $\dist_G(u, v) \ge k + 1$ for all distinct $u, v \in S$, and a \emph{maximal distance-$k$ independent set} ($k$-MDIS) if it is maximal with respect to inclusion. Let $\MDI_k(G)$ be the family of all $k$-MDISs of $G$, let $\mdi_k(G) = |\MDI_k(G)|$, and let
+\[
+  \gamma_k(n) = \min\{\mdi_k(G) : |V(G)| = n,\; G \text{ is isolate-free}\}.
+\]
+
+In their recent paper, Taletskii and Pereyra~\cite{TP2026} established the general lower bound $\gamma_{2s}(n) \ge \sqrt{n/2}$ for all $s \ge 1$ (Theorem~4.3) and, for $k = 2$, constructed circulant graphs showing $\gamma_2(n) = O(\sqrt{n \log n})$ (Lemma~4.6 and Corollary~4.7). This left a multiplicative $\sqrt{\log n}$ gap, which they formulated as Problem~5.1 (p.~52):
+\begin{quote}
+\emph{Determine the order of magnitude of $\gamma_k(n)$ for $k \ge 2$. In particular, for $k = 2$, is the $\sqrt{\log n}$ factor in $\Omega(\sqrt{n}) \le \gamma_2(n) \le O(\sqrt{n \log n})$ necessary?}
+\end{quote}
+
+We answer the $k = 2$ question completely: the $\sqrt{\log n}$ factor is unnecessary, and $\gamma_2(n) = \Theta(\sqrt{n})$ holds unconditionally for all $n \ge 2$.
+
+\begin{theorem}[Main Result]\label{thm:main}
+For every integer $n \ge 2$,
+\[
+  \sqrt{n/2} \le \gamma_2(n) \le 103\sqrt{n}.
+\]
+Moreover, for every $n \ge 10580$,
+\[
+  \sqrt{n/2} \le \gamma_2(n) \le 6\sqrt{n}.
+\]
+\end{theorem}
+
+The upper bound rests on a two-step algebraic construction $G_{q,m}$ over $\F_q$ inspired by finite-field incidence geometry. Unlike the random Cayley/circulant coset argument of~\cite{TP2026}, which requires $\Theta(q \log(mq))$ cosets for a union bound over $\F_q$, our quadratic offset function guarantees that \emph{every} pair of distinct parts is joined by paths of length at most $2$ as soon as $m \ge 5q$.
+
+\section{The Deterministic Algebraic Construction \texorpdfstring{$G_{q,m}$}{G\_\{q,m\}}}
+
+Let $q \ge 5$ be a prime and let $m$ be an integer satisfying $5q \le m \le q^2$. We define a graph $G_{q,m}$ on vertex set
+\[
+  V(G_{q,m}) = \{0, 1, \dots, m - 1\} \times \F_q,
+\]
+so $|V(G_{q,m})| = mq$. Write each part index $u \in \{0, \dots, m - 1\}$ in base $q$ as $u = iq + a$ with $0 \le i, a < q$ (since $m \le q^2$, we have $0 \le i < q$). Define the \emph{offset} between parts $u = iq + a$ and $v = jq + b$ by
+\[
+  c(u, v) = (i - j)ab + ij(i - j)(a + b) \in \F_q.
+\]
+Note that $c(v, u) = -c(u, v)$ in $\F_q$. We place an edge in $G_{q,m}$ between $(u, x)$ and $(v, y)$ if and only if
+\[
+  u \neq v \quad \text{and} \quad y - x \equiv c(u, v) \pmod q.
+\]
+Because $c(v, u) = -c(u, v)$, the adjacency relation is symmetric, and the condition $u \neq v$ ensures $G_{q,m}$ is simple. Since $m \ge 5q \ge 25$, every vertex $(u, x)$ has degree $m - 1 \ge 24$, so $G_{q,m}$ is isolate-free.
+
+\begin{lemma}[Same-Part Separation]\label{lem:same-part}
+For every $u \in \{0, \dots, m - 1\}$ and all distinct $x, y \in \F_q$, $\dist_{G_{q,m}}((u, x), (u, y)) \ge 3$.
+\end{lemma}
+
+\begin{proof}
+Since there are no edges within $\{u\} \times \F_q$, $(u, x)$ and $(u, y)$ are non-adjacent. Suppose for contradiction that $(u, x)$ and $(u, y)$ have a common neighbor $(w, z)$ with $w \neq u$. Then $z - x \equiv c(u, w) \pmod q$ and $y - z \equiv c(w, u) \equiv -c(u, w) \pmod q$. Adding these congruences gives $y - x \equiv 0 \pmod q$, contradicting $x \neq y$ in $\F_q$.
+\end{proof}
+
+\begin{lemma}[Cross-Part Reachability]\label{lem:diff-part}
+For all distinct $u, v \in \{0, \dots, m - 1\}$ and all $x, y \in \F_q$, $\dist_{G_{q,m}}((u, x), (v, y)) \le 2$.
+\end{lemma}
+
+\begin{proof}
+Write $u = iq + a$ and $v = jq + b$ with $0 \le i, j, a, b < q$. For any $\ell \in \{0, 1, 2, 3, 4\} \setminus \{i, j\}$ and any $c \in \F_q$, let $w = \ell q + c$. Since $\ell \in \{0, 1, 2, 3, 4\}$ and $q \ge 5$, we have $w < 5q \le m$, and since $\ell \notin \{i, j\}$, we have $w \neq u$ and $w \neq v$.
+
+A vertex $(w, z)$ is a common neighbor of $(u, x)$ and $(v, y)$ if and only if $z \equiv x + c(u, w) \pmod q$ and $y - z \equiv c(w, v) \pmod q$, which reduces to the single congruence
+\[
+  c(u, w) + c(w, v) \equiv y - x \pmod q.
+\]
+Expanding $c(u, w) + c(w, v)$ using $w = \ell q + c$ yields a linear function of $c$ over $\F_q$:
+\begin{align*}
+  c(u, w) + c(w, v) &= (i - \ell)ac + i\ell(i - \ell)(a + c) + (\ell - j)cb + \ell j(\ell - j)(c + b) \\
+  &\equiv P(\ell)\, c + C_\ell \pmod q,
+\end{align*}
+where $C_\ell = i\ell(i - \ell)a + \ell j(\ell - j)b$ and
+\[
+  P(\ell) = -(i - j)\ell^2 + (b - a + i^2 - j^2)\ell + (ia - jb).
+\]
+We claim that $P(\ell)$ is not the zero polynomial over $\F_q$. Indeed, if $i \neq j$, the leading coefficient $-(i - j)$ is nonzero in $\F_q$ because $0 \le i, j < q$. If $i = j$, then $a \neq b$ (since $u \neq v$), so the linear coefficient $b - a + i^2 - j^2 = b - a$ is nonzero in $\F_q$.
+
+Since $P$ is a nonzero polynomial of degree at most $2$ over the field $\F_q$, it has at most $2$ roots in $\F_q$. As $|\{0, 1, 2, 3, 4\} \setminus \{i, j\}| \ge 3$, there exists $\ell \in \{0, 1, 2, 3, 4\} \setminus \{i, j\}$ such that $P(\ell) \not\equiv 0 \pmod q$. Choosing $c \equiv P(\ell)^{-1}(y - x - C_\ell) \pmod q$ and $z \equiv x + c(u, w) \pmod q$ produces a common neighbor $(w, z)$ of $(u, x)$ and $(v, y)$.
+\end{proof}
+
+\begin{proposition}\label{prop:gqm-mdi2}
+Let $q \ge 5$ be prime and $5q \le m \le q^2$. Then
+\[
+  \MDI_2(G_{q,m}) = \bigl\{ \{u\} \times \F_q : 0 \le u < m \bigr\},
+\]
+and hence $\mdi_2(G_{q,m}) = m$. Moreover, every vertex of $G_{q,m}$ belongs to a unique $2$-MDIS.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:same-part}, each fiber $F_u = \{u\} \times \F_q$ is distance-2 independent, and by Lemma~\ref{lem:diff-part}, every vertex outside $F_u$ has distance at most $2$ to every vertex of $F_u$, so $F_u$ is a $2$-MDIS. Conversely, let $S$ be any $2$-MDIS of $G_{q,m}$. Since $S$ is maximal, $S \neq \emptyset$; fix $(u, x) \in S$. By Lemma~\ref{lem:diff-part}, $S$ cannot contain any vertex $(v, y)$ with $v \neq u$, so $S \subseteq F_u$. By maximality and Lemma~\ref{lem:same-part}, $S = F_u$.
+\end{proof}
+
+\section{Open-Twin Padding and the Global Upper Bound}
+
+To extend Proposition~\ref{prop:gqm-mdi2} from numbers of the form $mq$ to arbitrary $n$, we use open-twin padding (Lemma~2.1 of~\cite{TP2026}): given a graph $G$ and a vertex $v_0 \in V(G)$ lying in a unique $2$-MDIS of $G$, attaching $r \ge 0$ new vertices $t_1, \dots, t_r$ each with neighborhood $N(t_j) = N_G(v_0)$ yields an isolate-free graph $G'$ on $|V(G)| + r$ vertices with $\mdi_2(G') = \mdi_2(G) + r$.
+
+\begin{theorem}[Upper Bound]\label{thm:upper}
+For every $n \ge 10580$, there exists an isolate-free graph $G$ on $n$ vertices with $\mdi_2(G)^2 \le 36n$ (so $\gamma_2(n) \le 6\sqrt{n}$). For every $n \ge 2$, $\gamma_2(n) \le 103\sqrt{n}$.
+\end{theorem}
+
+\begin{proof}
+First suppose $n \ge 10580$, and set $t = \lfloor \sqrt{n/20} \rfloor$. Since $n/20 \ge 529 = 23^2$, we have $t \ge 23$. By Bertrand's postulate, there exists a prime $q$ with $t < q \le 2t$; in particular, $q \ge 24 \ge 5$. Set $m = \lfloor n / q \rfloor$ and $r = n \bmod q$, so $mq + r = n$ and $0 \le r < q$.
+
+We verify the hypotheses of Proposition~\ref{prop:gqm-mdi2}:
+\begin{enumerate}
+  \item $5q^2 \le 5(2t)^2 = 20t^2 \le n$, so $m = \lfloor n/q \rfloor \ge 5q$.
+  \item Since $(t+1)^2 > n/20$ and $q \ge t+1 \ge 24 > 20$, we have $n < 20(t+1)^2 \le 20q^2 < q^3$, so $m = \lfloor n/q \rfloor \le q^2$.
+\end{enumerate}
+Applying Proposition~\ref{prop:gqm-mdi2} to $G_{q,m}$ and padding $r$ open twins of $(0, 0)$ gives an isolate-free graph $G$ on $mq + r = n$ vertices with $\mdi_2(G) = m + r$.
+
+To bound $m + r$, observe that $m(t+1) \le mq \le n$ and $r < q \le 2t$, so
+\[
+  (m + r)(t + 1) \le n + 2t(t+1).
+\]
+Since $t \ge 23$, we have $23(t+1) \le 24t$, whence $115 \cdot 2t(t+1) \le 240 t^2 = 12 \cdot 20t^2 \le 12n$. Therefore
+\[
+  115(m + r)(t + 1) \le 127n.
+\]
+Squaring both sides and using $n < 20(t+1)^2$ gives
+\[
+  115^2 (m + r)^2 n \le 20 \cdot 115^2 (m + r)^2 (t+1)^2 \le 20 \cdot 127^2 n^2 = 322580\, n^2 < 36 \cdot 115^2 n^2,
+\]
+since $36 \cdot 115^2 = 476100$. Dividing by $115^2 n > 0$ yields $(m + r)^2 \le 36n$, i.e., $\mdi_2(G) \le 6\sqrt{n}$.
+
+For $2 \le n < 10580$, the complete graph $K_n$ is isolate-free and has $\mdi_2(K_n) = n < \sqrt{10580\, n} < 103\sqrt{n}$ (since $103^2 = 10609 > 10580$).
+\end{proof}
+
+\section{Matching Lower Bound}
+
+For completeness, we summarize the $k = 2$ case of Theorem~4.3 of~\cite{TP2026}, which is also fully formalized in our Lean development. Let $G$ be any isolate-free graph on $n \ge 2$ vertices, and let $M = \mdi_2(G)$.
+\begin{itemize}
+  \item If $M > n/2$, then $n \le 2M \le 2M^2$ immediately (since $M \ge 1$).
+  \item If $M \le n/2$, then every distance-2 independent set $J$ satisfies $|J| < n/2$: indeed, if $|J| \ge n/2$, pairing each $u \in J$ with a neighbor $v_u$ forces $|J| = n/2$ and each $u \in J$ to have a unique neighbor $v_u$, after which extending $J$ and $\{v_u\} \cup \{w \in J : \dist(v_u, w) \ge 3\}$ for each $u \in J$ produces $n/2 + 1$ distinct $2$-MDISs, a contradiction.
+  \item Let $d_1 = \max_v |N_1[v]|$ be attained at $v_0$, so $|N_2[z]| \le B := d_1^2$ for all $z \in V(G)$. Set $L = \lceil (n/2)/B \rceil = \lfloor (n-1)/(2B) \rfloor + 1$. Since $(L - 1)B < n/2$, an iterative greedy extension argument starting from $I_0 = \{u\}$ yields $L$ distinct $2$-MDISs containing each vertex $u$. Since any two distinct vertices of $N_1[v_0]$ have distance at most $2$, no $2$-MDIS contains two of them, so $M \ge d_1 L$. Finally, $2 B L \ge n$ and $L \ge 1$ imply
+  \[
+    n \le 2 B L = 2 d_1^2 L \le 2 (d_1 L)^2 \le 2 M^2,
+  \]
+  giving $\gamma_2(n) \ge \sqrt{n/2}$.
+\end{itemize}
+
+\section{Formal Verification in Pure Lean 4.36.0 and Python 3}
+
+The entire proof of Theorem~\ref{thm:main} has been formally verified in pure Lean~4.36.0 (\texttt{leanprover/\allowbreak lean4:v4.36.0}) with zero external dependencies (no Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings, and only the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Table~\ref{tab:lean} summarizes the seven Lean modules.
+
+\begin{table}[h]
+\centering
+\caption{Structure of the pure Lean~4.36.0 formalization (\texttt{lake clean \&\& lake build}: 16/16 jobs green).}
+\label{tab:lean}
+\footnotesize\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.6cm}rr@{}}
+\toprule
+Module & Contents & Lines & Theorems \\
+\midrule
+\texttt{MaximalDistance2/Graph.lean} & Simple graphs, $2$-MDIS, bitmask counting, $K_n$, open-twin padding & 799 & 24 \\
+\texttt{MaximalDistance2/FieldMod.lean} & Primality, Euclid's lemma, pigeonhole, quadratic $P(\ell)$ non-root & 373 & 13 \\
+\texttt{MaximalDistance2/AlgebraicGraph.lean} & Construction $G_{q,m}$, Lemmas~\ref{lem:same-part}--\ref{lem:diff-part}, Prop.~\ref{prop:gqm-mdi2} & 447 & 8 \\
+\texttt{MaximalDistance2/Bertrand.lean} & Elementary proof of Bertrand's postulate (Erd\H{o}s 1932) & 1,483 & 44 \\
+\texttt{MaximalDistance2/LowerBound.lean} & Greedy extension, Lemma~4.2, and $\gamma_2(n) \ge \sqrt{n/2}$ & 1,096 & 16 \\
+\texttt{MaximalDistance2/Main.lean} & Theorem~\ref{thm:upper} and \texttt{taletskii\_pereyra\_\allowbreak problem\_5\_1\_k2} & 214 & 5 \\
+\texttt{MaximalDistance2.lean} & Root module importing all components & 6 & 0 \\
+\midrule
+\textbf{Total} & & \textbf{4,418} & \textbf{110} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition, an independent zero-dependency Python~3 verification script (\texttt{verify\_gamma2.py}) passes $4/4$ test suites: (1) exhaustive bitmask enumeration of all $2$-MDISs of $G_{5,25}$ ($125$ vertices, $25$ $2$-MDISs) and open-twin paddings $r \in \{1, 2, 3\}$; (2) exhaustive verification of the quadratic non-root property of $P(\ell)$ for all primes $q \in [5, 23]$; (3) direct shortest-path distance dichotomy checks across $(q, m) \in \{(5,25), (7,35), (7,42), (7,49), (11,55), (11,80)\}$; and (4) explicit Bertrand--padding verification for all $2 \le n \le 200{,}000$, observing $\max_{n \ge 10580} \mdi_2(G_n)/\sqrt{n} = 4.6911 < 6$.
+
+\begin{thebibliography}{9}
+\bibitem{TP2026}
+D.~Taletskii and K.~Pereyra,
+\emph{Lower bounds on the number of maximal distance-$k$ independent sets in isolate-free (bipartite) graphs},
+Utilitas Mathematica \textbf{129} (2026), 39--53.
+\href{https://doi.org/10.61091/um129-02}{DOI: 10.61091/um129-02}.
+\end{thebibliography}
+
+\end{document}

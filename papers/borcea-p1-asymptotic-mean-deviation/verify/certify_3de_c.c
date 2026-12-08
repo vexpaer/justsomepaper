@@ -206,7 +206,7 @@ static int certify_3de_box(double N0, Box3DE b) {
     return 0;
 }
 
-static void run_3de_bnb(const char *label, double N0, Box3DE init, int max_boxes) {
+static int run_3de_bnb(const char *label, double N0, Box3DE init, int max_boxes) {
     Box3DE *st = (Box3DE *)malloc((size_t)(max_boxes + 16) * sizeof(Box3DE));
     int top = 0, cert = 0;
     st[top++] = init;
@@ -241,6 +241,7 @@ static void run_3de_bnb(const char *label, double N0, Box3DE init, int max_boxes
     }
     fflush(stdout);
     free(st);
+    return top == 0 ? 0 : 1;
 }
 
 #ifndef NO_3DE_MAIN
@@ -252,8 +253,7 @@ int main(int argc, char **argv) {
         int mb = (argc >= 7) ? atoi(argv[6]) : 50000;
         char lbl[64];
         snprintf(lbl, sizeof(lbl), "r1=[%.2f,%.2f] N0=%.0f", rlo, rhi, N0);
-        run_3de_bnb(lbl, N0, (Box3DE){rlo, rhi, 0.0, 2.0, slo, shi}, mb);
-        return 0;
+        return run_3de_bnb(lbl, N0, (Box3DE){rlo, rhi, 0.0, 2.0, slo, shi}, mb);
     }
     return 0;
 }

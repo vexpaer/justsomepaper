@@ -1064,7 +1064,8 @@ theorem c1_hopf_model_field (c ω a b d : ℝ) (z : C1Phase) :
       ![z 2-ν*z 1,z 3+ν*z 0,-μ*z 0-ν*z 3,-μ*z 1+ν*z 2] := by
   funext i
   fin_cases i <;>
-    simp [c1CanonicalHamiltonianField,c1_eval_pderiv,c1HopfModelPoly,
+    simp only [c1CanonicalHamiltonianField] <;>
+    simp [← c1_eval_pderiv,c1HopfModelPoly,
       c1HopfStandardQuartic,c1HopfRadialX,c1HopfRadialY,c1HopfAngularJ,
       c1HopfModelRadius,c1HopfModelMomentum,pderiv_mul,pderiv_pow,
       pderiv_X,Pi.single_apply] <;> ring
@@ -1253,10 +1254,10 @@ theorem c1_hopf_corotating_decomposition {ρ : ℝ} (hρ : 0 < ρ)
   rw [←hm]
   abel
 
+set_option maxHeartbeats 2400000 in
 /-- A pointwise sum in a neighborhood gives the corresponding Fréchet
 derivative sum. This makes the C¹ error estimate a statement about
 the exact co-rotating Hamiltonian field itself. -/
-set_option maxHeartbeats 2400000 in
 theorem c1_hopf_corotating_field_jacobian {ρ : ℝ} (hρ : 0 < ρ)
     (c ω a b d τ : ℝ) {R : C1Phase → ℝ} (z : C1Phase)
     (hR : AnalyticAt ℝ R
@@ -1278,8 +1279,10 @@ theorem c1_hopf_corotating_field_jacobian {ρ : ℝ} (hρ : 0 < ρ)
   have heq : F =ᶠ[𝓝 z] G+W := by
     filter_upwards [hnear] with u hu
     exact c1_hopf_corotating_decomposition hρ c ω a b d τ u hu.differentiableAt
-  have hG : DifferentiableAt ℝ G z :=
-    (c1_hopf_slow_model_spatial_smooth ρ a b d).differentiableAt (by simp)
+  have hG : DifferentiableAt ℝ G z := by
+    have hs : ContDiff ℝ 1 G := by
+      exact (c1_hopf_slow_model_spatial_smooth ρ a b d).of_le (by simp)
+    exact hs.differentiableAt one_ne_zero
   have hX : AnalyticAt ℝ (c1CanonicalHamiltonianField R) (P z) := by
     rw [c1_canonical_field_as_clm]
     exact (c1CanonicalPoissonCLM.analyticAt _).comp hR'.fderiv

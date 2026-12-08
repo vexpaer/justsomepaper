@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title{Log-periodic jumps and nonexistence of natural density for short smooth sums}
+\author{Ximing Wang (with AI assistance)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Erd\H{o}s \#845 smooth-sum density profile, as a function of the
+macroscopic scale variable, has locally bounded variation and pure
+jump derivative. In the distinct $3$-smooth case, when the
+left and right endpoint lattices do not coincide, natural density
+can exist above the zero-density threshold only if it is one.
+In particular, for all but an explicitly described countable set
+of $3<C<1+\sqrt{593}/9$, the represented set has distinct positive
+lower and upper densities (both less than one). For example, this
+holds at $C=18/5$. The logarithmic density nevertheless always exists. The deficit
+from full coverage is uniformly at most exponentially small in
+$1/(4-C)$ as $C$ approaches four from below.
+\end{abstract}
+\section{Endpoint jump structure}
+
+For coprime integers $p,q>1$, let $R_C(X)$ count integers at
+most $X$ that are sums of weights $p^j q^i$, $i,j\ge0$, with
+multiplicity at most $q-1$ per weight and spread (largest divided
+by smallest) at most $C$. Write
+\[
+ \kappa=\frac{q-1}{\log p\,\log q},\qquad
+ a=\frac{p-1}{2}\kappa,\quad
+ b=\left(C-\frac{p+1}{2}\right)\kappa,\qquad
+ Y_k=q^k\log(q^k).
+\]
+We work with $C>p$, so $b>a>0$. By the multiplicative profile
+theorem \cite{profile}, $R_C(zY_k)/Y_k\to\int_0^z\theta(t)\,dt$,
+where $\theta(qt)=\theta(t)$ and the convergence is uniform on
+bounded $z$ intervals. The problem source is \cite{erdos}; van
+Doorn and Everts \cite{de} settle the original bounded-spread
+existence contrast at $C=6$ for $(p,q)=(3,2)$. Here we study
+existence of a natural density at smaller fixed ratios.
+
+Let $r$ be Haar on the inverse limit ring $\Z_p$ and let
+$S(r,x)$ mean that for every $h$ the first $h$ rows of the
+scaled window $[x,Cx]$ have a sum congruent to $r$ modulo $p^h$
+(the weights now allow $i\in\Z$, still $j\ge0$). Define
+\[
+ T(r)=\bigcup_{x:S(r,x)}[a x,b x].
+\]
+Then $\theta(t)=\Pr(t\in T(r))$ almost everywhere: the
+open and closed target bands in the profile theorem agree in
+integral. Put
+\[
+ \mathcal W=\{p^j q^i:i\in\Z,\ j\ge0\},\qquad
+ \mathcal L=(a/C)\mathcal W,\qquad
+ \mathcal R=b\mathcal W .
+\]
+
+\begin{theorem}\label{thm:jumps}
+The profile has a locally bounded-variation representative whose
+distributional derivative is a purely atomic signed measure supported
+on the countable set $\mathcal L\cup\mathcal R$ (in the sense that its
+complement has measure zero). Its positive contributions are from
+left endpoints in $\mathcal L$ and its negative contributions are
+from right endpoints in $\mathcal R$. In particular, if
+$\mathcal L\cap\mathcal R=\varnothing$ and $\theta$ is constant almost
+everywhere, then, for Haar-almost every $r$, $T(r)$ is either
+Lebesgue-null or has full Lebesgue measure in $(0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+Fix a nondegenerate compact target interval $I$ in $(0,\infty)$,
+and a compact phase interval $J$ whose interior contains
+$[\min I/b,\max I/a]$. Let $S_h,T_h$ denote the finite-stage
+tests and target sets, restricting the union to $x\in J$ on
+$I$. The proof of the profile theorem gives
+\[
+ \Pr\{\exists x\in J:\text{first death in }S(r,x)
+          \text{ is at a row greater than }h\}\le K e^{-c h}.
+\]
+For clarity, for a fixed phase the stopped population length has
+bounded martingale increments and a deterministic linear positive
+drift up to a bounded initial error. Thus a first death at row $m$
+costs $O(e^{-c' m})$ uniformly in phase, and there are $O(m+1)$
+configurations through row $m$ on $J$. Summing this union bound
+gives the asserted inequality. Consequently for almost every $r$
+there is a finite $H(r)$ with an exponentially decaying tail such
+that on $I$, $T(r)=T_{H(r)}(r)$. One may take one plus the largest
+first-death row among phases in $J$, or $1$ if none dies. All
+events are measurable since at each row there are finitely many
+configurations and a finite residue test.
+
+A nonempty finite sum with least weight $l$ and greatest $u$
+belongs to windows with phase $x\in[u/C,l]$ if $u/C\le l$.
+With $ax\le t\le bx$ it therefore contributes
+$[a u/C,b l]$ to the finite target union after local restriction.
+Indeed the phase inequalities have a common solution exactly
+when $t$ lies in this interval; any such solution for $t\in I$
+already lies inside $J$. The empty sum, when it qualifies,
+contributes all of $I$. Thus all interior component starts
+and ends of the finite target set come from $\mathcal L$
+and $\mathcal R$, respectively. The number of these components
+in $I$ is $O(1+h)$ since their endpoints arise from the $O(1+h)$
+weights in the fixed compact range $[\min J,C\max J]$. Each
+component before restriction has positive length, as $b>a$.
+In particular there are no isolated points in the interior
+from a qualifying nonempty sum.
+
+For almost every $r$, the derivative of $1_{T(r)}$ in the
+interior of $I$ is thus a finite sum of signed unit point
+masses, with total variation $O(1+H(r))$. Averaging these
+derivatives is justified by the integrable variation bound
+and Fubini. They are supported on the common countable set of
+knots, so the average has no diffuse part. If the two lattices
+are disjoint, each knot has one sign for all $r$. If the
+average is zero, all individual point masses vanish for almost
+every $r$ by countability and the fixed sign at each knot.
+Exhaust $(0,\infty)$ with countably many compact intervals.
+Almost every $1_{T(r)}$ then has zero derivative throughout
+$(0,\infty)$ and is constant almost everywhere there.
+\end{proof}
+
+\section{Nonexistence in the intermediate regime}
+
+\begin{theorem}\label{thm:nod}
+Let $(p,q)=(3,2)$ and $C>3$. If
+$C(C-2)\notin 2^{\Z}3^{\Z}$, then the natural density of
+$R_C$ exists if and only if it equals one. In particular for
+such $3<C<1+\sqrt{593}/9$ the lower density is positive
+and strictly below the upper density, which is strictly less
+than one.
+\end{theorem}
+
+\begin{proof}
+The stated nonresonance condition is exactly disjointness of
+the lattices in Theorem~\ref{thm:jumps}, since
+$\mathcal W/\mathcal W=2^{\Z}3^{\Z}$ and $b/a=C-2$.
+
+We claim that almost every $r\in\Z_3$ has $T(r)$ of positive
+Lebesgue measure. For $x=1$ and first residue digit $1$, a
+first-row compatible sum exists because the coin $1$ is
+allowed. From any nonzero population after that digit,
+choosing the upper rounding up to some finite row can make
+the population length arbitrarily large. Indeed length
+under upper rounding increases by at least its nonnegative
+drift each step, and the deterministic accumulated drift is
+unbounded for $C>3$ by rotation averaging. Each such
+finite sequence has positive conditional probability.
+Starting sufficiently high, again by the bounded-increment,
+uniform positive-drift estimate in the profile proof,
+the probability of subsequent survival is positive.
+Therefore a positive Haar measure of units survive at $x=1$.
+
+The measurable event that $T(r)$ has positive measure is
+equivalently that some phase survives, since each surviving
+phase gives an interval of positive length. It is invariant
+under $r\mapsto 2r$, which just doubles the phase. For each
+$v\ge0$ it has positive measure on $3^v\Z_3^\times$:
+if a unit $u$ survives in phase $1$, then $3^vu$ survives
+in phase $3^v$ by using no coins in rows below $v$ and
+multiplying the remaining choices by $3^v$. On each shell
+multiplication by $2$ is ergodic for normalized Haar measure.
+Indeed $2$ generates $(\Z/3^h\Z)^\times$ for all $h$,
+as $v_3(4^{3^j}-1)=j+1$ by binomial induction. An
+invariant integrable function thus has constant average
+on all residue cylinders of equal depth in the shell;
+their sigma algebras generate, so the function is constant
+almost everywhere. Applying this to the invariant event
+shows full measure on every shell; $r=0$ is null. This
+proves the claim.
+
+If natural density exists, the profile theorem makes
+$\theta$ constant almost everywhere. By the claim and
+Theorem~\ref{thm:jumps}, $T(r)$ then has full measure for
+Haar-almost every $r$. Thus $\theta=1$ almost everywhere
+and the natural density equals one. The converse is immediate.
+For $3<C<1+\sqrt{593}/9$, the positive lower bound and
+the strict upper bound below one follow from the companion
+profile paper; hence the two densities differ.
+\end{proof}
+
+For example $(18/5)(18/5-2)=144/25$ is not a $2,3$-unit.
+The resonance condition is a countable exception set, and no
+claim is made here about density existence at those exceptions.
+The logarithmic density does exist for every $C>3$, resonant
+or not, and is
+\[
+ \lim_{X\to\infty}\frac1{\log X}
+   \sum_{\substack{n\le X\\n\ \mathrm{representable}}}\frac1n
+       =\frac1{\log q}\int_1^q\frac{\theta(t)}t\,dt .
+\]
+Indeed partial summation and uniform convergence of the
+scaled counting functions give the integral on each block
+$[Y_k,Y_{k+1})$, whose upper endpoint divided by $Y_k$ tends
+to $q$. The final incomplete block costs $O(1)$ and Ces\`aro
+averaging proves the formula. At $C\le p$, zero natural density
+gives zero logarithmic density by partial summation.
+
+\section{Uniform approach to full coverage near four}
+
+\begin{theorem}
+For absolute $A,c>0$ and $15/4\le C<4$, the closed-band
+$3$-smooth profile satisfies
+\[
+  1-\theta(t)\le A\exp\!\left(-\frac{c}{4-C}\right)
+  \qquad\text{for almost every } t>0.
+\]
+The same bound holds for one minus the lower natural density.
+It does not assert that this deficit is positive.
+\end{theorem}
+
+\begin{proof}
+For a fixed target $t$, choose the log phase in
+$[\log(t/b),\log(t/a)]$, of length $\log(C-2)<\log 2$.
+A bad row has only one coin, which is equivalent to its phase
+$L_j/x$ exceeding $C/2$. As $\log x$ varies over one period
+$\log2$, the bad set of that row has length $\log(4/C)$.
+For the first $h$ rows the union of bad sets on the target
+interval has length at most $h\log(4/C)$, since an interval
+shorter than one period cannot sample more than one full
+period's measure of the bad set. Choose
+\[
+ h=\left\lfloor\frac{\log(C-2)}{2\log(4/C)}\right\rfloor.
+\]
+An interior phase therefore makes all these rows good.
+The first box has four digits, hence survives every ternary
+digit. For later good rows, the smallest possible next
+population is $\lfloor(r_j N+4-r_j)/3\rfloor\ge1$ when
+$N\ge1$ and $r_j\in\{2,4\}$. Thus no residue dies in the
+first $h$ rows of this window.
+
+Uniformly for $C\ge15/4$, a first death at row $m$ in a
+fixed phase has probability $O(e^{-c_0 m})$ with one
+absolute $c_0>0$. This is the drift estimate from the
+profile theorem: one may use the positive-width
+extra-capacity arc at the single fixed ratio $15/4$,
+so uniform rotation averaging gives the same linear lower
+drift bound for the entire range $[15/4,4]$.
+The centered increments have an absolute bound.
+The chance of a later death is therefore
+$O(e^{-c_0 h})$, uniformly in the chosen phase, and
+$h\ge c_1/(4-C)-1$ for an absolute $c_1>0$.
+Survival in this single window suffices for the target
+in the closed profile. The averaged-profile formula yields
+the lower density assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H{o}s Problem \#845},
+\url{https://www.erdosproblems.com/845}.
+\bibitem{de} W. van Doorn and A. R. F. Everts,
+\emph{Smooth sums with small spacings},
+\url{https://arxiv.org/abs/2511.04585}.
+\bibitem{profile} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums: a radix population
+process and an almost-everywhere obstruction},
+\url{https://github.com/vexpaer/justsomepaper/tree/0375d34b3eb9b285fb9f4d60f95c3214961a76fd/papers/erdos-845-smooth-sum-density}.
+\end{thebibliography}
+\end{document}

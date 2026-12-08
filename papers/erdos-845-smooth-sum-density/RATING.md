@@ -16,3 +16,5 @@
 **v1.2 refinement:** exact multiplicative limiting profile, quadratic effective onset, and a positive-proportion obstruction up to \(1+\sqrt{593}/9\) refuting the proposed universal optimum \(59049/16384\) add evidence to the existing assessment; the project remains one provisional O/92 entry, not a second rated result.
 
 **v1.3 refinement:** the exact infinite family at \(8192/2187\) improves the eventual universal bound without claiming the exact optimum or adding a separate O.W.L. project.
+
+**v1.4 refinement:** generic nonexistence of natural density below \(1+\sqrt{593}/9\), two positive-density atoms, a mixed absolutely continuous/atomic limit law, and a finite compactness characterization of density one extend the original classification. The project remains one provisional O/92 entry. The two optimal endpoints are not determined.

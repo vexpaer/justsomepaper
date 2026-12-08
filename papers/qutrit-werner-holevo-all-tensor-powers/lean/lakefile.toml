@@ -101,3 +101,6 @@ name = "QutritHaarLower"
 
 [[lean_lib]]
 name = "QutritFramePair"
+
+[[lean_lib]]
+name = "QutritCasimirTrace"

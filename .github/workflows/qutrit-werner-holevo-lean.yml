@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -712,6 +712,27 @@ jobs:
           s = Path('lean-framepair-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["frame_trace_parseval","frame_trace_star","frame_trace_normSq","frame_trace_cycle","frame_trace_reverse","frameD_swap12","frameD_swap23","frameF_swap23","frameDF_pair_relation"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual imaginary trace Casimir coefficient certificate
+        if: matrix.module == 'casimirtrace'
+        run: lake build QutritCasimirTrace
+      - name: Casimir trace kernel audit
+        if: matrix.module == 'casimirtrace'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditCasimirTrace.lean | tee lean-casimirtrace-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-casimirtrace-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["imagTraceTable_correct","imagTraceTable_matrix","symTraceKernel6_certificate","six_div_weight","traceKernel6_real","symTraceKernel6_real","symTraceKernel_eq_casimir","actual_trace_casimir_bound"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

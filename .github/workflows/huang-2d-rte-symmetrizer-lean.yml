@@ -1,0 +1,33 @@
+name: Huang 2D RTE symmetrizer Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/huang-2d-rte-symmetrizer/**'
+      - '.github/workflows/huang-2d-rte-symmetrizer-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack supplied source
+        run: unzip -q papers/huang-2d-rte-symmetrizer/round41_2d_rte_closure_lean.zip -d "$RUNNER_TEMP/rte"
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check Lean proof
+        run: |
+          cd "$RUNNER_TEMP/rte/round41_2d_rte_closure"
+          lake build
+      - name: Publish scoped provisional release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'huang-2d-rte-symmetrizer-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'huang-2d-rte-symmetrizer-v1.0.0' 'papers/huang-2d-rte-symmetrizer/round41_2d_rte_closure.pdf' 'papers/huang-2d-rte-symmetrizer/round41_2d_rte_closure_lean.zip' 'papers/huang-2d-rte-symmetrizer/PRIORITY.md' --target "$GITHUB_SHA" --prerelease --title "Huang 2D RTE symmetrizer v1.0.0 (provisional)" --notes-file 'papers/huang-2d-rte-symmetrizer/PRIORITY.md'
+          fi

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-08",
-  "assessment_note": "212 tracked entries rated; 0 tracked Pending. 212 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "213 tracked entries rated; 0 tracked Pending. 213 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 3,
+    "O": 4,
     "E": 4,
     "A": 17,
     "P": 132,
@@ -5861,6 +5861,35 @@
         "O": "not assessed; total below threshold"
       },
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Assess after the project-specific priority and verification review."
+    },
+    "papers/flagged-povm-quarter-threshold": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 92,
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 24,
+        "importance": 17,
+        "reach": 15,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Sharp joint asymptotic worst threshold for highly flagged POVMs using replicated-ray paving and an independent robust Gaussian subframe obstruction; unrestricted upper limsup improved from the directly relevant 5/8 benchmark to 1/4.",
+      "total": 92,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: matching sharp threshold in a canonical measurement class plus substantial improvement of the unrestricted asymptotic upper benchmark"
+      },
+      "evidence": [
+        "https://doi.org/10.5281/zenodo.24666544",
+        "https://arxiv.org/abs/2508.03652",
+        "https://arxiv.org/abs/1306.3969",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/RATING.md"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Joint limit of growing core dimension and flag/core ratio, and unrestricted limsup upper bound only. Finite N22 and unrestricted lower bound are not claimed; no Lean."
     }
   }
 }

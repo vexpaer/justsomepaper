@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the manuscript."
+title: "The sharp quarter threshold for highly flagged quantum measurements"
+authors:
+  - given-names: Ximing
+    family-names: Wang
+date-released: "2026-12-08"
+version: "1.0.0"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/flagged-povm-quarter-threshold"
+type: article

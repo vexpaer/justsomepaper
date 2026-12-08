@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Highly flagged POVMs — sharp quarter visibility](papers/flagged-povm-quarter-threshold/PRIORITY.md): mathematics 🟡 provisional first matching quarter in the joint high-flag regime, with unrestricted upper limsup 1/4. Credits He's earlier all-dimensional bound and mean-rank constraint; no Lean claim.
+
 - [Thanatipanonda–Wong 2018 n=4 floor sum lower bound](papers/thanatipanonda-wong-floor-sums-n4/): mathematics 🟡 provisional first all-modulus lower-bound proof; Lean 🟡 provisional first formalization of the scoped theorem. General Conjecture 17 global extrema and equality classification not established. See project README for source errata and the 2025 follow-up.
 
 - [Alon–Defant — upper irredundance of arbitrary multipartite graph products](papers/alon-defant-multipartite-irredundance/PRIORITY.md): mathematics 🟡 provisional first full proof of Conjecture 1.2, including Burcroff’s 37 residual balanced cases; no Lean artifact or formalization-priority claim.

@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\rank}{rank}
+\title{The sharp quarter threshold for highly flagged quantum measurements}
+\author{Ximing Wang\\\small With AI assistance}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A flagged quantum measurement is a POVM on a core Hilbert space completed by orthogonal flag projectors on its complement. We prove that the worst-case critical visibility for projective simulation under trace-weighted white noise converges to \(1/4\) when the core dimension tends to infinity and the ratio of flag dimension to core dimension tends to infinity. The result holds for lumped flags and for any orthogonal splitting, including individually labeled flag axes. The lower bound follows by applying Kadison--Singer paving to repeated instances of the normalized measurement rays and converting each piece into a projective-simulation component with an exact trace budget. For the matching obstruction, whiten a diffuse Gaussian frame. A uniform weighted Ky Fan estimate gives a sharp bound on the amount of signal that each projective strategy can accommodate at a specified outcome budget. The argument is robust under leakage from the designated rays. Consequently the unrestricted worst visibility in dimension \(D\) has \(\limsup_{D\to\infty}\) at most \(1/4\). We do not assert a matching unrestricted lower bound.
+\end{abstract}
+
+\section{Statement}
+A finite POVM \(E=(E_i)\) on \(C=\mathbb C^m\) consists of positive semidefinite effects summing to \(I_C\). Embed its signal effects as \(E_i\oplus0\) on \(C\oplus F\), where \(F=\mathbb C^f\), and add flag effects which are mutually orthogonal projections summing to \(I_F\). The two extreme conventions are one flag \(I_F\) and \(f\) separately labeled rank-one flags. Put \(D=m+f\). At visibility \(v\), replace each effect \(M_j\) by
+\[
+    vM_j+(1-v)\,\tr(M_j)I_D/D.
+\]
+A projective simulation is a convex mixture of projection-valued measurements with stochastic classical relabeling. Equivalently it is a convex mixture of projective measurements with one projector (possibly zero) for each output label: deterministic relabeling merges orthogonal projectors, and stochastic relabeling is a mixture of deterministic ones. The set is compact in fixed dimensions and for a fixed label set, so the largest simulable visibility \(v^*\) exists. Let \(a_{m,f}^{\rm flag}\) be the infimum of \(v^*\) over all finite core POVMs, for any chosen splitting convention.
+
+\begin{theorem}\label{thm:main}
+For lumped flags and \(f\ge4m\), every core POVM satisfies
+\[
+ v^*\ge \frac{f}{4f+3m}.
+\]
+For arbitrary orthogonal splitting the same bound holds when \(f\ge6m\). There exist rank-one core POVMs \(E^{(m)}\), depending only on \(m\), such that
+\[
+ \lim_{\substack{m\to\infty\\ f/m\to\infty}}
+ v^*(E^{(m)}\text{ with }f\text{ flag dimensions})=\frac14,
+ \qquad
+ \lim_{\substack{m\to\infty\\ f/m\to\infty}}a_{m,f}^{\rm flag}=\frac14 .
+\]
+Both limits hold uniformly over the splitting convention. In particular, if \(u_D\) is the infimum over \emph{all} \(D\)-dimensional POVMs, then \(\limsup_D u_D\le1/4\). For each fixed core, its limiting threshold has \(\liminf_{f\to\infty}v^*\ge1/4\).
+\end{theorem}
+
+Projective simulation under white noise was studied in \cite{OGWA}. Cobucci et al.\ introduced flagged SIC measurements, computed low-dimensional cases and proposed an all-dimensional upper expression for \(u_D\) \cite{CB}. He proved that upper inequality and gave a stronger \(5/8\) asymptotic bound by small-core witnesses \cite{He}, exploiting the exact mean native projector rank assigned to the core. We retain that rank budget but replace the finite support certificates with a uniform weighted Gaussian packing estimate. Our upper bound uses growing random cores, and the matching lower bound is for the flagged class. Kotowski--Oszmaniec's dimension-independent \(0.02\) guarantee applies to unrestricted POVMs \cite{KO}; our matching quarter theorem does not replace that general lower bound. Nor does it settle the exact dimension-three and dimension-four problems.
+
+\section{Universal lower bound by a rank budget}
+Refine the core effects into rank-one effects \(\alpha_i P_i\), where \(P_i\) projects onto a unit vector, \(0<\alpha_i\le1\), and \(\sum_i\alpha_iP_i=I_C\). Depolarization and classical merging commute, so it suffices to simulate the refinement.
+
+For an integer \(N\), take \(\lfloor N\alpha_i\rfloor\) copies of a unit representative of \(P_i\), each divided by \(\sqrt N\). Their outer products sum to at most \(I_C\). Add finitely many artificial vectors of squared norm at most \(1/N\) to complete the identity, by splitting each eigenvalue of the positive deficit. The Marcus--Spielman--Srivastava partition theorem \cite[Corollary 1.5]{MSS} for an identity decomposition with vector squared norms at most \(\varepsilon\) gives an \(r\)-partition with block norm at most \((1/\sqrt r+\sqrt\varepsilon)^2\). Take \(r=N\), \(\varepsilon=1/N\), and remove the artificial vectors after partitioning. In every piece the \emph{unscaled} original copy projectors sum to at most \(4I_C\). Consequently there are at most \(4m\) copies per piece, counted with their multiplicities.
+
+For a piece of \(h\le4m\) copies put each of its unscaled rays divided by \(2\) into the columns of a matrix \(A\colon\mathbb C^h\to C\). Then \(AA^*\preceq I_C\). The columns of
+\[
+ \begin{bmatrix} A \\ (I_h-A^*A)^{1/2}\end{bmatrix}
+\]
+are orthonormal on \(C\oplus\mathbb C^h\), and can serve as signal projectors using \(h\) of the \(f\) flag axes. Give a copy its original label and give all residual directions to the flag. Choose the piece uniformly. The averaged core block at label \(i\) is \(\lfloor N\alpha_i\rfloor P_i/(4N)\); its total trace, counting ranks before averaging, is \(\lfloor N\alpha_i\rfloor/N\). Twirl the flag block so each signal flag block is scalar and all cross blocks vanish. Taking a compact limit as \(N\to\infty\) gives a projective simulation with core blocks \(E_i/4\) and total signal traces \(\alpha_i\). The limiting argument takes place in the fixed target dimension, with a fixed set of labels.
+
+For \emph{separate} flags and \(f\ge4m\), the same construction can retain distinguished flag labels as follows. Designate exactly \(4m\) active flag axes in each projective component, padding the \(h\) used axes by arbitrary other axes. Allocate the projector complementary to the signal inside \(C\) plus the active axes to one uniformly chosen flag label. Allocate each untouched axis outside them to its own flag label. Average over phases and permutations of the flag axes, permuting flag labels together. Each flag label has the same core block. Its flag block is of the form \(x P_j+y I_F\), where \(P_j\) is its own axis projector, \(x=(f-4m)/f\), and \(y\ge0\) is common. The contribution from the untouched axes gives exactly \(x\) and the uniformly reported residual projection gives the scalar term. Signal flag blocks remain scalar and cross blocks vanish. These facts survive the compact limit.
+
+Now combine the simulation at weight \(1-s\) with a projective simulation at weight \(s\) which assigns the entire core to signal label \(i\) with probability \(\alpha_i/m\) and assigns the complement to the flags. For separate flags use the same \(4m\) designated-axis rule for the flag complement of this second strategy, so \(x\) is unchanged. Set
+\[
+ s=\frac{3m}{4f+3m},\qquad v=\frac{1-s}{4}=\frac{f}{4f+3m}.
+\]
+Then \(s/m=(1-v)/D\); the signal core blocks are exactly \(vE_i+(1-v)\alpha_i I_C/D\). Their full traces are \(\alpha_i\), so the scalar signal flag blocks also match the noisy target. That already determines the lumped flag by normalization. In the separate case, \(f\ge6m\) implies \(x\ge1/3>v\). Keep each flags-only label with probability \(v/x\) and assign a uniformly random flag label otherwise, leaving signals untouched. This changes \(xP_j+yI_F\) into \(vP_j+y'I_F\). The sum of the flag effects determines \(y'=(1-v)/D\), and their equally distributed core block is also \((1-v)I_C/D\). Merge any desired groups of flag axes. This proves the finite lower bounds.
+
+\section{Uniform weighted Gaussian packing}
+For a positive semidefinite matrix \(B\), write \(\Phi_h(B)=h^{-1}\sum_{j=1}^h\lambda_j^\downarrow(B)\). Put
+\[
+        \Psi(c)=(1+\sqrt c)^2,\qquad
+        g(c)=\frac{c}{(1+\sqrt c)^2},\quad g(0)=0.
+\]
+The function \(g\) is increasing and concave: for \(c>0\) its derivative is \((1+\sqrt c)^{-3}\). In particular \(g(1)=1/4\).
+
+\begin{lemma}\label{lem:uniform}
+Let \(z_i\in\mathbb C^m\), \(i\le m^2\), be independent standard circular Gaussian columns divided by \(\sqrt m\). Fix \(0<a<b<\infty\) and \(\epsilon>0\). There is \(\rho>0\) such that, with probability tending to one, for \(h=\lfloor \rho m\rfloor\) one has simultaneously for every subset of \(k\) columns with \(am\le k\le bm\) and weights \(0\le w_i\le2\) on that subset,
+\[
+ \Phi_h\!\left(\sum_iw_i z_i z_i^*\right)
+ \ \ge\ \frac{\sum_iw_i}{k}\bigl[\Psi(k/m)-\epsilon\bigr]-\epsilon .
+ \tag{1}\label{eq:weighted}
+\]
+Moreover \(S=m^{-1}\sum_{i=1}^{m^2}z_i z_i^*\) tends to \(I_C\) in operator norm, and \(\max_i|\|z_i\|^2-1|\to0\), in probability.
+\end{lemma}
+\begin{proof}
+For equal unit weights on \(k\) columns, the Marchenko--Pastur law \cite{MP} for \(\sum_{i\le k}z_i z_i^*\), as \(k/m\to c>0\), has nonzero spectral density
+\(\sqrt{(\lambda_+(c)-x)(x-\lambda_-(c))}/(2\pi x)\) between \(\lambda_\pm(c)=(1\pm\sqrt c)^2\), with a possible atom at zero. For \(c\in[a,b]\) the mass within any fixed sufficiently short interval below \(\lambda_+(c)\) has a strictly positive minimum; take \(\rho\) strictly smaller. Weak convergence therefore gives
+\[
+   \mathbb E\Phi_h\!\left(\sum_{i\le k}z_i z_i^*\right)\ge\Psi(k/m)-\epsilon/2
+\]
+for all sufficiently large \(m\), uniformly for \(am\le k\le bm\). Indeed any failing subsequence has a sub-subsequence \(k/m\to c\in[a,b]\); weak convergence gives at least \(h\) eigenvalues in a fixed interval lying within \(\epsilon/2\) of the moving upper edge with probability tending to one, and the statistic is nonnegative on the remaining event. Choose a strictly smaller width if necessary to leave slack in the displayed bound.
+
+For a fixed subset and weights, set \(B_w=\sum_i w_i z_i z_i^*\), \(F_w=\sqrt{\Phi_h(B_w)}\). Since \(\Phi_h\) is convex (the top eigenvalue sum is the maximum trace against a rank-\(h\) projection), exchangeability of Gaussian columns and averaging all weight permutations imply
+\[
+ \mathbb E F_w^2\ge \frac{\sum_iw_i}{k}\,
+       \mathbb E\Phi_h\!\left(\sum_{i\le k}z_i z_i^*\right).
+\]
+Moreover \(\mathbb E F_w^2\le \mathbb E\tr B_w/h\le 2bm/h\). The square root of a sum of the largest \(h\) squared singular values is the maximum of \(\|U^*A\|_{\mathrm{F}}\) over isometries \(U\) with \(h\) columns, so it is 1-Lipschitz in Frobenius norm. Thus \(F_w\) is \(O((mh)^{-1/2})\)-Lipschitz in the unnormalized Gaussian entries. Gaussian concentration and the Gaussian Poincar\'e inequality give \(\Var F_w=O(1/(mh))\) and, for every fixed \(\eta>0\), a lower tail at \(\mathbb EF_w-\eta\) of size at most \(\exp(-c_0\eta^2 mh)\), for an absolute \(c_0>0\). The bound on \(\mathbb E F_w^2\) then gives any prescribed fixed additive lower error in \(F_w^2\) relative to its expectation, with the same exponential order.
+
+Fix a sufficiently fine, constant-mesh grid of weights in \([0,2]\). There are at most \(\exp(O(m\log m))\) choices of subset and grid weights with \(k\le bm\). Because \(h\asymp m\), the union bound works. Round arbitrary weights down on this grid, losing at most the mesh times \(k\) in their sum and only decreasing \(B_w\) in positive semidefinite order. Choose the mesh and the tail error so that their total loss fits in the last \(\epsilon\) of \eqref{eq:weighted}. This proves simultaneity including arbitrary adaptively chosen weights.
+
+Finally for each fixed unit vector \(u\), \(u^* S u\) is the mean of \(m^2\) independent unit exponentials. A constant-mesh net of the unit sphere of size \(\exp(O(m))\), the exponential concentration bound at scale \(m^{-1/4}\), and the standard net estimate for Hermitian operator norm give \(S=I_C+o(1)\) in operator norm in probability. The column-norm assertion follows by a union bound for \(m^2\) averages of \(m\) independent exponentials at the same scale.
+\end{proof}
+
+\section{Matching obstruction and leakage stability}
+Choose realizations of Lemma \ref{lem:uniform} and set
+\[
+ E_i^{(m)}=\frac1m S^{-1/2}z_i z_i^*S^{-1/2}
+           =\alpha_i T_i,
+ \quad s_i=\|S^{-1/2}z_i\|^2,\quad \alpha_i=s_i/m.
+\]
+They form a rank-one POVM and \(s_i=1+o(1)\) uniformly. We first work with fixed small errors and then explain the single sequence of realizations.
+
+Consider a projective simulation of its flagged noisy version. In each projective component compress the signal projectors to effects \(L_i\) on \(C\), with \(K=\sum_i L_i\preceq I_C\). Let \(k\) count active signal labels before compression. Write
+\[
+ b_i=\tr(T_iL_i),\quad b=\sum_i b_i,\qquad
+ t_i=\tr((I_C-T_i)L_i),\quad t=\sum_i t_i,\qquad X=\sum_i b_iT_i.
+\]
+Each \(b_i\le1\), and \(b+t\le m\). Relative to the ray \(T_i\), the off-diagonal block of \(L_i\) has norm at most \(\sqrt{b_i t_i}\) by positivity. Its contribution to trace norm in the self-adjoint full matrix is at most \(2\sqrt{b_i t_i}\), and the other diagonal block has trace \(t_i\). Hence
+\[
+        \|X-K\|_1\le t+2\sqrt{mt},\qquad
+        \Phi_h(X)\le1+(t+2\sqrt{mt})/h.                    \tag{2}
+\]
+The latter follows from the projection variational formula. Under whitening reversal,
+\[
+        S^{1/2}XS^{1/2}=\sum_i (b_i/s_i) z_i z_i^*.
+\]
+These weights are at most \(2\) for large \(m\), have sum at least \((1-o(1))b\), and are supported on the active labels. Also \(\Phi_h(S^{1/2}XS^{1/2})\le \|S\|\Phi_h(X)\) by the eigenvalue min-max principle applied to \(X^{1/2}SX^{1/2}\), which has the same eigenvalues. Write the upper cutoff in Lemma \ref{lem:uniform} as \(B\) to distinguish it from the signal mass \(b\). For \(am\le k\le Bm\), combine \eqref{eq:weighted}--(2). Since \(h\asymp \rho m\), uniformly on this compact range of \(k/m\) the result is
+\[
+ \frac{b}{m}\le g(k/m)+O_{a,B}(\epsilon)+o(1)
+               +O_{a,B,\rho,\epsilon}(t/m+\sqrt{t/m}).
+ \tag{3}
+\]
+For small \(k/m<a\) use \(b\le k\), whose error over \(m g(k/m)\) is at most \(ma\). For large \(k/m>B\) use \(b\le m\), with error at most \(m(1-g(B))\). First choose \(a\) small and \(B\) large; then choose \(\epsilon\) small for those fixed cutoffs. Thus one can make the constant (non-leakage) error in (3) arbitrarily small.
+
+As noise preserves each signal trace, the average sum of signal projector ranks equals \(m\), so \(\mathbb E k\le m\). For a simulable visibility \(v\), the core blocks of the target give exactly
+\[
+  \mathbb E b=m[v+(1-v)/D],\qquad
+  \mathbb E t=m(m-1)(1-v)/D .
+\]
+Average (3) and use Jensen for \(g\) and the square root. The first term is at most \(g(1)=1/4\); the leakage error is \(O_{a,B,\rho,\epsilon}(m/D+\sqrt{m/D})\). The lower-dimensional flag sectors are \emph{not} assumed to yield projective core compressions; (2) is what makes this robust to the actual compression.
+
+To obtain the claimed joint limit with one sequence of core POVMs, a diagonal argument on the \emph{frame events alone} suffices. Choose a countable family of fixed cutoff/error levels making the non-leakage error tend to zero. For each level the corresponding simultaneous frame event has probability tending to one. Choose each frame to meet the first \(J(m)\) levels, with \(J(m)\to\infty\) sufficiently slowly and the whitening errors tending to zero. Along \emph{any} sequence with \(m\to\infty\) and \(f/m\to\infty\), fix a level first; its leakage coefficient is then fixed and its leakage term vanishes. Finally let the level increase. This proves the upper bound with a single core sequence. A simulation with individually labeled flags would also give one with lumped flags by merging; therefore the upper bound is valid for any splitting. Combining with the lower bound proves the joint limit and taking \(m=\lfloor\sqrt D\rfloor\) gives the claimed unrestricted limsup.
+
+\paragraph{What the quarter means.}
+It is the sharp worst threshold in the large-flag/core regime, not the value of every flagged measurement. In particular flags are physical output effects on \(C\oplus F\), not additional initialized ancillas given to a simulator on that space. Our lower proof uses dimensions already in the flag block. It does not prove that arbitrary unflagged measurements have threshold at least \(1/4\). No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{OGWA} M. Oszmaniec, L. Guerini, P. Wittek and A. Ac\'in, Simulating positive-operator-valued measures with projective measurements, \href{https://arxiv.org/abs/1609.06139}{arXiv:1609.06139}.
+\bibitem{CB} G. Cobucci et al., Maximally non-projective measurements are not always symmetric informationally complete, \href{https://arxiv.org/abs/2508.03652}{arXiv:2508.03652}.
+\bibitem{He} Z. He, All-dimensional upper bounds for projective simulability, November 30, 2026, \href{https://doi.org/10.5281/zenodo.24666544}{doi:10.5281/zenodo.24666544}.
+\bibitem{KO} M. Kotowski and M. Oszmaniec, Pretty-good simulation of all quantum measurements by projective measurements, \href{https://arxiv.org/abs/2501.09339}{arXiv:2501.09339}.
+\bibitem{MSS} A. W. Marcus, D. A. Spielman and N. Srivastava, Interlacing families II: Mixed characteristic polynomials and the Kadison--Singer problem, \href{https://arxiv.org/abs/1306.3969}{arXiv:1306.3969}.
+\bibitem{MP} V. A. Mar\v{c}enko and L. A. Pastur, Distribution of eigenvalues for some sets of random matrices, Math. USSR-Sbornik 1 (1967), 457--483, \href{https://doi.org/10.1070/SM1967v001n04ABEH001994}{doi:10.1070/SM1967v001n04ABEH001994}.
+\end{thebibliography}
+\end{document}

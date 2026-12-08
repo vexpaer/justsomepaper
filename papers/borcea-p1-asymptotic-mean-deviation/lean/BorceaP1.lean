@@ -685,7 +685,7 @@ theorem product_chord_envelope {ι : Type*} (S : Finset ι)
           (t^2*(‖(1 : ℂ)-v j‖-1)^2 +
             t*(1-t)*(‖v j‖^2-(‖(1 : ℂ)-v j‖-1)^2))/(2*(1+r)^2))) := by
   rw [Complex.norm_prod, Real.exp_sum]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro j _
     exact norm_nonneg _
   · intro j hj
@@ -730,10 +730,9 @@ theorem eval_derivative_root_product {ι : Type*} [DecidableEq ι]
     (∏ j ∈ S, (Polynomial.X-Polynomial.C (z j))).derivative.eval b =
       ∑ i ∈ S, ∏ j ∈ S.erase i, (b-z j) := by
   rw [Polynomial.derivative_prod_finset]
-  simp only [← Polynomial.evalRingHom_apply, map_sum, map_mul, map_prod,
-    Polynomial.derivative_sub, Polynomial.derivative_X, Polynomial.derivative_C,
-    sub_zero, map_one, mul_one, map_sub, Polynomial.evalRingHom_apply,
-    Polynomial.eval_X, Polynomial.eval_C]
+  simp only [← Polynomial.evalRingHom_apply]
+  simp [map_sum, map_prod, map_mul, map_sub, Polynomial.derivative_sub,
+    Polynomial.derivative_X, Polynomial.derivative_C]
 
 /-- Transfer the verified deletion bound to the derivative of a polynomial
     from its enumerated roots, under the geometric-median certificate. -/
@@ -927,7 +926,7 @@ theorem product_linear_exp_bound {ι : Type*} (S : Finset ι)
     ‖∏ j ∈ S, ((1:ℂ)-(t:ℂ)*v j)‖ ≤
       Real.exp (∑ j ∈ S, (-t*(v j).re+t^2*‖v j‖^2/2)) := by
   rw [Complex.norm_prod, Real.exp_sum]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · exact fun _ _ => norm_nonneg _
   · exact fun j _ => complex_linear_exp_bound (v j) t
 

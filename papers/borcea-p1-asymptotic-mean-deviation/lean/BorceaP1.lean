@@ -150,6 +150,7 @@ theorem small_radius_coefficient {r d : ℝ}
     (hr : 0 ≤ r) (hr1 : r ≤ 1/2000) (hd : 1 ≤ d)
     (hdu : d ≤ 1+r) :
     (49/100 : ℝ) ≤ 1/(2*(d+r)^2) := by
+  have hdpos : 0 < d := by linarith
   have hp : 0 < 2*(d+r)^2 := by positivity
   apply (le_div_iff₀ hp).2
   have hsq : (d+r)^2 ≤ (1001/1000 : ℝ)^2 := by
@@ -161,6 +162,7 @@ theorem small_radius_coefficient {r d : ℝ}
 theorem reciprocal_radius_bound {r d e : ℝ} (hr : 1 < r)
     (hd : 1 ≤ d) (he : 0 ≤ e) (htriangle : r-d ≤ e) :
     r^2/d^2 ≤ 1+(r+1)*e := by
+  have hrpos : 0 < r := by linarith
   have hdpos : 0 < d := by linarith
   apply (div_le_iff₀ (show 0 < d^2 by positivity)).2
   by_cases hrd : r ≤ d
@@ -179,5 +181,69 @@ theorem reciprocal_radius_bound {r d e : ℝ} (hr : 1 < r)
 #print axioms scalar_log_bound_exact
 #print axioms interpolation_gap
 #print axioms reciprocal_radius_bound
+
+
+/-- Two rational bounds for log on [1,infinity), from the first term of
+    the atanh expansion and its rigorously bounded remainder. -/
+theorem log_rational_bounds {y : ℝ} (hy : 1 ≤ y) :
+    2*(y-1)/(y+1) ≤ Real.log y ∧ Real.log y ≤ (y^2-1)/(2*y) := by
+  have hyp : 0 < y := by linarith
+  have hplus : 0 < y+1 := by linarith
+  let x : ℝ := (y-1)/(y+1)
+  have hx : 0 ≤ x := div_nonneg (by linarith) hplus.le
+  have hx1 : x < 1 := (div_lt_iff₀ hplus).2 (by linarith)
+  have hxm : 1-x ≠ 0 := by linarith
+  have hden : 1-x^2 ≠ 0 := by
+    have hh := mul_pos (show 0 < 1-x by linarith) (show 0 < 1+x by linarith)
+    nlinarith
+  have heq : (1+x)/(1-x) = y := by
+    apply (div_eq_iff hxm).2
+    dsimp [x]
+    field_simp [ne_of_gt hplus] <;> ring
+  have hrat : x/(1-x^2) = (y^2-1)/(4*y) := by
+    apply (div_eq_div_iff hden (show 4*y ≠ 0 by positivity)).2
+    dsimp [x]
+    field_simp [ne_of_gt hplus] <;> ring
+  have hlow := Real.sum_range_le_log_div hx hx1 1
+  norm_num at hlow
+  rw [heq] at hlow
+  have hupp := Real.log_div_le_sum_range_add hx hx1 0
+  norm_num at hupp
+  rw [heq, hrat] at hupp
+  constructor
+  · change 2*x ≤ Real.log y
+    linarith
+  · have hrat2 : (y^2-1)/(2*y) = 2*((y^2-1)/(4*y)) := by
+      field_simp [ne_of_gt hyp] <;> ring
+    rw [hrat2]
+    linarith
+
+/-- Entropy penalty on the upper side of the arithmetic mean. -/
+theorem entropy_above {y : ℝ} (hy : 1 ≤ y) :
+    (y-1)^2/(2*y) ≤ y-1-Real.log y := by
+  have hyp : 0 < y := by linarith
+  have h := (log_rational_bounds hy).2
+  have he : (y^2-1)/(2*y) + (y-1)^2/(2*y) = y-1 := by
+    field_simp [ne_of_gt hyp] <;> ring
+  linarith
+
+/-- Entropy penalty below the arithmetic mean. -/
+theorem entropy_below {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) :
+    (1-y)^2/2 ≤ y-1-Real.log y := by
+  have h : 1 ≤ 1/y := (le_div_iff₀ hy).2 (by linarith)
+  have hh := (log_rational_bounds h).1
+  rw [Real.log_div one_ne_zero (ne_of_gt hy), Real.log_one, zero_sub] at hh
+  have he : 2*(1/y-1)/(1/y+1) = 2*(1-y)/(1+y) := by
+    apply (div_eq_div_iff (show 1/y+1 ≠ 0 by positivity)
+      (show 1+y ≠ 0 by positivity)).2
+    field_simp [ne_of_gt hy] <;> ring
+  rw [he] at hh
+  have hb : (1-y)+(1-y)^2/2 ≤ 2*(1-y)/(1+y) := by
+    apply (le_div_iff₀ (show 0 < 1+y by positivity)).2
+    nlinarith [mul_nonneg (sq_nonneg (1-y)) (show 0 ≤ 1-y by linarith)]
+  linarith
+
+#print axioms entropy_above
+#print axioms entropy_below
 
 end BorceaP1

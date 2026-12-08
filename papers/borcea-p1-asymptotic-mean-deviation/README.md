@@ -1,3 +1,7 @@
+# Repair branch — main theorem pending
+
+This branch contains a repaired scalar inequality and partial Lean source, not a completed proof of the asymptotic conjecture. See [REPAIR.md](REPAIR.md). The O/95 rating and historical claims below describe the original candidate, not a verified result. Lean build has not yet been confirmed.
+
 # An Explicit Asymptotic Resolution of Borcea's $p=1$ Mean Deviation Conjecture
 
 - **Main Theorem**: For every complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge N_0 := 10^{3500}$ and every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ such that $|a - \zeta| \le \sigma_1(P) := \inf_{w \in \mathbb{C}} \frac{1}{n}\sum_{j=1}^n |z_j - w|$.

@@ -57,7 +57,7 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/RATING.md"
       ],
       "assessment_date": "2026-12-08",
-      "assessment_scope": "Complete analytic density transition; Lean/kernel only finite seed and local carry lemmas; provisional priority. Exact unrestricted eventual universal spread remains open."
+      "assessment_scope": "Complete analytic density transition; pure Lean 4.33.1 formally verifies Section 2 (canonical least representatives & M_{p,q}(n)), Theorem 2 (uniform ratio < P, strict < 4 for 3-smooth, < 2p for odd p), and Theorem 3 (Alexeev's infinite family exact ratio 59049/16384 for all t >= 0; 126 theorems, 0 sorry, standard axioms only, local build); Theorem 1 density transition and v1.2–v1.11 analytic supplements remain manuscript + Python replay; provisional priority. Exact unrestricted eventual universal spread remains open."
     },
     "formalizations/a10-qma-search-to-decision": {
       "grade": "T",

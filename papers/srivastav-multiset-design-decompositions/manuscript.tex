@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\title{\textbf{Existence Dichotomy, Exact $n=2$ Spectrum, and Two-Part Weighted Obstructions\\
+for Srivastav--Srivastav Problems 8.6 and 8.5}}
+\author{Ximing Wang \quad (\texttt{vexpaer@gmail.com})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish partial results toward Open Problems 8.6 and 8.5 posed by Apurv Srivastav and Sudesh K.\ Srivastav in \emph{Multiplicity types and factorizations in complete multiset designs} (\emph{Utilitas Mathematica} \textbf{129} (2026), 127--157, DOI \texttt{10.61091/um129-07}).
+For Problem 8.6, we establish the exact existence dichotomy: a multiset-partition decomposition of the complete multiset design $M(n, q)$ containing at least one type-mixing equivalence class exists if and only if $(n \ge 4 \text{ and } q \ge 2)$, or $(n = 3 \text{ and } q \ge 3)$, or $(n = 2 \text{ and } q \ge 6)$. We also determine the exact attainable regularity spectrum for $n = 2$, showing that for $q = 2m \ge 6$ even the attainable type-mixing regularities are $\{j m : 3 \le j \le 2m - 2\}$, while for $q = 2m + 1 \ge 7$ odd they are $\{j(2m + 1) : 2 \le j \le m - 1\}$, and we exhibit a $\rho < q$ witness at $(n, q) = (4, 4)$ with $\rho = 3$.
+For Problem 8.5, modeling subsets of a two-part multiplicity class $\mathcal{O}_{(a,b)}$ ($1 \le b < a$, $\gcd(a,b) = 1$, $q = a + b$) as loopless digraphs on $n$ vertices, we prove via a vertex-count pigeonhole argument that whenever $1 \le n \le a$, every $\rho$-regular class $C \subseteq \mathcal{O}_{(a,b)}$ satisfies $(a + b) \mid \rho$, and show sharpness at $n = a + 1$ via the inward star digraph with $b = 1$ and $\rho = a$.
+The general $n \ge 3$ regularity spectrum and prescribed regularity sequences in Problem 8.6, as well as general weighted types and prescribed regularity sequences in Problem 8.5, remain open. All proved results are formally verified in pure Lean~4.36.0 (zero Mathlib, zero \texttt{sorry}, core axioms only) and cross-checked with an independent Python~3 suite.
+\end{abstract}
+
+\section{Introduction and Preliminaries}
+
+Let $n, q \in \mathbb{N}$. A \emph{block} (or $q$-multiset) on $[n] = \{0, 1, \dots, n-1\}$ is a function $B : [n] \to \mathbb{N}$ satisfying $\sum_{y=0}^{n-1} B(y) = q$. The \emph{complete multiset design} $M(n, q)$ is the collection of all $\binom{n+q-1}{q}$ such blocks. Two blocks $B_1, B_2 \in M(n, q)$ have the \emph{same multiplicity type}, written $B_1 \sim B_2$, if they induce the same histogram of coordinate values:
+\[
+|\{i \in [n] : B_1(i) = k\}| = |\{i \in [n] : B_2(i) = k\}| \quad \text{for all } k \in \mathbb{N}.
+\]
+A subset (class) $C \subseteq M(n, q)$ is \emph{$\rho$-regular} if $\sum_{B \in C} B(y) = \rho$ for every $y \in [n]$. Double counting immediately yields $n\rho = q |C|$. A \emph{multiset-partition decomposition} (MP-decomposition) of $M(n, q)$ is a partition $\mathcal{P} = \{C_1, \dots, C_r\}$ of $M(n, q)$ into nonempty regular classes $C_i$ (each with $\rho_i \ge 1$). A class $C$ is \emph{type-mixing} if there exist $B_1, B_2, B_3, B_4 \in M(n, q)$ such that $B_1 \sim B_2$, $B_3 \sim B_4$, $B_1 \not\sim B_3$, with $B_1, B_3 \in C$ and $B_2, B_4 \notin C$.
+
+\section{Problem 8.6: Existence Dichotomy}
+
+\begin{theorem}[Existence Dichotomy for Type-Mixing Decompositions]
+\label{thm:86-existence}
+There exists an MP-decomposition $\mathcal{P}$ of $M(n, q)$ containing a type-mixing class $C \in \mathcal{P}$ if and only if
+\[
+(n \ge 4 \text{ and } q \ge 2) \;\vee\; (n = 3 \text{ and } q \ge 3) \;\vee\; (n = 2 \text{ and } q \ge 6).
+\]
+\end{theorem}
+
+\subsection{Necessity}
+We rule out each excluded parameter pair:
+\begin{itemize}
+\item For $n \le 1$ or $q = 0$: every block in $M(n, q)$ has the same multiplicity type, so no two blocks satisfy $B_1 \not\sim B_3$.
+\item For $q = 1$ (any $n$): every block is a unit vector $(0,\dots,1,\dots,0)$, so all blocks share the single multiplicity type $(1, 0, \dots, 0)$.
+\item For $n = 2$ and $2 \le q \le 5$: each block is $B_x = (x, q - x)$ with $0 \le x \le q$, and $B_x \sim B_y \iff y \in \{x, q - x\}$. If $C$ is $\rho$-regular with $\rho \ge 1$ and $B_1, B_3 \in C$ satisfy $B_1 \not\sim B_3$ while $B_2, B_4 \notin C$ satisfy $B_1 \sim B_2$ and $B_3 \sim B_4$, then both $C$ and its complement $\overline{C}$ must contain at least two distinct types, forcing $|C| \ge 3$ and $|\overline{C}| \ge 3$ (since any regular class of size $2$ satisfies $x_1 + x_2 = q$, i.e., $B_{x_1} \sim B_{x_2}$). Moreover, double counting $2\rho = q |C|$ gives $|C| \ge 3$ and $|\overline{C}| \ge 3$, so $q + 1 = |M(2, q)| \ge 6$; for $q = 5$ we also have $2 \mid |C|$ since $\gcd(2, 5) = 1$, forcing $|C| \ge 4$ and $|\overline{C}| \ge 4$, impossible since $|M(2, 5)| = 6$.
+\item For $(n, q) = (3, 2)$: $M(3, 2)$ consists of $6$ blocks split into $\mathcal{O}_{(2,0,0)}$ (size $3$) and $\mathcal{O}_{(1,1,0)}$ (size $3$). Regularity $\sum_{B \in C} B(0) = \sum_{B \in C} B(1) = \sum_{B \in C} B(2)$ forces $C$ to either contain all of $\mathcal{O}_{(1,1,0)}$ or none of it, preventing two distinct types from both being split across $C$ and $\overline{C}$.
+\end{itemize}
+
+\subsection{Sufficiency}
+Since $M(n, q)$ itself is regular, any nonempty type-mixing $\rho$-regular class $C$ whose complement $\overline{C}$ is also nonempty (guaranteed whenever some $B_2 \notin C$ has $B_2(y_0) \ge 1$) yields the $2$-class MP-decomposition $\{C, \overline{C}\}$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime & Explicit Type-Mixing Class $C$ & Regularity $\rho$ \\
+\midrule
+$(4, 2)$ & $\{(2,0,0,0), (0,1,1,0), (0,1,0,1), (0,0,1,1)\}$ & $\rho = 2$ \\
+$n \ge 4, q \ge 2$, $(n,q) \neq (4,2)$ & $\{q e_0, q e_1\} \cup \{(q-1)e_i + e_{\mathrm{next}(i)} : 2 \le i < n\}$ & $\rho = q$ \\
+$n = 3, q \ge 3$ & $\{(q,0,0), (0,q-1,1), (0,1,q-1)\}$ & $\rho = q$ \\
+$n = 2, q = 2m \ge 6$ & $\{(0,q), (m+1,m-1), (2m-1,1)\}$ & $\rho = 3m$ \\
+$n = 2, q = 2m+1 \ge 7$ & $\{(0,q), (3,q-3), (q-2,2), (q-1,1)\}$ & $\rho = 2q$ \\
+$(4, 4)$ ($\rho < q$ witness) & $\{(3,1,0,0), (0,2,2,0), (0,0,1,3)\}$ & $\rho = 3 < 4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\mathrm{next}(i) = i + 1$ for $2 \le i < n - 1$ and $\mathrm{next}(n - 1) = 2$, forming a directed cycle on $\{2, \dots, n-1\}$. When $n = 4$ and $q \ge 3$, the $2$-cycle $(2 \leftrightarrow 3)$ remains injective because $(q-1, 1) \neq (1, q-1)$.
+
+\section{Exact \texorpdfstring{$n = 2$}{n = 2} Regularity Spectrum}
+
+\begin{lemma}[Two-Block Regularity Rigidity]
+If $C \subseteq M(2, q)$ is $\rho$-regular and $|C| \le 2$, then all blocks in $C$ share the same multiplicity type.
+\end{lemma}
+\begin{proof}
+If $C = \{B_{x_1}, B_{x_2}\}$ with $x_1 \neq x_2$, then $\rho = x_1 + x_2 = (q - x_1) + (q - x_2)$ gives $x_1 + x_2 = q$, so $B_{x_1} \sim B_{x_2}$.
+\end{proof}
+
+Applying this lemma to both $C$ and $\overline{C}$ yields the complete spectrum:
+
+\begin{theorem}[Exact $n = 2$ Spectrum]
+\label{thm:86-spectrum}
+Let $q \ge 6$. A regularity $\rho$ is attained by a type-mixing class in an MP-decomposition of $M(2, q)$ if and only if:
+\begin{enumerate}
+\item For $q = 2m$ ($m \ge 3$): $\rho = j m$ for some $j \in \mathbb{Z}$ with $3 \le j \le 2m - 2$.
+\item For $q = 2m + 1$ ($m \ge 3$): $\rho = j (2m + 1)$ for some $j \in \mathbb{Z}$ with $2 \le j \le m - 1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof Idea]
+Necessity follows from $2\rho = q|C|$, together with $|C| \ge 3$ and $|\overline{C}| \ge 3$ (and $2 \mid |C|$ when $q$ is odd). For sufficiency, when $q = 2m$, we take $\{0, m+1, 2m-1\}$ (for odd $j = 3 + 2t$) or $\{0, m, m+1, 2m-1\}$ (for even $j = 4 + 2t$), augmented by $t \le m - 3$ disjoint symmetric pairs $\{x, 2m - x\}$ with $2 \le x \le m - 2$. When $q = 2m + 1$, we take $\{0, 3, 2m-1, 2m\}$ (sum $2q$, size $4$, zero symmetric pairs) augmented by $t = j - 2 \le m - 3$ disjoint symmetric pairs $\{x, q - x\}$ with $4 \le x \le m$.
+\end{proof}
+
+\section{Problem 8.5: Weighted Obstruction for Two-Part Type \texorpdfstring{$\mathcal{O}_{(a, b)}$}{O\_(a, b)}}
+
+Let $1 \le b < a$ with $\gcd(a, b) = 1$ and $q = a + b$. Each block in $\mathcal{O}_{(a, b)}$ has multiplicity $a$ at one point $i$, $b$ at another point $j \neq i$, and $0$ elsewhere. Thus any subset $C \subseteq \mathcal{O}_{(a, b)}$ corresponds to a loopless digraph $D = ([n], E)$ where vertex $v$ has weighted degree $w(v) = a\,\mathrm{deg}^+(v) + b\,\mathrm{deg}^-(v)$.
+
+\begin{theorem}[Weighted Residue Obstruction]
+\label{thm:85-obstruction}
+If $1 \le n \le a$ and $D$ is a loopless digraph on $[n]$ with constant weighted degree $a\,\mathrm{deg}^+(v) + b\,\mathrm{deg}^-(v) = \rho$ for all $v \in [n]$, then $(a + b) \mid \rho$.
+\end{theorem}
+\begin{proof}
+Because $D$ is loopless, $0 \le \mathrm{deg}^-(v) \le n - 1 < a$ for every $v$. For any $u, v \in [n]$, $a(\mathrm{deg}^+(u) - \mathrm{deg}^+(v)) = b(\mathrm{deg}^-(v) - \mathrm{deg}^-(u))$. Since $\gcd(a, b) = 1$, $a \mid (\mathrm{deg}^-(v) - \mathrm{deg}^-(u))$; combined with $|\mathrm{deg}^-(v) - \mathrm{deg}^-(u)| < a$, this forces $\mathrm{deg}^-(u) = \mathrm{deg}^-(v)$ and hence $\mathrm{deg}^+(u) = \mathrm{deg}^+(v)$. Thus every vertex has the same out-degree $u_0$ and in-degree $w_0$. Summing over all $n \ge 1$ vertices gives $n u_0 = \sum_v \mathrm{deg}^+(v) = \sum_v \mathrm{deg}^-(v) = n w_0$, so $u_0 = w_0$ and $\rho = (a + b) u_0$.
+\end{proof}
+
+\begin{theorem}[Sharpness at $n = a + 1$]
+\label{thm:85-sharpness}
+For every $a \ge 2$, taking $n = a + 1$ and $b = 1$, the inward star digraph $D^\star$ on $[a + 1]$ with edge set $\{i \to a : 0 \le i < a\}$ has constant weighted degree $w(v) = a$ for all $v \in [a + 1]$, whereas $(a + 1) \nmid a$.
+\end{theorem}
+
+\section{Formal Verification}
+\begingroup\sloppy
+
+The entire theory is formalized in pure Lean~4.36.0 (without Mathlib, zero \texttt{sorry}, zero warnings, depending only on the core axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), organized into five modules plus the root file totaling 2,964 lines: \texttt{Basic.lean} (568 lines), \texttt{Problem86Existence.lean} (1,382 lines), \texttt{Problem86Spectrum.lean} (710 lines), \texttt{Problem85TwoPart.lean} (244 lines), \texttt{Main.lean} (55 lines), and \texttt{MultisetDesigns.lean} (5 lines). All constructions and small-parameter exhaustions are independently validated by \texttt{verify\_multiset\_\allowbreak designs.py} (4/4 test suites passed).
+
+\endgroup
+\end{document}

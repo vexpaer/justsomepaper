@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**171 research paper directories · 40 independent formalizations · 211 indexed projects**
+**172 research paper directories · 40 independent formalizations · 212 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 45 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 0 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 1 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -137,10 +137,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
 | [Sundarrajan–Murugan Conjecture 4.1 — generalized Petersen vertex-gap numbers](papers/sundarrajan-murugan-gap-vertex-petersen/) | 🟡 Provisional first complete resolution of the 2026 conjecture: exact vertex-gap number 2, 3 or 4 for every generalized Petersen graph. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sundarrajan-murugan-gap-vertex-petersen-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sundarrajan-murugan-gap-vertex-petersen.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sundarrajan-murugan-gap-vertex-petersen.yml) · [Python verifier](papers/sundarrajan-murugan-gap-vertex-petersen/verify_gap_petersen.py) | 🐈 **P** |
 
-### Combinatorics and discrete mathematics (24)
+### Combinatorics and discrete mathematics (25)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Srivastav–Srivastav Problems 8.5/8.6 — multiset designs](papers/srivastav-multiset-design-decompositions/) | Provisional first existence dichotomy, exact n=2 type-mixing spectrum and two-part weighted obstruction; general spectra/sequences remain open. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/srivastav-multiset-design-decompositions-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/srivastav-multiset-design-decompositions-lean.yml) Supplied 14/14; scoped master theorem inspected. | 🥚 Pending |
 | [Folster — strengthened Connect Four column occupancy](papers/folster-connect-four-strengthened-occupancy/) | 🟡 Provisional first all-fixed-m occupancy theorem, recurrence and quantitative rate for arbitrary schedules; original Conjecture 4.6 and stronger base bound previously proved by Ayre/LuminaBench on 2026-12-02. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/folster-connect-four-strengthened-occupancy-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/folster-connect-four-strengthened-occupancy-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/folster-connect-four-strengthened-occupancy-lean.yml) Supplied build passed; recurrence and limit encoded, explicit rate not separately formalized. | 🐇 **D** |
 | [Cichacz–Froncek Problems 1.3 & 1.4 — Dihedral magic squares](papers/cichacz-froncek-dihedral-magic-squares/) | 🟡 Provisional first complete solution for all even orders n ≥ 4; identity-constant linear magic squares. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/cichacz-froncek-dihedral-magic-squares-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/cichacz-froncek-dihedral-magic-squares-lean.yml) Supplied full Lean 4.36.0 verification, 0 sorry; Python checks passed. | 🐈 **P** |
 | [Brietzke Conjectures 14 & 15 — Catalan triangle](papers/brietzke-catalan-conjectures/) | Provisional first resolution: counterexample to the ordinary truncated C14, proof of the corrected signed symmetric sum (Fibonacci and generating function), and unconditional C15. | [v1.0.0 (CI release)](https://github.com/vexpaer/justsomepaper/releases/tag/brietzke-catalan-conjectures-v1.0.0) | [![Brietzke](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/brietzke-catalan-conjectures-lean.yml?branch=main&label=Brietzke)](https://github.com/vexpaer/justsomepaper/actions/workflows/brietzke-catalan-conjectures-lean.yml) | 🐈 **P** |

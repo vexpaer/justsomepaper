@@ -1,0 +1,35 @@
+name: Srivastav multiset designs Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/srivastav-multiset-design-decompositions/**'
+      - '.github/workflows/srivastav-multiset-design-decompositions-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build original Lean package
+        working-directory: papers/srivastav-multiset-design-decompositions
+        run: |
+          unzip -q multiset_designs_lean.zip
+          cd multiset_designs
+          lake build
+      - name: Replay Python checks
+        run: python3 papers/srivastav-multiset-design-decompositions/verify_multiset_designs.py
+      - name: Publish verified release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view srivastav-multiset-design-decompositions-v1.0.0 >/dev/null 2>&1; then
+            gh release create srivastav-multiset-design-decompositions-v1.0.0 --target "$GITHUB_SHA" --title "Srivastav multiset designs v1.0.0" --notes "Provisional priority for scoped theorems; full Problems 8.5 and 8.6 remain open. Lean and Python CI passed." papers/srivastav-multiset-design-decompositions/manuscript.pdf papers/srivastav-multiset-design-decompositions/multiset_designs_lean.zip
+          fi

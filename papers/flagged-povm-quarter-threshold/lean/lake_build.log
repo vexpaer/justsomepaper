@@ -1,0 +1,45 @@
+=== Lean & Lake Toolchain ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+
+=== lake clean && lake build ===
+✔ [2/9] Built FlaggedPOVM.RatBasic (1.6s)
+✔ [3/9] Built FlaggedPOVM.GaussianAlgebra (1.1s)
+✔ [4/9] Built FlaggedPOVM.OperatorModel (1.5s)
+✔ [5/9] Built FlaggedPOVM.FlaggedLower (1.5s)
+✔ [6/9] Built FlaggedPOVM.PooledRepair (2.6s)
+✔ [7/9] Built FlaggedPOVM.BalancedCost (7.1s)
+✔ [8/9] Built FlaggedPOVM (207ms)
+Build completed successfully (9 jobs).
+
+=== lake env lean Audit.lean ===
+'FlaggedPOVM.OperatorSpace.depolarize_isPOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.OperatorSpace.depolarize_commutes_merging' depends on axioms: [propext, Quot.sound]
+'FlaggedPOVM.OperatorSpace.elementary_inv_d_protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.OperatorSpace.elementary_inv_d_ge_1_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.OperatorSpace.state_discrimination_consequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.pooled_repair_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.flagMix_div_m_eq_noise_div_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.flagSeparate_x_gt_vis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.flagged_lumped_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.flagged_limit_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.params_mss_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.local_condition_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.analytic_group_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.analytic_opt_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.gCost_taylor_bound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.balanced_rounding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.Gk_affine_of_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.interm_pair_count' does not depend on any axioms
+'FlaggedPOVM.checkAllInterm_true' does not depend on any axioms
+'FlaggedPOVM.interm_2977_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.interm_attained_17_41' does not depend on any axioms
+'FlaggedPOVM.tail_balanced_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.tail_inv_vis_lt_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.asymptotic_Gk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.asymptotic_inv_vis_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.gSqrt_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.gSqrt_tangent_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.gSqrt_jensen_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.expected_signal_and_leakage' depends on axioms: [propext]
+'FlaggedPOVM.unrestricted_limsup_quarter_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

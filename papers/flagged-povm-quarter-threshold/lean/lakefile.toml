@@ -1,0 +1,6 @@
+name = "flagged_povm"
+version = "0.1.0"
+defaultTargets = ["FlaggedPOVM"]
+
+[[lean_lib]]
+name = "FlaggedPOVM"

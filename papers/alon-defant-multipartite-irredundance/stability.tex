@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp stability in products of unbalanced complete multipartite graphs}
+\author{Ximing Wang\\\small With AI assistance}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Alon and Defant asked for an analogue of their independent-set stability theorem without balanced part sizes. We prove dimension-free stability with a sharp exterior exponent and leading constant whenever every largest part is below half of its factor. The same exterior asymptotic holds for near-maximum irredundant sets. Our proof transfers biased Boolean stability through part compressions and recovers the original coordinate label by a product coupling. For products with dominant parts we characterize all maximum independent sets when every dominant largest part is unique, quantify stability with explicit bias and gap parameters, and show why a gap-free estimate towards exact maximizers is impossible. Even without a score gap we obtain stability towards a comparably near-optimal heavy-coordinate family. Balanced bipartite factors are covered by a componentwise cross-dual description.
+\end{abstract}
+
+\section{Statements}
+Let \(G=\prod_{i=1}^d G_i\) be the direct product of nonempty complete multipartite graphs, where each factor has at least two nonempty parts. Vertices are adjacent if adjacent in every coordinate. Write \(\mu\) for uniform vertex measure, write \(p_i\) for the largest proportion of a part in factor \(i\), and set \(p=\max_i p_i\). A \emph{slab} fixes one coordinate to lie in a single part. The prior work \cite{AD} proves stability in the balanced case and asks for an unbalanced analogue in Section 6. Its isoperimetric reduction and the balanced exponent are prior work; our companion \cite{W} establishes \(\mathrm{IR}(G)=\alpha(G)\) in arbitrary part sizes. A selected vertex is \emph{lonely} if it has no selected neighbor and \emph{social} otherwise. An irredundant set requires every social vertex to have an external private neighbor.
+
+\begin{theorem}[Sharp light-part stability]\label{thm:light}
+Fix \(0<p<1/2\), and consider all such products with \(\max_i p_i=p\). Put \(R=\log p/\log(1-p)>1\). For every independent set \(I\) with \(\mu(I)\ge p-\delta\) there is a slab \(D\), of mass \(p-O_p(\delta)\), such that, as \(\delta\downarrow0\),
+\[
+ \mu(I\setminus D)
+ \ \le\ (1-p+o_p(1))(\delta/p)^R .
+ \tag{1}\label{eq:sharp}
+\]
+The error is uniform in the number of factors and their part sizes. The same bound holds for all irredundant sets of mass at least \(p-\delta\) in products with \(d\ge3\). For every rational \(p\in(0,1/2)\) there are examples where the minimum exterior mass over all slabs attains this asymptotic leading term.
+\end{theorem}
+
+Here is the dominant-part analogue. Let \(H=\{i:p_i\ge1/2\}\ne\varnothing\), and assume each \(i\in H\) has a unique largest part; in particular this holds if every factor has at least three parts. Put \(L=[d]\setminus H\). A bit records membership in the fixed largest part of its factor. For \(x\in\{0,1\}^H\), write \(\bar x=1-x\) and \(a_x=\mu_{(p_i)_{i\in H}}(\{x\})\). Let
+\[
+ M=\sum_{\{x,\bar x\}}\max(a_x,a_{\bar x}),\quad
+ A=\max\left(1,\max_{i\in H}\frac{2p_i}{p_i-p_{i,2}}\right),\quad
+ \Delta=\min_{\{x,\bar x\}:\ a_x\ne a_{\bar x}}
+          \frac{|a_x-a_{\bar x}|}{a_x+a_{\bar x}},
+ \tag{2}\label{eq:params}
+\]
+where \(p_{i,2}\) is the second-largest part proportion. If \(L\ne\varnothing\), set \(\gamma=\min_{i\in L}(1/2-p_i)>0\). A heavy-coordinate family is the lift of an increasing self-dual subset of \(\{0,1\}^H\); self-dual means containing exactly one bit string from each complementary pair.
+
+\begin{theorem}[Dominant structure and stability]\label{thm:heavy}
+The maximum independent mass is \(M\). All maximum independent sets are heavy-coordinate families which select the larger-mass member of every unequal complementary pair. Choices on tied pairs must be increasing and self-dual, and these are the only restrictions.
+
+If \(I\) is independent with \(M-\mu(I)=\delta\), it is within \(C\delta\) in symmetric difference of an exact maximizer, where one may take
+\[
+ C=\max\{A,\ 1+\coth(2\gamma),\ \Delta^{-1}\}.
+\]
+Omit the middle term when \(L\) is empty and the last term when there are no unequal pairs. Without \(\Delta\), there exists a heavy-coordinate family \(D\) of mass at least \(M-2\delta\) with \(\mu(I\triangle D)\le \max\{A,1+\coth(2\gamma)\}\delta\), with the same convention. The conclusions with adjusted constants hold for irredundant sets if \(d\ge3\) and all factors have at least three parts.
+\end{theorem}
+
+\section{Reduction and reverse compression}
+Saturating a selected part-word cell adds all vertices with that part word and preserves independence. We therefore work on part words with the product measure of the part proportions. Order each factor's parts nonincreasingly by mass, starting with label \(0\). Compression in coordinate \(i\) replaces each fiber by the initial segment of the same cardinality. It increases total mass weakly. For two adjacent backgrounds (differing in every other coordinate), two nonempty independent fibers must both be singletons carrying the same label, so compression preserves independence. Each compression preserves downward closure in every previously compressed coordinate because nested fibers have ordered cardinalities. Thus one sweep gives a downset of part words.
+
+Fill each support cell of this downset (the support consists of the nonzero coordinates). This preserves independence: if two supports cover all coordinates, downward closure produces disjoint complementary supports and hence adjacent \(0/1\) words. Consequently after filling, the sets of coordinates with bit \(1\) meaning largest-part membership form an increasing intersecting Boolean family. Extend it to an increasing self-dual intersecting family: an inclusion-maximal increasing intersecting family contains exactly one from each complementary pair, since if neither is present one may add a member of such a pair and its supersets without creating disjoint members. These increments preserve independence in the lifted graph. Denote the final family by \(F\).
+
+The following elementary reversal rule will be used repeatedly. If the comparison family has an entire or empty fiber in the compressed coordinate, reversing compression increases its symmetric-difference distance by at most the mass gained by compression. If the comparison fiber is the singleton \(\{0\}\) and part \(0\) is uniquely largest, the distance increases by at most \(2p_i/(p_i-p_{i,2})\) times the compression gain. Indeed, if the original fiber contains \(0\) the overlap is unchanged, and if it does not but is nonempty the gain of moving its largest element into \(0\) is at least \(p_i-p_{i,2}\); overlap increases by at most \(p_i\). Apply this fiberwise and integrate. All saturation, filling, completion and compression gains together are at most the initial deficit from the maximum mass.
+
+\section{Light factors: locating a slab}
+In this section \(p_i\le p<1/2\). The homogeneous \(p\)-biased measure of \(F\) is at least its heterogeneous measure by monotonicity, and at most \(p\) by the biased intersection theorem. This proves the bound \(p\) for independence, attained by a largest slab. Friedgut's biased intersection stability theorem \cite{F} gives a coordinate \(i\) and a dictatorship \(D_i=\{x:x_i=1\}\) with \(\mu_p(F\triangle D_i)=O_p(\delta)\). This use concerns the Boolean cube after compression, not the original part labels.
+
+To transfer to the heterogeneous product, couple the other coordinates below their homogeneous counterparts. The probability of \(F\) with \(x_i=0\) is then at most \((1-p_i)/(1-p)\) times the homogeneous false-positive mass. Since the heterogeneous mass of \(F\) is at least \(p-\delta\), this shows \(p_i\ge p-O_p(\delta)\) and gives \(\mu_{\vec p}(F\triangle D_i)=O_p(\delta)\). The filled and completed family differs in mass from the final compressed family by at most \(\delta\). Undo the compressions later than \(i\) using the reversal rule for full and empty fibers. Just after the \(i\)-compression the word family is therefore at distance \(O_p(\delta)\) from the slab fixing its label \(0\).
+
+To undo the decisive compression even with tied largest parts, we use an expansion argument on the background graph. Here is a coupling valid in each background factor, for an arbitrary part distribution \(w=(w_a)_a\), \(\max_a w_a\le p\). Let \(c=1-2p\); start symmetric off-diagonal joint masses \(c w_a w_b\) for \(a\ne b\). The remaining row demands \(r_a=w_a[1-c(1-w_a)]\) have sum at least \(1-c\), and each is at most \(p=(1-c)/2\). They can be filled by a symmetric off-diagonal coupling: partition a circle into intervals of these residual masses, then translate by half its circumference. No interval has length exceeding half. Thus the reversible transition \(P\) supported on unequal parts has \(P_{ab}\ge c w_b\) for \(a\ne b\). Then \(P^2_{ab}\ge c^3 w_b\), by using intermediates other than \(a,b\) (also valid on the diagonal). The nonconstant eigenvalues of \(P\) have absolute value at most \(\sqrt{1-c^3}\); tensoring retains this bound because the eigenvalues of a tensor product multiply. Write \(\kappa=1-\sqrt{1-c^3}>0\).
+
+Before \(i\)-compression, label each nonempty background fiber by a heaviest part that it contains. Different labels among nonempty fibers cannot be adjacent in the background graph: adjacent backgrounds force both fibers to be the same singleton. Empty background mass \(e\) is \(O_p(\delta)\), because each empty fiber misses mass \(p_i\ge p-O_p(\delta)\) in the comparison slab just after compression. If \(x_a\) denotes background mass with label \(a\), the spectral Poincar\'e inequality gives flow from label \(a\) to its complement at least \(\kappa x_a(1-x_a)\). These flows land only in the empty region, so their sum is at most \(e\). Hence
+\[
+      (1-\max_a x_a)(1-e)\le e/\kappa.
+\]
+There is one label on background mass \(1-O_p(\delta)\). On those backgrounds the excess outside that label is at most the post-compression excess outside \(0\): every original sorted fiber weight is bounded by the corresponding sorted initial-segment weight, and this remains true after dropping the first weight from both sides. All remaining backgrounds have total mass \(O_p(\delta)\). This recovers an actual slab \(D\) with exterior mass \(O_p(\delta)\), and reversing the earlier, non-\(i\) compressions costs at most their total gain. Returning from saturation cannot increase exterior mass; the slab mass \(q\) lies between \(\mu(I)-\mu(I\setminus D)\) and \(p\). A single factor has the conclusion directly, without a background coupling.
+
+\section{The sharp exterior exponent and irredundance}
+The neighborhood bound needed below is \(\mu(N(B))\ge\mu(B)^\zeta\), with \(\zeta=\log(1-p)/\log p\in(0,1)\), for any background set \(B\). Here \(N(B)\) is the union of open neighborhoods, not the external boundary. This is the low-bias specialization of the Alon--Defant Boolean boundary reduction \cite[Section 4]{AD}. Indeed after compression and filling one compares increasing-family measures under \((p_j)\) and \((1-p_j)\). Monotonicity reduces to homogeneous \(p\) and \(1-p\). Inducting over two slices reduces the power comparison to
+\[
+       p x^\zeta+1-p\ge ((1-p)x+p)^\zeta,\quad 0\le x\le1 .
+\]
+The endpoints agree, and the derivative of the difference changes sign at most once, from positive to negative, as \(x/((1-p)x+p)\) increases and \(\zeta-1<0\). This proves the stated bound.
+
+Let \(B\) consist of backgrounds of \(I\setminus D\) and put \(t=\mu(I\setminus D)\). The part fixed by \(D\) has mass \(q\), and no background of \(D\cap I\) can lie in \(N(B)\). Thus
+\[
+ q\bigl(t/(1-q)\bigr)^\zeta \le q-\mu(I)+t\le\delta+t .
+\]
+The initial \(t=O_p(\delta)\) gives \(t=O_p(\delta^R)\); substituting \(q=p-O_p(\delta)\) back proves \eqref{eq:sharp}.
+
+We next record consequences of the proof of irredundance in \cite{W}. For an irredundant selected set let \(U\) be its social vertices, and write \(D_0=\alpha(G)-|S|\) for its \emph{unnormalized} deficit. In the mixed lonely/social case, compress the lonely part and let \(m_0\) be the number of unresolved complementary support pairs. The tensor rank bound in \cite{W} gives \(|U|\le2m_0\). Complementary completion adds \(m_0\) distinct supports, each of weight at least \(2\) as every factor has at least three parts, and at most \(d\) of them are singletons. Force the larger member of one unresolved pair first by adding its down-closure; its size is at least \(\lceil d/2\rceil\) and it has weight at least \(2^{\lceil d/2\rceil}\). This operation is permitted because the original downset omitted its complement and the chosen support is proper. Consequently
+\[
+ D_0\ge\max\{2^{\lceil d/2\rceil}-2,\ 
+            |U|-2d+2^{\lceil d/2\rceil}-4\}.
+ \tag{3}
+\]
+For \(d=3,\dots,8\) this bounds \(|U|\le5D_0\) (evaluate the two affine branches); for \(d\ge9\) it gives \(|U|\le D_0\). If all vertices are social, \(|U|\le2^d\) by the same tensor rank bound and \(\alpha(G)\ge3^{d-1}\) by a slab, so \(|U|\le8D_0\) for \(d\ge3\). Thus the lonely independent set has mass at least the maximum less \(9\delta\). The stability just proved locates a slab near it. Since all its lonely vertices are nonadjacent to \emph{every} selected vertex, the same neighborhood inequality bounds the whole selected set's exterior mass by \(O_p(\delta^R)\).
+
+To get the sharp leading constant for irredundance, in fact \(|U|/D_0\to0\) as \(d\to\infty\), uniformly when \(D_0>0\). It holds in the pure-social case by the two exponential bounds. In the mixed case, if \(m_0\le2^{d/3}\), use the first term of (3). If \(m_0>2^{d/3}\), at most \(2^{d/4}\) supports have size below \(\lfloor d/32\rfloor\) by the elementary binomial entropy estimate. Hence at least half the new supports have weight at least \(2^{\lfloor d/32\rfloor}\) for large \(d\), yielding \(D_0\ge m_0(2^{\lfloor d/32\rfloor-1}-2)\). For bounded \(d\), any nonzero exterior mass and the bound \(O_p(\delta^R)\) force \(|V(G)|\gtrsim_p\delta^{-R}\); thus \(D_0=\delta |V(G)|\to\infty\) while \(|U|\le2^d\). Combining the two regimes shows that \(\mu(U)=o_p(\delta)\) whenever the exterior mass is nonzero. The slab misses at most \(\delta+\mu(U)+O_p(\delta^R)\) of lonely mass inside it, so applying the boundary bound once more proves the same \eqref{eq:sharp} for the whole irredundant set.
+
+Sharpness: take factors with largest-part mass \(p\); fix a slab in one coordinate, and let \(B\) require membership in the largest parts of \(k\) other coordinates. Remove from the slab the backgrounds in \(N(B)\), and add all vertices outside the slab whose backgrounds lie in \(B\). This is independent. The deficit is \(p(1-p)^k-(1-p)p^k\), and the exterior mass is \((1-p)p^k\). The starting slab uniquely minimizes exterior mass for large \(k\), since other-coordinate slabs omit at least \(p(1-p)-o(1)\) of the starting slab, while disjoint same-coordinate slabs omit \(p-o(1)\). This proves sharpness. Rational \(p\) is realizable by splitting the remaining mass among enough smaller parts.
+
+\section{Dominant factors and the gap obstruction}
+Write \(\theta_x\) for the measure of the slice \(F(x,\cdot)\) under fair independent light bits, and \(b_x\) for its true light measure. Monotonicity gives \(\theta_x\ge b_x\), and self-duality gives \(\theta_x+\theta_{\bar x}=1\). The fair-light mass is therefore at most \(M\) in \eqref{eq:params}. The larger-mass choices form an increasing self-dual family after breaking ties by membership in a fixed coordinate: the log ratio \(\log(a_x/a_{\bar x})\) is increasing and changes sign under complementation. Thus \(M\) is attained. Decompose the deficit into three nonnegative terms:
+\[
+    \delta=\delta_0+\delta_L+\delta_H,\quad
+    \delta_0=\mu(F)-\mu(I),\quad
+    \delta_L=\sum_x a_x(\theta_x-b_x),\quad
+    \delta_H=M-\sum_x a_x\theta_x .
+\]
+
+For an increasing slice, interpolate its light biases linearly to \(1/2\). Its measure \(u(t)\) satisfies \(u'(t)\ge4\gamma u(t)(1-u(t))\) by Russo's formula and the product variance inequality
+\(\mathrm{Var}(f)\le\sum_j p_j(t)(1-p_j(t))\mathrm{Inf}_j(f)\). Integrating the logit (or handling constant slices directly) gives
+\[
+        \theta_x-b_x\ge\tanh(2\gamma)\min(\theta_x,1-\theta_x).
+\tag{4}
+\]
+At unequal pairs choose the larger-mass member; on tied pairs round by \(\theta_x>1/2\), with \(\theta_x=1/2\) broken by a fixed coordinate. The result is increasing and self-dual: \(\theta_x\) is increasing; the strict-side choices depend on an increasing log ratio; the fixed-coordinate rule is increasing and respects complements. At an unequal pair with larger-mass member \(x\), the contribution to \(\delta_H\) is \((a_x-a_{\bar x})(1-\theta_x)\), and the fair-light distance to the prescribed choice is \((a_x+a_{\bar x})(1-\theta_x)\). The sum is bounded by \(\delta_H/\Delta\). At tied pairs use (4), and passing from fair to true light adds at most \(\delta_L\) to the distance from any heavy-only family. This gives distance at most \((1+\coth(2\gamma))\delta_L+\Delta^{-1}\delta_H\) from \(F\). All compression reversals and fill/saturation changes cost at most \(A\delta_0\), by the fiber rule (light fibers are full or empty). When \(\delta=0\) this proves the full classification. If \(L\) is empty, slices are already constant and the corresponding term is absent.
+
+To avoid a margin assumption, use the same \(\theta_x>1/2\) rounding on \emph{all} pairs. The resulting heavy family is within \((1+\coth(2\gamma))\delta_L\) of \(F\) in true measure, by (4). A choice of smaller-mass member on an unequal pair costs \(a_x-a_{\bar x}\), while \(\delta_H\) paid at least half this amount, so its deficit is at most \(2\delta_H\). For irredundant sets apply these estimates to the lonely independent set using (3) and add at most \(8\delta\) social mass to the distance.
+
+A uniform bound towards exact maximizers independent of score gaps is impossible. Use three factors with uniquely largest parts \(p_1=p_2=3/5\), \(p_3>9/13\) tending down to \(9/13\) through rationals. The maximum heavy family is the third dictatorship, since its log odds strictly exceed the sum of the other two. The majority family switches only the pair \(110,001\): its deficit tends to zero but the combined mass of those two cells tends to a positive number. All examples can be taken with at least three parts per factor. This also illustrates why the heavy conclusion is not a universal single-slab theorem.
+
+
+\section{Balanced bipartite factors}
+The sole way a dominant factor fails to have a unique largest part is to have exactly two parts of equal size. These factors have a different, but explicit, structure rather than a missing case. Let \(B_0\ne\varnothing\) denote these factors and \(H'=H\setminus B_0\). A pattern \(s\in\{0,1\}^{B_0}\) in these coordinates has edges only to its complementary pattern \(\bar s\). Thus each pair \(\{s,\bar s\}\) can be treated separately; its two sides have equal conditional mass. There are no constraints between different pairs.
+
+Within this pair, let \(a_h\) denote the heavy-atom weight on \(H'\). The exact conditional maximum is \(\frac12\sum_h\max(a_h,a_{\bar h})\), including \(1/2\) if \(H'\) is empty (then \(h=\bar h\) is the empty string). All maximizers are as follows: on each side take an increasing family \(T_s\) or \(T_{\bar s}\) of \(H'\)-bits; these are \emph{cross-dual}, so \(T_{\bar s}=\{h:\bar h\notin T_s\}\). On each side every strictly favored \(h\) is required, and every strictly disfavored \(h\) is absent. The remaining choices are just the increasing cross-dual tie rule. When \(H'\) is empty each pair chooses a whole side.
+
+To prove this, saturate each side, compress the other coordinates and fill support cells as in the single-family argument. These operations preserve \emph{cross}-independence: only fibers on opposite sides need checking, and the same singleton and complementary-support arguments apply to them. The resulting increasing Boolean families are cross-intersecting and consequently may be completed to cross-dual families: keep the first family and enlarge the second to its complement dual. With fair light bits their slice masses satisfy \(\theta_s(h)+\theta_{\bar s}(\bar h)=1\), and their true slice masses are bounded above by the fair ones. Combine each term \(a_h\theta_s(h)+a_{\bar h}\theta_{\bar s}(\bar h)\) and divide the sum by two. The resulting bound is attained by the specified cross-dual choices. Equality forces all light slices to be constant by (4), and undoing the other compressions costs nothing by the top-part uniqueness on \(H'\).
+
+The estimates of Theorem \ref{thm:heavy} also hold conditionally in each pair, with \(H'\) used in \eqref{eq:params} (take \(A=1\) if \(H'\) is empty). In the rounding step, paired slice means on the two sides are complementary at \(h,\bar h\). When both means equal \(1/2\), favor the same designated side of the pair throughout; this respects cross-duality and monotonicity in \(H'\). Then (4), the unequal-pair margin, and the same reverse-compression inequalities apply, all with the common factor of \(1/2\) for the conditional side weights. Summing over pairs gives the claimed global estimates. The no-margin alternative rounds every pair in the same way and again has deficit at most twice the original deficit. This completes the independent-set treatment for arbitrary part sizes and all mixtures of bipartite and nonbipartite factors.
+
+\begin{thebibliography}{9}
+\bibitem{AD} N. Alon and C. Defant, Isoperimetry, stability, and irredundance in direct products, Discrete Math. 343 (2020), 111902, \href{https://arxiv.org/abs/1904.02595}{arXiv:1904.02595}.
+\bibitem{F} E. Friedgut, On the measure of intersecting families, uniqueness and stability, Combinatorica 28 (2008), 503--528, \href{https://doi.org/10.1007/s00493-008-2318-9}{doi:10.1007/s00493-008-2318-9}.
+\bibitem{W} X. Wang, Upper irredundance in products of complete multipartite graphs, \href{https://github.com/vexpaer/justsomepaper/releases/tag/alon-defant-multipartite-irredundance-v1.1.0}{GitHub v1.1.0}.
+\end{thebibliography}
+\end{document}

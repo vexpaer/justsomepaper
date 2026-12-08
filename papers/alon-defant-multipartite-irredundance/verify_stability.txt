@@ -1,0 +1,6 @@
+160 exact weighted reversible couplings, two-step minorizations, and forbidden diagonals
+90 maximal independent word sets enumerated; 7 weight profiles; 13 optimal structures, including 2 pure tie regimes
+200 independent heterogeneous light-bias interpolation checks
+Rank-slack constant and pure-social comparisons checked through dimension 49
+Sharp exterior perturbation examples and positive-distance near-tie obstruction verified
+1936 maximal sets checked with two balanced bipartite factors and cross-dual extremizers

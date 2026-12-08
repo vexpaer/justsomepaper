@@ -10,3 +10,7 @@ For every finite direct product of complete multipartite graphs, including arbit
 - Build the PDF with `pdflatex paper.tex` twice, or `tectonic paper.tex`.
 
 The first-public-proof assessment is provisional, not a claim of peer review or exhaustive priority. The proof credits Alon–Defant's previous rank bound and Boolean reduction explicitly.
+
+## v1.2.0: sharp stability without balanced part sizes
+
+The [companion manuscript](stability.tex) proves a dimension-free analogue of Alon–Defant's Theorem 1.7 for arbitrary part sizes in the light regime (every largest part is below half), with the sharp exterior exponent and leading constant. The same sharp exterior estimate holds for near-maximum irredundant sets. When dominant parts are present, including balanced bipartite factors, it classifies maximum independent sets, proves quantitative stability, and exhibits a near-tie obstruction to a gap-independent exact-maximizer estimate. [Stability replay](verify_stability.py) corroborates the finite checks.

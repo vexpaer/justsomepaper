@@ -1392,17 +1392,17 @@
     "papers/alon-defant-multipartite-irredundance": {
       "grade": "O",
       "assessment": "provisional",
-      "preliminary_total": 90,
+      "preliminary_total": 93,
       "dimensions": {
-        "difficulty": 22,
-        "originality": 23,
+        "difficulty": 23,
+        "originality": 24,
         "importance": 18,
-        "reach": 14,
+        "reach": 15,
         "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "Full proof of the published unbalanced Alon–Defant conjecture using private-neighbor rank quotients and rank-preserving Boolean completion; all 37 balanced residual cases, strict replacement, exact parameter formula, and dominant-part boundary profile. No credit for earlier rank bound or classical low-bias result.",
-      "total": 90,
+      "basis": "Full proof of the published unbalanced Alon–Defant conjecture and remaining balanced cases, exact mixed vertex profile, and sharp unbalanced stability for independent and irredundant sets with dominant-factor extremizer classification. Credits the earlier rank and biased stability results.",
+      "total": 93,
       "gate_checks": {
         "E": true,
         "A": true,
@@ -1413,10 +1413,12 @@
         "https://arxiv.org/abs/1809.04769",
         "https://arxiv.org/abs/1708.01305",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/paper.tex",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/RATING.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/stability.tex",
+        "https://doi.org/10.1007/s00493-008-2318-9"
       ],
       "assessment_date": "2026-12-08",
-      "assessment_scope": "Finite direct products with arbitrary, potentially unequal multipartite part sizes. Complete mathematical proof, not Lean-formalized; priority provisional."
+      "assessment_scope": "Finite direct products of complete multipartite factors, including unbalanced part sizes. Quantitative stability states its regime and gap parameters explicitly. Complete mathematical proof; not Lean-formalized; provisional priority."
     },
     "papers/barry-hall-wayne-vortex-instability": {
       "grade": "D",

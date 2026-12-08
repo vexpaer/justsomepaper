@@ -10,7 +10,7 @@ This register preserves the repository's recorded priority assessments and attri
 
 - [Thanatipanonda–Wong 2018 n=4 floor sum lower bound](papers/thanatipanonda-wong-floor-sums-n4/): mathematics 🟡 provisional first all-modulus lower-bound proof; Lean 🟡 provisional first formalization of the scoped theorem. General Conjecture 17 global extrema and equality classification not established. See project README for source errata and the 2025 follow-up.
 
-- [Alon–Defant — upper irredundance of arbitrary multipartite graph products](papers/alon-defant-multipartite-irredundance/PRIORITY.md): mathematics 🟡 provisional first full proof of Conjecture 1.2, including Burcroff’s 37 residual balanced cases; no Lean artifact or formalization-priority claim.
+- [Alon–Defant — upper irredundance of arbitrary multipartite graph products](papers/alon-defant-multipartite-irredundance/PRIORITY.md): mathematics 🟡 provisional first full proof of Conjecture 1.2, including Burcroff’s 37 residual balanced cases; no Lean artifact or formalization-priority claim. v1.2.0 addresses their unbalanced stability question: sharp light-factor exterior asymptotic and mixed/neutral-bipartite extremizer stability.
 
 - [Shallit 2021 — tail Beatty Frobenius conjecture](papers/shallit-beatty-frobenius/PRIORITY.md): mathematics 🟡 provisional first full irrational-slope limit and bounded-error strengthening; Lean 🟡 provisional first complete formalization. Wythoff special cases and prior sumset results credited.
 

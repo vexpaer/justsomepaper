@@ -23,19 +23,24 @@ jobs:
           diff -u verify.txt replay.txt
           python3 verify_mixed.py > mixed-replay.txt
           diff -u verify_mixed.txt mixed-replay.txt
+          python3 verify_stability.py > stability-replay.txt
+          diff -u verify_stability.txt stability-replay.txt
       - name: Build the manuscript
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq texlive-latex-recommended
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
-          zip -q alon-defant-multipartite-irredundance-v1.1.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex proof.md mixed-profile.md verify.py verify.txt verify_mixed.py verify_mixed.txt
+          pdflatex -interaction=nonstopmode -halt-on-error stability.tex
+          pdflatex -interaction=nonstopmode -halt-on-error stability.tex
+          zip -q alon-defant-multipartite-irredundance-v1.2.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex proof.md mixed-profile.md verify.py verify.txt verify_mixed.py verify_mixed.txt stability.tex verify_stability.py verify_stability.txt
       - uses: actions/upload-artifact@v4
         with:
           name: alon-defant-multipartite-irredundance
           path: |
             papers/alon-defant-multipartite-irredundance/paper.pdf
-            papers/alon-defant-multipartite-irredundance/alon-defant-multipartite-irredundance-v1.1.0.zip
+            papers/alon-defant-multipartite-irredundance/stability.pdf
+            papers/alon-defant-multipartite-irredundance/alon-defant-multipartite-irredundance-v1.2.0.zip
           if-no-files-found: error
   release:
     needs: verify
@@ -47,11 +52,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: alon-defant-multipartite-irredundance
-      - name: Publish version 1.1.0
+      - name: Publish version 1.2.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=alon-defant-multipartite-irredundance-v1.1.0
+          tag=alon-defant-multipartite-irredundance-v1.2.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" paper.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Upper irredundance in multipartite graph products v1.1.0" --notes "Adds the exact mixed open-neighborhood profile beyond the Alon–Defant folding condition, a volume-feasible additive approximation, and robustness under vertex deletions. Includes the proof of Conjecture 1.2 and deterministic finite checks; not Lean-formalized. Priority remains provisional."
+          gh release create "$tag" paper.pdf stability.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Upper irredundance in multipartite graph products v1.2.0" --notes "Adds sharp independent and irredundant stability for unbalanced light-factor products and dominant-factor classification and stability. Includes the proof of Conjecture 1.2 and the exact mixed open-neighborhood profile, with both PDFs, sources and deterministic replays. Not Lean-formalized; priority provisional."

@@ -5134,7 +5134,7 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/RATING.md"
       ],
       "assessment_date": "2026-12-07",
-      "assessment_scope": "Complete complex qutrit theorem, all positive copy counts; mathematical proof, no Lean claim, provisional priority."
+      "assessment_scope": "Complete complex qutrit theorem, all positive copy counts; pure Lean 4.33.1 formally verifies the algebraic, SU(3) representation-theoretic, and supermultiplicative core (190 theorems, 0 sorry, standard axioms only, local build: Schmidt parity bound, equivariant contraction M(det) & M(det'(U)[HU]), variance gate & separable v<=1/4, exact Gell-Mann Casimir & Sym^2(su(3)) minimal polynomial yielding w^T F w <= (3/4)||w||^2, algebraic third moment 128 C(s)^2 <= 1, Archimedean supermultiplicativity upgrade, and Theorem 1 / Section 5 channel norms & Levi-Civita isometry); Banach's theorem, Haar integration/Schur orthogonality, SVD reduction, compactness/de Finetti Lemma 4, and twirling remain in paper.tex; provisional priority."
     },
     "papers/rfcs-projective-systems": {
       "grade": "P",

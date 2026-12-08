@@ -104,3 +104,6 @@ name = "QutritFramePair"
 
 [[lean_lib]]
 name = "QutritCasimirTrace"
+
+[[lean_lib]]
+name = "QutritSymmetricSum"

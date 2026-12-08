@@ -78,7 +78,11 @@ theorem frame_trace_reverse (E : HermFrame) (i j k : Fin 8) :
     Matrix.trace (E.e i*E.e k*E.e j)=star (Matrix.trace (E.e i*E.e j*E.e k)) := by
   rw [← Matrix.trace_conjTranspose,Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,
     E.herm,E.herm,E.herm]
-  rw [← Matrix.mul_assoc (E.e j) (E.e i) (E.e k),Matrix.trace_mul_comm]
+  -- Use cyclicity twice with explicit factors.
+  calc
+    _ = Matrix.trace (E.e j*(E.e i*E.e k)) := Matrix.trace_mul_comm _ _
+    _ = Matrix.trace ((E.e j*E.e i)*E.e k) := by rw [Matrix.mul_assoc]
+    _ = Matrix.trace (E.e k*(E.e j*E.e i)) := Matrix.trace_mul_comm _ _
 
 theorem frameD_swap12 (E : HermFrame) (i j k : Fin 8) :
     frameD E i j k=frameD E j i k := by
@@ -144,7 +148,7 @@ theorem frameDF_pair_relation (E : HermFrame) (i j : Fin 8) :
   rw [hxx,hyy,hr] at hpol
   have hpolR := congrArg Complex.re hpol
   have hpq : 4*p+2*q=1+2*r^2 := by
-    simpa [p,q,Complex.add_re,Complex.mul_re,Complex.ofReal_pow,Complex.ofReal_re,
+    simpa [p,q,Complex.add_re,Complex.mul_re,← Complex.ofReal_pow,Complex.ofReal_re,
       Complex.ofReal_im] using hpolR
   simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,← pow_two] at hn hqr'
   linarith only [hn,hqr',hpq]

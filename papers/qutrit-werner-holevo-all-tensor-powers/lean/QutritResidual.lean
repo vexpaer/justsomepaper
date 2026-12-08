@@ -164,33 +164,43 @@ theorem cubic_kernel_columns_quadratic_integral (T : CubicCoeffs)
       (fun r s t => (U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c)
       (fun r s t => cubic_kernel_row12 T hT hM r s t a b c)
       (fun r s t => cubic_kernel_row23 T hT hM r s t a b c)
-    have h' := congrArg (fun z => star (U:U3Matrix).det*z*
-      star ((U:U3Matrix) i p)*(U:U3Matrix) j q) h
-    dsimp [f,g]
-    simp only [Finset.mul_sum,Finset.sum_mul] at h' ⊢
-    -- Normalize scalar products after expanding the same finite sums.
-    have heq := h'.symm
-    -- Keep the two sides separate to avoid rewriting unrelated sums.
-    trans (∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
-      star (U:U3Matrix).det*(6*(T (r,a) (s,b) (t,c)*
-        ((U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c)))*
-        star ((U:U3Matrix) i p)*(U:U3Matrix) j q)
-    · apply Finset.sum_congr rfl
-      intro r _
-      apply Finset.sum_congr rfl
-      intro s _
-      apply Finset.sum_congr rfl
-      intro t _
-      ring
-    rw [heq]
-    all_goals
-      apply Finset.sum_congr rfl
-      intro r _
-      apply Finset.sum_congr rfl
-      intro s _
-      apply Finset.sum_congr rfl
-      intro t _
-      ring
+    let d := star (U:U3Matrix).det*star ((U:U3Matrix) i p)*(U:U3Matrix) j q
+    have hsum : (∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
+      T (r,a) (s,b) (t,c)*symRowProd U a b c r s t)=
+      6*(∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
+        T (r,a) (s,b) (t,c)*((U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c)) := h
+    calc
+      _ = d*(6*(∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
+        T (r,a) (s,b) (t,c)*((U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c))) := by
+        change 6*f U=_
+        have hf : (∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
+          T (r,a) (s,b) (t,c)*(U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c)=
+          ∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
+          T (r,a) (s,b) (t,c)*((U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c) := by
+            apply Finset.sum_congr rfl
+            intro r _
+            apply Finset.sum_congr rfl
+            intro s _
+            apply Finset.sum_congr rfl
+            intro t _
+            ring
+        unfold f
+        rw [hf]
+        dsimp only [d]
+        ring
+      _ = d*(∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
+          T (r,a) (s,b) (t,c)*symRowProd U a b c r s t) := by rw [hsum]
+      _ = _ := by
+        simp only [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro r _
+        apply Finset.sum_congr rfl
+        intro s _
+        apply Finset.sum_congr rfl
+        intro t _
+        change d*(T (r,a) (s,b) (t,c)*symRowProd U a b c r s t)=g r s t U
+        dsimp only [d,g]
+        ring
   have hc (r s t : Fin 3) : Continuous (g r s t) := by
     have hp (r s t : Fin 3) : Continuous (fun U : U3 =>
       (U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c) :=
@@ -211,8 +221,10 @@ theorem cubic_kernel_columns_quadratic_integral (T : CubicCoeffs)
         rw [integral_finsetSum]
         · apply Finset.sum_eq_zero
           intro t _
-          dsimp [g]
-          rw [integral_const_mul,symRowProd_quadratic_integral,mul_zero]
+          change (∫ U, T (r,a) (s,b) (t,c)*(star (U:U3Matrix).det*symRowProd U a b c r s t*star ((U:U3Matrix) i p)*(U:U3Matrix) j q) ∂u3Haar)=0
+          rw [integral_const_mul]
+          have h := symRowProd_quadratic_integral a b c r s t i j p q
+          exact mul_eq_zero_of_right _ h
         · exact fun t _ => hi r s t
       · intro s _
         exact integrable_finsetSum _ (fun t _ => hi r s t)

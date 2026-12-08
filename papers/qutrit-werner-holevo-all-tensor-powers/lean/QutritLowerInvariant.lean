@@ -18,7 +18,7 @@ def bracketLin : LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] LieMatrix where
   map_add' A B := by
     ext C i j
     simp only [LinearMap.add_apply,Matrix.add_apply]
-    change ((A+B)*C-C*(A+B)) i j=(A*C-C*A+B*C-C*B) i j
+    change ((A+B)*C-C*(A+B)) i j=(A*C-C*A) i j+(B*C-C*B) i j
     simp only [Matrix.add_mul,Matrix.mul_add,Matrix.add_apply,Matrix.sub_apply]
     ring
   map_smul' r A := by
@@ -36,7 +36,7 @@ theorem bracketLin_trace (A B : LieMatrix) : Matrix.trace (bracketLin A B)=0 := 
 
 theorem bracketLin_conj (U : U3) (A B : LieMatrix) :
     bracketLin (u3Conj U A) (u3Conj U B)=u3Conj U (bracketLin A B) := by
-  rw [bracketLin_apply,bracketLin_apply,u3Conj_mul,u3Conj_mul]
+  rw [bracketLin_apply,bracketLin_apply,← u3Conj_mul,← u3Conj_mul]
   simp only [u3Conj,Matrix.mul_sub,Matrix.sub_mul]
 
 def bracketLeftIndex (i : Fin 8) : Fin 8 := ![4,2,1,5,0,3,0,2] i

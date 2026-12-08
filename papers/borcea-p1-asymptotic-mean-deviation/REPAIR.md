@@ -4,7 +4,7 @@
 
 ## Mathematical changes
 
-- Corrected normalization, complex projection, reciprocal estimates and the Walsh cutoff to (n+1)/2.
+- Corrected normalization, complex projection, reciprocal estimates and the Walsh cutoff to (n+1)/2. Expanded the Walsh inclusion proof using inverse-disk convexity, and expanded Malamud–Pereira majorization using the compression characteristic polynomial, Schur basis and explicit rectangular weights.
 - Replaced the endpoint argument in Theorem 53 by a scalar logarithmic potential.
 - Established the exact root-median entropy estimate and deletion-product bound, yielding decay exp(-n*rho²/8) for all rho.
 - Replaced the Taylor/sampling argument in Theorem 21g with a uniform squared-chord estimate.
@@ -15,7 +15,7 @@
 
 ## Lean verification
 
-The latest independently observed successful build of the scalar/entropy core is commit `af047e4199a52271011a103f8d6eb23f3213cffc`, [CI run 48062432710](https://github.com/vexpaer/justsomepaper/actions/runs/48062432710). Printed theorem dependencies are only propext, Classical.choice and Quot.sound. The development branch adds complex squared-chord geometry, the two/three-power disk gap and a general chord envelope; these additions require their own successful build.
+The latest independently observed successful full build of the partial core is commit `acd8b27d823571fab286a10e21d3ae40174b5ffc`, [CI run 48066786951](https://github.com/vexpaer/justsomepaper/actions/runs/48066786951). This verifies the complex squared-chord identity, two/three-power disk gap and uniform chord envelope in addition to the scalar and entropy core. Printed theorem dependencies are only propext, Classical.choice and Quot.sound. The new root-deviation lemma also has clean printed dependencies in run 48092279568 (the full build at that revision failed elsewhere). Subsequent bridge additions include finite complex products, actual polynomial derivative evaluation, inverse-disk averaging and Walsh disk inclusion, compression-weight majorization, and an exact BorceaTarget proposition definition. Their corrected builds must be checked separately; a proposition definition is not a proof.
 
 ## Remaining end-to-end obligations
 

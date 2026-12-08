@@ -26,12 +26,12 @@
 
 \begin{document}
 \maketitle
-\noindent\textbf{Repair draft: main theorem not established.} The statements below are retained as research targets pending rigorous proofs of the auxiliary estimates, large-offset regime and full certificate soundness. See \texttt{REPAIR.md}.\par\medskip
+\noindent\textbf{Analytic repair candidate: independent audit and full Lean formalization pending.} The small, compact, and large offset regimes now have explicit analytic arguments replacing the earlier floating-point proof dependencies. See \texttt{REPAIR.md}.\par\medskip
 
 \begin{abstract}
 For a complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge 2$, define its $p$-variance ($1 \le p < \infty$) by $\sigma_p(P) := \inf_{w \in \C} \bigl(\frac{1}{n}\sum_{j=1}^n |z_j - w|^p\bigr)^{1/p}$ and $\sigma_\infty(P) := \inf_{w \in \C} \max_{1 \le j \le n} |z_j - w|$. Borcea's $p$-variance conjectures (Khavinson--Pereira--Putinar--Saff--Shimorin, 2011) assert that for every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ satisfying $|a - \zeta| \le \sigma_p(P)$. By monotonicity of normalized $\ell^p$-norms, the mean deviation case $p=1$ is the strongest member of the entire family ($1 \le p \le \infty$). While Sendov's conjecture ($p=\infty$) and Borcea's quadratic variance conjecture ($p=2$) have been resolved, the case $p=1$ has remained completely open for all $n \ge 4$, including asymptotically for large $n$.
 
-We investigate the claim that Borcea's $p=1$ mean deviation conjecture holds for all complex polynomials of degree $n \ge N_0 := 10^{3500}$. By $\ell^p$-norm monotonicity, this simultaneously establishes Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$, resolving the previously open asymptotic regime $p \in [1, 2)$ and tightening the explicit asymptotic threshold for Sendov's conjecture ($p=\infty$) from $10^{200000}$ to $10^{3500}$. Our proof replaces the Hilbert-space centroid and Schoenberg $L^2$ majorization (which fail in $L^1$) by Malamud--Pereira $L^1$ convex majorization around the geometric median $b$, combined with exact variance-sharpened AM--GM decay, a scale-invariant Path~1 / Path~2 dichotomy, quadratic AM--GM and $L^1$ second-moment inequalities, two-sided integration by parts near $r_1 \to 0^+$, and an IEEE-754 hardware directed-rounding (\texttt{FE\_UPWARD}) C99 interval-arithmetic certification across the compact intermediate range $r_1 \in [0.0005, 40]$. The present repair draft contains unresolved proof obligations; the numerical checks are not an end-to-end mathematical certificate.
+We investigate the claim that Borcea's $p=1$ mean deviation conjecture holds for all complex polynomials of degree $n \ge N_0 := 10^{3500}$. By $\ell^p$-norm monotonicity, this simultaneously establishes Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$, resolving the previously open asymptotic regime $p \in [1, 2)$ and tightening the explicit asymptotic threshold for Sendov's conjecture ($p=\infty$) from $10^{200000}$ to $10^{3500}$. Our proof replaces the Hilbert-space centroid and Schoenberg $L^2$ majorization (which fail in $L^1$) by Malamud--Pereira $L^1$ convex majorization around the geometric median $b$, combined with exact variance-sharpened AM--GM decay, a scale-invariant Path~1 / Path~2 dichotomy, quadratic AM--GM and $L^1$ second-moment inequalities, two-sided integration by parts near $r_1 \to 0^+$, and an IEEE-754 hardware directed-rounding (\texttt{FE\_UPWARD}) C99 interval-arithmetic certification across the compact intermediate range $r_1 \in [0.0005, 40]$. The revised proof uses analytic inequalities, Gaussian integral estimates, and the Grace--Walsh--Szeg\H{o} theorem rather than the earlier floating-point certificates. Independent audit and full Lean formalization remain pending.
 \end{abstract}
 
 \section{Introduction and Main Result}
@@ -136,8 +136,7 @@ If $x=\rho\sqrt{m-1}\ge2$, then $n\rho^2/8\ge x^2/8\ge0.25 x>0.13 x$, so these e
 
 \section{Analytic Closure of the Two Extreme Regimes}
 
-\subsection{Regime 1: Large Offset $r_1 \in [40, (n+1)/2]$ (Theorem~27)}
-For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1 s \le 1 + 2/r_1 \le 1.05$ (the corresponding bound for $r_1^2s$ is $r_1+2$) and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) is intended to eliminate $r_1 \in [40, (n+1)/2]$; this uniform claim remains unproved for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
+\noindent The large-offset proof is given after the compact-range argument, where the common analytic estimates have been established.
 
 \subsection{Regime 0: Small Offset $r_1 \in (0, 0.0005]$ (Theorems~52, 53, 54)}
 We now prove four elementary closed-form inequalities that completely eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
@@ -352,7 +351,7 @@ Thus $|RI-\int_0^6e^{-zu-\gamma u^2/2}du|<3.5\cdot10^{-5}$. By \eqref{eq:E7}, $|
 
 \section{Intermediate range: an analytic replacement for the interval certifiers}
 
-In this section $0.0005\le r=r_1\le40$ and $n\ge10^{3500}$. Write
+In this section $0.0005\le r=r_1\le B:=10^{20}$ and $n\ge10^{3500}$. Write
 \[
 v_k=cq_k,\quad p=\frac1m\sum_kv_k,\quad A=\RePart p,\quad
 S=\frac1m\sum_k|v_k|^2=r^2s,\quad Z=mp,\quad R=\sqrt{mS}.
@@ -385,7 +384,7 @@ This yields the moment bounds. For the envelope apply the logarithmic tangent es
 A zero factor is handled directly on exponentiating, and endpoints follow by continuity. Multiply the pointwise exponential bounds.
 \end{proof}
 
-In particular $10^{-7}<S\le1600$, and hence with $\lambda=10^{-11}$,
+In particular $10^{-7}<S\le B^2$, and hence with $\lambda=10^{-50}$,
 \begin{equation}\label{eq:compact-envelope}
 |F(t)|\le e^{-\lambda m\min(t^2,t(1-t))}.
 \end{equation}
@@ -397,7 +396,7 @@ follows from $\log|1-tv_k|\le -t\RePart v_k+t^2|v_k|^2/2$, including zero factor
 \begin{equation}\label{eq:W-compact}
 |W-Z|\le2R^2t,\qquad |W'|\le4R^2 .
 \end{equation}
-We use explicit but deliberately loose estimates justified by $m>10^{3000}$: for any $c_0\ge10^{-100}$ and integer $0\le j\le10$, $m^j e^{-c_0m}<10^{-1000}$, since $e^{c_0m}\ge(c_0m)^{j+1}/(j+1)!$.
+We use explicit but deliberately loose estimates justified by $m>10^{3400}$: for any $c_0\ge10^{-150}$ and integer $0\le j\le10$, $m^j e^{-c_0m}<10^{-1700}$, since $e^{c_0m}\ge(c_0m)^{j+1}/(j+1)!$.
 
 \begin{lemma}[Small mean projection on the compact range]\label{lem:compact-smallA}
 A normalized counterexample cannot satisfy $A\le S/[100(1+r)]$.
@@ -405,53 +404,53 @@ A normalized counterexample cannot satisfy $A\le S/[100(1+r)]$.
 \begin{proof}
 The preceding lemma gives $V\ge0.98S$, $\RePart\Gamma\ge0.96R^2$, and
 \[
-|F(t)|\le e^{-0.00025R^2t^2},\qquad
+|F(t)|\le e^{-10^{-42}R^2t^2},\qquad
 |p|^2\le0.0201S.
 \]
 Indeed $(\ImPart p)^2\le2(1+r)A\le0.02S$ and $A^2/S\le S/[10^4(1+r)^2]\le0.0001$. Thus by \eqref{eq:E7}, $|ZI|\le0.142\,r e^{1-r}s^{(m+1)/2}<0.142$.
 
-Put $z=Z/R$, $\gamma=\Gamma/R^2$, $M=10^7$. If $|z|\ge M$, apply the two-step identity used in Theorem~\ref{thm:t54} on $[0,1/80]$ using \eqref{eq:W-compact}. The two integrals in its error bound are at most
+Put $z=Z/R$, $\gamma=\Gamma/R^2$, $M=10^{66}$. If $|z|\ge M$, apply the two-step identity used in Theorem~\ref{thm:t54} on $[0,1/(2B)]$ using \eqref{eq:W-compact}. The two integrals in its error bound are at most
 \[
-4R^2\int_0^\infty e^{-0.00025R^2t^2}dt+
-4R^4\int_0^\infty t^2e^{-0.00025R^2t^2}dt<5\cdot10^5R.
+4R^2\int_0^\infty e^{-10^{-42}R^2t^2}dt+
+4R^4\int_0^\infty t^2e^{-10^{-42}R^2t^2}dt<10^{64}R.
 \]
-The endpoint errors and $|Z|\int_{1/80}^1|F|$ are smaller than $10^{-1000}$ using the Gaussian envelope and $R^2=mS>10^{-7}m$. Consequently $|ZI-1|<0.051$, a contradiction.
+The endpoint errors and $|Z|\int_{1/(2B)}^1|F|$ are smaller than $10^{-1000}$ using the Gaussian envelope and $R^2=mS>10^{-7}m$. Consequently $|ZI-1|<0.011$, a contradiction.
 
-If $|z|<M$, set $U=10^5$. On $[0,U]$ the rescaled log expansion is
+If $|z|<M$, set $U=10^{24}$. On $[0,U]$ the rescaled log expansion is
 \[
 F(u/R)=\exp(-zu-\gamma u^2/2+E(u)),\quad
-|E(u)|\le\frac{40u^3}{3R(1-40U/R)}<40u^3/R .
+|E(u)|\le\frac{Bu^3}{3R(1-BU/R)}<Bu^3/R .
 \]
-This uses $\sum |v_k|^3\le40R^2$. Since $R>10^{1496}$, the integrated approximation error is less than $80U^4/R<10^{-1000}$. The scaled tails of both integrals are less than $10^{-1000}$ by their Gaussian envelopes. For $|z|\le10$ the proof of Lemma~\ref{lem:gaussian} gives the infinite Gaussian integral modulus greater than $1.7\cdot10^{-4}$. For $10<|z|<M$, integration by parts twice for $g(u)=e^{-\gamma u^2/2}$ (with $g'(0)=0$) gives
+This uses $\sum |v_k|^3\le BR^2$. Since $R>10^{1696}$, the integrated approximation error is less than $2BU^4/R<10^{-1000}$. The scaled tails of both integrals are less than $10^{-1000}$ by their Gaussian envelopes. For $|z|\le10$ the proof of Lemma~\ref{lem:gaussian} gives the infinite Gaussian integral modulus greater than $1.7\cdot10^{-4}$. For $10<|z|<M$, integration by parts twice for $g(u)=e^{-\gamma u^2/2}$ (with $g'(0)=0$) gives
 \[
 \left|z\int_0^\infty e^{-zu}g(u)du-1\right|
 \le |z|^{-1}\int_0^\infty(1+u^2)e^{-0.48u^2}du<4/|z|.
 \]
-Thus in either case $|RI|>5\cdot10^{-8}$. But \eqref{eq:E7} gives $|RI|\le40e/\sqrt n$, a contradiction.
+Thus in either case $|RI|>5\cdot10^{-67}$. But \eqref{eq:E7} gives $|RI|\leBe/\sqrt n$, a contradiction.
 \end{proof}
 
 \begin{lemma}[Large mean projection, first-order approximation]\label{lem:compact-largeA}
 If $A>S/[100(1+r)]$, then $|ZI-1|<10^{-8}$.
 \end{lemma}
 \begin{proof}
-Set $\tau=1/5000$. Then $A>S\tau$ and $A>10^{-11}$. On $[0,\tau]$, \eqref{eq:linear-all} gives $|F(t)|\le e^{-mAt/2}$, and \eqref{eq:W-compact} and \eqref{eq:ibpone} imply
+Set $\tau=10^{-23}$. Then $A>S\tau$ and $A>10^{-30}$. On $[0,\tau]$, \eqref{eq:linear-all} gives $|F(t)|\le e^{-mAt/2}$, and \eqref{eq:W-compact} and \eqref{eq:ibpone} imply
 \[
 \left|Z\int_0^\tau F-1\right|
 \le |F(\tau)|+8S/(mA^2)<10^{-1000}.
 \]
-The normalized integral over $[\tau,1/2]$ is less than $10^{-1000}$ by \eqref{eq:compact-envelope}, since $\lambda\tau^2>10^{-100}$ and $|Z|\le40m$.
+The normalized integral over $[\tau,1/2]$ is less than $10^{-1000}$ by \eqref{eq:compact-envelope}, since $\lambda\tau^2>10^{-150}$ and $|Z|\le Bm$.
 
-To bound the remaining endpoint, first if $D\ge10^{-20}$ or $V\ge10^{-20}$, Lemma~\ref{lem:chord-all} directly gives exponential decay $|F(t)|\le e^{-10^{-25}m}$ on $[1/2,1]$. Otherwise $D,V<10^{-20}$. Set $B_d=m^{-1}\sum(d_k-1)$. Since $m^{-1}\sum (d_k-1)L_k\le D$, indices with $L_k\ge1/2$ contribute at most $2D$ to $B_d$. The other indices have relative count at most $4V$ and $d_k<2r\le80$ (because $|v_k|\ge1-L_k>1/2$). Thus $B_d\le2D+320V$. Also $1-s\le2B_d$, $|A-r\alpha|\le2rB_d$ by the reciprocal identity, and $A=S/2+D-V/2$. Hence
+To bound the remaining endpoint, first if $D\ge10^{-60}$ or $V\ge10^{-60}$, Lemma~\ref{lem:chord-all} directly gives exponential decay $|F(t)|\le e^{-10^{-103}m}$ on $[1/2,1]$. Otherwise $D,V<10^{-60}$. Set $B_d=m^{-1}\sum(d_k-1)$. Since $m^{-1}\sum (d_k-1)L_k\le D$, indices with $L_k\ge1/2$ contribute at most $2D$ to $B_d$. The other indices have relative count at most $4V$ and $d_k<2r\le2B$ (because $|v_k|\ge1-L_k>1/2$). Thus $B_d\le2D+8BV$. Also $1-s\le2B_d$, $|A-r\alpha|\le2rB_d$ by the reciprocal identity, and $A=S/2+D-V/2$. Hence
 \[
-|\alpha-r/2|\le(r+2)B_d+(D+V/2)/r<2\cdot10^{-16}.
+|\alpha-r/2|\le(r+2)B_d+(D+V/2)/r<10^{-18}.
 \]
 It follows that $\rho\ge r-\alpha\ge r/3\ge1/6000$. Lemma~\ref{lem:basic}(f), with its strengthened estimate, gives $|F(1)|\le e^{1-n/(3\cdot10^8)}$.
 
-For a direct endpoint estimate put $H=10^{15}$ and $\epsilon=10^{-30}$. On $[1/2,1-H/m]$, \eqref{eq:compact-envelope} bounds the normalized integral by $(80/\lambda)e^{-\lambda H/2}<10^{-1000}$. For $0\le u=1-t\le H/m$, if some $L_j\le\epsilon$, then $|1-tv_j|\le\epsilon+40H/m$, while $\sum_k|1-tv_k|\le m$. AM--GM on the other $m-1$ factors shows $|F(t)|\le e(\epsilon+40H/m)$. The normalized integral on this interval is therefore at most $40eH(\epsilon+40H/m)<10^{-12}$. If every $L_j>\epsilon$, then
+For a direct endpoint estimate put $H=10^{54}$ and $\epsilon=10^{-90}$. On $[1/2,1-H/m]$, \eqref{eq:compact-envelope} bounds the normalized integral by $(2B/\lambda)e^{-\lambda H/2}<10^{-1000}$. For $0\le u=1-t\le H/m$, if some $L_j\le\epsilon$, then $|1-tv_j|\le\epsilon+BH/m$, while $\sum_k|1-tv_k|\le m$. AM--GM on the other $m-1$ factors shows $|F(t)|\le e(\epsilon+BH/m)$. The normalized integral on this interval is therefore at most $BeH(\epsilon+BH/m)<10^{-12}$. If every $L_j>\epsilon$, then
 \[
-|F(1-u)|\le\prod_j(L_j+40u)
-\le |F(1)|e^{40mu/\epsilon}
-\le e^{1-n/(3\cdot10^8)+40H/\epsilon},
+|F(1-u)|\le\prod_j(L_j+Bu)
+\le |F(1)|e^{Bmu/\epsilon}
+\le e^{1-n/(3\cdot10^8)+BH/\epsilon},
 \]
 which again gives a negligible normalized integral. Combining all bounds yields the claim.
 \end{proof}
@@ -500,7 +499,7 @@ Using $|1-p|<0.52$ gives $|1-p|^n<100(0.52)^{n-2} B<B/10$; also $1000\nu/m<B/10$
 \end{proof}
 
 \begin{theorem}[Analytic closure of the intermediate range]\label{thm:compact}
-No normalized counterexample exists with $0.0005\le r\le40$ and $n\ge10^{3500}$.
+No normalized counterexample exists with $0.0005\le r\le B$ and $n\ge10^{3500}$.
 \end{theorem}
 \begin{proof}
 The small-projection case is Lemma~\ref{lem:compact-smallA}. In the large-projection case, if all conditions of Lemma~\ref{lem:compact-local} hold, that lemma applies. Otherwise
@@ -510,12 +509,121 @@ The small-projection case is Lemma~\ref{lem:compact-smallA}. In the large-projec
 Indeed each factor is at most one; if $|r-1|>0.01$, the unimodality of $r e^{1-r}$ and the entropy lower bound at $0.99,1.01$ give a gap greater than $10^{-6}$. If $s<0.9999$, $\nu>10^{-4}$ or $\rho>0.001$, the corresponding factor individually supplies this gap. This contradicts Lemma~\ref{lem:compact-largeA}.
 \end{proof}
 
-The revised compact proof replaces the earlier C99 interval-certification and the unspecified local-stability auxiliary results. It requires independent mathematical review and formalization. The remaining large-offset regime is explicitly open in this repair draft.
+The revised compact proof replaces the earlier C99 interval-certification and the unspecified local-stability auxiliary results. It requires independent mathematical review and formalization. The large-offset regime is treated in the next section.
 
-\section{Remaining main-theorem obligation}
-If the pending large-offset regime is proved, combining Lemma~\ref{lem:basic}(b) ($r_1 > (n+1)/2$), Regime~1 ($r_1 \in [40, (n+1)/2]$), Theorem~\ref{thm:compact} ($r_1 \in [0.0005, 40]$), and Theorem~\ref{thm:t54} ($r_1 \in (0, 0.0005]$), no normalized counterexample exists for any degree $n \ge 10^{3500}$. Hence every zero $a$ of $P$ has a critical point $\zeta$ within distance $\sigma_1(P)$. Monotonicity $\sigma_1(P) \le \sigma_p(P)$ immediately implies Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$. \hfill $\square$
+\section{Large offset: a split into small scale and finite clusters}\label{sec:large}
+
+We now take $r\ge B=10^{20}$ and use the bound $r\le(n+1)/2$ from Lemma~\ref{lem:basic}(b). Thus $\beta=r/m\le0.501$. Keep the notation $v_k,p,A,S,L_k,d_k,e_k$ from the compact-range argument. Put
+\[
+G(u)=F(u/m),\quad 0\le u\le m,\qquad J=\int_0^m G(u)\,du=mI .
+\]
+By \eqref{eq:E7}, $|J|\le e^{1-r}$.
+
+Split the indices into good ($d_k\ge\sqrt r$) and bad ($d_k<\sqrt r$), with $k_0$ bad indices. Since $e_k\ge r-d_k$ and $\sum e_k\le m$,
+\[
+k_0/m\le(r-\sqrt r)^{-1},\quad
+\frac1m\sum_{\rm good}|1-v_k|\le r^{-1/2},\quad
+\frac1m\sum_{\rm bad}|v_k|\le (1-r^{-1/2})^{-1}.
+\]
+Write $\eta=2/\sqrt r\le2\cdot10^{-10}$. These imply
+\[
+\left|m^{-1}\sum_{\rm good}v_k-1\right|\le\eta,\quad
+k_0\le(1+\eta)/\beta,\quad |p|<3.
+\]
+For $0\le t=u/m\le1$, the good factors satisfy $|1-tv_k|\le1-t+tL_k\le e^{-t(1-L_k)}$; the bad factors are at most $1+\beta u$. Consequently with $x=\beta u$,
+\begin{equation}\label{eq:large-envelope}
+|G(u)|\le
+e^{-(1-\eta)u}(1+\beta u)^{k_0}
+\le\exp\left(\frac{-(1-\eta)x+(1+\eta)\log(1+x)}{\beta}\right).
+\end{equation}
+In particular for $x\ge0.001$, $x-\log(1+x)\ge x^2/[2(1+x)]$ (the entropy inequality in Lemma~\ref{lem:basic}(f)), so the exponent is at most $-0.00049u$.
+
+\subsection{Small scale: $\beta\le10^{-12}$}
+
+Set $U_1=0.001/\beta$, $Q=S/m\le1.001\beta$ by Lemma~\ref{lem:basic}(d). The tail on $[U_1,m]$ has integral of modulus less than $10^{-1000}$ by \eqref{eq:large-envelope}, since $U_1\ge10^9$. For $u\le U_1$, the logarithmic derivative $P_0(u)=-G'(u)/G(u)$ is defined and satisfies
+\[
+|P_0-p|\le1.002Qu,\qquad |P_0'|\le1.003Q,\qquad
+\log|G(u)|\le-Au+Qu^2/2.
+\]
+If $A\ge0.01$, the last bound gives $|G(u)|\le e^{-Au/2}$ up to $U_1$. The one-step integration identity in the $u$ variable with $B=p$ gives
+\[
+\left|p\int_0^{U_1}G-1\right|
+\le |G(U_1)|+8Q/A^2<10^{-6}.
+\]
+Together with the tail estimate and $|p|<3$ this contradicts $|J|\le e^{1-r}$.
+
+Suppose therefore $A<0.01$. The bad contribution to the mean has modulus at least $1-\eta-A>0.989$. In particular $k_0>0$, and by Cauchy--Schwarz,
+\[
+S\ge\frac{|m^{-1}\sum_{\rm bad}v_k|^2}{k_0/m}>0.97r.
+\]
+Thus $0.97\beta<Q\le1.001\beta$. Lemma~\ref{lem:chord-all} gives $\RePart(\Gamma/m)\ge S-4(1+r)A>0.95S$. Write $\gamma=\Gamma/(mS)$, $z=p/\sqrt Q$, and $y=\sqrt Q\,u$. Then $|\gamma|\le1$, $\RePart\gamma>0.95$, $\RePart z\ge0$. Up to $U_1$ the convergent logarithmic series gives
+\[
+G(u)=e^{-pu-\gamma Qu^2/2+E(u)},\qquad
+|E(u)|\le\frac{\beta Q u^3}{3(1-\beta u)}.
+\]
+In particular $|G(u)|\le e^{-0.47Qu^2}$ there.
+
+If $|z|\ge10$, the two-step identity used in Theorem~\ref{thm:t54} (now with $p,P_0,G$) bounds the error of $p\int_0^{U_1}G$ from $1$ by the endpoint terms and
+\[
+\frac{1}{|p|}\int_0^{U_1} (|P_0'|+|p-P_0|^2)|G|\,du
+\le\frac{2.7\sqrt Q}{|p|}\le0.27.
+\]
+Here the integrals are bounded by the two Gaussian moments with exponent $0.47Qu^2$ and coefficients $1.003Q,1.005Q^2u^2$. The endpoint terms are less than $0.001$, since $\sqrt Q\, U_1\ge\sqrt{0.97}\cdot10^3$ and they are at most $(1+0.101\sqrt Q\,U_1)e^{-0.47QU_1^2}$. Thus the tail estimate implies $|pJ-1|<0.272$, a contradiction.
+
+If $|z|<10$, on $0\le y\le6$ we have $|E(y/\sqrt Q)|\le3.4\cdot10^{-7}y^3$ by $\beta\le10^{-12}$ and $Q>0.97\beta$. Consequently the error comparing the scaled integral on this interval with $\int_0^6e^{-zy-\gamma y^2/2}dy$ is at most
+\[
+3.4\cdot10^{-7}\cdot1.001\int_0^\infty y^3 e^{-0.475y^2}dy
+<10^{-6}.
+\]
+The scaled tail up to $U_1$ is less than $10^{-8}$ by the envelope $e^{-0.47 y^2}$ on $y\ge6$; the remaining tail is negligible by \eqref{eq:large-envelope}. Lemma~\ref{lem:gaussian} therefore implies $|\sqrt Q\,J|>10^{-4}$, contradicting $|\sqrt Q\,J|\le e^{1-r}$.
+
+\subsection{Finite cluster scale: $\beta>10^{-12}$}
+
+Here $r>10^{3388}$ and $k_0\le2\cdot10^{12}$. Put $\ell_j=v_j/m$ for the bad indices. Then $|\ell_j|\le\beta$ and $k_0\beta\le1+\eta$. Define
+\[
+K(\ell_1,\ldots,\ell_{k_0})
+=\int_0^\infty e^{-u}\prod_{j=1}^{k_0}(1-u\ell_j)\,du.
+\]
+We first prove the quantitative nonvanishing bound $|K|\ge1/(32k_0^2)$ for $k_0\ge2$ (the cases $k_0=0,1$ have $|K|=1$ and $|K|=|1-\ell_1|\ge0.499$, respectively).
+
+The integral is a symmetric multi-affine polynomial in the $\ell_j$. By the Grace--Walsh--Szeg\H{o} coincidence theorem for a closed disk \cite[Theorem 2.12]{Sokal05}, $K(\ell_1,\ldots,\ell_{k_0})=K(\xi,\ldots,\xi)$ for some $|\xi|\le\beta$. Write $k=k_0\ge2$, $w=-k\xi$. Expanding the integral gives
+\[
+K(\xi,\ldots,\xi)=T_k(w):=\sum_{j=0}^k a_j w^j,\qquad
+a_j=\frac{k(k-1)\cdots(k-j+1)}{k^j}.
+\]
+Here $a_0=a_1=1$, $a_j$ decreases, and with $a_{k+1}=0$ the differences $b_j=a_{j-1}-a_j\ge0$ sum to one. In particular $b_2=1/k$, $b_3=2(k-1)/k^2\ge1/k$ (also valid for $k=2$). For $|w|\le1$,
+\[
+(1-w)T_k(w)=1-\sum_{j=1}^{k+1}b_j w^j,\qquad
+\RePart((1-w)T_k(w))\ge\frac{|1-w^2|^2+|1-w^3|^2}{2k}
+\ge\frac{|1-w|^2}{4k}.
+\]
+The last step uses $1-w=(1-w^3)-w(1-w^2)$ and Cauchy--Schwarz. If $|1-w|\ge1/(4k)$ then $|T_k(w)|\ge1/(16k^2)$. Otherwise $|w^j-1|\le j|w-1|<1/4$ for $j\le k$, hence $\RePart T_k(w)\ge3/4$. This proves the bound on the unit disk. In the larger disk $|w|\le1+\eta$, compare to its radial projection onto the unit disk. Since $\eta<1/(100k^4)$ (from the bounds on $r,k$),
+\[
+\sup_{|w|\le1+\eta}|T_k'(w)|\le k^2e^{k\eta}<1.01k^2,
+\]
+so the change in $T_k$ is less than $0.0101/k^2$; this leaves the claimed lower bound $1/(32k^2)$.
+
+It remains to compare $J$ with $K$. On $[0,U]$ with $U=10^{17}$, all good factors have $|uv_j/m|\le U/\sqrt r<1/2$. The good product has the form
+\[
+\prod_{\rm good}(1-uv_j/m)=e^{-u+E_g(u)},\qquad
+|E_g(u)|\le(2u+2u^2)/\sqrt r.
+\]
+Indeed its first log coefficient differs from $1$ by at most $\eta$, and $\sum_{\rm good}|v_j|^2/m^2\le2/\sqrt r$ by the maximum bound and $\sum_{\rm good}|v_j|/m\le1+1/\sqrt r$. Since $e^{-u}\prod_{\rm bad}|1-u\ell_j|\le e^{\eta u}\le2$, the integrated approximation error on this interval is less than $16 U^3/\sqrt r<10^{-1000}$.
+For $u\ge U$, $k_0\log(1+u)\le0.1u$ (check at $U$, then use that $\log(1+u)/u$ decreases). Equation~\eqref{eq:large-envelope} bounds the actual integrand up to $m$ by $e^{-0.8u}$, and the comparison integrand has the same bound up to infinity. Both tails are less than $10^{-1000}$. Consequently $|J-K|<3\cdot10^{-1000}$. The lower bound for $K$ is at least $1/(32(2\cdot10^{12})^2)>10^{-27}$ in all cases, contradicting $|J|\le e^{1-r}$.
+
+\begin{theorem}[Large-offset closure]\label{thm:large}
+No normalized counterexample exists with $10^{20}\le r\le(n+1)/2$ and $n\ge10^{3500}$.
+\end{theorem}
+\begin{proof}
+The two scale ranges exhaust all $\beta$ and have both yielded contradictions.
+\end{proof}
+
+\section{Assembly of the analytic repair}
+
+The normalized counterexample reduction and Lemma~\ref{lem:basic}(b) restrict $r$ to $(0,(n+1)/2]$. Theorems~\ref{thm:t54}, \ref{thm:compact}, and \ref{thm:large} exhaust this interval and give the stated asymptotic conclusion, provided the revised analytic arguments withstand independent audit. No C99 interval certificate is used in the revised proof. The full argument, including its classical complex-analytic and polynomial-geometric prerequisites, remains to be formalized in Lean.
 
 \begin{thebibliography}{99}
+\bibitem{Sokal05} A. D. Sokal, \emph{The multivariate Tutte polynomial (alias Potts model) for graphs and matroids}, Surveys in Combinatorics 2005, London Math. Soc. Lecture Note Ser. 327, Theorem 2.12; \href{https://arxiv.org/abs/math/0202034}{arXiv:math/0202034}.
 \bibitem{Prasolov04} V. V. Prasolov, \emph{Polynomials}, Algorithms and Computation in Mathematics 11, Springer (2004), Theorem 1.2.6.
 \bibitem{KPPSS11} D. Khavinson, R. Pereira, M. Putinar, E. B. Saff, and S. Shimorin, \emph{Borcea's variance conjectures on the critical points of polynomials}, Notions of Positivity and the Geometry of Polynomials, Trends in Mathematics, Springer (2011), 283--309; \href{https://arxiv.org/abs/1010.5167}{arXiv:1010.5167}.
 \bibitem{Per03} R. Pereira, \emph{Differentiators and the geometry of polynomials}, J. Math. Anal. Appl. 285 (2003), 336--348.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-08",
-  "assessment_note": "214 tracked entries rated; 0 tracked Pending. 214 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "215 tracked entries rated; 0 tracked Pending. 215 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 5,
+    "O": 6,
     "E": 4,
     "A": 17,
     "P": 132,
@@ -27,6 +27,36 @@
     "Pending": 0
   },
   "projects": {
+    "papers/erdos-845-smooth-sum-density": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 92,
+      "dimensions": {
+        "difficulty": 22,
+        "originality": 24,
+        "importance": 17,
+        "reach": 15,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Exact density threshold for Erdős short smooth sums, sharp logarithmic exponent at criticality, extension to all coprime bases, linear uniform odd-base bound, and rigorous infinite lower family. Credits prior existence and Alexeev's proposed sequence.",
+      "total": 92,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: exact parameter-wise density threshold for the classical Erdős question plus critical logarithmic exponent"
+      },
+      "evidence": [
+        "https://www.erdosproblems.com/845",
+        "https://arxiv.org/abs/2511.04585",
+        "https://www.erdosproblems.com/forum/thread/845",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/RATING.md"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Complete analytic density transition; Lean/kernel only finite seed and local carry lemmas; provisional priority. Exact unrestricted eventual universal spread remains open."
+    },
     "formalizations/a10-qma-search-to-decision": {
       "grade": "T",
       "assessment": "provisional",

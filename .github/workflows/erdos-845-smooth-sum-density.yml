@@ -1,0 +1,69 @@
+name: Erdős 845 smooth-sum density
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/erdos-845-smooth-sum-density/**'
+      - '.github/workflows/erdos-845-smooth-sum-density.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: papers/erdos-845-smooth-sum-density
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact finite checks
+        run: |
+          python3 verify_phase.py > replay-phase.txt
+          diff -u phase-expected.txt replay-phase.txt
+          python3 snug_boris_certificate.py > replay-seed.txt
+          diff -u seed-expected.txt replay-seed.txt
+      - name: Check the scoped Lean seed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/snug845-lean"
+          mkdir -p "$d"
+          gh release download v4.36.0 --repo leanprover/lean4 --pattern lean-4.36.0-linux.tar.zst --dir "$d"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $d/lean-4.36.0-linux.tar.zst" | sha256sum -c
+          tar --zstd -xf "$d/lean-4.36.0-linux.tar.zst" -C "$d"
+          "$d/lean-4.36.0-linux/bin/lean" Snug845Seed.lean | tee replay-lean.txt
+          if grep -E 'sorryAx|Lean.ofReduceBool|uses .sorry.' replay-lean.txt; then exit 1; fi
+      - name: Build the manuscript and archive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-recommended
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          zip -q erdos-845-smooth-sum-density-v1.0.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex Snug845Seed.lean snug_boris_certificate.py snug_general.py snug_power2.py snug_optimize.py verify_phase.py numerics.py phase-expected.txt seed-expected.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erdos-845-smooth-sum-density
+          if-no-files-found: error
+          path: |
+            papers/erdos-845-smooth-sum-density/paper.pdf
+            papers/erdos-845-smooth-sum-density/erdos-845-smooth-sum-density-v1.0.0.zip
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: erdos-845-smooth-sum-density
+      - name: Publish version 1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=erdos-845-smooth-sum-density-v1.0.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" paper.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "The exact density threshold for short smooth sums v1.0.0" --notes "For distinct 3-smooth sums the zero-density threshold is exactly 3, including the endpoint; above 3 there is positive lower density. Includes the critical logarithmic exponent, coprime-base theorem, universal upper 4 and rigorous infinite lower family at 59049/16384. Lean checks only the finite seed and local lemmas. The unrestricted optimum remains open."

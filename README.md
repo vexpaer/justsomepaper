@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**174 research paper directories · 42 independent formalizations · 216 indexed projects**
+**175 research paper directories · 42 independent formalizations · 217 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 5 |
+| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 6 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 17 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
@@ -185,10 +185,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐇 **D** |
 | [A321941 — Casoratian companion integrality](papers/bgg-a321941-ermakov-companion/) | New companion-series coefficient integrality, evenness and mod-32 congruence; the original BGG Conjecture 10 proof and parity are credited to prior work | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bgg-a321941-ermakov-companion-v1.0.0) | [![A321941](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bgg-a321941-lean.yml?branch=main&label=A321941)](https://github.com/vexpaer/justsomepaper/actions/workflows/bgg-a321941-lean.yml) | 🐈 **P** |
 
-### Number theory (18)
+### Number theory (19)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Erdős #845 — exact density threshold for short smooth sums](papers/erdos-845-smooth-sum-density/) | Zero density exactly at ratios ≤3, positive lower density above; critical count X(log X)^(-1/2+o(1)). Universal ratio <4; exact unrestricted optimum open. | CI pending | Mathematical proof; Lean verifies the finite seed and local lemmas only. | 🐦‍🔥 **O** |
 | [Thanatipanonda–Wong (2018) — n=4 floor sum lower bound](papers/thanatipanonda-wong-floor-sums-n4/) | Provisional first all-modulus n=4 lower bound; diagonal candidate closed form, tie and recurrence only for general Conjecture 17 (global extremality remains open). | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/thanatipanonda-wong-floor-sums-n4-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/thanatipanonda-wong-floor-sums-n4-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/thanatipanonda-wong-floor-sums-n4-lean.yml) Source reports complete for scoped theorems. | 🥚 Pending |
 | [Kohen Question 20 — constant-term non-recurrence](papers/kohen-constant-term-q20/) | Provisional first complete negative-direction theorem for all prime powers and multivariate Laurent polynomials; full ordinary recurrence dichotomy via Kohen Proposition 35. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/kohen-constant-term-q20-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/kohen-constant-term-q20-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/kohen-constant-term-q20-lean.yml) Main theorem and mod-p specialization; supplied Lean build accepted, positive direction cited externally. | 🐈 **P** |
 | [Shallit 2021 — tail Beatty Frobenius conjecture](papers/shallit-beatty-frobenius/) | Provisional first complete irrational-slope limit and bounded-error strengthening; rational counterexamples | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/shallit-beatty-frobenius-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/shallit-beatty-frobenius-lean.yml) Supplied Lean 4.36.0 full build reported passed | 🐈 **P** |

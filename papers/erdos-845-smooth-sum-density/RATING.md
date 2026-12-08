@@ -1,0 +1,14 @@
+# O.W.L. assessment (v1.3)
+
+**Provisional O / 92 · 2026-12-08**
+
+| Dimension | Score | Evidence |
+|---|---:|---|
+| Difficulty | 22 | The critical endpoint defeats subcritical counting. The proof controls digit coalescence in both directions and separately analyzes drift, survival and aggregate count of carry gaps above the transition. |
+| Originality | 24 | Exact zero/positive-lower-density classification, endpoint logarithmic exponent and a framework for all coprime bases. The published linear-order question and conjectured exact infinite lower family are also resolved. Earlier existence, subcritical zero density and Alexeev's recurrence are not counted as new. |
+| Importance | 17 | Gives an exact quantitative classification of the density question for all parameters in the classical Erdős family, not just one counterexample to the original assertion. |
+| Reach | 15 | Arbitrary coprime bases and bounded multiplicities, connecting arithmetic sumsets, mixed-radix carries and random gap survival. |
+| History and research attention | 9 | The 1992 Erdős question, Erdős–Lewin, the 2025 universal proof, and documented computational follow-ups and Lean formalizations establish sustained attention. |
+| Method | 5 | Converts cutoff changes into a stopped coalescence martingale, and supercritical gaps into a genealogy with bounded noise and systematic loss. |
+
+**O gate:** exact family-wide classification by \(C\) of the quantitative density threshold in the recognized Erdős question, with matching logarithmic exponents at its boundary. The exact unrestricted universal ratio is not counted as solved. Proof scope, priority and Lean verification are documented [independently](PRIORITY.md).

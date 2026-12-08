@@ -1,0 +1,58 @@
+name: EQMOM skewed stability — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/eqmom-skewed-stability/**'
+      - '.github/workflows/eqmom-skewed-stability-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/eqmom-skewed-stability/**'
+      - '.github/workflows/eqmom-skewed-stability-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/eqmom-skewed-stability/
+        run: |
+          set -euo pipefail
+          unzip -q round35_eqmom_skewed_stability.zip -d source
+          cmp eqmom_skewed_stability.pdf source/paper/eqmom_skewed_stability.pdf
+          cd source/lean_eqmom_skewed
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' .; then exit 1; fi
+          lake build
+          lake env lean EqmomSkewed/MainTheorems.lean | tee ../../lean-axioms.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eqmom-skewed-audit
+          path: papers/eqmom-skewed-stability/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: eqmom-skewed-audit
+          path: papers/eqmom-skewed-stability/
+      - name: Publish CI-gated release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=eqmom-skewed-stability-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" papers/eqmom-skewed-stability/eqmom_skewed_stability.pdf papers/eqmom-skewed-stability/round35_eqmom_skewed_stability.zip papers/eqmom-skewed-stability/lean-axioms.txt --target "$GITHUB_SHA" --title "Skewed EQMOM stability v1.0.0" --notes "Provisional first skewed two-node equilibrium classification. Original research archive; see README for scope and errata."

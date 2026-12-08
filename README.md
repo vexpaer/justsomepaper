@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**169 research paper directories · 40 independent formalizations · 209 indexed projects**
+**170 research paper directories · 40 independent formalizations · 210 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 104 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 35 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 9 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 40 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 41 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -64,10 +64,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 515722 — Tensor contraction recovery](papers/mo515722-tensor-contraction-recovery/) | Provisional first global surjectivity criterion and explicit free-module counterexample; general injectivity not independently classified. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo515722-tensor-contraction-recovery-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo515722-tensor-contraction-recovery-lean.yml) Supplied Lean 4.36.0 build passed; CI replay. | 🥚 Pending |
 | [Bousso et al. — finitely generated AD-rings](papers/bousso-ad-rings/) | Provisional first counterexamples to universal left fg AD, left-right symmetry, triangular preservation, and SH implies SSH; non-symmetric trivial extensions also fail. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bousso-ad-rings-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bousso-ad-rings-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/bousso-ad-rings-lean.yml) | 🐈 **P** |
 
-### Commutative algebra (3)
+### Commutative algebra (4)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [MO 507808 — UFD polynomial descent](papers/mo507808-ufd-polynomial-descent/) | Provisional first negative resolution by a characteristic-two factorial conic; separable descent follows classical linear disjointness. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo507808-ufd-polynomial-descent-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo507808-ufd-polynomial-descent-lean.yml) Gemini reports 14/14; conditional algebraic lemmas only, not full concrete UFD counterexample. | 🥚 Pending |
 | [MO 516137 — Adequate Bézout domains and good factorization](papers/mo516137-adequate-bezout-good-factorization/) | Provisional first Krull-dimension dichotomy, rank-2 valuation counterexample and radical distinction. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo516137-adequate-bezout-good-factorization-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo516137-adequate-bezout-good-factorization-lean.yml) Supplied pure Lean 4.36.0 build accepted. | 🥚 Pending |
 | [MO 377654 — Frobenius algebra lattice bases](papers/mo377654-frobenius-algebra-lattice-basis/) | Provisional original counterexamples to lattice existence and determination; diamond and kite realizations, not a full classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo377654-frobenius-algebra-lattice-basis-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo377654-frobenius-algebra-lattice-basis-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo377654-frobenius-algebra-lattice-basis-lean.yml) | 🐈 **P** |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |

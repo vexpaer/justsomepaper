@@ -88,7 +88,7 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 \item[(a)] $\frac{1}{m}\sum_{k=1}^m |\zeta_k - b| \le \frac{1}{n}\sum_{j=1}^n |z_j - b| = 1$, and $\rho = |b| = \bigl|\frac{1}{n}\sum_{j=1}^n (b - z_j)\bigr| \le 1$.
 \item[(b)] (Exact Walsh Two-Circle) $r_1 \le n/2$.
 \item[(c)] (Exact Mean Reciprocal Identity) $|\mu - a| \le 2 r_1$.
-\item[(d)] (Geometric Feasibility) $s \ge (r_1 + 1)^{-2}$; for $r_1 > 1$, $s \le (r_1 + 2)/r_1^2$; for $r_1 \le 1$, $\alpha > 0$ (Theorem~29) and $1 - s \le \frac{2 r_1 \alpha}{1 - r_1}$ (Theorem~16b).
+\item[(d)] (Geometric Feasibility) $s \ge (r_1 + 1)^{-2}$; for $r_1 > 1$, $s \le (r_1 + 2)/r_1^2$; for $r_1 \le 1$, $\alpha > 0$ (Theorem~29), and for $r_1<1$, $1 - s \le \frac{2 r_1 \alpha}{1 - r_1}$ (Theorem~16b).
 \item[(e)] (Identity E7) Defining $F(t) := \prod_{k=1}^m (1 - c t q_k) = P'(a - c t)/P'(a)$ for $t \in [0, 1]$,
 \begin{equation}\label{eq:E7}
 \int_0^1 F(t)\,dt = -\frac{P(b)}{c P'(a)}, \qquad
@@ -101,7 +101,16 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 (a) By the Malamud--Pereira theorem \cite{Per03,Mal05}, the vector of critical points $(\zeta_k)$ is majorized by $(z_j)$ via a doubly stochastic matrix; since $z \mapsto |z - b|$ is convex, $\frac{1}{m}\sum |\zeta_k - b| \le \frac{1}{n}\sum |z_j - b| = 1$.
 (b) By Walsh's two-circle theorem applied to the disk $D(b, R)$ containing a majority of zeros, $|a - b| > n/2$ would force a critical point inside $D(a, 1)$ since $\sum_{j=2}^n |z_j - b| = n - r_1 < n/2$.
 (c) Writing $w_k := a - \zeta_k$ ($|w_k| > 1$, $\frac{1}{m}\sum w_k = a$), we have $\mu - a = \frac{1}{m}\sum \bar{w}_k(|w_k|^{-2} - 1)$, whence $|\mu - a| \le \frac{1}{m}\sum (|w_k| - |w_k|^{-1}) \le \frac{2}{m}\sum (|w_k| - 1) \le \frac{2}{m}\sum (|\zeta_k - b| + r_1 - 1) \le 2 r_1$.
-(d) Jensen's inequality for the convex function $u\mapsto u^{-2}$ on $(0,\infty)$ gives $s=\frac1m\sum_k|w_k|^{-2}\ge(\frac1m\sum_k|w_k|)^{-2}\ge(1+r_1)^{-2}$. For $r_1 > 1$, $|w_k| \ge \max(1, r_1 - |\zeta_k - b|)$ yields $s \le (r_1+2)/r_1^2$. For $r_1 \le 1$, $|u_k + r_1|^2 - (1 + r_1 x_k)^2 = (|u_k|^2 - 1)(1 - r_1^2) + r_1^2 y_k^2 \ge 0$ for $u_k = \overline{\hat{c}}(\zeta_k - a)$ forces $\alpha > 0$.
+(d) Jensen's inequality for the convex function $u\mapsto u^{-2}$ on $(0,\infty)$ gives $s=\frac1m\sum_k|w_k|^{-2}\ge(\frac1m\sum_k|w_k|)^{-2}\ge(1+r_1)^{-2}$. For $r=r_1>1$, put $d_k=|w_k|>1$ and $e_k=|\zeta_k-b|$. If $d_k\ge r$, then $r^2/d_k^2\le1$; otherwise $r-d_k\le e_k$ and $(r+d_k)/d_k^2\le r+1$ because $(r+1)d_k^2-r-d_k=(d_k-1)((r+1)d_k+r)\ge0$. Thus $r^2/d_k^2\le1+(r+1)e_k$, and averaging gives $r^2s\le r+2$.
+For $0<r<1$ put $u_k=\overline{\hat c}(\zeta_k-a)=x_k+i y_k$, so $|u_k|=d_k>1$, $|u_k+r|=e_k$ and $m^{-1}\sum x_k=-\alpha$. The identity
+\[
+e_k^2-(1+rx_k)^2=(d_k^2-1)(1-r^2)+r^2 y_k^2>0
+\]
+implies $e_k+1+rx_k>0$. This denominator is at most $(1+r)(d_k+1)$. Hence
+\[
+e_k-(1+rx_k)\ge (1-r)(d_k-1).
+\]
+Averaging yields $r\alpha\ge(1-r)m^{-1}\sum(d_k-1)>0$. Also $1-d_k^{-2}\le2(d_k-1)$ for $d_k>1$, giving $1-s\le2r\alpha/(1-r)$. For $r=1$, $e_k\ge1+x_k$ still implies $\alpha\ge0$. If $\alpha=0$, equality must hold for every $k$; this forces $y_k=0$ and $1+x_k\ge0$. Since $|u_k|>1$, every $x_k>1$, contradicting $m^{-1}\sum x_k=0$. Thus $\alpha>0$ also at $r=1$.
 (e) Integrating $P'(a - c t)$ over $t \in [0, 1]$ gives $P(a) - P(b) = c P'(a) \int_0^1 F(t)\,dt$; since $P(a)=0$, $|P(b)| = r_1 \prod_{j=2}^n |b - z_j| \le r_1 (\frac{n - r_1}{m})^m$ by AM--GM, and $|P'(a)| = n \prod_{k=1}^m |q_k|^{-1} \ge n s^{-m/2}$.
 (f) Follows from the exact variance-constrained AM--GM maximization of $\prod_{k=1}^m d_k$ subject to $\sum d_k \le m$ and $\sum (d_k - 1)^2 \ge m \rho^2$ (verified in \texttt{verify/}).
 \end{proof}
@@ -162,7 +171,22 @@ For all $r_1 \in (0, 0.0005]$ and all $t \in [0, 1]$,
 \]
 \end{lemma}
 \begin{proof}
-Take Lagrange multiplier $\lambda = t$ in $\log|1 - r_1 t/w| - t(|w - r_1| - 1)$ over $|w| \ge 1$. On $|w| = 1$ ($w = e^{i\theta}$), $\log|1 - r_1 t e^{-i\theta}| - t(|e^{i\theta} - r_1| - 1) = -\frac{1}{2} r_1^2 t[(1-t) + (2t-1)\cos^2\theta] + O(r_1^3)$, whose maximum over $\theta$ is $-\frac{1}{2} r_1^2 \min(t^2, t(1-t)) + O(r_1^3) \le -0.49 r_1^2 \min(t^2, t(1-t))$ for $r_1 \le 0.0005$ (verified across $|w| \ge 1$ in \texttt{verify/audit\_thm54.py} with worst ratio $-0.499882$).
+Write $r=r_1$, $w=a-\zeta_k$, $d=|w|>1$, $e=|w-c|$, $Q=|w-tc|$, and $X=(1-t)d+te$. Then $|d-e|\le r$, $Q\ge d-r>0$, and the exact squared-norm interpolation identity gives
+\[
+X^2-Q^2=t(1-t)\bigl(r^2-(d-e)^2\bigr)=:D\ge0.
+\]
+For every $u>0$, Taylor's formula with integral remainder gives
+\[
+\log u\le u-1-\frac{(u-1)^2}{2\max(1,u)^2},
+\]
+because $(\log u)''=-u^{-2}$ and every point between $1$ and $u$ is at most $\max(1,u)$. Apply this to $u=X/d$ and apply $\log(1-v)\le-v$ to $v=D/X^2\in[0,1)$. Since $X\le d+r$ and $\max(d,X)\le d+r$,
+\begin{align*}
+\log|1-tc/w|
+&=\log(X/d)+\tfrac12\log(1-D/X^2)\\
+&\le t(e-1)-te(d-1)/d\\
+&\quad-\frac{t^2(d-e)^2+t(1-t)(r^2-(d-e)^2)}{2(d+r)^2}.
+\end{align*}
+The numerator of the last term is at least $r^2\min(t^2,t(1-t))$, since it is the sum of the two nonnegative weights $(d-e)^2$ and $r^2-(d-e)^2$ times $t^2$ and $t(1-t)$, respectively. If $d\le1+r$, then $1/[2(d+r)^2]\ge1/[2(1+2r)^2]>0.49$ for $0<r\le0.0005$. If $d>1+r$, then $e/d\ge1-r/d\ge1-r$, and the term $te(d-1)/d$ alone is at least $tr(1-r)\ge0.49 r^2\min(t^2,t(1-t))$, since $t\ge\min(t^2,t(1-t))$. Thus the pointwise bound holds throughout the full parameter domain, including $t=0,1$, without a sampled or asymptotic remainder. Average over $k$ and use $m^{-1}\sum_k e_k\le1$ from Lemma~\ref{lem:basic}(a).
 \end{proof}
 
 \begin{theorem}[Theorem~54: Complete Closure of {$r_1 \in (0, 0.0005]$} for $n \ge 10^{3500}$]\label{thm:t54}

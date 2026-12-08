@@ -762,4 +762,115 @@ theorem derivative_entropy_bound {ι : Type*} [DecidableEq ι]
 #print axioms eval_derivative_root_product
 #print axioms derivative_entropy_bound
 
+
+/-- The norm square of a sum is bounded by the number of summands
+    times the sum of squared norms. -/
+theorem norm_sum_sq_le_card_mul_sum_sq {ι : Type*} (S : Finset ι) (q : ι → ℂ) :
+    ‖∑ j ∈ S, q j‖^2 ≤ (S.card : ℝ)*∑ j ∈ S, ‖q j‖^2 := by
+  have ht := norm_sum_le S q
+  have hs : ‖∑ j ∈ S, q j‖^2 ≤ (∑ j ∈ S, ‖q j‖)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr ht)
+      (show 0 ≤ (∑ j ∈ S, ‖q j‖)+‖∑ j ∈ S, q j‖ by
+        exact add_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) (norm_nonneg _))]
+  have hc := Finset.sum_mul_sq_le_sq_mul_sq S (fun j => ‖q j‖) (fun _ => (1:ℝ))
+  simp [nsmul_eq_mul, mul_comm] at hc
+  exact hs.trans hc
+
+/-- Algebraic form of inversion of a circular disk. -/
+theorem inverse_disk_quadratic (W q : ℂ) (R : ℝ)
+    (h : ‖1-W*q‖ ≤ R*‖q‖) :
+    (‖W‖^2-R^2)*‖q‖^2 - 2*(W*q).re + 1 ≤ 0 := by
+  have hs : ‖1-W*q‖^2 ≤ (R*‖q‖)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr h)
+      (show 0 ≤ R*‖q‖+‖1-W*q‖ by linarith [norm_nonneg ((1:ℂ)-W*q)])]
+  have he : ‖(1 : ℂ)-W*q‖^2 = 1-2*(W*q).re+‖W*q‖^2 := by
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re,
+      Complex.sub_im, Complex.one_re, Complex.one_im]
+    ring
+  rw [he, norm_mul] at hs
+  nlinarith
+
+/-- A finite average of inverse-disk points stays in the same disk.
+    This is the quadratic convexity step in the separated Walsh proof. -/
+theorem inverse_disk_average {ι : Type*} (S : Finset ι) (q : ι → ℂ)
+    (W : ℂ) (R : ℝ) (hS : S.Nonempty) (hR : 0 ≤ R)
+    (hW : R < ‖W‖)
+    (h : ∀ j ∈ S, ‖1-W*q j‖ ≤ R*‖q j‖) :
+    ‖1-W*((∑ j ∈ S, q j)/(S.card : ℂ))‖ ≤
+      R*‖(∑ j ∈ S, q j)/(S.card : ℂ)‖ := by
+  let m : ℝ := S.card
+  let Q : ℂ := ∑ j ∈ S, q j
+  have hm : 0 < m := by
+    dsimp [m]
+    exact_mod_cast Finset.card_pos.mpr hS
+  have hmc : (m : ℂ) ≠ 0 := by exact_mod_cast ne_of_gt hm
+  have hquad : 0 ≤ ‖W‖^2-R^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hW.le)
+      (show 0 ≤ ‖W‖+R by positivity)]
+  have hs := Finset.sum_nonpos (fun j hj => inverse_disk_quadratic W (q j) R (h j hj))
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+    Finset.sum_const, nsmul_eq_mul, mul_one] at hs
+  have hre : ∑ j ∈ S, (W*q j).re = (W*Q).re := by
+    dsimp [Q]
+    rw [Finset.mul_sum]
+    simp
+  rw [hre] at hs
+  have hs' : (‖W‖^2-R^2)*(∑ j ∈ S, ‖q j‖^2) - 2*(W*Q).re + m ≤ 0 := hs
+  have hcs : ‖Q‖^2 ≤ m*∑ j ∈ S, ‖q j‖^2 := norm_sum_sq_le_card_mul_sum_sq S q
+  have hmul := mul_le_mul_of_nonneg_left hcs hquad
+  have hsum := mul_le_mul_of_nonneg_left hs' hm.le
+  have hb : (‖W‖^2-R^2)*‖Q‖^2 - 2*m*(W*Q).re + m^2 ≤ 0 := by
+    nlinarith
+  have he : ‖(m : ℂ)-W*Q‖^2 =
+      m^2-2*m*(W*Q).re+‖W*Q‖^2 := by
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re,
+      Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im]
+    ring
+  rw [norm_mul] at he
+  have hsq : ‖(m : ℂ)-W*Q‖^2 ≤ (R*‖Q‖)^2 := by
+    nlinarith
+  have hn : ‖(m : ℂ)-W*Q‖ ≤ R*‖Q‖ := by
+    by_contra! hc
+    nlinarith [mul_pos (sub_pos.mpr hc)
+      (show 0 < ‖(m : ℂ)-W*Q‖+R*‖Q‖ by
+        have hh : 0 ≤ R*‖Q‖ := by positivity
+        linarith)]
+  have hf : (1 : ℂ)-W*(Q/(m : ℂ)) = ((m : ℂ)-W*Q)/(m : ℂ) := by
+    field_simp [hmc]
+  change ‖(1 : ℂ)-W*(Q/(m : ℂ))‖ ≤ R*‖Q/(m : ℂ)‖
+  rw [hf, norm_div, norm_div, Complex.norm_real, abs_of_pos hm]
+  calc
+    ‖(m : ℂ)-W*Q‖/m ≤ (R*‖Q‖)/m := div_le_div_of_nonneg_right hn hm.le
+    _ = R*(‖Q‖/m) := by ring
+
+/-- Direct disk inclusion for a critical point outside the disk of all
+    other roots, from the logarithmic-derivative relation.
+    The separate root-counting argument is not encoded in this theorem. -/
+theorem walsh_disk_inclusion {ι : Type*} (S : Finset ι) (q : ι → ℂ)
+    (a b z : ℂ) (R : ℝ) (hS : S.Nonempty) (hR : 0 ≤ R)
+    (hW : R < ‖z-b‖) (hza : z ≠ a)
+    (h : ∀ j ∈ S, ‖1-(z-b)*q j‖ ≤ R*‖q j‖)
+    (hcrit : ∑ j ∈ S, q j = -1/(z-a)) :
+    ‖((S.card : ℂ)+1)*z-(S.card : ℂ)*a-b‖ ≤ R := by
+  have hm : (S.card : ℂ) ≠ 0 := by
+    exact_mod_cast (Finset.card_pos.mpr hS).ne'
+  have hz : z-a ≠ 0 := sub_ne_zero.mpr hza
+  have hden : (S.card : ℂ)*(z-a) ≠ 0 := mul_ne_zero hm hz
+  have havg := inverse_disk_average S q (z-b) R hS hR hW h
+  rw [hcrit] at havg
+  have he1 : (1 : ℂ)-(z-b)*((-1/(z-a))/(S.card : ℂ)) =
+      (((S.card : ℂ)+1)*z-(S.card : ℂ)*a-b)/((S.card : ℂ)*(z-a)) := by
+    field_simp [hm,hz] <;> ring
+  have he2 : ((-1:ℂ)/(z-a))/(S.card : ℂ) = -1/((S.card : ℂ)*(z-a)) := by
+    field_simp [hm,hz]
+  rw [he1, he2, norm_div, norm_div, norm_neg, norm_one] at havg
+  have hn := norm_pos_iff.mpr hden
+  have hright : R*(1/‖(S.card : ℂ)*(z-a)‖) =
+      R/‖(S.card : ℂ)*(z-a)‖ := by ring
+  rw [hright] at havg
+  exact le_of_not_gt (fun hh => (not_lt_of_ge havg) (div_lt_div_of_pos_right hh hn))
+
+#print axioms inverse_disk_average
+#print axioms walsh_disk_inclusion
+
 end BorceaP1

@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 6,
+    "O": 8,
     "E": 4,
     "A": 17,
     "P": 132,
@@ -5958,6 +5958,62 @@
       ],
       "assessment_date": "2026-12-08",
       "assessment_scope": "Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Not Lean-formalized (未形式化); verified via analytic proof + C99 IEEE-754 FE_UPWARD replay."
+    },
+    "papers/two-qubit-ree-additivity": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 97,
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 25,
+        "importance": 19,
+        "reach": 16,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Exact heterogeneous SEP additivity criterion for arbitrary two-qubit ranks and a certified pure–mixed PPT/Rains separation; algebraic and nonsemialgebraic optimizer results.",
+      "total": 97,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: complete arbitrary-rank two-qubit SEP product-additivity classification with heterogeneous inputs"
+      },
+      "evidence": [
+        "https://qiqc-op.com/problem/op_a381e2ccd80cec9c/",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/RATING.md"
+      ],
+      "assessment_date": "2026-12-09",
+      "assessment_scope": "Scope of proved results only; analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
+    },
+    "papers/ppt-bell-assistance": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 90,
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 23,
+        "importance": 17,
+        "reach": 15,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Exact Bell-ancilla rank formula, sharp dimension-free log(1+1/d) error, complete faithful-state convergence trichotomy, assisted Werner solution and certified four-value qutrit ladder.",
+      "total": 90,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: exact one-copy Bell-ancilla characterization and sharp rate of a fundamental PPT entanglement distance"
+      },
+      "evidence": [
+        "https://qiqc-op.com/problem/op_a381e2ccd80cec9c/",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/RATING.md"
+      ],
+      "assessment_date": "2026-12-09",
+      "assessment_scope": "Scope of proved results only; analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
     }
   }
 }

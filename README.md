@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**179 research paper directories · 43 independent formalizations · 222 indexed projects**
+**180 research paper directories · 43 independent formalizations · 223 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 6 |
+| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 8 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 17 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
@@ -190,7 +190,6 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
-| [Two-qubit relative entropy of entanglement — exact product additivity](papers/two-qubit-ree-additivity/) | SEP additivity classified for every finite product at every rank: at most one factor outside the separable, Bell-diagonal, generalized Horodecki and maximally correlated classes. A pure–mixed product is additive for SEP and PPT but not Rains. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/two-qubit-ree-additivity-v1.2.0) | Analytic proof; exact rational replay of both gap examples. | 🐦‍🔥 **O** |
 | [Erdős #845 — exact density threshold for short smooth sums](papers/erdos-845-smooth-sum-density/) | Zero density exactly at ratios ≤3, positive lower density above; critical count X(log X)^(-1/2+o(1)). Exact scale profile; ratios below 2^21/3^12 ≈ 3.946161 miss a positive proportion. Natural density fails for every 3 < C < 2^21/3^12; at the endpoint the upper density of misses is below 3×10⁻¹⁷⁴; universal ratio <4. | [v1.12.0](https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v1.12.0) | [Lean 4.33.1 verified §2, Theorem 2 & Theorem 3 (126 theorems, 0 sorry, local build)](papers/erdos-845-smooth-sum-density/lean/README.md); Theorem 1 density transition & v1.2–v1.12 analytic supplements in manuscript/Python. | 🐦‍🔥 **O** |
 | [Thanatipanonda–Wong (2018) — n=4 floor sum lower bound](papers/thanatipanonda-wong-floor-sums-n4/) | Provisional first all-modulus n=4 lower bound; diagonal candidate closed form, tie and recurrence only for general Conjecture 17 (global extremality remains open). | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/thanatipanonda-wong-floor-sums-n4-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/thanatipanonda-wong-floor-sums-n4-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/thanatipanonda-wong-floor-sums-n4-lean.yml) Source reports complete for scoped theorems. | 🥚 Pending |
 | [Kohen Question 20 — constant-term non-recurrence](papers/kohen-constant-term-q20/) | Provisional first complete negative-direction theorem for all prime powers and multivariate Laurent polynomials; full ordinary recurrence dichotomy via Kohen Proposition 35. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/kohen-constant-term-q20-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/kohen-constant-term-q20-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/kohen-constant-term-q20-lean.yml) Main theorem and mod-p specialization; supplied Lean build accepted, positive direction cited externally. | 🐈 **P** |
@@ -234,10 +233,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (22)
+### Quantum information and mathematical physics (24)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Exact Bell-ancilla PPT relative entropy](papers/ppt-bell-assistance/) | Exact formula at each ancilla rank, sharp uniform error log(1+1/d), and finite/linear/quadratic convergence regimes. Exact Werner cases and a full-rank qutrit separation. | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/ppt-bell-assistance-v1.1.0) | Analytic proof and exact rational replay; no Lean claim. | 🐦‍🔥 **O** |
+| [Two-qubit relative entropy of entanglement — exact product additivity](papers/two-qubit-ree-additivity/) | SEP additivity classified for every finite product at every rank: at most one factor outside the separable, Bell-diagonal, generalized Horodecki and maximally correlated classes. A pure–mixed product is additive for SEP and PPT but not Rains. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/two-qubit-ree-additivity-v1.2.0) | Analytic proof; exact rational replay of both gap examples. | 🐦‍🔥 **O** |
 | [SO2 — Two-bath Lindblad analytic infeasibility witnesses](papers/so2-lindblad-witnesses/) | 🟡 Provisional first explicit two-qubit dual witness and common-spectral-shape non-equilibrium no-go on an open parameter region; all-N equilibrium extension subject to the stated spectral hypotheses. Matches SO2's explicit-witness target; no official acceptance claimed. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/so2-lindblad-witnesses-v1.0.0) (CI-gated) | [![Lean algebraic scope](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/so2-lindblad-witnesses-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/so2-lindblad-witnesses-lean.yml) Supplied Lean 4.36.0 algebraic certificates; full GKSL/Redfield and spectral bridges not formalized. | 🐈 **P** |
 | [MO 518476 — Triangular-lattice line-defect spectrum](papers/mo518476-triangular-line-defect/) | Provisional first explicit all-coupling spectral phase diagram, gap thresholds A > 8 and A < −3; prior general guided-spectrum theory (2017, 2020). | v1.0.0 (CI-gated) | [![Lean algebraic scope](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo518476-triangular-line-defect-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo518476-triangular-line-defect-lean.yml) Pointwise identities, finite-box estimates and phase diagram; Hilbert-space spectrum bridge not encoded. | 🐈 **P** |
 | [PN6 — Three-copy SLD attainability](papers/pn6-three-copy-sld/) | Provisional first affirmative resolution: a rank-4 three-parameter model first saturates at three copies; exact rational separability certificates, one- and two-copy obstructions. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pn6-three-copy-sld-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/pn6-three-copy-sld-lean.yml) Exact algebraic certificates; quantum-mechanical bridge is in the manuscript. | 🦌 **A** |

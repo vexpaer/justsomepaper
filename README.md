@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**172 research paper directories · 40 independent formalizations · 212 indexed projects**
+**173 research paper directories · 40 independent formalizations · 213 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 45 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 1 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -184,10 +184,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐇 **D** |
 | [A321941 — Casoratian companion integrality](papers/bgg-a321941-ermakov-companion/) | New companion-series coefficient integrality, evenness and mod-32 congruence; the original BGG Conjecture 10 proof and parity are credited to prior work | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bgg-a321941-ermakov-companion-v1.0.0) | [![A321941](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bgg-a321941-lean.yml?branch=main&label=A321941)](https://github.com/vexpaer/justsomepaper/actions/workflows/bgg-a321941-lean.yml) | 🐈 **P** |
 
-### Number theory (17)
+### Number theory (18)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Thanatipanonda–Wong (2018) — n=4 floor sum lower bound](papers/thanatipanonda-wong-floor-sums-n4/) | Provisional first all-modulus n=4 lower bound; diagonal candidate closed form, tie and recurrence only for general Conjecture 17 (global extremality remains open). | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/thanatipanonda-wong-floor-sums-n4-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/thanatipanonda-wong-floor-sums-n4-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/thanatipanonda-wong-floor-sums-n4-lean.yml) Source reports complete for scoped theorems. | 🥚 Pending |
 | [Kohen Question 20 — constant-term non-recurrence](papers/kohen-constant-term-q20/) | Provisional first complete negative-direction theorem for all prime powers and multivariate Laurent polynomials; full ordinary recurrence dichotomy via Kohen Proposition 35. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/kohen-constant-term-q20-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/kohen-constant-term-q20-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/kohen-constant-term-q20-lean.yml) Main theorem and mod-p specialization; supplied Lean build accepted, positive direction cited externally. | 🐈 **P** |
 | [Shallit 2021 — tail Beatty Frobenius conjecture](papers/shallit-beatty-frobenius/) | Provisional first complete irrational-slope limit and bounded-error strengthening; rational counterexamples | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/shallit-beatty-frobenius-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/shallit-beatty-frobenius-lean.yml) Supplied Lean 4.36.0 full build reported passed | 🐈 **P** |
 | [Flórez–Higuita–Junes (2014) Conjecture 13 — generalized Hosoya triangle](papers/florez-hosoya-conjecture13/) | Provisional first universal refutation, endpoint-amended failure at length 7, and positive Lucas-prime classifications. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/florez-hosoya-conjecture13-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/florez-hosoya-conjecture13-lean.yml) Supplied complete Lean 4.36.0; CI replay. | 🐈 **P** |

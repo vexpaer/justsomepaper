@@ -21,3 +21,10 @@ The new result is the necessary-and-sufficient classification for all two-qubit 
 - [Friedland–Gour, Lemma 6 and Theorem 7](https://arxiv.org/abs/1007.4544) already handle the singular logarithmic derivative and inverse optimizer description. We use that derivative, not claim it as new.
 - [Beigi–Rubboli–Tomamichel](https://arxiv.org/abs/2507.05696) give an implicit Rains criterion and expressly exclude SEP/PPT from their polar hypothesis. The supplement makes the two-qubit criterion explicit and proves its sharp two-copy SEP converse without the polar assumption.
 - The [IQOQI closed-value problem](https://oqp.iqoqi.oeaw.ac.at/qubit-formula-for-relative-entropy-of-entanglement) stays open in this work. Arbitrary distinct rank-deficient factors are not given a full heterogeneous iff. No Lean claim.
+
+## v1.2: heterogeneous products, and a pure-factor obstruction for Rains
+
+- The new necessity is a two-qubit SEP result for arbitrary rank and different factors. It uses a strictly totally positive covariance kernel and a conditioned operator outside the one-copy PPT normal span; it does not assume positive SEP/PPT polar tensor closure.
+- [Rubboli–Tomamichel](https://arxiv.org/abs/2211.12804) already prove heterogeneous SEP sufficiency for a maximally correlated factor. We credit that and show a short proof in the needed Umegaki case. The new iff comes from the all-rank converse, not the old sufficient family.
+- [Rains](https://arxiv.org/abs/quant-ph/9809082) and [Wang–Duan](https://arxiv.org/abs/1605.00348) already provide ordinary Rains nonadditivity examples. Our exact witness separates strong additivity of a pure factor in SEP and PPT from failure in Rains, and is verified without numerical convex optimization. [Beigi–Rubboli–Tomamichel](https://arxiv.org/abs/2507.05696) supply the general Rains dual support criterion; the new PPT/Rains block tests specialize it to a maximally correlated group and a known partner reference. No priority claim beyond the scope checked.
+- No arbitrary-dimensional SEP classification, no solution of the general closed-value problem, and no Lean claim.

@@ -20,13 +20,17 @@ jobs:
         run: |
           python3 verify_example.py > example-log.txt
           diff -u example-expected.txt example-log.txt
+          python3 verify_mixed_example.py > mixed-example-log.txt
+          diff -u mixed-example-expected.txt mixed-example-log.txt
           sudo apt-get update -qq
           sudo apt-get install -y -qq texlive-latex-recommended
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
           pdflatex -interaction=nonstopmode -halt-on-error all-ranks.tex
           pdflatex -interaction=nonstopmode -halt-on-error all-ranks.tex
-          zip -q two-qubit-ree-additivity-v1.1.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex all-ranks.tex verify_example.py example-expected.txt
+          pdflatex -interaction=nonstopmode -halt-on-error mixed-products.tex
+          pdflatex -interaction=nonstopmode -halt-on-error mixed-products.tex
+          zip -q two-qubit-ree-additivity-v1.2.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex all-ranks.tex mixed-products.tex verify_example.py example-expected.txt verify_mixed_example.py mixed-example-expected.txt
       - uses: actions/upload-artifact@v4
         with:
           name: two-qubit-ree-additivity
@@ -34,7 +38,8 @@ jobs:
           path: |
             papers/two-qubit-ree-additivity/paper.pdf
             papers/two-qubit-ree-additivity/all-ranks.pdf
-            papers/two-qubit-ree-additivity/two-qubit-ree-additivity-v1.1.0.zip
+            papers/two-qubit-ree-additivity/mixed-products.pdf
+            papers/two-qubit-ree-additivity/two-qubit-ree-additivity-v1.2.0.zip
   release:
     needs: verify
     if: github.ref == 'refs/heads/main'
@@ -45,11 +50,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: two-qubit-ree-additivity
-      - name: Publish v1.1.0
+      - name: Publish v1.2.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=two-qubit-ree-additivity-v1.1.0
+          tag=two-qubit-ree-additivity-v1.2.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" paper.pdf all-ranks.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact product additivity of two-qubit relative entropy of entanglement v1.1.0" --notes "Adds an explicit identical-copy classification for two-qubit states at every rank, with strict failure at two copies outside three local-unitary classes; the same result holds for PPT and Rains. Includes a singular rank-three exact witness. Retains the full-rank mixed-product result and original verification files. No Lean formalization."
+          gh release create "$tag" paper.pdf all-ranks.pdf mixed-products.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact product additivity of two-qubit relative entropy of entanglement v1.2.0" --notes "Completes the heterogeneous separable-reference classification for arbitrary-rank two-qubit factors. Includes a pure–mixed product additive for SEP and PPT but strictly subadditive for Rains, with exact interval replay. Retains the two earlier manuscripts. No Lean formalization."

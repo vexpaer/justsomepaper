@@ -64,7 +64,7 @@ In $L^2$ ($p=2$), the minimizing center coincides with the centroid $0 = \frac{1
 \begin{enumerate}
 \item The geometric median $b$ need not equal the centroid $0$; we only have $\rho := |b| \le 1$, introducing a new complex offset $c := a - b$ of modulus $r_1 := |c| \in (0, n/2]$.
 \item Individual zeros and critical points are not confined to the unit disk; only their $L^1$ average around $b$ is bounded by $1$ via Malamud--Pereira convex majorization.
-\item There are \emph{two} equality families ($P(z) = z^n - 1$ at $r_1 = 1, \varepsilon_b = 1, s = 1$, and $P(z) = z(z-1)^{n-1}$ at $r_1 \to n/2$), producing non-trivial boundary singularities at $r_1 \to 0^+$, $r_1 = 1$, $r_1 = 2^+$, and $\varepsilon_b \to 0^+$ across $r_1 \in (0, 40]$.
+\item There are \emph{two} equality families ($P(z) = z^n - 1$ at $r_1 = 1, \varepsilon_b = 1, s = 1$, and $P(z) = z(z-1)^{n-1}$ (for the isolated zero, $r_1=n$ after normalization)), producing non-trivial boundary singularities at $r_1 \to 0^+$, $r_1 = 1$, $r_1 = 2^+$, and $\varepsilon_b \to 0^+$ across $r_1 \in (0, 40]$.
 \end{enumerate}
 
 \section{Normalization, Exact Identities, and Fundamental Bounds}
@@ -94,7 +94,7 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 \int_0^1 F(t)\,dt = -\frac{P(b)}{c P'(a)}, \qquad
 \left|\int_0^1 F(t)\,dt\right| \le \frac{1}{n}\left(\frac{n - r_1}{m}\right)^m s^{m/2} \le \frac{e^{1 - r_1} s^{m/2}}{n}.
 \end{equation}
-\item[(f)] (Variance-Sharpened AM--GM, Theorem~8) Whenever $\rho \sqrt{m-1} \ge 2$, both $|P'(b)|/|P'(a)| = |F(1)|$ and $|P(b)|/(r_1 |P'(a)|) \cdot n / e^{1-r_1}$ gain an extra factor $e \cdot \exp(-0.13 \rho \sqrt{m-1})$.
+\item[(f)] (Variance-Sharpened AM--GM, Theorem~8) Whenever $\rho \sqrt{m-1} \ge 2$, the explicit bounds $|F(1)|\le e^{1-n\rho^2/8}s^{m/2}$ and $|P(b)|/(r_1|P'(a)|)\le n^{-1}e^{1-r_1-n\rho^2/8}s^{m/2}$ hold; in particular the weaker decay factor $e\exp(-0.13\rho\sqrt{m-1})$ is valid.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -112,7 +112,26 @@ e_k-(1+rx_k)\ge (1-r)(d_k-1).
 \]
 Averaging yields $r\alpha\ge(1-r)m^{-1}\sum(d_k-1)>0$. Also $1-d_k^{-2}\le2(d_k-1)$ for $d_k>1$, giving $1-s\le2r\alpha/(1-r)$. For $r=1$, $e_k\ge1+x_k$ still implies $\alpha\ge0$. If $\alpha=0$, equality must hold for every $k$; this forces $y_k=0$ and $1+x_k\ge0$. Since $|u_k|>1$, every $x_k>1$, contradicting $m^{-1}\sum x_k=0$. Thus $\alpha>0$ also at $r=1$.
 (e) Integrating $P'(a - c t)$ over $t \in [0, 1]$ gives $P(a) - P(b) = c P'(a) \int_0^1 F(t)\,dt$; since $P(a)=0$, $|P(b)| = r_1 \prod_{j=2}^n |b - z_j| \le r_1 (\frac{n - r_1}{m})^m$ by AM--GM, and $|P'(a)| = n \prod_{k=1}^m |q_k|^{-1} \ge n s^{-m/2}$.
-(f) Follows from the exact variance-constrained AM--GM maximization of $\prod_{k=1}^m d_k$ subject to $\sum d_k \le m$ and $\sum (d_k - 1)^2 \ge m \rho^2$ (verified in \texttt{verify/}).
+(f) We give a root-based proof; the geometric median of the roots need not be the geometric median of the critical points. Write $d_j=|z_j-b|$, so $\sum_j d_j=n$. For $d_j>0$ put $u_j=(z_j-b)/d_j$. If $k$ roots coincide with $b$, the one-sided directional derivative of $\sum_j|z_j-b|$ in a unit direction $v$ is $k-\RePart(\bar v\sum_{d_j>0}u_j)\ge0$. Thus $\left|\sum_{d_j>0}u_j\right|\le k$. For $k>0$ choose all remaining $u_j$ to equal $-k^{-1}\sum_{d_j>0}u_j$; for $k=0$ the sum is already zero. In either case $\sum_j u_j=0$, $|u_j|\le1$, and $z_j-b=d_j u_j$. Consequently,
+\[
+n\rho=\left|\sum_j(d_j-1)u_j\right|\le A:=\sum_j|d_j-1|.
+\]
+Since $\sum_j(d_j-1)=0$, the total positive deviation and total negative deviation each equal $A/2$. Set $h(d)=d-1-\log d$ for $d>0$. Integrating $(u-1)/u$ for $d\ge1$ or $(1-u)/u$ for $d\le1$ gives
+\[
+h(d)\ge\begin{cases}(d-1)^2/(2d),& d\ge1,\\
+(1-d)^2/2,&0<d\le1.\end{cases}
+\]
+For any index $i$, if $d_i\ge1$, all negative deviations remain in the product excluding $i$; Cauchy--Schwarz over those terms gives $\sum_{j\ne i}h(d_j)\ge A^2/(8n)$. If $d_i<1$, all positive deviations remain and weighted Cauchy--Schwarz using $\sum_{d_j>1}d_j\le n$ gives the same bound. These arguments apply whenever the product excluding $i$ is positive; if it is zero the ensuing product bound is automatic. Hence, for every $i$,
+\[
+\prod_{j\ne i}d_j\le\exp\bigl(1-d_i-A^2/(8n)\bigr)\le
+\exp\bigl(1-d_i-n\rho^2/8\bigr).
+\]
+The product with $i=1$ bounds $|P(b)|/r_1$. The derivative product rule and triangle inequality give $|P'(b)|\le\sum_i\prod_{j\ne i}d_j\le n e^{1-n\rho^2/8}$. Dividing by $|P'(a)|\ge n s^{-m/2}$ yields
+\[
+|F(1)|\le e^{1-n\rho^2/8}s^{m/2},\qquad
+\left|\int_0^1 F(t)\,dt\right|\le n^{-1}e^{1-r_1-n\rho^2/8}s^{m/2}.
+\]
+If $x=\rho\sqrt{m-1}\ge2$, then $n\rho^2/8\ge x^2/8\ge0.25 x>0.13 x$, so these estimates imply the weaker decay claimed in (f).
 \end{proof}
 
 \section{Analytic Closure of the Two Extreme Regimes}

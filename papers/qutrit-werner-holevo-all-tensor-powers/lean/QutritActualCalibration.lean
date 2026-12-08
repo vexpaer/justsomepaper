@@ -82,7 +82,6 @@ theorem detDerivativeCoeffs_symmetric (H : CoordMatrix) :
   constructor
   · intro r s l
     unfold detDerivativeCoeffs
-    simp_rw [ePair_swap r s l]
     have h1 : (∑ a : Coord, (ePair a s l:ℂ)*H a r)=
         ∑ a : Coord, (ePair s a l:ℂ)*H a r := by
       apply Finset.sum_congr rfl
@@ -189,12 +188,15 @@ theorem actualSiteGram_marginals (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
     have h := secondMarginal_trace G
     rw [htrace] at h
     change (∑ a : Fin 3,secondMarginal G a a)=3 at h
-    simp_rw [hscalar,if_pos rfl] at h
+    have hd (a : Fin 3) : secondMarginal G a a=secondMarginal G 0 0 := by
+      simpa only [if_pos rfl] using hscalar a a
+    simp_rw [hd] at h
     norm_num [Fin.sum_univ_three] at h
     linear_combination h/3
   refine ⟨hfirst,?_⟩
   ext a b
-  simp [hscalar,hdiag,Matrix.one_apply]
+  rw [hscalar,hdiag]
+  simp [Matrix.one_apply]
 
 theorem actual_calibrationResidual_kernel (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
     (hx : vecSq x=1) (hy : vecSq y=1) (hz : vecSq z=1)

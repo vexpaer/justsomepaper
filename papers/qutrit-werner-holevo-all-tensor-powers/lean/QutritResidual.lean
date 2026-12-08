@@ -64,9 +64,9 @@ theorem symRowProd_quadratic_integral (a b c r s t i j p q : Fin 3) :
   have h3 := h2.sub (hint (y+z))
   have h4 := h3.add (hint x)
   have h5 := h4.add (hint y)
-  rw [integral_add h5 (hint z),integral_add h4 (hint y),integral_add h3 (hint x),
-    integral_sub h2 (hint (y+z)),integral_sub h1 (hint (x+z)),
-    integral_sub (hint (x+y+z)) (hint (x+y))]
+  rw [integral_add' h5 (hint z),integral_add' h4 (hint y),integral_add' h3 (hint x),
+    integral_sub' h2 (hint (y+z)),integral_sub' h1 (hint (x+z)),
+    integral_sub' (hint (x+y+z)) (hint (x+y))]
   simp only [f,twistLinearCubic_quadratic_integral]
   ring
 
@@ -166,17 +166,39 @@ theorem cubic_kernel_columns_quadratic_integral (T : CubicCoeffs)
       (fun r s t => cubic_kernel_row23 T hT hM r s t a b c)
     have h' := congrArg (fun z => star (U:U3Matrix).det*z*
       star ((U:U3Matrix) i p)*(U:U3Matrix) j q) h
-    simp only [Finset.mul_sum,Finset.sum_mul, symRowProd] at h' ⊢
     dsimp [f,g]
-    simp only [Finset.mul_sum,Finset.sum_mul]
-    -- Pull the common scalar factors outside the three sums before rewriting.
-    simp only [← Finset.mul_sum,← Finset.sum_mul]
-    convert h'.symm using 1 <;> ring
+    simp only [Finset.mul_sum,Finset.sum_mul] at h' ⊢
+    -- Normalize scalar products after expanding the same finite sums.
+    have heq := h'.symm
+    -- Keep the two sides separate to avoid rewriting unrelated sums.
+    trans (∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
+      star (U:U3Matrix).det*(6*(T (r,a) (s,b) (t,c)*
+        ((U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c)))*
+        star ((U:U3Matrix) i p)*(U:U3Matrix) j q)
+    · apply Finset.sum_congr rfl
+      intro r _
+      apply Finset.sum_congr rfl
+      intro s _
+      apply Finset.sum_congr rfl
+      intro t _
+      ring
+    rw [heq]
+    all_goals
+      apply Finset.sum_congr rfl
+      intro r _
+      apply Finset.sum_congr rfl
+      intro s _
+      apply Finset.sum_congr rfl
+      intro t _
+      ring
   have hc (r s t : Fin 3) : Continuous (g r s t) := by
-    unfold g symRowProd
-    have hentry := u3_entry_continuous
-    have hdet := u3_det_continuous
-    fun_prop
+    have hp (r s t : Fin 3) : Continuous (fun U : U3 =>
+      (U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c) :=
+      ((u3_entry_continuous r a).mul (u3_entry_continuous s b)).mul (u3_entry_continuous t c)
+    have hs : Continuous (fun U : U3 => symRowProd U a b c r s t) :=
+      ((((hp r s t).add (hp s r t)).add (hp r t s)).add (hp t r s)).add (hp s t r) |>.add (hp t s r)
+    exact continuous_const.mul (((u3_det_continuous.star.mul hs).mul
+      (u3_entry_continuous i p).star).mul (u3_entry_continuous j q))
   have hi (r s t : Fin 3) : Integrable (g r s t) u3Haar :=
     (hc r s t).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hzero : (∫ U, ∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,g r s t U ∂u3Haar)=0 := by

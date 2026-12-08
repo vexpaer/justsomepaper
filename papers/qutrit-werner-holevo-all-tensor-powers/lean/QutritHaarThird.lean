@@ -9,17 +9,17 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 0
 
 noncomputable def traceD : AdjTriple → ℝ :=
-  fun p => traceCycleRe p/Real.sqrt (5/3)
+  fun p => traceCycleRe p/Real.sqrt (20/3)
 noncomputable def traceF : AdjTriple → ℝ :=
-  fun p => traceCycleIm p/Real.sqrt 3
+  fun p => traceCycleIm p/Real.sqrt 12
 
 theorem traceCycleRe_norm :
-    traceCycleRe ⬝ᵥ traceCycleRe=5/3 := by
+    traceCycleRe ⬝ᵥ traceCycleRe=20/3 := by
   simp only [dotProduct,Fintype.sum_prod_type,← pow_two]
   exact normTraceRe_total
 
 theorem traceCycleIm_norm :
-    traceCycleIm ⬝ᵥ traceCycleIm=3 := by
+    traceCycleIm ⬝ᵥ traceCycleIm=12 := by
   simp only [dotProduct,Fintype.sum_prod_type,← pow_two]
   exact normTraceIm_total
 
@@ -42,14 +42,14 @@ theorem repFixed_scale {G ι : Type*} [Group G] [Fintype ι]
   ring
 
 theorem traceD_fixed : RepFixed adjRep3 traceD := by
-  have h := repFixed_scale adjRep3 traceCycleRe traceCycleRe_fixed (Real.sqrt (5/3))⁻¹
+  have h := repFixed_scale adjRep3 traceCycleRe traceCycleRe_fixed (Real.sqrt (20/3))⁻¹
   convert h using 1
   funext p
   unfold traceD
   ring
 
 theorem traceF_fixed : RepFixed adjRep3 traceF := by
-  have h := repFixed_scale adjRep3 traceCycleIm traceCycleIm_fixed (Real.sqrt 3)⁻¹
+  have h := repFixed_scale adjRep3 traceCycleIm traceCycleIm_fixed (Real.sqrt 12)⁻¹
   convert h using 1
   funext p
   unfold traceF
@@ -57,7 +57,7 @@ theorem traceF_fixed : RepFixed adjRep3 traceF := by
 
 theorem traceD_unit : traceD ⬝ᵥ traceD=1 := by
   have h : (traceD ⬝ᵥ traceD)=
-      (traceCycleRe ⬝ᵥ traceCycleRe)/(Real.sqrt (5/3))^2 := by
+      (traceCycleRe ⬝ᵥ traceCycleRe)/(Real.sqrt (20/3))^2 := by
     unfold dotProduct traceD
     simp only [div_eq_mul_inv,← Finset.sum_mul,mul_inv_rev,pow_two]
     apply Finset.sum_congr rfl
@@ -68,7 +68,7 @@ theorem traceD_unit : traceD ⬝ᵥ traceD=1 := by
 
 theorem traceF_unit : traceF ⬝ᵥ traceF=1 := by
   have h : (traceF ⬝ᵥ traceF)=
-      (traceCycleIm ⬝ᵥ traceCycleIm)/(Real.sqrt 3)^2 := by
+      (traceCycleIm ⬝ᵥ traceCycleIm)/(Real.sqrt 12)^2 := by
     unfold dotProduct traceF
     simp only [div_eq_mul_inv,← Finset.sum_mul,mul_inv_rev,pow_two]
     apply Finset.sum_congr rfl
@@ -79,7 +79,7 @@ theorem traceF_unit : traceF ⬝ᵥ traceF=1 := by
 
 theorem traceDF_orthogonal : traceD ⬝ᵥ traceF=0 := by
   have h : (traceD ⬝ᵥ traceF)=
-      (traceCycleRe ⬝ᵥ traceCycleIm)/(Real.sqrt (5/3)*Real.sqrt 3) := by
+      (traceCycleRe ⬝ᵥ traceCycleIm)/(Real.sqrt (20/3)*Real.sqrt 12) := by
     unfold dotProduct traceD traceF
     simp only [div_eq_mul_inv,mul_inv_rev,Finset.sum_mul]
     apply Finset.sum_congr rfl
@@ -90,11 +90,11 @@ theorem traceDF_orthogonal : traceD ⬝ᵥ traceF=0 := by
 theorem adjRep3_fixed_span_normalized (v : AdjTriple → ℝ) (hv : RepFixed adjRep3 v) :
     ∃ a b : ℝ, ∀ p, v p=a*traceD p+b*traceF p := by
   obtain ⟨a,b,h⟩ := adjRep3_fixed_span v hv
-  refine ⟨a*Real.sqrt (5/3),b*Real.sqrt 3,?_⟩
+  refine ⟨a*Real.sqrt (20/3),b*Real.sqrt 12,?_⟩
   intro p
   rw [h p]
   unfold traceD traceF
-  field_simp [show Real.sqrt (5/3)≠0 by positivity,show Real.sqrt 3≠0 by positivity]
+  field_simp [show Real.sqrt (20/3)≠0 by positivity,show Real.sqrt 12≠0 by positivity]
   <;> ring
 
 /-- Exact, normalized third Haar moment of the genuine real adjoint

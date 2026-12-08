@@ -154,7 +154,7 @@ theorem traceCycleRe_fixed : RepFixed adjRep3 traceCycleRe := by
   intro U
   funext p
   have h := congrArg Complex.re (traceCycle_transform U⁻¹ p)
-  simp only [adjRep3_inv,Matrix.transpose_apply,Complex.sum_re,Complex.mul_re,
+  simp only [adjRep3_inv,Matrix.transpose_apply,Complex.re_sum,Complex.mul_re,
     Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] at h
   exact h
 
@@ -162,7 +162,7 @@ theorem traceCycleIm_fixed : RepFixed adjRep3 traceCycleIm := by
   intro U
   funext p
   have h := congrArg Complex.im (traceCycle_transform U⁻¹ p)
-  simp only [adjRep3_inv,Matrix.transpose_apply,Complex.sum_im,Complex.mul_im,
+  simp only [adjRep3_inv,Matrix.transpose_apply,Complex.im_sum,Complex.mul_im,
     Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero] at h
   exact h
 

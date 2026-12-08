@@ -32,7 +32,6 @@ theorem frame_trace_parseval (E : HermFrame) (Z W : H3) :
     unfold Z0
     rw [Matrix.trace_sub,Matrix.trace_smul,Matrix.trace_one]
     norm_num
-    ring
   have hcoord (k : Fin 8) : Matrix.trace (E.e k*Z0)=Matrix.trace (E.e k*Z) := by
     unfold Z0
     simp only [Matrix.mul_sub,Matrix.mul_smul,Matrix.mul_one,Matrix.trace_sub,
@@ -59,13 +58,11 @@ theorem frame_trace_normSq (E : HermFrame) (Z : H3) :
   rw [Matrix.trace_conjTranspose] at h
   have hmul (z : ℂ) : (z*star z).re=Complex.normSq z := by
     simp [Complex.star_def,Complex.mul_re,Complex.normSq_apply]
-    ring
   -- The real part of division by the real scalar three is exact.
   have hd (z : ℂ) : (z/3).re=z.re/3 := by
     norm_num [Complex.div_re,Complex.normSq_apply]
-    ring
   have h' := congrArg Complex.re h
-  simp only [Complex.sum_re,Complex.sub_re,hd,hmul] at h'
+  simp only [Complex.re_sum,Complex.sub_re,hd,hmul] at h'
   exact h'
 
 noncomputable def frameD (E : HermFrame) (i j k : Fin 8) : ℝ :=
@@ -82,7 +79,6 @@ theorem frame_trace_reverse (E : HermFrame) (i j k : Fin 8) :
   rw [← Matrix.trace_conjTranspose,Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,
     E.herm,E.herm,E.herm]
   rw [Matrix.trace_mul_comm]
-  simp only [Matrix.mul_assoc]
 
 theorem frameD_swap12 (E : HermFrame) (i j k : Fin 8) :
     frameD E i j k=frameD E j i k := by
@@ -133,17 +129,16 @@ theorem frameDF_pair_relation (E : HermFrame) (i j : Fin 8) :
     exact frame_trace_cycle E i j k
   simp_rw [he,Complex.normSq_apply] at hn
   rw [ht,show Matrix.trace Z=(r:ℂ) from hr] at hn
-  simp only [Complex.normSq_ofReal] at hn
+  simp only [Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_add,add_zero] at hn
   change (∑ k : Fin 8,frameD E i j k*frameD E i j k+frameF E i j k*frameF E i j k)=p-r*r/3 at hn
   have hq := frame_trace_parseval E Z Z
   simp_rw [he] at hq
   rw [show Matrix.trace Z=(r:ℂ) from hr] at hq
   have hdiv : (((r:ℂ)*(r:ℂ))/3).re=r*r/3 := by
     norm_num [Complex.div_re,Complex.normSq_apply]
-    ring
   -- Re-express the real part before splitting complex division.
   have hqr' := congrArg Complex.re hq
-  simp only [Complex.sum_re,Complex.sub_re,hdiv,Complex.mul_re] at hqr'
+  simp only [Complex.re_sum,Complex.sub_re,hdiv,Complex.mul_re] at hqr'
   change (∑ k : Fin 8,frameD E i j k*frameD E i j k-frameF E i j k*frameF E i j k)=q-r*r/3 at hqr'
   have hpol := polarized_quartic_trace X Y (E.traceless i) (E.traceless j)
   rw [hxx,hyy,hr] at hpol

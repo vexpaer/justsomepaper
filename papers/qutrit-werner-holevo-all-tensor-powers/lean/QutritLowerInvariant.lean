@@ -17,6 +17,7 @@ def bracketLin : LieMatrix →ₗ[ℂ] LieMatrix →ₗ[ℂ] LieMatrix where
       simp only [Matrix.mul_smul,Matrix.smul_mul,RingHom.id_apply,smul_sub] }
   map_add' A B := by
     ext C i j
+    simp only [LinearMap.add_apply,Matrix.add_apply]
     change ((A+B)*C-C*(A+B)) i j=(A*C-C*A+B*C-C*B) i j
     simp only [Matrix.add_mul,Matrix.mul_add,Matrix.add_apply,Matrix.sub_apply]
     ring
@@ -35,7 +36,8 @@ theorem bracketLin_trace (A B : LieMatrix) : Matrix.trace (bracketLin A B)=0 := 
 
 theorem bracketLin_conj (U : U3) (A B : LieMatrix) :
     bracketLin (u3Conj U A) (u3Conj U B)=u3Conj U (bracketLin A B) := by
-  simp only [bracketLin_apply,← u3Conj_mul,u3Conj,Matrix.mul_sub,Matrix.sub_mul]
+  rw [bracketLin_apply,bracketLin_apply,u3Conj_mul,u3Conj_mul]
+  simp only [u3Conj,Matrix.mul_sub,Matrix.sub_mul]
 
 def bracketLeftIndex (i : Fin 8) : Fin 8 := ![4,2,1,5,0,3,0,2] i
 def bracketRightIndex (i : Fin 8) : Fin 8 := ![3,5,4,0,2,1,1,3] i
@@ -137,7 +139,8 @@ theorem unitConj_linear_traceless (L : LieMatrix →ₗ[ℂ] ℂ) (hL : LinConjI
     (A : LieMatrix) (hA : Matrix.trace A=0) : L A=0 := by
   have hInv : BilinConjInvariant (bracketBilinear L) := by
     intro U X Y
-    simp only [bracketBilinear_apply,bracketLin_conj,hL]
+    simp only [bracketBilinear_apply,bracketLin_conj]
+    exact hL U _
   obtain ⟨c,hc⟩ := unitConj_bilinear_traceless (bracketBilinear L) hInv
   have hzero : c=0 := by
     have h := hc (slBasisC 6) (slBasisC 6) (slBasisC_traceless _) (slBasisC_traceless _)

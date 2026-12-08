@@ -71,6 +71,7 @@ theorem trace_ortho_expansion (a b : Fin 8 → ℂ) :
   intro i _
   rw [Finset.mul_sum]
   simp [mul_ite,ite_mul]
+  ring
 
 theorem adjRep_transpose_mul (U : U3) : (adjRep U)ᵀ*adjRep U=1 := by
   ext i j

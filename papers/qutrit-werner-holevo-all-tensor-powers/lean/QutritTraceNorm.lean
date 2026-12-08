@@ -47,6 +47,7 @@ theorem normalizedTrace_eq (i j k : Fin 8) :
   simp only [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.smul_mul,Matrix.mul_smul,
     Matrix.trace_smul,smul_eq_mul,Complex.ofReal_mul]
   simp only [mul_comm, mul_left_comm, mul_assoc]
+  rfl
 
 noncomputable def normTraceRe (i j k : Fin 8) : ℝ :=
   (Matrix.trace (orthoHerm i*orthoHerm j*orthoHerm k)).re
@@ -79,9 +80,9 @@ def crossSliceQ (i : Fin 8) : ℚ :=
   ∑ j : Fin 8, ∑ k : Fin 8, (hTraceReZ i j k:ℚ)*(hTraceImZ i j k:ℚ) /
     ((g i.val:ℚ)*(g j.val:ℚ)*(g k.val:ℚ))
 
-theorem reSlice_certificate (i : Fin 8) : reSliceQ i=5/24 := by
+theorem reSlice_certificate (i : Fin 8) : reSliceQ i=5/6 := by
   fin_cases i <;> norm_num [reSliceQ,imSliceQ,crossSliceQ,hTraceReZ,hTraceImZ,Fin.sum_univ_succ,Fin.sum_univ_zero,br,bi,g]
-theorem imSlice_certificate (i : Fin 8) : imSliceQ i=3/8 := by
+theorem imSlice_certificate (i : Fin 8) : imSliceQ i=3/2 := by
   fin_cases i <;> norm_num [reSliceQ,imSliceQ,crossSliceQ,hTraceReZ,hTraceImZ,Fin.sum_univ_succ,Fin.sum_univ_zero,br,bi,g]
 theorem crossSlice_certificate (i : Fin 8) : crossSliceQ i=0 := by
   fin_cases i <;> norm_num [reSliceQ,imSliceQ,crossSliceQ,hTraceReZ,hTraceImZ,Fin.sum_univ_succ,Fin.sum_univ_zero,br,bi,g]
@@ -111,14 +112,14 @@ theorem normTrace_cross (i j k : Fin 8) :
     _ = _ := by simp only [normWeight_sq,div_eq_mul_inv,mul_inv_rev]; ring
 
 theorem normTraceRe_slice (i : Fin 8) :
-    (∑ j : Fin 8,∑ k : Fin 8,normTraceRe i j k^2)=5/24 := by
+    (∑ j : Fin 8,∑ k : Fin 8,normTraceRe i j k^2)=5/6 := by
   simp_rw [normTraceRe_sq]
   have h := congrArg (fun q : ℚ => (q:ℝ)) (reSlice_certificate i)
   push_cast [reSliceQ] at h
   exact h
 
 theorem normTraceIm_slice (i : Fin 8) :
-    (∑ j : Fin 8,∑ k : Fin 8,normTraceIm i j k^2)=3/8 := by
+    (∑ j : Fin 8,∑ k : Fin 8,normTraceIm i j k^2)=3/2 := by
   simp_rw [normTraceIm_sq]
   have h := congrArg (fun q : ℚ => (q:ℝ)) (imSlice_certificate i)
   push_cast [imSliceQ] at h
@@ -132,12 +133,12 @@ theorem normTrace_cross_slice (i : Fin 8) :
   exact h
 
 theorem normTraceRe_total :
-    (∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,normTraceRe i j k^2)=5/3 := by
+    (∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,normTraceRe i j k^2)=20/3 := by
   simp only [normTraceRe_slice,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
   norm_num
 
 theorem normTraceIm_total :
-    (∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,normTraceIm i j k^2)=3 := by
+    (∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,normTraceIm i j k^2)=12 := by
   simp only [normTraceIm_slice,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
   norm_num
 

@@ -31,7 +31,7 @@
 \begin{abstract}
 For a complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge 2$, define its $p$-variance ($1 \le p < \infty$) by $\sigma_p(P) := \inf_{w \in \C} \bigl(\frac{1}{n}\sum_{j=1}^n |z_j - w|^p\bigr)^{1/p}$ and $\sigma_\infty(P) := \inf_{w \in \C} \max_{1 \le j \le n} |z_j - w|$. Borcea's $p$-variance conjectures (Khavinson--Pereira--Putinar--Saff--Shimorin, 2011) assert that for every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ satisfying $|a - \zeta| \le \sigma_p(P)$. By monotonicity of normalized $\ell^p$-norms, the mean deviation case $p=1$ is the strongest member of the entire family ($1 \le p \le \infty$). While Sendov's conjecture ($p=\infty$) and Borcea's quadratic variance conjecture ($p=2$) have been resolved, the case $p=1$ has remained completely open for all $n \ge 4$, including asymptotically for large $n$.
 
-We investigate the claim that Borcea's $p=1$ mean deviation conjecture holds for all complex polynomials of degree $n \ge N_0 := 10^{3500}$. By $\ell^p$-norm monotonicity, this simultaneously establishes Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$, resolving the previously open asymptotic regime $p \in [1, 2)$ and tightening the explicit asymptotic threshold for Sendov's conjecture ($p=\infty$) from $10^{200000}$ to $10^{3500}$. Our proof replaces the Hilbert-space centroid and Schoenberg $L^2$ majorization (which fail in $L^1$) by Malamud--Pereira $L^1$ convex majorization around the geometric median $b$, combined with exact variance-sharpened AM--GM decay, a scale-invariant Path~1 / Path~2 dichotomy, quadratic AM--GM and $L^1$ second-moment inequalities, two-sided integration by parts near $r_1 \to 0^+$, and an IEEE-754 hardware directed-rounding (\texttt{FE\_UPWARD}) C99 interval-arithmetic certification across the compact intermediate range $r_1 \in [0.0005, 40]$. The revised proof uses analytic inequalities, Gaussian integral estimates, and the Grace--Walsh--Szeg\H{o} theorem rather than the earlier floating-point certificates. Independent audit and full Lean formalization remain pending.
+We present a revised analytic proof candidate for Borcea's $p=1$ mean deviation conjecture for complex polynomials of degree $n\ge N_0:=10^{3500}$. If established, the result implies all $p$-variance inequalities for $1\le p\le\infty$ in this degree range. The argument combines Malamud--Pereira convex majorization, sharpened root-median entropy estimates, uniform chord bounds, quantitative complex Gaussian estimates, integration by parts, local stability near equality, and finite-cluster disk polarization. It replaces the previous floating-point certification route throughout. Independent audit and end-to-end Lean formalization remain pending.
 \end{abstract}
 
 \section{Introduction and Main Result}
@@ -64,7 +64,7 @@ In $L^2$ ($p=2$), the minimizing center coincides with the centroid $0 = \frac{1
 \begin{enumerate}
 \item The geometric median $b$ need not equal the centroid $0$; we only have $\rho := |b| \le 1$, introducing a new complex offset $c := a - b$ of modulus $r_1 := |c| \in (0, (n+1)/2]$.
 \item Individual zeros and critical points are not confined to the unit disk; only their $L^1$ average around $b$ is bounded by $1$ via Malamud--Pereira convex majorization.
-\item There are \emph{two} equality families ($P(z) = z^n - 1$ at $r_1 = 1, \varepsilon_b = 1, s = 1$, and $P(z) = z(z-1)^{n-1}$ (for the isolated zero, $r_1=n$ after normalization)), producing non-trivial boundary singularities at $r_1 \to 0^+$, $r_1 = 1$, $r_1 = 2^+$, and $\varepsilon_b \to 0^+$ across $r_1 \in (0, 40]$.
+\item Two distinct equality examples, $P(z)=z^n-1$ and $P(z)=z(z-1)^{n-1}$, motivate treating the unit-radius stability and large-offset cluster scales separately.
 \end{enumerate}
 
 \section{Normalization, Exact Identities, and Fundamental Bounds}
@@ -94,11 +94,11 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 \int_0^1 F(t)\,dt = -\frac{P(b)}{c P'(a)}, \qquad
 \left|\int_0^1 F(t)\,dt\right| \le \frac{1}{n}\left(\frac{n - r_1}{m}\right)^m s^{m/2} \le \frac{e^{1 - r_1} s^{m/2}}{n}.
 \end{equation}
-\item[(f)] (Variance-Sharpened AM--GM, Theorem~8) Whenever $\rho \sqrt{m-1} \ge 2$, the explicit bounds $|F(1)|\le e^{1-n\rho^2/8}s^{m/2}$ and $|P(b)|/(r_1|P'(a)|)\le n^{-1}e^{1-r_1-n\rho^2/8}s^{m/2}$ hold; in particular the weaker decay factor $e\exp(-0.13\rho\sqrt{m-1})$ is valid.
+\item[(f)] (Variance-Sharpened AM--GM, Theorem~8) For all $\rho$, the explicit bounds $|F(1)|\le e^{1-n\rho^2/8}s^{m/2}$ and $|P(b)|/(r_1|P'(a)|)\le n^{-1}e^{1-r_1-n\rho^2/8}s^{m/2}$ hold; when $\rho\sqrt{m-1}\ge2$, the weaker decay factor $e\exp(-0.13\rho\sqrt{m-1})$ is valid.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) By the Malamud--Pereira theorem \cite{Per03,Mal05}, the vector of critical points $(\zeta_k)$ is majorized by $(z_j)$ via a doubly stochastic matrix; since $z \mapsto |z - b|$ is convex, $\frac{1}{m}\sum |\zeta_k - b| \le \frac{1}{n}\sum |z_j - b| = 1$.
+(a) By the Malamud--Pereira theorem \cite{Per03,Mal05}, the normalized critical-point measure is dominated in convex order by the normalized root measure; since $z \mapsto |z - b|$ is convex, $\frac{1}{m}\sum |\zeta_k - b| \le \frac{1}{n}\sum |z_j - b| = 1$.
 (b) Put $r=r_1$ and $R=n-r=\sum_{j=2}^n|z_j-b|$. If $r>(n+1)/2$, then $r-R>1$. All roots other than $a$ lie in $\overline D(b,R)$. Consider the monic family $P_\lambda(z)=(z-a)\prod_{j=2}^n(z-b-\lambda(z_j-b))$, $0\le\lambda\le1$. By Walsh's two-circle theorem (see Prasolov \cite[Theorem 1.2.6]{Prasolov04}), all critical points of $P_\lambda$ lie in the union of $\overline D(b,\lambda R)$ and $\overline D((ma+b)/n,\lambda R/n)$, since $a$ is simple. The latter disk is contained in $\overline D(a,1)$ because its center has distance $r/n$ from $a$ and its radius is at most $R/n$. The fixed disks $\overline D(b,R)$ and $\overline D(a,1)$ are disjoint by $r-R>1$. The continuous dependence of the multiset of critical points on $\lambda$ therefore preserves their counts in the two fixed disks. At $\lambda=0$, the derivative is $(z-b)^{n-2}(nz-ma-b)$, with one critical point $(ma+b)/n$ in $\overline D(a,1)$. Hence the same disk contains a critical point at $\lambda=1$, a contradiction. This proves the necessary bound $r\le(n+1)/2$ (the endpoint is not needed here). The previous cutoff $n/2$ does not follow from this separation argument; the remaining strip must be included in the large-offset proof.
 (c) Writing $w_k := a - \zeta_k$ ($|w_k| > 1$, $\frac{1}{m}\sum w_k = a$), we have $\mu - a = \frac{1}{m}\sum \bar{w}_k(|w_k|^{-2} - 1)$, whence $|\mu - a| \le \frac{1}{m}\sum (|w_k| - |w_k|^{-1}) \le \frac{2}{m}\sum (|w_k| - 1) \le \frac{2}{m}\sum (|\zeta_k - b| + r_1 - 1) \le 2 r_1$.
 (d) Jensen's inequality for the convex function $u\mapsto u^{-2}$ on $(0,\infty)$ gives $s=\frac1m\sum_k|w_k|^{-2}\ge(\frac1m\sum_k|w_k|)^{-2}\ge(1+r_1)^{-2}$. For $r=r_1>1$, put $d_k=|w_k|>1$ and $e_k=|\zeta_k-b|$. If $d_k\ge r$, then $r^2/d_k^2\le1$; otherwise $r-d_k\le e_k$ and $(r+d_k)/d_k^2\le r+1$ because $(r+1)d_k^2-r-d_k=(d_k-1)((r+1)d_k+r)\ge0$. Thus $r^2/d_k^2\le1+(r+1)e_k$, and averaging gives $r^2s\le r+2$.
@@ -426,7 +426,7 @@ This uses $\sum |v_k|^3\le BR^2$. Since $R>10^{1696}$, the integrated approximat
 \left|z\int_0^\infty e^{-zu}g(u)du-1\right|
 \le |z|^{-1}\int_0^\infty(1+u^2)e^{-0.48u^2}du<4/|z|.
 \]
-Thus in either case $|RI|>5\cdot10^{-67}$. But \eqref{eq:E7} gives $|RI|\leBe/\sqrt n$, a contradiction.
+Thus in either case $|RI|>5\cdot10^{-67}$. But \eqref{eq:E7} gives $|RI|\le B e/\sqrt n$, a contradiction.
 \end{proof}
 
 \begin{lemma}[Large mean projection, first-order approximation]\label{lem:compact-largeA}
@@ -586,7 +586,17 @@ K(\ell_1,\ldots,\ell_{k_0})
 \]
 We first prove the quantitative nonvanishing bound $|K|\ge1/(32k_0^2)$ for $k_0\ge2$ (the cases $k_0=0,1$ have $|K|=1$ and $|K|=|1-\ell_1|\ge0.499$, respectively).
 
-The integral is a symmetric multi-affine polynomial in the $\ell_j$. By the Grace--Walsh--Szeg\H{o} coincidence theorem for a closed disk \cite[Theorem 2.12]{Sokal05}, $K(\ell_1,\ldots,\ell_{k_0})=K(\xi,\ldots,\xi)$ for some $|\xi|\le\beta$. Write $k=k_0\ge2$, $w=-k\xi$. Expanding the integral gives
+The integral is a symmetric multi-affine polynomial in the $\ell_j$. We recall an elementary disk polarization argument, so that the nonvanishing step does not need the full Grace--Walsh--Szeg\H{o} theorem. If $Q$ is symmetric and multi-affine in $k$ variables, its diagonal $f(z)=Q(z,\ldots,z)$ has degree at most $k$. Suppose $f$ has no zero in $|z|\le\beta$. For fixed $|a|\le\beta$ the new diagonal is
+\[
+g(z)=Q(a,z,\ldots,z)=f(z)+(a-z)f'(z)/k.
+\]
+At any $|z|\le\beta$, each root $r_i$ of $f$ satisfies $|r_i|>\beta$. Thus $u_i=(z-r_i)^{-1}$ satisfies
+\[
+(\beta^2-|z|^2)|u_i|^2+2\RePart(z u_i)<1.
+\]
+Include $k-\deg f$ additional zero terms. Convexity of the displayed quadratic function shows that $u=f'(z)/(kf(z))$ satisfies the same strict inequality. If $g(z)=0$, then $u\ne0$ and $a=z-1/u$, giving $|a|>\beta$, a contradiction. Induction on the number of remaining variables establishes disk nonvanishing for $Q$. Applying this to $Q=K-A$ for arbitrary $|A|$ strictly smaller than a lower bound for the diagonal transfers that lower bound to $K$ on the entire closed polydisk.
+
+Write $k=k_0\ge2$, $w=-k\xi$ for a diagonal variable $|\xi|\le\beta$. Expanding the integral gives
 \[
 K(\xi,\ldots,\xi)=T_k(w):=\sum_{j=0}^k a_j w^j,\qquad
 a_j=\frac{k(k-1)\cdots(k-j+1)}{k^j}.
@@ -601,7 +611,7 @@ The last step uses $1-w=(1-w^3)-w(1-w^2)$ and Cauchy--Schwarz. If $|1-w|\ge1/(4k
 \[
 \sup_{|w|\le1+\eta}|T_k'(w)|\le k^2e^{k\eta}<1.01k^2,
 \]
-so the change in $T_k$ is less than $0.0101/k^2$; this leaves the claimed lower bound $1/(32k^2)$.
+so the change in $T_k$ is less than $0.0101/k^2$; this leaves the claimed lower bound $1/(32k^2)$. The preceding disk polarization argument transfers this diagonal lower bound to $K(\ell_1,\ldots,\ell_k)$.
 
 It remains to compare $J$ with $K$. On $[0,U]$ with $U=10^{17}$, all good factors have $|uv_j/m|\le U/\sqrt r<1/2$. The good product has the form
 \[

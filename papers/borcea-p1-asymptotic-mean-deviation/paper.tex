@@ -142,20 +142,37 @@ For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$)
 \subsection{Regime 0: Small Offset $r_1 \in (0, 0.0005]$ (Theorems~52, 53, 54)}
 We now prove four elementary closed-form inequalities that completely eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
 
-\begin{lemma}[Theorem~52: $L^1$ Second-Moment Lower Bound]\label{lem:t52}
-For all $r_1 \in (0, 0.5)$ and all $n \ge 2$, writing $c q_k = x_k + i y_k$:
+\begin{lemma}[Strengthened Theorem~52: $L^1$ second-moment bound]\label{lem:t52}
+For $0<r=r_1<1$, write $cq_k=x_k+iy_k$. Then
 \[
-\frac{1}{m}\sum_{k=1}^m y_k^2 \le 2(1 + r_1)\RePart(c\mu) + \frac{(1 + r_1) r_1^4}{4(1 - r_1)^3},
-\qquad
-\RePart(c^2 \mu_2) \ge r_1^2 s - 4(1 + r_1)\RePart(c\mu) - \frac{(1 + r_1) r_1^4}{2(1 - r_1)^3}.
+\frac1m\sum_k y_k^2\le2(1+r)\RePart(c\mu),\qquad
+\RePart(c^2\mu_2)\ge r^2s-4(1+r)\RePart(c\mu).
 \]
 \end{lemma}
 \begin{proof}
-For every $k$, $|w_k| > 1$ and $1 - x_k \in [1 - r_1, 1 + r_1]$. Using $\sqrt{1 + u} \ge 1 + \frac{u}{2} - \frac{u^2}{8}$ ($u \ge 0$):
+Put $L_k=|1-cq_k|$. Then $1-x_k>0$, $L_k\le1+r$, and $L_k^2-(1-x_k)^2=y_k^2$. Consequently
 \[
-|w_k - c| = |w_k|\sqrt{(1 - x_k)^2 + y_k^2} \ge (1 - x_k)\sqrt{1 + \frac{y_k^2}{(1 - x_k)^2}} \ge 1 - x_k + \frac{y_k^2}{2(1 + r_1)} - \frac{r_1^4}{8(1 - r_1)^3}.
+|w_k-c|=|w_k|L_k\ge L_k
+=1-x_k+\frac{y_k^2}{L_k+1-x_k}
+\ge1-x_k+\frac{y_k^2}{2(1+r)}.
 \]
-Averaging over $k = 1, \dots, m$ and applying $\frac{1}{m}\sum |w_k - c| \le 1$ yields the first inequality; substituting $\RePart(c^2 \mu_2) = r_1^2 s - \frac{2}{m}\sum y_k^2$ gives the second.
+Average and use $\frac1m\sum_k|w_k-c|\le1$. The second inequality follows by subtracting twice the average of $y_k^2$ from $r^2s$.
+\end{proof}
+
+\begin{lemma}[Reciprocal projection and logarithmic estimates]\label{lem:small-proj}
+For $0<r<1$ one has
+\[
+\RePart(c\mu)\ge r\alpha\left(1-\frac{2r}{1-r}\right),\qquad
+\log|F(t)|\le -\RePart(Z)t+\tfrac12mr^2t^2 \quad (0\le t\le1).
+\]
+In addition, with the analytic logarithm of $F$ equal to zero at $t=0$,
+\[
+\left|\log F(t)+Zt+\tfrac12\Gamma t^2\right|
+\le\frac{r}{3(1-r)}mr^2t^3 .
+\]
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{lem:basic}(d) gives $(1-r)m^{-1}\sum_k(|w_k|-1)\le r\alpha$. The reciprocal identity of part (c) gives $|\mu-a|\le2m^{-1}\sum_k(|w_k|-1)$, hence the first estimate (using that $a$ is real and $\RePart(ca)=r\alpha$). The second follows by $\log |1-v|\le-\RePart(v)+|v|^2/2$ for $|v|<1$, obtained from $\log u\le u-1$ applied to $u=|1-v|^2$. For the third, sum the absolutely convergent power series $\log(1-tcq_k)=-\sum_{\ell\ge1}(tcq_k)^\ell/\ell$, bounding the remainder by $\sum_k |cq_k|^3t^3/[3(1-r)]\le mr^3t^3/[3(1-r)]$.
 \end{proof}
 
 \begin{lemma}[Theorem~53: Quadratic AM--GM Lower Bound]\label{lem:t53}
@@ -208,35 +225,129 @@ because $(\log u)''=-u^{-2}$ and every point between $1$ and $u$ is at most $\ma
 The numerator of the last term is at least $r^2\min(t^2,t(1-t))$, since it is the sum of the two nonnegative weights $(d-e)^2$ and $r^2-(d-e)^2$ times $t^2$ and $t(1-t)$, respectively. If $d\le1+r$, then $1/[2(d+r)^2]\ge1/[2(1+2r)^2]>0.49$ for $0<r\le0.0005$. If $d>1+r$, then $e/d\ge1-r/d\ge1-r$, and the term $te(d-1)/d$ alone is at least $tr(1-r)\ge0.49 r^2\min(t^2,t(1-t))$, since $t\ge\min(t^2,t(1-t))$. Thus the pointwise bound holds throughout the full parameter domain, including $t=0,1$, without a sampled or asymptotic remainder. Average over $k$ and use $m^{-1}\sum_k e_k\le1$ from Lemma~\ref{lem:basic}(a).
 \end{proof}
 
-\begin{theorem}[Theorem~54: Complete Closure of {$r_1 \in (0, 0.0005]$} for $n \ge 10^{3500}$]\label{thm:t54}
-No normalized counterexample exists with $r_1 \in (0, 0.0005]$ and $n \ge N_0 = 10^{3500}$.
+\begin{lemma}[Analytic compact Gaussian certificate]\label{lem:gaussian}
+For $z,\gamma\in\mathbb C$ satisfying $\RePart z\ge0$, $|z|\le10$, $\RePart\gamma\ge0.599$ and $|\gamma|\le1$,
+\[
+\left|\int_0^6 e^{-zu-\gamma u^2/2}\,du\right|>1.6\cdot10^{-4}.
+\]
+\end{lemma}
+\begin{proof}
+Define the entire function $H(w)=\int_0^\infty e^{-t^2/2-wt}\,dt$. Rotating the contour after the substitution $v=\sqrt{\gamma}\,u$ (principal square root) gives
+\[
+\int_0^\infty e^{-zu-\gamma u^2/2}\,du=\gamma^{-1/2}H(w),\quad w=z/\sqrt\gamma.
+\]
+The arc integral tends to zero since throughout the rotation $|\arg v|\le|\arg\gamma|/2<\pi/4$, so the quadratic decay dominates the linear term. Also $|w|\le10/\sqrt{0.599}<13$. If $\RePart w<0$, write by conjugation $w=-x+iy$ with $x,y\ge0$; $\RePart z\ge0$ implies $x\le k y$ with $k=\sqrt{(1-0.599)/(1+0.599)}<0.501$. Indeed $\RePart(w\sqrt\gamma)\ge0$ and the tangent of the half-angle of $\gamma$ is at most $k$.
+
+For real $x\ge0$, integration by parts gives
+\[
+\int_0^\infty t e^{-t^2/2-xt}\,dt=1-xH(x),\quad
+\int_0^\infty t^2e^{-t^2/2-xt}\,dt=(1+x^2)H(x)-x .
+\]
+Cauchy--Schwarz yields $H(x)^2+xH(x)-1\ge0$, hence $H(x)\ge2/(x+\sqrt{x^2+4})$. The function $xH(x)$ is increasing for $x>0$ by substitution $v=xt$. Another integration by parts gives, for $w=x\pm iy\ne0$,
+\[
+|wH(w)|=\left|1-\int_0^\infty t e^{-t^2/2-wt}\,dt\right|\ge xH(x).
+\]
+If $\RePart w=x\ge0.1$, this proves $|H(w)|>0.09/13$. If $0\le x<0.1$ and $|\ImPart w|<0.1$, the bound $|H(w)-H(0)|\le |w|$ follows from $\RePart w\ge0$ and the integral of $t e^{-t^2/2}$, giving $|H(w)|>1$.
+
+We also need a sine-transform lower bound. For $x\ge0$, $0.1\le y\le13$ and $x\min(1,1/y)\le0.501$, set $f(t)=e^{-t^2/2-xt}$, $T=\min(1,1/y)$. Pair consecutive positive and negative half-periods of the sine to obtain
+\[
+\ImPart H(x-iy)\ge\int_0^T \sin(yt)[f(t)-f(t+\pi/y)]\,dt
+\ge \frac{0.36\,y T^2}{4}\left(1-e^{-\pi^2/(2y^2)}\right)>1.9\cdot10^{-4}.
+\]
+Here every paired integral is nonnegative by monotonicity of $f$, $f(t)\ge e^{-1.001}>0.36$, and $\sin(yt)\ge yt/2$ for $yt\le1$. For $y\le1$ the parenthesis exceeds $0.99$, and for $1\le y\le13$ it exceeds $0.028$; these imply the displayed constant. This covers the rest of $\RePart w\ge0$.
+
+For $\RePart w<0$ we use $H(w)+H(-w)=\sqrt{2\pi}\,e^{w^2/2}$, obtained by splitting the entire Gaussian integral on the real line (the identity follows for complex $w$ by analyticity from its real version). If $y<0.1$, then $|w|<0.12$ and
+\[
+|H(w)-H(0)|\le |w|\int_0^\infty t e^{-t^2/2+0.12t}\,dt
+\le0.24e^{0.0144}<0.25.
+\]
+For $y\ge0.1$ and $xy\le\pi$, the imaginary part of $\sqrt{2\pi}e^{w^2/2}$ is nonpositive, while the sine estimate gives $\ImPart H(-w)>1.9\cdot10^{-4}$. Thus $|H(w)|>1.9\cdot10^{-4}$. For $xy>\pi$, one has $y^2>\pi/0.501>6.27$ and $\pi/y<1.257$. The real Mills bound and monotonicity give
+\[
+|H(-w)|\ge \frac{xH(x)}{|w|}
+\ge\frac{(\pi/y)H(\pi/y)}{1.119y}
+>\frac{1.54}{y^2}.
+\]
+Indeed $H(\pi/y)\ge 2/(1.257+\sqrt{1.257^2+4})>0.55$ and $0.55\pi/1.119>1.54$. On the other hand the reflected Gaussian term has modulus less than $1.51/y^2$, since $u\mapsto ue^{-0.3744u}$ decreases for $u\ge6.27$ and
+\[
+y^2\sqrt{2\pi}\,e^{(x^2-y^2)/2}
+\le2.507\cdot6.27\,e^{-0.3744\cdot6.27}<1.51 .
+\]
+The last numerical inequality follows already from the lower Taylor sum $\sum_{j=0}^7 (0.3744\cdot6.27)^j/j!>10.428$; all constants use, for example, $3.14159<\pi<3.14160$. Hence $|H(w)|>0.03/169>1.7\cdot10^{-4}$ in every case. Finally $|\sqrt\gamma|\le1$, and the omitted tail on $[6,\infty)$ is at most
+\[
+\frac{e^{-0.599\cdot18}}{0.599\cdot6}<6\cdot10^{-6}.
+\]
+This establishes the claimed finite-integral bound without numerical sampling or a floating-point interval certificate.
+\end{proof}
+
+\begin{theorem}[Theorem~54: complete small-offset regime]\label{thm:t54}
+No normalized counterexample exists with $0<r=r_1\le0.0005$ and $n\ge10^{3500}$.
 \end{theorem}
 \begin{proof}
-Set $R := r_1 \sqrt{m}$ and $W(t) := -F'(t)/F(t) = \sum_{k=1}^m \frac{c q_k}{1 - c t q_k}$, so $W(0) = Z$, $W_1 := W(1) = Z + \Gamma + O(0.000501 R^2)$, $|Z - W(t)| \le \frac{R^2 t}{1 - r_1}$, and $|W_1 - W(t)| \le \frac{R^2 (1-t)}{(1 - r_1)^2}$. By \eqref{eq:E7}, $|Z \int_0^1 F(t)\,dt| \le r_1 e \le 0.00136$. We split into three exhaustive cases:
-
-\medskip
-\noindent\textbf{Case 3 ($R < 80$).} Since $\ln n - 1 \ge 8058.0$, Lemma~\ref{lem:t53} gives $n r_1 \alpha \ge 8058.0 - 0.51(6400) = 4794.0$, hence $\alpha / r_1 \ge 0.7491$ and (by Theorem~36, $\RePart(c\mu) \ge r_1\alpha(1 - 4 r_1/(1-r_1^2)) \ge 0.839 r_1\alpha$) $Z_1 \ge 4022.2$. By Theorem~30 and Theorem~19b, $|F(t)| \le \exp(-0.1245 R^2 t)$ for all $t \in [0, 1]$. One-step IBP with $Z$ on $[0, 1]$ (using Theorem~15 on $[0, \tau_1]$ with $\tau_1 = \min(1, Z_1/R^2) \ge 0.6285$ and the exponential decay on $[\tau_1, 1]$) gives $|1 - Z \int_0^1 F(t)\,dt| + 0.00136 \le 0.00397 < 1$, a contradiction.
-
-\medskip
-\noindent\textbf{Case 1 ($R \ge 80$ and $Z_1 \ge 0.10 R^2$).} On $[0, 0.8]$, 1-step IBP with $Z$ (Theorem~15 on $[0, \tau_1]$ with $\tau_1 = \min(0.8, Z_1/R^2) \ge 0.10$, plus Lemma~\ref{lem:21g} on $[\tau_1, 0.8]$) gives $|1 - F(0.8) - Z\int_0^{0.8} F| \le 0.1032$. On $[0.8, 1]$:
-\begin{itemize}
-\item If $\rho \sqrt{m-1} \ge 35$ and $|W_1| \ge 0.15 |Z|$: 1-step IBP with $W_1$ on $[0.8, 1]$ together with Lemma~\ref{lem:basic}(f) ($|F(1)| \le e \cdot e^{-0.13 \cdot 35} = 0.0287$) and Lemma~\ref{lem:21g} ($\int_{0.8}^1 |W_1 - W(t)||F(t)|\,dt \le \frac{6.51}{(1-r_1)^2 R^2}$) gives $|Z\int_{0.8}^1 F| \le \frac{1}{0.15}(0.0287 + 0.0011) \le 0.1982$, total error $\le 0.3028 < 1$.
-\item If $\rho \sqrt{m-1} \ge 35$ and $|W_1| < 0.15 |Z|$: then $|Z| \le 1.19 R^2$ and $\RePart(\Gamma) \le -Z_1 + 0.19 R^2$; combining with Lemma~\ref{lem:t52} forces $Z_1 \ge 0.265 R^2$, hence $|F(t)| \le e^{-0.037 R^2}$ on $[0.8, 1]$ and $|Z \int_{0.8}^1 F| \le 10^{-100}$, total error $\le 0.1045 < 1$.
-\item If $\rho \sqrt{m-1} < 35$: then $\alpha \ge r_1 - \rho \ge (1 - 35/80) r_1 = 0.5625 r_1$, so Theorem~30 + Theorem~19b gives $|F(t)| \le e^{-0.031 R^2 t}$ on $[0, 1]$ while $|Z| \le 3.5 R^2$, giving $|Z \int_{0.8}^1 F| \le 10^{-60}$, total error $\le 0.1045 < 1$.
-\end{itemize}
-
-\medskip
-\noindent\textbf{Case 2 ($R \ge 80$ and $Z_1 < 0.10 R^2$).} By Theorem~36, $\alpha \le 0.12 r_1$, so $\rho \ge 0.88 r_1$ ($\rho\sqrt{m-1} \ge 70.4$, $|F(1)| \le 2.88 \times 10^{-4}$), and $1 - s \le 2.01 r_1 \alpha \le 10^{-7}$. Lemma~\ref{lem:t52} yields $\gamma_1 := \RePart(\Gamma)/R^2 \ge 0.599$ and $|\gamma_2| := |\ImPart(\Gamma)|/R^2 \le 0.897$, with $|\gamma| \le 1$. Since $\RePart(W_1) \ge 0.598 R^2$ and $|W_1| \ge |Z| - 1.001 R^2$, we always have $|W_1| \ge 0.50 |Z|$. Set $z := Z/R$:
-\begin{itemize}
-\item \emph{Subcase $|z| \ge 10$}: Exact 2-step IBP directly on $F(t)$ over $[0, 0.8]$ yields
+Write $R=r\sqrt m$, $A=\RePart Z$, and $W(t)=-F'(t)/F(t)$. All factors of $F$ are nonzero on $[0,1]$. Directly from the rational log derivative,
 \[
-\left|Z\int_0^{0.8} F(t)\,dt - 1\right| \le |F(0.8)| + \frac{1}{|Z|}\left(|Z - W(0.8)||F(0.8)| + \int_0^{0.8}\bigl(|W'(t)| + |Z - W(t)|^2\bigr)|F(t)|\,dt\right).
+|W(t)-Z|\le1.001R^2t,\quad |W'(t)|\le1.002R^2,\quad
+|W_1-W(t)|\le1.002R^2(1-t),\quad
+|W_1-Z-\Gamma|\le0.000501R^2
 \]
-By Lemma~\ref{lem:21g}, $\int_0^{0.8} |W'(t)||F(t)|\,dt \le 1.27 R$ and $\int_0^{0.8} |Z - W(t)|^2 |F(t)|\,dt \le 1.30 R$, so $|Z\int_0^{0.8} F - 1| \le 2.57/|z| \le 0.257$. Together with 1-step IBP with $W_1$ on $[0.8, 1]$ ($|Z\int_{0.8}^1 F| \le 2(0.0014) = 0.0028$) and RHS $0.0014$, total error $\le 0.262 < 1$.
-\item \emph{Subcase $|z| \in [6, 10]$}: Rescaling $u = R t$, the Gaussian $G(z, \gamma) := \int_0^6 e^{-z u - \frac{1}{2}\gamma u^2}\,du$ approximates $R \int_0^1 F(t)\,dt$ to within total scaled error $9.64 \times 10^{-4}$ (cubic error on $[0, 6/R]$ plus tails on $[6/R, 1]$). Standard 2-step IBP on $G(z, \gamma)$ yields $|G(z, \gamma)| \ge 0.0279 \gg 9.64 \times 10^{-4}$.
-\item \emph{Subcase $|z| \le 6$}: By conjugate symmetry $G(z_1, -z_2, \gamma_1, -\gamma_2) = \overline{G(z_1, z_2, \gamma_1, \gamma_2)}$, it suffices to certify $|G(z, \gamma)| > 0.02 \gg 9.64 \times 10^{-4}$ on the compact 4D box $z_1, z_2 \in [0, 6]$, $\gamma_1 \in [0.599, 1]$, $\gamma_2 \in [-0.897, 0.897]$, $\gamma_1^2 + \gamma_2^2 \le 1$. This is certified with zero remaining boxes by the IEEE-754 hardware-rounded C99 program \texttt{verify/certify\_c2\_gauss.c} (1,196,753 boxes, 0 remaining, 27.3s).
-\end{itemize}
-In all cases we reach a contradiction, completing the proof of Theorem~\ref{thm:t54}.
+where $W_1=W(1)$. The integral $I=\int_0^1F(t)\,dt$ satisfies $|ZI|\le re<0.00136$ by \eqref{eq:E7} and $|\mu|\le1$. Put $b_0=0.8$. The small-radius estimate of Lemma~\ref{lem:21g} gives $|F(b_0)|\le e^{-0.0784R^2}$, and for $R\ge80$,
+\[
+\int_{b_0}^1 |W_1-W(t)||F(t)|\,dt
+\le1.002R^2\int_0^\infty v e^{-0.392R^2v}\,dv
+<6.53/R^2.
+\]
+The exact one-step identity on an interval $[p,q]$ for any constant $B$ is
+\begin{equation}\label{eq:ibpone}
+B\int_p^q F=F(p)-F(q)+\int_p^q (B-W)F.
+\end{equation}
+We use Lemma~\ref{lem:small-proj}, whose projection coefficient is at least $0.9989$ here.
+
+\medskip
+\noindent\textbf{Case 3: $R<80$.}
+Since $\log n>8050$ (use $\log10>2.3$), \eqref{eq:t53} implies $nr\alpha>8049-0.51(6400)=4785$. Since $m/n>0.999$, $A>4700$ and $\alpha/r>0.746$. Thus $\log|F(t)|\le-0.24R^2t$. Put $\tau=\min(1,A/R^2)$. For $t\le\tau$, $\log|F(t)|\le-At/2$, so
+\[
+\int_0^\tau |Z-W||F|\,dt\le4.004R^2/A^2<0.0012.
+\]
+If $\tau<1$, the remaining integral is at most $(1.001/0.24)e^{-0.24A}$ and $|F(1)|\le e^{-0.24R^2}$; if $\tau=1$, $|F(1)|\le e^{-A/2}$. These exponential terms are less than $10^{-4}$ in total. Equation~\eqref{eq:ibpone} gives $|ZI-1|<0.002$, a contradiction.
+
+\medskip
+\noindent\textbf{Case 1: $R\ge80$ and $A\ge0.1R^2$.}
+On $[0,0.1]$, $|F(t)|\le e^{-At/2}$ gives $\int |Z-W||F|\le 4.004R^2/A^2\le0.062563$. On $[0.1,0.5]$ the integral is at most $(1.001/0.98)e^{-0.0049R^2}$, and on $[0.5,0.8]$ it is at most $0.3003R^2 e^{-0.0784R^2}$. These two bounds sum to less than $0.001$, uniformly for $R\ge80$. As $|F(b_0)|<10^{-100}$, \eqref{eq:ibpone} gives
+\[
+\left|Z\int_0^{b_0}F-1\right|<0.064.
+\]
+If $\rho\sqrt{m-1}\ge35$ and $|W_1|\ge0.15|Z|$, Lemma~\ref{lem:basic}(f) gives $|F(1)|<10^{-65}$. Applying \eqref{eq:ibpone} on $[b_0,1]$ with $B=W_1$ yields $|Z\int_{b_0}^1F|<(1/0.15)(10^{-100}+10^{-65}+6.53/R^2)<0.007$.
+If $|W_1|<0.15|Z|$, then $|Z|<1.18R^2$ and $|\Gamma_1+A|<0.178R^2$ by the log-derivative estimates ($\Gamma_1=\RePart\Gamma$). By Lemma~\ref{lem:t52} and $s\ge(1+r)^{-2}>0.999$, $\Gamma_1\ge0.999R^2-4.002 A$, so $A>0.27R^2$. For $t\ge0.8$ the quadratic log expansion of Lemma~\ref{lem:small-proj} yields
+\[
+\log|F(t)|\le-A(t-t^2/2)+0.089R^2t^2+0.000167R^2<-0.04R^2.
+\]
+Consequently $|Z\int_{b_0}^1F|\le0.236 R^2 e^{-0.04R^2}<0.001$.
+In the remaining subcase $\rho\sqrt{m-1}<35$, one has $\rho/r<0.438$, $\alpha/r>0.562$, and $|Z|<3.44R^2$ by Lemma~\ref{lem:basic}(c). Hence $\log|F(t)|\le-0.061R^2t$ and $|Z\int_{b_0}^1F|\le0.688R^2e^{-0.0488R^2}<0.001$. All subcases give $|ZI-1|<0.072$, a contradiction.
+
+\medskip
+\noindent\textbf{Case 2: $R\ge80$ and $A<0.1R^2$.}
+The projection estimate gives $\alpha/r<0.101$ and $\rho/r>0.899$; Lemma~\ref{lem:basic}(d) gives $1-s<5.1\cdot10^{-8}$. Thus with $\gamma=\Gamma/R^2$,
+\[
+|\gamma|\le1,\quad \RePart\gamma>0.599,\quad |F(1)|\le e^{1-0.899^2R^2/8}<10^{-100}.
+\]
+Also $\RePart W_1>0.598R^2$ and $|W_1|\ge|Z|-1.001R^2$ imply $|W_1|\ge0.37|Z|$ (split at $|Z|=1.6R^2$). Put $z=Z/R$; $A\ge0$ by the projection bound.
+If $|z|\ge10$, apply \eqref{eq:ibpone} twice on $[0,b_0]$, the second time to $(Z-W)F$, to obtain
+\[
+\left|Z\int_0^{b_0}F-1\right|
+\le |F(b_0)|+
+\frac{|Z-W(b_0)||F(b_0)|+\int_0^{b_0}(|W'|+|Z-W|^2)|F|}{|Z|}.
+\]
+On $[0,0.5]$, extend the two Gaussian integrals to infinity after the substitution $u=Rt$; on $[0.5,0.8]$, use $|F(t)|\le e^{-0.0784R^2}$. This gives respectively $\int |W'||F|<1.28R$ and $\int|Z-W|^2|F|<1.31R$ (use the explicit integrals $\sqrt\pi/(2\sqrt{0.49})$ and $\sqrt\pi/(4(0.49)^{3/2})$). The endpoint terms are less than $0.001$ after division; thus the displayed error is below $0.260$. The tail $|Z\int_{b_0}^1 F|$ is bounded by $(1/0.37)(2\cdot10^{-100}+6.53/R^2)<0.003$ using \eqref{eq:ibpone}, again a contradiction.
+
+For $|z|<10$, on $0\le u\le6$ Lemma~\ref{lem:small-proj} gives $F(u/R)=e^{-zu-\gamma u^2/2+E(u)}$ with $|E(u)|\le2.09\cdot10^{-6}u^3<0.000452$. Since $\RePart z\ge0$, the integral error on $[0,6]$ is bounded by
+\[
+2.09\cdot10^{-6}\cdot1.001\int_0^\infty u^3 e^{-0.2995u^2}\,du
+=\frac{2.09\cdot10^{-6}\cdot1.001}{2(0.2995)^2}<1.2\cdot10^{-5}.
+\]
+The scaled integral on $[6/R,b_0]$ has modulus less than $10^{-8}$: use the tail of $e^{-0.49u^2}$ on $u\ge6$ up to $t=0.5$, and $0.3R e^{-0.0784R^2}$ thereafter. By \eqref{eq:ibpone} the scaled integral on $[b_0,1]$ has modulus less than
+\[
+\frac{1}{0.598R}\left(2\cdot10^{-100}+6.53/R^2\right)<2.2\cdot10^{-5}.
+\]
+Thus $|RI-\int_0^6e^{-zu-\gamma u^2/2}du|<3.5\cdot10^{-5}$. By \eqref{eq:E7}, $|RI|\le re/\sqrt n<10^{-6}$, contradicting Lemma~\ref{lem:gaussian}. This completes the small-offset proof.
 \end{proof}
 
 \section{Intermediate Range $r_1 \in [0.0005, 40]$: Local Stability and Hardware-Rounded Certification}
@@ -263,8 +374,7 @@ All arithmetic in \texttt{verify/certify\_3de\_c.c}, \texttt{verify/certify\_3du
 \toprule
 Domain & Method & Valid $n \ge$ & Boxes & Remaining \\
 \midrule
-$r_1 \in (0, 0.0005]$ (Cases 1, 3, 2a/b) & Theorem~54 (analytic) & $10^{3500}$ & Analytic & \textbf{0} \\
-$r_1 \in (0, 0.0005]$ (Case 2, $|z|\le 6$) & \texttt{certify\_c2\_gauss} & $10^{3500}$ & 1,196,753 & \textbf{0} \\
+$r_1 \in (0, 0.0005]$ & Theorem~54 (analytic repair) & $10^{3500}$ & Analytic & --- \\
 $r_1 \in [0.0005, 0.001]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 79 & \textbf{0} \\
 $r_1 \in [0.001, 0.003]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 79 & \textbf{0} \\
 $r_1 \in [0.003, 0.01]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 103 & \textbf{0} \\

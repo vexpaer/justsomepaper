@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An effective lower-density bound just above the smooth-sum threshold}
+\author{Ximing Wang\\[-1mm]\small with AI assistance}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\noindent
+This note strengthens the supercritical statement of the companion
+\href{https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-845-smooth-sum-density}{manuscript}.
+We use its notation: the denominations are $q^ip^j$ for coprime integers $p,q>1$
+with multiplicity at most $q-1$, and the ratio window is $[x,Cx)$.
+
+\begin{theorem}
+Put $\delta=\min\{1/10,\tfrac14\log_q(C/p)\}$ for $C>p$. Then
+\[
+ \liminf_{X\to\infty}\frac{R_{<C}(X)}X
+ \gg_{p,q} \frac{\delta^4}{(\log(2/\delta))^{3/2}}.
+\]
+In particular this lower bound does not require a Diophantine approximation estimate
+for $\log_q p$. It is not claimed to be the exact onset law.
+\end{theorem}
+
+\begin{proof}
+It suffices to replace $C$ by $p q^{4\delta}\le C$; this also keeps all one-step bounds
+uniform in $\delta$. With the notation of the companion proof, row $j$ has an extra
+carry option when $pL_{j-1}<Cx$. First choose a single cutoff phase for which each
+prefix of rows starting at the bottom contains at least $\delta$ times its length in
+extra rows. To do so, let $I=[0,2\delta)$ and rotate by $\theta=\log_q p$ on the
+circle. The forward sums of $1_I-\delta$ tend to $+\infty$ by equidistribution.
+Shift the starting phase to any index where these partial sums attain a global
+minimum. Every partial sum from this new phase is nonnegative. As
+$L_{j-1}/x=q^{\{(j-1)\theta-\log_q x\}}$, all visits to $I$ are extra rows.
+Cutoffs of the form $x=q^{k-\varphi}$ realize this fixed phase $\varphi$ at all
+scales needed below.
+
+Let $N$ be the final number of attained carries. The complement identity in the
+companion proof now gives an expected physical span at least $p\delta J$, where
+$J$ is the number of rows and physical units are scaled by $x$. Each unit ordinary
+gap has length at most $pq$. We strengthen the control of total hole length
+using two estimates.
+
+First, consider one newly born hole and its possible descendant after $m$ steps.
+The total deterministic subtraction in the difference equation on survival is
+at least $p\delta m$, because these $m$ rows form a prefix from the bottom.
+The bounded-noise argument as before implies
+\[
+ \mathbb E[G_m;\ \mathrm{survival}]
+ \ll_{p,q}(1+\sqrt m)e^{-c_{p,q}\delta^2m}.
+\]
+The left side is also $O_{p,q}(1)$. Indeed, stop at death and retain the raw length
+at that step, which is bounded below by a constant depending only on $p,q$
+(the row capacities are uniformly bounded relative to the carry radices).
+Adding a sufficiently large constant gives a nonnegative stopped
+supermartingale, since every unstopped step has a nonpositive mean increment.
+Its expectation is bounded by its initial value, bounding the expectation
+restricted to surviving holes.
+
+Second, the expected number of input carries $h$ rows before the end is
+$O_{p,q}(\sqrt{h+1}\,\mathbb E N)$.
+Condition on this input set, of size $U$, and pass each point forward only by the
+minimal map in each subsequent row. The physical separation of two resulting
+paths is a martingale with increments bounded by $pq$; the subtraction for
+interval width is absent. Equal paths stay equal. Two input points at distance
+$d$ in physical units therefore coincide at the end with conditional
+probability at most $\exp(-d^2/(2p^2q^2h))$ for $h>0$, by Azuma's inequality.
+Input spacings are at least $p$. Hence the conditional expected sum of squared
+fiber sizes of the final map is at most $O_{p,q}(U\sqrt{h+1})$. For each map with
+fiber sizes $u_z$, Cauchy--Schwarz gives at least $U^2/\sum_z u_z^2$ occupied
+images. Jensen's inequality thus gives conditional expected image count
+$\gg_{p,q}U/\sqrt{h+1}$; all these images are attained. The initial singleton
+also satisfies the claimed comparison.
+
+There are no more births in a row than input carries, with $h=m+1$ for a birth
+with $m$ steps remaining. The two estimates imply
+\[
+ \begin{aligned}
+\mathbb E[\text{total final hole length}] &
+\ll_{p,q}\mathbb E N
+    \sum_{m\ge0}\sqrt{m+2}
+      \min\{1,(1+\sqrt m)e^{-c_{p,q}\delta^2m}\}
+\\ &\ll_{p,q}\mathbb E N\,\delta^{-3}(\log(2/\delta))^{3/2}.
+\end{aligned}
+\]
+For the last inequality split at a sufficiently large constant times
+$\delta^{-2}\log(2/\delta)$ and integrate the exponential tail.
+Adding the ordinary gaps and comparing to the expected span yields
+$\mathbb E N\gg_{p,q}J\delta^4/(\log(2/\delta))^{3/2}$.
+Summing over the $s_0\ge x$ residues and taking $x=q^{k-\varphi}\asymp_{p,q}
+X/\log X$ from below with an appropriately small prefactor proves the claim,
+since the total of every allowed row is uniformly $O_{p,q}(x\log x)$.
+\end{proof}
+\end{document}

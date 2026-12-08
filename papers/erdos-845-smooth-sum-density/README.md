@@ -6,6 +6,8 @@ For distinct summands of the form \(2^i3^j\), constrain the largest-to-smallest 
 
 The universal strict bound for distinct \(3\)-smooth summands drops from \(6\) to \(4\); the corresponding bound is less than \(2p\) for every odd \(p\), settling the linear-order question in [van Doorn–Everts](https://arxiv.org/abs/2511.04585). In the other direction, [Alexeev's proposed infinite family](https://www.erdosproblems.com/forum/thread/845) needs exactly \(59049/16384\) at every index. The exact unrestricted eventual uniform ratio is different from the density threshold and remains open.
 
+**v1.1.0:** the [quantitative supplement](nearcritical.tex) gives a lower-density bound of order at least \(\delta^4/(\log(2/\delta))^{3/2}\), with \(\delta\) proportional to \(C-p\) near the threshold. The proof needs no Diophantine approximation estimate for the bases.
+
 - [Manuscript source](paper.tex) · [Priority and scope](PRIORITY.md) · [Provisional O.W.L. rating](RATING.md)
 - Run `python3 verify_phase.py` for the digit, martingale-transition, subset-sum and gap-ancestry replays. Run `python3 snug_boris_certificate.py` for the finite seed of the infinite lower bound.
 - Run `lean Snug845Seed.lean` under Lean 4.36.0 to check the finite seed and its soundness lemmas, smooth enumeration, and the row interpolation lemma. The density theorems and infinite descent are paper proofs, not end-to-end Lean.

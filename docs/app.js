@@ -4,7 +4,7 @@
   var MANIFEST = {};
 
   var OWL_META = [
-    { grade: "O", range: "90–100", story: "Dumbledore's phoenix — from the ashes, a little impossible magic." },
+    { grade: "O", range: "90+", story: "Dumbledore's phoenix — from the ashes, a little impossible magic." },
     { grade: "E", range: "75–89", story: "Hermione's otter — a clever mind and a love of learning." },
     { grade: "A", range: "65–74", story: "Harry's stag — courage when the odds seem impossible." },
     { grade: "P", range: "45–64", story: "McGonagall's cat — sharp eyes and quiet mastery." },
@@ -363,7 +363,7 @@
       glyphEl.textContent = p.glyph;
       sectionEl.textContent = shortSection(it.section);
       codeEl.textContent = it.score !== null
-        ? "O.W.L. " + it.grade + " (" + it.score + "/100)"
+        ? "O.W.L. " + it.grade + " (" + it.score + " points)"
         : "O.W.L. " + it.grade;
       if (titleLinkEl) {
         titleLinkEl.textContent = it.title;

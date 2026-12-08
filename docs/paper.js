@@ -509,9 +509,9 @@
     var g = rating.grade || "Pending";
     gradeEl.textContent = g;
     if (typeof rating.total === "number") {
-      totalEl.textContent = rating.total + " / 100";
+      totalEl.textContent = rating.total + " points";
     } else if (typeof rating.projected_total === "number") {
-      totalEl.textContent = "Projected " + rating.projected_grade + " (" + rating.projected_total + "/100)";
+      totalEl.textContent = "Projected " + rating.projected_grade + " (" + rating.projected_total + " points)";
     } else {
       totalEl.textContent = "Assessment pending";
     }
@@ -531,7 +531,7 @@
         if (typeof row[1] !== "number") return;
         var div = document.createElement("div");
         div.className = "owl-dim-row";
-        div.innerHTML = "<span>" + row[0] + '</span><span class="mono">' + row[1] + "/" + row[2] + "</span>";
+        div.innerHTML = "<span>" + row[0] + '</span><span class="mono">' + row[1] + " pts (ref. " + row[2] + ")" + "</span>";
         dimsEl.appendChild(div);
       });
     }

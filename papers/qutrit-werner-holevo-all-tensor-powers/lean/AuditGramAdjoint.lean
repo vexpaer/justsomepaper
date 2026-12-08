@@ -1,0 +1,13 @@
+import QutritGramAdjoint
+#print axioms QutritWernerHolevo.gramBlock_traceless
+#print axioms QutritWernerHolevo.gramBlockCoeff_traceless
+#print axioms QutritWernerHolevo.gramBlockCoeff_hermitian
+#print axioms QutritWernerHolevo.gramAdjCoeff_complex
+#print axioms QutritWernerHolevo.gramBlock_reconstruct
+#print axioms QutritWernerHolevo.gramBlockCoeff_reconstruct
+#print axioms QutritWernerHolevo.gramAdj_reconstruct
+#print axioms QutritWernerHolevo.gramTensorBasis_pair
+#print axioms QutritWernerHolevo.gramAdj_trace_sq
+#print axioms QutritWernerHolevo.calQuadratic_kronecker
+#print axioms QutritWernerHolevo.calQuadratic_sum_basis
+#print axioms QutritWernerHolevo.gramAdj_quadratic

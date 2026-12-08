@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise, frametransport, framecasimir, svd, tracecross]
+        module: [monogamy, invariant, calibration, tensor, moment, banach, haar, channel, parity, extremal, even, gram, lie, unitary, cubicsplit, hermitian, assembly, stationarity, adjoint, phase, operator, rowpolar, residual, fixedcube, tracenorm, actualcalibration, haarthird, caleval, lowerinvariant, haarlower, framepair, casimirtrace, symmetricsum, pointwise, frametransport, framecasimir, svd, tracecross, gramadjoint]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -859,6 +859,27 @@ jobs:
           s = Path('lean-tracecross-axioms.txt').read_text()
           allowed = {'propext','Classical.choice','Quot.sound'}
           names = ["reCrossRaw_offdiag","imCrossRaw_offdiag","cross_weight_real","normTraceRe_cross_first","normTraceIm_cross_first"]
+          for t in names:
+              name = 'QutritWernerHolevo.' + t
+              m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(m) == 1, (name, s)
+              assert {x.strip() for x in m[0].split(',') if x.strip()} <= allowed, (name, m)
+          PY
+      - name: Build actual Gram to adjoint coefficient bridge
+        if: matrix.module == 'gramadjoint'
+        run: lake build QutritGramAdjoint
+      - name: Gram adjoint kernel audit
+        if: matrix.module == 'gramadjoint'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean AuditGramAdjoint.lean | tee lean-gramadjoint-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('lean-gramadjoint-axioms.txt').read_text()
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          names = ["gramBlock_traceless","gramBlockCoeff_traceless","gramBlockCoeff_hermitian","gramAdjCoeff_complex","gramBlock_reconstruct","gramBlockCoeff_reconstruct","gramAdj_reconstruct","gramTensorBasis_pair","gramAdj_trace_sq","calQuadratic_kronecker","calQuadratic_sum_basis","gramAdj_quadratic"]
           for t in names:
               name = 'QutritWernerHolevo.' + t
               m = re.findall(r"'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", s)

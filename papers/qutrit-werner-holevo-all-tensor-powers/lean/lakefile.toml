@@ -122,3 +122,6 @@ name = "QutritSVD"
 
 [[lean_lib]]
 name = "QutritTraceCross"
+
+[[lean_lib]]
+name = "QutritGramAdjoint"

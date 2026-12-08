@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Cotter–Holm–Street moist thermal rotating shallow water](papers/cotter-holm-street-moist-thermal-sw/PRIORITY.md): mathematics 🟡 provisional first scoped sign correction, saturated closure and frozen-symbol analysis; Lean 🟡 provisional first abstract algebraic formalization; Gemini build accepted, degeneracy and PDE scope recorded.
+
 - [Zhou–Huang–Christlieb MHSWME equilibrium stability](papers/zhou-mhswme-stability/PRIORITY.md): mathematics 🟡 provisional first scoped sharp effective-wall-closure dissipation threshold and frozen 2D spectral stability; Lean 🟡 provisional first abstract algebraic formalization, reported build accepted; physical source normalization and nonlinear Yong scope corrected in audit.
 
 - [Erdős #845 — exact density threshold for short smooth sums](papers/erdos-845-smooth-sum-density/PRIORITY.md): mathematics 🟡 provisional first exact zero/positive-lower-density threshold, critical logarithmic exponent, universal bound 4, and proof of Alexeev's infinite tight family. Credits van Doorn–Everts for original existence and Alexeev for the proposed sequence. v1.2 adds the exact multiplicative density profile and disproves the proposed optimum 59049/16384: every ratio below 1+√593/9 (about 3.705732) misses positive proportion. v1.3 proves an infinite family with exact spread 8192/2187, raising the eventual universal lower bound to 3.745770. Lean checks only the previously specified finite certificates and local lemmas; the exact optimum is open.

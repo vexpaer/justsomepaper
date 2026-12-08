@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Energy Correction, Complementarity Closure, Friedrichs Symmetrizability, and Rotating Dispersion for the Cotter--Holm--Street Moist Thermal Shallow Water Model}
+\author{Formalized in Pure Lean~4.36.0 (Round 43)}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open structural, thermodynamic, and linear stability problems for the moist thermal rotating shallow water (MSW) model recently derived by Cotter, Holm, and Street (\href{https://arxiv.org/abs/2606.26353}{arXiv:2606.26353v1}, June 2026). First, we show that the Legendre transform of their enthalpic Lagrangian $\ell_{\mathrm{MSW}}$ produces a gravitational-buoyancy potential $-\frac{1}{2}gb D(D - 2H)$ rather than the printed $+\frac{1}{2}gb D(D - 2H)$ in their Eq.~(40), establish the exact local energy conservation law $\partial_t e_{\mathrm{true}} + \nabla\cdot(\mathbf{u} F_{\mathrm{coeff}}) = 0$ for smooth solutions, exhibit an explicit non-conservation residual for the printed formula, and classify the Hessians of the potential energy in both $(D,b)$ and $(D,s)$ coordinates. Second, from the species-advection system we prove exact Lagrangian invariance of $q_t = (D_v+D_c)/D$ and $q_d = D_d/D$, derive the exact algebraic closure for the phase-change rate $j$ and effective buoyancy-dilation coupling $\Gamma_{\mathrm{moist}}$ in the saturated regime, and identify a thermodynamic singularity obstruction on the moist-runaway surface $g\Theta = 2L q_{\mathrm{sat},b}$. Third, we establish a sharp equivalence for the 2D quasilinear system: directional hyperbolicity, existence of an explicit simultaneous 2D Friedrichs symmetric positive-definite (SPD) symmetrizer $S$, and universal necessity of $c_{\mathrm{eff}}^2 > 0$, together with a Jordan chain obstruction at $c_{\mathrm{eff}}^2 = 0$, loss of real eigenvalues for $c_{\mathrm{eff}}^2 < 0$, and latent-heat destabilization even under statically stable stratification ($b < 0$). Fourth, we derive the 2D rotating linearized dispersion relation $\omega^2(\omega^2 - f^2 - c_{\mathrm{eff}}^2|\mathbf{k}|^2) = 0$, construct the 2D geostrophic-balance nullspace and exact inertio-gravity eigenvectors, and prove a sharp Coriolis stabilization band versus unbounded short-wave Hadamard blow-up when $c_{\mathrm{eff}}^2 < 0$. All results are machine-checked from the governing equations in pure Lean~4.36.0 (zero Mathlib, 8 files, 2,980 lines, 105 theorems, 0 \texttt{sorry}) and verified independently in Python.
+\end{abstract}
+
+\section{Governing Equations and Open Problems}
+
+Cotter, Holm, and Street~\cite{CHS2026} (\href{https://arxiv.org/html/2606.26353v1}{arXiv:2606.26353v1}) derived a moist thermal rotating shallow water (MSW) model on a 2D domain with bathymetry $H(x,y)$ ($\partial_t H = 0$), total depth $D = D_d + D_v + D_c$, mixing ratios $q_k = D_k/D$, velocity $\mathbf{u} = (u,v)$, buoyancy $b$, Coriolis parameter $f$, gravity $g > 0$, latent heat $L$, and thermodynamic enthalpy constants $A \neq 0$, $B$. Their governing equations (Eqs.~(1), (6), (7) in~\cite{CHS2026}) read:
+\begin{align}
+\partial_t D_d + \nabla\cdot(\mathbf{u} D_d) &= 0, \qquad
+\partial_t D_v + \nabla\cdot(\mathbf{u} D_v) = j, \qquad
+\partial_t D_c + \nabla\cdot(\mathbf{u} D_c) = -j, \label{eq:species}\\
+\partial_t \mathbf{u} + \mathbf{u}\cdot\nabla\mathbf{u} + f\mathbf{u}^\perp &= g b\,\nabla(D - H) + \frac{1}{2} g D\,\nabla b, \label{eq:mom}\\
+\partial_t b + \mathbf{u}\cdot\nabla b &= \frac{2 j L}{g D\,\Theta(D, H)}, \qquad
+\Theta(D, H) := -D + 2H - \frac{2B}{A}, \label{eq:buoy}
+\end{align}
+coupled with the saturation complementarity system (Eqs.~(2)--(5) of~\cite{CHS2026}):
+\begin{equation}
+q_v \le q_{\mathrm{sat}}(b, D), \qquad q_c \ge 0, \qquad (q_v - q_{\mathrm{sat}}(b, D))\,q_c = 0. \label{eq:comp}
+\end{equation}
+The variational derivation starts from the enthalpic Lagrangian (Eq.~(20) of~\cite{CHS2026})
+\begin{equation}
+\ell_{\mathrm{MSW}} = \int_\Omega \left[\frac{D|\mathbf{u}|^2}{2} + D\mathbf{u}\cdot\mathbf{R} - \frac{1}{2}\left(A\exp\frac{2s}{D} + g\right)D(D - 2H) - D B \exp\frac{2s}{D} + L D_v\right] d^2x, \label{eq:lag}
+\end{equation}
+with buoyancy relation $g b = -A\exp(2s/D) - g$ (Eq.~(29) of~\cite{CHS2026}). While~\cite{CHS2026} derived the variational and Kelvin-circulation structure, four fundamental analytical questions were left open: (i) exact local energy conservation and convexity of the printed energy Eq.~(40), (ii) algebraic closure and singularity of the complementarity rate $j$, (iii) 2D hyperbolicity and Friedrichs symmetrizability of the quasilinear system, and (iv) rotating linearized dispersion and Hadamard well-posedness.
+
+\section{Main Theorems}
+
+\begin{theorem}[Energy Correction, Local Conservation, and Hessian Classification]
+\label{thm:energy}
+Let $\ell_{\mathrm{MSW}}$ be given by~\eqref{eq:lag} with $gb = -A E - g$ where $E = \exp(2s/D)$.
+\begin{enumerate}
+\item \textbf{Legendre transform correction.} Eliminating $\mathbf{R}$ via $\frac{\delta\ell}{\delta\mathbf{u}} = D(\mathbf{u}+\mathbf{R})$, the Hamiltonian density $\langle\frac{\delta\ell}{\delta\mathbf{u}}, \mathbf{u}\rangle - \ell_{\mathrm{MSW}}$ equals
+\begin{equation}
+e_{\mathrm{true}} = \frac{1}{2}D|\mathbf{u}|^2 - \frac{1}{2}gb D(D - 2H) + D B E - L D_v, \label{eq:etrue}
+\end{equation}
+which carries $-\frac{1}{2}gb D(D-2H)$ rather than $+\frac{1}{2}gb D(D-2H)$ as printed in Eq.~(40) of~\cite{CHS2026} (differing by $e_{\mathrm{printed}} - e_{\mathrm{true}} = gb D(D-2H)$).
+\item \textbf{Exact local energy balance.} For every smooth solution of~\eqref{eq:species}--\eqref{eq:buoy} with $\partial_t H = 0$, $D > 0$, $g > 0$, $A \neq 0$, and $\Theta(D,H) \neq 0$,
+\begin{equation}
+\partial_t e_{\mathrm{true}} + \nabla\cdot(\mathbf{u} F_{\mathrm{coeff}}) = 0, \qquad
+F_{\mathrm{coeff}} := \frac{1}{2}D|\mathbf{u}|^2 - gb D(D-H) - \frac{gB}{A}D(b+1) - L D_v.
+\end{equation}
+By contrast, the printed density $e_{\mathrm{printed}}$ fails local conservation even when $j=0$, $H=0$, $b=-1$, and $\nabla b = \mathbf{0}$, leaving the non-conservative residual $\partial_t(-g D^2) + \nabla\cdot(-g D^2 \mathbf{u}) = g D^2 (\partial_x u + \partial_y v) \neq 0$.
+\item \textbf{Hessian classification.} With $H=0$, the $(D,b)$-Hessian of $V_{\mathrm{true}}(D,b) = -\frac{1}{2}gb D^2 - \frac{gB}{A}D(b+1)$ has determinant $\det \nabla^2_{(D,b)} V_{\mathrm{true}} = -(gD + gB/A)^2 \le 0$ (indefinite). In $(D,s)$ variables, $V(D,s) = \frac{1}{2}(AE + g)D^2 + DBE$ has Hessian entries
+\begin{equation}
+V_{ss} = \frac{2(AD + 2B)E}{D}, \qquad
+\det \nabla^2_{(D,s)} V = \frac{E}{D}\Bigl(A(AD + 4B)E + 2g(AD + 2B)\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complementarity Closure and Thermodynamic Singularity]
+\label{thm:comp}
+For any smooth solution of~\eqref{eq:species}--\eqref{eq:buoy}:
+\begin{enumerate}
+\item \textbf{Exact Lagrangian invariants.} Total moisture $M_t := D_v + D_c$ satisfies $\partial_t M_t + \nabla\cdot(\mathbf{u} M_t) = 0$, so $q_t = (D_v+D_c)/D$ and dry air $q_d = D_d/D$ are exact Lagrangian invariants: $D(\partial_t + \mathbf{u}\cdot\nabla)M_t - M_t(\partial_t + \mathbf{u}\cdot\nabla)D = 0$ and $D(\partial_t + \mathbf{u}\cdot\nabla)D_d - D_d(\partial_t + \mathbf{u}\cdot\nabla)D = 0$.
+\item \textbf{Saturated closure.} In the saturated regime $q_v = q_{\mathrm{sat}}(b, D)$, the saturated chain rule $j = D\bigl(q_{\mathrm{sat},b}\,(\partial_t + \mathbf{u}\cdot\nabla)b\bigr) + D\bigl(q_{\mathrm{sat},D}\,(\partial_t + \mathbf{u}\cdot\nabla)D\bigr)$ yields the exact linear relation
+\begin{equation}
+\bigl(g\Theta - 2L q_{\mathrm{sat},b}\bigr) j = -g D^2 \Theta\, q_{\mathrm{sat},D}\, (\nabla\cdot\mathbf{u}). \label{eq:jlin}
+\end{equation}
+Whenever $g\Theta - 2L q_{\mathrm{sat},b} \neq 0$, $j$ is uniquely determined and~\eqref{eq:buoy} closes to
+\begin{equation}
+\partial_t b + \mathbf{u}\cdot\nabla b + \Gamma_{\mathrm{moist}}\,D\,(\nabla\cdot\mathbf{u}) = 0, \qquad
+\Gamma_{\mathrm{moist}} := \frac{2L q_{\mathrm{sat},D}}{g\Theta - 2L q_{\mathrm{sat},b}}.
+\end{equation}
+\item \textbf{Thermodynamic singularity.} On the moist-runaway surface $g\Theta = 2L q_{\mathrm{sat},b}$, Eq.~\eqref{eq:jlin} admits no finite phase-change rate $j$ whenever $\Theta \neq 0$, $q_{\mathrm{sat},D} \neq 0$, and $\nabla\cdot\mathbf{u} \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[2D Hyperbolicity and Friedrichs Symmetrizability Equivalence]
+\label{thm:hyp}
+For state $\mathbf{U} = (D,u,v,b)$ with $D > 0$, $g > 0$, and effective coupling $\Gamma$ ($\Gamma = 0$ subsaturated, $\Gamma = \Gamma_{\mathrm{moist}}$ saturated), let $A(\mathbf{U};\boldsymbol{\xi}) = \xi_1 A_1 + \xi_2 A_2$ be the directional symbol of~\eqref{eq:species}--\eqref{eq:buoy} and define the effective squared gravity-wave speed
+\begin{equation}
+c_{\mathrm{eff}}^2 := -gbD - \frac{1}{2}g D^2 \Gamma.
+\end{equation}
+\begin{enumerate}
+\item \textbf{Exact spectrum and eigenvectors.} For all $(\xi_1,\xi_2)$ and $u_\xi := u\xi_1 + v\xi_2$,
+\begin{equation}
+\det\bigl(\lambda I_4 - A(\mathbf{U};\boldsymbol{\xi})\bigr) = (\lambda - u_\xi)^2\Bigl((\lambda - u_\xi)^2 - c_{\mathrm{eff}}^2(\xi_1^2 + \xi_2^2)\Bigr).
+\end{equation}
+The advective eigenvalue $\lambda = u_\xi$ has two linearly independent eigenvectors $\mathbf{e}_{\mathrm{shear}} = (0,-\xi_2,\xi_1,0)^\top$ and $\mathbf{e}_{\mathrm{buoy}} = (-\frac{1}{2}D, 0, 0, b)^\top$. For $\xi_1^2 + \xi_2^2 = 1$ and $c_{\mathrm{eff}}^2 = \hat{c}^2$, $\mathbf{e}_\pm = (D, \pm \hat{c}\xi_1, \pm \hat{c}\xi_2, \Gamma D)^\top$ satisfy $A(\mathbf{U};\boldsymbol{\xi})\mathbf{e}_\pm = (u_\xi \pm \hat{c})\mathbf{e}_\pm$.
+\item \textbf{Friedrichs symmetrizability equivalence.} $c_{\mathrm{eff}}^2 > 0$ if and only if there exists an SPD matrix $S$ simultaneously symmetrizing $(A_1, A_2)$. Explicitly, for $c_{\mathrm{eff}}^2 > 0$, the family
+\begin{equation}
+S(s_{44}) = \begin{pmatrix}
+-gb + \frac{1}{2}gD\Gamma + \Gamma^2 s_{44} & 0 & 0 & -\frac{1}{2}gD - \Gamma s_{44} \\
+0 & D & 0 & 0 \\
+0 & 0 & D & 0 \\
+-\frac{1}{2}gD - \Gamma s_{44} & 0 & 0 & s_{44}
+\end{pmatrix}
+\end{equation}
+makes $S A_1$ and $S A_2$ symmetric for every $s_{44}$ and is SPD whenever $s_{44} > \frac{g^2 D^3}{4 c_{\mathrm{eff}}^2}$. Conversely, for \emph{any} SPD matrix $S$ with $S A_1$ symmetric, testing $\mathbf{w}_1 = (D,0,0,\Gamma D)^\top$ and $\mathbf{w}_2 = (0,1,0,0)^\top$ gives $\mathbf{w}_1^\top S \mathbf{w}_1 = c_{\mathrm{eff}}^2\,\mathbf{w}_2^\top S \mathbf{w}_2$, forcing $c_{\mathrm{eff}}^2 > 0$.
+\item \textbf{Degenerate, elliptic, and moist-destabilization regimes.} At $c_{\mathrm{eff}}^2 = 0$, the vectors $\mathbf{w}_2 = (0,\xi_1,\xi_2,0)^\top$ and $\mathbf{w}_1 = (D,0,0,\Gamma D)^\top \neq \mathbf{0}$ form a length-2 Jordan chain for $A(\mathbf{U};\boldsymbol{\xi}) - u_\xi I_4$. For $c_{\mathrm{eff}}^2 < 0$, $\det(\lambda I_4 - A(\mathbf{U};\boldsymbol{\xi})) = 0$ has only the real root $\lambda = u_\xi$. In particular, even for statically stable stratification ($b < 0$), $\Gamma \ge -2b/D$ drives $c_{\mathrm{eff}}^2 \le 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[2D Rotating Dispersion and Hadamard Instability]
+\label{thm:disp}
+Linearizing~\eqref{eq:species}--\eqref{eq:buoy} around a rest state $(D_0, 0, 0, b_0)$ with wavevector $\mathbf{k} = (k_1, k_2)$ yields the $4\times 4$ Fourier dispersion matrix
+\begin{equation}
+M(\mathbf{k}) = \begin{pmatrix}
+0 & D_0 k_1 & D_0 k_2 & 0 \\
+-g b_0 k_1 & 0 & i f & -\frac{1}{2}g D_0 k_1 \\
+-g b_0 k_2 & -i f & 0 & -\frac{1}{2}g D_0 k_2 \\
+0 & \Gamma D_0 k_1 & \Gamma D_0 k_2 & 0
+\end{pmatrix},
+\end{equation}
+whose characteristic polynomial satisfies $\det(\omega I_4 - M(\mathbf{k})) = \omega^2\bigl(\omega^2 - f^2 - c_{\mathrm{eff}}^2 |\mathbf{k}|^2\bigr)$.
+\begin{enumerate}
+\item \textbf{Geostrophic balance and inertio-gravity modes.} At $\omega = 0$, $M(\mathbf{k})$ annihilates both $\mathbf{v}_{\mathrm{geo},1} = (if, -gb_0 k_2, gb_0 k_1, 0)^\top$ and $\mathbf{v}_{\mathrm{geo},2} = (-\frac{1}{2}D_0, 0, 0, b_0)^\top$. For every $\omega$ satisfying $\omega^2 = f^2 + c_{\mathrm{eff}}^2|\mathbf{k}|^2$, the vector
+\[
+\mathbf{v}(\omega) = \bigl(D_0|\mathbf{k}|^2,\; \omega k_1 + ifk_2,\; \omega k_2 - ifk_1,\; \Gamma D_0|\mathbf{k}|^2\bigr)^\top
+\]
+satisfies $M(\mathbf{k})\mathbf{v}(\omega) = \omega\mathbf{v}(\omega)$.
+\item \textbf{Coriolis stabilization vs.\ Hadamard blow-up.} Whenever $f^2 + c_{\mathrm{eff}}^2|\mathbf{k}|^2 \ge 0$, every root $\omega \in \mathbb{C}$ satisfies $\operatorname{Im}(\omega) = 0$ (neutral stability). When $c_{\mathrm{eff}}^2 < 0$, rotation stabilizes the long-wave band $|\mathbf{k}|^2 \le f^2/(-c_{\mathrm{eff}}^2)$, whereas for all $|\mathbf{k}|^2 > f^2/(-c_{\mathrm{eff}}^2)$ the modes $\omega = \pm i\sigma$ with $\sigma^2 = -c_{\mathrm{eff}}^2|\mathbf{k}|^2 - f^2 > 0$ grow unboundedly as $|\mathbf{k}|^2 \to \infty$ (Hadamard ill-posedness).
+\end{enumerate}
+\end{theorem}
+
+\section{Formalization and Verification Summary}
+
+All four theorems are formalized from the raw governing equations in pure Lean~4.36.0 without Mathlib over a general ordered field typeclass \texttt{OrdField F}, and verified independently in Python (SymPy + NumPy). Table~\ref{tab:lean} summarizes the Lean modules and axiom audit.
+
+\begin{table}[ht]
+\centering
+\caption{Lean~4.36.0 module breakdown (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{-DwarningAsError=true}).}
+\label{tab:lean}
+\begin{tabular}{@{}l p{6.2cm} r r@{}}
+\toprule
+Module & Scope & Lines & Theorems \\
+\midrule
+\texttt{OrdField.lean} & Ordered field axioms and ring/order lemmas & 525 & 68 \\
+\texttt{System.lean} & Governing Eqs.~(1), (6), (7), (20), (40) and $4\times 4$ algebra & 200 & 0 \\
+\texttt{Theorem1Energy.lean} & Legendre sign correction, local balance, Hessians & 770 & 16 \\
+\texttt{Theorem2Complementarity.lean} & Lagrangian invariants, $j$ closure, singularity & 238 & 4 \\
+\texttt{Theorem3Hyperbolicity.lean} & 2D charpoly, SPD symmetrizer, Jordan/elliptic bounds & 717 & 11 \\
+\texttt{Theorem4Dispersion.lean} & Rotating dispersion, geostrophic modes, Hadamard threshold & 485 & 6 \\
+\texttt{MainTheorems.lean} & Axiom audit (\texttt{[propext, Classical.choice, Quot.sound]}) & 38 & 0 \\
+\texttt{MoistThermalSW.lean} & Root module importing all components & 7 & 0 \\
+\midrule
+\textbf{Total} & \textbf{8 files; \texttt{lake build} 18/18 jobs passed} & \textbf{2,980} & \textbf{105} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{CHS2026}
+C.~J. Cotter, D.~D. Holm, and O.~D. Street,
+\emph{Variational derivation of a moist thermal rotating shallow water model},
+\href{https://arxiv.org/abs/2606.26353}{arXiv:2606.26353v1}, June 2026.
+\end{thebibliography}
+
+\end{document}

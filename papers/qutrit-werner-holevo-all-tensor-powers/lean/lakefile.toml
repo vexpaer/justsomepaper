@@ -110,3 +110,6 @@ name = "QutritSymmetricSum"
 
 [[lean_lib]]
 name = "QutritPointwise"
+
+[[lean_lib]]
+name = "QutritFrameTransport"

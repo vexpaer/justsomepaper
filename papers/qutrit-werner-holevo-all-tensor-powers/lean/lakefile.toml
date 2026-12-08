@@ -134,3 +134,6 @@ name = "QutritRotatedMarginals"
 
 [[lean_lib]]
 name = "QutritSharpHaar"
+
+[[lean_lib]]
+name = "QutritGateIntegrals"

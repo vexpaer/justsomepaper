@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent zero-dependency verification script for MathOverflow 448993:
+Zero-dependency computational sanity-check script for MathOverflow 448993:
 "Are the following two characterisations of symplectic modules, using the language
 of form rings, the same?" -> NO.
 """
@@ -178,7 +178,7 @@ def test_5_s2_nonsingular_symplectic():
         assert det3(p, u, u) == 0
         assert det3(p, u, v) == -det3(p, v, u)
         assert det3(p, u, v) > 0
-    print("[PASS 5/5] Nonsingular alternating form det(p, u, v) on TS^2 verified.")
+    print("[PASS 5/5] Alternating-form identities checked at sampled rational points on TS^2.")
 
 if __name__ == "__main__":
     test_1_form_ring_axioms()
@@ -186,4 +186,4 @@ if __name__ == "__main__":
     test_3_char2_exhaustive()
     test_4_positive_char_ne_2()
     test_5_s2_nonsingular_symplectic()
-    print("ALL 5/5 VERIFICATION TESTS PASSED!")
+    print("ALL 5/5 SANITY CHECKS PASSED!")

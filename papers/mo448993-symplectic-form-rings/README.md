@@ -31,7 +31,7 @@ lake build
 
 Run the supplementary computational checks with `python3 verify_mo448993.py`.
 
-The GitHub Actions workflow replays the Lean build, checks the axiom report, runs the Python sanity script, and publishes the v1.0.0 release after a successful push to `main`.
+The GitHub Actions workflow replays the Lean build, checks the axiom report, runs the Python sanity script, and publishes the v1.0.1 release after a successful push to `main`.
 
 ## Files
 

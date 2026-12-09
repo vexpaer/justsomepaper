@@ -84,18 +84,18 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.0 after successful Lean replay
+      - name: Publish v1.0.1 after successful Lean replay
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="mo448993-symplectic-form-rings-v1.0.0"
+          tag="mo448993-symplectic-form-rings-v1.0.1"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag already exists; leaving it unchanged."
           else
             gh release create "$tag" \
               --target "$GITHUB_SHA" \
-              --title "MO 448993 — Symplectic Modules and Trace-Valued Form Rings v1.0.0" \
+              --title "MO 448993 — Symplectic Modules and Trace-Valued Form Rings v1.0.1" \
               --notes "Provisional first negative resolution of MathOverflow 448993. The Lean bundle formalizes the core Morita/integral-domain obstruction, the characteristic-2 obstruction, and the explicit 2-invertible hyperbolic lift. The supplementary TS^2 obstruction and arbitrary-even-dimensional direct-sum extension are not formalized. The manuscript's TS^2 proof uses Swan's UFD theorem; see the project README and PRIORITY.md for scope and prior-work notes." \
               papers/mo448993-symplectic-form-rings/manuscript.pdf \
               papers/mo448993-symplectic-form-rings/manuscript.tex \

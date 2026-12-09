@@ -22,14 +22,14 @@
 
 \title{\textbf{Symplectic Modules and Trace-Valued Skew-Hermitian Form Rings Over $M_2(R)$}\\
 \large Complete Resolution of MathOverflow 448993}
-\author{Formalized in Pure Lean 4.36.0}
-\date{December 8, 2026}
+\author{Ximing Wang}
+\date{December 9, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We resolve MathOverflow~448993 (\emph{``Are the following two characterisations of symplectic modules, using the language of form rings, the same?''}) in the negative. Following Hahn and O'Meara (\emph{The Classical Groups and K-Theory}, p.~205), a symplectic module over a commutative ring $R$ is an arbitrary quadratic module $(M,h,q)$ over $(R,R)$ with $(J,\varepsilon)=(\id_R,-1)$, whereas $(R',\Lambda')=(M_2(R),\{\lambda I_2\mid \lambda\in R\})$ with $(J',\varepsilon')=(\operatorname{adj},-1)$ is a trace-valued skew-Hermitian form ring ($J'\neq \id_{R'}$ whenever $1\neq 0$). After clarifying that restriction of scalars along $R\hookrightarrow M_2(R)$ requires a trace/projection map such as $\tr:M_2(R)\to R$, we establish three independent obstructions: (1)~a universal Morita decomposition $M\cong N\oplus N$ for every right $M_2(R)$-module $M$, ruling out $(R,0,0)$ over any integral domain $R$; (2)~a characteristic-$2$ hyperbolic obstruction showing that even on $M=\F_2^2$, every $(M_2(\F_2),\Lambda')$-quadratic form $h'$ vanishes identically, ruling out the nonsingular hyperbolic plane under any $\pi$ with $\pi(0)=0$; and (3)~a nonsingular characteristic-$0$ obstruction via the tangent module $TS^2$ over $\R[x,y,z]/(x^2+y^2+z^2-1)$. Conversely, whenever $2\in R^\times$, the hyperbolic symplectic plane on $R^2$ does arise via $\tr\circ h'$ from an explicit $(M_2(R),\Lambda')$-quadratic module. All algebraic, Morita, characteristic-$2$, and characteristic-$\neq 2$ results are formally verified end-to-end in pure Lean~4.36.0 (zero Mathlib, $1{,}366$ lines, $98$ declarations, $0$~\texttt{sorry}, core axioms only) and cross-checked in Python~3.
+We resolve MathOverflow~448993 (\emph{``Are the following two characterisations of symplectic modules, using the language of form rings, the same?''}) in the negative. Following Hahn and O'Meara (\emph{The Classical Groups and K-Theory}, p.~205), a symplectic module over a commutative ring $R$ is an arbitrary quadratic module $(M,h,q)$ over $(R,R)$ with $(J,\varepsilon)=(\id_R,-1)$, whereas $(R',\Lambda')=(M_2(R),\{\lambda I_2\mid \lambda\in R\})$ with $(J',\varepsilon')=(\operatorname{adj},-1)$ is a trace-valued skew-Hermitian form ring ($J'\neq \id_{R'}$ whenever $1\neq 0$). After clarifying that restriction of scalars along $R\hookrightarrow M_2(R)$ requires a trace/projection map such as $\tr:M_2(R)\to R$, we establish three independent obstructions: (1)~a universal Morita decomposition $M\cong N\oplus N$ for every right $M_2(R)$-module $M$, ruling out $(R,0,0)$ over any integral domain $R$; (2)~a characteristic-$2$ hyperbolic obstruction showing that even on $M=\F_2^2$, every $(M_2(\F_2),\Lambda')$-quadratic form $h'$ vanishes identically, ruling out the nonsingular hyperbolic plane under any $\pi$ with $\pi(0)=0$; and (3)~a nonsingular characteristic-$0$ obstruction via the tangent module $TS^2$ over $\R[x,y,z]/(x^2+y^2+z^2-1)$. Conversely, whenever $2\in R^\times$, the hyperbolic symplectic plane on $R^2$ does arise via $\tr\circ h'$ from an explicit $(M_2(R),\Lambda')$-quadratic module. The core algebraic no-go theorem, characteristic-$2$ obstruction, and explicit hyperbolic lift for $2\in R^\times$ are formally verified in pure Lean~4.36.0 (zero Mathlib, $1{,}366$ lines, $98$ declarations, $0$~\texttt{sorry}, core axioms only). The supplementary $TS^2$ obstruction and the direct-sum extension to arbitrary even dimension are stated mathematically but are not included in the Lean development. The Python~3 script provides finite/sample sanity checks, not a proof of those unformalized topological claims.
 \end{abstract}
 
 \section{Problem Statement and Form-Ring Setup}
@@ -114,7 +114,7 @@ be the projective $R$-module of algebraic tangent vector fields on $S^2$. Since 
 \[
 \omega((u_1,v_1,w_1), (u_2,v_2,w_2)) := \det\begin{pmatrix} x & y & z \\ u_1 & v_1 & w_1 \\ u_2 & v_2 & w_2 \end{pmatrix}
 \]
-is nonsingular on $P$ (at each point $p\in S^2$, $\omega_p$ is the standard area form on $T_p S^2$). Yet $P$ cannot be an $M_2(R)$-module: by Theorem~\ref{thm:morita}, $P\cong N\oplus N$ for a rank-$1$ projective $R$-module $N$ would imply $0 = c_1(P) = 2 c_1(N)$ in $H^2(S^2;\Z)\cong\Z$, forcing $c_1(N)=0$, $N\cong R$, and $P\cong R^2$, contradicting the Hairy Ball Theorem.
+is nonsingular on $P$ (at each point $p\in S^2$, $\omega_p$ is the standard area form on $T_p S^2$). Yet $P$ cannot be an $M_2(R)$-module. By Theorem~\ref{thm:morita}, such a module structure would give $P\cong N\oplus N$ for a rank-$1$ finitely generated projective $R$-module $N$. Swan proved that the real coordinate ring $R=\R[x,y,z]/(x^2+y^2+z^2-1)$ is a UFD (Theorem~5(2) of~\cite{Swan1962}); over a UFD every rank-$1$ finitely generated projective module is free. Hence $N\cong R$ and $P\cong R^2$. This would trivialize the tangent bundle $TS^2$, contradicting the Hairy Ball Theorem.
 
 \section{Positive Counterpart When $2$ Is Invertible}
 When $2\in R^\times$ (i.e., there exists $\tfrac{1}{2}\in R$ with $\tfrac{1}{2}+\tfrac{1}{2}=1$) and $M=R^2$ is the standard row-vector $M_2(R)$-module, the hyperbolic symplectic plane \emph{does} arise via $\tr\circ h'$.
@@ -131,10 +131,10 @@ Then $(R^2, h', \tilde q'\bmod\Lambda')$ is a valid quadratic module over $(M_2(
 \begin{proof}
 Writing $u = (1,0)\begin{pmatrix} x & y \\ 0 & 0\end{pmatrix}$ gives $h'(u,v) = \begin{pmatrix} x_1 & y_1 \\ 0 & 0\end{pmatrix}^{J'} e_{21} \begin{pmatrix} x_2 & y_2 \\ 0 & 0\end{pmatrix}$, which immediately yields $M_2(R)$-sesquilinearity and $(-1)$-Hermitianness (since $e_{21}^{J'}=-e_{21}$). Letting $\phi(X):=X-X^{J'}$, we have $\phi(\tilde q'(u)) = \tfrac{1}{2}(h'(u,u)-h'(u,u)^{J'}) = h'(u,u)$, and both $\tilde q'(uA)-A^{J'}\tilde q'(u)A$ and $\tilde q'(u+v)-\tilde q'(u)-\tilde q'(v)-h'(u,v)$ lie in $\ker(\phi)$. Since $2\in R^\times$, $X=X^{J'}$ forces $2X_{12}=2X_{21}=0$ and $X_{11}=X_{22}$, so $\ker(\phi)=\Lambda'$.
 \end{proof}
-More generally, over any field $k$ with $\operatorname{char}(k)\neq 2$, every finite-dimensional symplectic space $(k^{2d},h)$ has a Darboux basis and therefore arises via $\tr\circ h'$ from $(M_2(k),\Lambda')$ if and only if $\dim_k M$ is even.
+By taking orthogonal direct sums of this construction and using a Darboux basis, every finite-dimensional symplectic vector space over a field $k$ with $\operatorname{char}(k)\neq 2$ arises in this way. This direct-sum extension is not separately formalized in the supplied Lean project.
 
 \section{Formal Verification in Pure Lean 4.36.0 and Python}
-The algebraic framework, form-ring constructions, trace restriction, Morita decomposition, integral-domain obstruction, characteristic-$2$ vanishing theorem, and characteristic-$\neq 2$ hyperbolic lift are completely formalized in pure Lean~4.36.0 with \texttt{autoImplicit = false}, zero Mathlib dependencies, $0$~\texttt{sorry}, $0$ warnings, and core axioms \texttt{[propext, Classical.choice, Quot.sound]} only (\texttt{lake clean \&\& lake build} passes 16/16 jobs).
+The algebraic framework, form-ring constructions, trace restriction, Morita decomposition, integral-domain no-go theorem, characteristic-$2$ vanishing theorem, and explicit hyperbolic lift for $2\in R^\times$ are formalized in pure Lean~4.36.0 with \texttt{autoImplicit = false}, zero Mathlib dependencies, $0$~\texttt{sorry}, $0$ warnings, and core axioms \texttt{[propext, Classical.choice, Quot.sound]} only (Gemini reports \texttt{lake clean \&\& lake build} passes 16/16 jobs). The topological $TS^2$ obstruction and the general finite-dimensional direct-sum extension are outside the Lean source.
 
 \begin{table}[h]
 \centering
@@ -157,11 +157,13 @@ Module & Contents & Lines & Decl. \\
 \caption{Pure Lean 4.36.0 formalization summary for MathOverflow 448993.}
 \end{table}
 
-\noindent An independent zero-dependency Python~3 script (\texttt{verify\_mo448993.py}) passes 5/5 checks: (1)~all form-ring axioms for $(M_2(\F_p),\Lambda')$ ($p=2,3,5$); (2)~cardinality obstruction $|F_p|=p$ non-square; (3)~exhaustive enumeration over $\F_2$ confirming $h'\equiv 0$ is unique on $\F_2^2$; (4)~exhaustive verification of Theorem~\ref{thm:pos} over $\F_3,\F_5$ and $\Q$; and (5)~non-degeneracy of $\omega$ on $TS^2$.
+\noindent The zero-dependency Python~3 script (\texttt{verify\_mo448993.py}) passes 5/5 computational sanity checks: finite-field form-ring identities for $p=2,3,5$; finite-field cardinality examples; exhaustive enumeration of the characteristic-$2$ row-module obstruction; exhaustive finite-field checks of the explicit lift over $\F_3$ and $\F_5$; and sampled rational-point checks of the alternating form on $TS^2$. These computations are supplementary checks, not substitutes for the general proofs.
 
 \begin{thebibliography}{9}
 \bibitem{HahnOMeara1989}
 A.~J.~Hahn and O.~T.~O'Meara, \emph{The Classical Groups and K-Theory}, Grundlehren Math.\ Wiss.\ 291, Springer-Verlag, Berlin, 1989.
+\bibitem{Swan1962}
+R.~G.~Swan, \emph{Vector bundles and projective modules}, Trans. Amer. Math. Soc. \textbf{105} (1962), 264--277, DOI: \url{https://doi.org/10.1090/S0002-9947-1962-0143225-6}.
 \bibitem{MO448993}
 MathOverflow Question 448993, \emph{Are the following two characterisations of symplectic modules, using the language of form rings, the same?}, asked June 16, 2023, \url{https://mathoverflow.net/questions/448993}.
 \end{thebibliography}

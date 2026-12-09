@@ -1,0 +1,30 @@
+# A Single-Copy Fidelity Gap Between Separable Operations and the Closure of LOCC
+
+Ximing Wang · December 2026 · analytic proof, not Lean-formalized
+
+Chitambar and Duan (2009) gave an exact mixed-to-pure conversion that
+separable operations can perform and finite LOCC cannot. The paper
+proves a positive fidelity gap for their original example, uniform in
+the number of rounds, and a generalization to sources that dominate a
+positive multiple of a centered antisymmetric subspace. The proof uses
+a separately concave log-determinant barrier on normalized local
+measurement effects.
+
+For the full \(d\)-dimensional antisymmetric state, the exact separable
+success probability for a rank-two pure target of concurrence \(c>0\)
+is \(\min\{1,1/((d-1)c)\}\); one-way LOCC achieves exactly \(1/(d-1)\).
+A two-way protocol improves on one-way for every nonmaximal rank-two
+entangled target. Rank-three and higher pure targets have zero exact
+separable success probability.
+
+The manuscript does not evaluate the regularized LOCC distillation
+rate in [OQP E17](https://openquantumproblems.com/p/E17), nor the optimal
+two-way success curve in all individual cases.
+
+- [Manuscript source](paper.tex)
+- [Priority and scope](PRIORITY.md)
+- [Provisional O.W.L. assessment](RATING.md)
+- [Exact arithmetic replay](verify.py): run python3 verify.py
+- [Versioned PDF and source bundle](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.0.0)
+
+To compile locally, run pdflatex paper.tex twice.

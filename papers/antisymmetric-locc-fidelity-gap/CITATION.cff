@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this mathematical result, please cite the corresponding version."
+title: "A Single-Copy Fidelity Gap Between Separable Operations and the Closure of LOCC"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.0.0
+date-released: "2026-12-09"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-locc-fidelity-gap"
+preferred-citation:
+  type: manuscript
+  title: "A Single-Copy Fidelity Gap Between Separable Operations and the Closure of LOCC"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026
+  url: "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.0.0"

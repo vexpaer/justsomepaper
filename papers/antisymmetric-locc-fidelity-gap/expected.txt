@@ -1,0 +1,2 @@
+Checked diagonal separable instruments and the two-way advantage.
+Checked rational parameters for a strict SEP versus closure(LOCC) example.

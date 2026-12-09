@@ -5985,7 +5985,7 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/RATING.md"
       ],
       "assessment_date": "2026-12-09",
-      "assessment_scope": "Scope of proved results only; analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
+      "assessment_scope": "Scope of proved results only; analytic proof, exact rational replay, and standalone Lean 4.33.1 core formalization (lean/, 228 theorems, 67 audited headline theorems, 0 sorry, standard axioms only; operator-calculus, duality, and Hermite-Lindemann instantiations remain analytic interfaces). Mathematical priority provisional; not refereed or independently recognized."
     },
     "papers/ppt-bell-assistance": {
       "grade": "O",

@@ -14,3 +14,5 @@ independent external validation and Lean are not claimed.
 | **Total** | **95** | O gate assessed as comparable theoretical impact: an exact all-d higher-power benchmark in the original counterexample family. |
 
 See [proof](paper.tex), [priority](PRIORITY.md), and [certificate verifier](verify.py).
+
+The sixteen-copy extension, the general odd-to-even transfer and the tree/cycle graph-state subclass are additional results of the same project, not a separate O-class entry.

@@ -33,7 +33,7 @@ identities and the required positivity without relying on numerical
 optimization. The twelfth power has the same exact paired formula in every local
 dimension. At eleven and fourteen copies we prove sharp
 dimension-free overlap bounds of \(1/64\) and \(1/128\), and
-exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The unrestricted arbitrary-copy problem remains open.
+exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The odd-to-even transfer gives the same sharp overlap at sixteen and the paired formula for all sufficiently large dimensions. The unrestricted arbitrary-copy problem remains open.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -1633,6 +1633,275 @@ all the way to one half.
 
 The rank hypotheses hold for the twelfth power at all integers $d\ge4$, and for the eleventh, thirteenth, and fourteenth powers throughout their respective large-dimension tails. They also hold throughout the fifteenth-power tail.
 
+\section{The odd-to-even transfer and the sixteenth power}
+The one-site bound above applied to the same local dimension
+\(d\) shows that
+\[
+  \hsep(P_-^{\otimes(n+1)})\le
+  (1-1/d)\hsep(P_-^{\otimes n}),\qquad
+  \nu_\infty(\Phi_d^{\otimes(n+1)})
+    \le \frac2d\nu_\infty(\Phi_d^{\otimes n}).
+\]
+The inequality is valid at every copy count. If an odd power
+\(n=2m+1\) has the paired value, the Bell-pair lower bound at
+\(n+1\) saturates the inequality. Thus proving the paired formula
+for all odd powers would prove it for all powers: the first
+failure, if any, must be at an odd power.
+
+\begin{theorem}
+The dimension-free overlap for sixteen copies has sharp supremum
+\(1/256\), attained in the limit of large dimension. For all
+sufficiently large \(d\),
+\[
+  \nu_\infty(\Phi_d^{\otimes16})=\frac{256}{d^8(d-1)^8}.
+\]
+At these dimensions the only optimizing tester pairs, up to
+phases, are the same product of eight maximally entangled pairs.
+\end{theorem}
+
+\begin{proof}
+The fifteenth-copy result gives
+\(\hsep(P_-^{\otimes15})=(1/2)((d-1)/(2d))^7\)
+in all sufficiently large dimensions and a universal bound
+\(1/256\). Multiplication by \(1-1/d\) proves the first two
+assertions above, by the matching Bell-pair lower bound.
+
+For the structural conclusion it is enough to prove an
+odd-to-even rigidity transfer at every certified \(d\ge3\).
+Suppose \(n=2m+1\) has both the paired value and the odd optimizer
+classification. Write the two optimizing testers at power
+\(n+1\) as \(a=\sum_i a_i\otimes e_i\), \(b=\sum_i b_i\otimes e_i\)
+at the appended site. Equality in the one-site bound forces
+\(\|a_i\|=\|b_i\|=1/\sqrt{d}\) for each \(i\), and every
+normalized cross pair \((a_i,b_j)\) for \(i\ne j\) must optimize
+the odd objective. A single member of such a pair determines
+its singleton (its unique pure one-site marginal), its
+matching, and its pure complementary paired factor. When
+\(n=1\) the complement is empty. The graph of the allowed cross
+pairs is connected for \(d\ge3\), so all \(a_i,b_j\) have the same
+singleton and the same complementary paired factor, with
+arbitrary phase absorbable into the singleton vectors.
+
+Consequently the old paired factors can be pulled out of
+both testers, leaving a two-copy maximizer at the singleton
+and the appended site. In the two-copy calculation, at
+\(d\ge3\) equality in
+\[
+  4\langle ab|P_-^{\otimes2}|ab\rangle
+  \le 1+(1-2/d)|\operatorname{tr}(A^\dagger B)|^2
+  \le 2-2/d
+\]
+first forces \(A,B\) to be proportional and then forces all squared
+singular values of \(A\) to equal \(1/d\). So these two sites
+form a common maximally entangled pair. This proves the
+classification and, by the same local Hessian argument, the
+global quadratic bound in each certified dimension. The
+argument does not assert that the fifteenth power is solved
+at every finite dimension, nor does it assert a seventeenth-power
+upper bound matching Bell pairing.
+\end{proof}
+
+\section{Exact squared distributed concurrence for forest graph states}
+A qudit graph state with nonzero edge weights on a
+forest provides an all-copy test family. For definiteness take
+a prime power \(d\), assign nonzero weights in \(\mathbb F_d\) to
+its edges, and use any nontrivial additive character in the
+usual computational-basis phase construction. Let
+\(p=1/d\). In the squared distributed-concurrence expansion
+\[
+  2^n\langle uu|P_-^{\otimes n}|uu\rangle
+   =\sum_{S\subseteq[n]}(-1)^{|S|}
+       \operatorname{tr}(\rho_S^2),
+\]
+the sum factors over the forest's connected components.
+Any component of odd order gives zero. For an even tree \(T\)
+the exact factor is
+\[
+  2(1-p)(1-2p)^{c(T)},
+\]
+where \(c(T)\) is the number of edges that split \(T\) into two
+even-order trees. Consequently among forest graph states on
+an even number of sites the Bell-pair upper bound holds
+for all copy counts; for \(d>2\) the only maximizing forests
+are disjoint unions of edges.
+
+\begin{proof}
+Across a bipartition, remove the phases internal to the two
+parts. The remaining amplitude matrix has entries proportional
+to \(\chi(x^{\mathsf T}W_S y)\), where \(W_S\) is the weighted
+cut adjacency matrix and \(\chi\) is the additive character.
+By character orthogonality its squared singular values
+are constant on a support of size \(d^{\operatorname{rank}W_S}\).
+The purity therefore equals \(p^{\operatorname{rank}W_S}\).
+For a forest, that rank equals the maximum matching number
+of the cut edges. A nonzero minor yields a matching of its
+size. Conversely a largest matching selects a nonzero minor,
+since two distinct perfect matchings on its selected rows and
+columns would produce an alternating cycle. Thus the nonzero
+edge weights cannot cancel in that determinant.
+
+For odd trees the cancellation pairs each subset with its
+complement. Root an even tree and denote the descendant subtree
+of a child \(v\) by \(T_v\). Every set \(F\) of cut edges is realized
+by exactly two vertex colorings. The parity of a chosen side
+is \(\sum_{uv\in F}|T_v|\) modulo two, independently of the
+root color. Put \(\varepsilon_v=(-1)^{|T_v|}\). The desired
+factor is therefore twice
+\(\sum_{F\subseteq E(T)}p^{\nu(F)}\prod_{uv\in F}\varepsilon_v\).
+
+For a rooted subtree define \(A_v,B_v\) as this signed matching
+sum separated according as the matching number does not
+decrease or decreases by one when edges incident to the root
+are forbidden. The difference is at most one. Given the
+child subgraphs, using a retained edge to a child with its
+own difference zero increases the maximum matching by one;
+no other such edge can increase it further. It follows that
+\[
+ A_v=\prod_{w\text{ child of }v}
+      \bigl(A_w+(1+\varepsilon_w)B_w\bigr),\quad
+ B_v=p\left(\prod_{w\text{ child of }v}
+      (1+\varepsilon_w)(A_w+B_w)-A_v\right).
+\]
+For an even subtree at least one child is odd, so
+\(B_v=-pA_v\). In computing \(A_v\), each odd child contributes
+\(A_w\), and each even child contributes \((1-2p)A_w\).
+Induction gives \(A_v=(1-2p)^{c_v}\) where \(c_v\) counts the
+edges with an even descendant subtree. At the even root
+these are exactly the even-splitting edges, proving the formula.
+
+Each even connected component contributes at most \(2(1-p)\).
+When \(d>2\), this exceeds one; for a fixed even total order
+the maximum is therefore attained by the largest possible
+number of even components, all edges. For \(d=2\), the same
+inequality remains valid but equality can occur for larger
+even components without an even-splitting edge.
+\end{proof}
+
+
+\paragraph{Cycles.}
+For an even cycle on \(2m\ge4\) vertices, let \(r\) be the
+rank of its cut adjacency matrix for the alternating
+bipartition. The exact squared concurrence is
+\[
+ 2(1-2p)^m+2(-1)^m\bigl(p^r-2p^m\bigr),
+ \qquad r\in\{m-1,m\}.
+\]
+All other cuts leave a forest and therefore have cut
+rank equal to matching number. On the alternating cut
+the cyclic bidiagonal equations with nonzero coefficients
+determine all coordinates from one of them, so the
+nullity is zero or one.
+
+To compute the signed sum, encode a vertex coloring by its
+cut-edge indicators \(z_i\) along the cycle, which have even
+total. Each such edge pattern comes from two vertex
+colorings. The sign is the product of \((-1)^{z_i}\)
+on alternating edges; this follows by reconstructing their
+colors starting at a fixed vertex, and the starting color
+does not change the sign. For a missing edge reset the
+previous run length to even. For a retained edge toggle
+the parity and multiply by \(p\) precisely when the run
+starts in the even state, counting its optimal matching.
+With a factor \(x\) for retaining the current edge, the
+transition matrix is
+\[
+ M(x)=\begin{pmatrix}1 & px\\1+x & 0\end{pmatrix}.
+\]
+Impose the even edge-count filter by summing the weights
+with a common multiplier \(1\) and \(-1\) on retained edges;
+the usual division by two is canceled by the two initial
+vertex colors. Each trace contributes
+\(\operatorname{tr}[(M(1)M(-1))^m]=(1-2p)^m\),
+as this matrix has rank at most one and trace \(1-2p\).
+The all-retained pattern was counted twice per trace and
+assigned the matching weight \(p^m\). Replace these two
+contributions by one of weight \(p^r\) to obtain the formula.
+
+A cycle of odd order has zero squared concurrence by
+complementation. An even cycle contributes no more than
+\(2[(1-2p)^m+p^{m-1}]\le2(1-p)\) for \(0<p\le1/2\),
+where the last inequality follows from
+\((1-2p)^2+p\le1-p\). Thus the same sharp paired
+upper bound holds on disjoint unions of trees and cycles,
+still with only pair components maximizing when \(d>2\).
+
+\paragraph{An optimality-only cubic test on odd planes.}
+Fix an odd-power maximizing two-plane, and let \(\pi_i\) denote
+the local marginal of its maximally mixed state. Both members
+of every orthonormal frame in the plane are optimizing, since
+the projected bilinear map is alternating. The simultaneous
+one-site filter applied to such a frame, using both signs of
+a small linear perturbation, identifies each post-projection
+tester marginal with the frame-average marginal \(\pi_i\).
+By antisymmetry, the occupation operator of any one-dimensional
+local subspace has norm at most one on the projected pair,
+and therefore \(\pi_i\preceq I/2\).
+
+Write \(R_i(c)\) for the one-site marginal of a uniformly
+random unit vector \(c\) on the plane. The following scalar
+is always nonnegative at an optimum:
+\[
+ \mathbb E_c\operatorname{tr}\left[
+   (I/2-\pi_i)(R_i(c)-\pi_i)^2\right].
+\]
+It is zero on the Bell benchmark in every dimension. At a
+paired site the marginal does not vary in the plane; at the
+singleton the variation is supported on the local plane,
+where \(\pi_i=I/2\).
+
+This is a linear three-bundle test, not a four-replica condition.
+With the notation of the complementary-lift section and
+\(r=2\), the ensemble with Alice in \(\pi\) and both Bobs in
+the same Haar-random \(c\) is \(Q/6=(\rho+3\rho G)/2\).
+Let \(D=Q/6-\pi^{\otimes3}\), where
+\(\pi^{\otimes3}=3(\rho G+\mathcal G\rho)/4\).
+Using \(\mathbb E_c R_i(c)=\pi_i\), the new nonnegative scalar
+is the trace against \(D\) of half the local Bob swap minus
+the local three-cycle. The cycle trace is real by the
+density-matrix moment identity. Thus the same permutation
+coordinates suffice; the sum across sites is an extra
+linear column of the odd moment system. The test is justified
+at optimizing testers and is not imposed on arbitrary planes.
+
+\paragraph{A local marginal constraint at even-power optima.}
+Let \(T=P_-^{\otimes n}\), choose an even-copy diagonal optimizer
+\(u,u\), and let \(\sigma_i\) be the normalized two-tester reduced
+state on the \(i\)-th site after projection by \(T\). For positive
+\(P\) on that site, the simultaneous filter \(P^{1/2}\otimes P^{1/2}\)
+commutes with \(T\). Applying it to the two testers and using
+optimality on renormalization gives
+\[
+ \operatorname{tr}[\sigma_i(P\otimes P)]
+ \le (\operatorname{tr}\rho_iP)^2,
+\]
+where \(\rho_i\) is the pre-projection marginal of \(u\).
+With \(P=I+tX\) and both signs of small \(t\), equality of the linear
+terms identifies \(\rho_i\) with the one-side marginals of
+\(\sigma_i\), which agree by its antisymmetric support. The local
+occupation operator for any unit vector has norm at most one on
+the antisymmetric two-tester subspace, so \(\rho_i\preceq I/2\).
+In particular, writing \(p_j=\operatorname{tr}\rho_i^j\),
+\[
+  p_3\le(1/2+2/d)p_2-1/(2d)-1/d^2
+\]
+follows by taking the trace of
+\((I/2-\rho_i)(\rho_i-I/d)^2\).
+The right-hand-side deficit vanishes at every site of the paired
+benchmark. This gives a scalar nonnegative test at an even
+optimizer, not an inequality assumed for arbitrary testers.
+For an off-diagonal maximizing pair the same argument identifies
+the projected marginals with the average of the two input
+marginals rather than identifying each input marginal separately.
+
+At sixteen copies this scalar cap gives a second, independent endpoint proof, using 573 coefficient identities, 756 strictly positive Gram blocks and one positive scalar coefficient. The base Gram pencil has rank 572. This computation is not needed for the odd-to-even transfer.
+
+The ordinary three-bundle pencil also has a directly replayable endpoint certificate with 573 identities and 756 strict rational Gram blocks. This is separate from the transfer argument and from the optimizer-cap witness.
+
+\paragraph{More exact finite-dimensional cases.}
+The paired formula is also checked at 11 copies for \(d=6, 7, 8, 9, 10\).
+The paired formula is also checked at 13 copies for \(d=7\).
+The paired formula is also checked at 14 copies for \(d=6, 7\).
+Every fifteenth-power exact point transfers to power sixteen in the same dimension.
 \begin{thebibliography}{9}\small
 \bibitem{WH}
 R. F. Werner and A. S. Holevo, Counterexample to an

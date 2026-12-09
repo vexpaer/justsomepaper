@@ -39,14 +39,14 @@ jobs:
           sudo apt-get install -y -qq texlive-latex-recommended lmodern
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
-          zip -q werner-holevo-three-copy-all-dimensions-v1.12.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex certificate.json verify.py certificate4.json verify4.py certificate5.json.gz verify5.py polyblocks.py certificate6.json.gz verify6.py verify7fixed.py certificate7-limit.json.gz certificate7-d4.json.gz certificate7-d5.json.gz verify7tail.py certificate7-tail-parameters.json certificate8.json.gz.part* verify8.py verify_fixed_extended.py polyblocks_fast.py certificate10-poly.json.gz certificate9-poly.json.gz verify9tail.py verify10tail.py certificate7-finite-recipes.json.gz.part* check_mid7.py certificate7-midrange-recipes.json.gz.part* verify_relative.py relative9compact.json.gz relative10compact.json.gz integer_chart_tables.py verify_mid.py verify_finite.py certificate9-full-charts.json.xz.part* certificate10-full-charts.json.gz.part* certificate9-finite-window.json.xz.part* certificate10-finite-window.json.gz.part* verify_twirl11.py verify_structural_tail.py certificate11-0-twirl-structural.json.gz.part* certificate12-0-structural.json.gz wh_fast_probe.cpp wh_fast_wrapper.py verify_fast_endpoint_even.py certificate14-0-structural.json.gz.part* verify_fast_even.py check_mid12.py verify12_releases.py unpack12.py n12-covered-charts.json.xz.part* n12-finite-points.json.xz.part* verify_fast_odd.py verify_plane_lift.py verify_rigidity_factors.py wh_stream_probe.cpp wh_stream_lift.cpp verify_stream_odd.py verify_lift_local.py unpack_odd_witnesses.py odd-witnesses.json.xz.part* wh_mod_probe.cpp modular_even_rank.py expected.txt
+          zip -q werner-holevo-three-copy-all-dimensions-v1.13.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex certificate.json verify.py certificate4.json verify4.py certificate5.json.gz verify5.py polyblocks.py certificate6.json.gz verify6.py verify7fixed.py certificate7-limit.json.gz certificate7-d4.json.gz certificate7-d5.json.gz verify7tail.py certificate7-tail-parameters.json certificate8.json.gz.part* verify8.py verify_fixed_extended.py polyblocks_fast.py certificate10-poly.json.gz certificate9-poly.json.gz verify9tail.py verify10tail.py certificate7-finite-recipes.json.gz.part* check_mid7.py certificate7-midrange-recipes.json.gz.part* verify_relative.py relative9compact.json.gz relative10compact.json.gz integer_chart_tables.py verify_mid.py verify_finite.py certificate9-full-charts.json.xz.part* certificate10-full-charts.json.gz.part* certificate9-finite-window.json.xz.part* certificate10-finite-window.json.gz.part* verify_twirl11.py verify_structural_tail.py certificate11-0-twirl-structural.json.gz.part* certificate12-0-structural.json.gz wh_fast_probe.cpp wh_fast_wrapper.py verify_fast_endpoint_even.py certificate14-0-structural.json.gz.part* verify_fast_even.py check_mid12.py verify12_releases.py unpack12.py n12-covered-charts.json.xz.part* n12-finite-points.json.xz.part* verify_fast_odd.py verify_plane_lift.py verify_rigidity_factors.py wh_stream_probe.cpp wh_stream_lift.cpp verify_stream_odd.py verify_lift_local.py unpack_odd_witnesses.py odd-witnesses.json.xz.part* wh_mod_probe.cpp modular_even_rank.py unpack_followup_witnesses.py followup-witnesses.json.xz.part* verify_even_cap.py even_optimizer_cap.py odd_optimizer_variance.py check_cycle_formula.py check_forest_formula.py expected.txt
       - uses: actions/upload-artifact@v4
         with:
           name: werner-holevo-three-copy-all-dimensions
           if-no-files-found: error
           path: |
             papers/werner-holevo-three-copy-all-dimensions/paper.pdf
-            papers/werner-holevo-three-copy-all-dimensions/werner-holevo-three-copy-all-dimensions-v1.12.0.zip
+            papers/werner-holevo-three-copy-all-dimensions/werner-holevo-three-copy-all-dimensions-v1.13.0.zip
   higher-copy:
     runs-on: ubuntu-24.04
     strategy:
@@ -229,8 +229,65 @@ jobs:
           g++ -O3 -std=c++17 wh_mod_probe.cpp -o wh_mod_probe
           python3 -u unpack12.py points
           python3 -u modular_even_rank.py 12 $(seq 4 28)
+  followup-extensions:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 11
+            certificate: certificate11-2_5-twirl-structural.json.gz
+          - n: 11
+            certificate: certificate11-1_3-twirl-structural.json.gz
+          - n: 11
+            certificate: certificate11-2_7-twirl-structural.json.gz
+          - n: 11
+            certificate: certificate11-1_4-twirl-structural.json.gz
+          - n: 11
+            certificate: certificate11-2_9-twirl-structural.json.gz
+          - n: 13
+            certificate: certificate13-1_3-twirl-structural.json.gz
+          - n: 14
+            certificate: certificate14-2_5-structural.json.gz
+          - n: 14
+            certificate: certificate14-1_3-structural.json.gz
+          - n: 16
+            certificate: certificate16-0-cap-structural.json.gz
+          - n: 16
+            certificate: certificate16-0-structural.json.gz
+    defaults:
+      run:
+        working-directory: papers/werner-holevo-three-copy-all-dimensions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay follow-up exact witnesses
+        env:
+          N: ${{ matrix.n }}
+          CERT: ${{ matrix.certificate }}
+          WHFAST_CACHE_LIMIT: 1
+        run: |
+          set -euo pipefail
+          python3 -m pip install numpy==2.3.5 python-flint==0.9.0
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgmp-dev
+          python3 -u unpack_followup_witnesses.py
+          if [ $((N % 2)) = 0 ]; then
+            g++ -O3 -std=c++17 wh_fast_probe.cpp -lgmpxx -lgmp -o wh_fast_probe
+            case "$CERT" in
+              *-cap-structural.json.gz) python3 -u verify_even_cap.py "$N" "$CERT";;
+              *-0-structural.json.gz) python3 -u verify_fast_endpoint_even.py "$N" "$CERT";;
+              *) python3 -u verify_fast_even.py "$N" "$CERT";;
+            esac
+          else
+            g++ -O3 -std=c++17 wh_stream_probe.cpp -lgmpxx -lgmp -o wh_stream_probe
+            g++ -O3 -std=c++17 wh_stream_lift.cpp -lgmpxx -lgmp -o wh_stream_lift
+            python3 -u verify_stream_odd.py "$N" --rank "$CERT"
+          fi
   release:
-    needs: [base, higher-copy, higher-limits, twelve-dimensional, fourteen-limits, odd-extensions, twelve-rigidity]
+    needs: [base, higher-copy, higher-limits, twelve-dimensional, fourteen-limits, odd-extensions, twelve-rigidity, followup-extensions]
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
@@ -244,6 +301,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=werner-holevo-three-copy-all-dimensions-v1.12.0
+          tag=werner-holevo-three-copy-all-dimensions-v1.13.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" paper.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact Werner-Holevo norms and higher-power bounds v1.12.0" --notes "Exact norms through ten and at twelve in every dimension. Sharp bounds with exact eventual formulas at eleven, thirteen, and fourteen, and fifteen copies. Includes optimizer rigidity from full-rank certificates and a complementary partial-transpose lift. Exact rational replay, not Lean or unrestricted all-copy multiplicativity."
+          gh release create "$tag" paper.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact Werner-Holevo norms and higher-power bounds v1.13.0" --notes "Sharp large-dimension formulas through sixteen copies, an analytic odd-to-even transfer of the norm and optimizer rigidity, and exact distributed concurrence for graph states built on trees and cycles. No unrestricted arbitrary-copy solution or Lean claim."

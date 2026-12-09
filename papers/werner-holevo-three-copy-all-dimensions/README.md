@@ -31,7 +31,7 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.12.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.12.0)
+- [v1.13.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.13.0)
 
 The seventh-power proof glues a finite window, a large-dimension
 tail, and twelve rational positivity charts across the entire gap.
@@ -73,6 +73,7 @@ higher copy counts or NPT distillability.
 | 13 | 1/128 | 64/[d^6(d−1)^7] |
 | 14 | 1/128 | 128/[d^7(d−1)^7] |
 | 15 | 1/256 | 128/[d^7(d−1)^8] |
+| 16 | 1/256 | 256/[d^8(d−1)^8] |
 
 The overlap bounds hold in every dimension and are approached as d tends to infinity. The corresponding finite-dimensional norm formulas need not follow from those overlap bounds alone. The paired formula is not claimed for all copy counts or at unverified finite dimensions.
 
@@ -91,3 +92,9 @@ python3 verify_stream_odd.py 15 --rank certificate15-0-twirl-structural.json.gz
 ```
 
 Three-bundle replay uses exact integers and rationals, including the positivity tests. The wider arbitrary-copy optimization problem is not resolved.
+
+The one-site inequality propagates the paired value from any odd power to the next even power. At sixteen copies it also transfers the Bell-pair rigidity result. A separate theorem computes the exact distributed concurrence of graph states supported on unions of trees and cycles.
+
+Further exact finite certificates: (11 copies, d=6), (11 copies, d=7), (11 copies, d=8), (11 copies, d=9), (11 copies, d=10), (13 copies, d=7), (14 copies, d=6), (14 copies, d=7).
+
+An independent endpoint replay for sixteen copies uses an extra local marginal constraint for diagonal optimizers.

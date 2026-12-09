@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**193 research paper directories · 43 independent formalizations · 236 indexed projects**
+**193 research paper directories · 44 independent formalizations · 237 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 45 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 14 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 15 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -341,6 +341,7 @@ Previously established mathematical results with independently developed Lean 4 
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Ng–Sugeng — harmonious cycle and 3-vertex path](formalizations/ng-sugeng-harmonious-cm-p3/) | Prior: [Ichishima et al. (2026), Theorem 3](https://bulletin.ssmr.ro/pdf/69-2/articol_6.pdf), modulo edge count; odd and m=4 prior. 🟡 Provisional first complete equivalent Lean formalization. | v1.0.0 (CI-gated) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/ng-sugeng-harmonious-cm-p3-lean.yml) — supplied Lean 4.36.0 build passed; collection replay pending | 🥚 Pending |
 | [MO 513798 — Line-arrangement parity](formalizations/mo513798-line-arrangement-parity/) | Prior mathematics: [ProofXiv, 2026-11-16](https://proofxiv.org/papers/7ed7ffd5-e99a-4381-a4d8-df4feff145dd); provisional first Lean parity theorem for all reduced words and scoped ordered-field arrangement model. | [v1.0.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/mo513798-line-arrangement-parity-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo513798-line-arrangement-parity-lean.yml) — source reports 24/24, replay pending | 🥚 Pending |
 | [Caro–Tuza–Zarb — H-exact graphs, Section 7](formalizations/caro-tuza-zarb-incomparable-graphs/) | Prior mathematics: [Theorem 5.1 and Fact 2.1(g)](https://arxiv.org/html/2605.22077v2); 🟡 provisional first Lean formalization of connected-graph lower bound and explicit 7(a)/(b) refutations | CI-triggered caro-tuza-zarb-incomparable-graphs-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/caro-tuza-zarb-incomparable-graphs-lean.yml) — supplied 14/14 build passed; replay pending | 🥚 Pending |
 | [MO 518349 — Loopless polynomial-power graphs](formalizations/mo518349-binomial-bipartite/) | Prior: [siddsg7, 2026-12-02](https://gist.github.com/siddsg7/a71920d7ae9b024edef0acd4f9273635); 🟡 provisional first complete Lean for MO 518349; bonus MO 518368 prior | CI-triggered mo518349-binomial-bipartite-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo518349-binomial-bipartite-lean.yml) — supplied build passed; replay pending | 🥚 Pending |

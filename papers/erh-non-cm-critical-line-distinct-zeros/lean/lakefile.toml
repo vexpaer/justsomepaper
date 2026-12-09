@@ -1,0 +1,6 @@
+name = "erh_critical_line"
+version = "0.1.0"
+defaultTargets = ["ERHCriticalLine"]
+
+[[lean_lib]]
+name = "ERHCriticalLine"

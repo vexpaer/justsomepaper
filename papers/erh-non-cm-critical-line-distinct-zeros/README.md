@@ -4,7 +4,7 @@
 
 **Author:** Ximing Wang  
 **Date:** December 1, 2026  
-**Status:** Pure mathematical manuscript with standalone stdlib-only Python verification and 9-point proof audit (no Lean 4 formalization). Full ERH ($\operatorname{Re} s = \frac{1}{2}$) for individual non-CM number fields remains open.
+**Status:** Mathematical manuscript with standalone pure [Lean 4.33.1](lean/) formalization (8 library modules, 152 theorems/lemmas, 52 axiom-audited, 0 errors, 0 warnings, 0 `sorry`), standalone stdlib-only Python verification, and 9-point proof audit. Full ERH ($\operatorname{Re} s = \frac{1}{2}$) for individual non-CM number fields remains open.
 
 ## Overview and Main Results
 

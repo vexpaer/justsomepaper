@@ -1,0 +1,63 @@
+✔ [2/11] Built ERHCriticalLine.OrderedField (1.8s)
+✔ [3/11] Built ERHCriticalLine.SharpnessAndThreshold (1.2s)
+✔ [4/11] Built ERHCriticalLine.WindowConstantCert (800ms)
+✔ [5/11] Built ERHCriticalLine.Benchmarks (4.1s)
+✔ [6/11] Built ERHCriticalLine.CauchyRootControl (1.4s)
+✔ [7/11] Built ERHCriticalLine.RankTraceAndDistinctZeros (1.9s)
+✔ [8/11] Built ERHCriticalLine.CMCeilingAndGalois (1.1s)
+✔ [9/11] Built ERHCriticalLine.LevinsonBridges (1.3s)
+✔ [10/11] Built ERHCriticalLine (259ms)
+Build completed successfully (11 jobs).
+'ERHCriticalLine.FinGroup.center_quotient_iff_Nc_le' does not depend on any axioms
+'ERHCriticalLine.FinGroup.ind_Nc_fixed_iff_HNc_invariant' depends on axioms: [propext]
+'ERHCriticalLine.FinGroup.cm_core_ceiling_le_half' depends on axioms: [propext]
+'ERHCriticalLine.FinGroup.cm_core_ceiling_eq_half_iff' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.FinGroup.GaloisAction.galois_equivariance_B' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.FinGroup.GaloisAction.forced_offdiag_nonzero' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.FinGroup.GaloisAction.diagonal_B_implies_c_central' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ERHCriticalLine.FinGroup.GaloisAction.coupling_graph_contains_Nc_cosets' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.d4_Nc_order_and_index' depends on axioms: [propext]
+'ERHCriticalLine.s3_Nc_order_and_index' depends on axioms: [propext]
+'ERHCriticalLine.StarCommRing.lambda_star_schwarz_reflection' does not depend on any axioms
+'ERHCriticalLine.StarCommRing.levinson_conrey_two_re_identity' does not depend on any axioms
+'ERHCriticalLine.StarCommRing.bridge2_root_number_cancel' does not depend on any axioms
+'ERHCriticalLine.StarCommRing.local_diag_cancel_u1_eq_v1' depends on axioms: [propext]
+'ERHCriticalLine.StarCommRing.local_diag_cancel_u2_eq_v2' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.StarCommRing.local_diag_k1_match' does not depend on any axioms
+'ERHCriticalLine.local_diag_convergence_abscissa' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.bridge4_mollifier_lengths' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.cheb_Q_symmetry' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.cheb_Q_zero_and_one' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.table2_cheb_certificates_exact_half' does not depend on any axioms
+'ERHCriticalLine.cor13_strictly_breaks_cm_ceiling' depends on axioms: [propext]
+'ERHCriticalLine.cor13_D4_breaks_50_percent' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.cor13_S3_breaks_third_ceiling' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.cor13_dihedral_p_breaks_ceiling' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.two_parameter_rank_trace_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ERHCriticalLine.two_parameter_rank_trace_equality' does not depend on any axioms
+'ERHCriticalLine.rank_trace_recovers_cauchy_schwarz' depends on axioms: [propext]
+'ERHCriticalLine.cauchy_root_bound_gl3' depends on axioms: [propext]
+'ERHCriticalLine.cauchy_root_bound_gl4' depends on axioms: [propext]
+'ERHCriticalLine.prime_power_exponent_bound' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.hypothesis_H_exponent_bound' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.gl234_prime_power_exponents' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.coeff_offline_pair_strict_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ERHCriticalLine.gl_m_distinct_zero_proportion_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ERHCriticalLine.gl_m_distinct_zero_strict_asymptotic_bound' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.taylor_terms_strictly_decreasing' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.prop43c_R_star_certified_brackets' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.theorem14_certified_gl1234_bounds' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.cor15_certified_non_cm_dedekind_distinct' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.theorem16a_exact_sharpness' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.theorem16b_sylvester_levinson_bound' depends on axioms: [propext]
+'ERHCriticalLine.theorem16b_certified_threshold_and_grc_crossing' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.theorem16c_cauchy_schwarz_product_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ERHCriticalLine.theorem16c_degree_weights_attain_equality' depends on axioms: [propext]
+'ERHCriticalLine.theorem16c_certified_alpha2_jump' depends on axioms: [propext, Quot.sound]
+'ERHCriticalLine.f0_fourier_expansion_exact' does not depend on any axioms
+'ERHCriticalLine.f0_matches_dedekind_splitting' does not depend on any axioms
+'ERHCriticalLine.f23_fourier_expansion_exact' does not depend on any axioms
+'ERHCriticalLine.f23_matches_dedekind_splitting' does not depend on any axioms
+'ERHCriticalLine.f23_hecke_multiplicativity_checks' does not depend on any axioms

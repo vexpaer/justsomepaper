@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-08",
-  "assessment_note": "219 tracked entries rated; 0 tracked Pending. 219 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "220 tracked entries rated; 0 tracked Pending. 220 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 10,
+    "O": 11,
     "E": 4,
     "A": 17,
     "P": 132,
@@ -6071,6 +6071,36 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/RATING.md"
+      ],
+      "assessment_date": "2026-12-09",
+      "assessment_scope": "Analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
+    },
+    "papers/werner-holevo-three-copy-all-dimensions": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 94,
+      "dimensions": {
+        "difficulty": 24,
+        "originality": 24,
+        "importance": 17,
+        "reach": 14,
+        "history_attention": 10,
+        "method_innovation": 5
+      },
+      "basis": "Exact three-copy maximum output operator norm at every local dimension; 14-orbit bosonic extension with an exact dimension-uniform rational certificate.",
+      "total": 94,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: exact all-dimension third tensor power in the original output-purity counterexample family"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/quant-ph/0203003",
+        "https://arxiv.org/abs/1112.5271",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.0.0",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/RATING.md"
       ],
       "assessment_date": "2026-12-09",
       "assessment_scope": "Analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."

@@ -22,10 +22,11 @@ def objective(y):
  g=y+1
  c=[(g+1)**cyc(p)*y**(3-cyc(p)) for p in P]
  f=[x-c[j] for x,j in zip(c,left)]
+ zc=[(g+1)**(cyc(p)-1)*y**(3-cyc(p)) for p in P]
  T=[0]*len(labels);U=[0]*len(labels)
  for p,o,w in counts:
-  T[o]+=w*prod(c[i] for i in p);U[o]+=w*prod(f[i] for i in p)
- return np.array([g**7*(64*t-(g+1)**3*u) for t,u in zip(T,U)],dtype=object)
+  T[o]+=w*prod(zc[i] for i in p);U[o]+=w*prod(f[i] for i in p)
+ return np.array([g**7*(64*(g+1)**4*t-u) for t,u in zip(T,U)],dtype=object)
 def blocks(y):
  g=y+1;probe=probes(N,g)
  out=[]

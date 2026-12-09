@@ -230,11 +230,11 @@
       if (started || done) return;
       started = true;
       tl = gsap.timeline({ onComplete: finish });
-      tl.to(imgEl, { opacity: 0.8, scale: 1, duration: 0.9, ease: "power2.out" }, 0)
-        .to(wordEl, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.08)
-        .to(ruleEl, { scaleX: 1, duration: 0.42, ease: "power3.out" }, 0.2)
-        .to(capEl, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.28)
-        .to(curtain, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, 1.0);
+      tl.to(imgEl, { opacity: 0.8, scale: 1, duration: 1.4, ease: "power2.out" }, 0)
+        .to(wordEl, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1)
+        .to(ruleEl, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.24)
+        .to(capEl, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.34)
+        .to(curtain, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, 1.5);
     }
 
     var imgReady = new Promise(function (resolve) {

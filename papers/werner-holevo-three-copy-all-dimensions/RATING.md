@@ -29,3 +29,8 @@ gives an explicit relaxation gap for triples. This is additional scope
 within the same canonical 2002 counterexample project, not a second
 O rating. The provisional 95 assessment is retained; the three new notes
 are not Lean-formalized.
+
+The [mixed five/six v1.22.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.22.0) release
+extends the same research project to every five- and six-factor
+profile with three equal middle dimensions, including full optimizer
+classification. The provisional O / 95 assessment is retained.

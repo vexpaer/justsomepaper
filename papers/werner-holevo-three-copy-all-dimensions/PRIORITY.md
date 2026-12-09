@@ -201,3 +201,11 @@ and [rigidity](mixed-rigidity/PRIORITY.md) notes. The earlier same-dimension
 transfer and the Bell-pair lower bound are credited to the prior work.
 The additional result remains in the same project; no Lean or external
 verification of the mixed-dimension notes is claimed.
+
+Version 1.22.0 gives complete five- and six-factor results for three
+equal middle dimensions, at every admissible finite dimension.
+The [supplement's priority record](mixed-five-six/PRIORITY.md) distinguishes
+these exact heterogeneous profiles from the prior homogeneous
+theorems, and records that unrestricted additional middle dimensions
+are still open. All optimizer claims in the supplement have exact
+rational and analytic verification, not a new Lean claim.

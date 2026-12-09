@@ -73,6 +73,11 @@ higher copy counts or NPT distillability.
 - **Four factors** $a \ge b \ge c \ge d \ge 2$: exact norm $4/[bd(a-1)(c-1)]$. [Analytic transfer proof](mixed-four/)
 - [Complete optimizer characterization](mixed-rigidity/) for both counts, including dimension-two equality cases.
 
+[v1.22.0 five- and six-factor supplement](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.22.0):
+the profiles $(a,b,b,b,d)$ and $(a,b,b,b,d,e)$ are exact for
+$a \ge b \ge d \ge e \ge 2$, including all optimizing testers.
+[Proof and exact replay](mixed-five-six/).
+
 These supplements are not covered by the Lean backbone and do not give an unrestricted higher mixed-copy formula.
 
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas

@@ -6141,7 +6141,7 @@
         "history_attention": 10,
         "method_innovation": 5
       },
-      "basis": "Exact through ten and at twelve in all equal dimensions; exact sufficiently-large-d formulas through twenty. Exact mixed-dimension triples and quadruples, classifying all optimizers. Unrestricted all-copy problem open.",
+      "basis": "Exact through ten and at twelve in all equal dimensions, and through twenty for sufficiently large equal dimensions. Exact unequal triples and quadruples; exact five/six profiles with three equal middle dimensions, including optimizer rigidity. Unrestricted all-copy problem open.",
       "total": 95,
       "gate_checks": {
         "E": true,
@@ -6158,7 +6158,8 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/RATING.md",
         "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.17.0",
         "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.18.0",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0"
+        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.22.0"
       ],
       "assessment_date": "2026-12-09",
       "assessment_scope": "Verified mathematical proofs and exact rational replay. The separate Lean backbone does not cover the mixed-dimension supplements or new unrestricted-dimension tails. Mathematical priority is provisional; no external endorsement."

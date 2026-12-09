@@ -36,8 +36,10 @@ dimension-free overlap bounds of \(1/64\) and \(1/128\), and
 exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The odd-to-even transfer gives the same sharp overlap at sixteen and the paired formula for all sufficiently large dimensions. Stationary swap-sector certificates complete the large-dimension formulas through eighteen copies. An analytic copying-tree argument gives the paired upper for every
 copy count and dimension in a common structured subspace, including the
 sharp rank-width-one graph-state bound. The ordinary two-replica shadow
-relaxation fails even at its exact large-dimension optimum. The
-unrestricted arbitrary-copy problem remains open.
+relaxation fails even at its exact large-dimension optimum. Copied-pair removal now gives sharp bounds and rigidity with only
+one tester constrained, and covers all finite-field rank-one
+layouts and a broader peelable class. The unrestricted
+arbitrary-copy problem remains open.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -2340,6 +2342,32 @@ entrywise-nonnegative range projector. This proves the
 claim without a conjecture about the value of the norm.
 \end{proof}
 
+\paragraph{Even the absolute-value majorant is strictly loose.}
+The nonnegative-basis proof extends to show that in every
+local basis the entrywise absolute-value comparison has
+strictly larger product overlap, for \(d\ge3\) and every
+\(n\ge1\). Indeed, if the two overlaps agreed, for every
+maximizing rotated product vector \(z\) one would have equality
+in the termwise triangle inequality
+\[
+ \operatorname{Re}\sum_{s,t} H_{st}\bar z_s z_t
+ \le\sum_{s,t}|H_{st}|\,|z_s|\,|z_t|,
+ \qquad H=P_-^{\otimes n}.
+\]
+For a nonzero entry the resulting polynomial identity differs
+from that in the nonnegative-basis proof only by the
+constant phase of \(H_{st}\); unique factorization is unchanged.
+Thus the same singleton/two-vector contradiction applies for
+\(n\ge2\). For \(n=1\) the orthogonal maximizing vectors
+\(a,b\) have different rays. Swapping distinct irreducible
+linear factors in the identity would require a coefficient
+tensor \(\bar u_k\otimes a\) proportional to
+\(\bar v_j\otimes b\), impossible; all nonzero blocks would
+be diagonal, contradicting the product bound \(1/2\).
+The strictly positive gap also survives minimization over all
+local bases, by compactness and continuity. This does not give
+a uniform lower bound on the gap as the copy count grows.
+
 \section{Why two-replica weight and shadow positivity are insufficient}
 Let \(A(x,y)\) be the pure-state weight enumerator, normalized by
 \(A(1,0)=1\). The probability generating function \(G(z)\) for
@@ -2447,6 +2475,299 @@ multiple of \(\sigma_i\sigma_j\) selects exactly the edge sets
 having odd degree at every vertex. This identity holds without
 a rank-width assumption; no unrestricted graph-state bound is
 deduced from it.
+
+\section{Removing a copied pair from one tester}
+For a fixed unit tester \(a\), write \(h_a(P)\) for the maximum
+of the product overlap over arbitrary second testers. The two
+sites being removed below need not be separable from the rest.
+
+\begin{theorem}
+Suppose in local bases on two sites
+\[
+ a=\sum_x\sqrt{p_x}|x,x\rangle a_x,
+ \qquad m=\max_{p_x>0}h_{a_x}(P_-^{\otimes(n-2)}),
+\]
+where the nonzero branches \(a_x\) are normalized. Then
+\[
+ h_a(P_-^{\otimes n})\le
+ h_{\sum_x\sqrt{p_x}|x,x\rangle}(P_-^{\otimes2})m\le \beta m.
+\]
+In particular for a tester admitting recursive copied-pair removal,
+allowing different residual local bases in the different branches,
+the paired formula is an upper bound with the other tester
+entirely unrestricted. For \(d\ge3\) equality in that recursive class
+requires the paired Bell form, with an orthogonal singleton
+for odd \(n\).
+\end{theorem}
+\begin{proof}
+Write \(b=\sum_{ij}|ij\rangle b_{ij}\), with no restriction on its
+slices, and put \(Q=P_-^{\otimes(n-2)}\).
+The exterior coordinates of the two removed sites are indexed by
+their unordered pairs. When \(i\ne j\), the intersection of the
+pairs \(\{x,i\},\{x,j\}\) determines the single contributing label
+\(x\). When \(i=j\), two contributions can share an exterior
+coordinate and their two exchange signs multiply to plus. Hence
+the overlap is exactly
+\[
+ \frac14\sum_{i\ne j}\sum_{x\notin\{i,j\}}p_x
+        \|Q(a_x\otimes b_{ij})\|^2
+ +\frac14\sum_{x<y}\|
+       \sqrt{p_x}Q(a_x\otimes b_{yy})
+       +\sqrt{p_y}Q(a_y\otimes b_{xx})\|^2 .
+\]
+Bound each residual projected norm by \(\sqrt m\) times the
+corresponding slice norm and use the triangle inequality in each
+two-term square. The result is \(m\) times the two-copy overlap
+on the flattened copied tester and the normalized vector
+\(\sum_{ij}\|b_{ij}\||ij\rangle\). This proves the bound and its
+inductive consequence.
+
+For equality, let \(p=(p_i)\). The flattened two-copy operator
+has off-diagonal-coordinate eigenvalues \((1-p_i-p_j)/4\),
+and diagonal block
+\[
+ \tfrac14(I-2\operatorname{diag}p+\sqrt p\sqrt p^{\mathsf T}).
+\]
+If the support of \(p\) has size at most two, its maximum is at
+most \(1/4\). Otherwise its largest eigenvalue is \((1+x)/4\),
+where \(x>0\) and \(\sum_i p_i/(x+2p_i)=1\).
+At \(x_0=1-2/d>0\), strict concavity in \(p_i\) gives a sum at
+most one, with equality only at uniform \(p\). Thus at the
+upper bound \(p\) is uniform, \(b\) has no off-diagonal slices,
+and all its diagonal slices have equal nonzero norm.
+
+Now induct on equality in the residual pairs: for every \(x\ne y\)
+both normalized residual testers attain the residual bound, and
+the corresponding projected vectors align with the same phase.
+For an even residual length the inductive paired forms therefore
+give equal rays on the bipartite graph of allowed \(x,y\) (the
+complete bipartite graph minus its diagonal, connected for
+\(d\ge3\)); all residual rays coincide. For an odd length the
+same graph gives common entangled Bell factors and singleton
+position, because those factors are the intrinsic finest
+product partition of every paired residual tester.
+On the remaining singleton, write \(A_x,B_x\) for the
+vector slices, with their phases. They obey \(A_x\perp B_y\)
+for \(x\ne y\), and \(A_x\wedge B_y\) aligns with
+\(A_y\wedge B_x\) with the same phase.
+If \(A_x,A_y\) are independent, the wedge-plane identities put
+\(B_x,B_y\) in their plane, and these are independent.
+A third \(A_z\) is orthogonal to that plane. Intersecting with
+the wedge planes for \(x,z\) and \(y,z\) makes each of
+\(B_x,B_y,B_z\) parallel to its corresponding \(A\). The three
+\(A\)'s then are orthogonal, and wedge alignment requires their
+relative \(B\)-phases to be pairwise negatives, impossible
+on a triangle. Thus all \(A\) rays coincide, the \(B\) rays
+also coincide, and the two are orthogonal. In both parity cases,
+the same-phase conditions leave a constant relative phase on
+the leading copy pair. This gives the claimed Bell factors
+and closes the induction.
+\end{proof}
+
+At an unrestricted optimizer, if one tester has squared mass
+\(1-\epsilon\) in some copied-pair support and \(m\) is the
+branch maximum in the normalized projection, the same proof
+gives the usable estimate
+\[
+ h_{\rm sep}(P_-^{\otimes n})
+ \le \frac{1+\sqrt\epsilon}{1-\sqrt\epsilon}\,\beta m
+ \qquad(0\le\epsilon<1).
+\]
+Indeed the residual component contributes at most
+\(\sqrt\epsilon\sqrt{h_{\rm sep}(P_-^{\otimes n})}\) to the
+projected norm; separate it by the triangle inequality.
+Identifying a sufficiently accurate copied pair for arbitrary
+optimizers is a separate unsolved structural step.
+
+\section{The spectrum for one graph-state tester and pendant deletion}
+Let \(a\) be a graph state over \(\mathbb F_d\) with weighted
+adjacency \(A\). For fixed \(a\), contraction of its tester
+bundle gives a positive operator
+\[
+ W_a=2^{-n}\sum_T(-1)^{|T|}(\rho_{a,T}\otimes I)
+    =\beta^n\sum_{g\in\mathcal S}
+          \left(-\frac1{d-1}\right)^{\mathrm{wt}(g)}g ,
+\]
+where \(\mathcal S\) is its phase-chosen stabilizer group.
+The second identity follows by summing supersets of each
+stabilizer support in the subsystem expansions. Thus the
+eigenbasis is the stabilizer character basis \(Z_\lambda a\).
+For \(s=-1/(d-1)\), let \(w(0,0)=1\) and \(w(x,y)=s\)
+otherwise. Up to sign convention for \(\lambda\), its eigenvalue is
+\[
+ f_G(\lambda)=\beta^n \sum_x\chi(\lambda\cdot x)
+                     \prod_i w(x_i,(Ax)_i)\ge0 .
+\]
+
+Suppose a pendant \(\ell\) is joined to \(v\) by weight
+\(k\ne0\). Let \(H=G-\{\ell,v\}\), \(H'=G-\ell\),
+\(g\) the row of \(v\) restricted to \(H\),
+\(p=\lambda_\ell\), and \(t\) the restriction of \(\lambda\) to
+\(H\). Then exactly
+\[
+ f_G(\lambda)=
+ \begin{cases}
+  \dfrac1{4d}\displaystyle\sum_{c\notin\{0,-p/k\}} f_H(t+cg),
+        &p\ne0,\\[4pt]
+  -\dfrac12 f_{H'}(\lambda|_{H'})
+      +\dfrac1{2d}\displaystyle\sum_{c\ne0} f_H(t+cg),&p=0 .
+ \end{cases}
+\]
+To see this, put \(x_v=y,x_\ell=u,L=g\cdot x|_H\).
+For \(y\ne0\) both removed weights are \(s\), and the
+sum over \(u\) is zero unless \(p=0\).
+For \(y=0\) the two weights multiply to
+\([s+(1-s)1_{u=0}][s+(1-s)1_{u=-L/k}]\).
+Sum the four terms against \(\chi(pu)\) and use
+\(1_{L=0}=d^{-1}\sum_c\chi(cL)\).
+For \(p=0\), subtract the full \(H'\) sum with multiplier
+\(ds\) before the normalization in \(\beta\): at \(y=0\)
+the remaining correction is
+\(2s(1-s)+2(1-s)^2 1_{L=0}\).
+Using \(\beta ds=-1/2\),
+\(\beta^2s(1-s)=-1/(4d)\), and
+\(\beta^2(1-s)^2=1/4\) gives the displayed recurrences.
+
+\begin{theorem}
+With one weighted rank-width-one graph tester and an arbitrary
+other tester, the sharp all-copy norm bound is
+\(\beta^{\lfloor n/2\rfloor}/2^{n\bmod2}\).
+It also holds for every graph which can recursively discard
+isolated sites or pendant pairs after weighted local
+complementations, including a corona with an arbitrary
+graph as its core. If \(d\ge3\), graphs in this class other than
+disjoint edges with at most one isolated site have a
+sharp uniform multiplicative deficit: their norms are
+at most \(d/[2(d-1)]\) times the paired bound.
+\end{theorem}
+
+\begin{proof}
+The recurrence gives \(\|W_G\|\le\beta\|W_H\|\). The same
+upper also follows from copied-pair removal: Fourier-transform
+the pendant coordinate, so its label copies the adjacent
+coordinate and the residual branch is the graph state of
+\(H\) modified by local phases. Graph components factor,
+and a singleton costs \(1/2\); two singleton costs obey
+\(1/4\le\beta\). This proves the upper by induction for the
+peelable class, and disjoint edges and at most one isolated
+site attain it.
+
+A connected rank-width-one graph has a cherry in a rank-one
+layout, so its two rows into the exterior are proportional.
+If one is zero it is a pendant. Otherwise write the
+proportionality factor as \(\lambda\ne0\). If their edge
+\(k\) is nonzero, weighted local complementation at its
+other endpoint with parameter \(-\lambda/k\) makes the first
+external row zero. If \(k=0\), first complement at a common
+nonzero neighbour with nonzero parameter to create the
+edge, preserving proportionality of the two external rows.
+Weighted complementation changes a cut matrix by elementary
+row or column additions, so cut ranks are preserved and
+deletion restricts the layout. These complementations are
+local unitaries: Fourier-transform the pivot label to its
+neighbourhood charge and use a local quadratic chirp,
+removing the single-site square terms; in characteristic
+two use the same binary quadratic refinement as above.
+
+For the deficit set \(r=(d-2)/(2(d-1))\), \(R=1-r\).
+A suboptimal component or suboptimal \(H\) inherits its
+deficit inductively. Two odd components cost a relative
+\(1/(4\beta)=R\). For a connected graph with at least
+three vertices, suppose \(H\) consists of edges and
+at most a singleton. A nonzero pendant character costs
+at most the factor \(r\le R\) by the first recurrence.
+For zero pendant character and \(g\) touching an edge,
+at most one \(c\ne0\) gives its optimum zero character;
+all others cost the edge ratio \(r\), since
+a Bell tester has eigenvalues \(\beta,(d-2)/(4d)\).
+So the average costs at most
+\([1+(d-2)r]/(d-1)\le R\).
+Otherwise connectivity forces \(g\) to touch the singleton.
+If an old edge character is nonzero, it incurs \(r\)
+for all terms. If all are zero, \(H'\) has the same edges
+plus an edge replacing the singleton; the negative half
+of its minimum eigenvalue removes at least \(r\) of the
+paired \(G\) bound. This gives \(R\) again.
+Two extra isolated sites (three in odd total size) attain
+the uniform ratio. Finally corona peeling leaves the
+arbitrary core as an induced subgraph, so this class is
+not limited to rank width one.
+\end{proof}
+
+\section{An arbitrary second tester for any weighted cycle}
+For a weighted cycle of length \(n\ge4\) and nonzero successive
+edge weights, use the same character spectrum. A transfer
+\(T_i\) between consecutive pairs of labels
+\((x_{i-1},x_i),(x_i,x_{i+1})\) has entry
+\[
+ \chi(\lambda_i x_i)
+ w(x_i,k_{i-1}x_{i-1}+k_i x_{i+1}).
+\]
+The eigenvalue is \(\beta^n\operatorname{Tr}\prod_iT_i\).
+For the scaled transfers \(S_i=2\beta T_i\), the block
+with center \(x_i\ne0\) is a scalar unit phase times
+the projection \(\Pi\) on the uniform coordinate. At center
+zero the block is \(P_i-\Pi\), where \(P_i\) permutes
+labels by the nonzero scale \(-k_{i-1}/k_i\).
+Thus each \(S_i\) is a partial isometry between a fixed
+projection
+\[
+ D=(I-\Pi)\otimes E+\Pi\otimes(I-E),\qquad E=|0\rangle\langle0|,
+\]
+and its swapped version \(FDF\), with the order depending
+only on the convention for transfer direction. Adjacent
+two-transfer products therefore have the singular values
+of \(D FDF\). Write \(e=|0\rangle\), \(u\) for the uniform
+vector, and \(c=\langle e,u\rangle=1/\sqrt d\).
+On the complement of \(\operatorname{span}(e,u)\) in
+one factor the nonzero singular value is \(c\),
+with total multiplicity \(2(d-2)\). On the two-dimensional
+span in both factors, use the two lines
+\(u^\perp\otimes e,u\otimes e^\perp\) and their swaps;
+their overlap matrix has diagonal \(1-c^2\) and
+off-diagonal \(c^2\). The two singular values there
+are \(1,1-2/d\).
+
+For \(m=\lfloor n/2\rfloor\ge2\), group successive
+transfers in pairs and apply Schatten Hölder to the trace,
+with operator norm at the last unpaired factor if present.
+Uniformly in the stabilizer character,
+\[
+ f_G(\lambda)\le 2^{-n}
+   \bigl[1+(1-2/d)^m+2(d-2)d^{-m/2}\bigr].
+\]
+The bracket is bounded by its value at \(m=2\),
+\((2-2/d)^2\), which is at most \((2-2/d)^m\).
+This gives the finite-dimensional paired upper for every
+weighted cycle with a single fixed graph-state tester;
+the other tester may be arbitrary, since the spectrum
+diagonalizes \(W_a\). The same bound extends by pendant-pair
+deletion to graphs whose residual components are cycles
+and isolated sites. It does not settle a general weighted
+graph.
+
+\paragraph{A tight four-replica marginal cap.}
+At an odd-copy maximizing orthogonal frame \(a,b\), write
+\(R_i(r)\) for the one-site density of \(r\in\{a,b\}\) acting
+at site \(i\) of the first tester. Since \(f I-W_b\succeq0\),
+the \(2n\)-by-\(2n\) matrix
+\[
+ D_{ir,js}=\langle a|R_i(r)(f I-W_b)R_j(s)|a\rangle
+\]
+is positive semidefinite. On the four-bundle state
+\(|a,b,r,s\rangle\), its entries are exact linear expectations
+of \(P_{AB}F^{(i)}_{AC}F^{(j)}_{AD}-
+F^{(i)}_{AC}P_{AB}F^{(j)}_{AD}\):
+contract each of the unused bundles once and use
+\(W_ba=fa\). At the paired benchmark every \(R_i(r)\) acts
+on \(a\) by a scalar, so the full matrix vanishes, including
+at finite dimensions. The averaging over site permutations
+reduces the flag matrices to the trivial and standard
+parts of the site representation. These tests touch no
+four-bundle permutations outside the two marked sites,
+where the unmarked operator is the AB antisymmetrizer.
+This is an available tight set of tests, not a certificate
+of the general optimum.
 
 \begin{thebibliography}{9}\small
 \bibitem{WH}

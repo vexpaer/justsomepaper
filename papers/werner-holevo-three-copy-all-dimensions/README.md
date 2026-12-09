@@ -31,7 +31,7 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.15.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.15.0)
+- [v1.16.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.16.0)
 
 The seventh-power proof glues a finite window, a large-dimension
 tail, and twelve rational positivity charts across the entire gap.
@@ -132,3 +132,20 @@ formal feasible enumerators, not quantum states.
 
 The accompanying exact checks use only Python, except that the
 rational copying-tree and clone-word checks also use NumPy.
+
+### One structured tester is sufficient
+
+A copied pair can now be removed from a *single* tester with exact
+loss at most β. The other tester is arbitrary. Recursive copied-pair
+testers obey the paired all-copy bound and its equality classification
+for d≥3. In particular the bound covers graph states over every finite
+field of rank width one, and more generally the weighted pendant-peelable
+class (including coronas with arbitrary cores). The fixed-graph norm
+has a sharp uniform deficit away from the paired graph class. Weighted
+cycles also obey the all-copy bound by a two-step transfer spectrum.
+The proved copied-support projection estimate quantifies what a
+future structural result about arbitrary optimizers would need to supply.
+
+The absolute-value comparison of the grouped matrix is strictly
+loose at every n≥1 and d≥3, even after choosing the best product basis.
+No arbitrary-input, arbitrary-copy norm formula or new Lean claim.

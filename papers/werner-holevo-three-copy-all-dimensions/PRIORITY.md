@@ -156,3 +156,12 @@ does not address regrouped bases of arbitrary tensor powers. Rains' weight and s
 their work does not supply the relaxation optimum here.
 Priority assessment remains provisional. No all-input, all-copy
 solution or Lean claim is made.
+
+Version 1.16.0 gives analytic one-tester copied-pair extraction and
+rigidity, and two exact character recurrences for weighted pendant
+graphs. The basic stabilizer expansion and local complementation are
+standard; the exact norm bound with the other tester arbitrary is the
+specific new scope. The all-copy nonnegative-basis obstruction is
+strengthened to every entrywise absolute-value comparison, separately
+from any conjecture on the norm. Searches did not locate matching
+results; priority remains provisional.

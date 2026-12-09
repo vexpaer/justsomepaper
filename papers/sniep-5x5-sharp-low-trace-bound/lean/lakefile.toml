@@ -1,0 +1,6 @@
+name = "Sniep5SharpBound"
+version = "1.0.0"
+defaultTargets = ["Sniep5SharpBound"]
+
+[[lean_lib]]
+name = "Sniep5SharpBound"

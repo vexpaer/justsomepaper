@@ -99,6 +99,14 @@ all optimal testers for the five/six profiles with fourth dimension three or fou
 including the exact final-qubit singlet condition. Analytic rectangular-Bell
 obstruction plus strict rational margin audit, not new Lean coverage.
 
+[v1.27.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.27.0)
+extends the exact values and all optimizer equality cases to
+[fourth dimension five](mixed-fourth-dimension-five/).
+[v1.28.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.28.0)
+does the same for [fourth dimension six](mixed-fourth-dimension-six/).
+The other dimensions remain arbitrary, subject to ordering.
+These extensions use strict rational certificate replay, not new Lean coverage.
+
 The v1.19.0–v1.24.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidity/`, `mixed-five-six/`, `mixed-ppt-heterogeneous/`, `mixed-fourth-qutrit/`) are now covered in the [standalone Lean 4.33.1 core backbone](lean/README.md) (synced through v1.24.0; the large rational Python/FLINT certificate replays remain outside Lean). These supplements do not give an unrestricted higher mixed-copy formula.
 
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas

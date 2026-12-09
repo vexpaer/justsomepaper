@@ -2,3 +2,4 @@ Verified 112 positive rational Gram matrices and 210 exact interpolation identit
 Dimension-uniform upper bound: (d-1)/(4d) for three-copy antisymmetric product overlap.
 Verified 216 positive rational Gram matrices and 210 exact four-copy interpolation identities.
 Five-copy certificate: 54 exact polynomial identities and 924 positive rational Gram matrices verified.
+Six-copy certificate: 26 exact polynomial identities and 1105 positive rational Gram matrices verified.

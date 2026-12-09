@@ -51,3 +51,11 @@ version. [Rungta et al. (2001)](https://arxiv.org/abs/quant-ph/0102040)
 establish the closely related universal state inversion formalism,
 not the present fifth-power maximum. The new result is not a solution
 to either general tensor-power multiplicativity or NPT distillability.
+
+Version 1.3.0 adds the sixth power in all dimensions. Searches for
+*sixth tensor power* and *six copies* combined with the channel name,
+*maximum output infinity norm*, and *antisymmetric product overlap*
+did not find the same d≥4 sharp upper bound. The three-pair lower
+bound follows directly from the original two-copy construction; the
+new result is the matching upper bound. The proof does not infer
+tensorization of the upper bound beyond six copies.

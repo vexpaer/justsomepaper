@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Three-, Four-, and Five-Copy Werner--Holevo Output Norms\\ in Every Dimension}
+\title{Exact Werner--Holevo Output Norms for Three through Six Copies\\ in Every Dimension}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -30,7 +30,9 @@ The fourth power is also determined exactly: two optimal pairs
 attain the bound \(4/[d^2(d-1)^2]\) for the channel.
 For five copies the exact answer is \(4/[d^2(d-1)^3]\).
 Its certificate reduces the orbit sums to weight blocks of
-symmetric powers of two-dimensional tests.
+symmetric powers of two-dimensional tests. The sixth-power answer
+is \(8/[d^3(d-1)^3]\), combining this reduction with full
+bosonic symmetry.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -429,6 +431,48 @@ coefficients of the twirled state, every compressed test
 matrix is positive. The matrices \(H_\ell(y)\) are positive
 for \(0\le y\le1\), so all the traces are nonnegative.
 This proves the sharp upper bound and the result.
+\end{proof}
+
+\section{Sixth power: combining the two reductions}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ h_{\mathrm{sep}}(P_-^{\otimes6})=\frac{(d-1)^3}{8d^3},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes6})=\frac{8}{d^3(d-1)^3}.
+\]
+\end{theorem}
+\begin{proof}
+Three maximally entangled pairs attain the value. As before, \(d=2\)
+is immediate from the rank-one antisymmetric projector; its sixth
+power is a maximally entangled vector of Schmidt rank \(64\).
+For \(d\ge3\) the even parity argument by Takagi factorization
+in the fourth-power proof applies without change. Thus all three
+bundles in the extension may be identical. The action on the orbit
+labels uses common left and right multiplication by any element
+of \(S_3\), simultaneous inversion, and site permutations.
+It gives 26 orbits. Only the regular and \(\Gamma_A\) test
+classes are needed.
+
+Use the weight-vector compression and monomial enumeration in
+the fifth-power proof, now with six sites. The trace expressions
+\(T_O,U_O\) have six factors instead of five. In this case the
+verified identity is
+\[
+ \begin{split}
+ &2^{24}(g+1)^3\sum_\ell
+ \operatorname{tr}\!\left(
+   H_\ell(y)Z_\ell(g)C_{\ell,O}(y)Z_\ell(g)^{\mathsf T}\right)\\
+ &\hspace{22mm}=g^6\bigl(64T_O-(g+1)^3U_O\bigr).
+ \end{split} \tag{6}
+\]
+The Bernstein degree is twelve. As in (5), the verifier checks
+the positive rational matrices and the complete polynomial
+identities with exact arithmetic. After summing over orbits,
+the left-hand side is nonnegative, and the right-hand side is
+\(64(g+1)^3 y^{18}g^6\) times the difference between the target
+\(1/(g+1)^3\) times the trace and the six-copy product overlap.
+All factors are positive at every \(d\ge3\); this gives the bound.
 \end{proof}
 
 \begin{thebibliography}{9}\small

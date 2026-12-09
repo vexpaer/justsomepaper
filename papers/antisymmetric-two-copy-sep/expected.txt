@@ -1,0 +1,2 @@
+Exact arithmetic: all three rank-two branches and transition boundaries.
+Exact arithmetic: rank-three rectangle counts and complete qutrit two-rank instrument.

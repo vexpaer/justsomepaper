@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this mathematical result, please cite the corresponding version."
+title: "Exact Two-Copy Separable Distillation of Antisymmetric States"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.0.0
+date-released: "2026-12-09"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-two-copy-sep"
+preferred-citation:
+  type: manuscript
+  title: "Exact Two-Copy Separable Distillation of Antisymmetric States"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026
+  url: "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.0.0"

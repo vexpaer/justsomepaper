@@ -1,0 +1,492 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\SEP}{\operatorname{SEP}}
+\newcommand{\LOCC}{\operatorname{LOCC}}
+\title{Exact Two-Copy Separable Distillation of Antisymmetric States}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(d\ge3\), we determine the optimal expected entropy of
+entanglement obtainable in exactly pure, flagged outputs from two
+copies of the antisymmetric state under separable operations. The
+answer is \(3/4+(\log_2 3)/4\) for \(d=3\) and
+\(2(d+1)/(d(d-1))\) for \(d\ge4\), strictly larger than twice the
+single-copy value. We also determine the entire exact conversion
+curve for rank-two pure targets and the success probabilities for
+maximally entangled ranks three and four. The converse combines
+polarized minors of local matrix subspaces, Schatten-norm bounds
+on a pure branch, and block-positive swap functionals. The protocols
+are separable, not asserted implementable by two-way LOCC.
+\end{abstract}
+
+\section{Results}
+Let \(F\) be the swap on \(\mathbb C^d\otimes\mathbb C^d\).
+Let \(P_-=(I-F)/2\) and
+\(\alpha_d=P_-/\binom d2\). Two copies are regarded as bipartite
+with local dimension \(d^2\). A separable instrument has product
+Kraus decompositions for each outcome and a trace-preserving
+overall map. A success output is exactly the target state.
+In the expected-yield problem, all exactly pure outputs contribute
+their probability times their entropy of entanglement; mixed or
+otherwise unscored outputs contribute zero. Both problems allow
+arbitrary numbers of outcomes and arbitrary local ancillas but no
+preshared entanglement.
+
+\begin{theorem}\label{t:yield}
+The optimal two-copy expected pure entanglement under separable
+instruments, in bits, is
+\[
+ \begin{cases}
+ \frac34+\frac14\log_2 3,&d=3,\\[1mm]
+ \dfrac{2(d+1)}{d(d-1)},&d\ge4 .
+ \end{cases}
+\]
+The single-copy optimum is \(1/(d-1)\), so the two-copy value
+is strictly superadditive for every \(d\ge3\).
+\end{theorem}
+
+\begin{theorem}\label{t:fixed}
+For a rank-two pure target with concurrence \(0<c\le1\), the
+optimal exact success probability from \(\alpha_d^{\otimes2}\)
+under separable instruments is
+\[
+ \min\left\{1,\;\frac{2(d+1)}{d(d-1)c},\;
+ \frac{d(d+1)}{(d-1)(d-2+2(d-1)c)}\right\}. \tag{1}
+\]
+For maximally entangled rank \(r=3,4\), the probabilities are,
+respectively, \(3/(2(d-1)^2)\) and \(1/(d-1)^2\). For \(r\ge5\)
+the probability is zero, and for product targets it is one.
+\end{theorem}
+
+These are finite-block, exact-output statements. They do not
+evaluate the two-way LOCC distillable entanglement of the
+antisymmetric state, which is a different question \cite{E17}.
+The problem traces back to Werner's family \cite{Werner}, the
+single-copy CPP calculation of Ishizaka and Plenio \cite{IP}, and
+the mixed-to-pure operational separation of Chitambar and Duan
+\cite{CD}. Those results concern different classes or block sizes.
+
+\section{Pure branches and polarized minors}
+Use local matrix coordinates \(\mathbb C^d\otimes\mathbb C^d
+\simeq M_d(\mathbb C)\) by vectorization. Reorder the input as
+Alice and Bob's copy registers. Write
+\[
+ P=P_-^{\otimes2},\qquad
+ N_0=d^2(d-1)^2,\qquad \alpha_d^{\otimes2}=4P/N_0 .
+\]
+In a refined product leaf \(K\otimes L\), set
+\(M=K^\dagger K,\ N=L^\dagger L\). For an exactly pure nonzero
+entangled leaf of Schmidt rank \(r\), compress both local outputs
+to the target marginal supports; this does not change its output
+on the input. The effect can only decrease, and its omitted
+outcomes can be counted as failures. Each support of the resulting
+local filter has dimension \(r\). In the polynomial argument
+below we use the conjugated test coordinates on those supports.
+
+The coefficients of the projection of an input product test
+\(A\otimes B\) into \(P\) are proportional to the mixed \(2\times2\)
+minors
+\[
+ C(A,B)_{ij,kl}
+ =A_{ik}B_{jl}+A_{jl}B_{ik}-A_{il}B_{jk}-A_{jk}B_{il}
+ \quad (i<j,\ k<l). \tag{2}
+\]
+This is obtained by applying the two antisymmetrizers to the product
+test. If the success output is pure, the compression of \(P\) to
+the product of local supports has rank one, because the two
+local filters are injective there. Equivalently all \(C(A,B)\) for
+\(A\in U,\ B\in V\) lie in a single nonzero line. The scalar
+bilinear form on \(U\times V\) taking values in this line has rank
+\(r\), since the projected output has that Schmidt rank.
+
+For any \(A\) of matrix rank at least three, the linear map
+\(B\mapsto C(A,B)\) is injective. Simultaneous left-right changes
+on both matrix variables act invertibly on the space in (2);
+put \(A\) into diagonal form with at least three leading ones.
+For any off-diagonal entry \(B_{jl}\), choose a leading index
+\(i\) different from \(j,l\) and use the minor with rows \(i,j\)
+and columns \(i,l\). It yields \(B_{jl}=0\) in the kernel. For
+diagonal entries in the leading block, every pair satisfies
+\(B_{ii}+B_{jj}=0\); at least three indices force all those entries
+to vanish. The remaining diagonal entries vanish by pairing
+each with a leading index. Since \(\dim V=r\ge2\), the one-line
+property rules out rank-three matrices in \(U\). By symmetry,
+every matrix in \(U\) or \(V\) has rank at most two.
+
+\begin{lemma}\label{l:resource}
+For every exactly pure entangled leaf of probability \(p\) and
+Schmidt probabilities \(\lambda\), put \(s=(\sum_j\sqrt{\lambda_j})^2\).
+Then
+\[
+ N_0 p s \ \le\ \tr M\,\tr N . \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+Use Frobenius-unit \(A\in U,\ B\in V\). If \(F_1,F_2\) swap the first
+and second input pairs respectively, then
+\[
+ 4\langle A\otimes B|P|A\otimes B\rangle
+ =1-\tr(AA^\dagger BB^\dagger)
+   -\tr(A^\dagger A B^\dagger B)+|\tr(A^\dagger B)|^2 . \tag{4}
+\]
+Diagonalize \(A\) by shared row and column unitaries. Only two
+singular values can be nonzero. Thus the last term is at most
+\(2\sum_i |A_{ii}B_{ii}|^2\), bounded by the sum of the two
+overlap terms. Equation (4) is at most one. The compression of
+\(P\) is \(|z\rangle\langle z|\) for an unnormalized vector \(z\)
+whose coefficient matrix \(Z\) therefore has operator norm
+at most \(1/2\). The unnormalized target coefficient matrix
+is proportional to \(X=K Z L^{\mathsf T}\), with
+\(p=4\|X\|_F^2/N_0\) and \(s=\|X\|_1^2/\|X\|_F^2\).
+Schatten H\"older gives
+\(\|X\|_1\le\|K\|_F\|Z\|_\infty\|L\|_F\), proving (3).
+\end{proof}
+
+\section{Converse for the expected yield and rank two}
+For brevity on any product leaf put
+\[
+ u=\tr M\,\tr N,\quad R=\tr(MN),\quad
+ X=\tr[(M\otimes N)(F_1+F_2)].
+\]
+The input probability is \(p=(u-X+R)/N_0\).
+If the output supports were compressed on a pure branch, the
+discarded complementary products may be appended as failures,
+so completeness is maintained. Thus over the refined instrument
+\[
+ \sum u=d^4,\qquad \sum R=d^2,\qquad \sum X=2d^3. \tag{5}
+\]
+Here \(\tr F_1F_2=d^2\) and
+\(\tr[(M\otimes N)F_1F_2]=R\).
+
+For all product leaves, \(X\ge(2/d)R\). It suffices to prove it
+for rank-one effects, then sum their decompositions. In the
+notation of (4), diagonalize \(A\), without a bound on its rank.
+Cauchy--Schwarz gives
+\(|\tr(A^\dagger B)|^2\le d\sum_i|A_{ii}B_{ii}|^2\).
+Each of the two partial overlap terms dominates that sum.
+We obtain a nonnegative branch cost
+\[
+ C_1=\frac{X-(2/d)R}{N_0}
+     =\frac{u}{N_0}-p+\frac{(1-2/d)R}{N_0}. \tag{6}
+\]
+For an entangled pure leaf, (3) implies
+\(C_1\ge p(s-1)\). Its entropy in bits is at most \(s-1\).
+One convenient stronger statement is \(H(\lambda)\le J(s)\),
+where \(J\) connects \((j,\log_2 j)\) linearly at the integers
+\(j\ge1\). The supporting-line bound follows by maximizing
+\(H-a(\sum_j\sqrt{\lambda_j})^2\) for \(a>0\).
+On the positive support a stationary point has at most two
+coordinate values; the smaller one occurs at most once, by
+a second-variation test between two equal smaller coordinates.
+Along the resulting family \((1,\ldots,1,t^2)/(j+t^2)\), the
+derivative of \(H\) with respect to \(s\) is
+\(-2t\log_2 t/((j+t)(1-t))\), increasing in \(t\); the maximum of
+\(H-as\) is therefore at a uniform endpoint. Taking adjacent
+supporting slopes gives \(J\). This calculation and the entropy
+boundary are discussed in \cite{Harremoes,Companion}.
+Summing (6) and using (5) bounds the expected pure entropy by
+\[
+ P_B=\frac{2(d+1)}{d(d-1)}. \tag{7}
+\]
+
+For \(d=3\) a tighter supporting line meets the ranks two and
+three. Set \(t=\log_2(3/2)\), so
+\(H\le ts+1-2t\). The cost \(t u/36-(2t-1)p\) dominates \(pH\)
+on scored leaves by (3). On every other leaf the cost is
+nonnegative: (4) without the rank restriction is at most two,
+so \(36p\le2u\) by positive decomposition, and
+\(t u/36-(2t-1)p\ge(2-3t)u/36>0\) for \(u>0\).
+Summing using (5) gives \(1+t/4\), the first value in
+Theorem~\ref{t:yield}.
+
+For a fixed rank-two target of concurrence \(c\), a successful
+leaf has \(s=1+c\). Write \(p\) for total success probability,
+and add subscripts \(s,f\) to resource totals for success and
+failure leaves. Summing (6) on the full tree gives
+\[
+ c p +(1-2/d)R_s/N_0\le P_B . \tag{8}
+\]
+Also \(u_f\ge R_f\); using \(X_s\ge N_0 c p+R_s\) from (3)
+and the totals (5), we find
+\[
+ \begin{split}
+ N_0(1-p)=u_f-X_f+R_f
+ &\ge 2(d^2-R_s)-(2d^3-X_s)\\
+ &\ge 2d^2-2d^3+N_0 c p-R_s .
+ \end{split}
+\]
+Hence \((1+c)p\le(d+1)/(d-1)+R_s/N_0\).
+Combining with (8) and \(p\le1\) gives all three bounds in (1).
+
+\section{Explicit protocols}
+For clarity, record diagonal effects by \((x_0,x_1,x_2)\), their
+computational-basis values on ordered local strings that agree
+in zero, one, or two positions. All diagonal complements can
+be implemented by product effects. We will also use an
+independent bilateral Werner twirl on each input pair. It
+preserves the input and each resulting success map retains a
+product-Kraus decomposition with the same pure target (local
+corrections for a resolved branch are included). Twirling does
+not change the physical eigenvalues on the two-copy swap
+sectors; a diagonal-effect vector represents its Werner twirl.
+
+\paragraph{Axis and opposite-corner filters.}
+For rank-two target amplitude ratio \(z\ge1\) with \(c=2z/(1+z^2)\),
+use local filter effects \(\operatorname{diag}(z,1)\) and
+\(\operatorname{diag}(1,z)\) on every ordered pair of basis vectors
+in the selected code; on the entangled pair the output
+amplitudes are \(z{:}1\). Local relabeling and signs align the
+outputs with the specified target. On one copy summing the
+unscaled effects gives values \(1+z^2\) on unequal labels and
+\(2(d-1)z\) on equal labels. For the two-copy axis maps, combine
+this filter on one copy with a product-basis measurement
+requiring unequal labels on the other. Sum both axis choices
+and scale. If the overall success is \(a\), the effect
+coordinates are
+\[
+ \left(a,\frac{(d-1)c}{2}a,0\right). \tag{9}
+\]
+Alternatively apply the same filters to opposite corners of
+a coordinate rectangle, using both orientations of every
+pair of strings differing in both positions. The compressed
+input on those two strings is a single maximally entangled
+two-term state. For success \(b\), the effect coordinates are
+\[
+ \bigl(b,0,(d-1)^2 c\,b\bigr). \tag{10}
+\]
+The multiplicity for an equal pair of strings in (10) is twice
+its number \((d-1)^2\) of opposite partners, and for a distinct
+opposite pair the accumulated coefficient is \(1+z^2\).
+
+\paragraph{A failure effect with nontrivial virtual coordinates.}
+Take a product effect consisting of the projectors onto a
+maximally entangled vector between Alice's two local copies and
+likewise between Bob's copies, scaled by \(d^2\), and twirl it
+independently on each input pair. The product projectors are
+separable across Alice--Bob. The original product vector has
+swap expectations \(1/d,1/d,1\) for \(F_1,F_2,F_1F_2\).
+After dividing the traces by sector dimensions the twirl has
+eigenvalues \(2/(d(d-1)),0,0,2/(d(d+1))\) on
+\((--,-+,+-,++)\). Its equivalent diagonal-twirl coordinates are
+\[
+ (f,-1/d,1),\qquad f=2/(d(d-1)). \tag{11}
+\]
+Indeed a plus Werner sector averages the equal-label value
+with weight \(2/(d+1)\), a minus sector with weight zero.
+The negative virtual coordinate in (11) causes no problem:
+the effect is manifestly a twirl of product effects. A finite
+decomposition exists by finite-dimensional convexity, and its
+outcomes can simply prepare product outputs.
+
+\paragraph{Attainment for fixed rank two and for \(d\ge4\) yield.}
+Add (11) with coefficient \(q\in[0,1]\) and choose
+\[
+ a=\frac{2(1+q/d)}{(d-1)c},\qquad
+ b=\frac{1-q}{(d-1)^2 c}.
+\]
+Then coordinates one and two of the total effect are one and
+coordinate zero is \(a+b+q f\).
+If \(c\le(2d-1)/(d-1)^2\), use \(q=0\) and scale the success
+maps by \(1/(a+b)\le1\) to give success probability one.
+If \(c\ge2/(d-2)\) and \(d\ge4\), choose \(q=1\);
+the total zeroth coordinate is at most one and the
+success probability is \(P_B/c\).
+Between these two thresholds, the affine, increasing
+\(a+b+q f\) meets one at a \(q\in[0,1]\).
+Solving gives the last bound in (1) with equality.
+Any remaining effect is a nonnegative diagonal-twirl
+complement. For \(d=3\), the first case applies throughout:
+one can also first produce a Bell pair deterministically by
+summing the two axis effects at \(c=1,a=1\).
+For \(d\ge4,c=1\) the constructed expected entropy equals the
+probability \(P_B\), proving attainment in (7).
+
+\paragraph{Attainment of the \(d=3\) variable-target optimum.}
+There is a third useful construction on a coordinate rectangle:
+Alice projects to all but one of its four corners, and Bob
+omits the opposite corner. The three surviving terms are a
+maximally entangled rank-three state. Sum these product effects
+over all rectangles and all four choices of the omitted Alice
+corner, with raw weight \(w\) per choice. The effect coordinates are
+\[
+  (3w,2(d-1)w,2(d-1)^2w). \tag{12}
+\]
+A pair differing in both positions determines one rectangle and
+three allowed omissions; if it agrees in just one or two
+positions there are \(d-1\) or \((d-1)^2\) rectangles with two
+allowed omissions each. For \(d=3\) combine the axis maps at
+\(a=2/3,c=1\), the opposite-corner maps at \(b=1/12,c=1\),
+and (12) at \(w=1/12\). The total effect coordinates are
+\((1,1,1)\). The pure outputs have rank two with probability
+\(3/4\) and rank three with probability \(1/4\), giving the
+first value in Theorem~\ref{t:yield}.
+
+For comparison, the single-copy value is obtained by the
+matched-plane Bell filter. A contributing pure entangled
+product filter on one antisymmetric input has both local
+supports the same two-plane: fix a wedge with entangled
+nonzero image, and projecting off the two local image
+spans on wedges with one common vector shows both ranks
+are two, with coinciding kernels. With \(C=\binom d2\),
+the leaf's probability times concurrence is then
+\(\sqrt{\det M\det N}/C\le\tr(MN)/(2C)\).
+Testing partially transposed completeness against
+\(\Phi_d\) gives \(\sum\tr(MN)\le d\).
+Since the binary entropy is at most concurrence, this gives
+\(1/(d-1)\); thus the displayed two-copy values are strictly
+superadditive.
+
+\section{Maximally entangled ranks three and four}
+\begin{lemma}\label{l:codes}
+For a pure output of Schmidt rank \(r\ge3\), both local input
+supports of a product leaf lie in a common tensor rectangle
+\(E\otimes G\), where \(E,G\subset\mathbb C^d\) are two-planes.
+\end{lemma}
+\begin{proof}
+Use the one-line description following (2). Some \(A_0\in U\)
+must have matrix rank two. Otherwise a linear space of rank-one
+matrices has a common row or column factor: fixing one member,
+all others must share one of its two factors, and members
+sharing different factors would have a rank-two sum.
+A common factor on one local copy leaves only one antisymmetric
+copy for entanglement after that restriction. Its Schmidt
+number is two, because it is a mixture of singlets; neither
+remaining local filter can give \(r\ge3\).
+
+Simultaneously change the row and column bases to put
+\(A_0=\operatorname{diag}(1,1,0,\ldots,0)\).
+The kernel of \(B\mapsto C(A_0,B)\) consists of traceless
+top-left two-by-two blocks, as is seen directly from the
+minors in (2). Its intersection \(T\) with \(V\) has dimension
+\(r-1\ge2\), since the scalar pairing on \(U\times V\) has
+rank \(r\). It contains an invertible two-by-two block: the
+quadratic determinant on the three-dimensional traceless
+space is nondegenerate and no two-dimensional plane is
+totally isotropic. Let \(B_0\in V\) be outside \(T\).
+Since \(B_0+tB\) has matrix rank at most two for all \(t\)
+and \(B\in T\), the quadratic coefficient in each three-by-three
+minor using the leading block and one exterior row and column
+forces the exterior lower-right block of \(B_0\) to vanish.
+
+For any such exterior row and column, work in the selected
+three-by-three submatrix. For a matrix \(A\) write its upper
+right column, lower left row and bottom entry there as
+\(u_A,v_A^{\mathsf T},a_A\). The projected mixed-minor output
+can be written as the mixed adjugate, just by permuting
+coordinates and signs. For \(B\in T\) its top-left block
+is \(a_A\operatorname{adj}(B)\). The same block of the
+projected line \(C(A_0,B_0)\) is zero, so using an invertible
+\(B\in T\) gives \(a_A=0\). Its outer column and row for
+\(A\times B\) are
+\(-\operatorname{adj}(B)u_A\) and
+\(-v_A^{\mathsf T}\operatorname{adj}(B)\), respectively.
+If \(u_{B_0}\ne0\) in this submatrix, the fixed invertible
+\(B\in T\) forces all \(u_A\) into one fixed line, and the
+outer column identifies the scalar pairing on \(U\times T\)
+as factoring through one scalar coordinate of \(A\).
+Its rank would be at most one, instead of \(r-1\).
+The analogous argument applies if \(v_{B_0}\ne0\).
+Thus all exterior columns and rows of \(B_0\) vanish.
+The line is consequently supported only in the bottom entry
+of each projected adjugate, which forces all exterior
+columns and rows of \(A\) to vanish too by using invertible
+\(B\in T\). Undoing the simultaneous row-column changes
+gives a common tensor rectangle, as claimed.
+\end{proof}
+
+Compressing the input to such a common rectangle on Alice and
+Bob gives a rank-four maximally entangled state times
+\(1/\binom d2^2=4/N_0\): it is the product of two singlets.
+Let \(J\) be the antiunitary Schmidt identification on this
+rank-four code. The two singlets give \(J^2=1\). For a
+maximally entangled rank-\(r\) successful leaf the raw
+effects satisfy
+\[
+ M^{1/2}(J N J^{-1})M^{1/2}=\zeta P_U,\qquad
+ \zeta=N_0p/r,\quad U=\operatorname{ran} M.
+\]
+Put \(S=U\cap JU\), invariant under \(J\) and of dimension
+at least \(2r-4\). Let \(D=P_S M^+ P_S|_S\), where \(M^+\)
+is the inverse on \(U\). Then \(M\ge D^{-1}\) embedded on \(S\)
+by the Schur complement inequality, and the compression
+of \(N\) to \(S\) is \(\zeta J D J^{-1}\). Thus
+\[
+ \tr(MN)\ge\zeta\tr(D^{-1}J D J^{-1})
+            \ge\zeta\dim S \ge \zeta(2r-4).
+\]
+The second inequality uses equal determinants and the
+arithmetic-geometric mean on the positive product spectrum.
+Since (5) bounds the sum of \(\tr(MN)\) by \(d^2\), we obtain
+\(p_{\rm total}\le r/((d-1)^2(2r-4))\).
+At rank four the product matched-plane filter attains the
+bound. At rank three take (12) with \(w=1/(2(d-1)^2)\);
+the coordinates are at most one and its rank-three success
+probability is \(3/(2(d-1)^2)\).
+Finally \(\alpha_d^{\otimes2}\) is a mixture of states of
+Schmidt rank four (products of two singlets), which precludes
+any higher rank exactly under separable filters.
+
+\section{One-way comparison with any number of copies}
+\begin{proposition}
+From any positive number of copies of \(\alpha_d\), the
+optimal exact success probability to a fixed entangled
+rank-two pure target under one-way LOCC is \(1/(d-1)\).
+The same upper bound applies to other fixed entangled pure
+targets.
+\end{proposition}
+\begin{proof}
+The totally antisymmetric pure state of \(d\) parties extends
+\(\alpha_d\) to \(d-1\) symmetric Bob marginals (the vector's
+sign disappears on the density operator). Take the tensor
+extension for all copies, grouping each Bob's registers.
+Alice can perform her one-way operation and broadcast its
+classical outcome to every Bob; each Bob then performs the
+same conditional operation. Two simultaneous success flags
+are impossible: any marginal with a pure entangled success
+output decouples from the other Bobs, precluding a second
+such marginal on the same Alice output. Conditioning on
+other outcome flags cannot change a pure marginal, so this
+argument applies to the joint distribution of flags.
+The expected number of successes is \((d-1)p\le1\).
+The matched-plane protocol on one input copy achieves
+equality for a Bell target, and deterministic pure-state
+dilution can be started by Alice before the Bob filter
+as the operations commute. The returned success flag
+does not enable any conditional quantum operation by Alice.
+\end{proof}
+
+This proposition does not give an upper bound for two-way LOCC
+with feedback, or assert that the separable constructions in
+this paper are implementable by LOCC.
+
+\begin{thebibliography}{9}\small
+\bibitem{Werner} R. F. Werner, Quantum states with
+Einstein--Podolsky--Rosen correlations admitting a hidden-variable
+model, \emph{Phys. Rev. A} \textbf{40}, 4277 (1989).
+\href{https://doi.org/10.1103/PhysRevA.40.4277}{DOI}.
+\bibitem{IP} S. Ishizaka and M. B. Plenio, Multiparticle entanglement
+manipulation under positive partial transpose preserving
+operations, \emph{Phys. Rev. A} \textbf{71}, 052303 (2005).
+\href{https://arxiv.org/abs/quant-ph/0412193}{arXiv:quant-ph/0412193}.
+\bibitem{CD} E. Chitambar and R. Duan, Nonlocal entanglement
+transformations achievable by separable operations,
+\emph{Phys. Rev. Lett.} \textbf{103}, 110502 (2009).
+\href{https://arxiv.org/abs/0811.3739}{arXiv:0811.3739}.
+\bibitem{Harremoes} P. Harremo\"es, Joint range of R\'enyi
+entropies, \emph{Kybernetika} \textbf{45}, 901--911 (2009).
+\href{https://www.kybernetika.cz/content/2009/6/901}{Journal link}.
+\bibitem{Companion} X. Wang, A single-copy fidelity gap between
+separable operations and the closure of LOCC (2026).
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.2.0}{Manuscript and replay}.
+\bibitem{E17} Open Problems in Quantum Mechanics, E17,
+\href{https://openquantumproblems.com/p/E17}{antisymmetric benchmark}.
+\end{thebibliography}
+\end{document}

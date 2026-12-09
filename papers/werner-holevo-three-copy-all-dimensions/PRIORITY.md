@@ -73,3 +73,11 @@ The network-state bound is an application of [Renou et al.'s quantum
 Finner inequality, Theorem 2 (2019)](https://arxiv.org/abs/1901.08287).
 The Finner inequality itself is prior work, and the resulting network
 bound does not extend to arbitrary testers.
+
+Version 1.5.0 determines the sharp dimension-free seventh-power
+product-overlap bound, the exact limit as dimension increases, and
+the exact finite-dimensional values at d=4 and d=5. The bounds
+for every finite d are not claimed sharp. Searches for *seven copies*,
+*seventh tensor power*, and the dimension limit of the antisymmetric
+product overlap did not locate these same results in the checked
+sources. The prior qutrit all-power result remains separate.

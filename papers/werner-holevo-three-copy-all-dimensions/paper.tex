@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Werner--Holevo Output Norms\\ for Tensor Powers 3--6 and 8 in Every Dimension}
+\title{Exact Werner--Holevo Tensor-Power Norms\\ and a Sharp Seven-Copy Limit}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -33,7 +33,8 @@ Its certificate reduces the orbit sums to weight blocks of
 symmetric powers of two-dimensional tests. The sixth-power answer
 is \(8/[d^3(d-1)^3]\), combining this reduction with full
 bosonic symmetry. The same method also settles the eighth power,
-with exact value \(16/[d^4(d-1)^4]\).
+with exact value \(16/[d^4(d-1)^4]\). For seven copies we prove
+a sharp dimension-free bound and exact norms in dimensions four and five.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -474,6 +475,57 @@ the left-hand side is nonnegative, and the right-hand side is
 \(64(g+1)^3 y^{18}g^6\) times the difference between the target
 \(1/(g+1)^3\) times the trace and the six-copy product overlap.
 All factors are positive at every \(d\ge3\); this gives the bound.
+\end{proof}
+
+\section{Seventh power: the sharp dimension-free bound}
+\begin{theorem}
+For the seven-copy antisymmetric projector,
+\[
+ \sup_{d\ge2}h_{\mathrm{sep}}(P_{-;d}^{\otimes7})
+ =\lim_{d\to\infty}h_{\mathrm{sep}}(P_{-;d}^{\otimes7})
+ =\frac1{16}.
+\]
+Moreover, at \(d=4\) and \(d=5\) its overlap is
+\((d-1)^3/(16d^3)\), and the corresponding channel norm
+is \(8/[d^3(d-1)^4]\). The limit statement implies
+\(\lim_{d\to\infty}(d-1)^7\nu_\infty(\Phi_d^{\otimes7})=8\).
+\end{theorem}
+\begin{proof}
+Three maximally entangled pairs and an orthogonal singleton
+give the lower bound \((d-1)^3/(16d^3)\), tending to \(1/16\).
+Use the two-Bob extension and the three transpose classes
+of the fifth-power proof, now with seven sites. There are 154
+orbits. The three fixed-parameter certificates at \(y=0,2/3,1/2\)
+are checked by \texttt{verify7fixed.py}. Specifically, replacing
+\(T_O,U_O\) by the corresponding seven-factor expressions, the
+Gram-side identity at each of these parameters has right-hand side
+\[
+ g^7\bigl(64T_O-(g+1)^3U_O\bigr)
+\]
+and prefactor \(2^{28}(g+1)^3\) on the Gram trace sum. At
+\(y=2/3,1/2\) the physical dimensions are \(4,5\), respectively,
+and comparing the positive trace sums gives the desired bound.
+
+To justify the parameter-zero result, first normalize the
+permutation coordinates before taking any limit. For a twirled
+trace-one extension at dimension \(d\), write it as
+\(\sum_p r_p(d) U_p\) over all tuples of seven permutations,
+and put \(x_p(d)=d^{21}r_p(d)\). Pairing against \(U_q^\dagger\)
+gives \(G(d)x(d)=v(d)\) with \(|v_q(d)|\le1\) and
+\[
+ G(d)_{qp}=d^{-21}\operatorname{tr}(U_q^\dagger U_p)
+ \longrightarrow \delta_{qp}.
+\]
+The normalized coordinates thus stay bounded as \(d\) tends to
+infinity. A subsequence attaining the limsup has convergent
+coordinates after passing to a further subsequence. The normalized
+trace is still one at the limit, and the polynomially scaled positive
+test matrices, with coefficients \(x_p(d)\), stay positive in the
+limit. Apply the exact \(y=0\) identity to these limiting coordinates
+to obtain the upper bound \(1/16\). Embedding local dimensions
+makes the overlap nondecreasing in \(d\), which proves the
+dimension-free statement. No interpolation from the three fixed
+parameters is asserted.
 \end{proof}
 
 \section{Eighth power}

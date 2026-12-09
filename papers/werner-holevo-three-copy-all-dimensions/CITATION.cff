@@ -1,18 +1,18 @@
-cff-version: 1.4.0
+cff-version: 1.5.0
 message: "If you use this result, please cite the corresponding version."
-title: "Exact Werner–Holevo Output Norms for Three through Six and Eight Copies in Every Dimension"
+title: "Exact Werner–Holevo Tensor-Power Norms and a Sharp Seven-Copy Limit"
 type: software
 authors:
   - family-names: Wang
     given-names: Ximing
-version: 1.4.0
+version: 1.5.0
 date-released: "2026-12-09"
 repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/werner-holevo-three-copy-all-dimensions"
 preferred-citation:
   type: manuscript
-  title: "Exact Werner–Holevo Output Norms for Three through Six and Eight Copies in Every Dimension"
+  title: "Exact Werner–Holevo Tensor-Power Norms and a Sharp Seven-Copy Limit"
   authors:
     - family-names: Wang
       given-names: Ximing
   year: 2026
-  url: "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.4.0"
+  url: "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.5.0"

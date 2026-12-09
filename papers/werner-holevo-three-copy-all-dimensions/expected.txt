@@ -3,4 +3,7 @@ Dimension-uniform upper bound: (d-1)/(4d) for three-copy antisymmetric product o
 Verified 216 positive rational Gram matrices and 210 exact four-copy interpolation identities.
 Five-copy certificate: 54 exact polynomial identities and 924 positive rational Gram matrices verified.
 Six-copy certificate: 26 exact polynomial identities and 1105 positive rational Gram matrices verified.
+y=0: exact all-orbit Gram identity verified
+y=2/3: exact all-orbit Gram identity verified
+y=1/2: exact all-orbit Gram identity verified
 Eight-copy certificate: 57 exact polynomial identities and 1751 positive-semidefinite rational Gram matrices verified.

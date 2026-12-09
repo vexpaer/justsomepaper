@@ -1,4 +1,4 @@
-# Exact Werner–Holevo Output Norms for Three through Six and Eight Copies in Every Dimension
+# Exact Werner–Holevo Tensor-Power Norms and a Sharp Seven-Copy Limit
 
 Ximing Wang · December 2026 · computer-assisted exact proofs, not Lean-formalized
 
@@ -27,8 +27,13 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.4.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.4.0)
+- [v1.5.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.5.0)
 
-The dimension-three all-power result predates this note. For d≥4 the
-claims here are about powers 3 through 6 and 8. They do not cover the seventh
-power in d≥4, other copy counts, general Schatten norms, or NPT distillability.
+For the seventh power, the sharp dimension-free product-overlap
+bound is 1/16, attained in the limit d→∞. The maximum output operator
+norm is exactly 1/648 at d=4 and 1/4000 at d=5. These are not an
+exact formula for every finite d. Replay with
+`python3 verify7fixed.py certificate7-limit.json.gz certificate7-d4.json.gz certificate7-d5.json.gz`.
+
+The dimension-three all-power result predates this note. No claim is
+made for arbitrary copy counts, general Schatten norms, or NPT distillability.

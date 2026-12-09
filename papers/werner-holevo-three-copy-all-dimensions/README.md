@@ -78,7 +78,7 @@ the profiles $(a,b,b,b,d)$ and $(a,b,b,b,d,e)$ are exact for
 $a \ge b \ge d \ge e \ge 2$, including all optimizing testers.
 [Proof and exact replay](mixed-five-six/).
 
-These supplements are not covered by the Lean backbone and do not give an unrestricted higher mixed-copy formula.
+The v1.19.0–v1.21.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidity/`) are now covered in the [standalone Lean 4.33.1 core backbone](lean/README.md) (synced through v1.21.0; the v1.22.0 `mixed-five-six/` supplement is not yet in Lean). These supplements do not give an unrestricted higher mixed-copy formula.
 
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas
 

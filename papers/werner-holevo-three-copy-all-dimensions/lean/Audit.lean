@@ -164,3 +164,47 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.typical_graph_rho_sq_identity
 #print axioms WHTensorNorm.typical_graph_rho_sq_le_25_27
 #print axioms WHTensorNorm.typical_graph_rho_sq_at_d3
+
+-- v1.19.0–v1.20.0: Unequal-dimension 3-factor & 4-factor products, exact PPT relaxation,
+-- and odd-to-even mixed trace-out transfer
+#print axioms WHTensorNorm.choi_mixed3_equivalence
+#print axioms WHTensorNorm.mixed3_paired_attainment
+#print axioms WHTensorNorm.mixed3_qubit_singlet_contraction
+#print axioms WHTensorNorm.hsepMixed3_at_b2
+#print axioms WHTensorNorm.mixed3_param_relations
+#print axioms WHTensorNorm.mixed3_logical_haar_and_lift
+#print axioms WHTensorNorm.mixed3_conditioned_spectral_rescaled
+#print axioms WHTensorNorm.mixed3_total_labels_216
+#print axioms WHTensorNorm.mixed3_orbit_count_28
+#print axioms WHTensorNorm.mixed3_cert_upper_bound_abstract
+#print axioms WHTensorNorm.ppt_lp_weak_duality
+#print axioms WHTensorNorm.ppt_chart2_optimal_and_gap
+#print axioms WHTensorNorm.ppt_chart1_optimal_and_gap
+#print axioms WHTensorNorm.theorem2_mixed3_ppt_exact_and_strict_gap
+#print axioms WHTensorNorm.ppt_example_433
+#print axioms WHTensorNorm.choi_mixed4_equivalence
+#print axioms WHTensorNorm.symmetric_bilinear_polarization_bound
+#print axioms WHTensorNorm.general_odd_to_even_mixed_transfer
+#print axioms WHTensorNorm.mixed4_trace_out_transfer
+#print axioms WHTensorNorm.mixed4_paired_attainment
+
+-- v1.21.0: Maximizer rigidity (b >= 3 and d >= 3) and exact symplectic non-uniqueness (b = c = 2, d = 2)
+#print axioms WHTensorNorm.mixed3_zero_locus_dichotomy
+#print axioms WHTensorNorm.mixed3_pure_pure_strict_gap
+#print axioms WHTensorNorm.mixed3_both_mixed_forcing
+#print axioms WHTensorNorm.mixed3_strict_dim_exclusion
+#print axioms WHTensorNorm.mixed3_rigidity_theorem
+#print axioms WHTensorNorm.uniform_marginal_variance_identity
+#print axioms WHTensorNorm.uniform_marginal_purity_iff
+#print axioms WHTensorNorm.bilinear_polarization_equality_forcing
+#print axioms WHTensorNorm.exterior_square_schmidt_rank_obstruction
+#print axioms WHTensorNorm.mixed4_strict_pairing_dominance
+#print axioms WHTensorNorm.mixed4_rigidity_theorem
+#print axioms WHTensorNorm.sympJ2_skew
+#print axioms WHTensorNorm.sympJ2_sq
+#print axioms WHTensorNorm.sympGK_symmetric
+#print axioms WHTensorNorm.sympGK_involution
+#print axioms WHTensorNorm.sympGK_trace_zero
+#print axioms WHTensorNorm.qubit_quadruple_slice_equality
+#print axioms WHTensorNorm.qubit_quadruple_nonneg_equality_iff
+#print axioms WHTensorNorm.mixed_nonuniqueness_symplectic_theorem

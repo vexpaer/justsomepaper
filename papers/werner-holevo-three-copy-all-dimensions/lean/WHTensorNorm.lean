@@ -8,10 +8,12 @@ import WHTensorNorm.HigherPowersAndTransfer
 import WHTensorNorm.StructuredAllCopyAndBarriers
 import WHTensorNorm.SupportFlagsAndAME
 import WHTensorNorm.NineteenthPowerAndGraphRank
+import WHTensorNorm.MixedDimensionProducts
+import WHTensorNorm.MixedRigidity
 
 /-!
 # WHTensorNorm — Standalone Lean 4 Formalization
 
 Root aggregator module for the Lean 4 formalization of
-*Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds* (synced through v1.18.0).
+*Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds* (synced through v1.21.0).
 -/

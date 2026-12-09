@@ -1,9 +1,18 @@
-=== lake build ===
-✔ [10/13] Built WHTensorNorm.SupportFlagsAndAME (5.2s)
-✔ [11/13] Built WHTensorNorm.NineteenthPowerAndGraphRank (1.4s)
-✔ [12/13] Built WHTensorNorm (293ms)
-Build completed successfully (13 jobs).
-=== lake env lean Audit.lean ===
+✔ [2/15] Built WHTensorNorm.RatBasic (2.1s)
+✔ [3/15] Built WHTensorNorm.ChannelAndBounds (2.8s)
+✔ [4/15] Built WHTensorNorm.HigherPowersAndTransfer (4.5s)
+✔ [5/15] Built WHTensorNorm.NetworkAndConcurrence (2.4s)
+✔ [6/15] Built WHTensorNorm.StructuredAllCopyAndBarriers (3.5s)
+✔ [7/15] Built WHTensorNorm.SupportFlagsAndAME (8.1s)
+✔ [8/15] Built WHTensorNorm.NineteenthPowerAndGraphRank (1.7s)
+✔ [9/15] Built WHTensorNorm.S3Orbits (28s)
+✔ [10/15] Built WHTensorNorm.BernsteinCertificates (596ms)
+✔ [11/15] Built WHTensorNorm.SevenCopyTail (924ms)
+✔ [12/15] Built WHTensorNorm.MixedDimensionProducts (20s)
+✔ [13/15] Built WHTensorNorm.MixedRigidity (1.6s)
+✔ [14/15] Built WHTensorNorm (219ms)
+Build completed successfully (15 jobs).
+=== AXIOM AUDIT ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
 'WHTensorNorm.S3.conjugacy_class_sizes' does not depend on any axioms
 'WHTensorNorm.S3.stdRep2x_hom' depends on axioms: [propext, Quot.sound]
@@ -140,3 +149,42 @@ Build completed successfully (13 jobs).
 'WHTensorNorm.typical_graph_rho_sq_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.typical_graph_rho_sq_le_25_27' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.typical_graph_rho_sq_at_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.choi_mixed3_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_paired_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_qubit_singlet_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.hsepMixed3_at_b2' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.mixed3_param_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_logical_haar_and_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_conditioned_spectral_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_total_labels_216' does not depend on any axioms
+'WHTensorNorm.mixed3_orbit_count_28' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.mixed3_cert_upper_bound_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.ppt_lp_weak_duality' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.ppt_chart2_optimal_and_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.ppt_chart1_optimal_and_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.theorem2_mixed3_ppt_exact_and_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.ppt_example_433' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.choi_mixed4_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.symmetric_bilinear_polarization_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.general_odd_to_even_mixed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed4_trace_out_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed4_paired_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_zero_locus_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_pure_pure_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_both_mixed_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_strict_dim_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed3_rigidity_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.uniform_marginal_variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.uniform_marginal_purity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bilinear_polarization_equality_forcing' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.exterior_square_schmidt_rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed4_strict_pairing_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed4_rigidity_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.sympJ2_skew' depends on axioms: [propext]
+'WHTensorNorm.sympJ2_sq' depends on axioms: [propext]
+'WHTensorNorm.sympGK_symmetric' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.sympGK_involution' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.sympGK_trace_zero' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.qubit_quadruple_slice_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.qubit_quadruple_nonneg_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed_nonuniqueness_symplectic_theorem' depends on axioms: [propext, Quot.sound]

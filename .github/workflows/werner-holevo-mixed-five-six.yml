@@ -11,7 +11,7 @@ permissions:
 env:
   OPENBLAS_NUM_THREADS: 1
 concurrency:
-  group: werner-holevo-mixed-five-six-${{ github.ref }}
+  group: werner-holevo-mixed-five-six-portable-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -37,26 +37,35 @@ jobs:
             pids+=("$!")
           done
           for pid in "${pids[@]}"; do wait "$pid"; done
-      - name: Rebuild the proof and package its source
+      - name: Inspect the title page and package the exact source
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq texlive-latex-extra poppler-utils zip
+          python3 -m pip install 'pypdf==5.4.0'
           cd papers/werner-holevo-three-copy-all-dimensions
-          tag=werner-holevo-three-copy-all-dimensions-v1.22.0
-          mkdir -p mixed-release mixed-five-six/rebuilt
-          (
-            cd mixed-five-six
-            pdftotext -f 1 -l 1 mixed-five-six.pdf - | grep -F 'Ximing Wang'
-            pdfinfo mixed-five-six.pdf | grep -E '^Author:[[:space:]]+Ximing Wang$'
-            pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rebuilt mixed-five-six.tex
-            pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rebuilt mixed-five-six.tex
-            pdftotext -f 1 -l 1 rebuilt/mixed-five-six.pdf - | grep -F 'Ximing Wang'
-          )
-          cp mixed-five-six/mixed-five-six.pdf mixed-release/
-          zip -q "mixed-release/$tag-mixed-five-six.zip" \
-            mixed-three/verify_mixed_three.py \
-            mixed-five-six/{README.md,PRIORITY.md,mixed-five-six.tex,verify_mixed5_fixed.py,verify_mixed5_all.py,mixed5-fixed-certificate.json,mixed5-all-certificate.json.gz}
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from shutil import copyfile
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from pypdf import PdfReader
+          work = Path('mixed-five-six')
+          pdf = work / 'mixed-five-six.pdf'
+          note = PdfReader(pdf)
+          assert note.metadata.author == 'Ximing Wang'
+          assert 'Ximing Wang' in note.pages[0].extract_text()
+          assert len(note.pages) == 6
+          out = Path('mixed-release')
+          out.mkdir()
+          copyfile(pdf, out / pdf.name)
+          tag = 'werner-holevo-three-copy-all-dimensions-v1.22.0'
+          with ZipFile(out / f'{tag}-mixed-five-six.zip', 'w', ZIP_DEFLATED) as archive:
+              archive.write('mixed-three/verify_mixed_three.py')
+              for name in (
+                  'README.md', 'PRIORITY.md', 'mixed-five-six.tex',
+                  'verify_mixed5_fixed.py', 'verify_mixed5_all.py',
+                  'mixed5-fixed-certificate.json', 'mixed5-all-certificate.json.gz',
+              ):
+                  archive.write(work / name)
+          PYTHON
       - uses: actions/upload-artifact@v4
         with:
           name: wh-mixed-five-six

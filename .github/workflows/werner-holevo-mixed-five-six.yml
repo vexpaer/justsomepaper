@@ -52,7 +52,7 @@ jobs:
           pdf = work / 'mixed-five-six.pdf'
           note = PdfReader(pdf)
           assert note.metadata.author == 'Ximing Wang'
-          assert sha256(pdf.read_bytes()).hexdigest() == 'cb960443349bda0fd6b5538b8c91fa2f412b8df75e0a2de45c5fbba482c4d'
+          assert sha256(pdf.read_bytes()).hexdigest() == 'cb960443349bda0fd6b5538b8c91fa2f412b8df75e0a2da0de45c5fbba482c4d'
           assert len(note.pages) == 6
           out = Path('mixed-release')
           out.mkdir()

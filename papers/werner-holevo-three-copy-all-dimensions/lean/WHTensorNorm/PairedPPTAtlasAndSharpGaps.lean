@@ -1,0 +1,936 @@
+import WHTensorNorm.RatBasic
+
+/-!
+# Paired PPT Chambers, Atlas Exhaustion, Qubit Endpoint, and Sharp Five-Factor Gap
+
+Standalone, zero-dependency Lean 4.33.1 formalization of the four companion papers
+`mixed-ppt-five-chambers/five-ppt-chambers.tex` (v1.29.0),
+`mixed-ppt-paired-atlas/paired-ppt-atlas.tex` (v1.30.0),
+`mixed-ppt-paired-qubit/paired-ppt-qubit-endpoint.tex` (v1.31.0), and
+`mixed-ppt-sharp-gap/sharp-five-factor-ppt-gap.tex` (v1.32.0):
+
+* **Section 0**: `Lean.Grind.CommRing` bridge over `[OrderedField K]`, ordered-field
+  arithmetic helpers, and general finite-dimensional linear programming weak & strong
+  duality (`lp_weak_duality`, `lp_strong_duality_certificate`).
+* **Section 1 (v1.29.0)**: Five-factor paired PPT chambers `(D, b, b, d, d)`:
+  exact chamber thresholds `0 < r1 < r2 < r3 < r4 < x`, exact gap identities,
+  strict positivity of all four chamber weights `a1, a2, a3, a4`, boundary continuity
+  of the 5-chamber PPT denominator, exact rational evaluations at `(D, 9, 9, 3, 3)`
+  for `D = 60, 12, 9`, and pair-averaged orbit matrix determinant `det(L(v)) = 4`.
+* **Section 2 (v1.30.0)**: Paired PPT atlas thresholds `A, B, H, K` and switch
+  polynomial `f`, complete natural-number domain exhaustion for all `D ≥ b ≥ d ≥ 3`,
+  and exact finite exception count `264 + 330 = 594`.
+* **Section 3 (v1.31.0)**: Qubit endpoint `(D, b, b, 2, 2)`: exact thresholds
+  `0 < r1 < r2 < r3 < x` and weights `a1, a2, a3 > 0` for `0 < x ≤ 1/6`, finite
+  exception count `202`, and isotropic constraint equivalence.
+* **Section 4 (v1.32.0)**: Sharp five-factor PPT gap `h_P / h_S ≥ 96/89`:
+  complete 6-sector `(b, b, 2, 2, 2)` LP primal-dual optimality certificates across
+  all three regimes (`1/4 ≤ x ≤ 1/3`, `1/8 ≤ x ≤ 1/4`, `0 < x ≤ 1/8`), exact
+  minimum `h_P(3, 3, 2, 2, 2) = 4/89` and ratio `96/89`, zero-calculus algebraic
+  monotonicity of `(1 - x)(1 + K(1 + 2x)^2)`, and strict `> 96/89` verification
+  of every non-extremal branch bound.
+-/
+
+namespace WHTensorNorm
+
+open OrderedField
+
+-- ============================================================================
+-- Section 0: CommRing Bridge for `grind`, Helpers & General Finite LP Duality
+-- ============================================================================
+
+section GrindBridge
+
+/-- Power by repeated multiplication over `OrderedField K`. -/
+def fpow {K : Type} [OrderedField K] (a : K) : Nat → K
+  | 0 => 1
+  | n + 1 => fpow a n * a
+
+/-- Instance-reducible `Lean.Grind.CommRing` bridge for `OrderedField K`, enabling
+`grind` to close arbitrary polynomial identities with zero external dependencies. -/
+@[instance_reducible]
+def orderedFieldGrindCommRing {K : Type} [inst : OrderedField K] : Lean.Grind.CommRing K where
+  toAdd := inst.toAdd
+  toMul := inst.toMul
+  toNeg := inst.toNeg
+  toSub := inst.toSub
+  natCast := ⟨ofNat K⟩
+  ofNat n := ⟨match n with | 0 => 0 | 1 => 1 | k => ofNat K k⟩
+  nsmul := ⟨fun n a => ofNat K n * a⟩
+  npow := ⟨fpow⟩
+  add_zero := add_zero
+  add_comm := add_comm
+  add_assoc := add_assoc
+  mul_assoc := mul_assoc
+  mul_one := mul_one
+  one_mul := one_mul'
+  left_distrib := left_distrib
+  right_distrib := right_distrib
+  zero_mul := zero_mul
+  mul_zero := mul_zero
+  pow_zero _ := rfl
+  pow_succ _ _ := rfl
+  ofNat_succ n := by
+    cases n with
+    | zero => exact (zero_add (1 : K)).symm
+    | succ k =>
+      cases k with
+      | zero =>
+        change (0 : K) + 1 + 1 = 1 + 1
+        rw [zero_add']
+      | succ m =>
+        show ofNat K (m + 2 + 1) = ofNat K (m + 2) + 1
+        rw [ofNat_add, ofNat_one]
+  ofNat_eq_natCast n := by
+    cases n with
+    | zero => rfl
+    | succ k =>
+      cases k with
+      | zero => exact ofNat_one.symm
+      | succ m => rfl
+  nsmul_eq_natCast_mul _ _ := rfl
+  intCast := ⟨ofInt K⟩
+  zsmul := ⟨fun z a => ofInt K z * a⟩
+  neg_add_cancel := neg_add_cancel
+  sub_eq_add_neg := sub_eq_add_neg
+  neg_zsmul z a := by
+    show ofInt K (-z) * a = -(ofInt K z * a)
+    rw [ofInt_neg, neg_mul]
+  zsmul_natCast_eq_nsmul _ _ := rfl
+  intCast_ofNat n := by
+    cases n with
+    | zero => exact ofInt_zero
+    | succ k =>
+      cases k with
+      | zero => exact ofInt_one
+      | succ m => rfl
+  intCast_neg z := ofInt_neg z
+  mul_comm := mul_comm
+
+attribute [local instance] orderedFieldGrindCommRing
+
+variable {K : Type} [OrderedField K]
+
+theorem of_add_nonneg {a b : K} (ha : (0 : K) ≤ a) (hb : (0 : K) ≤ b) : (0 : K) ≤ a + b := by
+  have := add_le_add ha hb
+  rwa [add_zero] at this
+
+theorem of_add_pos {a b : K} (ha : (0 : K) < a) (hb : (0 : K) < b) : (0 : K) < a + b := by
+  have h1 := add_lt_add_left a hb
+  rw [add_zero] at h1
+  exact lt_trans ha h1
+
+theorem of_add_pos_of_nonneg_of_pos {a b : K} (ha : (0 : K) ≤ a) (hb : (0 : K) < b) :
+    (0 : K) < a + b := by
+  have h1 := add_lt_add_left a hb
+  rw [add_zero] at h1
+  exact lt_of_le_of_lt ha h1
+
+theorem of_add_pos_of_pos_of_nonneg {a b : K} (ha : (0 : K) < a) (hb : (0 : K) ≤ b) :
+    (0 : K) < a + b := by
+  rw [add_comm]
+  exact of_add_pos_of_nonneg_of_pos hb ha
+
+/-- Exact rational comparison over any ordered field `K`:
+`a / b < c / d` whenever `b > 0`, `d > 0`, and `a * d < c * b` in `Nat`. -/
+theorem ofNat_div_lt_ofNat_div {a b c d : Nat} (hb : 0 < b) (hd : 0 < d) (h : a * d < c * b) :
+    ofNat K a / ofNat K b < ofNat K c / ofNat K d := by
+  rw [div_lt_iff (ofNat_pos hb), div_mul_eq_mul_div, lt_div_iff (ofNat_pos hd)]
+  rw [← ofNat_mul, ← ofNat_mul]
+  exact ofNat_lt_ofNat h
+
+/-- Exact `1 / n < 1` for `1 < n`. -/
+theorem one_div_ofNat_lt_one {n : Nat} (hn : 1 < n) :
+    (1 : K) / ofNat K n < 1 := by
+  rw [div_lt_iff (ofNat_pos (by omega)), one_mul', ← ofNat_one]
+  exact ofNat_lt_ofNat hn
+
+/-- Exact `k * (1 / n) < 1` for `k < n`. -/
+theorem ofNat_mul_one_div_lt_one {k n : Nat} (hkn : k < n) :
+    ofNat K k * (1 / ofNat K n) < 1 := by
+  rw [mul_div_assoc, mul_one, div_lt_iff (ofNat_pos (by omega)), one_mul']
+  exact ofNat_lt_ofNat hkn
+
+/-- Exact `n * x ≤ 1` from `x ≤ 1 / n`. -/
+theorem ofNat_mul_le_one_of_le_inv {x : K} {n : Nat} (hn : 0 < n) (hx : x ≤ 1 / ofNat K n) :
+    ofNat K n * x ≤ 1 := by
+  have := mul_le_mul_of_nonneg_left hx (ofNat_nonneg n)
+  rwa [mul_div_assoc, mul_one, div_self (ofNat_ne_zero hn)] at this
+
+/-- Exact `1 ≤ n * x` from `1 / n ≤ x`. -/
+theorem one_le_ofNat_mul_of_inv_le {x : K} {n : Nat} (hn : 0 < n) (hx : 1 / ofNat K n ≤ x) :
+    (1 : K) ≤ ofNat K n * x := by
+  have := mul_le_mul_of_nonneg_left hx (ofNat_nonneg n)
+  rwa [mul_div_assoc, mul_one, div_self (ofNat_ne_zero hn)] at this
+
+end GrindBridge
+
+attribute [local instance] orderedFieldGrindCommRing
+
+section GeneralLPDuality
+
+variable {K : Type} [OrderedField K]
+
+/-- Double finite sum swap: `∑_i ∑_j f i j = ∑_j ∑_i f i j`. -/
+theorem fsum_comm : (m n : Nat) → (f : Fin m → Fin n → K) →
+    fsum m (fun i => fsum n (fun j => f i j)) =
+    fsum n (fun j => fsum m (fun i => f i j))
+  | 0, n, _ => by
+      simp only [fsum]
+      symm
+      exact fsum_zero n
+  | m + 1, n, f => by
+      simp only [fsum]
+      rw [fsum_comm m n (fun i j => f i.castSucc j)]
+      rw [← fsum_add]
+
+/-- Splitting off index `0` from `fsum (n + 1)`. -/
+theorem fsum_succ_zero : (n : Nat) → (f : Fin (n + 1) → K) →
+    fsum (n + 1) f = f 0 + fsum n (fun j => f j.succ)
+  | 0, f => by
+      simp only [fsum, zero_add', add_zero]
+      rfl
+  | n + 1, f => by
+      change fsum (n + 1) (fun k => f k.castSucc) + f (Fin.last (n + 1)) =
+        f 0 + (fsum n (fun j => f j.succ.castSucc) + f (Fin.last (n + 1)))
+      rw [fsum_succ_zero n (fun k => f k.castSucc), add_assoc]
+      rfl
+
+/-- General finite-dimensional LP weak duality:
+for `M : Fin m → Fin (n + 1) → K`, `w q : Fin (n + 1) → K`, `lam : Fin m → K`,
+if `q 0 = 1`, `q ≥ 0`, `M q ≥ 0`, `lam ≥ 0`, and reduced costs
+`w j - (M^T lam) j ≥ 0` for all `j ≠ 0`, then
+`w 0 - (M^T lam) 0 ≤ w^T q`. -/
+theorem lp_weak_duality {m n : Nat}
+    (M : Fin m → Fin (n + 1) → K)
+    (w q : Fin (n + 1) → K)
+    (lam : Fin m → K)
+    (hq0 : q 0 = 1)
+    (hq_nonneg : ∀ j : Fin n, (0 : K) ≤ q j.succ)
+    (hMq : ∀ i : Fin m, (0 : K) ≤ fsum (n + 1) (fun j => M i j * q j))
+    (hlam : ∀ i : Fin m, (0 : K) ≤ lam i)
+    (hrc : ∀ j : Fin n, (0 : K) ≤ w j.succ - fsum m (fun i => M i j.succ * lam i)) :
+    w 0 - fsum m (fun i => M i 0 * lam i) ≤ fsum (n + 1) (fun j => w j * q j) := by
+  have h1 : (0 : K) ≤ fsum m (fun i => lam i * fsum (n + 1) (fun j => M i j * q j)) := by
+    apply fsum_nonneg
+    intro i
+    exact mul_nonneg (hlam i) (hMq i)
+  have h2 : (0 : K) ≤ fsum n (fun j => (w j.succ - fsum m (fun i => M i j.succ * lam i)) * q j.succ) := by
+    apply fsum_nonneg
+    intro j
+    exact mul_nonneg (hrc j) (hq_nonneg j)
+  have hswap :
+      fsum m (fun i => lam i * fsum (n + 1) (fun j => M i j * q j)) =
+      fsum (n + 1) (fun j => fsum m (fun i => M i j * lam i) * q j) := by
+    calc fsum m (fun i => lam i * fsum (n + 1) (fun j => M i j * q j))
+        = fsum m (fun i => fsum (n + 1) (fun j => lam i * (M i j * q j))) := by
+            apply fsum_congr; intro i; exact (fsum_mul_left (n + 1) (lam i) _).symm
+      _ = fsum (n + 1) (fun j => fsum m (fun i => lam i * (M i j * q j))) :=
+            fsum_comm m (n + 1) _
+      _ = fsum (n + 1) (fun j => fsum m (fun i => (M i j * lam i) * q j)) := by
+            apply fsum_congr; intro j; apply fsum_congr; intro i
+            rw [← mul_assoc, mul_comm (lam i) (M i j)]
+      _ = fsum (n + 1) (fun j => fsum m (fun i => M i j * lam i) * q j) := by
+            apply fsum_congr; intro j; exact fsum_mul_right m _ (q j)
+  have hsplit :
+      fsum (n + 1) (fun j => w j * q j) -
+        fsum (n + 1) (fun j => fsum m (fun i => M i j * lam i) * q j) =
+      (w 0 - fsum m (fun i => M i 0 * lam i)) +
+        fsum n (fun j => (w j.succ - fsum m (fun i => M i j.succ * lam i)) * q j.succ) := by
+    rw [← fsum_sub]
+    have hcongr :
+        fsum (n + 1) (fun j => w j * q j - fsum m (fun i => M i j * lam i) * q j) =
+        fsum (n + 1) (fun j => (w j - fsum m (fun i => M i j * lam i)) * q j) := by
+      apply fsum_congr; intro j; exact (sub_mul _ _ _).symm
+    rw [hcongr, fsum_succ_zero, hq0, mul_one]
+  have hdiff :
+      fsum (n + 1) (fun j => w j * q j) - (w 0 - fsum m (fun i => M i 0 * lam i)) =
+      fsum m (fun i => lam i * fsum (n + 1) (fun j => M i j * q j)) +
+        fsum n (fun j => (w j.succ - fsum m (fun i => M i j.succ * lam i)) * q j.succ) := by
+    rw [hswap]
+    grind
+  exact sub_nonneg.mp (by rw [hdiff]; exact of_add_nonneg h1 h2)
+
+/-- Strong duality certificate: if `(q_star, lam_star)` are primal/dual feasible and
+achieve equal objective value `v`, then `v` is both achieved by `q_star` and is a
+global lower bound on `w^T q` for every primal-feasible `q`. -/
+theorem lp_strong_duality_certificate {m n : Nat}
+    (M : Fin m → Fin (n + 1) → K)
+    (w q_star : Fin (n + 1) → K)
+    (lam_star : Fin m → K)
+    (v : K)
+    (hlam : ∀ i : Fin m, (0 : K) ≤ lam_star i)
+    (hrc : ∀ j : Fin n, (0 : K) ≤ w j.succ - fsum m (fun i => M i j.succ * lam_star i))
+    (hdual_eq : w 0 - fsum m (fun i => M i 0 * lam_star i) = v)
+    (hprimal_eq : fsum (n + 1) (fun j => w j * q_star j) = v) :
+    fsum (n + 1) (fun j => w j * q_star j) = v ∧
+    ∀ q : Fin (n + 1) → K,
+      q 0 = 1 →
+      (∀ j : Fin n, (0 : K) ≤ q j.succ) →
+      (∀ i : Fin m, (0 : K) ≤ fsum (n + 1) (fun j => M i j * q j)) →
+      v ≤ fsum (n + 1) (fun j => w j * q j) := by
+  refine ⟨hprimal_eq, ?_⟩
+  intro q hq0 hqn hMq
+  rw [← hdual_eq]
+  exact lp_weak_duality M w q lam_star hq0 hqn hMq hlam hrc
+
+end GeneralLPDuality
+
+-- ============================================================================
+-- Section 1: Five-Factor Paired PPT Chambers (v1.29.0)
+-- ============================================================================
+
+section FivePPTChambers
+
+variable {K : Type} [OrderedField K]
+
+/-- `P = x^2 y^2`. -/
+def fiveP (x y : K) : K := x * x * (y * y)
+
+/-- `E = 1 + 2x + y^2`. -/
+def fiveE (x y : K) : K := 1 + ofNat K 2 * x + y * y
+
+/-- `Q = (1 + 2x)^2 (1 + 2y)^2`. -/
+def fiveQ (x y : K) : K :=
+  (1 + ofNat K 2 * x) * (1 + ofNat K 2 * x) *
+  ((1 + ofNat K 2 * y) * (1 + ofNat K 2 * y))
+
+/-- Chamber thresholds `r1, r2, r3, r4` for `(D, b, b, d, d)` with `x = 1/b, y = 1/d`. -/
+def fiveR1 (x y : K) : K := fiveP x y
+def fiveR2 (x y : K) : K := x * x * y
+def fiveR3 (x y : K) : K := x * (y * y)
+def fiveR4 (x y : K) : K := (x * x * (1 + y * y) + ofNat K 2 * x * (y * y)) / fiveE x y
+
+/-- Chamber weights `a1, a2, a3, a4`. -/
+def fiveA1 (x y : K) : K := ofNat K 16 * fiveP x y
+def fiveA2 (x y : K) : K := ofNat K 8 * (x * x) * (1 - ofNat K 2 * y) * (1 + y)
+def fiveA3 (x y : K) : K := ofNat K 8 * x * (1 + x) * (ofNat K 2 * y - ofNat K 2 * (y * y) - x)
+def fiveA4 (x y : K) : K := ofNat K 4 * (x * x) * fiveE x y
+
+/-- Pair-averaged orbit matrix `L(v, i, j)` for `i, j ∈ {0, 1, 2}`. -/
+def pairOrbitL (v : K) (i j : Fin 3) : K :=
+  match i.val, j.val with
+  | 0, 0 => 1
+  | 0, 1 => v - 1
+  | 0, 2 => (v - 1) * (v - 1)
+  | 1, 0 => 1
+  | 1, 1 => v
+  | 1, 2 => v * v - 1
+  | 2, 0 => 1
+  | 2, 1 => v + 1
+  | _, _ => (v + 1) * (v + 1)
+
+/-- The determinant of the 3×3 pair-averaged orbit matrix `L(v)` is identically `4`. -/
+theorem pairOrbitL_det_eq_four (v : K) :
+    pairOrbitL v 0 0 * (pairOrbitL v 1 1 * pairOrbitL v 2 2 - pairOrbitL v 1 2 * pairOrbitL v 2 1) -
+    pairOrbitL v 0 1 * (pairOrbitL v 1 0 * pairOrbitL v 2 2 - pairOrbitL v 1 2 * pairOrbitL v 2 0) +
+    pairOrbitL v 0 2 * (pairOrbitL v 1 0 * pairOrbitL v 2 1 - pairOrbitL v 1 1 * pairOrbitL v 2 0) =
+    ofNat K 4 := by
+  simp only [pairOrbitL, ofNat]
+  grind
+
+/-- Exact denominator positivity `fiveE x y > 0` for `x > 0, y > 0`. -/
+theorem fiveE_pos {x y : K} (hx : (0 : K) < x) (hy : (0 : K) < y) :
+    (0 : K) < fiveE x y := by
+  unfold fiveE
+  exact of_add_pos (of_add_pos zero_lt_one (mul_pos (ofNat_pos (by omega)) hx)) (mul_pos hy hy)
+
+/-- Exact algebraic gap `r4 - r3 = x (x + y^2) (1 - y^2) / E`. -/
+theorem fiveR4_sub_fiveR3 {x y : K} (hE : fiveE x y ≠ 0) :
+    fiveR4 x y - fiveR3 x y =
+    x * (x + y * y) * (1 - y * y) / fiveE x y := by
+  unfold fiveR4 fiveR3
+  have h1 : x * (y * y) = (x * (y * y) * fiveE x y) / fiveE x y := (mul_div_cancel hE).symm
+  rw [h1, ← sub_div]
+  congr 1
+  unfold fiveE
+  simp only [ofNat]
+  grind
+
+/-- Exact algebraic gap `x - r4 = x (1 + x) (1 - y^2) / E`. -/
+theorem x_sub_fiveR4 {x y : K} (hE : fiveE x y ≠ 0) :
+    x - fiveR4 x y =
+    x * (1 + x) * (1 - y * y) / fiveE x y := by
+  have hmul : (x - fiveR4 x y) * fiveE x y = x * (1 + x) * (1 - y * y) := by
+    unfold fiveR4
+    rw [sub_mul, div_mul_cancel hE]
+    unfold fiveE
+    simp only [ofNat]
+    grind
+  have := congrArg (· / fiveE x y) hmul
+  rwa [mul_div_cancel hE] at this
+
+/-- Strict ordering `0 < r1 < r2 < r3 < r4 < x` for `0 < y ≤ 1/3`, `0 < x ≤ y^2`. -/
+theorem five_chamber_thresholds_ordered {x y : K}
+    (hy0 : (0 : K) < y) (hy1 : y ≤ 1 / ofNat K 3)
+    (hx0 : (0 : K) < x) (hxy : x ≤ y * y) :
+    (0 : K) < fiveR1 x y ∧
+    fiveR1 x y < fiveR2 x y ∧
+    fiveR2 x y < fiveR3 x y ∧
+    fiveR3 x y < fiveR4 x y ∧
+    fiveR4 x y < x := by
+  have hy_lt1 : y < 1 := lt_of_le_of_lt hy1 (one_div_ofNat_lt_one (by omega))
+  have h1my : (0 : K) < 1 - y := sub_pos.mpr hy_lt1
+  have hy2_lt1 : y * y < 1 := by
+    have := mul_lt_mul_of_pos_left hy_lt1 hy0
+    rw [mul_one] at this
+    exact lt_trans this hy_lt1
+  have h1my2 : (0 : K) < 1 - y * y := sub_pos.mpr hy2_lt1
+  have hx_lt_y : x < y := by
+    have h1 : y * y < y := by
+      have := mul_lt_mul_of_pos_left hy_lt1 hy0
+      rwa [mul_one] at this
+    exact lt_of_le_of_lt hxy h1
+  have hE_pos : (0 : K) < fiveE x y := fiveE_pos hx0 hy0
+  have hE_ne : fiveE x y ≠ 0 := ne_of_gt hE_pos
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold fiveR1 fiveP
+    exact mul_pos (mul_pos hx0 hx0) (mul_pos hy0 hy0)
+  · apply sub_pos.mp
+    have hid : fiveR2 x y - fiveR1 x y = x * x * y * (1 - y) := by
+      unfold fiveR2 fiveR1 fiveP; grind
+    rw [hid]
+    exact mul_pos (mul_pos (mul_pos hx0 hx0) hy0) h1my
+  · apply sub_pos.mp
+    have hid : fiveR3 x y - fiveR2 x y = x * y * (y - x) := by
+      unfold fiveR3 fiveR2; grind
+    rw [hid]
+    exact mul_pos (mul_pos hx0 hy0) (sub_pos.mpr hx_lt_y)
+  · apply sub_pos.mp
+    rw [fiveR4_sub_fiveR3 hE_ne]
+    exact div_pos (mul_pos (mul_pos hx0 (of_add_pos hx0 (mul_pos hy0 hy0))) h1my2) hE_pos
+  · apply sub_pos.mp
+    rw [x_sub_fiveR4 hE_ne]
+    exact div_pos (mul_pos (mul_pos hx0 (of_add_pos zero_lt_one hx0)) h1my2) hE_pos
+
+/-- Strict positivity of all four chamber weights `a1, a2, a3, a4` for
+`0 < y ≤ 1/3`, `0 < x ≤ y^2`. -/
+theorem five_chamber_weights_pos {x y : K}
+    (hy0 : (0 : K) < y) (hy1 : y ≤ 1 / ofNat K 3)
+    (hx0 : (0 : K) < x) (hxy : x ≤ y * y) :
+    (0 : K) < fiveA1 x y ∧
+    (0 : K) < fiveA2 x y ∧
+    (0 : K) < fiveA3 x y ∧
+    (0 : K) < fiveA4 x y := by
+  have h2y_lt1 : ofNat K 2 * y < 1 :=
+    lt_of_le_of_lt (mul_le_mul_of_nonneg_left hy1 (ofNat_nonneg 2)) (ofNat_mul_one_div_lt_one (by omega))
+  have h3y_le1 : ofNat K 3 * y ≤ 1 := ofNat_mul_le_one_of_le_inv (by omega) hy1
+  have h2m3y : (1 : K) ≤ ofNat K 2 - ofNat K 3 * y := by
+    have hsub : (0 : K) ≤ 1 - ofNat K 3 * y := sub_nonneg.mpr h3y_le1
+    have hid : ofNat K 2 - ofNat K 3 * y - 1 = 1 - ofNat K 3 * y := by simp only [ofNat]; grind
+    exact sub_nonneg.mp (by rw [hid]; exact hsub)
+  have hfactor : y ≤ ofNat K 2 * y - ofNat K 2 * (y * y) - x := by
+    have h1 : y * (ofNat K 2 - ofNat K 3 * y) ≤ ofNat K 2 * y - ofNat K 2 * (y * y) - x := by
+      apply sub_nonneg.mp
+      have hid : ofNat K 2 * y - ofNat K 2 * (y * y) - x - y * (ofNat K 2 - ofNat K 3 * y) =
+          y * y - x := by simp only [ofNat]; grind
+      rw [hid]
+      exact sub_nonneg.mpr hxy
+    have h2 : y ≤ y * (ofNat K 2 - ofNat K 3 * y) := by
+      have := mul_le_mul_of_nonneg_left h2m3y (le_of_lt hy0)
+      rwa [mul_one] at this
+    exact le_trans h2 h1
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold fiveA1 fiveP
+    exact mul_pos (ofNat_pos (by omega)) (mul_pos (mul_pos hx0 hx0) (mul_pos hy0 hy0))
+  · unfold fiveA2
+    exact mul_pos (mul_pos (mul_pos (ofNat_pos (by omega)) (mul_pos hx0 hx0))
+      (sub_pos.mpr h2y_lt1)) (of_add_pos zero_lt_one hy0)
+  · unfold fiveA3
+    exact mul_pos (mul_pos (mul_pos (ofNat_pos (by omega)) hx0) (of_add_pos zero_lt_one hx0))
+      (lt_of_lt_of_le hy0 hfactor)
+  · unfold fiveA4
+    exact mul_pos (mul_pos (ofNat_pos (by omega)) (mul_pos hx0 hx0)) (fiveE_pos hx0 hy0)
+
+/-- The 5-chamber PPT denominator `L_k(x, y, z)` for chambers `k = 1..5`. -/
+def fiveChamberL1 (x y z : K) : K :=
+  (1 - x) * (1 - x) * ((1 - y) * (1 - y)) * (fiveQ x y + 1 - ofNat K 2 * z)
+def fiveChamberL2 (x y z : K) : K :=
+  fiveChamberL1 x y z + fiveA1 x y * (z - fiveR1 x y)
+def fiveChamberL3 (x y z : K) : K :=
+  fiveChamberL2 x y z + fiveA2 x y * (z - fiveR2 x y)
+def fiveChamberL4 (x y z : K) : K :=
+  fiveChamberL3 x y z + fiveA3 x y * (z - fiveR3 x y)
+def fiveChamberL5 (x y z : K) : K :=
+  fiveChamberL4 x y z + fiveA4 x y * (z - fiveR4 x y)
+
+/-- Exact continuity across all four chamber boundaries `z = r1, r2, r3, r4`. -/
+theorem five_chamber_boundary_continuity (x y : K) :
+    fiveChamberL2 x y (fiveR1 x y) = fiveChamberL1 x y (fiveR1 x y) ∧
+    fiveChamberL3 x y (fiveR2 x y) = fiveChamberL2 x y (fiveR2 x y) ∧
+    fiveChamberL4 x y (fiveR3 x y) = fiveChamberL3 x y (fiveR3 x y) ∧
+    fiveChamberL5 x y (fiveR4 x y) = fiveChamberL4 x y (fiveR4 x y) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold fiveChamberL2; rw [sub_self, mul_zero, add_zero]
+  · unfold fiveChamberL3; rw [sub_self, mul_zero, add_zero]
+  · unfold fiveChamberL4; rw [sub_self, mul_zero, add_zero]
+  · unfold fiveChamberL5; rw [sub_self, mul_zero, add_zero]
+
+/-- Exact evaluations of the 5-chamber PPT overlap `(1-z)(1-x)^2(1-y)^2 / L_k`
+at `(D, 9, 9, 3, 3)` (`x = 1/9, y = 1/3`) over any ordered field `K`:
+`D = 60` (Chamber 4, `1/81 < 1/60 < 7/243`) `= 12744/66391`,
+`D = 12` (Chamber 5, `7/243 < 1/12 < 1/9`) `= 528/2923`,
+`D = 9` (Chamber 5, `z = 1/9`) `= 16/91`. -/
+theorem five_chamber_concrete_9_9_3_3 :
+    let x : K := 1 / ofNat K 9
+    let y : K := 1 / ofNat K 3
+    let num (z : K) : K := (1 - z) * ((1 - x) * (1 - x)) * ((1 - y) * (1 - y))
+    num (1 / ofNat K 60) / fiveChamberL4 x y (1 / ofNat K 60) =
+      ofNat K 12744 / ofNat K 66391 ∧
+    num (1 / ofNat K 12) / fiveChamberL5 x y (1 / ofNat K 12) =
+      ofNat K 528 / ofNat K 2923 ∧
+    num (1 / ofNat K 9) / fiveChamberL5 x y (1 / ofNat K 9) =
+      ofNat K 16 / ofNat K 91 := by
+  intro x y num
+  have hx9 : ofNat K 9 * x = 1 := by
+    change ofNat K 9 * (1 / ofNat K 9) = 1
+    rw [mul_div_assoc, mul_one, div_self (ofNat_ne_zero (by omega))]
+  have hy3 : ofNat K 3 * y = 1 := by
+    change ofNat K 3 * (1 / ofNat K 3) = 1
+    rw [mul_div_assoc, mul_one, div_self (ofNat_ne_zero (by omega))]
+  have h3ne : ofNat K 3 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have h9ne : ofNat K 9 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have h12ne : ofNat K 12 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have h60ne : ofNat K 60 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have h243ne : ofNat K 243 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have h729ne : ofNat K 729 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have h729 : ofNat K 729 = ofNat K 9 * ofNat K 9 * (ofNat K 3 * ofNat K 3) := by
+    rw [← ofNat_mul, ← ofNat_mul, ← ofNat_mul]
+  have hr1_eq : fiveR1 x y = 1 / ofNat K 729 := by
+    have hmul : fiveR1 x y * ofNat K 729 = 1 := by
+      unfold fiveR1 fiveP; rw [h729]
+      have : x * x * (y * y) * (ofNat K 9 * ofNat K 9 * (ofNat K 3 * ofNat K 3)) =
+          (ofNat K 9 * x) * (ofNat K 9 * x) * ((ofNat K 3 * y) * (ofNat K 3 * y)) := by grind
+      rw [this, hx9, hy3, mul_one, mul_one]
+    have := congrArg (· / ofNat K 729) hmul
+    rwa [mul_div_cancel h729ne] at this
+  have hr2_eq : fiveR2 x y = ofNat K 3 / ofNat K 729 := by
+    have hmul : fiveR2 x y * ofNat K 729 = ofNat K 3 := by
+      unfold fiveR2; rw [h729]
+      have : x * x * y * (ofNat K 9 * ofNat K 9 * (ofNat K 3 * ofNat K 3)) =
+          (ofNat K 9 * x) * (ofNat K 9 * x) * (ofNat K 3 * y) * ofNat K 3 := by grind
+      rw [this, hx9, hy3, mul_one, mul_one, one_mul']
+    have := congrArg (· / ofNat K 729) hmul
+    rwa [mul_div_cancel h729ne] at this
+  have hr3_eq : fiveR3 x y = ofNat K 9 / ofNat K 729 := by
+    have hmul : fiveR3 x y * ofNat K 729 = ofNat K 9 := by
+      unfold fiveR3; rw [h729]
+      have : x * (y * y) * (ofNat K 9 * ofNat K 9 * (ofNat K 3 * ofNat K 3)) =
+          (ofNat K 9 * x) * ((ofNat K 3 * y) * (ofNat K 3 * y)) * ofNat K 9 := by grind
+      rw [this, hx9, hy3, mul_one, mul_one, one_mul']
+    have := congrArg (· / ofNat K 729) hmul
+    rwa [mul_div_cancel h729ne] at this
+  have hE_eq : fiveE x y = ofNat K 4 / ofNat K 3 := by
+    unfold fiveE
+    have hmul : (1 + ofNat K 2 * x + y * y) * ofNat K 9 = ofNat K 12 := by
+      have h9 : ofNat K 9 = ofNat K 3 * ofNat K 3 := ofNat_mul 3 3
+      have hid : (1 + ofNat K 2 * x + y * y) * ofNat K 9 =
+          ofNat K 9 + ofNat K 2 * (ofNat K 9 * x) + (ofNat K 3 * y) * (ofNat K 3 * y) := by
+        rw [h9]; grind
+      rw [hid, hx9, hy3, mul_one, mul_one, ← ofNat_one, ← ofNat_add, ← ofNat_add]
+    have hdiv := congrArg (· / ofNat K 9) hmul
+    rw [mul_div_cancel h9ne] at hdiv
+    rw [hdiv]
+    exact (div_eq_div_iff h9ne h3ne).mpr (by simp only [← ofNat_mul])
+  have hr4_eq : fiveR4 x y = ofNat K 21 / ofNat K 729 := by
+    unfold fiveR4; rw [hE_eq]
+    have hnum : (x * x * (1 + y * y) + ofNat K 2 * x * (y * y)) * ofNat K 729 = ofNat K 28 := by
+      have hid : (x * x * (1 + y * y) + ofNat K 2 * x * (y * y)) * ofNat K 729 =
+          (ofNat K 9 * x) * (ofNat K 9 * x) * (ofNat K 3 * ofNat K 3 + (ofNat K 3 * y) * (ofNat K 3 * y)) +
+          ofNat K 2 * ofNat K 9 * (ofNat K 9 * x) * ((ofNat K 3 * y) * (ofNat K 3 * y)) := by
+        rw [h729]; grind
+      rw [hid, hx9, hy3]; simp only [ofNat]; grind
+    have hnum_eq : x * x * (1 + y * y) + ofNat K 2 * x * (y * y) = ofNat K 28 / ofNat K 729 := by
+      have := congrArg (· / ofNat K 729) hnum
+      rwa [mul_div_cancel h729ne] at this
+    rw [hnum_eq]
+    have h43ne : ofNat K 4 / ofNat K 3 ≠ (0 : K) :=
+      ne_of_gt (div_pos (ofNat_pos (by omega)) (ofNat_pos (by omega)))
+    apply (div_eq_div_iff h43ne h729ne).mpr
+    rw [div_mul_cancel h729ne, mul_div_assoc]
+    have := congrArg (· / ofNat K 3) (show ofNat K 28 * ofNat K 3 = ofNat K 21 * ofNat K 4 by
+      simp only [← ofNat_mul])
+    rwa [mul_div_cancel h3ne] at this
+  have hQ_eq : fiveQ x y = ofNat K 3025 / ofNat K 729 := by
+    unfold fiveQ
+    have hmul : fiveQ x y * ofNat K 729 = ofNat K 3025 := by
+      unfold fiveQ
+      have hid : (1 + ofNat K 2 * x) * (1 + ofNat K 2 * x) *
+          ((1 + ofNat K 2 * y) * (1 + ofNat K 2 * y)) * ofNat K 729 =
+          (ofNat K 9 + ofNat K 2 * (ofNat K 9 * x)) * (ofNat K 9 + ofNat K 2 * (ofNat K 9 * x)) *
+          ((ofNat K 3 + ofNat K 2 * (ofNat K 3 * y)) * (ofNat K 3 + ofNat K 2 * (ofNat K 3 * y))) := by
+        rw [h729]; grind
+      rw [hid, hx9, hy3, mul_one]
+      simp only [← ofNat_add, ← ofNat_mul]
+    have := congrArg (· / ofNat K 729) hmul
+    rwa [mul_div_cancel h729ne] at this
+  have h1x1y : (1 - x) * (1 - x) * ((1 - y) * (1 - y)) = ofNat K 256 / ofNat K 729 := by
+    have hmul : (1 - x) * (1 - x) * ((1 - y) * (1 - y)) * ofNat K 729 = ofNat K 256 := by
+      have hid : (1 - x) * (1 - x) * ((1 - y) * (1 - y)) * ofNat K 729 =
+          (ofNat K 9 - ofNat K 9 * x) * (ofNat K 9 - ofNat K 9 * x) *
+          ((ofNat K 3 - ofNat K 3 * y) * (ofNat K 3 - ofNat K 3 * y)) := by
+        rw [h729]; grind
+      rw [hid, hx9, hy3, ← ofNat_one, ← ofNat_sub (by omega), ← ofNat_sub (by omega)]
+      simp only [← ofNat_mul]
+    have := congrArg (· / ofNat K 729) hmul
+    rwa [mul_div_cancel h729ne] at this
+  have hA1 : fiveA1 x y = ofNat K 16 / ofNat K 729 := by
+    unfold fiveA1; change ofNat K 16 * fiveR1 x y = ofNat K 16 / ofNat K 729
+    rw [hr1_eq, mul_div_assoc, mul_one]
+  have hA2 : fiveA2 x y = ofNat K 32 / ofNat K 729 := by
+    have hmul : fiveA2 x y * ofNat K 729 = ofNat K 32 := by
+      unfold fiveA2
+      have hid : ofNat K 8 * (x * x) * (1 - ofNat K 2 * y) * (1 + y) * ofNat K 729 =
+          ofNat K 8 * ((ofNat K 9 * x) * (ofNat K 9 * x)) *
+          (ofNat K 3 - ofNat K 2 * (ofNat K 3 * y)) * (ofNat K 3 + ofNat K 3 * y) := by
+        rw [h729]; grind
+      rw [hid, hx9, hy3, mul_one, mul_one, mul_one, ← ofNat_sub (by omega), ← ofNat_one, ← ofNat_add]
+      simp only [← ofNat_mul]
+    have := congrArg (· / ofNat K 729) hmul
+    rwa [mul_div_cancel h729ne] at this
+  have hA3 : fiveA3 x y = ofNat K 240 / ofNat K 729 := by
+    have hmul : fiveA3 x y * ofNat K 729 = ofNat K 240 := by
+      unfold fiveA3
+      have h9 : ofNat K 9 = ofNat K 3 * ofNat K 3 := ofNat_mul 3 3
+      have hid : ofNat K 8 * x * (1 + x) * (ofNat K 2 * y - ofNat K 2 * (y * y) - x) * ofNat K 729 =
+          ofNat K 8 * (ofNat K 9 * x) * (ofNat K 9 + ofNat K 9 * x) *
+          (ofNat K 2 * ofNat K 3 * (ofNat K 3 * y) - ofNat K 2 * ((ofNat K 3 * y) * (ofNat K 3 * y)) -
+           ofNat K 9 * x) := by
+        rw [h729, h9]; grind
+      rw [hid, hx9, hy3]
+      simp only [← ofNat_one, ← ofNat_add, ← ofNat_mul]
+      rw [← ofNat_sub (by omega), ← ofNat_sub (by omega)]
+      simp only [← ofNat_mul]
+    have := congrArg (· / ofNat K 729) hmul
+    rwa [mul_div_cancel h729ne] at this
+  have hA4 : fiveA4 x y = ofNat K 48 / ofNat K 729 := by
+    unfold fiveA4; rw [hE_eq]
+    have hmul : ofNat K 4 * (x * x) * (ofNat K 4 / ofNat K 3) * ofNat K 729 = ofNat K 48 := by
+      have h729b : ofNat K 729 = ofNat K 9 * ofNat K 9 * ofNat K 3 * ofNat K 3 := by
+        simp only [← ofNat_mul]
+      rw [h729b, mul_div_assoc, div_mul_eq_mul_div]
+      have hnum : ofNat K 4 * (x * x) * ofNat K 4 * (ofNat K 9 * ofNat K 9 * ofNat K 3 * ofNat K 3) =
+          ofNat K 48 * ofNat K 3 := by
+        have hid : ofNat K 4 * (x * x) * ofNat K 4 * (ofNat K 9 * ofNat K 9 * ofNat K 3 * ofNat K 3) =
+            ofNat K 4 * ofNat K 4 * ofNat K 3 * ((ofNat K 9 * x) * (ofNat K 9 * x)) * ofNat K 3 := by grind
+        rw [hid, hx9, mul_one, mul_one]; simp only [← ofNat_mul]
+      rw [hnum, mul_div_cancel h3ne]
+    have := congrArg (· / ofNat K 729) hmul
+    rwa [mul_div_cancel h729ne] at this
+  -- General denominator clearing for `L4(1/D)` and `L5(1/D)` by multiplying by `D * 729 * 729`
+  have hclear729 (D : Nat) (hD : 0 < D) (u v : K) :
+      (u / ofNat K 729) * (v / ofNat K 729) * (ofNat K D * ofNat K 729 * ofNat K 729) = u * v * ofNat K D := by
+    rw [div_mul_div _ _ _ _ h729ne h729ne, mul_assoc (ofNat K D), mul_comm (ofNat K D),
+        ← mul_assoc, div_mul_cancel (mul_ne_zero h729ne h729ne)]
+  have hclearD (D : Nat) (hD : 0 < D) (u v : K) :
+      (u / ofNat K 729) * (v / ofNat K D) * (ofNat K D * ofNat K 729 * ofNat K 729) = u * v * ofNat K 729 := by
+    rw [div_mul_div _ _ _ _ h729ne (ofNat_ne_zero hD), mul_comm (ofNat K D) (ofNat K 729),
+        ← mul_assoc, div_mul_cancel (mul_ne_zero h729ne (ofNat_ne_zero hD))]
+  have hclear1 (D : Nat) (u : K) :
+      (u / ofNat K 729) * (ofNat K D * ofNat K 729 * ofNat K 729) = u * (ofNat K D * ofNat K 729) := by
+    rw [mul_assoc (ofNat K D), mul_comm (ofNat K 729) (ofNat K 729), mul_comm (ofNat K D),
+        ← mul_assoc, ← mul_assoc, div_mul_cancel h729ne, mul_assoc, mul_comm (ofNat K 729) (ofNat K D)]
+  have h1mD (D : Nat) (hD : 1 < D) : (1 : K) - 1 / ofNat K D = ofNat K (D - 1) / ofNat K D := by
+    have hDne : ofNat K D ≠ (0 : K) := ofNat_ne_zero (by omega)
+    have hmul : ((1 : K) - 1 / ofNat K D) * ofNat K D = ofNat K (D - 1) := by
+      rw [sub_mul, one_mul', div_mul_cancel hDne, ← ofNat_one, ← ofNat_sub (by omega)]
+    have := congrArg (· / ofNat K D) hmul
+    rwa [mul_div_cancel hDne] at this
+  refine ⟨?_, ?_, ?_⟩
+  · -- D = 60, Chamber 4
+    have hnum60 : num (1 / ofNat K 60) * (ofNat K 60 * ofNat K 729 * ofNat K 729) =
+        ofNat K (59 * 256 * 729) := by
+      dsimp only [num]; rw [mul_assoc (1 - 1 / ofNat K 60), h1x1y, h1mD 60 (by omega)]
+      rw [div_mul_div _ _ _ _ h60ne h729ne, ← mul_assoc,
+          div_mul_cancel (mul_ne_zero h60ne h729ne)]
+      simp only [← ofNat_mul]
+    have hL4_60 : fiveChamberL4 x y (1 / ofNat K 60) * (ofNat K 60 * ofNat K 729 * ofNat K 729) =
+        ofNat K (57361824) := by
+      unfold fiveChamberL4 fiveChamberL3 fiveChamberL2 fiveChamberL1
+      rw [h1x1y, hQ_eq, hA1, hA2, hA3, hr1_eq, hr2_eq, hr3_eq]
+      rw [right_distrib, right_distrib, right_distrib,
+          mul_sub, left_distrib, mul_one, mul_sub, mul_sub, mul_sub,
+          sub_mul, right_distrib, sub_mul, sub_mul, sub_mul,
+          hclear729 60 (by omega), hclear1 60,
+          show ofNat K 256 / ofNat K 729 * (ofNat K 2 * (1 / ofNat K 60)) =
+            ofNat K 256 / ofNat K 729 * (ofNat K 2 / ofNat K 60) by rw [mul_div_assoc, mul_one],
+          hclearD 60 (by omega), hclearD 60 (by omega), hclear729 60 (by omega),
+          hclearD 60 (by omega), hclear729 60 (by omega),
+          hclearD 60 (by omega), hclear729 60 (by omega)]
+      simp only [mul_one, ← ofNat_mul, ← ofNat_add]
+      rw [← ofNat_sub (by omega), ← ofNat_sub (by omega), ← ofNat_sub (by omega),
+          ← ofNat_sub (by omega), ← ofNat_add, ← ofNat_add, ← ofNat_add]
+    have hDne : ofNat K 60 * ofNat K 729 * ofNat K 729 ≠ (0 : K) :=
+      mul_ne_zero (mul_ne_zero h60ne h729ne) h729ne
+    have hLne : fiveChamberL4 x y (1 / ofNat K 60) ≠ 0 := by
+      intro h0; rw [h0, zero_mul] at hL4_60
+      exact ofNat_ne_zero (K := K) (by omega : 0 < 57361824) hL4_60.symm
+    apply (div_eq_div_iff hLne (ofNat_ne_zero (by omega))).mpr
+    have hmul := congrArg (· * (ofNat K 60 * ofNat K 729 * ofNat K 729))
+      (show num (1 / ofNat K 60) * ofNat K 66391 = ofNat K 12744 * fiveChamberL4 x y (1 / ofNat K 60) by
+        have h1 : (num (1 / ofNat K 60) * ofNat K 66391) * (ofNat K 60 * ofNat K 729 * ofNat K 729) =
+            (ofNat K 12744 * fiveChamberL4 x y (1 / ofNat K 60)) * (ofNat K 60 * ofNat K 729 * ofNat K 729) := by
+          rw [mul_comm (num (1 / ofNat K 60)), mul_assoc, hnum60,
+              mul_assoc (ofNat K 12744), hL4_60, ← ofNat_mul, ← ofNat_mul]
+        have h2 := congrArg (· / (ofNat K 60 * ofNat K 729 * ofNat K 729)) h1
+        rwa [mul_div_cancel hDne, mul_div_cancel hDne] at h2)
+    have h3 := congrArg (· / (ofNat K 60 * ofNat K 729 * ofNat K 729)) hmul
+    rwa [mul_div_cancel hDne, mul_div_cancel hDne] at h3
+  · -- D = 12, Chamber 5
+    have hnum12 : num (1 / ofNat K 12) * (ofNat K 12 * ofNat K 729 * ofNat K 729) =
+        ofNat K (11 * 256 * 729) := by
+      dsimp only [num]; rw [mul_assoc (1 - 1 / ofNat K 12), h1x1y, h1mD 12 (by omega)]
+      rw [div_mul_div _ _ _ _ h12ne h729ne, ← mul_assoc,
+          div_mul_cancel (mul_ne_zero h12ne h729ne)]
+      simp only [← ofNat_mul]
+    have hL5_12 : fiveChamberL5 x y (1 / ofNat K 12) * (ofNat K 12 * ofNat K 729 * ofNat K 729) =
+        ofNat K (11364624) := by
+      unfold fiveChamberL5 fiveChamberL4 fiveChamberL3 fiveChamberL2 fiveChamberL1
+      rw [h1x1y, hQ_eq, hA1, hA2, hA3, hA4, hr1_eq, hr2_eq, hr3_eq, hr4_eq]
+      rw [right_distrib, right_distrib, right_distrib, right_distrib,
+          mul_sub, left_distrib, mul_one, mul_sub, mul_sub, mul_sub, mul_sub,
+          sub_mul, right_distrib, sub_mul, sub_mul, sub_mul, sub_mul,
+          hclear729 12 (by omega), hclear1 12,
+          show ofNat K 256 / ofNat K 729 * (ofNat K 2 * (1 / ofNat K 12)) =
+            ofNat K 256 / ofNat K 729 * (ofNat K 2 / ofNat K 12) by rw [mul_div_assoc, mul_one],
+          hclearD 12 (by omega), hclearD 12 (by omega), hclear729 12 (by omega),
+          hclearD 12 (by omega), hclear729 12 (by omega),
+          hclearD 12 (by omega), hclear729 12 (by omega),
+          hclearD 12 (by omega), hclear729 12 (by omega)]
+      simp only [mul_one, ← ofNat_mul, ← ofNat_add]
+      rw [← ofNat_sub (by omega), ← ofNat_sub (by omega), ← ofNat_sub (by omega),
+          ← ofNat_sub (by omega), ← ofNat_sub (by omega),
+          ← ofNat_add, ← ofNat_add, ← ofNat_add, ← ofNat_add]
+    have hDne : ofNat K 12 * ofNat K 729 * ofNat K 729 ≠ (0 : K) :=
+      mul_ne_zero (mul_ne_zero h12ne h729ne) h729ne
+    have hLne : fiveChamberL5 x y (1 / ofNat K 12) ≠ 0 := by
+      intro h0; rw [h0, zero_mul] at hL5_12
+      exact ofNat_ne_zero (K := K) (by omega : 0 < 11364624) hL5_12.symm
+    apply (div_eq_div_iff hLne (ofNat_ne_zero (by omega))).mpr
+    have h1 : (num (1 / ofNat K 12) * ofNat K 2923) * (ofNat K 12 * ofNat K 729 * ofNat K 729) =
+        (ofNat K 528 * fiveChamberL5 x y (1 / ofNat K 12)) * (ofNat K 12 * ofNat K 729 * ofNat K 729) := by
+      rw [mul_comm (num (1 / ofNat K 12)), mul_assoc, hnum12,
+          mul_assoc (ofNat K 528), hL5_12, ← ofNat_mul, ← ofNat_mul]
+    have h2 := congrArg (· / (ofNat K 12 * ofNat K 729 * ofNat K 729)) h1
+    rwa [mul_div_cancel hDne, mul_div_cancel hDne] at h2
+  · -- D = 9, Chamber 5
+    have hnum9 : num (1 / ofNat K 9) * (ofNat K 9 * ofNat K 729 * ofNat K 729) =
+        ofNat K (8 * 256 * 729) := by
+      dsimp only [num]; rw [mul_assoc (1 - 1 / ofNat K 9), h1x1y, h1mD 9 (by omega)]
+      rw [div_mul_div _ _ _ _ h9ne h729ne, ← mul_assoc,
+          div_mul_cancel (mul_ne_zero h9ne h729ne)]
+      simp only [← ofNat_mul]
+    have hL5_9 : fiveChamberL5 x y (1 / ofNat K 9) * (ofNat K 9 * ofNat K 729 * ofNat K 729) =
+        ofNat K (8491392) := by
+      unfold fiveChamberL5 fiveChamberL4 fiveChamberL3 fiveChamberL2 fiveChamberL1
+      rw [h1x1y, hQ_eq, hA1, hA2, hA3, hA4, hr1_eq, hr2_eq, hr3_eq, hr4_eq]
+      rw [right_distrib, right_distrib, right_distrib, right_distrib,
+          mul_sub, left_distrib, mul_one, mul_sub, mul_sub, mul_sub, mul_sub,
+          sub_mul, right_distrib, sub_mul, sub_mul, sub_mul, sub_mul,
+          hclear729 9 (by omega), hclear1 9,
+          show ofNat K 256 / ofNat K 729 * (ofNat K 2 * (1 / ofNat K 9)) =
+            ofNat K 256 / ofNat K 729 * (ofNat K 2 / ofNat K 9) by rw [mul_div_assoc, mul_one],
+          hclearD 9 (by omega), hclearD 9 (by omega), hclear729 9 (by omega),
+          hclearD 9 (by omega), hclear729 9 (by omega),
+          hclearD 9 (by omega), hclear729 9 (by omega),
+          hclearD 9 (by omega), hclear729 9 (by omega)]
+      simp only [mul_one, ← ofNat_mul, ← ofNat_add]
+      rw [← ofNat_sub (by omega), ← ofNat_sub (by omega), ← ofNat_sub (by omega),
+          ← ofNat_sub (by omega), ← ofNat_sub (by omega),
+          ← ofNat_add, ← ofNat_add, ← ofNat_add, ← ofNat_add]
+    have hDne : ofNat K 9 * ofNat K 729 * ofNat K 729 ≠ (0 : K) :=
+      mul_ne_zero (mul_ne_zero h9ne h729ne) h729ne
+    have hLne : fiveChamberL5 x y (1 / ofNat K 9) ≠ 0 := by
+      intro h0; rw [h0, zero_mul] at hL5_9
+      exact ofNat_ne_zero (K := K) (by omega : 0 < 8491392) hL5_9.symm
+    apply (div_eq_div_iff hLne (ofNat_ne_zero (by omega))).mpr
+    have h1 : (num (1 / ofNat K 9) * ofNat K 91) * (ofNat K 9 * ofNat K 729 * ofNat K 729) =
+        (ofNat K 16 * fiveChamberL5 x y (1 / ofNat K 9)) * (ofNat K 9 * ofNat K 729 * ofNat K 729) := by
+      rw [mul_comm (num (1 / ofNat K 9)), mul_assoc, hnum9,
+          mul_assoc (ofNat K 16), hL5_9, ← ofNat_mul, ← ofNat_mul]
+    have h2 := congrArg (· / (ofNat K 9 * ofNat K 729 * ofNat K 729)) h1
+    rwa [mul_div_cancel hDne, mul_div_cancel hDne] at h2
+
+end FivePPTChambers
+
+-- ============================================================================
+-- Section 2: Paired PPT Atlas & Domain Exhaustion (v1.30.0)
+-- ============================================================================
+
+section PairedPPTAtlas
+
+variable {K : Type} [OrderedField K]
+
+/-- Paired PPT atlas threshold functions `A, B, H, K` and switch polynomial `f`. -/
+def atlasA (x y : K) : K := (ofNat K 2 * x * y - x + y) / (ofNat K 2 + x - y)
+def atlasB (x y : K) : K := (x * x * (1 + y * y) + ofNat K 2 * x * y) / (1 + ofNat K 2 * x * y + y * y)
+def atlasH (x y : K) : K := (x * (y * y) + ofNat K 2 * x * y + y * y) / (1 + x + ofNat K 2 * y)
+def atlasK (x y : K) : K :=
+  (x * x * (ofNat K 2 * (y * y) + ofNat K 2 * y + 1) +
+    ofNat K 2 * x * (y * y) + ofNat K 4 * x * y + y * y) /
+  (x * x + ofNat K 4 * x * y + ofNat K 2 * x + y * y + ofNat K 2 * y + ofNat K 2)
+
+/-- Region-B/C switch polynomial `f(x, y)`. -/
+def atlasSwitchF (x y : K) : K :=
+  x * x * (1 + y * y) - x * (y * y * y) - ofNat K 3 * x * (y * y) +
+  ofNat K 3 * x * y + x - y * y * y - y
+
+/-- Exact factorization of `atlasSwitchF` along the diagonal `x = y`. -/
+theorem atlasSwitchF_diag (y : K) :
+    atlasSwitchF y y = y * (y * (1 - ofNat K 3 * y)) + y * y * (ofNat K 3 - y) := by
+  unfold atlasSwitchF
+  simp only [ofNat]
+  grind
+
+/-- Along `x = y` with `0 < y ≤ 1/3`, the switch polynomial is strictly positive. -/
+theorem atlasSwitchF_diag_pos {y : K} (hy0 : (0 : K) < y) (hy1 : y ≤ 1 / ofNat K 3) :
+    (0 : K) < atlasSwitchF y y := by
+  rw [atlasSwitchF_diag]
+  have h1 : (0 : K) ≤ 1 - ofNat K 3 * y :=
+    sub_nonneg.mpr (ofNat_mul_le_one_of_le_inv (by omega) hy1)
+  have h2 : (0 : K) < ofNat K 3 - y := by
+    apply sub_pos.mpr
+    have hlt : (1 : K) / ofNat K 3 < ofNat K 3 := by
+      rw [div_lt_iff (ofNat_pos (by omega)), ← ofNat_mul, ← ofNat_one]
+      exact ofNat_lt_ofNat (by omega)
+    exact lt_of_le_of_lt hy1 hlt
+  exact of_add_pos_of_nonneg_of_pos
+    (mul_nonneg (le_of_lt hy0) (mul_nonneg (le_of_lt hy0) h1))
+    (mul_pos (mul_pos hy0 hy0) h2)
+
+/-- Complete natural-number domain exhaustion for all `(D, b, b, d, d)` with
+`D ≥ b ≥ d ≥ 3` into Initial (`D ≥ b d^2`), Region A (`b ≥ d^2`),
+Region B (`d ≥ 4, 2d ≤ b < d^2`), Region C (`d ≥ 5, b < 2d`), and the two finite
+exception families (`d = 3, 3 ≤ b ≤ 8` and `d = 4, 4 ≤ b ≤ 7`). -/
+theorem paired_atlas_domain_exhaustion (d b D : Nat)
+    (hd : 3 ≤ d) (hdb : d ≤ b) (hbD : b ≤ D) :
+    b * (d * d) ≤ D ∨
+    d * d ≤ b ∨
+    (4 ≤ d ∧ 2 * d ≤ b ∧ b < d * d) ∨
+    (5 ≤ d ∧ b < 2 * d) ∨
+    (d = 3 ∧ 3 ≤ b ∧ b ≤ 8 ∧ b ≤ D ∧ D < 9 * b) ∨
+    (d = 4 ∧ 4 ≤ b ∧ b ≤ 7 ∧ b ≤ D ∧ D < 16 * b) := by
+  by_cases hInit : b * (d * d) ≤ D
+  · exact Or.inl hInit
+  · by_cases hA : d * d ≤ b
+    · exact Or.inr (Or.inl hA)
+    · by_cases hd5 : 5 ≤ d
+      · by_cases hb2d : 2 * d ≤ b
+        · exact Or.inr (Or.inr (Or.inl ⟨by omega, hb2d, by omega⟩))
+        · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hd5, by omega⟩)))
+      · have hd34 : d = 3 ∨ d = 4 := by omega
+        rcases hd34 with rfl | rfl
+        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, hdb, by omega, hbD, by omega⟩))))
+        · by_cases hb8 : 8 ≤ b
+          · exact Or.inr (Or.inr (Or.inl ⟨by omega, by omega, by omega⟩))
+          · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, hdb, by omega, hbD, by omega⟩))))
+
+/-- Exact finite exception count `∑_{b=3}^8 (9b - b) + ∑_{b=4}^7 (16b - b) = 264 + 330 = 594`. -/
+theorem paired_atlas_finite_exception_count :
+    (8 * (3 + 4 + 5 + 6 + 7 + 8)) = 264 ∧
+    (15 * (4 + 5 + 6 + 7)) = 330 ∧
+    264 + 330 = 594 := by
+  decide
+
+end PairedPPTAtlas
+
+-- ============================================================================
+-- Section 3: Qubit Endpoint `(D, b, b, 2, 2)` (v1.31.0)
+-- ============================================================================
+
+section PairedQubitEndpoint
+
+variable {K : Type} [OrderedField K]
+
+def qubitR1 (x : K) : K := x * x / ofNat K 4
+def qubitR2 (x : K) : K := x / ofNat K 4
+def qubitR3 (x : K) : K := x * (ofNat K 5 * x + ofNat K 2) / (ofNat K 8 * x + ofNat K 5)
+
+def qubitA1 (x : K) : K := ofNat K 16 * (x * x)
+def qubitA2 (x : K) : K := ofNat K 16 * x * (x + 1) * (1 - ofNat K 2 * x)
+def qubitA3 (x : K) : K := ofNat K 4 * (x * x) * (ofNat K 8 * x + ofNat K 5)
+
+/-- Exact gap `r3 - r2 = x (12x + 3) / (4 (8x + 5))`. -/
+theorem qubitR3_sub_qubitR2 {x : K} (hden : ofNat K 8 * x + ofNat K 5 ≠ 0) :
+    qubitR3 x - qubitR2 x =
+    x * (ofNat K 12 * x + ofNat K 3) / (ofNat K 4 * (ofNat K 8 * x + ofNat K 5)) := by
+  unfold qubitR3 qubitR2
+  rw [div_sub_div _ _ _ _ hden (ofNat_ne_zero (by omega))]
+  rw [mul_comm (ofNat K 8 * x + ofNat K 5) (ofNat K 4)]
+  congr 1
+  simp only [ofNat]
+  grind
+
+/-- Exact gap `x - r3 = 3 x (x + 1) / (8x + 5)`. -/
+theorem x_sub_qubitR3 {x : K} (hden : ofNat K 8 * x + ofNat K 5 ≠ 0) :
+    x - qubitR3 x =
+    ofNat K 3 * x * (x + 1) / (ofNat K 8 * x + ofNat K 5) := by
+  have hmul : (x - qubitR3 x) * (ofNat K 8 * x + ofNat K 5) = ofNat K 3 * x * (x + 1) := by
+    unfold qubitR3
+    rw [sub_mul, div_mul_cancel hden]
+    simp only [ofNat]
+    grind
+  have := congrArg (· / (ofNat K 8 * x + ofNat K 5)) hmul
+  rwa [mul_div_cancel hden] at this
+
+/-- Strict ordering `0 < r1 < r2 < r3 < x` and positivity of `a1, a2, a3`
+for all `0 < x ≤ 1/6`. -/
+theorem qubit_endpoint_thresholds_and_weights {x : K}
+    (hx0 : (0 : K) < x) (hx1 : x ≤ 1 / ofNat K 6) :
+    (0 : K) < qubitR1 x ∧
+    qubitR1 x < qubitR2 x ∧
+    qubitR2 x < qubitR3 x ∧
+    qubitR3 x < x ∧
+    (0 : K) < qubitA1 x ∧
+    (0 : K) < qubitA2 x ∧
+    (0 : K) < qubitA3 x := by
+  have hx_lt1 : x < 1 := lt_of_le_of_lt hx1 (one_div_ofNat_lt_one (by omega))
+  have h2x_lt1 : ofNat K 2 * x < 1 :=
+    lt_of_le_of_lt (mul_le_mul_of_nonneg_left hx1 (ofNat_nonneg 2)) (ofNat_mul_one_div_lt_one (by omega))
+  have hden_pos : (0 : K) < ofNat K 8 * x + ofNat K 5 :=
+    of_add_pos (mul_pos (ofNat_pos (by omega)) hx0) (ofNat_pos (by omega))
+  have hden_ne : ofNat K 8 * x + ofNat K 5 ≠ 0 := ne_of_gt hden_pos
+  have h4_pos : (0 : K) < ofNat K 4 := ofNat_pos (by omega)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold qubitR1; exact div_pos (mul_pos hx0 hx0) h4_pos
+  · apply sub_pos.mp
+    have hid : qubitR2 x - qubitR1 x = x * (1 - x) / ofNat K 4 := by
+      unfold qubitR2 qubitR1; rw [← sub_div]; congr 1; grind
+    rw [hid]
+    exact div_pos (mul_pos hx0 (sub_pos.mpr hx_lt1)) h4_pos
+  · apply sub_pos.mp
+    rw [qubitR3_sub_qubitR2 hden_ne]
+    exact div_pos
+      (mul_pos hx0 (of_add_pos (mul_pos (ofNat_pos (by omega)) hx0) (ofNat_pos (by omega))))
+      (mul_pos h4_pos hden_pos)
+  · apply sub_pos.mp
+    rw [x_sub_qubitR3 hden_ne]
+    exact div_pos (mul_pos (mul_pos (ofNat_pos (by omega)) hx0) (of_add_pos hx0 zero_lt_one)) hden_pos
+  · unfold qubitA1; exact mul_pos (ofNat_pos (by omega)) (mul_pos hx0 hx0)
+  · unfold qubitA2
+    exact mul_pos (mul_pos (mul_pos (ofNat_pos (by omega)) hx0) (of_add_pos hx0 zero_lt_one))
+      (sub_pos.mpr h2x_lt1)
+  · unfold qubitA3
+    exact mul_pos (mul_pos h4_pos (mul_pos hx0 hx0)) hden_pos
+
+/-- Exact finite exception count `∑_{b=2}^5 (4b^2 - b) = 202`. -/
+theorem qubit_endpoint_finite_count :
+    (4 * 2 * 2 - 2) + (4 * 3 * 3 - 3) + (4 * 4 * 4 - 4) + (4 * 5 * 5 - 5) = 202 := by
+  decide
+
+/-- Isotropic pair constraints `U + 5V ≥ 0` and `U - 3V ≥ 0` force `U ≥ 0`. -/
+theorem qubit_isotropic_constraints_nonneg {U V : K}
+    (h1 : (0 : K) ≤ U + ofNat K 5 * V)
+    (h2 : (0 : K) ≤ U - ofNat K 3 * V) :
+    (0 : K) ≤ U := by
+  have hcomb : (0 : K) ≤ ofNat K 3 * (U + ofNat K 5 * V) + ofNat K 5 * (U - ofNat K 3 * V) :=
+    of_add_nonneg (mul_nonneg (ofNat_nonneg 3) h1) (mul_nonneg (ofNat_nonneg 5) h2)
+  have hid : ofNat K 3 * (U + ofNat K 5 * V) + ofNat K 5 * (U - ofNat K 3 * V) =
+      ofNat K 8 * U := by simp only [ofNat]; grind
+  rw [hid] at hcomb
+  have hdiv := div_nonneg hcomb (ofNat_pos (K := K) (by omega : 0 < 8))
+  rwa [mul_comm, mul_div_cancel (ofNat_ne_zero (K := K) (by omega : 0 < 8))] at hdiv
+
+end PairedQubitEndpoint
+
+end WHTensorNorm

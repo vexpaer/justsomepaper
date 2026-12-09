@@ -1,20 +1,7 @@
-=== lake clean && lake build ===
-✔ [2/16] Built WHTensorNorm.RatBasic (2.1s)
-✔ [3/16] Built WHTensorNorm.ChannelAndBounds (2.3s)
-✔ [4/16] Built WHTensorNorm.HigherPowersAndTransfer (4.5s)
-✔ [5/16] Built WHTensorNorm.NetworkAndConcurrence (3.2s)
-✔ [6/16] Built WHTensorNorm.StructuredAllCopyAndBarriers (3.3s)
-✔ [7/16] Built WHTensorNorm.SupportFlagsAndAME (8.5s)
-✔ [8/16] Built WHTensorNorm.NineteenthPowerAndGraphRank (1.9s)
-✔ [9/16] Built WHTensorNorm.S3Orbits (28s)
-✔ [10/16] Built WHTensorNorm.BernsteinCertificates (563ms)
-✔ [11/16] Built WHTensorNorm.SevenCopyTail (872ms)
-✔ [12/16] Built WHTensorNorm.MixedDimensionProducts (21s)
-✔ [13/16] Built WHTensorNorm.MixedRigidity (1.9s)
-✔ [14/16] Built WHTensorNorm.MixedFiveSix (7.2s)
-✔ [15/16] Built WHTensorNorm (210ms)
-Build completed successfully (16 jobs).
-BUILD_RC=0
+=== Lean Toolchain ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+=== lake build ===
+Build completed successfully (18 jobs).
 === lake env lean Audit.lean ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
 'WHTensorNorm.S3.conjugacy_class_sizes' does not depend on any axioms
@@ -216,4 +203,68 @@ BUILD_RC=0
 'WHTensorNorm.mixed6_identical_tester_rank_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.mixed6_rigidity_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.mixed5_six_qubit_recursive_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
-AUDIT_RC=0
+'WHTensorNorm.sum_cWeight_fMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.sum_signed_cWeight_fMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.B_wt_allMinus' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.sum_rVec_W' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.sum_rVec_fMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.fMoment_allMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm1_ppt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm1_ppt_upper_bound_invQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.split_moment_bound' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.thm1_ppt_upper_bound_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm1_relative_error_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm2_chamber1_primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm2_chamber1_V_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.sum_aWeight_fMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.sum_signed_aWeight_fMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cWeight_eq_K_set_mul_aWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.chamber2_residual_weights_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm2_chamber2_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm2_chamber2_k2_identity' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.pow_nat_chamber2_gap' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.pow_nat_chamber3_gap' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.cor3_five_site_ppt_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cor3_chamber_union_D_ge_bd2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm3_negativity_tradeoff_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.thm3_negativity_upper_bound' does not depend on any axioms
+'WHTensorNorm.UnequalQutritFourth.hSep5_qutrit_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.hSep6_qutrit_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.unequal5_example_9_5_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.unequal6_example_6_5_4_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.choi_norm_5_qutrit_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.choi_norm_6_qutrit_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.trace_out_six_factor_identity' does not depend on any axioms
+'WHTensorNorm.UnequalQutritFourth.trace_out_six_factor_transfer' depends on axioms: [propext]
+'WHTensorNorm.UnequalQutritFourth.qutrit_fourth_orbit_sum' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.qutrit_fourth_orbit_count' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.s3_pow5_cardinality' does not depend on any axioms
+'WHTensorNorm.UnequalQutritFourth.pencil_t_eq' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.pencil_site_factor_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.pencil_rescaling_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.haar_spectral_probe_identity' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.haar_spectral_probe_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.haar_spectral_probe_inf_nonneg' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.preconditioned_linf_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.preconditioned_positivity_of_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.qutrit_fourth_integer_coverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.qutrit_fourth_tail_y_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.sep_ppt_ratio_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.sep_ppt_ratio_d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.sep_ppt_ratio_d5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.sep_ppt_ratio_d6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.ppt_over_sep_qutrit_fourth_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.ppt_over_sep_qutrit_fourth_lt_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalQutritFourth.ppt_over_sep_qutrit_fourth_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

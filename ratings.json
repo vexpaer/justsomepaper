@@ -6117,18 +6117,18 @@
         "history_attention": 10,
         "method_innovation": 5
       },
-      "basis": "Exact maximum output operator norms through ten copies in every local dimension. Sharp bosonic-extension upper bounds certified by exact finite witnesses and connected rational positivity charts. General arbitrary-copy multiplicativity remains open.",
+      "basis": "Exact maximum output norms through ten copies in every dimension, sharp eleven- and twelve-copy dimension limits and eventual formulas, with a local structural continuation criterion.",
       "total": 95,
       "gate_checks": {
         "E": true,
         "A": true,
-        "O": "passes internally: exact all-dimension norms through ten copies in the original 2002 output-purity counterexample family"
+        "O": "passes internally: exact all-dimension norms through ten and sharp higher-power bounds in the original 2002 counterexample family; not arbitrary-copy multiplicativity"
       },
       "evidence": [
         "https://arxiv.org/abs/quant-ph/0203003",
         "https://arxiv.org/abs/1112.5271",
         "https://arxiv.org/abs/2109.11144",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.9.0",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.10.0",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/RATING.md"

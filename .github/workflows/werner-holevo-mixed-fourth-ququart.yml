@@ -1,0 +1,60 @@
+name: Exact Werner-Holevo with a four-dimensional fourth site
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-fourth-ququart/**'
+      - '.github/workflows/werner-holevo-mixed-fourth-ququart.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+concurrency:
+  group: werner-holevo-mixed-fourth-ququart-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild symbolic probe coefficients and verify coverage
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'numpy==2.3.5' 'python-flint==0.9.0'
+          cd papers/werner-holevo-three-copy-all-dimensions/mixed-fourth-ququart
+          PYTHONPATH=../mixed-three:../mixed-ppt-heterogeneous python3 verify_coverage.py "${{ matrix.shard }}"
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Package the verified proof
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'pypdf==5.4.0'
+          cd papers/werner-holevo-three-copy-all-dimensions/mixed-fourth-ququart
+          python3 package_release.py
+      - name: Publish exact source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd papers/werner-holevo-three-copy-all-dimensions/uniform-ququart-release
+          tag=werner-holevo-three-copy-all-dimensions-v1.25.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" uniform-four-dimensional-fourth.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.25.0: the full dimension-four fourth-site slice" --notes "Exact separable five- and six-factor optima for every ordered dimension profile with fourth dimension four. The proof covers every finite b and its interval tail. No new Lean or general finite fourth-dimension claim."

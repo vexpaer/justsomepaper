@@ -220,3 +220,8 @@ The [uniform qutrit-fourth-site supplement](mixed-fourth-qutrit/PRIORITY.md)
 fills the entire residual set of middle dimensions when the fourth site
 has dimension three. This is exact separate from the PPT formula; unrestricted
 mixed five/six remains open outside the established profiles.
+
+The [uniform fourth-dimension-four supplement](mixed-fourth-ququart/PRIORITY.md)
+extends the same unequal-profile project beyond the qutrit slice, covering
+all finite middle scales with fourth local dimension four. The PPT comparison
+is separate. Unrestricted higher fourth dimensions remain open.

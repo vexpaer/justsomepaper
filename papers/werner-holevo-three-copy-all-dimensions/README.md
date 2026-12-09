@@ -89,6 +89,11 @@ the actual separable five/six-factor optima for every ordered profile
 with fourth dimension three. The largest three dimensions are independent
 and unbounded. Exact finite/interval rational replay, no new Lean claim.
 
+The [uniform dimension-four fourth-site supplement](mixed-fourth-ququart/) proves
+the actual five/six separable optima for every ordered profile whose fourth
+dimension is four. It is independent of the qutrit case and covers every
+finite middle scale by exact rational point/interval proofs; no new Lean claim.
+
 The v1.19.0–v1.22.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidity/`, `mixed-five-six/`) are now covered in the [standalone Lean 4.33.1 core backbone](lean/README.md) (synced through v1.22.0; the large rational Python/FLINT certificate replays remain outside Lean). These supplements do not give an unrestricted higher mixed-copy formula.
 
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas

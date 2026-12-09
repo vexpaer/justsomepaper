@@ -45,3 +45,8 @@ The [uniform fourth-site qutrit supplement](mixed-fourth-qutrit/)
 extends the same result to all ordered five- and six-factor profiles with
 a qutrit fourth site, not just isolated certificate points. The existing
 provisional O / 95 project evaluation is retained, with no new Lean claim.
+
+The [dimension-four fourth-site supplement](mixed-fourth-ququart/)
+covers all ordered profiles at fourth dimension four for five and six factors.
+This is an extension to the same benchmark, with the existing provisional
+O / 95 project evaluation and no new Lean claim.

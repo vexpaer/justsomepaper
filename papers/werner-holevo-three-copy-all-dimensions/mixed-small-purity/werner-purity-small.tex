@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=0.9in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Sharper small-dimensional antisymmetric purity bounds}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An entrywise absolute certificate improves heterogeneous
+antisymmetric-tensor purity bounds at local dimensions four, five,
+and six. For example the dimension-four entanglement-cost lower
+bound rises to $\log_2(12/7)$. The same certificate composes with
+the earlier finite-dimensional signed witness in any other
+dimensions. The full two-copy PPT relaxation has exact exponential
+rates $7/12$ and $3/5$ at dimensions four and five. A separate exact replay extends the sharp $27/25$
+PPT-versus-separable support ratio floor to fifteen nonqubit sites.
+\end{abstract}
+
+Write $P_d=(I-F_d)/2$ for the bipartite antisymmetric projector and
+$\alpha_d=P_d/\Tr P_d$. The reductions $\psi_A$ below refer to all
+first parties grouped together. All logarithms in the following
+entropic statements are base two.
+\begin{theorem}
+For every unit vector $\psi$ in the range of $\bigotimes_iP_{d_i}$,
+\[
+ \Tr(\psi_A^2)\le\prod_i\nu(d_i),
+ \qquad
+ \nu(d)=\begin{cases}
+       1/2 & d=2,3,\\
+       7/12 & d=4,\\
+       3/5 & d=5,\\
+       12/19 & d=6,\\
+       \mu(d) & d\ge7,
+       \end{cases}
+\]
+where, with $L=d(d-1)(d-2)$,
+$\mu(d)=3(L+2)/(2(2L+d^2-d+4))$ is the bound from \cite{purity}.
+Consequently the entanglement cost of the fixed mixed product
+$\bigotimes_i\alpha_{d_i}$ is at least $\sum_i-\log\nu(d_i)$.
+These are strict improvements over $\mu(d)$ at all three displayed
+dimensions $d=4,5,6$; the cost is not determined exactly.
+\end{theorem}
+\begin{proof}
+Use the Christandl--Schuch--Winter two-copy setup of \cite{CSW}
+as implemented in \cite{purity}. Write $p$ for the twirled
+probability vector, with all tensor products of local PPT rows
+pairing nonnegatively with $p$. The local objective row is
+$t=(-1,1/2,0)$. For $d\ge4$ let
+\[
+ X=(1,1,-1),\quad Y=(-a,1,b),\quad Z=(A,B,C),
+ \qquad a=\frac{2(d+1)}{d-2},\quad b=\frac{2}{d-2}.
+\]
+The coefficients $A,B,C$ are
+$(L+2d^2-2d+2,L-d^2+d+2,L-2)/L$.
+In the unscaled physical trace expression, the sum of the three
+rows is the all-one vector. In the rescaled conventions here this is
+$\iota=\tau_0X+\tau_1Y+Z$ with
+$\tau_0=2/[d(d-1)]$ and $\tau_1=1/d$.
+
+For $d=4,5,6$, respectively take
+\[
+ (q,\kappa)=(3/28,7/12),\qquad(1/30,3/5),\qquad(0,12/19),
+\]
+and put $\ell=\kappa(\tau_0X+qY+Z)$. Direct rational evaluation
+gives $\ell\ge |t|$ entrywise. Because $0\le q\le\tau_1$, both
+$\ell$ and $\kappa\iota-\ell$ belong to the nonnegative
+row cone. On the other sites use the original $u$ from \cite{purity}
+satisfying $u-t$ in the row cone and $\|u\|_\infty=\mu(d)$.
+For $d=3$ the exterior-fourth sector vanishes, so use
+$t=(1/2,0)$ on the second and third sectors (symmetric and
+antisymmetric in the two copies of the three-dimensional local
+antisymmetric space). The two positively rescaled PPT rows are
+$(1,-1)$ and $(1,2)$, obtained by transposing the normalized
+symmetric and antisymmetric Werner projectors on this copy space.
+Thus $t=\frac13(1,-1)+\frac16(1,2)$ and the all-one row is
+$\frac13(1,-1)+\frac23(1,2)$. Take $u=t$; singlets factor off.
+This also corrects the column-label typo and the $d=3$ signed
+witness in \cite{purity}: the witness is $(1,0)$ in the surviving
+column order. The stated bounds are unchanged.
+
+For clarity, the two certificates compose even though $u$ and $t$
+can have negative entries. Partition the non-singlet sites as $J$
+(the improved dimensions) and $K$ (the remaining sites).
+First use $t$ on $J$ and replace $t$ by $u$ on $K$: the difference
+is in the tensor row cone because each $t$ is in its own row cone.
+Now entrywise on $p\ge0$,
+\[
+ \left(\bigotimes_{J}t\right)\otimes\left(\bigotimes_K u\right)
+ \ \le\ \left(\prod_{K}\mu(d_i)\right)
+ \left(\bigotimes_{J}\ell_i\right)\otimes\iota_K .
+\]
+The right side pairs to at most $\prod_{K}\mu(d_i)\prod_J\kappa_i$:
+expand $\bigotimes_J(\kappa_i\iota)-\bigotimes_J\ell_i$ in
+positive tensor rows and use the normalization of $p$. Here $\iota_K$ is the tensor of the all-one rows on $K$. This proves
+the purity and the entropic corollary follows as in \cite{purity}.
+\end{proof}
+
+\begin{proposition}
+At $d=4,5,6$, each value $\kappa$ above is the best local constant
+among entrywise absolute comparators: those $\ell\ge|t|$ for which
+$\ell$ and $\kappa\iota-\ell$ are in the local row cone.
+\end{proposition}
+\begin{proof}
+The rows are independent. Dividing the row coefficients by
+$\kappa$, the constraints put them in the box
+$[0,\tau_0]\times[0,\tau_1]\times[0,1]$. For any fixed middle
+coefficient $q$, the first and last coefficients can be taken
+maximal to maximize each of the first two entries of $\ell$.
+Thus $\kappa$ is at least the maximum of
+$(A+\tau_0-aq)^{-1}$ and $(2(B+\tau_0+q))^{-1}$, omitting values
+of $q$ for which the first denominator is nonpositive.
+The first bound increases in $q$, while the second decreases.
+Their intersection or the left endpoint gives exactly the three
+displayed choices, which also satisfy the third-entry constraint.
+This only optimizes the local comparator class, not physical
+purity or the full two-copy LP.
+\end{proof}
+
+\begin{proposition}
+In the full two-copy PPT relaxation of \cite{gap} with parity
+retained, write $Z_n(d)$ for the maximum relaxed purity.
+For every $d\ge4$,
+\[
+ Z_n(d)\ge
+ \frac{\bigl((2d-1)/(3d)\bigr)^n+d^{-n}}
+      {1+\bigl((d+4)/(3d)\bigr)^n}.
+\]
+In particular the exponential base of this relaxation is
+\emph{exactly} $7/12$ for $d=4$ and $3/5$ for $d=5$.
+\end{proposition}
+\begin{proof}
+With $a$ as above, set $s=(-1,a,0)/(a+1)$ and $v=|s|$.
+All three local PPT rows pair nonnegatively with both vectors:
+$Y\cdot v=0$, $X\cdot s=(a-1)/(a+1)>0$,
+and $Z\cdot s=(aB-A)/(a+1)>0$. For the last inequality,
+multiplying $aB-A$ by $L(d-2)$ gives
+$x^4+13x^3+56x^2+88x+40$ with $x=d-4$.
+Thus $s^{\otimes n}+v^{\otimes n}$ is nonnegative and has
+a nonnegative PPT transform. It has no third-sector weight,
+so swap parity is retained. Its mass is
+$1+((a-1)/(a+1))^n$. Its objective is
+$((a+2)/(2(a+1)))^n+((a-2)/(2(a+1)))^n$, which gives the formula.
+The matching exponential upper bounds are the entrywise absolute
+certificates above, which also hold for arbitrary feasible $p$ of
+the full relaxation; no physical-purity equality is inferred.
+More generally for any profile of dimensions four and five,
+the same tensor witness with the appropriate local $s_i,v_i$
+bounds the relaxation between $\tfrac12\prod_i\nu(d_i)$ and
+$\prod_i\nu(d_i)$.
+\end{proof}
+
+\begin{proposition}
+For total length at least six and between one and fifteen nonqubit
+factors, the sharp uniform PPT-to-separable support ratio for a
+product of antisymmetric projectors is $27/25$. Equality holds only
+at two qutrits with qubit singlets on the other sites.
+\end{proposition}
+\begin{proof}
+The proof for at most fourteen nonqubit sites and the singlet-padding
+rule are in \cite{gap}. At fifteen, use the ordered bins
+$3,\ldots,13,[14,\infty)$, the same transfer and compression
+inequalities, and the known universal fifteen- and fourteen-copy
+caps $1/256$ and $1/128$, respectively. The exact integer pass
+resolves $7{,}700{,}053$ bins. The remaining $26{,}107$ bins include
+$6{,}018$ with one or more unbounded coordinates; their combined
+count is $\binom{26}{11}$. The bounded values and almost all tails
+are resolved by rational block splitting and transfer; the last
+four bins have four unbounded coordinates and are covered by
+recursive rank-compression with ranks $3,\ldots,7$ as in \cite{gap}.
+The smallest lower ratio among these $26{,}107$ bins is
+\[
+ \frac{518811017945963904}{477097463706800495}>\frac{27}{25}.
+\]
+The supplied integer/rational certificate enumerates every bin
+and checks each strict comparison, including tails. Since the
+fifteen-site inequality is strict, padding creates no new equality
+profiles.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+Entanglement of the antisymmetric state,
+Commun. Math. Phys. \textbf{311} (2012), 397--422; arXiv:0910.4151.
+\bibitem{purity} X. Wang, Finite-dimensional purity bounds for
+heterogeneous antisymmetric tensors, JustSomePaper v1.36.0 (2026).
+\bibitem{gap} X. Wang, The exponential limit of the two-copy PPT
+purity relaxation, JustSomePaper v1.37.0 (2026).
+\end{thebibliography}
+\end{document}

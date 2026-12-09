@@ -1,0 +1,68 @@
+=== Toolchain ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+=== Full Clean Build (lake clean && lake build) ===
+✔ [2/9] Built WHTensorNorm.RatBasic (1.6s)
+✔ [3/9] Built WHTensorNorm.ChannelAndBounds (2.0s)
+✔ [4/9] Built WHTensorNorm.NetworkAndConcurrence (2.0s)
+✔ [5/9] Built WHTensorNorm.S3Orbits (18s)
+✔ [6/9] Built WHTensorNorm.BernsteinCertificates (546ms)
+✔ [7/9] Built WHTensorNorm.SevenCopyTail (597ms)
+✔ [8/9] Built WHTensorNorm (228ms)
+Build completed successfully (9 jobs).
+
+=== Axiom Audit (lake env lean Audit.lean) ===
+'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.conjugacy_class_sizes' does not depend on any axioms
+'WHTensorNorm.S3.stdRep2x_hom' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.stdRep2x_trace' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.partialTransposeLocal_s12_symm' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.orbit_count_n3' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.orbit_count_n4' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.orbit_count_n5' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.orbit_count_n6' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.orbit_count_n7' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.orbit_count_n8' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.symmetry_group_orders' does not depend on any axioms
+'WHTensorNorm.S3.seven_copy_matching_count' does not depend on any axioms
+'WHTensorNorm.S3.convL_symm' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.convL_on_triv' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.convL_on_sgn' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.S3.convL_on_std' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.two_copy_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.two_copy_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.hsepPaired_at_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.paramY_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.dim_from_paramY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.paramG_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.inv_paramG_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.inv_paramG_add_one_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.seven_copy_d4_d5_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.seven_copy_sup_and_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bernsteinBasis_nonneg' depends on axioms: [propext]
+'WHTensorNorm.matTraceProd_rankOne_nonneg' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.matTraceProd_psd_conic_nonneg' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.isPSD_bernstein_combo' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.isPSD_congruence' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.certificate_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cert_rhs_matches_hsepPaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cert_rhs_n7_limit_at_y0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.certificate_block_and_node_counts' does not depend on any axioms
+'WHTensorNorm.convL_eigenvalues_strictly_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.neumann_inf_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.quadForm_perturbation_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.perturbed_gram_preserves_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.seven_copy_tail_y_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.theorem6_seven_copy_tail_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.purity_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.subsystem_antisym_margin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipartite_network_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.concurrence_n4_bloch_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.concurrence_n6_bloch_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.concurrence_n8_bloch_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]

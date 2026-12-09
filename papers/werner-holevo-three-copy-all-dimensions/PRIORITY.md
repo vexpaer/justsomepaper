@@ -173,3 +173,22 @@ not a claim on AME existence. The Weyl support-flag average bounds
 the overlap against an arbitrary second tester. Literature searches
 for this comparison and the graph-state upper bound found no matching
 statement; mathematical priority remains provisional.
+
+Version 1.18.0 independently replays the nineteenth-power exact endpoint,
+with 6,578 orbit identities modulo 2,297 equality directions and rank
+4,280 in the quotient. Odd-to-even transfer gives the twentieth-power
+result. Both sharp dimension-free overlaps are 1/1024; the norm
+formulas are proved for sufficiently large local dimension only.
+The compact certificate reconstructs an exact rational correction on
+a pinned full-rank minor before testing all strict Gram blocks.
+
+For a weighted graph tester and arbitrary opponent, a diagonal-completion
+rank r bounds the overlap by 2^(-n) [2(1-1/d)]^r. This is sharp with
+equality classified by disjoint even complete components with factorable
+weights. A conditional branch inequality also controls arbitrary testers
+of bounded adaptive product-measurement depth, gives a vertex-cover bound
+with equality classified, and applies in particular to every weighted
+bipartite graph tester. In the uniform independent edge-weight ensemble,
+the fraction of graphs reaching the paired overlap is exponentially small
+uniformly for all prime powers d >= 3. Unlike unsigned graph weight counts (Miller et al.,
+arXiv:2207.07665), the proof controls every graph-basis character.

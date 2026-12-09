@@ -46,6 +46,7 @@ int main(){
  std::ios::sync_with_stdio(false);std::cin.tie(nullptr);
  int n=read<int>(),nt=read<int>(),nr=read<int>(),ns=read<int>(),ng=read<int>();
  Z numerator=read<Z>(), denominator=read<Z>();
+ if(static_cast<uint32_t>(n)>=prime)throw std::runtime_error("need characteristic larger than n");
  int keys[6]={1,0,0,0,0,0};for(int i=1;i<6;i++)keys[i]=keys[i-1]*(n+1);
  std::unordered_map<int,int> runs;
  for(int i=0;i<ns;i++){int a=read<int>(),b=read<int>();runs.emplace(a,b);}
@@ -72,7 +73,7 @@ int main(){
  auto pol=[&](int l,int a,int i,int j){D g;for(int z=0;z<6;z++)if(t[l][a][z][i][j]!=0)g[keys[z]]=t[l][a][z][i][j];return g;};
  std::map<std::tuple<int,int,int>,D> scalar;
  std::map<std::tuple<int,int,int>,DD> cache;
- std::vector<unsigned long> factorial(n+1,1);for(int e=1;e<=n;e++)factorial[e]=factorial[e-1]*e;
+ std::vector<Z> factorial(n+1,1);for(int e=1;e<=n;e++)factorial[e]=factorial[e-1]*e;
  std::vector<V> output(nr,V(nt));
  int off=0; int lim=std::getenv("WHFAST_CACHE_LIMIT")?std::max(1,std::atoi(std::getenv("WHFAST_CACHE_LIMIT"))):1000;
  for(int qq=0;qq<ng;qq++){
@@ -98,9 +99,10 @@ int main(){
     D acc;
     for(int a=std::max(0,i+j-m);a<=std::min(i,j);a++){
      const int exps[4]={m-i-j+a,j-a,i-a,a};
-     unsigned long d=1;D u{{0,1}};
+     Z d=1;D u{{0,1}};
      for(int b=0;b<4;b++){d*=factorial[exps[b]];if(exps[b])u=concat(u,pw[b][exps[b]]);}
-     add(acc,u,factorial[m]/d);
+     if(d==0)throw std::runtime_error("noninvertible multinomial denominator");
+     add(acc,u,factorial[m]*pow(d,prime-2));
     }
     prune(acc);R[i][j]=concat(det,acc);
    }

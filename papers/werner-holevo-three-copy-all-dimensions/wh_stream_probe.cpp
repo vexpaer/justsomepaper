@@ -55,7 +55,7 @@ int main(){
  auto pol=[&](int l,int a,int i,int j){D g;for(int z=0;z<6;z++)if(t[l][a][z][i][j]!=0)g[keys[z]]=t[l][a][z][i][j];return g;};
  std::map<std::tuple<int,int,int>,D> scalar;
  std::map<std::tuple<int,int,int>,DD> cache;
- std::vector<unsigned long> factorial(n+1,1);for(int e=1;e<=n;e++)factorial[e]=factorial[e-1]*e;
+ std::vector<Z> factorial(n+1,1);for(int e=1;e<=n;e++)factorial[e]=factorial[e-1]*e;
 
  int off=0; int lim=std::getenv("WHFAST_CACHE_LIMIT")?std::max(1,std::atoi(std::getenv("WHFAST_CACHE_LIMIT"))):1000;
  for(int qq=0;qq<ng;qq++){
@@ -81,9 +81,9 @@ int main(){
     D acc;
     for(int a=std::max(0,i+j-m);a<=std::min(i,j);a++){
      const int exps[4]={m-i-j+a,j-a,i-a,a};
-     unsigned long d=1;D u{{0,1}};
+     Z d=1;D u{{0,1}};
      for(int b=0;b<4;b++){d*=factorial[exps[b]];if(exps[b])u=concat(u,pw[b][exps[b]]);}
-     add(acc,u,factorial[m]/d);
+     Z w;mpz_divexact(w.get_mpz_t(),factorial[m].get_mpz_t(),d.get_mpz_t());add(acc,u,w);
     }
     prune(acc);R[i][j]=concat(det,acc);
    }

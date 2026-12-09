@@ -21,3 +21,11 @@ The seventeenth/eighteenth-power expansion concerns the same historically import
 
 The all-copy structured and shadow-obstruction theorems advance
 the same Werner–Holevo project, rather than adding another rating.
+
+The [mixed-dimension v1.21.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0) release
+proves the exact three- and four-factor values in all finite dimension
+profiles, and classifies all maximizing tester pairs. The PPT comparison
+gives an explicit relaxation gap for triples. This is additional scope
+within the same canonical 2002 counterexample project, not a second
+O rating. The provisional 95 assessment is retained; the three new notes
+are not Lean-formalized.

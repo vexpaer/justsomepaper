@@ -1,6 +1,6 @@
 # Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds
 
-Ximing Wang · December 2026 · computer-assisted exact proofs, not Lean-formalized
+Ximing Wang · December 2026 · exact proofs with a separate partial Lean backbone
 
 For the antisymmetric Werner–Holevo channel in every dimension d≥2,
 the maximum output operator norms are:
@@ -64,6 +64,16 @@ These verifiers require NumPy and python-flint. An approximate
 inverse candidate is checked by exact arithmetic; the proof does not
 assume floating-point positivity. No claim is made for arbitrary
 higher copy counts or NPT distillability.
+
+## Unequal local dimensions
+
+[v1.21.0 mixed-dimension supplement](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0):
+
+- **Three factors** $a \ge b \ge c \ge 2$: exact maximum output operator norm $2/[b(a-1)(c-1)]$; also an exact two-chart PPT formula. [Proof and certificate](mixed-three/)
+- **Four factors** $a \ge b \ge c \ge d \ge 2$: exact norm $4/[bd(a-1)(c-1)]$. [Analytic transfer proof](mixed-four/)
+- [Complete optimizer characterization](mixed-rigidity/) for both counts, including dimension-two equality cases.
+
+These supplements are not covered by the Lean backbone and do not give an unrestricted higher mixed-copy formula.
 
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas
 

@@ -192,3 +192,12 @@ bipartite graph tester. In the uniform independent edge-weight ensemble,
 the fraction of graphs reaching the paired overlap is exponentially small
 uniformly for all prime powers d >= 3. Unlike unsigned graph weight counts (Miller et al.,
 arXiv:2207.07665), the proof controls every graph-basis character.
+
+Version 1.21.0 adds the exact separable support for arbitrary unequal
+triples and quadruples, the exact triple PPT relaxation, and complete
+equality conditions. The mixed-dimension priority checks are in the
+[triple](mixed-three/PRIORITY.md), [quadruple](mixed-four/PRIORITY.md),
+and [rigidity](mixed-rigidity/PRIORITY.md) notes. The earlier same-dimension
+transfer and the Bell-pair lower bound are credited to the prior work.
+The additional result remains in the same project; no Lean or external
+verification of the mixed-dimension notes is claimed.

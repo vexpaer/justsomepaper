@@ -1495,6 +1495,500 @@ theorem bb222_lp_exact_mid {x : K} (hxlo : 1 / ofNat K 8 ≤ x) (hxhi : x ≤ 1 
     (lam_bb222_mid x) Fmid hlam hrc hdual_eq hprimal
   exact ⟨hq_nn, hMq, hcert.1, hcert.2⟩
 
+-- --- Regime 3: `b = 3` (`1/4 ≤ x ≤ 1/3`), exact LP value `-28x^2 + 12x + 9` ---
+
+def q_bb222_b3 (x : K) (j : Fin 6) : K :=
+  match j.val with
+  | 0 => 1
+  | 2 => (1 - ofNat K 8 * (x * x)) / (ofNat K 8 * ((x + 1) * (x + 1)))
+  | 4 => ofNat K 14 * x / (x + 1)
+  | 5 => ofNat K 7 * (ofNat K 3 - ofNat K 4 * x) * (ofNat K 3 + ofNat K 4 * x) /
+         (ofNat K 8 * ((x + 1) * (x + 1)))
+  | _ => 0
+
+def lam_bb222_b3 (x : K) (i : Fin 6) : K :=
+  match i.val with
+  | 1 => (x + 1) / ofNat K 2
+  | 3 => (x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4
+  | 5 => (ofNat K 4 * x - 1) / ofNat K 4
+  | _ => 0
+
+/-- Exact primal-dual optimality of `F(x) = -28x^2 + 12x + 9` on `1/4 ≤ x ≤ 1/3`,
+covering the extremal point `(3, 3, 2, 2, 2)` at `x = 1/3`. -/
+theorem bb222_lp_exact_b3 {x : K} (hxlo : 1 / ofNat K 4 ≤ x) (hxhi : x ≤ 1 / ofNat K 3) :
+    let Fb3 := -(ofNat K 28) * (x * x) + ofNat K 12 * x + ofNat K 9
+    (∀ j : Fin 5, (0 : K) ≤ q_bb222_b3 x j.succ) ∧
+    (∀ i : Fin 6, (0 : K) ≤ fsum 6 (fun j => M_bb222 x i j * q_bb222_b3 x j)) ∧
+    fsum 6 (fun j => w_bb222 x j * q_bb222_b3 x j) = Fb3 ∧
+    (∀ q : Fin 6 → K, q 0 = 1 → (∀ j : Fin 5, (0 : K) ≤ q j.succ) →
+      (∀ i : Fin 6, (0 : K) ≤ fsum 6 (fun j => M_bb222 x i j * q j)) →
+      Fb3 ≤ fsum 6 (fun j => w_bb222 x j * q j)) := by
+  intro Fb3
+  have hx0 : (0 : K) < x := lt_of_lt_of_le (div_pos zero_lt_one (ofNat_pos (by omega))) hxlo
+  have hx1_pos : (0 : K) < x + 1 := of_add_pos hx0 zero_lt_one
+  have hx1_ne : x + 1 ≠ 0 := ne_of_gt hx1_pos
+  have hx1sq_pos : (0 : K) < (x + 1) * (x + 1) := mul_pos hx1_pos hx1_pos
+  have hD_pos : (0 : K) < ofNat K 8 * ((x + 1) * (x + 1)) := mul_pos (ofNat_pos (by omega)) hx1sq_pos
+  have hD_ne : ofNat K 8 * ((x + 1) * (x + 1)) ≠ 0 := ne_of_gt hD_pos
+  have h2_pos : (0 : K) < ofNat K 2 := ofNat_pos (by omega)
+  have h4_pos : (0 : K) < ofNat K 4 := ofNat_pos (by omega)
+  have h4_ne : ofNat K 4 ≠ 0 := ne_of_gt h4_pos
+  have h4x_ge1 : (1 : K) ≤ ofNat K 4 * x := one_le_ofNat_mul_of_inv_le (by omega) hxlo
+  have h3x_le1 : ofNat K 3 * x ≤ 1 := ofNat_mul_le_one_of_le_inv (by omega) hxhi
+  have h2x_le1 : ofNat K 2 * x ≤ 1 :=
+    le_trans (mul_le_mul_of_nonneg_right (ofNat_le_ofNat (by omega)) (le_of_lt hx0)) h3x_le1
+  have h4x_le3 : ofNat K 4 * x ≤ ofNat K 3 := by
+    have h1 := mul_le_mul_of_nonneg_left h3x_le1 (ofNat_nonneg 4)
+    rw [mul_one] at h1
+    have h3 : ofNat K 3 * (ofNat K 4 * x) ≤ ofNat K 3 * ofNat K 3 := by
+      have hid : ofNat K 3 * (ofNat K 4 * x) = ofNat K 4 * (ofNat K 3 * x) := by grind
+      rw [hid, ← ofNat_mul]
+      exact le_trans h1 (ofNat_le_ofNat (by omega))
+    have hdiv := div_le_div_of_nonneg_right h3 (ofNat_pos (K := K) (by omega : 0 < 3))
+    rw [mul_comm (ofNat K 3) (ofNat K 4 * x),
+        mul_div_cancel (ofNat_ne_zero (by omega)),
+        mul_div_cancel (ofNat_ne_zero (by omega))] at hdiv
+    exact hdiv
+  have h8x2_le1 : ofNat K 8 * (x * x) ≤ 1 := by
+    have h9x2_le1 : ofNat K 9 * (x * x) ≤ 1 := by
+      have hid : ofNat K 9 * (x * x) = (ofNat K 3 * x) * (ofNat K 3 * x) := by
+        simp only [ofNat]; grind
+      rw [hid]
+      have h1 := mul_le_mul_of_nonneg_left h3x_le1 (mul_nonneg (ofNat_nonneg 3) (le_of_lt hx0))
+      rw [mul_one] at h1
+      exact le_trans h1 h3x_le1
+    exact le_trans (mul_le_mul_of_nonneg_right (ofNat_le_ofNat (by omega)) (sq_nonneg x)) h9x2_le1
+  have h32x_le18 : ofNat K 32 * x ≤ ofNat K 18 := by
+    have h1 := mul_le_mul_of_nonneg_left h3x_le1 (ofNat_nonneg 11)
+    rw [mul_one] at h1
+    have h2 : ofNat K 32 * x ≤ ofNat K 11 * (ofNat K 3 * x) := by
+      have hid : ofNat K 11 * (ofNat K 3 * x) = ofNat K 33 * x := by
+        rw [← mul_assoc, ← ofNat_mul]
+      rw [hid]
+      exact mul_le_mul_of_nonneg_right (ofNat_le_ofNat (by omega)) (le_of_lt hx0)
+    exact le_trans (le_trans h2 h1) (ofNat_le_ofNat (by omega))
+  have hq_nn : ∀ j : Fin 5, (0 : K) ≤ q_bb222_b3 x j.succ := by
+    intro ⟨j, hj⟩
+    match j with
+    | 0 => exact le_refl 0
+    | 1 => exact div_nonneg (sub_nonneg.mpr h8x2_le1) hD_pos
+    | 2 => exact le_refl 0
+    | 3 => exact div_nonneg (mul_nonneg (ofNat_nonneg 14) (le_of_lt hx0)) hx1_pos
+    | 4 => exact div_nonneg (mul_nonneg (mul_nonneg (ofNat_nonneg 7) (sub_nonneg.mpr h4x_le3))
+        (of_add_nonneg (ofNat_nonneg 3) (mul_nonneg (ofNat_nonneg 4) (le_of_lt hx0)))) hD_pos
+  have hclear1 (a : K) : a / (x + 1) * (ofNat K 8 * ((x + 1) * (x + 1))) = a * (ofNat K 8 * (x + 1)) := by
+    have hsplit : ofNat K 8 * ((x + 1) * (x + 1)) = (x + 1) * (ofNat K 8 * (x + 1)) := by grind
+    rw [hsplit, ← mul_assoc, div_mul_cancel hx1_ne]
+  have hMq : ∀ i : Fin 6, (0 : K) ≤ fsum 6 (fun j => M_bb222 x i j * q_bb222_b3 x j) := by
+    refine forall_fin6 ?_ ?_ ?_ ?_ ?_ ?_
+    · rw [fsum6_eq]
+      have hid : M_bb222 x 0 0 * q_bb222_b3 x 0 + M_bb222 x 0 1 * q_bb222_b3 x 1 +
+          M_bb222 x 0 2 * q_bb222_b3 x 2 + M_bb222 x 0 3 * q_bb222_b3 x 3 +
+          M_bb222 x 0 4 * q_bb222_b3 x 4 + M_bb222 x 0 5 * q_bb222_b3 x 5 =
+          ofNat K 2 * (ofNat K 16 * x + ofNat K 9) / ((x + 1) * (x + 1)) := by
+        simp only [M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, q_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, mul_one, one_mul']
+        have hmul : (ofNat K 9 + ofNat K 9 * ((1 - ofNat K 8 * (x * x)) / (ofNat K 8 * ((x + 1) * (x + 1)))) +
+            ofNat K 14 * x / (x + 1) +
+            ofNat K 7 * (ofNat K 3 - ofNat K 4 * x) * (ofNat K 3 + ofNat K 4 * x) / (ofNat K 8 * ((x + 1) * (x + 1))) -
+            ofNat K 2 * (ofNat K 16 * x + ofNat K 9) / ((x + 1) * (x + 1))) *
+            (ofNat K 8 * ((x + 1) * (x + 1))) = 0 := by
+          have hlast : ofNat K 2 * (ofNat K 16 * x + ofNat K 9) / ((x + 1) * (x + 1)) *
+              (ofNat K 8 * ((x + 1) * (x + 1))) = ofNat K 2 * (ofNat K 16 * x + ofNat K 9) * ofNat K 8 := by
+            rw [mul_comm (ofNat K 8) ((x + 1) * (x + 1)), ← mul_assoc, div_mul_cancel (ne_of_gt hx1sq_pos)]
+          rw [sub_mul, right_distrib, right_distrib, right_distrib,
+              mul_assoc (ofNat K 9), div_mul_cancel hD_ne,
+              hclear1, div_mul_cancel hD_ne, hlast]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · have := congrArg (· + ofNat K 2 * (ofNat K 16 * x + ofNat K 9) / ((x + 1) * (x + 1))) h
+          simpa [sub_add_cancel, zero_add'] using this
+        · exact absurd h hD_ne
+      rw [hid]
+      exact div_nonneg (mul_nonneg (ofNat_nonneg 2)
+        (of_add_nonneg (mul_nonneg (ofNat_nonneg 16) (le_of_lt hx0)) (ofNat_nonneg 9))) hx1sq_pos
+    · rw [fsum6_eq]
+      have hid : M_bb222 x 1 0 * q_bb222_b3 x 0 + M_bb222 x 1 1 * q_bb222_b3 x 1 +
+          M_bb222 x 1 2 * q_bb222_b3 x 2 + M_bb222 x 1 3 * q_bb222_b3 x 3 +
+          M_bb222 x 1 4 * q_bb222_b3 x 4 + M_bb222 x 1 5 * q_bb222_b3 x 5 = 0 := by
+        simp only [M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, q_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, mul_one, one_mul']
+        have hmul : (ofNat K 9 * (x - 1) +
+            ofNat K 9 * (x + 1) * ((1 - ofNat K 8 * (x * x)) / (ofNat K 8 * ((x + 1) * (x + 1)))) +
+            x * (ofNat K 14 * x / (x + 1)) +
+            (x + 1) * (ofNat K 7 * (ofNat K 3 - ofNat K 4 * x) * (ofNat K 3 + ofNat K 4 * x) /
+              (ofNat K 8 * ((x + 1) * (x + 1))))) * (ofNat K 8 * ((x + 1) * (x + 1))) = 0 := by
+          rw [right_distrib, right_distrib, right_distrib,
+              mul_assoc (ofNat K 9 * (x + 1)), div_mul_cancel hD_ne,
+              mul_assoc x, hclear1,
+              mul_assoc (x + 1), div_mul_cancel hD_ne]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · exact h
+        · exact absurd h hD_ne
+      rw [hid]; exact le_refl 0
+    · rw [fsum6_eq]
+      have hid : M_bb222 x 2 0 * q_bb222_b3 x 0 + M_bb222 x 2 1 * q_bb222_b3 x 1 +
+          M_bb222 x 2 2 * q_bb222_b3 x 2 + M_bb222 x 2 3 * q_bb222_b3 x 3 +
+          M_bb222 x 2 4 * q_bb222_b3 x 4 + M_bb222 x 2 5 * q_bb222_b3 x 5 =
+          ofNat K 18 - ofNat K 32 * x := by
+        simp only [M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, q_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, mul_one, one_mul']
+        have hmul : (ofNat K 9 * ((x - 1) * (x - 1)) +
+            ofNat K 9 * ((x + 1) * (x + 1)) * ((1 - ofNat K 8 * (x * x)) / (ofNat K 8 * ((x + 1) * (x + 1)))) +
+            (x * x - 1) * (ofNat K 14 * x / (x + 1)) +
+            (x + 1) * (x + 1) * (ofNat K 7 * (ofNat K 3 - ofNat K 4 * x) * (ofNat K 3 + ofNat K 4 * x) /
+              (ofNat K 8 * ((x + 1) * (x + 1)))) - (ofNat K 18 - ofNat K 32 * x)) *
+            (ofNat K 8 * ((x + 1) * (x + 1))) = 0 := by
+          rw [sub_mul, right_distrib, right_distrib, right_distrib,
+              mul_assoc (ofNat K 9 * ((x + 1) * (x + 1))), div_mul_cancel hD_ne,
+              mul_assoc (x * x - 1), hclear1,
+              mul_assoc ((x + 1) * (x + 1)), div_mul_cancel hD_ne]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · have := congrArg (· + (ofNat K 18 - ofNat K 32 * x)) h
+          simpa [sub_add_cancel, zero_add'] using this
+        · exact absurd h hD_ne
+      rw [hid]; exact sub_nonneg.mpr h32x_le18
+    · rw [fsum6_eq]
+      have hid : M_bb222 x 3 0 * q_bb222_b3 x 0 + M_bb222 x 3 1 * q_bb222_b3 x 1 +
+          M_bb222 x 3 2 * q_bb222_b3 x 2 + M_bb222 x 3 3 * q_bb222_b3 x 3 +
+          M_bb222 x 3 4 * q_bb222_b3 x 4 + M_bb222 x 3 5 * q_bb222_b3 x 5 = 0 := by
+        simp only [M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, q_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, mul_one, one_mul']
+        have hmul : (-(ofNat K 7) +
+            -(ofNat K 7) * ((1 - ofNat K 8 * (x * x)) / (ofNat K 8 * ((x + 1) * (x + 1)))) +
+            ofNat K 14 * x / (x + 1) +
+            ofNat K 7 * (ofNat K 3 - ofNat K 4 * x) * (ofNat K 3 + ofNat K 4 * x) /
+              (ofNat K 8 * ((x + 1) * (x + 1)))) * (ofNat K 8 * ((x + 1) * (x + 1))) = 0 := by
+          rw [right_distrib, right_distrib, right_distrib,
+              mul_assoc (-(ofNat K 7)), div_mul_cancel hD_ne,
+              hclear1, div_mul_cancel hD_ne]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · exact h
+        · exact absurd h hD_ne
+      rw [hid]; exact le_refl 0
+    · rw [fsum6_eq]
+      have hid : M_bb222 x 4 0 * q_bb222_b3 x 0 + M_bb222 x 4 1 * q_bb222_b3 x 1 +
+          M_bb222 x 4 2 * q_bb222_b3 x 2 + M_bb222 x 4 3 * q_bb222_b3 x 3 +
+          M_bb222 x 4 4 * q_bb222_b3 x 4 + M_bb222 x 4 5 * q_bb222_b3 x 5 =
+          ofNat K 14 / (x + 1) := by
+        simp only [M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, q_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, mul_one, one_mul']
+        have hmul : (-(ofNat K 7) * (x - 1) +
+            -(ofNat K 7) * (x + 1) * ((1 - ofNat K 8 * (x * x)) / (ofNat K 8 * ((x + 1) * (x + 1)))) +
+            x * (ofNat K 14 * x / (x + 1)) +
+            (x + 1) * (ofNat K 7 * (ofNat K 3 - ofNat K 4 * x) * (ofNat K 3 + ofNat K 4 * x) /
+              (ofNat K 8 * ((x + 1) * (x + 1)))) - ofNat K 14 / (x + 1)) *
+            (ofNat K 8 * ((x + 1) * (x + 1))) = 0 := by
+          rw [sub_mul, right_distrib, right_distrib, right_distrib,
+              mul_assoc (-(ofNat K 7) * (x + 1)), div_mul_cancel hD_ne,
+              mul_assoc x, hclear1,
+              mul_assoc (x + 1), div_mul_cancel hD_ne, hclear1]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · have := congrArg (· + ofNat K 14 / (x + 1)) h
+          simpa [sub_add_cancel, zero_add'] using this
+        · exact absurd h hD_ne
+      rw [hid]; exact div_nonneg (ofNat_nonneg 14) hx1_pos
+    · rw [fsum6_eq]
+      have hid : M_bb222 x 5 0 * q_bb222_b3 x 0 + M_bb222 x 5 1 * q_bb222_b3 x 1 +
+          M_bb222 x 5 2 * q_bb222_b3 x 2 + M_bb222 x 5 3 * q_bb222_b3 x 3 +
+          M_bb222 x 5 4 * q_bb222_b3 x 4 + M_bb222 x 5 5 * q_bb222_b3 x 5 = 0 := by
+        simp only [M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, q_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, mul_one, one_mul']
+        have hmul : (-(ofNat K 7) * ((x - 1) * (x - 1)) +
+            -(ofNat K 7) * ((x + 1) * (x + 1)) * ((1 - ofNat K 8 * (x * x)) / (ofNat K 8 * ((x + 1) * (x + 1)))) +
+            (x * x - 1) * (ofNat K 14 * x / (x + 1)) +
+            (x + 1) * (x + 1) * (ofNat K 7 * (ofNat K 3 - ofNat K 4 * x) * (ofNat K 3 + ofNat K 4 * x) /
+              (ofNat K 8 * ((x + 1) * (x + 1))))) * (ofNat K 8 * ((x + 1) * (x + 1))) = 0 := by
+          rw [right_distrib, right_distrib, right_distrib,
+              mul_assoc (-(ofNat K 7) * ((x + 1) * (x + 1))), div_mul_cancel hD_ne,
+              mul_assoc (x * x - 1), hclear1,
+              mul_assoc ((x + 1) * (x + 1)), div_mul_cancel hD_ne]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · exact h
+        · exact absurd h hD_ne
+      rw [hid]; exact le_refl 0
+  have hprimal : fsum 6 (fun j => w_bb222 x j * q_bb222_b3 x j) = Fb3 := by
+    rw [fsum6_eq]
+    simp only [w_bb222, q_bb222_b3, Fb3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, mul_one]
+    have hmul : ((1 - x) * (1 - x) +
+        (1 + x) * (1 + x) * ((1 - ofNat K 8 * (x * x)) / (ofNat K 8 * ((x + 1) * (x + 1)))) +
+        (1 - x) * (1 + x) * (ofNat K 14 * x / (x + 1)) +
+        (1 + x) * (1 + x) * (ofNat K 7 * (ofNat K 3 - ofNat K 4 * x) * (ofNat K 3 + ofNat K 4 * x) /
+          (ofNat K 8 * ((x + 1) * (x + 1)))) -
+        (-(ofNat K 28) * (x * x) + ofNat K 12 * x + ofNat K 9)) *
+        (ofNat K 8 * ((x + 1) * (x + 1))) = 0 := by
+      rw [sub_mul, right_distrib, right_distrib, right_distrib,
+          mul_assoc ((1 + x) * (1 + x)), div_mul_cancel hD_ne,
+          mul_assoc ((1 - x) * (1 + x)), hclear1,
+          mul_assoc ((1 + x) * (1 + x)), div_mul_cancel hD_ne]
+      simp only [ofNat]; grind
+    rcases mul_eq_zero_iff.mp hmul with h | h
+    · have := congrArg (· + (-(ofNat K 28) * (x * x) + ofNat K 12 * x + ofNat K 9)) h
+      simpa [sub_add_cancel, zero_add'] using this
+    · exact absurd h hD_ne
+  have hlam : ∀ i : Fin 6, (0 : K) ≤ lam_bb222_b3 x i := by
+    intro ⟨i, hi⟩
+    match i with
+    | 0 => exact le_refl 0
+    | 1 => exact div_nonneg (le_of_lt hx1_pos) h2_pos
+    | 2 => exact le_refl 0
+    | 3 => exact div_nonneg (mul_nonneg (le_of_lt hx1sq_pos) (sub_nonneg.mpr h4x_le3)) h4_pos
+    | 4 => exact le_refl 0
+    | 5 => exact div_nonneg (sub_nonneg.mpr h4x_ge1) h4_pos
+  have hclear2 (a : K) : a / ofNat K 2 * ofNat K 4 = a * ofNat K 2 := by
+    have h4eq : ofNat K 4 = ofNat K 2 * ofNat K 2 := ofNat_mul 2 2
+    rw [h4eq, ← mul_assoc, div_mul_cancel (ne_of_gt h2_pos)]
+  have hrc : ∀ j : Fin 5, (0 : K) ≤ w_bb222 x j.succ - fsum 6 (fun i => M_bb222 x i j.succ * lam_bb222_b3 x i) := by
+    refine forall_fin5_succ (P := fun j => (0 : K) ≤ w_bb222 x j - fsum 6 (fun i => M_bb222 x i j * lam_bb222_b3 x i)) ?_ ?_ ?_ ?_ ?_
+    · rw [fsum6_eq]
+      have hid : w_bb222 x 1 - (M_bb222 x 0 1 * lam_bb222_b3 x 0 + M_bb222 x 1 1 * lam_bb222_b3 x 1 +
+          M_bb222 x 2 1 * lam_bb222_b3 x 2 + M_bb222 x 3 1 * lam_bb222_b3 x 3 +
+          M_bb222 x 4 1 * lam_bb222_b3 x 4 + M_bb222 x 5 1 * lam_bb222_b3 x 5) =
+          ofNat K 8 * (x + 1) * (1 - ofNat K 2 * x) := by
+        simp only [w_bb222, M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, lam_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, zero_add', mul_one]
+        have hmul : ((1 - x) * (1 + x) - (ofNat K 9 * x * ((x + 1) / ofNat K 2) +
+            -(ofNat K 7) * ((x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4) +
+            -(ofNat K 7) * (x * x - 1) * ((ofNat K 4 * x - 1) / ofNat K 4)) -
+            ofNat K 8 * (x + 1) * (1 - ofNat K 2 * x)) * ofNat K 4 = 0 := by
+          rw [sub_mul, sub_mul, right_distrib, right_distrib,
+              mul_assoc (ofNat K 9 * x), hclear2,
+              mul_assoc (-(ofNat K 7)), div_mul_cancel h4_ne,
+              mul_assoc (-(ofNat K 7) * (x * x - 1)), div_mul_cancel h4_ne]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · have := congrArg (· + ofNat K 8 * (x + 1) * (1 - ofNat K 2 * x)) h
+          simpa [sub_add_cancel, zero_add'] using this
+        · exact absurd h h4_ne
+      rw [hid]
+      exact mul_nonneg (mul_nonneg (ofNat_nonneg 8) (le_of_lt hx1_pos)) (sub_nonneg.mpr h2x_le1)
+    · rw [fsum6_eq]
+      have hid : w_bb222 x 2 - (M_bb222 x 0 2 * lam_bb222_b3 x 0 + M_bb222 x 1 2 * lam_bb222_b3 x 1 +
+          M_bb222 x 2 2 * lam_bb222_b3 x 2 + M_bb222 x 3 2 * lam_bb222_b3 x 3 +
+          M_bb222 x 4 2 * lam_bb222_b3 x 4 + M_bb222 x 5 2 * lam_bb222_b3 x 5) = 0 := by
+        simp only [w_bb222, M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, lam_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, zero_add', mul_one]
+        have hmul : ((1 + x) * (1 + x) - (ofNat K 9 * (x + 1) * ((x + 1) / ofNat K 2) +
+            -(ofNat K 7) * ((x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4) +
+            -(ofNat K 7) * ((x + 1) * (x + 1)) * ((ofNat K 4 * x - 1) / ofNat K 4))) * ofNat K 4 = 0 := by
+          have hinner : (ofNat K 9 * (x + 1) * ((x + 1) / ofNat K 2) +
+              -(ofNat K 7) * ((x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4) +
+              -(ofNat K 7) * ((x + 1) * (x + 1)) * ((ofNat K 4 * x - 1) / ofNat K 4)) * ofNat K 4 =
+              ofNat K 9 * (x + 1) * ((x + 1) * ofNat K 2) +
+              -(ofNat K 7) * ((x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x)) +
+              -(ofNat K 7) * ((x + 1) * (x + 1)) * (ofNat K 4 * x - 1) := by
+            rw [right_distrib, right_distrib,
+                mul_assoc (ofNat K 9 * (x + 1)), hclear2,
+                mul_assoc (-(ofNat K 7)), div_mul_cancel h4_ne,
+                mul_assoc (-(ofNat K 7) * ((x + 1) * (x + 1))), div_mul_cancel h4_ne]
+          rw [sub_mul, hinner]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · exact h
+        · exact absurd h h4_ne
+      rw [hid]; exact le_refl 0
+    · rw [fsum6_eq]
+      have hid : w_bb222 x 3 - (M_bb222 x 0 3 * lam_bb222_b3 x 0 + M_bb222 x 1 3 * lam_bb222_b3 x 1 +
+          M_bb222 x 2 3 * lam_bb222_b3 x 2 + M_bb222 x 3 3 * lam_bb222_b3 x 3 +
+          M_bb222 x 4 3 * lam_bb222_b3 x 4 + M_bb222 x 5 3 * lam_bb222_b3 x 5) =
+          (1 - ofNat K 2 * x) * (1 - ofNat K 2 * x) := by
+        simp only [w_bb222, M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, lam_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, zero_add', mul_one, one_mul']
+        have hmul : ((1 - x) * (1 - x) - ((x - 1) * ((x + 1) / ofNat K 2) +
+            (x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4 +
+            (x - 1) * (x - 1) * ((ofNat K 4 * x - 1) / ofNat K 4)) -
+            (1 - ofNat K 2 * x) * (1 - ofNat K 2 * x)) * ofNat K 4 = 0 := by
+          rw [sub_mul, sub_mul, right_distrib, right_distrib,
+              mul_assoc (x - 1), hclear2,
+              div_mul_cancel h4_ne,
+              mul_assoc ((x - 1) * (x - 1)), div_mul_cancel h4_ne]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · have := congrArg (· + (1 - ofNat K 2 * x) * (1 - ofNat K 2 * x)) h
+          simpa [sub_add_cancel, zero_add'] using this
+        · exact absurd h h4_ne
+      rw [hid]; exact sq_nonneg _
+    · rw [fsum6_eq]
+      have hid : w_bb222 x 4 - (M_bb222 x 0 4 * lam_bb222_b3 x 0 + M_bb222 x 1 4 * lam_bb222_b3 x 1 +
+          M_bb222 x 2 4 * lam_bb222_b3 x 2 + M_bb222 x 3 4 * lam_bb222_b3 x 3 +
+          M_bb222 x 4 4 * lam_bb222_b3 x 4 + M_bb222 x 5 4 * lam_bb222_b3 x 5) = 0 := by
+        simp only [w_bb222, M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, lam_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, zero_add', mul_one, one_mul']
+        have hmul : ((1 - x) * (1 + x) - (x * ((x + 1) / ofNat K 2) +
+            (x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4 +
+            (x * x - 1) * ((ofNat K 4 * x - 1) / ofNat K 4))) * ofNat K 4 = 0 := by
+          rw [sub_mul, right_distrib, right_distrib,
+              mul_assoc x, hclear2,
+              div_mul_cancel h4_ne,
+              mul_assoc (x * x - 1), div_mul_cancel h4_ne]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · exact h
+        · exact absurd h h4_ne
+      rw [hid]; exact le_refl 0
+    · rw [fsum6_eq]
+      have hid : w_bb222 x 5 - (M_bb222 x 0 5 * lam_bb222_b3 x 0 + M_bb222 x 1 5 * lam_bb222_b3 x 1 +
+          M_bb222 x 2 5 * lam_bb222_b3 x 2 + M_bb222 x 3 5 * lam_bb222_b3 x 3 +
+          M_bb222 x 4 5 * lam_bb222_b3 x 4 + M_bb222 x 5 5 * lam_bb222_b3 x 5) = 0 := by
+        simp only [w_bb222, M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, lam_bb222_b3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, zero_add', mul_one, one_mul']
+        have hmul : ((1 + x) * (1 + x) - ((x + 1) * ((x + 1) / ofNat K 2) +
+            (x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4 +
+            (x + 1) * (x + 1) * ((ofNat K 4 * x - 1) / ofNat K 4))) * ofNat K 4 = 0 := by
+          have hinner : ((x + 1) * ((x + 1) / ofNat K 2) +
+              (x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4 +
+              (x + 1) * (x + 1) * ((ofNat K 4 * x - 1) / ofNat K 4)) * ofNat K 4 =
+              (x + 1) * ((x + 1) * ofNat K 2) +
+              (x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) +
+              (x + 1) * (x + 1) * (ofNat K 4 * x - 1) := by
+            rw [right_distrib, right_distrib,
+                mul_assoc (x + 1), hclear2,
+                div_mul_cancel h4_ne,
+                mul_assoc ((x + 1) * (x + 1)), div_mul_cancel h4_ne]
+          rw [sub_mul, hinner]
+          simp only [ofNat]; grind
+        rcases mul_eq_zero_iff.mp hmul with h | h
+        · exact h
+        · exact absurd h h4_ne
+      rw [hid]; exact le_refl 0
+  have hdual_eq : w_bb222 x 0 - fsum 6 (fun i => M_bb222 x i 0 * lam_bb222_b3 x i) = Fb3 := by
+    rw [fsum6_eq]
+    simp only [w_bb222, M_bb222, idxDiv3, idxMod3, cQubit3, pairOrbitL, fin2_val_0, fin2_val_1, fin3_val_0, fin3_val_1, fin3_val_2, lam_bb222_b3, Fb3, fin6_val_0, fin6_val_1, fin6_val_2, fin6_val_3, fin6_val_4, fin6_val_5, mul_zero, add_zero, zero_add', mul_one]
+    have hmul : ((1 - x) * (1 - x) - (ofNat K 9 * (x - 1) * ((x + 1) / ofNat K 2) +
+        -(ofNat K 7) * ((x + 1) * (x + 1) * (ofNat K 3 - ofNat K 4 * x) / ofNat K 4) +
+        -(ofNat K 7) * ((x - 1) * (x - 1)) * ((ofNat K 4 * x - 1) / ofNat K 4)) -
+        (-(ofNat K 28) * (x * x) + ofNat K 12 * x + ofNat K 9)) * ofNat K 4 = 0 := by
+      rw [sub_mul, sub_mul, right_distrib, right_distrib,
+          mul_assoc (ofNat K 9 * (x - 1)), hclear2,
+          mul_assoc (-(ofNat K 7)), div_mul_cancel h4_ne,
+          mul_assoc (-(ofNat K 7) * ((x - 1) * (x - 1))), div_mul_cancel h4_ne]
+      simp only [ofNat]; grind
+    rcases mul_eq_zero_iff.mp hmul with h | h
+    · have := congrArg (· + (-(ofNat K 28) * (x * x) + ofNat K 12 * x + ofNat K 9)) h
+      simpa [sub_add_cancel, zero_add'] using this
+    · exact absurd h h4_ne
+  have hcert := lp_strong_duality_certificate (M_bb222 x) (w_bb222 x) (q_bb222_b3 x)
+    (lam_bb222_b3 x) Fb3 hlam hrc hdual_eq hprimal
+  exact ⟨hq_nn, hMq, hcert.1, hcert.2⟩
+
+/-- Exact extremal evaluation at `(3, 3, 2, 2, 2)` over any ordered field `K`:
+`F(1/3) = 89/9`, `h_P(3, 3, 2, 2, 2) = (1 - 1/3)^2 / (89/9) = 4/89`,
+`h_S(3, 3, 2, 2, 2) = 1/24`, and `h_P / h_S = 96/89`. -/
+theorem sharp_five_factor_extremal_33222 :
+    let x : K := 1 / ofNat K 3
+    let F : K := -(ofNat K 28) * (x * x) + ofNat K 12 * x + ofNat K 9
+    let hP : K := (1 - x) * (1 - x) / F
+    let hS : K := 1 / ofNat K 24
+    F = ofNat K 89 / ofNat K 9 ∧
+    hP = ofNat K 4 / ofNat K 89 ∧
+    hP / hS = ofNat K 96 / ofNat K 89 := by
+  intro x F hP hS
+  have hx3 : ofNat K 3 * x = 1 := by
+    change ofNat K 3 * (1 / ofNat K 3) = 1
+    rw [mul_div_assoc, mul_one, div_self (ofNat_ne_zero (by omega))]
+  have h9ne : ofNat K 9 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have h89ne : ofNat K 89 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have h24ne : ofNat K 24 ≠ (0 : K) := ofNat_ne_zero (by omega)
+  have hF : F = ofNat K 89 / ofNat K 9 := by
+    have hmul : F * ofNat K 9 = ofNat K 89 := by
+      dsimp only [F]
+      have h9 : ofNat K 9 = ofNat K 3 * ofNat K 3 := ofNat_mul 3 3
+      have hid : (-(ofNat K 28) * (x * x) + ofNat K 12 * x + ofNat K 9) * ofNat K 9 =
+          -(ofNat K 28) * ((ofNat K 3 * x) * (ofNat K 3 * x)) +
+          ofNat K 12 * ofNat K 3 * (ofNat K 3 * x) + ofNat K 9 * ofNat K 9 := by
+        rw [h9]; grind
+      rw [hid, hx3, mul_one, mul_one, mul_one]
+      simp only [ofNat]; grind
+    have := congrArg (· / ofNat K 9) hmul
+    rwa [mul_div_cancel h9ne] at this
+  have hhP : hP = ofNat K 4 / ofNat K 89 := by
+    dsimp only [hP]
+    rw [hF]
+    have h1mx : (1 - x) * (1 - x) = ofNat K 4 / ofNat K 9 := by
+      have hmul : (1 - x) * (1 - x) * ofNat K 9 = ofNat K 4 := by
+        have h9 : ofNat K 9 = ofNat K 3 * ofNat K 3 := ofNat_mul 3 3
+        have hid : (1 - x) * (1 - x) * ofNat K 9 = (ofNat K 3 - ofNat K 3 * x) * (ofNat K 3 - ofNat K 3 * x) := by
+          rw [h9]; grind
+        rw [hid, hx3]; simp only [ofNat]; grind
+      have := congrArg (· / ofNat K 9) hmul
+      rwa [mul_div_cancel h9ne] at this
+    rw [h1mx]
+    have hFne : ofNat K 89 / ofNat K 9 ≠ (0 : K) :=
+      ne_of_gt (div_pos (ofNat_pos (by omega)) (ofNat_pos (by omega)))
+    apply (div_eq_div_iff hFne h89ne).mpr
+    rw [div_mul_eq_mul_div, mul_div_assoc, mul_comm (ofNat K 4) (ofNat K 89)]
+  refine ⟨hF, hhP, ?_⟩
+  rw [hhP]
+  have hSne : hS ≠ (0 : K) := ne_of_gt (div_pos zero_lt_one (ofNat_pos (by omega)))
+  apply (div_eq_div_iff hSne h89ne).mpr
+  dsimp only [hS]
+  rw [div_mul_eq_mul_div, mul_div_assoc, mul_one]
+  apply (div_eq_div_iff h89ne h24ne).mpr
+  simp only [← ofNat_mul]
+
+/-- Zero-calculus algebraic monotonicity of `g(x) = (1 - x)(1 + K (1 + 2x)^2)` on
+`0 ≤ x1 ≤ x2 ≤ 1/3` for any `K ≥ 1`. -/
+theorem cubic_tail_monotone {x1 x2 cK : K}
+    (hx1 : (0 : K) ≤ x1) (h12 : x1 ≤ x2) (hx2 : x2 ≤ 1 / ofNat K 3) (hK : (1 : K) ≤ cK) :
+    (1 - x1) * (1 + cK * ((1 + ofNat K 2 * x1) * (1 + ofNat K 2 * x1))) ≤
+    (1 - x2) * (1 + cK * ((1 + ofNat K 2 * x2) * (1 + ofNat K 2 * x2))) := by
+  apply sub_nonneg.mp
+  have hid :
+      (1 - x2) * (1 + cK * ((1 + ofNat K 2 * x2) * (1 + ofNat K 2 * x2))) -
+      (1 - x1) * (1 + cK * ((1 + ofNat K 2 * x1) * (1 + ofNat K 2 * x1))) =
+      (x2 - x1) * (ofNat K 3 * cK - 1 - ofNat K 4 * cK * (x1 * x1 + x1 * x2 + x2 * x2)) := by
+    simp only [ofNat]; grind
+  rw [hid]
+  have hx2_nn : (0 : K) ≤ x2 := le_trans hx1 h12
+  have h3x1 : ofNat K 3 * x1 ≤ 1 := ofNat_mul_le_one_of_le_inv (by omega) (le_trans h12 hx2)
+  have h3x2 : ofNat K 3 * x2 ≤ 1 := ofNat_mul_le_one_of_le_inv (by omega) hx2
+  have h9sum : ofNat K 9 * (x1 * x1 + x1 * x2 + x2 * x2) ≤ ofNat K 3 := by
+    have hsq1 : (ofNat K 3 * x1) * (ofNat K 3 * x1) ≤ 1 := by
+      have := mul_le_mul_of_nonneg_left h3x1 (mul_nonneg (ofNat_nonneg 3) hx1)
+      rw [mul_one] at this; exact le_trans this h3x1
+    have hsq12 : (ofNat K 3 * x1) * (ofNat K 3 * x2) ≤ 1 := by
+      have := mul_le_mul_of_nonneg_left h3x2 (mul_nonneg (ofNat_nonneg 3) hx1)
+      rw [mul_one] at this; exact le_trans this h3x1
+    have hsq2 : (ofNat K 3 * x2) * (ofNat K 3 * x2) ≤ 1 := by
+      have := mul_le_mul_of_nonneg_left h3x2 (mul_nonneg (ofNat_nonneg 3) hx2_nn)
+      rw [mul_one] at this; exact le_trans this h3x2
+    have hadd := add_le_add (add_le_add hsq1 hsq12) hsq2
+    have hlhs : (ofNat K 3 * x1) * (ofNat K 3 * x1) + (ofNat K 3 * x1) * (ofNat K 3 * x2) +
+        (ofNat K 3 * x2) * (ofNat K 3 * x2) = ofNat K 9 * (x1 * x1 + x1 * x2 + x2 * x2) := by
+      simp only [ofNat]; grind
+    have hrhs : (1 : K) + 1 + 1 = ofNat K 3 := by simp only [ofNat]; grind
+    rwa [hlhs, hrhs] at hadd
+  have hfactor : (0 : K) ≤ ofNat K 3 * cK - 1 - ofNat K 4 * cK * (x1 * x1 + x1 * x2 + x2 * x2) := by
+    have h9 : ofNat K 15 * cK - ofNat K 9 ≤
+        ofNat K 9 * (ofNat K 3 * cK - 1 - ofNat K 4 * cK * (x1 * x1 + x1 * x2 + x2 * x2)) := by
+      apply sub_nonneg.mp
+      have hid2 : ofNat K 9 * (ofNat K 3 * cK - 1 - ofNat K 4 * cK * (x1 * x1 + x1 * x2 + x2 * x2)) -
+          (ofNat K 15 * cK - ofNat K 9) =
+          ofNat K 4 * cK * (ofNat K 3 - ofNat K 9 * (x1 * x1 + x1 * x2 + x2 * x2)) := by
+        simp only [ofNat]; grind
+      rw [hid2]
+      exact mul_nonneg (mul_nonneg (ofNat_nonneg 4) (le_trans zero_le_one hK)) (sub_nonneg.mpr h9sum)
+    have h15 : (0 : K) ≤ ofNat K 15 * cK - ofNat K 9 := by
+      have := mul_le_mul_of_nonneg_left hK (ofNat_nonneg 15)
+      rw [mul_one] at this
+      exact sub_nonneg.mpr (le_trans (ofNat_le_ofNat (by omega)) this)
+    have h9nn := le_trans h15 h9
+    have hdiv := div_nonneg h9nn (ofNat_pos (K := K) (by omega : 0 < 9))
+    rwa [mul_comm, mul_div_cancel (ofNat_ne_zero (K := K) (by omega : 0 < 9))] at hdiv
+  exact mul_nonneg (sub_nonneg.mpr h12) hfactor
+
+/-- Every non-extremal branch lower bound in Theorem 1 of `sharp-five-factor-ppt-gap.tex`
+strictly exceeds the extremal ratio `96/89` (and strict neighbors of `(3,3,2,2,2)`
+strictly exceed `4/89`) over any ordered field `K`. -/
+theorem five_factor_all_case_bounds_gt_96_89 :
+    ofNat K 96 / ofNat K 89 < ofNat K 19208 / ofNat K 15523 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 1458 / ofNat K 1331 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 1024 / ofNat K 801 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 15625 / ofNat K 10854 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 23328 / ofNat K 14825 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 96 / ofNat K 83 ∧
+    ofNat K 4 / ofNat K 89 < ofNat K 9 / ofNat K 199 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 432 / ofNat K 301 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 48 / ofNat K 41 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 400 / ofNat K 317 ∧
+    ofNat K 96 / ofNat K 89 < ofNat K 300 / ofNat K 269 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    exact ofNat_div_lt_ofNat_div (by omega) (by omega) (by decide)
+
 end SharpFiveFactorGap
 
 end WHTensorNorm

@@ -1,0 +1,5 @@
+# Scope and prior work
+
+The paired testers and Werner–Holevo channel go back to [Werner and Holevo (2002)](https://arxiv.org/abs/quant-ph/0203003). [Fukuda and Nechita (2015)](https://ambp.centre-mersenne.org/item/10.5802/ambp.345.pdf) study bounds for the antisymmetric channel via tensor-network methods. [Chitambar et al.](https://arxiv.org/abs/2109.11144) provide the PPT relaxation; the exact separable support and equality cases here are not a PPT result.
+
+For this collection, v1.21 supplies the mixed three/four-factor method, v1.22 the boundary (b=6), and v1.23 some finite test cases and the (b\to\infty) limit at fourth dimension six. v1.24–v1.25 and v1.27 solve the fourth dimensions 3–5, and v1.26 supplies the rectangular-Bell equality theorem. The new claim is the entire finite (b\ge6) interval at fourth dimension 6, with exact equality cases. Targeted searches for prior results on unequal-dimensional Werner–Holevo tensor maximum output norms and separable supports found no matching uniform formula; priority remains provisional.

@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Uniform mixed Werner--Holevo norms with a six-dimensional fourth site},pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\hs}{h_{\mathrm{sep}}}
+\title{Exact mixed Werner--Holevo norms\\with a six-dimensional fourth site}
+\author{Ximing Wang\\\small With AI assistance}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact product-vector maximum of five and six
+antisymmetric Werner projectors for every ordered dimension profile
+whose fourth dimension is six. The other three leading dimensions
+are arbitrary and independently unbounded. The proof uses a uniform
+polynomial Gram pencil, exact coverage of its finite integer gap,
+and a certified rational interval at the infinite-dimensional endpoint.
+The result is about actual product testers, not a PPT bound.
+\end{abstract}
+
+For $P_d=(I-F_d)/2$ let $\hs(d_1,\ldots,d_n)$ be the maximum of the
+product projector across product unit vectors on the two bundles, with
+no intra-bundle restriction. Set $\beta_d=(1-1/d)/2$.
+
+\begin{theorem}
+For $a\ge b\ge c\ge6\ge e\ge f\ge2$,
+\[
+ \hs(a,b,c,6,e)=\frac{5(b-1)}{48b},\qquad
+ \hs(a,b,c,6,e,f)=\frac{5(b-1)(f-1)}{48bf}.
+ \tag{1}
+\]
+The corresponding maximum output operator norms of the products
+of Werner--Holevo channels are
+\[
+ \frac{2}{3b(a-1)(c-1)(e-1)},\qquad
+ \frac{4}{3bf(a-1)(c-1)(e-1)}.
+ \tag{2}
+\]
+\end{theorem}
+
+The fifth-factor lower bound pairs the first two sites at rank $b$ and
+the third and fourth at rank $6$, leaving an orthogonal singleton
+\cite{werner}. This gives $\beta_b\beta_6/2$. In the sixth-factor
+case pair the last two at rank $f$, giving $\beta_b\beta_6\beta_f$.
+The Choi matrix factor is $2P_d/(d-1)$, giving (2). By local isometry
+monotonicity, to prove the five-site upper bound it suffices to cover
+$(\infty,b,b,6,6)$, with infinity the largest-dimension limit.
+The case $b=6$ is in the three-equal-middle-dimensions theorem
+\cite{prior}. Earlier releases treated fourth dimensions three through five \cite{qutrit,ququart,ququint}.
+
+\section*{The exact polynomial pencil}
+We use the three-replica reduction of \cite{triple,prior,anchors},
+including the same compression and conditioned trace tables from those
+results. The odd global parity permits orthogonal testers. Averaging their
+logical two-plane and then twirling physically produces an orbit
+vector $\xi$ with the usual full-replica commutator and zero flip moment.
+The symmetry exchanging the two $b$ sites and the two $6$ sites leaves
+458 orbit coordinates, as in the fixed two-scale witnesses of \cite{anchors}.
+The local Gram matrix at the largest site tends to the identity;
+at fixed $b$ all other normalized Grams are invertible. The argument
+therefore applies to each limit of the bounded coefficient vectors.
+
+Set $y=2/(b-1)$ and $t=y+2$. For $p\in S_3$ define
+\[
+ C_0(p)=\mathbf1_{p=1},\quad
+ C_1(p)=C_2(p)=t^{\#\operatorname{cyc}(p)}y^{3-\#\operatorname{cyc}(p)},
+ \quad C_3(p)=C_4(p)  =6^{\#\operatorname{cyc}(p)-1}.
+\]
+The normalized local traces divide these by $1,t^3,t^3,36,36$.
+With $A=(01)$, the orbit sum of
+\[
+ 40\prod_i C_i(p_i)-6t\prod_i[C_i(p_i)-C_i(Ap_i)]
+ \tag{3}
+\]
+paired with $\xi$ equals $192t\cdot1296t^6$ times the claimed
+upper bound minus the product overlap. The zero-flip row is the
+orbit sum of $\prod_i C_i(Ap_i)$.
+
+The proof uses the untransposed, Alice/Bob partial-transpose, and
+Alice complementary lift tests. It also uses the exact inequality
+$(q+1)s_1s_2-s_1^3-qs_3\ge0$ for power sums of a Haar-conditioned
+positive marginal at a site of dimension $q$ in the identical-copy
+component \cite{triple,anchors}. Their local congruences and coefficients
+are polynomial in $y$ after a positive common scaling, and the test
+vectors stored in the replay are polynomial with rational coefficients.
+Their compressed Gram polynomials may be divided by an initial
+monomial $y^e$: for every finite dimension $y>0$ this is a positive
+factor, and the divided polynomials extend to $y=0$.
+The replay regenerates these polynomials by exact coefficient
+convolutions and exact interpolation in degrees bounded by the local
+formulas. The stored compression choices are not assumptions about
+the optimum.
+
+\section*{Finite gap and uniform tail}
+For $7\le b\le19$ and for $b=24$ the replay uses direct rational Gram witnesses:
+it checks (3) as a sum of positive-semidefinite Gram tests and equality
+rows at every coordinate, with an exact elimination check on each
+Gram matrix. At the other integers $20\le b\le512$ it verifies an affine baseline plus
+an exact correction on a selected system of 454 rows. Each column
+corresponds to one permitted Gram entry or to a genuine equality row.
+For all remaining $b\ge513$, the same affine method covers the
+whole interval $0<y\le1/256$. In particular the interval claim
+does not extrapolate pointwise SDP bounds.
+
+Here is the exact correction criterion used in these replays.
+On a target point or interval the affine Gram and equality baseline
+has residual vector $r(y)$ on the selected rows. Entry budgets
+define a matrix $M(y)$ for corrections on these rows.
+An exact integer row-sum or exact Bernstein coefficient bound
+verifies, for a dyadic preconditioner $J$,
+\[
+ \|I-JM(y)\|_\infty\le\alpha<1,\qquad
+ \|Jr(y)\|_\infty<\eta(1-\alpha).
+\]
+The correction therefore exists and uses at most $\eta$ times each
+entry budget. When helpful an initial dyadic shift is made before this
+check. Each perturbed Gram matrix remains positive because the exact
+margin tests subtract a scalar multiple of the identity bounding
+the absolute row sums of the allowed changes. For the interval their
+affine base is positive between the verified endpoints. Each full
+residual annihilates four explicit polynomial rows associated with
+optimal paired configurations. This is checked identically over
+the entire pencil. The complementary $4\times4$ minor is proved
+invertible at the target point or throughout the interval, so the
+454 corrected coordinates force the remaining four. Hence the
+full identity, and thus the desired upper bound, holds.
+
+The $b\ge513$ replay splits $[0,1/256]$ at $1/1024$ and
+$1/512$. Each segment is verified with its own anchor pair and
+recentered exact subdivisions, using four, one and five patches,
+respectively. Together with the finite range and the earlier
+$b=6$ boundary, these checks cover every $b\ge6$. Numerical approximations
+only propose correction centers and certificates; the verification
+uses exact orbit identities, matrix inequalities, and arithmetic.
+
+For six sites the even global parity permits identical testers
+by the symmetric bilinear norm identity \cite{prior}. Reducing the
+common tester to its first five sites gives a state $\sigma$ of
+rank at most $f$. The final swap can be replaced by the first five
+swaps on the identical tensor, and these have eigenvalue $-1$ on
+their antisymmetric product. Thus the objective is the expectation
+of the five-site projector on $\sigma\otimes\sigma$. The diagonal
+terms in its eigenbasis vanish; the other terms total at most
+$\hs(a,b,c,6,e)(1-\Tr\sigma^2)\le\hs(a,b,c,6,e)(1-1/f)$.
+This proves the upper bound in (1). The result does not cover
+every finite fourth-site dimension.
+
+\section*{Equality cases}
+For $b>6$, strict positive slack in the Gram system and nonsingularity
+of the complementary minor let the replay subtract a small
+positive multiple of each low-site Newton probe from the objective gap,
+while preserving a positive certificate. The required annihilation
+against all four benchmark rows is verified polynomially. At equality
+the Newton probes vanish for every rank-one conditioning of the
+dimension-six marginal, leaving only rank one or flat rank six.
+The rectangular Bell obstruction and transfer from \cite{rigidity}
+apply unchanged: in an orthogonal maximizing five-site pair there
+are two shared Bell pairs of ranks $b,6$ and an orthogonal singleton.
+For six sites, an identical-tester maximizer is a product of three
+Bell factors of ranks $b,6,f$, with the final site in the rank-$f$
+pair. For $f\ge3$ all maximizing pairs are proportional; for $f=2$
+the exact opposite-singlet-slice description of \cite{rigidity} applies.
+The already proved $b=6$ boundary has the same characterization by
+\cite{prior}. No new Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{werner} R. F. Werner and A. S. Holevo, \emph{Counterexample to an
+additivity conjecture for output purity of quantum channels},
+J. Math. Phys. 43 (2002).
+\href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\bibitem{triple} X. Wang, \emph{Exact mixed three and four Werner--Holevo factors},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0}{v1.21.0}, 2026.
+\bibitem{prior} X. Wang, \emph{Sharp five- and six-factor profiles with three equal
+middle dimensions},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.22.0}{v1.22.0}, 2026.
+\bibitem{qutrit} X. Wang, \emph{Exact mixed Werner--Holevo norms with a qutrit fourth site},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.24.0}{v1.24.0}, 2026.
+\bibitem{anchors} X. Wang, \emph{Exact unequal five- and six-factor profiles and the PPT relaxation},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.23.0}{v1.23.0}, 2026.
+\bibitem{ququart} X. Wang, \emph{Exact mixed Werner--Holevo norms with a four-dimensional fourth site},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.25.0}{v1.25.0}, 2026.
+\bibitem{rigidity} X. Wang, \emph{Rigidity of mixed five- and six-factor Werner--Holevo optimizers},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.26.0}{v1.26.0}, 2026.
+\bibitem{ququint} X. Wang, \emph{Exact mixed Werner--Holevo norms with a five-dimensional fourth site},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.27.0}{v1.27.0}, 2026.
+\end{thebibliography}
+\end{document}

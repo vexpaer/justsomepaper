@@ -165,3 +165,11 @@ specific new scope. The all-copy nonnegative-basis obstruction is
 strengthened to every entrywise absolute-value comparison, separately
 from any conjecture on the norm. Searches did not locate matching
 results; priority remains provisional.
+
+Version 1.17.0 credits Scott's necessary length bounds and the
+Rains/Huber et al. shadow tests used for parameter reduction. The
+new scope is strict exclusion of AME testers from the paired overlap,
+not a claim on AME existence. The Weyl support-flag average bounds
+the overlap against an arbitrary second tester. Literature searches
+for this comparison and the graph-state upper bound found no matching
+statement; mathematical priority remains provisional.

@@ -39,7 +39,7 @@ sharp rank-width-one graph-state bound. The ordinary two-replica shadow
 relaxation fails even at its exact large-dimension optimum. Copied-pair removal now gives sharp bounds and rigidity with only
 one tester constrained, and covers all finite-field rank-one
 layouts and a broader peelable class. The unrestricted
-arbitrary-copy problem remains open.
+arbitrary-copy problem remains open. A separate support-flag argument excludes every absolutely maximally entangled tester in dimension at least three at every copy count at least three.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -2769,6 +2769,227 @@ where the unmarked operator is the AB antisymmetrizer.
 This is an available tight set of tests, not a certificate
 of the general optimum.
 
+\section{Support flags for maximally entangled testers}
+For unit tensors $a,b$ write
+$H(a,b)=\langle a,b|P_-^{\otimes n}|a,b\rangle$ and let
+$B_{n,d}=2^{-n}[2(1-1/d)]^{\lfloor n/2\rfloor}$ be the paired overlap.
+The swap expansion gives
+\begin{equation}\label{eq:profile-swap}
+ 2^n H(a,b)=\sum_{T\subseteq[n]}(-1)^{|T|}
+              \operatorname{tr}(\rho_{a,T}\rho_{b,T}).
+\end{equation}
+This implies a general one-tester criterion. Suppose $n\ge3$, $d\ge5$,
+and the largest eigenvalue on every proper nonempty even cut of $a$
+is at most $5^{-\min(|T|,n-|T|)}$. The right side of
+\eqref{eq:profile-swap} is at most
+$E_n=\sum_{k\ {
+m even}}\binom nk5^{-\min(k,n-k)}$, by dropping its
+negative terms. With $m=\lfloor n/2\rfloor$, $2^n B_{n,d}\ge(8/5)^m$.
+For odd $n=2m+1\ge5$, exactly one of each pair of complementary sizes
+is even, whence $E_n/(8/5)^m\le(6/5)(9/10)^m<1$.
+For even $n=2m$ the ratio is at most $2(9/10)^m<1$ at $m\ge7$;
+the exact ratios for $m=2,3,4,5,6$ are
+$7/8,25/32,85/128,1225/2048,4357/8192$.
+At $n=3$, $E_n=8/5$, so the comparison is still strict for $d>5$,
+or if one one-site marginal is positive definite and a dropped
+term is therefore positive. This criterion, not requiring a stabilizer
+tester, applies in particular to absolutely maximally entangled
+states at $d\ge5$.
+
+\begin{theorem}[Absolutely maximally entangled testers are strictly suboptimal]
+For every $d\ge3$ and $n\ge3$, if $a$ is absolutely maximally
+entangled, then $H(a,b)<B_{n,d}$ for every unit $b$.
+\end{theorem}
+\begin{proof}
+Write $m=\lfloor n/2\rfloor$. Let $P_T$ be the support projector of
+$\rho_{a,T}$ tensored with the identity on $T^c$. The AME property
+and equality of complementary Schmidt spectra give
+$\rho_{a,T}=d^{-\min(|T|,n-|T|)}\operatorname{supp}(\rho_{a,T})$.
+For $T\subseteq U$, positivity after tracing out $U\setminus T$
+gives $P_U\le P_T$. Consequently
+$x_k=\mathbb E_{|T|=k}\langle b|P_T|b\rangle$ decreases from
+$x_0=\cdots=x_m=1$ to $x_n\ge0$; set $x_{n+1}=0$.
+Put $c_k=(-1)^k\binom nk d^{-\min(k,n-k)}$ and
+$C_j=\sum_{k=0}^j c_k$. Summation by parts in
+\eqref{eq:profile-swap} gives
+\[
+ 2^nH(a,b)=\sum_{j=m}^n C_j(x_j-x_{j+1})
+             \le \max_{m\le j\le n} C_j.
+\]
+By Scott's necessary length bound, at any $d$ only even $n\le2(d^2-1)$
+or odd $n\le2d(d+1)-1$ need be checked~\cite{Scott,HuberSeven}.
+For completeness, nonnegativity of the Weyl weight on any fixed
+$(m+2)$-set requires
+$\sum_{k\le m+2}(-1)^{m+2-k}\binom{m+2}k d^k\operatorname{tr}\rho_k^2\ge0$,
+by inclusion-exclusion. It evaluates to
+$(d^2-1)(d^2-m-1)$ at $n=2m$ and
+$(d-1)(d^2+d-m-1)$ at $n=2m+1$; trivial short cases need no such set.
+For $d=4$ the finite prefix check over these lengths gives a largest
+normalized bound of $2/3$. Larger $d$ are covered by the profile
+criterion.
+
+For $d=3$, the prefix check leaves $n=14,15,16,17,19,21,23$.
+At $n=14,16,17,19,21,23$ respectively, the expectation of the tensor product of
+$j=12,16,16,16,20,20$ antisymmetric site projections and $n-j$ symmetric
+ones in $a\otimes a$ would be negative. Indeed the numerators, on
+multiplying by $2^n3^m$, are
+$-96$, $-6720$, $-380$, $-120$, $-4616$, and $-2224$. The formula is
+\[
+ \sum_{u,v}(-1)^u\binom ju\binom{n-j}v3^{m-\min(u+v,n-u-v)}.
+\]
+These are ordinary two-replica shadow obstructions~\cite{RainsShadow,HuberAME},
+not new claims about AME existence.
+
+It remains to handle a hypothetical $\mathrm{AME}(15,3)$.
+Here we use a stronger support-flag inequality, valid for all AME
+tensors. Put $F_U=P_{U^c}$ and $q_t=x_{n-t}$. For $t\le m$ put
+$r=\max(0,2t-m)$ and fix an $r$-set $R$. As $U$ ranges over the
+$t$-sets containing $R$, $F_U$ projects onto the span of local Weyl
+errors on $U$ applied to $a$. This characterization follows from
+the full Schmidt rank on $U$ and the dimension $d^{2t}$ of the support.
+Errors on any two of these sets are orthogonal unless they are the
+same Weyl label, because their combined support has size at most
+$2t-r\le m$ and that marginal of $a$ is maximally mixed.
+Thus the projections are diagonal in a common orthonormal error
+basis. An error supported on $R$ has average eigenvalue $1$;
+an error with one or more external sites has average eigenvalue
+at most $\theta=(t-r)/(n-r)$, the inclusion probability of a single
+external site. After also averaging over $R$ this proves
+\[
+ q_t\le \theta+(1-\theta)q_r.
+\]
+At $n=15,d=3$ the only largest normalized prefixes are
+$C_{10}/(2^nB_{n,d})=C_{12}/(2^nB_{n,d})=16767/16384$;
+all others are at most $4755/16384$. But $(t,r)=(5,3)$ gives
+$x_{10}-x_{11}=q_5-q_4\le1/6$, and $(t,r)=(3,0)$ gives
+$x_{12}-x_{13}=q_3-q_2\le1/5$. Therefore $H/B_{n,d}$ is at most
+$(11/30)(16767/16384)+(19/30)(4755/16384)=45797/81920<1$.
+The finite rational comparisons and explicit graph-basis regression
+checks are included with the source.
+\end{proof}
+
+The $d=2$ conclusion is different: $P_-^{\otimes n}$ is rank one
+and maximally entangled across the two full tester spaces, so every
+fixed $a$ attains the overlap $2^{-n}$ with a suitable $b$.
+At $n=2$, the maximally entangled input itself is a paired optimizer.
+The theorem for $d\ge3$ excludes only a class of testers, and makes
+no assumption about the solution of AME existence questions.
+
+\paragraph{A quantitative neighborhood of the qutrit endpoint.}
+The argument at $(n,d)=(15,3)$ is stable: if every $k\le7$ marginal
+satisfies $\|\rho_T-I/3^k\|_1\le\epsilon=5\cdot10^{-9}$, then
+$H(a,b)<(3/5) B_{15,3}$ for every unit $b$.
+Indeed these small marginals have full rank, and the complementary
+spectra give
+$\|\rho_T-d^{-\min(|T|,n-|T|)}\operatorname{supp}\rho_T\|_\infty
+\le\epsilon$ on all cuts. The signed swap sum can therefore change
+by at most $2^n\epsilon$ before its division by $2^n$, while the support
+projections remain nested.
+
+For each core $R$ of size $r$, form the matrix $X$ of distinct Weyl
+error vectors on any $t$-set containing $R$.
+The number of such vectors is at most
+$L=d^{2r}\sum_{j=0}^{t-r}\binom{n-r}{j}(d^2-1)^j$.
+Any two are supported in a joint set of size at most $m$,
+so the magnitude of each off-diagonal Gram entry is at most
+$\epsilon$, by trace-norm duality and the unitary Weyl basis.
+Hence the whole Gram matrix differs from the identity in norm
+by at most $\eta=(L-1)\epsilon$. For $\eta<1$, the projector
+onto the column span of any submatrix $X_U$ is bounded above by
+$(1-\eta)^{-1}X_U X_U^\dagger$. These are the same support
+projections as above by full rank of the small marginals.
+Averaging over $U$ containing $R$ and bounding $XX^\dagger$ and
+$X_R X_R^\dagger$ on their respective ranges gives
+\[
+ q_t\le\frac{1+\eta}{1-\eta}
+             [\theta+(1-\theta)q_r].
+\]
+Use this for $(t,r)=(5,3)$ and $(3,0)$, adding the two excesses
+$2\eta/(1-\eta)$ to the previous bound $11/30$ for
+$(x_{10}-x_{11})+(x_{12}-x_{13})$. The normalized swap error is
+at most $2^{15}\epsilon/(4/3)^7$. Substitution in the prefix
+estimate yields a bound below $3/5$ by the accompanying rational
+check. The same estimate still gives $H(a,b)< B_{15,3}$ at
+$\epsilon=7\cdot 10^{-8}$. This assertion concerns the overlap near an AME marginal
+profile, not whether tensors with that profile exist.
+
+\paragraph{All finite-field graph testers in a dimension range.}
+For a connected weighted graph on $k\ge3$ sites over a field of
+size $d$, every proper nontrivial cut has rank at least one. Its
+marginal norm is at most $1/d$ and its one-site state is $I/d$.
+In \eqref{eq:profile-swap}, retain all one-site negative terms
+and discard the others. With $b_k=2$ for even $k$ and $1$ for odd
+$k$, the resulting bound is
+\[
+ 2^kH\le b_k+(2^{k-1}-b_k-k)/d.
+\]
+By Bernoulli's inequality this lies strictly below $2^kB_{k,d}$
+as soon as
+\[
+ d>\frac{2^{k-1}-b_k-k+2^{\lfloor k/2\rfloor}\lfloor k/2\rfloor}
+          {2^{\lfloor k/2\rfloor}-b_k}.
+\]
+For a disconnected graph it suffices that the condition hold for
+all components of size at least three. The contracted positive
+operator of a fixed graph input factors across components, regardless
+of the possible entanglement of $b$. A lone vertex costs $1/2$ and a
+weighted single edge costs $(d-1)/(2d)$; for $d>2$ any two lone
+vertices are strictly worse than one such edge. This yields the exact
+paired equality graph shapes in that range, namely disjoint edges
+with at most the one parity singleton.
+\paragraph{Mixed local dimensions.}
+The even-cut profile proof also compares unequal local dimensions
+$d_i\ge5$ with their best paired strategy: the overlap on a pair
+of dimensions $p\le q$ achieves $(1-1/p)/2$ by Bell testers
+supported on $p$ levels, so the mixed paired benchmark is at least
+$B_{n,5}$. Any pure state maximally entangled across each bipartition,
+in the mixed-dimension sense of flatness on the smaller Hilbert
+space, meets the same profile hypothesis. At $n=3$ a smallest
+local dimension gives a positive definite one-site marginal.
+
+In fact, for sorted dimensions $d_1\le\cdots\le d_n$, adjacent
+pairing maximizes the paired benchmark, with $d_1$ left unpaired
+if $n$ is odd. For an even ordered list, its first $2j-1$ entries
+must meet at least $j$ pairs, so the $j$th smallest paired minimum
+is at most its $(2j-1)$th entry. Adjacent pairing saturates all
+these inequalities. In an odd list the $(2j-1)$th entry after
+any deletion is at most the original $2j$th entry; deleting the
+smallest saturates these bounds.
+
+A separate exact calculation handles arbitrary leaf dimensions
+$d_1,\ldots,d_L\ge2$ and a center of dimension $D\ge\prod_i d_i$.
+Fix $a$ maximally entangled between the entire leaf register and a
+subspace of the center. It is a product of Bell vectors $\Omega_i$
+between leaf $i$ and distinct factors of the occupied center.
+Set $q_i=1-1/d_i$, $G=\prod_i q_i$, and $n=L+1$. The contracted
+positive operator for the second tester is the scalar $2^{-n}G$
+outside the occupied center subspace, while inside it is
+\[
+ 2^{-n}\left[
+ G I-\bigotimes_i(d_i^{-1}I-|\Omega_i\rangle\langle\Omega_i|)
+ \right].
+\]
+Indeed the signed sum over subsets not containing the center gives
+$G I$. In the subsets containing the center, a retained leaf gives
+its Bell projection and an omitted leaf gives $I/d_i$ in its
+center factor, with identities elsewhere. Taking their alternating
+sum gives the second term.
+
+Each factor has eigenvalues $-q_i$ and $1/d_i$. To maximize the
+contracted operator, take an odd number of negative factors.
+Use all the Bell lines when $L$ is odd, and when $L$ is even omit
+one smallest-dimension leaf: each additional omission multiplies
+the product ratio by at most $1$. The exact maximum is therefore
+$2^{1-n}G$ for odd $L$, and
+$2^{-n}G/(1-1/\min_i d_i)$ for even $L$. For even $n\ge4$, the
+product of the paired $q_i$ factors is at least $G$ and
+$2^{-n/2}>2^{1-n}$. For odd $n\ge3$, leave a smallest leaf
+unpaired; the remaining paired factors have product at least
+$G/(1-1/\min_i d_i)$ and their prefactor $2^{-(n+1)/2}$ is larger
+than $2^{-n}$. Such unequal-dimensional, maximally entangled
+testers are thus strictly below a paired strategy at every $n\ge3$,
+with no assumption on the other tester.
+
 \begin{thebibliography}{9}\small
 \bibitem{WH}
 R. F. Werner and A. S. Holevo, Counterexample to an
@@ -2813,5 +3034,19 @@ arXiv:2109.11144.
 \bibitem{RainsShadow}
 E. M. Rains, Quantum shadow enumerators, IEEE Trans. Inf. Theory
 45 (1999), 2361--2366.
+\bibitem{Scott}
+A. J. Scott, Multipartite entanglement, quantum-error-correcting
+codes, and entangling power of quantum evolutions,
+\emph{Phys. Rev. A} \textbf{69}, 052330 (2004).
+\bibitem{HuberSeven}
+F. Huber, O. G\"uhne and J. Siewert,
+Absolutely maximally entangled states of seven qubits do not exist,
+\emph{Phys. Rev. Lett.} \textbf{118}, 200502 (2017).
+\bibitem{HuberAME}
+F. Huber, C. Eltschka, J. Siewert and O. G\"uhne,
+Bounds on absolutely maximally entangled states from shadow
+inequalities, and the quantum MacWilliams identity,
+\emph{J. Phys. A} \textbf{51}, 175301 (2018).
+\href{https://arxiv.org/abs/1708.06298}{arXiv:1708.06298}.
 \end{thebibliography}
 \end{document}

@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**187 research paper directories · 43 independent formalizations · 230 indexed projects**
+**188 research paper directories · 43 independent formalizations · 231 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 9 |
+| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 10 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 17 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
@@ -235,10 +235,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (25)
+### Quantum information and mathematical physics (26)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Exact two-copy separable distillation of antisymmetric states](papers/antisymmetric-two-copy-sep/) | Optimal pure-entanglement yield and strict superadditivity; exact SEP success probabilities for all pure targets at equal dimensions and sharp heterogeneous bounds. Not a two-way LOCC claim. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.2.0) | Analytic proof and exact rational replay; no Lean claim. | 🐦‍🔥 **O** |
 | [Antisymmetric states — a fidelity gap to the closure of LOCC](papers/antisymmetric-locc-fidelity-gap/) | A round-independent error bound for the 2009 Chitambar–Duan example and every star-supported source. Exact SEP and one-way LOCC success laws, sharp multi-copy PPT saturation, a full two-copy tradeoff, and optimal expected pure entanglement. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.2.0) | Analytic proof and exact rational replay; no Lean claim. | 🐦‍🔥 **O** |
 | [Exact Bell-ancilla PPT relative entropy](papers/ppt-bell-assistance/) | Exact formula at each ancilla rank, sharp uniform error log(1+1/d), and finite/linear/quadratic convergence regimes. Exact Werner cases and a full-rank qutrit separation. | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/ppt-bell-assistance-v1.1.0) | Analytic proof and exact rational replay; no Lean claim. | 🐦‍🔥 **O** |
 | [Two-qubit relative entropy of entanglement — exact product additivity](papers/two-qubit-ree-additivity/) | SEP additivity classified for every finite product at every rank: at most one factor outside the separable, Bell-diagonal, generalized Horodecki and maximally correlated classes. A pure–mixed product is additive for SEP and PPT but not Rains. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/two-qubit-ree-additivity-v1.2.0) | Analytic proof; exact rational replay of both gap examples. | 🐦‍🔥 **O** |

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-08",
-  "assessment_note": "218 tracked entries rated; 0 tracked Pending. 218 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "219 tracked entries rated; 0 tracked Pending. 219 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 9,
+    "O": 10,
     "E": 4,
     "A": 17,
     "P": 132,
@@ -6041,6 +6041,36 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/RATING.md"
+      ],
+      "assessment_date": "2026-12-09",
+      "assessment_scope": "Analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
+    },
+    "papers/antisymmetric-two-copy-sep": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 93,
+      "dimensions": {
+        "difficulty": 24,
+        "originality": 24,
+        "importance": 16,
+        "reach": 15,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Exact separable two-copy pure-output yield and strict superadditivity, full pure-target success curve at equal dimensions, and unequal-dimension and one-way comparators.",
+      "total": 93,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: a complete finite-block SEP benchmark with strict pure-yield superadditivity in the historical antisymmetric family"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/0811.3739",
+        "https://arxiv.org/abs/quant-ph/0412193",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.2.0",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/RATING.md"
       ],
       "assessment_date": "2026-12-09",
       "assessment_scope": "Analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."

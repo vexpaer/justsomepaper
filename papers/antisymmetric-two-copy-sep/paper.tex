@@ -24,7 +24,9 @@ curve for rank-two pure targets and the success probabilities for
 maximally entangled ranks three and four. The converse combines
 polarized minors of local matrix subspaces, Schatten-norm bounds
 on a pure branch, and block-positive swap functionals. The protocols
-are separable, not asserted implementable by two-way LOCC.
+are separable, not asserted implementable by two-way LOCC. We also
+solve the heterogeneous two-input problem for all local dimensions
+at least three.
 \end{abstract}
 
 \section{Results}
@@ -433,6 +435,121 @@ probability is \(3/(2(d-1)^2)\).
 Finally \(\alpha_d^{\otimes2}\) is a mixture of states of
 Schmidt rank four (products of two singlets), which precludes
 any higher rank exactly under separable filters.
+
+\section{Two unequal antisymmetric inputs}
+The equal-dimension results extend to \(\alpha_d\otimes\alpha_e\)
+for arbitrary \(d,e\ge3\). Let \(D=\min(d,e)\), \(K_0=(d-1)(e-1)\),
+\(v=1-2/D\), \(B=(d+e-2/D)/K_0\), and \(Q=(de-1)/K_0\).
+\begin{theorem}\label{t:unequal}
+The exact probability for a pure rank-two target of concurrence
+\(c>0\) is
+\[
+ \min\left\{1,\frac{B}{c},
+                  \frac{B+vQ}{v+(1+v)c}\right\}. \tag{13}
+\]
+For maximally entangled ranks three and four the probabilities
+are \(3/(2K_0)\) and \(1/K_0\); higher ranks are impossible.
+The exact expected pure entropy in bits is
+\[
+ \begin{cases}
+ (3+\log_2 3)/4,&(d,e)=(3,3),\\
+ 1,&\{d,e\}=\{3,4\},\\
+ 9/10,&\{d,e\}=\{3,5\},\\
+ B,&\text{otherwise}.
+ \end{cases} \tag{14}
+\]
+Every value in (14) is strictly larger than
+\(1/(d-1)+1/(e-1)\).
+\end{theorem}
+\begin{proof}
+View the local supports as subspaces of \(d\)-by-\(e\) matrices.
+The proof with mixed minors works for rectangular matrices:
+injectivity at rank at least three only used three common diagonal
+indices and the corresponding minors. The product-overlap proof
+of (3) still uses just two nonzero singular values. Replace
+\(N_0\) by \(de K_0\), and the totals \((\sum u,\sum R,\sum X)\)
+by \(((de)^2,de,de(d+e))\).
+The unrestricted Cauchy--Schwarz argument now gives
+\(X\ge(2/D)R\) on all leaves. Equations (6), (8) and the
+failure lower bound therefore become
+\(C_1=(X-(2/D)R)/N_0\),
+\(p c+vR_s/N_0\le B\), and
+\((1+c)p\le Q+R_s/N_0\).
+These prove (13) as an upper bound.
+
+For achievability distinguish separately the categories where
+only the first or only the second coordinate agrees. The two
+axis protocols can fill these virtual categories independently:
+the first axis reaches its agreement category with coefficient
+\((d-1)c\) per unit success, the second with coefficient
+\((e-1)c\); opposite-corner filters have coefficient \(K_0 c\)
+only in the both-agree category. The same unscored failure
+construction uses identical local rank-\(D\) maximally entangled
+projectors, scaled as a product effect by \(de\), and independently
+twirled. Write its four virtual coefficients as
+\((f,g_1,g_2,g_{12})\), in the order no agreement, first-only,
+second-only, both. Its raw swap expectations are
+\(X_1=X_2=de/D,\ R=de,\ u=de\), so
+\[
+ f=\frac{2(1-1/D)}{K_0},\qquad
+ g_1=-\frac{1-1/D}{e-1},\qquad
+ g_2=-\frac{1-1/D}{d-1},\qquad g_{12}=1. \tag{15}
+\]
+For example \(X_1=de((e-1)g_1+g_{12})\), which follows on a
+diagonal representative, and survives the twirl. Use coefficient
+\(q\in[0,1]\) for (15) and fill the other three agreement
+categories using the two axis maps and the opposite-corner map.
+Their sum has probability
+\[
+ p(q)=\frac{d+e-1+vq}{K_0c}.
+\]
+The total no-agreement value, including failure, is \(p(q)+qf\).
+If \(p(0)\ge1\), scale the success maps to attain one at \(q=0\).
+If \(p(1)+f\le1\), choose \(q=1\) to attain \(B/c\).
+Otherwise choose the unique \(q\in(0,1)\) where \(p(q)+qf=1\);
+solving gives the third expression in (13). As before all
+leftover virtual coordinates are nonnegative and have a diagonal
+separable representative before twirling.
+
+For rank three and four the proof of Lemma~\ref{l:codes} still
+uses only a two-by-two leading block and one exterior row
+and column at a time. Consequently the same common rectangle
+conclusion holds, and the dimension in the trace-overlap bound
+is \(de\), not \(d^2\). This gives \(r/(K_0(2r-4))\).
+A product matched-plane filter attains the rank-four optimum.
+Omitting opposite corners as in (12) gives counts
+\(3,2(d-1),2(e-1),2K_0\) in the four agreement categories,
+so raw weight \(1/(2K_0)\) attains the rank-three optimum.
+Products of two rank-two singlets still bound the input Schmidt
+number by four.
+
+For the expected entropy, choose any supporting slope
+\(t\in[\log_2(3/2),1]\) of \(J\) at rank two, and put
+\(b=\max\{0,3t-2-(4t-2)/D\}\).
+On each leaf use the cost
+\[
+ t\,u/N_0+(1-2t)p+bR/N_0 .
+\]
+For scored leaves it dominates \(pH\) by (3) and the supporting
+line. On the others it is nonnegative: use \(u\ge R\),
+\(X\ge2R/D\), and the nonnegative coefficients of \(u,X\)
+after substituting \(p=(u-X+R)/N_0\). Thus
+\[
+ {\rm yield}\le 1+t\!\left(\frac{de}{K_0}-2\right)+\frac{b}{K_0}.
+\]
+For \(d=e=3\) take \(t=\log_2(3/2)\); the attaining
+two-rank construction was given above. For \(\{d,e\}=\{3,4\}\)
+the bound is one, and (13) attains one at a Bell target.
+For \(\{d,e\}=\{3,5\}\) take \(t=4/5\), giving \(9/10\),
+also attained by (13) at a Bell target. In every other case
+take \(t=1\) to obtain \(B\); at \(c=1\) the \(q=1\)
+construction is feasible since \(B+f\le1\). The latter
+inequality is equivalent to
+\((d-2)(e-2)-5+4/D\ge0\), valid for both dimensions at least four,
+and for one dimension three and the other at least six.
+The strict comparisons with the single-copy sum are immediate
+from the formulas.
+\end{proof}
 
 \section{One-way comparison with any number of copies}
 \begin{proposition}

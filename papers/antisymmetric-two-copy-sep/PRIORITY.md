@@ -43,3 +43,7 @@ the rank-two target curve, or the polarized-minor common-code
 converse. The experimentally meaningful asymptotic distinction
 and the closure gap belong to their respective earlier or
 companion papers, not to the present novelty claim.
+
+Version 1.1.0 also handles arbitrary unequal dimensions at least
+three, including the two asymmetric small-dimension exceptions.
+Searches did not identify a previous such two-input formula.

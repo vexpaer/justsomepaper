@@ -64,3 +64,37 @@ for d in range(3,9):
 assert vecadd((Q(2,3),Q(2,3),0),(Q(1,12),0,Q(1,3)),(Q(1,4),Q(1,3),Q(2,3)))==(1,1,1)
 assert Q(2,3)+Q(1,12)==Q(3,4)
 print("Exact arithmetic: rank-three rectangle counts and complete qutrit two-rank instrument.")
+
+def heterogeneous(d,e,c):
+    D=min(d,e); K=(d-1)*(e-1)
+    v=1-Q(2,D); B=Q(d+e,D)*D/K-Q(2,D*K); Z=Q(d*e-1,K)
+    f=2*(1-Q(1,D))/K
+    g=(f,-(1-Q(1,D))/(e-1),-(1-Q(1,D))/(d-1),Q(1))
+    p0=Q(d+e-1,K)/c; p1=B/c
+    if p0>=1:
+        q=Q(0); scale=1/p0
+    else:
+        q=Q(1) if p1+f<=1 else (1-p0)/(v/(K*c)+f)
+        scale=Q(1)
+    assert 0<=q<=1 and 0<scale<=1
+    a1=scale*(1-q*g[1])/((d-1)*c)
+    a2=scale*(1-q*g[2])/((e-1)*c)
+    b=scale*(1-q)/(K*c)
+    p=a1+a2+b
+    coverage=vecadd((p,(d-1)*c*a1,(e-1)*c*a2,K*c*b),mul(q,g))
+    assert all(0<=x<=1 for x in coverage)
+    assert p==min(1,B/c,(B+v*Z)/(v+(1+v)*c))
+    return p
+
+for d in range(3,19):
+    for e in range(3,19):
+        for j in range(1,35):
+            heterogeneous(d,e,Q(j,34))
+        if (d,e)==(3,3):
+            continue
+        D=min(d,e); K=(d-1)*(e-1)
+        t=Q(4,5) if set((d,e))=={3,5} else Q(1)
+        if set((d,e))=={3,4}: t=Q(3,5)
+        b=max(Q(0),3*t-2-(4*t-2)/D)
+        assert heterogeneous(d,e,Q(1))==1+t*(Q(d*e,K)-2)+b/K
+print("Exact arithmetic: unequal-dimension rank-two curves and all Bell-yield cases.")

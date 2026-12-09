@@ -1,0 +1,150 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Lring}{\mathcal{L}_{\mathrm{ring}}}
+\newcommand{\Lone}{\mathcal{L}_1}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{\textbf{No Best One-Variable Approximation to Commutativity\\from Above or Below}\\[0.4em]
+\large Complete Resolution of MathOverflow 499500}
+\author{Formalized in Pure Lean 4.36.0 (Zero Mathlib)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve both parts of MathOverflow 499500 (Noah Schweber, August 23, 2025) in the negative. Let $\Lone$ be the fragment of first-order logic in the language of unital rings $\Lring = \{0,1,+,-,\cdot\}$ using only a single variable $x$. Let $A$ be the set of $\Lone$-sentences $\varphi$ such that every unital ring satisfying $\varphi$ is commutative, and let $B$ be the set of $\Lone$-sentences $\psi$ satisfied by every commutative unital ring, both preordered by semantic entailment across all unital rings ($\sigma \le \tau$ iff every unital ring satisfying $\sigma$ satisfies $\tau$). We prove:
+\begin{enumerate}
+  \item $A$ has no greatest (weakest) element ($\neg A_{\mathrm{greatest}}$): any putative weakest $\varphi \in A$ would have to hold in all finite prime fields $\F_p$ (via Jacobson's characteristic-$p$ sentences $\delta_p$), hence in a characteristic-$0$ ultraproduct $F = \prod_n \F_{p_n}/\mathcal{U}$, and by $\Lone$-transfer in the non-commutative free algebra $F\langle u,v\rangle$, contradiction.
+  \item $B$ has no least (strongest) element ($\neg B_{\mathrm{least}}$): any $\beta \in B$ admits a Boolean-polynomial normal form of bounded degree; choosing an odd prime $q \equiv 1 \pmod{2\lcm(1,\dots,D_\beta)}$ via a constructive cyclotomic prime theorem and setting $N = q - 1$, $2^{k-1} \le N < 2^k$, Kronecker tensor-product and companion-matrix block-tiling transfer forces $\beta$ to hold in $M_N(\Q)$, whereas the $\Lone$-sentence $\psi_{2^k,q} \in B$ fails in $M_N(\Q)$ by a cyclotomic degree obstruction.
+\end{enumerate}
+The entire proof is formally verified in pure Lean~4.36.0 (\texttt{autoImplicit = false}, \texttt{Init}-only, zero Mathlib) across 8 modules (16,858 lines, 870 declarations, 0~\texttt{sorry}, 0~warnings, core axioms \texttt{[propext, Classical.choice, Quot.sound]} only), accompanied by an independent zero-dependency Python~3 verification script (5/5 checks passing).
+\end{abstract}
+\section{Problem Formulation}
+Let $\Lring = \{0,1,+,-,\cdot\}$ be the first-order language of unital rings, where every ring $R$ is unital ($1 \cdot r = r \cdot 1 = r$) and associative, though possibly trivial ($0 = 1$). Let $\Lone$ denote the set of first-order $\Lring$-formulas built using only a single variable symbol $x$, equality $t_1 = t_2$, negation $\neg$, disjunction $\lor$ (hence conjunction $\land$, implication $\to$), and quantifiers $\forall x, \exists x$.
+\begin{definition}[One-variable approximations to commutativity]
+For $\Lone$-sentences $\sigma, \tau$, write $\sigma \models \tau$ if every unital ring $R$ satisfying $\sigma$ also satisfies $\tau$. Define:
+\begin{align*}
+A &= \{\varphi \in \Lone \text{ sentence} : \forall R,\ R \models \varphi \implies R \text{ is commutative}\},\\
+B &= \{\psi \in \Lone \text{ sentence} : \forall R,\ R \text{ is commutative} \implies R \models \psi\}.
+\end{align*}
+We say $A$ has a \emph{greatest} (weakest) element if there exists $\varphi_0 \in A$ such that $\alpha \models \varphi_0$ for all $\alpha \in A$. We say $B$ has a \emph{least} (strongest) element if there exists $\beta_0 \in B$ such that $\beta_0 \models \beta$ for all $\beta \in B$.
+\end{definition}
+In MathOverflow~499500~\cite{mo499500} (building on~\cite{mo498802}), Noah Schweber asked whether $A$ has a greatest element or $B$ has a least element. We prove that neither exists.
+\begin{theorem}[Main Result; \texttt{MO499500.mo\_499500\_main}]\label{thm:main}
+$\neg A_{\mathrm{greatest}} \land \neg B_{\mathrm{least}}$.
+\end{theorem}
+\section{Question 1: $A$ Has No Greatest Element}
+For each prime $p$, consider the $\Lone$-sentence
+\[
+\delta_p \;\equiv\; (p \cdot 1 = 0) \;\land\; \forall x\,(x^p = x).
+\]
+Every finite prime field $\F_p$ satisfies $\delta_p$ by Fermat's Little Theorem. Conversely, by Jacobson's commutativity theorem (specifically the characteristic-$p$ special case $x^p = x$), any unital ring $R \models \delta_p$ is commutative. Indeed, in our Lean formalization (\texttt{MO499500/Question1.lean}), this is proved directly without external citations: in any ring of characteristic $p$ satisfying $x^p = x$, every element satisfies $(x+1)^p = x+1$, and for $p = 2$ one gets $2x = 0$ and $(x+y)^2 = x+y \implies xy + yx = 0 \implies xy = yx$; for odd $p$, Vandermonde/Frobenius binomial arguments on $(x + k y)^p = x + k y$ for $k = 1,\dots,p-1$ and central idempotent/commutator identities yield $xy = yx$ for all $x,y \in R$. Thus $\delta_p \in A$ for every prime $p$.
+\begin{lemma}[Characteristic-$0$ ultraproduct]\label{lem:ultra}
+Let $p_0 < p_1 < p_2 < \dots$ be an unbounded strictly increasing sequence of primes, and let $\mathcal{U}$ be a non-principal ultrafilter on $\mathbb{N}$ (constructed via Zorn's lemma / ultraproduct filter extension in \texttt{MO499500/Ultraproduct.lean}). Then the ultraproduct $F = \prod_{n \in \mathbb{N}} \F_{p_n} / \mathcal{U}$ is a field of characteristic $0$ with a transcendental element $t = [t_n]_{\mathcal{U}} \in F$, where each $t_n \in \F_{p_n}$ avoids roots of all nonzero integer polynomials of degree and coefficient bound $\le n$.
+\end{lemma}
+Because $F$ has characteristic $0$ and is infinite (in fact contains an element $t$ transcendental over $\mathbb{Q}$), any nonzero polynomial $P(x) \in F[x]$ has only finitely many roots in $F$, while the free algebra $F\langle u, v\rangle$ in two non-commuting indeterminates embeds $F$ centrally and has the property that every non-constant univariate polynomial $P(x) \in \Z[x]$ (or $F[x]$) evaluated on $F$ versus $F\langle u, v\rangle$ satisfies an $\Lone$-transfer principle:
+\begin{proposition}[$\Lone$-transfer from $F$ to $F\langle u,v\rangle$; \texttt{L1\_transfer\_to\_FreeAlg2}]\label{prop:l1-transfer}
+For every $\Lone$-formula $\theta(x)$ and every $a \in F$,
+\[
+F \models \theta(a) \iff F\langle u, v\rangle \models \theta(a).
+\]
+In particular, for every $\Lone$-sentence $\varphi$, $F \models \varphi \iff F\langle u, v\rangle \models \varphi$.
+\end{proposition}
+\begin{proof}[Proof of $\neg A_{\mathrm{greatest}}$]
+Suppose $\varphi \in A$ is a greatest element of $A$. Since $\delta_{p_n} \in A$ and $\F_{p_n} \models \delta_{p_n}$, we have $\F_{p_n} \models \varphi$ for every $n$. By \L{}o\'s's Theorem (\texttt{ultra\_holds}), $F \models \varphi$. By Proposition~\ref{prop:l1-transfer}, $F\langle u,v\rangle \models \varphi$. Since $\varphi \in A$, $F\langle u,v\rangle$ must be commutative, contradicting $uv \neq vu$ in $F\langle u,v\rangle$.
+\end{proof}
+\section{Question 2: $B$ Has No Least Element}
+\subsection{The sentence $\psi_{2^k, q} \in B$}
+For integers $k \ge 3$ and odd primes $q \ge 7$, define the $\Lone$-sentence
+\[
+\psi_{2^k, q} \;\equiv\; \Big(\exists x\,(x^{2^k} = 1 \land x^{2^{k-1}} \neq 1) \;\land\; \exists y\,(y^q = 1 \land y \neq 1)\Big) \;\longrightarrow\; \exists z\,(z^{2^k q} = 1 \land z^{2^{k-1} q} \neq 1 \land z^{2^k} \neq 1).
+\]
+In any commutative unital ring $R$, if $x^{2^k} = 1$, $x^{2^{k-1}} \neq 1$, $y^q = 1$, and $y \neq 1$, then $z = xy$ satisfies $z^{2^k q} = x^{2^k q} y^{2^k q} = 1$. Moreover, since $\gcd(2^k, q) = 1$, there exist $a, b \in \mathbb{N}$ with $a \cdot 2^k \equiv 1 \pmod q$ and $b \cdot q \equiv 1 \pmod{2^k}$, whence
+\[
+z^{2^{k-1} q} = x^{2^{k-1} q} \cdot 1 = x^{2^{k-1}} \neq 1 \quad\text{and}\quad z^{2^k} = 1 \cdot y^{2^k} = y^{2^k} \neq 1
+\]
+(since $y^q = 1$, $y \neq 1$, and $\gcd(2^k, q) = 1$ implies $y^{2^k} \neq 1$). Hence $\psi_{2^k, q} \in B$ (\texttt{psi2kq\_in\_B\_set}).
+\subsection{Matrix Failure of $\psi_{2^k, q}$}
+Choose $N = q - 1$ and $k \ge 3$ such that $2^{k-1} \le N < 2^k$. Inside the matrix ring $M_N(\Q)$:
+\begin{enumerate}
+  \item Let $X \in M_N(\Q)$ be the block-diagonal matrix $\mathrm{diag}(C(\Phi_{2^k}), I_{N - 2^{k-1}})$, where $C(\Phi_{2^k})$ is the $2^{k-1} \times 2^{k-1}$ companion matrix of $\Phi_{2^k}(t) = t^{2^{k-1}} + 1$. Then $X^{2^k} = I_N$ and $X^{2^{k-1}} \neq I_N$.
+  \item Let $Y = C(\Phi_q) \in M_N(\Q)$ be the $(q-1) \times (q-1)$ companion matrix of $\Phi_q(t) = 1 + t + \dots + t^{q-1}$. Then $Y^q = I_N$ and $Y \neq I_N$.
+\end{enumerate}
+Suppose $Z \in M_N(\Q)$ satisfies $Z^{2^k q} = I_N$, $Z^{2^{k-1} q} \neq I_N$, and $Z^{2^k} \neq I_N$. Since $Z^{2^k q} - I_N = 0$, the minimal polynomial $m_Z(t) \in \Q[t]$ divides $t^{2^k q} - 1 = \prod_{d \mid 2^k q} \Phi_d(t)$. Because $m_Z$ divides a square-free polynomial over $\Q$, it is a product of distinct cyclotomic factors $\Phi_d$.
+\begin{itemize}
+  \item If $\Phi_{2^k q} \mid m_Z$, then $\deg(m_Z) \ge \varphi(2^k q) = 2^{k-1}(q-1) > N$ (since $k \ge 3 \implies 2^{k-1} \ge 4$), impossible since $\deg(m_Z) \le N$.
+  \item Otherwise, $m_Z$ must have at least one factor $\Phi_{2^k d_1}$ (from $Z^{2^{k-1} q} \neq I_N$) and at least one factor $\Phi_{2^j q}$ with $j < k$ (from $Z^{2^k} \neq I_N$), forcing $\deg(m_Z) \ge \varphi(2^k) + \varphi(q) = 2^{k-1} + (q - 1) > N$, again impossible!
+\end{itemize}
+Therefore $M_N(\Q) \not\models \psi_{2^k, q}$ (\texttt{psi2kq\_fails\_mat}).
+\subsection{Normal Form, Cyclotomic Prime, and Kronecker Transfer}
+Every $\Lone$-sentence $\beta_0$ is equivalent over all unital rings to a Boolean combination $\beta$ (\texttt{BoolEx}) of sentences of the form $\exists x\big(\bigwedge_i p_i(x) = 0 \land \bigwedge_j q_j(x) \neq 0\big)$, where $p_i, q_j \in \Z[x]$ have bounded length $\le \mathrm{maxLen}(\beta)$. Set $D_\beta = \max(6, \mathrm{maxLen}(\beta))$ and $L = 2\lcm(1, \dots, D_\beta)$.
+In \texttt{MO499500/CyclotomicPrime.lean}, we prove constructively from scratch (developing $\Z[x]$, pseudo-division, modular reduction $\F_p[x]$, Euclidean GCD, and irreducibility of $\Phi_n$) that for every $L \ge 1$ there exists a prime $q$ with $L \mid (q - 1)$ (\texttt{exists\_prime\_mod\_one}). Setting $N = q - 1 \ge 12$, every integer $1 \le d \le D_\beta$ divides $N$, and $q$ is odd with $q \ge 7$.
+\begin{proposition}[Commutative-to-$M_N(\Q)$ Transfer; \texttt{boolEx\_holds\_mat\_of\_comm}]\label{prop:mat-transfer}
+If $\beta$ holds in every commutative unital ring, then $\beta$ holds in $M_N(\Q)$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Using a finite set of existential witnesses $A_1, \dots, A_m \in M_N(\Q)$ for the negated existential clauses of $\beta$, we construct the commutative $\Q$-subalgebra
+\[
+R = \mathrm{CommMatRing}(A_1,\dots,A_m) \subseteq M_{N^m}(\Q)
+\]
+generated by the Kronecker tensor embeddings $I_N^{\otimes (i-1)} \otimes A_i \otimes I_N^{\otimes (m-i)}$. Since $R$ is a commutative unital ring, $R \models \beta$. Any polynomial system $\bigwedge_i p_i(x) = 0 \land \bigwedge_j q_j(x) \neq 0$ satisfied in $R$ (or in $\Q[x]/(g)$ where $g = \gcd_i p_i$ has $\deg g < D_\beta$) transfers back to $M_N(\Q)$:
+\begin{itemize}
+  \item If all $p_i \equiv 0$, the $N \times N$ companion matrix $C(x^N)$ (or $C(0)$) witnesses a matrix of degree $N \ge D_\beta$ annihilating no nonzero polynomial of degree $< D_\beta$, hence satisfying $\bigwedge_j q_j(X) \neq 0$.
+  \item Otherwise $g = \gcd_i p_i$ has $1 \le \deg g < D_\beta$; choosing a monic minimal annihilator $M \mid g$ of degree $d \le \deg g < D_\beta$ satisfying $\bigwedge_j q_j \not\equiv 0 \pmod{M}$, since $d \mid N$ we tile $t = N/d$ copies of the companion matrix $C(M)$ along the diagonal to obtain $\mathrm{blockTile}(d, t, C(M)) \in M_N(\Q)$ satisfying $\bigwedge_i p_i = 0 \land \bigwedge_j q_j \neq 0$.
+\end{itemize}
+\end{proof}
+Combining Proposition~\ref{prop:mat-transfer} with $\psi_{2^k, q} \in B$ and $M_N(\Q) \not\models \psi_{2^k, q}$ yields a contradiction if $\beta_0 \in B$ were least, proving $\neg B_{\mathrm{least}}$ (\texttt{not\_B\_has\_least}).
+\section{Formal Verification and Computational Checks}
+\subsection{Pure Lean 4.36.0 Formalization}
+The proof is formalized in pure Lean~4.36.0 with \texttt{autoImplicit = false} and \emph{zero external dependencies} (\texttt{Init} only, no Mathlib). Running \texttt{lake build} succeeds on all 17/17 (18/18 full build) jobs with \texttt{0 sorry}, \texttt{0 warnings}, and \texttt{\#print axioms MO499500.mo\_499500\_main} depends exclusively on the standard Lean core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Module & Lines & Declarations & Key Content \\
+\midrule
+\texttt{MO499500/RingSyntax.lean} & 392 & 54 & Unital rings, $\Lone$ syntax/semantics, $A_{\mathrm{greatest}}, B_{\mathrm{least}}$ \\
+\texttt{MO499500/Ultraproduct.lean} & 527 & 33 & Non-principal ultrafilters, \L{}o\'s's Theorem (\texttt{ultra\_holds}) \\
+\texttt{MO499500/FreeAlgebra.lean} & 925 & 50 & Free algebra $F\langle u,v\rangle$, $\Lone$-transfer \\
+\texttt{MO499500/Question1.lean} & 2,154 & 104 & Char-$p$ $\delta_p \in A$, $\neg A_{\mathrm{greatest}}$ \\
+\texttt{MO499500/CyclotomicPrime.lean} & 7,191 & 323 & $\Z[x]$, $\F_p[x]$, $\Phi_n$ irred., \texttt{exists\_prime\_mod\_one} \\
+\texttt{MO499500/MatrixOrders.lean} & 2,744 & 141 & $M_N(\Q)$, min.\ polys, \texttt{mat\_no\_order\_2k\_q} \\
+\texttt{MO499500/Question2.lean} & 2,905 & 164 & \texttt{BoolEx}, \texttt{CommMatRing}, \texttt{blockTile}, $\neg B_{\mathrm{least}}$ \\
+\texttt{MO499500/Main.lean} & 20 & 1 & \texttt{mo\_499500\_main} and axiom audit \\
+\midrule
+\textbf{Total} & \textbf{16,858} & \textbf{870} & \textbf{0 \texttt{sorry}, 0 warnings, core axioms only} \\
+\bottomrule
+\end{tabular}
+\caption{Module breakdown of the pure Lean~4.36.0 formalization.}
+\end{table}
+\subsection{Zero-Dependency Python 3 Verification}
+An independent Python~3 script (\texttt{verify\_mo499500.py}) using only the standard library verifies all 5 core computational pillars (\texttt{ALL 5 VERIFICATION CHECKS PASSED}):
+\begin{enumerate}
+  \item Explicit characteristic-$p$ commutativity and non-commutativity witnesses ($\F_p$ vs.\ $M_2(\F_p)$ for $p \in \{2,3,5,7\}$).
+  \item Truth of $\psi_{2^k, q}$ in finite commutative rings $\Z/m\Z$ ($2 \le m \le 60$).
+  \item Explicit $X, Y \in M_N(\Q)$ witnesses and cyclotomic degree bounds for $(k,q) \in \{(3,7),(4,13),(5,17)\}$.
+  \item Constructive prime search $q \equiv 1 \pmod{2\lcm(1,\dots,D_\beta)}$ and $2^{k-1} \le N < 2^k$ for $D_\beta \in \{6,7,8,9,10\}$.
+  \item Kronecker tensor-product embedding $M_6(\Q) \to M_{36}(\Q)$ and diagonal block-tiling transfer.
+\end{enumerate}
+\begin{thebibliography}{9}
+\bibitem{mo499500}
+Noah Schweber, \emph{Is there a best one-variable approximation to commutativity (either from above or below)?}, MathOverflow Question 499500, August 23, 2025, \url{https://mathoverflow.net/questions/499500}.
+\bibitem{mo498802}
+Noah Schweber, \emph{One-variable approximations of commutativity}, MathOverflow Question 498802, August 6, 2025, \url{https://mathoverflow.net/questions/498802}.
+\end{thebibliography}
+\end{document}

@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Werner--Holevo Tensor-Power Norms\\ Through Ten Copies and Sharp Higher-Power Limits}
+\title{Exact Werner--Holevo Tensor-Power Norms\\ and Higher-Power Bounds}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -30,10 +30,11 @@ exact rational Gram certificates. For the seventh, ninth, and tenth
 powers, rational positivity charts join the finite-dimensional
 certificates to a uniform tail. The verifiers check the coefficient
 identities and the required positivity without relying on numerical
-optimization. For the eleventh and twelfth powers we also prove
-the sharp dimension-free overlap bound \(1/64\) and the exact
-paired formulas in all sufficiently large dimensions. We do not
-claim a formula at arbitrary copy counts.
+optimization. The twelfth power has the same exact paired formula in every local
+dimension. At eleven and fourteen copies we prove sharp
+dimension-free overlap bounds of \(1/64\) and \(1/128\), and
+exact paired formulas in all sufficiently large dimensions. The
+thirteenth power and the arbitrary-copy problem remain open here.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -1034,6 +1035,211 @@ at most \(16d^4(d-1)^4\). These are bounds on distributed
 concurrence, not on the isolated highest sector \(S_n\).
 Bell-pair products attain the concurrence bounds; related
 correlation-sector results \cite{EltschkaSiewert} optimize a different objective.
+
+\section{Full dimensional coverage for the twelfth power}
+At twelve copies, the paired formula can be certified at every
+dimension, not only in the eventual tail. Set \(y=2/(d-1)\).
+Independent rational point certificates handle all integers
+\(4\le d\le28\). The remaining \(d\ge29\) have
+\(0<y\le1/14\). Forty-one relative Gram charts form a connected
+cover of
+\[
+ [0,9694369/134217728]\supseteq[0,1/14].
+\]
+In each chart the uncorrected Gram is affine between two strictly
+positive endpoint Grams. The checker interpolates the orbit
+pencil from integer evaluations at \(0,1,\dots,24\). These
+evaluations determine it exactly: in a regular block the degree
+is at most \(12\) plus the two attached kernel exponents, and
+in a transpose block a Schur entry with exterior rank \(r\)
+and indices \(i,j\) has degree at most
+\(12+r+\min(i,j)\) plus those exponents.
+The maximal degree of the supplied pencil is 24.
+The target polynomial is evaluated separately from its
+permutation trace formula.
+
+The rational comparison for the selected full-rank minor is a
+componentwise Neumann bound, valid uniformly throughout each
+chart. Its residual correction is bounded by a diagonal row-sum
+majorant in the relative Gram blocks, with strict positive
+definiteness checked at both ends. The local compatibility
+identities ensure that solving the minor solves the entire
+207-row system. Each independent point replay checks those
+same 207 equations and 331 positive rational blocks.
+The qubit rank-one calculation and the known qutrit formula
+cover \(d=2,3\). Hence
+\[
+ \nu_\infty(\Phi_d^{\otimes12})=\frac{64}{d^6(d-1)^6}
+ \qquad(d\ge2).
+\]
+
+\section{The fourteenth-power endpoint and tail}
+At fourteen copies, the even orbit index has 353 classes.
+A rational Gram certificate on the Bell-pair face uses 514
+strictly positive blocks. Its exact identity gives the sharp
+dimension-free overlap \(1/128\), attained in the limit by seven
+Bell pairs. The local compatibility theorem applies to the
+compressed kernel rows, and a nonzero minor modulo \(1000003\)
+certifies that the endpoint rank is 352. Hence the same affine
+minor extends to sufficiently small \(y>0\), giving
+\[
+ \nu_\infty(\Phi_d^{\otimes14})=\frac{128}{d^7(d-1)^7}
+ \quad\text{for all sufficiently large }d .
+\]
+No all-dimension claim is made at this copy count, and this does
+not resolve the thirteenth power or the unrestricted
+arbitrary-copy optimization problem.
+
+\section{The local geometry of the paired strategies}
+The next result is local; in particular it does not extend the
+unrestricted global theorem to arbitrary copy counts.
+Put \(\beta=(d-1)/(2d)\), \(q=1/(d-1)\), and \(r=(1-q)/2\),
+and suppose \(d\ge3\).
+On a pair of sites, write \(e=\operatorname{vec}(I)/\sqrt d\)
+and \(R=P_-^{\otimes2}\), with the two tester bundles grouped.
+The partial matrix elements of \(R\) are
+\[
+ B=(I\otimes\langle e|)R(I\otimes|e\rangle)
+   =\tfrac14\bigl((1-2/d)I+ee^*\bigr),\qquad
+ C=\tfrac12 ee^{\mathsf T}-\tfrac1{2d}T,
+\]
+where \(x^{\mathsf T}Cy=\langle ee|R|xy\rangle\) and \(T\) transposes
+the matrix represented by a vector. These formulas follow by
+expanding the two swaps. Both matrices have eigenvalue \(\beta\)
+on \(e\). On its orthogonal complement, \(B/\beta=rI\) and
+\(C/\beta\) has eigenvalues \(+q\) on skew matrices and
+\(-q\) on symmetric traceless matrices.
+
+For even \(2m\), take \(u=e^{\otimes m}\) and use projective tester
+coordinates \((u+x)/\sqrt{1+\|x\|^2}\) and
+\((u+y)/\sqrt{1+\|y\|^2}\), where \(x,y\perp u\).
+Writing \(F=\beta^m\), \(B_m=B^{\otimes m}\), and
+\(C_m=C^{\otimes m}\), the quadratic term is
+\[
+ \langle x+y,B_m(x+y)\rangle+
+ 2\operatorname{Re}(x^{\mathsf T}C_my)
+ -F(\|x\|^2+\|y\|^2).
+\]
+After division by \(F\), its real eigenvalues in the sector
+with \(k\) excited pair factors are \((r^k-1)\pm(r^k\pm q^k)\).
+At \(k=1\), the kernel is the common real-skew or
+imaginary-symmetric-traceless tangent to the Bell unitary orbit,
+with \(x=y\). All other directions are negative, since
+\(2r+q=1\) and \(2r^k+q^k<1\) for \(k\ge2\).
+
+For odd \(2m+1\), take \((u\otimes e_0,u\otimes e_1)\) as
+the reference tester pair. Expand the two perturbations as
+\((X_j)_j\) and \((Y_j)_j\) in the singleton basis. The quadratic term is
+\[
+\begin{split}
+ &\frac12\sum_{j\ne1}\langle X_j,B_mX_j\rangle
+ +\frac12\sum_{j\ne0}\langle Y_j,B_mY_j\rangle+
+ \operatorname{Re}\langle X_0,B_mY_1\rangle\\
+ &\quad+\operatorname{Re}(X_0^{\mathsf T}C_mY_1-X_1^{\mathsf T}C_mY_0)
+ -\frac F2(\|X\|^2+\|Y\|^2).
+\end{split}
+\]
+The aligned block \((X_0,Y_1)\) has half the even eigenvalues
+and \(k\ge1\) in the coordinate gauges. The crossed block
+has eigenvalues \((-1\pm q^k)/2\) after division by \(F\).
+Its \(k=0\) kernel rotates the orthogonal singleton frame within
+its plane. All other singleton coordinates have eigenvalue
+\((r^k-1)/2\), with \(k=0\) corresponding to moving that plane.
+Thus the Hessian kernel in the full product-tester domain,
+in either parity, is exactly the local-unitary orbit tangent.
+This gives strict local maximality modulo the orbit.
+
+For an explicit neighborhood, select the orbit representative
+maximizing the product of its two absolute tester overlaps.
+The inhomogeneous projective displacement then lies normally
+to the orbit, by the first variation of the logarithm of those
+overlaps. Let \(t\) be its norm and let \(\gamma>0\) be the normal
+quadratic gap after division by \(F\). The norm of the linear
+projected displacement is at most \(\sqrt{2F}\,t\), and that of
+the quadratic one is at most \(t^2/2\). After subtracting the
+reference value times the exact projective normalization,
+the residual numerator is bounded above by
+\(-F\gamma t^2+\sqrt{2F}\,t^3+t^4/4\).
+It is at most \(-F\gamma t^2/2\) for
+\(0<t\le\gamma\sqrt F/8\).
+
+\section{A sharp structured all-copy bound at dimension four}
+Identify each four-dimensional site with two internal qubits.
+If \(Y\) is Pauli \(Y\) and \(J=Y\otimes Y\), the complex
+skew-symmetric matrices form the span of
+\(J(P\otimes I)\) and \(J(I\otimes P)\) for \(P\in\{X,Y,Z\}\).
+Indeed \(P^{\mathsf T}Y=-YP\), and these six orthogonal
+matrices have Hilbert--Schmidt norm two.
+Consequently the separable overlap at \(n\) copies is \(4^{-n}\)
+times the maximal squared Pauli coefficient sum over strings
+having exactly one nonidentity internal qubit at every site.
+This is an exact reformulation of the unrestricted quantity.
+
+\begin{theorem}
+In this Pauli representation, if one tester is a product of
+independent GHZ stabilizer states on any partition of the \(2n\)
+internal qubits, the other tester may be arbitrary: the Pauli
+sum is at most \(6^{\lfloor n/2\rfloor}2^{n\bmod2}\), and this is
+sharp. The same bound holds for two product testers on a common
+partition whose block vectors lie in
+\(\operatorname{span}\{|0^m\rangle,|1^m\rangle\}\).
+\end{theorem}
+
+\begin{proof}
+Make a multigraph whose vertices are the GHZ blocks and whose
+edges are the sites: orient each edge to its occupied internal
+qubit. A loop has two distinct orientation choices and contributes
+one to the selected degree in either case. A block of size \(m\)
+with target parity \(\sigma\) contributes the number of Pauli
+words on a given support of size \(k\),
+\[
+ f_{m,\sigma}(k)=\boldsymbol 1_{k\equiv\sigma\pmod2}
+             +2^{m-1}\boldsymbol 1_{k=m}.
+\]
+The first term counts the unique Z-only word, and the second
+counts the full-support X/Y words with the required parity.
+
+Expand the weighted orientation sum by the set \(H\) of vertices
+where the second term is used. Then \(H\) is independent and
+loop-free and all incident edges are forced inward. On a connected
+component \(C\) of the remaining multigraph the ordinary parity
+conditions have either no solution or \(2^{|E(C)|-|V(C)|+1}\)
+solutions, by binary incidence rank. They are consistent precisely
+when \(|E(C)|\equiv\sum_{v\in C}\sigma_v\pmod2\). Including the
+heavy factors, the contribution is therefore
+\(2^{n-|V|+c(G-H)}\) when consistent. Dropping the parity condition,
+the summed factor \(2^{c(G-H)}\) counts three-colorings:
+the independent set has color zero, and the components of its
+complement have signs \(+,-\). Given a parent color on a spanning
+tree, a child has exactly two choices. A component with \(E\ge2\)
+consequently contributes at most \(3\,2^{E-1}\).
+Single-edge components, including loops, have contribution
+at most two by inspection. Multiplying gives the stated bound,
+attained on double parallel links and an ordinary singleton edge
+if necessary.
+
+To permit different vectors in a common repetition-code block,
+write their amplitudes as \((\alpha,\beta)\) and \((\gamma,\delta)\).
+The squared coefficient sum on a support of size \(k\) equals
+\(u+(-1)^k v+2^m(1-u)\boldsymbol 1_{k=m}\), where
+\(u=|\alpha\gamma|^2+|\beta\delta|^2\) and
+\(v=2\operatorname{Re}(\overline\alpha\gamma\beta\overline\delta)\).
+The X/Y cross terms cancel in pairs. As \(|v|\le\min(u,1-u)\),
+multilinearity reduces to the four extreme signature choices:
+the two parity signatures, a split into unrestricted singletons,
+or a split into forced occupied singletons of weight two.
+
+Finally, fix a GHZ-block stabilizer tester. The operator obtained
+by summing its Pauli conjugates is diagonal in its stabilizer
+orbit basis, so the arbitrary tester may be chosen from that
+basis. The desired sum then counts a Pauli coset. A block coset
+with no computational flips changes only the ordinary parity.
+A nontrivial flip mask \(D\) or its complement is forced, with
+respective coefficient \(2^{|D|-1}\) or \(2^{m-|D|-1}\).
+This is a half-half mixture of two singleton splittings,
+each forcing precisely its mask with weight two per forced
+qubit. The preceding orientation bound applies to every term.
+\end{proof}
 
 \begin{thebibliography}{9}\small
 \bibitem{WH}

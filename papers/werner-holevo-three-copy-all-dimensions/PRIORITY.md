@@ -123,3 +123,12 @@ orthogonal-plane averaging, and a local contraction identity
 gives a structural continuation criterion valid at arbitrary
 copy count when the strict endpoint and rank hypotheses are met.
 The criterion does not assert those hypotheses for every copy count.
+
+Version 1.11.0 verifies exact dimensional coverage at twelve copies
+and proves the sharp dimension-free overlap 1/128 at fourteen copies,
+with an exact paired formula in the large-dimension tail. Searches
+for the twelfth and fourteenth powers, their paired formula, and
+the relevant separable overlap did not find the corresponding upper
+bounds in the literature surveyed. This is a provisional novelty
+judgment and does not claim an exhaustive priority search. The
+thirteenth power and arbitrary-copy formula remain open here.

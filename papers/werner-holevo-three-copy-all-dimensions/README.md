@@ -1,4 +1,4 @@
-# Exact Werner–Holevo Tensor-Power Norms Through Ten Copies and Sharp Higher-Power Limits
+# Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds
 
 Ximing Wang · December 2026 · computer-assisted exact proofs, not Lean-formalized
 
@@ -15,6 +15,7 @@ the maximum output operator norms are:
 | 8 | 16/[d⁴(d−1)⁴] | `python3 verify8.py` |
 | 9 | 16/[d⁴(d−1)⁵] | Run the higher-copy replay below |
 | 10 | 32/[d⁵(d−1)⁵] | Run the higher-copy replay below |
+| 12 | 64/[d⁶(d−1)⁶] | Exact finite witnesses and connected rational Gram charts |
 
 For the fifth power, two maximally entangled pairs and a single
 site with orthogonal testers attain the optimum. The upper bound is
@@ -30,7 +31,7 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.10.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.10.0)
+- [v1.11.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.11.0)
 
 The seventh-power proof glues a finite window, a large-dimension
 tail, and twelve rational positivity charts across the entire gap.
@@ -64,19 +65,10 @@ inverse candidate is checked by exact arithmetic; the proof does not
 assume floating-point positivity. No claim is made for arbitrary
 higher copy counts or NPT distillability.
 
-For eleven and twelve copies the sharp dimension-free product overlap
-is 1/64, approached as d→∞. The paired formulas also hold in all
-sufficiently large dimensions: 32/[d⁵(d−1)⁶] for eleven copies and
-64/[d⁶(d−1)⁶] for twelve copies. No explicit dimensions are asserted
-for these two tails, and the remaining finite dimensions are not
-claimed.
-
-To replay both higher-power results (requires NumPy and python-flint):
-
-```sh
-cat certificate11-0-twirl-structural.json.gz.part* > certificate11-0-twirl-structural.json.gz
-python3 verify_twirl11.py 11 certificate11-0-twirl-structural.json.gz
-python3 verify_structural_tail.py 11 certificate11-0-twirl-structural.json.gz
-python3 verify_twirl11.py 12 certificate12-0-structural.json.gz
-python3 verify_structural_tail.py 12 certificate12-0-structural.json.gz
-```
+For eleven and fourteen copies the sharp dimension-free product overlaps
+are 1/64 and 1/128. The paired maximum-output formulas
+32/[d⁵(d−1)⁶] and 128/[d⁷(d−1)⁷] also hold for all sufficiently large
+dimensions, respectively. This does not resolve the thirteenth power,
+the remaining finite dimensions for eleven or fourteen, or arbitrary
+copy counts. See [the release CI workflow](../../.github/workflows/werner-holevo-three-copy-all-dimensions.yml)
+for exact replay of points, continuous charts, and structural limits.

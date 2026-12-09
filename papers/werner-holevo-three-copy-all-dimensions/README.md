@@ -1,4 +1,4 @@
-# Exact Werner–Holevo Tensor-Power Norms Through Ten Copies
+# Exact Werner–Holevo Tensor-Power Norms Through Ten Copies and Sharp Higher-Power Limits
 
 Ximing Wang · December 2026 · computer-assisted exact proofs, not Lean-formalized
 
@@ -30,7 +30,7 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.9.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.9.0)
+- [v1.10.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.10.0)
 
 The seventh-power proof glues a finite window, a large-dimension
 tail, and twelve rational positivity charts across the entire gap.
@@ -63,3 +63,20 @@ These verifiers require NumPy and python-flint. An approximate
 inverse candidate is checked by exact arithmetic; the proof does not
 assume floating-point positivity. No claim is made for arbitrary
 higher copy counts or NPT distillability.
+
+For eleven and twelve copies the sharp dimension-free product overlap
+is 1/64, approached as d→∞. The paired formulas also hold in all
+sufficiently large dimensions: 32/[d⁵(d−1)⁶] for eleven copies and
+64/[d⁶(d−1)⁶] for twelve copies. No explicit dimensions are asserted
+for these two tails, and the remaining finite dimensions are not
+claimed.
+
+To replay both higher-power results (requires NumPy and python-flint):
+
+```sh
+cat certificate11-0-twirl-structural.json.gz.part* > certificate11-0-twirl-structural.json.gz
+python3 verify_twirl11.py 11 certificate11-0-twirl-structural.json.gz
+python3 verify_structural_tail.py 11 certificate11-0-twirl-structural.json.gz
+python3 verify_twirl11.py 12 certificate12-0-structural.json.gz
+python3 verify_structural_tail.py 12 certificate12-0-structural.json.gz
+```

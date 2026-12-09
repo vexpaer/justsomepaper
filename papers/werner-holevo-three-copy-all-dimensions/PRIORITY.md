@@ -114,3 +114,12 @@ and every copy count through ten. No matching all-dimension ninth-
 or tenth-copy upper formula was found in the literature and source
 repositories checked. The claim is about a fixed canonical 2002
 channel, not the regularized all-copy norm or distillability.
+
+Version 1.10.0 extends the sharp dimension limits and eventual
+paired formulas to eleven and twelve copies. Targeted searches for
+the eleventh and twelfth tensor powers did not locate these sharp
+upper bounds in the sources checked. The eleven-copy proof uses
+orthogonal-plane averaging, and a local contraction identity
+gives a structural continuation criterion valid at arbitrary
+copy count when the strict endpoint and rank hypotheses are met.
+The criterion does not assert those hypotheses for every copy count.

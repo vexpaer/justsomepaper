@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Werner--Holevo Tensor-Power Norms\\ Through Ten Copies}
+\title{Exact Werner--Holevo Tensor-Power Norms\\ Through Ten Copies and Sharp Higher-Power Limits}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -30,7 +30,10 @@ exact rational Gram certificates. For the seventh, ninth, and tenth
 powers, rational positivity charts join the finite-dimensional
 certificates to a uniform tail. The verifiers check the coefficient
 identities and the required positivity without relying on numerical
-optimization. We make no claim for arbitrary copy counts.
+optimization. For the eleventh and twelfth powers we also prove
+the sharp dimension-free overlap bound \(1/64\) and the exact
+paired formulas in all sufficiently large dimensions. We do not
+claim a formula at arbitrary copy counts.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -856,6 +859,132 @@ complements proves positivity throughout the chart. All dimensions are thereby
 covered, with the paired testers attaining the claimed values.
 \end{proof}
 
+\section{A local proof of compatibility at arbitrary copy count}
+Let \(C^\ell(p)\) be a local test matrix of type \(\ell\in\{0,1,2\}\)
+in one of the regular, \(\Gamma_A\), or \(\Gamma_B\) classes. Include
+the local scale \(g=1+y\) in \(C^\ell\). Let \(V\) be the central
+inverse numerator above, and write \(V_{pq}=V_{p^{-1}q}\).
+A paired contribution has the local form
+\[
+ \sum_{p,q\in S_3}V_{pq} C^\ell(p)\otimes C^{\ell'}(q).
+\]
+It vanishes unless \(\ell=\ell'\). In the scalar types it is a
+positive scalar near zero. For type 2 in the regular class it is
+a scalar multiple of the projector on \((3,0,0,1)\). In the two
+transpose classes the corresponding vector is \((1,0,0,g)\).
+Conjugating the permutation labels leaves the paired calculation
+unchanged. The accompanying checker verifies these exact local
+polynomial identities.
+
+For even copy counts, in any surviving matching the number of
+pairs of each type is fixed by the counts of the local labels.
+It follows that summing matchings preserves the common
+relative scaling \(\operatorname{diag}(1,\sqrt g)\) at each type-2
+site in a transpose class, up to an overall positive scalar.
+In the regular class the scaling can be taken to be the identity.
+In an odd count, the single unpaired site is forced to have the
+unique local type with odd multiplicity, if there is one. The
+regular singleton contributes a fixed vector or zero, and
+\(\Gamma_A\) has only the nonzero scalar type-0 singleton. In the
+\(\Gamma_B\) class, a type-2 singleton has vector \((1,-g)\); scalar
+singletons only contribute a factor. Thus in this last type-2
+case a tensor term of total standard weight \(k\) is scaled by
+\(g^{\lceil k/2\rceil}\), rather than by \(g^{k/2}\) on
+even total weights.
+
+Under the Schur compression, the exterior factors contribute
+weight \(r\), and the symmetric basis index \(j\) contributes
+weight \(j\). The left-null Gram functional therefore has the
+same typewise kernel as the endpoint after a diagonal rescaling:
+in the pair-only type-2 blocks use \(g^{j/2}\) on the active
+parity \(j+r\equiv0\pmod2\); with a \(\Gamma_B\) type-2
+singleton use \(g^{\lceil(j+r)/2\rceil}\), ignoring common
+factors in either case. If no matching survives, the functional
+is zero on the entire block. A kernel row at the endpoint
+continues whenever its nonzero active entries, after combining
+their attached powers of \(g\) with these rescalings, have a
+common exponent. This gives an exact endpoint test for
+\(w(y)^\mathsf{T}A(y)=0\), with no global polynomial interpolation.
+
+For the right-hand side, the two-site identity is
+\[
+ t(f^\mathsf{T}V f)=4c^\mathsf{T}V c
+\]
+and the singleton identity is
+\[
+ f^\mathsf{T}V(e+B)=c^\mathsf{T}V(e+B),
+\]
+where \(c,f\) are the local trace and antisymmetric coefficients,
+and \(e,B\) here denote coordinate vectors. Summing over matchings
+and taking products of these equalities gives \(w^\mathsf{T}b=0\)
+at precisely the paired objective. The identity orbit coefficient is
+nonzero near zero because \(V\) has positive diagonal there,
+as is also its diagonal-plus-singleton entry. A full-rank minor
+on the remaining rows and strict positive endpoint Grams then
+give a finite-dimensional tail by the same continuity argument.
+This is a continuation criterion, not an assertion that a strict
+endpoint certificate exists at every power.
+\section{Orthogonal-plane averaging for the eleventh power}
+For odd copy counts, \(W_d^{\otimes n}\), written as a
+vector-valued bilinear map on the two input bundles, is alternating.
+The maximizing pair may therefore be taken to be orthogonal:
+the component of the second vector along the first gives zero.
+A common \(U(2)\) rotation on the span of the two orthogonal vectors
+changes the alternating output by the determinant of the rotation,
+so its norm is unchanged.
+
+Use the usual three bundles \(a,b,b\), and average their joint
+projector over those common rotations. On the tensor cube of the
+two-dimensional span, the fully symmetric isotypic representation
+and the standard mixed-symmetry representation of the common
+\(U(2)\) are inequivalent; there is no alternating cube.
+Schur averaging removes the off-diagonal blocks between these
+components. Thus the averaged state commutes with the global
+three-bundle symmetric projector. The local dimension twirl
+commutes with global bundle permutations and preserves the equality.
+In permutation coordinates it gives the homogeneous orbit equations
+\[
+ \sum_{s\in S_3}x_{\operatorname{orb}(sp)}=
+ \sum_{s\in S_3}x_{\operatorname{orb}(ps)} .
+\]
+Here multiplication by \(s\) is common across sites. In addition,
+the pairing of the twirled state with the common Alice--Bob
+swap vanishes because the maximizing input vectors are orthogonal.
+At the normalized zero endpoint, this sets the all-swap orbit
+coordinate to zero.
+
+At eleven copies, the exact positive Gram identity at \(y=0\)
+holds modulo these two sets of homogeneous equations. Its quotient
+is checked in exact arithmetic; testing on an allowed state
+therefore still proves the endpoint upper bound. The Bell-pair
+and singleton testers give the matching lower limit \(1/64\).
+Bounded normalized coordinates and monotone embedding justify the
+endpoint inference as in the earlier powers.
+
+For positive \(y\), replace the all-swap coordinate equation by its
+polynomial trace-pairing vector
+\(z_O(y)=\sum_{p\in O}\prod_i c_{A p_i}(y)\).
+The pairing witness annihilates it by the singleton identity
+\(f^{\mathsf T}V(e+B)=c^{\mathsf T}V(e+B)\).
+It also annihilates the commutation equations: the paired part of
+the benchmark input is common to the two vectors, so the logical
+rotation acts only on the singleton and disappears under its
+local unitary twirl. Thus the unrestricted equality multipliers
+can be included in the same affine minor continuation.
+The strict positivity of the endpoint Grams persists near zero.
+The resulting paired output norm for all sufficiently large \(d\)
+is \(32/[d^5(d-1)^6]\).
+
+\section{The twelfth-power endpoint and tail}
+For twelve copies the fully bosonic orbit index has 207 classes.
+The endpoint witness is positive definite and the independent
+checker verifies the exact identities at \(y=0\), giving the sharp
+dimension-free overlap \(1/64\), attained in the dimension limit by
+six Bell pairs. The local compatibility proof applies to its
+331 Gram blocks and the endpoint rank is 206. Consequently for
+all sufficiently large \(d\) the exact output operator norm is
+\(64/[d^6(d-1)^6]\).
+Neither result claims that all smaller finite dimensions are covered.
 \section{A uniform bound for bipartite-source network states}
 Let \(\rho\) be an \(n\)-party state prepared from independent
 bipartite sources and local quantum channels without communication

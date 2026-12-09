@@ -346,3 +346,44 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.UnequalOptimizerRigidity.exterior_square_schmidt_rank_two
 #print axioms WHTensorNorm.UnequalOptimizerRigidity.singlet_unit_circle_cs_identity
 #print axioms WHTensorNorm.UnequalOptimizerRigidity.singlet_slice_upper_bound_and_equality
+
+-- v1.29.0–v1.32.0: Five PPT chambers, paired PPT atlas, qubit endpoint & sharp 5-factor gap 96/89
+#print axioms WHTensorNorm.lp_strong_duality_certificate
+#print axioms WHTensorNorm.pairOrbitL_det_eq_four
+#print axioms WHTensorNorm.fiveR4_sub_fiveR3
+#print axioms WHTensorNorm.x_sub_fiveR4
+#print axioms WHTensorNorm.five_chamber_thresholds_ordered
+#print axioms WHTensorNorm.five_chamber_weights_pos
+#print axioms WHTensorNorm.five_chamber_boundary_continuity
+#print axioms WHTensorNorm.five_chamber_concrete_9_9_3_3
+#print axioms WHTensorNorm.atlasSwitchF_diag
+#print axioms WHTensorNorm.atlasSwitchF_diag_pos
+#print axioms WHTensorNorm.paired_atlas_domain_exhaustion
+#print axioms WHTensorNorm.paired_atlas_finite_exception_count
+#print axioms WHTensorNorm.qubitR3_sub_qubitR2
+#print axioms WHTensorNorm.x_sub_qubitR3
+#print axioms WHTensorNorm.qubit_endpoint_thresholds_and_weights
+#print axioms WHTensorNorm.qubit_endpoint_finite_count
+#print axioms WHTensorNorm.qubit_isotropic_constraints_nonneg
+#print axioms WHTensorNorm.bb222_lp_exact_tail
+#print axioms WHTensorNorm.bb222_lp_exact_mid
+#print axioms WHTensorNorm.bb222_lp_exact_b3
+#print axioms WHTensorNorm.sharp_five_factor_extremal_33222
+#print axioms WHTensorNorm.cubic_tail_monotone
+#print axioms WHTensorNorm.five_factor_all_case_bounds_gt_96_89
+
+-- v1.33.0–v1.35.0: Bell thresholds, exact two-core atlas & uniform gap 27/25
+#print axioms WHTensorNorm.single_site_pt_trace_norm
+#print axioms WHTensorNorm.single_site_abs_pt_sector_trace
+#print axioms WHTensorNorm.antisym_chamber_below_saturation
+#print axioms WHTensorNorm.sharp_six_factor_extremal_332222
+#print axioms WHTensorNorm.six_factor_all_case_bounds_gt_27_25
+#print axioms WHTensorNorm.two_core_cv_lt_four_iff
+#print axioms WHTensorNorm.two_core_ratio_33_exact
+#print axioms WHTensorNorm.two_core_saturation_dominance
+#print axioms WHTensorNorm.block_split_transfer_lemma
+#print axioms WHTensorNorm.block_split_transfer_boundary
+#print axioms WHTensorNorm.single_site_cauchy_schwarz_transfer
+#print axioms WHTensorNorm.haar_rank_r_compression_transfer
+#print axioms WHTensorNorm.uniform_gap_tail_monotone
+#print axioms WHTensorNorm.qubit_padding_preserves_27_25

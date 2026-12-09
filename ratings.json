@@ -6099,10 +6099,11 @@
         "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.2.0",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/PRIORITY.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/RATING.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-two-copy-sep/lean"
       ],
       "assessment_date": "2026-12-09",
-      "assessment_scope": "Analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
+      "assessment_scope": "Pure Lean 4.33.1 core-backbone formalization (203 proved theorems, 52 axiom-audited headline theorems, 0 sorry; zero Mathlib) plus analytic Hilbert-space lifting and exact Python rational replay. Mathematical priority provisional; not refereed or independently recognized."
     },
     "papers/werner-holevo-three-copy-all-dimensions": {
       "grade": "O",

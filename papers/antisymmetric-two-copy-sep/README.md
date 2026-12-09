@@ -1,6 +1,6 @@
 # Exact Two-Copy Separable Distillation of Antisymmetric States
 
-Ximing Wang · December 2026 · analytic proof, not Lean-formalized
+Ximing Wang · December 2026 · pure Lean 4.33.1 core-backbone formalization (203 theorems, 0 sorry) + analytic proof & exact rational replay
 
 Two copies of the antisymmetric Werner state have an exact expected
 pure-entanglement yield under separable operations: (3 + log₂ 3)/4
@@ -19,6 +19,7 @@ protocols are not claimed to be implementable by two-way LOCC.
 - [Manuscript source](paper.tex)
 - [Priority audit](PRIORITY.md) and [provisional rating](RATING.md)
 - [Exact rational replay](verify.py): run python3 verify.py
+- [Lean 4 formalization](lean/) (pure Lean 4.33.1, zero Mathlib, 203 proved theorems, 52 headline theorems axiom-audited, 0 `sorry`)
 - [v1.2.0 PDF and sources](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.2.0)
 
 The asymptotic two-way LOCC rate in OQP E17 remains open here.

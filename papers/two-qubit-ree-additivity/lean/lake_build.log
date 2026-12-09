@@ -1,0 +1,81 @@
+=== Lean Toolchain ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+=== lake clean && lake build ===
+✔ [2/9] Built TwoQubitREE.RatBasic (1.7s)
+✔ [3/9] Built TwoQubitREE.ModularKernel (1.1s)
+✔ [4/9] Built TwoQubitREE.FullRankCriteria (996ms)
+✔ [5/9] Built TwoQubitREE.AllRanksAndMixed (1.2s)
+✔ [6/9] Built TwoQubitREE.ExplicitWitnesses (788ms)
+✔ [7/9] Built TwoQubitREE.PureMixedSeparation (709ms)
+✔ [8/9] Built TwoQubitREE (238ms)
+Build completed successfully (9 jobs).
+
+=== lake env lean Audit.lean ===
+'TwoQubitREE.ModularField.mulFactor_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.ModularField.Ks_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.ModularField.strict_positive_covariance' depends on axioms: [propext]
+'TwoQubitREE.ModularField.centered_cosine_variance_pos' depends on axioms: [propext]
+'TwoQubitREE.ModularField.var_over_phi_sq_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.ModularField.sum_centered_cosines_cross_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.cauchy_det2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.cauchy_det2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.schur_centered_det1' does not depend on any axioms
+'TwoQubitREE.schur_centered_det2' depends on axioms: [propext, Quot.sound]
+'TwoQubitREE.stp_non_orthogonal_2x2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.lambda_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.lambda_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.pt_eig_in_unit_interval' depends on axioms: [propext, Quot.sound]
+'TwoQubitREE.product_rains_pairing_le_one' depends on axioms: [propext]
+'TwoQubitREE.lambda_isAlg_of_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.offdiag_W_zero_of_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.algebraic_optimizer_forces_commutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.schmidt_W_trace' does not depend on any axioms
+'TwoQubitREE.schmidt_W_hs_norm' depends on axioms: [propext, Quot.sound]
+'TwoQubitREE.schmidt_max_eig_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.schmidt_unequal_simple_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.maximally_entangled_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.witness_tau_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.full_rank_two_factor_strict_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.full_rank_product_additivity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.obstruction_curve_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.obstruction_curve_outer_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.obstruction_curve_outer_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.obstruction_singularity_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.log_singularity_leading_term_contradiction' does not depend on any axioms
+'TwoQubitREE.Krev_J_Krev' depends on axioms: [propext]
+'TwoQubitREE.Dmat_dag_conjW_Dmat_01' depends on axioms: [propext]
+'TwoQubitREE.rank3_geometric_progression_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.max_corr_pt_eig_in_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.strict_regularization_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.all_rank_identical_copy_equiv' does not depend on any axioms
+'TwoQubitREE.normal_cone_trace_rigidity' depends on axioms: [propext]
+'TwoQubitREE.strong_sep_additivity_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.heterogeneous_sep_additivity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.ppt_block_quadratic_form_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.ppt_block_psd_of_pm_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.rational_witness_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.rational_witness_outer_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.rational_witness_pt_neg_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.rational_witness_descent_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.gap_example_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.gap_example_pos_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.gap_example_sinh_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.gap_example_atanh_upper_int' does not depend on any axioms
+'TwoQubitREE.gap_example_variance_gt_int' does not depend on any axioms
+'TwoQubitREE.gap_h_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.gap_example_two_copy_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.rank3_example_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.rank3_example_two_copy_gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.mixed_atanh_series_bounds_int' does not depend on any axioms
+'TwoQubitREE.mixed_phi_h_bounds_int' does not depend on any axioms
+'TwoQubitREE.mixed_phi_q_bounds_int' does not depend on any axioms
+'TwoQubitREE.mixed_phi_qph_bounds_int' does not depend on any axioms
+'TwoQubitREE.mixed_phi_qmh_bounds_int' does not depend on any axioms
+'TwoQubitREE.mixed_sigma_and_middle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.mixed_P_pt_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.mixed_lh_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.mixed_gplus_gminus_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.mixed_all_nine_certificates_int' does not depend on any axioms
+'TwoQubitREE.mixed_rains_pairing_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.pure_mixed_sep_ppt_rains_separation' does not depend on any axioms

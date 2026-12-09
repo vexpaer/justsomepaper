@@ -1,6 +1,6 @@
 # Exact Werner–Holevo Tensor-Power Norms Through Eight Copies and Sharp Nine- and Ten-Copy Limits
 
-Ximing Wang · December 2026 · computer-assisted exact proofs, not Lean-formalized
+Ximing Wang · December 2026 · computer-assisted exact proofs + standalone Lean 4 formalization (`lean/`)
 
 For the antisymmetric Werner–Holevo channel in every dimension d≥2,
 the maximum output operator norms are:

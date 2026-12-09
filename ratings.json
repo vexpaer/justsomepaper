@@ -6133,7 +6133,7 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/RATING.md"
       ],
       "assessment_date": "2026-12-09",
-      "assessment_scope": "Analytic arguments and independent exact rational replay. Priority provisional; no Lean formalization or external endorsement claimed."
+      "assessment_scope": "Analytic arguments, independent exact rational replay, and standalone Lean 4 formalization (lean/, 238 theorems, 0 sorry, 54 audited). Priority provisional; no external endorsement claimed."
     }
   }
 }

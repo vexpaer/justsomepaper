@@ -6139,7 +6139,7 @@
         "history_attention": 10,
         "method_innovation": 5
       },
-      "basis": "Exact maximum output norms through ten copies and for twelve in every dimension, and exact paired formulas through fifteen in sufficiently large dimensions. Full-rank optimizer rigidity at twelve for d≥4; independent exact rational replay.",
+      "basis": "Exact maximum output norms through ten copies and for twelve in every dimension, and exact paired formulas through sixteen in sufficiently large dimensions. Full-rank optimizer rigidity at twelve for d≥4 and at sixteen in sufficiently large dimensions; independent exact rational replay.",
       "total": 95,
       "gate_checks": {
         "E": true,
@@ -6150,7 +6150,7 @@
         "https://arxiv.org/abs/quant-ph/0203003",
         "https://arxiv.org/abs/1112.5271",
         "https://arxiv.org/abs/2109.11144",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.12.0",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.13.0",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/RATING.md"

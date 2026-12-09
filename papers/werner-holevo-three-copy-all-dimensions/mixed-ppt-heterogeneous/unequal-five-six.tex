@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Exact unequal five- and six-factor Werner--Holevo profiles},pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\hs}{h_{\mathrm{sep}}}
+\title{Exact unequal five- and six-factor Werner--Holevo profiles}
+\author{Ximing Wang\\\small With AI assistance}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the full product-vector support over the two party bundles
+for new five- and six-factor antisymmetric Werner profiles, including
+families with all local dimensions distinct and one dimension arbitrarily
+large. We also determine the sharp limit when the three largest sites
+grow and the fourth site has dimension three, four, five or six. The upper bounds
+are certified by exact rational Gram identities. In the two high-dimension
+limits, positivity of the partial transpose is insufficient by factors
+$54/17$ and $128/39$, respectively.
+\end{abstract}
+Let $P_d=(I-F_d)/2$ be the antisymmetric projector in dimension $d$
+and let $\hs(d_1,\dots,d_n)$ denote the maximum expectation
+of $\bigotimes_i P_{d_i}$ over product unit vectors across the two
+bundles, without restrictions within either bundle. Set
+$\beta_d=(1-1/d)/2$ and $\beta_\infty=1/2$. Local isometries show that
+$\hs$ is nondecreasing in each argument. We use an infinite argument
+to mean the monotone limit of finite dimensions.
+
+\begin{theorem}\label{profiles}
+For a pair $(b,d)$ in the verified certificate table below with $b<\infty$,
+and every $a\ge b\ge c\ge d\ge e\ge f\ge2$, one has
+\[
+ \hs(a,b,c,d,e)=\beta_b\beta_d/2,\qquad
+ \hs(a,b,c,d,e,f)=\beta_b\beta_d\beta_f.
+\]
+For a table row $(\infty,d)$ the corresponding limits as
+$a,b,c\to\infty$ are $\beta_d/4$ and $\beta_d\beta_f/2$, respectively,
+for fixed $d\ge e\ge f\ge2$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{c|l|l}
+\hline
+Fixed $d$ & Certified finite $b$ & Certified limiting $b$ \\
+\hline
+3 & 4, 5, 9 & yes \\
+4 & 5, 6 & yes \\
+5 & 7 & yes \\
+6 & --- & yes \\
+\hline
+\end{tabular}
+\end{center}
+
+The lower bound is obtained by putting the same maximally entangled
+vector on sites 1 and 2 at rank $b$, and on sites 3 and 4 at rank $d$.
+Their individual two-site overlaps are $\beta_b$ and $\beta_d$
+by the Werner--Holevo paired test \cite{wh}. The fifth site can be an
+orthogonal singleton, giving $1/2$; in the six-factor problem it is
+paired with the last at rank $f$. This construction also gives the lower
+limits. Since the Choi matrix of the antisymmetric Werner--Holevo
+channel in dimension $q$ is $2P_q/(q-1)$, multiplication by
+$\prod_i 2/(d_i-1)$ converts these finite overlaps to the maximum output
+operator norms. For example, the fully unequal profiles satisfy
+$h_{\mathrm{sep}}(a,9,5,3,2)=2/27$ for $a>9$ and
+$h_{\mathrm{sep}}(a,6,5,4,3,2)=5/128$ for $a>6$.
+
+\section*{Upper bound and exact replay}
+For five factors it suffices by monotonicity to bound
+$\hs(\infty,b,b,d,d)$. The method is an extension of the published
+three-replica positivity tests \cite{triple,fivesix} to two independent
+groups of equal sites, with $S_2\times S_2$ in place of $S_4$ on the
+smaller sites. We describe the normalization and the certificate
+so it can be checked without a solver.
+
+The five-fold projector has odd global swap parity. A maximizing
+pair can be taken orthogonal: subtracting the component of the
+second vector along the first does not change the antisymmetric
+part before normalization. Average $|u,v,v\rangle\langle u,v,v|$
+by logical $U(2)$ on the orthogonal two-plane, then by the physical
+local twirl, exchanges of the equal sites, and complex conjugation.
+On the logical tensor cube the first average has form
+$G/12+(Q-G)/3$, with $G$ the full symmetric projection and
+$Q=(I+V_B^{\otimes5})/2$ the Bob-symmetric projection, where
+$A=(01)$ and $B=(12)$ denote replica permutations.
+It preserves the five-factor objective. The resulting coefficients
+in the permutation algebra are invariant under simultaneous inversion,
+left and right multiplication by $B$, and exchange of the equal
+sites. These symmetries give 458 orbits. They obey the commutator
+equality $G\rho=\rho G$ and $\Tr(V_A^{\otimes5}\rho)=0$.
+
+For a site of finite dimension $q$ set
+$T_q(p)=q^{\#\mathrm{cyc}(p)-3}$ and put
+$T_\infty(p)={\bf1}_{p=1}$. The normalized coefficient vector is
+the tensor product of inverse normalized Gram matrices
+$(T_q(p^{-1}r))_{p,r}$ applied to the bounded moment vector.
+At infinity the local Gram matrix tends to the identity.
+For our fixed dimensions at least three the other matrices stay
+invertible. Thus subsequential limiting coefficient vectors exist,
+even when all three largest sites go to infinity independently.
+The required equality and positive compressions pass to each limit.
+
+Write $(q_i)=(\infty,b,b,d,d)$ and $H_*=\beta_b\beta_d/2$ in finite $b$,
+or use $b=\infty$ for the limiting rows. The normalized difference
+$H_*-\hs$ is evaluated by the orbit vector with entries
+\[
+ \sum_{\boldsymbol p\in O}
+ \left(H_*\prod_iT_{q_i}(p_i)-
+       \frac1{32}\prod_i[T_{q_i}(p_i)-T_{q_i}(Ap_i)]\right).
+ \tag{1}
+\]
+Its second term is exactly the expansion of the antisymmetric product.
+Use the local regular/partial-transpose congruences of \cite{triple}
+on the three-replica state, and the Alice partial transpose of the
+positive lift on that side, $2(9\rho G-\rho)$. The latter is positive
+after transpose since logical spin flip maps $G-Q/3$ to $Q-G$,
+with physical twirling preserving positivity. Its orbit routing is
+$3\sum_g V_g^{\otimes5}\rho-2\rho$. The scalar probes come from the
+Haar-conditioned marginal $T$ of a vector appearing in the identical-copy
+ensemble of $3\rho G$. At a selected retained site of finite dimension $q$,
+\[
+ (q+1)\Tr(T)\Tr(T^2)-(\Tr T)^3-q\Tr(T^3)
+ =\sum_{i<j}(\lambda_i-\lambda_j)^2
+                (\Tr T-\lambda_i-\lambda_j)\ge0.
+\]
+Conditioning at any other subset of sites inserts local third symmetric
+moments. At an infinite retained site divide the inequality by $q$ and
+take the normalized limit. The coefficients of each probe are obtained
+by tensoring the small local congruence tables, summing over each orbit,
+and taking the symmetric part; they are explicitly regenerated in code.
+These are only necessary physical positivity tests, which suffices.
+
+Each compact certificate records integer test vectors and dyadic seed
+Gram entries, equality rows, and a choice of columns and equations for
+an exact correction. The independent replay recomputes the probe
+compression, performs a rational linear solve, checks the resulting
+identity (1) on \emph{all} 458 orbits, and checks that every corrected
+Gram matrix is positive semidefinite by exact elimination. Therefore
+(1) is a nonnegative linear combination of physical positive tests
+plus equations, not an upper bound inferred from an optimizer residual.
+In particular the original floating-point discovery has no role in
+the replay.
+
+For six factors, the even-parity symmetric bilinear projection allows
+identical maximizing testers by polarization, as in \cite{fivesix}.
+The last flip acting on the common tester tensor can be replaced by
+the first five flips, whose eigenvalue on their antisymmetric product
+is $-1$. If $\sigma$ is the common tester reduced to the first five sites,
+the expectation equals
+$\Tr[(\bigotimes_{i=1}^5P_{d_i})(\sigma\otimes\sigma)]$.
+The eigenbasis diagonal terms vanish by odd parity and the off-diagonal
+terms are bounded by the sharp five-factor value.
+Since $\sigma$ has rank at most $f$, the factor is at most
+$1-\Tr(\sigma^2)\le1-1/f$. This matches the paired lower bound,
+including in the limit.
+
+\section*{Separation from the PPT relaxation}
+At $(\infty,\infty,\infty,d,d)$ the all-factor PPT formula in the
+companion note \cite{ppt} gives $d^2/[2(d^2+2d+2)]$.
+For $d=3,4,5,6$ the exact separable values are
+$1/12,3/32,1/10,5/48$, whereas the PPT values are
+$9/34,4/13,25/74,9/25$.
+No all-dimension five-factor formula, general optimizer rigidity,
+or Lean verification of these new certificates is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{wh} R. F. Werner and A. S. Holevo,
+\emph{Counterexample to an additivity conjecture for output purity
+of quantum channels}, J. Math. Phys. 43 (2002).
+\href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\bibitem{triple} X. Wang, \emph{Exact mixed three and four Werner--Holevo factors},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0}{v1.21.0}, 2026.
+\bibitem{fivesix} X. Wang, \emph{Sharp five- and six-factor profiles
+with three equal middle dimensions},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.22.0}{v1.22.0}, 2026.
+\bibitem{ppt} X. Wang, \emph{Uniform PPT overlap of heterogeneous
+Werner projectors}, companion note, 2026.
+\end{thebibliography}
+\end{document}

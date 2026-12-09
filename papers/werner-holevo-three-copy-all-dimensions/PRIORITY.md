@@ -209,3 +209,9 @@ these exact heterogeneous profiles from the prior homogeneous
 theorems, and records that unrestricted additional middle dimensions
 are still open. All optimizer claims in the supplement have exact
 rational and analytic verification, not a new Lean claim.
+
+The [heterogeneous PPT and separable supplement](mixed-ppt-heterogeneous/PRIORITY.md)
+adds ten exact anisotropic separable certificates, an arbitrary-arity PPT scaling
+law, three finite-dimensional PPT chambers, and a small-negativity tradeoff.
+The priority record credits previous finite parity trial states, the twirled LP,
+and the paired lower bounds. No general mixed five/six classification is claimed.

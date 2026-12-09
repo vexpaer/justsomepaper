@@ -78,6 +78,12 @@ the profiles $(a,b,b,b,d)$ and $(a,b,b,b,d,e)$ are exact for
 $a \ge b \ge d \ge e \ge 2$, including all optimizing testers.
 [Proof and exact replay](mixed-five-six/).
 
+The [heterogeneous profiles and PPT supplement](mixed-ppt-heterogeneous/) gives
+new exact five/six profiles including fully unequal examples, four sharp
+three-large-dimension limits, and a uniform all-copy PPT relative estimate
+with three exact finite chambers and a sharp initial negativity tradeoff.
+No new Lean coverage is claimed by this supplement.
+
 The v1.19.0–v1.22.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidity/`, `mixed-five-six/`) are now covered in the [standalone Lean 4.33.1 core backbone](lean/README.md) (synced through v1.22.0; the large rational Python/FLINT certificate replays remain outside Lean). These supplements do not give an unrestricted higher mixed-copy formula.
 
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas

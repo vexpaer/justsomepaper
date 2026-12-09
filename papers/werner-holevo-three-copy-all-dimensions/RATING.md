@@ -34,3 +34,9 @@ The [mixed five/six v1.22.0](https://github.com/vexpaer/justsomepaper/releases/t
 extends the same research project to every five- and six-factor
 profile with three equal middle dimensions, including full optimizer
 classification. The provisional O / 95 assessment is retained.
+
+The [heterogeneous PPT and separable supplement](mixed-ppt-heterogeneous/)
+adds fully unequal five/six cases and four exact high-dimension limits to
+the same research project. The uniform arbitrary-factor PPT estimate and
+three exact chambers are separate relaxation results, not unrestricted
+separable formulas. The existing provisional O / 95 is unchanged.

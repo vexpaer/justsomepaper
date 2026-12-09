@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Uniform PPT overlap of heterogeneous Werner projectors},pdfauthor={Ximing Wang}}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\hm}{h_{\mathrm{PPT}}}
+\title{Uniform PPT overlap of heterogeneous Werner projectors:\\
+finite-dimensional chambers and a joint scaling law}
+\author{Ximing Wang\\\small With AI assistance}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the tensor product of antisymmetric Werner projectors of arbitrary, possibly different local dimensions, we prove an explicit uniform relative approximation to its maximum overlap with a PPT state. The approximation becomes exact to relative error
+$O(\log n/n)$ as the number $n$ of factors grows, uniformly over every dimension profile. If the reciprocal dimensions have vanishing maximum and their sum tends to $t$, the overlap tends to $(1+e^{2t})^{-1}$. We also give matching primal and dual certificates in three finite-dimensional parameter regions, including any number of factors when the largest dimension exceeds the product of the others. We also determine the initial tradeoff when a small partial-transpose negativity is allowed. These results concern the PPT relaxation, not the generally smaller separable support.
+\end{abstract}
+
+\section{The twirled problem and uniform bounds}
+
+For local dimensions $d_i\ge2$, let $F_i$ denote the swap,
+$P_{i,s}=(I+sF_i)/2$ for $s\in\{-1,1\}$, and
+$\hm(\boldsymbol d)=\max\tr[(\bigotimes_i P_{i,-})\rho]$ over
+density operators with positive partial transpose across the two grouped parties.
+Set $x_i=d_i^{-1}$. Twirling independently by $U_i\otimes U_i$
+preserves both the objective and PPT, reducing the optimization to
+weights $p_s$ on normalized Werner sectors, $s\in\{-1,1\}^n$.
+Write
+\[
+ q_s=\frac{p_s}{\prod_i(1+s_ix_i)},\qquad
+ W_{\boldsymbol x}(s)=\prod_i(1+s_ix_i),\qquad
+ f_T(s)=\prod_{i\in T}(s_i+x_i).
+\]
+Then $q\ge0$, and PPT is exactly
+$\sum_s q_s f_T(s)\ge0$ for every subset $T$ of the sites.
+Indeed $F_i^\Gamma=d_i\Phi_i$, where $\Phi_i$ is the rank-one
+maximally entangled projection. On the complement the eigenvalue
+of the normalized sector is $1/[d_i(d_i+s_i)]$, and on its range
+it is $s_i/d_i$. Positive row rescaling yields the displayed moments.
+This is the heterogeneous version of the standard Werner LP
+\cite{Audenaert,Chitambar}. We use unnormalized $q$ and divide
+$q_{-\cdots-}W_{\boldsymbol x}(-\cdots-)$ by $\sum_s q_sW_{\boldsymbol x}(s)$.
+
+\begin{theorem}[Uniform approximation]
+Let $P_{\rm all}=\prod_i x_i$, $Q=\prod_i(1+2x_i)$ and $z=\min_i x_i$.
+Then
+\[
+ \frac{1+P_{\rm all}}{1+Q}\le \hm(\boldsymbol d)
+ \le \min\left\{\frac1Q,\ 
+    \frac{1-z}{Q/(1+2z)+1-2z}\right\}.
+ \tag{1}
+\]
+Consequently
+\[
+ 0\le (1+Q)\hm(\boldsymbol d)-1
+ \le \min\{1/Q,2z\}
+ \le \frac{2\log(n+1)}{n}.
+ \tag{2}
+\]
+If $\max_i x_i\to0$ and $\sum_i x_i\to t\in[0,\infty]$ along a sequence
+of profiles, then $\hm\to (1+e^{2t})^{-1}$, interpreted as $0$ for $t=\infty$.
+\end{theorem}
+
+\begin{proof}
+For the lower bound, take $q=\delta_{-\cdots-}+r$ with
+$r(s)=\prod_{s_i=-1}x_i\prod_{s_i=1}(1-x_i)$. Its $T$-moment equals
+$(1+(-1)^{|T|})\prod_{i\in T}(1-x_i)$. Its weighted norm is
+$W_{\boldsymbol x}(-\cdots-)(1+Q)$, giving the asserted lower bound.
+This parity construction is the heterogeneous form of the finite-block
+trial state of \cite{Audenaert} at its antisymmetric endpoint.
+For the first upper bound, the positive operator
+$R_i=P_{i,-}+(d_i-2)P_{i,+}/(d_i+2)$ majorizes $P_{i,-}$, and
+$R_i^\Gamma=(I-2\Phi_i)/(1+2x_i)$. Thus the tensor product of the $R_i$
+majorizes the target and its partial transpose has operator norm $1/Q$.
+
+For the second upper bound, split off a site with reciprocal dimension $z$;
+from now on $x=(x_1,\dots,x_k)$ denotes the reciprocals on the other $k=n-1$
+sites. Put $U(s)=q_{(+,s)}$ and $V(s)=q_{(-,s)}$, and use subscripts $T$
+for the corresponding moments. They obey
+\[
+ U_T\ge -V_T,\qquad U_T\ge \frac{1-z}{1+z}V_T,
+ \quad\text{so}\quad
+ U_T\ge L_T(V):=\frac{(-1)^{|T|}-z}{1+z}V_T.
+ \tag{3}
+\]
+Let $W(s)=\prod_i(1+x_i s_i)$,
+$B(s)=\prod_i(1-2x_i^2-x_i s_i)$ and
+$c_T=\prod_{i\in T}x_i\prod_{i\notin T}(1-x_i^2)$.
+Tensoring $1+x_i s_i=(1-x_i^2)+x_i(s_i+x_i)$ gives the identities
+$W=\sum_T c_Tf_T$ and $B=\sum_T(-1)^{|T|}c_T f_T$.
+Weighting (3) by $(1+z)c_T$ shows that the total weighted mass is at least
+$\sum_s V(s)[B(s)+(1-2z)W(s)]$. These coefficients are nonnegative
+since $x_i,z\le1/2$. At the all-minus point, denoted $-$, the coefficient is
+\[
+ D_0=W(-)(Q_c+1-2z),\qquad Q_c=\prod_{i=1}^k(1+2x_i),
+ \tag{4}
+\]
+and the numerator of the overlap is $(1-z)W(-)V(-)$. This proves (1).
+Multiplying the second bound by $1+Q$ gives
+$(1+z-2z^2)(1+Q)/(1+Q-4z^2)\le1+2z$ for $z\le1/2$.
+Also $Q\ge (1+2z)^n\ge e^{nz}$, so split at $z=\log(n+1)/n$
+to get (2). For the limit, $\log Q\to2t$ by the bound
+$0\le 2\sum_i x_i-\log Q\le2(\max_i x_i)\sum_i x_i$ when $t<\infty$,
+and $\log Q\ge \sum_i x_i$ handles $t=\infty$. These estimates
+also apply to bounded $n$ with growing dimensions via (1).
+\end{proof}
+
+In particular, the PPT relative entropy of the product of normalized
+antisymmetric states is exactly $-\log_2\hm$, by twirling and taking the
+logarithm of the all-minus sector weight. Equation (2) determines its
+finite-size correction relative to $\log_2(1+Q)$, up to a uniform additive
+$O(\log n/n)$. It recovers the known homogeneous regularized value
+\cite{Audenaert,Rains} without asserting that value is additive at finite $n$.
+
+\section{Finite-dimensional exact chambers}
+
+Retain the split and notation of the proof and let $P=\prod_{i=1}^k x_i$.
+Let $S$ be all $k$ core sites when $k$ is even, or all except a site of
+largest $x_i$ when $k$ is odd. Define
+\[
+ K_S=2^k\prod_{i\in S}x_i\prod_{i\notin S}(1-x_i),\qquad
+ R_i=(1-x_i)/x_i,\qquad \gamma_i=(1-x_i)/(1+x_i).
+\]
+When ordering is needed let $a,b,c$ label the first, second and third
+largest core reciprocals (ties arbitrary).
+
+\begin{theorem}[Three exact chambers]
+The value is $(1-z)W(-)/(D_0+\Delta)$ in each of the following chambers.
+\begin{enumerate}
+\item If $z\le P$, then $\Delta=0$. This holds for all local dimensions
+and any number of factors.
+\item If $S\ne\emptyset$, $P\le z\le P/\max_{i\in S}x_i$, and
+$\prod_i(1-2x_i)+1-2z\ge K_S$, then
+$\Delta=K_S(z-P)$. The last condition is automatic if all dimensions
+are at least $3$.
+\item If $k\ge4$ is even, all dimensions are at least $3$, and
+$P/x_a\le z\le P/x_c$, put
+\[
+  u_1=\frac{z-P/x_a}{1+\gamma_a},\quad u_0=z-P-u_1,
+  \quad K_0=2^kP,\quad K_1=K_0R_aR_b.
+\]
+Then $\Delta=K_0u_0+K_1u_1$.
+\end{enumerate}
+In the interior of the first chamber with $z<1/2$ the optimizing twirled
+sector distribution is unique.
+\end{theorem}
+
+\begin{proof}
+For exactness take $V=\delta_-$. Then the lower bounds (3) have the moment
+inverse $U^0=(r-z\delta_-)/(1+z)$ with the product $r$
+on the core sites as in the uniform lower bound. It is nonnegative
+precisely when $z\le P$. Both branches of (3) are satisfied, since
+the chosen branch at each $T$ is the greater one for $\delta_-$.
+Strict positivity of the coefficients of $V$ away from $-$ in the
+dual bound, followed by equality in every positive-coefficient
+moment term, gives the uniqueness statement.
+
+For the second chamber write $a_T=2^{-k}(-1)^{|T|}
+\prod_{i\notin T}(1+x_i)$ for the inverse-moment row of the all-minus point.
+The ratio $c_T/a_T$ on even sets is minimized by $S$ and equals $K_S$:
+removing an index multiplies the ratio by $R_i\ge1$, and if $k$ is odd one
+removes a site with smallest $R_i$.
+Hence $c_T-K_Sa_T\ge0$ for all $T$. Using (3), with these residual
+weights and the inequality $U(-)\ge0$, gives a lower bound on the
+weighted mass whose coefficient of $V(s)$ is
+\[
+ B(s)+(1-2z)W(s)-
+ K_S\left[\prod_i\Bigl(x_i+\frac{1+s_i}{2}\Bigr)-z{\bf1}_{s=-}\right].
+ \tag{5}
+\]
+Here the product identity follows by applying $\sum_T a_T(-1)^{|T|}f_T(s)$;
+$\sum_T a_T f_T(s)={\bf1}_{s=-}$. At $-$, the coefficient in (5) is
+$D_0+K_S(z-P)$. Every other coefficient is nonnegative: the ratio
+of the product in brackets to $W(s)$ is at most $1$, and
+$B(s)/W(s)\ge\prod_i(1-2x_i)$. The promised automatic condition
+for dimensions at least $3$ follows for $k=2$ by the identity
+$\prod_i(1-2x_i)+1-2z-4P=2(1-x_1-x_2-z)$.
+For $k\ge3$, the chamber gives $z\le3^{1-k}$. If $k$ is even,
+$K_S\le(2/3)^k$; otherwise $K_S\le2(2/3)^k$ by optimizing
+$2^k(1-t)t^{k-1}$ for $0\le t\le1/3$ with $t=\max_i x_i$.
+Both bounds are smaller than $1-2z$.
+
+For a matching second-chamber primal, add to $U^0$ the inverse of a positive
+extra moment at $S$ chosen to make $U(-)=0$. In sector $s$ this addition is
+\[
+ \frac{z-P}{1+z}\prod_{i\in S}s_i
+              \prod_{i\notin S}\frac{1-x_i s_i}{1+x_i}.
+ \tag{6}
+\]
+For its negative entries at least one site in $S$ has $s_i=1$.
+Relative to the all-minus base $P$, every such flip multiplies
+$r$ by $R_i$, whereas flipping a site outside $S$ further improves
+the ratio of $r$ to the absolute correction by $(1+x_i)/x_i$.
+The bound on $z$ therefore ensures $U\ge0$. All selected constraints
+used by the dual have equality and $U(-)=0$, so this attains the bound.
+
+For chamber three use an extra moment on each of the even sets $[k]$ and
+$[k]\setminus\{a,b\}$; the corrections have the form (6) with their
+respective sets and with $z-P$ replaced by $u_0,u_1$.
+They enforce $U(-)=U(s^{(a)})=0$, where $s^{(a)}$ is $-$ with site $a$ flipped.
+Both $u_i\ge0$. For a sign string with plus-set $J$ the numerator
+of $U$ is
+\[
+ P\prod_{i\in J}R_i-z{\bf1}_{J=\emptyset}
+ +(-1)^{|J|}u_0
+ +(-1)^{|J\setminus\{a,b\}|}u_1
+             \prod_{i\in J\cap\{a,b\}}\gamma_i .
+ \tag{7}
+\]
+If $J\setminus\{a,b\}$ is nonempty, the first positive term is at least
+$P R_c\ge z-P=u_0+u_1$, so (7) is nonnegative.
+If $J=\{b\}$, the expression is nonnegative by
+$R_b\ge R_a$, $\gamma_b\ge\gamma_a$ and the zero at $\{a\}$.
+The cases $\emptyset$, $\{a\}$, and $\{a,b\}$ follow directly.
+The increase in weighted mass equals $K_0u_0+K_1u_1$.
+
+For the matching dual, let $a'_T$ be the inverse-moment row at $s^{(a)}$.
+Then $a'_T/a_T=-1$ for $a\in T$, and $\gamma_a$ otherwise.
+Use $\kappa_a=(K_1-K_0)/(1+\gamma_a)$ and $\kappa_0=K_0+\kappa_a$.
+All coefficients $c_T-\kappa_0a_T-\kappa_aa'_T$ are nonnegative:
+for even sets containing $a$ the minimum ratio is $K_0$, for even sets
+omitting $a$ it is $K_1$, and for odd sets $a_T<0$ and the subtracted
+combination is negative. Complement with $(1+z)\kappa_0 U(-)$
+and $(1+z)\kappa_a U(s^{(a)})$ as nonnegative terms.
+The residual coefficient of $V(s)$ is the first two terms of (5) before its
+subtraction, minus the weighted inverse transforms as in (5).
+For $s\ne-$ the potential negative contribution divided by $W(s)$ is
+at most $[K_1(1+x_a)/(1-x_a)-K_0]/2$: at site $a$ the two
+reflected ratios are $(1,-x_a/(1+x_a))$ on $s_a=1$ and
+$(x_a/(1-x_a),1)$ on $s_a=-1$, and the other sites multiply by at
+most $1$. The bound is at most
+$2^{k-1}(1+x_a)(1-x_b)\prod_{i\ne a,b}x_i\le4(2/3)^k$.
+This is strictly below $1-2z$ because
+$k\ge4$ and $z\le P/x_c\le3^{1-k}$. The coefficient at $-$
+equals the claimed denominator by equality with the primal, which is
+supported on precisely that $V$-sector and saturates the surviving rows.
+\end{proof}
+
+\begin{corollary}
+For fixed $d_2,\ldots,d_n$, the increasing-$d_1$ limit is exactly
+$[1+\prod_{i=2}^n(1+2/d_i)]^{-1}$. In particular for the unequal five-site
+profile $(D,b,b,3,3)$ its limit as $D\to\infty$ is
+$9b^2/[2(17b^2+50b+50)]$. On $(D,b,b,d,d)$ with $b\ge d\ge3$,
+the first three exact regions join to give the finite PPT value
+for every $D\ge bd^2$.
+\end{corollary}
+
+\section{Exact small-negativity tradeoff}
+
+For a density operator let $\nu(\rho)=\tr[(\rho^\Gamma)_-]$, the sum of the
+absolute values of its negative partial-transpose eigenvalues.
+Let $h_\nu$ be the largest overlap subject to $\nu(\rho)\le\nu$.
+For every finite profile in chamber one, $z>0$ and $z\le P$, put
+\[
+ E=2^k(P-z),\qquad
+ \nu_* = \frac{zE}{Q_c+1-2z-E}.
+\]
+Then for $0\le\nu\le\nu_*$,
+\[
+ h_\nu=\frac{1-z}{Q_c+1-2z}\left(1+\frac{\nu}{z}\right).
+ \tag{8}
+\]
+If $z<1/2$, the linear bound is strict for $\nu>\nu_*$.
+
+To prove the upper bound, the signed trace mass at a partial-transpose
+block $T$ is its $q$-moment multiplied by
+$\prod_{i\in T}x_i\prod_{i\notin T}(1-x_i^2)$, using all site reciprocals
+in this expression. Thus in the first-chamber dual decomposition the
+nonnegative-moment part is a weighted sum of signed block masses
+with weights $1/z$ (first site in the block label and core label even)
+or $1/(1-z)$ (first site not in the label and core label odd).
+All other weights are zero. Both are at most $1/z$, so loosening PPT
+allows this sum to decrease by at most $\nu/z$. The residual coefficient
+of the objective is unchanged, proving the upper bound in (8).
+
+For attainment, take $V=\delta_-$ and start from $U^0$ in the first-chamber
+primal. Lower only $U_\emptyset$ by $\epsilon$, leaving every other core
+moment unchanged. In sector $s$ this subtracts
+$\epsilon,2^{-k}\prod_i(1-x_i s_i)$ from $U^0(s)$; the smallest ratio of
+$U^0$ to this positive vector is at $s=-$. Indeed flipping a site multiplies
+the $r$-to-vector ratio by $(1+x_i)/x_i$, and only $s=-$ suffers the
+additional $z\delta_-$ subtraction in $U^0$.
+The new $U$ is therefore nonnegative for
+$0\le\epsilon\le (P-z)/[(1+z)a_\emptyset]$.
+Only the block with first site in its label and empty core label
+is negative. Its absolute (unnormalized) trace mass is
+$z(1+z)c_\emptyset\epsilon$. The weighted total mass is reduced by
+$(1+z)c_\emptyset\epsilon$, which ranges from $0$ to $W(-)E$.
+This gives all $\nu$ in the stated interval and saturates the dual bound.
+
+Finally suppose $z<1/2$ and the linear estimate has equality at positive
+$\nu$. Its residual term forces $V$ to be supported at $-$, and we rescale
+to $V(-)=1$. Equality in the signed trace bound permits negative mass only
+in the first-in, core-even blocks and makes every selected odd-core
+first-out block vanish. Thus $U_T$ is its first-chamber value minus
+$\epsilon_T\ge0$ on the even core labels and unchanged on the odd labels.
+Since $U(-)\ge0$, $\sum_{T\,\mathrm{even}}a_T\epsilon_T\le(P-z)/(1+z)$.
+The ratio $c_T/a_T$ is largest at $\emptyset$ since $x_i\le1/2$.
+Hence $(1+z)\sum_{T\,\mathrm{even}}c_T\epsilon_T\le W(-)E$.
+The endpoint above is maximal. Twirling preserves the overlap and
+cannot increase $\nu$ by convexity; it suffices to consider twirled states
+for the constrained optimum.
+
+The rational replay accompanying this note checks the primal and dual
+certificates by independent evaluation of every sign row on an assortment
+of finite profiles. The argument does not rely on these finite tests.
+We make no claim of the finite PPT formula outside the stated chambers,
+or of the separable optimum in the new regimes.
+
+\begin{thebibliography}{9}
+\bibitem{Audenaert} K. Audenaert, J. Eisert, E. Jan\'e, M. B. Plenio,
+S. Virmani, and B. De Moor, \emph{The asymptotic relative entropy
+of entanglement}, Phys. Rev. Lett. 87 (2001), 217902.
+\href{https://arxiv.org/abs/quant-ph/0103096}{arXiv:quant-ph/0103096}.
+\bibitem{Chitambar} E. Chitambar, I. George, B. Doolittle, and M. Junge,
+\emph{The communication value of a quantum channel},
+IEEE Trans. Inform. Theory 69 (2023), Sec. VII C.
+\href{https://arxiv.org/abs/2109.11144}{arXiv:2109.11144}.
+\bibitem{Rains} E. M. Rains, \emph{A semidefinite program for
+distillable entanglement}, IEEE Trans. Inform. Theory 47 (2001), 2921--2933.
+\href{https://arxiv.org/abs/quant-ph/0008047}{arXiv:quant-ph/0008047}.
+\end{thebibliography}
+\end{document}

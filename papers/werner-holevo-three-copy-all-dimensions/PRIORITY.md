@@ -215,3 +215,8 @@ adds ten exact anisotropic separable certificates, an arbitrary-arity PPT scalin
 law, three finite-dimensional PPT chambers, and a small-negativity tradeoff.
 The priority record credits previous finite parity trial states, the twirled LP,
 and the paired lower bounds. No general mixed five/six classification is claimed.
+
+The [uniform qutrit-fourth-site supplement](mixed-fourth-qutrit/PRIORITY.md)
+fills the entire residual set of middle dimensions when the fourth site
+has dimension three. This is exact separate from the PPT formula; unrestricted
+mixed five/six remains open outside the established profiles.

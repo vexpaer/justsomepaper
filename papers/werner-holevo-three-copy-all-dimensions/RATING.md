@@ -40,3 +40,8 @@ adds fully unequal five/six cases and four exact high-dimension limits to
 the same research project. The uniform arbitrary-factor PPT estimate and
 three exact chambers are separate relaxation results, not unrestricted
 separable formulas. The existing provisional O / 95 is unchanged.
+
+The [uniform fourth-site qutrit supplement](mixed-fourth-qutrit/)
+extends the same result to all ordered five- and six-factor profiles with
+a qutrit fourth site, not just isolated certificate points. The existing
+provisional O / 95 project evaluation is retained, with no new Lean claim.

@@ -84,6 +84,11 @@ three-large-dimension limits, and a uniform all-copy PPT relative estimate
 with three exact finite chambers and a sharp initial negativity tradeoff.
 No new Lean coverage is claimed by this supplement.
 
+The [uniform qutrit-fourth-site supplement](mixed-fourth-qutrit/) determines
+the actual separable five/six-factor optima for every ordered profile
+with fourth dimension three. The largest three dimensions are independent
+and unbounded. Exact finite/interval rational replay, no new Lean claim.
+
 The v1.19.0–v1.22.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidity/`, `mixed-five-six/`) are now covered in the [standalone Lean 4.33.1 core backbone](lean/README.md) (synced through v1.22.0; the large rational Python/FLINT certificate replays remain outside Lean). These supplements do not give an unrestricted higher mixed-copy formula.
 
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas

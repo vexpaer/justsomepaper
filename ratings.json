@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-08",
-  "assessment_note": "215 tracked entries rated; 0 tracked Pending. 215 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "218 tracked entries rated; 0 tracked Pending. 218 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 8,
+    "O": 9,
     "E": 4,
     "A": 17,
     "P": 132,
@@ -6014,6 +6014,36 @@
       ],
       "assessment_date": "2026-12-09",
       "assessment_scope": "Scope of proved results only; analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
+    },
+    "papers/antisymmetric-locc-fidelity-gap": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 93,
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 24,
+        "importance": 17,
+        "reach": 15,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Round-uniform quantitative fidelity gap for the original Chitambar–Duan example and all star-supported sources; exact SEP/one-way curves, exact multi-copy PPT negativity saturation, and full two-copy heralded tradeoff, and a closed form for optimal expected pure entanglement over all CPP flags.",
+      "total": 93,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: robust closure separation in the historical mixed-to-pure benchmark with a general source criterion"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/0811.3739",
+        "https://arxiv.org/abs/quant-ph/0412193",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.2.0",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/RATING.md"
+      ],
+      "assessment_date": "2026-12-09",
+      "assessment_scope": "Analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
     }
   }
 }

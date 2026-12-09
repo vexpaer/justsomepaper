@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**181 research paper directories · 43 independent formalizations · 224 indexed projects**
+**187 research paper directories · 43 independent formalizations · 230 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,13 +10,13 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 8 |
+| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 9 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 17 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 45 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 7 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 12 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -235,10 +235,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (24)
+### Quantum information and mathematical physics (25)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Antisymmetric states — a fidelity gap to the closure of LOCC](papers/antisymmetric-locc-fidelity-gap/) | A round-independent error bound for the 2009 Chitambar–Duan example and every star-supported source. Exact SEP and one-way LOCC success laws, sharp multi-copy PPT saturation, a full two-copy tradeoff, and optimal expected pure entanglement. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.2.0) | Analytic proof and exact rational replay; no Lean claim. | 🐦‍🔥 **O** |
 | [Exact Bell-ancilla PPT relative entropy](papers/ppt-bell-assistance/) | Exact formula at each ancilla rank, sharp uniform error log(1+1/d), and finite/linear/quadratic convergence regimes. Exact Werner cases and a full-rank qutrit separation. | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/ppt-bell-assistance-v1.1.0) | Analytic proof and exact rational replay; no Lean claim. | 🐦‍🔥 **O** |
 | [Two-qubit relative entropy of entanglement — exact product additivity](papers/two-qubit-ree-additivity/) | SEP additivity classified for every finite product at every rank: at most one factor outside the separable, Bell-diagonal, generalized Horodecki and maximally correlated classes. A pure–mixed product is additive for SEP and PPT but not Rains. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/two-qubit-ree-additivity-v1.2.0) | Analytic proof; exact rational replay of both gap examples. | 🐦‍🔥 **O** |
 | [SO2 — Two-bath Lindblad analytic infeasibility witnesses](papers/so2-lindblad-witnesses/) | 🟡 Provisional first explicit two-qubit dual witness and common-spectral-shape non-equilibrium no-go on an open parameter region; all-N equilibrium extension subject to the stated spectral hypotheses. Matches SO2's explicit-witness target; no official acceptance claimed. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/so2-lindblad-witnesses-v1.0.0) (CI-gated) | [![Lean algebraic scope](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/so2-lindblad-witnesses-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/so2-lindblad-witnesses-lean.yml) Supplied Lean 4.36.0 algebraic certificates; full GKSL/Redfield and spectral bridges not formalized. | 🐈 **P** |

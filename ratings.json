@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-10",
-  "assessment_note": "237 tracked entries rated; 0 tracked Pending. 237 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "238 tracked entries rated; 0 tracked Pending. 238 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -22,7 +22,7 @@
     "E": 4,
     "A": 18,
     "P": 140,
-    "D": 51,
+    "D": 52,
     "T": 11,
     "Pending": 0
   },
@@ -6547,6 +6547,33 @@
       ],
       "assessment_date": "2026-12-10",
       "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/mo366759-symmetric-cartan": {
+      "grade": "D",
+      "assessment": "provisional",
+      "preliminary_total": 42,
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 13,
+        "importance": 7,
+        "reach": 5,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "basis": "Two explicit low-dimensional counterexamples to parity expectations for symmetric-Cartan algebras: one with dominant and Gorenstein dimensions 1, and one with finite global dimension and Gorenstein dimension 3. The contribution is original at the level of the examples, but narrow in scope and uses standard quiver and homological methods; Q1 is prior work by Rickard.",
+      "assessment_date": "2026-12-10",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo366759-symmetric-cartan",
+        "https://mathoverflow.net/questions/366759/algebras-with-symmetric-cartan-matrix",
+        "https://doi.org/10.1016/0021-8693(69)90007-6"
+      ],
+      "total": 42,
+      "gate_checks": {
+        "E": false,
+        "A": false,
+        "O": "not assessed; total below threshold"
+      },
+      "assessment_scope": "Provisional six-component assessment based on the manuscript, the original MathOverflow thread, and the explicit quiver/projective-resolution constructions. The Lean artifact is partial and is not credited as end-to-end formal verification."
     }
   }
 }

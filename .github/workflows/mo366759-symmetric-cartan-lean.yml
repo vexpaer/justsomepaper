@@ -1,0 +1,89 @@
+name: MO 366759 — symmetric Cartan CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo366759-symmetric-cartan/**'
+      - '.github/workflows/mo366759-symmetric-cartan-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mo366759-symmetric-cartan/**'
+      - '.github/workflows/mo366759-symmetric-cartan-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract source bundle
+        working-directory: papers/mo366759-symmetric-cartan
+        run: unzip -q mo366759_source_bundle.zip
+
+      - name: Audit and build the partial Lean project
+        working-directory: papers/mo366759-symmetric-cartan/mo366759_lean
+        run: |
+          set -euo pipefail
+          if grep -R -nE '^[[:space:]]*(sorry|admit)[[:space:]]*$' --include='*.lean' .; then
+            echo "Found a sorry/admit placeholder."
+            exit 1
+          fi
+          lake build
+          lake env lean MO366759/Main.lean | tee ../lean-axioms.txt
+          if grep -q 'sorryAx' ../lean-axioms.txt; then
+            echo "Unexpected sorryAx dependency."
+            exit 1
+          fi
+
+      - name: Run independent finite checks
+        working-directory: papers/mo366759-symmetric-cartan
+        run: python3 verify_mo366759.py
+
+      - name: Install TeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra
+
+      - name: Build manuscript PDF
+        working-directory: papers/mo366759-symmetric-cartan
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error mo366759_symmetric_cartan.tex
+
+      - name: Commit generated PDF
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          PDF="papers/mo366759-symmetric-cartan/mo366759_symmetric_cartan.pdf"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git ls-files --error-unmatch "$PDF" >/dev/null 2>&1 || ! git diff --quiet -- "$PDF"; then
+            git add "$PDF"
+            git commit -m "Build MO 366759 manuscript PDF"
+            git push origin HEAD:main
+          fi
+
+      - name: Publish versioned release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: \${{ github.token }}
+        working-directory: papers/mo366759-symmetric-cartan
+        run: |
+          set -euo pipefail
+          TAG="mo366759-symmetric-cartan-v1.0.0"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              mo366759_symmetric_cartan.pdf \
+              mo366759_symmetric_cartan.tex \
+              mo366759_source_bundle.zip \
+              README.md PRIORITY.md RATING.md \
+              --target "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" \
+              --title "MO 366759 — Symmetric Cartan Counterexamples v1.0.0" \
+              --notes "Provisional first mathematical counterexamples for Q2. Q1's congruence argument is credited to Jeremy Rickard. The Lean bundle is a partial coordinate-level formalization: A2 associativity and projective-module axioms are not formalized. This release does not claim end-to-end Lean verification."
+          fi

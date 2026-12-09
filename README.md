@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**195 research paper directories · 44 independent formalizations · 239 indexed projects**
+**196 research paper directories · 44 independent formalizations · 240 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -14,7 +14,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 18 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 140 |
-| 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 51 |
+| 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 52 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 1 |
 
@@ -78,7 +78,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 377654 — Frobenius algebra lattice bases](papers/mo377654-frobenius-algebra-lattice-basis/) | Provisional original counterexamples to lattice existence and determination; diamond and kite realizations, not a full classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo377654-frobenius-algebra-lattice-basis-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo377654-frobenius-algebra-lattice-basis-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo377654-frobenius-algebra-lattice-basis-lean.yml) | 🐈 **P** |
 | [MO 504074 — sharp nilpotent-product bound](papers/mo504074-sharp-nilpotent-products/) | Provisional first exact maximum \(M(k,d)=d(k+1)-1\) for all \(k\geq1,d\geq2\). Lean verifies the constructive lower bound and Q2; the Briançon–Skoda upper bound is external to the formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo504074-sharp-nilpotent-products-v1.0.0) | [![MO504074](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo504074-sharp-nilpotent-products-lean.yml?branch=main&label=MO504074)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo504074-sharp-nilpotent-products-lean.yml) | 🐈 **P** |
 
-### Representation theory (3)
+### Representation theory (4)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -86,6 +86,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 466063 — epi-sourced Auslander–Reiten sequences](papers/mo466063-epi-sourced-ar-sequences/) | Provisional first explicit Type $A_n$ criterion (classical hook/cohook specialization) and elementary Artin-algebra obstructions; no general classification. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo466063-epi-sourced-ar-sequences-v1.0.0) | [![MO466063](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo466063-epi-sourced-ar-sequences.yml?branch=main&label=MO%20466063)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo466063-epi-sourced-ar-sequences.yml) Python + manuscript + Lean model CI configured; original Lean ZIP recovered, Gemini build reported; combinatorial/abstract model only. | 🐇 **D** |
 | [MO 514150 — i-rigid modules as open orbits](papers/mo514150-irigid-modules/) | Universal obstruction sequence and projective-to-injective homotopy-rigidity criterion, self-duality and sharp examples; the $2n$ bound is already in the question. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514150-irigid-modules-v1.0.1) | [![MO514150](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514150-irigid-modules.yml?branch=main&label=MO%20514150)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514150-irigid-modules.yml) Partial abstract Lean and combinatorial encodings only; no concrete mod(A) or orbit geometry. | 🐈 **P** |
+
+| [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐇 **D** |
 
 ### Graph theory (49)
 

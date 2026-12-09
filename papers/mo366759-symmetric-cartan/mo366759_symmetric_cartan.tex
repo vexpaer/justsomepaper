@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\domdim}{\operatorname{domdim}}
+\newcommand{\Gdim}{\operatorname{Gdim}}
+\newcommand{\gldim}{\operatorname{gldim}}
+\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\topmod}{\operatorname{top}}
+\newcommand{\im}{\operatorname{im}}
+
+\title{\textbf{Parity of Dominant and Gorenstein Dimensions for Algebras with Symmetric Cartan Matrix}\\[4pt]
+\large Complete Resolution of MathOverflow 366759}
+\author{Ximing Wang\\[2pt]\small Partial Lean 4.36.0 formalization; scope documented in Section 5}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve both parts of MathOverflow~366759 (\emph{``Algebras with symmetric Cartan matrix''}, asked by Mare, July 28, 2020). First, we record the derived invariance of Cartan matrix symmetry under integer congruence $C' = X^{\mathsf{T}} C X$. Second, we answer both parts of the main homological parity question in the negative over any field $k$ (and indeed any nontrivial commutative ring). For general finite-dimensional algebras, an explicit $9$-dimensional $3$-vertex monomial algebra $A_1$ has symmetric Cartan matrix $C_{A_1} = \mathbf{1}_{3\times 3}$, self-duality $A_1 \cong A_1^{\mathrm{op}}$, and odd dominant and Gorenstein dimensions $\domdim(A_1) = \Gdim(A_1) = 1$. For algebras of finite global dimension, an explicit $14$-dimensional $3$-vertex algebra $A_2$ has symmetric unimodular Cartan matrix ($\det C_{A_2} = 1$), exact minimal projective resolutions of the simple modules of lengths $(2,3,2)$, and odd global and Gorenstein dimensions $\gldim(A_2) = \Gdim(A_2) = 3 < \infty$. The supplied Lean project checks selected congruence and coordinate-level statements, but is partial: it does not prove associativity of the displayed multiplication on $A_2$ or the right-module axioms for its projectives. A revised Python~3 suite independently checks finite basis computations, coordinate exactness, right-linearity, and the displayed non-splitting witness.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $k$ be a field and $A$ a finite-dimensional $k$-algebra with complete set of primitive orthogonal idempotents $e_0, \dots, e_{n-1}$. Its Cartan matrix is $C_A = (\dim_k e_i A e_j)_{0 \le i,j < n} \in M_n(\mathbb{Z})$. Symmetric algebras always have symmetric Cartan matrices. This note studies whether matrix symmetry alone imposes parity restrictions on dominant and Gorenstein dimensions, and whether the answer changes under finite global dimension. MathOverflow~366759 asked:
+\begin{enumerate}
+  \item \emph{Question 1:} Is having a symmetric Cartan matrix a derived invariant for general finite-dimensional algebras?
+  \item \emph{Question 2:} If $A$ is a finite-dimensional algebra with symmetric Cartan matrix, must $\domdim(A)$ and $\Gdim(A)$ be even whenever they are finite? Does this hold when $\gldim(A) < \infty$?
+\end{enumerate}
+
+Our main theorem gives a complete resolution: Question~1 holds affirmatively (as noted by Jeremy Rickard in the thread comment), whereas both parts of Question~2 fail decisively.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Let $k$ be any field (more generally, any nontrivial commutative ring for the ring-theoretic statements).
+\begin{enumerate}
+  \item \textbf{(Derived Invariance)} If $C \in M_n(\mathbb{Z})$ satisfies $C^{\mathsf{T}} = C$, then for every $X \in M_n(\mathbb{Z})$ the congruent matrix $C' = X^{\mathsf{T}} C X$ satisfies $(C')^{\mathsf{T}} = C'$.
+  \item \textbf{(General Counterexample)} There exists a $9$-dimensional $3$-vertex monomial $k$-algebra $A_1$ with symmetric Cartan matrix $C_{A_1}$ and anti-automorphism $A_1 \cong A_1^{\mathrm{op}}$ such that
+  \[
+    \domdim(A_1) = 1 \quad\text{and}\quad \Gdim(A_1) = \id((A_1)_{A_1}) = \id({}_{A_1}A_1) = 1.
+  \]
+  \item \textbf{(Finite Global Dimension Counterexample)} There exists a $14$-dimensional $3$-vertex $k$-algebra $A_2$ with symmetric unimodular Cartan matrix $C_{A_2}$ ($\det C_{A_2} = 1$) such that
+  \[
+    \gldim(A_2) = \Gdim(A_2) = 3 < \infty,
+  \]
+  with simple projective dimensions $\pd(S_0) = 2$, $\pd(S_1) = 3$, and $\pd(S_2) = 2$.
+\end{enumerate}
+\end{theorem}
+
+\section{Question 1: Congruence Invariance}
+
+Let $A$ and $B$ be derived-equivalent finite-dimensional $k$-algebras. A tilting complex $T^\bullet \in K^b(\mathrm{proj}\text{-}A)$ induces an isomorphism $K_0(B) \xrightarrow{\sim} K_0(A)$ whose matrix $X \in \mathrm{GL}_n(\mathbb{Z})$ in the bases of indecomposable projectives transforms the Euler pairing (and hence the Cartan matrix, up to transpose convention) by congruence:
+\[
+  C_B = X^{\mathsf{T}} C_A X.
+\]
+Directly from matrix transpose anti-multiplicativity $(AB)^{\mathsf{T}} = B^{\mathsf{T}} A^{\mathsf{T}}$ and associativity of matrix multiplication over $\mathbb{Z}$, if $C_A^{\mathsf{T}} = C_A$, then
+\[
+  (X^{\mathsf{T}} C_A X)^{\mathsf{T}} = X^{\mathsf{T}} C_A^{\mathsf{T}} (X^{\mathsf{T}})^{\mathsf{T}} = X^{\mathsf{T}} C_A X.
+\]
+Thus symmetry of the Cartan matrix is a derived invariant.
+
+\section{Counterexample $A_1$: Odd Dominant and Gorenstein Dimension}
+
+\subsection{Definition and Structure of $A_1$}
+
+Let $Q_1$ be the quiver with vertices $\{0,1,2\}$ and four arrows
+\[
+  a: 0 \to 1, \qquad b: 1 \to 0, \qquad c: 1 \to 2, \qquad d: 2 \to 1.
+\]
+Using left-to-right path composition (so $x \in e_i A_1 e_j$ is a path from $i$ to $j$), define the $9$-dimensional monomial algebra
+\[
+  A_1 = kQ_1 / \langle ab,\, ba,\, cd,\, dc \rangle.
+\]
+Its $k$-basis consists of the $9$ paths $\{e_0, e_1, e_2, a, b, c, d, ac, db\}$. Every Pierce corner $e_i A_1 e_j$ is $1$-dimensional, so the Cartan matrix is
+\[
+  C_{A_1} = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \qquad C_{A_1}^{\mathsf{T}} = C_{A_1}.
+\]
+Furthermore, the involution $\tau: A_1 \to A_1$ fixing $e_0, e_1, e_2$ and swapping $a \leftrightarrow b$, $c \leftrightarrow d$, $ac \leftrightarrow db$ satisfies $\tau(xy) = \tau(y)\tau(x)$, giving an algebra isomorphism $A_1 \cong A_1^{\mathrm{op}}$.
+
+\subsection{Minimal Injective Coresolution and $\domdim(A_1) = \Gdim(A_1) = 1$}
+
+The indecomposable projective right $A_1$-modules $P_i = e_i A_1$ and indecomposable injective right $A_1$-modules $I_i = D(A_1 e_i)$ have explicit bases:
+\begin{align*}
+  P_0 &= k\{e_0, a, ac\}, & P_1 &= k\{e_1, b, c\}, & P_2 &= k\{e_2, d, db\}, \\
+  I_0 &= D(k\{e_0, b, db\}), & I_1 &= D(k\{e_1, a, d\}), & I_2 &= D(k\{e_2, c, ac\}).
+\end{align*}
+Explicit comparison of right $A_1$-actions yields right $A_1$-module isomorphisms
+\[
+  P_0 \xrightarrow{\sim} I_2 \quad ((u_0, u_a, u_{ac}) \mapsto (u_{ac}, u_a, u_0)), \qquad
+  P_2 \xrightarrow{\sim} I_0 \quad ((w_2, w_d, w_{db}) \mapsto (w_{db}, w_d, w_2)),
+\]
+so $P_0$ and $P_2$ are projective-injective. For $P_1$, define $A_1$-linear maps $\iota : P_1 \to P_2 \oplus P_0$ and $\pi : P_2 \oplus P_0 \to I_1$ by
+\[
+  \iota(v_1, v_b, v_c) = \bigl((0, v_1, v_b),\; (0, v_1, v_c)\bigr), \qquad
+  \pi\bigl((w_2, w_d, w_{db}), (u_0, u_a, u_{ac})\bigr) = (u_a - w_d,\; u_0,\; -w_2).
+\]
+
+\begin{proposition}\label{prop:A1}
+The sequence
+\[
+  0 \longrightarrow P_1 \xrightarrow{\;\iota\;} P_2 \oplus P_0 \xrightarrow{\;\pi\;} I_1 \longrightarrow 0
+\]
+is an exact, essential, minimal injective coresolution of $P_1$. Moreover, $I_1$ is not projective. Consequently, $\domdim(A_1) = 1$ and $\id((A_1)_{A_1}) = 1$; by $A_1 \cong A_1^{\mathrm{op}}$, $\id({}_{A_1}A_1) = 1$ as well, so $\Gdim(A_1) = 1$.
+\end{proposition}
+
+\begin{proof}
+Injectivity of $\iota$, surjectivity of $\pi$, and $\im(\iota) = \ker(\pi)$ are immediate from the coordinate formulas. Every nonzero element $(w,u) \in P_2 \oplus P_0$ has a nonzero right $A_1$-multiple in $\im(\iota)$ (explicitly via $db$, $ac$, $b$, $c$, or $1$), so $\iota$ is an essential monomorphism into the injective module $P_2 \oplus P_0$.
+
+To see that $I_1$ is not projective, suppose $\pi$ had an $A_1$-linear section $s : I_1 \to P_2 \oplus P_0$. In $I_1$, let $a^* = (0,1,0)$, $d^* = (0,0,1)$, and $e_1^* = (1,0,0)$. Then $a^* \cdot a = e_1^* = d^* \cdot d$. Since $\pi(s(a^*)) = a^*$, the $e_0$-coordinate of the $P_0$-component of $s(a^*)$ equals $1$, hence the $a$-coordinate of the $P_0$-component of $s(e_1^*) = s(a^*) \cdot a$ equals $1$. On the other hand, $s(d^*) \cdot d$ has $a$-coordinate $0$ in its $P_0$-component (since $d$ ends at vertex $1$ and $cd = 0$, $e_0 d = 0$). Thus $1 = 0$ in $k$, a contradiction.
+\end{proof}
+
+\section{Counterexample $A_2$: Odd Finite Global Dimension}
+
+\subsection{Definition and Structure of $A_2$}
+
+Let $Q_2$ be the quiver on vertices $\{0,1,2\}$ with five arrows
+\[
+  a: 0 \to 1, \qquad b: 1 \to 0, \qquad c: 2 \to 1, \qquad d: 1 \to 2, \qquad e: 2 \to 0,
+\]
+and define the $14$-dimensional $k$-algebra
+\[
+  A_2 = kQ_2 / \langle ab,\; cb,\; de,\; dc + ba \rangle
+\]
+(where all paths of length $\ge 4$ vanish automatically). Its $14$-element $k$-basis is
+\[
+  \{e_0, e_1, e_2,\; a, b, c, d, e,\; ba, ea, ad, cd,\; bad, ead\},
+\]
+with $dc = -ba$ and $d \cdot cd = -bad$. Counting paths between vertices gives the symmetric unimodular Cartan matrix
+\[
+  C_{A_2} = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & 3 \end{pmatrix}, \qquad C_{A_2}^{\mathsf{T}} = C_{A_2}, \qquad \det(C_{A_2}) = 1.
+\]
+The indecomposable projective right $A_2$-modules are
+\begin{align*}
+  P_0 &= k\{e_0, a, ad\} \quad (\dim 3), \\
+  P_1 &= k\{e_1, b, d, ba, bad\} \quad (\dim 5), \\
+  P_2 &= k\{e_2, c, e, ea, cd, ead\} \quad (\dim 6).
+\end{align*}
+
+\subsection{Minimal Projective Resolutions and $\gldim(A_2) = \Gdim(A_2) = 3$}
+
+\begin{proposition}\label{prop:A2}
+The simple right $A_2$-modules $S_0, S_1, S_2$ admit exact minimal projective resolutions:
+\begin{align*}
+  &0 \longrightarrow P_0 \xrightarrow{\;d_2^{(0)}\;} P_1 \xrightarrow{\;d_1^{(0)}\;} P_0 \xrightarrow{\;\varepsilon_0\;} S_0 \longrightarrow 0, \\
+  &0 \longrightarrow P_0 \xrightarrow{\;d_3^{(1)}\;} P_1 \oplus P_0 \xrightarrow{\;d_2^{(1)}\;} P_0 \oplus P_2 \xrightarrow{\;d_1^{(1)}\;} P_1 \xrightarrow{\;\varepsilon_1\;} S_1 \longrightarrow 0, \\
+  &0 \longrightarrow P_0 \xrightarrow{\;d_2^{(2)}\;} P_1 \oplus P_0 \xrightarrow{\;d_1^{(2)}\;} P_2 \xrightarrow{\;\varepsilon_2\;} S_2 \longrightarrow 0,
+\end{align*}
+and $d_3^{(1)}$ does not split. Every differential has image in the radical of its target projective, so the displayed resolutions are minimal. Hence $\pd(S_0) = 2$, $\pd(S_1) = 3$, $\pd(S_2) = 2$, $\Ext^3_{A_2}(S_1, P_0) \neq 0$, and therefore
+\[
+  \gldim(A_2) = \Gdim(A_2) = \id((A_2)_{A_2}) = \id({}_{A_2}A_2) = 3.
+\]
+\end{proposition}
+
+\begin{proof}
+In coordinates relative to the bases above, the differentials are given by:
+\begin{itemize}
+  \item For $S_0$: $d_2^{(0)}(u_0, u_a, u_{ad}) = (0, u_0, 0, u_a, u_{ad})$ and $d_1^{(0)}(v_1, v_b, v_d, v_{ba}, v_{bad}) = (0, v_1, v_d)$.
+  \item For $S_1$: $d_3^{(1)}(u) = (d_2^{(0)}(u), 0)$,
+  \[
+    d_2^{(1)}\bigl((v_1, v_b, v_d, v_{ba}, v_{bad}),\, (u'_0, u'_a, u'_{ad})\bigr) = \bigl((0, v_1, v_d),\; (0, v_1, u'_0, u'_a, v_d, u'_{ad})\bigr),
+  \]
+  and $d_1^{(1)}\bigl((u_0, u_a, u_{ad}),\, (w_2, w_c, w_e, w_{ea}, w_{cd}, w_{ead})\bigr) = (0, u_0, w_2, u_a - w_c, u_{ad} - w_{cd})$.
+  \item For $S_2$: $d_2^{(2)}(u) = d_3^{(1)}(u)$ and $d_1^{(2)}(v, u) = (0, v_1, u_0, u_a, v_d, u_{ad})$.
+\end{itemize}
+All three sequences are $A_2$-linear and exact at every term by direct coordinate inspection. To see that $d_3^{(1)}$ does not split, suppose $s : P_1 \oplus P_0 \to P_0$ is an $A_2$-linear retraction of $d_3^{(1)}$. Since $d_3^{(1)}(e_0) = (b, 0) = (e_1, 0) \cdot b$, we have $e_0 = s(d_3^{(1)}(e_0)) = s(e_1, 0) \cdot b$. Every element of $P_0 \cdot b$ has $e_0$-coordinate $0$, yielding $1 = 0$ in $k$, a contradiction. In particular, $\mathrm{id}_{P_0} \in \Hom_{A_2}(P_0, P_0)$ does not factor through $d_3^{(1)}$, so $\Ext^3_{A_2}(S_1, P_0) \neq 0$, giving $\id((A_2)_{A_2}) \ge 3$. Since $A_2$ is a finite-dimensional algebra of global dimension $3$, both one-sided self-injective dimensions are finite and at most $3$. Zaks's equality theorem for semiprimary rings then gives $\id((A_2)_{A_2}) = \id({}_{A_2}A_2) = 3$, hence $\Gdim(A_2) = 3$.
+\end{proof}
+
+\section{Formalization and Verification}
+
+The supplied Lean project uses only \texttt{Init} and Lean~4.36.0 across four modules (\texttt{Basic.lean}, \texttt{AlgebraA1.lean}, \texttt{AlgebraA2.lean}, \texttt{Main.lean}). The supplier reports \texttt{lake build} success (12/12 jobs, zero \texttt{sorry}, zero warnings, and zero \texttt{native\_decide}); this is a compilation report, not an end-to-end formalization of the homological theorem. The formalization is partial: \texttt{AlgebraA1.lean} proves associativity of the displayed coordinate multiplication and selected map identities, but the structures representing the projectives and injectives are not packaged with complete Lean right-module axioms. \texttt{AlgebraA2.lean} defines the multiplication table and right-action formulas and proves selected coordinate exactness and map-compatibility statements, but it does not prove associativity of $A_2$ or the right-module axioms for $P_0,P_1,P_2$. Thus \texttt{mo\_366759\_main} packages coordinate-level statements, not a complete Lean proof of the algebra and its homological dimensions. No end-to-end Lean-verified claim is made.
+
+The revised independent Python~3 script (\texttt{verify\_mo366759.py}) passes five suites: congruence examples; all $729$ basis triples for $A_1$; all $2744$ basis triples for $A_2$ together with Cartan and resolution-rank checks; right-linearity of the displayed $A_2$ differentials; and finite-field checks of the $A_1$ essentiality witnesses together with the $A_2$ non-splitting obstruction. These are computational consistency checks, not a proof over arbitrary fields.
+
+For the left-right equality of the finite self-injective dimensions, we use A. Zaks, \emph{Injective dimension of semi-primary rings}, \emph{Journal of Algebra} 13 (1969), 73--86, DOI: \url{https://doi.org/10.1016/0021-8693(69)90007-6}.
+
+\begin{thebibliography}{9}
+\bibitem{MO366759}
+Mare, \emph{Algebras with symmetric Cartan matrix}, MathOverflow question 366759 (2020), \url{https://mathoverflow.net/questions/366759/algebras-with-symmetric-cartan-matrix}.
+\bibitem{Zaks1969}
+A. Zaks, \emph{Injective dimension of semi-primary rings}, Journal of Algebra 13 (1969), 73--86, \url{https://doi.org/10.1016/0021-8693(69)90007-6}.
+\end{thebibliography}
+
+\end{document}

@@ -51,6 +51,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 - [Shiu–Lau Problem 5.2](papers/shiu-lau-problem-5-2/PRIORITY.md): provisional first valid general proof and first Lean formalization; 2025 Theorem 4 had an invalid argument, explicitly reopened in 2026; subsequent K_{2,2n} results are prior special cases.
 
+- [Shiu–Lau Conjecture 5.1 — constructive families for edge \(k\)-product cordial \(K_{2,2n}\)](papers/shiu-lau-conjecture-5-1-k22n/PRIORITY.md): mathematics 🟡 provisional first proof of the new general sufficiency families for \(n\ge4\), not a proof of the full conjecture; Lean 🟡 provisional first formalization of those scoped families. The 2026 source explicitly states Conjecture 5.1 as open after proving the \(K_{2,4}\) and \(K_{2,6}\) cases. The v2 additions are the complete 2-power and odd-prime-power families, all \(2p^j\), and stated coprime CRT composite families; prior v1 large-order/CRT components and the 16 witnesses are not claimed as new. For each fixed \(n\), a finite exceptional composite set remains. See the paper-specific audit.
+
 - [Alexandersson–Kebede cycle-restricted signed sums and A124302](papers/alexandersson-kebede-conjecture-521/PRIORITY.md): first refutation and finite Lean counterexample are prior work (MathDB, 2026-11-07); arbitrary-k strengthening, support characterization and general Lean scope are provisional.
 
 - [Unbounded Roman domination gaps in generalized Blanuša snarks](papers/luiz-vieira-blanusa-roman-gap/PRIORITY.md): original conjecture disproof is prior work; strengthened mathematical result and corresponding Lean priority are provisional.

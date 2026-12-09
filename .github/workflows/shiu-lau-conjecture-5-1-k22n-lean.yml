@@ -1,0 +1,106 @@
+name: Shiu–Lau Conjecture 5.1 — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/shiu-lau-conjecture-5-1-k22n/**'
+      - '.github/workflows/shiu-lau-conjecture-5-1-k22n-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/shiu-lau-conjecture-5-1-k22n/**'
+      - '.github/workflows/shiu-lau-conjecture-5-1-k22n-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build, audit, and cross-check
+        working-directory: papers/shiu-lau-conjecture-5-1-k22n
+        run: |
+          set -euo pipefail
+          unzip -q round92_shiu_lau_k22n.zip -d lean
+          cd lean
+          lean --version
+          lake clean
+          lake build
+          lake env lean Main.lean | tee lean-axioms.txt
+          python3 verify_k22n.py
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          output = Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          names = [
+              "validMatrix_implies_cordial",
+              "case1_cordial",
+              "case2_cordial",
+              "case3_pow2_cordial",
+              "case4_odd_prime_pow_cordial",
+              "case5_two_odd_prime_pow_cordial",
+              "case6_prime_cordial",
+              "case6_all_prime_pow_cordial",
+              "case6_prime_pow_factor_cordial",
+              "case6_pow2_factor_cordial",
+              "cordial_5_21",
+              "cordial_7_30",
+              "cordial_14_60",
+          ]
+          for name in names:
+              matches = [
+                  line for line in output.splitlines()
+                  if f"'ShiuLauK22n.{name}'" in line
+                  and ("depends on axioms:" in line or "does not depend on any axioms" in line)
+              ]
+              assert len(matches) == 1, (name, matches)
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", matches[0])
+              actual = {x.strip() for x in match.group(1).split(",") if x.strip()} if match else set()
+              assert actual <= allowed, (name, actual)
+          PY
+      - name: Install LaTeX
+        run: sudo apt-get update && sudo apt-get install -y texlive-latex-base texlive-latex-recommended
+      - name: Compile manuscript
+        working-directory: papers/shiu-lau-conjecture-5-1-k22n/paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shiu-lau-conjecture-5-1-k22n-release-assets
+          path: |
+            papers/shiu-lau-conjecture-5-1-k22n/paper/paper.pdf
+            papers/shiu-lau-conjecture-5-1-k22n/lean/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: shiu-lau-conjecture-5-1-k22n-release-assets
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=shiu-lau-conjecture-5-1-k22n-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" \
+            papers/shiu-lau-conjecture-5-1-k22n/round92_shiu_lau_k22n.zip \
+            papers/shiu-lau-conjecture-5-1-k22n/verify_k22n.py \
+            papers/shiu-lau-conjecture-5-1-k22n/paper/paper.tex \
+            dist/paper/paper.pdf \
+            --target "$GITHUB_SHA" \
+            --title "Shiu–Lau Conjecture 5.1 constructive families v1.0.0" \
+            --notes "Provisional first proof and Lean formalization of scoped general sufficiency families for n ≥ 4. This does not resolve the full Conjecture 5.1; the finite exceptional composite boundary is documented in the paper."

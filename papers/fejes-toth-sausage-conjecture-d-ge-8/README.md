@@ -2,7 +2,7 @@
 
 - **Author**: Ximing Wang (with AI research assistance)
 - **Date**: December 2026
-- **Status**: Complete purely analytic manuscript (`paper.tex`) + standalone Python numerical verification suite (`verify_sausage_d8.py`); **未形式化 / Not Lean-formalized** (no Lean 4 formalization or CI badge).
+- **Status**: Complete purely analytic manuscript (`paper.tex`) + standalone Python numerical verification suite (`verify_sausage_d8.py`) + standalone zero-Mathlib **Lean 4.33.1** formalization (`lean/`, 33 axiom-audited core theorems, 0 errors, 0 warnings, 0 `sorry`, standard axioms only; local build verified in `lean/lake_build.log`, no CI badge claimed).
 - **Provisional O.W.L. Rating (v1.3)**: 🐦‍🔥 **O** (score **95**, see [RATING.md](RATING.md))
 - **Priority Assessment**: 🟡 Provisional first proof for all $d \ge 8$ with exact equality characterization (see [PRIORITY.md](PRIORITY.md)).
 
@@ -29,4 +29,4 @@ This lowers the general dimension threshold of L. Fejes Tóth's 1975 Sausage Con
 
 - `paper.tex`: Complete 9-page self-contained LaTeX manuscript (compiled cleanly with `pdflatex`, zero errors).
 - `verify_sausage_d8.py`: Standalone Python numerical verification script (`ALL 5 VERIFICATION SUITES PASSED`, checking the $d \ge 8$ analytic threshold and $d \in \{5, 6, 7\}$ sharpness, Theorem B slice functional across $d_j \in [1, \sqrt{2}]$, Theorem E' $2$-D slice inequality across $d \in \{3, 5, 8, 10, 12, 16, 20\}$, the cylinder constant for $d = 2..40$, and adversarial $d = 8$ Monte Carlo stress tests).
-- **Formalization Status**: **未形式化** (Not formalized in Lean 4). No Lean build or CI workflow is claimed.
+- `lean/`: Pure standalone **Lean 4.33.1** formalization (zero Mathlib, zero external dependencies, 33 axiom-audited core theorems covering Lemmas 2.1, 2.2(a)–(c), Theorem 3.1 / Theorem B & all-$d \ge 8$ analytic threshold, Section 7 sharpness at $d \in \{5, 6, 7\}$, Theorem 4.1 / Theorem CD, Lemmas 5.1–5.2, Theorem 5.3 / Theorem E' & $\mathrm{TP}_2$/MLR, Main Theorem 1.1, and Section 6 equality rigidity; see [`lean/README.md`](lean/README.md) and [`lean/lake_build.log`](lean/lake_build.log); classical real-analytic interfaces explicit; no CI badge claimed).

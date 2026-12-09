@@ -37,7 +37,7 @@
         "history_attention": 9,
         "method_innovation": 5
       },
-      "basis": "Provisional first purely analytic, zero-computer-aid proof and exact equality characterization of L. Fejes Toth's 1975 Sausage Conjecture (Croft-Falconer-Guy Problem D9) for all dimensions d >= 8, lowering the general threshold from d >= 42 (Betke-Henk 1998) and d >= 40 (Chun-Henk 2026) to d >= 8 (crediting Stolzenberg Dec. 2026 for the isolated computer-certified d = 24 case; d in {5, 6, 7} remain open). Introduces 2D polar-slicing unimodality with closed-form bound (4/3)^((d-2)/2) > 2*kappa_{d-1}/kappa_d, the Moreau wall-free exterior lemma, and telescoping single-ray conic extrusion via TP_2 first-order stochastic dominance. Not Lean-formalized (standalone Python verification 5/5 suites passed).",
+      "basis": "Provisional first purely analytic, zero-computer-aid proof and exact equality characterization of L. Fejes Toth's 1975 Sausage Conjecture (Croft-Falconer-Guy Problem D9) for all dimensions d >= 8, lowering the general threshold from d >= 42 (Betke-Henk 1998) and d >= 40 (Chun-Henk 2026) to d >= 8 (crediting Stolzenberg Dec. 2026 for the isolated computer-certified d = 24 case; d in {5, 6, 7} remain open). Introduces 2D polar-slicing unimodality with closed-form bound (4/3)^((d-2)/2) > 2*kappa_{d-1}/kappa_d, the Moreau wall-free exterior lemma, and telescoping single-ray conic extrusion via TP_2 first-order stochastic dominance. Pure standalone Lean 4.33.1 core formalization completed (lean/, 33 axiom-audited theorems, 0 sorry, standard axioms only, local build verified; classical real-analytic interfaces explicit; standalone Python verification 5/5 suites passed).",
       "total": 95,
       "gate_checks": {
         "E": true,

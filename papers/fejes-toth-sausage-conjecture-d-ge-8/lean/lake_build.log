@@ -1,0 +1,52 @@
+=== Lean Toolchain ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+=== lake clean && lake build ===
+✔ [2/7] Built FejesTothSausageD8.RatBasic (2.3s)
+✔ [3/7] Built FejesTothSausageD8.VoronoiAndGabriel (1.3s)
+✔ [4/7] Built FejesTothSausageD8.TheoremBThreshold (1.2s)
+✔ [5/7] Built FejesTothSausageD8.ConicExtrusionAndMain (869ms)
+✔ [6/7] Built FejesTothSausageD8 (229ms)
+Build completed successfully (7 jobs).
+BUILD_EXIT_CODE=0
+
+=== lake env lean Audit.lean ===
+'FejesTothSausageD8.lemma_local_voronoi_reduction' depends on axioms: [propext, Quot.sound]
+'FejesTothSausageD8.lemma_local_voronoi_reduction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_near_neighbor_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_voronoi_ball_eq_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.parallelogram_midpoint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_gabriel_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_gabriel_midpoint_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_amgm_cosine_sq_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.gram_circumradius_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_circumradius_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_angle_cos_sq_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.threshold_base_d8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.threshold_base_d9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_analytic_threshold_all_d_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_threshold_sharp_d5_d6_d7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_unimodal_min_at_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_sin_sq_theta_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_left_endpoint_sq_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_left_endpoint_ge_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_left_endpoint_strictly_above_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FejesTothSausageD8.theorem_B_near_neighbor_cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_CD_wall_free_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_nearest_point_on_far_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_telescoping_star_disjoint' depends on axioms: [propext, Quot.sound]
+'FejesTothSausageD8.lemma_telescoping_solid_angle_sum' depends on axioms: [propext, Quot.sound]
+'FejesTothSausageD8.lemma_inscribed_cylinder_ball_bound' depends on axioms: [propext, Quot.sound]
+'FejesTothSausageD8.lemma_cylinder_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_Eprime_ratio_equivalence' depends on axioms: [propext, Quot.sound]
+'FejesTothSausageD8.lemma_tp2_mlr_log_derivative_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_mlr_implies_expectation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_local_sausage_bound_d_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_main_sausage_d_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.theorem_equality_collinear_equal_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_EXIT_CODE=0
+
+=== Hygiene Check (sorry / admit / native_decide / custom axiom) ===
+CLEAN: 0 forbidden constructs

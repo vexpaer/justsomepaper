@@ -2692,6 +2692,8 @@
       },
       "evidence": [
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/erh-non-cm-exceptional-spectrum-critical-line",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/erh-non-cm-exceptional-spectrum-critical-line/lean",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erh-non-cm-exceptional-spectrum-critical-line/lean/Audit.lean",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erh-non-cm-exceptional-spectrum-critical-line/proof_audit.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erh-non-cm-exceptional-spectrum-critical-line/novelty_check.md"
       ],

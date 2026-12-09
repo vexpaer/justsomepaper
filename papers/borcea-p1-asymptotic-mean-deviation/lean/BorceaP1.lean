@@ -1051,4 +1051,95 @@ theorem critical_product_integral {ι : Type*} (S : Finset ι) (ζ : ι → ℂ)
 
 #print axioms critical_product_integral
 
+
+/-- An exact quadratic upper tangent to a complex distance, avoiding
+    differentiability at a zero distance. -/
+theorem distance_upper_tangent (x v : ℂ) (t : ℝ) (hx : x ≠ 0) :
+    ‖x-(t:ℂ)*v‖ ≤ ‖x‖ -
+      t*(x.re*v.re+x.im*v.im)/‖x‖ +
+      t^2*‖v‖^2/(2*‖x‖) := by
+  have hd : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  have he : ‖x-(t:ℂ)*v‖^2 =
+      ‖x‖^2 - 2*t*(x.re*v.re+x.im*v.im)+t^2*‖v‖^2 := by
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re,
+      Complex.sub_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+      Complex.ofReal_im]
+    ring
+  have hh : 2*‖x‖*‖x-(t:ℂ)*v‖ ≤
+      ‖x‖^2+‖x-(t:ℂ)*v‖^2 := by
+    nlinarith [sq_nonneg (‖x‖-‖x-(t:ℂ)*v‖)]
+  rw [he] at hh
+  have heq : (‖x‖ - t*(x.re*v.re+x.im*v.im)/‖x‖ +
+      t^2*‖v‖^2/(2*‖x‖))*(2*‖x‖) =
+      2*‖x‖^2-2*t*(x.re*v.re+x.im*v.im)+t^2*‖v‖^2 := by
+    field_simp [ne_of_gt hd] <;> ring
+  apply (mul_le_mul_right₀ (show 0 < 2*‖x‖ by positivity)).mp
+  rw [heq]
+  nlinarith
+
+/-- Nonnegative quadratic increments at every positive step size force
+    the linear coefficient to be nonnegative. -/
+theorem linear_coefficient_nonneg {L C : ℝ} (hC : 0 ≤ C)
+    (h : ∀ t : ℝ, 0 < t → 0 ≤ t*L+t^2*C) : 0 ≤ L := by
+  by_contra! hn
+  let t := -L/(2*(C+1))
+  have ht : 0 < t := by dsimp [t]; positivity
+  have htC : t*C < -L := by
+    dsimp [t]
+    have hd : 0 < 2*(C+1) := by positivity
+    have he : (-L/(2*(C+1)))*C = (-L*C)/(2*(C+1)) := by ring
+    rw [he]
+    apply (div_lt_iff₀ hd).2
+    nlinarith [mul_nonneg (neg_nonneg.mpr hn.le) hC]
+  have hbad := mul_neg_of_pos_of_neg ht (show L+t*C < 0 by linarith)
+  nlinarith [h t ht]
+
+/-- Directional optimality inequality for a genuine geometric median
+    of a finite multiset represented by indexed roots. -/
+theorem median_directional_bound {ι : Type*} (S : Finset ι)
+    (z : ι → ℂ) (b v : ℂ)
+    (hopt : ∀ a : ℂ, (∑ j ∈ S, ‖z j-b‖) ≤ ∑ j ∈ S, ‖z j-a‖) :
+    (∑ j ∈ S, if z j=b then 0 else
+      ((z j-b).re*v.re+(z j-b).im*v.im)/‖z j-b‖) ≤
+      ∑ j ∈ S, if z j=b then ‖v‖ else 0 := by
+  classical
+  let L : ι → ℝ := fun j => if z j=b then ‖v‖ else
+    -(((z j-b).re*v.re+(z j-b).im*v.im)/‖z j-b‖)
+  let C : ι → ℝ := fun j => if z j=b then 0 else ‖v‖^2/(2*‖z j-b‖)
+  have hC : 0 ≤ ∑ j ∈ S, C j := by
+    apply Finset.sum_nonneg
+    intro j hj
+    dsimp [C]
+    split_ifs <;> positivity
+  have hinc : ∀ t : ℝ, 0 < t → 0 ≤ t*(∑ j ∈ S, L j)+t^2*(∑ j ∈ S, C j) := by
+    intro t ht
+    have hpt : ∀ j ∈ S, ‖z j-(b+(t:ℂ)*v)‖ ≤
+        ‖z j-b‖+t*L j+t^2*C j := by
+      intro j hj
+      by_cases hz : z j=b
+      · simp [L,C,hz, norm_mul, Complex.norm_of_nonneg ht.le, ← neg_sub]
+        <;> ring_nf
+      · have hx := distance_upper_tangent (z j-b) v t (sub_ne_zero.mpr hz)
+        have he : z j-(b+(t:ℂ)*v) = (z j-b)-(t:ℂ)*v := by ring
+        rw [he]
+        simp only [L,C,if_neg hz]
+        convert hx using 1 <;> ring
+    have hh := Finset.sum_le_sum hpt
+    simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hh
+    linarith [hopt (b+(t:ℂ)*v)]
+  have hl := linear_coefficient_nonneg hC hinc
+  have he : (∑ j ∈ S, L j) =
+      (∑ j ∈ S, if z j=b then ‖v‖ else 0) -
+      (∑ j ∈ S, if z j=b then 0 else
+        ((z j-b).re*v.re+(z j-b).im*v.im)/‖z j-b‖) := by
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    by_cases hz : z j=b <;> simp [L,hz]
+  rw [he] at hl
+  linarith
+
+#print axioms distance_upper_tangent
+#print axioms median_directional_bound
+
 end BorceaP1

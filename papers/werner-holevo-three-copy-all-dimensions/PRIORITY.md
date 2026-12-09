@@ -81,3 +81,8 @@ for every finite d are not claimed sharp. Searches for *seven copies*,
 *seventh tensor power*, and the dimension limit of the antisymmetric
 product overlap did not locate these same results in the checked
 sources. The prior qutrit all-power result remains separate.
+
+Version 1.6.0 proves the matching seventh-power upper bound for
+all sufficiently large dimensions using exact polynomial compatibility
+and an explicit positivity interval. The conservative threshold is
+not a claim about the first dimension where the formula holds.

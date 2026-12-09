@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Werner--Holevo Tensor-Power Norms\\ and a Sharp Seven-Copy Limit}
+\title{Exact Werner--Holevo Tensor-Power Norms\\ and a Sharp Seven-Copy Tail}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -34,7 +34,8 @@ symmetric powers of two-dimensional tests. The sixth-power answer
 is \(8/[d^3(d-1)^3]\), combining this reduction with full
 bosonic symmetry. The same method also settles the eighth power,
 with exact value \(16/[d^4(d-1)^4]\). For seven copies we prove
-a sharp dimension-free bound and exact norms in dimensions four and five.
+a sharp dimension-free bound, exact norms in dimensions four and five,
+and the exact formula for all sufficiently large dimensions.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -526,6 +527,79 @@ to obtain the upper bound \(1/16\). Embedding local dimensions
 makes the overlap nondecreasing in \(d\), which proves the
 dimension-free statement. No interpolation from the three fixed
 parameters is asserted.
+\end{proof}
+
+\section{The seventh-power formula for all sufficiently large dimensions}
+\begin{theorem}
+For every integer \(d\ge 51{,}200\),
+\[
+ h_{\mathrm{sep}}(P_{-;d}^{\otimes7})=\frac{(d-1)^3}{16d^3},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes7})=\frac{8}{d^3(d-1)^4}.
+\]
+The explicit threshold is a sufficient one from a rational
+continuation bound; we do not assert that it is optimal.
+\end{theorem}
+\begin{proof}
+Write the seven-copy Gram equation in the form
+\(A(y)s=b(y)\), where \(s\) lists the independent entries of
+its rational Gram blocks, after parametrizing each as
+\(L_\ell Y_\ell L_\ell^{\mathsf T}\) in the stored invertible
+rational congruence basis. Every test congruence is kept fixed
+as a polynomial in \(g=1+y\). There are 154 orbit equations.
+The verifier \texttt{verify7tail.py} checks two facts: the augmented
+polynomial matrix \((A\mid b)\) has a common nonzero left-null
+vector near \(y=0\), and a specified 153-by-153 minor of
+\(A(0)\) is invertible. Consequently the independent rows of that
+minor, while invertible, suffice to satisfy all the orbit equations.
+
+Here is the null-vector construction. With permutations \(p,q\)
+on three bundles put
+\[
+ L_{pq}(y)=(y+2)^{c(p^{-1}q)-1}y^{3-c(p^{-1}q)},
+ \qquad V(y)=\operatorname{adj}L(y).
+\]
+This is the local permutation Gram matrix up to its scalar
+normalization, and \(V\) has degree at most ten. For each orbit
+representative \(o=(o_1,\dots,o_7)\), take the sum over the 105
+choices of three disjoint pairs \(M\) and singleton \(j\) of
+\[
+ \bigl(V_{o_j,\mathrm{id}}+V_{o_j,(12)}\bigr)
+       \prod_{(a,b)\in M} V_{o_a,o_b}.
+\]
+These entries give a polynomial vector \(w(y)\) of degree at most
+forty. They are constructed from the permutation coordinates of the
+paired lower-bound extension. Exact interpolation verifies
+\(w^{\mathsf T}A=0\) and \(w^{\mathsf T}b=0\) as polynomial
+identities, with \(w(0)\ne0\). The identity-orbit coordinate is nonzero throughout \([0,1]\).
+Indeed, with \(t=y+2\), the eigenvalues of the convolution
+matrix \(L\) on the trivial, sign, and standard components are
+\(t^2+3ty+2y^2\), \(t^2-3ty+2y^2\), and \(t^2-y^2\), all
+positive there. The adjugate is positive definite with constant
+diagonal, so \(V_{\mathrm{id},\mathrm{id}}>0\) and
+\(V_{\mathrm{id},\mathrm{id}}+V_{\mathrm{id},(12)}>0\).
+
+The point certificate gives strictly positive Gram blocks at
+\(y=0\), with solution vector \(s_0\). Freeze all nonpivot
+entries at their values in \(s_0\). Denote the indicated pivot
+matrix by \(J(y)\) and the residual of \(s_0\) on its rows
+by \(r(y)\). Both of the polynomials
+\[
+ E(y)=J(0)^{-1}\bigl(J(y)-J(0)\bigr),\qquad
+ v(y)=J(0)^{-1}r(y)
+\]
+vanish at zero. Taking sums of the infinity norms of their rational
+coefficients times the appropriate powers of the endpoint shows
+\(\|E(y)\|_\infty\le1/2\) on
+\([0,2/(51{,}200-1)]\). The pivot correction
+\((I+E(y))^{-1}v(y)\) has infinity norm at most \(2\|v(y)\|_\infty\).
+Writing \(m_0\) for a rational lower bound on the smallest
+anchor \(Y_\ell\) eigenvalue, the same exact coefficient bound gives
+\(4k\|v(y)\|_\infty\le m_0\), with \(k\) the largest Gram order.
+In particular each corrected Gram is positive: the symmetric
+error's operator norm is at most \(2k\|v(y)\|_\infty\le m_0/2\).
+The entire computed witness proves the stated upper bound for
+every integer dimension in the range, matching the paired lower bound.
 \end{proof}
 
 \section{Eighth power}

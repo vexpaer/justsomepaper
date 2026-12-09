@@ -11,3 +11,33 @@ import AlonDefant
 #print axioms AlonDefant.exists_compressed_downset
 #print axioms AlonDefant.exists_complete_downset_with_heavy
 #print axioms AlonDefant.k3_x_k3_no_4_social
+
+-- Exact Values & Mixed Open-Neighborhood Profile (Paper Sections 5–6 & mixed-profile.md)
+#print axioms AlonDefant.ExactValuesAndProfile.volWeight_mul_costWeight_const
+#print axioms AlonDefant.ExactValuesAndProfile.heavy_self_dual_upper_bound
+#print axioms AlonDefant.ExactValuesAndProfile.heavyOptFamily_self_dual
+#print axioms AlonDefant.ExactValuesAndProfile.heavyOptFamily_downset
+#print axioms AlonDefant.ExactValuesAndProfile.heavy_exact_value_formula
+#print axioms AlonDefant.ExactValuesAndProfile.prefix_dominates_any_subset_vol
+#print axioms AlonDefant.ExactValuesAndProfile.prefix_dominates_any_subset_cost
+#print axioms AlonDefant.ExactValuesAndProfile.ferrersDP_le_of_shape
+#print axioms AlonDefant.ExactValuesAndProfile.ferrersDP_exists_shape
+#print axioms AlonDefant.ExactValuesAndProfile.approx_shape_additive_guarantee
+#print axioms AlonDefant.ExactValuesAndProfile.mixed_witness_K21_cube_K3
+
+-- Quantitative Stability (stability.tex, v1.2.0, Sections 2–6)
+#print axioms AlonDefant.fiber_singleton_reversal_ratio
+#print axioms AlonDefant.two_step_dirichlet_minorization
+#print axioms AlonDefant.spectral_poincare_stability
+#print axioms AlonDefant.social_vertex_bound_small_d
+#print axioms AlonDefant.social_vertex_bound_large_d
+#print axioms AlonDefant.lonely_vertex_mass_lower_bound
+#print axioms AlonDefant.sharpness_deficit_factorization
+#print axioms AlonDefant.sharpness_pos_of_light
+#print axioms AlonDefant.dominant_deficit_decomposition
+#print axioms AlonDefant.dominant_deficit_components_nonneg
+#print axioms AlonDefant.heavy_margin_stability
+#print axioms AlonDefant.heavy_margin_free_stability
+#print axioms AlonDefant.gap_free_obstruction_counterexample
+#print axioms AlonDefant.balanced_bipartite_weight_self_dual
+#print axioms AlonDefant.balanced_bipartite_cross_dual_classification

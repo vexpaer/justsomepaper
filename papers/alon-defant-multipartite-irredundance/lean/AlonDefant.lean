@@ -5,3 +5,5 @@ import AlonDefant.FullCompression
 import AlonDefant.Completion
 import AlonDefant.GraphProduct
 import AlonDefant.MainTheorem
+import AlonDefant.ExactValuesAndProfile
+import AlonDefant.Stability

@@ -82,11 +82,17 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    env:
+      GH_PAT: ${{ secrets.GH_PAT }}
     steps:
       - uses: actions/checkout@v4
+      - name: Explain missing release credential
+        if: env.GH_PAT == ''
+        run: echo "Release skipped: configure repository secret GH_PAT with contents:write permission."
       - name: Publish v1.0.1 after successful Lean replay
+        if: env.GH_PAT != ''
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           set -euo pipefail
           tag="mo448993-symplectic-form-rings-v1.0.1"
@@ -96,7 +102,7 @@ jobs:
             gh release create "$tag" \
               --target "$GITHUB_SHA" \
               --title "MO 448993 — Symplectic Modules and Trace-Valued Form Rings v1.0.1" \
-              --notes "Provisional first negative resolution of MathOverflow 448993. The Lean bundle formalizes the core Morita/integral-domain obstruction, the characteristic-2 obstruction, and the explicit 2-invertible hyperbolic lift. The supplementary TS^2 obstruction and arbitrary-even-dimensional direct-sum extension are not formalized. The manuscript's TS^2 proof uses Swan's UFD theorem; see the project README and PRIORITY.md for scope and prior-work notes." \
+              --notes "Corrected v1.0.1 source snapshot for the provisional first negative resolution of MathOverflow 448993. The Lean bundle formalizes the core Morita/integral-domain obstruction, the characteristic-2 obstruction, and the explicit 2-invertible hyperbolic lift. The supplementary TS^2 obstruction and arbitrary-even-dimensional direct-sum extension are not formalized. The manuscript's TS^2 proof uses Swan's UFD theorem." \
               papers/mo448993-symplectic-form-rings/manuscript.pdf \
               papers/mo448993-symplectic-form-rings/manuscript.tex \
               papers/mo448993-symplectic-form-rings/MO_448993_Lean_Source.zip \

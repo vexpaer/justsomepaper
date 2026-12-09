@@ -31,7 +31,7 @@ lake build
 
 Run the supplementary computational checks with `python3 verify_mo448993.py`.
 
-The GitHub Actions workflow replays the Lean build, checks the axiom report, runs the Python sanity script, and publishes the v1.0.1 release after a successful push to `main`.
+The GitHub Actions workflow replays the Lean build, checks the axiom report, and runs the Python sanity script. It publishes v1.0.1 when the repository secret `GH_PAT` has contents:write permission. The existing published release is v1.0.0; the corrected source snapshot is commit `969de027322502d4100d6e1510b0ae3a16bca458`; v1.0.1 remains pending because the current Actions integration token receives HTTP 403 on release creation.
 
 ## Files
 

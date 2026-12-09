@@ -88,7 +88,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Explain missing release credential
         if: env.GH_PAT == ''
-        run: echo "Release skipped: configure repository secret GH_PAT with contents:write permission."
+        run: |
+          echo "Release skipped: configure repository secret GH_PAT with contents:write permission."
       - name: Publish v1.0.1 after successful Lean replay
         if: env.GH_PAT != ''
         env:

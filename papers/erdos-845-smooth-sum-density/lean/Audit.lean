@@ -23,3 +23,14 @@ no custom axioms).
 #print axioms Erdos845.alexeev_maxLeastTerm
 #print axioms Erdos845.alexeev_no_smaller_ratio
 #print axioms Erdos845.thm_alexeev_exact_ratio
+#print axioms Erdos845.ext_total_smooth_le_A_lt_n0
+#print axioms Erdos845.ext_cutoff_sound
+#print axioms Erdos845.buildRows_sound
+#print axioms Erdos845.ext_lower_ratio_sound
+#print axioms Erdos845.ext_upper_ratio_sound
+#print axioms Erdos845.extremal_upper_rep
+#print axioms Erdos845.extremal_maxLeastTerm_le
+#print axioms Erdos845.extremal_no_smaller_ratio
+#print axioms Erdos845.thm_extremal_exact_ratio
+#print axioms Erdos845.thm_threshold_ordering
+#print axioms Erdos845.thm_knot_disjointness_18_5

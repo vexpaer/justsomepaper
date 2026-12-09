@@ -85,9 +85,16 @@ theorem c1_jet_lift_lipschitz {F : X → X} {S : Set X}
   change max ‖F p.1-F q.1‖
       ‖(fderiv ℝ F p.1).comp p.2-(fderiv ℝ F q.1).comp q.2‖ ≤ _
   apply max_le
-  · exact h0.trans ((mul_le_mul_of_nonneg_left hx K.coe_nonneg).trans
-      (by push_cast; nlinarith [mul_nonneg (mul_nonneg L.coe_nonneg B.coe_nonneg)
-        (norm_nonneg (p-q))]))
+  · have hLB : 0 ≤ (L : ℝ) * (B : ℝ) :=
+      mul_nonneg L.coe_nonneg B.coe_nonneg
+    have hK : (K : ℝ) ≤ (K : ℝ) + (L : ℝ) * (B : ℝ) :=
+      le_add_of_nonneg_right hLB
+    calc
+      ‖F p.1-F q.1‖ ≤ (K : ℝ) * ‖p.1-q.1‖ := h0
+      _ ≤ (K : ℝ) * ‖p-q‖ := mul_le_mul_of_nonneg_left hx K.coe_nonneg
+      _ ≤ ((K : ℝ) + (L : ℝ) * (B : ℝ)) * ‖p-q‖ :=
+        mul_le_mul_of_nonneg_right hK (norm_nonneg _)
+      _ = _ := by push_cast; rfl
   · rw [he]
     calc
       _ ≤ ‖(fderiv ℝ F p.1).comp (p.2-q.2)‖ +

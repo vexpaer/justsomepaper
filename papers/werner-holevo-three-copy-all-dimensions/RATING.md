@@ -60,3 +60,6 @@ the complete two-nonqubit PPT atlas, and a sharp dimension-uniform
 PPT/separable comparison through thirteen factors. They extend the
 same project's scope without a separate O.W.L. grade or new Lean claim;
 the provisional O / 95 assessment is retained.
+
+
+The [v1.36.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.36.0) purity bound and the [two-copy barrier](mixed-purity-barrier/) and [small-dimensional supplement](mixed-small-purity/) strengthen the existing scope. They improve finite-dimensional antisymmetric-state entanglement-cost lower bounds, determine the uniform and selected fixed-dimensional relaxation rates, and extend the sharp uniform PPT/SEP gap through fifteen nonqubit factors. The exact cost, unrestricted larger low-dimensional profiles and end-to-end Lean coverage of these supplements are not claimed. No independent rating is assigned to each supplement.

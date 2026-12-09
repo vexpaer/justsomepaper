@@ -119,6 +119,9 @@ The v1.19.0–v1.35.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidit
 [v1.34.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.34.0) computes [every two-nonqubit PPT profile](mixed-two-core-atlas/) at arbitrary maximally entangled ancillary rank.
 [v1.35.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.35.0) proves the [sharp heterogeneous gap through thirteen](mixed-uniform-gap-13/), with equality only at two qutrits padded by qubit singlets. The bounds also allow any length at least six with at most thirteen nonqubit sites. These are mathematical supplements, not Lean updates or unrestricted separable formulas.
 
+[v1.36.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.36.0) proves [dimension-sensitive purity and cost bounds](mixed-purity-bound/) for heterogeneous antisymmetric products, and a strict gap at arbitrary length when all nonqubit dimensions are at least eleven or the profile is qutrit-rich. See the [qutrit notation erratum](mixed-purity-bound/ERRATUM.md).
+The [full two-copy PPT barrier](mixed-purity-barrier/) proves that its optimal uniform purity exponent is 3/4 and extends the sharp gap through fourteen nonqubit sites. The [small-dimension supplement](mixed-small-purity/) improves cost bounds at local dimensions 4–6, matches the relaxation exponents at 4 and 5, and advances the exact heterogeneous floor through fifteen. These latter two supplements are committed and independently replayed; no new Lean coverage or general exact cost is claimed.
+
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas
 
 | Power | Sharp dimension-free overlap | Exact maximum-output norm for all sufficiently large d |

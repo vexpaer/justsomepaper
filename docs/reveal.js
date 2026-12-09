@@ -175,46 +175,44 @@
       {
         label: "The Astronomer — Johannes Vermeer, 1668",
         pos: "50% 34%",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Astronomer_-_1668.jpg?width=1400"
+        src: "./plates/astronomer.jpg"
       },
       {
         label: "The Geographer — Johannes Vermeer, 1668–1669",
         pos: "50% 32%",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg?width=1400"
+        src: "./plates/geographer.jpg"
       },
       {
         label: "The School of Athens — Raphael, 1509–1511",
         pos: "50% 54%",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=1600"
+        src: "./plates/school-of-athens.jpg"
       },
       {
         label: "A Philosopher Lecturing on the Orrery — Joseph Wright of Derby, c. 1766",
         pos: "50% 42%",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Wright_of_Derby,_The_Orrery.jpg?width=1600"
+        src: "./plates/orrery.jpg"
       },
       {
         label: "Philosopher in Meditation — Rembrandt, 1632",
         pos: "48% 48%",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_The_Philosopher_in_Meditation_(cleaned).jpg?width=1400"
+        src: "./plates/philosopher.jpg"
       },
       {
         label: "Wanderer above the Sea of Fog — Caspar David Friedrich, c. 1818",
         pos: "50% 28%",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?width=1400"
+        src: "./plates/wanderer.jpg"
       }
     ];
 
     var pick = PLATES[Math.floor(Math.random() * PLATES.length)];
-    if (imgEl) {
-      imgEl.style.objectPosition = pick.pos;
-      imgEl.src = pick.src;
-    }
     if (capEl) capEl.textContent = pick.label;
 
     var gsap = window.gsap;
     var wordEl = curtain.querySelector(".intro-word");
     var ruleEl = curtain.querySelector(".intro-rule");
     var done = false;
+    var started = false;
+    var tl = null;
 
     function finish() {
       if (done) return;
@@ -223,20 +221,58 @@
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     }
 
-    gsap.set(imgEl, { opacity: 0, scale: 1.08 });
+    gsap.set(imgEl, { opacity: 0, scale: 1.07 });
     gsap.set(wordEl, { autoAlpha: 0, y: 18 });
     gsap.set(ruleEl, { scaleX: 0 });
     gsap.set(capEl, { autoAlpha: 0, y: 10 });
 
-    var tl = gsap.timeline({ onComplete: finish });
-    tl.to(imgEl, { opacity: 0.78, scale: 1, duration: 0.95, ease: "power2.out" }, 0)
-      .to(wordEl, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.08)
-      .to(ruleEl, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.22)
-      .to(capEl, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3)
-      .to(curtain, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, 0.95);
+    function startReveal() {
+      if (started || done) return;
+      started = true;
+      tl = gsap.timeline({ onComplete: finish });
+      tl.to(imgEl, { opacity: 0.8, scale: 1, duration: 0.9, ease: "power2.out" }, 0)
+        .to(wordEl, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.08)
+        .to(ruleEl, { scaleX: 1, duration: 0.42, ease: "power3.out" }, 0.2)
+        .to(capEl, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.28)
+        .to(curtain, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, 1.0);
+    }
+
+    var imgReady = new Promise(function (resolve) {
+      if (!imgEl) { resolve(); return; }
+      var settled = false;
+      function ok() {
+        if (settled) return;
+        settled = true;
+        if (typeof imgEl.decode === "function") {
+          imgEl.decode().then(resolve, resolve);
+        } else {
+          resolve();
+        }
+      }
+      imgEl.addEventListener("load", ok, { once: true });
+      imgEl.addEventListener("error", ok, { once: true });
+      imgEl.style.objectPosition = pick.pos;
+      imgEl.src = pick.src;
+      if (imgEl.complete && imgEl.naturalWidth > 0) ok();
+    });
+
+    var fontsReady = (document.fonts && document.fonts.ready)
+      ? Promise.race([
+          document.fonts.ready,
+          new Promise(function (r) { window.setTimeout(r, 1000); })
+        ])
+      : Promise.resolve();
+
+    var safetyTimer = window.setTimeout(startReveal, 2500);
+    Promise.all([imgReady, fontsReady]).then(function () {
+      window.clearTimeout(safetyTimer);
+      startReveal();
+    });
 
     curtain.addEventListener("click", function () {
-      tl.kill();
+      window.clearTimeout(safetyTimer);
+      started = true;
+      if (tl) tl.kill();
       gsap.to(curtain, { yPercent: -100, duration: 0.4, ease: "power3.inOut", onComplete: finish });
     });
   })();

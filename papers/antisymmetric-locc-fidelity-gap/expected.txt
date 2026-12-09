@@ -2,3 +2,4 @@ Checked diagonal separable instruments and the two-way advantage.
 Checked rational parameters for a strict SEP versus closure(LOCC) example.
 Checked 702 rational saturation constructions for PPT instruments.
 Checked 140 rational points on the optimal two-copy tail.
+Checked 17 exact heterogeneous two-rank ensembles, with and without Bell factors.

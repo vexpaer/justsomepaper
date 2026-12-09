@@ -64,3 +64,14 @@ deterministic SDP and threshold are prior. [Kondra et al.](https://arxiv.org/abs
 treat strong-converse irreversibility; an unconditional exponent
 does not by itself identify the finite-block heralded saturation
 threshold. Searches did not locate the same multi-copy formulas.
+
+Version 1.2.0 further evaluates the optimal expected pure entanglement
+over arbitrarily many outcomes and arbitrary pure outputs for these
+tensor-product inputs. The adjacent-uniform structure of the Shannon
+and Rényi entropy range is earlier work of
+[Harremoës (2009)](https://www.kybernetika.cz/content/2009/6/901).
+The manuscript derives the required supporting-line bound in the
+unlogged Rényi variable and gives an exact two-rank CPP instrument
+attaining it, even in the presence of Bell factors. The deterministic
+Rains fidelity and the single fixed-target Ishizaka–Plenio probability
+do not imply attainability of this mean under one common instrument.

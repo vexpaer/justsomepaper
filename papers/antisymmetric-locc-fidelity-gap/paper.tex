@@ -32,7 +32,8 @@ one-way probability. Two-way communication strictly improves on the
 latter for every nonmaximal entangled rank-two target. For PPT instruments,
 we also characterize when average negativity is a sharp bound on
 heralded distillation of any tensor product of antisymmetric states,
-and give the full two-copy curve. The asymptotic LOCC rate is not evaluated.
+give the full two-copy curve, and optimize the expected pure entanglement
+over all flagged outputs. The asymptotic LOCC rate is not evaluated.
 \end{abstract}
 
 \section{Setting and main theorem}
@@ -541,6 +542,123 @@ physical \(U\) values. Thus (4) holds and \(V_-=mU_-\) with the
 desired success value.
 \end{proof}
 
+\section{Optimal expected pure entanglement over all flags}
+
+One can allow many success flags with different output ranks, or even
+arbitrary pure target states, and maximize the probability-weighted
+entropy of entanglement. Mixed or unsuccessful outputs count as zero.
+This objective is different from optimizing a fixed target and its
+success probability separately.
+
+\begin{theorem}\label{t:avg}
+For every tensor product \(\bigotimes_i\alpha_{d_i}\), \(d_i\ge2\),
+let \(T=\prod_i(1+2/d_i)\), \(r=\lfloor T\rfloor\), and
+\(\theta=T-r\). The optimal expected pure-state entropy in bits under
+a CPP instrument is
+\[
+ (1-\theta)\log_2 r+\theta\log_2(r+1).
+\]
+It is attained by adjacent maximally entangled ranks, with probabilities
+\(1-\theta,\theta\), and no other outcome.
+\end{theorem}
+
+We first give the entropy estimate required for the converse.
+\begin{lemma}\label{l:entropy}
+Let \(J\) be the continuous piecewise linear function joining
+\((j,\log j)\) for integers \(j\ge1\). For any finite probability vector
+\(p\), with \(s=(\sum_i\sqrt{p_i})^2\), one has \(H(p)\le J(s)\).
+\end{lemma}
+\begin{proof}
+The entropy-pair boundary has the familiar adjacent-uniform
+structure \cite{Harremoes}; the following calculation proves the
+particular linear bound directly. Fix a positive slope \(u\) and
+maximize \(H(p)-u(\sum_i\sqrt{p_i})^2\) in a finite simplex.
+Within the positive support of a maximizer, the Lagrange condition
+is that \(-2\log z-uS/z\) is constant at
+\(z=\sqrt{p_i}\), where \(S=\sum_i\sqrt{p_i}\).
+This function is strictly increasing then strictly decreasing,
+with its maximum at \(z=uS/2\). Thus a nonuniform maximizer has
+two positive coordinate sizes, and the smaller square-root size
+is below \(uS/2\). It occurs at most once: otherwise swapping
+probability infinitesimally between two such equal entries kills
+the rank-one part of the Hessian, and the remaining second
+derivative has the sign of
+\(-1/z^2+uS/(2z^3)>0\), a contradiction.
+
+Consequently a nonuniform maximizer must have the form
+\((1,\ldots,1,t^2)/(j+t^2)\) for some \(j\ge1,\ 0<t<1\).
+Here \(s=(j+t)^2/(j+t^2)\) increases from \(j\) to \(j+1\), and
+\[
+ \frac{dH}{ds}=\frac{-2t\log t}{(j+t)(1-t)}
+\]
+is strictly increasing. For \(j=1\) this follows by differentiation
+from \(-\log t>(1-t^2)/(1+t^2)\), which in turn follows by
+integrating \(1/(1-x^2)>1\) between \(0\) and
+\((1-t^2)/(1+t^2)\). For general \(j\), the derivative sign is
+that of \((j+t)g'(t)-g(t)\) with \(g(t)=-t\log t/(1-t)\), and
+\(g'(t)>0\). Thus \(H-us\) on this curve is strictly convex and its
+maximum is at one endpoint. Every global maximizer is therefore
+uniform on its positive support. Taking the supporting slopes
+\(u=\log(1+1/j)\) gives the stated piecewise linear bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:avg}]
+A CPP instrument, with the classical flag present on both sides,
+is trace-norm contractive after partial transpose on Hermitian inputs.
+A normalized pure output with Schmidt probabilities \(\lambda\) has
+partial-transpose norm \(s=(\sum_i\sqrt{\lambda_i})^2\), and every
+other normalized output has norm at least \(1\). Assign \(s=1\) to
+unscored outputs. The mean of \(s\) is at most \(T\).
+Lemma~\ref{l:entropy} and concavity and monotonicity of \(J\) give the
+converse after changing logarithm base.
+
+If \(\theta=0\), deterministic preparation of rank \(T\) suffices.
+Suppose \(\theta>0\). Separate the \(d_i=2\) factors, which together
+are a maximally entangled state of rank \(R\), from the factors of
+dimension at least three. Write \(T=RT_0\), and let \(G_0,A_0,K_0\)
+denote the quantities \(G,A,K\) of Theorem~\ref{t:ppt} for the
+latter factors. There must be at least one such factor.
+Set \(a=r/R,\ b=(r+1)/R\), \(p=1-\theta\). Then \(1\le a<T_0<b\)
+and \(p a+(1-p)b=T_0\). Every \(d_i\ge3\) factor contributes
+\((1+2/d_i)(d_i-2)(d_i+1)/(d_i(d_i-1))>1\) to \(T_0A_0\).
+It follows that \(K_0\ge T_0+1\ge b\).
+
+On the factors of dimension at least three, let
+\(H=(\bigotimes_i(I-\Phi_{d_i}))^\Gamma\) and \(h_*=H_-\).
+For the first outcome take
+\[
+ U_1=qI+\gamma H,\qquad W_1=qG_0+\gamma H,\qquad
+ q=\frac{p(a-1)}{T_0-1},\quad
+ \gamma h_*=\frac{p(T_0-a)}{T_0-1}.
+\]
+For the second use \(U_2=I-U_1,\; W_2=G_0-W_1\).
+They have \((U_1)_-=p,\ (W_1)_-=a p,\ (W_2)_-=b(1-p)\).
+In partial-transpose space both \(W_j^\Gamma=G_0^\Gamma U_j^\Gamma\),
+where \(G_0^\Gamma\) has sign values \(\pm1\), and \(U_j^\Gamma\ge0\):
+indeed \(0\le q+\gamma\le q+\gamma h_*=p\).
+For ordinary positivity, \(W_1\ge0\). As in (6), the largest
+eigenvalue ratio \(H/G_0\) is attained at the all-symmetric sector.
+Thus \(W_2\ge0\) follows from \(\gamma h_*\le(1-q)A_0\),
+equivalent to \((b-T_0)/(b-1)\le A_0\), which holds since \(b\le K_0\).
+The pointwise inequality \(g/T_0\le h/h_*\) between any sector's
+\(G_0,H\) eigenvalues gives \(W_1\le aU_1\):
+if \(g>a\), use \(g-a\le(h/h_*)(T_0-a)\), and if \(g\le a\)
+the inequality is immediate. Also \(bU_2-W_2\) has its smallest
+eigenvalue at the all-antisymmetric sector, where it vanishes.
+So \(W_2\le bU_2\).
+
+On the full input use total effects \(I\otimes U_j\) and scaled
+target effects \(V_j=R\Phi_R\otimes W_j\), with respective output
+dimensions \(r,r+1\). The ordinary bounds just proved give
+\(0\le V_j\le k_j(I\otimes U_j)\). In partial transpose
+\(V_j^\Gamma=F_R\otimes W_j^\Gamma\) and the absolute value is
+\(I\otimes U_j^\Gamma\). Thus each individual outcome is CPP,
+and together the total effects sum to the identity. On the actual
+input they produce exactly the two claimed ranks; if \(r=1\) the
+rank-one outcome simply prepares a product state. This attains the
+bound.
+\end{proof}
+
 \section{Scope and relation to earlier work}
 The finite deterministic separation in the original two-qutrit
 example is due to Chitambar and Duan \cite{CD}. Bounds derived from
@@ -638,6 +756,11 @@ S. Ishizaka and M. B. Plenio, Multi-particle entanglement
 manipulation under positive partial transpose preserving operations,
 \emph{Phys. Rev. A} \textbf{71}, 052303 (2005).
 \href{https://arxiv.org/abs/quant-ph/0412193}{arXiv:quant-ph/0412193}.
+
+\bibitem{Harremoes}
+P. Harremo\"es, Joint range of R\'enyi entropies,
+\emph{Kybernetika} \textbf{45}, 901--911 (2009).
+\href{https://www.kybernetika.cz/content/2009/6/901}{Journal link}.
 
 \bibitem{E17}
 Open Problems in Quantum Mechanics, E17:

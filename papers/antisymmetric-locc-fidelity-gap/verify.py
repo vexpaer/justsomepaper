@@ -111,3 +111,40 @@ for d in range(3,31):
         valid(2,d,k,m,u,v)
         assert u[-1] <= min(1,4*Q(d+1,d*d)/(m-1))
 print("Checked 140 rational points on the optimal two-copy tail.")
+
+# Check the variable-rank construction with arbitrary mixtures of dimensions
+# at the level of each physical and partially transposed tensor sector.
+from itertools import product
+
+def pairwise_pt(ds,z):
+    v=z.copy()
+    for i,d in enumerate(ds):
+        v={s: sum((Q(1+d,2) if j==0 else Q(1-d,2))*v[s[:i]+(j,)+s[i+1:]]
+                   if s[i] else Q(1,2)*v[s[:i]+(j,)+s[i+1:]] for j in (0,1))
+           for s in v}
+    return v
+
+checks=0
+for ds in ((3,),(4,),(3,4),(3,5,7),(4,5,6),(3,)*6):
+    sectors=list(product((0,1),repeat=len(ds)))
+    def prod(xs):
+        val=Q(1)
+        for x in xs: val*=x
+        return val
+    g={s:prod(Q(d+2 if b else d-2,d) for b,d in zip(s,ds)) for s in sectors}
+    h={s:prod(Q(d+1 if b else d-1,d) for b,d in zip(s,ds)) for s in sectors}
+    sup=(1,)*len(ds); T0=g[sup]
+    for R in (1,2,4,8,16):
+        T=R*T0; r=T.numerator//T.denominator
+        if T==r: continue
+        a,b=Q(r,R),Q(r+1,R)
+        p=r+1-T
+        q=p*(a-1)/(T0-1); gamma=p*(T0-a)/((T0-1)*h[sup])
+        u={s:q+gamma*h[s] for s in sectors}
+        w={s:q*g[s]+gamma*h[s] for s in sectors}
+        assert u[sup]==p and w[sup]==a*p and g[sup]-w[sup]==b*(1-p)
+        assert all(0<=w[s]<=a*u[s] and 0<=g[s]-w[s]<=b*(1-u[s]) for s in sectors)
+        u_pt=pairwise_pt(ds,u); w_pt=pairwise_pt(ds,w)
+        assert all(w_pt[s]==(-1)**sum(s)*u_pt[s] and 0<=u_pt[s]<=1 for s in sectors)
+        checks+=1
+print(f"Checked {checks} exact heterogeneous two-rank ensembles, with and without Bell factors.")

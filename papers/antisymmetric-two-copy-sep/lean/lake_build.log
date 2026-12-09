@@ -1,0 +1,96 @@
+✔ [2/8] Built AntisymTwoCopySep.RatBasic (2.4s)
+✔ [3/8] Built AntisymTwoCopySep.ConverseBounds (3.8s)
+✔ [4/8] Built AntisymTwoCopySep.PolarizedMinors (4.6s)
+✔ [5/8] Built AntisymTwoCopySep.ExplicitProtocols (2.1s)
+✔ [6/8] Built AntisymTwoCopySep.AllPureTargets (1.5s)
+✔ [7/8] Built AntisymTwoCopySep (196ms)
+Build completed successfully (8 jobs).
+--- AXIOM AUDIT ---
+'AntisymTwoCopySep.polarizedMinor_diag_rank_ge_three_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.one_line_forbids_rank_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.polarizedMinor_diag2_kernel_iff' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.traceless2_no_isotropic_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.det3_traceless_quad_coeff' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.exterior_bottom_right_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.mixed_adjugate_top_left' depends on axioms: [propext]
+'AntisymTwoCopySep.exterior_col_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.rank2_overlap_le_one' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.unrestricted_swap_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.unrestricted_overlap_le_two' depends on axioms: [propext]
+'AntisymTwoCopySep.lemma_resource_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.branchCharge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.global_charge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.rank_two_converse_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.rank_two_converse_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.rank_ge_three_converse_unequal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.rank_three_converse_unequal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.rank_four_converse_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.supporting_line_cost_dominates_scored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.supporting_line_global_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.yield_bound_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.yield_bound_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.yield_bound_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.yield_bound_general_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.strict_superadditivity_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.strict_superadditivity_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.strict_superadditivity_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.strict_superadditivity_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.strict_superadditivity_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.yield_converse_d2_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ConverseBounds.one_way_locc_monogamy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.covariantFailure_sectorValues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.covariantFailure_unequal_expectations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.heterogeneous_prob_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.rank_two_unequal_branch1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.rank_two_unequal_branch2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.rank_two_unequal_branch3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.bell_q1_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.bell_attain_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.bell_attain_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.rank_three_achievability_unequal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.ExplicitProtocols.qutrit_optimal_two_rank_instrument' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.rearrangement_two' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.reciprocal_pair_am_gm' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.reciprocal_pair_four_bound' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.allpure_reduce_x_le_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.allpure_converse_six_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.allpure_x_from_six_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.allpure_instrument_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.allpure_uniform_rank3_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.AllPureTargets.allpure_uniform_rank4_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

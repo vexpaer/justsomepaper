@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=0.88in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{The exponential limit of the two-copy PPT purity relaxation}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The full two-copy PPT relaxation of Christandl, Schuch and Winter has
+exact dimension-uniform exponential rate $3/4$. Explicit feasible
+points prove that no better dimension-independent purity exponent
+can follow from this relaxation, even when all finite-dimensional
+constraints and the required swap parity are retained. This is a
+limitation of the relaxation, not of the physical purity bound.
+An independent exact certificate also extends the sharp uniform
+PPT-versus-separable support floor to fourteen nonqubit sites.
+\end{abstract}
+
+In the Christandl--Schuch--Winter two-copy reduction
+\cite[Sec.~IV and Appendix]{CSW}, an invariant doubled state has
+nonnegative coefficients $p$ on three sectors per site, normalized
+by $\sum_xp_x=1$. With $t=(-1,1/2,0)$ the purity objective is
+$t^{\otimes n}\cdot p$. For local dimension $d\ge4$ the complete
+rescaled PPT constraints are $R_d^{\otimes n}p\ge0$, with
+\[
+ \begin{gathered}R_d=\begin{pmatrix}1&1&-1\\-a&1&b\\A&B&C\end{pmatrix},
+ \qquad a=\frac{2(d+1)}{d-2},\quad b=\frac{2}{d-2},\\[3pt]
+ \qquad
+ (A,B,C)=\frac{(L+2d^2-2d+2,L-d^2+d+2,L-2)}{L},
+ \quad L=d(d-1)(d-2).\end{gathered}
+\]
+Here the first two sectors are copy-symmetric; the third is
+copy-antisymmetric. Optionally one can retain the condition that
+only profiles with an even number of third sectors have nonzero
+mass. All the lower witnesses below have no mass in the third
+sector and are permutation invariant.
+Let $Z_n(d)$ be the maximum of this linear program with parity
+retained, and $Z_n(\infty)$ its counterpart with the entrywise
+limit $R_\infty$.
+
+\begin{theorem}
+For every $n\ge1$,
+\[
+ \frac23\left[(3/4)^n+(-1/4)^n+\frac12(1/2)^n\right]
+ \le Z_n(\infty)\le(3/4)^n.
+\]
+In particular $\lim_{n\to\infty}Z_n(\infty)^{1/n}=3/4$.
+Also
+\[
+ \lim_{n\to\infty}\left(\sup_{d\ge4}Z_n(d)\right)^{1/n}=3/4.
+\]
+Hence keeping every finite-dimensional PPT constraint in this
+two-copy model does not permit any dimension-independent improved
+exponential rate, even with a fixed prefactor.
+\end{theorem}
+\begin{proof}
+For $R_\infty$ the rows are $(1,1,-1),(-2,1,0),(1,1,1)$.
+Let $s=(-1/2,1/2,0)$, $v=|s|$ entrywise, and $e=(0,1,0)$.
+The vector
+\[
+ p=\frac23\bigl(s^{\otimes n}+v^{\otimes n}
+                          +\tfrac12e^{\otimes n}\bigr)
+\]
+is nonnegative, supported on the first two sectors and has unit
+mass. The transformed vectors are $R_\infty s=(0,3/2,0)$,
+$R_\infty v=(1,-1/2,1)$ and $R_\infty e=(1,1,1)$.
+Every negative entry of $(R_\infty v)^{\otimes n}$ has magnitude at
+most $1/2$, so the final term makes every transform entry nonnegative.
+The three objective pairings are $3/4,-1/4,1/2$. This gives the
+claimed lower bound. For the upper bound, the positive row cone
+contains $t$ (half the second row), and it contains
+$u-t=\frac14(1,1,1)$ for $u=(-3/4,3/4,1/4)$. Expand
+$u^{\otimes n}-t^{\otimes n}$ as a nonnegative row combination and
+use $\|u\|_\infty=3/4$.
+
+There is no need to assume continuity of the optimum at infinity.
+At finite $d$ let
+\[
+ s=\frac{(-B,A,0)}{A+B},\quad v=|s|,\quad K=\frac{2A}{A+B}.
+\]
+Then $R_ds\ge0$ and $|R_dv|\le K R_de$ entrywise.
+Indeed the third coordinate is an equality, the first ratio is $1$,
+and the second has magnitude at most $1$ by $(a-1)B\le2A$.
+This last inequality follows by multiplying by $L(d-2)$; with
+$x=d-4$ the numerator is
+$88+94x+41x^2+10x^3+x^4$. The vector
+$s^{\otimes n}+v^{\otimes n}+K^n e^{\otimes n}$ is nonnegative,
+has nonnegative PPT transform, and has mass
+$1+[(A-B)/(A+B)]^n+K^n\le3K^n$.
+The objective pairing of $s$ is $\mu=(A+2B)/(2(A+B))$ and
+$|t\cdot v|<\mu$. Thus these witnesses show
+\[
+ \liminf_n Z_n(d)^{1/n}\ \ge\ \frac{\mu}{K}
+                         =\frac{A+2B}{4A}.
+\]
+This tends to $3/4$ as $d$ grows. The finite-dimensional row-cone
+upper bound $Z_n(d)\le\mu(d)^n<(3/4)^n$ follows as in \cite{bound},
+where $t=d^{-1}R_{d,1}+(d-2)/(2d)R_{d,2}$ and
+$t+R_{d,3}/(2(A+B))$ has infinity norm $\mu(d)$.
+Taking a sufficiently large \emph{fixed} $d$ for each proposed
+uniform exponent less than $3/4$ proves the claim.
+\end{proof}
+
+\begin{proposition}
+For any length at least six, with between one and fourteen nonqubit
+factors of arbitrary dimensions, the sharp uniform bound for the
+PPT/separable support ratio of the product antisymmetric projector
+is $27/25$. Equality holds precisely at two qutrits and qubit
+singlets on all other sites.
+\end{proposition}
+\begin{proof}
+The result for at most thirteen nonqubit sites and the singlet
+padding rule were proved in \cite{gap}. For a fourteen-site
+nonqubit core the verifier uses the same ordered dimension bins
+$3,4,\dots,13,[14,\infty)$, the dimension-transfer and
+rank-compression inequalities of \cite{gap}, and the published
+dimension-free 14-copy overlap $1/128$ as a starting upper bound.
+It compares the cap against the parity witness $1/(1+Q)$,
+$Q=\prod_i(1+2/d_i)$. The integer pass resolves $4{,}453{,}022$
+bins. The rational pass has $4{,}378$ bins, including $662$ with
+an unbounded tail. In all but two of these, the recursive finite
+bound and the individual dimension transfer suffice.
+
+For an unbounded dimension let $H$ cap the support with that site
+deleted and $A_r\le H$ cap it with that site replaced by dimension
+$r$. The same compression inequality gives the bound
+\[
+ \frac{\alpha_r A_r}{1+(\alpha_r-1)A_r/(2H)},
+ \qquad \alpha_r=\frac{r+1}{r-1},
+\]
+using the worst possible unbounded dimension value of the
+compression coefficient. For the last two bins, iterate this with
+$r=3,\ldots,7$ and use $Q$ bounded above by its lower-dimension
+endpoint values. At the profiles
+$([14,\infty)^6,3^8)$ and $([14,\infty)^6,4,3^7)$ the resulting
+exact lower ratios are respectively
+$532012480296381/422592082284544$ and
+$3517014154128993/2706837634023424$.
+Both exceed $27/25$. The integer and rational counts cover all
+$\binom{25}{11}$ bins; no numerical optimizer is required. The
+fourteen-site core is strictly above the floor, so any equality
+after padding is still exactly the earlier two-qutrit profile.
+\end{proof}
+
+\paragraph{Scope.}
+The optimized relaxation is not the true reduced state purity;
+the witnesses need not come from a pure vector on the
+antisymmetric tensor. Improving the dimension-independent
+entanglement-cost bound by a purity argument would therefore
+require constraints beyond this two-copy PPT model. No exact LOCC
+cost, general all-length gap, or new Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+Entanglement of the antisymmetric state,
+Commun. Math. Phys. \textbf{311} (2012), 397--422; arXiv:0910.4151.
+\bibitem{bound} X. Wang, Finite-dimensional purity bounds for
+heterogeneous antisymmetric tensors, JustSomePaper v1.36.0 (2026).
+\bibitem{gap} X. Wang, Sharp PPT versus separable gap through
+thirteen heterogeneous factors, JustSomePaper v1.35.0 (2026).
+\end{thebibliography}
+\end{document}

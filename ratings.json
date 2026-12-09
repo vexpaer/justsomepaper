@@ -6087,23 +6087,24 @@
         "history_attention": 10,
         "method_innovation": 5
       },
-      "basis": "Exact third- and fourth-copy maximum output operator norms in all local dimensions, with dimension-uniform rational certificates on bosonic extensions.",
+      "basis": "Exact maximum output operator norms for tensor powers 3 through 6 in all local dimensions, with dimension-uniform rational certificates on bosonic extensions.",
       "total": 95,
       "gate_checks": {
         "E": true,
         "A": true,
-        "O": "passes internally: exact all-dimension third and fourth tensor powers in the original output-purity counterexample family"
+        "O": "passes internally: exact all-dimension powers 3 through 6 in the original output-purity counterexample family"
       },
       "evidence": [
         "https://arxiv.org/abs/quant-ph/0203003",
         "https://arxiv.org/abs/1112.5271",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.1.0",
+        "https://arxiv.org/abs/2109.11144",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.3.0",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/RATING.md"
       ],
       "assessment_date": "2026-12-09",
-      "assessment_scope": "Analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
+      "assessment_scope": "Analytic arguments and independent exact rational replay. Priority provisional; no Lean formalization or external endorsement claimed."
     }
   }
 }

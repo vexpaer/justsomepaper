@@ -10,4 +10,4 @@ For a bipartite state `rho`, we determine the full finite-dimensional effect of 
 
 [Manuscript](paper.tex) · [Priority and scope](PRIORITY.md) · [Provisional O.W.L. assessment](RATING.md)
 
-Run `python3 verify.py` to replay all numerical separation inequalities using exact rational arithmetic. Build the PDF by running `pdflatex -halt-on-error -interaction=nonstopmode paper.tex` twice. The proofs are analytic; no Lean formalization is claimed.
+Run `python3 verify.py` to replay all numerical separation inequalities using exact rational arithmetic. Build the PDF by running `pdflatex -halt-on-error -interaction=nonstopmode paper.tex` twice. A standalone zero-`sorry` Lean 4.33.1 core formalization (`lean/`, 237 theorems across 6 modules, 42 audited headline theorems, 9 kernel-verified qutrit certificates, standard axioms only) is included; see `lean/README.md` for the exact theorem map and finite-dimensional spectral/Slater/analytic `log` interface boundaries.

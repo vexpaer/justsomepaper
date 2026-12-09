@@ -6013,7 +6013,7 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/RATING.md"
       ],
       "assessment_date": "2026-12-09",
-      "assessment_scope": "Scope of proved results only; analytic proof and exact rational replay. Mathematical priority provisional; not Lean-formalized, refereed, or independently recognized."
+      "assessment_scope": "Scope of proved results only; zero-sorry Lean 4.33.1 core formalization (237 theorems, 42 audited headline theorems, standard axioms; finite-dimensional spectral/Slater/analytic log interfaces explicitly stated) plus exact rational replay. Mathematical priority provisional; not refereed or independently recognized."
     },
     "papers/antisymmetric-locc-fidelity-gap": {
       "grade": "O",

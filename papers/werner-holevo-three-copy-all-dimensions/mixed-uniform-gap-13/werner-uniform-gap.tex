@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[pdfauthor={Ximing Wang},pdftitle={The sharp PPT versus separable gap through thirteen heterogeneous antisymmetric factors},colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The sharp PPT versus separable gap through thirteen\\ heterogeneous antisymmetric factors}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every length from six through thirteen, the maximum PPT overlap
+with a product of antisymmetric projectors is at least $27/25$
+times the maximum separable overlap, unless all sites are qubits.
+The dimension profiles attaining equality consist of two qutrits
+and qubits at all other sites. The same conclusion holds at larger
+lengths whenever at most thirteen sites are nonqubits.
+We derive a block-split inequality for the separable overlap when
+the local dimension is decomposed as a sum, and apply it within an
+exact finite cover that includes an unbounded dimension tail.
+\end{abstract}
+
+Denote by $P_d=(I-F_d)/2$ the antisymmetric projector in local
+dimension $d$. For a positive operator $T$ on a bipartite space let
+$h(T)$ be its maximum expectation on normalized product vectors.
+For a list $\vec d$ let $h_{\rm S}(\vec d)$ and
+$h_{\rm P}(\vec d)$ be the separable and positive-partial-transpose
+(PPT) support functions of the product of its antisymmetric
+projectors. The two parties each hold one side of every projector.
+
+\begin{theorem}
+Let $n\ge6$ and suppose at most thirteen elements of $\vec d$
+are larger than two. If some element exceeds two, then
+$h_{\rm P}(\vec d)/h_{\rm S}(\vec d)\ge27/25$.
+Equality holds exactly when the nonqubit sublist is $(3,3)$.
+On the all-qubit profile the ratio is one.
+Equivalently the relative-entropy difference $E_{\rm S}-E_{\rm PPT}$
+for the product of the normalized antisymmetric states is at least
+$\log_2(27/25)$ bits, except on the all-qubit profile, with the same
+equality characterization.
+\end{theorem}
+
+\section{Two transfer bounds}
+\begin{lemma}\label{lem:split}
+Let $H=h(T)>0$, $A=h(T\otimes P_a)$ and $B=h(T\otimes P_b)$.
+Then
+\[
+ h(T\otimes P_{a+b})\le
+ \max\left(\frac H2,\ H-\frac{(H-A)(H-B)}{2H-A-B}\right).
+\]
+If $A=B=H$ the quotient term is interpreted as zero. The same expression
+holds when $H,A,B$ are upper bounds with $0\le A,B\le H$.
+For each $d\ge2$ one also has
+$h(T\otimes P_d)\le (1-1/d)h(T)$.
+\end{lemma}
+\begin{proof}
+For a normalized product tester write its vectors as local slices
+$x_i,y_i$ on the appended sites. Split the coordinate set into a
+block of size $a$ and a block of size $b$. Let $p,q$ be the total
+squared norms of the two testers in the first block. The contributions
+where both indices lie in one block are bounded by $Apq$ and
+$B(1-p)(1-q)$. For cross-block antisymmetrization, apply
+$T^{1/2}$ to the vectors $(x_i\otimes y_j-x_j\otimes y_i)/\sqrt2$.
+Taking the triangle inequality in the direct sum over cross-block
+pairs gives a cross contribution at most
+\[
+ \frac H2\big(\sqrt{p(1-q)}+\sqrt{(1-p)q}\big)^2 .
+\]
+Put $u=\sqrt{pq}$ and $v=\sqrt{(1-p)(1-q)}$; Cauchy--Schwarz gives
+$u+v\le1$. The sum is bounded by
+$H/2+(A-H/2)u^2+(B-H/2)v^2+Huv$.
+On each ray from the origin its maximum occurs at the origin or
+at $u+v=1$. On that edge its value is $Au^2+Bv^2+2Huv$.
+Since $0\le A,B\le H$ by $P_d\le I$, maximizing the quadratic gives
+the displayed formula. Replacing $H,A,B$ by certified caps does not
+weaken the bound at any fixed tester, so the maximization remains valid.
+
+For the single-site transfer let $\alpha_i=\|x_i\|$, $\gamma_i=\|y_i\|$.
+Using the triangle inequality on each individual pair gives the bound
+\[
+ \frac H2\sum_{i<j}(\alpha_i\gamma_j+\alpha_j\gamma_i)^2
+ =\frac H2\left(1+(\alpha\cdot\gamma)^2-
+                2\sum_i\alpha_i^2\gamma_i^2\right)
+ \le H(1-1/d).
+\]
+The last step uses $\sum_i\alpha_i^2\gamma_i^2\ge
+(\alpha\cdot\gamma)^2/d$ and $\alpha\cdot\gamma\le1$.
+Neither argument restricts the parity of the number of other sites.
+\end{proof}
+
+A second bound compresses the appended site to a uniformly random
+rank-$r$ local subspace with $2\le r<d$. If $Q$ is its orthogonal
+projector, the Haar mean of $Q\otimes Q$ on the symmetric and
+antisymmetric sectors has eigenvalues
+$c_+=r(r+1)/[d(d+1)]$ and $c_-=r(r-1)/[d(d-1)]$ by symmetry and
+trace. Since $(Q\otimes Q)P_d=P_d(Q\otimes Q)$ is the embedded
+$P_r$, evaluating on any product tester and averaging gives
+\[
+ c_- h(T\otimes P_d)\le c_+ h(T\otimes P_r).
+\]
+In detail, the compressed tester has squared norm product
+$\langle x|I\otimes Q|x\rangle\langle y|I\otimes Q|y\rangle$.
+Its expectation is at most $c_+$, since $c_+$ is the largest
+eigenvalue of the mean of $Q\otimes Q$. The averaged compressed
+target expectation is exactly $c_-$ times its uncompressed value.
+There is a useful stronger bound. Write $z$ for the uncompressed
+expectation and $\tau$ for the overlap of the two reduced tester
+density operators on this site. The mean of the squared norm
+product is $(c_++c_-+(c_+-c_-)\tau)/2$ by the swap identity.
+Each antisymmetrized coordinate slice is a vector of Schmidt rank
+at most two, and its $T$-expectation is bounded by $2H$ times its
+squared norm: apply the triangle inequality after $T^{1/2}$
+to its Schmidt decomposition. The total squared norm of those
+slices is $(1-\tau)/2$, so $z\le H(1-\tau)$.
+If $A_r$ is a cap on $h(T\otimes P_r)$ and $\alpha=c_+/c_-$, then
+\[
+ z\le \frac{\alpha A_r}{1+(\alpha-1)A_r/(2H)} .
+\]
+Both caps may safely be replaced by larger values in the
+right-hand side. This proof applies to any positive $T$ and
+does not assume the tester slices achieve their respective caps.
+
+\section{Exact cover for seven to thirteen nonqubit sites}
+For an ordered list of nonqubit dimensions,
+\[
+  h_{\rm P}(\vec d)\ge
+     \left(1+\prod_i(1+2/d_i)\right)^{-1}
+\]
+by the parity comparator~\cite{parity}.
+We combine this with separable upper bounds that do not require the
+exact heterogeneous optima. Put $\beta_d=(d-1)/(2d)$.
+The equal-dimension cap is $\beta_d^{\lfloor k/2\rfloor}/2^{k\bmod2}$
+for $k\le10$ or $k=12$~\cite{tensor}, and also for $d=3$
+by the qutrit result~\cite{qutrit}. For other $k=11$ use
+$\min(1/64,2\beta_d^6)$, the dimension-free eleven-copy cap~\cite{tensor}
+and Lemma~\ref{lem:split} applied to ten equal copies. At thirteen use
+the dimension-free cap $1/128$~\cite{tensor} and transfer from either
+ten or twelve equal copies. The equal-dimension
+formula extends as a cap to an infinite upper endpoint by monotone
+embedding in finite dimensions and then taking the supremum.
+We also use the exact three- and four-site formulas and the six-site
+selectable bound $\beta_b\beta_d\beta_f$ when an ordered chosen
+six-site subprofile $(a,b,c,d,e,f)$ has $d\le6$~\cite{slices}.
+For subdivision of a local dimension we further use the corresponding
+five-site formula $\beta_b\beta_d/2$ for $d\le6$.
+
+For each $n=7,\ldots,13$ consider the $\binom{n+11}{11}$ sorted
+combinations of bins $3,4,\ldots,13,14+$; the last bin means all
+integers at least fourteen, with no upper bound. For a bin profile use
+the lower endpoint in each PPT factor. Try each of the following two
+separable caps with upper endpoints, writing $1/d=0$ in the last bin:
+\begin{enumerate}
+\item For each suffix of the sorted profile, embed its dimensions
+in the largest dimension of the suffix, and use the corresponding
+equal-dimension cap. Then append the omitted components with
+Lemma~\ref{lem:split}'s single-site transfer.
+\item For each choice of a fourth retained position with finite
+dimension at most six, take the first three sites, that fourth
+position, and its next two neighbors. Use the exact six-site cap and
+append the omitted sites by single-site transfer.
+\end{enumerate}
+All upper formulas used here are monotone in the upper endpoints
+(the eleven-copy minimum is monotone as well). If the lower endpoints
+are $\ell_i$, set $P=\prod_i\ell_i$ and $Q=\prod_i(\ell_i+2)$. For a
+candidate upper bound $u/v$, the exact strict comparison is
+$25Pv>27(P+Q)u$. There is no floating-point decision.
+
+For the remaining bins, remove the tail dimensions and use a recursive
+cap on the fixed, finite sublist. Its recurrence takes the minimum of
+valid upper bounds: homogeneous embeddings; the exact small profiles
+and five/six slices where applicable; the optional six-site retained
+bound followed by transfer; and deletion of a site followed by
+single-site transfer or by a dimension split, using
+Lemma~\ref{lem:split} for every split into two positive dimensions.
+The recurrence also tests every smaller Haar compression rank.
+For the rank-one blocks involved here $P_1=0$, and the qubit rule is
+$h(T\otimes P_2)=h(T)/2$ by Bell contraction~\cite{previous}.
+All calls in a split decrease the sum of local dimensions, so the
+recurrence terminates. Each cap follows by induction; no compatibility
+of the maximizing tester vectors is assumed.
+
+If there are $t$ tail dimensions, the fixed sublist cap $S$ gives
+$h_{\rm S}\le S\prod_{j=1}^t(1-x_j)$ with $0<x_j\le1/14$. For fixed
+other coordinates the product of this cap and the inverse PPT
+lower bound is proportional to
+$(1-x)[1+K(1+2x)]$, where $K$ is the product of the other factors.
+Its derivative is $K(1-4x)-1$. The finite sublist alone gives
+$K(1-4/14)>1$ for every remaining tail bin; the verifier checks
+this explicitly. Thus the worst combined bound is at $x_j=1/14$,
+and exact comparisons apply also to these unbounded bins.
+
+The exact cover counts are
+\[
+\begin{array}{c|r|r}
+ n&\text{direct strict bins}&\text{strict after recursive bound}\\ \hline
+ 7&31{,}824&0\\
+ 8&75{,}582&0\\
+ 9&167{,}960&0\\
+ 10&352{,}710&6\\
+ 11&705{,}406&26\\
+ 12&1{,}351{,}963&115\\
+ 13&2{,}495{,}569&575
+\end{array}
+\]
+The complete standard-library replay checks every count, the full
+cover, and all strict inequalities by integers or rational numbers.
+It thus proves a strict ratio greater than $27/25$ for every
+all-nonqubit profile of lengths seven through thirteen.
+
+\section{Qubits and equality}
+Appending a qubit singlet divides $h_{\rm S}$ by two and multiplies
+$h_{\rm P}$ by at least one half, so it cannot decrease the ratio.
+Remove qubits until either all remaining sites are nonqubits or six
+sites remain. If the length is seven to thirteen the strict result
+above applies. At length six, the sharp theorem~\cite{previous}
+gives the only non-all-qubit equality case $(3,3,2,2,2,2)$.
+For this profile and every additional qubit, the two-qutrit core has
+a maximally entangled ancillary rank at least sixteen. In this region
+the exact PPT plateau~\cite{previous} and exact Bell contraction for
+separable support show they scale by the same factor, so equality
+persists. The all-qubit case is a single maximally entangled projector.
+Finally twirling makes a PPT or separable comparison state scalar on
+the occupied product sector, giving the negative logarithm of its
+support optimum as the corresponding relative entropy.
+
+\begin{thebibliography}{9}
+\bibitem{tensor} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/blob/werner-holevo-three-copy-all-dimensions-v1.34.0/papers/werner-holevo-three-copy-all-dimensions/paper.tex}{Exact Werner--Holevo tensor-power norms and higher-power bounds} (2026).
+\bibitem{qutrit} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/tree/main/papers/qutrit-werner-holevo-all-tensor-powers}{Exact tensor powers of the qutrit determinant and the Werner--Holevo channel} (2026).
+\bibitem{parity} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.23.0}{Heterogeneous PPT linear program and parity comparator}, v1.23.0 (2026).
+\bibitem{slices} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0}{Unequal three/four-site formulas}, v1.21.0, and
+\href{https://github.com/vexpaer/justsomepaper/tree/werner-holevo-three-copy-all-dimensions-v1.34.0/papers/werner-holevo-three-copy-all-dimensions}{the five/six-site fourth-dimension supplements $3,4,5,6$} (2026).
+\bibitem{previous} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.33.0}{Exact Bell thresholds and the sharp six-factor PPT/separable gap}, v1.33.0 (2026).
+\end{thebibliography}
+\end{document}

@@ -59,3 +59,17 @@ did not find the same d≥4 sharp upper bound. The three-pair lower
 bound follows directly from the original two-copy construction; the
 new result is the matching upper bound. The proof does not infer
 tensorization of the upper bound beyond six copies.
+
+Version 1.4.0 proves the exact eighth power. The matching upper
+bound for d≥4 was not located in the published sources, preprints,
+or source repositories searched. The sixth- and eighth-power
+results also bound distributed concurrence. [Eltschka and Siewert
+(2020)](https://arxiv.org/abs/1908.04220) study maxima of the single
+highest correlation sector, not the alternating purity sum
+optimized here. The eighth-power result does not imply or include
+the seventh power for d≥4.
+
+The network-state bound is an application of [Renou et al.'s quantum
+Finner inequality, Theorem 2 (2019)](https://arxiv.org/abs/1901.08287).
+The Finner inequality itself is prior work, and the resulting network
+bound does not extend to arbitrary testers.

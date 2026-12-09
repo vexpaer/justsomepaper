@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Werner--Holevo Output Norms for Three through Six Copies\\ in Every Dimension}
+\title{Exact Werner--Holevo Output Norms\\ for Tensor Powers 3--6 and 8 in Every Dimension}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -32,7 +32,8 @@ For five copies the exact answer is \(4/[d^2(d-1)^3]\).
 Its certificate reduces the orbit sums to weight blocks of
 symmetric powers of two-dimensional tests. The sixth-power answer
 is \(8/[d^3(d-1)^3]\), combining this reduction with full
-bosonic symmetry.
+bosonic symmetry. The same method also settles the eighth power,
+with exact value \(16/[d^4(d-1)^4]\).
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -475,6 +476,88 @@ the left-hand side is nonnegative, and the right-hand side is
 All factors are positive at every \(d\ge3\); this gives the bound.
 \end{proof}
 
+\section{Eighth power}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ h_{\mathrm{sep}}(P_-^{\otimes8})=\frac{(d-1)^4}{16d^4},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes8})=\frac{16}{d^4(d-1)^4}.
+\]
+\end{theorem}
+\begin{proof}
+Four maximally entangled pairs give the lower bound. For \(d=2\)
+the tensor projector has rank one, projecting onto a maximally
+entangled vector of Schmidt rank \(256\). For \(d\ge3\), the
+fully symmetric three-bundle extension and the same regular and
+\(\Gamma_A\) compressions as in the sixth-power proof give 57
+orbits. The certificate uses Bernstein degree sixteen. The trace
+and objective polynomials now have eight factors and satisfy
+\[
+ \begin{split}
+ &2^{32}(g+1)^4\sum_\ell
+ \operatorname{tr}\!\left(
+   H_\ell(y)Z_\ell(g)C_{\ell,O}(y)Z_\ell(g)^{\mathsf T}\right)\\
+ &\hspace{22mm}=g^8\bigl(256T_O-(g+1)^4U_O\bigr).
+ \end{split} \tag{7}
+\]
+The verification method is as in (5); zero pivots are accepted
+only when the remaining pivot row is identically zero. Thus the
+rational Gram matrices are proved positive semidefinite, including
+the singular ones. On taking the orbit sum, (7) bounds the overlap
+above by \(1/(g+1)^4\), attained by the four pairs.
+\end{proof}
+
+\section{A uniform bound for bipartite-source network states}
+Let \(\rho\) be an \(n\)-party state prepared from independent
+bipartite sources and local quantum channels without communication
+or postselection, with output dimension \(d_i\) at vertex \(i\).
+Then
+\[
+  \operatorname{tr}\bigl(P_-^{\otimes n}(\rho\otimes\rho)\bigr)
+  \le \prod_{i=1}^n
+     \left(\frac{1-\operatorname{tr}(\rho_i^2)}{2}\right)^{1/2}
+  \le \prod_{i=1}^n\left(\frac{d_i-1}{2d_i}\right)^{1/2}.
+\]
+Indeed, duplicate each independent source and perform a local
+swap test on each pair of outputs, absorbing the local preparation
+channels into the test. This is again a network with independent
+bipartite sources. The quantum Finner inequality
+\cite[Theorem~2]{Renou} with weight \(1/2\) at every vertex bounds
+the joint antisymmetric outcome by the geometric product of
+its marginal probabilities. The swap identity gives the stated
+marginals. For even \(n\) and equal dimensions the bound is attained
+by disjoint maximally entangled pairs. This controls every copy count
+for the indicated preparation model only; it does not control a
+general pure tester, which need not have such a preparation.
+
+\section{Consequences for distributed concurrence}
+For a pure state \(\rho=|a\rangle\langle a|\) on an even number
+\(n\) of \(d\)-dimensional systems, let \(S_j\) be the squared
+Bloch-sector length of weight \(j\), in a product basis
+normalized locally by \(\operatorname{tr}(G_iG_j)=d\delta_{ij}\)
+and \(G_0=I\). Put \(S_0=1\). The swap identity and orthogonality
+of this basis give
+\[
+ 2^n\langle aa|P_-^{\otimes n}|aa\rangle
+ = \sum_{T\subseteq[n]}(-1)^{|T|}\operatorname{tr}(\rho_T^2)
+ =d^{-n}\sum_{j=0}^n(-1)^j(d-1)^{n-j}S_j.
+\]
+Indeed the sum of purities on \(t\)-site subsets is
+\(d^{-t}\sum_{j\le t}\binom{n-j}{t-j} S_j\).
+Using equality of complementary purities, the bounds at
+\(n=4\) and \(6\) give, respectively,
+\[
+ S_3\ge(d-1)(d-3)S_1,\qquad
+ (d-1)S_3+S_5\ge(d-1)^2(d^2-5)S_1
+ \quad(d\ge3).
+\]
+For \(n=8\), the displayed alternating sum of sector lengths is
+at most \(16d^4(d-1)^4\). These are bounds on distributed
+concurrence, not on the isolated highest sector \(S_n\).
+Bell-pair products attain the concurrence bounds; related
+correlation-sector results \cite{EltschkaSiewert} optimize a different objective.
+
 \begin{thebibliography}{9}\small
 \bibitem{WH}
 R. F. Werner and A. S. Holevo, Counterexample to an
@@ -489,5 +572,15 @@ A. Montanaro, Weak multiplicativity for random quantum channels,
 X. Wang, Exact tensor powers of the qutrit determinant and
 the Werner--Holevo output operator norm (2026).
 \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/qutrit-werner-holevo-all-tensor-powers}{Repository}.
+\bibitem{EltschkaSiewert}
+C. Eltschka and J. Siewert, Maximum \(N\)-body correlations do not in
+general imply genuine multipartite entanglement,
+\emph{Quantum} \textbf{4}, 229 (2020).
+\href{https://arxiv.org/abs/1908.04220}{arXiv:1908.04220}.
+\bibitem{Renou}
+M.-O. Renou, Y. Wang, S. Boreiri, S. Beigi, N. Gisin and N. Brunner,
+Limits on correlations in networks for quantum and no-signaling resources,
+\emph{Phys. Rev. Lett.} \textbf{123}, 070403 (2019).
+\href{https://arxiv.org/abs/1901.08287}{arXiv:1901.08287}.
 \end{thebibliography}
 \end{document}

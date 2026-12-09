@@ -1,0 +1,32 @@
+# A Purely Analytic Proof of L. Fejes Tóth's Sausage Conjecture for All Dimensions $d \ge 8$
+
+- **Author**: Ximing Wang (with AI research assistance)
+- **Date**: December 2026
+- **Status**: Complete purely analytic manuscript (`paper.tex`) + standalone Python numerical verification suite (`verify_sausage_d8.py`); **未形式化 / Not Lean-formalized** (no Lean 4 formalization or CI badge).
+- **Provisional O.W.L. Rating (v1.3)**: 🐦‍🔥 **O** (score **95**, see [RATING.md](RATING.md))
+- **Priority Assessment**: 🟡 Provisional first proof for all $d \ge 8$ with exact equality characterization (see [PRIORITY.md](PRIORITY.md)).
+
+## Main Result
+
+Let $B^d \subset \mathbb{R}^d$ be the closed Euclidean unit ball of volume $\kappa_d$. For every dimension **$d \ge 8$** and every finite unit-ball packing $C = \{x_1, \dots, x_n\} \subset \mathbb{R}^d$ ($\|x_i - x_j\| \ge 2$ for $i \neq j$) with $P = \operatorname{conv}(C)$,
+
+$$\operatorname{vol}_d(P + B^d) \ge \kappa_d + 2(n - 1)\kappa_{d-1},$$
+
+with equality if and only if $n = 1$ or the centers $C$ are collinear and equally spaced at consecutive distance $2$.
+
+This lowers the general dimension threshold of L. Fejes Tóth's 1975 Sausage Conjecture (Croft–Falconer–Guy Problem D9) from $d \ge 42$ (Betke–Henk 1998) and $d \ge 40$ (Chun–Henk 2026) to **$d \ge 8$** via a completely elementary, zero-computer-aid analytic proof, leaving only $d \in \{5, 6, 7\}$ open.
+
+## Proof Architecture
+
+1. **Local Voronoi Reduction & Near-Neighbor Gabriel Property** (§2): Partitions neighbors into $C_{\mathrm{near}}$ ($\|x_j\| \le 2\sqrt{2}$) and $C_{\mathrm{far}}$ ($\|x_j\| > 2\sqrt{2}$), establishing $D_0 \cap B^d(0, \sqrt{2}) = D_0^{\mathrm{near}} \cap B^d(0, \sqrt{2})$, the midpoint containment $p_j = \frac{1}{2}x_j \in F_j$, and the 1-line AM–GM circumradius bound $\|y\| \ge 2/\sqrt{4 - d_j^2}$ on $\partial_{H_j} F_j$.
+2. **Near-Neighbor Cap Bound (Theorem B, §3)**: Integrates slice-by-slice in $2$-dimensional polar coordinates around $u_j$ (avoiding spherical rearrangement altogether), proving unimodality of the angular average $\Phi_d(\Theta; d_j)$ and the closed-form analytic bound
+   $$\Phi_d(\Theta_{\min}(d_j); d_j) \ge d_j^2 \left(\frac{4}{4 - d_j^2}\right)^{(d-2)/2} \ge \left(\frac{4}{3}\right)^{(d-2)/2} > \frac{2\kappa_{d-1}}{\kappa_d} \qquad (\forall\, d \ge 8).$$
+3. **Moreau Wall-Free Exterior Lemma (Theorem CD, §4)**: Uses Moreau's orthogonal cone decomposition on $(K_1, N_1)$ to show $B^d(0, \sqrt{2}) \setminus (K_1 + B^d) \subseteq D_0 \cap B^d(0, \sqrt{2})$ for all $d \ge 2$.
+4. **Telescoping Star-of-Rays & Single-Ray Conic Extrusion (Theorem E', §5)**: Adds far rays sequentially inside $\bigcup_{x_j \in C_{\mathrm{far}}} [0, x_j] \subseteq P$ without any geometric separation assumption on $\operatorname{conv}(C \setminus \{0\})$, bounding each disjoint extrusion slice via $2$-dimensional cylindrical slicing, a two-halfspace outer wedge bound, and strict $\mathrm{TP}_2$ first-order stochastic dominance ($d \ge 3$), together with the strict inscribed-cylinder constant $2(W_{d,1}^{\mathrm{one}} - \kappa_d) > 2\kappa_{d-1} - \kappa_d$ ($d \ge 2$).
+5. **Exact Equality Characterization & Sharpness** (§6–§7): Strictness of the cylinder bound and Theorem B forces $\alpha_1 = \alpha_2$ and every positive-area near facet to be a full hyperplane at $d_j = 1$, forcing collinearity and equal spacing $2$. The single-facet bound $\Phi_d(\pi/6; 1) \ge 2\kappa_{d-1}/\kappa_d$ fails for $d \in \{5, 6, 7\}$, so $d = 8$ is sharp for this method.
+
+## Files & Verification Scope
+
+- `paper.tex`: Complete 9-page self-contained LaTeX manuscript (compiled cleanly with `pdflatex`, zero errors).
+- `verify_sausage_d8.py`: Standalone Python numerical verification script (`ALL 5 VERIFICATION SUITES PASSED`, checking the $d \ge 8$ analytic threshold and $d \in \{5, 6, 7\}$ sharpness, Theorem B slice functional across $d_j \in [1, \sqrt{2}]$, Theorem E' $2$-D slice inequality across $d \in \{3, 5, 8, 10, 12, 16, 20\}$, the cylinder constant for $d = 2..40$, and adversarial $d = 8$ Monte Carlo stress tests).
+- **Formalization Status**: **未形式化** (Not formalized in Lean 4). No Lean build or CI workflow is claimed.

@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**191 research paper directories · 43 independent formalizations · 234 indexed projects**
+**192 research paper directories · 43 independent formalizations · 235 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 12 |
+| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 13 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 17 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
@@ -306,6 +306,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
 | [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/) | Provisional first proof of strict negativity for a conformal boundary integral on every closed orientable separating hypersurface in $\mathbb S^d$, $d\geq2$; no minimality assumption | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo327448-conformal-integral-s3-v1.0.0) | [Python + PDF CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo327448-conformal-integral-s3.yml); no end-to-end Lean formalization | 🐈 **P** |
+
+### Discrete and convex geometry (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [A purely analytic proof of L. Fejes Tóth's Sausage Conjecture for all $d \ge 8$](papers/fejes-toth-sausage-conjecture-d-ge-8/) | 🟡 Provisional first purely analytic, zero-computer-aid proof and exact equality characterization of L. Fejes Tóth's 1975 Sausage Conjecture (CFG Problem D9) for all $d \ge 8$, lowering the general threshold from $d \ge 42$ (Betke–Henk 1998) and $d \ge 40$ (Chun–Henk 2026) to $d \ge 8$; $d \in \{5, 6, 7\}$ remain open | — | 未形式化 (Not Lean-formalized); analytic proof (`paper.tex`) & standalone Python verification (`verify_sausage_d8.py`, 5/5 suites passed) | 🐦‍🔥 **O** |
 
 ### Linear algebra and matrix analysis (1)
 

@@ -6087,18 +6087,18 @@
         "history_attention": 10,
         "method_innovation": 5
       },
-      "basis": "Exact maximum output operator norms for tensor powers 3 through 6 in all local dimensions, with dimension-uniform rational certificates on bosonic extensions.",
+      "basis": "Exact maximum output operator norms for tensor powers 3 through 6 and 8 in all local dimensions, with dimension-uniform rational certificates on bosonic extensions.",
       "total": 95,
       "gate_checks": {
         "E": true,
         "A": true,
-        "O": "passes internally: exact all-dimension powers 3 through 6 in the original output-purity counterexample family"
+        "O": "passes internally: exact all-dimension powers 3 through 6 and 8 in the original output-purity counterexample family"
       },
       "evidence": [
         "https://arxiv.org/abs/quant-ph/0203003",
         "https://arxiv.org/abs/1112.5271",
         "https://arxiv.org/abs/2109.11144",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.3.0",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.4.0",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/werner-holevo-three-copy-all-dimensions/RATING.md"

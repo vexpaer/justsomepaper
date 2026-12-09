@@ -1,0 +1,101 @@
+=== Lean Version ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+=== lake clean && lake build ===
+✔ [2/8] Built AntisymLoccFidelityGap.RatBasic (2.4s)
+✔ [3/8] Built AntisymLoccFidelityGap.LoccFidelityGap (976ms)
+✔ [4/8] Built AntisymLoccFidelityGap.SingleCopySepLocc (835ms)
+✔ [5/8] Built AntisymLoccFidelityGap.MultiCopyPpt (2.9s)
+✔ [6/8] Built AntisymLoccFidelityGap.OptimalExpectedEntropy (1.2s)
+✔ [7/8] Built AntisymLoccFidelityGap (226ms)
+Build completed successfully (8 jobs).
+
+=== lake env lean Audit.lean ===
+'AntisymLoccFidelityGap.LoccFidelityGap.etaParam_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.c0Sq_and_L_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.fidelityGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.chitambar_duan_benchmark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.barrier_second_deriv_nonpos' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.spectral_boundary_mass_le_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.trace_boundary_mass_eq_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.good_node_mass_ge_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.concurrence_implies_ratio_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.add_sq_le_two_sq' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.witness_contraction_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.theorem1_fidelity_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.LoccFidelityGap.theorem1_heralded_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.concOfRatio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.concOfRatio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.det_am_gm_two_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.sep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.sep_achievability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.one_way_locc_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.two_way_locc_strict_advantage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.two_way_attains_sep_at_dm1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.SingleCopySepLocc.sep_boundary_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.TProd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.TProd_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.AProd_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.AProd_pos_ge3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.HMinusProd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.sector_allTrue_eval' depends on axioms: [propext]
+'AntisymLoccFidelityGap.MultiCopyPpt.HSector_eq_HMinus_mul_HNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.sector_dominance_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.ppt_negativity_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.ppt_saturation_necessity_iff' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.ppt_saturation_achievable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.ppt_uniform_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.two_copy_converse_third_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.MultiCopyPpt.two_copy_tail_achievable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.OptimalExpectedEntropy.affineUpper_eval_theta' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.OptimalExpectedEntropy.wsum_le_affine' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.OptimalExpectedEntropy.theorem4_expected_entropy_converse' depends on axioms: [propext,
+ Quot.sound]
+'AntisymLoccFidelityGap.OptimalExpectedEntropy.lemma5_two_level_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.OptimalExpectedEntropy.lemma5_hessian_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.OptimalExpectedEntropy.single_factor_TA_gt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.OptimalExpectedEntropy.T0_mul_A0_gt_one_and_K0_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.OptimalExpectedEntropy.theorem4_adjacent_rank_cpp_achievable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== Hygiene Check (sorry|admit|native_decide|axiom) ===
+CLEAN: 0 matches

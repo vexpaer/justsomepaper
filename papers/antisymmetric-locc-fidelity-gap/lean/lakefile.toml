@@ -1,0 +1,6 @@
+name = "antisym-locc-fidelity-gap"
+version = "0.1.0"
+defaultTargets = ["AntisymLoccFidelityGap"]
+
+[[lean_lib]]
+name = "AntisymLoccFidelityGap"

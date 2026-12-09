@@ -1,0 +1,53 @@
+import AntisymLoccFidelityGap
+
+-- Section 1–3: Theorem 1 (t:gap), Corollary 1, Chitambar–Duan benchmark & barrier/witness lemmas
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.etaParam_bounds
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.c0Sq_and_L_bounds
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.fidelityGap_pos
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.chitambar_duan_benchmark
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.barrier_second_deriv_nonpos
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.spectral_boundary_mass_le_quarter
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.trace_boundary_mass_eq_quarter
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.good_node_mass_ge_half
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.concurrence_implies_ratio_bounds
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.add_sq_le_two_sq
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.witness_contraction_quadratic
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.theorem1_fidelity_upper_bound
+#print axioms AntisymLoccFidelityGap.LoccFidelityGap.theorem1_heralded_upper_bound
+
+-- Section 4: Theorem 2 (t:sep), SEP vs. 1-way & 2-way LOCC
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.concOfRatio_bounds
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.concOfRatio_one
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.det_am_gm_two_plane
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.sep_upper_bound
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.sep_achievability
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.one_way_locc_exact
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.two_way_locc_strict_advantage
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.two_way_attains_sep_at_dm1
+#print axioms AntisymLoccFidelityGap.SingleCopySepLocc.sep_boundary_cases
+
+-- Section 5: Theorem 3 (t:ppt) & Corollary 2 (c:two)
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.TProd_pos
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.TProd_gt_one
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.AProd_bounds
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.AProd_pos_ge3
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.HMinusProd_pos
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.sector_allTrue_eval
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.HSector_eq_HMinus_mul_HNorm
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.sector_dominance_all
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.ppt_negativity_ceiling
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.ppt_saturation_necessity_iff
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.ppt_saturation_achievable
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.ppt_uniform_approx
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.two_copy_converse_third_bound
+#print axioms AntisymLoccFidelityGap.MultiCopyPpt.two_copy_tail_achievable
+
+-- Section 6: Theorem 4 (t:avg) & Lemma 5 (l:entropy)
+#print axioms AntisymLoccFidelityGap.OptimalExpectedEntropy.affineUpper_eval_theta
+#print axioms AntisymLoccFidelityGap.OptimalExpectedEntropy.wsum_le_affine
+#print axioms AntisymLoccFidelityGap.OptimalExpectedEntropy.theorem4_expected_entropy_converse
+#print axioms AntisymLoccFidelityGap.OptimalExpectedEntropy.lemma5_two_level_range
+#print axioms AntisymLoccFidelityGap.OptimalExpectedEntropy.lemma5_hessian_positive
+#print axioms AntisymLoccFidelityGap.OptimalExpectedEntropy.single_factor_TA_gt_one
+#print axioms AntisymLoccFidelityGap.OptimalExpectedEntropy.T0_mul_A0_gt_one_and_K0_gt
+#print axioms AntisymLoccFidelityGap.OptimalExpectedEntropy.theorem4_adjacent_rank_cpp_achievable

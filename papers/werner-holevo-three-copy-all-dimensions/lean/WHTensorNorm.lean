@@ -4,10 +4,12 @@ import WHTensorNorm.ChannelAndBounds
 import WHTensorNorm.BernsteinCertificates
 import WHTensorNorm.SevenCopyTail
 import WHTensorNorm.NetworkAndConcurrence
+import WHTensorNorm.HigherPowersAndTransfer
+import WHTensorNorm.StructuredAllCopyAndBarriers
 
 /-!
 # WHTensorNorm — Standalone Lean 4 Formalization
 
 Root aggregator module for the Lean 4 formalization of
-*Exact Werner–Holevo Tensor-Power Norms and a Sharp Seven-Copy Tail*.
+*Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds* (synced through v1.15.0+).
 -/

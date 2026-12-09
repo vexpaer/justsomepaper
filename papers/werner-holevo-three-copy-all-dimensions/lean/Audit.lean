@@ -3,7 +3,7 @@ import WHTensorNorm
 /-!
 # Axiom & Soundness Audit for `WHTensorNorm`
 
-Verifies that every headline theorem across all modules depends exclusively on
+Verifies that every headline theorem across all 8 modules depends exclusively on
 standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms at all.
 -/
 
@@ -70,3 +70,50 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.concurrence_n4_bloch_inequality
 #print axioms WHTensorNorm.concurrence_n6_bloch_inequality
 #print axioms WHTensorNorm.concurrence_n8_bloch_inequality
+
+-- §11–§27, §30: Higher-power norms (n = 9..18), one-site transfer, complementary PT lift,
+-- local Hessian, and optimizer rigidity moments
+#print axioms WHTensorNorm.nuInf_general_paired
+#print axioms WHTensorNorm.nuInf_n9
+#print axioms WHTensorNorm.nuInf_n10
+#print axioms WHTensorNorm.nuInf_n11
+#print axioms WHTensorNorm.nuInf_n12
+#print axioms WHTensorNorm.nuInf_n13
+#print axioms WHTensorNorm.nuInf_n14
+#print axioms WHTensorNorm.nuInf_n15
+#print axioms WHTensorNorm.nuInf_n16
+#print axioms WHTensorNorm.nuInf_n17
+#print axioms WHTensorNorm.nuInf_n18
+#print axioms WHTensorNorm.hsepPaired_lt_dim_free_limit
+#print axioms WHTensorNorm.one_site_cauchy_schwarz_bound
+#print axioms WHTensorNorm.odd_to_even_paired_transfer
+#print axioms WHTensorNorm.one_site_transfer_nuInf
+#print axioms WHTensorNorm.odd_to_even_all_powers
+#print axioms WHTensorNorm.complementary_lift_identities
+#print axioms WHTensorNorm.alice_pt_cone_iff
+#print axioms WHTensorNorm.hessian_two_r_add_q
+#print axioms WHTensorNorm.hessian_higher_sector_strict_neg
+#print axioms WHTensorNorm.projective_remainder_bound
+#print axioms WHTensorNorm.moment_nonneg_decomposition
+#print axioms WHTensorNorm.density_moment_inequality
+#print axioms WHTensorNorm.density_moment_equality_iff
+#print axioms WHTensorNorm.even_power_marginal_cubic_cap
+
+-- §28, §31, §33–§36: Forest & cycle concurrence, copying trees, two-replica MacWilliams/shadow
+-- barrier, copied-pair removal, pendant deletion, and weighted cycles
+#print axioms WHTensorNorm.forest_concurrence_bound
+#print axioms WHTensorNorm.even_cycle_transfer_power
+#print axioms WHTensorNorm.even_cycle_transfer_trace
+#print axioms WHTensorNorm.even_cycle_concurrence_bound
+#print axioms WHTensorNorm.copying_tree_odd_odd_projector_bound
+#print axioms WHTensorNorm.copying_tree_all_copy_bound
+#print axioms WHTensorNorm.copying_tree_strict_odd_deficit
+#print axioms WHTensorNorm.bernoulli_ineq_orderedField
+#print axioms WHTensorNorm.macwilliams_shadow_bounds
+#print axioms WHTensorNorm.macwilliams_four_copy_gap_identity
+#print axioms WHTensorNorm.macwilliams_four_copy_strict_separation
+#print axioms WHTensorNorm.macwilliams_four_copy_tight_at_d3
+#print axioms WHTensorNorm.approx_copied_pair_amplification
+#print axioms WHTensorNorm.pendant_deletion_identities
+#print axioms WHTensorNorm.pendant_uniform_deficit_bounds
+#print axioms WHTensorNorm.weighted_cycle_single_tester_bound

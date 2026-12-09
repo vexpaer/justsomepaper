@@ -1,15 +1,17 @@
-=== Toolchain ===
+=== Lean Version ===
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 
 === Full Clean Build (lake clean && lake build) ===
-✔ [2/9] Built WHTensorNorm.RatBasic (1.6s)
-✔ [3/9] Built WHTensorNorm.ChannelAndBounds (2.0s)
-✔ [4/9] Built WHTensorNorm.NetworkAndConcurrence (2.0s)
-✔ [5/9] Built WHTensorNorm.S3Orbits (18s)
-✔ [6/9] Built WHTensorNorm.BernsteinCertificates (546ms)
-✔ [7/9] Built WHTensorNorm.SevenCopyTail (597ms)
-✔ [8/9] Built WHTensorNorm (228ms)
-Build completed successfully (9 jobs).
+✔ [2/11] Built WHTensorNorm.RatBasic (3.9s)
+✔ [3/11] Built WHTensorNorm.ChannelAndBounds (4.1s)
+✔ [4/11] Built WHTensorNorm.HigherPowersAndTransfer (7.8s)
+✔ [5/11] Built WHTensorNorm.NetworkAndConcurrence (4.8s)
+✔ [6/11] Built WHTensorNorm.StructuredAllCopyAndBarriers (5.8s)
+✔ [7/11] Built WHTensorNorm.S3Orbits (44s)
+✔ [8/11] Built WHTensorNorm.BernsteinCertificates (1.1s)
+✔ [9/11] Built WHTensorNorm.SevenCopyTail (1.0s)
+✔ [10/11] Built WHTensorNorm (369ms)
+Build completed successfully (11 jobs).
 
 === Axiom Audit (lake env lean Audit.lean) ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
@@ -66,3 +68,47 @@ Build completed successfully (9 jobs).
 'WHTensorNorm.concurrence_n4_bloch_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.concurrence_n6_bloch_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.concurrence_n8_bloch_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_general_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.hsepPaired_lt_dim_free_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.one_site_cauchy_schwarz_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.odd_to_even_paired_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.one_site_transfer_nuInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.odd_to_even_all_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.complementary_lift_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.alice_pt_cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.hessian_two_r_add_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.hessian_higher_sector_strict_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.projective_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.moment_nonneg_decomposition' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.density_moment_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.density_moment_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.even_power_marginal_cubic_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.forest_concurrence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.even_cycle_transfer_power' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.even_cycle_transfer_trace' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.even_cycle_concurrence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.copying_tree_odd_odd_projector_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.copying_tree_all_copy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.copying_tree_strict_odd_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bernoulli_ineq_orderedField' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.macwilliams_shadow_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.macwilliams_four_copy_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.macwilliams_four_copy_strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.macwilliams_four_copy_tight_at_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.approx_copied_pair_amplification' depends on axioms: [propext]
+'WHTensorNorm.pendant_deletion_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.pendant_uniform_deficit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.weighted_cycle_single_tester_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Forbidden Construct Check (sorry / admit / native_decide / ^axiom ) ===
+PASS: 0 occurrences of sorry, admit, native_decide, or custom axiom.

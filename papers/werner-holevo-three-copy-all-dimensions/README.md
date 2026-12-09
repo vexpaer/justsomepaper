@@ -1,4 +1,4 @@
-# The Exact Three-Copy Werner–Holevo Output Norm in Every Dimension
+# Exact Three- and Four-Copy Werner–Holevo Output Norms in Every Dimension
 
 Ximing Wang · December 2026 · computer-assisted exact proof, not Lean-formalized
 
@@ -12,9 +12,10 @@ two-extension certificate uniform in the dimension.
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [Provisional O.W.L. assessment](RATING.md)
 - [Rational certificate](certificate.json) · [Exact verifier](verify.py)
-- [v1.0.0 PDF and sources](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.0.0)
+- [v1.1.0 PDF and sources](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.1.0)
 
 Run python3 verify.py with NumPy installed. It checks 112 positive
 rational Gram matrices and 210 exact interpolation identities.
-No numerical optimization is needed. The result is for three
-copies and the operator norm, not all copy counts or all Schatten norms.
+No numerical optimization is needed. The fourth power also has an exact formula: 4/[d²(d−1)²].
+Run python3 verify4.py for the separate four-copy certificate.
+The results concern the third and fourth powers, not all copy counts or all Schatten norms.

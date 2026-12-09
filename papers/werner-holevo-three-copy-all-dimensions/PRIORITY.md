@@ -33,3 +33,9 @@ product overlap*, and the characteristic formulas did not locate
 the same all-dimension third-power upper bound. The certificate is
 a rational identity in the dimension parameter, not a finite list
 of numerical optima. No all-copy claim is made for d>3.
+
+Version 1.1.0 also proves the exact fourth power for all d, using
+Takagi factorization to impose full bosonic support on the extension.
+The four-copy Werner endpoint undistillability problem uses a different
+operator and Schmidt-rank-two test; it is not solved here. Targeted
+searches did not find the all-dimension fourth-power norm formula.

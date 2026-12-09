@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{The Exact Three-Copy Werner--Holevo Output Norm\\ in Every Dimension}
+\title{Exact Three- and Four-Copy Werner--Holevo Output Norms\\ in Every Dimension}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -26,6 +26,8 @@ rational matrix certificate valid uniformly in \(d\). Positivity
 of 112 rational matrices and 210 small rational identities suffice
 for the certificate; an included stand-alone verifier checks both.
 No floating-point optimization is a premise of the theorem.
+The fourth power is also determined exactly: two optimal pairs
+attain the bound \(4/[d^2(d-1)^2]\) for the channel.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -71,7 +73,7 @@ original counterexample to output-norm multiplicativity
 \cite{WH}. The higher-power behavior is a separate question
 \cite{Montanaro}. A previous proof evaluates every power in the
 qutrit case by a different method \cite{qutrit}; the present
-result concerns three copies in arbitrary dimension, not arbitrary
+result concerns three and four copies in arbitrary dimension, not arbitrary
 copy count.
 
 \section{Bosonic extension and the fourteen orbits}
@@ -251,6 +253,87 @@ Multiply (3) by \(r_O\) and sum. Every term on the right
 is the trace of a product of positive matrices, hence nonnegative.
 The prefactor on the left is positive. This proves the desired
 upper bound (1) for all \(d\ge3\) and completes the theorem.
+
+\section{Fourth power: full bosonic symmetry}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ h_{\mathrm{sep}}(P_-^{\otimes4})=\frac{(d-1)^2}{4d^2},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes4})=\frac{4}{d^2(d-1)^2}.
+\]
+\end{theorem}
+\begin{proof}
+The two optimal pairs from the lower bound above give the claimed
+value (and at \(d=2\) the rank-sixteen maximally entangled vector
+also gives the upper bound). The range of \(P_-^{\otimes4}\) lies
+in the symmetric subspace for the global swap of the two parties.
+Write the square root of a product-test expectation as
+\(\max_{\|z\|=1,\;z\in\operatorname{ran}P_-^{\otimes4}}
+|\langle z|a\otimes b\rangle|\).
+For each such \(z\), its coefficient matrix is complex symmetric;
+a Takagi factorization shows the maximum over unit \(a,b\)
+is attained at \(a=b\). The overall maximum can therefore be
+restricted to identical local testers.
+
+Now the tripled extension has all three bundles identical,
+not merely the two Bob bundles. The site twirl, averaging of
+copy permutations and complex conjugation are as above.
+Support in the fully symmetric subspace means invariance
+under left or right multiplication by an arbitrary common
+\(S_3\) permutation at all four sites. Together with
+simultaneous inversion and arbitrary site permutation this gives
+ten orbits of quadruples. Positivity before transpose and
+after \(\Gamma_A\) suffices (the tests after either other
+partial transpose are equivalent by symmetry).
+Use the same single-site matrices as in (2) and the
+untransposed tests, now in fourfold tensor products.
+
+Define \(F_O^{(4)}(d)\) by replacing the objective in (1)
+by \(P_-^{\otimes4}\otimes I_{B_2}\) and the trace prefactor
+by \((d-1)^2/(4d^2)\).
+The first factor for \(d=(2+y)/y\) is \(1/(2+y)^2\).
+The file \texttt{certificate4.json} gives 24 families
+of nine positive rational Gram matrices, now Bernstein
+weighted at degree eight. With the associated test rows
+\(K_\ell^{(4)}(y)\), the verified identity is
+\[
+ \frac{y^{12}(1+y)^4}{4096}\,
+ F_O^{(4)}\!\left(\frac{2+y}{y}\right)
+ =
+ (1+y)^4 \sum_\ell
+ \tr\!\left[H_\ell^{(4)}(y) K_\ell^{(4)}(y)
+ M_{\ell,O}^{(4)}(y) K_\ell^{(4)}(y)^{\mathsf T}\right]. \tag{4}
+\]
+The test rows are specified by rational nullspaces of the
+three pairings of four indices. In detail, use tuples of
+local test-column indices, zero for dimension one and zero
+or one for dimension two. For each pairing of the four
+positions with equal test labels in each pair, make a row
+whose entries are zero unless the paired indices agree.
+In the regular case the nonzero entry is \(3^j\), where
+\(j\) counts pairs of test label 2 and common index zero;
+in the transposed case it is one. Take the standard
+rational free-variable basis of the nullspace of these
+rows. In the transposed case only, on each basis row
+multiply each nonzero component \(v\) by \(g^{m-e}\),
+where \(g=1+y\), \(e\) is the floor of half the number of
+index ones of its tuple, and \(m\) is the largest such \(e\)
+among the nonzero components of that row. These choices
+are explicit real congruences, not assumptions about
+the operators.
+
+The verifier \texttt{verify4.py} checks 216 rational
+positive-definiteness tests and the ten coefficient
+identities at \(0,1/20,\ldots,1\). These 21 rational nodes
+suffice: the left side of (4) is polynomial of degree
+at most 16 (the trace term's denominator \((2+y)^2\)
+cancels), while on the right the four cleared site matrices,
+two congruences, and the Bernstein weights give degree
+at most \(8+4+8=20\). As before summing (4) against the
+orbit coefficients makes the right side nonnegative
+for physical \(0<y\le1\).
+\end{proof}
 
 \begin{thebibliography}{9}\small
 \bibitem{WH}

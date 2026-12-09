@@ -1,0 +1,35 @@
+# Priority and scope check
+
+Checked 2026-12-09. This is a provisional mathematical priority
+judgment; there is no formal Lean or external review claim.
+
+- [Werner and Holevo (2002)](https://arxiv.org/abs/quant-ph/0203003)
+  give the canonical output purity multiplicativity counterexample.
+  Their two-copy maximally entangled input supplies the paired
+  component of the present lower bound. Neither that construction
+  nor the failure of single-letter multiplicativity is new here.
+- [Montanaro (2013)](https://arxiv.org/abs/1112.5271), Section 1.1,
+  discusses the paired antisymmetric example and why higher tensor
+  powers need separate analysis. Bounds on weak multiplicativity
+  for random channels are different from the exact third tensor
+  power of this fixed channel.
+- [Exact tensor powers of the qutrit determinant and the
+  Werner–Holevo output operator norm](https://github.com/vexpaer/justsomepaper/tree/main/papers/qutrit-werner-holevo-all-tensor-powers)
+  is a prior all-copy result at d=3; the overlap value at d=3 is
+  not a new formula. At d=2 each local projector is a singlet.
+  [Sharp tensor amplification through local rank three](https://github.com/vexpaer/justsomepaper/tree/main/papers/sharp-separable-amplification-rank-three)
+  controls a distinct restricted amplification problem and does
+  not give the all-d third power.
+- Work on [polarized Werner–Holevo channels](https://qiqc-op.com/problem/op_ad05396ff490713c/)
+  concerns exponents 1<p<2, not the maximum operator norm here.
+  The three-copy NPT-distillability literature tests a different
+  Werner operator against Schmidt-rank-two witnesses; here the
+  input is the completely antisymmetric projector and the
+  overlap optimization is over product tests across the bundles.
+
+Searches combining the channel's name with *third tensor power*,
+*three copies*, *maximum output operator norm*, *antisymmetric
+product overlap*, and the characteristic formulas did not locate
+the same all-dimension third-power upper bound. The certificate is
+a rational identity in the dimension parameter, not a finite list
+of numerical optima. No all-copy claim is made for d>3.

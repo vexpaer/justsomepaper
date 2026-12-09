@@ -1,0 +1,2 @@
+Verified 112 positive rational Gram matrices and 210 exact interpolation identities.
+Dimension-uniform upper bound: (d-1)/(4d) for three-copy antisymmetric product overlap.

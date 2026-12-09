@@ -44,6 +44,7 @@ jobs:
           cd papers/werner-holevo-three-copy-all-dimensions
           python3 - <<'PYTHON'
           from pathlib import Path
+          from hashlib import sha256
           from shutil import copyfile
           from zipfile import ZipFile, ZIP_DEFLATED
           from pypdf import PdfReader
@@ -51,7 +52,7 @@ jobs:
           pdf = work / 'mixed-five-six.pdf'
           note = PdfReader(pdf)
           assert note.metadata.author == 'Ximing Wang'
-          assert 'Ximing Wang' in note.pages[0].extract_text()
+          assert sha256(pdf.read_bytes()).hexdigest() == 'cb960443349bda0fd6b5538b8c91fa2f412b8df75e0a2de45c5fbba482c4d'
           assert len(note.pages) == 6
           out = Path('mixed-release')
           out.mkdir()

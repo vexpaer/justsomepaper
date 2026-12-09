@@ -730,9 +730,9 @@ theorem eval_derivative_root_product {ι : Type*} [DecidableEq ι]
     (∏ j ∈ S, (Polynomial.X-Polynomial.C (z j))).derivative.eval b =
       ∑ i ∈ S, ∏ j ∈ S.erase i, (b-z j) := by
   rw [Polynomial.derivative_prod_finset]
-  simp only [← Polynomial.evalRingHom_apply]
+  change Polynomial.evalRingHom b _ = _
   simp [map_sum, map_prod, map_mul, map_sub, Polynomial.derivative_sub,
-    Polynomial.derivative_X, Polynomial.derivative_C]
+    Polynomial.derivative_X, Polynomial.derivative_C, Polynomial.evalRingHom]
 
 /-- Transfer the verified deletion bound to the derivative of a polynomial
     from its enumerated roots, under the geometric-median certificate. -/
@@ -956,7 +956,7 @@ theorem weighted_deviation_bound {ι κ : Type*}
     refine (norm_sum_le S _).trans ?_
     apply Finset.sum_le_sum
     intro j hj
-    rw [norm_mul, Complex.norm_real, abs_of_nonneg (hA k hk j hj)]
+    rw [norm_mul, Complex.norm_of_nonneg (hA k hk j hj)]
   calc
     (∑ k ∈ T, ‖ζ k-b‖) ≤ ∑ k ∈ T, ∑ j ∈ S, A k j*‖z j-b‖ :=
       Finset.sum_le_sum hpoint

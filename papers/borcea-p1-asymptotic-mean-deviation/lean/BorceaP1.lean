@@ -976,7 +976,8 @@ theorem polynomial_segment_hasDerivAt (P : Polynomial ℂ) (a c : ℂ) (t : ℝ)
     HasDerivAt (fun x : ℝ => P.eval (a-c*(x:ℂ)))
       (-c*P.derivative.eval (a-c*(t:ℂ))) t := by
   have hlin : HasDerivAt (fun z : ℂ => a-c*z) (-c) (t:ℂ) := by
-    simpa using (hasDerivAt_const (t:ℂ) a).sub ((hasDerivAt_id (t:ℂ)).const_mul c)
+    convert (hasDerivAt_const (t:ℂ) a).sub ((hasDerivAt_id (t:ℂ)).const_mul c) using 1 <;>
+      simp [Pi.sub_apply]
   have h := (P.hasDerivAt (a-c*(t:ℂ))).comp (t:ℂ) hlin
   have hh := h.comp_ofReal (z := t)
   simpa [Function.comp_def, mul_comm] using hh
@@ -1045,7 +1046,9 @@ theorem critical_product_integral {ι : Type*} (S : Finset ι) (ζ : ι → ℂ)
         ∫ t : ℝ in (0:ℝ)..1, P.derivative.eval (a-c*(t:ℂ))/P.derivative.eval a := by
       apply intervalIntegral.integral_congr
       intro t _
-      rw [heval, heval, ← normalized_root_product S ζ a c t h]
+      change (∏ j ∈ S, ((1:ℂ)-(t:ℂ)*(c/(a-ζ j)))) =
+        P.derivative.eval (a-c*(t:ℂ))/P.derivative.eval a
+      rw [heval (a-c*(t:ℂ)), heval a, ← normalized_root_product S ζ a c t h]
       field_simp [hL,hprod]
     _ = _ := normalized_derivative_integral P a c ha hc hd
 

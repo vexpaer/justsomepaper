@@ -31,7 +31,7 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.11.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.11.0)
+- [v1.12.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.12.0)
 
 The seventh-power proof glues a finite window, a large-dimension
 tail, and twelve rational positivity charts across the entire gap.
@@ -65,10 +65,29 @@ inverse candidate is checked by exact arithmetic; the proof does not
 assume floating-point positivity. No claim is made for arbitrary
 higher copy counts or NPT distillability.
 
-For eleven and fourteen copies the sharp dimension-free product overlaps
-are 1/64 and 1/128. The paired maximum-output formulas
-32/[d⁵(d−1)⁶] and 128/[d⁷(d−1)⁷] also hold for all sufficiently large
-dimensions, respectively. This does not resolve the thirteenth power,
-the remaining finite dimensions for eleven or fourteen, or arbitrary
-copy counts. See [the release CI workflow](../../.github/workflows/werner-holevo-three-copy-all-dimensions.yml)
-for exact replay of points, continuous charts, and structural limits.
+## Higher powers: sharp dimension-free bounds and exact large-dimension formulas
+
+| Power | Sharp dimension-free overlap | Exact maximum-output norm for all sufficiently large d |
+| --- | --- | --- |
+| 11 | 1/64 | 32/[d^5(d−1)^6] |
+| 13 | 1/128 | 64/[d^6(d−1)^7] |
+| 14 | 1/128 | 128/[d^7(d−1)^7] |
+| 15 | 1/256 | 128/[d^7(d−1)^8] |
+
+The overlap bounds hold in every dimension and are approached as d tends to infinity. The corresponding finite-dimensional norm formulas need not follow from those overlap bounds alone. The paired formula is not claimed for all copy counts or at unverified finite dimensions.
+
+Independent rational witnesses additionally cover (11 copies, d=4), (11 copies, d=5), (13 copies, d=4), (13 copies, d=5), (13 copies, d=6), (14 copies, d=4), (14 copies, d=5).
+
+A full-rank strict certificate classifies all optimizers up to phases, including the orthogonal singleton for odd powers, and gives a global quadratic stability bound at each certified dimension. At twelve copies this classification holds for every d ≥ 4. See the [CI workflow](../../.github/workflows/werner-holevo-three-copy-all-dimensions.yml) for exact replay of points, continuous charts, and structural limits.
+
+To replay the odd-power witnesses locally, use NumPy, python-flint, a C++17 compiler, and GMP:
+
+```sh
+python3 unpack_odd_witnesses.py
+g++ -O3 -std=c++17 wh_stream_probe.cpp -lgmpxx -lgmp -o wh_stream_probe
+g++ -O3 -std=c++17 wh_stream_lift.cpp -lgmpxx -lgmp -o wh_stream_lift
+python3 verify_stream_odd.py 13 --rank certificate13-0-twirl-structural.json.gz
+python3 verify_stream_odd.py 15 --rank certificate15-0-twirl-structural.json.gz
+```
+
+Three-bundle replay uses exact integers and rationals, including the positivity tests. The wider arbitrary-copy optimization problem is not resolved.

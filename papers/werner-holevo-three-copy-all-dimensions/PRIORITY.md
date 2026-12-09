@@ -132,3 +132,7 @@ the relevant separable overlap did not find the corresponding upper
 bounds in the literature surveyed. This is a provisional novelty
 judgment and does not claim an exhaustive priority search. The
 thirteenth power and arbitrary-copy formula remain open here.
+
+Version 1.12.0 closes the previous large-dimension gap at thirteen copies. The complementary Alice transpose also gives the sharp fifteenth-copy limit and its eventual formula. It proves optimizer rigidity at any dimension admitting the stated full-rank strict witness. The older all-copy qutrit formula is not claimed as new. No unrestricted arbitrary-copy formula is inferred.
+
+December 9 literature check: [Christandl–Schuch–Winter](https://arxiv.org/abs/0910.4151) give dimension-independent antisymmetric-state bounds and [Montanaro](https://arxiv.org/abs/1112.5271) discusses the higher-power channel problem. [Huber–Klep–Magron–Volčič](https://arxiv.org/abs/2108.08720) give permutation-algebra witnesses for multipartite Werner-state separability, not the exact two-tester tensor-power norms claimed here. [Denker–Imai–Gühne](https://arxiv.org/abs/2506.15609v2) study different geometric-entanglement optimizations over chiral symmetry sectors. Targeted searches for the thirteenth and fifteenth powers and Bell-pair optimizer rigidity did not identify a matching proof; this judgment is provisional.

@@ -33,8 +33,7 @@ identities and the required positivity without relying on numerical
 optimization. The twelfth power has the same exact paired formula in every local
 dimension. At eleven and fourteen copies we prove sharp
 dimension-free overlap bounds of \(1/64\) and \(1/128\), and
-exact paired formulas in all sufficiently large dimensions. The
-thirteenth power and the arbitrary-copy problem remain open here.
+exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The unrestricted arbitrary-copy problem remains open.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -77,11 +76,14 @@ exactly \(1/8\). Below take \(d\ge3\).
 
 The one- and two-copy examples underlie Werner and Holevo's
 original counterexample to output-norm multiplicativity
-\cite{WH}. The higher-power behavior is a separate question
-\cite{Montanaro}. A previous proof evaluates every power in the
+\cite{WH}. The higher-power behavior is a separate question. Exponential decay
+with copy count was established via the antisymmetric-state
+analysis of Christandl, Schuch, and Winter; see also
+Montanaro for the connection to weak multiplicativity.
+\cite{CSW,Montanaro}. A previous proof evaluates every power in the
 qutrit case by a different method \cite{qutrit}; the present
-result concerns three and four copies in arbitrary dimension, not arbitrary
-copy count.
+work treats the stated finite powers beyond the qutrit case. It does not
+resolve the unrestricted arbitrary-copy problem.
 
 \section{Bosonic extension and the fourteen orbits}
 For any product test on the three copies of \(A,B\), extend it to
@@ -94,6 +96,10 @@ Twirling independently on the three site triples
 and averaging copy permutations and complex conjugation,
 preserves all these properties and the objective
 \(\tr(\rho(P_-^{\otimes3}\otimes I_{B_2}))\).
+Related dimension-free permutation-algebra witnesses for
+multipartite Werner states are studied in \cite{HKMV}.
+Our optimization here groups the physical sites into two testers,
+not full separability of those multipartite states.
 The twirl is standard invariant theory; using a bosonic
 extension here is valid because the original product test
 has an explicitly duplicated pure Bob vector.
@@ -1086,9 +1092,8 @@ minor extends to sufficiently small \(y>0\), giving
  \nu_\infty(\Phi_d^{\otimes14})=\frac{128}{d^7(d-1)^7}
  \quad\text{for all sufficiently large }d .
 \]
-No all-dimension claim is made at this copy count, and this does
-not resolve the thirteenth power or the unrestricted
-arbitrary-copy optimization problem.
+The large-dimension argument itself does not cover every finite
+dimension at this power, or the unrestricted arbitrary-copy problem.
 
 \section{The local geometry of the paired strategies}
 The next result is local; in particular it does not extend the
@@ -1241,6 +1246,393 @@ each forcing precisely its mask with weight two per forced
 qubit. The preceding orientation bound applies to every term.
 \end{proof}
 
+\section{The thirteenth-power endpoint and tail}
+For thirteen copies, the odd plane-averaged three-bundle
+pencil has 1428 permutation orbits. Its orthogonality and
+commutation relations have rank 452, leaving 976 independent
+coordinates. On the Bell-pair face there are 776 strictly
+positive rational Gram blocks, satisfying every equation in this
+quotient. The exact rank of the quotient Gram pencil at the
+endpoint is 975; the checker verifies a full-rank minor modulo
+\(1000003\), and the benchmark functional gives the upper rank
+bound. The sharp dimension-free separable overlap is therefore
+\(1/128\), approached by six Bell pairs and an orthogonal last
+factor as \(d\to\infty\).
+
+The same continuation argument as at eleven copies applies:
+replace the endpoint all-swap equation by the full polynomial
+orthogonality equation, retaining the constant commutation
+relations. The local contraction identities give a nonzero common
+left-null vector throughout a neighborhood of the endpoint.
+The rational Gram kernel rows have the prescribed parity weights,
+so the rank and strict feasibility of the selected minor persist
+there. Thus
+\[
+ \nu_\infty(\Phi_d^{\otimes13})=
+ \frac{64}{d^6(d-1)^7}
+ \quad\text{for all sufficiently large }d .
+\]
+This conclusion does not yet determine every finite dimension
+at the thirteenth power.
+
+\section{A complementary partial-transpose lift for orthogonal planes}
+Let \(a,b\) be orthonormal on a common two-dimensional plane.
+For \(r\ge1\), define
+\[
+ \rho_r=\mathbb E_{U\in U(2)}
+  |Ua\rangle\!\langle Ua|\otimes
+  \bigl(|Ub\rangle\!\langle Ub|\bigr)^{\otimes r}.
+\]
+All operators below may first be computed on the plane.
+Let \(Q\) project onto the Bob-symmetric subspace, with the
+identity on the first factor, \(G\le Q\) be the fully symmetric
+projector, and \(M=Q-G\). Write \(J=iY\) on Alice's plane,
+and define \(D^\sharp=(J\otimes I)D^{\Gamma_A}(J^*\otimes I)\).
+Then
+\[
+ \rho_r^\sharp=\frac{G}{r+2},\qquad
+ \big((r+1)^2\rho_rG-\rho_r\big)^\sharp=M.
+\tag{*}
+\]
+In particular \(((r+1)^2\rho_r G-\rho_r)^{\Gamma_A}\succeq0\).
+The second positive operator is complementary to the first:
+it has support exactly the mixed component. In the original
+coordinates \((r+1)^2\rho_rG-\rho_r\) need not itself be positive.
+
+Indeed \(Q\) decomposes into the symmetric representation of
+dimension \(r+2\) and the inequivalent complementary representation
+of dimension \(r\). The squared symmetric component of
+\(a\otimes b^{\otimes r}\) is \(1/(r+1)\), by its explicit symmetrization.
+Thus
+\[
+ \rho_r=\frac{G}{(r+1)(r+2)}+\frac{M}{r+1}.
+\]
+On \(Q\) the full symmetrizer is
+\(G=(I+\sum_{j=1}^rF_{A,j})Q/(r+1)\).
+For qubits, \(F_{A,j}^\sharp=I-F_{A,j}\), since a partial transpose
+sends swap to twice the Bell projector and the spin flip sends
+that Bell vector to the singlet.
+The identity follows from
+\[
+ G^\sharp=\frac{r+2}{r+1}Q-G,
+ \qquad M^\sharp=G-\frac{Q}{r+1}.
+\]
+More generally, the Alice partial transpose of
+\(\alpha G+\beta M\) is positive precisely when
+\(\alpha+r\beta\ge0\) and
+\((r+2)\alpha-\beta\ge0\). These are its two eigenvalue
+conditions after the same spin flip. Thus the original ensemble
+and the complementary lift give the two extremal rays in this
+two-parameter Alice partial-transpose cone. This is a statement
+only about Alice's partial transpose, not about transposing a
+Bob bundle.
+Under an isometric embedding of the common logical plane into the
+physical input bundle, an Alice partial transpose conjugates only
+Alice's isometry. Thus the two positivity statements survive in
+arbitrary physical dimension, and after the local twirls.
+This deduction is valid even when the two logical vectors are
+entangled across the physical sites.
+
+For \(r=2\), the extra constraint can be imposed on the three-bundle
+moment pencil with no additional permutation labels.
+For a site tuple \(p\), the coefficient of its probe is routed
+with weight three to the orbit of \(sp\) for every common
+permutation \(s\in S_3\), and with weight minus two to its
+original orbit. This is the probe for the first partial transpose
+of \(2(9\rho_2 G-\rho_2)\), since the full symmetrizer is the
+average of the six permutations. This lift need not, by itself,
+give a sharp upper bound at an arbitrary copy count.
+
+\section{The fifteenth-power upper bound from the complementary lift}
+At fifteen copies, the odd orbit index has 2508 classes. The
+orthogonality and common-plane commutation constraints leave 1681
+coordinates. Together with the ordinary testers, the complementary
+Alice transpose from the preceding section supplies extra positive
+blocks in the certificate. In the resulting endpoint quotient the
+strictly positive Gram certificate and the exact rank 1680 prove
+the sharp asymptotic overlap \(1/256\).
+
+For the paired benchmark, common left relabeling in the lifted
+test preserves the pair contractions. The singleton contraction
+uses three times the sum of the six original singleton weights,
+minus twice the weight at its own label. In the lifted Alice
+classes the type-0 contribution is \(48(2-y)^2g\), the type-1
+contribution is zero, and the type-2 contribution is
+\(144(2-y)(2+3y)|0\rangle\!\langle0|\).
+The last vector has weight zero, so the same even-active-parity
+kernel scaling applies. These identities are polynomial and are
+checked in exact arithmetic. The benchmark annihilator and the
+full-rank minor therefore extend to a neighborhood of the endpoint,
+and strict feasibility persists. In particular,
+\[
+ \nu_\infty(\Phi_d^{\otimes15})=
+ \frac{128}{d^7(d-1)^8}
+ \quad\text{for all sufficiently large }d .
+\]
+We do not claim the formula for all finite dimensions or at
+arbitrary copy counts.
+
+\paragraph{An effective dimension threshold.}
+The structural continuation can be made quantitative without solving
+another semidefinite program. Use the unprojected coefficient system
+\(A(y)c=b(y)\), including the exact equality columns along with the
+Gram columns, and clear any scalar denominators nonzero on \([0,1]\).
+Keep the displayed block bases fixed and put their polynomial weights
+into \(A(y)\). Let \(c_0\) be an exact coefficient solution at \(y=0\),
+with positive definite Gram blocks. Choose an invertible
+codimension-one minor \(B_0=A(0)_{I,J}\) and set
+\[
+ M=\|B_0^{-1}\|_\infty,\qquad
+ S_A=\sum_{k\ge1}\|[y^k]A_{I,J}(y)\|_\infty,\qquad
+ S_R=\sum_{k\ge1}\|[y^k](b(y)-A(y)c_0)\|_\infty.
+\]
+Use the induced row-sum norm for matrices. Let \(s\) be the largest
+Gram-block size and choose any positive rational \(\lambda\) bounded
+above by the smallest Gram eigenvalue at the endpoint; e.g., take
+the reciprocal of the largest row-sum norm of an inverse Gram block.
+Then the same paired formula follows at every integer
+\(d\ge\lceil 1+2/\eta\rceil\), where
+\[
+ \eta=\min\left\{1,(2MS_A)^{-1},
+                  \frac{\lambda}{4sMS_R}\right\}.
+\]
+A zero denominator is interpreted as an omitted constraint.
+Indeed the inverse of \(A(y)_{I,J}\) has norm at most \(2M\) on
+\([0,\eta]\) by the Neumann series. Correct the coordinates in \(J\)
+using this inverse and the residual on \(I\). The benchmark left-null
+vector annihilates both \(A(y)\) and \(b(y)\); as the minor is
+invertible, its component on the omitted row is nonzero, so the
+omitted equation follows. Each Gram entry changes by at most
+\(2MyS_R\), and therefore each block changes in operator norm by at
+most \(2sMyS_R\le\lambda/2\). This gives a rational, generally
+conservative threshold for the tails certified here; it is not
+a claim of exactness in the untested intermediate dimensions.
+
+\paragraph{An obstruction to a symmetry-only odd-power induction.}
+Writing the projection onto an exterior square as \(P_-^{(k)}\),
+a tempting induction would bound the product overlap of an even
+symmetric projector tensored with \(P_-^{(k)}\) by half its previous
+overlap. Tensor symmetry alone does not suffice. Indeed, take the
+even projector \(Q=P_-^{(2)}\otimes P_-^{(k)}\); it is supported in the
+symmetric tester sector. For any projection \(T\), a rank-one
+auxiliary projector \(|z\rangle\!\langle z|\) with largest squared
+Schmidt coefficient \(\lambda\) obeys
+\[
+ \hsep(T\otimes |z\rangle\!\langle z|)=\lambda\hsep(T).
+\]
+To see this, expand the two testers in the Schmidt bases of \(z\).
+Their projected image is \(\sum_i\sqrt{\lambda_i}
+ T(a_i\otimes b_i)\), whose norm is at most
+\(\sqrt{\lambda\hsep(T)}\sum_i\|a_i\|\|b_i\|
+ \le\sqrt{\lambda\hsep(T)}\); equality follows by tensoring separate
+optimizers. Since \(P_-^{(2)}\) is rank one, the one- and two-copy
+formulas now give
+\[
+ \hsep(Q)=\frac14,\qquad
+ \hsep(Q\otimes P_-^{(k)})=\frac{k-1}{4k}>\frac18
+ \quad(k\ge3).
+\]
+
+In fact this example saturates the best general factor, even under
+the previous projector's tester symmetry. For an arbitrary
+projection \(T\), decompose the two testers by the last site as
+\((a_i)_{i=1}^k\) and \((b_i)_{i=1}^k\).
+Writing \(\alpha_i=\|a_i\|\), \(\beta_i=\|b_i\|\), the orthogonal
+exterior-square coordinates give the estimate
+\[
+ \begin{split}
+ \|(T\otimes P_-^{(k)})(a\otimes b)\|^2
+ &\le \frac{\hsep(T)}2\sum_{i<j}
+       (\alpha_i\beta_j+\alpha_j\beta_i)^2\\
+ &=\frac{\hsep(T)}2\left(
+       1+\Big(\sum_i\alpha_i\beta_i\Big)^2
+         -2\sum_i\alpha_i^2\beta_i^2\right)\\
+ &\le (1-1/k)\hsep(T).
+ \end{split}
+\]
+The last step uses Cauchy--Schwarz twice and \(k\ge2\).
+This is not a counterexample in equal local dimensions. The new
+copy is paired with the older large-dimensional copy instead of
+remaining a singleton, so an induction must exploit more than the
+symmetry of the previous tester sector.
+
+\paragraph{Additional finite dimensions.}
+For 11 copies, the paired formula \(32/[d^5(d-1)^6]\) is additionally checked at \(d=4, 5\).
+For 13 copies, the paired formula \(64/[d^6(d-1)^7]\) is additionally checked at \(d=4, 5, 6\).
+For 14 copies, the paired formula \(128/[d^7(d-1)^7]\) is additionally checked at \(d=4, 5\).
+\section{Optimizer rigidity from a full-rank three-bundle certificate}
+
+Write \(Q_n=P_-^{\otimes n}\), and suppose the Bell-pair upper
+bound at a given dimension has one of the strictly feasible
+three-bundle certificates above. Assume moreover that its Gram
+columns and its exact equality directions together have codimension
+one in the space of real permutation-orbit coordinates at that
+dimension. These hypotheses hold throughout any interval obtained
+by positive continuation of a full-rank minor.
+
+\begin{theorem}
+At \(d\ge3\) under these hypotheses, every even-copy optimizer is,
+up to phases, the same product of maximally entangled pairs on the
+two sides. Every odd-copy optimizer is, up to phases, the same
+product of maximally entangled pairs on all but a common singleton,
+where the two sides have orthogonal vectors. The matching and the
+internal bases may vary between optimizers.
+\end{theorem}
+
+\begin{proof}
+Let the moment vector be that of the twirled extension used by the
+certificate. Each trace of a positive Gram against a positive test
+vanishes at equality. Since each Gram is strictly positive, each
+tested compressed block is zero. The linear equations expressing
+these zeros, together with the exact equality directions, have a
+one-dimensional nullspace. The benchmark pairing gives a nonzero
+vector therein, and trace normalization identifies all the averaged
+moments of an optimizer with those of that pairing. In particular,
+site-summed second and third moments are read by two-cycles and
+three-cycles on the corresponding subsets.
+
+We use the following elementary moment inequality for a density
+matrix \(R\) of dimension \(D\ge3\):
+\[
+ \operatorname{tr}R^3\le (1+D^{-1})\operatorname{tr}R^2-D^{-1},
+\]
+with equality only for a pure state or \(I/D\). Indeed, with
+elementary symmetric functions \(e_j\) of its eigenvalues, this is
+\(3e_3\le(1-2/D)e_2\). If \(e_2>0\), Newton's inequality bounds
+\((e_3/\binom D3)/(e_2/\binom D2)\) by \(D e_2/\binom D2\), which
+is at most \(1/D\) by Cauchy--Schwarz, strictly unless the
+eigenvalues are uniform. The pure case follows directly.
+
+For an even-copy diagonal optimizer \(u,u\), the extension is
+\(|u\rangle\!\langle u|^{\otimes3}\). The one-site purity sum equals
+\(n/d\), so every one-site marginal is maximally mixed. At two
+sites the benchmark has \(n/2\) pure pair marginals and all other
+marginals \(I/d^2\), and saturates the sum of the moment inequalities
+with \(D=d^2\). Matching moment sums force saturation separately
+on every pair of the optimizer. The purity sum then counts exactly
+\(n/2\) pure pairs. Each pure pair factors off from the pure state;
+it is maximally entangled by the one-site marginals, and cannot
+share a site with another pure pair. Hence these pairs partition
+all sites.
+
+To remove the diagonal restriction in the even case, the bilinear
+map \(B(x,y)=Q_n(x\otimes y)\) is symmetric. Choose phases so
+\(\langle x,y\rangle\) is real, and put \(u=(x+y)/2\),
+\(v=(x-y)/2\). The two vectors are orthogonal and their squared
+norms sum to one. Equality in
+\[
+ \|B(x,y)\|=\|B(u,u)-B(v,v)\|
+ \le M\,(\|u\|^2+\|v\|^2)
+\]
+for the diagonal optimum norm \(M\) forces, if both are nonzero,
+two normalized diagonal optimizers whose projected vectors are
+proportional. But the projected vector of a paired optimizer is
+itself, after normalization, a paired product of maximally
+entangled states on the sitewise exterior-square spaces. On each
+edge this follows by vectorizing the minors of its internal unitary
+\(U\), namely \(\bigwedge^2 U\). The matching is uniquely determined
+by the pure two-site reductions of this projected vector. Within a
+fixed matching, exterior-square unitaries determine their original
+unitaries up to scalar for \(d\ge3\): if \(\bigwedge^2 W\) is scalar,
+all products of two eigenvalues of the unitary \(W\) agree, forcing
+all eigenvalues to agree. Thus the two diagonal optimizers would
+be proportional, contradicting their orthogonality. This classifies
+all even-copy optimizing tester pairs.
+
+For odd \(n\), an optimizing pair \(a,b\) is orthogonal because the
+bilinear map is alternating. It is legitimate to average over
+their common logical two-plane. On that plane use the preceding
+notation \(G,M\) at \(r=2\), and write \(\pi\) for the maximally
+mixed state on the two-plane. If \(\mathcal G\) is averaging under
+conjugation by the six common bundle permutations, then
+\[
+ 3\rho G=\mathbb E_c|c\rangle\!\langle c|^{\otimes3},\qquad
+ \pi^{\otimes3}=\tfrac34\bigl(\rho G+\mathcal G(\rho)\bigr).
+\]
+Here \(c\) is a uniformly random unit vector on the plane.
+The first identity follows from \(\rho G=G/12\). For the second,
+\(\mathcal G(\rho)=G/12+P_{\mathrm{mixed}}/6\) on the plane cube;
+this gives the identity on both summands. Both operations commute
+with the physical site twirls, so the rank argument recovers the
+averaged moments of these two derived ensembles.
+
+In the benchmark every \(c\) has one pure singleton marginal and
+\(n-1\) maximally mixed single-site marginals. Apply the moment
+inequality for \(D=d\) to every site and vector \(c\), and sum
+and integrate. Averaged equality forces each individual marginal
+to be pure or maximally mixed for every \(c\), by continuity and
+the full support of Haar measure. Its type cannot change with
+\(c\), as the projective line is connected. The purity sum counts
+one common pure site, call it \(s\). A two-dimensional linear
+space all of whose vectors are product across \(s\) versus its
+complement has a common factor on one side: otherwise the sum of
+two spanning simple tensors has Schmidt rank two. The common
+factor cannot lie at \(s\), since the one-site purity sum of
+\(\pi\) is \(1/2+(n-1)/d\) in the benchmark, whereas a common
+factor at \(s\) would give \(1+(n-1)/d\). Thus the pair shares a
+pure state on the complement of \(s\).
+
+Finally subtract the known contributions of all pairs involving
+\(s\) from the averaged two-site moments of
+\(\mathbb E_c|c\rangle\!\langle c|^{\otimes3}\).
+Each such marginal is pure at \(s\) times \(I/d\) on its partner,
+so its moments are \(1/d\) and \(1/d^2\). The remaining
+second and third moment sums saturate the same \(D=d^2\)
+inequality as in the even case. The common complement therefore
+factors into maximally entangled pairs. Orthogonality of the
+original testers now lies entirely at \(s\).
+\end{proof}
+
+\paragraph{Quadratic stability.}
+At any fixed \((n,d)\) satisfying the rank hypotheses, the local
+Hessian calculation of the paired strategies and this exact
+global classification together give a global error bound. Namely,
+on the product of projective spaces, let \(\mathcal M\) be the
+finite union of the paired maximizing orbits. For some
+\(c_{n,d}>0\) and any fixed product Fubini--Study metric,
+\[
+ h_{\rm sep}(Q_n)-\langle ab|Q_n|ab\rangle
+ \ge c_{n,d}\,\operatorname{dist}((a,b),\mathcal M)^2 .
+\]
+Near each multiplet this is the negative definite normal Hessian
+with its uniform local remainder bound. Outside the finitely many
+neighborhoods the objective deficit has positive minimum by
+compactness and the exact classification, and the distance is
+bounded. This gives a global quadratic exponent at each certified
+dimension, without asserting a uniform constant over all
+dimensions or copy counts. For the local term, when there is
+at least one paired factor, the normal quadratic gap after
+division by \(F=\beta^m\) can be read explicitly from the
+preceding Hessian spectra. At even powers it is \(1/2\) for
+\(d=3\) and \(2/(d-1)\) for \(d\ge4\); at odd powers it is
+half of that. For the even case the potentially smallest
+gaps are \(2q\), \(1-q\), and \(1-2r^2-q^2\); the last is only
+needed when there are two or more pairs. For the odd case
+the crossed and other singleton blocks contribute gaps at
+least \((1-q)/2\) and \((1-r)/2\), respectively, and do not
+lower the aligned-block gap.
+
+\paragraph{A strict obstruction to saturating the one-site factor.}
+Under the even-copy rigidity hypothesis, appending any site of
+dimension \(k\ge3\) gives a strictly smaller ratio than the
+universal factor \(1-1/k\) above. If equality held, equality in the
+two Cauchy--Schwarz steps would give
+\(\alpha_i=\beta_i=1/\sqrt{k}\) for every \(i\). Each cross pair
+\((a_i,b_j)\) with \(i\ne j\), after normalization, would have
+to attain the old maximum. Even rigidity says their projective
+directions coincide. The bipartite graph of indices with the
+diagonal removed is connected for \(k\ge3\), so all directions
+would be a single vector \(u\). Set \(a_i=e^{\mathrm i\theta_i}u/\sqrt{k}\)
+and \(b_i=e^{\mathrm i\phi_i}u/\sqrt{k}\).
+To attain the triangle bound at each pair would require
+\(e^{\mathrm i(\theta_i-\phi_i)}=-e^{\mathrm i(\theta_j-\phi_j)}\)
+for every \(i\ne j\), which is impossible for three indices.
+The optimum is attained on a compact domain, so the ratio is
+strictly less than \(1-1/k\). This does not sharpen the ratio
+all the way to one half.
+
+The rank hypotheses hold for the twelfth power at all integers $d\ge4$, and for the eleventh, thirteenth, and fourteenth powers throughout their respective large-dimension tails. They also hold throughout the fifteenth-power tail.
+
 \begin{thebibliography}{9}\small
 \bibitem{WH}
 R. F. Werner and A. S. Holevo, Counterexample to an
@@ -1265,5 +1657,15 @@ M.-O. Renou, Y. Wang, S. Boreiri, S. Beigi, N. Gisin and N. Brunner,
 Limits on correlations in networks for quantum and no-signaling resources,
 \emph{Phys. Rev. Lett.} \textbf{123}, 070403 (2019).
 \href{https://arxiv.org/abs/1901.08287}{arXiv:1901.08287}.
+
+\bibitem{CSW}
+M. Christandl, N. Schuch and A. Winter, Entanglement of the
+antisymmetric state, \emph{Commun. Math. Phys.} \textbf{311},
+397--422 (2012). \href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{HKMV}
+F. Huber, I. Klep, V. Magron and J. Vol\v{c}i\'c, Dimension-free
+entanglement detection in multipartite Werner states,
+\emph{Commun. Math. Phys.} \textbf{396}, 1051--1070 (2022).
+\href{https://arxiv.org/abs/2108.08720}{arXiv:2108.08720}.
 \end{thebibliography}
 \end{document}

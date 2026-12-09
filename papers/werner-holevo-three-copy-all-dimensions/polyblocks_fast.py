@@ -11,17 +11,33 @@ from math import comb, factorial, prod
 P = tuple(permutations(range(3)))
 I, B, A = P[:3]
 IX = {p: j for j, p in enumerate(P)}
+@lru_cache(None)
 def mul(p, q):
     return tuple(p[q[i]] for i in range(3))
+@lru_cache(None)
 def inv(p):
     return tuple(p.index(i) for i in range(3))
 def cyc(p):
     return 3 if p == I else 2 if p == inv(p) else 1
-def orbit(p, full=False):
-    G = P if full else (I, B)
-    return min(tuple(sorted(IX[mul(l, mul(inv(P[j]) if b else P[j], r))]
-                            for j in p))
-               for b, l, r in product((False, True), G, G))
+@lru_cache(None)
+def _orbit_actions(full):
+    G=P if full else (I,B)
+    out=set()
+    for b,l,r in product((False,True),G,G):
+        t=tuple(IX[mul(l,mul(inv(v) if b else v,r))] for v in P)
+        out.add(tuple(t.index(j) for j in range(6)))
+    return tuple(sorted(out))
+
+@lru_cache(None)
+def _orbit_counts(c,full):
+    # Lexical order of sorted fixed-length words reverses that of counts.
+    d=max(tuple(c[j] for j in t) for t in _orbit_actions(full))
+    return tuple(j for j,k in enumerate(d) for _ in range(k))
+
+def orbit(p,full=False):
+    c=[0]*6
+    for j in p:c[j]+=1
+    return _orbit_counts(tuple(c),full)
 
 @lru_cache(None)
 def index(n, full=False):

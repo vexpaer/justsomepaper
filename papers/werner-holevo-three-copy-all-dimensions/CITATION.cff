@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Wang
     given-names: Ximing
-version: 1.11.0
+version: 1.12.0
 date-released: "2026-12-09"
 repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/werner-holevo-three-copy-all-dimensions"
 preferred-citation:
@@ -15,4 +15,4 @@ preferred-citation:
     - family-names: Wang
       given-names: Ximing
   year: 2026
-  url: "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.11.0"
+  url: "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.12.0"

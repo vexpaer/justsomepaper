@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Finite-dimensional purity bounds for heterogeneous antisymmetric tensors}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A dimension-sensitive two-copy PPT witness bounds the reduced purity of
+every vector in a product of bipartite antisymmetric subspaces by an
+explicit product. At every finite dimension at least four this improves
+the dimension-independent entanglement-cost bound of Christandl,
+Schuch and Winter. It also proves a strict $27/25$ PPT-to-separable
+support separation at arbitrary length when all nonqubit dimensions are
+at least eleven, and in a second, qutrit-rich regime. Exact unrestricted
+separable supports are not asserted.
+\end{abstract}
+Let $P_d=(I-F_d)/2$ on $\mathbb C^d\otimes\mathbb C^d$, with $F_d$ the
+swap, and put $\alpha_d=P_d/\Tr P_d$. The parties are grouped as
+$A_1\cdots A_n:B_1\cdots B_n$. Write $h_{\rm S}$ and $h_{\rm P}$ for the
+support functions of the separable and PPT states for the indicated
+bipartition. All logarithms are base two.
+\begin{theorem}\label{pur}
+Put $\mu(2)=\mu(3)=1/2$ and, for $d\ge4$, set
+\[
+ L_d=d(d-1)(d-2),\qquad
+ \mu(d)=\frac{3(L_d+2)}{2(2L_d+d^2-d+4)} .
+\]
+For every unit vector $\psi$ in the range of $\bigotimes_i P_{d_i}$,
+\[
+ \Tr(\psi_A^2)\le \prod_i\mu(d_i).
+\]
+In particular $E_F(\bigotimes_i\alpha_{d_i})\ge\sum_i-\log\mu(d_i)$,
+and for a fixed product of these states the same lower bound holds for
+its entanglement cost. For every $d\ge4$,
+$-\log\mu(d)>\max\{\log(4/3),\log(1+2/d)\}$.
+\end{theorem}
+\begin{proof}
+Remove the rank-one singlet factors ($d=2$), each contributing a
+factor $1/2$ to the reduced purity. Twirl $\psi^{\otimes2}$ as in
+Christandl--Schuch--Winter \cite[Sec.~IV, Lemma 9; Appendix]{CSW}, but
+use independent local twirls for the dimensions $d_i$ and retain the
+finite-dimensional matrices. The two-copy state remains PPT across
+the \emph{copy} cut $AB:A'B'$: it starts as a product across that cut,
+and each twirling unitary is local to it. The twirled coefficients
+form a probability vector $p$, the purity is
+$(\bigotimes_i t_i)\cdot p$, and
+$(\bigotimes_i R_i)p\ge0$ by the diagonalization in
+\cite[Eq.~(15) and the rescaling below it]{CSW}. In their column order
+$t_d=(-1,1/2,0)$ and the rows of $R_d$ are
+\[
+ \begin{aligned} X_d&=(1,1,-1),\quad
+ Y_d=\left(-\frac{2(d+1)}{d-2},1,\frac2{d-2}\right),\\
+ Z_d&=(A,B,C)
+ =\frac{1}{L_d}\bigl(L_d+2d^2-2d+2,\ L_d-d^2+d+2,\ L_d-2\bigr).\end{aligned}
+\]
+These formulas apply factor-by-factor by the tensor product of the
+local invariant-space expansions; no permutation invariance between
+different sites is required. For $d=3$ the third column and last row
+do not occur.
+The vector $t_d=d^{-1}X_d+(d-2)(2d)^{-1}Y_d$ belongs to the
+nonnegative row cone. For $d\ge4$, take
+\[
+ u_d=t_d+\frac{Z_d}{2(A+B)}
+      =\left(-\mu(d),\,\mu(d),\,\frac{C}{2(A+B)}\right);
+\]
+for $d=3$ take $u_3=t_3$. Thus $u_d-t_d$ belongs to the same row
+cone. Since $A+2B>C\ge0$, $\|u_d\|_\infty=\mu(d)$.
+Expand $\bigotimes_i u_i-\bigotimes_i t_i$ in the local row
+generators: every coefficient is nonnegative, because each local
+difference and each $t_i$ is in its row cone. Its pairing with $p$
+is therefore nonnegative. Because $p\ge0$ and $\sum_a p_a=1$,
+$(\bigotimes_i u_i)\cdot p\le\prod_i\mu(d_i)$, as desired.
+
+Every pure state in a decomposition of the product of the $\alpha_d$
+lies in its support, and its von Neumann entropy is at least its
+R\'enyi-2 entropy. This proves the $E_F$ bound. Applying it to each
+power of the product and regularizing gives the entanglement-cost
+bound by \cite{HHT}. With $x=d-4$ and
+$N=3(L_d+2)$, $D=2(2L_d+d^2-d+4)$,
+$3D-4N=72+42x+6x^2$ and
+$Dd-N(d+2)=44+54x+30x^2+9x^3+x^4$, giving both strict improvements.
+\end{proof}
+
+\begin{proposition}\label{bar}
+The two-sided row-cone certificate above is optimal, even if the
+correction is allowed to be an arbitrary joint nonnegative
+combination of tensor rows, for local dimensions at least three.
+This is not an optimality statement about the physical purity.
+\end{proposition}
+\begin{proof}
+For $d\ge4$ take the signed column vector
+$s_d=(-B,A,0)/(A+B)$. Its one-norm is one;
+$R_ds_d\ge0$ as $A>B>0$ and $Z_ds_d=0$; and $t_d\cdot s_d=\mu(d)$.
+At $d=3$ take $s_3=(0,1)$. For any joint nonnegative row correction
+$w$, its pairing with $\bigotimes_i s_i$ is nonnegative. Duality
+between the infinity and one norms implies
+$\|\bigotimes_i t_i+w\|_\infty\ge\prod_i\mu(d_i)$.
+The proof of Theorem~\ref{pur} attains this value.
+Since $s_d$ can have a negative component, this argument is only a
+barrier for such certificates using a two-sided norm, not for the
+one-sided purity LP.
+\end{proof}
+
+\begin{theorem}\label{gap}
+For a product of at least six antisymmetric factors other than an
+all-qubit profile, the ratio $h_{\rm P}/h_{\rm S}$ is strictly greater
+than $27/25$ in either of the following regimes:
+\begin{enumerate}
+\item every nonqubit dimension is at least eleven;
+\item there are $k$ qutrits and $j$ nonqubit factors of dimension at
+least four, and $k\ge4j+6$.
+\end{enumerate}
+Arbitrary qubit padding is permitted. For a fixed homogeneous
+dimension $d\ge11$, the ratio grows exponentially in the number of
+copies.
+\end{theorem}
+\begin{proof}
+For the nonqubit core put $Q=\prod_i(1+2/d_i)$ and
+$X=\bigotimes_i\alpha_{d_i}$. Let $\beta_d=(I+F_d)/(d(d+1))$ and
+$B_d=d^{-1}\alpha_d+(1+d^{-1})\beta_d$. In the two partial-transpose
+eigenspaces of a single factor,
+$B_d^\Gamma=|\alpha_d^\Gamma|$. Consequently the normalized positive
+operator $(X+\bigotimes_i B_{d_i})/(1+Q)$ is PPT, and testing it on
+$\bigotimes_i P_{d_i}$ gives
+\[
+ h_{\rm P}\ge\frac{1+\prod_i d_i^{-1}}{1+Q}
+             \ge\frac1{1+Q}.
+\]
+On the separable side, projecting product vectors onto the range
+shows that $h_{\rm S}$ is the maximum largest squared Schmidt
+coefficient among unit vectors in the range. Its square is at most
+the maximum reduced purity. Theorem~\ref{pur} therefore gives
+$h_{\rm S}\le\prod_i\sqrt{\mu(d_i)}$.
+
+For $d\ge11$, $\mu(d)(1+2/d)^2<993/1000$. Indeed the coefficients in
+ascending powers of $d-11$ of $993Dd^2-1000N(d+2)^2$ are
+\[
+ (256764,\ 11271462,\ 4354698,\ 631158,\ 40530,\ 972).
+\]
+With $n$ nonqubit sites, for $n\ge28$ this implies
+\[
+ h_{\rm S}(1+Q)\le (3/4)^{n/2}+(993/1000)^{n/2}
+ \le (3/4)^{14}+(993/1000)^{14}<25/27.
+\]
+Both exponential terms decrease. For $14\le n\le27$, retain any
+fourteen sites, put their dimensions into a common ambient
+dimension, and use the established dimension-free 14-copy
+separable overlap cap $1/128$ \cite{WH14}. Discarding the other local
+projectors only increases the support: the remaining marginal of a
+product tester is separable. Thus
+\[
+ h_{\rm S}(1+Q)\le\frac{1+(13/11)^{27}}{128}<25/27 .
+\]
+For at most thirteen nonqubit sites and total length at least six,
+\cite{gap13} proves the floor and restricts equality to exactly two
+qutrits plus qubits. Those equality profiles do not occur in the
+first regime.
+
+For the second regime, the all-qutrit overlap is
+$3^{-\lfloor k/2\rfloor}2^{-(k\bmod2)}$ \cite{WH3}. For any positive
+operator $T$, adjoining an antisymmetric site gives
+$h_{\rm S}(T\otimes P_d)\le(1-1/d)h_{\rm S}(T)$ \cite{gap13}: expand
+the product tester into local coordinate slices, apply the triangle
+inequality to each antisymmetrized pair, and use
+$\sum_{r<s}(a_rb_s+a_sb_r)^2\le2-2/d$ for nonnegative unit vectors
+$a,b$. The scalar inequality follows from Cauchy--Schwarz applied to
+$\sum_r a_rb_r$, since the sum on the left equals
+$1+(a\cdot b)^2-2\sum_r a_r^2b_r^2$. Since
+$(1-1/d)(1+2/d)\le9/8$ for $d\ge4$, the ratio is at least
+\[
+ \frac{3^{\lfloor k/2\rfloor}\,2^{k\bmod2}}
+      {1+(5/3)^k(9/8)^j}.
+\]
+For $j=0$ this exceeds $27/25$ at $k=6,7$. Increasing $k$ by two
+multiplies the numerator by $3$ and the denominator by less than
+$25/9$; increasing $j$ by one and $k$ by four multiplies them by $9$
+and by less than $625/72$, respectively. This proves the bound
+for all $k\ge4j+6$.
+
+Finally, a singlet is locally equivalent to a rank-one maximally
+entangled projector of dimension two. Such padding by dimension
+$m$ divides $h_{\rm S}$ by $m$: expand the contraction with the
+maximally entangled vector in its Schmidt basis and use
+$\sum_i\|a_i\|\|b_i\|\le1$ for the slices of a unit product tester;
+aligned product tests attain equality. It lowers $h_{\rm P}$ by at
+most the same factor, using the tensor product of a PPT optimizer
+and a separable tester for the added singlet. Thus strictness
+survives padding in both regimes.
+\end{proof}
+
+\section*{Scope and verification}
+These are bounds, not identities for the unrestricted separable
+optimum or for LOCC cost. The smaller dimensions do not all fall
+into the gap regimes, and the general finite- and infinite-copy
+Werner--Holevo optimizations remain open here. The accompanying
+standard-library verifier checks the polynomial identities and
+finite scalar comparisons using exact arithmetic; the proof of the
+tensor certificate is analytic and is not newly formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+Entanglement of the antisymmetric state,
+Commun. Math. Phys. \textbf{311}, 397--422 (2012);
+arXiv:0910.4151.
+\bibitem{HHT} P. Hayden, M. Horodecki and B. Terhal,
+The asymptotic entanglement cost of preparing a quantum state,
+J. Phys. A \textbf{34}, 6891 (2001); arXiv:quant-ph/0008134.
+\bibitem{WH14} X. Wang, Werner--Holevo tensor powers,
+dimension-free 14-copy certificate, JustSomePaper higher-power table (2026).
+\bibitem{WH3} X. Wang, Exact tensor powers of the qutrit determinant
+and the Werner--Holevo output operator norm, JustSomePaper (2026).
+\bibitem{gap13} X. Wang, Sharp PPT versus separable gap through
+thirteen heterogeneous factors, JustSomePaper v1.35.0 (2026).
+\end{thebibliography}
+\end{document}

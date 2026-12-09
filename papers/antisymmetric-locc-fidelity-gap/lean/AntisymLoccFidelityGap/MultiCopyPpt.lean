@@ -1025,9 +1025,7 @@ theorem two_copy_tail_achievable {d : Nat} (hd : 3 ≤ d) {k m : K}
   refine ⟨hS_pos,
     div_nonneg (mul_nonneg (ofNat_nonneg _) (le_of_lt hm1_pos)) (mul_pos hdp1_pos hS_pos), hu0_le1,
     div_nonneg (mul_nonneg (ofNat_nonneg _) (le_of_lt hm_pos)) hS_pos, hu1_le1,
-    div_nonneg (mul_nonneg (ofNat_nonneg _) (le_of_lt hm_pos)) (mul_pos hdm1_pos hS_pos) |>.trans_eq (by
-      -- wait: u2 has no m in numerator!
-      rfl) |> fun _ => div_nonneg (ofNat_nonneg _) (mul_pos hdm1_pos hS_pos), hu2_le1,
+    div_nonneg (ofNat_nonneg _) (mul_pos hdm1_pos hS_pos), hu2_le1,
     div_nonneg (mul_nonneg (ofNat_nonneg _) (add_nonneg (mul_nonneg (ofNat_nonneg _) (le_of_lt hm_pos)) (ofNat_nonneg _)))
       (mul_pos hd2m1_pos hS_pos), hv1_le,
     by rw [mul_div_assoc, OrderedField.mul_comm m (ofNat K (4 * d))],

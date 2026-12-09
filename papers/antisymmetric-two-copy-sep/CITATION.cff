@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Wang
     given-names: Ximing
-version: 1.1.0
+version: 1.2.0
 date-released: "2026-12-09"
 repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-two-copy-sep"
 preferred-citation:
@@ -15,4 +15,4 @@ preferred-citation:
     - family-names: Wang
       given-names: Ximing
   year: 2026
-  url: "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.1.0"
+  url: "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.2.0"

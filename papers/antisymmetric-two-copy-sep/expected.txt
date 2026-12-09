@@ -1,3 +1,4 @@
 Exact arithmetic: all three rank-two branches and transition boundaries.
 Exact arithmetic: rank-three rectangle counts and complete qutrit two-rank instrument.
 Exact arithmetic: unequal-dimension rank-two curves and all Bell-yield cases.
+Exact arithmetic: full-pure conversion region for ranks three and four.

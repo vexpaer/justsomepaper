@@ -19,7 +19,7 @@ protocols are not claimed to be implementable by two-way LOCC.
 - [Manuscript source](paper.tex)
 - [Priority audit](PRIORITY.md) and [provisional rating](RATING.md)
 - [Exact rational replay](verify.py): run python3 verify.py
-- [v1.1.0 PDF and sources](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.1.0)
+- [v1.2.0 PDF and sources](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-two-copy-sep-v1.2.0)
 
 The asymptotic two-way LOCC rate in OQP E17 remains open here.
 Compile locally with pdflatex paper.tex twice.

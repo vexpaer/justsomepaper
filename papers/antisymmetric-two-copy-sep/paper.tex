@@ -25,8 +25,8 @@ maximally entangled ranks three and four. The converse combines
 polarized minors of local matrix subspaces, Schatten-norm bounds
 on a pure branch, and block-positive swap functionals. The protocols
 are separable, not asserted implementable by two-way LOCC. We also
-solve the heterogeneous two-input problem for all local dimensions
-at least three.
+solve the heterogeneous two-input benchmark and give a closed formula
+for every pure target at equal input dimensions.
 \end{abstract}
 
 \section{Results}
@@ -550,6 +550,124 @@ and for one dimension three and the other at least six.
 The strict comparisons with the single-copy sum are immediate
 from the formulas.
 \end{proof}
+
+\section{Arbitrary pure targets at equal input dimensions}
+The uniform-target statement can be sharpened to a closed formula
+for every pure target when the two input dimensions coincide.
+For a pure rank-three or rank-four target let
+\(\lambda_1\ge\cdots\ge\lambda_4\ge0\) be its squared
+Schmidt coefficients, with \(\lambda_4=0\) at rank three. Define
+\[
+ s=\left(\sum_i\sqrt{\lambda_i}\right)^2,\quad
+ L_*=2(\sqrt{\lambda_1\lambda_4}+\sqrt{\lambda_2\lambda_3}),\quad
+ K_0=(d-1)^2,\quad v=1-2/d,\quad Q=(d+1)/(d-1).
+\]
+\begin{theorem}\label{t:allpure}
+For \(d\ge3\) and such a target, the exact separable success
+probability from \(\alpha_d^{\otimes2}\) is
+\[
+ \min\left\{1,\ \frac{1}{K_0L_*},\
+ \frac{P_B}{s-1+vL_*},\ \frac{Q+1/K_0}{s},\
+ \frac{P_B+vQ}{(1+v)s-1},\ \frac{Q}{s-1}\right\}. \tag{16}
+\]
+Thus Theorem~\ref{t:fixed} and (16) together cover every pure target
+at equal input dimensions.
+\end{theorem}
+\begin{proof}
+On a pure successful leaf of rank three or four use the common
+rectangle from Lemma~\ref{l:codes}. We first show
+\[
+ \tr(MN)\ \ge N_0 p_{\rm leaf} L_*. \tag{17}
+\]
+If \(M,N\) are positive definite on this code, the positive
+matrix \(B_*=M^{1/2}(J N J^{-1})M^{1/2}/(N_0p_{\rm leaf})\)
+has the four target eigenvalues. Then
+\[
+ \frac{\tr(MN)}{N_0p_{\rm leaf}}=\tr(B_* D_*),\qquad
+ D_*=M^{-1/2}(J M J^{-1})M^{-1/2}.
+\]
+The eigenvalues of \(D_*\) are reciprocal pairs.
+They are the generalized eigenvalues of \((J M J^{-1},M)\).
+Conjugation by \(J\) interchanges the two matrices since \(J^2=1\).
+The trace rearrangement inequality pairs ordered \(\lambda_i\)
+with oppositely ordered \(D_*\) eigenvalues for a lower bound.
+Applying the arithmetic-geometric mean to the two reciprocal
+pairs gives (17). If \(M\) or \(N\) is singular, perturb both
+by a positive scalar on the code and use continuity of the
+trace, success probability and Schmidt eigenvalues.
+This gives the rank-three case too.
+
+Let \(p\) be total success and \(x=R_s/N_0\). Equations (3),
+(6), (17), and the failure budget calculation from (8) give
+\[
+ x\ge L_*p,\quad x\le1/K_0,\quad
+ (s-1)p+v x\le P_B,\qquad sp-x\le Q. \tag{18}
+\]
+One can require \(x\le p\) without losing any feasible \(p\).
+Indeed, if \(x>p\) then \(p\le1/K_0\); substituting \(x=p\)
+satisfies the first two bounds, and
+\((s-1+v)/K_0\le P_B\) and \((s-1)/K_0\le Q\) since
+\(s\le4,\ d\ge3\). Eliminating \(x\) from (18) and \(x\le p\)
+gives the six advertised inequalities for \(p\), including \(p\le1\).
+
+Conversely fix any \(p,x\) satisfying those constraints.
+Work in one common rectangle, where the source is a rank-four
+maximally entangled state times \(4/N_0\). Choose the local
+effects on the code with \(M\) having eigenvalues proportional
+to \(\sqrt{\lambda_i}\), and \(N=J M J^{-1}\). Then \(u=N_0ps\)
+after scaling the effect to probability \(p\) and including
+local output relabeling. In a \(J\)-fixed eigenbasis we get
+\(R=N_0p\). In a paired eigenbasis where \(J\) exchanges the
+first and fourth vectors and the second and third, we get
+\(R=N_0p L_*\). Both bases exist since an antiunitary
+involution is complex conjugation in a suitable orthonormal
+basis; pairs of orthogonal real vectors can be grouped into
+complex conjugate vectors. A mixture of the two product
+effects with the same exact pure target realizes \(R=N_0x\).
+
+Twirl independently on the two copies and average their
+interchange, keeping the Kraus labels and corresponding local
+target corrections. These operations preserve the source
+and give \(X_1=X_2\) for the averaged success effect.
+Its equivalent diagonal coordinates, from \(p,u,R\), are
+\[
+ \left(p,\ \frac{d-1}{2}\bigl(p(s-1)-x\bigr),\ K_0x\right).
+\]
+Add an unscored twirled product effect (11) with coefficient
+\(q=\min\{1-K_0x,(1-p)/f\}\).
+Then the first and last coordinates do not exceed one.
+The middle coordinate is at most one as well:
+with \(q=1-K_0x\) this is exactly
+\((s-1)p+v x\le P_B\), and with \(q=(1-p)/f\) this
+is exactly \(sp-x\le Q\). Use the nonnegative virtual
+diagonal complement to complete the instrument.
+All contributing outcomes still have the exact target,
+so (18) is sufficient and proves (16).
+\end{proof}
+
+\paragraph{One input of dimension two.}
+If \(d=2\) and \(e\ge3\), the expected pure entropy from
+\(\alpha_2\otimes\alpha_e\) under separable instruments is exactly
+\(1+1/(e-1)\). For the upper bound, the common-rectangle proof
+remains valid: embed the missing third row as zero in each
+minor calculation. The mixed-minor kernel at
+\(A_0=(I_2\ \ 0)\) is again the traceless leading block,
+and there is no lower exterior block to eliminate.
+The trace inequality (17) on a rectangle does not depend
+on the ambient dimensions, with \(N_0=de(d-1)(e-1)\).
+For Schmidt probabilities padded to four, group the two
+extreme pairs \((\lambda_1,\lambda_4)\) and
+\((\lambda_2,\lambda_3)\). Their group entropy is at most
+one bit; the two weighted binary entropies are bounded by
+\(L_*\) by binary entropy versus concurrence. Thus every pure
+rank-three or rank-four contribution is bounded by
+\(p_{\rm leaf}+R/N_0\). Ranks one and two obey the same upper
+bound simply because their entropy is at most one. Summing and
+using (5) with rectangular dimensions gives \(1+1/(e-1)\).
+Keeping the first pure Bell pair and applying the one-copy
+matched-plane Bell filter to the second state attains the bound;
+on its failure keep only the first pair. Two inputs of dimension
+two are already a maximally entangled rank-four state.
 
 \section{One-way comparison with any number of copies}
 \begin{proposition}

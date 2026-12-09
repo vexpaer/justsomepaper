@@ -47,3 +47,10 @@ companion papers, not to the present novelty claim.
 Version 1.1.0 also handles arbitrary unequal dimensions at least
 three, including the two asymmetric small-dimension exceptions.
 Searches did not identify a previous such two-input formula.
+
+Version 1.2.0 gives a closed probability formula for every pure
+rank-three or rank-four target at equal input dimensions, as well as
+the exact expected yield when one input is a pure Bell pair. The
+trace-rearrangement inequality used as a tool is standard; the
+reciprocal-pair resource constraint and an attaining separable
+instrument on its combined feasible region are the new application.

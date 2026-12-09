@@ -98,3 +98,24 @@ for d in range(3,19):
         b=max(Q(0),3*t-2-(4*t-2)/D)
         assert heterogeneous(d,e,Q(1))==1+t*(Q(d*e,K)-2)+b/K
 print("Exact arithmetic: unequal-dimension rank-two curves and all Bell-yield cases.")
+
+# Check the scalar full-pure construction, including both nonuniform ranks.
+for d in range(3,29):
+    K=(d-1)**2
+    v=1-Q(2,d); B=Q(2*(d+1),d*(d-1)); Z=Q(d+1,d-1)
+    f=Q(2,d*(d-1))
+    for a in ((1,1,1,0),(1,1,1,1),(21,7,6,0),(7,5,4,2),(16,7,1,0),(21,3,2,1),
+              (100,4,3,0),(100,7,3,2),(17,17,4,1),(169,40,39,0)):
+        norm=sum(x*x for x in a)
+        s=Q(sum(a)**2,norm)
+        ell=Q(2*(a[0]*a[3]+a[1]*a[2]),norm)
+        p=min(1,1/(K*ell),B/(s-1+v*ell),(Z+Q(1,K))/s,
+              (B+v*Z)/((1+v)*s-1),Z/(s-1))
+        x=max(ell*p,s*p-Z)
+        assert x<=min(p,Q(1,K),(B-(s-1)*p)/v)
+        q=min(1-K*x,(1-p)/f)
+        coords=(p+q*f,Q(d-1,2)*(p*(s-1)-x)-q/d,K*x+q)
+        assert q>=0 and all(c<=1 for c in coords)
+        if a==(1,1,1,0): assert p==Q(3,2*K)
+        if a==(1,1,1,1): assert p==Q(1,K)
+print("Exact arithmetic: full-pure conversion region for ranks three and four.")

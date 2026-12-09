@@ -1,0 +1,3 @@
+Exact: six-factor gap, arbitrary padded-core witness and off-edge bounds; no basis search.
+Exact: 375 primal/dual pairs across both new all-core branches.
+Exact: mixed sector sign witnesses and sharp Bell rank tests.

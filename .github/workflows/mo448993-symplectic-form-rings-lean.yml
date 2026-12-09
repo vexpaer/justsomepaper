@@ -1,0 +1,104 @@
+name: MO 448993 — Lean verification and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo448993-symplectic-form-rings/**'
+      - '.github/workflows/mo448993-symplectic-form-rings-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mo448993-symplectic-form-rings/**'
+      - '.github/workflows/mo448993-symplectic-form-rings-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract preserved Lean source package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mo448993"
+          unzip -q papers/mo448993-symplectic-form-rings/MO_448993_Lean_Source.zip -d "$RUNNER_TEMP/mo448993"
+          if grep -RInE '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' "$RUNNER_TEMP/mo448993" --include='*.lean'; then
+            echo "Forbidden placeholder or custom axiom token found."
+            exit 1
+          fi
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean project and print axiom audit
+        working-directory: ${{ runner.temp }}/mo448993
+        run: |
+          set -euo pipefail
+          lean --version
+          lake clean
+          lake build
+          lake env lean MO448993/Main.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          s = Path("lean-axioms.txt").read_text()
+          names = [
+              "MO448993.mo_448993_main",
+              "MO448993.moritaDecomposition",
+              "MO448993.no_mat2_module_for_integral_domain",
+              "MO448993.f2_hyperbolic_not_from_mat2",
+              "MO448993.hyperbolicMat2Module",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [line for line in s.splitlines() if f"'{name}'" in line]
+              assert len(lines) == 1, f"Missing or duplicate axiom audit for {name}:\n{s}"
+              line = lines[0]
+              if "does not depend on any axioms" in line:
+                  deps = set()
+              else:
+                  marker = "depends on axioms:"
+                  assert marker in line, line
+                  raw = line.split(marker, 1)[1].strip()
+                  assert raw.startswith("[") and raw.endswith("]"), line
+                  deps = {x.strip() for x in raw[1:-1].split(",") if x.strip()}
+              assert deps <= allowed, f"Unexpected axioms for {name}: {deps}"
+          PY
+      - name: Run Python computational sanity checks
+        run: python3 papers/mo448993-symplectic-form-rings/verify_mo448993.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mo448993-lean-axioms
+          path: ${{ runner.temp }}/mo448993/lean-axioms.txt
+          if-no-files-found: warn
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v1.0.0 after successful Lean replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="mo448993-symplectic-form-rings-v1.0.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+          else
+            gh release create "$tag" \
+              --target "$GITHUB_SHA" \
+              --title "MO 448993 — Symplectic Modules and Trace-Valued Form Rings v1.0.0" \
+              --notes "Provisional first negative resolution of MathOverflow 448993. The Lean bundle formalizes the core Morita/integral-domain obstruction, the characteristic-2 obstruction, and the explicit 2-invertible hyperbolic lift. The supplementary TS^2 obstruction and arbitrary-even-dimensional direct-sum extension are not formalized. The manuscript's TS^2 proof uses Swan's UFD theorem; see the project README and PRIORITY.md for scope and prior-work notes." \
+              papers/mo448993-symplectic-form-rings/manuscript.pdf \
+              papers/mo448993-symplectic-form-rings/manuscript.tex \
+              papers/mo448993-symplectic-form-rings/MO_448993_Lean_Source.zip \
+              papers/mo448993-symplectic-form-rings/verify_mo448993.py
+          fi

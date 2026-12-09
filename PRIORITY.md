@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [MO 448993 — symplectic modules and trace-valued form rings](papers/mo448993-symplectic-form-rings/PRIORITY.md): mathematics 🟡 provisional first resolution of the currently unanswered MathOverflow question; the underlying Morita/Peirce decomposition and Swan UFD theorem are classical ingredients, while the specific form-ring obstruction package is the scoped contribution. Lean 🟡 provisional first formalization of the core integral-domain no-go theorem, characteristic-2 obstruction, and explicit 2-invertible hyperbolic lift; the $TS^2$ argument and arbitrary-even-dimensional direct-sum extension are not formalized. No equivalent public Lean source was found in targeted searches.
+
 - [Cotter–Holm–Street moist thermal rotating shallow water](papers/cotter-holm-street-moist-thermal-sw/PRIORITY.md): mathematics 🟡 provisional first scoped sign correction, saturated closure and frozen-symbol analysis; Lean 🟡 provisional first abstract algebraic formalization; Gemini build accepted, degeneracy and PDE scope recorded.
 
 - [Zhou–Huang–Christlieb MHSWME equilibrium stability](papers/zhou-mhswme-stability/PRIORITY.md): mathematics 🟡 provisional first scoped sharp effective-wall-closure dissipation threshold and frozen 2D spectral stability; Lean 🟡 provisional first abstract algebraic formalization, reported build accepted; physical source normalization and nonlinear Yong scope corrected in audit.

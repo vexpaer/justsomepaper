@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**180 research paper directories · 43 independent formalizations · 223 indexed projects**
+**181 research paper directories · 43 independent formalizations · 224 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -59,10 +59,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 195523 — Cancellable elements in power semigroups](papers/mo195523-power-semigroup-cancellability/) | 🟡 Provisional first separation of (P1)/(P2) for cancellative semigroups; exact finite-subset characterization (P1)₍fin₎ iff Right Ore; the opposite of BS⁺(1,2) is Right Ore but fails (P1), witnessed by an infinite two-sided-cancellable subset. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo195523-power-semigroup-cancellability-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo195523-power-semigroup-cancellability-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo195523-power-semigroup-cancellability-lean.yml) Lean 4.36.0, 40 theorem declarations, zero Mathlib; supplied build accepted and CI replay configured. | 🐈 **P** |
 
-### Ring and module theory (2)
+### Ring and module theory (3)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [MO 448993 — Symplectic modules and trace-valued form rings](papers/mo448993-symplectic-form-rings/) | 🟡 Provisional first negative answer: rank-one zero-form counterexample over integral domains via Morita/Peirce decomposition; nonsingular characteristic-2 obstruction; explicit hyperbolic lift when 2 is invertible. The supplementary $TS^2$ obstruction uses Swan's UFD theorem; the general even-dimensional extension is not formalized. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo448993-symplectic-form-rings-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo448993-symplectic-form-rings-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo448993-symplectic-form-rings-lean.yml) Lean 4.36.0; core no-go, characteristic-2 obstruction, and 2-invertible hyperbolic lift formalized; TS² and general dimension extension omitted. Gemini-reported 16/16 build; Python 5/5 sanity checks. | 🥚 Pending |
 | [MO 515722 — Tensor contraction recovery](papers/mo515722-tensor-contraction-recovery/) | Provisional first global surjectivity criterion and explicit free-module counterexample; general injectivity not independently classified. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo515722-tensor-contraction-recovery-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo515722-tensor-contraction-recovery-lean.yml) Supplied Lean 4.36.0 build passed; CI replay. | 🐈 **P** |
 | [Bousso et al. — finitely generated AD-rings](papers/bousso-ad-rings/) | Provisional first counterexamples to universal left fg AD, left-right symmetry, triangular preservation, and SH implies SSH; non-symmetric trivial extensions also fail. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bousso-ad-rings-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bousso-ad-rings-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/bousso-ad-rings-lean.yml) | 🐈 **P** |
 

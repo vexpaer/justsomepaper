@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{\textbf{Symplectic Modules and Trace-Valued Skew-Hermitian Form Rings Over $M_2(R)$}\\
+\large Complete Resolution of MathOverflow 448993}
+\author{Formalized in Pure Lean 4.36.0}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve MathOverflow~448993 (\emph{``Are the following two characterisations of symplectic modules, using the language of form rings, the same?''}) in the negative. Following Hahn and O'Meara (\emph{The Classical Groups and K-Theory}, p.~205), a symplectic module over a commutative ring $R$ is an arbitrary quadratic module $(M,h,q)$ over $(R,R)$ with $(J,\varepsilon)=(\id_R,-1)$, whereas $(R',\Lambda')=(M_2(R),\{\lambda I_2\mid \lambda\in R\})$ with $(J',\varepsilon')=(\operatorname{adj},-1)$ is a trace-valued skew-Hermitian form ring ($J'\neq \id_{R'}$ whenever $1\neq 0$). After clarifying that restriction of scalars along $R\hookrightarrow M_2(R)$ requires a trace/projection map such as $\tr:M_2(R)\to R$, we establish three independent obstructions: (1)~a universal Morita decomposition $M\cong N\oplus N$ for every right $M_2(R)$-module $M$, ruling out $(R,0,0)$ over any integral domain $R$; (2)~a characteristic-$2$ hyperbolic obstruction showing that even on $M=\F_2^2$, every $(M_2(\F_2),\Lambda')$-quadratic form $h'$ vanishes identically, ruling out the nonsingular hyperbolic plane under any $\pi$ with $\pi(0)=0$; and (3)~a nonsingular characteristic-$0$ obstruction via the tangent module $TS^2$ over $\R[x,y,z]/(x^2+y^2+z^2-1)$. Conversely, whenever $2\in R^\times$, the hyperbolic symplectic plane on $R^2$ does arise via $\tr\circ h'$ from an explicit $(M_2(R),\Lambda')$-quadratic module. All algebraic, Morita, characteristic-$2$, and characteristic-$\neq 2$ results are formally verified end-to-end in pure Lean~4.36.0 (zero Mathlib, $1{,}366$ lines, $98$ declarations, $0$~\texttt{sorry}, core axioms only) and cross-checked in Python~3.
+\end{abstract}
+
+\section{Problem Statement and Form-Ring Setup}
+In Hahn and O'Meara~\cite{HahnOMeara1989} (p.~205), a \emph{form ring} $(R,\Lambda)$ with $(J,\varepsilon)$ consists of an associative unital ring $R$, an anti-automorphism $J:R\to R$, a unit $\varepsilon\in R^\times$ with $J(\varepsilon)=\varepsilon^{-1}$ and $r^{J^2}=\varepsilon r\varepsilon^{-1}$, and an additive subgroup $\Lambda\subseteq R$ (a \emph{form parameter}) satisfying
+\[
+\Lambda_{\min} := \{r - \varepsilon r^J \mid r\in R\} \subseteq \Lambda \subseteq \{r\in R \mid r = -\varepsilon r^J\} =: \Lambda_{\max},
+\qquad r^J \Lambda r \subseteq \Lambda \;\;(\forall r\in R).
+\]
+A \emph{quadratic module} $(M,h,q)$ over $(R,\Lambda)$ consists of a right $R$-module $M$, a sesquilinear $\varepsilon$-Hermitian form $h:M\times M\to R$ ($h(xr,ys)=r^J h(x,y)s$, $h(y,x)=\varepsilon h(x,y)^J$), and a map $q:M\to R/\Lambda$ satisfying $q(xr)=r^J q(x)r$, $q(x+y)-q(x)-q(y)=h(x,y)+\Lambda$, and $h(x,x)=\tilde q(x)+\varepsilon \tilde q(x)^J$ for any lift $\tilde q(x)\in R$ of $q(x)$.
+
+A \emph{symplectic module} over a commutative ring $R$ is defined on p.~205 of~\cite{HahnOMeara1989} as an arbitrary quadratic module $(M,h,q)$ over $(R,\Lambda)$ with $J=\id_R$, $\varepsilon=-1$, and $\Lambda=R$ (so $R/\Lambda=0$, $q=0$, and $h$ is an alternating $R$-bilinear form). MathOverflow~448993~\cite{MO448993} asks whether all such symplectic modules can be obtained by restriction of scalars from quadratic modules over $(R',\Lambda')$, where
+\[
+R' := M_2(R), \qquad
+\Lambda' := \{\lambda I_2 \mid \lambda \in R\}, \qquad
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{J'} := \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}, \qquad
+\varepsilon' := -I_2.
+\]
+
+\begin{proposition}[Form-Ring Validity and Trace Restriction]\label{prop:formring}
+Let $R$ be any commutative unital ring.
+\begin{enumerate}
+\item $(R',\Lambda')$ with $(J',\varepsilon')$ is a valid form ring: $J'$ is an involutive anti-automorphism, $\Lambda'_{\min}=\Lambda'\subseteq \Lambda'_{\max}$, and $X^{J'}(\lambda I_2)X = (\lambda\det X)I_2\in\Lambda'$ for all $X\in M_2(R)$ and $\lambda\in R$. Moreover, whenever $1\neq 0$ in $R$, $e_{11}^{J'}=e_{22}\neq e_{11}$, so $J'\neq \id_{R'}$.
+\item The diagonal inclusion $\iota:R\hookrightarrow M_2(R)$, $r\mapsto rI_2$, restricts any right $M_2(R)$-module $M'$ to a right $R$-module $M'|_{R}$, and composing $h':M'\times M'\to M_2(R)$ with $\tr:M_2(R)\to R$ yields a symplectic module $(M'|_{R}, \tr\circ h', 0)$ over $(R,R)$ (since $\tr(X^{J'})=\tr(X)$ and $\tr(X-X^{J'})=0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}
+Note that $\iota:(R,R)\to (M_2(R),\Lambda')$ is a morphism of form rings, which functorially induces \emph{extension} of scalars $M\mapsto M\otimes_R M_2(R)$; \emph{restriction} of scalars for forms requires a projection such as $\tr:M_2(R)\to R$. Our negative results below hold either for \emph{any} restriction mechanism preserving the underlying $R$-module $M'|_{R}$ (Obstructions~I and~III), or for \emph{any} map $\pi:M_2(\F_2)\to\F_2$ with $\pi(0)=0$ (Obstruction~II).
+\end{remark}
+
+\section{Three Obstructions: Why the Answer is No}
+
+\subsection{Obstruction I: Universal Morita / Idempotent Decomposition}
+\begin{theorem}[Peirce Decomposition of $M_2(R)$-Modules]\label{thm:morita}
+Let $R$ be any commutative unital ring and $M$ any right $M_2(R)$-module. Let $N := Me_{11} = \{x\in M \mid x e_{11} = x\}$. Then $N$ is a right $R$-module via $r\mapsto rI_2$, and the map
+\[
+\Phi : M \longrightarrow N \times N, \qquad x \longmapsto (x e_{11},\; x e_{21})
+\]
+is an $R$-module isomorphism with inverse $(u,v)\mapsto u + v e_{12}$.
+\end{theorem}
+\begin{proof}
+Since $e_{11}^2 = e_{11}$, $e_{21}e_{11} = e_{21}$, $e_{12}e_{11}=0$, $e_{11}e_{21}=0$, $e_{12}e_{21}=e_{11}$, $e_{21}e_{12}=e_{22}$, and $e_{11}+e_{22}=I_2$, we have $\Phi^{-1}(\Phi(x)) = xe_{11} + xe_{21}e_{12} = x(e_{11}+e_{22}) = x$, and $\Phi(u+ve_{12}) = (ue_{11}+ve_{12}e_{11},\, ue_{21}+ve_{12}e_{21}) = (u, v)$ because $ue_{21} = ue_{11}e_{21} = 0$. Since $e_{11}$ and $e_{21}$ commute with $rI_2$, $\Phi$ is $R$-linear.
+\end{proof}
+
+\begin{corollary}[Integral-Domain Rank-$1$ Obstruction]\label{cor:domain}
+Let $R$ be any integral domain ($1\neq 0$, no zero divisors). The rank-$1$ symplectic module $(R, h=0, q=0)$ over $(R,R)$ is \emph{not} isomorphic as an $R$-module to $M|_{R}$ for any right $M_2(R)$-module $M$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:morita}, if $R\cong M|_{R}$, then there is an $R$-module isomorphism $\psi: R\xrightarrow{\sim} N\times N$. Since $\psi(1)\neq (0,0)$, at least one coordinate $x\in N$ is nonzero. Setting $a:=\psi^{-1}(x,0)\neq 0$ and $b:=\psi^{-1}(0,x)\neq 0$ in $R$, $R$-linearity gives
+\[
+\psi^{-1}(xb, 0) = ab = ba = \psi^{-1}(0, xa).
+\]
+By injectivity of $\psi^{-1}$, $xb=0$ in $N$, so $ab = \psi^{-1}(0,0) = 0$, contradicting that $R$ is an integral domain.
+\end{proof}
+In particular, $(R,0,0)$ for $R=\Z$, $\Q$, or $\F_2$ cannot be obtained from $(M_2(R),\Lambda')$.
+
+\subsection{Obstruction II: Characteristic-$2$ Hyperbolic Obstruction}
+Even when $M = R^2 \cong R\oplus R$ \emph{is} a right $M_2(R)$-module and $h$ is \emph{nonsingular}, the answer remains negative in characteristic~$2$.
+
+\begin{theorem}[Characteristic-$2$ Vanishing Theorem]\label{thm:char2}
+Let $R$ be any commutative ring with $2=0$ in $R$.
+\begin{enumerate}
+\item For every $X\in M_2(R)$, $X - X^{J'} = \tr(X)I_2$.
+\item For every quadratic module $(M',h',q')$ over $(M_2(R),\Lambda')$ and every $v\in M'e_{11}$, we have $h'(v,v)=0$.
+\item On the standard row-vector $M_2(R)$-module $M'=R^2$, \emph{every} quadratic module $(R^2,h',q')$ over $(M_2(R),\Lambda')$ satisfies $h'(x,y)=0$ for all $x,y\in R^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), since $2=0$, $-b-b=0$, $-c-c=0$, and $a-d=a+d$, so $X-X^{J'}=(a+d)I_2$. For (2), $h'(v,v) = \tilde q'(v) - \tilde q'(v)^{J'} = \tr(\tilde q'(v))I_2$ is scalar, while $v=ve_{11}$ gives $h'(v,v) = e_{11}^{J'} h'(v,v) e_{11} = e_{22} h'(v,v) e_{11}$, whose $(1,1)$-entry is $0$. Hence $\tr(\tilde q'(v))=0$ and $h'(v,v)=0$. For (3), every $u=(u_1,u_2)\in R^2$ satisfies $u = v_1 \begin{pmatrix} u_1 & u_2 \\ 0 & 0 \end{pmatrix}$ where $v_1=(1,0)\in (R^2)e_{11}$, so $h'(x,y)$ is a two-sided multiple of $h'(v_1,v_1)=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:f2hyp}
+Over $R=\F_2$, the nonsingular hyperbolic symplectic plane $(\F_2^2, h_{\mathrm{hyp}}, 0)$ with $h_{\mathrm{hyp}}((x_1,y_1),(x_2,y_2)) = x_1y_2 + y_1x_2$ cannot be obtained from any quadratic module $(M',h',q')$ over $(M_2(\F_2),\Lambda')$ on $\F_2^2$ under any projection $\pi:M_2(\F_2)\to\F_2$ satisfying $\pi(0)=0$ (in particular $\pi=\tr$).
+\end{corollary}
+
+\subsection{Obstruction III: Nonsingular Characteristic-$0$ Obstruction on $TS^2$}
+Even when $2\in R^\times$ and $h$ is nonsingular, the answer is still negative over general commutative rings. Let $R = \R[x,y,z]/(x^2+y^2+z^2-1)$ be the coordinate ring of $S^2$, and let
+\[
+P := \{(u,v,w)\in R^3 \mid xu + yv + zw = 0\}
+\]
+be the projective $R$-module of algebraic tangent vector fields on $S^2$. Since $x^2+y^2+z^2=1$, $R^3 = R(x,y,z)\oplus P$, and the alternating form
+\[
+\omega((u_1,v_1,w_1), (u_2,v_2,w_2)) := \det\begin{pmatrix} x & y & z \\ u_1 & v_1 & w_1 \\ u_2 & v_2 & w_2 \end{pmatrix}
+\]
+is nonsingular on $P$ (at each point $p\in S^2$, $\omega_p$ is the standard area form on $T_p S^2$). Yet $P$ cannot be an $M_2(R)$-module: by Theorem~\ref{thm:morita}, $P\cong N\oplus N$ for a rank-$1$ projective $R$-module $N$ would imply $0 = c_1(P) = 2 c_1(N)$ in $H^2(S^2;\Z)\cong\Z$, forcing $c_1(N)=0$, $N\cong R$, and $P\cong R^2$, contradicting the Hairy Ball Theorem.
+
+\section{Positive Counterpart When $2$ Is Invertible}
+When $2\in R^\times$ (i.e., there exists $\tfrac{1}{2}\in R$ with $\tfrac{1}{2}+\tfrac{1}{2}=1$) and $M=R^2$ is the standard row-vector $M_2(R)$-module, the hyperbolic symplectic plane \emph{does} arise via $\tr\circ h'$.
+
+\begin{theorem}[Explicit Hyperbolic Lift for $2\in R^\times$]\label{thm:pos}
+Let $R$ be a commutative ring with $\tfrac{1}{2}\in R$. Define $h':R^2\times R^2\to M_2(R)$ and $\tilde q':R^2\to M_2(R)$ by
+\[
+h'\bigl((x_1,y_1),(x_2,y_2)\bigr) := \begin{pmatrix} -y_1 x_2 & -y_1 y_2 \\ x_1 x_2 & x_1 y_2 \end{pmatrix}, \qquad
+\tilde q'(u) := \tfrac{1}{2}\, h'(u,u).
+\]
+Then $(R^2, h', \tilde q'\bmod\Lambda')$ is a valid quadratic module over $(M_2(R),\Lambda')$, and
+\[\tr\bigl(h'((x_1,y_1),(x_2,y_2))\bigr) = x_1 y_2 - y_1 x_2.\]
+\end{theorem}
+\begin{proof}
+Writing $u = (1,0)\begin{pmatrix} x & y \\ 0 & 0\end{pmatrix}$ gives $h'(u,v) = \begin{pmatrix} x_1 & y_1 \\ 0 & 0\end{pmatrix}^{J'} e_{21} \begin{pmatrix} x_2 & y_2 \\ 0 & 0\end{pmatrix}$, which immediately yields $M_2(R)$-sesquilinearity and $(-1)$-Hermitianness (since $e_{21}^{J'}=-e_{21}$). Letting $\phi(X):=X-X^{J'}$, we have $\phi(\tilde q'(u)) = \tfrac{1}{2}(h'(u,u)-h'(u,u)^{J'}) = h'(u,u)$, and both $\tilde q'(uA)-A^{J'}\tilde q'(u)A$ and $\tilde q'(u+v)-\tilde q'(u)-\tilde q'(v)-h'(u,v)$ lie in $\ker(\phi)$. Since $2\in R^\times$, $X=X^{J'}$ forces $2X_{12}=2X_{21}=0$ and $X_{11}=X_{22}$, so $\ker(\phi)=\Lambda'$.
+\end{proof}
+More generally, over any field $k$ with $\operatorname{char}(k)\neq 2$, every finite-dimensional symplectic space $(k^{2d},h)$ has a Darboux basis and therefore arises via $\tr\circ h'$ from $(M_2(k),\Lambda')$ if and only if $\dim_k M$ is even.
+
+\section{Formal Verification in Pure Lean 4.36.0 and Python}
+The algebraic framework, form-ring constructions, trace restriction, Morita decomposition, integral-domain obstruction, characteristic-$2$ vanishing theorem, and characteristic-$\neq 2$ hyperbolic lift are completely formalized in pure Lean~4.36.0 with \texttt{autoImplicit = false}, zero Mathlib dependencies, $0$~\texttt{sorry}, $0$ warnings, and core axioms \texttt{[propext, Classical.choice, Quot.sound]} only (\texttt{lake clean \&\& lake build} passes 16/16 jobs).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lp{6.8cm}rr@{}}
+\toprule
+Module & Contents & Lines & Decl. \\
+\midrule
+\texttt{MO448993/Basic.lean} & Rings, right modules, form rings, quadratic modules & 164 & 17 \\
+\texttt{MO448993/Mat2.lean} & $M_2(R)$, involution $J'$, $(M_2(R),\Lambda')$, $\tr$ restriction & 323 & 29 \\
+\texttt{MO448993/MoritaObstruction.lean} & Peirce decomposition $M\cong N\times N$, domain rank-$1$ no-go & 296 & 20 \\
+\texttt{MO448993/Char2Obstruction.lean} & $\operatorname{char}=2$ vanishing, $\F_2^2$ hyperbolic impossibility & 231 & 8 \\
+\texttt{MO448993/PositiveCharNe2.lean} & Explicit hyperbolic $(M_2(R),\Lambda')$-lift for $2\in R^\times$ & 239 & 21 \\
+\texttt{MO448993/Main.lean} & Concrete $\Z,\F_2$ instances, \texttt{mo\_448993\_main}, axiom audit & 107 & 3 \\
+\texttt{MO448993.lean} & Root library import & 6 & -- \\
+\midrule
+\textbf{Total} & \textbf{All 16/16 build jobs green, 0 sorry, 0 warnings} & \textbf{1,366} & \textbf{98} \\
+\bottomrule
+\end{tabular}
+\caption{Pure Lean 4.36.0 formalization summary for MathOverflow 448993.}
+\end{table}
+
+\noindent An independent zero-dependency Python~3 script (\texttt{verify\_mo448993.py}) passes 5/5 checks: (1)~all form-ring axioms for $(M_2(\F_p),\Lambda')$ ($p=2,3,5$); (2)~cardinality obstruction $|F_p|=p$ non-square; (3)~exhaustive enumeration over $\F_2$ confirming $h'\equiv 0$ is unique on $\F_2^2$; (4)~exhaustive verification of Theorem~\ref{thm:pos} over $\F_3,\F_5$ and $\Q$; and (5)~non-degeneracy of $\omega$ on $TS^2$.
+
+\begin{thebibliography}{9}
+\bibitem{HahnOMeara1989}
+A.~J.~Hahn and O.~T.~O'Meara, \emph{The Classical Groups and K-Theory}, Grundlehren Math.\ Wiss.\ 291, Springer-Verlag, Berlin, 1989.
+\bibitem{MO448993}
+MathOverflow Question 448993, \emph{Are the following two characterisations of symplectic modules, using the language of form rings, the same?}, asked June 16, 2023, \url{https://mathoverflow.net/questions/448993}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite the project README and the MathOverflow question."
+title: "Symplectic Modules and Trace-Valued Skew-Hermitian Form Rings Over M2(R)"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.0.0
+date-released: 2026-12-09
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo448993-symplectic-form-rings"
+url: "https://mathoverflow.net/questions/448993"

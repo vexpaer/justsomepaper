@@ -1062,10 +1062,12 @@ theorem c1_hopf_model_field (c ω a b d : ℝ) (z : C1Phase) :
       let ν := ω+b*r+2*d*j
       let μ := 4*a*r+2*b*j
       ![z 2-ν*z 1,z 3+ν*z 0,-μ*z 0-ν*z 3,-μ*z 1+ν*z 2] := by
+  -- Rewrite the derivative while its argument is still a polynomial evaluation.
+  -- Expanding the polynomial first prevents the certified derivative lemma matching.
+  simp only [c1CanonicalHamiltonianField, c1_eval_pderiv]
   funext i
   fin_cases i <;>
-    simp only [c1CanonicalHamiltonianField] <;>
-    simp [← c1_eval_pderiv,c1HopfModelPoly,
+    simp [c1HopfModelPoly,
       c1HopfStandardQuartic,c1HopfRadialX,c1HopfRadialY,c1HopfAngularJ,
       c1HopfModelRadius,c1HopfModelMomentum,pderiv_mul,pderiv_pow,
       pderiv_X,Pi.single_apply] <;> ring
@@ -1282,7 +1284,7 @@ theorem c1_hopf_corotating_field_jacobian {ρ : ℝ} (hρ : 0 < ρ)
   have hG : DifferentiableAt ℝ G z := by
     have hs : ContDiff ℝ 1 G := by
       exact (c1_hopf_slow_model_spatial_smooth ρ a b d).of_le (by simp)
-    exact hs.differentiableAt one_ne_zero
+    exact (ContDiff.differentiable hs one_ne_zero) z
   have hX : AnalyticAt ℝ (c1CanonicalHamiltonianField R) (P z) := by
     rw [c1_canonical_field_as_clm]
     exact (c1CanonicalPoissonCLM.analyticAt _).comp hR'.fderiv

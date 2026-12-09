@@ -225,3 +225,8 @@ The [uniform fourth-dimension-four supplement](mixed-fourth-ququart/PRIORITY.md)
 extends the same unequal-profile project beyond the qutrit slice, covering
 all finite middle scales with fourth local dimension four. The PPT comparison
 is separate. Unrestricted higher fourth dimensions remain open.
+
+The [unequal optimizer rigidity note](mixed-unequal-optimizer-rigidity/PRIORITY.md)
+classifies all maximizers on the already established dimension-three and
+dimension-four fourth-site slices. It uses exact strict margins and a
+rectangular amplitude obstruction absent from the equal-middle proof.

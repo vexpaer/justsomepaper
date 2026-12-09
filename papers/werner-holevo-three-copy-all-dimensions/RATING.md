@@ -50,3 +50,7 @@ The [dimension-four fourth-site supplement](mixed-fourth-ququart/)
 covers all ordered profiles at fourth dimension four for five and six factors.
 This is an extension to the same benchmark, with the existing provisional
 O / 95 project evaluation and no new Lean claim.
+
+The [unequal optimizer rigidity supplement](mixed-unequal-optimizer-rigidity/)
+adds the complete maximizing-pair classification to the two uniform slices.
+The provisional O / 95 assessment and no-new-Lean status are unchanged.

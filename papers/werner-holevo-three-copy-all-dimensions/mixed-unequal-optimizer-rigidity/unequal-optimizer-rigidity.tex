@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Optimizer rigidity in unequal five- and six-site Werner--Holevo profiles},pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\hs}{h_{\rm sep}}
+\title{Optimizer rigidity in unequal five- and six-site\\Werner--Holevo profiles}
+\author{Ximing Wang\\\small With AI assistance}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify all maximizing product testers in the two unequal finite
+families with fourth local dimension $3$ or $4$. At five sites the
+maximizers share two Bell factors and differ on an orthogonal singleton.
+At six sites we obtain three Bell factors for matching testers, and
+full rigidity up to phase if the last local dimension is at least
+three. Dimension two has an exact singlet-slice criterion.
+The key step excludes rectangular Bell-amplitude codes by a rank-two
+conditional projection; the same-sized Bell argument is insufficient.
+\end{abstract}
+
+Write $P_j=(I-F_j)/2$ for a local antisymmetric projector.
+A Bell factor of rank $r$ is a maximally entangled vector of Schmidt
+rank $r$ on two sites, using arbitrary local supports of sufficient
+dimension. Product testers are unit vectors $u,v$ on the two grouped
+parties. In each party, correlations between sites are allowed.
+
+\begin{theorem}
+Suppose the ordered dimensions obey $a\ge b\ge c\ge d\ge e\ge2$
+with $d\in\{3,4\}$.
+Every five-site maximizing pair consists, up to phases, of two
+shared Bell factors of ranks $b,d$, and a remaining site carrying
+orthogonal unit vectors. Conversely any matching of this form with
+the indicated ranks attains the maximum.
+
+For six sites with a final local dimension $2\le f\le e$, every
+identical-tester maximizer consists of three Bell factors of ranks
+$b,d,f$. The rank-$f$ factor uses the final site; the restriction to
+the other four sites has the two shared Bell factors of the five-site
+theorem. For $f\ge3$ every maximizing pair is an identical-tester
+maximizer up to phase. For $f=2$, arbitrary maximizing pairs are
+described by the exact singlet-slice criterion at the end.
+\end{theorem}
+
+\section*{What the exact certificates force}
+
+The five-site sharp values and the odd-to-even transfer are in
+\cite{qutrit,ququart}. Embed into the envelope $(a,b,b,d,d)$ by local
+isometries. When $b=d$, the earlier equal-middle-dimensions rigidity
+theorem \cite{prior} applies directly. Suppose $b>d$.
+We use the same 458 orbit coordinates, with four independent
+benchmark rows representing the paired extremizers. The additional
+rigidity replay checks the four-row annihilator, rank, and strict
+perturbation margin of the chosen Gram/equality system. In the direct
+range, every used Gram matrix is positive definite and the selected
+454-column square system and complementary benchmark minor are
+invertible. In the finite-gap and interval ranges the exact norm
+estimates of the certificate leave strict spare correction budget.
+There is no numerical inference of strictness. Those conditions
+mean that every vector annihilating the four benchmark rows can be
+offset by a sufficiently small change in the active coefficients,
+while preserving their nonnegative Gram interpretation.
+
+Take a site of dimension $d$ in the envelope and any subset of the other
+sites. Apply the three-replica Newton probe with rank parameter $d$
+to the marginal after conditioning on a rank-one product covector
+at this subset. It is nonnegative, and is zero on each of the
+four pairing benchmarks: the tested site is either an orthogonal
+singleton, or part of a rank-$d$ Bell pair, which remains flat unless
+its partner is projected, in which case it becomes pure.
+The exact replay also verifies these annihilations as polynomial
+identities for every low-site choice. Subtracting any such probe
+with a sufficiently small positive multiplier from the objective
+gap preserves the other positive tests. Hence all those probes
+are zero on a maximizing logical plane. Averaging over symmetries
+does not invalidate the conclusion: it only averages nonnegative
+tests, and zero implies each original term is zero. Zero persists
+at the finite largest dimension, because padded testers have the
+same permutation trace moments, with the conditioning insertion
+equal to a sum of permutations up to its known positive Haar
+normalization.
+
+For a conditioned marginal $T$ with eigenvalues $\lambda_r$, the
+Newton equality is
+\[
+ 0=\sum_{r<s}(\lambda_r-\lambda_s)^2
+         (\Tr T-\lambda_r-\lambda_s).
+\]
+Every nonzero marginal is therefore either pure or flat of full
+rank $d$. Intermediate rank is impossible since a positive--zero
+pair leaves another positive eigenvalue whenever the rank is at
+least two and less than $d$; at full rank, any unequal pair leaves
+a third positive eigenvalue. The Haar average vanishes for every
+logical unit vector and every nonzero conditioning outcome, by
+continuity and full support. For a fixed conditioning subset the
+type is constant: the nonzero locus is the complement of a proper
+complex algebraic subset of the product of the projective logical
+space and the projective covector spaces. This complement is
+connected, and normalized marginal purity is continuous there,
+taking the two separated values $1$ and $1/d$.
+
+\section*{The rectangular Bell obstruction}
+
+A linear subspace of product vectors in $U\otimes V$ (including zero)
+has a fixed factor on one side. Indeed, the sum of two independent
+product vectors is a product only if at least one pair of factors
+is proportional. Comparing any further vector with two independent
+ones forces a single common factor.
+
+\begin{lemma}
+Suppose $L\subseteq\mathbb C^d\otimes\mathbb C^D$ is a linear space
+in which every nonzero vector has a flat $d$-dimensional first
+marginal, and $d\ge3$. If a pure vector on a third site $k$ and $L$
+has Schmidt rank at least two across $k|L$, there is a one-site
+rank-one projection on $\mathbb C^D$ leaving a rank-two marginal
+on $\mathbb C^d$.
+\end{lemma}
+\begin{proof}
+Take a Schmidt expansion in an orthonormal basis of Bell amplitudes
+$M_r$ in $L$. All amplitude matrices satisfy $MM^*\propto I_d$.
+Polarizing with the complex combinations $M_r\pm M_s$ and
+$M_r\pm iM_s$ gives $M_r M_s^*\propto I_d$; the constant is zero
+for distinct Hilbert--Schmidt orthogonal matrices. Thus their
+rowspaces in the second site are pairwise orthogonal.
+A covector supported on the two rowspaces of any two nonzero
+Schmidt amplitudes can select two independent first-site vectors
+and kill all other terms. The corresponding two independent
+third-site vectors then give rank exactly two.
+\end{proof}
+
+We now classify the fifth-site optimizer. Its two-plane is orthogonal
+by odd swap parity. If a dimension-$d$ site is pure without
+conditioning, apply the product-subspace lemma to the optimizing
+logical plane. A fixed factor at that site makes its antisymmetric
+projection zero. Hence the four-site rest is fixed, and the varied
+factor is an orthogonal singleton. The exact four-site equality case
+in \cite{triple} gives two shared Bell factors of ranks $b,d$.
+
+Otherwise choose a tested site $i$ of dimension $d$ and a subset $S$
+of minimum size for which conditioning makes its marginal pure.
+Such an $S$ exists (condition all other sites). For $j\in S$, first
+fix outcomes on $S\setminus\{j\}$. The parent marginal on $i$ is
+flat. The image under $j$-contraction consists of product vectors
+across $i$ versus the rest. Their common factor cannot be $i$,
+so the parent factors as a pure pair on $(i,j)$ and a rest vector.
+The pair has flat rank $d$ at site $i$ and is Bell, even when $j$
+has dimension greater than $d$.
+
+If $|S|>1$, uncondition $k\in S\setminus\{j\}$. Contraction at
+$k$ now ranges over product vectors across $(i,j)$ versus the
+rest, with Bell factors on $(i,j)$. A common pair factor would
+make $i$ pure after just the $j$-projection and the other fixed
+outcomes, contradicting minimality. If the rest factor is common,
+the Bell factor must vary in a space of dimension at least two
+for the same reason. The lemma shows that projecting just $j$
+(after the other fixed outcomes) gives a rank-two marginal,
+which is forbidden. This rules out $|S|>1$ for unequal dimensions,
+where a rectangular Bell-amplitude subspace can have dimension
+greater than one. Thus $i,j$ are a Bell pair on every vector in the
+logical plane. A fixed rest factor is again impossible: the
+remaining three antisymmetric projectors, of odd total parity,
+annihilate identical rest vectors. The pair is shared.
+The exact mixed triple equality case of \cite{triple} gives the
+other rank-$b$ Bell pair and the orthogonal singleton. Restricting
+the embeddings back to the original sites just requires sufficient
+local dimension for each indicated Bell rank.
+
+\section*{Six-factor equality}
+
+For identical testers, equality in the exact transfer requires the
+reduction on the first five sites to be uniform of rank $f$, with
+every orthogonal pair in its support optimizing the five-site
+projector. The pairing cuts are constant on the connected unit
+sphere of this support: the pure singleton and the pure Bell-pair
+marginals identify them, while other cuts are separated in purity.
+The five-site theorem applied to each pair of orthogonal basis
+vectors shows that the two Bell factors are shared throughout the
+support. Purification puts a third rank-$f$ Bell factor between
+the singleton and the final site.
+
+For a general maximizing pair at $f\ge3$, suppose the testers
+are not proportional. Phase-adjust them to real inner product and
+polarize through their sum and difference. Equality in the symmetric
+bilinear norm inequality forces two nonzero orthogonal identical
+testers that maximize and whose projected images are collinear.
+An identical tester just classified has projected image equal
+to a tensor product of exterior squares of its three pair
+amplitudes. Each exterior square has Schmidt rank $\binom{r}{2}>1$
+across the sites of its pair. Collinear images must have the same
+pairing cuts: a different matching crosses at least one of these
+cuts, whose tensor rank here is one. On each same pair the two
+exterior squares are proportional. For rank $r\ge3$ this forces
+the amplitudes proportional: their left and right supports are
+recovered from contractions of their exterior-square supports.
+On these supports the invertible ratio of the amplitudes preserves
+every two-plane, then every line, so is scalar. The identical
+testers would therefore be proportional, a contradiction.
+
+For $f=2$, expand the testers in a common basis of the last site
+as $(x_0,x_1)$ and $(y_0,y_1)$. The singlet projection leaves
+$(K(x_0\otimes y_1)-K(x_1\otimes y_0))/\sqrt2$, with $K$ the
+five-site projector. Equality is equivalent to all of:
+their opposite slice norm vectors agree; each nonzero normalized
+cross slice is a maximizing five-site pair classified above; and
+the two signed projected cross tensors are positive real multiples
+if both are nonzero. These are precisely the equality cases of the
+two upper bounds, the triangle inequality and Cauchy--Schwarz.
+They include, but are not limited to, identical testers.
+
+\begin{thebibliography}{9}
+\bibitem{triple} X. Wang, \emph{Exact mixed three and four Werner--Holevo factors},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0}{v1.21.0}, 2026.
+\bibitem{prior} X. Wang, \emph{Sharp five- and six-factor profiles with three equal
+middle dimensions},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.22.0}{v1.22.0}, 2026.
+\bibitem{qutrit} X. Wang, \emph{Exact mixed Werner--Holevo norms with a qutrit fourth site},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.24.0}{v1.24.0}, 2026.
+\bibitem{ququart} X. Wang, \emph{Exact mixed Werner--Holevo norms with a four-dimensional fourth site},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.25.0}{v1.25.0}, 2026.
+\end{thebibliography}
+\end{document}

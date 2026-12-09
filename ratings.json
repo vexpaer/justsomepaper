@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "policy_version": "1.3",
-  "assessment_date": "2026-12-08",
-  "assessment_note": "222 tracked entries rated; 0 tracked Pending. 222 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_date": "2026-12-10",
+  "assessment_note": "237 tracked entries rated; 0 tracked Pending. 237 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -20,9 +20,9 @@
   "counts": {
     "O": 13,
     "E": 4,
-    "A": 17,
-    "P": 132,
-    "D": 45,
+    "A": 18,
+    "P": 140,
+    "D": 51,
     "T": 11,
     "Pending": 0
   },
@@ -6163,6 +6163,390 @@
       ],
       "assessment_date": "2026-12-09",
       "assessment_scope": "Verified mathematical proofs and exact rational replay. The separate Lean backbone does not cover the mixed-dimension supplements or new unrestricted-dimension tails. Mathematical priority is provisional; no external endorsement."
+    },
+    "papers/mo499500-one-variable-commutativity": {
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 19,
+        "originality": 19,
+        "importance": 11,
+        "reach": 10,
+        "history_attention": 4,
+        "method_innovation": 4
+      },
+      "total": 67,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Both public questions resolved negatively via characteristic-p Jacobson sentences, characteristic-zero ultraproduct and free-algebra transfer, plus bounded-degree matrix transfer and cyclotomic obstruction. Substantial general algebraic/logical result; Jacobson theorem and earlier co-Jacobson examples credited.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/mo499500-one-variable-commutativity/README.md",
+        "https://mathoverflow.net/questions/499500",
+        "https://mathoverflow.net/questions/498802",
+        "https://arxiv.org/abs/2310.05301"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/thanatipanonda-wong-floor-sums-n4": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 15,
+        "importance": 10,
+        "reach": 7,
+        "history_attention": 6,
+        "method_innovation": 3
+      },
+      "total": 59,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "All-modulus n=4 lower bound from 2018 Table 1 via piecewise-affine quadratic-remainder identity and chamber triangulation; 2025 work still calls remaining bounds predictions. General extremal-location conjecture remains open; archived manuscript has documented errors and intended Lean endpoint is the rated scope.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/thanatipanonda-wong-floor-sums-n4/README.md",
+        "https://arxiv.org/abs/1708.03190",
+        "https://math.colgate.edu/~integers/z45/z45.pdf"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/hulku-polyhedral-fibonacci": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 18,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 55,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Complete scoped resolution of all three parts of recent Conjecture 2.9 for three polyhedral families: prime-power lifting, CRT/LCM decomposition, divisibility by eight, plus table correction. Specialist result with limited independent history.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/hulku-polyhedral-fibonacci/README.md",
+        "https://doi.org/10.61091/um129-12"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/srivastav-multiset-design-decompositions": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 15,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 54,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Exact existence dichotomy and n=2 type-mixing spectrum plus weighted obstruction and sharpness witness. General spectra, weighted types and prescribed sequences remain open; prior orbit regularity and cyclic factorizations credited.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/srivastav-multiset-design-decompositions/README.md",
+        "https://doi.org/10.61091/um129-07"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/shiu-lau-conjecture-5-1-k22n": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 15,
+        "importance": 9,
+        "reach": 9,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 54,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Constructive sufficient families for all prime powers, twice odd prime powers and stated CRT factors, with only finitely many exceptions per fixed n. Partial conjecture result; preserves existing README P grade with newly documented component scores.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/shiu-lau-conjecture-5-1-k22n/README.md",
+        "https://doi.org/10.61091/um128-20",
+        "https://doi.org/10.61091/jcmcc131-12"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/zhou-mhswme-stability": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 13,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 51,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Exact Legendre trace and sharp effective wall-closure dissipation thresholds, frozen two-dimensional Fourier stability. Model-specific linear algebra with corrected source scaling; nonlinear Yong stability excluded.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/zhou-mhswme-stability/README.md",
+        "https://arxiv.org/abs/2506.14785"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "formalizations/mo513798-line-arrangement-parity": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 10,
+        "importance": 9,
+        "reach": 9,
+        "history_attention": 2,
+        "method_innovation": 3
+      },
+      "total": 50,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Technical formalization of general reduced-word orbit parity and generic ordered-field sweep model. Prior ProofXiv mathematical invariant and stronger bound credited; coordinate normalization of arbitrary arrangements and complete maximum-size classification excluded. Scores apply to formalization only.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/formalizations/mo513798-line-arrangement-parity/README.md",
+        "https://mathoverflow.net/questions/513798",
+        "https://proofxiv.org/papers/7ed7ffd5-e99a-4381-a4d8-df4feff145dd"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/cotter-holm-street-moist-thermal-sw": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 12,
+        "importance": 10,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 49,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Model-specific energy sign correction, saturated closure, sharp SPD symmetrizer and frozen rotating spectrum. Abstract pointwise algebra and spectral analysis only, excluding nonlinear PDE and degenerate-state overclaims.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/cotter-holm-street-moist-thermal-sw/README.md"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/mo448993-symplectic-form-rings": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 11,
+        "originality": 13,
+        "importance": 9,
+        "reach": 7,
+        "history_attention": 4,
+        "method_innovation": 2
+      },
+      "total": 46,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Negative answer by classical Morita/Peirce rank obstruction, supplementary nonsingular characteristic-2 obstruction and positive hyperbolic lift with 2 invertible. New application to a 2023 public question, not novelty of classical tools; supplementary corrected TS2 argument and general even-dimensional extension outside Lean scope.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/mo448993-symplectic-form-rings/README.md",
+        "https://mathoverflow.net/questions/448993"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/round45-hswemed-structural-analysis": {
+      "grade": "D",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 11,
+        "importance": 8,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 2
+      },
+      "total": 43,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Scoped density-contrast defectivity criterion and explicit A2 diagonal symmetrizer; standard Jacobi scaling and prior odd-order repeated speed credited. Exact Jordan size, all-order energy balance and concentration PDE not established.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/round45-hswemed-structural-analysis/README.md",
+        "https://arxiv.org/abs/2505.22278",
+        "https://arxiv.org/abs/2302.07952"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "formalizations/mo518349-binomial-bipartite": {
+      "grade": "D",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 8,
+        "importance": 8,
+        "reach": 8,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "total": 43,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Formalization for arbitrary and squarefree moduli using valuations, modular cancellation, CRT and odd-walk bipartition; prior arbitrary-modulus mathematics and bonus theorem credited. Formalization contribution only.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/formalizations/mo518349-binomial-bipartite/README.md",
+        "https://mathoverflow.net/questions/518349",
+        "https://gist.github.com/siddsg7/a71920d7ae9b024edef0acd4f9273635"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/huang-2d-rte-symmetrizer": {
+      "grade": "D",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 10,
+        "originality": 12,
+        "importance": 8,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 2
+      },
+      "total": 39,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Explicit N=2 SPD non-block-diagonal witness refuting unrestricted necessity in independently parametrized matrix model. Narrow algebraic result; common-integrable-gradient closure and full realizability not resolved.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/huang-2d-rte-symmetrizer/README.md",
+        "https://arxiv.org/html/2604.20143v1#S3"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "formalizations/ng-sugeng-harmonious-cm-p3": {
+      "grade": "D",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 11,
+        "originality": 7,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 4,
+        "method_innovation": 2
+      },
+      "total": 37,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Equivalent full Lean formalization of cycle plus P3 harmonious labeling, with explicit graph and labeling semantics. Prior even cases follow from Ichishima et al. and odd/small cases prior; no original mathematical proof credit.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/formalizations/ng-sugeng-harmonious-cm-p3/README.md",
+        "https://bulletin.ssmr.ro/pdf/69-2/articol_6.pdf",
+        "https://doi.org/10.1088/1742-6596/1725/1/012088"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "papers/dovzhenok-k2-disjoint-pattern-obstruction": {
+      "grade": "D",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 7,
+        "originality": 8,
+        "importance": 6,
+        "reach": 6,
+        "history_attention": 1,
+        "method_innovation": 1
+      },
+      "total": 29,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Arbitrary-H strengthening by degree factorization and repeated-degree lemma; exact original fixed-2K2 refutation and technique already published by TrureTuring. Oriented analogue informal, novelty limited to generalization.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/papers/dovzhenok-k2-disjoint-pattern-obstruction/README.md",
+        "https://arxiv.org/abs/2612.05704",
+        "https://github.com/the-omega-institute/trureturing/pull/39693"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
+    },
+    "formalizations/caro-tuza-zarb-incomparable-graphs": {
+      "grade": "D",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 9,
+        "originality": 6,
+        "importance": 6,
+        "reach": 5,
+        "history_attention": 2,
+        "method_innovation": 1
+      },
+      "total": 29,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Lean formalization of prior connected-graph lower bound and explicit counterexamples using known disjoint-clique construction and small exact values. General tree exact values not resolved; no credit for prior mathematics.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/f147c8eaf37ae82f67102f135b1dcae5a02b8d59/formalizations/caro-tuza-zarb-incomparable-graphs/README.md",
+        "https://arxiv.org/html/2605.22077v2",
+        "https://doi.org/10.61091/um129-10"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Scope-based provisional assessment of the project README and recorded priority/verification audit; no new proof or CI verification claimed."
     }
   }
 }

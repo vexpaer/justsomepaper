@@ -1,19 +1,9 @@
-=== Lean Version ===
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-
-=== Full Clean Build (lake clean && lake build) ===
-✔ [2/11] Built WHTensorNorm.RatBasic (3.9s)
-✔ [3/11] Built WHTensorNorm.ChannelAndBounds (4.1s)
-✔ [4/11] Built WHTensorNorm.HigherPowersAndTransfer (7.8s)
-✔ [5/11] Built WHTensorNorm.NetworkAndConcurrence (4.8s)
-✔ [6/11] Built WHTensorNorm.StructuredAllCopyAndBarriers (5.8s)
-✔ [7/11] Built WHTensorNorm.S3Orbits (44s)
-✔ [8/11] Built WHTensorNorm.BernsteinCertificates (1.1s)
-✔ [9/11] Built WHTensorNorm.SevenCopyTail (1.0s)
-✔ [10/11] Built WHTensorNorm (369ms)
-Build completed successfully (11 jobs).
-
-=== Axiom Audit (lake env lean Audit.lean) ===
+=== lake build ===
+✔ [10/13] Built WHTensorNorm.SupportFlagsAndAME (5.2s)
+✔ [11/13] Built WHTensorNorm.NineteenthPowerAndGraphRank (1.4s)
+✔ [12/13] Built WHTensorNorm (293ms)
+Build completed successfully (13 jobs).
+=== lake env lean Audit.lean ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
 'WHTensorNorm.S3.conjugacy_class_sizes' does not depend on any axioms
 'WHTensorNorm.S3.stdRep2x_hom' depends on axioms: [propext, Quot.sound]
@@ -109,6 +99,44 @@ Build completed successfully (11 jobs).
 'WHTensorNorm.pendant_deletion_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.pendant_uniform_deficit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.weighted_cycle_single_tester_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-=== Forbidden Construct Check (sorry / admit / native_decide / ^axiom ) ===
-PASS: 0 occurrences of sorry, admit, native_decide, or custom axiom.
+'WHTensorNorm.evenCut_small_exact_ratios' does not depend on any axioms
+'WHTensorNorm.evenCut_odd_strict_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.evenCut_even_strict_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.evenCut_strict_all_n_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.evenCut_n3_strict_d_gt_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.altBinomSum_eq_zero' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.scottWeylSum_even' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.scottWeylSum_odd' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.scott_even_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.scott_odd_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.summation_by_parts_range' depends on axioms: [propext]
+'WHTensorNorm.summation_by_parts_upper_bound' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.ame_d4_all_scott_lengths_le_two_thirds' does not depend on any axioms
+'WHTensorNorm.ame_d3_non_exceptional_lengths_lt_one' does not depend on any axioms
+'WHTensorNorm.ame_d3_shadow_obstructions' does not depend on any axioms
+'WHTensorNorm.ame_n15_d3_exact_prefixes' does not depend on any axioms
+'WHTensorNorm.ame_n15_d3_support_flag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.ame_n15_d3_quantitative_neighborhood' does not depend on any axioms
+'WHTensorNorm.graph_large_d_threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.two_lone_vertices_lt_one_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed_center_star_suboptimal_odd_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed_center_star_suboptimal_even_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nuInf_n20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.dim_free_overlap_n19_n20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nineteen_to_twenty_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nineteen_compact_certificate_params' does not depend on any axioms
+'WHTensorNorm.hsepPaired_eq_graphRankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.diag_completion_row_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.diag_completion_rank_le_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.diag_completion_rank_lt_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.row_matroid_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.character_not_constant_on_punctured_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.conditional_envelope_cs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.vertex_cover_bipartite_le_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.graphRankBound_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.graphRankBound_isolated_site' depends on axioms: [propext]
+'WHTensorNorm.uniform_graph_binomial_nat' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.typical_graph_rho_sq_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.typical_graph_rho_sq_le_25_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.typical_graph_rho_sq_at_d3' depends on axioms: [propext, Classical.choice, Quot.sound]

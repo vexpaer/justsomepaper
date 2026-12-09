@@ -3,7 +3,7 @@ import WHTensorNorm
 /-!
 # Axiom & Soundness Audit for `WHTensorNorm`
 
-Verifies that every headline theorem across all 8 modules depends exclusively on
+Verifies that every headline theorem across all 10 modules depends exclusively on
 standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms at all.
 -/
 
@@ -117,3 +117,50 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.pendant_deletion_identities
 #print axioms WHTensorNorm.pendant_uniform_deficit_bounds
 #print axioms WHTensorNorm.weighted_cycle_single_tester_bound
+
+-- v1.17.0: Entangled marginal support flags, Scott–Weyl AME strict suboptimality,
+-- AME(15,3) support-flag & quantitative neighborhood, and graph-tester mixed-center stars
+#print axioms WHTensorNorm.evenCut_small_exact_ratios
+#print axioms WHTensorNorm.evenCut_odd_strict_all
+#print axioms WHTensorNorm.evenCut_even_strict_all
+#print axioms WHTensorNorm.evenCut_strict_all_n_ge_4
+#print axioms WHTensorNorm.evenCut_n3_strict_d_gt_5
+#print axioms WHTensorNorm.altBinomSum_eq_zero
+#print axioms WHTensorNorm.scottWeylSum_even
+#print axioms WHTensorNorm.scottWeylSum_odd
+#print axioms WHTensorNorm.scott_even_length_bound
+#print axioms WHTensorNorm.scott_odd_length_bound
+#print axioms WHTensorNorm.summation_by_parts_range
+#print axioms WHTensorNorm.summation_by_parts_upper_bound
+#print axioms WHTensorNorm.ame_d4_all_scott_lengths_le_two_thirds
+#print axioms WHTensorNorm.ame_d3_non_exceptional_lengths_lt_one
+#print axioms WHTensorNorm.ame_d3_shadow_obstructions
+#print axioms WHTensorNorm.ame_n15_d3_exact_prefixes
+#print axioms WHTensorNorm.ame_n15_d3_support_flag_bound
+#print axioms WHTensorNorm.ame_n15_d3_quantitative_neighborhood
+#print axioms WHTensorNorm.graph_large_d_threshold_bound
+#print axioms WHTensorNorm.two_lone_vertices_lt_one_edge
+#print axioms WHTensorNorm.mixed_center_star_suboptimal_odd_L
+#print axioms WHTensorNorm.mixed_center_star_suboptimal_even_L
+
+-- v1.18.0: Nineteenth & twentieth powers, diagonal-completion rank bound,
+-- conditional tester envelope, vertex-cover rigidity, and typical weighted graphs
+#print axioms WHTensorNorm.nuInf_n19
+#print axioms WHTensorNorm.nuInf_n20
+#print axioms WHTensorNorm.dim_free_overlap_n19_n20
+#print axioms WHTensorNorm.nineteen_to_twenty_transfer
+#print axioms WHTensorNorm.nineteen_compact_certificate_params
+#print axioms WHTensorNorm.hsepPaired_eq_graphRankBound
+#print axioms WHTensorNorm.diag_completion_row_pair_count
+#print axioms WHTensorNorm.diag_completion_rank_le_paired
+#print axioms WHTensorNorm.diag_completion_rank_lt_paired
+#print axioms WHTensorNorm.row_matroid_rank_bound
+#print axioms WHTensorNorm.character_not_constant_on_punctured_field
+#print axioms WHTensorNorm.conditional_envelope_cs_bound
+#print axioms WHTensorNorm.vertex_cover_bipartite_le_paired
+#print axioms WHTensorNorm.graphRankBound_mul
+#print axioms WHTensorNorm.graphRankBound_isolated_site
+#print axioms WHTensorNorm.uniform_graph_binomial_nat
+#print axioms WHTensorNorm.typical_graph_rho_sq_identity
+#print axioms WHTensorNorm.typical_graph_rho_sq_le_25_27
+#print axioms WHTensorNorm.typical_graph_rho_sq_at_d3

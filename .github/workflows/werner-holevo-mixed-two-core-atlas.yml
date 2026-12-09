@@ -1,0 +1,50 @@
+name: Werner-Holevo exact two-core PPT atlas
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-two-core-atlas/**'
+      - '.github/workflows/werner-holevo-mixed-two-core-atlas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact two-core certificates
+        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-two-core-atlas
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 verify.py
+          mkdir release
+          cp werner-two-core-atlas.pdf release/
+          zip -q release/werner-holevo-three-copy-all-dimensions-v1.34.0-source.zip SHA256SUMS README.md PRIORITY.md werner-two-core-atlas.pdf werner-two-core-atlas.tex verify.py replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-two-core-atlas
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-two-core-atlas/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-two-core-atlas
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.34.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" werner-two-core-atlas.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.34.0: complete two-core PPT atlas" --notes "The exact finite PPT overlap for two nonqubit antisymmetric factors of arbitrary dimensions and any maximally entangled ancillary rank. Also gives the unique minimizing profile for the PPT/SEP ratio at each fixed rank across one- and two-core products. Analytic proof and exact rational replay; no new Lean claim."

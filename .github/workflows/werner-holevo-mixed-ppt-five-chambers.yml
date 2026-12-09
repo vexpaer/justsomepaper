@@ -1,0 +1,52 @@
+name: Werner-Holevo five exact PPT chambers
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-five-chambers/**'
+      - '.github/workflows/werner-holevo-mixed-ppt-five-chambers.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify all five chambers by exact arithmetic
+        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-five-chambers
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'sympy==1.14.0'
+          sha256sum -c SHA256SUMS
+          python3 verify_five_chambers.py
+          python3 verify_full_sectors.py
+          mkdir release
+          cp five-ppt-chambers.pdf release/
+          zip -q release/werner-holevo-three-copy-all-dimensions-v1.29.0-source.zip SHA256SUMS README.md PRIORITY.md five-ppt-chambers.pdf five-ppt-chambers.tex verify_five_chambers.py verify_full_sectors.py replay-five-chambers.log replay-full-sectors.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-five-chambers
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-five-chambers/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-five-chambers
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.29.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" five-ppt-chambers.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.29.0: five exact PPT chambers" --notes "Exact PPT overlap on every (D,b,b,d,d) with D >= b >= d^2 and d >= 3. Two new chambers complete the previously missing D < b*d^2 range in this regime; all five are verified by symbolic rational primal-dual and Bernstein checks. No new Lean claim and no claim of a separable optimum."

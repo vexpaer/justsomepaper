@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[pdfauthor={Ximing Wang},pdftitle={Five exact PPT chambers for two separated pairs of Werner dimensions},colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pp}[1]{[#1]_+}
+\title{Five exact PPT chambers for two separated pairs of Werner dimensions}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the maximal positive-partial-transpose (PPT) overlap with the product of five antisymmetric projectors on the unequal profile $(D,b,b,d,d)$ for every $D\ge b\ge d^2$ and $d\ge3$. The exact formula has five affine pieces in the denominator as a function of $1/D$, including two beyond the previously verified range $D\ge bd^2$. A pair-symmetric 18-variable linear program gives matching primal and dual witnesses, whose signs are verified on the entire parameter domain by rational Bernstein coefficients. This is a PPT relaxation result, not a calculation of the separable overlap.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+Let $D\ge b\ge d^2$ and $d\ge3$ be integers and write
+$x=1/b$, $y=1/d$, $z=1/D$. Set
+\begin{gather*}
+ P=x^2y^2,\quad E=1+2x+y^2,\quad Q=(1+2x)^2(1+2y)^2,\quad
+ G=(1-x)^2(1-y)^2(Q+1-2z),\\
+ (r_1,r_2,r_3,r_4)=
+ \left(P,x^2 y,xy^2,\frac{x^2(1+y^2)+2xy^2}{E}\right),\\
+ (a_1,a_2)=
+ \left(16P,8x^2(1-2y)(1+y)\right),\\
+ (a_3,a_4)=\left(8x(1+x)(2y-2y^2-x),4x^2 E\right).
+\end{gather*}
+Then the optimal PPT overlap is
+\[
+ h_{\rm PPT}(D,b,b,d,d)=
+ \frac{(1-z)(1-x)^2(1-y)^2}
+ {G+\sum_{i=1}^4 a_i\pp{z-r_i}},
+ \qquad \pp{w}=\max(w,0).
+\]
+The PPT relative entropy, in bits, of the corresponding product of normalized antisymmetric states is $-\log_2 h_{\rm PPT}$.
+\end{theorem}
+
+For example the overlaps for $(D,9,9,3,3)$ at $D=60,12,9$ are
+$12744/66391$, $528/2923$ and $16/91$, respectively. All four slope changes in the denominator are positive, and the thresholds are distinct in the continuous reciprocal-dimension parameter. The first three chambers agree with the previous ranges in Wang~\cite{wang}. The last two cover the entire interval $b\le D\le bd^2$ subject to $b\ge d^2$, not just a finite collection of dimension profiles. No claim is made here for $b<d^2$ or for arbitrary unequal profiles.
+
+\section{Twirling and the reduced program}
+At site $i$ write $F_i$ for the swap, $P_{i,s}=(I+s F_i)/2$ for $s\in\{-1,1\}$ and $v_i=1/d_i$ for its reciprocal dimension. Independent $U_i\otimes U_i$ twirling preserves the objective and the PPT constraint. With sector probabilities $p_s$ and $q_s=p_s/\prod_i(1+v_i s_i)$, the PPT condition is
+\[
+  \sum_s q_s\prod_{i\in T}(s_i+v_i)\ge0\qquad(T\subseteq\{1,\ldots,5\}).
+\]
+Indeed $F_i^\Gamma=d_i\Phi_i$ for the rank-one maximally entangled projector $\Phi_i$, and evaluating on the range of $\Phi_i$ at sites in $T$ and its complement at the other sites gives the moment after positive row scaling. The objective is the mass at the all-minus sector, and the total mass is $\sum_s q_s\prod_i(1+v_i s_i)$. The all-minus sector is feasible with positive mass in, for example, the maximally mixed PPT state. We can therefore fix $q_{-\cdots-}=1$ and minimize the total mass. The same twirl fixes the product antisymmetric state and leaves a candidate state proportional to the identity within each sector. Its relative entropy from the given product depends only on the mass of that sector. Data processing under the twirl proves the relative-entropy assertion.
+
+Averaging over the two same-dimension pairs leaves the feasible set and objective invariant. Index the 18 columns by $(s,i,k)$, lexicographically with $s\in\{0,1\}$ and $i,k\in\{0,1,2\}$. Here $s$ is the leading plus-indicator and $i,k$ are the two plus counts. Each variable denotes the sum of the $q$'s in that orbit. Rows $(h,j,l)$ index the split-site inclusion flag and the number of selected sites in each pair. Put
+\[
+ L(v,i,j)=\binom{2}{j}^{-1}\sum_t\binom{i}{t}\binom{2-i}{j-t}
+                      (1+v)^t(v-1)^{j-t},
+\]
+summing over admissible $t$. This averages a $j$-site moment over an orbit with $i$ plus signs. The coefficient in the row $(h,j,l)$ and column $(s,i,k)$ is
+\[
+ M_{(h,j,l),(s,i,k)}
+ = (z+2s-1)^h L(x,i,j)L(y,k,l).
+\]
+The objective coefficient at $(s,i,k)$ is
+$w_{sik}=(1+(2s-1)z)(1-x)^{2-i}(1+x)^i(1-y)^{2-k}(1+y)^k$.
+Thus the denominator in the theorem is $\min\{w^T q:q_0=1,\ q\ge0,\ Mq\ge0\}$, with index 0 the all-minus column.
+
+\section{Exact certificates on the full domains}
+Use the following zero-based row sets $I$ and free column sets $C$, with $q_0=1$ in every chamber. Let $r_0=0$ and $r_5=x$.
+\begin{center}
+\begin{tabular}{cll}
+Interval & $I$ & $C$\\\hline
+$[r_0,r_1]$ & $1,3,5,7,9,11,13,15,17$ & $9,10,11,12,13,14,15,16,17$\\
+$[r_1,r_2]$ & $1,3,5,7,9,11,13,15$ & $10,11,12,13,14,15,16,17$\\
+$[r_2,r_3]$ & $1,3,5,7,9,11,13$ & $11,12,13,14,15,16,17$\\
+$[r_3,r_4]$ & $1,3,5,7,9,11$ & $11,13,14,15,16,17$\\
+$[r_4,r_5]$ & $1,3,5,9,11$ & $13,14,15,16,17$\
+\end{tabular}
+\end{center}
+For each row of the table write $H=(M_{I,C})^{-1}$. Set $q_C=-H M_{I,0}$ and set other $q_j$ to zero except $q_0=1$. For the dual use $\lambda_I=H^T w_C$ and zero off $I$. The certificate consists of
+\[
+ q_C\ge0,\quad Mq\ge0,\quad \lambda\ge0,
+ \quad (w-M^T\lambda)_j\ge0\quad (j\ne0).
+\]
+Then $w^Tq\ge (w-M^T\lambda)_0$ for every feasible $q$.
+The exhibited $q$ attains equality because $Mq$ vanishes on $I$ and
+$(w-M^T\lambda)$ vanishes on $C$. Direct rational arithmetic gives
+$(w-M^T\lambda)_0=G+\sum_{i<k}a_i(z-r_i)$ on interval $k$.
+
+For reproducibility, \texttt{verify\_five\_chambers.py} reconstructs each matrix and the inverse identity, checks the objective identities, and proves all signs with no floating-point steps. It multiplies a sign expression by $1+z$ only if needed to clear its $z$-dependent denominator; all resulting numerators are affine in $z$ and remaining denominators are independent of $z$. It suffices to check at the two interval endpoints. At each endpoint use $x=t y^2$, $y=u/3$, reducing to $0\le t,u\le1$. Cleared denominators have positive constant and nonnegative monomial coefficients. For each numerator, remove a common monomial and write the remaining polynomial $\sum c_{kl}t^ku^l$ in the tensor Bernstein basis of its bidegree $(m,n)$. The exact coefficients
+\[
+ b_{ij}=\sum_{k\le i,\,l\le j}c_{kl}
+             \frac{\binom{i}{k}\binom{j}{l}}{\binom{m}{k}\binom{n}{l}}
+\]
+are nonnegative. The same check orders the endpoints and verifies the slope signs; strictness in the physical domain also follows directly from $x\le y^2\le 1/9$. The output asserts the identities and all signs, not a sampled approximation. A separate script uses exact fractions to lift check points to all 32 sectors and moment constraints without relying on the Bernstein checker.
+
+\begin{thebibliography}{9}
+\bibitem{werner}
+R. F. Werner, Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model, \emph{Phys. Rev. A} 40 (1989), 4277--4281.
+\bibitem{aud}
+K. Audenaert et al., Asymptotic relative entropy of entanglement, \emph{Phys. Rev. Lett.} 87 (2001), 217902, \href{https://doi.org/10.1103/PhysRevLett.87.217902}{doi:10.1103/PhysRevLett.87.217902}.
+\bibitem{wang}
+X. Wang, The PPT relaxation for heterogeneous Werner products, finite-dimensional chambers and a joint scaling law,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.23.0}{GitHub release v1.23.0} (2026).
+\end{thebibliography}
+\end{document}

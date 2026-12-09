@@ -111,6 +111,10 @@ The v1.19.0–v1.28.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidit
 
 [v1.29.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.29.0): the [five exact PPT chambers](mixed-ppt-five-chambers/) supplement proves the PPT optimum and PPT relative entropy for every `(D,b,b,d,d)` with `D >= b >= d^2`, `d >= 3`. Two new branches fill the former `D < b*d^2` gap in this regime. Exact symbolic rational verification; no new Lean claim and no separable formula is asserted.
 
+[v1.30.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.30.0) removes the separation requirement for the [paired PPT atlas](mixed-ppt-paired-atlas/), reaching all `D >= b >= d >= 3`. [v1.31.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.31.0) covers the [qubit endpoint](mixed-ppt-paired-qubit/), completing the exact PPT optimum and PPT relative entropy on every ordered paired profile `(D,b,b,d,d)` with `D >= b >= d >= 2`.
+
+[v1.32.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.32.0) proves the [sharp uniform five-factor PPT/SEP gap](mixed-ppt-sharp-gap/): the ratio is at least 96/89 for every non-all-qubit dimension profile, with equality only at the dimension multiset `(3, 3, 2, 2, 2)`. These supplements use exact symbolic rational certificates; no new Lean claim or unrestricted separable formula.
+
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas
 
 | Power | Sharp dimension-free overlap | Exact maximum-output norm for all sufficiently large d |

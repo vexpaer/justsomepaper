@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[pdfauthor={Ximing Wang},pdftitle={The complete paired five-factor PPT atlas},colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The complete paired five-factor PPT atlas}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the maximum positive-partial-transpose (PPT) overlap with the product of antisymmetric projectors on every integer profile $(D,b,b,d,d)$ with $D\ge b\ge d\ge3$. Eighteen explicit rational chambers and 594 finite certificates close the gap between the separated-pair regime and equal dimensions. No optimization is required to evaluate the result: each chamber specifies a matrix of order at most nine. Matching primal and dual certificates are checked by symbolic rational arithmetic and independently in the original 32 sectors for all finite cases. The result gives the PPT relative entropy of the corresponding product of normalized antisymmetric states, not its separable overlap.
+\end{abstract}
+
+\section{The exact formula}
+Write $z=1/D$, $x=1/b$, $y=1/d$. For $v\in\{x,y\}$ and $i,j\in\{0,1,2\}$ put
+\[
+ L(v,i,j)=\frac{1}{\binom{2}{j}}\sum_t\binom{i}{t}\binom{2-i}{j-t}
+                   (1+v)^t(v-1)^{j-t},
+\]
+where the sum includes only admissible binomial coefficients. Index the rows $(h,j,l)$ and columns $(s,i,k)$ lexicographically on $\{0,1\}\times\{0,1,2\}^2$, starting at 0. Define
+\begin{align*}
+ M_{(h,j,l),(s,i,k)}&=(z+2s-1)^h L(x,i,j)L(y,k,l),\\
+ w_{sik}&=(1+(2s-1)z)(1-x)^{2-i}(1+x)^i(1-y)^{2-k}(1+y)^k .
+\end{align*}
+Let $[C,I]$ be a column and row pair in Table~\ref{tab:atlas}. On its chamber set
+\begin{equation}\label{eq:formula}
+ h=\frac{w_0}{w_0-w_C^T (M_{I,C})^{-1} M_{I,0}}.
+\end{equation}
+Use the threshold abbreviations
+\begin{align*}
+ (r_1,r_2,r_3)&=(x^2y^2,x^2y,xy^2),&
+ r_4&=\frac{x^2(1+y^2)+2xy^2}{1+2x+y^2},\\
+ A&=\frac{2xy-x+y}{2+x-y},&
+ B&=\frac{x^2(1+y^2)+2xy}{1+2xy+y^2},\\
+ H&=\frac{xy^2+2xy+y^2}{1+x+2y},&
+ K&=\frac{x^2(2y^2+2y+1)+2xy^2+4xy+y^2}
+          {x^2+4xy+2x+y^2+2y+2}.
+\end{align*}
+The switch for the last family is the polynomial
+\[
+ f=x^2(1+y^2)-xy^3-3xy^2+3xy+x-y^3-y.
+\]
+
+\begin{theorem}\label{thm:full}
+For every integer $D\ge b\ge d\ge3$, the maximum PPT overlap is \eqref{eq:formula}, or the same evaluation using the finite table's primal row and column pair for the exceptional profiles described below. The PPT relative entropy, with logarithms to base two, is $-\log_2 h$.
+\end{theorem}
+
+The domain table uses $z\le r_3$ for the initial rows. Above $r_3$ choose $\mathcal A$ if $b\ge d^2$, $\mathcal B$ if $d\ge4$ and $2d\le b<d^2$, and $\mathcal C$ if $d\ge5$ and $b<2d$. The remaining profiles are precisely
+\[
+ \begin{array}{ll}
+ d=3,\quad 3\le b\le8,\quad b\le D<9b;\\
+ d=4,\quad 4\le b\le7,\quad b\le D<16b .
+ \end{array}
+\]
+These 264 and 330 profiles are certified by the supplied finite table. Boundary formulas agree by proof of optimality on the closed charts. The earlier thresholds for $D\ge bd^2$ and the separated-pair result for $b\ge d^2$ agree with the previous reports~\cite{first,separated}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{ll|l|l}
+\hline
+Grid & $z$ interval & $C$ & $I$\\
+\hline
+Initial & $[0,r_1]$ & $9,10,11,12,13,14,15,16,17$ & $1,3,5,7,9,11,13,15,17$\\
+ & $[r_1,r_2]$ & $10,11,12,13,14,15,16,17$ & $1,3,5,7,9,11,13,15$\\
+ & $[r_2,r_3]$ & $11,12,13,14,15,16,17$ & $1,3,5,7,9,11,13$\\
+\hline
+$\mathcal A,\mathcal B,\mathcal C$ & $[r_3,r_4]$ & $11,13,14,15,16,17$ & $1,3,5,7,9,11$\\
+$\mathcal A$ & $[r_4,x]$ & $13,14,15,16,17$ & $1,3,5,9,11$\\
+$\mathcal B$ & $[r_4,y^2]$ & $13,14,15,16,17$ & $1,3,5,9,11$\\
+ & $[y^2,H]$ & $13,14,16,17$ & $1,3,5,9$\\
+ & $[H,x]$ & $14,16,17$ & $1,3,9$\\
+$\mathcal C$ & $[r_4,xy]$ & $13,14,15,16,17$ & $1,3,5,7,9$\\
+$\mathcal C, f\le0$ & $[xy,B]$ & $13,14,15,16,17$ & $1,3,5,9,17$\\
+ & $[B,H]$ & $14,15,16,17$ & $1,3,5,9$\\
+ & $[H,x]$ & $14,16,17$ & $1,3,9$\\
+$\mathcal C, f\ge0$ & $[xy,A]$ & $13,14,15,16,17$ & $1,3,5,9,17$\\
+ & $[A,H]$ & $11,13,14,16,17$ & $1,3,5,9,17$\\
+ & $[H,K]$ & $11,14,16,17$ & $1,3,9,17$\\
+ & $[K,x]$ & $14,16,17$ & $1,3,9$\\
+\hline
+\end{tabular}
+\caption{All analytic certificates; the common $[r_3,r_4]$ line is checked separately on the three grids.}
+\label{tab:atlas}
+\end{table}
+
+\section{Proof and reproducibility}
+Independent $U_i\otimes U_i$ twirling preserves PPT and the antisymmetric-sector objective. If $s_i\in\{-1,1\}$ are the Werner sector signs, their normalized probabilities are $q_s\prod_i(1+s_i/d_i)$ up to overall scale. Positivity of the partial transpose is equivalent to nonnegativity of every moment $\sum_s q_s\prod_{i\in T}(s_i+1/d_i)$: on the maximally entangled line the transposed swap is $d_i$ times the identity, and on its complement it is zero. The optimal all-minus mass is positive, so fix $q_{-\cdots-}=1$ and minimize the total weighted mass. Averaging the two equal-dimension pairs leads to the displayed matrix $M$ and objective $w$; the new variables are sums over the corresponding orbits. The twirled comparison state is scalar within the all-minus sector, so its relative entropy from the normalized antisymmetric product is minus the logarithm of that sector's mass. Data processing shows optimizing within the twirl suffices.
+
+On a chamber use $q_0=1$, $q_C=-(M_{I,C})^{-1}M_{I,0}$, and zero elsewhere. The candidate dual multipliers are $\lambda_I=(M_{I,C})^{-T}w_C$, zero off $I$. The certificate tests $q\ge0$, $Mq\ge0$, $\lambda\ge0$, and $(w-M^T\lambda)_j\ge0$ for $j\ne0$. Nonnegativity yields $w^Tq\ge (w-M^T\lambda)_0$ for any feasible $q$; for the exhibited $q$ it holds with equality by construction. This proves the ratio in \eqref{eq:formula}. In the finite cases the data can specify separate row and column sets for primal and dual. Both candidates are lifted to the original 32-sector program and their objective equality is verified directly.
+
+For the uniform signs, invert each submatrix over rational functions and check the inverse identity and denominator signs. Upon clearing $1+z$ when needed, each constraint has numerator affine in $z$ and denominator independent of $z$, so only the two endpoints are needed. On the four grids use the following maps from the unit square $(t,u)$:
+\[
+ \begin{array}{c|cc}
+ \text{grid}& x & y\\\hline
+ \text{Initial}&ty&u/3\\
+ \mathcal A&ty^2&u/3\\
+ \mathcal B&y^2+t(y/2-y^2)&u/4\\
+ \mathcal C&y/2+ty/2&u/5 .
+ \end{array}
+\]
+The script checks all endpoint orders as well as signs. It checks positive denominators by strictly positive tensor Bernstein coefficients, and nonnegative numerators by nonnegative coefficients after dropping any common nonnegative boundary monomial. For a polynomial $\sum_{kl} c_{kl}t^ku^l$ of bidegree $(m,n)$, the coefficients used are
+$\sum_{k\le i,l\le j}c_{kl}\binom{i}{k}\binom{j}{l}/[\binom{m}{k}\binom{n}{l}]$.
+On the two switch branches, any sign not proven on the entire square is divided by $f$ after exact polynomial divisibility is checked, and the appropriately signed quotient is checked on the square. Thus no floating point value or sampled sign is used in the proof. The degenerate endpoints are covered by the same inequalities, and the analytic domains together with the finite census exhaust the integers in the statement.
+
+The runnable atlas uses \texttt{atlas.py} for the table and \texttt{verify\_atlas.py} for the uniform symbolic proof. The separate \texttt{evaluate.py} builds the full unsymmetrized moment matrix, uses only exact fractions, and checks a primal-dual certificate when evaluating any dimension triple. For example the equal-dimension profile $(5,5,5,5,5)$ has $h=16/97$. The result is for paired five-factor PPT products with $d\ge3$. It does not address $d=2$, arbitrary unequal profiles, or the generally smaller separable overlap.
+\begin{thebibliography}{9}
+\bibitem{aud}
+K. Audenaert et al., Asymptotic relative entropy of entanglement, \emph{Phys. Rev. Lett.} 87 (2001), 217902, \href{https://doi.org/10.1103/PhysRevLett.87.217902}{doi:10.1103/PhysRevLett.87.217902}.
+\bibitem{first}
+X. Wang, The PPT relaxation for heterogeneous Werner products,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.23.0}{GitHub release v1.23.0} (2026).
+\bibitem{separated}
+X. Wang, Five exact PPT chambers for two separated pairs of Werner dimensions,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.29.0}{GitHub release v1.29.0} (2026).
+\end{thebibliography}
+\end{document}

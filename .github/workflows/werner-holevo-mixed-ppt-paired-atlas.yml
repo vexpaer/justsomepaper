@@ -1,0 +1,52 @@
+name: Werner-Holevo paired five-factor PPT atlas
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-paired-atlas/**'
+      - '.github/workflows/werner-holevo-mixed-ppt-paired-atlas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify all 18 chambers and 594 finite profiles by exact arithmetic
+        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-paired-atlas
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'sympy==1.14.0'
+          sha256sum -c SHA256SUMS
+          python3 verify_atlas.py
+          python3 evaluate.py --verify
+          mkdir release
+          cp paired-ppt-atlas.pdf release/
+          zip -q release/werner-holevo-three-copy-all-dimensions-v1.30.0-source.zip SHA256SUMS README.md PRIORITY.md paired-ppt-atlas.pdf paired-ppt-atlas.tex atlas.py verify_atlas.py evaluate.py finite-3-4.json replay-symbolic.log replay-full-sectors.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-paired-atlas
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-paired-atlas/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-paired-atlas
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.30.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" paired-ppt-atlas.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.30.0: complete paired five-factor PPT atlas" --notes "Exact PPT overlap on every (D,b,b,d,d) with D >= b >= d >= 3. Eighteen rational charts and 594 finite profiles, with symbolic positivity and independent full-sector certificates. No new Lean claim and no claim of a separable optimum."

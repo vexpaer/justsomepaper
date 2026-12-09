@@ -33,7 +33,7 @@ identities and the required positivity without relying on numerical
 optimization. The twelfth power has the same exact paired formula in every local
 dimension. At eleven and fourteen copies we prove sharp
 dimension-free overlap bounds of \(1/64\) and \(1/128\), and
-exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The odd-to-even transfer gives the same sharp overlap at sixteen and the paired formula for all sufficiently large dimensions. The unrestricted arbitrary-copy problem remains open.
+exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The odd-to-even transfer gives the same sharp overlap at sixteen and the paired formula for all sufficiently large dimensions. Stationary swap-sector certificates complete the large-dimension formulas through eighteen copies. The unrestricted arbitrary-copy problem remains open.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -1902,6 +1902,132 @@ The paired formula is also checked at 11 copies for \(d=6, 7, 8, 9, 10\).
 The paired formula is also checked at 13 copies for \(d=7\).
 The paired formula is also checked at 14 copies for \(d=6, 7\).
 Every fifteenth-power exact point transfers to power sixteen in the same dimension.
+\paragraph{Swap-sector tests from optimizer stationarity.}
+Let \(a,b\) attain the odd-copy optimum \(f\), and let
+\(P=P_-^{\otimes n}\). The positive operator
+\(W_b=(I\otimes\langle b|)P(I\otimes|b\rangle)\)
+has \(W_b a=fa\): its largest eigenvalue cannot exceed \(f\).
+The corresponding assertion holds for \(W_a b\).
+On two bundles let \(E_k\) be the sum of products of local
+symmetric and antisymmetric projections with exactly \(k\)
+antisymmetric sites. For \(s=AC,BC\), contracting the factor
+not acted on by \(E_{s,k}\) thus gives the exact identity
+\[
+ \operatorname{Tr}\rho P_{AB} E_{s,k}
+   = f\operatorname{Tr}\rho E_{s,k},
+\]
+where \(\rho\) is the Haar-averaged clone extension of the
+optimizing plane. The identity holds before averaging, and
+\(f\) is constant under changes of its orthonormal frame.
+Consequently, testing for \(f\ge c\) allows the scalar linear
+inequalities \(\operatorname{Tr}\rho(P_{AB}-c)E_{s,k}\ge0\).
+They are saturated on the paired benchmark \(f=c\).
+
+For even \(k\), the operator \(E_k\) is supported on the
+symmetric sector of the global swap. The symmetric part of
+the twirled orthogonal frame-pair density operator is half
+the twirled repeated-vector density operator. Indeed, on a
+logical qubit plane the two symmetric parts are \(G_2/6\)
+and \(G_2/3\), respectively. Therefore
+\[
+ \operatorname{Tr}\rho P_{AB}
+        (E_{BC,k}-2E_{AC,k})=0\qquad(k\text{ even}).
+\]
+These equalities can be supplied by both signs as scalar
+columns. Odd repeated-vector sectors vanish.
+Finally \(\operatorname{Tr}\rho P_{AB}P_{AC}=f^2\), from
+\(W_b^2 a=f^2a\). If a prior bound gives \(f\le U\), the
+interval-capped test \((U+c)f-Uc-
+\operatorname{Tr}\rho P_{AB}P_{AC}\ge0\) is legitimate
+under the same assumption \(f\ge c\), and is tight at \(f=c\).
+For seventeen copies at large dimensions one can take
+\(U=(1-1/d)\hsep(P_-^{\otimes16})\).
+
+\section{The seventeenth and eighteenth powers}
+\begin{theorem}
+The sharp dimension-free separable overlaps at seventeen
+and eighteen copies are both \(1/512\). For all sufficiently
+large \(d\),
+\[
+ \nu_\infty(\Phi_d^{\otimes17})
+  =\frac{256}{d^8(d-1)^9},\qquad
+ \nu_\infty(\Phi_d^{\otimes18})
+  =\frac{512}{d^9(d-1)^9}.
+\]
+The maximizing tester pairs in these large dimensions have
+the paired form, with an orthogonal singleton at seventeen.
+\end{theorem}
+
+\begin{proof}
+At seventeen copies let \(c=\beta^8/2\), where
+\(\beta=(d-1)/(2d)\). For a maximizing pair, oddness forces
+the two testers to be orthogonal. Otherwise removing the
+component of one parallel to the other would strictly
+increase its positive overlap. Changes of orthonormal basis
+in their two-plane preserve the objective, since the
+projected bilinear map is alternating. Apply the
+orthogonal-plane averaging and retain the hypothesis
+\(f\ge c\), which holds at a maximum by the paired lower
+bound. For all sufficiently large \(d\), the established
+sixteenth-copy result and the one-site bound give
+\[
+ f\le U=2\beta^9.
+\]
+In addition to the ordinary and complementary Gram tests,
+apply the nonnegative optimizer variance, the swap-sector
+stationarity tests and their even-sector equalities, and the
+interval-capped second-moment test. The spectral-stationarity
+argument is applied to the maximizing pair, not to arbitrary
+test vectors. This is enough for an upper-bound proof.
+
+At \(y=0\), the deposited rational identity writes \(c-f\)
+as a sum of these quantities and the compressed positive
+Gram tests, modulo the exact orthogonality and plane
+commutation equations. The verifier recomputes the
+coefficients, verifies strict block positivity and positive
+scalar weights, and checks rank \(2742\) in the
+\(2743\)-dimensional exact equality quotient. Thus it is
+an upper-bound certificate, not a numerical estimate.
+Block positivity can be replayed by nearest dyadic rounding:
+rounding each entry of the scaled block to an integer costs at
+most half a unit, so the operator norm error is at most half
+the block size. Exact fraction-free elimination on the rounded
+block minus its size times the identity suffices.
+The paired benchmark annihilates each coefficient column
+at nearby \(y\): the compressed block test compatibility
+is local; the optimizer variance vanishes; and the
+stationarity tests are tight because the paired testers
+are stationary, even before global optimality is known.
+For the last statement, with one tester fixed, its
+compressed operator factors over the eight paired units
+and the singleton. In each unit the chosen tester is
+an eigenvector at the attained value by the one- or
+two-copy maximum. The exact equality quotient varies
+continuously, by choosing a nonzero pivot of the
+orthogonality row at \(y=0\). The verified full-rank minor
+therefore stays nonzero near zero, and solving on that
+minor preserves strict positivity and all identities.
+This proves the stated eventual formula.
+
+The product of Bell pairs and an orthogonal singleton
+has overlap \(c\), tending to \(1/512\). Embedding
+testers isometrically into larger local dimensions
+shows that this limit also bounds all smaller dimensions.
+At equality, every positive Gram test and each positive
+scalar test has zero value; the full-rank equations fix
+the normalized orbit moments to the paired benchmark.
+The previously proved moment rigidity gives the odd
+optimizer classification. The one-site inequality
+then transfers both the formula and rigidity to power
+eighteen. No claim is made about unbounded copy counts
+or an unrestricted regularized formula.
+\end{proof}
+
+\paragraph{Additional exact finite-dimensional witnesses.}
+For power 11, the archived finite witnesses also certify the paired formula at \(d=11, 12, 13, 14\).
+For power 13, the archived finite witnesses also certify the paired formula at \(d=8\).
+The odd-to-even transfer gives the fourteenth-power formula at the same newly certified thirteenth-power dimensions.
+
 \begin{thebibliography}{9}\small
 \bibitem{WH}
 R. F. Werner and A. S. Holevo, Counterexample to an

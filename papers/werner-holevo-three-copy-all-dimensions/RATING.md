@@ -16,3 +16,5 @@ independent external validation and Lean are not claimed.
 See [proof](paper.tex), [priority](PRIORITY.md), and [certificate verifier](verify.py).
 
 The sixteen-copy extension, the general odd-to-even transfer and the tree/cycle graph-state subclass are additional results of the same project, not a separate O-class entry.
+
+The seventeenth/eighteenth-power expansion concerns the same historically important problem and does not introduce an additional O.W.L. entry.

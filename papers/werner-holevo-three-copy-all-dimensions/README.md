@@ -31,7 +31,7 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.13.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.13.0)
+- [v1.14.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.14.0)
 
 The seventh-power proof glues a finite window, a large-dimension
 tail, and twelve rational positivity charts across the entire gap.
@@ -74,6 +74,8 @@ higher copy counts or NPT distillability.
 | 14 | 1/128 | 128/[d^7(d−1)^7] |
 | 15 | 1/256 | 128/[d^7(d−1)^8] |
 | 16 | 1/256 | 256/[d^8(d−1)^8] |
+| 17 | 1/512 | 256/[d^8(d−1)^9] |
+| 18 | 1/512 | 512/[d^9(d−1)^9] |
 
 The overlap bounds hold in every dimension and are approached as d tends to infinity. The corresponding finite-dimensional norm formulas need not follow from those overlap bounds alone. The paired formula is not claimed for all copy counts or at unverified finite dimensions.
 
@@ -98,3 +100,16 @@ The one-site inequality propagates the paired value from any odd power to the ne
 Further exact finite certificates: (11 copies, d=6), (11 copies, d=7), (11 copies, d=8), (11 copies, d=9), (11 copies, d=10), (13 copies, d=7), (14 copies, d=6), (14 copies, d=7).
 
 An independent endpoint replay for sixteen copies uses an extra local marginal constraint for diagonal optimizers.
+
+The seventeenth-power certificate uses scalar constraints derived from stationarity of an optimizing pair in each swap sector. The odd-to-even transfer gives the eighteenth power. Exact rational verification is separate from the existing Lean core; no higher-power Lean claim is made.
+
+The new replay is:
+
+```sh
+python3 unpack_stationary_witnesses.py
+WHVERIFY_WORKERS=4 python3 verify_stream_odd_stationary.py 17 certificate17-0-twirl-stationary-structural.json.gz --rank
+```
+
+The stationary replay checks the raw rational coefficient equations, exact equality
+directions, rank, and strict Gram positivity. The archive also adds exact finite
+cases for power 11 at d=11,12,13,14 and for powers 13 and 14 at d=8.

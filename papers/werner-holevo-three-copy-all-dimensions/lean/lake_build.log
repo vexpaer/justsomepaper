@@ -1,18 +1,21 @@
-✔ [2/15] Built WHTensorNorm.RatBasic (2.1s)
-✔ [3/15] Built WHTensorNorm.ChannelAndBounds (2.8s)
-✔ [4/15] Built WHTensorNorm.HigherPowersAndTransfer (4.5s)
-✔ [5/15] Built WHTensorNorm.NetworkAndConcurrence (2.4s)
-✔ [6/15] Built WHTensorNorm.StructuredAllCopyAndBarriers (3.5s)
-✔ [7/15] Built WHTensorNorm.SupportFlagsAndAME (8.1s)
-✔ [8/15] Built WHTensorNorm.NineteenthPowerAndGraphRank (1.7s)
-✔ [9/15] Built WHTensorNorm.S3Orbits (28s)
-✔ [10/15] Built WHTensorNorm.BernsteinCertificates (596ms)
-✔ [11/15] Built WHTensorNorm.SevenCopyTail (924ms)
-✔ [12/15] Built WHTensorNorm.MixedDimensionProducts (20s)
-✔ [13/15] Built WHTensorNorm.MixedRigidity (1.6s)
-✔ [14/15] Built WHTensorNorm (219ms)
-Build completed successfully (15 jobs).
-=== AXIOM AUDIT ===
+=== lake clean && lake build ===
+✔ [2/16] Built WHTensorNorm.RatBasic (2.1s)
+✔ [3/16] Built WHTensorNorm.ChannelAndBounds (2.3s)
+✔ [4/16] Built WHTensorNorm.HigherPowersAndTransfer (4.5s)
+✔ [5/16] Built WHTensorNorm.NetworkAndConcurrence (3.2s)
+✔ [6/16] Built WHTensorNorm.StructuredAllCopyAndBarriers (3.3s)
+✔ [7/16] Built WHTensorNorm.SupportFlagsAndAME (8.5s)
+✔ [8/16] Built WHTensorNorm.NineteenthPowerAndGraphRank (1.9s)
+✔ [9/16] Built WHTensorNorm.S3Orbits (28s)
+✔ [10/16] Built WHTensorNorm.BernsteinCertificates (563ms)
+✔ [11/16] Built WHTensorNorm.SevenCopyTail (872ms)
+✔ [12/16] Built WHTensorNorm.MixedDimensionProducts (21s)
+✔ [13/16] Built WHTensorNorm.MixedRigidity (1.9s)
+✔ [14/16] Built WHTensorNorm.MixedFiveSix (7.2s)
+✔ [15/16] Built WHTensorNorm (210ms)
+Build completed successfully (16 jobs).
+BUILD_RC=0
+=== lake env lean Audit.lean ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
 'WHTensorNorm.S3.conjugacy_class_sizes' does not depend on any axioms
 'WHTensorNorm.S3.stdRep2x_hom' depends on axioms: [propext, Quot.sound]
@@ -188,3 +191,29 @@ Build completed successfully (15 jobs).
 'WHTensorNorm.qubit_quadruple_slice_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.qubit_quadruple_nonneg_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.mixed_nonuniqueness_symplectic_theorem' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.choi_mixed5_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.choi_mixed6_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_paired_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed6_paired_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_six_qubit_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_total_labels_7776' does not depend on any axioms
+'WHTensorNorm.mixed5_sorted_tuple_count_756' does not depend on any axioms
+'WHTensorNorm.mixed5_orbit_count_144' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.mixed5_newton_spectral_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_cert_upper_bound_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_inverse_gram_exact' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.localInvGramDenomY_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_benchmarks_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_m_matrix_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_neumann_tail_certification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_all_dimensions_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed6_trace_out_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_newton_zero_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_uniform_no_transition_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_strict_dim_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_bell_subspace_dim_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_rigidity_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed6_identical_tester_rank_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed6_rigidity_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.mixed5_six_qubit_recursive_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_RC=0

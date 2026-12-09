@@ -208,3 +208,30 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.qubit_quadruple_slice_equality
 #print axioms WHTensorNorm.qubit_quadruple_nonneg_equality_iff
 #print axioms WHTensorNorm.mixed_nonuniqueness_symplectic_theorem
+
+-- v1.22.0: Exact mixed five- and six-factor Werner–Holevo families & optimizer rigidity (mixed-five-six/)
+#print axioms WHTensorNorm.choi_mixed5_equivalence
+#print axioms WHTensorNorm.choi_mixed6_equivalence
+#print axioms WHTensorNorm.mixed5_paired_attainment
+#print axioms WHTensorNorm.mixed6_paired_attainment
+#print axioms WHTensorNorm.mixed5_six_qubit_boundary
+#print axioms WHTensorNorm.mixed5_total_labels_7776
+#print axioms WHTensorNorm.mixed5_sorted_tuple_count_756
+#print axioms WHTensorNorm.mixed5_orbit_count_144
+#print axioms WHTensorNorm.mixed5_newton_spectral_rescaled
+#print axioms WHTensorNorm.mixed5_cert_upper_bound_abstract
+#print axioms WHTensorNorm.mixed5_inverse_gram_exact
+#print axioms WHTensorNorm.localInvGramDenomY_pos
+#print axioms WHTensorNorm.mixed5_benchmarks_independent
+#print axioms WHTensorNorm.mixed5_m_matrix_positivity
+#print axioms WHTensorNorm.mixed5_neumann_tail_certification
+#print axioms WHTensorNorm.mixed5_all_dimensions_partition
+#print axioms WHTensorNorm.mixed6_trace_out_transfer
+#print axioms WHTensorNorm.mixed5_newton_zero_dichotomy
+#print axioms WHTensorNorm.mixed5_uniform_no_transition_contradiction
+#print axioms WHTensorNorm.mixed5_strict_dim_exclusion
+#print axioms WHTensorNorm.mixed5_bell_subspace_dim_le_one
+#print axioms WHTensorNorm.mixed5_rigidity_theorem
+#print axioms WHTensorNorm.mixed6_identical_tester_rank_forcing
+#print axioms WHTensorNorm.mixed6_rigidity_theorem
+#print axioms WHTensorNorm.mixed5_six_qubit_recursive_equality

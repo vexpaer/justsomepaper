@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Optimizer rigidity for mixed Werner--Holevo triples and quadruples}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\hs}{h_{\mathrm{sep}}}
+\title{Optimizer rigidity for mixed Werner--Holevo\\triples and quadruples}
+\author{Ximing Wang\\[-2pt]\small with AI assistance}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize all product-test optimizers of the exact
+unequal-dimension Werner--Holevo triple and quadruple. Outside
+the two-dimensional boundary cases, the triples have a shared
+maximally entangled pair and orthogonal vectors on the remaining
+site, while the quadruples have identical paired testers, up to phase.
+The allowed pairings are specified by the ordered dimensions. We
+give separate matrix and slice criteria in the two-dimensional
+boundary cases. The proof uses an unconditional spectral ray of
+the exact rational three-factor certificate.
+\end{abstract}
+
+\section{Triples}
+Let $P_k=(I-F_k)/2$ be the antisymmetric projector in local
+dimension $k$. The two tester bundles have the same factorization
+and pure product tests across the two bundles are unrestricted
+within each bundle. Singular values of the bipartite amplitude
+matrix of a maximally entangled pair of rank $r$ are all
+$1/\sqrt r$ on its support.
+
+\begin{theorem}\label{three}
+Let $a\ge b\ge c\ge2$ and $b\ge3$. All the optimizing
+tester pairs for $\hs(P_a\otimes P_b\otimes P_c)$, ignoring
+unobservable scalar phases, are given by a common rank-$b$
+maximally entangled vector on two sites, tensored with
+orthogonal unit vectors on the remaining site.
+If $c<b$, the entangled sites must be $a,b$.
+If $c=b$, any pair of sites is permitted.
+\end{theorem}
+\begin{proof}
+Write $u,v$ for optimal unit testers. The projector has odd
+bundle-swap parity. Since the optimum $(b-1)/(4b)$ is positive,
+projecting $v$ perpendicular to $u$ and renormalizing would
+strictly improve any pair with nonzero overlap. Thus $u,v$ are
+orthogonal. Let $L$ denote their two-dimensional complex span.
+
+Embed the third site in dimension $b$ and extend the
+first site to arbitrarily large finite dimension. Since the
+formula is unchanged by both operations, the embedded pair is
+optimal for each $(a',b,b)$, and the limiting coefficient
+vector of the three-replica proof is optimal. Denote
+$y=2/(b-1)$, so $0<y\le1$. In that uniform rational certificate
+there is a positive multiple of the Bernstein basis element
+$y^4$ multiplying the \emph{unconditional} spectral probe
+at the last site. This specific coefficient is present also at
+$b=3$, where $y=1$. The certificate is a sum of nonnegative
+Gram terms modulo equality rows. Optimality forces this probe
+to be zero. The site-exchange average makes this one probe
+the average of the unconditional probes at the two small sites.
+
+For clarity, on each small site the probe is, up to a strictly
+positive constant depending only on $b$, the Haar integral over
+unit $w\in L$ of
+\[
+\mathcal N(T_w)=(b+1)\Tr(T_w)\Tr(T_w^2)
+              -(\Tr T_w)^3-b\Tr(T_w^3),
+\]
+where $T_w$ is the one-site marginal of $|w\rangle\langle w|$.
+Indeed the probe uses $3\rho G$, the average of identical-copy
+three-replica testers of this form. The normalized permutation
+traces in the first, removed site contribute its normalized Gram
+moment but no compensating dimension-dependent prefactor:
+at the two small sites the normalization multiplies by $(y+2)^6$,
+and rescaling the polynomial witness contributes $y>0$.
+Before the limit the Haar integral is unaffected by embedding the
+first site or by twirling, since the spectrum of the tested marginal
+is unchanged. Thus the scalar-zero conclusion applies to the
+original logical plane, not merely to a limiting abstract relaxation.
+
+For eigenvalues $\lambda_j$ of a positive operator $T$,
+\[
+\mathcal N(T)=\sum_{r<s}(\lambda_r-\lambda_s)^2
+    (\Tr T-\lambda_r-\lambda_s)\ge0.
+\]
+If at least two eigenvalues are positive and any eigenvalue is zero,
+choosing a positive and a zero eigenvalue leaves a further strictly
+positive eigenvalue in the final factor, so the sum is strict.
+If all eigenvalues are positive, $b\ge3$ forces them to be equal.
+For trace-one marginals the only zeros are therefore pure states
+and $I_b/b$. The integral of this continuous nonnegative function
+is zero only if it vanishes for every $w\in L$. Connectedness
+then shows that each small site is \emph{always} pure or
+\emph{always} maximally mixed across the logical plane:
+its purity takes values only in $\{1,1/b\}$.
+
+If both small marginals are pure, then each tester is a fully
+product vector and the overlap is at most $1/8$, below the optimum.
+If just one small marginal is pure, every vector in $L$ is a product
+across that site's cut. The sum of two product tensors can
+be a product only if their factors on at least one side of the cut
+are proportional. Thus a basis of $L$ shares a factor on one
+side of the cut. If the shared factor were on the pure small site,
+both testers would have the same pure vector there and the
+antisymmetric overlap would be zero. Thus the factor on the
+other two sites is shared. The second small site's maximally mixed
+marginal forces the shared pair to be maximally entangled of rank $b$.
+
+Suppose both small marginals are maximally mixed throughout $L$.
+Let $A_S=\Tr(\rho^u_S\rho^v_S)$ be the overlap of the two reduced
+states on the subset $S$, with site labels $0,1,2$ and $0$
+the first site. Then $A_1=A_2=1/b$. For $i=1,2$, polarization of
+the constancy of the one-site marginal gives
+$\Tr_{\widehat i}|u\rangle\langle v|=0$.
+The squared Hilbert--Schmidt norm of this partial trace is
+$A_{\widehat i}$, by contraction of matrix entries. Hence
+$A_{01}=A_{02}=0$. Expanding the product of the three
+antisymmetric projectors gives
+\[
+ 8\hs = 1-A_0-2/b+A_{12}.
+\]
+Its optimal value is $2-2/b$ after multiplying by eight.
+Positivity of $A_0$ and $A_{12}\le1$ force
+$A_{12}=1$ and $A_0=0$. Two density matrices with overlap
+one are the same pure state; therefore both testers factor
+with a shared pure vector on sites $1,2$. It is maximally
+entangled, since its two marginals are $I_b/b$.
+
+If the original third dimension $c$ is less than $b$, its
+embedded marginal cannot be $I_b/b$, so it must be the pure
+site. The resulting choices are exactly those stated, and the
+usual paired calculation shows that all are attained.
+\end{proof}
+
+\section{Quadruples}
+\begin{theorem}
+Let $a\ge b\ge c\ge d\ge3$. Every optimizing tester pair for
+$\hs(P_a\otimes P_b\otimes P_c\otimes P_d)$ consists of the
+same vector up to scalar phase, and that vector is a product of two
+maximally entangled pairs of respective ranks $b,d$.
+One pair is between two of the first three sites of dimensions
+at least $b$ and the other is between the remaining site and the
+fourth site. If $c<b$, only the ordered pairing $(a,b),(c,d)$
+is possible.
+\end{theorem}
+\begin{proof}
+First suppose the testers are identical to a unit vector $x$.
+The preceding four-factor argument says that equality requires
+the marginal on the first three sites to be uniform on a
+$d$-dimensional subspace $L$ such that every orthogonal unit
+pair in $L$ optimizes the three-factor overlap.
+For every unit $w\in L$, choose an orthogonal unit partner in $L$
+and apply Theorem~\ref{three}. The vector $w$ then has exactly
+one pure local marginal, with the other two having purity $1/b$.
+That pure site is constant on the connected unit sphere of $L$.
+Ensuring equality for a fixed orthonormal basis of $L$ now forces
+a common Bell vector of rank $b$ on the non-pure sites and an
+arbitrary $d$-dimensional support on the remaining site.
+Purifying this uniformly mixed support against the fourth site
+gives the second Bell vector of rank $d$.
+
+Next let $x,z$ be arbitrary maximizing testers, and let
+$M=P_a\otimes P_b\otimes P_c\otimes P_d$.
+Assume for contradiction that they are not proportional.
+Change one phase so that $\langle x,z\rangle$ is real, and
+write $r=(x+z)/\|x+z\|$, $s=(x-z)/\|x-z\|$.
+The vectors $r,s$ are orthogonal. Polarization of the symmetric
+bilinear map $T(x,z)=M(x\otimes z)$ gives
+\[
+ 4T(x,z)=\|x+z\|^2 T(r,r)-\|x-z\|^2 T(s,s).
+\]
+The triangle inequality and the common diagonal upper bound are
+both equalities by the parallelogram identity. Both coefficients
+are positive, so both $r,s$ optimize on the diagonal and
+$T(r,r),T(s,s)$ are nonzero collinear vectors.
+
+For a paired tester, its projected vector is the product of the
+exterior squares of its two bipartite amplitude maps (up to
+nonzero scalar conventions). This follows directly by
+antisymmetrizing the two replica slots on each end of a pair:
+the resulting coefficients are the $2\times2$ minors.
+Each exterior square has Schmidt rank $\binom{k}{2}>1$,
+where $k\in\{b,d\}$ is the pair rank. Consequently outputs
+from different pairings cannot be collinear: one is a product
+across the first pairing's two-pair cut and the other is entangled
+across that same cut.
+
+Finally, two rank-at-least-three amplitude maps with proportional
+nonzero exterior squares are proportional themselves. To see
+this, each kernel is recovered as the set of $v$ whose wedges
+with all $w$ give zero. For $v$ outside the kernel the line of its
+image is the intersection of all image two-planes obtained by
+wedging it with other vectors; rank at least three ensures that
+intersection is exactly the line. Hence the two maps have
+pointwise proportional images, and linearity on vectors with
+independent images makes the scalar constant. For the same
+pairing, proportional outputs therefore force the input pair
+maps to agree up to scale on both pairs, so $r,s$ are
+proportional, again a contradiction. Thus the original testers
+are identical up to phase. All choices described in the theorem
+attain the bound.
+\end{proof}
+
+
+\section{The two-dimensional boundary cases}
+\begin{theorem}\label{qubitcase}
+For a triple with $b=c=2$, group the qubit sites into
+$K=\mathbb C^2\otimes\mathbb C^2$. In the standard product
+basis on $K$ set
+$J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ and $G_K=J\otimes J$.
+A unit tester pair $(u,v)$ is optimal if and only if there
+are orthogonal unit vectors $p,q$ in the first site for which
+$v\in\operatorname{span}\{p,q\}\otimes K$ and, up to phase,
+\[
+  u=((p q^{\mathsf T}-q p^{\mathsf T})\otimes G_K)\bar v .
+\]
+For a quadruple with $d=2$, let $Q=P_a\otimes P_b\otimes P_c$
+and write $u=u_0\otimes|0\rangle+u_1\otimes|1\rangle$,
+$v=v_0\otimes|0\rangle+v_1\otimes|1\rangle$.
+The following conditions characterize the optimizers:
+\begin{enumerate}
+\item $(\|u_0\|,\|u_1\|)=(\|v_1\|,\|v_0\|)$.
+\item Each nonzero cross pair $(u_0,v_1)$ and $(u_1,v_0)$
+becomes an optimal triple after normalization; use
+Theorem~\ref{three} or the preceding matrix criterion.
+\item If both projected cross tensors are nonzero,
+$Q(u_0\otimes v_1)$ and $-Q(u_1\otimes v_0)$ are positive
+real multiples of one another.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the triple, the last two antisymmetric factors amount to
+the rank-one projection with normalized symmetric amplitude
+matrix $G_K/2$. Thus the norm of the projected tester is
+the maximum absolute scalar overlap against $w\otimes\Omega$,
+where $w$ is a normalized skew tensor on the first site,
+and $\Omega$ has amplitude $G_K/2$. Write $W$ for the amplitude
+matrix of $w$. The scalar is
+$\frac12u^{\mathsf T}(\bar W\otimes G_K)v$.
+For any unit $p,q$ one has
+$|\langle w,p\otimes q\rangle|\le\|P_a(p\otimes q)\|
+\le1/\sqrt2$. Hence $\|W\|_\infty\le1/\sqrt2$,
+with equality only if $w$ is proportional to the normalized
+alternating tensor on some orthonormal $p,q$.
+The upper bound $1/(2\sqrt2)$ on the scalar is the square
+root of the optimum $1/8$. At equality $W$ must attain
+its largest allowed norm, so choose its phase such that
+$W=(p q^{\mathsf T}-q p^{\mathsf T})/\sqrt2$.
+The right singular subspace of $\bar W\otimes G_K$ for its
+largest singular value is $\operatorname{span}\{p,q\}\otimes K$.
+Equality in the scalar Cauchy--Schwarz bound now gives the
+formula for $u$. Conversely that formula makes the scalar
+attain the bound, since $G_K$ is real unitary.
+
+For the quadruple, contraction with the final singlet leaves
+$Q(u_0\otimes v_1-u_1\otimes v_0)/\sqrt2$.
+If $\gamma=\hs(Q)$ then its norm is bounded by
+$\sqrt{\gamma/2}(\|u_0\|\|v_1\|+\|u_1\|\|v_0\|)
+\le\sqrt{\gamma/2}$.
+The exact four-factor result has squared optimum $\gamma/2$.
+The three conditions are precisely equality in the last
+Cauchy--Schwarz bound, the two three-factor norm bounds, and the
+triangle inequality, respectively.
+\end{proof}
+
+\paragraph{Audit and scope.}
+The spectral ray is checked by \verb|check_rigidity_input.py|
+alongside the exact replay of the
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.19.0}{three-factor certificate}.
+The analytic four-factor reduction is in the
+\href{https://github.com/vexpaer/justsomepaper/tree/44baf6a2031df00d44842d1dd483b43df164e24f/papers/werner-holevo-three-copy-all-dimensions/mixed-four}{four-factor note}.
+No claim is made about a fifth mixed factor, arbitrary Schatten
+norms, or Lean.
+\end{document}

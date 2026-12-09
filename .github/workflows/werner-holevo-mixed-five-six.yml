@@ -1,0 +1,82 @@
+name: Exact mixed Werner-Holevo five and six factors
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-five-six/**'
+      - '.github/workflows/werner-holevo-mixed-five-six.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+concurrency:
+  group: werner-holevo-mixed-five-six-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently replay the exact proofs
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'numpy==2.2.2' 'sympy==1.13.3' 'python-flint==0.7.1'
+          path=papers/werner-holevo-three-copy-all-dimensions
+          python3 "$path/mixed-five-six/verify_mixed5_fixed.py"
+          pids=()
+          for shard in 0 1; do
+            WH_VERIFY=polynomial WH_SHARDS=2 WH_SHARD="$shard" \
+              python3 "$path/mixed-five-six/verify_mixed5_all.py" &
+            pids+=("$!")
+            WH_VERIFY=coverage WH_DIM_SHARDS=2 WH_DIM_SHARD="$shard" \
+              python3 "$path/mixed-five-six/verify_mixed5_all.py" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+      - name: Rebuild the proof and package its source
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-extra poppler-utils zip
+          cd papers/werner-holevo-three-copy-all-dimensions
+          tag=werner-holevo-three-copy-all-dimensions-v1.22.0
+          mkdir -p mixed-release mixed-five-six/rebuilt
+          (
+            cd mixed-five-six
+            pdftotext -f 1 -l 1 mixed-five-six.pdf - | grep -F 'Ximing Wang'
+            pdfinfo mixed-five-six.pdf | grep -E '^Author:[[:space:]]+Ximing Wang$'
+            pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rebuilt mixed-five-six.tex
+            pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rebuilt mixed-five-six.tex
+            pdftotext -f 1 -l 1 rebuilt/mixed-five-six.pdf - | grep -F 'Ximing Wang'
+          )
+          cp mixed-five-six/mixed-five-six.pdf mixed-release/
+          zip -q "mixed-release/$tag-mixed-five-six.zip" \
+            mixed-three/verify_mixed_three.py \
+            mixed-five-six/{README.md,PRIORITY.md,mixed-five-six.tex,verify_mixed5_fixed.py,verify_mixed5_all.py,mixed5-fixed-certificate.json,mixed5-all-certificate.json.gz}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-mixed-five-six
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-mixed-five-six
+      - name: Publish the exact supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.22.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" mixed-five-six.pdf "$tag-mixed-five-six.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.22.0: mixed five and six factors" --notes "Exact for every finite profile (a,b,b,b,d) and (a,b,b,b,d,e) with a >= b >= d >= e >= 2, including the optimizer characterization. Exact rational integer and interval coverage is included. This is not a claim for general unequal five or six factors and is not a new Lean result. Earlier releases remain unchanged."

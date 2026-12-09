@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Exact Werner--Holevo five- and six-factor norms with unequal dimensions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\hs}{h_{\mathrm{sep}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Exact Werner--Holevo five- and six-factor norms\\with three equal middle dimensions}
+\author{Ximing Wang\\[-2pt]\small with AI assistance}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An arbitrarily large local dimension need not increase the
+paired overlap for five antisymmetric Werner--Holevo factors.
+For every finite $a\ge b\ge d\ge2$ and dimensions $(a,b,b,b,d)$,
+the exact separable overlap is $(b-1)^2/(8b^2)$. For the six-factor profile
+$(a,b,b,b,d,e)$ with $2\le e\le d$, the exact value is
+$(b-1)^2(e-1)/(8b^2e)$. We also characterize the optimizers
+in these profiles. The proofs use finite rational replay, a
+polynomial interval proof in $2/(b-1)$, and an equality argument
+using conditioned one-site spectra. No claim is made for
+unrestricted five-factor dimension profiles.
+\end{abstract}
+
+\section{Statement}
+For the flip $F_k$ on two copies of $\mathbb C^k$ write
+$P_k=(I-F_k)/2$. The two tester bundles have the indicated local
+dimensions; $\hs$ is the supremum of the projector expectation
+against a product of unit vectors across the two bundles.
+Within each bundle the vector may be arbitrarily entangled.
+Set $\beta_k=(k-1)/(2k)$.
+\begin{theorem}\label{val}
+If $a\ge b\ge d\ge e\ge2$, then
+\[
+\hs(P_a\otimes P_b^{\otimes3}\otimes P_d)=\beta_b^2/2,\qquad
+\hs(P_a\otimes P_b^{\otimes3}\otimes P_d\otimes P_e)=\beta_b^2\beta_e .
+\]
+For the corresponding products of antisymmetric
+Werner--Holevo channels, the maximum output operator norms are,
+respectively,
+\[
+ \frac{4}{b^2(a-1)(b-1)(d-1)},\qquad
+ \frac{8}{b^2e(a-1)(b-1)(d-1)}.
+\]
+\end{theorem}
+For the lower bounds, pair two groups of sites using common
+maximally entangled vectors of ranks $b,b$ and leave an
+orthogonal singleton at five factors; at six factors,
+pair the singleton with the final site at rank $e$.
+A rank-$k$ maximally entangled pair contributes $\beta_k$.
+The Choi matrix of the channel in dimension $k$ is $2P_k/(k-1)$,
+giving the stated conversion to output norms.
+
+A factor of dimension two contributes exactly a multiplier $1/2$
+in separable overlap: contract it against its singlet, apply
+the triangle inequality and Cauchy--Schwarz to the two crosses,
+and take a product of the previous optimal pair and orthogonal
+qubit vectors for the reverse inequality. This treats $b=2$
+by removing the four small singlet factors. The following
+certificate proof assumes $b\ge3$. For the five-factor upper bound,
+it suffices by local isometry monotonicity to treat the envelope
+$(a,b,b,b,b)$, replacing $d$ by $b$. The predicted support and the
+paired lower bound are unchanged by this replacement.
+
+\section{Three-replica reduction for five factors}
+The five-factor projector has odd bundle-swap parity. Its
+positive maximum can be taken over orthogonal unit testers
+$u,v$, and every optimal pair must be orthogonal. On their
+two-dimensional logical plane, average the three-replica state
+$|u,v,v\rangle\langle u,v,v|$ by logical $U(2)$. The objective is unchanged
+because its two-replica antisymmetric input is unchanged up to
+a phase. Write $G$ for the full three-replica symmetric projector and
+$Q=(I+V_B^{\otimes5})/2$ for the Bob-symmetric projector,
+where $A=(01)$ and $B=(12)$ are the swaps of replica labels.
+On the logical tensor cube the average is $G/12+(Q-G)/3$,
+and it vanishes on the orthogonal complement.
+Now twirl physically at each site, average over the four equal
+sites and over entrywise conjugation. Let $\rho$ be the result.
+The coefficient constraints are $[G,\rho]=0$,
+$\Tr(V_A^{\otimes5}\rho)=0$, and
+$V_B^{\otimes5}\rho=\rho V_B^{\otimes5}=\rho$.
+The coefficients in the local $S_3^5$ permutation basis
+are real, invariant under simultaneous inversion, and
+constant over 144 orbits of these symmetries.
+
+Pass to $a\to\infty$ at fixed $b$. The overlap is nondecreasing
+in $a$ by local isometries. As in the three-factor proof
+\cite{triple}, multiply permutation coefficients by $(ab^4)^3$;
+the normalized coefficient vector is a tensor product of inverse
+local Gram matrices applied to the bounded unitary moment vector.
+The normalized local Gram entries are
+$d^{\#\mathrm{cyc}(p^{-1}q)-3}$, so the first matrix tends to
+the identity as $a\to\infty$ and the four others stay fixed.
+Thus a subsequence of maximizing coefficient vectors converges
+to a vector $\xi$ of limiting coefficients. All positive probes
+and equality constraints used in this proof are continuous along
+this limit.
+
+\paragraph{Positivity.}
+Use tensor products of the small untransposed and partial-transpose
+congruences from the three-factor paper \cite{triple}. For each
+site the untransposed three choices are the trivial/sign/standard
+columns of the regular representation of $S_3$. The partial-transpose
+choices are two scalar tests and the two-column test made from the
+maximally entangled contractions with replicas 1 and 2.
+First-site tables are evaluated at local parameter zero, and the
+last four at $y=2/(b-1)$. In addition use Alice partial transpose of
+$2(9\rho G-\rho)$, whose logical spin flip is $2(Q-G)$ prior to
+physical twirling. The coefficient operation for this positive lift
+is three times the sum of simultaneous permutation multiplications
+minus twice the original coefficients. All these probes are
+ordinary positive compressions or congruences, and none is presumed
+complete. The scalar spectral probes used below are valid after
+conditioning on rank-one Haar vectors on any chosen subset of
+other sites: the state $3\rho G$ is a mixture of identical-copy
+three-replica vector tests, so after conditioning the marginal
+$T$ of one retained site is positive and
+\[
+\mathcal N(T)=(b+1)\Tr(T)\Tr(T^2)-(\Tr T)^3-b\Tr(T^3)
+=\sum_{r<s}(\lambda_r-\lambda_s)^2(\Tr T-\lambda_r-\lambda_s)\ge0 .
+\]
+The trace of this inequality is a linear permutation probe on
+the three-replica extension. A conditioning average inserts the
+local symmetric projector up to a positive scalar.
+
+\section{Exact certificates}
+Put $t=y+2$ and let $C_0(p)=\boldsymbol 1_{p=1}$ at the largest
+site and $C_i(p)=t^{\#\mathrm{cyc}(p)}y^{3-\#\mathrm{cyc}(p)}$
+at the four smaller ones. For each orbit sum the expression
+\[
+ 16\prod_i C_i(p_i)-t^2\prod_i(C_i(p_i)-C_i(Ap_i)).
+\]
+Its expectation is $32 t^{14}(\beta_b^2/2-h)$, where $h$ denotes
+the limiting overlap. The commutator equality has 36 independent
+constant coefficient rows; the zero flip moment has orbit
+polynomial $\sum_{\boldsymbol p}\prod_i C_i(Ap_i)$.
+
+\paragraph{Exact replay at integers.}
+For $b=3,4,5,8,12,25$, the compact fixed certificate records
+105 physical rays and 37 equality rows per dimension.
+\texttt{verify\_mixed5\_fixed.py} independently reconstructs all
+coefficients of the exact 144-coordinate identity, solves the
+rational system, and checks every ray weight is strictly positive.
+For the other 1,992 integers $3\le b\le2000$, the all-dimension
+certificate selects a square basis from polynomial physical rays
+after the quotient described below.
+The verifier evaluates each polynomial at $y=2/(b-1)$,
+solves the small exact rational system, and again tests strict
+positivity. It explicitly tests coverage of every finite integer
+before the tail starts, using the six fixed replays for the
+designated exceptions. No finite sample is used as a substitute
+for coverage of the remaining infinite range.
+
+\paragraph{Polynomial quotient.}
+Reduce modulo the 36 static commutator rows.
+There are also two polynomial vectors of benchmark coefficients
+annihilating the objective, the equality rows and all selected
+rays. They arise from averaging the two distinct optimal
+pairing families under the equal-site permutations: either the
+largest site is the singleton, or it is paired. For a Bell pair
+between finite dimension-$b$ sites their two-site moment matrix
+is the local normalized permutation Gram matrix. Acting by both
+inverse Grams leaves a single inverse Gram. For a Bell pair
+between the largest site and one dimension-$b$ site, the largest
+inverse tends to the identity, and the pair coefficients after
+the other inverse are diagonal. For a singleton, its moment
+indicator is on $\{1,B\}$, followed by the local inverse Gram.
+After removing a common positive denominator the three inverse
+Gram class numerators (identity, transposition, cycle) are
+$4+4y-y^2,-2y-y^2,2y^2$. The benchmark vectors are
+independent at physical parameters: their normalized moments
+for the first-site swap $A$ are respectively $0$ and $1/b$.
+
+The data in \texttt{mixed5-all-certificate.json.gz} supplies
+polynomial rays obtained by congruence, followed by division by a
+positive scalar polynomial of the form
+$c\prod(y+r)$, where $c>0$ and $r\ge0$. This division is
+only used for $y>0$. The verifier reconstructs the candidate
+polynomial columns from the physical probe formula by exact
+degree-bounded interpolation in all orbit coordinates and tests
+their annihilation of the two benchmark vectors. There are
+106 test coordinates left after omitting two positions in
+the static quotient. A basis contains 105 positive rays and one
+free equality and is checked to be invertible on these selected
+coordinates. It therefore spans the entire two-benchmark
+annihilator in the static quotient, so equality on the
+106 tested coordinates implies the full orbit-vector equality.
+The resulting identity gives the claimed upper bound.
+
+\paragraph{The infinite tail.}
+On $0\le y\le1/1000$ use one common square basis $B(y)$ and
+a seed $z_{\rm lin}(y)$ obtained by linearly interpolating two
+exact endpoint representations of the objective $b(y)$.
+All seed ray weights are nonnegative, and the weights of the
+basis rays are strictly positive at both endpoints.
+Let $c$ be the interval center and let $D$ be the positive
+diagonal matrix with entries equal to the smaller endpoint
+weight for each basis ray, using a positive scale for its free
+equality coordinate. Write $r(y)$ for the objective minus the
+representation from the interpolated seed. Express
+\[
+ D^{-1}(B(c)^{-1}B(y)-I)D
+ \quad\text{and}\quad D^{-1}B(c)^{-1}r(y)
+\]
+in the Bernstein basis of the interval. The maximum absolute
+Bernstein coefficients give an entrywise nonnegative matrix
+majorant $H$ and a nonnegative vector majorant $e$.
+Exact rational solves verify that $(I-H)^{-1}\mathbf1$ is strictly
+positive and $0\le(I-H)^{-1}e<\mathbf1$ componentwise.
+The first inequality proves $\rho(H)<1$, by positive diagonal
+scaling. So the inverse Neumann series bounds the correction
+needed on the selected basis, in normalized coordinates, by
+$(I-H)^{-1}e$. All corrected ray weights remain strictly
+positive in the basis since the seed is everywhere at least
+its minimum endpoint value. This certifies the interval
+$0<y\le1/1000$, equivalently $b\ge2001$. All ingredients,
+selected coordinates, rational seeds, and dimensions are checked
+by \texttt{verify\_mixed5\_all.py}. Together the two replays
+prove the upper bound at every $b\ge3$.
+
+\paragraph{Transfer to six.}
+The six-factor projector has even global swap parity.
+Polarization of its symmetric bilinear map allows identical
+maximizing testers, as in the four-factor note \cite{four}.
+Tracing out the last site leaves a density matrix $\sigma$
+of rank at most $e$ on the first five. The last flip can be
+replaced by the first five simultaneous flips on identical
+testers, where it acts as $-1$ after the five-factor projector.
+The expectation therefore equals
+$\Tr[(P_a\otimes P_b^{\otimes4})(\sigma\otimes\sigma)]$.
+The eigenbasis diagonal terms vanish by antisymmetry, and the
+cross terms are bounded by the five-factor value. The result
+is at most $(\beta_b^2/2)(1-\Tr\sigma^2)
+\le\beta_b^2\beta_e$, with equality for the paired lower bound.
+
+\section{Equality at five}
+For $b\ge3$, a consequence of each positive basis certificate is that
+\emph{all} the one-site spectral probes on a dimension-$b$ site,
+conditioned on any subset of the other dimension-$b$ sites, vanish
+on optimal testers. To see this, the pairing benchmarks above
+annihilate these probes: the chosen site's marginal is pure if
+it is a singleton or if its Bell partner was projected, and
+otherwise it is $I_b/b$ (up to the trace factor).
+The 105 rays and 37 equality rows span their codimension-two
+annihilator at the fixed dimensions, and the same assertion holds
+by invertibility of the reduced square matrix throughout the tail.
+One may therefore subtract a sufficiently small positive
+multiple of any such probe from the objective identity and
+absorb the change into the existing basis, whose ray
+coefficients are all strictly positive. Pairing the resulting
+certificate with an optimal moment vector proves the assertion.
+
+Let $L$ be the logical plane of an optimal orthogonal pair.
+For every unit vector in $L$ and all nonzero outcomes of such
+conditioning, the marginal on the chosen small site is therefore
+pure or maximally mixed. This follows from the equality cases of
+$\mathcal N$: if two eigenvalues are positive and another is zero,
+one positive--zero pair leaves further positive mass; if all are
+positive, $b\ge3$ forces them equal. The parameters with nonzero
+conditioned vector form a connected set. Indeed replacing the
+conjugated conditioning parameters by independent complex
+variables makes the zero set a proper complex algebraic subset
+of a product of projective spaces. Its complement is connected;
+one can also join points by successively varying the individual
+coordinates through generic intermediates, avoiding the finitely
+many zeros on each nonconstant complex line. The conditioned
+marginal purity takes just the two separated values $1$ and
+$1/b$, so for each chosen site and conditioning pattern its
+type is constant.
+
+If a small site is already pure without conditioning, the
+two-dimensional product subspace argument of the earlier
+rigidity note \cite{rigidity} forces a shared vector on the
+other four sites: the alternative, a fixed pure vector on the
+singleton, would give zero antisymmetric overlap. Thus there is
+an orthogonal singleton and a shared four-site diagonal optimizer.
+The latter consists of two Bell pairs by the four-factor result.
+
+Otherwise all four small sites are initially maximally mixed.
+Suppose a purity transition first occurs at a small site $i$
+after conditioning on a nonempty set $S$ of small sites of
+minimal cardinality. Choose $j\in S$ and first condition on
+$S\setminus\{j\}$: all remaining small marginals are still
+maximally mixed. On projecting site $j$ the marginal on $i$ is
+pure for every nonzero resulting vector. The image of this
+linear contraction is a subspace of product vectors across the
+$i$ versus rest cut. In any such linear subspace all vectors
+share one of the two factors: two independent product
+vectors whose sum is a product must have a proportional factor,
+and comparison with those two vectors extends this assertion
+to the whole subspace. The common factor cannot be on $i$,
+since its parent marginal was maximally mixed. Thus the parent
+conditional vector factors as a pure pair on $i,j$ and a
+common rest vector. Both pair marginals are maximally mixed,
+so the pair is Bell.
+
+If $|S|>1$, undo one conditioning site $k\in S\setminus\{j\}$,
+holding the other outcomes fixed. The linear image of
+contraction at $k$ consists of product vectors across
+$(i,j)$ versus rest, with Bell factors on $(i,j)$.
+A linear space of square rank-$b$ maximally entangled
+amplitudes has dimension at most one: for two
+Hilbert--Schmidt orthogonal matrices in it, polarization of the
+uniform marginal forces their cross product to vanish, impossible
+for two invertible matrices. Therefore the Bell factor is fixed
+across the outcomes at $k$, and it was already a product factor
+before conditioning at $k$. Now conditioning just on $j$ and
+the remaining sites makes $i$ pure using fewer outcomes than
+$|S|$, a contradiction. Hence $|S|=1$. The same
+product-subspace argument over the logical plane itself shows
+that this Bell pair is shared by the two original testers.
+The remaining product is an optimal three-factor pair and
+is classified by the earlier result.
+
+Finally, if there is no purity transition for any conditioning
+pattern on the small sites, all such marginals are uniform.
+Sequential product-measurement tomography then gives a
+marginal $I/b^4$ on the four small sites for every logical unit
+vector: each conditional rank-one test has probability $1/b$.
+Hence every logical cross operator has zero partial trace onto
+any subset of the four small sites. The swap overlap of reductions
+of $u,v$ on a subset equals the squared Hilbert--Schmidt norm of
+this cross operator on the complementary subset, by contraction
+of matrix entries. Therefore all swap overlaps on subsets
+containing the largest site vanish. Those on smaller-site
+subsets equal $b^{-|S|}$, so the total five-projector expectation
+is $(1-1/b)^4/32$, strictly less than $\beta_b^2/2$.
+This contradiction completes the classification: all optimizers
+are shared rank-$b$ Bell pairs, two in number, with an orthogonal
+singleton. Any matching realizing the ranks is allowed in the
+envelope. In the original profile, if $d<b$, the site embedded
+from dimension $d$ cannot have full rank $b$ and is the singleton.
+
+\section{Equality at six}
+For $b\ge3$ and an identical tester, equality in the rank bound means that
+the five-site reduced state is uniform on a $e$-dimensional
+subspace such that every orthogonal pair in it optimizes the
+five-factor projector. Every unit vector in this subspace has
+two Bell pairs and a pure singleton by the previous section.
+Its pairing pattern is constant on the connected unit sphere:
+the single-site pure marginal picks the singleton, and the
+two pure two-site marginals pick the Bell pairs. Applying the
+five-factor equality statement to the pairs of an orthonormal
+basis forces common Bell factors across the subspace.
+Purification gives the third Bell pair, from the remaining
+site to the final factor of dimension $e$. The two Bell
+pairs in the first five factors have rank $b$ and the final one
+has rank $e$.
+
+For $e\ge3$, every optimizing tester pair is identical up to
+phase. If the testers were not proportional, polarization
+(after a phase change making the inner product real) would give
+distinct orthogonal identical-test maximizers with collinear
+projected outputs. Each such output is the tensor product of
+the exterior squares of the three pair-amplitude maps.
+Different pairings give different two-site product cuts of the
+output and cannot be collinear, since all exterior squares have
+Schmidt rank greater than one. Within the same pairing, each
+amplitude map is recovered up to scale from its exterior square
+at rank at least three, by the argument in \cite{rigidity}.
+This again rules out collinearity for orthogonal testers.
+When $e=2$, arbitrary optimizing pairs are described exactly
+by the singlet-slice criterion from \cite{rigidity}: the slice
+norm vectors match in opposite order, each nonzero normalized
+cross slice optimizes the five-factor problem just classified,
+and the two projected cross tensors with the minus included
+are positive real multiples if both are nonzero. The proof is
+unchanged, since it is equality in the two Cauchy--Schwarz
+bounds and the triangle inequality for singlet contraction.
+
+If $b=2$, the equality cases of both five and six factors
+are obtained by recursively applying the singlet-slice criterion
+to each of the qubit factors. The base is a single $P_a$,
+whose optimizing testers are orthogonal. Each recursion
+imposes equality of opposite slice norms, optimality of every
+nonzero normalized cross pair, and collinearity with the
+correct sign of the projected cross outputs when both are
+nonzero. These conditions are necessary and sufficient by
+the triangle and Cauchy--Schwarz equality cases.
+
+\section*{Scope and reproduction}
+Use the two exact replay scripts and the accompanying certificate
+data. Their numerical discovery programs are not part of the proof.
+The original Bell pairing is due to Werner and Holevo \cite{WH}.
+The homogeneous fifth/sixth norms are prior in this project.
+The new range is the unrestricted largest dimension at five
+factors (and the variable last dimension at six) with the
+three equal middle dimensions. The five-factor result does not
+cover all heterogeneous dimension profiles. No claim of
+Lean verification or external referee review is made.
+
+\begin{thebibliography}{9}
+\bibitem{WH} R. F. Werner and A. S. Holevo.
+Counterexample to an additivity conjecture for output purity
+of quantum channels. \emph{J. Math. Phys.} 43, 4353--4357 (2002).
+\href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\bibitem{triple} X. Wang. The exact three-factor Werner--Holevo
+norm in unequal dimensions (2026).
+\href{https://github.com/vexpaer/justsomepaper/releases/download/werner-holevo-three-copy-all-dimensions-v1.21.0/mixed-three.pdf}{Proof}.
+\bibitem{four} X. Wang. The exact four-factor Werner--Holevo
+norm in unequal dimensions (2026).
+\href{https://github.com/vexpaer/justsomepaper/releases/download/werner-holevo-three-copy-all-dimensions-v1.21.0/mixed-four.pdf}{Proof}.
+\bibitem{rigidity} X. Wang. Optimizer rigidity for mixed
+Werner--Holevo triples and quadruples (2026).
+\href{https://github.com/vexpaer/justsomepaper/releases/download/werner-holevo-three-copy-all-dimensions-v1.21.0/mixed-rigidity.pdf}{Proof}.
+\end{thebibliography}
+\end{document}

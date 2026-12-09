@@ -109,6 +109,8 @@ These extensions use strict rational certificate replay, not new Lean coverage.
 
 The v1.19.0–v1.28.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidity/`, `mixed-five-six/`, `mixed-ppt-heterogeneous/`, `mixed-fourth-qutrit/`, `mixed-fourth-ququart/`, `mixed-unequal-optimizer-rigidity/`, `mixed-fourth-dimension-five/`, `mixed-fourth-dimension-six/`) are now covered in the [standalone Lean 4.33.1 core backbone](lean/README.md) (synced through v1.28.0; the large rational Python/FLINT certificate replays remain outside Lean). These supplements do not give an unrestricted higher mixed-copy formula.
 
+[v1.29.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.29.0): the [five exact PPT chambers](mixed-ppt-five-chambers/) supplement proves the PPT optimum and PPT relative entropy for every `(D,b,b,d,d)` with `D >= b >= d^2`, `d >= 3`. Two new branches fill the former `D < b*d^2` gap in this regime. Exact symbolic rational verification; no new Lean claim and no separable formula is asserted.
+
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas
 
 | Power | Sharp dimension-free overlap | Exact maximum-output norm for all sufficiently large d |

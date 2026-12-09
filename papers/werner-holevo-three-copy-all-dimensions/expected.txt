@@ -8,5 +8,11 @@ y=2/3: exact all-orbit Gram identity verified
 y=1/2: exact all-orbit Gram identity verified
 Seven-copy tail: exact compatibility and positivity for all d >= 3900.
 Seven-copy finite window: exact certificates for every d from 4 to 50.
+Seven-copy middle: 12 certified positivity charts, no dimension gap.
+9-copy y=0: independently verified 364 exact identities and 294 positive rational blocks
 10-copy y=0: independently verified 113 exact identities and 197 positive rational blocks
+Ten-copy tail: exact anchor rank 112.
+Ten-copy tail: exact polynomial compatibility.
+Nine-copy tail: exact anchor rank 363.
+Nine-copy tail: exact polynomial compatibility.
 Eight-copy certificate: 57 exact polynomial identities and 1751 positive-semidefinite rational Gram matrices verified.

@@ -6,7 +6,7 @@ independent external validation and Lean are not claimed.
 | Dimension | Score | Evidence |
 | --- | ---: | --- |
 | Difficulty | 24 | Exact uniform control of a tensor power in the canonical nonmultiplicativity family, via a highly degenerate, symmetry-reduced positive-extension problem. |
-| Originality | 24 | Exact third through sixth and eighth maximum output operator norms in all dimensions, via sharp finite symmetric extensions, including sharp seven- and ten-copy limits and a sharper seven-copy tail. |
+| Originality | 24 | Exact maximum output operator norms through eight copies in all dimensions, and sharp nine- and ten-copy limits via exact rational Gram certificates. |
 | Importance | 17 | Resolves a natural higher-power benchmark for the historically original channel counterexample, rather than a generic numerical bound. |
 | Reach | 15 | All dimensions, with analytic equivariance reduction and reusable exact parameterized certificate method. Does not settle all copy counts. |
 | Research history | 10 | Canonical 2002 output purity counterexample and the sustained channel additivity and antisymmetric-overlap literature. |

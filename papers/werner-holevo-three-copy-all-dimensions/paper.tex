@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Werner--Holevo Tensor-Power Norms\\ and Sharp Seven- and Ten-Copy Limits}
+\title{Exact Werner--Holevo Tensor-Power Norms\\ Through Eight Copies and Sharp Nine- and Ten-Copy Limits}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -34,9 +34,12 @@ symmetric powers of two-dimensional tests. The sixth-power answer
 is \(8/[d^3(d-1)^3]\), combining this reduction with full
 bosonic symmetry. The same method also settles the eighth power,
 with exact value \(16/[d^4(d-1)^4]\). For seven copies we prove
-a sharp dimension-free bound, exact norms in every dimension from 4 through 50, and the exact formula for every dimension at least 3,900.
-For ten copies the sharp dimension-free product overlap is (1/32),
-attained in the dimension limit.
+the exact same paired formula in all dimensions, by joining a
+finite window and a tail with positive rational Gram charts.
+The maximum output operator norms are thus known exactly through
+eight copies. For nine and ten copies the sharp dimension-free
+product overlap is \(1/32\), attained in the dimension limit.
+The paired formula is exact for both in all sufficiently large dimensions.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -608,6 +611,40 @@ The entire computed witness proves the stated upper bound for
 every integer dimension in the range, matching the paired lower bound.
 \end{proof}
 
+\section{Closing the seven-copy finite-dimension gap}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ \hsep(P_{-;d}^{\otimes7})=\frac{(d-1)^3}{16d^3},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes7})=\frac{8}{d^3(d-1)^4}.
+\]
+\end{theorem}
+\begin{proof}
+The dimensions 2 and 3 follow respectively from the singlet and
+the prior qutrit all-power formula. The fixed witnesses cover
+\(4\le d\le50\); the tail covers \(d\ge3900\).
+For the intervening dimensions the source provides twelve exact
+rational charts that tile the whole parameter interval
+\(2/3899\le y\le2/49\). In a chart, write \(y=c+t x\) with
+\(-1\le x\le1\). The baseline Gram blocks are the affine
+interpolants of two specified positive rational endpoint matrices.
+They are uniformly bounded below by a positive rational floor in
+the given relative congruence basis. In pivot coordinates the residual is a polynomial \(r(x)\) and
+the coefficient minor is \(J(x)\). An approximate inverse \(R\)
+is proposed and rationalized. The checker computes entrywise
+coefficient bounds \(M,b\) for \(|I-RJ(x)|\) and \(|Rr(x)|\)
+using \(|x|\le1\), all in exact arithmetic. Neither a numerical
+inverse nor a numerical test of positivity is a proof premise.
+It verifies \(Mu+b<u\) for the supplied positive rational vector
+\(u\), and bounds the corresponding Gram-error row sums below
+the floor. Thus the unique pivot correction is valid and preserves
+strict positivity throughout the chart by the same Neumann
+argument as for the tail. The same nonzero left-null polynomial
+supplies compatibility of all 154 equations, not only the pivot
+rows. The paired lower bound applies in every dimension.
+\end{proof}
+
 \section{Eighth power}
 \begin{theorem}
 For every integer \(d\ge2\),
@@ -638,6 +675,33 @@ only when the remaining pivot row is identically zero. Thus the
 rational Gram matrices are proved positive semidefinite, including
 the singular ones. On taking the orbit sum, (7) bounds the overlap
 above by \(1/(g+1)^4\), attained by the four pairs.
+\end{proof}
+
+\section{The sharp nine-copy dimension-free bound}
+\begin{theorem}
+For the nine-copy antisymmetric projector,
+\[
+ \sup_{d\ge2}\hsep(P_{-;d}^{\otimes9})
+ =\lim_{d\to\infty}\hsep(P_{-;d}^{\otimes9})
+ =\frac1{32}.
+\]
+Equivalently,
+\(\lim_{d\to\infty}(d-1)^9\nu_\infty(\Phi_d^{\otimes9})=16\).
+\end{theorem}
+\begin{proof}
+Four Bell pairs and an orthogonal singleton attain
+\(((d-1)/(2d))^4/2\), tending to \(1/32\).
+Use the two-Bob bosonic extension and the three transpose classes
+as for the seventh power. At \(y=0\), the exact Gram identity
+has prefactor \(2^{36}(g+1)^4\) on the Gram trace sum and
+right-hand side \(g^9(256T_O-(g+1)^4U_O)\).
+The supplied checker independently verifies all 364 orbit
+identities and the positivity of 294 rational Gram blocks.
+Normalize the permutation coefficients by \(d^{27}\) and take
+a convergent subsequence as in the seven-copy argument.
+At the endpoint the certificate bounds the normalized overlap
+by \(1/[2(g+1)^4]=1/32\). Monotone local embedding proves
+the same upper bound at every finite dimension.
 \end{proof}
 
 \section{The sharp ten-copy dimension-free bound}
@@ -677,6 +741,80 @@ embedding makes the finite-dimensional overlap nondecreasing in
 \(d\), so this also bounds each finite-dimensional overlap.
 This coefficient identity at \(y=0\) alone does not prove that the
 paired lower bound is optimal at any other parameter.
+\end{proof}
+
+\section{The ten-copy formula in all sufficiently large dimensions}
+\begin{theorem}
+There is a finite integer \(D\) such that, for every integer \(d\ge D\),
+\[
+ \hsep(P_{-;d}^{\otimes10})=\frac{(d-1)^5}{32d^5},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes10})=\frac{32}{d^5(d-1)^5}.
+\]
+\end{theorem}
+\begin{proof}
+The lower bound is the five-pair construction. Parameterize the
+compressions as \(K_\ell(g)\), whose entries are integer multiples
+of specified nonnegative powers of \(g\); the compressions at
+\(g=1\) are the certified endpoint ones. Write the ten-copy
+certificate equations as \(A(y)x=b(y)\), with a common constant
+normalization absorbed in \(b\). The right-hand side is polynomial:
+each factor of the trace polynomial has a factor \(g+1\), so the
+division of \(T_O\) by \((g+1)^5\) is exact.
+Let \(t=y+2\) and take the degree-two common numerator of the
+inverse of the reduced permutation Gram matrix \(L(y)\):
+\[
+ V_{pq}=2(t-2y)+\operatorname{sgn}(p^{-1}q)(t+y)(t+2y)
+       +2\chi_{\mathrm{std}}(p^{-1}q)(t+2y)(t-2y).
+\]
+The character \(\chi_{\mathrm{std}}\) takes values \(2,0,-1\) on
+the identity, transpositions, and three-cycles. This formula follows
+from the three eigenvalues of \(L\) displayed above, after
+clearing their common denominator. For an orbit representative
+\((p_1,\ldots,p_{10})\), define
+\[
+ w_O(y)=\sum_M\prod_{\{i,j\}\in M} V_{p_i p_j}(y),
+\]
+summing over the 945 perfect matchings, with no singleton. It is
+constant on the fully bosonic orbit and has degree at most 10.
+The identity coordinate is nonzero at zero. Exact interpolation
+verifies \(w^TA=0\) and \(w^Tb=0\); the checker also verifies
+rank 112 at zero by modular elimination on the integer coefficient
+matrix. Hence a 112-square minor is nonsingular at zero and stays
+nonsingular in a neighborhood. Freeze all nonpivot Gram entries at
+their values in the endpoint certificate and solve the pivot rows
+continuously. The nonvanishing left null ensures that the remaining
+row holds, and the endpoint Gram matrices are strictly positive
+definite, so all corrected matrices stay positive in a possibly
+smaller neighborhood. This proves the exact upper bound for all
+sufficiently large \(d=1+2/y\). No explicit threshold is asserted.
+\end{proof}
+
+\section{The nine-copy formula in all sufficiently large dimensions}
+\begin{theorem}
+There is a finite integer \(D'\) such that for every integer \(d\ge D'\),
+\[
+ \hsep(P_{-;d}^{\otimes9})=\frac{(d-1)^4}{32d^4},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes9})=\frac{16}{d^4(d-1)^5}.
+\]
+\end{theorem}
+\begin{proof}
+The lower bound is attained by four pairs and an orthogonal
+singleton. On the upper-bound side the certificate equations
+have 364 orbit rows and rank 363 at \(y=0\), checked by modular
+elimination on the integer anchor matrix. The common left null
+is the sum over all four-pair and one-singleton matchings of
+the product of the four paired \(V\)-entries and the singleton
+factor \(V_{p_k,e}+V_{p_k,b}\), with the notation of the
+ten-copy argument. There are 945 terms and degree at most
+10. The exact checker verifies the polynomial compatibility
+with both the compression columns and the right-hand side,
+and nonvanishing at zero. The endpoint Gram matrices are strict,
+so the same nonsingular-minor and continuity argument as in the
+ten-copy proof preserves both the equations and positivity for
+all sufficiently small positive \(y\). No exactness at all
+remaining finite dimensions is claimed.
 \end{proof}
 
 \section{A uniform bound for bipartite-source network states}

@@ -96,3 +96,13 @@ sharp dimension limit in the sources checked. The five-pair lower
 bound itself follows from the 2002 construction. This version does
 not claim the paired formula for general finite dimensions at ten
 copies, a result for nine copies, or the regularized all-copy norm.
+
+Version 1.8.0 closes the remaining seventh-power dimension gap
+with exact rational positivity charts. It proves the sharp
+nine-copy dimension-free overlap of 1/32. Searches combining
+*ninth tensor power*, *nine copies*, the channel name and the
+antisymmetric product overlap did not locate that dimension limit.
+The polynomial continuation proves the exact paired formula for
+all sufficiently large dimensions for the ninth and tenth powers.
+This does not solve arbitrary finite dimensions for those powers
+or regularized all-copy multiplicativity.

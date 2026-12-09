@@ -10,9 +10,9 @@ def check(file,n,want=None):
  y=Q(raw['y'])
  assert 0<=y<=Q(2,3) and (want is None or y==want)
  g=1+y; p,q=y.numerator,y.denominator
- assert n in (7,10)
+ assert n in (7,9,10)
  keys,hist,tags,ind=index(n,n==10)
- assert len(tags)=={7:154,10:113}[n]
+ assert len(tags)=={7:154,9:364,10:113}[n]
  c=[(g+1)**cyc(r)*y**(3-cyc(r)) for r in P];f=[x-c[IX[mul(A,r)]] for x,r in zip(c,P)]
  T=[Q(0)]*len(tags);U=[Q(0)]*len(tags)
  for v in hist:

@@ -148,6 +148,9 @@ for F in W:
  start+=l
 assert start==len(zfull)
 print(f"Seven-copy tail: exact compatibility and positivity for all d >= {d}.")
+import check_mid7
+check_mid7.AA,check_mid7.BB,check_mid7.groups=AA,BB,groups
+replay_mid=check_mid7.replay_mid
 from concurrent.futures import ProcessPoolExecutor
 import os, sys
 def _homogenize(X,p,q):
@@ -196,3 +199,5 @@ if __name__=='__main__':
  with ProcessPoolExecutor(min(4,os.cpu_count() or 1)) as pool:
   results=list(pool.map(_finite_check,ds))
  print(f"Seven-copy finite window: exact certificates for every d from {min(results)} to {max(results)}.")
+
+ replay_mid((Fraction(2,d-1),Fraction(2,49)))

@@ -91,7 +91,7 @@ jobs:
           path: dist
       - name: Publish release
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag=shiu-lau-conjecture-5-1-k22n-v1.0.0

@@ -8,7 +8,7 @@ namespace QutritWernerHolevo
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
 
-def adjCoord (i : Fin 8) : H3 →ₗ[ℂ] ℂ where
+noncomputable def adjCoord (i : Fin 8) : H3 →ₗ[ℂ] ℂ where
   toFun A := Matrix.trace (orthoHerm i*A)
   map_add' A B := by rw [Matrix.mul_add,Matrix.trace_add]
   map_smul' r A := by simp [Matrix.mul_smul,Matrix.trace_smul]
@@ -24,6 +24,7 @@ theorem adjCoord_conj (U : U3) (A : H3) (i : Fin 8) :
     adjCoord i (u3Conj U A)=∑ j : Fin 8, (adjRep U i j:ℂ)*adjCoord j A := by
   have h := u3Conj_trace_pair U (u3Conj U⁻¹ (orthoHerm i)) A
   rw [← u3Conj_comp,mul_inv_cancel,u3Conj_one] at h
+  simp only [adjCoord_apply]
   rw [h,adjEntry_expand U⁻¹ i,Matrix.sum_mul,Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro j _
@@ -57,6 +58,16 @@ theorem adjRep3_entry (U : U3) (p q : AdjTriple) :
     adjRep3 U p q=adjRep U p.1 q.1*
       (adjRep U p.2.1 q.2.1*adjRep U p.2.2 q.2.2) := rfl
 
+private theorem sum_reverse_three (f : Fin 8 → Fin 8 → Fin 8 → ℂ) :
+    (∑ i,∑ j,∑ k,f i j k) = ∑ k,∑ j,∑ i,f i j k := by
+  calc
+    _ = ∑ j,∑ i,∑ k,f i j k := Finset.sum_comm
+    _ = ∑ j,∑ k,∑ i,f i j k := by
+      apply Finset.sum_congr rfl
+      intro j _
+      exact Finset.sum_comm
+    _ = _ := Finset.sum_comm
+
 /-- The fixed tensor really defines a conjugation-invariant complex
 trilinear form on the full matrix algebra. -/
 theorem adjCubic_invariant (v : AdjTriple → ℝ) (hv : RepFixed adjRep3 v) :
@@ -77,14 +88,23 @@ theorem adjCubic_invariant (v : AdjTriple → ℝ) (hv : RepFixed adjRep3 v) :
       adjCoord q.1 A*adjCoord q.2.1 B*adjCoord q.2.2 C := by
         apply Finset.sum_congr rfl
         intro p _
-        simp only [Finset.mul_sum,Finset.sum_mul,Fintype.sum_prod_type,adjRep3_entry,Complex.ofReal_mul]
-        apply Finset.sum_congr rfl
-        intro i _
-        apply Finset.sum_congr rfl
-        intro j _
-        apply Finset.sum_congr rfl
-        intro k _
-        ring
+        let f := fun i j k : Fin 8 =>
+          (v p:ℂ)*((adjRep U p.1 i:ℂ)*adjCoord i A)*
+            ((adjRep U p.2.1 j:ℂ)*adjCoord j B)*
+            ((adjRep U p.2.2 k:ℂ)*adjCoord k C)
+        calc
+          _ = ∑ k,∑ j,∑ i,f i j k := by
+            simp only [f,Finset.mul_sum,Finset.sum_mul]
+          _ = ∑ i,∑ j,∑ k,f i j k := (sum_reverse_three f).symm
+          _ = _ := by
+            simp only [Fintype.sum_prod_type,adjRep3_entry,Complex.ofReal_mul,f]
+            apply Finset.sum_congr rfl
+            intro i _
+            apply Finset.sum_congr rfl
+            intro j _
+            apply Finset.sum_congr rfl
+            intro k _
+            ring
     _ = ∑ q : AdjTriple,∑ p : AdjTriple,
       (adjRep3 U p q:ℂ)*(v p:ℂ)*
       adjCoord q.1 A*adjCoord q.2.1 B*adjCoord q.2.2 C := Finset.sum_comm
@@ -104,8 +124,10 @@ theorem traceCycle_reverse (i j k : Fin 8) :
   unfold traceCycle
   rw [← Matrix.trace_conjTranspose,Matrix.conjTranspose_mul,Matrix.conjTranspose_mul,
     orthoHerm_hermitian,orthoHerm_hermitian,orthoHerm_hermitian]
-  rw [Matrix.trace_mul_comm]
-  simp only [Matrix.mul_assoc]
+  calc
+    _ = (orthoHerm i * (orthoHerm k * orthoHerm j)).trace := by rw [Matrix.mul_assoc]
+    _ = ((orthoHerm k * orthoHerm j) * orthoHerm i).trace := Matrix.trace_mul_comm _ _
+    _ = _ := by rw [Matrix.mul_assoc]
 
 /-- Actual invariant tensors in the cube of the real adjoint action lie
 in the real span of the two trace cycles. The infinitesimal condition is
@@ -140,14 +162,21 @@ theorem traceCycle_transform (U : U3) (p : AdjTriple) :
   rw [adjEntry_expand U i,adjEntry_expand U j,adjEntry_expand U k] at h
   simp only [Matrix.sum_mul,Matrix.mul_sum,Matrix.trace_sum,Matrix.smul_mul,
     Matrix.mul_smul,Matrix.trace_smul,smul_eq_mul] at h
-  simp only [Fintype.sum_prod_type,adjRep3_entry,traceCycle,Complex.ofReal_mul]
-  convert h using 1
+  simp only [Fintype.sum_prod_type,adjRep3_entry,traceCycle,Complex.ofReal_mul,adjRep_apply]
+  simp only [Finset.mul_sum] at h
+  rw [← h]
+  let f := fun a b c : Fin 8 =>
+    (adjEntry U a i:ℂ)*((adjEntry U b j:ℂ)*(adjEntry U c k:ℂ))*
+      Matrix.trace (orthoHerm a*orthoHerm b*orthoHerm c)
+  change (∑ a,∑ b,∑ c,f a b c) = _
+  rw [sum_reverse_three f]
   apply Finset.sum_congr rfl
-  intro a _
+  intro c _
   apply Finset.sum_congr rfl
   intro b _
   apply Finset.sum_congr rfl
-  intro c _
+  intro a _
+  dsimp [f]
   ring
 
 theorem traceCycleRe_fixed : RepFixed adjRep3 traceCycleRe := by

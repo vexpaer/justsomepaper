@@ -192,7 +192,7 @@ theorem actualSiteGram_marginals (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
       simpa using hscalar a a
     rw [show (∑ a : Fin 3,secondMarginal G a a)=∑ _ : Fin 3,secondMarginal G 0 0 from Finset.sum_congr rfl (fun a _ => hd a)] at h
     norm_num [Fin.sum_univ_three] at h
-    linear_combination h/3
+    exact h
   refine ⟨hfirst,?_⟩
   ext a b
   rw [hscalar,hdiag]

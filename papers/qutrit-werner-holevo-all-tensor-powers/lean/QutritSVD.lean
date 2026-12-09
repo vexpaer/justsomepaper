@@ -15,7 +15,7 @@ theorem real_dot_eq_zero (x : Fin 8 → ℝ) (h : x ⬝ᵥ x=0) : x=0 := by
     simpa only [dotProduct,pow_two] using h
   have hp := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (x j))).mp h'
     i (Finset.mem_univ i)
-  exact pow_eq_zero hp
+  nlinarith only [hp, sq_nonneg (x i)]
 
 theorem real_mulVec_pair (H : R8Matrix) (x y : Fin 8 → ℝ) :
     (H *ᵥ x) ⬝ᵥ (H *ᵥ y)=x ⬝ᵥ ((Hᵀ*H) *ᵥ y) := by
@@ -33,7 +33,7 @@ coefficient space, including zero singular values. The left singular
 vectors for the nonzero eigenvalues are extended to a full basis. -/
 theorem real_svd_eight (H : R8Matrix) :
     ∃ L R : R8Matrix, ∃ s : Fin 8 → ℝ,
-      (∀ i,0≤s i) ∧ Lᵀ*L=1 ∧ L*Lᵀ=1 ∧ Rᵀ*R=1 ∧ R*Rᵀ=1 ∧
+      (∀ i,0≤ s i) ∧ Lᵀ*L=1 ∧ L*Lᵀ=1 ∧ Rᵀ*R=1 ∧ R*Rᵀ=1 ∧
       H=L*Matrix.diagonal s*Rᵀ := by
   let B := Hᵀ*H
   have hp : B.PosSemidef := by
@@ -42,21 +42,21 @@ theorem real_svd_eight (H : R8Matrix) :
   let hB := hp.isHermitian
   let V := hB.eigenvectorBasis
   let v : Fin 8 → Fin 8 → ℝ := fun i => WithLp.ofLp (V i)
-  let λ := hB.eigenvalues
-  let s : Fin 8 → ℝ := fun i => Real.sqrt (λ i)
-  have hl (i : Fin 8) : 0≤λ i := hp.eigenvalues_nonneg i
-  have hs (i : Fin 8) : s i^2=λ i := Real.sq_sqrt (hl i)
-  have he (i : Fin 8) : B *ᵥ v i=λ i • v i := by
+  let evals := hB.eigenvalues
+  let s : Fin 8 → ℝ := fun i => Real.sqrt (evals i)
+  have hl (i : Fin 8) : 0≤ evals i := hp.eigenvalues_nonneg i
+  have hs (i : Fin 8) : s i^2=evals i := Real.sq_sqrt (hl i)
+  have he (i : Fin 8) : B *ᵥ v i=evals i • v i := by
     exact hB.mulVec_eigenvectorBasis i
   have hdot (i j : Fin 8) : (H *ᵥ v i) ⬝ᵥ (H *ᵥ v j)=
-      if i=j then λ j else 0 := by
+      if i=j then evals j else 0 := by
     rw [real_mulVec_pair]
     change v i ⬝ᵥ (B *ᵥ v j)=_
     rw [he, dotProduct_smul,real_basis_dot V]
     by_cases hij : i=j <;> simp [hij,smul_eq_mul]
   let u : Fin 8 → EuclideanSpace ℝ (Fin 8) :=
     fun i => WithLp.toLp 2 ((s i)⁻¹ • (H *ᵥ v i))
-  let I : Set (Fin 8) := {i | 0<λ i}
+  let I : Set (Fin 8) := {i | 0<evals i}
   have hu : Orthonormal ℝ (I.domRestrict u) := by
     rw [orthonormal_iff_ite]
     intro i j
@@ -89,11 +89,11 @@ theorem real_svd_eight (H : R8Matrix) :
     simpa [R,Matrix.conjTranspose_eq_transpose_of_trivial] using
       (EuclideanSpace.basisFun (Fin 8) ℝ).toMatrix_orthonormalBasis_self_mul_conjTranspose V
   have hcol (i : Fin 8) : H *ᵥ v i=s i • WithLp.ofLp (U i) := by
-    by_cases h : 0<λ i
+    by_cases h : 0<evals i
     · rw [hU i h]
       change H *ᵥ v i=s i • ((s i)⁻¹ • (H *ᵥ v i))
       rw [smul_smul,mul_inv_cancel₀ (ne_of_gt (Real.sqrt_pos.2 h)),one_smul]
-    · have hz : λ i=0 := le_antisymm (le_of_not_gt h) (hl i)
+    · have hz : evals i=0 := le_antisymm (le_of_not_gt h) (hl i)
       have heq := hdot i i
       rw [if_pos rfl,hz] at heq
       have hzero := real_dot_eq_zero _ heq

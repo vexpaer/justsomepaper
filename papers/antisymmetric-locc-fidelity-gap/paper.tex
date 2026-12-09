@@ -29,9 +29,10 @@ concave logarithmic barrier, and uses an entanglement witness selected
 at the cut. For the full antisymmetric state we also determine the exact
 separable success probability for every pure target and the optimal
 one-way probability. Two-way communication strictly improves on the
-latter for every nonmaximal entangled rank-two target. These are
-single-copy statements, not an evaluation of asymptotic LOCC distillable
-entanglement.
+latter for every nonmaximal entangled rank-two target. For PPT instruments,
+we also characterize when average negativity is a sharp bound on
+heralded distillation of any tensor product of antisymmetric states,
+and give the full two-copy curve. The asymptotic LOCC rate is not evaluated.
 \end{abstract}
 
 \section{Setting and main theorem}
@@ -353,6 +354,193 @@ bounded above by concurrence
 \cite{Wootters}, and the matched-plane protocol attains the bound
 with singlet outcomes.
 
+\section{When the negativity bound is attained under PPT instruments}
+\label{s:cpp}
+A separate question concerns the completely PPT-preserving (CPP)
+operation class. Here a success/failure instrument must have
+completely positive maps before and after conjugating by the partial
+transpose on Bob's input and output, and their sum must preserve trace.
+The success probability is \(p\), the target is maximally entangled
+of local dimension \(k\), and the required conditional squared fidelity
+is \(f\). Set \(m=kf>1\). Exact distillation means \(m=k\).
+Rains gave the unconditional deterministic fidelity of antisymmetric
+inputs \cite{Rains}; Ishizaka and Plenio gave the exact heralded
+conversion of a single antisymmetric state \cite{IP}.
+The following theorem characterizes equality in the average-negativity
+bound for every number of copies, also allowing unequal input dimensions
+and imperfect conditional fidelity.
+
+\begin{theorem}\label{t:ppt}
+For input \(\bigotimes_{i=1}^n\alpha_{d_i}\), \(d_i\ge2\), set
+\[
+ T=\prod_{i=1}^n(1+2/d_i),\qquad
+ A=\prod_{i=1}^n\frac{(d_i-2)(d_i+1)}{d_i(d_i-1)},\qquad
+ K=\frac{T-A}{1-A}.
+\]
+Then \(p\le \min\{1,(T-1)/(m-1)\}\), and this ceiling is attained
+if and only if \(m\le K\). For \(m>K\) the gap is strict.
+For \(T\ge2\), uniformly over \(k\ge m\ge T\),
+\[
+ (1-2/T)\,\frac{T-1}{m-1}\ \le\ p_{\rm opt}\
+ \le\ \frac{T-1}{m-1}.
+\]
+\end{theorem}
+\begin{proof}
+Apply independent Werner twirls to the inputs and an isotropic twirl
+to the success output. The success map is specified by a total effect
+\(U\) and a target effect \(V/k\), both in the tensor Werner algebra.
+Specifically, its output is \(\tr(VX/k)\Phi_k+
+\tr((U-V/k)X)(I-\Phi_k)/(k^2-1)\) on input \(X\). Its failure
+can prepare a fixed product output. The CP and CPP constraints for the
+instrument are exactly
+\[
+ 0\preceq V\preceq kU\preceq kI,\qquad
+ -U^\Gamma\preceq V^\Gamma\preceq U^\Gamma\preceq I. \tag{4}
+\]
+Indeed the success Choi matrix is block diagonal after output
+partial transpose in the symmetric and antisymmetric swap sectors.
+Its positivity there is equivalent to \(U^\Gamma\pm V^\Gamma\succeq0\).
+The ordinary failure effect is \(I-U\), whose partial transpose must
+also be positive. Conversely these conditions implement both maps.
+The trace expressions refer to effects rather than transpose-Choi
+matrices; full transposition makes no further constraint.
+
+Let \(-\) denote the all-antisymmetric input eigenvalue and \(+\) the
+all-symmetric one. A partially transposed Werner operator is diagonal
+in the sectors indexed by subsets \(J\) of inputs with a maximally
+entangled projector (the complementary local partial-transpose block
+is \(I-\Phi_{d_i}\)). Taking partial transpose back and restricting to
+the all-antisymmetric sector uses the signed weights
+\[
+ w_J=\prod_{i\in J}(-1/d_i)\prod_{i\notin J}(1+1/d_i).
+\]
+Define \(G=\bigotimes_i(I-2F_i/d_i)\), where \(F_i\) is input swap \(i\).
+Then \(G^\Gamma\) has values \((-1)^{|J|}\), and \(G_-=T\).
+Since \(V_-\ge mU_-=mp\), (4) yields
+\[
+ mp\le V_-\le \sum_J |w_J|U^\Gamma_J
+ = U_-+2\sum_{|J|\ {\rm odd}}|w_J|U^\Gamma_J
+ \le p+(T-1). \tag{5}
+\]
+For \(m\le T\) take \(U=I,\ V=(m/T)G\). This directly realizes
+\(p=1\).
+
+For \(m>T\), equality in (5) forces
+\(V^\Gamma_J=(-1)^{|J|}U^\Gamma_J\) and
+\(U^\Gamma_J=1\) on every odd sector. Write \(D=I-U^\Gamma\); it
+is nonnegative, supported on even sectors, and \(V=G-D^\Gamma\).
+In particular \(D^\Gamma\preceq G\) and
+\[
+ (D^\Gamma)_-=\frac{m-T}{m-1}.
+\]
+For every even \(J\), the all-antisymmetric inverse weight divided by
+the all-symmetric inverse weight is
+\(\prod_{i\notin J}(d_i+1)/(d_i-1)\). This is bounded above by its
+value for the empty subset. Positivity of every even component
+gives
+\[
+ (D^\Gamma)_-\le
+ \left(\prod_i\frac{d_i+1}{d_i-1}\right)(D^\Gamma)_+
+ \le \left(\prod_i\frac{d_i+1}{d_i-1}\right)G_+ = A. \tag{6}
+\]
+This proves necessity of \(m\le K\); compactness of the effect
+program gives a strict gap beyond \(K\).
+
+To attain the ceiling when \(T<m\le K\), take
+\(D=\gamma\bigotimes_i(I-\Phi_{d_i})\) with
+\(\gamma=(m-T)/((m-1)\prod_i(1+1/d_i))\). Thus \(0\le D\le I\)
+and \(D^\Gamma\) is positive. The ratios of its eigenvalues to
+those of \(G\) are largest at the all-symmetric sector, so
+\(D^\Gamma\preceq G\) follows from \((D^\Gamma)_-\le A\);
+there is no nontrivial interval \(T<m\le K\) if any \(d_i=2\).
+The matrices \(G,D^\Gamma\) each have their largest eigenvalue at
+the all-antisymmetric sector. Hence
+\(kU-V=kI-G-(k-1)D^\Gamma\succeq0\) because the eigenvalue there
+is nonnegative for \(k\ge m\).
+The remaining conditions in (4) follow from
+\(U^\Gamma=I-D,\ V^\Gamma=G^\Gamma-D\).
+This realizes equality.
+
+For the uniform approximation let \(r=\lfloor T\rfloor\ge2\) and
+first prepare \(\Phi_r\) deterministically. From \(\Phi_r\),
+an isotropic-input instrument can use the success effect with values
+\(p_0\) on \(\Phi_r\) and \(q\) on the complement, and \(V\) with
+values \(mp_0,0\). The inequalities in (4) are satisfied with
+\[
+ p_0=\frac{r(r-1)}{(r+1)m-2r},\qquad
+ q=\frac{(m-1)p_0}{r-1}=\frac{r+p_0}{r+1}.
+\]
+To check, input partial transpose has two swap sectors. Success
+requires \(q\ge (m-1)p_0/(r-1)\) and
+\(q\ge(m+1)p_0/(r+1)\); the first is stronger for \(m\ge r\).
+Failure requires \(q\le(r+p_0)/(r+1)\) and
+\(q\le (r-p_0)/(r-1)\); the first is stronger for \(p_0\le1\).
+This is the amplification construction of \cite{IP} at \(m=k\).
+Finally
+\[
+ \frac{(m-1)p_0}{T-1}\ \ge\
+ \frac{r(r-1)}{(r+1)(T-1)}\ \ge\ 1-2/T,
+\]
+using \(r\ge T-1\) and \(r+1\ge T\).
+\end{proof}
+
+For equal dimensions \(d\ge3\), the saturation window \(K-T\) grows
+exponentially with \(n\) at fixed \(d\): \(K-T=(T-1)A/(1-A)\)
+and the base of \(TA\) is strictly greater than one. In the scaling
+\(n/d\to\tau>0\), \(K/d\to(e^{2\tau}-1)/(2\tau)\).
+In particular the usual negativity upper bound is not merely an
+asymptotic exponent in this task: it is an exact finite-block
+probability over an explicit interval of effective output sizes.
+
+\begin{corollary}\label{c:two}
+For two identical copies and \(d\ge3\), the complete optimum is
+\[
+ p_{\rm opt}=\min\left\{1,\frac{4(d+1)}{d^2(m-1)},
+ \frac{4d}{(d-1)((d+1)m-2d)}\right\}.
+\]
+\end{corollary}
+\begin{proof}
+By copy symmetry there are three sectors indexed by the number of
+maximally entangled blocks in partial-transpose space, and the number
+of antisymmetric blocks in physical space. In that order the inverse
+spectral transform has rows
+\[
+ \frac1{d^2}\begin{pmatrix}
+ (d-1)^2&2(d-1)&1\\
+ d^2-1&2&-1\\
+ (d+1)^2&-2(d+1)&1
+ \end{pmatrix}.
+\]
+Let \(x,y\) be the partial-transpose eigenvalue vectors of \(U,V\).
+The first row for \(V\succeq0\) gives
+\(y_1\ge(- (d-1)^2y_0-y_2)/(2(d-1))\).
+Using the third row, \(y_0\le x_0,y_2\le x_2\) gives
+\(m p\le 2((d+1)x_0+x_2/(d-1))/d\).
+Eliminate \(x_0\) via \(d^2p=(d+1)^2x_0-2(d+1)x_1+x_2\).
+The coefficients of \(x_1,x_2\) in the resulting upper bound are
+positive, so \(x_1,x_2\le1\) gives the third bound in the minimum.
+It crosses the negativity bound at \(K=d+1+1/(d^2-d-1)\).
+Below that crossing achievability follows from Theorem~\ref{t:ppt}.
+
+For \(m\ge K\), put \(S=(d+1)m-2d\) and choose the physical eigenvalues
+\[
+ U=\left(\frac{4d(m-1)}{(d+1)S},\frac{2m}{S},
+              \frac{4d}{(d-1)S}\right),\qquad
+ V=\left(0,\frac{2((d^2-2d-1)m+2d)}{(d^2-1)S},
+              \frac{4dm}{(d-1)S}\right).
+\]
+All entries are nonnegative, \(U\le I\), and \(V\le mU\le kU\):
+use \(d\ge3,\ m\ge K>d+1\). The partial-transpose transform gives
+\(x_1=x_2=y_2=1,\ y_0=x_0\), and
+\[
+ y_1+1=\frac{2((d^2-d-1)m-d^3+2d)}{(d^2-1)S}\ge0,\qquad
+ y_1<0 .
+\]
+Also \(0\le x_0\le1\) by its expression as the convex average of the
+physical \(U\) values. Thus (4) holds and \(V_-=mU_-\) with the
+desired success value.
+\end{proof}
+
 \section{Scope and relation to earlier work}
 The finite deterministic separation in the original two-qutrit
 example is due to Chitambar and Duan \cite{CD}. Bounds derived from
@@ -371,15 +559,21 @@ random-party setting. The present comparison is between bipartite
 channels without a preshared resource beyond the input state.
 
 For the antisymmetric state, Rains's deterministic one-shot
-PPT fidelity \cite[Corollary 5.6]{Rains} uses a different operation
-class and an unconditional average target overlap; it is not
-Theorem~\ref{t:sep}'s exact heralded probability. The one-copy
+PPT fidelity \cite[Corollary 5.6]{Rains} uses an unconditional average target overlap; it is not the exact
+heralded probability. Ishizaka and Plenio already computed the
+exact single-copy CPP probability and noted the Schmidt-rank
+obstruction above rank two under LOCC \cite[Sec.~VIII]{IP}.
+Theorem~\ref{t:ppt} identifies sharpness and its failure across all
+copy counts in the heralded problem; Corollary~\ref{c:two} solves the
+full two-copy tradeoff. The one-copy
 entropy bound does not constrain arbitrary branches' eventual
 yield from many copies. In particular, we make no claim to settle
 the asymptotic LOCC distillation benchmark for the antisymmetric
 state \cite{E17}.
 
 \begin{thebibliography}{12}
+\small
+\setlength{\itemsep}{2pt}
 \bibitem{CD}
 E. Chitambar and R. Duan,
 Nonlocal entanglement transformations achievable by separable operations,
@@ -438,6 +632,12 @@ qubits, \emph{Phys. Rev. Lett.} \textbf{80}, 2245--2248 (1998).
 E. M. Rains, A semidefinite program for distillable entanglement,
 \emph{IEEE Trans. Inf. Theory} \textbf{47}, 2921--2933 (2001).
 \href{https://arxiv.org/abs/quant-ph/0008047}{arXiv:quant-ph/0008047}.
+
+\bibitem{IP}
+S. Ishizaka and M. B. Plenio, Multi-particle entanglement
+manipulation under positive partial transpose preserving operations,
+\emph{Phys. Rev. A} \textbf{71}, 052303 (2005).
+\href{https://arxiv.org/abs/quant-ph/0412193}{arXiv:quant-ph/0412193}.
 
 \bibitem{E17}
 Open Problems in Quantum Mechanics, E17:

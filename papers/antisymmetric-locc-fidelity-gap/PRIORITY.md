@@ -50,3 +50,17 @@ claimed new; the claim is optimality and the target-dependent
 separation of operation classes. The general two-way curve,
 the many-copy LOCC rate, and membership in any external problem
 registry are not settled here.
+
+Version 1.1.0 additionally verifies and credits
+[Ishizaka and Plenio (2005)](https://arxiv.org/abs/quant-ph/0412193),
+especially Eqs. (10) and (35). Their exact single-copy CPP curve,
+pure-state rank amplification, and the LOCC impossibility above
+Schmidt rank two from one antisymmetric input are prior. The new
+CPP claims are the necessary and sufficient negativity-saturation
+threshold for any tensor product (including unequal dimensions),
+the entire exact/conditional two-copy tradeoff, and uniform
+relative asymptotic achievability beyond the threshold. Rains's
+deterministic SDP and threshold are prior. [Kondra et al.](https://arxiv.org/abs/2607.27195)
+treat strong-converse irreversibility; an unconditional exponent
+does not by itself identify the finite-block heralded saturation
+threshold. Searches did not locate the same multi-copy formulas.

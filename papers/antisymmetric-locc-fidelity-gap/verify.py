@@ -57,3 +57,57 @@ L = 1+12/c0sq
 assert L == Q(1167,11)
 assert Q(8,17) < Q(1,2) and ell > eta and mu > 0
 print("Checked rational parameters for a strict SEP versus closure(LOCC) example.")
+
+# Independent rational evaluation of the twirled effects (no numerical LP).
+from math import comb
+
+def transform(n,d):
+    return [[sum(Q(comb(i,l)*comb(n-i,j-l)*(1-d)**l*(1+d)**(i-l),2**n)
+                 for l in range(max(0,j-(n-i)),min(j,i)+1))
+             for j in range(n+1)] for i in range(n+1)]
+
+def mul(matrix,vector):
+    return [sum(a*b for a,b in zip(row,vector)) for row in matrix]
+
+def valid(n,d,k,m,u,v):
+    assert all(0<=vj<=k*uj<=k for uj,vj in zip(u,v))
+    mat=transform(n,d)
+    assert all(abs(vj)<=uj<=1 for uj,vj in zip(mul(mat,u),mul(mat,v)))
+    assert v[-1]==m*u[-1]
+
+def saturation(n,d,k,m):
+    T=Q(d+2,d)**n
+    g=[Q(d+2,d)**j * Q(d-2,d)**(n-j) for j in range(n+1)]
+    A=Q((d-2)*(d+1),d*(d-1))**n
+    K=(T-A)/(1-A)
+    assert 1<m<=min(k,K)
+    if m<=T:
+        u=[Q(1)]*(n+1)
+        v=[m*g_j/T for g_j in g]
+    else:
+        e=(m-T)/(m-1)
+        h=[Q(d-1,d+1)**(n-j) for j in range(n+1)]
+        u=[1-e*h_j for h_j in h]
+        v=[g_j-e*h_j for g_j,h_j in zip(g,h)]
+    valid(n,d,k,m,u,v)
+    assert u[-1]==min(1,(T-1)/(m-1))
+
+for d in range(2,15):
+    for n in range(1,10):
+        T=Q(d+2,d)**n; A=Q((d-2)*(d+1),d*(d-1))**n; K=(T-A)/(1-A)
+        for m in (T,(T+K)/2,K):
+            k=-(-m.numerator//m.denominator)
+            for actual_k in (k,k+7):
+                saturation(n,d,actual_k,m)
+print("Checked 702 rational saturation constructions for PPT instruments.")
+
+for d in range(3,31):
+    K=d+1+Q(1,d*d-d-1)
+    for m in (K,K+Q(1,100),Q(d+2),Q(3*d),Q(100*d)):
+        k=-(-m.numerator//m.denominator)
+        S=(d+1)*m-2*d
+        u=[4*d*(m-1)/((d+1)*S), 2*m/S, 4*d/((d-1)*S)]
+        v=[Q(0),2*((d*d-2*d-1)*m+2*d)/((d*d-1)*S),m*u[-1]]
+        valid(2,d,k,m,u,v)
+        assert u[-1] <= min(1,4*Q(d+1,d*d)/(m-1))
+print("Checked 140 rational points on the optimal two-copy tail.")

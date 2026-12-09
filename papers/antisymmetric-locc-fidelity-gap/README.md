@@ -17,6 +17,11 @@ A two-way protocol improves on one-way for every nonmaximal rank-two
 entangled target. Rank-three and higher pure targets have zero exact
 separable success probability.
 
+For completely PPT-preserving instruments, the manuscript also gives the
+exact boundary of the region where the negativity bound is achieved,
+for every tensor product of antisymmetric states, and the full two-copy
+tradeoff. These are heralded probabilities, not unconditional fidelities.
+
 The manuscript does not evaluate the regularized LOCC distillation
 rate in [OQP E17](https://openquantumproblems.com/p/E17), nor the optimal
 two-way success curve in all individual cases.
@@ -25,6 +30,6 @@ two-way success curve in all individual cases.
 - [Priority and scope](PRIORITY.md)
 - [Provisional O.W.L. assessment](RATING.md)
 - [Exact arithmetic replay](verify.py): run python3 verify.py
-- [Versioned PDF and source bundle](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.0.0)
+- [Versioned PDF and source bundle](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.1.0)
 
 To compile locally, run pdflatex paper.tex twice.

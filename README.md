@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**190 research paper directories · 43 independent formalizations · 233 indexed projects**
+**191 research paper directories · 43 independent formalizations · 234 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | The story behind the magic | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 11 |
+| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 12 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 17 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 132 |
@@ -306,6 +306,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
 | [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/) | Provisional first proof of strict negativity for a conformal boundary integral on every closed orientable separating hypersurface in $\mathbb S^d$, $d\geq2$; no minimality assumption | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo327448-conformal-integral-s3-v1.0.0) | [Python + PDF CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo327448-conformal-integral-s3.yml); no end-to-end Lean formalization | 🐈 **P** |
+
+### Linear algebra and matrix analysis (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [Sharp low-trace spectral bound for the $5 \times 5$ SNIEP](papers/sniep-5x5-sharp-low-trace-bound/) | 🟡 Provisional first exact sharp bound $4(\lambda_1 - S)\lambda_3^2 + 2\lambda_1(\lambda_1 - 2S)\lambda_3 - \lambda_1^2(\lambda_1 - S) \le 0$ for all $S = \operatorname{tr}(A) \in [0, \frac{1}{2}\lambda_1)$, attained by a unique 1-loop mirror-symmetric weighted $C_5$ family; strictly improves Jin–Ke–Sui (2026) to 100% sharpness and unifies Spector (2011) with Loewy–Spector (2017) | — | Analytic proof (`paper.tex`) + standalone SymPy/NumPy verification (`verify_sniep5.py`); not Lean-formalized (未形式化) | 🐦‍🔥 **O** |
 
 ### Analysis and inequalities (4)
 

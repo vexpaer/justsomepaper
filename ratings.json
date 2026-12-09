@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-08",
-  "assessment_note": "220 tracked entries rated; 0 tracked Pending. 220 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "221 tracked entries rated; 0 tracked Pending. 221 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 11,
+    "O": 12,
     "E": 4,
     "A": 17,
     "P": 132,
@@ -27,6 +27,35 @@
     "Pending": 0
   },
   "projects": {
+    "papers/sniep-5x5-sharp-low-trace-bound": {
+      "grade": "O",
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 24,
+        "importance": 18,
+        "reach": 14,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Provisional first exact globally sharp upper bound 4(lambda_1 - S)lambda_3^2 + 2*lambda_1*(lambda_1 - 2S)lambda_3 - lambda_1^2*(lambda_1 - S) <= 0 on the third largest eigenvalue of any 5x5 real symmetric entrywise nonnegative matrix across the entire low-trace regime S = tr(A) in [0, lambda_1/2), uniquely attained (up to permutation similarity) by the explicit 1-loop mirror-symmetric weighted C_5 matrix A*(S). Strictly improves Jin-Ke-Sui (Aug 2026, arXiv:2608.19435) lambda_3 < (4*lambda_1 + S)/9 to 100% sharpness and continuously interpolates Spector (2011) at S=0 with Loewy-Spector (2017) at S=lambda_1/2. Proved completely elementarily via nonsmooth KKT complementary commuting matrices, Jacobi tridiagonal simplicity (exact C_5 support reduction), a self-polar pentagram angle identity, and a 4-line Schur-complement strict joint convexity proof.",
+      "total": 93,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes internally: exact 100% sharp resolution of the low-trace (lambda_1, lambda_3, tr) spectral boundary for the 90-year-old 5x5 Symmetric Nonnegative Inverse Eigenvalue Problem"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2608.19435",
+        "https://hexagonmath.org/2611.00565v1",
+        "https://arxiv.org/abs/1602.05051",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/verify_sniep5.py"
+      ],
+      "assessment_date": "2026-12-08",
+      "assessment_scope": "Complete elementary analytic proof for all S in [0, lambda_1/2) (paper.tex) plus standalone symbolic/numerical verification (verify_sniep5.py). Not Lean-formalized (no Lean 4 artifact or CI badge claimed)."
+    },
     "papers/erdos-845-smooth-sum-density": {
       "grade": "O",
       "assessment": "provisional",

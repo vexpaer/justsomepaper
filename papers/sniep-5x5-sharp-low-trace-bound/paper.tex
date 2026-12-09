@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\mathcal{S}_5}
+\newcommand{\SymPos}{\mathcal{S}_5^+}
+
+\title{\textbf{The Sharp Low-Trace Spectral Bound for the $5 \times 5$ Symmetric Nonnegative Inverse Eigenvalue Problem}}
+\author{Ximing Wang\thanks{With AI-assisted proof discovery and independent symbolic/numerical verification.}}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the exact, globally sharp upper bound on the third largest eigenvalue $\lambda_3$ of any $5 \times 5$ real symmetric entrywise nonnegative matrix $A$ in the low-trace regime $S = \tr(A) \in [0, \frac{1}{2}\lambda_1)$. Specifically, for every such matrix with eigenvalues $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge \lambda_4 \ge \lambda_5$,
+\[
+4(\lambda_1 - S)\lambda_3^2 + 2\lambda_1(\lambda_1 - 2S)\lambda_3 - \lambda_1^2(\lambda_1 - S) \le 0,
+\]
+equivalently
+\[
+\lambda_3 \le t^*(S)\,\lambda_1, \qquad t^*(S) := \frac{2S - \lambda_1 + \sqrt{8S^2 - 12S\lambda_1 + 5\lambda_1^2}}{4(\lambda_1 - S)}.
+\]
+This bound is attained for every $S \in [0, \frac{1}{2}\lambda_1)$ by an explicit mirror-symmetric weighted $5$-cycle matrix $A^*(S)$ with a single positive diagonal entry, spectrum $(1, t^*, t^*, S - \frac{1}{2} - t^*, -\frac{1}{2} - t^*)$ (when $\lambda_1 = 1$), and is unique up to permutation similarity. Our theorem strictly improves the recent linear bound $\lambda_3 < \frac{4\lambda_1 + S}{9}$ of Jin, Ke, and Sui (2026) to $100\%$ sharpness across the entire interval $S \in [0, \frac{1}{2}\lambda_1)$, continuously interpolating Spector's trace-zero threshold $\lambda_3 \le \frac{\sqrt{5}-1}{4}\lambda_1$ ($S=0$) and the Loewy--Spector boundary $\lambda_3 \le \frac{1}{2}\lambda_1$ ($S = \frac{1}{2}\lambda_1$).
+
+The proof is completely elementary and self-contained. First, nonsmooth Karush--Kuhn--Tucker optimality under linear independence constraint qualification produces a complementary commuting nonnegative matrix $M$ with $M \circ A = 0$; combining Perron--Frobenius irreducibility, Weyl's inequality, Cauchy interlacing, and Jacobi tridiagonal spectral simplicity forces the off-diagonal support of any global maximizer to be the $5$-cycle $C_5$ with $G(M) = \overline{C_5}$. Second, the complementarity equations on $C_5$ reduce to a self-polar pentagram angle identity $\sum_{k=0}^4 \arccos\sqrt{g_t(d_k)g_t(d_{k+1})} = 2\pi$, where $g_t(x) = \frac{t-x}{1-x}$. A four-line Schur-complement calculation proves that $(x, y) \mapsto \arccos\sqrt{g_t(x)g_t(y)}$ is strictly jointly convex on $[0, t)^2$, forcing the diagonal vector $d$ to lie at a vertex of the trace simplex $\Delta_S$.
+\end{abstract}
+
+\section{Introduction}
+
+The \emph{Symmetric Nonnegative Inverse Eigenvalue Problem} (SNIEP), originating with Kolmogorov (1937) and Suleimanova (1949), asks to characterize all real $n$-tuples $\sigma = (\lambda_1, \dots, \lambda_n)$ with $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$ that arise as the spectrum of an $n \times n$ real symmetric entrywise nonnegative matrix $A$. While SNIEP is completely solved for $n \le 4$ \cite{LoewyLondon1978,Meehan1998}, the $n = 5$ case has remained one of the flagship open problems in matrix analysis for decades \cite{LoewyMcDonald2004,Spector2011,LoewySpector2017,JohnsonMarijuanPisonero2017,Loewy2021,MarijuanPisonero2023}.
+
+In dimension $5$, let $S := \sum_{i=1}^5 \lambda_i = \tr(A) \ge 0$ denote the trace. Two landmark results govern the endpoints of the low-trace regime:
+\begin{itemize}
+    \item At $S = 0$ (trace zero), Spector \cite{Spector2011} completely characterized $5 \times 5$ trace-zero SNIEP; in particular, $\lambda_3 \le \frac{\sqrt{5}-1}{4}\lambda_1 \approx 0.309017\,\lambda_1$, attained by the unweighted $5$-cycle adjacency matrix.
+    \item For $S \ge \frac{1}{2}\lambda_1$, Loewy and Spector \cite{LoewySpector2017} proved the celebrated necessary condition $\lambda_3 \le S$ (in fact, $\lambda_2 + \lambda_5 \le S$ in the critical region), which is sharp at $S = \frac{1}{2}\lambda_1$ where $\lambda_3 = \frac{1}{2}\lambda_1$.
+\end{itemize}
+In the intermediate low-trace regime $S \in (0, \frac{1}{2}\lambda_1)$, the exact maximum possible value of $\lambda_3 / \lambda_1$ has remained open. Very recently, Jin, Ke, and Sui \cite{JinKeSui2026} obtained the linear impossibility region
+\begin{equation}\label{eq:jks}
+4\lambda_1 > 9\lambda_3 - S \iff \lambda_3 < \frac{4\lambda_1 + S}{9},
+\end{equation}
+and Petkov \cite{Petkov2026} resolved the two-parameter repeated-pair slice $(1, a, a, b, b)$. Notice that \eqref{eq:jks} leaves a substantial gap to the true boundary across the entire interval $[0, \frac{1}{2}\lambda_1)$: at $S=0$ it gives $4/9 \approx 0.444444$ instead of $\frac{\sqrt{5}-1}{4} \approx 0.309017$, and as $S \to \frac{1}{2}\lambda_1$ it gives $1/2$.
+
+In this paper we completely determine the exact sharp upper bound on $\lambda_3$ as a function of $(\lambda_1, S)$ throughout $[0, \frac{1}{2}\lambda_1)$, together with its unique extremal family.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Let $A$ be a $5 \times 5$ real symmetric entrywise nonnegative matrix with ordered eigenvalues $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge \lambda_4 \ge \lambda_5$ and trace $S = \tr(A) \in [0, \frac{1}{2}\lambda_1)$ (with $\lambda_1 > 0$). Then
+\begin{equation}\label{eq:main_quad}
+4(\lambda_1 - S)\lambda_3^2 + 2\lambda_1(\lambda_1 - 2S)\lambda_3 - \lambda_1^2(\lambda_1 - S) \le 0,
+\end{equation}
+equivalently
+\begin{equation}\label{eq:main_explicit}
+\lambda_3 \le t^*(S/\lambda_1)\,\lambda_1, \qquad t^*(s) := \frac{2s - 1 + \sqrt{8s^2 - 12s + 5}}{4(1 - s)}.
+\end{equation}
+Moreover, for every $s \in [0, \frac{1}{2})$, equality holds in \eqref{eq:main_explicit} (with $\lambda_1 = 1$) for the mirror-symmetric weighted $5$-cycle matrix
+\begin{equation}\label{eq:extremal}
+A^*(s) = \begin{pmatrix}
+s & a & 0 & 0 & a \\
+a & 0 & b & 0 & 0 \\
+0 & b & 0 & \frac{1}{2} & 0 \\
+0 & 0 & \frac{1}{2} & 0 & b \\
+a & 0 & 0 & b & 0
+\end{pmatrix},
+\qquad
+a = \sqrt{\frac{1 - s(1 + 2t^*(s))}{4}},
+\quad
+b = \sqrt{t^*(s)\!\left(t^*(s) + \tfrac{1}{2}\right)},
+\end{equation}
+whose spectrum is $(1,\; t^*(s),\; t^*(s),\; s - \frac{1}{2} - t^*(s),\; -\frac{1}{2} - t^*(s))$. For $s \in (0, \frac{1}{2})$, every matrix attaining equality in \eqref{eq:main_explicit} has off-diagonal support $C_5$ and diagonal $(s, 0, 0, 0, 0)$ up to permutation similarity.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Comparison of our exact bound $t^*(s)$ with the linear bound $\frac{4+s}{9}$ of Jin--Ke--Sui \cite{JinKeSui2026} (normalized to $\lambda_1 = 1$).}
+\label{tab:comparison}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Trace $s$ & Exact bound $t^*(s)$ & Jin--Ke--Sui $(4+s)/9$ & Strict gap \\
+\midrule
+$0.00$ & $0.3090170$ & $0.4444444$ & $0.1354275$ \\
+$0.10$ & $0.3249621$ & $0.4555556$ & $0.1305935$ \\
+$0.25$ & $0.3603796$ & $0.4722222$ & $0.1118426$ \\
+$0.40$ & $0.4235641$ & $0.4888889$ & $0.0653248$ \\
+$0.49$ & $0.4902904$ & $0.4988889$ & $0.0085985$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries and the Extremal Family}
+
+By positive homogeneity, we normalize $\lambda_1(A) = 1$ and write $S = \tr(A) \in [0, \frac{1}{2})$. Let $\Sym$ be the space of $5 \times 5$ real symmetric matrices equipped with the Frobenius inner product $\langle X, Y \rangle = \tr(XY)$, and define the compact feasible set
+\[
+\mathcal{K}_S := \bigl\{ A \in \Sym : A \ge 0,\; \lambda_1(A) = 1,\; \tr(A) = S \bigr\},
+\]
+where $A \ge 0$ denotes entrywise nonnegativity. For $A \in \SymPos$, let $G(A)$ denote the simple graph on $\{0,1,2,3,4\}$ with edge $\{i,j\}$ ($i \neq j$) iff $A_{ij} > 0$.
+
+\begin{proposition}[Properties of $t^*(S)$ and $A^*(S)$]\label{prop:extremal}
+For every $S \in [0, \frac{1}{2})$, let $Q(t, S) := 4(1-S)t^2 + 2(1-2S)t - (1-S)$. Then:
+\begin{enumerate}
+    \item $t^*(S)$ is the unique positive root of $Q(t, S) = 0$, and satisfies
+    \[
+    \max\!\left(S,\, \tfrac{\sqrt{5}-1}{4}\right) \le t^*(S) < \frac{1}{2},
+    \]
+    with strict inequality $t^*(S) > S$ for all $S \in [0, \frac{1}{2})$ and $1 - S(1 + 2t^*(S)) > 0$.
+    \item The matrix $A^*(S)$ in \eqref{eq:extremal} is entrywise nonnegative with $A^*(S) \in \mathcal{K}_S$ and exact spectrum $(1,\; t^*(S),\; t^*(S),\; S - \frac{1}{2} - t^*(S),\; -\frac{1}{2} - t^*(S))$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $4(1-S) > 0$ and $-(1-S) < 0$, $Q(\cdot, S)$ has a unique positive root $t^*(S)$. Direct substitution gives
+\[
+Q(S, S) = -(1+S)(1-2S)^2 < 0, \qquad Q\!\left(\tfrac{1}{2}, S\right) = 1 - 2S > 0,
+\]
+and for $S > 0$,
+\[
+Q\!\left(\tfrac{1-S}{2S}, S\right) = \frac{(1-S)(1+S)(1-2S)}{S^2} > 0.
+\]
+Hence $S < t^*(S) < \min(\frac{1}{2}, \frac{1-S}{2S})$, which immediately yields $1 - S(1 + 2t^*(S)) > 0$, so $a > 0$ and $b > 0$ in \eqref{eq:extremal}. Moreover $Q(\frac{\sqrt{5}-1}{4}, S) = -S(\frac{3-\sqrt{5}}{2} + \frac{\sqrt{5}-1}{2}) \le 0$, so $t^*(S) \ge \frac{\sqrt{5}-1}{4}$.
+
+For the characteristic polynomial of $A^*(S)$, direct expansion with $a^2 = \frac{1 - S(1+2t)}{4}$ and $b^2 = t(t + \frac{1}{2})$ yields the polynomial identity
+\[
+\det(x I_5 - A^*(S)) - (x-1)(x-t)^2\!\left(x - (S - \tfrac{1}{2} - t)\right)\!\left(x + \tfrac{1}{2} + t\right)
+= -\frac{1}{8}(x - t)(2x + 2t + 1)\, Q(t, S).
+\]
+Setting $t = t^*(S)$ makes the right-hand side vanish identically in $x$. Since $t^*(S) < \frac{1}{2}$, we have $1 > t^*(S) > S - \frac{1}{2} - t^*(S) > -\frac{1}{2} - t^*(S) > -1$, confirming $\lambda_1(A^*(S)) = 1$, $\tr(A^*(S)) = S$, and $\lambda_3(A^*(S)) = t^*(S)$.
+\end{proof}
+
+By compactness of $\mathcal{K}_S$ and continuity of $\lambda_3$, a global maximizer $A \in \mathcal{K}_S$ exists with
+\[
+t := \max_{X \in \mathcal{K}_S} \lambda_3(X) \ge t^*(S) > \max\!\left(S,\, \tfrac{\sqrt{5}-1}{4}\right).
+\]
+Notice also that Theorem~\ref{thm:main} at $S = 0$ follows immediately from the case $S \in (0, \frac{1}{2})$ by continuity: if $A \in \mathcal{K}_0$, then $A_\varepsilon := \frac{1}{1+\varepsilon}(A + \varepsilon I_5) \in \mathcal{K}_{5\varepsilon/(1+\varepsilon)}$ satisfies $\lambda_3(A_\varepsilon) = \frac{\lambda_3(A) + \varepsilon}{1+\varepsilon} \le t^*(\frac{5\varepsilon}{1+\varepsilon})$, and letting $\varepsilon \downarrow 0$ yields $\lambda_3(A) \le t^*(0) = \frac{\sqrt{5}-1}{4}$. Henceforth we fix $S \in (0, \frac{1}{2})$ and a global maximizer $A \in \mathcal{K}_S$ with $\lambda_3(A) = t \ge t^*(S) > S$.
+
+\section{Exact $C_5$ Support Reduction}
+
+We first prove that every global maximizer $A \in \mathcal{K}_S$ ($S \in (0, \frac{1}{2})$) is irreducible and has off-diagonal support graph $G(A) \cong C_5$.
+
+\begin{lemma}[Irreducibility and Spectral Separation]\label{lem:irred}
+Let $A \in \mathcal{K}_S$ maximize $\lambda_3$ for $S \in (0, \frac{1}{2})$, with $t = \lambda_3(A) \ge t^*(S)$. Then:
+\begin{enumerate}
+    \item $A$ is irreducible, so its Perron eigenvector $v_1$ is simple and entrywise strictly positive ($v_1 > 0$).
+    \item The eigenvalues of $A$ satisfy $\lambda_4(A) < t = \lambda_3(A) \le \lambda_2(A) < 1 = \lambda_1(A)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Suppose $A$ is reducible. Then up to permutation similarity, $A = B \oplus C$ with blocks of sizes $(4, 1)$ or $(3, 2)$ (any finer block decomposition refines one of these two).
+\begin{itemize}
+    \item \emph{Case $(4, 1)$}: $A = B_4 \oplus [d]$ with $d \le S < t$. Since $B_4 \ge 0$, Perron--Frobenius gives $\lambda_4(B_4) \ge -\lambda_1(B_4)$, so $\lambda_2(B_4) + \lambda_3(B_4) = \tr(B_4) - (\lambda_1(B_4) + \lambda_4(B_4)) \le \tr(B_4) \le S$. Thus $\lambda_3(B_4) \le S/2 < t$. Hence at most two eigenvalues of $A$ ($\lambda_1(B_4)$ and $\lambda_2(B_4)$) can exceed $S$, forcing $\lambda_3(A) \le S < t$, a contradiction.
+    \item \emph{Case $(3, 2)$}: $A = B_3 \oplus B_2$ with $\tr(B_3) + \tr(B_2) = S$. Since $B_3 \ge 0$, $\lambda_3(B_3) \ge -\lambda_1(B_3)$, so $\lambda_2(B_3) = \tr(B_3) - \lambda_1(B_3) - \lambda_3(B_3) \le \tr(B_3) \le S$. Since $B_2 \ge 0$ is $2 \times 2$, $\lambda_2(B_2) \le \frac{1}{2}\tr(B_2) \le S/2 < S$. Thus at most two eigenvalues of $A$ ($\lambda_1(B_3)$ and $\lambda_1(B_2)$) can exceed $S$, forcing $\lambda_3(A) \le S < t$, a contradiction.
+\end{itemize}
+Hence $A$ is irreducible, and Perron--Frobenius yields simplicity of $\lambda_1 = 1$ and $v_1 > 0$.
+
+(2) If $\lambda_4(A) = t$, then $\lambda_2(A) \ge t$ and
+\[
+\lambda_5(A) = S - 1 - \lambda_2(A) - \lambda_3(A) - \lambda_4(A) \le S - 1 - 3t < \tfrac{1}{2} - 1 - 3\cdot 0.309 = -1.427 < -1,
+\]
+contradicting $|\lambda_5(A)| \le \lambda_1(A) = 1$.
+\end{proof}
+
+\begin{lemma}[Nonsmooth KKT Complementary Commuting Matrix]\label{lem:kkt}
+Let $A \in \mathcal{K}_S$ ($S \in (0, \frac{1}{2})$) maximize $\lambda_3(A) = t$, with orthonormal eigenbasis $\{v_1, v_2, v_3, v_4, v_5\}$ corresponding to $\lambda_1 > \lambda_2 \ge \lambda_3 > \lambda_4 \ge \lambda_5$. Then there exist scalars $\alpha > 0$, $\beta \in \R$, and $\mu_2, \mu_3 \ge 0$ with $\mu_2 + \mu_3 = 1$ (and $\mu_2 = 0$ if $\lambda_2 > \lambda_3$) such that
+\begin{equation}\label{eq:M_def}
+M := \alpha v_1 v_1^T - \mu_2 v_2 v_2^T - \mu_3 v_3 v_3^T + \beta I_5
+\end{equation}
+satisfies:
+\begin{enumerate}
+    \item $M \ge 0$ (entrywise nonnegative), $M \circ A = 0$ (Hadamard complementarity), and $AM = MA$;
+    \item $M$ is irreducible (i.e., $G(M)$ is connected), with Perron eigenvalue $\rho(M) = \alpha + \beta > \beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first verify the Linear Independence Constraint Qualification (LICQ) at $A$ on $\Sym$. The active constraints are $\lambda_1(A) = 1$ (gradient $v_1 v_1^T$), $\tr(A) = S$ (gradient $I_5$), $A_{ii} = 0$ for $i \in Z := \{i : A_{ii} = 0\}$ (gradients $E_{ii}$), and $A_{pq} = 0$ for $\{p, q\} \notin E(G(A))$ (gradients $E_{pq} + E_{qp}$). Suppose
+\[
+c_1 v_1 v_1^T + c_2 I_5 + \sum_{i \in Z} \gamma_i E_{ii} + \sum_{\{p, q\} \notin E(G(A))} \eta_{pq} (E_{pq} + E_{qp}) = 0.
+\]
+Since $A$ is irreducible, $G(A)$ has at least one edge $\{j, k\}$; inspecting the $(j,k)$-entry gives $c_1 v_1(j) v_1(k) = 0$, hence $c_1 = 0$ since $v_1 > 0$. Inspecting $\{p, q\} \notin E(G(A))$ then gives $\eta_{pq} = 0$. Since $S > 0$, there exists $i_0 \notin Z$; inspecting the $(i_0, i_0)$-entry gives $c_2 = 0$, and finally inspecting $i \in Z$ gives $\gamma_i = 0$. Thus LICQ holds.
+
+Let $E_t := \ker(A - t I_5)$. By Lemma~\ref{lem:irred}(2), $\lambda_4 < t < \lambda_1$, so $\dim E_t \in \{1, 2\}$, and in a neighborhood of $A$, $\lambda_3(X)$ equals the minimum eigenvalue of the smooth restriction of $X$ to the invariant subspace deforming $E_t$. For any first-order feasible tangent direction $H \in \Sym$ (satisfying $\langle v_1 v_1^T, H \rangle = 0$, $\langle I_5, H \rangle = 0$, and $H_{ij} \ge 0$ whenever $A_{ij} = 0$), optimality of $A$ requires the directional derivative of $\lambda_3$ to be nonpositive:
+\[
+D\lambda_3(A; H) = \min_{\substack{W \succeq 0,\; \tr(W)=1 \\ \operatorname{range}(W) \subseteq E_t}} \langle W, H \rangle \le 0.
+\]
+Since LICQ holds, the tangent cone equals the linearized feasible cone; by von Neumann's minimax theorem and Farkas' lemma, there exist $W \succeq 0$ with $\tr(W) = 1$, $\operatorname{range}(W) \subseteq E_t$, scalars $\alpha, \beta \in \R$, and a symmetric matrix $M \ge 0$ with $M \circ A = 0$ such that $W = \alpha v_1 v_1^T + \beta I_5 - M$, i.e., $M = \alpha v_1 v_1^T - W + \beta I_5$. Diagonalizing $W$ on $E_t$ yields \eqref{eq:M_def} with $\mu_2, \mu_3 \ge 0$, $\mu_2 + \mu_3 = 1$, and $AM = MA$.
+
+Note that $M \neq 0$ (otherwise $W = \alpha v_1 v_1^T + \beta I_5$, and testing against $v_4$ and $v_1$ gives $\beta = \alpha = 0$, contradicting $\tr(W) = 1$). Since $M \ge 0$, $M \neq 0$, and $v_1 > 0$ satisfies $M v_1 = (\alpha + \beta) v_1$, Perron--Frobenius implies $\rho(M) = \alpha + \beta > 0$. Since $\beta$ is an eigenvalue of $M$ (on $E_{45} := \operatorname{span}\{v_4, v_5\}$), we have $\alpha + \beta = \rho(M) \ge \beta$, so $\alpha \ge 0$.
+
+We claim $\alpha > 0$. Suppose for contradiction that $\alpha = 0$, so $M = \beta I_5 - W \ge 0$ with $\beta = \rho(M) > 0$. Then $\beta$ has multiplicity $5 - \rank(W) \ge 3$ as an eigenvalue of $M \ge 0$. By Perron--Frobenius, each connected component of $M$ contributes at most $1$ to the multiplicity of $\rho(M) = \beta$, so $M$ has $r \ge 3$ connected components, and $\operatorname{range}(W) \subseteq E_t$ decomposes as the direct sum of $(|C|-1)$-dimensional subspaces supported on the non-singleton components $C$ of $M$. Since $r \ge 3$ and $\sum |C| = 5$, every non-singleton component $C$ has $|C| \in \{2, 3\}$:
+\begin{itemize}
+    \item If $|C| = 2$, $M|_C$ is connected (one edge), so $M \circ A = 0$ forces $A|_C$ to be diagonal. Yet $A|_C$ has an eigenvector in $E_t$ (eigenvalue $t$), forcing some diagonal entry $A_{ii} = t > S$, a contradiction.
+    \item If $|C| = 3$, $M|_C$ is connected (at least $2$ edges), so $M \circ A = 0$ leaves $A|_C$ with at most $1$ edge; hence $A|_C = B_2 \oplus [d]$ up to permutation. Yet $\dim(\operatorname{range}(W|_C)) = 2$, so $t$ must have multiplicity $2$ as an eigenvalue of $A|_C$. This is impossible since $d \le S < t$ and $\lambda_2(B_2) \le \frac{1}{2}\tr(B_2) \le S/2 < t$.
+\end{itemize}
+Thus $\alpha > 0$. Consequently $\rho(M) = \alpha + \beta$ is strictly larger than all other eigenvalues of $M$ ($\beta, \beta, \beta - \mu_2, \beta - \mu_3$), so $\rho(M)$ is a simple eigenvalue of $M \ge 0$ with strictly positive eigenvector $v_1 > 0$. If $M$ were reducible ($M = M_1 \oplus M_2$), then $v_1|_{V_1} > 0$ and $v_1|_{V_2} > 0$ would both be eigenvectors of $M$ for $\rho(M)$, contradicting simplicity. Hence $M$ is irreducible.
+\end{proof}
+
+\begin{theorem}[Exact $C_5$ Support Reduction]\label{thm:c5}
+For any $S \in (0, \frac{1}{2})$ and any global maximizer $A \in \mathcal{K}_S$ of $\lambda_3$, we have $G(A) \cong C_5$, $G(M) = \overline{G(A)} \cong C_5$, and $\mu_2 > 0$, $\mu_3 > 0$, so $\lambda_2(A) = \lambda_3(A) = t$.
+\end{theorem}
+
+\begin{proof}
+By Lemmas~\ref{lem:irred} and \ref{lem:kkt}, both $G(A)$ and $G(M)$ are connected $5$-vertex graphs with $E(G(A)) \cap E(G(M)) = \emptyset$; in particular, $G(A)$ and its complement $\overline{G(A)}$ are both connected.
+
+\emph{Step 1: $G(A)$ is not bipartite.} If $G(A)$ were bipartite, then $A_0 := A - \diag(A)$ would have spectrum symmetric about $0$, hence $\lambda_3(A_0) = 0$ (since $5$ is odd). By Weyl's inequality, $\lambda_3(A) \le \lambda_3(A_0) + \max_i A_{ii} \le 0 + S = S < t$, a contradiction.
+
+\emph{Step 2: $G(A)$ has no leaf (vertex of degree $1$).} Suppose $v$ has degree $1$ in $G(A)$ with unique neighbor $u$. Deleting row and column $u$ from $A$ yields the $4 \times 4$ principal submatrix $A^{(u)} = [A_{vv}] \oplus B_3$, where $B_3 \ge 0$ is $3 \times 3$ symmetric with $\tr(B_3) \le S$. By Cauchy interlacing, $\lambda_3(A) \le \lambda_2(A^{(u)})$. Since $A_{vv} \le S$ and $\lambda_2(B_3) = \tr(B_3) - \lambda_1(B_3) - \lambda_3(B_3) \le \tr(B_3) \le S$ (as $\lambda_3(B_3) \ge -\lambda_1(B_3)$), at most one eigenvalue of $A^{(u)}$ exceeds $S$. Thus $\lambda_3(A) \le \lambda_2(A^{(u)}) \le S < t$, a contradiction.
+
+\emph{Step 3: Exhaustive $5$-vertex classification and House elimination.} There are exactly $5$ isomorphism classes of connected non-bipartite $5$-vertex graphs with connected complement (verified exhaustively over all $2^{10}$ graphs in \texttt{verify\_sniep5.py}): three of them contain a vertex of degree $1$ (degree sequences $(1,1,2,3,3)$, $(1,2,2,2,3)$, and $(1,2,3,3,3)$), leaving only the $5$-cycle $C_5$ and the House graph ($C_5$ plus one chord, whose complement is the $5$-vertex path $P_5$).
+
+If $G(M) \cong P_5$ (which occurs whenever $G(A)$ is the House graph, or if $G(A) \cong C_5$ and $G(M)$ is a proper $4$-edge connected spanning subgraph of $\overline{C_5} \cong C_5$), then after relabeling vertices along $P_5$, $M$ is an unreduced symmetric tridiagonal (Jacobi) matrix ($M_{i, i+1} > 0$ for $i = 0,1,2,3$). Deleting the first row and last column of $M - \beta I_5$ yields a $4 \times 4$ upper-triangular submatrix with determinant $\prod_{i=0}^3 M_{i,i+1} > 0$, so $\rank(M - \beta I_5) \ge 4$. This contradicts the fact that $\beta$ has multiplicity at least $2$ on $E_{45}$.
+
+Therefore $G(A) \cong C_5$ and $G(M) = \overline{G(A)} \cong C_5$.
+
+\emph{Step 4: $\mu_2 > 0$ and $\mu_3 > 0$.} Relabel vertices along the cycle $G(M) \cong C_5$. Deleting the first two rows and last two columns of $M - \beta I_5$ leaves a $3 \times 3$ upper-triangular submatrix with determinant $M_{\pi(0),\pi(1)} M_{\pi(1),\pi(2)} M_{\pi(2),\pi(3)} > 0$, so $\rank(M - \beta I_5) \ge 3$. Thus $\beta$ has multiplicity at most $2$ as an eigenvalue of $M$. Since $\beta$ already has multiplicity $2$ on $E_{45}$, neither $\beta - \mu_2$ nor $\beta - \mu_3$ can equal $\beta$, forcing $\mu_2 > 0$, $\mu_3 > 0$, and hence $\lambda_2(A) = \lambda_3(A) = t$.
+\end{proof}
+
+\section{The Self-Polar Pentagram Identity and Strict Joint Convexity}
+
+Label the vertices cyclically along $G(A) = C_5$ as $k \in \mathbb{Z}_5$, with diagonal entries $d_k := A_{kk} \ge 0$ ($\sum_{k=0}^4 d_k = S$) and edge weights $a_{k, k+1} := A_{k, k+1} > 0$.
+
+\begin{lemma}[Self-Polar Pentagram Angle Identity]\label{lem:pentagram}
+With the notation of Lemma~\ref{lem:kkt} and Theorem~\ref{thm:c5}, define $g_t(x) := \frac{t - x}{1 - x}$ for $x \in [0, t)$. Then
+\begin{equation}\label{eq:angle_sum}
+\Phi_t(d) := \sum_{k \in \mathbb{Z}_5} \arccos\!\sqrt{g_t(d_k)\, g_t(d_{k+1})} = 2\pi.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $k \in \mathbb{Z}_5$, define $c_k := (\sqrt{\mu_2}\, v_2(k),\; \sqrt{\mu_3}\, v_3(k))^T \in \R^2$, so that $W_{ij} = \langle c_i, c_j \rangle$, and rescale by the strictly positive quantities $\sqrt{\alpha}\, v_1(k)$:
+\[
+p_k := \frac{c_k}{\sqrt{\alpha}\, v_1(k)} \in \R^2.
+\]
+For every edge $\{k, k+1\}$ of $C_5$, the complementarity condition $M_{k, k+1} = 0$ reads $\alpha v_1(k) v_1(k+1) - \langle c_k, c_{k+1} \rangle = 0$, which becomes
+\begin{equation}\label{eq:self_polar}
+\langle p_k, p_{k+1} \rangle = 1 \qquad (k \in \mathbb{Z}_5).
+\end{equation}
+Next, since $A v_2 = t v_2$ and $A v_3 = t v_3$, the $k$-th row gives $a_{k, k-1} c_{k-1} + a_{k, k+1} c_{k+1} = (t - d_k) c_k$. Dividing by $\sqrt{\alpha}\, v_1(k)$ yields the positive linear combination
+\begin{equation}\label{eq:p_rec}
+\frac{a_{k, k-1} v_1(k-1)}{v_1(k)}\, p_{k-1} + \frac{a_{k, k+1} v_1(k+1)}{v_1(k)}\, p_{k+1} = (t - d_k)\, p_k.
+\end{equation}
+Taking the inner product of \eqref{eq:p_rec} with $p_k$ and using \eqref{eq:self_polar} together with the Perron eigenvector equation $a_{k,k-1} v_1(k-1) + a_{k,k+1} v_1(k+1) = (1 - d_k) v_1(k)$ gives
+\[
+1 - d_k = (t - d_k)\|p_k\|^2 \implies \|p_k\|^2 = \frac{1 - d_k}{t - d_k} = \frac{1}{g_t(d_k)} > 1.
+\]
+Let $\phi_k \in (0, \frac{\pi}{2})$ be the unoriented angle between $p_k$ and $p_{k+1}$. Then
+\[
+\cos\phi_k = \frac{\langle p_k, p_{k+1} \rangle}{\|p_k\| \|p_{k+1}\|} = \sqrt{g_t(d_k)\, g_t(d_{k+1})} \in (0, 1).
+\]
+Finally, taking the $2 \times 2$ determinant $\det(p_k, \cdot)$ of \eqref{eq:p_rec} gives
+\[
+\det(p_k, p_{k+1}) = \frac{a_{k, k-1} v_1(k-1)}{a_{k, k+1} v_1(k+1)}\, \det(p_{k-1}, p_k).
+\]
+Since $0 < \cos\phi_k < 1$, we have $\det(p_k, p_{k+1}) \neq 0$, and the positive proportionality factors imply that all five determinants $\det(p_k, p_{k+1})$ share the same strict sign. Thus the directed angles $\theta_k \in (-\frac{\pi}{2}, \frac{\pi}{2})$ from $p_k$ to $p_{k+1}$ are either all $+\phi_k$ or all $-\phi_k$. Because the closed sequence $p_0 \to p_1 \to p_2 \to p_3 \to p_4 \to p_0$ returns to $p_0$, $\sum_{k=0}^4 \theta_k$ is an integer multiple of $2\pi$. Since $0 < \sum_{k=0}^4 \phi_k < \frac{5\pi}{2} < 4\pi$, we must have $\sum_{k=0}^4 \phi_k = 2\pi$.
+\end{proof}
+
+\begin{lemma}[Strict Joint Convexity]\label{lem:convex}
+For any fixed $t \in (0, 1)$, the function
+\[
+f_t(x, y) := \arccos\!\sqrt{g_t(x)\, g_t(y)}, \qquad g_t(x) = \frac{t - x}{1 - x},
+\]
+is strictly jointly convex on $[0, t)^2$.
+\end{lemma}
+
+\begin{proof}
+Write $h(x) := -\frac{1}{2}\ln g_t(x)$ on $[0, t)$, so that $u(x, y) := \sqrt{g_t(x) g_t(y)} = e^{-(h(x)+h(y))} \in (0, 1)$ and $f_t(x, y) = \arccos(e^{-H})$ with $H = h(x) + h(y)$. Direct differentiation gives
+\[
+h'(x) = \frac{1-t}{2(t-x)(1-x)} > 0, \qquad h''(x) = \frac{(1-t)(1+t-2x)}{2(t-x)^2(1-x)^2} > 0,
+\]
+and the exact identity
+\begin{equation}\label{eq:h_ratio}
+\frac{h'(x)^2}{h''(x)} = \frac{1-t}{2(1+t-2x)} = \frac{1 - g_t(x)}{2(1 + g_t(x))}.
+\end{equation}
+For $\psi(H) := \arccos(e^{-H})$, we have $\psi'(H) = \frac{u}{\sqrt{1 - u^2}} > 0$ and $\psi''(H) = -\frac{u}{(1-u^2)^{3/2}}$, so the Hessian of $f_t$ is
+\[
+\nabla^2 f_t(x, y) = \frac{u}{\sqrt{1 - u^2}} \left[
+\begin{pmatrix} h''(x) & 0 \\ 0 & h''(y) \end{pmatrix}
+- \frac{1}{1 - u^2} \begin{pmatrix} h'(x) \\ h'(y) \end{pmatrix} \begin{pmatrix} h'(x) & h'(y) \end{pmatrix}
+\right].
+\]
+By the Schur complement criterion, since $h''(x), h''(y) > 0$, the matrix $\nabla^2 f_t(x, y)$ is strictly positive definite if and only if
+\[
+\frac{h'(x)^2}{h''(x)} + \frac{h'(y)^2}{h''(y)} < 1 - u^2 = 1 - g_t(x) g_t(y).
+\]
+Setting $a := g_t(x) \in (0, 1)$ and $b := g_t(y) \in (0, 1)$ and substituting \eqref{eq:h_ratio}, the left-hand side equals
+\[
+\frac{1 - a}{2(1 + a)} + \frac{1 - b}{2(1 + b)} = \frac{1 - ab}{(1 + a)(1 + b)} < 1 - ab,
+\]
+because $(1 + a)(1 + b) > 1$ and $1 - ab > 0$. Hence $\nabla^2 f_t(x, y) \succ 0$ everywhere on $[0, t)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+As noted after Proposition~\ref{prop:extremal}, it suffices to prove the bound for $S \in (0, \frac{1}{2})$ and $\lambda_1 = 1$. Let $A \in \mathcal{K}_S$ be a global maximizer of $\lambda_3(A) = t \ge t^*(S) > S$. By Theorem~\ref{thm:c5} and Lemma~\ref{lem:pentagram}, its diagonal $d = (d_0, \dots, d_4)$ lies in the simplex $\Delta_S := \{d \in \R_{\ge 0}^5 : \sum_{k=0}^4 d_k = S\} \subset [0, t)^5$ and satisfies $\Phi_t(d) = 2\pi$.
+
+By Lemma~\ref{lem:convex}, $\Phi_t(d) = \sum_{k \in \mathbb{Z}_5} f_t(d_k, d_{k+1})$ is strictly convex on $\Delta_S$. Therefore $\Phi_t$ attains its maximum over $\Delta_S$ strictly at the extreme points (vertices) of $\Delta_S$, namely $d = (S, 0, 0, 0, 0)$ and its cyclic shifts:
+\begin{equation}\label{eq:vertex_bound}
+2\pi = \Phi_t(d) \le \Phi_t(S, 0, 0, 0, 0) = 3\arccos(t) + 2\arccos\!\sqrt{\frac{t(t-S)}{1-S}},
+\end{equation}
+with equality if and only if $d$ is a cyclic shift of $(S, 0, 0, 0, 0)$.
+
+Let $\phi_1 := \arccos(t) \in (0, \frac{\pi}{2})$ and $\phi_0 := \arccos\sqrt{\frac{t(t-S)}{1-S}} \in (0, \frac{\pi}{2})$. The right-hand side $R(t) := 3\phi_1 + 2\phi_0$ is strictly decreasing in $t \in (S, 1)$, satisfies $R(t) \in (0, \frac{5\pi}{2})$, and $R(t) = 2\pi \iff 3\phi_1 = 2\pi - 2\phi_0 \implies \cos(3\phi_1) = \cos(2\phi_0)$. Using $\cos(3\phi_1) = 4t^3 - 3t$ and $\cos(2\phi_0) = \frac{2t(t-S)}{1-S} - 1$, we have the exact factorization
+\[
+\cos(3\phi_1) - \cos(2\phi_0) = \frac{(t - 1)\, Q(t, S)}{1 - S}.
+\]
+At $t = t^*(S)$, $Q(t^*(S), S) = 0$; moreover $\phi_1(t^*(S)) \in (\frac{\pi}{3}, \frac{2\pi}{5})$ (since $t^*(S) \in [\frac{\sqrt{5}-1}{4}, \frac{1}{2})$), so $3\phi_1 \in (\pi, \frac{6\pi}{5})$ and $2\pi - 2\phi_0 \in (\pi, 2\pi)$, where $\cos$ is strictly increasing on $(\pi, 2\pi)$. Hence $R(t^*(S)) = 2\pi$.
+
+Since $R(t)$ is strictly decreasing and $R(t) \ge 2\pi = R(t^*(S))$ by \eqref{eq:vertex_bound}, we conclude $t \le t^*(S)$, completing the proof of \eqref{eq:main_explicit} and \eqref{eq:main_quad}. Finally, equality $t = t^*(S)$ forces equality in \eqref{eq:vertex_bound}, so $G(A) \cong C_5$ and $d = (S, 0, 0, 0, 0)$ up to permutation similarity.
+\end{proof}
+
+\section{Verification Summary}
+
+All algebraic identities, the exhaustive classification of $5$-vertex connected non-bipartite graphs with connected complement, the Hessian positivity of $f_t$, and unconstrained $15$-variable numerical stress tests over $\mathcal{K}_S$ are independently verified in the accompanying script \texttt{verify\_sniep5.py}. This manuscript is \textbf{not Lean-formalized} (no Lean 4 proof artifact or CI badge is claimed).
+
+\begin{thebibliography}{9}
+
+\bibitem{LoewyLondon1978}
+R. Loewy and D. London,
+\emph{A note on an inverse problem for nonnegative matrices},
+Linear and Multilinear Algebra \textbf{6} (1978), 83--90.
+
+\bibitem{Meehan1998}
+M. E. Meehan,
+\emph{Some results on matrix spectra},
+Ph.D. thesis, National University of Ireland, Dublin, 1998.
+
+\bibitem{LoewyMcDonald2004}
+R. Loewy and J. J. McDonald,
+\emph{The symmetric nonnegative inverse eigenvalue problem for $5 \times 5$ matrices},
+Linear Algebra Appl. \textbf{393} (2004), 275--298.
+
+\bibitem{Spector2011}
+O. Spector,
+\emph{A characterization of trace zero symmetric nonnegative $5 \times 5$ matrices},
+Linear Algebra Appl. \textbf{434} (2011), no. 4, 1000--1017.
+
+\bibitem{LoewySpector2017}
+R. Loewy and O. Spector,
+\emph{A necessary condition for the spectrum of nonnegative symmetric $5 \times 5$ matrices},
+Linear Algebra Appl. \textbf{528} (2017), 206--272. \href{https://arxiv.org/abs/1602.05051}{arXiv:1602.05051}.
+
+\bibitem{JohnsonMarijuanPisonero2017}
+C. R. Johnson, C. Mariju\'an, and M. Pisonero,
+\emph{A new necessary condition for the $5 \times 5$ symmetric nonnegative inverse eigenvalue problem},
+Linear Algebra Appl. \textbf{534} (2017), 160--166.
+
+\bibitem{Loewy2021}
+R. Loewy,
+\emph{On the symmetric nonnegative inverse eigenvalue problem for $5 \times 5$ matrices},
+Electron. J. Linear Algebra \textbf{37} (2021), 1--13.
+
+\bibitem{MarijuanPisonero2023}
+C. Mariju\'an and M. Pisonero,
+\emph{On the $5 \times 5$ symmetric nonnegative inverse eigenvalue problem},
+Linear Algebra Appl. \textbf{675} (2023), 338--343.
+
+\bibitem{JinKeSui2026}
+Z. Jin, Y. Ke, and X. Sui,
+\emph{A New Impossibility Region for the $5 \times 5$ Symmetric Nonnegative Inverse Eigenvalue Problem},
+arXiv preprint, August 19, 2026. \href{https://arxiv.org/abs/2608.19435}{arXiv:2608.19435}.
+
+\bibitem{Petkov2026}
+S. Petkov,
+\emph{The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five},
+Hexagon preprint, November 17, 2026. \href{https://hexagonmath.org/2611.00565v1}{hexagonmath.org/2611.00565v1}.
+
+\end{thebibliography}
+
+\end{document}

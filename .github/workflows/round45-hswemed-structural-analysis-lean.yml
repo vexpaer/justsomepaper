@@ -77,7 +77,7 @@ jobs:
           persist-credentials: false
       - name: Publish provisional release
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag=round45-hswemed-structural-analysis-v1.0.0

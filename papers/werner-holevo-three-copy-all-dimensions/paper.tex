@@ -6,40 +6,31 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Werner--Holevo Tensor-Power Norms\\ Through Eight Copies and Sharp Nine- and Ten-Copy Limits}
+\title{Exact Werner--Holevo Tensor-Power Norms\\ Through Ten Copies}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We determine the maximal output operator norm of the third tensor
-power of the antisymmetric Werner--Holevo channel, for every
-\(d\ge2\). It is \(2/(d(d-1)^2)\), exactly the product of the
-two-copy and one-copy values. Equivalently the three-copy
-antisymmetric projector has maximum product overlap
-\((d-1)/(4d)\). The lower bound is attained by pairing two copies
-maximally and using orthogonal input-output vectors on the third.
-The upper bound uses a bosonic two-extension with two partial
-transposes, a fourteen-variable permutation reduction, and an exact
-rational matrix certificate valid uniformly in \(d\). Positivity
-of 112 rational matrices and 210 small rational identities suffice
-for the certificate; an included stand-alone verifier checks both.
-No floating-point optimization is a premise of the theorem.
-The fourth power is also determined exactly: two optimal pairs
-attain the bound \(4/[d^2(d-1)^2]\) for the channel.
-For five copies the exact answer is \(4/[d^2(d-1)^3]\).
-Its certificate reduces the orbit sums to weight blocks of
-symmetric powers of two-dimensional tests. The sixth-power answer
-is \(8/[d^3(d-1)^3]\), combining this reduction with full
-bosonic symmetry. The same method also settles the eighth power,
-with exact value \(16/[d^4(d-1)^4]\). For seven copies we prove
-the exact same paired formula in all dimensions, by joining a
-finite window and a tail with positive rational Gram charts.
-The maximum output operator norms are thus known exactly through
-eight copies. For nine and ten copies the sharp dimension-free
-product overlap is \(1/32\), attained in the dimension limit.
-The paired formula is exact for both in all sufficiently large dimensions.
+The antisymmetric Werner--Holevo channel was the first explicit
+counterexample to multiplicativity of the maximum output
+operator norm. We determine that norm for its first ten tensor
+powers in every local dimension. For \(d\ge2\) and \(1\le n\le10\),
+the value is
+\[
+ \nu_\infty(\Phi_d^{\otimes n})=
+ \frac{2^{\lfloor n/2\rfloor}}
+      {d^{\lfloor n/2\rfloor}(d-1)^{\lceil n/2\rceil}}.
+\]
+Bell-pair inputs, with a single unpaired factor when \(n\) is odd,
+attain the lower bound. For the upper bounds we use a bosonic
+two-extension, transpose tests reduced to permutation orbits, and
+exact rational Gram certificates. For the seventh, ninth, and tenth
+powers, rational positivity charts join the finite-dimensional
+certificates to a uniform tail. The verifiers check the coefficient
+identities and the required positivity without relying on numerical
+optimization. We make no claim for arbitrary copy counts.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -787,7 +778,7 @@ continuously. The nonvanishing left null ensures that the remaining
 row holds, and the endpoint Gram matrices are strictly positive
 definite, so all corrected matrices stay positive in a possibly
 smaller neighborhood. This proves the exact upper bound for all
-sufficiently large \(d=1+2/y\). No explicit threshold is asserted.
+sufficiently large \(d=1+2/y\). Section~\ref{sec:ten-all} makes the threshold explicit.
 \end{proof}
 
 \section{The nine-copy formula in all sufficiently large dimensions}
@@ -813,8 +804,56 @@ with both the compression columns and the right-hand side,
 and nonvanishing at zero. The endpoint Gram matrices are strict,
 so the same nonsingular-minor and continuity argument as in the
 ten-copy proof preserves both the equations and positivity for
-all sufficiently small positive \(y\). No exactness at all
-remaining finite dimensions is claimed.
+all sufficiently small positive \(y\). This continuation alone does not cover all finite dimensions;
+see Section~\ref{sec:ten-all}.
+\end{proof}
+
+\section{Closing the remaining ninth- and tenth-power gaps}\label{sec:ten-all}
+\begin{theorem}
+For every integer dimension \(d\ge2\) and every copy count
+\(1\le n\le10\),
+\[
+ \nu_\infty(\Phi_d^{\otimes n})
+ =\frac{2^{\lfloor n/2\rfloor}}
+ {d^{\lfloor n/2\rfloor}(d-1)^{\lceil n/2\rceil}}.
+\]
+\end{theorem}
+\begin{proof}
+The single-copy and two-copy formulas were given at the start,
+and the preceding sections complete the range from three through
+eight. For \(d=2\) the channels are unitary. For \(d=3\) use
+the prior qutrit all-power result. It remains to compare with the
+paired lower bounds for \(n=9,10\) at \(d\ge4\).
+
+The source provides checked rational Gram certificates at all
+integers \(4\le d\le139\) for nine copies and \(4\le d\le24\) for ten copies. The same Schur-complement
+test as above accepts precisely positive rational matrices, and
+the coefficient checker validates every orbit equation. The
+dyadic baseline matrices by themselves are not the certificate:
+the verifier certifies the exact rational pivot correction and its
+positivity. The common left null ensures all rows are satisfied.
+
+The degree-two inverse numerator \(V\) and strict endpoint Grams are
+the ones from the preceding two continuation proofs. For
+\(0\le y\le2/3\), the three eigenvalues of \(L(y)\) stated in the
+seven-copy analysis are positive, so \(V\) is positive definite
+with constant diagonal. Its diagonal and the sum of a diagonal and
+the indicated singleton off-diagonal entry are both positive.
+Thus the identity-orbit component of the left null is nonzero on
+this whole interval at both powers, and the pivot equations suffice. To make the initial
+tail explicit, relative congruences of the endpoint blocks, an
+invertible minor, and a positive rational vector \(u\) certify
+\(Mu+b<u\) over the interval \(0\le y\le 2/(D-1)\),
+with \(D=10{,}000\) for nine copies and \(D=1{,}000\) for
+ten copies. The upper bounds on absolute coefficient sums are
+recomputed exactly. The attached affine Gram charts cover \(140\le d\le10{,}000\)
+for nine copies and \(25\le d\le1000\) for ten copies.
+The checker orders their exact endpoints and verifies the interval
+union. Their exact row-sum bounds give a diagonal correction
+majorant in each relative Gram block. Subtracting that majorant
+from each endpoint and checking strict positivity by Schur
+complements proves positivity throughout the chart. All dimensions are thereby
+covered, with the paired testers attaining the claimed values.
 \end{proof}
 
 \section{A uniform bound for bipartite-source network states}

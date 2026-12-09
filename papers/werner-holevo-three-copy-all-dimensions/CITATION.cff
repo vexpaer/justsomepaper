@@ -1,18 +1,18 @@
 cff-version: 1.6.0
 message: "If you use this result, please cite the corresponding version."
-title: "Exact Werner–Holevo Tensor-Power Norms Through Eight Copies and Sharp Nine- and Ten-Copy Limits"
+title: "Exact Werner–Holevo Tensor-Power Norms Through Ten Copies"
 type: software
 authors:
   - family-names: Wang
     given-names: Ximing
-version: 1.8.0
+version: 1.9.0
 date-released: "2026-12-09"
 repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/werner-holevo-three-copy-all-dimensions"
 preferred-citation:
   type: manuscript
-  title: "Exact Werner–Holevo Tensor-Power Norms Through Eight Copies and Sharp Nine- and Ten-Copy Limits"
+  title: "Exact Werner–Holevo Tensor-Power Norms Through Ten Copies"
   authors:
     - family-names: Wang
       given-names: Ximing
   year: 2026
-  url: "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.8.0"
+  url: "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.9.0"

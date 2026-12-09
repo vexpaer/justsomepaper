@@ -1,6 +1,6 @@
-# Exact Werner–Holevo Tensor-Power Norms Through Eight Copies and Sharp Nine- and Ten-Copy Limits
+# Exact Werner–Holevo Tensor-Power Norms Through Ten Copies
 
-Ximing Wang · December 2026 · computer-assisted exact proofs + standalone Lean 4 formalization (`lean/`)
+Ximing Wang · December 2026 · computer-assisted exact proofs, not Lean-formalized
 
 For the antisymmetric Werner–Holevo channel in every dimension d≥2,
 the maximum output operator norms are:
@@ -13,6 +13,8 @@ the maximum output operator norms are:
 | 6 | 8/[d³(d−1)³] | `python3 verify6.py` |
 | 7 | 8/[d³(d−1)⁴] | `python3 verify7tail.py 50` |
 | 8 | 16/[d⁴(d−1)⁴] | `python3 verify8.py` |
+| 9 | 16/[d⁴(d−1)⁵] | Run the higher-copy replay below |
+| 10 | 32/[d⁵(d−1)⁵] | Run the higher-copy replay below |
 
 For the fifth power, two maximally entangled pairs and a single
 site with orthogonal testers attain the optimum. The upper bound is
@@ -28,7 +30,7 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.8.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.8.0)
+- [v1.9.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.9.0)
 
 The seventh-power proof glues a finite window, a large-dimension
 tail, and twelve rational positivity charts across the entire gap.
@@ -40,13 +42,24 @@ The dimension-three all-power result predates this note. No claim is
 made for arbitrary copy counts, general Schatten norms, or NPT distillability.
 
 For both nine and ten copies, the sharp dimension-free product
-overlap is 1/32, attained as d→∞. In channel normalization,
-(d−1)^n times the maximum output operator norm converges to
-16 at n=9 and 32 at n=10. The paired formula is also exact for
-all sufficiently large dimensions at both n=9 and n=10.
-This is not a general finite-dimensional formula for those powers.
+overlap is 1/32, attained as d→∞. The finite-dimensional paired
+formulas are exact for every d, not just in the large-dimension tail.
+The upper-bound proof joins exact finite witnesses to an explicit
+tail via positive rational Gram charts. To reproduce either proof,
+set `N FIRST TAIL` to `9 140 10000` or `10 25 1000`, respectively:
 
-- `python3 verify_fixed_extended.py 9 certificate9-poly.json.gz`
-- `python3 verify_fixed_extended.py 10 certificate10-poly.json.gz`
-- `python3 verify10tail.py` for eventual ten-copy exactness
-- `python3 verify9tail.py` for eventual nine-copy exactness
+```sh
+# Use: set -- 9 140 10000   or: set -- 10 25 1000
+N=$1; FIRST=$2; TAIL=$3
+python3 verify_fixed_extended.py "$N" "certificate${N}-poly.json.gz"
+python3 "verify${N}tail.py" --store-samples
+python3 verify_relative.py "$N" "$TAIL"
+python3 integer_chart_tables.py "$N"
+python3 verify_mid.py "$N" "$FIRST" "$TAIL"
+python3 verify_finite.py "$N" "$FIRST"
+```
+
+These verifiers require NumPy and python-flint. An approximate
+inverse candidate is checked by exact arithmetic; the proof does not
+assume floating-point positivity. No claim is made for arbitrary
+higher copy counts or NPT distillability.

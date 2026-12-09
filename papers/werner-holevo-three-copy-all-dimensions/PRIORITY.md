@@ -106,3 +106,11 @@ The polynomial continuation proves the exact paired formula for
 all sufficiently large dimensions for the ninth and tenth powers.
 This does not solve arbitrary finite dimensions for those powers
 or regularized all-copy multiplicativity.
+
+Version 1.9.0 closes the finite-dimension gaps for the ninth and
+tenth powers. Together with the elementary first two powers and the
+previous version's results, the exact scope is every local dimension
+and every copy count through ten. No matching all-dimension ninth-
+or tenth-copy upper formula was found in the literature and source
+repositories checked. The claim is about a fixed canonical 2002
+channel, not the regularized all-copy norm or distillability.

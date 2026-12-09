@@ -9,6 +9,7 @@ import json, gzip, os, sys
 import numpy as np
 from polyblocks_fast import P,A,IX,mul,inv,cyc,index,probes
 n=10
+store_samples="--store-samples" in sys.argv
 here=Path(__file__).resolve().parent
 raw=json.loads(gzip.decompress((here/'certificate10-poly.json.gz').read_bytes()))
 keys,hist,labels,ind=index(n,True)
@@ -45,6 +46,7 @@ def one(y):
  assert w@b==0
  get=probes(n,g,1,True)
  out=[]
+ retain=y==0 or (store_samples and y<=2*n+2*max(e for _,_,_,_,X,_ in groups for row in X for e in row)+1)
  for lab,sel,r,K,X,H in groups:
   assert lab in ('reg','A') and len(sel)==10 and len(K)==len(X)>0
   assert all(e>=0 for rr in X for e in rr)
@@ -53,13 +55,17 @@ def one(y):
   # The orbit contraction can be performed before congruence.
   nullsum=(S*w[:,None,None]).sum(axis=0)
   assert not np.any(K@nullsum@K.T),(y,lab,sel,r)
-  if y==0:
+  if retain:
    KSK=K@S@K.T;i,j=np.triu_indices(len(K))
    out.append(KSK[:,i,j]*(1+(i!=j)))
- if y==0:return np.hstack(out)
+ if out:
+  output=np.hstack(out)
+  if store_samples: np.savez(f'tail{n}_samples/node{y:02}.npz',A=output,b=b)
+  if y==0:return output
  return y
 
 if __name__=='__main__':
+ if store_samples:Path(f'tail{n}_samples').mkdir(exist_ok=True)
  max_e=max(e for *_,X,H in groups for rr in X for e in rr)
  nodes=[y for y in range(12+max(2*n+2*max_e,4*n)) if y!=2]
  # The entries of V have degree at most two; w uses five factors.

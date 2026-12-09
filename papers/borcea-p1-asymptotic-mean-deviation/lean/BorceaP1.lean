@@ -970,4 +970,58 @@ theorem weighted_deviation_bound {ι κ : Type*}
 
 #print axioms weighted_deviation_bound
 
+
+/-- Real-parameter derivative along the complex line segment a-c*t. -/
+theorem polynomial_segment_hasDerivAt (P : Polynomial ℂ) (a c : ℂ) (t : ℝ) :
+    HasDerivAt (fun x : ℝ => P.eval (a-c*(x:ℂ)))
+      (-c*P.derivative.eval (a-c*(t:ℂ))) t := by
+  have hlin : HasDerivAt (fun z : ℂ => a-c*z) (-c) (t:ℂ) := by
+    simpa using (hasDerivAt_const (t:ℂ) a).sub ((hasDerivAt_id (t:ℂ)).const_mul c)
+  have h := (P.hasDerivAt (a-c*(t:ℂ))).comp (t:ℂ) hlin
+  have hh := h.comp_ofReal (z := t)
+  simpa [Function.comp_def, mul_comm] using hh
+
+/-- Fundamental theorem of calculus along the actual polynomial segment. -/
+theorem polynomial_segment_integral (P : Polynomial ℂ) (a c : ℂ) :
+    c*(∫ t : ℝ in (0:ℝ)..1, P.derivative.eval (a-c*(t:ℂ))) =
+      P.eval a-P.eval (a-c) := by
+  have hcont : Continuous (fun t : ℝ => -c*P.derivative.eval (a-c*(t:ℂ))) := by
+    fun_prop
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (a := (0:ℝ)) (b := (1:ℝ))
+    (fun t _ => polynomial_segment_hasDerivAt P a c t)
+    (hcont.intervalIntegrable 0 1)
+  rw [intervalIntegral.integral_const_mul] at h
+  simp only [Complex.ofReal_one, Complex.ofReal_zero, mul_one, mul_zero, sub_zero] at h
+  linear_combination -h
+
+/-- Identity E7 for a polynomial with an actual root at a, assuming
+    only the necessary nonzero normalizing factors. -/
+theorem normalized_derivative_integral (P : Polynomial ℂ) (a c : ℂ)
+    (ha : P.eval a = 0) (hc : c ≠ 0) (hd : P.derivative.eval a ≠ 0) :
+    (∫ t : ℝ in (0:ℝ)..1,
+      P.derivative.eval (a-c*(t:ℂ))/P.derivative.eval a) =
+      -P.eval (a-c)/(c*P.derivative.eval a) := by
+  have h := polynomial_segment_integral P a c
+  rw [ha, zero_sub] at h
+  simp_rw [div_eq_mul_inv]
+  rw [intervalIntegral.integral_mul_const]
+  field_simp
+  linear_combination h
+
+/-- The ratio of evaluations of a root-factor polynomial is the finite
+    product of the normalized linear factors used in the manuscript. -/
+theorem normalized_root_product {ι : Type*} (S : Finset ι) (ζ : ι → ℂ)
+    (a c : ℂ) (t : ℝ) (h : ∀ j ∈ S, a-ζ j ≠ 0) :
+    (∏ j ∈ S, (a-c*(t:ℂ)-ζ j))/(∏ j ∈ S, (a-ζ j)) =
+      ∏ j ∈ S, ((1:ℂ)-(t:ℂ)*(c/(a-ζ j))) := by
+  rw [← Finset.prod_div_distrib]
+  apply Finset.prod_congr rfl
+  intro j hj
+  field_simp [h j hj] <;> ring
+
+#print axioms polynomial_segment_integral
+#print axioms normalized_derivative_integral
+#print axioms normalized_root_product
+
 end BorceaP1

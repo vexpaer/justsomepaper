@@ -51,10 +51,12 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/RATING.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/PRIORITY.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/verify_sniep5.py"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/verify_sniep5.py",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/lean/README.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/lean/lake_build.log"
       ],
       "assessment_date": "2026-12-08",
-      "assessment_scope": "Complete elementary analytic proof for all S in [0, lambda_1/2) (paper.tex) plus standalone symbolic/numerical verification (verify_sniep5.py). Not Lean-formalized (no Lean 4 artifact or CI badge claimed)."
+      "assessment_scope": "Complete elementary analytic proof for all S in [0, lambda_1/2) (paper.tex), standalone symbolic/numerical verification (verify_sniep5.py), and standalone zero-Mathlib Lean 4.33.1 core formalization (lean/, 46 axiom-audited theorems, 0 sorry, standard axioms only, kernel 1024-graph classification; classical real-analytic interfaces explicit; no CI badge claimed)."
     },
     "papers/erdos-845-smooth-sum-density": {
       "grade": "O",

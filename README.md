@@ -311,7 +311,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
-| [Sharp low-trace spectral bound for the $5 \times 5$ SNIEP](papers/sniep-5x5-sharp-low-trace-bound/) | 🟡 Provisional first exact sharp bound $4(\lambda_1 - S)\lambda_3^2 + 2\lambda_1(\lambda_1 - 2S)\lambda_3 - \lambda_1^2(\lambda_1 - S) \le 0$ for all $S = \operatorname{tr}(A) \in [0, \frac{1}{2}\lambda_1)$, attained by a unique 1-loop mirror-symmetric weighted $C_5$ family; strictly improves Jin–Ke–Sui (2026) to 100% sharpness and unifies Spector (2011) with Loewy–Spector (2017) | — | Analytic proof (`paper.tex`) + standalone SymPy/NumPy verification (`verify_sniep5.py`); not Lean-formalized (未形式化) | 🐦‍🔥 **O** |
+| [Sharp low-trace spectral bound for the $5 \times 5$ SNIEP](papers/sniep-5x5-sharp-low-trace-bound/) | 🟡 Provisional first exact sharp bound $4(\lambda_1 - S)\lambda_3^2 + 2\lambda_1(\lambda_1 - 2S)\lambda_3 - \lambda_1^2(\lambda_1 - S) \le 0$ for all $S = \operatorname{tr}(A) \in [0, \frac{1}{2}\lambda_1)$, attained by a unique 1-loop mirror-symmetric weighted $C_5$ family; strictly improves Jin–Ke–Sui (2026) to 100% sharpness and unifies Spector (2011) with Loewy–Spector (2017) | — | [Lean 4.33.1 verified core (46 audited theorems, 0 sorry, local build: Prop. 2.1, kernel 1024-graph classification, P₅/C₅ rank bounds, Lemmas 4.1–4.2, Thm. 1.1 closure)](papers/sniep-5x5-sharp-low-trace-bound/lean/README.md) + analytic proof (`paper.tex`) & SymPy/NumPy verification (`verify_sniep5.py`) | 🐦‍🔥 **O** |
 
 ### Analysis and inequalities (4)
 

@@ -115,6 +115,10 @@ The v1.19.0–v1.28.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidit
 
 [v1.32.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.32.0) proves the [sharp uniform five-factor PPT/SEP gap](mixed-ppt-sharp-gap/): the ratio is at least 96/89 for every non-all-qubit dimension profile, with equality only at the dimension multiset `(3, 3, 2, 2, 2)`. These supplements use exact symbolic rational certificates; no new Lean claim or unrestricted separable formula.
 
+[v1.33.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.33.0) proves [exact Bell thresholds](mixed-bell-thresholds/) for heterogeneous Werner products, the antisymmetric chamber below saturation, and the sharp six-factor PPT/SEP ratio 27/25.
+[v1.34.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.34.0) computes [every two-nonqubit PPT profile](mixed-two-core-atlas/) at arbitrary maximally entangled ancillary rank.
+[v1.35.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.35.0) proves the [sharp heterogeneous gap through thirteen](mixed-uniform-gap-13/), with equality only at two qutrits padded by qubit singlets. The bounds also allow any length at least six with at most thirteen nonqubit sites. These are mathematical supplements, not Lean updates or unrestricted separable formulas.
+
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas
 
 | Power | Sharp dimension-free overlap | Exact maximum-output norm for all sufficiently large d |

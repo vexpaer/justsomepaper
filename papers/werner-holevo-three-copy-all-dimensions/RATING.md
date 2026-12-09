@@ -54,3 +54,9 @@ O / 95 project evaluation and no new Lean claim.
 The [unequal optimizer rigidity supplement](mixed-unequal-optimizer-rigidity/)
 adds the complete maximizing-pair classification to the two uniform slices.
 The provisional O / 95 assessment and no-new-Lean status are unchanged.
+
+The [v1.33.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.33.0)–[v1.35.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.35.0) supplements add finite Bell thresholds,
+the complete two-nonqubit PPT atlas, and a sharp dimension-uniform
+PPT/separable comparison through thirteen factors. They extend the
+same project's scope without a separate O.W.L. grade or new Lean claim;
+the provisional O / 95 assessment is retained.

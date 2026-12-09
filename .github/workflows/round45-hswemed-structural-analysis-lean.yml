@@ -52,8 +52,7 @@ jobs:
           import re
           from pathlib import Path
           lines = Path("axioms.txt").read_text().splitlines()
-          rows = [re.search(r"depends on axioms: \[(.*)\]", line) for line in lines]
-          rows = [m.group(1) for m in rows if m]
+          rows = re.findall(r"depends on axioms: \[(.*?)\]", "\n".join(lines), flags=re.S)
           assert len(rows) == 4, f"expected 4 exported theorem audits, got {len(rows)}"
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for row in rows:

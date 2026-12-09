@@ -1,9 +1,10 @@
-name: Exact mixed-dimension Werner-Holevo triple
+name: Exact mixed-dimension Werner-Holevo products
 on:
   push:
     branches: [main]
     paths:
       - 'papers/werner-holevo-three-copy-all-dimensions/mixed-three/**'
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-four/**'
       - '.github/workflows/werner-holevo-mixed-three.yml'
   workflow_dispatch:
 permissions:
@@ -14,9 +15,6 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-three
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,27 +23,35 @@ jobs:
       - name: Replay the two exact certificates and inspect the archived PDF
         run: |
           set -euo pipefail
+          cd papers/werner-holevo-three-copy-all-dimensions
           python3 -m pip install 'sympy==1.13.3'
-          python3 audit_tables.py
-          python3 verify_mixed_three.py
-          python3 verify_mixed_ppt.py
+          python3 mixed-three/audit_tables.py
+          python3 mixed-three/verify_mixed_three.py
+          python3 mixed-three/verify_mixed_ppt.py
           sudo apt-get update -qq
           sudo apt-get install -y -qq texlive-latex-extra poppler-utils zip
-          pdftotext -f 1 -l 1 mixed-three.pdf - | grep -F 'Ximing Wang'
-          pdfinfo mixed-three.pdf | grep -E '^Author:[[:space:]]+Ximing Wang$'
-          mkdir -p rebuilt
-          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rebuilt mixed-three.tex
-          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rebuilt mixed-three.tex
-          pdftotext -f 1 -l 1 rebuilt/mixed-three.pdf - | grep -F 'Ximing Wang'
-          tag=werner-holevo-three-copy-all-dimensions-v1.19.0
-          zip -q "$tag-mixed-three.zip" README.md PRIORITY.md mixed-three.tex verify_mixed_three.py verify_mixed_ppt.py audit_tables.py mixed-three-certificate.json
+          for note in mixed-three mixed-four; do
+            (
+              cd "$note"
+              pdftotext -f 1 -l 1 "$note.pdf" - | grep -F 'Ximing Wang'
+              pdfinfo "$note.pdf" | grep -E '^Author:[[:space:]]+Ximing Wang$'
+              mkdir -p rebuilt
+              pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rebuilt "$note.tex"
+              pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rebuilt "$note.tex"
+              pdftotext -f 1 -l 1 "rebuilt/$note.pdf" - | grep -F 'Ximing Wang'
+            )
+          done
+          tag=werner-holevo-three-copy-all-dimensions-v1.20.0
+          mkdir -p mixed-release
+          cp mixed-three/mixed-three.pdf mixed-four/mixed-four.pdf mixed-release/
+          zip -q "mixed-release/$tag-mixed.zip" \
+            mixed-three/{README.md,PRIORITY.md,mixed-three.tex,verify_mixed_three.py,verify_mixed_ppt.py,audit_tables.py,mixed-three-certificate.json} \
+            mixed-four/{README.md,PRIORITY.md,mixed-four.tex}
       - uses: actions/upload-artifact@v4
         with:
           name: wh-mixed-three
           if-no-files-found: error
-          path: |
-            papers/werner-holevo-three-copy-all-dimensions/mixed-three/mixed-three.pdf
-            papers/werner-holevo-three-copy-all-dimensions/mixed-three/*-mixed-three.zip
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-release/*
   release:
     if: github.ref == 'refs/heads/main'
     needs: verify
@@ -61,6 +67,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=werner-holevo-three-copy-all-dimensions-v1.19.0
+          tag=werner-holevo-three-copy-all-dimensions-v1.20.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" mixed-three.pdf "$tag-mixed-three.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.19.0: exact mixed-dimension triples" --notes "Self-contained supplement: exact separable and PPT support for three antisymmetric Werner-Holevo factors in arbitrary finite local dimensions. It does not add a higher tensor exponent or extend the Lean backbone. The previous identical-factor results and archives remain in v1.18.0."
+          gh release create "$tag" mixed-three.pdf mixed-four.pdf "$tag-mixed.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.20.0: exact mixed-dimension triples and quadruples" --notes "Exact separable support for arbitrary unequal triples and quadruples of antisymmetric Werner-Holevo factors, and exact PPT support for unequal triples. The four-factor proof uses the three-factor certificate and a rank bound after removing the smallest local site. No new Lean claim or arbitrary mixed-copy theorem. The identical-factor higher powers remain archived in v1.18.0."

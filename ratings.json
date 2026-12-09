@@ -5957,7 +5957,7 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/verify/verify_all.sh"
       ],
       "assessment_date": "2026-12-08",
-      "assessment_scope": "Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Not Lean-formalized (未形式化); verified via analytic proof + C99 IEEE-754 FE_UPWARD replay."
+      "assessment_scope": "Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Algebraic/geometric/second-moment/rational-regime core formalized in zero-dependency Lean 4.33.1 (lean/, 276 theorems, 0 sorry, standard axioms only); complex-analytic bounds and 12-strip interval verification remain in paper.tex and C99 IEEE-754 FE_UPWARD replay (verify/)."
     },
     "papers/two-qubit-ree-additivity": {
       "grade": "O",

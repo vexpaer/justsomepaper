@@ -122,13 +122,77 @@ a=AA[:,rows,:]
 assert np.array_equal(bind[0],a[0]@anch)
 d=recipe['dimension']; y0=fmpq(2,d-1)
 assert 0<y0<=1
-bE=fmpq(0); bR=fmpq(0)
+
+# Componentwise coefficient bounds in the relative coordinates.
+S=fmpq_mat(len(rows),len(rows)); b=fmpq_mat(len(rows),1)
 for j in range(1,max(len(AA),len(BB))):
  if j<len(AA):
   E=num*minor(a[j])
-  bE+=fmpq(max(sum(abs(v) for v in row) for row in E.tolist()),den0)*y0**j
+  S+=fmpq_mat([[abs(x) for x in rr] for rr in E.tolist()])*(y0**j/den0)
  rhs=(bind[j] if j<len(BB) else np.zeros(len(rows),dtype=object))-(a[j]@anch if j<len(AA) else 0)
  w=num*fmpz_mat(len(rows),1,rhs.tolist())
- bR+=fmpq(max(abs(v) for v in w.entries())*den**2,t*den0)*y0**j
-assert bE<=fmpq(1,2) and 4*dmax*bR<=floor
+ b+=fmpq_mat([[abs(x)] for x in w.entries()])*(y0**j*den**2/(t*den0))
+u=fmpq_mat([[fmpq(x)] for x in recipe['componentwise_bounds']])
+assert len(u.entries())==len(rows) and min(u.entries())>0
+# This strict supersolution proves contraction in the u-weighted maximum
+# norm, and bounds the absolute coordinate correction entrywise by u.
+assert min((u-S*u-b).entries())>0
+zfull=[fmpq(0)]*len(z)
+for k,v in zip(cols,u.entries(),strict=True):zfull[k]=v
+start=0
+for F in W:
+ l=len(F); k=(int((8*l+1)**.5)-1)//2
+ II,JJ=np.triu_indices(k); B=fmpq_mat(k,k)
+ for i,j,v in zip(II,JJ,zfull[start:start+l],strict=True):B[int(i),int(j)]=B[int(j),int(i)]=v
+ assert max(sum(B[i,j] for j in range(k)) for i in range(k))<floor
+ start+=l
+assert start==len(zfull)
 print(f"Seven-copy tail: exact compatibility and positivity for all d >= {d}.")
+from concurrent.futures import ProcessPoolExecutor
+import os, sys
+def _homogenize(X,p,q):
+ m=max(len(AA),len(BB))-1
+ Z=X[-1].copy();h=q
+ for XX in X[-2::-1]:
+  Z=Z*p+h*XX;h*=q
+ return Z*q**(m-(len(X)-1))
+
+def _finite_check(recipe):
+ d=recipe['d']; rows=recipe['rows']; cols=recipe['cols']
+ assert len(rows)==len(cols)==153 and len(set(rows))==len(set(cols))==153
+ assert all(0<=i<154 for i in rows) and all(0<=i<AA.shape[2] for i in cols)
+ yy=Fraction(2,d-1)
+ a=_homogenize(AA,yy.numerator,yy.denominator)
+ b=_homogenize(BB,yy.numerator,yy.denominator)
+ anchor=np.array(recipe['h'],dtype=object)
+ assert len(anchor)==a.shape[1]
+ bits=point_data['bits']; assert isinstance(bits,int) and 4*N<=bits<=128
+ residual=b*2**(bits-4*N)-a@anchor
+ V=fmpz_mat(a[np.ix_(rows,cols)].tolist())
+ v=fmpz_mat(153,1,residual[rows].tolist())
+ x=fmpq_mat(V).solve(fmpq_mat(v))
+ num,denom=x.numer_denom()
+ assert np.array_equal(a[:,cols] @ np.array(list(map(int,num.entries())),dtype=object),residual*int(denom))
+ H=[fmpq(int(t)) for t in anchor]
+ for i,t in zip(cols,x.entries()):H[i]+=t
+ start=0
+ for lab,sel,r,K,X,old in groups:
+  k=len(K); F=fmpq_mat(k,k)
+  for i,j in zip(*np.triu_indices(k)):
+   F[int(i),int(j)]=F[int(j),int(i)]=H[start]
+   start+=1
+  for i in range(k):
+   f=F[i,i]
+   assert f>0,(d,k,i)
+   for j in range(i+1,k):
+    for l in range(j,k): F[j,l]-=F[i,j]*F[i,l]/f
+ assert start==len(H)
+ return d
+
+point_data=json.loads(gzip.decompress(b''.join(p.read_bytes() for p in sorted(here.glob('certificate7-finite-recipes.json.gz.part*')))))
+if __name__=='__main__':
+ ds=point_data['charts']
+ assert [x['d'] for x in ds]==list(range(4,int(sys.argv[1])+1))
+ with ProcessPoolExecutor(min(4,os.cpu_count() or 1)) as pool:
+  results=list(pool.map(_finite_check,ds))
+ print(f"Seven-copy finite window: exact certificates for every d from {min(results)} to {max(results)}.")

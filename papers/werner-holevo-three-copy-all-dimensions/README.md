@@ -1,4 +1,4 @@
-# Exact Werner–Holevo Tensor-Power Norms and a Sharp Seven-Copy Tail
+# Exact Werner–Holevo Tensor-Power Norms and Sharp Seven- and Ten-Copy Limits
 
 Ximing Wang · December 2026 · computer-assisted exact proofs, not Lean-formalized
 
@@ -27,17 +27,25 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.6.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.6.0)
+- [v1.7.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.7.0)
 
 For the seventh power, the sharp dimension-free product-overlap
-bound is 1/16, attained in the limit d→∞. The maximum output operator
-norm is exactly 1/648 at d=4 and 1/4000 at d=5. It is also exactly
-8/[d³(d−1)⁴] for all d≥51,200 by an exact rational continuation bound.
-The values at intermediate finite dimensions are not all covered. Replay
-the fixed certificates with
+bound is 1/16, attained in the limit d→∞. The maximum output operator norm is exactly
+8/[d³(d−1)⁴] for every integer 4≤d≤50 and for all d≥3,900.
+The intervening dimensions are not covered by this version.
+Replay the exact finite-window and tail certificates with
+`python3 verify7tail.py 50` (NumPy and python-flint); the original
+endpoint and d=4,5 witnesses can also be checked with
 `python3 verify7fixed.py certificate7-limit.json.gz certificate7-d4.json.gz certificate7-d5.json.gz`.
-
-Replay the tail with `python3 verify7tail.py` (NumPy and python-flint).
 
 The dimension-three all-power result predates this note. No claim is
 made for arbitrary copy counts, general Schatten norms, or NPT distillability.
+
+For ten copies, the product overlap is at most 1/32 in every
+dimension and converges to 1/32 as d→∞. In channel normalization,
+(d−1)^10 times the maximum output operator norm converges to 32.
+Five Bell pairs give the matching asymptotic lower bound. This is
+not an exact formula at arbitrary finite d.
+
+Replay the ten-copy endpoint with
+`python3 verify_fixed_extended.py 10 certificate10-limit.json.gz`.

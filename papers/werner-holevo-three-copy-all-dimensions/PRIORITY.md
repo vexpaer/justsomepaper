@@ -86,3 +86,13 @@ Version 1.6.0 proves the matching seventh-power upper bound for
 all sufficiently large dimensions using exact polynomial compatibility
 and an explicit positivity interval. The conservative threshold is
 not a claim about the first dimension where the formula holds.
+
+Version 1.7.0 sharpens the explicit seven-copy tail to d≥3,900 and
+adds independently replayed finite dimensions. It also determines
+the sharp dimension-free ten-copy product overlap. Searches combining
+*tenth tensor power*, *ten copies*, *Werner–Holevo*, *antisymmetric
+product overlap* and *maximum output norm* did not find the same
+sharp dimension limit in the sources checked. The five-pair lower
+bound itself follows from the 2002 construction. This version does
+not claim the paired formula for general finite dimensions at ten
+copies, a result for nine copies, or the regularized all-copy norm.

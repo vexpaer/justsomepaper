@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Werner--Holevo Tensor-Power Norms\\ and a Sharp Seven-Copy Tail}
+\title{Exact Werner--Holevo Tensor-Power Norms\\ and Sharp Seven- and Ten-Copy Limits}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -34,8 +34,9 @@ symmetric powers of two-dimensional tests. The sixth-power answer
 is \(8/[d^3(d-1)^3]\), combining this reduction with full
 bosonic symmetry. The same method also settles the eighth power,
 with exact value \(16/[d^4(d-1)^4]\). For seven copies we prove
-a sharp dimension-free bound, exact norms in dimensions four and five,
-and the exact formula for all sufficiently large dimensions.
+a sharp dimension-free bound, exact norms in every dimension from 4 through 50, and the exact formula for every dimension at least 3,900.
+For ten copies the sharp dimension-free product overlap is (1/32),
+attained in the dimension limit.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -486,7 +487,7 @@ For the seven-copy antisymmetric projector,
  =\lim_{d\to\infty}h_{\mathrm{sep}}(P_{-;d}^{\otimes7})
  =\frac1{16}.
 \]
-Moreover, at \(d=4\) and \(d=5\) its overlap is
+Moreover, for every integer \(4\le d\le50\), its overlap is
 \((d-1)^3/(16d^3)\), and the corresponding channel norm
 is \(8/[d^3(d-1)^4]\). The limit statement implies
 \(\lim_{d\to\infty}(d-1)^7\nu_\infty(\Phi_d^{\otimes7})=8\).
@@ -496,16 +497,17 @@ Three maximally entangled pairs and an orthogonal singleton
 give the lower bound \((d-1)^3/(16d^3)\), tending to \(1/16\).
 Use the two-Bob extension and the three transpose classes
 of the fifth-power proof, now with seven sites. There are 154
-orbits. The three fixed-parameter certificates at \(y=0,2/3,1/2\)
-are checked by \texttt{verify7fixed.py}. Specifically, replacing
+orbits. The endpoint and the two original finite-parameter certificates
+are checked by \texttt{verify7fixed.py}; the additional values use the
+same identity, checked by \texttt{verify\_fixed\_extended.py}.
+Specifically, replacing
 \(T_O,U_O\) by the corresponding seven-factor expressions, the
 Gram-side identity at each of these parameters has right-hand side
 \[
  g^7\bigl(64T_O-(g+1)^3U_O\bigr)
 \]
-and prefactor \(2^{28}(g+1)^3\) on the Gram trace sum. At
-\(y=2/3,1/2\) the physical dimensions are \(4,5\), respectively,
-and comparing the positive trace sums gives the desired bound.
+and prefactor \(2^{28}(g+1)^3\) on the Gram trace sum. At each positive parameter of the supplied certificates the physical
+dimension is \(1+2/y\), and the positive trace sums give the desired bound.
 
 To justify the parameter-zero result, first normalize the
 permutation coordinates before taking any limit. For a twirled
@@ -525,13 +527,13 @@ test matrices, with coefficients \(x_p(d)\), stay positive in the
 limit. Apply the exact \(y=0\) identity to these limiting coordinates
 to obtain the upper bound \(1/16\). Embedding local dimensions
 makes the overlap nondecreasing in \(d\), which proves the
-dimension-free statement. No interpolation from the three fixed
+dimension-free statement. No interpolation from the fixed
 parameters is asserted.
 \end{proof}
 
 \section{The seventh-power formula for all sufficiently large dimensions}
 \begin{theorem}
-For every integer \(d\ge 51{,}200\),
+For every integer \(d\ge 3{,}900\),
 \[
  h_{\mathrm{sep}}(P_{-;d}^{\otimes7})=\frac{(d-1)^3}{16d^3},
  \qquad
@@ -588,16 +590,20 @@ by \(r(y)\). Both of the polynomials
  E(y)=J(0)^{-1}\bigl(J(y)-J(0)\bigr),\qquad
  v(y)=J(0)^{-1}r(y)
 \]
-vanish at zero. Taking sums of the infinity norms of their rational
-coefficients times the appropriate powers of the endpoint shows
-\(\|E(y)\|_\infty\le1/2\) on
-\([0,2/(51{,}200-1)]\). The pivot correction
-\((I+E(y))^{-1}v(y)\) has infinity norm at most \(2\|v(y)\|_\infty\).
-Writing \(m_0\) for a rational lower bound on the smallest
-anchor \(Y_\ell\) eigenvalue, the same exact coefficient bound gives
-\(4k\|v(y)\|_\infty\le m_0\), with \(k\) the largest Gram order.
-In particular each corrected Gram is positive: the symmetric
-error's operator norm is at most \(2k\|v(y)\|_\infty\le m_0/2\).
+vanish at zero. On \([0,2/(3900-1)]\) let \(M,b\) respectively
+bound \(|E(y)|,|v(y)|\) entrywise, using sums of the absolute
+values of the rational coefficients times powers of the endpoint.
+The supplied positive rational vector \(u\) satisfies
+\(Mu+b<u\) entrywise. In particular \(E(y)\) is a strict contraction
+in the \(u\)-weighted maximum norm. Its Neumann inverse gives the
+componentwise bound
+\[
+ \big|(I+E(y))^{-1}v(y)\big|\le (I-M)^{-1}b\le u .
+\]
+Grouping \(u\) in the relative symmetric Gram coordinates
+bounds the maximum absolute row sum of each Gram correction by
+a number strictly below the positive rational Gershgorin floor of
+the corresponding anchor. All corrected Grams therefore remain positive.
 The entire computed witness proves the stated upper bound for
 every integer dimension in the range, matching the paired lower bound.
 \end{proof}
@@ -632,6 +638,45 @@ only when the remaining pivot row is identically zero. Thus the
 rational Gram matrices are proved positive semidefinite, including
 the singular ones. On taking the orbit sum, (7) bounds the overlap
 above by \(1/(g+1)^4\), attained by the four pairs.
+\end{proof}
+
+\section{The sharp ten-copy dimension-free bound}
+\begin{theorem}
+For the ten-copy antisymmetric projector,
+\[
+ \sup_{d\ge2}\hsep(P_{-;d}^{\otimes10})
+ =\lim_{d\to\infty}\hsep(P_{-;d}^{\otimes10})
+ =\frac1{32}.
+\]
+Equivalently,
+\(\lim_{d\to\infty}(d-1)^{10}\nu_\infty(\Phi_d^{\otimes10})=32\).
+\end{theorem}
+\begin{proof}
+Five Bell pairs attain \(((d-1)/(2d))^5\), so the limit inferior
+is at least \(1/32\). For the upper bound use the even-copy Takagi
+argument and three identical bundles, as in the sixth- and
+eighth-copy results. With ten factors, the full bosonic orbit index
+has 113 classes. At \(y=0\) the supplied Gram matrices give
+\[
+  2^{40}(g+1)^5 \sum_\ell
+  \operatorname{tr}\bigl(H_\ell K_\ell C_{\ell,O}(y)K_\ell^{\mathsf T}\bigr)
+  =g^{10}\bigl(1024T_O-(g+1)^5U_O\bigr).
+\]
+Here the positive test compressions are regular and first-bundle
+partial transpose, and \(K_\ell\) is an integer compression matrix.
+The independent verifier enumerates all 113 equations and checks
+the 197 positive rational Gram blocks by exact Schur complements.
+To apply this endpoint identity, normalize the three-bundle
+permutation coordinates by \(d^{30}\), as in the seven-copy
+argument: the normalized trace Gram tends to the identity,
+so an optimizing subsequence has bounded coordinates and a
+convergent further subsequence. The normalized trace and the
+positive test conditions pass to the limit. The identity then
+gives the upper bound \(1/(g+1)^5=1/32\) there. Local isometric
+embedding makes the finite-dimensional overlap nondecreasing in
+\(d\), so this also bounds each finite-dimensional overlap.
+This coefficient identity at \(y=0\) alone does not prove that the
+paired lower bound is optimal at any other parameter.
 \end{proof}
 
 \section{A uniform bound for bipartite-source network states}

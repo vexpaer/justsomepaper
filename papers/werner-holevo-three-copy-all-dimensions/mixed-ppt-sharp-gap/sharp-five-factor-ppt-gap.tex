@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[pdfauthor={Ximing Wang},pdftitle={The sharp uniform PPT-to-separable gap for five antisymmetric factors},colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The sharp uniform PPT-to-separable gap for five antisymmetric factors}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any five local dimensions at least two, other than the all-qubit profile, the maximum PPT overlap with the product of their antisymmetric projectors is at least $96/89$ times the maximum separable overlap. The constant is sharp, with equality only at the dimension multiset $\{3,3,2,2,2\}$. This gives a sharp, uniform positive gap between the two relative entropies of entanglement on all these profiles, without requiring exact formulas for the general separable or PPT optimum individually.
+\end{abstract}
+
+Write $P_-(d)$ for the antisymmetric projector in dimension $d$,
+$h_{\rm S}$ and $h_{\rm P}$ for the maximum overlap of its product with
+separable states and with positive-partial-transpose (PPT) states, and
+$\beta_d=(1-1/d)/2$. All bipartitions group the first parties of every factor on one side and all the second parties on the other. Sort the five dimensions as $a\ge b\ge c\ge d\ge e\ge2$.
+
+\begin{theorem}
+Unless all five dimensions equal two,
+\[
+ \frac{h_{\rm P}(a,b,c,d,e)}{h_{\rm S}(a,b,c,d,e)}\ge\frac{96}{89}.
+\]
+Equality holds exactly at $(a,b,c,d,e)=(3,3,2,2,2)$, where
+$h_{\rm P}=4/89$ and $h_{\rm S}=1/24$. The all-qubit ratio is one.
+Equivalently, except at the all-qubit profile, the relative-entropy difference
+$E_{\rm S}-E_{\rm P}$ for the product of normalized antisymmetric states is at least $\log_2(96/89)$ bits, with the same equality case.
+\end{theorem}
+
+\section{Bounds away from the qubit edge}
+The overlaps are monotone under coordinatewise enlargements of local
+dimensions: local isometric embeddings preserve the constraints and
+intertwine the swaps. In particular the five-copy equal-dimension bound
+$h_{\rm S}\le\beta_d^2/2$ for dimension $d$ gives $h_{\rm S}\le1/8$ for
+every mixed profile by embedding into its largest local dimension~\cite{base}.
+For fourth dimension $3\le d\le6$ the exact mixed formula from the
+fourth-site theorems is $h_{\rm S}=\beta_b\beta_d/2$~\cite{slices}.
+
+A lower bound for the PPT overlap on any profile $(d_i)$ is
+\begin{equation}\label{eq:parity}
+ h_{\rm P}\ge\frac{1}{1+\prod_i(1+2/d_i)}.
+\end{equation}
+For completeness, with $x_i=1/d_i$ and $s_i\in\{-1,1\}$, let
+$q_s=\delta_{s,-\cdots-}+\prod_{s_i=-1}x_i\prod_{s_i=1}(1-x_i)$.
+For any subset $T$ its Werner moment is
+$(1+(-1)^{|T|})\prod_{i\in T}(1-x_i)\ge0$. The weighted norm of $q$ with
+weight $\prod_i(1+x_i s_i)$ is
+$\prod_i(1-x_i)[1+\prod_i(1+2x_i)]$. The normalized all-minus mass gives
+\eqref{eq:parity} (see also the heterogeneous parity bound~\cite{lp}).
+
+If $d\ge7$, the product in \eqref{eq:parity} is at most $2(9/7)^4$,
+giving ratio at least $19208/15523>96/89$. For $3\le d\le6$ let
+$x=1/b$, $y=1/d$ and $K=2(1+2y)^2$. The ratio is bounded below by
+\[
+  \frac{8}{(1-y)(1-x)[1+K(1+2x)^2]} .
+\]
+For fixed $y$, the denominator increases with $x$ on $0\le x\le y\le1/3$:
+the derivative of $(1-x)[1+K(1+2x)^2]$ is $3K(1-4x^2)-1>0$.
+At $x=y$ the four lower bounds for $d=3,4,5,6$ are respectively
+$1458/1331$, $1024/801$, $15625/10854$ and $23328/14825$.
+Each is strictly larger than $96/89$.
+
+\section{The sharp qubit edge}
+When $d=2$ we also have $e=2$. For any positive operator $T$ and a
+maximally entangled projector $\Phi_m$, one has
+$h_{\rm S}(T\otimes\Phi_m)=h_{\rm S}(T)/m$.
+Indeed, write a normalized product tester in Schmidt-coordinate slices
+$A_i,B_i$ on the $m$-dimensional sites. Contracting against the normalized
+maximally entangled vector leaves $m^{-1/2}\sum_i A_i\otimes B_i$.
+The triangle inequality after applying $T^{1/2}$ and Cauchy--Schwarz
+bound the squared norm by $h_{\rm S}(T)/m$; product slices attain it.
+The last two qubit projectors combine to a $Phi_4$. Using the exact
+three-factor formula $h_{\rm S}(a,b,c)=\beta_b/2$~\cite{three},
+we obtain $h_{\rm S}(a,b,c,2,2)=(1-1/b)/16$.
+
+We need $h_{\rm P}(b,b,2,2,2)$ for a few small values of $b$, and the
+following additional exact formula also provides a checkable family.
+Put $x=1/b$. The three qubit projectors combine to a $\Phi_8$.
+Then for $b\ge3$ the overlap is $(1-x)^2/F(x)$, with
+\[
+ F(x)=
+ \begin{cases}
+ -28x^2+12x+9,& b=3,\\
+ -4(8x^3+5x^2-4x-2),&4\le b\le8,\\
+ 5x+9,&b\ge8.
+ \end{cases}
+\]
+Here is a six-sector verification. For the two dimension-$b$ sites use
+the normalized averaged moments
+\[
+ L_{j,i}=\sum_k\binom{i}{k}\binom{2-i}{j-k}(1+x)^k(x-1)^{j-k}/\binom{2}{j}.
+\]
+The isotropic sectors on dimension eight give rows $U_T+9V_T\ge0$ and
+$U_T-7V_T\ge0$ because $\Phi_8^\Gamma=F_8/8$ and the other normalized
+sector is $(I-\Phi_8)/63$. Index the columns by $(u,i)$, $u=0$ for $V$,
+$u=1$ for $U$, and rows by $(o,j)$, $o=0,1$ for the respective inequalities.
+The moment matrix has entries $M_{(o,j),(u,i)}=c_{o,u} L_{j,i}$, with
+$c_{0,0}=9$, $c_{1,0}=-7$, $c_{0,1}=c_{1,1}=1$.
+Take $w_{u,i}=(1-x)^{2-i}(1+x)^i$.
+In the three displayed cases, respectively, use
+\[
+ (C,I)=(\{2,4,5\},\{1,3,5\}),\quad
+ (\{4,5\},\{1,3\}),\quad (\{2,5\},\{1,3\})
+\]
+with zero-based lexicographic indices. Set $q_0=1$, $q_C=-M_{I,C}^{-1}M_{I,0}$
+and $\lambda_I=M_{I,C}^{-T}w_C$; other entries are zero.
+Substitution gives $q\ge0$, $Mq\ge0$, $\lambda\ge0$ and
+$(w-M^T\lambda)_j\ge0$ for $j\ne0$. At $j=0$ the residual is $F(x)$,
+and complementary equalities prove optimality. The supplied
+\texttt{verify\_gap.py} checks every sign exactly on the indicated continuous
+reciprocal intervals and at $x=1/3$.
+
+At $b=3$, $h_{\rm P}(3,3,2,2,2)=4/89$; together with $h_{\rm S}=1/24$
+this attains the claimed ratio. If $b=3$ and either $a\ge4$ or $c\ge3$,
+use monotonicity and \eqref{eq:parity} on $(4,3,2,2,2)$ or $(3,3,3,2,2)$.
+Both lower bounds exceed $4/89$, whereas $h_{\rm S}$ is unchanged.
+For $b=4,5$ monotonicity yields ratios at least $48/41$ and $400/317$.
+For $b\ge6$, monotonicity from $(6,6,2,2,2)$ and
+$h_{\rm S}\le1/16$ give ratio at least $300/269>96/89$.
+If $b=2$ and $a\ge3$, \eqref{eq:parity} yields $h_{\rm P}\ge3/83$
+while $h_{\rm S}=1/32$, giving ratio at least $96/83$.
+Finally, if all are qubits, their product is a single $\Phi_{32}$,
+whose PPT and separable overlaps are both $1/32$.
+Twirling fixes the normalized target and makes a comparison state scalar
+on the target sector; relative entropy is then minus the logarithm of
+the probability of that sector. This proves the relative-entropy assertion.
+
+\begin{thebibliography}{9}
+\bibitem{base} X. Wang, Exact Werner--Holevo tensor-power norms and higher-power bounds,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.18.0}{release v1.18.0} (2026).
+\bibitem{slices} X. Wang, Uniform fourth-site slices, GitHub releases
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.24.0}{v1.24.0},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.25.0}{v1.25.0},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.27.0}{v1.27.0} and
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.28.0}{v1.28.0} (2026).
+\bibitem{lp} X. Wang, The heterogeneous Werner PPT linear program,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.23.0}{release v1.23.0} (2026).
+\bibitem{three} X. Wang, Unequal-dimension three-factor norms,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.19.0}{release v1.19.0} (2026).
+\end{thebibliography}
+\end{document}

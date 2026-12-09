@@ -1,7 +1,24 @@
-=== Lean Toolchain ===
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-=== lake build ===
-Build completed successfully (18 jobs).
+=== lake clean && lake build ===
+✔ [2/20] Built WHTensorNorm.RatBasic (2.7s)
+✔ [3/20] Built WHTensorNorm.ChannelAndBounds (3.6s)
+✔ [4/20] Built WHTensorNorm.MixedPPTChambers (9.4s)
+✔ [5/20] Built WHTensorNorm.HigherPowersAndTransfer (6.4s)
+✔ [6/20] Built WHTensorNorm.NetworkAndConcurrence (4.1s)
+✔ [7/20] Built WHTensorNorm.StructuredAllCopyAndBarriers (4.9s)
+✔ [8/20] Built WHTensorNorm.SupportFlagsAndAME (13s)
+✔ [9/20] Built WHTensorNorm.NineteenthPowerAndGraphRank (2.4s)
+✔ [10/20] Built WHTensorNorm.S3Orbits (41s)
+✔ [11/20] Built WHTensorNorm.BernsteinCertificates (1.1s)
+✔ [12/20] Built WHTensorNorm.SevenCopyTail (1.6s)
+✔ [13/20] Built WHTensorNorm.UnequalFiveSixAndQutritFourth (7.5s)
+✔ [14/20] Built WHTensorNorm.UniformFourthSlicesD456 (5.9s)
+✔ [15/20] Built WHTensorNorm.UnequalOptimizerRigidity (5.7s)
+✔ [16/20] Built WHTensorNorm.MixedDimensionProducts (32s)
+✔ [17/20] Built WHTensorNorm.MixedRigidity (1.0s)
+✔ [18/20] Built WHTensorNorm.MixedFiveSix (9.7s)
+✔ [19/20] Built WHTensorNorm (238ms)
+Build completed successfully (20 jobs).
+
 === lake env lean Audit.lean ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
 'WHTensorNorm.S3.conjugacy_class_sizes' does not depend on any axioms
@@ -266,5 +283,113 @@ Build completed successfully (18 jobs).
  Classical.choice,
  Quot.sound]
 'WHTensorNorm.UnequalQutritFourth.ppt_over_sep_qutrit_fourth_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.hSep5_general_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.hSep6_general_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.choi_norm_5_general_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.choi_norm_6_general_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.hSep5_ququart_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.hSep6_ququart_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.choi_norm_5_ququart_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.choi_norm_6_ququart_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.hSep5_dim5_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.hSep6_dim5_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.choi_norm_5_dim5_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.choi_norm_6_dim5_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.hSep5_dim6_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.hSep6_dim6_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.choi_norm_5_dim6_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.choi_norm_6_dim6_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.siteWeightD_e' depends on axioms: [propext]
+'WHTensorNorm.UniformFourthSlicesD456.pencil_rescaling_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.pencil_rescaling_d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.pencil_rescaling_d5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.pencil_rescaling_d6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.strict_linf_contraction_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.fsum_add_split' does not depend on any axioms
+'WHTensorNorm.UniformFourthSlicesD456.four_row_annihilator_elimination' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.ququart_fourth_integer_coverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.ququart_tail_half_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.dim5_fourth_integer_coverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.dim6_fourth_integer_coverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.dim6_tail_three_segments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.pptOverSepQuquart_den_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.ppt_over_sep_ququart_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.ppt_over_sep_ququart_lt_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UniformFourthSlicesD456.ppt_over_sep_ququart_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.newton_probe_zero_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.newton_purity_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.newton_forbids_rank_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.minor2x2_rankOne_eq_zero' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.minor2x2_sum_two_rankOne' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.vec_proportional_of_all_2x2_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.product_sum_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.product_subspace_common_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.bell_subspace_polarization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.bell_subspace_orthogonal_rowspaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.rectangular_bell_rank_two_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.variance_double_sum_identity' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.trace_out_transfer_equality_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.exterior_square_schmidt_rank_gt_one' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.exterior_square_schmidt_rank_two' does not depend on any axioms
+'WHTensorNorm.UnequalOptimizerRigidity.singlet_unit_circle_cs_identity' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.UnequalOptimizerRigidity.singlet_slice_upper_bound_and_equality' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

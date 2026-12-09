@@ -13,10 +13,12 @@ import WHTensorNorm.MixedRigidity
 import WHTensorNorm.MixedFiveSix
 import WHTensorNorm.MixedPPTChambers
 import WHTensorNorm.UnequalFiveSixAndQutritFourth
+import WHTensorNorm.UniformFourthSlicesD456
+import WHTensorNorm.UnequalOptimizerRigidity
 
 /-!
 # WHTensorNorm — Standalone Lean 4 Formalization
 
 Root aggregator module for the Lean 4 formalization of
-*Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds* (synced through v1.24.0).
+*Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds* (synced through v1.28.0).
 -/

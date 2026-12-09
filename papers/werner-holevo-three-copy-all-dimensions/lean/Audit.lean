@@ -292,3 +292,57 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.UnequalQutritFourth.ppt_over_sep_qutrit_fourth_formula
 #print axioms WHTensorNorm.UnequalQutritFourth.ppt_over_sep_qutrit_fourth_lt_limit
 #print axioms WHTensorNorm.UnequalQutritFourth.ppt_over_sep_qutrit_fourth_strict_mono
+
+-- v1.25.0, v1.27.0, v1.28.0: Uniform fourth-site slices d = 4, 5, 6 (mixed-fourth-ququart/, mixed-fourth-dimension-five/, mixed-fourth-dimension-six/)
+#print axioms WHTensorNorm.UniformFourthSlicesD456.hSep5_general_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.hSep6_general_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.choi_norm_5_general_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.choi_norm_6_general_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.hSep5_ququart_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.hSep6_ququart_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.choi_norm_5_ququart_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.choi_norm_6_ququart_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.hSep5_dim5_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.hSep6_dim5_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.choi_norm_5_dim5_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.choi_norm_6_dim5_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.hSep5_dim6_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.hSep6_dim6_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.choi_norm_5_dim6_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.choi_norm_6_dim6_fourth
+#print axioms WHTensorNorm.UniformFourthSlicesD456.siteWeightD_e
+#print axioms WHTensorNorm.UniformFourthSlicesD456.pencil_rescaling_general
+#print axioms WHTensorNorm.UniformFourthSlicesD456.pencil_rescaling_d4
+#print axioms WHTensorNorm.UniformFourthSlicesD456.pencil_rescaling_d5
+#print axioms WHTensorNorm.UniformFourthSlicesD456.pencil_rescaling_d6
+#print axioms WHTensorNorm.UniformFourthSlicesD456.strict_linf_contraction_margin
+#print axioms WHTensorNorm.UniformFourthSlicesD456.fsum_add_split
+#print axioms WHTensorNorm.UniformFourthSlicesD456.four_row_annihilator_elimination
+#print axioms WHTensorNorm.UniformFourthSlicesD456.ququart_fourth_integer_coverage
+#print axioms WHTensorNorm.UniformFourthSlicesD456.ququart_tail_half_split
+#print axioms WHTensorNorm.UniformFourthSlicesD456.dim5_fourth_integer_coverage
+#print axioms WHTensorNorm.UniformFourthSlicesD456.dim6_fourth_integer_coverage
+#print axioms WHTensorNorm.UniformFourthSlicesD456.dim6_tail_three_segments
+#print axioms WHTensorNorm.UniformFourthSlicesD456.pptOverSepQuquart_den_pos
+#print axioms WHTensorNorm.UniformFourthSlicesD456.ppt_over_sep_ququart_formula
+#print axioms WHTensorNorm.UniformFourthSlicesD456.ppt_over_sep_ququart_lt_limit
+#print axioms WHTensorNorm.UniformFourthSlicesD456.ppt_over_sep_ququart_strict_mono
+
+-- v1.26.0: Unequal optimizer rigidity, rectangular Bell obstruction & f = 2 singlet-slice criterion (mixed-unequal-optimizer-rigidity/)
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.newton_probe_zero_dichotomy
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.newton_purity_dichotomy
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.newton_forbids_rank_two
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.minor2x2_rankOne_eq_zero
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.minor2x2_sum_two_rankOne
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.vec_proportional_of_all_2x2_zero
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.product_sum_criterion
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.product_subspace_common_factor
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.bell_subspace_polarization
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.bell_subspace_orthogonal_rowspaces
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.rectangular_bell_rank_two_projection
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.variance_double_sum_identity
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.trace_out_transfer_equality_iff
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.exterior_square_schmidt_rank_gt_one
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.exterior_square_schmidt_rank_two
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.singlet_unit_circle_cs_identity
+#print axioms WHTensorNorm.UnequalOptimizerRigidity.singlet_slice_upper_bound_and_equality

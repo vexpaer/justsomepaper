@@ -107,7 +107,7 @@ does the same for [fourth dimension six](mixed-fourth-dimension-six/).
 The other dimensions remain arbitrary, subject to ordering.
 These extensions use strict rational certificate replay, not new Lean coverage.
 
-The v1.19.0–v1.24.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidity/`, `mixed-five-six/`, `mixed-ppt-heterogeneous/`, `mixed-fourth-qutrit/`) are now covered in the [standalone Lean 4.33.1 core backbone](lean/README.md) (synced through v1.24.0; the large rational Python/FLINT certificate replays remain outside Lean). These supplements do not give an unrestricted higher mixed-copy formula.
+The v1.19.0–v1.28.0 supplements (`mixed-three/`, `mixed-four/`, `mixed-rigidity/`, `mixed-five-six/`, `mixed-ppt-heterogeneous/`, `mixed-fourth-qutrit/`, `mixed-fourth-ququart/`, `mixed-unequal-optimizer-rigidity/`, `mixed-fourth-dimension-five/`, `mixed-fourth-dimension-six/`) are now covered in the [standalone Lean 4.33.1 core backbone](lean/README.md) (synced through v1.28.0; the large rational Python/FLINT certificate replays remain outside Lean). These supplements do not give an unrestricted higher mixed-copy formula.
 
 ## Higher powers: sharp dimension-free bounds and exact large-dimension formulas
 

@@ -95,12 +95,17 @@ jobs:
         run: |
           set -euo pipefail
           tag=shiu-lau-conjecture-5-1-k22n-v1.0.0
-          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" \
-            papers/shiu-lau-conjecture-5-1-k22n/round92_shiu_lau_k22n.zip \
-            papers/shiu-lau-conjecture-5-1-k22n/verify_k22n.py \
-            papers/shiu-lau-conjecture-5-1-k22n/paper/paper.tex \
-            dist/paper/paper.pdf \
-            --target "$GITHUB_SHA" \
-            --title "Shiu–Lau Conjecture 5.1 constructive families v1.0.0" \
-            --notes "Provisional first proof and Lean formalization of scoped general sufficiency families for n ≥ 4. This does not resolve the full Conjecture 5.1; the finite exceptional composite boundary is documented in the paper."
+          assets=(
+            papers/shiu-lau-conjecture-5-1-k22n/round92_shiu_lau_k22n.zip
+            papers/shiu-lau-conjecture-5-1-k22n/verify_k22n.py
+            papers/shiu-lau-conjecture-5-1-k22n/paper/paper.tex
+            dist/paper/paper.pdf
+          )
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+          else
+            gh release create "$tag" "${assets[@]}" \
+              --target "$GITHUB_SHA" \
+              --title "Shiu–Lau Conjecture 5.1 constructive families v1.0.0" \
+              --notes "Provisional first proof and Lean formalization of scoped general sufficiency families for n ≥ 4. This does not resolve the full Conjecture 5.1; the finite exceptional composite boundary is documented in the paper."
+          fi

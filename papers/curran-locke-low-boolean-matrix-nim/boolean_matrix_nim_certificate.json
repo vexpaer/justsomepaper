@@ -1,0 +1,22 @@
+{
+  "problem": "Curran, Locke, and Low (2023) Conjecture 1 (INTEGERS 23, #G4)",
+  "statement": "For any even integer n >= 2, Gr(U_n) = 0",
+  "checks": {
+    "exact_grundy_U_1_to_10": {
+      "1": 1,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 1,
+      "6": 0,
+      "7": 2,
+      "8": 0,
+      "9": 2,
+      "10": 0
+    },
+    "exhaustive_paired_submatrices_up_to_m4_count": 340,
+    "exhaustive_paired_submatrices_all_zero": true,
+    "adversarial_pairing_strategy_even_n_2_to_200_count": 100,
+    "all_passed": true
+  }
+}

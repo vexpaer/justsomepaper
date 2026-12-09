@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,72,136}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{Resolution of Curran--Locke--Low Conjecture 1:\\
+Every Even-Order Upper-Triangular Boolean Matrix Game Is a P-Position}}
+\author{Lean Formal Verification Research Project (Round 103)}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~1 of Curran, Locke, and Low (\emph{INTEGERS} \textbf{23} (2023), \#G4) on Boolean Matrix Nim: for every even integer $n \ge 2$, the $n \times n$ upper-triangular Boolean matrix $U_n$ (with $(i,j)$-entry $1$ if $i \le j$ and $0$ otherwise) satisfies $\mathrm{Gr}(U_n) = 0$, i.e., $U_n$ is a P-position under normal play. Our proof establishes a stronger invariant on induced submatrices $U_\infty[R, C]$: whenever both the active row index set $R$ and column index set $C$ are closed under the adjacent-pair involution $\pi(x) = x \oplus 1$ (pairing $2k \leftrightarrow 2k+1$), the game $U_\infty[R, C]$ is a P-position. If Player~1 deletes any nonzero row $r \in R$ (resp.\ nonzero column $c \in C$), the partner $\pi(r)$ (resp.\ $\pi(c)$) remains nonzero on the opposing set and can be deleted by Player~2, restoring the pairing invariant on a strictly smaller board. We formalize the complete game rules, the Sprague--Grundy equivalence $\mathrm{Gr}(M)=0 \iff \mathrm{IsPPos}(M)$, and the full proof in pure Lean~4.36.0 (\texttt{Init}-only, zero Mathlib, 0~\texttt{sorry}, 0~warnings), and independently verify the result in Python across exact game-tree Grundy computations ($1 \le n \le 10$), all $340$ paired submatrices for $m \le 4$, and adversarial simulations up to $n = 200$.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+Combinatorial game theory traces its modern impartial-game foundations to Bouton's complete analysis of Nim~\cite{Bouton1902}, later extended to matrix-based games by Holladay~\cite{Holladay1958} and systematized by Berlekamp, Conway, and Guy~\cite{BCG2001}. In 2023, Curran, Locke, and Low~\cite{CurranLockeLow2023} introduced \emph{Boolean Matrix Nim}: given an $m \times n$ matrix $M \in \{0,1\}^{m \times n}$, two players alternate turns selecting a \emph{nonzero line} (a row or column containing at least one $1$) and deleting that line from the matrix. Under normal play, the last player able to move wins.
+
+\begin{definition}[Grundy Number and P-Positions]
+For any finite impartial game $\Gamma$, its Grundy number is defined recursively by
+\[
+  \mathrm{Gr}(\Gamma) = \operatorname{mex}\{\mathrm{Gr}(\Delta) : \Delta \text{ is an option of } \Gamma\},
+\]
+where $\operatorname{mex}(S) = \min(\mathbb{N}_{\ge 0} \setminus S)$. A position $\Gamma$ is a \emph{P-position} (previous-player win) if every legal option $\Delta$ is an N-position (next-player win), or equivalently $\mathrm{Gr}(\Gamma) = 0$.
+\end{definition}
+
+In Section~2 of~\cite{CurranLockeLow2023}, Curran, Locke, and Low defined the $n \times n$ upper-triangular Boolean matrix $U_n$ with $(i,j)$-entry $1$ if $i \le j$ and $0$ if $i > j$ (for $0 \le i,j < n$), computed $\mathrm{Gr}(U_n)$ for $1 \le n \le 10$ (finding $\mathrm{Gr}(U_n) = 0$ for $n \in \{2,4,6,8,10\}$, $\mathrm{Gr}(U_n) = 1$ for $n \in \{1,3,5\}$, and $\mathrm{Gr}(U_n) = 2$ for $n \in \{7,9\}$), and posed the following open problem.
+
+\begin{theorem}[Curran--Locke--Low Conjecture 1~\cite{CurranLockeLow2023}]
+\label{thm:conj1}
+For every even integer $n \ge 2$, $\mathrm{Gr}(U_n) = 0$ (equivalently, $U_n$ is a P-position).
+\end{theorem}
+
+\takeaway{Why Naive Symmetry Fails}{The transpose-anti-diagonal involution $(r \leftrightarrow \text{col } (n-1-r))$ fails even for $U_2 = \begin{pmatrix}1 & 1 \\ 0 & 1\end{pmatrix}$: if Player~1 deletes row~$0$, column~$0$ becomes all-zero, and deleting column~$1$ is illegal or leaves an empty board, whereas deleting row~$1$ instead leaves $J_{1,1}$ ($\mathrm{Gr}=1$, an N-position) if Player~2 mirrors blindly. The winning strategy pairs adjacent indices $(2k, 2k+1)$ within rows and within columns separately.}
+
+\section{Induced Submatrices and the $(2k, 2k+1)$ Pairing Invariant}
+
+Any position reachable from $U_n$ by deleting rows and columns is an induced submatrix $U_\infty[R, C]$, where $R, C \subseteq \mathbb{N}$ are finite lists of distinct row and column indices and the $(a,b)$-entry is $1$ iff $R[a] \le C[b]$. Note that deleting all-zero lines (Remark~1 of~\cite{CurranLockeLow2023}) does not alter the set of legal moves or $\mathrm{Gr}(M)$, because an all-zero line can neither be selected nor contribute a $1$ to any orthogonal line. Thus we work directly with nonzero-line deletion on $U_\infty[R, C]$.
+
+\begin{definition}[Partner Involution and Paired Index Lists]
+Define $\pi : \mathbb{N} \to \mathbb{N}$ by
+\[
+  \pi(x) = \begin{cases} x + 1 & \text{if } x \text{ is even}, \\ x - 1 & \text{if } x \text{ is odd}. \end{cases}
+\]
+Clearly $\pi(\pi(x)) = x$ and $\pi(x) \neq x$ for all $x \in \mathbb{N}$. A finite list $L$ of natural numbers is \emph{paired} if $L$ has no duplicate elements and $\pi(x) \in L$ whenever $x \in L$.
+\end{definition}
+
+For every $m \ge 0$, the initial index list $[0, 1, \dots, 2m-1]$ is paired: if $x < 2m$ is even, then $x \le 2m - 2$ so $x + 1 < 2m$; if $x < 2m$ is odd, then $x - 1 < x < 2m$.
+
+\begin{lemma}[Preservation Under Pair Deletion]
+\label{lem:erase-pair}
+If $L$ is paired and $x \in L$, then removing both $x$ and $\pi(x)$ from $L$ yields a paired list $L'$.
+\end{lemma}
+\begin{proof}
+Since $L$ has no duplicates, $L'$ has no duplicates. For any $y \in L'$, we have $y \in L$ with $y \neq x$ and $y \neq \pi(x)$. Applying the involution $\pi$ gives $\pi(y) \neq \pi(x)$ and $\pi(y) \neq \pi(\pi(x)) = x$. Since $\pi(y) \in L$, it follows that $\pi(y) \in L'$.
+\end{proof}
+
+\section{Proof of the Main Theorem}
+
+The heart of the proof is that whenever $R$ and $C$ are both paired, any legal move by Player~1 on $U_\infty[R, C]$ guarantees that the partner of the deleted line is still nonzero and available for Player~2.
+
+\begin{lemma}[Row-Partner and Column-Partner Nonzeroness]
+\label{lem:partner-nonzero}
+Let $R, C$ be paired lists of natural numbers.
+\begin{enumerate}
+  \item If $r \in R$ and $c \in C$ satisfy $r \le c$, then there exists $c' \in C$ such that $\pi(r) \le c'$.
+  \item If $r \in R$ and $c \in C$ satisfy $r \le c$, then there exists $r' \in R$ such that $r' \le \pi(c)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1): if $r$ is odd, then $\pi(r) = r - 1 < r \le c$, so $c' = c \in C$ works. If $r$ is even, we take $c' = \pi(c) = c + 1 \in C$ when $c$ is even (giving $r + 1 \le c + 1$), and $c' = c \in C$ when $c$ is odd (since an even integer $r \le c$ with $c$ odd forces $r < c$, hence $r + 1 \le c$).
+
+For (2): symmetrically, if $c$ is even, then $r \le c < c + 1 = \pi(c)$, so $r' = r \in R$ works. If $c$ is odd, we take $r' = r \in R$ when $r$ is even (since $r < c$ implies $r \le c - 1 = \pi(c)$), and $r' = \pi(r) = r - 1 \in R$ when $r$ is odd (giving $r - 1 \le c - 1$).
+\end{proof}
+
+\begin{theorem}[Generalized Paired Submatrix Theorem]
+\label{thm:paired-ppos}
+For all paired lists $R$ and $C$, $\mathrm{Gr}(U_\infty[R, C]) = 0$.
+\end{theorem}
+\begin{proof}
+We prove $\mathrm{IsPPos}(U_\infty[R, C])$ by strong induction on $|R| + |C|$, using the fundamental equivalence $\mathrm{Gr}(M) = 0 \iff \mathrm{IsPPos}(M)$. Suppose Player~1 makes a legal move from $U_\infty[R, C]$.
+\begin{itemize}
+  \item \emph{Case 1:} Player~1 deletes a nonzero row $r \in R$. Then there exists $c \in C$ with $r \le c$. By Lemma~\ref{lem:partner-nonzero}(1), there exists $c' \in C$ with $\pi(r) \le c'$, so row $\pi(r) \in R \setminus \{r\}$ is nonzero in $U_\infty[R \setminus \{r\}, C]$. Player~2 deletes row $\pi(r)$, reaching $U_\infty[R \setminus \{r, \pi(r)\}, C]$.
+  \item \emph{Case 2:} Player~1 deletes a nonzero column $c \in C$. Then there exists $r \in R$ with $r \le c$. By Lemma~\ref{lem:partner-nonzero}(2), there exists $r' \in R$ with $r' \le \pi(c)$, so column $\pi(c) \in C \setminus \{c\}$ is nonzero in $U_\infty[R, C \setminus \{c\}]$. Player~2 deletes column $\pi(c)$, reaching $U_\infty[R, C \setminus \{c, \pi(c)\}]$.
+\end{itemize}
+In both cases, Lemma~\ref{lem:erase-pair} ensures that the resulting index lists are paired and have strictly smaller total length $(|R| + |C|) - 2 < |R| + |C|$. By the induction hypothesis, Player~2's resulting board is a P-position, so Player~1's option is not a P-position. Hence $U_\infty[R, C]$ is a P-position and $\mathrm{Gr}(U_\infty[R, C]) = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj1}]
+Write $n = 2m$ with $m \ge 1$. Since $U_{2m}$ is extensionally identical to $U_\infty[[0,\dots,2m-1], [0,\dots,2m-1]]$ and $[0,\dots,2m-1]$ is paired, Theorem~\ref{thm:paired-ppos} yields $\mathrm{Gr}(U_n) = 0$.
+\end{proof}
+
+\section{Lean 4.36.0 Formalization and Independent Verification}
+
+The complete proof has been formalized in pure Lean~4.36.0 using only the core \texttt{Init} library (zero Mathlib dependencies), totaling 668 lines across 5 files with 0~\texttt{sorry}, 0~\texttt{native\_decide}, and 0~compiler warnings. All main theorems depend strictly on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of the pure Lean 4.36.0 formalization and Python verification.}
+\label{tab:artifacts}
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+Module / Check & Contents & Status \\
+\midrule
+\texttt{Basic.lean} & \texttt{BoolMatrix}, nonzero-line \texttt{options}, \texttt{mex}, \texttt{grundy}, \texttt{IsPPos}, \texttt{grundy\_eq\_zero\_iff\_IsPPos}, \texttt{IsPPos\_congr}, \texttt{U n} & Built (268 lines) \\
+\texttt{Submatrix.lean} & \texttt{submatrixU R C}, row/col deletion equivalences, nonzeroness characterizations & Built (92 lines) \\
+\texttt{Pairing.lean} & \texttt{partner}, \texttt{IsPairedList}, \texttt{isPairedList\_erase\_pair}, \texttt{paired\_submatrix\_IsPPos} & Built (257 lines) \\
+\texttt{MainTheorem.lean} & \texttt{paired\_submatrix\_grundy\_zero}, \texttt{curran\_locke\_low\_conjecture\_1}, axiom audit & Built (47 lines) \\
+Python verifier & Exact \texttt{mex} on $U_1$--$U_{10}$; 340/340 paired submatrices ($m \le 4$); adversarial sims $n \le 200$ & 3/3 PASS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{BCG2001}
+E.~R. Berlekamp, J.~H. Conway, and R.~K. Guy,
+\emph{Winning Ways for Your Mathematical Plays}, Vol.~1--4,
+A K Peters, Natick, MA, 2001--2004.
+
+\bibitem{Bouton1902}
+C.~L. Bouton,
+Nim, a game with a complete mathematical theory,
+\emph{Ann. of Math.} (2) \textbf{3} (1901--1902), 35--39.
+
+\bibitem{CurranLockeLow2023}
+S.~J. Curran, S.~C. Locke, and R.~M. Low,
+A variant of Nim played on Boolean matrices,
+\emph{INTEGERS} \textbf{23} (2023), \#G4, 25~pp.,
+DOI: \href{https://doi.org/10.5281/zenodo.8174520}{10.5281/zenodo.8174520},
+\url{https://math.colgate.edu/~integers/xg4/xg4.pdf}.
+
+\bibitem{Holladay1958}
+J.~C. Holladay,
+Matrix Nim,
+\emph{Amer. Math. Monthly} \textbf{65} (1958), 107--109.
+\end{thebibliography}
+
+\end{document}

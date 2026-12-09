@@ -1,0 +1,44 @@
+✔ [2/12] Built ExceptionalSpectrum.RatArith (1.9s)
+✔ [3/12] Built ExceptionalSpectrum.ChebyshevCertificates (1.5s)
+✔ [4/12] Built ExceptionalSpectrum.ExponentsAndBarriers (1.0s)
+✔ [5/12] Built ExceptionalSpectrum.SpectralReduction (935ms)
+✔ [6/12] Built ExceptionalSpectrum.SylvesterAndZeroDensity (1.2s)
+✔ [7/12] Built ExceptionalSpectrum.NonCMNumberFields (1.9s)
+✔ [8/12] Built ExceptionalSpectrum.MainTheorems (301ms)
+✔ [9/12] Built ExceptionalSpectrum (257ms)
+ℹ [11/12] Built Audit (265ms)
+info: Audit.lean:11:0: 'ExceptionalSpectrum.barrier_hierarchy_KS' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:12:0: 'ExceptionalSpectrum.parametric_barrier_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:13:0: 'ExceptionalSpectrum.stage1_gap_closure_KS' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:14:0: 'ExceptionalSpectrum.stage2_gap_closure_KS' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:15:0: 'ExceptionalSpectrum.stage2_H0_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:16:0: 'ExceptionalSpectrum.stage2_case1_D_exp_neg' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:17:0: 'ExceptionalSpectrum.stage2_case1_theta_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'ExceptionalSpectrum.stage2_nu_clears_case2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'ExceptionalSpectrum.gelbart_jacquet_KS' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:20: 'ExceptionalSpectrum.Q.cauchy_schwarz_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:21:0: 'ExceptionalSpectrum.taylor_monomial_factorization_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:22: 'ExceptionalSpectrum.levinsonQ_boundaries_and_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23: 'ExceptionalSpectrum.published_certificates_well_conditioned' does not depend on any axioms
+info: Audit.lean:24: 'ExceptionalSpectrum.stage1M22_Q_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:25: 'ExceptionalSpectrum.stage2M22_Q_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:26: 'ExceptionalSpectrum.stage2M26_Q_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:27: 'ExceptionalSpectrum.paper4_below_sylvester_threshold' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:28: 'ExceptionalSpectrum.stage1_crosses_sylvester_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:29: 'ExceptionalSpectrum.stage2_crosses_sylvester_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:30: 'ExceptionalSpectrum.stage2_kappa_gap_closure_gt' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:31: 'ExceptionalSpectrum.theorem_D_gabriel_parameter_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:32: 'ExceptionalSpectrum.not_exists_rat_sq_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:33: 'ExceptionalSpectrum.minPolyK1i_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:34: 'ExceptionalSpectrum.D4.rho_hom' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:35: 'ExceptionalSpectrum.D4.rho_faithful' does not depend on any axioms
+info: Audit.lean:36: 'ExceptionalSpectrum.S3.rho_hom' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:37: 'ExceptionalSpectrum.S3.rho_faithful' does not depend on any axioms
+info: Audit.lean:38: 'ExceptionalSpectrum.theoremA_unconditional_mollifier_core' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:39: 'ExceptionalSpectrum.theoremB_chebyshev_and_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:40: 'ExceptionalSpectrum.theoremC_distinct_zeros_threshold_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:41: 'ExceptionalSpectrum.theoremD_selberg_zero_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:42: 'ExceptionalSpectrum.theoremE_non_cm_dedekind_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (12 jobs).

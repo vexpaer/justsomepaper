@@ -1024,4 +1024,31 @@ theorem normalized_root_product {ι : Type*} (S : Finset ι) (ζ : ι → ℂ)
 #print axioms normalized_derivative_integral
 #print axioms normalized_root_product
 
+
+/-- Exact E7 with the finite critical-point product as integrand.
+The factorization of P' is explicit, including its leading coefficient. -/
+theorem critical_product_integral {ι : Type*} (S : Finset ι) (ζ : ι → ℂ)
+    (P : Polynomial ℂ) (a c L : ℂ)
+    (ha : P.eval a = 0) (hc : c ≠ 0) (hd : P.derivative.eval a ≠ 0)
+    (hL : L ≠ 0)
+    (hfac : P.derivative = Polynomial.C L *
+      ∏ j ∈ S, (Polynomial.X-Polynomial.C (ζ j)))
+    (h : ∀ j ∈ S, a-ζ j ≠ 0) :
+    (∫ t : ℝ in (0:ℝ)..1, ∏ j ∈ S, ((1:ℂ)-(t:ℂ)*(c/(a-ζ j)))) =
+      -P.eval (a-c)/(c*P.derivative.eval a) := by
+  have heval : ∀ x : ℂ, P.derivative.eval x = L*∏ j ∈ S, (x-ζ j) := by
+    intro x
+    rw [hfac, Polynomial.eval_mul, Polynomial.eval_C, eval_root_product]
+  have hprod : (∏ j ∈ S, (a-ζ j)) ≠ 0 := Finset.prod_ne_zero_iff.mpr h
+  calc
+    (∫ t : ℝ in (0:ℝ)..1, ∏ j ∈ S, ((1:ℂ)-(t:ℂ)*(c/(a-ζ j)))) =
+        ∫ t : ℝ in (0:ℝ)..1, P.derivative.eval (a-c*(t:ℂ))/P.derivative.eval a := by
+      apply intervalIntegral.integral_congr
+      intro t _
+      rw [heval, heval, ← normalized_root_product S ζ a c t h]
+      field_simp [hL,hprod]
+    _ = _ := normalized_derivative_integral P a c ha hc hd
+
+#print axioms critical_product_integral
+
 end BorceaP1

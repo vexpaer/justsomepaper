@@ -1,21 +1,28 @@
-# Exact Three- and Four-Copy Werner–Holevo Output Norms in Every Dimension
+# Exact Three-, Four-, and Five-Copy Werner–Holevo Output Norms in Every Dimension
 
-Ximing Wang · December 2026 · computer-assisted exact proof, not Lean-formalized
+Ximing Wang · December 2026 · computer-assisted exact proofs, not Lean-formalized
 
-For every d≥2, the maximum output operator norm of the third tensor
-power of the antisymmetric Werner–Holevo channel is 2/[d(d−1)²].
-Equivalently, the maximum product overlap of three antisymmetric
-projectors is (d−1)/(4d). The lower bound pairs two copies and
-uses orthogonal vectors on the third. The upper bound is a bosonic
-two-extension certificate uniform in the dimension.
+For the antisymmetric Werner–Holevo channel in every dimension d≥2,
+the maximum output operator norms are:
+
+| Tensor power | Exact norm | Reproduce the upper-bound certificate |
+| --- | --- | --- |
+| 3 | 2/[d(d−1)²] | `python3 verify.py` |
+| 4 | 4/[d²(d−1)²] | `python3 verify4.py` |
+| 5 | 4/[d²(d−1)³] | `python3 verify5.py` |
+
+For the fifth power, two maximally entangled pairs and a single
+site with orthogonal testers attain the optimum. The upper bound is
+uniform in the dimension, with 54 orbit identities and 924 positive
+rational Gram matrices. The fifth-power verifier uses only Python's
+standard library. NumPy is required for the first two verifiers.
+None of the verifiers runs an optimizer or tests just a finite set
+of dimensions.
 
 - [Manuscript](paper.tex)
-- [Priority and scope](PRIORITY.md) · [Provisional O.W.L. assessment](RATING.md)
-- [Rational certificate](certificate.json) · [Exact verifier](verify.py)
-- [v1.1.0 PDF and sources](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.1.0)
+- [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
+- [v1.2.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.2.0)
 
-Run python3 verify.py with NumPy installed. It checks 112 positive
-rational Gram matrices and 210 exact interpolation identities.
-No numerical optimization is needed. The fourth power also has an exact formula: 4/[d²(d−1)²].
-Run python3 verify4.py for the separate four-copy certificate.
-The results concern the third and fourth powers, not all copy counts or all Schatten norms.
+The dimension-three all-power result predates this note. For d≥4 the
+claims here are about powers 3, 4, and 5, not all copy counts, general
+Schatten norms, or NPT distillability.

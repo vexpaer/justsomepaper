@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\hsep}{h_{\mathrm{sep}}}
-\title{Exact Three- and Four-Copy Werner--Holevo Output Norms\\ in Every Dimension}
+\title{Exact Three-, Four-, and Five-Copy Werner--Holevo Output Norms\\ in Every Dimension}
 \author{Ximing Wang}
 \date{December 2026}
 \begin{document}
@@ -28,6 +28,9 @@ for the certificate; an included stand-alone verifier checks both.
 No floating-point optimization is a premise of the theorem.
 The fourth power is also determined exactly: two optimal pairs
 attain the bound \(4/[d^2(d-1)^2]\) for the channel.
+For five copies the exact answer is \(4/[d^2(d-1)^3]\).
+Its certificate reduces the orbit sums to weight blocks of
+symmetric powers of two-dimensional tests.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -333,6 +336,99 @@ two congruences, and the Bernstein weights give degree
 at most \(8+4+8=20\). As before summing (4) against the
 orbit coefficients makes the right side nonnegative
 for physical \(0<y\le1\).
+\end{proof}
+
+\section{Fifth power: a reduced polynomial certificate}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ h_{\mathrm{sep}}(P_-^{\otimes5})=\frac{(d-1)^2}{8d^2},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes5})=\frac{4}{d^2(d-1)^3}.
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound use two maximally entangled pairs and
+a single site with orthogonal local testers. For \(d=2\) the
+antisymmetric projector has rank one, so its fifth tensor power
+projects onto a maximally entangled vector of Schmidt rank \(32\).
+Now assume \(d\ge3\) and set \(y=2/(d-1)\), \(g=1+y\).
+The extension uses one Alice and two identical Bob bundles as
+in the third-power proof. Each orbit of five permutation labels
+is formed by simultaneous site permutation, simultaneous inversion,
+and left and right multiplication by a common Bob swap (or the
+identity). These operations give 54 orbits. All three classes of
+positive tests used in the third-power proof are again available.
+
+To describe the compression, write \(M_\ell(y)\) for the unnormalized
+single-site tests in the earlier proof, and multiply each by
+\(g\) to clear its only possible denominator. Introduce six
+commuting indeterminates \(x_p\), one for each permutation \(p\),
+and form \(D_i(x,y)=\sum_p x_p gM_i(p,y)\) in a fixed transpose
+class. A sorted test tuple uses scalar tests \(0,1\) with
+multiplicities \(c_0,c_1\), and the order-two test with multiplicity
+\(k\). For every selected integer \(0\le r\le\lfloor k/2\rfloor\)
+put \(m=k-2r\). On \(k\) order-two spaces use \(r\) disjoint
+vectors \(e_0\otimes e_1-e_1\otimes e_0\), tensored with the
+unnormalized weight-\(j\) vector in \(m\) spaces,
+\(\sum_{|z|=j}e_{z_1}\otimes\cdots\otimes e_{z_m}\),
+\(0\le j\le m\). This defines ordinary congruences, requiring no
+completeness assumption about the tests. With \(D=D_2(x,y)\),
+a pair contributes \(2\det D\). The remaining weight block
+has \((i,j)\) entry
+\[
+ \sum_a \frac{m!}{a!(i-a)!(j-a)!(m-i-j+a)!}
+ D_{11}^{a}D_{10}^{i-a}D_{01}^{j-a}D_{00}^{m-i-j+a},
+\]
+where the sum is over \(\max(0,i+j-m)\le a\le\min(i,j)\).
+Multiply the block by \((2\det D)^rD_0^{c_0}D_1^{c_1}\).
+The coefficient of a monomial sums over all assignments of its
+multiset of permutations to the five sites. Assigning those
+coefficients to their respective orbits defines matrices
+\(C_{\ell,O}(y)\) (with the factors of \(g\) included).
+
+For each label \(\ell\) used, the certificate contains a real
+polynomial compression \(Z_\ell(g)\) and positive rational
+matrices \(H_{\ell,j}\), \(0\le j\le q\). Define
+\[
+ H_\ell(y)=\sum_{j=0}^q \binom qj y^j(1-y)^{q-j}H_{\ell,j}.
+\]
+Writing \(c_p=(g+1)^{c(p)}y^{3-c(p)}\) for the scaled
+permutation trace, let
+\[
+ T_O=\sum_{(p_i)\in O}\prod_{i=1}^5 c_{p_i},
+ \qquad
+ U_O=\sum_{(p_i)\in O}\prod_{i=1}^5(c_{p_i}-c_{ap_i}),
+ \quad a=(01).
+\]
+The bundled verifier checks the following rational polynomial
+identity for each orbit:
+\[
+ \begin{split}
+ &2^{20}(g+1)^2\sum_\ell
+ \operatorname{tr}\!\left(
+   H_\ell(y)Z_\ell(g)C_{\ell,O}(y)Z_\ell(g)^{\mathsf T}\right)\\
+ &\hspace{25mm}=g^5\bigl(16T_O-(g+1)^2U_O\bigr).
+ \end{split} \tag{5}
+\]
+It verifies the exact Schur-complement pivots of the rational
+Gram matrices, and verifies the identity at more distinct
+integer nodes than the maximum degree of either side. This
+proves the identity, not merely a set of dimension-specific
+inequalities. These integer nodes need not belong to the interval
+of positivity. The verifier uses only Python's standard library
+and does not run an optimizer.
+
+The right-hand side of (5) is a positive common multiple of the
+orbit's contribution to
+\(h\operatorname{Tr}(\rho)-\operatorname{Tr}[(P_-^{\otimes5}\otimes I)\rho]\)
+for \(h=1/[2(g+1)^2]\): division by \(y^{15}\) recovers the
+unscaled trace, and each factor \(P_-=(I-F)/2\) contributes
+a denominator of two. On summing the left by the orbit
+coefficients of the twirled state, every compressed test
+matrix is positive. The matrices \(H_\ell(y)\) are positive
+for \(0\le y\le1\), so all the traces are nonnegative.
+This proves the sharp upper bound and the result.
 \end{proof}
 
 \begin{thebibliography}{9}\small

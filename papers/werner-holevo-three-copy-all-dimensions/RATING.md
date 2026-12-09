@@ -6,11 +6,11 @@ independent external validation and Lean are not claimed.
 | Dimension | Score | Evidence |
 | --- | ---: | --- |
 | Difficulty | 24 | Exact uniform control of a tensor power in the canonical nonmultiplicativity family, via a highly degenerate, symmetry-reduced positive-extension problem. |
-| Originality | 24 | Complete third-power maximum output operator norm in all dimensions and a sharp finite symmetric extension certificate valid in the dimension parameter. |
+| Originality | 24 | Exact third-, fourth-, and fifth-power maximum output operator norms in all dimensions, via sharp finite symmetric extensions. |
 | Importance | 17 | Resolves a natural higher-power benchmark for the historically original channel counterexample, rather than a generic numerical bound. |
 | Reach | 15 | All dimensions, with analytic equivariance reduction and reusable exact parameterized certificate method. Does not settle all copy counts. |
 | Research history | 10 | Canonical 2002 output purity counterexample and the sustained channel additivity and antisymmetric-overlap literature. |
-| Method | 5 | New problem-specific use of bosonic extension, two partial transposes, and rational Bernstein Gram coefficients. |
+| Method | 5 | New problem-specific use of bosonic extension, two partial transposes, and rational Bernstein Gram coefficients; multivariate orbit-compression verifier. |
 | **Total** | **95** | O gate assessed as comparable theoretical impact: an exact all-d higher-power benchmark in the original counterexample family. |
 
 See [proof](paper.tex), [priority](PRIORITY.md), and [certificate verifier](verify.py).

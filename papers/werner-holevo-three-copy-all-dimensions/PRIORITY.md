@@ -39,3 +39,15 @@ Takagi factorization to impose full bosonic support on the extension.
 The four-copy Werner endpoint undistillability problem uses a different
 operator and Schmidt-rank-two test; it is not solved here. Targeted
 searches did not find the all-dimension fourth-power norm formula.
+
+Version 1.2.0 determines the fifth power in all dimensions. Targeted
+searches used *fifth tensor power*, *five copies*, *output infinity norm*,
+and *antisymmetric product overlap*. The sharp upper bound for d≥4
+was not found in the sources searched. [Chitambar, George, Doolittle,
+and Junge (2023), Section VII C](https://arxiv.org/abs/2109.11144)
+derive a PPT relaxation for arbitrary copy count. Their PPT value is
+an upper bound, not the sharper separable optimum proved in this
+version. [Rungta et al. (2001)](https://arxiv.org/abs/quant-ph/0102040)
+establish the closely related universal state inversion formalism,
+not the present fifth-power maximum. The new result is not a solution
+to either general tensor-power multiplicativity or NPT distillability.

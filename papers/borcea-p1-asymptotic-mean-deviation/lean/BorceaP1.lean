@@ -1142,4 +1142,107 @@ theorem median_directional_bound {ι : Type*} (S : Finset ι)
 #print axioms distance_upper_tangent
 #print axioms median_directional_bound
 
+
+/-- Construct the root-median subgradient certificate from actual global
+    minimizing optimality, including coincident roots. -/
+theorem median_subgradient_certificate {ι : Type*} (S : Finset ι)
+    (z : ι → ℂ) (b : ℂ)
+    (hopt : ∀ a : ℂ, (∑ j ∈ S, ‖z j-b‖) ≤ ∑ j ∈ S, ‖z j-a‖) :
+    ∃ u : ι → ℂ, (∑ j ∈ S, u j = 0) ∧
+      (∀ j ∈ S, z j-b = (‖z j-b‖:ℂ)*u j) ∧
+      (∀ j ∈ S, ‖u j‖ ≤ 1) := by
+  classical
+  let d : ι → ℝ := fun j => ‖z j-b‖
+  let q : ι → ℂ := fun j => (((d j)⁻¹:ℝ):ℂ)* (z j-b)
+  let I : ι → ℝ := fun j => if z j=b then 1 else 0
+  let k := ∑ j ∈ S, I j
+  let U := ∑ j ∈ S, q j
+  have hk : 0 ≤ k := by
+    apply Finset.sum_nonneg
+    intro j hj
+    dsimp [I]
+    split_ifs <;> norm_num
+  have hq0 : ∀ j, z j=b → q j=0 := by
+    intro j hj
+    simp [q,hj]
+  have hdir := median_directional_bound S z b U hopt
+  have hp : ∀ j, (if z j=b then 0 else
+      ((z j-b).re*U.re+(z j-b).im*U.im)/‖z j-b‖) =
+      (q j).re*U.re+(q j).im*U.im := by
+    intro j
+    by_cases hj : z j=b
+    · simp [hj,hq0 j hj]
+    · simp only [if_neg hj, q,d, Complex.mul_re,Complex.mul_im,
+        Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,zero_add]
+      ring
+  simp_rw [hp] at hdir
+  have hleft : (∑ j ∈ S, (q j).re*U.re+(q j).im*U.im) = ‖U‖^2 := by
+    rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.sum_mul]
+    have hre : (∑ j ∈ S, (q j).re) = U.re := by
+      dsimp [U]
+      simp
+    have him : (∑ j ∈ S, (q j).im) = U.im := by
+      dsimp [U]
+      simp
+    rw [hre,him,Complex.sq_norm,Complex.normSq_apply]
+  have hright : (∑ j ∈ S, if z j=b then ‖U‖ else 0) = k*‖U‖ := by
+    dsimp [k]
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro j _
+    by_cases hj : z j=b <;> simp [I,hj]
+  rw [hleft,hright] at hdir
+  have hUk : ‖U‖ ≤ k := by
+    by_contra! hn
+    have hp := mul_pos (sub_pos.mpr hn) (show 0 < ‖U‖ by linarith)
+    nlinarith
+  let u : ι → ℂ := fun j => q j-(I j:ℂ)*(U/(k:ℂ))
+  have hsumI : (∑ j ∈ S, (I j:ℂ)) = (k:ℂ) := by
+    dsimp [k]
+    push_cast
+    rfl
+  have hsum : ∑ j ∈ S, u j = 0 := by
+    simp only [u,Finset.sum_sub_distrib,← Finset.sum_mul,hsumI]
+    change U-(k:ℂ)*(U/(k:ℂ))=0
+    by_cases h : k=0
+    · have hU : U=0 := norm_eq_zero.mp (le_antisymm (by simpa [h] using hUk) (norm_nonneg U))
+      simp [h,hU]
+    · have hc : (k:ℂ) ≠ 0 := by exact_mod_cast h
+      field_simp [hc]
+  refine ⟨u,hsum,?_,?_⟩
+  · intro j hj
+    by_cases h : z j=b
+    · simp [h]
+    · have hd : 0 < d j := norm_pos_iff.mpr (sub_ne_zero.mpr h)
+      have hdc : (d j:ℂ) ≠ 0 := by exact_mod_cast ne_of_gt hd
+      simp only [u,I,if_neg h,Complex.ofReal_zero,zero_mul,sub_zero]
+      change z j-b = (d j:ℂ)*((((d j)⁻¹:ℝ):ℂ)*(z j-b))
+      push_cast
+      field_simp [hdc]
+  · intro j hj
+    by_cases h : z j=b
+    · simp only [u,I,if_pos h,Complex.ofReal_one,one_mul,hq0 j h,zero_sub,norm_neg,norm_div]
+      rw [Complex.norm_of_nonneg hk]
+      by_cases hz : k=0
+      · simp [hz]
+      · exact (div_le_iff₀ (lt_of_le_of_ne hk (Ne.symm hz))).2 (by simpa using hUk)
+    · simp only [u,I,if_neg h,Complex.ofReal_zero,zero_mul,sub_zero]
+      have hd : 0 < d j := norm_pos_iff.mpr (sub_ne_zero.mpr h)
+      change ‖(((d j)⁻¹:ℝ):ℂ)*(z j-b)‖ ≤ 1
+      rw [norm_mul,Complex.norm_of_nonneg (inv_nonneg.mpr hd.le)]
+      change (d j)⁻¹*d j ≤ 1
+      simp [ne_of_gt hd]
+
+/-- The entropy-bound geometric premise follows from the genuine
+    geometric median property, rather than being an extra hypothesis. -/
+theorem median_root_deviation_bound {ι : Type*} (S : Finset ι)
+    (z : ι → ℂ) (b : ℂ) (hz : ∑ j ∈ S, z j = 0)
+    (hopt : ∀ a : ℂ, (∑ j ∈ S, ‖z j-b‖) ≤ ∑ j ∈ S, ‖z j-a‖) :
+    (S.card : ℝ)*‖b‖ ≤ ∑ j ∈ S, |‖z j-b‖-1| := by
+  obtain ⟨u,hu,hvec,hun⟩ := median_subgradient_certificate S z b hopt
+  exact root_deviation_bound S z u b (fun j => ‖z j-b‖) hz hu hvec hun
+
+#print axioms median_subgradient_certificate
+#print axioms median_root_deviation_bound
+
 end BorceaP1

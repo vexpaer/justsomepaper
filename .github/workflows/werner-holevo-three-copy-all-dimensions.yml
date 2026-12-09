@@ -39,14 +39,14 @@ jobs:
           sudo apt-get install -y -qq texlive-latex-recommended lmodern
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
           pdflatex -interaction=nonstopmode -halt-on-error paper.tex
-          zip -q werner-holevo-three-copy-all-dimensions-v1.14.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex certificate.json verify.py certificate4.json verify4.py certificate5.json.gz verify5.py polyblocks.py certificate6.json.gz verify6.py verify7fixed.py certificate7-limit.json.gz certificate7-d4.json.gz certificate7-d5.json.gz verify7tail.py certificate7-tail-parameters.json certificate8.json.gz.part* verify8.py verify_fixed_extended.py polyblocks_fast.py certificate10-poly.json.gz certificate9-poly.json.gz verify9tail.py verify10tail.py certificate7-finite-recipes.json.gz.part* check_mid7.py certificate7-midrange-recipes.json.gz.part* verify_relative.py relative9compact.json.gz relative10compact.json.gz integer_chart_tables.py verify_mid.py verify_finite.py certificate9-full-charts.json.xz.part* certificate10-full-charts.json.gz.part* certificate9-finite-window.json.xz.part* certificate10-finite-window.json.gz.part* verify_twirl11.py verify_structural_tail.py certificate11-0-twirl-structural.json.gz.part* certificate12-0-structural.json.gz wh_fast_probe.cpp wh_fast_wrapper.py verify_fast_endpoint_even.py certificate14-0-structural.json.gz.part* verify_fast_even.py check_mid12.py verify12_releases.py unpack12.py n12-covered-charts.json.xz.part* n12-finite-points.json.xz.part* verify_fast_odd.py verify_plane_lift.py verify_rigidity_factors.py wh_stream_probe.cpp wh_stream_lift.cpp verify_stream_odd.py verify_lift_local.py unpack_odd_witnesses.py odd-witnesses.json.xz.part* wh_mod_probe.cpp modular_even_rank.py unpack_followup_witnesses.py followup-witnesses.json.xz.part* verify_even_cap.py even_optimizer_cap.py odd_optimizer_variance.py check_cycle_formula.py check_forest_formula.py odd_stationarity_columns.py odd_sector_stationarity.py verify_stream_odd_stationary.py compact_plane_quotient.py verify_stream_odd_compact.py rational_gram_interval.py unpack_stationary_witnesses.py stationary-witnesses.json.xz.part* expected.txt
+          zip -q werner-holevo-three-copy-all-dimensions-v1.15.0.zip README.md PRIORITY.md RATING.md CITATION.cff paper.tex certificate.json verify.py certificate4.json verify4.py certificate5.json.gz verify5.py polyblocks.py certificate6.json.gz verify6.py verify7fixed.py certificate7-limit.json.gz certificate7-d4.json.gz certificate7-d5.json.gz verify7tail.py certificate7-tail-parameters.json certificate8.json.gz.part* verify8.py verify_fixed_extended.py polyblocks_fast.py certificate10-poly.json.gz certificate9-poly.json.gz verify9tail.py verify10tail.py certificate7-finite-recipes.json.gz.part* check_mid7.py certificate7-midrange-recipes.json.gz.part* verify_relative.py relative9compact.json.gz relative10compact.json.gz integer_chart_tables.py verify_mid.py verify_finite.py certificate9-full-charts.json.xz.part* certificate10-full-charts.json.gz.part* certificate9-finite-window.json.xz.part* certificate10-finite-window.json.gz.part* verify_twirl11.py verify_structural_tail.py certificate11-0-twirl-structural.json.gz.part* certificate12-0-structural.json.gz wh_fast_probe.cpp wh_fast_wrapper.py verify_fast_endpoint_even.py certificate14-0-structural.json.gz.part* verify_fast_even.py check_mid12.py verify12_releases.py unpack12.py n12-covered-charts.json.xz.part* n12-finite-points.json.xz.part* verify_fast_odd.py verify_plane_lift.py verify_rigidity_factors.py wh_stream_probe.cpp wh_stream_lift.cpp verify_stream_odd.py verify_lift_local.py unpack_odd_witnesses.py odd-witnesses.json.xz.part* wh_mod_probe.cpp modular_even_rank.py unpack_followup_witnesses.py followup-witnesses.json.xz.part* verify_even_cap.py even_optimizer_cap.py odd_optimizer_variance.py check_cycle_formula.py check_forest_formula.py odd_stationarity_columns.py odd_sector_stationarity.py verify_stream_odd_stationary.py compact_plane_quotient.py verify_stream_odd_compact.py rational_gram_interval.py unpack_stationary_witnesses.py stationary-witnesses.json.xz.part* cograph_stationary_cut.py verify_copy_tree_exact.py verify_shadow_obstruction.py weighted_rankwidth1_check.py wh_multipartite_graph_cut.py clone_star_stationarity.py graph_ising_fourier.py expected.txt
       - uses: actions/upload-artifact@v4
         with:
           name: werner-holevo-three-copy-all-dimensions
           if-no-files-found: error
           path: |
             papers/werner-holevo-three-copy-all-dimensions/paper.pdf
-            papers/werner-holevo-three-copy-all-dimensions/werner-holevo-three-copy-all-dimensions-v1.14.0.zip
+            papers/werner-holevo-three-copy-all-dimensions/werner-holevo-three-copy-all-dimensions-v1.15.0.zip
   higher-copy:
     runs-on: ubuntu-24.04
     strategy:
@@ -315,8 +315,28 @@ jobs:
           done
           for pid in "${pids[@]}"; do wait "$pid"; done
           python3 -u verify_stream_odd_stationary.py 17 certificate17-0-twirl-stationary-structural.json.gz --rank
+  structured-and-shadow:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: papers/werner-holevo-three-copy-all-dimensions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check copying trees, rank-one graph layouts, and shadow obstruction
+        run: |
+          set -euo pipefail
+          python3 -m pip install numpy==2.3.5
+          pids=()
+          for f in verify_copy_tree_exact.py weighted_rankwidth1_check.py verify_shadow_obstruction.py clone_star_stationarity.py graph_ising_fourier.py; do
+            OPENBLAS_NUM_THREADS=1 python3 -u "$f" &
+            pids+=( "$!" )
+          done
+          for p in "${pids[@]}"; do wait "$p"; done
   release:
-    needs: [base, higher-copy, higher-limits, twelve-dimensional, fourteen-limits, odd-extensions, twelve-rigidity, followup-extensions, stationary-proof]
+    needs: [base, higher-copy, higher-limits, twelve-dimensional, fourteen-limits, odd-extensions, twelve-rigidity, followup-extensions, stationary-proof, structured-and-shadow]
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
@@ -330,6 +350,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=werner-holevo-three-copy-all-dimensions-v1.14.0
+          tag=werner-holevo-three-copy-all-dimensions-v1.15.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" paper.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact Werner-Holevo norms and higher-power bounds v1.14.0" --notes "Sharp large-dimension formulas through eighteen copies. A stationary-sector rational certificate handles seventeen copies, and the odd-to-even transfer handles eighteen. Includes additional finite cases; no unrestricted arbitrary-copy or higher-power Lean claim."
+          gh release create "$tag" paper.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact Werner-Holevo norms and higher-power bounds v1.15.0" --notes "Includes the analytically sharp finite-dimensional upper for shared copying-tree inputs and rank-width-one graph states at all copy counts, and exact two-replica and nonnegative-basis obstructions. The general high-power formulas remain certified through eighteen for sufficiently large dimensions."

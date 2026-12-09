@@ -33,7 +33,11 @@ identities and the required positivity without relying on numerical
 optimization. The twelfth power has the same exact paired formula in every local
 dimension. At eleven and fourteen copies we prove sharp
 dimension-free overlap bounds of \(1/64\) and \(1/128\), and
-exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The odd-to-even transfer gives the same sharp overlap at sixteen and the paired formula for all sufficiently large dimensions. Stationary swap-sector certificates complete the large-dimension formulas through eighteen copies. The unrestricted arbitrary-copy problem remains open.
+exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The odd-to-even transfer gives the same sharp overlap at sixteen and the paired formula for all sufficiently large dimensions. Stationary swap-sector certificates complete the large-dimension formulas through eighteen copies. An analytic copying-tree argument gives the paired upper for every
+copy count and dimension in a common structured subspace, including the
+sharp rank-width-one graph-state bound. The ordinary two-replica shadow
+relaxation fails even at its exact large-dimension optimum. The
+unrestricted arbitrary-copy problem remains open.
 \end{abstract}
 
 \section{Statement and lower bound}
@@ -2028,6 +2032,422 @@ For power 11, the archived finite witnesses also certify the paired formula at \
 For power 13, the archived finite witnesses also certify the paired formula at \(d=8\).
 The odd-to-even transfer gives the fourteenth-power formula at the same newly certified thirteenth-power dimensions.
 
+\section{An all-copy bound for shared copying trees}
+Put \(\beta=(d-1)/(2d)\). A copying isometry is the map
+\(J|i\rangle=|i,i\rangle\) between orthonormal bases, allowing
+independent unitaries on its three legs. A copying-tree isometry
+\(V:\mathbb C^d\to(\mathbb C^d)^{\otimes n}\) consists of such maps
+on a rooted binary tree, with arbitrary unitary decorations on
+the edges. Set
+\[
+ R_V=(V\otimes V)^* P_-^{\otimes n}(V\otimes V),
+ \qquad S_{\pm}=(I\pm F)/2,
+\]
+where the physical sites are regrouped across the two replicas.
+
+\begin{theorem}
+For every copying-tree isometry in every \(d\ge2\),
+\[
+ \hsep(R_V)\le
+ \beta^{\lfloor n/2\rfloor}2^{-(n\bmod 2)}.
+\]
+For odd \(n\) one has the stronger operator bound
+\(R_V\preceq\beta^{(n-1)/2}S_-\). In particular the inequality
+holds for two possibly different inputs from the same encoded
+subspace. It does not require copies to be restricted in depth.
+\end{theorem}
+
+\begin{proof}
+The range of the product antisymmetrizer has global swap sign
+\((-1)^n\), so \(R_V\) is supported on that same swap sector.
+Edge unitaries preserve the operator and product-test bounds.
+The leaf odd invariant is \(R_V=S_-\).
+The recursion at a node with child pullbacks \(T,Q\) is the
+compression of \(T\otimes Q\) by \(J^{\otimes2}\), with replicas
+regrouped; on a basis vector this is \(|ij\rangle\mapsto
+|ij\rangle\otimes|ij\rangle\).
+
+If the first child is odd, \(T\preceq\kappa S_-\), and the second is
+even, write \(|ij^\pm\rangle=(|ij\rangle\pm|ji\rangle)/\sqrt2\) for
+\(i<j\). Applying \(S_-\) to the first child of
+\(J^{\otimes2}|ij^-\rangle\) gives
+\(|ij^-\rangle\otimes|ij^+\rangle/\sqrt2\).
+Orthogonality of the first factors makes the bounding compression
+diagonal on the wedge basis. Its diagonal is
+\[
+ \frac\kappa2\langle ij^+|Q|ij^+\rangle
+ =\kappa\langle ij|Q|ij\rangle\le \kappa\hsep(Q),
+\]
+because \(Q\) is supported on \(S_+\). This proves the mixed
+recursion; the reversed child order is the same.
+
+At an odd--odd node with caps \(\kappa_1,\kappa_2\), the
+compression instead is bounded above by
+\((\kappa_1\kappa_2/2)E\), where \(E\) projects on
+\(\operatorname{span}\{|ij^+\rangle:i<j\}\) in its copy basis.
+For unit \(x,y\), its overlap is
+\[
+ \tfrac12(1+|\langle x,y\rangle|^2)-\sum_i|x_i y_i|^2
+ \le \tfrac12+(\tfrac12-\tfrac1d)|\langle x,y\rangle|^2
+ \le 1-\tfrac1d,
+\]
+and uniform \(x=y\) gives equality.
+Here these particular product overlaps tensorize despite entangled
+testers across the child boundaries. Indeed, write \(E\) as the
+projection onto the range of its orthonormal \(ij^+\) embedding.
+Its product overlap is the square of the three-way injective norm
+of the embedding tensor, whose entries in these bases are
+nonnegative. For a nonnegative tensor \(A\) and any tensor \(B\),
+split each product tester for \(A\otimes B\) into its \(A\)-indexed
+slices. The absolute contraction at each index triple is at most
+\(\|B\|_{\rm inj}\) times the product of the three slice norms.
+Summing against the nonnegative coefficients of \(A\) bounds it by
+\(\|A\|_{\rm inj}\|B\|_{\rm inj}\); product testers give the reverse
+inequality. This is the nonnegative-tensor argument
+of Zhu, Chen and Hayashi \cite{ZhuChenHayashi}.
+
+For any even tree, follow even--even splits until the disjoint
+even roots whose children are both odd. They partition the leaf
+set. Each such block of size \(2r\) is bounded in positive
+semidefinite order by a scalar times a copy of \(E\), using the
+inductive odd caps. The scalar is \(\beta^{r-1}/2\). The isometry
+above the blocks supplies arbitrary boundary inputs, for which
+the preceding product bound applies, giving total
+\(\beta^{n/2}\). In the mixed recursion the even bound times the
+odd cap is \(\beta^{(n-1)/2}\). This closes the induction on tree
+size. Finally \(\hsep(S_-)=1/2\).
+\end{proof}
+
+\paragraph{A strict limitation in the odd case.}
+There is a second proof of the required product bound for \(E\) which
+also obtains a uniform gap when the two boundary inputs are orthogonal.
+Let \(D\) be projection on the coordinate diagonal and \(\Omega\) on
+the normalized Bell vector in that basis. Then
+\(E^{\Gamma_B}=(I+d\Omega)/2-D\); its absolute value is
+\((I+(d-2)\Omega)/2\).
+For \(j\) such projectors, evaluate the tensor product of these
+positive envelopes on \(x\otimes\bar y\). A term with Bell
+projectors on sites \(S\) is at most \(d^{-|S|}\), because
+it is \(d^{-|S|}\operatorname{Tr}(\rho_{x,S}\rho_{y,S})\).
+For \(x\perp y\) the term \(S=[j]\) vanishes exactly, so
+the orthogonal product overlap is at most
+\[
+ (1-1/d)^j-((d-2)/(2d))^j .
+\]
+At the mixed root of an odd tree, the two even boundary inputs
+\(|i\rangle,|j\rangle\) being tested are orthogonal, and the
+isometry carrying them into the even block boundaries preserves
+orthogonality. With \(n=2r+1\ge3\), its number of even blocks
+is at most \(r\). Applying this deficit at the root gives
+\[
+ \hsep(R_V)\le \tfrac12\beta^r
+  \left[1-\left(\frac{d-2}{2(d-1)}\right)^r\right].
+\]
+This is strictly below the unrestricted paired benchmark for
+\(d>2\); a single shared copying tree is not an adequate structural
+ansatz for the odd optimizer itself.
+
+\paragraph{Even forests and an unencoded remainder.}
+The same proof permits arbitrarily entangled boundary testers on
+a product of shared copying-tree codes of even sizes
+\(2m_1,\ldots,2m_b\), together with \(r\) completely unencoded sites.
+Split each even tree at its even--even nodes and bound every
+resulting block by a multiple of \(E\). The product overlap of
+each such embedding multiplies with that of any other positive
+operator's range embedding, by the nonnegative-tensor argument
+above (use its positive square root for a general operator).
+The total overlap is therefore bounded by
+\[
+ \beta^{m_1+\cdots+m_b}\,\hsep(P_-^{\otimes r}).
+\]
+In contrast to the single-tree odd constraint, the forest with
+a singleton includes the exact unrestricted paired lower tester.
+No bound on \(r\) is claimed beyond the independently certified
+cases and general bounds elsewhere in the article.
+
+\section{Graph states of cut rank width one}
+Let \(A\) be a symmetric zero-diagonal matrix over a finite field
+\(\mathbb F_q\). Its graph state assigns amplitude
+\(q^{-n/2}\chi(\sum_{i<j}A_{ij}x_ix_j)\) to a vertex labelling
+\(x\), for a nontrivial additive character \(\chi\).
+The cut rank width is measured over \(\mathbb F_q\), not over a
+different field.
+
+\begin{theorem}
+For every even \(n\) the largest equal-tester antisymmetric
+overlap among graph states having cut rank width at most one is
+\(\big((1-1/q)/2\big)^{n/2}\).
+The disjoint union of nonzero weighted edges attains this value.
+\end{theorem}
+
+\begin{proof}
+Components factor, and an odd component has zero equal-tester
+overlap. A layout restricts to each component without increasing
+the ranks of its cuts. Assume therefore the weighted graph is
+connected and subdivide an edge of a rank-one leaf layout to
+make a binary root. For each proper node \(X\) choose a nonzero
+column \(w_X\) spanning \(A[X,X^c]\).
+If its children are \(Y,Z\), restriction of the external columns
+gives \(w_X=(\alpha w_Y,\gamma w_Z)\). Also
+\(A[Y,Z]=c w_Yw_Z^{\mathsf T}\) since its column and row spaces
+lie in the respective cut spaces.
+At each non-root node use the normalized internal graph phase
+state on the affine fibre \(w_X^{\mathsf T} x=s\) as the image
+of charge \(s\). Fibres have equal size and are disjoint, so these
+are isometries; at leaves they are basis permutations.
+The node's charge isometry on the two child labels is
+\[
+ |s\rangle\longmapsto q^{-1/2}
+       \sum_{\alpha u+\gamma v=s}\chi(cuv)|u,v\rangle.
+\]
+When \(\alpha\gamma\ne0\), scale to \(U+W=s\).
+In odd characteristic the phase factor separates into local
+quadratic chirps by \(2UW=(U+W)^2-U^2-W^2\); the phase-free
+addition map is the copy isometry in Fourier bases.
+In characteristic two the rescaled phase is \((-1)^{B(U,W)}\)
+for a symmetric binary bilinear form \(B\).
+In a binary basis take, modulo four,
+\[
+ g(x)=\sum_i B_{ii}x_i+2\sum_{i<j}B_{ij}x_ix_j.
+\]
+Then \(g(U+W)-g(U)-g(W)=2B(U,W)\), so the same separation
+holds with fourth-root phases. If exactly one coefficient is zero,
+say \(\gamma=0\), connectivity forces \(c\ne0\), or \(Z\) would be
+isolated from \(Y\) and from \(X^c\). The two output factors
+then carry a basis and a Fourier basis with the same label
+\(s/\alpha\), giving another copying isometry. At the root use
+the artificial sum charge and the uniform root input. This
+represents the graph state by a copying tree and the previous
+theorem applies. A nonzero edge is a maximally entangled pair,
+so a disjoint union of edges attains the bound.
+\end{proof}
+
+\paragraph{Exact compact replay.}
+A cut of a rank-one layout can also be evaluated by keeping the
+rank of its internal cut matrix \(M\), membership of the row and
+column boundary vectors \(u,v\) in its column and row spaces,
+and, when both hold, the scalar \(v^{\mathsf T}M^{-}u\) (independent
+of the chosen solution). Carry flags for zero boundary vectors.
+By row and column reduction put \(M\) into an identity block
+and zero blocks. If a boundary vector lies outside its span,
+a residual coordinate can clear all its pivot coordinates.
+The remaining two pivot vectors require at most two identity
+coordinates, depending on their inner product.
+When combining children, all off-diagonal additions are
+rank-one products of their boundary vectors; the discarded
+identity blocks remain disjoint. Multiplying the local rank
+factors and the cut signs therefore gives a fixed-state
+evaluation at any fixed field size. The supplied check compares
+independently eliminated cuts with the compressed recurrence.
+
+\section{No tensor power has an entrywise-positive range embedding}
+Chitambar, George, Doolittle and Junge \cite{ChitambarCV} note
+the failure of componentwise nonnegativity for a single
+Werner--Holevo channel. The following argument applies to all
+nontrivial powers, allowing arbitrary grouped tester bases.
+\begin{theorem}
+For every \(d\ge3\) and \(n\ge2\), there are no product bases
+across the two tester bundles in which \(P_-^{\otimes n}\) is
+entrywise nonnegative. In particular there is no
+entrywise-nonnegative isometric range embedding in such bases.
+This does not assume paired optimality at the power in question.
+\end{theorem}
+
+\begin{proof}
+Let \(a,b\) be any maximizing pair. At least one is entangled
+across the physical sites: fully site-product pairs have overlap
+at most \(2^{-n}\), whereas the paired Bell lower bound is strictly
+larger for \(d\ge3,n\ge2\). For any site permutation of that pair,
+simultaneously apply arbitrary \(U_s\in U(d)\) at each site to
+both testers; all these pairs are still optimal.
+
+Write \(u_i,v_j\) for hypothetical nonnegative product bases
+and \(L_i(U),M_j(U)\) for the coordinates of the rotated
+\(a,b\), respectively. If the matrix entry between \((i,j)\)
+and \((k,l)\) is positive, replacing the coordinates by their
+moduli can only improve the overlap. Equality at the maximum
+forces equality term by term, so
+\[
+ L_i M_j\overline{L_k M_l} = L_k M_l\overline{L_i M_j}.
+\]
+The coordinate forms have multidegree \((1,\ldots,1)\) in the
+\(n\) independent matrix variables. Replace conjugation on
+unitaries by conjugating coefficients and transposing inverses.
+The displayed equality then holds in the polynomial ring
+localized at the determinants, since \(U(d)\) is Zariski dense
+in \(\mathrm{GL}_d(\mathbb C)\). Indeed, for Hermitian \(H\)
+analytically continue from \(U\exp(itH)\) to \(U\exp(zH)\),
+then use polar decomposition.
+
+This ring has unique factorization, with units nonzero
+constants times determinant monomials. Any irreducible factor
+of a coordinate form has degree zero or one in each matrix
+separately, because the form is multihomogeneous. The inverse
+operation negates its degree vector. No ordinary nonconstant
+factor is associate to an inverted factor: in a matrix where
+the ordinary degree is one, association would require
+\(1\equiv0\) or \(-1\pmod d\). It follows by unique
+factorization that \(L_iM_j\) and \(L_kM_l\) are proportional.
+
+Here is the structural implication of reallocating those
+factors. The supports of the irreducible factors of each
+coordinate form partition the sites. The coefficient tensor
+of \(L_i\), grouped with each matrix's input and output
+indices at its site, is proportional to \(\bar u_i\otimes a\).
+Thus a factor's site cut is a product cut for both \(u_i\)
+and \(a\), because their Schmidt ranks multiply after
+regrouping. The same holds for \(M_j\) with \(v_j,b\).
+Join factor occurrences of \(L_i\) to those of \(M_j\)
+when their site supports intersect. In the proportional
+product, \(L_k\) must choose exactly one occurrence at each
+site, so it selects one side or the other throughout each
+connected component of this bipartite graph. This describes
+a partial exchange of the factor vectors of \(u_i,v_j\)
+on some set \(S\) of sites; the associated coefficient
+tensors also show that both \(a,b\) factor across
+\(S|S^c\). Consequently the target basis ray is
+\(F_S(u_i\otimes v_j)\), up to phase.
+
+The common product partitions of \(u_i,v_j\) have a
+finest refinement. If a vector factors across two cuts,
+purity on the second cut in the product decomposition
+across the first forces factorization on their intersections;
+iteration gives the refinement. On each atom of this
+refinement where the factor rays differ, the fixed target
+forces membership or nonmembership in \(S\); atoms with
+equal factors do not matter. If two differing atoms forced
+opposite choices, choose a site of each and permute the
+maximizing pair so that an entangled atom of one of its
+testers contains those two sites. The permitted \(S\)
+would split that atom, contradicting the required product
+cut for the permuted optimizer. Thus the target ray is
+either the original basis ray or its full swap.
+
+Every nonzero matrix block now has size at most two. A
+nonzero singleton projection would contain a product vector.
+A two-vector block lies in a single global swap sector,
+of sign \((-1)^n\), so its nonzero range is the symmetric
+or antisymmetric combination of the two swapped orthogonal
+basis rays. Its overlap with a product basis vector is
+\(1/2\). But \(\hsep(P_-^{\otimes n})<1/2\): equality
+in the one-site upper bound \(P_-^{\otimes n}\preceq P_-^{(s)}\)
+for every \(s\) would force the corresponding marginals of
+the two testers to have orthogonal supports at every site.
+Each nonempty partial-swap expectation would then vanish
+and the overlap would be \(2^{-n}\), a contradiction.
+Finally a nonnegative isometric range embedding has an
+entrywise-nonnegative range projector. This proves the
+claim without a conjecture about the value of the norm.
+\end{proof}
+
+\section{Why two-replica weight and shadow positivity are insufficient}
+Let \(A(x,y)\) be the pure-state weight enumerator, normalized by
+\(A(1,0)=1\). The probability generating function \(G(z)\) for
+the number of antisymmetric sites in parallel swap measurements
+on two copies is
+\[
+ G(z)=(2d)^{-n}A(d+1+(d-1)z,1-z).
+\]
+This follows by expanding \(P_++zP_-\), followed by the
+subsystem-purity expansion of the weight enumerator.
+The usual conditions include \(A_j\ge0\),
+\(A(x,y)=d^{-n}A(x+(d^2-1)y,x-y)\), and nonnegative \(G_j\)
+supported in even degree; see Rains \cite{RainsShadow}.
+
+\begin{theorem}
+For every even \(n\) the above relaxation, even with nonnegative
+individual support weights and all marginal swap probabilities,
+accepts all-antisymmetric mass
+\[
+ t_n(d)=\frac{(d-1)^{n-1}}{(d-1)^{n-1}+(d+1)^{n-1}}.
+\]
+It tends to \(1/2\) for each fixed \(n\) as \(d\) grows.
+For all even \(n\) and \(d\ge n-1\), this is exactly the
+optimum of the stated enumerator relaxation. At \(n=4,d\ge4\)
+it is strictly larger than the true paired value.
+\end{theorem}
+\begin{proof}
+Set \(L_\pm=x+(d-1)y,\ x-(d+1)y\), respectively, and take
+\(A=(1-t_n)L_+^n+t_nL_-^n\).
+The MacWilliams substitution scales both forms by \(\pm d\),
+so this is a fixed point for even \(n\).
+Even-degree weights are manifestly nonnegative; for odd \(j\)
+nonnegativity requires
+\(t_n/(1-t_n)\le((d-1)/(d+1))^j\), true since \(j\le n-1\).
+The shadow transform gives \(G=(1-t_n)+t_nz^n\).
+Its bit distribution consists of all-positive or all-negative
+signs and so has nonnegative marginals on every subset.
+
+For optimality write \(r=(d+1)/(d-1)\) and invert the shadow
+transform:
+\[
+ A(x,y)=\sum_{k\ \mathrm{even}}G_k L_+^{n-k}L_-^k.
+\]
+The coefficient of \(xy^{n-1}\) in the term indexed by \(k\)
+is \(c_k=n(d-1)^{n-1}r^k[1-k(1+r^{-1})/n]\).
+For \(k=2j\), Bernoulli's inequality gives
+\(r^{-k}\ge1-j(1-r^{-2})\).
+When \(d+1\ge n\), one has
+\((1+r^{-1})/n\ge(1-r^{-2})/2\), and hence \(c_k\le c_0\).
+Also \(c_n=-n(d+1)^{n-1}\).
+It follows from \(A_{n-1}\ge0\) that
+\[
+ 0\le \sum_k c_kG_k \le c_0(1-G_n)+c_nG_n,
+ \qquad G_n\le t_n(d).
+\]
+At four copies the excess over the actual value is
+\[
+ t_4(d)-\beta^2
+ =\frac{(d-3)(d-1)^2(d+1)}{4d^2(d^2+3)}>0
+ \qquad(d\ge4).
+\]
+Tensoring this relaxed vector gives an exponential separation
+at each fixed \(d\ge4\) along multiples of four.
+No physical counterexample is implied: the relaxed purities
+are \((1-t_n)+t_n(-1)^{|S|}\).
+For any even \(n\ge4\), pure \(AB\) and \(AC\) marginals of a
+pure state would force the marginal at \(A\) to be pure as well,
+whereas the proposed one-site purity is strictly smaller.
+\end{proof}
+
+\paragraph{Three or more replicas.}
+For odd \(n\) with an optimizing orthogonal plane, the
+stationary vectors are common eigenvectors of \(W_a,W_b\):
+\(W_a a=0\) and \(W_b a=f a\), and with roles swapped.
+On a center bundle in state \(a\), insert any number of
+distinct leaf bundles with either label, each used exactly once
+by \(P_{A,j}\) or \(I-P_{A,j}\), on either side of a tester on
+the center and untouched spectators. Contracting the leaves
+replaces them by \(W_a,W_b\) or their complements, preserving
+order. Their action before and after the tester is therefore
+scalar, with eigenvalues \(0,f,1,1-f\).
+Averaging over the plane gives exact polynomial multiplier
+identities and tight positive rays for polynomials nonnegative
+on the certified optimizer interval. There is no requirement
+that \(W_a,W_b\) commute. Repeated leaves and cycles do not obey
+this proof. This supplies additional higher-replica conditions,
+not a proof that they close the general arbitrary-copy problem.
+
+\paragraph{An alternative reduction for arbitrary quadratic graph states.}
+In odd characteristic, change the two labels at each site to
+\(c=(x+y)/2,a=(x-y)/2\). The two-replica phase separates into
+two copies of twice the quadratic form, and a local swap flips
+only \(a_i\). Thus the graph-state overlap is the weight of
+\(|G_{2A}\rangle\) in the product of the reflection-odd
+coordinate spaces. Taking one representative of each nonzero
+orbit \(\{a_i,-a_i\}\), it equals
+\[
+ (2/q)^n\sum_a\left|2^{-n}\sum_{\sigma\in\{\pm1\}^n}
+       \left(\prod_i\sigma_i\right)
+       \chi\!\left(2\sum_{i<j}A_{ij}\sigma_i\sigma_j a_i a_j\right)
+       \right|^2 .
+\]
+Equivalently, expanding the edge factors as a constant plus a
+multiple of \(\sigma_i\sigma_j\) selects exactly the edge sets
+having odd degree at every vertex. This identity holds without
+a rank-width assumption; no unrestricted graph-state bound is
+deduced from it.
+
 \begin{thebibliography}{9}\small
 \bibitem{WH}
 R. F. Werner and A. S. Holevo, Counterexample to an
@@ -2062,5 +2482,15 @@ F. Huber, I. Klep, V. Magron and J. Vol\v{c}i\'c, Dimension-free
 entanglement detection in multipartite Werner states,
 \emph{Commun. Math. Phys.} \textbf{396}, 1051--1070 (2022).
 \href{https://arxiv.org/abs/2108.08720}{arXiv:2108.08720}.
+\bibitem{ZhuChenHayashi}
+H. Zhu, L. Chen and M. Hayashi, Additivity and non-additivity of
+multipartite entanglement measures, New J. Phys. 12 (2010), 083002.
+\bibitem{ChitambarCV}
+E. Chitambar, I. George, B. Doolittle and M. Junge,
+The communication value of a quantum channel,
+arXiv:2109.11144.
+\bibitem{RainsShadow}
+E. M. Rains, Quantum shadow enumerators, IEEE Trans. Inf. Theory
+45 (1999), 2361--2366.
 \end{thebibliography}
 \end{document}

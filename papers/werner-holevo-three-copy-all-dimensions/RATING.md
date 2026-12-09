@@ -18,3 +18,6 @@ See [proof](paper.tex), [priority](PRIORITY.md), and [certificate verifier](veri
 The sixteen-copy extension, the general odd-to-even transfer and the tree/cycle graph-state subclass are additional results of the same project, not a separate O-class entry.
 
 The seventeenth/eighteenth-power expansion concerns the same historically important problem and does not introduce an additional O.W.L. entry.
+
+The all-copy structured and shadow-obstruction theorems advance
+the same Werner–Holevo project, rather than adding another rating.

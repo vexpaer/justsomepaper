@@ -31,7 +31,7 @@ of dimensions.
 
 - [Manuscript](paper.tex)
 - [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
-- [v1.14.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.14.0)
+- [v1.15.0 PDF and source archive](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.15.0)
 
 The seventh-power proof glues a finite window, a large-dimension
 tail, and twelve rational positivity charts across the entire gap.
@@ -113,3 +113,22 @@ WHVERIFY_WORKERS=4 python3 verify_stream_odd_stationary.py 17 certificate17-0-tw
 The stationary replay checks the raw rational coefficient equations, exact equality
 directions, rank, and strict Gram positivity. The archive also adds exact finite
 cases for power 11 at d=11,12,13,14 and for powers 13 and 14 at d=8.
+
+## All-copy structured bounds and a relaxation obstruction
+
+The paired finite-dimensional upper holds for every copy count for
+two inputs from a common copying-tree isometry. In particular,
+even weighted graph states of rank width one over their finite
+field have a sharp Bell-pair bound. This does not establish the
+unrestricted arbitrary-copy conjecture.
+
+No power n≥2 in d≥3 has an entrywise-nonnegative range projector
+in any product basis. This obstruction does not assume paired optimality.
+
+The ordinary two-replica MacWilliams/shadow relaxation is solved
+explicitly for even n and local dimension d≥n−1. Its false
+all-antisymmetric mass tends to 1/2 at each fixed n. These are
+formal feasible enumerators, not quantum states.
+
+The accompanying exact checks use only Python, except that the
+rational copying-tree and clone-word checks also use NumPy.

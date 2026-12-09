@@ -140,3 +140,19 @@ December 9 literature check: [Christandl–Schuch–Winter](https://arxiv.org/ab
 Version 1.13.0 proves the sixteenth-power formula and rigidity for all sufficiently large dimensions by an odd-to-even transfer, and computes the exact all-copy graph-state subclass consisting of trees and cycles (not an unrestricted all-copy result).
 
 Version 1.14.0 gives new exact seventeenth- and eighteenth-power bounds for the original Werner–Holevo channel. Targeted searches for these fixed powers did not find a matching result. Separate work on rank-two witnesses for NPT Werner-state distillability concerns a different optimization, not the product-vector operator norm here. The novelty assessment remains provisional.
+
+Version 1.15.0 gives a common-copying-tree upper bound for every
+copy count and a sharp rank-width-one graph-state bound at every
+finite field size. The tensor norm multiplication step is the
+known nonnegative-amplitude argument of Zhu, Chen and Hayashi
+(arXiv:1002.2511); the new step is the odd operator-cap/positive
+even-block decomposition. The polynomial-factorization proof rules out
+nonnegative projector bases for every nontrivial power, rather than
+attempting to apply nonnegative-tensor multiplicativity to the full range.
+The single-channel observation in Chitambar et al. (arXiv:2109.11144)
+does not address regrouped bases of arbitrary tensor powers. Rains' weight and shadow identities
+(arXiv:quant-ph/9611001) are standard. Huber and Siewert
+(arXiv:2506.21282) study a different, AME feasibility question;
+their work does not supply the relaxation optimum here.
+Priority assessment remains provisional. No all-input, all-copy
+solution or Lean claim is made.

@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**203 research paper directories · 44 independent formalizations · 247 indexed projects**
+**204 research paper directories · 44 independent formalizations · 248 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -13,7 +13,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 15 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 18 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 141 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 142 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 52 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
@@ -150,9 +150,10 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Sethuraman–Elumalai Conjecture — cycles with parallel Pₖ-chords](papers/sethuraman-elumalai-parallel-chords/) | 🟡 Provisional first complete proof for every n ≥ 6 and even k ≥ 4; Gallian’s Nov. 2026 survey still lists the 2005 conjecture as open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sethuraman-elumalai-parallel-chords-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sethuraman-elumalai-parallel-chords-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sethuraman-elumalai-parallel-chords-lean.yml) Lean 4.36.0, Init-only; 9 source files, 3,130 lines, 0 sorry; CI replay and Python finite checks. | 🐈 **P** |
 | [Barrientos–Hevia (1996) — 2-equitable wheel conjecture](papers/barrientos-hevia-wheel-2-equitable/) | 🟡 Provisional first complete resolution: for n ≡ 3 (mod 4), W_n is 2-equitable iff n ≠ 3; closed-form labeling for every n ≥ 7 and impossibility for W₃ = K₄. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barrientos-hevia-wheel-2-equitable-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/barrientos-hevia-wheel-2-equitable.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/barrientos-hevia-wheel-2-equitable.yml) Lean 4.36.0, Init-only; six Lean files, 0 sorry; CI replays build, axiom audit, Python checks, and manuscript compilation. | — |
 
-### Combinatorics and discrete mathematics (27)
+### Combinatorics and discrete mathematics (28)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| [Cahit (1990) — 3-equitable triangular cactus conjecture](papers/cahit-triangular-cactus-3-equitable/) | 🟡 Provisional first complete proof: a triangular cactus with n blocks is 3-equitable iff n is even; 204-state mod-6 branch/merge invariant. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/cahit-triangular-cactus-3-equitable-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/cahit-triangular-cactus-3-equitable.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/cahit-triangular-cactus-3-equitable.yml) Lean 4.36.0, Init-only; 8 files, 2,698 lines; supplied 18/18 build; repository CI replays build, axiom audit, Python and manuscript. Graph-to-RootedCactus correspondence is proved in the manuscript, not separately formalized. | 🐈 **P** |
 | --- | --- | --- | --- | --- |
 | [MO 347261 — Greene–Kleitman Lemma 3 repair](papers/mo347261-greene-kleitman-lemma3/) | Provisional first complete repair of arbitrary-interval HV-chain lemma; original theorem (1986), gap (2019), example (2020) credited. | v1.0.0 (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo347261-greene-kleitman-lemma3-lean.yml); Gemini reports full saturated-chain theorem, 14/14 build, 0 sorry. | 🥚 Pending |
 | [Curran–Locke–Low (2023) Conjecture 1 — Boolean matrix Nim](papers/curran-locke-low-boolean-matrix-nim/) | 🟡 Provisional first complete proof for every even n ≥ 2 via adjacent-pair invariant; generalized paired submatrix theorem. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/curran-locke-low-boolean-matrix-nim-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/curran-locke-low-boolean-matrix-nim-lean.yml) Supplied 12/12 build; Python independently 3/3. | 🥚 Pending |

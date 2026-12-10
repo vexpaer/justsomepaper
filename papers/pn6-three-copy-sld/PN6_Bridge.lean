@@ -233,7 +233,7 @@ theorem locally_unbiased {M : ℕ}
     (hLift : IsDouglasLift B u v k)
     (hGram : HasPN6GramTrace u v) :
     ∀ i j,
-      (∑ m : Fin M,
+      (∑ m : Fin M, (
         estimatorPositive u m i * rawPositiveDerivative B v k m j +
         estimatorNegative u m i * (@rawNegativeDerivative M B v k m j))) =
         if i = j then 1 else 0 := by
@@ -263,7 +263,7 @@ theorem covariance_eq_bound {M : ℕ}
     (hLift : IsDouglasLift B u v k)
     (hGram : HasPN6GramTrace u v) :
     ∀ i j,
-      (∑ m : Fin M,
+      (∑ m : Fin M, (
         estimatorPositive u m i * estimatorPositive u m j *
           (@outcomeProbability M v m) +
         estimatorNegative u m i * estimatorNegative u m j *

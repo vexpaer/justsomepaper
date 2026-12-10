@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Entanglement of Formation Is Additive for Any Pair of Isotropic States}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\emergencystretch=1.4em
+\title{Entanglement of Formation Is Additive for Any Pair of Isotropic States}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove entanglement-of-formation additivity for any two isotropic states, with independent dimensions and fidelities. The converse also applies to correlated states whose two site marginals are isotropic. An arbitrary coefficient matrix is replaced by a nonnegative product-diagonal matrix of identical singular values without decreasing a prescribed positive weighted sum of its two Bell fidelities. In the diagonal model, classical conditional entropy and the one-site convex roof complete the proof. The same rearrangement gives exact two-factor tensorization of the tracial depolarizing 2-log-Sobolev constant. Neither theorem asserts unrestricted tensor-power additivity.
+\end{abstract}
+Let \(\Phi_d=|\Phi_d\rangle\langle\Phi_d|\), where \(|\Phi_d\rangle=d^{-1/2}\sum_i|ii\rangle\). Write \(g_d(f)\) for the one-copy entanglement of formation, in bits, of the isotropic state \(\rho_{d,f}\) at Bell fidelity \(f\). This is the function of Terhal--Vollbrecht \cite{TV,VW}. We use only convexity (the family is affine and formation is a convex roof) and nondecrease (the function is convex, nonnegative and vanishes for \(0\le f\le1/d\), as shown by twirling product vectors).
+\begin{theorem}\label{main}
+For every state \(\tau\) on \((A_1B_1)(A_2B_2)\) with \(\dim A_i=\dim B_i=d_i\), put \(f_i=\Tr(\Phi_{d_i}\tau_{A_iB_i})\). Then
+\[
+ E_F(\tau;A_1A_2:B_1B_2)\ge g_{d_1}(f_1)+g_{d_2}(f_2).
+\]
+If both marginals are isotropic, the right side is the sum of their formations. Equality holds on \(\rho_{d_1,f_1}\otimes\rho_{d_2,f_2}\).
+\end{theorem}
+For a pure state its coefficient matrix \(C\) across \(A_1A_2:B_1B_2\) is normalized by \(\Tr C^*C=1\). The Bell contraction at site \(i\) is the partial trace divided by \(\sqrt{d_i}\), so \(f_i(C)=\|\Tr_i C\|_2^2/d_i\) (Hilbert--Schmidt norm). Its entanglement entropy is \(S(C^*C)\).
+\begin{lemma}\label{rearr}
+For any \(w_1,w_2\ge0\), there is a nonnegative product-diagonal matrix \(D\) with the singular values of \(C\) and \(\sum_i w_i f_i(D)\ge\sum_i w_i f_i(C)\).
+\end{lemma}
+\begin{proof}
+The polar decomposition gives a positive block matrix with diagonals \(|C^*|,|C|\) and off-diagonal \(C\). Applying the completely positive partial trace preserves positivity. For resulting diagonals \(P,Q\) the off-diagonal is \(P^{1/2}KQ^{1/2}\) with a contraction \(K\) (by adding a vanishing positive multiple of identity if singular). Its squared 2-norm is at most \(\|P\|_2\|Q\|_2\) by Hilbert--Schmidt Cauchy--Schwarz and contraction. Therefore at least one of \(|C|,|C^*|\) has weighted objective no smaller than \(C\), by arithmetic--geometric mean. Call it \(X\).
+
+With \(a_i=w_i/d_i\) and \(M_i=\Tr_i X\), the objective is bounded below at any \(X'\) by the affine function
+\[
+  2\Tr(HX')-\sum_i a_i\|M_i\|_2^2,qquad
+  H=a_1 I_1\otimes M_1+a_2 M_2\otimes I_2 .
+\]
+Indeed \(\|M'_i\|_2^2\ge2\Tr(M_iM'_i)-\|M_i\|_2^2\), with equality at the marginals of \(X\). The two terms of \(H\) act on disjoint sites. Place the eigenvalues of \(X\) on a product eigenbasis of \(H\), aligned with the eigenvalues of \(H\) in decreasing order. For this nonnegative \(D\), the Hermitian trace rearrangement inequality gives \(\Tr(HD)\ge\Tr(HX)\). The affine bound proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For nonnegative product-diagonal \(D\), let \(p_{ab}=D_{ab,ab}^2\). Its entropy is the Shannon entropy \(H(a,b)\). Each conditional law \(p_{a|b}\) gives a one-site pure state with coefficients \(\sqrt{p_{a|b}}\) and Bell fidelity \(u_b=(\sum_a\sqrt{p_{a|b}})^2/d_1\). Its entropy is at least \(g_{d_1}(u_b)\), since isotropic twirling is LOCC. The site fidelity for \(D\) is \(\sum_b p_bu_b\), and Jensen yields \(H(a|b)\ge g_{d_1}(f_1(D))\). The same proof gives \(H(b|a)\ge g_{d_2}(f_2(D))\). Null conditionings contribute nothing. Sum and use \(H(a,b)\ge H(a|b)+H(b|a)\).
+
+For any \(C\), choose affine minorants \(g_{d_i}(z)\ge w_i z+b_i\) of nonnegative slope. With the rearranged \(D\) from Lemma~\ref{rearr},
+\[
+ S(C^*C)=S(D^*D)\ge\sum_i (w_i f_i(D)+b_i)\ge \sum_i(w_i f_i(C)+b_i).
+\]
+Supremizing gives the asserted bound since the continuous convex nondecreasing one-site functions are recovered by these minorants (using limits at the endpoints). Average an arbitrary ensemble and apply Jensen for the mixed-state result. Products of optimal one-site ensembles give equality on the stated products.
+\end{proof}
+
+\begin{corollary}[Sharp two-factor tracial log-Sobolev tensorization]
+Let \(\alpha(d_i)\) be the one-site 2-log-Sobolev constant of the tracial depolarizing generator \(I-\mathcal E_i\), in the convention of \cite{DOYZ}, with \(\mathcal E_i\) the normalized-trace expectation in coordinate \(i\). For \(t_i>0\), the sharp constant of \(\sum_i t_i(I-\mathcal E_i)\) is \(\min_i t_i\alpha(d_i)\). A failure of sharp homogeneous qudit tensorization must therefore use at least three sites.
+\end{corollary}
+\begin{proof}
+For unit Hilbert--Schmidt \(C\) the weighted energy is \(\sum_i t_i(1-f_i(C))\); the entropy deficit in nats is \(\sum_i\ln d_i-S_{\rm nat}(C^*C)\). By Lemma~\ref{rearr}, it suffices to bound the energy for the nonnegative diagonal case. There each local energy is the expected one-site energy of the square root of its conditional distribution, as in the preceding proof. Entropy tensorization bounds the total deficit by the sum of the two conditional deficits; applying each one-site inequality proves the candidate constant. A one-site optimizer sequence tensored with normalized identity on the other site gives the upper bound.
+\end{proof}
+
+\paragraph{Relation to prior work.}
+The one-copy formation formulas are due to \cite{TV,VW}; exact qubit cost and higher-dimensional lower bounds are in \cite{Fang}. Approximate tensorization and the question of sharp qudit tensorization are in \cite{DOYZ}; the endpoint equivalence with the unrestricted optimal log-Sobolev constant is in \cite{Count}. For three or more sites the partial traces in the exposed Hamiltonian act on overlapping supports and need not admit a product eigenbasis. The two-factor result therefore does not establish the full regularized isotropic cost.
+\begin{thebibliography}{7}
+\bibitem{TV} B. M. Terhal and K. G. H. Vollbrecht, Entanglement of formation for isotropic states, \href{https://arxiv.org/abs/quant-ph/0005062}{arXiv:quant-ph/0005062}.
+\bibitem{VW} K. G. H. Vollbrecht and R. F. Werner, Entanglement measures under symmetry, \href{https://arxiv.org/abs/quant-ph/0010095}{arXiv:quant-ph/0010095}.
+\bibitem{Fang} K. Fang, Entanglement cost of quantum depolarization, \href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187}.
+\bibitem{DOYZ} Y. Dong, L. Gao, F. Ou, P. Yao and H. Zhou, Dimension-free approximate tensorization of quantum hypercontractivity for qudit depolarizing semigroups, \href{https://arxiv.org/abs/2606.17729v3}{arXiv:2606.17729v3}.
+\bibitem{Count} X. Wang, Coherent type correction for the entanglement cost of Werner and isotropic states, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.6.0}{release v1.6.0}.
+\end{thebibliography}
+\end{document}

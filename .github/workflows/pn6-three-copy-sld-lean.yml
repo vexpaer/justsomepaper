@@ -5,6 +5,11 @@ on:
     paths:
       - 'papers/pn6-three-copy-sld/**'
       - '.github/workflows/pn6-three-copy-sld-lean.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'papers/pn6-three-copy-sld/**'
+      - '.github/workflows/pn6-three-copy-sld-lean.yml'
   workflow_dispatch:
 permissions:
   contents: read

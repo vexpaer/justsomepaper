@@ -1,4 +1,3 @@
-module
 import Mathlib
 import PN6_Three_Copy_SLD
 

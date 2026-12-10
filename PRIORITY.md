@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Ponraj–Annathurai–Kala — Remainder cordiality of complete graphs](papers/ponraj-remainder-cordial-kn/PRIORITY.md): mathematics and Lean 🟡 provisional first complete resolution and end-to-end formalization; Gallian 2026 p. 108 still lists the conjecture.
+
 - [MO 347261 — Greene–Kleitman Lemma 3 repair](papers/mo347261-greene-kleitman-lemma3/PRIORITY.md): mathematics and Lean 🟡 provisional first full arbitrary-interval repair and cover-chain formalization; 1986 theorem, 2019 gap and 2020 explicit replacement chain credited.
 
 - [Exact zero-error entanglement cost of isotropic states](papers/isotropic-zero-error-schmidt/PRIORITY.md): provisional analytic exact LOCC rate for every dimension and fidelity, resolving the corresponding regularized coherence bound and every qubit power-of-two rank threshold. The same exact isotropic rate under PPT-preserving operations is prior. Includes the full two-qutrit staircase, exact correlated dephasing families, an exact Perron-radius law for all width-two states, and exact multiplicative formation ranks for Fourier-complement projectors. Also gives finite exact PPT rank formulas for Schur channels and flagged isotropic products. Lean covers parts of v2.0.0 only.

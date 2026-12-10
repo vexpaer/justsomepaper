@@ -1,0 +1,82 @@
+name: Ponraj remainder cordial complete graphs — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ponraj-remainder-cordial-kn/**'
+      - '.github/workflows/ponraj-remainder-cordial-kn-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/ponraj-remainder-cordial-kn/**'
+      - '.github/workflows/ponraj-remainder-cordial-kn-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/ponraj-remainder-cordial-kn/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          lake build
+          lake env lean RemainderCordial.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import re, pathlib
+          text = pathlib.Path("lean-axioms.txt").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ["edgeCount_diff_eq_canonicalDelta", "canonicalDelta_ge_two", "not_remainder_cordial_ge4", "kn_remainder_cordial_iff"]:
+              lines = [line for line in text.splitlines() if "'RemainderCordial." + name + "'" in line and ("depends on axioms:" in line or "does not depend on any axioms" in line)]
+              assert len(lines) == 1, (name, lines)
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              actual = {v.strip() for v in m.group(1).split(",") if v.strip()} if m else set()
+              assert actual <= allowed, (name, actual)
+          PY
+          python3 ../verify_remainder_cordial_kn.py
+      - name: Build manuscript
+        working-directory: papers/ponraj-remainder-cordial-kn/paper
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+          pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+      - name: Package sources
+        working-directory: papers/ponraj-remainder-cordial-kn
+        run: zip -r remainder_cordial_lean.zip lean -x 'lean/.lake/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ponraj-remainder-cordial-assets
+          path: |
+            papers/ponraj-remainder-cordial-kn/paper/paper.pdf
+            papers/ponraj-remainder-cordial-kn/paper/paper.tex
+            papers/ponraj-remainder-cordial-kn/remainder_cordial_lean.zip
+            papers/ponraj-remainder-cordial-kn/verify_remainder_cordial_kn.py
+            papers/ponraj-remainder-cordial-kn/lean/lean-axioms.txt
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ponraj-remainder-cordial-assets
+          path: release-assets
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=ponraj-remainder-cordial-kn-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" $(find release-assets -type f) --target "$(git rev-parse HEAD)" --title "Ponraj remainder cordial complete graphs v1.0.0" --notes "Provisional first complete mathematical proof and end-to-end Lean formalization; see PRIORITY.md."

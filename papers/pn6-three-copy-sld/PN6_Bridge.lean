@@ -99,11 +99,12 @@ def h20Explicit : Matrix (Fin 12) (Fin 12) ℝ :=
 theorem h20Explicit_eq_identity_add_gapGram :
     h20Explicit = (1 : Matrix (Fin 12) (Fin 12) ℝ) + h20GapGram := by
   ext r c
-  simp only [Matrix.add_apply, Matrix.one_apply]
+  change (PN6ThreeCopySLD.H20 r.val c.val : ℝ) =
+    (if r = c then 1 else 0) + h20GapGram r c
   rw [h20GapGram_apply]
   fin_cases r <;> fin_cases c <;>
-    norm_num [h20Explicit, h20GapFactor, h20GapWeight,
-      PN6ThreeCopySLD.H20, Fin.sum_univ_succ] <;> ring
+    norm_num [h20GapFactor, h20GapWeight, PN6ThreeCopySLD.H20,
+      Fin.sum_univ_succ] <;> ring
 
 theorem h20GapWeight_posSemidef :
     (Matrix.diagonal h20GapWeight : Matrix (Fin 7) (Fin 7) ℝ).PosSemidef := by
@@ -203,10 +204,10 @@ theorem estimator_centered {M : ℕ}
         estimatorPositive u m i * (@outcomeProbability M v m) +
         estimatorNegative u m i * (@outcomeProbability M v m)) = 0 := by
   intro i
-  apply Finset.sum_eq_zero
+  classical
+  refine Finset.sum_eq_zero (s := Finset.univ) ?_
   intro m hm
-  simp only [estimatorPositive, estimatorNegative]
-  ring
+  simp [estimatorPositive, estimatorNegative] <;> ring
 
 theorem rawNegativeDerivative_eq {M : ℕ}
     (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)

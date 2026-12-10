@@ -19,6 +19,7 @@ variable {p q m : Type*} [Fintype p] [Fintype q] [Fintype m]
 def lift (B : Matrix p q ℝ) (X : Matrix p m ℝ) : Matrix q m ℝ :=
   Bᴴ * (B * Bᴴ)⁻¹ * X
 
+omit [DecidableEq m] in
 theorem lift_eq_and_contracts
     (B : Matrix p q ℝ) (X : Matrix p m ℝ)
     (hG : (B * Bᴴ).PosDef) (hX : X * Xᴴ = B * Bᴴ) :
@@ -47,7 +48,6 @@ theorem lift_eq_and_contracts
           Bᴴ * (G⁻¹ * (X * Xᴴ) * G⁻¹) * B := by
         simp only [Matrix.mul_assoc]
       _ = P := by
-        change Bᴴ * (G⁻¹ * (X * Xᴴ) * G⁻¹) * B = _
         rw [hX, ← show G = B * Bᴴ from rfl, hleft, Matrix.one_mul]
   have hPstar : Pᴴ = P := by
     simp only [P, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
@@ -94,6 +94,7 @@ def pairedEffect (a c : m → q → ℝ) (i : m) (sign : Bool) : Matrix q q ℝ 
     (fun x => a i x + (if sign then c i x else -c i x))
     (fun x => a i x + (if sign then c i x else -c i x))
 
+omit [Fintype q] [Fintype m] [DecidableEq q] [DecidableEq m] in
 theorem pairedEffect_posSemidef (a c : m → q → ℝ) (i : m) (sign : Bool) :
     (pairedEffect a c i sign).PosSemidef := by
   unfold pairedEffect
@@ -102,6 +103,7 @@ theorem pairedEffect_posSemidef (a c : m → q → ℝ) (i : m) (sign : Bool) :
     (fun x => a i x + (if sign then c i x else -c i x))
 
 /-- Opposite signs cancel all support/complement cross terms exactly. -/
+omit [Fintype q] [Fintype m] [DecidableEq q] [DecidableEq m] in
 theorem pairedEffect_sum (a c : m → q → ℝ) (i : m) :
     pairedEffect a c i true + pairedEffect a c i false =
       Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i) := by
@@ -140,6 +142,7 @@ theorem pairedPOVM_complete (a c : m → q → ℝ)
 
 /-- A finite family admits a strict support contraction with an explicit
 positive scale. The bound is controlled by the sum of all squared entries. -/
+omit [DecidableEq q] [DecidableEq m] in
 theorem exists_positive_support_scale (v : m → q → ℝ) :
     ∃ t : ℝ, 0 < t ∧
       t^2 * (∑ i, ∑ j, (v i j)^2) < 1 ∧

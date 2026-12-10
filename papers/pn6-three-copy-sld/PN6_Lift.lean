@@ -237,7 +237,6 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
           intro i hi
           rw [pow_two, Finset.sum_mul]
           simp only [Finset.mul_sum]
-          first | rfl | exact Finset.sum_comm
     have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
         ∑ j, (z j)^2 := by
       simp [dotProduct, pow_two]

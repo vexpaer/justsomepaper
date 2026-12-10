@@ -439,3 +439,5 @@ The supplied Lean document reports Lean 4.36.0, 16 theorems, zero `sorry`, zero 
 - [Dimension-five antisymmetric cost](papers/antisymmetric-ququart-exact-cost/five-dimensional/PRIORITY.md): exact one-ebit asymptotic cost and new finite-copy scopes in dimensions six to nine. Priority provisional.
 
 - [All-dimensional exact antisymmetric endpoint](papers/antisymmetric-ququart-exact-cost/all-dimensions/PRIORITY.md): the normalized antisymmetric projector has asymptotic LOCC cost one ebit for every local dimension. This closes the Christandl–Schuch–Winter endpoint question, not the general Werner-state or distillation questions. Priority provisional.
+
+- [Exponential strong-converse LOCC irreversibility](papers/antisymmetric-ququart-exact-cost/strong-converse/PRIORITY.md): formation threshold one ebit, distillation threshold strictly less than one, and half-bit large-dimension regularized relative entropy limit. Priority provisional.

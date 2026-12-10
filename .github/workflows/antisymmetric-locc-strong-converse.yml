@@ -1,0 +1,50 @@
+name: Exponential strong converse for antisymmetric states
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/antisymmetric-ququart-exact-cost/strong-converse/**'
+      - '.github/workflows/antisymmetric-locc-strong-converse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact Bell overlap and partial transpose arithmetic
+        working-directory: papers/antisymmetric-ququart-exact-cost/strong-converse
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python verify_rates.py | diff -u exact-replay.log -
+          mkdir release
+          cp antisymmetric-locc-strong-converse.pdf release/
+          zip -q release/antisymmetric-ququart-exact-cost-v1.3.0-source.zip SHA256SUMS README.md PRIORITY.md CITATION.cff antisymmetric-locc-strong-converse.tex antisymmetric-locc-strong-converse.pdf verify_rates.py exact-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antisymmetric-locc-strong-converse
+          if-no-files-found: error
+          path: papers/antisymmetric-ququart-exact-cost/strong-converse/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: antisymmetric-locc-strong-converse
+      - name: Publish source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=antisymmetric-ququart-exact-cost-v1.3.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" antisymmetric-locc-strong-converse.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exponential strong-converse irreversibility for antisymmetric states v1.3.0" --notes "Proves strict exponential strong-converse formation and distillation separation under LOCC, a large-dimension formation exponent, and the half-bit limit of regularized relative entropy to separable states. Exact supporting replay; no Lean coverage."

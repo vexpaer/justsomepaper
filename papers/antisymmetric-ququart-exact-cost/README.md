@@ -1,5 +1,7 @@
 # Exact entanglement cost of the four-dimensional antisymmetric state
 
+The [strong-converse supplement](strong-converse/) proves strict exponential LOCC irreversibility and evaluates the large-dimension relative entropy limit.
+
 The [all-dimensional supplement](all-dimensions/) proves the one-ebit LOCC cost in every local dimension, and exact purity for arbitrary mixed-dimensional products. The earlier v1.0.0 and v1.1.0 scopes are described below.
 
 The [dimension-five supplement](five-dimensional/) extends the one-ebit theorem to local dimension five and gives finite-power results through dimensions six to nine. The original v1.0.0 scope is described below.

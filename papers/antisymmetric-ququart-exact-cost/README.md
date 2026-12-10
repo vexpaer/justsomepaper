@@ -1,5 +1,7 @@
 # Exact LOCC cost of antisymmetric support states
 
+The [coherent type correction supplement](coherent-type-correction/) proves an exact pure-block mean-sector variational principle for orthogonal local twirls, an unrestricted Werner endpoint slope reduction, and an equivalence between isotropic cost additivity near the pure endpoint and sharp qudit log-Sobolev tensorization. Higher-dimensional optimum values are not asserted. No new Lean coverage for this supplement.
+
 The [mixed Werner endpoint supplement](mixed-werner-endpoint/) proves exact linear asymptotic order for the LOCC formation-cost deficit in every fixed dimension, and an optimal-order norm plateau. The exact interior cost for dimensions at least three remains open.
 
 The [minimum-cost locus supplement](minimum-cost-locus/) classifies all states on any block of antisymmetric supports with minimum LOCC cost, and proves a strict quantitative strong-converse gap outside the convex hull of products of simple wedges.

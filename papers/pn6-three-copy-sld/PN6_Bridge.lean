@@ -182,7 +182,7 @@ theorem rawPositiveDerivative_eq {M : ℕ}
         rw [hLift m j a]
         ring
       _ = u m j * ∑ a : Fin 64, (v m a)^2 := by
-        rw [Finset.mul_sum]
+        rw [← Finset.mul_sum]
   rw [hsum]
   ring
 

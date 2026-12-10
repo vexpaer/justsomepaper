@@ -74,7 +74,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/se104" "$RUNNER_TEMP/se104-paper"
           unzip -q papers/sethuraman-elumalai-parallel-chords/source-bundle.zip -d "$RUNNER_TEMP/se104"
           sed -i 's/\\author{Formal Verification Research Project (Round 104)}/\\author{Ximing Wang}/' "$RUNNER_TEMP/se104/paper.tex"
-          grep -F '\\author{Ximing Wang}' "$RUNNER_TEMP/se104/paper.tex"
+          grep -F '\author{Ximing Wang}' "$RUNNER_TEMP/se104/paper.tex"
       - name: Compile and inspect manuscript
         run: |
           cd "$RUNNER_TEMP/se104"
@@ -115,7 +115,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG=sethuraman-elumalai-parallel-chords-v1.0.0
-          PDF="$RUNNER_TEMP/se104-paper/paper.pdf"
           BUNDLE="$RUNNER_TEMP/sethuraman-elumalai-source-bundle.zip"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/paper.pdf "$BUNDLE" --clobber

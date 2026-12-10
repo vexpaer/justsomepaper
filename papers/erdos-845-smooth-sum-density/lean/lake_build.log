@@ -1,15 +1,19 @@
-$ lake clean && lake build
-✔ [2/10] Built Erdos845.Basic (1.8s)
-✔ [3/10] Built Erdos845.SeedCert (7.4s)
-✔ [4/10] Built Erdos845.Canonical (9.2s)
-✔ [5/10] Built Erdos845.AlexeevFamily (9.4s)
-✔ [6/10] Built Erdos845.UniformBound (20s)
-✔ [7/10] Built Erdos845.ExtremalSeedCert (103s)
-✔ [8/10] Built Erdos845.ExtremalFamily (4.9s)
-✔ [9/10] Built Erdos845 (343ms)
-Build completed successfully (10 jobs).
-
-$ lake env lean Audit.lean
+=== lean --version ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+=== lake clean && lake build ===
+✔ [2/13] Built Erdos845.Basic (1.4s)
+✔ [3/13] Built Erdos845.ScaledWeights (3.5s)
+✔ [4/13] Built Erdos845.SeedCert (5.1s)
+✔ [5/13] Built Erdos845.Canonical (5.8s)
+✔ [6/13] Built Erdos845.AlexeevFamily (7.3s)
+✔ [7/13] Built Erdos845.UniformBound (17s)
+✔ [8/13] Built Erdos845.OptimalRatio (8.4s)
+✔ [9/13] Built Erdos845.DensityClassification (25s)
+✔ [10/13] Built Erdos845.ExtremalSeedCert (102s)
+✔ [11/13] Built Erdos845.ExtremalFamily (3.5s)
+✔ [12/13] Built Erdos845 (395ms)
+Build completed successfully (13 jobs).
+=== lake env lean Audit.lean ===
 'Erdos845.canonicalRep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos845.canonicalVal_le_of_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos845.exists_pqRep_ge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -36,3 +40,20 @@ $ lake env lean Audit.lean
 'Erdos845.thm_extremal_exact_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos845.thm_threshold_ordering' does not depend on any axioms
 'Erdos845.thm_knot_disjointness_18_5' depends on axioms: [propext, Quot.sound]
+'Erdos845.scaledWeight_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.lem_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.gamma_lt_min_q_div_qH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_macroscopic_obstruction_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_optimal_spread_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_optimal_spread_3smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_optimal_spread_odd_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_algebraic_jump_noncancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_closed_jump_noncancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_strict_lattice_no_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_golden_not_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_below_golden_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_strict_guard_preservation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_strict_guard_preservation_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.lem_guards_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.lem_guards_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.thm_last_resonance_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]

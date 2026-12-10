@@ -2,12 +2,12 @@
 
 **Mathematical priority: provisional.** We separately checked the critical and supercritical density claims, the universal bounds, and the infinite lower-bound family. We did not identify an earlier equivalent proof in the sources searched. This is not a worldwide priority certification.
 
-## v2.0.0: sharp eventual-universal and density-one spread
+## v2.1.0: both optimal thresholds and the complete density diagram
 
 - The exact optimal spread **4**, including failure of density one for every smaller closed bound, is the new claim. The original existence question was answered by [van Doorn–Everts](https://arxiv.org/abs/2511.04585), and the strict upper bound 4 plus the scaled residue-profile theorem come from the earlier manuscripts here. The official #845 discussion records candidate values below 4, not a proof that 4 is optimal. Earlier tests covered only finitely many residue depths; they do not exclude later obstructions.
 - The new argument prescribes a single compatible carry, trims one side of an entire phase interval, and ends with one row killing all phases. It determines both optimal thresholds also for p,q with q(P−p)<p. The exact regenerated rational checks include a 2,420-row missed cylinder at the previously open closed ratio 2^21/3^12. These checks illustrate the analytic proof but do not replace it.
 - The independent subcritical supplement obtains asymptotic uniqueness for all 1<C<p and the precise logarithmic power, nonconstant coefficient, factor-q endpoint jump and count CLT at lattice widths. The earlier exponent and strict bound are credited. Searches of the official problem bibliography and discussion, arXiv and indexed repositories did not find equivalent results. Priority is provisional, not a worldwide certification or an external validation.
-- This upgrade adds no Lean scope. Existing Lean results concern older constructions and certificates. Natural-density existence at remaining intermediate resonances is not classified.
+- This upgrade adds no Lean scope. Existing Lean results concern older constructions and certificates. The new two-sided guard construction finishes the closed density diagram at every intermediate resonance. It uses the earlier signed-jump structure, which is credited. This does not claim the same intermediate density classification for the strict test.
 
 ## Earlier evidence
 

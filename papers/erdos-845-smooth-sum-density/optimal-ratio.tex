@@ -20,7 +20,7 @@ even at a closed upper limit. This identifies both the eventual
 uniform and the density-one optimal spread as \(4\). The new lower
 bound uses one explicit construction of a finite modular obstruction
 for an entire interval of possible cutoffs. It works for an infinite
-family of other double-base systems.
+family of other double-base systems. In the original closed-spread problem, natural density fails for every intermediate ratio between three and four, including the arithmetic resonances.
 \end{abstract}
 
 \paragraph{History and scope.}
@@ -189,17 +189,112 @@ two directions prove Theorem~\ref{th:main}. For \(p=3,q=2\),
 the supremum of individual optimal spreads is \(4\), never attained,
 and the same supremum persists after deleting any set of density zero.
 
-\begin{corollary}
-For \(p=3,q=2\), if \(3<C<4\) and \(C(C-2)\notin 2^{\mathbb Z}3^{\mathbb Z}\), the closed-ratio set has no natural density. This includes \(C=2^{21}/3^{12}\).
-\end{corollary}
+\section{Even the resonant intermediate ratios have no natural density}
+We now determine existence of natural density for the \emph{closed}
+spread test in the original distinct \(3\)-smooth problem. The
+stateful version of Lemma~\ref{lem:bank} is useful: while trimming a
+bank of phases, retain one particular outside phase, called the
+guard. A row with two denominations at the guard has digit
+interval \(\{0,1,2,3\}\), so it cannot kill any surviving guard
+prefix. On a row with only one denomination at the guard, if the
+bank admits two possible common waiting increments with distinct
+residues in the row, at least one preserves the guard: any
+compatible partial sum at the guard admits two of the three
+residue lifts. The invariant and the subsequent trimmings in the
+bank are unchanged by choosing either common increment.
+
+\begin{lemma}[Both oriented jumps]\label{lem:guards}
+For \(1+\sqrt5<C<4\), at normalized target \(2/C\) there is a
+positive Haar measure of residues giving a left endpoint of a
+covered component. At target \((C-2)/2\) there is a positive Haar
+measure giving a right endpoint. The claims refer to the individual
+covered target sets, before any averaging or cancellation.
+\end{lemma}
 \begin{proof}
-For the stated nonresonance condition, the earlier jump analysis
-\cite{jumps} implies that any natural density must equal one.
-Theorem~\ref{th:main} excludes density one. At \(C=2^{21}/3^{12}\),
-\(C(C-2)=2^{22}(2^{20}-3^{12})/3^{24}\) is not a \(2,3\)-unit
-since \(2^{20}-3^{12}=517135>1\) is odd and coprime to \(3\).
-This does not
-classify every possible resonant value below four.
+Here \(p=3,q=2,P=4,r=H=1\), and the candidate interval at target
+\(t\) is \([t/(C-2),t]\). In each construction prescribe residue
+\(2\) modulo \(3\) in row zero.
+
+\paragraph{Left endpoint.}
+Let the guard be \(g=2/C\), and take a bank \([L,1/2]\) with
+\[
+ \max\{g/2,2g/C\}<L<g/(C-2)<1/2.
+\]
+The bank starts with the single common sum \(1/2\), while at
+\(g\) the single sum is \(2\). The intervening phases
+\(1/2<x<g\) have only row-zero term \(1\), so all are dead.
+The bank has ratio \(<C/2\) and can be trimmed as in
+Lemma~\ref{lem:bank}.
+
+At a trim row the weight \(b_0\) lies in \((L,1/2)\). The guard
+then has least \(2b_0\), since \(b_0<g<2b_0\); both \(2b_0\) and
+\(4b_0<2=Cg\) are available. At the terminal row,
+\(b_0>CU'/2\ge CL/2>g\) and \(b_0<2L<\min\{2g,1\}\),
+so the guard has both \(b_0\) and \(2b_0<2\).
+On any waiting row with just one guard term \(M\), one has
+\(1<M<2g\). The weight \(B=M/2\) lies in \((1/2,g)\)
+and \(B/2<g/2<L\), so every live phase in the bank has least
+\(B\) and both \(B,2B\) are available since \(2B<2g<CL\).
+We can choose either of these as the common waiting coin to keep
+the guard alive. Every row with two guard terms needs no
+modification.
+
+The terminal row therefore kills the entire bank without killing the
+guard. This finite residue prefix excludes all possible phases for
+targets immediately below \(g\). The guard can survive forever on a
+positive fraction of extensions of the prefix. Indeed the fixed-phase
+population proof in \cite{profile} shows that from any live prefix
+successive favorable roundings can make the population arbitrarily
+large with positive probability, and the positive drift and
+bounded-increment late-death bound then give positive probability
+of infinite survival. The fixed guard covers an interval immediately
+to the right of \(g\); hence the indicated positive Haar subset
+has a left endpoint at \(g\).
+
+\paragraph{Right endpoint.}
+Use \(g=1/2\), \(L=2/C\), and a bank \([L,U]\) with
+\((C-2)/2<U<C/4\). This bank begins with common sum \(2\),
+the guard with sum \(1/2\), and again the gap \(1/2<x<L\) is
+dead in row zero. The bank ratio is \(<C/2\) since \(U<1\).
+At a trim row, \(L<b_0<U<C/4\), so the guard has least \(b_0\)
+and both \(b_0,2b_0\). At the terminal row \(b_0>CU'/2\ge1\)
+and \(b_0<2L=4/C<C/2\); thus the guard has least \(b_0/2\)
+and both \(b_0/2,b_0\). On a waiting row with just one guard term
+\(M\), we have \(C/4<M<1\). Hence \(M>U\), \(M/2<1/2<L\),
+and all live bank phases have least \(M\) and both \(M,2M\)
+because \(2M<2=CL\). Again choose a viable common increment.
+At the end the bank is dead but the guard survives on a positive
+fraction of extensions. Those residues exclude all phases
+immediately above \((C-2)/2\), while the guard covers a left
+neighborhood of it. This proves the right-endpoint claim.
+\end{proof}
+
+\begin{theorem}
+For distinct \(3\)-smooth summands and the closed spread test,
+natural density is zero for \(1\le C\le3\), does not exist for
+\(3<C<4\), and is one for \(C\ge4\).
+\end{theorem}
+\begin{proof}
+The statements at and below \(3\), and at and above \(4\), follow
+from \cite{base}. The companion classification
+\cite{intermediate} already covers \(3<C\le1+\sqrt5\).
+For the remaining range, the signed-jump theorem of \cite{jumps}
+allows positive contributions at knots
+\((1/C)\mathcal W\) and negative contributions at knots
+\((C-2)\mathcal W\), with
+\(\mathcal W=\{2^i3^j:i\in\mathbb Z,j\ge0\}\).
+If \(C(C-2)\) is not a \(2,3\)-unit the lattices do not intersect,
+so either contribution from Lemma~\ref{lem:guards} is nonzero
+after averaging. Otherwise write \(C(C-2)=2^a3^b\) with
+\(a,b\in\mathbb Z\). If \(b>0\), the left endpoint \(2/C\) is
+not in \((C-2)\mathcal W\), because \(2/(C(C-2))\) has negative
+ternary exponent. If \(b<0\), the right endpoint \((C-2)/2\) is
+not in \((1/C)\mathcal W\), for the same reason applied to
+\(C(C-2)/2\). Finally \(b=0\) is impossible here:
+\(4<C(C-2)<8\) contains no power of \(2\).
+Thus at least one jump survives in every case. The profile is
+not almost everywhere constant, which by the profile theorem
+precludes natural density.
 \end{proof}
 
 \paragraph{Verification.}
@@ -221,6 +316,7 @@ No additional Lean verification of this theorem is claimed.
 \bibitem{profile} X.~Wang, \emph{The distribution of short smooth sums},
 \texttt{populations.tex}, multiplicative profile theorem.
 \bibitem{endpoint} X.~Wang, \emph{A quantitative coverage bound at the near-four endpoint of Erd\H{o}s Problem 845}, \texttt{endpoint-coverage.tex}.
+\bibitem{intermediate} X.~Wang, \emph{Natural-density nonexistence throughout the intermediate range}, \texttt{density-classification.tex}.
 \bibitem{jumps} X.~Wang, \emph{Log-periodic jumps and nonexistence of natural density for short smooth sums}, \texttt{phase-jumps.tex}.
 \end{thebibliography}
 \end{document}

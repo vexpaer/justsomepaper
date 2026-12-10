@@ -1,13 +1,13 @@
-name: Ponraj complete graph remainder cordiality — Lean CI
+name: Ponraj complete graph remainder cordiality — Round 108 alternate Lean CI
 on:
   push:
     branches: [main]
     paths:
-      - 'papers/ponraj-complete-graph-remainder-cordial/**'
+      - 'papers/ponraj-remainder-cordial-kn/round108/**'
       - '.github/workflows/ponraj-complete-graph-remainder-cordial-lean.yml'
   pull_request:
     paths:
-      - 'papers/ponraj-complete-graph-remainder-cordial/**'
+      - 'papers/ponraj-remainder-cordial-kn/round108/**'
       - '.github/workflows/ponraj-complete-graph-remainder-cordial-lean.yml'
   workflow_dispatch:
 permissions:
@@ -23,7 +23,7 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build, audit and verify
-        working-directory: papers/ponraj-complete-graph-remainder-cordial
+        working-directory: papers/ponraj-remainder-cordial-kn/round108
         run: |
           set -euo pipefail
           unzip -q 108_Ponraj_2017_Complete_Graph_Remainder_Cordial.zip
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ponraj-remainder-cordial-audit
-          path: papers/ponraj-complete-graph-remainder-cordial/lean-axioms.txt
+          path: papers/ponraj-remainder-cordial-kn/round108/lean-axioms.txt
   publish:
     needs: verify
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -61,4 +61,4 @@ jobs:
           set -euo pipefail
           tag=ponraj-complete-graph-remainder-cordial-v1.0.0
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" "papers/ponraj-complete-graph-remainder-cordial/Round108_Ponraj_2017_Complete_Graph_Remainder_Cordial.pdf" "papers/ponraj-complete-graph-remainder-cordial/108_Ponraj_2017_Complete_Graph_Remainder_Cordial.zip" --target "$GITHUB_SHA" --title "Ponraj–Annathurai–Kala complete graph remainder cordiality v1.0.0" --notes "Provisional first complete proof and Lean formalization; CI verified. See project README for priority evidence and manuscript errata."
+          gh release create "$tag" "papers/ponraj-remainder-cordial-kn/round108/Round108_Ponraj_2017_Complete_Graph_Remainder_Cordial.pdf" "papers/ponraj-remainder-cordial-kn/round108/108_Ponraj_2017_Complete_Graph_Remainder_Cordial.zip" --target "$GITHUB_SHA" --title "Ponraj–Annathurai–Kala complete graph remainder cordiality v1.0.0" --notes "Alternate Round 108 proof package for the same Ponraj conjecture; CI verified. See project README for priority evidence and manuscript errata."

@@ -1,5 +1,7 @@
 # Exact LOCC cost of antisymmetric support states
 
+The [mixed Werner endpoint supplement](mixed-werner-endpoint/) proves exact linear asymptotic order for the LOCC formation-cost deficit in every fixed dimension, and an optimal-order norm plateau. The exact interior cost for dimensions at least three remains open. This supplement adds no Lean coverage.
+
 The [minimum-cost locus supplement](minimum-cost-locus/) classifies all states on any block of antisymmetric supports with minimum LOCC cost, and proves a strict quantitative strong-converse gap outside the convex hull of products of simple wedges. This supplement adds no Lean coverage.
 
 The [strong-converse supplement](strong-converse/) proves strict exponential LOCC irreversibility and evaluates the large-dimension relative entropy limit.

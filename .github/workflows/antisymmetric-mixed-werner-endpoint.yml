@@ -1,0 +1,50 @@
+name: Linear stability of the mixed Werner endpoint
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/antisymmetric-ququart-exact-cost/mixed-werner-endpoint/**'
+      - '.github/workflows/antisymmetric-mixed-werner-endpoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the source and replay exact supporting checks
+        working-directory: papers/antisymmetric-ququart-exact-cost/mixed-werner-endpoint
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python verify_endpoint.py | diff -u exact-replay.log -
+          mkdir release
+          cp mixed-werner-endpoint.pdf release/
+          zip -q release/antisymmetric-ququart-exact-cost-v1.5.0-source.zip SHA256SUMS README.md PRIORITY.md CITATION.cff mixed-werner-endpoint.tex mixed-werner-endpoint.pdf verify_endpoint.py exact-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antisymmetric-mixed-werner-endpoint
+          if-no-files-found: error
+          path: papers/antisymmetric-ququart-exact-cost/mixed-werner-endpoint/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: antisymmetric-mixed-werner-endpoint
+      - name: Publish source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=antisymmetric-ququart-exact-cost-v1.5.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" mixed-werner-endpoint.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Linear stability of the mixed Werner entanglement-cost endpoint v1.5.0" --notes "Proves the exact linear asymptotic order of the LOCC cost deficit at the antisymmetric Werner endpoint in every fixed dimension. Includes a weighted Schatten norm plateau, exponential formation converse, and affine entropy witness. No general interior formula or new Lean coverage."

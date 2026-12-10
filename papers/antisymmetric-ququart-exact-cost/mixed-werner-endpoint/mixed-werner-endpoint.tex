@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\DeclareMathOperator{\Tr}{Tr}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Linear stability of the antisymmetric Werner\\ entanglement-cost endpoint}
+\author{Ximing Wang}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed local dimension, the deficit of the LOCC entanglement
+cost of a Werner state from one ebit is of exactly linear order in its
+symmetric weight as the weight vanishes. We give an explicit slope bound
+growing logarithmically in dimension and an exponential formation
+converse. The proof gives an exact interval of tensorizing weighted
+Schatten norm bounds and a heterogeneous entropy inequality for
+arbitrary, possibly coherent, input states. We also prove that the
+arbitrary-companion plateau has optimal order \(1/d\) in dimension.
+\end{abstract}
+Write \(P_-,P_+\) for the antisymmetric and symmetric projectors
+on \(\mathbb C^d\otimes\mathbb C^d\). The Werner state is
+\(\omega_{d,p}=p P_-/\Tr P_-+(1-p)P_+/\Tr P_+\).
+The vanishing-error LOCC cost \(E_C(\omega_{d,p})\) for
+\(d\ge3\) and \(1/2<p<1\) is open \cite{FFF,Zoo}; the qubit
+case follows from the Bell-diagonal formula of \cite{Fan}.
+Let \(C_2=0,C_3=6,C_4=44,C_5=72,C_d=8d\) for \(d\ge6\), and
+\(r_d=1/[32(C_d+1)]\). We prove
+\begin{equation}\label{eq:main}
+  1-2(1-p)\log_2(1/r_d)\ \le\ E_C(\omega_{d,p})\
+  \le\ h_2\left(\tfrac12-\sqrt{p(1-p)}\right)
+  \qquad(1/2<p\le1).
+\end{equation}
+The upper bound is the one-copy formation formula of
+Vollbrecht and Werner \cite{VW}. In particular, with \(\epsilon=1-p\),
+the lower and upper bounds on \(1-E_C\) are, respectively,
+\(2\epsilon/\ln 2+O(\epsilon^2)\) and
+\(2\epsilon\log_2(1/r_d)\); thus the endpoint order is exactly
+linear for each fixed \(d\).
+At any nonnegative formation rate strictly below the left-hand
+side of \eqref{eq:main}, trace-distance error tends exponentially to one.
+
+\section{An exact norm plateau}
+For a bipartite vector use \(\norm{\cdot}_{[4]}\) for the
+Schatten four-norm of its coefficient matrix. Let \(A\) be
+an arbitrary finite-dimensional linear companion map from a
+Hilbert space to a bipartite space; put
+\(N=\max_{\norm u=1}\norm{Au}_{[4]}^4\).
+Write \(B_r=P_-+\sqrt r\,P_+\), viewed as a map from one
+\(d\)-by-\(d\) bipartite input to its physical output.
+
+\begin{theorem}\label{thm:plateau}
+For \(0\le r\le r_d\),
+\(\max_{\norm\psi=1}\norm{(B_r\otimes A)\psi}_{[4]}^4=N/2\).
+\end{theorem}
+\begin{proof}
+The case \(N=0\) is immediate. For the completely unfiltered
+identity site, any unit input has coefficient matrix in blocks
+\(X_{ij}=\mathrm{mat}(Au_{ij})\) with
+\(\sum_{ij}\norm{u_{ij}}^2=1\). Its fourth norm to the fourth
+power is a sum of four-block traces bounded by
+\(N\sum_{i,k,j,l} S_{ij}S_{kj}S_{kl}S_{il}=N\norm S_4^4\le N\)
+by Schatten H\"older, where \(S_{ij}=\norm{u_{ij}}\).
+In particular a normalized symmetric-site input has output
+matrix \(Y\) satisfying \(\norm Y_4^4\le N\).
+
+Write \(X\) for the output of the normalized antisymmetric-site
+input, and \(\delta=1/2-\norm X_4^4/N\ge0\). The companion
+stability theorem of \cite[Lemma 1]{Slater} gives a simple wedge
+such that projecting the input onto its local span leaves a
+residual of squared norm at most \(C_d\delta\). Let \(X_0\)
+be the output from the projected, not renormalized, vector.
+Using the unweighted antisymmetric norm bound on that residual,
+\[
+ \norm{X-X_0}_4\le (N/2)^{1/4}\sqrt{C_d\delta},
+ \qquad \norm X_4,\norm{X_0}_4\le (N/2)^{1/4}.
+\]
+The coefficient matrix of a unit simple wedge \(w\) satisfies
+\(ww^*w=w/2\). Since \(X_0\) is a product of this wedge with
+a companion, its cubic gradient is locally antisymmetric.
+It is Hilbert--Schmidt orthogonal to \(Y\), irrespective of
+the companion. Telescoping the cubic and applying H\"older to
+the four trace factors therefore gives
+\[
+ \big|\Tr(X^*XX^*Y)\big|\le
+ N L\sqrt\delta,\qquad L=3\,2^{-3/4}\sqrt{C_d}.
+\]
+
+Let \(s\) be the input squared weight in the symmetric sector,
+\(a=\sqrt{1-s}\), \(b=\sqrt{rs}\). The filtered output is
+\(aX+bY\). If a weight vanishes the absent terms below are simply
+zero. Expansion and H\"older yield
+\[
+ \frac{\norm{aX+bY}_4^4}{N}
+ \le a^4(1/2-\delta)+4a^3bL\sqrt\delta+
+     6a^2b^2/\sqrt2+4ab^3/2^{1/4}+b^4.
+\]
+Young's inequality bounds the linear term by
+\(a^4\delta+4L^2a^2b^2\). Using \(r\le1\) and
+\(\sqrt{s(1-s)}\le1/2\), the remaining expression is at most
+\[
+ (1-s)^2/2+rs\big(4L^2+6/\sqrt2+2/2^{1/4}+1\big)
+ \ \le\ (1-s)^2/2+s/2\ \le\ 1/2.
+\]
+For the middle inequality use
+\(4L^2+6/\sqrt2+2/2^{1/4}+1<13 C_d+8\)
+and \(r\le r_d\). A simple wedge times an optimal
+companion vector attains equality.
+\end{proof}
+
+\section{The strong plateau has optimal dimensional order}
+The standalone map \(B_{1/3}\), without a companion, has
+fourth-power norm \(1/2\) in every dimension. To see this, let
+\(Z\) be a normalized bipartite output direction, with largest
+squared Schmidt coefficient \(\lambda\), and put
+\(f=\langle Z,\mathrm{Swap}\,Z\rangle\). Since
+\(B_{1/3}^{-2}=P_-+3P_+\), the squared norm of its inverse image
+is \(2+f\). It is enough to show
+\(\sqrt{2\,\Tr(\rho_{Z,A}^2)}\le 2+f\).
+For \(\lambda\le1/2\) the left side is at most one, and
+\(2+f\ge1\). For \(\lambda>1/2\), overlap of an antisymmetric
+unit vector with the leading Schmidt product is at most
+\(1/\sqrt2\), since the norm of the antisymmetric projection
+of any product is at most \(1/\sqrt2\).
+Cauchy--Schwarz on the orthogonal remainder, and monotonicity
+up to overlap \(\sqrt\lambda\), then bound its overlap with \(Z\)
+by \((\sqrt\lambda+\sqrt{1-\lambda})/\sqrt2\).
+Hence \(f\ge-2\sqrt{\lambda(1-\lambda)}\).
+Also \(\Tr(\rho_{Z,A}^2)\le\lambda^2+(1-\lambda)^2\).
+With \(u=2\sqrt{\lambda(1-\lambda)}\) the needed inequality
+follows from \((2-u)^2-(2-u^2)=2(1-u)^2\).
+A simple wedge attains the bound. The threshold \(1/3\)
+is sharp for a single site: for any \(r>1/3\) take \(Z\)
+proportional to \(\sqrt{\lambda}\,|01\rangle-
+\sqrt{1-\lambda}\,|10\rangle\) with \(\lambda>1/2\)
+close to \(1/2\). Then \(f=-u\),
+\(\sqrt{2\,\Tr(\rho_{Z,A}^2)}=\sqrt{2-u^2}\), and the inverse
+squared norm equals \(1+((1/r-1)/2)(1-u)\), whose coefficient
+of \(1-u\) is strictly less than the coefficient one on
+the purity side.
+
+Next consider two sites of local dimension \(d\) and their real
+orthonormal bases \(e_j^\pm\) in the two swap sectors, of
+dimensions \(m_\pm=d(d\pm1)/2\). Use the two orthogonal input
+vectors \(\psi_\pm=m_\pm^{-1/2}\sum_j e_j^\pm\otimes e_j^\pm\).
+Their physically reshaped coefficient matrices are
+\[
+  X_\pm=\frac{d\Phi\pm F}{2\sqrt{m_\pm}},
+\]
+where \(F\) swaps the two first-particle coordinates and
+\(\Phi\) is the rank-one projection onto the normalized
+maximally entangled vector of those coordinates. The identity
+follows from the entries of \(P_\pm\); the same coordinate
+identification is used on the second-particle side. On that
+maximally entangled vector the eigenvalues of \(X_\pm\) are
+\(x_\pm=\sqrt{(d\pm1)/(2d)}\). The orthogonal complement
+has only the signed swap term. For filters \(B_r\otimes B_s\)
+the two matrices are multiplied by \(1,\sqrt{rs}\),
+respectively. Take unit input amplitudes proportional to
+\(x_-,\sqrt{rs}\,x_+\). One squared Schmidt coefficient of the
+output is then \(x_-^2+rs x_+^2\), at least \(1/2\) when
+\(rs\ge1/(d+1)\). At equality the other Schmidt coefficients
+are not all zero: their swap coefficient is proportional to
+\(rs-1\). Thus the fourth-power norm is strictly greater than
+\(1/4\) for every \(rs\ge1/(d+1)\).
+
+Taking \(s=1/3\), whose standalone fourth-power norm is
+\(1/2\), shows that strong multiplicativity of \(B_r\) fails
+against this explicit companion whenever \(r\ge3/(d+1)\).
+Together with Theorem~\ref{thm:plateau}, the length of the
+arbitrary-companion plateau is of order \(1/d\).
+Even the two-identical-site plateau cannot hold uniformly
+in dimension, since \(r=s\ge1/\sqrt{d+1}\) already violates it.
+These obstructions describe the norm method, not an upper
+bound on the actual mixed Werner entanglement cost.
+
+\section{Formation and entropy consequences}
+Theorem~\ref{thm:plateau} iterates even with distinct dimensions.
+For a unit vector of Schmidt rank at most \(k\), its expectation
+in the positive effect
+\(M=(P_-+r_d P_+)^{\otimes n}\) is the supremum over unit \(z\)
+of the squared overlap with \(B_{r_d}^{\otimes n}z\).
+This overlap is at most the sum of the top \(k\) squared
+singular values of that coefficient matrix. Cauchy--Schwarz
+and the exact plateau bound the expectation by
+\(\sqrt{k\,2^{-n}}\). The same holds for all states of
+Schmidt number at most \(k\).
+
+For the product target \(\omega_{d,p}^{\otimes n}\), the number
+of symmetric outcomes has the binomial law with parameter
+\(1-p\). Test whether this count is at most \(an\), where
+\(a>1-p\). The target passes with probability \(1-O(e^{-cn})\). The trial pass effect is bounded above by
+\(r_d^{-an} M\) by simultaneous diagonalization. The
+LOCC output from \(\lceil nR\rceil\) ebits has Schmidt
+number at most \(2^{\lceil nR\rceil}\), so trial acceptance
+is bounded by
+\(\sqrt2\,2^{n[(R-1)/2+a\log_2(1/r_d)]}\).
+Choose \(a\) sufficiently close to \(1-p\) and use the
+difference between acceptance probabilities as a lower
+bound on trace-distance error. This proves the claimed
+exponential converse and the lower bound in \eqref{eq:main}.
+
+There is also a dimension-independent bound away from the
+endpoint. For any selected \(j\) sites, the probability of
+all \(j\) antisymmetric outcomes under a rank-\(k\) trial
+is at most \(\sqrt{k}\,2^{-j/2}\), by the same bound at
+\(r=0\) and monotonicity of Schmidt number under discarding
+sites. Expanding the positive moment generating effect
+for the antisymmetric count bounds that moment by
+\(\sqrt{k}(1+(e^t-1)/\sqrt2)^n\), \(t>0\).
+The Bernoulli Chernoff argument therefore gives the lower
+bound \(2D_2(p\Vert1/\sqrt2)\) for \(p>1/\sqrt2\),
+also with exponential error below it. Here \(D_2\) is
+binary relative entropy in bits. The linear bound is
+stronger sufficiently near the endpoint at every fixed
+dimension, since the binary-divergence deficit there is
+\(2\epsilon\log_2(1/\epsilon)+O(\epsilon)\).
+
+For a heterogeneous block of \(m\) sites define
+\(T_i=\ln(1/r_{d_i})\) and \(H=\sum_i T_i P_+^{(i)}\).
+The analytic family \(e^{-zH/2}\), followed by reshaping
+across the physical bipartition, has Hilbert-to-Schatten
+two norm one on \(\Re z=0\), by unitarity; and
+Hilbert-to-Schatten four norm \(2^{-m/4}\) on \(\Re z=1\),
+by Theorem~\ref{thm:plateau} and the commuting input unitaries.
+Complex interpolation of finite-dimensional Schatten
+spaces gives, for \(0\le\theta\le1\) and
+\(1/(2q)=(1-\theta)/2+\theta/4\),
+\[
+ \norm{\mathrm{mat}(e^{-\theta H/2}v)}_{2q}
+    \le 2^{-m\theta/4}\norm v .
+\]
+Products of simple wedges give equality. Substitute
+\(v=e^{\theta H/2}\psi\) for any fixed unit pure state
+\(\psi\), take the logarithm of the fourth power, and
+differentiate at \(\theta=0\). Since \(q'(0)=1/2\), the
+derivative on the left is minus the reduced entropy
+in nats. This gives the affine entropy witness
+\[
+ S_{\rm vN}(\psi_A)\ \ge\ m -
+      2 \sum_i \log_2(1/r_{d_i})
+                 \langle\psi|P_+^{(i)}|\psi\rangle ,
+\]
+where \(S_{\rm vN}\) denotes von Neumann entropy in bits
+(not a R\'enyi entropy). Averaging over a formation ensemble
+gives the same inequality for entanglement of formation;
+applying it on repeated blocks and regularizing \cite{HHT}
+also gives it for LOCC cost. The bound permits coherent
+superpositions of the sectors, without a Werner twirl.
+
+\paragraph{Scope.}
+We show a linear asymptotic order and give explicit bounds;
+we do not determine the precise derivative at the endpoint
+or the exact cost in the interior for \(d\ge3\).
+
+\begin{thebibliography}{9}
+\bibitem{FFF} K. Fang, H. Fawzi, O. Fawzi, Efficient approximation
+of regularized relative entropies and applications (2026),
+\href{https://arxiv.org/abs/2502.15659}{arXiv:2502.15659},
+Section 4.2 of the preprint.
+\bibitem{Zoo} QIQCOP Zoo, \href{https://qiqc-op.com/problem/op_0c23167deb384894/}
+{LOCC entanglement cost of Werner states}, problem op\_0c23167deb384894.
+\bibitem{Fan} K. Fang, Entanglement cost of quantum depolarization,
+\href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187}, Theorem 7.
+\bibitem{VW} K.~G.~H. Vollbrecht and R.~F. Werner,
+Entanglement measures under symmetry, Phys. Rev. A 64, 062307 (2001),
+\href{https://arxiv.org/abs/quant-ph/0010095}{quant-ph/0010095}.
+\bibitem{Slater} X. Wang, The minimum LOCC cost locus for antisymmetric
+support states (2026),
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.4.0}{v1.4.0}.
+\bibitem{HHT} P.~M. Hayden, M. Horodecki, B.~M. Terhal,
+The asymptotic entanglement cost of preparing a quantum state,
+\href{https://arxiv.org/abs/quant-ph/0008134}{quant-ph/0008134}.
+\end{thebibliography}
+\end{document}

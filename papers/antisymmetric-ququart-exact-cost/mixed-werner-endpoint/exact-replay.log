@@ -1,0 +1,5 @@
+Uniform quartic coefficient bounds verified.
+Exact plateau constant verified on d=2..4096 and five weight checks.
+Interpolation exponents and simple-wedge equality agree.
+Spectral test domination orientation checked exactly.
+Exact two-site obstruction threshold: rs = 1/(d+1).

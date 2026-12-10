@@ -27,7 +27,7 @@ theorem lift_eq_and_contracts
   let G : Matrix p p ℝ := B * Bᴴ
   let K : Matrix q m ℝ := lift B X
   have hG' : G.PosDef := hG
-  have hdet : IsUnit G.det := Matrix.isUnit_iff_isUnit_det.mp hG'.isUnit
+  have hdet : IsUnit G.det := G.isUnit_iff_isUnit_det.mp hG'.isUnit
   have hright : G * G⁻¹ = 1 := Matrix.mul_nonsing_inv G hdet
   have hleft : G⁻¹ * G = 1 := Matrix.nonsing_inv_mul G hdet
   have hinv : (G⁻¹)ᴴ = G⁻¹ := hG'.inv.isHermitian.eq
@@ -131,6 +131,55 @@ theorem pairedPOVM_complete (a c : m → q → ℝ)
     exact h
   · unfold residualEffect
     abel
+
+
+/-- A finite family can always be scaled to a support contraction.
+This scalar inequality is the quadratic-form version of the contraction. -/
+theorem exists_positive_support_scale (v : m → q → ℝ) :
+    ∃ t : ℝ, 0 < t ∧ ∀ z : q → ℝ,
+      (∑ i, (∑ j, (t * v i j) * z j)^2) ≤ ∑ j, (z j)^2 := by
+  let C : ℝ := ∑ i, ∑ j, (v i j)^2
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg _
+  let t : ℝ := 1 / (1 + C)
+  have hden : 0 < 1 + C := by linarith
+  have ht : 0 < t := div_pos (by norm_num) hden
+  have hcoef : t^2 * C ≤ 1 := by
+    have hsq : 0 < (1 + C)^2 := by positivity
+    have hratio : C / (1 + C)^2 ≤ 1 :=
+      (div_le_iff₀ hsq).2 (by nlinarith [sq_nonneg C])
+    convert hratio using 1
+    dsimp [t]
+    ring
+  refine ⟨t, ht, ?_⟩
+  intro z
+  let Z : ℝ := ∑ j, (z j)^2
+  have hZ : 0 ≤ Z := Finset.sum_nonneg fun j _ => sq_nonneg _
+  have hrow (i : m) :
+      (∑ j, (t * v i j) * z j)^2 ≤ (t^2 * ∑ j, (v i j)^2) * Z := by
+    calc
+      (∑ j, (t * v i j) * z j)^2 =
+          t^2 * (∑ j, v i j * z j)^2 := by
+        rw [show (∑ j, (t * v i j) * z j) = t * ∑ j, v i j * z j by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro j _
+          ring]
+        ring
+      _ ≤ t^2 * ((∑ j, (v i j)^2) * Z) :=
+        mul_le_mul_of_nonneg_left
+          (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (v i) z) (sq_nonneg t)
+      _ = _ := by ring
+  calc
+    (∑ i, (∑ j, (t * v i j) * z j)^2) ≤
+        ∑ i, (t^2 * ∑ j, (v i j)^2) * Z :=
+      Finset.sum_le_sum fun i _ => hrow i
+    _ = (t^2 * C) * Z := by
+      dsimp [C]
+      rw [Finset.sum_mul, Finset.mul_sum]
+    _ ≤ 1 * Z := mul_le_mul_of_nonneg_right hcoef hZ
+    _ = ∑ j, (z j)^2 := by simp [Z]
 
 end
 

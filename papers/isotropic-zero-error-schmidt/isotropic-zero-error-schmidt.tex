@@ -22,7 +22,12 @@ cost on the family of depolarized maximally coherent states and all
 finite power-of-two Schmidt-number thresholds for products of qubit
 isotropic states with arbitrary fidelities. It uses monotone transport
 between a Bernoulli law on coordinate subgroups and its size tilt,
-then balances subgroup orders by sampling cosets.
+then balances subgroup orders by sampling cosets. For correlated
+dephasing we give tensor-multiplicative downset bounds, exact rates in
+associated and several non-associated families, and an unbounded
+separation of exact LOCC from PPT cost. We also determine the exact
+rank-five and rank-seven thresholds and complete the full two-copy
+Schmidt-number staircase for isotropic qutrits.
 Separately, we correct the two-copy rank-three threshold predicted by
 Terhal and Horodecki, show a strict three-copy gap between coherent and
 isotropic rank-three thresholds, and determine the full-Schmidt-number
@@ -258,6 +263,294 @@ uses the explicit ensemble above, not a change of terminology.
 Resource-state teleportation simulation and a Bell input test also
 give the same zero-error cost for depolarizing channels with those
 isotropic Choi states; the channel reduction is standard \cite{WildeEC}.
+
+\section{Correlated dephasing: exact cost and an unbounded PPT gap}
+\label{sec:correlated}
+Keep the product alphabet $G$ above. For a probability law $\mu$ on
+coordinate masks $S$, put $m(S)=|G_S|$ and
+$g(h)=\sum_S\mu(S)\mathbf 1_{G_S}(h)$. Consider the channel
+$|x\rangle\langle y|\mapsto g(x-y)|x\rangle\langle y|$: sample $S$,
+keep coordinates in $S$, and completely dephase the others. Its
+normalized Choi state is maximally correlated with coefficient matrix
+$K_\mu=(g(x-y)/D)_{x,y\in G}$. Each coordinate Weyl translation and
+phase gives the corresponding covariance, hence standard teleportation
+with the Choi state exactly simulates the channel. Feeding halves of
+local Bell pairs proves the converse. We can thus work with the factor
+width of $K_\mu$, since on maximally correlated support pure Schmidt
+rank is exactly the number of nonzero coefficients.
+
+Let $P$ be the support of $\mu$ ordered by inclusion. Define
+\[
+ L_- =\max_{A:\Pr(S\subseteq A)>0}
+          \mathbb E[m(S)\mid S\subseteq A],\qquad
+ L_+ =\max_{I\subseteq P\text{ nonempty downset}}
+          \mathbb E[m(S)\mid S\in I].
+\]
+A downset contains every predecessor in $P$ of each of its elements.
+Let $Q=\mathbb E[m(S)]$, so $1\le Q\le L_-\le L_+$.
+
+\begin{theorem}[Downset bounds for arbitrary mask laws]\label{thm:downsets}
+The exact regularized LOCC cost, with independent repetitions of the
+whole correlated channel, lies in $[\log_2 L_-,\log_2 L_+]$.
+For one block, $L_-\le\operatorname{fw}(K_\mu)<2L_+$, and if
+$k\ge L_+$ is an integer divisible by all subgroup orders strictly
+below $L_+$ in $P$, the upper bound is $\operatorname{fw}(K_\mu)\le k$.
+Both $L_-$ and $L_+$ are multiplicative for products of mask laws
+on disjoint coordinate blocks.
+\end{theorem}
+\begin{proof}
+For $i\notin A$, apply the linear map with row
+$\langle 0|-\langle 1|$ on coordinate $i$, and keep the other coordinates.
+It cannot increase support size of any vector: each input basis vector
+has at most one output entry. Since the coordinate contribution to a
+mask kernel is the all-ones matrix for $i\in S$ and identity otherwise,
+the map kills masks not contained in $A$ and scales all remaining mask
+densities by the same trace factor. The normalized image is the
+conditional mask kernel. Its all-ones quadratic form equals its
+conditional expected subgroup order, a lower bound for factor width by
+Cauchy--Schwarz on each supported vector. This proves the lower claim.
+
+Put $L=L_+$. In a bipartite flow graph connect low masks $V$ with
+$m(V)<L$ to high masks $W$ with $m(W)>L$ when $V\subset W$. Use
+supply $a_V=\mu(V)(L-m(V))$ and demand $b_W=\mu(W)(m(W)-L)$.
+For any high set $H$, apply the downset inequality to its downward
+closure. All its low masks are neighbors of $H$, and its high demand
+is at least the demand of $H$. The capacitated Hall condition follows,
+so there exists a flow supplying every high vertex, possibly leaving
+unused low supply. Each edge of flow $f$ allocates masses
+$f/(L-m(V))$ at $V$ and $f/(m(W)-L)$ at $W$. Replace this nested pair
+with the sampled coset union from Section~\ref{sec:balancing}, with
+quotient size rounded stochastically about $L/m(V)$. The averaged
+incidence is exact, and the maximal support is strictly below $2L$.
+If $k$ is as claimed then $m(V)\lceil L/m(V)\rceil\le k$.
+Unmatched low and neutral masks stay as they are. This proves the
+one-block upper bound.
+
+The principal restrictions in $L_-$ factor for product laws. For
+$L_+$, any ideal in a product poset has downset sections along the
+second coordinate. Bounding the expected order first within those
+sections leaves a factor $L_+'$ times a nonnegative decreasing
+function of the first mask, namely the masses of the sections.
+Decomposing this decreasing function into a nonnegative combination
+of indicators of first-coordinate downsets gives the desired upper
+bound $L_+L_+'$. Products of maximizing downsets attain it.
+Tensoring $N$ times and taking logarithms removes the prefactor two.
+\end{proof}
+
+\begin{corollary}[When the bounds coincide]\label{thm:associated}
+If the size tilt $m(S)\mu(S)/Q$ stochastically dominates $\mu$ on
+upsets, then $L_+=L_-=Q$, giving exact rate $\log_2 Q$. In particular
+this holds for positively associated masks, and for any exchangeable
+mask law on coordinates of the same dimension. If the dimensions
+are all powers of two and $L_-=L_+$, the exact whole-ebit cost at
+every blocklength $N$ is $\lceil N\log_2 L_+\rceil$.
+\end{corollary}
+\begin{proof}
+Domination is precisely $\mathbb E[m(S)\mathbf1_I]\le Q\Pr(I)$
+for every downset. For association, this inequality follows by
+nonnegative covariance of the increasing function $m$ with the
+indicator of the complement of $I$. For exchangeability and
+common dimension, sample masks by a common uniform random permutation
+and two coupled sizes. Size tilting by the increasing function
+$d^{|S|}$ stochastically increases the size by the same
+one-dimensional covariance argument, so the coupled masks are nested.
+The ebit assertion follows since every subgroup order below
+$L_+^N$ divides $2^{\lceil N\log_2 L_+\rceil}$.
+\end{proof}
+
+For example, let binary mask bits be a stationary two-state Markov
+chain with transition matrix $P_0$, stationary vector $\pi$, and
+$P_0(1,1)\ge P_0(0,1)$. Each bit is a nondecreasing function of
+independent uniforms after using the updates
+$1_{\{U_i\ge 1-P_0(X_{i-1},1)\}}$. Independent variables are
+associated by induction using conditional covariance, and increasing
+functions preserve association. For dimension $d$ in each coordinate,
+the exact cost of the length-$n$ block has
+$Q_n=\pi^{\mathsf T}A(P_0 A)^{n-1}\mathbf1$, with $A=\diag(1,d)$.
+For strictly positive $P_0$, the rate per coordinate tends to
+$\log_2\rho(P_0 A)$ by the Perron theorem; for qubits the finite
+whole-ebit cost is exactly $\lceil\log_2 Q_n\rceil$.
+
+If every downset in $P$ is of the form
+$\{S\in P:S\subseteq A\}$ for some ambient mask $A$, the bounds
+also coincide even in the absence of association. This is the case
+when $P$ consists of a bottom mask and arbitrary petals, each of
+which contains a coordinate outside all other petals. Choose $A$
+as the union of the desired masks. For an antichain no such
+separation condition is needed: for each $S\in P$, the restriction
+$A=S$ keeps only $S$, hence $L_-=\max_S m(S)$, an upper bound
+already given by the original coset mixture. Thus the exact Schmidt
+number is $\max_S m(S)$, multiplicatively under tensor products.
+
+\begin{corollary}[An unbounded exact LOCC--PPT separation]
+For integer $b\ge 2$, let the two coordinate dimensions be $2,2^b$.
+Preserve only the small coordinate with probability $1-2^{-b}$ and
+only the large one with probability $2^{-b}$. The exact regularized
+LOCC cost is $b$ ebits per block, whereas the exact regularized
+PPT-preserving cost is $\log_2(3-2^{1-b})<\log_2 3$.
+The channel is within $2^{-b}$ in half diamond norm of the endpoint
+at which only the small coordinate is preserved.
+\end{corollary}
+\begin{proof}
+The two masks form an antichain, so the LOCC claim follows above.
+The Choi state's partial transpose has one singleton block for each
+diagonal coefficient and a $2\times2$ off-diagonal block for each
+pair of distinct indices. Its trace norm is $Q=3-2^{1-b}$, and
+$(|\rho^\Gamma|)^\Gamma=|\rho^\Gamma|$ is positive and diagonal.
+Logarithmic negativity gives the PPT lower bound. For the upper
+bound use Wang--Wilde's one-shot exact PPT feasibility criterion
+\cite[Theorem~5]{WWexact}, with trace-one auxiliary
+$G=|\rho^\Gamma|/Q$ and resource rank $m$ such that $m-1\ge Q$:
+$-(m-1)G^\Gamma\le\rho^\Gamma\le(m+1)G^\Gamma$.
+Apply it to $N$ tensor factors with $Q^N$ to obtain the same rate.
+Weyl covariance relates to the channel as above. The distance
+bound follows by subtracting the convex combination from its
+small-coordinate endpoint and using the diamond norm bound of two
+for a difference of channels.
+\end{proof}
+
+A nonzero completely dephasing admixture does not remove this
+phenomenon. Set $\epsilon=2^{-b}$ and give the empty, small-only and
+large-only masks weights $\epsilon,1-2\epsilon,\epsilon$.
+The coefficient matrix is now positive definite on the maximally
+correlated support. Its allowed downsets are all principal
+restrictions; the maximum in $L_-$ is the empty and large-only
+restriction, with value $(2^b+1)/2$, for every $b\ge 2$.
+The same PPT argument gives cost $\log_2(3-3\epsilon)$, so the
+separation remains unbounded even at full coefficient rank.
+
+The bounds in Theorem~\ref{thm:downsets} need not coincide:
+for six binary coordinates, take equal weights on
+$\varnothing,\{1,2,3\},\{4,5,6\},\{1,4\}$. Enumerating the
+downsets gives $L_-=21/4$ and $L_+=17/3$; the exact cost in such
+cases is not settled by these bounds.
+
+
+\section{The two-qutrit Schmidt-number staircase}
+\label{sec:qutrit-five}
+For a bipartite pure state written as $\operatorname{vec}M$ with
+$\|M\|_2=1$ in Hilbert--Schmidt norm (the row index is on Alice's side),
+put
+\[
+ u=\|\Tr_1 M\|_2^2,\quad v=\|\Tr_2 M\|_2^2,\quad
+ q=|\Tr M|^2 .
+\]
+These are respectively $d_1,d_2,d_1d_2$ times its three Bell moments.
+For a product of isotropic factors of parameters $s_i=d_iF_i$,
+the corresponding three affine quantities are $s_1,s_2,s_1s_2$.
+
+\begin{theorem}[A sharp two-qutrit rank-five boundary]\label{thm:rankfive}
+Let $t=3\sqrt2/2-1$. For the qutrit isotropic state,
+\[
+ \SN(\rho_3(F)^{\otimes2})\le 5
+ \quad\Longleftrightarrow\quad
+ F\le \frac{t+4}{3\sqrt{t^2+4}}.
+\]
+In particular, the rank-five threshold is strictly below the joint
+Bell-fidelity prediction $\sqrt5/3$.
+\end{theorem}
+\begin{proof}
+We first show that, for arbitrary two local dimensions and
+$w\ge0$, the maximum of $u+v+wq$ over matrices of rank at most $k$
+is achieved by a nonnegative matrix diagonal in a product basis.
+Write $P=(MM^*)^{1/2}$ and $Q=(M^*M)^{1/2}$. A singular value
+decomposition makes the block matrix
+$\bigl(\begin{smallmatrix}P&M\\M^*&Q\end{smallmatrix}\bigr)$
+positive. After any of $\Tr_1,\Tr_2,\Tr$, the four blocks still
+form a positive matrix. For diagonal blocks $A,D$ and off-diagonal
+block $B=A^{1/2}CD^{1/2}$ with $C$ a contraction, Schatten
+Cauchy--Schwarz gives $\|B\|_2^2\le \|A\|_2\|D\|_2$.
+Thus the objective of $M$ is at most the average of those for
+$P,Q$, each with the same norm and rank as $M$.
+
+For a positive $M$, put
+$H=(\Tr_2 M)\otimes I+I\otimes(\Tr_1 M)+w(\Tr M)I$.
+It is positive and product-diagonal. Take $M'$ proportional to
+the top $k$ diagonal entries of $H$ in that basis, zero elsewhere,
+normalized in Hilbert--Schmidt norm. The top-$k$ spectral
+variational bound gives $\Tr(HM')\ge\Tr(HM)=u+v+wq$ for $M$.
+Cauchy--Schwarz on the tuple of weighted partial traces then shows
+that the objective of $M'$ is at least that of $M$. Zero objective
+is trivial. This reduction preserves the maximum, not all three
+moments of individual states.
+
+For a nonnegative diagonal $3\times3$ array with at most five
+entries, sort each row in descending order, and then each column
+in descending order. These operations preserve the total sum and
+norm; each keeps one marginal sum of squares and increases the
+other by the rearrangement inequality applied pairwise. Column
+sorting preserves the row order of entries established by the
+first sort (ordered statistics preserve entrywise order), so the
+support is a Ferrers diagram. A smaller diagram can be extended by
+zeros to size five, and the three maximal shapes are $(3,2)$,
+$(3,1,1)$ and the transpose of $(3,2)$. On each support the
+objective matrix is $R+C+wJ$, with $R,C$ the two same-line
+incidence matrices including the diagonal, and $J$ the all-ones
+matrix. At $w=(5+2\sqrt2)/3>0$, its top eigenvector is positive and
+constant on the symmetry orbits of the diagram.
+For the cross $(3,1,1)$ these are the center and the four arms.
+Direct multiplication shows that the vector with center-to-arm
+ratio $t$ has eigenvalue $\lambda=9+6\sqrt2$.
+For $(3,2)$ the matrix on the orbit basis of sizes $2,2,1$ is
+\[
+ \begin{pmatrix}3&1&\sqrt2\\1&3&0\\\sqrt2&0&2\end{pmatrix}
+ + w zz^{\mathsf T},\qquad z=(\sqrt2,\sqrt2,1)^{\mathsf T}.
+\]
+The leading minors of $\lambda I$ minus this matrix are
+$(8+14\sqrt2)/3$, $(85+40\sqrt2)/3$ and
+$4\sqrt2$, all positive. Thus $u+v+wq\le\lambda$
+for rank at most five, including mixtures. The normalized cross
+has $u=v=(t^2+4t+6)/(t^2+4)$ and
+$q=(t+4)^2/(t^2+4)$. The identity $2t^2+4t-7=0$ gives $u^2=q$,
+so its independent isotropic twirls produce precisely the product
+at the stated boundary and saturate the witness. Above that
+boundary $6F+9wF^2$ is strictly increasing, ruling out rank five.
+Below it, local mixing with the maximally mixed state handles
+$1/3\le F$; the states with $F\le 1/3$ are separable. The
+strict improvement over $\sqrt5/3$ follows from strict
+Cauchy--Schwarz for the nonuniform cross.
+\end{proof}
+
+
+\begin{theorem}[Complete two-qutrit Schmidt-number staircase]
+For $k=1,\ldots,8$, let $f_k$ be the entries in the following list,
+in order. Then $\SN(\rho_3(F)^{\otimes2})\le k$ if and only if
+$F\le f_k$:
+\[
+ \left(\frac13,\frac{\sqrt2}3,\frac{\sqrt3}3,\frac23,
+ \frac{t+4}{3\sqrt{t^2+4}},\frac{\sqrt6}3,\frac{3+\sqrt5}6,
+ \frac{2}{5-2\sqrt2}\right),\qquad t=3\sqrt2/2-1 .
+\]
+The Schmidt number is nine above the last threshold.
+\end{theorem}
+\begin{proof}
+Only rank seven needs a new argument. For $k=1,2,3,6$ use the
+divisible-budget theorem. Rank four saturates the product Bell
+bound at $F=2/3$: take a uniform $2\times2$ rectangle as a diagonal
+seed and twirl the two sites independently. Rank five is
+Theorem~\ref{thm:rankfive}; rank eight is Theorem~\ref{thm:full}.
+
+For rank seven apply the same two-site reduction and Ferrers
+compression at $w=0$. The only seven-entry diagrams in the
+$3\times3$ grid are $(3,3,1)$ and its transpose. There are three
+symmetry orbits in the first shape: the two upper cells in the
+first column, the other four upper cells, and the single bottom
+cell. In terms of the common values on these orbits, $R+C$ acts by
+\[
+ \begin{pmatrix}3&2&1\\1&4&0\\2&0&2\end{pmatrix}.
+\]
+For $\phi=(1+\sqrt5)/2$ the vector
+$(1,\phi/2,\phi-1)$ is strictly positive and has eigenvalue
+$3+\sqrt5=2\phi^2$. The full seven-entry vector is positive, so by
+Perron--Frobenius this eigenvalue is largest. Thus $u+v\le2\phi^2$
+for all seeds of rank at most seven. The same seed has squared
+norm $2+\phi^2+(\phi-1)^2=5$ before normalization, and sum
+$1+3\phi=\sqrt5\phi^2$. Mix the normalized seed and its transpose
+with equal weights and twirl. The result has $u=v=\phi^2$ and
+$q=\phi^4$; uniqueness of the Bell moments gives the product at
+$F=\phi^2/3$. The witness excludes every larger $F$; attenuation
+and separability give every smaller one.
+\end{proof}
 
 \section{Sharp Bell-moment bounds at rank deficiency}
 Let $D=\prod_i d_i$. Identify a pure vector with its $D$ by $D$ coefficient matrix $X$ of Hilbert--Schmidt norm one. Its overlap with $\Phi_T$ is $\langle X,E_TX\rangle$, where $E_iX$ replaces site $i$ by identity divided by $d_i$ after partial trace, and $E_T=\prod_{i\in T} E_i$. This follows by contracting the normalized Bell vector in each selected pair. The products commute and are orthogonal projections in the unnormalized Hilbert--Schmidt inner product. The Schmidt rank of the vector is $\operatorname{rank}X$.

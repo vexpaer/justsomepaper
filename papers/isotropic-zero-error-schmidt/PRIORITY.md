@@ -1,5 +1,11 @@
 # Priority and scope (2026-12-10)
 
+## v2.1.0: correlated channels and the finite two-qutrit staircase
+
+- The correlated-mask results use the known Choi/teleportation reduction and the one-shot feasibility criterion of [Wang–Wilde](https://arxiv.org/abs/1809.09592) (see also [arXiv:2007.14270, Proposition 1](https://arxiv.org/abs/2007.14270)). The explicit antichain LOCC lower bound and the downset transport for arbitrary laws do not use any general additivity claim for PPT cost. New claims are the LOCC bounds, exact rates in the specified families and an explicit unbounded LOCC–PPT gap; not an exact formula for every mask law.
+- The rank-five and rank-seven two-qutrit results close the remaining two thresholds in the two-copy staircase. Rank five sharpens the product-fidelity rank bound from Terhal–Horodecki in a finite, nondivisible case. The two-site positive Bell-moment reduction and the exact five-position witness are proved against all quantum seeds, not only diagonal candidates.
+- Targeted searches of the cited foundational papers, public preprints and code found no matching correlated-mask bounds or exact two-qutrit rank-five and rank-seven formulas; priority is provisional. The new theorems are not Lean-formalized. The separate v2.0.0 Lean backbone does not cover them.
+
 ## v2.0.0: exact zero-error LOCC and coherence costs
 
 - [Yue–Chitambar, arXiv:1808.10516, Theorem 2 and Conclusion](https://arxiv.org/pdf/1808.10516#page=7) gave near-tight bounds on the regularized zero-error coherence cost in the small-parameter regime, leaving analogous multi-copy calculations open. The exact formula here applies to every nonnegative depolarizing parameter and every dimension. The finite exact test is for divisible budgets. A separate rounding argument proves a dimension-uniform one-Bell-pair overhead at every budget; it does not classify all intermediate integer ranks.

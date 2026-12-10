@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Exponential strong converses for entanglement dilution under orthogonal local twirls}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\emergencystretch=1.3em
+\title{Exponential Strong Converses for Entanglement Dilution under Orthogonal Local Twirls}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every member of the orthogonal sector simplex of a shared-random local twirl has an exponential LOCC strong converse at its true entanglement cost. This applies to all Werner, isotropic, and Weyl Bell-diagonal states in arbitrary finite dimension. Independently, the same witness theorem and known strong superadditivity give the exact exponential threshold for every two-qubit state. The proof does not require a positive or completely positive matrix flow. Instead, we move a Schatten energy form between two nearby exponents using a bounded analytic function and the amplified Schatten bounds for a single local map. The pure-block mean-sector principle identifies the relevant supporting hyperplane with the actual formation rate. Teleportation-covariant depolarizing, transpose-depolarizing, and Weyl channels inherit the exact strong-converse threshold for adaptive as well as parallel simulation.
+\end{abstract}
+
+\section{Statement and reduction to a local observable}
+Suppose \(P_1,\ldots,P_r\) are nonzero orthogonal projectors resolving the identity on a finite bipartite system, and that a random local-unitary channel has the form
+\[
+ \mathcal T(X)=\sum_j\Tr(P_jX)\sigma_j,
+ \qquad\sigma_j=P_j/\Tr P_j .
+\]
+Write \(\rho(q)=\sum_j q_j\sigma_j\) for a point of this probability simplex.
+\begin{theorem}\label{main}
+Let \(R<E_C(\rho(q))\) in bits and let \(\eta_n\) be any state with Schmidt number at most \(2^{nR+O(1)}\). There is \(\gamma>0\) such that, for all sufficiently large \(n\),
+\[
+ \frac12\|\eta_n-\rho(q)^{\otimes n}\|_1\ge1-e^{-\gamma n}.
+\]
+In particular the exponential strong-converse LOCC dilution threshold is the ordinary entanglement cost.
+\end{theorem}
+
+First take \(q\) in the relative interior. The mean-sector variational principle \cite{Mean} identifies \(E_C(\rho(q))\) with the minimum entropy per site over the closed convex hull of finite pure-block mean frequencies and entropy rates. In particular, for some real \(c_j\) there is a supporting affine minorant, written homogeneously on the probability simplex, with
+\[
+ \sum_j c_j q_j= E_C(\rho(q))\ln2,qquad
+ S_{\rm nat}(\psi_{A^n})\ge\left\langle\psi\left|\sum_i D_i\right|\psi\right\rangle,
+ \qquad D=\sum_j c_j P_j .
+ \tag{1}\label{eq:support}
+\]
+This inequality is valid for \emph{every} normalized pure block. The mean-sector theorem also supplies it on other faces; alternatively the full-simplex convexity bound extends an interior supporting line to the boundary values. The proof below uses just a local observable satisfying \eqref{eq:support}.
+
+Use vectorization to identify bipartite vectors with possibly rectangular coefficient matrices. The physical self-adjoint \(D\) induces a linear map \(L\) self-adjoint on the Hilbert--Schmidt space, and \(D^{(n)}=\sum_iD_i\) induces \(L^{(n)}=\sum_i L_i\). For arbitrary \(X\) write \(|X|=(X^*X)^{1/2}\) and \(\operatorname{Ent}(Z)=\Tr Z\ln Z-(\Tr Z)\ln\Tr Z\), with unnormalized trace. Homogeneity and \eqref{eq:support} imply
+\begin{equation}\label{eq:matrix}
+ \operatorname{Ent}(|X|^2)+\Re\Tr(X^*L^{(n)}X)\le0 .
+\end{equation}
+Indeed the first term is minus \(\|X\|_2^2\) times the entropy of the normalized represented pure state.
+
+\section{An exponent-change lemma without positivity}
+For a map on fixed finite-dimensional rectangular matrices, expand
+\[
+ L(X)=\sum_{\alpha,\beta,\mu,\nu}
+ b_{\alpha\beta,\mu\nu} E_{\alpha\mu} X E_{\nu\beta}.
+\]
+The sum \(M_0=\sum|b_{\alpha\beta,\mu\nu}|\) bounds \(\|L_i\|_{p\to p}\) for every Schatten exponent \(1\le p\le\infty\), uniformly over \(n\) and sites: local amplification tensors identities onto the left and right matrix units, which have operator norm at most one. Consequently \(\|L^{(n)}\|_{p\to p}\le nM_0\).
+
+\begin{lemma}\label{interpolate}
+If \eqref{eq:matrix} holds at every block length, then for \(0\le t\le1/8\) and \(1/p(t)=1/2-t\),
+\[
+ \|e^{t L^{(n)}}\|_{2\to p(t)}\le e^{4n M_0 t^2}.
+\]
+No positivity assumption on \(L\) or its exponential is needed.
+\end{lemma}
+\begin{proof}
+For a nonzero matrix \(Y=U|Y|\) in polar form and a fixed exponent \(p\) near two, set
+\[
+ h(z)=\Tr\bigl(|Y|^{p(1-z)}U^* L^{(n)}(U|Y|^{p z})\bigr),
+ \qquad 1/4<\Re z<3/4.
+\]
+Powers vanish on the kernel. This is analytic, and H\"older with exponents \(1/\Re z\) and \(1/(1-\Re z)\) gives \(|h(z)|\le nM_0\Tr|Y|^p\) throughout the strip. For real \(z\in[3/8,1/2]\), Cauchy's derivative estimate on radius \(1/8\) (or its limit from below) gives \(|h'(z)|\le 8nM_0\Tr|Y|^p\). Hence
+\begin{equation}\label{change}
+  \big|h(1/p)-h(1/2)\big|\le8nM_0|1/p-1/2|\Tr|Y|^p .
+\end{equation}
+In particular this estimate does not allow the dimension of the amplified space to enter the cost of changing the exponent.
+
+Now evolve \(Y=e^{tL^{(n)}}X\) and set \(p=p(t)\). For \(Y\ne0\), the logarithmic norm derivative is
+\[
+ \frac{d}{dt}\ln\|Y\|_p=
+ \frac{p'}{p^2}\frac{\operatorname{Ent}(|Y|^p)}{\Tr|Y|^p}
+ +\frac{\Re h(1/p)}{\Tr|Y|^p}.
+\]
+This follows by differentiating the Schatten power with respect to its exponent and matrix argument, including zero singular values by continuity of the first derivative for \(p\ge2\). Since \(p'/p^2=1\), apply \eqref{eq:matrix} to \(U|Y|^{p/2}\): its squared absolute value is \(|Y|^p\), and its energy equals \(\Re h(1/2)\). Equation~\eqref{change} then bounds the derivative by \(8nM_0t\). Integrate from the Hilbert--Schmidt norm at \(t=0\).
+\end{proof}
+
+\section{Exponential test}
+Put \(d_q=\sum c_jq_j\) and let \(B_n\) be the spectral test of \(D^{(n)}\ge n(d_q-\delta)\), with \(0<\delta<d_q-R\ln2\). On the independent target, the failures of this test have exponentially small probability, because measurements of the projectors on different sites give independent draws from the finite distribution \(q\) (if the value is deterministic, failure has probability zero).
+
+On a unit vector of Schmidt rank at most \(k\) the coefficient matrix has \(p'\)-norm at most \(k^{1/2-1/p}=k^t\), where \(p'\) is conjugate to \(p\). Lemma~\ref{interpolate}, duality, and Hilbert--Schmidt self-adjointness therefore give
+\[
+ \langle e^{2t D^{(n)}}\rangle\le k^{2t} e^{8nM_0 t^2}.
+\]
+The same bound holds for a mixture of such pure vectors. The test passes on such a trial with probability at most
+\[
+ \exp\{2nt[R\ln2-d_q+\delta]+8nM_0t^2+O(1)\}.
+\]
+Choosing \(t>0\) sufficiently small makes this exponential decay. The measurement probability gap proves Theorem~\ref{main} in the interior.
+
+For a boundary point \(q\), independently replace each site by the maximally mixed product state with a small probability \(u>0\), retaining it otherwise. This is LOCC, and the new target has all sector weights strictly positive. Finite-dimensional continuity of \(E_C\) (see, e.g., \cite[Equation~5]{SS}) lets us fix \(u\) small enough so its cost still exceeds \(R\). The replacement is trace-distance contracting and does not increase Schmidt number. Apply the interior conclusion to the replaced states, giving the desired exponential error before replacement as well.
+
+\section{Examples and scope}
+\begin{corollary}
+In all finite local dimensions the true LOCC entanglement cost is the exponential strong-converse threshold for every Werner state, isotropic state, and Weyl Bell-diagonal state.
+\end{corollary}
+For Werner and isotropic states the two-sector twirls use \(U\otimes U\) and \(U\otimes\overline U\), respectively. For Weyl Bell-diagonal states, averaging the local Weyl unitaries \(W\otimes\overline W\) dephases in the Weyl Bell basis; its characters are distinct, so the sectors have rank one. For the qubit Bell-diagonal subclass the numerical threshold is the known Wootters value \cite{Fang}. Higher-dimensional threshold values need not be known for the assertion.
+
+\begin{corollary}
+Depolarizing channels, transpose-depolarizing channels, and Weyl channels have equality of the ordinary and exponential strong-converse entanglement cost thresholds for parallel and adaptive sequential LOCC simulation.
+\end{corollary}
+Their Choi states belong to the preceding respective families. Local maximally entangled inputs form a legitimate simulation test in either mode, giving the strong converse by the state result. Conversely, exact teleportation simulation with one resource copy per call follows from covariance with respect to the Weyl corrections, and approximate preparation of independent Choi resources is uniform over adaptive tests by trace-distance contraction \cite{Wilde}.
+
+
+\begin{corollary}[Arbitrary two-qubit states and channels]
+Every two-qubit state has an exponential strong converse at its Wootters entanglement of formation. Every qubit-to-qubit channel has the corresponding exponential strong converse in parallel and adaptive sequential simulation at the formation of its normalized Choi state.
+\end{corollary}
+\begin{proof}
+First take a full-rank two-qubit target \(\rho\). The finite convex function \(E_F\) on density operators has a supporting Hermitian observable \(D\) at this point, in nats, so that \(\Tr D\rho=E_F(\rho)\ln2\). Strong superadditivity for a distinguished two-qubit pair \cite[Theorem~1]{Dong} iterates to \(S_{\rm nat}(\psi_{A^n})\ge\sum_i E_F(\psi_{A_iB_i})\ln2\), hence gives exactly \eqref{eq:support} with the supporting observable \(D\). The exponential test proof only needs this observable; on an independent target not commuting with \(D\), the separate site measurements of \(D\) are still independent and have the same expectation. A rank-deficient target follows by local random replacement as before, using continuity of the one-copy formation function. The ordinary cost is this same value by \cite{Dong}. For a qubit-to-qubit channel, the lower bound follows from the Choi state test, and the matching ordinary adaptive and parallel achievability is \cite{FangChannel}. No teleportation-covariance hypothesis is necessary for this qubit corollary.
+\end{proof}
+
+The result does not assert an exact numerical rate for high-dimensional families, an optimal strong-converse exponent, or the equality of thresholds for states outside the class. Prior work on statistical and entropic formation bounds and exponential strong converses includes \cite{Fang,Kondra}. The previous isotropic converse \cite{Iso} gives a sharper explicit lower bound for its exponent via a positive depolarizing flow. The exponent-change lemma here avoids requiring such positivity: for example, partial transpose on one tensor factor does not preserve positivity on all amplified matricial inputs.
+
+\begin{thebibliography}{8}
+\bibitem{Mean} X. Wang, Coherent type correction for the entanglement cost of Werner and isotropic states, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.6.0}{v1.6.0}.
+\bibitem{Iso} X. Wang, An exponential strong converse for every isotropic entanglement dilution problem, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.9.0}{v1.9.0}.
+\bibitem{SS} L. Schmitt and D. Sutter, Distillable entanglement is continuous, \href{https://arxiv.org/abs/2610.35722}{arXiv:2610.35722}.
+\bibitem{Fang} K. Fang, Entanglement cost of quantum depolarization, \href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187}.
+\bibitem{Dong} D.-D. Dong, X.-K. Song, L. Ye, G. Adesso, and D. Wang, Entanglement cost of an arbitrary state of two qubits, \href{https://arxiv.org/abs/2611.40180}{arXiv:2611.40180}.
+\bibitem{FangChannel} K. Fang, Entanglement cost of simulating qubit channels, \href{https://arxiv.org/abs/2612.03467}{arXiv:2612.03467}.
+\bibitem{Wilde} M. M. Wilde, Entanglement cost and quantum channel simulation, \href{https://arxiv.org/abs/1807.11939}{arXiv:1807.11939}.
+\bibitem{Kondra} T. V. Kondra, R. Brinster, H. Kampermann, D. Bru\ss, and N. Wyderka, Very strong irreversibility of quantum entanglement, \href{https://arxiv.org/abs/2607.27195}{arXiv:2607.27195}.
+\end{thebibliography}
+\end{document}

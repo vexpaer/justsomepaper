@@ -73,7 +73,6 @@ def productFactorMatrix {s : Type*} (u : m → p → ℝ) (v : m → s → ℝ) 
     Matrix (p × s) m ℝ :=
   fun r a => u a r.1 * v a r.2
 
-/-- The coordinate identity follows from the actual matrix product equality. -/
 omit [DecidableEq m] in
 theorem lift_coordinate
     {s : Type*} [Fintype s] [DecidableEq s]
@@ -236,6 +235,8 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
           apply Finset.sum_congr rfl
           intro i hi
           simp only [pow_two, Finset.sum_mul, Finset.mul_sum]
+          conv_rhs => rw [Finset.sum_comm]
+          rfl
     have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
         ∑ j, (z j)^2 := by
       simp [dotProduct, pow_two]

@@ -15,34 +15,69 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: papers/pn6-three-copy-sld
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Check certificates and axioms
+          elan toolchain install leanprover/lean4:v4.36.0
+          lean --version
+      - name: Restore Mathlib dependencies
+        run: |
+          lake update
+          lake exe cache get
+      - name: Reject unfinished proofs and unsafe declarations
+        run: |
+          if grep -En '^[[:space:]]*(axiom|opaque|unsafe)[[:space:]]|\b(sorry|admit|native_decide)\b' \
+            PN6_Three_Copy_SLD.lean PN6_Bridge.lean PN6_RatBasic.lean PN6.lean; then
+            exit 1
+          fi
+      - name: Build all PN6 Lean modules
         run: |
           set -euo pipefail
-          cd papers/pn6-three-copy-sld
-          lean PN6_Three_Copy_SLD.lean | tee audit.log
-          if grep -E 'sorryAx|warning:|error:' audit.log; then exit 1; fi
+          lake build PN6
+          lake env lean Audit.lean | tee lean-axioms.txt
+          if grep -E 'sorryAx|warning:|error:' lean-axioms.txt; then exit 1; fi
+      - name: Replay exact rational and numerical checks
+        run: |
           python3 -m pip install numpy
           python3 verify_PN6_three_copy_sld.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pn6-lean-audit
+          path: papers/pn6-three-copy-sld/lean-axioms.txt
+          if-no-files-found: warn
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish release
+      - name: Publish versioned Lean supplement
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: \${{ github.token }}
         run: |
-          if ! gh release view pn6-three-copy-sld-v1.0.0 >/dev/null 2>&1; then
-            gh release create pn6-three-copy-sld-v1.0.0 --target "$GITHUB_SHA" --latest=false --title 'PN6 — Three-copy SLD attainability v1.0.0' --notes 'Provisional first affirmative resolution; exact algebraic Lean certificates and Python verification; physical bridge in manuscript. See README for corrections.' papers/pn6-three-copy-sld/manuscript.md papers/pn6-three-copy-sld/PN6_Three_Copy_SLD.lean papers/pn6-three-copy-sld/verify_PN6_three_copy_sld.py papers/pn6-three-copy-sld/README.md
+          set -euo pipefail
+          tag=pn6-three-copy-sld-v1.1.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
+              --title 'PN6 — End-to-end Lean bridge v1.1.0' \
+              --notes 'Adds a real-field Choi witness proof, a positive-definite Gram certificate for the concrete model matrix, and a formal Douglas-lift-to-local-unbiasedness/covariance bridge. The finite three-copy product-factor and concrete Douglas-lift existence remain separately scoped in the README.' \
+              papers/pn6-three-copy-sld/manuscript.md \
+              papers/pn6-three-copy-sld/PN6_Three_Copy_SLD.lean \
+              papers/pn6-three-copy-sld/PN6_Bridge.lean \
+              papers/pn6-three-copy-sld/PN6_RatBasic.lean \
+              papers/pn6-three-copy-sld/verify_PN6_three_copy_sld.py \
+              papers/pn6-three-copy-sld/README.md \
+              papers/pn6-three-copy-sld/lakefile.toml \
+              papers/pn6-three-copy-sld/lean-toolchain
           fi

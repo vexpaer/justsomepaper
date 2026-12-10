@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**204 research paper directories · 44 independent formalizations · 248 indexed projects**
+**205 research paper directories · 44 independent formalizations · 249 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 142 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 52 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 2 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 3 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -89,10 +89,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐇 **D** |
 
-### Graph theory (52)
+### Graph theory (53)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Ponraj–Annathurai–Kala (2017) — complete graph remainder cordiality](papers/ponraj-complete-graph-remainder-cordial/) | 🟡 Provisional first complete proof: K_n is remainder cordial iff n ≤ 3; sharp parity imbalance bound floor(n/2). | v1.0.0 (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/ponraj-complete-graph-remainder-cordial-lean.yml) — Gemini-reported full Lean 4.36.0, 0 sorry; independent Python verification passed; CI replay pending. | 🥚 Pending |
 | [Bača–Lin–Miller (2007) — 5-antimagic planar grids](papers/baca-lin-miller-grid-5-antimagic/) | Provisional first complete general proof: every P_m × P_n, m,n ≥ 2, except (2,2), has a type (1,1,1) 5-antimagic labeling; strip case previously known. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/baca-lin-miller-grid-5-antimagic-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/baca-lin-miller-grid-5-antimagic-lean.yml) Gemini-reported complete Lean 4.36.0 build; CI replay pending. | 🥚 Pending |
 | [Alon–Defant — Upper irredundance of multipartite graph products](papers/alon-defant-multipartite-irredundance/) | Provisional first complete proof of Conjecture 1.2 for arbitrary part sizes, settling all 37 balanced cases; exact mixed open-neighborhood profile and sharp unbalanced independent/irredundant stability. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/alon-defant-multipartite-irredundance-v1.2.0) | [Lean 4.33.1 verified v1.2.0 (Theorem 1, §5–§7, `mixed-profile.md` & `stability.tex` §§2–6 backbone; 9 modules, 306 theorems, 34 axiom-audited, 0 sorry)](papers/alon-defant-multipartite-irredundance/lean/README.md); analytical limits (Friedgut/Russo/$o_p(1)$) in manuscript/Python. | 🐦‍🔥 **O** |
 | [Taletskii–Pereyra Problem 5.1 (k=2)](papers/taletskii-pereyra-distance2-mdis/) | 🟡 Provisional first proof of γ₂(n)=Θ(√n); deterministic finite-field construction, all n≥2. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/taletskii-pereyra-distance2-mdis-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/taletskii-pereyra-distance2-mdis-lean.yml) Gemini-reported 16/16; exact master theorem inspected. | 🐈 **P** |

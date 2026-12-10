@@ -1,0 +1,306 @@
+import Mathlib
+import PN6_Three_Copy_SLD
+
+/-!
+# PN6 end-to-end bridge (Lean 4.36.0 / Mathlib)
+
+This module extends the integer certificate file in three directions:
+* the Choi witness polynomial is proved nonnegative over Real, not only Int;
+* the actual 12-by-12 model Gram matrix is proved positive definite from an
+  explicit seven-vector Gram certificate;
+* the Douglas-lift identity is connected to the locally-unbiased estimator
+  and the exact three-copy covariance, with the rescaling convention from the
+  corrected manuscript encoded explicitly.
+
+The remaining construction of the concrete three-copy product-factor matrix
+and the corresponding Douglas lift is kept as a separate obligation; the
+bridge theorem below states exactly the finite-dimensional data it needs.
+-/
+
+namespace PN6ThreeCopySLD
+
+/-! ## 1. Choi witness over the real field -/
+
+def choiFormReal (a0 a1 a2 b0 b1 b2 : ℝ) : ℝ :=
+  a0^2 * b0^2 + a1^2 * b1^2 + a2^2 * b2^2 +
+  a0^2 * b1^2 + a1^2 * b2^2 + a2^2 * b0^2 -
+  2 * (a0 * a1 * b0 * b1 + a1 * a2 * b1 * b2 + a2 * a0 * b2 * b0)
+
+theorem choi_four_square_identity_real (a0 a1 a2 b0 b1 b2 : ℝ) :
+    (b0^2 + b1^2) * choiFormReal a0 a1 a2 b0 b1 b2 =
+      ((b0^2 + b1^2) * a0 - b0 * (a1 * b1 + a2 * b2))^2 +
+      (a2 * b0^2 - a1 * b1 * b2)^2 +
+      (b0 * (a1 * b2 - a2 * b1))^2 +
+      (b1 * (a1 * b1 - a2 * b2))^2 := by
+  unfold choiFormReal
+  ring
+
+theorem choi_biquadratic_nonneg_real (a0 a1 a2 b0 b1 b2 : ℝ) :
+    0 ≤ choiFormReal a0 a1 a2 b0 b1 b2 := by
+  by_cases hzero : b0 = 0 ∧ b1 = 0
+  · rcases hzero with ⟨rfl, rfl⟩
+    unfold choiFormReal
+    positivity
+  · have hsum : 0 < b0^2 + b1^2 := by
+      have h0 : 0 ≤ b0^2 := sq_nonneg b0
+      have h1 : 0 ≤ b1^2 := sq_nonneg b1
+      by_contra hnot
+      have hz : b0^2 + b1^2 = 0 := by linarith
+      have hb0 : b0 = 0 := by nlinarith [sq_nonneg b0, sq_nonneg b1]
+      have hb1 : b1 = 0 := by nlinarith [sq_nonneg b0, sq_nonneg b1]
+      exact hzero ⟨hb0, hb1⟩
+    have hid := choi_four_square_identity_real a0 a1 a2 b0 b1 b2
+    have hsq : 0 ≤
+        ((b0^2 + b1^2) * a0 - b0 * (a1 * b1 + a2 * b2))^2 +
+        (a2 * b0^2 - a1 * b1 * b2)^2 +
+        (b0 * (a1 * b2 - a2 * b1))^2 +
+        (b1 * (a1 * b1 - a2 * b2))^2 := by positivity
+    nlinarith
+
+/-! ## 2. Strict positivity of the actual model Gram matrix -/
+
+/-- The seven rows whose weighted Gram matrix is exactly 20 H minus I. -/
+def h20GapFactor : Matrix (Fin 7) (Fin 12) ℝ :=
+  fun k r =>
+    match k.val with
+    | 0 => if r.val = 0 ∨ r.val = 5 ∨ r.val = 10 then 1 else 0
+    | 1 => if r.val = 1 then 1 else if r.val = 4 then 2 else 0
+    | 2 => if r.val = 6 then 1 else if r.val = 9 then 2 else 0
+    | 3 => if r.val = 8 then 1 else if r.val = 2 then 2 else 0
+    | 4 => if r.val = 3 then 1 else 0
+    | 5 => if r.val = 7 then 1 else 0
+    | _ => if r.val = 11 then 1 else 0
+
+def h20GapWeight : Fin 7 → ℝ
+  | ⟨0, _⟩ => 20
+  | ⟨1, _⟩ => 10
+  | ⟨2, _⟩ => 10
+  | ⟨3, _⟩ => 10
+  | ⟨4, _⟩ => 2
+  | ⟨5, _⟩ => 2
+  | ⟨6, _⟩ => 2
+
+def h20GapGram : Matrix (Fin 12) (Fin 12) ℝ :=
+  h20GapFactorᴴ * Matrix.diagonal h20GapWeight * h20GapFactor
+
+/-- The original integer matrix, interpreted over Real. -/
+def h20Explicit : Matrix (Fin 12) (Fin 12) ℝ :=
+  fun r c => (PN6ThreeCopySLD.H20 r.val c.val : ℝ)
+
+/-- Entrywise equality: the exact matrix is I plus A-transpose D A. -/
+theorem h20Explicit_eq_identity_add_gapGram :
+    h20Explicit = (1 : Matrix (Fin 12) (Fin 12) ℝ) + h20GapGram := by
+  ext r c
+  fin_cases r <;> fin_cases c <;>
+    norm_num [h20Explicit, h20GapGram, h20GapFactor, h20GapWeight,
+      PN6ThreeCopySLD.H20, Matrix.mul_apply] <;> ring
+
+theorem h20GapWeight_posSemidef :
+    (Matrix.diagonal h20GapWeight : Matrix (Fin 7) (Fin 7) ℝ).PosSemidef := by
+  rw [Matrix.posSemidef_diagonal_iff]
+  intro i
+  fin_cases i <;> norm_num [h20GapWeight]
+
+theorem h20GapGram_posSemidef : h20GapGram.PosSemidef := by
+  unfold h20GapGram
+  exact h20GapWeight_posSemidef.conjTranspose_mul_mul_same h20GapFactor
+
+/-- The actual matrix 20 H is strictly positive definite, with the explicit
+    seven-square lower-bound certificate 20 H = I + A-transpose D A. -/
+theorem h20Explicit_posDef : h20Explicit.PosDef := by
+  rw [h20Explicit_eq_identity_add_gapGram]
+  exact Matrix.PosDef.add_posSemidef Matrix.posDef_one h20GapGram_posSemidef
+
+/-! ## 3. Douglas lift to estimator derivatives and exact covariance -/
+
+namespace MeasurementBridge
+
+def supportNormSq {M : ℕ} (v : Fin M → Fin 64 → ℝ) (m : Fin M) : ℝ :=
+  ∑ a : Fin 64, (v m a)^2
+
+/-- The support probability of either sign outcome at the maximally mixed
+    rank-four state on three copies. -/
+def outcomeProbability {M : ℕ} (v : Fin M → Fin 64 → ℝ) (m : Fin M) : ℝ :=
+  (1 / (2 * 64 : ℝ)) * supportNormSq v m
+
+/-- The SLD derivative for the positive-sign outcome before applying the
+    Douglas-lift identity. -/
+def rawPositiveDerivative {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (v : Fin M → Fin 64 → ℝ) (k : Fin M → Fin 4032 → ℝ)
+    (m : Fin M) (j : Fin 3) : ℝ :=
+  (1 / (2 * 64 : ℝ)) *
+    ∑ a : Fin 64, v m a * (∑ l : Fin 4032, B j a l * k m l)
+
+/-- The negative-sign derivative is the negative of the positive-sign one. -/
+def rawNegativeDerivative {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (v : Fin M → Fin 64 → ℝ) (k : Fin M → Fin 4032 → ℝ)
+    (m : Fin M) (j : Fin 3) : ℝ :=
+  -rawPositiveDerivative B v k m j
+
+def estimatorPositive {M : ℕ} (u : Fin M → Fin 3 → ℝ)
+    (m : Fin M) (i : Fin 3) : ℝ :=
+  (20 / 57 : ℝ) * u m i
+
+def estimatorNegative {M : ℕ} (u : Fin M → Fin 3 → ℝ)
+    (m : Fin M) (i : Fin 3) : ℝ :=
+  -(20 / 57 : ℝ) * u m i
+
+/-- Douglas-lift identity B_j k_m = (u_m)_j v_m, coordinatewise. -/
+def IsDouglasLift {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ) : Prop :=
+  ∀ m j a, (∑ l : Fin 4032, B j a l * k m l) = u m j * v m a
+
+theorem rawPositiveDerivative_eq {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ)
+    (hLift : IsDouglasLift B u v k) (m : Fin M) (j : Fin 3) :
+    rawPositiveDerivative B v k m j =
+      (1 / (2 * 64 : ℝ)) * u m j * supportNormSq v m := by
+  unfold rawPositiveDerivative supportNormSq
+  rw [Finset.sum_congr rfl (fun a _ => hLift m j a)]
+  simp_rw [← mul_assoc]
+  rw [← Finset.mul_sum]
+  ring
+
+/-- The exact Gram-trace identity supplied by the three-copy separability
+    decomposition: Tr(H^(3)_{ij}) = 3·4^3·J_ij. -/
+def HasPN6GramTrace {M : ℕ} (u : Fin M → Fin 3 → ℝ)
+    (v : Fin M → Fin 64 → ℝ) : Prop :=
+  ∀ i j,
+    (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
+      (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0)
+
+/-- The symmetric plus/minus outcomes have zero expectation at the reference point. -/
+theorem estimator_centered {M : ℕ}
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) :
+    ∀ i,
+      (∑ m : Fin M,
+        estimatorPositive u m i * outcomeProbability v m +
+        estimatorNegative u m i * outcomeProbability v m) = 0 := by
+  intro i
+  apply Finset.sum_eq_zero
+  intro m hm
+  simp [estimatorPositive, estimatorNegative]
+
+theorem rawNegativeDerivative_eq {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ)
+    (hLift : IsDouglasLift B u v k) (m : Fin M) (j : Fin 3) :
+    rawNegativeDerivative B v k m j =
+      -(1 / (2 * 64 : ℝ)) * u m j * supportNormSq v m := by
+  simp [rawNegativeDerivative, rawPositiveDerivative_eq B u v k hLift m j]
+  ring
+
+/-- Local unbiasedness: the derivative of the estimator mean is exactly I₃. -/
+theorem locally_unbiased {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ)
+    (hLift : IsDouglasLift B u v k)
+    (hGram : HasPN6GramTrace u v) :
+    ∀ i j,
+      (∑ m : Fin M,
+        estimatorPositive u m i * rawPositiveDerivative B v k m j +
+        estimatorNegative u m i * rawNegativeDerivative B v k m j) =
+        if i = j then 1 else 0 := by
+  intro i j
+  have hterm : ∀ m : Fin M,
+      estimatorPositive u m i * rawPositiveDerivative B v k m j +
+      estimatorNegative u m i * rawNegativeDerivative B v k m j =
+        (20 / 57 : ℝ) * (1 / 64 : ℝ) *
+          (u m i * u m j * supportNormSq v m) := by
+    intro m
+    rw [rawPositiveDerivative_eq B u v k hLift m j,
+        rawNegativeDerivative_eq B u v k hLift m j]
+    simp [estimatorPositive, estimatorNegative]
+    ring
+  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
+  rw [hGram i j]
+  by_cases hij : i = j
+  · simp [hij]
+    norm_num
+  · simp [hij]
+
+/-- Exact covariance of the symmetric plus/minus estimator. -/
+theorem covariance_eq_bound {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ)
+    (hLift : IsDouglasLift B u v k)
+    (hGram : HasPN6GramTrace u v) :
+    ∀ i j,
+      (∑ m : Fin M,
+        estimatorPositive u m i * estimatorPositive u m j *
+          outcomeProbability v m +
+        estimatorNegative u m i * estimatorNegative u m j *
+          outcomeProbability v m) =
+        (20 / 57 : ℝ) * (if i = j then 1 else 0) := by
+  intro i j
+  have hterm : ∀ m : Fin M,
+      estimatorPositive u m i * estimatorPositive u m j *
+          outcomeProbability v m +
+        estimatorNegative u m i * estimatorNegative u m j *
+          outcomeProbability v m =
+        (20 / 57 : ℝ)^2 * (1 / 64 : ℝ) *
+          (u m i * u m j * supportNormSq v m) := by
+    intro m
+    simp [estimatorPositive, estimatorNegative, outcomeProbability]
+    ring
+  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
+  rw [hGram i j]
+  by_cases hij : i = j
+  · simp [hij]
+    norm_num
+  · simp [hij]
+
+/-- Corrected rescaling: v_m ↦ t v_m, u_m ↦ u_m/t, with k_m fixed. -/
+def rescaleU {M : ℕ} (t : ℝ) (u : Fin M → Fin 3 → ℝ) :=
+  fun m i => u m i / t
+
+def rescaleV {M : ℕ} (t : ℝ) (v : Fin M → Fin 64 → ℝ) :=
+  fun m a => t * v m a
+
+theorem rescaling_preserves_lift {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ) (t : ℝ) (ht : t ≠ 0)
+    (hLift : IsDouglasLift B u v k) :
+    IsDouglasLift B (rescaleU t u) (rescaleV t v) k := by
+  intro m j a
+  rw [hLift m j a]
+  simp [rescaleU, rescaleV, div_mul_cancel₀, ht]
+
+theorem rescaling_preserves_gram_trace {M : ℕ}
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) (t : ℝ) (ht : t ≠ 0) :
+    HasPN6GramTrace u v ↔ HasPN6GramTrace (rescaleU t u) (rescaleV t v) := by
+  constructor <;> intro h i j
+  · have hterm : ∀ m : Fin M,
+        rescaleU t u m i * rescaleU t u m j *
+          supportNormSq (rescaleV t v) m =
+        u m i * u m j * supportNormSq v m := by
+      intro m
+      simp [rescaleU, rescaleV, supportNormSq]
+      field_simp
+      ring
+    rw [Finset.sum_congr rfl hterm]
+    exact h i j
+  · have hterm : ∀ m : Fin M,
+        rescaleU t u m i * rescaleU t u m j *
+          supportNormSq (rescaleV t v) m =
+        u m i * u m j * supportNormSq v m := by
+      intro m
+      simp [rescaleU, rescaleV, supportNormSq]
+      field_simp
+      ring
+    rw [Finset.sum_congr rfl hterm] at h
+    exact h i j
+
+end MeasurementBridge
+
+end PN6ThreeCopySLD

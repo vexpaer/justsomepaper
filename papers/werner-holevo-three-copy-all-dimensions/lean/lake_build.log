@@ -4,8 +4,9 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 ✔ [21/25] Built WHTensorNorm.FinitePurityBound (3.0s)
 ✔ [22/25] Built WHTensorNorm.TwoCopyPurityBarrier (2.9s)
 ✔ [23/25] Built WHTensorNorm.SmallDimPurityAndGap15 (3.3s)
-✔ [24/25] Built WHTensorNorm (224ms)
-Build completed successfully (25 jobs).
+✔ [24/26] Built WHTensorNorm.ExactPurityExponent (122s)
+✔ [25/26] Built WHTensorNorm (217ms)
+Build completed successfully (26 jobs).
 
 === lake env lean Audit.lean ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
@@ -442,3 +443,10 @@ Build completed successfully (25 jobs).
 'WHTensorNorm.small_dim_primal_witness_all_d' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.exact_relaxation_rates_d4_d5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.gap15_certificates' does not depend on any axioms
+'WHTensorNorm.cswExpH_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.exact_rate_upper_small_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.exact_rate_upper_large_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.lemma1_multisite_row_cone_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.parity_witness_large_branch_all_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.parity_witness_four_term_tensor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.exact_rate_strict_improvements_and_values' depends on axioms: [propext, Classical.choice, Quot.sound]

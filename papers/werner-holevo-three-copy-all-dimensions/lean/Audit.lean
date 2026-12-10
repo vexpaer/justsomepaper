@@ -413,3 +413,12 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.small_dim_primal_witness_all_d
 #print axioms WHTensorNorm.exact_relaxation_rates_d4_d5
 #print axioms WHTensorNorm.gap15_certificates
+
+-- v1.39.0: ExactPurityExponent
+#print axioms WHTensorNorm.cswExpH_pos
+#print axioms WHTensorNorm.exact_rate_upper_small_branch
+#print axioms WHTensorNorm.exact_rate_upper_large_branch
+#print axioms WHTensorNorm.lemma1_multisite_row_cone_upper
+#print axioms WHTensorNorm.parity_witness_large_branch_all_d
+#print axioms WHTensorNorm.parity_witness_four_term_tensor_lower
+#print axioms WHTensorNorm.exact_rate_strict_improvements_and_values

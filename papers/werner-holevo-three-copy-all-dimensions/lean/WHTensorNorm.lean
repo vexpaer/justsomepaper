@@ -20,10 +20,11 @@ import WHTensorNorm.BellThresholdsTwoCoreAndGap13
 import WHTensorNorm.FinitePurityBound
 import WHTensorNorm.TwoCopyPurityBarrier
 import WHTensorNorm.SmallDimPurityAndGap15
+import WHTensorNorm.ExactPurityExponent
 
 /-!
 # WHTensorNorm — Standalone Lean 4 Formalization
 
 Root aggregator module for the Lean 4 formalization of
-*Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds* (synced through v1.38.0).
+*Exact Werner–Holevo Tensor-Power Norms and Higher-Power Bounds* (synced through v1.39.0).
 -/

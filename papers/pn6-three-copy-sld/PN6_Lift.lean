@@ -196,7 +196,6 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
               ∑ i, (t^2 * ∑ j, (v i j)^2) * Z := hsum
           _ = (t^2 * C) * Z := by
             rw [← Finset.sum_mul, ← Finset.mul_sum]
-            rfl
       _ = (t^2 * (∑ i, ∑ j, (v i j)^2)) * (∑ j, (z j)^2) := by
         simp [C, Z]
 
@@ -210,7 +209,7 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
   refine ⟨t, ht, Matrix.PosDef.of_dotProduct_mulVec_pos ?_ ?_⟩
   · rw [Matrix.IsHermitian]
     ext i j
-    simp [Matrix.vecMulVec, mul_comm]
+    simp [Matrix.one_apply, Matrix.vecMulVec, mul_comm, eq_comm]
   · intro z hz
     have hZ : 0 < ∑ j, (z j)^2 := by
       have hdot : 0 < star z ⬝ᵥ z :=
@@ -221,13 +220,14 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
           ((∑ i, Matrix.vecMulVec (fun j => t * v i j)
             (fun j => t * v i j)) *ᵥ z) =
           ∑ i, (∑ j, (t * v i j) * z j)^2 := by
-      simp [dotProduct, Matrix.vecMulVec, Finset.sum_mul,
-        Finset.mul_sum, Finset.sum_comm, mul_assoc, mul_left_comm, mul_comm]
+      simp [dotProduct, Matrix.mulVec, Matrix.of_apply, Matrix.vecMulVec,
+        Finset.sum_mul, Finset.mul_sum, Finset.sum_comm,
+        mul_assoc, mul_left_comm, mul_comm]
     have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
         ∑ j, (z j)^2 := by
-      simp [dotProduct]
+      simp [dotProduct, pow_two]
     have h := hbound z
-    rw [mulVec_sub, dotProduct_sub, hid, hquad]
+    rw [sub_mulVec, dotProduct_sub, hid, hquad]
     have hcoef' : t^2 * (∑ i, ∑ j, (v i j)^2) < 1 := hcoef
     nlinarith
 
@@ -279,32 +279,23 @@ theorem exists_paired_POVM_from_complement_contraction
   have hBlock : (Matrix.fromBlocks A (0 : Matrix s c ℝ)
       (0 : Matrix c s ℝ) D).PosSemidef := by
     letI : Invertible A := hA.isUnit.invertible
-    rw [Matrix.PosSemidef.fromBlocks₁₁ (B := (0 : Matrix s c ℝ)) D hA]
+    rw [Matrix.fromBlocks₁₁ (B := (0 : Matrix s c ℝ)) D hA]
     simpa using hD
-  have hOuter :
-      (∑ i, (Matrix.vecMulVec (a i) (a i) +
-        Matrix.vecMulVec (b i) (b i))) =
-      ∑ i, Matrix.vecMulVec (w i) (w i) := by
-    ext x y
-    cases x <;> cases y <;>
-      simp [a, b, w, supportEmbed, complementEmbed, fullMeasurementVector,
-        Matrix.vecMulVec, Matrix.fromBlocks]
   have hBlockEq :
-      (1 - ∑ i, Matrix.vecMulVec (w i) (w i) : Matrix (s ⊕ c) (s ⊕ c) ℝ) =
+      (1 - ∑ i, (Matrix.vecMulVec (a i) (a i) +
+        Matrix.vecMulVec (b i) (b i)) :
+        Matrix (s ⊕ c) (s ⊕ c) ℝ) =
       Matrix.fromBlocks A (0 : Matrix s c ℝ) (0 : Matrix c s ℝ) D := by
     ext x y
     cases x <;> cases y <;>
-      simp [A, D, w, fullMeasurementVector, Matrix.vecMulVec, Matrix.fromBlocks]
-  have hFull :
-      (1 - ∑ i, Matrix.vecMulVec (w i) (w i) : Matrix (s ⊕ c) (s ⊕ c) ℝ).PosSemidef := by
-    rw [hBlockEq]
-    exact hBlock
+      simp [A, D, a, b, supportEmbed, complementEmbed,
+        Matrix.vecMulVec, Matrix.fromBlocks]
   have hEffects :
       (1 - ∑ i, (Matrix.vecMulVec (a i) (a i) +
         Matrix.vecMulVec (b i) (b i)) :
         Matrix (s ⊕ c) (s ⊕ c) ℝ).PosSemidef := by
-    rw [hOuter]
-    exact hFull
+    rw [hBlockEq]
+    exact hBlock
   have hPOVM := pairedPOVM_complete a b hEffects
   exact ⟨t, ht, hPOVM.1, hPOVM.2.1, hPOVM.2.2⟩
 

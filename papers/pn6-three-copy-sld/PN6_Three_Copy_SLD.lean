@@ -1,5 +1,3 @@
-module
-public section
 /-
   PN6_Three_Copy_SLD.lean
   Standalone Init-only Lean 4.36.0 formalization of the complete affirmative

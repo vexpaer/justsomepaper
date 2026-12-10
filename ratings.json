@@ -6613,7 +6613,7 @@
         "history_attention": 10,
         "method_innovation": 5
       },
-      "basis": "Exact one-ebit LOCC cost in all dimensions for the normalized antisymmetric projector; sharp physical all-copy purity even on mixed-dimensional products; rank-sensitive swap and averaged exterior-square proof. Now also includes the exact pure-block mean-sector principle for Werner and isotropic costs, their endpoint reductions, and exact two-factor isotropic formation additivity. Higher-dimensional interior cost and distillation are not determined.",
+      "basis": "Exact one-ebit LOCC cost in all dimensions for the normalized antisymmetric projector; sharp physical all-copy purity even on mixed-dimensional products; rank-sensitive swap and averaged exterior-square proof. Now also includes the exact pure-block mean-sector principle for Werner and isotropic costs, their endpoint reductions, and exact two-factor isotropic formation additivity. Higher-dimensional interior cost and distillation are not determined. The subsequent supplements prove sharp isotropic cost order at the separability boundary and exponential strong converses at the true costs of Werner, isotropic, Weyl Bell-diagonal, and all two-qubit states.",
       "total": 98,
       "gate_checks": {
         "E": true,

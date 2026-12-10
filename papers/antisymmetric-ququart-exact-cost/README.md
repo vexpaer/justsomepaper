@@ -1,5 +1,7 @@
 # Exact entanglement cost of the four-dimensional antisymmetric state
 
+The [dimension-five supplement](five-dimensional/) extends the one-ebit theorem to local dimension five and gives finite-power results through dimensions six to nine. The original v1.0.0 scope is described below.
+
 **Ximing Wang**, December 2026. [Paper (PDF)](antisymmetric-ququart-exact-cost.pdf) · [LaTeX](antisymmetric-ququart-exact-cost.tex) · [Priority and scope](PRIORITY.md).
 
 For the normalized projector `alpha_4` onto the antisymmetric subspace of two four-dimensional systems, the asymptotic vanishing-error LOCC entanglement cost is exactly **one ebit**. In fact `E_F(alpha_4^tensor n)=n` and the maximum reduced purity of a vector in its support is exactly `2^(-n)`, for every positive integer n. Products of simple wedges attain purity equality.

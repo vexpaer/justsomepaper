@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\title{The antisymmetric state in dimension five also costs exactly one ebit}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove exact LOCC entanglement cost of one ebit for the normalized
+antisymmetric projector in local dimension five, and sharp physical
+reduced purity $2^{-n}$ at every tensor length. This is an
+arbitrary-companion maximum output $2$-norm theorem for the
+dimension-five antisymmetric reduction channel. An invariant
+average of four-dimensional subspaces transfers a signed form
+of the earlier four-dimensional norm theorem. As a further
+consequence we prove sharp finite powers through four, three,
+two, and two copies in dimensions six, seven, eight, and nine,
+respectively. The asymptotic cost in dimension six and higher
+remains undetermined here.
+\end{abstract}
+
+\section{A signed strengthening in dimension four}
+Write $\Lambda_d$ for one-particle reduction on
+$V_d=\wedge^2\mathbb C^d$. For a finite-dimensional channel
+$\Omega$, let $N=\nu_2(\Omega)^2$, its squared maximal output
+Schatten $2$-norm. For a normalized pure input on $V_4$ and
+a companion input, apply an isometry for $\Omega$ to get
+a pure vector with coefficient slices $A_i$ in the Hodge-real basis
+on $V_4$. The output and environment of $\Omega$ are $C,E$.
+Use the same quantities as in the signed Gram theorem of
+\cite{Four}: $p_C=\Tr\rho_C^2$, $p_E=\Tr\rho_E^2$,
+$c=\sum_{i,j}\Tr[(A_i^* A_j)^2]$, and
+$f=\| (\Lambda_4\otimes\Omega)(\rho)\|_2^2$.
+In this basis
+\[
+ 4f=p_C+p_E-c .
+\]
+Write $x_i=\|A_i A_i^*\|_2/\sqrt N$, $\lambda_i=\|A_i\|_2^2$,
+$D_i=\lambda_i^2-x_i^2$. All $D_i\ge0$. Write
+$a=\Tr(\rho_A\overline{\rho_A})$ in this real basis.
+Diagonalize the real part of the input Gram by a real orthogonal
+matrix, sort $\lambda_i$ decreasingly, and group adjacent indices
+in pairs $r$. Put $m_r=\sum_{i\in r}\lambda_i$,
+$u_r=\sum_{i\in r}\sqrt{D_i}$, and
+$z_r=\sum_{i\in r}x_i$.
+
+\begin{lemma}\label{lem:signed}
+In addition to $f\le N/2$, one has
+$c\ge 2Na-4(N/2-f)$.
+\end{lemma}
+\begin{proof}
+Write $h=4\sum_{i<j}(\Im G_{ij})^2$ for the input Gram,
+$\delta=2-4f/N$, and $L=\sum_i\lambda_i^2$.
+Then $a=L-h/2$. The phase and skew prefix estimates
+(Theorem 1, (3)--(4) of \cite{Four}) give
+\[
+ \delta\ge \sum_r m_r^2-h
+ +\sum_{\{i,j\}\in r}(\sqrt{D_i}-\sqrt{D_j})^2
+ +2\sum_{r<s}(m_rm_s-u_ru_s).
+\]
+The group sums obey $u_r^2+z_r^2\le m_r^2$, by the triangle
+inequality on the two-vectors $(\sqrt{D_i},x_i)$. This gives
+$m_rm_s-u_ru_s\ge z_rz_s$.
+On the other hand
+$|\Tr[(A_i^*A_j)^2]|\le\|A_i^*A_j\|_2^2\le N x_i x_j$, so
+\[
+ c/N\ge\sum_{\{i,j\}\in r}(x_i-x_j)^2
+                -2\sum_{r<s}z_rz_s .
+\]
+Add the inequalities. Within each pair, the sum of the two
+squared differences is at least $(\lambda_i-\lambda_j)^2$ by
+the reverse triangle inequality in the plane. Consequently
+$c/N+\delta\ge 2L-h=2a$, as claimed.
+For subnormalized input, all quartic quantities and bounds scale
+by the square of the input trace.
+\end{proof}
+
+\section{Lifting the four-dimensional estimate}
+On the two-copy space $V_d\otimes V_d$, let $P_0,P_1,P_2$
+be the orthogonal projectors onto the exterior-fourth, $[2,2]$,
+and $[2,1,1]$ sectors, respectively, in the conventions of
+Christandl--Schuch--Winter \cite[Sec.~IV]{CSW}. The local
+operator giving reduced purity is
+\[
+ T_d=-P_0+\tfrac12 P_1.
+\]
+These three sectors are irreducible and occur with multiplicity
+one for $d\ge4$. The first is exterior fourth, the first two
+together are the copy-symmetric space, and the third is the
+copy-antisymmetric space. In the $d=4$ Hodge basis
+$P_0$ is the normalized maximally entangled projector. In
+particular its expectation with the output swap $F_C$ is $c/6$,
+and its expectation without that swap is $a/6$.
+
+For a normalized pure input with local space $V_d$, let
+$p_j$ and $s_j$ denote the two-copy expectations of
+$P_j\otimes I$ and $P_j\otimes F_C$ on that Stinespring
+vector (identities on unlisted systems). Thus $p_j\ge0$,
+$\sum p_j=1$, $|s_j|\le p_j$ and the physical output squared
+norm is $F=-s_0+s_1/2$.
+
+Choose a Haar-distributed rank-four subspace $U\subset\mathbb C^d$
+and project the local input onto $\wedge^2 U$. These projections
+on two copies commute with each sector: they are the restriction
+of $\Pi_U^{\otimes4}$, which commutes with permutations of the four
+particles. Averaging the sector projections thus gives a scalar
+$\alpha_j$ on sector $j$, the ratio of its dimension in
+$\wedge^2\mathbb C^4$ to its dimension in $V_d$.
+Set $W=\sum_j\alpha_j p_j$. This is the mean of the
+square of the projected input trace, and
+the mean projected squared output norm is
+\begin{equation}
+ \bar f=\alpha_1 F+(\alpha_1-\alpha_0)s_0.                \tag{1}
+\end{equation}
+Let $H=(N/2)W-\bar f\ge0$ be the averaged four-dimensional
+defect. By Lemma~\ref{lem:signed} and the Hodge interpretation
+of $P_0$ on each projected four-plane,
+\begin{equation}
+ 6\alpha_0s_0\ge 12N\alpha_0 p_0-4H.                                    \tag{2}
+\end{equation}
+The ratios we need are
+\[
+\begin{array}{c|c|c|c|c}
+ d&\text{sector dimensions on }V_d^{\otimes2}
+    &\alpha_0&\alpha_1&\alpha_2\\ \hline
+4&(1,20,15)&1&1&1\\
+5&(5,50,45)&1/5&2/5&1/3\\
+6&(15,105,105)&1/15&4/21&1/7
+\end{array}
+\]
+These dimensions follow by counting exterior-fourth tensors
+and the symmetric and antisymmetric parts of a space of
+dimension $\binom d2$.
+
+\begin{theorem}
+The channel $\Lambda_5$ has
+$\nu_2(\Lambda_5\otimes\Omega)^2=\nu_2(\Omega)^2/2$
+for arbitrary companion $\Omega$. Consequently
+$E_F(\alpha_5^{\otimes n})=n$ at every $n$ and
+$E_C(\alpha_5)=1$ ebit, where $\alpha_5$ is the normalized
+antisymmetric projector. The same finite-copy equality holds
+for any mixed product of $\alpha_4$ and $\alpha_5$, with
+$n$ the number of factors.
+\end{theorem}
+\begin{proof}
+In dimension five, (1) and (2) give
+\[
+ F=\tfrac54NW-\tfrac52 H-\tfrac12 s_0
+       \le \tfrac54 NW-\tfrac56H\le\tfrac12N,
+\]
+since $s_0\ge2Np_0-(10/3)H$ and $W\le2/5$.
+A simple wedge product achieves the upper bound. Convexity and
+iteration give the pure tensor purity bounds; the entropy
+bound and the simple wedge product ensembles give the formation
+equalities. Regularization gives the stated LOCC cost \cite{HHT}.
+\end{proof}
+
+\section{Finite tensor powers in higher dimensions}
+\begin{theorem}
+For $d\ge6$, set
+$R_d=10(d-2)(d-3)/(d(d+1))$. If
+$\nu_2(\Omega)^2\ge(2R_d-5)/(R_d+5)$, then
+$\nu_2(\Lambda_d\otimes\Omega)^2=\nu_2(\Omega)^2/2$.
+This proves $E_F(\alpha_d^{\otimes n})=n$ for $n$ up to
+$4,3,2,2$ at $d=6,7,8,9$, respectively. Factors of dimensions
+four and five can additionally be adjoined, with one ebit of
+formation per added factor.
+\end{theorem}
+\begin{proof}
+If $s_0\ge0$, (1) and $W\le\alpha_1$ imply $F\le N/2$.
+For $s_0<0$ use (2) to bound
+$H\ge 3\alpha_0 Np_0-\tfrac32\alpha_0s_0$, giving
+\[
+ \alpha_1 F\le\tfrac12N W-3\alpha_0Np_0+
+                     (\alpha_1-\tfrac52\alpha_0)p_0.
+\]
+Here $|s_0|\le p_0$ and $\alpha_1/\alpha_0=R_d>5/2$:
+$\dim[2,2]=d^2(d^2-1)/12$, whereas the exterior sector has
+dimension $\binom d4$. Also $\alpha_2\le\alpha_1$, using
+$\dim[2,1,1]=\binom{\binom d2}{2}$.
+Insert $W=\alpha_1-(\alpha_1-\alpha_0)p_0
+-(\alpha_1-\alpha_2)p_2$; the coefficient of $p_0$ is nonpositive
+under the stated threshold, and that of $p_2$ is already nonpositive.
+This proves the norm upper bound, with equality on a product
+with a simple wedge. The thresholds for $d=6,7,8,9$ are
+$1/11,1/4,4/11,13/29$, respectively. The single-site
+squared norm $1/2$ follows from the equal pairs of singular values of
+a skew matrix. Iterate until the companion falls below the threshold.
+The entropy lower bound and simple-wedge decomposition give
+formation as before. The unrestricted companion theorems give
+the statement about dimensions four and five.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Four} X. Wang, \emph{Exact entanglement cost of the four-dimensional antisymmetric state},
+December 2026,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.0.0}{v1.0.0}.
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+\emph{Entanglement of the Antisymmetric State},
+Commun. Math. Phys. 311 (2012), 397--422.
+\href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{HHT} P. Hayden, M. Horodecki and B. Terhal,
+\emph{The asymptotic entanglement cost of preparing a quantum state},
+J. Phys. A 34 (2001), 6891--6898.
+\href{https://arxiv.org/abs/quant-ph/0008134}{arXiv:quant-ph/0008134}.
+\end{thebibliography}
+\end{document}

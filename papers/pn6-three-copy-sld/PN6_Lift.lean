@@ -229,6 +229,82 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
     nlinarith
 
 
+
+/-- Embed a support vector into the left summand of a support/complement space. -/
+def supportEmbed {s c : Type*} (v : m → s → ℝ) :
+    m → (s ⊕ c) → ℝ :=
+  fun i => Sum.elim (v i) (fun _ => 0)
+
+/-- Embed a Douglas-lift column into the orthogonal complement summand. -/
+def complementEmbed {s c : Type*} (k : m → c → ℝ) :
+    m → (s ⊕ c) → ℝ :=
+  fun i => Sum.elim (fun _ => 0) (k i)
+
+/-- The full rank-one vector for the symmetric sign-paired measurement. -/
+def fullMeasurementVector {s c : Type*} (t : ℝ)
+    (v : m → s → ℝ) (k : m → c → ℝ) :
+    m → (s ⊕ c) → ℝ :=
+  fun i x => match x with
+    | Sum.inl a => t * v i a
+    | Sum.inr b => k i b
+
+/-- A contraction on the complement, together with a sufficiently small
+support scaling, gives a genuine finite POVM on the full direct-sum space.
+The plus/minus effects are positive and the residual effect is positive. -/
+theorem exists_paired_POVM_from_complement_contraction
+    {s c : Type*} [Fintype s] [Fintype c] [DecidableEq s] [DecidableEq c]
+    (v : m → s → ℝ) (k : m → c → ℝ)
+    (hK : (1 - ∑ i, Matrix.vecMulVec (k i) (k i) : Matrix c c ℝ).PosSemidef) :
+    ∃ t : ℝ, 0 < t ∧
+      (∀ i sign, (pairedEffect (supportEmbed (fun i j => t * v i j))
+        (complementEmbed k) i sign).PosSemidef) ∧
+      (residualEffect (supportEmbed (fun i j => t * v i j))
+        (complementEmbed k)).PosSemidef ∧
+      pairedTotal (supportEmbed (fun i j => t * v i j))
+        (complementEmbed k) +
+      residualEffect (supportEmbed (fun i j => t * v i j))
+        (complementEmbed k) = 1 := by
+  obtain ⟨t, ht, hS⟩ := exists_scaled_support_residual v
+  let A : Matrix s s ℝ :=
+    1 - ∑ i, Matrix.vecMulVec (fun j => t * v i j) (fun j => t * v i j)
+  let D : Matrix c c ℝ := 1 - ∑ i, Matrix.vecMulVec (k i) (k i)
+  let a : m → (s ⊕ c) → ℝ := supportEmbed (fun i j => t * v i j)
+  let b : m → (s ⊕ c) → ℝ := complementEmbed k
+  let w : m → (s ⊕ c) → ℝ := fullMeasurementVector t v k
+  have hA : A.PosDef := by simpa [A] using hS
+  have hD : D.PosSemidef := by simpa [D] using hK
+  have hBlock : (Matrix.fromBlocks A (0 : Matrix s c ℝ)
+      (0 : Matrix c s ℝ) D).PosSemidef := by
+    letI : Invertible A := hA.isUnit.invertible
+    rw [Matrix.PosSemidef.fromBlocks₁₁ (B := (0 : Matrix s c ℝ)) D hA]
+    simpa using hD
+  have hOuter :
+      (∑ i, (Matrix.vecMulVec (a i) (a i) +
+        Matrix.vecMulVec (b i) (b i))) =
+      ∑ i, Matrix.vecMulVec (w i) (w i) := by
+    ext x y
+    cases x <;> cases y <;>
+      simp [a, b, w, supportEmbed, complementEmbed, fullMeasurementVector,
+        Matrix.vecMulVec, Matrix.fromBlocks]
+  have hBlockEq :
+      (1 - ∑ i, Matrix.vecMulVec (w i) (w i) : Matrix (s ⊕ c) (s ⊕ c) ℝ) =
+      Matrix.fromBlocks A (0 : Matrix s c ℝ) (0 : Matrix c s ℝ) D := by
+    ext x y
+    cases x <;> cases y <;>
+      simp [A, D, w, fullMeasurementVector, Matrix.vecMulVec, Matrix.fromBlocks]
+  have hFull :
+      (1 - ∑ i, Matrix.vecMulVec (w i) (w i) : Matrix (s ⊕ c) (s ⊕ c) ℝ).PosSemidef := by
+    rw [hBlockEq]
+    exact hBlock
+  have hEffects :
+      (1 - ∑ i, (Matrix.vecMulVec (a i) (a i) +
+        Matrix.vecMulVec (b i) (b i)) :
+        Matrix (s ⊕ c) (s ⊕ c) ℝ).PosSemidef := by
+    rw [hOuter]
+    exact hFull
+  have hPOVM := pairedPOVM_complete a b hEffects
+  exact ⟨t, ht, hPOVM.1, hPOVM.2.1, hPOVM.2.2⟩
+
 end
 
 end FiniteMeasurement

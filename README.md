@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**199 research paper directories · 44 independent formalizations · 243 indexed projects**
+**200 research paper directories · 44 independent formalizations · 244 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -327,6 +327,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
 | [Sharp low-trace spectral bound for the $5 \times 5$ SNIEP](papers/sniep-5x5-sharp-low-trace-bound/) | 🟡 Provisional first exact sharp bound $4(\lambda_1 - S)\lambda_3^2 + 2\lambda_1(\lambda_1 - 2S)\lambda_3 - \lambda_1^2(\lambda_1 - S) \le 0$ for all $S = \operatorname{tr}(A) \in [0, \frac{1}{2}\lambda_1)$, attained by a unique 1-loop mirror-symmetric weighted $C_5$ family; strictly improves Jin–Ke–Sui (2026) to 100% sharpness and unifies Spector (2011) with Loewy–Spector (2017) | — | [Lean 4.33.1 verified core (46 audited theorems, 0 sorry, local build: Prop. 2.1, kernel 1024-graph classification, P₅/C₅ rank bounds, Lemmas 4.1–4.2, Thm. 1.1 closure)](papers/sniep-5x5-sharp-low-trace-bound/lean/README.md) + analytic proof (`paper.tex`) & SymPy/NumPy verification (`verify_sniep5.py`) | 🐦‍🔥 **O** |
+
+### Probability and risk theory (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [MO 217457 — Exact Bernoulli determinant laws](papers/mo217457-bernoulli-geometric-determinants/) | 🟡 Provisional first exact geometric law for the three-seasonal independent Bernoulli recurrence, including the companion determinant. The original unrestricted refutation and general independent weak monotonicity are prior (Left to Solve PR #28432); the 2022 homogeneous Bernoulli result is a different model. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo217457-bernoulli-geometric-determinants-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo217457-bernoulli-geometric-determinants-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo217457-bernoulli-geometric-determinants-lean.yml) Lean 4.36.0 formalizes the counterexamples and full Bernoulli theorem; generating functions and two low-order difference identities remain outside Lean. | 🥚 Pending |
 
 ### Analysis and inequalities (4)
 

@@ -441,3 +441,6 @@ The supplied Lean document reports Lean 4.36.0, 16 theorems, zero `sorry`, zero 
 - [All-dimensional exact antisymmetric endpoint](papers/antisymmetric-ququart-exact-cost/all-dimensions/PRIORITY.md): the normalized antisymmetric projector has asymptotic LOCC cost one ebit for every local dimension. This closes the Christandl–Schuch–Winter endpoint question, not the general Werner-state or distillation questions. Priority provisional.
 
 - [Exponential strong-converse LOCC irreversibility](papers/antisymmetric-ququart-exact-cost/strong-converse/PRIORITY.md): formation threshold one ebit, distillation threshold strictly less than one, and half-bit large-dimension regularized relative entropy limit. Priority provisional.
+
+
+- [MO 217457 — Exact Bernoulli determinant laws for the three-seasonal recurrence](papers/mo217457-bernoulli-geometric-determinants/PRIORITY.md): proof priority 🟡 provisional for the exact independent-Bernoulli geometric law and companion determinant; Lean priority 🟡 provisional for that exact theorem. The original unrestricted refutation and general independent weak monotonicity are prior (Left to Solve PR #28432). Generating functions and two low-order difference identities are not formalized.

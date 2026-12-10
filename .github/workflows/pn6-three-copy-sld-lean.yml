@@ -34,8 +34,7 @@ jobs:
           lake exe cache get
       - name: Reject unfinished proofs and unsafe declarations
         run: |
-          if grep -En '^[[:space:]]*(axiom|opaque|unsafe|sorry|admit|native_decide)\\b|:=.*\\b(sorry|admit)\\b' \\
-            PN6_Three_Copy_SLD.lean PN6_Bridge.lean PN6_RatBasic.lean PN6.lean; then
+          if grep -En '^[[:space:]]*(axiom|opaque|unsafe|sorry|admit|native_decide)([[:space:]]|$)|:=.*(sorry|admit)' PN6_Three_Copy_SLD.lean PN6_Bridge.lean PN6_RatBasic.lean PN6.lean; then
             exit 1
           fi
       - name: Build all PN6 Lean modules

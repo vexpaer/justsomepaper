@@ -26,6 +26,6 @@ For the normalized projector `alpha_4` onto the antisymmetric subspace of two fo
 
 The proof is a strong maximal-output 2-norm theorem for a channel with a signed transpose in its Hilbert–Schmidt Gram map. It also yields arbitrary-companion output 2-norm multiplicativity for polarized Werner–Holevo channels and all-power operator-norm multiplicativity for arbitrary products in the high-polarization regime `x_i >= 1/d_i`. The original v1.0.0 did not determine the exact costs in local dimensions at least five. The later supplements settle the antisymmetric endpoint but not the general Werner-state question.
 
-Analytic proof with exact supporting replay and a [standalone Lean 4.33.1 core-backbone formalization](lean/README.md) covering v1.0.0–v1.7.0 (9 library modules, 270 theorems, 105 axiom-audited, 0 sorry; Hilbert-space/analytic bridges remain in the manuscripts). To replay Python checks:
+Analytic proof with exact supporting replay and a [standalone Lean 4.33.1 core-backbone formalization](lean/README.md) covering v1.0.0–v1.10.0 (12 library modules, 314 theorems, 132 axiom-audited, 0 sorry; Hilbert-space/analytic bridges remain in the manuscripts). To replay Python checks:
 `python -m pip install sympy==1.14.0`, then `python verify_exact_cost.py`.
 Verify the package with `sha256sum -c SHA256SUMS`. See [O.W.L. assessment](RATING.md).

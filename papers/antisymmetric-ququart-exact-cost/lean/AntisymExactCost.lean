@@ -7,11 +7,14 @@ import AntisymExactCost.MinimumCostLocus
 import AntisymExactCost.MixedWernerEndpoint
 import AntisymExactCost.CoherentTypeCorrection
 import AntisymExactCost.TwoIsotropicAdditivity
+import AntisymExactCost.SymmetryThresholdCost
+import AntisymExactCost.IsotropicExponentialConverse
+import AntisymExactCost.OrthogonalTwirlConverse
 
 /-!
-# Exact Antisymmetric Entanglement Cost, Coherent Type Correction & Two-Isotropic Additivity (v1.0.0–v1.7.0)
+# Exact Antisymmetric Entanglement Cost, Threshold Extraction & Exponential Strong Converses (v1.0.0–v1.10.0)
 
-Standalone, zero-Mathlib Lean 4.33.1 formalization of the eight-part paper series in
+Standalone, zero-Mathlib Lean 4.33.1 formalization of the eleven-part paper series in
 `papers/antisymmetric-ququart-exact-cost/`:
 
 * `AntisymExactCost.RatBasic`: self-contained `OrderedField`, `Q`, `fsum`, Cauchy–Schwarz,
@@ -52,4 +55,16 @@ Standalone, zero-Mathlib Lean 4.33.1 formalization of the eight-part paper serie
   rearrangement inequality on `Fin n` for all `n`, exact `(3, 4, 5)` rotation gap
   `288(λ_i - λ_j)²/625`, diagonal conditional fidelity identity, Theorem 1 formation
   additivity assembly, and sharp two-factor tracial log-Sobolev tensorization.
+* `AntisymExactCost.SymmetryThresholdCost`: v1.8.0 (`symmetry-threshold-cost/`) isotropic
+  and Werner compressed-branch concurrence bounds, convexity chord & completeness summation,
+  exact two-plane attainment, symbolic all-`d ≥ 2` separability threshold constants &
+  `(d + 1) / (3 (d - 1))` ratio, and fixed-copy leading formation coefficients.
+* `AntisymExactCost.IsotropicExponentialConverse`: v1.9.0 (`isotropic-exponential-strong-converse/`)
+  supporting-line defect & unnormalized intercept, exact scalar Dirichlet-form comparison
+  (`q = 2, 4, 6, 8`), hypercontractive derivative cancellation, Schmidt-number test witness
+  and strict negative exponent, hyperbolic stationary point, and Bell-diagonal range.
+* `AntisymExactCost.OrthogonalTwirlConverse`: v1.10.0 (`orthogonal-twirl-strong-converse/`)
+  interior-replacement simplex positivity, exponent-change curve identities & Cauchy-strip
+  derivative bound without positivity, universal rate-exponent theorem for all `margin > 0`
+  and `M > 0`, and two-qubit strong-superadditivity linear witness assembly.
 -/

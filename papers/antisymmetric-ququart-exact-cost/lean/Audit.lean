@@ -3,7 +3,7 @@ import AntisymExactCost
 /-!
 # Axiom Audit for `AntisymExactCost`
 
-Verifies that every main theorem across v1.0.0–v1.7.0 depends strictly on standard
+Verifies that every main theorem across v1.0.0–v1.10.0 depends strictly on standard
 Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms at all,
 with zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), and zero custom axioms.
 -/
@@ -128,3 +128,36 @@ with zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), and zero custom
 #print axioms AntisymExactCost.weighted_energy_rearrangement
 #print axioms AntisymExactCost.two_factor_log_sobolev_tensorization
 #print axioms AntisymExactCost.two_factor_log_sobolev_sharp_product
+
+-- v1.8.0: Optimal One-Copy Qubit Extraction and Formation at the Isotropic and Werner Separability Thresholds
+#print axioms AntisymExactCost.iso_compressed_raw_concurrence
+#print axioms AntisymExactCost.iso_normalized_concurrence_le
+#print axioms AntisymExactCost.werner_z_sq_lower
+#print axioms AntisymExactCost.werner_compressed_raw_concurrence
+#print axioms AntisymExactCost.werner_normalized_concurrence_le
+#print axioms AntisymExactCost.convex_zero_chord_bound
+#print axioms AntisymExactCost.extraction_completeness_sum
+#print axioms AntisymExactCost.two_plane_attainment_weight
+#print axioms AntisymExactCost.iso_threshold_exact_constants
+#print axioms AntisymExactCost.fixed_copy_isotropic_coeff
+#print axioms AntisymExactCost.fixed_copy_werner_coeff
+#print axioms AntisymExactCost.werner_seed_antisym_excess
+
+-- v1.9.0: An Exponential Strong Converse for Every Isotropic Entanglement Dilution Problem
+#print axioms AntisymExactCost.supporting_line_defect_and_intercept
+#print axioms AntisymExactCost.kpow_sub_factor
+#print axioms AntisymExactCost.sym_monomial_pair_antitone
+#print axioms AntisymExactCost.scalar_dirichlet_q2468
+#print axioms AntisymExactCost.hypercontractive_derivative_bound
+#print axioms AntisymExactCost.schmidt_test_witness_y
+#print axioms AntisymExactCost.schmidt_test_exponent_negative
+#print axioms AntisymExactCost.hyperbolic_exponent_stationary
+#print axioms AntisymExactCost.bell_diagonal_concurrence_range
+#print axioms AntisymExactCost.binary_test_trace_distance_lower
+
+-- v1.10.0: Exponential Strong Converses for Entanglement Dilution under Orthogonal Local Twirls
+#print axioms AntisymExactCost.interior_replacement_simplex
+#print axioms AntisymExactCost.exponent_curve_identities
+#print axioms AntisymExactCost.cauchy_strip_derivative_bound
+#print axioms AntisymExactCost.orthogonal_test_exponent_universal
+#print axioms AntisymExactCost.strong_superadditivity_linear_witness

@@ -1,14 +1,17 @@
-✔ [2/12] Built AntisymExactCost.RatBasic (2.3s)
-✔ [3/12] Built AntisymExactCost.SignedGramTheorem (1.7s)
-✔ [4/12] Built AntisymExactCost.HodgeCliffordQuquart (28s)
-✔ [5/12] Built AntisymExactCost.StrongConverseAndLimit (798ms)
-✔ [6/12] Built AntisymExactCost.FiveAndAllDimensions (2.7s)
-✔ [7/12] Built AntisymExactCost.MinimumCostLocus (4.2s)
-✔ [8/12] Built AntisymExactCost.MixedWernerEndpoint (2.4s)
-✔ [9/12] Built AntisymExactCost.CoherentTypeCorrection (3.1s)
-✔ [10/12] Built AntisymExactCost.TwoIsotropicAdditivity (1.2s)
-✔ [11/12] Built AntisymExactCost (506ms)
-Build completed successfully (12 jobs).
+✔ [2/15] Built AntisymExactCost.RatBasic (2.5s)
+✔ [3/15] Built AntisymExactCost.SignedGramTheorem (1.8s)
+✔ [4/15] Built AntisymExactCost.HodgeCliffordQuquart (27s)
+✔ [5/15] Built AntisymExactCost.StrongConverseAndLimit (1.4s)
+✔ [6/15] Built AntisymExactCost.FiveAndAllDimensions (3.4s)
+✔ [7/15] Built AntisymExactCost.MinimumCostLocus (6.6s)
+✔ [8/15] Built AntisymExactCost.MixedWernerEndpoint (3.4s)
+✔ [9/15] Built AntisymExactCost.CoherentTypeCorrection (3.0s)
+✔ [10/15] Built AntisymExactCost.TwoIsotropicAdditivity (2.7s)
+✔ [11/15] Built AntisymExactCost.SymmetryThresholdCost (4.4s)
+✔ [12/15] Built AntisymExactCost.OrthogonalTwirlConverse (2.6s)
+✔ [13/15] Built AntisymExactCost.IsotropicExponentialConverse (4.4s)
+✔ [14/15] Built AntisymExactCost (224ms)
+Build completed successfully (15 jobs).
 === AUDIT ===
 'AntisymExactCost.hodgeV_skew' depends on axioms: [propext, Quot.sound]
 'AntisymExactCost.hodgeV_orthonormal' depends on axioms: [propext]
@@ -115,3 +118,30 @@ Build completed successfully (12 jobs).
 'AntisymExactCost.weighted_energy_rearrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntisymExactCost.two_factor_log_sobolev_tensorization' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntisymExactCost.two_factor_log_sobolev_sharp_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.iso_compressed_raw_concurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.iso_normalized_concurrence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.werner_z_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.werner_compressed_raw_concurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.werner_normalized_concurrence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.convex_zero_chord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.extraction_completeness_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_plane_attainment_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.iso_threshold_exact_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.fixed_copy_isotropic_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.fixed_copy_werner_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.werner_seed_antisym_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.supporting_line_defect_and_intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.kpow_sub_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.sym_monomial_pair_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.scalar_dirichlet_q2468' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.hypercontractive_derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.schmidt_test_witness_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.schmidt_test_exponent_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.hyperbolic_exponent_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.bell_diagonal_concurrence_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.binary_test_trace_distance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.interior_replacement_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.exponent_curve_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.cauchy_strip_derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.orthogonal_test_exponent_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.strong_superadditivity_linear_witness' does not depend on any axioms

@@ -25,7 +25,9 @@ between a Bernoulli law on coordinate subgroups and its size tilt,
 then balances subgroup orders by sampling cosets. For correlated
 dephasing we give tensor-multiplicative downset bounds, exact rates in
 associated and several non-associated families, and an unbounded
-separation of exact LOCC from PPT cost. We also determine the exact
+separation of exact LOCC from PPT cost. In addition, a Perron-radius formula
+gives the regularized exact cost of every coherence-number-two
+state, including arbitrary phases and nonuniform populations. We also determine the exact
 rank-five and rank-seven thresholds and complete the full two-copy
 Schmidt-number staircase for isotropic qutrits.
 Separately, we correct the two-copy rank-three threshold predicted by
@@ -425,6 +427,216 @@ $\varnothing,\{1,2,3\},\{4,5,6\},\{1,4\}$. Enumerating the
 downsets gives $L_-=21/4$ and $L_+=17/3$; the exact cost in such
 cases is not settled by these bounds.
 
+
+\section{Exact costs for all coherence-number-two states}
+\label{sec:radius}
+We now permit arbitrary complex phases and arbitrary nonzero
+diagonal entries. For a positive semidefinite matrix $K$, discard
+coordinates with $K_{ii}=0$ (their rows and columns vanish). Define
+\[
+ B(K)_{ij}=\frac{|K_{ij}|}{\sqrt{K_{ii}K_{jj}}},\qquad
+ \Lambda(K)=\rho(B(K)),
+\]
+where the absolute values are entrywise and $\rho(B)$ is the spectral
+radius. For a nonzero matrix $K$, $\Lambda(K)\ge1$.
+
+\begin{theorem}[The tensor-power cost of factor width two]
+\label{thm:spectral}
+For every such complex $K$, $\operatorname{fw}(K)\ge\Lambda(K)$,
+and $\operatorname{fw}(K)\le2$ if and only if $\Lambda(K)\le2$.
+For an arbitrary family $K_i$ of factor width at most two, the
+whole-ebit cost of exactly preparing the associated maximally
+correlated state with coefficient matrix $\bigotimes_i K_i$
+(normalized to trace one) is
+\[
+ \left\lceil\sum_i \log_2\Lambda(K_i)\right\rceil .
+\]
+In particular, the exact regularized coherence cost under incoherent
+operations, and the exact regularized LOCC cost of the associated
+maximally correlated state, both equal $\log_2\Lambda(K)$.
+The products and bounds are about factor width, not arbitrary
+bipartite states of Schmidt number two.
+\end{theorem}
+\begin{proof}
+Positive invertible diagonal congruences and scalar multiplication
+preserve factor width in both directions, by rescaling each
+decomposition vector. For any nonnegative diagonal $D$, a
+width-$k$ decomposition implies
+$\sum_{i,j}|(DKD)_{ij}|\le k\Tr(DKD)$:
+apply the triangle inequality and then the support-size
+Cauchy--Schwarz inequality to each rescaled vector. The ratio of
+entrywise absolute sum to trace, optimized over such $D$, is
+$\Lambda(K)$. Indeed it is the Rayleigh quotient of $B(K)$ at the
+vector with entries $D_{ii}\sqrt{K_{ii}}$. A nonnegative vector
+attains the top eigenvalue. Also
+$B(K\otimes K')=B(K)\otimes B(K')$, so the lower bound is
+multiplicative even without a width-two assumption.
+
+For the upper bound, first take a connected block of the graph
+$|K_{ij}|>0$, and write $v>0$ for the Perron eigenvector of $B(K)$.
+Conjugate by the diagonal $D_{ii}=v_i/\sqrt{K_{ii}}$ and normalize
+to trace one to obtain a matrix $K'$. Then writing $t=\Lambda(K)-1$,
+\[
+ \sum_{j\ne i}|K'_{ij}|=tK'_{ii}\quad\text{for every }i .
+\]
+If $0<t\le1$, sample the edge $i<j$ with probability
+$2|K'_{ij}|/t$ and embed the two coordinates of the qubit state
+$\eta_t=\tfrac12\bigl(\begin{smallmatrix}1&t\\ t&1\end{smallmatrix}\bigr)$
+on the two endpoints, with a phase matching $K'_{ij}$.
+The probabilities sum to one; each off-diagonal entry is matched
+exactly, and the diagonal entries agree by row balance.
+For $t=0$ the state is diagonal. In each case, the map is a
+mixture of incoherent embeddings or fixed basis-state preparations,
+which do not increase the support size of any pure component. For
+disconnected support, perform this construction in each component,
+selecting a block with its trace weight, and obtain the same
+representation from the single input $\eta_{\Lambda(K)-1}$ by
+locally reducing its off-diagonal parameter to that of each block
+using a phase flip with the appropriate probability. Factor width
+is unchanged by the inverse diagonal scaling, used on the final
+decomposition; we do not assume that nonunitary filtering is a
+reversible deterministic physical operation.
+
+This construction proves width at most two whenever $\Lambda(K)\le2$.
+Apply these maps coordinatewise to the virtual product of qubit
+states, then undo the positive diagonal scalings in its decomposition.
+By Theorem~\ref{thm:divisible}, a power of two $2^q$ suffices for
+this virtual factor width precisely when it is at least
+$\prod_i(1+t_i)=\prod_i\Lambda(K_i)$. The multiplicative lower
+bound matches. For the incoherent interpretation, a uniform
+coherent state on $k$ coordinates prepares any pure state of
+support at most $k$ by incoherent operations via pure-state
+majorization, and can therefore prepare a width-$k$ ensemble
+exactly. Conversely support size cannot increase in each
+incoherent Kraus branch \cite{YC}. The analogous statement for
+the maximally correlated embedding follows from pure Schmidt
+rank and LOCC. Taking tensor powers gives the stated rates.
+\end{proof}
+
+The one-copy equivalence is the classical width-two or
+scaled-diagonal-dominance criterion \cite{BCPT,SN}; the new points
+are the common qubit for all edges and the exact tensor-power
+resource law. In particular:
+\begin{itemize}
+\item The phase matrix $\omega_{d,r}=(1-r)I/d+rJ/d$ is positive
+for $-1/(d-1)\le r\le1$. If $r\le0$, its normalized absolute
+matrix has radius $1+(d-1)|r|\le2$. Together with the nonnegative
+case from Section~\ref{sec:balancing}, this gives
+$\log_2(1+(d-1)|r|)$ for the regularized exact coherence cost on
+the whole physical interval. At negative $r$ the resource is the
+coherence state or its maximally correlated lift, not the isotropic
+state in its separable range.
+\item For a circulant dephasing channel with positive semidefinite
+phase matrix $(g(x-y))_{x,y}$, $g(0)=1$, and
+$\sum_{h\ne0}|g(h)|\le1$, the exact regularized LOCC simulation
+cost is $\log_2\sum_h|g(h)|$. The Choi matrix has constant absolute
+row sum and the same Weyl covariance used above. Signs or complex
+phases around cycles need not be consistent.
+\end{itemize}
+
+\begin{corollary}[An exact finite-rank equivalence on bipartite graphs]
+Suppose a connected width-two matrix $K$ has bipartite off-diagonal
+support and its edge phases can be removed by conjugating by a
+diagonal unitary. Then $K$ and $\eta_{\Lambda(K)-1}$ have identical
+factor widths in all tensor products with other such matrices,
+including at non-power-of-two budgets. In particular this applies
+to tree support with arbitrary phases. If $0<t=\Lambda(K)-1<1$,
+these graph and phase conditions are also necessary for a
+nonzero-probability incoherent operation taking $K$ to $\eta_t$.
+At $t=1$, such a conversion to a coherent pure qubit is possible
+if and only if $K$ is singular on its positive diagonal support.
+\end{corollary}
+\begin{proof}
+At $t=0$ both states are diagonal and the equivalence is trivial.
+Otherwise use the normalized balanced matrix $K'$ in the theorem and
+gauge its edge entries real and nonnegative. The total diagonal
+weight on each side of the bipartition is $1/2$: summing the
+balance identity over either side gives the same total cross-edge
+weight. Map every coordinate on each side to the corresponding
+one of two output coordinates, with coefficient one. There are
+no edges within either side, and the cross entries sum to $t/2$,
+so the compressed matrix is $\eta_t$. After scalar rescaling the
+map is a valid incoherent Kraus branch. Both this map and the
+opposite edge-mixture construction with diagonal congruence
+preserve upper bounds on factor width, and can be applied on
+distinct tensor factors. A tree permits phase gauging by
+choosing the phase recursively from one root.
+
+For necessity, evaluate an incoherent branch on the balanced edge
+ensemble. Each column of its Kraus matrix has at most one
+nonzero entry. On a two-coordinate edge, a nonzero output has
+absolute off-diagonal entry at most $t/2$ times its trace.
+If the endpoint columns map to different output coordinates,
+this is $2|a_i a_j|\le |a_i|^2+|a_j|^2$ for their amplitudes.
+If either is zero or both map to the same coordinate, the
+off-diagonal entry vanishes. Because $t<1$, the input qubit on
+each edge is positive definite, so the trace can vanish only if
+both columns are zero. An operation with total normalized
+output $\eta_t$ must attain equality on every nonzero branch
+and edge, and the cross-entry phases must agree. One nonzero
+column in a connected support graph therefore forces all columns
+in that branch to have the same nonzero magnitude, endpoints
+of every edge to go to different sides, and their phases to
+gauge all cross entries to the same phase. This is the asserted
+bipartition and gauge condition.
+
+At $t=1$ the edge ensemble consists of pure equal-magnitude edge
+vectors. A nonzero kernel vector is orthogonal to every edge seed.
+Connectivity then forces it to have nonzero entries of equal
+modulus, with relative phases gauging all off-diagonal entries
+negative. Such a gauge conversely puts the all-ones vector in
+the kernel. After gauging, divide the vertices into two nonempty
+classes and coherently sum within each class. Every within-class
+edge seed vanishes, whereas every cross edge becomes the same pure
+qubit up to phase and scale. A cross edge exists by connectivity.
+If $K$ is nonsingular, the rank of $AKA^*$ equals the rank of
+the Kraus matrix $A$. A rank-one incoherent Kraus matrix has
+output supported in a single basis coordinate, so no nonzero
+branch can yield a coherent pure qubit. Since an ensemble of a
+pure state consists only of proportional vectors, this also rules
+out multiple successful branches.
+\end{proof}
+
+\paragraph{Exact IO versus DIO.}
+The known DIO (dephasing-covariant incoherent operations) exact
+cost is $\log_2\lambda_{\max}(C)$, where
+$C_{ij}=K_{ij}/\sqrt{K_{ii}K_{jj}}$ \cite[Appendix B.2(a)]{RNBG}.
+On a connected support graph this equals the IO rate in
+Theorem~\ref{thm:spectral} if and only if the phases of $C$ can
+be gauged nonnegative. In fact a top unit eigenvector $z$ of $C$
+satisfies
+$z^*Cz\le |z|^{\mathsf T}B(K)|z|\le\Lambda(K)$.
+Equality forces $|z|$ to be the strictly positive Perron direction
+and forces equality of phase in every summand. This is exactly the
+gauge condition, which conversely makes $C$ unitarily similar
+to $B(K)$. For instance at $r=-1/(d-1)$ the IO rate is one
+coherent bit and the prior DIO formula gives $\log_2(d/(d-1))$.
+The separation applies also to positive definite negative-$r$
+states whenever $d\ge3$ and $r<0$ in the allowed open interval.
+
+The diagonal-scaling invariance also gives a full-coefficient-rank
+state example of instability at a separable limit in arbitrary
+dimension. For a strictly positive probability vector $p$ and
+$0<r<1$, put
+\[
+ K_p=(1-r)\diag(p)+r\sqrt p\sqrt p^{\mathsf T}.
+\]
+Its maximally correlated state has exact LOCC cost
+$\log_2(1+(d-1)r)$, since $K_p$ is diagonally congruent to
+$\omega_{d,r}$. Its exact PPT-preserving cost, by the diagonal
+absolute partial transpose argument of Section~\ref{sec:correlated},
+is
+$\log_2\bigl(1+r[(\sum_i\sqrt{p_i})^2-1]\bigr)$.
+If $p_1=1-\epsilon$, the half trace distance of the state to the
+pure product at coordinate one is at most
+$(1-r)\epsilon+r\sqrt\epsilon$, by the displayed convex
+decomposition. Taking $p_i=\epsilon/(d-1)$ for $i>1$,
+$\epsilon=d^{-3}$, and $r$ fixed gives a sequence arbitrarily
+close to separable with PPT cost tending to zero and exact LOCC
+cost diverging. Ordinary vanishing-error LOCC cost is at most
+$rH(p)$ by sampling the displayed ensemble and using pure-state
+dilution on its typical pure subblocks, so this ordinary cost
+also tends to zero on that sequence.
 
 \section{The two-qutrit Schmidt-number staircase}
 \label{sec:qutrit-five}
@@ -847,6 +1059,9 @@ All low-bin probabilities have positive interval lower endpoints. The finite cer
 \begin{thebibliography}{9}
 \bibitem{WWexact} X. Wang and M. M. Wilde, \emph{Exact entanglement cost of quantum states and channels under PPT-preserving operations}, Phys. Rev. A 107, 012429 (2023), \href{https://arxiv.org/abs/1809.09592}{arXiv:1809.09592}.
 \bibitem{WildeEC} M. M. Wilde, \emph{Entanglement cost and quantum channel simulation}, Phys. Rev. A 98, 042338 (2018), \href{https://arxiv.org/abs/1807.11939}{arXiv:1807.11939}.
+\bibitem{BCPT} E. G. Boman, D. Chen, O. Parekh, and S. Toledo, \emph{On factor width and symmetric H-matrices}, Linear Algebra Appl. 405, 239--248 (2005), \href{https://doi.org/10.1016/j.laa.2005.03.029}{doi:10.1016/j.laa.2005.03.029}.
+\bibitem{SN} S. Singh and I. Nechita, \emph{The PPT-squared conjecture holds for all Choi-type maps}, Ann. Henri Poincaré 23, 3311--3329 (2022), \href{https://doi.org/10.1007/s00023-022-01166-0}{doi:10.1007/s00023-022-01166-0}.
+\bibitem{RNBG} B. Regula, V. Narasimhachar, F. Buscemi, and M. Gu, \emph{Coherence manipulation with dephasing-covariant operations}, Phys. Rev. Research 2, 013109 (2020), \href{https://arxiv.org/abs/1907.08606}{arXiv:1907.08606}.
 \bibitem{TH} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301 (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
 \bibitem{Zhu} X. Zhu, \emph{Quantum Entanglement with Geometric Measures}, Ph.D. thesis, Hong Kong University of Science and Technology (2025). \href{https://repository.hkust.edu.hk/ir/bitstream/1783.1-152294/1/1783.1-152294.pdf\#page=123}{Chapter 6, p.~110}.
 \bibitem{YC} Q. Yue and E. Chitambar, \emph{The zero-error entanglement cost is highly non-additive}, J. Math. Phys. 60, 112204 (2019). \href{https://arxiv.org/abs/1808.10516}{arXiv:1808.10516}.

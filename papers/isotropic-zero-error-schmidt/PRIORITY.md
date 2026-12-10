@@ -1,5 +1,11 @@
 # Priority and scope (2026-12-10)
 
+## v2.2.0: all coherence-number-two states
+
+- The width-two comparison-matrix characterization is prior: [Boman–Chen–Parekh–Toledo (2005)](https://doi.org/10.1016/j.laa.2005.03.029) and [Singh–Nechita (2022)](https://doi.org/10.1007/s00023-022-01166-0) for the complex formulation. [Yue–Chitambar (2019)](https://arxiv.org/abs/1808.10516) establish the operational exact coherence/Schmidt-number correspondence and exhibit nonmultiplicativity. Our exact tensor-power result for every width-two matrix, with arbitrary phases, uses a single balanced qubit across all components; it does not claim a new one-copy comparison criterion.
+- [Zhu–Hayashi–Chen](https://arxiv.org/abs/1704.02896) connect entrywise absolute coherence to negativity and PPT cost. We distinguish the unfiltered PPT quantity from the filtered spectral quantity that exactly controls the stated LOCC class. The DIO formula of [Regula et al.](https://arxiv.org/abs/1907.08606) is prior; the IO/DIO comparison for all width-two states follows by combining it with the new absolute Perron-radius law.
+- Targeted searches for the spectral formula in exact coherence and maximally correlated LOCC cost found no matching regularized result. This is provisional mathematical priority; the new proof is analytic with exact replay, not Lean-formalized. Claims are restricted to the stated width-two and phase-channel classes unless separately proved.
+
 ## v2.1.0: correlated channels and the finite two-qutrit staircase
 
 - The correlated-mask results use the known Choi/teleportation reduction and the one-shot feasibility criterion of [Wang–Wilde](https://arxiv.org/abs/1809.09592) (see also [arXiv:2007.14270, Proposition 1](https://arxiv.org/abs/2007.14270)). The explicit antichain LOCC lower bound and the downset transport for arbitrary laws do not use any general additivity claim for PPT cost. New claims are the LOCC bounds, exact rates in the specified families and an explicit unbounded LOCC–PPT gap; not an exact formula for every mask law.

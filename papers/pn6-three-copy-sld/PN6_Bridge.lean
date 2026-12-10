@@ -214,7 +214,7 @@ theorem estimator_centered {M : ℕ}
   classical
   refine Finset.sum_eq_zero (s := (Finset.univ : Finset (Fin M))) ?_
   intro m hm
-  simp [estimatorPositive, estimatorNegative] <;> ring
+  simp [estimatorPositive, estimatorNegative]
 
 theorem rawNegativeDerivative_eq {M : ℕ}
     (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
@@ -246,7 +246,7 @@ theorem locally_unbiased {M : ℕ}
     intro m
     rw [rawPositiveDerivative_eq B u v k hLift m j,
         rawNegativeDerivative_eq B u v k hLift m j]
-    simp [estimatorPositive, estimatorNegative] <;> ring
+    simp [estimatorPositive, estimatorNegative]
   change ∀ i j, (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
     (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at hGram
   rw [Finset.sum_congr rfl (fun m hm => hterm m), ← Finset.mul_sum]
@@ -257,10 +257,7 @@ theorem locally_unbiased {M : ℕ}
 
 /-- Exact covariance of the symmetric plus/minus estimator. -/
 theorem covariance_eq_bound {M : ℕ}
-    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
-    (k : Fin M → Fin 4032 → ℝ)
-    (hLift : IsDouglasLift B u v k)
     (hGram : HasPN6GramTrace u v) :
     ∀ i j,
       (∑ m : Fin M, (
@@ -304,7 +301,7 @@ theorem rescaling_preserves_lift {M : ℕ}
   intro m j a
   rw [hLift m j a]
   unfold rescaleU rescaleV
-  field_simp [ht] <;> ring
+  field_simp [ht]
 
 theorem rescaling_preserves_gram_trace {M : ℕ}
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) (t : ℝ) (ht : t ≠ 0) :
@@ -327,7 +324,7 @@ theorem rescaling_preserves_gram_trace {M : ℕ}
       intro m
       unfold rescaleU
       rw [hnorm m]
-      field_simp [ht] <;> ring
+      field_simp [ht]
     calc
       (∑ m : Fin M, rescaleU t u m i * rescaleU t u m j *
           supportNormSq (rescaleV t v) m)
@@ -348,7 +345,7 @@ theorem rescaling_preserves_gram_trace {M : ℕ}
       intro m
       unfold rescaleU
       rw [hnorm m]
-      field_simp [ht] <;> ring
+      field_simp [ht]
     calc
       (∑ m : Fin M, u m i * u m j * supportNormSq v m)
           = ∑ m : Fin M, rescaleU t u m i * rescaleU t u m j *

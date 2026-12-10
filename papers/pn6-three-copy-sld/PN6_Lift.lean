@@ -71,16 +71,16 @@ theorem lift_eq_and_contracts
 theorem lift_coordinate
     {s : Type*} [Fintype s] [DecidableEq s]
     (B : Matrix (p × s) q ℝ) (u : m → p → ℝ) (v : m → s → ℝ)
+    (X : Matrix (p × s) m ℝ := fun r a => u a r.1 * v a r.2)
     (hG : (B * Bᴴ).PosDef)
-    (hX : (fun r a => u a r.1 * v a r.2 : Matrix (p × s) m ℝ) *
-      (fun r a => u a r.1 * v a r.2 : Matrix (p × s) m ℝ)ᴴ = B * Bᴴ) :
+    (hX : X * Xᴴ = B * Bᴴ) :
     ∃ K : Matrix q m ℝ, (1 - K * Kᴴ : Matrix q q ℝ).PosSemidef ∧
       ∀ a j b, (∑ l, B (j,b) l * K l a) = u a j * v a b := by
-  let X : Matrix (p × s) m ℝ := fun r a => u a r.1 * v a r.2
   obtain ⟨hBK,hK⟩ := lift_eq_and_contracts B X hG hX
   refine ⟨lift B X, hK, ?_⟩
   intro a j b
-  exact congrFun (congrFun hBK (j,b)) a
+  have hentry := congrFun (congrFun hBK (j,b)) a
+  simpa [X, Matrix.mul_apply] using hentry
 
 
 /-- A symmetric sign-paired rank-one effect on a finite real ambient space. -/
@@ -149,9 +149,12 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
     have hsq : 0 < (1 + C)^2 := by positivity
     have hratio : C / (1 + C)^2 ≤ 1 :=
       (div_le_iff₀ hsq).2 (by nlinarith [sq_nonneg C])
-    convert hratio using 1
-    dsimp [t]
-    ring
+    have hEq : t^2 * C = C / (1 + C)^2 := by
+      dsimp [t]
+      field_simp [ne_of_gt hden]
+      <;> ring
+    rw [hEq]
+    exact hratio
   refine ⟨t, ht, ?_⟩
   intro z
   let Z : ℝ := ∑ j, (z j)^2
@@ -176,8 +179,8 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
         ∑ i, (t^2 * ∑ j, (v i j)^2) * Z :=
       Finset.sum_le_sum fun i _ => hrow i
     _ = (t^2 * C) * Z := by
-      dsimp [C]
-      rw [Finset.sum_mul, Finset.mul_sum]
+      rw [Finset.sum_mul, ← Finset.mul_sum]
+      rfl
     _ ≤ 1 * Z := mul_le_mul_of_nonneg_right hcoef hZ
     _ = ∑ j, (z j)^2 := by simp [Z]
 

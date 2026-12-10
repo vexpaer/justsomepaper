@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**207 research paper directories · 44 independent formalizations · 251 indexed projects**
+**208 research paper directories · 44 independent formalizations · 252 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 142 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 52 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 8 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 9 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -59,7 +59,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 195523 — Cancellable elements in power semigroups](papers/mo195523-power-semigroup-cancellability/) | 🟡 Provisional first separation of (P1)/(P2) for cancellative semigroups; exact finite-subset characterization (P1)₍fin₎ iff Right Ore; the opposite of BS⁺(1,2) is Right Ore but fails (P1), witnessed by an infinite two-sided-cancellable subset. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo195523-power-semigroup-cancellability-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo195523-power-semigroup-cancellability-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo195523-power-semigroup-cancellability-lean.yml) Lean 4.36.0, 40 theorem declarations, zero Mathlib; supplied build accepted and CI replay configured. | 🐈 **P** |
 
-### Ring and module theory (5)
+### Ring and module theory (6)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -68,6 +68,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 448993 — Symplectic modules and trace-valued form rings](papers/mo448993-symplectic-form-rings/) | 🟡 Provisional first negative answer: rank-one zero-form counterexample over integral domains via Morita/Peirce decomposition; nonsingular characteristic-2 obstruction; explicit hyperbolic lift when 2 is invertible. The supplementary $TS^2$ obstruction uses Swan's UFD theorem; the general even-dimensional extension is not formalized. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo448993-symplectic-form-rings-v1.0.0) (published; corrected source commit 969de027; v1.0.1 release pending GH_PAT) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo448993-symplectic-form-rings-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo448993-symplectic-form-rings-lean.yml) Lean 4.36.0; core no-go, characteristic-2 obstruction, and 2-invertible hyperbolic lift formalized; TS² and general dimension extension omitted. Gemini-reported 16/16 build; Python 5/5 sanity checks. | 🐈 **P** |
 | [MO 515722 — Tensor contraction recovery](papers/mo515722-tensor-contraction-recovery/) | Provisional first global surjectivity criterion and explicit free-module counterexample; general injectivity not independently classified. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo515722-tensor-contraction-recovery-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo515722-tensor-contraction-recovery-lean.yml) Supplied Lean 4.36.0 build passed; CI replay. | 🐈 **P** |
 | [Bousso et al. — finitely generated AD-rings](papers/bousso-ad-rings/) | Provisional first counterexamples to universal left fg AD, left-right symmetry, triangular preservation, and SH implies SSH; non-symmetric trivial extensions also fail. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bousso-ad-rings-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bousso-ad-rings-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/bousso-ad-rings-lean.yml) | 🐈 **P** |
+
+| [MO 277284 — Enough injectives in semimodule categories](papers/mo277284-semiring-injectives/) | 🟡 Provisional first characterization for Question 1: for every unital (possibly noncommutative) semiring, ordinary injectives are enough iff some $s$ satisfies $1+1+s=1$; includes non-ring, non-idempotent examples. Question 2 on subvarieties is outside scope. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo277284-semiring-injectives-v1.0.0) (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo277284-semiring-injectives-lean.yml) — Init-only Lean 4.36.0, 6 files / 3,381 lines / 165 declarations; supplied 14/14 build, 0 sorry; CI rebuilds, audits axioms, runs Python and compiles the paper PDF. | 🥚 Pending |
 
 ### Commutative algebra (4)
 

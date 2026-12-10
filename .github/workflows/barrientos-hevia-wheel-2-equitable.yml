@@ -41,14 +41,14 @@ jobs:
           cert = root / "barrientos_hevia_certificate.json"
           data = json.loads(cert.read_text(encoding="utf-8"))
           data["reference"] = "J. A. Gallian, A Dynamic Survey of Graph Labeling (29th ed., 2026), Sec. 3.9, p. 121; Barrientos & Hevia (1996), Notas Soc. Mat. Chile XV, 97-110"
-          cert.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          cert.write_text(json.dumps(data, indent=2), encoding="utf-8")
           PY
       - name: Install Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build Lean project and audit main theorems
-        working-directory: \${{ runner.temp }}/bh/lean_project
+        working-directory: ${{ runner.temp }}/bh/lean_project
         run: |
           set -euo pipefail
           lean --version
@@ -110,7 +110,7 @@ jobs:
           cert = root / "barrientos_hevia_certificate.json"
           data = json.loads(cert.read_text(encoding="utf-8"))
           data["reference"] = "J. A. Gallian, A Dynamic Survey of Graph Labeling (29th ed., 2026), Sec. 3.9, p. 121; Barrientos & Hevia (1996), Notas Soc. Mat. Chile XV, 97-110"
-          cert.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          cert.write_text(json.dumps(data, indent=2), encoding="utf-8")
           PY
           cd "$RUNNER_TEMP/bh"
           for pass in 1 2; do
@@ -123,7 +123,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: barrientos-hevia-wheel-paper
-          path: \${{ runner.temp }}/bh-paper/paper.pdf
+          path: ${{ runner.temp }}/bh-paper/paper.pdf
           if-no-files-found: error
 
   release:
@@ -158,7 +158,7 @@ jobs:
           cert = root / "barrientos_hevia_certificate.json"
           data = json.loads(cert.read_text(encoding="utf-8"))
           data["reference"] = "J. A. Gallian, A Dynamic Survey of Graph Labeling (29th ed., 2026), Sec. 3.9, p. 121; Barrientos & Hevia (1996), Notas Soc. Mat. Chile XV, 97-110"
-          cert.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          cert.write_text(json.dumps(data, indent=2), encoding="utf-8")
           PY
           cp papers/barrientos-hevia-wheel-2-equitable/README.md "$RUNNER_TEMP/bh-release/README.md"
           cp dist/paper.pdf "$RUNNER_TEMP/bh-release/paper.pdf"
@@ -166,7 +166,7 @@ jobs:
           unzip -tq "$GITHUB_WORKSPACE/dist/barrientos-hevia-wheel-2-equitable-source.zip"
       - name: Create GitHub release
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag=barrientos-hevia-wheel-2-equitable-v1.0.0

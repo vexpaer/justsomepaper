@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\C}{\mathbb C}
+\title{The minimum LOCC cost locus for\\ antisymmetric support states}
+\author{Ximing Wang}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Across the physical bipartition, a state supported on a block of
+\(m\) bipartite antisymmetric subspaces costs at least \(m\) ebits per
+block under asymptotic LOCC. We prove that equality occurs exactly
+for the convex hull of products of local Slater determinants.
+Outside that hull we bound the cost excess by a positive constant
+times squared trace-norm distance to the hull. At every rate below
+this bound, the formation trace-distance error tends exponentially
+to one. The argument combines quantitative rigidity of the
+antisymmetric-channel purity bound with a tensorizing test.
+\end{abstract}
+
+\section{Statement}
+For \(d\ge2\) put \(K_d=\wedge^2\C^d\) and let
+\(V_d:K_d\hookrightarrow\C^d\otimes\C^d\) be the canonical
+isometry, with \(u\wedge v\) represented by
+\((u\otimes v-v\otimes u)/\sqrt2\) for orthonormal \(u,v\).
+Such unit vectors are called simple wedges. Fix \(m\ge1\) and
+\(K=\bigotimes_{i=1}^m K_{d_i}\). Each block is partitioned into
+all first particles and all second particles, not into wedge
+labels. Let \(\mathcal S\) be the convex hull of unit product
+simple-wedge projectors on \(K\) and let \(D(\rho)=
+\min_{\sigma\in\mathcal S}\|\rho-\sigma\|_1\) (no factor \(1/2\)).
+Write \(E_C\) for the asymptotic LOCC ebit cost with
+vanishing trace-distance error.
+
+\begin{theorem}\label{thm:main}
+For every density operator \(\rho\) on \(K\), \(E_C(\rho)\ge m\),
+with equality if and only if \(\rho\in\mathcal S\).
+Take \(C=\frac12\sum_i C_{d_i}\), where
+\(C_2=0,\ C_3=6,\ C_4=44,\ C_5=72,\ C_d=8d\) for \(d\ge6\).
+If \(C>0\), every rate \(R<m+D(\rho)^2/(4C\ln 2)\)
+has formation error \(1-O(e^{-cn})\) for some \(c>0\) on \(n\)
+blocks. In particular
+\[
+ E_C(\rho)\ \ge\ m+\frac{D(\rho)^2}{4C\ln 2}.
+\]
+If \(C=0\), \(K\) contains only one state, of cost \(m\).
+\end{theorem}
+Schliemann et al.~\cite{Slater} study membership in the
+single-site Slater hull (and characterize it in \(d=4\)).
+Yura~\cite{Yura} establishes the cost one for all states in a
+single \(d=3\) antisymmetric subspace, where every pure vector is
+a simple wedge. The normalized projector investigated by
+Christandl, Schuch, and Winter~\cite{CSW} lies in the hull in all
+dimensions. The present statement also excludes every state
+outside the product Slater hull, including correlated state
+blocks with all single-site marginals in their local hulls.
+
+\section{Local stability for arbitrary linear companions}
+For a vector in a bipartite space, write \(\|y\|_{\mathrm{mat},4}\)
+for the Schatten four-norm of its coefficient matrix.
+A companion is any linear map \(A:H\to C_0\otimes E_0\)
+between finite-dimensional Hilbert spaces. Let
+\(N=\sup_{\|u\|=1}\|Au\|_{\mathrm{mat},4}^4>0\).
+For unit \(\psi\in K_d\otimes H\), write
+\(F=\|(V_d\otimes A)\psi\|_{\mathrm{mat},4}^4\), using the
+physical output split, and let \(\tau\) be its \emph{input}
+marginal on \(K_d\).
+
+\begin{lemma}\label{lem:stab}
+\(F\le N/2\), and some unit simple wedge \(s\) satisfies
+\(\langle s|\tau|s\rangle\ge 1-C_d(1/2-F/N)\).
+\end{lemma}
+\begin{proof}
+Write \(\delta=1/2-F/N\).
+For \(d=2\) the local input is one dimensional and the
+normalized singlet has reduced purity \(1/2\).
+
+For \(d=3\) the compressed particle swap on two local input
+copies is \((I+\mathrm{Swap})/4\) (the exterior-fourth sector
+vanishes). Thus \(4F=p_C+p_E\), where \(p_C,p_E\) are the
+purities of the two companion reductions after tracing out
+the local site of \((I\otimes A)\psi\). Write the input
+Schmidt weights as \(\lambda_i\) and the images of the companion
+Schmidt vectors as coefficient matrices \(X_i\).
+Put \(q_i=\|X_i\|_4^4/N\le1\). For \(i\ne j\) let \(r,w\)
+be the overlaps of \(X_iX_i^*,X_jX_j^*\), and of
+\(X_i^*X_i,X_j^*X_j\), respectively, divided by \(N\).
+Testing the uniformly phased superposition of the two input
+Schmidt vectors, with equal amplitudes, gives
+\((q_i+q_j+2r+2w)/4\le1\). Hilbert--Schmidt Cauchy--Schwarz
+gives \(r+w\le 2\sqrt{q_iq_j}\le q_i+q_j\).
+Since \(\min(x,2-x/2)\le4/3\),
+\[
+  (p_C+p_E)/N\le 2\sum_i\lambda_i^2+
+                  \tfrac83\sum_{i<j}\lambda_i\lambda_j
+  =2-\tfrac23(1-\Tr\tau^2).
+\]
+So \(6\delta\ge 1-\Tr\tau^2\ge1-\lambda_{\max}(\tau)\).
+All local pure vectors are simple in this dimension.
+
+For \(d=4\) use the real Hodge basis and signed-Gram
+notation of \cite[Section 2]{Four}. In that notation
+\(4F/N=g=(p_C+p_E-c)/N\). Put \(\eta=2-g=4\delta\),
+and diagonalize the real part of the input Gram \(G\),
+with decreasing diagonal \(\lambda_1,\ldots,\lambda_6\).
+Group adjacent pairs. For group \(r\) write \(m_r=\sum\lambda_i\),
+\(a_r=\sum\sqrt{\lambda_i^2-q_i}\), \(x_r=\sum\sqrt{q_i}\),
+where \(q_i\) is now the output purity of an \emph{unnormalized}
+slice divided by \(N\). Set \(h=4\sum_{i<j}(\Im G_{ij})^2\)
+and \(z=\sum_r x_r\). Equations (3)--(4) of \cite{Four} imply
+\[
+ \eta\ge\Big(\sum_r m_r^2-h\Big)
+       +2\sum_{r<s}(m_rm_s-a_ra_s),\qquad h\le\sum_r m_r^2.
+\]
+All bounds in that proof use the companion only through \(N\)
+and the equality of nonzero reduced spectra of a bipartite
+vector. In particular the formulas do not require \(A\) to
+be isometric. Since \(a_r^2+x_r^2\le m_r^2\), the double sum
+with factor two is at least \(\sum_{m_r>0}(1-m_r)x_r^2/m_r\),
+and hence at least \((1-\max_r m_r)z^2\). Indeed use
+\(\sqrt{(1-u^2)(1-v^2)}\le1-(u^2+v^2)/2\) pairwise, then
+weighted Cauchy--Schwarz. Also \(p_C,p_E\le Nz^2\) and
+\(c/N\ge2\sum q_i-z^2\), by Cauchy--Schwarz on the slices,
+so \(g\le3z^2\). If \(\eta\le1/4\), the dominant pair
+therefore has weight \(m=1-e\) with
+\(e\le3\eta/(2-\eta)\le2\eta\). The part of \(h\) outside that
+pair is at most \(4me+2e^2\le4e\), using positive
+semidefiniteness of \(G\). Consequently the squared
+imaginary entry in the dominant pair, multiplied by four,
+is at least \(m^2-\eta-4e\). For one of the two signs, the
+Hodge-isotropic (hence simple) vector
+\((e_i\pm i e_j)/\sqrt2\) has overlap at least
+\(m-(\eta+4e)/(2m)\ge1-\eta-5e\ge1-11\eta\).
+Here \(m\ge1/2\); when the square-root lower bound is negative
+it can be replaced by zero. The desired conclusion is trivial
+for \(\eta>1/4\).
+
+For \(d\ge5\), use the two-copy sector notation of
+\cite{Five,All}: \(p_0,p_1,p_2\) are the weights of
+exterior-fourth, remaining symmetric and alternating
+local input sectors, and \(s_0\) is the signed companion
+swap expectation on sector zero. In \(d=5\) the Haar
+four-plane compression has ratios \(\alpha_0=1/5,\alpha_1=2/5,
+\alpha_2=1/3\). Its mean deficit \(H\) is nonnegative and
+satisfies \(H\ge3N\alpha_0p_0-\frac32\alpha_0s_0\)
+and \(H=N\sum_j\alpha_jp_j/2-\alpha_1F
+-(\alpha_1-\alpha_0)s_0\).
+Eliminating \(s_0\) from these inequalities and dropping
+the remaining nonpositive term \(-H/3\) gives
+\(\delta\ge5p_0/4+p_2/12\).
+
+For \(d\ge6\), the rank-six argument of \cite{All} can use
+its constant \(\kappa=2/5\) for every \(A\). In fact, in
+the phase test for two coefficient matrices \(X_i,X_j\),
+\(M=\Tr((X_jX_i^*)^2)=\Tr((X_i^*X_j)^2)\). Both
+\(\|X_jX_i^*\|_2^2\) and \(\|X_i^*X_j\|_2^2\) bound
+\(|M|\). For negative \(\Re M\) the phase-test cross term
+is therefore at least \(3|\Re M|\), with no
+self-complementarity requirement; the remainder of that
+rank and averaging proof is unchanged. In particular its
+two caps are \(-s_0/N\le\min(2p_0,2R_2p_2/15)\), with
+\(R=10(d-2)(d-3)/(d(d+1))\) and \(R_2=5(d-3)/(d+1)\).
+The transport inequality yields
+\[
+ R\delta\ge \tfrac{R+5}{2}p_0+\tfrac{R-R_2}{2}p_2
+                -(R-\tfrac52)\min(2p_0,2R_2p_2/15).
+\]
+Dividing by \(p_0+p_2>0\), the minimum is at
+\(p_2/p_0=0,15/R_2\), or infinity, since on each piece the
+ratio is fractional linear. Its value is at least
+\[
+ c=\min\!\left\{\tfrac{R+5}{2},\tfrac{R-R_2}{2},
+           \tfrac{3R(5-R_2)}{2(R_2+15)}\right\}>0 .
+\]
+If both masses vanish the same inequality is immediate.
+The sector transport, rank and averaging arguments of
+\cite{Five,All} involve only the linear companion slice
+map and its purity bound, so remain valid with arbitrary \(A\).
+
+For \(d\ge5\), \(p_2=(1-\Tr\tau^2)/2\), hence the top
+eigenvalue \(\lambda\) of \(\tau\) is at least \(1-2p_2\).
+For a corresponding unit eigenvector \(u\), \(p_0\ge\lambda^2
+p_0(u)\). By skew singular-value decomposition, the largest
+simple-wedge fidelity of \(u\) is at least twice its particle
+purity, namely \(1-3p_0(u)\): the largest canonical pair
+weight is at least the sum of all squared weights.
+When \(\lambda\ge1/2\) this yields a local simple-wedge
+overlap at least \(1-2p_2-6p_0\); otherwise \(1-6(p_0+p_2)\)
+is negative. Use \(6(p_0+p_2)\le72\delta\) in \(d=5\).
+For \(d\ge6\), \(6R/c\le8d\), since the three terms
+in its maximum representation are \(12R/(R+5)\),
+\(24(d-2)/(d-4)\), and \(4d\).
+\end{proof}
+
+\section{A tilted test across blocks}
+Write \(V=\bigotimes_i V_{d_i}\) and \(b=2^{-m}\).
+For a unit input \(\psi\) on one block and a companion as
+in Lemma~\ref{lem:stab}, iterate the norm bound to obtain
+\(\|(V\otimes A)\psi\|_{\mathrm{mat},4}^4=F\le bN\).
+Set \(\epsilon=1-F/(bN)\).
+Treat all sites but site \(i\) as part of the companion; its
+purity bound is at most \(2^{-(m-1)}N\). The site deficit
+is thus at most \(\epsilon/2\). Commutativity of the local
+product projections and the union bound show that the full
+block input marginal \(\tau\) has overlap at least
+\(1-C\epsilon\) with a single product simple wedge.
+
+Let \(W=W^*\) on \(K\), \(w_*=\max_{\sigma\in\mathcal S}\Tr(W\sigma)\),
+\(L=2\|W\|_\infty\sqrt C\), and \(T=e^{tW}\) for \(t\ge0\).
+The trace-norm bound from pure-state fidelity now gives
+\(\Tr(W\tau)\le w_*+L\sqrt\epsilon\).
+For the filtered map \(VT^{1/2}\), first normalize
+\(\phi=(T^{1/2}\otimes I)\psi/\sqrt a\) with
+\(a=\|(T^{1/2}\otimes I)\psi\|^2\). For the block marginal
+\(\tau\) of \(\phi\), \(a=1/\Tr(\tau T^{-1})\le e^{t\Tr(W\tau)}\)
+by Jensen. Apply the preceding estimate to \(\phi\).
+Its unfiltered deficit \(\epsilon\) gives the bound
+\[
+ \frac{\|(VT^{1/2}\otimes A)\psi\|_{\mathrm{mat},4}^{4}}{N}
+ \le b(1-\epsilon)e^{2t(w_*+L\sqrt\epsilon)}
+ \le b e^{2tw_*+t^2L^2}
+\]
+by \(1-\epsilon\le e^{-\epsilon}\) and completing the square.
+Iterating with arbitrary companions bounds the maximum purity
+of the \(n\)-fold filtered map by
+\((b e^{2tw_*+t^2L^2})^n\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every output of a rate-\(R\) formation protocol has Schmidt
+number at most \(k=2^{\lceil nR\rceil}\), since LOCC preserves this
+bound on pure-state ranks branch by branch, then by convexity.
+For a unit rank-\(\le k\) vector \(\xi\), its expectation in
+\(V^{\otimes n}T^{\otimes n}(V^{\otimes n})^*\) equals the
+supremum of \(|\langle \xi,(VT^{1/2})^{\otimes n}z\rangle|^2\)
+over unit \(z\). The Schmidt truncation inequality bounds
+this by the supremum of the sum of the top \(k\) squared
+singular values of the filtered output matrices. By
+Cauchy--Schwarz and the purity bound it is at most
+\(\sqrt{k}\,(b e^{2tw_*+t^2L^2})^{n/2}\).
+The same estimate holds for every Schmidt-number-\(\le k\) state.
+
+For \(a<\Tr(\rho W)\), test for \(\sum_i W_i\ge na\) within the
+physical support \(V^{\otimes n}K^{\otimes n}\), rejecting its
+orthogonal complement. The target passes with probability
+\(1-O(e^{-cn})\) by concentration for the independent bounded
+spectral outcomes. By exponential Markov and the above
+bound, a formation trial passes with probability at most
+\[
+ \sqrt2\,\exp\!\left[\tfrac n2
+   \big((R-m)\ln 2+2t(w_*-a)+t^2L^2\big)\right].
+\]
+Thus every rate strictly below \(m+(2t(\Tr(\rho W)-w_*)-
+t^2L^2)/\ln2\) has exponentially vanishing probability of
+passing this test. The trace-distance error (with factor \(1/2\))
+is at least the difference of the two pass probabilities.
+Taking \(t=0\) gives the baseline \(m\), using only the
+support test. If \(C>0\) and \(\rho\notin\mathcal S\), duality
+and compact convex minimax give
+\[
+ D(\rho)=\max_{\|W\|_\infty\le1,\ W=W^*}
+                  (\Tr(\rho W)-w_*).
+\]
+Choose a maximizing \(W\), and take \(t=D(\rho)/(4C)\),
+using \(L^2\le4C\). This gives the claimed quantitative
+strong-converse bound. Conversely, sampling an ensemble of
+Slater products and preparing each local simple wedge consumes
+exactly \(m\) ebits and prepares \(\rho\) with no error.
+\end{proof}
+
+\paragraph{Scope.}
+For \(d=4\), \(u=(e_1\wedge e_2+e_3\wedge e_4)/\sqrt2\)
+has maximum simple-wedge fidelity \(1/2\). Let
+\(\rho_p=p|u\rangle\langle u|+(1-p)I/6\), \(0\le p\le1\).
+Choose an orthonormal Hodge-real basis \(u,e'_1,\ldots,e'_5\).
+The ten simple wedges \((u\pm i e'_j)/\sqrt2\) give
+\(\rho_{2/5}\) as their uniform mixture; mixing with \(I/6\)
+covers \(p\le2/5\). For \(p>2/5\) the witness
+\(2|u\rangle\langle u|-I\) gives \(D(\rho_p)\ge(5p-2)/3\),
+and comparison with \(\rho_{2/5}\) gives equality.
+So the minimum-cost threshold of this family is exactly \(2/5\),
+with a quadratic cost excess above it.
+A maximally entangled vector of two abstract \(K_3\) labels
+has product-simple fidelity \(1/3\) despite both marginals
+lying in their single-site hulls.
+This result does not give the cost above the minimum, nor
+does it decide the cost of states with symmetric-sector
+weight (such as a nontrivial full Werner mixture).
+
+\begin{thebibliography}{9}
+\bibitem{Slater} J. Schliemann, J. I. Cirac, M. Ku\'s,
+M. Lewenstein, and D. Loss, Quantum correlations in two-fermion
+systems, Phys. Rev. A 64, 022303 (2001).
+\href{https://doi.org/10.1103/PhysRevA.64.022303}{DOI}.
+\bibitem{Yura} F. Yura, Entanglement cost of three-level
+antisymmetric states, \href{https://arxiv.org/abs/quant-ph/0302163}{quant-ph/0302163}.
+\bibitem{CSW} M. Christandl, N. Schuch, and A. Winter,
+Entanglement of the antisymmetric state, Commun. Math. Phys.
+311, 397--422 (2012).
+\href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{Four} X. Wang, Exact LOCC entanglement cost of the
+four-dimensional antisymmetric state (2026),
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.0.0}{v1.0.0}.
+\bibitem{Five} X. Wang, Exact entanglement cost of the
+five-dimensional antisymmetric state (2026),
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.1.0}{v1.1.0}.
+\bibitem{All} X. Wang, Exact LOCC entanglement cost of
+antisymmetric Werner states in all dimensions (2026),
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.2.0}{v1.2.0}.
+\end{thebibliography}
+\end{document}

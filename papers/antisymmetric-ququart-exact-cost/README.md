@@ -1,4 +1,6 @@
-# Exact entanglement cost of the four-dimensional antisymmetric state
+# Exact LOCC cost of antisymmetric support states
+
+The [minimum-cost locus supplement](minimum-cost-locus/) classifies all states on any block of antisymmetric supports with minimum LOCC cost, and proves a strict quantitative strong-converse gap outside the convex hull of products of simple wedges. This supplement adds no Lean coverage.
 
 The [strong-converse supplement](strong-converse/) proves strict exponential LOCC irreversibility and evaluates the large-dimension relative entropy limit.
 
@@ -10,7 +12,7 @@ The [dimension-five supplement](five-dimensional/) extends the one-ebit theorem 
 
 For the normalized projector `alpha_4` onto the antisymmetric subspace of two four-dimensional systems, the asymptotic vanishing-error LOCC entanglement cost is exactly **one ebit**. In fact `E_F(alpha_4^tensor n)=n` and the maximum reduced purity of a vector in its support is exactly `2^(-n)`, for every positive integer n. Products of simple wedges attain purity equality.
 
-The proof is a strong maximal-output 2-norm theorem for a channel with a signed transpose in its Hilbert–Schmidt Gram map. It also yields arbitrary-companion output 2-norm multiplicativity for polarized Werner–Holevo channels and all-power operator-norm multiplicativity for arbitrary products in the high-polarization regime `x_i >= 1/d_i`. The exact costs at local dimensions at least five and the general Werner-state question are not determined.
+The proof is a strong maximal-output 2-norm theorem for a channel with a signed transpose in its Hilbert–Schmidt Gram map. It also yields arbitrary-companion output 2-norm multiplicativity for polarized Werner–Holevo channels and all-power operator-norm multiplicativity for arbitrary products in the high-polarization regime `x_i >= 1/d_i`. The original v1.0.0 did not determine the exact costs in local dimensions at least five. The later supplements settle the antisymmetric endpoint but not the general Werner-state question.
 
 Analytic proof with exact supporting replay and a [standalone Lean 4.33.1 core-backbone formalization](lean/README.md) covering v1.0.0–v1.3.0 (5 library modules, 172 theorems, 43 axiom-audited, 0 sorry; Hilbert-space/analytic bridges remain in the manuscripts). To replay Python checks:
 `python -m pip install sympy==1.14.0`, then `python verify_exact_cost.py`.

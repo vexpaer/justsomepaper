@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this result, cite the following manuscript and its GitHub release."
+title: "The minimum LOCC cost locus for antisymmetric support states"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: 2026-12-10
+version: 1.4.0
+repository-code: "https://github.com/vexpaer/justsomepaper"
+url: "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.4.0"

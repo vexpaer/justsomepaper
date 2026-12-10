@@ -1,0 +1,4 @@
+Dimension-three compressed swap: all 81 integer entries agree.
+Dimension-five signed deficit coefficients: 5/4 and 1/12.
+Higher-dimensional transport: exact breakpoint and constant checks for d=6..256.
+Ququart Hodge example: exact boundary decomposition weights and distance.

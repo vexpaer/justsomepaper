@@ -2,6 +2,12 @@
 
 **Mathematical priority: provisional.** We separately checked the critical and supercritical density claims, the universal bounds, and the infinite lower-bound family. We did not identify an earlier equivalent proof in the sources searched. This is not a worldwide priority certification.
 
+## v2.3.0: exact atoms, not merely candidates
+
+The published [van Doorn–Everts existence proof](https://arxiv.org/abs/2511.04585), the [original problem and public discussion](https://www.erdosproblems.com/845), the [original discussion thread](https://www.erdosproblems.com/forum/thread/845), and [Formal Conjectures #845](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/845.lean) do not give this atomic spectrum. The repository's earlier `atoms.tex` identifies a countable set of *possible* atoms and proves individual examples; `phase-jumps.tex` already obtains the exponential upper-end estimate for the distinct 3-smooth case. In this supplement the paired endpoint tests prove that **every** admissible denomination ratio is an actual atom for the entire stated family, on **every** macroscopic band. The tail estimate is only new here as the family extension, with a direct prefix argument. The continuous-component statement concerns a full ternary–dyadic scaling period.
+
+Priority remains provisional after searches of the named primary sources, arXiv and public indexes. The new mathematics is not a new Lean formalization. The finite exact checks illustrate both row orders and composite bases; the analytic argument does not depend on the examples.
+
 ## v2.2.0: both optimal thresholds and the complete density diagram
 
 - The exact optimal spread **4**, including failure of density one for every smaller closed bound, is the new claim. The original existence question was answered by [van Doorn–Everts](https://arxiv.org/abs/2511.04585), and the strict upper bound 4 plus the scaled residue-profile theorem come from the earlier manuscripts here. The official #845 discussion records candidate values below 4, not a proof that 4 is optimal. Earlier tests covered only finitely many residue depths; they do not exclude later obstructions.

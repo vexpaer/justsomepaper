@@ -1,0 +1,73 @@
+name: Erdős 845 complete atomic spectrum
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/erdos-845-smooth-sum-density/complete-atomic-spectrum*'
+      - 'papers/erdos-845-smooth-sum-density/verify-complete-atomic-spectrum.py'
+      - '.github/workflows/erdos-845-atomic-spectrum.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos-845-atomic-spectrum-release
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: papers/erdos-845-smooth-sum-density
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check exact endpoint certificates
+        run: |
+          set -euo pipefail
+          diff -u complete-atomic-spectrum-replay.log <(python3 verify-complete-atomic-spectrum.py)
+      - name: Build and check paper and complete source archive
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-recommended poppler-utils
+          pdflatex -output-directory="$RUNNER_TEMP" -interaction=nonstopmode -halt-on-error complete-atomic-spectrum.tex
+          pdflatex -output-directory="$RUNNER_TEMP" -interaction=nonstopmode -halt-on-error complete-atomic-spectrum.tex
+          pdftotext -f 1 -l 1 complete-atomic-spectrum.pdf "$RUNNER_TEMP/title.txt"
+          grep -F 'Ximing Wang' "$RUNNER_TEMP/title.txt"
+          pdftotext -f 1 -l 1 "$RUNNER_TEMP/complete-atomic-spectrum.pdf" - | grep 'Ximing Wang'
+          grep -F 'complete atomic spectrum' "$RUNNER_TEMP/title.txt"
+          mkdir release
+          cp complete-atomic-spectrum.pdf optimal-ratio.pdf subcritical.pdf release/
+          zip_path="$PWD/release/erdos-845-smooth-sum-density-v2.3.0.zip"
+          git -C "$GITHUB_WORKSPACE" archive --format=zip --output="$zip_path" "$GITHUB_SHA" papers/erdos-845-smooth-sum-density
+          unzip -tq "$zip_path"
+          unzip -p "$zip_path" papers/erdos-845-smooth-sum-density/complete-atomic-spectrum.tex | cmp - complete-atomic-spectrum.tex
+          unzip -p "$zip_path" papers/erdos-845-smooth-sum-density/complete-atomic-spectrum.pdf | cmp - complete-atomic-spectrum.pdf
+          unzip -p "$zip_path" papers/erdos-845-smooth-sum-density/verify-complete-atomic-spectrum.py | cmp - verify-complete-atomic-spectrum.py
+          (cd release && sha256sum *.pdf *.zip >SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erdos-845-v2.3.0
+          if-no-files-found: error
+          path: papers/erdos-845-smooth-sum-density/release/*
+  release:
+    if: github.repository == 'vexpaer/justsomepaper' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: erdos-845-v2.3.0
+      - name: Publish the verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=erdos-845-smooth-sum-density-v2.3.0
+          sha256sum -c SHA256SUMS
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" complete-atomic-spectrum.pdf optimal-ratio.pdf subcritical.pdf "$tag.zip" SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Erdős #845: complete atomic spectrum of optimal spread" --notes "An exact spread has positive lower density precisely at denomination ratios strictly between 3 and 4. Every such ratio is an atom on every macroscopic scaling band. The general result applies to coprime bases p,q with q(P−p)<p. Includes the retained optimal-spread and subcritical papers, the new supplement, and exact finite replays. New results are paper proofs; Lean scope is unchanged."

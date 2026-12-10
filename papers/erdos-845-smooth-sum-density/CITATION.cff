@@ -5,6 +5,6 @@ authors:
   - given-names: Ximing
     family-names: Wang
 date-released: "2026-12-10"
-version: "2.2.1"
+version: "2.3.0"
 repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-845-smooth-sum-density"
 type: article

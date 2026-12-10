@@ -1,6 +1,6 @@
 # O.W.L. assessment (v1.3)
 
-**Provisional O / 95 · 2026-12-10 · v2.2.0**
+**Provisional O / 95 · 2026-12-10 · v2.3.0**
 
 | Dimension | Score | Evidence |
 |---|---:|---|
@@ -12,6 +12,8 @@
 | Method | 5 | A common-carry invariant permits deterministic interval elimination, complementing the radix martingale and the subcritical uniqueness/concentration argument. |
 
 **O gate:** determines the sharp eventual-universal and density-one spread in Erdős #845, as well as the earlier exact density-zero transition. It also classifies existence of natural density for every strict and closed spread, including the intermediate resonances. [Mathematical, priority and Lean scopes](PRIORITY.md) are separate. This is one updated project, not two ratings.
+
+**v2.3.0 evidence:** the complete atomic spectrum now follows from a paired endpoint construction uniform in the arithmetic ratio; earlier possible atoms and individual certificates are credited separately. This strengthens the same O-level Erdős #845 project, not a second rating. No new Lean coverage is assigned.
 
 ## Earlier assessments (historical)
 

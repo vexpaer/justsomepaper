@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ldens}{\underline{d}}
+\newcommand{\udens}{\overline{d}}
+\newcommand{\Z}{\mathbb Z}
+\title{The complete atomic spectrum of optimal smooth-sum spread}
+\author{Ximing Wang (with AI assistance)}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\rho(n)$ be the least largest-to-smallest ratio in a representation
+of $n$ by distinct $3$-smooth summands. We prove that
+$\{n:\rho(n)=C\}$ has positive lower natural density exactly when
+$3<C<4$ and $C=2^a3^b$ for integers $a,b$. Every such atom also has
+positive mass in every macroscopic scaling band, with two-sided
+exponential bounds in the absolute ternary exponent on each compact
+subinterval of $(3,4)$. The proof works more
+generally for coprime bases $p,q$, each denomination usable $q-1$ times,
+when $q(P-p)<p$ and $P$ is the least power of $q$ exceeding $p$.
+We extend the earlier ternary--dyadic endpoint bound to this family:
+the missed proportion at $P-\epsilon$ is $O(\exp(-c/\epsilon))$.
+In the distinct $3$-smooth case the continuous
+component of the limiting law on a full scaling period has positive
+density almost everywhere on $(3,4)$.
+\end{abstract}
+
+\section{Statements and prior input}
+For coprime integers $p,q>1$, use denominations $q^i p^j$ with
+$i,j\ge0$, each at most $q-1$ times. Write $\rho_{p,q}(n)$ for the
+optimum spread. Set $P=q^K$, the least power of $q$ strictly larger
+than $p$, and put $r=P-p$. Throughout assume $qr<p$.
+The original bounded-spread question of Erd\H{o}s for $(p,q)=(3,2)$
+was answered by van Doorn and Everts with bound $6$ \cite{vd}.
+We use three established results from the companion papers:
+the scaled radix-population profile, including the strict-window
+version \cite{profile,threshold}; no singular-continuous part and
+the restriction of its possible atoms to ratios of denominations
+\cite{atoms}; and the sharp spread endpoints $p$ and $P$ in the stated
+family \cite{threshold}. Earlier exact positive-mass atoms in the
+distinct $3$-smooth case were proved individually
+\cite{atoms,threshold}. The earlier ternary--dyadic exponential endpoint bound is in \cite{jumps}; Section 4 extends it to the family and gives a direct all-residue prefix proof. We do not use any enumeration of candidate
+atoms in the argument below.
+
+\begin{theorem}[Exact spectrum]\label{atom}
+The following are equivalent:
+\begin{enumerate}
+\item $\ldens\{n:\rho_{p,q}(n)=C\}>0$;
+\item $p<C<P$ and $C=q^u p^v$ for some $u,v\in\Z$.
+\end{enumerate}
+At every ratio in (2), the exact-optimum event has positive limiting
+proportion in every fixed positive-length macroscopic scaling band.
+The atoms of the weak limiting law on each such band are precisely
+the ratios in (2). Moreover, on each compact $J\subset(p,P)$
+there are constants $c_1,c_2,c_3>0$ such that for $C=q^u p^v\in J$,
+\[
+ c_1p^{-|v|}\le \ldens\{n:\rho_{p,q}(n)=C\}
+ \le \udens\{n:\rho_{p,q}(n)=C\}\le c_2e^{-c_3|v|}.
+\]
+The same form of bounds holds for the limiting atom mass on each
+fixed macroscopic band (with band-dependent constants).
+\end{theorem}
+
+\begin{theorem}[Upper-end tail]\label{tail}
+There are constants $c,A,\epsilon_0>0$ depending on $p,q$ such that,
+for $0<\epsilon<\epsilon_0$,
+\[
+  \udens\{n:\rho_{p,q}(n)\ge P-\epsilon\}
+  \le A\exp(-c/\epsilon).
+\]
+The same bound holds for $>$ in place of $\ge$ and for the tail of the
+limiting profile, uniformly in normalized target phase.
+\end{theorem}
+
+We recall the profile with its target rescaled by the lower endpoint
+coefficient. Put
+\[
+ V_k=\frac{(p-1)(q-1)}{2\log p}\,kq^k,\qquad
+ \gamma(C)=1+\frac{2(C-p)}{p-1}.
+\]
+For $t=n/V_k$, a scaled lower cutoff $x$ can contribute in the limit
+only if $x\le t\le\gamma(C)x$. Scale the coins by $q^k$; row $j$
+then has coins $q^i p^j$ with $i\in\Z$. For a Haar residue
+$R\in\Z_p=\varprojlim\Z/p^m\Z$ the survival test through $m$ rows
+requires a sum in the specified window congruent to $R$ modulo $p^m$.
+Let $\theta_{\le C}(t)$ and $\theta_{<C}(t)$ denote the measures of
+residues with an infinitely surviving phase for $[x,Cx]$ and
+$[x,Cx)$, respectively, and with the target in the interior of its
+endpoint band. Integrating these functions gives the limit of the
+respective scaled counts on any fixed target interval
+\cite{profile,threshold}. Using closed target bands gives the same
+integrals. These statements apply to composite $p$ as well, since
+$q$ is a unit modulo every $p^m$.
+
+\section{One common partial sum and two endpoint tests}
+The least coin in row $j$ at cutoff $x$ is denoted by $m_j(x)$;
+it lies in $[x,qx)$. Row sums are consecutive multiples of $m_j(x)$
+because the allowed coin multiplicity is $q-1$. In a $C$-window with
+$C<P$ there are at most $K$ denominations in each row, so the
+possible digits are in $\{0,\dots,P-1\}$. In that set every digit
+in $[r,p-1]$ is alone in its congruence class modulo $p$:
+adding $p$ gives at least $P$, and subtracting $p$ gives a negative
+number. In particular, for
+\[
+ B=P/q,\qquad h=q^{\lfloor\log_q r\rfloor}
+\]
+we have $r\le B\le p-1$, $qr\le p-1$, and $h\le P/q^2$.
+Indeed $(q+1)r<P$, and $p>qP/(q+1)\ge P/q$.
+The following strict inequality provides phase-room:
+\begin{equation}\label{room}
+ \gamma(C)<q C/P\le \min\{q,C/(qh)\},\qquad p<C<P.
+\end{equation}
+For the first inequality compare the affine functions at $p$ and
+$P$: $qp/P>1$ and
+$\gamma(P)=1+2r/(p-1)\le1+2/q\le q$.
+
+At any stage we prescribe a residue modulo the next power of $p$.
+The invariant is that every live phase has \emph{one and the same
+numerical partial sum} $A$. The invariant holds before row zero.
+If $W$ is a row coin, requesting $A+dW$ means extending the residue
+to agree with this value modulo $p^{j+1}$. All fractional powers of
+$q$ here are units in that modulus. In a phase with least coin
+$m=m_j(x)$, its coefficient is forced modulo $p$. If the unique
+possible digit is not available, the phase is eliminated permanently.
+
+Take a guard phase $x_0>0$. Choose a positive-length target interval
+$I$ inside $(x_0,\gamma(C)x_0)$, close to $x_0$ from above, and an
+initial cutoff bank $[L,U]$ with $L<x_0<U$ such that for every $t\in I$
+\[
+ [t/\gamma(C),t]\subset (L,U),\qquad U/L<qC/P,
+ \qquad U<\min\{Px_0/C,,Cx_0/B\}.
+\]
+Such choices follow from \eqref{room} by taking $I$ and $U$ close
+enough to $x_0$ and then $L$ slightly below the smallest $t/\gamma(C)$.
+All these quantities can be fixed as ratios to $x_0$.
+There are two preparations:
+\begin{itemize}
+\item \emph{Wait.} Put $W=m_j(U)$, and request $A+rW$.
+For every live phase $x$, $W$ is either $m_j(x)$ or $q m_j(x)$,
+so the required digit is $r$ or $qr$, both unique. Its highest
+used coin is $hW$. In the first case $hW<qh x<Cx$; in the
+second $hW<qh U<C L\le Cx$. All live phases therefore continue
+with the same new sum.
+\item \emph{Raise the lower cutoff.} In an appropriate row choose
+a coin $w$ in
+\[
+ \big(\max\{U,C L/B\},\,\min\{qL,Cx_0/B\}\big).
+\]
+This is the least coin at every live phase. Request $A+B w$.
+The unique digit $B$ is available exactly for $x\ge Bw/C$.
+The new live bank is $[Bw/C,U]$, and $x_0$ is retained.
+\end{itemize}
+Fix $L_*$ strictly between $\max\{C/P,1/q\}x_0$ and $x_0$.
+While $L\le L_*$ the interval in the second operation has width
+bounded below in units of $x_0$, and by using its middle third each
+raise increases $L/x_0$ by a fixed positive amount. The needed
+rows are available in uniformly bounded waiting time, independent
+of starting row and of the absolute $x_0$: the fractional parts of
+$j\log_q p$ form an irrational rotation, whose first sufficiently
+long block is a net at any given positive resolution. Thus the live
+bank can be reduced to
+\begin{equation}\label{narrow}
+  L>\max\{C/P,1/q\}x_0,qquad
+  U<\min\{Px_0/C,Cx_0/B\}
+\end{equation}
+before a finite row bound depending only on the chosen ratios.
+All excluded phases were excluded using the closed window.
+
+Now let $C=q^u p^v$. There is no intervening power of $q$, so
+$v\ne0$. Choose the earlier of the two guard endpoint rows later
+than the preparation bound. If $v>0$, choose $x_0$ as a coin in
+that row and $Cx_0$ occurs $v$ rows later; if $v<0$, choose $Cx_0$
+as a coin in the earlier row, and $x_0$ occurs $|v|$ rows later.
+This choice is compatible with placing $x_0$ in any open positive
+interval, by the same irrational rotation. The preparation bound
+was independent of the particular $x_0$, and is paid \emph{before}
+the earlier endpoint row, not in the gap between the two rows.
+
+In the bottom row request $A+r x_0$. For $x\le x_0$ in the
+narrowed bank the least coin is $x_0$ and digit $r$ is available,
+uniquely. It uses $x_0$, since $r\equiv-p\pmod q$ is nonzero.
+For $x>x_0$ the least coin is $q x_0$ and the required digit is
+$B$ since $qB=P\equiv r\pmod p$. This digit is unavailable because
+$Px_0>C U$. Thus the bottom test keeps exactly $x\le x_0$.
+In the top row the least coin is $Cx_0/B$ throughout the narrowed
+bank, by \eqref{narrow}. Request $A+Cx_0$. The unique digit $B$
+uses the coin $Cx_0$ and is available exactly for $x\ge x_0$.
+Either endpoint test preserves the common-sum invariant, and waits
+are allowed between them. After both tests the closed guard is the
+only live phase. Its unique prefix includes the upper endpoint
+$Cx_0$, so \emph{no strict window} survives this prefix.
+
+\section{Positive mass and the converse}
+Every finite live guard prefix has a positive measure of extensions
+that survive forever. Here is a proof for arbitrary $p,q$ in the
+family. Recall the physical population length $Z_j$ of the residue
+interval \cite{profile}. While live its centered increments are
+bounded, and the accumulated nonnegative conditional drift in the
+next $s$ rows is at least $c_0s-c_1$ for positive $c_0$ and finite
+$c_1$, uniformly in starting row. This follows from irrational
+rotation visits to a fixed open interval of extra capacity, since
+$C>p$. Choose the upper stochastic rounding at finitely many
+successive rows. Each such choice has conditional probability at
+least $1/p$, maintains a positive population, and its physical
+increment is at least the drift. The physical population can
+therefore be raised above any fixed $M$. From there, first death
+$s$ rows later requires a bounded-increment stopped martingale
+deviation of at least $M+c_0s-c_1$. The sum of the resulting Azuma
+bounds is at most $C_0e^{-c_2 M}$ for $M>c_1$, by expanding the
+square in the exponent. It is less than $1/2$ for large $M$.
+
+The paired certificate consequently gives
+$\theta_{\le C}(t)-\theta_{<C}(t)\ge\nu>0$ throughout $I$, where
+$\nu$ is the positive Haar mass of the surviving guard extensions.
+Every relevant cutoff lies in the bank, and $x_0$ lies in the
+interior of its target band. Integrating the profile difference
+gives at least $(\nu|I|+o(1))V_k$ integers of exact optimum $C$
+on that band. Since $V_{k+1}/V_k\to q$, the lower natural density
+is positive. For an arbitrary macroscopic target band, choose
+$x_0$ in an open subinterval such that the small $I$ lies inside
+that band; late endpoint rows in this open range exist as above.
+This proves both positivity claims.
+
+The constants can be made uniform for $C$ in a compact interval
+$J\subset(p,P)$. The ratio margins in the preparation, the required
+row-band widths, and the target-band lengths can all be bounded
+away from zero there, using \eqref{room} and compactness. The earlier
+endpoint row can thus be chosen within a bounded number of rows,
+uniformly on $J$. To fit a prescribed target band, choose it by
+irrational rotation in a guard-phase interval of uniformly positive
+logarithmic length inside that band. The prescribed prefix has
+length at most $|v|+O_J(1)$. The number of extra upper-rounding
+steps before the probability of further survival is at least $1/2$
+is uniform as well, by the same drift argument with $C\ge\min J$.
+This gives the lower bounds with factor $p^{-|v|}$.
+
+For the upper bound, use the simultaneous stabilization argument of
+\cite{atoms} on a slightly larger compact ratio interval. The
+probability that any relevant window of a fixed compact target
+band first dies after the first $H$ rows is $O(e^{-cH})$: the
+$O((j+1)^2)$ phase/ratio configurations at row $j$ contribute only
+a polynomial factor to the exponential first-death bound. Off
+this exceptional residue event, the limiting optimum clipped to
+the larger ratio interval is the minimum of finitely many
+functions of $t$, with each candidate the maximum of a constant
+$w/l$, a nonconstant linear term and a nonconstant inverse-linear
+term (see \cite{atoms}). Here $w,l$ are the greatest and least
+coin in a subset of those first $H$ rows. Take $H=|v|$; none of
+the constants $w/l$ can equal $C$, by coprimality of the bases.
+The conditional law under a uniform target assigns zero mass
+to $C$, so the limiting atom mass is $O(e^{-c|v|})$. Weak
+convergence bounds the limsup of the actual exact-optimum
+proportion by this mass (the singleton is closed). Combining
+successive full multiplicative bands, whose endpoint scales are
+asymptotically geometric, gives the asserted upper natural
+density estimate.
+
+For $C\le p$, the known zero-density theorem excludes positive
+lower density. The known strict bound $P$ excludes exact optima
+at $C\ge P$. Every actual optimum is a ratio of two denominations.
+For weak limiting atoms, the profile law previously excluded
+nonlattice ratios and a mass at or below $p$ \cite{atoms}; the
+next section excludes a mass at $P$. This completes
+Theorem~\ref{atom}.
+
+\section{Exponential flatness at the upper endpoint}
+Choose a compact fixed range of target phases covering one
+multiplicative period, and $p<C_0<C<P$. For $C$ sufficiently
+close to $P$, every target $t$ offers an interior interval of
+cutoffs of logarithmic length at least a fixed $\ell>0$ and
+within a fixed compact set. We can require length less than
+one in base $q$ logarithms. In each row the cutoffs at which
+the full $K$ denominations are \emph{not} strictly available
+occupy a single circular arc in log phase of length
+$\log_q(P/C)=O(P-C)$, with endpoints immaterial to this estimate.
+For the first $H=\lfloor \ell/(2\log_q(P/C))\rfloor$ rows take
+a cutoff outside the union of their bad arcs. At that fixed
+cutoff all those rows have $P>p$ digits. Every residue modulo
+$p^H$ consequently survives them: the next digit interval
+contains a representative of every residue modulo $p$.
+
+For any fixed cutoff in the compact set, the probability of
+first death at row $j>H$ is at most $A_1 e^{-c_1 j}$, uniformly
+for $C\ge C_0$, by the physical drift and stopped Azuma argument
+in \cite{profile}. The same positive-capacity open rotation
+arc can be used throughout that range of $C$. More explicitly,
+first death after an initially live trajectory requires overcoming
+$c_3 j-O(1)$ accumulated drift with bounded martingale increments.
+Summing over $j>H$ shows that this chosen strict cutoff survives
+with probability at least $1-A_2 e^{-c_2 H}$. This bounds
+$1-\theta_{<C}(t)$ uniformly in the fundamental range and hence
+on all positive $t$ by multiplicative periodicity. The integrated
+profile yields Theorem~\ref{tail}, also excluding a limiting
+atom at the upper endpoint. No claim is made about the matching
+asymptotic tail or the sizes of the individual jumps.
+
+\section{Continuous component over a ternary--dyadic period}
+For $(p,q)=(3,2)$ use a full fundamental target interval and
+its uniform target measure. The companion nonconstancy theorem
+\cite{threshold} says that for every $3<C<4$ the profile is
+not almost everywhere constant in $t$ on that period. Fix
+$C$ not a ratio of denominations. The limiting optimum has no
+atom there, and nonconstancy implies a positive Haar set of
+residues $R$ for which the optimum as a function of $t$ is
+below $C$ on a positive-measure subset and above $C$ on another.
+Otherwise its success indicator would be constant almost
+everywhere in $t$ for almost every $R$, contrary to nonconstancy.
+
+For almost every $R$ the simultaneous stabilization in
+\cite{atoms} applies on a compact ratio neighborhood of $C$.
+On clipping to the ends of that neighborhood, its
+optimum is a continuous piecewise function of $t$, with
+finitely many constant, linear, or inverse-linear pieces.
+The derivatives of the nonconstant pieces are uniformly bounded
+in absolute value: their coefficients come from the bounded
+phase and coin range forced by the compact target and ratio
+ranges. By continuity, for each residue with both sides as
+above, its range contains an open neighborhood of $C$.
+A positive-measure set of residues has a common such neighborhood
+by countable exhaustion. On this neighborhood, apart from
+the finitely many plateau values for each residue, each value has
+a preimage on a nonconstant piece. Change of variables on those
+pieces lower bounds the continuous pushforward density by the
+inverse derivative bound (including the uniform target
+normalization). Fubini over that positive Haar set gives a
+positive density lower bound on the common neighborhood.
+In particular the continuous component has positive density
+almost everywhere on $(3,4)$; the countable lattice ratios do
+not affect this conclusion.
+
+\begin{thebibliography}{9}
+\bibitem{vd} W. van Doorn and A. R. H. Everts,
+\emph{Smooth sums with small spacings}, arXiv:2511.04585.
+\bibitem{profile} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums: a radix population
+process and an almost-everywhere obstruction}, companion manuscript.
+\bibitem{atoms} X. Wang (with AI assistance),
+\emph{Atoms in the optimal-spread law for smooth sums}, companion
+manuscript.
+\bibitem{jumps} X. Wang (with AI assistance),
+\emph{Log-periodic jumps and nonexistence of natural density for short smooth sums}, companion
+supplement \texttt{phase-jumps.tex}.
+\bibitem{threshold} X. Wang (with AI assistance),
+Erd\H{o}s \#845 optimal smooth-sum spread and natural-density
+classification, \href{https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.2.1}{version 2.2.1}, 2026.
+\end{thebibliography}
+\end{document}

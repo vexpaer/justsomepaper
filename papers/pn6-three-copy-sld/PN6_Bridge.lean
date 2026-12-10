@@ -57,7 +57,10 @@ theorem choi_biquadratic_nonneg_real (a0 a1 a2 b0 b1 b2 : ℝ) :
         (a2 * b0^2 - a1 * b1 * b2)^2 +
         (b0 * (a1 * b2 - a2 * b1))^2 +
         (b1 * (a1 * b1 - a2 * b2))^2 := by positivity
-    nlinarith
+    have hprod : 0 ≤ (b0^2 + b1^2) * choiFormReal a0 a1 a2 b0 b1 b2 := by
+      rw [hid]
+      exact hsq
+    exact (mul_nonneg_iff_of_pos_left hsum).mp hprod
 
 /-! ## 2. Strict positivity of the actual model Gram matrix -/
 

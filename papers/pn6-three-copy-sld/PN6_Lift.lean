@@ -104,7 +104,6 @@ theorem pairedEffect_posSemidef (a c : m → q → ℝ) (i : m) (sign : Bool) :
     (fun x => a i x + (if sign then c i x else -c i x))
 
 omit [Fintype q] [Fintype m] [DecidableEq q] [DecidableEq m] in
-/-- Opposite signs cancel all support/complement cross terms exactly. -/
 theorem pairedEffect_sum (a c : m → q → ℝ) (i : m) :
     pairedEffect a c i true + pairedEffect a c i false =
       Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i) := by
@@ -142,8 +141,6 @@ theorem pairedPOVM_complete (a c : m → q → ℝ)
 
 
 omit [DecidableEq q] [DecidableEq m] in
-/-- A finite family admits a strict support contraction with an explicit
-positive scale. The bound is controlled by the sum of all squared entries. -/
 theorem exists_positive_support_scale (v : m → q → ℝ) :
     ∃ t : ℝ, 0 < t ∧
       t^2 * (∑ i, ∑ j, (v i j)^2) < 1 ∧
@@ -226,13 +223,18 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
             ((t * v i x) * z x) * ((t * v i y) * z y) := by
           simp [dotProduct, Matrix.mulVec, Matrix.of_apply, Matrix.vecMulVec,
             Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+        _ = ∑ x, ∑ i, ∑ y,
+            ((t * v i x) * z x) * ((t * v i y) * z y) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          exact Finset.sum_comm
         _ = ∑ i, ∑ x, ∑ y,
             ((t * v i x) * z x) * ((t * v i y) * z y) := by
-          simp_rw [Finset.sum_comm]
+          exact Finset.sum_comm
         _ = ∑ i, (∑ x, (t * v i x) * z x)^2 := by
           apply Finset.sum_congr rfl
           intro i hi
-          rw [pow_two, Finset.sum_mul, Finset.mul_sum]
+          simp only [pow_two, Finset.sum_mul, Finset.mul_sum]
     have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
         ∑ j, (z j)^2 := by
       simp [dotProduct, pow_two]
@@ -261,6 +263,42 @@ def fullMeasurementVector {s c : Type*} (t : ℝ)
     | Sum.inl a => t * v i a
     | Sum.inr b => k i b
 
+/-- Coordinate inclusion of the support summand. -/
+def leftInclusion {s c : Type*} [DecidableEq s] :
+    Matrix (s ⊕ c) s ℝ :=
+  fun x y => match x with
+    | Sum.inl a => if a = y then 1 else 0
+    | Sum.inr _ => 0
+
+/-- Coordinate inclusion of the complement summand. -/
+def rightInclusion {s c : Type*} [DecidableEq c] :
+    Matrix (s ⊕ c) c ℝ :=
+  fun x y => match x with
+    | Sum.inl _ => 0
+    | Sum.inr a => if a = y then 1 else 0
+
+/-- The direct-sum of two positive-semidefinite blocks is positive semidefinite. -/
+theorem posSemidef_fromBlocks_diag
+    {s c : Type*} [Fintype s] [Fintype c] [DecidableEq s] [DecidableEq c]
+    (A : Matrix s s ℝ) (D : Matrix c c ℝ)
+    (hA : A.PosSemidef) (hD : D.PosSemidef) :
+    (Matrix.fromBlocks A (0 : Matrix s c ℝ) (0 : Matrix c s ℝ) D).PosSemidef := by
+  let L : Matrix (s ⊕ c) s ℝ := leftInclusion
+  let R : Matrix (s ⊕ c) c ℝ := rightInclusion
+  have hL : (L * A * Lᴴ).PosSemidef := hA.mul_mul_conjTranspose_same L
+  have hR : (R * D * Rᴴ).PosSemidef := hD.mul_mul_conjTranspose_same R
+  have hEq :
+      L * A * Lᴴ + R * D * Rᴴ =
+        Matrix.fromBlocks A (0 : Matrix s c ℝ) (0 : Matrix c s ℝ) D := by
+    ext x y
+    cases x <;> cases y <;>
+      simp [L, R, leftInclusion, rightInclusion, Matrix.mul_apply,
+        Matrix.conjTranspose_apply, Matrix.fromBlocks_apply₁₁,
+        Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁,
+        Matrix.fromBlocks_apply₂₂]
+  rw [← hEq]
+  exact hL.add hR
+
 /-- A contraction on the complement, together with a sufficiently small
 support scaling, gives a genuine finite POVM on the full direct-sum space.
 The plus/minus effects are positive and the residual effect is positive. -/
@@ -283,14 +321,11 @@ theorem exists_paired_POVM_from_complement_contraction
   let D : Matrix c c ℝ := 1 - ∑ i, Matrix.vecMulVec (k i) (k i)
   let a : m → (s ⊕ c) → ℝ := supportEmbed (fun i j => t * v i j)
   let b : m → (s ⊕ c) → ℝ := complementEmbed k
-  let w : m → (s ⊕ c) → ℝ := fullMeasurementVector t v k
   have hA : A.PosDef := by simpa [A] using hS
   have hD : D.PosSemidef := by simpa [D] using hK
   have hBlock : (Matrix.fromBlocks A (0 : Matrix s c ℝ)
-      (0 : Matrix c s ℝ) D).PosSemidef := by
-    letI : Invertible A := hA.isUnit.invertible
-    rw [Matrix.fromBlocks₁₁ (B := (0 : Matrix s c ℝ)) D hA]
-    simpa using hD
+      (0 : Matrix c s ℝ) D).PosSemidef :=
+    posSemidef_fromBlocks_diag A D hA.posSemidef hD
   have hBlockEq :
       (1 - ∑ i, (Matrix.vecMulVec (a i) (a i) +
         Matrix.vecMulVec (b i) (b i)) :
@@ -299,7 +334,9 @@ theorem exists_paired_POVM_from_complement_contraction
     ext x y
     cases x <;> cases y <;>
       simp [A, D, a, b, supportEmbed, complementEmbed,
-        Matrix.vecMulVec, Matrix.fromBlocks]
+        Matrix.vecMulVec, Matrix.one_apply, Matrix.fromBlocks_apply₁₁,
+        Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁,
+        Matrix.fromBlocks_apply₂₂]
   have hEffects :
       (1 - ∑ i, (Matrix.vecMulVec (a i) (a i) +
         Matrix.vecMulVec (b i) (b i)) :

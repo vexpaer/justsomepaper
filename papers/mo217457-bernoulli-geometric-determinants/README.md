@@ -16,10 +16,10 @@ See [PRIORITY.md](PRIORITY.md) for the separate proof-priority and Lean-priority
 
 ## Main theorem
 
-For independent X_i in {0,1}, write p=a0, q=b0, r=c0, and R=(s0+s1+s2)/s0. For every n>=1,
-[
-D_n=(1/(qr))R^{n-1}, qquad -D-tilde_n=((s0+s1)/(s0qr))R^{n-1}.
-]
+For independent Bernoulli variables X_i in {0,1}, write p=a0, q=b0, r=c0, and R=(s0+s1+s2)/s0. For every n>=1, the exact formulas are:
+
+- D_n = R^(n-1)/(q r)
+- -Dtilde_n = ((s0+s1)/(s0 q r)) R^(n-1)
 When qr<1, R>1, D_n is strictly increasing and positive, and D-tilde_n is strictly decreasing and negative for every n>=0.
 
 ## Included results
@@ -32,7 +32,7 @@ When qr<1, R>1, D_n is strictly increasing and positive, and D-tilde_n is strict
 
 ## Verification scope
 
-The supplied Lean 4.36.0 archive contains six Lean files, 2,292 lines and 155 declarations. The Gemini build report records 14/14 successful lake build jobs, zero sorry, zero warnings, and zero native_decide. Repository CI replays the build and checks the axiom audit.
+The supplied Lean 4.36.0 archive contains six Lean files, 2,292 lines and 155 declarations. The supplied build report records 14/14 successful lake build jobs, zero sorry, zero warnings, and zero native_decide. Repository CI replays the build and checks the axiom audit.
 
 **Formalized:** the coupled counterexample, the independent degenerate examples, and the full Bernoulli geometric-law/strict-monotonicity theorem. The low-order Lean module proves only D0, D1, and D-tilde0.
 

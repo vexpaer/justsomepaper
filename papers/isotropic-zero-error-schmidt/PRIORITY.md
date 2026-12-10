@@ -1,5 +1,11 @@
 # Priority and scope (2026-12-10)
 
+## v2.4.0: finite-block exact PPT
+
+- Wang–Wilde's one-shot channel and state SDP criteria ([channel](https://arxiv.org/abs/1809.09592), [state](https://arxiv.org/abs/2007.14270)) underlie both finite formulas. Their [errata](https://zenodo.org/records/11061473) rule out using general single-copy kappa additivity. We use neither that claim nor the regularized formula as a finite-size premise. The source already gives asymptotic PPT costs for standard dephasing, isotropic and erasure cases; our scope is the integer one-shot rank for general Schur channels and the positive-tail test for flagged isotropic products. The finite-dimensional LOCC–Choi rank correspondence is prior (see [Namiki](https://arxiv.org/abs/1307.2727)). PPT conversion of maximally entangled inputs was already studied by [Matthews–Winter](https://arxiv.org/abs/0801.4322).
+- The new Schur certificate works without covariance. The flagged law gives the exact extra resource dimension for every length at integer nonconstant mean rank, and also handles noninteger isotropic branches. The noncovariant projector application uses input-uniform Hamming truncation and gives the leading-order maximal dimension-normalized gap.
+- Targeted searches found the SDP criteria and asymptotic erasure formula, but no matching closed finite-block formula or noncovariant near-free separation. Priority is provisional. The analytic proofs and exact arithmetic replays are not a Lean formalization.
+
 ## v2.3.1: prior one-copy projector bound
 
 - The one-copy bound by codimension plus one is already [Theorem 4 of Johnston–Moein–Pereira–Plosker (2022)](https://arxiv.org/abs/2205.05110). Here it is reproved by an explicit signed-minor ensemble. The exact product ranks for full-minor subspaces and their operational consequences for Fourier-complement channels are separate claims. This patch adds the citation; no rate or threshold changes.

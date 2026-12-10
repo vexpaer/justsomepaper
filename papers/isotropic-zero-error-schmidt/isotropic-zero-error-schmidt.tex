@@ -31,7 +31,10 @@ state, including arbitrary phases and nonuniform populations.
 Fourier-complement projectors yield channels arbitrarily close to
 complete dephasing with unbounded exact LOCC cost. We also determine the exact
 rank-five and rank-seven thresholds and complete the full two-copy
-Schmidt-number staircase for isotropic qutrits.
+Schmidt-number staircase for isotropic qutrits. We determine the exact
+integer PPT resource ranks for arbitrary Schur channels and flagged
+isotropic products, including a finite-length correction for erasure, and
+prove a leading-order maximal near-free separation without covariance.
 Separately, we correct the two-copy rank-three threshold predicted by
 Terhal and Horodecki, show a strict three-copy gap between coherent and
 isotropic rank-three thresholds, and determine the full-Schmidt-number
@@ -1209,7 +1212,221 @@ In the rank-sixteen verifier the analogous series is truncated at $\ell=34$. It 
 \]
 All low-bin probabilities have positive interval lower endpoints. The finite certificate and the uniform interval verification are in \texttt{verify\_rank8.py} and \texttt{verify\_rank16.py}; both use integer and rational arithmetic only. Finally all assigned probabilities sum to one since each code generates exactly $2^s-1$ unit nonzero differences. This proves Theorem~\ref{thm:powers} including by duality the powers close to the top rank.
 
-\begin{thebibliography}{9}
+\section{Finite-block PPT dilution beyond the asymptotic rate}
+\label{sec:exactpptfinite}
+We use only the one-shot semidefinite criterion of Wang and Wilde
+\cite[Theorem~15]{WWexact}, not their general additivity claim, which was corrected
+in \cite{WWerrata}. Let \(J\) be an unnormalized channel Choi matrix, and let
+\(\Gamma\) denote partial transpose on the receiving side. For integer \(M\ge2\),
+exact simulation from \(\Phi_M\) under completely PPT-preserving operations is
+equivalent to the existence of \(Q\ge0\) with
+\[
+ \Tr_B Q=I,\qquad
+ -(M-1)Q^\Gamma\le J^\Gamma\le(M+1)Q^\Gamma.
+ \tag{P}
+\]
+For formation of a state \(\rho\), replace \(J\) by \(\rho\) and the marginal
+constraint by \(\Tr Q=1\) \cite[Appendix A]{WWs}. Equivalently the two inequalities
+tested on the symmetric and antisymmetric input sectors give the Choi matrix
+of a simulator using \(J\) on \(\Phi_M\) and \(Q\) on its orthogonal complement.
+Adding positive computational-basis diagonal padding to \(Q\) preserves both
+inequalities.
+
+\begin{theorem}[Every Schur channel, exact PPT rank]
+For any correlation matrix \(C\), the least PPT resource rank for the
+point-to-point Schur channel \(X\mapsto C\odot X\) is
+\[
+                       \left\lceil \rho(|C|)\right\rceil ,
+\]
+where \(|C|\) is entrywise modulus and \(\rho(\cdot)\) is spectral radius.
+For an arbitrary finite parallel product use the ceiling of the product of
+these radii. If the resource is counted in whole ebits, take the ceiling of
+the base-two logarithm of the product instead.
+\end{theorem}
+
+\begin{proof}
+Set \(L=\rho(|C|)\). A normalized nonnegative Perron eigenvector \(v\)
+gives a local probe \(\sum_i v_i|ii\rangle\). Its output is maximally correlated
+with coefficient matrix \(\diag(v)C\diag(v)\), so its partial-transpose
+trace norm is \(v^\top|C|v=L\). This norm cannot increase deterministically
+under PPT operations, since the conjugated partially transposed map is CPTP.
+Thus \(M\ge L\). If \(M=1\) then \(C=I\), which transmits only a classical index.
+
+For \(M\ge L\), \(M\ge2\), choose \(v\) strictly positive block by block using
+the Perron vector for each connected component of \(|C|\), with its own
+eigenvalue at most \(L\). The Choi \(J\) has coefficient \(C\) on the
+\(|ii\rangle\) block. Set \(Q\) on that block to
+\((M I-C)/(M^2-1)\), and its value on \(|ij\rangle\) for \(i\ne j\) to
+\(M|C_{ij}|v_j/((M^2-1)v_i)\), with no other entries.
+Positivity of the correlated block follows from
+\(\lambda_{\max}(C)\le\rho(|C|)\), by taking entrywise absolute values of
+the eigenvector in the Rayleigh quotient. The partial trace is diagonal
+with entries at most \((ML-1)/(M^2-1)\le1\), so fill the deficit on \(|ii\rangle\).
+Before padding, in each \(|ij\rangle,|ji\rangle\) block, the two slack matrices
+in (P) have nonnegative diagonals and the geometric mean of the two diagonal
+entries equals the modulus of their off-diagonal entry:
+these moduli are \(M|C_{ij}|/(M+1)\) and \(M|C_{ij}|/(M-1)\), respectively.
+The scalar blocks on \(|ii\rangle\) also satisfy (P).
+This gives the exact upper bound; tensor-product moduli have multiplicative
+Perron radius. The claim is a finite parallel formula and does not assume
+that a noncovariant Schur channel is teleportation-simulable from its
+particular Choi state.
+\end{proof}
+
+For comparison, the LOCC resource rank of a channel is the Schmidt number
+of its Choi state \cite{Namiki}. Indeed a bounded-Schmidt-rank Choi
+decomposition supplies Kraus operators of bounded rank; Alice applies the
+instrument and teleports the output support of the realized Kraus operator.
+Conversely a local maximally entangled probe extracts the Choi state.
+Thus for the Schur channel it is the factor width of \(C\). In particular,
+the factor-width-two formula above gives equality of the PPT and LOCC budgets
+in whole ebits for arbitrary finite products of these Schur channels, without
+a covariance assumption.
+
+\subsection{Flagged isotropic products and the erasure-channel threshold}
+Take a perfectly locally readable flag of probabilities \(p_j\), where branch
+\(j\) is a finite product of isotropic states. A branch may include arbitrary
+PPT states as free tensor factors. Define the random variable \(R\) by
+\[
+       R_j=\prod_{i\text{ in branch }j}\max\{1,d_i F_i\},\qquad
+       \Pr(R=R_j)\text{ counted with weight }p_j.
+\]
+Each branch can instead be a maximally entangled state of any integer rank
+\(R_j\), a special case that includes erasure-channel resources.
+
+\begin{theorem}[Exact flagged PPT dilution]
+With the flag and branches above and \(M\ge2\), the resource \(\Phi_M\) suffices
+if and only if
+\[
+ M\,\mathbb E R+\mathbb E (R-M)_+\le M^2.                        \tag{1}
+\]
+Resource rank \(1\) suffices exactly when \(R=1\) almost surely. For a finite
+product of flagged states use the product of their independent \(R\)'s.
+In particular, for any unflagged isotropic product, the exact resource rank
+is \(\lceil\prod_i\max\{1,d_iF_i\}\rceil\).
+\end{theorem}
+\begin{proof}
+A PPT tensor factor may be discarded or prepared freely; hence first treat a
+single branch product \(\sigma\) of strictly NPT isotropic factors, with
+\(R=\|\sigma^\Gamma\|_1\). On one strictly NPT isotropic factor,
+\(\operatorname{sign}(\rho_{d}(F)^\Gamma)\) is the swap. The positive
+operator \(S=|\rho_{d}(F)^\Gamma|^\Gamma\) commutes with \(\rho_d(F)\).
+Its eigenvalue on \(\Phi_d\) is \(1/d\), and on the complement its eigenvalue
+is no smaller than that of \(\rho_d(F)\), since taking absolute values of
+the negative antisymmetric eigenvalue increases their average.
+Consequently \(\rho_d(F)\le dF S\). These properties tensorize:
+\(S=|\sigma^\Gamma|^\Gamma\ge0\), \(\sigma\le R S\), and the partial
+transpose of the sign operator is positive (it is a positive multiple
+of the tensor product of the Bell projections).
+
+Let \(q_\pm\) be the traces of \(Q^\Gamma\) on the two sign sectors.
+The inequalities (P) give
+\(q_+\ge(R+1)/(2(M+1))\) and \(q_-\ge(R-1)/(2(M-1))\).
+Also \(q_+\ge q_-\), since the partial transpose of the sign operator
+is positive and \(Q\ge0\). These lower-bound \(\Tr Q=q_++q_-\).
+If \(R\le M\), take \(Q=(M S-\sigma)/(M^2-1)\); this attains the
+sector bounds. If \(R>M\), take
+\(Q=(R S-\sigma)/((R+1)(M-1))\); its negative-sector ratio attains the
+second bound, while the positive-sector ratio is large enough.
+Both choices are positive by domination and satisfy the operator inequalities
+before any normalization padding. The least trace in both cases is therefore
+\[
+                 \frac{M R-1+(R-M)_+}{M^2-1}.
+\]
+It is \(1/(M+1)\) for a PPT-only branch, since \(Q=\sigma/(M+1)\) suffices
+and the trace of the upper operator inequality forces this value.
+Local pinching of the flag can be applied to any candidate \(Q\).
+The sector problems on different flag values then decouple, and their least
+traces scale linearly in \(p_j\). Summing and padding proves (1).
+\end{proof}
+
+For the \(d\)-dimensional erasure channel of erasure probability
+\(\epsilon\), \(R=d\) with probability \(1-\epsilon\), and \(R=1\) otherwise.
+The state criterion is also necessary and sufficient for simulating the
+channel: a local Bell probe extracts the resource, and the un-erased
+branch uses ordinary teleportation while the erased branch outputs the
+erasure flag. A shared joint resource prepared in advance also works for
+sequential uses. For \(n\) erasure uses, (1) is an explicit binomial formula
+with \(R_n=d^K\), \(K\sim\mathrm{Bin}(n,1-\epsilon)\).
+The regularized cost is the familiar \(\log_2\mathbb E R\); the positive tail
+resolves the finite-block rounding that this rate does not specify.
+
+In particular, if \(R\) is nonconstant and \(L=\mathbb E R\) is an integer,
+the exact minimum rank is \(L^n+1\) at every positive block length \(n\).
+Indeed \(M=L^n\) leaves a positive tail, and \(M=L^n+1\) always suffices.
+More generally, for any fixed nonconstant finite branch law, the unrounded
+root of (1) lies in \((L^n,L^n+1)\) and equals
+\(L^n+1-O(e^{-c n})\) with \(c>0\). To see this, write
+\(\widetilde p_j=p_j R_j/L\). Then
+\(\mathbb E_{\widetilde p}\log R=\log L+D(\widetilde p\|p)>\log L\).
+Under the independent tilted law, except with exponentially small
+probability \(R_n\ge L^n e^{a n}\) for some \(a>0\), by the bounded-variable
+Chernoff inequality. Uniformly for \(L^n\le M\le L^n+1\),
+\(\mathbb E(R_n-M)_+/L^n=\mathbb E_{\widetilde p}(1-M/R_n)_+
+=1-O(e^{-c n})\). Substitution in the monotone scalar threshold proves
+the claim. In contrast, unflagged isotropic products require no such
+correction beyond taking the ceiling. These are finite-rank statements,
+not a claim that exact costs are additive for arbitrary states.
+
+\subsection{Near-free separation without assuming covariance}
+Let \(P\) project onto the kernel of a full-spark \(r\)-by-\(d\) matrix,
+\(Q_0=I-P\), \(q_i=(Q_0)_{ii}\), \(q=\max_i q_i<1\),
+and \(D_{ii}=(1-q_i)^{-1/2}\). The Schur correlation matrix
+\(C=DPD\) is normalized without using any group symmetry. Its exact
+LOCC rank on \(n\) copies is \((r+1)^n\)
+by the projector factor-width and sparse-tensor arguments above
+(positive diagonal congruence preserves each support).
+Its half diamond distance to complete dephasing is at most \(q/(1-q)\).
+Indeed
+\[
+ C-I=\diag\big(q_i/(1-q_i)\big)-D Q_0 D ,
+\]
+and the two CP Schur terms have diamond norms at most \(q/(1-q)\), since
+their adjoints send identity to a diagonal bounded by this multiple of
+identity. Its exact PPT rank is determined by the Schur theorem above.
+
+There is also an input-uniform approximate LOCC protocol with rate
+at most \(h_2(q)+q\log_2(d-1)\) when \(q<1-1/d\).
+The diagonal Kraus instrument from the columns of \(DP\) has flag \(j\);
+on basis input \(i\), its probability of \(j\ne i\) is \(q_i\),
+using \(P^2=P\) and the diagonal normalization. On \(n\) uses retain in
+branch \(j_1,\ldots,j_n\) only the coordinates in its Hamming ball of radius
+\(\lfloor n(q+\eta)\rfloor\), with \(q+\eta<1-1/d\), and teleport the resulting
+subspace. The omitted squared norm on any basis input is at most
+\(e^{-2n\eta^2}\) by the Bernoulli tail bound. Because the total failure
+operator is diagonal this bound applies in operator norm, hence also to
+any state with a reference. For Stinespring sums the retained and omitted
+amplitudes are complementary orthogonal projections: their omitted norm
+bounds the channel change by twice its square root plus the replacement
+probability, uniformly. The Hamming-ball dimension gives the claimed
+entropy exponent as \(\eta\) decreases to zero.
+
+For an explicit asymmetric sequence, start with \(r\) consecutive Fourier
+rows and multiply column \(0\) by \(2\). With original \(Q\) and \(t=r/d\),
+Sherman--Morrison gives the new
+\(Q_0=B(Q-3Q e_0 e_0^* Q/(1+3t))B\), with \(B=\diag(2,1,\dots,1)\).
+Then \(q\le4t\). The largest absolute row sum of \(Q_0\) is at most
+\(4(1+3t)\) times that of \(Q\), by \(|Q_{i0}|\le t\); the latter is
+\(O(1+\log r)\) by the Fourier bound above. The new normalized \(C\) is not
+circulant for \(r/d\) sufficiently small and \(r\ge1\):
+the ratio of the magnitudes at \((0,1)\) and \((1,2)\) tends to \(2\)
+as \(r/d\to0\). This follows by
+\(Q_{01}=Q_{12}\ne0\) for \(r<d\), the formula
+\(Q_{0,01}=2Q_{01}/(1+3t)\), and the relative correction at \((1,2)\)
+being at most \(3t\): \(|Q_{10}|=|Q_{12}|\), \(|Q_{02}|\le t\).
+The normalizing factors are \(1+O(t)\).
+Set \(r=\lfloor d/(\ln d)^2\rfloor\). The distance and approximate LOCC
+rate tend to zero, while the exact LOCC--PPT cost difference is
+\(\log_2 d-O(\log\log d)\) in the sense of a matching leading order:
+the lower estimate follows from the respective exact ranks and the
+row-sum bound, and teleportation gives the upper limit \(\log_2 d\).
+This construction does not fill the projector kernel or claim a
+full-rank robustness result.
+
+\begin{thebibliography}{99}
+\bibitem{WWs} X. Wang and M. M. Wilde, \emph{Cost of quantum entanglement simplified}, Phys. Rev. Lett. 125, 040502 (2020), \href{https://arxiv.org/abs/2007.14270}{arXiv:2007.14270}.
+\bibitem{WWerrata} X. Wang and M. M. Wilde, \emph{Errata for Cost of quantum entanglement simplified and Exact entanglement cost of quantum states and channels under PPT-preserving operations} (2024), \href{https://zenodo.org/records/11061473}{doi:10.5281/zenodo.11061473}.
+\bibitem{Namiki} R. Namiki, \emph{Composability of partial-entanglement-breaking channels via entanglement-assisted local operations and classical communication}, \href{https://arxiv.org/abs/1307.2727}{arXiv:1307.2727}.
 \bibitem{WWexact} X. Wang and M. M. Wilde, \emph{Exact entanglement cost of quantum states and channels under PPT-preserving operations}, Phys. Rev. A 107, 012429 (2023), \href{https://arxiv.org/abs/1809.09592}{arXiv:1809.09592}.
 \bibitem{WildeEC} M. M. Wilde, \emph{Entanglement cost and quantum channel simulation}, Phys. Rev. A 98, 042338 (2018), \href{https://arxiv.org/abs/1807.11939}{arXiv:1807.11939}.
 \bibitem{BCPT} E. G. Boman, D. Chen, O. Parekh, and S. Toledo, \emph{On factor width and symmetric H-matrices}, Linear Algebra Appl. 405, 239--248 (2005), \href{https://doi.org/10.1016/j.laa.2005.03.029}{doi:10.1016/j.laa.2005.03.029}.

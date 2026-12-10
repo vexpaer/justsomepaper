@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**206 research paper directories · 44 independent formalizations · 250 indexed projects**
+**207 research paper directories · 44 independent formalizations · 251 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -12,11 +12,11 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | --- | ---: | --- | ---: |
 | 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 15 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
-| 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 18 |
+| 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 19 |
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 142 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 52 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 8 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -89,10 +89,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐇 **D** |
 
-### Graph theory (54)
+### Graph theory (55)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Figueroa-Centeno–Ichishima–Muntaner-Batle — super edge-magic book graphs](papers/figueroa-centeno-book-super-edge-magic/) | Complete classification of \(B_n=K_{1,n}\square K_2\), resolving the residual \(n\equiv5\pmod8\) branch; even branch credited to 2001/2009 prior work. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/figueroa-centeno-book-super-edge-magic-v1.0.0) (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/figueroa-centeno-book-super-edge-magic.yml) — Lean 4.36.0, Init-only, 21 files / 4,352 lines; Gemini-reported 44-job build; 46 finite + 234 asymptotic Python checks. | 🦌 **A** |
 | [Ponraj–Annathurai–Kala — Remainder cordiality of complete graphs](papers/ponraj-remainder-cordial-kn/) | 🟡 Provisional first complete proof that K_n is remainder cordial iff n ≤ 3; exact row sums and bijection invariance. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ponraj-remainder-cordial-kn-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/ponraj-remainder-cordial-kn-lean.yml) — Gemini-reported full Lean 4.36.0; independent replay pending. [Alternate Round 108 Lean proof and original artifacts](papers/ponraj-remainder-cordial-kn/round108/). | 🥚 Pending |
 | [Ponraj–Sathish Narayanan–Ramasamy (2015) & Seoud–Aboshady (2020) — parity-combination cordiality](papers/ponraj-seoud-parity-combination-cordiality/) | 🟡 Provisional first proofs of Ponraj Conjecture 2.1 (`K_n` PCC iff `n≤3`) and Seoud–Aboshady Conjecture 2.8 (sharp edge bound with connected extremizers); exceptional maxima 3 and 19. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ponraj-seoud-parity-combination-cordiality-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/ponraj-seoud-parity-combination-cordiality-lean.yml) Gemini-reported Lean 4.36.0, 12/12; core conjectures formalized. Exact exceptional-order maxima are paper-only; Python 4/4. | 🥚 Pending |
 | [Bača–Lin–Miller (2007) — 5-antimagic planar grids](papers/baca-lin-miller-grid-5-antimagic/) | Provisional first complete general proof: every P_m × P_n, m,n ≥ 2, except (2,2), has a type (1,1,1) 5-antimagic labeling; strip case previously known. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/baca-lin-miller-grid-5-antimagic-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/baca-lin-miller-grid-5-antimagic-lean.yml) Gemini-reported complete Lean 4.36.0 build; CI replay pending. | 🥚 Pending |

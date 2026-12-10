@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "policy_version": "1.3",
-  "assessment_date": "2026-12-10",
-  "assessment_note": "242 tracked entries rated; 1 tracked Pending. 243 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_date": "2026-12-11",
+  "assessment_note": "243 tracked entries rated; 8 tracked Pending. 251 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -20,11 +20,11 @@
   "counts": {
     "O": 15,
     "E": 4,
-    "A": 18,
+    "A": 19,
     "P": 142,
     "D": 52,
     "T": 11,
-    "Pending": 1
+    "Pending": 8
   },
   "projects": {
     "papers/isotropic-zero-error-schmidt": {
@@ -6713,6 +6713,133 @@
       ],
       "assessment_date": "2026-12-10",
       "assessment_scope": "Provisional six-component assessment of the complete mathematical proof, 204-state finite invariant, supplied Lean 4.36.0 recursive-model formalization, and independently replayed Python verifier. Mathematical and Lean priority remain provisional; the graph-to-datatype correspondence is in the manuscript, not separately formalized in Lean."
+    },
+    "papers/baca-lin-miller-grid-5-antimagic": {
+      "grade": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no grade assigned in this update."
+    },
+    "papers/barrientos-hevia-wheel-2-equitable": {
+      "grade": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no grade assigned in this update."
+    },
+    "papers/curran-locke-low-boolean-matrix-nim": {
+      "grade": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no grade assigned in this update."
+    },
+    "papers/mo204774-hh0-infinite-products": {
+      "grade": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no grade assigned in this update."
+    },
+    "papers/mo347261-greene-kleitman-lemma3": {
+      "grade": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no grade assigned in this update."
+    },
+    "papers/ponraj-remainder-cordial-kn": {
+      "grade": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no grade assigned in this update."
+    },
+    "papers/ponraj-seoud-parity-combination-cordiality": {
+      "grade": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no grade assigned in this update."
+    },
+    "papers/figueroa-centeno-book-super-edge-magic": {
+      "grade": "A",
+      "assessment": "provisional",
+      "preliminary_total": 65,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 17,
+        "importance": 12,
+        "reach": 9,
+        "history_attention": 8,
+        "method_innovation": 3
+      },
+      "basis": "Complete resolution of the residual branch of the 2001 Figueroa-Centeno–Ichishima–Muntaner-Batle conjecture, with an Init-only Lean formalization, 46 finite witnesses, and eight infinite construction subfamilies. The established even branch and original small cases are credited; importance is scoped to a sustained specialist graph-labeling problem.",
+      "total": 65,
+      "gate_checks": {
+        "E": false,
+        "A": true,
+        "O": "not assessed; total below threshold"
+      },
+      "evidence": [
+        "https://doi.org/10.1016/S0012-365X(00)00314-9",
+        "https://combinatorialpress.com/article/ars/Volume%20093/volume-93-paper-42.pdf",
+        "https://doi.org/10.1155/2021/8483926",
+        "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/figueroa-centeno-book-super-edge-magic"
+      ],
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Provisional six-dimension rating of the complete mathematical classification and the submitted end-to-end Lean package; priority remains provisional and journal peer review is not claimed."
     }
   }
 }

@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[expansion=false]{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Complete Resolution and Lean~4 Formalization of the\\Figueroa-Centeno--Ichishima--Muntaner-Batle Conjecture\\on Super Edge-Magic Labelings of Book Graphs}
+\author{Formalized Mathematical Research Project (Round 109)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We completely resolve the 2001 conjecture of Figueroa-Centeno, Ichishima, and Muntaner-Batle (still listed as open in Gallian's \emph{Dynamic Survey of Graph Labeling}, 29th ed., 2026, \S5.2, ref.~[1088]) characterizing all super edge-magic book graphs $B_n = K_{1,n} \mathbin{\square} K_2$. Specifically, we prove that for every $n \ge 5$, $B_n$ admits a super edge-magic total labeling if and only if $n$ is even or $n \equiv 5 \pmod 8$; together with the previously known $B_2$ labeling and the nonexistence of labelings for $B_1, B_3, B_4$, this settles all $n \ge 1$. The even branch was already known: $B_2$ was handled in the original work, and Yuansheng et al. (2009) proved the case of every even $n \ge 6$. The $n \equiv 5 \pmod 8$ branch remained open. We establish a universal spine reduction $(u, v, s_0) = (1, 7k+6, k+4)$ for $n = 8k+5$ with $k \ge 1$, while handling $k=0$ separately. The remaining cases are covered by eight asymptotic subfamilies and $46$ explicit finite witnesses for exceptional values $k \le 84$. The entire proof---including non-existence, even $n$, all eight asymptotic subfamilies, and all finite base cases---is formally verified in pure \texttt{Init}-only Lean~4.36.0 ($21$ modules, $4{,}352$ lines, zero \texttt{sorry}, zero \texttt{native\_decide}, zero warnings, depending only on the core axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), alongside an independent zero-dependency Python~3 verification suite.
+\end{abstract}
+\section{Introduction}
+A graph $G = (V, E)$ with $p = |V|$ vertices and $q = |E|$ edges is \emph{super edge-magic} (SEM) if there exists a bijection $f : V \cup E \to \{1, 2, \dots, p + q\}$ such that $f(V) = \{1, 2, \dots, p\}$ and the edge weight $f(x) + f(y) + f(xy)$ is a constant $c$ for every edge $xy \in E$. Equivalently, a bijection $f_V : V \to \{1, 2, \dots, p\}$ extends to a super edge-magic total labeling if and only if the induced edge sums $\{f_V(x) + f_V(y) : xy \in E\}$ form a set of $q$ consecutive integers $\{s_0, s_0 + 1, \dots, s_0 + q - 1\}$ (with magic constant $c = s_0 + p + q$).
+The \emph{$n$-book graph} $B_n = K_{1,n} \mathbin{\square} K_2$ ($n \ge 1$) has $p = 2n + 2$ vertices---two spine vertices $x_0, y_0$ joined by the spine edge $x_0 y_0$, together with $n$ pages $(x_i, y_i)$ ($1 \le i \le n$) forming $3n + 1$ edges: $x_0 y_0$, $x_0 x_i$, $y_0 y_i$, and $x_i y_i$. In 2001, Figueroa-Centeno, Ichishima, and Muntaner-Batle~\cite{FCIMB2001} proved that $B_n$ is not SEM when $n \equiv 1, 3, 7 \pmod 8$ or $n = 4$, constructed labelings for $n=2,5$, and conjectured that for $n \ge 5$, $B_n$ is SEM if and only if $n$ is even or $n \equiv 5 \pmod 8$. Yuansheng et al.~\cite{Yuansheng2009} proved the even case for $n \ge 6$. Simanihuruk et al.~\cite{Simanihuruk2021} studied the isomorphic $4$-cycle book $B[(4,n),2]$ and explicitly left the $n \equiv 5 \pmod 8$ case open in 2021; Gallian's 2026 Dynamic Survey~\cite{Gallian2026} still lists that branch as open.
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every integer $n \ge 1$, the book graph $B_n = K_{1,n} \mathbin{\square} K_2$ is super edge-magic if and only if $n = 2$, or $n \ge 5$ and either $n \equiv 0 \pmod 2$ or $n \equiv 5 \pmod 8$.
+\end{theorem}
+\section{Non-Existence and the Even-\texorpdfstring{$n$}{n} Branch}
+Let $u = f_V(x_0)$ and $v = f_V(y_0)$. Counting vertex degrees ($x_0, y_0$ have degree $n+1$; each $x_i, y_i$ has degree $2$), the sum of all $3n+1$ induced edge sums equals
+\[
+  2 \sum_{w=1}^{2n+2} w + (n - 1)(u + v) = (2n+2)(2n+3) + (n-1)(u+v).
+\]
+Equating this to $\sum_{j=0}^{3n} (s_0 + j) = (3n+1)s_0 + \frac{3n(3n+1)}{2}$ yields the fundamental congruence
+\begin{equation}\label{eq:magic-sum}
+  (3n + 1) s_0 = (2n + 2)(2n + 3) + (n - 1)(u + v) - \frac{3n(3n + 1)}{2}.
+\end{equation}
+\begin{proposition}[Modular Obstruction and $n=4$]\label{prop:nonexist}
+If $n \equiv 3$ or $7 \pmod 8$, the right-hand side of~\eqref{eq:magic-sum} is odd while $3n+1$ is even. If $n=8r+1$, then $3n+1$ is divisible by $4$, whereas the right-hand side of~\eqref{eq:magic-sum} is congruent to $2$ modulo $4$. Thus no integer solution exists in any of the three residue classes. For $n = 4$, exhaustive backtracking over all valid spine labels $(u,v)$ with $1 \le u < v \le 10$ satisfying~\eqref{eq:magic-sum} confirms no SEM labeling exists.
+\end{proposition}
+For even $n \ge 2$ ($n \neq 4$), we formalize the known constructions: the original $B_2$ witness, the $B_6$ and $B_8$ witnesses, and the $9$-block affine decompositions for $n = 4k$ ($k \ge 3$, spine $(u,v,s_0) = (2k+2, 6k+1, 2k+3)$) and $n = 4k+2$ ($k \ge 2$, spine $(u,v,s_0) = (2k+3, 6k+4, 2k+4)$). The general even constructions for $n \ge 6$ are due to Yuansheng et al.~\cite{Yuansheng2009}.
+\section{Unified Spine Reduction for \texorpdfstring{$n = 8k + 5$}{n = 8k + 5}}
+For $n = 8k + 5$ ($k \ge 1$), we fix the universal spine parameters
+\[
+  u = 1, \qquad v = 7k + 6, \qquad s_0 = k + 4,
+\]
+so that $u + v = 7k + 7$ and $s_0 + 3n = 25k + 19$. Given disjoint subsets $X, Y \subset \{1, \dots, 16k + 12\} \setminus \{u, v\}$ of size $n$ and a target sum set $T \subset [s_0, s_0 + 3n] \setminus \{u + v\}$ of size $n$ such that $(u + X)$, $\{u+v\}$, $(v + Y)$, and $T$ partition $[s_0, s_0 + 3n]$, any bijection $\varphi : X \to Y$ satisfying $\{x + \varphi(x) : x \in X\} = T$ induces a valid SEM labeling of $B_n$.
+\subsection{The Odd-\texorpdfstring{$k$}{k} Branch (\texorpdfstring{$k = 2m + 1$}{k = 2m + 1})}
+For $k = 2m + 1$ ($n = 16m + 13$, $u = 1$, $v = 14m + 13$, $s_0 = 2m + 5$), we take $X_{\mathrm{odd}}(m) = [2m+4, 13m+10] \cup [17m+15, 22m+17]$ and $Y_{\mathrm{odd}}(m) = [2, 2m+3] \cup [13m+11, 14m+12] \cup [14m+14, 17m+14] \cup [22m+18, 32m+28]$. We partition $m$ into four subfamilies:
+\begin{enumerate}
+  \item $m = 2r + 1$ ($r \ge 2$, $m \ge 5$): $32$ affine blocks;
+  \item $m = 4s$ ($s \ge 4$): $42$ affine blocks;
+  \item $m = 4s + 2$ with $s = 2h + 1$ ($h \ge 2$): $43$ affine blocks;
+  \item $m = 4s + 2$ with $s = 2h$ ($h \ge 3$): $44$ affine blocks.
+\end{enumerate}
+The $11$ uncovered finite cases $k \in \{1, 3, 5, 7, 9, 13, 17, 21, 25, 29, 37\}$ are verified by explicit witnesses.
+\subsection{The Even-\texorpdfstring{$k$}{k} Branch (\texorpdfstring{$k = 2m$}{k = 2m})}
+For $k = 2m$ ($n = 16m + 5$, $u = 1$, $v = 14m + 6$, $s_0 = 2m + 4$), we take $X_{\mathrm{even}}(m) = [2m+3, 13m+5] \cup [17m+7, 22m+8]$ and $Y_{\mathrm{even}}(m) = [2, 2m+2] \cup [13m+6, 14m+5] \cup [14m+7, 17m+6] \cup [22m+9, 32m+12]$. Splitting $m \bmod 4$ yields four subfamilies, each proved by combining an outer list of affine blocks with a $14$-peeling strong induction on an inner parameter $M$:
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Subfamily & Range & Outer Blocks & Induction Parameter $M$ & Base Cases for $M$ \\
+\midrule
+$m = 4r$ & $r \ge 9$ & $26$ & $M = 2r - 4 \ge 14$ (even) & $\{14, 16, 18, 20, 22, 24, 26\}$ \\
+$m = 4r+1$ & $r \ge 8$ & $28$ & $M = 2r - 5 \ge 11$ (odd) & $\{11, 13, 15, 17, 19, 21, 23\}$ \\
+$m = 4r+2$ & $r \ge 11$ & $29$ & $M = 2r - 8 \ge 14$ (even) & $\{14, 16, 18, 20, 22, 24, 26\}$ \\
+$m = 4r+3$ & $r \ge 7$ & $28$ & $M = 2r - 4 \ge 10$ (even) & $\{10, 12, 14, 16, 18, 20, 22\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+At each inductive step ($M \mapsto M - 14$), a fixed $14$-element peeling gadget removes $14$ consecutive elements from one coordinate and shifts the other by $14$, shifting $x + 2y$ by $14$ or $28$ and filling the two isolated boundary holes of the peeling gadget. The $35$ uncovered even-$k$ finite cases ($k = 0$ via $(u, v, s_0) = (4, 11, 6)$ and $34$ cases with $2 \le k \le 84$) are verified by explicit witnesses.
+\section{Lean~4 Formalization and Verification}
+The entire proof is formalized in pure \texttt{Init}-only Lean~4.36.0 ($21$ files, $4{,}352$ lines, $44$ \texttt{lake build} jobs, zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings). To verify large finite witnesses (up to $n = 677$, $2{,}032$ edges at $k = 84$) inside the Lean kernel without $O(N^2)$ \texttt{List.Nodup} blowup, \texttt{FastWitness.lean} implements a $12$-bit radix trie \texttt{BitTrie} with an $O(N \log N)$ soundness proof \texttt{sem\_of\_witness\_fast}. Both main theorems \texttt{BookGraph.book\_sem\_iff} and \texttt{BookGraph.book\_sem\_all} depend solely on the standard core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+The standalone Python~3 script \texttt{verify\_book\_sem.py} independently parses the Lean block definitions and finite witnesses and verifies non-existence ($n \equiv 1,3,7 \pmod 8$ for $n \le 200$ and exhaustive $n=4$), even $n$ ($n=2, 6, 8$ and $10 \le n \le 202$), all $46$ finite $k$ witnesses, and $234$ instances across all eight asymptotic subfamilies (\texttt{ALL\_PASSED}).
+\begin{thebibliography}{9}
+\bibitem{FCIMB2001}
+R.~M. Figueroa-Centeno, R.~Ichishima, and F.~A. Muntaner-Batle,
+\emph{The place of super edge-magic labelings among other classes of labelings},
+Discrete Math.~\textbf{231} (1--3) (2001), 153--168. \href{https://doi.org/10.1016/S0012-365X(00)00314-9}{doi:10.1016/S0012-365X(00)00314-9}.
+\bibitem{Gallian2026}
+J.~A.~Gallian,
+\emph{A Dynamic Survey of Graph Labeling}, 29th ed.,
+Electron.~J.~Combin.~(2026), \#DS6, \S5.2, Table 7. \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}.
+\bibitem{Yuansheng2009}
+Y.~Yuansheng, X.~Yue, X.~Xirong, M.~Xinhong, and Khandoker Mohammed Mominul Haque,
+\emph{Super edge-magic labelings of book graphs $B_n^*$},
+Ars Combin.\ \textbf{93} (2009), 431--438.
+\bibitem{Simanihuruk2021}
+M.~Simanihuruk, T.~A. Kusmayadi, B.~Swita, M.~Romala, and F.~Damanik,
+\emph{A Conjecture on Super Edge-Magic Total Labeling of 4-Cycle Books},
+Int.~J.~Math.~Math.~Sci.~(2021), Article ID 8483926.
+\href{https://doi.org/10.1155/2021/8483926}{doi:10.1155/2021/8483926}.
+\end{thebibliography}
+\end{document}

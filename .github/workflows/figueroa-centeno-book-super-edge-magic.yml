@@ -1,0 +1,118 @@
+name: Figueroa-Centeno book graph — Lean CI and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/figueroa-centeno-book-super-edge-magic/**'
+      - '.github/workflows/figueroa-centeno-book-super-edge-magic.yml'
+  pull_request:
+    paths:
+      - 'papers/figueroa-centeno-book-super-edge-magic/**'
+      - '.github/workflows/figueroa-centeno-book-super-edge-magic.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Extract submitted Lean project
+        run: |
+          mkdir -p "$RUNNER_TEMP/round109"
+          unzip -q 'papers/figueroa-centeno-book-super-edge-magic/source/round109-input.zip' -d "$RUNNER_TEMP/round109"
+          echo "PROJECT_ROOT=$RUNNER_TEMP/round109/Round109_Book_Super_Edge_Magic" >> "$GITHUB_ENV"
+          cp 'papers/figueroa-centeno-book-super-edge-magic/verification/verify_book_sem.py' "$RUNNER_TEMP/round109/Round109_Book_Super_Edge_Magic/verify_book_sem.py"
+          cp 'papers/figueroa-centeno-book-super-edge-magic/lean/AxiomAudit.lean' "$RUNNER_TEMP/round109/Round109_Book_Super_Edge_Magic/AxiomAudit.lean"
+
+      - name: Reject proof holes and custom axioms
+        run: |
+          cd "$PROJECT_ROOT"
+          if grep -R -nE --include='*.lean' '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide)([^[:alnum:]_]|$)' .; then
+            echo 'Forbidden proof placeholder or custom axiom found.'
+            exit 1
+          fi
+
+      - name: Build Lean project
+        run: |
+          cd "$PROJECT_ROOT"
+          lean --version
+          lake build
+
+      - name: Audit main theorem axioms
+        run: |
+          cd "$PROJECT_ROOT"
+          lake env lean AxiomAudit.lean 2>&1 | tee axioms.log
+          python3 - <<'PY'
+          import re
+          log = open("axioms.log", encoding="utf-8").read()
+          rows = re.findall(r"depends on axioms: \[([^\]]*)\]", log)
+          assert len(rows) >= 2, f"Expected both main theorem axiom reports; got {rows!r}"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for row in rows:
+              actual = {part.strip() for part in row.split(",") if part.strip()}
+              assert actual <= allowed, f"Unexpected theorem axioms: {actual - allowed}"
+          print("Main theorem axiom audit passed:", rows[:2])
+          PY
+
+      - name: Run independent Python verifier
+        run: |
+          cd "$PROJECT_ROOT"
+          python3 verify_book_sem.py
+
+      - name: Compile corrected manuscript
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: papers/figueroa-centeno-book-super-edge-magic/paper/book_super_edge_magic.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Upload corrected PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-super-edge-magic-pdf
+          path: papers/figueroa-centeno-book-super-edge-magic/paper/book_super_edge_magic.pdf
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download corrected PDF
+        uses: actions/download-artifact@v4
+        with:
+          name: book-super-edge-magic-pdf
+          path: dist
+
+      - name: Build corrected source archive
+        run: |
+          mkdir -p dist/Round109_Book_Super_Edge_Magic
+          unzip -q 'papers/figueroa-centeno-book-super-edge-magic/source/round109-input.zip' -d "$RUNNER_TEMP/round109-input"
+          cp -a "$RUNNER_TEMP/round109-input/Round109_Book_Super_Edge_Magic/." dist/Round109_Book_Super_Edge_Magic/
+          cp 'papers/figueroa-centeno-book-super-edge-magic/paper/book_super_edge_magic.tex' dist/Round109_Book_Super_Edge_Magic/book_super_edge_magic.tex
+          cp dist/book_super_edge_magic.pdf dist/Round109_Book_Super_Edge_Magic/book_super_edge_magic.pdf
+          cp 'papers/figueroa-centeno-book-super-edge-magic/verification/verify_book_sem.py' dist/Round109_Book_Super_Edge_Magic/verify_book_sem.py
+          (cd dist && zip -qr round109-book-super-edge-magic-source.zip Round109_Book_Super_Edge_Magic)
+
+      - name: Publish v1.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG='figueroa-centeno-book-super-edge-magic-v1.0.0'
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; leaving it unchanged."
+          else
+            gh release create "$TAG" dist/book_super_edge_magic.pdf 'papers/figueroa-centeno-book-super-edge-magic/paper/book_super_edge_magic.tex' dist/round109-book-super-edge-magic-source.zip 'papers/figueroa-centeno-book-super-edge-magic/verification/verify_book_sem.py' --target "$GITHUB_SHA" --title "Super edge-magic book graphs — complete classification v1.0.0" --notes "Complete classification of the 2001 Figueroa-Centeno–Ichishima–Muntaner-Batle conjecture. Even cases are credited to prior work; this release resolves the remaining n ≡ 5 (mod 8) branch. Published only after Lean build, theorem axiom audit, Python witness checks, and corrected PDF compilation."
+          fi

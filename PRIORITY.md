@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Figueroa-Centeno–Ichishima–Muntaner-Batle — super edge-magic book graphs](papers/figueroa-centeno-book-super-edge-magic/PRIORITY.md): mathematics 🟡 provisional first complete resolution of the 2001 conjecture's residual \(n\equiv5\pmod8\) branch; the original small cases and Yuansheng et al.'s even \(n\ge6\) result are credited. Lean 🟡 provisional first formalization of the full book-graph classification; Google DeepMind's general consecutive-sum criterion and parity obstruction are prior, but do not cover the positive \(5\bmod8\) constructions or the complete classification. Gemini-reported Lean 4.36.0 build; release is gated on repository CI.
+
 - [Ponraj–Annathurai–Kala — Remainder cordiality of complete graphs](papers/ponraj-remainder-cordial-kn/PRIORITY.md): mathematics and Lean 🟡 provisional first complete resolution and end-to-end formalization; Gallian 2026 p. 108 still lists the conjecture.
 
 - [MO 347261 — Greene–Kleitman Lemma 3 repair](papers/mo347261-greene-kleitman-lemma3/PRIORITY.md): mathematics and Lean 🟡 provisional first full arbitrary-interval repair and cover-chain formalization; 1986 theorem, 2019 gap and 2020 explicit replacement chain credited.

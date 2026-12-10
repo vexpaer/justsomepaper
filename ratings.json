@@ -111,21 +111,21 @@
     "papers/erdos-845-smooth-sum-density": {
       "grade": "O",
       "assessment": "provisional",
-      "preliminary_total": 92,
+      "preliminary_total": 95,
       "dimensions": {
-        "difficulty": 22,
-        "originality": 24,
-        "importance": 17,
+        "difficulty": 23,
+        "originality": 25,
+        "importance": 18,
         "reach": 15,
         "history_attention": 9,
         "method_innovation": 5
       },
-      "basis": "Exact density threshold for Erdős short smooth sums, sharp logarithmic exponent at criticality, extension to all coprime bases, linear uniform odd-base bound, and rigorous infinite lower family. Credits prior existence and Alexeev's proposed sequence. Exact multiplicative profile; 3.705732 lower bound refutes the earlier candidate even for almost-everywhere coverage; a new infinite family needs exact spread 8192/2187.",
-      "total": 92,
+      "basis": "Determines the exact eventual-universal and density-one optimal spread 4 in Erdős #845 and a coprime-base subfamily. Every smaller closed spread misses a positive lower density. Also gives the full strict and closed natural-density diagram 0 / nonexistent / 1 at the thresholds 3 and 4. The original existence theorem is credited.",
+      "total": 95,
       "gate_checks": {
         "E": true,
         "A": true,
-        "O": "passes internally: exact parameter-wise density threshold for the classical Erdős question plus critical logarithmic exponent"
+        "O": "passes provisionally: sharp resolution of the quantitative Erdős #845 follow-up, the previously open optimal eventual and density-one spread"
       },
       "evidence": [
         "https://www.erdosproblems.com/845",
@@ -135,10 +135,11 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/populations.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/extremal.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/PRIORITY.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/RATING.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.2.1"
       ],
-      "assessment_date": "2026-12-08",
-      "assessment_scope": "Complete analytic density transition; pure Lean 4.33.1 formally verifies Section 2 (canonical least representatives & M_{p,q}(n)), Theorem 2 (uniform ratio < P, strict < 4 for 3-smooth, < 2p for odd p), and Theorem 3 (Alexeev's infinite family exact ratio 59049/16384 for all t >= 0; 126 theorems, 0 sorry, standard axioms only, local build); Theorem 1 density transition and v1.2–v1.11 analytic supplements remain manuscript + Python replay; provisional priority. Exact unrestricted eventual universal spread remains open."
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Complete analytic optimal-spread and full density-diagram theorems, provisional priority. Lean 4.33.1 verifies specified earlier canonical representatives, strict universal bound, Alexeev and v1.3 infinite families, and the v1.5 local algebraic core. The new lower obstruction and subcritical asymptotics are not Lean-formalized."
     },
     "formalizations/a10-qma-search-to-decision": {
       "grade": "T",

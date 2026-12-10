@@ -31,10 +31,10 @@ jobs:
           python3 verify_guard_jumps.py | diff -u guard-jumps-replay.log -
           mkdir release
           cp optimal-ratio.pdf subcritical.pdf release/
-          git archive --format=zip --output="$PWD/release/erdos-845-smooth-sum-density-v2.1.0.zip" "$GITHUB_SHA:papers/erdos-845-smooth-sum-density"
+          git archive --format=zip --output="$PWD/release/erdos-845-smooth-sum-density-v2.2.0.zip" "$GITHUB_SHA:papers/erdos-845-smooth-sum-density"
       - uses: actions/upload-artifact@v4
         with:
-          name: erdos-845-v2.1.0
+          name: erdos-845-v2.2.0
           if-no-files-found: error
           path: papers/erdos-845-smooth-sum-density/release/*
   release:
@@ -46,12 +46,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: erdos-845-v2.1.0
+          name: erdos-845-v2.2.0
       - name: Publish optimal-spread result
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=erdos-845-smooth-sum-density-v2.1.0
+          tag=erdos-845-smooth-sum-density-v2.2.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" optimal-ratio.pdf subcritical.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Erdős #845: the optimal spread is four" --notes "Determines both the optimal eventual-universal spread and the density-one spread as 4. Every smaller closed spread misses a positive lower density of integers. Completes the closed-spread natural-density diagram: zero at C≤3, no limit at every 3<C<4 including resonances, and one at C≥4. Includes a coprime-base extension and a subcritical counting supplement. No new Lean scope."
+          gh release create "$tag" optimal-ratio.pdf subcritical.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Erdős #845: the optimal spread is four" --notes "Determines both the optimal eventual-universal spread and the density-one spread as 4. Every smaller closed spread misses a positive lower density of integers. Completes the strict and closed natural-density diagrams: zero at C≤3, no limit at every 3<C<4 including resonances, and one at C≥4. Includes a coprime-base extension and a subcritical counting supplement. No new Lean scope."

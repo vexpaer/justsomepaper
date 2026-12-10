@@ -20,7 +20,7 @@ even at a closed upper limit. This identifies both the eventual
 uniform and the density-one optimal spread as \(4\). The new lower
 bound uses one explicit construction of a finite modular obstruction
 for an entire interval of possible cutoffs. It works for an infinite
-family of other double-base systems. In the original closed-spread problem, natural density fails for every intermediate ratio between three and four, including the arithmetic resonances.
+family of other double-base systems. In the original problem, under either closed or strict spread tests, natural density fails for every intermediate ratio between three and four, including the arithmetic resonances.
 \end{abstract}
 
 \paragraph{History and scope.}
@@ -296,6 +296,83 @@ Thus at least one jump survives in every case. The profile is
 not almost everywhere constant, which by the profile theorem
 precludes natural density.
 \end{proof}
+
+\subsection*{The strict-cutoff version}
+The same natural-density diagram holds for strict spread \(<C\).
+We record the boundary argument because strict and closed counts
+need not coincide at a ratio of two smooth denominations.
+
+For strict windows \([x,Cx)\), the scaled profile and signed-jump
+proofs in \cite{profile,jumps} apply with half-open phase cells.
+More explicitly, for each fixed compact phase interval and \(C>3\),
+the positive-drift late-death estimate in \cite{profile} is unchanged:
+the extra-capacity interval used for uniform positive drift is
+open, and at height \(j\) there are still \(O(j)\) configurations.
+For Haar-almost every residue, all first deaths in that interval
+occur by a finite height \(H\) with exponentially decaying tail.
+This stabilizes the finite predicates without invoking compactness
+of the strict phase sets. The same endpoint concentration and
+finite-height equidistribution then give the multiplicative
+profile theorem: for any fixed depth, use inner and outer target
+margins as in the closed proof, with an error bounded by the
+probability of a later death. Eventually pass to the stabilized
+finite predicates and let the margins vanish. A nonempty finite
+subset with smallest term \(\ell\) and largest \(u\) allows phases
+in \((u/C,\ell]\), which yield targets in
+\((u/C,(C-2)\ell]\) when \(u/C<\ell\).
+Empty subsets yield no interior boundary in the target range.
+Thus its finite target union has the same endpoint lattices as the
+closed union, with \(O(1+H)\) components on compact target ranges.
+Averaging the signed endpoint measures, justified by the
+exponential tail of \(H\), proves the same signed-jump assertion
+for the strict count. Endpoint values themselves do not affect
+these distributional derivatives.
+
+Unless \(C=2^a3^b\) for integers \(a,b\), the strict and closed
+finite counts coincide, so suppose \(C\) has that form and
+\(3<C<4\). In particular \(b\ne0\). We first note that \(C(C-2)\)
+cannot be a \(2,3\)-unit. Otherwise \(C-2\) would be a \(2,3\)-unit.
+If \(b>0\), its ternary valuation is zero, so \(C-2\) is a power
+of two, impossible strictly between \(1\) and \(2\).
+If \(b<0\), its ternary valuation is \(b\), so \(C-2=2^c3^b\)
+with \(a>c\). From \(2^a-2^c=2\cdot3^{-b}\) the binary valuation
+gives \(c=1\), whence \(C-2\le2/3\), again impossible.
+There is therefore no opposite-lattice cancellation at any knot.
+
+If \(b>0\) use the left guard \(g=2/C\); it is not an available
+scaled row weight, since its ternary exponent is negative.
+Every finite set of coins allowed at the closed guard is thus
+allowed in strict windows at phases sufficiently close to \(g\)
+on its right. Indeed no lower equality can be lost, while any
+upper equality becomes a strict inequality. If \(b<0\) use
+the right guard \(g=1/2\); then the upper cutoff \(C/2\) is
+not a row weight. Approaching from the left preserves all the
+finite closed guard coins, now with a strict upper cutoff.
+
+For ratios above \(1+\sqrt5\), Lemma~\ref{lem:guards} gives a
+positive measure of residues surviving the closed guard, with a
+whole target neighborhood excluded on the opposite side.
+The same starting configurations work below \(1+\sqrt5\)
+without any trimming: at the left knot \(t=2/C\), the candidate
+phases for targets immediately below it already lie in
+\((1/2,2/C)\), which lacks row-zero residue \(2\); at the right
+knot \(t=(C-2)/2\), the candidate phases immediately above it
+also lie in that same gap. At the respective exact closed guard
+the residue is allowed and a positive fraction of extensions
+survive. Equality \(C=1+\sqrt5\) is not a lattice width.
+
+For almost every residue in the positive surviving Haar subset,
+take the above cutoff \(H\) beyond which no strict phase has
+a first death in a compact neighborhood of the guard. On the
+appropriate side, the nearby strict phases retain all the coins
+of the first \(H\) closed guard rows, so survive every row.
+Consequently the strict target union starts at the same left knot
+(or ends at the same right knot) as before: one side is still
+excluded and the nearby phases cover the other side of the knot.
+This contributes a nonzero uncancelled jump in the strict profile.
+It follows that strict natural density also fails for all
+\(3<C<4\). At \(C\le3\) and \(C\ge4\), the strict result follows
+from the same critical and uniform theorems as the closed one.
 
 \paragraph{Verification.}
 The proof is analytic and does not infer an infinite obstruction from

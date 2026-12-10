@@ -1,6 +1,6 @@
 # O.W.L. assessment (v1.3)
 
-**Provisional O / 95 · 2026-12-10 · v2.1.0**
+**Provisional O / 95 · 2026-12-10 · v2.2.0**
 
 | Dimension | Score | Evidence |
 |---|---:|---|
@@ -11,7 +11,7 @@
 | History and research attention | 9 | Erdős 1992, Erdős–Lewin, van Doorn–Everts and the documented exact-spread conjectures and formalization efforts in the official discussion. |
 | Method | 5 | A common-carry invariant permits deterministic interval elimination, complementing the radix martingale and the subcritical uniqueness/concentration argument. |
 
-**O gate:** determines the sharp eventual-universal and density-one spread in Erdős #845, as well as the earlier exact density-zero transition. It also classifies existence of natural density for every closed spread, including the intermediate resonances. [Mathematical, priority and Lean scopes](PRIORITY.md) are separate. This is one updated project, not two ratings.
+**O gate:** determines the sharp eventual-universal and density-one spread in Erdős #845, as well as the earlier exact density-zero transition. It also classifies existence of natural density for every strict and closed spread, including the intermediate resonances. [Mathematical, priority and Lean scopes](PRIORITY.md) are separate. This is one updated project, not two ratings.
 
 ## Earlier assessments (historical)
 

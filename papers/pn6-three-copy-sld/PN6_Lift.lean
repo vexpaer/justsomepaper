@@ -73,6 +73,7 @@ def productFactorMatrix {s : Type*} (u : m → p → ℝ) (v : m → s → ℝ) 
   fun r a => u a r.1 * v a r.2
 
 /-- The coordinate identity follows from the actual matrix product equality. -/
+omit [DecidableEq m] in
 theorem lift_coordinate
     {s : Type*} [Fintype s] [DecidableEq s]
     (B : Matrix (p × s) q ℝ) (u : m → p → ℝ) (v : m → s → ℝ)
@@ -102,8 +103,8 @@ theorem pairedEffect_posSemidef (a c : m → q → ℝ) (i : m) (sign : Bool) :
   simpa using Matrix.posSemidef_vecMulVec_self_star
     (fun x => a i x + (if sign then c i x else -c i x))
 
-/-- Opposite signs cancel all support/complement cross terms exactly. -/
 omit [Fintype q] [Fintype m] [DecidableEq q] [DecidableEq m] in
+/-- Opposite signs cancel all support/complement cross terms exactly. -/
 theorem pairedEffect_sum (a c : m → q → ℝ) (i : m) :
     pairedEffect a c i true + pairedEffect a c i false =
       Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i) := by
@@ -140,9 +141,9 @@ theorem pairedPOVM_complete (a c : m → q → ℝ)
     abel
 
 
+omit [DecidableEq q] [DecidableEq m] in
 /-- A finite family admits a strict support contraction with an explicit
 positive scale. The bound is controlled by the sum of all squared entries. -/
-omit [DecidableEq q] [DecidableEq m] in
 theorem exists_positive_support_scale (v : m → q → ℝ) :
     ∃ t : ℝ, 0 < t ∧
       t^2 * (∑ i, ∑ j, (v i j)^2) < 1 ∧

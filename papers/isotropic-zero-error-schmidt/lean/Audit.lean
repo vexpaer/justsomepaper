@@ -64,3 +64,63 @@ axiom-free) with zero custom axioms, zero `sorryAx`, and zero `Lean.ofReduceBool
 #print axioms IsotropicZeroErrorSchmidt.dual_code_fourier_incidence
 #print axioms IsotropicZeroErrorSchmidt.rank8_high_distance_contraction_int
 #print axioms IsotropicZeroErrorSchmidt.rank16_high_distance_contraction_int
+
+-- Theorems 12 & 13 (§3 Correlated Dephasing)
+#print axioms IsotropicZeroErrorSchmidt.one_le_condOrder
+#print axioms IsotropicZeroErrorSchmidt.expectedOrder_eq_condOrder_univ
+#print axioms IsotropicZeroErrorSchmidt.Q_le_Lminus_le_Lplus
+#print axioms IsotropicZeroErrorSchmidt.downset_product_upper_bound
+#print axioms IsotropicZeroErrorSchmidt.subset_product_exact
+#print axioms IsotropicZeroErrorSchmidt.downset_coincidence_of_domination
+#print axioms IsotropicZeroErrorSchmidt.domination_of_nonneg_covariance
+#print axioms IsotropicZeroErrorSchmidt.markovTransferOrder_one
+#print axioms IsotropicZeroErrorSchmidt.markovTransferOrder_two
+#print axioms IsotropicZeroErrorSchmidt.antichain_ppt_feasibility
+#print axioms IsotropicZeroErrorSchmidt.full_rank_admixture_gap
+#print axioms IsotropicZeroErrorSchmidt.six_coord_nonmatching_example
+
+-- Theorems 14 & 15 (§4 Coherence Spectral)
+#print axioms IsotropicZeroErrorSchmidt.support_cauchy_schwarz
+#print axioms IsotropicZeroErrorSchmidt.single_vector_abs_sq_le
+#print axioms IsotropicZeroErrorSchmidt.factor_width_ge_perron_radius
+#print axioms IsotropicZeroErrorSchmidt.perron_eigenvalue_tensor_mul
+#print axioms IsotropicZeroErrorSchmidt.edge_mixture_decomposition
+#print axioms IsotropicZeroErrorSchmidt.bipartite_side_weights_half
+#print axioms IsotropicZeroErrorSchmidt.io_vs_dio_separation
+#print axioms IsotropicZeroErrorSchmidt.separable_limit_trace_bound
+
+-- Projector Near-Free (§5)
+#print axioms IsotropicZeroErrorSchmidt.elementary_tensor_support_eq
+#print axioms IsotropicZeroErrorSchmidt.tensor_support_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.lagrange_rank1_decomp
+#print axioms IsotropicZeroErrorSchmidt.minor3_as_dot
+#print axioms IsotropicZeroErrorSchmidt.projector_two_copy_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.nearfree_half_diamond_distance
+#print axioms IsotropicZeroErrorSchmidt.nearfree_ratio_le_four_thirds
+#print axioms IsotropicZeroErrorSchmidt.parseval_ppt_abs_sum_sq_le
+#print axioms IsotropicZeroErrorSchmidt.contiguous_fourier_first_block_le
+#print axioms IsotropicZeroErrorSchmidt.signed_minor_ensemble_sum
+
+-- Two-Qutrit Staircase (§6)
+#print axioms IsotropicZeroErrorSchmidt.rearrangement_pairwise_gain
+#print axioms IsotropicZeroErrorSchmidt.top_k_objective_monotone
+#print axioms IsotropicZeroErrorSchmidt.cross_t_quad_eq
+#print axioms IsotropicZeroErrorSchmidt.cross_311_eigenvector
+#print axioms IsotropicZeroErrorSchmidt.cross_moments_u_sq_eq_q
+#print axioms IsotropicZeroErrorSchmidt.rankfive_strictly_below_sqrt5_third
+#print axioms IsotropicZeroErrorSchmidt.symm3_psd_of_sylvester
+#print axioms IsotropicZeroErrorSchmidt.orbit_32_sylvester_minors
+#print axioms IsotropicZeroErrorSchmidt.golden_phi_sq
+#print axioms IsotropicZeroErrorSchmidt.rankseven_orbit_eigenvector
+#print axioms IsotropicZeroErrorSchmidt.two_qutrit_staircase_strict_chain
+
+-- Theorems 16 & 17 & §16.2 (Finite PPT Dilution)
+#print axioms IsotropicZeroErrorSchmidt.schur_ppt_rank_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.schur_ppt_q_partial_trace_le
+#print axioms IsotropicZeroErrorSchmidt.schur_ppt_upper_slack_psd
+#print axioms IsotropicZeroErrorSchmidt.schur_ppt_lower_slack_psd
+#print axioms IsotropicZeroErrorSchmidt.flagged_single_branch_min_trace
+#print axioms IsotropicZeroErrorSchmidt.flagged_ppt_dilution_iff
+#print axioms IsotropicZeroErrorSchmidt.erasure_integer_expectation_threshold
+#print axioms IsotropicZeroErrorSchmidt.schur_nearfree_diff_bound
+#print axioms IsotropicZeroErrorSchmidt.sherman_morrison_asymmetric_bounds

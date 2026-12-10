@@ -121,6 +121,7 @@ This register preserves the repository's recorded priority assessments and attri
 | --- | --- |
 | [Langton's ant on the 3 × n torus](papers/langton-torus-3xn/) | Provisional; formula discovery and finite-n numerics credited |
 | [Real dynamics in Hida's additive Euclid](papers/additive-euclid-real/) | Provisional for these real-dynamics and sequence-realizability results; rational termination and weak monotonicity of associated sequences credited to Hida ([INTEGERS 26 (2026) #G5](https://math.colgate.edu/~integers/aag5/aag5.pdf)). Finite $X_n$ game-length and optimal-play questions are outside the scope of this paper |
+| [Round 58 — D2Q9 P-TRT linear stability](papers/ptrt-d2q9-linear-stability/) | Mathematics: 🟡 provisional first exact rational counterexample to the spectral-dominance claim in Yu et al., [arXiv:2602.06686v1](https://arxiv.org/abs/2602.06686), Remark 2.7 Eq. (61); no equivalent earlier counterexample found in targeted public literature/GitHub searches. The corrected moment norm has $D_{44}=D_{55}=2/9$; the reported stable band is sampled, not a continuum theorem. Lean: 🟡 partial certificate formalization; operator-to-block, Schur--Cohn matrix, and spectral-radius bridges remain external. |
 
 ### Mathematical physics
 

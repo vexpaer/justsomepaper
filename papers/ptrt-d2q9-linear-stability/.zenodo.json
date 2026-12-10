@@ -1,0 +1,10 @@
+{
+  "title": "Linear Stability of the D2Q9 Purified Two-Relaxation-Time Lattice Boltzmann Method: A Spectral-Dominance Counterexample",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "A provisional first-publication counterexample to the universal spectral-dominance inequality in Yu et al., arXiv:2602.06686v1, Remark 2.7 Eq. (61), with exact rational Stein-Lyapunov certificates, an odd-block Schur-Cohn obstruction, and a sampled stability-band observation. The accompanying Lean formalization is partial and certificate-level.",
+  "creators": [{"name": "Ximing Wang"}],
+  "publication_date": "2026-12-11",
+  "license": "MIT",
+  "keywords": ["lattice Boltzmann method", "D2Q9", "P-TRT", "linear stability", "Schur-Cohn", "Lean 4"]
+}

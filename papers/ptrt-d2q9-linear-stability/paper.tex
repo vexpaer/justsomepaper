@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title{\textbf{Linear Stability of the D2Q9 Purified Two-Relaxation-Time\\Lattice Boltzmann Method: A Spectral-Dominance Counterexample}}
+\author{Ximing Wang}
+\date{December 11, 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We give a scoped linear-stability audit of the D2Q9 Purified Two-Relaxation-Time (P-TRT) lattice Boltzmann method introduced by Yu, Yu, Zhou, Chen, Yuan, and Shu (arXiv:2602.06686v1, \S2.7.4). We derive the weighted moment-space identity and exact fourth-order ghost-mode coupling, and give an exact rational Stein--Lyapunov counterexample to the universal spectral-dominance inequality in Remark~2.7, Eq.~(61): at one admissible point the TRT spectral radius is below $0.84$ while the P-TRT spectral radius exceeds $0.85$. For horizontal advection we derive the odd shear-block characteristic polynomial and its Schur--Cohn matrix, obtaining an instability obstruction for every $u_x\ne0$ and $\omega_2\in(0,2)$ at $\omega_1=2$. Exact rational Stein certificates exhibit odd- and even-block instabilities at two additional points. A finite-grid sweep displays a two-sided stable band, but does not certify the full continuum stability region. The accompanying Lean package verifies a substantial certificate-level core; the operator-to-block and spectral-radius bridges are not yet fully formalized.
+\end{abstract}
+
+
+\section{D2Q9 Moment-Space Setup and Weighted Unitarity}
+For the D2Q9 lattice with discrete velocities $c_j = (c_{jx}, c_{jy}) \in \{0,\pm 1\}^2$ and weights $w_0 = 4/9$, $w_{1..4} = 1/9$, $w_{5..8} = 1/36$, we use the orthogonal moment basis
+\[
+m = \bigl[1,\; c_x,\; c_y,\; c_x^2 - \tfrac{1}{3},\; c_y^2 - \tfrac{1}{3},\; c_x c_y,\; (c_y^2 - \tfrac{1}{3})c_x,\; (c_x^2 - \tfrac{1}{3})c_y,\; (c_x^2 - \tfrac{1}{3})(c_y^2 - \tfrac{1}{3})\bigr]^T.
+\]
+Mode~8 is the fourth-order ghost mode $G = (c_x^2 - \tfrac{1}{3})(c_y^2 - \tfrac{1}{3})$. Let $M \in \mathbb{Q}^{9\times 9}$ be the moment matrix ($M_{ij} = m_i(c_j)$), $W = \mathrm{diag}(w_0,\dots,w_8)$, and $D = \mathrm{diag}(1, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{2}{9}, \tfrac{2}{9}, \tfrac{1}{9}, \tfrac{2}{27}, \tfrac{2}{27}, \tfrac{4}{81})$. For wavenumber $k = (k_x, k_y) \in [-\pi,\pi]^2$, let $\Phi(k) = \mathrm{diag}(e^{i(k_x c_{jx} + k_y c_{jy})})_{j=0}^8$ and $\tilde{A}(k) = M \Phi(k) M^{-1}$. The TRT evolution symbol is $L_{\mathrm{TRT}}(k) = (I - \Omega + \Omega E(u))\tilde{A}(k)$ with $\Omega = \mathrm{diag}(0,0,0,\omega_1,\omega_1,\omega_1,\omega_2,\omega_2,\omega_1)$, while P-TRT truncates mode~8 to the leading $8\times 8$ submatrix $L_{\mathrm{P\text{-}TRT}}(k) = (L_{\mathrm{TRT}}(k))_{0..7,0..7}$.
+
+
+\begin{theorem}[Weighted Unitarity and Ghost-Mode Coupling]\label{thm:unitarity}
+The moment transform satisfies $M W M^T = D$, hence $M^{-1} = W M^T D^{-1}$ and for every $k \in [-\pi,\pi]^2$, $\tilde{A}(k)^* D^{-1} \tilde{A}(k) = D^{-1}$. Moreover, the $(8,8)$ ghost-mode diagonal entry of $\tilde{A}(k)$ is
+\[
+\tilde{A}_{GG}(k) = \frac{1}{9}(2\cos k_x + 1)(2\cos k_y + 1) \in \left[-\frac{1}{3},\; 1\right].
+\]
+At zero wavenumber, the conserved density vector is fixed; for every wavenumber, $\tilde{A}(k)$ preserves the $D^{-1}$-norm.
+\end{theorem}
+
+
+\section{Refutation of Remark 2.7 Eq.~(61)}
+Remark~2.7 Eq.~(61) of \cite{yu2026ptrt} conjectures that removing the ghost mode improves linear stability uniformly across parameter regimes, i.e., $\rho(L_{\mathrm{P\text{-}TRT}}(k)) \le \rho(L_{\mathrm{TRT}}(k))$. We refute this by an exact rational Stein--Lyapunov separation at $(k_x, k_y) = (\pi/2, \pi/2)$, $u = (0,0)$, and $(\omega_1, \omega_2) = (3/2, 19/10)$.
+
+
+\begin{theorem}[Exact Counterexample to Remark 2.7 Eq.~(61)]\label{thm:refutation}
+At $(k_x, k_y) = (\pi/2, \pi/2)$, $u = (0,0)$, $(\omega_1, \omega_2) = (3/2, 19/10)$:
+\begin{enumerate}
+  \item For $L_{\mathrm{TRT}} \in \mathbb{Q}(i)^{9\times 9}$, there exists an explicit Hermitian matrix $P_{\mathrm{TRT}}$ with exact rational $LDL^*$ factorizations $P_{\mathrm{TRT}} - \frac{1}{2}I = L_P D_P L_P^*$ ($D_P \ge 0$) and $\left(\frac{21}{25}\right)^2 P_{\mathrm{TRT}} - L_{\mathrm{TRT}}^* P_{\mathrm{TRT}} L_{\mathrm{TRT}} = L_Q D_Q L_Q^*$ ($D_Q \ge 0$). Consequently, for all $v \in \mathbb{C}^9$ and $m \in \mathbb{N}$,
+  \[
+  \frac{1}{2}\|L_{\mathrm{TRT}}^m v\|_2^2 \le \left(\frac{21}{25}\right)^{2m} v^* P_{\mathrm{TRT}} v, \qquad \rho(L_{\mathrm{TRT}}) < \frac{21}{25} = 0.84 \quad (\rho \approx 0.837293).
+  \]
+  \item For $L_{\mathrm{P\text{-}TRT}} \in \mathbb{Q}(i)^{8\times 8}$, there exist an explicit Hermitian matrix $P_{\mathrm{P\text{-}TRT}}$, shift $C_P = 105$, and witness $v_0 \in \mathbb{Q}(i)^8$ with $v_0^* P_{\mathrm{P\text{-}TRT}} v_0 = -\frac{8579037}{400000} < 0$, $P_{\mathrm{P\text{-}TRT}} + 105 I = L_P D_P L_P^*$ ($D_P \ge 0$), and $\left(\frac{17}{20}\right)^2 P_{\mathrm{P\text{-}TRT}} - L_{\mathrm{P\text{-}TRT}}^* P_{\mathrm{P\text{-}TRT}} L_{\mathrm{P\text{-}TRT}} = L_Q D_Q L_Q^*$ ($D_Q \ge 0$). Hence for all $m \in \mathbb{N}$,
+  \[
+  105\|L_{\mathrm{P\text{-}TRT}}^m v_0\|_2^2 \ge (-v_0^* P_{\mathrm{P\text{-}TRT}} v_0)\!\left(\frac{17}{20}\right)^{2m}\!,\quad \rho(L_{\mathrm{P\text{-}TRT}}) \ge \frac{17}{20} = 0.85 > \frac{21}{25}\; (\rho \approx 0.852802).
+  \]
+\end{enumerate}
+\end{theorem}
+
+
+\section{Shear-Block Lower Bound \texorpdfstring{$\omega_{2,\min}$}{w2,min} and Schur--Cohn Obstruction}
+Under horizontal advection $u = (u_x, 0)$, the equilibrium Jacobian $E(u_x)$ has nonzero entries $E_{00}=E_{11}=E_{22}=1$, $E_{30}=-u_x^2$, $E_{31}=2u_x$, $E_{52}=u_x$. At $k_y \in \{0, \pi\}$, $\widetilde A(k)$ commutes with $y$-reflection $c_y \mapsto -c_y$, decoupling the P-TRT operator into a $3\times 3$ $y$-odd shear block $L_{\mathrm{odd}}$ (modes $\{2,5,7\}$) and a $5\times 5$ $y$-even acoustic block $L_{\mathrm{even}}$ (modes $\{0,1,3,4,6\}$).
+
+\begin{theorem}[Shear-block Schur--Cohn obstruction]\label{thm:shear}
+At $k_y=0$, $k_x=2\pi/3$ ($e^{ik_x}=-\frac12+i\frac{\sqrt3}{2}$), and $\omega_1=2$, the odd-block characteristic polynomial is
+\[
+p(\lambda)=\lambda^3-(1+i\sqrt3u_x)\lambda^2
++(\omega_2-1)(1-i\sqrt3u_x)\lambda+1-\omega_2.
+\]
+Its Schur--Cohn matrix is
+\[
+S=\omega_2(2-\omega_2)
+\begin{pmatrix}
+1&-1+i\sqrt3u_x&0\\
+-1-i\sqrt3u_x&2+3u_x^2&-1+i\sqrt3u_x\\
+0&-1-i\sqrt3u_x&1
+\end{pmatrix}.
+\]
+The leading principal minors are
+\[
+\Delta_1=\omega_2(2-\omega_2),\quad
+\Delta_2=\omega_2^2(2-\omega_2)^2,\quad
+\Delta_3=-3u_x^2\omega_2^3(2-\omega_2)^3.
+\]
+Thus $\Delta_1,\Delta_2>0$ and $\Delta_3<0$ whenever $u_x\ne0$ and $\omega_2\in(0,2)$; the Schur--Cohn stability criterion fails, so $\rho(L_{\mathrm{odd}})>1$. The scalar Lean lemma records the same sign obstruction using the positive multiple $\Delta_1\Delta_3=-3u_x^2\omega_2^4(2-\omega_2)^4$.
+\end{theorem}
+
+\begin{theorem}[Exact odd-block Stein certificate]
+At $(\cos k_x,\sin k_x,\cos k_y,\sin k_y)=(-3/5,4/5,1,0)$, $u_x=1/5$, $\omega_1=199/100$, and $\omega_2=9/5$, an explicit $3\times3$ rational Stein certificate with $r_0=501/500$, $C_P=106$, and $v_0^*Pv_0=-2459051/50000<0$ gives $\rho(L_{\mathrm{odd}})\ge1.002$ (numerically $\rho\approx1.004326$).
+\end{theorem}
+
+\section{Acoustic-Block Instability and Sampled Stability Plateau}
+At $(k_x,k_y)=(\pi/2,\pi)$, $u_x=1/5$, $\omega_1=199/100$, and $\omega_2=39/20$, an explicit $5\times5$ rational Stein certificate with $r_0=201/200$, $C_P=106$, and $v_0^*Pv_0=-3379221/80000<0$ gives
+\[
+\rho(L_{\mathrm{even}})\ge1.005\qquad(\rho\approx1.010601).
+\]
+A numerical sweep at $u_x=0.2$, $\omega_1=1.9$ samples a $33\times33$ wavenumber grid and 90 values of $\omega_2$ in $[0.2,1.98]$. It finds a sampled stable band from approximately $1.100$ to $1.940$. This finite-grid observation does not certify stability for every wavenumber or prove exact values of $\omega_{2,\min}$ and $\omega_{2,\max}$.
+
+\begin{table}[h]
+\centering
+\caption{Summary of exact rational Stein--Lyapunov certificates; see the formalization-scope audit below.}
+\label{tab:certs}
+\begin{tabular}{lccccc}
+\toprule
+Certificate & Size & $(k_x,k_y)$ & $(\omega_1,\omega_2)$ & Bound & Numerical $\rho$ \\
+\midrule
+Thm~2 ($L_{\mathrm{TRT}}$) & $9\times 9$ & $(\pi/2,\pi/2)$ & $(3/2, 19/10)$ & $\rho < 0.84$ & $0.837293$ \\
+Thm~2 ($L_{\mathrm{P\text{-}TRT}}$) & $8\times 8$ & $(\pi/2,\pi/2)$ & $(3/2, 19/10)$ & $\rho \ge 0.85$ & $0.852802$ \\
+Thm~3 ($L_{\mathrm{odd}}$) & $3\times 3$ & $(\arccos(-\tfrac{3}{5}), 0)$ & $(199/100, 9/5)$ & $\rho \ge 1.002$ & $1.004326$ \\
+Thm~4 ($L_{\mathrm{even}}$) & $5\times 5$ & $(\pi/2, \pi)$ & $(199/100, 39/20)$ & $\rho \ge 1.005$ & $1.010601$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Formalization and Verification Scope}
+The supplied Lean~4.36.0 project uses core \texttt{Init}, contains 10 Lean source files, and reports a successful \texttt{lake build} (22 targets), with no \texttt{sorry}, \texttt{admit}, or custom axioms. The formalized layer includes exact rational/complex arithmetic, weighted moment identities at specified exact phase points, and Stein inequalities for explicit rational witness matrices. Its coverage is partial relative to the manuscript:
+\begin{itemize}
+\item the all-wavenumber $D^{-1}$-unitarity identity is proved algebraically here, but the Lean unitary lemmas are at specified phase points;
+\item the odd/even witness matrices are not proved in Lean to equal the corresponding submatrices of the defined operator \texttt{L\_ptrt\_8\_q};
+\item the Lean Schur--Cohn lemma proves signs of scalar expressions, not the characteristic-polynomial-to-Schur--Cohn-matrix construction;
+\item the passage from matrix-power norm growth/decay to spectral-radius bounds uses the standard finite-dimensional Gelfand argument, which is not formalized in this project.
+\end{itemize}
+The original Python verifier passes four checks. A separate exact symbolic verifier derives the odd-block characteristic polynomial and Schur--Cohn matrix from the D2Q9 operator and checks their principal minors. CI runs both Python verifiers and compiles this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{yu2026ptrt}
+Y.~Yu, Y.~Yu, Y.~Zhou, S.~Chen, H.~Yuan, and S.~Shu,
+\emph{Purified Two-Relaxation-Time Lattice Boltzmann Method: Removing Ghost Modes from TRT for Enhanced Stability},
+arXiv:2602.06686v1 (Feb 2026), \S2.7.4, Remark~2.7 Eq.~(61), Remark~2.8 Eq.~(62).
+\end{thebibliography}
+
+
+\end{document}

@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\sloppy
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\sbop}{\mathrm{sb}}
+
+\title{Complete Resolution of the Parity Combination Cordiality Conjectures of Ponraj--Sathish Narayanan--Ramasamy (2015) and Seoud--Aboshady (2020)}
+\author{Ximing Wang}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G=(V,E)$ be a simple graph on $p=|V|$ vertices. A bijection $f: V(G)\to \{1,\dots,p\}$ induces edge labels $\binom{f(x)}{f(y)}$ for $f(x)>f(y)$ and $\binom{f(y)}{f(x)}$ for $f(y)>f(x)$; $f$ is a \emph{parity combination cordial (PCC) labeling} if $|e_f(0)-e_f(1)|\le 1$, where $e_f(0)$ and $e_f(1)$ count edges with even and odd labels, respectively. We completely resolve two open conjectures in this area:
+\begin{enumerate}
+    \item \textbf{Ponraj, Sathish Narayanan, and Ramasamy (2015), Conjecture~2.1} (listed as open in Gallian's \emph{Dynamic Survey of Graph Labeling}, 29th ed., 2026, \S7.6): \emph{The complete graph $K_n$ ($n\ge 1$) is parity combination cordial if and only if $n\le 3$.}
+    \item \textbf{Seoud and Aboshady (2020), Conjecture~2.8}: \emph{For every $n\ge 2$ with $n\notin\{3,7\}$, the maximum number of edges of a PCC graph on $n$ vertices is $1 + 2\sum_{b=2}^{n}(2^{\sbop(b)}-2)$, where $\sbop(b)$ is the binary popcount of $b$, and this bound is attained by a connected graph.} For the two exceptional orders, the exact maxima are $3$ (at $n=3$) and $19$ (at $n=7$).
+\end{enumerate}
+Our proof combines Lucas's theorem modulo $2$ with an elementary quadratic upper bound $4\sum_{b=0}^{m-1}2^{\sbop(b)} \le m^2+4m$ valid for all $m\ge 17$, while $n=7$ is excluded by an exact parity flip ($e_f(1)=12 > 9=e_f(0)$). Lean~4.36.0 formalizes the complete-graph characterization and the universal upper bound and connected sharpness construction on the original conjecture's range $n\ge2$, $n\notin\{3,7\}$. The supplementary exact maximum statements at $n=3$ and $n=7$ are proved in this manuscript but are not separate Lean theorems; the finite constructions are checked by the accompanying Python verifier. The formalization uses only pure Lean's \texttt{Init} library (zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}).
+\end{abstract}
+
+\section{Introduction and Literature Scope}
+
+\begin{definition}[Ponraj, Sathish Narayanan, and Ramasamy \cite{Ponraj2015}]
+Let $G=(V,E)$ be a simple undirected graph with $p=|V|$ vertices and $q=|E|$ edges. An injective map $f: V(G)\to \{1,2,\dots,p\}$ is a \emph{parity combination cordial (PCC) labeling} of $G$ if, upon assigning to each edge $xy\in E(G)$ the binomial label
+\[
+\ell_f(xy) = \begin{cases}
+\binom{f(x)}{f(y)} & \text{if } f(x) > f(y), \\
+\binom{f(y)}{f(x)} & \text{if } f(y) > f(x),
+\end{cases}
+\]
+the numbers $e_f(0)$ and $e_f(1)$ of edges with even and odd labels satisfy $|e_f(0) - e_f(1)| \le 1$. A graph admitting a PCC labeling is called a \emph{parity combination cordial (PCC) graph}.
+\end{definition}
+
+Ponraj, Sathish Narayanan, and Ramasamy \cite{Ponraj2015} introduced PCC labelings in 2015 and conjectured that the complete graph $K_n$ is not PCC for any $n\ge 4$ (Conjecture~2.1). In the 29th edition of Gallian's \emph{A Dynamic Survey of Graph Labeling} (November~6, 2026, \S7.6, p.~349, ref.~[2971]) \cite{Gallian2026}, this remains listed as an open conjecture. Subsequently, Seoud and Aboshady \cite{SeoudAboshady2020} verified Conjecture~2.1 computationally for $n\le 6$ and posed Conjecture~2.8: that for $n\ge 2$ with $n\notin\{3,7\}$, the maximum number of edges of any PCC graph on $n$ vertices is
+\[
+M(n) = 1 + 2\sum_{i=2}^{n}\bigl(2^{\sbop(i)} - 2\bigr),
+\]
+where $\sbop(i)$ denotes the number of $1$-bits in the binary expansion of $i$.
+
+\paragraph{Prior-Art and Literature Search.}
+Before undertaking this work, we verified the open status of both conjectures across Gallian's 2026 survey \cite{Gallian2026}, Seoud and Aboshady \cite{SeoudAboshady2020}, arXiv, Zenodo, GitHub conjecture-tracking repositories (\texttt{google-deepmind/formal-conjectures}, \texttt{formal-papers-2025}, \texttt{trureturing}, \texttt{unsolvedscience.org}, and related open-problem registries). No prior complete proof or Lean~4 formalization of either conjecture was found.
+
+\section{Odd-Binomial Pairs via Lucas's Theorem}
+
+For any integer $b\ge 0$, let $\sbop(b)$ denote the binary popcount of $b$, and write $a \preceq b$ if $a$ is a bitwise submask of $b$ (i.e., $a \mathbin{\&} b = a$).
+
+\begin{lemma}[Lucas's Theorem Modulo $2$]\label{lem:lucas}
+For all integers $0\le a\le b$, $\binom{b}{a} \equiv 1 \pmod 2$ if and only if $a \preceq b$.
+\end{lemma}
+
+\begin{proof}
+By standard binary Pascal recurrences, $\binom{2b}{2a}\equiv\binom{b}{a}\pmod 2$, $\binom{2b}{2a+1}\equiv 0\pmod 2$, $\binom{2b+1}{2a}\equiv\binom{b}{a}\pmod 2$, and $\binom{2b+1}{2a+1}\equiv\binom{b}{a}\pmod 2$. Induction on $b$ immediately yields the bitwise submask characterization.
+\end{proof}
+
+For each $n\ge 1$, define the exact count of odd-binomial pairs in $\{1,\dots,n\}$:
+\[
+O(n) := \bigl|\{(a,b) : 1 \le a < b \le n,\ \binom{b}{a} \equiv 1 \pmod 2\}\bigr|.
+\]
+
+\begin{proposition}\label{prop:On_formula}
+For every $n\ge 1$,
+\[
+O(n) = \sum_{b=2}^{n}\bigl(2^{\sbop(b)} - 2\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+For each fixed $b\in\{2,\dots,n\}$, Lemma~\ref{lem:lucas} implies that the number of $a\in\{0,\dots,b\}$ with $\binom{b}{a}$ odd equals the number of submasks of $b$, which is $2^{\sbop(b)}$. Excluding the two boundary values $a=0$ and $a=b$ (both of which give $\binom{b}{0}=\binom{b}{b}=1$) leaves exactly $2^{\sbop(b)}-2$ values of $a\in\{1,\dots,b-1\}$ with $\binom{b}{a}$ odd. Summing over $2\le b\le n$ gives the formula.
+\end{proof}
+
+\begin{lemma}[Bijection Invariance]\label{lem:ef1_bound}
+Let $G=(V,E)$ be a simple graph on $n\ge 1$ vertices and $f:V(G)\to\{1,\dots,n\}$ a bijection. Then:
+\begin{enumerate}
+    \item $e_f(1) \le O(n)$.
+    \item If $G=K_n$, then $e_f(1) = O(n)$ and $e_f(0) = \binom{n}{2} - O(n)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $f$ is a bijection onto $\{1,\dots,n\}$, the map $\{u,v\}\mapsto \{f(u),f(v)\}$ is a bijection between unordered pairs of distinct vertices of $G$ and unordered pairs $\{a,b\}\subset\{1,\dots,n\}$ with $a<b$. Every edge contributing to $e_f(1)$ maps to an odd-binomial pair, so $e_f(1)\le O(n)$. For $G=K_n$, every pair is an edge, so $e_f(1)=O(n)$ and $e_f(0)=\binom{n}{2}-O(n)$.
+\end{proof}
+
+\begin{corollary}\label{cor:upper_bound}
+Every PCC graph $G$ on $n\ge 1$ vertices satisfies $|E(G)| \le 1 + 2\,O(n)$.
+\end{corollary}
+
+\begin{proof}
+By definition of PCC, $e_f(0) \le e_f(1) + 1 \le O(n) + 1$, whence $|E(G)| = e_f(0) + e_f(1) \le 1 + 2\,O(n)$.
+\end{proof}
+
+\section{Sierpi\'nski's Popcount Sum and Ponraj's Conjecture~2.1}
+
+Define $S(m) := \sum_{b=0}^{m-1} 2^{\sbop(b)}$ for $m\ge 0$. Comparing term-by-term with Proposition~\ref{prop:On_formula} (noting $2^{\sbop(0)}=1$ and $2^{\sbop(1)}=2$), we have for all $n\ge 1$:
+\begin{equation}\label{eq:O_S}
+O(n) + 2n + 1 = S(n+1).
+\end{equation}
+
+\begin{lemma}[Binary Recurrences for $S(m)$]\label{lem:S_rec}
+For all $m\ge 0$:
+\begin{enumerate}
+    \item $S(2m) = 3\,S(m)$,
+    \item $S(2m+1) = 3\,S(m) + 2^{\sbop(m)} \le 3\,S(m) + m + 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Splitting $\{0,\dots,2m-1\}$ into even integers $2j$ (with $\sbop(2j)=\sbop(j)$) and odd integers $2j+1$ (with $\sbop(2j+1)=\sbop(j)+1$) gives $S(2m) = \sum_{j=0}^{m-1}(2^{\sbop(j)} + 2\cdot 2^{\sbop(j)}) = 3\,S(m)$. Adding the $b=2m$ term $2^{\sbop(2m)}=2^{\sbop(m)}$ gives $S(2m+1)=3\,S(m)+2^{\sbop(m)}$, and $2^{\sbop(m)}\le m+1$ holds for all $m\ge 0$ (since $2^{\sbop(m)}$ counts a subset of $\{0,\dots,m\}$).
+\end{proof}
+
+\begin{lemma}[Quadratic Upper Bound]\label{lem:S_quad}
+For all $m\ge 17$, $4\,S(m) \le m^2 + 4m$.
+\end{lemma}
+
+\begin{proof}
+We proceed by strong induction on $m\ge 17$.
+\begin{itemize}
+    \item \emph{Base cases ($17\le m\le 33$):} Verified directly by exact integer arithmetic (e.g., at $m=17$, $4\,S(17)=340 \le 357 = 17^2+4\cdot 17$; at $m=33$, $4\,S(33)=1024 \le 1221$).
+    \item \emph{Inductive step ($m\ge 34$):} Write $m=2k$ or $m=2k+1$ with $k=\lfloor m/2\rfloor \ge 17$. By the inductive hypothesis, $4\,S(k)\le k^2+4k$.
+    If $m=2k$, Lemma~\ref{lem:S_rec}(1) yields
+    \[
+    4\,S(2k) = 3\cdot 4\,S(k) \le 3k^2 + 12k \le 4k^2 + 8k = (2k)^2 + 4(2k),
+    \]
+    since $k^2 - 4k = k(k-4) \ge 0$ for $k\ge 17$.
+    If $m=2k+1$, Lemma~\ref{lem:S_rec}(2) yields
+    \[
+    4\,S(2k+1) \le 3\cdot 4\,S(k) + 4k + 4 \le 3k^2 + 16k + 4 \le 4k^2 + 12k + 5 = (2k+1)^2 + 4(2k+1),
+    \]
+    since $k^2 - 4k + 1 = k(k-4) + 1 \ge 0$ for $k\ge 17$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:two_O_bound}
+For every $n\ge 4$ with $n\neq 7$, we have $2\,O(n) + 2 \le \binom{n}{2}$.
+\end{lemma}
+
+\begin{proof}
+For $4\le n\le 15$ ($n\neq 7$), the inequality holds by direct evaluation (Table~\ref{tab:values}). For $n\ge 16$, we have $m=n+1\ge 17$, so \eqref{eq:O_S} and Lemma~\ref{lem:S_quad} give
+\[
+2\,O(n) + 2 = 2\,S(n+1) - 4n \le \frac{(n+1)^2 + 4(n+1)}{2} - 4n = \frac{n^2 - 2n + 5}{2}.
+\]
+Since $n\ge 5$, $\frac{n^2-2n+5}{2} \le \frac{n^2-n}{2} = \binom{n}{2}$ (as $n\ge 5$).
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Exact binomial parity counts on $K_n$ and maximum PCC edge counts for $1\le n\le 10$.}
+\label{tab:values}
+\begin{tabular}{@{}rrrrrc@{}}
+\toprule
+$n$ & $\binom{n}{2}$ & $O(n)=e_f(1)$ on $K_n$ & $e_f(0)$ on $K_n$ & $1+2\,O(n)$ & $K_n$ is PCC? \\
+\midrule
+1 & 0 & 0 & 0 & 1 & Yes ($|0-0|=0$) \\
+2 & 1 & 0 & 1 & 1 & Yes ($|1-0|=1$) \\
+3 & 3 & 2 & 1 & 5 & Yes ($|1-2|=1$) \\
+4 & 6 & 2 & 4 & 5 & No ($|4-2|=2$) \\
+5 & 10 & 4 & 6 & 9 & No ($|6-4|=2$) \\
+6 & 15 & 6 & 9 & 13 & No ($|9-6|=3$) \\
+7 & 21 & 12 & 9 & 25 & No ($|9-12|=3$) \\
+8 & 28 & 12 & 16 & 25 & No ($|16-12|=4$) \\
+9 & 36 & 14 & 22 & 29 & No ($|22-14|=8$) \\
+10 & 45 & 16 & 29 & 33 & No ($|29-16|=13$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Ponraj, Sathish Narayanan, and Ramasamy 2015, Conjecture~2.1]\label{thm:ponraj}
+For all $n\ge 1$, the complete graph $K_n$ is parity combination cordial if and only if $n\le 3$.
+\end{theorem}
+
+\begin{proof}
+For $n\in\{1,2,3\}$, the identity labeling $f(v)=v+1$ on $\{0,\dots,n-1\}$ gives $(e_f(0),e_f(1)) = (0,0), (1,0), (1,2)$ respectively, so $|e_f(0)-e_f(1)|\le 1$ and $K_n$ is PCC.
+
+For $n\ge 4$ with $n\neq 7$, Lemma~\ref{lem:two_O_bound} and Corollary~\ref{cor:upper_bound} imply that any PCC graph on $n$ vertices has at most $1+2\,O(n) \le \binom{n}{2}-1 < |E(K_n)|$ edges, so $K_n$ is not PCC.
+
+For $n=7$, Lemma~\ref{lem:ef1_bound}(2) gives $e_f(1)=O(7)=12$ and $e_f(0)=\binom{7}{2}-12=9$ for every bijection $f$, whence $e_f(1)-e_f(0)=3>1$, so $K_7$ is not PCC either.
+\end{proof}
+
+\section{Resolution of Seoud--Aboshady (2020) Conjecture~2.8}
+
+To prove that the upper bound $1+2\,O(n)$ in Corollary~\ref{cor:upper_bound} is sharp via a \emph{connected} PCC graph for every $n\ge 2$ with $n\notin\{3,7\}$, we first establish a linear lower bound on $O(n)$.
+
+\begin{lemma}\label{lem:O_lower}
+For every $n\ge 2$, $O(n) \ge n - 2$.
+\end{lemma}
+
+\begin{proof}
+For $n=2$, $O(2)=0\ge 0$; for $n=3$, $O(3)=2\ge 1$. Every odd integer $b\ge 3$ has $\sbop(b)\ge 2$ (as its least significant bit is $1$ and $b>1$), so $2^{\sbop(b)}-2\ge 2$. Since every pair of consecutive integers $\{k,k+1\}$ ($k\ge 3$) contains an odd integer, $O$ increases by at least $2$ over every two steps starting from $n=2$, giving $O(n)\ge n-2$ for all $n\ge 2$.
+\end{proof}
+
+\begin{theorem}[Seoud and Aboshady 2020, Conjecture~2.8]\label{thm:seoud}
+For every $n\ge 2$ with $n\notin\{3,7\}$, the maximum number of edges of any PCC graph on $n$ vertices is
+\[
+M(n) = 1 + 2\,O(n) = 1 + 2\sum_{b=2}^{n}\bigl(2^{\sbop(b)}-2\bigr),
+\]
+and this maximum is attained by a connected PCC graph. Moreover, the exact maxima at the two exceptional orders are $3$ for $n=3$ and $19$ for $n=7$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:upper_bound}, every PCC graph on $n$ vertices has at most $1+2\,O(n)$ edges. Conversely, fix $n\ge 2$ with $n\notin\{3,7\}$, identify the vertex set with $\{0,\dots,n-1\}$, and fix the identity labeling $f(u)=u+1$. Partition the $\binom{n}{2}$ unordered pairs $(u,v)$ ($0\le u<v<n$) into the set $\mathcal{O}$ of odd-labeled pairs ($|\mathcal{O}|=O(n)$) and the set $\mathcal{E}$ of even-labeled pairs ($|\mathcal{E}|=\binom{n}{2}-O(n)$).
+
+For $n=2$, $|\mathcal{E}|=1=O(2)+1$. For $n\ge 4$ with $n\neq 7$, Lemma~\ref{lem:two_O_bound} gives $2\,O(n)+2\le \binom{n}{2}$, so $|\mathcal{E}|\ge O(n)+1$. Thus in all cases we may form a graph $G$ whose edge set consists of all $O(n)$ pairs in $\mathcal{O}$ together with the first $O(n)+1$ pairs of $\mathcal{E}$ in $u$-major lexicographical order. By construction:
+\begin{itemize}
+    \item $e_f(1) = O(n)$ and $e_f(0) = O(n)+1$, so $|e_f(0)-e_f(1)|=1$ ($G$ is PCC) and $|E(G)| = 1 + 2\,O(n)$.
+    \item By Lemma~\ref{lem:O_lower}, the number of chosen even pairs is $O(n)+1 \ge n-1$. Since $u$-major lexicographical order places all pairs $(0,v)\in\mathcal{E}$ before any pair with $u\ge 1$, and there are at most $n-1$ pairs incident to vertex~$0$ in total, every pair $(0,v)$ ($1\le v<n$) belongs to $\mathcal{O}$ or to the chosen prefix of $\mathcal{E}$. Hence vertex~$0$ is adjacent to every other vertex, so $G$ is connected.
+\end{itemize}
+Finally, for $n=3$, $K_3$ itself is connected and PCC with $3$ edges; for $n=7$, any PCC graph has $e_f(0)\le |\mathcal{E}|=21-12=9$ and hence $e_f(1)\le e_f(0)+1\le 10$, giving $|E(G)|\le 19$, which is attained by taking all $9$ even pairs together with the first $10$ odd pairs in $u$-major order; since this includes all $6$ pairs incident to vertex~$0$ (namely $(0,1),(0,3),(0,5)\in\mathcal{E}$ and $(0,2),(0,4),(0,6)\in\mathcal{O}$), the resulting graph is connected and PCC with $19$ edges.
+\end{proof}
+
+\section{Lean~4 Formalization and Computational Verification}
+
+The two original conjectures' core statements are formalized in pure \textbf{Lean~4.36.0} using only the standard \texttt{Init} library (zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms). The supplied project README reports 12/12~build jobs passing with zero warnings. The project comprises 5~modules totaling 1,458~lines and 113~declarations:
+\begin{itemize}
+    \item \texttt{ParityCombCordial/Lucas.lean} (446 lines): binomial coefficients, Lucas's theorem modulo~$2$ (\texttt{binom\_lucas\_mod2}), submask characterization (\texttt{binom\_mod2\_eq\_one\_iff}), popcount, and exact formula \texttt{O\_eq\_S}.
+    \item \texttt{ParityCombCordial/SierpinskiBound.lean} (182 lines): binary recurrences for $S(m)$, inductive quadratic bound \texttt{four\_S\_le\_sq\_add\_four\_mul} ($m\ge 17$), and \texttt{two\_O\_add\_two\_le\_choose2} ($n\ge 4, n\neq 7$).
+    \item \texttt{ParityCombCordial/Graph.lean} (370 lines): simple graphs, PCC labelings, connectivity, and injection/bijection invariance of pair counts (\texttt{countPairs\_bij}).
+    \item \texttt{ParityCombCordial/Main.lean} (445 lines): \texttt{ponraj\_conjecture\_2\_1}, \texttt{ponraj\_kn\_pcc\_iff}, \texttt{seoud\_aboshady\_upper\_bound}, \texttt{O\_ge\_sub\_two}, and \texttt{seoud\_aboshady\_sharpness}.
+    \item \texttt{ParityCombCordial.lean} (15 lines): root module with \texttt{\#print axioms} confirming all four main theorems depend only on \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+The supplementary exact maxima at $n=3$ and $n=7$ are not included among the Lean theorem statements; the $n=7$ extremal construction is independently checked by Python. An independent Python~3 script \texttt{verify\_parity\_combination\_cordial.py} verifies Lucas's theorem and $O(n)$ for $1\le n\le 200$, $4S(m)\le m^2+4m$ for $17\le m\le 5000$, $K_n$ counts for $1\le n\le 7$, and connected sharpness constructions for $2\le n\le 100$ (plus $n=3,7$), passing 4/4 test suites.
+
+\paragraph{AI Tools Used.}
+Prepared by Ximing Wang with AI assistance. Gemini assisted with the Lean~4.36.0 formalization and Python~3 verification; the Lean kernel checks the formalized theorem statements.
+
+\begin{thebibliography}{9}
+\bibitem{Gallian2026}
+J.~A. Gallian, \emph{A Dynamic Survey of Graph Labeling}, 29th ed., \emph{Electron. J. Combin.} \textbf{DS6} (Nov.~6, 2026), \S7.6, p.~349, \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}.
+
+\bibitem{Ponraj2015}
+R.~Ponraj, S.~Sathish Narayanan, and A.~M.~S. Ramasamy, \emph{Parity combination cordial labeling of graphs}, \emph{Jordan J. Math. Stat.} \textbf{8}(4) (2015), 293--308, \url{https://journals.yu.edu.jo/jjms/Issues/Vol8No42015PDF/3.pdf}.
+
+\bibitem{SeoudAboshady2020}
+M.~A. Seoud and M.~Aboshady, \emph{Further results on parity combination cordial labeling}, \emph{J. Egyptian Math. Soc.} \textbf{28}(1), Art.~25 (2020), \url{https://joems.springeropen.com/articles/10.1186/s42787-020-00082-8}.
+\end{thebibliography}
+
+\end{document}

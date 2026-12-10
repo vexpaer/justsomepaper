@@ -27,7 +27,9 @@ dephasing we give tensor-multiplicative downset bounds, exact rates in
 associated and several non-associated families, and an unbounded
 separation of exact LOCC from PPT cost. In addition, a Perron-radius formula
 gives the regularized exact cost of every coherence-number-two
-state, including arbitrary phases and nonuniform populations. We also determine the exact
+state, including arbitrary phases and nonuniform populations.
+Fourier-complement projectors yield channels arbitrarily close to
+complete dephasing with unbounded exact LOCC cost. We also determine the exact
 rank-five and rank-seven thresholds and complete the full two-copy
 Schmidt-number staircase for isotropic qutrits.
 Separately, we correct the two-copy rank-three threshold predicted by
@@ -638,6 +640,151 @@ $rH(p)$ by sampling the displayed ensemble and using pure-state
 dilution on its typical pure subblocks, so this ordinary cost
 also tends to zero on that sequence.
 
+\section{Exact costs of subspace projectors and channels near free dephasing}
+\label{sec:projector}
+For a linear subspace $U$ in the coefficient basis, write
+$\delta(U)=\min_{0\ne u\in U}|\operatorname{supp}u|$. The
+condition that a matrix has range inside $U$ forces each vector
+in each positive rank-one decomposition to lie in $U$:
+test on $U^\perp$ and use nonnegativity. Also,
+\[
+ \delta(U\otimes V)=\delta(U)\delta(V).
+\]
+For the lower bound view a nonzero element of $U\otimes V$ as
+a rectangular coefficient array with columns in $U$ and rows
+in $V$. A nonzero column contains at least $\delta(U)$ nonzero
+entries, and every corresponding row has at least $\delta(V)$.
+An elementary tensor of minimal supports attains equality.
+
+\begin{theorem}[A sharp codimension rule for projectors]
+\label{thm:projector}
+Let $A$ have full row rank $r<d$ and $U=\ker A$. The orthogonal
+projector $P_U$ has factor width at most $r+1$.
+If every $r$ columns of $A$ are linearly independent, then
+$\operatorname{fw}(P_U^{\otimes n})=(r+1)^n$ for every $n\ge1$.
+The product of the corresponding codimension-plus-one factors is
+also exact for products of different such projectors.
+\end{theorem}
+\begin{proof}
+For $S\subseteq[d]$ of size $r+1$, let $v_S$ be the signed
+vector of maximal minors of the $r\times(r+1)$ restriction
+$A_S$, extended by zero outside $S$. With the signs for
+last-row cofactor expansion, expansion along the appended row
+$x^*$ gives
+$\det([A;x^*]_S)=x^*v_S$. For every vector $x$, Cauchy--Binet
+and the block determinant formula yield, respectively,
+\[
+ \sum_{|S|=r+1}|x^*v_S|^2
+ =\det\!\left([A;x^*][A;x^*]^*\right)
+ =\det(AA^*)\, x^*P_Ux .
+\]
+This proves the matrix identity by polarization and decomposes
+$P_U$ into vectors supported on at most $r+1$ coordinates.
+For $r=0$ the identity amounts to the usual basis decomposition
+of $I$. When every $r$ columns are independent, no nonzero
+vector in $\ker A$ is supported on at most $r$ coordinates;
+a nonzero signed-minor vector attains $r+1$. The range observation
+and multiplicative minimum support give the converse for all
+tensor products. Tensoring the decompositions proves the upper
+bound at the same rank.
+\end{proof}
+
+\begin{corollary}[Arbitrarily close to free, with divergent exact cost]
+\label{thm:nearfree}
+For each integer $1\le r<d$, let $P$ be the projector that removes
+the first $r$ Fourier basis vectors in dimension $d$. Let
+$\mathcal D_{d,r}$ be the Schur-multiplier channel with phase
+matrix $dP/(d-r)$. Then:
+\begin{enumerate}
+\item Its exact regularized LOCC simulation cost is $\log_2(r+1)$,
+with exact $n$-copy whole-ebit budget $\lceil n\log_2(r+1)\rceil$.
+\item Its half diamond distance from complete dephasing is exactly
+$r/d$. The corresponding coefficient state has exact DIO cost
+$\log_2(d/(d-r))$ but exact IO cost $\log_2(r+1)$.
+\item For $d\ge4r$, its exact regularized PPT-preserving cost is
+\[
+ \log_2\!\left(1+\frac{1}{d-r}
+           \sum_{h=1}^{d-1}\left|\sum_{j=0}^{r-1}e^{2\pi i jh/d}\right|
+          \right)
+ \le\log_2\!\left(1+\frac{4}{3}(1+\ln(2r))\right).
+\]
+Its ordinary vanishing-error LOCC cost is at most
+$h_2(r/d)+(r/d)\log_2(d-1)$, using the binary entropy $h_2$.
+\end{enumerate}
+In particular, taking $d=4r^3$ and $r\to\infty$ gives channels
+converging to complete dephasing in half diamond distance, with
+vanishing DIO cost of the coefficient states and vanishing
+ordinary LOCC simulation cost, but diverging exact LOCC costs
+and diverging gaps between exact LOCC and exact PPT costs.
+\end{corollary}
+\begin{proof}
+The removed Fourier rows have entries proportional to powers
+$1,z,\ldots,z^{r-1}$ at distinct $d$th roots $z$, so all $r$-column
+minors are Vandermonde determinants and nonzero. Theorem
+\ref{thm:projector} gives the exact ranks. The diagonal of $P$
+is $(d-r)/d$. Its circulant structure produces Weyl covariance:
+the Choi state, with coefficient matrix $P/(d-r)$, is a resource
+for the usual teleportation protocol. The same reduction with
+the Choi state of complete dephasing uses exactly the same
+teleportation map. Thus the diamond distance is bounded above
+by the trace distance of the two Choi states, and a local Bell
+input gives the reverse inequality. In the coefficient subspace,
+the states are $P/(d-r)$ and $I/d$; their eigenvalue distributions
+have half trace distance $r/d$. The known DIO formula \cite{RNBG}
+uses the maximum eigenvalue after diagonal normalization,
+which here is $d/(d-r)$.
+
+For PPT, the Choi partial transpose again has diagonal absolute
+value; its trace norm is the total absolute sum of the coefficient
+matrix. The one-shot argument in Section~\ref{sec:correlated}
+then gives the exact PPT rate. At distance $h\not=0$, the phase
+coefficient is the negative of the indicated Fourier sum divided
+by $d-r$. The absolute sum of those geometric progressions is
+bounded by twice the sum for $1\le h\le\lfloor d/2\rfloor$.
+Use the two bounds $r$ and $d/(2h)$ there, since
+$\sin(\pi h/d)\ge 2h/d$. With $M=\lfloor d/(2r)\rfloor$,
+the split at $M$ gives the upper bound
+$d+d\ln((d/2)/M)\le d(1+\ln(2r))$.
+The ratio $d/(d-r)$ is at most $4/3$.
+
+For the ordinary cost, the columns $P|i\rangle$, normalized
+individually, give an equal-weight ensemble of $P/(d-r)$.
+Each has squared modulus $1-r/d$ in coordinate $i$, because
+$P^2=P$ and its diagonal is constant. Its pure entanglement
+entropy in the maximally correlated embedding is at most
+$h_2(r/d)+(r/d)\log_2(d-1)$. Sampling this ensemble and using
+typical pure-state entanglement dilution gives the stated
+vanishing-error state formation bound; Choi simulation turns
+the trace-norm error of the block resource into a diamond-norm
+error for the simulated channel. These costs and distance
+assertions concern exact versus vanishing error, not the
+unassisted capacity of the channel.
+\end{proof}
+
+At a prime dimension $d$, a contiguous Fourier block is not needed.
+For any $r$ discarded modes, the prime-order uncertainty principle
+\cite{Tao} implies that nonzero vectors supported on the complementary
+$d-r$ Fourier modes have coefficient support at least $r+1$.
+The signed-minor decomposition gives the matching upper bound, so
+the exact LOCC and IO rates depend only on the number of modes discarded.
+The distance to complete dephasing, DIO rate, and ordinary LOCC upper
+bound are also unchanged. For an arbitrary removed set $T$, the exact
+PPT expression uses $\sum_{j\in T} e^{2\pi i jh/d}$ in place of the
+geometric progression. Parseval and Cauchy--Schwarz give the general
+PPT upper bound
+$\log_2(1+\sqrt{r(d-1)/(d-r)})$, since the squared sum for $h\ne0$
+is $r(d-r)$. The sharper logarithmic absolute-sum estimate in
+Corollary~\ref{thm:nearfree} uses the contiguous block.
+
+A direct way to implement the signed-minor ensemble of $P_U/(d-r)$
+is to draw an $r$-set $J$ with probability
+$|\det A_J|^2/\det(AA^*)$, then append a uniformly chosen remaining
+coordinate. The resulting $(r+1)$-set $S$ has probability
+$\|v_S\|_2^2/[(d-r)\det(AA^*)]$, exactly the weight of the
+normalized signed-minor state. The probabilities follow by summing
+over the possible appended coordinates; zero-weight samples need
+no output.
+
 \section{The two-qutrit Schmidt-number staircase}
 \label{sec:qutrit-five}
 For a bipartite pure state written as $\operatorname{vec}M$ with
@@ -1062,6 +1209,7 @@ All low-bin probabilities have positive interval lower endpoints. The finite cer
 \bibitem{BCPT} E. G. Boman, D. Chen, O. Parekh, and S. Toledo, \emph{On factor width and symmetric H-matrices}, Linear Algebra Appl. 405, 239--248 (2005), \href{https://doi.org/10.1016/j.laa.2005.03.029}{doi:10.1016/j.laa.2005.03.029}.
 \bibitem{SN} S. Singh and I. Nechita, \emph{The PPT-squared conjecture holds for all Choi-type maps}, Ann. Henri Poincaré 23, 3311--3329 (2022), \href{https://doi.org/10.1007/s00023-022-01166-0}{doi:10.1007/s00023-022-01166-0}.
 \bibitem{RNBG} B. Regula, V. Narasimhachar, F. Buscemi, and M. Gu, \emph{Coherence manipulation with dephasing-covariant operations}, Phys. Rev. Research 2, 013109 (2020), \href{https://arxiv.org/abs/1907.08606}{arXiv:1907.08606}.
+\bibitem{Tao} T. Tao, \emph{An uncertainty principle for cyclic groups of prime order}, Math. Res. Lett. 12, 121--127 (2005), \href{https://arxiv.org/abs/math/0308286}{arXiv:math/0308286}.
 \bibitem{TH} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301 (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
 \bibitem{Zhu} X. Zhu, \emph{Quantum Entanglement with Geometric Measures}, Ph.D. thesis, Hong Kong University of Science and Technology (2025). \href{https://repository.hkust.edu.hk/ir/bitstream/1783.1-152294/1/1783.1-152294.pdf\#page=123}{Chapter 6, p.~110}.
 \bibitem{YC} Q. Yue and E. Chitambar, \emph{The zero-error entanglement cost is highly non-additive}, J. Math. Phys. 60, 112204 (2019). \href{https://arxiv.org/abs/1808.10516}{arXiv:1808.10516}.

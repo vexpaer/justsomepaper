@@ -1,5 +1,11 @@
 # Priority and scope (2026-12-10)
 
+## v2.3.0: codimension, projectors and near-free dephasing channels
+
+- The cofactor identity is an application of the classical Cauchy–Binet formula; the all-copy support lower bound uses the standard tensor minimum-distance argument. The prime-dimensional all-subsets extension uses [Tao’s prime-order uncertainty principle](https://arxiv.org/abs/math/0308286), likewise prior. None of these algebraic tools is claimed new. Their combination yields a sharp codimension bound and exact multiplicative ranks for the specified orthogonal projectors.
+- This gives circulant channels at half-diamond distance r/d from complete dephasing and exact LOCC cost log₂(r+1). The exact PPT criterion and the DIO robustness formula are prior ([Wang–Wilde](https://arxiv.org/abs/1809.09592), [Regula et al.](https://arxiv.org/abs/1907.08606)); the separation uses the new exact LOCC rank formula. Approximate simulation uses standard Choi simulation and pure-state dilution, not a new general channel-assistance identity.
+- Targeted searches for Fourier-projector channel costs, factor-width codimension and distance-to-entanglement-breaking examples did not identify an equivalent result. Mathematical priority remains provisional. This version has not been Lean-formalized.
+
 ## v2.2.0: all coherence-number-two states
 
 - The width-two comparison-matrix characterization is prior: [Boman–Chen–Parekh–Toledo (2005)](https://doi.org/10.1016/j.laa.2005.03.029) and [Singh–Nechita (2022)](https://doi.org/10.1007/s00023-022-01166-0) for the complex formulation. [Yue–Chitambar (2019)](https://arxiv.org/abs/1808.10516) establish the operational exact coherence/Schmidt-number correspondence and exhibit nonmultiplicativity. Our exact tensor-power result for every width-two matrix, with arbitrary phases, uses a single balanced qubit across all components; it does not claim a new one-copy comparison criterion.

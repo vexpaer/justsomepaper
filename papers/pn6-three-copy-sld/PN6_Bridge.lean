@@ -1,3 +1,4 @@
+module
 import Mathlib
 import PN6_Three_Copy_SLD
 
@@ -93,12 +94,16 @@ theorem h20GapGram_apply (r c : Fin 12) :
     h20GapGram r c =
       ∑ k : Fin 7, h20GapWeight k * h20GapFactor k r * h20GapFactor k c := by
   simp [h20GapGram, Matrix.mul_apply, Matrix.diagonal, Matrix.conjTranspose_apply]
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
 
 /-- The original integer matrix, interpreted over Real. -/
 def h20Explicit : Matrix (Fin 12) (Fin 12) ℝ :=
   fun r c => (PN6ThreeCopySLD.H20 r.val c.val : ℝ)
 
 /-- Entrywise equality: the exact matrix is I plus the seven-square Gram term. -/
+set_option maxHeartbeats 0 in
 theorem h20Explicit_eq_identity_add_gapGram :
     h20Explicit = (1 : Matrix (Fin 12) (Fin 12) ℝ) + h20GapGram := by
   ext r c

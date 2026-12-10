@@ -2,6 +2,10 @@
 
 **Mathematical priority: provisional.** We separately checked the critical and supercritical density claims, the universal bounds, and the infinite lower-bound family. We did not identify an earlier equivalent proof in the sources searched. This is not a worldwide priority certification.
 
+## v2.6.0: all odd radices with binary base
+
+The earlier wide-radix criterion leaves q=3, 7 and 15 open when p=2. The supplement resolves them, giving exact thresholds even under a strict cutoff. The q=3 proof combines a provably permanent population threshold with a finite exact quadratic-field cover, and a separate closed-window obstruction. The prior multiplicative limit is credited. The [original problem](https://www.erdosproblems.com/845), [van Doorn–Everts](https://arxiv.org/abs/2511.04585), the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/845.lean) and targeted searches for the exceptional constants did not yield earlier equivalent results. This is not the original distinct-summands theorem or a claim of global priority. There is no new Lean coverage.
+
 ## v2.5.0: exact density-one threshold for wide radices
 
 The earlier sharp-P theorem assumes q(P−p)<p. This supplement solves the distinct wide-radix regime in (2), with a finite-valued profile and exact logarithmic density. The companion profile theorem itself is credited, and the eventual-uniform threshold is not claimed sharp. The [original question](https://www.erdosproblems.com/845), [van Doorn–Everts](https://arxiv.org/abs/2511.04585), the [official Lean repository](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/845.lean), and public searches for the wide-radix density-one formula did not yield an earlier equivalent proof. Priority remains provisional and the new theorems are not Lean-formalized.

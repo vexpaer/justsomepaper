@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**196 research paper directories · 44 independent formalizations · 240 indexed projects**
+**197 research paper directories · 44 independent formalizations · 241 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -13,7 +13,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 13 |
 | 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
 | 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 18 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 140 |
+| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 141 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 52 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
 | 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 1 |
@@ -89,7 +89,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐇 **D** |
 
-### Graph theory (49)
+### Graph theory (50)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -145,6 +145,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MacKeigan — exact orthogonal chromatic number of crown graphs](papers/mackeigan-orthogonal-crown/) | Exact $N(k)$ and $\Ochi(K_n \times K_2)$ for every $n$; sharp universal upper bound for $G \times K_2$. The broader exact problem for arbitrary $G$ remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mackeigan-orthogonal-crown-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mackeigan-orthogonal-crown-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mackeigan-orthogonal-crown-lean.yml) · [Python verifier](papers/mackeigan-orthogonal-crown/verify_orthogonal_crown.py) | 🐈 **P** |
 | [Sundarrajan–Murugan Conjecture 4.1 — generalized Petersen vertex-gap numbers](papers/sundarrajan-murugan-gap-vertex-petersen/) | 🟡 Provisional first complete resolution of the 2026 conjecture: exact vertex-gap number 2, 3 or 4 for every generalized Petersen graph. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sundarrajan-murugan-gap-vertex-petersen-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sundarrajan-murugan-gap-vertex-petersen.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sundarrajan-murugan-gap-vertex-petersen.yml) · [Python verifier](papers/sundarrajan-murugan-gap-vertex-petersen/verify_gap_petersen.py) | 🐈 **P** |
+
+| [Sethuraman–Elumalai Conjecture — cycles with parallel Pₖ-chords](papers/sethuraman-elumalai-parallel-chords/) | 🟡 Provisional first complete proof for every n ≥ 6 and even k ≥ 4; Gallian’s Nov. 2026 survey still lists the 2005 conjecture as open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sethuraman-elumalai-parallel-chords-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sethuraman-elumalai-parallel-chords-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sethuraman-elumalai-parallel-chords-lean.yml) Lean 4.36.0, Init-only; 9 source files, 3,130 lines, 0 sorry; CI replay and Python finite checks. | 🐈 **P** |
 
 ### Combinatorics and discrete mathematics (26)
 

@@ -1,0 +1,126 @@
+name: Sethuraman–Elumalai parallel chords — verification and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/sethuraman-elumalai-parallel-chords/**'
+      - '.github/workflows/sethuraman-elumalai-parallel-chords-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/sethuraman-elumalai-parallel-chords/**'
+      - '.github/workflows/sethuraman-elumalai-parallel-chords-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract submitted source bundle
+        run: |
+          mkdir -p "$RUNNER_TEMP/se104"
+          unzip -q papers/sethuraman-elumalai-parallel-chords/source-bundle.zip -d "$RUNNER_TEMP/se104"
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean project and audit the main theorem
+        run: |
+          cd "$RUNNER_TEMP/se104/lean_project"
+          lean --version
+          lake build
+          cat > Audit.lean <<'EOF'
+          import ParallelChordsGraceful
+          #print axioms ParallelChordsGraceful.sethuraman_elumalai_conjecture
+          EOF
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/se104-axiom-audit.txt"
+          python3 - "$RUNNER_TEMP/se104-axiom-audit.txt" <<'PY'
+          from pathlib import Path
+          import re, sys
+          output = Path(sys.argv[1]).read_text(encoding="utf-8")
+          match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", output)
+          assert match, "Lean did not emit the main theorem's axiom list"
+          axioms = {x.strip() for x in match.group(1).split(",") if x.strip()}
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          assert axioms <= allowed, f"Unexpected axioms: {sorted(axioms - allowed)}"
+          assert "sorryAx" not in output, "The main theorem depends on sorryAx"
+          print("Main theorem axiom audit passed:", sorted(axioms))
+          PY
+      - name: Run independent Python verifier
+        run: python3 "$RUNNER_TEMP/se104/verify_parallel_chords_graceful.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sethuraman-elumalai-lean-audit
+          path: "$RUNNER_TEMP/se104-axiom-audit.txt"
+          if-no-files-found: warn
+
+  manuscript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX and PDF utilities
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-extra poppler-utils
+      - name: Extract and normalize manuscript
+        run: |
+          mkdir -p "$RUNNER_TEMP/se104" "$RUNNER_TEMP/se104-paper"
+          unzip -q papers/sethuraman-elumalai-parallel-chords/source-bundle.zip -d "$RUNNER_TEMP/se104"
+          sed -i 's/\\author{Formal Verification Research Project (Round 104)}/\\author{Ximing Wang}/' "$RUNNER_TEMP/se104/paper.tex"
+          grep -F '\\author{Ximing Wang}' "$RUNNER_TEMP/se104/paper.tex"
+      - name: Compile and inspect manuscript
+        run: |
+          cd "$RUNNER_TEMP/se104"
+          for pass in 1 2; do
+            pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$RUNNER_TEMP/se104-paper" paper.tex > "$RUNNER_TEMP/se104-paper/pdflatex-$pass.log" || { cat "$RUNNER_TEMP/se104-paper/pdflatex-$pass.log"; exit 1; }
+          done
+          pdfinfo "$RUNNER_TEMP/se104-paper/paper.pdf"
+          pdftotext "$RUNNER_TEMP/se104-paper/paper.pdf" "$RUNNER_TEMP/se104-paper/paper.txt"
+          grep -F 'Ximing Wang' "$RUNNER_TEMP/se104-paper/paper.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sethuraman-elumalai-paper
+          path: "$RUNNER_TEMP/se104-paper/paper.pdf"
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [lean, manuscript]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sethuraman-elumalai-paper
+          path: dist
+      - name: Assemble refreshed source bundle
+        run: |
+          mkdir -p "$RUNNER_TEMP/se104"
+          unzip -q papers/sethuraman-elumalai-parallel-chords/source-bundle.zip -d "$RUNNER_TEMP/se104"
+          sed -i 's/\\author{Formal Verification Research Project (Round 104)}/\\author{Ximing Wang}/' "$RUNNER_TEMP/se104/paper.tex"
+          cp dist/paper.pdf "$RUNNER_TEMP/se104/paper.pdf"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zip
+          (cd "$RUNNER_TEMP/se104" && zip -qr "$RUNNER_TEMP/sethuraman-elumalai-source-bundle.zip" .)
+      - name: Create or update v1.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=sethuraman-elumalai-parallel-chords-v1.0.0
+          PDF="$RUNNER_TEMP/se104-paper/paper.pdf"
+          BUNDLE="$RUNNER_TEMP/sethuraman-elumalai-source-bundle.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/paper.pdf "$BUNDLE" --clobber
+          else
+            gh release create "$TAG" dist/paper.pdf "$BUNDLE" --target "$GITHUB_SHA" \
+              --title "Sethuraman–Elumalai conjecture on parallel Pₖ-chords v1.0.0" \
+              --notes "Complete four-parity-case proof for all n ≥ 6 and even k ≥ 4. Includes the regenerated manuscript PDF, pure Lean 4.36.0 source, Python verifier, and verification certificate. Lean CI and the main-theorem axiom audit passed for this release."
+          fi

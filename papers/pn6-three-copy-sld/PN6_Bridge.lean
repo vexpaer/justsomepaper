@@ -19,6 +19,8 @@ bridge theorem below states exactly the finite-dimensional data it needs.
 
 namespace PN6ThreeCopySLD
 
+noncomputable section
+
 /-! ## 1. Choi witness over the real field -/
 
 def choiFormReal (a0 a1 a2 b0 b1 b2 : ℝ) : ℝ :=
@@ -83,17 +85,24 @@ def h20GapWeight : Fin 7 → ℝ
 def h20GapGram : Matrix (Fin 12) (Fin 12) ℝ :=
   h20GapFactorᴴ * Matrix.diagonal h20GapWeight * h20GapFactor
 
+/-- Entrywise expansion of the weighted Gram matrix. -/
+theorem h20GapGram_apply (r c : Fin 12) :
+    h20GapGram r c =
+      ∑ k : Fin 7, h20GapWeight k * h20GapFactor k r * h20GapFactor k c := by
+  simp [h20GapGram, Matrix.mul_apply, Matrix.diagonal, Matrix.conjTranspose_apply]
+
 /-- The original integer matrix, interpreted over Real. -/
 def h20Explicit : Matrix (Fin 12) (Fin 12) ℝ :=
   fun r c => (PN6ThreeCopySLD.H20 r.val c.val : ℝ)
 
-/-- Entrywise equality: the exact matrix is I plus A-transpose D A. -/
+/-- Entrywise equality: the exact matrix is I plus the seven-square Gram term. -/
 theorem h20Explicit_eq_identity_add_gapGram :
     h20Explicit = (1 : Matrix (Fin 12) (Fin 12) ℝ) + h20GapGram := by
   ext r c
+  rw [h20GapGram_apply]
   fin_cases r <;> fin_cases c <;>
-    norm_num [h20Explicit, h20GapGram, h20GapFactor, h20GapWeight,
-      PN6ThreeCopySLD.H20, Matrix.mul_apply] <;> ring
+    norm_num [h20Explicit, h20GapFactor, h20GapWeight,
+      PN6ThreeCopySLD.H20, Fin.sum_univ_succ] <;> ring
 
 theorem h20GapWeight_posSemidef :
     (Matrix.diagonal h20GapWeight : Matrix (Fin 7) (Fin 7) ℝ).PosSemidef := by
@@ -102,14 +111,14 @@ theorem h20GapWeight_posSemidef :
   fin_cases i <;> norm_num [h20GapWeight]
 
 theorem h20GapGram_posSemidef : h20GapGram.PosSemidef := by
-  unfold h20GapGram
+  change (h20GapFactorᴴ * Matrix.diagonal h20GapWeight * h20GapFactor).PosSemidef
   exact h20GapWeight_posSemidef.conjTranspose_mul_mul_same h20GapFactor
 
 /-- The actual matrix 20 H is strictly positive definite, with the explicit
     seven-square lower-bound certificate 20 H = I + A-transpose D A. -/
 theorem h20Explicit_posDef : h20Explicit.PosDef := by
   rw [h20Explicit_eq_identity_add_gapGram]
-  exact Matrix.PosDef.add_posSemidef Matrix.posDef_one h20GapGram_posSemidef
+  exact Matrix.PosDef.add_posSemidef Matrix.PosDef.one h20GapGram_posSemidef
 
 /-! ## 3. Douglas lift to estimator derivatives and exact covariance -/
 
@@ -161,10 +170,20 @@ theorem rawPositiveDerivative_eq {M : ℕ}
     (hLift : IsDouglasLift B u v k) (m : Fin M) (j : Fin 3) :
     rawPositiveDerivative B v k m j =
       (1 / (2 * 64 : ℝ)) * u m j * supportNormSq v m := by
+  change (∀ m j a, (∑ l : Fin 4032, B j a l * k m l) = u m j * v m a) at hLift
   unfold rawPositiveDerivative supportNormSq
-  rw [Finset.sum_congr rfl (fun a _ => hLift m j a)]
-  simp_rw [← mul_assoc]
-  rw [← Finset.mul_sum]
+  have hsum :
+      (∑ a : Fin 64, v m a * (∑ l : Fin 4032, B j a l * k m l)) =
+        u m j * (∑ a : Fin 64, (v m a)^2) := by
+    calc
+      _ = ∑ a : Fin 64, u m j * (v m a)^2 := by
+        apply Finset.sum_congr rfl
+        intro a ha
+        rw [hLift m j a]
+        ring
+      _ = u m j * ∑ a : Fin 64, (v m a)^2 := by
+        rw [Finset.mul_sum]
+  rw [hsum]
   ring
 
 /-- The exact Gram-trace identity supplied by the three-copy separability
@@ -180,22 +199,22 @@ theorem estimator_centered {M : ℕ}
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) :
     ∀ i,
       (∑ m : Fin M,
-        estimatorPositive u m i * outcomeProbability v m +
-        estimatorNegative u m i * outcomeProbability v m) = 0 := by
+        estimatorPositive u m i * (@outcomeProbability M v m) +
+        estimatorNegative u m i * (@outcomeProbability M v m)) = 0 := by
   intro i
   apply Finset.sum_eq_zero
   intro m hm
-  simp [estimatorPositive, estimatorNegative]
+  simp only [estimatorPositive, estimatorNegative]
+  ring
 
 theorem rawNegativeDerivative_eq {M : ℕ}
     (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
     (k : Fin M → Fin 4032 → ℝ)
     (hLift : IsDouglasLift B u v k) (m : Fin M) (j : Fin 3) :
-    rawNegativeDerivative B v k m j =
+    (@rawNegativeDerivative M B v k m j) =
       -(1 / (2 * 64 : ℝ)) * u m j * supportNormSq v m := by
   simp [rawNegativeDerivative, rawPositiveDerivative_eq B u v k hLift m j]
-  ring
 
 /-- Local unbiasedness: the derivative of the estimator mean is exactly I₃. -/
 theorem locally_unbiased {M : ℕ}
@@ -220,7 +239,9 @@ theorem locally_unbiased {M : ℕ}
         rawNegativeDerivative_eq B u v k hLift m j]
     simp [estimatorPositive, estimatorNegative]
     ring
-  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
+  change ∀ i j, (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
+    (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at hGram
+  rw [Finset.sum_congr rfl (fun m hm => hterm m), ← Finset.mul_sum]
   rw [hGram i j]
   by_cases hij : i = j
   · simp [hij]
@@ -237,9 +258,9 @@ theorem covariance_eq_bound {M : ℕ}
     ∀ i j,
       (∑ m : Fin M,
         estimatorPositive u m i * estimatorPositive u m j *
-          outcomeProbability v m +
+          (@outcomeProbability M v m) +
         estimatorNegative u m i * estimatorNegative u m j *
-          outcomeProbability v m) =
+          (@outcomeProbability M v m)) =
         (20 / 57 : ℝ) * (if i = j then 1 else 0) := by
   intro i j
   have hterm : ∀ m : Fin M,
@@ -272,35 +293,61 @@ theorem rescaling_preserves_lift {M : ℕ}
     (k : Fin M → Fin 4032 → ℝ) (t : ℝ) (ht : t ≠ 0)
     (hLift : IsDouglasLift B u v k) :
     IsDouglasLift B (rescaleU t u) (rescaleV t v) k := by
+  change ∀ m j a, (∑ l : Fin 4032, B j a l * k m l) = u m j * v m a at hLift
   intro m j a
   rw [hLift m j a]
-  simp [rescaleU, rescaleV, div_mul_cancel₀, ht]
+  unfold rescaleU rescaleV
+  field_simp [ht]
+  ring
 
 theorem rescaling_preserves_gram_trace {M : ℕ}
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) (t : ℝ) (ht : t ≠ 0) :
     HasPN6GramTrace u v ↔ HasPN6GramTrace (rescaleU t u) (rescaleV t v) := by
-  constructor <;> intro h i j
-  · have hterm : ∀ m : Fin M,
-        rescaleU t u m i * rescaleU t u m j *
-          supportNormSq (rescaleV t v) m =
-        u m i * u m j * supportNormSq v m := by
-      intro m
-      simp [rescaleU, rescaleV, supportNormSq]
-      field_simp
-      ring
-    rw [Finset.sum_congr rfl hterm]
-    exact h i j
-  · have hterm : ∀ m : Fin M,
-        rescaleU t u m i * rescaleU t u m j *
-          supportNormSq (rescaleV t v) m =
-        u m i * u m j * supportNormSq v m := by
-      intro m
-      simp [rescaleU, rescaleV, supportNormSq]
-      field_simp
-      ring
-    rw [Finset.sum_congr rfl hterm] at h
-    exact h i j
+  have hnorm : ∀ m : Fin M,
+      supportNormSq (rescaleV t v) m = t^2 * supportNormSq v m := by
+    intro m
+    unfold supportNormSq rescaleV
+    simp_rw [mul_pow]
+    rw [← Finset.mul_sum]
+  have hterm : ∀ m : Fin M,
+      rescaleU t u m i * rescaleU t u m j *
+        supportNormSq (rescaleV t v) m =
+      u m i * u m j * supportNormSq v m := by
+    intro m
+    unfold rescaleU
+    rw [hnorm m]
+    field_simp [ht]
+    ring
+  constructor
+  · intro h
+    change ∀ i j, (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
+      (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at h
+    intro i j
+    calc
+      (∑ m : Fin M, rescaleU t u m i * rescaleU t u m j *
+          supportNormSq (rescaleV t v) m)
+          = ∑ m : Fin M, u m i * u m j * supportNormSq v m := by
+              apply Finset.sum_congr rfl
+              intro m hm
+              exact hterm m
+      _ = (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) := h i j
+  · intro h
+    change ∀ i j, (∑ m : Fin M, rescaleU t u m i * rescaleU t u m j *
+      supportNormSq (rescaleV t v) m) =
+      (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at h
+    intro i j
+    calc
+      (∑ m : Fin M, u m i * u m j * supportNormSq v m)
+          = ∑ m : Fin M, rescaleU t u m i * rescaleU t u m j *
+              supportNormSq (rescaleV t v) m := by
+              apply Finset.sum_congr rfl
+              intro m hm
+              symm
+              exact hterm m
+      _ = (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) := h i j
 
 end MeasurementBridge
+
+end
 
 end PN6ThreeCopySLD

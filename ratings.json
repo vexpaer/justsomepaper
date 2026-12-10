@@ -120,7 +120,7 @@
         "history_attention": 9,
         "method_innovation": 5
       },
-      "basis": "Determines the exact eventual-universal and density-one optimal spread 4 in Erdős #845 and a coprime-base subfamily. Every smaller closed spread misses a positive lower density. Also gives the full strict and closed natural-density diagram 0 / nonexistent / 1 at the thresholds 3 and 4. The original existence theorem is credited. v2.3.0 determines the full atomic spectrum and proves two-sided exponential bounds for exact atom masses.",
+      "basis": "Determines the exact eventual-universal and density-one optimal spread 4 in Erdős #845 and a coprime-base subfamily. Every smaller closed spread misses a positive lower density. Also gives the full strict and closed natural-density diagram 0 / nonexistent / 1 at the thresholds 3 and 4. The original existence theorem is credited. v2.3.0 determines the full atomic spectrum and proves two-sided exponential bounds for exact atom masses. v2.4.0 provides effective finite-size upper and lower counts and profile convergence.",
       "total": 95,
       "gate_checks": {
         "E": true,
@@ -137,7 +137,8 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/erdos-845-smooth-sum-density/RATING.md",
         "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.2.1",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.3.0"
+        "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.3.0",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.4.0"
       ],
       "assessment_date": "2026-12-10",
       "assessment_scope": "Complete analytic optimal-spread and full density-diagram theorems, provisional priority. Lean 4.33.1 verifies specified earlier canonical representatives, strict universal bound, Alexeev and v1.3 infinite families, and the v1.5 local algebraic core. The new lower obstruction and subcritical asymptotics are not Lean-formalized."

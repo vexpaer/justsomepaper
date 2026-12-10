@@ -1,6 +1,6 @@
 import QutritWH
 
--- Axiom audit for all main theorems and core lemmas in QutritWH
+-- Axiom audit for all main theorems and core lemmas in QutritWH (54 headline theorems)
 #print axioms QutritWH.eps_contraction_int
 #print axioms QutritWH.eps_contraction_field
 #print axioms QutritWH.eps_sq_sum_eq_six
@@ -34,3 +34,26 @@ import QutritWH
 #print axioms QutritWH.Q_archimedean
 #print axioms QutritWH.supermult_ratio_limit_one_forces_eq_one
 #print axioms QutritWH.main_theorem_all_tensor_powers
+
+-- End-to-End Bridge Modules (Sections 1-5 & Master Theorem)
+#print axioms QutritWH.EndToEnd.gram_schmidt_3_alternating_bound
+#print axioms QutritWH.EndToEnd.tensorEpsDiag_eq_six
+#print axioms QutritWH.EndToEnd.section1_parity_bound_and_tight
+#print axioms QutritWH.EndToEnd.eps_double_contraction_int
+#print axioms QutritWH.EndToEnd.first_order_optimality_implies_M_eq_2RG
+#print axioms QutritWH.EndToEnd.M_deriv_general_diag_equivariant
+#print axioms QutritWH.EndToEnd.H0OfG_exact_properties
+#print axioms QutritWH.EndToEnd.calibration_moment_gate_from_lemmas
+#print axioms QutritWH.EndToEnd.third_moment_rescaling_bound
+#print axioms QutritWH.EndToEnd.third_moment_sharp_uniform
+#print axioms QutritWH.EndToEnd.separable_quad9_le_normSq
+#print axioms QutritWH.EndToEnd.separable_gram_purity_and_H0_bound
+#print axioms QutritWH.EndToEnd.encoded_state_marginal_and_transpose
+#print axioms QutritWH.EndToEnd.H0_contraction_hs
+#print axioms QutritWH.EndToEnd.variance_gate_quantitative_continuity
+#print axioms QutritWH.EndToEnd.theorem1_from_separable_marginals
+#print axioms QutritWH.EndToEnd.whChannel_trace_and_symm
+#print axioms QutritWH.EndToEnd.choiPMinus_projector_properties
+#print axioms QutritWH.EndToEnd.whChannel_pure_input_identities_and_max
+#print axioms QutritWH.EndToEnd.twirled_ree_and_overlap_powers
+#print axioms QutritWH.EndToEnd.qutrit_wh_end_to_end_master

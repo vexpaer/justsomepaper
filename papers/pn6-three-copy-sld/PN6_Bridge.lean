@@ -446,6 +446,11 @@ theorem threeCopyGram_partialTrace (i j : Fin 3) :
     rw [hc]
     norm_num
 
+/-- The stacked support-complement SLD block. -/
+def stackedSLDBlock (B : Fin 3 → Fin 64 → Fin 4032 → ℝ) :
+    Matrix (Fin 3 × Fin 64) (Fin 4032) ℝ :=
+  fun r l => B r.1 r.2 l
+
 /-- Composition of the finite-dimensional construction: from a concrete
 product factorization of the PN6 Gram and a full-row-rank SLD block matrix,
 obtain the same scaled vectors in a normalized positive POVM and a locally
@@ -455,10 +460,7 @@ theorem exists_saturating_paired_measurement_of_gram {M : ℕ}
     (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
     (hX : productFactorMatrix u v * (productFactorMatrix u v)ᴴ = threeCopyGram)
-    (hB : (fun (r : Fin 3 × Fin 64) (l : Fin 4032) => B r.1 r.2 l :
-      Matrix (Fin 3 × Fin 64) (Fin 4032) ℝ) *
-      (fun (r : Fin 3 × Fin 64) (l : Fin 4032) => B r.1 r.2 l :
-      Matrix (Fin 3 × Fin 64) (Fin 4032) ℝ)ᴴ = threeCopyGram)
+    (hB : stackedSLDBlock B * (stackedSLDBlock B)ᴴ = threeCopyGram)
     (hPD : threeCopyGram.PosDef) :
     ∃ (u' : Fin M → Fin 3 → ℝ) (v' : Fin M → Fin 64 → ℝ)
       (k : Fin M → Fin 4032 → ℝ),
@@ -481,7 +483,7 @@ theorem exists_saturating_paired_measurement_of_gram {M : ℕ}
         (estimatorPositive u' m i * estimatorPositive u' m j * outcomeProbability v' m +
          estimatorNegative u' m i * estimatorNegative u' m j * outcomeProbability v' m)) =
         (20 / 57 : ℝ) * (if i = j then 1 else 0)) := by
-  let BM : Matrix (Fin 3 × Fin 64) (Fin 4032) ℝ := fun r l => B r.1 r.2 l
+  let BM := stackedSLDBlock B
   have hBM : BM * BMᴴ = threeCopyGram := hB
   have hPos : (BM * BMᴴ).PosDef := by rw [hBM]; exact hPD
   have hEq : FiniteMeasurement.productFactorMatrix u v *
@@ -508,6 +510,82 @@ theorem exists_saturating_paired_measurement_of_gram {M : ℕ}
     hEffects, hResidual, hComplete,
     locally_unbiased B (rescaleU t u) (rescaleV t v) k hLift' hTrace',
     covariance_eq_bound (rescaleU t u) (rescaleV t v) hTrace'⟩
+
+
+/-! A real product-vector realization of the 9-by-9 certificate A. -/
+
+abbrev AOrbitIndex := Fin 4 × Fin 3 × Fin 8
+
+def aWeight (g : AOrbitIndex) : Int :=
+  match g.1.val with
+  | 0 => 55
+  | 1 => 180
+  | 2 => 30
+  | _ => 27
+
+def aSign (s : Fin 8) (i : Fin 3) : Int :=
+  if s.val / (2 ^ i.val) % 2 = 0 then 1 else -1
+
+def aBaseU (n : Fin 4) : Nat → Int :=
+  match n.val with
+  | 0 => vecAt3 1 1 1
+  | 1 => vecAt3 1 0 0
+  | 2 => vecAt3 1 2 0
+  | _ => vecAt3 1 1 1
+
+def aBaseV (n : Fin 4) : Nat → Int :=
+  match n.val with
+  | 0 => vecAt3 1 1 1
+  | 1 => vecAt3 0 0 1
+  | 2 => vecAt3 2 1 0
+  | _ => vecAt3 2 1 1
+
+def aU (g : AOrbitIndex) (i : Fin 3) : Int :=
+  aSign g.2.2 i * aBaseU g.1 ((i.val + 3 - g.2.1.val) % 3)
+
+def aV (g : AOrbitIndex) (a : Fin 3) : Int :=
+  aSign g.2.2 a * aBaseV g.1 ((a.val + 3 - g.2.1.val) % 3)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+theorem aOrbitExpanded :
+    ∀ i a j b : Fin 3,
+      (∑ g : AOrbitIndex,
+        aWeight g * (aU g i * aV g a) * (aU g j * aV g b)) =
+      168 * targetA (3*i.val+a.val) (3*j.val+b.val) := by
+  decide
+
+def aRealU (g : AOrbitIndex) (i : Fin 3) : ℝ :=
+  Real.sqrt ((aWeight g : ℝ) / (168 * 20)) * (aU g i : ℝ)
+
+def aRealV (g : AOrbitIndex) (a : Fin 3) : ℝ := (aV g a : ℝ)
+
+/-- Certificate A, expressed as an actual sum of real product-vector
+outer products with no separability hypothesis. -/
+theorem aRealFactorization (i a j b : Fin 3) :
+    (∑ g : AOrbitIndex,
+      (aRealU g i * aRealV g a) * (aRealU g j * aRealV g b)) =
+      (targetA (3*i.val+a.val) (3*j.val+b.val) : ℝ) / 20 := by
+  have hc : (∑ g : AOrbitIndex,
+        (aWeight g : ℝ) * ((aU g i : ℝ) * (aV g a : ℝ)) *
+          ((aU g j : ℝ) * (aV g b : ℝ))) =
+      168 * (targetA (3*i.val+a.val) (3*j.val+b.val) : ℝ) := by
+    exact_mod_cast aOrbitExpanded i a j b
+  have hterm (g : AOrbitIndex) :
+      (aRealU g i * aRealV g a) * (aRealU g j * aRealV g b) =
+        ((aWeight g : ℝ) * ((aU g i : ℝ) * (aV g a : ℝ)) *
+          ((aU g j : ℝ) * (aV g b : ℝ))) / (168 * 20) := by
+    have hw : 0 ≤ (aWeight g : ℝ) / (168 * 20) := by
+      rcases g with ⟨n, sh, sg⟩
+      fin_cases n <;> norm_num [aWeight]
+    unfold aRealU aRealV
+    calc
+      _ = (Real.sqrt ((aWeight g : ℝ) / (168 * 20)))^2 *
+          ((aU g i : ℝ) * (aV g a : ℝ)) *
+          ((aU g j : ℝ) * (aV g b : ℝ)) := by ring
+      _ = _ := by rw [Real.sq_sqrt hw]; ring
+  rw [Finset.sum_congr rfl (fun g _ => hterm g), ← Finset.sum_div, hc]
+  ring
 
 end MeasurementBridge
 

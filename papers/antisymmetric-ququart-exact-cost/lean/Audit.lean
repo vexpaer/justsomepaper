@@ -3,7 +3,7 @@ import AntisymExactCost
 /-!
 # Axiom Audit for `AntisymExactCost`
 
-Verifies that every main theorem across v1.0.0–v1.5.0 depends strictly on standard
+Verifies that every main theorem across v1.0.0–v1.7.0 depends strictly on standard
 Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms at all,
 with zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), and zero custom axioms.
 -/
@@ -96,3 +96,35 @@ with zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), and zero custom
 #print axioms AntisymExactCost.arbitrary_companion_upper_order
 #print axioms AntisymExactCost.spectral_test_domination
 #print axioms AntisymExactCost.complex_interpolation_exponents
+
+-- v1.6.0: Coherent Type Correction for the Entanglement Cost of Werner and Isotropic States
+#print axioms AntisymExactCost.tile_and_correct_rate_bound
+#print axioms AntisymExactCost.subadditive_unnormalized_entropy
+#print axioms AntisymExactCost.convex_combination_lower_boundary
+#print axioms AntisymExactCost.twirl_probability_conservation
+#print axioms AntisymExactCost.zero_sum_shift_conservation
+#print axioms AntisymExactCost.unimodal_one_step_tv
+#print axioms AntisymExactCost.shift_telescoping_3_2_1
+#print axioms AntisymExactCost.correlated_four_site_seed_moments
+#print axioms AntisymExactCost.type_corrected_abort_tv_bound
+#print axioms AntisymExactCost.werner_chord_construction
+#print axioms AntisymExactCost.werner_endpoint_slope_sandwich
+#print axioms AntisymExactCost.werner_tangent_nonadditivity
+#print axioms AntisymExactCost.polar_block_amgm_single
+#print axioms AntisymExactCost.polar_block_amgm_contraction
+#print axioms AntisymExactCost.isotropic_one_site_seed_exact
+#print axioms AntisymExactCost.isotropic_slope_strict_gap
+
+-- v1.7.0: Entanglement of Formation Is Additive for Any Pair of Isotropic States
+#print axioms AntisymExactCost.two_factor_polar_amgm
+#print axioms AntisymExactCost.l2_sq_affine_minorant
+#print axioms AntisymExactCost.weighted_marginal_affine_minorant
+#print axioms AntisymExactCost.rearrangement_swap_gain
+#print axioms AntisymExactCost.rearrangement_inequality_fin
+#print axioms AntisymExactCost.rotation_345_identities
+#print axioms AntisymExactCost.diagonal_conditional_fidelity_identity
+#print axioms AntisymExactCost.two_isotropic_conditional_convex_bound
+#print axioms AntisymExactCost.two_isotropic_formation_additivity
+#print axioms AntisymExactCost.weighted_energy_rearrangement
+#print axioms AntisymExactCost.two_factor_log_sobolev_tensorization
+#print axioms AntisymExactCost.two_factor_log_sobolev_sharp_product

@@ -8,7 +8,7 @@ The [separability threshold supplement](symmetry-threshold-cost/) gives the opti
 
 The [two-isotropic additivity supplement](two-isotropic-additivity/) proves exact formation additivity for two arbitrary isotropic states, with different dimensions and fidelities allowed, and sharp two-factor depolarizing log-Sobolev tensorization. It does not claim all-copy additivity.
 
-The [coherent type correction supplement](coherent-type-correction/) proves an exact pure-block mean-sector variational principle for orthogonal local twirls, an unrestricted Werner endpoint slope reduction, and an equivalence between isotropic cost additivity near the pure endpoint and sharp qudit log-Sobolev tensorization. Higher-dimensional optimum values are not asserted. No new Lean coverage for this supplement.
+The [coherent type correction supplement](coherent-type-correction/) proves an exact pure-block mean-sector variational principle for orthogonal local twirls, an unrestricted Werner endpoint slope reduction, and an equivalence between isotropic cost additivity near the pure endpoint and sharp qudit log-Sobolev tensorization. Higher-dimensional optimum values are not asserted.
 
 The [mixed Werner endpoint supplement](mixed-werner-endpoint/) proves exact linear asymptotic order for the LOCC formation-cost deficit in every fixed dimension, and an optimal-order norm plateau. The exact interior cost for dimensions at least three remains open.
 
@@ -26,6 +26,6 @@ For the normalized projector `alpha_4` onto the antisymmetric subspace of two fo
 
 The proof is a strong maximal-output 2-norm theorem for a channel with a signed transpose in its Hilbert–Schmidt Gram map. It also yields arbitrary-companion output 2-norm multiplicativity for polarized Werner–Holevo channels and all-power operator-norm multiplicativity for arbitrary products in the high-polarization regime `x_i >= 1/d_i`. The original v1.0.0 did not determine the exact costs in local dimensions at least five. The later supplements settle the antisymmetric endpoint but not the general Werner-state question.
 
-Analytic proof with exact supporting replay and a [standalone Lean 4.33.1 core-backbone formalization](lean/README.md) covering v1.0.0–v1.5.0 (7 library modules, 228 theorems, 77 axiom-audited, 0 sorry; Hilbert-space/analytic bridges remain in the manuscripts). To replay Python checks:
+Analytic proof with exact supporting replay and a [standalone Lean 4.33.1 core-backbone formalization](lean/README.md) covering v1.0.0–v1.7.0 (9 library modules, 270 theorems, 105 axiom-audited, 0 sorry; Hilbert-space/analytic bridges remain in the manuscripts). To replay Python checks:
 `python -m pip install sympy==1.14.0`, then `python verify_exact_cost.py`.
 Verify the package with `sha256sum -c SHA256SUMS`. See [O.W.L. assessment](RATING.md).

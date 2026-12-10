@@ -5,11 +5,13 @@ import AntisymExactCost.FiveAndAllDimensions
 import AntisymExactCost.StrongConverseAndLimit
 import AntisymExactCost.MinimumCostLocus
 import AntisymExactCost.MixedWernerEndpoint
+import AntisymExactCost.CoherentTypeCorrection
+import AntisymExactCost.TwoIsotropicAdditivity
 
 /-!
-# Exact Antisymmetric Entanglement Cost, Minimum-Cost Locus & Mixed Werner Endpoint (v1.0.0–v1.5.0)
+# Exact Antisymmetric Entanglement Cost, Coherent Type Correction & Two-Isotropic Additivity (v1.0.0–v1.7.0)
 
-Standalone, zero-Mathlib Lean 4.33.1 formalization of the six-part paper series in
+Standalone, zero-Mathlib Lean 4.33.1 formalization of the eight-part paper series in
 `papers/antisymmetric-ququart-exact-cost/`:
 
 * `AntisymExactCost.RatBasic`: self-contained `OrderedField`, `Q`, `fsum`, Cauchy–Schwarz,
@@ -40,4 +42,14 @@ Standalone, zero-Mathlib Lean 4.33.1 formalization of the six-part paper series 
   standalone `B_{1/3}` purity bound and sharpness, two-site obstruction `rs = 1 / (d + 1)`
   establishing optimal `Θ(1/d)` dimensional order, spectral test domination orientation,
   and complex interpolation exponents `1/(2q) = (1 - θ)/2 + θ/4`.
+* `AntisymExactCost.CoherentTypeCorrection`: v1.6.0 (`coherent-type-correction/`) pure-block
+  variational rate & subadditive entropy, convex-hull affine closure, exact unimodal
+  one-step total-variation identity, `ℤ³` shift telescoping, correlated 4-site seed moments,
+  Werner endpoint slope sandwich & tangent nonadditivity criterion, polar-block AM–GM
+  contraction, one-site isotropic seed fidelity `F = 4(d-1)/d²`, and strict slope gap.
+* `AntisymExactCost.TwoIsotropicAdditivity`: v1.7.0 (`two-isotropic-additivity/`) two-factor
+  polar-block AM–GM bound, `ℓ²` and weighted marginal affine minorants, full finite
+  rearrangement inequality on `Fin n` for all `n`, exact `(3, 4, 5)` rotation gap
+  `288(λ_i - λ_j)²/625`, diagonal conditional fidelity identity, Theorem 1 formation
+  additivity assembly, and sharp two-factor tracial log-Sobolev tensorization.
 -/

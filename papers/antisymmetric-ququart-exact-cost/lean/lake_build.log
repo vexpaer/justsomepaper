@@ -1,18 +1,15 @@
-=== Lean Toolchain ===
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-
-=== lake clean && lake build ===
-✔ [2/10] Built AntisymExactCost.RatBasic (2.2s)
-✔ [3/10] Built AntisymExactCost.SignedGramTheorem (1.6s)
-✔ [4/10] Built AntisymExactCost.HodgeCliffordQuquart (27s)
-✔ [5/10] Built AntisymExactCost.StrongConverseAndLimit (765ms)
-✔ [6/10] Built AntisymExactCost.FiveAndAllDimensions (2.1s)
-✔ [7/10] Built AntisymExactCost.MinimumCostLocus (4.3s)
-✔ [8/10] Built AntisymExactCost.MixedWernerEndpoint (1.3s)
-✔ [9/10] Built AntisymExactCost (225ms)
-Build completed successfully (10 jobs).
-
-=== lake env lean Audit.lean ===
+✔ [2/12] Built AntisymExactCost.RatBasic (2.3s)
+✔ [3/12] Built AntisymExactCost.SignedGramTheorem (1.7s)
+✔ [4/12] Built AntisymExactCost.HodgeCliffordQuquart (28s)
+✔ [5/12] Built AntisymExactCost.StrongConverseAndLimit (798ms)
+✔ [6/12] Built AntisymExactCost.FiveAndAllDimensions (2.7s)
+✔ [7/12] Built AntisymExactCost.MinimumCostLocus (4.2s)
+✔ [8/12] Built AntisymExactCost.MixedWernerEndpoint (2.4s)
+✔ [9/12] Built AntisymExactCost.CoherentTypeCorrection (3.1s)
+✔ [10/12] Built AntisymExactCost.TwoIsotropicAdditivity (1.2s)
+✔ [11/12] Built AntisymExactCost (506ms)
+Build completed successfully (12 jobs).
+=== AUDIT ===
 'AntisymExactCost.hodgeV_skew' depends on axioms: [propext, Quot.sound]
 'AntisymExactCost.hodgeV_orthonormal' depends on axioms: [propext]
 'AntisymExactCost.hodgeV_chiral_clifford_left' depends on axioms: [propext, Quot.sound]
@@ -90,3 +87,31 @@ Build completed successfully (10 jobs).
 'AntisymExactCost.arbitrary_companion_upper_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntisymExactCost.spectral_test_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntisymExactCost.complex_interpolation_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.tile_and_correct_rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.subadditive_unnormalized_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.convex_combination_lower_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.twirl_probability_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.zero_sum_shift_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.unimodal_one_step_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.shift_telescoping_3_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.correlated_four_site_seed_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.type_corrected_abort_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.werner_chord_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.werner_endpoint_slope_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.werner_tangent_nonadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.polar_block_amgm_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.polar_block_amgm_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.isotropic_one_site_seed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.isotropic_slope_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_factor_polar_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.l2_sq_affine_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.weighted_marginal_affine_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.rearrangement_swap_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.rearrangement_inequality_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.rotation_345_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.diagonal_conditional_fidelity_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_isotropic_conditional_convex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_isotropic_formation_additivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.weighted_energy_rearrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_factor_log_sobolev_tensorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_factor_log_sobolev_sharp_product' depends on axioms: [propext, Classical.choice, Quot.sound]

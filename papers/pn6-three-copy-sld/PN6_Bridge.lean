@@ -92,7 +92,7 @@ def h20GapGram : Matrix (Fin 12) (Fin 12) ℝ :=
 theorem h20GapGram_apply (r c : Fin 12) :
     h20GapGram r c =
       ∑ k : Fin 7, h20GapWeight k * h20GapFactor k r * h20GapFactor k c := by
-  simp [h20GapGram, Matrix.mul_apply, Matrix.diagonal, Matrix.conjTranspose_apply]
+  simp [h20GapGram, Matrix.mul_apply, Matrix.diagonal]
   apply Finset.sum_congr rfl
   intro k hk
   ring
@@ -101,8 +101,8 @@ theorem h20GapGram_apply (r c : Fin 12) :
 def h20Explicit : Matrix (Fin 12) (Fin 12) ℝ :=
   fun r c => (PN6ThreeCopySLD.H20 r.val c.val : ℝ)
 
-/-- Entrywise equality: the exact matrix is I plus the seven-square Gram term. -/
 set_option maxHeartbeats 0 in
+/-- Entrywise equality: the exact matrix is I plus the seven-square Gram term. -/
 theorem h20Explicit_eq_identity_add_gapGram :
     h20Explicit = (1 : Matrix (Fin 12) (Fin 12) ℝ) + h20GapGram := by
   ext r c
@@ -111,7 +111,7 @@ theorem h20Explicit_eq_identity_add_gapGram :
   rw [h20GapGram_apply]
   fin_cases r <;> fin_cases c <;>
     norm_num [h20GapFactor, h20GapWeight, PN6ThreeCopySLD.H20,
-      Fin.sum_univ_succ] <;> ring
+      Fin.sum_univ_succ]
 
 theorem h20GapWeight_posSemidef :
     (Matrix.diagonal h20GapWeight : Matrix (Fin 7) (Fin 7) ℝ).PosSemidef := by
@@ -207,9 +207,9 @@ def HasPN6GramTrace {M : ℕ} (u : Fin M → Fin 3 → ℝ)
 theorem estimator_centered {M : ℕ}
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) :
     ∀ i,
-      (∑ m : Fin M,
+      (∑ m : Fin M, (
         estimatorPositive u m i * (@outcomeProbability M v m) +
-        estimatorNegative u m i * (@outcomeProbability M v m)) = 0 := by
+        estimatorNegative u m i * (@outcomeProbability M v m))) = 0 := by
   intro i
   classical
   refine Finset.sum_eq_zero (s := (Finset.univ : Finset (Fin M))) ?_
@@ -235,7 +235,7 @@ theorem locally_unbiased {M : ℕ}
     ∀ i j,
       (∑ m : Fin M,
         estimatorPositive u m i * rawPositiveDerivative B v k m j +
-        estimatorNegative u m i * (@rawNegativeDerivative M B v k m j)) =
+        estimatorNegative u m i * (@rawNegativeDerivative M B v k m j))) =
         if i = j then 1 else 0 := by
   intro i j
   have hterm : ∀ m : Fin M,
@@ -252,8 +252,7 @@ theorem locally_unbiased {M : ℕ}
   rw [Finset.sum_congr rfl (fun m hm => hterm m), ← Finset.mul_sum]
   rw [hGram i j]
   by_cases hij : i = j
-  · simp [hij]
-    norm_num
+  · norm_num [hij]
   · simp [hij]
 
 /-- Exact covariance of the symmetric plus/minus estimator. -/
@@ -268,7 +267,7 @@ theorem covariance_eq_bound {M : ℕ}
         estimatorPositive u m i * estimatorPositive u m j *
           (@outcomeProbability M v m) +
         estimatorNegative u m i * estimatorNegative u m j *
-          (@outcomeProbability M v m)) =
+          (@outcomeProbability M v m))) =
         (20 / 57 : ℝ) * (if i = j then 1 else 0) := by
   intro i j
   have hterm : ∀ m : Fin M,
@@ -285,8 +284,7 @@ theorem covariance_eq_bound {M : ℕ}
   rw [Finset.sum_congr rfl (fun m hm => hterm m), ← Finset.mul_sum]
   rw [hGram i j]
   by_cases hij : i = j
-  · simp [hij]
-    norm_num
+  · norm_num [hij]
   · simp [hij]
 
 /-- Corrected rescaling: v_m ↦ t v_m, u_m ↦ u_m/t, with k_m fixed. -/

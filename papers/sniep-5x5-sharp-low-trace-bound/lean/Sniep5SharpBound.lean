@@ -2,3 +2,4 @@ import Sniep5SharpBound.RatBasic
 import Sniep5SharpBound.ExtremalFamily
 import Sniep5SharpBound.SupportReduction
 import Sniep5SharpBound.PentagramConvexity
+import Sniep5SharpBound.EndToEndBridges

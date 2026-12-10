@@ -1,14 +1,14 @@
-=== Toolchain ===
+=== Lean version ===
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-Lake version 5.0.0-src+819816b (Lean version 4.33.1)
 
 === lake clean && lake build ===
-✔ [2/7] Built Sniep5SharpBound.RatBasic (2.3s)
-✔ [3/7] Built Sniep5SharpBound.ExtremalFamily (4.2s)
-✔ [4/7] Built Sniep5SharpBound.SupportReduction (32s)
-✔ [5/7] Built Sniep5SharpBound.PentagramConvexity (4.8s)
-✔ [6/7] Built Sniep5SharpBound (220ms)
-Build completed successfully (7 jobs).
+✔ [2/8] Built Sniep5SharpBound.RatBasic (2.7s)
+✔ [3/8] Built Sniep5SharpBound.ExtremalFamily (4.9s)
+✔ [4/8] Built Sniep5SharpBound.SupportReduction (36s)
+✔ [5/8] Built Sniep5SharpBound.PentagramConvexity (4.1s)
+✔ [6/8] Built Sniep5SharpBound.EndToEndBridges (16s)
+✔ [7/8] Built Sniep5SharpBound (274ms)
+Build completed successfully (8 jobs).
 
 === lake env lean Audit.lean ===
 'Sniep5SharpBound.ExtremalFamily.QpolyHom_eq_scale' depends on axioms: [propext, Quot.sound]
@@ -71,6 +71,42 @@ Build completed successfully (7 jobs).
 'Sniep5SharpBound.PentagramConvexity.theorem_main_sniep5_closure' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-
-=== Hygiene Check (sorry | admit | native_decide | ^axiom ) ===
-HYGIENE PASSED: 0 occurrences of sorry, admit, native_decide, or custom axiom.
+'Sniep5SharpBound.EndToEndBridges.A_eps_trace_and_shift' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_S0_spector_limit_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_licq_full_5x5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_M_eigenaction_and_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_alpha_zero_comp2_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_alpha_zero_comp3_impossible' depends on axioms: [propext]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_M_irreducible_of_alpha_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_bipartite_weyl_bound' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.graph5_proper_connected_subgraph_of_C5_is_P5' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_P5_kernel_dim_le_1' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_P5_contradicts_two_orth_nullvecs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_C5_kernel_zero_of_04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_C5_contradicts_three_orth_nullvecs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_C5_forces_mu2_mu3_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_pentagram_from_kkt_eigenvectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_pentagram_winding_angle_sum_2pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.gtFun_strictMono_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.gtFun_strictAnti_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.theorem_equality_rigidity_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

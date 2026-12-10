@@ -58,3 +58,24 @@ import Sniep5SharpBound
 #print axioms Sniep5SharpBound.PentagramConvexity.lemma_trig_algebraic_factorization
 #print axioms Sniep5SharpBound.PentagramConvexity.lemma_cos_ineq_iff_Qpoly_le_zero
 #print axioms Sniep5SharpBound.PentagramConvexity.theorem_main_sniep5_closure
+
+-- End-to-End Matrix, Spectral, Graph-Subgraph, Pentagram & Rigidity Bridges (Sections 2–4)
+#print axioms Sniep5SharpBound.EndToEndBridges.A_eps_trace_and_shift
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_S0_spector_limit_closure
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_kkt_licq_full_5x5
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_kkt_M_eigenaction_and_commute
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_kkt_alpha_zero_comp2_impossible
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_kkt_alpha_zero_comp3_impossible
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_kkt_M_irreducible_of_alpha_pos
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_bipartite_weyl_bound
+#print axioms Sniep5SharpBound.EndToEndBridges.graph5_proper_connected_subgraph_of_C5_is_P5
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_P5_kernel_dim_le_1
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_P5_contradicts_two_orth_nullvecs
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_C5_kernel_zero_of_04
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_C5_contradicts_three_orth_nullvecs
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_C5_forces_mu2_mu3_pos
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_pentagram_from_kkt_eigenvectors
+#print axioms Sniep5SharpBound.EndToEndBridges.lemma_pentagram_winding_angle_sum_2pi
+#print axioms Sniep5SharpBound.EndToEndBridges.gtFun_strictMono_t
+#print axioms Sniep5SharpBound.EndToEndBridges.gtFun_strictAnti_x
+#print axioms Sniep5SharpBound.EndToEndBridges.theorem_equality_rigidity_diagonal

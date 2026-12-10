@@ -42,7 +42,7 @@ theorem choi_biquadratic_nonneg_real (a0 a1 a2 b0 b1 b2 : ℝ) :
   by_cases hzero : b0 = 0 ∧ b1 = 0
   · rcases hzero with ⟨rfl, rfl⟩
     unfold choiFormReal
-    positivity
+    nlinarith [sq_nonneg (a2 * b2), sq_nonneg (a1 * b2)]
   · have hsum : 0 < b0^2 + b1^2 := by
       have h0 : 0 ≤ b0^2 := sq_nonneg b0
       have h1 : 0 ≤ b1^2 := sq_nonneg b1
@@ -83,7 +83,7 @@ def h20GapWeight : Fin 7 → ℝ
   | ⟨6, _⟩ => 2
 
 def h20GapGram : Matrix (Fin 12) (Fin 12) ℝ :=
-  h20GapFactorᴴ * Matrix.diagonal h20GapWeight * h20GapFactor
+  Matrix.conjTranspose h20GapFactor * Matrix.diagonal h20GapWeight * h20GapFactor
 
 /-- Entrywise expansion of the weighted Gram matrix. -/
 theorem h20GapGram_apply (r c : Fin 12) :
@@ -99,6 +99,7 @@ def h20Explicit : Matrix (Fin 12) (Fin 12) ℝ :=
 theorem h20Explicit_eq_identity_add_gapGram :
     h20Explicit = (1 : Matrix (Fin 12) (Fin 12) ℝ) + h20GapGram := by
   ext r c
+  simp only [Matrix.add_apply, Matrix.one_apply]
   rw [h20GapGram_apply]
   fin_cases r <;> fin_cases c <;>
     norm_num [h20Explicit, h20GapFactor, h20GapWeight,
@@ -111,7 +112,7 @@ theorem h20GapWeight_posSemidef :
   fin_cases i <;> norm_num [h20GapWeight]
 
 theorem h20GapGram_posSemidef : h20GapGram.PosSemidef := by
-  change (h20GapFactorᴴ * Matrix.diagonal h20GapWeight * h20GapFactor).PosSemidef
+  change (Matrix.conjTranspose h20GapFactor * Matrix.diagonal h20GapWeight * h20GapFactor).PosSemidef
   exact h20GapWeight_posSemidef.conjTranspose_mul_mul_same h20GapFactor
 
 /-- The actual matrix 20 H is strictly positive definite, with the explicit
@@ -226,7 +227,7 @@ theorem locally_unbiased {M : ℕ}
     ∀ i j,
       (∑ m : Fin M,
         estimatorPositive u m i * rawPositiveDerivative B v k m j +
-        estimatorNegative u m i * rawNegativeDerivative B v k m j) =
+        estimatorNegative u m i * (@rawNegativeDerivative M B v k m j)) =
         if i = j then 1 else 0 := by
   intro i j
   have hterm : ∀ m : Fin M,
@@ -300,7 +301,6 @@ theorem rescaling_preserves_lift {M : ℕ}
   rw [hLift m j a]
   unfold rescaleU rescaleV
   field_simp [ht]
-  ring
 
 theorem rescaling_preserves_gram_trace {M : ℕ}
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) (t : ℝ) (ht : t ≠ 0) :

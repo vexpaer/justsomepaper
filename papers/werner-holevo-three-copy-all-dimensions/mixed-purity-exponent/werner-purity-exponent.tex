@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Exact finite-dimensional exponential rates for the antisymmetric purity PPT relaxation}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exponential rate of the two-copy positive-partial-transpose
+linear program introduced by Christandl, Schuch, and Winter for the purity
+of antisymmetric tensor states. For local dimension $4\le d\le9$ the rate is
+$(2d-1)/(3d)$; for every $d\ge10$ it is a different explicit rational
+function. For arbitrary heterogeneous dimension profiles the same
+local factors describe the full, swap-parity-preserving relaxation
+up to a factor of four independent of the tensor length and dimensions.
+This yields strictly stronger LOCC entanglement-cost lower bounds at
+every finite $d\ge6$ than our previous certificates. It does not
+determine the physical purity or the exact LOCC cost.
+\end{abstract}
+
+\section{The relaxation and its rate}
+Let $P_d=(I-F_d)/2$ be the antisymmetric projector on
+$\mathbb C^d\otimes\mathbb C^d$, where $F_d$ swaps the two parties,
+and put $\alpha_d=P_d/\Tr P_d$. In the two-copy twirl of
+\cite[Sec.~IV, Lemma~9]{CSW}, the local purity objective and positively
+scaled partial-transpose rows, in the ordered sectors of that lemma, are
+\[
+ t=(-1,1/2,0),\quad X=(1,1,-1),\quad Y=(-a,1,b),\quad Z=(A,B,C),
+\]
+where, writing $L=d(d-1)(d-2)$,
+\[
+ a=\frac{2(d+1)}{d-2},\quad b=\frac2{d-2},\qquad
+ (A,B,C)=\frac1L(L+2d^2-2d+2,\ L-d^2+d+2,\ L-2).
+\]
+For each $d\ge4$, let $R$ have rows $X,Y,Z$, and let
+$\mathcal C$ be their nonnegative linear span. The trace and the
+objective satisfy
+\begin{equation}
+ \iota=(1,1,1)=\frac{2}{d(d-1)}X+\frac1dY+Z,
+ \qquad t=\frac1dX+\frac{d-2}{2d}Y.                     \tag{1}
+\end{equation}
+For $d=3$ the first sector vanishes, with surviving objective
+$(1/2,0)$ and rows $(1,-1),(1,2)$; for $d=2$ only a one-dimensional
+singlet copy space remains, so the copy's purity factor is $1/2$.
+For a profile $\underline d=(d_1,\dots,d_n)$, let $M(\underline d)$ be
+the maximum of $\bigotimes_i t_i$ on nonnegative probability
+vectors $p$ for which all tensor products of partial-transpose rows
+pair nonnegatively with $p$. Retain global copy-swap symmetry:
+a word has zero mass if an odd number of sites occupy the local
+copy-antisymmetric sector (the third sector at $d\ge4$).
+A twirled $|\psi\rangle^{\otimes2}$ is feasible, so $M$ bounds
+physical reduced purity. The copy-cut PPT condition here is
+not a restriction on the operations used to define LOCC cost.
+
+\begin{theorem}\label{thm:main}
+Set $r(2)=r(3)=1/2$ and
+\[
+ r(d)=
+ \begin{cases}
+ \displaystyle\frac{2d-1}{3d},&4\le d\le 9,\\[3pt]
+ \displaystyle\frac{3d(d^3-3d^2+2d+2)}
+ {2(2d^4-3d^3+d^2-8d-8)},&d\ge10.
+ \end{cases}
+\]
+For every finite profile of dimensions $d_i\ge2$,
+\begin{equation}
+ \frac14\prod_i r(d_i)\ \le M(\underline d)\ \le\ \prod_i r(d_i).
+                                                               \tag{2}
+\end{equation}
+In fact for any fixed profile the quotient of $M$ on $k$ repeats
+by $(\prod_i r(d_i))^k$ tends to one geometrically as $k\to\infty$. In particular
+$\lim_{n\to\infty}M(d,\ldots,d)^{1/n}=r(d)$, with
+$\lim_{d\to\infty}r(d)=3/4$.
+Furthermore
+\[
+ E_C\Bigl(\bigotimes_i\alpha_{d_i}\Bigr)\ge -\sum_i\log_2 r(d_i).
+                                                               \tag{3}
+\]
+\end{theorem}
+
+\section{Matching upper certificate}
+\begin{lemma}\label{lem:rows}
+Suppose at each site $t,u,r\iota$ are rows with
+$t,u,u-t\in\mathcal C$, and there is an entrywise nonnegative
+row $w$ such that $w\ge|u|$ and $r\iota\pm w\in\mathcal C$.
+Then any feasible $p$ has objective at most $\prod_i r_i$.
+\end{lemma}
+\begin{proof}
+Expand the telescopic difference $\bigotimes u_i-\bigotimes t_i$
+using the positive row cone. By entrywise positivity of $p$,
+$\bigotimes u_i$ then pairs to at most $\bigotimes w_i$.
+Write $m_i=(r_i\iota_i+w_i)/2$ and $v_i=(r_i\iota_i-w_i)/2$.
+The difference $\bigotimes(r_i\iota_i)-\bigotimes w_i$ expands
+as twice the sum of tensors with an odd number of $v_i$'s and all
+other factors $m_i$. Each such tensor pairs nonnegatively with $p$.
+\end{proof}
+
+For $4\le d\le9$, take $u=t$ and $w=r\iota-\beta Y$, with
+$\beta=1/[2(a+1)]$. The first two entries of $w$ are $1,1/2$;
+the third is nonnegative because $b\le1$ and $r>\beta$.
+Equation (1) gives $r\iota\pm w\in\mathcal C$ precisely when
+$\beta\le2r/d$ for this choice, equivalent to $d^2-10d+4\le0$,
+which holds on this interval.
+
+For $d\ge10$, put $\omega=\iota-2Y/d$ and use
+\[
+ r=\frac{B+A/2}{B\omega_0+A\omega_1},\qquad
+ c=\frac{1-r\omega_0}{A},\qquad
+ u=t+cZ,\qquad w=r\omega.
+\]
+Then $r\omega_0=1-cA$ and $r\omega_1=1/2+cB$;
+the two-sided cone condition again follows from (1). Direct
+simplification yields the displayed formula for $r$ and
+\[
+ \begin{aligned}
+ H&=2d^4-3d^3+d^2-8d-8,&
+ c&=\frac{d(d-1)(d^2-10d+4)}{2H},\\
+ r\omega_2-cC&=\frac{d^5-d^4-12d^3+32d^2-32d-8}{(d-2)H}.&&
+ \end{aligned}
+\]
+The denominator and the numerator of the last fraction are positive:
+after $d=x+10$ their polynomials have strictly positive coefficients.
+Also $d^2-10d+4=x^2+10x+4>0$. Hence $u-t\in\mathcal C$ and
+$w\ge|u|$ (the first two entries of $w$ are positive).
+At $d=2,3$, just take $u=t$, $w=\iota/2$.
+Lemma~\ref{lem:rows} proves the upper bound.
+
+\section{Parity-preserving lower witness}
+For each coordinate choose four real column vectors $s,v,h,h'$ as
+follows. For $4\le d\le9$ use
+\[
+ s=(-1,a,0)^{\mathsf T},\qquad v=|s|,\qquad h=h'=v.
+\]
+Then $Rs$ and $Rv$ are nonnegative: $Yv=0$, $Xs=a-1>0$,
+and $Zs=aB-A>0$. (For $d=x+4$, the numerator of $aB-A$ is
+$x^4+13x^3+56x^2+88x+40$, over $L(d-2)$.)
+Put $D=\iota h=a+1$. Here $ts=rD$, $|tv|\le th=th'$, and
+$\iota s,\iota v,\iota h'$ lie in $[0,D]$.
+At $d=3$, take all four vectors to be $(1,0)^{\mathsf T}$;
+at $d=2$ take four copies of the unit scalar. The same relations
+with $D=1$ hold.
+
+For $d\ge10$ use
+\[
+ \begin{gathered}
+ s=(-B,A,0)^{\mathsf T},\quad v=|s|,\quad m=aB-A,\\
+ g=\left(-\frac{2d-5}{6d},\frac{d-1}{3d},\frac1{2d}\right)^{\mathsf T},
+ \quad h=v+2mg,\quad h'=(h_0,h_1,-h_2)^{\mathsf T}.
+ \end{gathered}
+\]
+Directly $Rg=(0,1,0)^{\mathsf T}$, so $Rh=|Rv|$.
+Also $Rs\ge0$, since $Xs=A-B>0$, $Ys=aB+A>0$, and $Zs=0$.
+The last two components of $h$ are nonnegative. The numerator
+of $h_0$ over $3d^2(d-1)(d-2)$ is
+$d^4-5d^3+16d^2-16d-20$, which has positive coefficients
+after $d=x+4$. Thus $h\ge0$. Its reflection satisfies $Rh'\ge0$:
+the first row increases from $Xh$, the second is $m(1-2b/d)>0$,
+and the third is
+\[
+ Zh'=\frac{2(d+1)(d^6-7d^5+18d^4-16d^3-4d^2+8d-8)}
+ {d^3(d-2)^2(d-1)^2}>0
+\]
+by positive coefficients after $d=x+4$. Since $t$ belongs to the cone
+and has zero third entry, $th'=th\ge|tv|$. Finally
+\[
+ D=\iota h=A+B+\frac{2m}{d}=B\omega_0+A\omega_1,
+ \qquad \iota h'=A+B,\qquad ts=B+A/2=rD.
+\]
+Every one of the four column masses is nonnegative and at most $D$.
+
+Use the unnormalized tensor probability vector
+\[
+ q=\bigotimes_i s_i+\bigotimes_i v_i+\bigotimes_i h_i+\bigotimes_i h_i'.
+\]
+It is entrywise nonnegative because $|s_i|=v_i$ and $|h_i'|=h_i$.
+In partial-transpose coordinates, the first and fourth terms are
+nonnegative and the second and third terms sum to a nonnegative vector:
+$R_i h_i=|R_i v_i|$ at every site. Qutrit and singlet choices use
+their respective local row matrices. The first two terms have no
+copy-antisymmetric sector, and the last two terms cancel on words
+of odd copy-swap parity. Thus $p=q/\Tr q$, where
+$\Tr q=(\bigotimes_i\iota_i)q>0$, is feasible.
+Its objective numerator is at least $\prod_i t_i s_i$ because
+$t_i h_i=t_i h_i'\ge|t_i v_i|$. Its denominator is at most
+$4\prod_iD_i$. This proves (2).
+
+For a fixed profile containing a dimension at least ten, write
+$\rho=\prod_i(\iota_i v_i)/D_i<1$. The masses of the $s,v,h'$
+terms are at most $\rho^k$ times the mass of the $h$ term
+on $k$ repeats. The normalized objective therefore approaches
+the upper bound in relative error at most $3\rho^k$.
+If all dimensions are at most nine, use just the $s$ and $v$
+terms instead. Their row transforms are already nonnegative and
+$\iota v=D$ at each site. The mass ratio of $s$ to $v$ is
+strictly below one on any site with $d\ge4$, giving the same
+geometric conclusion. When all sites have $d=2,3$, the chosen
+vectors realize the upper bound exactly for each $k$.
+
+For (3), the von Neumann entropy is at least
+the R\'enyi-2 entropy; every pure state appearing in a decomposition
+of a product of the $\alpha_{d_i}$ lies in the corresponding support.
+Apply (2) to all repetitions and use regularization of entanglement
+of formation \cite{HHT,CSW}.
+
+\section{Scope and comparison}
+In $d=4,5$ the bases were already obtained in \cite{Small}; the new
+exact values begin at $d=6$:
+\[
+\begin{array}{c|rrrrr}
+ d&6&7&8&9&10\\ \hline
+ r(d)&11/18&13/21&5/8&17/27&5415/8506
+\end{array}
+\]
+For $6\le d\le9$, $r$ improves the corresponding previous finite
+comparators (at $d=6$, $11/18<12/19$).
+For $d\ge10$, the difference between the preceding signed bound
+$\mu=3(L+2)/(2(2L+d^2-d+4))$ and $r$ is
+\[
+ \mu-r=\frac{3(d+1)(d^2-2d-4)(L+2)}
+ {(2L+d^2-d+4)H}>0.
+\]
+The original uniform bound $\log_2(4/3)$ and Appendix~B numerics
+in \cite{CSW} concerned this relaxation; (2) gives exact
+finite-dimensional rates, not just numerical extrapolation.
+The uniform exponent $3/4$ itself cannot be improved by this
+relaxation, and the still-open exact LOCC cost for $d\ge4$ is
+a distinct question. No additional Lean verification is asserted here.
+
+\begin{thebibliography}{9}
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+\emph{Entanglement of the Antisymmetric State},
+Commun. Math. Phys. 311 (2012), 397--422.
+\href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{HHT} P. Hayden, M. Horodecki and B. Terhal,
+\emph{The asymptotic entanglement cost of preparing a quantum state},
+J. Phys. A 34 (2001), 6891--6898.
+\href{https://arxiv.org/abs/quant-ph/0008134}{arXiv:quant-ph/0008134}.
+\bibitem{Small} X. Wang,
+\emph{Sharper small-dimensional antisymmetric purity bounds},
+December 2026, \href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.38.0}{v1.38.0}.
+\end{thebibliography}
+\end{document}

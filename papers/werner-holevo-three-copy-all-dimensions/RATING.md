@@ -63,3 +63,7 @@ the provisional O / 95 assessment is retained.
 
 
 The [v1.36.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.36.0) purity bound and the [two-copy barrier](mixed-purity-barrier/) and [small-dimensional supplement](mixed-small-purity/) strengthen the existing scope. They improve finite-dimensional antisymmetric-state entanglement-cost lower bounds, determine the uniform and selected fixed-dimensional relaxation rates, and extend the sharp uniform PPT/SEP gap through fifteen nonqubit factors. The exact cost, unrestricted larger low-dimensional profiles and end-to-end Lean coverage of these supplements are not claimed. No independent rating is assigned to each supplement.
+
+### December 10 supplement
+
+The [finite-dimensional purity exponent](mixed-purity-exponent/PRIORITY.md) completes a distinct, historically anchored asymptotic relaxation problem. It strengthens the evidence for the existing project-level assessment without regrading the project or claiming the original LOCC cost conjecture, an external assessment, or new Lean coverage.

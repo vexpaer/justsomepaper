@@ -230,3 +230,5 @@ The [unequal optimizer rigidity note](mixed-unequal-optimizer-rigidity/PRIORITY.
 classifies all maximizers on the already established dimension-three and
 dimension-four fourth-site slices. It uses exact strict margins and a
 rectangular amplitude obstruction absent from the equal-middle proof.
+
+The [exact finite-dimensional purity exponent](mixed-purity-exponent/PRIORITY.md) completes the asymptotic-rate calculation for the original CSW two-copy PPT relaxation, including heterogeneous profiles. The priority audit credits the original finite calculations, earlier bounds and the exact d=4,5 branches. It neither claims an exact LOCC cost nor new Lean verification.

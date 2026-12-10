@@ -1,5 +1,6 @@
 import Mathlib
 import PN6_Three_Copy_SLD
+import PN6_Lift
 
 
 /-!
@@ -17,6 +18,9 @@ The remaining construction of the concrete three-copy product-factor matrix
 and the corresponding Douglas lift is kept as a separate obligation; the
 bridge theorem below states exactly the finite-dimensional data it needs.
 -/
+
+open Matrix
+open scoped BigOperators
 
 namespace PN6ThreeCopySLD
 
@@ -398,6 +402,112 @@ theorem rescaling_preserves_gram_trace {M : ℕ}
               symm
               exact hterm m
       _ = (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) := h i j
+
+
+/-- Three-copy Gram entries, scaled by 20, in the actual 64-dimensional
+tensor support. The three base-four digits label the three support factors. -/
+def threeCopyH20 (i j : Fin 3) (a b : Fin 64) : Int :=
+  let a0 := a.val / 16
+  let a1 := a.val / 4 % 4
+  let a2 := a.val % 4
+  let b0 := b.val / 16
+  let b1 := b.val / 4 % 4
+  let b2 := b.val % 4
+  (if a1 = b1 ∧ a2 = b2 then H20 (4*i.val+a0) (4*j.val+b0) else 0) +
+  (if a0 = b0 ∧ a2 = b2 then H20 (4*i.val+a1) (4*j.val+b1) else 0) +
+  (if a0 = b0 ∧ a1 = b1 then H20 (4*i.val+a2) (4*j.val+b2) else 0)
+
+def threeCopyGram : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ :=
+  fun r c => (threeCopyH20 r.1 c.1 r.2 c.2 : ℝ) / 20
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem threeCopyH20_partialTrace :
+    ∀ i j : Fin 3,
+      (∑ a : Fin 64, threeCopyH20 i j a a) =
+        if i = j then (3648 : Int) else 0 := by
+  decide
+
+theorem threeCopyGram_partialTrace (i j : Fin 3) :
+    (∑ a : Fin 64, threeCopyGram (i,a) (j,a)) =
+      (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) := by
+  change (∑ a : Fin 64, (threeCopyH20 i j a a : ℝ) / 20) = _
+  rw [← Finset.sum_div]
+  have h := threeCopyH20_partialTrace i j
+  by_cases hij : i = j
+  · simp [hij] at h ⊢
+    have hc : (∑ a : Fin 64, (threeCopyH20 i j a a : ℝ)) = 3648 := by
+      exact_mod_cast h
+    rw [hc]
+    norm_num
+  · simp [hij] at h ⊢
+    have hc : (∑ a : Fin 64, (threeCopyH20 i j a a : ℝ)) = 0 := by
+      exact_mod_cast h
+    rw [hc]
+    norm_num
+
+/-- Composition of the finite-dimensional construction: from a concrete
+product factorization of the PN6 Gram and a full-row-rank SLD block matrix,
+obtain the same scaled vectors in a normalized positive POVM and a locally
+unbiased estimator with the exact three-copy covariance. The factorization
+and SLD block hypotheses are explicit outstanding model obligations. -/
+theorem exists_saturating_paired_measurement_of_gram {M : ℕ}
+    (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (hX : productFactorMatrix u v * (productFactorMatrix u v)ᴴ = threeCopyGram)
+    (hB : (fun (r : Fin 3 × Fin 64) (l : Fin 4032) => B r.1 r.2 l :
+      Matrix (Fin 3 × Fin 64) (Fin 4032) ℝ) *
+      (fun (r : Fin 3 × Fin 64) (l : Fin 4032) => B r.1 r.2 l :
+      Matrix (Fin 3 × Fin 64) (Fin 4032) ℝ)ᴴ = threeCopyGram)
+    (hPD : threeCopyGram.PosDef) :
+    ∃ (u' : Fin M → Fin 3 → ℝ) (v' : Fin M → Fin 64 → ℝ)
+      (k : Fin M → Fin 4032 → ℝ),
+      IsDouglasLift B u' v' k ∧
+      HasPN6GramTrace u' v' ∧
+      (∀ m sign, (FiniteMeasurement.pairedEffect
+        (FiniteMeasurement.supportEmbed v')
+        (FiniteMeasurement.complementEmbed k) m sign).PosSemidef) ∧
+      (FiniteMeasurement.residualEffect (FiniteMeasurement.supportEmbed v')
+        (FiniteMeasurement.complementEmbed k)).PosSemidef ∧
+      FiniteMeasurement.pairedTotal (FiniteMeasurement.supportEmbed v')
+        (FiniteMeasurement.complementEmbed k) +
+      FiniteMeasurement.residualEffect (FiniteMeasurement.supportEmbed v')
+        (FiniteMeasurement.complementEmbed k) = 1 ∧
+      (∀ i j, (∑ m : Fin M,
+        (estimatorPositive u' m i * rawPositiveDerivative B v' k m j +
+         estimatorNegative u' m i * rawNegativeDerivative B v' k m j)) =
+        if i = j then 1 else 0) ∧
+      (∀ i j, (∑ m : Fin M,
+        (estimatorPositive u' m i * estimatorPositive u' m j * outcomeProbability v' m +
+         estimatorNegative u' m i * estimatorNegative u' m j * outcomeProbability v' m)) =
+        (20 / 57 : ℝ) * (if i = j then 1 else 0)) := by
+  let BM : Matrix (Fin 3 × Fin 64) (Fin 4032) ℝ := fun r l => B r.1 r.2 l
+  have hBM : BM * BMᴴ = threeCopyGram := hB
+  have hPos : (BM * BMᴴ).PosDef := by rw [hBM]; exact hPD
+  have hEq : FiniteMeasurement.productFactorMatrix u v *
+      (FiniteMeasurement.productFactorMatrix u v)ᴴ = BM * BMᴴ := by
+    change productFactorMatrix u v * (productFactorMatrix u v)ᴴ = _
+    rw [hX, hBM]
+  obtain ⟨K, hK, hcoord⟩ := FiniteMeasurement.lift_coordinate BM u v hPos hEq
+  let k : Fin M → Fin 4032 → ℝ := fun m l => K l m
+  have hLift : IsDouglasLift B u v k := hcoord
+  have hKK : (∑ m : Fin M, Matrix.vecMulVec (k m) (k m)) = K * Kᴴ := by
+    ext x y
+    simp [k, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.vecMulVec]
+  have hContract : (1 - ∑ m : Fin M, Matrix.vecMulVec (k m) (k m) :
+      Matrix (Fin 4032) (Fin 4032) ℝ).PosSemidef := by
+    rw [hKK]
+    exact hK
+  obtain ⟨t, ht, hEffects, hResidual, hComplete⟩ :=
+    FiniteMeasurement.exists_paired_POVM_from_complement_contraction v k hContract
+  have hTrace := hasPN6GramTrace_of_factorization u v threeCopyGram hX
+    threeCopyGram_partialTrace
+  have hLift' := rescaling_preserves_lift B u v k t (ne_of_gt ht) hLift
+  have hTrace' := (rescaling_preserves_gram_trace u v t (ne_of_gt ht)).mp hTrace
+  exact ⟨rescaleU t u, rescaleV t v, k, hLift', hTrace',
+    hEffects, hResidual, hComplete,
+    locally_unbiased B (rescaleU t u) (rescaleV t v) k hLift' hTrace',
+    covariance_eq_bound (rescaleU t u) (rescaleV t v) hTrace'⟩
 
 end MeasurementBridge
 

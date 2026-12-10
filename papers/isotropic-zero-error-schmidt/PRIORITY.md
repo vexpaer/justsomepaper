@@ -1,8 +1,12 @@
 # Priority and scope (2026-12-10)
 
+## v2.3.1: prior one-copy projector bound
+
+- The one-copy bound by codimension plus one is already [Theorem 4 of Johnston–Moein–Pereira–Plosker (2022)](https://arxiv.org/abs/2205.05110). Here it is reproved by an explicit signed-minor ensemble. The exact product ranks for full-minor subspaces and their operational consequences for Fourier-complement channels are separate claims. This patch adds the citation; no rate or threshold changes.
+
 ## v2.3.0: codimension, projectors and near-free dephasing channels
 
-- The cofactor identity is an application of the classical Cauchy–Binet formula; the all-copy support lower bound uses the standard tensor minimum-distance argument. The prime-dimensional all-subsets extension uses [Tao’s prime-order uncertainty principle](https://arxiv.org/abs/math/0308286), likewise prior. None of these algebraic tools is claimed new. Their combination yields a sharp codimension bound and exact multiplicative ranks for the specified orthogonal projectors.
+- The cofactor identity is an application of the classical Cauchy–Binet formula; the all-copy support lower bound uses the standard tensor minimum-distance argument. The prime-dimensional all-subsets extension uses [Tao’s prime-order uncertainty principle](https://arxiv.org/abs/math/0308286), likewise prior. None of these algebraic tools is claimed new. The one-copy codimension bound is prior as noted above. The signed-minor construction and support argument give the exact multiplicative ranks for the specified projectors.
 - This gives circulant channels at half-diamond distance r/d from complete dephasing and exact LOCC cost log₂(r+1). The exact PPT criterion and the DIO robustness formula are prior ([Wang–Wilde](https://arxiv.org/abs/1809.09592), [Regula et al.](https://arxiv.org/abs/1907.08606)); the separation uses the new exact LOCC rank formula. Approximate simulation uses standard Choi simulation and pure-state dilution, not a new general channel-assistance identity.
 - Targeted searches for Fourier-projector channel costs, factor-width codimension and distance-to-entanglement-breaking examples did not identify an equivalent result. Mathematical priority remains provisional. This version has not been Lean-formalized.
 

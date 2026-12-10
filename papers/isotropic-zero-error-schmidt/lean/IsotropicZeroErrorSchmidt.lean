@@ -12,6 +12,8 @@ import IsotropicZeroErrorSchmidt.FinitePPTDilution
 import IsotropicZeroErrorSchmidt.ThreeQuarterParity
 import IsotropicZeroErrorSchmidt.HeterogeneousRankSix
 import IsotropicZeroErrorSchmidt.PenultimateThreshold
+import IsotropicZeroErrorSchmidt.GeneralRankSix
+import IsotropicZeroErrorSchmidt.RankFiveAll
 
 /-!
 # Isotropic Zero-Error Entanglement Cost & Finite Schmidt-Number Thresholds (Lean 4)
@@ -19,7 +21,7 @@ import IsotropicZeroErrorSchmidt.PenultimateThreshold
 Standalone zero-Mathlib Lean 4.33.1 formalization of the full end-to-end algebraic,
 combinatorial, spectral-SOS, semidefinite, Krawtchouk, and rational-certificate proofs of
 *Exact zero-error entanglement cost of isotropic states and finite Schmidt-number
-thresholds* (v2.6.0) by Ximing Wang (`papers/isotropic-zero-error-schmidt/`).
+thresholds* (v2.8.0) by Ximing Wang (`papers/isotropic-zero-error-schmidt/`).
 
 ## Module Map
 - `IsotropicZeroErrorSchmidt.RatBasic`: Ordered field axioms, finite sums `fsum`,
@@ -37,4 +39,6 @@ thresholds* (v2.6.0) by Ximing Wang (`papers/isotropic-zero-error-schmidt/`).
 - `IsotropicZeroErrorSchmidt.ThreeQuarterParity`: **Theorem `thm:threequarters`** (v2.5.0 / three-quarter parity threshold, rigid Schmidt spectrum, concrete diagonal seeds, weight matching, and 13-digit rational brackets).
 - `IsotropicZeroErrorSchmidt.HeterogeneousRankSix`: **Heterogeneous `n = 3` classification & Theorem `thm:two-equal-three`** (v2.6.0 / unequal-slope parity sharpness, 6-edge distribution, critical slope bracket, split-weight witness, 5 exact `𝔽₂³` diagonal seeds, and exact parameter matching).
 - `IsotropicZeroErrorSchmidt.PenultimateThreshold`: **Theorem `thm:penultimate` & `isotropic_v260_end_to_end_master`** (v2.6.0 / fixed deficiency-two threshold `F_{D-2, n}` to all algebraic orders, Krawtchouk localized kernel, deficit decomposition, last-sector absorption, two-sided gap extraction, and kernel-verified rational boxes for `n = 4, 5, 6, 8`).
+- `IsotropicZeroErrorSchmidt.GeneralRankSix`: **Theorem `thm:rank6-general`** (v2.7.0 / arbitrary three-factor rank-six threshold, 18-vertex outer moment polytope, full-dimensionality, elimination of the 6 half-integral extra vertices for product odds, 7-coordinate weighted Cauchy–Schwarz converse & attaining ensemble, explicit 3-phase scalar evaluation on `t = (x, y, y)`, and 6 kernel-verified asymmetric rational ray certificates).
+- `IsotropicZeroErrorSchmidt.RankFiveAll`: **Theorem `thm:rank-five-all`, Theorem `thm:rank-five-three`, unrestricted three-copy quantum brackets (`k = 3, 5`), & `isotropic_v280_end_to_end_master`** (v2.8.0 / all-length factor-width-five parity cutoff, exact 5-word `(2, 3)` characteristic eigenvalue, barycentric triangle decomposition, 5-word seed profiles, closed-form `n ≥ 200` Taylor & replay bounds, exact `n = 3` 8-equation system & rational enclosure, enhanced rank-3 moment envelope, `A_3(Q) ≥ 3 - 2 z²`, and kernel-verified rational quantum upper/lower brackets).
 -/

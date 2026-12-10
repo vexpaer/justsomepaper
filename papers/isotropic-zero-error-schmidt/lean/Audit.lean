@@ -159,3 +159,36 @@ axiom-free) with zero custom axioms, zero `sorryAx`, and zero `Lean.ofReduceBool
 #print axioms IsotropicZeroErrorSchmidt.krawtchouk_core_identities_cert
 #print axioms IsotropicZeroErrorSchmidt.penultimate_finite_boxes_cert
 #print axioms IsotropicZeroErrorSchmidt.isotropic_v260_end_to_end_master
+
+-- Theorem thm:rank6-general: Arbitrary Three-Factor Rank-Six Threshold (v2.7.0)
+#print axioms IsotropicZeroErrorSchmidt.all_18_vertices_feasible
+#print axioms IsotropicZeroErrorSchmidt.physical_mean_strictly_interior
+#print axioms IsotropicZeroErrorSchmidt.extra_vertex_dominated_generic
+#print axioms IsotropicZeroErrorSchmidt.all_six_extra_vertices_dominated
+#print axioms IsotropicZeroErrorSchmidt.product_odds_gd_le_gi
+#print axioms IsotropicZeroErrorSchmidt.general_rank6_weighted_cs
+#print axioms IsotropicZeroErrorSchmidt.general_rank6_attaining_ensemble
+#print axioms IsotropicZeroErrorSchmidt.two_equal_middle_phase_exact
+#print axioms IsotropicZeroErrorSchmidt.two_equal_small_c_phase_exact
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_1_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_2_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_3_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_4_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_5_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_6_certified
+#print axioms IsotropicZeroErrorSchmidt.general_rank6_v270_certificates
+
+-- Theorems thm:rank-five-all, thm:rank-five-three & Three-Copy Quantum Brackets (v2.8.0)
+#print axioms IsotropicZeroErrorSchmidt.rank5_parity_root_existence_algebra
+#print axioms IsotropicZeroErrorSchmidt.rank5_parity_witness_eigenvalue
+#print axioms IsotropicZeroErrorSchmidt.rank5_barycentric_triangle_exact
+#print axioms IsotropicZeroErrorSchmidt.rank5_n3_rayleigh_identity
+#print axioms IsotropicZeroErrorSchmidt.rank5_n3_witness_monotonicity
+#print axioms IsotropicZeroErrorSchmidt.quantum_rank3_enhanced_moment_envelope
+#print axioms IsotropicZeroErrorSchmidt.quantum_rank3_A3_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.rank5_seed_profiles_verified
+#print axioms IsotropicZeroErrorSchmidt.rank5_asymptotic_and_replay_verified
+#print axioms IsotropicZeroErrorSchmidt.rank5_n3_rational_enclosure_verified
+#print axioms IsotropicZeroErrorSchmidt.quantum_rank3_and_rank5_upper_certs
+#print axioms IsotropicZeroErrorSchmidt.quantum_rank3_lower_radical_bracket
+#print axioms IsotropicZeroErrorSchmidt.isotropic_v280_end_to_end_master

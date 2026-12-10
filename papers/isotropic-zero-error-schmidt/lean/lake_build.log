@@ -1,20 +1,27 @@
-✔ [2/17] Built IsotropicZeroErrorSchmidt.RatBasic (2.9s)
-✔ [3/17] Built IsotropicZeroErrorSchmidt.ThreeQuarterParity (6.3s)
-✔ [4/17] Built IsotropicZeroErrorSchmidt.ProjectorNearFree (1.3s)
-✔ [5/17] Built IsotropicZeroErrorSchmidt.HigherCopyPowers (1.0s)
-✔ [6/17] Built IsotropicZeroErrorSchmidt.TwoQutritStaircase (9.0s)
-✔ [7/17] Built IsotropicZeroErrorSchmidt.TwoQubitClassification (1.4s)
-✔ [8/17] Built IsotropicZeroErrorSchmidt.ThreeCopySeparation (2.5s)
-✔ [9/17] Built IsotropicZeroErrorSchmidt.SizeTiltedTransport (1.6s)
-✔ [10/17] Built IsotropicZeroErrorSchmidt.CorrelatedDephasing (2.5s)
-✔ [11/17] Built IsotropicZeroErrorSchmidt.CoherenceSpectral (1.8s)
-✔ [12/17] Built IsotropicZeroErrorSchmidt.HeterogeneousRankSix (5.2s)
-✔ [13/17] Built IsotropicZeroErrorSchmidt.FullAndLowRankThresholds (2.6s)
-✔ [14/17] Built IsotropicZeroErrorSchmidt.PenultimateThreshold (4.1s)
-✔ [15/17] Built IsotropicZeroErrorSchmidt.FinitePPTDilution (6.0s)
-✔ [16/17] Built IsotropicZeroErrorSchmidt (190ms)
-Build completed successfully (17 jobs).
-=== AUDIT ===
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+$ lake clean && lake build
+✔ [2/19] Built IsotropicZeroErrorSchmidt.RatBasic (3.0s)
+✔ [3/19] Built IsotropicZeroErrorSchmidt.ThreeQuarterParity (7.2s)
+✔ [4/19] Built IsotropicZeroErrorSchmidt.ProjectorNearFree (1.2s)
+✔ [5/19] Built IsotropicZeroErrorSchmidt.HigherCopyPowers (1.3s)
+✔ [6/19] Built IsotropicZeroErrorSchmidt.TwoQutritStaircase (10s)
+✔ [7/19] Built IsotropicZeroErrorSchmidt.ThreeCopySeparation (2.2s)
+✔ [8/19] Built IsotropicZeroErrorSchmidt.TwoQubitClassification (1.8s)
+✔ [9/19] Built IsotropicZeroErrorSchmidt.SizeTiltedTransport (1.7s)
+✔ [10/19] Built IsotropicZeroErrorSchmidt.CorrelatedDephasing (2.0s)
+✔ [11/19] Built IsotropicZeroErrorSchmidt.HeterogeneousRankSix (5.6s)
+✔ [12/19] Built IsotropicZeroErrorSchmidt.CoherenceSpectral (1.7s)
+✔ [13/19] Built IsotropicZeroErrorSchmidt.FullAndLowRankThresholds (2.3s)
+✔ [14/19] Built IsotropicZeroErrorSchmidt.PenultimateThreshold (4.8s)
+✔ [15/19] Built IsotropicZeroErrorSchmidt.FinitePPTDilution (7.6s)
+✔ [16/19] Built IsotropicZeroErrorSchmidt.GeneralRankSix (2.8s)
+✔ [17/19] Built IsotropicZeroErrorSchmidt.RankFiveAll (2.6s)
+✔ [18/19] Built IsotropicZeroErrorSchmidt (221ms)
+Build completed successfully (19 jobs).
+
+$ lake env lean Audit.lean
 'IsotropicZeroErrorSchmidt.factorCapacity_eq_dF' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IsotropicZeroErrorSchmidt.isotropicSingletFraction_coherenceFromFidelity' depends on axioms: [propext,
  Classical.choice,
@@ -185,3 +192,36 @@ Build completed successfully (17 jobs).
 'IsotropicZeroErrorSchmidt.krawtchouk_core_identities_cert' depends on axioms: [propext]
 'IsotropicZeroErrorSchmidt.penultimate_finite_boxes_cert' depends on axioms: [propext]
 'IsotropicZeroErrorSchmidt.isotropic_v260_end_to_end_master' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.all_18_vertices_feasible' does not depend on any axioms
+'IsotropicZeroErrorSchmidt.physical_mean_strictly_interior' does not depend on any axioms
+'IsotropicZeroErrorSchmidt.extra_vertex_dominated_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.all_six_extra_vertices_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.product_odds_gd_le_gi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.general_rank6_weighted_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.general_rank6_attaining_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.two_equal_middle_phase_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.two_equal_small_c_phase_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.asymmetric_ray_1_certified' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.asymmetric_ray_2_certified' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.asymmetric_ray_3_certified' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.asymmetric_ray_4_certified' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.asymmetric_ray_5_certified' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.asymmetric_ray_6_certified' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.general_rank6_v270_certificates' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.rank5_parity_root_existence_algebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.rank5_parity_witness_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.rank5_barycentric_triangle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.rank5_n3_rayleigh_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.rank5_n3_witness_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.quantum_rank3_enhanced_moment_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.quantum_rank3_A3_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.rank5_seed_profiles_verified' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.rank5_asymptotic_and_replay_verified' does not depend on any axioms
+'IsotropicZeroErrorSchmidt.rank5_n3_rational_enclosure_verified' does not depend on any axioms
+'IsotropicZeroErrorSchmidt.quantum_rank3_and_rank5_upper_certs' does not depend on any axioms
+'IsotropicZeroErrorSchmidt.quantum_rank3_lower_radical_bracket' does not depend on any axioms
+'IsotropicZeroErrorSchmidt.isotropic_v280_end_to_end_master' depends on axioms: [propext]

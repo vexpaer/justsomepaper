@@ -1,11 +1,15 @@
-✔ [2/8] Built AntisymTwoCopySep.RatBasic (2.4s)
-✔ [3/8] Built AntisymTwoCopySep.ConverseBounds (3.8s)
-✔ [4/8] Built AntisymTwoCopySep.PolarizedMinors (4.6s)
-✔ [5/8] Built AntisymTwoCopySep.ExplicitProtocols (2.1s)
-✔ [6/8] Built AntisymTwoCopySep.AllPureTargets (1.5s)
-✔ [7/8] Built AntisymTwoCopySep (196ms)
-Build completed successfully (8 jobs).
---- AXIOM AUDIT ---
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lake clean && lake build
+✔ [2/9] Built AntisymTwoCopySep.RatBasic (2.1s)
+✔ [3/9] Built AntisymTwoCopySep.ConverseBounds (4.5s)
+✔ [4/9] Built AntisymTwoCopySep.PolarizedMinors (5.0s)
+✔ [5/9] Built AntisymTwoCopySep.ExplicitProtocols (2.1s)
+✔ [6/9] Built AntisymTwoCopySep.AllPureTargets (1.5s)
+✔ [7/9] Built AntisymTwoCopySep.EndToEndBridges (2.9s)
+✔ [8/9] Built AntisymTwoCopySep (219ms)
+Build completed successfully (9 jobs).
+$ lake env lean Audit.lean
 'AntisymTwoCopySep.polarizedMinor_diag_rank_ge_three_injective' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -92,5 +96,66 @@ Build completed successfully (8 jobs).
  Classical.choice,
  Quot.sound]
 'AntisymTwoCopySep.AllPureTargets.allpure_uniform_rank4_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.leftGramTrace_eq_sq_sum' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.rightGramTrace_eq_sq_sum' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.matInner_sq_le_frobSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_swap_overlap_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_unrestricted_overlap_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_diag_swap_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_diag_branchCharge_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_kraus_instrument_charge_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.J4_sq' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.mat4Tr_J4_conj' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_J4_diag_conj_trace' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_J4_diag_conj_trace_ge_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_J4_weighted_am_gm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.allpure_j_extreme_convex_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.axis_filter_virtual_coords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.opposite_corner_virtual_coords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.rank3_omitted_corner_virtual_coords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.unequal_covariant_failure_sector_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.unequal_covariant_failure_sector_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.Lstar_le_one' depends on axioms: [propext, Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.d2_e_concrete_leaf_yield_converse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.concrete_one_way_locc_indicator_monogamy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.master_concrete_matrix_converse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.master_concrete_equal_dim_allpure_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymTwoCopySep.EndToEndBridges.master_concrete_unequal_and_monogamy_bridge' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

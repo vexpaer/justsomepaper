@@ -67,3 +67,30 @@ zero `admit`, zero `native_decide`, and zero custom axioms.
 #print axioms AntisymTwoCopySep.AllPureTargets.allpure_instrument_feasible
 #print axioms AntisymTwoCopySep.AllPureTargets.allpure_uniform_rank3_value
 #print axioms AntisymTwoCopySep.AllPureTargets.allpure_uniform_rank4_value
+
+-- End-to-End Concrete Matrix, 4×4 J-Involution, Protocol & Monogamy Bridges
+#print axioms AntisymTwoCopySep.EndToEndBridges.leftGramTrace_eq_sq_sum
+#print axioms AntisymTwoCopySep.EndToEndBridges.rightGramTrace_eq_sq_sum
+#print axioms AntisymTwoCopySep.EndToEndBridges.matInner_sq_le_frobSq
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_swap_overlap_identity
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_unrestricted_overlap_le_two
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_diag_swap_lower_bound
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_diag_branchCharge_nonneg
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_kraus_instrument_charge_budget
+#print axioms AntisymTwoCopySep.EndToEndBridges.J4_sq
+#print axioms AntisymTwoCopySep.EndToEndBridges.mat4Tr_J4_conj
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_J4_diag_conj_trace
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_J4_diag_conj_trace_ge_four
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_J4_weighted_am_gm
+#print axioms AntisymTwoCopySep.EndToEndBridges.allpure_j_extreme_convex_realization
+#print axioms AntisymTwoCopySep.EndToEndBridges.axis_filter_virtual_coords
+#print axioms AntisymTwoCopySep.EndToEndBridges.opposite_corner_virtual_coords
+#print axioms AntisymTwoCopySep.EndToEndBridges.rank3_omitted_corner_virtual_coords
+#print axioms AntisymTwoCopySep.EndToEndBridges.unequal_covariant_failure_sector_values
+#print axioms AntisymTwoCopySep.EndToEndBridges.unequal_covariant_failure_sector_nonneg
+#print axioms AntisymTwoCopySep.EndToEndBridges.Lstar_le_one
+#print axioms AntisymTwoCopySep.EndToEndBridges.d2_e_concrete_leaf_yield_converse
+#print axioms AntisymTwoCopySep.EndToEndBridges.concrete_one_way_locc_indicator_monogamy
+#print axioms AntisymTwoCopySep.EndToEndBridges.master_concrete_matrix_converse
+#print axioms AntisymTwoCopySep.EndToEndBridges.master_concrete_equal_dim_allpure_bridge
+#print axioms AntisymTwoCopySep.EndToEndBridges.master_concrete_unequal_and_monogamy_bridge

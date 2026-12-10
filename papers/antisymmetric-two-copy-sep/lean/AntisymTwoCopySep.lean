@@ -3,11 +3,12 @@ import AntisymTwoCopySep.PolarizedMinors
 import AntisymTwoCopySep.ConverseBounds
 import AntisymTwoCopySep.ExplicitProtocols
 import AntisymTwoCopySep.AllPureTargets
+import AntisymTwoCopySep.EndToEndBridges
 
 /-!
 # Exact Two-Copy Separable Distillation of Antisymmetric States
 
-Umbrella module re-exporting all five standalone pure Lean 4.33.1 modules for
+Umbrella module re-exporting all six standalone pure Lean 4.33.1 modules for
 *"Exact Two-Copy Separable Distillation of Antisymmetric States"* (Ximing Wang, December 2026):
 
 - `AntisymTwoCopySep.RatBasic`: Pure Lean 4 ordered-field arithmetic, exact `Q`, finite sums,
@@ -25,4 +26,11 @@ Umbrella module re-exporting all five standalone pure Lean 4.33.1 modules for
 - `AntisymTwoCopySep.AllPureTargets`: Arbitrary pure rank-3/4 targets at equal input dimensions
   (Section 7, Theorem 4 `t:allpure`, eqs. (16)–(18)), reciprocal-pair AM–GM (eq. (17)),
   Fourier–Motzkin equivalence, explicit instrument feasibility, and uniform rank-3/4 recovery.
+- `AntisymTwoCopySep.EndToEndBridges`: Concrete `d × e` matrix Frobenius/Gram traces and
+  Eq. (4) swap-overlap identity, diagonal-basis swap lower bound, finite Kraus-instrument
+  Eqs. (5)–(7) charge-budget bridge, concrete `4 × 4` anti-diagonal involution `J4` and
+  Schmidt-weighted Eq. (17) AM–GM trace bound, Theorem 4 convex extreme-point realization,
+  Eqs. (9)/(10)/(12) protocol virtual coordinates, Eq. (15) unequal-dimension four-sector
+  Werner-twirl positivity, `d = 2, e ≥ 3` leaf-grouping yield bridge, concrete one-way LOCC
+  indicator monogamy, and master end-to-end integration theorems.
 -/

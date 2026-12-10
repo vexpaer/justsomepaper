@@ -1,7 +1,8 @@
 module
-public section
 import Mathlib
 import PN6_Three_Copy_SLD
+
+public section
 
 /-!
 # PN6 end-to-end bridge (Lean 4.36.0 / Mathlib)

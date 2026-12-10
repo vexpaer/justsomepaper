@@ -1,0 +1,50 @@
+name: Separability threshold and qubit extraction
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/antisymmetric-ququart-exact-cost/symmetry-threshold-cost/**'
+      - '.github/workflows/antisymmetric-symmetry-threshold-cost.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the source and replay exact supporting checks
+        working-directory: papers/antisymmetric-ququart-exact-cost/symmetry-threshold-cost
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python verify_threshold.py | diff -u exact-replay.log -
+          mkdir release
+          cp symmetry-threshold-cost.pdf release/
+          zip -q release/antisymmetric-ququart-exact-cost-v1.8.0-source.zip SHA256SUMS README.md PRIORITY.md CITATION.cff symmetry-threshold-cost.tex symmetry-threshold-cost.pdf verify_threshold.py exact-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antisymmetric-symmetry-threshold-cost
+          if-no-files-found: error
+          path: papers/antisymmetric-ququart-exact-cost/symmetry-threshold-cost/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: antisymmetric-symmetry-threshold-cost
+      - name: Publish source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=antisymmetric-ququart-exact-cost-v1.8.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" symmetry-threshold-cost.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Optimal one-copy qubit extraction and sharp separability threshold order v1.8.0" --notes "Exact weighted qubit-output filtering for isotropic and Werner states, true sharp isotropic cost order at separability, and fixed-copy leading formation coefficients for both families. No claim of exact regularized higher-dimensional coefficient or new Lean coverage."

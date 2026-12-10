@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite this version."
+title: "Optimal One-Copy Qubit Extraction and Formation at the Isotropic and Werner Separability Thresholds"
+type: article
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.8.0
+date-released: 2026-12-10
+url: "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.8.0"

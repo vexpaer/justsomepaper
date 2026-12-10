@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Optimal one-copy qubit extraction and formation at the isotropic and Werner separability thresholds}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\W}{\mathbb F}
+\newcommand{\iso}{\mathrm{iso}}
+\newcommand{\wer}{\mathrm{W}}
+\newcommand{\HH}{\mathsf H}
+\emergencystretch=1.5em
+\title{Optimal One-Copy Qubit Extraction and Formation at the Isotropic and Werner Separability Thresholds}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For both isotropic and Werner states we determine the largest expected entanglement of formation obtainable in two-qubit outputs by a one-copy local instrument. Matched two-plane projection is exactly optimal even among complete separable instruments. We obtain an explicit lower bound on regularized isotropic cost and prove its sharp asymptotic order at the separability threshold: it is quadratic times a logarithm, not merely quadratic. Separately, for every fixed copy number, isotropic and Werner formation have the exact same leading threshold coefficient as independent preparation. The latter statement does not interchange the threshold and regularization limits.
+\end{abstract}
+
+\section{Optimal instruments with two-qubit outputs}
+Use isotropic states in the form \(\rho=a I+b\Phi_d\) with \(\Phi_d\) the normalized maximally entangled projector, and Werner states in the form \(\rho=aI-b\W_d\) with \(\W_d\) the swap. It suffices to consider the parameter intervals \(a,b\ge0\) and, for Werner, \(b\le a\), because all entangled states in the respective families have this form. The omitted cases are separable. Parameters are normalized by \(d^2a+b=1\) and \(d^2a-db=1\), respectively. Write \(W(c)=h_2((1-\sqrt{1-c^2})/2)\), the increasing convex Wootters function \cite{Wootters}; its value on concurrence is two-qubit formation. In this section concurrence of an unnormalized operator means its trace times normalized concurrence.
+
+\begin{theorem}\label{filter}
+The optimal expected formation of two-qubit output branches of a complete one-copy separable instrument is
+\[
+ \frac d2 p_* W(c_*),\qquad
+ \begin{array}{c|cc}
+  & p_* & c_*\\ \hline
+ \iso & 4a+2b/d & 2(b/d-a)_+/p_*\\
+ \wer & 4a-2b & 2(2b-a)_+/p_*
+ \end{array}
+\]
+where \(x_+=\max(0,x)\). This value is attained by one-way LOCC. The same optimization holds with \(W\) replaced by any increasing convex function of concurrence with value zero at zero.
+\end{theorem}
+
+Each successful product Kraus branch is \(A\otimes B\) with both maps to dimension two. Refining an outcome into its product Kraus branches cannot decrease expected formation by convexity. For arbitrary convex functions of concurrence the same holds by the convexity of concurrence. Rank-deficient local maps give a separable output, so take both full rank. Write \(A=P^{1/2}U\), \(B=Q^{1/2}V\) with coisometries \(U,V\), \(P,Q\) positive definite \(2\times2\), and \(h=\sqrt{\det P\det Q}\). By the pure concurrence formula \(2|\det C|\) for coefficient matrix \(C\), the homogeneous mixed concurrence is multiplied by precisely \(h\) under the last two invertible filters: apply the determinant scaling to the convex roof in both directions via the inverses. See also \cite{VDD}.
+
+\paragraph{Isotropic case.}
+For \(K=UV^T\) the coisometric compression gives \(aI_4+(b/d)|K\rangle\langle K|\), where the ket uses unnormalized vectorization. Let \(k_1,k_2\in[0,1]\) be the singular values of \(K\) and set \(t=k_1k_2\). In singular bases the compressed input has only one nonzero off-diagonal pair, connecting \(00\) and \(11\). The Wootters formula gives raw concurrence \(2((b/d)t-a)_+\), at most \(t p_* c_*\). The final trace is
+\[
+ p=a\Tr P\Tr Q+(b/d)\Tr(P KQ^T K^*).
+\]
+By the arithmetic--geometric mean for eigenvalues this is at least \(h(4a+2(b/d)t)\). Thus normalized concurrence is at most \(2((b/d)t-a)_+/(4a+2(b/d)t)\le c_*\). For an increasing convex \(W\) with \(W(0)=0\), \(W(c)\le cW(c_*)/c_*\) for \(0\le c\le c_*\) (if \(c_*=0\), the objective is zero). This bounds the branch value by \(ht p_* W(c_*)\). Finally completeness bounds the sum of \(ht\): the branch Kraus effect has expectation \(d^{-1}\Tr(PKQ^T K^*)\ge2ht/d\) on \(\Phi_d\).
+
+\paragraph{Werner case.}
+Now \(K=UV^*\) and compressed input is \(a I_4-b(|K\rangle\langle K|)^\Gamma\), where \(\Gamma\) is partial transpose on the second side. In singular bases its diagonal is \((a-bk_1^2,a,a,a-bk_2^2)\) with off-diagonal \(-bt\) between \(01,10\). With \(z=\sqrt{(a-bk_1^2)(a-bk_2^2)}\ge a-b\) the raw concurrence is \(2(bt-z)_+\le t p_*c_*\). The least trace obtainable by determinant-one local filters is \(2(a+z)\). Indeed determinant-one diagonal filters can balance the two corner entries to \(z\) while leaving the middle block unchanged. The balanced output has both marginals proportional to identity. Any subsequent determinant-one local filters have squared matrices \(e^L,e^M\) with \(\Tr L=\Tr M=0\). Jensen applied to the spectral measure of \(L\otimes I+I\otimes M\) against the normalized balanced output makes its trace multiplier at least one. This proves the claim; singular cases follow by continuity from \(a>b\). Consequently \(p\ge 2h(a+z)\), and normalized concurrence is at most \((bt-z)_+/(a+z)\le c_*\). The same convexity argument bounds the branch value by \(ht p_* W(c_*)\). To sum branches, use completeness on all outcomes (including the product-Kraus refinements of failures). The trace against \(\W_d\) of a product effect \(E\otimes G\) is \(\Tr(EG)\ge0\). For a successful branch it is \(\Tr(PKQ K^*)\ge 2ht\); summing is bounded by \(\Tr\W_d=d\). This argument deliberately requires a complete separable instrument, not an arbitrary trace-decreasing separable map whose remainder may not be separable.
+
+\paragraph{Attainment.}
+In a common coordinate basis, Alice performs the POVM over unordered coordinate pairs \(S\), with Kraus map equal to the projection onto the two-plane followed by relabeling, divided by \(\sqrt{d-1}\). The effects sum to identity since each coordinate occurs \(d-1\) times. Bob projects onto the same two-plane, using conjugate bases for isotropic states. Each success has probability \(p_* /(d-1)\) and gives the same normalized qubit state up to local relabeling, with concurrence \(c_*\); a failure produces a fixed product state. There are \(d(d-1)/2\) pairs. This attains the bound, proving Theorem~\ref{filter}.
+
+\section{The true isotropic cost at the separability boundary}
+Write \(F\) for isotropic fidelity, \(a=(1-F)/(d^2-1)\), \(b=F-a\), and \(\epsilon=F-1/d>0\). Using the instrument on independent copies and keeping a typical number of successes produces the matched isotropic qubit output at rate \(dp_*/2-o(1)\) with vanishing error. Since qubit isotropic formation equals LOCC cost \cite[Theorem 7]{Fang}, monotonicity of achievable resource rates gives
+\[
+ E_C(\rho_{d,F})\ \,\ge\, \frac d2 p_* W(c_*).
+\]
+This is an operational lower bound, not an estimate of formation only. At \(\epsilon=0\), success probability is \(3/(d+1)\), while \(c_* = d(d+1)\epsilon/[3(d-1)]+O_d(\epsilon^2)\). The one-copy upper bound from Terhal--Vollbrecht \cite{TV} (or the explicit pure state below) and \(W(c)\sim(c^2/4)\log_2(1/c^2)\) yield
+\begin{equation}\label{gap}
+ \frac{d^2(d+1)}{12(d-1)^2}
+ \le\liminf_{\epsilon\downarrow0}\frac{E_C(\rho_{d,1/d+\epsilon})}{\epsilon^2\log_2(1/\epsilon^2)}
+ \le\limsup_{\epsilon\downarrow0}\frac{E_C(\rho_{d,1/d+\epsilon})}{\epsilon^2\log_2(1/\epsilon^2)}
+ \le\frac{d^2}{4(d-1)} .
+\end{equation}
+In particular the logarithm persists under regularization in every fixed dimension. We do not determine the coefficient for \(d\ge3\). The sharpness of the one-copy filtering result shows that this particular reduction to qubit cost cannot improve the lower coefficient, even with one-copy adaptive LOCC or a complete separable instrument. In contrast, one-copy Werner qubit extraction is identically unentangled when \(2b\le a\), and gives no near-separability lower bound for high-dimensional Werner states.
+
+\section{Exact leading coefficient before regularization}
+\begin{theorem}\label{fixed}
+For every fixed \(d\ge2\) and \(n\ge1\), at the separability thresholds,
+\[
+ \lim_{\epsilon\downarrow0}
+ \frac{E_F(\rho_{d,1/d+\epsilon}^{\otimes n})}{n\epsilon^2\log_2(1/\epsilon^2)}
+ =\frac{d^2}{4(d-1)},\qquad
+ \lim_{\epsilon\downarrow0}
+ \frac{E_F(\omega_{d,1/2+\epsilon}^{\otimes n})}{n\epsilon^2\log_2(1/\epsilon^2)}
+ =1.
+\]
+Here \(\omega_{d,p}\) has antisymmetric weight \(p\). The same limits hold for the minimum pure entropy with only the corresponding mean overlap constrained, divided by \(n\).
+\end{theorem}
+\begin{proof}
+For the isotropic family let \(T=\sum_i\Phi_{d,i}\), product maximum \(m=n/d\), and target expectation \(m+n\epsilon\). For Werner let \(T=-\sum_i\W_{d,i}\), \(m=0\), target \(2n\epsilon\). For a product \(P=a_0\otimes b_0\) across the full laboratories (each local vector is allowed to entangle across sites), put
+\[
+ V(P)=\big\|\Pi_{a_0^\perp\otimes b_0^\perp}TP\big\|.
+\]
+At every product saturator the value is \(v=\sqrt{n(d-1)}/d\) in the isotropic case: local reduced states must be conjugate rank-one at every site by equality in the density overlap bound \(1\), and thus the lab vectors are products over sites. Acting and projecting replaces exactly one site's vector by a sum over its matched orthogonal local coordinates, contributing squared norm \((d-1)/d^2\) per site with orthogonal contributions. For Werner, saturation means that all pairs of local reduced supports are orthogonal, as their pairwise overlaps vanish. Each swapped vector lies in \(a_0^\perp\otimes b_0^\perp\); for distinct sites their inner product is the overlap of the corresponding two-site reductions, which vanishes already by the disjoint single-site supports. Thus \(v=\sqrt n\) even for lab vectors entangled across sites.
+
+For a unit pure \(\psi\) with largest Schmidt weight \(1-u\), write \(\psi=\sqrt{1-u}P+\sqrt u\,\eta\), where \(\eta\) belongs to the product orthogonal complements. If \(u\to0\) while \(x=\langle T\rangle_\psi-m>0\), then \(P\) approaches the compact set of product saturators: its expectation differs from that of \(\psi\) by at most \(O(\sqrt u)\). Hence by continuity and direct expansion \(x\le 2\sqrt u(v+o(1))\), uniformly for such vectors in the fixed space. Entropy is at least \(h_2(u)\) for small \(u\), so for small positive excess its sharp-form lower coefficient is \(1/(4v^2)\) in front of \(x^2\log_2(1/x^2)\). This estimate is also valid when the entropy is bounded away from zero, by decreasing the excess range.
+
+For an ensemble, one must not assume every excess is positive or small. Fix any \(c<1/(4v^2)\). The previous estimate gives a uniform minorant \(c x^2\log_2(1/x^2)\) for \(0<x\le\delta_0\), with \(\delta_0\) small so the function is convex and increasing. On \(x\ge\delta_0\) compactness and absence of positive-excess product states give a strictly positive minimum entropy. Splice the local minorant to its tangent at a sufficiently small positive \(\delta<\delta_0\), and extend by zero on \(x\le0\). The tangent stays below the local bound through \(\delta_0\); its slope and height tend to zero with \(\delta\), so it also stays below the compact-region minimum on the bounded remaining excess range. The resulting convex global minorant allows Jensen for arbitrary ensembles. Substituting \(x=n\epsilon\) and \(x=2n\epsilon\), respectively, then taking \(c\uparrow1/(4v^2)\), proves the two lower limits.
+
+For matching independent upper bounds, twirl the isotropic pure seed
+\[ \sqrt{1-u}|00\rangle+\sqrt{u/(d-1)}\sum_{j=1}^{d-1}|jj\rangle. \]
+Its excess is \(2\sqrt{(d-1)u}/d+O(u)\) and entropy \(h_2(u)+u\log_2(d-1)\). For Werner use \(\sqrt{1-u}|01\rangle-\sqrt u|10\rangle\), with antisymmetric-weight excess \(\sqrt{u(1-u)}\). Tensoring these seeds gives the same mean and entropy, with product twirls giving the actual tensor-power states. This also proves the claim for the pure mean-constraint variant.
+\end{proof}
+The estimates of Theorem~\ref{fixed} are for fixed \(n\); their compactness constants need not be uniform. Equation~\eqref{gap}, in contrast, is a true asymptotic LOCC bound at each fixed fidelity before taking \(\epsilon\downarrow0\). The higher-dimensional regularized coefficients and interior cost formula remain open in the scope of this work; see the bounds and problem records in \cite{FFF,Cost}.
+
+\begin{thebibliography}{9}
+\bibitem{Wootters} W. K. Wootters, Entanglement of formation of an arbitrary state of two qubits, \href{https://arxiv.org/abs/quant-ph/9709029}{arXiv:quant-ph/9709029}.
+\bibitem{VDD} F. Verstraete, J. Dehaene and B. De Moor, Local filtering operations on two qubits, \href{https://doi.org/10.1103/PhysRevA.64.010101}{Phys. Rev. A 64, 010101}.
+\bibitem{TV} B. M. Terhal and K. G. H. Vollbrecht, Entanglement of formation for isotropic states, \href{https://arxiv.org/abs/quant-ph/0005062}{arXiv:quant-ph/0005062}.
+\bibitem{VW} K. G. H. Vollbrecht and R. F. Werner, Entanglement measures under symmetry, \href{https://arxiv.org/abs/quant-ph/0010095}{arXiv:quant-ph/0010095}.
+\bibitem{Fang} K. Fang, Entanglement cost of quantum depolarization, \href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187}.
+\bibitem{FFF} K. Fang, H. Fawzi and O. Fawzi, Efficient approximation of regularized relative entropies and applications, \href{https://arxiv.org/abs/2502.15659}{arXiv:2502.15659}.
+\bibitem{Cost} QIQCOP Zoo, \href{https://qiqc-op.com/problem/op_27b7826ed57e893a/}{isotropic entanglement cost}, \href{https://qiqc-op.com/problem/op_0c23167deb384894/}{Werner entanglement cost}.
+\end{thebibliography}
+\end{document}

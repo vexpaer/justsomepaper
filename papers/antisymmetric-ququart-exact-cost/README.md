@@ -1,5 +1,7 @@
 # Exact LOCC cost of antisymmetric support states
 
+The [separability threshold supplement](symmetry-threshold-cost/) gives the optimal one-copy qubit-extraction instrument, the sharp isotropic LOCC cost order near separability, and exact fixed-copy leading formation coefficients for both isotropic and Werner states. It does not evaluate the higher-dimensional regularized coefficient.
+
 The [two-isotropic additivity supplement](two-isotropic-additivity/) proves exact formation additivity for two arbitrary isotropic states, with different dimensions and fidelities allowed, and sharp two-factor depolarizing log-Sobolev tensorization. It does not claim all-copy additivity.
 
 The [coherent type correction supplement](coherent-type-correction/) proves an exact pure-block mean-sector variational principle for orthogonal local twirls, an unrestricted Werner endpoint slope reduction, and an equivalence between isotropic cost additivity near the pure endpoint and sharp qudit log-Sobolev tensorization. Higher-dimensional optimum values are not asserted. No new Lean coverage for this supplement.

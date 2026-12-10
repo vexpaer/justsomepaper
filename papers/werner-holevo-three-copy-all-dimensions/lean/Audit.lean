@@ -387,3 +387,29 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.haar_rank_r_compression_transfer
 #print axioms WHTensorNorm.uniform_gap_tail_monotone
 #print axioms WHTensorNorm.qubit_padding_preserves_27_25
+
+-- v1.36.0–v1.38.0: finite-d purity bounds, two-copy PPT barrier, small-dim exact rates & 14/15-site gap
+#print axioms WHTensorNorm.csw_d_ge4_aux
+#print axioms WHTensorNorm.cswABC_pos_and_order
+#print axioms WHTensorNorm.cswMu_eq_AB_ratio
+#print axioms WHTensorNorm.cswObj_in_row_cone
+#print axioms WHTensorNorm.cswDualU_exact_and_linf
+#print axioms WHTensorNorm.cswMu_strict_improvements
+#print axioms WHTensorNorm.cswSignedS_barrier
+#print axioms WHTensorNorm.multisite_row_cone_duality
+#print axioms WHTensorNorm.cswMu_regime1_d_ge_11
+#print axioms WHTensorNorm.regime1_tail_and_mid_bounds
+#print axioms WHTensorNorm.nonqubit_product_le_nine_eighths
+#print axioms WHTensorNorm.regime2_qutrit_rich_gap
+#print axioms WHTensorNorm.cswInf_single_site_identities
+#print axioms WHTensorNorm.cswInf_all_n_feasible_and_sandwich
+#print axioms WHTensorNorm.cswFinite_primal_barrier
+#print axioms WHTensorNorm.unbounded_tail_compression_mono
+#print axioms WHTensorNorm.gap14_certificates
+#print axioms WHTensorNorm.qutrit_column_convention_corrected
+#print axioms WHTensorNorm.csw_trace_row_identity
+#print axioms WHTensorNorm.small_dim_abs_certificates
+#print axioms WHTensorNorm.small_dim_abs_comparator_optimal
+#print axioms WHTensorNorm.small_dim_primal_witness_all_d
+#print axioms WHTensorNorm.exact_relaxation_rates_d4_d5
+#print axioms WHTensorNorm.gap15_certificates

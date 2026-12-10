@@ -1,25 +1,11 @@
-=== lake clean && lake build ===
-✔ [2/22] Built WHTensorNorm.RatBasic (2.1s)
-✔ [3/22] Built WHTensorNorm.MixedPPTChambers (6.9s)
-✔ [4/22] Built WHTensorNorm.ChannelAndBounds (2.3s)
-✔ [5/22] Built WHTensorNorm.PairedPPTAtlasAndSharpGaps (15s)
-✔ [6/22] Built WHTensorNorm.HigherPowersAndTransfer (4.0s)
-✔ [7/22] Built WHTensorNorm.NetworkAndConcurrence (2.1s)
-✔ [8/22] Built WHTensorNorm.BellThresholdsTwoCoreAndGap13 (2.6s)
-✔ [9/22] Built WHTensorNorm.StructuredAllCopyAndBarriers (3.7s)
-✔ [10/22] Built WHTensorNorm.SupportFlagsAndAME (6.6s)
-✔ [11/22] Built WHTensorNorm.NineteenthPowerAndGraphRank (1.6s)
-✔ [12/22] Built WHTensorNorm.S3Orbits (28s)
-✔ [13/22] Built WHTensorNorm.BernsteinCertificates (847ms)
-✔ [14/22] Built WHTensorNorm.SevenCopyTail (991ms)
-✔ [15/22] Built WHTensorNorm.UnequalFiveSixAndQutritFourth (5.4s)
-✔ [16/22] Built WHTensorNorm.UniformFourthSlicesD456 (3.9s)
-✔ [17/22] Built WHTensorNorm.UnequalOptimizerRigidity (3.3s)
-✔ [18/22] Built WHTensorNorm.MixedDimensionProducts (22s)
-✔ [19/22] Built WHTensorNorm.MixedRigidity (1.3s)
-✔ [20/22] Built WHTensorNorm.MixedFiveSix (6.8s)
-✔ [21/22] Built WHTensorNorm (221ms)
-Build completed successfully (22 jobs).
+=== Lean version ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+=== lake build ===
+✔ [21/25] Built WHTensorNorm.FinitePurityBound (3.0s)
+✔ [22/25] Built WHTensorNorm.TwoCopyPurityBarrier (2.9s)
+✔ [23/25] Built WHTensorNorm.SmallDimPurityAndGap15 (3.3s)
+✔ [24/25] Built WHTensorNorm (224ms)
+Build completed successfully (25 jobs).
 
 === lake env lean Audit.lean ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
@@ -432,3 +418,27 @@ Build completed successfully (22 jobs).
 'WHTensorNorm.haar_rank_r_compression_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.uniform_gap_tail_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.qubit_padding_preserves_27_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.csw_d_ge4_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswABC_pos_and_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswMu_eq_AB_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswObj_in_row_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswDualU_exact_and_linf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswMu_strict_improvements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswSignedS_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.multisite_row_cone_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswMu_regime1_d_ge_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.regime1_tail_and_mid_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.nonqubit_product_le_nine_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.regime2_qutrit_rich_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswInf_single_site_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswInf_all_n_feasible_and_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.cswFinite_primal_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.unbounded_tail_compression_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.gap14_certificates' does not depend on any axioms
+'WHTensorNorm.qutrit_column_convention_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.csw_trace_row_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.small_dim_abs_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.small_dim_abs_comparator_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.small_dim_primal_witness_all_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.exact_relaxation_rates_d4_d5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.gap15_certificates' does not depend on any axioms

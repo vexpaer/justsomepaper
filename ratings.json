@@ -30,21 +30,21 @@
     "papers/isotropic-zero-error-schmidt": {
       "grade": "O",
       "assessment": "provisional",
-      "preliminary_total": 90,
+      "preliminary_total": 95,
       "dimensions": {
         "difficulty": 23,
-        "originality": 23,
-        "importance": 18,
-        "reach": 13,
+        "originality": 25,
+        "importance": 19,
+        "reach": 14,
         "history_attention": 9,
-        "method_innovation": 4
+        "method_innovation": 5
       },
-      "basis": "Exact resolution of Terhal–Horodecki's published two-copy rank-three prediction, with a full unequal-fidelity two-qubit classification. For arbitrary product dimensions and fidelities, matching original quantum kernel necessity and known Fourier-polygon sufficiency determine the full-Schmidt-number threshold, with boundary rigidity and an exact rank-deficiency optimum for weighted Bell moments. The equal-qubit low-rank coherence construction is prior, as is Zhu's numerical refutation. Exact all-copy rank-eight, rank-sixteen, and binary Fourier-dual thresholds are also verified by explicit rational code ensembles.",
-      "total": 90,
+      "basis": "Size-tilted subgroup transport proves the exact zero-error LOCC entanglement cost of isotropic states and regularized exact coherence cost in all dimensions, all finite qubit power-of-two Schmidt thresholds at unequal fidelities, and a dimension-uniform Bell-pair overhead. The PPT-preserving rate and the special earlier coherence bounds are credited. Earlier rank-three and maximal-Schmidt-number thresholds are retained.",
+      "total": 95,
       "gate_checks": {
         "E": true,
         "A": true,
-        "O": "passes provisionally: exact analytic resolution of the foundational two-copy problem plus sharp maximal-Schmidt-number thresholds in all finite isotropic products"
+        "O": "passes provisionally: closes the regularized zero-error coherence and isotropic LOCC cost through an exact finite resource construction"
       },
       "evidence": [
         "https://arxiv.org/abs/quant-ph/9911117",
@@ -53,7 +53,8 @@
         "https://arxiv.org/abs/2311.17047",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/RATING.md",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v1.3.0"
+        "https://arxiv.org/abs/1809.09592",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v2.0.0"
       ],
       "assessment_date": "2026-12-10",
       "assessment_scope": "Analytic mathematical proof with exact supporting arithmetic; mathematical priority provisional, no Lean formalization or external endorsement."

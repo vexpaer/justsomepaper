@@ -32,3 +32,12 @@ import PN6
 
 #print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_scaled_support_residual
 #print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_paired_POVM_from_complement_contraction
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.hasPN6GramTrace_of_factorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyH20_partialTrace
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_partialTrace
+#print axioms PN6ThreeCopySLD.MeasurementBridge.exists_saturating_paired_measurement_of_gram
+#print axioms PN6ThreeCopySLD.MeasurementBridge.aOrbitExpanded
+#print axioms PN6ThreeCopySLD.MeasurementBridge.aRealFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.bOrbitExpanded
+#print axioms PN6ThreeCopySLD.MeasurementBridge.bRealFactorization

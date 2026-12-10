@@ -3,3 +3,4 @@ import AntisymLoccFidelityGap.LoccFidelityGap
 import AntisymLoccFidelityGap.SingleCopySepLocc
 import AntisymLoccFidelityGap.MultiCopyPpt
 import AntisymLoccFidelityGap.OptimalExpectedEntropy
+import AntisymLoccFidelityGap.EndToEndBridges

@@ -1,14 +1,19 @@
-=== Lean Version ===
+=== lean --version ===
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 
 === lake clean && lake build ===
-✔ [2/8] Built AntisymLoccFidelityGap.RatBasic (2.4s)
-✔ [3/8] Built AntisymLoccFidelityGap.LoccFidelityGap (976ms)
-✔ [4/8] Built AntisymLoccFidelityGap.SingleCopySepLocc (835ms)
-✔ [5/8] Built AntisymLoccFidelityGap.MultiCopyPpt (2.9s)
-✔ [6/8] Built AntisymLoccFidelityGap.OptimalExpectedEntropy (1.2s)
-✔ [7/8] Built AntisymLoccFidelityGap (226ms)
-Build completed successfully (8 jobs).
+✔ [2/13] Built AntisymLoccFidelityGap.RatBasic (2.9s)
+✔ [3/13] Built AntisymLoccFidelityGap.LoccFidelityGap (1.2s)
+✔ [4/13] Built AntisymLoccFidelityGap.SingleCopySepLocc (1.2s)
+✔ [5/13] Built AntisymLoccFidelityGap.MultiCopyPpt (3.0s)
+✔ [6/13] Built AntisymLoccFidelityGap.OptimalExpectedEntropy (1.5s)
+✔ [7/13] Built AntisymLoccFidelityGap.EndToEndSepLocc (1.6s)
+✔ [8/13] Built AntisymLoccFidelityGap.EndToEndPptTransform (3.6s)
+✔ [9/13] Built AntisymLoccFidelityGap.EndToEndLoccTree (3.4s)
+✔ [10/13] Built AntisymLoccFidelityGap.EndToEndTwoCopy (9.6s)
+✔ [11/13] Built AntisymLoccFidelityGap.EndToEndBridges (1.1s)
+✔ [12/13] Built AntisymLoccFidelityGap (247ms)
+Build completed successfully (13 jobs).
 
 === lake env lean Audit.lean ===
 'AntisymLoccFidelityGap.LoccFidelityGap.etaParam_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -96,6 +101,78 @@ Build completed successfully (8 jobs).
 'AntisymLoccFidelityGap.OptimalExpectedEntropy.theorem4_adjacent_rank_cpp_achievable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-
-=== Hygiene Check (sorry|admit|native_decide|axiom) ===
-CLEAN: 0 matches
+'AntisymLoccFidelityGap.EndToEndBridges.loccTree_weight_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.loccTree_weight_partition' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.loccTree_barrier_supermartingale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.loccTree_trace_martingale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.loccTree_spectral_markov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.loccTree_trace_markov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.loccTree_infid_ge_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.loccTree_end_to_end_theorem1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.wedge_matrix_frob_and_det' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.schmidt_lt_of_concurrence_sq_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.finite_weighted_cauchy_schwarz' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.finite_jensen_continuation_infidelity' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.corollary1_chitambar_duan_concrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.rank2_kernel_coincidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.concrete_sep_instrument_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.concrete_two_way_locc_povm_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.concrete_sep_locc_expected_entropy_bound' does not depend on any axioms
+'AntisymLoccFidelityGap.EndToEndBridges.ptEval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.ptEval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.ptEval_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.ptEval_invPtEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.ptEval_I_G_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.theorem3_eq5_from_2n_pt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.theorem3_eq6_from_2n_pt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.ratioPlusMinusProd_mul_G_allFalse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.theorem3_eq6_AProd_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.twoCopyCrossing_eq_KThreshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.corollary2_tail_full_pt_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.theorem4_pt_exact_all_sectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.theorem4_bell_factor_lift' does not depend on any axioms
+'AntisymLoccFidelityGap.EndToEndBridges.lemma5_global_piecewise_linear_concave' depends on axioms: [propext, Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.lemma5_s_strictly_increasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AntisymLoccFidelityGap.EndToEndBridges.antisym_locc_fidelity_gap_end_to_end_master' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

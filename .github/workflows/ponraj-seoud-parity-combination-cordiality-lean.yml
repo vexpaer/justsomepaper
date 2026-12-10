@@ -69,7 +69,7 @@ jobs:
           for theorem in required:
               assert theorem in output, f"Missing axiom audit for {theorem}"
           assert "sorryAx" not in output, "Unexpected sorryAx dependency"
-          for block in re.findall(r"depends on axioms: \\[([^\\]]*)\\]", output):
+          for block in re.findall(r"depends on axioms: \[([^\]]*)\]", output):
               axioms = {x.strip() for x in block.split(",") if x.strip()}
               assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, axioms
           PY

@@ -265,15 +265,17 @@ theorem covariance_eq_bound {M : ℕ}
   intro i j
   have hterm : ∀ m : Fin M,
       estimatorPositive u m i * estimatorPositive u m j *
-          outcomeProbability v m +
+          (@outcomeProbability M v m) +
         estimatorNegative u m i * estimatorNegative u m j *
-          outcomeProbability v m =
+          (@outcomeProbability M v m) =
         (20 / 57 : ℝ)^2 * (1 / 64 : ℝ) *
           (u m i * u m j * supportNormSq v m) := by
     intro m
     simp [estimatorPositive, estimatorNegative, outcomeProbability]
     ring
-  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
+  change ∀ i j, (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
+    (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at hGram
+  rw [Finset.sum_congr rfl (fun m hm => hterm m), ← Finset.mul_sum]
   rw [hGram i j]
   by_cases hij : i = j
   · simp [hij]
@@ -309,20 +311,20 @@ theorem rescaling_preserves_gram_trace {M : ℕ}
     unfold supportNormSq rescaleV
     simp_rw [mul_pow]
     rw [← Finset.mul_sum]
-  have hterm : ∀ m : Fin M,
-      rescaleU t u m i * rescaleU t u m j *
-        supportNormSq (rescaleV t v) m =
-      u m i * u m j * supportNormSq v m := by
-    intro m
-    unfold rescaleU
-    rw [hnorm m]
-    field_simp [ht]
-    ring
   constructor
   · intro h
     change ∀ i j, (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
       (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at h
     intro i j
+    have hterm : ∀ m : Fin M,
+        rescaleU t u m i * rescaleU t u m j *
+          supportNormSq (rescaleV t v) m =
+        u m i * u m j * supportNormSq v m := by
+      intro m
+      unfold rescaleU
+      rw [hnorm m]
+      field_simp [ht]
+      ring
     calc
       (∑ m : Fin M, rescaleU t u m i * rescaleU t u m j *
           supportNormSq (rescaleV t v) m)
@@ -336,6 +338,15 @@ theorem rescaling_preserves_gram_trace {M : ℕ}
       supportNormSq (rescaleV t v) m) =
       (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at h
     intro i j
+    have hterm : ∀ m : Fin M,
+        rescaleU t u m i * rescaleU t u m j *
+          supportNormSq (rescaleV t v) m =
+        u m i * u m j * supportNormSq v m := by
+      intro m
+      unfold rescaleU
+      rw [hnorm m]
+      field_simp [ht]
+      ring
     calc
       (∑ m : Fin M, u m i * u m j * supportNormSq v m)
           = ∑ m : Fin M, rescaleU t u m i * rescaleU t u m j *

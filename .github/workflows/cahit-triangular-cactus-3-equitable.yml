@@ -21,12 +21,16 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Extract Lean source archive
+        run: |
+          set -euo pipefail
+          unzip -q papers/cahit-triangular-cactus-3-equitable/lean-source.zip -d papers/cahit-triangular-cactus-3-equitable/lean
       - name: Install Lean 4.36.0
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build Lean project and audit main theorem
-        working-directory: papers/cahit-triangular-cactus-3-equitable/lean
+        working-directory: papers/cahit-triangular-cactus-3-equitable/lean/CahitTriangularCactusLean
         run: |
           set -euo pipefail
           lean --version

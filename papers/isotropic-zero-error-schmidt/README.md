@@ -1,6 +1,6 @@
 # Exact zero-error entanglement cost of isotropic states
 
-**Ximing Wang · v2.6.0 · 2026-12-10**
+**Ximing Wang · v2.7.0 · 2026-12-10**
 
 - **Every dimension and fidelity:** the regularized cost of exact LOCC preparation is \(\log_2\max\{1,dF\}\). The same formula was previously known for PPT-preserving operations. The separate vanishing-error cost is not addressed by this theorem.
 - **Finite qubit products with unequal fidelities:** the exact whole-Bell-pair cost is \(\lceil\sum_i\log_2\max\{1,2F_i\}\rceil\). The construction also gives exact tests at divisible budgets, and at most one extra Bell pair over the rounded lower bound for arbitrary mixed dimensions.
@@ -14,6 +14,7 @@
 - **Every block length, three-quarter rank:** for \(n\ge2\) equal qubit factors, the exact threshold at Schmidt number \(3\cdot2^{n-2}\) is \(F_n=(1+t_n)^{-1}\), where \(\sqrt{2O_n(t_n)}+\sqrt{E_n(t_n)}=1\) for the odd and nonidentity even binomial moments. All minimal-rank boundary ensembles have the same Schmidt spectrum. The first new case has \(F_3\approx0.901579069978\) at rank six. This analytic section is not Lean-formalized; run the supporting rational checks with `python3 verify_parity_threshold.py`.
 - **Next to full rank:** at \(2^n-2\), the root of \(\sum_{j=1}^{n-1}\sqrt{\binom nj\binom{n-1}j}\,r^j=1\) gives the fidelity threshold to every algebraic order. The residual gap has matching superexponentially small upper and lower orders; finite thresholds are bracketed, not claimed exact.
 - **Unequal qubit fidelities:** the exact three-quarter threshold holds on an open neighborhood of equal slopes at every \(n\ge3\). For \(n=3\), three two-site shadow inequalities characterize exactly when the parity bound is sharp; a second witness gives the exact rank-six threshold on the entire odds-ratio slice \(1:1:c\), \(0<c\le1\). These additions are analytic and not Lean-formalized; the rational finite checks are in `verify_penultimate.py`.
+- **Arbitrary three-factor rank six:** the exact criterion for any three qubit isotropic fidelities is a fixed convex program over twelve Pauli profiles. The proof couples a constructive ensemble to a converse covering arbitrary quantum kernels. The boundary has Schmidt number six. Includes six rational asymmetric brackets and explicit scalar phases for both ways two fidelities can agree. This does not classify ranks three and five, and the new proof is not Lean-formalized. Run the vertex census and endpoint checks with `python3 verify_general_rank_six.py`.
 - Earlier results include the exact two-copy rank-three threshold \((2+\sqrt2)/4\), the full-Schmidt-number transition in arbitrary isotropic products, and a strict gap between coherence and Schmidt-number thresholds at rank 3 for three qubit copies. Finite intermediate ranks are not generally classified.
 
 [Paper](isotropic-zero-error-schmidt.pdf) · [TeX](isotropic-zero-error-schmidt.tex) · [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)

@@ -1,5 +1,11 @@
 # Priority and scope (2026-12-10)
 
+## v2.7.0: arbitrary three-factor rank-six criterion
+
+- [Terhal–Horodecki (2000)](https://arxiv.org/abs/quant-ph/9911117) introduced the tensor-copy Schmidt-number question, the general joint Bell-fidelity necessary condition, and a two-copy result. [Yue–Chitambar](https://arxiv.org/abs/1808.10516) relate finite Schmidt number to exact resource costs and exhibit nonmultiplicativity, but do not give the arbitrary three-product rank-six criterion.
+- [Rains](https://arxiv.org/abs/quant-ph/9611001) and [Wyderka–Gühne](https://arxiv.org/abs/1905.06928) provide the shadow and sector-length framework. The proof does not claim that the true kernel moment body is a stabilizer hull: a larger rational outer polytope is certified, and its extra vertices are shown to be irrelevant to the optimizing direction for product targets. The profile program, support lemma, and exact attainment supply the new rank test.
+- Checked searches for unequal three-qubit isotropic products, rank six, weighted kernel/Pauli sectors and tensor Schmidt numbers. The [Gershuni staircase](https://github.com/elazarg/rank-r/blob/main/paper/derivation-schmidt-staircase.tex) concerns a different affine white-noise family. Earlier project versions cover the equal-fidelity slice and one two-equal family. No matching general criterion found among checked primary sources; priority is provisional. This is a complete test for one rank, not all three-copy ranks or arbitrary lengths and ranks. No new Lean claim.
+
 ## v2.6.0: penultimate-rank asymptotics and heterogeneous parity
 
 - [Terhal–Horodecki (2000)](https://arxiv.org/abs/quant-ph/9911117) formulated the tensor-copy Schmidt-number problem and gave the joint Bell-fidelity test and a two-copy result. The exact transition to rank D−1 and the equal-qubit three-quarter slice were already in this project. The D−2 theorem is different: its explicit two-hole reference root has a residual gap with matching superexponential orders. It is not an exact finite D−2 formula.

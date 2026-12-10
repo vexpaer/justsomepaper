@@ -47,7 +47,10 @@ with a rigid Schmidt spectrum at the boundary. We extend the parity
 threshold to nearby heterogeneous products and characterize when it is
 sharp for three unequal qubit factors, and determine the exact rank-six threshold on every ray with two equal larger odds. At rank \(2^n-2\), an explicit
 root determines the threshold to all algebraic orders, and the remaining
-superexponentially small gap is bounded on both sides.
+superexponentially small gap is bounded on both sides. For all three-factor
+qubit isotropic products we obtain an exact rank-six criterion over
+twelve fixed Pauli profiles, with constructive attainment and a
+converse over arbitrary quantum kernels.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -2145,6 +2148,332 @@ by strictness of the inequalities and continuity near the endpoints.
 The rational replay implements only these finite checks.
 The proof of the asymptotic result does not depend on them.
 
+\section{An exact rank-six test for three arbitrary qubit fidelities}
+\label{sec:general-rank6}
+
+We now remove the symmetry and near-equality restrictions from the
+three-copy rank-six threshold. The criterion is not a closed
+single radical; it is one fixed finite-dimensional convex
+optimization over twelve explicit profiles.
+
+Use \(a,b,c\) for the three singleton masks, \(d=abc\) for the
+full mask, and \(ab,ac,bc\) for the even masks. For an unordered
+pair of distinct odd masks \(S,T\), define the \emph{edge profile}
+as the count vector of the three masks \(S,T,S\mathbin{\triangle}T\).
+For each even mask \(R\ne\varnothing\), the \emph{loop profile}
+counts \(d,d,R\), and the \emph{Bell profile} counts \(R,R,R\).
+There are six, three, and three such profiles respectively.
+Let \(\mathcal H\) be their convex hull in the seven nonempty
+mask coordinates.
+
+\begin{theorem}[Arbitrary three-factor rank-six criterion]
+\label{thm:rank6-general}
+For \(1/2<F_i<1\), put \(t_i=(1-F_i)/F_i\) and
+\(t_U=\prod_{i\in U}t_i\). Define
+\begin{equation}
+ {\cal B}(\mathbf t)=\max_{A\in\mathcal H}
+                  \sum_{\varnothing\ne U\subseteq[3]}
+                  \sqrt{t_U A_U}.
+ \label{eq:rank6-general-B}
+\end{equation}
+Then
+\[
+ \SN\!\left(\rho_2(F_1)\otimes\rho_2(F_2)\otimes\rho_2(F_3)\right)
+   \ \le 6
+   \quad\Longleftrightarrow\quad {\cal B}(\mathbf t)\ \ge 1 .
+\]
+On the surface \({\cal B}=1\) the Schmidt number is exactly six.
+The theorem determines this entire rank slice, not ranks three
+or five. The formula is a second-order cone program: write \(A\)
+as a convex combination of the twelve columns, and maximize
+\(\sum_U z_U\) with \(z_U\ge0,\ z_U^2\le t_U A_U\).
+\end{theorem}
+
+If a factor is separable the rank-six bound is automatic
+(the two other factors have total local dimension four).
+If one factor is exactly Bell, its fixed pure support multiplies
+the Schmidt number of the other two by two.
+For two remaining entangled factors, the rank-six bound is then
+the two-copy rank-three criterion, equivalently
+\((1+\sqrt{t_j})(1+\sqrt{t_k})\ge2\);
+two or three Bell factors are handled by the same pure-support
+rule. In the formula at a single zero odds with the other two in
+\([0,1]\), the projected hull is dominated componentwise by the
+segment between \((1,1,1)\) and \((0,0,3)\) in the surviving
+coordinates \(j,k,jk\). The segment maximum is at \((1,1,1)\),
+since for \(u,v\in[0,1]\) the left derivative at
+\(\lambda=1\) of
+\(\sqrt{\lambda}(u+v)+\sqrt{3-2\lambda}\,uv\)
+is \((u+v)/2-uv\ge0\), and the function is concave.
+This agrees with the pure-support endpoint criterion.
+
+\subsection*{A small outer polytope for general kernels}
+Let \(P\) be a rank-two projection on three qubits, and write
+\(A_U=2\|\Pi_U P\|_2^2\), the sum of squared Pauli
+expectations of \(P/2\) on exact mask \(U\).
+Let \(E=A_{ab}+A_{ac}+A_{bc}\). We use the following valid
+constraints, with \(\{i,j,k\}=\{a,b,c\}\):
+\begin{align}
+ A_U&\ge0,\qquad \sum_{U\ne\varnothing} A_U=3,\qquad E\ge1, \label{eq:rank6-outer0}\\
+ A_i&\le A_j+A_k+A_{jk}, \qquad E+2A_i\le3, \label{eq:rank6-outer1}\\
+ 2A_i+2A_j+E-2A_{ij}&\le3. \label{eq:rank6-outer2}
+\end{align}
+The first line follows by purity and the zeroth shadow inequality:
+\(\Tr(P\widetilde P)=E-1\ge0\).
+For the first inequality in \eqref{eq:rank6-outer1},
+purify \(P/2\) with a maximally mixed reference qubit.
+Equality of complementary two-qubit purities gives
+\(A_i+A_{i,\mathrm{ref}}=A_j+A_k+A_{jk}\), where the
+reference singleton length is zero.
+For the second, orient the Bloch vector at \(i\) along \(Z\) with
+length \(s\), so \(A_i=s^2\). Take orthonormal columns in
+the range of \(P\) in the form \(|0\rangle u_\ell+|1\rangle v_\ell\),
+\(\ell=1,2\), in a real basis for the two-qubit spin flip
+on the other sites. Such a basis exists because the two-site
+antiunitary squares to the identity. The three-qubit spin
+flip pairs the columns via the skew bilinear form
+\(u_1^{\mathsf T}v_2-u_2^{\mathsf T}v_1\). Thus
+\[
+ E-1=2|u_1^{\mathsf T}v_2-u_2^{\mathsf T}v_1|^2
+ \le 2\big(\|u_1\|^2+\|u_2\|^2\big)
+       \big(\|v_1\|^2+\|v_2\|^2\big)=2(1-s^2).
+\]
+For \eqref{eq:rank6-outer2}, under \((P/2)^{\otimes2}\) the
+probabilities of the antisymmetric outcome on slots \(i,j\)
+and on all slots are respectively
+\((1-A_i-A_j+A_{ij})/16\) and \((E-1)/32\).
+The joint probability for all three antisymmetric outcomes
+cannot exceed the two-slot probability. These are the ordinary
+local-swap shadow identities \cite{RainsShadow,WGsectors}.
+
+The bounded polytope of \eqref{eq:rank6-outer0}--\eqref{eq:rank6-outer2}
+has the following 18 vertices: the twelve listed profiles and,
+for each \(\{i,j,k\}=\{a,b,c\}\), the vector counting
+\(d,R=ij\) once each and \(k,i\) half each, with both choices
+of \(i\) from the pair \(ij\).
+The latter six are outer vertices, not claimed to be physical kernels.
+For completeness, this vertex enumeration is a finite rational check.
+Eliminate \(A_d=3-\sum_{U\ne d}A_U\).
+In the remaining six-dimensional affine space there are 17 listed
+half-spaces (seven coordinate bounds, one on \(E\), six from
+\eqref{eq:rank6-outer1}, three from \eqref{eq:rank6-outer2}).
+The polytope is full dimensional, as the mean of the listed
+twelve profiles has strict slack in each inequality.
+At any vertex choose six independent tight rows.
+The following pseudocode computes the list exactly (the accompanying
+\texttt{verify\_general\_rank\_six.py} implements the same check).
+\begin{verbatim}
+vertices = empty set
+for each 6-element subset J of the 17 rows:
+    solve G[J] x = b[J] by exact elimination
+    if nonsingular and G x <= b:
+        add (x, 3-sum(x)) to vertices
+\end{verbatim}
+The 12,376 row selections give six edge, three loop, three Bell,
+and six half-integral vertices. This outer list does not assert
+that general projection moments lie in the stabilizer hull
+\(\mathcal H\).
+
+\subsection*{Why the extra vertices never matter for product odds}
+Let \(A^\star\) maximize \eqref{eq:rank6-general-B}, and put
+\(g_U=\sqrt{t_U/A^\star_U}\).
+All coordinates of \(A^\star\) are positive:
+a small move toward the mean of the twelve profiles increases
+any missing-coordinate contribution by a positive multiple of
+the square root of the step, while the other changes are linear.
+The first order condition on the hull says
+\[
+ g\cdot A\le H={\cal B}(\mathbf t)
+       =g\cdot A^\star,\qquad A\in\mathcal H .
+\]
+Every profile used with positive probability in a decomposition
+of \(A^\star\) has score \(H\). We show that
+\(g_d\le\min(g_a,g_b,g_c)\).
+
+Suppose instead that \(g_d>g_i\); order the other two singletons
+so \(g_j\ge g_k\). The edge \((i,k)\) has strictly smaller
+score than \((j,d)\) of the same color \(ik\), so it is not used.
+By \(t_d\le t_i\) the hypothesis implies
+\(A^\star_i>A^\star_d\). Hence \((i,j)\) must be used,
+as the only other possible edge for \(i\) is \((i,d)\).
+If the Bell profile at \(ik\) were used, then \(g_{ik}=H/3\).
+Since \(g_{ij}\le H/3\) by the Bell bound at \(ij\), the active
+edge \((i,j)\) would give \(g_i+g_j\ge2H/3\).
+The edge \((j,d)\) would then have score greater than \(H\),
+a contradiction. Thus the mass at \(ik\) uses only \((j,d)\)
+or the loop at \(ik\). If \((j,d)\) is used, comparison with
+\((i,j)\) gives \(g_{ij}>g_{ik}\), since \(g_d>g_i\).
+If only the loop is used then \(g_d\ge g_j\)
+by its score against \((j,d)\), and again \(g_{ij}>g_{ik}\).
+Consequently
+\[
+ \frac{A^\star_{ij}}{A^\star_{ik}}
+ =\frac{t_j}{t_k}\left(\frac{g_{ik}}{g_{ij}}\right)^2
+ <\frac{t_j}{t_k}.
+\]
+The mass at \(ik\) contributes at least \(A^\star_{ik}\)
+to \(d\), and the \((i,d)\) contribution cancels in
+\(A^\star_i-A^\star_d\). Thus
+\(A^\star_i-A^\star_d\le A^\star_{ij}-A^\star_{ik}\),
+and \(A^\star_d\ge A^\star_{ik}\).
+These inequalities give \(A^\star_i/A^\star_d<t_j/t_k
+\le t_i/t_d\), because \(t_j\le1\), in contradiction
+to \(g_d>g_i\).
+
+Consider any half-integral extra profile with counts
+\(1\) at \(d,ij\) and \(1/2\) at \(k,i\).
+If \(g_i\le g_k\), its score is no larger than that
+of \((k,d)\). If \(g_i>g_k\), its score is no larger
+than that of \((i,j)\), because \(g_j\ge g_d\).
+All outer vertices therefore have score at most \(H\).
+
+\subsection*{Converse and attaining ensemble}
+For a unit coefficient matrix \(X\) with rank at most six, select
+a rank-two right-kernel projection \(P\). Weighted cancellation
+as in \eqref{eq:pen-witness} now gives
+\[
+ p_{\varnothing}(X)
+ \ \le\ \left(\sum_U g_U A_U(P)\right)
+                 \left(\sum_U p_U(X)/g_U\right)
+ \ \le\ H\sum_U p_U(X)/g_U
+\]
+with nonempty summation masks. In the product target
+\(p_U=p_{\varnothing}t_U\), and \(\sum_U t_U/g_U=H\).
+After mixing, \(1\le H^2\) is therefore necessary.
+
+Each of the twelve true profiles is realized by a rank-two
+stabilizer projection \(P=(I+S)(I+T)/4\) with \(S,T\)
+commuting independent Hermitian Pauli strings.
+For edges take diagonal odd masks;
+for a loop at \(ij\) take \(X_iX_jX_k\) and \(Y_iY_jX_k\);
+for the Bell profile take \(X_iX_j\) and \(Z_iZ_j\).
+In each case all three signed strings \(S,T,ST\) are \(+1\)
+on the range of \(P\), including the sign in the matrix product.
+At \(H=1\), use active profiles in a decomposition of \(A^\star\).
+For each, the unnormalized matrix
+\[
+ X_P=I/\sqrt8-\sqrt2\sum_{U\ne\varnothing}g_U\Pi_U P
+\]
+annihilates \(P\), since the weighted sum on the right is
+\((g\cdot A(P))/4=1/4\) on its range, and has identity amplitude
+one. Its nonempty mass ratios are \(g_U^2A_U(P)\).
+Mix these unnormalized density matrices with the profile
+probabilities multiplied by the target \(p_{\varnothing}\).
+The resulting trace is one by the matched ratios, which are
+\(g_U^2 A^\star_U=t_U\). Independent local twirls give exactly
+the target state. Along a ray of positive odds, \({\cal B}\)
+strictly increases from zero, and some singleton equal to one
+already implies \({\cal B}>1\) as one can use an edge at that
+singleton. Therefore all targets with \({\cal B}>1\) follow
+from the boundary by local noise.
+
+Finally, any seed in a rank-\(\le6\) realization of a boundary
+product must saturate both inequalities of the converse.
+Its identity overlap is nonzero, since otherwise the positive
+weighted sum on the right could not vanish.
+Equality in weighted Cauchy--Schwarz determines the nonconstant
+part of \(X\) as a fixed nonzero scalar times
+\(\sum g_U\Pi_U P\); the scalar is fixed by its identity
+overlap and the saturation \(g\cdot A(P)=1\).
+As \(g_U>0\) and the scalar part of \(P\) is fixed,
+this determines \(P\) uniquely. A smaller rank would give
+more than one rank-two right-kernel projection. Hence the
+boundary has Schmidt number six.
+
+For example, on the odds ray \(t=s(1,4/5,1/3)\),
+a primal and a dual rational certificate give
+\(0.15586239<s_{\rm crit}<0.15586260\).
+The archive has six fully asymmetric examples; the finite
+vertex enumeration is exact and does not use those numerical
+candidate searches.
+
+\subsection*{Explicit scalar phases when the two smaller odds agree}
+For \(t=(x,y,y)\), \(0<y\le x\), the convex test has a
+three-phase scalar evaluation. Let
+\(y_L=\sqrt{10/9}-1\) and \(c_L=4y_L\).
+Let \(c_H\) be the unique slope \(c=y/x\) at which the parity
+root has \(c=(1-3y^2)/(1+y^2)\), and let \(y_H\) be its smaller
+odds. In the range \(c\ge c_H\) the parity root is exact:
+the two nonautomatic inequalities in \eqref{eq:hetero-triple}
+both give this condition. At the parity root \(y\) increases
+strictly with \(c\), since at fixed \(y\) the radical is
+strictly decreasing in \(c\) when \(x=y/c\).
+The parity condition hence has one transition from false to true.
+
+For \(c_L\le c\le c_H\), take \(y\in[y_L,y_H]\) and
+choose \(v\in[v_0,1]\) with \(v_0=\sqrt{2y/(1-y^2)}\) by
+\[
+\begin{aligned}
+ &u=(2y/v^2+y^2)^{-1/2},\qquad w=(1+u)/2,\qquad
+ z=v+w-1,\qquad L=v+3w-1,\\
+ &x=\frac{w^{-2}-y/z^2}{v^{-2}-y},\qquad
+ L^2(2xy/v^2+y^2/z^2)=1 .
+\end{aligned}
+\]
+At \(v_0\), \(w=1\), \(x=y(1+y^2)/(1-3y^2)\); the left
+side of the last equation is strictly increasing in \(y\)
+on this interval and equals one at \(y_H\), by the parity root.
+Indeed, there it is
+\((2+v_0)^2y(3-y^2)(1-y^2)/(2(1-3y^2))\),
+with \(y\le1/6\).
+At \(v=1\) it is \(9(2y+y^2)\ge1\).
+The first endpoint expression is less than one at \(y=y_L\)
+(for example use \(y_L<0.06\)), so \(y_L<y_H\).
+For fixed \(y\), \(L/w=3+(v-1)/w\) increases and
+\(L/z=1+2w/z\) decreases with \(v\).
+Writing \(A=L/w,\ B=L/z\), the left side is
+\[
+ 2yA^2-y^2B^2+
+ \frac{2y^2v^2}{1-yv^2}(A^2-yB^2).
+\]
+Here \(z/w\) increases from \(v_0>\sqrt y\); hence the
+expression is strictly increasing. The root is unique and
+continuous, and \(c=y/x\) covers the interval by continuity
+and the two endpoints (at \(v=1,y=y_L\), \(w=z=2,x=1/4\)).
+Also \(x\ge x(v_0)>y\) since \(v/w\) and \(z/w\) increase
+with \(v\), and \(x\le1/w^2\le1/z^2\) by \(v\le1,z\le w\).
+
+To check exactness, use the weights of
+\eqref{eq:hetero-twoequal-witness} with two pair inequalities
+active: \(y_a=-2h-k,\ y_b=y_c=-h,\ y_d=0\),
+\(y_{ab}=y_{ac}=1-z+h,\ y_{bc}=1-z\), where here
+\(h=w-1,\ k=0\). These \(y_U\) denote inverse-weight parameters,
+not the common odds \(y\). Equation~\eqref{eq:rank6-outer2}
+gives \(S_{ab},S_{ac}\ge(E-1)/2\), where
+\(S_{ij}=1-A_i-A_j+A_{ij}\). With \(A_a\le1\),
+\[
+ \sum_U y_U A_U=(1-z)E+h(S_{ab}+S_{ac}-2)-kA_a
+       \ge 1-z-2h-k
+\]
+provided \(1-z+h\ge0,\ h,k\ge0\).
+This yields the same Cauchy--Schwarz witness with
+\(M=2-(1-z-2h-k)/2,\ \lambda=1-1/(2M)\).
+The tight diagonal seeds on edges \(ab,ac,ad,bc\)
+have relative magnitudes \(u,w,w,1\) on the odd masks,
+and \(v,v,z\) on the even masks, all divided by \(L=2M-1\).
+Take probabilities \(m=L^2xy/v^2\) for each of \(ab,ac\),
+\(d_0=L^2xy^2\) for \(ad\), and \(L^2 y^2/z^2-d_0\)
+for \(bc\). They are nonnegative and sum to one by the
+displayed equations for \(x,v\). The odd counts at \(a\),
+\(b,c\), and \(d\) are respectively \(L^2x/u^2,\ L^2y/w^2\),
+and \(d_0\), so all ratios match. The unnormalized mixture
+construction applies as before. The witness excludes every
+smaller scale on the same ray; hence any solution for that
+\(c\) gives the same threshold.
+
+Finally, for \(0<c\le c_L\), set \(q\in[1/2,1)\),
+\[
+ x=q^2,\quad y=\sqrt{1+u^{-2}}-1,\quad
+ u=(1+q)/(1-q),\quad w=z=1/q,\quad v=1,\quad
+ L=u/q.
+\]
+The ratio \(y/x\) decreases strictly from \(c_L\) to zero.
+Use \(h=w-1,\ k=u-2w+1\ge0\); here \(1-z+h=0\).
+Only edges \(ab,ac,ad\) are needed, with probabilities
+\(L^2xy,L^2xy,L^2xy^2\). They sum to one, saturate the
+additional local constraint \(A_a=1\), and match all target
+ratios. This gives the remaining phase, with the two formulas
+agreeing at \(c_L\).
 \begin{thebibliography}{99}
 \bibitem{WGsectors} N. Wyderka and O. G\"uhne, \emph{Characterizing quantum states via sector lengths}, J. Phys. A 53, 345302 (2020), \href{https://arxiv.org/abs/1905.06928}{arXiv:1905.06928}.
 \bibitem{ESfull} C. Eltschka and J. Siewert, \emph{Maximum \(N\)-body correlations do not in general imply genuine multipartite entanglement}, Quantum 4, 229 (2020), \href{https://quantum-journal.org/papers/q-2020-02-10-229/}{doi:10.22331/q-2020-02-10-229}.

@@ -1,5 +1,11 @@
 # Priority and scope (2026-12-10)
 
+## v2.8.0: all-length factor-width-five threshold
+
+- [Terhal–Horodecki](https://arxiv.org/abs/quant-ph/9911117) give the Schmidt-number framework, the joint Bell-fidelity obstruction and a two-copy isotropic example. [Yue–Chitambar](https://arxiv.org/abs/1808.10516) connect Schmidt/coherence number to exact resource costs and give tensor-power nonmultiplicativity. The new fixed-five threshold is strictly below the joint-fidelity ceiling and is not implied by the known rank-two or power-of-two results.
+- [Chin](https://arxiv.org/abs/1702.03219) and [Ringbauer et al.](https://doi.org/10.1103/PhysRevX.8.041007) develop coherence number and its witnesses; they do not give this all-length five-sparse cutoff. [Rains](https://arxiv.org/abs/quant-ph/9611001) and [Wyderka–Gühne](https://arxiv.org/abs/1905.06928) provide Pauli/shadow tools, not the sharpened three-dimensional projection envelope used for the separate Schmidt-rank brackets.
+- Searches of preprints, journal papers and public code did not locate the fixed-five parity formula, the distance-resolved five-word ensemble, or the exceptional three-copy algebraic cutoff. Priority is provisional. The new exclusion is for factor width (coherence number), not unrestricted Schmidt number; the quantum rank-three and rank-five cutoffs remain bracketed. The finite arithmetic checks are exact and reproducible, not Lean.
+
 ## v2.7.0: arbitrary three-factor rank-six criterion
 
 - [Terhal–Horodecki (2000)](https://arxiv.org/abs/quant-ph/9911117) introduced the tensor-copy Schmidt-number question, the general joint Bell-fidelity necessary condition, and a two-copy result. [Yue–Chitambar](https://arxiv.org/abs/1808.10516) relate finite Schmidt number to exact resource costs and exhibit nonmultiplicativity, but do not give the arbitrary three-product rank-six criterion.

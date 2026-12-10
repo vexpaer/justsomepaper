@@ -51,6 +51,11 @@ superexponentially small gap is bounded on both sides. For all three-factor
 qubit isotropic products we obtain an exact rank-six criterion over
 twelve fixed Pauli profiles, with constructive attainment and a
 converse over arbitrary quantum kernels.
+We also give the exact factor-width-five threshold at every block
+length: a parity formula for four or more copies and a distinct
+algebraic endpoint for three copies. The unrestricted quantum
+rank-three and rank-five thresholds for three copies are bracketed,
+not classified by that formula.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -2474,6 +2479,342 @@ Only edges \(ab,ac,ad\) are needed, with probabilities
 additional local constraint \(A_a=1\), and match all target
 ratios. This gives the remaining phase, with the two formulas
 agreeing at \(c_L\).
+\section{The exact five-sparse threshold at every tensor length}
+\label{sec:rank-five-all}
+For \(n\ge 3\) write
+\[
+ m_j=\binom nj r^j,\qquad
+ E=\tfrac{(1+r)^n+(1-r)^n}{2}-1,\qquad
+ O=\tfrac{(1+r)^n-(1-r)^n}{2}.
+\]
+These are the Hamming distance masses of
+\(\omega_r^{\otimes n}\), with \(E,O\) summing respectively the
+positive even and the odd distances. Factor width at most five means
+a convex decomposition into pure vectors supported on at most five
+computational words.
+
+\begin{theorem}[All-length factor-width-five threshold]\label{thm:rank-five-all}
+For every \(n\ge4\), there is a unique \(r_{n,5}\) with
+\(3/2<E<8/5\) and
+\[
+ O^2=24(2-E)(E-1).
+\]
+The matrix \(\omega_r^{\otimes n}\) has factor width at most five if
+and only if \(0\le r\le r_{n,5}\). Its factor width at the endpoint
+is five, and, as \(n\to\infty\),
+\[
+ (5^{1/n}-1)-r_{n,5}\sim\frac{(\ln5)^4}{96n^3}.
+\]
+For \(n=3\) the exact endpoint is the different algebraic number in
+Theorem~\ref{thm:rank-five-three}. For \(n\le2\) the condition is
+automatic. For the isotropic product with \(F=(1+r)/2\), the
+five-sparse construction proves Schmidt number at most five within
+the interval, and exactly five at its endpoint. The exclusion above
+the endpoint is a coherence result, not an unrestricted Schmidt
+number bound.
+\end{theorem}
+
+\begin{proof}
+Put \(r_g=5^{1/n}-1\). When \(E=3/2\), the binomial lower bound
+\(E\ge \binom n2 r^2\) gives \(nr^2\le 3/(n-1)\le1\).
+Thus \((1-r^2)^n\ge(1-1/n)^n\ge(3/4)^4>1/4\) and
+\(O^2=(E+1)^2-(1-r^2)^n<6\).
+At \(r_g\), write \(z=(1-r_g)^n<1/5\). Then
+\(E=(3+z)/2\) and \(O^2-24(2-E)(E-1)=(1-5z)^2/4>0\).
+The difference is strictly increasing for \(E\ge3/2\);
+this gives the stated root with \(r_{n,5}<r_g\).
+
+At the root set \(p=2-E\in(2/5,1/2)\), and use positive
+amplitudes \(a=\sqrt{p/2}\) on two even words and
+\(b=\sqrt{(1-p)/3}\) on three odd words. Their parity masses are
+\(E=2-p,\ O=2\sqrt{6p(1-p)}\). To witness optimality choose an
+adjacency matrix with coefficient one on odd distances and
+\(v=\sqrt6(1-2p)/\sqrt{p(1-p)}\in(0,1)\) on nonzero even
+distances. On five words with parity counts \(k,5-k\), its
+largest eigenvalue, for \(1\le k\le4\), is
+\[
+ \tfrac12\bigl(3v+\sqrt{25v^2+4(1-v^2)k(5-k)}\bigr).
+\]
+This follows by restricting to vectors constant in each parity
+class; the other eigenvalues are \(-v\). The all-one-parity
+value \(4v\) is no larger. The maximum occurs at counts two and
+three. Maximizing \(v(2-p)+2\sqrt{6p(1-p)}\) on this split
+gives precisely the claimed \(p\) by the derivative and strict
+concavity. Smaller supports are principal compressions of
+five-word supports. Thus the linear expression \(vE+O\)
+separates the product from the five-sparse cone at every larger
+\(r\).
+
+We give a matching decomposition. Write
+\(c=2ab=O/6,\ d=2b^2,\ e=2a^2=p\).
+For each length \(j\ge5\), take the four words of a two-dimensional
+square and one extra odd word. The extra word agrees with a
+corner on the two square coordinates and differs from all four
+words on \(j-2\) other positions. Its distance list to the square
+is \(j,j-1,j-1,j-2\).
+The distances \(j,j-2\) each have coefficient \(h_j=c\) for odd
+\(j\), and \(h_j=d\) for even \(j\); the two middle ones have
+coefficient \(h_{j-1}\). The square contributes \(4c\) to
+distance one and \(d+e\) to distance two.
+Descending from \(j=n\) to \(5\), take probability \(s_j\) equal
+to the remaining mass at \(j\) divided by \(h_j\). These
+probabilities are nonnegative and \(s_j\le m_j/h_j\):
+at each step, prior consumption at \(j\) is at most
+\[
+ 2(h_{j+1}/h_j)m_{j+1}+m_{j+2}.
+\]
+This is strictly below \(m_j\) for \(j\ge4\) when \(m_j>0\).
+Indeed \(h_{j+1}/h_j\le\sqrt{3/2}<49/40\); for \(n\ge9\) use
+\(nr\le 9(5^{1/9}-1)<9/5\) and the two binomial ratios, giving
+relative consumption at most
+\(2(49/40)(9/5)/5+(9/5)^2/30<1\).
+For \(4\le n\le8\) use \(nr<2\) and
+\(r(n-j)\le1\) for \(j\ge4\); the same estimate with \(1\)
+in place of \(9/5\) works.
+
+Put \(W=1-\sum_{j\ge5}s_j\).
+After the descending construction, normalize the remaining third
+and fourth distance masses by \(c\) and \(d+e\), respectively, to
+obtain
+\[
+ X'=m_3/c-s_5,\qquad
+ Y'=\bigl(m_4-2d s_5-d s_6\bigr)/(d+e).
+\]
+Terms with unavailable \(j\) are zero. There are three small
+five-word seeds with normalized profiles \((1,0),(5,0),(3,1)\):
+as four-bit integers, use
+\((0,3;1,2,4)\), \((0,3;4,13,14)\), and \((0,15;1,2,13)\),
+where the semicolon separates the parity classes. For the
+remaining probabilities it suffices that
+\(Y'\ge0,\ W+2Y'\le X'\le5W-2Y'\).
+We already proved \(Y'\ge0\). The other two follow from
+\[
+ \frac{m_3}{c}>1+\frac{2m_4}{d+e},\qquad
+ \frac{m_3}{c}+\frac{2m_4}{d+e}<
+              5\Bigl(1-3\sum_{j=5}^n m_j\Bigr).
+ \tag{*}\label{eq:five-triangle}
+\]
+For the lower inequality, subtracting \(W+2Y'\) from \(X'\)
+leaves at least the slack in the first inequality, since the
+\(s_5\) in \(X'\) cancels against its contribution to \(W\) and
+all other corrections are nonnegative. For the upper inequality
+use \(s_j\le3m_j\), since \(c\ge2/5,\ d\ge1/3\).
+In particular \(W>0\). The barycentric weights are explicitly
+\(Y'\) for \((3,1)\), \((X'-W-2Y')/4\) for \((5,0)\)
+and the remainder for \((1,0)\). The other two distance masses
+are then forced by the total parity masses \(E,O\).
+Averaging over translations and coordinate permutations yields
+exactly \(\omega_r^{\otimes n}\).
+Local diagonal phase noise yields the entire smaller interval.
+
+Here are details of the uniform estimates in \eqref{eq:five-triangle}.
+For \(4\le n<200\), dyadic bisection of the unique root and
+rational interval evaluation prove both strict inequalities
+(the short exact replay is included).
+For \(n\ge200\) set \(q=(1+r)^n=3-p+\sqrt{24p(1-p)}\) and
+\(w=(1-r)^n=3-p-\sqrt{24p(1-p)}\). Their product is
+\((1-r^2)^n\). As functions of \(p\in[2/5,1/2]\),
+\(q\ge49/10,\ q'\le0,\ w'\le-1\), and \(qw=1\) at \(p=2/5\).
+With \(t=nr<81/50\), Bernoulli's inequality gives
+\(p-2/5\le nr^2/(49/10)<543/(1000n)\).
+Also \(|q''|<11\) and \(q'(2/5)=0\), so \(q\ge5-2/n^2\).
+It follows that
+\(1609/1000<t<81/50\), \(O\le2403/1000\), and
+\(d+e\ge4/5\). For the first inequality use
+\[
+ m_3\left(\frac6O-\frac{2}{d+e}\frac{m_4}{m_3}\right)
+ \ \ge\
+ \frac{(1609/1000)^3}{6}\frac{199\cdot198}{200^2}
+ \left(\frac{6}{2403/1000}-\frac{5}{2}\frac{81/50}{4}\right)>1.
+\]
+For the second use \(c\ge2/5,\ d+e\ge4/5\),
+\(m_j\le(81/50)^j/j!\), and
+\(\sum_{j\ge5}m_j\le(81/50)^5/[5!(1-(81/50)/6)]\);
+substitution gives the strict rational inequality. The bounds on
+\(t\) follow from monotonicity of \(n(5^{1/n}-1)\) and
+\(e^{1609/1000}<5-2/200^2\); the replay checks these constants.
+
+At the endpoint the all-ones overlap gives factor width at
+least \((1+r)^n=q>4\); after the isotropic twirl the same joint
+Bell fidelity lower bounds unrestricted Schmidt number by \(q\).
+Finally, with \(L=\ln5\),
+\(1-5z=1-(1-r_g^2)^n\sim L^2/n\), and the derivative of
+\(O^2-24(2-E)(E-1)\) is at least a fixed positive multiple of
+\(n\) between the root and \(r_g\). This gives
+\(r_g-r_{n,5}=O(n^{-3})\).
+On that interval \(O\to12/5,\ E\to8/5\), so the derivative is
+asymptotic to \((24/5)(O'+E')\sim24n\).
+Dividing the excess at \(r_g\) by this derivative proves the
+stated asymptotic.
+\end{proof}
+
+\begin{theorem}[Exact three-copy factor-width-five threshold]\label{thm:rank-five-three}
+For \(n=3\), the largest \(F=(1+r)/2\) with factor width at most
+five is \(0.84910250446498\ldots\). Its exact value is
+\((1+r)/2\) at the unique root in the box of radius \(10^{-15}\)
+around the rational center listed in the replay, of
+\begin{align*}
+ a^2+2b^2+c^2+d^2&=1,&4ab+4bc+2ad&=3r,\\
+ 2ac+2b^2+4bd&=3r^2,&2cd&=r^3,\\
+ 2b+vc+d&=\lambda a,&a+vb+c+vd&=\lambda b,\\
+ va+2b+wd&=\lambda c,&a+2vb+wc&=\lambda d.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Use support \(000,001,010,011,100\), with amplitudes
+\(a,b,b,c,d\). The first four equations reproduce the normalized
+vector and all three Hamming distance masses. The last four
+make it an eigenvector of the Hamming adjacency using weights
+\(1,v,w\) on distances \(1,2,3\). A rational interval
+contraction using the inverse Jacobian at the center proves
+existence and uniqueness: the residual displacement is less
+than half the box radius, and the maximum row sum of the
+interval derivative of the fixed-point map is less than \(1/2\).
+
+For each of the 56 five-word supports, rational inertia at the
+center, at both shifts \(39/20\pm10^{-10}\), shows that precisely
+one eigenvalue exceeds that line on the isometry orbit of this
+support, and none does on any other orbit. The change in
+operator norm on the box is at most \(4\cdot10^{-15}\).
+Consequently \(\lambda>39/20\) is the largest eigenvalue on all
+five-word supports. This argument does not require \(v\) to be
+positive. The resulting witness \(3r+3vr^2+wr^3\) strictly
+increases on \([0,1]\), since \(v>-1/3,\ w>0\). It excludes
+all larger products. Symmetrization of the seed and phase
+attenuation give sufficiency. Both the interval and inertia
+claims are checked by exact rational arithmetic, not numerical
+optimization.
+\end{proof}
+
+\subsection*{Unrestricted three-copy brackets}
+These bounds distinguish coherence thresholds from those for arbitrary
+Schmidt seeds. Let \(F_{3,k}^{\rm SN}\) denote the largest equal
+three-copy fidelity with Schmidt number at most \(k\). We obtain
+\[
+ \begin{split}
+ 0.72056262021287&<F_{3,3}^{\rm SN}<0.72094760766,\\
+ 0.84910250446498&<F_{3,5}^{\rm SN}<0.851159224.
+ \end{split}
+\]
+In the second line the rigorous lower bound is the algebraic
+endpoint itself; its displayed decimal is rounded down. Neither
+line asserts an exact unrestricted threshold.
+
+For a rank-three projection \(P\), use the unnormalized
+Pauli layer squares \(A_j\) as before. Set \(y=\sqrt{A_3}\).
+For \(0\le y\le1\) the following sharper moment envelope holds:
+\[
+ A_1\le f(y):=8+3y^2-\frac43(1-y)^3+\frac29(1-y)^4.
+ \tag{**}\label{eq:moment-enhance-five}
+\]
+To verify it, orient and order local Bloch lengths
+\(m_1\ge m_2\ge m_3\). The existing first-block argument gives
+\(m_1\le2+y\). For \(N_i\) the trace of \(P\) on computational
+words of Hamming weight \(i\), put \(u=1-N_0\ge0\).
+Then \(5-\sum_i m_i=2u+2N_2+4N_3\), and
+\(\Tr(P ZZZ)=-1-2u+2N_2\).
+Thus \(\sum_i m_i\le4+y\).
+
+For the pair bound put \(\epsilon=4-m_1-m_2\ge0\), and let
+\(L_{00},L_{11}\) be the two-dimensional computational blocks
+on the first two qubits. Write
+\(a_0=2-\Tr(P L_{00}),\ b_0=\Tr(P L_{11})\), so
+\(a_0+b_0=\epsilon/2\).
+For small \(\epsilon\), choose a unit \(w\) in
+\(\operatorname{ran}(P)\) orthogonal to \(L_{00}\), and let \(v\)
+be its normalized projection onto the middle block
+\(\mathcal M=|01\rangle\mathcal H+|10\rangle\mathcal H\).
+The removed squared norm is at most \(b_0\). For
+\(Q=L_{00}+|v\rangle\langle v|\) this gives
+\(\Tr(PQ)\ge3-a_0-b_0\), hence \(\|P-Q\|_2^2\le\epsilon\).
+
+Write \(v=|01\rangle s+|10\rangle t\) and
+\(z=\|s\|^2-\|t\|^2\). For \(B=(Z_1-Z_2)/2\) supported on
+\(\mathcal M\), the compression of \(P\) to that block
+dominates the projected \(|w\rangle\langle w|\), and the trace
+of the residual is at most \(a_0\). Consequently
+\(\bigl|z-(m_1-m_2)/2\bigr|\le a_0+b_0\) and
+\(|z|\le m_1-2+\epsilon\le y+\epsilon\).
+Direct Pauli expansion gives
+\[
+ A_3(Q)=z^2+16\|s\|^2\|t\|^2-4|\langle s,t\rangle|^2
+       \ge3-2z^2 .
+\]
+For example, the \(ZZ\sigma\) terms contribute
+\(z^2+4|\langle s,t\rangle|^2\), and the \(XX,XY,YX,YY\)
+terms on the first pair contribute
+\(8(2\|s\|^2\|t\|^2-|\langle s,t\rangle|^2)\).
+The Pauli-weight-three Hilbert--Schmidt projection now gives
+\(3\le2(y+\epsilon)^2+(y+\sqrt{8\epsilon})^2\).
+In particular \(\epsilon\ge(1-y)^2/3\): otherwise, with
+\(x=1-y>0\), the right side is bounded by the convex function
+\(2(1-x+x^2/3)^2+(1+(\sqrt{8/3}-1)x)^2\), whose values
+at \(0,1\) are respectively \(3\) and \(26/9<3\).
+This contradiction only uses the construction for
+\(\epsilon<1/3\), where \(v\) is well-defined.
+
+Putting \(\eta=(1-y)^2/3\), the sorted vector
+\((2+y,2-y-\eta,y+\eta)\) weakly majorizes the local lengths
+by the three cumulative bounds (its displayed coordinates
+are nonnegative and sorted). Summing its squares gives
+\eqref{eq:moment-enhance-five}. For \(y\ge1\) use \(A_1\le11\)
+from the same Ky Fan pair and sum constraints and \(m_1\le3\).
+The function \(f(\sqrt{x})\) is concave on \([0,1]\), since
+the term in its derivative beyond \(3\) is
+\((4(1-\sqrt{x})^2-\tfrac89(1-\sqrt{x})^3)/(2\sqrt{x})\),
+decreasing for \(0<x<1\).
+Thus a tangent gives a valid affine upper bound on \(A_1\)
+in \(A_3\), also for \(A_3>1\) since its slope is positive.
+
+For the upper bounds let \(\alpha_j>0\) be Pauli layer
+weights, \(\alpha_0=1\), and \(M\) an upper bound on
+\(\sum_j\alpha_j A_j(P)/8\) for rank-three \(P\).
+Write \(P_j=\binom3j F^{3-j}(1-F)^j\) for the target masses.
+Weighted Cauchy--Schwarz on each pure coefficient matrix,
+then averaging, gives
+\[
+ P_0\le\frac{M}{8}\sum_j\frac{P_j}{\alpha_j}
+ \quad(k=3),\qquad
+ P_0\le\left(1-\frac{9}{8M}\right)
+                      \sum_j\frac{P_j}{\alpha_j}\quad(k=5).
+\]
+For rank three use a right support projection of rank three
+and pair \(P/\sqrt8\) with the matrix. For rank five extend
+three right-kernel vectors to the rank-three kernel projection
+\(P\), and use \(I/\sqrt8-(3/\sqrt8 M)P\) instead of
+\(I/\sqrt8\) in the pairing; its norm in the inverse metric
+is at most \(1-9/(8M)\) after squaring.
+Use a rational tangent of \eqref{eq:moment-enhance-five} for
+\(k=3\) as in the replay. For \(k=5\) use
+\((\alpha_1,\alpha_2,\alpha_3)=(0.29845478,0.23897734,0.1)\).
+The projection maximum in that direction is attained by the
+computational triangle with \((A_1,A_2,A_3)=(11,3,1)\):
+\eqref{eq:moment-enhance-five} implies \(A_1\le8+3A_3\)
+for \(A_3\le1\), and \(A_1\le11\) handles \(A_3\ge1\).
+The ratio \((\alpha_2-\alpha_3)/(\alpha_1-\alpha_2)\) is
+between zero and three. The strict rational violations at the
+displayed endpoints are included in the replay.
+
+For the rank-three lower bound take \(e_0=|000\rangle\),
+\(e_1=|001\rangle\), \(e_2=|010\rangle\) and
+\(f_i=(iY)^{\otimes3}\overline{e_i}\), with \(Y\) the Pauli
+matrix. Use eigenvalues \(a,b,b\) on \(e_0\),
+\(\sqrt{(1+t)/2}e_1+\sqrt{(1-t)/2}f_2\), and
+\(\sqrt{(1+t)/2}e_2-\sqrt{(1-t)/2}f_1\), respectively.
+The squared Pauli layer sums are
+\(A_0=(a+2b)^2,\ A_1=(a+2bt)^2+2a^2,\ A_3=(a-2bt)^2\);
+\(A_2\) follows from the unit norm.
+With \(T=\sqrt{8F^3}\) and \(m=\sqrt{8(1-F)^3}\), take
+\(a=(T+\sqrt{6-2T^2})/3,\ b=(T-a)/2,\ t=(a+m)/(2b)\).
+The middle moment is correct when
+\((2a+m)^2+2a^2-24F^2(1-F)=0\).
+Rational radical enclosures give strict opposite signs
+at \(0.72056262021287\) and \(0.72056262021288\),
+with \(0<t<1\) throughout. The intermediate value theorem
+and the isotropic and permutation twirls then prove the lower
+bound. The factor-width construction proves the rank-five
+lower bound without requiring a nondiagonal seed.
+
 \begin{thebibliography}{99}
 \bibitem{WGsectors} N. Wyderka and O. G\"uhne, \emph{Characterizing quantum states via sector lengths}, J. Phys. A 53, 345302 (2020), \href{https://arxiv.org/abs/1905.06928}{arXiv:1905.06928}.
 \bibitem{ESfull} C. Eltschka and J. Siewert, \emph{Maximum \(N\)-body correlations do not in general imply genuine multipartite entanglement}, Quantum 4, 229 (2020), \href{https://quantum-journal.org/papers/q-2020-02-10-229/}{doi:10.22331/q-2020-02-10-229}.

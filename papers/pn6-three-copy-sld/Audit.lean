@@ -21,3 +21,9 @@ import PN6
 #print axioms PN6ThreeCopySLD.MeasurementBridge.covariance_eq_bound
 #print axioms PN6ThreeCopySLD.MeasurementBridge.rescaling_preserves_lift
 #print axioms PN6ThreeCopySLD.MeasurementBridge.rescaling_preserves_gram_trace
+
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.lift_eq_and_contracts
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.lift_coordinate
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedEffect_posSemidef
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedEffect_sum
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedPOVM_complete

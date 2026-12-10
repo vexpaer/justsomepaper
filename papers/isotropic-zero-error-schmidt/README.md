@@ -1,6 +1,6 @@
 # Exact zero-error entanglement cost of isotropic states
 
-**Ximing Wang · v2.4.0 · 2026-12-10**
+**Ximing Wang · v2.5.0 · 2026-12-10**
 
 - **Every dimension and fidelity:** the regularized cost of exact LOCC preparation is \(\log_2\max\{1,dF\}\). The same formula was previously known for PPT-preserving operations. The separate vanishing-error cost is not addressed by this theorem.
 - **Finite qubit products with unequal fidelities:** the exact whole-Bell-pair cost is \(\lceil\sum_i\log_2\max\{1,2F_i\}\rceil\). The construction also gives exact tests at divisible budgets, and at most one extra Bell pair over the rounded lower bound for arbitrary mixed dimensions.
@@ -11,6 +11,7 @@
 - **Finite exact PPT:** least resource rank for every Schur channel is the ceiling of its entrywise-absolute Perron radius (before rounding, radii multiply across uses). Flagged isotropic products have an exact positive-tail formula, which distinguishes erasure channels from unflagged isotropic products at finite block length.
 - **Noncovariant separation:** near-complete-dephasing Schur channels can have vanishing ordinary LOCC cost and an exact LOCC–PPT gap of leading order log₂ d. The proof does not rely on covariance or on Choi teleportation simulation.
 - **Two qutrit copies:** the sharp rank-five boundary is \((t+4)/(3\sqrt{t^2+4})\), \(t=3\sqrt2/2-1\), below the product Bell-fidelity bound. The rank-seven boundary is \((3+\sqrt5)/6\), completing the entire staircase.
+- **Every block length, three-quarter rank:** for \(n\ge2\) equal qubit factors, the exact threshold at Schmidt number \(3\cdot2^{n-2}\) is \(F_n=(1+t_n)^{-1}\), where \(\sqrt{2O_n(t_n)}+\sqrt{E_n(t_n)}=1\) for the odd and nonidentity even binomial moments. All minimal-rank boundary ensembles have the same Schmidt spectrum. The first new case has \(F_3\approx0.901579069978\) at rank six. This analytic section is not Lean-formalized; run the supporting rational checks with `python3 verify_parity_threshold.py`.
 - Earlier results include the exact two-copy rank-three threshold \((2+\sqrt2)/4\), the full-Schmidt-number transition in arbitrary isotropic products, and a strict gap between coherence and Schmidt-number thresholds at rank 3 for three qubit copies. Finite intermediate ranks are not generally classified.
 
 [Paper](isotropic-zero-error-schmidt.pdf) · [TeX](isotropic-zero-error-schmidt.tex) · [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)

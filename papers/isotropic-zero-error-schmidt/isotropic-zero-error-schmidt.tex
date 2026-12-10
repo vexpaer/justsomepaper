@@ -39,7 +39,10 @@ Separately, we correct the two-copy rank-three threshold predicted by
 Terhal and Horodecki, show a strict three-copy gap between coherent and
 isotropic rank-three thresholds, and determine the full-Schmidt-number
 transition for arbitrary isotropic products and sharp weighted
-rank-deficiency witnesses.
+rank-deficiency witnesses. For every equal-qubit block length, a
+spin-flip parity witness and an exact diagonal ensemble give the
+sharp threshold at three quarters of the full Schmidt dimension,
+with a rigid Schmidt spectrum at the boundary.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -1423,7 +1426,220 @@ row-sum bound, and teleportation gives the upper limit \(\log_2 d\).
 This construction does not fill the projector kernel or claim a
 full-rank robustness result.
 
+\clearpage
+\section{An exact three-quarter Schmidt-number threshold at every block length}
+\label{sec:threequarters}
+The product-fidelity test of Terhal and Horodecki~\cite{TH} is not sharp
+at this non-power-of-two rank. We give a different converse that uses
+all nonidentity even Pauli sectors of an arbitrary quantum seed, and
+a matching ensemble that uses only diagonal seeds.
+
+\begin{theorem}[Three-quarter threshold and boundary rigidity]
+\label{thm:threequarters}
+Let \(n\ge2\), \(D=2^n\), \(k=D/4\), and let the local factors have equal
+fidelity \(F\in[0,1]\). Put
+\[
+ O_n(t)=\sum_{j\ {\rm odd}}\binom nj t^j,\qquad
+ E_n(t)=\sum_{j\ge2,\ j\ {\rm even}}\binom nj t^j .
+\]
+There is a unique \(t_n>0\) with
+\[
+ \sqrt{2O_n(t_n)}+\sqrt{E_n(t_n)}=1 .
+\]
+Then \(\SN(\rho_2(F)^{\otimes n})\le3k\) if and only if
+\(F\le F_n=(1+t_n)^{-1}\). On the boundary every pure-state decomposition
+using rank at most \(3k\) uses rank exactly \(3k\), with the same vector
+of squared Schmidt coefficients up to permutation. Let
+\(z=2\sqrt{E_n(t_n)}/(1-\sqrt{E_n(t_n)})\) and
+\(L=k[4+2(1+z)^2]\). That vector has \(k\) entries of \(4/L\) and
+\(2k\) entries of \((1+z)^2/L\).
+\end{theorem}
+
+\paragraph{A sharp weighted quantum witness.}
+In the Hilbert--Schmidt space of \(D\times D\) matrices, let \(I_0=I/\sqrt D\).
+Write \(p_0=|\langle I_0,X\rangle|^2\) and \(p_e=\|\Pi_e X\|_2^2\) for a
+unit coefficient matrix \(X\), with \(\Pi_e\) the projection onto
+nonidentity even-weight Pauli strings. Under vectorization
+\(M\mapsto\sum_{ij}M_{ij}|i\rangle|j\rangle\), these are sums of Bell-sector
+probabilities. The pure-state Schmidt rank is the rank of \(X\).
+
+For the moment allow \(1\le k\le D/2\). If \(\operatorname{rank}X\le D-k\),
+choose a rank-\(k\) orthogonal projection \(P\) with \(XP=0\), so
+\(\langle P,X\rangle=0\). Let \(\widetilde P=Y^{\otimes n}\overline
+P\,Y^{\otimes n}\), where \(Y\) is the Pauli \(Y\) and the conjugation is
+in the computational basis. The map sends a Hermitian Pauli string
+of weight \(j\) to \((-1)^j\) times itself; the Pauli coefficients of
+\(P\) are real. Consequently, with \(a=k^2/D\),
+\[
+ \|\Pi_e P\|_2^2=(k+\Tr(P\widetilde P))/2-a\ \ge\ k/2-a=:u,
+\]
+because \(\widetilde P\) is an orthogonal projection. This is the zeroth shadow inequality in Pauli notation~\cite{RainsShadow}.
+For \(0<y<1\) set
+\[
+ \lambda=1-\frac{a}{k-yu},\qquad b=\frac{y\lambda}{1-y},\qquad
+ A=\lambda\,\mathrm{Id}+b\Pi_e,\qquad
+ \kappa=\frac{k/\sqrt D}{k-yu}.
+\]
+Here \(\mathrm{Id}\) acts on the matrix space, \(\lambda>0\), and
+\(A^{-1}=(\mathrm{Id}-y\Pi_e)/\lambda\). Direct expansion gives
+\[
+ \|A^{-1/2}(I_0-\kappa P)\|_2^2
+ \le \frac{1-2\kappa k/\sqrt D+\kappa^2(k-yu)}{\lambda}=1 .
+\]
+By Cauchy--Schwarz, \(p_0\le \|A^{1/2}X\|_2^2=\lambda+bp_e\).
+This inequality passes to mixtures of pure states of rank at most
+\(D-k\). It acts on the original quantum state and assumes neither
+diagonality nor Hermiticity of its seeds.
+
+If \(P\widetilde P=0\), the matrix
+\[
+ X_P=I_0-\kappa P+\kappa y\Pi_eP
+     =\lambda A^{-1}(I_0-\kappa P)
+\]
+annihilates \(P\) on the right: use
+\(\Pi_eP=(P+\widetilde P)/2-(k/D)I\) and substitute \(\kappa\).
+It saturates after normalization. Such \(P\) exists: take \(k\)
+computational words, no two bitwise complementary. Conversely, any
+nonzero saturated unit seed has \(\Tr(P\widetilde P)=0\) and is a nonzero
+multiple of \(X_P\), by equality in both bounds. Trace zero for the product
+of two projections implies \(P\widetilde P=0\). The scalar for a given
+\(X\) is fixed by its identity overlap, since
+\(\langle I_0,X_P\rangle=\lambda\) independent of \(P\).
+Thus \(P\) is uniquely determined by \(X\) using invertibility of \(A\).
+In particular no seed of rank below \(D-k\) saturates, as such a seed
+would have multiple rank-\(k\) subprojections in its kernel.
+
+\paragraph{Explicit tight seeds at \(k=D/4\).}
+Put \(z=1-y\), so
+\(\lambda=(2+z)/(3+z)\) and \(\kappa=4/[\sqrt D(3+z)]\).
+For two distinct odd subsets \(S,T\subseteq[n]\), take
+\(P=(I+Z^S)(I+Z^T)/4\), where \(Z^S\) acts by \(Z\) on \(S\) and
+by \(I\) elsewhere. These two independent commuting sign constraints
+give rank \(D/4\); the spin flip reverses both signs, so the projections
+are disjoint. In the orthonormal Pauli basis the equality seed has,
+in masks \(\varnothing,S,T,S\mathbin{\triangle}T\), respective
+coefficients \(\lambda,-1/(3+z),-1/(3+z),-z/(3+z)\), and zero
+elsewhere. Normalizing leaves fixed ratios to \(p_0\) of
+\(1/(2+z)^2\) per odd mask and \(z^2/(2+z)^2\) at the nonempty
+even mask. All these seeds have the same norm.
+
+For a qubit isotropic product the total Pauli-sector mass at weight
+\(j\) is \(\binom nj F^{n-j}(1-F)^j\). Thus the desired ratios
+to \(p_0\) at odd and nonidentity even weights are \(O_n(t)\) and
+\(E_n(t)\) for \(t=(1-F)/F\). At the stated root they are
+\(2/(2+z)^2\) and \(z^2/(2+z)^2\).
+The root exists by strict increase from zero to infinity and
+satisfies \(nt_n\le O_n(t_n)\le1/2\).
+Also \(E_n(t_n)<1/9\): otherwise the root equation gives
+\(nt_n\le O_n(t_n)\le2/9\), whereas
+\(E_n(t_n)\le\cosh(nt_n)-1<1/9\).
+The latter strict inequality follows already from
+\(\cosh x-1\le x^2/(1-x^2)\) for \(0\le x<1\).
+Thus \(0<z<1\), so the witness is valid.
+
+\paragraph{Matching every weight, not just parity.}
+Write \(M_j=\binom nj t_n^j\), \(w_j=2M_j/O_n(t_n)\) for odd \(j\),
+and \(v_j=M_j/E_n(t_n)\) for even \(j\ge2\).
+We need an ensemble of pairs with expected odd mask counts \(w_j\)
+and expected symmetric-difference counts \(v_j\). For each even
+\(j\ge4\) allocate probability \(v_j\) to a pair of disjoint sets
+of sizes \(1,j-1\), whose symmetric difference has size \(j\).
+This assignment is feasible. Indeed
+\[
+ \frac{M_j}{M_{j-1}}\le\frac{(n-3)t_n}{4},\quad
+ \frac{2E_n(t_n)}{O_n(t_n)}
+ \ge \frac{(n-1)t_n}{\cosh(1/2)},\quad
+ w_1\ge \frac{2}{\cosh(1/2)}>1.
+\]
+Here \(O_n(t)\le nt\cosh(nt)\) by bounding binomial coefficients
+by \(n^j/j!\), and \(E_n(t)\ge\binom n2 t^2\).
+In particular, each \(v_j\le w_{j-1}\), and the total cost at
+odd weight one is at most one.
+
+If \(n\) is odd, allocate the full odd set with a nested set of
+size \(n-2\) with probability \(w_n\), consuming size-two symmetric
+difference. For \(n=3\), there is no earlier allocation and
+\(w_3<w_1\). For \(n\ge5\) the earlier allocation at odd degree
+\(n-2\) was only \(v_{n-1}\), and
+\[
+ \frac{v_{n-1}}{w_{n-2}}\le \frac{2\cosh(1/2)}{(n-1)^2},\qquad
+ \frac{w_n}{w_{n-2}}=\frac{t_n^2}{\binom n2}.
+\]
+Their sum is less than one by \(nt_n\le1/2\) (one may use
+\(\cosh(1/2)<4/3\)). For every remaining odd size \(j<n\), take
+two size-\(j\) sets differing by a single replacement and allocate
+half its remaining count to that pair. These assignments exhaust the
+odd counts, and they all have symmetric difference of size two.
+Since the total pair probability is \(\sum_j w_j/2=1\), they
+also exhaust the desired even count at size two. This covers
+\(n=2\) by the same last rule.
+
+Average the seed states over simultaneous factor permutations, and
+twirl separately on each pair by \(U_i\otimes\overline U_i\).
+The latter preserves each binary Bell-mask mass and makes the
+state uniform within that mask's Bell sector, by the trivial and
+irreducible traceless summands of qubit conjugation. Permutations
+make mask masses equal at a given weight. The resulting normalized
+state has precisely the sector masses of the isotropic product.
+These averages preserve the Schmidt-number bound (the convex hull of
+bounded-rank pure states is compact in finite dimensions).
+This proves attainment at \(F_n\).
+
+\paragraph{Separation, rigidity, and asymptotics.}
+At \(F_n\) the witness is saturated; thus every seed in any
+rank-\(\le3k\) decomposition is saturated and has rank exactly
+\(3k\). For \(F>F_n\), \(p_0=F^n\) strictly grows, whereas
+\(p_e=\sum_{j\ge2,\ {\rm even}}\binom nj F^{n-j}(1-F)^j\) decreases:
+the derivative of each term has the sign of \(n(1-F)-j\), and
+\(n(1-F_n)<nt_n\le1/2\). The same fixed \(b>0\) excludes these
+fidelities. For \(1/2\le F\le F_n\) one-sided local depolarization
+from \(F_n\) realizes any such product; \(F\le1/2\) is separable
+by the one-copy criterion~\cite{TH}.
+On the three orthogonal subspaces \(P,\widetilde P,I-P-\widetilde P\),
+\(X_P\) has eigenvalues proportional to \(0,2,1+z\), respectively.
+Squaring and normalizing yields the stated Schmidt vector. In particular,
+the witness improves strictly on the product-fidelity bound:
+equality in \(p_0\le3k/D\) would require a flat nonzero Schmidt
+spectrum, by the rank-trace Cauchy--Schwarz inequality, but \(z<1\).
+
+Equivalently \(F_n\) is the exact breakpoint for the minimum shared
+maximally entangled rank in zero-error LOCC simulation of \(n\) equal
+qubit depolarizing channels on the usual interval \(F\in[1/2,1]\).
+The converse prepares their normalized Choi state from local Bell
+pairs; the forward protocol prepares the Choi product and uses
+standard teleportation simulation, since the channels are
+Pauli covariant~\cite{WildeEC}. More generally, at the boundary the
+pure rank-\(3k\) resource with the displayed Schmidt vector is
+sufficient by random local-unitary preparation of the boundary
+ensemble. It is least entangled in the majorization order among
+rank-\(3k\) pure resources: refine any exact LOCC output into pure
+branches, which have rank at most \(3k\) and hence the same spectrum
+by saturation; pure-to-ensemble majorization~\cite{JP} gives that
+the resource Schmidt vector is majorized by the displayed vector.
+
+Uniformly for \(s\) in a compact neighborhood of the positive root,
+\(O_n(s/n)=\sinh s+O(n^{-1})\) and
+\(E_n(s/n)=\cosh s-1+O(n^{-1})\), by the even/odd parts of
+\((1\pm s/n)^n\). The limiting radical expression has a positive
+derivative at its root, so
+\[
+ F_n=1-\frac{s_*}{n}+O(n^{-2}),\qquad
+ \sqrt{2\sinh s_*}+\sqrt{\cosh s_*-1}=1,\qquad
+ s_*\simeq0.303246827444.
+\]
+For \(n=2\) the formula recovers the earlier threshold
+\((2+\sqrt2)/4\). The first new case, \(n=3\), has
+\(3t+t^3=(1-\sqrt3\,t)^2/2\) at its root and
+\(F_3\simeq0.901579069978\). For \(n=4,5,8\), the thresholds
+are respectively \(0.925768792595,0.940391580325,0.962516821773\)
+(to the digits shown). This is a single sharp slice for every
+length, not a classification of all intermediate ranks. The
+accompanying replay verifies rational threshold brackets and
+separate finite checks; it is not required by the proof.
+
 \begin{thebibliography}{99}
+\bibitem{RainsShadow} E. M. Rains, \emph{Quantum shadow enumerators}, IEEE Trans. Inf. Theory 45, 2361--2366 (1999), \href{https://arxiv.org/abs/quant-ph/9611001}{arXiv:quant-ph/9611001}.
+\bibitem{JP} D. Jonathan and M. B. Plenio, \emph{Minimal conditions for local pure-state entanglement manipulation}, Phys. Rev. Lett. 83, 1455 (1999), \href{https://arxiv.org/abs/quant-ph/9903054}{arXiv:quant-ph/9903054}.
 \bibitem{WWs} X. Wang and M. M. Wilde, \emph{Cost of quantum entanglement simplified}, Phys. Rev. Lett. 125, 040502 (2020), \href{https://arxiv.org/abs/2007.14270}{arXiv:2007.14270}.
 \bibitem{WWerrata} X. Wang and M. M. Wilde, \emph{Errata for Cost of quantum entanglement simplified and Exact entanglement cost of quantum states and channels under PPT-preserving operations} (2024), \href{https://zenodo.org/records/11061473}{doi:10.5281/zenodo.11061473}.
 \bibitem{Namiki} R. Namiki, \emph{Composability of partial-entanglement-breaking channels via entanglement-assisted local operations and classical communication}, \href{https://arxiv.org/abs/1307.2727}{arXiv:1307.2727}.

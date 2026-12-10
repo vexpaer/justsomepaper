@@ -242,7 +242,7 @@ theorem hasPN6GramTrace_of_factorization {M : ℕ}
         (fun Q : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ => Q (i,a) (j,a))
         hGram
       simpa [productFactorMatrix, Matrix.mul_apply, Matrix.conjTranspose_apply] using
-        hentry.symm
+        hentry
     _ = (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) :=
       hTrace i j
 

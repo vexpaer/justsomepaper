@@ -15,3 +15,5 @@
 - v1.2.0 gives the exact rank-three coherence threshold for all copy counts, with a matched parity construction and sharp cubic asymptotic. Searches on the factor width of qubit powers, the Yue–Chitambar family, and the positive even/odd Hamming construction did not find a prior all-copy rank-three threshold. The all-copy quantum rank-three boundary remains open.
 
 - The v1.2.0 rank-four theorem matches the Terhal–Horodecki global Bell lower bound with an explicit four-word plane ensemble at every copy length. The analogous coherence upper bound follows from the same construction.
+
+- The v1.3.0 supplement extends exact qubit coherence and actual isotropic Schmidt thresholds to powers of two with minimum exponent or codimension at most four. The linear-code Fourier identity is standard; the exact all-length positive code mixtures and dual threshold consequences are the new contributions. Search for these specific rank thresholds and the code weight-enumerator construction did not find matching prior results. No statement is made for all intermediate ranks or all powers.

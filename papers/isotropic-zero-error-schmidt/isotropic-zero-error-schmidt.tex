@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For the product of two qubit isotropic states we determine the Schmidt number at all pairs of fidelities. In particular the rank-three endpoint for two identical copies is $(2+\sqrt2)/4$, not the numerically proposed $\sqrt3/2$ of Terhal and Horodecki. We also prove an arbitrary-factor, arbitrary-dimension sharp bound for nonnegative combinations of partial Bell fidelities on states of nonfull Schmidt number: the largest eigenvalue of an explicit classical averaging matrix with one product-basis vertex deleted. We give the exact full-Schmidt-number threshold for every product of isotropic states via a matching kernel witness and Fourier-phase construction. A separate construction matches the standard product-fidelity lower bound up to the minimum local dimension for any number of isotropic factors, giving infinitely many exact regularized zero-error costs and the sharp first-order cost at the separability boundary. In three qubit copies the coherence and Schmidt-number rank-three thresholds separate: we compute the former exactly and give a strictly higher certified interval for the latter. The exact rank-three coherence threshold is extended to every tensor length by a coupled parity construction. A related four-word construction gives the exact rank-four threshold for both coherence and Schmidt number at every length.
+For the product of two qubit isotropic states we determine the Schmidt number at all pairs of fidelities. In particular the rank-three endpoint for two identical copies is $(2+\sqrt2)/4$, not the numerically proposed $\sqrt3/2$ of Terhal and Horodecki. We also prove an arbitrary-factor, arbitrary-dimension sharp bound for nonnegative combinations of partial Bell fidelities on states of nonfull Schmidt number: the largest eigenvalue of an explicit classical averaging matrix with one product-basis vertex deleted. We give the exact full-Schmidt-number threshold for every product of isotropic states via a matching kernel witness and Fourier-phase construction. A separate construction matches the standard product-fidelity lower bound up to the minimum local dimension for any number of isotropic factors, giving infinitely many exact regularized zero-error costs and the sharp first-order cost at the separability boundary. In three qubit copies the coherence and Schmidt-number rank-three thresholds separate: we compute the former exactly and give a strictly higher certified interval for the latter. The exact rank-three coherence threshold is extended to every tensor length by a coupled parity construction. A related four-word construction gives the exact rank-four threshold for both coherence and Schmidt number at every length. We also determine the exact thresholds at ranks eight, sixteen and their Fourier-dual ranks.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -266,6 +266,64 @@ Put $z=(1-r)^n<1/4$, so total odd mass is $O=(4-z)/2$ and total even mass is $E=
 
 Next for each even $j\ge4$ make mixed lines of type $(1,j-1,j)$ with probability $M_j$, by disjoint masks. There is enough odd weight-one mass since $M_1\ge4/3>E$, and for each other consumed odd bin $M_j/M_{j-1}=(n-j+1)r/j<9/20$, because $nr\le3(4^{1/3}-1)<9/5$. Only even bin two remains, with residual mass exactly half the residual odd mass, since the all-even reserve and all mixed lines preserve this relation. If $n$ is odd, pair the remaining word of length $n$ with words of length $n-2$, producing even length two; there is enough mass in that class since $M_n/M_{n-2}=r^2/\binom n2<9/20$, while over half of that class remains (and for $n=3$ nothing has yet been removed from length one). Every remaining odd bin now has size strictly less than $n$, so pair masks within that bin by swapping one contained and one uncontained coordinate. This always produces even length two. These assignments use up exactly the remaining masses, and their probabilities including $\gamma$ sum to one. Translation and coordinate symmetrization of the resulting plane seeds give $\omega_r^{\otimes n}$ exactly.
 \end{proof}
+
+\section{Rank eight, rank sixteen, and Fourier-dual ranks}
+\begin{theorem}\label{thm:powers}
+Let $n\ge1$, let $r=2F-1\in[0,1]$, and let $s$ be an integer with $1\le s\le n$. If $\min\{s,n-s\}\le 4$, the following are equivalent:
+\[
+ \operatorname{factorwidth}(\omega_r^{\otimes n})\le 2^s,\qquad
+ \SN(\rho_2(F)^{\otimes n})\le 2^s,\qquad
+ (1+r)^n\le 2^s.
+\]
+The proofs for $s=3,4$ include finite exact-rational positivity certificates and uniform analytic reductions.
+\end{theorem}
+
+\paragraph{Code distributions and their duals.}
+At $q=1+r=2^{s/n}$, it suffices to build a random $s$-dimensional binary linear code $C$ with $\Pr(x\in C)=r^{|x|}$ for every word $x$. Indeed a uniform coherent superposition over the code, after translation twirling, contributes one unit of normalized autocorrelation at exactly the differences in $C$. Coordinate permutation averaging makes this incidence condition equivalent to the weight histogram $M_j=\binom nj r^j$ for the nonzero words. The classical normalization is $\sum_{j\ge1}M_j=2^s-1$. Isotropic twirling gives the corresponding quantum upper bound. The Bell witness provides necessity, and local phase randomization covers lower $r$.
+
+The unnormalized binary Fourier transform sends $1_C$ to $2^s1_{C^\perp}$. Transforming the incidence condition gives
+\[
+ \Pr(y\in C^\perp)
+ = 2^{-s}(1+r)^{n-|y|}(1-r)^{|y|}
+ =\left(\frac{1-r}{1+r}\right)^{|y|}.
+\]
+Thus an incidence distribution for $s$ gives one for $n-s$, exactly at its own threshold. The cases $s=1,2$ use the random line and plane constructions in the paper (including the full-space and zero-space cases when needed). In small lengths, $s=3$ is covered for $n\le5$ by duality, and at $n=6$ by the direct sum of three repetition lines of length two. For $s=4$ the lengths $4\le n\le7$ follow from duality using $s\le3$, and $n=8$ from four repetition lines of length two. We now prove the remaining cases.
+
+\paragraph{Positive allocation of all high distances.}
+For $s=3$ work with $n\ge7$ and let $J=5$; for $s=4$ work with $n\ge9$ and let $J=12$. For each $j\ge J$ use the code with one generator direction repeated $j-(s-1)$ times and the other $s-1$ independent directions once each. Its nonzero histogram consists of $\binom{s-1}{k}$ words of weight $k$ for $1\le k\le s-1$, and $\binom{s-1}{t}$ words of weight $j-t$ for $0\le t\le s-1$. Use the code with probability $p_j$, defined backwards by $p_j=0$ above $n$ and
+\[
+ p_j=M_j-\sum_{t=1}^{s-1}\binom{s-1}{t}p_{j+t}\quad(n\ge j\ge J).
+\]
+Induction gives $0\le p_j\le M_j$: one has $nr\le R$, where $R=49/20$ for $s=3$ and $R=13/4$ for $s=4$, by the first allowed $n$ and monotonicity of $n(2^{s/n}-1)$. For $j\ge J$,
+\[
+ \sum_{t=1}^{s-1}\binom{s-1}{t}\frac{M_{j+t}}{M_j}
+ \le \sum_{t=1}^{s-1}\binom{s-1}{t}
+         \frac{R^t}{(J+1)\cdots(J+t)}<1 .
+\]
+The last bound is a fixed rational inequality in both cases. All high bins are now realized exactly. Write $S=\sum_{j\ge J}p_j$. For the remaining low bins subtract the contributions $\binom{s-1}{k}S$ for $k=1,\ldots,s-1$, and subtract the upper-block tails meeting the last $s-1$ low bins.
+
+\paragraph{Completion in low distances.}
+For $s=3$ the residual vector is
+\[
+ (M_1-2S,M_2-S,M_3-p_5,M_4-2p_5-p_6).
+\]
+Use the fixed four-code basis whose respective histograms are
+$(3,3,1,0),(2,2,2,1),(0,4,0,3),(0,2,4,1)$.
+Using nonzero column labels $1,\ldots,7$ as three-bit generator columns, the four multiplicity tuples are $(0,0,0,0,1,1,1)$, $(0,0,0,0,1,1,2)$, $(0,0,1,0,1,1,2)$, and $(0,0,1,1,1,1,1)$, respectively. Invert the histogram matrix to find their four probabilities. They are strictly positive by the rational verification described below.
+For $s=4$ use the small bases of $n\wedge11$ generator profiles in the companion data file \texttt{rank16-codes.json} for $9\le n<40$, and the fixed eleven-code basis in that file for all $n\ge40$. Here each profile records integer multiplicities of the fifteen nonzero four-bit generator columns. The verifier computes each histogram directly and checks code rank, maximum weight, and number of used coordinates. Its rational matrix inverses give the probabilities from the residual vector. All probabilities are certified positive. The basis profiles were selected by numerical search, but no numerical step is used to verify them.
+
+For precision, the positivity certificates use the identity
+\[
+ p_j=\sum_{\ell\ge j}(-1)^{\ell-j}
+       \binom{\ell-j+s-2}{s-2}M_\ell
+\]
+from multiplying the forward-shift polynomial by $(1+z)^{-(s-1)}$. In the rank-eight verifier the linear forms in the $M_\ell$ are truncated at $\ell=32$, with the remaining weighted series bounded using $M_\ell\le R^\ell/\ell!$. It checks $7\le n\le999$ with dyadic brackets for $(1+r)^n=8$. For $n\ge1000$ it bounds $nr$ by $2.0794$ and $2.083$, using
+$\log2=2\sum_{k\ge0}3^{-2k-1}/(2k+1)$ in natural logarithms and the exponential series; the binomial factors are bounded by $\prod_{i<\ell}(1-i/1000)$ and $1$.
+In the rank-sixteen verifier the analogous series is truncated at $\ell=34$. It checks the 31 finite cases using dyadic brackets for $(1+r)^n=16$. For the uniform basis, partition $0\le x=1/n\le1/40$ into 32 dyadic intervals. On each interval bound $\lambda(x)=(e^{x\ln16}-1)/x$ by monotonicity and rational Taylor bounds at the endpoints, and use
+\[
+ M_\ell=\frac{\lambda(x)^\ell}{\ell!}\prod_{i=0}^{\ell-1}(1-ix).
+\]
+All low-bin probabilities have positive interval lower endpoints. The finite certificate and the uniform interval verification are in \texttt{verify\_rank8.py} and \texttt{verify\_rank16.py}; both use integer and rational arithmetic only. Finally all assigned probabilities sum to one since each code generates exactly $2^s-1$ unit nonzero differences. This proves Theorem~\ref{thm:powers} including by duality the powers close to the top rank.
 
 \begin{thebibliography}{9}
 \bibitem{TH} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301 (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.

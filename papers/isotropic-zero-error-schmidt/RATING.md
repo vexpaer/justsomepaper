@@ -18,3 +18,5 @@ The three-copy supplement separates the coherent and isotropic rank-three thresh
 The all-length rank-three coherence result solves a sharper fixed-rank slice of the Yue–Chitambar problem. The internal provisional project score remains O/90.
 
 The exact all-length rank-four threshold is shared by coherence and Schmidt number; it does not determine the unrestricted quantum rank-three endpoint or higher intermediate ranks.
+
+The v1.3.0 supplement adds exact all-copy rank-eight, rank-sixteen and Fourier-dual span. The project remains provisionally O/90.

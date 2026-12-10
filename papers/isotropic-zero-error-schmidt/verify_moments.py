@@ -133,3 +133,62 @@ p1=((1+2*t)**2+2)/24; p3=(1-2*t)**2/24; p=(Q(3,8),p1,Q(5,8)-p1-p3,p3)
 K=[[1,1,1,1],[3,1,-1,-3],[3,-1,-1,3],[1,-1,1,-1]]
 assert [sum(a*b for a,b in zip(row,p)) for row in K]==[1,a,b,c]
 print("Exact three-copy gap: coherence < 0.7202937 <= Schmidt threshold < 0.721118")
+
+# The all-copy parity construction replay: exact rational root brackets and
+# remaining odd mass after the explicit high-distance and odd-top allocations.
+from math import comb
+def parity(n,r):
+    return ((1+r)**n+(1-r)**n)/2-1, ((1+r)**n-(1-r)**n)/2
+def test_value(n,r):
+    e,o=parity(n,r)
+    return e+o*o/(8*e)-1
+couplings=0
+for n in range(3,81):
+    lo,hi=Q(1,2*n),Q(4,3*n)
+    assert test_value(n,lo)<0<test_value(n,hi)
+    for __ in range(30):
+        m=(lo+hi)/2
+        if test_value(n,m)>0:
+            hi=m
+        else:
+            lo=m
+    for r in (lo,hi):
+        e,o=parity(n,r);u=o/(4*e)
+        assert Q(1,2)<u and 2*u*u<1
+        mo={j:comb(n,j)*r**j/o for j in range(1,n+1,2)}
+        me={j:comb(n,j)*r**j/e for j in range(2,n+1,2)}
+        for j in range(4,n+1,2):
+            mo[1]-=me[j]/2
+            mo[j-1]-=me[j]/2
+        if n%2:
+            mo[n-2]-=mo[n]
+            mo[n]=0
+        assert all(v>=0 for v in mo.values())
+        assert sum(mo.values())+(2*comb(n,n)*r**n/o if n%2 else 0)==me[2]
+        couplings+=1
+print(f"Exact all-copy parity-coupling checks near the algebraic endpoints: {couplings}")
+
+# Rank-four plane couplings close to q**n=4. Exact rational root brackets
+# check positivity of the allocations; algebra in the manuscript fixes totals
+# at the true endpoint.
+planes=0
+for n in range(3,81):
+    lo,hi=Q(4,3*n),Q(9,5*n)
+    assert (1+lo)**n<4<(1+hi)**n
+    for __ in range(30):
+        m=(lo+hi)/2
+        if (1+m)**n>4:
+            hi=m
+        else:
+            lo=m
+    for r in (lo,hi):
+        M={j:comb(n,j)*r**j for j in range(1,n+1)}
+        reserve=3*(1-r)**n/4
+        assert M[2]>reserve
+        for j in range(4,n+1,2):
+            M[1]-=M[j]; M[j-1]-=M[j]
+        if n%2:
+            M[n-2]-=M[n]; M[n]=0
+        assert all(M[j]>=0 for j in range(1,n+1,2))
+        planes+=1
+print(f"Exact rank-four plane allocation checks: {planes}")

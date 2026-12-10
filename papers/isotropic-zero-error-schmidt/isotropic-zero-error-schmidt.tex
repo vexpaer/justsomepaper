@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=0.89in]{geometry}
+\usepackage[hmargin=0.89in,vmargin=0.82in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \hypersetup{pdftitle={Exact Schmidt numbers of isotropic products and the rank-deficiency Bell bound},pdfauthor={Ximing Wang}}
@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For the product of two qubit isotropic states we determine the Schmidt number at all pairs of fidelities. In particular the rank-three endpoint for two identical copies is $(2+\sqrt2)/4$, not the numerically proposed $\sqrt3/2$ of Terhal and Horodecki. We also prove an arbitrary-factor, arbitrary-dimension sharp bound for nonnegative combinations of partial Bell fidelities on states of nonfull Schmidt number: the largest eigenvalue of an explicit classical averaging matrix with one product-basis vertex deleted. We give the exact full-Schmidt-number threshold for every product of isotropic states via a matching kernel witness and Fourier-phase construction. A separate construction matches the standard product-fidelity lower bound up to the minimum local dimension for any number of isotropic factors, giving infinitely many exact regularized zero-error costs and the sharp first-order cost at the separability boundary. In three qubit copies the coherence and Schmidt-number rank-three thresholds separate: we compute the former exactly and give a strictly higher certified interval for the latter.
+For the product of two qubit isotropic states we determine the Schmidt number at all pairs of fidelities. In particular the rank-three endpoint for two identical copies is $(2+\sqrt2)/4$, not the numerically proposed $\sqrt3/2$ of Terhal and Horodecki. We also prove an arbitrary-factor, arbitrary-dimension sharp bound for nonnegative combinations of partial Bell fidelities on states of nonfull Schmidt number: the largest eigenvalue of an explicit classical averaging matrix with one product-basis vertex deleted. We give the exact full-Schmidt-number threshold for every product of isotropic states via a matching kernel witness and Fourier-phase construction. A separate construction matches the standard product-fidelity lower bound up to the minimum local dimension for any number of isotropic factors, giving infinitely many exact regularized zero-error costs and the sharp first-order cost at the separability boundary. In three qubit copies the coherence and Schmidt-number rank-three thresholds separate: we compute the former exactly and give a strictly higher certified interval for the latter. The exact rank-three coherence threshold is extended to every tensor length by a coupled parity construction. A related four-word construction gives the exact rank-four threshold for both coherence and Schmidt number at every length.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -212,6 +212,60 @@ If the isotropic product had Schmidt number at most three, concavity of the squa
  3F^2(1-F)-2(1-F)^3 \le \frac38+\sqrt{3(3-8F^3)}.
 \]
 At $F=721118/1000000$ the left side minus $3/8$ is positive and its square exceeds $3(3-8F^3)$ by exact arithmetic. This contradicts the necessary inequality. Independent local depolarization makes the existence condition monotone in $F$, proving the claimed interval and the failure of the naive global-fidelity prediction.
+
+\section{Exact rank-three coherence threshold at every tensor length}
+Let $\omega_r=((1-r)I+rJ)/2$, with $0\le r\le1$. For $n\ge3$ define the positive even and odd distance masses by
+\[
+ E_n(r)=\frac{(1+r)^n+(1-r)^n}{2}-1,\qquad
+ O_n(r)=\frac{(1+r)^n-(1-r)^n}{2}.
+\]
+\begin{theorem}\label{thm:allthree}
+For every $n\ge3$, let $r_n$ be the unique solution of
+\[
+ E_n(r)+\frac{O_n(r)^2}{8E_n(r)}=1
+ \quad\hbox{with}\quad
+ \frac1{2\sqrt2}<\frac{E_n(r)}{O_n(r)}<\frac12 .
+ \tag{3}\label{eq:threshold}
+\]
+Then $\omega_r^{\otimes n}$ has factor width at most three exactly for $r\le r_n$. Its factor width is exactly three if $2^{1/n}-1<r\le r_n$. Moreover
+\[
+ (3^{1/n}-1)-r_n \sim \frac{(\ln3)^4}{32 n^3}.
+\]
+Thus the simple rank-three total-fidelity (or $\ell_1$) threshold is strictly too high at every $n\ge3$, although the difference is only cubic in $1/n$. The theorem concerns coherence/factor width, not the Schmidt number of all isotropic products after their twirl.
+\end{theorem}
+\begin{proof}
+Write $E=E_n(r)$ and $O=O_n(r)$. For $r>0$ the ratio $E/O$ is strictly increasing. Indeed, on setting $r=\tanh t$, it becomes $(\cosh(nt)-\cosh(t)^n)/\sinh(nt)$; its derivative has the sign of $\cosh(t)^{n-1}\cosh((n-1)t)-1$, which is positive. Let $r_g=3^{1/n}-1$, so $nr_g\le 3(3^{1/3}-1)<4/3$. At $r_g$, $E/O=(1+z)/(3-z)$ with $z=(1-r_g)^n<1/3$. Also $z=(1-r_g^2)^n/3\ge(1-nr_g^2)/3\ge11/81$. Hence $1/(2\sqrt2)<E/O<1/2$ there. At the point where $O=\sqrt2$, one has $r\le\sqrt2/n$, and $(E+1)^2-O^2=(1-r^2)^n\ge1-2/n>1/4$. So $E>1/2$ at that point. It follows by ratio monotonicity that at $E/O=1/(2\sqrt2)$ the left side of (3) equals $O/\sqrt2<1$. At $r_g$ it is greater than one: subtracting one gives $(1-3z)^2/[16(1+z)]$. Within the specified ratio interval its derivative is $u O'+v E'>0$, where $u=O/(4E)$ and $v=1-2u^2$. This proves existence and uniqueness there, with $r_n<r_g$.
+
+Fix $u,v$ at $r_n$. The parity-weighted triangle witness in the three-copy proof does not depend on tensor length, because every triangle has zero or two odd edges. It excludes all larger $r$. For sufficiency, at the root choose center and leaf amplitudes $a,b,b$ with $a^2=1-E$ and $2b^2=E$; their total odd mass is $4ab=O$. It remains to distribute the two odd lengths and the even length of the triangle to have the expected bins. We give such a distribution explicitly.
+
+Normalize the odd length law to $\mu_o(j)=\binom nj r^j/O$ for odd $j$ and the even law to $\mu_e(j)=\binom nj r^j/E$ for positive even $j$. For every even $j\ge4$, take mass $\mu_e(j)$ of triangles whose two odd lengths are $1,j-1$ and whose even length is $j$. These are realized by taking disjoint odd difference masks of those two sizes from a common center. This consumes $\mu_e(j)/2$ from each of the two odd length classes. The available odd masses suffice: writing $x=nr\le4/3$ gives $O\le \sinh x\le (7/5)x$ and $E\ge n(n-1)r^2/2$. The elementary bound on $\sinh x/x$ follows by bounding its series at $4/3$ by $1+8/27+(32/1215)/(1-8/189)<7/5$. Consequently $\mu_o(1)\ge5/7$, and for even $j\ge4$,
+\[
+ \frac{\mu_o(j-1)}{\mu_e(j)}
+ = \frac{j}{n-j+1}\frac E{rO}
+ \ge\frac{5j(n-1)}{14(n-j+1)}\ge\frac{10}{7}.
+\]
+The first stage therefore leaves nonnegative odd masses, retaining at least $13/20$ in each odd class $j-1\ge3$ and at least $3/14$ absolutely at length one. Only even length two remains to be assigned.
+
+If $n$ is odd, use all residual mass of odd length $n$ by pairing its full difference mask with one of size $n-2$ contained in it. Their xor has length two. There is enough mass at length $n-2$: for $n=3$ use the lower bound $3/14$ on length one and $\mu_o(n)\le r^{n-1}/n\le16/243$; for $n\ge5$ use $\mu_o(n)/\mu_o(n-2)=r^2/\binom n2<13/20$. For every other odd size with remaining mass, pair two distinct masks of that size by swapping one included coordinate with an excluded coordinate. Again the xor has length two. This consumes exactly the remaining total even mass: each triangle supplies one even edge and two odd edges, and the two laws were normalized. Independently average over coordinate permutations and translations. The seed mixture then gives the required mass at every Hamming distance and hence exactly $\omega_{r_n}^{\otimes n}$. Every component is three-sparse. Local phase randomization yields all smaller $r$. The rank-two cutoff follows from the low-rank construction and the total row-sum lower bound (equivalently the all-ones overlap for normalized sparse vectors).
+
+Finally write $L=\ln3$. At $r_g$, $1-3z=1-(1-r_g^2)^n\sim L^2/n$, so the excess of the left side of (3) over one is asymptotic to $3L^4/(64n^2)$. The derivative on $[r_n,r_g]$ is of order $n$: there $v\ge0$ and $u\ge1/2$, while $O'\ge n$, giving a lower bound $n/2$; the derivatives of $E,O$ are bounded by a fixed multiple of $n$ because $nr\le4/3$. Thus $r_g-r_n=O(n^{-3})$, which implies $nr_n\to L$ and gives $E\to2/3,\ O\to4/3,\ u,v\to1/2$ uniformly on the intervening interval. The derivative is then asymptotic to $(E'+O')/2\sim 3n/2$. The mean value theorem yields the stated constant.
+\end{proof}
+
+In particular, the exact all-copy rank-three slice of the Yue--Chitambar question produces an upper bound $\log_2(3)/n$ on the regularized zero-error coherence cost at $r_n$. Its difference from the standard lower bound $\log_2(1+r_n)$ is asymptotic to $(\ln3)^4/(32\ln(2)n^3)$. This is a bound, not a generic evaluation of the regularized cost.
+
+\section{Exact rank-four threshold, including unrestricted quantum seeds}
+\begin{theorem}
+For every $n\ge2$ and $r=2F-1\in[0,1]$, the factor width of $\omega_r^{\otimes n}$ is at most four if and only if $(1+r)^n\le4$. The same criterion holds for the Schmidt number of $\rho_2(F)^{\otimes n}$. In particular the coherence and quantum rank-four endpoints agree at every tensor length, in contrast to rank three.
+\end{theorem}
+\begin{proof}
+The all-ones fidelity bound for factor width and the global Bell fidelity bound for Schmidt number give the necessary inequality. It suffices to build a factor-width-four decomposition at $r=4^{1/n}-1$: random diagonal phases give all lower $r$ and isotropic twirling gives the quantum preparation. For $n=2$ the claim is immediate (local dimension of the full bipartition is already four). Assume $n\ge3$.
+
+A uniform coherent vector on a binary two-dimensional linear subspace has four words in its support. After uniform translations, the normalized total off-diagonal mass for each of its three nonzero difference words is one, and all other differences contribute zero. Such a plane is specified by a line $\{U,V,U\oplus V\}$ of nonzero distinct words. We will mix its weight patterns to obtain exactly the masses $M_j=\binom nj r^j$ for every positive Hamming distance $j$; coordinate permutations distribute each mass uniformly within its bin.
+
+Put $z=(1-r)^n<1/4$, so total odd mass is $O=(4-z)/2$ and total even mass is $E=3-O$. Allocate probability $\gamma=1-O/2=z/4$ to all-even lines of type $(2,2,2)$, using the three pairwise sums of three distinct unit words. The cost in the even bin of weight two is $3\gamma<3/16$, less than $M_2$: indeed $nr\ge\ln4\ge4/3$ and $M_2=(n-1)(nr)^2/(2n)$. The inequality $\ln2\ge2/3$ follows from Jensen applied to $x\mapsto1/x$ on $[1,2]$.
+
+Next for each even $j\ge4$ make mixed lines of type $(1,j-1,j)$ with probability $M_j$, by disjoint masks. There is enough odd weight-one mass since $M_1\ge4/3>E$, and for each other consumed odd bin $M_j/M_{j-1}=(n-j+1)r/j<9/20$, because $nr\le3(4^{1/3}-1)<9/5$. Only even bin two remains, with residual mass exactly half the residual odd mass, since the all-even reserve and all mixed lines preserve this relation. If $n$ is odd, pair the remaining word of length $n$ with words of length $n-2$, producing even length two; there is enough mass in that class since $M_n/M_{n-2}=r^2/\binom n2<9/20$, while over half of that class remains (and for $n=3$ nothing has yet been removed from length one). Every remaining odd bin now has size strictly less than $n$, so pair masks within that bin by swapping one contained and one uncontained coordinate. This always produces even length two. These assignments use up exactly the remaining masses, and their probabilities including $\gamma$ sum to one. Translation and coordinate symmetrization of the resulting plane seeds give $\omega_r^{\otimes n}$ exactly.
+\end{proof}
 
 \begin{thebibliography}{9}
 \bibitem{TH} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301 (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.

@@ -24,7 +24,7 @@ jobs:
           python verify_moments.py | diff -u exact-replay.log -
           mkdir release
           cp isotropic-zero-error-schmidt.pdf release/
-          zip -q release/isotropic-zero-error-schmidt-v1.1.0-source.zip SHA256SUMS README.md PRIORITY.md RATING.md CITATION.cff isotropic-zero-error-schmidt.tex isotropic-zero-error-schmidt.pdf verify_moments.py exact-replay.log
+          zip -q release/isotropic-zero-error-schmidt-v1.2.0-source.zip SHA256SUMS README.md PRIORITY.md RATING.md CITATION.cff isotropic-zero-error-schmidt.tex isotropic-zero-error-schmidt.pdf verify_moments.py exact-replay.log
       - uses: actions/upload-artifact@v4
         with:
           name: isotropic-zero-error-schmidt
@@ -45,6 +45,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=isotropic-zero-error-schmidt-v1.1.0
+          tag=isotropic-zero-error-schmidt-v1.2.0
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$tag" isotropic-zero-error-schmidt.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact Schmidt numbers of isotropic products v1.1.0" --notes "Analytic rank-three threshold (2+sqrt(2))/4, correcting the 2000 numerical prediction. Complete two-qubit-factor phase diagram, sharp rank-deficiency witnesses and exact arbitrary-copy full-rank threshold and low-rank region. Also includes the strict three-copy coherence-Schmidt gap and two exact rational endpoint certificates. No Lean formalization."
+          gh release create "$tag" isotropic-zero-error-schmidt.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact Schmidt numbers of isotropic products v1.2.0" --notes "Analytic rank-three threshold (2+sqrt(2))/4, correcting the 2000 numerical prediction. Complete two-qubit-factor phase diagram, sharp rank-deficiency witnesses and exact arbitrary-copy full-rank threshold and low-rank region. Also includes the strict three-copy coherence-Schmidt gap, two exact rational endpoints, and exact all-copy thresholds for rank-three coherence and rank-four Schmidt number. No Lean formalization."

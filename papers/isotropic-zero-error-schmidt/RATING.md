@@ -14,3 +14,7 @@
 O gate passes provisionally: full solution of the explicit historical two-copy problem, paired with exact maximal-Schmidt-number threshold and rigidity in every finite product dimension. Mathematical proof is analytic; [priority](PRIORITY.md) is provisional and no Lean formalization is claimed.
 
 The three-copy supplement separates the coherent and isotropic rank-three thresholds and confirms that the original quantum comparison is not a generic equality beyond two copies. The rating is unchanged.
+
+The all-length rank-three coherence result solves a sharper fixed-rank slice of the Yue–Chitambar problem. The internal provisional project score remains O/90.
+
+The exact all-length rank-four threshold is shared by coherence and Schmidt number; it does not determine the unrestricted quantum rank-three endpoint or higher intermediate ranks.

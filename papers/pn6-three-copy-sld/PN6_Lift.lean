@@ -185,7 +185,6 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
       Finset.sum_le_sum fun i _ => hrow i
     _ = (t^2 * C) * Z := by
       rw [← Finset.sum_mul, ← Finset.mul_sum]
-      rfl
     _ ≤ 1 * Z := mul_le_mul_of_nonneg_right hcoef hZ
     _ = ∑ j, (z j)^2 := by simp [Z]
 
@@ -200,22 +199,21 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
   refine ⟨t, ht, Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_⟩
   · rw [Matrix.IsHermitian]
     ext i j
-    simp [Matrix.vecMulVec]
-    ring
+    simp [Matrix.vecMulVec, mul_comm]
   · intro z
     have hquad :
         star z ⬝ᵥ
           ((∑ i, Matrix.vecMulVec (fun j => t * v i j)
             (fun j => t * v i j)) *ᵥ z) =
           ∑ i, (∑ j, (t * v i j) * z j)^2 := by
-      simp [Matrix.dotProduct, Matrix.mulVec, Matrix.vecMulVec,
+      simp [dotProduct, Matrix.vecMulVec, Matrix.mul_apply,
         Finset.sum_mul, Finset.mul_sum, Finset.sum_comm,
         mul_assoc, mul_left_comm, mul_comm]
     have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
         ∑ j, (z j)^2 := by
-      simp [Matrix.dotProduct, Matrix.mulVec]
+      simp [dotProduct]
     have h := hbound z
-    rw [Matrix.mulVec_sub, Matrix.dotProduct_sub, hid, hquad]
+    rw [mulVec_sub, dotProduct_sub, hid, hquad]
     linarith
 
 end

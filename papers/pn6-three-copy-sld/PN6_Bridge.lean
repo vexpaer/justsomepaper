@@ -213,7 +213,7 @@ theorem estimator_centered {M : ℕ}
         estimatorNegative u m i * (@outcomeProbability M v m)) = 0 := by
   intro i
   classical
-  refine Finset.sum_eq_zero (s := Finset.univ) ?_
+  refine Finset.sum_eq_zero (s := (Finset.univ : Finset (Fin M))) ?_
   intro m hm
   simp [estimatorPositive, estimatorNegative] <;> ring
 

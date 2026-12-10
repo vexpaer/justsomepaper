@@ -1,16 +1,20 @@
-✔ [2/14] Built IsotropicZeroErrorSchmidt.RatBasic (2.3s)
-✔ [3/14] Built IsotropicZeroErrorSchmidt.HigherCopyPowers (914ms)
-✔ [4/14] Built IsotropicZeroErrorSchmidt.ProjectorNearFree (1.1s)
-✔ [5/14] Built IsotropicZeroErrorSchmidt.TwoQubitClassification (1.4s)
-✔ [6/14] Built IsotropicZeroErrorSchmidt.ThreeCopySeparation (2.2s)
-✔ [7/14] Built IsotropicZeroErrorSchmidt.SizeTiltedTransport (1.4s)
-✔ [8/14] Built IsotropicZeroErrorSchmidt.CorrelatedDephasing (1.9s)
-✔ [9/14] Built IsotropicZeroErrorSchmidt.CoherenceSpectral (1.4s)
-✔ [10/14] Built IsotropicZeroErrorSchmidt.FullAndLowRankThresholds (2.1s)
-✔ [11/14] Built IsotropicZeroErrorSchmidt.TwoQutritStaircase (7.5s)
-✔ [12/14] Built IsotropicZeroErrorSchmidt.FinitePPTDilution (4.3s)
-✔ [13/14] Built IsotropicZeroErrorSchmidt (392ms)
-Build completed successfully (14 jobs).
+✔ [2/17] Built IsotropicZeroErrorSchmidt.RatBasic (2.9s)
+✔ [3/17] Built IsotropicZeroErrorSchmidt.ThreeQuarterParity (6.3s)
+✔ [4/17] Built IsotropicZeroErrorSchmidt.ProjectorNearFree (1.3s)
+✔ [5/17] Built IsotropicZeroErrorSchmidt.HigherCopyPowers (1.0s)
+✔ [6/17] Built IsotropicZeroErrorSchmidt.TwoQutritStaircase (9.0s)
+✔ [7/17] Built IsotropicZeroErrorSchmidt.TwoQubitClassification (1.4s)
+✔ [8/17] Built IsotropicZeroErrorSchmidt.ThreeCopySeparation (2.5s)
+✔ [9/17] Built IsotropicZeroErrorSchmidt.SizeTiltedTransport (1.6s)
+✔ [10/17] Built IsotropicZeroErrorSchmidt.CorrelatedDephasing (2.5s)
+✔ [11/17] Built IsotropicZeroErrorSchmidt.CoherenceSpectral (1.8s)
+✔ [12/17] Built IsotropicZeroErrorSchmidt.HeterogeneousRankSix (5.2s)
+✔ [13/17] Built IsotropicZeroErrorSchmidt.FullAndLowRankThresholds (2.6s)
+✔ [14/17] Built IsotropicZeroErrorSchmidt.PenultimateThreshold (4.1s)
+✔ [15/17] Built IsotropicZeroErrorSchmidt.FinitePPTDilution (6.0s)
+✔ [16/17] Built IsotropicZeroErrorSchmidt (190ms)
+Build completed successfully (17 jobs).
+=== AUDIT ===
 'IsotropicZeroErrorSchmidt.factorCapacity_eq_dF' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IsotropicZeroErrorSchmidt.isotropicSingletFraction_coherenceFromFidelity' depends on axioms: [propext,
  Classical.choice,
@@ -136,3 +140,48 @@ Build completed successfully (14 jobs).
 'IsotropicZeroErrorSchmidt.sherman_morrison_asymmetric_bounds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'IsotropicZeroErrorSchmidt.weighted_witness_params_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.weighted_witness_denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.weighted_witness_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.weighted_witness_mixture_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_params_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_rigid_schmidt_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_diagonal_seed_pointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_root_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_E_lt_one_ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_weight_matching_feasibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_n2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_n3_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.three_quarter_rational_brackets_cert' does not depend on any axioms
+'IsotropicZeroErrorSchmidt.hetero_parity_feasibility_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.hetero_parity_six_edge_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.hetero_two_equal_slope_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.two_equal_split_witness_kernel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.two_equal_five_seeds_symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.two_equal_parameter_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.hetero_critical_slope_cert' does not depend on any axioms
+'IsotropicZeroErrorSchmidt.penultimate_ensemble_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.penultimate_weighted_cauchy_schwarz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.penultimate_necessary_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.penultimate_deficit_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicZeroErrorSchmidt.penultimate_last_sector_absorption' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.penultimate_two_sided_gap_extraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsotropicZeroErrorSchmidt.krawtchouk_core_identities_cert' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.penultimate_finite_boxes_cert' depends on axioms: [propext]
+'IsotropicZeroErrorSchmidt.isotropic_v260_end_to_end_master' depends on axioms: [propext]

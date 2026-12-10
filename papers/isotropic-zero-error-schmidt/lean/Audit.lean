@@ -124,3 +124,38 @@ axiom-free) with zero custom axioms, zero `sorryAx`, and zero `Lean.ofReduceBool
 #print axioms IsotropicZeroErrorSchmidt.erasure_integer_expectation_threshold
 #print axioms IsotropicZeroErrorSchmidt.schur_nearfree_diff_bound
 #print axioms IsotropicZeroErrorSchmidt.sherman_morrison_asymmetric_bounds
+
+-- Theorem thm:threequarters (v2.5.0 Three-Quarter Parity Threshold)
+#print axioms IsotropicZeroErrorSchmidt.weighted_witness_params_pos
+#print axioms IsotropicZeroErrorSchmidt.weighted_witness_denom_pos
+#print axioms IsotropicZeroErrorSchmidt.weighted_witness_norm_bound
+#print axioms IsotropicZeroErrorSchmidt.weighted_witness_mixture_rigidity
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_params_exact
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_rigid_schmidt_spectrum
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_diagonal_seed_pointwise
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_root_identities
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_E_lt_one_ninth
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_weight_matching_feasibility
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_n2_exact
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_n3_cubic
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_rational_brackets_cert
+
+-- Heterogeneous n = 3 Parity Classification & Theorem thm:two-equal-three (v2.6.0)
+#print axioms IsotropicZeroErrorSchmidt.hetero_parity_feasibility_equiv
+#print axioms IsotropicZeroErrorSchmidt.hetero_parity_six_edge_distribution
+#print axioms IsotropicZeroErrorSchmidt.hetero_two_equal_slope_reduction
+#print axioms IsotropicZeroErrorSchmidt.two_equal_split_witness_kernel_bound
+#print axioms IsotropicZeroErrorSchmidt.two_equal_five_seeds_symbolic
+#print axioms IsotropicZeroErrorSchmidt.two_equal_parameter_matching
+#print axioms IsotropicZeroErrorSchmidt.hetero_critical_slope_cert
+
+-- Theorem thm:penultimate & Unified v2.6.0 Master (v2.6.0)
+#print axioms IsotropicZeroErrorSchmidt.penultimate_ensemble_sufficiency
+#print axioms IsotropicZeroErrorSchmidt.penultimate_weighted_cauchy_schwarz
+#print axioms IsotropicZeroErrorSchmidt.penultimate_necessary_ineq
+#print axioms IsotropicZeroErrorSchmidt.penultimate_deficit_decomp
+#print axioms IsotropicZeroErrorSchmidt.penultimate_last_sector_absorption
+#print axioms IsotropicZeroErrorSchmidt.penultimate_two_sided_gap_extraction
+#print axioms IsotropicZeroErrorSchmidt.krawtchouk_core_identities_cert
+#print axioms IsotropicZeroErrorSchmidt.penultimate_finite_boxes_cert
+#print axioms IsotropicZeroErrorSchmidt.isotropic_v260_end_to_end_master

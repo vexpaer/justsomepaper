@@ -9,14 +9,17 @@ import IsotropicZeroErrorSchmidt.CoherenceSpectral
 import IsotropicZeroErrorSchmidt.ProjectorNearFree
 import IsotropicZeroErrorSchmidt.TwoQutritStaircase
 import IsotropicZeroErrorSchmidt.FinitePPTDilution
+import IsotropicZeroErrorSchmidt.ThreeQuarterParity
+import IsotropicZeroErrorSchmidt.HeterogeneousRankSix
+import IsotropicZeroErrorSchmidt.PenultimateThreshold
 
 /-!
 # Isotropic Zero-Error Entanglement Cost & Finite Schmidt-Number Thresholds (Lean 4)
 
 Standalone zero-Mathlib Lean 4.33.1 formalization of the full end-to-end algebraic,
-combinatorial, spectral-SOS, semidefinite, and rational-certificate proofs of
+combinatorial, spectral-SOS, semidefinite, Krawtchouk, and rational-certificate proofs of
 *Exact zero-error entanglement cost of isotropic states and finite Schmidt-number
-thresholds* (v2.4.0) by Ximing Wang (`papers/isotropic-zero-error-schmidt/`).
+thresholds* (v2.6.0) by Ximing Wang (`papers/isotropic-zero-error-schmidt/`).
 
 ## Module Map
 - `IsotropicZeroErrorSchmidt.RatBasic`: Ordered field axioms, finite sums `fsum`,
@@ -31,4 +34,7 @@ thresholds* (v2.4.0) by Ximing Wang (`papers/isotropic-zero-error-schmidt/`).
 - `IsotropicZeroErrorSchmidt.ProjectorNearFree`: **Theorem 14** (§5 / projector near-free separation).
 - `IsotropicZeroErrorSchmidt.TwoQutritStaircase`: **Theorem 15** (§6 / two-qutrit staircase).
 - `IsotropicZeroErrorSchmidt.FinitePPTDilution`: **Theorems 16, 17** (§16 / finite PPT dilution & asymmetric separation).
+- `IsotropicZeroErrorSchmidt.ThreeQuarterParity`: **Theorem `thm:threequarters`** (v2.5.0 / three-quarter parity threshold, rigid Schmidt spectrum, concrete diagonal seeds, weight matching, and 13-digit rational brackets).
+- `IsotropicZeroErrorSchmidt.HeterogeneousRankSix`: **Heterogeneous `n = 3` classification & Theorem `thm:two-equal-three`** (v2.6.0 / unequal-slope parity sharpness, 6-edge distribution, critical slope bracket, split-weight witness, 5 exact `𝔽₂³` diagonal seeds, and exact parameter matching).
+- `IsotropicZeroErrorSchmidt.PenultimateThreshold`: **Theorem `thm:penultimate` & `isotropic_v260_end_to_end_master`** (v2.6.0 / fixed deficiency-two threshold `F_{D-2, n}` to all algebraic orders, Krawtchouk localized kernel, deficit decomposition, last-sector absorption, two-sided gap extraction, and kernel-verified rational boxes for `n = 4, 5, 6, 8`).
 -/

@@ -41,3 +41,7 @@ import PN6
 #print axioms PN6ThreeCopySLD.MeasurementBridge.aRealFactorization
 #print axioms PN6ThreeCopySLD.MeasurementBridge.bOrbitExpanded
 #print axioms PN6ThreeCopySLD.MeasurementBridge.bRealFactorization
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.copyIndex_injective
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_eq_sum_copyBlocks
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_posDef

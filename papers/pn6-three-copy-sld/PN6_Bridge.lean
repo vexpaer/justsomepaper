@@ -307,7 +307,7 @@ theorem rescaling_preserves_lift {M : ℕ}
   intro m j a
   rw [hLift m j a]
   unfold rescaleU rescaleV
-  field_simp [ht]
+  field_simp [ht] <;> ring
 
 theorem rescaling_preserves_gram_trace {M : ℕ}
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) (t : ℝ) (ht : t ≠ 0) :

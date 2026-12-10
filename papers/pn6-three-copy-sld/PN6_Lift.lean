@@ -184,6 +184,35 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
     _ ≤ 1 * Z := mul_le_mul_of_nonneg_right hcoef hZ
     _ = ∑ j, (z j)^2 := by simp [Z]
 
+
+/-- The support scaling inequality is exactly a positive residual effect
+when written as a sum of rank-one matrices. -/
+theorem exists_scaled_support_residual (v : m → q → ℝ) :
+    ∃ t : ℝ, 0 < t ∧
+      (1 - ∑ i, Matrix.vecMulVec (fun j => t * v i j)
+        (fun j => t * v i j) : Matrix q q ℝ).PosSemidef := by
+  obtain ⟨t, ht, hbound⟩ := exists_positive_support_scale v
+  refine ⟨t, ht, Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_⟩
+  · rw [Matrix.IsHermitian]
+    ext i j
+    simp [Matrix.vecMulVec]
+    ring
+  · intro z
+    have hquad :
+        star z ⬝ᵥ
+          ((∑ i, Matrix.vecMulVec (fun j => t * v i j)
+            (fun j => t * v i j)) *ᵥ z) =
+          ∑ i, (∑ j, (t * v i j) * z j)^2 := by
+      simp [Matrix.dotProduct, Matrix.mulVec, Matrix.vecMulVec,
+        Finset.sum_mul, Finset.mul_sum, Finset.sum_comm,
+        mul_assoc, mul_left_comm, mul_comm]
+    have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
+        ∑ j, (z j)^2 := by
+      simp [Matrix.dotProduct, Matrix.mulVec]
+    have h := hbound z
+    rw [Matrix.mulVec_sub, Matrix.dotProduct_sub, hid, hquad]
+    linarith
+
 end
 
 end FiniteMeasurement

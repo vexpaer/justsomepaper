@@ -27,3 +27,5 @@ import PN6
 #print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedEffect_posSemidef
 #print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedEffect_sum
 #print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedPOVM_complete
+
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_positive_support_scale

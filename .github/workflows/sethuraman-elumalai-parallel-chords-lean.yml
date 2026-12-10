@@ -57,8 +57,8 @@ jobs:
         if: always()
         with:
           name: sethuraman-elumalai-lean-audit
-          path: "$RUNNER_TEMP/se104-axiom-audit.txt"
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/se104-axiom-audit.txt
+          if-no-files-found: error
 
   manuscript:
     runs-on: ubuntu-24.04
@@ -87,7 +87,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: sethuraman-elumalai-paper
-          path: "$RUNNER_TEMP/se104-paper/paper.pdf"
+          path: ${{ runner.temp }}/se104-paper/paper.pdf
+          if-no-files-found: error
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

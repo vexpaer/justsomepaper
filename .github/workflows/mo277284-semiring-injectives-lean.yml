@@ -105,7 +105,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=mo277284-semiring-injectives-v1.0.1
+          tag=mo277284-semiring-injectives-v1.0.2
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
           gh release create "$tag" \
             papers/mo277284-semiring-injectives/build/MO_277284_Semiring_Injectives.pdf \
@@ -113,5 +113,5 @@ jobs:
             papers/mo277284-semiring-injectives/MO277284Lean.zip \
             papers/mo277284-semiring-injectives/verify_mo277284.py \
             --target "$GITHUB_SHA" \
-            --title "MO 277284 — Enough injectives in semimodule categories v1.0.1" \
-            --notes "Provisional first characterization for MathOverflow Question 1 and provisional first end-to-end Lean formalization. Campion's partial non-uniform-idempotency result is credited; Questions 2–4 on subvarieties, congruence-modularity and residual smallness are outside scope. PDF compiled from the repository TeX; see PRIORITY.md for prior-work attribution."
+            --title "MO 277284 — Enough injectives in semimodule categories v1.0.2" \
+            --notes "Provisional first characterization for MathOverflow Question 1 and provisional first end-to-end Lean formalization. Katsov's sufficiency result and Il'in's stronger injective-envelope theorem are credited; the new contribution is necessity from enough injectives. The MO edit's non-uniform-idempotency claim is contradicted by Z×B. Questions 2–4 are outside scope; this release supersedes v1.0.0 and v1.0.1. PDF compiled from the repository TeX; see PRIORITY.md for prior-work attribution."

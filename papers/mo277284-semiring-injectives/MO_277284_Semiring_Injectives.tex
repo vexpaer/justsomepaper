@@ -39,7 +39,7 @@
 \maketitle
 
 \begin{abstract}
-We completely resolve MathOverflow Question 277284 (\emph{``Which semirings have enough injectives in their category of modules?''}, Tim Campion, July 2017): for any unital semiring $R$ (not necessarily commutative), the category $\Mod_R$ of left $R$-modules has enough injectives if and only if there exists an element $s \in R$ such that
+We answer Question~1 of MathOverflow Question 277284 (\emph{``Which semirings have enough injectives in their category of modules?''}, Tim Campion, July 2017): for any unital semiring $R$ (not necessarily commutative), the category $\Mod_R$ of left $R$-modules has enough injectives if and only if there exists an element $s \in R$ such that
 \[
 1_R + 1_R + s = 1_R.
 \]
@@ -47,9 +47,11 @@ Necessity is proved by constructing an explicit $R$-module embedding $\SubS(R) \
 \end{abstract}
 
 \section{Introduction}
-In MathOverflow Question~277284 \cite{MO277284}, Tim Campion asked for a characterization of those unital semirings $R$ for which the category $\Mod_R$ of left $R$-modules (i.e., commutative monoids equipped with a unital, bilinear left $R$-action) has enough injectives. Prior literature settled only special cases: every unital ring has enough injectives by Baer's criterion and $\Hom_\Z(R, \Q/\Z)$, and every additively idempotent semiring ($1+1=1$) has enough injectives by Golan \cite[Corollary~17.34]{Golan1999} (see also Abuhlail--Noegraha \cite{AbuhlailNoegraha2019} and Noegraha \cite{Noegraha2014}), whereas $\Mod_\N$ fails to have enough injectives. The edit to Campion's question also proves that if no uniform idempotency law $nr=(n+1)r$ holds for any $n\in\N$, then $\Mod_R$ has enough injectives iff $R$ is a ring; the uniform-idempotency cases remained open. The present criterion resolves those cases. Campion observed that hybrid semirings such as $\Z \sqcup \{0_{\mathrm{new}}\}$ also appear to have enough injectives, suggesting a broader algebraic condition.
+In MathOverflow Question~277284 \cite{MO277284}, Tim Campion asked for a characterization of those unital semirings $R$ for which the category $\Mod_R$ of left $R$-modules (i.e., commutative monoids equipped with a unital, bilinear left $R$-action) has enough injectives. The sufficiency of additive regularity is classical: Katsov proved that every semimodule over an additively regular semiring has an injective envelope, hence enough injectives \cite{Katsov1997}. The condition in our theorem is exactly additive regularity: if $1+1+s=1$, then for every $r\in R$, $r+r+sr=(1+1+s)r=r$; conversely, apply additive regularity to $r=1$. Il'in later characterized the stronger property that every semimodule has an injective envelope \cite{Ilin2021}; this does not settle whether the weaker assumption of enough injectives alone forces additive regularity.
 
-We prove that the exact necessary and sufficient condition is the existence of an additive ``retraction witness'' for $2$:
+The edit to Campion's question suggests that without a uniform idempotency law $nr=(n+1)r$, only rings can have enough injectives. This assertion is false as stated: $R=\Z\times\B$ is additively regular (for $(a,b)$ take $(-a,0)$), so Katsov's theorem gives enough injectives, while $(1,0)$ rules out every uniform law $nr=(n+1)r$. The new step here is the converse under the weaker enough-injectives hypothesis.
+
+We prove that the exact necessary and sufficient condition is the existence of an additive retraction witness for $2$:
 
 \begin{theorem}[Main Theorem; \texttt{mo277284\_enough\_injectives\_iff}]\label{thm:main}
 Let $R$ be any unital semiring (possibly non-commutative). The category $\Mod_R$ of left $R$-modules has enough injectives if and only if there exists $s \in R$ such that
@@ -57,6 +59,8 @@ Let $R$ be any unital semiring (possibly non-commutative). The category $\Mod_R$
 1_R + 1_R + s = 1_R.
 \]
 \end{theorem}
+
+\paragraph{Additive regularity.} A semiring $R$ is additively regular if for every $r\in R$ there is $t\in R$ with $r+r+t=r$. The witness condition above is equivalent to this definition: take $t=sr$ in one direction and $r=1$ in the other.
 
 Here ``has enough injectives'' means that every left $R$-module $M$ admits an injective $R$-module homomorphism $\iota : M \hookrightarrow I$ into an injective $R$-module $I$, where injectivity is defined with respect to all monomorphisms (injective $R$-module homomorphisms) $f : A \hookrightarrow B$.
 
@@ -228,6 +232,12 @@ J.~Abuhlail and R.~G.~Noegraha, \emph{Injective Semimodules -- Revisited}, arXiv
 
 \bibitem{Noegraha2014}
 R.~G.~Noegraha, \emph{Injective Semimodules}, PhD Thesis, King Fahd University of Petroleum and Minerals, 2014, \url{https://eprints.kfupm.edu.sa/id/eprint/140745/1/Rangga_PhD_Thesis_201202580.pdf}.
+\bibitem{Katsov1997}
+Y.~Katsov, \emph{Tensor products and injective envelopes of semimodules over additively regular semirings}, Algebra Colloquium \textbf{4}(2) (1997), 121--131.
+
+\bibitem{Ilin2021}
+S.~N.~Il'in, \emph{On semirings all of whose semimodules have injective envelopes}, Journal of Algebra and Its Applications \textbf{20}(7) (2021), 2150130, \url{https://doi.org/10.1142/S0219498821501309}.
+
 \end{thebibliography}
 
 \end{document}

@@ -1,5 +1,7 @@
 # Exact LOCC cost of antisymmetric support states
 
+The [isotropic exponential strong-converse supplement](isotropic-exponential-strong-converse/) proves that the exponential converse threshold equals the ordinary LOCC cost in every dimension. It also applies to qubit Bell-diagonal states and depolarizing-channel simulation. The higher-dimensional cost value is not asserted.
+
 The [separability threshold supplement](symmetry-threshold-cost/) gives the optimal one-copy qubit-extraction instrument, the sharp isotropic LOCC cost order near separability, and exact fixed-copy leading formation coefficients for both isotropic and Werner states. It does not evaluate the higher-dimensional regularized coefficient.
 
 The [two-isotropic additivity supplement](two-isotropic-additivity/) proves exact formation additivity for two arbitrary isotropic states, with different dimensions and fidelities allowed, and sharp two-factor depolarizing log-Sobolev tensorization. It does not claim all-copy additivity.

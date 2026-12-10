@@ -1,0 +1,50 @@
+name: Isotropic exponential strong converse
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/antisymmetric-ququart-exact-cost/isotropic-exponential-strong-converse/**'
+      - '.github/workflows/antisymmetric-isotropic-exponential-strong-converse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the source and replay exact supporting checks
+        working-directory: papers/antisymmetric-ququart-exact-cost/isotropic-exponential-strong-converse
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python verify_strong_converse.py | diff -u exact-replay.log -
+          mkdir release
+          cp isotropic-exponential-strong-converse.pdf release/
+          zip -q release/antisymmetric-ququart-exact-cost-v1.9.0-source.zip SHA256SUMS README.md PRIORITY.md CITATION.cff isotropic-exponential-strong-converse.tex isotropic-exponential-strong-converse.pdf verify_strong_converse.py exact-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antisymmetric-isotropic-exponential-strong-converse
+          if-no-files-found: error
+          path: papers/antisymmetric-ququart-exact-cost/isotropic-exponential-strong-converse/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: antisymmetric-isotropic-exponential-strong-converse
+      - name: Publish source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=antisymmetric-ququart-exact-cost-v1.9.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" isotropic-exponential-strong-converse.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exponential strong converse for all isotropic states v1.9.0" --notes "Shows that every isotropic state has an exponential LOCC converse at its true cost, and transfers the threshold to qubit Bell-diagonal states and parallel and sequential depolarizing-channel simulation. This does not evaluate the higher-dimensional rate or give new Lean coverage."

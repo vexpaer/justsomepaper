@@ -110,7 +110,6 @@ theorem pairedEffect_sum (a c : m → q → ℝ) (i : m) :
       Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i) := by
   ext x y
   simp [pairedEffect, Matrix.vecMulVec]
-  ring
 
 def pairedTotal (a c : m → q → ℝ) : Matrix q q ℝ :=
   ∑ i, (pairedEffect a c i true + pairedEffect a c i false)
@@ -119,6 +118,7 @@ def pairedTotal (a c : m → q → ℝ) : Matrix q q ℝ :=
 def residualEffect (a c : m → q → ℝ) : Matrix q q ℝ :=
   1 - pairedTotal a c
 
+omit [DecidableEq q] [DecidableEq m] in
 theorem pairedTotal_eq (a c : m → q → ℝ) :
     pairedTotal a c =
       ∑ i, (Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i)) := by

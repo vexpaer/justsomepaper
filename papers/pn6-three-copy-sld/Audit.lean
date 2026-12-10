@@ -29,3 +29,6 @@ import PN6
 #print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedPOVM_complete
 
 #print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_positive_support_scale
+
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_scaled_support_residual
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_paired_POVM_from_complement_contraction

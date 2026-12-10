@@ -20,7 +20,7 @@ bridge theorem below states exactly the finite-dimensional data it needs.
 -/
 
 open Matrix
-open scoped BigOperators
+open scoped BigOperators Kronecker
 
 namespace PN6ThreeCopySLD
 
@@ -446,6 +446,90 @@ theorem threeCopyGram_partialTrace (i j : Fin 3) :
     rw [hc]
     norm_num
 
+
+/-- Select one tensor digit and encode the other two as a Fin 16 index. -/
+def copyDigit (k : Fin 3) (a : Fin 64) : Nat :=
+  match k.val with
+  | 0 => a.val / 16
+  | 1 => a.val / 4 % 4
+  | _ => a.val % 4
+
+def copyRest (k : Fin 3) (a : Fin 64) : Nat :=
+  match k.val with
+  | 0 => a.val % 16
+  | 1 => 4 * (a.val / 16) + a.val % 4
+  | _ => a.val / 4
+
+def copyIndex (k : Fin 3) (r : Fin 3 × Fin 64) : Fin 12 × Fin 16 :=
+  (⟨4*r.1.val + copyDigit k r.2, by
+      have hi := r.1.isLt
+      have ha := r.2.isLt
+      fin_cases k <;> simp [copyDigit] <;> omega⟩,
+   ⟨copyRest k r.2, by
+      have ha := r.2.isLt
+      fin_cases k <;> simp [copyRest] <;> omega⟩)
+
+theorem copyIndex_injective (k : Fin 3) : Function.Injective (copyIndex k) := by
+  intro r c h
+  rcases r with ⟨i,a⟩
+  rcases c with ⟨j,b⟩
+  have h1 := congrArg (fun x : Fin 12 × Fin 16 => x.1.val) h
+  have h2 := congrArg (fun x : Fin 12 × Fin 16 => x.2.val) h
+  have ha := a.isLt
+  have hb := b.isLt
+  have hi := i.isLt
+  have hj := j.isLt
+  fin_cases k <;> simp [copyIndex, copyDigit, copyRest] at h1 h2
+  all_goals
+    apply Prod.ext
+    · apply Fin.ext
+      omega
+    · apply Fin.ext
+      omega
+
+def copyBlock (k : Fin 3) : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ :=
+  (h20Explicit ⊗ₖ (1 : Matrix (Fin 16) (Fin 16) ℝ)).submatrix
+    (copyIndex k) (copyIndex k)
+
+theorem copyBlock_posDef (k : Fin 3) : (copyBlock k).PosDef := by
+  unfold copyBlock
+  exact (h20Explicit_posDef.kronecker Matrix.PosDef.one).submatrix
+    (copyIndex_injective k)
+
+theorem copyRest_zero_eq (a b : Fin 64) :
+    a.val % 16 = b.val % 16 ↔
+      a.val / 4 % 4 = b.val / 4 % 4 ∧ a.val % 4 = b.val % 4 := by
+  omega
+
+theorem copyRest_one_eq (a b : Fin 64) :
+    4*(a.val/16)+a.val%4 = 4*(b.val/16)+b.val%4 ↔
+      a.val/16 = b.val/16 ∧ a.val%4 = b.val%4 := by
+  omega
+
+theorem copyRest_two_eq (a b : Fin 64) :
+    a.val/4 = b.val/4 ↔
+      a.val/16 = b.val/16 ∧ a.val/4%4 = b.val/4%4 := by
+  omega
+
+/-- The actual three-copy Gram is a positive multiple of the sum of
+three reindexed Kronecker products. -/
+theorem threeCopyGram_eq_sum_copyBlocks :
+    threeCopyGram = (1 / 20 : ℝ) •
+      (copyBlock 0 + copyBlock 1 + copyBlock 2) := by
+  ext r c
+  rcases r with ⟨i,a⟩
+  rcases c with ⟨j,b⟩
+  simp [threeCopyGram, threeCopyH20, copyBlock, Matrix.submatrix,
+    Matrix.kronecker_apply, copyIndex, copyDigit, copyRest, h20Explicit,
+    Matrix.one_apply, Fin.ext_iff, copyRest_zero_eq, copyRest_one_eq,
+    copyRest_two_eq]
+  split_ifs <;> ring
+
+theorem threeCopyGram_posDef : threeCopyGram.PosDef := by
+  rw [threeCopyGram_eq_sum_copyBlocks]
+  exact (((copyBlock_posDef 0).add (copyBlock_posDef 1)).add
+    (copyBlock_posDef 2)).smul (by norm_num : (0 : ℝ) < 1/20)
+
 /-- The stacked support-complement SLD block. -/
 def stackedSLDBlock (B : Fin 3 → Fin 64 → Fin 4032 → ℝ) :
     Matrix (Fin 3 × Fin 64) (Fin 4032) ℝ :=
@@ -460,8 +544,7 @@ theorem exists_saturating_paired_measurement_of_gram {M : ℕ}
     (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
     (hX : productFactorMatrix u v * (productFactorMatrix u v)ᴴ = threeCopyGram)
-    (hB : stackedSLDBlock B * (stackedSLDBlock B)ᴴ = threeCopyGram)
-    (hPD : threeCopyGram.PosDef) :
+    (hB : stackedSLDBlock B * (stackedSLDBlock B)ᴴ = threeCopyGram) :
     ∃ (u' : Fin M → Fin 3 → ℝ) (v' : Fin M → Fin 64 → ℝ)
       (k : Fin M → Fin 4032 → ℝ),
       IsDouglasLift B u' v' k ∧
@@ -485,7 +568,7 @@ theorem exists_saturating_paired_measurement_of_gram {M : ℕ}
         (20 / 57 : ℝ) * (if i = j then 1 else 0)) := by
   let BM := stackedSLDBlock B
   have hBM : BM * BMᴴ = threeCopyGram := hB
-  have hPos : (BM * BMᴴ).PosDef := by rw [hBM]; exact hPD
+  have hPos : (BM * BMᴴ).PosDef := by rw [hBM]; exact threeCopyGram_posDef
   have hEq : FiniteMeasurement.productFactorMatrix u v *
       (FiniteMeasurement.productFactorMatrix u v)ᴴ = BM * BMᴴ := by
     change productFactorMatrix u v * (productFactorMatrix u v)ᴴ = _

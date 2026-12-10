@@ -241,7 +241,7 @@ theorem locally_unbiased {M : ℕ}
   intro i j
   have hterm : ∀ m : Fin M,
       estimatorPositive u m i * rawPositiveDerivative B v k m j +
-      estimatorNegative u m i * rawNegativeDerivative B v k m j =
+      estimatorNegative u m i * (@rawNegativeDerivative M B v k m j) =
         (20 / 57 : ℝ) * (1 / 64 : ℝ) *
           (u m i * u m j * supportNormSq v m) := by
     intro m
@@ -351,8 +351,7 @@ theorem rescaling_preserves_gram_trace {M : ℕ}
       intro m
       unfold rescaleU
       rw [hnorm m]
-      field_simp [ht]
-      ring
+      field_simp [ht] <;> ring
     calc
       (∑ m : Fin M, u m i * u m j * supportNormSq v m)
           = ∑ m : Fin M, rescaleU t u m i * rescaleU t u m j *

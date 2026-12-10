@@ -1,0 +1,12 @@
+# Exact Schmidt numbers of isotropic products
+
+**Ximing Wang · v1.0.0 · 2026-12-10**
+
+- Complete two-factor qubit classification for arbitrary fidelities. The rank-three endpoint for identical factors is \((2+\sqrt{2})/4 \approx 0.85355339\), not \(\sqrt{3}/2\). In the entangled quadrant, the rank-three region is a quarter disk.
+- An exact rank-deficiency witness for any nonnegative combination of partial Bell projections, for arbitrarily many factors of heterogeneous dimensions. Its optimum and, for positive singleton weights, optimizer rigidity follow from a product-kernel resolvent comparison.
+- Exact full-Schmidt-number threshold in all dimensions and all tensor lengths: the last transition is governed by a product of one-site square-root expressions. For identical factors it occurs at infidelity asymptotic to (ln 2)^2/[(d−1)n^2], not the exponentially small scale of the global fidelity test.
+- Arbitrary-factor exact low-rank region up to the smallest active local dimension; exact regularized zero-error cost at infinitely many fidelities and a sharp first-order expansion near separability. This is not a formula for the vanishing-error cost or for arbitrary ranks of arbitrary products.
+
+[Paper](isotropic-zero-error-schmidt.pdf) · [TeX](isotropic-zero-error-schmidt.tex) · [Priority and scope](PRIORITY.md)
+
+Replay the exact supporting arithmetic with `python3 verify_moments.py | diff -u exact-replay.log -` and verify the snapshot with `sha256sum -c SHA256SUMS`. To build the manuscript, run `pdflatex -interaction=nonstopmode -halt-on-error isotropic-zero-error-schmidt.tex` twice with standard LaTeX packages. The proof is analytic; there is no Lean formalization.

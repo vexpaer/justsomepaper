@@ -1,0 +1,122 @@
+from fractions import Fraction as Q
+from itertools import product, combinations
+from math import prod
+
+def subsets(n):
+    return [frozenset(T) for j in range(n+1) for T in combinations(range(n),j)]
+
+# Independent word-pair contraction, retaining both branches of every pair:
+def unscaled_moment(words,T):
+    n=len(words[0])
+    return Q(sum(all(x[i]==y[i] for i in range(n) if i not in T)
+                 for x in words for y in words),len(words))
+
+count=0
+for dims in [(2,), (2,2), (2,4,3), (3,3), (3,3,4), (4,5,6), (2,3,5,2)]:
+    n=len(dims); SS=subsets(n)
+    for k in range(2,min(dims)+1):
+        for rs in product([Q(0),Q(1,10),Q(1,4),Q(1,2),Q(1)],repeat=n):
+            if prod(1+r for r in rs)>k:
+                continue
+            w={S:prod(rs[i] for i in S)/(k-1) for S in SS if S}
+            w[frozenset()]=1-sum(w.values())
+            assert all(x>=0 for x in w.values())
+            seeds={S:[tuple(a if i in S else 0 for i in range(n))
+                      for a in range(k if S else 1)] for S in SS}
+            for T in SS:
+                assert sum(w[S]*unscaled_moment(seeds[S],T) for S in SS)==prod(1+rs[i] for i in T)
+                count+=1
+
+# At the upper rank-3 circle, represent amplitudes times sqrt(2)
+# by [1,2*y,2*x,0]; collision formula independently gives each fidelity.
+circle=0
+for a,b in product(range(1,18),repeat=2):
+    t=Q(min(a,b),max(a,b))
+    x=(1-t*t)/(2*(1+t*t)); y=t/(1+t*t)
+    coeff=dict(zip(product(range(2),repeat=2),[1,2*y,2*x,0]))
+    assert sum(c*c for c in coeff.values())==2
+    for T in subsets(2):
+        ans=sum(coeff[u]*coeff[v] for u,v in product(coeff,repeat=2)
+                if all(u[i]==v[i] for i in range(2) if i not in T))/(2*(2**len(T)))
+        assert ans==prod((Q(1,2)+[x,y][i]) for i in T)
+        circle+=1
+
+# Check the deleted rook eigenvalue in exact squared form for rational weights.
+deleted=0
+for u,v in product(range(1,20),repeat=2):
+    # The shifted matrix is the weighted two-edge star; its square
+    # maps the center to (u^2+v^2)/4 times the center.
+    A=[[0,Q(v,2),Q(u,2)],[Q(v,2),0,0],[Q(u,2),0,0]]
+    B=[[sum(A[i][k]*A[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    assert B[0]==[Q(u*u+v*v,4),0,0]
+    assert B[1][2]**2==B[1][1]*B[2][2]
+    deleted+=1
+# Historical threshold squared: ((2+sqrt(2))/4)^2 < 3/4 iff (4 sqrt(2))^2 < 6^2.
+assert 32<36
+print(f"Exact word-contraction moments: {count}")
+print(f"Exact circular construction moments: {circle}")
+print(f"Exact weighted deleted-star checks: {deleted}")
+
+# Independent full-matrix cofactor check of the resolvent formula.
+def det(A):
+    A=[row[:] for row in A]
+    ans=Q(1)
+    for i in range(len(A)):
+        p=next((j for j in range(i,len(A)) if A[j][i]),None)
+        if p is None:
+            return Q(0)
+        if p!=i:
+            A[p],A[i]=A[i],A[p]; ans=-ans
+        x=A[i][i]; ans*=x
+        for j in range(i+1,len(A)):
+            f=A[j][i]/x
+            for k in range(i+1,len(A)):
+                A[j][k]-=f*A[i][k]
+    return ans
+resolvent=0
+for dims in [(2,), (2,2), (2,3), (2,2,2), (2,3,2), (3,4)]:
+    n=len(dims); SS=subsets(n)[1:]
+    D=prod(dims); words=list(product(*(range(d) for d in dims)))
+    for seed in range(1,5):
+        w={T:Q((seed*j+j*j)%7+1,seed+j) for j,T in enumerate(SS,1)}
+        W=sum(w.values())
+        ell={S:sum(w[T] for T in SS if T&S) for S in SS}
+        g=min(ell.values())
+        for den in (2,3,7,13):
+            delta=g/den
+            B=[[((W-delta) if a==b else Q(0))-
+                sum(w[T]/prod(dims[i] for i in T) for T in SS
+                    if all(a[i]==b[i] for i in range(n) if i not in T))
+                for b in words] for a in words]
+            target=(-1/delta+sum(prod(dims[i]-1 for i in S)/(ell[S]-delta) for S in SS))/D
+            assert det([row[1:] for row in B[1:]])==det(B)*target
+            resolvent+=1
+print(f"Exact heterogeneous resolvent cofactor checks: {resolvent}")
+
+# Exact boundary seeds, independently checked via diagonal word contractions.
+boundary=0
+for d in [(2,2),(2,3,3),(3,2,4),(4,3),(2,2,2,2)]:
+    n=len(d); words=list(product(*(range(m) for m in d)))
+    D=prod(d)
+    for early in product([Q(1,16),Q(1,8),Q(1,6),Q(1,4)],repeat=n-1):
+        P=prod(1+(m-1)*a for m,a in zip(d,early))
+        tail=(2/P-1)/(d[-1]-1)
+        if not 0<tail<1:
+            continue
+        a=early+(tail,)
+        f=[1/(1+(m-1)*v*v) for m,v in zip(d,a)]
+        x={z:2-prod(1+a[i]*(d[i]*(z[i]==0)-1) for i in range(n)) for z in words}
+        assert x[(0,)*n]==0
+        assert all(x[z]>0 for z in words[1:])
+        norm=sum(v*v for v in x.values())
+        assert norm>0
+        for T in subsets(n):
+            R=[i for i in range(n) if i not in T]
+            bins={}
+            for z,v in x.items():
+                key=tuple(z[i] for i in R)
+                bins[key]=bins.get(key,Q(0))+v
+            moment=sum(v*v for v in bins.values())/(norm*prod(d[i] for i in T))
+            assert moment==prod(f[i] for i in T)
+            boundary+=1
+print(f"Exact Fourier-boundary construction moments: {boundary}")

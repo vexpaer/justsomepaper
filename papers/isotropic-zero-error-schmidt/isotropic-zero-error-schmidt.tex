@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.89in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Exact Schmidt numbers of isotropic products and the rank-deficiency Bell bound},pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Exact Schmidt numbers of isotropic products\\and the rank-deficiency Bell bound}
+\author{Ximing Wang}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the product of two qubit isotropic states we determine the Schmidt number at all pairs of fidelities. In particular the rank-three endpoint for two identical copies is $(2+\sqrt2)/4$, not the numerically proposed $\sqrt3/2$ of Terhal and Horodecki. We also prove an arbitrary-factor, arbitrary-dimension sharp bound for nonnegative combinations of partial Bell fidelities on states of nonfull Schmidt number: the largest eigenvalue of an explicit classical averaging matrix with one product-basis vertex deleted. We give the exact full-Schmidt-number threshold for every product of isotropic states via a matching kernel witness and Fourier-phase construction. A separate construction matches the standard product-fidelity lower bound up to the minimum local dimension for any number of isotropic factors, giving infinitely many exact regularized zero-error costs and the sharp first-order cost at the separability boundary.
+\end{abstract}
+
+\section{Notation and the two-qubit classification}
+Write $\Phi_i=|\phi_i\rangle\langle\phi_i|$, where $|\phi_i\rangle=d_i^{-1/2}\sum_{j=0}^{d_i-1}|jj\rangle$, and let $\rho_d(F)=F\Phi+(1-F)(I-\Phi)/(d^2-1)$. For $T\subseteq[n]$ put $\Phi_T=\prod_{i\in T}\Phi_i$ (identity on the other sites). Independent $U_i\otimes\overline U_i$ twirls are mixtures of local operations, with invariant state uniquely fixed by the $2^n$ moments of the $\Phi_T$: inclusion--exclusion gives the joint sector probabilities. Schmidt number $\SN$ is the minimum bound on the Schmidt ranks of the pure states in a convex decomposition; $\log_2\SN$ is the zero-error formation cost expressed in maximally entangled rank units \cite{TH,YC}. Indeed a rank-$k$ maximally entangled state can be converted by LOCC into any pure state of rank at most $k$, and conversely Schmidt number is an LOCC monotone. Thus a fixed integer ebit budget is the ceiling of this logarithm.
+
+Set $F^\sharp=\max\{F,1/2\}$ for qubit factors. Then
+\begin{theorem}\label{thm:two}
+For $\rho_2(F_1)\otimes\rho_2(F_2)$, the Schmidt number is:
+\begin{align*}
+1 &\quad\text{if }F_1,F_2\le 1/2;\\
+2 &\quad\text{otherwise if }4F_1^\sharp F_2^\sharp\le2;\\
+3 &\quad\text{otherwise if }(F_1^\sharp-1/2)^2+(F_2^\sharp-1/2)^2\le1/4;\\
+4 &\quad\text{otherwise.}
+\end{align*}
+For identical factors, the transitions are $1/2,\ 1/\sqrt2,\ (2+\sqrt2)/4$, with each boundary included in the lower class.
+\end{theorem}
+In 2000 Terhal and Horodecki \cite[Fig.~1 and the discussion preceding it]{TH} established the rank-two endpoint and gave numerical evidence for the rank-three endpoint $\sqrt3/2$. Zhu \cite[Fig.~6.6(b) and p.~110]{Zhu} reported numerical evidence against the latter value in 2025. We give an exact answer and a sharp separating witness; no numerical optimization is used in the proof.
+
+\section{Sharp Bell-moment bounds at rank deficiency}
+Let $D=\prod_i d_i$. Identify a pure vector with its $D$ by $D$ coefficient matrix $X$ of Hilbert--Schmidt norm one. Its overlap with $\Phi_T$ is $\langle X,E_TX\rangle$, where $E_iX$ replaces site $i$ by identity divided by $d_i$ after partial trace, and $E_T=\prod_{i\in T} E_i$. This follows by contracting the normalized Bell vector in each selected pair. The products commute and are orthogonal projections in the unnormalized Hilbert--Schmidt inner product. The Schmidt rank of the vector is $\operatorname{rank}X$.
+\begin{theorem}\label{thm:deleted}
+For nonnegative coefficients $w_T$ on the nonempty subsets $T$ of $[n]$, let $H=\sum_T w_TE_T$. Restrict $H$ to matrices diagonal in a product basis, identifying it with a symmetric matrix $H_{\mathrm{cl}}$ on the words $\prod_i[d_i]$. Let $H_{\mathrm{cl}}^{\setminus0}$ be its principal submatrix after deleting the all-zero word. Then
+\[
+ \sup_{\operatorname{rank}X\le D-1,\ \|X\|_2=1}\langle X,HX\rangle
+ =\lambda_{\max}(H_{\mathrm{cl}}^{\setminus0}).
+\]
+A maximizing $X$ can be chosen nonnegative diagonal. If all singleton weights are positive, every maximizing $X$ is obtained from this diagonal maximizer by product-unitary conjugation and a constant phase. The same optimal bound holds on mixed states of Schmidt number at most $D-1$.
+\end{theorem}
+\begin{proof}
+First assume positive singleton weights. Put $W=\sum_T w_T$, $L=W I-H$, and $e_0=I_D/\sqrt D$. The commuting joint spectral spaces are indexed by $S\subseteq[n]$, taking the traceless component at sites in $S$ and the identity at the others. Thus $L$ is zero on $e_0$ and has eigenvalue $\ell_S=\sum_{T:T\cap S\ne\varnothing} w_T$ on the space for $S$. Its positive spectral gap is $g=\min_{S\ne\varnothing}\ell_S$.
+
+If $X$ is rank deficient, choose a unit right-kernel vector $v$ and put $p_v=|v\rangle\langle v|$. Then $\langle p_v,X\rangle=0$. Decompose $X=\alpha e_0+Y$ with $Y\perp e_0$, and let $y_v=p_v-I_D/D$. For $0<\delta<g$ put
+\[
+ C_v(\delta)=\langle y_v,(L-\delta I)^{-1}_{e_0^\perp}y_v\rangle.
+\]
+Weighted Cauchy--Schwarz gives $|\alpha|^2/D\le C_v(\delta)\langle Y,(L-\delta I)Y\rangle$. Therefore $\langle X,LX\rangle\ge\delta\|X\|_2^2$ whenever $\delta D C_v(\delta)\le1$.
+
+For a pure product vector $v_*$, one has $C_v(\delta)\le C_{v_*}(\delta)$ for every $v$. To see this, use the Laplace integral of $e^{t\delta}(\langle p_v,e^{-tL}p_v\rangle-1/D)$. The expansion of
+\[
+ e^{-tL}=e^{-tW}\prod_{T}\big[I+(e^{t w_T}-1)E_T\big]
+\]
+has nonnegative coefficients in the projections $E_U$, since $E_AE_B=E_{A\cup B}$. For each $U$, $\langle p_v,E_Up_v\rangle=\Tr[(\Tr_U p_v)^2]/d_U\le 1/d_U$, with simultaneous equality for a product $v_*$; here $d_U=\prod_{i\in U}d_i$. The integrals converge by the gap.
+
+The strictly increasing function $\delta D C_{v_*}(\delta)$ is zero at $0$ and diverges as $\delta\uparrow g$, because $p_{v_*}$ has nonzero component in every joint spectral space. Let $\delta_*$ be its unique root at value one. With $v_*$ a product basis word, the matrix
+\[
+ X_*=\frac{e_0}{\delta_*\sqrt D}-(L-\delta_* I)^{-1}_{e_0^\perp}y_{v_*}
+\]
+is diagonal and orthogonal to $p_{v_*}$ by the defining equation. Thus it has that basis word in its kernel. Since $(L-\delta_*I)X_*=-p_{v_*}$, it attains Rayleigh quotient $\delta_*$ for $L$. The upper bound on $H$ is $W-\delta_*$ and is already attained on the deleted classical matrix. The latter has nonnegative entries and connected support (positive singleton weights and the Hamming graph with one vertex removed), so its top eigenspace is simple with a nonnegative eigenvector. In the single-vertex case the claim is immediate.
+
+For any maximizing $X$, both weighted Cauchy--Schwarz and the integral comparison must be equalities. Indeed if $\alpha=0$ its $L$ quotient is at least $g$; otherwise strict integral comparison would make the $L$ bound strict. The singleton terms in the heat expansion then force $\Tr[(\Tr_i p_v)^2]=1$ for every $i$, which implies $v$ is product across all sites. Product-unitary covariance now reduces to $v=v_*$, and equality in Cauchy--Schwarz fixes $X$ up to scale. This proves the equality statement. Without positive singleton weights, add a positive perturbation to all singleton weights and take it to zero; both maxima are continuous by compactness. Mixed-state sharpness follows by linearity and the definition of Schmidt number.
+\end{proof}
+
+For computation the product vector has weight $\prod_{i\in S}(d_i-1)/D$ in joint space $S$. The formula for the root can therefore be written
+\[
+ 1=\delta_*\sum_{\varnothing\ne S\subseteq[n]}
+       \frac{\prod_{i\in S}(d_i-1)}{\ell_S-\delta_*}.
+\]
+In particular it is a one-variable certificate of the optimal supporting bound. At full Bell-fidelity saturation there is another simple test valid without restricting to nonnegative mixtures of witnesses: if $\langle\Phi_{[n]}\rangle=(D-1)/D$ and $\SN\le D-1$, every pure component attains $|\Tr X|^2=D-1$, so equality in the trace and rank inequalities forces $X$ to be a phase times a normalized rank-$(D-1)$ orthogonal projection. Writing it as $(I-p_v)/\sqrt{D-1}$ gives
+\[
+ \langle\Phi_T\rangle \le 1-\frac{1-1/d_T}{D-1}.
+\]
+This bound follows by expanding $\|\Tr_T(I-p_v)\|_2^2=d_T(D-2)+\Tr[(\Tr_T p_v)^2]$. Unlike the deleted-vertex criterion, it assumes global-fidelity saturation.
+
+\section{Exact full-Schmidt-number threshold in all dimensions}
+\begin{theorem}\label{thm:full}
+For an arbitrary product $\rho=\bigotimes_{i=1}^n\rho_{d_i}(F_i)$, $\SN(\rho)<D$ if and only if
+\[
+ \prod_{i=1}^n \left(1+\sqrt{\frac{(d_i-1)(1-F_i)}{F_i}}\right)\ge2,
+ \tag{1}\label{eq:sharp-top}
+\]
+with a factor interpreted as infinite at $F_i=0$. In particular, the exact transition from nonfull to full Schmidt number for $n$ copies in dimension $d$ is
+\[
+ F_{d,n}=\frac{1}{1+(2^{1/n}-1)^2/(d-1)}.
+\]
+The boundary has Schmidt number exactly $D-1$ when all fidelities satisfy $1/d_i<F_i<1$. At fixed $d$ the transition occurs at $1-F_{d,n}\sim(\ln 2)^2/[(d-1)n^2]$.
+\end{theorem}
+\begin{proof}
+A separable factor ($F_i\le 1/d_i$) makes nonfull Schmidt number automatic and its factor in (1) is at least $d_i$. A pure maximally entangled factor at $F_i=1$ can be removed: every vector in the support of the product factors through this pure state, so tensoring it multiplies Schmidt number by $d_i$ exactly. If all factors are pure the product is full. We may therefore assume $1/d_i<F_i<1$ for all $i$.
+
+Let $P_S$ be the joint projection on the operator Hilbert space with traceless slots $S$ (so $P_{\varnothing}$ projects onto $e_0$). Put $m_S=\prod_{i\in S}(d_i-1)$, $a_i=\sqrt{(1-F_i)/((d_i-1)F_i)}\in(0,1)$, $a_S=\prod_{i\in S}a_i$, and $B=\sum_{S\ne\varnothing}m_Sa_S=\prod_i(1+(d_i-1)a_i)-1$. The target's joint sector probabilities are $p_S=p_{\varnothing}m_Sa_S^2$ with $p_{\varnothing}=\prod_i F_i$. For any unit right-kernel vector $v$ of a Schmidt-rank-deficient matrix $X$, cancellation of the scalar component in $\langle p_v,X\rangle=0$ and weighted Cauchy--Schwarz give
+\[
+ \frac{\|P_{\varnothing} X\|_2^2}{D}
+ \le
+ \left(\sum_{S\ne\varnothing} a_S\|P_S p_v\|_2^2\right)
+ \left(\sum_{S\ne\varnothing}\frac{\|P_S X\|_2^2}{a_S}\right).
+\]
+The map $\sum_S a_SP_S$ is $\prod_i(a_i I+(1-a_i)E_i)$. Its product expansion has nonnegative coefficients, so the same marginal-purity comparison as in Theorem~\ref{thm:deleted} maximizes its expectation on $p_v$ at any product $v$. The omitted scalar term is always $1/D$, so the first parenthesis is at most $B/D$. Now average over any Schmidt-rank-deficient decomposition of the target. The bound becomes $p_{\varnothing}\le B\sum_{S\ne\varnothing}p_S/a_S=p_{\varnothing}B^2$. Thus $B\ge1$ is necessary.
+
+For sufficiency, use the product discrete Fourier basis on the $D$ diagonal entries of $X$, indexed by characters $\chi$ of $\prod_i\mathbb{Z}/d_i$. The mask $S$ of a character is its set of nontrivial coordinates. On the diagonal subspace $P_S$ is exactly the Fourier mask projection, with $m_S$ characters. Assign the Fourier coefficient at each character of mask $S$ magnitude $\sqrt{p_{\varnothing}}a_S$. Their total squared norm is one. The constant coefficient is the largest because $a_i\le1$, and the sum of the other magnitudes is $\sqrt{p_{\varnothing}}B$. When $B\ge1$, the polygon inequality supplies phases whose complex sum of coefficients is zero. For completeness, the possible modulus of a sum of vectors with prescribed lengths fills the interval from the positive part of the longest length minus the sum of all others to the total length: this follows by adding one vector at a time and using the triangle-inequality interval for two vectors. The inverse Fourier vector therefore vanishes at the all-zero word. The associated diagonal $X$ is rank deficient and has $\|P_S X\|_2^2=p_S$ for every mask. Twirling gives the exact product state. Solving (1) for identical factors and expanding $2^{1/n}$ proves the stated formula and asymptotic.
+At $B=1$, every pure component in any rank-deficient decomposition must attain equality in both comparisons. For a nonzero component the right parenthesis in Cauchy--Schwarz cannot vanish: otherwise $X$ is a scalar matrix, which is not rank deficient. The strictly positive singleton coefficients in the expansion then force $v$ to be product. Equality in weighted Cauchy--Schwarz fixes its nonconstant sector coefficients to a common scalar multiple of $-a_S P_Sp_v$ relative to the constant coefficient. After product-unitary conjugation sending $v$ to the all-zero word, this gives the same diagonal seed as in the Fourier construction with all nonconstant phases opposite the constant phase. Up to a common nonzero scale its entries at words $z$ are
+\[
+ 2-\prod_i\bigl(1+a_i(d_i\mathbf{1}_{z_i=0}-1)\bigr).
+\]
+The product at zero is $2$ and at every other word is nonnegative and strictly smaller, since $0<a_i<1$. Thus the seed, and every required pure component, has rank exactly $D-1$.
+\end{proof}
+
+The global maximally entangled fidelity test alone guarantees full Schmidt number only at $F>(1-d^{-n})^{1/n}$, an exponentially narrower high-fidelity region as $n$ grows. The tensor-product sector data are therefore essential even for distinguishing the last two Schmidt-number classes. For two qubits, the nonfull criterion in (1) agrees with the quarter disk in Theorem~\ref{thm:two}; the path witness gives a linear supporting inequality for every boundary direction.
+
+\section{Constructive low-rank exact region for arbitrary products}
+Factors with $F_i\le 1/d_i$ are separable and may be appended locally and discarded without changing Schmidt number. It suffices to use the remaining factors.
+\begin{theorem}\label{thm:all}
+For all $F_i\ge 1/d_i$, put $q_i=d_iF_i$. For any integer $1\le k\le\min_i d_i$, the Schmidt number of $\bigotimes_i\rho_{d_i}(F_i)$ is at most $k$ if and only if $\prod_iq_i\le k$. This criterion includes an exact Schmidt number $\lceil\prod_i q_i\rceil$ whenever that integer is at most $\min_i d_i$.
+\end{theorem}
+\begin{proof}
+The global Bell fidelity is $\prod_i F_i$, while a rank-$k$ normalized matrix satisfies $|\Tr X|^2/D\le k/D$ by Cauchy--Schwarz on singular values. This proves the lower bound, including mixed states by linearity. For $k=1$, the sufficiency follows by separability at $1/d_i$.
+
+For $k\ge2$, for each nonempty $S$ form the pure state with coefficient matrix diagonal and equal to $k^{-1/2}$ on the following $k$ words: put the same symbol $j\in\{0,\ldots,k-1\}$ at each coordinate in $S$ and zero outside $S$. Its Bell moment at $T$ is $(1+(k-1)\mathbf1_{S\subseteq T})/d_T$. In fact the off-diagonal terms in the pure-state density survive the other-coordinate contractions exactly when the words are identical outside $T$; if they survive they all contribute $1/(kd_T)$. Give the seed for $S$ probability $\prod_{i\in S}(q_i-1)/(k-1)$; put remaining mass on the rank-one all-zero seed. The total assigned mass is $(\prod_i q_i-1)/(k-1)\le1$. Summing the moments gives $\prod_{i\in T}q_i/d_T=\prod_{i\in T}F_i$. Independent twirls give the desired product exactly, without increasing rank.
+\end{proof}
+
+For any $d\ge2$, write $x=\log_2(dF)>0$, $F\ge 1/d$, and let $E_0$ be the regularized zero-error LOCC cost. Submultiplicativity of Schmidt number (tensor the decompositions) yields a limit, equal to the infimum of the per-copy costs. For $2\le k\le d$ with $x\le\log_2 k$, the theorem gives
+\[
+ x\le E_0(\rho_d(F))\le
+       \frac{\log_2 k}{\lfloor(\log_2 k)/x\rfloor}.
+\]
+In particular $E_0=x$ exactly at $dF=k^{1/m}$ for every integer $m\ge1$ and $2\le k\le d$; for every fixed $d$ one has $E_0=x+O_d(x^2)$ as $F\downarrow1/d$. The sharp first-order coefficient in $F-1/d$ is $d/\ln 2$. This is a statement about zero error; it does not give the ordinary vanishing-error cost in dimension $d\ge3$.
+
+\section{Proof of the classification}
+For two qubits, the rank-three compression of $w_1 E_1+w_2E_2$ is the matrix on a three-vertex path with diagonal $(w_1+w_2)/2$ and edges $w_1/2,w_2/2$. Its largest eigenvalue is $(w_1+w_2+\sqrt{w_1^2+w_2^2})/2$. Theorem~\ref{thm:deleted} consequently gives a necessary condition $w_1 x_1+w_2 x_2\le\sqrt{w_1^2+w_2^2}/2$ for every $w_i\ge0$, where $x_i=F_i-1/2$. For $x_i\ge0$ these are precisely $x_1^2+x_2^2\le1/4$.
+
+On the quarter-circle boundary use the coefficient matrix
+\[
+ X=\diag\left(1/\sqrt2,\sqrt2\,x_2,\sqrt2\,x_1,0\right)
+\]
+in order $00,01,10,11$. It has norm one and rank at most three. Partial traces give moments $1/2+x_1$ and $1/2+x_2$; the joint Bell moment is $(\Tr X)^2/4=(1/2+x_1)(1/2+x_2)$ because $x_1^2+x_2^2=1/4$. Independent twirling gives the product with those fidelities. For interior points choose a coordinatewise dominating boundary point and independently mix its factors with the separable isotropic state at $F_i=1/2$ using local discard and replacement; this preserves the product form and cannot increase Schmidt number. The rank-two criterion follows from Theorem~\ref{thm:all}; separable factors are simply discarded/appended. This proves Theorem~\ref{thm:two}.
+
+\begin{thebibliography}{9}
+\bibitem{TH} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301 (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
+\bibitem{Zhu} X. Zhu, \emph{Quantum Entanglement with Geometric Measures}, Ph.D. thesis, Hong Kong University of Science and Technology (2025). \href{https://repository.hkust.edu.hk/ir/bitstream/1783.1-152294/1/1783.1-152294.pdf\#page=123}{Chapter 6, p.~110}.
+\bibitem{YC} Q. Yue and E. Chitambar, \emph{The zero-error entanglement cost is highly non-additive}, J. Math. Phys. 60, 112204 (2019). \href{https://arxiv.org/abs/1808.10516}{arXiv:1808.10516}.
+\end{thebibliography}
+\noindent\textbf{Disclosure.} AI assistance was used to explore and draft the mathematical arguments. The accompanying arithmetic replay is not a formal proof or a Lean verification.
+\end{document}

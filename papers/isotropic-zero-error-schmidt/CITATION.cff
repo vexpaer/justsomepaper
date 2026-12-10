@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this manuscript if you use the results."
+type: article
+title: "Exact Schmidt numbers of isotropic products and the rank-deficiency Bell bound"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.0.0
+date-released: 2026-12-10
+repository-code: https://github.com/vexpaer/justsomepaper/tree/main/papers/isotropic-zero-error-schmidt

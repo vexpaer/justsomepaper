@@ -1,0 +1,450 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Finite-scale bounds at the sharp smooth-sum spread}
+\author{Ximing Wang (with AI assistance)}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Erd\H{o}s problem 845 let $\rho(n)$ be the optimal spread of a
+distinct $3$-smooth sum. We bound the number of integers between $X$ and $2X$
+with $\rho(n)\ge4-\epsilon$ by
+$O(X\exp[-c\min\{\log X,1/\epsilon\}])$. In particular,
+spread strictly below $4-1/\log n$ is possible outside a set with
+power-saving counts. A complementary continued-fraction bound gives
+a quantitative scale by which a counterexample to the fixed
+cutoff $4-\epsilon$ must already occur, and hence a two-sided
+polylogarithmic window for the worst optimum up to $X$.
+The methods apply to coprime-base families with bounded multiplicity.
+The lower bound accounts for conditioning on the full exponentially
+rare obstruction residue class. We also quantify convergence of the
+multiplicative profile uniformly away from the critical lower cutoff.
+\end{abstract}
+
+\section{Statements}
+Fix coprime integers $p,q>1$. The denominations are $p^j q^i$,
+$j,i\ge0$, each usable at most $q-1$ times. Write $\rho(n)$ for the
+least spread (maximum divided by minimum) and let $P$ be the least
+power of $q$ strictly above $p$. Set $r=P-p$, $B=P/q$, and
+$\alpha=\log_q p$. The original question in the distinct
+$3$-smooth case is due to Erd\H{o}s \cite{erdos}; van Doorn and
+Everts gave a strict bound of six \cite{vd}. The companion papers
+give the strict universal bound $P$, the optimality of $P$ when
+$qr<p$, and limiting density profiles at each \emph{fixed}
+cutoff \cite{base,profile,threshold,atoms}. The limiting
+exponential upper tail was already known \cite{jumps,atoms}.
+Our results instead give inequalities at the same finite scale
+at which the cutoff changes.
+
+\begin{theorem}[Uniform finite upper tail]\label{upper}
+For all coprime $p,q>1$ there are $A,c,\epsilon_0>0$ such that,
+uniformly for $X$ sufficiently large and $0<\epsilon\le\epsilon_0$,
+\[
+ \#\{n\in[X,2X]:\rho(n)\ge P-\epsilon\}
+ \le A X\exp\bigl(-c\min\{\log X,\epsilon^{-1}\}\bigr).
+\]
+In particular the count of integers in $[X,2X]$ with
+$\rho(n)\ge P-1/\log n$ is $O(X^{1-c_1})$ for some $c_1>0$.
+\end{theorem}
+
+For the converse, assume $qr<p$ and define, for small $\epsilon>0$,
+\[
+ \begin{gathered}
+ C=P-\epsilon,\quad H_0=q^{\lfloor\log_q r\rfloor},\quad
+ \gamma(C)=1+\frac{2(C-p)}{p-1},\\
+ \Gamma(C)=\min\{q,C/(qH_0)\},\quad
+ \eta=c_0\min\{1,\Gamma(C)-\gamma(C)\}.
+ \end{gathered}
+\]
+Here $c_0$ is a sufficiently small fixed positive constant.
+Let $Q_\epsilon$ be the first continued-fraction denominator of
+$\alpha$ at least $D/\epsilon$, with $D$ sufficiently large.
+In this family $\eta\gg\epsilon$ and $\eta\asymp1$ if
+$\gamma(P)<q$.
+
+\begin{theorem}[Finite lower tail in the sharp family]\label{lower}
+Under $qr<p$ there are constants $a,A,\epsilon_0>0$ such that if
+$0<\epsilon\le\epsilon_0$ and
+$\log X\ge A Q_\epsilon/(\epsilon\eta)$, then
+\[
+ \#\{n\in[X,2X]:\rho(n)>P-\epsilon\}
+ \ge a\eta X\exp(-A Q_\epsilon/\epsilon).
+\]
+All constants depend only on $p,q$.
+\end{theorem}
+
+\begin{theorem}[Worst-case gap]\label{gap}
+Put $g(X)=P-\max_{1\le n\le X}\rho(n)$. For all coprime $p,q$
+and all sufficiently large $X$,
+\[
+ g(X)\gg\min_{1\le v\le\log_p X}\|v\alpha\|.
+\]
+On infinitely many shells
+$[p^{(Q-1)/2},p^{Q-1}]$, with $Q$ a continued-fraction denominator
+tending to infinity, every $n$ has $P-\rho(n)\gg1/\log n$.
+If $qr<p$ and $\|v\alpha\|\gg v^{-\tau}$ for all $v\ge1$, then
+\[
+  (\log X)^{-\tau}\ll g(X)
+  \ll (\log X)^{-1/(\tau+2)}.
+\]
+The latter exponent improves to $1/(\tau+1)$ when $\gamma(P)<q$.
+Such a finite effective $\tau$ exists by Matveev's theorem
+\cite{matveev}. No equality of exponents is asserted.
+\end{theorem}
+
+\section{Finite endpoints and residue counts}
+Use the normalization
+\[
+ V_k=\frac{(q-1)(p-1)}{2\log p}\,kq^k,\qquad
+ L=xq^k,\qquad t=n/V_k.
+\]
+For $n\in[X,2X]$ take $k$ so that $V_k\le X<V_{k+1}$; then
+$t$ lies in a fixed compact positive interval. Fix a physical
+window $[L,CL]$ or $[L,CL)$. In row $j$ put
+\[
+ e_j=\max\{0,\lceil\log_q(L/p^j)\rceil\},\qquad
+ m_j=p^j q^{e_j}.
+\]
+The row sums form $0,m_j,\ldots,(Q_j-1)m_j$ with $Q_j$ a power
+of $q$ (including $Q_j=1$ for an empty row). For $j\ge1$ the
+previous grid spacing is $p m_{j-1}=r_jm_j$ with
+$r_j=q^{e_{j-1}-e_j}$. We have $Q_j\ge r_j$: if $r_j>1$
+then $m_{j-1}<qL$ and the required coin
+$(r_j/q)m_j=(p/q)m_{j-1}<pL<CL$ is present. This bridges
+the prior arithmetic interval after adding the entire row.
+
+For each prescribed residue, carry a lower endpoint $A$ and
+an upper endpoint $D$. At row $j$, round the old $A$ upward
+on the $m_j$ grid and round $D+(Q_j-1)m_j$ downward, both to
+the specified next residue modulo $p^{j+1}$. Continue these
+formulas virtually after a crossing. Until the first crossing
+they give the actual arithmetic interval, because of the bridge
+property and because $m_j/p^j$ is a unit modulo $p$. A crossing
+kills all representations of that prefix. At the final row
+$J$, $p^J\ge CL/p>L$ for the strict window (and the weak
+inequality also holds for the closed one), so $e_J=0$.
+If the interval is alive, it contains precisely every integer
+of the prescribed residue modulo $p^{J+1}$ between its endpoints.
+
+On uniform residues the round-up and round-down distances
+are each uniform on the $p$ multiples
+$0,m_j,\ldots,(p-1)m_j$, conditionally on the earlier digits;
+independence between the two endpoints is not needed.
+Thus the centered increments are bounded by a constant
+times $L$; their unconditional means are
+$(p-1)m_j/2$ and $(Q_j-1)m_j-(p-1)m_j/2$.
+Even after fixing the first $h$ digits, the subsequent
+centered increments retain these bounds and means, and the
+conditioning shifts each overall mean by only $O(hL)$.
+
+For clarity, on uniform residues in a prescribed class
+modulo $p^h$, an event of conditional probability $u$ modulo
+$p^M$, $M\ge h$, gives at most
+\begin{equation}\label{transfer}
+  u(T+p^M)/p^h
+\end{equation}
+integers in any interval of length $T$ (endpoint rounding can
+instead use $T+1$). Each bad residue class contributes at most
+$T/p^M+1$ integers. This multiplicative estimate also works
+when $u$ and the cylinder probability are exponentially small.
+
+Uniformly for fixed $x_*>0$ and $x_\ast\le x\le O(k)$, the
+virtual terminal means obey
+\begin{equation}\label{means}
+ \frac{\E A}{V_k}=x\bigl(1+O(\Delta+\log k/k)\bigr),\qquad
+ \frac{\E D}{V_k}=x\bigl(\gamma(C)+O(\Delta+\log k/k)\bigr),
+\end{equation}
+where $\Delta$ bounds circle discrepancy for rotation by
+$\alpha$ over the actual number of rows. Here the implied
+constants are uniform for $C$ in a fixed compact neighborhood
+below $P$ and above $p$. There are $k\log q/\log p+O(\log k)$
+rows and only $O(1)$ rows with clipped exponents. Away from
+clipping the uniform-circle averages of $m_j/L$ and
+$(Q_j-1)m_j/L$ are $(q-1)/\log q$ and
+$(q-1)(C-1)/\log q$. For the second, integrate the denomination
+weights
+$(q-1)\sum_{i\ge0}\int_0^1 q^{i+u}\mathbf 1_{q^{i+u}<C}\,du$.
+Both row functions have uniformly bounded variation; the
+discrepancy estimate follows by integrating against their
+increments. Strict or closed wall values satisfy the same
+bounds. Under conditioning replace the error in
+\eqref{means} by $O(\Delta+\log k/k+h/k)$. In either case
+a tail deviation exceeding $s xV_k$ from the respective
+mean is $O(\exp(-c s^2 k))$ by bounded-increment
+concentration, with the standard adjustment for $h$ prescribed digits.
+
+\section{Uniform upper tail}
+Take $C_0=P-\epsilon_0>p$ with $\epsilon_0$ sufficiently small.
+Cover the normalized target compact interval by finitely many
+small intervals, each having an open cutoff-phase interval
+(for $x$) inside all its bands $t/\gamma(C_0)<x<t$, with
+positive uniform margins. Such intervals exist since
+$\gamma(C_0)>1$. For each target interval and each $(k,C)$,
+select one phase in its interior subinterval at which the
+first $h=\lfloor c_2\min(k,\epsilon^{-1})\rfloor$ rows
+have all $K=\log_q P$ denominations. In log phase the closed
+bad arc precluding the top coin in the strict window has
+length $\log_q(P/C)=O(\epsilon)$ per row. The union measure
+over the first $h$ rows is too small to fill the fixed-width
+subinterval if $c_2$ is small. These rows are well below clipping.
+
+Every residue survives those $h$ rows, since a full row has
+$P>p$ digits. Thereafter, for every prefix of $j$ rows its
+expected virtual gap is $\sum_{i<j}(Q_i-p)m_i$.
+This is $\ge d L j-O(L)$ with uniform $d>0$: full rows
+contribute at least $(P-p)L$, and other rows lose at most a
+fixed multiple of $L$. The frequency of nonfull rows can be
+made uniformly small by taking $\epsilon_0$ small, using
+uniform equidistribution for one fixed larger bad arc.
+The bounded count of clipped rows is harmless. Azuma and a
+geometric sum give probability $O(e^{-c h})$ of any virtual
+crossing after $h$. The bounded target margins and
+\eqref{means} give failure of final bracketing with probability
+$O(e^{-c k})$. Apply \eqref{transfer} with no conditioned
+digits, $p^{J+1}=O(q^k)$ for the finitely many bounded cutoff
+phases. This proves Theorem~\ref{upper}; the conclusion for
+$1/\log n$ follows by using $\epsilon=1/\log X$ on the shell.
+
+\section{Finite lower tail}
+For $qr<p$, $\Gamma(C)>\gamma(C)$ for $p<C<P$
+\cite{threshold}. In detail, $qr\le p-1$ gives
+$\gamma(P)\le1+2/q\le q$, and $qH_0<p$ and
+$P/(qH_0)\ge q$. Both $q-\gamma(C)$ and
+$C/(qH_0)-\gamma(C)$ therefore have a positive lower bound
+of order $P-C$ near $P$ by their affine formulas, with a
+strict positive limit when $\gamma(P)<q$. Choose a target
+center $t_0$ inside the normalized shell and a band $I$ of
+length $\asymp\eta$ about it. Expand all its ideal cutoff
+ranges $[t/\gamma(C),t]$ to one bank $[L_0,U_0]$ with
+$U_0/L_0<\Gamma(C)$, leaving margins $\gg\eta$.
+All phase endpoints stay in a fixed compact positive range.
+
+The simultaneous obstruction of \cite{threshold} gives a
+residue missing on this bank in the first $h$ scaled rows.
+Here is its height estimate. Maintain a common compatible
+partial sum, use waiting digits $r$ or $qr$ in units of that
+phase's least coin, and trim the right endpoint $U$ using a
+row weight in $(\sqrt{C/P}\,U,(C/P)^{1/4}U)$ until
+$U/L_0\le\sqrt{P/C}$. A final row weight in
+$(CU/B,qL_0)$ kills every remaining phase; on it the
+unique digit $B$ needs a coin above $CU$. Each trim reduces
+$U$ by a factor at most $(C/P)^{1/4}$, so $O(1/\epsilon)$
+trims suffice. Both kinds of required open row-weight
+intervals have log length $\gg\epsilon$. The orbit of any
+block of $Q_\epsilon$ consecutive rows is within
+$1/Q_\epsilon$ of an equally spaced grid, since a convergent
+approximates $\alpha$ to within $Q_\epsilon^{-2}$. For $D$
+large, every such block hits each required open interval.
+Consequently
+\begin{equation}\label{height}
+ h=O(Q_\epsilon/\epsilon).
+\end{equation}
+The underlying arguments use closed windows, including the
+bank boundaries. When $k$ is large enough compared with $h$,
+all first $h$ rows match physically after scaling and the
+cylinder modulo $p^h$ forces nonrepresentation for all
+cutoffs in the bank.
+
+Cutoffs $x$ below a fixed sufficiently small $x_*$ cannot
+contribute: their total window mass is $O(k xq^k)$, smaller
+than every target (there are $O(k)$ rows and each row mass is
+$O(xq^k)$). Larger cutoffs need only be considered up to
+$x=O(k)$ since the minimum summand is at most $n$.
+For cutoffs in that range outside the bank, the mean
+endpoint bands from \eqref{means} will exclude the target
+uniformly, including conditional on the exact obstruction
+residue. Indeed full $Q_\epsilon$-blocks have interval
+discrepancy $O(1/Q_\epsilon)$ and a remainder of length
+at most $Q_\epsilon$ gives $O(Q_\epsilon/k)$.
+For $k\ge K Q_\epsilon/(\epsilon\eta)$ with $K$ large
+the mean errors in \eqref{means}, including $h/k$, are
+smaller than the relative bank margins $c_3\eta$.
+Here we use $\eta\gg\epsilon$, $Q_\epsilon\ge D/\epsilon$
+and large fixed $D$. Cutoffs much bigger than one only
+increase the lower-end exclusion margin relative to $x$.
+
+There are $O(k\log k)$ physical window configurations
+between $x_*$ and $O(k)$: in each row a coin enters or
+exits at a window wall, and the number of its possibly
+relevant exponents is $O(\log k)$. Include isolated
+configurations at exact walls. Within a configuration
+all virtual endpoint data, including the row weights and
+expectations in physical units, are identical; the
+largest-to-smallest cutoff ratio in an open configuration
+cell is at most $q$ because row-zero power walls are
+included. Thus one can bound the probability of a
+deviation above $c_4\eta xV_k$ on the entire cell by the
+bound for its smallest such tolerance. Under conditioning,
+Azuma and the count of configurations bound the bad
+probability by $O(k\log k\exp[-c_5\eta^2 k])$.
+A common modulus for all windows is $p^M=O(kq^k)$.
+The target band length is $\asymp\eta V_k$, so
+\eqref{transfer} loses at most a factor $O(1/\eta)$
+relative to its cardinality in the obstruction class.
+At the stipulated scale, $\eta^2 k\gg Q_\epsilon$, so
+this polynomial loss and the configuration count are
+absorbed. Hence at least a fixed fraction of the integers
+in the band and the obstruction class are missed by
+\emph{every} closed window. Their number is
+$\gg\eta V_k p^{-h}$. With \eqref{height} and the choice
+of shell this proves Theorem~\ref{lower}.
+
+\section{Conversion to worst-case gaps}
+Every optimum is a ratio $q^u p^v$ with integers $u,v$ since
+it comes from two summands; $|v|\le\log_p n$. Since it is
+strictly below $P$, either its gap is a fixed positive
+quantity (including $v=0$), or its gap is comparable from
+below with $\|(v)\alpha\|$. For successive convergent
+denominators $Q_i,Q_{i+1}$ the best-approximation property
+and the continued-fraction lower bound give
+$\|v\alpha\|\ge\|Q_i\alpha\|>1/(Q_i+Q_{i+1})$ for
+$1\le v<Q_{i+1}$. This proves the first two assertions of
+Theorem~\ref{gap}. The finite-type inequality is a direct
+application of the lower bound for two logarithms
+\cite{matveev}, since the bases are multiplicatively
+independent. Applied to the convergent immediately
+preceding $Q_\epsilon$, it gives
+$Q_\epsilon\ll\epsilon^{-\tau}$. The lower-tail theorem
+applied on the preceding dyadic shell of $X$ then gives
+the upper bound for $g(X)$ by taking
+$\epsilon=A_0(\log X)^{-1/(\tau+2)}$, with large $A_0$.
+When $\eta$ stays bounded away from zero use
+$1/(\tau+1)$ instead. The lower bound follows from the
+finite-type inequality and the ratio obstruction.
+\section{An effective multiplicative profile}
+For $C>p$ let $\theta_C$ be the normalized profile
+\cite{profile,threshold}: on a target $t$ it is the Haar
+probability of a residue having a phase $x$ whose window
+survives indefinitely and satisfies $x<t<\gamma(C)x$.
+Define it separately for closed or strict windows, as in
+the companion papers. Let $N_C(k,I)$ count covered integers
+with $n/V_k\in I$, using the corresponding endpoint convention.
+
+\begin{theorem}[Uniform profile error]\label{profile-rate}
+Assume $\|v\alpha\|\gg v^{-\tau}$ with $\tau\ge1$, and fix $p<C_0<P$
+and a compact interval $I_0\subset(0,\infty)$. For every
+$\nu<1/(\tau+1)$ with $\nu>0$,
+\[
+ \sup_{C_0\le C\le P}\ \sup_{I\subset I_0}
+ \left|\frac{N_C(k,I)}{V_k}-\int_I\theta_C(t)\,dt\right|
+ \ll k^{-\nu},
+\]
+where the second supremum is over intervals. This holds for
+both strict and closed windows. In particular their difference
+counts any exact optimum ratio with the same error, uniformly
+over ratios in a fixed interior compact band. In the
+$qr<p$ family, the error is relative $o(1)$ on any fixed
+nondegenerate $I$ for all lattice ratios $q^u p^v$ in that
+band with $|v|\le c\log k$, for sufficiently small $c>0$.
+Finally, writing $\beta=1/(\tau+1)$, the same uniform profile
+estimate holds down to $C=p+k^{-a}$ if $0<a<\beta^2$ and
+$0<\nu<\beta-a/\beta$.
+\end{theorem}
+\begin{proof}
+The first convergent denominator exceeding
+$k^{1/(\tau+1)}$ is $O(k^{\tau/(\tau+1)})$. Full
+convergent blocks and their remainder, as in the preceding
+section, give discrepancy $O(k^{-1/(\tau+1)})$ whenever
+the number of rows is comparable to $k$. Choose
+$\nu<\nu'<1/(\tau+1)$, put $s=k^{-\nu'}$ and
+$h=\lceil K\log k\rceil$ with large fixed $K$.
+The means in \eqref{means} then satisfy the needed
+endpoint error $o(s)$ in normalized relative units.
+For all physical windows in a fixed phase compact, the
+probability of endpoint error bigger than $s$ is
+$O(k\exp[-c s^2 k])$ by Azuma and the wall count.
+We can discard larger phases uniformly as in the lower-tail
+argument, using the lower endpoint with a fixed relative
+margin and counting the $O(k\log k)$ configurations
+out to $x=O(k)$; sufficiently small phases are
+deterministically impossible by total mass. The
+modulus transfer here costs at most the factor from
+a common $O(kq^k)$ modulus on the full enclosing shell;
+bounding exceptions there also bounds them on small $I$.
+
+In the retained compact phase range, uniformly for
+$C\ge C_0$, the mean virtual gap through $j$ rows is
+$\ge dLj-O(L)$, using the positive circle mean
+$(q-1)(C-p)/\log q$ for $(Q-p)m_j/L$ and uniform
+equidistribution. This holds for both scaled and actual
+windows (with the bounded clipping correction).
+Thus the probability of any first death after row $h$
+in any retained phase is
+$O(\sum_{j>h}(j+1)e^{-c'j})$; at each row there are
+$O(j+1)$ configurations. For the actual windows transfer
+this bound with their common modulus; for the infinite
+windows it already bounds the Haar error. These two
+errors, and the endpoint errors, are $O(k^{-\nu})$ by
+choosing $K$ large, since $1-2\nu'>0$.
+
+It remains to compare the same finite modular predicate
+in integers and in Haar measure. For each residue mod
+$p^h$, the surviving phases form a union of $O(h)$ cells,
+including possible singletons. On each connected phase
+cell the union of target bands $[x,\gamma(C)x]$ is an
+interval, with open or closed ends harmless here:
+the bands vary continuously, with uniformly positive
+length. Replacing these bands by
+$[x-s,\gamma(C)x+s]$ or $[x+s,\gamma(C)x-s]$
+gives an interval for each phase cell whose endpoints
+are shifted by at most $s$. The combined change of target
+measure is $O(hs)$, also after intersecting with any $I$.
+For each residue, counting integers in those $O(h)$
+intervals instead of taking their lengths divided by $p^h$
+makes error $O(h)$; summed over residues and divided
+by $V_k$, this is $O(hp^h/V_k)$. In the actual finite
+test the residue is multiplied by the unit $q^k$,
+which permutes all residues and does not affect the count.
+This proves the displayed estimate. Subtracting the two
+conventions counts exact-optimum events. The known atom
+mass lower bound on $I$ is $c_I p^{-|v|}$ in this family
+\cite{atoms}; choosing $c\log p<\nu$ proves the relative
+error assertion.
+
+For the moving lower endpoint choose $a/\beta<\kappa<\beta-\nu$,
+$h=\lceil k^\kappa\rceil$, and $s=k^{-\nu'}$ with
+$\nu+\kappa<\nu'<\beta$. Then $s=o(k^{-a})$, so shrinking
+target bands still have positive width after the margin
+adjustment. For a prefix of length $j>h$, its discrepancy
+is $O(j^{-\beta})=o(k^{-a})$; the mean virtual gap is
+therefore at least $c k^{-a}Lj$ after the bounded top
+correction. The probability of a first late crossing is
+bounded by a geometric tail with summands
+$O(j\exp[-c k^{-2a}j])$. Since $\kappa>a/\beta\ge2a$,
+this is smaller than any inverse power of $k$, uniformly
+for the windows in question. The endpoint estimate still
+has tail $O(k\exp[-c s^2k])$, and its mean error is $o(s)$.
+The remaining finite modular and margin costs are
+$O(hp^h/V_k+hs)=O(k^{-\nu})$. This proves the last assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s, Some of my favourite problems in
+various branches of combinatorics, Le Matematiche 47 (1992), 231--240.
+\bibitem{vd} W. van Doorn and A. R. H. Everts, Smooth sums with
+small spacings, \href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585}.
+\bibitem{base} X. Wang (with AI assistance), The exact density
+threshold for short smooth sums, companion \texttt{paper.tex}.
+\bibitem{profile} X. Wang (with AI assistance), The distribution of
+short smooth sums: a radix population process and an
+almost-everywhere obstruction, companion \texttt{populations.tex}.
+\bibitem{threshold} X. Wang (with AI assistance), Erd\H{o}s \#845:
+optimal spread and natural-density classification, companion
+\texttt{optimal-ratio.tex}.
+\bibitem{jumps} X. Wang (with AI assistance), Log-periodic jumps
+and nonexistence of natural density for short smooth sums,
+companion \texttt{phase-jumps.tex}.
+\bibitem{atoms} X. Wang (with AI assistance), The complete atomic
+spectrum of optimal smooth-sum spread,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.3.0}{version 2.3.0}.
+\bibitem{matveev} E. M. Matveev, An explicit lower bound for a
+homogeneous rational linear form in the logarithms of algebraic
+numbers. II, Izv. Math. 64 (2000), 1217--1269.
+\end{thebibliography}
+\end{document}

@@ -15,6 +15,8 @@
 
 **v2.3.0 evidence:** the complete atomic spectrum now follows from a paired endpoint construction uniform in the arithmetic ratio; earlier possible atoms and individual certificates are credited separately. This strengthens the same O-level Erdős #845 project, not a second rating. No new Lean coverage is assigned.
 
+**v2.4.0 evidence:** the same breakthrough project now has uniform finite tails and effective worst-case and limiting-profile bounds. No new Lean scope or separate grade is assigned.
+
 ## Earlier assessments (historical)
 
 **v1.2 refinement:** exact multiplicative limiting profile, quadratic effective onset, and a positive-proportion obstruction up to \(1+\sqrt{593}/9\) refuting the proposed universal optimum \(59049/16384\) add evidence to the existing assessment; the project remains one provisional O/92 entry, not a second rated result.

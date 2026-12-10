@@ -220,9 +220,18 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
           ((∑ i, Matrix.vecMulVec (fun j => t * v i j)
             (fun j => t * v i j)) *ᵥ z) =
           ∑ i, (∑ j, (t * v i j) * z j)^2 := by
-      simp [dotProduct, Matrix.mulVec, Matrix.of_apply, Matrix.vecMulVec,
-        Finset.sum_mul, Finset.mul_sum, Finset.sum_comm,
-        mul_assoc, mul_left_comm, mul_comm]
+      calc
+        _ = ∑ x, ∑ y, ∑ i,
+            ((t * v i x) * z x) * ((t * v i y) * z y) := by
+          simp [dotProduct, Matrix.mulVec, Matrix.of_apply, Matrix.vecMulVec,
+            Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+        _ = ∑ i, ∑ x, ∑ y,
+            ((t * v i x) * z x) * ((t * v i y) * z y) := by
+          simp_rw [Finset.sum_comm]
+        _ = ∑ i, (∑ x, (t * v i x) * z x)^2 := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [pow_two, Finset.sum_mul, Finset.mul_sum]
     have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
         ∑ j, (z j)^2 := by
       simp [dotProduct, pow_two]

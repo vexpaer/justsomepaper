@@ -17,6 +17,8 @@
 
 **v2.4.0 evidence:** the same breakthrough project now has uniform finite tails and effective worst-case and limiting-profile bounds. No new Lean scope or separate grade is assigned.
 
+**v2.5.0 evidence:** the exact density-one onset and limiting profile for a contrasting family of wide radices extend the existing O-level project. This is not a separate grade or claim of a sharp eventual-uniform threshold. Lean scope is unchanged.
+
 ## Earlier assessments (historical)
 
 **v1.2 refinement:** exact multiplicative limiting profile, quadratic effective onset, and a positive-proportion obstruction up to \(1+\sqrt{593}/9\) refuting the proposed universal optimum \(59049/16384\) add evidence to the existing assessment; the project remains one provisional O/92 entry, not a second rated result.

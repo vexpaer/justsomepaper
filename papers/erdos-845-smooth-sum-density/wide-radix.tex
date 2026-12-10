@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.9in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The density-one spread for wide-radix smooth sums}
+\author{Ximing Wang\\[-1mm]\small with AI assistance}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take coprime \(2\le p<q\) and allow each denomination \(p^j q^i\)
+at most \(q-1\) times. We determine the density-one spread threshold
+for all sufficiently large \(q\) at fixed \(p\), including odd
+\(q\ge5\) other than 7 and 15 when \(p=2\). It is
+\(\bigl(p+1+\sqrt{(p+1)^2+8(p-1)q}\bigr)/4\), with density one
+at equality for both strict and closed spread. The earlier upper
+bound \(q\) is not sharp for density one in these systems. We give
+an explicit limiting profile and logarithmic density, and a separate
+eventual-uniform upper bound. The exact eventual-uniform threshold
+is not determined.
+\end{abstract}
+\paragraph{Context.}
+Erd\H{o}s's original problem concerns distinct \(3\)-smooth summands,
+i.e. \(p=3,q=2\), not the systems considered here
+\cite{erdos,erle,bloom}. Van Doorn and Everts answered its existence
+question \cite{vd}. Companion papers establish the exact zero-density
+endpoint \(p\), an upper bound \(P\) (first \(q\)-power above \(p\)),
+a multiplicative density profile, and sharpness of \(P\) when
+\(q(P-p)<p\) \cite{base,profile,sharp,finite}. We evaluate the infinite
+residue predicate in an opposite regime. Nothing here revises the
+original threshold \(4\) for distinct \(3\)-smooth sums.
+
+Let \(R_{<C}(X)\) and \(R_C(X)\) count positive integers at most \(X\)
+with largest-to-smallest summand ratio respectively less than or at
+most \(C\). Put
+\[
+ K=\lfloor\log_p q\rfloor,\qquad a=q/p^K,\qquad
+ \gamma(C)=1+\frac{2(C-p)}{p-1}.
+\]
+Coprimality gives \(1<a<p\).
+\begin{theorem}\label{th:profile}
+For \(pa\le C<q\), in the normalization where the candidate cutoff
+band for a scaled target \(t\) is \([t/\gamma(C),t]\), the strict
+and closed multiplicative profiles agree almost everywhere and equal
+\[
+ \theta_C(t)=p^{-h_C(t)},\qquad
+ h_C(t)=\min\Bigl\{j\ge0:
+ t\in\bigcup_{i\in\mathbb Z}(p^j q^i/C,\ \gamma(C)p^j q^i)\Bigr\}.
+ \tag{1}
+\]
+Here \(h_C(t)\le K\) almost everywhere.
+If
+\[
+ C_*=\frac{p+1+\sqrt{(p+1)^2+8(p-1)q}}4\ \ge pa,
+ \tag{2}
+\]
+then density one holds exactly for \(C\ge C_*\), for both conventions.
+Every smaller fixed spread misses a positive lower natural density.
+In the range \(pa\le C<C_*\) the covered set has no natural density.
+Condition (2) holds for fixed \(p\) and all sufficiently large
+coprime \(q\), and for \(p=2\) and odd \(q\ge5\) other than 7 and 15.
+\end{theorem}
+
+\section{A deterministic continuation lemma}
+In the scaled window \([x,Cx)\), allow \(i\in\mathbb Z\) and \(j\ge0\).
+For congruences negative powers of \(q\) are interpreted as units.
+Let \(m_j=p^j q^{e_j}\in[x,qx)\) be the least possible weight
+of row \(j\). Since \(C<q\), there is at most one denomination per row:
+its digit set is \(\{0,\ldots,Q_j-1\}\) in units of \(m_j\), with
+\(Q_j=q\) if \(m_j<Cx\) and \(Q_j=1\) otherwise.
+For \(j\ge1\) let \(r_j=p m_{j-1}/m_j\), and set \(r_0=1\).
+Then \(r_j\in\{1,q\}\); a wrap (\(r_j=q\)) lands at a weight
+in \([x,px)\), hence in a full row (\(Q_j=q\)).
+At a nonwrap the weight is multiplied by \(p\).
+
+For a prescribed residue modulo \(p^j\), the admissible sums through
+row \(j-1\) are an arithmetic interval, possibly empty, with spacing
+\(r_jm_j\). The seed is \(\{0\}\). Since \(Q_j\ge r_j\), adding the
+row digit interval fills the gaps on the \(m_j\)-grid, and the next
+residue selects one class of offsets modulo \(p\). From a nonempty
+interval of \(N\) points every next count is a floor or ceiling of
+\[
+                         (r_j N+Q_j-r_j)/p .
+ \tag{3}
+\]
+The argument uses invertibility of \(q\), not primality of \(p\).
+
+\begin{lemma}\label{lem:block}
+For \(pa\le C<q\), any nonempty input to a full row remains nonempty
+at all later rows, for every continuation of the residue digits.
+\end{lemma}
+\begin{proof}
+At the full row the count after updating is at least
+\(\lfloor q/p\rfloor\) by (3). Start with its weight \(m\), and count
+\(L\) rows up to but not including the next wrap. Then
+\(L=\lceil\log_p(qx/m)\rceil\le K+1\).
+For \(L\le K\), treating later nonwrap rows as empty for a lower
+bound, repeated floors give \(\lfloor q/p^L\rfloor\ge1\).
+For \(L=K+1\) we have \(m<a x\). Consequently \(pm<pa x\le Cx\),
+so the second row in the block is full under either convention.
+Repeated floors now give a final count at least
+\[
+        \left\lfloor\frac{q+p(q-1)}{p^{K+1}}\right\rfloor\ge1,
+\]
+since \(q\ge p^K+1\). These lower recurrences are positive at every
+earlier step: the first is positive and after the possible second
+full row they only decrease. The next wrap is full, so iterate.
+\end{proof}
+
+\section{Evaluating the profile}
+Before the first full row \(j_0\) all coins are absent. A residue is
+compatible exactly if it is \(0\bmod p^{j_0}\). At \(j_0\) the
+input is then \(\{0\}\) and Lemma~\ref{lem:block} guarantees survival
+for every extension. If row zero is not full, \(m_0\ge Cx>px\), so
+there is a wrap by row \(K\). In particular \(j_0\le K\).
+
+Use the multiplicative profile theorem of \cite{profile},
+with its strict counterpart \cite{sharp,finite}. With lower and
+upper mean endpoints \(x,\gamma(C)x\), the profile is the Haar
+probability of survival for some \(x\in[t/\gamma(C),t]\).
+A coin \(w=p^j q^i\) in row \(j\) is available for such a cutoff
+when the candidate band intersects \(w/C<x\le w\) (strict case).
+Apart from boundary rays, this is equivalent to
+\(w/C<t<\gamma(C)w\), and can be realized in the interiors.
+The rays are countable for either convention. The possible
+surviving subgroups of the inverse limit of \(\mathbb Z/p^j\mathbb Z\)
+are nested, so their union has Haar measure \(p^{-h_C(t)}\).
+This proves (1).
+
+The first-row restriction alone applies to every \(p<C<q\),
+without the continuation lemma. When \(C\gamma(C)<q\), there
+is an open interval in each logarithmic period in which no
+eligible cutoff can include a row-zero coin. The profile there
+is at most \(1/p\). The multiplicative profile theorem transfers
+this to positive lower natural density of misses: every scaled
+\((0,z)\) contains a rescaled copy of an open deficit interval,
+and its accumulated deficit divided by \(z\) is continuous on a
+compact fundamental interval. For \(C\le p\), use \cite{base}.
+
+If \(C\gamma(C)\ge q\) and \(C\ge pa\), row zero in (1) covers
+almost every \(t\), including equality, when only isolated
+endpoints can be missing. Thus the profile is one.
+The equation \(C\gamma(C)=q\) gives (2), with root between \(p,q\).
+For \(pa\le C<C_*\), the profile has open intervals where it is one
+and open intervals where it is at most \(1/p\). The density criterion
+of \cite{profile} gives nonexistence. Monotonicity handles \(C\ge q\).
+For fixed \(p\), \(pa<p^2\) while \(C_*\) grows with \(q\).
+For \(p=2\) and \(q=5,9,11,13,17,19\), substitution verifies (2),
+with equality at \(q=5\); for \(q\ge21\), \(C_*>4>pa\).
+This criterion does not settle \(q=3,7,15\).
+
+\section{Exact logarithmic density and the last gaps}
+\begin{corollary}
+Put \(s=\log_q p\) and \(W=\log_q(C\gamma(C))\).
+For \(pa\le C<q\) the strict and closed covered sets have the
+same logarithmic density \(\mathcal L_C\), given by
+\[
+             1-\mathcal L_C=(1-1/p)
+               \sum_{j=0}^{K-1}p^{-j}(1-W-js)_+.
+ \tag{4}
+\]
+If also \(q/p\le C\gamma(C)<q\), put \(G=q/(C\gamma(C))\).
+The lower and upper ordinary densities of the missed set are
+respectively
+\[
+ (1-1/p)\frac{G-1}{q-1},
+       \qquad (1-1/p)\frac{q(G-1)}{G(q-1)}.
+ \tag{5}
+\]
+\end{corollary}
+\begin{proof}
+For \(j\le K\), \(\{h_C\le j\}\) in logarithmic phase is the
+union of \(j+1\) arcs of length \(W\), starting at successive
+shifts by \(s\). If \(W\ge1\) it is the whole circle.
+Otherwise \(W>s\), so the arcs overlap on the line and the
+union on the circle has measure \(\min(1,W+js)\).
+Use \(1-p^{-h}=(1-1/p)\sum_{j<h}p^{-j}\).
+For logarithmic density, summation by parts on a full period at
+scale \(Y_k\) in \cite{profile} makes the sum weighted by \(1/n\)
+tend to \(\int_1^q\theta_C(t)\,dt/t\); the convergence is uniform
+on the compact interval and successive scales have ratio tending
+to \(q\). Ces\`aro averaging and division by \(\log q\) gives (4).
+
+For (5), \(W+s\ge1\), so \(h_C\) takes only values zero and one
+almost everywhere. The missed profile equals \(1-1/p\) on gaps
+\((Aq^k,GAq^k)\) for some \(A>0\), and is zero off them.
+The cumulative missing proportion increases across each gap and
+decreases between gaps. At the left endpoint \(A\) the preceding
+lengths sum to \(A(G-1)/(q-1)\); at the right endpoint add \(A(G-1)\)
+and divide by \(GA\). Use the ordinary-density extrema in
+\cite{profile} to obtain (5).
+\end{proof}
+
+\section{Eventual-uniform and finite-size bounds}
+\begin{theorem}\label{th:uniform}
+For \(pa\le C<q\), if \(C(C-p)>q(p-1)\), all sufficiently large
+integers have a representation of strict spread smaller than \(C\).
+Thus for \(K\ge2\) the eventual-uniform infimum is at most
+\[
+          \max\!\left(pa,\ \frac{p+\sqrt{p^2+4q(p-1)}}2\right).
+ \tag{6}
+\]
+For large \(q\) at fixed \(p\), the lower bound \(C_*\) and (6)
+are asymptotic to \(\sqrt{(p-1)q/2}\) and \(\sqrt{(p-1)q}\),
+respectively. The exact infimum is not determined.
+\end{theorem}
+\begin{proof}
+Use physical windows \([xq^k,Cxq^k)\).
+In the notation \(V_k=(q-1)(p-1)kq^k/(2\log p)\) of \cite{finite},
+the virtual lower and upper endpoints round up or down each row
+by at most \((p-1)m_j\) in physical weight units. The rotation
+means of the normalized grid weight and row mass are
+\((q-1)/\log q\) and \((q-1)(C-1)/\log q\), respectively
+\cite{profile,finite}. Summing over \(k\log q/\log p+O(1)\)
+rows gives for every residue
+\[
+ A\le (2x+o(1))V_k,\qquad
+ B\ge \bigl(2(C-p)x/(p-1)-o(1)\bigr)V_k .
+\]
+The same estimates hold for every late prefix differing from the
+last one by \(O(1)\) rows, by the bounded size of each row.
+In particular \(B-A\) stays positive at each of the boundedly
+many clipped terminal prefixes, since \(C>2p-1\).
+
+For \(t=n/V_k\), the \(x\)'s with both displayed endpoint bounds
+strictly bracketing \(t\) form an open interval of multiplicative
+width \((C-p)/(p-1)>q/C\). The gaps of row-zero-full cutoff phases
+have width \(q/C\) in this sense, so there is an interior full phase.
+Use a finite cover of a compact \(t\) shell by such fixed phases
+with margins. Lemma~\ref{lem:block} keeps all actual prefixes alive
+until terminal clipping, where the positive virtual gap prevents
+first loss. The last grid has no \(q\)-factor. Thus bracketing \(n\)
+in its own residue gives an actual representation. The compact
+shell can be chosen to cover consecutive scales.
+For \(K\ge2\) both entries in (6) are less than \(q\), and \(C\)
+can decrease to their maximum. Eventual coverage implies density
+one, giving the lower bound for large \(q\).
+\end{proof}
+For \(C>C_*\) under (2), the strict density-one assertion also
+has power-saving exceptional count \(O_{p,q,C}(X^{1-c})\)
+for some \(c>0\). By monotonicity reduce to \(C<q\).
+Cover a compact normalized target shell by finitely many fixed
+row-zero-full phases with margins in the mean band
+\((x,\gamma(C)x)\); this is possible since \(C\gamma(C)>q\).
+All low rows survive deterministically. The finitely many
+clipped prefixes and final endpoints meet the required bounds
+outside \(O(\exp(-c' k))\) of residue classes, by the bounded
+increment concentration and exact residue counting of \cite{finite}.
+The modulus is \(O(q^k)\), so transferring to an integer shell
+does not incur an additive residue error. Sum over geometric shells.
+At \(C=C_*\) the general effective profile estimate in
+\cite{finite} gives a logarithmic saving; no power saving is
+claimed at equality.
+
+\paragraph{Verification and scope.}
+The analytic proofs do not use finite experiments. The companion
+replay tests the finite residue criterion, compares with direct
+enumeration in small cases, and checks the strict and closed
+endpoints. No new Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P.~Erd\H{o}s, \emph{Some of my favourite problems in various branches of combinatorics}, Le Matematiche 47 (1992), 231--240.
+\bibitem{erle} P.~Erd\H{o}s and M.~Lewin, \emph{\(d\)-complete sequences of integers}, Math. Comp. 64 (1996), 837--840.
+\bibitem{bloom} T.~F. Bloom, Erd\H{o}s Problem 845, \url{https://www.erdosproblems.com/845}.
+\bibitem{vd} W.~van Doorn and A.~R.~F.~Everts, \emph{Smooth sums with small spacings}, \href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585}.
+\bibitem{base} X.~Wang, \emph{The exact density threshold for short smooth sums}, \texttt{paper.tex}.
+\bibitem{profile} X.~Wang, \emph{The distribution of short smooth sums}, \texttt{populations.tex}.
+\bibitem{sharp} X.~Wang, \emph{The optimal spread in Erd\H{o}s Problem 845 is four}, \texttt{optimal-ratio.tex}.
+\bibitem{finite} X.~Wang, \emph{Finite-scale bounds at the sharp spread}, \texttt{finite-scale.tex}.
+\end{thebibliography}
+\end{document}

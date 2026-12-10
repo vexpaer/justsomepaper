@@ -2,6 +2,10 @@
 
 **Mathematical priority: provisional.** We separately checked the critical and supercritical density claims, the universal bounds, and the infinite lower-bound family. We did not identify an earlier equivalent proof in the sources searched. This is not a worldwide priority certification.
 
+## v2.5.0: exact density-one threshold for wide radices
+
+The earlier sharp-P theorem assumes q(P−p)<p. This supplement solves the distinct wide-radix regime in (2), with a finite-valued profile and exact logarithmic density. The companion profile theorem itself is credited, and the eventual-uniform threshold is not claimed sharp. The [original question](https://www.erdosproblems.com/845), [van Doorn–Everts](https://arxiv.org/abs/2511.04585), the [official Lean repository](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/845.lean), and public searches for the wide-radix density-one formula did not yield an earlier equivalent proof. Priority remains provisional and the new theorems are not Lean-formalized.
+
 ## v2.4.0: finite-scale rate and conditioned obstruction
 
 The earlier limit profile and the exponential upper-end bound at each fixed cutoff are explicitly credited to the companion work. They do not give a uniform error for cutoffs moving with the scale, nor an effective scale for finding a missed integer in the rare obstruction cylinder. This supplement proves a uniform finite-tail estimate, a conditioned finite lower obstruction controlled by continued fractions, and a quantitative multiplicative-profile approximation on interior bands. These give power-saving exceptional counts at a \(1/\log n\) margin, but not a matched worst-case exponent. The arithmetic input for the polylogarithmic bounds is [Matveev's theorem](https://www.mathnet.ru/eng/im314); the original existence result is still credited to [van Doorn–Everts](https://arxiv.org/abs/2511.04585). Checks in those primary sources, the official problem discussion, and public indexes did not identify an equivalent finite-scale result. Priority remains provisional. Lean scope is unchanged.

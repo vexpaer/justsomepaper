@@ -72,7 +72,8 @@ jobs:
       - name: Compile corrected manuscript
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: papers/figueroa-centeno-book-super-edge-magic/paper/book_super_edge_magic.tex
+          root_file: book_super_edge_magic.tex
+          working_directory: papers/figueroa-centeno-book-super-edge-magic/paper
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
 
       - name: Upload corrected PDF

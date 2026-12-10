@@ -6604,21 +6604,21 @@
     "papers/antisymmetric-ququart-exact-cost": {
       "grade": "O",
       "assessment": "provisional",
-      "preliminary_total": 93,
+      "preliminary_total": 98,
       "dimensions": {
-        "difficulty": 22,
+        "difficulty": 24,
         "originality": 24,
         "importance": 20,
-        "reach": 13,
-        "history_attention": 9,
+        "reach": 15,
+        "history_attention": 10,
         "method_innovation": 5
       },
-      "basis": "Exact one-ebit antisymmetric LOCC costs and sharp all-copy purity in dimensions four and five; finite-copy physical purity in dimensions six to nine; general signed Gram strong output 2-norm theorem. Higher asymptotic costs are open.",
-      "total": 93,
+      "basis": "Exact one-ebit LOCC cost in all dimensions for the normalized antisymmetric projector; sharp physical all-copy purity even on mixed-dimensional products; rank-sensitive swap and averaged exterior-square proof. General Werner mixing and distillation are not determined.",
+      "total": 98,
       "gate_checks": {
         "E": true,
         "A": true,
-        "O": "passes provisionally: first higher-dimensional exact case of the published antisymmetric LOCC cost question, with general strong multiplicativity method"
+        "O": "passes provisionally: full solution of the published Christandl–Schuch–Winter exact antisymmetric LOCC-cost endpoint in every finite local dimension"
       },
       "evidence": [
         "https://arxiv.org/abs/0910.4151v5",
@@ -6626,7 +6626,10 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/RATING.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/antisymmetric-ququart-exact-cost.tex",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/five-dimensional/PRIORITY.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/five-dimensional/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/all-dimensions/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/all-dimensions/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/all-dimensions/exact-antisymmetric-entanglement-cost.tex"
       ],
       "assessment_date": "2026-12-10",
       "assessment_scope": "Analytic mathematical proof and independently replayed supporting algebra; priority provisional, no Lean and no external endorsement."

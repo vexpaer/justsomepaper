@@ -1,0 +1,50 @@
+name: Exact antisymmetric entanglement cost in all dimensions
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/antisymmetric-ququart-exact-cost/all-dimensions/**'
+      - '.github/workflows/antisymmetric-all-dimensions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay independent swap matrices and exact transport arithmetic
+        working-directory: papers/antisymmetric-ququart-exact-cost/all-dimensions
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python verify_exact_all.py | diff -u exact-replay.log -
+          mkdir release
+          cp exact-antisymmetric-entanglement-cost.pdf release/
+          zip -q release/antisymmetric-ququart-exact-cost-v1.2.0-source.zip SHA256SUMS README.md PRIORITY.md RATING.md CITATION.cff exact-antisymmetric-entanglement-cost.tex exact-antisymmetric-entanglement-cost.pdf verify_exact_all.py exact-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antisymmetric-exact-cost-all-dimensions
+          if-no-files-found: error
+          path: papers/antisymmetric-ququart-exact-cost/all-dimensions/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: antisymmetric-exact-cost-all-dimensions
+      - name: Publish source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=antisymmetric-ququart-exact-cost-v1.2.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" exact-antisymmetric-entanglement-cost.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact antisymmetric Werner-state entanglement cost in all dimensions v1.2.0" --notes "Analytic proof of exactly one ebit of asymptotic LOCC cost for the normalized antisymmetric projector in every local dimension. Sharp physical purity 2^(-n) for mixed-dimensional products and strong squared-output-2-norm multiplicativity with self-complementary companions. Does not settle general Werner mixtures or distillation. Exact supporting replay; no Lean coverage."

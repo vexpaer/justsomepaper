@@ -1,0 +1,17 @@
+cff-version: 1.6.0
+message: "Please cite this version of the manuscript and verifier."
+title: "The Antisymmetric Werner State Costs One Ebit in Every Dimension"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.2.0
+date-released: "2026-12-10"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-ququart-exact-cost/all-dimensions"
+preferred-citation:
+  type: manuscript
+  title: "The Antisymmetric Werner State Costs One Ebit in Every Dimension"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026

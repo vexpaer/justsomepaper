@@ -1,10 +1,10 @@
 cff-version: 1.3.0
 message: "Please cite this manuscript if you use the results."
 type: article
-title: "Exact Schmidt numbers of isotropic products and the rank-deficiency Bell bound"
+title: "Exact zero-error entanglement cost of isotropic states and finite Schmidt-number thresholds"
 authors:
   - family-names: Wang
     given-names: Ximing
-version: 1.3.0
+version: 2.0.0
 date-released: 2026-12-10
 repository-code: https://github.com/vexpaer/justsomepaper/tree/main/papers/isotropic-zero-error-schmidt

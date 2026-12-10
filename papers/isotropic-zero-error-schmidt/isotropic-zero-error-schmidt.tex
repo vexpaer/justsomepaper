@@ -2,19 +2,32 @@
 \usepackage[hmargin=0.89in,vmargin=0.82in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
-\hypersetup{pdftitle={Exact Schmidt numbers of isotropic products and the rank-deficiency Bell bound},pdfauthor={Ximing Wang}}
+\hypersetup{pdftitle={Exact zero-error entanglement cost of isotropic states},pdfauthor={Ximing Wang}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\SN}{\operatorname{SN}}
 \newcommand{\diag}{\operatorname{diag}}
-\title{Exact Schmidt numbers of isotropic products\\and the rank-deficiency Bell bound}
+\title{Exact zero-error entanglement cost of isotropic states\\and finite Schmidt-number thresholds}
 \author{Ximing Wang}
 \date{December 10, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For the product of two qubit isotropic states we determine the Schmidt number at all pairs of fidelities. In particular the rank-three endpoint for two identical copies is $(2+\sqrt2)/4$, not the numerically proposed $\sqrt3/2$ of Terhal and Horodecki. We also prove an arbitrary-factor, arbitrary-dimension sharp bound for nonnegative combinations of partial Bell fidelities on states of nonfull Schmidt number: the largest eigenvalue of an explicit classical averaging matrix with one product-basis vertex deleted. We give the exact full-Schmidt-number threshold for every product of isotropic states via a matching kernel witness and Fourier-phase construction. A separate construction matches the standard product-fidelity lower bound up to the minimum local dimension for any number of isotropic factors, giving infinitely many exact regularized zero-error costs and the sharp first-order cost at the separability boundary. In three qubit copies the coherence and Schmidt-number rank-three thresholds separate: we compute the former exactly and give a strictly higher certified interval for the latter. The exact rank-three coherence threshold is extended to every tensor length by a coupled parity construction. A related four-word construction gives the exact rank-four threshold for both coherence and Schmidt number at every length. We also determine the exact thresholds at ranks eight, sixteen and their Fourier-dual ranks.
+An explicit zero-error LOCC dilution protocol proves that the
+exact asymptotic entanglement cost of the isotropic state with local
+dimension \(d\) and singlet fraction \(F\) is \(\log_2\max\{1,dF\}\).
+The construction determines the matching regularized exact coherence
+cost on the family of depolarized maximally coherent states and all
+finite power-of-two Schmidt-number thresholds for products of qubit
+isotropic states with arbitrary fidelities. It uses monotone transport
+between a Bernoulli law on coordinate subgroups and its size tilt,
+then balances subgroup orders by sampling cosets.
+Separately, we correct the two-copy rank-three threshold predicted by
+Terhal and Horodecki, show a strict three-copy gap between coherent and
+isotropic rank-three thresholds, and determine the full-Schmidt-number
+transition for arbitrary isotropic products and sharp weighted
+rank-deficiency witnesses.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -32,6 +45,219 @@ For $\rho_2(F_1)\otimes\rho_2(F_2)$, the Schmidt number is:
 For identical factors, the transitions are $1/2,\ 1/\sqrt2,\ (2+\sqrt2)/4$, with each boundary included in the lower class.
 \end{theorem}
 In 2000 Terhal and Horodecki \cite[Fig.~1 and the discussion preceding it]{TH} established the rank-two endpoint and gave numerical evidence for the rank-three endpoint $\sqrt3/2$. Zhu \cite[Fig.~6.6(b) and p.~110]{Zhu} reported numerical evidence against the latter value in 2025. We give an exact answer and a sharp separating witness; no numerical optimization is used in the proof.
+
+\section{An exact zero-error cost formula in every dimension}
+\label{sec:balancing}
+For a finite product alphabet \(G=\prod_{i=1}^n \mathbb{Z}_{d_i}\), write
+\(D=|G|=\prod_i d_i\). Given \(r_i\in[0,1]\), let \(K_{\mathbf r}\) be the
+density matrix with entries
+\[
+ (K_{\mathbf r})_{xy}=D^{-1}\prod_{i:x_i\ne y_i}r_i.
+\]
+This is the tensor product of depolarized maximally coherent states
+\(\omega_{d,r}=(1-r)I/d+r\,\mathbf{1}\mathbf{1}^{*}/d\). Define
+\(Q=\prod_i(1+(d_i-1)r_i)\). We use factor width in its complex Hermitian
+sense: \(\operatorname{fw}(K)\le k\) means a positive sum of outer
+products of vectors supported on at most \(k\) coordinates.
+
+\begin{theorem}[An exact rank test at divisible budgets]\label{thm:divisible}
+Let \(1\le k\le D\) be an integer. Suppose that for every coordinate
+subgroup of \(G\) whose order is strictly less than \(k\), its order
+divides \(k\). Then
+\[
+ \operatorname{fw}(K_{\mathbf r})\le k
+ \quad\Longleftrightarrow\quad Q\le k .
+\]
+Let \(\rho_d(F)\) be the isotropic state with singlet fraction \(F\).
+Under the same condition on \(k\),
+\[
+ \operatorname{SN}\left(\bigotimes_i \rho_{d_i}(F_i)\right)\le k
+ \quad\Longleftrightarrow\quad \prod_i\max\{1,d_iF_i\}\le k.
+\]
+\end{theorem}
+
+\begin{proof}
+For the coherent matrix, \(\mathbf{1}^* K_{\mathbf r}\mathbf{1}=Q\).
+By Cauchy--Schwarz, \(\lvert\mathbf{1}^*v\rvert^2\le k\|v\|^2\)
+for a vector supported on at most \(k\) coordinates. For the quantum
+lower bound, discard separable factors with \(F_i\le 1/d_i\) and test
+the remaining factors jointly against their maximally entangled vector.
+A state of Schmidt number at most \(k\) passes with probability at most
+\(k/\prod_{\mathrm{active}\ i} d_i\), while the target probability is
+\(\prod_{\mathrm{active}\ i}F_i\).
+
+We prove the coherent upper bound first, at equality \(Q=k\). Choose a
+coordinate subset \(S\) by independent Bernoulli variables with
+probabilities \(r_i\), with law \(\mu\). Let \(G_S\) be its coordinate
+subgroup and \(m(S)=|G_S|=\prod_{i\in S}d_i\). The probability that
+\(x\in G_S\) is exactly \(\prod_{i:x_i\ne 0}r_i\). The size-tilted law
+\[
+ \nu(S)=m(S)\mu(S)/k
+\]
+is again a probability law, with independent inclusion probabilities
+\(d_i r_i/(1+(d_i-1)r_i)\ge r_i\). Taking common uniform random numbers
+for each coordinate gives a monotone coupling from \(\mu\) to \(\nu\).
+
+Here is a direct way to use this coupling. Remove its diagonal entries
+and regard the rest as flow on the finite acyclic graph of strict
+inclusions. Its net outgoing flow at \(S\) is
+\(\mu(S)-\nu(S)=\mu(S)(1-m(S)/k)\). Decompose the flow into paths from
+positive to negative net flow, contracting each path. This can be
+done greedily: start at a vertex with positive net flow, follow
+positive edges until a negative-net-flow vertex is reached, and
+subtract the minimum of the two residual imbalances and the path
+edge flows. Each step eliminates an edge or an imbalance. The result
+is a nonnegative transport \(\pi(V,W)\) from subgroups \(V\) with
+\(|V|<k\) to subgroups \(W\) with \(|W|>k\), with \(V\subseteq W\);
+its row and column masses are exactly the corresponding absolute
+imbalances.
+
+For a transported mass \(\pi(V,W)\), put
+\[
+ \alpha=\frac{k\,\pi(V,W)}{k-|V|},\qquad
+ \beta=\frac{k\,\pi(V,W)}{|W|-k}.
+\]
+These coefficients split the original probabilities of all low and
+high subgroups, respectively. Since \(|V|\) divides \(k\), choose a
+uniform subset of \(W/V\) of size \(t=k/|V|\), and lift it to a subset
+\(A\subseteq W\) of size \(k\) which is a union of full \(V\)-cosets.
+Its averaged normalized autocorrelation is
+\[
+ \mathbb E\frac{|A\cap(A+x)|}{k}
+  =\begin{cases}
+    1 & x\in V,\\[2pt]
+    (t-1)/(|W/V|-1) & x\in W\setminus V,\\
+    0 & x\notin W.
+  \end{cases}
+\]
+The middle equality follows by counting ordered pairs of distinct
+elements of a uniformly chosen \(t\)-set. Its value is also
+\((k-|V|)/(|W|-|V|)=\beta/(\alpha+\beta)\). Thus weight
+\(\alpha+\beta\) on these \(k\)-sets replaces weight \(\alpha\) on
+\(1_V\) and weight \(\beta\) on \(1_W\) without changing any averaged
+autocorrelation. Retain the original coordinate subgroups of size
+exactly \(k\). This gives a probability distribution on \(k\)-sets
+with average autocorrelation \(\prod_{i:x_i\ne0}r_i\).
+Averaging the uniform superposition on each \(k\)-set by translations
+therefore gives exactly \(K_{\mathbf r}\). The construction also
+covers deterministic Bernoulli coordinates and the cases with no
+net flow.
+
+If \(Q<k\), first increase the parameters continuously until the
+product is \(k\); this is possible since their maximum product is
+\(D\). Then reduce them to their target values by local random phases
+(an independent mixture of identity and complete dephasing on each
+coordinate). Such random phases do not increase factor width.
+
+Finally embed \(K_{\mathbf r}\) as a maximally correlated bipartite
+matrix on \(\operatorname{span}\{|xx\rangle\}\). The support sizes of
+the constructed vectors are their Schmidt ranks. Independent local
+isotropic twirls give singlet fractions
+\((1+(d_i-1)r_i)/d_i\), as follows by contracting the maximally
+entangled vector on each coordinate. Any factor with \(F_i\le1/d_i\)
+can be appended separately as a separable state. To apply the coherent
+upper bound to the active factors, use the same divisibility
+condition (it holds on this subproduct); if their total dimension
+is already at most \(k\) no upper-bound construction is needed.
+\end{proof}
+
+\begin{theorem}[A uniform overhead bound at arbitrary budgets]\label{thm:overhead}
+Let \(Q=\prod_i(1+(d_i-1)r_i)\) as above. Without any divisibility
+assumption, the factor width of \(K_{\mathbf r}\) is at least \(Q\)
+and strictly less than \(2Q\). More precisely it is at most
+\[
+ \max\left\{\lceil Q\rceil,\ 
+ \max_{S:\ m(S)<Q}m(S)\left\lceil Q/m(S)\right\rceil\right\},
+\]
+where an empty inner maximum is omitted. The same upper bound holds
+for the Schmidt number of an isotropic product with parameters
+\(r_i=(d_iF_i-1)/(d_i-1)\ge0\). The product-fidelity lower bound is \(Q\);
+separable factors can always be appended without consuming rank.
+Thus for a product of arbitrary different dimensions and fidelities,
+the exact cost measured in whole Bell pairs exceeds the rounded
+product-fidelity lower bound by at most one Bell pair.
+\end{theorem}
+
+\begin{proof}
+Run the same size-tilted flow with the real value \(k=Q\), using
+subgroups of size exactly \(Q\) unchanged when they occur. In each
+pair \(V\subset W\) choose the size of the quotient set by rounding
+\(Q/|V|\) up or down randomly, with mean \(Q/|V|\).
+Both cardinalities are feasible in \(W/V\) since
+\(|V|<Q<|W|\) and \(|W|/|V|\) is an integer. The quotient
+autocorrelation at a nonzero difference is affine in its cardinality,
+so the identity of averaged autocorrelations in the first proof is
+unchanged. The largest support in this pair has size
+\(|V|\lceil Q/|V|\rceil < Q+|V|<2Q\).
+Neutral groups have size \(Q\). Also \(\lceil Q\rceil<2Q\) for \(Q>1\)
+and the \(Q=1\) case is diagonal. This proves the rank bounds by
+translation and isotropic twirling. Taking ceilings of base-two
+logarithms yields the whole-Bell-pair bound.
+\end{proof}
+
+\begin{corollary}[All power thresholds and the exact regularized costs]
+\label{cor:exactcost}
+For identical alphabet dimensions \(d\ge2\), Theorem~\ref{thm:divisible}
+applies to all budgets \(k=m d^a\le d^n\), where \(a\ge0\) is an integer
+and \(1\le m\le d\). In particular for qubits it determines every
+power-of-two threshold, also for arbitrary unequal fidelities.
+If \(d_i\) are powers of one common integer \(b\ge2\), it applies to
+every budget \(b^s\) in the available range. For every integer \(d\ge2\),
+\[
+ \lim_{n\to\infty}\frac{\log_2\operatorname{fw}(\omega_{d,r}^{\otimes n})}{n}
+     =\log_2(1+(d-1)r),\qquad
+ E_{\mathrm{cost},0}^{\mathrm{LOCC}}(\rho_d(F))
+     =\log_2\max\{1,dF\}.
+\]
+The same entanglement rate is additive over a finite product of
+isotropic states, even of different dimensions. For a product of
+qubit isotropic states the exact finite cost in whole Bell pairs is
+\(\left\lceil\sum_i\log_2\max\{1,2F_i\}\right\rceil\).
+\end{corollary}
+
+\begin{proof}
+In equal dimensions the coordinate subgroup orders are \(d^h\);
+the largest such order strictly below \(m d^a\) divides \(m d^a\).
+Likewise all coordinate subgroup orders for \(d_i=b^{a_i}\) are powers
+of \(b\). In the equal-\(d\) case a product \(Q\) can be rounded up to
+a permitted \(k\) with \(Q\le k<2Q\), using \(a=\lfloor\log_d Q\rfloor\)
+and \(m=\lceil Q/d^a\rceil\) (or \(k=Q\) at the full-space endpoint).
+Together with the lower bounds this gives less than one bit of
+additive slack in the logarithm of the exact rank, for every \(n\).
+The exact LOCC cost in whole Bell pairs is the least integer \(m\)
+with \(2^m\) at least the Schmidt number, by pure-state majorization
+and decomposition, so integer rounding does not change the limit.
+Preparing each equal-dimension family separately establishes the
+upper bound for a product of different dimensions; discarding
+separable factors and the joint Bell test give the matching lower
+bound. For qubits all Bell-pair ranks are covered directly.
+\end{proof}
+
+If the alphabets are finite vector spaces over the same finite field
+and \(k\) is a power of its order, the random quotient set in the proof
+may instead be taken to be a uniformly random linear subspace of the
+desired size. Its probability of containing a specified nonzero
+vector is again \((t-1)/(|W/V|-1)\) by linear symmetry. Thus the
+construction also gives exact weighted linear-code mixtures at every
+power threshold, not just an ensemble of non-linear supports. The
+restricted-rank certificates in the preceding section are independent
+checks and are not needed for the proof above.
+
+The coherent rate resolves the regularized bound question for
+\(\omega_\alpha\) in Yue and Chitambar \cite[Theorem 2 and Conclusion]{YC}
+on the entire positive-depolarizing range, rather than only upper and
+lower bounds on a small-parameter interval. It does not classify the
+coherence rank at nondivisible budgets (in particular, the distinct
+rank-three boundaries above are consistent with the theorem).
+The LOCC formula is for \emph{exact} preparation, not the usual
+vanishing-error entanglement cost. In the entangled isotropic regime
+it equals the logarithmic negativity. The corresponding exact-cost
+evaluation under PPT-preserving operations is prior
+\cite[Section II.2, Eqs.~(28)--(29)]{WWexact}; passing from PPT-preserving to LOCC here
+uses the explicit ensemble above, not a change of terminology.
+Resource-state teleportation simulation and a Bell input test also
+give the same zero-error cost for depolarizing channels with those
+isotropic Choi states; the channel reduction is standard \cite{WildeEC}.
 
 \section{Sharp Bell-moment bounds at rank deficiency}
 Let $D=\prod_i d_i$. Identify a pure vector with its $D$ by $D$ coefficient matrix $X$ of Hilbert--Schmidt norm one. Its overlap with $\Phi_T$ is $\langle X,E_TX\rangle$, where $E_iX$ replaces site $i$ by identity divided by $d_i$ after partial trace, and $E_T=\prod_{i\in T} E_i$. This follows by contracting the normalized Bell vector in each selected pair. The products commute and are orthogonal projections in the unnormalized Hilbert--Schmidt inner product. The Schmidt rank of the vector is $\operatorname{rank}X$.
@@ -326,6 +552,8 @@ In the rank-sixteen verifier the analogous series is truncated at $\ell=34$. It 
 All low-bin probabilities have positive interval lower endpoints. The finite certificate and the uniform interval verification are in \texttt{verify\_rank8.py} and \texttt{verify\_rank16.py}; both use integer and rational arithmetic only. Finally all assigned probabilities sum to one since each code generates exactly $2^s-1$ unit nonzero differences. This proves Theorem~\ref{thm:powers} including by duality the powers close to the top rank.
 
 \begin{thebibliography}{9}
+\bibitem{WWexact} X. Wang and M. M. Wilde, \emph{Exact entanglement cost of quantum states and channels under PPT-preserving operations}, Phys. Rev. A 107, 012429 (2023), \href{https://arxiv.org/abs/1809.09592}{arXiv:1809.09592}.
+\bibitem{WildeEC} M. M. Wilde, \emph{Entanglement cost and quantum channel simulation}, Phys. Rev. A 98, 042338 (2018), \href{https://arxiv.org/abs/1807.11939}{arXiv:1807.11939}.
 \bibitem{TH} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301 (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
 \bibitem{Zhu} X. Zhu, \emph{Quantum Entanglement with Geometric Measures}, Ph.D. thesis, Hong Kong University of Science and Technology (2025). \href{https://repository.hkust.edu.hk/ir/bitstream/1783.1-152294/1/1783.1-152294.pdf\#page=123}{Chapter 6, p.~110}.
 \bibitem{YC} Q. Yue and E. Chitambar, \emph{The zero-error entanglement cost is highly non-additive}, J. Math. Phys. 60, 112204 (2019). \href{https://arxiv.org/abs/1808.10516}{arXiv:1808.10516}.

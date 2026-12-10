@@ -237,3 +237,5 @@ bipartite graph tester. In the uniform independent edge-weight ensemble,
 the fraction of graphs reaching the paired overlap is exponentially small
 uniformly for all prime powers d >= 3. Unlike unsigned graph weight counts (Miller et al.,
 arXiv:2207.07665), the proof controls every graph-basis character.
+
+The independent [exact ququart antisymmetric LOCC cost](../antisymmetric-ququart-exact-cost/) proves the physical purity exponent $1/2$ at local dimension four and cost exactly one ebit. This differs from the two-copy PPT relaxation exponent $7/12$ above. Higher-dimensional exact LOCC cost remains open.

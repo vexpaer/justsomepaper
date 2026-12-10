@@ -1,0 +1,17 @@
+cff-version: 1.6.0
+message: "Please cite the specific version of the manuscript."
+title: "Exact Entanglement Cost of the Four-Dimensional Antisymmetric State"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.0.0
+date-released: "2026-12-10"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-ququart-exact-cost"
+preferred-citation:
+  type: manuscript
+  title: "Exact Entanglement Cost of the Four-Dimensional Antisymmetric State"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026

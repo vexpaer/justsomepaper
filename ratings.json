@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-10",
-  "assessment_note": "239 tracked entries rated; 0 tracked Pending. 239 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "240 tracked entries rated; 0 tracked Pending. 240 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 13,
+    "O": 14,
     "E": 4,
     "A": 18,
     "P": 141,
@@ -6600,6 +6600,35 @@
       ],
       "assessment_date": "2026-12-10",
       "assessment_scope": "Provisional six-component assessment of the complete universal graceful-labeling theorem, supplied Lean 4.36.0 Init-only package (reported 20/20 build, 0 sorry, core axioms), and locally rerun Python checks (1,305/1,305 finite instances, 6/6 large instances, 243/243 se_tail cases). Priority remains provisional pending independent external recognition and wider global search."
+    },
+    "papers/antisymmetric-ququart-exact-cost": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 93,
+      "dimensions": {
+        "difficulty": 22,
+        "originality": 24,
+        "importance": 20,
+        "reach": 13,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "basis": "Exact one-ebit ququart antisymmetric LOCC cost and sharp all-copy physical purity; signed Gram strong output 2-norm theorem, and all-copy mixed high-polarization operator-norm multiplicativity. Higher exact costs are open.",
+      "total": 93,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes provisionally: first higher-dimensional exact case of the published antisymmetric LOCC cost question, with general strong multiplicativity method"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/0910.4151v5",
+        "https://arxiv.org/abs/0707.1722",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/antisymmetric-ququart-exact-cost.tex"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Analytic mathematical proof and independently replayed supporting algebra; priority provisional, no Lean and no external endorsement."
     }
   }
 }

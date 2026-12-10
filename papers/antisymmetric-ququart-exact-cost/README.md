@@ -1,0 +1,11 @@
+# Exact entanglement cost of the four-dimensional antisymmetric state
+
+**Ximing Wang**, December 2026. [Paper (PDF)](antisymmetric-ququart-exact-cost.pdf) · [LaTeX](antisymmetric-ququart-exact-cost.tex) · [Priority and scope](PRIORITY.md).
+
+For the normalized projector `alpha_4` onto the antisymmetric subspace of two four-dimensional systems, the asymptotic vanishing-error LOCC entanglement cost is exactly **one ebit**. In fact `E_F(alpha_4^tensor n)=n` and the maximum reduced purity of a vector in its support is exactly `2^(-n)`, for every positive integer n. Products of simple wedges attain purity equality.
+
+The proof is a strong maximal-output 2-norm theorem for a channel with a signed transpose in its Hilbert–Schmidt Gram map. It also yields arbitrary-companion output 2-norm multiplicativity for polarized Werner–Holevo channels and all-power operator-norm multiplicativity for arbitrary products in the high-polarization regime `x_i >= 1/d_i`. The exact costs at local dimensions at least five and the general Werner-state question are not determined.
+
+Analytic proof with exact supporting replay (not Lean). To replay:
+`python -m pip install sympy==1.14.0`, then `python verify_exact_cost.py`.
+Verify the package with `sha256sum -c SHA256SUMS`. See [O.W.L. assessment](RATING.md).

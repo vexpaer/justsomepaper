@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-10",
-  "assessment_note": "240 tracked entries rated; 1 tracked Pending. 241 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "241 tracked entries rated; 1 tracked Pending. 242 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 14,
+    "O": 15,
     "E": 4,
     "A": 18,
     "P": 141,
@@ -27,6 +27,37 @@
     "Pending": 1
   },
   "projects": {
+    "papers/isotropic-zero-error-schmidt": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 90,
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 23,
+        "importance": 18,
+        "reach": 13,
+        "history_attention": 9,
+        "method_innovation": 4
+      },
+      "basis": "Exact resolution of Terhal–Horodecki's published two-copy rank-three prediction, with a full unequal-fidelity two-qubit classification. For arbitrary product dimensions and fidelities, matching original quantum kernel necessity and known Fourier-polygon sufficiency determine the full-Schmidt-number threshold, with boundary rigidity and an exact rank-deficiency optimum for weighted Bell moments. The equal-qubit low-rank coherence construction is prior, as is Zhu's numerical refutation.",
+      "total": 90,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes provisionally: exact analytic resolution of the foundational two-copy problem plus sharp maximal-Schmidt-number thresholds in all finite isotropic products"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/quant-ph/9911117",
+        "https://repository.hkust.edu.hk/ir/bitstream/1783.1-152294/1/1783.1-152294.pdf#page=123",
+        "https://arxiv.org/abs/1808.10516",
+        "https://arxiv.org/abs/2311.17047",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v1.2.0"
+      ],
+      "assessment_date": "2026-12-10",
+      "assessment_scope": "Analytic mathematical proof with exact supporting arithmetic; mathematical priority provisional, no Lean formalization or external endorsement."
+    },
     "papers/fejes-toth-sausage-conjecture-d-ge-8": {
       "grade": "O",
       "dimensions": {

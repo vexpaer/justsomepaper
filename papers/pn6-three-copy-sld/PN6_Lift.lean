@@ -1,6 +1,7 @@
 module
-public section
 import Mathlib
+
+public section
 
 /-! Finite real-matrix lifting and symmetric rank-one measurement construction.
 The lifting theorem requires an invertible row Gram matrix and equality of the

@@ -4,7 +4,7 @@
 **Status:** 🟡 Provisional first proof and first end-to-end Lean formalization for MathOverflow Question 1.  
 **Original question:** [Tim Campion, MathOverflow 277284 (2017-07-26)](https://mathoverflow.net/questions/277284/which-semirings-have-enough-injectives-in-their-category-of-modules)
 
-[PDF (release asset)](https://github.com/vexpaer/justsomepaper/releases/download/mo277284-semiring-injectives-v1.0.0/MO_277284_Semiring_Injectives.pdf) · [TeX](MO_277284_Semiring_Injectives.tex) · [Lean project](MO277284Lean.zip) · [Python verifier](verify_mo277284.py) · [Priority assessment](PRIORITY.md)
+[PDF (release asset)](https://github.com/vexpaer/justsomepaper/releases/download/mo277284-semiring-injectives-v1.0.1/MO_277284_Semiring_Injectives.pdf) · [TeX](MO_277284_Semiring_Injectives.tex) · [Lean project](MO277284Lean.zip) · [Python verifier](verify_mo277284.py) · [Priority assessment](PRIORITY.md)
 
 ## Main theorem
 
@@ -13,7 +13,7 @@ For every unital semiring \(R\), not necessarily commutative, the category of le
 \exists s\in R,\qquad 1_R+1_R+s=1_R.
 \]
 
-This answers Question 1 of MO 277284. The separate Question 2 about subvarieties of semimodule varieties is not addressed.
+This answers Question 1 of MO 277284. Questions 2–4 about subvarieties, congruence-modularity and residual smallness are not addressed.
 
 ## Proof outline
 
@@ -27,7 +27,7 @@ Concrete consequences include all unital rings (\(s=-1\)), all additively idempo
 
 ## Prior art and novelty
 
-- Campion's [2017 question](https://mathoverflow.net/questions/277284/which-semirings-have-enough-injectives-in-their-category-of-modules) remains unanswered on the public page as checked on 2026-12-11.
+- The [2017 MathOverflow question](https://mathoverflow.net/questions/277284/which-semirings-have-enough-injectives-in-their-category-of-modules) has no posted answer. Its edit already proves that when no uniform idempotency law $nr=(n+1)r$ holds for any $n$, enough injectives forces $R$ to be a ring; the uniform-idempotency cases remained open. The present criterion resolves those remaining cases and gives a single condition for all unital semirings.
 - Golan, [*Semirings and Their Applications* (1999), Chapter 17](https://doi.org/10.1007/978-94-015-9333-5_17), Corollary 17.34, gives the additively idempotent case.
 - Di Nola, Lenzi, Nam and Vannucci, [*On injectivity of semimodules over additively idempotent division semirings and chain MV-semirings* (2019)](https://doi.org/10.1016/j.jalgebra.2019.07.025), treat specialized idempotent settings.
 - Abuhlail and Noegraha, [*Injective Semimodules—Revisited* (2019)](https://arxiv.org/abs/1904.07708) and [their 2022 article](https://doi.org/10.1142/S0219498822502425), study e-/i-/c-i-injective notions and embeddings into c-i-injective semimodules; c-i-injectivity is not ordinary injectivity.

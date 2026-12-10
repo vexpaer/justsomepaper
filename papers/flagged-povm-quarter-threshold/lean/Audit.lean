@@ -4,7 +4,7 @@ import FlaggedPOVM
 # Axiom Audit for `FlaggedPOVM`
 
 Checks that every main theorem and core lemma uses only standard Lean 4 axioms
-(`[propext, Classical.choice, Quot.sound]`), with zero custom axioms, zero `sorryAx`,
+(`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms, zero `sorryAx`,
 and zero `Lean.ofReduceBool` / `Lean.trustCompiler` (`native_decide`).
 -/
 
@@ -47,3 +47,39 @@ and zero `Lean.ofReduceBool` / `Lean.trustCompiler` (`native_decide`).
 #print axioms FlaggedPOVM.gSqrt_jensen_at_one
 #print axioms FlaggedPOVM.expected_signal_and_leakage
 #print axioms FlaggedPOVM.unrestricted_limsup_quarter_reduction
+
+-- Diffuse Gaussian exact visibility v*(γ) & finite-aspect repair (gaussian-aspect.tex v1.2.0 §1–§4)
+#print axioms FlaggedPOVM.frob_dist_identity
+#print axioms FlaggedPOVM.singular_clipping_lower_bound
+#print axioms FlaggedPOVM.singular_clipping_attained
+#print axioms FlaggedPOVM.singular_clipping_sum_lower_bound
+#print axioms FlaggedPOVM.budget_leakage_le_ratio
+#print axioms FlaggedPOVM.aspect_r_in_unit
+#print axioms FlaggedPOVM.ell_r_sub_ell_one
+#print axioms FlaggedPOVM.ell_r_strict_antitone
+#print axioms FlaggedPOVM.perspective_scaling_le
+#print axioms FlaggedPOVM.jensen_finite
+#print axioms FlaggedPOVM.perspective_jensen_finite
+#print axioms FlaggedPOVM.FiniteLaw.phi_eq_neg_tail
+#print axioms FlaggedPOVM.FiniteLaw.phi_eq_U_B
+#print axioms FlaggedPOVM.FiniteLaw.phi_at_B
+#print axioms FlaggedPOVM.FiniteLaw.phi_supergradient
+#print axioms FlaggedPOVM.FiniteLaw.phi_global_max_at_B
+#print axioms FlaggedPOVM.FiniteLaw.U_sub_B_sq_nonneg
+#print axioms FlaggedPOVM.FiniteLaw.phi_le_zero_below_half
+#print axioms FlaggedPOVM.FiniteLaw.phi_unbounded_above_J
+#print axioms FlaggedPOVM.FiniteLaw.U_sub_B_sq_mono
+#print axioms FlaggedPOVM.FiniteLaw.B_and_U_mono_nonneg
+#print axioms FlaggedPOVM.FiniteLaw.root_eq_unique
+#print axioms FlaggedPOVM.FiniteLaw.upper_bound_from_lowercost
+#print axioms FlaggedPOVM.deficient_mode_fraction_bound
+#print axioms FlaggedPOVM.pi_bound_gives_J_sq_bounds
+#print axioms FlaggedPOVM.finite_balance_core_and_flag
+#print axioms FlaggedPOVM.small_flag_direct_sum_visibility
+#print axioms FlaggedPOVM.repair_convex_mixture_identity
+#print axioms FlaggedPOVM.inverse_depolarize_inv_d
+#print axioms FlaggedPOVM.small_aspect_pi_cancellation
+#print axioms FlaggedPOVM.beta_integral_half_two
+#print axioms FlaggedPOVM.large_aspect_asym_constant
+#print axioms FlaggedPOVM.min_le_affine_iff_outside_one_seventh_seven
+#print axioms FlaggedPOVM.finite_dim_balance_identity

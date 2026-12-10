@@ -1,16 +1,19 @@
-=== Lean & Lake Toolchain ===
+=== Toolchain ===
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Lake version 5.0.0-src+819816b (Lean version 4.33.1)
 
 === lake clean && lake build ===
-✔ [2/9] Built FlaggedPOVM.RatBasic (1.6s)
-✔ [3/9] Built FlaggedPOVM.GaussianAlgebra (1.1s)
-✔ [4/9] Built FlaggedPOVM.OperatorModel (1.5s)
-✔ [5/9] Built FlaggedPOVM.FlaggedLower (1.5s)
-✔ [6/9] Built FlaggedPOVM.PooledRepair (2.6s)
-✔ [7/9] Built FlaggedPOVM.BalancedCost (7.1s)
-✔ [8/9] Built FlaggedPOVM (207ms)
-Build completed successfully (9 jobs).
+✔ [2/12] Built FlaggedPOVM.RatBasic (2.1s)
+✔ [3/12] Built FlaggedPOVM.GaussianAlgebra (1.9s)
+✔ [4/12] Built FlaggedPOVM.OperatorModel (3.3s)
+✔ [5/12] Built FlaggedPOVM.GaussianAspectClip (2.3s)
+✔ [6/12] Built FlaggedPOVM.FlaggedLower (2.1s)
+✔ [7/12] Built FlaggedPOVM.PooledRepair (3.2s)
+✔ [8/12] Built FlaggedPOVM.BalancedCost (15s)
+✔ [9/12] Built FlaggedPOVM.GaussianAspectVar (3.2s)
+✔ [10/12] Built FlaggedPOVM.GaussianAspectRepair (1.6s)
+✔ [11/12] Built FlaggedPOVM (249ms)
+Build completed successfully (12 jobs).
 
 === lake env lean Audit.lean ===
 'FlaggedPOVM.OperatorSpace.depolarize_isPOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -43,3 +46,40 @@ Build completed successfully (9 jobs).
 'FlaggedPOVM.gSqrt_jensen_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FlaggedPOVM.expected_signal_and_leakage' depends on axioms: [propext]
 'FlaggedPOVM.unrestricted_limsup_quarter_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.frob_dist_identity' depends on axioms: [propext, Quot.sound]
+'FlaggedPOVM.singular_clipping_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.singular_clipping_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.singular_clipping_sum_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.budget_leakage_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.aspect_r_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.ell_r_sub_ell_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.ell_r_strict_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.perspective_scaling_le' depends on axioms: [propext]
+'FlaggedPOVM.jensen_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.perspective_jensen_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.phi_eq_neg_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.phi_eq_U_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.phi_at_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.phi_supergradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.phi_global_max_at_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.U_sub_B_sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.phi_le_zero_below_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.phi_unbounded_above_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.U_sub_B_sq_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.B_and_U_mono_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.root_eq_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.FiniteLaw.upper_bound_from_lowercost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.deficient_mode_fraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.pi_bound_gives_J_sq_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.finite_balance_core_and_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.small_flag_direct_sum_visibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.repair_convex_mixture_identity' depends on axioms: [propext, Quot.sound]
+'FlaggedPOVM.inverse_depolarize_inv_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.small_aspect_pi_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.beta_integral_half_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.large_aspect_asym_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.min_le_affine_iff_outside_one_seventh_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedPOVM.finite_dim_balance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Hygiene Check (code tokens) ===
+HYGIENE_PASS: 0 sorry, 0 admit, 0 custom axiom, 0 native_decide across all 11 Lean files.

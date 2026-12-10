@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For the product of two qubit isotropic states we determine the Schmidt number at all pairs of fidelities. In particular the rank-three endpoint for two identical copies is $(2+\sqrt2)/4$, not the numerically proposed $\sqrt3/2$ of Terhal and Horodecki. We also prove an arbitrary-factor, arbitrary-dimension sharp bound for nonnegative combinations of partial Bell fidelities on states of nonfull Schmidt number: the largest eigenvalue of an explicit classical averaging matrix with one product-basis vertex deleted. We give the exact full-Schmidt-number threshold for every product of isotropic states via a matching kernel witness and Fourier-phase construction. A separate construction matches the standard product-fidelity lower bound up to the minimum local dimension for any number of isotropic factors, giving infinitely many exact regularized zero-error costs and the sharp first-order cost at the separability boundary.
+For the product of two qubit isotropic states we determine the Schmidt number at all pairs of fidelities. In particular the rank-three endpoint for two identical copies is $(2+\sqrt2)/4$, not the numerically proposed $\sqrt3/2$ of Terhal and Horodecki. We also prove an arbitrary-factor, arbitrary-dimension sharp bound for nonnegative combinations of partial Bell fidelities on states of nonfull Schmidt number: the largest eigenvalue of an explicit classical averaging matrix with one product-basis vertex deleted. We give the exact full-Schmidt-number threshold for every product of isotropic states via a matching kernel witness and Fourier-phase construction. A separate construction matches the standard product-fidelity lower bound up to the minimum local dimension for any number of isotropic factors, giving infinitely many exact regularized zero-error costs and the sharp first-order cost at the separability boundary. In three qubit copies the coherence and Schmidt-number rank-three thresholds separate: we compute the former exactly and give a strictly higher certified interval for the latter.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -148,6 +148,70 @@ The Fourier upper bound also applies to $K$ itself: translate the seed diagonal 
 In particular, with two qubit factors, factor width and Schmidt number agree at every entangled pair of fidelities, and the quarter-disk criterion answers the two-copy instance of the coherence-width question left by Yue and Chitambar \cite[discussion following Theorem 1]{YC}. Their rank-two construction and matching regularized bounds for equal qubit factors already imply the equal-qubit rank-two and associated zero-error rate statements above, using the isotropic twirl for the upper bound and the Bell witness for the lower bound. The heterogeneous/all-$k\le\min d_i$ construction extends that special case.
 
 The upper bound in Theorem~\ref{thm:full} is the Fourier polygon construction known for circulant factor width and antidistinguishability \cite[Theorem 5.1]{JRS}, here written on a product abelian group. The binary tensor-product exclusion phase construction also has an antecedent in \cite[Appendix A]{PBR}. The new necessity argument applies to the isotropic state itself: the weighted kernel comparison rules out \emph{any} possibly nondiagonal pure-state decomposition below the same Schmidt-number threshold. The earlier coherence or exclusion results do not supply this necessity after twirling.
+
+\section{Three qubit copies separate coherence from Schmidt number}
+\begin{theorem}\label{thm:three}
+Put $r=2F-1\ge0$ and let $K$ be the three-copy coherence matrix from the previous section. Then $K$ has factor width at most three exactly when
+\[
+ r\le r_*=\sqrt{16\sqrt6-39},
+ \qquad (1+r_*)/2=0.71899536\ldots .
+\]
+For the isotropic product, the transition from Schmidt number at most three to larger than three is in the interval $[0.7202937,\,0.721118)$, with Schmidt number three at the first endpoint and at least four at the second. In particular the two three-copy thresholds are strictly different. The product-fidelity prediction $3^{1/3}/2$ also fails for the three-copy Schmidt-number transition.
+\end{theorem}
+
+\paragraph{Moment coordinates.}
+For a seed, average over permutations of the three pairs as well as the isotropic twirl. Let $p_k$ denote the probability of exactly $k$ traceless slots in the coefficient matrix. Put $R_j=\sum_k p_k K_j(k)$, where $\sum_jK_j(k)t^j=(1+t)^{3-k}(1-t)^k$. This invertible change of coordinates has $R_0=1$. For a diagonal normalized seed vector $x$, Fourier inversion gives $R_j=\sum_{\mathrm{dist}(z,z')=j}x_z\overline{x_{z'}}$, with ordered word pairs in the sum. For the target product, $p_k=\binom3k F^{3-k}(1-F)^k$ and hence $(R_1,R_2,R_3)=(3r,3r^2,r^3)$. Averaging a diagonal seed over translations and permutations of the binary coordinates produces a coherence matrix determined by this same triple: the diagonal entries are $1/8$ and the off-diagonal entries at each fixed distance are constant. Thus for diagonal seeds these coordinates describe the coherence preparation as well.
+
+\paragraph{Exact factor width.}
+Write $R_o=3r+r^3$ and $R_e=3r^2$ for the target's odd and positive even distance masses. For a triple of distinct words all three edges are even, or precisely two are odd. For real $u>0$ and $v\ge0$ put weight $u$ on odd edges and $v$ on even edges. If $u=u_*=(3+r_*^2)/(12r_*)$ and $v=1-2u^2$, then $1/2<u<1/\sqrt2$ and $0<v<1/2$. The weighted adjacency matrix restricted to an at-most-three-point support has top eigenvalue at most one: for the all-even triangle its value is $2v$; for the other triangle the answer is $(v+\sqrt{v^2+8u^2})/2=1$; smaller supports are principal compressions. This bounds the weighted off-diagonal expectation on every complex normalized three-sparse seed by one. At $r_*$ the target satisfies $uR_o+vR_e=1$, since $R_e+R_o^2/(8R_e)=1$ reduces to $r^4+78r^2-15=0$. Higher $r$ violates this same witness.
+
+At equality, put amplitudes $(a,b,b)$ at the center and leaves of a triangle with two odd edges, respectively, where $2b^2=R_e$ and $a^2=1-R_e$. Its odd mass is $4ab=R_o$. The two coordinate patterns of edge lengths $(1,1,2)$ and $(1,3,2)$ give, respectively, no fraction and half the fraction of the odd mass at distance three. Their mixture with second weight $2r_*^3/R_o$ matches all three target coordinates. Below this fidelity a random diagonal phase flip on each qubit reduces $r$ without increasing factor width. This establishes the first claim.
+
+\paragraph{A non-diagonal seed and the quantum lower endpoint.}
+Define the spin flip $\Theta$ on the eight-dimensional lab space by tensoring the single-qubit real flip $iY$ and applying conjugation. On a Hermitian Pauli word its conjugation acts by $(-1)^{\mathrm{weight}}$. Choose $e_0=|000\rangle,e_1=|001\rangle,e_2=|010\rangle$, and set $f_i=\Theta e_i$. For $0<t<1$ set $c=\sqrt{(1+t)/2}$ and $b'=\sqrt{(1-t)/2}$ and let $P$ project onto
+\[
+ e_0,\quad c e_1+b'f_2,\quad c e_2-b'f_1.
+\]
+The spaces spanned by $e_i,f_i$ are mutually orthogonal, and $\Theta f_i=-e_i$. Thus $P-\Theta P\Theta^{-1}$ is diagonal, with contrasts $1,t,t$ at $e_0,e_1,e_2$ and their opposites at $f_0,f_1,f_2$. The weight-one Pauli squared sum is $(1+2t)^2+2$, from the three longitudinal coefficients $1+2t,1,1$. For the full-body odd part only $ZZZ$ can contribute, and its coefficient is $1-2t$. The total squared coefficient sum is $8\Tr P^2=24$ and the scalar contribution is $9$. The sector law of $P/\sqrt3$ is obtained by dividing the four squared Pauli sums by $24$. Its $R$ vector is therefore
+\[
+ (Q_1,Q_2,Q_3)=\left(\frac{2+2t}{3},\,\frac12+\frac{(1-2t)^2}{6},\,\frac{2(1-t^2)}3\right).
+\]
+
+Use $t=3661/5000$ and take this seed with probability $s=5531/20000$, at $F=7202937/10000000$. The residual even, odd, and distance-three masses that must be prepared by diagonal seeds are
+\[
+ D_e=\frac{3r^2-sQ_2}{1-s},\qquad
+ D_o=\frac{3r+r^3-s(Q_1+Q_3)}{1-s},\qquad
+ D_3=\frac{r^3-sQ_3}{1-s}.
+\]
+Exact rational arithmetic gives $0<D_e<1$, $0\le 2D_3\le D_o$, and $D_o^2\le8D_e(1-D_e)$. Put $2b^2=D_e$, $a^2=1-D_e$. Mix triangles of the two earlier patterns in the fraction $2D_3/D_o$ for the second; independently mix the two signs of the center amplitude so that odd mass $4ab$ is attenuated to $D_o$ while the even mass stays fixed. After twirls the mixed seed now matches the exact target, and every component has Schmidt rank at most three. The global fidelity test gives Schmidt number greater than two at this point. The coherence upper endpoint just proved is smaller, so this also establishes a strict quantum advantage.
+
+\paragraph{Quantum upper bound.}
+For a rank-three projection $P$ define the squared Pauli coefficients by layer:
+\[
+ A_k(P)=\sum_{\mathrm{weight}(W)=k}(\Tr PW)^2,
+\]
+where $W$ runs over Hermitian Pauli words. We prove
+\[
+ A_1(P)-2 A_3(P)\le9. \tag{2}\label{eq:rankthree}
+\]
+Rotate local bases to make the weight-one longitudinal coefficients $m_1\ge m_2\ge m_3\ge0$ (and permute the sites for this order), so $A_1=\sum_i m_i^2$. The Ky Fan maximum principle for rank-three projections gives $m_i\le3$, $m_i+m_j\le4$, and $\sum_i m_i\le5$, from the top three eigenvalues of one, two and three $Z$ terms. Thus $A_1\le9$ if $m_1\le2$, by the per-entry cap $2$ and sum cap $5$. If $m_1>2$, both other coefficients are at most $4-m_1$ and their sum is at most $5-m_1$, so
+$A_1\le m_1^2+(4-m_1)^2+1=9+2(m_1-2)^2$.
+
+In that latter case, split the projection into two blocks by the first qubit, with positive diagonal blocks $A,B$ on the remaining pair. Here $b=\Tr B=(3-m_1)/2<1/2$. Writing the projection through a three-column isometry whose top and bottom blocks are $T,U$ gives $A=TT^*$, $B=UU^*$, $T^*T=I_3-U^*U$. In particular $A=I-vv^*-A'$ for a unit vector $v$ and $A'\succeq0$ of trace $b$. Choose local traceless reflections $Z_2',Z_3'$ in Schmidt bases for $v$, so $\langle v,Z_2'\otimes Z_3'v\rangle=1$. Then
+\[
+ |\Tr[(A-B)(Z_2'\otimes Z_3')]| \ge 1-\Tr(A'+B)=m_1-2.
+\]
+The left side is a full-body Pauli direction of unit coefficient norm, bounded by $\sqrt{A_3}$. This proves (2) in all cases.
+
+Let $\mathcal W$ be the projector onto exactly one traceless slot minus twice the projector onto three traceless slots, on the coefficient-matrix Hilbert space. For any normalized matrix $X$ of rank at most three, extend its right support to a rank-three projection $P$, so $|\langle P/\sqrt3,X\rangle|^2=|\Tr X|^2/3$. The eigenvalue range of $\mathcal W$ is $3$, and the trace distance between the two pure vectors is $\sqrt{1-|\Tr X|^2/3}$ in the convention with half the trace norm. From (2) we obtain
+\[
+ \langle X,\mathcal W X\rangle\le \frac38+\sqrt{3(3-|\Tr X|^2)}.
+\]
+If the isotropic product had Schmidt number at most three, concavity of the square root applied to such a decomposition would give
+\[
+ 3F^2(1-F)-2(1-F)^3 \le \frac38+\sqrt{3(3-8F^3)}.
+\]
+At $F=721118/1000000$ the left side minus $3/8$ is positive and its square exceeds $3(3-8F^3)$ by exact arithmetic. This contradicts the necessary inequality. Independent local depolarization makes the existence condition monotone in $F$, proving the claimed interval and the failure of the naive global-fidelity prediction.
 
 \begin{thebibliography}{9}
 \bibitem{TH} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301 (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.

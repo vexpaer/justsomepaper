@@ -120,3 +120,16 @@ for d in [(2,2),(2,3,3),(3,2,4),(4,3),(2,2,2,2)]:
             assert moment==prod(f[i] for i in T)
             boundary+=1
 print(f"Exact Fourier-boundary construction moments: {boundary}")
+
+# Rational endpoints and invariant transform for the three-copy comparison.
+F=Q(7202937,10000000); r=2*F-1; s=Q(5531,20000); t=Q(3661,5000)
+a=(2+2*t)/3; b=Q(1,2)+(1-2*t)**2/6; c=2*(1-t*t)/3
+e=(3*r*r-s*b)/(1-s); o=(3*r+r**3-s*(a+c))/(1-s); d=(r**3-s*c)/(1-s)
+assert 0<e<1 and 0<2*d<o and o*o<8*e*(1-e) and 8*F**3>2
+assert r**4+78*r*r-15>0
+F=Q(721118,1000000); w=3*F**2*(1-F)-2*(1-F)**3-Q(3,8)
+assert 0<3-8*F**3 and w>0 and w*w>3*(3-8*F**3)
+p1=((1+2*t)**2+2)/24; p3=(1-2*t)**2/24; p=(Q(3,8),p1,Q(5,8)-p1-p3,p3)
+K=[[1,1,1,1],[3,1,-1,-3],[3,-1,-1,3],[1,-1,1,-1]]
+assert [sum(a*b for a,b in zip(row,p)) for row in K]==[1,a,b,c]
+print("Exact three-copy gap: coherence < 0.7202937 <= Schmidt threshold < 0.721118")

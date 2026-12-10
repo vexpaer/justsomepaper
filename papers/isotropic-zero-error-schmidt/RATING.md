@@ -12,3 +12,5 @@
 | Method | 4 | New purity/resolvent and kernel comparisons show that the prior Fourier polygon construction is exact even after isotropic twirling. |
 
 O gate passes provisionally: full solution of the explicit historical two-copy problem, paired with exact maximal-Schmidt-number threshold and rigidity in every finite product dimension. Mathematical proof is analytic; [priority](PRIORITY.md) is provisional and no Lean formalization is claimed.
+
+The three-copy supplement separates the coherent and isotropic rank-three thresholds and confirms that the original quantum comparison is not a generic equality beyond two copies. The rating is unchanged.

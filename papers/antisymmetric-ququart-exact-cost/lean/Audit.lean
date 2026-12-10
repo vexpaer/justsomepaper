@@ -3,7 +3,7 @@ import AntisymExactCost
 /-!
 # Axiom Audit for `AntisymExactCost`
 
-Verifies that every main theorem across v1.0.0–v1.3.0 depends strictly on standard
+Verifies that every main theorem across v1.0.0–v1.5.0 depends strictly on standard
 Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms at all,
 with zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), and zero custom axioms.
 -/
@@ -58,3 +58,41 @@ with zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), and zero custom
 #print axioms AntisymExactCost.two_copy_bell_overlap
 #print axioms AntisymExactCost.large_dim_inverse_overlap_limit
 #print axioms AntisymExactCost.floor_rate_superadditive
+
+-- v1.4.0: Minimum LOCC Cost Locus for Antisymmetric Support States
+#print axioms AntisymExactCost.slaterConst_eq_zero_iff
+#print axioms AntisymExactCost.slaterConst_pos
+#print axioms AntisymExactCost.compressed_swap_d3_all_81
+#print axioms AntisymExactCost.d3_min_four_thirds
+#print axioms AntisymExactCost.d3_overlap_cap
+#print axioms AntisymExactCost.d3_stability_bound
+#print axioms AntisymExactCost.d4_pairwise_deficit_lower
+#print axioms AntisymExactCost.d4_weighted_cs_3
+#print axioms AntisymExactCost.d4_dominant_pair_deficit
+#print axioms AntisymExactCost.d4_off_pair_imag_bound
+#print axioms AntisymExactCost.d4_hodge_stability_bound
+#print axioms AntisymExactCost.d5_haar_deficit_elimination
+#print axioms AntisymExactCost.ratioR2_add_15_div_5_sub
+#print axioms AntisymExactCost.transport_branches_pos
+#print axioms AntisymExactCost.d_ge_6_transport_lower
+#print axioms AntisymExactCost.d_ge_6_constant_bound
+#print axioms AntisymExactCost.skew_svd_simple_wedge_overlap
+#print axioms AntisymExactCost.tilted_test_complete_square
+#print axioms AntisymExactCost.quantitative_cost_excess_opt
+#print axioms AntisymExactCost.d4_hodge_scope_example
+
+-- v1.5.0: Linear Stability of the Antisymmetric Werner Entanglement-Cost Endpoint
+#print axioms AntisymExactCost.plateauRadius_pos
+#print axioms AntisymExactCost.plateauRadius_lt_one
+#print axioms AntisymExactCost.quartic_radical_coeff_bounds
+#print axioms AntisymExactCost.quartic_young_ineq
+#print axioms AntisymExactCost.plateau_weight_bound
+#print axioms AntisymExactCost.exact_norm_plateau_bound
+#print axioms AntisymExactCost.standalone_B_third_identity
+#print axioms AntisymExactCost.standalone_B_third_bound
+#print axioms AntisymExactCost.standalone_B_third_sharp
+#print axioms AntisymExactCost.two_site_obstruction_threshold
+#print axioms AntisymExactCost.two_site_obstruction_strict
+#print axioms AntisymExactCost.arbitrary_companion_upper_order
+#print axioms AntisymExactCost.spectral_test_domination
+#print axioms AntisymExactCost.complex_interpolation_exponents

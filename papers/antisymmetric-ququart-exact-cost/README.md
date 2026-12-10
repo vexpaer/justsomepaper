@@ -1,8 +1,8 @@
 # Exact LOCC cost of antisymmetric support states
 
-The [mixed Werner endpoint supplement](mixed-werner-endpoint/) proves exact linear asymptotic order for the LOCC formation-cost deficit in every fixed dimension, and an optimal-order norm plateau. The exact interior cost for dimensions at least three remains open. This supplement adds no Lean coverage.
+The [mixed Werner endpoint supplement](mixed-werner-endpoint/) proves exact linear asymptotic order for the LOCC formation-cost deficit in every fixed dimension, and an optimal-order norm plateau. The exact interior cost for dimensions at least three remains open.
 
-The [minimum-cost locus supplement](minimum-cost-locus/) classifies all states on any block of antisymmetric supports with minimum LOCC cost, and proves a strict quantitative strong-converse gap outside the convex hull of products of simple wedges. This supplement adds no Lean coverage.
+The [minimum-cost locus supplement](minimum-cost-locus/) classifies all states on any block of antisymmetric supports with minimum LOCC cost, and proves a strict quantitative strong-converse gap outside the convex hull of products of simple wedges.
 
 The [strong-converse supplement](strong-converse/) proves strict exponential LOCC irreversibility and evaluates the large-dimension relative entropy limit.
 
@@ -16,6 +16,6 @@ For the normalized projector `alpha_4` onto the antisymmetric subspace of two fo
 
 The proof is a strong maximal-output 2-norm theorem for a channel with a signed transpose in its Hilbert–Schmidt Gram map. It also yields arbitrary-companion output 2-norm multiplicativity for polarized Werner–Holevo channels and all-power operator-norm multiplicativity for arbitrary products in the high-polarization regime `x_i >= 1/d_i`. The original v1.0.0 did not determine the exact costs in local dimensions at least five. The later supplements settle the antisymmetric endpoint but not the general Werner-state question.
 
-Analytic proof with exact supporting replay and a [standalone Lean 4.33.1 core-backbone formalization](lean/README.md) covering v1.0.0–v1.3.0 (5 library modules, 172 theorems, 43 axiom-audited, 0 sorry; Hilbert-space/analytic bridges remain in the manuscripts). To replay Python checks:
+Analytic proof with exact supporting replay and a [standalone Lean 4.33.1 core-backbone formalization](lean/README.md) covering v1.0.0–v1.5.0 (7 library modules, 228 theorems, 77 axiom-audited, 0 sorry; Hilbert-space/analytic bridges remain in the manuscripts). To replay Python checks:
 `python -m pip install sympy==1.14.0`, then `python verify_exact_cost.py`.
 Verify the package with `sha256sum -c SHA256SUMS`. See [O.W.L. assessment](RATING.md).

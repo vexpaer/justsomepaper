@@ -1,10 +1,16 @@
-✔ [2/8] Built AntisymExactCost.RatBasic (2.1s)
-✔ [3/8] Built AntisymExactCost.SignedGramTheorem (1.8s)
-✔ [4/8] Built AntisymExactCost.HodgeCliffordQuquart (25s)
-✔ [5/8] Built AntisymExactCost.StrongConverseAndLimit (954ms)
-✔ [6/8] Built AntisymExactCost.FiveAndAllDimensions (2.4s)
-✔ [7/8] Built AntisymExactCost (231ms)
-Build completed successfully (8 jobs).
+=== Lean Toolchain ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+=== lake clean && lake build ===
+✔ [2/10] Built AntisymExactCost.RatBasic (2.2s)
+✔ [3/10] Built AntisymExactCost.SignedGramTheorem (1.6s)
+✔ [4/10] Built AntisymExactCost.HodgeCliffordQuquart (27s)
+✔ [5/10] Built AntisymExactCost.StrongConverseAndLimit (765ms)
+✔ [6/10] Built AntisymExactCost.FiveAndAllDimensions (2.1s)
+✔ [7/10] Built AntisymExactCost.MinimumCostLocus (4.3s)
+✔ [8/10] Built AntisymExactCost.MixedWernerEndpoint (1.3s)
+✔ [9/10] Built AntisymExactCost (225ms)
+Build completed successfully (10 jobs).
 
 === lake env lean Audit.lean ===
 'AntisymExactCost.hodgeV_skew' depends on axioms: [propext, Quot.sound]
@@ -50,3 +56,37 @@ Build completed successfully (8 jobs).
 'AntisymExactCost.two_copy_bell_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntisymExactCost.large_dim_inverse_overlap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntisymExactCost.floor_rate_superadditive' depends on axioms: [propext]
+'AntisymExactCost.slaterConst_eq_zero_iff' depends on axioms: [propext]
+'AntisymExactCost.slaterConst_pos' depends on axioms: [propext]
+'AntisymExactCost.compressed_swap_d3_all_81' depends on axioms: [propext]
+'AntisymExactCost.d3_min_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d3_overlap_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d3_stability_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d4_pairwise_deficit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d4_weighted_cs_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d4_dominant_pair_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d4_off_pair_imag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d4_hodge_stability_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d5_haar_deficit_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.ratioR2_add_15_div_5_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.transport_branches_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d_ge_6_transport_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d_ge_6_constant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.skew_svd_simple_wedge_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.tilted_test_complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.quantitative_cost_excess_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.d4_hodge_scope_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.plateauRadius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.plateauRadius_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.quartic_radical_coeff_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.quartic_young_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.plateau_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.exact_norm_plateau_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.standalone_B_third_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.standalone_B_third_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.standalone_B_third_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_site_obstruction_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_site_obstruction_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.arbitrary_companion_upper_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.spectral_test_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.complex_interpolation_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]

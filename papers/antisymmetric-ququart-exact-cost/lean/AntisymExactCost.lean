@@ -3,11 +3,13 @@ import AntisymExactCost.HodgeCliffordQuquart
 import AntisymExactCost.SignedGramTheorem
 import AntisymExactCost.FiveAndAllDimensions
 import AntisymExactCost.StrongConverseAndLimit
+import AntisymExactCost.MinimumCostLocus
+import AntisymExactCost.MixedWernerEndpoint
 
 /-!
-# Exact Antisymmetric Entanglement Cost & Strong-Converse Irreversibility (v1.0.0–v1.3.0)
+# Exact Antisymmetric Entanglement Cost, Minimum-Cost Locus & Mixed Werner Endpoint (v1.0.0–v1.5.0)
 
-Standalone, zero-Mathlib Lean 4.33.1 formalization of the four-part paper series in
+Standalone, zero-Mathlib Lean 4.33.1 formalization of the six-part paper series in
 `papers/antisymmetric-ququart-exact-cost/`:
 
 * `AntisymExactCost.RatBasic`: self-contained `OrderedField`, `Q`, `fsum`, Cauchy–Schwarz,
@@ -28,4 +30,14 @@ Standalone, zero-Mathlib Lean 4.33.1 formalization of the four-part paper series
   Cauchy–Schwarz bound, partial-transpose trace norm `1 + 2/d`, strict LOCC threshold
   separation (`d ≥ 3`), two-copy local Bell-pair overlap `β_d = (d-1)/(2d)`, floor-rate
   superadditivity, and large-dimension limit `lim_{d→∞} 1/β_d = 2`.
+* `AntisymExactCost.MinimumCostLocus`: v1.4.0 (`minimum-cost-locus/`) stability constants
+  `C_d`, kernel-verified `81`-entry `d = 3` compressed swap `(I + Swap)/4`, quantitative
+  Hodge stability (`d = 4`), Haar deficit elimination (`d = 5`), symbolic all-`d ≥ 6`
+  transport minimum and `6 R / c_d ≤ 8 d`, universal `d ≥ 5` skew-SVD overlap, tilted
+  test completing-the-square & `D² / (4 C)` optimization, and `d = 4` Hodge scope example.
+* `AntisymExactCost.MixedWernerEndpoint`: v1.5.0 (`mixed-werner-endpoint/`) exact plateau
+  radius `r_d = 1 / (32 (C_d + 1))`, radical & Young quartic plateau assembly (Theorem 1),
+  standalone `B_{1/3}` purity bound and sharpness, two-site obstruction `rs = 1 / (d + 1)`
+  establishing optimal `Θ(1/d)` dimensional order, spectral test domination orientation,
+  and complex interpolation exponents `1/(2q) = (1 - θ)/2 + θ/4`.
 -/

@@ -60,8 +60,7 @@ theorem lift_eq_and_contracts
   have hDstar : (1 - P)ᴴ = 1 - P := by
     rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hPstar]
   have hDD : (1 - P) * (1 - P)ᴴ = 1 - P := by
-    rw [hDstar, sub_mul, mul_sub, mul_sub, Matrix.one_mul,
-      Matrix.one_mul, Matrix.mul_one, hPP]
+    simp only [hDstar, sub_mul, mul_sub, Matrix.one_mul, Matrix.mul_one, hPP]
     abel
   refine ⟨hBK, ?_⟩
   change (1 - K * Kᴴ).PosSemidef
@@ -82,6 +81,56 @@ theorem lift_coordinate
   refine ⟨lift B X, hK, ?_⟩
   intro a j b
   exact congrFun (congrFun hBK (j,b)) a
+
+
+/-- A symmetric sign-paired rank-one effect on a finite real ambient space. -/
+def pairedEffect (a c : m → q → ℝ) (i : m) (sign : Bool) : Matrix q q ℝ :=
+  (1 / 2 : ℝ) • Matrix.vecMulVec
+    (fun x => a i x + (if sign then c i x else -c i x))
+    (fun x => a i x + (if sign then c i x else -c i x))
+
+theorem pairedEffect_posSemidef (a c : m → q → ℝ) (i : m) (sign : Bool) :
+    (pairedEffect a c i sign).PosSemidef := by
+  unfold pairedEffect
+  apply Matrix.PosSemidef.smul _ (by norm_num : (0 : ℝ) ≤ 1/2)
+  simpa using Matrix.posSemidef_vecMulVec_self_star
+    (fun x => a i x + (if sign then c i x else -c i x))
+
+/-- Opposite signs cancel all support/complement cross terms exactly. -/
+theorem pairedEffect_sum (a c : m → q → ℝ) (i : m) :
+    pairedEffect a c i true + pairedEffect a c i false =
+      Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i) := by
+  ext x y
+  simp [pairedEffect, Matrix.vecMulVec]
+  ring
+
+def pairedTotal (a c : m → q → ℝ) : Matrix q q ℝ :=
+  ∑ i, (pairedEffect a c i true + pairedEffect a c i false)
+
+/-- The final outcome is the unused positive measurement operator. -/
+def residualEffect (a c : m → q → ℝ) : Matrix q q ℝ :=
+  1 - pairedTotal a c
+
+theorem pairedTotal_eq (a c : m → q → ℝ) :
+    pairedTotal a c =
+      ∑ i, (Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i)) := by
+  unfold pairedTotal
+  apply Finset.sum_congr rfl
+  intro i _
+  exact pairedEffect_sum a c i
+
+theorem pairedPOVM_complete (a c : m → q → ℝ)
+    (h : (1 - ∑ i, (Matrix.vecMulVec (a i) (a i) +
+       Matrix.vecMulVec (c i) (c i)) : Matrix q q ℝ).PosSemidef) :
+    (∀ i sign, (pairedEffect a c i sign).PosSemidef) ∧
+    (residualEffect a c).PosSemidef ∧
+    pairedTotal a c + residualEffect a c = 1 := by
+  refine ⟨pairedEffect_posSemidef a c, ?_, ?_⟩
+  · unfold residualEffect
+    rw [pairedTotal_eq]
+    exact h
+  · unfold residualEffect
+    abel
 
 end
 

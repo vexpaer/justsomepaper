@@ -4,3 +4,4 @@ import TwoQubitREE.FullRankCriteria
 import TwoQubitREE.AllRanksAndMixed
 import TwoQubitREE.ExplicitWitnesses
 import TwoQubitREE.PureMixedSeparation
+import TwoQubitREE.EndToEndBridges

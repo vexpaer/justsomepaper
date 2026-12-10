@@ -85,3 +85,31 @@ Verifies that every headline theorem across all three manuscripts (`paper.tex`, 
 #print axioms TwoQubitREE.mixed_all_nine_certificates_int
 #print axioms TwoQubitREE.mixed_rains_pairing_gt_one
 #print axioms TwoQubitREE.pure_mixed_sep_ppt_rains_separation
+
+-- 6. End-to-End Matrix, KKT Saddle, Rank-3 Complex, 3x3 STP & Rains Bridges (EndToEndBridges.lean)
+#print axioms TwoQubitREE.pt4_involution
+#print axioms TwoQubitREE.tr4_pt4
+#print axioms TwoQubitREE.schmidtW4_entries
+#print axioms TwoQubitREE.schmidtW4_symm
+#print axioms TwoQubitREE.schmidtW4_trace
+#print axioms TwoQubitREE.schmidtW4_hs_norm
+#print axioms TwoQubitREE.schmidtW4_eigenbasis
+#print axioms TwoQubitREE.witnessTau4_trace
+#print axioms TwoQubitREE.witnessTau4_orth_W
+#print axioms TwoQubitREE.witnessTau4_pt_eq
+#print axioms TwoQubitREE.witnessTau4_psd
+#print axioms TwoQubitREE.witnessTau4_ppt
+#print axioms TwoQubitREE.comm4_schmidtW4_unequal_diag
+#print axioms TwoQubitREE.kkt_saddle_nonsingular
+#print axioms TwoQubitREE.outer_block_commutator_ne_zero
+#print axioms TwoQubitREE.sym_subspace_F_W_F
+#print axioms TwoQubitREE.rank3_D_conjW_D_eq_W
+#print axioms TwoQubitREE.rank3_real_inversion_forces_zero
+#print axioms TwoQubitREE.adj3_mul_self
+#print axioms TwoQubitREE.stp_non_orthogonal_3x3
+#print axioms TwoQubitREE.cauchy_det3_eq
+#print axioms TwoQubitREE.cauchy_det3_pos
+#print axioms TwoQubitREE.schur_centered_det3_eq
+#print axioms TwoQubitREE.schur_centered_det3_pos
+#print axioms TwoQubitREE.block_offdiag_sign_flip_avg
+#print axioms TwoQubitREE.rains_offdiag_norm_le

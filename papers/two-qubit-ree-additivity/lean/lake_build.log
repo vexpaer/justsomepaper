@@ -1,17 +1,15 @@
-=== Lean Toolchain ===
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lake clean && lake build
+✔ [2/10] Built TwoQubitREE.RatBasic (2.1s)
+✔ [3/10] Built TwoQubitREE.ModularKernel (874ms)
+✔ [4/10] Built TwoQubitREE.FullRankCriteria (770ms)
+✔ [5/10] Built TwoQubitREE.AllRanksAndMixed (1.1s)
+✔ [6/10] Built TwoQubitREE.ExplicitWitnesses (1.4s)
+✔ [7/10] Built TwoQubitREE.PureMixedSeparation (1.3s)
+✔ [8/10] Built TwoQubitREE.EndToEndBridges (5.7s)
+✔ [9/10] Built TwoQubitREE (233ms)
+Build completed successfully (10 jobs).
 
-=== lake clean && lake build ===
-✔ [2/9] Built TwoQubitREE.RatBasic (1.7s)
-✔ [3/9] Built TwoQubitREE.ModularKernel (1.1s)
-✔ [4/9] Built TwoQubitREE.FullRankCriteria (996ms)
-✔ [5/9] Built TwoQubitREE.AllRanksAndMixed (1.2s)
-✔ [6/9] Built TwoQubitREE.ExplicitWitnesses (788ms)
-✔ [7/9] Built TwoQubitREE.PureMixedSeparation (709ms)
-✔ [8/9] Built TwoQubitREE (238ms)
-Build completed successfully (9 jobs).
-
-=== lake env lean Audit.lean ===
+$ lake env lean Audit.lean
 'TwoQubitREE.ModularField.mulFactor_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoQubitREE.ModularField.Ks_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoQubitREE.ModularField.strict_positive_covariance' depends on axioms: [propext]
@@ -79,3 +77,29 @@ Build completed successfully (9 jobs).
 'TwoQubitREE.mixed_all_nine_certificates_int' does not depend on any axioms
 'TwoQubitREE.mixed_rains_pairing_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoQubitREE.pure_mixed_sep_ppt_rains_separation' does not depend on any axioms
+'TwoQubitREE.pt4_involution' depends on axioms: [propext]
+'TwoQubitREE.tr4_pt4' depends on axioms: [propext]
+'TwoQubitREE.schmidtW4_entries' depends on axioms: [propext]
+'TwoQubitREE.schmidtW4_symm' depends on axioms: [propext]
+'TwoQubitREE.schmidtW4_trace' depends on axioms: [propext]
+'TwoQubitREE.schmidtW4_hs_norm' depends on axioms: [propext, Quot.sound]
+'TwoQubitREE.schmidtW4_eigenbasis' depends on axioms: [propext]
+'TwoQubitREE.witnessTau4_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.witnessTau4_orth_W' depends on axioms: [propext, Quot.sound]
+'TwoQubitREE.witnessTau4_pt_eq' depends on axioms: [propext]
+'TwoQubitREE.witnessTau4_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.witnessTau4_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.comm4_schmidtW4_unequal_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.kkt_saddle_nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.outer_block_commutator_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.sym_subspace_F_W_F' depends on axioms: [propext]
+'TwoQubitREE.rank3_D_conjW_D_eq_W' depends on axioms: [propext, Quot.sound]
+'TwoQubitREE.rank3_real_inversion_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.adj3_mul_self' depends on axioms: [propext, Quot.sound]
+'TwoQubitREE.stp_non_orthogonal_3x3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.cauchy_det3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.cauchy_det3_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.schur_centered_det3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.schur_centered_det3_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.block_offdiag_sign_flip_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoQubitREE.rains_offdiag_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -138,11 +138,14 @@ theorem pairedPOVM_complete (a c : m → q → ℝ)
     abel
 
 
-/-- A finite family can always be scaled to a support contraction.
-This scalar inequality is the quadratic-form version of the contraction. -/
+/-- A finite family admits a strict support contraction with an explicit
+positive scale. The bound is controlled by the sum of all squared entries. -/
 theorem exists_positive_support_scale (v : m → q → ℝ) :
-    ∃ t : ℝ, 0 < t ∧ ∀ z : q → ℝ,
-      (∑ i, (∑ j, (t * v i j) * z j)^2) ≤ ∑ j, (z j)^2 := by
+    ∃ t : ℝ, 0 < t ∧
+      t^2 * (∑ i, ∑ j, (v i j)^2) < 1 ∧
+      ∀ z : q → ℝ,
+        (∑ i, (∑ j, (t * v i j) * z j)^2) ≤
+          (t^2 * (∑ i, ∑ j, (v i j)^2)) * (∑ j, (z j)^2) := by
   let C : ℝ := ∑ i, ∑ j, (v i j)^2
   have hC : 0 ≤ C := by
     dsimp [C]
@@ -150,71 +153,81 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
   let t : ℝ := 1 / (1 + C)
   have hden : 0 < 1 + C := by linarith
   have ht : 0 < t := div_pos (by norm_num) hden
-  have hcoef : t^2 * C ≤ 1 := by
-    have hsq : 0 < (1 + C)^2 := by positivity
-    have hratio : C / (1 + C)^2 ≤ 1 :=
-      (div_le_iff₀ hsq).2 (by nlinarith [sq_nonneg C])
-    have hEq : t^2 * C = C / (1 + C)^2 := by
-      dsimp [t]
-      field_simp [ne_of_gt hden]
-      <;> ring
-    rw [hEq]
-    exact hratio
-  refine ⟨t, ht, ?_⟩
-  intro z
-  let Z : ℝ := ∑ j, (z j)^2
-  have hZ : 0 ≤ Z := Finset.sum_nonneg fun j _ => sq_nonneg _
-  have hrow (i : m) :
-      (∑ j, (t * v i j) * z j)^2 ≤ (t^2 * ∑ j, (v i j)^2) * Z := by
-    calc
-      (∑ j, (t * v i j) * z j)^2 =
-          t^2 * (∑ j, v i j * z j)^2 := by
-        rw [show (∑ j, (t * v i j) * z j) = t * ∑ j, v i j * z j by
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro j _
-          ring]
-        ring
-      _ ≤ t^2 * ((∑ j, (v i j)^2) * Z) :=
-        mul_le_mul_of_nonneg_left
-          (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (v i) z) (sq_nonneg t)
-      _ = _ := by ring
-  calc
-    (∑ i, (∑ j, (t * v i j) * z j)^2) ≤
-        ∑ i, (t^2 * ∑ j, (v i j)^2) * Z :=
+  have hsq : 0 < (1 + C)^2 := by positivity
+  have hratio : C / (1 + C)^2 < 1 :=
+    (div_lt_iff₀ hsq).2 (by nlinarith [sq_nonneg C])
+  have hEq : t^2 * C = C / (1 + C)^2 := by
+    dsimp [t]
+    field_simp [ne_of_gt hden]
+    <;> ring
+  have hcoef : t^2 * C < 1 := by rw [hEq]; exact hratio
+  refine ⟨t, ht, ?_, ?_⟩
+  · simpa [C] using hcoef
+  · intro z
+    let Z : ℝ := ∑ j, (z j)^2
+    have hZ : 0 ≤ Z := Finset.sum_nonneg fun j _ => sq_nonneg _
+    have hrow (i : m) :
+        (∑ j, (t * v i j) * z j)^2 ≤
+          (t^2 * ∑ j, (v i j)^2) * Z := by
+      calc
+        (∑ j, (t * v i j) * z j)^2 =
+            t^2 * (∑ j, v i j * z j)^2 := by
+          rw [show (∑ j, (t * v i j) * z j) = t * ∑ j, v i j * z j by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro j _
+            ring]
+          ring
+        _ ≤ t^2 * ((∑ j, (v i j)^2) * Z) :=
+          mul_le_mul_of_nonneg_left
+            (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (v i) z) (sq_nonneg t)
+        _ = _ := by ring
+    have hsum :
+        (∑ i, (∑ j, (t * v i j) * z j)^2) ≤
+          ∑ i, (t^2 * ∑ j, (v i j)^2) * Z :=
       Finset.sum_le_sum fun i _ => hrow i
-    _ = (t^2 * C) * Z := by
-      rw [← Finset.sum_mul, ← Finset.mul_sum]
-    _ ≤ 1 * Z := mul_le_mul_of_nonneg_right hcoef hZ
-    _ = ∑ j, (z j)^2 := by simp [Z]
+    calc
+      _ ≤ (t^2 * C) * Z := by
+        calc
+          (∑ i, (∑ j, (t * v i j) * z j)^2) ≤
+              ∑ i, (t^2 * ∑ j, (v i j)^2) * Z := hsum
+          _ = (t^2 * C) * Z := by
+            rw [← Finset.sum_mul, ← Finset.mul_sum]
+            rfl
+      _ = (t^2 * (∑ i, ∑ j, (v i j)^2)) * (∑ j, (z j)^2) := by
+        simp [C, Z]
 
-
-/-- The support scaling inequality is exactly a positive residual effect
-when written as a sum of rank-one matrices. -/
+/-- A finite family can be scaled so that its rank-one effects leave a
+strictly positive residual operator on the support space. -/
 theorem exists_scaled_support_residual (v : m → q → ℝ) :
     ∃ t : ℝ, 0 < t ∧
       (1 - ∑ i, Matrix.vecMulVec (fun j => t * v i j)
-        (fun j => t * v i j) : Matrix q q ℝ).PosSemidef := by
-  obtain ⟨t, ht, hbound⟩ := exists_positive_support_scale v
-  refine ⟨t, ht, Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_⟩
+        (fun j => t * v i j) : Matrix q q ℝ).PosDef := by
+  obtain ⟨t, ht, hcoef, hbound⟩ := exists_positive_support_scale v
+  refine ⟨t, ht, Matrix.PosDef.of_dotProduct_mulVec_pos ?_ ?_⟩
   · rw [Matrix.IsHermitian]
     ext i j
     simp [Matrix.vecMulVec, mul_comm]
-  · intro z
+  · intro z hz
+    have hZ : 0 < ∑ j, (z j)^2 := by
+      have hdot : 0 < star z ⬝ᵥ z :=
+        (Matrix.dotProduct_star_self_pos_iff (v := z)).2 hz
+      simpa [dotProduct, pow_two] using hdot
     have hquad :
         star z ⬝ᵥ
           ((∑ i, Matrix.vecMulVec (fun j => t * v i j)
             (fun j => t * v i j)) *ᵥ z) =
           ∑ i, (∑ j, (t * v i j) * z j)^2 := by
-      simp [dotProduct, Matrix.vecMulVec, Matrix.mul_apply,
-        Finset.sum_mul, Finset.mul_sum, Finset.sum_comm,
-        mul_assoc, mul_left_comm, mul_comm]
+      simp [dotProduct, Matrix.vecMulVec, Finset.sum_mul,
+        Finset.mul_sum, Finset.sum_comm, mul_assoc, mul_left_comm, mul_comm]
     have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
         ∑ j, (z j)^2 := by
       simp [dotProduct]
     have h := hbound z
     rw [mulVec_sub, dotProduct_sub, hid, hquad]
-    linarith
+    have hcoef' : t^2 * (∑ i, ∑ j, (v i j)^2) < 1 := hcoef
+    nlinarith
+
 
 end
 

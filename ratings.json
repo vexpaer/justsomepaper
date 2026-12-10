@@ -39,7 +39,7 @@
         "history_attention": 9,
         "method_innovation": 5
       },
-      "basis": "Size-tilted subgroup transport proves the exact zero-error LOCC entanglement cost of isotropic states and regularized exact coherence cost in all dimensions, all finite qubit power-of-two Schmidt thresholds at unequal fidelities, and a dimension-uniform Bell-pair overhead. The PPT-preserving rate and the special earlier coherence bounds are credited. The complete two-qutrit staircase, correlated dephasing bounds and exact Perron-radius law for all coherence-number-two states sharpen the finite and regularized conclusions. Fourier-complement dephasing channels give an unbounded gap between exact LOCC and ordinary or exact PPT costs arbitrarily close to free dephasing.",
+      "basis": "Size-tilted subgroup transport proves the exact zero-error LOCC entanglement cost of isotropic states and regularized exact coherence cost in all dimensions, all finite qubit power-of-two Schmidt thresholds at unequal fidelities, and a dimension-uniform Bell-pair overhead. The PPT-preserving rate and the special earlier coherence bounds are credited. The complete two-qutrit staircase, correlated dephasing bounds and exact Perron-radius law for all coherence-number-two states sharpen the finite and regularized conclusions. Fourier-complement dephasing channels give an unbounded gap between exact LOCC and ordinary or exact PPT costs arbitrarily close to free dephasing. Finite exact PPT ranks for general Schur and flagged isotropic channels include strict erasure rounding effects.",
       "total": 95,
       "gate_checks": {
         "E": true,
@@ -54,7 +54,7 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/RATING.md",
         "https://arxiv.org/abs/1809.09592",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v2.3.1"
+        "https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v2.4.0"
       ],
       "assessment_date": "2026-12-10",
       "assessment_scope": "Analytic mathematical proof with exact supporting arithmetic; mathematical priority provisional; partial Lean backbone for v2.0.0 only; new results not formalized and no external endorsement."

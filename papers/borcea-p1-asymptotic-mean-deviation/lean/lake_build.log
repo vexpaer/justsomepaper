@@ -1,14 +1,15 @@
-=== lean --version ===
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 === lake clean && lake build ===
-✔ [2/9] Built BorceaP1.RatBasic (1.9s)
-✔ [3/9] Built BorceaP1.ComplexBasic (2.2s)
-✔ [4/9] Built BorceaP1.BasicGeometry (2.4s)
-✔ [5/9] Built BorceaP1.Theorem52 (997ms)
-✔ [6/9] Built BorceaP1.RegimeBounds (832ms)
-✔ [7/9] Built BorceaP1.MainTheorem (557ms)
-✔ [8/9] Built BorceaP1 (205ms)
-Build completed successfully (9 jobs).
+✔ [2/11] Built BorceaP1.RatBasic (2.4s)
+✔ [3/11] Built BorceaP1.ComplexBasic (2.0s)
+✔ [4/11] Built BorceaP1.BasicGeometry (2.2s)
+✔ [5/11] Built BorceaP1.Theorem52 (907ms)
+✔ [6/11] Built BorceaP1.RegimeBounds (1.4s)
+✔ [7/11] Built BorceaP1.MainTheorem (873ms)
+✔ [8/11] Built BorceaP1.LinearLowerBounds (5.4s)
+✔ [9/11] Built BorceaP1.Theorem54Closure (2.6s)
+✔ [10/11] Built BorceaP1 (240ms)
+Build completed successfully (11 jobs).
+
 === lake env lean Audit.lean ===
 'BorceaP1.fsum_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.am_gm_fprod' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,6 +30,16 @@ Build completed successfully (9 jobs).
 'BorceaP1.NormConfig.lemma21e_algebraic_E7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.NormConfig.thm52_imag_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.NormConfig.thm52_real_c2_mu2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.epsB_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.epsB_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm41_re_cmu_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.re2_dir_imag_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.re2_dir_real_c2_mu2_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm16c_cor_re_cmu_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm27_s_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm27_re_cmu_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm27_cG_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm49_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.NormConfig.thm53_projected_root_sum' depends on axioms: [propext, Quot.sound]
 'BorceaP1.NormConfig.thm53_excess_sum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.cPlus_le_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -37,6 +48,19 @@ Build completed successfully (9 jobs).
 'BorceaP1.thm54_case3_Z1_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.thm54_case1a_alpha_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.thm54_case2_rho_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.W_zero' depends on axioms: [propext]
+'BorceaP1.NormConfig.absC_Gamma_le_Rsq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.absC_W_sub_Z_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.absC_W1_sub_Wt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.absC_W1_sub_Z_add_Gamma_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.absC_W1_sub_Z_add_Gamma_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm54_case1aB_absZ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm54_case1aB_re_Gamma_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm54_case2_one_sub_s_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm54_case2_re_Gamma_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm54_case2_im_Gamma_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm54_case2_re_W1_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm54_case2_W1_ge_half_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.twelve_strip_zero_gap_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.four_regime_exhaustive_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.main_theorem_no_norm_config' depends on axioms: [propext, Classical.choice, Quot.sound]

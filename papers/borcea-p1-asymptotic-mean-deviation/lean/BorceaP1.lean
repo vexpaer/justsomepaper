@@ -10,5 +10,7 @@ import BorceaP1.RatBasic
 import BorceaP1.ComplexBasic
 import BorceaP1.BasicGeometry
 import BorceaP1.Theorem52
+import BorceaP1.LinearLowerBounds
 import BorceaP1.RegimeBounds
+import BorceaP1.Theorem54Closure
 import BorceaP1.MainTheorem

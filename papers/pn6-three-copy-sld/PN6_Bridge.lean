@@ -246,7 +246,7 @@ theorem locally_unbiased {M : ℕ}
     intro m
     rw [rawPositiveDerivative_eq B u v k hLift m j,
         rawNegativeDerivative_eq B u v k hLift m j]
-    simp [estimatorPositive, estimatorNegative]
+    simp [estimatorPositive, estimatorNegative] <;> ring
   change ∀ i j, (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
     (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at hGram
   rw [Finset.sum_congr rfl (fun m hm => hterm m), ← Finset.mul_sum]
@@ -275,7 +275,7 @@ theorem covariance_eq_bound {M : ℕ}
         (20 / 57 : ℝ)^2 * (1 / 64 : ℝ) *
           (u m i * u m j * supportNormSq v m) := by
     intro m
-    simp [estimatorPositive, estimatorNegative, outcomeProbability] <;> ring
+    simp [estimatorPositive, estimatorNegative, outcomeProbability] ; ring
   change ∀ i j, (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
     (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at hGram
   rw [Finset.sum_congr rfl (fun m hm => hterm m), ← Finset.mul_sum]

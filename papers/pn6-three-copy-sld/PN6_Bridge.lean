@@ -196,6 +196,12 @@ theorem rawPositiveDerivative_eq {M : ℕ}
   rw [hsum]
   ring
 
+/-- Matrix whose columns are the product vectors u_m ⊗ v_m. -/
+def productFactorMatrix {M : ℕ}
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ) :
+    Matrix (Fin 3 × Fin 64) (Fin M) ℝ :=
+  fun r m => u m r.1 * v m r.2
+
 /-- The exact Gram-trace identity supplied by the three-copy separability
     decomposition: Tr(H^(3)_{ij}) = 3·4^3·J_ij. -/
 def HasPN6GramTrace {M : ℕ} (u : Fin M → Fin 3 → ℝ)
@@ -203,6 +209,42 @@ def HasPN6GramTrace {M : ℕ} (u : Fin M → Fin 3 → ℝ)
   ∀ i j,
     (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
       (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0)
+
+/-- The trace identity follows from an exact Gram factorization and the
+    partial-trace diagonal of the three-copy Gram operator. -/
+theorem hasPN6GramTrace_of_factorization {M : ℕ}
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (H : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ)
+    (hGram : productFactorMatrix u v * (productFactorMatrix u v)ᴴ = H)
+    (hTrace : ∀ i j,
+      (∑ a : Fin 64, H (i,a) (j,a)) =
+        (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0)) :
+    HasPN6GramTrace u v := by
+  intro i j
+  calc
+    (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
+        ∑ m : Fin M, ∑ a : Fin 64,
+          (u m i * v m a) * (u m j * v m a) := by
+      apply Finset.sum_congr rfl
+      intro m hm
+      unfold supportNormSq
+      rw [← Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro a ha
+      ring
+    _ = ∑ a : Fin 64, ∑ m : Fin M,
+          (u m i * v m a) * (u m j * v m a) := by
+      exact Finset.sum_comm
+    _ = ∑ a : Fin 64, H (i,a) (j,a) := by
+      apply Finset.sum_congr rfl
+      intro a ha
+      have hentry := congrArg
+        (fun Q : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ => Q (i,a) (j,a))
+        hGram
+      simpa [productFactorMatrix, Matrix.mul_apply, Matrix.conjTranspose_apply] using
+        hentry.symm
+    _ = (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) :=
+      hTrace i j
 
 /-- The symmetric plus/minus outcomes have zero expectation at the reference point. -/
 theorem estimator_centered {M : ℕ}

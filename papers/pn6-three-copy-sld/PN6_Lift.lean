@@ -109,6 +109,7 @@ theorem pairedEffect_sum (a c : m → q → ℝ) (i : m) :
       Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i) := by
   ext x y
   simp [pairedEffect, Matrix.vecMulVec]
+  ring
 
 def pairedTotal (a c : m → q → ℝ) : Matrix q q ℝ :=
   ∑ i, (pairedEffect a c i true + pairedEffect a c i false)
@@ -234,9 +235,9 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
         _ = ∑ i, (∑ x, (t * v i x) * z x)^2 := by
           apply Finset.sum_congr rfl
           intro i hi
-          simp only [pow_two, Finset.sum_mul, Finset.mul_sum]
-          conv_rhs => rw [Finset.sum_comm]
-          rfl
+          rw [pow_two, Finset.sum_mul]
+          simp only [Finset.mul_sum]
+          first | rfl | exact Finset.sum_comm
     have hid : star z ⬝ᵥ ((1 : Matrix q q ℝ) *ᵥ z) =
         ∑ j, (z j)^2 := by
       simp [dotProduct, pow_two]

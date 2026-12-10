@@ -1,4 +1,5 @@
 module
+public section
 import Mathlib
 
 /-! Finite real-matrix lifting and symmetric rank-one measurement construction.

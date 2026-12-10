@@ -1,0 +1,6 @@
+name = "AntisymExactCost"
+version = "1.3.0"
+defaultTargets = ["AntisymExactCost"]
+
+[[lean_lib]]
+name = "AntisymExactCost"

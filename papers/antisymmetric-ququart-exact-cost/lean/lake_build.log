@@ -1,0 +1,52 @@
+✔ [2/8] Built AntisymExactCost.RatBasic (2.1s)
+✔ [3/8] Built AntisymExactCost.SignedGramTheorem (1.8s)
+✔ [4/8] Built AntisymExactCost.HodgeCliffordQuquart (25s)
+✔ [5/8] Built AntisymExactCost.StrongConverseAndLimit (954ms)
+✔ [6/8] Built AntisymExactCost.FiveAndAllDimensions (2.4s)
+✔ [7/8] Built AntisymExactCost (231ms)
+Build completed successfully (8 jobs).
+
+=== lake env lean Audit.lean ===
+'AntisymExactCost.hodgeV_skew' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.hodgeV_orthonormal' depends on axioms: [propext]
+'AntisymExactCost.hodgeV_chiral_clifford_left' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.hodgeV_chiral_clifford_right' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.ququart_gram_tensor_all_1296' depends on axioms: [propext]
+'AntisymExactCost.ququart_gram_alpha_beta_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.ququart_nfold_purity' does not depend on any axioms
+'AntisymExactCost.deficit_amgm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.deficit_amgm_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.four_mul_le_sq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.pair_sq_le_two_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.signed_gram_group_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.signed_gram_theorem_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.signed_gram_theorem_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.adjInvPrefixSum_eq_prefixCap_small' does not depend on any axioms
+'AntisymExactCost.prefixCap_odd_diag' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.prefixCap_even_diag' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.polarized_wh_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.polarized_wh_high_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.reverse_triangle_sq_2d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.pair_norm_triangle_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.group_cross_margin_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.signed_strengthening_d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.ratioR_sub_ratioR2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.ratioR2_lt_ratioR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.five_sub_ratioR2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.ratioR_sub_five_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.five_halves_lt_ratioR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.ququint_exact_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.thresholds_d6_to_d9_exact' does not depend on any axioms
+'AntisymExactCost.rank_swap_convex_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.rank_swap_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.rank_six_kappa_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.all_dim_self_complementary_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.arbitrary_companion_d6_to_d17_cert' does not depend on any axioms
+'AntisymExactCost.mixed_dim_product_purity' does not depend on any axioms
+'AntisymExactCost.schmidt_truncation_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.formation_overlap_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.partial_transpose_trace_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.strict_locc_threshold_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.two_copy_bell_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.large_dim_inverse_overlap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.floor_rate_superadditive' depends on axioms: [propext]

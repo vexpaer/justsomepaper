@@ -1,0 +1,60 @@
+import AntisymExactCost
+
+/-!
+# Axiom Audit for `AntisymExactCost`
+
+Verifies that every main theorem across v1.0.0–v1.3.0 depends strictly on standard
+Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms at all,
+with zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), and zero custom axioms.
+-/
+
+-- v1.0.0 §2: Hodge-real basis, chiral Clifford relations & 1,296 Gram tensor entries
+#print axioms AntisymExactCost.hodgeV_skew
+#print axioms AntisymExactCost.hodgeV_orthonormal
+#print axioms AntisymExactCost.hodgeV_chiral_clifford_left
+#print axioms AntisymExactCost.hodgeV_chiral_clifford_right
+#print axioms AntisymExactCost.ququart_gram_tensor_all_1296
+#print axioms AntisymExactCost.ququart_gram_alpha_beta_gamma
+#print axioms AntisymExactCost.ququart_nfold_purity
+
+-- v1.0.0 Theorem 1 & §3: Signed Gram Theorem & Polarized Werner-Holevo
+#print axioms AntisymExactCost.deficit_amgm_lower
+#print axioms AntisymExactCost.deficit_amgm_attained
+#print axioms AntisymExactCost.four_mul_le_sq_add
+#print axioms AntisymExactCost.pair_sq_le_two_sum_sq
+#print axioms AntisymExactCost.signed_gram_group_assembly
+#print axioms AntisymExactCost.signed_gram_theorem_upper
+#print axioms AntisymExactCost.signed_gram_theorem_attained
+#print axioms AntisymExactCost.adjInvPrefixSum_eq_prefixCap_small
+#print axioms AntisymExactCost.prefixCap_odd_diag
+#print axioms AntisymExactCost.prefixCap_even_diag
+#print axioms AntisymExactCost.polarized_wh_identities
+#print axioms AntisymExactCost.polarized_wh_high_polarization
+
+-- v1.1.0 & v1.2.0: Dimension-Five Lift & All-Dimensional Exact 1-Ebit Cost
+#print axioms AntisymExactCost.reverse_triangle_sq_2d
+#print axioms AntisymExactCost.pair_norm_triangle_sq
+#print axioms AntisymExactCost.group_cross_margin_ge
+#print axioms AntisymExactCost.signed_strengthening_d4
+#print axioms AntisymExactCost.ratioR_sub_ratioR2
+#print axioms AntisymExactCost.ratioR2_lt_ratioR
+#print axioms AntisymExactCost.five_sub_ratioR2
+#print axioms AntisymExactCost.ratioR_sub_five_halves
+#print axioms AntisymExactCost.five_halves_lt_ratioR
+#print axioms AntisymExactCost.ququint_exact_purity
+#print axioms AntisymExactCost.thresholds_d6_to_d9_exact
+#print axioms AntisymExactCost.rank_swap_convex_comb
+#print axioms AntisymExactCost.rank_swap_intersection
+#print axioms AntisymExactCost.rank_six_kappa_bounds
+#print axioms AntisymExactCost.all_dim_self_complementary_purity
+#print axioms AntisymExactCost.arbitrary_companion_d6_to_d17_cert
+#print axioms AntisymExactCost.mixed_dim_product_purity
+
+-- v1.3.0: Exponential Strong-Converse LOCC Irreversibility & Large-Dimension Limit
+#print axioms AntisymExactCost.schmidt_truncation_cs
+#print axioms AntisymExactCost.formation_overlap_sq_bound
+#print axioms AntisymExactCost.partial_transpose_trace_norm_eq
+#print axioms AntisymExactCost.strict_locc_threshold_separation
+#print axioms AntisymExactCost.two_copy_bell_overlap
+#print axioms AntisymExactCost.large_dim_inverse_overlap_limit
+#print axioms AntisymExactCost.floor_rate_superadditive

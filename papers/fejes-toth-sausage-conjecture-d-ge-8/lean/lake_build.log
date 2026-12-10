@@ -1,14 +1,11 @@
-=== Lean Toolchain ===
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-
 === lake clean && lake build ===
-✔ [2/7] Built FejesTothSausageD8.RatBasic (2.3s)
-✔ [3/7] Built FejesTothSausageD8.VoronoiAndGabriel (1.3s)
-✔ [4/7] Built FejesTothSausageD8.TheoremBThreshold (1.2s)
-✔ [5/7] Built FejesTothSausageD8.ConicExtrusionAndMain (869ms)
-✔ [6/7] Built FejesTothSausageD8 (229ms)
-Build completed successfully (7 jobs).
-BUILD_EXIT_CODE=0
+✔ [2/8] Built FejesTothSausageD8.RatBasic (2.2s)
+✔ [3/8] Built FejesTothSausageD8.VoronoiAndGabriel (1.3s)
+✔ [4/8] Built FejesTothSausageD8.TheoremBThreshold (1.1s)
+✔ [5/8] Built FejesTothSausageD8.ConicExtrusionAndMain (759ms)
+✔ [6/8] Built FejesTothSausageD8.GeometricBridgeAndRigidity (1.1s)
+✔ [7/8] Built FejesTothSausageD8 (246ms)
+Build completed successfully (8 jobs).
 
 === lake env lean Audit.lean ===
 'FejesTothSausageD8.lemma_local_voronoi_reduction' depends on axioms: [propext, Quot.sound]
@@ -34,6 +31,12 @@ BUILD_EXIT_CODE=0
  Classical.choice,
  Quot.sound]
 'FejesTothSausageD8.theorem_B_near_neighbor_cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_ray_segment_projection_dist_sq' depends on axioms: [propext, Quot.sound]
+'FejesTothSausageD8.lemma_weighted_average_nondecreasing_step' depends on axioms: [propext]
+'FejesTothSausageD8.lemma_weighted_average_strict_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_right_endpoint_unit_ball_redundant' depends on axioms: [propext]
+'FejesTothSausageD8.lemma_right_endpoint_dj_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_left_endpoint_regime_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesTothSausageD8.theorem_CD_wall_free_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesTothSausageD8.lemma_nearest_point_on_far_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesTothSausageD8.lemma_telescoping_star_disjoint' depends on axioms: [propext, Quot.sound]
@@ -43,10 +46,17 @@ BUILD_EXIT_CODE=0
 'FejesTothSausageD8.theorem_Eprime_ratio_equivalence' depends on axioms: [propext, Quot.sound]
 'FejesTothSausageD8.lemma_tp2_mlr_log_derivative_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesTothSausageD8.theorem_mlr_implies_expectation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_E_subset_open_halfspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_outer_wedge_dist_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_Eprime_theta2_monotone_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_Eprime_h_truncation_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesTothSausageD8.theorem_local_sausage_bound_d_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesTothSausageD8.theorem_main_sausage_d_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesTothSausageD8.theorem_equality_collinear_equal_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
-AUDIT_EXIT_CODE=0
-
-=== Hygiene Check (sorry / admit / native_decide / custom axiom) ===
-CLEAN: 0 forbidden constructs
+'FejesTothSausageD8.lemma_nonparallel_hyperplanes_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_two_full_facets_must_be_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_no_three_full_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesTothSausageD8.lemma_endpoint_offline_point_breaks_normal_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FejesTothSausageD8.lemma_no_empty_near_neighbors_in_equality' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,54 @@
+name: Erdős 845 optimal spread
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/erdos-845-smooth-sum-density/optimal-ratio*'
+      - 'papers/erdos-845-smooth-sum-density/subcritical*'
+      - 'papers/erdos-845-smooth-sum-density/verify_optimal_ratio.py'
+      - 'papers/erdos-845-smooth-sum-density/verify_subcritical.py'
+      - '.github/workflows/erdos-845-optimal-ratio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: papers/erdos-845-smooth-sum-density
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify sources and exact arithmetic examples
+        run: |
+          set -euo pipefail
+          sha256sum -c optimal-ratio-SHA256SUMS
+          python3 verify_optimal_ratio.py | diff -u optimal-ratio-replay.log -
+          python3 verify_subcritical.py | diff -u subcritical-replay.log -
+          mkdir release
+          cp optimal-ratio.pdf subcritical.pdf release/
+          git archive --format=zip --output="$PWD/release/erdos-845-smooth-sum-density-v2.0.0.zip" "$GITHUB_SHA:papers/erdos-845-smooth-sum-density"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erdos-845-v2.0.0
+          if-no-files-found: error
+          path: papers/erdos-845-smooth-sum-density/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    needs: verify
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: erdos-845-v2.0.0
+      - name: Publish optimal-spread result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=erdos-845-smooth-sum-density-v2.0.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" optimal-ratio.pdf subcritical.pdf "$tag.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Erdős #845: the optimal spread is four" --notes "Determines both the optimal eventual-universal spread and the density-one spread as 4. Every smaller closed spread misses a positive lower density of integers. Includes a coprime-base extension, two independent finite replays, and a subcritical counting supplement. No new Lean scope."

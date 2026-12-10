@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.9in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ldens}{\underline d}
+\title{The optimal spread in Erd\H{o}s Problem 845 is four}
+\author{Ximing Wang\\[-1mm]\small with AI assistance}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every positive integer is a sum of distinct \(3\)-smooth numbers with
+largest summand strictly less than four times the smallest, but every
+smaller fixed spread misses a positive lower density of integers,
+even at a closed upper limit. This identifies both the eventual
+uniform and the density-one optimal spread as \(4\). The new lower
+bound uses one explicit construction of a finite modular obstruction
+for an entire interval of possible cutoffs. It works for an infinite
+family of other double-base systems.
+\end{abstract}
+
+\paragraph{History and scope.}
+The question about density zero for all fixed spreads appears in
+Erd\H{o}s's 1992 article and in the work of Erd\H{o}s and Lewin
+\cite{erdos,erle}; see Problem 845 and its discussion \cite{bloom}.
+Van Doorn and Everts answered it negatively by proving a uniform
+strict bound \(6\) \cite{vd}. The companion work \cite{base,profile,endpoint}
+gives the strict bound \(4\) and previously bracketed its possible
+optimal replacement by \([2^{21}/3^{12},4]\).
+The issue here is sharpness in the unrestricted problem. In particular,
+we do not impose a prescribed minimum summand.
+
+\begin{theorem}\label{th:main}
+Fix coprime integers \(p,q>1\). A denomination is \(q^i p^j\),
+\(i,j\ge0\), and may be used at most \(q-1\) times.
+Let \(P=q^K\) be the least power of \(q\) strictly greater than \(p\).
+Suppose
+\[
+                      q(P-p)<p.
+\]
+Every positive integer has a representation with spread strictly
+less than \(P\). For every \(1\le C<P\), the integers with no
+representation of spread at most \(C\) have positive lower natural
+density. Thus the optimal eventual uniform spread and the optimal
+density-one spread both equal \(P\). This applies in particular to
+\(p=3,q=2\), and to all odd \(p\) in \(2P/3<p<P\) when \(q=2\).
+\end{theorem}
+
+\section{One congruence excludes all cutoffs in an interval}
+Let \(r=P-p\) and let \(H\) be the largest power of \(q\) not exceeding \(r\).
+The hypothesis gives \(r<P/q\), \(K\ge2\), and \(H\le P/q^2\).
+Fix \(p<C<P\). In scaled windows we allow powers \(q^i p^j\)
+with \(i\in\mathbb Z\) and \(j\ge0\); the powers with negative
+\(i\) are interpreted in \(\mathbb Z/p^h\mathbb Z\) by inversion.
+In row \(j\), let \(m_j(x)\) be the least such weight at least \(x\).
+We have \(x\le m_j(x)<qx\). The window \([x,Cx]\) gives
+consecutive base-\(q\) places at and above \(m_j(x)\), so its row
+digit ranges from \(0\) to \(Q_j(x)-1\), where \(Q_j(x)\le P\) is
+a power of \(q\). The last inequality holds since \(C<P\), and
+the bounded multiplicities give every digit in that interval.
+In the full possible range \([0,P-1]\), each integer
+\(d\) with \(r\le d<p\) is unique in its residue modulo \(p\):
+\(d-p<0\) and \(d+p\ge P\).
+
+\begin{lemma}[Finite simultaneous obstruction]\label{lem:bank}
+For every closed interval \([L,U]\) satisfying
+\[
+             0<L\le U,\qquad U/L<\min\{q,C/(qH)\},
+\]
+there is some height \(h_0\) and some residue modulo \(p^{h_0}\)
+that is not represented by the first \(h_0\) rows of any
+closed window \([x,Cx]\) with \(L\le x\le U\).
+\end{lemma}
+
+\begin{proof}
+Prescribe successive residue digits, maintaining the following
+invariant before row \(j\): the live phases form \([L,U']\), and at
+every live phase the unique compatible numerical partial sum is a
+single common value \(A\). At \(j=0\) the interval is \([L,U]\)
+and \(A=0\). Dead phases cannot revive, because later rows are
+zero modulo \(p^j\). To prescribe a row increment \(w\) set the
+new residue to \(A+w\bmod p^{j+1}\), with \(w\) a multiple of
+\(p^j\) by a fraction of denominator a power of \(q\).
+For a live phase the required digit is then determined modulo \(p\)
+by \(d m_j(x)=w\bmod p^{j+1}\); here \(m_j(x)/p^j\) is a unit.
+When that digit is in \([r,p-1]\), it is the only possible digit
+even before checking whether the necessary places are present.
+
+\emph{Waiting at an arbitrary row.}
+Use \(W=m_j(U')\), and prescribe \(w=rW\). For every live
+phase \(W/m_j(x)\) is \(1\) or \(q\), since \(U'/L<q\).
+If it is \(1\), the largest place needed is \(HW<qHx<Cx\).
+If it is \(q\), then \(m_j(x)<U'\), and
+\(HW<qHU'<CL\le Cx\). The digit is respectively \(r\) or \(qr\),
+both in \([r,p-1]\). Thus all phases survive with the single
+common partial sum \(A+rW\).
+
+\emph{Trimming the right endpoint.}
+Suppose a row has a weight \(b_0\) such that
+\[
+ \max\{L,CU'/P\}<b_0<U',\qquad U'<qb_0,\qquad b_0<qL.
+\]
+Prescribe \(w=r b_0\). For \(x\le b_0\), the least place is
+\(b_0\), and digit \(r\) is available because \(H b_0\le H U'<CL\).
+For \(x>b_0\), the least place is \(q b_0\). Since
+\(P\equiv r\pmod p\), the only possible digit is \(P/q\), which
+lies in \([r,p-1]\). This requires place \(P b_0>C U'\ge Cx\),
+so is impossible. The new live phases are exactly \([L,b_0]\),
+including \(b_0\), all with the single partial sum \(A+r b_0\).
+
+As long as \(U'/L>\sqrt{P/C}\), we can choose \(b_0\) in
+\[
+  \big(\sqrt{C/P}\,U',\ (C/P)^{1/4}U'\big).
+\]
+Every member of this open interval satisfies the trim inequalities:
+\(b_0>L\) follows from the current width,
+\(b_0<qL\) from \(U'/L<q\), and \(U'<qb_0\) from
+\(C/P>q/(q+1)>1/q^2\). For any open positive interval
+there are arbitrarily late rows with a weight in the interval,
+by density of the rotation \(j\log_q p\bmod 1\).
+Use only waiting steps until such a row, then trim.
+Each trim reduces \(U'\) by at least the same constant factor
+\((C/P)^{1/4}<1\). After finitely many trimmings we have
+\(U'/L\le\sqrt{P/C}\).
+
+\emph{Killing the remaining interval.}
+Wait for a row with a weight \(b_0\) in
+\((C U'/(P/q),\,qL)\). This interval is nonempty by
+\(U'/L<P/C\). Its lower bound exceeds \(U'\), since \(C>P/q\).
+Thus at every live phase the least place is \(b_0\), and digit
+\(P/q\) is impossible because its required place is
+\((P/q)b_0>C U'\).
+Prescribing \(w=(P/q)b_0\) kills all phases. This happens at a
+finite height, and proves the lemma.
+\end{proof}
+
+\section{Macroscopic localization and sharpness}
+We use the normalized-congruence profile theorem of \cite{profile};
+the normalization can be stated as follows. Set
+\[
+ V_k=\frac{q-1}{2}\,\frac{p-1}{\log p}\,kq^k,\qquad
+ \gamma(C)=1+\frac{2(C-p)}{p-1}.
+\]
+At normalized target \(t=n/V_k>0\), the possible phases for the
+limiting modular test lie in \([t/\gamma(C),t]\).
+Its covered profile \(\theta_C(t)\) is, for almost every \(t\), the
+Haar probability of a residue in \(\mathbb Z_p\) admitting such a
+phase that survives every finite height.
+For clarity, this is the prior theorem using \(Y_k=q^k\log(q^k)\),
+\(a=(p-1)(q-1)/(2\log p\log q)\), \(b/a=\gamma(C)\), with
+\(V_k=aY_k\). In this normalization it gives, for every fixed \(z>0\),
+\[
+     \lim_{k\to\infty}\frac{\#\{n\le zV_k:\ n\text{ is covered}\}}{V_k}
+     =\int_0^z\theta_C(t)\,dt ,
+\]
+uniformly on compact positive \(z\)-intervals, and
+\(\theta_C(qt)=\theta_C(t)\).
+The earlier profile proof justifies this passage from scaled
+modular residues to real integers, including closed boundary
+windows. No assertion that a single modular survival implies
+an integer representation is needed in the present argument.
+
+The hypothesis \(qr<p\) yields \(p-1\ge qr\). Thus
+\(\gamma(P)\le 1+2/q\le q\). Also \(\gamma(p)=1<p/(qH)\)
+and \(\gamma(P)\le q\le P/(qH)\). Affine interpolation gives
+\(\gamma(C)<\min\{q,C/(qH)\}\) throughout \(p<C<P\).
+For each target \(t>0\) choose a slightly expanded bank \([L,U]\)
+containing \([t/\gamma(C),t]\) in its interior and obeying
+Lemma~\ref{lem:bank}. This same bank contains the candidate
+phases of all nearby targets. The one residue class supplied by
+the lemma is a cylinder of Haar measure \(p^{-h_0}>0\) and is
+excluded at every target in that neighborhood. In particular,
+there are no zero-deficit target intervals. In fact finitely many
+such neighborhoods cover the compact fundamental interval \([1,q]\);
+taking their minimum deficit proves that \(\theta_C\le1-\epsilon_C\)
+almost everywhere, for some \(\epsilon_C>0\), by multiplicative
+periodicity. The profile theorem now gives positive lower natural
+density of missed integers.
+
+For \(C\le p\) there is already zero density of covered integers
+by the critical-density theorem in \cite{base}. Finally the
+uniform strict bound \(P\) from the same source applies to every
+positive integer, without a restriction on its least term. These
+two directions prove Theorem~\ref{th:main}. For \(p=3,q=2\),
+the supremum of individual optimal spreads is \(4\), never attained,
+and the same supremum persists after deleting any set of density zero.
+
+\begin{corollary}
+For \(p=3,q=2\), if \(3<C<4\) and \(C(C-2)\notin 2^{\mathbb Z}3^{\mathbb Z}\), the closed-ratio set has no natural density. This includes \(C=2^{21}/3^{12}\).
+\end{corollary}
+\begin{proof}
+For the stated nonresonance condition, the earlier jump analysis
+\cite{jumps} implies that any natural density must equal one.
+Theorem~\ref{th:main} excludes density one. At \(C=2^{21}/3^{12}\),
+\(C(C-2)=2^{22}(2^{20}-3^{12})/3^{24}\) is not a \(2,3\)-unit
+since \(2^{20}-3^{12}=517135>1\) is odd and coprime to \(3\).
+This does not
+classify every possible resonant value below four.
+\end{proof}
+
+\paragraph{Verification.}
+The proof is analytic and does not infer an infinite obstruction from
+a search. The accompanying independent finite replays check the
+construction at specific rational \(C\)'s, including the former
+closed endpoint. Earlier checks that found no deficits through a fixed
+height did not address arbitrarily late obstructions; the new construction
+does not require any phase to attain a positive survival lock.
+No additional Lean verification of this theorem is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P.~Erd\H{o}s, \emph{Some of my favourite problems in various branches of combinatorics}, Le Matematiche 47 (1992), 231--240.
+\bibitem{erle} P.~Erd\H{o}s and M.~Lewin, \emph{\(d\)-complete sequences of integers}, Math.\ Comp. 64 (1996), 837--840.
+\bibitem{bloom} T.~F. Bloom, Erd\H{o}s Problem 845 and its discussion,
+\url{https://www.erdosproblems.com/845}.
+\bibitem{vd} W.~van Doorn and A.~R.~F.~Everts, \emph{Smooth sums with small spacings}, \href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585}.
+\bibitem{base} X.~Wang, \emph{The exact density threshold for short smooth sums}, \texttt{paper.tex}, Theorems 1--2.
+\bibitem{profile} X.~Wang, \emph{The distribution of short smooth sums},
+\texttt{populations.tex}, multiplicative profile theorem.
+\bibitem{endpoint} X.~Wang, \emph{A quantitative coverage bound at the near-four endpoint of Erd\H{o}s Problem 845}, \texttt{endpoint-coverage.tex}.
+\bibitem{jumps} X.~Wang, \emph{Log-periodic jumps and nonexistence of natural density for short smooth sums}, \texttt{phase-jumps.tex}.
+\end{thebibliography}
+\end{document}

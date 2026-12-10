@@ -1,17 +1,19 @@
 # O.W.L. assessment (v1.3)
 
-**Provisional O / 92 · 2026-12-08**
+**Provisional O / 95 · 2026-12-10 · v2.0.0**
 
 | Dimension | Score | Evidence |
 |---|---:|---|
-| Difficulty | 22 | The critical endpoint defeats subcritical counting. The proof controls digit coalescence in both directions and separately analyzes drift, survival and aggregate count of carry gaps above the transition. |
-| Originality | 24 | Exact zero/positive-lower-density classification, endpoint logarithmic exponent and a framework for all coprime bases. The published linear-order question and conjectured exact infinite lower family are also resolved. Earlier existence, subcritical zero density and Alexeev's recurrence are not counted as new. |
-| Importance | 17 | Gives an exact quantitative classification of the density question for all parameters in the classical Erdős family, not just one counterexample to the original assertion. |
-| Reach | 15 | Arbitrary coprime bases and bounded multiplicities, connecting arithmetic sumsets, mixed-radix carries and random gap survival. |
-| History and research attention | 9 | The 1992 Erdős question, Erdős–Lewin, the 2025 universal proof, and documented computational follow-ups and Lean formalizations establish sustained attention. |
-| Method | 5 | Converts cutoff changes into a stopped coalescence martingale, and supercritical gaps into a genealogy with bounded noise and systematic loss. |
+| Difficulty | 23 | Resolves the unrestricted upper threshold by a single finite modular obstruction across all possible phases, on top of the earlier critical coalescence and supercritical localization proofs. |
+| Originality | 25 | Determines both optimal thresholds exactly in the original problem and a coprime-base subfamily. Exact subcritical lattice counts and asymptotic uniqueness are independent extensions. Earlier existence and the previous upper bound 4 are credited. |
+| Importance | 18 | Answers the sharp quantitative follow-up of the recognized Erdős question, distinguishing the zero-density boundary 3 from the exact eventual-coverage and density-one boundary 4. |
+| Reach | 15 | Infinite family of coprime bases and a constructive modular method beyond finite experimental cutoffs; the underlying profile and subcritical analysis apply more broadly. |
+| History and research attention | 9 | Erdős 1992, Erdős–Lewin, van Doorn–Everts and the documented exact-spread conjectures and formalization efforts in the official discussion. |
+| Method | 5 | A common-carry invariant permits deterministic interval elimination, complementing the radix martingale and the subcritical uniqueness/concentration argument. |
 
-**O gate:** exact family-wide classification by \(C\) of the quantitative density threshold in the recognized Erdős question, with matching logarithmic exponents at its boundary. The exact unrestricted universal ratio is not counted as solved. Proof scope, priority and Lean verification are documented [independently](PRIORITY.md).
+**O gate:** determines the sharp eventual-universal and density-one spread in Erdős #845, as well as the earlier exact density-zero transition. It does not classify every intermediate resonant ratio. [Mathematical, priority and Lean scopes](PRIORITY.md) are separate. This is one updated project, not two ratings.
+
+## Earlier assessments (historical)
 
 **v1.2 refinement:** exact multiplicative limiting profile, quadratic effective onset, and a positive-proportion obstruction up to \(1+\sqrt{593}/9\) refuting the proposed universal optimum \(59049/16384\) add evidence to the existing assessment; the project remains one provisional O/92 entry, not a second rated result.
 

@@ -67,20 +67,25 @@ theorem lift_eq_and_contracts
   rw [hKK, ← hDD]
   exact Matrix.posSemidef_self_mul_conjTranspose (1 - P)
 
+/-- Matrix of product vectors, with rows indexed by parameter/support pairs. -/
+def productFactorMatrix {s : Type*} (u : m → p → ℝ) (v : m → s → ℝ) :
+    Matrix (p × s) m ℝ :=
+  fun r a => u a r.1 * v a r.2
+
 /-- The coordinate identity follows from the actual matrix product equality. -/
 theorem lift_coordinate
     {s : Type*} [Fintype s] [DecidableEq s]
     (B : Matrix (p × s) q ℝ) (u : m → p → ℝ) (v : m → s → ℝ)
-    (X : Matrix (p × s) m ℝ := fun r a => u a r.1 * v a r.2)
     (hG : (B * Bᴴ).PosDef)
-    (hX : X * Xᴴ = B * Bᴴ) :
+    (hX : productFactorMatrix u v * (productFactorMatrix u v)ᴴ = B * Bᴴ) :
     ∃ K : Matrix q m ℝ, (1 - K * Kᴴ : Matrix q q ℝ).PosSemidef ∧
       ∀ a j b, (∑ l, B (j,b) l * K l a) = u a j * v a b := by
-  obtain ⟨hBK,hK⟩ := lift_eq_and_contracts B X hG hX
+  let X := productFactorMatrix u v
+  obtain ⟨hBK,hK⟩ := lift_eq_and_contracts B X hG (by simpa [X] using hX)
   refine ⟨lift B X, hK, ?_⟩
   intro a j b
   have hentry := congrFun (congrFun hBK (j,b)) a
-  simpa [X, Matrix.mul_apply] using hentry
+  simpa [X, productFactorMatrix, Matrix.mul_apply] using hentry
 
 
 /-- A symmetric sign-paired rank-one effect on a finite real ambient space. -/
@@ -179,7 +184,7 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
         ∑ i, (t^2 * ∑ j, (v i j)^2) * Z :=
       Finset.sum_le_sum fun i _ => hrow i
     _ = (t^2 * C) * Z := by
-      rw [Finset.sum_mul, ← Finset.mul_sum]
+      rw [← Finset.sum_mul, ← Finset.mul_sum]
       rfl
     _ ≤ 1 * Z := mul_le_mul_of_nonneg_right hcoef hZ
     _ = ∑ j, (z j)^2 := by simp [Z]

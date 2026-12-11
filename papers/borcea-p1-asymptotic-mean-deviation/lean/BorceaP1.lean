@@ -5235,12 +5235,15 @@ theorem complex_log_one_sub_quadratic {w : ℂ} (hw : ‖w‖ < 1) :
     have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) (1 : ℂ) s := by
       change HasDerivAt (⇑Complex.ofRealCLM) (Complex.ofRealCLM 1) s
       exact Complex.ofRealCLM.hasDerivAt
-    have hlin : HasDerivAt (fun u : ℝ => (1 : ℂ) - (u : ℂ) * w) (-w) s := by
-      convert (hasDerivAt_const s (1 : ℂ)).fun_sub (h1.mul_const w) using 1
+    have hlinC : HasDerivAt (fun z : ℂ => (1 : ℂ) - z * w) (-w) (s : ℂ) := by
+      convert (hasDerivAt_const (s : ℂ) (1 : ℂ)).fun_sub ((hasDerivAt_id (s : ℂ)).mul_const w) using 1
       ring
+    have hlogC : HasDerivAt (fun z : ℂ => Complex.log ((1 : ℂ) - z * w))
+        (((1 : ℂ) - (s : ℂ) * w)⁻¹ * (-w)) (s : ℂ) :=
+      (Complex.hasDerivAt_log hslit).comp (s : ℂ) hlinC
     have hlog : HasDerivAt (fun u : ℝ => Complex.log ((1 : ℂ) - (u : ℂ) * w))
-        ((-w) * ((1 : ℂ) - (s : ℂ) * w)⁻¹) s :=
-      (Complex.hasDerivAt_log hslit).scomp s hlin
+        (((1 : ℂ) - (s : ℂ) * w)⁻¹ * (-w)) s :=
+      hlogC.comp_ofReal
     have htot := hlog.add (h1.mul_const w)
     have hne : (1 : ℂ) - (s : ℂ) * w ≠ 0 := hden_ne s (by
       rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)]; exact hs)
@@ -5329,12 +5332,15 @@ theorem complex_log_one_sub_cubic {w : ℂ} (hw : ‖w‖ < 1) :
     have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) (1 : ℂ) s := by
       change HasDerivAt (⇑Complex.ofRealCLM) (Complex.ofRealCLM 1) s
       exact Complex.ofRealCLM.hasDerivAt
-    have hlin : HasDerivAt (fun u : ℝ => (1 : ℂ) - (u : ℂ) * w) (-w) s := by
-      convert (hasDerivAt_const s (1 : ℂ)).fun_sub (h1.mul_const w) using 1
+    have hlinC : HasDerivAt (fun z : ℂ => (1 : ℂ) - z * w) (-w) (s : ℂ) := by
+      convert (hasDerivAt_const (s : ℂ) (1 : ℂ)).fun_sub ((hasDerivAt_id (s : ℂ)).mul_const w) using 1
       ring
+    have hlogC : HasDerivAt (fun z : ℂ => Complex.log ((1 : ℂ) - z * w))
+        (((1 : ℂ) - (s : ℂ) * w)⁻¹ * (-w)) (s : ℂ) :=
+      (Complex.hasDerivAt_log hslit).comp (s : ℂ) hlinC
     have hlog : HasDerivAt (fun u : ℝ => Complex.log ((1 : ℂ) - (u : ℂ) * w))
-        ((-w) * ((1 : ℂ) - (s : ℂ) * w)⁻¹) s :=
-      (Complex.hasDerivAt_log hslit).scomp s hlin
+        (((1 : ℂ) - (s : ℂ) * w)⁻¹ * (-w)) s :=
+      hlogC.comp_ofReal
     have hsq : HasDerivAt (fun u : ℝ => (u : ℂ) ^ 2 * w ^ 2 / 2) ((s : ℂ) * w ^ 2) s := by
       convert (((h1.pow 2).mul_const (w ^ 2)).div_const (2 : ℂ)) using 1
       ring
@@ -5415,10 +5421,12 @@ theorem product_complex_log_cubic {ι : Type*} (S : Finset ι) (v : ι → ℂ) 
           congr 1
           dsimp [E]
           rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
-          congr 1
-          congr 1
-          · apply Finset.sum_congr rfl; intro k _; ring
-          · apply Finset.sum_congr rfl; intro k _; ring
+          have hsq_eq :
+              (∑ k ∈ S, ((t : ℂ) * v k) ^ 2 / 2) = ∑ k ∈ S, (t : ℂ) ^ 2 / 2 * v k ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro k _
+            ring
+          rw [hsq_eq]
   · calc
       ‖E‖ ≤ ∑ k ∈ S,
           ‖Complex.log ((1 : ℂ) - (t : ℂ) * v k) + (t : ℂ) * v k + ((t : ℂ) * v k) ^ 2 / 2‖ :=
@@ -5615,8 +5623,21 @@ theorem centered_product_interpolation_bound {ι : Type*} [DecidableEq ι]
     convert htot using 1
     ring
   have hF''_cont : Continuous F'' := by
-    dsimp [F'']
-    fun_prop
+    have hsum_cont : ∀ {α : Type*} (T : Finset α) (f : α → ℝ → ℂ),
+        (∀ x ∈ T, Continuous (f x)) → Continuous (fun θ => ∑ x ∈ T, f x θ) := by
+      intro α T f hf
+      induction T using Finset.induction_on with
+      | empty => simpa using continuous_const
+      | @insert x s hx ih =>
+        have hstep : (fun θ => ∑ y ∈ insert x s, f y θ) =
+            fun θ => f x θ + ∑ y ∈ s, f y θ := by
+          ext θ; exact Finset.sum_insert hx
+        rw [hstep]
+        exact (hf x (Finset.mem_insert_self x s)).add
+          (ih (fun y hy => hf y (Finset.mem_insert_of_mem hy)))
+    refine hsum_cont S _ fun j _ => continuous_const.mul (hsum_cont (S.erase j) _ fun k _ => ?_)
+    exact continuous_const.mul (continuous_iff_continuousAt.mpr fun θ =>
+      (hasDerivAt_finset_prod_linear ((S.erase j).erase k) a b θ).continuousAt)
   have hH'_cont : Continuous (fun θ : ℝ => ((1 : ℂ) - (θ : ℂ)) * F'' θ) :=
     (continuous_const.sub Complex.continuous_ofReal).mul hF''_cont
   have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hH_deriv

@@ -1,6 +1,7 @@
 import Mathlib
 import PN6_Sectors
 import PN6_Lift
+import PN6_Witness
 
 open Matrix
 open scoped BigOperators Kronecker
@@ -146,8 +147,229 @@ theorem exists_concrete_threeCopy_saturation :
   exact ⟨C, M, u', v', k, hC, hLift, hTrace, hEffects, hResidual,
     hComplete, estimator_centered u' v', hLocal, hCov⟩
 
+
+/-! ## Concrete smaller-copy blocks of the same base model
+
+The one- and two-copy support/complement dimensions are 4/12 and 16/240.
+For two copies the complement is split into the two single-excitation
+sectors and the double-excitation sector. The latter contributes zero to
+the support-to-complement SLD block.
+-/
+
+section
+open scoped ComplexOrder MatrixOrder
+
+def baseRow (i : Fin 3) (a : Fin 4) : Fin 12 :=
+  ⟨4 * i.val + a.val, by have := i.isLt; have := a.isLt; omega⟩
+
+def oneCopyBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
+    Matrix (Fin 3 × Fin 4) (Fin 12) ℂ :=
+  fun r q => (C (baseRow r.1 r.2) q : ℂ)
+
+abbrev TwoCopySupport := Fin 4 × Fin 4
+abbrev TwoCopyComplement :=
+  (Fin 12 × Fin 4) ⊕ ((Fin 12 × Fin 4) ⊕ Fin 144)
+
+theorem twoCopyComplement_card : Fintype.card TwoCopyComplement = 240 := by decide
+
+def twoCopyBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
+    Matrix (Fin 3 × TwoCopySupport) TwoCopyComplement ℂ :=
+  fun r l =>
+    match l with
+    | Sum.inl (q,d) =>
+        if d = r.2.2 then oneCopyBlock C (r.1,r.2.1) q else 0
+    | Sum.inr (Sum.inl (q,d)) =>
+        if d = r.2.1 then oneCopyBlock C (r.1,r.2.2) q else 0
+    | Sum.inr (Sum.inr _) => 0
+
+def oneCopyGram (i j : Fin 3) (a b : Fin 4) : ℝ :=
+  (H20 (4*i.val+a.val) (4*j.val+b.val) : ℝ) / 20
+
+def twoCopyGram (i j : Fin 3) (a b : TwoCopySupport) : ℝ :=
+  (if a.2 = b.2 then oneCopyGram i j a.1 b.1 else 0) +
+  (if a.1 = b.1 then oneCopyGram i j a.2 b.2 else 0)
+
+/-- The complex Gram of the real base factor has the exact prescribed real
+part. The factor C is precisely the one used in threeCopySLDBlock. -/
+theorem oneCopyBlock_gram_re (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit)
+    (i j : Fin 3) (a b : Fin 4) :
+    ((oneCopyBlock C * (oneCopyBlock C)ᴴ) (i,a) (j,b)).re =
+      oneCopyGram i j a b := by
+  have h := congrArg (fun X : Matrix (Fin 12) (Fin 12) ℝ =>
+    X (baseRow i a) (baseRow j b)) hC
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial,
+    Matrix.smul_apply, smul_eq_mul, h20Explicit, baseRow] at h
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum,
+    oneCopyBlock, Complex.mul_re, Complex.star_def, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, neg_zero,
+    mul_zero, sub_zero]
+  unfold oneCopyGram
+  simpa [baseRow, div_eq_mul_inv, mul_comm] using h
+
+/-- Orthogonality of spectator basis vectors. -/
+theorem spectator_sum (x y : ℂ) (a b : Fin 4) :
+    (∑ d : Fin 4, (if d = a then x else 0) *
+      star (if d = b then y else 0)) =
+      if a = b then x * star y else 0 := by
+  classical
+  rw [Finset.sum_eq_single a]
+  · by_cases h : a = b <;> simp [h]
+  · intro d _ hd
+    simp [hd]
+  · simp
+
+theorem spectator_gram_sum (X Y : Fin 12 → ℂ) (a b : Fin 4) :
+    (∑ q : Fin 12, ∑ d : Fin 4,
+      (if d = a then X q else 0) * star (if d = b then Y q else 0)) =
+      if a = b then ∑ q : Fin 12, X q * star (Y q) else 0 := by
+  simp_rw [spectator_sum]
+  by_cases h : a = b <;> simp [h]
+
+/-- Independent single-excitation sectors add, with no cross terms. -/
+theorem twoCopyBlock_gram_re (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit)
+    (i j : Fin 3) (a b : TwoCopySupport) :
+    ((twoCopyBlock C * (twoCopyBlock C)ᴴ) (i,a) (j,b)).re =
+      twoCopyGram i j a b := by
+  have hGram :
+      (twoCopyBlock C * (twoCopyBlock C)ᴴ) (i,a) (j,b) =
+        (if a.2 = b.2 then
+          (oneCopyBlock C * (oneCopyBlock C)ᴴ) (i,a.1) (j,b.1) else 0) +
+        (if a.1 = b.1 then
+          (oneCopyBlock C * (oneCopyBlock C)ᴴ) (i,a.2) (j,b.2) else 0) := by
+    simp only [Matrix.mul_apply, Matrix.conjTranspose_apply,
+      Fintype.sum_sum_type, Fintype.sum_prod_type, twoCopyBlock, star_zero,
+      mul_zero, Finset.sum_const_zero, add_zero]
+    rw [spectator_gram_sum, spectator_gram_sum]
+  rw [hGram, Complex.add_re]
+  unfold twoCopyGram
+  by_cases h1 : a.1 = b.1 <;> by_cases h2 : a.2 = b.2 <;>
+    simp [h1, h2, oneCopyBlock_gram_re C hC]
+
+/-- The partial trace of the original Gram is (19/5) I. -/
+theorem oneCopyGram_partialTrace (i j : Fin 3) :
+    (∑ a : Fin 4, oneCopyGram i j a a) =
+      (19 / 5 : ℝ) * (if i = j then 1 else 0) := by
+  fin_cases i <;> fin_cases j <;>
+    norm_num [oneCopyGram, H20, Fin.sum_univ_succ]
+
+theorem twoCopyGram_partialTrace (i j : Fin 3) :
+    (∑ a : TwoCopySupport, twoCopyGram i j a a) =
+      (152 / 5 : ℝ) * (if i = j then 1 else 0) := by
+  rw [Fintype.sum_prod_type]
+  simp only [twoCopyGram, if_pos rfl]
+  have h₁ : (∑ a : Fin 4, ∑ b : Fin 4, oneCopyGram i j a a) =
+      4 * (∑ a : Fin 4, oneCopyGram i j a a) := by
+    simp [Finset.sum_const, ← Finset.mul_sum]
+  have h₂ : (∑ a : Fin 4, ∑ b : Fin 4, oneCopyGram i j b b) =
+      4 * (∑ b : Fin 4, oneCopyGram i j b b) := by
+    simp [Finset.sum_const]
+  simp only [Finset.sum_add_distrib]
+  rw [h₁, h₂, oneCopyGram_partialTrace]
+  split_ifs <;> norm_num
+
+theorem oneCopyBlock_trace (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) :
+    (∑ r : Fin 3 × Fin 4, ((oneCopyBlock C * (oneCopyBlock C)ᴴ) r r).re) =
+      4 * (19 / 20 : ℝ) * (Fintype.card (Fin 3) : ℝ) := by
+  rw [Fintype.sum_prod_type]
+  simp_rw [oneCopyBlock_gram_re C hC, oneCopyGram_partialTrace]
+  norm_num
+
+theorem twoCopyBlock_trace (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) :
+    (∑ r : Fin 3 × TwoCopySupport, ((twoCopyBlock C * (twoCopyBlock C)ᴴ) r r).re) =
+      16 * (19 / 10 : ℝ) * (Fintype.card (Fin 3) : ℝ) := by
+  rw [Fintype.sum_prod_type]
+  simp_rw [twoCopyBlock_gram_re C hC, twoCopyGram_partialTrace]
+  norm_num
+
+def activeEmbed (a : Fin 3) : Fin 4 := ⟨a.val, by have := a.isLt; omega⟩
+def activeWithSpectator (a : Fin 3) : TwoCopySupport := (activeEmbed a, 3)
+
+theorem oneCopyBlock_compression (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) :
+    (fun (r a : Fin 3 × Fin 3) =>
+      ((oneCopyBlock C * (oneCopyBlock C)ᴴ)
+        (r.1,activeEmbed r.2) (a.1,activeEmbed a.2)).re :
+        Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ) = compressedH1 := by
+  ext r a
+  rw [oneCopyBlock_gram_re C hC]
+  rfl
+
+theorem twoCopyBlock_compression (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) :
+    (fun (r a : Fin 3 × Fin 3) =>
+      ((twoCopyBlock C * (twoCopyBlock C)ᴴ)
+        (r.1,activeWithSpectator r.2) (a.1,activeWithSpectator a.2)).re :
+        Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ) = compressedH2 := by
+  ext r a
+  rw [twoCopyBlock_gram_re C hC]
+  have he : activeEmbed r.2 = activeEmbed a.2 ↔ r.2 = a.2 := by
+    constructor
+    · intro h
+      apply Fin.ext
+      exact congrArg Fin.val h
+    · intro h
+      rw [h]
+  by_cases h : r.2 = a.2
+  · simp [twoCopyGram, oneCopyGram, compressedH2, compressedH2Int,
+      compressedH1Int, activeWithSpectator, activeEmbed, he, h,
+      Int.cast_add]
+    <;> ring
+  · simp [twoCopyGram, oneCopyGram, compressedH2, compressedH2Int,
+      compressedH1Int, activeWithSpectator, activeEmbed, he, h]
+
+/-- For the same C that supplies the three-copy construction, every finite
+one-copy POVM with diagonal local unbiasedness fails to attain trace 60/19.
+The probability and derivative are the normalized block-model statistics. -/
+theorem oneCopy_finitePOVM_not_saturating
+    (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit)
+    {m : Type*} [Fintype m]
+    (E : m → Matrix (Fin 4 ⊕ Fin 12) (Fin 4 ⊕ Fin 12) ℂ)
+    (theta : m → Fin 3 → ℝ)
+    (hE : ∀ k, (E k).PosSemidef) (hComplete : (∑ k, E k) = 1)
+    (hLocal : ∀ i : Fin 3,
+      (∑ k : m, theta k i *
+        (Refinement.rawDerivative (oneCopyBlock C) i (E k) / 4)) = 1) :
+    (∑ k : m, ∑ i : Fin 3, (theta k i)^2 *
+      (Refinement.rawProbability (E k) / 4)) ≠ 60/19 := by
+  have h := smallerCopy_finitePOVM_trace_saturation_impossible
+    (oneCopyBlock C) E theta 4 (19/20) (by norm_num) (by norm_num)
+    hE hComplete (oneCopyBlock_trace C hC) hLocal activeEmbed
+    (Or.inl (oneCopyBlock_compression C hC))
+  convert h using 1 <;> norm_num
+
+/-- For the same base factor, all finite two-copy POVMs fail to attain
+trace 30/19 under diagonal local unbiasedness. -/
+theorem twoCopy_finitePOVM_not_saturating
+    (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit)
+    {m : Type*} [Fintype m]
+    (E : m → Matrix (TwoCopySupport ⊕ TwoCopyComplement)
+      (TwoCopySupport ⊕ TwoCopyComplement) ℂ)
+    (theta : m → Fin 3 → ℝ)
+    (hE : ∀ k, (E k).PosSemidef) (hComplete : (∑ k, E k) = 1)
+    (hLocal : ∀ i : Fin 3,
+      (∑ k : m, theta k i *
+        (Refinement.rawDerivative (twoCopyBlock C) i (E k) / 16)) = 1) :
+    (∑ k : m, ∑ i : Fin 3, (theta k i)^2 *
+      (Refinement.rawProbability (E k) / 16)) ≠ 30/19 := by
+  have h := smallerCopy_finitePOVM_trace_saturation_impossible
+    (twoCopyBlock C) E theta 16 (19/10) (by norm_num) (by norm_num)
+    hE hComplete (twoCopyBlock_trace C hC) hLocal activeWithSpectator
+    (Or.inr (twoCopyBlock_compression C hC))
+  convert h using 1 <;> norm_num
+
+end
+
 end MeasurementBridge
 
 end
 
 end PN6ThreeCopySLD
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.oneCopy_finitePOVM_not_saturating
+#print axioms PN6ThreeCopySLD.MeasurementBridge.twoCopy_finitePOVM_not_saturating

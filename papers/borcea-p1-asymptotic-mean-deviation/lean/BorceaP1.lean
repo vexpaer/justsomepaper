@@ -1673,7 +1673,9 @@ theorem log_le_sub_sq_of_le {x M : ℝ} (hM : 1 ≤ M) (hx : 0 < x) (hxM : x ≤
         exact div_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
       rw [hslope, hf1, zero_sub] at hfc
       have hdenom : 0 < 1 - x := by linarith
-      have hneg : 0 ≤ -f x := (div_nonneg_iff.mp hfc).resolve_right (by linarith) |>.1
+      have hneg : 0 ≤ -f x := by
+        have h := mul_nonneg hfc hdenom.le
+        rwa [div_mul_cancel₀ _ hdenom.ne'] at h
       linarith
     · simp [f]
     · have hcont : ContinuousOn f (Set.Icc 1 x) := by
@@ -1696,7 +1698,8 @@ theorem log_le_sub_sq_of_le {x M : ℝ} (hM : 1 ≤ M) (hx : 0 < x) (hxM : x ≤
         linarith
       rw [hslope, hf1, sub_zero] at hfc
       have hdenom : 0 < x - 1 := by linarith
-      exact (div_nonpos_iff.mp hfc).resolve_left (by linarith) |>.1
+      have h := mul_nonpos_of_nonpos_of_nonneg hfc hdenom.le
+      rwa [div_mul_cancel₀ _ hdenom.ne'] at h
   dsimp [f] at hgoal
   linarith
 
@@ -1766,6 +1769,7 @@ theorem chord_pointwise_bound {v : ℂ} {r t : ℝ} (hr : 0 ≤ r) (hv : ‖v‖
     rw [h1]
     have h2 : (X ^ 2 - Q ^ 2) / (1 + r) ^ 2 ≤ (X ^ 2 - Q ^ 2) / X ^ 2 :=
       div_le_div_of_nonneg_left hgap_nn (sq_pos_of_pos hXpos) (by nlinarith)
+    simp only [neg_div]
     linarith
   have hlogQ : Real.log Q ≤
       t * (L - 1) - (t ^ 2 * (L - 1) ^ 2 + (X ^ 2 - Q ^ 2)) / (2 * (1 + r) ^ 2) := by
@@ -1774,17 +1778,19 @@ theorem chord_pointwise_bound {v : ℂ} {r t : ℝ} (hr : 0 ≤ r) (hv : ‖v‖
         (t * (L - 1)) ^ 2 / (2 * (1 + r) ^ 2) + (X ^ 2 - Q ^ 2) / (2 * (1 + r) ^ 2) := by
       rw [h1, add_div]
     rw [h2]
-    have h3 : (X ^ 2 - Q ^ 2) / (2 * (1 + r) ^ 2) = ((X ^ 2 - Q ^ 2) / (1 + r) ^ 2) / 2 := by ring
+    have h3 : (X ^ 2 - Q ^ 2) / (2 * (1 + r) ^ 2) = ((X ^ 2 - Q ^ 2) / (1 + r) ^ 2) / 2 := by
+      rw [div_div, mul_comm]
+    rw [neg_div] at hratio_le
     linarith
   rw [hX2_sub_Q2] at hlogQ
   calc
     Q = Real.exp (Real.log Q) := (Real.exp_log hQpos).symm
     _ ≤ Real.exp _ := Real.exp_le_exp.mpr hlogQ
 
-/-- Lemma 4.1 (`lem:chord-all`): uniform chord envelope for the product
+/-- Lemma 4.1 (`lem:chord-all`): full uniform chord envelope for the product
     `F(t) = ∏ k ∈ S, (1 - t * v k)` on `0 ≤ t ≤ 1`, together with the identities
     `D ≤ A` and `V = S_2 - 2 A + 2 D`. -/
-theorem uniform_chord_envelope {ι : Type*} (S : Finset ι) (v : ι → ℂ) (r t : ℝ)
+theorem uniform_chord_envelope_full {ι : Type*} (S : Finset ι) (v : ι → ℂ) (r t : ℝ)
     (hS : S.Nonempty) (hr : 0 ≤ r) (hv : ∀ k ∈ S, ‖v k‖ ≤ r)
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     let m : ℝ := (S.card : ℝ)
@@ -1889,8 +1895,8 @@ theorem linear_log_envelope {ι : Type*} (S : Finset ι) (v : ι → ℂ) (t : �
   rw [norm_prod]
   calc
     ∏ k ∈ S, ‖(1 : ℂ) - (t : ℂ) * v k‖
-      ≤ ∏ k ∈ S, Real.exp (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2) :=
-        Finset.prod_le_prod (fun _ _ => norm_nonneg _) hpt
+      ≤ ∏ k ∈ S, Real.exp (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2) := by
+        exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun k hk => hpt k hk)
     _ = Real.exp (∑ k ∈ S, (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2)) := by
         rw [Real.exp_sum]
     _ = Real.exp (-t * (∑ k ∈ S, (v k).re) + t ^ 2 / 2 * (∑ k ∈ S, ‖v k‖ ^ 2)) := by
@@ -1957,14 +1963,22 @@ theorem rational_log_deriv_bounds {ι : Type*} (S : Finset ι) (v : ι → ℂ) 
     have hterm : ∀ k ∈ S, HasDerivAt (fun u : ℝ => v k / ((1 : ℂ) - (u : ℂ) * v k))
         (v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2) t := by
       intro k hk
-      have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) 1 t := by
-        simpa using (Complex.ofRealCLM.hasDerivAt (x := t))
+      have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) (1 : ℂ) t := by
+        change HasDerivAt (⇑Complex.ofRealCLM) (Complex.ofRealCLM 1) t
+        exact Complex.ofRealCLM.hasDerivAt
       have h2 : HasDerivAt (fun u : ℝ => (1 : ℂ) - (u : ℂ) * v k) (-v k) t := by
-        simpa using (hasDerivAt_const t (1 : ℂ)).sub (h1.mul_const (v k))
-      have h3 := (hasDerivAt_const t (v k)).div h2 (hden_ne k hk)
+        have hmul : HasDerivAt (fun u : ℝ => (u : ℂ) * v k) (1 * v k) t := h1.mul_const (v k)
+        have hsub : HasDerivAt (fun u : ℝ => (1 : ℂ) - (u : ℂ) * v k) (0 - 1 * v k) t :=
+          (hasDerivAt_const t (1 : ℂ)).fun_sub hmul
+        convert hsub using 1
+        ring
+      have h3 := (hasDerivAt_const t (v k)).fun_div h2 (hden_ne k hk)
       convert h3 using 1
       ring
-    simpa using HasDerivAt.sum (u := S) hterm
+    have hsum := HasDerivAt.sum (u := S) hterm
+    convert hsum using 1
+    ext u
+    simp [Finset.sum_apply]
   have hW_sub : ‖(∑ k ∈ S, v k / ((1 : ℂ) - (t : ℂ) * v k)) - (∑ k ∈ S, v k)‖ ≤
       2 * (∑ k ∈ S, ‖v k‖ ^ 2) * t := by
     rw [← Finset.sum_sub_distrib]
@@ -1976,13 +1990,13 @@ theorem rational_log_deriv_bounds {ι : Type*} (S : Finset ι) (v : ι → ℂ) 
           intro k hk
           have heq : v k / ((1 : ℂ) - (t : ℂ) * v k) - v k =
               (t : ℂ) * v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) := by
-            field_simp [hden_ne k hk]
+            rw [eq_div_iff (hden_ne k hk), sub_mul, div_mul_cancel₀ _ (hden_ne k hk)]
             ring
           rw [heq, norm_div, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht, norm_pow]
           have hden := hden_ge k hk
           have hden_pos : 0 < ‖(1 : ℂ) - (t : ℂ) * v k‖ := by linarith
           rw [div_le_iff₀ hden_pos]
-          nlinarith [sq_nonneg ‖v k‖]
+          nlinarith [mul_nonneg ht (sq_nonneg ‖v k‖)]
       _ = 2 * (∑ k ∈ S, ‖v k‖ ^ 2) * t := by
           rw [← Finset.sum_mul, ← Finset.mul_sum]
   have hW'_bound : ‖∑ k ∈ S, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2‖ ≤
@@ -1995,7 +2009,8 @@ theorem rational_log_deriv_bounds {ι : Type*} (S : Finset ι) (v : ι → ℂ) 
           intro k hk
           rw [norm_div, norm_pow, norm_pow]
           have hden := hden_ge k hk
-          have hden_pos : 0 < ‖(1 : ℂ) - (t : ℂ) * v k‖ ^ 2 := by nlinarith
+          have hden2 : (1 / 4 : ℝ) ≤ ‖(1 : ℂ) - (t : ℂ) * v k‖ ^ 2 := by nlinarith
+          have hden_pos : 0 < ‖(1 : ℂ) - (t : ℂ) * v k‖ ^ 2 := by linarith
           rw [div_le_iff₀ hden_pos]
           nlinarith [sq_nonneg ‖v k‖]
       _ = 4 * (∑ k ∈ S, ‖v k‖ ^ 2) := by
@@ -2022,16 +2037,15 @@ theorem clusterCoeff_succ (k j : ℕ) (hk : 0 < k) :
   unfold clusterCoeff
   by_cases h : j + 1 ≤ k
   · have hj : j ≤ k := by omega
-    rw [if_pos h, if_pos hj, Finset.prod_range_succ, pow_succ]
+    simp only [h, hj, ↓reduceIte, Finset.prod_range_succ, pow_succ]
     have hk0 : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
     field_simp [hk0]
-  · rw [if_neg h]
+  · simp only [h, ↓reduceIte]
     by_cases hj : j ≤ k
     · have hjk : j = k := by omega
       subst hjk
       simp
-    · rw [if_neg hj]
-      simp
+    · simp [hj]
 
 theorem clusterCoeff_antitone_step (k j : ℕ) (hk : 0 < k) :
     clusterCoeff k (j + 1) ≤ clusterCoeff k j := by
@@ -2066,14 +2080,6 @@ theorem diagonal_poly_unit_disk_lower_bound {k : ℕ} {w : ℂ} (hk : 2 ≤ k) (
   · let b : ℕ → ℝ := fun j => clusterCoeff k j - clusterCoeff k (j + 1)
     have hb_nn : ∀ j, 0 ≤ b j := fun j => sub_nonneg.mpr (clusterCoeff_antitone_step k j hkpos_nat)
     have hb_sum : ∑ j ∈ Finset.range (k + 1), b j = 1 := by
-      have htel : ∑ j ∈ Finset.range (k + 1), (clusterCoeff k j - clusterCoeff k (j + 1)) =
-          clusterCoeff k 0 - clusterCoeff k (k + 1) := by
-        induction k with
-        | zero => simp
-        | succ m ih =>
-          rw [Finset.sum_range_succ]
-          have h := Finset.sum_range_sub' (fun j => clusterCoeff (m + 1) j) (m + 2)
-          linarith
       have htel' := Finset.sum_range_sub' (fun j => clusterCoeff k j) (k + 1)
       rw [ha0, hak1, sub_zero] at htel'
       exact htel'
@@ -2180,7 +2186,6 @@ theorem diagonal_poly_unit_disk_lower_bound {k : ℕ} {w : ℂ} (hk : 2 ≤ k) (
           (1 / (k : ℝ)) * ((1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ 2‖ ^ 2) +
             (1 / (k : ℝ)) * ((1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ 3‖ ^ 2) := by
         field_simp [hkpos.ne']
-        ring
       linarith
     have hcs : ‖(1 : ℂ) - w‖ ^ 2 ≤ 2 * (‖(1 : ℂ) - w ^ 2‖ ^ 2 + ‖(1 : ℂ) - w ^ 3‖ ^ 2) := by
       have hsplit : (1 : ℂ) - w = ((1 : ℂ) - w ^ 3) - w * ((1 : ℂ) - w ^ 2) := by ring
@@ -2218,7 +2223,7 @@ theorem diagonal_poly_unit_disk_lower_bound {k : ℕ} {w : ℂ} (hk : 2 ≤ k) (
         ring
       _ ≤ ‖(1 : ℂ) - w‖ / (4 * (k : ℝ)) := div_le_div_of_nonneg_right hfar (by positivity)
       _ ≤ ‖clusterDiagPoly k w‖ := hT_ge
-  · push_neg at hfar
+  · have hfar' : ‖(1 : ℂ) - w‖ < 1 / (4 * (k : ℝ)) := lt_of_not_ge hfar
     have hpow_diff : ∀ j : ℕ, ‖w ^ j - 1‖ ≤ (j : ℝ) * ‖(1 : ℂ) - w‖ := by
       intro j
       induction j with
@@ -2242,7 +2247,7 @@ theorem diagonal_poly_unit_disk_lower_bound {k : ℕ} {w : ℂ} (hk : 2 ≤ k) (
         calc
           ‖w ^ j - 1‖ ≤ (j : ℝ) * ‖(1 : ℂ) - w‖ := hpow_diff j
           _ ≤ (k : ℝ) * (1 / (4 * (k : ℝ))) := by
-              nlinarith [norm_nonneg ((1 : ℂ) - w)]
+              nlinarith [norm_nonneg ((1 : ℂ) - w), hfar']
           _ = 1 / 4 := by field_simp [hkpos.ne']
       have hre_ge : 3 / 4 ≤ (w ^ j).re := by
         have h := Complex.re_le_norm ((1 : ℂ) - w ^ j)
@@ -2403,7 +2408,7 @@ theorem disk_polarization_step {ι : Type*} {β : ℝ} {z a : ℂ} {k : ℕ}
 
 #print axioms log_le_sub_sq_of_le
 #print axioms chord_pointwise_bound
-#print axioms uniform_chord_envelope
+#print axioms uniform_chord_envelope_full
 #print axioms linear_log_envelope
 #print axioms ibp_one_step
 #print axioms rational_log_deriv_bounds

@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**214 research paper directories · 44 independent formalizations · 258 indexed projects**
+**215 research paper directories · 44 independent formalizations · 259 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | Meaning | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 15 |
+| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 16 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 4 |
 | 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 20 |
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 150 |
@@ -350,10 +350,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 217457 — Exact Bernoulli determinant laws](papers/mo217457-bernoulli-geometric-determinants/) | 🟡 Provisional first exact geometric law for the three-seasonal independent Bernoulli recurrence, including the companion determinant. The original unrestricted refutation and general independent weak monotonicity are prior (Left to Solve PR #28432); the 2022 homogeneous Bernoulli result is a different model. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo217457-bernoulli-geometric-determinants-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo217457-bernoulli-geometric-determinants-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo217457-bernoulli-geometric-determinants-lean.yml) Lean 4.36.0 formalizes the counterexamples and full Bernoulli theorem; generating functions and two low-order difference identities remain outside Lean. | 🐕 **D** |
 
-### Analysis and inequalities (4)
+### Analysis and inequalities (5)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Asymptotic Tang–Zhang Conjecture at $\lambda = 1$](papers/tang-zhang-lambda1-asymptotic/) | 🟡 Provisional first purely analytic, zero-computer-aid asymptotic proof ($n \ge N_0$) of the Tang–Zhang Conjecture at the strongest endpoint $\lambda = 1$ (and hence all $\lambda \ge 1$, closing $\lambda \in [1, 2)$ asymptotically, implying Sendov's Conjecture, and establishing Tao's weak-majorization conjecture for $n \ge N_0$); finite degrees $6 \le n < N_0$ remain open for $\lambda \in [1, 2)$ | Preprint on `main` | 未形式化 (Not formalized in Lean 4); 100% purely analytic proof + Python/SymPy audit [`verify_tang_zhang_lambda1.py`](papers/tang-zhang-lambda1-asymptotic/verify_tang_zhang_lambda1.py) (7/7 PASS) | 🐦‍🔥 **O** |
 | [Asymptotic Borcea $p=1$ mean deviation conjecture](papers/borcea-p1-asymptotic-mean-deviation/) | Provisional first explicit asymptotic proof ($n \ge 10^{3500}$) of Borcea's $p=1$ mean deviation conjecture (and hence all $1 \le p \le \infty$, tightening explicit Sendov from $10^{200000}$ to $10^{3500}$); finite range $4 \le n < 10^{3500}$ remains open | [Lean v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/borcea-p1-asymptotic-mean-deviation-lean-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/borcea-p1-asymptotic-mean-deviation-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/borcea-p1-asymptotic-mean-deviation-lean.yml) — [Lean 4.33.1 end-to-end verified v1.0.0 (9 library modules / 11 `.lean` files, 7,710 lines, 357 theorems, 68 axiom-audited, 0 `sorry`, 12/12 build jobs: concrete polynomial/derivative/`F(t)`/E7 bridge, exact algebraic Gauss–Lucas & Walsh two-circle majority-disk confinement, Lemma 2.1(a–e), Thm 52, Thm 41/16c/27/49 local stability, Thm 53/54 Case 1a-B/Case 2, 12-strip & 4-regime assembly)](papers/borcea-p1-asymptotic-mean-deviation/lean/README.md) + analytic proof & C99 IEEE-754 `FE_UPWARD` replay (`verify/verify_all.sh`) | 🐦‍🔥 **O** |
 | [MO 439179 — Generalized Hausdorff dimension](papers/mo439179-generalized-hausdorff-dimension/) | Provisional first identification of Taghavi's variable-exponent definition with local Hausdorff dimension; classical local dimension credited as prior work | Release on successful CI | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo439179-generalized-hausdorff-dimension-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo439179-generalized-hausdorff-dimension-lean.yml) | 🐕 **D** |
 | [Coronel–Huancas power-exponential boundary obstruction](papers/power-exponential-boundary-obstruction/) | Conjecture 3.3 fails for r > e log(n/(n-1)); Theorem 1.4 fails for n>=4 | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/power-exponential-boundary-obstruction-v1.1.0) | [![Coronel–Huancas](https://img.shields.io/badge/Boundary%20Lean%20audit-passed-brightgreen?label=Coronel%E2%80%93Huancas)](https://github.com/vexpaer/justsomepaper/actions/runs/47044860793/job/144042000404) | 🐕 **D** |

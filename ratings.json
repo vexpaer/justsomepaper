@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-11",
-  "assessment_note": "253 graded entries; 5 Pending. 258 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "254 graded entries; 5 Pending. 259 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 15,
+    "O": 16,
     "E": 4,
     "A": 20,
     "P": 150,
@@ -7098,6 +7098,37 @@
       ],
       "assessment_date": "2026-12-11",
       "assessment_scope": "Pending; no six-component O.W.L. assessment."
+    },
+    "papers/tang-zhang-lambda1-asymptotic": {
+      "grade": "O",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 24,
+        "originality": 24,
+        "importance": 19,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Provisional first purely analytic, zero-computer-aid asymptotic proof (n >= N_0) of the Tang-Zhang Conjecture at its strongest endpoint lambda = 1 (Tang-Zhang 2025 Conjecture 1.10; Tao Aug. 2026 Conjecture 19; Zhang Sep. 2026 Conjecture 1.2), simultaneously resolving all lambda >= 1 (closing lambda in [1, 2) asymptotically), implying Sendov's Conjecture, and establishing Tao's weak-majorization conjecture for n >= N_0. Introduces Theorem O (exact complex IBP identity cancelling MDOI boundary terms identically), 1-line Theorem I / Theorem I-Beta-Exp, Theorem P+ (universal phase-independent S_big excision), Theorem Q (universal-phase exact antiderivative identity, exact delta-cancellation, and exact monotonicity of R(x)e^{-x} on [-0.86, 1]), and a 3-term positive quadratic closing the near-positive cone. Credits Zhang (arXiv:2609.19126) for lambda >= 2; finite degrees 6 <= n < N_0 remain open for lambda in [1, 2). Not formalized in Lean 4 (未形式化); standalone Python/SymPy audit verify_tang_zhang_lambda1.py passes 7/7.",
+      "total": 94,
+      "gate_checks": {
+        "E": true,
+        "A": true,
+        "O": "passes provisionally: purely analytic asymptotic resolution (n >= N_0) of the strongest endpoint lambda = 1 of the Tang-Zhang Conjecture, simultaneously closing all lambda >= 1 asymptotically"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2508.10341",
+        "https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/",
+        "https://arxiv.org/abs/2609.19126",
+        "https://arxiv.org/abs/2611.19084",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/verify_tang_zhang_lambda1.py"
+      ],
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Purely analytic asymptotic proof for all n >= N_0 (plus endpoints a in {0, 1} and 2 <= n <= 5); finite degrees 6 <= n < N_0 remain open for lambda in [1, 2). Not formalized in Lean 4 (未形式化); standalone Python/SymPy audit passes 7/7."
     }
   }
 }

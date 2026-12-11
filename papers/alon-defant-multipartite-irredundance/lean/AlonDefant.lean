@@ -7,3 +7,4 @@ import AlonDefant.GraphProduct
 import AlonDefant.MainTheorem
 import AlonDefant.ExactValuesAndProfile
 import AlonDefant.Stability
+import AlonDefant.EndToEndGraphBridges

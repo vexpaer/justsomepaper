@@ -1535,8 +1535,8 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/stability.tex",
         "https://doi.org/10.1007/s00493-008-2318-9"
       ],
-      "assessment_date": "2026-12-08",
-      "assessment_scope": "Finite direct products of complete multipartite factors, including unbalanced part sizes. Quantitative stability states its regime and gap parameters explicitly. Core Theorem 1 (Alon–Defant Conjecture 1.2 & strict replacement) and §7 vertex-deletion robustness formally verified in pure Lean 4.33.1 (206 theorems, 0 sorry, standard axioms only, local build); §5–§6 and stability.tex remain manuscript + Python replay; provisional priority."
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Finite direct products of complete multipartite factors, including unbalanced part sizes. Quantitative stability states its regime and gap parameters explicitly. End-to-end Lean 4.33.1 (zero-Mathlib) formalization verified via dedicated GitHub Actions Lean CI (10 library modules / 12 .lean files, 8,352 lines, 360 theorems, 56 axiom-audited, 0 sorry, 0 warnings, standard Lean kernel axioms only): covers Theorem 1 (exact triple equality IR(G) = Γ(G) = α(G) and parameter-level strict replacement), §§2–4 tensor-rank compression & completion, §5 exact heavy-regime values, §6 / mixed-profile.md exact profile & additive approximation, §7 vertex-deletion robustness, stability.tex §§2–6 algebraic/combinatorial backbone, and EndToEndGraphBridges concrete graph domination, lonely/social partition, and slab maximal-independence/minimal-domination witnesses; analytical asymptotic limits (Friedgut/Russo/o_p(1)) remain manuscript + Python replay; provisional priority."
     },
     "papers/barry-hall-wayne-vortex-instability": {
       "grade": "D",

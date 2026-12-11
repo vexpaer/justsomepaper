@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Hyperbolicity versus Kinetic Entropy Stability in Vectorial Lattice Boltzmann Equivalent Systems},
+  pdfauthor={Ximing Wang}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\disc}{\operatorname{disc}}
+\title{\textbf{Hyperbolicity versus Kinetic Entropy Stability in Vectorial Lattice Boltzmann Equivalent Systems}\\[4pt]
+\large A General Equilibrium Forward Implication and One-Dimensional Counterexamples}
+\author{Ximing Wang}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We revisit the conjecture of K.~Guillon, R.~H\'elie, and P.~Helluy (\emph{ESAIM: Proceedings and Surveys} \textbf{77} (2024), 46--78; \texttt{arXiv:2402.09813}) that hyperbolicity of the Strang-split Vectorial Lattice Boltzmann Method (VLBM) equivalent system is exactly equivalent to kinetic entropy stability. The general equivalence is false. Our new results are:
+(i)~for every admissible velocity/moment basis with an invertible moment map, strict convexity of the kinetic entropy together with the mass-constrained equilibrium minimization property yields a common positive-definite symmetrizer for all directional transport matrices \emph{at equilibrium} $Z=0$, with exact Strang multipliers;
+(ii)~in one dimension, the converse fails away from the kinetic entropy-stability region. For D1Q2, the equivalent-system matrix has strictly positive discriminant for every $v\in\R$ and every $\omega\in(0,2)\setminus\{1\}$; at $\omega=2$ it decouples. For D1Q3 at $(\lambda,\alpha,\omega)=(1,1/3,3/2)$, an exact sum-of-squares certificate proves a positive cubic discriminant for every $v\in\R$, and an explicit non-diagonal SPD matrix symmetrizes the system at $v=1/2$ outside the entropy-stable interval.
+The D2Q3 and D2Q4 symmetrizer calculations are included as consistency checks: their core matrices and stability regions were already derived by Guillon, H\'elie, and Helluy, and are not claimed as new mathematics. The supplied Lean~4.36.0 project reports a successful 16/16-job build with no \texttt{sorry}; it formalizes the exact scalar identities, certificates, selected SPD witnesses, and displayed matrix symmetrizer checks, but not the full matrix-valued generality of the forward theorem, the spectral implications from discriminants, or the two-dimensional uniqueness claims. The independent Python/SymPy verifier passes all four suites.
+\end{abstract}
+\section{Introduction and Problem Formulation}
+In \cite{GHH2024}, Guillon, H\'elie, and Helluy construct the second-order equivalent hyperbolic-relaxation system of a Vectorial Lattice Boltzmann Method (VLBM) for an $m$-component conservation law $\partial_t W + \sum_{i=1}^d \partial_{x_i} Q_i(W) = 0$ on $n_v$ discrete velocities $V_k \in \R^d$ ($k=1,\dots,n_v$) with Strang splitting
+\[
+S(\Delta t) = \bigl(T(\Delta t/4)\, R_\omega\, T(\Delta t/4)\bigr)^2,
+\]
+where $T(\tau)$ is the exact transport step and $R_\omega$ is relaxation with parameter $\omega\in(0,2]\setminus\{1\}$ toward an equilibrium $F^{\mathrm{eq}}(W)$ satisfying $\sum_{k=1}^{n_v} F_k^{\mathrm{eq}}(W) = W$ and $\sum_{k=1}^{n_v} V_{k,i} F_k^{\mathrm{eq}}(W) = Q_i(W)$. Expanding $\frac{S(\Delta t)-S^{-1}(\Delta t)}{2\Delta t}$ in block moment coordinates $Y=(W,Z)^T \in \R^{m}\times\R^{m(n_v-1)}$, where $W=\sum_k F_k$ and $Z$ parametrizes the non-equilibrium orthogonal complement, yields the equivalent system
+\[
+\partial_t Y + \sum_{i=1}^d A_i(W,Z,\omega)\,\partial_{x_i} Y = \frac{1}{\Delta t} R_Y(\omega) Y.
+\]
+Observing that kinetic entropy stability ($s_k''(F_k^{\mathrm{eq}}) > 0$) coincides with hyperbolicity in their 1D diagonal-symmetrizer checks and 2D tests, Guillon, H\'elie, and Helluy posed the conjecture \cite[Sec.~1, Sec.~7]{GHH2024}:
+\begin{quote}
+\emph{``It seems, but it is a conjecture, that the hyperbolicity condition of the equivalent system is exactly the entropy stability condition.''}
+\end{quote}
+The exact-equivalence conjecture is therefore false in general. We establish a new equilibrium forward implication and give two one-dimensional counterexample families; the two-dimensional cases below are retained only as checks against the published calculations.
+\section{Universal Forward Implication via Strang Block-Scaling}
+\begin{theorem}[Universal Forward Implication]
+\label{thm:forward}
+Let an admissible VLBM have $d,m\ge 1$, $n_v\ge d+1$, and an invertible moment-coordinate map $M$, and let $\omega\in(0,2]\setminus\{1\}$. Under Strang splitting $S(\Delta t)=(T(\Delta t/4)R_\omega T(\Delta t/4))^2$ in $Y=(W,Z)^T$ coordinates, the transport matrices at equilibrium $Z=0$ have the universal block-scaled form
+\[
+A_i(W,0,\omega) =
+\begin{pmatrix}
+V_{i,WW} & \gamma_1(\omega)\, V_{i,WZ} \\
+\gamma_1(\omega)\, V_{i,ZW} & \gamma_2(\omega)\, V_{i,ZZ}
+\end{pmatrix},
+\]
+with exact rational multipliers
+\begin{equation}
+\label{eq:strang_multipliers}
+\gamma_1(\omega) = \frac{(\omega-2)^2(\omega^2-2\omega+2)}{8(\omega-1)^2} \ge 0, \qquad
+\gamma_2(\omega) = \frac{(\omega-1)^4+1}{2(\omega-1)^2} \ge 1, \qquad
+\gamma_R(\omega) = \frac{(\omega-1)^4-1}{2(\omega-1)^2}.
+\end{equation}
+If a kinetic entropy $S_{\mathrm{kin}}(F)=\sum_{k=1}^{n_v} s_k(F_k)$ is strictly convex at $F^{\mathrm{eq}}(W)$ (i.e.\ $D^2 s_k(F_k^{\mathrm{eq}}(W))\succ 0$ for all $k$) and $F^{\mathrm{eq}}(W)$ minimizes $S_{\mathrm{kin}}(F)$ subject to $\sum_{k=1}^{n_v} F_k = W$, then the induced Hessian $P_Y(W)$ in $Y$-coordinates is \emph{block-diagonal}:
+\[
+P_Y(W) = \diag\bigl(D^2 s(W),\, P_Z(W)\bigr) \succ 0,
+\]
+and simultaneously symmetrizes $A_i(W,0,\omega)$ for every direction $i=1,\dots,d$. This is an equilibrium statement ($Z=0$); it does not assert symmetrizability at arbitrary non-equilibrium $Z$.
+\end{theorem}
+\begin{proof}
+Expanding $T(\tau)=I+\tau V_i + O(\tau^2)$ and $R_\omega=\diag(I_m,(1-\omega)I)$ in $\frac{1}{2\Delta t}(S(\Delta t)-S^{-1}(\Delta t))$ gives the exact $O(1)$ relaxation multiplier $\gamma_R(\omega)$ and $O(\Delta t)$ transport multipliers $\gamma_1(\omega)$ on off-diagonal $(W,Z)/(Z,W)$ blocks and $\gamma_2(\omega)$ on the $(Z,Z)$ block; moreover $\gamma_2(\omega)-1=\frac{\omega^2(\omega-2)^2}{2(\omega-1)^2}\ge 0$. By Lagrange optimality of $F^{\mathrm{eq}}(W)$ under $\sum_k F_k = W$, there exists $\Lambda(W)\in\R^m$ with $\nabla s_k(F_k^{\mathrm{eq}}(W))=\Lambda(W)$ for all $k$. Differentiating with respect to $W$ gives $D^2 s_k(F_k^{\mathrm{eq}}(W))\, D_W F_k^{\mathrm{eq}}(W) = D\Lambda(W)$ independent of $k$. Since the non-equilibrium basis columns $(M^{-1})_{:,Z}$ satisfy $\sum_{k=1}^{n_v} (M^{-1})_{k,Z} = 0$, the off-diagonal Hessian block vanishes:
+\[
+(P_Y)_{WZ} = \sum_{k=1}^{n_v} \bigl(D_W F_k^{\mathrm{eq}}\bigr)^T D^2 s_k(F_k^{\mathrm{eq}}) (M^{-1})_{k,Z} = (D\Lambda)^T \sum_{k=1}^{n_v} (M^{-1})_{k,Z} = 0.
+\]
+Because $P_Y V_{i,Y}$ is symmetric ($V_i$ is diagonal in $F$-coordinates) and $P_Y=\diag(P_W,P_Z)$ is block-diagonal, scaling off-diagonal blocks of $V_{i,Y}$ by the common scalar $\gamma_1(\omega)$ and the $(Z,Z)$ block by $\gamma_2(\omega)$ preserves symmetry:
+\[
+P_Y A_i(W,0,\omega) =
+\begin{pmatrix}
+P_W V_{i,WW} & \gamma_1(\omega) P_W V_{i,WZ} \\
+\gamma_1(\omega) P_Z V_{i,ZW} & \gamma_2(\omega) P_Z V_{i,ZZ}
+\end{pmatrix}
+= \bigl(P_Y A_i(W,0,\omega)\bigr)^T. \qedhere
+\]
+\end{proof}
+\begin{lemma}[Simple real spectrum gives a positive symmetrizer]
+Let $A\in\mathbb{R}^{n\times n}$ have $n$ distinct real eigenvalues and let $R$ be a real invertible eigenvector matrix, so that $A=RDR^{-1}$ with $D$ real diagonal. Then
+\[
+P=(R^{-1})^T R^{-1}\succ0,\qquad PA=(R^{-1})^T D R^{-1}=(PA)^T.
+\]
+Thus in one space dimension a simple real spectrum implies symmetric hyperbolicity. For a real $2\times2$ matrix, positive characteristic discriminant gives two distinct real eigenvalues; for a real cubic characteristic polynomial, positive discriminant gives three distinct real roots.
+\end{lemma}
+
+\section{Unconditional 1D Converse Refutation: D1Q2 and D1Q3}
+For D1Q2, Guillon, H\'elie, and Helluy \cite[Theorem~15]{GHH2024} start from a general symmetric matrix $P=\begin{psmallmatrix}p_1&p_2\\p_2&p_3\end{psmallmatrix}$, solve the symmetrizer equation, and then choose $p_2=0$ to exhibit a diagonal SPD symmetrizer under $|v|<\lambda$. Their proof leaves the nonzero-$p_2$ positivity question outside that region open. The explicit non-diagonal witness below resolves one such outside point. For D1Q3, we give a separate exact spectral certificate.
+\begin{theorem}[Unconditional Refutation in D1Q2]
+\label{thm:d1q2}
+For D1Q2 with velocities $\{-\lambda,\lambda\}$ ($\lambda>0$) and flux $Q(W)=vW$, kinetic entropy stability holds if and only if $|v|<\lambda$. However, the equivalent system transport matrix
+\[
+A_{\mathrm{D1Q2}}(\lambda,v,\omega) =
+\begin{pmatrix}
+v & \gamma_1(\omega) \\
+(\lambda^2-v^2)\gamma_1(\omega) & -v\,\gamma_2(\omega)
+\end{pmatrix}
+\]
+has exact discriminant
+\begin{equation}
+\label{eq:d1q2_disc}
+\disc\bigl(A_{\mathrm{D1Q2}}(\lambda,v,\omega)\bigr)
+= \frac{(\omega^2-2\omega+2)^2}{16(\omega-1)^4}
+\Bigl[(\omega-2)^4\lambda^2 + \omega^2(3\omega^2-8\omega+8)v^2\Bigr] > 0
+\end{equation}
+for \emph{all} $v\in\R$ and all $\omega\in(0,2)\setminus\{1\}$, since $3\omega^2-8\omega+8 = \frac{(3\omega-4)^2+8}{3}>0$. At $\omega=2$, $\gamma_1(2)=0$ and $\gamma_2(2)=1$, so $A_{\mathrm{D1Q2}}(\lambda,v,2)=\diag(v,-v)$ is symmetrized by $I_2$ for all $v\in\R$; this endpoint decoupling is already visible in the published coefficient formula. The new discriminant estimate concerns the nontrivial interval $0<\omega<2$, $\omega\ne1. At $(\lambda,v,\omega)=(1,2,3/2)$ (outside $|v|<1$), we have $\gamma_1(3/2)=5/32$, $\gamma_2(3/2)=17/8$, and the explicit integer SPD matrix
+\[
+P_{\mathrm{cex}} = \begin{pmatrix} 37 & 1 \\ 1 & 1 \end{pmatrix}, \qquad (\text{minors } 37, 36 > 0)
+\]
+satisfies $P_{\mathrm{cex}} A_{\mathrm{D1Q2}}(1,2,3/2) = \begin{pmatrix} 2353/32 & 49/32 \\ 49/32 & -131/32 \end{pmatrix}$, which is symmetric.
+\end{theorem}
+Adding a redundant zero velocity does not restore equivalence.
+\begin{theorem}[Refutation in D1Q3 with Redundant Velocity $0$]
+\label{thm:d1q3}
+For D1Q3 with velocities $\{-\lambda,0,\lambda\}$, equilibrium $F^{\mathrm{eq}}/W = (\frac{\alpha}{2}-\frac{v}{2\lambda}, 1-\alpha, \frac{\alpha}{2}+\frac{v}{2\lambda})$ ($\alpha\in(0,1)$) is kinetically entropy-stable if and only if $|v|<\alpha\lambda$. At $(\lambda,\alpha,\omega)=(1,1/3,3/2)$, the equivalent system matrix
+\[
+A_{\mathrm{D1Q3}}(v) =
+\begin{pmatrix}
+v & 5/32 & 0 \\
+(\tfrac{1}{3}-v^2)\tfrac{5}{32} & -\tfrac{17}{8}v & \tfrac{17}{8} \\
+\tfrac{5}{48}v & \tfrac{17}{12} & 0
+\end{pmatrix}
+\]
+has characteristic polynomial $\mu^3 + \frac{9}{8}v\,\mu^2 - \bigl(\frac{2151}{1024}v^2+\frac{3091}{1024}\bigr)\mu + \frac{12189}{4096}v$ and exact cubic discriminant
+\[
+\disc\bigl(A_{\mathrm{D1Q3}}(v)\bigr) = \frac{f(v^2)}{2^{28}}, \quad
+f(u) = 11451332475\,u^3 + 8683963425\,u^2 - 48261975039\,u + 29532282571.
+\]
+For all $u=v^2\ge 0$, $f(u)>0$ via the exact sum-of-squares identity
+\[
+f(u) = 11451332475\,u(u-1)^2 + \frac{(63173256750\,u - 59713307514)^2 + 165621844281137348304}{4\cdot 31586628375} > 0,
+\]
+so $A_{\mathrm{D1Q3}}(v)$ has three distinct real eigenvalues for \emph{all} $v\in\R$. In particular, at $v=1/2$ (outside $|v|<1/3$), the integer matrix
+\[
+P_{\mathrm{cex},3} =
+\begin{pmatrix}
+469839 & -15945 & -69360 \\
+-15945 & 5100 & 0 \\
+-69360 & 0 & 15300
+\end{pmatrix}
+\]
+has leading principal minors $(469839,\, 2141935875,\, 8236489927500)>0$ (hence $P_{\mathrm{cex},3}\succ 0$) and symmetrizes $A_{\mathrm{D1Q3}}(1/2)$.
+\end{theorem}
+\section{Known 2D Cases: Consistency Checks}
+Why did Guillon, H\'elie, and Helluy observe exact agreement in two dimensions? Requiring a single $P\succ 0$ to symmetrize \emph{both} $A_1$ and $A_2$ simultaneously overdetermines $P$ on minimal 2D lattices, collapsing the symmetrizer space to dimension one.
+\begin{theorem}[Known D2Q3 and D2Q4 symmetrizer checks]
+\label{thm:2d}
+Let $\lambda>0$ and flux $Q(W)=(aW, bW)$.
+\begin{enumerate}
+\item \textbf{D2Q3} (equilateral velocities $\{(\lambda,0),(-\lambda/2,\pm\frac{\sqrt{3}}{2}\lambda)\}$): Both $A_1,A_2$ are simultaneously symmetrized for every $(\gamma_1,\gamma_2)$ by the following representative matrix (the one-dimensional-family calculation is prior work in GHH, Theorem 19):
+\[
+P_{\mathrm{D2Q3}}(a,b) =
+\begin{pmatrix}
+\lambda(2a+\lambda)\bigl((a-\lambda)^2-3b^2\bigr) & 0 & 0 \\
+0 & -2(a\lambda+2b^2-\lambda^2) & 2b(2a+\lambda) \\
+0 & 2b(2a+\lambda) & -2(a-\lambda)(2a+\lambda)
+\end{pmatrix}.
+\]
+Its leading principal minors are $M_1 = \lambda(2a+\lambda)T$, $M_2 = 2\lambda(2a+\lambda)T(\lambda^2-a\lambda-2b^2)$, and $M_3 = 4\lambda^2(2a+\lambda)^2 T^2$, where $T=(a-\lambda)^2-3b^2$. Since $3(\lambda^2-a\lambda-2b^2) = (\lambda-a)(2a+\lambda)+2T$, $P_{\mathrm{D2Q3}}\succ 0$ throughout the open kinetic-entropy equilateral triangle $\{2a+\lambda>0,\, a<\lambda,\, (a-\lambda)^2-3b^2>0\}$.
+\item \textbf{D2Q4} (axial velocities $\{(\pm\lambda,0),(0,\pm\lambda)\}$): Both $A_1,A_2$ are simultaneously symmetrized for every $(\gamma_1,\gamma_2)$ (including $\omega=2$) by the following representative matrix (the one-dimensional-family calculation is prior work in GHH, Theorem 22):
+\[
+P_{\mathrm{D2Q4}}(a,b) =
+\begin{pmatrix}
+(\lambda^2-4a^2)(\lambda^2-4b^2) & 0 & 0 & 0 \\
+0 & 2(\lambda^2-4b^2) & 0 & -2a(\lambda^2-4b^2) \\
+0 & 0 & 2(\lambda^2-4a^2) & 2b(\lambda^2-4a^2) \\
+0 & -2a(\lambda^2-4b^2) & 2b(\lambda^2-4a^2) & \lambda^2(\lambda^2-2a^2-2b^2)
+\end{pmatrix}.
+\]
+Its exact leading principal minors are
+\[
+M_1 = \delta_a\delta_b,\quad
+M_2 = 2\delta_a\delta_b^2,\quad
+M_3 = 4\delta_a^2\delta_b^2,\quad
+M_4 = 4\delta_a^3\delta_b^3,
+\qquad (\delta_a := \lambda^2-4a^2,\; \delta_b := \lambda^2-4b^2).
+\]
+Consequently, $P_{\mathrm{D2Q4}}(a,b) \succ 0$ if and only if $|a|<\lambda/2$ and $|b|<\lambda/2$, which coincides \emph{exactly} with the kinetic entropy stability square.
+\end{enumerate}
+\end{theorem}
+\section{Formal Verification Summary}
+
+The supplied project README reports Lean~4.36.0, 16/16 successful \texttt{lake build} jobs, zero \texttt{sorry}, and zero warnings. The CI workflow added with this package rebuilds the project, audits the listed declarations' axioms, and runs the Python verifier. The Lean sources cover the following components:
+\begin{itemize}
+\item exact scalar Strang multipliers and their positivity bounds;
+\item an abstract scalar $2\times2$ block-symmetry lemma and a scalar Lagrange-orthogonality sum;
+\item the D1Q2 discriminant identity/positivity, the $\omega=2$ decoupling identity, and one explicit SPD witness;
+\item the D1Q3 cubic-discriminant sum-of-squares certificate and one explicit SPD witness;
+\item the displayed D2Q3/D2Q4 symmetrizer identities, D2Q3 positivity on the entropy triangle, and the D2Q4 exact Sylvester-minor criterion.
+\end{itemize}
+
+The project does \emph{not} formalize the full matrix-valued arbitrary-$d,m,n_v$ forward theorem, the implication from a positive characteristic discriminant to real diagonalizability and existence of an SPD symmetrizer, or the one-dimensionality/necessity claims for the D2Q3/D2Q4 symmetrizer spaces. Accordingly, the Lean package is a partial formalization of the manuscript's algebraic core, not an end-to-end Lean verification of all main theorems. The independent Python/SymPy verifier passes all four suites.
+
+\begin{thebibliography}{9}
+\bibitem{GHH2024}
+K.~Guillon, R.~H\'elie, and P.~Helluy,
+\emph{Stability analysis of the vectorial Lattice-Boltzmann method},
+ESAIM: Proceedings and Surveys \textbf{77} (2024), 46--78,
+\href{https://arxiv.org/abs/2402.09813}{\texttt{arXiv:2402.09813}}, DOI \href{https://doi.org/10.1051/proc/202477046}{10.1051/proc/202477046},
+\href{https://hal.science/hal-03986533v3/document}{\texttt{hal-03986533v3}}.
+\end{thebibliography}
+\end{document}

@@ -6044,8 +6044,8 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/verify/verify_all.sh"
       ],
-      "assessment_date": "2026-12-08",
-      "assessment_scope": "Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Algebraic/geometric/second-moment/rational-regime core formalized in zero-dependency Lean 4.33.1 (lean/, 276 theorems, 0 sorry, standard axioms only); complex-analytic bounds and 12-strip interval verification remain in paper.tex and C99 IEEE-754 FE_UPWARD replay (verify/)."
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Zero-dependency Lean 4.33.1 formalization (lean/, 9 library modules / 11 .lean files, 7,710 lines, 357 theorems, 68 axiom-audited, 0 sorry, standard axioms only, CI-verified): covers concrete polynomial/derivative/F(t)/E7 bridge, exact algebraic Gauss-Lucas & Walsh two-circle majority-disk confinement, Malamud-Pereira L^1 majorization, Lemma 2.1(a-e), Thm 52, Thm 41/16c/27/49 local stability (Re(c mu) >= 0.413), Thm 53/54 Case 1a-B (Z1 >= 0.265 R^2) & Case 2, and 12-strip / 4-regime assembly; complex-analytic contour/logarithmic estimates and 12-strip C99 IEEE-754 FE_UPWARD interval replay remain in paper.tex and verify/."
     },
     "papers/two-qubit-ree-additivity": {
       "grade": "O",

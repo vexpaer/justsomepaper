@@ -1,16 +1,15 @@
-=== lake clean && lake build ===
-✔ [2/11] Built BorceaP1.RatBasic (2.4s)
-✔ [3/11] Built BorceaP1.ComplexBasic (2.0s)
-✔ [4/11] Built BorceaP1.BasicGeometry (2.2s)
-✔ [5/11] Built BorceaP1.Theorem52 (907ms)
-✔ [6/11] Built BorceaP1.RegimeBounds (1.4s)
-✔ [7/11] Built BorceaP1.MainTheorem (873ms)
-✔ [8/11] Built BorceaP1.LinearLowerBounds (5.4s)
-✔ [9/11] Built BorceaP1.Theorem54Closure (2.6s)
-✔ [10/11] Built BorceaP1 (240ms)
-Build completed successfully (11 jobs).
-
-=== lake env lean Audit.lean ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+✔ [2/12] Built BorceaP1.RatBasic (2.2s)
+✔ [3/12] Built BorceaP1.ComplexBasic (2.2s)
+✔ [4/12] Built BorceaP1.BasicGeometry (2.4s)
+✔ [5/12] Built BorceaP1.Theorem52 (980ms)
+✔ [6/12] Built BorceaP1.RegimeBounds (999ms)
+✔ [7/12] Built BorceaP1.MainTheorem (1.1s)
+✔ [8/12] Built BorceaP1.LinearLowerBounds (5.2s)
+✔ [9/12] Built BorceaP1.Theorem54Closure (2.0s)
+✔ [10/12] Built BorceaP1.EndToEndPolynomialBridges (2.2s)
+✔ [11/12] Built BorceaP1 (265ms)
+Build completed successfully (12 jobs).
 'BorceaP1.fsum_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.am_gm_fprod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.OrderedFieldWithSqrt.sqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -65,3 +64,19 @@ Build completed successfully (11 jobs).
 'BorceaP1.four_regime_exhaustive_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.main_theorem_no_norm_config' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorceaP1.corollary_p1_implies_p2_and_sendov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.polyEval_at_b_absC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.derivFactorEval_at_a_absC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.derivFactorEval_along_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.absC_F_one_eq_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.poly_E7_ratio_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.gauss_lucas_halfplane_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.mobius_disk_normSq_identity' depends on axioms: [propext, Quot.sound]
+'BorceaP1.mobius_disk_inversion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.walsh_two_circle_disk_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.walsh_two_circle_forces_close_to_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.walsh_two_circle_all_crit_in_majority_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BorceaP1.NormConfig.thm49_local_re_cmu_ge_413' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.thm54_case1aB_Z1_ge_265' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaP1.NormConfig.borcea_end_to_end_polynomial_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

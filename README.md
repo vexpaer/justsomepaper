@@ -8,15 +8,15 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 ## O.W.L. Research Rating (v1.3)
 
-| Grade | Score | The story behind the magic | Projects |
+| Grade | Score | Meaning | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | Dumbledore's phoenix — from the ashes, a little impossible magic. | 15 |
-| 🦦 **E** | 75–89 | Hermione's otter — a clever mind and a love of learning. | 4 |
-| 🦌 **A** | 65–74 | Harry's stag — courage when the odds seem impossible. | 20 |
-| 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 150 |
-| 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 53 |
-| 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 4 |
+| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 15 |
+| 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 4 |
+| 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 20 |
+| 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 150 |
+| 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 53 |
+| 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 4 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 

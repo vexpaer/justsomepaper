@@ -44,19 +44,19 @@ Do not infer difficulty from page count, lines of Lean, computation time or AI e
 
 ## Display convention
 
-Use the following Harry Potter-inspired Patronus motifs in README O.W.L. cells, keeping the grade letter visible:
+Use the following Hogwarts O.W.L. emblems in README O.W.L. cells, keeping the grade letter visible:
 
-| Grade | Display | Motif |
+| Grade | Display | Name & emblem |
 | --- | --- | --- |
-| O | 🐦‍🔥 **O** | Dumbledore — phoenix |
-| E | 🦦 **E** | Hermione — otter |
-| A | 🦌 **A** | Harry — stag |
-| P | 🐈 **P** | McGonagall — cat |
-| D | 🐇 **D** | Luna — hare |
-| T | 🐕 **T** | Ron — Jack Russell terrier |
-| Pending | 🥚 Pending | Not yet assessed |
+| O | 🐦‍🔥 **O** | Outstanding — phoenix |
+| E | 🐈 **E** | Exceeds Expectations — cat |
+| A | 🦌 **A** | Acceptable — stag |
+| P | 🐇 **P** | Poor — hare |
+| D | 🐕 **D** | Dreadful — terrier |
+| T | 🧌 **T** | Troll — troll |
+| Pending | 🥚 Pending | Pending — unhatched egg |
 
-These are decorative display motifs, not additional assessment criteria. Keep raw grade letters (or null for Pending) in `ratings.json`. Both README project tables must use the emoji plus letter, and the root README's compact rating legend must show current project counts derived from `ratings.json`. Preserve this display format when adding, re-rating or migrating projects. Keep the root README legend compact: Grade, Score, The story behind the magic, and Projects. Preserve its short character-inspired stories rather than replacing them with technical research-value descriptions. Keep the full scoring explanation here rather than expanding the root README introduction.
+These are decorative display motifs, not additional assessment criteria. Keep raw grade letters (or null for Pending) in `ratings.json`. Both README project tables must use the emoji plus letter, and the root README's compact rating legend must show current project counts derived from `ratings.json`. Preserve this display format when adding, re-rating or migrating projects. Keep the root README legend compact: Grade, Score, Meaning, and Projects, using the standard O.W.L. grade name plus a short research-bar anchor. Keep the full scoring explanation here rather than expanding the root README introduction.
 
 ## Maintenance
 

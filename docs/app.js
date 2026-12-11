@@ -380,9 +380,9 @@
         zenodoList.length + " Zenodo records.";
     }
 
-    var gradeRank = { O: 0, E: 1, A: 2 };
+    var gradeRank = { O: 0, E: 1 };
     var topItems = items
-      .filter(function (it) { return it.grade === "O" || it.grade === "E" || it.grade === "A"; })
+      .filter(function (it) { return it.grade === "O" || it.grade === "E"; })
       .sort(function (a, b) {
         if (gradeRank[a.grade] !== gradeRank[b.grade]) return gradeRank[a.grade] - gradeRank[b.grade];
         return (b.score || 0) - (a.score || 0);

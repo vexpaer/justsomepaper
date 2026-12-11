@@ -16,7 +16,7 @@ theorem exp_directional_derivative_at_zero (A : Matrix n n ℂ) :
 
 /-- Fréchet derivative of the matrix exponential at the origin, viewed over ℝ. -/
 theorem exp_fderiv_at_zero (A : Matrix n n ℂ) :
-    HasFDerivAt Matrix.exp
+    HasFDerivAt exp
       (1 : Matrix n n ℂ →L[ℝ] Matrix n n ℂ) 0 := by
   exact hasFDerivAt_exp_zero
 

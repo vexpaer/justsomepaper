@@ -135,6 +135,134 @@ theorem supportState_bornProbability (d : ℝ)
   simp [Refinement.rawProbability, ← Complex.ofReal_inv, Complex.mul_re,
     div_eq_mul_inv, Finset.mul_sum, mul_comm]
 
+
+/-! ## Born derivative and Fisher information of the actual matrices -/
+
+open scoped ComplexOrder MatrixOrder
+
+theorem supportState_eq_diagonal (d : ℝ) :
+    (supportState d : Matrix (s ⊕ c) (s ⊕ c) ℂ) =
+      Matrix.diagonal (fun x : s ⊕ c =>
+        match x with
+        | Sum.inl _ => ((d⁻¹ : ℝ) : ℂ)
+        | Sum.inr _ => 0) := by
+  ext a b
+  rcases a with a | a <;> rcases b with b | b <;>
+    simp [supportState, Matrix.diagonal, Complex.ofReal_inv]
+
+theorem supportState_positive (d : ℝ) (hd : 0 < d) :
+    (supportState d : Matrix (s ⊕ c) (s ⊕ c) ℂ).PosSemidef := by
+  rw [supportState_eq_diagonal]
+  rw [Matrix.posSemidef_diagonal_iff]
+  intro a
+  rcases a with a | a
+  · exact RCLike.nonneg_iff.mpr ⟨by simpa using inv_nonneg.mpr hd.le, by simp⟩
+  · exact le_refl 0
+
+theorem supportState_trace_one (hs : 0 < Fintype.card s) :
+    (supportState (Fintype.card s : ℝ) :
+      Matrix (s ⊕ c) (s ⊕ c) ℂ).trace = 1 := by
+  rw [supportState_eq_diagonal]
+  have h : ((Fintype.card s : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hs
+  simp [Matrix.trace, Fintype.sum_sum_type, Complex.ofReal_inv, h]
+
+/-- The SLD Fisher information is the normalized partial trace of the
+support-to-complement Gram, with no abstract statistical assumptions. -/
+theorem blockSLD_fisher_eq_partialTrace (d : ℝ)
+    (B : Matrix (p × s) c ℂ) (i j : p) :
+    ((supportState d * (blockSLD B i * blockSLD B j)).trace).re =
+      (∑ a : s, ((B * Bᴴ) (i,a) (j,a)).re) / d := by
+  rw [supportState_bornProbability]
+  unfold Refinement.rawProbability
+  congr 1
+  apply Finset.sum_congr rfl
+  intro a _
+  congr 1
+  simp [Matrix.mul_apply, Matrix.conjTranspose_apply,
+    Fintype.sum_sum_type, blockSLD]
+
+def sldTangent (d : ℝ) (B : Matrix (p × s) c ℂ) (i : p) :
+    Matrix (s ⊕ c) (s ⊕ c) ℂ :=
+  (1 / 2 : ℂ) • (supportState d * blockSLD B i + blockSLD B i * supportState d)
+
+theorem sldTangent_inl_inl (d : ℝ) (B : Matrix (p × s) c ℂ)
+    (i : p) (a b : s) :
+    sldTangent d B i (Sum.inl a) (Sum.inl b) = 0 := by
+  simp [sldTangent, supportState_mul, mul_supportState, blockSLD]
+
+theorem sldTangent_inr_inr (d : ℝ) (B : Matrix (p × s) c ℂ)
+    (i : p) (a b : c) :
+    sldTangent d B i (Sum.inr a) (Sum.inr b) = 0 := by
+  simp [sldTangent, supportState_mul, mul_supportState, blockSLD]
+
+theorem sldTangent_inl_inr (d : ℝ) (B : Matrix (p × s) c ℂ)
+    (i : p) (a : s) (l : c) :
+    sldTangent d B i (Sum.inl a) (Sum.inr l) =
+      ((d⁻¹ / 2 : ℝ) : ℂ) * B (i,a) l := by
+  simp [sldTangent, supportState_mul, mul_supportState, blockSLD,
+    Complex.ofReal_inv, Complex.ofReal_div] <;> ring
+
+theorem sldTangent_inr_inl (d : ℝ) (B : Matrix (p × s) c ℂ)
+    (i : p) (l : c) (a : s) :
+    sldTangent d B i (Sum.inr l) (Sum.inl a) =
+      ((d⁻¹ / 2 : ℝ) : ℂ) * star (B (i,a) l) := by
+  simp [sldTangent, supportState_mul, mul_supportState, blockSLD,
+    Complex.ofReal_inv, Complex.ofReal_div] <;> ring
+
+theorem ofReal_mul_re (x : ℝ) (z : ℂ) :
+    ((x : ℂ) * z).re = x * z.re := by
+  simp [Complex.mul_re]
+
+/-- The trace of the actual SLD tangent against any Hermitian effect is
+the normalized raw derivative used by the finite POVM obstruction. -/
+theorem sldTangent_bornDerivative (d : ℝ)
+    (B : Matrix (p × s) c ℂ) (i : p)
+    (E : Matrix (s ⊕ c) (s ⊕ c) ℂ) (hE : Eᴴ = E) :
+    ((sldTangent d B i * E).trace).re =
+      Refinement.rawDerivative B i E / d := by
+  classical
+  let t : ℝ := d⁻¹ / 2
+  have hEntry (a : s) (l : c) :
+      E (Sum.inl a) (Sum.inr l) = star (E (Sum.inr l) (Sum.inl a)) := by
+    have h := congrArg (fun X : Matrix (s ⊕ c) (s ⊕ c) ℂ =>
+      X (Sum.inl a) (Sum.inr l)) hE
+    simpa [Matrix.conjTranspose_apply] using h.symm
+  have hLeft (a : s) :
+      ((sldTangent d B i * E) (Sum.inl a) (Sum.inl a)).re =
+        ∑ l : c, t * (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re := by
+    simp only [Matrix.mul_apply, Fintype.sum_sum_type, sldTangent_inl_inl,
+      sldTangent_inl_inr, zero_mul, Finset.sum_const_zero, zero_add, Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro l _
+    rw [mul_assoc, ofReal_mul_re]
+  have hRight (l : c) :
+      ((sldTangent d B i * E) (Sum.inr l) (Sum.inr l)).re =
+        ∑ a : s, t * (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re := by
+    simp only [Matrix.mul_apply, Fintype.sum_sum_type, sldTangent_inr_inl,
+      sldTangent_inr_inr, zero_mul, Finset.sum_const_zero, add_zero, Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [mul_assoc, ofReal_mul_re, hEntry a l]
+    have h : (star (B (i,a) l) * star (E (Sum.inr l) (Sum.inl a))).re =
+        (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re := by
+      simp [Complex.mul_re, Complex.star_def] <;> ring
+    rw [h]
+  simp only [Matrix.trace, Fintype.sum_sum_type, Complex.re_sum, hLeft, hRight]
+  have hSwap :
+      (∑ l : c, ∑ a : s, t * (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re) =
+      ∑ a : s, ∑ l : c, t * (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re :=
+    Finset.sum_comm
+  rw [hSwap]
+  simp_rw [← Finset.mul_sum]
+  unfold Refinement.rawDerivative
+  dsimp [t]
+  ring
+
 end
 
 end PN6ThreeCopySLD.Model
+
+#print axioms PN6ThreeCopySLD.Model.supportState_positive
+#print axioms PN6ThreeCopySLD.Model.supportState_trace_one
+#print axioms PN6ThreeCopySLD.Model.blockSLD_fisher_eq_partialTrace
+#print axioms PN6ThreeCopySLD.Model.sldTangent_bornDerivative

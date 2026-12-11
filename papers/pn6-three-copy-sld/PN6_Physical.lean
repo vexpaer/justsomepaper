@@ -365,6 +365,119 @@ theorem twoCopy_finitePOVM_not_saturating
 
 end
 
+
+/-! ## Unified finite-measurement main theorem
+
+The existential quantifier over C is outside both universal smaller-copy
+obstructions and the constructive three-copy measurement. Thus different
+base factors cannot be used for the three claims.
+-/
+
+section
+open scoped ComplexOrder MatrixOrder
+
+def OneCopyNoEquality (C : Matrix (Fin 12) (Fin 12) ℝ) : Prop :=
+  ∀ (N : ℕ)
+    (E : Fin N → Matrix (Fin 4 ⊕ Fin 12) (Fin 4 ⊕ Fin 12) ℂ)
+    (theta : Fin N → Fin 3 → ℝ),
+    (∀ k, (E k).PosSemidef) → (∑ k, E k) = 1 →
+    (∀ i : Fin 3, (∑ k : Fin N, theta k i *
+      (Refinement.rawDerivative (oneCopyBlock C) i (E k) / 4)) = 1) →
+    (∑ k : Fin N, ∑ i : Fin 3, (theta k i)^2 *
+      (Refinement.rawProbability (E k) / 4)) ≠ 60 / 19
+
+def TwoCopyNoEquality (C : Matrix (Fin 12) (Fin 12) ℝ) : Prop :=
+  ∀ (N : ℕ)
+    (E : Fin N → Matrix (TwoCopySupport ⊕ TwoCopyComplement)
+      (TwoCopySupport ⊕ TwoCopyComplement) ℂ)
+    (theta : Fin N → Fin 3 → ℝ),
+    (∀ k, (E k).PosSemidef) → (∑ k, E k) = 1 →
+    (∀ i : Fin 3, (∑ k : Fin N, theta k i *
+      (Refinement.rawDerivative (twoCopyBlock C) i (E k) / 16)) = 1) →
+    (∑ k : Fin N, ∑ i : Fin 3, (theta k i)^2 *
+      (Refinement.rawProbability (E k) / 16)) ≠ 30 / 19
+
+/-- All entries of the covariance, all derivatives of the estimator mean,
+and the trace equality are part of the conclusion, alongside POVM
+positivity and completeness. The residual outcome has estimator zero. -/
+def ThreeCopyPairedEquality (C : Matrix (Fin 12) (Fin 12) ℝ) : Prop :=
+  ∃ (M : ℕ) (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ),
+    IsDouglasLift (threeCopySLDBlock C) u v k ∧
+    HasPN6GramTrace u v ∧
+    (∀ m sign, (FiniteMeasurement.pairedEffect
+      (FiniteMeasurement.supportEmbed v) (FiniteMeasurement.complementEmbed k)
+      m sign).PosSemidef) ∧
+    (FiniteMeasurement.residualEffect (FiniteMeasurement.supportEmbed v)
+      (FiniteMeasurement.complementEmbed k)).PosSemidef ∧
+    FiniteMeasurement.pairedTotal (FiniteMeasurement.supportEmbed v)
+      (FiniteMeasurement.complementEmbed k) +
+      FiniteMeasurement.residualEffect (FiniteMeasurement.supportEmbed v)
+      (FiniteMeasurement.complementEmbed k) = 1 ∧
+    (∀ i, (∑ m : Fin M,
+      (estimatorPositive u m i * outcomeProbability v m +
+       estimatorNegative u m i * outcomeProbability v m)) = 0) ∧
+    (∀ i j, (∑ m : Fin M,
+      (estimatorPositive u m i * rawPositiveDerivative (threeCopySLDBlock C) v k m j +
+       estimatorNegative u m i * rawNegativeDerivative (threeCopySLDBlock C) v k m j)) =
+      if i = j then 1 else 0) ∧
+    (∀ i j, (∑ m : Fin M,
+      (estimatorPositive u m i * estimatorPositive u m j * outcomeProbability v m +
+       estimatorNegative u m i * estimatorNegative u m j * outcomeProbability v m)) =
+      (20 / 57 : ℝ) * (if i = j then 1 else 0)) ∧
+    (∑ i : Fin 3, ∑ m : Fin M,
+      (estimatorPositive u m i * estimatorPositive u m i * outcomeProbability v m +
+       estimatorNegative u m i * estimatorNegative u m i * outcomeProbability v m)) =
+      (20 / 19 : ℝ)
+
+theorem covariance_trace_eq_twenty_over_nineteen {M : ℕ}
+    (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+    (hCov : ∀ i j, (∑ m : Fin M,
+      (estimatorPositive u m i * estimatorPositive u m j * outcomeProbability v m +
+       estimatorNegative u m i * estimatorNegative u m j * outcomeProbability v m)) =
+      (20 / 57 : ℝ) * (if i = j then 1 else 0)) :
+    (∑ i : Fin 3, ∑ m : Fin M,
+      (estimatorPositive u m i * estimatorPositive u m i * outcomeProbability v m +
+       estimatorNegative u m i * estimatorNegative u m i * outcomeProbability v m)) =
+      (20 / 19 : ℝ) := by
+  have hd (i : Fin 3) :
+      (∑ m : Fin M,
+        (estimatorPositive u m i * estimatorPositive u m i * outcomeProbability v m +
+         estimatorNegative u m i * estimatorNegative u m i * outcomeProbability v m)) =
+        (20 / 57 : ℝ) := by simpa using hCov i i
+  simp_rw [hd]
+  norm_num
+
+/-- No extra mathematical hypothesis beyond the base Gram factorization:
+any such C gives all three finite-measurement assertions. -/
+theorem all_copy_finite_measurement_assertions
+    (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) :
+    OneCopyNoEquality C ∧ TwoCopyNoEquality C ∧ ThreeCopyPairedEquality C := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro N E theta hE hComplete hLocal
+    exact oneCopy_finitePOVM_not_saturating C hC E theta hE hComplete hLocal
+  · intro N E theta hE hComplete hLocal
+    exact twoCopy_finitePOVM_not_saturating C hC E theta hE hComplete hLocal
+  · obtain ⟨M, u, v, hX⟩ := exists_threeCopy_productFactorization
+    obtain ⟨u', v', k, hLift, hTrace, hEffects, hResidual, hComplete, hLocal, hCov⟩ :=
+      exists_saturating_paired_measurement_of_gram (threeCopySLDBlock C) u v hX
+        (threeCopySLDBlock_gram C hC)
+    exact ⟨M, u', v', k, hLift, hTrace, hEffects, hResidual, hComplete,
+      estimator_centered u' v', hLocal, hCov, covariance_trace_eq_twenty_over_nineteen u' v' hCov⟩
+
+/-- Unconditional finite-dimensional PN6 matrix/measurement theorem.
+The identification with the tensor powers of a smooth density-matrix
+family is still a separate model-level obligation. -/
+theorem pn6_common_factor_finite_measurement :
+    ∃ C : Matrix (Fin 12) (Fin 12) ℝ,
+      C * Cᴴ = (1 / 20 : ℝ) • h20Explicit ∧
+      OneCopyNoEquality C ∧ TwoCopyNoEquality C ∧ ThreeCopyPairedEquality C := by
+  obtain ⟨C, hC⟩ := exists_baseSLDFactor
+  exact ⟨C, hC, all_copy_finite_measurement_assertions C hC⟩
+
+end
+
 end MeasurementBridge
 
 end
@@ -373,3 +486,5 @@ end PN6ThreeCopySLD
 
 #print axioms PN6ThreeCopySLD.MeasurementBridge.oneCopy_finitePOVM_not_saturating
 #print axioms PN6ThreeCopySLD.MeasurementBridge.twoCopy_finitePOVM_not_saturating
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.pn6_common_factor_finite_measurement

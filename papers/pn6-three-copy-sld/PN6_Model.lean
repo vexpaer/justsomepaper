@@ -2,6 +2,7 @@ import Mathlib
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 open Matrix
+open NormedSpace
 open scoped Matrix
 
 namespace PN6ThreeCopySLD.Model
@@ -10,7 +11,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Directional derivative of the matrix exponential at the origin. -/
 theorem exp_directional_derivative_at_zero (A : Matrix n n ℂ) :
-    HasDerivAt (fun t : ℝ => Matrix.exp (t • A)) A 0 := by
+    HasDerivAt (fun t : ℝ => exp (t • A)) A 0 := by
   simpa using (hasDerivAt_exp_smul_const A (0 : ℝ))
 
 /-- Fréchet derivative of the matrix exponential at the origin, viewed over ℝ. -/

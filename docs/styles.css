@@ -949,6 +949,13 @@ a:hover {
   opacity: 0.78;
 }
 
+.wf-icon--phoenix {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.05;
+  opacity: 0.9;
+}
+
 .wf-name {
   font-family: var(--font-display);
   font-style: italic;

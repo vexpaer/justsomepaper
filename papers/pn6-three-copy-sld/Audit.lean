@@ -84,3 +84,4 @@ import PN6
 #print axioms PN6ThreeCopySLD.Refinement.exists_rankOne_refinement
 #print axioms PN6ThreeCopySLD.Refinement.refinement_preserves_statistic
 #print axioms PN6ThreeCopySLD.Refinement.complement_frame_complete
+#print axioms PN6ThreeCopySLD.Refinement.finitePOVM_trace_saturation_excluded_by_witness

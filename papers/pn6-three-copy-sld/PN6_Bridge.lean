@@ -832,13 +832,19 @@ def sectorB20 (k : Fin 3) (s : Fin 4) (i j : Fin 3) (a b : Fin 64) : Int :=
     targetB (9*i.val+(bLocal k a).val) (9*j.val+(bLocal k b).val)
   else 0
 
-def sectorZero20 (i j : Fin 3) (a b : Fin 64) : Int :=
-  if i = j ∧ a.val = 63 ∧ b.val = 63 then 9 else 0
+/-- Remaining scalar identity: the all-inactive sector has weight 9,
+and each two-active sector has an additional weight 3. -/
+def diagonalWeight20 (a : Fin 64) : Int :=
+  if a.val = 63 then 9
+  else if ∃ k : Fin 3, inPair k 3 a then 3 else 0
 
-/-- Entrywise sector assembly checked over integers, before taking square
-roots of any weights. No separability or positivity premise is needed. -/
+def sectorZero20 (i j : Fin 3) (a b : Fin 64) : Int :=
+  if i = j ∧ a = b then diagonalWeight20 a else 0
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
+/-- Entrywise sector assembly checked over integers, before taking square
+roots of any weights. No separability or positivity premise is needed. -/
 theorem threeCopy_sector_assembly (i j : Fin 3) :
     ∀ a b : Fin 64,
       threeCopyH20 i j a b =
@@ -847,12 +853,12 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
   fin_cases i <;> fin_cases j <;> decide
 
 abbrev FullOrbitIndex :=
-  Fin 3 ⊕ ((Fin 3 × AOrbitIndex) ⊕ (Fin 3 × Fin 4 × BOrbitIndex))
+  (Fin 3 × Fin 64) ⊕ ((Fin 3 × AOrbitIndex) ⊕ (Fin 3 × Fin 4 × BOrbitIndex))
 
-def zeroU (g i : Fin 3) : ℝ :=
-  if g = i then Real.sqrt (9/20 : ℝ) else 0
+def zeroU (g : Fin 3 × Fin 64) (i : Fin 3) : ℝ :=
+  if g.1 = i then Real.sqrt ((diagonalWeight20 g.2 : ℝ) / 20) else 0
 
-def zeroV (a : Fin 64) : ℝ := if a.val = 63 then 1 else 0
+def zeroV (g : Fin 3 × Fin 64) (a : Fin 64) : ℝ := if g.2 = a then 1 else 0
 
 def embeddedAV (k : Fin 3) (g : AOrbitIndex) (a : Fin 64) : ℝ :=
   if inSingle k a then aRealV g (aLocal k a) else 0
@@ -873,18 +879,28 @@ def fullU (g : FullOrbitIndex) (i : Fin 3) : ℝ :=
 
 def fullV (g : FullOrbitIndex) (a : Fin 64) : ℝ :=
   match g with
-  | Sum.inl _ => zeroV a
+  | Sum.inl n => zeroV n a
   | Sum.inr (Sum.inl (k, h)) => embeddedAV k h a
   | Sum.inr (Sum.inr (k, s, h)) => embeddedBV k s h a
 
 theorem zeroSectorFactorization (i j : Fin 3) (a b : Fin 64) :
-    (∑ g : Fin 3, (zeroU g i * zeroV a) * (zeroU g j * zeroV b)) =
+    (∑ g : Fin 3 × Fin 64, (zeroU g i * zeroV g a) *
+      (zeroU g j * zeroV g b)) =
       (sectorZero20 i j a b : ℝ) / 20 := by
-  have hs : (Real.sqrt (9/20 : ℝ))^2 = 9/20 := Real.sq_sqrt (by norm_num)
-  by_cases ha : a.val = 63 <;> by_cases hb : b.val = 63
-  all_goals
-    fin_cases i <;> fin_cases j <;>
-      norm_num [zeroU, zeroV, sectorZero20, ha, hb, Fin.sum_univ_succ, ← pow_two, hs]
+  have hw : 0 ≤ (diagonalWeight20 a : ℝ) / 20 := by
+    unfold diagonalWeight20
+    split_ifs <;> norm_num
+  rw [Finset.sum_eq_single (i,a)]
+  · by_cases hij : i = j <;> by_cases hab : a = b <;>
+      simp [zeroU, zeroV, sectorZero20, hij, hab, ← pow_two, Real.sq_sqrt hw]
+  · intro g _ hne
+    by_cases hi : g.1 = i
+    · have ha : g.2 ≠ a := by
+        intro ha
+        exact hne (Prod.ext hi ha)
+      simp [zeroV, ha]
+    · simp [zeroU, hi]
+  · simp
 
 theorem embeddedAFactorization (k : Fin 3) (i j : Fin 3) (a b : Fin 64) :
     (∑ g : AOrbitIndex,
@@ -932,7 +948,7 @@ theorem fullSectorFactorization (i j : Fin 3) (a b : Fin 64) :
     (∑ g : FullOrbitIndex, (fullU g i * fullV g a) * (fullU g j * fullV g b)) =
       threeCopyGram (i,a) (j,b) := by
   rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
-  change (∑ g : Fin 3, (zeroU g i * zeroV a) * (zeroU g j * zeroV b)) +
+  change (∑ g : Fin 3 × Fin 64, (zeroU g i * zeroV g a) * (zeroU g j * zeroV g b)) +
       ((∑ g : Fin 3 × AOrbitIndex,
         (aRealU g.2 i * embeddedAV g.1 g.2 a) *
         (aRealU g.2 j * embeddedAV g.1 g.2 b)) +

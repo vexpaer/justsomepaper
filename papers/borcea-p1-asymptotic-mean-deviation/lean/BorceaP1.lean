@@ -1252,4 +1252,368 @@ theorem median_root_deviation_bound {ι : Type*} (S : Finset ι)
 #print axioms median_subgradient_certificate
 #print axioms median_root_deviation_bound
 
+
+/-- Lemma 2.1(c): Exact mean reciprocal identity and bound `‖μ - a‖ ≤ 2 * ‖a - b‖`
+    for real `a` (`starRingEnd ℂ a = a`) and critical points satisfying `‖a - ζ k‖ > 1`
+    and Malamud–Pereira majorization `∑ ‖ζ k - b‖ ≤ m`. -/
+theorem mean_reciprocal_bound {ι : Type*} (S : Finset ι) (ζ : ι → ℂ) (a b : ℂ)
+    (hS : S.Nonempty) (ha : starRingEnd ℂ a = a)
+    (hw : ∀ k ∈ S, 1 < ‖a - ζ k‖)
+    (havg : (∑ k ∈ S, (a - ζ k)) / (S.card : ℂ) = a)
+    (hmaj : (∑ k ∈ S, ‖ζ k - b‖) ≤ (S.card : ℝ)) :
+    ‖(∑ k ∈ S, (a - ζ k)⁻¹) / (S.card : ℂ) - a‖ ≤ 2 * ‖a - b‖ := by
+  have hm : (0 : ℝ) < S.card := by exact_mod_cast Finset.card_pos.mpr hS
+  have hmc : (S.card : ℂ) ≠ 0 := by exact_mod_cast ne_of_gt hm
+  have hconj_avg : (∑ k ∈ S, starRingEnd ℂ (a - ζ k)) / (S.card : ℂ) = a := by
+    have h := congrArg (starRingEnd ℂ) havg
+    rw [map_div₀, map_sum, map_natCast, ha] at h
+    exact h
+  have hdiff : (∑ k ∈ S, (a - ζ k)⁻¹) / (S.card : ℂ) - a =
+      (∑ k ∈ S, ((a - ζ k)⁻¹ - starRingEnd ℂ (a - ζ k))) / (S.card : ℂ) := by
+    rw [← hconj_avg, ← sub_div, Finset.sum_sub_distrib]
+  rw [hdiff, norm_div, Complex.norm_natCast]
+  apply (div_le_iff₀ hm).2
+  have hterm : ∀ k ∈ S, ‖(a - ζ k)⁻¹ - starRingEnd ℂ (a - ζ k)‖ ≤
+      2 * (‖a - b‖ + ‖ζ k - b‖ - 1) := by
+    intro k hk
+    set w : ℂ := a - ζ k
+    have h1 : 1 < ‖w‖ := hw k hk
+    have hw0 : w ≠ 0 := norm_pos_iff.mp (by linarith)
+    have hnorm0 : (‖w‖ ^ 2 : ℝ) ≠ 0 := by positivity
+    have hmul : w * starRingEnd ℂ w = ((‖w‖ ^ 2 : ℝ) : ℂ) := by
+      rw [Complex.mul_conj, Complex.sq_norm]
+    have hinv : w⁻¹ = (((‖w‖ ^ 2)⁻¹ : ℝ) : ℂ) * starRingEnd ℂ w := by
+      apply mul_left_cancel₀ hw0
+      rw [mul_inv_cancel₀ hw0, ← mul_assoc, mul_comm w, mul_assoc, hmul]
+      push_cast
+      field_simp [hnorm0]
+    have hsub : w⁻¹ - starRingEnd ℂ w =
+        ((((‖w‖ ^ 2)⁻¹ - 1 : ℝ) : ℂ)) * starRingEnd ℂ w := by
+      rw [hinv]
+      push_cast
+      ring
+    have hn : ‖w⁻¹ - starRingEnd ℂ w‖ = ‖w‖ - ‖w‖⁻¹ := by
+      rw [hsub, norm_mul, Complex.norm_real, Complex.norm_conj]
+      have hle : (‖w‖ ^ 2)⁻¹ ≤ 1 := by
+        rw [inv_le_one₀ (by positivity)]
+        nlinarith
+      rw [Real.norm_eq_abs, abs_of_nonpos (sub_nonpos.mpr hle)]
+      have hwpos : 0 < ‖w‖ := by linarith
+      field_simp [ne_of_gt hwpos]
+      ring
+    have htri : ‖w‖ ≤ ‖a - b‖ + ‖ζ k - b‖ := by
+      have he : w = (a - b) - (ζ k - b) := by ring
+      rw [he]
+      exact norm_sub_le (a - b) (ζ k - b)
+    have h2 : ‖w‖ - ‖w‖⁻¹ ≤ 2 * (‖w‖ - 1) := by
+      have hwpos : 0 < ‖w‖ := by linarith
+      have hinv_le : 1 ≤ ‖w‖ + 1 := by linarith
+      have hprod : (‖w‖ - ‖w‖⁻¹) * ‖w‖ ≤ 2 * (‖w‖ - 1) * ‖w‖ := by
+        have he1 : (‖w‖ - ‖w‖⁻¹) * ‖w‖ = ‖w‖ ^ 2 - 1 := by
+          field_simp [ne_of_gt hwpos]
+        rw [he1]
+        nlinarith
+      exact le_of_mul_le_mul_right hprod hwpos
+    rw [hn]
+    linarith
+  calc
+    ‖∑ k ∈ S, ((a - ζ k)⁻¹ - starRingEnd ℂ (a - ζ k))‖ ≤
+        ∑ k ∈ S, ‖(a - ζ k)⁻¹ - starRingEnd ℂ (a - ζ k)‖ := norm_sum_le S _
+    _ ≤ ∑ k ∈ S, 2 * (‖a - b‖ + ‖ζ k - b‖ - 1) := Finset.sum_le_sum hterm
+    _ = 2 * ((S.card : ℝ) * ‖a - b‖ + (∑ k ∈ S, ‖ζ k - b‖) - (S.card : ℝ)) := by
+        rw [← Finset.mul_sum]
+        simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const,
+          nsmul_eq_mul, mul_one]
+    _ ≤ 2 * ‖a - b‖ * (S.card : ℝ) := by linarith
+
+/-- Elementary algebraic tangent for `u ↦ u⁻²` on `(0, ∞)`, proving Jensen's
+    inequality for inverse squares without external convexity machinery. -/
+theorem inv_sq_tangent {u M : ℝ} (hu : 0 < u) (hM : 0 < M) :
+    M⁻¹ ^ 2 - 2 * M⁻¹ ^ 3 * (u - M) ≤ u⁻¹ ^ 2 := by
+  have hden : 0 < u ^ 2 * M ^ 3 := by positivity
+  have hdiff : u⁻¹ ^ 2 - (M⁻¹ ^ 2 - 2 * M⁻¹ ^ 3 * (u - M)) =
+      (u - M) ^ 2 * (2 * u + M) / (u ^ 2 * M ^ 3) := by
+    field_simp [ne_of_gt hu, ne_of_gt hM]
+    ring
+  have hnn : 0 ≤ (u - M) ^ 2 * (2 * u + M) / (u ^ 2 * M ^ 3) := by positivity
+  linarith
+
+/-- Lemma 2.1(d), lower bound: `((‖a - b‖ + 1) ^ 2)⁻¹ ≤ s`. -/
+theorem geometric_feasibility_lower {ι : Type*} (S : Finset ι) (ζ : ι → ℂ) (a b : ℂ)
+    (hS : S.Nonempty) (hw : ∀ k ∈ S, 0 < ‖a - ζ k‖)
+    (hmaj : (∑ k ∈ S, ‖ζ k - b‖) ≤ (S.card : ℝ)) :
+    ((‖a - b‖ + 1) ^ 2)⁻¹ ≤ (∑ k ∈ S, ‖a - ζ k‖⁻¹ ^ 2) / (S.card : ℝ) := by
+  have hm : (0 : ℝ) < S.card := by exact_mod_cast Finset.card_pos.mpr hS
+  let M : ℝ := (∑ k ∈ S, ‖a - ζ k‖) / (S.card : ℝ)
+  have hMpos : 0 < M := div_pos (Finset.sum_pos hw hS) hm
+  have hMle : M ≤ ‖a - b‖ + 1 := by
+    dsimp [M]
+    apply (div_le_iff₀ hm).2
+    have htri : ∑ k ∈ S, ‖a - ζ k‖ ≤ ∑ k ∈ S, (‖a - b‖ + ‖ζ k - b‖) := by
+      apply Finset.sum_le_sum
+      intro k _
+      have he : a - ζ k = (a - b) - (ζ k - b) := by ring
+      rw [he]
+      exact norm_sub_le (a - b) (ζ k - b)
+    simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] at htri
+    linarith
+  have hsum : ∑ k ∈ S, (M⁻¹ ^ 2 - 2 * M⁻¹ ^ 3 * (‖a - ζ k‖ - M)) ≤
+      ∑ k ∈ S, ‖a - ζ k‖⁻¹ ^ 2 :=
+    Finset.sum_le_sum fun k hk => inv_sq_tangent (hw k hk) hMpos
+  have hzero : ∑ k ∈ S, (‖a - ζ k‖ - M) = 0 := by
+    rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+    dsimp [M]
+    field_simp [ne_of_gt hm]
+    ring
+  simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, hzero, mul_zero, sub_zero,
+    Finset.sum_const, nsmul_eq_mul] at hsum
+  have hMj : M⁻¹ ^ 2 ≤ (∑ k ∈ S, ‖a - ζ k‖⁻¹ ^ 2) / (S.card : ℝ) := by
+    apply (le_div_iff₀ hm).2
+    linarith
+  have hmono : ((‖a - b‖ + 1) ^ 2)⁻¹ ≤ M⁻¹ ^ 2 := by
+    rw [inv_pow]
+    exact inv_anti₀ (by positivity) (by nlinarith)
+  exact hmono.trans hMj
+
+/-- Lemma 2.1(d), large-offset upper bound: for `r = ‖a - b‖ > 1`, `s ≤ (r + 2) / r^2`. -/
+theorem geometric_feasibility_upper {ι : Type*} (S : Finset ι) (ζ : ι → ℂ) (a b : ℂ)
+    (hS : S.Nonempty) (hr : 1 < ‖a - b‖)
+    (hw : ∀ k ∈ S, 1 ≤ ‖a - ζ k‖)
+    (hmaj : (∑ k ∈ S, ‖ζ k - b‖) ≤ (S.card : ℝ)) :
+    (∑ k ∈ S, ‖a - ζ k‖⁻¹ ^ 2) / (S.card : ℝ) ≤ (‖a - b‖ + 2) / ‖a - b‖ ^ 2 := by
+  have hm : (0 : ℝ) < S.card := by exact_mod_cast Finset.card_pos.mpr hS
+  have hrpos : 0 < ‖a - b‖ := by linarith
+  have hterm : ∀ k ∈ S, ‖a - b‖ ^ 2 / ‖a - ζ k‖ ^ 2 ≤ 1 + (‖a - b‖ + 1) * ‖ζ k - b‖ := by
+    intro k hk
+    have htri : ‖a - b‖ - ‖a - ζ k‖ ≤ ‖ζ k - b‖ := by
+      have he : a - b = (a - ζ k) + (ζ k - b) := by ring
+      have hh := norm_add_le (a - ζ k) (ζ k - b)
+      rw [← he] at hh
+      linarith
+    exact reciprocal_radius_bound hr (hw k hk) (norm_nonneg _) htri
+  have hsum := Finset.sum_le_sum hterm
+  simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, mul_one,
+    ← Finset.mul_sum] at hsum
+  have hr2 : 0 < ‖a - b‖ ^ 2 := by positivity
+  have hrew : ∑ k ∈ S, ‖a - b‖ ^ 2 / ‖a - ζ k‖ ^ 2 =
+      ‖a - b‖ ^ 2 * ∑ k ∈ S, ‖a - ζ k‖⁻¹ ^ 2 := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [inv_pow, div_eq_mul_inv]
+  rw [hrew] at hsum
+  have hbound : ‖a - b‖ ^ 2 * ∑ k ∈ S, ‖a - ζ k‖⁻¹ ^ 2 ≤ (S.card : ℝ) * (‖a - b‖ + 2) := by
+    nlinarith
+  rw [div_le_div_iff₀ hm hr2]
+  linarith
+
+/-- Lemma 2.1(d) (Theorems 29 & 16b): for `0 < r < 1` and rotated coordinates
+    `u k = c_hat⁻¹ * (ζ k - a)` with `‖u k‖ > 1` and `∑ ‖u k + r‖ ≤ m`,
+    we have `r * α ≥ (1 - r) * (∑ (‖u k‖ - 1)) / m > 0` and `1 - s ≤ 2 * r * α / (1 - r)`. -/
+theorem geometric_feasibility_small {ι : Type*} (S : Finset ι) (u : ι → ℂ) (r : ℝ)
+    (hS : S.Nonempty) (hr : 0 < r) (hr1 : r < 1)
+    (hu : ∀ k ∈ S, 1 < ‖u k‖)
+    (hmaj : (∑ k ∈ S, ‖u k + (r : ℂ)‖) ≤ (S.card : ℝ)) :
+    let α := -(∑ k ∈ S, (u k).re) / (S.card : ℝ)
+    0 < α ∧
+      (1 - r) * (∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ) ≤ r * α ∧
+      1 - (∑ k ∈ S, ‖u k‖⁻¹ ^ 2) / (S.card : ℝ) ≤ 2 * r * α / (1 - r) := by
+  dsimp only
+  have hm : (0 : ℝ) < S.card := by exact_mod_cast Finset.card_pos.mpr hS
+  have hpt : ∀ k ∈ S, (1 - r) * (‖u k‖ - 1) ≤ ‖u k + (r : ℂ)‖ - (1 + r * (u k).re) := by
+    intro k hk
+    set d : ℝ := ‖u k‖
+    set e : ℝ := ‖u k + (r : ℂ)‖
+    have hd : 1 < d := hu k hk
+    have hesq : e ^ 2 = d ^ 2 + 2 * r * (u k).re + r ^ 2 := by
+      dsimp [e, d]
+      simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im,
+        Complex.ofReal_re, Complex.ofReal_im]
+      ring
+    have hgap : e ^ 2 - (1 + r * (u k).re) ^ 2 =
+        (d ^ 2 - 1) * (1 - r ^ 2) + r ^ 2 * (u k).im ^ 2 := by
+      have hd2 : d ^ 2 = (u k).re ^ 2 + (u k).im ^ 2 := by
+        dsimp [d]
+        rw [Complex.sq_norm, Complex.normSq_apply]
+        ring
+      nlinarith
+    have hpos_diff : 0 < e ^ 2 - (1 + r * (u k).re) ^ 2 := by
+      rw [hgap]
+      have h1 : 0 < (d ^ 2 - 1) * (1 - r ^ 2) := by nlinarith
+      nlinarith [sq_nonneg (r * (u k).im)]
+    have he_pos : 0 < e + (1 + r * (u k).re) := by
+      by_contra! hle
+      have h1 : e ≤ -(1 + r * (u k).re) := by linarith
+      have hnn : 0 ≤ e := norm_nonneg _
+      nlinarith
+    have hre_le : (u k).re ≤ d := (le_abs_self _).trans (Complex.abs_re_le_norm (u k))
+    have he_le : e ≤ d + r := by
+      dsimp [e, d]
+      have h := norm_add_le (u k) (r : ℂ)
+      rw [Complex.norm_of_nonneg hr.le] at h
+      exact h
+    have hden_le : e + (1 + r * (u k).re) ≤ (1 + r) * (d + 1) := by nlinarith
+    have hmul : (1 - r) * (d - 1) * (e + (1 + r * (u k).re)) ≤
+        (e - (1 + r * (u k).re)) * (e + (1 + r * (u k).re)) := by
+      have hlhs : (1 - r) * (d - 1) * (e + (1 + r * (u k).re)) ≤
+          (1 - r) * (d - 1) * ((1 + r) * (d + 1)) :=
+        mul_le_mul_of_nonneg_left hden_le (by nlinarith)
+      have hmid : (1 - r) * (d - 1) * ((1 + r) * (d + 1)) = (d ^ 2 - 1) * (1 - r ^ 2) := by ring
+      have hrhs : (e - (1 + r * (u k).re)) * (e + (1 + r * (u k).re)) =
+          e ^ 2 - (1 + r * (u k).re) ^ 2 := by ring
+      rw [hrhs, hgap]
+      nlinarith [sq_nonneg (r * (u k).im)]
+    exact le_of_mul_le_mul_right hmul he_pos
+  have hsum := Finset.sum_le_sum hpt
+  simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
+    mul_one, ← Finset.mul_sum] at hsum
+  have hstep : (1 - r) * (∑ k ∈ S, (‖u k‖ - 1)) ≤ r * -(∑ k ∈ S, (u k).re) := by linarith
+  have hdiv : (1 - r) * (∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ) ≤
+      r * (-(∑ k ∈ S, (u k).re) / (S.card : ℝ)) := by
+    rw [mul_div_assoc']
+    exact div_le_div_of_nonneg_right hstep hm.le
+  have hsum_pos : 0 < ∑ k ∈ S, (‖u k‖ - 1) :=
+    Finset.sum_pos (fun k hk => sub_pos.mpr (hu k hk)) hS
+  have hα_pos : 0 < -(∑ k ∈ S, (u k).re) / (S.card : ℝ) := by
+    have hlhs_pos : 0 < (1 - r) * (∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ) := by
+      exact div_pos (mul_pos (sub_pos.mpr hr1) hsum_pos) hm
+    have hmul_pos : 0 < r * (-(∑ k ∈ S, (u k).re) / (S.card : ℝ)) := lt_of_lt_of_le hlhs_pos hdiv
+    exact pos_of_mul_pos_right hmul_pos hr.le
+  refine ⟨hα_pos, hdiv, ?_⟩
+  have h1s : 1 - (∑ k ∈ S, ‖u k‖⁻¹ ^ 2) / (S.card : ℝ) ≤
+      2 * (∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ) := by
+    have hpt2 : ∀ k ∈ S, 1 - ‖u k‖⁻¹ ^ 2 ≤ 2 * (‖u k‖ - 1) := by
+      intro k hk
+      have hd : 1 < ‖u k‖ := hu k hk
+      have hd2 : 0 < ‖u k‖ ^ 2 := by positivity
+      have hmul : (1 - ‖u k‖⁻¹ ^ 2) * ‖u k‖ ^ 2 ≤ 2 * (‖u k‖ - 1) * ‖u k‖ ^ 2 := by
+        have he1 : (1 - ‖u k‖⁻¹ ^ 2) * ‖u k‖ ^ 2 = ‖u k‖ ^ 2 - 1 := by
+          field_simp [ne_of_gt (show 0 < ‖u k‖ by linarith)]
+        rw [he1]
+        nlinarith [sq_nonneg (‖u k‖ - 1)]
+      exact le_of_mul_le_mul_right hmul hd2
+    have hs2 := Finset.sum_le_sum hpt2
+    simp only [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, mul_one,
+      ← Finset.mul_sum] at hs2
+    have hdiv2 := div_le_div_of_nonneg_right hs2 hm.le
+    rw [sub_div, mul_div_cancel_left₀ _ (ne_of_gt hm)] at hdiv2
+    exact hdiv2
+  have h1r : 0 < 1 - r := sub_pos.mpr hr1
+  have h2 : 2 * (∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ) ≤
+      2 * r * (-(∑ k ∈ S, (u k).re) / (S.card : ℝ)) / (1 - r) := by
+    rw [le_div_iff₀ h1r]
+    have hscale := mul_le_mul_of_nonneg_left hdiv (show (0 : ℝ) ≤ 2 by norm_num)
+    linarith
+  exact h1s.trans h2
+
+/-- Lemma 3.1 (Strengthened Theorem 52): L¹ second-moment and Re(c² μ₂) bounds. -/
+theorem l1_second_moment_bound {ι : Type*} (S : Finset ι) (w q : ι → ℂ) (c : ℂ) (r : ℝ)
+    (hS : S.Nonempty) (hr : 0 ≤ r) (hc : ‖c‖ = r)
+    (hq : ∀ k ∈ S, w k * q k = 1) (hw : ∀ k ∈ S, 1 ≤ ‖w k‖)
+    (hmaj : (∑ k ∈ S, ‖w k - c‖) ≤ (S.card : ℝ)) :
+    let μ := (∑ k ∈ S, q k) / (S.card : ℂ)
+    let s := (∑ k ∈ S, ‖q k‖ ^ 2) / (S.card : ℝ)
+    let μ2 := (∑ k ∈ S, q k ^ 2) / (S.card : ℂ)
+    (∑ k ∈ S, (c * q k).im ^ 2) / (S.card : ℝ) ≤ 2 * (1 + r) * (c * μ).re ∧
+      r ^ 2 * s - 4 * (1 + r) * (c * μ).re ≤ (c ^ 2 * μ2).re := by
+  dsimp only
+  have hm : (0 : ℝ) < S.card := by exact_mod_cast Finset.card_pos.mpr hS
+  have hpt : ∀ k ∈ S, (c * q k).im ^ 2 ≤ 2 * (1 + r) * (‖w k - c‖ - 1 + (c * q k).re) := by
+    intro k hk
+    have h1 : 1 ≤ ‖w k‖ := hw k hk
+    have hq_le : ‖q k‖ ≤ 1 := by
+      have hmul : ‖w k‖ * ‖q k‖ = 1 := by
+        rw [← norm_mul, hq k hk, norm_one]
+      nlinarith [norm_nonneg (q k)]
+    have hv : ‖c * q k‖ ≤ r := by
+      rw [norm_mul, hc]
+      nlinarith
+    have hL : ‖(1 : ℂ) - c * q k‖ ≤ ‖w k - c‖ := by
+      have he : w k - c = w k * ((1 : ℂ) - c * q k) := by
+        calc
+          w k - c = w k - c * (w k * q k) := by rw [hq k hk, mul_one]
+          _ = w k * ((1 : ℂ) - c * q k) := by ring
+      rw [he, norm_mul]
+      nlinarith [norm_nonneg ((1 : ℂ) - c * q k)]
+    have hb := complex_im_sq_bound hr hv
+    nlinarith
+  have hsum := Finset.sum_le_sum hpt
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul,
+    mul_one, ← Finset.mul_sum] at hsum
+  have hre_mu : (c * ((∑ k ∈ S, q k) / (S.card : ℂ))).re =
+      (∑ k ∈ S, (c * q k).re) / (S.card : ℝ) := by
+    rw [mul_div_assoc', Finset.mul_sum]
+    have h1 : (∑ k ∈ S, c * q k) / (S.card : ℂ) =
+        ((S.card : ℝ)⁻¹ : ℂ) * (∑ k ∈ S, c * q k) := by
+      rw [div_eq_inv_mul, Complex.ofReal_inv, Complex.ofReal_natCast]
+    rw [h1, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+      Complex.re_sum, div_eq_inv_mul]
+  have him_bound : (∑ k ∈ S, (c * q k).im ^ 2) / (S.card : ℝ) ≤
+      2 * (1 + r) * (c * ((∑ k ∈ S, q k) / (S.card : ℂ))).re := by
+    rw [hre_mu, ← mul_div_assoc]
+    apply div_le_div_of_nonneg_right _ hm.le
+    nlinarith
+  refine ⟨him_bound, ?_⟩
+  have hre_mu2 : (c ^ 2 * ((∑ k ∈ S, q k ^ 2) / (S.card : ℂ))).re =
+      (∑ k ∈ S, (c * q k).re ^ 2 - ∑ k ∈ S, (c * q k).im ^ 2) / (S.card : ℝ) := by
+    rw [mul_div_assoc', Finset.mul_sum]
+    have h1 : (∑ k ∈ S, c ^ 2 * q k ^ 2) / (S.card : ℂ) =
+        ((S.card : ℝ)⁻¹ : ℂ) * (∑ k ∈ S, (c * q k) ^ 2) := by
+      rw [div_eq_inv_mul, Complex.ofReal_inv, Complex.ofReal_natCast]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro k _
+      ring
+    rw [h1, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+      Complex.re_sum, div_eq_inv_mul]
+    congr 1
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [pow_two, Complex.mul_re]
+    ring
+  have hsq_sum : r ^ 2 * (∑ k ∈ S, ‖q k‖ ^ 2) =
+      (∑ k ∈ S, (c * q k).re ^ 2) + (∑ k ∈ S, (c * q k).im ^ 2) := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro k _
+    have hnorm : ‖c * q k‖ ^ 2 = r ^ 2 * ‖q k‖ ^ 2 := by
+      rw [norm_mul, hc, mul_pow]
+    rw [← hnorm, Complex.sq_norm, Complex.normSq_apply]
+    ring
+  rw [hre_mu2]
+  have hident : r ^ 2 * ((∑ k ∈ S, ‖q k‖ ^ 2) / (S.card : ℝ)) -
+      2 * ((∑ k ∈ S, (c * q k).im ^ 2) / (S.card : ℝ)) =
+      (∑ k ∈ S, (c * q k).re ^ 2 - ∑ k ∈ S, (c * q k).im ^ 2) / (S.card : ℝ) := by
+    rw [mul_div_assoc', ← mul_div_assoc, ← sub_div, hsq_sum]
+    ring
+  linarith
+
+/-- Lemma 3.2 (logarithmic upper bound): for `‖v‖ < 1`,
+    `Real.log ‖(1 : ℂ) - v‖ ≤ -v.re + ‖v‖ ^ 2 / 2`. -/
+theorem complex_log_one_sub_le {v : ℂ} (hv : ‖v‖ < 1) :
+    Real.log ‖(1 : ℂ) - v‖ ≤ -v.re + ‖v‖ ^ 2 / 2 := by
+  have hne : (1 : ℂ) - v ≠ 0 := by
+    intro h
+    have hv1 : v = 1 := (sub_eq_zero.mp h).symm
+    rw [hv1, norm_one] at hv
+    linarith
+  have hpos : 0 < ‖(1 : ℂ) - v‖ := norm_pos_iff.mpr hne
+  have hlog := Real.log_le_sub_one_of_pos (show 0 < ‖(1 : ℂ) - v‖ ^ 2 by positivity)
+  rw [Real.log_pow] at hlog
+  have hsq : ‖(1 : ℂ) - v‖ ^ 2 = 1 - 2 * v.re + ‖v‖ ^ 2 := by
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+      Complex.one_re, Complex.one_im]
+    ring
+  rw [hsq] at hlog
+  push_cast at hlog
+  linarith
+
+#print axioms mean_reciprocal_bound
+#print axioms geometric_feasibility_lower
+#print axioms geometric_feasibility_upper
+#print axioms geometric_feasibility_small
+#print axioms l1_second_moment_bound
+#print axioms complex_log_one_sub_le
+
 end BorceaP1

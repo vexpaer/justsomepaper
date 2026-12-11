@@ -67,6 +67,9 @@ import PN6
 #print axioms PN6ThreeCopySLD.Necessity.frame_gram
 #print axioms PN6ThreeCopySLD.Necessity.matrixEnergy_eq_gramTrace
 #print axioms PN6ThreeCopySLD.Necessity.trace_saturation_forces_product_gram
+#print axioms PN6ThreeCopySLD.Necessity.gramDifference_posSemidef
+#print axioms PN6ThreeCopySLD.Necessity.trace_saturation_forces_product_gram_of_contraction
+#print axioms PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness_of_contraction
 #print axioms PN6ThreeCopySLD.Necessity.compressed_product_gram_realPart
 #print axioms PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness
 

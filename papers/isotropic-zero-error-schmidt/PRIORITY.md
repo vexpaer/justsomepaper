@@ -1,5 +1,11 @@
 # Priority and scope (2026-12-10)
 
+## v2.10.0: unrestricted odd-rank Bell-bound saturation
+
+- [Terhal–Horodecki](https://arxiv.org/abs/quant-ph/9911117) give the Bell-fidelity necessary condition. This revision proves sufficiency at ranks 3, 5 and 7 in the stated block-length ranges rather than claiming a new necessary bound or resolving all small lengths.
+- [Yue–Chitambar](https://arxiv.org/abs/1808.10516) pose the finite coherence-number question, give the fixed rank-two slice and establish its global-overlap lower bound in equation (18). Their coherence theory is the diagonal model, not an unrestricted Schmidt-number converse.
+- [Schwemmer et al.](https://arxiv.org/abs/1410.2367) and [Tran et al.](https://arxiv.org/abs/1704.03385) establish no-correlation/anti-state constructions. Spin-flip cancellation and the existence of no-correlation states are not new here. What is new provisionally is their use with rank-constrained projectors and exact residual moment completion to attain the joint Bell bound, together with the full-mask interior argument for local heterogeneous criteria and the strict comparison with diagonal parity cutoffs. No matching fixed-rank theorem was found in the primary papers and searches checked. Exact finite arithmetic is supplied, not Lean.
+
 ## v2.9.0: rank six at every length and factor width seven
 
 - [Terhal–Horodecki](https://arxiv.org/abs/quant-ph/9911117) give the joint Bell-fidelity necessary condition and a two-copy isotropic example. They do not give attainability of the fixed-rank-six bound for every length n≥4.

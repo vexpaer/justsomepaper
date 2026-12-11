@@ -1,6 +1,6 @@
 # Exact zero-error entanglement cost of isotropic states
 
-**Ximing Wang · v2.9.0 · 2026-12-11**
+**Ximing Wang · v2.10.0 · 2026-12-11**
 
 - **Every dimension and fidelity:** the regularized cost of exact LOCC preparation is \(\log_2\max\{1,dF\}\). The same formula was previously known for PPT-preserving operations. The separate vanishing-error cost is not addressed by this theorem.
 - **Finite qubit products with unequal fidelities:** the exact whole-Bell-pair cost is \(\lceil\sum_i\log_2\max\{1,2F_i\}\rceil\). The construction also gives exact tests at divisible budgets, and at most one extra Bell pair over the rounded lower bound for arbitrary mixed dimensions.
@@ -20,6 +20,9 @@
 
 - **Complete unrestricted rank-six cutoff:** for every equal-qubit block with four or more copies it is exactly the joint fidelity bound `(2F)^n <= 6`; the exact three-copy result is prior in this project. The four-copy construction also works on a certified neighborhood of unequal fidelities. The four-copy diagonal cutoff is strictly smaller.
 - **Complete factor-width-seven cutoff:** a parity root for every n≥5, with exact exceptional four-copy and earlier three-copy values. Four copies already have unrestricted Schmidt number seven at F=0.812, above the diagonal cutoff. This is not an exact unrestricted rank-seven cutoff. New finite certificates are exact arithmetic, not Lean.
+
+- **Exact unrestricted odd-rank cutoffs:** the joint Bell bound is attained at rank 3 for at least 5 copies, rank 5 for at least 7 copies, and rank 7 for at least 34 copies. The exact cutoffs persist locally for unequal fidelities. These are guaranteed length ranges, not minimum-length claims. Exact finite arithmetic is replayed by `rank3global.py` and `odd_global.py`; these new results are not Lean-formalized.
+- **Full-mask interior:** the diagonal parity surfaces at ranks 3, 5 and 7 extend locally to unequal fidelities. At every parity-saturated equal-copy endpoint, there are unrestricted preparations strictly above the diagonal threshold.
 
 [Paper](isotropic-zero-error-schmidt.pdf) · [TeX](isotropic-zero-error-schmidt.tex) · [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
 

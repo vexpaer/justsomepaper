@@ -61,6 +61,12 @@ block length, together with a heterogeneous four-copy neighborhood.
 The factor-width-seven cutoff is exact at every length, and the
 four-copy coherence and quantum thresholds differ at ranks six and
 seven (the unrestricted rank-seven cutoff is not determined).
+For unrestricted Schmidt number three, five, and seven, the
+joint Bell bound becomes exact for respectively at least five,
+seven, and thirty-four copies. The same cutoffs hold locally for
+unequal fidelities. Full-mask interior also lifts the diagonal
+parity boundaries to nearby unequal factors and gives strict
+quantum advantages at all parity-saturated lengths.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -3075,6 +3081,270 @@ fidelity gives \((2F)^4>6\), so the Schmidt number is exactly
 seven there. This strictly exceeds the diagonal cutoff; it
 does not settle the exact unrestricted rank-seven transition.
 
+\section{Bell-bound saturation at fixed odd ranks}
+\label{sec:odd-saturation}
+The joint Bell-fidelity obstruction is often not sharp at fixed
+odd rank in the diagonal model. The following results show that
+unrestricted coefficients can remove the obstruction to attaining
+that bound. In this section \(D=2^n\), \(r=2F-1\), and \(R_U,E,O\)
+are the mask and parity moments of Section~\ref{sec:rank-six-seven-all}.
+In particular, with \(p_\varnothing,p_{[n]}\) the identity and
+full-weight Pauli probabilities,
+\[
+ E=\frac D2(p_\varnothing+p_{[n]})-1,\qquad
+ O=\frac D2(p_\varnothing-p_{[n]}).
+\]
+These equations follow by summing the Walsh characters over even
+and odd masks, separately.
+
+\begin{theorem}[Exact unrestricted odd-rank cutoffs in explicit ranges]
+\label{thm:odd-saturation}
+For \(k=3,5,7\), respectively for \(n\ge5,7,34\), an equal-qubit
+isotropic block has Schmidt number at most \(k\) if and only if
+\((2F)^n\le k\). At equality its Schmidt number is \(k\).
+These are sufficient length ranges, not claims of minimality.
+The exact cutoff also persists for nearby unequal qubit fidelities,
+with the criterion \(\prod_i 2F_i\le k\).
+\end{theorem}
+
+\begin{proof}[Equal fidelities and explicit certificates]
+Necessity is the joint Bell-overlap bound. Set
+\(r_g=k^{1/n}-1\) and \(z=(1-r_g)^n\); write \(k=2m+1\).
+A normalized rank-\(k\) orthogonal projector, regarded as a
+coefficient matrix, has \(Dp_\varnothing=k\).
+If its full-weight probability is zero it has
+\((E,O)=(k/2-1,k/2)\).
+A flat diagonal seed split between \(m\) even and \(m+1\) odd
+words instead has \(Dp_{[n]}=1/k\), as follows by the squared
+difference of the parity amplitudes. The split yields
+\((E,O)=(k/2-1+1/(2k),k/2-1/(2k))\).
+The target at \(r_g\) has \(Dp_{[n]}=z\). Thus mix probability
+\[
+ \tau=1-kz=1-(1-r_g^2)^n
+\]
+of a zero-full-weight compact quantum seed, and complete
+the mixture with flat split seeds. The remaining target moments are
+\(M_j=(\binom nj r_g^j-\tau V_j)/(1-\tau)\), where \(V_j\)
+are the compact quantum seed's moments (include permutation
+averaging). The residual has the correct even and odd totals
+for flat split seeds. For compact seeds of nonzero full-weight
+probability replace \(\tau\) by \((1-kz)/(1-kDp_{[n]})\).
+A tensor factor given by a pure computational coefficient
+has zero nonempty Walsh-mask moments, so extending any compact
+seed this way preserves its rank and distance profile.
+
+Spin-flip cancellation of highest-order correlations is a known
+mechanism~\cite{SWzero,TranZero}; we use rank-constrained projectors
+and exact product moment completion. For the rank-three projection
+use the three orthonormal
+spin-flip vectors from Section~\ref{sec:rank-five-all}, with
+equal nonzero eigenvalues and internal parameter \(s\). Its
+unnormalized Pauli squares are
+\[
+ A_0=9,\quad A_1=(1+2s)^2+2,\quad A_3=(1-2s)^2,\quad
+ A_2=24-A_0-A_1-A_3 .
+\]
+In particular \(s=1/2\) gives \(V=(1,1/2,1/2)\) and zero
+full-weight part. For length five use \(s=3/4\) instead, giving
+\(V=(7/6,13/24,7/24)\) and mixture probability \(4(1-3z)/3\).
+The residual flat triangle law has \(E=2/3,O=4/3\).
+At every even length \(j\ge4\) use odd sides \(1,j-1\)
+and even side \(j\), consuming that even bin's mass from
+each indicated odd bin. The unallocated odd masses are paired
+within each odd length, giving even side two, except for the
+full length when \(n\) is odd, which is paired with \(n-2\).
+For \(n\ge10\) write \(m_j=\binom nj r_g^j\). Since
+\(1.09<nr_g<4/3\) and \(\tau\le16/(9n)\), one has
+\[
+ m_1-\tau>\tfrac23(1-\tau),\qquad m_2-\tau/2>0,\qquad
+ m_3-m_4\ge\tfrac23m_3
+ \ge \tfrac{2(1.09)^3}{18}(1-1/n)(1-2/n)>\tau/2 .
+\]
+The first bound provides sufficient length-one mass, because
+the total residual even mass is \(2/3\); the third verifies
+the length-three consumption for \(j=4\).
+For even \(j\ge6\) use \(m_j/m_{j-1}<1\). For odd \(n\ge7\)
+use \(m_{n-2}-m_{n-1}>m_n\), from consecutive binomial ratios,
+to ensure the last odd pairing has strict slack. The finite
+checks for \(5\le n\le9\), including the compact correction
+in the length-five last pairing, are in \texttt{rank3global.py}.
+All nontrivial weights in the stated pairing are strictly positive.
+
+For rank five, add \(|011\rangle\langle011|+|100\rangle\langle100|\)
+to the three-site rank-three projection at \(s=1/2\).
+The added pair is invariant under the three-site spin flip and
+does not contribute to odd Pauli layers. The resulting moments
+are \(V=(9/5,3/2,7/10)\).
+At length seven alone use \(s=6/7\) in that rank-five
+projection: its Pauli squares are \(A_0=25\),
+\(A_1=(1+2s)^2+2\), \(A_3=(1-2s)^2\), and
+\(A_2=15-A_1-A_3\). Use the corrected mixture
+\(\tau=(1-5z)/(1-A_3)\).
+For rank seven take on four sites the block diagonal
+rank-three projection at \(s=1/2\) and the diagonal
+projection onto \((0,7,1,6)\) in the other branch.
+The latter is spin-flip invariant, so the rank-seven
+projection has no full-weight part and gives
+\(V=(11/7,27/14,27/14,4/7)\).
+The replay computes the profiles by exact Pauli expansion
+over \(\mathbb Q(\sqrt3)\) and the Walsh transform.
+
+In the rank-five residual use the same descending length
+templates and low triangle as in Theorem~\ref{thm:rank-five-all},
+now with all edge coefficients \(2/5\). For rank seven use the
+same length-seven-and-up templates and six-coordinate low
+bases as in the preceding section, now with all edge
+coefficients \(2/7\).
+There is no compact seed correction in any descending bin,
+so the proof of positive top weights uses only the ordinary
+binomial ratios. The exact low-basis probability checks
+are in \texttt{odd\_global.py}: the finite ranges are
+\(7\le n<100\) and \(34\le n<3000\), respectively.
+For a uniform check at \(n\ge N\) the replay certifies
+\(L<\ln k<U\) from rational exponential series.
+Take \(H=U/(1-U/(2N))\); the exponential series and
+\(j!\ge2^{j-1}\) for \(j\ge1\) give \(nr_g<H\).
+Thus \(\tau\le H^2/N\), and
+\[
+ \binom Nj (L/N)^j\ \le\ \binom njr_g^j
+ \ \le\ H^j/j!.
+\]
+The lower bound uses the monotonicity of
+\(\prod_{i=0}^{j-1}(1-i/n)\).
+The residual tail weights are bounded by the geometric
+majorant of \(H^j/j!\) from \(j=19\), divided by the
+positive lower bound on \(1-\tau\) and the top edge
+coefficient. Finite rational interval elimination completes
+each low-basis mixture with strictly positive probabilities.
+The flat residual and compact quantum coefficients therefore
+produce the exact product. Local depolarization proves all
+smaller equal fidelities; the joint overlap bound excludes
+larger ones.
+\end{proof}
+
+\subsection*{Interior of the full mask fibers and unequal fidelities}
+The distinction between distance totals and the individual masks
+matters for unequal fidelities. We use two elementary observations.
+First, if a finite polytope is invariant under permutations, an
+invariant point in the relative interior of its invariant slice
+is relatively interior in the full polytope. Otherwise average
+a supporting functional over the group. It is unchanged at that
+point and at the average of any relative interior point. It
+therefore gives a nonconstant supporting functional on the
+invariant slice, a contradiction.
+
+Second, the flat rank-six support profiles affinely span the
+whole hyperplane \(\sum_{U\ne0}R_U=5\) in the lengths used here.
+To see this, suppose a weighted sum of mask counts is constant
+on every support. Compare the scores of \(\{x\}\cup T\) and
+\(\{y\}\cup T\) for any five-set \(T\) missing \(x,y\).
+The differences \(f(x\oplus t)-f(y\oplus t)\) sum to zero
+over each such \(T\). Swapping an element of \(T\) forces
+all individual differences to be zero, and varying \(x,y,t\)
+makes \(f\) constant on the nonzero masks.
+For parity-split seeds at fixed positive amplitudes, compare
+\(x,y\) within the same parity class. The difference of scores
+is a positive multiple of the sum of differences in each
+remaining parity group, with possibly different multipliers.
+Swap within either selected group separately. The differences
+are constant within each of the two groups; translation by
+\(x\oplus y\) preserves each group and reverses the signs of
+the differences, so both constants vanish. For \(k=3\)
+choose \(x,y\) in the larger class to allow both swaps.
+Varying \(x,y,t\) now shows \(f\) is constant on each mask
+parity separately. Thus the affine hull is exactly the fiber
+with fixed \(E,O\). The cube sizes in the statements leave
+room for the required swaps.
+
+The constructions above actually give distance-interior points.
+For the all-length rank-six flat construction the positive low
+basis, the positive length-five clearing weight and the
+distinct positive highest-length stages form an affine
+distance simplex. For ranks five and seven the low basis and
+distinct maximum lengths likewise span the parity-constrained
+distance fiber. For rank three use the types indexed by higher
+even lengths, the repeated odd length types with even side
+two, and, for odd \(n\), the single extra type involving the
+full length. These are independent by eliminating their
+unique higher even bins and then the odd bins. All their
+weights are strictly positive, by the estimates used in the
+triangle construction. This applies both to the coherence
+boundary constructions in the earlier sections and to the
+flat residual constructions of Theorem~\ref{thm:odd-saturation}.
+The two observations lift the interior to the full mask fiber.
+
+For the final assertion of Theorem~\ref{thm:odd-saturation},
+keep the compact seed's permutation average fixed. On the
+nearby surface \(\prod_i(1+r_i)=k\), let
+\(z=\prod_i(1-r_i)\) and choose the same quantum mixture rule.
+The remaining mask moments vary continuously and still have
+the two parity totals of the flat split. Interior therefore
+gives a valid mixture there. Below that surface, move all
+\(r_i\) up by a small common amount until equality and apply
+independent local attenuation; joint fidelity excludes the
+other side. The same reasoning without a compact seed extends
+the joint-fidelity rank-six cutoff to a neighborhood of every
+equal point for \(n\ge5\), in both models. The earlier
+four-copy result covers the unrestricted \(n=4\) case.
+No common radius over \(n\) is asserted.
+
+\subsection*{Local parity surfaces and strict quantum advantage}
+For \(k=2m+1\), the diagonal parity templates have
+\[
+ E=m-p,\qquad O=G(p)=2\sqrt{m(m+1)p(1-p)} .
+\]
+At each parity-saturated equal-coherence endpoint (rank three
+for \(n\ge3\), rank five for \(n\ge4\), rank seven for \(n\ge5\)),
+the constructive moments are interior in their two-level
+parity fiber, as just shown. Positivity of the representation
+persists under a small change of \(p\) and of the point within
+the shifting fiber. One can give positive weights to every
+seed initially (subtract a small fraction of the uniform
+average); an affine basis then remains invertible under the
+change and corrects the weights continuously.
+Thus the exact local coherence cutoff for arbitrary unequal
+tuples at these points is \(O\le G(m-E)\), using
+\(E=(\prod_i(1+r_i)+\prod_i(1-r_i))/2-1\) and
+\(O=(\prod_i(1+r_i)-\prod_i(1-r_i))/2\).
+On the boundary use the fiber construction, below it use
+attenuation, and above it use the parity Perron witness with
+even coefficient \(G'(m-E)\) and odd coefficient one.
+Here \(p\in(m/k,1/2)\), so the coefficient is in \((0,1)\).
+
+There is a strict unrestricted quantum advantage at every
+one of these equal-coherence endpoints, including lengths
+not covered by Theorem~\ref{thm:odd-saturation}. To see it,
+write \(y\) for the diagonal endpoint, \(z_*\) for a
+rank-\(k\) compact quantum seed with zero full-weight moment,
+and \(v=G'(p)\). For the diagonal optimal seed, unequal
+parity amplitudes give \(Dp_\varnothing<k\), whereas the
+quantum projector has \(Dp_\varnothing=k\) and
+\(Dp_{[n]}=0\). Since
+\[
+ vE+O=\tfrac D2(1+v)p_\varnothing
+          +\tfrac D2(v-1)p_{[n]}-v ,
+\]
+the quantum seed has strictly larger value.
+This separates witness values, but a product preparation
+also needs all individual moments. For small probability
+\(t>0\) solve the two scalar equations
+\[
+ E(r(t))=(1-t)(m-p(t))+tE(z_*),\qquad
+ O(r(t))=(1-t)G(p(t))+tO(z_*) .
+\]
+The Jacobian is invertible because \(O'(r)+vE'(r)>0\) at
+the equal endpoint. Implicit differentiation gives
+\[
+ r'(0)=
+ \frac{v(E(z_*)-E(y))+O(z_*)-O(y)}{vE'(r)+O'(r)}>0 .
+\]
+The remaining full mask profile approaches \(y\) and has
+exactly the shifted parity totals, so the interior argument
+gives its diagonal decomposition. The mixture realizes an
+equal product strictly above the coherence cutoff.
+This argument does not identify unrestricted cutoffs in the
+small lengths left open by Theorem~\ref{thm:odd-saturation}.
+
 \begin{thebibliography}{99}
 \bibitem{WGsectors} N. Wyderka and O. G\"uhne, \emph{Characterizing quantum states via sector lengths}, J. Phys. A 53, 345302 (2020), \href{https://arxiv.org/abs/1905.06928}{arXiv:1905.06928}.
 \bibitem{ESfull} C. Eltschka and J. Siewert, \emph{Maximum \(N\)-body correlations do not in general imply genuine multipartite entanglement}, Quantum 4, 229 (2020), \href{https://quantum-journal.org/papers/q-2020-02-10-229/}{doi:10.22331/q-2020-02-10-229}.
@@ -3095,6 +3365,8 @@ does not settle the exact unrestricted rank-seven transition.
 \bibitem{YC} Q. Yue and E. Chitambar, \emph{The zero-error entanglement cost is highly non-additive}, J. Math. Phys. 60, 112204 (2019). \href{https://arxiv.org/abs/1808.10516}{arXiv:1808.10516}.
 \bibitem{JRS} N. Johnston, V. Russo and J. Sikora, \emph{Tight bounds for antidistinguishability and circulant sets of pure quantum states}, Quantum 9, 1622 (2025). \href{https://arxiv.org/abs/2311.17047}{arXiv:2311.17047}.
 \bibitem{PBR} M. F. Pusey, J. Barrett and T. Rudolph, \emph{On the reality of the quantum state}, Nature Phys. 8, 475--478 (2012). \href{https://arxiv.org/abs/1111.3328}{arXiv:1111.3328}.
+\bibitem{SWzero} C. Schwemmer et al., Genuine multipartite entanglement without multipartite correlations, Phys. Rev. Lett. 114, 180501 (2015), \href{https://arxiv.org/abs/1410.2367}{arXiv:1410.2367}.
+\bibitem{TranZero} M. C. Tran et al., Genuine \(N\)-partite entanglement without \(N\)-partite correlation functions, Phys. Rev. A 95, 062331 (2017), \href{https://arxiv.org/abs/1704.03385}{arXiv:1704.03385}.
 \end{thebibliography}
 \noindent\textbf{Disclosure.} AI assistance was used to explore and draft the mathematical arguments. The accompanying arithmetic replay is not a formal proof or a Lean verification.
 \end{document}

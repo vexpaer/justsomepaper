@@ -3022,14 +3022,17 @@ theorem ibp_two_step {F W W' : ℝ → ℂ} {a b : ℝ} {Z : ℂ} (hZ : Z ≠ 0)
       -F b + ((Z - W a) * F a - (Z - W b) * F b +
         ∫ t in a..b, (-W' t + (Z - W t) ^ 2) * F t) / Z := by
   have h1 : Z * (∫ t in a..b, F t) - F a = -F b + ∫ t in a..b, (Z - W t) * F t := by
-    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hF
-      (by simpa [neg_mul] using hWF_int.neg)
+    have hnegWF_int : IntervalIntegrable (fun t => -W t * F t) MeasureTheory.volume a b := by
+      have heq : (fun t => -W t * F t) = fun t => (-1 : ℂ) * (W t * F t) := by ext t; ring
+      rw [heq]
+      exact hWF_int.const_mul (-1)
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hF hnegWF_int
     have hmul : ∫ t in a..b, (Z - W t) * F t =
         Z * (∫ t in a..b, F t) + ∫ t in a..b, (-W t * F t) := by
       have heq : (fun t => (Z - W t) * F t) = fun t => Z * F t + (-W t * F t) := by
         ext t; ring
-      rw [heq, intervalIntegral.integral_add (hF_int.const_mul Z)
-        (by simpa [neg_mul] using hWF_int.neg), intervalIntegral.integral_const_mul]
+      rw [heq, intervalIntegral.integral_add (hF_int.const_mul Z) hnegWF_int,
+        intervalIntegral.integral_const_mul]
     rw [hftc] at hmul
     linear_combination -hmul
   have hZW_int : IntervalIntegrable (fun t => (Z - W t) * F t) MeasureTheory.volume a b := by
@@ -3056,7 +3059,6 @@ theorem ibp_two_step {F W W' : ℝ → ℂ} {a b : ℝ} {Z : ℂ} (hZ : Z ≠ 0)
     rw [eq_div_iff hZ]
     linear_combination -hftc2
   rw [h1, hstep2]
-  ring
 
 /-- Norm bound from `ibp_two_step` when `F(a) = 1` and `W(a) = Z` (`thm:t54` Case 2). -/
 theorem ibp_two_step_norm_bound {F W W' : ℝ → ℂ} {a b : ℝ} {Z : ℂ}
@@ -3514,7 +3516,7 @@ theorem H_complex_conj (w : ℂ) :
   change (starRingEnd ℂ) (Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ))) = _
   rw [← Complex.exp_conj]
   congr 1
-  simp [map_sub, map_div₀, map_neg, map_pow, map_mul]
+  simp [map_sub, map_div₀, map_neg, map_pow, map_mul, map_ofNat]
 
 private theorem sin_ge_half_of_mem_Icc {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
     u / 2 ≤ Real.sin u := by
@@ -3579,9 +3581,9 @@ theorem H_complex_sine_lower_bound {x y : ℝ} (hx : 0 ≤ x) (hy1 : (1 / 10 : �
       simp only [Complex.sub_re, Complex.div_ofNat_re, Complex.neg_re, Complex.mul_re,
         Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, pow_two]
     have him : (-(t : ℂ) ^ 2 / 2 - (⟨x, -y⟩ : ℂ) * (t : ℂ)).im = y * t := by
-      simp only [Complex.sub_im, Complex.div_ofNat_im, Complex.neg_im, Complex.mul_im,
-        Complex.ofReal_re, Complex.ofReal_im, mul_zero, zero_mul, add_zero, zero_div,
-        neg_zero, zero_sub, neg_mul, neg_neg]
+      simp only [pow_two, Complex.sub_im, Complex.div_ofNat_im, Complex.neg_im, Complex.mul_im,
+        Complex.ofReal_re, Complex.ofReal_im]
+      ring
     rw [hre, him]
     dsimp [g, f]
     ring
@@ -3665,6 +3667,7 @@ theorem H_complex_sine_lower_bound {x y : ℝ} (hx : 0 ≤ x) (hy1 : (1 / 10 : �
     have hf_ge : f ((2 * k + 1 : ℝ) * Real.pi / y + s) ≤ f ((2 * k : ℝ) * Real.pi / y + s) := by
       dsimp [f]
       refine Real.exp_le_exp.mpr ?_
+      have hs0 : 0 ≤ s := hs.1
       have ha_nn : 0 ≤ (2 * k : ℝ) * Real.pi / y + s := by positivity
       have hstep : 0 ≤ Real.pi / y := by positivity
       have hm_eq : (2 * k + 1 : ℝ) * Real.pi / y + s =

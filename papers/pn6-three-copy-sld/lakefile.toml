@@ -9,4 +9,4 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "PN6"
-roots = ["PN6", "PN6_Three_Copy_SLD", "PN6_Bridge", "PN6_Lift", "PN6_Necessity"]
+roots = ["PN6", "PN6_Three_Copy_SLD", "PN6_Bridge", "PN6_Lift", "PN6_Necessity", "PN6_Model"]

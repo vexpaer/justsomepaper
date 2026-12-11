@@ -140,6 +140,67 @@ theorem trace_saturation_forces_product_gram
     (fun k i => lam * theta k i) v (B * W) hEq
   rw [← hGram, hProduct]
 
+
+/-- Local compression of a product Gram preserves its real-parameter,
+complex-support product decomposition. The map f need not be surjective. -/
+theorem compressed_product_gram_realPart
+    (u : m → p → ℝ) (v : m → s → ℂ) {t : Type*}
+    (f : t → s) (i j : p) (a b : t) :
+    ((productMatrix u v * (productMatrix u v)ᴴ) (i, f a) (j, f b)).re =
+      ∑ k : m, u k i * u k j * (v k (f a) * star (v k (f b))).re := by
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.sum_re,
+    productMatrix]
+  apply Finset.sum_congr rfl
+  intro k _
+  simp [Complex.mul_re, Complex.mul_im, Complex.star_def]
+  ring
+
+/-- A witness negative on a compressed SLD Gram excludes rank-one trace
+saturation whenever it is nonnegative on all compressed product factors.
+The concrete PN6 Choi witness supplies exactly these two conditions. -/
+theorem trace_saturation_excluded_by_witness
+    [DecidableEq c] (B : Matrix (p × s) c ℂ) (W : Matrix c m ℂ)
+    (theta : m → p → ℝ) (v : m → s → ℂ) (d lam : ℝ) (hlam : 0 < lam)
+    (hW : W * Wᴴ = 1)
+    (hTrace : (∑ r : p × s, ((B * Bᴴ) r r).re) =
+      d * lam * (Fintype.card p : ℝ))
+    (hLocal : crossEnergy theta v (B * W) = d * (Fintype.card p : ℝ))
+    {t : Type*} [Fintype t] (f : t → s)
+    (Q : Matrix (p × t) (p × t) ℝ)
+    (hWitness : ∀ (u : p → ℝ) (z : t → ℂ),
+      0 ≤ ∑ r : p × t, ∑ a : p × t,
+        Q r a * (u r.1 * u a.1 * (z r.2 * star (z a.2)).re))
+    (hNegative : (∑ r : p × t, ∑ a : p × t,
+      Q r a * ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re) < 0) :
+    estimatorEnergy theta v ≠ d * (Fintype.card p : ℝ) / lam := by
+  intro hCov
+  have hg := trace_saturation_forces_product_gram B W theta v d lam
+    hlam hW hTrace hLocal hCov
+  rw [hg] at hNegative
+  simp_rw [compressed_product_gram_realPart, Finset.mul_sum] at hNegative
+  have hsum :
+      (∑ r : p × t, ∑ a : p × t, ∑ k : m,
+        Q r a * ((lam * theta k r.1) * (lam * theta k a.1) *
+          (v k (f r.2) * star (v k (f a.2))).re)) =
+      ∑ k : m, ∑ r : p × t, ∑ a : p × t,
+        Q r a * ((lam * theta k r.1) * (lam * theta k a.1) *
+          (v k (f r.2) * star (v k (f a.2))).re) := by
+    calc
+      _ = ∑ r : p × t, ∑ k : m, ∑ a : p × t,
+          Q r a * ((lam * theta k r.1) * (lam * theta k a.1) *
+            (v k (f r.2) * star (v k (f a.2))).re) := by
+        apply Finset.sum_congr rfl
+        intro r _
+        exact Finset.sum_comm
+      _ = _ := Finset.sum_comm
+  rw [hsum] at hNegative
+  have hNonneg : 0 ≤ ∑ k : m, ∑ r : p × t, ∑ a : p × t,
+      Q r a * ((lam * theta k r.1) * (lam * theta k a.1) *
+        (v k (f r.2) * star (v k (f a.2))).re) :=
+    Finset.sum_nonneg fun k _ =>
+      hWitness (fun i => lam * theta k i) (fun a => v k (f a))
+  linarith
+
 end
 
 end PN6ThreeCopySLD.Necessity

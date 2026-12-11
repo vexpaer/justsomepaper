@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**218 research paper directories · 45 independent formalizations · 263 indexed projects**
+**219 research paper directories · 45 independent formalizations · 264 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 150 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 53 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 7 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 8 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -162,7 +162,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Barrientos–Hevia (1996) — 2-equitable wheel conjecture](papers/barrientos-hevia-wheel-2-equitable/) | 🟡 Provisional first complete resolution: for n ≡ 3 (mod 4), W_n is 2-equitable iff n ≠ 3; closed-form labeling for every n ≥ 7 and impossibility for W₃ = K₄. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barrientos-hevia-wheel-2-equitable-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/barrientos-hevia-wheel-2-equitable.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/barrientos-hevia-wheel-2-equitable.yml) Lean 4.36.0, Init-only; six Lean files, 0 sorry; CI replays build, axiom audit, Python checks, and manuscript compilation. | 🐇 **P** |
 | [Somashekara–Veena (2012) — pentagonal sum labeling of cycles](papers/somashekara-veena-pentagonal-sum-cycles/) | 🟡 Provisional first complete classification: $C_n$ admits a pentagonal sum labeling iff $n\not\equiv1\pmod4$ and $n\notin\{3,4,6,10\}$; resolves the cycle open problem recorded in Gallian 28th ed. (2025), §7.30. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/pentagonal-sum-cycles-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pentagonal-sum-cycles-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/pentagonal-sum-cycles-lean.yml) Lean 4.36.0, Init-only; 7 modules / 2,264 lines, 138 declarations; 0 sorry/native_decide/custom axioms; supplied 16/16 build; Python 1,495 checks through $n\le2000$. | 🥚 Pending |
 
-### Combinatorics and discrete mathematics (28)
+### Combinatorics and discrete mathematics (29)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -196,6 +196,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Blecher–Knopfmacher — reservoir bijections](papers/blecher-knopfmacher-reservoirs-bijections/) | Provisional first explicit bijections resolving both DML open questions: Quicksort comparisons ↔ reservoirs, and modified-permutation water cells × {L,R} ↔ wet columns; refined span/position and height/column laws | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/blecher-knopfmacher-reservoirs-bijections-v1.0.0) | [![Blecher–Knopfmacher](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/blecher-knopfmacher-reservoirs-bijections-lean.yml?branch=main&label=Reservoirs)](https://github.com/vexpaer/justsomepaper/actions/workflows/blecher-knopfmacher-reservoirs-bijections-lean.yml) | 🐇 **P** |
 | [MO 516263 — Hodge-isospectral simplicial complexes](papers/mo516263-simplicial-hodge-torsion/) | 🟡 Provisional first affirmative construction: identical unweighted combinatorial Hodge spectra in every degree with distinct integral $H_1$-torsion; includes a $\mathbb{Q}$-acyclic rigidity identity. The supplied Lean formalization is partial; see the scope audit. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo516263-simplicial-hodge-torsion-v1.0.0) | [![MO516263 Lean](https://github.com/vexpaer/justsomepaper/actions/workflows/mo516263-simplicial-hodge-torsion-lean.yml/badge.svg?branch=main)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo516263-simplicial-hodge-torsion-lean.yml) Lean CI checks compilation; Python 5/5 suites passed. | 🐇 **P** |
 
+| [MO 475014 — affine isotropic subspace poset](papers/mo475014-affine-isotropic-poset/) | Provisional first shellability/homotopy-type proof candidate and top-degree V-invariant calculation over F₂; complete F₂[V]-module classification is not established. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo475014-affine-isotropic-poset-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo475014-affine-isotropic-poset-lean.yml?branch=main&label=Lean%20%2B%20CI)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo475014-affine-isotropic-poset-lean.yml) Lean 4.36.0 partial auxiliary/formula formalization; general RAO, shellability, homology and module theorems not encoded. Python 5/5, with finite Betti and n=2 action-rank checks. | Pending |
 ### OEIS and sequence identities (11)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |

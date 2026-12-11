@@ -91,3 +91,16 @@ import PN6
 #print axioms PN6ThreeCopySLD.Model.blockGenerator_commutator_eq_SLD
 #print axioms PN6ThreeCopySLD.Model.blockModel_hasSLD_derivative
 #print axioms PN6ThreeCopySLD.Model.supportState_bornProbability
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.oneCopyBlock_gram_re
+#print axioms PN6ThreeCopySLD.MeasurementBridge.twoCopyBlock_gram_re
+#print axioms PN6ThreeCopySLD.MeasurementBridge.oneCopyBlock_compression
+#print axioms PN6ThreeCopySLD.MeasurementBridge.twoCopyBlock_compression
+#print axioms PN6ThreeCopySLD.MeasurementBridge.oneCopy_finitePOVM_not_saturating
+#print axioms PN6ThreeCopySLD.MeasurementBridge.twoCopy_finitePOVM_not_saturating
+#print axioms PN6ThreeCopySLD.MeasurementBridge.all_copy_finite_measurement_assertions
+#print axioms PN6ThreeCopySLD.MeasurementBridge.pn6_common_factor_finite_measurement
+#print axioms PN6ThreeCopySLD.Model.supportState_positive
+#print axioms PN6ThreeCopySLD.Model.supportState_trace_one
+#print axioms PN6ThreeCopySLD.Model.blockSLD_fisher_eq_partialTrace
+#print axioms PN6ThreeCopySLD.Model.sldTangent_bornDerivative

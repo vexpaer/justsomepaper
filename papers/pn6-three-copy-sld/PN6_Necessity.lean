@@ -13,6 +13,7 @@ derivative identities are separate obligations.
 
 open Matrix
 open scoped BigOperators
+open scoped ComplexOrder
 open scoped MatrixOrder
 
 namespace PN6ThreeCopySLD.Necessity
@@ -220,15 +221,15 @@ theorem gramDifference_posSemidef
       _ = B * (star X * X) * Bᴴ := by rw [hX]
       _ = (X * Bᴴ)ᴴ * (X * Bᴴ) := by
         rw [Matrix.conjTranspose_mul]
-        simp [Matrix.mul_assoc]
+        simp [Matrix.mul_assoc, star_eq_conjTranspose]
   rw [hFactor]
   exact Matrix.posSemidef_conjTranspose_mul_self _
 
-theorem trace_re_eq_sum_diag_re (A : Matrix n n ℂ) :
+theorem trace_re_eq_sum_diag_re {n : Type*} [Fintype n] (A : Matrix n n ℂ) :
     A.trace.re = ∑ i, (A i i).re := by
   simp [Matrix.trace, Complex.re_sum]
 
-theorem posSemidef_eq_zero_of_real_trace_eq_zero [DecidableEq n]
+theorem posSemidef_eq_zero_of_real_trace_eq_zero [Fintype n] [DecidableEq n]
     (A : Matrix n n ℂ) (hA : A.PosSemidef)
     (hTrace : A.trace.re = 0) : A = 0 := by
   have hNonneg : 0 ≤ A.trace := hA.trace_nonneg

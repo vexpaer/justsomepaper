@@ -421,6 +421,7 @@ def threeCopyH20 (i j : Fin 3) (a b : Fin 64) : Int :=
 def threeCopyGram : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ :=
   fun r c => (threeCopyH20 r.1 c.1 r.2 c.2 : ℝ) / 20
 
+set_option trace.profiler true in
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem threeCopyH20_partialTrace :
@@ -634,6 +635,7 @@ def aU (g : AOrbitIndex) (i : Fin 3) : Int :=
 def aV (g : AOrbitIndex) (a : Fin 3) : Int :=
   aSign g.2.2 a * aBaseV g.1 ((a.val + 3 - g.2.1.val) % 3)
 
+set_option trace.profiler true in
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 theorem aOrbitExpanded :
@@ -756,6 +758,7 @@ def bV (g : BOrbitIndex) (a : Fin 9) : Int :=
 -- Split the finite computation by the two parameter indices; this keeps
 -- the individual kernel certificates substantially smaller than a single
 -- decision over all 729 entries.
+set_option trace.profiler true in
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 theorem bOrbitExpanded (i j : Fin 3) :
@@ -842,6 +845,7 @@ def diagonalWeight20 (a : Fin 64) : Int :=
 def sectorZero20 (i j : Fin 3) (a b : Fin 64) : Int :=
   if i = j ∧ a = b then diagonalWeight20 a else 0
 
+set_option trace.profiler true in
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 /-- Entrywise sector assembly checked over integers, before taking square
@@ -1079,6 +1083,7 @@ theorem excitation_copy_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
   simp [copyBlock, Matrix.submatrix, Matrix.kronecker_apply, Matrix.one_apply]
   <;> ring
 
+set_option trace.profiler true in
 /-- The physical three-copy block uses one-complement excitations of the
 same one-copy block C. Its Gram is exactly the already-certified operator. -/
 theorem threeCopySLDBlock_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
@@ -1105,6 +1110,7 @@ theorem threeCopySLDBlock_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
   <;> ring
 
 
+set_option trace.profiler true in
 /-- Unconditional existence of the real finite-dimensional three-copy
 construction with a common one-copy SLD factor. This states the positive
 normalized measurement and the exact local derivative/covariance identities.

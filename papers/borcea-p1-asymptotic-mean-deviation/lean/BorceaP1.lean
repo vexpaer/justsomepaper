@@ -2489,8 +2489,7 @@ theorem H_real_mul_t_sq_integrable (x : ℝ) :
 theorem tendsto_exp_neg_half_sq_sub_zero (x : ℝ) :
     Filter.Tendsto (fun t : ℝ => Real.exp (-t ^ 2 / 2 - x * t)) Filter.atTop (nhds 0) := by
   refine Real.tendsto_exp_atBot.comp ?_
-  refine Filter.tendsto_atBot_mono' Filter.atTop (f := fun t : ℝ => -t) ?_
-    Filter.tendsto_neg_atTop_atBot
+  refine Filter.tendsto_atBot_mono' Filter.atTop ?_ Filter.tendsto_neg_atTop_atBot
   filter_upwards [Filter.eventually_ge_atTop (2 * |x| + 2)] with t ht
   have hx : -x * t ≤ |x| * t := by
     have ht0 : 0 ≤ t := by linarith [abs_nonneg x]
@@ -2507,8 +2506,9 @@ theorem H_real_first_moment (x : ℝ) :
     intro t _
     have harg : HasDerivAt (fun s : ℝ => -s ^ 2 / 2 - x * s) (-t - x) t := by
       have h1 : HasDerivAt (fun s : ℝ => -s ^ 2 / 2) (-t) t := by
-        have hsq := ((hasDerivAt_id t).pow 2).neg.div_const 2
+        have hsq := ((hasDerivAt_pow 2 t).neg).div_const 2
         convert hsq using 1
+        norm_num
         ring
       have h2 : HasDerivAt (fun s : ℝ => x * s) x t := by
         simpa using (hasDerivAt_id t).const_mul x
@@ -2547,15 +2547,15 @@ theorem H_real_second_moment (x : ℝ) :
     intro t _
     have harg : HasDerivAt (fun s : ℝ => -s ^ 2 / 2 - x * s) (-t - x) t := by
       have h1 : HasDerivAt (fun s : ℝ => -s ^ 2 / 2) (-t) t := by
-        have hsq := ((hasDerivAt_id t).pow 2).neg.div_const 2
+        have hsq := ((hasDerivAt_pow 2 t).neg).div_const 2
         convert hsq using 1
+        norm_num
         ring
       have h2 : HasDerivAt (fun s : ℝ => x * s) x t := by
         simpa using (hasDerivAt_id t).const_mul x
       exact h1.sub h2
     have hmul := ((hasDerivAt_id t).neg).mul harg.exp
     convert hmul using 1
-    dsimp [f]
     ring
   have hf_int : MeasureTheory.IntegrableOn f (Set.Ioi 0) := by
     have heq : f = fun t => (t ^ 2 * Real.exp (-t ^ 2 / 2 - x * t) +
@@ -2569,7 +2569,7 @@ theorem H_real_second_moment (x : ℝ) :
     refine squeeze_zero_norm' ?_ hdom
     filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with t ht
     dsimp [F]
-    rw [Real.norm_eq_abs, abs_mul, abs_neg, abs_of_nonneg ht, abs_of_pos (Real.exp_pos _)]
+    rw [abs_mul, abs_neg, abs_of_nonneg ht, abs_of_pos (Real.exp_pos _)]
     have htle : t ≤ Real.exp t := by linarith [Real.add_one_le_exp t]
     calc
       t * Real.exp (-t ^ 2 / 2 - x * t)
@@ -2588,7 +2588,11 @@ theorem H_real_second_moment (x : ℝ) :
     have heq : f = fun t => (t ^ 2 * Real.exp (-t ^ 2 / 2 - x * t) +
         x * (t * Real.exp (-t ^ 2 / 2 - x * t))) - Real.exp (-t ^ 2 / 2 - x * t) := by
       ext t; dsimp [f]; ring
-    rw [heq, MeasureTheory.integral_sub
+    rw [heq]
+    dsimp only
+    rw [MeasureTheory.integral_sub
+      (f := fun t => t ^ 2 * Real.exp (-t ^ 2 / 2 - x * t) + x * (t * Real.exp (-t ^ 2 / 2 - x * t)))
+      (g := fun t => Real.exp (-t ^ 2 / 2 - x * t))
       ((H_real_mul_t_sq_integrable x).add ((H_real_mul_t_integrable x).const_mul x))
       (H_real_integrable x),
       MeasureTheory.integral_add (H_real_mul_t_sq_integrable x)
@@ -2596,7 +2600,8 @@ theorem H_real_second_moment (x : ℝ) :
       MeasureTheory.integral_const_mul]
     rfl
   have hm1 := H_real_first_moment x
-  nlinarith
+  rw [hftc, hm1] at hsplit
+  linarith
 
 theorem H_real_pos (x : ℝ) : 0 < H_real x := by
   unfold H_real
@@ -2640,6 +2645,8 @@ theorem H_real_mills_lower (x : ℝ) :
           c ^ 2 * Real.exp (-t ^ 2 / 2 - x * t) := by ext t; ring
     rw [heq,
       MeasureTheory.integral_add
+        (f := fun t => t ^ 2 * Real.exp (-t ^ 2 / 2 - x * t) - 2 * c * (t * Real.exp (-t ^ 2 / 2 - x * t)))
+        (g := fun t => c ^ 2 * Real.exp (-t ^ 2 / 2 - x * t))
         ((H_real_mul_t_sq_integrable x).sub ((H_real_mul_t_integrable x).const_mul (2 * c)))
         ((H_real_integrable x).const_mul (c ^ 2)),
       MeasureTheory.integral_sub (H_real_mul_t_sq_integrable x)
@@ -2679,14 +2686,18 @@ theorem H_real_reflection (x : ℝ) :
   have hint := integrable_exp_neg_half_sq_sub x
   have hneg : H_real (-x) = ∫ t in Set.Iio (0 : ℝ), Real.exp (-t ^ 2 / 2 - x * t) := by
     unfold H_real
-    have hcomp := MeasureTheory.integral_comp_neg_Ioi (a := (0 : ℝ))
-      (f := fun t : ℝ => Real.exp (-t ^ 2 / 2 - x * t))
-    rw [neg_zero] at hcomp
-    rw [← hcomp]
+    rw [← MeasureTheory.integral_indicator measurableSet_Ioi,
+      ← MeasureTheory.integral_indicator measurableSet_Iio,
+      ← MeasureTheory.integral_comp_neg]
     congr 1
     ext t
-    congr 1
-    ring
+    by_cases ht : 0 < t
+    · have hnt : -t < 0 := neg_lt_zero.mpr ht
+      simp [Set.indicator, ht, hnt]
+      congr 1
+      ring
+    · have hnt : ¬(-t < 0) := by linarith
+      simp [Set.indicator, ht, hnt]
   have hsum : H_real x + H_real (-x) = ∫ t : ℝ, Real.exp (-t ^ 2 / 2 - x * t) := by
     rw [hneg, add_comm]
     unfold H_real
@@ -2718,7 +2729,6 @@ theorem H_complex_ibp_lower {w : ℂ} (hw : 0 ≤ w.re) :
     congr 1
     simp only [Complex.sub_re, Complex.div_ofNat_re, Complex.neg_re, Complex.mul_re,
       Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, pow_two]
-    ring
   have hH_int : MeasureTheory.IntegrableOn
       (fun t : ℝ => Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ))) (Set.Ioi 0) := by
     refine (H_real_integrable w.re).mono' ?_ ?_
@@ -2754,7 +2764,7 @@ theorem H_complex_ibp_lower {w : ℂ} (hw : 0 ≤ w.re) :
     dsimp [f]
     ring
   have hf_int : MeasureTheory.IntegrableOn f (Set.Ioi 0) := by
-    have heq : f = fun t => (t : ℂ) * Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ)) +
+    have heq : f = fun t : ℝ => (t : ℂ) * Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ)) +
         w * Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ)) := by ext t; dsimp [f]; ring
     rw [heq]
     exact ht_int.add (hH_int.const_mul w)
@@ -2769,7 +2779,7 @@ theorem H_complex_ibp_lower {w : ℂ} (hw : 0 ≤ w.re) :
   have hsplit : ∫ t in Set.Ioi (0 : ℝ), f t =
       (∫ t in Set.Ioi (0 : ℝ), (t : ℂ) * Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ))) +
         w * H_complex w := by
-    have heq : f = fun t => (t : ℂ) * Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ)) +
+    have heq : f = fun t : ℝ => (t : ℂ) * Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ)) +
         w * Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ)) := by ext t; dsimp [f]; ring
     rw [heq, MeasureTheory.integral_add ht_int (hH_int.const_mul w),
       MeasureTheory.integral_const_mul]
@@ -2786,6 +2796,7 @@ theorem H_complex_ibp_lower {w : ℂ} (hw : 0 ≤ w.re) :
       _ = ∫ t in Set.Ioi (0 : ℝ), t * Real.exp (-t ^ 2 / 2 - w.re * t) := by
           refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi ?_
           intro t ht
+          dsimp only
           rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.le, hnorm_exp]
       _ = 1 - w.re * H_real w.re := H_real_first_moment w.re
   have htri : ‖(1 : ℂ)‖ ≤ ‖w * H_complex w‖ +
@@ -2809,50 +2820,42 @@ theorem H_complex_tail_bound {z γ : ℂ} {c T : ℝ}
     intro u
     rw [Complex.norm_exp]
     congr 1
+    rw [← Complex.ofReal_pow]
     simp only [Complex.sub_re, Complex.div_ofNat_re, Complex.mul_re, Complex.neg_re,
-      Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, pow_two]
-    ring
+      Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
   have hdom_int : MeasureTheory.IntegrableOn
       (fun u : ℝ => (u / T) * Real.exp (-c * u ^ 2 / 2)) (Set.Ioi T) := by
-    have hbase : MeasureTheory.Integrable (fun u : ℝ => Real.exp (-(c / 2) * u ^ 2)) :=
-      integrable_exp_neg_mul_sq (by linarith)
     have hshift : MeasureTheory.Integrable (fun u : ℝ => Real.exp (-(c / 4) * u ^ 2)) :=
       integrable_exp_neg_mul_sq (by linarith)
     have hdom2 : MeasureTheory.IntegrableOn
-        (fun u : ℝ => (4 / (c * T)) * Real.exp (-(c / 4) * u ^ 2)) (Set.Ioi T) :=
-      (hshift.const_mul (4 / (c * T))).integrableOn
+        (fun u : ℝ => ((1 + 4 / c) / T) * Real.exp (-(c / 4) * u ^ 2)) (Set.Ioi T) :=
+      (hshift.const_mul ((1 + 4 / c) / T)).integrableOn
     refine hdom2.mono' ?_ ?_
     · exact ((continuous_id.div_const T).mul (Real.continuous_exp.comp
         ((continuous_const.mul (continuous_pow 2)).div_const 2))).aestronglyMeasurable
     · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u hu
       have hu0 : 0 < u := lt_trans hT hu
       rw [Real.norm_of_nonneg (mul_nonneg (div_nonneg hu0.le hT.le) (Real.exp_pos _).le)]
+      have h1_le : 1 ≤ Real.exp ((c / 4) * u ^ 2) := Real.one_le_exp (by positivity)
       have hexp_le : (c / 4) * u ^ 2 ≤ Real.exp ((c / 4) * u ^ 2) := by
         linarith [Real.add_one_le_exp ((c / 4) * u ^ 2)]
-      have hu_le : u ≤ (4 / c) * Real.exp ((c / 4) * u ^ 2) := by
-        have h1 : (c / 4) * u ≤ Real.exp ((c / 4) * u ^ 2) := by
-          by_cases hu1 : 1 ≤ u
-          · nlinarith
-          · have h2 : (c / 4) * u ≤ (c / 4) * 1 := by nlinarith
-            have h3 : (c / 4) * u ^ 2 ≥ 0 := by positivity
-            have h4 : 1 ≤ Real.exp ((c / 4) * u ^ 2) := Real.one_le_exp h3
-            -- Wait: if c > 4, (c/4) could exceed 1, so use a simpler bound directly!
-            nlinarith [Real.add_one_le_exp ((c / 4) * u ^ 2)]
-        have hc4 : 0 < c / 4 := by linarith
+      have hu2_le : u ^ 2 ≤ (4 / c) * Real.exp ((c / 4) * u ^ 2) := by
         calc
-          u = (4 / c) * ((c / 4) * u) := by field_simp [hc.ne']
+          u ^ 2 = (4 / c) * ((c / 4) * u ^ 2) := by field_simp [hc.ne']
           _ ≤ (4 / c) * Real.exp ((c / 4) * u ^ 2) :=
-            mul_le_mul_of_nonneg_left h1 (by positivity)
+            mul_le_mul_of_nonneg_left hexp_le (by positivity)
+      have hu_le : u ≤ (1 + 4 / c) * Real.exp ((c / 4) * u ^ 2) := by
+        nlinarith [sq_nonneg (u - 1)]
       calc
         (u / T) * Real.exp (-c * u ^ 2 / 2)
-          ≤ ((4 / c) * Real.exp ((c / 4) * u ^ 2) / T) * Real.exp (-c * u ^ 2 / 2) := by
+          ≤ (((1 + 4 / c) * Real.exp ((c / 4) * u ^ 2)) / T) * Real.exp (-c * u ^ 2 / 2) := by
             exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hu_le hT.le)
               (Real.exp_pos _).le
-        _ = (4 / (c * T)) * Real.exp (-(c / 4) * u ^ 2) := by
+        _ = ((1 + 4 / c) / T) * Real.exp (-(c / 4) * u ^ 2) := by
             rw [mul_div_right_comm, mul_assoc, ← Real.exp_add]
             congr 1
-            · ring
-            · congr 1; ring
+            congr 1
+            ring
   have hnorm_le : ∀ u ∈ Set.Ioi T,
       ‖Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2)‖ ≤
         (u / T) * Real.exp (-c * u ^ 2 / 2) := by
@@ -2871,24 +2874,23 @@ theorem H_complex_tail_bound {z γ : ℂ} {c T : ℝ}
     have hderiv : ∀ u ∈ Set.Ici T, HasDerivAt F ((u / T) * Real.exp (-c * u ^ 2 / 2)) u := by
       intro u _
       have harg : HasDerivAt (fun s : ℝ => -c * s ^ 2 / 2) (-c * u) u := by
-        have h1 := (((hasDerivAt_id u).pow 2).const_mul (-c)).div_const 2
+        have h1 := (((hasDerivAt_pow 2 u).const_mul (-c)).div_const 2)
         convert h1 using 1
+        norm_num
         ring
       have h2 := ((harg.exp).neg).div_const (c * T)
       convert h2 using 1
       field_simp [hc.ne', hT.ne']
-      ring
     have htop : Filter.Tendsto F Filter.atTop (nhds 0) := by
       have hexp0 : Filter.Tendsto (fun u : ℝ => Real.exp (-c * u ^ 2 / 2)) Filter.atTop (nhds 0) := by
         refine Real.tendsto_exp_atBot.comp ?_
-        refine Filter.tendsto_atBot_mono' Filter.atTop (f := fun u : ℝ => -(c / 2) * u) ?_ ?_
-        · filter_upwards [Filter.eventually_ge_atTop (1 : ℝ)] with u hu
-          nlinarith
-        · exact Filter.Tendsto.const_mul_atTop_of_neg (by linarith) Filter.tendsto_id
+        refine Filter.tendsto_atBot_mono' Filter.atTop ?_
+          (Filter.Tendsto.const_mul_atTop_of_neg (by linarith : -(c / 2) < 0) Filter.tendsto_id)
+        filter_upwards [Filter.eventually_ge_atTop (1 : ℝ)] with u hu
+        nlinarith
       simpa [F] using (hexp0.neg).div_const (c * T)
     have hftc := MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto' hderiv hdom_int htop
-    dsimp [F] at hftc
-    linarith
+    simpa [F] using hftc
   have hint_norm : MeasureTheory.IntegrableOn
       (fun u : ℝ => ‖Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2)‖) (Set.Ioi T) := by
     refine hdom_int.mono' ?_ ?_
@@ -2922,7 +2924,6 @@ theorem H_complex_near_zero_bound {w : ℂ} (hw : 0 ≤ w.re) :
         simpa using hof.const_mul (-w)
       have hexp := harg.cexp
       convert hexp using 1
-      ring
     have hcont : ContinuousOn (fun s : ℝ => -w * Complex.exp (-w * (s : ℂ))) (Set.uIcc 0 t) :=
       (continuous_const.mul (Complex.continuous_exp.comp
         (continuous_const.mul Complex.continuous_ofReal))).continuousOn

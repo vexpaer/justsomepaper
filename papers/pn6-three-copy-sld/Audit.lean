@@ -69,3 +69,5 @@ import PN6
 #print axioms PN6ThreeCopySLD.Necessity.trace_saturation_forces_product_gram
 #print axioms PN6ThreeCopySLD.Necessity.compressed_product_gram_realPart
 #print axioms PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.smallerCopy_rankOne_trace_saturation_impossible

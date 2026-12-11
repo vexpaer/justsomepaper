@@ -8,8 +8,6 @@ import WHTensorNorm.HigherPowersAndTransfer
 import WHTensorNorm.StructuredAllCopyAndBarriers
 import WHTensorNorm.SupportFlagsAndAME
 import WHTensorNorm.NineteenthPowerAndGraphRank
-import WHTensorNorm.MixedDimensionProducts
-import WHTensorNorm.MixedRigidity
 
 /-!
 # Unequal-Dimension Three-Factor & Four-Factor Werner–Holevo Norms and Exact PPT Relaxation

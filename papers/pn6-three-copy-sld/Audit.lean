@@ -61,3 +61,11 @@ import PN6
 #print axioms PN6ThreeCopySLD.MeasurementBridge.witnessFunctional_complexProduct_nonneg
 #print axioms PN6ThreeCopySLD.MeasurementBridge.compressed_witness_values
 #print axioms PN6ThreeCopySLD.MeasurementBridge.compressed_smaller_copy_not_separable
+
+#print axioms PN6ThreeCopySLD.Necessity.residual_energy_identity
+#print axioms PN6ThreeCopySLD.Necessity.zero_residual_energy_forces_product
+#print axioms PN6ThreeCopySLD.Necessity.frame_gram
+#print axioms PN6ThreeCopySLD.Necessity.matrixEnergy_eq_gramTrace
+#print axioms PN6ThreeCopySLD.Necessity.trace_saturation_forces_product_gram
+#print axioms PN6ThreeCopySLD.Necessity.compressed_product_gram_realPart
+#print axioms PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness

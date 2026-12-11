@@ -1,0 +1,18 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches:
+      - 'palomar-preflight/oeis-first-batch'
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ae0bcef9c9de7c242a42069f0128d9a01abb5cfb
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: iso326602a01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

@@ -192,3 +192,29 @@ axiom-free) with zero custom axioms, zero `sorryAx`, and zero `Lean.ofReduceBool
 #print axioms IsotropicZeroErrorSchmidt.quantum_rank3_and_rank5_upper_certs
 #print axioms IsotropicZeroErrorSchmidt.quantum_rank3_lower_radical_bracket
 #print axioms IsotropicZeroErrorSchmidt.isotropic_v280_end_to_end_master
+
+-- Theorems thm:rank-six-all & thm:rank-seven-all (v2.9.0)
+#print axioms IsotropicZeroErrorSchmidt.walsh_parity_total_identities
+#print axioms IsotropicZeroErrorSchmidt.flat6_descending_ratio_lt_one
+#print axioms IsotropicZeroErrorSchmidt.coh6_n4_witness_strictly_increasing
+#print axioms IsotropicZeroErrorSchmidt.rank7_parity_root_existence_algebra
+#print axioms IsotropicZeroErrorSchmidt.rank7_parity_witness_eigenvalue
+#print axioms IsotropicZeroErrorSchmidt.rank7_n4_witness_strictly_increasing
+#print axioms IsotropicZeroErrorSchmidt.flat6_seeds_and_templates_verified
+#print axioms IsotropicZeroErrorSchmidt.flat6_asymptotic_constants_verified
+#print axioms IsotropicZeroErrorSchmidt.flat6_n4_quantum_and_heterogeneous_verified
+#print axioms IsotropicZeroErrorSchmidt.coh6_n4_certificate_verified
+#print axioms IsotropicZeroErrorSchmidt.rank7_templates_and_constants_verified
+#print axioms IsotropicZeroErrorSchmidt.rank_six_seven_v290_master
+
+-- Theorem thm:odd-saturation & Unified v2.10.0 Master (v2.10.0)
+#print axioms IsotropicZeroErrorSchmidt.odd_rank_residual_parity_totals
+#print axioms IsotropicZeroErrorSchmidt.rank3_analytic_n_ge_10_slack
+#print axioms IsotropicZeroErrorSchmidt.parity_split_constant_diff_zero
+#print axioms IsotropicZeroErrorSchmidt.witness_linear_functional_walsh_identity
+#print axioms IsotropicZeroErrorSchmidt.strict_quantum_advantage_witness_gap
+#print axioms IsotropicZeroErrorSchmidt.rank3_global_certs_verified
+#print axioms IsotropicZeroErrorSchmidt.odd_rank5_and_rank7_projectors_verified
+#print axioms IsotropicZeroErrorSchmidt.odd_rank5_and_rank7_uniform_constants_verified
+#print axioms IsotropicZeroErrorSchmidt.odd_rank_saturation_v2100_master
+#print axioms IsotropicZeroErrorSchmidt.isotropic_v2100_end_to_end_master

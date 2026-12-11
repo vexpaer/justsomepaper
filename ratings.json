@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "policy_version": "1.3",
-  "assessment_date": "2026-12-11",
-  "assessment_note": "255 graded entries; 5 Pending. 260 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_date": "2026-12-12",
+  "assessment_note": "255 graded entries; 6 Pending. 261 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -24,7 +24,7 @@
     "P": 150,
     "D": 53,
     "T": 11,
-    "Pending": 5
+    "Pending": 6
   },
   "projects": {
     "papers/canonical-stiefel-injectivity-radius": {
@@ -7148,6 +7148,29 @@
       ],
       "assessment_date": "2026-12-11",
       "assessment_scope": "Purely analytic asymptotic proof for all n >= N_0 (plus endpoints a in {0, 1} and 2 <= n <= 5); finite degrees 6 <= n < N_0 remain open for lambda in [1, 2). Not formalized in Lean 4 (未形式化); standalone Python/SymPy audit passes 7/7."
+    },
+    "formalizations/mo266447-azumaya-derived-pushforward": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "mathematical_novelty": null,
+        "technical_depth": null,
+        "formalization_completeness": null,
+        "reproducibility": null,
+        "research_impact": null,
+        "presentation_quality": null
+      },
+      "basis": "Mathematical priority is not first: Elagin–Lunts (2020), Proposition 2.19, and Karmazyn–Kuznetsov–Shinder (2019), §4.4, predate the manuscript's principal perfectness claims; the separability direct-summand argument is also prior. Lean priority is provisional for the exact Init-only generic separability-retract/matrix/dual-number package; it is not a formalization of the full manuscript.",
+      "evidence": [
+        "https://mathoverflow.net/questions/266447/restriction-of-scalars-from-an-azumaya-algebra-and-preservation-of-perfect-compact-objects-of-the-derived-categories",
+        "https://arxiv.org/abs/1901.09461",
+        "https://arxiv.org/abs/1809.10628",
+        "https://mathoverflow.net/questions/25572/when-is-a-module-over-an-azumaya-algebra-locally-free",
+        "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Algebra/Azumaya/Defs.lean",
+        "https://github.com/search?q=MO266447&type=code"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Pending — no six-dimension O.W.L. score assigned; Lean priority is provisional and the formalization is explicitly scope-limited."
     }
   }
 }

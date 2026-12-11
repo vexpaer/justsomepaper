@@ -462,3 +462,11 @@ The supplied Lean document reports Lean 4.36.0, 16 theorems, zero `sorry`, zero 
 
 
 - [MO 434128 — derived subgroups of 2-adic principal congruence subgroups of SL₂(Z₂)](papers/mo434128-derived-2adic-sl2/PRIORITY.md): mathematics 🟡 provisional first complete classification for all r≥1; the MathOverflow detail page has no posted answer and targeted literature searches found no equivalent formula. Lean 🟡 provisional first end-to-end formalization of the subgroup equalities; the index and abelianization arguments remain manuscript-level, not Lean theorems.
+
+
+### MO 266447 — Azumaya derived pushforward (2026-12-12)
+
+- **Mathematical priority: ❌ not first.** Elagin–Lunts, [Proposition 2.19](https://arxiv.org/abs/1901.09461), already gives the smooth/compact dg-algebra perfectness criterion. Karmazyn–Kuznetsov–Shinder, [§4.4](https://arxiv.org/abs/1809.10628), states the Azumaya-sheaf version. The [2010 MathOverflow 25572 answer](https://mathoverflow.net/questions/25572/when-is-a-module-over-an-azumaya-algebra-locally-free) already uses the separability-idempotent direct-summand argument. The manuscript is therefore not admitted to `papers/`.
+- **Lean priority: 🟡 provisional.** Targeted GitHub and Mathlib searches found no equivalent public formalization of this exact generic chain-complex separability retract. Mathlib already contains Azumaya/separability definitions. The imported Init-only project formalizes the retract, matrix-algebra identities, and selected dual-number obstruction lemmas; it does not formalize the complete manuscript, derived-category theorem, Hom–Tensor criterion, geometric compactness argument, or full Frobenius-pairing isomorphism.
+- **Verification:** supplied README reports Lean 4.36.0 `lake build` 12/12 with zero `sorry`/custom axioms/warnings; accepted under the intake rule. Python verifier passed 5/5. Repository CI replays both.
+- **Repository:** [`formalizations/mo266447-azumaya-derived-pushforward/`](https://github.com/vexpaer/justsomepaper/tree/main/formalizations/mo266447-azumaya-derived-pushforward/); [workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/mo266447-azumaya-derived-pushforward-lean.yml); [release](https://github.com/vexpaer/justsomepaper/releases/tag/mo266447-azumaya-derived-pushforward-v1.0.0).

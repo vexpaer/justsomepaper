@@ -421,6 +421,8 @@ Previously established mathematical results with independently developed Lean 4 
 
 | [B19 — BCC/FCC lattice arithmetic (Lean-only)](formalizations/b19-lattice-arithmetic/) | Standard lattice facts; 🟡 provisional first Lean formalization of this exact integer-certificate package. Does not solve B19; SSB and BCC ground-state order remain open. | CI-triggered b19-lattice-arithmetic-v1.0.0 | [![B19](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/b19-lattice-arithmetic-lean.yml?branch=main&label=B19)](https://github.com/vexpaer/justsomepaper/actions/workflows/b19-lattice-arithmetic-lean.yml) | 🧌 **T** |
 
+| [MO 266447 — Azumaya derived pushforward (scoped)](formalizations/mo266447-azumaya-derived-pushforward/) | Prior mathematics: Elagin–Lunts (2020), Proposition 2.19; Karmazyn–Kuznetsov–Shinder (2019), §4.4; the separability-idempotent argument predates the manuscript (MO 25572, 2010). 🟡 Provisional first Lean artifact for this exact separability-retract/matrix/dual-number package; not a full formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo266447-azumaya-derived-pushforward-v1.0.0) | [CI + automatic release](https://github.com/vexpaer/justsomepaper/actions/workflows/mo266447-azumaya-derived-pushforward-lean.yml) | 🥚 Pending |
+
 ## Ongoing research
 
 - [F19 general pure-state research and historical snapshots](research/f19/): unfinished; excluded from the paper-specific release archive.

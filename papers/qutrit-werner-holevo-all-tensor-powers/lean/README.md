@@ -2,7 +2,7 @@
 
 [![Lean 4.33.1 CI](https://github.com/vexpaer/justsomepaper/actions/workflows/qutrit-werner-holevo-all-tensor-powers-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/qutrit-werner-holevo-all-tensor-powers-lean.yml)
 
-Pure **Lean 4.33.1** (`leanprover/lean4:v4.33.1`) end-to-end formalization — **zero Mathlib**, **zero external dependencies**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `unsafe`**, **zero custom axioms**, and **zero compiler warnings** — covering the complete algebraic, representation-theoretic, and operational proof chain (Sections 1–5) of `../paper.tex` and `../verify.py`.
+Pure **Lean 4.33.1** (`leanprover/lean4:v4.33.1`) algebraic/model formalization and conditional integration theorem — **zero Mathlib**, **zero external dependencies**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `unsafe`**, **zero custom axioms**, and **zero compiler warnings** — covering selected algebraic, representation-theoretic and ordered-field model statements of `../paper.tex` and `../verify.py`.
 
 ## Build & Verification Summary
 
@@ -50,3 +50,5 @@ lake clean && lake build && lake env lean Audit.lean
 | §§1–5 Master End-to-End Integration | `EndToEnd.qutrit_wh_end_to_end_master` |
 
 *Scope note*: Purely analytic/topological ingredients from classical functional analysis and quantum information theory (Banach's symmetric tensor theorem, Haar integration / Schur orthogonality on `SU(3)`, compactness / quantum de Finetti limit extraction) remain in `../paper.tex` and supply the exact hypotheses consumed by `EndToEnd.qutrit_wh_end_to_end_master`.
+
+**Semantic boundary (publication audit, 2026-12-11):** the master theorem is quantified over an abstract `t2 : Nat → K`, not defined as the supremum over complex tensors. It assumes `hsuper`, `hparity`, `hgate`, and `hsep_lim`. The separable Gram model uses real/ordered-field matrices of the form `Mᵀ M ⊗ Nᵀ N`; it is not the full complex Hermitian state space. The third-moment endpoint theorem also takes its centered cubic bound as a hypothesis. Consequently these results are kernel-verified statements with meaningful algebraic coverage, not a complete kernel-checked proof of the original analytic main theorem. The manuscript provides the remaining analytic arguments. The module names containing `EndToEnd` are historical identifiers, not a completeness certification.

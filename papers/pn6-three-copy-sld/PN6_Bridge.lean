@@ -1283,7 +1283,7 @@ theorem smallerCopy_rankOne_trace_saturation_impossible
     (B : Matrix (Fin 3 × s) c ℂ) (W : Matrix c (Fin M) ℂ)
     (theta : Fin M → Fin 3 → ℝ) (v : Fin M → s → ℂ)
     (d lam : ℝ) (hlam : 0 < lam)
-    (hW : W * Wᴴ = 1)
+    (hContract : (1 - W * Wᴴ).PosSemidef)
     (hTrace : (∑ r : Fin 3 × s, ((B * Bᴴ) r r).re) =
       d * lam * (Fintype.card (Fin 3) : ℝ))
     (hLocal : Necessity.crossEnergy theta v (B * W) =
@@ -1299,8 +1299,8 @@ theorem smallerCopy_rankOne_trace_saturation_impossible
     Necessity.estimatorEnergy theta v ≠ d * (Fintype.card (Fin 3) : ℝ) / lam := by
   let Q : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ :=
     fun r a => (compressedW r a : ℝ)
-  apply Necessity.trace_saturation_excluded_by_witness B W theta v d lam
-    hlam hW hTrace hLocal f Q
+  apply Necessity.trace_saturation_excluded_by_witness_of_contraction B W theta v d lam
+    hlam hContract hTrace hLocal f Q
   · intro u z
     exact witnessFunctional_complexProduct_nonneg u z
   · change witnessFunctional (fun r a =>

@@ -4003,7 +4003,6 @@ private theorem integrable_poly_exp_neg_mul_sq {a b : ℝ} (ha : 0 < a) (k : ℕ
       have hne : Real.sqrt (a / 2) ≠ 0 := hpos.ne'
       rw [sub_sq, mul_pow, div_pow, mul_pow, hs]
       field_simp [hne, ha.ne']
-      ring
     linarith
   -- Dominate `|t|^k * exp(-(a/4) * t^2)` by a constant using `(a/4 * t^2)^k / k! ≤ exp((a/4) * t^2)`
   let C : ℝ := Real.exp (b ^ 2 / (2 * a)) * (1 + (k.factorial : ℝ) * (4 / a) ^ k)
@@ -4066,7 +4065,12 @@ private theorem const_of_hasDerivAt_zero_Icc {f : ℝ → ℂ} {a b : ℝ} (hab 
   have hre : (f b).re = (f a).re := by
     have hd : ∀ t ∈ Set.Icc a b, HasDerivAt (fun s => (f s).re) 0 t := by
       intro t ht
-      simpa using Complex.reCLM.hasFDerivAt.comp_hasDerivAt t (hf t ht)
+      rw [hasDerivAt_iff_tendsto_slope_zero]
+      have h0 := hasDerivAt_iff_tendsto_slope_zero.mp (hf t ht)
+      have hre0 := (Complex.continuous_re.tendsto 0).comp h0
+      rw [Complex.zero_re] at hre0
+      refine hre0.congr fun h => ?_
+      simp [Function.comp, smul_eq_mul, Complex.real_smul]
     have hcont : ContinuousOn (fun s => (f s).re) (Set.Icc a b) :=
       fun t ht => (hd t ht).continuousAt.continuousWithinAt
     have hdiff : DifferentiableOn ℝ (fun s => (f s).re) (interior (Set.Icc a b)) :=
@@ -4081,7 +4085,12 @@ private theorem const_of_hasDerivAt_zero_Icc {f : ℝ → ℂ} {a b : ℝ} (hab 
   have him : (f b).im = (f a).im := by
     have hd : ∀ t ∈ Set.Icc a b, HasDerivAt (fun s => (f s).im) 0 t := by
       intro t ht
-      simpa using Complex.imCLM.hasFDerivAt.comp_hasDerivAt t (hf t ht)
+      rw [hasDerivAt_iff_tendsto_slope_zero]
+      have h0 := hasDerivAt_iff_tendsto_slope_zero.mp (hf t ht)
+      have him0 := (Complex.continuous_im.tendsto 0).comp h0
+      rw [Complex.zero_im] at him0
+      refine him0.congr fun h => ?_
+      simp [Function.comp, smul_eq_mul, Complex.real_smul]
     have hcont : ContinuousOn (fun s => (f s).im) (Set.Icc a b) :=
       fun t ht => (hd t ht).continuousAt.continuousWithinAt
     have hdiff : DifferentiableOn ℝ (fun s => (f s).im) (interior (Set.Icc a b)) :=
@@ -4373,7 +4382,6 @@ theorem H_complex_reflection (w : ℂ) :
   dsimp [G] at hG_eq
   rw [hw_eta] at hG_eq
   have hmul := congrArg (fun z => Complex.exp (w ^ 2 / 2) * z) hG_eq
-  dsimp at hmul
   have hcancel : Complex.exp (w ^ 2 / 2) * Complex.exp (-w ^ 2 / 2) = 1 := by
     rw [← Complex.exp_add]
     have : w ^ 2 / 2 + -w ^ 2 / 2 = 0 := by ring
@@ -4452,7 +4460,7 @@ theorem H_complex_left_half_plane_lower {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y
     have hdom_int : MeasureTheory.IntegrableOn
         (fun t : ℝ => (‖w‖ * Real.exp (144 / 10000 : ℝ)) * (t * Real.exp (-(1 / 4 : ℝ) * t ^ 2)))
         (Set.Ioi 0) := by
-      have h1 := (integrable_poly_exp_neg_mul_sq (a := 1 / 4) (b := 0) (by norm_num) 1).integrableOn
+      have h1 := (integrable_poly_exp_neg_mul_sq (a := 1 / 4) (b := 0) (by norm_num) 1).integrableOn (s := Set.Ioi 0)
       have h2 : MeasureTheory.IntegrableOn (fun t : ℝ => t * Real.exp (-(1 / 4 : ℝ) * t ^ 2)) (Set.Ioi 0) := by
         refine h1.congr_fun (fun t ht => ?_) measurableSet_Ioi
         simp [abs_of_pos ht]
@@ -4682,9 +4690,20 @@ theorem H_complex_left_half_plane_lower {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y
               exact mul_nonpos_of_nonpos_of_nonneg hneg (Real.exp_pos _).le
           exact hanti Set.left_mem_Ici (Set.mem_Ici.mpr hy2_gt.le) hy2_gt.le
         have htaylor : (10428 / 1000 : ℝ) < Real.exp ((3744 / 10000 : ℝ) * (627 / 100 : ℝ)) := by
-          have h := Real.sum_le_exp_of_nonneg (show (0 : ℝ) ≤ (3744 / 10000 : ℝ) * (627 / 100 : ℝ) by norm_num) 8
-          norm_num [Finset.sum_range_succ, Nat.factorial] at h
-          linarith
+          have he1 : (271828 / 100000 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_d9]
+          have he2 : (7389 / 1000 : ℝ) < Real.exp 2 := by
+            have hpow : Real.exp 2 = Real.exp 1 ^ 2 := by
+              rw [← Real.exp_nat_mul]; congr 1; norm_num
+            rw [hpow]
+            nlinarith [Real.exp_pos (1 : ℝ)]
+          have he_rem : (1414 / 1000 : ℝ) < Real.exp (347 / 1000 : ℝ) := by
+            have h := Real.sum_le_exp_of_nonneg (show (0 : ℝ) ≤ 347 / 1000 by norm_num) 4
+            norm_num [Finset.sum_range_succ, Nat.factorial] at h
+            linarith
+          have hle : Real.exp (2 + 347 / 1000 : ℝ) ≤ Real.exp ((3744 / 10000 : ℝ) * (627 / 100 : ℝ)) :=
+            Real.exp_le_exp.mpr (by norm_num)
+          rw [Real.exp_add] at hle
+          nlinarith [Real.exp_pos (2 : ℝ), Real.exp_pos (347 / 1000 : ℝ)]
         have hsqrt_lt : Real.sqrt (2 * Real.pi) < 2507 / 1000 := by
           rw [Real.sqrt_lt' (by norm_num)]
           linarith
@@ -4723,6 +4742,7 @@ theorem H_complex_left_half_plane_lower {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y
       linarith
 
 /-- Lemma `lem:gaussian` (contour rotation via ray homotopy):\n    for `c² = γ` with `c.re > 0` and `|c.im| < c.re`,\n    `c * ∫₀^∞ exp(-z u - γ u² / 2) du = H_complex (z / c)`. -/
+set_option maxHeartbeats 800000 in
 theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < c.re)
     (hcim : |c.im| < c.re) :
     c * ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2) =
@@ -4740,7 +4760,11 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
     have hsq : (a θ ^ 2).re = (a θ).re ^ 2 - (a θ).im ^ 2 := by
       rw [pow_two, Complex.mul_re]; ring
     rw [hsq, hare, haim]
-    have h1 : 0 < (1 - θ) + θ * c.re := by nlinarith [hθ.1, hθ.2, hcre]
+    have h1 : 0 < (1 - θ) + θ * c.re := by
+      by_cases hθ0 : θ = 0
+      · subst hθ0; norm_num
+      · have hθpos : 0 < θ := lt_of_le_of_ne hθ.1 (Ne.symm hθ0)
+        nlinarith [hθ.2, mul_pos hθpos hcre]
     have h2 : |θ * c.im| < (1 - θ) + θ * c.re := by
       rw [abs_mul, abs_of_nonneg hθ.1]
       by_cases hθ0 : θ = 0
@@ -4783,7 +4807,7 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
           (continuous_const.mul (continuous_const.mul Complex.continuous_ofReal))))).aestronglyMeasurable
     · dsimp [F]
       rw [norm_mul, hnorm_exp_a]
-      exact le_of_eq (by congr 1; congr 1; ring)
+      apply le_of_eq; congr 1; congr 1; ring
   have hJ_deriv : ∀ θ₀ ∈ Set.Icc (0 : ℝ) 1, HasDerivAt J 0 θ₀ := by
     intro θ₀ hθ₀
     let m₀ : ℝ := (a θ₀ ^ 2).re / 2

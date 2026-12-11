@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           unzip -q 'Round112_LiuZhang_mK3_Harmonious.zip' -d source
           cd source/Round112_LiuZhang_mK3_Harmonious
-          if grep -RInE '\\b(sorry|admit|axiom|native_decide)\\b' --include='*.lean' .; then exit 1; fi
+          if grep -RInE '\b(sorry|admit|axiom|native_decide)\b' --include='*.lean' .; then exit 1; fi
           lake build
           lake env lean Round112_mK3_Harmonious.lean | tee ../../lean-axioms.txt
           grep -F '[propext, Classical.choice, Quot.sound]' ../../lean-axioms.txt

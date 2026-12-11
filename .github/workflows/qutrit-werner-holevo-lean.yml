@@ -1002,7 +1002,7 @@ jobs:
   development-full:
     if: github.ref_name == 'qutrit-werner-holevo-lean' && github.event_name == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 300
     concurrency:
       group: qutrit-werner-holevo-development-full
       cancel-in-progress: true

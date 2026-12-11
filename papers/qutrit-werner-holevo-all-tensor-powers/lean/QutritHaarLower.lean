@@ -69,7 +69,7 @@ theorem adjBilin_basis (v : AdjPair → ℝ) (i j : Fin 8) :
     adjBilin v (orthoHerm i) (orthoHerm j)=(v (i,j):ℂ) := by
   rw [adjBilin_apply]
   simp only [Fintype.sum_prod_type,adjCoord_basis]
-  simp [mul_ite,ite_mul]
+  simp [mul_ite]
 
 theorem adjRep2_entry (U : U3) (p q : AdjPair) :
     adjRep2 U p q=adjRep U p.1 q.1*adjRep U p.2 q.2 := rfl
@@ -88,11 +88,16 @@ theorem adjBilin_invariant (v : AdjPair → ℝ) (hv : RepFixed adjRep2 v) :
       (adjRep2 U p q:ℂ)*(v p:ℂ)*adjCoord q.1 A*adjCoord q.2 B := by
       apply Finset.sum_congr rfl
       intro p _
-      simp only [Finset.mul_sum,Finset.sum_mul,Fintype.sum_prod_type,adjRep2_entry,Complex.ofReal_mul]
+      rw [Fintype.sum_prod_type]
+      rw [show (v p : ℂ) * (∑ a : Fin 8, (adjRep U p.1 a : ℂ) * adjCoord a A) =
+          ∑ a : Fin 8, (v p : ℂ) * ((adjRep U p.1 a : ℂ) * adjCoord a A) from Finset.mul_sum ..]
+      rw [Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro i _
+      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro j _
+      simp only [adjRep2_entry, Complex.ofReal_mul]
       ring
     _ = ∑ q : AdjPair,∑ p : AdjPair,
       (adjRep2 U p q:ℂ)*(v p:ℂ)*adjCoord q.1 A*adjCoord q.2 B := Finset.sum_comm

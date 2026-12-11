@@ -28,7 +28,7 @@ theorem traceCycle_cross :
   simp only [dotProduct,Fintype.sum_prod_type]
   exact normTrace_cross_total
 
-theorem repFixed_scale {G ι : Type*} [Group G] [Fintype ι]
+theorem repFixed_scale {G ι : Type*} [Group G] [Fintype ι] [DecidableEq ι]
     (ρ : G →* Matrix ι ι ℝ) (v : ι → ℝ) (hv : RepFixed ρ v) (r : ℝ) :
     RepFixed ρ (fun i => r*v i) := by
   intro g
@@ -59,7 +59,7 @@ theorem traceD_unit : traceD ⬝ᵥ traceD=1 := by
   have h : (traceD ⬝ᵥ traceD)=
       (traceCycleRe ⬝ᵥ traceCycleRe)/(Real.sqrt (20/3))^2 := by
     unfold dotProduct traceD
-    simp only [div_eq_mul_inv,← Finset.sum_mul,mul_inv_rev,pow_two]
+    simp only [div_eq_mul_inv,Finset.sum_mul,mul_inv_rev,pow_two]
     apply Finset.sum_congr rfl
     intro p _
     ring
@@ -70,7 +70,7 @@ theorem traceF_unit : traceF ⬝ᵥ traceF=1 := by
   have h : (traceF ⬝ᵥ traceF)=
       (traceCycleIm ⬝ᵥ traceCycleIm)/(Real.sqrt 12)^2 := by
     unfold dotProduct traceF
-    simp only [div_eq_mul_inv,← Finset.sum_mul,mul_inv_rev,pow_two]
+    simp only [div_eq_mul_inv,Finset.sum_mul,mul_inv_rev,pow_two]
     apply Finset.sum_congr rfl
     intro p _
     ring
@@ -95,7 +95,6 @@ theorem adjRep3_fixed_span_normalized (v : AdjTriple → ℝ) (hv : RepFixed adj
   rw [h p]
   unfold traceD traceF
   field_simp [show Real.sqrt (20/3)≠0 by positivity,show Real.sqrt 12≠0 by positivity]
-  <;> ring
 
 /-- Exact, normalized third Haar moment of the genuine real adjoint
 representation of U(3). All fixed-space, invariance and normalization
@@ -132,7 +131,27 @@ theorem adjTest_third_moment (H : Matrix (Fin 8) (Fin 8) ℝ) :
     funext U
     unfold adjTest
     rw [pow_succ,pow_two]
-    simp only [Finset.sum_mul,Finset.mul_sum,Fintype.sum_prod_type,adjRep3_entry,K]
+    simp only [Fintype.sum_prod_type,adjRep3_entry,K]
+    have hmul :
+        (∑ i : Fin 8, ∑ a : Fin 8, H i a * adjRep U i a) *
+          (∑ j : Fin 8, ∑ b : Fin 8, H j b * adjRep U j b) *
+          (∑ k : Fin 8, ∑ c : Fin 8, H k c * adjRep U k c) =
+        ∑ i : Fin 8, ∑ a : Fin 8, ∑ j : Fin 8, ∑ b : Fin 8, ∑ k : Fin 8, ∑ c : Fin 8,
+          (H i a * adjRep U i a) * (H j b * adjRep U j b) * (H k c * adjRep U k c) := by
+      rw [Finset.sum_mul, Finset.sum_mul]
+      apply Finset.sum_congr rfl; intro i _
+      rw [Finset.sum_mul, Finset.sum_mul]
+      apply Finset.sum_congr rfl; intro a _
+      conv_lhs => arg 1; rw [Finset.mul_sum]
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl; intro j _
+      conv_lhs => arg 1; rw [Finset.mul_sum]
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl; intro b _
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro k _
+      rw [Finset.mul_sum]
+    rw [hmul]
     -- reorder six independent finite sums into row triple and column triple
     let F := fun i a j b k c : Fin 8 =>
       H i a*H j b*H k c*(adjRep U i a*(adjRep U j b*adjRep U k c))

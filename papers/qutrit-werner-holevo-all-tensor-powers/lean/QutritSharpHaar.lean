@@ -119,7 +119,7 @@ noncomputable def frameCubicWeights (E : HermFrame) : MomTensor :=
 /-- Homogeneous sharp cubic weight inequality, without assuming the
 coefficient vector is nonzero or normalized. -/
 theorem rotated_frame_sharp_homogeneous (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1)
-    (s : MomVec) (hs : ∀ i,0≤s i) :
+    (s : MomVec) (hs : ∀ i, 0 ≤ s i) :
     momTri (frameCubicWeights (rotatedHermFrame O hO hO')) s s s≤
       (∑ i : Fin 8,s i^2)*Real.sqrt (∑ i : Fin 8,s i^2)/(4*Real.sqrt 8) := by
   let d := ∑ i : Fin 8,s i^2
@@ -128,7 +128,7 @@ theorem rotated_frame_sharp_homogeneous (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*
   · have hz : s=0 := by
       funext i
       have hi := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg (s i))).mp h i (Finset.mem_univ i)
-      exact pow_eq_zero hi
+      nlinarith only [hi, sq_nonneg (s i)]
     simp [hz,momTri]
   · have hp : 0<d := lt_of_le_of_ne hd (Ne.symm h)
     let r := Real.sqrt d
@@ -196,7 +196,7 @@ theorem adjTest_sharp_third (H : R8Matrix) :
     apply Finset.sum_congr rfl
     intro k _
     ring
-  simp only [div_eq_mul_inv,← Finset.sum_mul,Finset.sum_add_distrib]
+  conv_lhs => simp only [div_eq_mul_inv,← Finset.sum_mul,Finset.sum_add_distrib]
   rw [hsums EL,hsums ER,frobSq_svd H L R s hL hR hH]
   have hBL := rotated_frame_sharp_homogeneous L hL hL' s hs
   have hBR := rotated_frame_sharp_homogeneous R hR hR' s hs
@@ -204,6 +204,13 @@ theorem adjTest_sharp_third (H : R8Matrix) :
   change momTri (frameCubicWeights ER) s s s≤_ at hBR
   have hd : 0≤∑ i : Fin 8,s i^2 := Finset.sum_nonneg (fun i _ => sq_nonneg _)
   rw [Real.sqrt_div hd (8:ℝ)]
-  linarith only [hBL,hBR]
+  calc
+    (momTri (frameCubicWeights EL) s s s + momTri (frameCubicWeights ER) s s s) * (2 : ℝ)⁻¹
+      ≤ ((∑ i : Fin 8, s i ^ 2) * Real.sqrt (∑ i : Fin 8, s i ^ 2) / (4 * Real.sqrt 8) +
+          (∑ i : Fin 8, s i ^ 2) * Real.sqrt (∑ i : Fin 8, s i ^ 2) / (4 * Real.sqrt 8)) * (2 : ℝ)⁻¹ := by
+        linarith only [hBL, hBR]
+    _ = 2 * ((∑ i : Fin 8, s i ^ 2) / 8) * (Real.sqrt (∑ i : Fin 8, s i ^ 2) / Real.sqrt 8) := by
+        simp only [div_eq_mul_inv, mul_inv_rev]
+        ring
 
 end QutritWernerHolevo

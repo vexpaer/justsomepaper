@@ -60,7 +60,12 @@ theorem rotateHerm_reconstruct (O : R8Matrix) (hO : O*Oᵀ=1)
   symm
   calc
     _ = ∑ i : Fin 8,∑ a : Fin 8,∑ b : Fin 8,F i a b := by
-      simp only [Finset.sum_mul,Finset.mul_sum,F]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.mul_sum]
     _ = ∑ a : Fin 8,∑ b : Fin 8,∑ i : Fin 8,F i a b := by
       calc
         _ = ∑ a : Fin 8,∑ i : Fin 8,∑ b : Fin 8,F i a b := Finset.sum_comm
@@ -98,14 +103,19 @@ theorem rotateHerm_trace_triple (O : R8Matrix) (i j k : Fin 8) :
       ∑ a : Fin 8,∑ b : Fin 8,∑ c : Fin 8,
         (O a i:ℂ)*(O b j:ℂ)*(O c k:ℂ)*
           Matrix.trace (orthoHerm a*orthoHerm b*orthoHerm c) := by
-  simp only [rotateHerm,Matrix.sum_mul,Matrix.mul_sum,Matrix.trace_sum,Matrix.smul_mul,
-    Matrix.mul_smul,Matrix.trace_smul,smul_eq_mul]
+  unfold rotateHerm
+  conv_lhs => arg 1; arg 1; rw [Matrix.sum_mul]
+  rw [Matrix.sum_mul, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro a _
+  conv_lhs => arg 1; arg 1; rw [Matrix.mul_sum]
+  rw [Matrix.sum_mul, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro b _
+  rw [Matrix.mul_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro c _
+  simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
   ring
 
 theorem rotateHerm_D (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (i j k : Fin 8) :

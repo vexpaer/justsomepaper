@@ -12,13 +12,14 @@ theorem frameF_raw_expand (E : HermFrame) (i j k : Fin 8) :
       ∑ a : Fin 8,∑ b : Fin 8,frameRawCoord E a i*frameRawCoord E b j*
         (Matrix.trace (hermBasis a*hermBasis b*hermBasis k)).im := by
   rw [Matrix.trace_mul_comm,frame_expand_raw E i,frame_expand_raw E j]
-  simp only [Matrix.sum_mul,Matrix.mul_sum,Matrix.trace_sum,Matrix.smul_mul,
-    Matrix.mul_smul,Matrix.trace_smul,smul_eq_mul,Complex.im_sum,Complex.mul_im,
-    Complex.ofReal_re,Complex.ofReal_im,zero_mul,mul_zero,add_zero,zero_add]
+  rw [Matrix.sum_mul, Matrix.sum_mul, Matrix.trace_sum, Complex.im_sum]
   apply Finset.sum_congr rfl
   intro a _
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.trace_sum, Complex.im_sum]
   apply Finset.sum_congr rfl
   intro b _
+  simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, Complex.mul_im,
+    Complex.ofReal_re, Complex.ofReal_im, zero_mul, mul_zero, add_zero, zero_add]
   ring
 
 noncomputable def framePairP (E : HermFrame) : MomMatrix :=

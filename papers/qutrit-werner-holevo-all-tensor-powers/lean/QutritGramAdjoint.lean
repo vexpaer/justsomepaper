@@ -114,8 +114,10 @@ theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
   have he := gramAdj_reconstruct H hH h1 h2
   conv_lhs => rw [he]
   -- Expand only the two matrices, not the coefficients.
-  simp only [Matrix.sum_mul,Matrix.mul_sum,Matrix.trace_sum,Matrix.smul_mul,Matrix.mul_smul,
-    Matrix.trace_smul,smul_eq_mul,gramTensorBasis_pair,Complex.re_sum,Complex.mul_re,
+  rw [Matrix.sum_mul, Matrix.trace_sum, Complex.re_sum]
+  simp_rw [Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
+  simp only [Matrix.smul_mul,Matrix.mul_smul,
+    Matrix.trace_smul,smul_eq_mul,gramTensorBasis_pair,Complex.mul_re,
     Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,add_zero]
   have hsum (p : Fin 8 × Fin 8) :
       (∑ q : Fin 8 × Fin 8, c p.1 p.2*c q.1 q.2*(if p=q then 1 else 0))=c p.1 p.2^2 := by

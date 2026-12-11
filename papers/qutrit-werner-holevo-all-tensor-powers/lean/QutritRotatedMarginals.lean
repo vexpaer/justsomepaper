@@ -126,7 +126,7 @@ theorem frameF_swap12 (E : HermFrame) (i j k : Fin 8) :
 /-- The verified abstract sharp cubic estimate is instantiated with
 the actual squared trace weights in every orthogonally rotated frame. -/
 theorem rotated_frame_sharp_cubic (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1)
-    (s : MomVec) (hs : ∀ i,0≤s i) (hsq : ∑ i : Fin 8,s i^2=1) :
+    (s : MomVec) (hs : ∀ i, 0 ≤ s i) (hsq : ∑ i : Fin 8,s i^2=1) :
     let E := rotatedHermFrame O hO hO'
     momTri (fun i j k => frameDWeight E i j k+frameFWeight E i j k) s s s
       ≤1/(4*Real.sqrt 8) := by

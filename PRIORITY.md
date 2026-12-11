@@ -455,3 +455,6 @@ The supplied Lean document reports Lean 4.36.0, 16 theorems, zero `sorry`, zero 
 
 
 - [MO 217457 — Exact Bernoulli determinant laws for the three-seasonal recurrence](papers/mo217457-bernoulli-geometric-determinants/PRIORITY.md): proof priority 🟡 provisional for the exact independent-Bernoulli geometric law and companion determinant; Lean priority 🟡 provisional for that exact theorem. The original unrestricted refutation and general independent weak monotonicity are prior (Left to Solve PR #28432). Generating functions and two low-order difference identities are not formalized.
+
+
+- [MO 434128 — derived subgroups of 2-adic principal congruence subgroups of SL₂(Z₂)](papers/mo434128-derived-2adic-sl2/PRIORITY.md): mathematics 🟡 provisional first complete classification for all r≥1; the MathOverflow detail page has no posted answer and targeted literature searches found no equivalent formula. Lean 🟡 provisional first end-to-end formalization of the subgroup equalities; the index and abelianization arguments remain manuscript-level, not Lean theorems.

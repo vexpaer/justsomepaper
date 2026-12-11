@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**213 research paper directories · 44 independent formalizations · 257 indexed projects**
+**214 research paper directories · 44 independent formalizations · 258 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 150 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 53 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 4 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 5 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -39,7 +39,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 511568 — Iterated free extensions by adjunction residues](papers/mo511568-adjunction-residues/) | Provisional first Q2 binary stabilization dichotomy and Q3 torsion-free unit counterexample; Q1 edge-locality and prior-art discussion. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo511568-adjunction-residues-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511568-adjunction-residues-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511568-adjunction-residues-lean.yml) One-step obstruction and explicit counterexample; full tower induction not encoded. | 🐇 **P** |
 | [MO 514527 — Int-construction biproducts](papers/mo514527-int-construction-biproducts/) | Provisional original no-shift graded-vector-space counterexample (prime dimension 5); general nonpreservation prior (Hoshino–Katsumata 2009). Not a complete characterization; original denominator hypothesis has a quantifier defect. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo514527-int-construction-biproducts-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514527-int-construction-biproducts-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514527-int-construction-biproducts-lean.yml) Concrete graded matrix model only; categorical bridge unformalized. | 🐕 **D** |
 
-### Group theory (9)
+### Group theory (10)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -52,6 +52,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 343351 — finite groups of cyclicality index 3](papers/mo343351-cyclicality-index-3/) | Provisional first complete classification: every finite group with CI(G)=3 is solvable and belongs to 17 structural families (19 constructors) | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo343351-cyclicality-index-3-v1.0.0) | [![MO 343351](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo343351-cyclicality-index-3-lean.yml?branch=main&label=MO%20343351)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo343351-cyclicality-index-3-lean.yml) | 🦌 **A** |
 | [MO 320418 — coproduct/product kernel](papers/mo320418-kernel-relation-module/) | Provisional first relation-module resolution with ranks binom(k,r)(l^r-l); class-two kernel rank binom(k,2)(l^2-l); half-class bound, sharp at class four. Lean package is partial. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo320418-kernel-relation-module-v1.0.0) | [![MO 320418](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo320418-kernel-relation-module-lean.yml?branch=main&label=MO%20320418)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo320418-kernel-relation-module-lean.yml) | 🦌 **A** |
 | [Aliabadi — quotient-realizable multisets (Problems 5.5 & 5.6)](papers/aliabadi-quotient-realizable-multisets/) | 🟡 First complete proof of Problem 5.5: a sharp support-≤3 witness for every finite nonabelian group. Problem 5.6: exact criterion for class-2 groups only; arbitrary groups remain open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/aliabadi-quotient-realizable-multisets-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/aliabadi-quotient-realizable-multisets-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/aliabadi-quotient-realizable-multisets-lean.yml) | 🐇 **P** |
+
+| [MO 434128 — Derived subgroups of 2-adic congruence subgroups](papers/mo434128-derived-2adic-sl2/) | 🟡 Provisional first complete classification for every r≥1: exceptional K₁ at r=1 and Hᵣ for r≥2; exact indices and abelianization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo434128-derived-2adic-sl2-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo434128-derived-2adic-sl2.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo434128-derived-2adic-sl2.yml) Lean 4.36.0 / Init only; 3 end-to-end subgroup-characterization theorems; index/abelianization not Lean-formalized. | 🥚 Pending |
 
 ### Semigroup theory (1)
 

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-11",
-  "assessment_note": "253 graded entries; 4 Pending. 257 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "253 graded entries; 5 Pending. 258 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -24,7 +24,7 @@
     "P": 150,
     "D": 53,
     "T": 11,
-    "Pending": 4
+    "Pending": 5
   },
   "projects": {
     "papers/isotropic-zero-error-schmidt": {
@@ -7071,6 +7071,30 @@
         "https://github.com/vexpaer/justsomepaper/actions/workflows/javaid-2013-chordal-ring-antimagic-lean.yml",
         "https://drive.google.com/file/d/1yQryoR8h7nrifer29B_FIbgpMj6AU49W/view",
         "https://docs.google.com/document/d/1tJyIgE-l6Hmjv9PA4SCCZkVqmDqLbwu6M3eLGzv_7AA/edit"
+      ],
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+    },
+    "papers/mo434128-derived-2adic-sl2": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly indexed on 2026-12-11. The MathOverflow detail page has no posted answer; targeted literature and exact GitHub code searches found no equivalent. Mathematical and Lean priority are provisional; no six-component O.W.L. assessment has been performed.",
+      "evidence": [
+        "https://mathoverflow.net/questions/434128/derived-subgroups-of-2-adic-congruence-subgroups-of-mathrmsl-2",
+        "https://mathoverflow.net/questions/434458/generators-of-of-p-adic-congruence-subgroups-of-operatornamesl-2",
+        "https://github.com/search?q=%22MO434128Lean%22&type=code",
+        "https://github.com/search?q=%22gamma_derived_iff_inHr%22&type=code",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo434128-derived-2adic-sl2",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/mo434128-derived-2adic-sl2.yml",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/mo434128-derived-2adic-sl2-v1.0.0"
       ],
       "assessment_date": "2026-12-11",
       "assessment_scope": "Pending; no six-component O.W.L. assessment."

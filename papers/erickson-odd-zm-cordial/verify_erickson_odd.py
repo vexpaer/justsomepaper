@@ -10,8 +10,8 @@ for ALL odd m >= 1 and all n >= 1:
     * floor(m/2) < n <= floor(2m/3) - 1: Theorem 11.1 + 11.2
     * floor(2m/3) <= n <= m-1:
         - 3 | m: Theorem 12.2
-        - m = 6s+1 (s >= 3): new closed-form F_{4s} + (W -> U)
-        - m = 6s+5 (s >= 8): new closed-form F_{4s+3} + (W -> U\{u0})
+        - m = 6s+1 (s >= 3): uniform closed-form F_{4s} + (W -> U); prior m == 1 mod 8 overlap is credited
+        - m = 6s+5 (s >= 8): uniform closed-form F_{4s+3} + (W -> U\{u0}); prior m == 1 mod 8 overlap is credited
         - finite base cases: m in {7, 13} and m in {5, 11, 17, 23, 29, 35, 41, 47}
 """
 

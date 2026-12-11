@@ -1076,7 +1076,7 @@ theorem distance_upper_tangent (x v : ℂ) (t : ℝ) (hx : x ≠ 0) :
   have heq : (‖x‖ - t*(x.re*v.re+x.im*v.im)/‖x‖ +
       t^2*‖v‖^2/(2*‖x‖))*(2*‖x‖) =
       2*‖x‖^2-2*t*(x.re*v.re+x.im*v.im)+t^2*‖v‖^2 := by
-    field_simp [ne_of_gt hd]; ring
+    field_simp [ne_of_gt hd]
   apply le_of_mul_le_mul_right _ (show 0 < 2*‖x‖ by positivity)
   rw [heq]
   nlinarith
@@ -1215,24 +1215,25 @@ theorem median_subgradient_certificate {ι : Type*} (S : Finset ι)
       simp [h,hU]
     · have hc : (k:ℂ) ≠ 0 := by exact_mod_cast h
       field_simp [hc]
+      ring
   refine ⟨u,hsum,?_,?_⟩
   · intro j hj
     by_cases h : z j=b
     · simp [h]
     · have hd : 0 < d j := norm_pos_iff.mpr (sub_ne_zero.mpr h)
       have hdc : (d j:ℂ) ≠ 0 := by exact_mod_cast ne_of_gt hd
-      simp only [u,I,if_neg h,Complex.ofReal_zero,zero_mul,sub_zero]
+      simp only [u,I,h,↓reduceIte,Complex.ofReal_zero,zero_mul,sub_zero]
       change z j-b = (d j:ℂ)*((((d j)⁻¹:ℝ):ℂ)*(z j-b))
       push_cast
       field_simp [hdc]
   · intro j hj
     by_cases h : z j=b
-    · simp only [u,I,if_pos h,Complex.ofReal_one,one_mul,hq0 j h,zero_sub,norm_neg,norm_div]
+    · simp only [u,I,h,↓reduceIte,Complex.ofReal_one,one_mul,hq0 j h,zero_sub,norm_neg,norm_div]
       rw [Complex.norm_of_nonneg hk]
       by_cases hz : k=0
       · simp [hz]
       · exact (div_le_iff₀ (lt_of_le_of_ne hk (Ne.symm hz))).2 (by simpa using hUk)
-    · simp only [u,I,if_neg h,Complex.ofReal_zero,zero_mul,sub_zero]
+    · simp only [u,I,h,↓reduceIte,Complex.ofReal_zero,zero_mul,sub_zero]
       have hd : 0 < d j := norm_pos_iff.mpr (sub_ne_zero.mpr h)
       change ‖(((d j)⁻¹:ℝ):ℂ)*(z j-b)‖ ≤ 1
       rw [norm_mul,Complex.norm_of_nonneg (inv_nonneg.mpr hd.le)]

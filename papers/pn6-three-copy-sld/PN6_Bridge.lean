@@ -1091,6 +1091,47 @@ theorem threeCopySLDBlock_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
   norm_num [Fin.sum_univ_succ, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply]
   <;> ring
 
+
+/-- Unconditional existence of the real finite-dimensional three-copy
+construction with a common one-copy SLD factor. This states the positive
+normalized measurement and the exact local derivative/covariance identities.
+The connection to a smooth complex density-matrix model and the smaller-copy
+unattainability argument are separate statistical-model obligations. -/
+theorem exists_concrete_threeCopy_saturation :
+    ∃ (C : Matrix (Fin 12) (Fin 12) ℝ) (M : ℕ)
+      (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+      (k : Fin M → Fin 4032 → ℝ),
+      C * Cᴴ = (1 / 20 : ℝ) • h20Explicit ∧
+      IsDouglasLift (threeCopySLDBlock C) u v k ∧
+      HasPN6GramTrace u v ∧
+      (∀ m sign, (FiniteMeasurement.pairedEffect
+        (FiniteMeasurement.supportEmbed v)
+        (FiniteMeasurement.complementEmbed k) m sign).PosSemidef) ∧
+      (FiniteMeasurement.residualEffect (FiniteMeasurement.supportEmbed v)
+        (FiniteMeasurement.complementEmbed k)).PosSemidef ∧
+      FiniteMeasurement.pairedTotal (FiniteMeasurement.supportEmbed v)
+        (FiniteMeasurement.complementEmbed k) +
+      FiniteMeasurement.residualEffect (FiniteMeasurement.supportEmbed v)
+        (FiniteMeasurement.complementEmbed k) = 1 ∧
+      (∀ i, (∑ m : Fin M,
+        (estimatorPositive u m i * outcomeProbability v m +
+         estimatorNegative u m i * outcomeProbability v m)) = 0) ∧
+      (∀ i j, (∑ m : Fin M,
+        (estimatorPositive u m i * rawPositiveDerivative (threeCopySLDBlock C) v k m j +
+         estimatorNegative u m i * rawNegativeDerivative (threeCopySLDBlock C) v k m j)) =
+        if i = j then 1 else 0) ∧
+      (∀ i j, (∑ m : Fin M,
+        (estimatorPositive u m i * estimatorPositive u m j * outcomeProbability v m +
+         estimatorNegative u m i * estimatorNegative u m j * outcomeProbability v m)) =
+        (20 / 57 : ℝ) * (if i = j then 1 else 0)) := by
+  obtain ⟨C, hC⟩ := exists_baseSLDFactor
+  obtain ⟨M, u, v, hX⟩ := exists_threeCopy_productFactorization
+  obtain ⟨u', v', k, hLift, hTrace, hEffects, hResidual, hComplete, hLocal, hCov⟩ :=
+    exists_saturating_paired_measurement_of_gram (threeCopySLDBlock C) u v hX
+      (threeCopySLDBlock_gram C hC)
+  exact ⟨C, M, u', v', k, hC, hLift, hTrace, hEffects, hResidual,
+    hComplete, estimator_centered u' v', hLocal, hCov⟩
+
 end MeasurementBridge
 
 end

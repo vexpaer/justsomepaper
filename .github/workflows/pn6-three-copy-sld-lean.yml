@@ -11,6 +11,9 @@ on:
       - 'papers/pn6-three-copy-sld/**'
       - '.github/workflows/pn6-three-copy-sld-lean.yml'
   workflow_dispatch:
+concurrency:
+  group: pn6-three-copy-sld-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -28,6 +31,15 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
           "$HOME/.elan/bin/lean" --version
+      - name: Restore Lean build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            papers/pn6-three-copy-sld/.lake/packages
+            papers/pn6-three-copy-sld/.lake/build
+          key: ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-${{ hashFiles('papers/pn6-three-copy-sld/lean-toolchain', 'papers/pn6-three-copy-sld/lakefile.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-
       - name: Restore Mathlib dependencies
         run: |
           lake update
@@ -49,6 +61,14 @@ jobs:
         run: |
           python3 -m pip install numpy
           python3 verify_PN6_three_copy_sld.py
+      - name: Save Lean build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            papers/pn6-three-copy-sld/.lake/packages
+            papers/pn6-three-copy-sld/.lake/build
+          key: ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-${{ hashFiles('papers/pn6-three-copy-sld/lean-toolchain', 'papers/pn6-three-copy-sld/lakefile.toml') }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

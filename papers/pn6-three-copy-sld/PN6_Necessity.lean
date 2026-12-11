@@ -148,7 +148,7 @@ theorem compressed_product_gram_realPart
     (f : t → s) (i j : p) (a b : t) :
     ((productMatrix u v * (productMatrix u v)ᴴ) (i, f a) (j, f b)).re =
       ∑ k : m, u k i * u k j * (v k (f a) * star (v k (f b))).re := by
-  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.sum_re,
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum,
     productMatrix]
   apply Finset.sum_congr rfl
   intro k _

@@ -998,6 +998,99 @@ theorem exists_threeCopy_productFactorization :
 
 
 
+
+/-! ## 5. Concrete one-copy factor and three-copy single-excitation block -/
+
+section
+open scoped MatrixOrder
+
+/-- A real square factor of the single-copy Gram, supplied by the
+positive square-root theorem for finite real matrices. -/
+theorem exists_baseSLDFactor :
+    ∃ C : Matrix (Fin 12) (Fin 12) ℝ,
+      C * Cᴴ = (1 / 20 : ℝ) • h20Explicit := by
+  have hp : ((1 / 20 : ℝ) • h20Explicit).PosDef :=
+    h20Explicit_posDef.smul (by norm_num : (0 : ℝ) < 1/20)
+  obtain ⟨X, hX⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hp.posSemidef.nonneg
+  refine ⟨Xᴴ, ?_⟩
+  simpa [star_eq_conjTranspose] using hX.symm
+end
+
+/-- The one-complement-excitation columns of the three-copy SLD block.
+The other two tensor factors stay in their support spaces. -/
+abbrev ExcitationIndex := Fin 3 × Fin 12 × Fin 16
+
+abbrev ComplementIndex := ExcitationIndex ⊕ Fin 3456
+
+def excitationEntry (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (k : Fin 3) (r : Fin 3 × Fin 64) (q : Fin 12) (d : Fin 16) : ℝ :=
+  C (copyIndex k r).1 q * (if d = (copyIndex k r).2 then 1 else 0)
+
+def physicalBlockEntry (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (r : Fin 3 × Fin 64) (l : ComplementIndex) : ℝ :=
+  match l with
+  | Sum.inl (k,q,d) => excitationEntry C k r q d
+  | Sum.inr _ => 0
+
+def complementIndexEquiv : Fin 4032 ≃ ComplementIndex :=
+  (Fintype.equivFinOfCardEq (show Fintype.card ComplementIndex = 4032 by decide)).symm
+
+def threeCopySLDBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
+    Fin 3 → Fin 64 → Fin 4032 → ℝ :=
+  fun i a l => physicalBlockEntry C (i,a) (complementIndexEquiv l)
+
+theorem excitation_inner_sum (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (k : Fin 3) (r c : Fin 3 × Fin 64) (q : Fin 12) :
+    (∑ d : Fin 16, excitationEntry C k r q d * excitationEntry C k c q d) =
+      C (copyIndex k r).1 q * C (copyIndex k c).1 q *
+        (if (copyIndex k r).2 = (copyIndex k c).2 then 1 else 0) := by
+  rw [Finset.sum_eq_single (copyIndex k r).2]
+  · simp [excitationEntry]
+  · intro d _ hd
+    simp [excitationEntry, hd]
+  · simp
+
+theorem excitation_copy_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit)
+    (k : Fin 3) (r c : Fin 3 × Fin 64) :
+    (∑ q : Fin 12, ∑ d : Fin 16,
+      excitationEntry C k r q d * excitationEntry C k c q d) =
+      (1 / 20 : ℝ) * copyBlock k r c := by
+  simp_rw [excitation_inner_sum]
+  rw [← Finset.sum_mul]
+  have h := congrArg (fun A : Matrix (Fin 12) (Fin 12) ℝ =>
+    A (copyIndex k r).1 (copyIndex k c).1) hC
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial,
+    Matrix.smul_apply, smul_eq_mul] at h
+  rw [h]
+  simp [copyBlock, Matrix.submatrix, Matrix.kronecker_apply, Matrix.one_apply]
+  <;> ring
+
+/-- The physical three-copy block uses one-complement excitations of the
+same one-copy block C. Its Gram is exactly the already-certified operator. -/
+theorem threeCopySLDBlock_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) :
+    stackedSLDBlock (threeCopySLDBlock C) *
+      (stackedSLDBlock (threeCopySLDBlock C))ᴴ = threeCopyGram := by
+  ext r c
+  rw [threeCopyGram_eq_sum_copyBlocks]
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial,
+    stackedSLDBlock, threeCopySLDBlock]
+  rw [Equiv.sum_comp complementIndexEquiv, Fintype.sum_sum_type]
+  simp only [physicalBlockEntry, zero_mul, Finset.sum_const_zero, add_zero]
+  rw [Fintype.sum_prod_type]
+  have hsum : (∑ k : Fin 3, ∑ qd : Fin 12 × Fin 16,
+      excitationEntry C k r qd.1 qd.2 *
+      excitationEntry C k c qd.1 qd.2) =
+      ∑ k : Fin 3, (1 / 20 : ℝ) * copyBlock k r c := by
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [Fintype.sum_prod_type]
+    exact excitation_copy_gram C hC k r c
+  rw [hsum]
+  norm_num [Fin.sum_univ_succ, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply]
+  <;> ring
+
 end MeasurementBridge
 
 end

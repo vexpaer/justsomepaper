@@ -45,3 +45,14 @@ import PN6
 #print axioms PN6ThreeCopySLD.MeasurementBridge.copyIndex_injective
 #print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_eq_sum_copyBlocks
 #print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_posDef
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopy_sector_assembly
+#print axioms PN6ThreeCopySLD.MeasurementBridge.zeroSectorFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.embeddedAFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.embeddedBFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.fullSectorFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.exists_threeCopy_productFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.exists_baseSLDFactor
+#print axioms PN6ThreeCopySLD.MeasurementBridge.excitation_copy_gram
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopySLDBlock_gram
+#print axioms PN6ThreeCopySLD.MeasurementBridge.exists_concrete_threeCopy_saturation

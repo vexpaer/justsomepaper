@@ -204,7 +204,7 @@ theorem trace_saturation_excluded_by_witness
   linarith
 
 /-- The complement-frame contraction implies positivity of the Gram loss. -/
-theorem gramDifference_posSemidef
+theorem gramDifference_posSemidef [DecidableEq c]
     (B : Matrix (p × s) c ℂ) (W : Matrix c m ℂ)
     (hContract : (1 - W * Wᴴ).PosSemidef) :
     (B * Bᴴ - (B * W) * (B * W)ᴴ).PosSemidef := by

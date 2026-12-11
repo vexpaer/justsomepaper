@@ -74,3 +74,9 @@ import PN6
 #print axioms PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness
 
 #print axioms PN6ThreeCopySLD.MeasurementBridge.smallerCopy_rankOne_trace_saturation_impossible
+
+#print axioms PN6ThreeCopySLD.Model.exp_directional_derivative_at_zero
+#print axioms PN6ThreeCopySLD.Model.exp_fderiv_at_zero
+#print axioms PN6ThreeCopySLD.Model.conjugation_derivative_at_zero
+#print axioms PN6ThreeCopySLD.Model.conjugation_preserves_rank
+#print axioms PN6ThreeCopySLD.Model.exp_skewHermitian_unitary

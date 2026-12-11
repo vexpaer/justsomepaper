@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\ASGS}{A_{\mathrm{SGSWLME}}}
+\newcommand{\Mblk}{M_{\mathrm{blk}}}
+\newcommand{\Sschur}{S_{\mathrm{Schur}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Disc}{\operatorname{Disc}}
+
+\title{\bfseries Global Hyperbolicity, Exact Symmetrization, and Sharpness\\
+for Stochastic Galerkin Shallow Water Linearised Moment Equations}
+
+\author{Ximing Wang\\[3pt]{\small Research Report --- Formalized in Pure Lean~4.36.0}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open hyperbolicity problems of Kuijpers and Koellermeier
+(\href{https://arxiv.org/abs/2607.14750}{arXiv:2607.14750}, 2026) for the Stochastic Galerkin
+Shallow Water Linearised Moment Equations (SGSWLME) of arbitrary vertical moment order $N \ge 0$
+and arbitrary polynomial chaos (gPC) truncation degree $K \ge 0$.
+First, we prove a general-$(N,K)$ commuting-algebra symmetrization theorem (Theorem~\ref{thm:general})
+that constructs an explicit block-lower-triangular similarity transformation $L$ and a
+block-diagonal symmetric positive definite (SPD) symmetrizer $D$ directly for the raw
+Eq.~(4.7) Jacobian $\ASGS(\hat{W})$, requiring only $g>0$, $H = H^\top \succ 0$,
+$R_m = U_m = U_m^\top$, and $[U_0, H] = [U_0, U_m] = 0$, with \emph{no} commutativity among
+$H, U_1, \dots, U_N$ and \emph{no} invertibility assumption on $U_1$.
+Second, we show that \emph{minimal regularization}---linearizing only the water height $\hat{h}$
+and mean discharge $\hat{q}_0$ around their means while keeping all higher-order discharge moments
+$\hat{q}_1, \dots, \hat{q}_N \in \R^{K+1}$ completely unrestricted, guarantees global hyperbolicity
+for all $N, K \ge 0$ and every orthonormal basis with $\psi_0 \equiv 1$, and yields the exact
+closed-form spectrum consisting of $u_0$ with multiplicity $N(K+1)$ and $u_0 \pm \sqrt{\mu_m}$ governed by the SPD
+Schur-complement operator $\Sschur = g h_0 I_{K+1} +\allowbreak \sum_{j=1}^N \frac{3}{2j+1} U_j^2$
+(Theorem~\ref{thm:minimal}).
+Third, we prove that both conditions of minimal regularization are individually sharp at orthonormal
+Legendre $K=2, N=1$ via two explicit exact counterexamples over $\Q(\sqrt{5})$ whose strictly
+negative quartic and cubic discriminants certify non-real eigenvalues directly for raw $\ASGS$
+with $H \succ 0$ (Theorem~\ref{thm:sharpness}).
+Fourth, we extend Section~5.3 of Kuijpers and Koellermeier from symmetric uniform distributions to
+\emph{all} probability distributions with arbitrary skewness $\tau = \langle \psi_1^3 \rangle \in \R$,
+proving unconditional global hyperbolicity of unregularized $K=1$ SGSWLME for all $N \ge 0$
+(Theorem~\ref{thm:skewedK1}).
+Every theorem is formalized end-to-end in pure Lean~4.36.0 (5,967 lines, 219 theorems/lemmas,
+zero Mathlib, zero \texttt{sorry}, core axioms only) and cross-checked with an independent
+Python~3/SymPy suite.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+In their recent work on uncertainty quantification for shallow water flows with vertical velocity
+profiles, Kuijpers and Koellermeier~\cite{KK2026} derive the Stochastic Galerkin Shallow Water
+Linearised Moment Equations (SGSWLME) by applying a generalized polynomial chaos (gPC) Galerkin
+projection of degree $K \ge 0$ to the $N$-moment Shallow Water Linearised Moment Equations (SWLME).
+Let $\{\psi_0, \psi_1, \dots, \psi_K\}$ be an orthonormal polynomial basis in $L^2(\Xi, \rho)$ with
+$\psi_0 \equiv 1$, and define the symmetric triple-product matrices
+$T_k \in \R^{(K+1)\times(K+1)}$ by
+\begin{equation}\label{eq:Tk}
+  (T_k)_{ab} = \langle \psi_k \psi_a \psi_b \rangle,
+  \qquad 0 \le k, a, b \le K,
+\end{equation}
+so that $T_0 = I_{K+1}$ and $T_k^\top = T_k$. For any coefficient vector
+$v = (v_0, \dots, v_K)^\top \in \R^{K+1}$, the Galerkin multiplication operator is
+\begin{equation}\label{eq:Pop}
+  \PP(v) \coloneqq \sum_{k=0}^K v_k T_k \in \R^{(K+1)\times(K+1)},
+\end{equation}
+which is always symmetric. Given gPC state vectors $\hat{h}, \hat{q}_0, \hat{q}_1, \dots, \hat{q}_N \in \R^{K+1}$
+with $H \coloneqq \PP(\hat{h}) \succ 0$ (strictly positive definite), define
+\begin{equation}\label{eq:QRU}
+  Q_m \coloneqq \PP(\hat{q}_m), \qquad
+  R_m \coloneqq Q_m H^{-1}, \qquad
+  U_m \coloneqq \PP(H^{-1} \hat{q}_m), \qquad 0 \le m \le N.
+\end{equation}
+With gravitational acceleration $g > 0$ and moment weights $w_m \coloneqq \frac{1}{2m+1}$,
+the SGSWLME quasilinear system matrix of Eq.~(4.7) in~\cite{KK2026} is the
+$(N+2)\times(N+2)$ block matrix $\ASGS(\hat{W}) \in \R^{(N+2)(K+1)\times(N+2)(K+1)}$
+indexed by block rows and columns $0, 1, \dots, N+1$:
+\begin{equation}\label{eq:ASGS}
+  \setlength{\arraycolsep}{3.5pt}\ASGS(\hat{W}) =
+  \begin{pmatrix}
+    0 & I & 0 & \cdots & 0 \\[4pt]
+    gH - \sum_{m=0}^N \frac{R_m U_m}{2m+1} & R_0 + U_0 & \frac{R_1 + U_1}{3} & \cdots & \frac{R_N + U_N}{2N+1} \\[6pt]
+    -(R_0 U_1 + R_1 U_0) & R_1 + U_1 & U_0 & \cdots & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    -(R_0 U_N + R_N U_0) & R_N + U_N & 0 & \cdots & U_0
+  \end{pmatrix}.
+\end{equation}
+
+In~\cite{KK2026}, three fundamental questions were explicitly left open:
+\begin{enumerate}
+  \item \textbf{General $K$ under linearization (Section~5.2, Theorem~5.2, Eq.~(5.18)):}
+  Hyperbolicity of the linearized SGSWLME system was established only for $N=1$, $K \le 10$,
+  and Uniform or Normal distributions (via case-by-case checks), leaving general $K$ open.
+  \item \textbf{General $N > 1$ and higher $K$ (Sections~5.2 and~8):}
+  Both the general-$N$ analogue of the commuting condition Eq.~(5.16) and global hyperbolicity
+  for arbitrary $(N, K)$ were explicitly left open.
+  \item \textbf{Non-symmetric distributions at $K=1$ (Section~5.3, Remark~5.3):}
+  Global hyperbolicity of unregularized $K=1$ SGSWLME for general $N$ was proved only for
+  symmetric uniform Legendre polynomials (where $\langle \psi_1^3 \rangle = 0$).
+\end{enumerate}
+
+A real matrix $A$ is \emph{globally hyperbolic} if all of its eigenvalues are real and it is
+diagonalizable over $\R$ (equivalently, every complex eigenpair has zero imaginary part and every
+real eigenvalue has zero Jordan defect). We resolve all three open problems completely and
+simultaneously across four theorems.
+
+\section{General-\texorpdfstring{$(N,K)$}{(N,K)} Commuting-Algebra Symmetrization}
+
+\begin{theorem}[General-$(N,K)$ Symmetrization]\label{thm:general}
+Let $N, K \ge 0$, $g > 0$, and let $H, R_m, U_m \in \R^{(K+1)\times(K+1)}$ ($0 \le m \le N$)
+satisfy:
+\begin{enumerate}
+  \item[\textup{(i)}] $H = H^\top \succ 0$ and $U_m = U_m^\top$ for all $0 \le m \le N$;
+  \item[\textup{(ii)}] $R_m = U_m$ for all $0 \le m \le N$;
+  \item[\textup{(iii)}] $[U_0, H] = 0$ and $[U_0, U_m] = 0$ for all $1 \le m \le N$.
+\end{enumerate}
+Then $\ASGS$ in~\eqref{eq:ASGS} is globally hyperbolic: every complex eigenvalue is real and every
+real eigenvalue has trivial Jordan blocks. Crucially, no commutativity among $H, U_1, \dots, U_N$
+and no invertibility of $U_1, \dots, U_N$ are required.
+\end{theorem}
+
+\begin{proof}
+Define the block-lower-triangular similarity matrix $L$ and its exact inverse $L^{-1}$ by
+\begin{equation}\label{eq:Lblock}
+  L = \begin{pmatrix}
+    I & 0 & 0 & \cdots & 0 \\
+    U_0 & I & 0 & \cdots & 0 \\
+    U_1 & 0 & I & \cdots & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    U_N & 0 & 0 & \cdots & I
+  \end{pmatrix},
+  \qquad
+  L^{-1} = \begin{pmatrix}
+    I & 0 & 0 & \cdots & 0 \\
+    -U_0 & I & 0 & \cdots & 0 \\
+    -U_1 & 0 & I & \cdots & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    -U_N & 0 & 0 & \cdots & I
+  \end{pmatrix}.
+\end{equation}
+Using $R_m = U_m$ and $[U_0, U_m] = 0$, direct block multiplication yields $M \coloneqq L^{-1} \ASGS L$:
+\begin{equation}\label{eq:Mtrans}
+  M = \begin{pmatrix}
+    U_0 & I & 0 & \cdots & 0 \\[3pt]
+    \Mblk & U_0 & \frac{2}{3} U_1 & \cdots & \frac{2}{2N+1} U_N \\[5pt]
+    0 & U_1 & U_0 & \cdots & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    0 & U_N & 0 & \cdots & U_0
+  \end{pmatrix},
+  \qquad
+  \Mblk \coloneqq g H + \sum_{m=1}^N \frac{1}{2m+1} U_m^2.
+\end{equation}
+Let us verify the three nontrivial block rows of $M = L^{-1}\ASGS L$:
+\begin{itemize}
+  \item \textbf{Row 0:} $(0, I, 0, \dots, 0) L = (U_0, I, 0, \dots, 0)$.
+  \item \textbf{Row 1:} First,
+  \[
+    (\ASGS L)_{1,0} = gH - \sum_{m=0}^N \frac{U_m^2}{2m+1} + 2 U_0^2 + \sum_{m=1}^N \frac{2}{2m+1} U_m^2
+    = \Mblk + U_0^2,
+  \]
+  while $(\ASGS L)_{1,1} = 2 U_0$ and $(\ASGS L)_{1,j+1} = \frac{2}{2j+1} U_j$ for $j \ge 1$.
+  Subtracting $U_0$ times Row~0 gives $M_{1,0} = \Mblk$, $M_{1,1} = U_0$, and $M_{1,j+1} = \frac{2}{2j+1} U_j$.
+  \item \textbf{Row $j+1$ ($1 \le j \le N$):} Using $[U_0, U_j] = 0$,
+  $(\ASGS L)_{j+1,0} = -2 U_0 U_j + 2 U_j U_0 + U_0 U_j = U_j U_0$,
+  $(\ASGS L)_{j+1,1} = 2 U_j$, and $(\ASGS L)_{j+1,j+1} = U_0$.
+  Subtracting $U_j$ times Row~0 gives $M_{j+1,0} = 0$, $M_{j+1,1} = U_j$, and $M_{j+1,j+1} = U_0$.
+\end{itemize}
+Because $g>0$, $H = H^\top \succ 0$, and each $U_m^2 = U_m^\top U_m \succeq 0$, the matrix $\Mblk$
+is symmetric and strictly positive definite. Define the block-diagonal SPD symmetrizer
+\begin{equation}\label{eq:Dblock}
+  D \coloneqq \diag\!\left(\Mblk,\; I_{K+1},\; \tfrac{2}{3} I_{K+1},\; \dots,\; \tfrac{2}{2N+1} I_{K+1}\right) \succ 0.
+\end{equation}
+Then
+\begin{equation}\label{eq:DM}
+  D M = \begin{pmatrix}
+    \Mblk U_0 & \Mblk & 0 & \cdots & 0 \\[3pt]
+    \Mblk & U_0 & \frac{2}{3} U_1 & \cdots & \frac{2}{2N+1} U_N \\[5pt]
+    0 & \frac{2}{3} U_1 & \frac{2}{3} U_0 & \cdots & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    0 & \frac{2}{2N+1} U_N & 0 & \cdots & \frac{2}{2N+1} U_0
+  \end{pmatrix}.
+\end{equation}
+By hypothesis~(iii), $[U_0, H] = 0$ and $[U_0, U_m] = 0$, whence $[U_0, \Mblk] = 0$ and
+$(\Mblk U_0)^\top = U_0^\top \Mblk^\top = U_0 \Mblk = \Mblk U_0$. Every other diagonal block
+is symmetric and every off-diagonal block pair matches symmetrically ($\Mblk^\top = \Mblk$ and
+$(\frac{2}{2j+1} U_j)^\top = \frac{2}{2j+1} U_j$). Thus $DM = (DM)^\top$ with $D = D^\top \succ 0$.
+Standard energy arguments on the $D$-inner product $\langle x, y \rangle_D = x^\top D y$ imply that
+$M$ (and hence $\ASGS = L M L^{-1}$) has strictly real eigenvalues and zero Jordan defect.
+\end{proof}
+
+\begin{remark}[Resolution of Theorem~5.2 and Eq.~(5.16) of~\cite{KK2026}]
+For $N=1$, Kuijpers and Koellermeier~\cite[Eq.~(5.16)]{KK2026} required $U_1$ invertible to write a
+similarity transformation involving $U_1^{-1}$. Theorem~\ref{thm:general} eliminates that
+singularity completely: $L$ and $D$ use no inverses of any $U_m$, hold for all $N \ge 0$ and
+$K \ge 0$, and require commutativity only with $U_0$.
+\end{remark}
+
+\section{Minimal Regularization and Exact Closed-Form Spectrum}
+
+We now show that the full linearization of~\cite[Eq.~(5.18)]{KK2026} (which zeroes out the
+stochastic fluctuations of all moments $\hat{q}_1, \dots, \hat{q}_N$ as well) is far stronger than
+necessary. It suffices to regularize \emph{only} $\hat{h}$ and $\hat{q}_0$ to their means.
+
+\begin{theorem}[Minimal Regularization and Exact Spectrum]\label{thm:minimal}
+Let $N, K \ge 0$, $g > 0$, $h_0 > 0$, $u_0 \in \R$, and let $\{\psi_k\}_{k=0}^K$ be any
+orthonormal polynomial basis with $\psi_0 \equiv 1$ ($T_0 = I_{K+1}$, $T_m = T_m^\top$).
+Assume the minimal regularization
+\begin{equation}\label{eq:minreg}
+  \hat{h} = (h_0, 0, \dots, 0)^\top, \qquad
+  \hat{q}_0 = (h_0 u_0, 0, \dots, 0)^\top,
+\end{equation}
+while $\hat{q}_1, \dots, \hat{q}_N \in \R^{K+1}$ are \emph{completely arbitrary}. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Global hyperbolicity:} $H = h_0 I_{K+1} \succ 0$, $U_0 = u_0 I_{K+1}$, and
+  $R_m = U_m = \PP(h_0^{-1} \hat{q}_m) = U_m^\top$ for all $0 \le m \le N$, so Theorem~\ref{thm:general}
+  implies that $\ASGS$ is globally hyperbolic for all $N, K \ge 0$.
+  \item[\textup{(b)}] \textbf{Exact Schur-complement spectrum:} Define the symmetric positive definite operator
+  \begin{equation}\label{eq:Sschur}
+    \Sschur \coloneqq g h_0 I_{K+1} + \sum_{j=1}^N \frac{3}{2j+1} U_j^2 \;\succeq\; g h_0 I_{K+1} \;\succ\; 0.
+  \end{equation}
+  Let $0 < g h_0 \le \mu_1 \le \dots \le \mu_{K+1}$ be the eigenvalues of $\Sschur$ with orthonormal
+  eigenvectors $w_1, \dots, w_{K+1} \in \R^{K+1}$. Then the $(N+2)(K+1)$ eigenvalues of $\ASGS$
+  are precisely:
+  \begin{itemize}
+    \item $\lambda = u_0$ with geometric and algebraic multiplicity $N(K+1)$ (spanned by all
+    $v = (v_0, 0, v_2, \dots, v_{N+1})^\top$ in $M$-coordinates satisfying
+    $\Mblk v_0 + \sum_{j=1}^N \frac{2}{2j+1} U_j v_{j+1} = 0$);
+    \item $\lambda = u_0 \pm \sqrt{\mu_m}$ for $m = 1, \dots, K+1$, with exact $M$-eigenvectors
+    \[
+      v^{(m,\pm)} = \bigl(w_m,\; \pm\sqrt{\mu_m}\, w_m,\; U_1 w_m,\; \dots,\; U_N w_m\bigr)^\top.
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows immediately from $T_0 = I_{K+1}$ and Theorem~\ref{thm:general}: since
+$H = h_0 I_{K+1}$ and $U_0 = u_0 I_{K+1}$ are scalar multiples of the identity,
+$R_m = \PP(\hat{q}_m)(h_0^{-1} I) = \PP(h_0^{-1} \hat{q}_m) = U_m$ and $[U_0, H] = [U_0, U_m] = 0$
+hold identically.
+
+For part~(b), observe that $M - u_0 I$ has zero diagonal blocks. A vector
+$v = (v_0, 0, v_2, \dots, v_{N+1})^\top$ satisfies $(M - u_0 I)v = 0$ if and only if
+$\Mblk v_0 + \sum_{j=1}^N \frac{2}{2j+1} U_j v_{j+1} = 0$. Since $\Mblk \succ 0$ is invertible,
+$v_0 = -\Mblk^{-1}\allowbreak \sum_{j=1}^N \frac{2}{2j+1} U_j v_{j+1}$ is uniquely determined for every
+choice of $(v_2, \dots, v_{N+1}) \in (\R^{K+1})^N$, yielding an $N(K+1)$-dimensional eigenspace
+for $\lambda = u_0$. For the remaining $2(K+1)$ modes, let $\sigma = \pm \sqrt{\mu_m}$ and
+$\Sschur w_m = \sigma^2 w_m$. Setting $v = (w_m, \sigma w_m,\allowbreak U_1 w_m, \dots, U_N w_m)^\top$, we obtain
+\begin{align*}
+  ((M - u_0 I)v)_0 &= \sigma w_m = \sigma v_0, \\
+  ((M - u_0 I)v)_1 &= \Mblk w_m + \sum_{j=1}^N \frac{2}{2j+1} U_j^2 w_m
+    = \left(g h_0 I + \sum_{j=1}^N \frac{3}{2j+1} U_j^2\right) w_m
+    = \sigma^2 w_m = \sigma v_1, \\
+  ((M - u_0 I)v)_{j+1} &= U_j (\sigma w_m) = \sigma (U_j w_m) = \sigma v_{j+1}
+  \qquad (1 \le j \le N).
+\end{align*}
+Thus $M v = (u_0 + \sigma) v$. Since $\sigma = \pm \sqrt{\mu_m} \ne 0$, these $2(K+1)$ eigenvectors
+together with the $N(K+1)$-dimensional $u_0$-eigenspace form a complete eigenbasis.
+\end{proof}
+
+\section{Individual Sharpness of Minimal Regularization}
+
+A natural question is whether either condition in~\eqref{eq:minreg}---$\hat{q}_{0,j}=0$ or
+$\hat{h}_j = 0$ for $j \ge 1$---can be dropped while maintaining global hyperbolicity for $K \ge 2$.
+We prove that \emph{neither} can be dropped, even at the smallest higher-order case $K=2, N=1$
+with standard orthonormal Legendre polynomials on $[-1, 1]$.
+
+Let $s \coloneqq \sqrt{5} > 0$. The orthonormal Legendre basis on $[-1,1]$ with uniform weight
+$\rho(\xi) = \frac{1}{2}$ is $\psi_0 = 1$, $\psi_1 = \sqrt{3}\,\xi$,
+$\psi_2 = \frac{\sqrt{5}}{2}(3\xi^2 - 1)$, whose exact triple-product matrices~\eqref{eq:Tk} are
+\begin{equation}\label{eq:Tleg2}
+  T_0 = I_3, \qquad
+  T_1 = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & \frac{2s}{5} \\ 0 & \frac{2s}{5} & 0 \end{pmatrix}, \qquad
+  T_2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & \frac{2s}{5} & 0 \\ 1 & 0 & \frac{2s}{7} \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Individual Sharpness at Orthonormal Legendre $K=2, N=1$]\label{thm:sharpness}
+Fix $N=1$, $K=2$, $g=1$, and the orthonormal Legendre triple-product matrices~\eqref{eq:Tleg2}.
+\begin{enumerate}
+  \item[\textup{(A)}] \textbf{Dropping $\hat{q}_{0,j} = 0$:} Take $\hat{h} = (1, 0, 0)^\top$,
+  $\hat{q}_0 = (0, 1, 0)^\top$, $\hat{q}_1 = (0, 0, 2)^\top$. Then $H = I_3 \succ 0$,
+  $R_0 = U_0 = T_1$, $R_1 = U_1 = 2 T_2$ (so $R_m = U_m$ holds, but $[U_0, U_1] \ne 0$).
+  The raw $9\times 9$ Jacobian $A_{3A} = \ASGS(\hat{W})$ has exact characteristic polynomial
+  \begin{equation}\label{eq:char3A}
+    \det(\lambda I_9 - A_{3A})
+    = \tfrac{\lambda}{42875}\bigl(42875\lambda^8 - 910350\lambda^6 + 4501035\lambda^4 - 7775136\lambda^2 + 4418064\bigr),
+  \end{equation}
+  whose quartic factor $Q(\mu)$ in $\mu = \lambda^2$ has strictly negative discriminant
+  \begin{equation}\label{eq:disc3A}
+    \Delta_4(Q) = -31\,648\,499\,794\,256\,652\,199\,161\,180\,576\,000\,000 < 0.
+  \end{equation}
+  Consequently, $A_{3A}$ has a complex-conjugate pair of non-real eigenvalues ($\approx \pm 1.3778 \pm 0.0884 i$)
+  and is not hyperbolic.
+  \item[\textup{(B)}] \textbf{Dropping $\hat{h}_j = 0$:} Take $\hat{h} = (1, \tfrac{1}{3}, -\tfrac{1}{3})^\top$,
+  $\hat{q}_0 = (0, 0, 0)^\top$, $\hat{q}_1 = (0, 2, -1)^\top$. Then $H = \PP(\hat{h}) \succ 0$
+  with exact Sylvester leading principal minors
+  \begin{equation}\label{eq:syl3B}
+    m_1 = 1 > 0, \qquad
+    m_2 = \frac{8}{9} - \frac{2\sqrt{5}}{15} > 0, \qquad
+    m_3 = \det(H) = \frac{79}{105} - \frac{44\sqrt{5}}{189} > 0,
+  \end{equation}
+  and $R_0 = U_0 = 0$, while $R_1 = Q_1 H^{-1} \ne \PP(H^{-1}\hat{q}_1) = U_1$.
+  The raw $9\times 9$ Jacobian $A_{3B} = \ASGS(\hat{W})$ satisfies
+  $\det(\lambda I_9 - A_{3B}) = \lambda^3 \det(\lambda^2 I_3 - B_{3B})$ where
+  $B_{3B} = H + \frac{1}{3}(R_1^2 + U_1 R_1 + U_1^2)$.
+  Let $c \coloneqq 945 \det(H) = 711 - 220\sqrt{5} > 0$ and
+  $M_{3B,\Z} \coloneqq 3675\, c^2 B_{3B} \in M_3(\Z[\sqrt{5}])$.
+  The scaled cubic discriminant $36 \Disc(M_{3B,\Z}) = a_3 + b_3 \sqrt{5}$ has exact
+  63-digit integer components
+  {\footnotesize\begin{align*}
+    a_3 &= 231\,175\,353\,534\,602\,553\,666\,966\,174\,166\,260\,776\,774\,480\,280\,484\,629\,041\,718\,750\,000 > 0, \\
+    b_3 &= -118\,259\,078\,723\,601\,836\,015\,694\,301\,508\,062\,841\,169\,341\,449\,994\,719\,343\,062\,500\,000 < 0,
+  \end{align*}}
+  satisfying $a_3^2 < 5 b_3^2$, which proves $\Disc(B_{3B}) < 0$. Hence $B_{3B}$ has a complex-conjugate
+  pair of non-real eigenvalues, so $A_{3B}$ is not hyperbolic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We summarize the exact algebraic reduction certified in our Lean~4 formalization (which works over
+any ordered field containing $s > 0$ with $s^2 = 5$, without any floating-point arithmetic):
+
+\textbf{Part~(A):} Because $T_1$ flips parity of Legendre indices and $T_2$ preserves parity,
+the $9\times 9$ flattened matrix $A_{3A}^2$ leaves the $4$-dimensional coordinate subspace
+$S_2 = \{1, 3, 5, 7\}$ invariant. Conjugating the $4\times 4$ restriction
+$(3675\, A_{3A})^2|_{S_2}$ by $D_s = \diag(1, 1, s, s)$ eliminates all $\sqrt{5}$ factors and
+yields $3675\, M_{4,\Z}$, where
+\[
+  M_{4,\Z} = \begin{pmatrix}
+    -6860 & 7350 & 2940 & 1960 \\
+    -36960 & 29400 & 8610 & 5880 \\
+    -99840 & 43050 & 33195 & 15540 \\
+    -119140 & 58800 & 29190 & 22295
+  \end{pmatrix} \in M_4(\Z).
+\]
+Its elementary symmetric invariants computed via Newton's power-sum identities from
+$\tr(M_{4,\Z}^k)$ ($k=1,2,3,4$) are $e_1 = 78030$, $e_2 = 1417826025$,
+$e_3 = 9000691812000$, and $e_4 = 18795645417150000$, whose monic quartic discriminant is
+\[
+  \Disc(M_{4,\Z}) = -30\,918\,360\,106\,214\,716\,238\,862\,480\,963\,915\,373\,318\,500\,000\,000\,000 < 0.
+\]
+Since any real-diagonalizable $9\times 9$ matrix has real-diagonalizable square and real-diagonalizable
+restriction to any coordinate-invariant subspace, and every real-diagonalizable $4\times 4$ matrix
+must have nonnegative monic quartic discriminant $\prod_{i<j}(\lambda_i - \lambda_j)^2 \ge 0$,
+$A_{3A}$ cannot be real-diagonalizable.
+
+\textbf{Part~(B):} For $H = \PP(1, \tfrac{1}{3}, -\tfrac{1}{3})$, completing the squares on
+$105 H$ with $a = 105 > 0$, $m_2^{\mathrm{sc}} = 9800 - 1470 s > 0$, and
+$m_3^{\mathrm{sc}} = 1225 c > 0$ ($c = 711 - 220 s > 0$, since $711^2 = 505521 > 242000 = 5\cdot 220^2$)
+gives
+\[
+  a\, m_2^{\mathrm{sc}}\, (105\, v^\top H v)
+  = m_2^{\mathrm{sc}} w_0^2 + w_1^2 + a\, m_3^{\mathrm{sc}}\, v_2^2 > 0
+  \qquad \forall v \in \R^3 \setminus \{0\},
+\]
+proving $H \succ 0$ algebraically. Since $R_0 = U_0 = 0$, the raw matrix $A_{3B}$ has block structure
+\[
+  A_{3B} = \begin{pmatrix}
+    0 & I_3 & 0 \\
+    H - \frac{1}{3} R_1 U_1 & 0 & \frac{1}{3}(R_1 + U_1) \\
+    0 & R_1 + U_1 & 0
+  \end{pmatrix},
+\]
+so row-block~1 of $A_{3B}^2$ is $(0,\; B_{3B},\; 0)$ with
+$B_{3B} = H + \frac{1}{3}(R_1^2 + U_1 R_1 + U_1^2)$. Thus $A_{3B}^2$ leaves the $3$-dimensional
+coordinate subspace $S_2 = \{3, 4, 5\}$ invariant with restriction $B_{3B}$.
+Scaling by $3675 c^2 > 0$ produces the exact $\Z[\sqrt{5}]$-matrix $M_{3B,\Z}$ whose scaled cubic
+discriminant $36 \Disc(M_{3B,\Z}) = a_3 + b_3 s$ satisfies $a_3 > 0$, $b_3 < 0$, and $a_3^2 < 5 b_3^2$,
+hence $\Disc(M_{3B,\Z}) < 0$. Because every real-diagonalizable $3\times 3$ matrix satisfies
+$36 \Disc(M) = 36 \prod_{i<j}(\lambda_i - \lambda_j)^2 \ge 0$, $A_{3B}$ cannot be real-diagonalizable.
+\end{proof}
+
+\section{Universal \texorpdfstring{$K=1$}{K=1} Global Hyperbolicity for Arbitrary Skewed Distributions}
+
+Section~5.3 of~\cite{KK2026} established hyperbolicity of the unregularized $K=1$ SGSWLME system
+for general $N$ only for symmetric uniform Legendre polynomials ($\langle \psi_1^3 \rangle = 0$).
+We show that symmetry of the probability distribution is completely unnecessary: \emph{every}
+probability distribution with finite moments through order~3 (including arbitrarily skewed Gamma,
+Beta, Log-Normal, or Laguerre distributions) yields an unconditionally hyperbolic $K=1$ system
+for all $N \ge 0$.
+
+\begin{theorem}[Universal $K=1$ Hyperbolicity for Arbitrary Skewness]\label{thm:skewedK1}
+Let $N \ge 0$, $g > 0$, and let $\{\psi_0, \psi_1\}$ be any orthonormal degree-$1$ polynomial basis
+with $\psi_0 \equiv 1$ and arbitrary third moment (skewness) $\tau \coloneqq \langle \psi_1^3 \rangle \in \R$,
+so that
+\begin{equation}\label{eq:PK1}
+  T_0 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
+  T_1 = \begin{pmatrix} 0 & 1 \\ 1 & \tau \end{pmatrix}, \qquad
+  \PP(v_0, v_1) = \begin{pmatrix} v_0 & v_1 \\ v_1 & v_0 + \tau v_1 \end{pmatrix}.
+\end{equation}
+For every $\hat{h} \in \R^2$ with $H = \PP(\hat{h}) \succ 0$ and every
+$\hat{q}_0, \dots, \hat{q}_N \in \R^2$, the unregularized raw Eq.~(4.7) system matrix $\ASGS(\hat{W})$
+is globally hyperbolic.
+\end{theorem}
+
+\begin{proof}
+Because every matrix in the $2$-dimensional subspace $\mathcal{A}_\tau \coloneqq \{\PP(v) : v \in \R^2\}$
+is a linear combination $v_0 I_2 + v_1 T_1$ of $I_2$ and the single symmetric matrix $T_1$,
+$\mathcal{A}_\tau$ is a commutative unital $\R$-subalgebra of symmetric $2\times 2$ matrices.
+Indeed, by the Cayley--Hamilton identity $T_1^2 = I_2 + \tau T_1$, we have for all $a, b \in \R^2$:
+\begin{equation}\label{eq:K1comm}
+  \PP(a)\PP(b) = \PP(a_0 b_0 + a_1 b_1,\; a_0 b_1 + a_1 b_0 + \tau a_1 b_1) = \PP(b)\PP(a).
+\end{equation}
+Moreover, if $H = \PP(h_0, h_1) \succ 0$, then $\det(H) = h_0(h_0 + \tau h_1) - h_1^2 > 0$, and
+the exact inverse is
+\begin{equation}\label{eq:HinvK1}
+  H^{-1} = \frac{1}{\det(H)} \begin{pmatrix} h_0 + \tau h_1 & -h_1 \\ -h_1 & h_0 \end{pmatrix}
+  = \PP\!\left(\frac{h_0 + \tau h_1}{\det(H)},\; \frac{-h_1}{\det(H)}\right) \in \mathcal{A}_\tau.
+\end{equation}
+Since $\mathcal{A}_\tau$ is closed under multiplication and $\PP(v) e_0 = v$ for all $v \in \R^2$,
+we obtain exact quotient compatibility: for every $0 \le m \le N$,
+$R_m = \PP(\hat{q}_m) H^{-1} \in \mathcal{A}_\tau$ must equal
+$\PP(R_m e_0) = \PP(\PP(\hat{q}_m) H^{-1} e_0) = \PP(H^{-1} \PP(\hat{q}_m) e_0) = \PP(H^{-1} \hat{q}_m) = U_m$.
+Hence $R_m = U_m = U_m^\top$ and $[U_0, H] = [U_0, U_m] = 0$ hold unconditionally for all
+$\tau \in \R$ and all $N \ge 0$. Applying Theorem~\ref{thm:general} completes the proof.
+\end{proof}
+
+\section{Formal Verification in Pure Lean~4.36.0 and Independent Python Audit}
+
+All four theorems above have been formally verified end-to-end in pure Lean~4.36.0 with zero
+external dependencies (no Mathlib), zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms,
+and zero \texttt{native\_decide}, \texttt{unsafe}, or \texttt{partial} declarations. Every main theorem
+operates directly on the raw Eq.~(4.7) block Jacobian \texttt{A\_SGSWLME} over an abstract ordered field
+\texttt{OrdField F}. Table~\ref{tab:lean} summarizes the modular structure and kernel audit.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the pure Lean~4.36.0 formalization (\texttt{lake build}: 22/22 jobs, 0 warnings).}
+\label{tab:lean}
+\smallskip
+\small
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Thms} & \textbf{Verified Content} \\
+\midrule
+\texttt{OrderedField.lean} & 528 & 51 & Ordered field axioms, SPD symmetrizability (real eigenvalues \& zero Jordan defect) \\
+\texttt{BlockMatrix.lean} & 657 & 20 & Raw Eq.~(4.7) \texttt{A\_SGSWLME}, $L$, $L^{-1}$, $D$, block-similarity hyperbolicity transfer \\
+\texttt{GeneralSymmetrization.lean} & 896 & 11 & \textbf{Theorem~\ref{thm:general}} end-to-end for all $N, K \in \mathbb{N}$ \\
+\texttt{MinimalRegularization.lean} & 556 & 8 & \textbf{Theorem~\ref{thm:minimal}} (global hyperbolicity, SPD $\Sschur$, exact transport \& wave eigenmodes) \\
+\texttt{SkewedK1.lean} & 215 & 9 & \textbf{Theorem~\ref{thm:skewedK1}} for all $N \in \mathbb{N}$ and all $\tau \in F$ \\
+\texttt{SharpnessCommon.lean} & 1,540 & 66 & $\Z[\sqrt{5}]$ arithmetic, invariant-subspace restriction, certified $3\times 3$ and $4\times 4$ discriminant bounds \\
+\texttt{Sharpness3A.lean} & 626 & 28 & \textbf{Theorem~\ref{thm:sharpness}(A)} end-to-end from raw \texttt{A\_SGSWLME} \\
+\texttt{Sharpness3B.lean} & 786 & 21 & \textbf{Theorem~\ref{thm:sharpness}(B)} ($H_{3B} \succ 0$ via exact squares, $\Disc < 0$) \\
+\texttt{MainTheorems.lean} + root & 163 & 5 & Master assembly of all five top-level theorems \\
+\midrule
+\textbf{Total} & \textbf{5,967} & \textbf{219} & \textbf{Axioms:} \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition, an independent Python~3/SymPy script (\texttt{verify\_sgswlme.py}) executes five exact
+symbolic and numerical verification suites covering:
+(1)~Theorem~\ref{thm:minimal} for Legendre, Hermite, and Laguerre bases across $K=1..3$, $N=0..3$;
+(2)~Theorem~\ref{thm:general} with singular $U_1 = 0$ and non-commuting $U_j$ across $K+1=2..4$, $N=1..3$;
+(3)~Theorem~\ref{thm:sharpness}(A) exact characteristic polynomial~\eqref{eq:char3A} and quartic discriminant~\eqref{eq:disc3A};
+(4)~Theorem~\ref{thm:sharpness}(B) exact Sylvester minors~\eqref{eq:syl3B}, block reduction, and negative cubic discriminant; and
+(5)~Theorem~\ref{thm:skewedK1} symbolic commutativity and quotient compatibility for symbolic $\tau \in \R$.
+All five suites pass 100\%.
+
+\begin{thebibliography}{9}
+\bibitem{KK2026}
+S.~Kuijpers and J.~Koellermeier,
+\emph{On Hyperbolic Stochastic Galerkin Projections of Shallow Water Linearised Moment Equations},
+arXiv:2607.14750v1 (July 17, 2026),
+\url{https://arxiv.org/abs/2607.14750}.
+\end{thebibliography}
+
+\end{document}

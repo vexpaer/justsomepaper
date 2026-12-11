@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Iodd}{I_{\mathrm{odd}}}
+\newcommand{\Ieven}{I_{\mathrm{even}}}
+\newcommand{\diag}{\mathrm{diag}}
+
+\title{\textbf{Complete Classification of Yong Structural Stability for\\
+Two-Node EQMOM--BGK Closures with Skewed Kernels}}
+\author{Ximing Wang\\[3pt]{\small Formalized Mathematical Research Report (Round 35)}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely resolve the open structural-stability problem posed by Zhang, Huang, and Yong (\emph{SIAM J.\ Math.\ Anal.} \textbf{56}(4):4687--4711, 2024, \S 6.2, Examples 6.6--6.7) for two-node Extended Quadrature Method of Moments (EQMOM) BGK moment closures with general (non-even, skewed) kernel functions. We derive the exact $5\times 5$ flux Jacobian on the equilibrium manifold and prove a Galilean congruence reduction to a single normalized reference state. By constructing the exact five-parameter Hankel parameterization of all symmetric positive-definite symmetrizers and factoring the six $5\times 5$ minors of the universal $6\times 5$ block-diagonalization compatibility system, we establish an exact necessary and sufficient algebraic criterion for Yong's structural stability condition (III):
+\[
+\Iodd(m_3,p,m_5) := m_5 + (8p-10)m_3 - \frac{m_3^3}{p^2} = 0
+\qquad\text{and}\qquad
+\Phi(m_3,p) := 4p^2(1-p) - m_3^2 > 0,
+\]
+where $(m_3,m_4,m_5)$ are the standardized kernel moments and $p>0$ satisfies the equilibrium cubic $2p^3-(m_4-3)p-m_3^2=0$. This recovers the even-kernel criterion $3<m_4<5$ of Zhang--Huang--Yong (Theorem 2.10) and yields a universal skewness barrier $m_3^2 < 16/27$ ($|m_3|<4/(3\sqrt{3})\approx 0.769800$). Applying the classification, we definitively refute both non-even test kernels in \S 6.2 of Zhang--Huang--Yong (2024): Example~6.7 (Erlang-2) violates the skewness barrier ($m_3^2=2>16/27$), while Example~6.6 ($\alpha=303/500$, $\beta=267/500$) satisfies $p\in(9/10,19/20)$ and $\sigma_0^5 \Iodd \le -5.125859\times 10^{-4}<0$, so both fail Condition~(III) at every equilibrium $(\rho,U,\sigma>0)$. Finally, we construct an explicit skewed six-Gaussian-mixture positive kernel $K_*$ ($m_3=1/50\neq 0$) that is globally strictly hyperbolic and satisfies Yong's Conditions (I)--(III) everywhere. All results are verified symbolically/numerically in Python~3 and formally proved end-to-end in pure Lean~4.36.0 (4,599 lines, 245 theorems, zero \texttt{sorry}, core axioms only).
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+
+Consider the 1D kinetic BGK equation $\partial_t f + \xi\,\partial_x f = \frac{1}{\tau}(f_{\mathrm{eq}} - f)$ closed by the two-node Extended Quadrature Method of Moments (EQMOM) of order $M=5$ with a normalized kernel $K(\xi)$ satisfying $m_0=1$, $m_1=0$, $m_2=1$, and arbitrary higher moments $(m_3,m_4,m_5)\in\R^3$:
+\[
+f(t,x,\xi) = \sum_{i=1}^2 \frac{w_i}{\sigma}\,K\!\left(\frac{\xi - u_i}{\sigma}\right),
+\qquad w_1, w_2 > 0,\quad \sigma > 0,\quad u_1 \neq u_2.
+\]
+The conserved moments are $M_k = \int_\R \xi^k f\,d\xi$ for $k=0,1,2,3,4$, and the closing flux moment is $M_5 = \int_\R \xi^5 f\,d\xi$. In \cite{ZHY2024}, Zhang, Huang, and Yong analyzed Yong's structural stability conditions (I)--(III) \cite{Yong1999} for this system. At a local Maxwellian equilibrium $f_{\mathrm{eq}}(\xi) = \frac{\rho}{\sqrt{2\pi\theta}} \exp\!\bigl(-\frac{(\xi-U)^2}{2\theta}\bigr)$ with $\rho>0$, $U\in\R$, and $\theta>0$, Condition~(I) (existence of a symmetric positive-definite symmetrizer $A_0$ for the flux Jacobian $A = \partial M_{1..5}/\partial M_{0..4}$) and Condition~(II) (block-diagonalization compatibility with the BGK source Jacobian $S_M$) are automatically satisfied, leaving Condition~(III) (dissipativeness / strict negativity of the relaxation block in $P^{-\top}A_0 P^{-1}$) as the decisive stability criterion.
+
+For \emph{even} kernels ($m_3=m_5=0$), Zhang--Huang--Yong \cite[Theorem 2.10]{ZHY2024} proved that Condition~(III) holds if and only if $3 < m_4 < 5$ (including the degenerate $m_4=3$ Gaussian limit via the modified closure). In \S 6.2 (p.~18), however, they tested an uneven strictly hyperbolic kernel (Example~6.6) and the Erlang-2 kernel (Example~6.7) and explicitly noted:
+\begin{quote}
+\emph{``Notice that the corresponding moment system is strictly hyperbolic, while whether the structural stability condition (III) is respected remains unclear.''}
+\end{quote}
+The present work resolves this open problem completely across arbitrary $(m_3,m_4,m_5)\in\R^3$.
+
+\section{Equilibrium Manifold and Galilean Congruence Reduction}
+
+At a Maxwellian equilibrium $(\rho,U,\theta)$ with $\rho,\theta>0$, let $s = \sigma > 0$ be the equilibrium kernel scale and set $p := \frac{\theta}{\sigma^2} - 1 > 0$ (so $\theta = \sigma^2(p+1)$). In standardized variables $u_i = U + \sigma \hat{u}_i$, matching the equilibrium moments $M_k = \rho\,\mathbb{E}[(U+\sqrt{\theta}Z)^k]$ ($Z\sim\mathcal{N}(0,1)$) up to $k=4$ reduces to:
+\begin{align*}
+w_1 + w_2 &= 1, &
+w_1\hat{u}_1 + w_2\hat{u}_2 &= 0, &
+w_1\hat{u}_1^2 + w_2\hat{u}_2^2 &= p,
+\end{align*}
+together with $w_1\hat{u}_1^3 + w_2\hat{u}_2^3 + m_3 = 0$ and $w_1\hat{u}_1^4 + w_2\hat{u}_2^4 + 6p + 3 + m_4 = 3(p+1)^2$. Using the two-node relation $w_1\hat{u}_1^4 + w_2\hat{u}_2^4 = p^3 + \frac{(w_1\hat{u}_1^3+w_2\hat{u}_2^3)^2}{p}$, the equilibrium parameter $p>0$ is governed by the depressed cubic
+\begin{equation}\label{eq:cubic}
+q(p) := 2p^3 - (m_4 - 3)p - m_3^2 = 0.
+\end{equation}
+On this equilibrium manifold, differentiating the implicit map $(M_0,\dots,M_4)\mapsto (w_1,w_2,u_1,u_2,\sigma)$ and applying the Galilean shift-scale matrix $G(U,\sigma)_{jk} = \binom{j}{k} U^{j-k}\sigma^k$ ($0\le k\le j\le 4$) yields the exact companion flux Jacobian $A_0(m_3,p,m_5)$ at $(U=0,\sigma=1)$:
+\begin{small}
+\begin{align}
+a_0 &= \frac{-3\bigl(-m_3^5 + 13m_3^3 p^3 + 3m_3^3 p^2 + 4m_3^3 p + m_3^2 m_5 p^2 + 8m_3 p^6 + 2m_3 p^5 + 66m_3 p^4 - m_5 p^5 - 5m_5 p^4\bigr)}{2p^2(m_3^2+4p^3)},\nonumber\\
+a_1 &= \frac{3\bigl(6m_3^4 p + m_3^4 - 33m_3^2 p^4 + 52m_3^2 p^3 - 5m_3^2 p^2 - 5m_3 m_5 p^3 + 12p^7 - 8p^6 - 20p^5\bigr)}{p^2(m_3^2+4p^3)},\nonumber\\
+a_2 &= \frac{-5m_3^5 + 74m_3^3 p^3 + 28m_3^3 p^2 + 24m_3^3 p + 5m_3^2 m_5 p^2 + 16m_3 p^6 + 52m_3 p^5 + 396m_3 p^4 - 10m_5 p^5 - 30m_5 p^4}{2p^2(m_3^2+4p^3)(p+1)},\nonumber\\
+a_3 &= \frac{-6m_3^4 p - m_3^4 + 38m_3^2 p^4 - 42m_3^2 p^3 + 10m_3^2 p^2 + 5m_3 m_5 p^3 + 8p^7 + 48p^6 + 40p^5}{p^2(m_3^2+4p^3)(p+1)},\nonumber\\
+a_4 &= \frac{-9m_3^3 p - 4m_3^3 + 24m_3 p^4 - 66m_3 p^3 + 5m_5 p^3}{2p(m_3^2+4p^3)(p+1)}.\label{eq:a_coeffs}
+\end{align}
+\end{small}
+
+\begin{theorem}[Galilean Congruence Reduction]\label{thm:galilean}
+For any normalized kernel $(m_3,m_4,m_5)\in\R^3$ and any positive root $p>0$ of \eqref{eq:cubic}, the full EQMOM--BGK pair $(A(U,\sigma), S_M(U,\theta))$ with $\theta = \sigma^2(p+1)$ satisfies
+\[
+A(U,\sigma) = G(U,\sigma)(U I_5 + \sigma A_0)G(U,\sigma)^{-1},
+\qquad
+S_M(U,\theta) = G(U,\sigma)\,S_M(0,p+1)\,G(U,\sigma)^{-1},
+\]
+and the Galilean transform $P(U,\sigma) = G(U,\sigma)P_0 G(U,\sigma)^{-1}$ preserves Yong's structural stability conditions (I)--(III): $(A(U,\sigma),S_M(U,\theta))$ satisfies Condition~(III) if and only if $(A_0, S_M(0,p+1))$ satisfies Condition~(III).
+\end{theorem}
+
+\begin{proof}
+Since $G=G(U,\sigma)$ is invertible lower-triangular ($\det G = \sigma^{10}>0$), the congruence map $S\mapsto G^{-\top} S\, G^{-1}$ is a bijection between symmetric positive-definite matrices satisfying $S A_0 = A_0^\top S$ and those satisfying $\tilde{S} A(U,\sigma) = A(U,\sigma)^\top \tilde{S}$. Moreover, $S_M(0,p+1)$ has nullspace spanned by the first three basis vectors and last two rows $[-3T^2,0,6T,0,-1]$ and $[0,3T,0,-1,0]$ ($T=p+1$), whose conjugation by $G(U,\sigma)$ equals $S_M(U,\theta)$ identically. Hence the block-diagonalization and dissipativeness of the $2\times 2$ relaxation block are invariant.
+\end{proof}
+
+\section{Exact Classification of Yong Condition (III) and Skewness Barrier}
+
+We now characterize all symmetrizers of a $5\times 5$ companion matrix $A = C(a_0,\dots,a_4)$ and their compatibility with $S_M(0,T)$ ($T=p+1$).
+
+\begin{lemma}[Hankel Symmetrizer Parameterization and Compatibility Minors]\label{lem:hankel}
+A symmetric matrix $S\in\R^{5\times 5}$ satisfies $SA = A^\top S$ if and only if $S = U_a^\top H_{\mathrm{rev}}(Y) U_a$, where
+\[
+U_a = \begin{pmatrix}
+-1 & 0 & 0 & 0 & 0\\
+a_4 & -1 & 0 & 0 & 0\\
+a_3 & a_4 & -1 & 0 & 0\\
+a_2 & a_3 & a_4 & -1 & 0\\
+a_1 & a_2 & a_3 & a_4 & -1
+\end{pmatrix},
+\qquad
+H_{\mathrm{rev}}(Y)_{r,c} = Y_{8-r-c},
+\]
+and $(Y_0,Y_1,Y_2,Y_3,Y_4)\in\R^5$ generate $Y_{k+5} = \sum_{j=0}^4 a_j Y_{k+j}$ ($k=0,1,2,3$). Under $P_0^{-1}$ (which maps the conserved block $\mathrm{span}(e_0,e_1,e_2)$ and adds $[0,3T,0,1,0]^\top$, $[-3T^2,0,6T,0,1]^\top$), the off-diagonal block-diagonalization equations $P_0^{-\top} S P_0^{-1}\big|_{[0..2]\times[3..4]}=0$ reduce to a $6\times 5$ linear system $C(a,T)Y=0$ whose six $5\times 5$ minors (omitting row $r\in\{0,\dots,5\}$) are
+\[
+\bigl(3T\Iodd^{\mathrm{abs}},\; 3T^2\Ieven^{\mathrm{abs}},\; 9T^2\Iodd^{\mathrm{abs}},\; -3T\Ieven^{\mathrm{abs}},\; -3T\Iodd^{\mathrm{abs}},\; -3T^2\Ieven^{\mathrm{abs}}\bigr),
+\]
+where $\Iodd^{\mathrm{abs}} = 3T^2 a_4 + T a_2 + a_0$ and $\Ieven^{\mathrm{abs}} = a_1 + 3T a_3 - 15T^2$.
+\end{lemma}
+
+Substituting \eqref{eq:a_coeffs} and $T=p+1$ into Lemma~\ref{lem:hankel} produces a remarkable cancellation: $\Ieven^{\mathrm{abs}}\equiv 0$ holds identically for all $(m_3,p,m_5)$, while $\Iodd^{\mathrm{abs}}$ collapses to
+\begin{equation}\label{eq:Iodd}
+\Iodd(m_3,p,m_5) = m_5 + (8p - 10)m_3 - \frac{m_3^3}{p^2}.
+\end{equation}
+On the compatibility hypersurface $\Iodd=0$, the nullspace of $C$ is one-dimensional and spanned by $Y_c = (1, Y_{c,1}, Y_{c,2}, Y_{c,3}, Y_{c,4})^\top$:
+\begin{align*}
+Y_{c,1} &= -\frac{2m_3}{p}, \qquad
+Y_{c,2} = \frac{3m_3^2 - 4p^3 + 4p^2}{p^2}, \qquad
+Y_{c,3} = \frac{4m_3(-m_3^2 + 4p^3 - 4p^2)}{p^3},\\
+Y_{c,4} &= \frac{5m_3^4 - 43m_3^2 p^3 + 37m_3^2 p^2 + 4p^6 - 32p^5 + 28p^4}{p^4}.
+\end{align*}
+Furthermore, the associated Hankel matrix $H_4(Y_c) = (Y_{c,i+j})_{0\le i,j\le 4}$ admits an exact global $LDL^\top$ factorization $H_4(Y_c) = L(m_3,p) D(m_3,p) L(m_3,p)^\top$, where $L$ is unit lower-triangular and
+\begin{equation}\label{eq:D_diag}
+D(m_3,p) = \diag\!\left(1,\; \frac{\Phi}{p^2},\; \frac{3(p+1)\Phi}{p^2},\; \frac{6(p+1)^2\Phi}{p^2},\; \frac{6(p+1)^3\Phi}{p^2}\right),
+\qquad
+\Phi(m_3,p) := 4p^2(1-p) - m_3^2.
+\end{equation}
+Since $S = U_a^\top J_{\mathrm{rev}} H_4(Y) J_{\mathrm{rev}} U_a$ ($\det(J_{\mathrm{rev}}U_a) = \pm 1$) and the $2\times 2$ relaxation block is $B_{22} = \begin{pmatrix} Y_0 & Y_1 \\ Y_1 & Y_2 + 6T Y_0 \end{pmatrix}$ with principal minors $Y_0$ and $Y_0^2(3(p+1) + \Phi/p^2) > 0$ whenever $Y_0>0$ and $\Phi>0$, we obtain the complete classification.
+
+\begin{theorem}[Exact Classification and Universal Skewness Barrier]\label{thm:classification}
+Let $(m_3,m_4,m_5)\in\R^3$ be any normalized kernel with equilibrium root $p>0$. Then at every equilibrium $(\rho,U,\sigma>0)$ with $\theta=\sigma^2(p+1)$:
+\begin{enumerate}
+\item[(a)] Yong's structural stability condition (III) holds if and only if
+\[
+\Iodd(m_3,p,m_5) = m_5 + (8p-10)m_3 - \frac{m_3^3}{p^2} = 0
+\qquad\text{and}\qquad
+\Phi(m_3,p) = 4p^2(1-p) - m_3^2 > 0.
+\]
+\item[(b)] (\emph{Even-kernel recovery}) If $m_3=m_5=0$, then $\Iodd=0$ automatically and $\Phi(0,p)>0 \iff 0<p<1 \iff 3<m_4<5$, recovering \cite[Theorem 2.10]{ZHY2024}.
+\item[(c)] (\emph{Universal skewness barrier}) Because $16 - 27\cdot 4p^2(1-p) = 4(3p-2)^2(3p+1)\ge 0$ for all $p>0$, $\Phi(m_3,p)>0$ implies
+\[
+m_3^2 < \frac{16}{27} \qquad \Bigl(|m_3| < \frac{4}{3\sqrt{3}} \approx 0.76980036\Bigr)
+\qquad\text{and}\qquad 0 < p < 1.
+\]
+\item[(d)] (\emph{Zero-skewness asymmetric obstruction}) If $m_3=0$ and $m_5\neq 0$, then $\Iodd = m_5 \neq 0$, so Condition~(III) fails unconditionally.
+\end{enumerate}
+\end{theorem}
+
+\section{Definitive Refutation of Examples 6.6 and 6.7}
+
+Theorem~\ref{thm:classification} immediately resolves the two non-even test kernels in \cite[\S 6.2]{ZHY2024} in the negative.
+
+\begin{theorem}[Refutation of Examples 6.6 and 6.7]\label{thm:refutation}
+Both non-even kernels examined in \cite[\S 6.2]{ZHY2024} fail Yong's structural stability condition (III) at every equilibrium $(\rho,U,\sigma>0)$:
+\begin{enumerate}
+\item[(a)] \textbf{Example 6.7 (Erlang-2 kernel, $K(\xi)=\xi e^{-\xi}\mathbf{1}_{\xi>0}$):} Standardized moments are $m_3=\sqrt{2}$, $m_4=6$, $m_5=16\sqrt{2}$. Since $m_3^2 = 2 > 16/27$, the universal skewness barrier (Theorem~\ref{thm:classification}(c)) is violated (and $\Iodd \approx 23.8819 > 0$), so Condition~(III) fails everywhere.
+\item[(b)] \textbf{Example 6.6 ($\alpha=303/500$, $\beta=267/500$):} The raw moments $\tilde{m}_k = \frac{1}{(k+1-\alpha)(k+2-\alpha)} + \frac{(-1)^k}{(k+1-\beta)(k+2-\beta)}$ yield exact variance $v \approx 0.07304289$, $\kappa_3 \approx -7.908175\times 10^{-4} < 0$, $m_3^2 \approx 1.604792\times 10^{-3}$, and $m_4 \approx 4.745505 > 231/50 = 3 + 2(9/10)^2$. Hence the unique positive root of \eqref{eq:cubic} satisfies $p\in(9/10,19/20)$ (since $q(9/10)\approx -0.114560 < 0 < 0.054915\approx q(19/20)$). Because $\kappa_3 < 0$ and $p > 9/10$,
+\[
+v^{5/2}\Iodd = \kappa_5 + (8p-10)v\kappa_3 - \frac{\kappa_3^3}{v^2 p^2}
+< \kappa_5 - \frac{14}{5}v\kappa_3 - \frac{\kappa_3^3}{v^2(9/10)^2}
+\approx -5.125859\times 10^{-4} < 0.
+\]
+Thus $\Iodd < 0$ strictly, and Condition~(III) fails at every equilibrium $(\rho,U,\sigma>0)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Explicit Skewed Positive Kernel Satisfying Condition (III)}
+
+To prove that the structurally stable skewed locus is non-empty and physically realizable (with strictly positive kernel density, global strict hyperbolicity, and non-zero skewness), we construct an explicit six-Gaussian-mixture kernel.
+
+\begin{theorem}[Skewed Globally Strictly Hyperbolic Witness $K_*$]\label{thm:witness}
+Consider the six-Gaussian-mixture probability density with variance $s^2 = 1/2$ and nodes $x = (-3,-2,-1,0,2,3)$:
+\[
+K_*(\xi) = \sum_{j=0}^5 w_j\,\frac{1}{\sqrt{2\pi s^2}}\exp\!\left(-\frac{(\xi - x_j)^2}{2s^2}\right),
+\]
+with strictly positive rational weights summing to $1$:
+\[
+(w_0,\dots,w_5) = \left(\frac{11683}{2278125},\; \frac{377957}{8100000},\; \frac{30779}{2430000},\; \frac{6392027}{7290000},\; \frac{1331503}{24300000},\; \frac{143191}{36450000}\right).
+\]
+Then $K_*$ satisfies:
+\begin{enumerate}
+\item[(a)] Exact moments $m_0=1$, $m_1=0$, $m_2=1$, $m_3 = \frac{1}{50} \neq 0$, $m_4 = \frac{5197}{1125}$, $m_5 = \frac{5671}{101250}$, and exact equilibrium root $p_* = \frac{9}{10}$ with well-definedness margin $m_4 - (3 + \frac{8}{9}m_3^2) = \frac{3036}{1875} > 0$.
+\item[(b)] Global strict hyperbolicity via \cite[Theorem 2.8]{ZHY2024}: the associated $b$-polynomial
+\[
+p_b(t) = t^5 - \frac{1}{2}t^3 - \frac{1}{300}t^2 + \frac{1553}{27000}t + \frac{34829}{12150000}
+\]
+has strict alternating signs $(-,+,-,+,-,+)$ at $\{-1, -\tfrac{1}{2}, -\tfrac{1}{5}, 0, \tfrac{1}{2}, 1\}$, certifying five distinct real roots in $(-1,1)$.
+\item[(c)] Exact compatibility and dissipativeness: $\Iodd(m_3,p_*,m_5) = 0$ and $\Phi(m_3,p_*) = \frac{809}{2500} > 0$, so $K_*$ satisfies Yong's structural stability conditions (I)--(III) at every equilibrium $(\rho,U,\sigma>0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Skewed EQMOM--BGK Structural Stability Results (Theorems~\ref{thm:classification}--\ref{thm:witness}).}
+\label{tab:summary}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Kernel & $m_3$ & $m_4$ & $p$ & $\Iodd$ & $\Phi$ / Yong (III) \\
+\midrule
+Even ($m_3=m_5=0$) & $0$ & $(3,5)$ & $(0,1)$ & $0$ & $\Phi = 4p^2(1-p) > 0$ (\textbf{Pass}) \\
+Example 6.7 (Erlang-2) & $\sqrt{2}$ & $6$ & $\approx 1.482$ & $\approx 23.882$ & $m_3^2 = 2 > 16/27$ (\textbf{Fail}) \\
+Example 6.6 ($\alpha=\tfrac{303}{500},\beta=\tfrac{267}{500}$) & $\approx -0.0401$ & $\approx 4.7455$ & $\in(\tfrac{9}{10},\tfrac{19}{20})$ & $< 0$ & $\Iodd\neq 0$ (\textbf{Fail}) \\
+Skewed Witness $K_*$ & $1/50$ & $5197/1125$ & $9/10$ & $0$ & $809/2500 > 0$ (\textbf{Pass}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Pure Lean 4.36.0 and Python}
+
+The entire theory (Theorems~\ref{thm:galilean}--\ref{thm:witness} and Lemma~\ref{lem:hankel}) is formalized end-to-end in pure Lean~4.36.0 over an arbitrary ordered field \texttt{OrdField F}, with zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, and zero custom axioms (\texttt{\#print axioms} confirms only core Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). Table~\ref{tab:lean} summarizes the 9-file, 4,599-line, 245-theorem codebase; an independent Python~3 script (\texttt{verify\_eqmom\_skewed\_stability.py}) passes 4/4 symbolic and numerical verification suites.
+
+\begin{table}[htbp]
+\centering
+\caption{Pure Lean 4.36.0 Formalization Architecture (\texttt{lake build}: 20/20 jobs, 0 errors, 0 warnings).}
+\label{tab:lean}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrl}
+\toprule
+Module & Lines & Theorems & Role \\
+\midrule
+\texttt{OrdField.lean} & 632 & 93 & Ordered-field axiomatization, powers, finite sums \\
+\texttt{Mat5.lean} & 264 & 29 & $5\times 5$ matrices, \texttt{IsPosDef}, congruence invariance \\
+\texttt{ModelDef.lean} & 569 & 15 & EQMOM equilibrium cubic, flux Jacobian, Galilean $G(U,s)$ \\
+\texttt{SymmetrizerChar.lean} & 526 & 20 & Hankel symmetrizer parameterization, $6\times 5$ minors \\
+\texttt{Classification.lean} & 1,092 & 27 & $\Ieven\equiv 0$, $\Iodd$, $LDL^\top$, skewness barrier $16/27$ \\
+\texttt{Refutations.lean} & 1,010 & 48 & Definitive refutations of Examples 6.6 and 6.7 \\
+\texttt{SkewedWitness.lean} & 388 & 9 & Skewed 6-Gaussian witness $K_*$, 6-point sign certificate \\
+\texttt{MainTheorems.lean} + root & 118 & 4 & 4 master theorems + \texttt{\#print axioms} audit \\
+\midrule
+\textbf{Total} & \textbf{4,599} & \textbf{245} & \textbf{100\% pure Lean 4.36.0, 0 \texttt{sorry}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{ZHY2024}
+R.~Zhang, Q.~Huang, and W.-A.~Yong,
+\emph{Stability analysis of an extended quadrature method of moments for kinetic equations},
+SIAM J.\ Math.\ Anal.\ \textbf{56} (2024), no.~4, 4687--4711,
+\href{https://doi.org/10.1137/23M157911X}{doi:10.1137/23M157911X},
+\href{https://arxiv.org/abs/2306.07945}{arXiv:2306.07945}.
+
+\bibitem{Yong1999}
+W.-A.~Yong,
+\emph{Singular perturbations of first-order hyperbolic systems with stiff source terms},
+J.\ Differential Equations \textbf{155} (1999), no.~1, 89--132.
+\end{thebibliography}
+
+\end{document}

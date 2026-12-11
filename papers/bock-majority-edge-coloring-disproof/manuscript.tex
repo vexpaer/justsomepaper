@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Disproof of the Majority 3-Edge-Coloring Conjecture\\of Bock et al.\ and an Infinite 3-Connected Planar Counterexample Family}
+\author{Ximing Wang\\[3pt]{\small Formalized in Pure Lean 4.36.0}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bock, Kalinowski, Pardey, Pil\'sniak, Rautenbach, and Wo\'zniak (\emph{Electronic Journal of Combinatorics} \textbf{30}(1), 2023, \#P1.42) proved that every finite simple graph $G$ with minimum degree $\delta(G) \ge 2$ admits a majority $4$-edge-coloring, and conjectured that every such graph requiring $4$ colors contains an induced subgraph $H$ of maximum degree $\Delta(H) = 3$ and chromatic index $\chi'(H) = 4$. The same conjecture was restated as Conjecture~17 by Kalinowski, Pil\'sniak, and Stawiski (\texttt{arXiv:2312.00922}, 2023).
+
+We disprove both statements in a strongly strengthened form. First, we prove a universal parity obstruction: no finite simple graph on an even number of vertices with degree sequence $(5, 3, 3, \dots, 3)$ admits a majority $3$-edge-coloring. Consequently, the $5$-wheel $W_5 = C_5 \vee K_1$ on $6$ vertices and $10$ edges satisfies $\chi'_m(W_5) = 4$, yet every subgraph $H \subseteq W_5$ (induced or non-induced) with $\Delta(H) \le 3$ is properly $3$-edge-colorable ($\chi'(H) \le 3$). Exhaustive verification confirms that $W_5$ is strictly minimal ($0$ counterexamples on $n \le 5$). Second, by iterated $Y$--$\Delta$ (triangle) expansion of a degree-$3$ vertex starting from $W_5$, we construct an infinite family $\{G_k\}_{k \ge 0}$ of connected planar graphs of order $6 + 2k$ and size $10 + 3k$ with $\delta(G_k) = 3$, $\chi'_m(G_k) = 4$, and no subgraph (induced or non-induced) of maximum degree $3$ and chromatic index $4$. Third, we establish the exact classification of all wheels: for every $m \ge 3$, $W_m$ admits a majority $3$-edge-coloring if and only if $m \neq 5$. All theorems are formally verified end-to-end in pure Lean~4.36.0 (2,936 lines, 86 theorems, zero Mathlib, zero \texttt{sorry}, core axioms only) and independently checked by a zero-dependency Python~3 script.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite, simple, undirected graph. An edge-coloring $c : E(G) \to \{0, 1, \dots, k-1\}$ is a \emph{majority $k$-edge-coloring} if for every vertex $u \in V(G)$ and every color $\alpha \in \{0, 1, \dots, k-1\}$, at most half of the edges incident with $u$ receive color $\alpha$:
+\[
+2 \cdot \bigl|\{e \in E(G) : u \in e \text{ and } c(e) = \alpha\}\bigr| \le \deg_G(u).
+\]
+The \emph{majority chromatic index} $\chi'_m(G)$ is the least integer $k$ for which $G$ admits a majority $k$-edge-coloring. Note that a majority edge-coloring exists if and only if $G$ has no pendant vertices (i.e., $\delta(G) \ge 2$), and at any vertex of degree $2$ or $3$ the majority condition requires all incident edges to receive pairwise distinct colors.
+
+Bock, Kalinowski, Pardey, Pil\'sniak, Rautenbach, and Wo\'zniak~\cite{BKPPRW2023} initiated the systematic study of majority edge-colorings, proving that $\chi'_m(G) \le 4$ whenever $\delta(G) \ge 2$ (Theorem~2) and $\chi'_m(G) \le 3$ whenever $\delta(G) \ge 4$ (Theorem~3). Observing that Class~2 cubic and subcubic graphs (those with $\Delta(H) = 3$ and chromatic index $\chi'(H) = 4$) require $4$ colors, they posed the following conjecture in Section~1 (p.~2) of~\cite{BKPPRW2023}:
+
+\begin{conjecture}[Bock et al., EJC 30(1), 2023, \#P1.42, Section~1]\label{conj:bock}
+All graphs for which $4$ colors are needed contain an induced subgraph of maximum degree $3$ and chromatic index $4$.
+\end{conjecture}
+
+The same conjecture was subsequently highlighted as Conjecture~17 in Kalinowski, Pil\'sniak, and Stawiski~\cite{KPS2023}:
+
+\begin{conjecture}[Kalinowski--Pil\'sniak--Stawiski, \texttt{arXiv:2312.00922}, Conjecture~17]\label{conj:kps}
+Every graph $G$ without pendant edges admits a majority $3$-edge-coloring unless $G$ contains a Class~$2$ graph $H$ with $\Delta(H) = 3$ as an induced subgraph, and with some vertices of $H$ of degrees at most $3$ in $G$.
+\end{conjecture}
+
+\subsection{Main Results}
+
+We refute both Conjecture~\ref{conj:bock} and Conjecture~\ref{conj:kps}, as well as their strengthened non-induced variant (replacing ``induced subgraph'' by arbitrary ``subgraph'').
+
+\begin{theorem}[Universal Parity Obstruction]\label{thm:parity}
+Let $G$ be a finite simple graph on an even number of vertices $n$ having one vertex $v_0$ of degree $5$ and every other vertex $v \neq v_0$ of degree $3$. Then $G$ admits no majority $3$-edge-coloring.
+\end{theorem}
+
+\begin{theorem}[Minimal Counterexample $W_5$]\label{thm:w5}
+The $5$-wheel $W_5 = C_5 \vee K_1$ ($6$ vertices, $10$ edges) is connected, has minimum degree $\delta(W_5) = 3 \ge 2$, satisfies $\chi'_m(W_5) = 4$, and has the property that every subgraph $H \subseteq W_5$ (induced or non-induced) with $\Delta(H) \le 3$ admits a proper $3$-edge-coloring ($\chi'(H) \le 3$). Moreover, $W_5$ is strictly minimal: no graph on $n \le 5$ vertices is a counterexample.
+\end{theorem}
+
+\begin{theorem}[Infinite Connected Planar Counterexample Family]\label{thm:infinite}
+Define $G_0 = W_5$, and for $k \ge 0$ let $G_{k+1}$ be obtained from $G_k$ by applying a $Y$--$\Delta$ (triangle) expansion to the degree-$3$ vertex $5 + 2k$. Then for every $k \ge 0$:
+\begin{enumerate}
+\item $G_k$ is a connected planar graph on $6 + 2k$ vertices and $10 + 3k$ edges with degree sequence $(5, 3, 3, \dots, 3)$ (in particular, $\delta(G_k) = 3 \ge 2$);
+\item $\chi'_m(G_k) = 4$ (it admits an explicit majority $4$-edge-coloring and no majority $3$-edge-coloring);
+\item every subgraph $H \subseteq G_k$ (induced or non-induced) with $\Delta(H) \le 3$ admits a proper $3$-edge-coloring ($\chi'(H) \le 3 < 4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Characterization of Wheels]\label{thm:wheels}
+For every integer $m \ge 3$, the $m$-wheel $W_m = C_m \vee K_1$ admits a majority $3$-edge-coloring if and only if $m \neq 5$.
+\end{theorem}
+
+\section{The Universal Parity Obstruction and $W_5$}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parity}]
+Suppose for contradiction that $c : E(G) \to \{0, 1, 2\}$ is a majority $3$-edge-coloring of $G$. Let $d_\alpha(v)$ denote the number of $\alpha$-colored edges incident with $v$. At the degree-$5$ vertex $v_0$, the majority condition gives $d_\alpha(v_0) \le \lfloor 5/2 \rfloor = 2$ for each $\alpha \in \{0, 1, 2\}$. Since $d_0(v_0) + d_1(v_0) + d_2(v_0) = 5$, at least one color $\alpha \in \{0, 1, 2\}$ satisfies $d_\alpha(v_0) = 2$.
+
+At every vertex $v \neq v_0$, we have $\deg_G(v) = 3$, so the majority condition yields $d_\beta(v) \le \lfloor 3/2 \rfloor = 1$ for all $\beta \in \{0, 1, 2\}$. Since $d_0(v) + d_1(v) + d_2(v) = 3$, it follows that $d_\alpha(v) = 1$ for every $v \neq v_0$.
+
+Applying the Handshaking Lemma to the spanning subgraph $G_\alpha$ formed by all $\alpha$-colored edges, we obtain
+\[
+2 |E(G_\alpha)| = \sum_{v \in V(G)} d_\alpha(v) = d_\alpha(v_0) + \sum_{v \neq v_0} d_\alpha(v) = 2 + (n - 1) \cdot 1 = n + 1.
+\]
+Since $n$ is even, $n + 1$ is odd, a contradiction.
+\end{proof}
+
+\begin{lemma}[Two-Spoke Deletion in $W_5$]\label{lem:w5_minus_two}
+Let $W_5$ have hub $0$ and rim $1\text{--}2\text{--}3\text{--}4\text{--}5\text{--}1$. For any two distinct rim vertices $a, b \in \{1, 2, 3, 4, 5\}$, the graph $W_5 - \{0a, 0b\}$ admits a proper $3$-edge-coloring.
+\end{lemma}
+
+\begin{proof}
+Up to rotational symmetry of the rim $C_5$, there are two cases:
+\begin{itemize}
+\item \emph{Adjacent deleted spokes $\{01, 02\}$}: color spokes $03, 04, 05$ with $0, 1, 2$ respectively, and rim edges $12, 23, 34, 45, 51$ with $0, 1, 2, 0, 1$ respectively.
+\item \emph{Non-adjacent deleted spokes $\{01, 03\}$}: color spokes $02, 04, 05$ with $0, 2, 1$ respectively, and rim edges $12, 23, 34, 45, 51$ with $1, 2, 1, 0, 2$ respectively.
+\end{itemize}
+Direct inspection shows that all incident edges at each vertex receive pairwise distinct colors in $\{0, 1, 2\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:w5}]
+The wheel $W_5$ is connected on $n = 6$ (even) vertices with $\deg(0) = 5$ and $\deg(i) = 3$ for $1 \le i \le 5$. By Theorem~\ref{thm:parity}, $W_5$ has no majority $3$-edge-coloring. Extending the proper $3$-edge-coloring of $W_5 - \{01, 02\}$ from Lemma~\ref{lem:w5_minus_two} by assigning color $3$ to both $01$ and $02$ yields a majority $4$-edge-coloring of $W_5$ (hub $0$ sees color $3$ twice and colors $0, 1, 2$ once each; every rim vertex sees three distinct colors). Thus $\chi'_m(W_5) = 4$.
+
+Now let $H \subseteq W_5$ be any subgraph (induced or non-induced) with $\Delta(H) \le 3$. Since $\deg_H(0) \le 3 < 5 = \deg_{W_5}(0)$, at least two distinct spokes $0a, 0b$ of $W_5$ are absent from $H$, so $H \subseteq W_5 - \{0a, 0b\}$. Restricting the proper $3$-edge-coloring of $W_5 - \{0a, 0b\}$ from Lemma~\ref{lem:w5_minus_two} to $H$ proves $\chi'(H) \le 3$.
+\end{proof}
+
+\section{The Infinite Connected Planar Family $\{G_k\}_{k \ge 0}$}
+
+Given a simple graph $G$ and a degree-$3$ vertex $v$ with distinct neighbors $u_0, u_1, u_2$, the \emph{$Y$--$\Delta$ expansion} of $G$ at $(v; u_0, u_1, u_2)$ produces a graph $G'$ on $|V(G)| + 2$ vertices by introducing two new vertices $a, b$, replacing the edges $vu_1, vu_2$ with $au_1, bu_2$ (while retaining $vu_0$), and adding the triangle edges $va, vb, ab$.
+
+\begin{lemma}[$Y$--$\Delta$ Proper $3$-Edge-Coloring Extension]\label{lem:yd_ext}
+Let $H$ be a simple graph, let $v \in V(H)$ have all its neighbors contained in $\{u_0, u_1, u_2\}$ (where $v, u_0, u_1, u_2$ are pairwise distinct), and let $H'$ be obtained from $H$ by $Y$--$\Delta$ expansion at $(v; u_0, u_1, u_2)$ (keeping each external edge $vu_0, au_1, bu_2$ precisely when the corresponding edge $vu_i$ is present in $H$). If $H$ admits a proper $3$-edge-coloring, then so does $H'$.
+\end{lemma}
+
+\begin{proof}
+Let $c : E(H) \to \{0, 1, 2\}$ be a proper $3$-edge-coloring of $H$. The edges of $H$ incident with $v$ form a subset of $\{vu_0, vu_1, vu_2\}$ and carry pairwise distinct colors in $\{0, 1, 2\}$. Complete this partial assignment to a permutation $(d_0, d_1, d_2)$ of $(0, 1, 2)$ such that $d_i = c(vu_i)$ whenever $vu_i \in E(H)$. Define $c' : E(H') \to \{0, 1, 2\}$ by keeping $c$ on all edges of $H - v$, assigning $d_0, d_1, d_2$ to the present external edges among $vu_0, au_1, bu_2$ respectively, and coloring the triangle edges as
+\[
+c'(ab) = d_0, \qquad c'(vb) = d_1, \qquad c'(va) = d_2.
+\]
+Every vertex $u_i$ sees the exact same multiset of colors as in $H$, while $v, a, b$ each see a subset of $\{d_0, d_1, d_2\}$ with no repeated color. Hence $c'$ is a proper $3$-edge-coloring of $H'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:infinite}]
+We define $G_0 = W_5$ on $\{0, \dots, 5\}$, and inductively define $G_{k+1}$ on $\{0, \dots, 5 + 2(k+1)\}$ by $Y$--$\Delta$ expansion of vertex $v_k = 5 + 2k$ with neighbor triple $(u_0^{(k)}, u_1^{(k)}, u_2^{(k)})$ given by
+\[
+(0, 4, 1) \text{ for } k = 0, \qquad (1, 5, 6) \text{ for } k = 1, \qquad (2 + 2k, 3 + 2k, 4 + 2k) \text{ for } k \ge 2.
+\]
+By induction on $k$, $G_k$ is connected (in fact $3$-connected and planar, since $Y$--$\Delta$ expansion preserves $3$-connectivity and planarity), has $6 + 2k$ vertices and $10 + 3k$ edges, has degree sequence $(5, 3, 3, \dots, 3)$, and the neighborhood of the hub $0$ remains identically $\{1, 2, 3, 4, 5\}$ for all $k \ge 0$ (because at $k = 0$ vertex $5$ retains its edge to $u_0^{(0)} = 0$, and for all $k \ge 1$ the expanded vertex $v_k$ is not adjacent to $0$).
+
+By Theorem~\ref{thm:parity}, $G_k$ has no majority $3$-edge-coloring. Furthermore, for any distinct $a, b \in \{1, 2, 3, 4, 5\}$, deleting the two spokes $0a, 0b$ commutes with the $Y$--$\Delta$ expansion step: $G_{k+1} - \{0a, 0b\}$ is a subgraph of the $Y$--$\Delta$ expansion of $G_k - \{0a, 0b\}$. By induction on $k$ using Lemma~\ref{lem:w5_minus_two} (base case $k = 0$) and Lemma~\ref{lem:yd_ext} (inductive step), $G_k - \{0a, 0b\}$ admits a proper $3$-edge-coloring for all $k \ge 0$.
+
+Assigning color $3$ to $01, 02$ alongside the proper $3$-edge-coloring of $G_k - \{01, 02\}$ gives a majority $4$-edge-coloring of $G_k$, so $\chi'_m(G_k) = 4$. Finally, any subgraph $H \subseteq G_k$ (induced or non-induced) with $\Delta(H) \le 3$ misses at least two spokes $0a, 0b$ of hub $0$, so $H \subseteq G_k - \{0a, 0b\}$ and therefore $\chi'(H) \le 3 < 4$.
+\end{proof}
+
+\section{Complete Characterization of Wheels $W_m$}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wheels}]
+For $m = 5$, $W_5$ has no majority $3$-edge-coloring by Theorem~\ref{thm:w5}. For $m \ge 3$ with $m \neq 5$, index the rim edges as $e_j = \{j+1, ((j+1) \bmod m) + 1\}$ for $0 \le j < m$, and assign rim colors $r(j) \in \{0, 1, 2\}$ according to $m \bmod 3$:
+\begin{itemize}
+\item If $m = 3q$ ($q \ge 1$): $r(j) = j \bmod 3$ for all $0 \le j < m$.
+\item If $m = 3q + 4$ ($q \ge 0$): $r(j) = j \bmod 3$ for $0 \le j < 3q$, followed by the $4$-block $(0, 1, 2, 1)$.
+\item If $m = 3q + 8$ ($q \ge 0$): $r(j) = j \bmod 3$ for $0 \le j < 3q$, followed by the $8$-block $(0, 1, 2, 1, 0, 1, 2, 1)$.
+\end{itemize}
+In every case, adjacent rim edges $e_{(j-1) \bmod m}$ and $e_j$ receive distinct colors. Assign to each spoke $\{0, j+1\}$ the unique third color $s(j) = (6 - r((j-1)\bmod m) - r(j)) \bmod 3$. Then every rim vertex (degree $3$) has three distinct incident colors. At the hub $0$ (degree $m$), the color multiplicities among $\{s(0), \dots, s(m-1)\}$ are $(q, q, q)$ when $m = 3q$, $(q+2, q, q+2)$ when $m = 3q+4$, and $(q+4, q, q+4)$ when $m = 3q+8$. In all three cases, every multiplicity is at most $\lfloor m/2 \rfloor$, completing the proof.
+\end{proof}
+
+\section{Formal Verification in Pure Lean 4.36.0 and Python 3}
+
+All results in this paper have been formally verified in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero Mathlib dependencies, zero \texttt{sorry}/\texttt{admit}/\texttt{axiom}/\texttt{native\_decide}/\texttt{unsafe}, and zero compiler warnings (\texttt{lake clean \&\& lake build}, 16/16 jobs). Table~\ref{tab:lean} summarizes the verified modules.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrp{7.6cm}@{}}
+\toprule
+Module & Lines & Theorems & Key Formalized Results \\
+\midrule
+\texttt{Basic.lean} & 381 & 25 & \texttt{SimpleGraph}, \texttt{IsMajorityEdgeColoring}, \texttt{IsProperEdgeColoring} \\
+\texttt{ParityObstruction.lean} & 147 & 5 & Handshaking lemma, \texttt{no\_majority\_3\_of\_deg\_5\_3} \\
+\texttt{W5.lean} & 232 & 12 & \texttt{W5\_no\_majority\_3}, \texttt{W5\_every\_subcubic\_subgraph\_proper\_3} \\
+\texttt{InfiniteFamily.lean} & 1,380 & 31 & \texttt{ydExpand\_proper\_3}, \texttt{Gk\_no\_majority\_3}, \texttt{Gk\_every\_subcubic\_subgraph\_proper\_3} \\
+\texttt{Wheels.lean} & 737 & 10 & \texttt{wheel\_majority\_3\_iff} ($W_m$ iff $m \neq 5$) \\
+\texttt{Main.lean} & 53 & 3 & \texttt{main\_W5\_disproof}, \texttt{main\_infinite\_family\_disproof}, \texttt{main\_wheel\_characterization} \\
+\midrule
+Total (incl.\ root) & 2,936 & 86 & \texttt{\#print axioms}: only \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the pure Lean~4.36.0 formalization.}
+\label{tab:lean}
+\end{table}
+
+An independent zero-dependency Python~3 script (\texttt{verify.py}) additionally confirms:
+\begin{enumerate}
+\item Exhaustively over all $264$ graphs on $n \le 5$ vertices with $\delta(G) \ge 2$ ($30$ of which require $4$ colors), $0$ counterexamples exist, establishing strict minimality of $W_5$ at $n = 6$;
+\item None of the $2^{10} = 1{,}024$ subgraphs of $W_5$ (induced or non-induced) has $\Delta(H) \le 3$ and $\chi'(H) = 4$;
+\item For $G_0, \dots, G_6$, all graphs are connected with degree sequence $(5, 3, \dots, 3)$ and every two-spoke deletion is properly $3$-edge-colorable;
+\item For all $3 \le m \le 25$, the explicit wheel coloring verifies Theorem~\ref{thm:wheels}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BKPPRW2023}
+F.~Bock, R.~Kalinowski, J.~Pardey, M.~Pil\'sniak, D.~Rautenbach, and M.~Wo\'zniak,
+\emph{Majority Edge-Colorings of Graphs},
+The Electronic Journal of Combinatorics \textbf{30}(1) (2023), \#P1.42.
+\url{https://doi.org/10.37236/11291} (\texttt{arXiv:2205.11125}).
+
+\bibitem{KPS2023}
+R.~Kalinowski, M.~Pil\'sniak, and M.~Stawiski,
+\emph{List majority edge-colorings of graphs},
+preprint, \texttt{arXiv:2312.00922} (December 2023).
+\url{https://arxiv.org/abs/2312.00922}.
+\end{thebibliography}
+
+\end{document}

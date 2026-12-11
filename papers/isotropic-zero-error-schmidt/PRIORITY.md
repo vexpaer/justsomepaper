@@ -1,5 +1,11 @@
 # Priority and scope (2026-12-10)
 
+## v2.9.0: rank six at every length and factor width seven
+
+- [Terhal–Horodecki](https://arxiv.org/abs/quant-ph/9911117) give the joint Bell-fidelity necessary condition and a two-copy isotropic example. They do not give attainability of the fixed-rank-six bound for every length n≥4.
+- [Yue–Chitambar](https://arxiv.org/abs/1808.10516), Theorem 1, give the coherence-number-two regime. They explicitly pose the tensor-power problem for α>√2−1 after that theorem, and equation (18) gives the general global-overlap lower bound. The new four-copy rank-six and four-/five-copy rank-seven coherence cutoffs lie in that open region. These are exact fixed-rank slices, not the complete staircase.
+- The four-copy quantum construction saturates a bound that the diagonal model cannot saturate. The four-copy rank-seven quantum construction is a strict lower bound, not a quantum converse. No matching all-length theorem or four-copy gap certificate was found in the checked primary papers and public-code search; priority is provisional. The finite certificate is exact arithmetic, not Lean.
+
 ## v2.8.0: all-length factor-width-five threshold
 
 - [Terhal–Horodecki](https://arxiv.org/abs/quant-ph/9911117) give the Schmidt-number framework, the joint Bell-fidelity obstruction and a two-copy isotropic example. [Yue–Chitambar](https://arxiv.org/abs/1808.10516) connect Schmidt/coherence number to exact resource costs and give tensor-power nonmultiplicativity. The new fixed-five threshold is strictly below the joint-fidelity ceiling and is not implied by the known rank-two or power-of-two results.

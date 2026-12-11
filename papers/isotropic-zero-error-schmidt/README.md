@@ -1,6 +1,6 @@
 # Exact zero-error entanglement cost of isotropic states
 
-**Ximing Wang · v2.8.0 · 2026-12-10**
+**Ximing Wang · v2.9.0 · 2026-12-11**
 
 - **Every dimension and fidelity:** the regularized cost of exact LOCC preparation is \(\log_2\max\{1,dF\}\). The same formula was previously known for PPT-preserving operations. The separate vanishing-error cost is not addressed by this theorem.
 - **Finite qubit products with unequal fidelities:** the exact whole-Bell-pair cost is \(\lceil\sum_i\log_2\max\{1,2F_i\}\rceil\). The construction also gives exact tests at divisible budgets, and at most one extra Bell pair over the rounded lower bound for arbitrary mixed dimensions.
@@ -17,6 +17,9 @@
 - **Arbitrary three-factor rank six:** the exact criterion for any three qubit isotropic fidelities is a fixed convex program over twelve Pauli profiles. The proof couples a constructive ensemble to a converse covering arbitrary quantum kernels. The boundary has Schmidt number six. Includes six rational asymmetric brackets and explicit scalar phases for both ways two fidelities can agree. This does not classify ranks three and five, and the new proof is not Lean-formalized. Run the vertex census and endpoint checks with `python3 verify_general_rank_six.py`.
 - **Exact five-sparse threshold at every block length:** the factor-width-five cutoff is the unique parity-equation root for \(n\ge4\), with an explicit length-by-length decomposition and cubic asymptotic correction. At \(n=3\) the exact algebraic endpoint has \(F=0.84910250446498\ldots\). The construction gives a quantum Schmidt-number-five boundary point, not the quantum cutoff. The unrestricted three-copy rank-three and rank-five cutoffs are separately bracketed. Replay: `python3 verify_rank_five_all.py`. Not Lean-formalized.
 - Earlier results include the exact two-copy rank-three threshold \((2+\sqrt2)/4\), the full-Schmidt-number transition in arbitrary isotropic products, and a strict gap between coherence and Schmidt-number thresholds at rank 3 for three qubit copies. Finite intermediate ranks are not generally classified.
+
+- **Complete unrestricted rank-six cutoff:** for every equal-qubit block with four or more copies it is exactly the joint fidelity bound `(2F)^n <= 6`; the exact three-copy result is prior in this project. The four-copy construction also works on a certified neighborhood of unequal fidelities. The four-copy diagonal cutoff is strictly smaller.
+- **Complete factor-width-seven cutoff:** a parity root for every n≥5, with exact exceptional four-copy and earlier three-copy values. Four copies already have unrestricted Schmidt number seven at F=0.812, above the diagonal cutoff. This is not an exact unrestricted rank-seven cutoff. New finite certificates are exact arithmetic, not Lean.
 
 [Paper](isotropic-zero-error-schmidt.pdf) · [TeX](isotropic-zero-error-schmidt.tex) · [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
 

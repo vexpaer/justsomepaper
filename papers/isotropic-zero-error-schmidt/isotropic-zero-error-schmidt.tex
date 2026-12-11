@@ -11,7 +11,7 @@
 \newcommand{\diag}{\operatorname{diag}}
 \title{Exact zero-error entanglement cost of isotropic states\\and finite Schmidt-number thresholds}
 \author{Ximing Wang}
-\date{December 10, 2026}
+\date{December 11, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,6 +56,11 @@ length: a parity formula for four or more copies and a distinct
 algebraic endpoint for three copies. The unrestricted quantum
 rank-three and rank-five thresholds for three copies are bracketed,
 not classified by that formula.
+We settle the unrestricted rank-six cutoff at every equal-qubit
+block length, together with a heterogeneous four-copy neighborhood.
+The factor-width-seven cutoff is exact at every length, and the
+four-copy coherence and quantum thresholds differ at ranks six and
+seven (the unrestricted rank-seven cutoff is not determined).
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -2814,6 +2819,261 @@ with \(0<t<1\) throughout. The intermediate value theorem
 and the isotropic and permutation twirls then prove the lower
 bound. The factor-width construction proves the rank-five
 lower bound without requiring a nondiagonal seed.
+
+\section{The rank-six cutoff and the factor-width-seven cutoff at every length}
+\label{sec:rank-six-seven-all}
+For a binary word set, let \(R_j\) denote the total correlation at
+Hamming distance \(j\) of a normalized diagonal seed. Thus the target
+has \(R_j=m_j=\binom nj r^j\) for \(r=2F-1\).
+A flat seed on \(k\) words contributes \(2/k\) times the number of
+unordered pairs at distance \(j\). Translation and coordinate
+symmetrization give the matrix with these distance correlations.
+The same variables can be used for an unrestricted coefficient
+matrix: if \(p_T\) are its squared Pauli-sector norms on exact support
+\(T\), normalized to sum to one, put
+\[
+ R_U=\sum_T(-1)^{|U\cap T|}p_T,\qquad
+ R_j=\sum_{|U|=j}R_U.
+\]
+For diagonal seeds the first formula is the Walsh autocorrelation
+identity. In general it is an invertible linear change of variables
+on the twirled state. In particular the target has
+\(R_U=\prod_{i\in U}r_i\) and \(\sum_U R_U=2^n p_\varnothing\).
+All threshold sufficiency statements below extend downwards by
+independent local depolarization for Schmidt number, or diagonal
+phase attenuation for factor width.
+
+\begin{theorem}[Unrestricted rank six at every length]
+For \(n\ge4\), \(\SN(\rho_2(F)^{\otimes n})\le6\) exactly when
+\((2F)^n\le6\); equality has Schmidt number six. The case \(n=3\)
+is given by the earlier exact arbitrary-triple criterion, and
+\(n\le2\) is automatic. For \(n\ge5\) the same cutoff holds for
+factor width. At \(n=4\) the factor-width cutoff is strictly lower,
+as determined below.
+\end{theorem}
+\begin{proof}
+Joint Bell fidelity is at most \(6/2^n\) on the Schmidt-number-six
+cone, by the trace bound on a rank-six coefficient matrix.
+Put \(r=6^{1/n}-1\) and \(V_j=3\binom njr^j\); the sum of
+the edge-count masses \(V_j\) for \(j\ge1\) is 15.
+For \(n\ge5\) descend from \(j=n\) to \(6\). Below the top length
+use two copies of the even triangle \((0,3,5)\) on three coordinates,
+with the second on the opposite end of a block of \(j-2\) additional
+coordinates. The three matching cross pairs have distance \(j-2\);
+the other six have distance \(j\). The internal pairs all have
+distance two. This takes \(j+1\le n\) coordinates. At \(j=n\), use
+the triangle and its full antipodal translate instead, so there
+are three top pairs and six at \(j-2=n-2\). Take probability \(b_j\)
+equal to the outstanding mass at \(j\) divided by the number of
+top pairs. In this descending recursion the only previously used
+mass at \(j\) is from \(j+2\), at most \(2V_{j+2}\).
+For \(j\ge4\) this is less than \(V_j\) when \(V_j>0\):
+use \(nr<11/5\) and
+\(2V_{j+2}/V_j\le 2(nr)^2/((j+1)(j+2))<1\).
+
+Use the seed \((0,14,15,16,30,31)\) with counts \((5,2,2,4,2)\)
+to clear distance five, taking its remaining mass divided by two.
+The four remaining counts sum to 15 times the remaining probability.
+For distances \(1,3,4\) and the probability coordinate, complete
+the mixture with one of the three four-seed bases in
+\texttt{flat6\_exact.py}. The bases are explicit four-bit supports
+given by their three edge counts (the replay checks the supports).
+For \(5\le n<4000\) each exact root bracket and each positive
+barycentric solution is verified using rational interval arithmetic.
+For \(n\ge4000\), the final basis is uniformly positive: enclose
+\(nr\) between \(1.791759\) and \(1.7922\), enclose \(V_j\) by
+\(3\binom{4000}{j}(1.791759/4000)^j\) and \(3(1.7922)^j/j!\)
+for the retained lengths, and use the geometric majorant of
+\((11/5)^j/j!\) from \(j=17\) for the omitted probabilities.
+Indeed every high probability is at most \(V_j/3\), and the
+recursion only needs two omitted individual terms. These enclosures
+give a strictly positive solution using the same inverse of the
+final basis matrix. The lower bound on \(nr\) follows from
+\((1+r)^n\le e^{nr}\) and the upper from monotonicity of
+\(n(6^{1/n}-1)\); the replay verifies the required rational
+comparisons, including the exponential-series remainder.
+Distance two is forced by the fixed total. This constructs an
+exact flat ensemble.
+
+For \(n=4\) set \(r=6^{1/4}-1\). Use the three flat supports
+\((0,4,8,10,12,14)\), \((0,8,10,12,14,15)\), and
+\((0,5,6,9,10,15)\). The fourth seed is the normalized coefficient
+matrix proportional to \(I_2\otimes P\), with \(P\) the rank-three
+projection onto \(e_0,(2e_1+f_2)/\sqrt5,(2e_2-f_1)/\sqrt5\);
+here \(e_j\) are computational words \(000,001,010\) and
+\(f_j=(iY)^{\otimes3}\overline e_j\).
+Its exact degree profile is
+\((31/15,118/75,14/15,32/75)\) in distance coordinates, obtained
+by the Pauli transform above. The four probabilities solving
+the first three moments and normalization are all positive
+(approximately \(0.76380447,0.01420006,0.00438526,0.21761021\)).
+Each seed has \(2^4p_\varnothing=6\), so the fourth moment follows
+from the sum. The rational bracket and the Pauli expansion are
+checked in \texttt{flat6n4q.py}. This proves the claim without any
+restriction to diagonal quantum decompositions.
+\end{proof}
+
+The four-factor statement is locally heterogeneous. Set
+\(r_0=6^{1/4}-1\). At \(\prod_i(1+r_i)=6\) and
+\(|r_i-r_0|\le10^{-7}\), the product has Schmidt number six.
+In fact, use the 24 permutations of each seed in the preceding
+four-copy proof. Their columns in \(R_U\) have the common relation
+\(\sum_{U\ne\varnothing}R_U=5R_\varnothing\).
+Omit the full mask. The replay selects 15 independent columns
+whose inverse has maximum absolute row sum \(1275/7\).
+At the symmetric point each labelled probability exceeds
+\(0.00438/24\). Each retained product changes by at most
+\(4\cdot10^{-7}\), so correcting via the selected columns
+preserves positivity and the probability sum. The omitted
+coordinate follows from the common relation. In the smaller box
+\(|r_i-r_0|\le 10^{-7}/3\), the cutoff is therefore exactly
+\(\prod_i(1+r_i)\le6\): for a subthreshold tuple add an equal
+increment of at most \(10^{-7}/3\) to reach the surface, then
+depolarize locally; the joint fidelity bound excludes the
+superthreshold tuple.
+
+\paragraph{The exceptional four-copy factor-width-six cutoff.}
+It is \(F=0.7823467192966624\ldots\), whereas the unrestricted
+cutoff is \(F=(3/8)^{1/4}=0.7825422900366437\ldots\).
+For the diagonal cutoff use distance weights \(h\) at distances
+one and four and \(\ell\) at two and three. The three active
+supports are \((0,1,2,3,4,5)\), \((0,1,2,3,12,13)\),
+and \((0,1,2,13,14,15)\). Each induced graph of high-weight
+edges has two adjacent degree-three centers and four degree-two
+leaves. Put amplitudes \(a,b\) on centers and leaves and solve
+\[
+\begin{gathered}
+ 2a^2+4b^2=1,\quad h(a+2b)+2\ell b=a,\quad
+ h(a+b)+\ell(a+2b)=b,\\
+ 2a^2+8ab+4b^2=4r+r^4,\qquad (2a+4b)^2=(1+r)^4 .
+\end{gathered}
+\]
+The exact root is specified by the radius \(10^{-15}\) contraction
+box in \texttt{coh6\_n4\_exact.py}. The same replay proves the
+maximum eigenvalue is one: exact inertia at two rational shifts
+about \(0.99995\) for all 50 isometry orbits leaves exactly one
+eigenvalue above the shift on the three active orbits, and none
+elsewhere. The box perturbation is smaller than the shift gap.
+The three supports match distances three and four and the total
+probability by an exact positive mixture. The grouped equations
+then force distances one and two. Since \(h,\ell>0\), the linear
+witness strictly increases on the product ray and excludes every
+higher \(r\). Smaller supports are principal compressions.
+
+\begin{theorem}[Factor width seven at every length]
+For \(n\ge5\), the exact cutoff is the root of
+\[
+ O^2=48(3-E)(E-2),\qquad 5/2<E<18/7,
+\]
+with \(O,E\) the odd and positive even binomial masses.
+The cutoff is \(F=0.8114076167869698\ldots\) at \(n=4\).
+The case \(n=3\) is the earlier one-deleted-word cutoff, which
+has a diagonal matching construction, and \(n\le2\) is automatic.
+As \(n\to\infty\), the \(r\)-cutoff is below \(7^{1/n}-1\)
+by an amount asymptotic to \((\ln7)^4/(192n^3)\).
+This is not an exact unrestricted Schmidt-number-seven cutoff.
+\end{theorem}
+\begin{proof}
+At \(E=5/2\), \(O^2<12\) for \(n\ge6\) since
+\(nr^2\le5/(n-1)\le1\), and
+\((E+1)^2-O^2=(1-r^2)^n>1/4\).
+For \(n=5\), \(r=0.4742\) is already above \(E=5/2\) and has
+negative difference in the displayed equation. At
+\(r_g=7^{1/n}-1\) the excess is \((1-7(1-r_g)^n)^2/4>0\).
+The difference is strictly increasing on \(E\ge5/2\),
+which proves the claimed root and upper endpoint for \(E\).
+At the root let \(p=3-E\), \(a=\sqrt{p/3}\), \(b=\sqrt{(1-p)/4}\).
+Use a distance witness with odd coefficient one and positive
+even coefficient \(v=\sqrt{12}(1-2p)/\sqrt{p(1-p)}<1\).
+The positive Perron vector is constant on each of the parity
+classes; for a support of seven, the largest eigenvalue is
+maximized at a split of three and four because the two-by-two
+quotient eigenvalue increases with \(k(7-k)\).
+At this split maximizing \(v(3-p)+2\sqrt{12p(1-p)}\)
+gives the stated \(p\) by the derivative and strict concavity.
+It gives the separating hyperplane for every larger \(r\).
+
+For sufficiency put \(c=2ab,d=2b^2,e=2a^2\).
+For \(j=n,\ldots,7\), start with near six words
+\((0,1,4,5,6,7)\) in three coordinates. Add one odd word with
+\(j-3\) new ones and base word \(0\) if \(j\) is even or \(7\)
+if \(j\) is odd. It uses exactly \(j\) coordinates.
+The cross lengths are \(j,j-1,j-1,j-2,j-2,j-3\).
+The near pairs contribute exactly two odd pairs at distance
+three and no pairs at higher distances.
+Define \(h_j=c\) for odd \(j\) and \(h_j=d\) for even \(j\);
+take probability \(q_j\) equal to the residual mass at \(j\)
+divided by \(h_j\). Here
+\(c/d\le\sqrt{4/3}\) and \(q_j\le m_j/h_j\) by descending
+induction, since the relative consumption from longer lengths
+is bounded by
+\[
+ \frac{2\sqrt{4/3}\,nr}{j+1}+
+ \frac{2(nr)^2}{(j+1)(j+2)}+
+ \frac{\sqrt{4/3}(nr)^3}{(j+1)(j+2)(j+3)}<1
+\]
+using \(nr<2.31\) for \(n\ge6\).
+The remaining distances \(3,4,5,6\) are respectively
+\(m_3-2c(1-W),m_4-dq_7,m_5-2cq_7-cq_8,
+m_6-2dq_7-2dq_8-dq_9\), where \(W=1-\sum q_j\).
+Distances one and two are determined by the parity totals.
+One four-seed basis in five coordinates at \(n=5\) and two
+five-seed bases in six coordinates for \(n\ge6\) are specified
+and checked in \texttt{rankseven\_verify.py}.
+Their barycentric positivity is tested with rational interval
+elimination for \(5\le n<1800\). For \(n\ge1800\), use
+\(1.945909<nr<1.946963\) and
+\(0\le p-3/7\le 1/3000\).
+To see these uniform bounds, write
+\(q=(1+r)^n=4-p+\sqrt{48p(1-p)}\),
+\(w=(1-r)^n=4-p-\sqrt{48p(1-p)}\).
+As \(p\) increases from \(3/7\) to \(1/2\), \(q\ge6.9\),
+\(q'\le0,w'\le-1\), and \(qw=(1-r^2)^n\). Bernoulli's
+inequality and the upper bound on \(nr\) give
+\(p-3/7\le 0.6/n\). Since \(q'(3/7)=0\) and \(|q''|<16\),
+\(q\ge7-3/n^2\), yielding the lower bound on \(nr\).
+The upper bound follows from \(r<r_g\) and monotonicity in \(n\).
+Enclose the retained \(m_j\) by
+\(\binom{1800}j(1.945909/1800)^j\) and \(1.946963^j/j!\).
+The omitted tail has probability bounded by the geometric
+majorant of \(4(12/5)^j/j!\) from distance 17, since
+\(h_j\ge1/4\). The resulting uniform interval system proves
+positivity with the second six-coordinate basis. The exact
+rational replay verifies each comparison.
+At \(r_g\), \(1-7(1-r_g)^n\sim(\ln7)^2/n\); the derivative
+on the closing interval is asymptotic to \(48n\), giving the
+stated correction.
+
+At \(n=4\) the exact value is algebraic and specified in
+\texttt{rankseven\_n4\_exact.py}. The active supports are
+\((0,1,2,3,4,5,6)\) and \((0,1,2,3,4,8,12)\).
+On each support there are three amplitudes indexed by word
+weight. Use four distance coefficients and prescribe eigenvalue
+one on both supports. Two normalizations, six eigenvector
+equations and four moment equations fix the twelve variables
+including \(r\) and the mixture probability. The replay
+proves existence and uniqueness in the stated rational box
+by contraction, and checks that all amplitudes and both
+probabilities are positive. Rational inertia at shifts
+\(0.997\pm10^{-10}\) covers all 56 support orbits: there is
+exactly one eigenvalue above the shift on either active orbit,
+and none on the others; the box perturbation is smaller than
+the shift gap. The witness strictly increases with \(r\) since
+\(4w_1+12w_2>0\) and \(w_3,w_4>0\), where \(w_j\) is the
+distance coefficient. This excludes every larger product.
+\end{proof}
+
+There is also a strict four-copy quantum advantage at rank seven.
+At \(F=203/250=0.812\), take one flat support
+\((0,4,6,8,10,12,14)\) and four normalized coefficients
+proportional to \(AA^*\), where \(A\) are the explicit
+\(16\times7\) Gaussian-integer matrices in
+\texttt{q7\_adv\_812\_data.py}. The rational Pauli transform
+and five-by-five mixture in \texttt{q7adv\_exact.py} match
+the target exactly with every probability positive. Joint
+fidelity gives \((2F)^4>6\), so the Schmidt number is exactly
+seven there. This strictly exceeds the diagonal cutoff; it
+does not settle the exact unrestricted rank-seven transition.
 
 \begin{thebibliography}{99}
 \bibitem{WGsectors} N. Wyderka and O. G\"uhne, \emph{Characterizing quantum states via sector lengths}, J. Phys. A 53, 345302 (2020), \href{https://arxiv.org/abs/1905.06928}{arXiv:1905.06928}.

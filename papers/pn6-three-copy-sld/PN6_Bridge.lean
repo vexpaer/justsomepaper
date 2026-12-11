@@ -999,8 +999,14 @@ theorem exists_threeCopy_productFactorization :
   rcases c with ⟨j,b⟩
   simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, productFactorMatrix,
     star_trivial]
-  rw [← Equiv.sum_comp e]
-  exact fullSectorFactorization i j a b
+  calc
+    (∑ g : Fin (Fintype.card FullOrbitIndex),
+        (fullU (e g) i * fullV (e g) a) * (fullU (e g) j * fullV (e g) b)) =
+      ∑ g : FullOrbitIndex,
+        (fullU g i * fullV g a) * (fullU g j * fullV g b) :=
+      Equiv.sum_comp e (fun g =>
+        (fullU g i * fullV g a) * (fullU g j * fullV g b))
+    _ = threeCopyGram (i,a) (j,b) := fullSectorFactorization i j a b
 
 
 

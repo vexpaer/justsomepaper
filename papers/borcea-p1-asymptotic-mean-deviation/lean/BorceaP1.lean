@@ -39,7 +39,7 @@ theorem potential_decreasing {y z : ℝ} (hz1 : 1 ≤ z)
   linarith
 
 /-- Rigorous treatment of the interior stationary point missed in the original proof. -/
-theorem central_bound {r d y : ℝ} (hr : 0 ≤ r) (hy : 0 < y)
+theorem central_bound {r d y : ℝ} (_hr : 0 ≤ r) (hy : 0 < y)
     (hl : 1-r ≤ d) (hu : d ≤ 1+r) :
     ( (d-1)^2 + r^2 )/2 + potential y ≤ r^2 := by
   have hs : (d-1)^2 ≤ r^2 := by
@@ -104,7 +104,7 @@ theorem large_offset_scaling {r s : ℝ} (hr : 0 < r)
     (hs : s ≤ (r+2)/r^2) : r*s ≤ 1+2/r := by
   have h := (le_div_iff₀ (show 0 < r^2 by positivity)).1 hs
   have he : r * (1 + 2/r) = r+2 := by
-    field_simp [ne_of_gt hr] <;> ring
+    field_simp [ne_of_gt hr]
   by_contra! hn
   have hh := mul_lt_mul_of_pos_left hn hr
   rw [he] at hh
@@ -136,7 +136,7 @@ theorem scalar_log_bound_exact {r d y x : ℝ} (hr : 0 < r) (hr1 : r < 1)
 
 /-- The weighted squared-norm interpolation gap dominates the smaller
     of the two coefficients; no sampling or asymptotic remainder. -/
-theorem interpolation_gap {r d e t : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1)
+theorem interpolation_gap {r d e t : ℝ} (_ht : 0 ≤ t) (_ht1 : t ≤ 1)
     (hde : (d-e)^2 ≤ r^2) :
     r^2 * min (t^2) (t*(1-t)) ≤
       t^2*(d-e)^2 + t*(1-t)*(r^2-(d-e)^2) := by
@@ -199,11 +199,11 @@ theorem log_rational_bounds {y : ℝ} (hy : 1 ≤ y) :
   have heq : (1+x)/(1-x) = y := by
     apply (div_eq_iff hxm).2
     dsimp [x]
-    field_simp [ne_of_gt hplus] <;> ring
+    field_simp [ne_of_gt hplus]; ring
   have hrat : x/(1-x^2) = (y^2-1)/(4*y) := by
     apply (div_eq_div_iff hden (show 4*y ≠ 0 by positivity)).2
     dsimp [x]
-    field_simp [ne_of_gt hplus] <;> ring
+    field_simp [ne_of_gt hplus]; ring
   have hlow := Real.sum_range_le_log_div hx hx1 1
   norm_num at hlow
   rw [heq] at hlow
@@ -217,7 +217,7 @@ theorem log_rational_bounds {y : ℝ} (hy : 1 ≤ y) :
     rw [hx']
     linarith
   · have hrat2 : (y^2-1)/(2*y) = 2*((y^2-1)/(4*y)) := by
-      field_simp [ne_of_gt hyp] <;> ring
+      field_simp [ne_of_gt hyp]; ring
     rw [hrat2]
     linarith
 
@@ -227,7 +227,7 @@ theorem entropy_above {y : ℝ} (hy : 1 ≤ y) :
   have hyp : 0 < y := by linarith
   have h := (log_rational_bounds hy).2
   have he : (y^2-1)/(2*y) + (y-1)^2/(2*y) = y-1 := by
-    field_simp [ne_of_gt hyp] <;> ring
+    field_simp [ne_of_gt hyp]; ring
   linarith
 
 /-- Entropy penalty below the arithmetic mean. -/
@@ -239,7 +239,7 @@ theorem entropy_below {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) :
   have he : 2*(1/y-1)/(1/y+1) = 2*(1-y)/(1+y) := by
     apply (div_eq_div_iff (show 1/y+1 ≠ 0 by positivity)
       (show 1+y ≠ 0 by positivity)).2
-    field_simp [ne_of_gt hy] <;> ring
+    field_simp [ne_of_gt hy]
   rw [he] at hh
   have hb : (1-y)+(1-y)^2/2 ≤ 2*(1-y)/(1+y) := by
     apply (le_div_iff₀ (show 0 < 1+y by positivity)).2
@@ -262,7 +262,7 @@ theorem log_div_tangent_gap {d X M : ℝ} (hd : 0 < d) (hX : 0 < X)
   · have hu1 : 1 ≤ X/d := (le_div_iff₀ hd).2 (by simpa using h)
     have hh := entropy_above hu1
     have he : (X/d-1)^2/(2*(X/d)) = (X-d)^2/(2*d*X) := by
-      field_simp [ne_of_gt hd, ne_of_gt hX] <;> ring
+      field_simp [ne_of_gt hd, ne_of_gt hX]
     rw [he, hdiff] at hh
     have hdX : d*X ≤ M^2 := by
       calc
@@ -275,7 +275,7 @@ theorem log_div_tangent_gap {d X M : ℝ} (hd : 0 < d) (hX : 0 < X)
   · have hu1 : X/d ≤ 1 := (div_le_iff₀ hd).2 (by linarith)
     have hh := entropy_below hu hu1
     have he : (1-X/d)^2/2 = (X-d)^2/(2*d^2) := by
-      field_simp [ne_of_gt hd] <;> ring
+      field_simp [ne_of_gt hd]; ring
     rw [he, hdiff] at hh
     have hd2 : d^2 ≤ M^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hdM) (show 0 ≤ M+d by positivity)]
     have hpen : (X-d)^2/(2*M^2) ≤ (X-d)^2/(2*d^2) :=
@@ -292,7 +292,7 @@ theorem log_chord_gap {d X Q M : ℝ} (hd : 0 < d) (hX : 0 < X)
   have hp := potential_nonpos (div_pos hQ hX)
   unfold potential at hp
   have he : ((Q/X)^2-1)/2 = -(X^2-Q^2)/(2*X^2) := by
-    field_simp [ne_of_gt hX] <;> ring
+    field_simp [ne_of_gt hX]; ring
   rw [he, neg_div] at hp
   have hdiff : 0 ≤ X^2-Q^2 := by
     nlinarith [mul_nonneg (sub_nonneg.mpr hQX) (show 0 ≤ X+Q by positivity)]
@@ -312,7 +312,7 @@ theorem log_chord_gap {d X Q M : ℝ} (hd : 0 < d) (hX : 0 < X)
 /-- Pointwise Theorem 21g, expressed in lengths satisfying the exact
     squared Euclidean chord identity. No numerical approximation. -/
 theorem small_offset_log_chord {r d e Q t : ℝ} (hr : 0 < r) (hr1 : r ≤ 1/2000)
-    (hd : 1 < d) (he : 0 ≤ e) (hQ : 0 < Q) (ht : 0 ≤ t) (ht1 : t ≤ 1)
+    (hd : 1 < d) (_he : 0 ≤ e) (hQ : 0 < Q) (ht : 0 ≤ t) (ht1 : t ≤ 1)
     (hlo : d-r ≤ e) (hhi : e ≤ d+r)
     (hgeom : Q^2 = (1-t)*d^2+t*e^2-t*(1-t)*r^2) :
     Real.log (Q/d) ≤ t*(e-1)-(49/100)*r^2*min (t^2) (t*(1-t)) := by
@@ -351,7 +351,7 @@ theorem small_offset_log_chord {r d e Q t : ℝ} (hr : 0 < r) (hr1 : r ≤ 1/200
   rw [hnum] at hgap
   have hlin : (X-d)/d = t*(e-1)-t*e*(d-1)/d := by
     dsimp [X]
-    field_simp [ne_of_gt hdpos] <;> ring
+    field_simp [ne_of_gt hdpos]; ring
   rw [hlin] at hgap
   have hmin : 0 ≤ min (t^2) (t*(1-t)) := le_min (sq_nonneg _) (mul_nonneg ht (by linarith))
   have hminle : min (t^2) (t*(1-t)) ≤ t :=
@@ -555,7 +555,7 @@ theorem deletion_product_bound {ι : Type*} [DecidableEq ι] (S : Finset ι)
       linarith
     have h := Real.exp_le_exp.mpr hh
     rwa [Real.exp_log hprod] at h
-  · push_neg at hpos
+  · push Not at hpos
     obtain ⟨j, hj, hj0⟩ := hpos
     have hz : d j = 0 := le_antisymm hj0 (hd j (Finset.mem_of_mem_erase hj))
     rw [Finset.prod_eq_zero hj hz]
@@ -731,7 +731,7 @@ theorem eval_derivative_root_product {ι : Type*} [DecidableEq ι]
       ∑ i ∈ S, ∏ j ∈ S.erase i, (b-z j) := by
   rw [Polynomial.derivative_prod_finset]
   change Polynomial.evalRingHom b _ = _
-  simp [map_sum, map_prod, map_mul, map_sub, Polynomial.derivative_sub,
+  simp [map_sum, map_prod, map_sub,
     Polynomial.derivative_X, Polynomial.derivative_C, Polynomial.evalRingHom]
 
 /-- Transfer the verified deletion bound to the derivative of a polynomial
@@ -862,7 +862,7 @@ theorem walsh_disk_inclusion {ι : Type*} (S : Finset ι) (q : ι → ℂ)
   rw [hcrit] at havg
   have he1 : (1 : ℂ)-(z-b)*((-1/(z-a))/(S.card : ℂ)) =
       (((S.card : ℂ)+1)*z-(S.card : ℂ)*a-b)/((S.card : ℂ)*(z-a)) := by
-    field_simp [hm,hz] <;> ring
+    field_simp [hm,hz]; ring
   have he2 : ((-1:ℂ)/(z-a))/(S.card : ℂ) = -1/((S.card : ℂ)*(z-a)) := by
     field_simp [hm,hz]
   rw [he1, he2, norm_div, norm_div, norm_neg, norm_one] at havg
@@ -877,7 +877,7 @@ theorem walsh_disk_inclusion {ι : Type*} (S : Finset ι) (q : ι → ℂ)
 
 
 /-- Pointwise second-moment inequality, with no Taylor remainder. -/
-theorem complex_im_sq_bound {v : ℂ} {r : ℝ} (hr : 0 ≤ r) (hv : ‖v‖ ≤ r) :
+theorem complex_im_sq_bound {v : ℂ} {r : ℝ} (_hr : 0 ≤ r) (hv : ‖v‖ ≤ r) :
     v.im^2 ≤ 2*(1+r)*(‖(1 : ℂ)-v‖-1+v.re) := by
   have hx : |v.re| ≤ r := (Complex.abs_re_le_norm v).trans hv
   have hL : ‖(1:ℂ)-v‖ ≤ 1+r := by
@@ -976,8 +976,9 @@ theorem polynomial_segment_hasDerivAt (P : Polynomial ℂ) (a c : ℂ) (t : ℝ)
     HasDerivAt (fun x : ℝ => P.eval (a-c*(x:ℂ)))
       (-c*P.derivative.eval (a-c*(t:ℂ))) t := by
   have hlin : HasDerivAt (fun z : ℂ => a-c*z) (-c) (t:ℂ) := by
-    convert (hasDerivAt_const (t:ℂ) a).sub ((hasDerivAt_id (t:ℂ)).const_mul c) using 1 <;>
-      simp [Pi.sub_apply]
+    convert (hasDerivAt_const (t:ℂ) a).sub ((hasDerivAt_id (t:ℂ)).const_mul c) using 1
+    · rfl
+    · ring
   have h := (P.hasDerivAt (a-c*(t:ℂ))).comp (t:ℂ) hlin
   have hh := h.comp_ofReal (z := t)
   simpa [Function.comp_def, mul_comm] using hh
@@ -1019,7 +1020,7 @@ theorem normalized_root_product {ι : Type*} (S : Finset ι) (ζ : ι → ℂ)
   rw [← Finset.prod_div_distrib]
   apply Finset.prod_congr rfl
   intro j hj
-  field_simp [h j hj] <;> ring
+  field_simp [h j hj]; ring
 
 #print axioms polynomial_segment_integral
 #print axioms normalized_derivative_integral
@@ -1075,8 +1076,8 @@ theorem distance_upper_tangent (x v : ℂ) (t : ℝ) (hx : x ≠ 0) :
   have heq : (‖x‖ - t*(x.re*v.re+x.im*v.im)/‖x‖ +
       t^2*‖v‖^2/(2*‖x‖))*(2*‖x‖) =
       2*‖x‖^2-2*t*(x.re*v.re+x.im*v.im)+t^2*‖v‖^2 := by
-    field_simp [ne_of_gt hd] <;> ring
-  apply (mul_le_mul_right₀ (show 0 < 2*‖x‖ by positivity)).mp
+    field_simp [ne_of_gt hd]; ring
+  apply le_of_mul_le_mul_right _ (show 0 < 2*‖x‖ by positivity)
   rw [heq]
   nlinarith
 
@@ -1085,6 +1086,7 @@ theorem distance_upper_tangent (x v : ℂ) (t : ℝ) (hx : x ≠ 0) :
 theorem linear_coefficient_nonneg {L C : ℝ} (hC : 0 ≤ C)
     (h : ∀ t : ℝ, 0 < t → 0 ≤ t*L+t^2*C) : 0 ≤ L := by
   by_contra! hn
+  have hL : 0 < -L := neg_pos.mpr hn
   let t := -L/(2*(C+1))
   have ht : 0 < t := by dsimp [t]; positivity
   have htC : t*C < -L := by
@@ -1120,13 +1122,14 @@ theorem median_directional_bound {ι : Type*} (S : Finset ι)
         ‖z j-b‖+t*L j+t^2*C j := by
       intro j hj
       by_cases hz : z j=b
-      · simp [L,C,hz, norm_mul, Complex.norm_of_nonneg ht.le, ← neg_sub]
-        <;> ring_nf
+      · have he : z j-(b+(t:ℂ)*v) = -((t:ℂ)*v) := by rw [hz]; ring
+        rw [he, norm_neg, norm_mul, Complex.norm_of_nonneg ht.le]
+        simp [L, C, hz]
       · have hx := distance_upper_tangent (z j-b) v t (sub_ne_zero.mpr hz)
         have he : z j-(b+(t:ℂ)*v) = (z j-b)-(t:ℂ)*v := by ring
         rw [he]
-        simp only [L,C,if_neg hz]
-        convert hx using 1 <;> ring
+        simp only [L, C, hz, ↓reduceIte]
+        convert hx using 1; ring
     have hh := Finset.sum_le_sum hpt
     simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hh
     linarith [hopt (b+(t:ℂ)*v)]
@@ -1175,11 +1178,11 @@ theorem median_subgradient_certificate {ι : Type*} (S : Finset ι)
     intro j
     by_cases hj : z j=b
     · simp [hj,hq0 j hj]
-    · simp only [if_neg hj, q,d, Complex.mul_re,Complex.mul_im,
-        Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,zero_add]
+    · simp only [hj, ↓reduceIte, q, d, Complex.mul_re, Complex.mul_im,
+        Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
       ring
   simp_rw [hp] at hdir
-  have hleft : (∑ j ∈ S, (q j).re*U.re+(q j).im*U.im) = ‖U‖^2 := by
+  have hleft : (∑ j ∈ S, ((q j).re*U.re+(q j).im*U.im)) = ‖U‖^2 := by
     rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.sum_mul]
     have hre : (∑ j ∈ S, (q j).re) = U.re := by
       dsimp [U]

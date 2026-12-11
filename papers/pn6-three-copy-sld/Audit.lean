@@ -85,3 +85,9 @@ import PN6
 #print axioms PN6ThreeCopySLD.Refinement.refinement_preserves_statistic
 #print axioms PN6ThreeCopySLD.Refinement.complement_frame_complete
 #print axioms PN6ThreeCopySLD.Refinement.finitePOVM_trace_saturation_excluded_by_witness
+#print axioms PN6ThreeCopySLD.MeasurementBridge.smallerCopy_finitePOVM_trace_saturation_impossible
+#print axioms PN6ThreeCopySLD.Model.blockSLD_hermitian
+#print axioms PN6ThreeCopySLD.Model.blockGenerator_skewHermitian
+#print axioms PN6ThreeCopySLD.Model.blockGenerator_commutator_eq_SLD
+#print axioms PN6ThreeCopySLD.Model.blockModel_hasSLD_derivative
+#print axioms PN6ThreeCopySLD.Model.supportState_bornProbability

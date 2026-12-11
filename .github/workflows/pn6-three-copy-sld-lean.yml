@@ -34,9 +34,11 @@ jobs:
           lake exe cache get
       - name: Reject unfinished proofs and unsafe declarations
         run: |
-          if grep -En '^[[:space:]]*(axiom|opaque|unsafe|sorry|admit|native_decide)([[:space:]]|$)|:=.*(sorry|admit)' PN6_Three_Copy_SLD.lean PN6_Bridge.lean PN6_Lift.lean PN6.lean; then
+          if grep -En '^[[:space:]]*(axiom|opaque|unsafe|sorry|admit|native_decide)([[:space:]]|$)|:=.*(sorry|admit)' PN6_Three_Copy_SLD.lean PN6_Bridge.lean PN6_Lift.lean PN6_Necessity.lean PN6.lean; then
             exit 1
           fi
+      - name: Check finite complex measurement necessity
+        run: lake env lean PN6_Necessity.lean
       - name: Build all PN6 Lean modules
         run: |
           set -euo pipefail
@@ -75,6 +77,7 @@ jobs:
               papers/pn6-three-copy-sld/PN6_Three_Copy_SLD.lean \
               papers/pn6-three-copy-sld/PN6_Bridge.lean \
               papers/pn6-three-copy-sld/PN6_Lift.lean \
+              papers/pn6-three-copy-sld/PN6_Necessity.lean \
               papers/pn6-three-copy-sld/verify_PN6_three_copy_sld.py \
               papers/pn6-three-copy-sld/README.md \
               papers/pn6-three-copy-sld/lakefile.toml \

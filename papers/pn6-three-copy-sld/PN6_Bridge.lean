@@ -1,6 +1,7 @@
 import Mathlib
 import PN6_Three_Copy_SLD
 import PN6_Lift
+import PN6_Necessity
 
 
 /-!
@@ -1271,6 +1272,44 @@ theorem compressed_smaller_copy_not_separable :
         witnessFunctional_complexProduct_nonneg (u m) (v m)
     rw [compressed_witness_values.2] at hw
     norm_num at hw
+
+
+/-- Apply the direct rank-one equality proof to either of the two PN6
+compressed Grams. The two cases correspond to the one-copy and two-copy
+support projections. This eliminates the external separability theorem
+from the finite rank-one obstruction. -/
+theorem smallerCopy_rankOne_trace_saturation_impossible
+    {s c : Type*} [Fintype s] [Fintype c] [DecidableEq c] {M : ℕ}
+    (B : Matrix (Fin 3 × s) c ℂ) (W : Matrix c (Fin M) ℂ)
+    (theta : Fin M → Fin 3 → ℝ) (v : Fin M → s → ℂ)
+    (d lam : ℝ) (hlam : 0 < lam)
+    (hW : W * Wᴴ = 1)
+    (hTrace : (∑ r : Fin 3 × s, ((B * Bᴴ) r r).re) =
+      d * lam * (Fintype.card (Fin 3) : ℝ))
+    (hLocal : Necessity.crossEnergy theta v (B * W) =
+      d * (Fintype.card (Fin 3) : ℝ))
+    (f : Fin 3 → s)
+    (hCompressed :
+      (fun (r a : Fin 3 × Fin 3) =>
+        ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re :
+          Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ) = compressedH1 ∨
+      (fun (r a : Fin 3 × Fin 3) =>
+        ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re :
+          Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ) = compressedH2) :
+    Necessity.estimatorEnergy theta v ≠ d * (Fintype.card (Fin 3) : ℝ) / lam := by
+  let Q : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ :=
+    fun r a => (compressedW r a : ℝ)
+  apply Necessity.trace_saturation_excluded_by_witness B W theta v d lam
+    hlam hW hTrace hLocal f Q
+  · intro u z
+    exact witnessFunctional_complexProduct_nonneg u z
+  · change witnessFunctional (fun r a =>
+      ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re) < 0
+    rcases hCompressed with h | h
+    · rw [h, compressed_witness_values.1]
+      norm_num
+    · rw [h, compressed_witness_values.2]
+      norm_num
 
 end MeasurementBridge
 

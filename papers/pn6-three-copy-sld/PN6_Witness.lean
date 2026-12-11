@@ -1,9 +1,10 @@
 import Mathlib
 import PN6_BridgeBase
 import PN6_Necessity
+import PN6_Refinement
 
 open Matrix
-open scoped BigOperators Kronecker
+open scoped BigOperators Kronecker ComplexOrder MatrixOrder
 
 namespace PN6ThreeCopySLD
 
@@ -175,6 +176,72 @@ theorem smallerCopy_rankOne_trace_saturation_impossible
       norm_num
     · rw [h, compressed_witness_values.2]
       norm_num
+
+
+/-- The two PN6 Choi compressions exclude saturation for arbitrary finite
+POVMs. Probabilities and derivatives are normalized by the common support
+dimension d; diagonal local unbiasedness is sufficient for this trace
+obstruction. The concrete Gram and compression identities are hypotheses
+to be discharged by the physical copy model. -/
+theorem smallerCopy_finitePOVM_trace_saturation_impossible
+    {s c m : Type*} [Fintype s] [Fintype c] [Fintype m]
+    [DecidableEq s] [DecidableEq c]
+    (B : Matrix (Fin 3 × s) c ℂ)
+    (E : m → Matrix (s ⊕ c) (s ⊕ c) ℂ)
+    (theta : m → Fin 3 → ℝ) (d lam : ℝ)
+    (hd : 0 < d) (hlam : 0 < lam)
+    (hE : ∀ k, (E k).PosSemidef) (hComplete : (∑ k, E k) = 1)
+    (hTrace : (∑ r : Fin 3 × s, ((B * Bᴴ) r r).re) =
+      d * lam * (Fintype.card (Fin 3) : ℝ))
+    (hLocal : ∀ i : Fin 3,
+      (∑ k : m, theta k i * (Refinement.rawDerivative B i (E k) / d)) = 1)
+    (f : Fin 3 → s)
+    (hCompressed :
+      (fun (r a : Fin 3 × Fin 3) =>
+        ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re :
+          Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ) = compressedH1 ∨
+      (fun (r a : Fin 3 × Fin 3) =>
+        ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re :
+          Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ) = compressedH2) :
+    (∑ k : m, ∑ i : Fin 3, (theta k i)^2 *
+      (Refinement.rawProbability (E k) / d)) ≠ 3 / lam := by
+  classical
+  have hd' : d ≠ 0 := ne_of_gt hd
+  have hLocalRaw : (∑ k : m, ∑ i : Fin 3,
+      theta k i * Refinement.rawDerivative B i (E k)) =
+      d * (Fintype.card (Fin 3) : ℝ) := by
+    have hi : ∀ i : Fin 3,
+        (∑ k : m, theta k i * Refinement.rawDerivative B i (E k)) = d := by
+      intro i
+      have h := hLocal i
+      simp_rw [← mul_div_assoc, ← Finset.sum_div] at h
+      simpa using (div_eq_iff hd').mp h
+    rw [Finset.sum_comm]
+    simp [hi, mul_comm]
+  let Q : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ :=
+    fun r a => (compressedW r a : ℝ)
+  have hWitness : ∀ (u : Fin 3 → ℝ) (z : Fin 3 → ℂ),
+      0 ≤ ∑ r : Fin 3 × Fin 3, ∑ a : Fin 3 × Fin 3,
+        Q r a * (u r.1 * u a.1 * (z r.2 * star (z a.2)).re) :=
+    fun u z => witnessFunctional_complexProduct_nonneg u z
+  have hNegative : (∑ r : Fin 3 × Fin 3, ∑ a : Fin 3 × Fin 3,
+      Q r a * ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re) < 0 := by
+    change witnessFunctional (fun r a =>
+      ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re) < 0
+    rcases hCompressed with h | h
+    · rw [h, compressed_witness_values.1]
+      norm_num
+    · rw [h, compressed_witness_values.2]
+      norm_num
+  have hNo := Refinement.finitePOVM_trace_saturation_excluded_by_witness
+    B E theta d lam hlam hE hComplete hTrace hLocalRaw f Q hWitness hNegative
+  intro hCov
+  apply hNo
+  simp_rw [← mul_div_assoc, ← Finset.sum_div] at hCov
+  have h := (div_eq_iff hd').mp hCov
+  rw [h]
+  norm_num <;> ring
+
 
 end MeasurementBridge
 

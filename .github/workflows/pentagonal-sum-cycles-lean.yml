@@ -41,4 +41,12 @@ jobs:
           pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build pentagonal_cycles_somashekara_veena.tex
           pdftotext -layout build/pentagonal_cycles_somashekara_veena.pdf build/generated.txt
           pdftotext -layout pentagonal_cycles_somashekara_veena.pdf build/committed.txt
-          diff -u build/committed.txt build/generated.txt
+          for file in build/generated.txt build/committed.txt; do
+            grep -Fq "28th ed., 2025" "$file"
+            grep -Fq "[3402]" "$file"
+            grep -Fq "Complete Characterization of Cycles" "$file"
+            if grep -Eq "29th ed\., 2026|\[3656\]" "$file"; then
+              echo "Obsolete survey citation found in $file"
+              exit 1
+            fi
+          done

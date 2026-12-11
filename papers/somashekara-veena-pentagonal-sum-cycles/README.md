@@ -43,7 +43,7 @@ unzip -q r113_pentagonal_cycles_lean.zip -d lean
 python3 verify_pentagonal_cycles.py
 ```
 
-The CI workflow also compiles the manuscript and checks the committed PDF against the generated text.
+The CI workflow compiles the manuscript and checks the corrected survey citation and theorem text in both generated and committed PDFs.
 
 ## Errata fixed in this release
 

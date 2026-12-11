@@ -15,7 +15,7 @@ theorem real_dot_eq_zero (x : Fin 8 → ℝ) (h : x ⬝ᵥ x=0) : x=0 := by
     simpa only [dotProduct,pow_two] using h
   have hp := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (x j))).mp h'
     i (Finset.mem_univ i)
-  nlinarith only [hp, sq_nonneg (x i)]
+  exact sq_eq_zero_iff.mp hp
 
 theorem real_mulVec_pair (H : R8Matrix) (x y : Fin 8 → ℝ) :
     (H *ᵥ x) ⬝ᵥ (H *ᵥ y)=x ⬝ᵥ ((Hᵀ*H) *ᵥ y) := by
@@ -67,10 +67,12 @@ theorem real_svd_eight (H : R8Matrix) :
       smul_dotProduct,smul_eq_mul,hdot]
     by_cases h : i=j
     · subst j
-      simp only [if_pos rfl]
-      rw [← hs i.val]
+      have h1 : (if i.val = i.val then evals i.val else 0) = s i.val ^ 2 := by
+        simp [hs i.val]
+      have h2 : (if i = i then (1 : ℝ) else 0) = 1 := by simp
+      rw [h1, h2]
       field_simp
-    · have h' : i.val≠j.val := fun hh => h (Subtype.ext hh)
+    · have h' : j.val≠i.val := fun hh => h (Subtype.ext hh.symm)
       simp [h,h']
   obtain ⟨U,hU⟩ := hu.exists_orthonormalBasis_extension_of_card_eq
     (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 8))=Fintype.card (Fin 8))
@@ -95,7 +97,7 @@ theorem real_svd_eight (H : R8Matrix) :
       rw [smul_smul,mul_inv_cancel₀ (ne_of_gt (Real.sqrt_pos.2 h)),one_smul]
     · have hz : evals i=0 := le_antisymm (le_of_not_gt h) (hl i)
       have heq := hdot i i
-      rw [if_pos rfl,hz] at heq
+      simp [hz] at heq
       have hzero := real_dot_eq_zero _ heq
       have hsi : s i=0 := by simp [s,hz]
       rw [hzero,hsi,zero_smul]
@@ -105,7 +107,7 @@ theorem real_svd_eight (H : R8Matrix) :
     change (∑ j : Fin 8,H a j*v i j)=s i*WithLp.ofLp (U i) a at h
     change (∑ j : Fin 8,H a j*R j i)=(L*Matrix.diagonal s) a i
     rw [Matrix.mul_diagonal]
-    simpa [R,L,Basis.toMatrix_apply,OrthonormalBasis.coe_toBasis_repr_apply,
+    simpa [R,L,Module.Basis.toMatrix_apply,OrthonormalBasis.coe_toBasis_repr_apply,
       EuclideanSpace.basisFun_repr,v,mul_comm] using h
   refine ⟨L,R,s,fun i => Real.sqrt_nonneg _,hL1,hL2,hR1,hR2,?_⟩
   calc

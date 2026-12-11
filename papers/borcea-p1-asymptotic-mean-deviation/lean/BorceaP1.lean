@@ -2691,13 +2691,7 @@ theorem H_real_reflection (x : ℝ) :
       ← MeasureTheory.integral_neg_eq_self]
     congr 1
     ext t
-    by_cases ht : 0 < t
-    · have hnt : -t < 0 := neg_lt_zero.mpr ht
-      simp [Set.indicator, ht, hnt]
-      congr 1
-      ring
-    · have hnt : ¬(-t < 0) := by linarith
-      simp [Set.indicator, ht, hnt]
+    simp [Set.indicator]
   have hsum : H_real x + H_real (-x) = ∫ t : ℝ, Real.exp (-t ^ 2 / 2 - x * t) := by
     rw [hneg, add_comm]
     unfold H_real
@@ -2887,8 +2881,10 @@ theorem H_complex_tail_bound {z γ : ℂ} {c T : ℝ}
         refine Filter.tendsto_atBot_mono' Filter.atTop ?_
           (Filter.Tendsto.const_mul_atTop_of_neg (by linarith : -(c / 2) < 0) Filter.tendsto_id)
         filter_upwards [Filter.eventually_ge_atTop (1 : ℝ)] with u hu
+        have hu2 : u ≤ u ^ 2 := by nlinarith
+        have hcu : c * u ≤ c * u ^ 2 := mul_le_mul_of_nonneg_left hu2 hc.le
         change -c * u ^ 2 / 2 ≤ -(c / 2) * u
-        nlinarith
+        linarith
       simpa [F] using (hexp0.neg).div_const (c * T)
     have hftc := MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto' hderiv hdom_int htop
     rw [hftc]

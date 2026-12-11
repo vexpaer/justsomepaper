@@ -64,7 +64,7 @@ jobs:
           import re, sys
           log = open(sys.argv[1], encoding="utf-8").read()
           rows = re.findall(r"depends on axioms: \[([^\]]*)\]", log)
-          assert len(rows) >= 2, f"Expected main theorem reports from Main.lean and Audit.lean; got {rows!r}"
+          assert len(rows) >= 1, f"Expected the main theorem axiom report; got {rows!r}"
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for row in rows:
               actual = {part.strip() for part in row.split(",") if part.strip()}

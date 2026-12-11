@@ -4839,9 +4839,9 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
       have h2 := (integrable_poly_exp_neg_mul_sq (a := m₀ / 2) (b := M₀) (by linarith) 2).integrableOn (s := Set.Ioi 0)
       have hsum := ((h0.const_mul (‖c - 1‖)).add (h2.const_mul (‖c - 1‖ * A₀ ^ 2))).add
         (h1.const_mul (‖c - 1‖ * (‖w‖ * A₀)))
-      refine hsum.congr_fun (fun t _ => ?_) measurableSet_Ioi
-      dsimp only [bound]
-      rw [show -(m₀ / 2) = -m₀ / 2 by ring, pow_zero, one_mul, pow_one]
+      refine MeasureTheory.IntegrableOn.congr_fun hsum (fun t _ => ?_) measurableSet_Ioi
+      simp only [Pi.add_apply, bound, pow_zero, one_mul, pow_one]
+      rw [show -(m₀ / 2) = -m₀ / 2 by ring]
       ring
     have hleib := hasDerivAt_integral_of_dominated_loc_of_deriv_le
       (F := F) (F' := F') (x₀ := θ₀) (s := s) (bound := bound)

@@ -80,3 +80,7 @@ import PN6
 #print axioms PN6ThreeCopySLD.Model.conjugation_derivative_at_zero
 #print axioms PN6ThreeCopySLD.Model.conjugation_preserves_rank
 #print axioms PN6ThreeCopySLD.Model.exp_skewHermitian_unitary
+#print axioms PN6ThreeCopySLD.Refinement.exists_effect_factor
+#print axioms PN6ThreeCopySLD.Refinement.exists_rankOne_refinement
+#print axioms PN6ThreeCopySLD.Refinement.refinement_preserves_statistic
+#print axioms PN6ThreeCopySLD.Refinement.complement_frame_complete

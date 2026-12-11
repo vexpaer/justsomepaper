@@ -46,7 +46,7 @@ jobs:
           lake exe cache get
       - name: Reject unfinished proofs and unsafe declarations
         run: |
-          if grep -En '^[[:space:]]*(axiom|opaque|unsafe|sorry|admit|native_decide)([[:space:]]|$)|:=.*(sorry|admit)' PN6_Three_Copy_SLD.lean PN6_Bridge.lean PN6_Lift.lean PN6_Necessity.lean PN6.lean; then
+          if grep -En '^[[:space:]]*(axiom|opaque|unsafe|sorry|admit|native_decide)([[:space:]]|$)|:=.*(sorry|admit)' PN6*.lean Audit.lean; then
             exit 1
           fi
       - name: Check finite complex measurement necessity
@@ -94,10 +94,8 @@ jobs:
               --title 'PN6 — End-to-end Lean bridge v1.1.0' \
               --notes 'Adds a real-field Choi witness proof, a positive-definite Gram certificate for the concrete model matrix, and a formal Douglas-lift-to-local-unbiasedness/covariance bridge. The finite three-copy product-factor and concrete Douglas-lift existence remain separately scoped in the README.' \
               papers/pn6-three-copy-sld/manuscript.md \
-              papers/pn6-three-copy-sld/PN6_Three_Copy_SLD.lean \
-              papers/pn6-three-copy-sld/PN6_Bridge.lean \
-              papers/pn6-three-copy-sld/PN6_Lift.lean \
-              papers/pn6-three-copy-sld/PN6_Necessity.lean \
+              papers/pn6-three-copy-sld/PN6*.lean \
+              papers/pn6-three-copy-sld/Audit.lean \
               papers/pn6-three-copy-sld/verify_PN6_three_copy_sld.py \
               papers/pn6-three-copy-sld/README.md \
               papers/pn6-three-copy-sld/lakefile.toml \

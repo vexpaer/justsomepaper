@@ -232,7 +232,7 @@ theorem hasPN6GramTrace_of_factorization {M : ℕ}
       apply Finset.sum_congr rfl
       intro m hm
       unfold supportNormSq
-      rw [← Finset.mul_sum]
+      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro a ha
       ring
@@ -435,16 +435,16 @@ theorem threeCopyGram_partialTrace (i j : Fin 3) :
   rw [← Finset.sum_div]
   have h := threeCopyH20_partialTrace i j
   by_cases hij : i = j
-  · simp [hij] at h ⊢
-    have hc : (∑ a : Fin 64, (threeCopyH20 i j a a : ℝ)) = 3648 := by
+  · subst j
+    simp at h
+    have hc : (∑ a : Fin 64, (threeCopyH20 i i a a : ℝ)) = 3648 := by
       exact_mod_cast h
     rw [hc]
     norm_num
   · simp [hij] at h ⊢
     have hc : (∑ a : Fin 64, (threeCopyH20 i j a a : ℝ)) = 0 := by
       exact_mod_cast h
-    rw [hc]
-    norm_num
+    rw [hc] <;> norm_num
 
 
 /-- Select one tensor digit and encode the other two as a Fin 16 index. -/
@@ -479,12 +479,16 @@ theorem copyIndex_injective (k : Fin 3) : Function.Injective (copyIndex k) := by
   have hb := b.isLt
   have hi := i.isLt
   have hj := j.isLt
-  fin_cases k <;> simp [copyIndex, copyDigit, copyRest] at h1 h2
+  change 4*i.val + copyDigit k a = 4*j.val + copyDigit k b at h1
+  change copyRest k a = copyRest k b at h2
+  fin_cases k <;> simp [copyDigit, copyRest] at h1 h2
   all_goals
     apply Prod.ext
     · apply Fin.ext
+      change i.val = j.val
       omega
     · apply Fin.ext
+      change a.val = b.val
       omega
 
 def copyBlock (k : Fin 3) : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ :=

@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/mo266447"
           unzip -q MO266447Lean.zip -d "$RUNNER_TEMP/mo266447"
-          cd "$RUNNER_TEMP/mo266447/MO266447Lean"
+          cd "$RUNNER_TEMP/mo266447"
           if grep -RInE '^[[:space:]]*(sorry|admit|axiom|native_decide)([[:space:]]|$)' --include='*.lean' .; then exit 1; fi
           lake clean
           lake build

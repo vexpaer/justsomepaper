@@ -41,8 +41,8 @@ This is **not** an end-to-end formalization of the manuscript. It does not forma
 ## Reproduction
 
 ```bash
-unzip MO266447Lean.zip
-cd MO266447Lean
+unzip MO266447Lean.zip -d MO266447LeanProject
+cd MO266447LeanProject
 lake build
 cd ..
 python verify_mo266447.py

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-11",
-  "assessment_note": "253 graded entries; 3 Pending. 256 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "253 graded entries; 4 Pending. 257 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -24,7 +24,7 @@
     "P": 150,
     "D": 53,
     "T": 11,
-    "Pending": 3
+    "Pending": 4
   },
   "projects": {
     "papers/isotropic-zero-error-schmidt": {
@@ -7047,6 +7047,30 @@
         "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/liu-zhang-mk3-harmonious",
         "https://github.com/vexpaer/justsomepaper/actions/runs/48706739386",
         "https://github.com/vexpaer/justsomepaper/releases/tag/liu-zhang-mk3-harmonious-v1.0.0"
+      ],
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+    },
+    "papers/javaid-2013-chordal-ring-antimagic": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly indexed on 2026-12-11. Gallian's 27th edition (2024), §6.2, explicitly records the general (a,d)-antimagic statement as a conjecture. The 29th edition (2026) instead records a distinct super vertex-magic-total conjecture for the same graph family. Searches of public literature and GitHub found no intervening general proof or public Lean formalization. Mathematical and Lean priority are provisional; no six-component O.W.L. assessment has been performed.",
+      "evidence": [
+        "https://www.combinatorics.org/files/Surveys/ds6/ds6v20-2017.pdf#page=187",
+        "https://www.combinatorics.org/files/Surveys/ds6/ds6v27-2024.pdf#page=237",
+        "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf#page=196",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/javaid-2013-chordal-ring-antimagic",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/javaid-2013-chordal-ring-antimagic-lean.yml",
+        "https://drive.google.com/file/d/1yQryoR8h7nrifer29B_FIbgpMj6AU49W/view",
+        "https://docs.google.com/document/d/1tJyIgE-l6Hmjv9PA4SCCZkVqmDqLbwu6M3eLGzv_7AA/edit"
       ],
       "assessment_date": "2026-12-11",
       "assessment_scope": "Pending; no six-component O.W.L. assessment."

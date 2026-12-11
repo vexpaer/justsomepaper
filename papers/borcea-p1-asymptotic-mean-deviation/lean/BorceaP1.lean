@@ -3021,7 +3021,17 @@ theorem ibp_two_step {F W W' : ℝ → ℂ} {a b : ℝ} {Z : ℂ} (hZ : Z ≠ 0)
     Z * (∫ t in a..b, F t) - F a =
       -F b + ((Z - W a) * F a - (Z - W b) * F b +
         ∫ t in a..b, (-W' t + (Z - W t) ^ 2) * F t) / Z := by
-  have h1 := ibp_one_step hF hF_int hWF_int (B := Z)
+  have h1 : Z * (∫ t in a..b, F t) - F a = -F b + ∫ t in a..b, (Z - W t) * F t := by
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hF
+      (by simpa [neg_mul] using hWF_int.neg)
+    have hmul : ∫ t in a..b, (Z - W t) * F t =
+        Z * (∫ t in a..b, F t) + ∫ t in a..b, (-W t * F t) := by
+      have heq : (fun t => (Z - W t) * F t) = fun t => Z * F t + (-W t * F t) := by
+        ext t; ring
+      rw [heq, intervalIntegral.integral_add (hF_int.const_mul Z)
+        (by simpa [neg_mul] using hWF_int.neg), intervalIntegral.integral_const_mul]
+    rw [hftc] at hmul
+    linear_combination -hmul
   have hZW_int : IntervalIntegrable (fun t => (Z - W t) * F t) MeasureTheory.volume a b := by
     have heq : (fun t => (Z - W t) * F t) = fun t => Z * F t - W t * F t := by
       ext t; ring
@@ -3031,8 +3041,8 @@ theorem ibp_two_step {F W W' : ℝ → ℂ} {a b : ℝ} {Z : ℂ} (hZ : Z ≠ 0)
       HasDerivAt (fun s => (Z - W s) * F s)
         ((-W' t + (Z - W t) ^ 2) * F t - Z * ((Z - W t) * F t)) t := by
     intro t ht
-    have hsub : HasDerivAt (fun s => Z - W s) (-W' t) t := by
-      simpa using (hasDerivAt_const t Z).sub (hW t ht)
+    have hsub : HasDerivAt (fun s => Z - W s) (-W' t) t :=
+      (hW t ht).const_sub Z
     have hmul := hsub.mul (hF t ht)
     refine hmul.congr_deriv ?_
     ring
@@ -3116,6 +3126,7 @@ theorem integral_Ioi_exp_neg_mul {a : ℝ} (ha : 0 < a) :
   rw [hftc]
   dsimp [F]
   simp
+  ring
 
 /-- Explicit linear-exponential moment: for `a > 0`, `∫₀^∞ u exp(-a u) du = 1 / a²`. -/
 theorem integral_Ioi_mul_exp_neg_mul {a : ℝ} (ha : 0 < a) :
@@ -3164,7 +3175,9 @@ theorem integral_Ioi_mul_exp_neg_mul {a : ℝ} (ha : 0 < a) :
       have h0 : Filter.Tendsto (fun u : ℝ => Real.exp (-(a / 2) * u)) Filter.atTop (nhds 0) :=
         Real.tendsto_exp_atBot.comp
           (Filter.Tendsto.const_mul_atTop_of_neg (by linarith : -(a / 2) < 0) Filter.tendsto_id)
-      simpa using h0.const_mul (2 / a ^ 2 + 1 / a ^ 2)
+      have hmul := h0.const_mul (2 / a ^ 2 + 1 / a ^ 2)
+      rw [mul_zero] at hmul
+      exact hmul
     refine squeeze_zero_norm' ?_ hdom0
     filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with u hu
     rw [Real.norm_eq_abs]
@@ -3229,7 +3242,6 @@ theorem integral_Ioi_mul_exp_neg_mul_sq {a : ℝ} (ha : 0 < a) :
     have h2 := ((harg.exp).neg).div_const (2 * a)
     refine h2.congr_deriv ?_
     field_simp [ha.ne']
-    ring
   have hint : MeasureTheory.IntegrableOn (fun u : ℝ => u * Real.exp (-a * u ^ 2)) (Set.Ioi 0) := by
     have hdom : MeasureTheory.IntegrableOn
         (fun u : ℝ => (1 + 2 / a) * Real.exp (-(a / 2) * u ^ 2)) (Set.Ioi 0) :=
@@ -3272,6 +3284,7 @@ theorem integral_Ioi_mul_exp_neg_mul_sq {a : ℝ} (ha : 0 < a) :
   rw [hftc]
   dsimp [F]
   simp
+  ring
 
 /-- Explicit second Gaussian moment (`thm:t54` Case 2):
     for `a > 0`, `∫₀^∞ u² exp(-a u²) du = √(π / a) / (4 a)`. -/
@@ -3442,7 +3455,9 @@ theorem integral_Ioi_cube_exp_neg_mul_sq {a : ℝ} (ha : 0 < a) :
         have hau : a * u ≤ a * u ^ 2 := mul_le_mul_of_nonneg_left hu2 ha.le
         change -(a / 2) * u ^ 2 ≤ -(a / 2) * u
         linarith
-      simpa using hexp0.const_mul (1 / a ^ 2 + 1 / (2 * a ^ 2))
+      have hmul := hexp0.const_mul (1 / a ^ 2 + 1 / (2 * a ^ 2))
+      rw [mul_zero] at hmul
+      exact hmul
     refine squeeze_zero_norm' ?_ hdom0
     filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with u _
     rw [Real.norm_eq_abs]
@@ -3453,7 +3468,7 @@ theorem integral_Ioi_cube_exp_neg_mul_sq {a : ℝ} (ha : 0 < a) :
     have h1 : u ^ 2 / (2 * a) ≤ (1 / a ^ 2) * Real.exp ((a / 2) * u ^ 2) := by
       have hmul := mul_le_mul_of_nonneg_left hle (by positivity : (0 : ℝ) ≤ 1 / a ^ 2)
       have hlhs : (1 / a ^ 2) * ((a / 2) * u ^ 2) = u ^ 2 / (2 * a) := by
-        field_simp [ha.ne']; ring
+        field_simp [ha.ne']
       linarith
     have h2 : 1 / (2 * a ^ 2) ≤ (1 / (2 * a ^ 2)) * Real.exp ((a / 2) * u ^ 2) := by
       have hexp1 : 1 ≤ Real.exp ((a / 2) * u ^ 2) := Real.one_le_exp (by positivity)
@@ -3493,7 +3508,7 @@ theorem H_complex_conj (w : ℂ) :
   symm
   change (Complex.conjCLE.toContinuousLinearMap)
     (∫ t in Set.Ioi (0 : ℝ), Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ))) = _
-  rw [hcomm]
+  rw [← hcomm]
   congr 1
   ext t
   change (starRingEnd ℂ) (Complex.exp (-(t : ℂ) ^ 2 / 2 - w * (t : ℂ))) = _
@@ -3519,7 +3534,7 @@ private theorem sin_ge_half_of_mem_Icc {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1)
       have hpi3 : (1 : ℝ) ≤ Real.pi / 3 := by linarith [Real.pi_gt_three]
       have hcos : Real.cos (Real.pi / 3) ≤ Real.cos s :=
         Real.strictAntiOn_cos.antitoneOn
-          ⟨hs.1.le, by linarith [Real.pi_gt_three]⟩
+          ⟨hs.1.le, by linarith [hs.2, Real.pi_gt_three]⟩
           ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩
           (by linarith [hs.2])
       rw [Real.cos_pi_div_three] at hcos
@@ -3555,7 +3570,7 @@ theorem H_complex_sine_lower_bound {x y : ℝ} (hx : 0 ≤ x) (hy1 : (1 / 10 : �
     have hcomm := Complex.imCLM.integral_comp_comm hH_int
     change Complex.imCLM (∫ t in Set.Ioi (0 : ℝ),
       Complex.exp (-(t : ℂ) ^ 2 / 2 - (⟨x, -y⟩ : ℂ) * (t : ℂ))) = _
-    rw [hcomm]
+    rw [← hcomm]
     congr 1
     ext t
     change (Complex.exp (-(t : ℂ) ^ 2 / 2 - (⟨x, -y⟩ : ℂ) * (t : ℂ))).im = g t
@@ -3578,7 +3593,7 @@ theorem H_complex_sine_lower_bound {x y : ℝ} (hx : 0 ≤ x) (hy1 : (1 / 10 : �
     refine (H_real_integrable x).mono' hg_cont.aestronglyMeasurable ?_
     refine Filter.Eventually.of_forall (fun t => ?_)
     dsimp [g, f]
-    rw [Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _)]
+    rw [abs_mul, abs_of_pos (Real.exp_pos _)]
     have hsin : |Real.sin (y * t)| ≤ 1 := Real.abs_sin_le_one _
     nlinarith [Real.exp_pos (-t ^ 2 / 2 - x * t)]
   have hpair : ∀ k : ℕ,
@@ -3640,7 +3655,7 @@ theorem H_complex_sine_lower_bound {x y : ℝ} (hx : 0 ≤ x) (hy1 : (1 / 10 : �
       0 ≤ ∫ t in ((2 * k : ℝ) * Real.pi / y)..((2 * (k + 1) : ℝ) * Real.pi / y), g t := by
     intro k
     rw [hpair k]
-    refine intervalIntegral.integral_nonneg (by positivity) ?_
+    refine intervalIntegral.integral_nonneg (div_nonneg Real.pi_pos.le hypos.le) ?_
     intro s hs
     have hsin_nn : 0 ≤ Real.sin (y * s) := by
       refine Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg hypos.le hs.1) ?_
@@ -3736,6 +3751,7 @@ theorem H_complex_sine_lower_bound {x y : ℝ} (hx : 0 ≤ x) (hy1 : (1 / 10 : �
     have h1 : Real.exp (-Real.pi ^ 2 / (2 * y ^ 2)) ≤ 1 :=
       Real.exp_le_one_iff.mpr (by
         have : 0 ≤ Real.pi ^ 2 / (2 * y ^ 2) := by positivity
+        rw [neg_div]
         linarith)
     linarith
   have hpt_T : ∀ s ∈ Set.Icc (0 : ℝ) T,
@@ -3796,9 +3812,11 @@ theorem H_complex_sine_lower_bound {x y : ℝ} (hx : 0 ≤ x) (hy1 : (1 / 10 : �
         have : Real.exp (-Real.pi ^ 2 / (2 * y ^ 2)) ≤ 1 :=
           Real.exp_le_one_iff.mpr (by
             have : 0 ≤ Real.pi ^ 2 / (2 * y ^ 2) := by positivity
+            rw [neg_div]
             linarith)
         linarith
       nlinarith
+    have hs0 : 0 ≤ s := hs.1
     have hys_nn : 0 ≤ y * s / 2 := by positivity
     exact mul_le_mul hsin_ge hC_le hC_nn (le_trans hys_nn hsin_ge) |>.trans_eq (mul_comm _ _) |> fun h => by
       nlinarith [hsin_ge, hC_le, hC_nn, hys_nn]
@@ -3837,24 +3855,24 @@ theorem H_complex_sine_lower_bound {x y : ℝ} (hx : 0 ≤ x) (hy1 : (1 / 10 : �
         nlinarith
       have h1sub : (4 / 5 : ℝ) ≤ 1 - Real.exp (-Real.pi ^ 2 / (2 * y ^ 2)) := by
         have hmon : Real.exp (-Real.pi ^ 2 / (2 * y ^ 2)) ≤ Real.exp (-4) :=
-          Real.exp_le_exp.mpr (by linarith)
+          Real.exp_le_exp.mpr (by rw [neg_div]; linarith)
         have h4 := hexp_bound 4 (by norm_num)
         linarith
       rw [hT1]
       dsimp [C]
       nlinarith
-    · push_neg at hy_le1
+    · push Not at hy_le1
       have hTinv : T = 1 / y := min_eq_right ((one_div_le hypos zero_lt_one).mpr (by linarith))
       have hu : (2917 / 100000 : ℝ) ≤ Real.pi ^ 2 / (2 * y ^ 2) := by
         rw [le_div_iff₀ (by positivity)]
         nlinarith
       have h1sub : (283 / 10000 : ℝ) ≤ 1 - Real.exp (-Real.pi ^ 2 / (2 * y ^ 2)) := by
         have hmon : Real.exp (-Real.pi ^ 2 / (2 * y ^ 2)) ≤ Real.exp (-(2917 / 100000 : ℝ)) :=
-          Real.exp_le_exp.mpr (by linarith)
+          Real.exp_le_exp.mpr (by rw [neg_div]; linarith)
         have hbd := hexp_bound (2917 / 100000 : ℝ) (by norm_num)
         linarith
       rw [hTinv]
-      have hyT2 : y * (1 / y) ^ 2 / 4 = 1 / (4 * y) := by field_simp [hypos.ne']; ring
+      have hyT2 : y * (1 / y) ^ 2 / 4 = 1 / (4 * y) := by field_simp [hypos.ne']
       rw [hyT2]
       have hinv_y : (1 / 52 : ℝ) ≤ 1 / (4 * y) :=
         one_div_le_one_div_of_le (by positivity) (by linarith)
@@ -3890,7 +3908,7 @@ theorem H_complex_right_half_plane_lower {w : ℂ} (hw : 0 ≤ w.re) (hnorm : �
       have h1 : w.re ≤ ‖w‖ := Complex.re_le_norm w
       linarith
     nlinarith
-  · push_neg at hre
+  · push Not at hre
     by_cases him : |w.im| < (1 / 10 : ℝ)
     · -- Case 2: 0 ≤ Re w < 0.1 and |Im w| < 0.1, use `H_complex_near_zero_bound`
       have hnear := H_complex_near_zero_bound hw
@@ -3898,8 +3916,8 @@ theorem H_complex_right_half_plane_lower {w : ℂ} (hw : 0 ≤ w.re) (hnorm : �
         have hsq : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
           rw [Complex.sq_norm, Complex.normSq_apply]; ring
         have him2 : w.im ^ 2 < (1 / 10 : ℝ) ^ 2 := by
-          have := sq_lt_sq.mpr (by simpa [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 10)] using him)
-          simpa using this
+          have ⟨h1, h2⟩ := abs_lt.mp him
+          nlinarith
         have hsq_lt : ‖w‖ ^ 2 < (1 / 5 : ℝ) ^ 2 := by nlinarith
         nlinarith [norm_nonneg w]
       have hH0 : (5 / 4 : ℝ) < ‖H_complex 0‖ := by
@@ -3908,7 +3926,7 @@ theorem H_complex_right_half_plane_lower {w : ℂ} (hw : 0 ≤ w.re) (hnorm : �
           have hcomm := Complex.ofRealCLM.integral_comp_comm (H_real_integrable 0)
           symm
           change Complex.ofRealCLM (∫ t in Set.Ioi (0 : ℝ), Real.exp (-t ^ 2 / 2 - 0 * t)) = _
-          rw [hcomm]
+          rw [← hcomm]
           congr 1
           ext t
           change ((Real.exp (-t ^ 2 / 2 - 0 * t) : ℝ) : ℂ) = _
@@ -3918,6 +3936,7 @@ theorem H_complex_right_half_plane_lower {w : ℂ} (hw : 0 ≤ w.re) (hnorm : �
         rw [h0_eq, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (H_real_pos 0)]
         have href := H_real_reflection 0
         simp at href
+        rw [← Real.sqrt_mul (by norm_num)] at href
         have hpi : (314 / 100 : ℝ) < Real.pi := by linarith [Real.pi_gt_d2]
         have hsqrt : (5 / 2 : ℝ) < Real.sqrt (2 * Real.pi) := by
           rw [Real.lt_sqrt (by norm_num)]
@@ -3930,7 +3949,7 @@ theorem H_complex_right_half_plane_lower {w : ℂ} (hw : 0 ≤ w.re) (hnorm : �
         linarith
       linarith
     · -- Case 3: 0 ≤ Re w < 0.1 and 0.1 ≤ |Im w| ≤ 13, use `H_complex_sine_lower_bound`
-      push_neg at him
+      push Not at him
       have him_le13 : |w.im| ≤ 13 := le_trans (Complex.abs_im_le_norm w) hnorm
       have hxy : w.re * min 1 (1 / |w.im|) ≤ 501 / 1000 := by
         have hmin1 : min 1 (1 / |w.im|) ≤ 1 := min_le_left _ _
@@ -3945,7 +3964,7 @@ theorem H_complex_right_half_plane_lower {w : ℂ} (hw : 0 ≤ w.re) (hnorm : �
           · simp [abs_of_nonpos hneg]
         rw [hw_eq] at hsine
         exact lt_of_lt_of_le hsine (him_le_norm (H_complex w))
-      · push_neg at hneg
+      · push Not at hneg
         have hw_eq : (⟨w.re, -|w.im|⟩ : ℂ) = starRingEnd ℂ w := by
           apply Complex.ext
           · simp

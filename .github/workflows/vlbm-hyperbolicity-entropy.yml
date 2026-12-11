@@ -49,10 +49,14 @@ jobs:
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for line in Path('audit.log').read_text().splitlines():
               m = re.fullmatch(r"'VLBMConjecture\.([^']+)' depends on axioms: \[(.*)\]", line)
+              no_axioms = re.fullmatch(r"'VLBMConjecture\.([^']+)' does not depend on any axioms", line)
               if m:
                   assert m[1] in expected, line
                   assert set(filter(None, m[2].split(', '))) <= allowed, line
                   expected.remove(m[1])
+              elif no_axioms:
+                  assert no_axioms[1] in expected, line
+                  expected.remove(no_axioms[1])
           assert not expected, expected
           PY
       - uses: actions/setup-python@v5

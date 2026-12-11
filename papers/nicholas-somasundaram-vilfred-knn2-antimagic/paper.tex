@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Complete Proof and Lean~4 Formalization of the Nicholas--Somasundaram--Vilfred Conjecture on $(a,d)$-Antimagic Labelings of $K_{n,n+2}$}}
+\author{Lean Formalization Research Project --- Round 111}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove and formally verify in pure Lean~4.36.0 (\texttt{Init}-only, zero \texttt{Mathlib}) the open graph-labeling conjecture of Nicholas, Somasundaram, and Vilfred (2004), listed as Conjecture~5.1.3 in Ba\v{c}a, Miller, Ryan, and Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a (2019) and recorded as open in Gallian's \emph{Dynamic Survey of Graph Labeling} (29th ed., 2026, \S6.2): for every odd integer $n \ge 3$, the complete bipartite graph $K_{n,n+2}$ admits an $\bigl(\tfrac{(n+1)(n^2-1)}{2},\, n+1\bigr)$-antimagic labeling. Our proof proceeds by a closed-form centrosymmetric bordering induction $n \mapsto n+2$ starting from an explicit $3 \times 5$ base matrix, preserving a zero-centered shifted bijection invariant onto $\{-H_k, \dots, H_k\}$ where $H_k = 2k^2 + 4k + 1$ ($n = 2k+1$). The entire proof is machine-checked in Lean~4.36.0 across 8 files (1,860 lines, 79 declarations, 18/18 build jobs, zero \texttt{sorry}, zero \texttt{native\_decide}, and core axioms \texttt{[propext, Classical.choice, Quot.sound]} only), and independently verified in Python~3 for all odd $n \in [3, 101]$.
+\end{abstract}
+
+\section{Problem Statement and Literature Context}
+
+Let $G = (V, E)$ be a finite simple graph with $q = |E|$ edges. An \emph{$(a,d)$-antimagic labeling} of $G$ is a bijection $f : E \to \{1, 2, \dots, q\}$ such that the induced vertex weights $w_f(v) = \sum_{e \ni v} f(e)$ ($v \in V$) are pairwise distinct and form an arithmetic progression $\{a, a+d, a+2d, \dots, a+(|V|-1)d\}$ for integers $a \ge 1$ and $d \ge 1$.
+
+For the complete bipartite graph $K_{m,n}$, an edge labeling $f$ is naturally represented as an $m \times n$ matrix $M = (M_{i,j})_{0 \le i < m,\, 0 \le j < n}$ with entries forming a bijection onto $\{1, \dots, mn\}$, where the vertex weights of the two parts are the row sums $R_i = \sum_{j=0}^{n-1} M_{i,j}$ and column sums $C_j = \sum_{i=0}^{m-1} M_{i,j}$.
+
+In 2004, Nicholas, Somasundaram, and Vilfred \cite{NSV2004} studied $(a,d)$-antimagic labelings of complete bipartite graphs and conjectured the following infinite family for $K_{n,n+2}$:
+
+\begin{theorem}[Nicholas--Somasundaram--Vilfred Conjecture]\label{thm:main}
+For every odd integer $n \ge 3$, the complete bipartite graph $K_{n,n+2}$ admits an $(a,d)$-antimagic labeling with
+\[
+a = \frac{(n+1)(n^2-1)}{2}, \qquad d = n+1.
+\]
+\end{theorem}
+
+This problem is reproduced as Conjecture~5.1.3 in the monograph of Ba\v{c}a, Miller, Ryan, and Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a \cite{BMRS2019}, and remains listed as open in the 29th edition of Gallian's \emph{Dynamic Survey of Graph Labeling} \cite[§6.2]{Gallian2026}.
+
+\paragraph{Novelty and Literature Search.}
+Prior to constructing our proof, we searched arXiv, Google Scholar / web indices, Gallian's 29th edition (2026), \texttt{google-deepmind/formal-conjectures},\\ \texttt{the-omega-institute/trureturing}, and \texttt{unsolvedscience.org}. No prior proof or Lean formalization of Theorem~\ref{thm:main} was found.
+
+\section{Centrosymmetric Shifted Invariant}
+
+Write $n = 2k + 1$ with $k \ge 1$, so $n + 2 = 2k + 3$, $d = 2k + 2$, and the number of edges is
+\[
+q_k = (2k+1)(2k+3) = 4k^2 + 8k + 3 = 2H_k + 1, \qquad H_k := 2k^2 + 4k + 1.
+\]
+We shift edge labels by $-(H_k + 1)$ to work with a zero-centered matrix $M' \in \{-H_k, \dots, H_k\}^{(2k+1)\times(2k+3)}$ satisfying the inductive invariant $\mathrm{Inv}(k, M')$:
+\begin{enumerate}
+  \item \textbf{Bijection:} $(i, j) \mapsto M'_{i,j}$ is a bijection from $\{0, \dots, 2k\} \times \{0, \dots, 2k+2\}$ onto $\{-H_k, \dots, H_k\} \cap \mathbb{Z}$.
+  \item \textbf{Centrosymmetry:} $M'_{2k-i,\, 2k+2-j} = -M'_{i,j}$ for all $0 \le i \le 2k$ and $0 \le j \le 2k+2$.
+  \item \textbf{Linear Column Sums:} $\sum_{i=0}^{2k} M'_{i,j} = (j - k - 1)(2k+2)$ for all $0 \le j \le 2k+2$.
+  \item \textbf{Linear Row Sums:} $\sum_{j=0}^{2k+2} M'_{i,j} = (i - k)(2k+2)$ for all $0 \le i \le 2k$.
+\end{enumerate}
+
+\begin{lemma}[Shifting Lemma]\label{lem:shift}
+If $M'$ satisfies $\mathrm{Inv}(k, M')$, then $M_{i,j} := M'_{i,j} + H_k + 1$ is an $(a, 2k+2)$-antimagic labeling of $K_{2k+1, 2k+3}$ with $a = \frac{(2k+2)((2k+1)^2 - 1)}{2} = 2k(k+1)(2k+2)$.
+\end{lemma}
+\begin{proof}
+Since $M'_{i,j} \in [-H_k, H_k]$, $M_{i,j} \in [1, 2H_k + 1] = [1, (2k+1)(2k+3)]$ is bijective. The shifted column and row weights are
+\begin{align*}
+C_j &= (2k+1)(H_k+1) + (j - k - 1)(2k+2) = a + j(2k+2), && 0 \le j \le 2k+2, \\
+R_i &= (2k+3)(H_k+1) + (i - k)(2k+2) = a + (2k+3+i)(2k+2), && 0 \le i \le 2k,
+\end{align*}
+where the identity $(2k+1)(H_k+1) - (k+1)(2k+2) = a$ and $(2k+3)(H_k+1) - k(2k+2) = a + (2k+3)(2k+2)$ follow directly from $H_k + 1 = 2(k+1)^2$. Thus $\{C_0, \dots, C_{2k+2}, R_0, \dots, R_{2k}\} = \{a + r(2k+2) : 0 \le r < 4k+4\}$.
+\end{proof}
+
+\section{Base Case and Closed-Form Bordering Induction}
+
+\subsection{Base Case (\texorpdfstring{$n = 3$, $k = 1$, $H_1 = 7$}{n=3, k=1, H1=7})}
+For $k = 1$, $\mathrm{Inv}(1, M'_3)$ is witnessed by the $3 \times 5$ centrosymmetric matrix
+\[
+M'_3 = \begin{pmatrix}
+-7 & -1 & 2 & -3 & 5 \\
+4 & -6 & 0 & 6 & -4 \\
+-5 & 3 & -2 & 1 & 7
+\end{pmatrix}.
+\]
+Its entries are a permutation of $\{-7, \dots, 7\}$, its column sums are $(-8, -4, 0, 4, 8) = 4(j - 2)$, and its row sums are $(-4, 0, 4) = 4(i - 1)$.
+
+\subsection{Inductive Border Construction (\texorpdfstring{$k \mapsto k+1$}{k -> k+1})}
+Given $M'$ satisfying $\mathrm{Inv}(k, M')$, let $S = H_k$. Notice that $H_{k+1} = H_k + (4k + 6)$, so the new outer layer must place the $2(4k+6)$ values $\pm(S + 1), \dots, \pm(S + 4k + 6)$ around the $(2k+1) \times (2k+3)$ interior $M'$. Define the sign-preserving lift
+\[
+\mathrm{lift}_S(u) := \begin{cases} S + u & \text{if } u \ge 0, \\ -S + u & \text{if } u < 0, \end{cases}
+\]
+which satisfies $\mathrm{lift}_S(-u) = -\mathrm{lift}_S(u)$ for $u \neq 0$. We define the top border offset $t_U(k, j)$ for $0 \le j \le 2k+4$ and left border offset $\ell_U(k, i)$ for $0 \le i \le 2k+2$ as follows:
+
+\paragraph{Top border $t_U(k, j)$ ($0 \le j \le 2k+4$):}
+\begin{itemize}
+  \item Corners and center:
+  \begin{align*}
+  t_U(k, 0) &= \begin{cases} -(3k+5) & k \text{ odd}, \\ k+2 & k \text{ even}, \end{cases}
+  &
+  t_U(k, 2k+4) &= \begin{cases} -(k+2) & k \text{ odd}, \\ -(3k+5) & k \text{ even}, \end{cases}
+  \end{align*}
+  and $t_U(k, k+2) = 2k+4$.
+  \item Left half ($1 \le j \le k+1$): $t_U(k, j) = -(2k+4-j)$ if $j$ is odd, and $t_U(k, j) = j$ if $j$ is even.
+  \item Right half ($k+3 \le j \le 2k+3$): setting $j' = 2k+4-j \in \{1, \dots, k+1\}$, $t_U(k, j) = -j'$ if $j'$ is odd, and $t_U(k, j) = 2k+4-j'$ if $j'$ is even.
+\end{itemize}
+
+\paragraph{Left border $\ell_U(k, i)$ ($0 \le i \le 2k+2$):}
+Let $P(k, i)$ hold for $1 \le i \le k$ iff ($k$ odd and $i$ even) or ($k$ even, $i \ge 3$, and $i$ even).
+\begin{itemize}
+  \item Corners and center: $\ell_U(k, 0) = t_U(k, 0)$, $\ell_U(k, 2k+2) = -t_U(k, 2k+4)$, $\ell_U(k, k+1) = 4k+6$.
+  \item Upper half ($1 \le i \le k$): $\ell_U(k, i) = 2k+4+i$ if $P(k, i)$, and $-(4k+6-i)$ otherwise.
+  \item Lower half ($k+2 \le i \le 2k+1$): setting $i' = 2k+2-i \in \{1, \dots, k\}$, $\ell_U(k, i) = 4k+6-i'$ if $P(k, i')$, and $-(2k+4+i')$ otherwise.
+\end{itemize}
+
+The extended $(2k+3) \times (2k+5)$ matrix $\widetilde{M} = \mathrm{extend}(k, M')$ is then:
+\[
+\widetilde{M}_{i,j} = \begin{cases}
+\mathrm{lift}_S(t_U(k, j)) & i = 0,\; 0 \le j \le 2k+4, \\
+-\mathrm{lift}_S(t_U(k, 2k+4-j)) & i = 2k+2,\; 0 \le j \le 2k+4, \\
+\mathrm{lift}_S(\ell_U(k, i)) & 1 \le i \le 2k+1,\; j = 0, \\
+-\mathrm{lift}_S(\ell_U(k, 2k+2-i)) & 1 \le i \le 2k+1,\; j = 2k+4, \\
+M'_{i-1, j-1} & 1 \le i \le 2k+1,\; 1 \le j \le 2k+3.
+\end{cases}
+\]
+
+\begin{theorem}[Inductive Step]\label{thm:step}
+If $\mathrm{Inv}(k, M')$ holds, then $\mathrm{Inv}(k+1, \widetilde{M})$ holds.
+\end{theorem}
+\begin{proof}[Proof Sketch]
+\textbf{(1) Bijection \& Centrosymmetry.} Centrosymmetry holds by construction on all four border edges and by $\mathrm{Inv}(k, M')$ on the interior. For the bijection, the interior covers $\{-S, \dots, S\}$. Outside the corners, the $2k+3$ top entries $t_U(k, 1..2k+3)$ together with their reflections $-t_U$ and the corners give $\{ \pm u : u \in \{1, \dots, 4k+6\} \}$: specifically, $\{|t_U(k, j)| : 1 \le j \le 2k+3\} = \{1, \dots, 2k+4\} \setminus \{k+2\}$, the corners contribute $\{k+2, 3k+5\}$, and $\{|\ell_U(k, i)| : 1 \le i \le 2k+1\} = \{2k+5, \dots, 4k+6\} \setminus \{3k+5\}$. Since $\mathrm{lift}_S(\pm u) = \pm(S + u)$ for $u \in \{1, \dots, 4k+6\}$, the border entries biject onto $\pm\{S+1, \dots, H_{k+1}\}$.
+
+\textbf{(2) Column Sums.} For $j = 0$, folding the $k$ symmetric pairs $(i, 2k+2-i)$ ($1 \le i \le k$) gives $\mathrm{lift}_S(\ell_U(k, i)) + \mathrm{lift}_S(\ell_U(k, 2k+2-i)) = \pm(2S + 6k + 10)$ according to the sign predicate $P(k, i)$. Summing over $i=1,\dots,k$ yields $-(2S + 6k + 10)$ when $k$ is odd, while for $k$ even, $P(k, 1) = P(k, 2) = \mathrm{false}$ and $P(k, i)$ alternates for $i \ge 3$, so the $k$ pairs sum to $-2(2S + 6k + 10)$. Combining with the two corners $i = 0, 2k+2$ and center $i = k+1$ gives net $S$-coefficient $-1$ in both parities, and
+\[
+\sum_{i=0}^{2k+2} \mathrm{lift}_S(\ell_U(k, i)) = -S - (4k + 7) = -(2k^2 + 8k + 8) = -(k+2)(2k+4).
+\]
+By centrosymmetry, column $2k+4$ sums to $+(k+2)(2k+4)$. For $1 \le j \le 2k+3$, the top and bottom border entries at column $j$ are $\mathrm{lift}_S(t_U(k, j))$ and $-\mathrm{lift}_S(t_U(k, 2k+4-j))$. Whenever $j \neq k+2$, $t_U(k, j)$ and $t_U(k, 2k+4-j)$ have the \emph{same} sign, so $-\mathrm{lift}_S(t_U(k, 2k+4-j))$ has opposite sign to $\mathrm{lift}_S(t_U(k, j))$, cancelling $\pm S$ and leaving $t_U(k, j) - t_U(k, 2k+4-j) = 2(j - k - 2)$; at $j = k+2$, the two entries are $\pm(S + 2k + 4)$ and sum to $0$. Adding the interior column sum $(j - 1 - k - 1)(2k+2)$ yields $(j - k - 2)(2k+4)$.
+
+\textbf{(3) Row Sums.} For $i = 0$, folding the $k+1$ pairs $(j, 2k+4-j)$ ($1 \le j \le k+1$) gives $\mathrm{lift}_S(t_U(k, j)) + \mathrm{lift}_S(t_U(k, 2k+4-j)) = (-1)^j(2S + 2k + 4)$. Summing over $j=1,\dots,k+1$ yields $0$ when $k$ is odd and $-(2S + 2k + 4)$ when $k$ is even; combining with the corners $j = 0, 2k+4$ and center $j = k+2$ again gives net $S$-coefficient $-1$ in both parities, and
+\[
+\sum_{j=0}^{2k+4} \mathrm{lift}_S(t_U(k, j)) = -S - (2k + 3) = -(2k^2 + 6k + 4) = -(k+1)(2k+4).
+\]
+By centrosymmetry, row $2k+2$ sums to $+(k+1)(2k+4)$. For $1 \le i \le 2k+1$, the left and right border entries $\mathrm{lift}_S(\ell_U(k, i))$ and $-\mathrm{lift}_S(\ell_U(k, 2k+2-i))$ again cancel $\pm S$ and add $2(i - k - 1)$ to the interior row sum $(i - 1 - k)(2k+2)$, yielding $(i - k - 1)(2k+4)$.
+\end{proof}
+
+By induction from $k = 1$ (Base Case) via Theorem~\ref{thm:step} and Lemma~\ref{lem:shift}, Theorem~\ref{thm:main} holds for all odd $n \ge 3$.
+
+\section{Formal Verification and Computational Reproducibility}
+
+\paragraph{Lean 4.36.0 Formalization.}
+The complete proof of Theorem~\ref{thm:main} is formalized in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) using only \texttt{Init} (zero \texttt{Mathlib} dependencies). The project builds cleanly via \texttt{lake build} (18/18 jobs) with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, and depends only on the core Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module & Lines & Role \\
+\midrule
+\texttt{KnAntimagic/Defs.lean} & 141 & Weight sums, \texttt{IsAntimagicLabeling}, invariant \texttt{Inv} \\
+\texttt{KnAntimagic/BaseCase.lean} & 74 & $3 \times 5$ base matrix \texttt{M3} and kernel-decided \texttt{inv\_base} \\
+\texttt{KnAntimagic/BorderDef.lean} & 93 & \texttt{liftS}, \texttt{tU}, \texttt{lU}, \texttt{extendM}, \texttt{halfH\_succ} \\
+\texttt{KnAntimagic/BorderBijection.lean} & 463 & Explicit inverse \texttt{posOfU}, bijection, \texttt{extendM\_centro} \\
+\texttt{KnAntimagic/BorderSums.lean} & 315 & Folded/alternating sum identities (\texttt{tU\_total\_sum}, \texttt{lU\_total\_sum}) \\
+\texttt{KnAntimagic/InductiveStep.lean} & 467 & \texttt{inv\_step : Inv k M $\to$ Inv (k+1) (extendM k M)} \\
+\texttt{KnAntimagic/Main.lean} & 300 & \texttt{shift\_antimagic}, \texttt{nicholas\_somasundaram\_vilfred\_conjecture} \\
+\midrule
+\textbf{Total (incl.\ root \texttt{KnAntimagic.lean})} & \textbf{1,860} & \textbf{79 declarations, 18/18 build jobs} \\
+\bottomrule
+\end{tabular}
+\caption{Module summary of the pure \texttt{Init}-only Lean~4.36.0 formalization.}
+\end{table}
+
+\paragraph{Independent Python Verification.}
+The accompanying script \texttt{verify\_k\_n\_n2\_antimagic.py} constructs $M_n$ for all 50 odd integers $n \in \{3, 5, \dots, 101\}$ and independently checks bijectivity onto $\{1, \dots, n(n+2)\}$, centrosymmetry, and exact $(a, n+1)$-antimagic vertex weights (\texttt{ALL\_PASS}).
+
+\paragraph{AI Tools Disclosure.}
+Gemini was used to assist with literature search, construction synthesis, Lean~4 formalization, Python verification scripting, and manuscript preparation. All mathematical arguments and Lean proofs were verified by the Lean~4.36.0 kernel and independent Python execution.
+
+\begin{thebibliography}{9}
+\bibitem{NSV2004}
+T.~Nicholas, S.~Somasundaram, and V.~Vilfred,
+\emph{On $(a,d)$-antimagic special trees, unicyclic graphs and complete bipartite graphs},
+Ars Combinatoria \textbf{70} (2004), 207--220.
+
+\bibitem{BMRS2019}
+M.~Ba\v{c}a, M.~Miller, J.~Ryan, and A.~Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a,
+\emph{Magic and Antimagic Graphs --- Attributes, Observations and Challenges in Graph Labelings},
+Springer, 2019 (Conjecture~5.1.3).
+
+\bibitem{Gallian2026}
+J.~A.~Gallian,
+\emph{A Dynamic Survey of Graph Labeling}, 29th edition,
+Electronic Journal of Combinatorics, DS6 (2026), \S6.2.
+\end{thebibliography}
+
+\end{document}

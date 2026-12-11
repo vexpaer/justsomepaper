@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**215 research paper directories · 44 independent formalizations · 259 indexed projects**
+**216 research paper directories · 44 independent formalizations · 260 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | Meaning | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 16 |
+| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 17 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 4 |
 | 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 20 |
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 150 |
@@ -326,10 +326,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 459636 — parafinite congruences](papers/mo459636-parafinite-congruences/) | Provisional first resolution: a universal Σ⁰₃ upper bound for finite-language algebras and a concrete two-operation witness with Π⁰₂-hard parafinite congruences, hence not Σ⁰₂. The underlying syntactic-congruence operation is prior. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo459636-parafinite-congruences-v1.0.0) (CI-gated) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo459636-parafinite-congruences-lean.yml) — Lean 4.36.0, 68 theorems; supplied 18/18 build report accepted; CI replays build and axiom audit. | 🐇 **P** |
 
-### Differential geometry (1)
+### Differential geometry (2)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Exact injectivity radius and conjugate-point rigidity of the canonical Stiefel manifold](papers/canonical-stiefel-injectivity-radius/) | 🟡 Provisional first complete proof of Absil–Mataigne (SIMAX 2025, Conjecture 8.4 at $\beta = 1/2$; AIM Open Problem #666): $\operatorname{conj}(\operatorname{St}(n,p), g^{\mathrm{can}}) = \operatorname{inj}(\operatorname{St}(n,p), g^{\mathrm{can}}) = \sqrt{2}\,\tau \approx 0.913261891591\,\pi$ for all $n \ge 4$, $2 \le p \le n-2$, with complete multiplicity-$1$ rigidity ($A = 0$, $\sigma(B) = (1/\sqrt{2}, 1/\sqrt{2}, 0, \dots, 0)$), a universal conjugate-radius theorem for all compact normal homogeneous spaces $G/H$, and exact $\operatorname{conj}(\operatorname{St}_{\mathbb{C}}(n,p), g^{\mathrm{can}}) = \tau$ | — | 未形式化 (not Lean-formalized; no CI badge); complete analytic proof (`paper.tex`, `pdflatex` 0 errors) + independent 5-suite Python/NumPy/SciPy verification (`verify_stiefel_injectivity.py`, 5/5 PASS to $10^{-16}$) | 🐦‍🔥 **O** |
 | [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/) | Provisional first proof of strict negativity for a conformal boundary integral on every closed orientable separating hypersurface in $\mathbb S^d$, $d\geq2$; no minimality assumption | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo327448-conformal-integral-s3-v1.0.0) | [Python + PDF CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo327448-conformal-integral-s3.yml); no end-to-end Lean formalization | 🐇 **P** |
 
 ### Discrete and convex geometry (1)

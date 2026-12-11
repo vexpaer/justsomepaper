@@ -36,7 +36,7 @@ theorem repFixed_scale {G ι : Type*} [Group G] [Fintype ι] [DecidableEq ι]
   have h := congrFun (hv g) i
   change (∑ j, ρ g i j*v j)=v i at h
   change (∑ j, ρ g i j*(r*v j))=r*v i
-  rw [Finset.mul_sum,← h]
+  rw [← h,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
   ring

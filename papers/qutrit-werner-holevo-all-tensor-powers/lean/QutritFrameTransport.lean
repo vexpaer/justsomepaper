@@ -57,6 +57,7 @@ theorem frame_expand_raw (E : HermFrame) (i : Fin 8) :
   intro a _
   simp only [frameRawCoord,orthoHerm,normWeight,RCLike.real_smul_eq_coe_smul (K:=ℂ),
     smul_smul,Complex.ofReal_mul,mul_comm]
+  rfl
 
 theorem frameRawCoord_cols (E : HermFrame) (i j : Fin 8) :
     (∑ a : Fin 8,(g a.val:ℝ)*frameRawCoord E a i*frameRawCoord E a j)=
@@ -107,7 +108,13 @@ theorem frameRawSym_norm (E : HermFrame) (w : Fin 8 → ℝ) :
     _ = ∑ a : Fin 8,∑ c : Fin 8,∑ i : Fin 8,∑ j : Fin 8,F a c i j := by
       unfold frameRawSym
       simp only [pow_two,Finset.sum_mul,Finset.mul_sum]
-      rfl
+      apply Finset.sum_congr rfl; intro a _
+      apply Finset.sum_congr rfl; intro c _
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl; intro i _
+      apply Finset.sum_congr rfl; intro j _
+      dsimp [F]
+      ring
     _ = ∑ i : Fin 8,∑ j : Fin 8,∑ a : Fin 8,∑ c : Fin 8,F a c i j := by
       calc
         _ = ∑ a : Fin 8,∑ i : Fin 8,∑ c : Fin 8,∑ j : Fin 8,F a c i j := by
@@ -168,15 +175,24 @@ theorem frameF_pair_raw (E : HermFrame) (i j : Fin 8) :
       ∑ k : Fin 8,(Matrix.trace (hermBasis k*(E.e i*E.e j))).im^2/(g k.val:ℝ) := by
   unfold frameF
   have h := frame_imag_pair_independent E (E.e i*E.e j) (E.e i*E.e j)
-  simp only [← pow_two,Matrix.trace_mul_comm] at h
-  rw [h]
+  have h' : (∑ k : Fin 8,(Matrix.trace (E.e i*E.e j*E.e k)).im^2)=
+      ∑ k : Fin 8,(Matrix.trace (orthoHerm k*(E.e i*E.e j))).im^2 := by
+    calc
+      _ = ∑ k : Fin 8,(Matrix.trace (E.e k*(E.e i*E.e j))).im*
+            (Matrix.trace (E.e k*(E.e i*E.e j))).im := by
+        apply Finset.sum_congr rfl; intro k _
+        rw [pow_two,Matrix.trace_mul_comm (E.e i*E.e j) (E.e k)]
+      _ = _ := by
+        rw [h]
+        apply Finset.sum_congr rfl; intro k _
+        rw [pow_two]
+  rw [h']
   apply Finset.sum_congr rfl
   intro k _
   unfold orthoHerm
   simp only [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.smul_mul,Matrix.trace_smul,
     smul_eq_mul,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero]
-  change (normWeight k*(Matrix.trace (E.e i*E.e j*hermBasis k)).im)^2=_
-  rw [mul_pow,normWeight_sq,Matrix.trace_mul_comm (hermBasis k) (E.e i*E.e j)]
+  rw [mul_pow,normWeight_sq]
   ring
 
 end QutritWernerHolevo

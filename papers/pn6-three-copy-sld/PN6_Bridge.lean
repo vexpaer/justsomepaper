@@ -836,7 +836,7 @@ def sectorB20 (k : Fin 3) (s : Fin 4) (i j : Fin 3) (a b : Fin 64) : Int :=
 and each two-active sector has an additional weight 3. -/
 def diagonalWeight20 (a : Fin 64) : Int :=
   if a.val = 63 then 9
-  else if ∃ k : Fin 3, inPair k 3 a then 3 else 0
+  else if (∃ k : Fin 3, inPair k 3 a) then 3 else 0
 
 def sectorZero20 (i j : Fin 3) (a b : Fin 64) : Int :=
   if i = j ∧ a = b then diagonalWeight20 a else 0
@@ -891,8 +891,14 @@ theorem zeroSectorFactorization (i j : Fin 3) (a b : Fin 64) :
     unfold diagonalWeight20
     split_ifs <;> norm_num
   rw [Finset.sum_eq_single (i,a)]
-  · by_cases hij : i = j <;> by_cases hab : a = b <;>
-      simp [zeroU, zeroV, sectorZero20, hij, hab, ← pow_two, Real.sq_sqrt hw]
+  · by_cases hij : i = j
+    · subst j
+      by_cases hab : a = b
+      · subst b
+        simp only [zeroU, zeroV, sectorZero20, if_pos rfl, one_mul, mul_one]
+        rw [← pow_two, Real.sq_sqrt hw]
+      · simp [zeroU, zeroV, sectorZero20, hab]
+    · simp [zeroU, zeroV, sectorZero20, hij]
   · intro g _ hne
     by_cases hi : g.1 = i
     · have ha : g.2 ≠ a := by
@@ -993,7 +999,7 @@ theorem exists_threeCopy_productFactorization :
   rcases c with ⟨j,b⟩
   simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, productFactorMatrix,
     star_trivial]
-  rw [Equiv.sum_comp e]
+  rw [← Equiv.sum_comp e]
   exact fullSectorFactorization i j a b
 
 

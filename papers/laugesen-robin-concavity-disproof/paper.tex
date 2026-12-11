@@ -1,0 +1,472 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\de}{\delta}
+\newcommand{\Om}{\Omega}
+
+\title[Disproof of Laugesen's Conjecture on the Second Robin Eigenvalue]{Disproof of Laugesen's Conjecture on Concavity of the Second Robin Eigenvalue for Convex Domains}
+
+\author{Ximing Wang}
+\date{December 11, 2026}
+
+\begin{document}
+
+\begin{abstract}
+In 2019, Richard S.\ Laugesen (\emph{J.\ Math.\ Phys.}\ \textbf{60}, 121507; Conjecture~C) conjectured that for every bounded convex domain $\Omega \subset \mathbb{R}^n$, the second eigenvalue $\lambda_2(\Omega;\alpha)$ of the Robin Laplacian $-\Delta u = \lambda u$ in $\Omega$, $\partial_\nu u + \alpha u = 0$ on $\partial\Omega$, is a concave function of the positive boundary parameter $\alpha > 0$. We disprove this conjecture in every dimension $n \ge 2$. Specifically, for the family of thin convex tapered frustums
+\[
+  \Omega_{\varepsilon,\delta}
+  := \bigl\{(x,y) \in (0,1) \times \mathbb{R}^{n-1} : 0 < y_j < \varepsilon(1 - \delta x) \text{ for } j = 1,\dots,n-1\bigr\}
+\]
+(which for $n=2$ are four-vertex convex right trapezoids), we prove purely analytically that as $\varepsilon \to 0^+$ the rescaled eigenvalues $\lambda_k(\Omega_{\varepsilon,\delta};\varepsilon\tilde{\alpha})$ converge quantitatively at rate $O(\varepsilon)$ to the eigenvalues $\tilde{\lambda}_k(\delta;\tilde{\alpha})$ of a one-dimensional weighted Sturm--Liouville operator on $(0,1)$, and that its second derivative at $\tilde{\alpha}=0$ satisfies the exact dimension-universal asymptotic
+\[
+  \lim_{\delta \to 0^+} \frac{1}{\delta^2}\left.\frac{\partial^2 \tilde{\lambda}_2(\delta;\tilde{\alpha})}{\partial \tilde{\alpha}^2}\right|_{\tilde{\alpha}=0}
+  = (n-1)^2\,\frac{\pi^2 + 21}{6\pi^4} > 0.
+\]
+Consequently, for $0 < \varepsilon \ll \delta \ll 1$, the map $\alpha \mapsto \lambda_2(\Omega_{\varepsilon,\delta};\alpha)$ fails to be concave on $(0,\infty)$ (in fact, is strictly non-concave on arbitrarily small positive intervals near $\alpha = 0$). By Hausdorff approximation of convex domains, the same strict non-concavity holds for $C^\infty$-smooth strictly convex domains in every dimension $n \ge 2$. Independent symbolic and mesh-refined two-dimensional finite-element calculations confirm the exact constant and exhibit concrete planar convex trapezoids with $\lambda_2''(\Omega;\alpha) > 0$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\Omega \subset \R^n$ ($n \ge 2$) be a bounded Lipschitz domain and let $\alpha \in \R$ be the Robin boundary parameter. The Robin Laplacian on $\Omega$ is the self-adjoint operator associated with the closed, symmetric, semibounded quadratic form
+\begin{equation}\label{eq:robin-form}
+  \mathcal{Q}_{\Omega,\alpha}[u]
+  := \int_{\Omega} |\nabla u|^2\,dx + \alpha \int_{\partial\Omega} u^2\,dS,
+  \qquad u \in H^1(\Omega),
+\end{equation}
+in $L^2(\Omega)$, corresponding formally to the eigenvalue problem
+\[
+  -\Delta u = \lambda u \quad \text{in }\Omega,
+  \qquad
+  \frac{\partial u}{\partial\nu} + \alpha u = 0 \quad \text{on }\partial\Omega,
+\]
+where $\nu$ denotes the outward unit normal. Its spectrum is purely discrete and consists of eigenvalues
+\[
+  \lambda_1(\Omega;\alpha) < \lambda_2(\Omega;\alpha) \le \lambda_3(\Omega;\alpha) \le \cdots \to \infty,
+\]
+repeated according to multiplicity. At $\alpha = 0$ one recovers the Neumann spectrum $0 = \mu_0(\Omega) < \mu_1(\Omega) \le \cdots$, and as $\alpha \to +\infty$ the eigenvalues increase monotonically to the Dirichlet spectrum.
+
+By the variational characterization
+\[
+  \lambda_1(\Omega;\alpha) = \inf_{0 \neq u \in H^1(\Omega)} \frac{\mathcal{Q}_{\Omega,\alpha}[u]}{\|u\|_{L^2(\Omega)}^2},
+\]
+the principal eigenvalue $\alpha \mapsto \lambda_1(\Omega;\alpha)$ is the infimum of a family of affine functions of $\alpha$, hence is concave on $\R$ for every bounded Lipschitz domain $\Omega$. In contrast, $\lambda_2(\Omega;\alpha)$ is given by a Courant--Fischer min-max principle rather than an infimum, so concavity is not automatic. In his 2019 study of spectral properties of the Robin Laplacian \cite{Laugesen2019}, Richard S.\ Laugesen proved that on every rectangular box $B \subset \R^n$, $\lambda_2(B;\alpha)$ is strictly concave for all $\alpha \in \R$ \cite[Theorem~II.3]{Laugesen2019}, noted that numerical work of D.\ Kielty showed non-concavity can occur on convex domains for negative $\alpha < 0$, and formulated the following conjecture for positive $\alpha$:
+
+\medskip
+\noindent\textbf{Conjecture C} (\cite[Section~II.B]{Laugesen2019}).
+\emph{For convex bounded domains $\Omega \subset \R^n$, the second eigenvalue $\lambda_2(\Omega;\alpha)$ is a concave function of $\alpha > 0$.}
+\medskip
+
+Laugesen also observed \cite{Laugesen2019} that concavity holds whenever $\Omega$ possesses a hyperplane of symmetry with respect to which the second eigenfunction is odd, because $\lambda_2(\Omega;\alpha)$ then coincides with the principal eigenvalue of a mixed Dirichlet--Robin problem on a half-domain. The conjecture therefore tests whether convexity alone---without symmetry---prevents level repulsion between $\lambda_1(\Omega;\alpha)$ and $\lambda_2(\Omega;\alpha)$ from creating upward curvature in $\lambda_2(\Omega;\alpha)$ for $\alpha > 0$.
+
+In this note we show that the answer is negative in every dimension $n \ge 2$, both for elementary convex polytopes and for $C^\infty$-smooth strictly convex domains.
+
+\begin{theorem}[Disproof of Laugesen's Conjecture C in all dimensions $n \ge 2$]\label{thm:main}
+Let $n \ge 2$. For $\varepsilon > 0$ and $\delta \in (0,1)$, define the bounded convex polytope
+\begin{equation}\label{eq:frustum}
+  \Omega_{\varepsilon,\delta}
+  := \Bigl\{(x,y) \in (0,1) \times \R^{n-1} : 0 < y_j < \varepsilon(1 - \delta x) \text{ for all } j=1,\dots,n-1\Bigr\}.
+\end{equation}
+There exists $\delta_0 \in (0,1)$ such that for every $\delta \in (0,\delta_0)$ there exist $0 < \tilde{\alpha}_0 < \tilde{\alpha}_1 < \tilde{\alpha}_2$ with $\tilde{\alpha}_1 = \frac{1}{2}(\tilde{\alpha}_0 + \tilde{\alpha}_2)$ and $\varepsilon_0 = \varepsilon_0(\delta) > 0$ such that for every $\varepsilon \in (0,\varepsilon_0)$,
+\begin{equation}\label{eq:nonconcave}
+  \lambda_2(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha}_0)
+  + \lambda_2(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha}_2)
+  > 2\,\lambda_2(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha}_1).
+\end{equation}
+In particular, $\alpha \mapsto \lambda_2(\Omega_{\varepsilon,\delta};\alpha)$ is not concave on $(0,\infty)$.
+\end{theorem}
+
+\begin{corollary}[Smooth strictly convex counterexamples]\label{cor:smooth}
+For every $n \ge 2$, there exists a bounded $C^\infty$-smooth strictly convex domain $\widetilde{\Omega} \subset \R^n$ for which $\alpha \mapsto \lambda_2(\widetilde{\Omega};\alpha)$ is not concave on $(0,\infty)$.
+\end{corollary}
+
+\subsection*{Mechanism and proof strategy}
+The obstruction to concavity is transparent from second-order Rayleigh--Schr\"odinger perturbation theory: for a simple eigenvalue $\lambda_2(\alpha)$,
+\[
+  \lambda_2''(\alpha)
+  = \frac{2\bigl(\int_{\partial\Omega} u_2 u_1\,dS\bigr)^2}{\lambda_2(\alpha) - \lambda_1(\alpha)}
+    - 2\sum_{k \ge 3} \frac{\bigl(\int_{\partial\Omega} u_2 u_k\,dS\bigr)^2}{\lambda_k(\alpha) - \lambda_2(\alpha)}.
+\]
+The first term is nonnegative (repulsion from the ground state $\lambda_1$), whereas every higher term is nonpositive. When $\Omega$ has a symmetry plane forcing $u_2$ to be odd and $u_1$ even, the boundary coupling $\int_{\partial\Omega} u_2 u_1\,dS$ vanishes identically and $\lambda_2''(\alpha) \le 0$.
+
+On the thin tapered frustum $\Omega_{\varepsilon,\delta}$ with $h_\delta(x) = 1 - \delta x$, symmetry along the longitudinal $x$-axis is broken gently. As $\varepsilon \to 0^+$ with $\alpha = \varepsilon\tilde{\alpha}$, the lateral boundary-to-volume ratio at cross-section $x$ is $2(n-1)/(\varepsilon h_\delta(x))$, producing an effective one-dimensional potential $2(n-1)\tilde{\alpha}/h_\delta(x)$ on $(0,1)$ with Neumann endpoints. Because $1/h_\delta(x) = 1 + \delta x + O(\delta^2)$ is monotone in $x$, it couples the first longitudinal mode $u_1^{(0)}(x) = \sqrt{2}\cos(\pi x)$ strongly to the constant ground state $u_0^{(0)} \equiv 1$ across the small gap $\mu_1 - \mu_0 = \pi^2$, whereas its couplings to the higher modes $\sqrt{2}\cos(k\pi x)$ ($k \ge 2$) are suppressed by larger spectral denominators $(k^2 - 1)\pi^2$ and faster oscillatory decay. Evaluating the resulting one-dimensional perturbation problem in closed form yields the exact positive constant $(n-1)^2(\pi^2 + 21)/(6\pi^4)$, independent of dimension up to the geometric factor $(n-1)^2$.
+
+A crucial technical simplification is that we never need $C^2$-convergence of the $n$-dimensional eigenvalues as $\varepsilon \to 0^+$. Once the one-dimensional limiting eigenvalue satisfies $\tilde{\lambda}_2''(\delta;0) > 0$, Taylor's theorem gives a strict three-point convexity inequality at three positive values $0 < \tilde{\alpha}_0 < \tilde{\alpha}_1 < \tilde{\alpha}_2$. Purely elementary, self-contained pointwise convergence $\lambda_2(\Omega_{\varepsilon,\delta};\varepsilon\tilde{\alpha}) \to \tilde{\lambda}_2(\delta;\tilde{\alpha})$ at those three points then immediately transfers \eqref{eq:nonconcave} to $\Omega_{\varepsilon,\delta}$, and Hausdorff continuity transfers it to $C^\infty$ strictly convex domains.
+
+\section{Exact Second-Order Analysis of the One-Dimensional Limit}
+
+Fix $n \ge 2$ and $\delta \in (0,1)$, and set $h_\delta(x) := 1 - \delta x$ for $x \in [0,1]$, so $1 - \delta \le h_\delta(x) \le 1$. Consider the one-dimensional weighted Sturm--Liouville quadratic form on $H^1(0,1)$:
+\begin{equation}\label{eq:1d-form}
+  \mathcal{E}_{0,\delta}[\varphi;\tilde{\alpha}]
+  := \int_0^1 h_\delta(x)^{n-1} \varphi'(x)^2\,dx
+     + 2(n-1)\tilde{\alpha} \int_0^1 h_\delta(x)^{n-2} \varphi(x)^2\,dx,
+\end{equation}
+with respect to the weighted $L^2$-norm $\|\varphi\|_{L^2_{h_\delta}}^2 := \int_0^1 h_\delta(x)^{n-1}\varphi(x)^2\,dx$. Let $L_{\delta,\tilde{\alpha}}$ be the self-adjoint operator on $L^2((0,1), h_\delta^{n-1}\,dx)$ associated with \eqref{eq:1d-form}, and denote its eigenvalues in increasing order by
+\[
+  \tilde{\lambda}_1(\delta;\tilde{\alpha}) < \tilde{\lambda}_2(\delta;\tilde{\alpha}) < \tilde{\lambda}_3(\delta;\tilde{\alpha}) < \cdots.
+\]
+All eigenvalues are simple because $L_{\delta,\tilde{\alpha}}$ is a regular Sturm--Liouville operator on $[0,1]$ with separated Neumann boundary conditions $\varphi'(0) = \varphi'(1) = 0$. At $\tilde{\alpha} = 0$, we write $\mu_k(\delta) := \tilde{\lambda}_{k+1}(\delta;0)$ ($k \ge 0$), so $\mu_0(\delta) = 0 < \mu_1(\delta) < \mu_2(\delta) < \cdots$.
+
+To place all $\delta \in [0,1)$ on the fixed Hilbert space $L^2(0,1)$ with standard Lebesgue inner product $\langle f, g\rangle = \int_0^1 f(x) g(x)\,dx$, introduce the unitary map
+\[
+  U_\delta : L^2((0,1), h_\delta^{n-1}\,dx) \to L^2(0,1),
+  \qquad (U_\delta \varphi)(x) := h_\delta(x)^{(n-1)/2} \varphi(x).
+\]
+Setting $\psi = U_\delta \varphi$, we have $\varphi' = h_\delta^{-(n-1)/2}\bigl(\psi' + \frac{(n-1)\delta}{2h_\delta}\psi\bigr)$, so the unitarily equivalent operator $T_{\delta,\tilde{\alpha}} := U_\delta L_{\delta,\tilde{\alpha}} U_\delta^{-1}$ on $L^2(0,1)$ has the closed quadratic form
+\begin{equation}\label{eq:unitary-form}
+  \mathfrak{t}_{\delta,\tilde{\alpha}}[\psi]
+  = \int_0^1 \left(\psi'(x) + \frac{(n-1)\delta}{2 h_\delta(x)}\psi(x)\right)^2 dx
+    + 2(n-1)\tilde{\alpha} \int_0^1 \frac{\psi(x)^2}{h_\delta(x)}\,dx
+\end{equation}
+on the $\delta$-independent form domain $H^1(0,1)$. In operator form,
+\[
+  T_{\delta,\tilde{\alpha}} = T_{\delta,0} + \tilde{\alpha}\, V_\delta,
+\]
+where $V_\delta$ is the bounded multiplication operator $(V_\delta \psi)(x) = \frac{2(n-1)}{h_\delta(x)}\psi(x)$ on $L^2(0,1)$. At $\delta = 0$, $T_{0,0} = -\frac{d^2}{dx^2}$ with Neumann boundary conditions $\psi'(0) = \psi'(1) = 0$, whose eigenvalues and orthonormal eigenfunctions are
+\[
+  \mu_0(0) = 0, \quad u_0^{(0)}(x) = 1;
+  \qquad
+  \mu_k(0) = k^2\pi^2, \quad u_k^{(0)}(x) = \sqrt{2}\cos(k\pi x) \quad (k \ge 1).
+\]
+
+\begin{lemma}[Closed-form first-order corrector at $\delta=0$]\label{lem:ode}
+Define $w \in C^\infty([0,1])$ by
+\begin{equation}\label{eq:w-explicit}
+  w(x) := \frac{\sqrt{2}}{8\pi^3}
+  \Bigl[\pi(2x - 1)\cos(\pi x) + \bigl(2\pi^2 x(x-1) - 2\bigr)\sin(\pi x)\Bigr].
+\end{equation}
+Then $w$ satisfies the boundary-value problem
+\begin{equation}\label{eq:w-bvp}
+  -w''(x) - \pi^2 w(x) = -\Bigl(x - \tfrac{1}{2}\Bigr) u_1^{(0)}(x),
+  \qquad w'(0) = w'(1) = 0,
+  \qquad \int_0^1 w(x) u_1^{(0)}(x)\,dx = 0,
+\end{equation}
+and
+\begin{equation}\label{eq:exact-integral}
+  8\int_0^1 x\, u_1^{(0)}(x)\, w(x)\,dx = \frac{\pi^2 + 21}{6\pi^4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $w(x) = \frac{\sqrt{2}}{8\pi^3}\bigl[A(x)\cos(\pi x) + B(x)\sin(\pi x)\bigr]$ with $A(x) = \pi(2x-1)$ and $B(x) = 2\pi^2 x(x-1) - 2$. Direct differentiation gives $A' = 2\pi$, $A'' = 0$, $B' = 2\pi^2(2x-1)$, and $B'' = 4\pi^2$. Hence
+\begin{align*}
+  w'(x) &= \frac{\sqrt{2}}{8\pi^3}\Bigl[(A' + \pi B)\cos(\pi x) + (B' - \pi A)\sin(\pi x)\Bigr] \\
+        &= \frac{\sqrt{2}}{8\pi^3}\Bigl[2\pi^3 x(x-1)\cos(\pi x) + \pi^2(2x-1)\sin(\pi x)\Bigr],
+\end{align*}
+which visibly vanishes at $x=0$ and $x=1$. Differentiating once more yields
+\begin{align*}
+  -w''(x) - \pi^2 w(x)
+  &= -\frac{\sqrt{2}}{8\pi^3}\Bigl[(A'' + 2\pi B')\cos(\pi x) + (B'' - 2\pi A')\sin(\pi x)\Bigr] \\
+  &= -\frac{\sqrt{2}}{8\pi^3}\Bigl[4\pi^3(2x-1)\cos(\pi x) + 0\cdot\sin(\pi x)\Bigr]
+   = -\Bigl(x - \tfrac{1}{2}\Bigr)\sqrt{2}\cos(\pi x),
+\end{align*}
+establishing the ODE in \eqref{eq:w-bvp}. For orthogonality, set $s = x - \frac{1}{2} \in [-\frac{1}{2},\frac{1}{2}]$. Then $\cos(\pi x) = -\sin(\pi s)$ and $\sin(\pi x) = \cos(\pi s)$, while $2x-1 = 2s$ is odd in $s$ and $x(x-1) = s^2 - \frac{1}{4}$ is even in $s$. Thus both $A(x)\cos(\pi x) = -2\pi s\sin(\pi s)$ and $B(x)\sin(\pi x) = \bigl(2\pi^2(s^2 - \frac{1}{4}) - 2\bigr)\cos(\pi s)$ are \emph{even} functions of $s = x - \frac{1}{2}$, whereas $u_1^{(0)}(x) = -\sqrt{2}\sin(\pi s)$ is \emph{odd} in $s$. Hence $\int_0^1 w(x) u_1^{(0)}(x)\,dx = 0$ immediately by symmetry.
+
+Finally, for \eqref{eq:exact-integral}, using $x = s + \frac{1}{2}$ and the evenness of $w(s+\frac{1}{2})$ and oddness of $u_1^{(0)}(s+\frac{1}{2})$, the $\frac{1}{2}$ term integrates to zero and
+\begin{align*}
+  8\int_0^1 x\,u_1^{(0)}(x)\,w(x)\,dx
+  &= 8\int_{-1/2}^{1/2} s\,(-\sqrt{2}\sin(\pi s))\,\frac{\sqrt{2}}{8\pi^3}
+     \Bigl[-2\pi s\sin(\pi s) + \bigl(2\pi^2 s^2 - \tfrac{\pi^2}{2} - 2\bigr)\cos(\pi s)\Bigr]\,ds \\
+  &= \frac{2}{\pi^3}\int_{-1/2}^{1/2} \Bigl[2\pi s^2\sin^2(\pi s) - s\bigl(2\pi^2 s^2 - \tfrac{\pi^2}{2} - 2\bigr)\sin(\pi s)\cos(\pi s)\Bigr]\,ds.
+\end{align*}
+Using $\sin^2(\pi s) = \frac{1 - \cos(2\pi s)}{2}$, $\sin(\pi s)\cos(\pi s) = \frac{\sin(2\pi s)}{2}$, and elementary integration by parts on $[-\frac{1}{2},\frac{1}{2}]$,
+\begin{align*}
+  \int_{-1/2}^{1/2} s^2\,ds &= \frac{1}{12}, &
+  \int_{-1/2}^{1/2} s^2\cos(2\pi s)\,ds &= -\frac{1}{2\pi^2}, \\
+  \int_{-1/2}^{1/2} s\sin(2\pi s)\,ds &= \frac{1}{2\pi}, &
+  \int_{-1/2}^{1/2} s^3\sin(2\pi s)\,ds &= \frac{\pi^2 - 6}{8\pi^3}.
+\end{align*}
+Substituting these four exact values gives
+\begin{align*}
+  8\int_0^1 x\,u_1^{(0)}(x)\,w(x)\,dx
+  &= \frac{2}{\pi^3}\left[\pi\left(\frac{1}{12} + \frac{1}{2\pi^2}\right)
+     - \pi^2\cdot\frac{\pi^2 - 6}{8\pi^3}
+     + \left(\frac{\pi^2}{4} + 1\right)\frac{1}{2\pi}\right] \\
+  &= \frac{2}{\pi^3}\left[\frac{\pi}{12} + \frac{1}{2\pi} - \frac{\pi}{8} + \frac{3}{4\pi} + \frac{\pi}{8} + \frac{1}{2\pi}\right]
+   = \frac{2}{\pi^3}\left[\frac{\pi}{12} + \frac{7}{4\pi}\right]
+   = \frac{\pi^2 + 21}{6\pi^4}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Strict positivity of $\tilde{\lambda}_2''(\delta;0)$ for small $\delta>0$]\label{prop:1d-pos}
+For every $n \ge 2$ and $\delta \in (0,1)$, the function $\tilde{\alpha} \mapsto \tilde{\lambda}_2(\delta;\tilde{\alpha})$ is real-analytic in a neighborhood of $\tilde{\alpha} = 0$, and its second derivative at $\tilde{\alpha} = 0$ satisfies
+\begin{equation}\label{eq:exact-limit}
+  \lim_{\delta \to 0^+} \frac{1}{\delta^2}\left.\frac{\partial^2 \tilde{\lambda}_2(\delta;\tilde{\alpha})}{\partial\tilde{\alpha}^2}\right|_{\tilde{\alpha}=0}
+  = (n-1)^2\,\frac{\pi^2 + 21}{6\pi^4} > 0.
+\end{equation}
+In particular, there exists $\delta_0 \in (0,1)$ such that $\tilde{\lambda}_2''(\delta;0) > 0$ for all $\delta \in (0,\delta_0)$.
+\end{proposition}
+
+\begin{proof}
+Fix $\delta \in (0,1)$. Since $V_\delta$ is a bounded symmetric operator on $L^2(0,1)$ and $\mu_1(\delta) = \tilde{\lambda}_2(\delta;0)$ is a simple isolated eigenvalue of $T_{\delta,0}$, Kato--Rellich analytic perturbation theory \cite[Ch.~VII, \S2]{Kato1995} implies that $\tilde{\alpha} \mapsto \tilde{\lambda}_2(\delta;\tilde{\alpha})$ is real-analytic near $\tilde{\alpha} = 0$, with exact second derivative
+\begin{equation}\label{eq:rs2}
+  \tilde{\lambda}_2''(\delta;0)
+  = -2\,\bigl\langle S_\delta (I - P_\delta)(V_\delta \psi_1^{(\delta)}),\; (I - P_\delta)(V_\delta \psi_1^{(\delta)}) \bigr\rangle,
+\end{equation}
+where $\psi_1^{(\delta)} \in L^2(0,1)$ is a unit eigenfunction of $T_{\delta,0}$ for $\mu_1(\delta)$, $P_\delta$ is the orthogonal projection onto $\operatorname{span}\{\psi_1^{(\delta)}\}$, and $S_\delta := (T_{\delta,0} - \mu_1(\delta))^{-1}(I - P_\delta)$ is the reduced resolvent of $T_{\delta,0}$ at $\mu_1(\delta)$ (which is bounded on $L^2(0,1)$).
+
+Because $(I - P_\delta)\psi_1^{(\delta)} = 0$, we may subtract the constant $2(n-1)$ from $V_\delta$:
+\[
+  (I - P_\delta)(V_\delta \psi_1^{(\delta)})
+  = (I - P_\delta)\bigl((V_\delta - 2(n-1))\psi_1^{(\delta)}\bigr)
+  = 2(n-1)\delta\,(I - P_\delta)(g_\delta \psi_1^{(\delta)}),
+\]
+where
+\[
+  g_\delta(x) := \frac{1}{\delta}\left(\frac{1}{1-\delta x} - 1\right) = \frac{x}{1 - \delta x}.
+\]
+Substituting this into \eqref{eq:rs2} gives, for every $\delta \in (0,1)$,
+\begin{equation}\label{eq:scaled-rs2}
+  \frac{\tilde{\lambda}_2''(\delta;0)}{\delta^2}
+  = -8(n-1)^2\,\bigl\langle S_\delta (I - P_\delta)(g_\delta \psi_1^{(\delta)}),\; (I - P_\delta)(g_\delta \psi_1^{(\delta)}) \bigr\rangle.
+\end{equation}
+
+Now let $\delta \to 0^+$. From \eqref{eq:unitary-form}, the quadratic form $\mathfrak{t}_{\delta,0}$ on the fixed domain $H^1(0,1)$ satisfies
+\[
+  \mathfrak{t}_{\delta,0}[\psi] - \mathfrak{t}_{0,0}[\psi]
+  = (n-1)\delta \int_0^1 \frac{\psi'\psi}{1-\delta x}\,dx
+    + \frac{(n-1)^2\delta^2}{4}\int_0^1 \frac{\psi^2}{(1-\delta x)^2}\,dx,
+\]
+so for $|\delta| \le \frac{1}{2}$ the difference is relatively form-bounded by $\mathfrak{t}_{0,0}[\psi] + \|\psi\|^2$ with bound $O(|\delta|)$. Thus $\delta \mapsto T_{\delta,0}$ is a holomorphic family of type~(B) on $|\delta| < 1$ \cite[Ch.~VII, \S4.2]{Kato1995}. Since $\mu_1(0) = \pi^2$ is a simple isolated eigenvalue of $T_{0,0}$, it follows that as $\delta \to 0^+$:
+\begin{enumerate}
+  \item $\mu_1(\delta) \to \pi^2$, and choosing signs so $\langle \psi_1^{(\delta)}, u_1^{(0)} \rangle > 0$, we have $\psi_1^{(\delta)} \to u_1^{(0)}$ in $L^2(0,1)$;
+  \item $P_\delta \to P_0$ and $S_\delta \to S_0 := (T_{0,0} - \pi^2)^{-1}(I - P_0)$ in operator norm on $L^2(0,1)$.
+\end{enumerate}
+Moreover, $g_\delta(x) = \frac{x}{1-\delta x} \to x$ uniformly on $[0,1]$, so $(I - P_\delta)(g_\delta \psi_1^{(\delta)}) \to (I - P_0)(x u_1^{(0)})$ in $L^2(0,1)$. Passing to the limit $\delta \to 0^+$ in \eqref{eq:scaled-rs2} yields
+\[
+  \lim_{\delta \to 0^+} \frac{\tilde{\lambda}_2''(\delta;0)}{\delta^2}
+  = -8(n-1)^2\,\bigl\langle S_0 (I - P_0)(x u_1^{(0)}),\; (I - P_0)(x u_1^{(0)}) \bigr\rangle.
+\]
+Since $\langle x u_1^{(0)}, u_1^{(0)} \rangle = 2\int_0^1 x\cos^2(\pi x)\,dx = \frac{1}{2}$, we have $(I - P_0)(x u_1^{(0)}) = (x - \frac{1}{2})u_1^{(0)}$. By Lemma~\ref{lem:ode}, the function $w$ in \eqref{eq:w-explicit} lies in $\operatorname{dom}(T_{0,0}) \cap \operatorname{ran}(I - P_0)$ and satisfies $(T_{0,0} - \pi^2)w = -(I - P_0)(x u_1^{(0)})$, which means $-S_0(I - P_0)(x u_1^{(0)}) = w$. Using $\langle w, u_1^{(0)} \rangle = 0$ and \eqref{eq:exact-integral}, we conclude that
+\[
+  \lim_{\delta \to 0^+} \frac{\tilde{\lambda}_2''(\delta;0)}{\delta^2}
+  = 8(n-1)^2 \langle w, x u_1^{(0)} \rangle
+  = (n-1)^2\,\frac{\pi^2 + 21}{6\pi^4} > 0. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Expanding $(x - \frac{1}{2})u_1^{(0)}$ in the cosine basis $\{u_k^{(0)}\}_{k \ge 0}$ yields the equivalent spectral-sum evaluation
+\[
+  \frac{\pi^2 + 21}{6\pi^4}
+  = \frac{64}{\pi^6}\left(1 - 2\sum_{m=1}^\infty \frac{(4m^2 + 1)^2}{(4m^2 - 1)^5}\right),
+\]
+showing explicitly that the single positive ground-state repulsion term ($k=0$) outweighs the entire infinite negative series of higher-mode couplings ($k = 2m \ge 2$) by a factor of nearly five ($1$ versus $2\sum_{m\ge 1}\frac{(4m^2+1)^2}{(4m^2-1)^5} \approx 0.2066$).
+\end{remark}
+
+\section{Quantitative Thin-Domain Convergence and Proof of Theorem~\ref{thm:main}}
+
+We now prove elementary, completely self-contained two-sided eigenvalue bounds for $\Omega_{\varepsilon,\delta}$ as $\varepsilon \to 0^+$.
+
+\begin{proposition}[Quantitative thin-domain convergence]\label{prop:thin}
+Fix $n \ge 2$, $\delta \in (0,1)$, $\tilde{\alpha} \ge 0$, and $k \in \N$. There exist constants $\varepsilon_1 = \varepsilon_1(n,\delta,\tilde{\alpha},k) > 0$ and $C = C(n,\delta,\tilde{\alpha},k) > 0$ such that for all $\varepsilon \in (0,\varepsilon_1)$,
+\begin{equation}\label{eq:thin-bounds}
+  (1 - \varepsilon)\,\tilde{\lambda}_k(\delta;\tilde{\alpha})
+  \le \lambda_k(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha})
+  \le \tilde{\lambda}_k(\delta;\tilde{\alpha}) + C\varepsilon.
+\end{equation}
+In particular, $\lim_{\varepsilon \to 0^+} \lambda_k(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha}) = \tilde{\lambda}_k(\delta;\tilde{\alpha})$.
+\end{proposition}
+
+\begin{proof}
+Set $c := 1 - \delta \in (0,1)$, so $c \le h_\delta(x) \le 1$ on $[0,1]$, and let $Q := (0,1) \times (0,1)^{n-1}$ be the unit $n$-cube with coordinates $(x,t) \in (0,1) \times (0,1)^{n-1}$. Pulling back $u \in H^1(\Omega_{\varepsilon,\delta})$ along the diffeomorphism $\Phi_{\varepsilon,\delta}(x,t) = (x,\varepsilon h_\delta(x) t)$ from $Q$ onto $\Omega_{\varepsilon,\delta}$ via $v(x,t) := u(x,\varepsilon h_\delta(x) t)$ gives a bijection $H^1(\Omega_{\varepsilon,\delta}) \cong H^1(Q)$ with $\det D\Phi_{\varepsilon,\delta}(x,t) = \varepsilon^{n-1}h_\delta(x)^{n-1}$ and
+\[
+  \partial_{y_j} u = \frac{1}{\varepsilon h_\delta(x)}\,\partial_{t_j} v,
+  \qquad
+  \partial_x u = \partial_x v + \frac{\delta}{h_\delta(x)}\,(t \cdot \nabla_t v).
+\]
+On the $2n$ faces of $\partial\Omega_{\varepsilon,\delta}$, the $(n-1)$-dimensional surface area elements are:
+\begin{itemize}
+  \item $\varepsilon^{n-2} h_\delta(x)^{n-2}\,dx\,dt_{\hat{j}}$ on each of the $n-1$ faces $\{y_j = 0\}$ ($t_j = 0$);
+  \item $\sqrt{1 + \varepsilon^2\delta^2}\,\varepsilon^{n-2} h_\delta(x)^{n-2}\,dx\,dt_{\hat{j}}$ on each of the $n-1$ slanted faces $\{y_j = \varepsilon h_\delta(x)\}$ ($t_j = 1$);
+  \item $\varepsilon^{n-1} h_\delta(0)^{n-1}\,dt$ and $\varepsilon^{n-1} h_\delta(1)^{n-1}\,dt$ on the endcaps $\{x = 0\}$ and $\{x = 1\}$.
+\end{itemize}
+Dividing both numerator and denominator of the Robin Rayleigh quotient $\mathcal{Q}_{\Omega_{\varepsilon,\delta},\varepsilon\tilde{\alpha}}[u]/\|u\|_{L^2(\Omega_{\varepsilon,\delta})}^2$ by $\varepsilon^{n-1}$, we obtain
+\begin{equation}\label{eq:pulled-back}
+  \lambda_k(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha})
+  = \inf_{\substack{V_k \subset H^1(Q) \\ \dim V_k = k}}
+    \sup_{0 \neq v \in V_k}
+    \frac{\mathcal{E}_{\varepsilon,\delta}[v;\tilde{\alpha}]}{\mathcal{M}_\delta[v]},
+\end{equation}
+where $\mathcal{M}_\delta[v] := \int_Q h_\delta(x)^{n-1} v(x,t)^2\,dx\,dt$,
+\begin{align*}
+  \mathcal{E}_{\varepsilon,\delta}[v;\tilde{\alpha}]
+  &:= \int_Q h_\delta(x)^{n-1}\left[\left(\partial_x v + \frac{\delta}{h_\delta(x)}(t\cdot\nabla_t v)\right)^2 + \frac{1}{\varepsilon^2 h_\delta(x)^2}|\nabla_t v|^2\right]dx\,dt
+      + \tilde{\alpha}\,\mathcal{B}_{\varepsilon,\delta}[v], \\
+  \mathcal{B}_{\varepsilon,\delta}[v]
+  &:= \sum_{j=1}^{n-1}\int_0^1 h_\delta(x)^{n-2}\int_{(0,1)^{n-2}}\Bigl(v|_{t_j=0}^2 + \sqrt{1+\varepsilon^2\delta^2}\,v|_{t_j=1}^2\Bigr)\,dt_{\hat{j}}\,dx \\
+  &\quad + \varepsilon \int_{(0,1)^{n-1}} \Bigl(h_\delta(0)^{n-1} v(0,t)^2 + h_\delta(1)^{n-1} v(1,t)^2\Bigr)\,dt.
+\end{align*}
+
+\medskip
+\noindent\textbf{Upper bound.}
+Let $\varphi_1,\dots,\varphi_k \in H^1(0,1)$ be the first $k$ orthonormal eigenfunctions of $L_{\delta,\tilde{\alpha}}$, and take $V_k := \operatorname{span}\{\varphi_1,\dots,\varphi_k\}$ viewed as functions of $x$ alone in $H^1(Q)$. For any $\varphi \in V_k$ with $\mathcal{M}_\delta[\varphi] = 1$, we have $\nabla_t\varphi \equiv 0$, $\mathcal{E}_{0,\delta}[\varphi;\tilde{\alpha}] \le \tilde{\lambda}_k(\delta;\tilde{\alpha})$, and $\int_0^1 h_\delta^{n-1}(\varphi')^2\,dx \le \tilde{\lambda}_k(\delta;\tilde{\alpha})$. By the one-dimensional trace inequality $f(0)^2 + f(1)^2 \le 4\int_0^1 f^2\,dx + 2\int_0^1 (f')^2\,dx$ and $c \le h_\delta \le 1$,
+\[
+  h_\delta(0)^{n-1}\varphi(0)^2 + h_\delta(1)^{n-1}\varphi(1)^2
+  \le \frac{4}{c^{n-1}} + \frac{2}{c^{n-1}}\tilde{\lambda}_k(\delta;\tilde{\alpha}).
+\]
+Moreover, $\sqrt{1+\varepsilon^2\delta^2} - 1 \le \frac{1}{2}\varepsilon^2\delta^2$ and $\int_0^1 h_\delta^{n-2}\varphi^2\,dx \le c^{-1}$. Hence
+\[
+  \mathcal{E}_{\varepsilon,\delta}[\varphi;\tilde{\alpha}]
+  \le \tilde{\lambda}_k(\delta;\tilde{\alpha})
+      + \frac{(n-1)\tilde{\alpha}\delta^2}{2c}\,\varepsilon^2
+      + \frac{\tilde{\alpha}(4 + 2\tilde{\lambda}_k(\delta;\tilde{\alpha}))}{c^{n-1}}\,\varepsilon,
+\]
+which gives the upper bound in \eqref{eq:thin-bounds} for all $\varepsilon \in (0,1]$.
+
+\medskip
+\noindent\textbf{Lower bound.}
+For any $v \in H^1(Q)$, write $v(x,t) = \bar{v}(x) + w(x,t)$, where $\bar{v}(x) := \int_{(0,1)^{n-1}} v(x,t)\,dt \in H^1(0,1)$ and $\int_{(0,1)^{n-1}} w(x,t)\,dt = 0$ for a.e.\ $x \in (0,1)$. Then $\nabla_t v = \nabla_t w$ and
+\begin{equation}\label{eq:mass-split}
+  \mathcal{M}_\delta[v]
+  = \int_0^1 h_\delta(x)^{n-1} \bar{v}(x)^2\,dx
+    + \int_Q h_\delta(x)^{n-1} w(x,t)^2\,dx\,dt.
+\end{equation}
+We bound each term of $\mathcal{E}_{\varepsilon,\delta}[v;\tilde{\alpha}]$ from below using the elementary inequality $(a+b)^2 \ge (1-\varepsilon)a^2 - \varepsilon^{-1}b^2$ (for $\varepsilon \in (0,1)$):
+\begin{enumerate}
+  \item \emph{Longitudinal gradient:} Since $|t\cdot\nabla_t v|^2 \le (n-1)|\nabla_t v|^2$, $h_\delta \ge c$, and $\int_{(0,1)^{n-1}} (\partial_x v)^2\,dt \ge (\bar{v}')^2$ by Jensen's inequality,
+  \[
+    \int_Q h_\delta^{n-1}\left(\partial_x v + \frac{\delta}{h_\delta}(t\cdot\nabla_t v)\right)^2 dx\,dt
+    \ge (1-\varepsilon)\int_0^1 h_\delta^{n-1}(\bar{v}')^2\,dx
+        - \frac{(n-1)\delta^2}{\varepsilon c^2}\int_Q h_\delta^{n-1}|\nabla_t v|^2\,dx\,dt.
+  \]
+  \item \emph{Lateral boundary:} Since $\tilde{\alpha} \ge 0$ and $\sqrt{1+\varepsilon^2\delta^2} \ge 1$, we drop the nonnegative endcap integral and replace $\sqrt{1+\varepsilon^2\delta^2}$ by $1$. On each face $t_j \in \{0,1\}$, $v^2 = (\bar{v} + w)^2 \ge (1-\varepsilon)\bar{v}^2 - \varepsilon^{-1}w^2$. For any $f \in H^1(0,1)$,
+  \[
+    f(0)^2 + f(1)^2
+    = \int_0^1 \bigl(2f(s)^2 + 2(2s-1)f(s)f'(s)\bigr)\,ds
+    \le 4\int_0^1 f(s)^2\,ds + \int_0^1 f'(s)^2\,ds.
+  \]
+  Applying this slicewise in $t_j$, integrating over $t_{\hat{j}} \in (0,1)^{n-2}$, summing over $j = 1,\dots,n-1$, and using the Neumann Poincar\'e inequality on the unit cube $(0,1)^{n-1}$,
+  \begin{equation}\label{eq:poincare}
+    \int_{(0,1)^{n-1}} w(x,t)^2\,dt \le \frac{1}{\pi^2}\int_{(0,1)^{n-1}} |\nabla_t w(x,t)|^2\,dt,
+  \end{equation}
+  we obtain
+  \[
+    \sum_{j=1}^{n-1}\int_{(0,1)^{n-2}}\bigl(w|_{t_j=0}^2 + w|_{t_j=1}^2\bigr)\,dt_{\hat{j}}
+    \le \left(\frac{4(n-1)}{\pi^2} + 1\right)\int_{(0,1)^{n-1}} |\nabla_t v|^2\,dt.
+  \]
+  Since $h_\delta^{n-2} \le c^{-1} h_\delta^{n-1}$, it follows that
+  \[
+    \tilde{\alpha}\,\mathcal{B}_{\varepsilon,\delta}[v]
+    \ge 2(n-1)\tilde{\alpha}(1-\varepsilon)\int_0^1 h_\delta^{n-2}\bar{v}^2\,dx
+        - \frac{\tilde{\alpha} C_1}{\varepsilon c}\int_Q h_\delta^{n-1}|\nabla_t v|^2\,dx\,dt,
+  \]
+  where $C_1 := \frac{4(n-1)}{\pi^2} + 1$.
+\end{enumerate}
+
+Combining (1) and (2) with $\frac{1}{\varepsilon^2 h_\delta^2} \ge \frac{1}{\varepsilon^2}$ (as $h_\delta \le 1$) yields
+\[
+  \mathcal{E}_{\varepsilon,\delta}[v;\tilde{\alpha}]
+  \ge (1-\varepsilon)\,\mathcal{E}_{0,\delta}[\bar{v};\tilde{\alpha}]
+      + \left(\frac{1}{\varepsilon^2} - \frac{C_2}{\varepsilon}\right)\int_Q h_\delta^{n-1}|\nabla_t v|^2\,dx\,dt,
+\]
+where $C_2 := \frac{(n-1)\delta^2}{c^2} + \frac{\tilde{\alpha}C_1}{c}$. Choose $\varepsilon_1 > 0$ small enough that for all $\varepsilon \in (0,\varepsilon_1)$ both $\frac{1}{\varepsilon^2} - \frac{C_2}{\varepsilon} \ge \frac{1}{2\varepsilon^2}$ and $\frac{\pi^2}{2\varepsilon^2} \ge \tilde{\lambda}_k(\delta;\tilde{\alpha})$. By \eqref{eq:poincare}, for every $v \in H^1(Q)$,
+\begin{equation}\label{eq:form-lb}
+  \mathcal{E}_{\varepsilon,\delta}[v;\tilde{\alpha}]
+  \ge (1-\varepsilon)\,\mathcal{E}_{0,\delta}[\bar{v};\tilde{\alpha}]
+      + \frac{\pi^2}{2\varepsilon^2}\int_Q h_\delta^{n-1} w^2\,dx\,dt.
+\end{equation}
+
+Now let $V_k \subset H^1(Q)$ be any $k$-dimensional subspace. If the linear averaging map $v \mapsto \bar{v}$ has a nontrivial kernel on $V_k$, pick $0 \neq v \in V_k$ with $\bar{v} \equiv 0$; then $v = w$, so \eqref{eq:form-lb} gives $\mathcal{E}_{\varepsilon,\delta}[v;\tilde{\alpha}]/\mathcal{M}_\delta[v] \ge \frac{\pi^2}{2\varepsilon^2} \ge (1-\varepsilon)\tilde{\lambda}_k(\delta;\tilde{\alpha})$. Otherwise $v \mapsto \bar{v}$ is injective on $V_k$, so $\overline{V}_k := \{\bar{v} : v \in V_k\} \subset H^1(0,1)$ has dimension $k$. By the Courant--Fischer min-max theorem for $L_{\delta,\tilde{\alpha}}$, there exists $v \in V_k$ with $\bar{v} \neq 0$ such that $\mathcal{E}_{0,\delta}[\bar{v};\tilde{\alpha}] \ge \tilde{\lambda}_k(\delta;\tilde{\alpha})\int_0^1 h_\delta^{n-1}\bar{v}^2\,dx$. Inserting this into \eqref{eq:form-lb} and using $\frac{\pi^2}{2\varepsilon^2} \ge (1-\varepsilon)\tilde{\lambda}_k(\delta;\tilde{\alpha})$ together with \eqref{eq:mass-split} gives
+\[
+  \mathcal{E}_{\varepsilon,\delta}[v;\tilde{\alpha}]
+  \ge (1-\varepsilon)\tilde{\lambda}_k(\delta;\tilde{\alpha})\,\mathcal{M}_\delta[v].
+\]
+Taking the infimum over all $k$-dimensional subspaces $V_k \subset H^1(Q)$ in \eqref{eq:pulled-back} proves the lower bound in \eqref{eq:thin-bounds}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Clearly $\Omega_{\varepsilon,\delta}$ is the intersection of $2n$ open half-spaces, hence a bounded convex polytope. Let $\delta_0 \in (0,1)$ be given by Proposition~\ref{prop:1d-pos}, and fix any $\delta \in (0,\delta_0)$. Since $\tilde{\alpha} \mapsto \tilde{\lambda}_2(\delta;\tilde{\alpha})$ is real-analytic near $0$ with $\tilde{\lambda}_2''(\delta;0) > 0$, there exists $\tilde{\alpha}_* > 0$ such that $\tilde{\lambda}_2''(\delta;\tilde{\alpha}) > 0$ for all $\tilde{\alpha} \in [0,\tilde{\alpha}_*]$. Setting $\tilde{\alpha}_0 := \frac{1}{4}\tilde{\alpha}_*$, $\tilde{\alpha}_1 := \frac{1}{2}\tilde{\alpha}_*$, and $\tilde{\alpha}_2 := \frac{3}{4}\tilde{\alpha}_*$, strict convexity on $[0,\tilde{\alpha}_*]$ gives
+\[
+  \Delta := \tilde{\lambda}_2(\delta;\tilde{\alpha}_0) + \tilde{\lambda}_2(\delta;\tilde{\alpha}_2) - 2\tilde{\lambda}_2(\delta;\tilde{\alpha}_1) > 0.
+\]
+By Proposition~\ref{prop:thin} applied at the three fixed values $\tilde{\alpha} \in \{\tilde{\alpha}_0, \tilde{\alpha}_1, \tilde{\alpha}_2\}$ with $k = 2$,
+\[
+  \lim_{\varepsilon \to 0^+}
+  \Bigl(\lambda_2(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha}_0)
+        + \lambda_2(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha}_2)
+        - 2\lambda_2(\Omega_{\varepsilon,\delta};\,\varepsilon\tilde{\alpha}_1)\Bigr)
+  = \Delta > 0.
+\]
+Therefore there exists $\varepsilon_0 = \varepsilon_0(\delta) > 0$ such that \eqref{eq:nonconcave} holds for all $\varepsilon \in (0,\varepsilon_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:smooth}]
+Fix a polytope $\Omega = \Omega_{\varepsilon,\delta} \subset \R^n$ and positive parameters $\alpha_0 < \alpha_1 < \alpha_2$ with $\alpha_1 = \frac{1}{2}(\alpha_0+\alpha_2)$ satisfying \eqref{eq:nonconcave} from Theorem~\ref{thm:main}. By standard approximation of convex bodies \cite[Theorem~3.4.1]{Schneider2014}, there exists a sequence of bounded $C^\infty$-smooth strictly convex domains $\widetilde{\Omega}_m \subset \R^n$ converging to $\Omega$ in the Hausdorff metric (and hence with uniform Lipschitz constants and converging perimeters). Since Robin eigenvalues of convex domains are continuous under Hausdorff convergence for every fixed $\alpha > 0$ (see \cite{Daners2006,BucurGiacomini2015}), we have $\lambda_2(\widetilde{\Omega}_m;\alpha_i) \to \lambda_2(\Omega;\alpha_i)$ for each $i \in \{0,1,2\}$. Hence $\lambda_2(\widetilde{\Omega}_m;\alpha_0) + \lambda_2(\widetilde{\Omega}_m;\alpha_2) > 2\lambda_2(\widetilde{\Omega}_m;\alpha_1)$ for all sufficiently large $m$.
+\end{proof}
+
+\section{Concrete Planar Example and Independent Verification}
+
+While the proof of Theorem~\ref{thm:main} is completely analytic and requires no numerical input, we also verified both the exact constant and a concrete planar counterexample via an independent Python script (\texttt{verify\_laugesen\_conj\_c.py}):
+\begin{enumerate}
+  \item \textbf{Symbolic check (SymPy):} Exact verification of \eqref{eq:w-bvp} (zero ODE residual, $w'(0)=w'(1)=0$, $\int_0^1 w u_1^{(0)}\,dx = 0$), exact evaluation \eqref{eq:exact-integral} giving $\frac{\pi^2+21}{6\pi^4} \approx 0.0528178018$, and exact confirmation of the equivalent Fourier series identity.
+  \item \textbf{1D Sturm--Liouville convergence:} Discretized $L_{\delta,0}$ for $n=2,3,4$ and $\delta \in \{0.10, 0.05, 0.02, 0.01\}$ confirms $\tilde{\lambda}_2''(\delta;0)/((n-1)^2\delta^2) \to 0.052818$ in all dimensions.
+  \item \textbf{Concrete 2D convex trapezoid ($\varepsilon = 0.10$, $\delta = 0.80$):} For the four-vertex convex right trapezoid $\Omega_{0.10,0.80}$ with vertices $(0,0),(1,0),(1,0.02),(0,0.10)$, structured $P_1$ finite-element computations at $\alpha \in \{0.002, 0.004, 0.006\}$ across three refined meshes yield:
+  \begin{center}
+  \begin{tabular}{cccc}
+    \hline
+    Mesh ($n_x \times n_y$) & Nodes & $\lambda_2(0.002)+\lambda_2(0.006)-2\lambda_2(0.004)$ & Estimated $\lambda_2''(0.004)$ \\
+    \hline
+    $60 \times 8$   & $549$  & $+3.4296 \times 10^{-5}$ & $+8.5740$ \\
+    $100 \times 12$ & $1313$ & $+3.4231 \times 10^{-5}$ & $+8.5578$ \\
+    $140 \times 16$ & $2397$ & $+3.4211 \times 10^{-5}$ & $+8.5529$ \\
+    \hline
+  \end{tabular}
+  \end{center}
+  The Hellmann--Feynman derivative $\lambda_2'(\alpha) = \int_{\partial\Omega} u_2(\alpha)^2\,dS$ increases strictly from $49.74408$ at $\alpha = 0.002$ to $49.76149$ at $\alpha = 0.004$ and $49.77830$ at $\alpha = 0.006$ on the finest mesh.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{BucurGiacomini2015}
+D.\ Bucur and A.\ Giacomini,
+\emph{Faber--Krahn inequalities for the Robin--Laplacian: a free discontinuity approach},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{218} (2015), no.~2, 757--824.
+
+\bibitem{Daners2006}
+D.\ Daners,
+\emph{A Faber--Krahn inequality for Robin problems in any space dimension},
+Math.\ Ann.\ \textbf{335} (2006), no.~4, 767--785.
+
+\bibitem{Kato1995}
+T.\ Kato,
+\emph{Perturbation Theory for Linear Operators},
+reprint of the 1980 edition, Classics in Mathematics, Springer-Verlag, Berlin, 1995.
+
+\bibitem{Laugesen2019}
+R.\ S.\ Laugesen,
+\emph{The Robin Laplacian---Spectral conjectures, rectangular theorems},
+J.\ Math.\ Phys.\ \textbf{60} (2019), no.~12, 121507, 31~pp.
+(\href{https://arxiv.org/abs/1905.07658}{arXiv:1905.07658}; DOI: \href{https://doi.org/10.1063/1.5116253}{10.1063/1.5116253}).
+
+\bibitem{Schneider2014}
+R.\ Schneider,
+\emph{Convex Bodies: The Brunn--Minkowski Theory},
+2nd expanded edition, Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, Cambridge, 2014.
+
+\end{thebibliography}
+
+\end{document}

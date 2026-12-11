@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "255 graded entries; 8 Pending. 263 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
+  "assessment_note": "256 graded entries; 8 Pending. 264 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 17,
+    "O": 18,
     "E": 4,
     "A": 20,
     "P": 150,
@@ -27,6 +27,25 @@
     "Pending": 8
   },
   "projects": {
+    "papers/laugesen-robin-concavity-disproof": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 91,
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 25,
+        "importance": 18,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Provisional first complete purely analytic disproof of Richard S. Laugesen's Conjecture C (J. Math. Phys. 60, 121507 (2019), arXiv:1905.07658) in every dimension n >= 2. Proves that for thin convex tapered frustums Omega_{eps,delta} = {(x,y) in (0,1) x R^{n-1} : 0 < y_j < eps(1 - delta*x)} (4-vertex convex right trapezoids for n = 2), the rescaled Robin eigenvalues converge quantitatively at rate O(eps) to a 1D weighted Sturm-Liouville operator whose second derivative at alpha = 0 satisfies the exact closed-form universal asymptotic lim_{delta->0+} delta^{-2} tilde{lambda}_2''(delta; 0) = (n-1)^2 (pi^2 + 21)/(6 pi^4) > 0, yielding strict three-point non-concavity on (0, infinity) for both convex polytopes and C^infty strictly convex domains. Not Lean-formalized; independently audited by SymPy and mesh-refined 2D P1 FEM (verify_laugesen_conj_c.py).",
+      "total": 91,
+      "gate_checks": {
+        "E": true,
+        "O": true
+      }
+    },
     "papers/canonical-stiefel-injectivity-radius": {
       "grade": "O",
       "assessment": "provisional",

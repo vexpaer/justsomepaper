@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\vc}{\mathrm{vc}}
+\newcommand{\ec}{\mathrm{ec}}
+
+\title{The Odd-Modulus Case of the Erickson et al.\\
+$\mathbb{Z}_m$-Cordiality Conjecture for Friendship Graphs}
+\author{Ximing Wang}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $F_n$ denote the friendship graph consisting of $n \ge 1$ triangles sharing a single central vertex. Erickson et al.'s Conjecture~7.2 asserts that $F_n$ is $\mathbb{Z}_m$-cordial unless $m,n$ are both even, $m\mid 3n$, and $4\nmid n$ (equivalently, $m=3n/d$ for a positive odd divisor $d$ of $3n$). Gallian's 29th-edition \emph{Dynamic Survey} (2026, \S3.7) still records this conjecture. We resolve its entire odd-modulus branch: for every odd $m\ge 1$ and every $n\ge 1$, $F_n$ is $\mathbb{Z}_m$-cordial.
+
+The earlier paper already proves the case $3\mid m$ for odd $m$, establishes the period-$m$ reduction and the lower-$n$ regimes, and outlines an additional construction for $m\equiv1\pmod 8$ in its closing remarks. The cases $m=5$ and $m=7$ were also known. We credit these results and do not claim them as new. The present work supplies uniform closed-form constructions for the residual families $m=6s+1$ and $m=6s+5$, together with finite witnesses for the remaining bounded parameters. The formulas overlap with some previously treated $m\equiv1\pmod 8$ cases; those overlaps are included for uniform coverage and formal verification, not as individual priority claims. The even-modulus branch of Conjecture~7.2 remains open.
+
+The global odd-modulus theorem and all constructions are formalized in pure \texttt{Init}-only Lean~4.36.0 (13 library modules plus a root aggregator; 15 \texttt{.lean} files including \texttt{lakefile.lean}, 6,631 lines, 334 declarations, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and no custom axioms). The submitted build report records 30/30 successful jobs. An independent zero-dependency Python~3 verifier passes all 5,886 tested instances.
+\end{abstract}
+
+\section{Introduction}
+For an integer $m \ge 1$, a vertex labeling $f : V(G) \to \Z_m$ of a graph $G = (V, E)$ induces an edge labeling $f^+ : E(G) \to \Z_m$ via $f^+(uv) = f(u) + f(v) \pmod m$.
+The labeling $f$ is \emph{$\Z_m$-cordial} if for all $r_1, r_2 \in \Z_m$,
+\[
+  |v_f(r_1) - v_f(r_2)| \le 1
+  \qquad\text{and}\qquad
+  |e_f(r_1) - e_f(r_2)| \le 1,
+\]
+where $v_f(r) = |\{v \in V : f(v) = r\}|$ and $e_f(r) = |\{e \in E : f^+(e) = r\}|$.
+
+The \emph{friendship graph} $F_n$ ($n \ge 1$) has $2n+1$ vertices and $3n$ edges, formed by $n$ triangles sharing a single apex vertex $c$.
+Without loss of generality (by translating all vertex labels by $-f(c) \pmod m$, which shifts every edge label by $-2f(c) \pmod m$), we may fix $f(c) = 0$.
+A labeling of $F_n$ with $f(c) = 0$ is then uniquely encoded by a list $P = [(a_1, b_1), \dots, (a_n, b_n)] \in (\Z_m \times \Z_m)^n$, where $(a_i, b_i)$ are the labels of the two non-apex vertices of the $i$-th triangle.
+For $r \in \Z_m$, the vertex and edge label counts are
+\begin{align*}
+  \vc_m(P, r) &= \mathbf{1}_{r=0} + \sum_{i=1}^n \bigl(\mathbf{1}_{a_i \equiv r} + \mathbf{1}_{b_i \equiv r}\bigr), \\
+  \ec_m(P, r) &= \sum_{i=1}^n \bigl(\mathbf{1}_{a_i \equiv r} + \mathbf{1}_{b_i \equiv r} + \mathbf{1}_{a_i + b_i \equiv r}\bigr),
+\end{align*}
+where congruences are modulo $m$.
+
+Erickson et al.\ (2022/2023)~\cite{Erickson2022} proved the odd-modulus case when $3\mid m$, established a period-$m$ reduction, and covered the lower range $1\le n\le \lfloor 2m/3\rfloor-1$, with the exceptional pair $(m,n)=(11,4)$ supplied by a separate finite witness here. Their closing remarks also outline an ad hoc construction for the upper range when $m\equiv1\pmod 8$. In addition, all friendship graphs were already known to be $\Z_5$- and $\Z_7$-cordial. We treat these as prior results. The present paper supplies a uniform proof for every remaining odd modulus, using the explicit families and finite certificates below; some of the uniform formulas overlap the earlier $m\equiv1\pmod 8$ construction and are included for completeness and formal verification. This work resolves only the odd-modulus branch of Conjecture~7.2; the even-modulus cases remain open.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every odd integer $m \ge 1$ and every integer $n \ge 1$, the friendship graph $F_n$ is $\Z_m$-cordial.
+\end{theorem}
+
+\section{Reduction and Sandwich Framework}
+Two structural tools drive the proof of Theorem~\ref{thm:main}:
+
+\begin{lemma}[Period-$m$ Reduction]\label{lem:reduction}
+For any odd $m \ge 3$, the block $B_m = [(2i \bmod m, (2i+1) \bmod m) : 0 \le i < m]$ satisfies $\vc_m(B_m, r) - \mathbf{1}_{r=0} = 2$ and $\ec_m(B_m, r) = 3$ for all $r \in \Z_m$. Consequently, if $F_n$ is $\Z_m$-cordial for all $1 \le n < m$, then $F_n$ is $\Z_m$-cordial for all $n \ge 1$.
+\end{lemma}
+
+\begin{lemma}[Cordial Sandwich]\label{lem:sandwich}
+Suppose $B, E$ are lists of pairs in $\Z_m \times \Z_m$ and $v_0, e_0 \in \mathbb{N}$ satisfy, for all $r \in \Z_m$:
+\[
+  v_0 \le \vc_m(B, r), \qquad \vc_m(B \mathbin{+\!+} E, r) \le v_0 + 1,
+\]
+\[
+  e_0 \le \ec_m(B, r), \qquad \ec_m(B \mathbin{+\!+} E, r) \le e_0 + 1.
+\]
+Then for every $0 \le t \le |E|$, the prefix $B \mathbin{+\!+} E_{<t}$ is $\Z_m$-cordial of length $|B| + t$.
+\end{lemma}
+
+\begin{proof}
+Vertex and edge counts are monotone under prefix extension: $\vc_m(B, r) \le \vc_m(B \mathbin{+\!+} E_{<t}, r) \le \vc_m(B \mathbin{+\!+} E, r)$ and similarly for $\ec_m$. Hence all counts lie in $[v_0, v_0+1]$ and $[e_0, e_0+1]$.
+\end{proof}
+
+\section{Summary of Regimes for \texorpdfstring{$1 \le n < m$}{1 <= n < m}}
+For $m = 1$, $[(0,0)]^n$ is trivially $\Z_1$-cordial. For odd $m \ge 3$ and $1 \le n < m$, Table~\ref{tab:regimes} summarizes the complete partition of $(m,n)$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Range of $n$ & Condition on $m$ & Method / Construction & Lean Module \\
+\midrule
+$1 \le n \le \lfloor m/3 \rfloor$ & odd $m \ge 3$ & MAD-1..4 prefix & \texttt{MAD} \\
+$\lfloor m/3 \rfloor < n \le \lfloor m/2 \rfloor$ & odd $m \ge 3, m \ne 11$ & Theorem~10.1 sandwich & \texttt{Thm10} \\
+$n = 4$ & $m = 11$ & Explicit witness & \texttt{Finite} \\
+$\lfloor m/2 \rfloor \le n \le \lfloor 2m/3 \rfloor - 1$ & odd $m \ge 5$ & Theorems~11.1--11.2 sandwich & \texttt{Thm11} \\
+$\lfloor 2m/3 \rfloor \le n \le m - 1$ & odd $m \ge 3, 3 \mid m$ & Theorem~12.2 + top repair & \texttt{Thm12} \\
+$4s \le n \le 6s$ & $m = 6s+1, s \ge 3$ & Uniform closed form (prior overlap credited) & \texttt{Fam6s1} \\
+$4s+3 \le n \le 6s+4$ & $m = 6s+5, s \ge 8$ & Uniform closed form (prior overlap credited) & \texttt{Fam6s5} \\
+$4s \le n \le 6s$ & $m \in \{7, 13\}$ & 8 witnesses ($m=7$ prior; $m=13$ new) & \texttt{Finite} \\
+$4s+3 \le n \le 6s+4$ & $m \in \{5,11,17,23,29,35,41,47\}$ & 72 witnesses ($m=5,17,41$ prior; others new) & \texttt{Finite} \\
+\bottomrule
+\end{tabular}
+\caption{Complete case coverage for $1 \le n < m$, $m \ge 3$ odd.}
+\label{tab:regimes}
+\end{table}
+
+\section{Uniform Constructions for the Residual Odd-Modulus Families: \texorpdfstring{$m = 6s+1$}{m = 6s+1} and \texorpdfstring{$m = 6s+5$}{m = 6s+5}}
+The original paper already outlines an ad hoc construction for $m\equiv1\pmod 8$. The family $m=6s+1$ overlaps that prior case when $s\equiv0\pmod4$, and $m=6s+5$ overlaps it when $s\equiv2\pmod4$. We retain these overlaps as part of the uniform formulas and Lean coverage, but do not claim first proof for those individual moduli. The cases $m=5,7$ are likewise prior results. The constructions below complete the remaining odd-modulus cases and give a uniform formalized account.
+
+Both residual families are resolved via Lemma~\ref{lem:sandwich} with $v_0 = 1$ and $e_0 = 2$, working in the symmetric integer window $[-\lfloor m/2 \rfloor, \lfloor m/2 \rfloor] \subset \Z$ before reducing modulo $m$.
+
+\subsection{The Family \texorpdfstring{$m = 6s + 1$ ($s \ge 3$)}{m = 6s + 1 (s >= 3)}}
+Here $\lfloor 2m/3 \rfloor = 4s$ and $m - 1 = 6s$. We construct a base $B_{4s}$ of $4s$ pairs modulo $6s+1$ satisfying the following invariants:
+\begin{itemize}
+  \item The base $B_{4s}$ has $4s$ pairs (built from $[(0,-1), (3s,-3s)]$ plus four linear blocks and their negatives). For every $r \in \Z_m$, $1 \le \vc_m(B_{4s}, r) \le 2$ and $2 \le \ec_m(B_{4s}, r) \le 3$.
+  \item Specifically, $B_{4s}$ omits $4s$ vertex labels from the full multiset of $2$-fold vertex counts: each $r \in \{\pm(s+1), \dots, \pm 3s\}$ has $\vc_m(B_{4s}, r) = 1$ (these $4s$ residues form the vertex-deficit set $U$), while $0$ and $\pm 1, \dots, \pm s$ already have $\vc_m(B_{4s}, r) = 2$.
+  \item Every $r \in \{-(3s), \dots, 3s\} \setminus \{0\}$ of edge-count $2$ can absorb one more edge label, whereas the $2s$ residues with $\ec_m(B_{4s}, r) = 3$ must be avoided by the extension sums.
+  \item The extension $W_U$ of length $2s$ is given explicitly by $(s+2, -(s+4))$, $(s+i, -(s+2i))$ for $1 \le i \le s, i \ne 2$, and $(2s+i, -(s+2i-1))$ for $1 \le i \le s$. Its $4s$ vertex labels biject onto $U$, and its $2s$ sums $a+b \in \{-s, \dots, -1\} \cup \{1, \dots, s\}$ hit only residues where $\ec_m(B_{4s}, r) = 2$.
+\end{itemize}
+Hence Lemma~\ref{lem:sandwich} with $v_0 = 1, e_0 = 2$ yields $\Z_{6s+1}$-cordiality for all $4s \le n \le 6s$.
+
+\subsection{The Family \texorpdfstring{$m = 6s + 5$ ($s \ge 8$)}{m = 6s + 5 (s >= 8)}}
+Here $\lfloor 2m/3 \rfloor = 4s + 3$ and $m - 1 = 6s + 4$.
+\begin{itemize}
+  \item First, we construct a symmetric $D^+$-matching \texttt{dplusPerm} of size $2s$, parameterized by $s \bmod 4 \in \{0,1,2,3\}$, yielding $2s$ pairs $(x,y)$ with $x \in [1, 2s]$, $y \in [0, 2s] \setminus \{s\}$, and $y - x \in [-2s, 2s] \setminus \{0\}$ all pairwise distinct.
+  \item Shifting and negating \texttt{dplusPerm} via $(s+1+x, y-x)$ and $(-(s+1+x), -(y-x))$, and prepending $[(s+1,-(s+1)), (2s+2,-(2s+2)), (s+1,-(2s+2))]$, produces a base $B_{4s+3}$ of length $4s+3$.
+  \item For $B_{4s+3}$, we have $\vc_m(B_{4s+3}, r) \in \{1,2\}$ everywhere, and $\ec_m(B_{4s+3}, r) \in \{1,2,3\}$ with $\ec_m(B_{4s+3}, r) = 1$ \emph{only} at $r = 2s+2$.
+  \item The extension $W$ of length $2s+1$ is constructed from three congruence classes modulo $3$ (via $(j, k)$ pairs mapped to $(s+1+j, -(s+1+k))$). We extract the unique pair $p_0 \in W$ whose first coordinate is $2s+2$ (corresponding to $j = s+1$) and append it to $B_{4s+3}$ to form $B_{4s+4} = B_{4s+3} \mathbin{+\!+} [p_0]$, raising $\ec_m$ at $2s+2$ from $1$ to $2$ while preserving $\vc_m \in \{1,2\}$ and $\ec_m \le 3$.
+  \item Applying Lemma~\ref{lem:sandwich} to $(B_{4s+4}, W \setminus \{p_0\})$ with $v_0 = 1, e_0 = 2$ covers all $4s+4 \le n \le 6s+4$, while $n = 4s+3$ is directly verified from $B_{4s+3}$.
+\end{itemize}
+
+\section{Formal Verification in Pure Lean~4.36.0}
+All proofs have been formalized in pure \texttt{Init}-only Lean~4.36.0 (no Mathlib) across 13 library modules plus a root aggregator (15 \texttt{.lean} files including \texttt{lakefile.lean}), totaling 6,631 lines and 334 declarations. The submitted \texttt{lake build} report records 30/30 successful jobs, 0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{admit}, and 0 \texttt{native\_decide}; the repository CI replays this build and audits the main theorem's axioms. The top-level theorem
+\begin{verbatim}
+theorem erickson_conjecture_7_2_odd
+    (m n : Nat) (hm : 1 <= m) (hodd : m % 2 = 1) (hn : 1 <= n) :
+    IsZmCordial m n
+\end{verbatim}
+depends solely on the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+In addition, the standalone zero-dependency Python~3 script \texttt{verify\_erickson\_odd.py} independently verifies 5,886 instances ($m=1$ with $1 \le n \le 10$, and all odd $3 \le m \le 105$ with $1 \le n \le 2m+5$), passing with \texttt{ALL\_PASS}.
+
+
+\section{Scope and Remaining Cases}
+Theorem~\ref{thm:main} proves the odd-modulus branch of Conjecture~7.2. It does not settle the even-modulus branch. The obstruction identified by Erickson et al.\ remains necessary when $m,n$ are both even, $m\mid3n$, and $4\nmid n$; the conjecture that these are the only even-modulus obstructions remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Erickson2022}
+W.~Q.~Erickson, D.~Herden, J.~Meddaugh, M.~R.~Sepanski, I.~Echols, C.~Hammon, J.~Marchena-Menendez, J.~Mohn, B.~Radillo-Murguia, and I.~Ruiz-Bolanos,
+\emph{Klein Cordial Trees and Odd Cyclic Cordial Friendship Graphs}, \emph{Discrete Mathematics} (2023), Article 113488. DOI: \href{https://doi.org/10.1016/j.disc.2023.113488}{10.1016/j.disc.2023.113488}; arXiv:2211.10044.
+
+\bibitem{Gallian2026}
+J.~A.~Gallian,
+\emph{A Dynamic Survey of Graph Labeling}, 29th edition, November 6, 2026, \emph{Electronic Journal of Combinatorics}, DS6, \S3.7, p.~106. \href{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}{PDF}.
+\end{thebibliography}
+
+\end{document}
+

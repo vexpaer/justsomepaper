@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**212 research paper directories · 44 independent formalizations · 256 indexed projects**
+**213 research paper directories · 44 independent formalizations · 257 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -92,7 +92,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐇 **D** |
 
-### Graph theory (57)
+### Graph theory (58)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -157,6 +157,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [Sethuraman–Elumalai Conjecture — cycles with parallel Pₖ-chords](papers/sethuraman-elumalai-parallel-chords/) | 🟡 Provisional first complete proof for every n ≥ 6 and even k ≥ 4; Gallian’s Nov. 2026 survey still lists the 2005 conjecture as open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/sethuraman-elumalai-parallel-chords-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/sethuraman-elumalai-parallel-chords-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/sethuraman-elumalai-parallel-chords-lean.yml) Lean 4.36.0, Init-only; 9 source files, 3,130 lines, 0 sorry; CI replay and Python finite checks. | 🐈 **P** |
 | [Barrientos–Hevia (1996) — 2-equitable wheel conjecture](papers/barrientos-hevia-wheel-2-equitable/) | 🟡 Provisional first complete resolution: for n ≡ 3 (mod 4), W_n is 2-equitable iff n ≠ 3; closed-form labeling for every n ≥ 7 and impossibility for W₃ = K₄. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barrientos-hevia-wheel-2-equitable-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/barrientos-hevia-wheel-2-equitable.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/barrientos-hevia-wheel-2-equitable.yml) Lean 4.36.0, Init-only; six Lean files, 0 sorry; CI replays build, axiom audit, Python checks, and manuscript compilation. | 🐈 **P** |
+| [Somashekara–Veena (2012) — pentagonal sum labeling of cycles](papers/somashekara-veena-pentagonal-sum-cycles/) | 🟡 Provisional first complete classification: $C_n$ admits a pentagonal sum labeling iff $n\not\equiv1\pmod4$ and $n\notin\{3,4,6,10\}$; resolves the cycle open problem recorded in Gallian 28th ed. (2025), §7.30. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/pentagonal-sum-cycles-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pentagonal-sum-cycles-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/pentagonal-sum-cycles-lean.yml) Lean 4.36.0, Init-only; 7 modules / 2,264 lines, 138 declarations; 0 sorry/native_decide/custom axioms; supplied 16/16 build; Python 1,495 checks through $n\le2000$. | 🥚 Pending |
 
 ### Combinatorics and discrete mathematics (28)
 

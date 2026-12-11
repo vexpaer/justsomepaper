@@ -1,0 +1,48 @@
+name: Pentagonal sum cycles — Verify Lean proof
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/somashekara-veena-pentagonal-sum-cycles/**'
+      - '.github/workflows/pentagonal-sum-cycles-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/somashekara-veena-pentagonal-sum-cycles/**'
+      - '.github/workflows/pentagonal-sum-cycles-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build standalone Lean project
+        working-directory: papers/somashekara-veena-pentagonal-sum-cycles
+        run: |
+          unzip -q r113_pentagonal_cycles_lean.zip -d lean
+          cd lean
+          if grep -R -nE 'sorry|admit|native_decide|^[[:space:]]*axiom[[:space:]]' . --include='*.lean'; then
+            echo "Forbidden proof escape or custom axiom found."
+            exit 1
+          fi
+          lake build
+          lake env lean PentagonalCycles/Main.lean
+      - name: Run independent finite verifier
+        run: python3 papers/somashekara-veena-pentagonal-sum-cycles/verify_pentagonal_cycles.py
+      - name: Install LaTeX and compile manuscript
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-recommended poppler-utils
+          cd papers/somashekara-veena-pentagonal-sum-cycles
+          mkdir -p build
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build pentagonal_cycles_somashekara_veena.tex
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build pentagonal_cycles_somashekara_veena.tex
+          pdftotext -layout build/pentagonal_cycles_somashekara_veena.pdf build/generated.txt
+          pdftotext -layout pentagonal_cycles_somashekara_veena.pdf build/committed.txt
+          diff -u build/committed.txt build/generated.txt

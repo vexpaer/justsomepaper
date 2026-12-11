@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-11",
-  "assessment_note": "254 graded entries; 5 Pending. 259 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "255 graded entries; 5 Pending. 260 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 16,
+    "O": 17,
     "E": 4,
     "A": 20,
     "P": 150,
@@ -27,6 +27,25 @@
     "Pending": 5
   },
   "projects": {
+    "papers/canonical-stiefel-injectivity-radius": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 92,
+      "dimensions": {
+        "difficulty": 22,
+        "originality": 25,
+        "importance": 18,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Provisional first complete proof of Absil-Mataigne (SIMAX 2025, Conjecture 8.4 at beta = 1/2; AIM Open Problem #666), proving conj(St(n,p), g^can) = inj(St(n,p), g^can) = sqrt(2)*tau (~0.913261891591*pi) for all n >= 4 and 2 <= p <= n-2, together with complete multiplicity-1 rigidity of all minimal conjugate directions (A = 0, singular values of B equal to (1/sqrt(2), 1/sqrt(2), 0, ..., 0)). Introduces a five-line Schur-complement isotropy reduction transforming the non-symmetric Duhamel differential into the purely self-adjoint operator P_h (H/2) cot(tH/2) P_h (using P_h ad_X P_h = 0), combined with Mittag-Leffler strict concavity of sqrt(s) cot(sqrt(s)), yielding a universal conjugate-radius bound for every compact normal homogeneous space G/H and exact conj(St_C(n,p), g^can) = tau for all complex Stiefel manifolds. Combines with Stoye-Mataigne-Absil-Zimmermann (BIT June 2026, Theorem 3.4: l_min = 2*pi) and Klingenberg's theorem. Not Lean-formalized (verified by 5-suite Python/NumPy/SciPy numerical verification to 1e-16).",
+      "total": 92,
+      "gate_checks": {
+        "E": true,
+        "O": true
+      }
+    },
     "papers/isotropic-zero-error-schmidt": {
       "grade": "O",
       "assessment": "provisional",

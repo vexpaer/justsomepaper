@@ -1632,4 +1632,782 @@ theorem complex_log_one_sub_le {v : ℂ} (hv : ‖v‖ < 1) :
 #print axioms l1_second_moment_bound
 #print axioms complex_log_one_sub_le
 
+/-- Elementary quadratic-tangent upper bound for `Real.log`:
+    for `1 ≤ M` and `0 < x ≤ M`, `Real.log x ≤ (x - 1) - (x - 1) ^ 2 / (2 * M ^ 2)`. -/
+theorem log_le_sub_sq_of_le {x M : ℝ} (hM : 1 ≤ M) (hx : 0 < x) (hxM : x ≤ M) :
+    Real.log x ≤ (x - 1) - (x - 1) ^ 2 / (2 * M ^ 2) := by
+  let f : ℝ → ℝ := fun t => Real.log t - (t - 1) + (t - 1) ^ 2 / (2 * M ^ 2)
+  let f' : ℝ → ℝ := fun t => t⁻¹ - 1 + (t - 1) / M ^ 2
+  have hMpos : 0 < M := by linarith
+  have hM2 : 0 < M ^ 2 := by positivity
+  have hderiv : ∀ t : ℝ, 0 < t → HasDerivAt f (f' t) t := by
+    intro t ht
+    have h1 : HasDerivAt Real.log t⁻¹ t := Real.hasDerivAt_log ht.ne'
+    have h2 : HasDerivAt (fun s : ℝ => s - 1) 1 t := (hasDerivAt_id t).sub_const 1
+    have h3 : HasDerivAt (fun s : ℝ => (s - 1) ^ 2 / (2 * M ^ 2)) ((t - 1) / M ^ 2) t := by
+      have hsq := h2.pow 2
+      have hdiv := hsq.div_const (2 * M ^ 2)
+      convert hdiv using 1
+      field_simp [hMpos.ne']
+      ring
+    exact (h1.sub h2).add h3
+  have hf1 : f 1 = 0 := by simp [f]
+  have hgoal : f x ≤ 0 := by
+    rcases lt_trichotomy x 1 with hlt | rfl | hgt
+    · have hcont : ContinuousOn f (Set.Icc x 1) := by
+        intro t ht
+        exact (hderiv t (lt_of_lt_of_le hx ht.1)).continuousAt.continuousWithinAt
+      have hdiff : ∀ t ∈ Set.Ioo x 1, HasDerivAt f (f' t) t := by
+        intro t ht
+        exact hderiv t (lt_trans hx ht.1)
+      obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope f f' hlt hcont hdiff
+      have hc0 : 0 < c := lt_trans hx hc.1
+      have hc1 : c < 1 := hc.2
+      have hcM2 : c < M ^ 2 := by nlinarith
+      have hfc : 0 ≤ f' c := by
+        dsimp [f']
+        have hident : c⁻¹ - 1 + (c - 1) / M ^ 2 = (1 - c) * (M ^ 2 - c) / (c * M ^ 2) := by
+          field_simp [hc0.ne', hMpos.ne']
+          ring
+        rw [hident]
+        exact div_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
+      rw [hslope, hf1, zero_sub] at hfc
+      have hdenom : 0 < 1 - x := by linarith
+      have hneg : 0 ≤ -f x := (div_nonneg_iff.mp hfc).resolve_right (by linarith) |>.1
+      linarith
+    · simp [f]
+    · have hcont : ContinuousOn f (Set.Icc 1 x) := by
+        intro t ht
+        exact (hderiv t (by linarith [ht.1])).continuousAt.continuousWithinAt
+      have hdiff : ∀ t ∈ Set.Ioo 1 x, HasDerivAt f (f' t) t := by
+        intro t ht
+        exact hderiv t (by linarith [ht.1])
+      obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope f f' hgt hcont hdiff
+      have hc0 : 0 < c := by linarith [hc.1]
+      have hcM2 : c ≤ M ^ 2 := by nlinarith [hc.2]
+      have hfc : f' c ≤ 0 := by
+        dsimp [f']
+        have hident : c⁻¹ - 1 + (c - 1) / M ^ 2 = -((c - 1) * (M ^ 2 - c) / (c * M ^ 2)) := by
+          field_simp [hc0.ne', hMpos.ne']
+          ring
+        rw [hident]
+        have hnn : 0 ≤ (c - 1) * (M ^ 2 - c) / (c * M ^ 2) :=
+          div_nonneg (mul_nonneg (by linarith [hc.1]) (by linarith)) (by positivity)
+        linarith
+      rw [hslope, hf1, sub_zero] at hfc
+      have hdenom : 0 < x - 1 := by linarith
+      exact (div_nonpos_iff.mp hfc).resolve_left (by linarith) |>.1
+  dsimp [f] at hgoal
+  linarith
+
+/-- Pointwise factor estimate for Lemma 4.1 (`lem:chord-all`, uniform chord envelope). -/
+theorem chord_pointwise_bound {v : ℂ} {r t : ℝ} (hr : 0 ≤ r) (hv : ‖v‖ ≤ r)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ‖(1 : ℂ) - (t : ℂ) * v‖ ≤
+      Real.exp (t * (‖(1 : ℂ) - v‖ - 1) -
+        (t ^ 2 * (‖(1 : ℂ) - v‖ - 1) ^ 2 +
+          t * (1 - t) * (‖v‖ ^ 2 - (‖(1 : ℂ) - v‖ - 1) ^ 2)) / (2 * (1 + r) ^ 2)) := by
+  set L : ℝ := ‖(1 : ℂ) - v‖
+  set Q : ℝ := ‖(1 : ℂ) - (t : ℂ) * v‖
+  set X : ℝ := (1 - t) + t * L
+  by_cases hQ : Q = 0
+  · rw [hQ]
+    exact (Real.exp_pos _).le
+  have hQpos : 0 < Q := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hQ)
+  have hL_le : L ≤ 1 + r := by
+    have h1 : ‖(1 : ℂ) - v‖ ≤ ‖(1 : ℂ)‖ + ‖v‖ := norm_sub_le 1 v
+    rw [norm_one] at h1
+    linarith
+  have hL_ge : 1 - ‖v‖ ≤ L := by
+    have h1 : ‖(1 : ℂ)‖ ≤ ‖(1 : ℂ) - v‖ + ‖v‖ := by
+      simpa using norm_le_norm_sub_add (1 : ℂ) v
+    rw [norm_one] at h1
+    linarith
+  have hL_le_v : L ≤ 1 + ‖v‖ := by
+    have h1 : ‖(1 : ℂ) - v‖ ≤ ‖(1 : ℂ)‖ + ‖v‖ := norm_sub_le 1 v
+    rw [norm_one] at h1
+    exact h1
+  have hL_sub_sq : (L - 1) ^ 2 ≤ ‖v‖ ^ 2 := by nlinarith
+  have hQ2 : Q ^ 2 = 1 - 2 * t * v.re + t ^ 2 * ‖v‖ ^ 2 := by
+    dsimp [Q]
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+      Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+      Complex.one_re, Complex.one_im]
+    ring
+  have hL2 : L ^ 2 = 1 - 2 * v.re + ‖v‖ ^ 2 := by
+    dsimp [L]
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+      Complex.one_re, Complex.one_im]
+    ring
+  have hX2_sub_Q2 : X ^ 2 - Q ^ 2 = t * (1 - t) * (‖v‖ ^ 2 - (L - 1) ^ 2) := by
+    dsimp [X]
+    nlinarith [hQ2, hL2]
+  have hgap_nn : 0 ≤ X ^ 2 - Q ^ 2 := by
+    rw [hX2_sub_Q2]
+    exact mul_nonneg (mul_nonneg ht0 (by linarith)) (by linarith)
+  have hX_nn : 0 ≤ X := by
+    dsimp [X]
+    exact add_nonneg (by linarith) (mul_nonneg ht0 (norm_nonneg _))
+  have hXpos : 0 < X := by nlinarith
+  have hX_le : X ≤ 1 + r := by
+    dsimp [X]
+    nlinarith
+  have hlogX := log_le_sub_sq_of_le (show (1 : ℝ) ≤ 1 + r by linarith) hXpos hX_le
+  have hX_sub : X - 1 = t * (L - 1) := by dsimp [X]; ring
+  rw [hX_sub] at hlogX
+  have hlog_ratio := Real.log_le_sub_one_of_pos (div_pos (sq_pos_of_pos hQpos) (sq_pos_of_pos hXpos))
+  rw [Real.log_div (sq_pos_of_pos hQpos).ne' (sq_pos_of_pos hXpos).ne',
+    Real.log_pow, Real.log_pow] at hlog_ratio
+  push_cast at hlog_ratio
+  have hratio_le : Q ^ 2 / X ^ 2 - 1 ≤ -(X ^ 2 - Q ^ 2) / (1 + r) ^ 2 := by
+    have h1 : Q ^ 2 / X ^ 2 - 1 = -(X ^ 2 - Q ^ 2) / X ^ 2 := by
+      field_simp [hXpos.ne']
+      ring
+    rw [h1]
+    have h2 : (X ^ 2 - Q ^ 2) / (1 + r) ^ 2 ≤ (X ^ 2 - Q ^ 2) / X ^ 2 :=
+      div_le_div_of_nonneg_left hgap_nn (sq_pos_of_pos hXpos) (by nlinarith)
+    linarith
+  have hlogQ : Real.log Q ≤
+      t * (L - 1) - (t ^ 2 * (L - 1) ^ 2 + (X ^ 2 - Q ^ 2)) / (2 * (1 + r) ^ 2) := by
+    have h1 : (t * (L - 1)) ^ 2 = t ^ 2 * (L - 1) ^ 2 := by ring
+    have h2 : (t ^ 2 * (L - 1) ^ 2 + (X ^ 2 - Q ^ 2)) / (2 * (1 + r) ^ 2) =
+        (t * (L - 1)) ^ 2 / (2 * (1 + r) ^ 2) + (X ^ 2 - Q ^ 2) / (2 * (1 + r) ^ 2) := by
+      rw [h1, add_div]
+    rw [h2]
+    have h3 : (X ^ 2 - Q ^ 2) / (2 * (1 + r) ^ 2) = ((X ^ 2 - Q ^ 2) / (1 + r) ^ 2) / 2 := by ring
+    linarith
+  rw [hX2_sub_Q2] at hlogQ
+  calc
+    Q = Real.exp (Real.log Q) := (Real.exp_log hQpos).symm
+    _ ≤ Real.exp _ := Real.exp_le_exp.mpr hlogQ
+
+/-- Lemma 4.1 (`lem:chord-all`): uniform chord envelope for the product
+    `F(t) = ∏ k ∈ S, (1 - t * v k)` on `0 ≤ t ≤ 1`, together with the identities
+    `D ≤ A` and `V = S_2 - 2 A + 2 D`. -/
+theorem uniform_chord_envelope {ι : Type*} (S : Finset ι) (v : ι → ℂ) (r t : ℝ)
+    (hS : S.Nonempty) (hr : 0 ≤ r) (hv : ∀ k ∈ S, ‖v k‖ ≤ r)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    let m : ℝ := (S.card : ℝ)
+    let A : ℝ := (∑ k ∈ S, (v k).re) / m
+    let S2 : ℝ := (∑ k ∈ S, ‖v k‖ ^ 2) / m
+    let D : ℝ := 1 - (∑ k ∈ S, ‖(1 : ℂ) - v k‖) / m
+    let V : ℝ := (∑ k ∈ S, (‖(1 : ℂ) - v k‖ - 1) ^ 2) / m
+    D ≤ A ∧ V = S2 - 2 * A + 2 * D ∧ 0 ≤ V ∧ V ≤ S2 ∧
+      ‖∏ k ∈ S, ((1 : ℂ) - (t : ℂ) * v k)‖ ≤
+        Real.exp (-m * D * t - m / (2 * (1 + r) ^ 2) * (t ^ 2 * V + t * (1 - t) * (S2 - V))) := by
+  dsimp only
+  have hm : (0 : ℝ) < S.card := by exact_mod_cast Finset.card_pos.mpr hS
+  have hD_le_A : 1 - (∑ k ∈ S, ‖(1 : ℂ) - v k‖) / (S.card : ℝ) ≤
+      (∑ k ∈ S, (v k).re) / (S.card : ℝ) := by
+    have hpt : ∀ k ∈ S, 1 - (v k).re ≤ ‖(1 : ℂ) - v k‖ := by
+      intro k _
+      have h := Complex.re_le_norm ((1 : ℂ) - v k)
+      simp only [Complex.sub_re, Complex.one_re] at h
+      exact h
+    have hsum := Finset.sum_le_sum hpt
+    simp only [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, mul_one] at hsum
+    have hdiv := div_le_div_of_nonneg_right hsum hm.le
+    rw [sub_div, div_self hm.ne'] at hdiv
+    linarith
+  have hV_eq : (∑ k ∈ S, (‖(1 : ℂ) - v k‖ - 1) ^ 2) / (S.card : ℝ) =
+      (∑ k ∈ S, ‖v k‖ ^ 2) / (S.card : ℝ) - 2 * ((∑ k ∈ S, (v k).re) / (S.card : ℝ)) +
+        2 * (1 - (∑ k ∈ S, ‖(1 : ℂ) - v k‖) / (S.card : ℝ)) := by
+    have hpt : ∀ k ∈ S, (‖(1 : ℂ) - v k‖ - 1) ^ 2 =
+        ‖v k‖ ^ 2 - 2 * (v k).re + 2 * (1 - ‖(1 : ℂ) - v k‖) := by
+      intro k _
+      have hL2 : ‖(1 : ℂ) - v k‖ ^ 2 = 1 - 2 * (v k).re + ‖v k‖ ^ 2 := by
+        simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+          Complex.one_re, Complex.one_im]
+        ring
+      nlinarith
+    rw [Finset.sum_congr rfl hpt]
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      Finset.sum_const, nsmul_eq_mul, mul_one]
+    field_simp [hm.ne']
+  have hV_nn : 0 ≤ (∑ k ∈ S, (‖(1 : ℂ) - v k‖ - 1) ^ 2) / (S.card : ℝ) :=
+    div_nonneg (Finset.sum_nonneg (fun _ _ => sq_nonneg _)) hm.le
+  have hV_le_S2 : (∑ k ∈ S, (‖(1 : ℂ) - v k‖ - 1) ^ 2) / (S.card : ℝ) ≤
+      (∑ k ∈ S, ‖v k‖ ^ 2) / (S.card : ℝ) := by
+    apply div_le_div_of_nonneg_right _ hm.le
+    apply Finset.sum_le_sum
+    intro k _
+    have h1 : ‖(1 : ℂ) - v k‖ ≤ 1 + ‖v k‖ := by
+      simpa [norm_one] using norm_sub_le (1 : ℂ) (v k)
+    have h2 : 1 - ‖v k‖ ≤ ‖(1 : ℂ) - v k‖ := by
+      have h := norm_le_norm_sub_add (1 : ℂ) (v k)
+      rw [norm_one] at h
+      linarith
+    nlinarith
+  refine ⟨hD_le_A, hV_eq, hV_nn, hV_le_S2, ?_⟩
+  rw [norm_prod]
+  calc
+    ∏ k ∈ S, ‖(1 : ℂ) - (t : ℂ) * v k‖
+      ≤ ∏ k ∈ S, Real.exp (t * (‖(1 : ℂ) - v k‖ - 1) -
+          (t ^ 2 * (‖(1 : ℂ) - v k‖ - 1) ^ 2 +
+            t * (1 - t) * (‖v k‖ ^ 2 - (‖(1 : ℂ) - v k‖ - 1) ^ 2)) / (2 * (1 + r) ^ 2)) := by
+        exact Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+          (fun k hk => chord_pointwise_bound hr (hv k hk) ht0 ht1)
+    _ = Real.exp (∑ k ∈ S, (t * (‖(1 : ℂ) - v k‖ - 1) -
+          (t ^ 2 * (‖(1 : ℂ) - v k‖ - 1) ^ 2 +
+            t * (1 - t) * (‖v k‖ ^ 2 - (‖(1 : ℂ) - v k‖ - 1) ^ 2)) / (2 * (1 + r) ^ 2))) := by
+        rw [Real.exp_sum]
+    _ = Real.exp (-(S.card : ℝ) * (1 - (∑ k ∈ S, ‖(1 : ℂ) - v k‖) / (S.card : ℝ)) * t -
+          (S.card : ℝ) / (2 * (1 + r) ^ 2) *
+            (t ^ 2 * ((∑ k ∈ S, (‖(1 : ℂ) - v k‖ - 1) ^ 2) / (S.card : ℝ)) +
+              t * (1 - t) * ((∑ k ∈ S, ‖v k‖ ^ 2) / (S.card : ℝ) -
+                (∑ k ∈ S, (‖(1 : ℂ) - v k‖ - 1) ^ 2) / (S.card : ℝ)))) := by
+        congr 1
+        simp only [Finset.sum_sub_distrib, ← Finset.sum_div, Finset.sum_add_distrib,
+          ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, mul_one]
+        field_simp [hm.ne']
+        ring
+
+/-- Equation `eq:linear-all`: elementary global exponential envelope
+    `‖∏ k ∈ S, (1 - t * v k)‖ ≤ exp (-t ∑ Re(v k) + (t² / 2) ∑ ‖v k‖²)`,
+    valid unconditionally for all `t : ℝ` and all `v : ι → ℂ` (including zero factors). -/
+theorem linear_log_envelope {ι : Type*} (S : Finset ι) (v : ι → ℂ) (t : ℝ) :
+    ‖∏ k ∈ S, ((1 : ℂ) - (t : ℂ) * v k)‖ ≤
+      Real.exp (-t * (∑ k ∈ S, (v k).re) + t ^ 2 / 2 * (∑ k ∈ S, ‖v k‖ ^ 2)) := by
+  have hpt : ∀ k ∈ S, ‖(1 : ℂ) - (t : ℂ) * v k‖ ≤
+      Real.exp (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2) := by
+    intro k _
+    have hsq : ‖(1 : ℂ) - (t : ℂ) * v k‖ ^ 2 =
+        1 + (-2 * t * (v k).re + t ^ 2 * ‖v k‖ ^ 2) := by
+      simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+        Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+        Complex.one_re, Complex.one_im]
+      ring
+    have hexp := Real.add_one_le_exp (-2 * t * (v k).re + t ^ 2 * ‖v k‖ ^ 2)
+    have hsq_exp : Real.exp (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2) ^ 2 =
+        Real.exp (-2 * t * (v k).re + t ^ 2 * ‖v k‖ ^ 2) := by
+      rw [← Real.exp_nat_mul]
+      congr 1
+      push_cast
+      ring
+    nlinarith [norm_nonneg ((1 : ℂ) - (t : ℂ) * v k),
+      Real.exp_pos (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2)]
+  rw [norm_prod]
+  calc
+    ∏ k ∈ S, ‖(1 : ℂ) - (t : ℂ) * v k‖
+      ≤ ∏ k ∈ S, Real.exp (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2) :=
+        Finset.prod_le_prod (fun _ _ => norm_nonneg _) hpt
+    _ = Real.exp (∑ k ∈ S, (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2)) := by
+        rw [Real.exp_sum]
+    _ = Real.exp (-t * (∑ k ∈ S, (v k).re) + t ^ 2 / 2 * (∑ k ∈ S, ‖v k‖ ^ 2)) := by
+        congr 1
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+
+/-- Equation `eq:ibpone`: exact one-step integration-by-parts identity
+    `B * ∫ p..q, F = F p - F q + ∫ p..q, (B - W) * F` whenever `F' = -W * F`. -/
+theorem ibp_one_step {F W : ℝ → ℂ} {p q : ℝ} (B : ℂ)
+    (hderiv : ∀ t ∈ Set.uIcc p q, HasDerivAt F (-W t * F t) t)
+    (hFcont : ContinuousOn F (Set.uIcc p q))
+    (hWcont : ContinuousOn W (Set.uIcc p q)) :
+    B * (∫ t in p..q, F t) = F p - F q + ∫ t in p..q, (B - W t) * F t := by
+  have hF_int : IntervalIntegrable F MeasureTheory.volume p q := hFcont.intervalIntegrable
+  have hWF_int : IntervalIntegrable (fun t => W t * F t) MeasureTheory.volume p q :=
+    (hWcont.mul hFcont).intervalIntegrable
+  have hneg_int : IntervalIntegrable (fun t => -W t * F t) MeasureTheory.volume p q := by
+    have heq : (fun t => -W t * F t) = fun t => -(W t * F t) := by ext t; ring
+    rw [heq]
+    exact hWF_int.neg
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hneg_int
+  have hWF_eq : ∫ t in p..q, W t * F t = F p - F q := by
+    have heq : (fun t => -W t * F t) = fun t => -(W t * F t) := by ext t; ring
+    rw [heq, intervalIntegral.integral_neg] at hftc
+    calc
+      ∫ t in p..q, W t * F t = -(F q - F p) := by
+        have h := congrArg Neg.neg hftc
+        simpa using h
+      _ = F p - F q := by ring
+  have hsplit : ∫ t in p..q, (B - W t) * F t =
+      B * (∫ t in p..q, F t) - ∫ t in p..q, W t * F t := by
+    have heq : (fun t => (B - W t) * F t) = fun t => B * F t - W t * F t := by ext t; ring
+    rw [heq, intervalIntegral.integral_sub (hF_int.const_mul B) hWF_int,
+      intervalIntegral.integral_const_mul]
+  rw [hsplit, hWF_eq]
+  ring
+
+/-- Equation `eq:W-compact`: derivative and modulus bounds for the rational logarithmic
+    derivative `W(t) = ∑ k ∈ S, v k / (1 - t * v k)` whenever `r * t ≤ 1 / 2`. -/
+theorem rational_log_deriv_bounds {ι : Type*} (S : Finset ι) (v : ι → ℂ) (r t : ℝ)
+    (hr : 0 ≤ r) (ht : 0 ≤ t) (hrt : r * t ≤ 1 / 2) (hv : ∀ k ∈ S, ‖v k‖ ≤ r) :
+    let W : ℝ → ℂ := fun u => ∑ k ∈ S, v k / ((1 : ℂ) - (u : ℂ) * v k)
+    let W' : ℝ → ℂ := fun u => ∑ k ∈ S, v k ^ 2 / ((1 : ℂ) - (u : ℂ) * v k) ^ 2
+    let Z : ℂ := ∑ k ∈ S, v k
+    let R2 : ℝ := ∑ k ∈ S, ‖v k‖ ^ 2
+    HasDerivAt W (W' t) t ∧ ‖W t - Z‖ ≤ 2 * R2 * t ∧ ‖W' t‖ ≤ 4 * R2 := by
+  dsimp only
+  have hden_ge : ∀ k ∈ S, (1 / 2 : ℝ) ≤ ‖(1 : ℂ) - (t : ℂ) * v k‖ := by
+    intro k hk
+    have htv : ‖(t : ℂ) * v k‖ ≤ 1 / 2 := by
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht]
+      nlinarith [hv k hk]
+    have htri : ‖(1 : ℂ)‖ ≤ ‖(1 : ℂ) - (t : ℂ) * v k‖ + ‖(t : ℂ) * v k‖ := by
+      simpa using norm_le_norm_sub_add (1 : ℂ) ((t : ℂ) * v k)
+    rw [norm_one] at htri
+    linarith
+  have hden_ne : ∀ k ∈ S, (1 : ℂ) - (t : ℂ) * v k ≠ 0 := by
+    intro k hk h0
+    have h := hden_ge k hk
+    rw [h0, norm_zero] at h
+    linarith
+  have hderiv : HasDerivAt (fun u : ℝ => ∑ k ∈ S, v k / ((1 : ℂ) - (u : ℂ) * v k))
+      (∑ k ∈ S, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2) t := by
+    have hterm : ∀ k ∈ S, HasDerivAt (fun u : ℝ => v k / ((1 : ℂ) - (u : ℂ) * v k))
+        (v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2) t := by
+      intro k hk
+      have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) 1 t := by
+        simpa using (Complex.ofRealCLM.hasDerivAt (x := t))
+      have h2 : HasDerivAt (fun u : ℝ => (1 : ℂ) - (u : ℂ) * v k) (-v k) t := by
+        simpa using (hasDerivAt_const t (1 : ℂ)).sub (h1.mul_const (v k))
+      have h3 := (hasDerivAt_const t (v k)).div h2 (hden_ne k hk)
+      convert h3 using 1
+      ring
+    simpa using HasDerivAt.sum (u := S) hterm
+  have hW_sub : ‖(∑ k ∈ S, v k / ((1 : ℂ) - (t : ℂ) * v k)) - (∑ k ∈ S, v k)‖ ≤
+      2 * (∑ k ∈ S, ‖v k‖ ^ 2) * t := by
+    rw [← Finset.sum_sub_distrib]
+    calc
+      ‖∑ k ∈ S, (v k / ((1 : ℂ) - (t : ℂ) * v k) - v k)‖
+        ≤ ∑ k ∈ S, ‖v k / ((1 : ℂ) - (t : ℂ) * v k) - v k‖ := norm_sum_le _ _
+      _ ≤ ∑ k ∈ S, 2 * ‖v k‖ ^ 2 * t := by
+          apply Finset.sum_le_sum
+          intro k hk
+          have heq : v k / ((1 : ℂ) - (t : ℂ) * v k) - v k =
+              (t : ℂ) * v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) := by
+            field_simp [hden_ne k hk]
+            ring
+          rw [heq, norm_div, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht, norm_pow]
+          have hden := hden_ge k hk
+          have hden_pos : 0 < ‖(1 : ℂ) - (t : ℂ) * v k‖ := by linarith
+          rw [div_le_iff₀ hden_pos]
+          nlinarith [sq_nonneg ‖v k‖]
+      _ = 2 * (∑ k ∈ S, ‖v k‖ ^ 2) * t := by
+          rw [← Finset.sum_mul, ← Finset.mul_sum]
+  have hW'_bound : ‖∑ k ∈ S, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2‖ ≤
+      4 * (∑ k ∈ S, ‖v k‖ ^ 2) := by
+    calc
+      ‖∑ k ∈ S, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2‖
+        ≤ ∑ k ∈ S, ‖v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2‖ := norm_sum_le _ _
+      _ ≤ ∑ k ∈ S, 4 * ‖v k‖ ^ 2 := by
+          apply Finset.sum_le_sum
+          intro k hk
+          rw [norm_div, norm_pow, norm_pow]
+          have hden := hden_ge k hk
+          have hden_pos : 0 < ‖(1 : ℂ) - (t : ℂ) * v k‖ ^ 2 := by nlinarith
+          rw [div_le_iff₀ hden_pos]
+          nlinarith [sq_nonneg ‖v k‖]
+      _ = 4 * (∑ k ∈ S, ‖v k‖ ^ 2) := by
+          rw [← Finset.mul_sum]
+  exact ⟨hderiv, hW_sub, hW'_bound⟩
+
+/-- Falling-factorial normalized coefficients `a_j = k(k-1)⋯(k-j+1) / k^j` of the
+    finite-cluster diagonal polynomial `T_k(w) = ∑_{j=0}^k a_j w^j` (Section 5.2). -/
+noncomputable def clusterCoeff (k j : ℕ) : ℝ :=
+  if j ≤ k then (∏ i ∈ Finset.range j, ((k - i : ℕ) : ℝ)) / (k : ℝ) ^ j else 0
+
+/-- Finite-cluster diagonal polynomial `T_k(w) = K(-w/k, …, -w/k)` (Section 5.2). -/
+noncomputable def clusterDiagPoly (k : ℕ) (w : ℂ) : ℂ :=
+  ∑ j ∈ Finset.range (k + 1), (clusterCoeff k j : ℂ) * w ^ j
+
+theorem clusterCoeff_nonneg (k j : ℕ) : 0 ≤ clusterCoeff k j := by
+  unfold clusterCoeff
+  split_ifs
+  · exact div_nonneg (Finset.prod_nonneg (fun _ _ => Nat.cast_nonneg _)) (by positivity)
+  · exact le_rfl
+
+theorem clusterCoeff_succ (k j : ℕ) (hk : 0 < k) :
+    clusterCoeff k (j + 1) = clusterCoeff k j * ((k - j : ℕ) : ℝ) / (k : ℝ) := by
+  unfold clusterCoeff
+  by_cases h : j + 1 ≤ k
+  · have hj : j ≤ k := by omega
+    rw [if_pos h, if_pos hj, Finset.prod_range_succ, pow_succ]
+    have hk0 : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
+    field_simp [hk0]
+  · rw [if_neg h]
+    by_cases hj : j ≤ k
+    · have hjk : j = k := by omega
+      subst hjk
+      simp
+    · rw [if_neg hj]
+      simp
+
+theorem clusterCoeff_antitone_step (k j : ℕ) (hk : 0 < k) :
+    clusterCoeff k (j + 1) ≤ clusterCoeff k j := by
+  rw [clusterCoeff_succ k j hk]
+  have hkpos : (0 : ℝ) < k := Nat.cast_pos.mpr hk
+  rw [div_le_iff₀ hkpos]
+  have hle : ((k - j : ℕ) : ℝ) ≤ (k : ℝ) := by exact_mod_cast Nat.sub_le k j
+  exact mul_le_mul_of_nonneg_left hle (clusterCoeff_nonneg k j)
+
+/-- Section 5.2 (finite-cluster diagonal polynomial lower bound):
+    for every `k ≥ 2` and `‖w‖ ≤ 1`, `1 / (16 * k ^ 2) ≤ ‖clusterDiagPoly k w‖`. -/
+theorem diagonal_poly_unit_disk_lower_bound {k : ℕ} {w : ℂ} (hk : 2 ≤ k) (hw : ‖w‖ ≤ 1) :
+    1 / (16 * (k : ℝ) ^ 2) ≤ ‖clusterDiagPoly k w‖ := by
+  have hkpos_nat : 0 < k := by omega
+  have hkpos : (0 : ℝ) < k := Nat.cast_pos.mpr hkpos_nat
+  have ha0 : clusterCoeff k 0 = 1 := by simp [clusterCoeff]
+  have ha1 : clusterCoeff k 1 = 1 := by
+    rw [clusterCoeff_succ k 0 hkpos_nat, ha0, Nat.sub_zero, one_mul, div_self hkpos.ne']
+  have ha2 : clusterCoeff k 2 = ((k : ℝ) - 1) / (k : ℝ) := by
+    rw [clusterCoeff_succ k 1 hkpos_nat, ha1, one_mul]
+    have hsub : ((k - 1 : ℕ) : ℝ) = (k : ℝ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ k), Nat.cast_one]
+    rw [hsub]
+  have ha3 : clusterCoeff k 3 = ((k : ℝ) - 1) * ((k : ℝ) - 2) / (k : ℝ) ^ 2 := by
+    rw [clusterCoeff_succ k 2 hkpos_nat, ha2]
+    have hsub : ((k - 2 : ℕ) : ℝ) = (k : ℝ) - 2 := by
+      rw [Nat.cast_sub hk, Nat.cast_ofNat]
+    rw [hsub]
+    field_simp [hkpos.ne']
+  have hak1 : clusterCoeff k (k + 1) = 0 := by simp [clusterCoeff]
+  by_cases hfar : 1 / (4 * (k : ℝ)) ≤ ‖(1 : ℂ) - w‖
+  · let b : ℕ → ℝ := fun j => clusterCoeff k j - clusterCoeff k (j + 1)
+    have hb_nn : ∀ j, 0 ≤ b j := fun j => sub_nonneg.mpr (clusterCoeff_antitone_step k j hkpos_nat)
+    have hb_sum : ∑ j ∈ Finset.range (k + 1), b j = 1 := by
+      have htel : ∑ j ∈ Finset.range (k + 1), (clusterCoeff k j - clusterCoeff k (j + 1)) =
+          clusterCoeff k 0 - clusterCoeff k (k + 1) := by
+        induction k with
+        | zero => simp
+        | succ m ih =>
+          rw [Finset.sum_range_succ]
+          have h := Finset.sum_range_sub' (fun j => clusterCoeff (m + 1) j) (m + 2)
+          linarith
+      have htel' := Finset.sum_range_sub' (fun j => clusterCoeff k j) (k + 1)
+      rw [ha0, hak1, sub_zero] at htel'
+      exact htel'
+    have hmul_eq : ((1 : ℂ) - w) * clusterDiagPoly k w =
+        (1 : ℂ) - ∑ j ∈ Finset.range (k + 1), (b j : ℂ) * w ^ (j + 1) := by
+      unfold clusterDiagPoly
+      rw [sub_mul, one_mul, Finset.mul_sum]
+      have h1 : ∑ j ∈ Finset.range (k + 1), (clusterCoeff k j : ℂ) * w ^ j =
+          (1 : ℂ) + ∑ j ∈ Finset.range k, (clusterCoeff k (j + 1) : ℂ) * w ^ (j + 1) := by
+        rw [Finset.sum_range_succ', ha0, Complex.ofReal_one, pow_zero, mul_one, add_comm]
+      have h2 : ∑ j ∈ Finset.range (k + 1), w * ((clusterCoeff k j : ℂ) * w ^ j) =
+          ∑ j ∈ Finset.range (k + 1), (clusterCoeff k j : ℂ) * w ^ (j + 1) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [pow_succ]
+        ring
+      have h3 : ∑ j ∈ Finset.range (k + 1), (clusterCoeff k (j + 1) : ℂ) * w ^ (j + 1) =
+          ∑ j ∈ Finset.range k, (clusterCoeff k (j + 1) : ℂ) * w ^ (j + 1) := by
+        rw [Finset.sum_range_succ, hak1, Complex.ofReal_zero, zero_mul, add_zero]
+      rw [h1, h2, ← h3]
+      have h4 : ∑ j ∈ Finset.range (k + 1), (b j : ℂ) * w ^ (j + 1) =
+          (∑ j ∈ Finset.range (k + 1), (clusterCoeff k j : ℂ) * w ^ (j + 1)) -
+            (∑ j ∈ Finset.range (k + 1), (clusterCoeff k (j + 1) : ℂ) * w ^ (j + 1)) := by
+        rw [← Finset.sum_sub_distrib]
+        apply Finset.sum_congr rfl
+        intro j _
+        simp only [b, Complex.ofReal_sub]
+        ring
+      rw [h4]
+      ring
+    have hre_eq : (((1 : ℂ) - w) * clusterDiagPoly k w).re =
+        ∑ j ∈ Finset.range (k + 1), b j * (1 - (w ^ (j + 1)).re) := by
+      rw [hmul_eq, Complex.sub_re, Complex.one_re, Complex.re_sum]
+      have h1 : (1 : ℝ) = ∑ j ∈ Finset.range (k + 1), b j := hb_sum.symm
+      conv_lhs => rw [h1]
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+      ring
+    have hterm_ge : ∀ j, (1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ (j + 1)‖ ^ 2 ≤ 1 - (w ^ (j + 1)).re := by
+      intro j
+      have hwn : ‖w ^ (j + 1)‖ ^ 2 ≤ 1 := by
+        rw [norm_pow]
+        have hpow : ‖w‖ ^ (j + 1) ≤ 1 := pow_le_one₀ (norm_nonneg w) hw
+        nlinarith [pow_nonneg (norm_nonneg w) (j + 1)]
+      have hsq : ‖(1 : ℂ) - w ^ (j + 1)‖ ^ 2 =
+          1 - 2 * (w ^ (j + 1)).re + ‖w ^ (j + 1)‖ ^ 2 := by
+        simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+          Complex.one_re, Complex.one_im]
+        ring
+      linarith
+    have hmem1 : 1 ∈ Finset.range (k + 1) := Finset.mem_range.mpr (by omega)
+    have hmem2 : 2 ∈ Finset.range (k + 1) := Finset.mem_range.mpr (by omega)
+    have hsub_pair : ({1, 2} : Finset ℕ) ⊆ Finset.range (k + 1) := by
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl
+      · exact hmem1
+      · exact hmem2
+    have hre_ge_pair :
+        b 1 * (1 - (w ^ 2).re) + b 2 * (1 - (w ^ 3).re) ≤
+          (((1 : ℂ) - w) * clusterDiagPoly k w).re := by
+      rw [hre_eq]
+      have hpair : ∑ j ∈ ({1, 2} : Finset ℕ), b j * (1 - (w ^ (j + 1)).re) =
+          b 1 * (1 - (w ^ 2).re) + b 2 * (1 - (w ^ 3).re) := by
+        simp
+      rw [← hpair]
+      apply Finset.sum_le_sum_of_subset_of_nonneg hsub_pair
+      intro j _ _
+      exact mul_nonneg (hb_nn j) (by linarith [hterm_ge j, sq_nonneg ‖(1 : ℂ) - w ^ (j + 1)‖])
+    have hb1 : b 1 = 1 / (k : ℝ) := by
+      dsimp [b]
+      rw [ha1, ha2]
+      field_simp [hkpos.ne']
+      ring
+    have hb2 : 1 / (k : ℝ) ≤ b 2 := by
+      dsimp [b]
+      rw [ha2, ha3]
+      have hident : ((k : ℝ) - 1) / (k : ℝ) - ((k : ℝ) - 1) * ((k : ℝ) - 2) / (k : ℝ) ^ 2 =
+          2 * ((k : ℝ) - 1) / (k : ℝ) ^ 2 := by
+        field_simp [hkpos.ne']
+        ring
+      rw [hident]
+      have hk2 : (2 : ℝ) ≤ k := by exact_mod_cast hk
+      rw [div_le_div_iff₀ hkpos (sq_pos_of_pos hkpos)]
+      nlinarith
+    have hre_ge_sq :
+        (‖(1 : ℂ) - w ^ 2‖ ^ 2 + ‖(1 : ℂ) - w ^ 3‖ ^ 2) / (2 * (k : ℝ)) ≤
+          (((1 : ℂ) - w) * clusterDiagPoly k w).re := by
+      have h1 : (1 / (k : ℝ)) * ((1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ 2‖ ^ 2) ≤
+          b 1 * (1 - (w ^ 2).re) := by
+        rw [hb1]
+        exact mul_le_mul_of_nonneg_left (hterm_ge 1) (by positivity)
+      have h2 : (1 / (k : ℝ)) * ((1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ 3‖ ^ 2) ≤
+          b 2 * (1 - (w ^ 3).re) := by
+        calc
+          (1 / (k : ℝ)) * ((1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ 3‖ ^ 2)
+            ≤ b 2 * ((1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ 3‖ ^ 2) :=
+              mul_le_mul_of_nonneg_right hb2 (by positivity)
+          _ ≤ b 2 * (1 - (w ^ 3).re) :=
+              mul_le_mul_of_nonneg_left (hterm_ge 2) (hb_nn 2)
+      have hcomb : (‖(1 : ℂ) - w ^ 2‖ ^ 2 + ‖(1 : ℂ) - w ^ 3‖ ^ 2) / (2 * (k : ℝ)) =
+          (1 / (k : ℝ)) * ((1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ 2‖ ^ 2) +
+            (1 / (k : ℝ)) * ((1 / 2 : ℝ) * ‖(1 : ℂ) - w ^ 3‖ ^ 2) := by
+        field_simp [hkpos.ne']
+        ring
+      linarith
+    have hcs : ‖(1 : ℂ) - w‖ ^ 2 ≤ 2 * (‖(1 : ℂ) - w ^ 2‖ ^ 2 + ‖(1 : ℂ) - w ^ 3‖ ^ 2) := by
+      have hsplit : (1 : ℂ) - w = ((1 : ℂ) - w ^ 3) - w * ((1 : ℂ) - w ^ 2) := by ring
+      have htri : ‖(1 : ℂ) - w‖ ≤ ‖(1 : ℂ) - w ^ 3‖ + ‖(1 : ℂ) - w ^ 2‖ := by
+        calc
+          ‖(1 : ℂ) - w‖ = ‖((1 : ℂ) - w ^ 3) - w * ((1 : ℂ) - w ^ 2)‖ := by rw [hsplit]
+          _ ≤ ‖(1 : ℂ) - w ^ 3‖ + ‖w * ((1 : ℂ) - w ^ 2)‖ := norm_sub_le _ _
+          _ = ‖(1 : ℂ) - w ^ 3‖ + ‖w‖ * ‖(1 : ℂ) - w ^ 2‖ := by rw [norm_mul]
+          _ ≤ ‖(1 : ℂ) - w ^ 3‖ + 1 * ‖(1 : ℂ) - w ^ 2‖ := by
+              nlinarith [norm_nonneg ((1 : ℂ) - w ^ 2)]
+          _ = ‖(1 : ℂ) - w ^ 3‖ + ‖(1 : ℂ) - w ^ 2‖ := by ring
+      nlinarith [sq_nonneg (‖(1 : ℂ) - w ^ 3‖ - ‖(1 : ℂ) - w ^ 2‖),
+        norm_nonneg ((1 : ℂ) - w), norm_nonneg ((1 : ℂ) - w ^ 2), norm_nonneg ((1 : ℂ) - w ^ 3)]
+    have hre_ge_main : ‖(1 : ℂ) - w‖ ^ 2 / (4 * (k : ℝ)) ≤
+        ‖(1 : ℂ) - w‖ * ‖clusterDiagPoly k w‖ := by
+      have hnorm_ge : (((1 : ℂ) - w) * clusterDiagPoly k w).re ≤
+          ‖((1 : ℂ) - w) * clusterDiagPoly k w‖ := Complex.re_le_norm _
+      rw [norm_mul] at hnorm_ge
+      have h1 : ‖(1 : ℂ) - w‖ ^ 2 / (4 * (k : ℝ)) ≤
+          (‖(1 : ℂ) - w ^ 2‖ ^ 2 + ‖(1 : ℂ) - w ^ 3‖ ^ 2) / (2 * (k : ℝ)) := by
+        rw [div_le_div_iff₀ (by positivity) (by positivity)]
+        nlinarith
+      linarith
+    have h1w_pos : 0 < ‖(1 : ℂ) - w‖ := lt_of_lt_of_le (by positivity) hfar
+    have hT_ge : ‖(1 : ℂ) - w‖ / (4 * (k : ℝ)) ≤ ‖clusterDiagPoly k w‖ := by
+      have hmul : ‖(1 : ℂ) - w‖ * (‖(1 : ℂ) - w‖ / (4 * (k : ℝ))) ≤
+          ‖(1 : ℂ) - w‖ * ‖clusterDiagPoly k w‖ := by
+        have heq : ‖(1 : ℂ) - w‖ * (‖(1 : ℂ) - w‖ / (4 * (k : ℝ))) =
+            ‖(1 : ℂ) - w‖ ^ 2 / (4 * (k : ℝ)) := by ring
+        linarith
+      exact le_of_mul_le_mul_left hmul h1w_pos
+    calc
+      1 / (16 * (k : ℝ) ^ 2) = (1 / (4 * (k : ℝ))) / (4 * (k : ℝ)) := by
+        field_simp [hkpos.ne']
+        ring
+      _ ≤ ‖(1 : ℂ) - w‖ / (4 * (k : ℝ)) := div_le_div_of_nonneg_right hfar (by positivity)
+      _ ≤ ‖clusterDiagPoly k w‖ := hT_ge
+  · push_neg at hfar
+    have hpow_diff : ∀ j : ℕ, ‖w ^ j - 1‖ ≤ (j : ℝ) * ‖(1 : ℂ) - w‖ := by
+      intro j
+      induction j with
+      | zero => simp
+      | succ m ih =>
+        have hsplit : w ^ (m + 1) - 1 = w * (w ^ m - 1) - ((1 : ℂ) - w) := by
+          rw [pow_succ']
+          ring
+        calc
+          ‖w ^ (m + 1) - 1‖ = ‖w * (w ^ m - 1) - ((1 : ℂ) - w)‖ := by rw [hsplit]
+          _ ≤ ‖w * (w ^ m - 1)‖ + ‖(1 : ℂ) - w‖ := norm_sub_le _ _
+          _ = ‖w‖ * ‖w ^ m - 1‖ + ‖(1 : ℂ) - w‖ := by rw [norm_mul]
+          _ ≤ 1 * ((m : ℝ) * ‖(1 : ℂ) - w‖) + ‖(1 : ℂ) - w‖ := by
+              nlinarith [norm_nonneg (w ^ m - 1), norm_nonneg w]
+          _ = ((m + 1 : ℕ) : ℝ) * ‖(1 : ℂ) - w‖ := by push_cast; ring
+    have hre_pos : ∀ j ∈ Finset.range (k + 1), 0 ≤ clusterCoeff k j * (w ^ j).re := by
+      intro j hj
+      have hjle : (j : ℝ) ≤ (k : ℝ) := by
+        exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+      have hdiff : ‖w ^ j - 1‖ ≤ 1 / 4 := by
+        calc
+          ‖w ^ j - 1‖ ≤ (j : ℝ) * ‖(1 : ℂ) - w‖ := hpow_diff j
+          _ ≤ (k : ℝ) * (1 / (4 * (k : ℝ))) := by
+              nlinarith [norm_nonneg ((1 : ℂ) - w)]
+          _ = 1 / 4 := by field_simp [hkpos.ne']
+      have hre_ge : 3 / 4 ≤ (w ^ j).re := by
+        have h := Complex.re_le_norm ((1 : ℂ) - w ^ j)
+        rw [norm_sub_rev] at h
+        simp only [Complex.sub_re, Complex.one_re] at h
+        linarith
+      exact mul_nonneg (clusterCoeff_nonneg k j) (by linarith)
+    have hre_T : 1 ≤ (clusterDiagPoly k w).re := by
+      unfold clusterDiagPoly
+      rw [Complex.re_sum]
+      have hsum_eq : ∑ j ∈ Finset.range (k + 1), ((clusterCoeff k j : ℂ) * w ^ j).re =
+          ∑ j ∈ Finset.range (k + 1), clusterCoeff k j * (w ^ j).re := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+      rw [hsum_eq]
+      have h0 : 0 ∈ Finset.range (k + 1) := Finset.mem_range.mpr (by omega)
+      have hle := Finset.single_le_sum hre_pos h0
+      simp only [ha0, pow_zero, Complex.one_re, mul_one] at hle
+      exact hle
+    have hk2 : (2 : ℝ) ≤ k := by exact_mod_cast hk
+    have hsmall : 1 / (16 * (k : ℝ) ^ 2) ≤ 1 := by
+      rw [div_le_one (by positivity)]
+      nlinarith
+    exact hsmall.trans (hre_T.trans (Complex.re_le_norm _))
+
+/-- Section 5.2 (elementary disk polarization step):
+    if `r i` (`i ∈ roots`) all lie strictly outside the closed disk `‖z‖ ≤ β` and
+    `roots.card ≤ k` (`1 ≤ k`), then the averaged logarithmic derivative
+    `u = (∑ i ∈ roots, (z - r i)⁻¹) / k` satisfies `(β² - ‖z‖²) ‖u‖² + 2 Re(z u) < 1`;
+    consequently any `a` solving `1 + (a - z) * u = 0` satisfies `β < ‖a‖`. -/
+theorem disk_polarization_step {ι : Type*} {β : ℝ} {z a : ℂ} {k : ℕ}
+    (roots : Finset ι) (r : ι → ℂ)
+    (hβ : 0 < β) (hz : ‖z‖ ≤ β) (hk : 1 ≤ k) (hcard : roots.card ≤ k)
+    (hr : ∀ i ∈ roots, β < ‖r i‖) :
+    let u : ℂ := (∑ i ∈ roots, (z - r i)⁻¹) / (k : ℂ)
+    (β ^ 2 - ‖z‖ ^ 2) * ‖u‖ ^ 2 + 2 * (z * u).re < 1 ∧
+      (1 + (a - z) * u = 0 → β < ‖a‖) := by
+  dsimp only
+  set u : ℂ := (∑ i ∈ roots, (z - r i)⁻¹) / (k : ℂ)
+  have hkpos : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
+  have hβz : 0 ≤ β ^ 2 - ‖z‖ ^ 2 := by nlinarith [norm_nonneg z]
+  have hterm : ∀ i ∈ roots,
+      (β ^ 2 - ‖z‖ ^ 2) * ‖(z - r i)⁻¹‖ ^ 2 + 2 * (z * (z - r i)⁻¹).re < 1 := by
+    intro i hi
+    have hri := hr i hi
+    have hne : z - r i ≠ 0 := by
+      intro h0
+      have hzr : z = r i := sub_eq_zero.mp h0
+      rw [hzr] at hz
+      linarith
+    have hnorm_pos : 0 < ‖z - r i‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hne)
+    have hre_inv : (z * (z - r i)⁻¹).re =
+        (‖z‖ ^ 2 - (z.re * (r i).re + z.im * (r i).im)) / ‖z - r i‖ ^ 2 := by
+      have hinv : (z - r i)⁻¹ = starRingEnd ℂ (z - r i) / ((‖z - r i‖ ^ 2 : ℝ) : ℂ) := by
+        rw [Complex.inv_def, Complex.sq_norm, div_eq_mul_inv, Complex.ofReal_inv]
+      rw [hinv, mul_div_assoc']
+      let invd : ℝ := (‖z - r i‖ ^ 2)⁻¹
+      have h1 : z * starRingEnd ℂ (z - r i) / ((‖z - r i‖ ^ 2 : ℝ) : ℂ) =
+          (invd : ℂ) * (z * starRingEnd ℂ (z - r i)) := by
+        dsimp [invd]
+        rw [div_eq_inv_mul, Complex.ofReal_inv]
+      rw [h1, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+        div_eq_inv_mul]
+      congr 1
+      simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, Complex.sub_re,
+        Complex.sub_im, Complex.sq_norm, Complex.normSq_apply]
+      ring
+    have hdiff : ‖z - r i‖ ^ 2 =
+        ‖z‖ ^ 2 - 2 * (z.re * (r i).re + z.im * (r i).im) + ‖r i‖ ^ 2 := by
+      simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im]
+      ring
+    have hnorm_inv : ‖(z - r i)⁻¹‖ ^ 2 = 1 / ‖z - r i‖ ^ 2 := by
+      rw [norm_inv, inv_pow, one_div]
+    rw [hnorm_inv, hre_inv]
+    have hident : (β ^ 2 - ‖z‖ ^ 2) * (1 / ‖z - r i‖ ^ 2) +
+        2 * ((‖z‖ ^ 2 - (z.re * (r i).re + z.im * (r i).im)) / ‖z - r i‖ ^ 2) =
+        1 - (‖r i‖ ^ 2 - β ^ 2) / ‖z - r i‖ ^ 2 := by
+      field_simp [hnorm_pos.ne']
+      linarith [hdiff]
+    rw [hident]
+    have hpos_gap : 0 < (‖r i‖ ^ 2 - β ^ 2) / ‖z - r i‖ ^ 2 :=
+      div_pos (by nlinarith) hnorm_pos
+    linarith
+  have hu_bound : (β ^ 2 - ‖z‖ ^ 2) * ‖u‖ ^ 2 + 2 * (z * u).re < 1 := by
+    by_cases hempty : roots.Nonempty
+    · have hnorm_u : ‖u‖ ^ 2 ≤ (∑ i ∈ roots, ‖(z - r i)⁻¹‖ ^ 2) / (k : ℝ) := by
+        dsimp [u]
+        rw [norm_div, Complex.norm_natCast, div_pow]
+        have htri : ‖∑ i ∈ roots, (z - r i)⁻¹‖ ≤ ∑ i ∈ roots, ‖(z - r i)⁻¹‖ := norm_sum_le _ _
+        have hcs := sq_sum_le_card_mul_sum_sq (s := roots) (f := fun i => ‖(z - r i)⁻¹‖)
+        have hsq : ‖∑ i ∈ roots, (z - r i)⁻¹‖ ^ 2 ≤
+            (roots.card : ℝ) * ∑ i ∈ roots, ‖(z - r i)⁻¹‖ ^ 2 :=
+          (pow_le_pow_left₀ (norm_nonneg _) htri 2).trans hcs
+        have hck : (roots.card : ℝ) ≤ (k : ℝ) := by exact_mod_cast hcard
+        have hsum_nn : 0 ≤ ∑ i ∈ roots, ‖(z - r i)⁻¹‖ ^ 2 :=
+          Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+        have hsq' : ‖∑ i ∈ roots, (z - r i)⁻¹‖ ^ 2 ≤
+            (k : ℝ) * ∑ i ∈ roots, ‖(z - r i)⁻¹‖ ^ 2 := by nlinarith
+        rw [div_le_div_iff₀ (sq_pos_of_pos hkpos) hkpos]
+        nlinarith
+      have hre_u : (z * u).re = (∑ i ∈ roots, (z * (z - r i)⁻¹).re) / (k : ℝ) := by
+        dsimp [u]
+        rw [mul_div_assoc', Finset.mul_sum]
+        let invk : ℝ := (k : ℝ)⁻¹
+        have h1 : (∑ i ∈ roots, z * (z - r i)⁻¹) / (k : ℂ) =
+            (invk : ℂ) * (∑ i ∈ roots, z * (z - r i)⁻¹) := by
+          dsimp [invk]
+          rw [div_eq_inv_mul, Complex.ofReal_inv, Complex.ofReal_natCast]
+        rw [h1, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+          Complex.re_sum, div_eq_inv_mul]
+      have hsum_lt : ∑ i ∈ roots, ((β ^ 2 - ‖z‖ ^ 2) * ‖(z - r i)⁻¹‖ ^ 2 +
+          2 * (z * (z - r i)⁻¹).re) < (roots.card : ℝ) := by
+        calc
+          ∑ i ∈ roots, ((β ^ 2 - ‖z‖ ^ 2) * ‖(z - r i)⁻¹‖ ^ 2 +
+              2 * (z * (z - r i)⁻¹).re)
+            < ∑ _i ∈ roots, (1 : ℝ) := Finset.sum_lt_sum_of_nonempty hempty hterm
+          _ = (roots.card : ℝ) := by simp
+      have hsum_lhs : (β ^ 2 - ‖z‖ ^ 2) * ((∑ i ∈ roots, ‖(z - r i)⁻¹‖ ^ 2) / (k : ℝ)) +
+          2 * ((∑ i ∈ roots, (z * (z - r i)⁻¹).re) / (k : ℝ)) =
+          (∑ i ∈ roots, ((β ^ 2 - ‖z‖ ^ 2) * ‖(z - r i)⁻¹‖ ^ 2 +
+            2 * (z * (z - r i)⁻¹).re)) / (k : ℝ) := by
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+        ring
+      have hck : (roots.card : ℝ) / (k : ℝ) ≤ 1 := by
+        rw [div_le_one hkpos]
+        exact_mod_cast hcard
+      have hdiv_lt : (∑ i ∈ roots, ((β ^ 2 - ‖z‖ ^ 2) * ‖(z - r i)⁻¹‖ ^ 2 +
+          2 * (z * (z - r i)⁻¹).re)) / (k : ℝ) < (roots.card : ℝ) / (k : ℝ) :=
+        div_lt_div_of_pos_right hsum_lt hkpos
+      rw [hre_u]
+      nlinarith
+    · rw [Finset.not_nonempty_iff_eq_empty] at hempty
+      have hu0 : u = 0 := by simp [u, hempty]
+      rw [hu0]
+      simp
+  refine ⟨hu_bound, ?_⟩
+  intro hzero
+  have hu_ne : u ≠ 0 := by
+    intro h0
+    rw [h0, mul_zero, add_zero] at hzero
+    exact one_ne_zero hzero
+  have ha_eq : a * u = z * u - 1 := by linear_combination hzero
+  have hnorm_au : ‖a‖ ^ 2 * ‖u‖ ^ 2 = ‖z * u - 1‖ ^ 2 := by
+    rw [← mul_pow, ← norm_mul, ha_eq]
+  have hzu : ‖z * u - 1‖ ^ 2 = ‖z‖ ^ 2 * ‖u‖ ^ 2 - 2 * (z * u).re + 1 := by
+    have h1 : ‖z * u - 1‖ ^ 2 = ‖z * u‖ ^ 2 - 2 * (z * u).re + 1 := by
+      simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+        Complex.one_re, Complex.one_im]
+      ring
+    rw [h1, norm_mul, mul_pow]
+  have hpos_u2 : 0 < ‖u‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hu_ne)
+  have ha2_gt : β ^ 2 * ‖u‖ ^ 2 < ‖a‖ ^ 2 * ‖u‖ ^ 2 := by
+    rw [hnorm_au, hzu]
+    linarith
+  have ha2 : β ^ 2 < ‖a‖ ^ 2 := lt_of_mul_lt_mul_right ha2_gt hpos_u2.le
+  nlinarith [norm_nonneg a]
+
+#print axioms log_le_sub_sq_of_le
+#print axioms chord_pointwise_bound
+#print axioms uniform_chord_envelope
+#print axioms linear_log_envelope
+#print axioms ibp_one_step
+#print axioms rational_log_deriv_bounds
+#print axioms diagonal_poly_unit_disk_lower_bound
+#print axioms disk_polarization_step
+
 end BorceaP1

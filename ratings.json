@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-11",
-  "assessment_note": "243 tracked entries rated; 8 tracked Pending. 251 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
+  "assessment_note": "253 tracked entries rated; 0 tracked Pending. 253 projects represented in ratings.json. Provisional internal assessments under v1.3; no quotas.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -20,11 +20,11 @@
   "counts": {
     "O": 15,
     "E": 4,
-    "A": 19,
-    "P": 142,
-    "D": 52,
+    "A": 20,
+    "P": 150,
+    "D": 53,
     "T": 11,
-    "Pending": 8
+    "Pending": 0
   },
   "projects": {
     "papers/isotropic-zero-error-schmidt": {
@@ -6672,18 +6672,31 @@
       "assessment_scope": "Analytic mathematical proof and independently replayed supporting algebra; priority provisional, no Lean and no external endorsement."
     },
     "papers/mo217457-bernoulli-geometric-determinants": {
-      "grade": null,
+      "grade": "D",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 10,
+        "originality": 9,
+        "importance": 8,
+        "reach": 5,
+        "history_attention": 4,
+        "method_innovation": 2
       },
-      "basis": "Newly indexed scoped result. Original MathOverflow refutation and general independent D_n weak monotonicity are prior; the exact three-seasonal Bernoulli theorem has provisional priority. Pending full six-component assessment.",
-      "assessment_date": "2026-12-10",
-      "assessment_scope": "Exact independent-Bernoulli geometric law and companion determinant; separate proof and Lean priority audit; Lean covers the Bernoulli theorem but not the generating-function proposition or two low-order difference identities."
+      "total": 38,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Exact geometric law for three-seasonal independent Bernoulli determinants and companion law; original unrestricted refutation and general independent weak monotonicity already established. New scope restricted to specialization.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/mo217457-bernoulli-geometric-determinants/README.md",
+        "https://mathoverflow.net/questions/217457",
+        "https://github.com/lefttosolve2/open-math-agents/pull/28432",
+        "https://arxiv.org/abs/2102.06987"
+      ],
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/cahit-triangular-cactus-3-equitable": {
       "grade": "P",
@@ -6715,102 +6728,181 @@
       "assessment_scope": "Provisional six-component assessment of the complete mathematical proof, 204-state finite invariant, supplied Lean 4.36.0 recursive-model formalization, and independently replayed Python verifier. Mathematical and Lean priority remain provisional; the graph-to-datatype correspondence is in the manuscript, not separately formalized in Lean."
     },
     "papers/baca-lin-miller-grid-5-antimagic": {
-      "grade": null,
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 14,
+        "originality": 17,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 7,
+        "method_innovation": 3
       },
-      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "total": 59,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "General grid labeling construction resolves 2007 conjecture beyond the prior strip family. Sustained survey history; 2x2 witness erratum does not change main scope.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/baca-lin-miller-grid-5-antimagic/README.md",
+        "https://doi.org/10.1007/s10114-011-9451-x",
+        "https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p382.pdf"
+      ],
       "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no grade assigned in this update."
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/barrientos-hevia-wheel-2-equitable": {
-      "grade": null,
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 12,
+        "originality": 17,
+        "importance": 10,
+        "reach": 7,
+        "history_attention": 8,
+        "method_innovation": 2
       },
-      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "total": 56,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Complete residual 1996 wheel conjecture through closed-form labeling and K4 obstruction; other congruence classes are prior. Sustained survey history with restricted graph-family reach.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/barrientos-hevia-wheel-2-equitable/README.md"
+      ],
       "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no grade assigned in this update."
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/curran-locke-low-boolean-matrix-nim": {
-      "grade": null,
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 10,
+        "originality": 16,
+        "importance": 9,
+        "reach": 7,
+        "history_attention": 2,
+        "method_innovation": 2
       },
-      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "total": 46,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Complete even-order P-position theorem and stronger paired-submatrix invariant; short but nontrivial strategy proof, with limited independent history.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/curran-locke-low-boolean-matrix-nim/README.md",
+        "https://doi.org/10.5281/zenodo.8174520"
+      ],
       "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no grade assigned in this update."
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/mo204774-hh0-infinite-products": {
-      "grade": null,
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 11,
+        "originality": 12,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 5,
+        "method_innovation": 2
       },
-      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "total": 48,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Exact off-finite commutator-width criterion and explicit finite-dimensional Noetherian counterexample; diagonal argument was implicit in original question and Mesyan's matrix theorem is prior. Manuscript errata constrain general width claims.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/mo204774-hh0-infinite-products/README.md",
+        "https://mathoverflow.net/questions/204774",
+        "https://arxiv.org/abs/math/0509148"
+      ],
       "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no grade assigned in this update."
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/mo347261-greene-kleitman-lemma3": {
-      "grade": null,
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 16,
+        "originality": 13,
+        "importance": 13,
+        "reach": 10,
+        "history_attention": 7,
+        "method_innovation": 3
       },
-      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "total": 62,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Constructive arbitrary-interval repair of a classical dominance-lattice lemma via plateau extension and potential induction; original statement, known whole-lattice result, and local replacement example receive no novelty credit.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/mo347261-greene-kleitman-lemma3/README.md",
+        "https://mathoverflow.net/questions/347261",
+        "https://doi.org/10.1016/S0195-6698(86)80013-0"
+      ],
       "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no grade assigned in this update."
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/ponraj-remainder-cordial-kn": {
-      "grade": null,
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 9,
+        "originality": 16,
+        "importance": 9,
+        "reach": 5,
+        "history_attention": 5,
+        "method_innovation": 2
       },
-      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "total": 46,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Complete provisional resolution of the named conjecture by bijection invariance and exact row sums; scope restricted to complete graphs, alternate proof counted once.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/ponraj-remainder-cordial-kn/README.md"
+      ],
       "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no grade assigned in this update."
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/ponraj-seoud-parity-combination-cordiality": {
-      "grade": null,
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 14,
+        "originality": 18,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 5,
+        "method_innovation": 3
       },
-      "basis": "Indexed project not yet given a complete six-dimension assessment; retained as Pending.",
+      "total": 58,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Two specialist conjectures resolved and sharp connected extremizers constructed using Lucas parity and popcount estimates. Exceptional-order maxima are manuscript-only; core conjectures covered by the supplied formalization.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/ponraj-seoud-parity-combination-cordiality/README.md",
+        "https://doi.org/10.1186/s42787-020-00082-8",
+        "https://journals.yu.edu.jo/jjms/Issues/Vol8No42015PDF/3.pdf"
+      ],
       "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no grade assigned in this update."
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/figueroa-centeno-book-super-edge-magic": {
       "grade": "A",
@@ -6840,6 +6932,57 @@
       ],
       "assessment_date": "2026-12-11",
       "assessment_scope": "Provisional six-dimension rating of the complete mathematical classification and the submitted end-to-end Lean package; priority remains provisional and journal peer review is not claimed."
+    },
+    "papers/mo277284-semiring-injectives": {
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 13,
+        "reach": 10,
+        "history_attention": 5,
+        "method_innovation": 3
+      },
+      "total": 65,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Necessity of additive regularity from ordinary enough injectives yields a general semiring classification; sufficiency is Katsov 1997 and stronger envelope converse is Il'in 2021. Credit the necessity construction, not the prior sufficiency; questions 2–4 excluded.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/mo277284-semiring-injectives/README.md",
+        "https://mathoverflow.net/questions/277284",
+        "https://doi.org/10.1142/S0219498821501309"
+      ],
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
+    },
+    "papers/ptrt-d2q9-linear-stability": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 12,
+        "importance": 10,
+        "reach": 7,
+        "history_attention": 1,
+        "method_innovation": 2
+      },
+      "total": 46,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": "not assessed; total below threshold"
+      },
+      "basis": "Exact counterexample to published spectral-dominance claim and additional shear instability obstruction; sampled stability band excluded from proof credit. Certificate-level Lean only.",
+      "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/038a09689dc3c38e7f1ee41d5f9bb37793a82f59/papers/ptrt-d2q9-linear-stability/README.md",
+        "https://arxiv.org/abs/2602.06686"
+      ],
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     }
   }
 }

@@ -7035,12 +7035,14 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "Newly indexed on 2026-12-11. The complete mathematical characterization is prior (Liu–Zhang 1993 odd case; Żak 2009 even case). Lean priority is provisional; no six-component O.W.L. assessment has been performed.",
+      "basis": "Newly indexed on 2026-12-11. The complete mathematical characterization is prior (Liu–Zhang 1993 odd case; Żak 2009 even case). Lean priority is provisional; repository CI passed build and axiom audit. No six-component O.W.L. assessment has been performed.",
       "evidence": [
         "https://combinatorialpress.com/article/ars/Volume%20036/volume-36-paper-34.pdf",
         "https://doi.org/10.1016/j.disc.2009.05.010",
         "https://www.combinatorics.org/files/Surveys/ds6/ds6v27-2024.pdf#page=40",
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/liu-zhang-mk3-harmonious"
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/liu-zhang-mk3-harmonious",
+        "https://github.com/vexpaer/justsomepaper/actions/runs/48706739386",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/liu-zhang-mk3-harmonious-v1.0.0"
       ],
       "assessment_date": "2026-12-11",
       "assessment_scope": "Pending; no six-component O.W.L. assessment."

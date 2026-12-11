@@ -43,4 +43,5 @@ The original December 2026 manuscript is preserved verbatim in [PDF](paper/liu_z
 ## Verification
 
 - [Lean CI workflow](https://github.com/vexpaer/justsomepaper/actions/workflows/liu-zhang-mk3-harmonious-lean.yml)
-- Release: `liu-zhang-mk3-harmonious-v1.0.0` (created automatically only after CI passes).
+- [CI run 48706739386 — passed](https://github.com/vexpaer/justsomepaper/actions/runs/48706739386)
+- [GitHub release v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/liu-zhang-mk3-harmonious-v1.0.0)

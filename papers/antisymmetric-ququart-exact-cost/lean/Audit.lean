@@ -161,3 +161,34 @@ with zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), and zero custom
 #print axioms AntisymExactCost.cauchy_strip_derivative_bound
 #print axioms AntisymExactCost.orthogonal_test_exponent_universal
 #print axioms AntisymExactCost.strong_superadditivity_linear_witness
+
+-- End-to-End Matrix, General-Dimension Abel, Arbitrary-Dimension Clifford & 6-Wedge Convex-Roof Bridges
+#print axioms AntisymExactCost.cmatTrace_mul_comm
+#print axioms AntisymExactCost.cmatTrace_adjoint_mul_self
+#print axioms AntisymExactCost.matGram_hermitian
+#print axioms AntisymExactCost.matCCross_imag_zero
+#print axioms AntisymExactCost.matPC_eq_double_sum
+#print axioms AntisymExactCost.matPE_eq_double_sum
+#print axioms AntisymExactCost.mat_pC_add_pE_sub_cCross
+#print axioms AntisymExactCost.cmatTrace_parallelogram
+#print axioms AntisymExactCost.phased_superposition_output_sq_avg
+#print axioms AntisymExactCost.phased_superposition_input_trace_sq_avg
+#print axioms AntisymExactCost.matQij_div_bound_of_phased_norm
+#print axioms AntisymExactCost.signed_gram_eq3_from_matrices
+#print axioms AntisymExactCost.adjInvPrefixSum_eq_prefixCap_all
+#print axioms AntisymExactCost.abel_1d_decomp
+#print axioms AntisymExactCost.abel_2d_domination
+#print axioms AntisymExactCost.fsum_adjInv_prefix_eq_prefixCap
+#print axioms AntisymExactCost.rect_prefix_cap_of_row_col_norm
+#print axioms AntisymExactCost.fsum_groupSum
+#print axioms AntisymExactCost.groupSum_sq_le_two_sum_sq
+#print axioms AntisymExactCost.adjInv_weighted_le_groupSum_sq
+#print axioms AntisymExactCost.signed_gram_theorem_v100_end_to_end
+#print axioms AntisymExactCost.clifford_trace_single_zero
+#print axioms AntisymExactCost.clifford_trace_pair
+#print axioms AntisymExactCost.clifford_trace_four
+#print axioms AntisymExactCost.clifford_boundary_channel_gram
+#print axioms AntisymExactCost.stdWedge_skew
+#print axioms AntisymExactCost.stdWedge_orthogonal
+#print axioms AntisymExactCost.stdWedge_reduced_purity_exact
+#print axioms AntisymExactCost.ququart_convex_roof_exact_cost

@@ -6666,10 +6666,13 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/five-dimensional/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/all-dimensions/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/all-dimensions/RATING.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/all-dimensions/exact-antisymmetric-entanglement-cost.tex"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/all-dimensions/exact-antisymmetric-entanglement-cost.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/lean/README.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/lean/lake_build.log",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-lean-v1.10.0"
       ],
-      "assessment_date": "2026-12-10",
-      "assessment_scope": "Analytic mathematical proof and independently replayed supporting algebra; priority provisional, no Lean and no external endorsement."
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Analytic mathematical proof, independently replayed supporting algebra, and standalone zero-Mathlib Lean 4.33.1 formalization synced through v1.10.0 (13 library modules, 15 files, 9,401 lines, 406 theorems, 161 axiom-audited, 0 sorry, standard axioms only, with end-to-end matrix/Abel/Clifford/6-wedge bridges and dedicated GitHub Actions Lean CI); priority provisional, no external endorsement."
     },
     "papers/mo217457-bernoulli-geometric-determinants": {
       "grade": "D",

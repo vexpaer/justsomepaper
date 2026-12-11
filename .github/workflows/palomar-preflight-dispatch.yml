@@ -1,0 +1,36 @@
+name: Palomar mechanical preflight (isolated snapshot)
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: 'Full 40-character commit of the isolated snapshot to check'
+        required: true
+        type: string
+      project_path:
+        description: 'Repository-relative project path (empty for root)'
+        required: false
+        default: ''
+        type: string
+      comparator_config_path:
+        description: 'Repository-relative comparator.json path'
+        required: true
+        default: 'comparator.json'
+        type: string
+      request_id:
+        description: 'Exactly 12 lowercase alphanumeric characters'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: ${{ inputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"${{ inputs.project_path }}","comparator_config_path":"${{ inputs.comparator_config_path }}","authorization_relationship":"I am a responsible author or maintainer"}

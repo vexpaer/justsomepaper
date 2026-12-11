@@ -1,0 +1,131 @@
+﻿\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+
+\title{\textbf{Complete Resolution of the Liu--Zhang Conjecture on Harmonious Labelings of \texorpdfstring{$mK_3$}{mK3}}}
+\author{Erd\H{o}s Open Problems Formalization Project (Round 112)}
+\date{December 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We completely resolve the open conjecture of Liu Bolian and Zhang Xiankun (1993), listed as open in Gallian's \emph{Dynamic Survey of Graph Labeling} (29th ed., 2026, \S 2.5, p.~66, ref.~[2283]), which asserts that $mK_3$ is not harmonious when $m \equiv 0 \pmod 4$. We prove a general modular-sum obstruction showing that \emph{every} $2$-regular graph of even order $n \ge 2$ is not harmonious. Applied to $mK_3$ ($n = 3m$), this rules out all even $m \ge 2$ (including every $m \equiv 0 \pmod 4$). Combined with Liu and Zhang's explicit construction for odd $m$, we obtain the complete characterization: for every integer $m \ge 1$, $mK_3$ is harmonious if and only if $m$ is odd. Every theorem is formally verified in pure \texttt{Init}-only Lean~4.36.0 with zero \texttt{sorry}s and checked independently in Python~3.
+\end{abstract}
+
+
+\section{Introduction and Background}
+Let $G = (V, E)$ be a finite simple graph with $p = |V|$ vertices and $q = |E|$ edges. Following Graham and Sloane (1980), $G$ is \emph{harmonious} if there exists an injection $h : V \to \mathbb{Z}_q$ such that the induced edge labels $(h(u) + h(v)) \bmod q$ for $\{u, v\} \in E$ are pairwise distinct (when $G$ is a tree, one vertex label may be repeated). When $G$ is $2$-regular, $p = q = n$, $G$ is not a tree, and any harmonious labeling $h$ is necessarily a bijection $V \to \{0, 1, \dots, n-1\}$ whose induced edge labels $\{ (h(u) + h(v)) \bmod n : \{u, v\} \in E \}$ also form a bijection onto $\{0, 1, \dots, n-1\}$.
+
+
+In 1993, Liu Bolian and Zhang Xiankun (\emph{Ars Combinatoria} \textbf{36}, 315--326) proved that $mK_3$ is harmonious for every odd $m \ge 1$ (Theorem~3.2), and conjectured on p.~319 that $mK_3$ is not harmonious whenever $m \equiv 0 \pmod 4$. As of the 29th edition of Gallian's \emph{Dynamic Survey of Graph Labeling} (November 2026, \S 2.5, p.~66, ref.~[2283]), this conjecture remains listed as open. We settle it in full by proving a universal parity obstruction for all even-order $2$-regular graphs.
+
+
+\section{Universal Obstruction for Even-Order \texorpdfstring{$2$}{2}-Regular Graphs}
+
+
+\begin{theorem}[Even-Order $2$-Regular Obstruction]\label{thm:2reg}
+Let $G = (V, E)$ be any $2$-regular graph on $n = 2k \ge 2$ vertices. Then $G$ is not harmonious.
+\end{theorem}
+
+
+\begin{proof}
+Since $G$ is $2$-regular on $n$ vertices, it has $q = n$ edges and is not a tree. Suppose for contradiction that $h : V \to \{0, \dots, n-1\}$ is a harmonious labeling of $G$. Then $h$ is a bijection onto $\{0, \dots, n-1\}$, and the map $e = \{u, v\} \mapsto (h(u) + h(v)) \bmod n$ is also a bijection from $E$ onto $\{0, \dots, n-1\}$.
+
+
+We compute the sum of all edge labels modulo $n$ in two ways:
+\begin{enumerate}
+    \item Summing over all $e \in E$ before reduction modulo $n$, each vertex $v \in V$ has degree $2$ and therefore appears in exactly two edges:
+    \[
+        \sum_{\{u, v\} \in E} (h(u) + h(v)) = 2 \sum_{v \in V} h(v) = 2 \cdot \frac{n(n-1)}{2} = n(n-1) \equiv 0 \pmod{n}.
+    \]
+    \item On the other hand, because the reduced edge labels form a permutation of $\{0, 1, \dots, n-1\}$, their sum modulo $n$ is
+    \[
+        \sum_{y=0}^{n-1} y = \frac{n(n-1)}{2} = k(2k - 1) \equiv k \pmod{2k}.
+    \]
+\end{enumerate}
+Equating the two expressions modulo $n = 2k$ yields $k \equiv 0 \pmod{2k}$, contradicting $1 \le k < 2k$.
+\end{proof}
+
+
+\begin{corollary}\label{cor:even-mk3}
+For every even integer $m \ge 2$, the graph $mK_3$ is not harmonious. In particular, $mK_3$ is not harmonious whenever $m \equiv 0 \pmod 4$, resolving the Liu--Zhang conjecture.
+\end{corollary}
+
+
+\begin{proof}
+The graph $mK_3$ is $2$-regular on $n = 3m$ vertices. Since $m$ is even and $m \ge 2$, $n = 3m$ is even and $n \ge 6 \ge 2$, so Theorem~\ref{thm:2reg} applies directly.
+\end{proof}
+
+
+\section{Explicit Odd-\texorpdfstring{$m$}{m} Construction and Complete Characterization}
+
+
+For completeness, we also formalize the $0$-indexed version of Liu and Zhang's Theorem~3.2 for odd $m = 2k + 1$ ($k \ge 0$). Label the $3m$ vertices as $v = 3i + r$ with $0 \le i < 2k + 1$ and $r \in \{0, 1, 2\}$, where each triangle $K_3^{(i)}$ has vertices $\{3i, 3i+1, 3i+2\}$. Define $h_k : \{0, \dots, 6k+2\} \to \{0, \dots, 6k+2\}$ by
+\[
+h_k(3i + r) =
+\begin{cases}
+i, & r = 0, \\[4pt]
+4k - 2i, & r = 1,\ i < k, \\
+6k + 1 - 2i, & r = 1,\ i \ge k, \\[4pt]
+5k + 3 + i, & r = 2,\ i < k, \\
+3k + 2 + i, & r = 2,\ i \ge k.
+\end{cases}
+\]
+
+
+\begin{theorem}[Liu--Zhang Odd-$m$ Construction]\label{thm:odd-mk3}
+For every integer $m = 2k + 1 \ge 1$, the map $h_k$ is a harmonious labeling of $mK_3$. Specifically:
+\begin{enumerate}
+    \item $h_k$ maps $\{0, \dots, 3m-1\}$ bijectively onto $\{0, \dots, 3m-1\}$: $r = 0$ covers $[0, 2k]$, $r = 1$ covers $[2k+1, 4k+1]$ (evens via $i < k$, odds via $i \ge k$), and $r = 2$ covers $[4k+2, 6k+2]$ ($[5k+3, 6k+2]$ via $i < k$, $[4k+2, 5k+2]$ via $i \ge k$).
+    \item The $3m$ unreduced edge sums $h_k(u) + h_k(v)$ lie in the consecutive interval $[3k+1, 9k+3]$ of length $3m = 6k+3$ and are pairwise distinct, hence form a complete residue system modulo $3m$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Explicit harmonious labelings $h_k$ of $mK_3$ for $m = 1, 3, 5$ ($k = 0, 1, 2$).}
+\label{tab:examples}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$m$ ($k$) & Triangle Vertex Labels $(h_k(3i), h_k(3i+1), h_k(3i+2))$ & Unreduced Edge Sums ($\bmod\ 3m$) \\
+\midrule
+$1$ ($0$) & $(0, 1, 2)$ & $1, 2, 3$ ($\equiv 1, 2, 0 \pmod 3$) \\
+$3$ ($1$) & $(0, 4, 8),\ (1, 5, 6),\ (2, 3, 7)$ & $[4, 12]$ ($\equiv 4, 8, 3, 6, 7, 2, 5, 0, 1 \pmod 9$) \\
+$5$ ($2$) & $(0, 8, 13),\ (1, 6, 14),\ (2, 9, 10),\ (3, 7, 11),\ (4, 5, 12)$ & $[7, 21]$ (bijection onto $\mathbb{Z}_{15}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Combining Corollary~\ref{cor:even-mk3} and Theorem~\ref{thm:odd-mk3} yields the complete classification:
+
+
+\begin{theorem}[Complete Characterization]\label{thm:main}
+For every integer $m \ge 1$, the graph $mK_3$ is harmonious if and only if $m$ is odd.
+\end{theorem}
+
+
+\section{Formalization and Verification}
+The entire proof is formalized in pure \texttt{Init}-only Lean~4.36.0 (zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings) across four modules:
+\begin{itemize}\sloppy
+    \item \texttt{Defs.lean}: definitions of \texttt{IsHarmonious}, \texttt{vertexDegree}, \texttt{IsTwoRegular}, and \texttt{mK3Edges}, with proofs that $mK_3$ has $3m$ edges and is $2$-regular.
+    \item \texttt{Obstruction.lean}: double-counting proof of Theorem~\ref{thm:2reg} (\texttt{two\_regular\_even\_not\_harmonious}) and Corollary~\ref{cor:even-mk3} (\texttt{mK3\_not\_harmonious\_of\_even}).
+    \item \texttt{OddConstruction.lean}: formalization of \texttt{liuZhangVal}, injectivity, consecutive interval bounds $[3k+1, 9k+3]$, and Theorem~\ref{thm:odd-mk3} (\texttt{mK3\_harmonious\_of\_odd}).
+    \item \texttt{Round112\_mK3\_Harmonious.lean}: proves the main characterization \texttt{mK3\_harmonious\_iff} and \texttt{liu\_zhang\_conjecture\_mod4}, depending solely on the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+An independent Python~3 script (\texttt{verify\_mk3\_harmonious.py}) additionally verifies all $2$-regular graphs on $n \in \{4, 6\}$ vertices exhaustively, checks the modular obstruction for all even $m \le 2000$, and tests the odd-$m$ construction for all odd $1 \le m \le 2001$.
+
+
+\end{document}

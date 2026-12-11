@@ -1,0 +1,59 @@
+name: Liu–Zhang mK3 harmonious — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/liu-zhang-mk3-harmonious/**'
+      - '.github/workflows/liu-zhang-mk3-harmonious-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/liu-zhang-mk3-harmonious/**'
+      - '.github/workflows/liu-zhang-mk3-harmonious-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit Lean
+        working-directory: formalizations/liu-zhang-mk3-harmonious
+        run: |
+          set -euo pipefail
+          unzip -q 'Round112_LiuZhang_mK3_Harmonious.zip' -d source
+          cd source/Round112_LiuZhang_mK3_Harmonious
+          if grep -RInE '\\b(sorry|admit|axiom|native_decide)\\b' --include='*.lean' .; then exit 1; fi
+          lake build
+          lake env lean Round112_mK3_Harmonious.lean | tee ../../lean-axioms.txt
+          grep -F '[propext, Classical.choice, Quot.sound]' ../../lean-axioms.txt
+          cd ../..
+          python3 verify_mk3_harmonious.py
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish CI-gated release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=liu-zhang-mk3-harmonious-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" \
+            'formalizations/liu-zhang-mk3-harmonious/Round112_LiuZhang_mK3_Harmonious.zip' \
+            'formalizations/liu-zhang-mk3-harmonious/README.md' \
+            'formalizations/liu-zhang-mk3-harmonious/paper/liu_zhang_mk3_harmonious.pdf' \
+            'formalizations/liu-zhang-mk3-harmonious/paper/liu_zhang_mk3_harmonious.tex' \
+            --target "$GITHUB_SHA" \
+            --title "Liu–Zhang mK3 harmonious labeling — Lean formalization v1.0.0" \
+            --notes "Prior mathematics: Liu–Zhang (1993) gives the odd construction; Żak (2009) determines the harmonious order of even disjoint unions of triangles. The full iff characterization is not claimed as a new mathematical result. This is a provisional first equivalent Lean formalization; source build and axiom audit passed in CI."

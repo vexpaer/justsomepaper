@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**209 research paper directories · 44 independent formalizations · 253 indexed projects**
+**210 research paper directories · 44 independent formalizations · 254 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐈 **P** | 45–64 | McGonagall's cat — sharp eyes and quiet mastery. | 150 |
 | 🐇 **D** | 25–44 | Luna's hare — curiosity takes the road less travelled. | 53 |
 | 🐕 **T** | 0–24 | Ron's terrier — loyal, spirited, and always up for an adventure. | 11 |
-| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 0 |
+| 🥚 Pending | — | An unhatched egg — who knows what magic is inside? | 1 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -59,7 +59,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 195523 — Cancellable elements in power semigroups](papers/mo195523-power-semigroup-cancellability/) | 🟡 Provisional first separation of (P1)/(P2) for cancellative semigroups; exact finite-subset characterization (P1)₍fin₎ iff Right Ore; the opposite of BS⁺(1,2) is Right Ore but fails (P1), witnessed by an infinite two-sided-cancellable subset. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo195523-power-semigroup-cancellability-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo195523-power-semigroup-cancellability-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo195523-power-semigroup-cancellability-lean.yml) Lean 4.36.0, 40 theorem declarations, zero Mathlib; supplied build accepted and CI replay configured. | 🐈 **P** |
 
-### Ring and module theory (6)
+### Ring and module theory (7)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -70,6 +70,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Bousso et al. — finitely generated AD-rings](papers/bousso-ad-rings/) | Provisional first counterexamples to universal left fg AD, left-right symmetry, triangular preservation, and SH implies SSH; non-symmetric trivial extensions also fail. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/bousso-ad-rings-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bousso-ad-rings-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/bousso-ad-rings-lean.yml) | 🐈 **P** |
 
 | [MO 277284 — Enough injectives in semimodule categories](papers/mo277284-semiring-injectives/) | 🟡 Provisional first proof that enough injectives forces additive regularity; the sufficiency direction is prior work (Katsov 1997). Il'in 2021 treats the stronger injective-envelope property. The condition is $\exists s,\ 1+1+s=1$. Questions 2–4 are outside scope. | [v1.0.2](https://github.com/vexpaer/justsomepaper/releases/tag/mo277284-semiring-injectives-v1.0.2) (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo277284-semiring-injectives-lean.yml) — Init-only Lean 4.36.0, 6 files / 3,381 lines / 165 declarations; supplied 14/14 build, 0 sorry; CI rebuilds, audits axioms, runs Python and compiles the paper PDF. | 🦌 **A** |
+| [MO 232243 — Associated graded of double Koszul dual](papers/mo232243-double-koszul-dual/) | 🟡 Provisional first explicit identification of the outer double-cobar filtration with augmentation-ideal powers: \(F^pA=\mathfrak m^p\), hence \(E_\infty\cong\operatorname{gr}_{\mathfrak m}(A)\). | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo232243-double-koszul-dual-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo232243-double-koszul-dual-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo232243-double-koszul-dual-lean.yml) Supplied Lean 4.36.0 build accepted; core \(H^0\)/filtration theorem formalized, spectral-sequence convergence and degree-1-generation corollary remain manuscript-only; Python exact checks 4/4. | 🥚 Pending |
 
 ### Commutative algebra (4)
 

@@ -24,7 +24,7 @@
     "P": 150,
     "D": 53,
     "T": 11,
-    "Pending": 0
+    "Pending": 1
   },
   "projects": {
     "papers/isotropic-zero-error-schmidt": {
@@ -6983,6 +6983,26 @@
       ],
       "assessment_date": "2026-12-11",
       "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
+    },
+    "papers/mo232243-double-koszul-dual": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly indexed on 2026-12-11. Mathematical and Lean priority are both provisional; no six-component O.W.L. assessment has been performed.",
+      "evidence": [
+        "https://mathoverflow.net/questions/232243/associated-graded-of-double-koszul-dual",
+        "https://arxiv.org/abs/0710.5492",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo232243-double-koszul-dual"
+      ],
+      "assessment_date": "2026-12-11",
+      "assessment_scope": "Pending; no six-component O.W.L. assessment."
     }
   }
 }

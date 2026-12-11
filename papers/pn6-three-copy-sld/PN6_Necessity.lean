@@ -240,6 +240,135 @@ theorem posSemidef_eq_zero_of_real_trace_eq_zero [Fintype n] [DecidableEq n]
     · exact hNonneg'.2
   exact hA.trace_eq_zero_iff.mp hTraceZero
 
+
+
+/-- Under the POVM complement contraction, trace saturation forces equality
+of the full SLD Gram. The proof uses positivity of the discarded Gram and
+the sum-of-squares equality case. -/
+theorem trace_saturation_forces_product_gram_of_contraction
+    [DecidableEq c] (B : Matrix (p × s) c ℂ) (W : Matrix c m ℂ)
+    (theta : m → p → ℝ) (v : m → s → ℂ) (d lam : ℝ) (hlam : 0 < lam)
+    (hContract : (1 - W * Wᴴ).PosSemidef)
+    (hTrace : (∑ r : p × s, ((B * Bᴴ) r r).re) =
+      d * lam * (Fintype.card p : ℝ))
+    (hLocal : crossEnergy theta v (B * W) = d * (Fintype.card p : ℝ))
+    (hCov : estimatorEnergy theta v = d * (Fintype.card p : ℝ) / lam) :
+    B * Bᴴ =
+      productMatrix (fun k i => lam * theta k i) v *
+        (productMatrix (fun k i => lam * theta k i) v)ᴴ := by
+  classical
+  let Y : Matrix (p × s) m ℂ := B * W
+  let u' : m → p → ℝ := fun k i => lam * theta k i
+  have hEnergyB : matrixEnergy B = d * lam * (Fintype.card p : ℝ) := by
+    rw [matrixEnergy_eq_gramTrace]
+    exact hTrace
+  have hDiff : (B * Bᴴ - Y * Yᴴ).PosSemidef :=
+    gramDifference_posSemidef B W hContract
+  have hDiffTraceNonneg : 0 ≤ (B * Bᴴ - Y * Yᴴ).trace :=
+    hDiff.trace_nonneg
+  have hDiffTraceRe : 0 ≤ (B * Bᴴ - Y * Yᴴ).trace.re :=
+    (RCLike.nonneg_iff.mp hDiffTraceNonneg).1
+  have hDiffTraceEq :
+      (B * Bᴴ - Y * Yᴴ).trace.re =
+        matrixEnergy B - matrixEnergy Y := by
+    calc
+      (B * Bᴴ - Y * Yᴴ).trace.re =
+          ∑ r : p × s, ((B * Bᴴ - Y * Yᴴ) r r).re :=
+        trace_re_eq_sum_diag_re _
+      _ = matrixEnergy B - matrixEnergy Y := by
+        simp_rw [Matrix.sub_apply, Complex.sub_re]
+        rw [Finset.sum_sub_distrib]
+        rw [← matrixEnergy_eq_gramTrace B, ← matrixEnergy_eq_gramTrace Y]
+  have hEnergyLe : matrixEnergy Y ≤ d * lam * (Fintype.card p : ℝ) := by
+    rw [← hEnergyB]
+    linarith [hDiffTraceRe, hDiffTraceEq]
+  have hResidualNonneg :
+      0 ≤ ∑ r : p × s, ∑ k : m, absSq (Y r k - productMatrix u' v r k) := by
+    apply Finset.sum_nonneg
+    intro r _
+    apply Finset.sum_nonneg
+    intro k _
+    exact absSq_nonneg _
+  have hResidualEq :
+      (∑ r : p × s, ∑ k : m, absSq (Y r k - productMatrix u' v r k)) =
+        matrixEnergy Y - d * lam * (Fintype.card p : ℝ) := by
+    calc
+      _ = matrixEnergy Y + estimatorEnergy u' v -
+          2 * crossEnergy u' v Y := residual_energy_identity u' v Y
+      _ = matrixEnergy Y - d * lam * (Fintype.card p : ℝ) := by
+        rw [estimatorEnergy_scale, crossEnergy_scale, hCov, hLocal]
+        field_simp [ne_of_gt hlam]
+        ring
+  have hEnergyGe :
+      d * lam * (Fintype.card p : ℝ) ≤ matrixEnergy Y := by
+    linarith [hResidualNonneg, hResidualEq]
+  have hEnergyY : matrixEnergy Y = d * lam * (Fintype.card p : ℝ) :=
+    le_antisymm hEnergyLe hEnergyGe
+  have hResidualZero :
+      (∑ r : p × s, ∑ k : m, absSq (Y r k - productMatrix u' v r k)) = 0 := by
+    rw [hResidualEq, hEnergyY]
+    ring
+  have hEq : matrixEnergy Y + estimatorEnergy u' v =
+      2 * crossEnergy u' v Y := by
+    have h := residual_energy_identity u' v Y
+    rw [hResidualZero] at h
+    linarith
+  have hProduct : Y = productMatrix u' v :=
+    zero_residual_energy_forces_product u' v Y hEq
+  have hDiffTraceZero : (B * Bᴴ - Y * Yᴴ).trace.re = 0 := by
+    rw [hDiffTraceEq, hEnergyB, hEnergyY]
+    ring
+  have hDiffZero : B * Bᴴ - Y * Yᴴ = 0 :=
+    posSemidef_eq_zero_of_real_trace_eq_zero _ hDiff hDiffTraceZero
+  calc
+    B * Bᴴ = Y * Yᴴ := sub_eq_zero.mp hDiffZero
+    _ = productMatrix u' v * (productMatrix u' v)ᴴ := by rw [hProduct]
+
+/-- The negative compressed Choi witness excludes rank-one trace saturation
+for every POVM complement frame, whose Gram is a contraction. -/
+theorem trace_saturation_excluded_by_witness_of_contraction
+    [DecidableEq c] (B : Matrix (p × s) c ℂ) (W : Matrix c m ℂ)
+    (theta : m → p → ℝ) (v : m → s → ℂ) (d lam : ℝ) (hlam : 0 < lam)
+    (hContract : (1 - W * Wᴴ).PosSemidef)
+    (hTrace : (∑ r : p × s, ((B * Bᴴ) r r).re) =
+      d * lam * (Fintype.card p : ℝ))
+    (hLocal : crossEnergy theta v (B * W) = d * (Fintype.card p : ℝ))
+    {t : Type*} [Fintype t] (f : t → s)
+    (Q : Matrix (p × t) (p × t) ℝ)
+    (hWitness : ∀ (u : p → ℝ) (z : t → ℂ),
+      0 ≤ ∑ r : p × t, ∑ a : p × t,
+        Q r a * (u r.1 * u a.1 * (z r.2 * star (z a.2)).re))
+    (hNegative : (∑ r : p × t, ∑ a : p × t,
+      Q r a * ((B * Bᴴ) (r.1, f r.2) (a.1, f a.2)).re) < 0) :
+    estimatorEnergy theta v ≠ d * (Fintype.card p : ℝ) / lam := by
+  intro hCov
+  have hg := trace_saturation_forces_product_gram_of_contraction
+    B W theta v d lam hlam hContract hTrace hLocal hCov
+  rw [hg] at hNegative
+  simp_rw [compressed_product_gram_realPart, Finset.mul_sum] at hNegative
+  have hsum :
+      (∑ r : p × t, ∑ a : p × t, ∑ k : m,
+        Q r a * ((lam * theta k r.1) * (lam * theta k a.1) *
+          (v k (f r.2) * star (v k (f a.2))).re)) =
+      ∑ k : m, ∑ r : p × t, ∑ a : p × t,
+        Q r a * ((lam * theta k r.1) * (lam * theta k a.1) *
+          (v k (f r.2) * star (v k (f a.2))).re) := by
+    calc
+      _ = ∑ r : p × t, ∑ k : m, ∑ a : p × t,
+          Q r a * ((lam * theta k r.1) * (lam * theta k a.1) *
+            (v k (f r.2) * star (v k (f a.2))).re) := by
+        apply Finset.sum_congr rfl
+        intro r _
+        exact Finset.sum_comm
+      _ = _ := Finset.sum_comm
+  rw [hsum] at hNegative
+  have hNonneg : 0 ≤ ∑ k : m, ∑ r : p × t, ∑ a : p × t,
+      Q r a * ((lam * theta k r.1) * (lam * theta k a.1) *
+        (v k (f r.2) * star (v k (f a.2))).re) :=
+    Finset.sum_nonneg fun k _ =>
+      hWitness (fun i => lam * theta k i) (fun a => v k (f a))
+  linarith
+
 end
 
 end PN6ThreeCopySLD.Necessity

@@ -4677,7 +4677,7 @@ theorem H_complex_left_half_plane_lower {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y
                   Real.exp (-(3744 / 10000 : ℝ) * u)) u := by
                 have harg : HasDerivAt (fun s : ℝ => -(3744 / 10000 : ℝ) * s) (-(3744 / 10000 : ℝ)) u := by
                   simpa using (hasDerivAt_id u).const_mul (-(3744 / 10000 : ℝ))
-                refine ((hasDerivAt_id u).mul harg.exp).congr_deriv ?_; ring
+                refine ((hasDerivAt_id u).mul harg.exp).congr_deriv ?_; dsimp only [id]; ring
               exact hd.differentiableAt.differentiableWithinAt
             · intro u hu
               rw [interior_Ici] at hu
@@ -4685,11 +4685,11 @@ theorem H_complex_left_half_plane_lower {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y
                   Real.exp (-(3744 / 10000 : ℝ) * u)) u := by
                 have harg : HasDerivAt (fun s : ℝ => -(3744 / 10000 : ℝ) * s) (-(3744 / 10000 : ℝ)) u := by
                   simpa using (hasDerivAt_id u).const_mul (-(3744 / 10000 : ℝ))
-                refine ((hasDerivAt_id u).mul harg.exp).congr_deriv ?_; ring
+                refine ((hasDerivAt_id u).mul harg.exp).congr_deriv ?_; dsimp only [id]; ring
               rw [hd.deriv]
               have hneg : 1 - (3744 / 10000 : ℝ) * u ≤ 0 := by linarith [Set.mem_Ioi.mp hu]
               exact mul_nonpos_of_nonpos_of_nonneg hneg (Real.exp_pos _).le
-          exact hanti Set.left_mem_Ici (Set.mem_Ici.mpr hy2_gt.le) hy2_gt.le
+          exact hanti (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr hy2_gt.le) hy2_gt.le
         have htaylor : (10428 / 1000 : ℝ) < Real.exp ((3744 / 10000 : ℝ) * (627 / 100 : ℝ)) := by
           have he1 : (271828 / 100000 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_d9]
           have he2 : (7389 / 1000 : ℝ) < Real.exp 2 := by
@@ -4798,7 +4798,7 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
         (fun t : ℝ => ‖a θ‖ * Real.exp (-(a θ ^ 2).re / 2 * t ^ 2 + (-(w * a θ).re) * t))
         (Set.Ioi 0) := by
       have h := ((integrable_poly_exp_neg_mul_sq (a := (a θ ^ 2).re / 2) (b := -(w * a θ).re)
-        (by linarith) 0).integrableOn (s := Set.Ioi 0)).const_mul ‖a θ‖
+        (by linarith) 0).const_mul ‖a θ‖).integrableOn (s := Set.Ioi 0)
       refine h.congr_fun (fun t _ => ?_) measurableSet_Ioi
       simp
     refine hdom.mono' ?_ (Filter.Eventually.of_forall fun t => ?_)
@@ -5008,10 +5008,10 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
     refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
     rw [ha0, one_mul, one_mul]
   have hJ1 : J 1 = c * ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2) := by
-    dsimp [J, F, a]
+    have ha1 : a 1 = c := by dsimp [a]; simp
+    dsimp [J, F]
     rw [← MeasureTheory.integral_const_mul]
-    congr 1; ext u
-    have ha1 : ((1 - (1 : ℝ) : ℝ) : ℂ) + ((1 : ℝ) : ℂ) * c = c := by simp
+    refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun u _ => ?_
     rw [ha1]
     congr 2
     have hwc : w * c = z := div_mul_cancel₀ z hc_ne

@@ -4388,6 +4388,7 @@ theorem H_complex_reflection (w : ℂ) :
     rw [this, Complex.exp_zero]
   linear_combination hmul - I w.im * hcancel
 
+set_option maxHeartbeats 800000 in
 /-- Lemma `lem:gaussian` (left half-plane lower bound):\n    for `w = -x + i y` with `x, y ≥ 0`, `‖w‖ ≤ 13`, and `x ≤ 0.501 y`,\n    `1.7e-4 < ‖H_complex w‖`. -/
 theorem H_complex_left_half_plane_lower {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
     (hnorm : ‖(⟨-x, y⟩ : ℂ)‖ ≤ 13) (hslope : x ≤ (501 / 1000 : ℝ) * y) :
@@ -4463,7 +4464,7 @@ theorem H_complex_left_half_plane_lower {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y
       have h1 := (integrable_poly_exp_neg_mul_sq (a := 1 / 4) (b := 0) (by norm_num) 1).integrableOn (s := Set.Ioi 0)
       have h2 : MeasureTheory.IntegrableOn (fun t : ℝ => t * Real.exp (-(1 / 4 : ℝ) * t ^ 2)) (Set.Ioi 0) := by
         refine h1.congr_fun (fun t ht => ?_) measurableSet_Ioi
-        simp [abs_of_pos ht]
+        simp [abs_of_pos (Set.mem_Ioi.mp ht)]
       exact h2.const_mul _
     have hdiff_le : ‖H_complex w - H_complex 0‖ ≤ ‖w‖ * Real.exp (144 / 10000 : ℝ) * 2 := by
       unfold H_complex
@@ -4741,8 +4742,8 @@ theorem H_complex_left_half_plane_lower {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y
       have hdiff : (3 / 100 : ℝ) / y ^ 2 = (154 / 100 : ℝ) / y ^ 2 - (151 / 100 : ℝ) / y ^ 2 := by ring
       linarith
 
-/-- Lemma `lem:gaussian` (contour rotation via ray homotopy):\n    for `c² = γ` with `c.re > 0` and `|c.im| < c.re`,\n    `c * ∫₀^∞ exp(-z u - γ u² / 2) du = H_complex (z / c)`. -/
 set_option maxHeartbeats 800000 in
+/-- Lemma `lem:gaussian` (contour rotation via ray homotopy):\n    for `c² = γ` with `c.re > 0` and `|c.im| < c.re`,\n    `c * ∫₀^∞ exp(-z u - γ u² / 2) du = H_complex (z / c)`. -/
 theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < c.re)
     (hcim : |c.im| < c.re) :
     c * ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2) =
@@ -4796,8 +4797,8 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
     have hdom : MeasureTheory.IntegrableOn
         (fun t : ℝ => ‖a θ‖ * Real.exp (-(a θ ^ 2).re / 2 * t ^ 2 + (-(w * a θ).re) * t))
         (Set.Ioi 0) := by
-      have h := (integrable_poly_exp_neg_mul_sq (a := (a θ ^ 2).re / 2) (b := -(w * a θ).re)
-        (by linarith) 0).integrableOn.const_mul ‖a θ‖
+      have h := ((integrable_poly_exp_neg_mul_sq (a := (a θ ^ 2).re / 2) (b := -(w * a θ).re)
+        (by linarith) 0).integrableOn (s := Set.Ioi 0)).const_mul ‖a θ‖
       refine h.congr_fun (fun t _ => ?_) measurableSet_Ioi
       simp
     refine hdom.mono' ?_ (Filter.Eventually.of_forall fun t => ?_)
@@ -4876,7 +4877,9 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
           have hA : ‖a θ‖ ≤ A₀ := hθ.2.2.le
           have hA0 : 0 ≤ A₀ := le_trans (norm_nonneg _) hA
           have h3 : (‖a θ‖ * |t| + ‖w‖) * (‖a θ‖ * |t|) ≤ A₀ ^ 2 * |t| ^ 2 + ‖w‖ * A₀ * |t| := by
-            nlinarith [norm_nonneg (a θ), norm_nonneg w, abs_nonneg t]
+            have hAt : ‖a θ‖ * |t| ≤ A₀ * |t| := mul_le_mul_of_nonneg_right hA (abs_nonneg t)
+            have hmul := mul_le_mul (add_le_add_right hAt ‖w‖) hAt (by positivity) (by positivity)
+            linarith [show (A₀ * |t| + ‖w‖) * (A₀ * |t|) = A₀ ^ 2 * |t| ^ 2 + ‖w‖ * A₀ * |t| by ring]
           rw [norm_one] at h1
           linarith
         have hexp_le : Real.exp (-(a θ ^ 2).re / 2 * t ^ 2 - (w * a θ).re * t) ≤
@@ -4958,8 +4961,11 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
             have ht1 : 1 ≤ t := by
               have : 0 ≤ 8 * |(w * a θ₀).re| / (a θ₀ ^ 2).re := by positivity
               linarith
-            have h3 : (a θ₀ ^ 2).re / 8 * t ≤ (a θ₀ ^ 2).re / 8 * t ^ 2 := by nlinarith
-            have h4 : |(w * a θ₀).re| * t ≤ (a θ₀ ^ 2).re / 8 * t ^ 2 := by nlinarith
+            have h3 : (a θ₀ ^ 2).re / 8 * t ≤ (a θ₀ ^ 2).re / 8 * t ^ 2 :=
+              mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
+            have h4 : |(w * a θ₀).re| * t ≤ (a θ₀ ^ 2).re / 8 * t ^ 2 := by
+              have hmul := mul_le_mul_of_nonneg_right h2 (show (0 : ℝ) ≤ t by linarith)
+              linarith
             linarith
           have hmul := hexp0.const_mul (‖c - 1‖ * (1 + 4 / (a θ₀ ^ 2).re))
           rw [mul_zero] at hmul
@@ -4997,9 +5003,10 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
     exact hleib.2
   have hJ_eq : J 1 = J 0 := const_of_hasDerivAt_zero_Icc zero_le_one hJ_deriv
   have hJ0 : J 0 = H_complex w := by
-    dsimp [J, F, a, H_complex]
+    have ha0 : a 0 = 1 := by dsimp [a]; simp
+    dsimp [J, F, H_complex]
     refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
-    simp
+    rw [ha0, one_mul, one_mul]
   have hJ1 : J 1 = c * ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2) := by
     dsimp [J, F, a]
     rw [← MeasureTheory.integral_const_mul]

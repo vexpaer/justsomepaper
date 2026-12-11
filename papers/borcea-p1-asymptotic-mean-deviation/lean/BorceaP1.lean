@@ -1270,7 +1270,12 @@ theorem mean_reciprocal_bound {ι : Type*} (S : Finset ι) (ζ : ι → ℂ) (a 
     exact h
   have hdiff : (∑ k ∈ S, (a - ζ k)⁻¹) / (S.card : ℂ) - a =
       (∑ k ∈ S, ((a - ζ k)⁻¹ - starRingEnd ℂ (a - ζ k))) / (S.card : ℂ) := by
-    rw [← hconj_avg, ← sub_div, Finset.sum_sub_distrib]
+    calc
+      (∑ k ∈ S, (a - ζ k)⁻¹) / (S.card : ℂ) - a =
+          (∑ k ∈ S, (a - ζ k)⁻¹) / (S.card : ℂ) -
+            (∑ k ∈ S, starRingEnd ℂ (a - ζ k)) / (S.card : ℂ) := by rw [hconj_avg]
+      _ = (∑ k ∈ S, ((a - ζ k)⁻¹ - starRingEnd ℂ (a - ζ k))) / (S.card : ℂ) := by
+          rw [← sub_div, ← Finset.sum_sub_distrib]
   rw [hdiff, norm_div, Complex.norm_natCast]
   apply (div_le_iff₀ hm).2
   have hterm : ∀ k ∈ S, ‖(a - ζ k)⁻¹ - starRingEnd ℂ (a - ζ k)‖ ≤
@@ -1285,8 +1290,8 @@ theorem mean_reciprocal_bound {ι : Type*} (S : Finset ι) (ζ : ι → ℂ) (a 
     have hinv : w⁻¹ = (((‖w‖ ^ 2)⁻¹ : ℝ) : ℂ) * starRingEnd ℂ w := by
       apply mul_left_cancel₀ hw0
       rw [mul_inv_cancel₀ hw0, ← mul_assoc, mul_comm w, mul_assoc, hmul]
-      push_cast
-      field_simp [hnorm0]
+      have hnc : (((‖w‖ ^ 2 : ℝ) : ℂ)) ≠ 0 := by exact_mod_cast hnorm0
+      rw [Complex.ofReal_inv, inv_mul_cancel₀ hnc]
     have hsub : w⁻¹ - starRingEnd ℂ w =
         ((((‖w‖ ^ 2)⁻¹ - 1 : ℝ) : ℂ)) * starRingEnd ℂ w := by
       rw [hinv]
@@ -1439,7 +1444,7 @@ theorem geometric_feasibility_small {ι : Type*} (S : Finset ι) (u : ι → ℂ
       nlinarith
     have hpos_diff : 0 < e ^ 2 - (1 + r * (u k).re) ^ 2 := by
       rw [hgap]
-      have h1 : 0 < (d ^ 2 - 1) * (1 - r ^ 2) := by nlinarith
+      have h1 : 0 < (d ^ 2 - 1) * (1 - r ^ 2) := mul_pos (by nlinarith) (by nlinarith)
       nlinarith [sq_nonneg (r * (u k).im)]
     have he_pos : 0 < e + (1 + r * (u k).re) := by
       by_contra! hle
@@ -1465,9 +1470,13 @@ theorem geometric_feasibility_small {ι : Type*} (S : Finset ι) (u : ι → ℂ
       nlinarith [sq_nonneg (r * (u k).im)]
     exact le_of_mul_le_mul_right hmul he_pos
   have hsum := Finset.sum_le_sum hpt
+  have hsum_eq : ∑ k ∈ S, (‖u k‖ - 1) = (∑ k ∈ S, ‖u k‖) - (S.card : ℝ) := by
+    rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, mul_one]
   simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
     mul_one, ← Finset.mul_sum] at hsum
-  have hstep : (1 - r) * (∑ k ∈ S, (‖u k‖ - 1)) ≤ r * -(∑ k ∈ S, (u k).re) := by linarith
+  have hstep : (1 - r) * (∑ k ∈ S, (‖u k‖ - 1)) ≤ r * -(∑ k ∈ S, (u k).re) := by
+    rw [hsum_eq]
+    linarith
   have hdiv : (1 - r) * (∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ) ≤
       r * (-(∑ k ∈ S, (u k).re) / (S.card : ℝ)) := by
     rw [mul_div_assoc']
@@ -1496,13 +1505,17 @@ theorem geometric_feasibility_small {ι : Type*} (S : Finset ι) (u : ι → ℂ
     simp only [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, mul_one,
       ← Finset.mul_sum] at hs2
     have hdiv2 := div_le_div_of_nonneg_right hs2 hm.le
-    rw [sub_div, mul_div_cancel_left₀ _ (ne_of_gt hm)] at hdiv2
+    rw [sub_div, div_self (ne_of_gt hm), ← hsum_eq] at hdiv2
     exact hdiv2
   have h1r : 0 < 1 - r := sub_pos.mpr hr1
   have h2 : 2 * (∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ) ≤
       2 * r * (-(∑ k ∈ S, (u k).re) / (S.card : ℝ)) / (1 - r) := by
     rw [le_div_iff₀ h1r]
     have hscale := mul_le_mul_of_nonneg_left hdiv (show (0 : ℝ) ≤ 2 by norm_num)
+    have he1 : 2 * (((1 - r) * ∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ)) =
+        2 * (∑ k ∈ S, (‖u k‖ - 1)) / (S.card : ℝ) * (1 - r) := by ring
+    have he2 : 2 * (r * (-(∑ k ∈ S, (u k).re) / (S.card : ℝ))) =
+        2 * r * (-(∑ k ∈ S, (u k).re) / (S.card : ℝ)) := by ring
     linarith
   exact h1s.trans h2
 
@@ -1543,8 +1556,9 @@ theorem l1_second_moment_bound {ι : Type*} (S : Finset ι) (w q : ι → ℂ) (
   have hre_mu : (c * ((∑ k ∈ S, q k) / (S.card : ℂ))).re =
       (∑ k ∈ S, (c * q k).re) / (S.card : ℝ) := by
     rw [mul_div_assoc', Finset.mul_sum]
-    have h1 : (∑ k ∈ S, c * q k) / (S.card : ℂ) =
-        ((S.card : ℝ)⁻¹ : ℂ) * (∑ k ∈ S, c * q k) := by
+    let invm : ℝ := (S.card : ℝ)⁻¹
+    have h1 : (∑ k ∈ S, c * q k) / (S.card : ℂ) = (invm : ℂ) * (∑ k ∈ S, c * q k) := by
+      dsimp [invm]
       rw [div_eq_inv_mul, Complex.ofReal_inv, Complex.ofReal_natCast]
     rw [h1, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
       Complex.re_sum, div_eq_inv_mul]
@@ -1557,8 +1571,10 @@ theorem l1_second_moment_bound {ι : Type*} (S : Finset ι) (w q : ι → ℂ) (
   have hre_mu2 : (c ^ 2 * ((∑ k ∈ S, q k ^ 2) / (S.card : ℂ))).re =
       (∑ k ∈ S, (c * q k).re ^ 2 - ∑ k ∈ S, (c * q k).im ^ 2) / (S.card : ℝ) := by
     rw [mul_div_assoc', Finset.mul_sum]
+    let invm : ℝ := (S.card : ℝ)⁻¹
     have h1 : (∑ k ∈ S, c ^ 2 * q k ^ 2) / (S.card : ℂ) =
-        ((S.card : ℝ)⁻¹ : ℂ) * (∑ k ∈ S, (c * q k) ^ 2) := by
+        (invm : ℂ) * (∑ k ∈ S, (c * q k) ^ 2) := by
+      dsimp [invm]
       rw [div_eq_inv_mul, Complex.ofReal_inv, Complex.ofReal_natCast]
       congr 1
       apply Finset.sum_congr rfl

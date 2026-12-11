@@ -1851,8 +1851,8 @@ theorem uniform_chord_envelope_full {ι : Type*} (S : Finset ι) (v : ι → ℂ
       ≤ ∏ k ∈ S, Real.exp (t * (‖(1 : ℂ) - v k‖ - 1) -
           (t ^ 2 * (‖(1 : ℂ) - v k‖ - 1) ^ 2 +
             t * (1 - t) * (‖v k‖ ^ 2 - (‖(1 : ℂ) - v k‖ - 1) ^ 2)) / (2 * (1 + r) ^ 2)) := by
-        exact Finset.prod_le_prod (fun _ _ => norm_nonneg _)
-          (fun k hk => chord_pointwise_bound hr (hv k hk) ht0 ht1)
+        gcongr with k hk
+        exact chord_pointwise_bound hr (hv k hk) ht0 ht1
     _ = Real.exp (∑ k ∈ S, (t * (‖(1 : ℂ) - v k‖ - 1) -
           (t ^ 2 * (‖(1 : ℂ) - v k‖ - 1) ^ 2 +
             t * (1 - t) * (‖v k‖ ^ 2 - (‖(1 : ℂ) - v k‖ - 1) ^ 2)) / (2 * (1 + r) ^ 2))) := by
@@ -1896,7 +1896,8 @@ theorem linear_log_envelope {ι : Type*} (S : Finset ι) (v : ι → ℂ) (t : �
   calc
     ∏ k ∈ S, ‖(1 : ℂ) - (t : ℂ) * v k‖
       ≤ ∏ k ∈ S, Real.exp (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2) := by
-        exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun k hk => hpt k hk)
+        gcongr with k hk
+        exact hpt k hk
     _ = Real.exp (∑ k ∈ S, (-t * (v k).re + t ^ 2 / 2 * ‖v k‖ ^ 2)) := by
         rw [Real.exp_sum]
     _ = Real.exp (-t * (∑ k ∈ S, (v k).re) + t ^ 2 / 2 * (∑ k ∈ S, ‖v k‖ ^ 2)) := by
@@ -1937,7 +1938,7 @@ theorem ibp_one_step {F W : ℝ → ℂ} {p q : ℝ} (B : ℂ)
 /-- Equation `eq:W-compact`: derivative and modulus bounds for the rational logarithmic
     derivative `W(t) = ∑ k ∈ S, v k / (1 - t * v k)` whenever `r * t ≤ 1 / 2`. -/
 theorem rational_log_deriv_bounds {ι : Type*} (S : Finset ι) (v : ι → ℂ) (r t : ℝ)
-    (hr : 0 ≤ r) (ht : 0 ≤ t) (hrt : r * t ≤ 1 / 2) (hv : ∀ k ∈ S, ‖v k‖ ≤ r) :
+    (_hr : 0 ≤ r) (ht : 0 ≤ t) (hrt : r * t ≤ 1 / 2) (hv : ∀ k ∈ S, ‖v k‖ ≤ r) :
     let W : ℝ → ℂ := fun u => ∑ k ∈ S, v k / ((1 : ℂ) - (u : ℂ) * v k)
     let W' : ℝ → ℂ := fun u => ∑ k ∈ S, v k ^ 2 / ((1 : ℂ) - (u : ℂ) * v k) ^ 2
     let Z : ℂ := ∑ k ∈ S, v k

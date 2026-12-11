@@ -56,3 +56,8 @@ import PN6
 #print axioms PN6ThreeCopySLD.MeasurementBridge.excitation_copy_gram
 #print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopySLDBlock_gram
 #print axioms PN6ThreeCopySLD.MeasurementBridge.exists_concrete_threeCopy_saturation
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.witnessFunctional_realProduct
+#print axioms PN6ThreeCopySLD.MeasurementBridge.witnessFunctional_complexProduct_nonneg
+#print axioms PN6ThreeCopySLD.MeasurementBridge.compressed_witness_values
+#print axioms PN6ThreeCopySLD.MeasurementBridge.compressed_smaller_copy_not_separable

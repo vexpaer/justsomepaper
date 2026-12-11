@@ -13,6 +13,7 @@ derivative identities are separate obligations.
 
 open Matrix
 open scoped BigOperators
+open scoped MatrixOrder
 
 namespace PN6ThreeCopySLD.Necessity
 
@@ -200,6 +201,43 @@ theorem trace_saturation_excluded_by_witness
     Finset.sum_nonneg fun k _ =>
       hWitness (fun i => lam * theta k i) (fun a => v k (f a))
   linarith
+
+/-- The complement-frame contraction implies positivity of the Gram loss. -/
+theorem gramDifference_posSemidef
+    (B : Matrix (p × s) c ℂ) (W : Matrix c m ℂ)
+    (hContract : (1 - W * Wᴴ).PosSemidef) :
+    (B * Bᴴ - (B * W) * (B * W)ᴴ).PosSemidef := by
+  classical
+  obtain ⟨X, hX⟩ : ∃ X : Matrix c c ℂ,
+      1 - W * Wᴴ = star X * X :=
+    CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hContract.nonneg
+  have hFactor :
+      B * Bᴴ - (B * W) * (B * W)ᴴ = (X * Bᴴ)ᴴ * (X * Bᴴ) := by
+    calc
+      B * Bᴴ - (B * W) * (B * W)ᴴ = B * (1 - W * Wᴴ) * Bᴴ := by
+        rw [Matrix.conjTranspose_mul]
+        simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
+      _ = B * (star X * X) * Bᴴ := by rw [hX]
+      _ = (X * Bᴴ)ᴴ * (X * Bᴴ) := by
+        rw [Matrix.conjTranspose_mul]
+        simp [Matrix.mul_assoc]
+  rw [hFactor]
+  exact Matrix.posSemidef_conjTranspose_mul_self _
+
+theorem trace_re_eq_sum_diag_re (A : Matrix n n ℂ) :
+    A.trace.re = ∑ i, (A i i).re := by
+  simp [Matrix.trace, Complex.re_sum]
+
+theorem posSemidef_eq_zero_of_real_trace_eq_zero [DecidableEq n]
+    (A : Matrix n n ℂ) (hA : A.PosSemidef)
+    (hTrace : A.trace.re = 0) : A = 0 := by
+  have hNonneg : 0 ≤ A.trace := hA.trace_nonneg
+  have hNonneg' := RCLike.nonneg_iff.mp hNonneg
+  have hTraceZero : A.trace = 0 := by
+    apply Complex.ext
+    · exact hTrace
+    · exact hNonneg'.2
+  exact hA.trace_eq_zero_iff.mp hTraceZero
 
 end
 

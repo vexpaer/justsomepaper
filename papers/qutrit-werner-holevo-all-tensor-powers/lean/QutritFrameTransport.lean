@@ -190,8 +190,8 @@ theorem frameF_pair_raw (E : HermFrame) (i j : Fin 8) :
   apply Finset.sum_congr rfl
   intro k _
   unfold orthoHerm
-  simp only [RCLike.real_smul_eq_coe_smul (K:=ℂ),Matrix.smul_mul,Matrix.trace_smul,
-    smul_eq_mul,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero]
+  simp only [Matrix.smul_mul, Matrix.trace_smul, Complex.real_smul,
+    Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
   rw [mul_pow,normWeight_sq]
   ring
 

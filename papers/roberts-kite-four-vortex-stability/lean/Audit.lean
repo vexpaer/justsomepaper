@@ -5,6 +5,9 @@ import C1HopfAnalyticQuintic
 import C1HopfFiniteHomological
 import C1HopfPhysicalTwist
 import C1HopfPhysicalStabilityBridge
+import C1HopfFullDerivativeBridge
+import C1FlowSensitivity
+import C1FlowJet
 import C1HopfRadialTravel
 import C1HopfTwistScale
 import C1HopfRegularIntegrals
@@ -739,3 +742,96 @@ import C1Global
 #print axioms KiteDynamics.section_implicit_return_map
 #print axioms KiteDynamics.c1_hopf_corotating_iterated_difference
 #print axioms KiteDynamics.c1_hopf_corotating_exact_all_orders
+
+-- Independent full-derivative and variational-flow development.
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_quartic_twist_fullDerivative
+#print axioms KiteDynamics.c1_scalar_order_sqrt_scale_bound_fullDerivative
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_scaled_remainder_fullDerivative
+#print axioms KiteDynamics.c1_analytic_radial_fderiv_order_fullDerivative
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_radial_derivative_order_fullDerivative
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_scaled_radial_derivative_fullDerivative
+#print axioms KiteDynamics.c1_analytic_fderiv_order_fullDerivative
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_full_derivative_order
+#print axioms KiteDynamics.c1_canonical_differential_to_field_apply
+#print axioms KiteDynamics.c1_analytic_hamiltonian_field_remainder_order
+#print axioms KiteDynamics.c1_uniform_linear_scaled_order
+#print axioms KiteDynamics.c1_weighted_scaled_field_bounds
+#print axioms KiteDynamics.c1_weighted_dilation_inverse
+#print axioms KiteDynamics.c1_weighted_dilation_norm
+#print axioms KiteDynamics.c1_weighted_inverse_norm
+#print axioms KiteDynamics.c1_weighted_remainder_bounds
+#print axioms KiteDynamics.c1_weighted_remainder_hasFDerivAt
+#print axioms KiteDynamics.c1_weighted_remainder_actual_C1_bounds
+#print axioms KiteDynamics.c1_analytic_remainder_higher_derivative_order
+#print axioms KiteDynamics.c1_analytic_remainder_top_derivative_order
+#print axioms KiteDynamics.c1_weighted_multilinear_bound
+#print axioms KiteDynamics.c1_hopf_physical_normal_form_weighted_C1
+#print axioms KiteDynamics.c1_weighted_remainder_flow_comparison
+#print axioms KiteDynamics.c1_weighted_gronwall_factor
+#print axioms KiteDynamics.c1_variational_comparison
+#print axioms KiteDynamics.c1_weighted_variational_coefficient_defect
+#print axioms KiteDynamics.c1_weighted_variational_flow_comparison
+#print axioms KiteDynamics.c1_transverse_section_crossing
+#print axioms KiteDynamics.c1_section_state_comparison
+#print axioms KiteDynamics.c1_hopf_outer_turning_force_negative
+#print axioms KiteDynamics.c1_local_section_time
+#print axioms KiteDynamics.c1_local_poincare_map
+#print axioms KiteDynamics.c1_poincare_time_correction_preserves_form
+#print axioms KiteDynamics.c1_quantitative_local_return
+#print axioms KiteDynamics.c1_hopf_cartesian_model_energy_eq
+#print axioms KiteDynamics.c1_hopf_cartesian_model_field
+#print axioms KiteDynamics.c1_hopf_cartesian_weighted_split
+#print axioms KiteDynamics.c1_canonical_field_add
+#print axioms KiteDynamics.c1_hopf_cartesian_full_weighted_split
+#print axioms KiteDynamics.c1_hopf_cartesian_slow_field_smooth
+#print axioms KiteDynamics.c1_rotation_linear_apply
+#print axioms KiteDynamics.c1_rotation_linear_square
+#print axioms KiteDynamics.c1_rotation_linear_norm_le
+#print axioms KiteDynamics.c1_rotation_map_apply
+#print axioms KiteDynamics.c1_rotation_map_zero
+#print axioms KiteDynamics.c1_rotation_map_inverse
+#print axioms KiteDynamics.c1_rotation_map_norm_le
+#print axioms KiteDynamics.c1_rotating_frame_path_derivative
+#print axioms KiteDynamics.c1_rotation_map_invariants
+#print axioms KiteDynamics.c1_hopf_slow_field_rotation_equivariant
+#print axioms KiteDynamics.c1_frequency_independent_flow_comparison
+#print axioms KiteDynamics.c1_slow_field_uniform_lipschitz
+#print axioms KiteDynamics.c1_hopf_full_weighted_flow_comparison
+#print axioms KiteDynamics.c1_rotation_map_opNorm
+#print axioms KiteDynamics.c1_rotated_remainder_actual_C1_bounds
+#print axioms KiteDynamics.c1_slow_field_jacobian_smooth
+#print axioms KiteDynamics.c1_slow_field_jacobian_uniform
+#print axioms KiteDynamics.c1_variational_uniform_bound
+#print axioms KiteDynamics.c1_gronwall_zero_initial_scale
+#print axioms KiteDynamics.c1_rotated_flow_and_variational_comparison
+#print axioms KiteDynamics.c1_covector_field_contract
+#print axioms KiteDynamics.c1_canonical_twoform_skew
+#print axioms KiteDynamics.c1_hamiltonian_jacobian_contract
+#print axioms KiteDynamics.c1_hamiltonian_jacobian_infinitesimal_symplectic
+#print axioms KiteDynamics.c1_twoform_path_derivative
+#print axioms KiteDynamics.c1_actual_hamiltonian_variational_symplectic
+#print axioms KiteDynamics.c1_actual_hamiltonian_variational_energy
+#print axioms KiteDynamics.c1_actual_hamiltonian_local_poincare_symplectic
+#print axioms KiteDynamics.c1_transverse_quotient_comparison
+#print axioms KiteDynamics.c1_return_direction_comparison
+#print axioms KiteDynamics.c1_analytic_iterated_derivative_order
+#print axioms KiteDynamics.c1_remainder_field_iterated_order
+#print axioms KiteDynamics.c1_local_iterated_linear_chain
+#print axioms KiteDynamics.c1_weighted_remainder_iterated_bounds
+#print axioms KiteDynamics.c1_quadratic_taylor_defect
+#print axioms KiteDynamics.c1_flow_initial_sensitivity
+#print axioms KiteDynamics.c1_sensitivity_gronwall_factor
+#print axioms KiteDynamics.c1_flow_time_quadratic_linearization
+#print axioms KiteDynamics.c1_flow_time_hasFDerivAt_variational
+#print axioms KiteDynamics.c1_transverse_section_time_regular
+#print axioms KiteDynamics.c1_local_poincare_map_regular
+#print axioms KiteDynamics.c1_remainder_field_iterated_order_all
+#print axioms KiteDynamics.c1_weighted_remainder_iterated_bounds_all
+#print axioms KiteDynamics.c1_weighted_remainder_analytic_near
+#print axioms KiteDynamics.c1_rotated_remainder_iterated_bounds_all
+#print axioms KiteDynamics.c1_jet_lift_regular
+#print axioms KiteDynamics.c1_jet_lift_solution
+#print axioms KiteDynamics.c1_jet_lift_perturbation
+#print axioms KiteDynamics.c1_jet_lift_lipschitz
+#print axioms KiteDynamics.c1_second_flow_derivative_from_lift
+#print axioms KiteDynamics.c1_weighted_multilinear_opNorm_bound

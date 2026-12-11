@@ -9,9 +9,27 @@ on:
 permissions:
   contents: read
 jobs:
+  verify-flow-jet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build independent flow and jet modules
+        working-directory: papers/roberts-kite-four-vortex-stability/lean
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build C1FlowSensitivity C1FlowJet
+          if grep -nE '\\b(sorry|admit|axiom)\\b' C1FlowSensitivity.lean C1FlowJet.lean | grep -vE '^[^:]+:[0-9]+: *(/--|--|\\*)'; then exit 1; fi
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:

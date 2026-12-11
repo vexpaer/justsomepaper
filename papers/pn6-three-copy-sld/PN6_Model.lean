@@ -1,4 +1,5 @@
 import Mathlib
+import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 open Matrix
 open scoped Matrix

@@ -4800,7 +4800,7 @@ theorem gaussian_contour_rotation {z γ c : ℂ} (hc2 : c ^ 2 = γ) (hcre : 0 < 
       have h := ((integrable_poly_exp_neg_mul_sq (a := (a θ ^ 2).re / 2) (b := -(w * a θ).re)
         (by linarith) 0).const_mul ‖a θ‖).integrableOn (s := Set.Ioi 0)
       refine h.congr_fun (fun t _ => ?_) measurableSet_Ioi
-      rw [pow_zero, one_mul]; congr 2; ring
+      dsimp only; rw [pow_zero, one_mul]; congr 2; ring
     refine hdom.mono' ?_ (Filter.Eventually.of_forall fun t => ?_)
     · dsimp [F]
       exact (continuous_const.mul (Complex.continuous_exp.comp

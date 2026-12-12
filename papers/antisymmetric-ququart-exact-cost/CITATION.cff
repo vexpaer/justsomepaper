@@ -1,17 +1,22 @@
 cff-version: 1.6.0
 message: "Please cite the specific version of the manuscript."
-title: "Exact Entanglement Cost of the Four-Dimensional Antisymmetric State"
+title: "The antisymmetric Werner state costs one ebit in every dimension"
 type: software
 authors:
   - family-names: Wang
     given-names: Ximing
-version: 1.0.0
+version: 1.10.0
 date-released: "2026-12-10"
 repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-ququart-exact-cost"
 preferred-citation:
   type: manuscript
-  title: "Exact Entanglement Cost of the Four-Dimensional Antisymmetric State"
+  title: "The antisymmetric Werner state costs one ebit in every dimension"
   authors:
     - family-names: Wang
       given-names: Ximing
   year: 2026
+doi: 10.5281/zenodo.25126105
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25126104
+    description: Zenodo concept DOI (all versions)

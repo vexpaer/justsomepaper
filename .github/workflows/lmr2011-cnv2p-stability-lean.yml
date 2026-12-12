@@ -27,11 +27,11 @@ jobs:
       - name: Extract Lean sources
         run: |
           set -euo pipefail
-          mkdir -p /tmp/cnv2p-src papers/lmr2011-cnv2p-stability/lean/project/lean
+          mkdir -p /tmp/cnv2p-src papers/lmr2011-cnv2p-stability/lean/project
           unzip -q papers/lmr2011-cnv2p-stability/lean/round66_cnv2p_v3.zip -d /tmp/cnv2p-src
           cp /tmp/cnv2p-src/lean-toolchain papers/lmr2011-cnv2p-stability/lean/project/
-          cp /tmp/cnv2p-src/Cnv2p.lean papers/lmr2011-cnv2p-stability/lean/project/lean/
-          cp -R /tmp/cnv2p-src/Cnv2p papers/lmr2011-cnv2p-stability/lean/project/lean/
+          cp /tmp/cnv2p-src/Cnv2p.lean papers/lmr2011-cnv2p-stability/lean/project/
+          cp -R /tmp/cnv2p-src/Cnv2p papers/lmr2011-cnv2p-stability/lean/project/
       - name: Build and audit principal theorems
         working-directory: papers/lmr2011-cnv2p-stability/lean/project
         run: |

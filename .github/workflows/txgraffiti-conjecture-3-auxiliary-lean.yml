@@ -5,6 +5,7 @@ on:
     paths:
       - 'formalizations/txgraffiti-conjecture-3-auxiliary-bounds/**'
       - '.github/workflows/txgraffiti-conjecture-3-auxiliary-lean.yml'
+      - '.github/workflows/txgraffiti-conjecture-3-auxiliary-release.yml'
   pull_request:
     paths:
       - 'formalizations/txgraffiti-conjecture-3-auxiliary-bounds/**'

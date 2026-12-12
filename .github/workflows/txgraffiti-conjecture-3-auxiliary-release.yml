@@ -1,0 +1,30 @@
+name: TxGraffiti 3 auxiliary bounds — release
+on:
+  workflow_run:
+    workflows: ["TxGraffiti 3 auxiliary bounds — Lean verification"]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_commit.message == 'chatGPT: enable CI-gated TxGraffiti 3 release' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Publish versioned release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: txgraffiti-conjecture-3-auxiliary-bounds-v1.0.0
+          name: TxGraffiti Conjecture 3 auxiliary bounds — Lean formalization v1.0.0
+          target_commitish: ${{ github.event.workflow_run.head_sha }}
+          body_path: formalizations/txgraffiti-conjecture-3-auxiliary-bounds/RELEASE_NOTES.md
+          make_latest: false
+          fail_on_unmatched_files: true
+          files: |
+            formalizations/txgraffiti-conjecture-3-auxiliary-bounds/lean/txgraffiti_3_lean.tar.gz
+            formalizations/txgraffiti-conjecture-3-auxiliary-bounds/paper/txgraffiti_conjecture3.pdf
+            formalizations/txgraffiti-conjecture-3-auxiliary-bounds/paper/txgraffiti_conjecture3.tex
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -5,7 +5,7 @@ authors:
   - family-names: Wang
     given-names: Ximing
 date-released: 2026-12-13
-version: 0.1.0
+version: 1.0.0
 repository-code: https://github.com/vexpaer/justsomepaper
 url: https://github.com/vexpaer/justsomepaper/tree/main/formalizations/txgraffiti-conjecture-3-auxiliary-bounds
 license: MIT

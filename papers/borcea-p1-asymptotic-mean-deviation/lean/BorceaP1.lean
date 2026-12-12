@@ -7924,10 +7924,14 @@ theorem t54_tail_ibp_bound {F W : ℝ → ℂ} {W₁ : ℂ} {R : ℝ}
       filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with v hv
       exact mul_nonneg (le_of_lt hv) (Real.exp_pos _).le
     have h3 : ((1002 / 1000 : ℝ) * R ^ 2) * (1 / c ^ 2) ≤ (653 / 100 : ℝ) / R ^ 2 := by
-      dsimp [c]
-      rw [div_le_iff₀ (by positivity : (0 : ℝ) < R ^ 2)]
-      field_simp [hRpos.ne']
-      nlinarith [sq_pos_of_pos hRpos]
+      have hc2 : c ^ 2 = (392 / 1000 : ℝ) ^ 2 * R ^ 4 := by dsimp [c]; ring
+      have hnum : ((1002 / 1000 : ℝ) * R ^ 2) * (1 / c ^ 2) =
+          ((1002 / 1000 : ℝ) / (392 / 1000 : ℝ) ^ 2) / R ^ 2 := by
+        rw [hc2]
+        field_simp [hRpos.ne']
+        try ring
+      rw [hnum]
+      exact div_le_div_of_nonneg_right (by norm_num) (sq_nonneg R)
     have hmul := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ (1002 / 1000 : ℝ) * R ^ 2)
     rw [← hsub] at hmul
     linarith
@@ -8119,8 +8123,9 @@ theorem t54_case3_small_R {F W : ℝ → ℂ} {Z : ℂ} {R : ℝ}
           linarith
         linarith
       linarith
-  have htri1 := norm_add_le (-F 1) (∫ t in (0 : ℝ)..1, (Z - W t) * F t)
-  rw [← hsplit] at htri1
+  rw [← hsplit]
+  have htri1 := norm_add_le (-F 1)
+    ((∫ t in (0 : ℝ)..τ, (Z - W t) * F t) + ∫ t in τ..1, (Z - W t) * F t)
   have htri2 := norm_add_le (∫ t in (0 : ℝ)..τ, (Z - W t) * F t) (∫ t in τ..1, (Z - W t) * F t)
   linarith
 
@@ -8253,7 +8258,6 @@ theorem t54_case1_large_A_main {F W : ℝ → ℂ} {Z : ℂ} {R : ℝ}
         have h2 := ((harg.exp).neg).div_const (2 * a)
         refine h2.congr_deriv ?_
         field_simp [ha_pos.ne']
-        ring
       have h := intervalIntegral.integral_eq_sub_of_hasDerivAt hG
         ((continuous_id.mul (Real.continuous_exp.comp
           (continuous_const.mul (continuous_id.pow 2)))).intervalIntegrable _ _)
@@ -8296,7 +8300,7 @@ theorem t54_case1_large_A_main {F W : ℝ → ℂ} {Z : ℂ} {R : ℝ}
     have hinv : Real.exp (-(49 / 10000 : ℝ) * R ^ 2) ≤ (1 / 4000 : ℝ) := by
       have hneg : -(49 / 10000 : ℝ) * R ^ 2 = -((49 / 10000 : ℝ) * R ^ 2) := by ring
       rw [hneg, Real.exp_neg]
-      exact inv_anti₀ (by norm_num) hexp31
+      simpa [one_div] using inv_anti₀ (by norm_num) hexp31
     linarith
   -- Shared exponential decay `exp(-0.0784 R²)` for Piece 3 and endpoint `F(4/5)`
   have hexp_tail : (49 / 1000000 : ℝ) * R ^ 6 ≤ Real.exp ((784 / 10000 : ℝ) * R ^ 2) := by
@@ -8342,8 +8346,11 @@ theorem t54_case1_large_A_main {F W : ℝ → ℂ} {Z : ℂ} {R : ℝ}
       rw [div_le_iff₀ (sq_pos_of_pos hRpos)]
       linarith
     linarith
-  have htri1 := norm_add_le (-F (4 / 5 : ℝ)) (∫ t in (0 : ℝ)..(4 / 5 : ℝ), (Z - W t) * F t)
-  rw [← hsplit123, ← hsplit12] at htri1
+  rw [← hsplit123, ← hsplit12]
+  have htri1 := norm_add_le (-F (4 / 5 : ℝ))
+    (((∫ t in (0 : ℝ)..(1 / 10 : ℝ), (Z - W t) * F t) +
+      ∫ t in (1 / 10 : ℝ)..(1 / 2 : ℝ), (Z - W t) * F t) +
+      ∫ t in (1 / 2 : ℝ)..(4 / 5 : ℝ), (Z - W t) * F t)
   have htri2 := norm_add_le
     ((∫ t in (0 : ℝ)..(1 / 10 : ℝ), (Z - W t) * F t) +
       ∫ t in (1 / 10 : ℝ)..(1 / 2 : ℝ), (Z - W t) * F t)
@@ -8504,8 +8511,11 @@ theorem t54_case2_large_z_main {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
   have hR4_exp : R ^ 4 * Real.exp (-(784 / 10000 : ℝ) * R ^ 2) ≤ (3 / 100 : ℝ) := by
     have hneg : -(784 / 10000 : ℝ) * R ^ 2 = -((784 / 10000 : ℝ) * R ^ 2) := by ring
     rw [hneg, Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
-    have hR4 : (40960000 : ℝ) ≤ R ^ 4 := by nlinarith
-    nlinarith
+    have hR4 : (40960000 : ℝ) ≤ R ^ 4 := by
+      calc (40960000 : ℝ) = 80 ^ 4 := by norm_num
+      _ ≤ R ^ 4 := pow_le_pow_left₀ (by norm_num) hR 4
+    have hR8 : R ^ 8 = R ^ 4 * R ^ 4 := by ring
+    nlinarith [pow_pos hRpos 4, hR4, hR8, hexp_tail]
   have hpart2 : ∫ t in (1 / 2 : ℝ)..(4 / 5 : ℝ), (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤ (1 / 100 : ℝ) * R := by
     have hle : ∫ t in (1 / 2 : ℝ)..(4 / 5 : ℝ), (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
         (3 / 10 : ℝ) * (2 * R ^ 4 * Real.exp (-(784 / 10000 : ℝ) * R ^ 2)) := by
@@ -8537,7 +8547,9 @@ theorem t54_case2_large_z_main {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
       linarith
     have h3 : (3 / 100 : ℝ) / R ^ 4 ≤ (1 / 10000 : ℝ) := by
       rw [div_le_iff₀ (pow_pos hRpos 4)]
-      have hR4 : (40960000 : ℝ) ≤ R ^ 4 := by nlinarith
+      have hR4 : (40960000 : ℝ) ≤ R ^ 4 := by
+        calc (40960000 : ℝ) = 80 ^ 4 := by norm_num
+        _ ≤ R ^ 4 := pow_le_pow_left₀ (by norm_num) hR 4
       nlinarith
     linarith
   have hWF_end : ‖Z - W (4 / 5 : ℝ)‖ * ‖F (4 / 5 : ℝ)‖ ≤ (1 / 100 : ℝ) * R := by
@@ -8805,16 +8817,19 @@ theorem t54_case2_bounded_z_main {F E : ℝ → ℂ} {Z γ : ℂ} {R : ℝ}
         _ = (3 / 10 : ℝ) * Real.exp (-(784 / 10000 : ℝ) * R ^ 2) := by
           rw [intervalIntegral.integral_const, smul_eq_mul]
           ring
-    have hexp_tail : (49 / 1000000 : ℝ) * R ^ 6 ≤ Real.exp ((784 / 10000 : ℝ) * R ^ 2) := by
-      have hsum := Real.sum_le_exp_of_nonneg (by positivity : (0 : ℝ) ≤ (784 / 10000 : ℝ) * R ^ 2) 4
+    have hexp_tail : (15 / 10000000 : ℝ) * R ^ 8 ≤ Real.exp ((784 / 10000 : ℝ) * R ^ 2) := by
+      have hsum := Real.sum_le_exp_of_nonneg (by positivity : (0 : ℝ) ≤ (784 / 10000 : ℝ) * R ^ 2) 5
       norm_num [Finset.sum_range_succ, Nat.factorial] at hsum
-      have hpow : ((784 / 10000 : ℝ) * R ^ 2) ^ 3 / 6 = (784 / 10000 : ℝ) ^ 3 / 6 * R ^ 6 := by ring
-      nlinarith [pow_nonneg hRpos.le 2, pow_nonneg hRpos.le 4, pow_nonneg hRpos.le 6]
+      have hpow : ((784 / 10000 : ℝ) * R ^ 2) ^ 4 / 24 = (784 / 10000 : ℝ) ^ 4 / 24 * R ^ 8 := by ring
+      nlinarith [pow_nonneg hRpos.le 2, pow_nonneg hRpos.le 4, pow_nonneg hRpos.le 6, pow_nonneg hRpos.le 8]
     have hR_exp : R * Real.exp (-(784 / 10000 : ℝ) * R ^ 2) ≤ (1 / 1000000 : ℝ) := by
       have hneg : -(784 / 10000 : ℝ) * R ^ 2 = -((784 / 10000 : ℝ) * R ^ 2) := by ring
       rw [hneg, Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
-      have hR5 : (3276800000 : ℝ) ≤ R ^ 5 := by nlinarith
-      nlinarith
+      have hR7 : (20971520000000 : ℝ) ≤ R ^ 7 := by
+        calc (20971520000000 : ℝ) = 80 ^ 7 := by norm_num
+        _ ≤ R ^ 7 := pow_le_pow_left₀ (by norm_num) hR 7
+      have hR8 : R ^ 8 = R * R ^ 7 := by ring
+      nlinarith [hRpos, hR7, hR8, hexp_tail]
     have hmul_R := mul_le_mul_of_nonneg_left hnorm_tail hRpos.le
     linarith
   -- Combine all three pieces
@@ -8839,7 +8854,8 @@ theorem t54_case2_bounded_z_main {F E : ℝ → ℂ} {Z γ : ℂ} {R : ℝ}
   have htri2 := norm_add_le
     ((R : ℂ) * (∫ t in (0 : ℝ)..(6 / R), (F t - F₀ t)))
     ((R : ℂ) * (∫ t in (6 / R)..(1 / 2 : ℝ), F t))
-  rw [norm_mul, norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hRpos.le] at htri1 htri2
+  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hRpos.le] at htri1
+  rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hRpos.le] at htri2
   linarith
 
 #print axioms t54_tail_ibp_bound

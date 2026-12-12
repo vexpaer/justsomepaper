@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**231 research paper directories · 46 independent formalizations · 277 indexed projects**
+**231 research paper directories · 47 independent formalizations · 278 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -23,7 +23,7 @@ Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are op
 ## Contents
 
 - [Research papers](#research-papers) — original results, conjecture resolutions, scoped improvements and provisional manuscripts
-- [Independent formalizations](#independent-formalizations) — previously established mathematical results
+- [Independent formalizations](#independent-formalizations) — prior mathematical results and scoped Lean-only artifacts
 - [Ongoing research](#ongoing-research)
 - [Verification and citation](#verification-and-citation)
 
@@ -389,10 +389,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 ## Independent formalizations
 
-Previously established mathematical results with independently developed Lean 4 artifacts. See the [formalizations index](formalizations/README.md) for attribution and build instructions and [PRIORITY.md](PRIORITY.md) for separate mathematical and Lean priority assessments.
+Prior mathematical results and scoped Lean-only packages with independently developed Lean 4 artifacts. See the [formalizations index](formalizations/README.md) for attribution and build instructions and [PRIORITY.md](PRIORITY.md) for separate mathematical and Lean priority assessments.
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [WOWII Conjecture 434e — partial independent-domination bounds](formalizations/wowii-434e-partial-lean/) | Mathematics: priority unresolved; a prior preprint claims a full proof but remains unchecked. 🟡 Provisional first Lean formalization of this exact partial package; the full conjecture remains open. | CI-triggered wowii-434e-partial-lean-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/wowii-434e-partial-lean.yml) — pending first replay | 🥚 Pending |
 | [Ng–Sugeng — harmonious cycle and 3-vertex path](formalizations/ng-sugeng-harmonious-cm-p3/) | Prior: [Ichishima et al. (2026), Theorem 3](https://bulletin.ssmr.ro/pdf/69-2/articol_6.pdf), modulo edge count; odd and m=4 prior. 🟡 Provisional first complete equivalent Lean formalization. | v1.0.0 (CI-gated) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/ng-sugeng-harmonious-cm-p3-lean.yml) — supplied Lean 4.36.0 build passed; collection replay pending | 🐕 **D** |
 | [Liu–Zhang — \(mK_3\) harmonious iff \(m\) is odd](formalizations/liu-zhang-mk3-harmonious/) | Prior mathematics: [Liu–Zhang (1993)](https://combinatorialpress.com/article/ars/Volume%20036/volume-36-paper-34.pdf); [Żak (2009)](https://doi.org/10.1016/j.disc.2009.05.010) determines harmonious order for even disjoint unions of triangles. 🟡 Provisional first equivalent Lean formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/liu-zhang-mk3-harmonious-v1.0.0) | [CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/48706739386) | 🐕 **D** |
 | [MO 513798 — Line-arrangement parity](formalizations/mo513798-line-arrangement-parity/) | Prior mathematics: [ProofXiv, 2026-11-16](https://proofxiv.org/papers/7ed7ffd5-e99a-4381-a4d8-df4feff145dd); provisional first Lean parity theorem for all reduced words and scoped ordered-field arrangement model. | [v1.0.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/mo513798-line-arrangement-parity-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo513798-line-arrangement-parity-lean.yml) — source reports 24/24, replay pending | 🐇 **P** |
@@ -538,4 +539,4 @@ Licenses are specified per paper and artifact. Third-party dependencies retain t
 
 ## Related repository formalizations
 
-The independent Lean formalization collection is indexed in [formalizations/README.md](formalizations/README.md). This includes [OEIS A277220 — Catalan–Fibonacci log-balancedness](formalizations/oeis-a277220-log-balancedness/), a Lean-only formalization whose prior mathematical proof is credited in the project README and [PRIORITY.md](PRIORITY.md), [A12 — BosonSampling permanent algebra](formalizations/a12-bosonsampling-permanent/), and [A19 — Mahadev TCF Hadamard-decoding algebra](formalizations/a19-mahadev-hadamard-decoding/), a Lean-only algebraic formalization that does not solve official A19, and [B19 — scoped BCC/FCC lattice arithmetic](formalizations/b19-lattice-arithmetic/), which does not solve official B19.
+The independent Lean formalization collection is indexed in [formalizations/README.md](formalizations/README.md). This includes [OEIS A277220 — Catalan–Fibonacci log-balancedness](formalizations/oeis-a277220-log-balancedness/), a Lean-only formalization whose prior mathematical proof is credited in the project README and [PRIORITY.md](PRIORITY.md), [A12 — BosonSampling permanent algebra](formalizations/a12-bosonsampling-permanent/), and [A19 — Mahadev TCF Hadamard-decoding algebra](formalizations/a19-mahadev-hadamard-decoding/), a Lean-only algebraic formalization that does not solve official A19, and [B19 — scoped BCC/FCC lattice arithmetic](formalizations/b19-lattice-arithmetic/), which does not solve official B19, and [WOWII 434e — partial Lean package](formalizations/wowii-434e-partial-lean/), which does not solve the full conjecture.

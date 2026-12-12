@@ -5283,6 +5283,8 @@ theorem complex_log_one_sub_quadratic {w : ℂ} (hw : ‖w‖ < 1) :
   have hint_rhs : (∫ s in (0 : ℝ)..1, s * (‖w‖ ^ 2 / (1 - ‖w‖))) =
       ‖w‖ ^ 2 / (2 * (1 - ‖w‖)) := by
     rw [intervalIntegral.integral_mul_const, integral_id]
+    have hne1 : 1 - ‖w‖ ≠ 0 := by linarith
+    field_simp [hne1]
     ring
   exact hle.trans_eq hint_rhs
 
@@ -5386,8 +5388,9 @@ theorem complex_log_one_sub_cubic {w : ℂ} (hw : ‖w‖ < 1) :
   have hint_rhs : (∫ s in (0 : ℝ)..1, s ^ 2 * (‖w‖ ^ 3 / (1 - ‖w‖))) =
       ‖w‖ ^ 3 / (3 * (1 - ‖w‖)) := by
     rw [intervalIntegral.integral_mul_const, integral_pow]
+    have hne1 : 1 - ‖w‖ ≠ 0 := by linarith
+    field_simp [hne1]
     norm_num
-    ring
   exact hle.trans_eq hint_rhs
 
 /-- Full Lemma `lem:small-proj` (part 3) and rescaled cubic exponential expansion:
@@ -5629,9 +5632,9 @@ theorem centered_product_interpolation_bound {ι : Type*} [DecidableEq ι]
     convert htot using 1
     ring
   have hF''_cont : Continuous F'' := by
-    have hsum_cont : ∀ {α : Type*} [DecidableEq α] (T : Finset α) (f : α → ℝ → ℂ),
+    have hsum_cont : ∀ (T : Finset ι) (f : ι → ℝ → ℂ),
         (∀ x ∈ T, Continuous (f x)) → Continuous (fun θ => ∑ x ∈ T, f x θ) := by
-      intro α _ T f hf
+      intro T f hf
       induction T using Finset.induction_on with
       | empty => simpa using continuous_const
       | @insert x s hx ih =>
@@ -5781,8 +5784,10 @@ theorem centered_product_interpolation_bound {ι : Type*} [DecidableEq ι]
     exact mul_le_mul_of_nonneg_left (hF''_bound θ ⟨le_of_lt hθ.1, hθ.2⟩)
       (by linarith [hθ.2])
   have hint_rhs : (∫ θ in (0 : ℝ)..1, (1 - θ) * C) = (1 / 2 : ℝ) * C := by
+    have hid_int : IntervalIntegrable (fun x : ℝ => x) MeasureTheory.volume 0 1 :=
+      continuous_id.intervalIntegrable 0 1
     rw [intervalIntegral.integral_mul_const,
-      intervalIntegral.integral_sub intervalIntegrable_const (continuous_id.intervalIntegrable 0 1),
+      intervalIntegral.integral_sub intervalIntegrable_const hid_int,
       intervalIntegral.integral_const, integral_id]
     simp only [smul_eq_mul, sub_zero, one_mul]
     ring

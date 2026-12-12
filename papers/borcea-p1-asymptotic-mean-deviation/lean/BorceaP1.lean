@@ -6425,9 +6425,13 @@ theorem symmetric_multiaffine_polydisk_nonvanishing (c : ℕ → ℂ) (k : ℕ) 
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro A _
-    simp only [Polynomial.evalRingHom_apply, Polynomial.eval_mul, Polynomial.eval_C,
-      Finset.range_one, Finset.sum_singleton, add_zero, Nat.choose_zero_right, Nat.cast_one,
-      mul_one, pow_zero, mul_comm]
+    change Polynomial.eval (0 : ℂ)
+        (Polynomial.C (∏ j ∈ A, ℓ j) *
+          ∑ q ∈ Finset.range 1,
+            Polynomial.C (c (A.card + q) * (Nat.choose 0 q : ℂ)) * Polynomial.X ^ q) =
+      c A.card * ∏ j ∈ A, ℓ j
+    rw [Finset.sum_range_one, add_zero, Nat.choose_zero_right, Nat.cast_one, mul_one, pow_zero,
+      mul_one, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_C, mul_comm]
   rw [← hk_eval]
   exact hstep_all k le_rfl 0 (by simpa using hβ.le)
 

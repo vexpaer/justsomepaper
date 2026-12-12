@@ -13565,7 +13565,8 @@ theorem compact_smallA_params {m : ℕ} (hm : 0 < m) {r : ℝ} (hr0 : 0 ≤ r)
           linarith
   linarith
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 32768
+
 set_option maxHeartbeats 400000 in
 private lemma compact_smallA_branch1 {m : ℕ} (v : Fin m → ℂ) (r S R2 R : ℝ)
     (hr_pos : 0 < r) (hr_hi : r ≤ (10 : ℝ) ^ 20)
@@ -13726,12 +13727,11 @@ private lemma compact_smallA_branch1 {m : ℕ} (v : Fin m → ℂ) (r S R2 R : �
       have heq : ((10 : ℝ) ^ 27 * R2) * (2 / x ^ 2) = 32 * (10 : ℝ) ^ 191 / R2 := by
         dsimp [x]; field_simp [hR2_pos.ne']; ring
       rw [heq, div_le_iff₀ hR2_pos]
-      have h1 : (32 : ℝ) * (10 : ℝ) ^ 191 ≤ (1 / 1000 : ℝ) * (10 : ℝ) ^ 3393 := by
-        have h2 : (10 : ℝ) ^ 197 ≤ (10 : ℝ) ^ 3393 :=
-          pow_le_pow_right₀ (by norm_num) (by omega)
-        have h3 : (32 : ℝ) * (10 : ℝ) ^ 191 ≤ (1 / 1000 : ℝ) * (10 : ℝ) ^ 197 := by norm_num
-        nlinarith
-      nlinarith [hR2_gt]
+      calc (32 : ℝ) * (10 : ℝ) ^ 191
+          ≤ (1 / 1000 : ℝ) * (10 : ℝ) ^ 197 := by norm_num
+        _ ≤ (1 / 1000 : ℝ) * (10 : ℝ) ^ 3393 :=
+            mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) (by omega)) (by norm_num)
+        _ ≤ (1 / 1000 : ℝ) * R2 := mul_le_mul_of_nonneg_left hR2_gt.le (by norm_num)
     calc ‖Z‖ * ‖∫ t in b0..1, F t‖
         ≤ ‖Z‖ * (2 / x ^ 2) := mul_le_mul_of_nonneg_left (hint_tail.trans hexp_inv) (norm_nonneg _)
       _ ≤ ((10 : ℝ) ^ 27 * R2) * (2 / x ^ 2) := mul_le_mul_of_nonneg_right hZ_upper (by positivity)
@@ -13745,14 +13745,14 @@ private lemma compact_smallA_branch1 {m : ℕ} (v : Fin m → ℂ) (r S R2 R : �
     rw [heq]
     have htri := norm_add_le (Z * (∫ t in (0 : ℝ)..b0, F t) - 1) (Z * (∫ t in b0..1, F t))
     rw [norm_mul] at htri
+    change ‖Z * (∫ t in (0 : ℝ)..b0, F t) - 1‖ < (11 / 1000 : ℝ) at hmain
     linarith only [htri, hmain, htail]
   have h1_le : (1 : ℝ) ≤ ‖Z * I‖ + ‖Z * I - 1‖ := by
     have h := norm_le_norm_sub_add (1 : ℂ) (Z * I)
-    rw [norm_one, norm_sub_rev] at h
+    rw [norm_one, norm_sub_rev, add_comm] at h
     exact h
   linarith only [h1_le, hZI_le, hZI_diff]
 
-set_option maxRecDepth 8192 in
 set_option maxHeartbeats 400000 in
 private lemma compact_smallA_branch2_model_lower (z γ : ℂ) (U : ℝ)
     (hU_eq : U = (10 : ℝ) ^ 24)
@@ -13867,7 +13867,6 @@ private lemma compact_smallA_branch2_model_lower (z γ : ℂ) (U : ℝ)
     rw [h67]
     linarith
 
-set_option maxRecDepth 8192 in
 set_option maxHeartbeats 600000 in
 private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ)
     (hr_pos : 0 < r) (hr_hi : r ≤ (10 : ℝ) ^ 20)
@@ -13900,7 +13899,7 @@ private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ
     rw [div_lt_one hR_pos]
     have h1 : (10 : ℝ) ^ 24 < (10 : ℝ) ^ 1696 :=
       pow_lt_pow_right₀ (by norm_num) (by omega)
-    linarith
+    exact lt_of_lt_of_le h1 hR_ge
   have hz_re : 0 ≤ z.re := by
     dsimp [z]
     rw [Complex.div_ofReal_re]
@@ -13947,6 +13946,7 @@ private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ
       rw [hftc]
       dsimp [G]
       have hnn : 0 ≤ Real.exp (-a * 1 ^ 2) / (2 * a) := by positivity
+      simp only [neg_div]
       linarith only [hnn]
     have hmono : ‖∫ t in (U / R)..1, F t‖ ≤
         (R / U) * (Real.exp (-a * (U / R) ^ 2) / (2 * a)) := by
@@ -14025,11 +14025,12 @@ private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ
           mul_le_mul (div_le_div_of_nonneg_right hu.2 hR_pos.le) hr_hi hr_pos.le (by positivity)
         have h2 : (U / R) * (10 : ℝ) ^ 20 ≤ 1 / 2 := by
           rw [div_mul_eq_mul_div, div_le_iff₀ hR_pos]
-          have h3 : (10 : ℝ) ^ 45 ≤ (10 : ℝ) ^ 1696 :=
-            pow_le_pow_right₀ (by norm_num) (by omega)
-          have h4 : U * (10 : ℝ) ^ 20 ≤ (1 / 2 : ℝ) * (10 : ℝ) ^ 45 := by dsimp [U]; norm_num
-          nlinarith [hR_ge]
-        linarith
+          calc U * (10 : ℝ) ^ 20
+              ≤ (1 / 2 : ℝ) * (10 : ℝ) ^ 45 := by dsimp [U]; norm_num
+            _ ≤ (1 / 2 : ℝ) * (10 : ℝ) ^ 1696 :=
+                mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) (by omega)) (by norm_num)
+            _ ≤ (1 / 2 : ℝ) * R := mul_le_mul_of_nonneg_left hR_ge (by norm_num)
+        exact h1.trans h2
       let Eu : ℂ := ∑ k : Fin m, (Complex.log ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k) +
         ((u / R : ℝ) : ℂ) * v k + (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2)
       have hF_eq : F (u / R) = Mf u * Complex.exp Eu := by
@@ -14061,7 +14062,7 @@ private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ
             simp_rw [mul_pow]
             rw [← Finset.sum_div, ← Finset.mul_sum]
             dsimp [γ, Γ]
-            rw [Complex.ofReal_div, div_pow, ← Complex.ofReal_pow, hR_sq]
+            rw [Complex.ofReal_div, div_pow, ← Complex.ofReal_pow R 2, hR_sq]
             ring
           change (∑ k : Fin m, -((u / R : ℝ) : ℂ) * v k) -
               (∑ k : Fin m, (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2) + Eu =
@@ -14116,15 +14117,16 @@ private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ
           _ = (2 / 3 : ℝ) * r * U ^ 3 / R := by
               rw [div_pow, ← hR_sq]
               field_simp [hR_pos.ne']
-              ring
       have hEu_le1 : ‖Eu‖ ≤ 1 := by
         have h1 : (2 / 3 : ℝ) * r * U ^ 3 / R ≤ 1 := by
           rw [div_le_one hR_pos]
-          have h2 : (10 : ℝ) ^ 93 ≤ (10 : ℝ) ^ 1696 :=
-            pow_le_pow_right₀ (by norm_num) (by omega)
-          have h3 : (2 / 3 : ℝ) * (10 : ℝ) ^ 20 * U ^ 3 ≤ (10 : ℝ) ^ 93 := by
-            dsimp [U]; norm_num
-          nlinarith [hr_hi, hR_ge]
+          calc (2 / 3 : ℝ) * r * U ^ 3
+              ≤ (2 / 3 : ℝ) * (10 : ℝ) ^ 20 * U ^ 3 :=
+                mul_le_mul_of_nonneg_right
+                  (mul_le_mul_of_nonneg_left hr_hi (by norm_num)) (pow_nonneg hU_pos.le 3)
+            _ ≤ (10 : ℝ) ^ 93 := by dsimp [U]; norm_num
+            _ ≤ (10 : ℝ) ^ 1696 := pow_le_pow_right₀ (by norm_num) (by omega)
+            _ ≤ R := hR_ge
         exact hEu_le.trans h1
       have hMf_le1 : ‖Mf u‖ ≤ 1 := by
         dsimp [Mf]
@@ -14142,10 +14144,12 @@ private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ
         have h1 : Real.exp ‖Eu‖ ≤ Real.exp 1 := Real.exp_le_exp.mpr hEu_le1
         linarith [Real.exp_one_lt_d9]
       have hlip3 : ‖Complex.exp Eu - 1‖ ≤ 3 * ‖Eu‖ := by nlinarith [norm_nonneg Eu]
-      have hmul := mul_le_mul hMf_le1
-        (hlip3.trans (by linarith [hEu_le] : 3 * ‖Eu‖ ≤ 2 * r * U ^ 3 / R))
-        (norm_nonneg _) (by norm_num)
-      linarith
+      have h3Eu : 3 * ‖Eu‖ ≤ 2 * r * U ^ 3 / R := by
+        calc 3 * ‖Eu‖ ≤ 3 * ((2 / 3 : ℝ) * r * U ^ 3 / R) :=
+              mul_le_mul_of_nonneg_left hEu_le (by norm_num)
+          _ = 2 * r * U ^ 3 / R := by ring
+      have hmul := mul_le_mul hMf_le1 (hlip3.trans h3Eu) (norm_nonneg _) (by norm_num)
+      linarith only [hmul]
     calc ‖∫ u in (0 : ℝ)..U, (F (u / R) - Mf u)‖
         ≤ ∫ u in (0 : ℝ)..U, ‖F (u / R) - Mf u‖ :=
           intervalIntegral.norm_integral_le_integral_norm hU_pos.le
@@ -14167,11 +14171,23 @@ private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ
               rw [← pow_add, ← pow_add, show (20 : ℕ) + 96 + 1000 = 1116 by norm_num]
             have h1117 : (10 : ℝ) ^ 1117 = 10 * (10 : ℝ) ^ 1116 := by
               rw [show (1117 : ℕ) = 1 + 1116 by norm_num, pow_add, pow_one]
-            have hpos : (0 : ℝ) ≤ (10 : ℝ) ^ 1116 := pow_nonneg h10_pos.le 1116
-            rw [hU4, show 2 * (10 : ℝ) ^ 20 * (10 : ℝ) ^ 96 * (10 : ℝ) ^ 1000 =
-              2 * ((10 : ℝ) ^ 20 * (10 : ℝ) ^ 96 * (10 : ℝ) ^ 1000) by ring, hpow, h1117]
-            linarith
-          nlinarith [hr_hi, hR_ge]
+            calc 2 * (10 : ℝ) ^ 20 * U ^ 4 * (10 : ℝ) ^ 1000
+                = 2 * ((10 : ℝ) ^ 20 * (10 : ℝ) ^ 96 * (10 : ℝ) ^ 1000) := by
+                  rw [hU4, mul_assoc 2, mul_assoc 2]
+              _ = 2 * (10 : ℝ) ^ 1116 := by rw [hpow]
+              _ ≤ 10 * (10 : ℝ) ^ 1116 :=
+                  mul_le_mul_of_nonneg_right (by norm_num) (pow_nonneg h10_pos.le 1116)
+              _ = (10 : ℝ) ^ 1117 := h1117.symm
+          calc 2 * r * U ^ 4 * (10 : ℝ) ^ 1000
+              ≤ 2 * (10 : ℝ) ^ 20 * U ^ 4 * (10 : ℝ) ^ 1000 :=
+                mul_le_mul_of_nonneg_right
+                  (mul_le_mul_of_nonneg_right
+                    (mul_le_mul_of_nonneg_left hr_hi (by norm_num)) (pow_nonneg hU_pos.le 4))
+                  (pow_nonneg h10_pos.le 1000)
+            _ ≤ (10 : ℝ) ^ 1117 := h2
+            _ ≤ (10 : ℝ) ^ 1696 := h1
+            _ ≤ R := hR_ge
+            _ = 1 * R := (one_mul R).symm
   have hM_lower : (6 / (10 : ℝ) ^ 67) ≤ ‖∫ u in (0 : ℝ)..U, Mf u‖ :=
     compact_smallA_branch2_model_lower z γ U rfl hz_re hz_lt hγ_re hγ_norm
   have hI_split : I = (∫ t in (0 : ℝ)..(U / R), F t) + (∫ t in (U / R)..1, F t) :=
@@ -14187,19 +14203,34 @@ private lemma compact_smallA_branch2 {m : ℕ} (v : Fin m → ℂ) (r R2 R : ℝ
       ((R : ℂ) * (∫ t in (0 : ℝ)..(U / R), F t) - ∫ u in (0 : ℝ)..U, Mf u)
       ((R : ℂ) * (∫ t in (U / R)..1, F t))
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri
-    linarith only [htri, hcomp_main, htail_R]
+    calc ‖((R : ℂ) * (∫ t in (0 : ℝ)..(U / R), F t) - ∫ u in (0 : ℝ)..U, Mf u) +
+            (R : ℂ) * (∫ t in (U / R)..1, F t)‖
+        ≤ ‖(R : ℂ) * (∫ t in (0 : ℝ)..(U / R), F t) - ∫ u in (0 : ℝ)..U, Mf u‖ +
+            R * ‖∫ t in (U / R)..1, F t‖ := htri
+      _ ≤ 1 / (10 : ℝ) ^ 1000 + 1 / (10 : ℝ) ^ 1000 := add_le_add hcomp_main htail_R
+      _ = 2 / (10 : ℝ) ^ 1000 := by rw [← add_div]; norm_num
   have hRI_lower : (6 / (10 : ℝ) ^ 67) ≤ R * ‖I‖ + 2 / (10 : ℝ) ^ 1000 := by
     have h := norm_le_norm_sub_add (∫ u in (0 : ℝ)..U, Mf u) ((R : ℂ) * I)
     rw [norm_sub_rev, norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at h
-    linarith only [h, hM_lower, hRI_diff]
+    calc (6 / (10 : ℝ) ^ 67)
+        ≤ ‖∫ u in (0 : ℝ)..U, Mf u‖ := hM_lower
+      _ ≤ ‖(R : ℂ) * I - ∫ u in (0 : ℝ)..U, Mf u‖ + R * ‖I‖ := h
+      _ ≤ 2 / (10 : ℝ) ^ 1000 + R * ‖I‖ := add_le_add_right hRI_diff _
+      _ = R * ‖I‖ + 2 / (10 : ℝ) ^ 1000 := add_comm _ _
   have h1000 : (3 / (10 : ℝ) ^ 1000) < (6 / (10 : ℝ) ^ 67) := by
     rw [div_lt_div_iff₀ (pow_pos h10_pos 1000) (pow_pos h10_pos 67)]
     have h1 : (10 : ℝ) ^ 67 < (10 : ℝ) ^ 1000 :=
       pow_lt_pow_right₀ (by norm_num) (by omega)
-    nlinarith only [h1, pow_pos h10_pos 67]
-  linarith only [hRI_lower, hRI_le, h1000]
+    calc (3 : ℝ) * (10 : ℝ) ^ 67
+        < 3 * (10 : ℝ) ^ 1000 := mul_lt_mul_of_pos_left h1 (by norm_num)
+      _ ≤ 6 * (10 : ℝ) ^ 1000 :=
+          mul_le_mul_of_nonneg_right (by norm_num) (pow_nonneg h10_pos.le 1000)
+  have hsum : R * ‖I‖ + 2 / (10 : ℝ) ^ 1000 ≤ 3 / (10 : ℝ) ^ 1000 := by
+    calc R * ‖I‖ + 2 / (10 : ℝ) ^ 1000
+        ≤ 1 / (10 : ℝ) ^ 1000 + 2 / (10 : ℝ) ^ 1000 := add_le_add_right hRI_le _
+      _ = 3 / (10 : ℝ) ^ 1000 := by rw [← add_div]; norm_num
+  exact not_lt_of_ge (hRI_lower.trans hsum) h1000
 
-set_option maxRecDepth 8192 in
 set_option maxHeartbeats 400000 in
 /-- **Paper Lemma `lem:compact-smallA` (Unconditional Small Mean Projection on Compact Range)**:
     No `NormalizedCounterexample m` with `m ≥ 10^{3400}` and `1/2000 ≤ r₁ ≤ 10^{20}` can
@@ -14268,7 +14299,7 @@ theorem compact_smallA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         rw [← pow_mul, show (1696 : ℕ) * 2 = 3392 by norm_num]
       have h2 : (10 : ℝ) ^ 3392 ≤ (10 : ℝ) ^ 3393 :=
         pow_le_pow_right₀ (by norm_num) (by omega)
-      linarith
+      exact h1.trans_le (h2.trans hR2_gt.le)
     calc (10 : ℝ) ^ 1696 = Real.sqrt (((10 : ℝ) ^ 1696) ^ 2) :=
           (Real.sqrt_sq (pow_nonneg h10_pos.le 1696)).symm
       _ ≤ Real.sqrt R2 := Real.sqrt_le_sqrt hsq

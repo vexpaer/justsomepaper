@@ -3,6 +3,8 @@
 **Author:** Ximing Wang  
 **Status:** Lean-only scoped formalization. Mathematical priority is not claimed. The exact auxiliary package is a **provisional first Lean formalization** based on targeted public code searches; this is not a Lean proof or disproof of TxGraffiti Conjecture 3 itself.
 
+**Release:** [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/txgraffiti-conjecture-3-auxiliary-bounds-v1.0.0) · **CI:** [Lean verification](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-3-auxiliary-lean.yml) — [runs #1–#3 passed](https://github.com/vexpaer/justsomepaper/actions/runs/49019990028).
+
 ## Scope
 
 This project formalizes a collection of auxiliary results for finite simple graphs:

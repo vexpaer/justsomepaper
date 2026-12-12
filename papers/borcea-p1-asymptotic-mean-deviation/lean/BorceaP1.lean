@@ -11314,7 +11314,7 @@ private theorem exists_monic_prod_of_natDegree :
     refine ⟨Fin.elim0, ?_⟩
     rw [Finset.univ_eq_empty, Finset.prod_empty]
     have hc : q.coeff 0 = 1 := by
-      rw [← hdeg, ← Polynomial.coeff_natDegree, hmon.leadingCoeff]
+      rw [← hdeg, Polynomial.coeff_natDegree, hmon.leadingCoeff]
     rw [Polynomial.eq_C_of_natDegree_eq_zero hdeg, hc, map_one]
   | m + 1, q, hmon, hdeg => by
     have hdeg_ne : q.degree ≠ 0 := by
@@ -11374,7 +11374,7 @@ private lemma continuous_coeff_mul {α : Type*} [TopologicalSpace α]
     (hq : ∀ k : ℕ, Continuous (fun x => (q x).coeff k)) (k : ℕ) :
     Continuous (fun x => (p x * q x).coeff k) := by
   simp_rw [Polynomial.coeff_mul]
-  exact continuous_sum_finset _ (fun ab x => (p x).coeff ab.1 * (q x).coeff ab.2)
+  exact continuous_sum_finset _ (fun (ab : ℕ × ℕ) x => (p x).coeff ab.1 * (q x).coeff ab.2)
     fun ab _ => (hp ab.1).mul (hq ab.2)
 
 private lemma continuous_coeff_prod {α ι : Type*} [TopologicalSpace α] [DecidableEq ι]
@@ -11398,6 +11398,7 @@ private lemma continuous_coeff_prod {α ι : Type*} [TopologicalSpace α] [Decid
     If `a` is separated from `m ≥ 1` roots `z₁, …, zₘ ∈ closedBall b R` by
     `(m + 2) * R < m * ‖a - b‖`, then `(X - a) ∏ (X - z_j)` has a critical point `ζ`
     inside the Walsh disk `‖(m + 1) * ζ - m * a - b‖ ≤ R`. -/
+set_option maxHeartbeats 800000 in
 theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
     (a b : ℂ) (z : Fin m → ℂ) (R : ℝ)
     (hR : 0 ≤ R) (hz : ∀ j : Fin m, ‖z j - b‖ ≤ R)

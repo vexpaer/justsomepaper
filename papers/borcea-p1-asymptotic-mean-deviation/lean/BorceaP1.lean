@@ -10893,13 +10893,24 @@ private theorem charpoly_unitary_conj {m : ℕ} (M Q : Matrix (Fin m) (Fin m) �
       · simp [h]
   have hcm : Matrix.charmatrix (Qᴴ * M * Q) =
       (Qᴴ.map Polynomial.C) * Matrix.charmatrix M * (Q.map Polynomial.C) := by
-    have h1 : (Qᴴ.map Polynomial.C) * (Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ))) *
-        (Q.map Polynomial.C) = Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ)) := by
+    have hcm_def : ∀ N : Matrix (Fin m) (Fin m) ℂ,
+        Matrix.charmatrix N =
+          (Polynomial.X : Polynomial ℂ) • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ)) -
+            N.map Polynomial.C := fun N =>
+      Matrix.ext fun i j => by
+        by_cases h : i = j
+        · subst h
+          simp [Matrix.charmatrix]
+        · simp [Matrix.charmatrix, h]
+    have h1 : (Qᴴ.map Polynomial.C) *
+        ((Polynomial.X : Polynomial ℂ) • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ))) *
+        (Q.map Polynomial.C) =
+        (Polynomial.X : Polynomial ℂ) • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ)) := by
       rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hQ1C]
     have h2 : (Qᴴ.map Polynomial.C) * (M.map Polynomial.C) * (Q.map Polynomial.C) =
         (Qᴴ * M * Q).map Polynomial.C := by
       rw [← Matrix.map_mul, ← Matrix.map_mul]
-    simp only [Matrix.charmatrix, Matrix.mul_sub, Matrix.sub_mul, h1, h2]
+    rw [hcm_def (Qᴴ * M * Q), hcm_def M, Matrix.mul_sub, Matrix.sub_mul, h1, h2]
   change (Matrix.charmatrix (Qᴴ * M * Q)).det = (Matrix.charmatrix M).det
   have hQdet : (Qᴴ.map Polynomial.C).det * (Q.map Polynomial.C).det = 1 := by
     rw [← Matrix.det_mul, hQ1C, Matrix.det_one]

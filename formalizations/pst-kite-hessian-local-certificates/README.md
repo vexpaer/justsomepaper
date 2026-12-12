@@ -48,3 +48,8 @@ python3 verify_kite_vortex.py
 - verify_kite_vortex.py — original independent numerical/algebraic verifier.
 
 Release v1.0.0 is published by the existing Roberts kite workflow after this package's Lean CI succeeds. It is a Lean-only artifact release and does not claim first mathematical proof or a complete stability classification.
+
+## Published release and CI
+
+- [Lean CI run #49037657113](https://github.com/vexpaer/justsomepaper/actions/runs/49037657113) — successful Lean build, 37-declaration axiom audit, and Python verifier replay.
+- [Release v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/pst-kite-hessian-local-certificates-v1.0.0) — original PDF, TeX, Lean bundle, verifier, and repository snapshot.

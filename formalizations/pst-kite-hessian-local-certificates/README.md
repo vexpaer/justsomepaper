@@ -47,4 +47,4 @@ python3 verify_kite_vortex.py
 - source/round68_kite_vortex_lean_bundle.zip — original Lean source bundle.
 - verify_kite_vortex.py — original independent numerical/algebraic verifier.
 
-Release v1.0.0 is a Lean-only artifact release. It does not claim first mathematical proof or a complete stability classification.
+Release v1.0.0 is published by the existing Roberts kite workflow after this package's Lean CI succeeds. It is a Lean-only artifact release and does not claim first mathematical proof or a complete stability classification.

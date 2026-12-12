@@ -1,4 +1,4 @@
-name: PST kite Hessian local certificates — Lean CI and release
+name: PST kite Hessian local certificates — Lean CI
 on:
   push:
     branches: [main]
@@ -75,29 +75,3 @@ jobs:
           name: pst-kite-hessian-local-certificates-lean-audit
           path: ${{ runner.temp }}/round68/KiteVortex/lean-axioms.txt
           if-no-files-found: warn
-
-  release:
-    needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - name: Publish scoped Lean artifact after successful replay
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          tag='pst-kite-hessian-local-certificates-v1.0.0'
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release $tag already exists; leaving it unchanged."
-          else
-            gh release create "$tag" --target "$GITHUB_SHA" \
-              --title 'PST three-equal-vorticity kite — scoped Lean formalization v1.0.0' \
-              --notes 'Lean-only formalization of the exact 8x8 augmented-Hessian reflection-block reduction and eight local interval certificates. Mathematical priority is not claimed: the same Γ=(1,1,1,m) kite family is already treated in papers/roberts-kite-four-vortex-stability/. This release does not prove global stability across all eight arcs; see the project README for scope limits.' \
-              formalizations/pst-kite-hessian-local-certificates/paper/round68_kite_vortex.pdf \
-              formalizations/pst-kite-hessian-local-certificates/paper/round68_kite_vortex.tex \
-              formalizations/pst-kite-hessian-local-certificates/source/round68_kite_vortex_lean_bundle.zip \
-              formalizations/pst-kite-hessian-local-certificates/verify_kite_vortex.py
-          fi

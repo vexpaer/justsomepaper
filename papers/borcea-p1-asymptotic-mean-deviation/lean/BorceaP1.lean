@@ -9581,10 +9581,10 @@ theorem lem_chord_gamma_lower {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 ≤ r)
       S - 4 * (1 + r) * A ≤ (Γ / (m : ℂ)).re := by
   have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
   have hA_eq : ((∑ k : Fin m, v k) / (m : ℂ)).re = (∑ k : Fin m, (v k).re) / (m : ℝ) := by
-    rw [Complex.div_ofReal_re, Complex.re_sum]
+    rw [show (m : ℂ) = ((m : ℝ) : ℂ) by simp, Complex.div_ofReal_re, Complex.re_sum]
   have hΓ_eq : ((∑ k : Fin m, (v k) ^ 2) / (m : ℂ)).re =
       (∑ k : Fin m, ((v k).re ^ 2 - (v k).im ^ 2)) / (m : ℝ) := by
-    rw [Complex.div_ofReal_re, Complex.re_sum]
+    rw [show (m : ℂ) = ((m : ℝ) : ℂ) by simp, Complex.div_ofReal_re, Complex.re_sum]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
     simp [sq, Complex.mul_re]
@@ -9657,8 +9657,7 @@ theorem lem_chord_gamma_lower {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 ≤ r)
   refine ⟨?_, ?_, ?_⟩
   · simpa [hA_eq] using hA_nonneg
   · simpa [hA_eq] using him_sum
-  · dsimp only
-    rw [hA_eq, hΓ_eq]
+  · rw [hA_eq, hΓ_eq]
     linarith
 
 /-- Section 5 good/bad index split (`d_k ≥ √r` vs `d_k < √r`):
@@ -9708,8 +9707,7 @@ theorem large_offset_good_bad_split {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10 ^
     linarith
   have hunion : good ∪ bad = Finset.univ := by
     ext k
-    simp only [good, bad, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact iff_true.mpr (le_or_gt (Real.sqrt r) (d k))
+    simp [good, bad, le_or_gt]
   have hcard_sum : good.card + k₀ = m := by
     have h := Finset.card_union_of_disjoint hdisj
     rw [hunion, Finset.card_univ, Fintype.card_fin] at h
@@ -9753,7 +9751,8 @@ theorem large_offset_good_bad_split {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10 ^
       have : (Real.sqrt r)⁻¹ < 1 := by
         rw [inv_lt_one_iff₀]; right; linarith
       linarith
-    field_simp [hrmsr_pos.ne', hsr_pos.ne', h1]
+    have hsr1 : Real.sqrt r - 1 ≠ 0 := by linarith
+    field_simp [hrmsr_pos.ne', hsr_pos.ne', h1, hsr1]
     nlinarith [hsr_sq]
   have hinv_le : (1 - (Real.sqrt r)⁻¹)⁻¹ ≤ 1 + η := by
     have h1 : 0 < 1 - (Real.sqrt r)⁻¹ := by
@@ -9767,7 +9766,7 @@ theorem large_offset_good_bad_split {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10 ^
         1 + (Real.sqrt r - 2) / r := by
       field_simp [hsr_pos.ne', hr_pos.ne']
       nlinarith [hsr_sq]
-    rw [hprod]
+    rw [mul_comm, hprod]
     have hnn : 0 ≤ (Real.sqrt r - 2) / r := div_nonneg (by linarith) hr_pos.le
     linarith
   -- 3. `m⁻¹ ∑_bad ‖v_k‖ ≤ (1 - (√r)⁻¹)⁻¹`
@@ -9808,7 +9807,8 @@ theorem large_offset_good_bad_split {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10 ^
       rw [norm_div, Complex.norm_natCast]
       exact le_trans (div_le_div_of_nonneg_right (norm_sum_le _ _) hm_pos.le) hgood_L
     have h2 : ‖((k₀ : ℝ) / (m : ℝ) : ℂ)‖ ≤ (Real.sqrt r)⁻¹ := by
-      rw [Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+      rw [norm_div, Complex.norm_real, Complex.norm_real,
+        Real.norm_of_nonneg (Nat.cast_nonneg k₀), Real.norm_of_nonneg hm_pos.le]
       have hsr_le : Real.sqrt r ≤ r - Real.sqrt r := by nlinarith
       exact le_trans hk0_m (inv_anti₀ hsr_pos hsr_le)
     have hη_eq : η = (Real.sqrt r)⁻¹ + (Real.sqrt r)⁻¹ := by
@@ -9938,8 +9938,7 @@ theorem large_offset_product_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10
     intro k _ h1 h2; linarith
   have hunion : good ∪ bad = Finset.univ := by
     ext k
-    simp only [good, bad, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact iff_true.mpr (le_or_gt (Real.sqrt r) (d k))
+    simp [good, bad, le_or_gt]
   have hcard_sum : good.card + bad.card = m := by
     have h := Finset.card_union_of_disjoint hdisj
     rw [hunion, Finset.card_univ, Fintype.card_fin] at h
@@ -9966,8 +9965,9 @@ theorem large_offset_product_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10
         _ ≤ Real.exp (-t * (1 - ‖(1 : ℂ) - v k‖)) := Real.add_one_le_exp _
     rw [norm_prod]
     calc ∏ k ∈ good, ‖(1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k‖
-        ≤ ∏ k ∈ good, Real.exp (-t * (1 - ‖(1 : ℂ) - v k‖)) :=
-          Finset.prod_le_prod (fun _ _ => norm_nonneg _) hfac
+        ≤ ∏ k ∈ good, Real.exp (-t * (1 - ‖(1 : ℂ) - v k‖)) := by
+          gcongr with k hk
+          exact hfac k hk
       _ = Real.exp (∑ k ∈ good, -t * (1 - ‖(1 : ℂ) - v k‖)) := (Real.exp_sum _ _).symm
       _ ≤ Real.exp (-(1 - η) * u) := by
           apply Real.exp_le_exp.mpr
@@ -9981,7 +9981,6 @@ theorem large_offset_product_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10
             rw [hcm]
             dsimp [t]
             field_simp [hm_pos.ne']
-            ring
           rw [hsum_eq]
           have hsr_le : Real.sqrt r ≤ r - Real.sqrt r := by nlinarith
           have hk0_le : (bad.card : ℝ) / (m : ℝ) ≤ (Real.sqrt r)⁻¹ :=
@@ -9994,7 +9993,7 @@ theorem large_offset_product_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10
     rw [norm_prod]
     calc ∏ k ∈ bad, ‖(1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k‖
         ≤ ∏ _k ∈ bad, (1 + β * u) := by
-          refine Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun k _ => ?_
+          gcongr with k _
           have h1 : ‖(1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k‖ ≤
               1 + ‖((u : ℂ) / (m : ℂ)) * v k‖ := by
             simpa [norm_one] using norm_sub_le (1 : ℂ) (((u : ℂ) / (m : ℂ)) * v k)
@@ -10017,7 +10016,7 @@ theorem large_offset_product_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10
   rw [hprod_split, norm_mul]
   have h1βu_pos : 0 < 1 + β * u := by positivity
   have hpow_exp : (1 + β * u) ^ bad.card = Real.exp ((bad.card : ℝ) * Real.log (1 + β * u)) := by
-    rw [mul_comm, Real.exp_mul, Real.exp_log h1βu_pos, Real.rpow_natCast]
+    rw [Real.exp_nat_mul, Real.exp_log h1βu_pos]
   calc ‖∏ k ∈ good, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)‖ *
         ‖∏ k ∈ bad, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)‖
       ≤ Real.exp (-(1 - η) * u) * (1 + β * u) ^ bad.card :=
@@ -10083,8 +10082,7 @@ theorem large_offset_small_A_params {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10 ^
     rw [Finset.disjoint_filter]; intro k _ h1 h2; linarith
   have hunion : good ∪ bad = Finset.univ := by
     ext k
-    simp only [good, bad, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact iff_true.mpr (le_or_gt (Real.sqrt r) (d k))
+    simp [good, bad, le_or_gt]
   have hη_le : η ≤ 2 / 10 ^ 10 := by
     dsimp [η]
     rw [div_le_div_iff₀ hsr_pos (by norm_num)]
@@ -10155,12 +10153,12 @@ theorem large_offset_small_A_params {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10 ^
   have hQ_gt : (97 / 100 : ℝ) * β < Q := by
     dsimp [Q, β]
     have h := div_lt_div_of_pos_right hS_gt hm_pos
-    linarith
+    rwa [mul_div_assoc] at h
   have hQ_le : Q ≤ (1001 / 1000 : ℝ) * β := by
     dsimp [Q, β]
     have h1 : S ≤ (1001 / 1000 : ℝ) * r := by linarith
     have h2 := div_le_div_of_nonneg_right h1 hm_pos.le
-    linarith
+    rwa [mul_div_assoc] at h2
   -- Chord lower bound via `lem_chord_gamma_lower`
   have hv_le_r : ∀ k : Fin m, ‖v k‖ ≤ r := fun k => by
     rw [hv_norm k, div_le_iff₀ (by linarith [hd k])]
@@ -10357,55 +10355,55 @@ theorem thm_large_small_scale_closure {G P₀ P₀' E : ℝ → ℂ} {p γ : ℂ
       have hsq : (900 : ℝ) ^ 2 ≤ (Real.sqrt Q * U₁) ^ 2 := by
         rw [mul_pow, hsQ_sq]
         have h1 : (97 / 100 : ℝ) * (β * U₁) * U₁ < Q * U₁ ^ 2 := by
-          have : (97 / 100 : ℝ) * β * U₁ ^ 2 < Q * U₁ ^ 2 :=
+          have hlt : (97 / 100 : ℝ) * β * U₁ ^ 2 < Q * U₁ ^ 2 :=
             mul_lt_mul_of_pos_right hQ_gt (sq_pos_of_pos hU₁_pos)
-          linarith
+          linarith only [hlt]
         rw [hβU₁] at h1
-        nlinarith
-      nlinarith [mul_nonneg hsQ_pos.le hU₁_pos.le]
+        linarith only [h1, hU₁_ge]
+      nlinarith only [hsq, mul_nonneg hsQ_pos.le hU₁_pos.le]
     by_cases hz : 10 * Real.sqrt Q ≤ ‖p‖
     · -- Branch 2: `‖z‖ ≥ 10`
-      have hp_pos : 0 < ‖p‖ := by linarith
+      have hp_pos : 0 < ‖p‖ := by linarith only [hz, hsQ_pos]
       have hp_ne : p ≠ 0 := norm_pos_iff.mp hp_pos
       have hb2 := small_scale_branch2_large_z_numeric hU₁_pos.le hQ_pos hp_ne hG0 hP0
         hGderiv hPderiv hGcont1 hPcont hP'cont hPbound hP'bound (hGquad hA)
       set x : ℝ := Real.sqrt Q * U₁
+      have hx_pos : 0 < x := by linarith only [hsQU_ge]
       have hx2 : Q * U₁ ^ 2 = x ^ 2 := by dsimp [x]; rw [mul_pow, hsQ_sq]
       have hexp_x : Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) ≤ 1 / ((47 / 100 : ℝ) * x ^ 2) := by
         have harg : -(47 / 100 : ℝ) * Q * U₁ ^ 2 = -((47 / 100 : ℝ) * x ^ 2) := by
           rw [mul_assoc, hx2]; ring
         rw [harg, Real.exp_neg, one_div]
-        have hpos : 0 < (47 / 100 : ℝ) * x ^ 2 := by nlinarith
-        exact inv_anti₀ hpos (by linarith [Real.add_one_le_exp ((47 / 100 : ℝ) * x ^ 2)])
+        have hpos : 0 < (47 / 100 : ℝ) * x ^ 2 := by positivity
+        exact inv_anti₀ hpos (by linarith only [Real.add_one_le_exp ((47 / 100 : ℝ) * x ^ 2)])
       have hterm1 : Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) ≤ 1 / 1000 := by
         refine le_trans hexp_x ?_
-        rw [div_le_iff₀ (by nlinarith : (0 : ℝ) < (47 / 100 : ℝ) * x ^ 2)]
-        nlinarith
+        rw [div_le_iff₀ (by positivity : (0 : ℝ) < (47 / 100 : ℝ) * x ^ 2)]
+        nlinarith only [hsQU_ge]
       have hterm2 : (1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) / ‖p‖ ≤
           1 / 100 := by
         have h1 : (1002 / 1000 : ℝ) * Q * U₁ / ‖p‖ ≤ (1002 / 10000 : ℝ) * x := by
           rw [div_le_iff₀ hp_pos]
           have hQx : Q * U₁ = Real.sqrt Q * x := by
-            dsimp [x]; nlinarith [hsQ_sq]
+            dsimp [x]; rw [← mul_assoc, ← sq, hsQ_sq]
           rw [mul_assoc, hQx]
-          nlinarith
+          nlinarith only [hz, hsQU_ge]
         have h2 : (1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) / ‖p‖ =
             ((1002 / 1000 : ℝ) * Q * U₁ / ‖p‖) * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) := by
           ring
         rw [h2]
         calc ((1002 / 1000 : ℝ) * Q * U₁ / ‖p‖) * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2)
             ≤ ((1002 / 10000 : ℝ) * x) * (1 / ((47 / 100 : ℝ) * x ^ 2)) :=
-              mul_le_mul h1 hexp_x (Real.exp_pos _).le (by nlinarith)
+              mul_le_mul h1 hexp_x (Real.exp_pos _).le (by positivity)
           _ = (1002 / 4700 : ℝ) / x := by
-              have hx_ne : x ≠ 0 := by linarith
-              field_simp [hx_ne]
+              field_simp [hx_pos.ne']
               ring
           _ ≤ 1 / 100 := by
-              rw [div_le_iff₀ (by linarith : 0 < x)]
-              linarith
+              rw [div_le_iff₀ hx_pos]
+              linarith only [hsQU_ge]
       have hterm3 : (27 / 10 : ℝ) * Real.sqrt Q / ‖p‖ ≤ 27 / 100 := by
         rw [div_le_iff₀ hp_pos]
-        linarith
+        linarith only [hz]
       have hsplit_div : ((1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) +
             (27 / 10 : ℝ) * Real.sqrt Q) / ‖p‖ =
           (1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) / ‖p‖ +
@@ -10415,10 +10413,10 @@ theorem thm_large_small_scale_closure {G P₀ P₀' E : ℝ → ℂ} {p γ : ℂ
         have h := norm_sub_le (p * (∫ u in (0 : ℝ)..U₁, G u)) (p * (∫ u in (0 : ℝ)..U₁, G u) - 1)
         have heq : p * (∫ u in (0 : ℝ)..U₁, G u) - (p * (∫ u in (0 : ℝ)..U₁, G u) - 1) = 1 := by ring
         rw [heq, norm_one, norm_mul] at h
-        linarith
+        linarith only [h]
       have hpJ : ‖p‖ * ‖∫ u in (0 : ℝ)..U₁, G u‖ ≤ 3 * (2 / 10 ^ 10) := by
-        nlinarith [norm_nonneg (∫ u in (0 : ℝ)..U₁, G u)]
-      linarith
+        nlinarith only [hp_lt3, hmain_small, norm_nonneg (∫ u in (0 : ℝ)..U₁, G u)]
+      linarith only [hb2, hterm1, hterm2, hterm3, htri, hpJ]
     · -- Branch 3: `‖z‖ < 10`
       push Not at hz
       have h6U : 6 / Real.sqrt Q ≤ U₁ := by
@@ -10460,7 +10458,7 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) �
     have h1 : (1 / 10 ^ 12 : ℝ) * (m : ℝ) < r := (lt_div_iff₀ hm_pos_r).mp hβ_gt
     have h2 : (10 : ℝ) ^ 3388 ≤ (1 / 10 ^ 12 : ℝ) * (m : ℝ) := by
       rw [one_div, inv_mul_eq_div, le_div_iff₀ (by positivity : (0 : ℝ) < 10 ^ 12)]
-      calc (10 : ℝ) ^ 3388 * (10 : ℝ) ^ 12 = (10 : ℝ) ^ 3400 := by rw [← pow_add]
+      calc (10 : ℝ) ^ 3388 * (10 : ℝ) ^ 12 = (10 : ℝ) ^ 3400 := (pow_add (10 : ℝ) 3388 12).symm
         _ ≤ (m : ℝ) := hm_ge
     exact le_of_lt (lt_of_le_of_lt h2 h1)
   have hr20 : (10 ^ 20 : ℝ) ≤ r := le_trans (ten_pow_le_ten_pow (by omega)) hr_ge_3388
@@ -10533,11 +10531,11 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) �
       have hdj_pos : 0 < d j := lt_trans zero_lt_one (hd j)
       have h1 : r / d j ≤ Real.sqrt r := by
         rw [div_le_iff₀ hdj_pos]
-        nlinarith [hsr_sq]
+        nlinarith only [hdj, hsr_sq, hsr_pos]
       calc r / d j / (m : ℝ)
           ≤ Real.sqrt r / (m : ℝ) := div_le_div_of_nonneg_right h1 hm_pos_r.le
         _ = β / Real.sqrt r := by
-            dsimp [β]; field_simp [hsr_pos.ne', hm_pos_r.ne']; nlinarith [hsr_sq]
+            dsimp [β]; field_simp [hsr_pos.ne', hm_pos_r.ne']; linarith only [hsr_sq]
         _ ≤ 1 / Real.sqrt r := div_le_div_of_nonneg_right (by linarith) hsr_pos.le
         _ ≤ 1 / 10 ^ 90 := div_le_div_of_nonneg_left (by norm_num) (by positivity) hsr_ge
     calc U * ‖g j‖ ≤ (10 ^ 17 : ℝ) * (1 / 10 ^ 90) :=
@@ -10561,7 +10559,7 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) �
     rw [norm_div, Complex.norm_natCast, hv_norm]
     have h1 : r / d (e_bad.symm j).1 ≤ r := by
       rw [div_le_iff₀ (lt_trans zero_lt_one (hd (e_bad.symm j).1))]
-      nlinarith [hd (e_bad.symm j).1]
+      nlinarith only [hd (e_bad.symm j).1, hr_pos]
     exact div_le_div_of_nonneg_right h1 hm_pos_r.le
   have hηU : η * U ≤ 1 / 2 := by
     calc η * U ≤ (2 / 10 ^ 90) * (10 ^ 17 : ℝ) :=
@@ -10598,8 +10596,7 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) �
       rw [Finset.disjoint_filter]; intro j _ h1 h2; linarith
     have hunion : good ∪ bad = Finset.univ := by
       ext j
-      simp only [good, bad, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-      exact iff_true.mpr (le_or_gt (Real.sqrt r) (d j))
+      simp [good, bad, le_or_gt]
     have hgood_eq : (∏ j ∈ good, ((1 : ℂ) - (u : ℂ) * g j)) =
         ∏ j ∈ good, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v j) := by
       refine Finset.prod_congr rfl fun j _ => ?_; dsimp [g]; ring
@@ -10676,7 +10673,7 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) �
           linarith
         rw [lt_div_iff₀ (by positivity)]
         have hnum : (1 / 10 ^ 27 : ℝ) * (32 * (2 * 10 ^ 12 : ℝ) ^ 2) < 1 := by norm_num
-        nlinarith
+        nlinarith only [hsq, hnum]
     have hsum_lhs :
         ‖∫ u in (0 : ℝ)..(m : ℝ), ∏ j : Fin m, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v j)‖ +
           (4 * U * (η * U + U ^ 2 * C₂) +

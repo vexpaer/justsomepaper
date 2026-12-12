@@ -24,7 +24,7 @@
     "P": 157,
     "D": 54,
     "T": 11,
-    "Pending": 2
+    "Pending": 3
   },
   "projects": {
     "papers/refined-bmv-53-63-all-dimensions": {
@@ -7536,6 +7536,29 @@
       ],
       "assessment_date": "2026-12-12",
       "assessment_scope": "Pending O.W.L. assessment. Mathematical priority and Lean priority are each marked 🟡 provisional first; the quadratic bound is necessary in general, with exact threshold established through n = 10."
+    },
+    "formalizations/two-stars-super-edge-magic": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Mathematical result not first: Ivančo–Lučkaničová (2002), Theorem 3, proves the exact two-star super-edge-magic iff; Figueroa-Centeno et al. (2005), Theorem 5, proves the deficiency formula and hence the equal-star case. Lean priority 🟡 provisional first equivalent complete formalization; targeted exact-identifier GitHub searches found no matching artifact. Google's formal-papers star-plus-isolates formalization is related but non-equivalent. No O.W.L. score assigned.",
+      "evidence": [
+        "https://doi.org/10.55937/sut/1057898710",
+        "https://projecteuclid.org/journals/sut-journal-of-mathematics/volume-38/issue-2/On-edgemagic-disconnected-graphs/10.55937/sut/1057898710.pdf",
+        "https://combinatorialpress.com/article/jcmcc/Volume%20055/vol-055-paper%202.pdf",
+        "https://github.com/google-deepmind/formal-papers-2023/blob/main/arxiv/2306.15986/Papers/arxiv_2306_15986/StarsSuper.lean",
+        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/two-stars-super-edge-magic",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/two-stars-super-edge-magic-lean.yml"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Pending O.W.L. assessment. The Lean package covers the all-m,n iff characterization and μ_s(2K_{1,n})=1. Mathematical priority is not first; Lean priority remains provisional. Repository CI replay pending."
     }
   }
 }

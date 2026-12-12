@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**231 research paper directories · 47 independent formalizations · 278 indexed projects**
+**231 research paper directories · 48 independent formalizations · 279 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 157 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 54 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 2 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 3 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -393,7 +393,8 @@ Prior mathematical results and scoped Lean-only packages with independently deve
 
 | Formalization | Prior mathematics / Lean priority | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
-| [WOWII Conjecture 434e — partial independent-domination bounds](formalizations/wowii-434e-partial-lean/) | Mathematics: priority unresolved; a prior preprint claims a full proof but remains unchecked. 🟡 Provisional first Lean formalization of this exact partial package; the full conjecture remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/wowii-434e-partial-lean-v1.0.0) | [CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/48974899988) | 🥚 Pending |
+| [Two disjoint stars — super edge-magic classification](formalizations/two-stars-super-edge-magic/) | Not first mathematically: Ivančo–Lučkaničová (2002), Theorem 3; Figueroa-Centeno et al. (2005), Theorem 5. 🟡 Provisional first equivalent complete Lean formalization; related DeepMind star-plus-isolates formalization is non-equivalent. | [CI-gated v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/two-stars-super-edge-magic-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/two-stars-super-edge-magic-lean.yml) — supplied Lean 4.36.0 build 12/12; repository replay pending | 🥚 Pending |
+| [WOWII Conjecture 434e — partial independent-domination bounds](formalizations/wowii-434e-partial-lean/) | Mathematics: priority unresolved; a prior preprint claims a full proof but remains unchecked. 🟡 Provisional first Lean formalization of this exact partial package; the full conjecture remains open. | CI-triggered wowii-434e-partial-lean-v1.0.0 | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/wowii-434e-partial-lean.yml) — pending first replay | 🥚 Pending |
 | [Ng–Sugeng — harmonious cycle and 3-vertex path](formalizations/ng-sugeng-harmonious-cm-p3/) | Prior: [Ichishima et al. (2026), Theorem 3](https://bulletin.ssmr.ro/pdf/69-2/articol_6.pdf), modulo edge count; odd and m=4 prior. 🟡 Provisional first complete equivalent Lean formalization. | v1.0.0 (CI-gated) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/ng-sugeng-harmonious-cm-p3-lean.yml) — supplied Lean 4.36.0 build passed; collection replay pending | 🐕 **D** |
 | [Liu–Zhang — \(mK_3\) harmonious iff \(m\) is odd](formalizations/liu-zhang-mk3-harmonious/) | Prior mathematics: [Liu–Zhang (1993)](https://combinatorialpress.com/article/ars/Volume%20036/volume-36-paper-34.pdf); [Żak (2009)](https://doi.org/10.1016/j.disc.2009.05.010) determines harmonious order for even disjoint unions of triangles. 🟡 Provisional first equivalent Lean formalization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/liu-zhang-mk3-harmonious-v1.0.0) | [CI passed](https://github.com/vexpaer/justsomepaper/actions/runs/48706739386) | 🐕 **D** |
 | [MO 513798 — Line-arrangement parity](formalizations/mo513798-line-arrangement-parity/) | Prior mathematics: [ProofXiv, 2026-11-16](https://proofxiv.org/papers/7ed7ffd5-e99a-4381-a4d8-df4feff145dd); provisional first Lean parity theorem for all reduced words and scoped ordered-field arrangement model. | [v1.0.0 (CI-gated)](https://github.com/vexpaer/justsomepaper/releases/tag/mo513798-line-arrangement-parity-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo513798-line-arrangement-parity-lean.yml) — source reports 24/24, replay pending | 🐇 **P** |

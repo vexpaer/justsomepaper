@@ -1,0 +1,107 @@
+name: Two-star super edge-magic — Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/two-stars-super-edge-magic/**'
+      - '.github/workflows/two-stars-super-edge-magic-lean.yml'
+  pull_request:
+    paths:
+      - 'formalizations/two-stars-super-edge-magic/**'
+      - '.github/workflows/two-stars-super-edge-magic-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract preserved source package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r116"
+          unzip -q formalizations/two-stars-super-edge-magic/source/116_FigueroaCenteno_2002_2006_TwoStars_SuperEdgeMagic.zip -d "$RUNNER_TEMP/r116"
+          cp formalizations/two-stars-super-edge-magic/Audit.lean "$RUNNER_TEMP/r116/lean/Audit.lean"
+          if grep -RInE '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' "$RUNNER_TEMP/r116/lean" --include='*.lean'; then
+            echo "Forbidden placeholder or custom axiom token found."
+            exit 1
+          fi
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean project and audit theorem axioms
+        working-directory: \${{ runner.temp }}/r116/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          lake clean
+          lake build
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          s = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "R116.conjectures_1091_1092_resolution",
+              "R116.conjecture_1091_iff",
+              "R116.conjecture_1092_deficiency_one",
+              "R116.two_stars_sem_only_if",
+              "R116.two_stars_sem_if",
+              "R116.two_stars_diag_not_sem",
+              "R116.two_stars_plus_k1_sem",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [line for line in s.splitlines() if f"'{name}'" in line]
+              assert len(lines) == 1, f"Missing or duplicate axiom audit for {name}:\n{s}"
+              line = lines[0]
+              if "does not depend on any axioms" in line:
+                  deps = set()
+              else:
+                  marker = "depends on axioms:"
+                  assert marker in line, line
+                  raw = line.split(marker, 1)[1].strip()
+                  assert raw.startswith("[") and raw.endswith("]"), line
+                  deps = {x.strip() for x in raw[1:-1].split(",") if x.strip()}
+              assert deps <= allowed, f"Unexpected axioms for {name}: {deps}"
+          PY
+      - name: Run standalone Python checks
+        working-directory: \${{ runner.temp }}/r116
+        run: python3 verify_sem_two_stars.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-stars-super-edge-magic-lean-axioms
+          path: \${{ runner.temp }}/r116/lean/lean-axioms.txt
+          if-no-files-found: warn
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v1.0.0 after successful replay
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="two-stars-super-edge-magic-v1.0.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+          else
+            gh release create "$tag" \
+              --target "$GITHUB_SHA" \
+              --title "Two-star super edge-magic characterization — Lean formalization v1.0.0" \
+              --notes "Lean-only formalization of a known graph-labeling theorem. The mathematics is prior: Ivančo–Lučkaničová (2002), Theorem 3, and Figueroa-Centeno–Ichishima–Muntaner-Batle (2005), Theorem 5. This release records only provisional Lean-formalization priority; see the project README and PRIORITY.md." \
+              formalizations/two-stars-super-edge-magic/source/116_FigueroaCenteno_2002_2006_TwoStars_SuperEdgeMagic.zip \
+              formalizations/two-stars-super-edge-magic/paper/two_stars_super_edge_magic.pdf \
+              formalizations/two-stars-super-edge-magic/paper/two_stars_super_edge_magic.tex
+          fi

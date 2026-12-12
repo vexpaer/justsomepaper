@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "257 graded entries; 8 Pending. 265 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
+  "assessment_note": "258 graded entries; 8 Pending. 266 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 19,
+    "O": 20,
     "E": 4,
     "A": 20,
     "P": 150,
@@ -27,6 +27,25 @@
     "Pending": 8
   },
   "projects": {
+    "papers/cassano-lotoreichik-mit-bag-cone": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 92,
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 25,
+        "importance": 18,
+        "reach": 15,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Provisional first complete analytic resolution of the Cassano-Lotoreichik Conjecture (B. Cassano & V. Lotoreichik, Math. Nachr. 297 (2024), 1006-1041, Remark 2.4, arXiv:2201.08192) on the essential self-adjointness and H^1-domain characterization of the 3D MIT bag Dirac operator D_omega on all non-convex circular cones C_omega (omega in (pi/2, pi)). Derives an exact first-order Riccati ODE for the Ferrers associated Legendre ratio R(theta) = (lambda+k+1) P_lambda^{-k-1}(cos theta) / P_{lambda-1}^{-k}(cos theta) with barrier derivative R'(theta)|_{R=1} = (sin theta - 1)(2k + 1 - 2 lambda sin theta)/(sin theta cos theta), giving a unified elementary proof of sigma(K_omega) intersect [-1/2, 1/2] = empty for all omega in (0, pi) \\ {pi/2} and sigma(T_k) intersect [-1, 1] = empty for all k not in {0, -1}. Further proves lambda_min(omega) in (1/2, 1) for all omega in (pi/2, pi), lim_{omega -> (pi/2)+} lambda_min(omega) = lim_{omega -> pi-} lambda_min(omega) = 1, and a strictly positive uniform gap lambda_* > 1/2 (numerically lambda_* = 0.791527176811 at omega_* = 0.782361464715*pi), yielding essential self-adjointness and H^1-regularity for D_omega and quantum-dot operators D_omega^theta on all circular cones plus a uniform Hardy constant c_* = (lambda_* - 1/2)^2 = 0.084988 and Coulomb stability margin. Convex-domain prior work (Cassano-Lotoreichik 2024; Pankrashkin 2025, hal-05283031v1) is credited. Not Lean-formalized; independently audited via SymPy general-m symbolic proofs and 50-digit mpmath numerics (verify_cassano_lotoreichik.py).",
+      "total": 92,
+      "gate_checks": {
+        "E": true,
+        "O": true
+      }
+    },
     "papers/lotoreichik-robin-halfspace-dichotomy": {
       "grade": "O",
       "assessment": "provisional",

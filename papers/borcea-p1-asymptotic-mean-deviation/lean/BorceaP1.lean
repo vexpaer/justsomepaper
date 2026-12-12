@@ -11913,12 +11913,10 @@ theorem meanDeviation_le_p_variance {n : ℕ} (hn : 0 < n) (z : Fin n → ℂ)
           field_simp [hp_pos.ne']
           ring
         have hRHS : (1 / p) * (t ^ p / A - 1) + (1 - 1 / p) * (1 / A - 1) = 0 := by
-          have hA_def : (1 / p) * t ^ p + (1 - 1 / p) = A := rfl
           field_simp [hA_pos.ne', hp_pos.ne']
           have hA_eq : t ^ p + (p - 1) = p * A := by
             dsimp [A]
             field_simp [hp_pos.ne']
-            ring
           linarith
         rw [hLHS, hRHS] at hcomb
         have hexp := Real.exp_le_exp.mpr hcomb
@@ -12059,7 +12057,7 @@ structure NormalizedCounterexample (m : ℕ) where
     `z i₀` whose distance to every critical point of `P` strictly exceeds `meanDeviation z`,
     then there exists a `NormalizedCounterexample m`. -/
 theorem exists_normalized_counterexample {m : ℕ} (hm : 0 < m)
-    (P : Polynomial ℂ) (z : Fin (m + 1) → ℂ) (hP_ne : P ≠ 0)
+    (P : Polynomial ℂ) (z : Fin (m + 1) → ℂ) (_hP_ne : P ≠ 0)
     (hP_fac : P = Polynomial.C P.leadingCoeff *
       ∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (z j)))
     (i₀ : Fin (m + 1))

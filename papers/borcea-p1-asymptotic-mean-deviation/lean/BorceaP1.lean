@@ -13565,6 +13565,757 @@ theorem compact_smallA_params {m : ℕ} (hm : 0 < m) {r : ℝ} (hr0 : 0 ≤ r)
           linarith
   linarith
 
+set_option maxHeartbeats 800000 in
+/-- **Paper Lemma `lem:compact-smallA` (Unconditional Small Mean Projection on Compact Range)**:
+    No `NormalizedCounterexample m` with `m ≥ 10^{3400}` and `1/2000 ≤ r₁ ≤ 10^{20}` can
+    satisfy `A ≤ S / (100 * (1 + r₁))`. -/
+theorem compact_smallA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
+    (hm_ge : (10 : ℝ) ^ 3400 ≤ (m : ℝ))
+    (hr_lo : (1 / 2000 : ℝ) ≤ ‖nc.z 0 - nc.b‖)
+    (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (10 : ℝ) ^ 20)
+    (hA_le : ((∑ k : Fin m, (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)) / (m : ℂ)).re ≤
+      ((∑ k : Fin m, ‖(nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)‖ ^ 2) / (m : ℝ)) /
+        (100 * (1 + ‖nc.z 0 - nc.b‖))) :
+    False := by
+  have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr nc.hm
+  have hm_ne_c : (m : ℂ) ≠ 0 := by exact_mod_cast nc.hm.ne'
+  set r : ℝ := ‖nc.z 0 - nc.b‖
+  have hr_pos : 0 < r := lt_of_lt_of_le (by norm_num) hr_lo
+  set v : Fin m → ℂ := fun k => (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)
+  set p : ℂ := (∑ k : Fin m, v k) / (m : ℂ)
+  set S : ℝ := (∑ k : Fin m, ‖v k‖ ^ 2) / (m : ℝ)
+  set Γ : ℂ := ∑ k : Fin m, (v k) ^ 2
+  set Z : ℂ := ∑ k : Fin m, v k
+  set R2 : ℝ := (m : ℝ) * S
+  set R : ℝ := Real.sqrt R2
+  set F : ℝ → ℂ := fun t => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)
+  set I : ℂ := ∫ t in (0 : ℝ)..1, F t
+  have hv_le : ∀ k : Fin m, ‖v k‖ ≤ r := fun k => by
+    dsimp [v, r]
+    rw [norm_div, div_le_iff₀ (lt_trans zero_lt_one (nc.hcrit k))]
+    nlinarith [nc.hcrit k, hr_pos]
+  have hLsum : (∑ k : Fin m, ‖(1 : ℂ) - v k‖) ≤ (m : ℝ) := by
+    calc ∑ k : Fin m, ‖(1 : ℂ) - v k‖
+        ≤ ∑ k : Fin m, ‖nc.ζ k - nc.b‖ := by
+          refine Finset.sum_le_sum fun k _ => ?_
+          have hdk : 1 < ‖nc.z 0 - nc.ζ k‖ := nc.hcrit k
+          have hdk_pos : 0 < ‖nc.z 0 - nc.ζ k‖ := lt_trans zero_lt_one hdk
+          have hdk_ne : nc.z 0 - nc.ζ k ≠ 0 := norm_pos_iff.mp hdk_pos
+          have hsub : (1 : ℂ) - v k = (nc.b - nc.ζ k) / (nc.z 0 - nc.ζ k) := by
+            dsimp [v]; field_simp [hdk_ne]; ring
+          rw [hsub, norm_div, norm_sub_rev, div_le_iff₀ hdk_pos]
+          nlinarith [norm_nonneg (nc.ζ k - nc.b)]
+      _ ≤ (m : ℝ) := nc.majorization
+  have hS_gt : (1 / (10 : ℝ) ^ 7) < S := (compact_second_moment_lower nc hr_lo).2
+  have hS_pos : 0 < S := lt_trans (by positivity) hS_gt
+  have hS_le_r2 : S ≤ r ^ 2 := by
+    dsimp [S]
+    rw [div_le_iff₀ hm_pos]
+    calc ∑ k : Fin m, ‖v k‖ ^ 2
+        ≤ ∑ _k : Fin m, r ^ 2 :=
+          Finset.sum_le_sum fun k _ => pow_le_pow_left₀ (norm_nonneg _) (hv_le k) 2
+      _ = r ^ 2 * (m : ℝ) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_comm]
+  have hR2_gt : (10 : ℝ) ^ 3393 < R2 := by
+    have hmul := mul_lt_mul_of_le_of_lt hm_ge hS_gt (by positivity) (by positivity)
+    have heq : (10 : ℝ) ^ 3400 * (1 / (10 : ℝ) ^ 7) = (10 : ℝ) ^ 3393 := by
+      rw [mul_one_div, eq_div_iff (by positivity : (10 : ℝ) ^ 7 ≠ 0), ← pow_add]
+    rwa [heq] at hmul
+  have hR2_pos : 0 < R2 := lt_trans (by positivity) hR2_gt
+  have hR_pos : 0 < R := Real.sqrt_pos.mpr hR2_pos
+  have hR_sq : R ^ 2 = R2 := Real.sq_sqrt hR2_pos.le
+  have hR_ge : (10 : ℝ) ^ 1696 ≤ R := by
+    have hsq : ((10 : ℝ) ^ 1696) ^ 2 ≤ R2 := by
+      have h1 : ((10 : ℝ) ^ 1696) ^ 2 = (10 : ℝ) ^ 3392 := by rw [← pow_mul]
+      have h2 : (10 : ℝ) ^ 3392 ≤ (10 : ℝ) ^ 3393 :=
+        pow_le_pow_right₀ (by norm_num) (by omega)
+      linarith
+    calc (10 : ℝ) ^ 1696 = Real.sqrt (((10 : ℝ) ^ 1696) ^ 2) :=
+          (Real.sqrt_sq (by positivity)).symm
+      _ ≤ Real.sqrt R2 := Real.sqrt_le_sqrt hsq
+  have hR2_eq_sum : R2 = ∑ k : Fin m, ‖v k‖ ^ 2 := by
+    dsimp [R2, S]
+    exact mul_div_cancel₀ _ hm_pos.ne'
+  have hparams := compact_smallA_params nc.hm hr_pos.le hr_hi v hv_le hLsum hA_le
+  obtain ⟨hΓ_re, hp_norm_sq, hF_gauss⟩ := hparams
+  have hp_re_nn : 0 ≤ p.re := (lem_chord_gamma_lower nc.hm hr_pos.le v hv_le hLsum).1
+  have hZ_eq : Z = (m : ℂ) * p := by
+    dsimp [Z, p]
+    exact (mul_div_cancel₀ _ hm_ne_c).symm
+  have hZ_re_nn : 0 ≤ Z.re := by
+    rw [hZ_eq, show (m : ℂ) = ((m : ℝ) : ℂ) by simp, Complex.re_ofReal_mul]
+    exact mul_nonneg hm_pos.le hp_re_nn
+  have hF_cont : Continuous F := by
+    have hcont : ∀ T : Finset (Fin m),
+        Continuous (fun t : ℝ => ∏ k ∈ T, ((1 : ℂ) - (t : ℂ) * v k)) := by
+      intro T
+      induction T using Finset.induction_on with
+      | empty => simp [continuous_const]
+      | @insert a s ha ih =>
+        have hfun : (fun t : ℝ => ∏ k ∈ insert a s, ((1 : ℂ) - (t : ℂ) * v k)) =
+            fun t : ℝ => ((1 : ℂ) - (t : ℂ) * v a) *
+              ∏ k ∈ s, ((1 : ℂ) - (t : ℂ) * v k) := by
+          ext t; exact Finset.prod_insert ha
+        rw [hfun]
+        exact (continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)).mul ih
+    exact hcont Finset.univ
+  -- Upper bounds on `‖I‖`, `‖Z * I‖`, and `R * ‖I‖` from `nc.e7_integral_bound`
+  have hr_exp_le : r * Real.exp (1 - r) ≤ 1 := by
+    have h := Real.add_one_le_exp (r - 1)
+    have hmul := mul_le_mul_of_nonneg_right (by linarith : r ≤ Real.exp (r - 1))
+      (Real.exp_pos (1 - r)).le
+    rw [← Real.exp_add] at hmul
+    have h0 : (r - 1) + (1 - r) = 0 := by ring
+    rwa [h0, Real.exp_zero] at hmul
+  have hI_le : ‖I‖ ≤ (((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r) := by
+    have he7 := nc.e7_integral_bound
+    have hs_le_one : ((∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2) ≤ 1 := by
+      refine Real.rpow_le_one
+        (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hm_pos.le) ?_ (by positivity)
+      rw [div_le_one hm_pos]
+      calc ∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2
+          ≤ ∑ _k : Fin m, (1 : ℝ) := by
+            refine Finset.sum_le_sum fun k _ => ?_
+            rw [norm_inv, inv_pow]
+            exact inv_le_one_of_one_le₀ (by nlinarith [nc.hcrit k])
+        _ = (m : ℝ) := by
+            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    have hexp_le : Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) ≤ Real.exp (1 - r) :=
+      Real.exp_le_exp.mpr (by
+        have hnn : (0 : ℝ) ≤ ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8 := by positivity
+        linarith)
+    have h1 : (((m + 1 : ℕ) : ℝ)⁻¹) *
+          Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
+          ((∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2) ≤
+        (((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r) * 1 :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hexp_le (by positivity))
+        hs_le_one (Real.rpow_nonneg
+          (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hm_pos.le) _)
+        (by positivity)
+    rw [mul_one] at h1
+    exact he7.trans h1
+  have hZI_le : ‖Z * I‖ ≤ (142 / 1000 : ℝ) := by
+    have hp_le : ‖p‖ ≤ (142 / 1000 : ℝ) * r := by
+      have hsq : ‖p‖ ^ 2 ≤ ((142 / 1000 : ℝ) * r) ^ 2 := by
+        have h1 : (201 / 10000 : ℝ) * S ≤ (201 / 10000 : ℝ) * r ^ 2 :=
+          mul_le_mul_of_nonneg_left hS_le_r2 (by norm_num)
+        have h2 : (201 / 10000 : ℝ) * r ^ 2 ≤ ((142 / 1000 : ℝ) * r) ^ 2 := by
+          nlinarith [sq_nonneg r]
+        linarith
+      nlinarith [norm_nonneg p, hr_pos]
+    have hZ_norm : ‖Z‖ ≤ (m : ℝ) * ((142 / 1000 : ℝ) * r) := by
+      rw [hZ_eq, norm_mul, Complex.norm_natCast]
+      exact mul_le_mul_of_nonneg_left hp_le hm_pos.le
+    have hm_ratio : (m : ℝ) * (((m + 1 : ℕ) : ℝ)⁻¹) ≤ 1 := by
+      rw [← div_eq_mul_inv, div_le_one (by positivity)]
+      push_cast; linarith
+    rw [norm_mul]
+    calc ‖Z‖ * ‖I‖
+        ≤ ((m : ℝ) * ((142 / 1000 : ℝ) * r)) * ((((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r)) :=
+          mul_le_mul hZ_norm hI_le (norm_nonneg I) (by positivity)
+      _ = (142 / 1000 : ℝ) * ((m : ℝ) * (((m + 1 : ℕ) : ℝ)⁻¹)) * (r * Real.exp (1 - r)) := by ring
+      _ ≤ (142 / 1000 : ℝ) * 1 * 1 := by
+          refine mul_le_mul (mul_le_mul_of_nonneg_left hm_ratio (by norm_num))
+            hr_exp_le (by positivity) (by norm_num)
+      _ = 142 / 1000 := by ring
+  have hRI_le : R * ‖I‖ ≤ 1 / (10 : ℝ) ^ 1000 := by
+    have hR_le : R ≤ Real.sqrt (m : ℝ) * r := by
+      calc R = Real.sqrt ((m : ℝ) * S) := rfl
+        _ ≤ Real.sqrt ((m : ℝ) * r ^ 2) :=
+            Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left hS_le_r2 hm_pos.le)
+        _ = Real.sqrt (m : ℝ) * Real.sqrt (r ^ 2) := Real.sqrt_mul hm_pos.le _
+        _ = Real.sqrt (m : ℝ) * r := by rw [Real.sqrt_sq hr_pos.le]
+    have hsqrt_m_ge : (10 : ℝ) ^ 1700 ≤ Real.sqrt (m : ℝ) := by
+      have h1 : ((10 : ℝ) ^ 1700) ^ 2 = (10 : ℝ) ^ 3400 := by rw [← pow_mul]
+      calc (10 : ℝ) ^ 1700 = Real.sqrt (((10 : ℝ) ^ 1700) ^ 2) :=
+            (Real.sqrt_sq (by positivity)).symm
+        _ ≤ Real.sqrt (m : ℝ) := Real.sqrt_le_sqrt (by linarith)
+    have hsqrt_ratio : Real.sqrt (m : ℝ) * (((m + 1 : ℕ) : ℝ)⁻¹) ≤ 1 / (10 : ℝ) ^ 1000 := by
+      rw [← div_eq_mul_inv, div_le_div_iff₀ (by positivity) (by positivity)]
+      have hm_eq : (m : ℝ) = Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ) :=
+        (Real.mul_self_sqrt hm_pos.le).symm
+      have h10 : (10 : ℝ) ^ 1000 ≤ (10 : ℝ) ^ 1700 :=
+        pow_le_pow_right₀ (by norm_num) (by omega)
+      have hmul : Real.sqrt (m : ℝ) * (10 : ℝ) ^ 1000 ≤
+          Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ) :=
+        mul_le_mul_of_nonneg_left (h10.trans hsqrt_m_ge) (Real.sqrt_nonneg _)
+      push_cast
+      linarith
+    calc R * ‖I‖
+        ≤ (Real.sqrt (m : ℝ) * r) * ((((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r)) :=
+          mul_le_mul hR_le hI_le (norm_nonneg I) (by positivity)
+      _ = (Real.sqrt (m : ℝ) * (((m + 1 : ℕ) : ℝ)⁻¹)) * (r * Real.exp (1 - r)) := by ring
+      _ ≤ (1 / (10 : ℝ) ^ 1000) * 1 :=
+          mul_le_mul hsqrt_ratio hr_exp_le (by positivity) (by positivity)
+      _ = 1 / (10 : ℝ) ^ 1000 := mul_one _
+  -- Split on `‖Z‖ ≥ 10^{66} R` vs `‖Z‖ < 10^{66} R`
+  by_cases hZ_large : (10 : ℝ) ^ 66 * R ≤ ‖Z‖
+  · -- Branch 1: `|z| ≥ 10^{66}` — apply `compact_smallA_large_z` on `[0, b0]`
+    set b0 : ℝ := 1 / (2 * (10 : ℝ) ^ 20)
+    have hb0_pos : 0 < b0 := by positivity
+    have hb0_le1 : b0 ≤ 1 := by dsimp [b0]; norm_num
+    have huIcc_eq : Set.uIcc (0 : ℝ) b0 = Set.Icc (0 : ℝ) b0 := Set.uIcc_of_le hb0_pos.le
+    let W : ℝ → ℂ := fun t => ∑ k : Fin m, v k / ((1 : ℂ) - (t : ℂ) * v k)
+    let W' : ℝ → ℂ := fun t => ∑ k : Fin m, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2
+    have hden_ge : ∀ t ∈ Set.Icc (0 : ℝ) b0, ∀ k : Fin m,
+        (1 / 2 : ℝ) ≤ ‖(1 : ℂ) - (t : ℂ) * v k‖ := by
+      intro t ht k
+      have htv : ‖(t : ℂ) * v k‖ ≤ 1 / 2 := by
+        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.1]
+        have h1 : t * ‖v k‖ ≤ b0 * (10 : ℝ) ^ 20 :=
+          mul_le_mul ht.2 ((hv_le k).trans hr_hi) (norm_nonneg _) hb0_pos.le
+        have h2 : b0 * (10 : ℝ) ^ 20 = 1 / 2 := by dsimp [b0]; field_simp
+        linarith
+      have htri : (1 : ℝ) ≤ ‖(1 : ℂ) - (t : ℂ) * v k‖ + ‖(t : ℂ) * v k‖ := by
+        have h := norm_le_norm_sub_add (1 : ℂ) ((t : ℂ) * v k)
+        rwa [norm_one] at h
+      linarith
+    have hden_ne : ∀ t ∈ Set.Icc (0 : ℝ) b0, ∀ k : Fin m,
+        (1 : ℂ) - (t : ℂ) * v k ≠ 0 := fun t ht k h0 => by
+      have h := hden_ge t ht k; rw [h0, norm_zero] at h; linarith
+    have hFderiv : ∀ t ∈ Set.uIcc (0 : ℝ) b0, HasDerivAt F (-W t * F t) t := by
+      intro t ht
+      rw [huIcc_eq] at ht
+      exact hasDerivAt_prod_one_sub Finset.univ v t (fun k _ => hden_ne t ht k)
+    have hWderiv : ∀ t ∈ Set.uIcc (0 : ℝ) b0, HasDerivAt W (W' t) t := by
+      intro t ht
+      rw [huIcc_eq] at ht
+      have hrt : r * t ≤ 1 / 2 := by
+        have h1 : r * t ≤ (10 : ℝ) ^ 20 * b0 :=
+          mul_le_mul hr_hi ht.2 ht.1 (by positivity)
+        have h2 : (10 : ℝ) ^ 20 * b0 = 1 / 2 := by dsimp [b0]; field_simp
+        linarith
+      exact (rational_log_deriv_bounds Finset.univ v r t hr_pos.le ht.1 hrt
+        (fun k _ => hv_le k)).1
+    have hWcont : ContinuousOn W (Set.uIcc (0 : ℝ) b0) :=
+      fun t ht => (hWderiv t ht).continuousAt.continuousWithinAt
+    have hW'cont : ContinuousOn W' (Set.uIcc (0 : ℝ) b0) := by
+      rw [huIcc_eq]
+      have hcont : ∀ T : Finset (Fin m),
+          ContinuousOn (fun t : ℝ => ∑ k ∈ T, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2)
+            (Set.Icc (0 : ℝ) b0) := by
+        intro T
+        induction T using Finset.induction_on with
+        | empty => simp [continuousOn_const]
+        | @insert a s ha ih =>
+          have hfun : (fun t : ℝ => ∑ k ∈ insert a s, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2) =
+              fun t : ℝ => v a ^ 2 / ((1 : ℂ) - (t : ℂ) * v a) ^ 2 +
+                ∑ k ∈ s, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2 := by
+            ext t; exact Finset.sum_insert ha
+          rw [hfun]
+          refine (ContinuousOn.div continuousOn_const ?_
+            (fun t ht => pow_ne_zero 2 (hden_ne t ht a))).add ih
+          exact ((continuous_const.sub
+            (Complex.continuous_ofReal.mul continuous_const)).pow 2).continuousOn
+      exact hcont Finset.univ
+    have hWbound : ∀ t ∈ Set.Icc (0 : ℝ) b0, ‖W t - Z‖ ≤ 2 * R ^ 2 * t := by
+      intro t ht
+      have hrt : r * t ≤ 1 / 2 := by
+        have h1 : r * t ≤ (10 : ℝ) ^ 20 * b0 :=
+          mul_le_mul hr_hi ht.2 ht.1 (by positivity)
+        have h2 : (10 : ℝ) ^ 20 * b0 = 1 / 2 := by dsimp [b0]; field_simp
+        linarith
+      have h := (rational_log_deriv_bounds Finset.univ v r t hr_pos.le ht.1 hrt
+        (fun k _ => hv_le k)).2.1
+      rw [hR_sq, hR2_eq_sum]
+      exact h
+    have hW'bound : ∀ t ∈ Set.Icc (0 : ℝ) b0, ‖W' t‖ ≤ 4 * R ^ 2 := by
+      intro t ht
+      have hrt : r * t ≤ 1 / 2 := by
+        have h1 : r * t ≤ (10 : ℝ) ^ 20 * b0 :=
+          mul_le_mul hr_hi ht.2 ht.1 (by positivity)
+        have h2 : (10 : ℝ) ^ 20 * b0 = 1 / 2 := by dsimp [b0]; field_simp
+        linarith
+      have h := (rational_log_deriv_bounds Finset.univ v r t hr_pos.le ht.1 hrt
+        (fun k _ => hv_le k)).2.2
+      rw [hR_sq, hR2_eq_sum]
+      exact h
+    have hFbound : ∀ t ∈ Set.Icc (0 : ℝ) b0,
+        ‖F t‖ ≤ Real.exp (-(1 / (10 : ℝ) ^ 42) * R ^ 2 * t ^ 2) := by
+      intro t ht
+      rw [hR_sq]
+      exact hF_gauss t ⟨ht.1, ht.2.trans hb0_le1⟩
+    have hR100 : (10 : ℝ) ^ 100 ≤ R :=
+      (pow_le_pow_right₀ (by norm_num) (by omega)).trans hR_ge
+    have hmain := compact_smallA_large_z hR100 hZ_large (by simp [F]) (by simp [W, Z])
+      hFderiv hWderiv hF_cont.continuousOn hWcont hW'cont hWbound hW'bound hFbound
+    -- Tail bound `‖Z‖ * ‖∫_{b0}^1 F‖ ≤ 1 / 1000`
+    have htail : ‖Z‖ * ‖∫ t in b0..1, F t‖ ≤ (1 / 1000 : ℝ) := by
+      set x : ℝ := R2 / (4 * (10 : ℝ) ^ 82)
+      have hx_pos : 0 < x := by positivity
+      have hF_tail : ∀ t ∈ Set.Icc b0 1, ‖F t‖ ≤ Real.exp (-x) := by
+        intro t ht
+        refine (hF_gauss t ⟨hb0_pos.le.trans ht.1, ht.2⟩).trans (Real.exp_le_exp.mpr ?_)
+        have ht2 : b0 ^ 2 ≤ t ^ 2 := pow_le_pow_left₀ hb0_pos.le ht.1 2
+        have harg : (1 / (10 : ℝ) ^ 42) * R2 * b0 ^ 2 = x := by dsimp [b0, x]; ring
+        have hmul := mul_le_mul_of_nonneg_left ht2
+          (by positivity : 0 ≤ (1 / (10 : ℝ) ^ 42) * R2)
+        linarith
+      have hint_tail : ‖∫ t in b0..1, F t‖ ≤ Real.exp (-x) := by
+        have h1 : ‖∫ t in b0..1, F t‖ ≤ ∫ t in b0..1, ‖F t‖ :=
+          intervalIntegral.norm_integral_le_integral_norm hb0_le1
+        have h2 : ∫ t in b0..1, ‖F t‖ ≤ ∫ _t in b0..1, Real.exp (-x) :=
+          intervalIntegral.integral_mono_on hb0_le1
+            (hF_cont.norm.intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _) hF_tail
+        rw [intervalIntegral.integral_const, smul_eq_mul] at h2
+        have hlen : (1 - b0) * Real.exp (-x) ≤ Real.exp (-x) := by
+          nlinarith [Real.exp_pos (-x), hb0_pos]
+        linarith
+      have hexp_ge : x ^ 2 / 2 ≤ Real.exp x := by
+        have hsum := Real.sum_le_exp_of_nonneg hx_pos.le 3
+        norm_num [Finset.sum_range_succ, Nat.factorial] at hsum
+        linarith
+      have hexp_inv : Real.exp (-x) ≤ 2 / x ^ 2 := by
+        rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by positivity)]
+        have heq : (2 / x ^ 2)⁻¹ = x ^ 2 / 2 := by field_simp [hx_pos.ne']
+        rwa [heq]
+      have hZ_upper : ‖Z‖ ≤ (10 : ℝ) ^ 27 * R2 := by
+        have hZ_mr : ‖Z‖ ≤ (m : ℝ) * r := by
+          calc ‖Z‖ ≤ ∑ k : Fin m, ‖v k‖ := norm_sum_le _ _
+            _ ≤ ∑ _k : Fin m, r := Finset.sum_le_sum fun k _ => hv_le k
+            _ = (m : ℝ) * r := by
+                rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        have hm_le_R2 : (m : ℝ) ≤ (10 : ℝ) ^ 7 * R2 := by
+          dsimp [R2]
+          have h1 : (1 / (10 : ℝ) ^ 7) * (m : ℝ) ≤ S * (m : ℝ) :=
+            mul_le_mul_of_nonneg_right hS_gt.le hm_pos.le
+          nlinarith [show (10 : ℝ) ^ 7 * ((1 / (10 : ℝ) ^ 7) * (m : ℝ)) = (m : ℝ) by
+            field_simp [(by positivity : (10 : ℝ) ^ 7 ≠ 0)]]
+        calc ‖Z‖ ≤ (m : ℝ) * r := hZ_mr
+          _ ≤ ((10 : ℝ) ^ 7 * R2) * (10 : ℝ) ^ 20 :=
+              mul_le_mul hm_le_R2 hr_hi hr_pos.le (by positivity)
+          _ = (10 : ℝ) ^ 27 * R2 := by ring
+      have hprod : ((10 : ℝ) ^ 27 * R2) * (2 / x ^ 2) ≤ (1 / 1000 : ℝ) := by
+        have heq : ((10 : ℝ) ^ 27 * R2) * (2 / x ^ 2) = 32 * (10 : ℝ) ^ 191 / R2 := by
+          dsimp [x]; field_simp [hR2_pos.ne']; ring
+        rw [heq, div_le_iff₀ hR2_pos]
+        have h1 : (32 : ℝ) * (10 : ℝ) ^ 191 ≤ (1 / 1000 : ℝ) * (10 : ℝ) ^ 3393 := by
+          have h2 : (10 : ℝ) ^ 197 ≤ (10 : ℝ) ^ 3393 :=
+            pow_le_pow_right₀ (by norm_num) (by omega)
+          have h3 : (32 : ℝ) * (10 : ℝ) ^ 191 ≤ (1 / 1000 : ℝ) * (10 : ℝ) ^ 197 := by norm_num
+          nlinarith
+        nlinarith [hR2_gt]
+      calc ‖Z‖ * ‖∫ t in b0..1, F t‖
+          ≤ ‖Z‖ * (2 / x ^ 2) := mul_le_mul_of_nonneg_left (hint_tail.trans hexp_inv) (norm_nonneg _)
+        _ ≤ ((10 : ℝ) ^ 27 * R2) * (2 / x ^ 2) := mul_le_mul_of_nonneg_right hZ_upper (by positivity)
+        _ ≤ 1 / 1000 := hprod
+    have hI_split : I = (∫ t in (0 : ℝ)..b0, F t) + (∫ t in b0..1, F t) :=
+      (intervalIntegral.integral_add_adjacent_intervals
+        (hF_cont.intervalIntegrable 0 b0) (hF_cont.intervalIntegrable b0 1)).symm
+    have hZI_diff : ‖Z * I - 1‖ < (12 / 1000 : ℝ) := by
+      have heq : Z * I - 1 = (Z * (∫ t in (0 : ℝ)..b0, F t) - 1) + Z * (∫ t in b0..1, F t) := by
+        rw [hI_split]; ring
+      rw [heq]
+      have htri := norm_add_le (Z * (∫ t in (0 : ℝ)..b0, F t) - 1) (Z * (∫ t in b0..1, F t))
+      rw [norm_mul] at htri
+      linarith
+    have h1_le : (1 : ℝ) ≤ ‖Z * I‖ + ‖Z * I - 1‖ := by
+      have h := norm_le_norm_sub_add (1 : ℂ) (Z * I)
+      rw [norm_one, norm_sub_rev] at h
+      linarith
+    linarith
+  · -- Branch 2: `|z| < 10^{66}` — compare `R * I` with `∫₀^U exp(-z u - γ u²/2) du`
+    push Not at hZ_large
+    set z : ℂ := Z / (R : ℂ)
+    set γ : ℂ := Γ / (R2 : ℂ)
+    set U : ℝ := (10 : ℝ) ^ 24
+    have hU_pos : 0 < U := by positivity
+    have hU_div_R_lt1 : U / R < 1 := by
+      rw [div_lt_one hR_pos]
+      have h1 : (10 : ℝ) ^ 24 < (10 : ℝ) ^ 1696 :=
+        pow_lt_pow_right₀ (by norm_num) (by omega)
+      linarith
+    have hz_re : 0 ≤ z.re := by
+      dsimp [z]
+      rw [Complex.div_ofReal_re]
+      exact div_nonneg hZ_re_nn hR_pos.le
+    have hz_lt : ‖z‖ < (10 : ℝ) ^ 66 := by
+      dsimp [z]
+      rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hR_pos.le, div_lt_iff₀ hR_pos]
+      exact hZ_large
+    have hγ_re : (96 / 100 : ℝ) ≤ γ.re := by
+      dsimp [γ]
+      rw [Complex.div_ofReal_re, le_div_iff₀ hR2_pos]
+      exact hΓ_re
+    have hγ_norm : ‖γ‖ ≤ 1 := by
+      dsimp [γ]
+      rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hR2_pos.le, div_le_one hR2_pos]
+      calc ‖Γ‖ ≤ ∑ k : Fin m, ‖(v k) ^ 2‖ := norm_sum_le _ _
+        _ = ∑ k : Fin m, ‖v k‖ ^ 2 := Finset.sum_congr rfl fun k _ => norm_pow _ 2
+        _ = R2 := hR2_eq_sum.symm
+    let Mf : ℝ → ℂ := fun u => Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2)
+    have hMf_cont : Continuous Mf :=
+      Complex.continuous_exp.comp
+        ((continuous_const.mul Complex.continuous_ofReal).sub
+          ((continuous_const.mul (Complex.continuous_ofReal.pow 2)).div_const 2))
+    -- 2a. Tail bound: `R * ‖∫_{U/R}^1 F‖ ≤ 1 / 10^{1000}`
+    have htail_R : R * ‖∫ t in (U / R)..1, F t‖ ≤ 1 / (10 : ℝ) ^ 1000 := by
+      set a : ℝ := (1 / (10 : ℝ) ^ 42) * R2
+      have ha_pos : 0 < a := by positivity
+      have hdom_cont : Continuous (fun t : ℝ => (R / U) * (t * Real.exp (-a * t ^ 2))) :=
+        continuous_const.mul (continuous_id.mul
+          (Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2))))
+      have hftc_le : ∫ t in (U / R)..1, t * Real.exp (-a * t ^ 2) ≤
+          Real.exp (-a * (U / R) ^ 2) / (2 * a) := by
+        let G : ℝ → ℝ := fun t => -Real.exp (-a * t ^ 2) / (2 * a)
+        have hG : ∀ t ∈ Set.uIcc (U / R) 1, HasDerivAt G (t * Real.exp (-a * t ^ 2)) t := by
+          intro t _
+          have h1 : HasDerivAt (fun s : ℝ => -a * s ^ 2) (-2 * a * t) t := by
+            have h := ((hasDerivAt_id t).pow 2).const_mul (-a)
+            refine h.congr_deriv ?_; simp only [id_eq]; ring
+          have h2 := (h1.exp.neg).div_const (2 * a)
+          refine h2.congr_deriv ?_
+          field_simp [ha_pos.ne']
+          ring
+        have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hG
+          ((continuous_id.mul (Real.continuous_exp.comp
+            (continuous_const.mul (continuous_id.pow 2)))).intervalIntegrable _ _)
+        rw [hftc]
+        dsimp [G]
+        have hnn : 0 ≤ Real.exp (-a * 1 ^ 2) / (2 * a) := by positivity
+        linarith
+      have hmono : ‖∫ t in (U / R)..1, F t‖ ≤
+          (R / U) * (Real.exp (-a * (U / R) ^ 2) / (2 * a)) := by
+        calc ‖∫ t in (U / R)..1, F t‖
+            ≤ ∫ t in (U / R)..1, ‖F t‖ :=
+              intervalIntegral.norm_integral_le_integral_norm hU_div_R_lt1.le
+          _ ≤ ∫ t in (U / R)..1, (R / U) * (t * Real.exp (-a * t ^ 2)) := by
+              refine intervalIntegral.integral_mono_on hU_div_R_lt1.le
+                (hF_cont.norm.intervalIntegrable _ _) (hdom_cont.intervalIntegrable _ _) fun t ht => ?_
+              have hF_t := hF_gauss t ⟨(div_pos hU_pos hR_pos).le.trans ht.1, ht.2⟩
+              have h1 : 1 ≤ (R / U) * t := by
+                have hmul := mul_le_mul_of_nonneg_left ht.1 (div_pos hR_pos hU_pos).le
+                rwa [mul_div_cancel₀ _ hR_pos.ne', div_self hU_pos.ne'] at hmul
+              have h2 : Real.exp (-a * t ^ 2) ≤ (R / U) * t * Real.exp (-a * t ^ 2) := by
+                nlinarith [Real.exp_pos (-a * t ^ 2)]
+              have harg : -(1 / (10 : ℝ) ^ 42) * R2 * t ^ 2 = -a * t ^ 2 := by dsimp [a]; ring
+              rw [harg] at hF_t
+              linarith
+          _ = (R / U) * ∫ t in (U / R)..1, t * Real.exp (-a * t ^ 2) :=
+              intervalIntegral.integral_const_mul _ _
+          _ ≤ (R / U) * (Real.exp (-a * (U / R) ^ 2) / (2 * a)) :=
+              mul_le_mul_of_nonneg_left hftc_le (by positivity)
+      have harg_eq : -a * (U / R) ^ 2 = -((10 : ℝ) ^ 6) := by
+        dsimp [a, U]
+        rw [div_pow, hR_sq]
+        field_simp [hR2_pos.ne']
+        norm_num
+      have hcoef_eq : R * ((R / U) * (Real.exp (-a * (U / R) ^ 2) / (2 * a))) =
+          ((10 : ℝ) ^ 18 / 2) * Real.exp (-((10 : ℝ) ^ 6)) := by
+        rw [harg_eq]
+        dsimp [a, U]
+        have hR2_c : R * R = R2 := by rw [← sq, hR_sq]
+        field_simp [hR2_pos.ne']
+        rw [show R * R = R2 from hR2_c]
+        ring
+      have hexp_big : (10 : ℝ) ^ 3000 ≤ Real.exp ((10 : ℝ) ^ 6) := by
+        have h1 : (1000 : ℝ) ≤ Real.exp 1000 := by linarith [Real.add_one_le_exp (1000 : ℝ)]
+        have h2 : (1000 : ℝ) ^ (1000 : ℕ) ≤ (Real.exp 1000) ^ (1000 : ℕ) :=
+          pow_le_pow_left₀ (by norm_num) h1 1000
+        rw [← Real.exp_nat_mul] at h2
+        have h3 : (1000 : ℝ) ^ (1000 : ℕ) = (10 : ℝ) ^ 3000 := by
+          rw [show (1000 : ℝ) = (10 : ℝ) ^ 3 by norm_num, ← pow_mul]
+        have h4 : ((1000 : ℕ) : ℝ) * (1000 : ℝ) = (10 : ℝ) ^ 6 := by norm_num
+        rwa [h3, h4] at h2
+      have hexp_inv : Real.exp (-((10 : ℝ) ^ 6)) ≤ 1 / (10 : ℝ) ^ 3000 := by
+        rw [Real.exp_neg, one_div]
+        exact inv_anti₀ (by positivity) hexp_big
+      have hfinal : ((10 : ℝ) ^ 18 / 2) * (1 / (10 : ℝ) ^ 3000) ≤ 1 / (10 : ℝ) ^ 1000 := by
+        rw [mul_one_div, div_le_div_iff₀ (by positivity) (by positivity)]
+        have h1 : (10 : ℝ) ^ 18 * (10 : ℝ) ^ 1000 = (10 : ℝ) ^ 1018 := by rw [← pow_add]
+        have h2 : (10 : ℝ) ^ 1018 ≤ (10 : ℝ) ^ 3000 :=
+          pow_le_pow_right₀ (by norm_num) (by omega)
+        linarith
+      calc R * ‖∫ t in (U / R)..1, F t‖
+          ≤ R * ((R / U) * (Real.exp (-a * (U / R) ^ 2) / (2 * a))) :=
+            mul_le_mul_of_nonneg_left hmono hR_pos.le
+        _ = ((10 : ℝ) ^ 18 / 2) * Real.exp (-((10 : ℝ) ^ 6)) := hcoef_eq
+        _ ≤ ((10 : ℝ) ^ 18 / 2) * (1 / (10 : ℝ) ^ 3000) :=
+            mul_le_mul_of_nonneg_left hexp_inv (by positivity)
+        _ ≤ 1 / (10 : ℝ) ^ 1000 := hfinal
+    -- 2b. Main interval comparison: `‖(R : ℂ) * ∫₀^{U/R} F - ∫₀^U Mf‖ ≤ 1 / 10^{1000}`
+    have hcomp_main :
+        ‖(R : ℂ) * (∫ t in (0 : ℝ)..(U / R), F t) - ∫ u in (0 : ℝ)..U, Mf u‖ ≤
+          1 / (10 : ℝ) ^ 1000 := by
+      have hcov : (R : ℂ) * (∫ t in (0 : ℝ)..(U / R), F t) = ∫ u in (0 : ℝ)..U, F (u / R) := by
+        have h := intervalIntegral.integral_comp_div (f := F) (a := (0 : ℝ)) (b := U) hR_pos.ne'
+        rw [zero_div, Complex.real_smul] at h
+        exact h.symm
+      rw [hcov, ← intervalIntegral.integral_sub
+        ((hF_cont.comp (continuous_id.div_const R)).intervalIntegrable _ _)
+        (hMf_cont.intervalIntegrable _ _)]
+      have hpt : ∀ u ∈ Set.Icc (0 : ℝ) U,
+          ‖F (u / R) - Mf u‖ ≤ 2 * r * U ^ 3 / R := by
+        intro u hu
+        have huR_r : (u / R) * r ≤ 1 / 2 := by
+          have h1 : (u / R) * r ≤ (U / R) * (10 : ℝ) ^ 20 :=
+            mul_le_mul (div_le_div_of_nonneg_right hu.2 hR_pos.le) hr_hi hr_pos.le (by positivity)
+          have h2 : (U / R) * (10 : ℝ) ^ 20 ≤ 1 / 2 := by
+            rw [div_mul_eq_mul_div, div_le_iff₀ hR_pos]
+            have h3 : (10 : ℝ) ^ 45 ≤ (10 : ℝ) ^ 1696 :=
+              pow_le_pow_right₀ (by norm_num) (by omega)
+            have h4 : U * (10 : ℝ) ^ 20 ≤ (1 / 2 : ℝ) * (10 : ℝ) ^ 45 := by dsimp [U]; norm_num
+            nlinarith [hR_ge]
+          linarith
+        let Eu : ℂ := ∑ k : Fin m, (Complex.log ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k) +
+          ((u / R : ℝ) : ℂ) * v k + (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2)
+        have hF_eq : F (u / R) = Mf u * Complex.exp Eu := by
+          have hfac : ∀ k : Fin m,
+              (1 : ℂ) - ((u / R : ℝ) : ℂ) * v k =
+                Complex.exp (-((u / R : ℝ) : ℂ) * v k - (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2 +
+                  (Complex.log ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k) +
+                    ((u / R : ℝ) : ℂ) * v k + (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2)) := by
+            intro k
+            have hlt : ‖((u / R : ℝ) : ℂ) * v k‖ < 1 := by
+              rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (div_nonneg hu.1 hR_pos.le)]
+              have := mul_le_mul_of_nonneg_left (hv_le k) (div_nonneg hu.1 hR_pos.le)
+              linarith
+            have hc := (complex_log_one_sub_cubic hlt).1
+            convert hc using 2; ring
+          have hsum_eq : ∑ k : Fin m, (-((u / R : ℝ) : ℂ) * v k -
+                (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2 +
+                (Complex.log ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k) +
+                  ((u / R : ℝ) : ℂ) * v k + (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2)) =
+              (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2) + Eu := by
+            rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+            have hs1 : ∑ k : Fin m, -((u / R : ℝ) : ℂ) * v k = -z * (u : ℂ) := by
+              rw [← Finset.mul_sum]
+              dsimp [z, Z]
+              rw [Complex.ofReal_div]
+              ring
+            have hs2 : ∑ k : Fin m, (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2 =
+                γ * (u : ℂ) ^ 2 / 2 := by
+              simp_rw [mul_pow]
+              rw [← Finset.sum_div, ← Finset.mul_sum]
+              dsimp [γ, Γ]
+              rw [Complex.ofReal_div, div_pow, ← Complex.ofReal_pow, hR_sq]
+              ring
+            change (∑ k : Fin m, -((u / R : ℝ) : ℂ) * v k) -
+                (∑ k : Fin m, (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2) + Eu =
+              (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2) + Eu
+            rw [hs1, hs2]
+          dsimp [F, Mf]
+          calc ∏ k : Fin m, ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k)
+              = ∏ k : Fin m, Complex.exp (-((u / R : ℝ) : ℂ) * v k -
+                  (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2 +
+                  (Complex.log ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k) +
+                    ((u / R : ℝ) : ℂ) * v k + (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2)) :=
+                Finset.prod_congr rfl fun k _ => hfac k
+            _ = Complex.exp (∑ k : Fin m, (-((u / R : ℝ) : ℂ) * v k -
+                  (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2 +
+                  (Complex.log ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k) +
+                    ((u / R : ℝ) : ℂ) * v k + (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2))) :=
+                (Complex.exp_sum _ _).symm
+            _ = Complex.exp ((-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2) + Eu) := by rw [hsum_eq]
+            _ = Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2) * Complex.exp Eu :=
+                Complex.exp_add _ _
+        have hEu_le : ‖Eu‖ ≤ (2 / 3 : ℝ) * r * U ^ 3 / R := by
+          calc ‖Eu‖
+              ≤ ∑ k : Fin m, ‖Complex.log ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k) +
+                  ((u / R : ℝ) : ℂ) * v k + (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2‖ :=
+                norm_sum_le _ _
+            _ ≤ ∑ k : Fin m, (2 / 3 : ℝ) * (U / R) ^ 3 * r * ‖v k‖ ^ 2 := by
+                refine Finset.sum_le_sum fun k _ => ?_
+                have hw_le : ‖((u / R : ℝ) : ℂ) * v k‖ ≤ 1 / 2 := by
+                  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (div_nonneg hu.1 hR_pos.le)]
+                  have := mul_le_mul_of_nonneg_left (hv_le k) (div_nonneg hu.1 hR_pos.le)
+                  linarith
+                have hc := (complex_log_one_sub_cubic (lt_of_le_of_lt hw_le (by norm_num))).2
+                have hnum : ‖((u / R : ℝ) : ℂ) * v k‖ ^ 3 ≤ (U / R) ^ 3 * r * ‖v k‖ ^ 2 := by
+                  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (div_nonneg hu.1 hR_pos.le),
+                    mul_pow]
+                  have hu_pow : (u / R) ^ 3 ≤ (U / R) ^ 3 :=
+                    pow_le_pow_left₀ (div_nonneg hu.1 hR_pos.le)
+                      (div_le_div_of_nonneg_right hu.2 hR_pos.le) 3
+                  have hv_pow : ‖v k‖ ^ 3 ≤ r * ‖v k‖ ^ 2 := by
+                    calc ‖v k‖ ^ 3 = ‖v k‖ * ‖v k‖ ^ 2 := by ring
+                      _ ≤ r * ‖v k‖ ^ 2 := mul_le_mul_of_nonneg_right (hv_le k) (sq_nonneg _)
+                  have hmul := mul_le_mul hu_pow hv_pow (pow_nonneg (norm_nonneg _) 3) (by positivity)
+                  linarith [show (U / R) ^ 3 * (r * ‖v k‖ ^ 2) = (U / R) ^ 3 * r * ‖v k‖ ^ 2 by ring]
+                calc ‖Complex.log ((1 : ℂ) - ((u / R : ℝ) : ℂ) * v k) +
+                        ((u / R : ℝ) : ℂ) * v k + (((u / R : ℝ) : ℂ) * v k) ^ 2 / 2‖
+                    ≤ ‖((u / R : ℝ) : ℂ) * v k‖ ^ 3 / (3 * (1 - ‖((u / R : ℝ) : ℂ) * v k‖)) := hc
+                  _ ≤ ((U / R) ^ 3 * r * ‖v k‖ ^ 2) / (3 * (1 / 2)) :=
+                      div_le_div₀ (by positivity) hnum (by norm_num) (by linarith)
+                  _ = (2 / 3 : ℝ) * (U / R) ^ 3 * r * ‖v k‖ ^ 2 := by ring
+            _ = (2 / 3 : ℝ) * (U / R) ^ 3 * r * R2 := by
+                rw [← Finset.mul_sum, ← hR2_eq_sum]
+            _ = (2 / 3 : ℝ) * r * U ^ 3 / R := by
+                rw [div_pow, ← hR_sq]
+                field_simp [hR_pos.ne']
+                ring
+        have hEu_le1 : ‖Eu‖ ≤ 1 := by
+          have h1 : (2 / 3 : ℝ) * r * U ^ 3 / R ≤ 1 := by
+            rw [div_le_one hR_pos]
+            have h2 : (10 : ℝ) ^ 93 ≤ (10 : ℝ) ^ 1696 :=
+              pow_le_pow_right₀ (by norm_num) (by omega)
+            have h3 : (2 / 3 : ℝ) * (10 : ℝ) ^ 20 * U ^ 3 ≤ (10 : ℝ) ^ 93 := by
+              dsimp [U]; norm_num
+            nlinarith [hr_hi, hR_ge]
+          exact hEu_le.trans h1
+        have hMf_le1 : ‖Mf u‖ ≤ 1 := by
+          dsimp [Mf]
+          rw [Complex.norm_exp, Real.exp_le_one_iff]
+          have hre : (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2).re =
+              -z.re * u - γ.re * u ^ 2 / 2 := by
+            simp [Complex.sub_re, Complex.mul_re, sq]
+          rw [hre]
+          nlinarith [hz_re, hγ_re, hu.1, sq_nonneg u]
+        have hdiff_eq : F (u / R) - Mf u = Mf u * (Complex.exp Eu - 1) := by
+          rw [hF_eq]; ring
+        rw [hdiff_eq, norm_mul]
+        have hexp_lip := complex_norm_exp_sub_one_le Eu
+        have hexp_Eu : Real.exp ‖Eu‖ ≤ 3 := by
+          have h1 : Real.exp ‖Eu‖ ≤ Real.exp 1 := Real.exp_le_exp.mpr hEu_le1
+          linarith [Real.exp_one_lt_d9]
+        have hlip3 : ‖Complex.exp Eu - 1‖ ≤ 3 * ‖Eu‖ := by nlinarith [norm_nonneg Eu]
+        have hmul := mul_le_mul hMf_le1 (hlip3.trans (by linarith [hEu_le] : 3 * ‖Eu‖ ≤ 2 * r * U ^ 3 / R))
+          (norm_nonneg _) (by norm_num)
+        linarith
+      calc ‖∫ u in (0 : ℝ)..U, (F (u / R) - Mf u)‖
+          ≤ ∫ u in (0 : ℝ)..U, ‖F (u / R) - Mf u‖ :=
+            intervalIntegral.norm_integral_le_integral_norm hU_pos.le
+        _ ≤ ∫ _u in (0 : ℝ)..U, (2 * r * U ^ 3 / R) :=
+            intervalIntegral.integral_mono_on hU_pos.le
+              ((hF_cont.comp (continuous_id.div_const R)).sub hMf_cont.continuousOn).norm.intervalIntegrable
+              (continuous_const.intervalIntegrable _ _) hpt
+        _ = U * (2 * r * U ^ 3 / R) := by
+            rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul]
+        _ ≤ 1 / (10 : ℝ) ^ 1000 := by
+            rw [show U * (2 * r * U ^ 3 / R) = 2 * r * U ^ 4 / R by ring,
+              div_le_div_iff₀ hR_pos (by positivity)]
+            have h1 : (10 : ℝ) ^ 1117 ≤ (10 : ℝ) ^ 1696 :=
+              pow_le_pow_right₀ (by norm_num) (by omega)
+            have h2 : 2 * (10 : ℝ) ^ 20 * U ^ 4 * (10 : ℝ) ^ 1000 ≤ (10 : ℝ) ^ 1117 := by
+              dsimp [U]; norm_num
+            nlinarith [hr_hi, hR_ge]
+    -- 2c. Lower bound on the Gaussian model `‖∫₀^U Mf‖ ≥ 6 / 10^{67}`
+    have hM_lower : (6 / (10 : ℝ) ^ 67) ≤ ‖∫ u in (0 : ℝ)..U, Mf u‖ := by
+      by_cases hz10 : ‖z‖ ≤ 10
+      · have hgauss := lem_gaussian_complete hz_re hz10 (by linarith : (599 / 1000 : ℝ) ≤ γ.re) hγ_norm
+        have h6_le_U : (6 : ℝ) ≤ U := by dsimp [U]; norm_num
+        have hsplit_M : (∫ u in (0 : ℝ)..U, Mf u) =
+            (∫ u in (0 : ℝ)..6, Mf u) + (∫ u in (6 : ℝ)..U, Mf u) :=
+          (intervalIntegral.integral_add_adjacent_intervals
+            (hMf_cont.intervalIntegrable 0 6) (hMf_cont.intervalIntegrable 6 U)).symm
+        have htail_M : ‖∫ u in (6 : ℝ)..U, Mf u‖ ≤ (1 / 100000 : ℝ) := by
+          have hftc_M : ∫ u in (6 : ℝ)..U, u * Real.exp (-(48 / 100 : ℝ) * u ^ 2) ≤
+              Real.exp (-(48 / 100 : ℝ) * 6 ^ 2) / (96 / 100 : ℝ) := by
+            let G : ℝ → ℝ := fun u => -Real.exp (-(48 / 100 : ℝ) * u ^ 2) / (96 / 100 : ℝ)
+            have hG : ∀ u ∈ Set.uIcc (6 : ℝ) U,
+                HasDerivAt G (u * Real.exp (-(48 / 100 : ℝ) * u ^ 2)) u := by
+              intro u _
+              have h1 : HasDerivAt (fun s : ℝ => -(48 / 100 : ℝ) * s ^ 2) (-(96 / 100 : ℝ) * u) u := by
+                have h := ((hasDerivAt_id u).pow 2).const_mul (-(48 / 100 : ℝ))
+                refine h.congr_deriv ?_; simp only [id_eq]; ring
+              have h2 := (h1.exp.neg).div_const (96 / 100 : ℝ)
+              refine h2.congr_deriv ?_
+              ring
+            have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hG
+              ((continuous_id.mul (Real.continuous_exp.comp
+                (continuous_const.mul (continuous_id.pow 2)))).intervalIntegrable _ _)
+            rw [hftc]
+            dsimp [G]
+            have hnn : 0 ≤ Real.exp (-(48 / 100 : ℝ) * U ^ 2) / (96 / 100 : ℝ) := by positivity
+            linarith
+          have hdom_M : Continuous (fun u : ℝ => (1 / 6 : ℝ) * (u * Real.exp (-(48 / 100 : ℝ) * u ^ 2))) :=
+            continuous_const.mul (continuous_id.mul
+              (Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2))))
+          have h1 : ‖∫ u in (6 : ℝ)..U, Mf u‖ ≤
+              (1 / 6 : ℝ) * (Real.exp (-(48 / 100 : ℝ) * 6 ^ 2) / (96 / 100 : ℝ)) := by
+            calc ‖∫ u in (6 : ℝ)..U, Mf u‖
+                ≤ ∫ u in (6 : ℝ)..U, ‖Mf u‖ :=
+                  intervalIntegral.norm_integral_le_integral_norm h6_le_U
+              _ ≤ ∫ u in (6 : ℝ)..U, (1 / 6 : ℝ) * (u * Real.exp (-(48 / 100 : ℝ) * u ^ 2)) := by
+                  refine intervalIntegral.integral_mono_on h6_le_U
+                    (hMf_cont.norm.intervalIntegrable _ _) (hdom_M.intervalIntegrable _ _) fun u hu => ?_
+                  dsimp [Mf]
+                  rw [Complex.norm_exp]
+                  have hre : (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2).re =
+                      -z.re * u - γ.re * u ^ 2 / 2 := by
+                    simp [Complex.sub_re, Complex.mul_re, sq]
+                  rw [hre]
+                  have hexp : Real.exp (-z.re * u - γ.re * u ^ 2 / 2) ≤
+                      Real.exp (-(48 / 100 : ℝ) * u ^ 2) :=
+                    Real.exp_le_exp.mpr (by nlinarith [hz_re, hγ_re, hu.1, sq_nonneg u])
+                  have hu6 : (1 : ℝ) ≤ (1 / 6 : ℝ) * u := by linarith [hu.1]
+                  nlinarith [Real.exp_pos (-(48 / 100 : ℝ) * u ^ 2)]
+              _ = (1 / 6 : ℝ) * ∫ u in (6 : ℝ)..U, u * Real.exp (-(48 / 100 : ℝ) * u ^ 2) :=
+                  intervalIntegral.integral_const_mul _ _
+              _ ≤ (1 / 6 : ℝ) * (Real.exp (-(48 / 100 : ℝ) * 6 ^ 2) / (96 / 100 : ℝ)) :=
+                  mul_le_mul_of_nonneg_left hftc_M (by norm_num)
+          have hexp_17 : (20000 : ℝ) ≤ Real.exp ((48 / 100 : ℝ) * 6 ^ 2) := by
+            have hsum := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ (48 / 100 : ℝ) * 6 ^ 2) 7
+            norm_num [Finset.sum_range_succ, Nat.factorial] at hsum
+            linarith
+          have hinv : Real.exp (-(48 / 100 : ℝ) * 6 ^ 2) ≤ 1 / 20000 := by
+            rw [show -(48 / 100 : ℝ) * 6 ^ 2 = -((48 / 100 : ℝ) * 6 ^ 2) by ring,
+              Real.exp_neg, one_div]
+            exact inv_anti₀ (by norm_num) hexp_17
+          linarith
+        have htri : ‖∫ u in (0 : ℝ)..6, Mf u‖ ≤
+            ‖∫ u in (0 : ℝ)..U, Mf u‖ + ‖∫ u in (6 : ℝ)..U, Mf u‖ := by
+          have h := norm_le_norm_add_norm_sub (∫ u in (0 : ℝ)..6, Mf u) (∫ u in (0 : ℝ)..U, Mf u)
+          have hsub : (∫ u in (0 : ℝ)..U, Mf u) - (∫ u in (0 : ℝ)..6, Mf u) =
+              ∫ u in (6 : ℝ)..U, Mf u := by rw [hsplit_M]; ring
+          have h2 : ‖∫ u in (0 : ℝ)..6, Mf u‖ ≤
+              ‖∫ u in (0 : ℝ)..U, Mf u‖ + ‖(∫ u in (0 : ℝ)..U, Mf u) - (∫ u in (0 : ℝ)..6, Mf u)‖ := by
+            have := norm_sub_le (∫ u in (0 : ℝ)..U, Mf u)
+              ((∫ u in (0 : ℝ)..U, Mf u) - (∫ u in (0 : ℝ)..6, Mf u))
+            simpa using this
+          rw [hsub] at h2
+          exact h2
+        have hsmall : (6 / (10 : ℝ) ^ 67) ≤ (15 / 100000 : ℝ) := by
+          rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+          have h1 : (10 : ℝ) ^ 6 ≤ (10 : ℝ) ^ 67 :=
+            pow_le_pow_right₀ (by norm_num) (by omega)
+          nlinarith
+        linarith
+      · push Not at hz10
+        have hmid := compact_smallA_mid_z_model hz_re hz10.le hz_lt.le hγ_re hγ_norm le_rfl
+        have h4 : 4 / ‖z‖ ≤ (4 / 10 : ℝ) := by
+          rw [div_le_div_iff₀ (by linarith) (by norm_num)]
+          linarith
+        have h1_le : (1 : ℝ) ≤ ‖z * (∫ u in (0 : ℝ)..U, Mf u)‖ +
+            ‖z * (∫ u in (0 : ℝ)..U, Mf u) - 1‖ := by
+          have h := norm_le_norm_sub_add (1 : ℂ) (z * (∫ u in (0 : ℝ)..U, Mf u))
+          rw [norm_one, norm_sub_rev] at h
+          linarith
+        rw [norm_mul] at h1_le
+        have h610 : (6 / 10 : ℝ) ≤ ‖z‖ * ‖∫ u in (0 : ℝ)..U, Mf u‖ := by linarith
+        have hmul : ‖z‖ * ‖∫ u in (0 : ℝ)..U, Mf u‖ ≤
+            (10 : ℝ) ^ 66 * ‖∫ u in (0 : ℝ)..U, Mf u‖ :=
+          mul_le_mul_of_nonneg_right hz_lt.le (norm_nonneg _)
+        rw [div_le_iff₀ (by positivity)]
+        have h67 : (10 : ℝ) ^ 67 = 10 * (10 : ℝ) ^ 66 := by ring
+        rw [h67]
+        linarith
+    -- 2d. Combine `hM_lower`, `hcomp_main`, `htail_R` with `hRI_le` for contradiction
+    have hI_split : I = (∫ t in (0 : ℝ)..(U / R), F t) + (∫ t in (U / R)..1, F t) :=
+      (intervalIntegral.integral_add_adjacent_intervals
+        (hF_cont.intervalIntegrable 0 (U / R)) (hF_cont.intervalIntegrable (U / R) 1)).symm
+    have hRI_diff : ‖(R : ℂ) * I - ∫ u in (0 : ℝ)..U, Mf u‖ ≤ 2 / (10 : ℝ) ^ 1000 := by
+      have heq : (R : ℂ) * I - ∫ u in (0 : ℝ)..U, Mf u =
+          ((R : ℂ) * (∫ t in (0 : ℝ)..(U / R), F t) - ∫ u in (0 : ℝ)..U, Mf u) +
+            (R : ℂ) * (∫ t in (U / R)..1, F t) := by
+        rw [hI_split]; ring
+      rw [heq]
+      have htri := norm_add_le
+        ((R : ℂ) * (∫ t in (0 : ℝ)..(U / R), F t) - ∫ u in (0 : ℝ)..U, Mf u)
+        ((R : ℂ) * (∫ t in (U / R)..1, F t))
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri
+      linarith
+    have hRI_lower : (6 / (10 : ℝ) ^ 67) ≤ R * ‖I‖ + 2 / (10 : ℝ) ^ 1000 := by
+      have h := norm_le_norm_sub_add (∫ u in (0 : ℝ)..U, Mf u) ((R : ℂ) * I)
+      rw [norm_sub_rev, norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at h
+      linarith
+    have h1000 : (3 / (10 : ℝ) ^ 1000) < (6 / (10 : ℝ) ^ 67) := by
+      rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+      have h1 : (10 : ℝ) ^ 67 < (10 : ℝ) ^ 1000 :=
+        pow_lt_pow_right₀ (by norm_num) (by omega)
+      nlinarith
+    linarith
+
 end CompactRangeNormalized
 
 #print axioms pointwise_chord_exp_bound
@@ -13572,5 +14323,6 @@ end CompactRangeNormalized
 #print axioms compact_second_moment_lower
 #print axioms compact_envelope_bound
 #print axioms compact_smallA_params
+#print axioms compact_smallA_normalized
 
 end BorceaP1

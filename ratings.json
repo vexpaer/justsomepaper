@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "274 graded entries; 2 Pending. 276 projects represented in ratings.json. MO 475014 and Gallian–Schoenhard remain Pending pending separate O.W.L. assessments.",
+  "assessment_note": "277 rating entries; 3 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,8 +18,8 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 24,
-    "E": 4,
+    "O": 4,
+    "E": 24,
     "A": 24,
     "P": 157,
     "D": 54,
@@ -28,34 +28,74 @@
   },
   "projects": {
     "papers/refined-bmv-53-63-all-dimensions": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 93,
       "dimensions": {
-        "difficulty": 23,
-        "originality": 24,
-        "importance": 19,
-        "reach": 14,
+        "difficulty": 21,
+        "originality": 21,
+        "importance": 15,
+        "reach": 13,
         "history_attention": 8,
-        "method_innovation": 5
+        "method_innovation": 4
       },
-      "o_gate": "met",
-      "note": "Provisional first complete all-dimensional (d >= 1) proof of the (5,3), (3,5), (6,3), and (3,6) lower bounds of Hägele's refined Bessis-Moussa-Villani conjecture (Open Quantum Problems #40 / M14; explicitly listed open for d >= 3 in Hägele arXiv:2611.00129 §7 and Ma-Zhang zenodo.org/records/24578015) for all PSD A, B and Hermitian alpha, beta, with exact equality characterization (AB = BA / [alpha,beta] = 0, including singular matrices) via an exact 4-block multi-pole Cauchy-kernel identity over Z[u,v,w] certified by strictly positive Sylvester leading principal minors for (5,3) and a 2-line integer Cauchy-kernel identity for (6,3), plus an all-m isosceles trace inequality and exact discrete/continuous concentric shell reductions for m=3. Not Lean-formalized (未形式化)."
+      "total": 82,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "basis": "Four fixed exponent pairs in every dimension, equality and shell reductions are substantial; the unrestricted refined BMV conjecture remains open. The cited long BMV history is not evidence that this particular slice has equivalent international impact.",
+      "evidence": [
+        "https://openquantumproblems.com/p/M14",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/refined-bmv-53-63-all-dimensions"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first complete all-dimensional (d >= 1) proof of the (5,3), (3,5), (6,3), and (3,6) lower bounds of Hägele's refined Bessis-Moussa-Villani conjecture (Open Quantum Problems #40 / M14; explicitly listed open for d >= 3 in Hägele arXiv:2611.00129 §7 and Ma-Zhang zenodo.org/records/24578015) for all PSD A, B and Hermitian alpha, beta, with exact equality characterization (AB = BA / [alpha,beta] = 0, including singular matrices) via an exact 4-block multi-pole Cauchy-kernel identity over Z[u,v,w] certified by strictly positive Sylvester leading principal minors for (5,3) and a 2-line integer Cauchy-kernel identity for (6,3), plus an all-m isosceles trace inequality and exact discrete/continuous concentric shell reductions for m=3. Not Lean-formalized (未形式化).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 93,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Four fixed exponent pairs in every dimension, equality and shell reductions are substantial; the unrestricted refined BMV conjecture remains open. The cited long BMV history is not evidence that this particular slice has equivalent international impact.",
+        "independent_impact": "reach 13 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/exterior-robin-second-eigenvalue-perimeter": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 92,
       "dimensions": {
-        "difficulty": 22,
-        "originality": 24,
-        "importance": 19,
-        "reach": 14,
-        "history_attention": 8,
-        "method_innovation": 5
+        "difficulty": 20,
+        "originality": 20,
+        "importance": 15,
+        "reach": 13,
+        "history_attention": 4,
+        "method_innovation": 4
       },
-      "o_gate": "met",
-      "note": "Provisional first complete purely analytic, zero-computer-aid proof of Krejčiřík–Lotoreichik Conjecture 1.2(b) (Calc. Var. Partial Differ. Equ. 63 (2024), 223, arXiv:2307.14286; listed open in arXiv:2610.34320 Oct 2026 and arXiv:2611.28827 M17) for all centrally symmetric convex planar domains and all alpha in R (strict for non-disks when alpha < -1/R), plus all centrally symmetric simply connected Lipschitz domains without convexity in the near-critical regime alpha in [alpha_0/R, 0) (alpha_0 ~ -1.240976, giving alpha_*(Omega^c) >= -2pi/L). Combines exterior Riemann map + Carleman H^1 inequality (k in (0, 9/20]) with a new non-perturbative second-antiderivative exponential amplitude A(s)=exp(gamma*Psi(s)) in parallel coordinates (k >= 2/5), certified by exact rational Riccati and polynomial certificates. Not Lean-formalized (未形式化)."
+      "total": 76,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "basis": "A substantial scoped solution of the centrally symmetric planar exterior Robin problem, with a near-critical extension; the general shape problem and breadth of method adoption are not established.",
+      "evidence": [
+        "https://arxiv.org/abs/2307.14286",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/exterior-robin-second-eigenvalue-perimeter"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first complete purely analytic, zero-computer-aid proof of Krejčiřík–Lotoreichik Conjecture 1.2(b) (Calc. Var. Partial Differ. Equ. 63 (2024), 223, arXiv:2307.14286; listed open in arXiv:2610.34320 Oct 2026 and arXiv:2611.28827 M17) for all centrally symmetric convex planar domains and all alpha in R (strict for non-disks when alpha < -1/R), plus all centrally symmetric simply connected Lipschitz domains without convexity in the near-critical regime alpha in [alpha_0/R, 0) (alpha_0 ~ -1.240976, giving alpha_*(Omega^c) >= -2pi/L). Combines exterior Riemann map + Carleman H^1 inequality (k in (0, 9/20]) with a new non-perturbative second-antiderivative exponential amplitude A(s)=exp(gamma*Psi(s)) in parallel coordinates (k >= 2/5), certified by exact rational Riccati and polynomial certificates. Not Lean-formalized (未形式化).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 92,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "A substantial scoped solution of the centrally symmetric planar exterior Robin problem, with a near-critical extension; the general shape problem and breadth of method adoption are not established.",
+        "independent_impact": "reach 13 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/erdos-949-pair-conditioned": {
       "grade": "P",
@@ -84,133 +124,234 @@
       "assessment_scope": "Conditional mathematical advance only; no unrestricted resolution of Erdős Problem 949 and no Lean formalization. Mathematical priority remains provisional."
     },
     "papers/hilbert-schmidt-entanglement-locc-monotonicity": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 92,
       "dimensions": {
-        "difficulty": 20,
-        "originality": 25,
-        "importance": 19,
-        "reach": 15,
-        "history_attention": 8,
-        "method_innovation": 5
+        "difficulty": 19,
+        "originality": 19,
+        "importance": 16,
+        "reach": 12,
+        "history_attention": 7,
+        "method_innovation": 4
       },
-      "o_gate": "met",
-      "note": "Provisional first complete resolution of the 27-year-old Witte-Trucks (1999) / Ozawa (2000) / Guo (arXiv:2512.21992, Dec 2025) / Pandya (arXiv:2308.06245v3, Nov 2026) open problem on weak and strong LOCC monotonicity of Hilbert-Schmidt entanglement D_HS and E_HS = D_HS^2 across all dimensions and operational regimes, including exact decomposable KKT witnesses on C^3 x C^2, unbounded two-qubit selective violation of E_HS, unital-channel monotonicity, and analytic strict concavity on Schmidt-rank-2 pure states. Not Lean-formalized (未形式化)."
+      "total": 77,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "basis": "Credit the fixed-dimensional witnesses, selective violations and positive regimes, not the longstanding known failure of Hilbert–Schmidt contractivity. A complete historical monotonicity breakthrough is not established by the record; distinguish distance contractivity from LOCC distance to separable states.",
+      "evidence": [
+        "https://arxiv.org/abs/quant-ph/0002036",
+        "https://www.emergentmind.com/open-problems/locc-average-monotonicity-of-hilbert-schmidt-entanglement",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/hilbert-schmidt-entanglement-locc-monotonicity"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first complete resolution of the 27-year-old Witte-Trucks (1999) / Ozawa (2000) / Guo (arXiv:2512.21992, Dec 2025) / Pandya (arXiv:2308.06245v3, Nov 2026) open problem on weak and strong LOCC monotonicity of Hilbert-Schmidt entanglement D_HS and E_HS = D_HS^2 across all dimensions and operational regimes, including exact decomposable KKT witnesses on C^3 x C^2, unbounded two-qubit selective violation of E_HS, unital-channel monotonicity, and analytic strict concavity on Schmidt-rank-2 pure states. Not Lean-formalized (未形式化).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 92,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 16 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Credit the fixed-dimensional witnesses, selective violations and positive regimes, not the longstanding known failure of Hilbert–Schmidt contractivity. A complete historical monotonicity breakthrough is not established by the record; distinguish distance contractivity from LOCC distance to separable states.",
+        "independent_impact": "reach 12 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/hyperbolic-exterior-robin-critical": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 92,
       "dimensions": {
-        "difficulty": 21,
-        "originality": 25,
-        "importance": 18,
-        "reach": 15,
-        "history_attention": 8,
-        "method_innovation": 5
+        "difficulty": 20,
+        "originality": 21,
+        "importance": 15,
+        "reach": 13,
+        "history_attention": 3,
+        "method_innovation": 4
       },
-      "basis": "Provisional first complete analytic resolution of the Celentano-Krejcirik-Lotoreichik Conjecture (arXiv:2601.10280, Jan 2026, Section 1.3 and Remark 3.11) on positive critical Robin couplings alpha_*(Omega^ext) > 0 for non-convex simply-connected exterior domains in the hyperbolic plane H^2, generalized to all dimensions H^d (d >= 2) with the exact sharp universal circumradius ceiling. Proves alpha_*(Omega^ext) < w_d(R_out(Omega)) < ((d-1)/2) tanh(R_out(Omega)/2) < (d-1)/2 for every bounded Lipschitz domain Omega subset H^d with connected exterior, where w_d(r) = -phi_0'(r)/phi_0(r) for phi_0(r) = 2F1((d-1)/2,(d-1)/2;d/2;-sinh^2(r/2)) (closed forms w_2(r) = (K(tanh^2(r/2)) - E(tanh^2(r/2)))/(2 tanh(r/2) K(tanh^2(r/2))) in H^2 and w_3(r) = coth r - 1/r in H^3, plus elementary odd-d raising recurrence). Proof combines the Picone identity with a weighted transience trace inequality exploiting integrability of 1/(phi_0^2 sinh^{d-1} r) at infinity. Conversely, elementary C^infinity-smooth simply-connected C-shaped Helmholtz resonators prove sup_{R_out<=R_0} alpha_*(Omega^ext) = w_d(R_0) and sup_Omega alpha_*(Omega^ext) = (d-1)/2 (both unattained), arbitrary discrete multiplicity N below (d-1)^2/4 for any alpha < (d-1)/2, and sharp interior geodesic-ball rigidity at energy (d-1)^2/4. Not Lean-formalized; independently audited via SymPy and 50-digit mpmath (verify_hyperbolic_robin.py).",
-      "total": 92,
+      "basis": "Full claimed positive-coupling construction plus all-dimensional sharp circumradius law is significant specialist work. The conjecture was posed in 2026; independent sustained attention and comparable international impact are not demonstrated.",
+      "total": 76,
       "gate_checks": {
+        "A": true,
         "E": true,
-        "O": true
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2601.10280",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/hyperbolic-exterior-robin-critical"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first complete analytic resolution of the Celentano-Krejcirik-Lotoreichik Conjecture (arXiv:2601.10280, Jan 2026, Section 1.3 and Remark 3.11) on positive critical Robin couplings alpha_*(Omega^ext) > 0 for non-convex simply-connected exterior domains in the hyperbolic plane H^2, generalized to all dimensions H^d (d >= 2) with the exact sharp universal circumradius ceiling. Proves alpha_*(Omega^ext) < w_d(R_out(Omega)) < ((d-1)/2) tanh(R_out(Omega)/2) < (d-1)/2 for every bounded Lipschitz domain Omega subset H^d with connected exterior, where w_d(r) = -phi_0'(r)/phi_0(r) for phi_0(r) = 2F1((d-1)/2,(d-1)/2;d/2;-sinh^2(r/2)) (closed forms w_2(r) = (K(tanh^2(r/2)) - E(tanh^2(r/2)))/(2 tanh(r/2) K(tanh^2(r/2))) in H^2 and w_3(r) = coth r - 1/r in H^3, plus elementary odd-d raising recurrence). Proof combines the Picone identity with a weighted transience trace inequality exploiting integrability of 1/(phi_0^2 sinh^{d-1} r) at infinity. Conversely, elementary C^infinity-smooth simply-connected C-shaped Helmholtz resonators prove sup_{R_out<=R_0} alpha_*(Omega^ext) = w_d(R_0) and sup_Omega alpha_*(Omega^ext) = (d-1)/2 (both unattained), arbitrary discrete multiplicity N below (d-1)^2/4 for any alpha < (d-1)/2, and sharp interior geodesic-ball rigidity at energy (d-1)^2/4. Not Lean-formalized; independently audited via SymPy and 50-digit mpmath (verify_hyperbolic_robin.py).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 92,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Full claimed positive-coupling construction plus all-dimensional sharp circumradius law is significant specialist work. The conjecture was posed in 2026; independent sustained attention and comparable international impact are not demonstrated.",
+        "independent_impact": "reach 13 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
       }
     },
     "papers/cassano-lotoreichik-mit-bag-cone": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 92,
       "dimensions": {
-        "difficulty": 21,
-        "originality": 25,
-        "importance": 18,
-        "reach": 15,
-        "history_attention": 8,
-        "method_innovation": 5
+        "difficulty": 20,
+        "originality": 21,
+        "importance": 15,
+        "reach": 11,
+        "history_attention": 4,
+        "method_innovation": 4
       },
-      "basis": "Provisional first complete analytic resolution of the Cassano-Lotoreichik Conjecture (B. Cassano & V. Lotoreichik, Math. Nachr. 297 (2024), 1006-1041, Remark 2.4, arXiv:2201.08192) on the essential self-adjointness and H^1-domain characterization of the 3D MIT bag Dirac operator D_omega on all non-convex circular cones C_omega (omega in (pi/2, pi)). Derives an exact first-order Riccati ODE for the Ferrers associated Legendre ratio R(theta) = (lambda+k+1) P_lambda^{-k-1}(cos theta) / P_{lambda-1}^{-k}(cos theta) with barrier derivative R'(theta)|_{R=1} = (sin theta - 1)(2k + 1 - 2 lambda sin theta)/(sin theta cos theta), giving a unified elementary proof of sigma(K_omega) intersect [-1/2, 1/2] = empty for all omega in (0, pi) \\ {pi/2} and sigma(T_k) intersect [-1, 1] = empty for all k not in {0, -1}. Further proves lambda_min(omega) in (1/2, 1) for all omega in (pi/2, pi), lim_{omega -> (pi/2)+} lambda_min(omega) = lim_{omega -> pi-} lambda_min(omega) = 1, and a strictly positive uniform gap lambda_* > 1/2 (numerically lambda_* = 0.791527176811 at omega_* = 0.782361464715*pi), yielding essential self-adjointness and H^1-regularity for D_omega and quantum-dot operators D_omega^theta on all circular cones plus a uniform Hardy constant c_* = (lambda_* - 1/2)^2 = 0.084988 and Coulomb stability margin. Convex-domain prior work (Cassano-Lotoreichik 2024; Pankrashkin 2025, hal-05283031v1) is credited. Not Lean-formalized; independently audited via SymPy general-m symbolic proofs and 50-digit mpmath numerics (verify_cassano_lotoreichik.py).",
-      "total": 92,
+      "basis": "A claimed solution of the published nonconvex-cone question plus uniform gap and Hardy consequences. Strong operator-theoretic contribution, but a specific model/geometry and limited documented broader significance.",
+      "total": 75,
       "gate_checks": {
+        "A": true,
         "E": true,
-        "O": true
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2201.08192",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/cassano-lotoreichik-mit-bag-cone"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first complete analytic resolution of the Cassano-Lotoreichik Conjecture (B. Cassano & V. Lotoreichik, Math. Nachr. 297 (2024), 1006-1041, Remark 2.4, arXiv:2201.08192) on the essential self-adjointness and H^1-domain characterization of the 3D MIT bag Dirac operator D_omega on all non-convex circular cones C_omega (omega in (pi/2, pi)). Derives an exact first-order Riccati ODE for the Ferrers associated Legendre ratio R(theta) = (lambda+k+1) P_lambda^{-k-1}(cos theta) / P_{lambda-1}^{-k}(cos theta) with barrier derivative R'(theta)|_{R=1} = (sin theta - 1)(2k + 1 - 2 lambda sin theta)/(sin theta cos theta), giving a unified elementary proof of sigma(K_omega) intersect [-1/2, 1/2] = empty for all omega in (0, pi) \\ {pi/2} and sigma(T_k) intersect [-1, 1] = empty for all k not in {0, -1}. Further proves lambda_min(omega) in (1/2, 1) for all omega in (pi/2, pi), lim_{omega -> (pi/2)+} lambda_min(omega) = lim_{omega -> pi-} lambda_min(omega) = 1, and a strictly positive uniform gap lambda_* > 1/2 (numerically lambda_* = 0.791527176811 at omega_* = 0.782361464715*pi), yielding essential self-adjointness and H^1-regularity for D_omega and quantum-dot operators D_omega^theta on all circular cones plus a uniform Hardy constant c_* = (lambda_* - 1/2)^2 = 0.084988 and Coulomb stability margin. Convex-domain prior work (Cassano-Lotoreichik 2024; Pankrashkin 2025, hal-05283031v1) is credited. Not Lean-formalized; independently audited via SymPy general-m symbolic proofs and 50-digit mpmath numerics (verify_cassano_lotoreichik.py).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 92,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "A claimed solution of the published nonconvex-cone question plus uniform gap and Hardy consequences. Strong operator-theoretic contribution, but a specific model/geometry and limited documented broader significance.",
+        "independent_impact": "reach 11 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
       }
     },
     "papers/lotoreichik-robin-halfspace-dichotomy": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 92,
       "dimensions": {
         "difficulty": 21,
-        "originality": 25,
-        "importance": 18,
-        "reach": 15,
-        "history_attention": 8,
-        "method_innovation": 5
+        "originality": 22,
+        "importance": 16,
+        "reach": 13,
+        "history_attention": 5,
+        "method_innovation": 4
       },
-      "basis": "Provisional first complete resolution of AIM Open Problem 1.4 (V. Lotoreichik, http://aimpl.org/shapesurface/1/) establishing a sharp dimensional dichotomy at d = 3 vs d >= 4 for attractive Robin Laplacians on locally perturbed half-spaces. Proves sigma_ess(H_alpha^Omega) = [-alpha^2, infinity) for all d >= 2; proves universal existence of discrete eigenvalues below -alpha^2 in d = 2, 3 for arbitrary nontrivial locally perturbed Lipschitz half-spaces (allowing overhangs, cavities, and interior/attached obstacles, without graph or smoothness hypotheses) via an exact Gauss-Green (1 + nu_d) divergence identity and distributional tangential-gradient rigidity; and disproves universal existence in every dimension d >= 4 via volume-preserving boundary flattening, transverse psi_0^perp coercivity, and the (d-1)-dimensional Hardy inequality, obtaining the explicit sufficient condition ||nabla' f||_inf <= 1/10 and 2|alpha|R||nabla' f||_inf/(d-3) <= 1/6 => sigma_disc = empty, together with a strictly positive critical coupling phase transition beta_c(d,f) > 0. Prior planar smooth existence (Exner-Minakov 2014), strong-coupling curvature asymptotics (Exner-Minakov-Parnovski 2014; Pankrashkin-Popoff 2015), and partial graph-only d=2,3 triage note on UnsolvedMath are credited. Not Lean-formalized; independently audited by SymPy and axisymmetric Q1 FEM across d = 2, 3, 4, 5 (verify_lotoreichik_14.py).",
-      "total": 92,
+      "basis": "The sharp dimension split for locally perturbed half-spaces and critical coupling are a major specialist advance. AIM listing establishes a real public problem but does not by itself establish the O gate.",
+      "total": 81,
       "gate_checks": {
+        "A": true,
         "E": true,
-        "O": true
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "evidence": [
+        "https://aimpl.org/shapesurface/1/",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/lotoreichik-robin-halfspace-dichotomy"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first complete resolution of AIM Open Problem 1.4 (V. Lotoreichik, http://aimpl.org/shapesurface/1/) establishing a sharp dimensional dichotomy at d = 3 vs d >= 4 for attractive Robin Laplacians on locally perturbed half-spaces. Proves sigma_ess(H_alpha^Omega) = [-alpha^2, infinity) for all d >= 2; proves universal existence of discrete eigenvalues below -alpha^2 in d = 2, 3 for arbitrary nontrivial locally perturbed Lipschitz half-spaces (allowing overhangs, cavities, and interior/attached obstacles, without graph or smoothness hypotheses) via an exact Gauss-Green (1 + nu_d) divergence identity and distributional tangential-gradient rigidity; and disproves universal existence in every dimension d >= 4 via volume-preserving boundary flattening, transverse psi_0^perp coercivity, and the (d-1)-dimensional Hardy inequality, obtaining the explicit sufficient condition ||nabla' f||_inf <= 1/10 and 2|alpha|R||nabla' f||_inf/(d-3) <= 1/6 => sigma_disc = empty, together with a strictly positive critical coupling phase transition beta_c(d,f) > 0. Prior planar smooth existence (Exner-Minakov 2014), strong-coupling curvature asymptotics (Exner-Minakov-Parnovski 2014; Pankrashkin-Popoff 2015), and partial graph-only d=2,3 triage note on UnsolvedMath are credited. Not Lean-formalized; independently audited by SymPy and axisymmetric Q1 FEM across d = 2, 3, 4, 5 (verify_lotoreichik_14.py).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 92,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 16 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "The sharp dimension split for locally perturbed half-spaces and critical coupling are a major specialist advance. AIM listing establishes a real public problem but does not by itself establish the O gate.",
+        "independent_impact": "reach 13 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
       }
     },
     "papers/laugesen-robin-concavity-disproof": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 91,
       "dimensions": {
-        "difficulty": 21,
-        "originality": 25,
-        "importance": 18,
-        "reach": 14,
-        "history_attention": 8,
-        "method_innovation": 5
+        "difficulty": 20,
+        "originality": 21,
+        "importance": 15,
+        "reach": 11,
+        "history_attention": 5,
+        "method_innovation": 3
       },
-      "basis": "Provisional first complete purely analytic disproof of Richard S. Laugesen's Conjecture C (J. Math. Phys. 60, 121507 (2019), arXiv:1905.07658) in every dimension n >= 2. Proves that for thin convex tapered frustums Omega_{eps,delta} = {(x,y) in (0,1) x R^{n-1} : 0 < y_j < eps(1 - delta*x)} (4-vertex convex right trapezoids for n = 2), the rescaled Robin eigenvalues converge quantitatively at rate O(eps) to a 1D weighted Sturm-Liouville operator whose second derivative at alpha = 0 satisfies the exact closed-form universal asymptotic lim_{delta->0+} delta^{-2} tilde{lambda}_2''(delta; 0) = (n-1)^2 (pi^2 + 21)/(6 pi^4) > 0, yielding strict three-point non-concavity on (0, infinity) for both convex polytopes and C^infty strictly convex domains. Not Lean-formalized; independently audited by SymPy and mesh-refined 2D P1 FEM (verify_laugesen_conj_c.py).",
-      "total": 91,
+      "basis": "Explicit convex counterexamples in every dimension resolve a published conjecture, with an interesting thin-domain reduction. Comparable influence outside this specific eigenvalue-concavity question is not established.",
+      "total": 75,
       "gate_checks": {
+        "A": true,
         "E": true,
-        "O": true
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/1905.07658",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/laugesen-robin-concavity-disproof"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first complete purely analytic disproof of Richard S. Laugesen's Conjecture C (J. Math. Phys. 60, 121507 (2019), arXiv:1905.07658) in every dimension n >= 2. Proves that for thin convex tapered frustums Omega_{eps,delta} = {(x,y) in (0,1) x R^{n-1} : 0 < y_j < eps(1 - delta*x)} (4-vertex convex right trapezoids for n = 2), the rescaled Robin eigenvalues converge quantitatively at rate O(eps) to a 1D weighted Sturm-Liouville operator whose second derivative at alpha = 0 satisfies the exact closed-form universal asymptotic lim_{delta->0+} delta^{-2} tilde{lambda}_2''(delta; 0) = (n-1)^2 (pi^2 + 21)/(6 pi^4) > 0, yielding strict three-point non-concavity on (0, infinity) for both convex polytopes and C^infty strictly convex domains. Not Lean-formalized; independently audited by SymPy and mesh-refined 2D P1 FEM (verify_laugesen_conj_c.py).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 91,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Explicit convex counterexamples in every dimension resolve a published conjecture, with an interesting thin-domain reduction. Comparable influence outside this specific eigenvalue-concavity question is not established.",
+        "independent_impact": "reach 11 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
       }
     },
     "papers/canonical-stiefel-injectivity-radius": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 92,
       "dimensions": {
         "difficulty": 22,
-        "originality": 25,
-        "importance": 18,
+        "originality": 22,
+        "importance": 17,
         "reach": 14,
-        "history_attention": 8,
-        "method_innovation": 5
+        "history_attention": 5,
+        "method_innovation": 4
       },
-      "basis": "Provisional first complete proof of Absil-Mataigne (SIMAX 2025, Conjecture 8.4 at beta = 1/2; AIM Open Problem #666), proving conj(St(n,p), g^can) = inj(St(n,p), g^can) = sqrt(2)*tau (~0.913261891591*pi) for all n >= 4 and 2 <= p <= n-2, together with complete multiplicity-1 rigidity of all minimal conjugate directions (A = 0, singular values of B equal to (1/sqrt(2), 1/sqrt(2), 0, ..., 0)). Introduces a five-line Schur-complement isotropy reduction transforming the non-symmetric Duhamel differential into the purely self-adjoint operator P_h (H/2) cot(tH/2) P_h (using P_h ad_X P_h = 0), combined with Mittag-Leffler strict concavity of sqrt(s) cot(sqrt(s)), yielding a universal conjugate-radius bound for every compact normal homogeneous space G/H and exact conj(St_C(n,p), g^can) = tau for all complex Stiefel manifolds. Combines with Stoye-Mataigne-Absil-Zimmermann (BIT June 2026, Theorem 3.4: l_min = 2*pi) and Klingenberg's theorem. Not Lean-formalized (verified by 5-suite Python/NumPy/SciPy numerical verification to 1e-16).",
-      "total": 92,
+      "basis": "Exact canonical-metric radius and rigidity, plus homogeneous-space extension, are significant. The scope is narrower than the general metric-family problem; the previous exact-radius regimes and loop result must be credited. Broad international-breakthrough impact is not yet evidenced.",
+      "total": 84,
       "gate_checks": {
+        "A": true,
         "E": true,
-        "O": true
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2403.02079",
+        "https://link.springer.com/article/10.1007/s10543-026-01141-9",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/canonical-stiefel-injectivity-radius"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first complete proof of Absil-Mataigne (SIMAX 2025, Conjecture 8.4 at beta = 1/2; AIM Open Problem #666), proving conj(St(n,p), g^can) = inj(St(n,p), g^can) = sqrt(2)*tau (~0.913261891591*pi) for all n >= 4 and 2 <= p <= n-2, together with complete multiplicity-1 rigidity of all minimal conjugate directions (A = 0, singular values of B equal to (1/sqrt(2), 1/sqrt(2), 0, ..., 0)). Introduces a five-line Schur-complement isotropy reduction transforming the non-symmetric Duhamel differential into the purely self-adjoint operator P_h (H/2) cot(tH/2) P_h (using P_h ad_X P_h = 0), combined with Mittag-Leffler strict concavity of sqrt(s) cot(sqrt(s)), yielding a universal conjugate-radius bound for every compact normal homogeneous space G/H and exact conj(St_C(n,p), g^can) = tau for all complex Stiefel manifolds. Combines with Stoye-Mataigne-Absil-Zimmermann (BIT June 2026, Theorem 3.4: l_min = 2*pi) and Klingenberg's theorem. Not Lean-formalized (verified by 5-suite Python/NumPy/SciPy numerical verification to 1e-16).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 92,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 17 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Exact canonical-metric radius and rigidity, plus homogeneous-space extension, are significant. The scope is narrower than the general metric-family problem; the previous exact-radius regimes and loop result must be credited. Broad international-breakthrough impact is not yet evidenced.",
+        "independent_impact": "reach 14 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
       }
     },
     "papers/isotropic-zero-error-schmidt": {
       "grade": "O",
       "assessment": "provisional",
-      "preliminary_total": 95,
       "dimensions": {
         "difficulty": 23,
-        "originality": 25,
-        "importance": 19,
+        "originality": 23,
+        "importance": 18,
         "reach": 14,
-        "history_attention": 9,
+        "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "Size-tilted subgroup transport proves the exact zero-error LOCC entanglement cost of isotropic states and regularized exact coherence cost in all dimensions, all finite qubit power-of-two Schmidt thresholds at unequal fidelities, and a dimension-uniform Bell-pair overhead. The PPT-preserving rate and the special earlier coherence bounds are credited. The complete two-qutrit staircase, correlated dephasing bounds and exact Perron-radius law for all coherence-number-two states sharpen the finite and regularized conclusions. Fourier-complement dephasing channels give an unbounded gap between exact LOCC and ordinary or exact PPT costs arbitrarily close to free dephasing. Finite exact PPT ranks for general Schur and flagged isotropic channels include strict erasure rounding effects. The exact three-quarter Schmidt-number threshold and common optimal spectrum are obtained for every equal-qubit block length. Rank 2^n−2 has a sharp all-orders asymptotic; heterogeneous parity tightness is characterized on three factors. The exact rank-six criterion covers arbitrary triples of qubit isotropic fidelities. The factor-width-five cutoff is now exact at every tensor length; the unrestricted three-copy rank-three and rank-five cutoffs remain bracketed. The unrestricted rank-six cutoff is now exact at all equal-qubit lengths, with a separate exact coherence rank-seven slice. The unrestricted odd-rank Bell cutoffs are exact at ranks three, five and seven from five, seven and thirty-four copies, respectively.",
-      "total": 95,
+      "basis": "The exact regularized zero-error isotropic LOCC and coherence-cost laws across all dimensions, together with structurally distinct finite-resource theorems, would close a major resource-theoretic endpoint. Credit only those exact results; unresolved rank slices and prior PPT results do not contribute to the gate.",
+      "total": 91,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes provisionally: closes the regularized zero-error coherence and isotropic LOCC cost through an exact finite resource construction"
+        "E": true,
+        "O": "provisionally met, conditional on validity and priority"
       },
       "evidence": [
         "https://arxiv.org/abs/quant-ph/9911117",
@@ -220,45 +361,75 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/RATING.md",
         "https://arxiv.org/abs/1809.09592",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v2.10.0"
+        "https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v2.10.0",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/isotropic-zero-error-schmidt"
       ],
-      "assessment_date": "2026-12-10",
-      "assessment_scope": "Mathematical proof with exact supporting arithmetic; mathematical priority provisional. Independent Lean formalization has its own scope through v2.6.0; the newest rank-six and factor-width-five theorems are not Lean-formalized."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Mathematical proof with exact supporting arithmetic; mathematical priority provisional. Independent Lean formalization has its own scope through v2.6.0; the newest rank-six and factor-width-five theorems are not Lean-formalized.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 95,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 18 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "The exact regularized zero-error isotropic LOCC and coherence-cost laws across all dimensions, together with structurally distinct finite-resource theorems, would close a major resource-theoretic endpoint. Credit only those exact results; unresolved rank slices and prior PPT results do not contribute to the gate.",
+        "independent_impact": "reach 14 / 15 reference; comparable-impact gate provisionally supported",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/fejes-toth-sausage-conjecture-d-ge-8": {
-      "grade": "O",
+      "grade": "E",
       "dimensions": {
-        "difficulty": 24,
-        "originality": 24,
-        "importance": 19,
-        "reach": 14,
-        "history_attention": 9,
-        "method_innovation": 5
+        "difficulty": 22,
+        "originality": 17,
+        "importance": 16,
+        "reach": 12,
+        "history_attention": 8,
+        "method_innovation": 4
       },
-      "basis": "Provisional first purely analytic, zero-computer-aid proof and exact equality characterization of L. Fejes Toth's 1975 Sausage Conjecture (Croft-Falconer-Guy Problem D9) for all dimensions d >= 8, lowering the general threshold from d >= 42 (Betke-Henk 1998) and d >= 40 (Chun-Henk 2026) to d >= 8 (crediting Stolzenberg Dec. 2026 for the isolated computer-certified d = 24 case; d in {5, 6, 7} remain open). Introduces 2D polar-slicing unimodality with closed-form bound (4/3)^((d-2)/2) > 2*kappa_{d-1}/kappa_d, the Moreau wall-free exterior lemma, and telescoping single-ray conic extrusion via TP_2 first-order stochastic dominance. Pure standalone Lean 4.33.1 core formalization completed (lean/, 33 axiom-audited theorems, 0 sorry, standard axioms only, local build verified; classical real-analytic interfaces explicit; standalone Python verification 5/5 suites passed).",
-      "total": 95,
+      "basis": "Stolzenberg's earlier public submission claims the full d>=5 theorem and Lean verification. The present d>=8 result cannot be credited as the first resolution of those dimensions. Assess only the potentially distinct computer-free argument/equality techniques, pending method comparison and proof audit.",
+      "total": 79,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: purely analytic resolution with exact equality rigidity of the 51-year-old Fejes Toth Sausage Conjecture for all d >= 8"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
+      },
+      "assessment": "provisional",
+      "evidence": [
+        "https://arxiv.org/abs/2612.12173",
+        "https://github.com/RoryStolzenberg/sausage-conjecture-lean",
+        "https://github.com/vexpaer/justsomepaper/commit/01317eda1c32c0e58bd79d9cdde02f4fbd47201d",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/fejes-toth-sausage-conjecture-d-ge-8"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Provisional first purely analytic, zero-computer-aid proof and exact equality characterization of L. Fejes Toth's 1975 Sausage Conjecture (Croft-Falconer-Guy Problem D9) for all dimensions d >= 8, lowering the general threshold from d >= 42 (Betke-Henk 1998) and d >= 40 (Chun-Henk 2026) to d >= 8 (crediting Stolzenberg Dec. 2026 for the isolated computer-certified d = 24 case; d in {5, 6, 7} remain open). Introduces 2D polar-slicing unimodality with closed-form bound (4/3)^((d-2)/2) > 2*kappa_{d-1}/kappa_d, the Moreau wall-free exterior lemma, and telescoping single-ray conic extrusion via TP_2 first-order stochastic dominance. Pure standalone Lean 4.33.1 core formalization completed (lean/, 33 axiom-audited theorems, 0 sorry, standard axioms only, local build verified; classical real-analytic interfaces explicit; standalone Python verification 5/5 suites passed).",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 95,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 16 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Stolzenberg's earlier public submission claims the full d>=5 theorem and Lean verification. The present d>=8 result cannot be credited as the first resolution of those dimensions. Assess only the potentially distinct computer-free argument/equality techniques, pending method comparison and proof audit.",
+        "independent_impact": "reach 12 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "earlier broader public claim identified; independent-method novelty unresolved"
       }
     },
     "papers/sniep-5x5-sharp-low-trace-bound": {
-      "grade": "O",
+      "grade": "E",
       "dimensions": {
-        "difficulty": 23,
-        "originality": 24,
-        "importance": 18,
-        "reach": 14,
-        "history_attention": 9,
-        "method_innovation": 5
+        "difficulty": 22,
+        "originality": 21,
+        "importance": 15,
+        "reach": 12,
+        "history_attention": 8,
+        "method_innovation": 4
       },
-      "basis": "Provisional first exact globally sharp upper bound 4(lambda_1 - S)lambda_3^2 + 2*lambda_1*(lambda_1 - 2S)lambda_3 - lambda_1^2*(lambda_1 - S) <= 0 on the third largest eigenvalue of any 5x5 real symmetric entrywise nonnegative matrix across the entire low-trace regime S = tr(A) in [0, lambda_1/2), uniquely attained (up to permutation similarity) by the explicit 1-loop mirror-symmetric weighted C_5 matrix A*(S). Strictly improves Jin-Ke-Sui (Aug 2026, arXiv:2608.19435) lambda_3 < (4*lambda_1 + S)/9 to 100% sharpness and continuously interpolates Spector (2011) at S=0 with Loewy-Spector (2017) at S=lambda_1/2. Proved completely elementarily via nonsmooth KKT complementary commuting matrices, Jacobi tridiagonal simplicity (exact C_5 support reduction), a self-polar pentagram angle identity, and a 4-line Schur-complement strict joint convexity proof.",
-      "total": 93,
+      "basis": "Sharp low-trace boundary and rigidity are a substantial improvement over prior bounds; this is one spectral projection in dimension five, not a solution of the general SNIEP. Do not transfer the entire problem's historical significance to this slice.",
+      "total": 82,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: exact 100% sharp resolution of the low-trace (lambda_1, lambda_3, tr) spectral boundary for the 90-year-old 5x5 Symmetric Nonnegative Inverse Eigenvalue Problem"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://arxiv.org/abs/2608.19435",
@@ -269,29 +440,40 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/verify_sniep5.py",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/lean/README.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/lean/lake_build.log"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/lean/lake_build.log",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/sniep-5x5-sharp-low-trace-bound"
       ],
-      "assessment_date": "2026-12-08",
-      "assessment_scope": "Complete elementary analytic proof for all S in [0, lambda_1/2) (paper.tex), standalone symbolic/numerical verification (verify_sniep5.py), and standalone zero-Mathlib Lean 4.33.1 core formalization (lean/, 46 axiom-audited theorems, 0 sorry, standard axioms only, kernel 1024-graph classification; classical real-analytic interfaces explicit; no CI badge claimed)."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Complete elementary analytic proof for all S in [0, lambda_1/2) (paper.tex), standalone symbolic/numerical verification (verify_sniep5.py), and standalone zero-Mathlib Lean 4.33.1 core formalization (lean/, 46 axiom-audited theorems, 0 sorry, standard axioms only, kernel 1024-graph classification; classical real-analytic interfaces explicit; no CI badge claimed).",
+      "assessment": "provisional",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 93,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Sharp low-trace boundary and rigidity are a substantial improvement over prior bounds; this is one spectral projection in dimension five, not a solution of the general SNIEP. Do not transfer the entire problem's historical significance to this slice.",
+        "independent_impact": "reach 12 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/erdos-845-smooth-sum-density": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 95,
       "dimensions": {
-        "difficulty": 23,
-        "originality": 25,
-        "importance": 18,
-        "reach": 15,
-        "history_attention": 9,
-        "method_innovation": 5
+        "difficulty": 21,
+        "originality": 22,
+        "importance": 16,
+        "reach": 13,
+        "history_attention": 7,
+        "method_innovation": 4
       },
-      "basis": "Determines the exact eventual-universal and density-one optimal spread 4 in Erdős #845 and a coprime-base subfamily. Every smaller closed spread misses a positive lower density. Also gives the full strict and closed natural-density diagram 0 / nonexistent / 1 at the thresholds 3 and 4. The original existence theorem is credited. v2.3.0 determines the full atomic spectrum and proves two-sided exponential bounds for exact atom masses. v2.4.0 provides effective finite-size upper and lower counts and profile convergence. v2.5.0–v2.6.0 give exact density-one thresholds for wide radices and every odd radix with binary base.",
-      "total": 95,
+      "basis": "Exact optimal spread four, density diagram and odd-radix generalization are strong original quantitative results. The original existence/density question already had the van Doorn–Everts result; the incremental optimal-constant problem and extensions lack sufficient evidence of O-scale independent impact.",
+      "total": 83,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes provisionally: sharp resolution of the quantitative Erdős #845 follow-up, the previously open optimal eventual and density-one spread"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://www.erdosproblems.com/845",
@@ -306,10 +488,22 @@
         "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.3.0",
         "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.4.0",
         "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.5.0",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.6.0"
+        "https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v2.6.0",
+        "https://aixiv.online/abs/2612.03575",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/erdos-845-smooth-sum-density"
       ],
-      "assessment_date": "2026-12-10",
-      "assessment_scope": "Complete analytic optimal-spread and full density-diagram theorems, provisional priority. Lean 4.33.1 verifies specified earlier canonical representatives, strict universal bound, Alexeev and v1.3 infinite families, and the v1.5 local algebraic core. The new lower obstruction and subcritical asymptotics are not Lean-formalized."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Complete analytic optimal-spread and full density-diagram theorems, provisional priority. Lean 4.33.1 verifies specified earlier canonical representatives, strict universal bound, Alexeev and v1.3 infinite families, and the v1.5 local algebraic core. The new lower obstruction and subcritical asymptotics are not Lean-formalized.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 95,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 16 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Exact optimal spread four, density diagram and odd-radix generalization are strong original quantitative results. The original existence/density question already had the van Doorn–Everts result; the incremental optimal-constant problem and extensions lack sufficient evidence of O-scale independent impact.",
+        "independent_impact": "reach 13 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "formalizations/a10-qma-search-to-decision": {
       "grade": "T",
@@ -1674,23 +1868,22 @@
       "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
     },
     "papers/alon-defant-multipartite-irredundance": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 93,
       "dimensions": {
-        "difficulty": 23,
-        "originality": 24,
-        "importance": 18,
-        "reach": 15,
-        "history_attention": 8,
-        "method_innovation": 5
+        "difficulty": 22,
+        "originality": 22,
+        "importance": 16,
+        "reach": 13,
+        "history_attention": 6,
+        "method_innovation": 4
       },
-      "basis": "Full proof of the published unbalanced Alon–Defant conjecture and remaining balanced cases, exact mixed vertex profile, and sharp unbalanced stability for independent and irredundant sets with dominant-factor extremizer classification. Credits the earlier rank and biased stability results.",
-      "total": 93,
+      "basis": "Complete claimed published unbalanced conjecture, balanced cases and quantitative stability are important graph-product results; wider extremal graph theory significance comparable to an international landmark is not demonstrated.",
+      "total": 83,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: published unbalanced conjecture and balanced/upper-domination specializations fully resolved, with constructive extensions"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://arxiv.org/abs/1904.02595",
@@ -1699,10 +1892,21 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/RATING.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/stability.tex",
-        "https://doi.org/10.1007/s00493-008-2318-9"
+        "https://doi.org/10.1007/s00493-008-2318-9",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/alon-defant-multipartite-irredundance"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Finite direct products of complete multipartite factors, including unbalanced part sizes. Quantitative stability states its regime and gap parameters explicitly. End-to-end Lean 4.33.1 (zero-Mathlib) formalization verified via dedicated GitHub Actions Lean CI (10 library modules / 12 .lean files, 8,352 lines, 360 theorems, 56 axiom-audited, 0 sorry, 0 warnings, standard Lean kernel axioms only): covers Theorem 1 (exact triple equality IR(G) = Γ(G) = α(G) and parameter-level strict replacement), §§2–4 tensor-rank compression & completion, §5 exact heavy-regime values, §6 / mixed-profile.md exact profile & additive approximation, §7 vertex-deletion robustness, stability.tex §§2–6 algebraic/combinatorial backbone, and EndToEndGraphBridges concrete graph domination, lonely/social partition, and slab maximal-independence/minimal-domination witnesses; analytical asymptotic limits (Friedgut/Russo/o_p(1)) remain manuscript + Python replay; provisional priority."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Finite direct products of complete multipartite factors, including unbalanced part sizes. Quantitative stability states its regime and gap parameters explicitly. End-to-end Lean 4.33.1 (zero-Mathlib) formalization verified via dedicated GitHub Actions Lean CI (10 library modules / 12 .lean files, 8,352 lines, 360 theorems, 56 axiom-audited, 0 sorry, 0 warnings, standard Lean kernel axioms only): covers Theorem 1 (exact triple equality IR(G) = Γ(G) = α(G) and parameter-level strict replacement), §§2–4 tensor-rank compression & completion, §5 exact heavy-regime values, §6 / mixed-profile.md exact profile & additive approximation, §7 vertex-deletion robustness, stability.tex §§2–6 algebraic/combinatorial backbone, and EndToEndGraphBridges concrete graph domination, lonely/social partition, and slab maximal-independence/minimal-domination witnesses; analytical asymptotic limits (Friedgut/Russo/o_p(1)) remain manuscript + Python replay; provisional priority.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 93,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 16 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Complete claimed published unbalanced conjecture, balanced cases and quantitative stability are important graph-product results; wider extremal graph theory significance comparable to an international landmark is not demonstrated.",
+        "independent_impact": "reach 13 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/barry-hall-wayne-vortex-instability": {
       "grade": "D",
@@ -5363,21 +5567,20 @@
     "papers/qutrit-werner-holevo-all-tensor-powers": {
       "grade": "O",
       "assessment": "provisional",
-      "preliminary_total": 93,
       "dimensions": {
         "difficulty": 23,
-        "originality": 24,
-        "importance": 19,
+        "originality": 23,
+        "importance": 18,
         "reach": 13,
-        "history_attention": 9,
+        "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "Exact unrestricted all-copy qutrit determinant and Werner–Holevo maximum output operator norm, via sharp calibrated cubic moments and symmetric extendibility; prior two-copy lower witness not credited.",
-      "total": 93,
+      "basis": "A complete all-copy formula for the canonical qutrit example, if correct, closes an important longstanding regularization endpoint with consequences beyond fixed-copy certificates. Prior one/two-copy values excluded; no higher-dimensional all-copy claim.",
+      "total": 90,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: full qutrit power formula for the original output-purity counterexample and exact nonadditive regularized entanglement"
+        "E": true,
+        "O": "provisionally met, conditional on validity and priority"
       },
       "evidence": [
         "https://arxiv.org/abs/quant-ph/0203003",
@@ -5385,10 +5588,22 @@
         "https://arxiv.org/abs/0910.4151",
         "https://arxiv.org/abs/quant-ph/0308032",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/paper.tex",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/RATING.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/RATING.md",
+        "https://arxiv.org/abs/1112.5271",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/qutrit-werner-holevo-all-tensor-powers"
       ],
-      "assessment_date": "2026-12-07",
-      "assessment_scope": "Complete complex qutrit theorem, all positive copy counts; pure Lean 4.33.1 formally verifies the algebraic, SU(3) representation-theoretic, and supermultiplicative core (190 theorems, 0 sorry, standard axioms only, local build: Schmidt parity bound, equivariant contraction M(det) & M(det'(U)[HU]), variance gate & separable v<=1/4, exact Gell-Mann Casimir & Sym^2(su(3)) minimal polynomial yielding w^T F w <= (3/4)||w||^2, algebraic third moment 128 C(s)^2 <= 1, Archimedean supermultiplicativity upgrade, and Theorem 1 / Section 5 channel norms & Levi-Civita isometry); Banach's theorem, Haar integration/Schur orthogonality, SVD reduction, compactness/de Finetti Lemma 4, and twirling remain in paper.tex; provisional priority."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Complete complex qutrit theorem, all positive copy counts; pure Lean 4.33.1 formally verifies the algebraic, SU(3) representation-theoretic, and supermultiplicative core (190 theorems, 0 sorry, standard axioms only, local build: Schmidt parity bound, equivariant contraction M(det) & M(det'(U)[HU]), variance gate & separable v<=1/4, exact Gell-Mann Casimir & Sym^2(su(3)) minimal polynomial yielding w^T F w <= (3/4)||w||^2, algebraic third moment 128 C(s)^2 <= 1, Archimedean supermultiplicativity upgrade, and Theorem 1 / Section 5 channel norms & Levi-Civita isometry); Banach's theorem, Haar integration/Schur orthogonality, SVD reduction, compactness/de Finetti Lemma 4, and twirling remain in paper.tex; provisional priority.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 93,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 18 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "A complete all-copy formula for the canonical qutrit example, if correct, closes an important longstanding regularization endpoint with consequences beyond fixed-copy certificates. Prior one/two-copy values excluded; no higher-dimensional all-copy claim.",
+        "independent_impact": "reach 13 / 15 reference; comparable-impact gate provisionally supported",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/rfcs-projective-systems": {
       "grade": "P",
@@ -5640,33 +5855,44 @@
       "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
     },
     "papers/sharp-separable-amplification-rank-three": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 90,
       "dimensions": {
-        "difficulty": 22,
-        "originality": 24,
-        "importance": 18,
-        "reach": 14,
-        "history_attention": 8,
+        "difficulty": 21,
+        "originality": 21,
+        "importance": 16,
+        "reach": 12,
+        "history_attention": 7,
         "method_innovation": 4
       },
-      "basis": "Resolving strong separable-overlap multiplicativity for arbitrary qubit–qudit positive operators and partners, with a sharp universal qutrit factor 4/3 and a complete Werner–Holevo compression equality classification. No trace-preserving assumption. The 2002 lower example is prior.",
-      "total": 90,
+      "basis": "Strong qubit-side theorem for arbitrary partners and sharp qutrit amplification with equality are substantive. A restricted local-rank problem is not equivalent to the general tensor-norm or all-copy problem.",
+      "total": 81,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: exact resolution of the published arbitrary-two-qubit question and an optimal low-dimensional theorem with rigidity for a foundational quantum-channel/tensor-norm problem"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://arxiv.org/html/2503.23247v3",
         "https://arxiv.org/abs/quant-ph/0203003",
         "https://arxiv.org/abs/0709.0855",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/sharp-separable-amplification-rank-three/paper.tex",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sharp-separable-amplification-rank-three/RATING.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/sharp-separable-amplification-rank-three/RATING.md",
+        "https://arxiv.org/abs/2503.23247",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/sharp-separable-amplification-rank-three"
       ],
-      "assessment_date": "2026-12-06",
-      "assessment_scope": "The complete rank-one to rank-three finite-dimensional complex theorem and equality structure; exact internal proof checks and regression evidence. Mathematical priority provisional, not an external assessment; Lean not formalized."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: The complete rank-one to rank-three finite-dimensional complex theorem and equality structure; exact internal proof checks and regression evidence. Mathematical priority provisional, not an external assessment; Lean not formalized.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 90,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 16 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Strong qubit-side theorem for arbitrary partners and sharp qutrit amplification with equality are substantive. A restricted local-rank problem is not equivalent to the general tensor-norm or all-copy problem.",
+        "independent_impact": "reach 12 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/shiu-lau-problem-5-2": {
       "grade": "P",
@@ -6151,23 +6377,22 @@
       "assessment_scope": "Provisional six-component scope-based assessment from the project README and existing priority/audit evidence. No independent full proof audit, Lean replay or global priority certification in this rating pass. Prior scope review: Assess after the project-specific priority and verification review."
     },
     "papers/flagged-povm-quarter-threshold": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 93,
       "dimensions": {
-        "difficulty": 23,
-        "originality": 24,
-        "importance": 18,
-        "reach": 15,
-        "history_attention": 8,
-        "method_innovation": 5
+        "difficulty": 22,
+        "originality": 21,
+        "importance": 16,
+        "reach": 13,
+        "history_attention": 6,
+        "method_innovation": 4
       },
-      "basis": "Sharp joint asymptotic worst threshold for highly flagged POVMs using replicated-ray paving and an independent robust Gaussian subframe obstruction; unrestricted upper limsup improved from the directly relevant 5/8 benchmark to 1/4. Version 1.1.0 adds the all-dimensional native lower guarantee 1/15 (earlier 0.02) and improves the large-dimension lower bound to 17500/259863. Version 1.2.0 proves the exact all-aspect visibility curve for diffuse Gaussian POVMs and a finite-dimension upper rate.",
-      "total": 93,
+      "basis": "Exact highly flagged asymptotic and Gaussian visibility curves, plus improved general upper/lower bounds, are major advances. Finite N22 and the unrestricted exact threshold remain open; class-specific optimality alone does not substantiate O.",
+      "total": 82,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: matching sharp threshold in a canonical measurement class plus substantial improvement of the unrestricted asymptotic upper benchmark"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://doi.org/10.5281/zenodo.24666544",
@@ -6177,27 +6402,38 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/RATING.md",
         "https://arxiv.org/abs/2501.09339",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/native-lower.tex",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/gaussian-aspect.tex"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/gaussian-aspect.tex",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/flagged-povm-quarter-threshold"
       ],
-      "assessment_date": "2026-12-08",
-      "assessment_scope": "Sharp joint high-flag threshold; unrestricted lower bound 1/15 and limsup upper bound 1/4, not the exact unrestricted optimum. Pure Lean 4.33.1 formally verifies the algebraic/convex/certificate core (173 theorems, 0 sorry, standard axioms only, local build: pooled repair Lemma 1, elementary 1/d protocol, state-discrimination corollary, paper.tex §2 flagged calibration f/(4f+3m) -> 1/4, native-lower.tex §3–§4 analytic bound, exact convexity/rounding, 2,977-case 16<=d<50 kernel certificate, all-d>=50 1/15 bound, 17500/259863 asymptotic bound, and deterministic Gaussian algebra); external MSS paving, Hilbert-space compactness/dilation, probabilistic Lemma 1, and gaussian-aspect.tex remain manuscript + Python replay. Gaussian-family all-aspect curve is exact, not the finite-aspect minimax. Finite N22 remains open."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Sharp joint high-flag threshold; unrestricted lower bound 1/15 and limsup upper bound 1/4, not the exact unrestricted optimum. Pure Lean 4.33.1 formally verifies the algebraic/convex/certificate core (173 theorems, 0 sorry, standard axioms only, local build: pooled repair Lemma 1, elementary 1/d protocol, state-discrimination corollary, paper.tex §2 flagged calibration f/(4f+3m) -> 1/4, native-lower.tex §3–§4 analytic bound, exact convexity/rounding, 2,977-case 16<=d<50 kernel certificate, all-d>=50 1/15 bound, 17500/259863 asymptotic bound, and deterministic Gaussian algebra); external MSS paving, Hilbert-space compactness/dilation, probabilistic Lemma 1, and gaussian-aspect.tex remain manuscript + Python replay. Gaussian-family all-aspect curve is exact, not the finite-aspect minimax. Finite N22 remains open.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 93,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 16 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Exact highly flagged asymptotic and Gaussian visibility curves, plus improved general upper/lower bounds, are major advances. Finite N22 and the unrestricted exact threshold remain open; class-specific optimality alone does not substantiate O.",
+        "independent_impact": "reach 13 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/borcea-p1-asymptotic-mean-deviation": {
       "grade": "O",
       "dimensions": {
-        "difficulty": 24,
-        "originality": 24,
-        "importance": 19,
-        "reach": 14,
-        "history_attention": 9,
+        "difficulty": 23,
+        "originality": 23,
+        "importance": 18,
+        "reach": 13,
+        "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "Provisional first explicit asymptotic proof (n >= 10^3500) of Borcea's p=1 mean deviation conjecture (KPPSS 2011 Conjecture 1), the strongest member of the entire p-variance family. By l^p-norm monotonicity, simultaneously proves asymptotic Borcea for all 1 <= p <= infinity (closing all p in [1, 2) asymptotically) and tightens the explicit asymptotic Sendov threshold from 10^200000 to 10^3500. Uses Malamud-Pereira L^1 convex majorization around the geometric median, exact variance-sharpened AM-GM, quadratic AM-GM and L^1 second-moment inequalities, two-sided IBP near r1 -> 0+, local stability around z^n - 1, and IEEE-754 hardware directed-rounding (FE_UPWARD) C99 interval certification across r1 in [0.0005, 40].",
-      "total": 95,
+      "basis": "A claimed unconditional sufficiently-large-degree proof at the strongest p=1 endpoint resolves the asymptotic form of the published Borcea hierarchy, analogous in scope to a major asymptotic polynomial-geometry theorem. Finite degrees below the explicit threshold remain open; no credit for previously established Sendov or quadratic results. Retain as borderline O subject to specialist audit.",
+      "total": 90,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: complete explicit asymptotic resolution (n >= 10^3500) of Borcea's p=1 mean deviation conjecture, simultaneously proving asymptotic Borcea for all 1 <= p <= infinity"
+        "E": true,
+        "O": "provisionally met, conditional on validity and priority"
       },
       "evidence": [
         "https://arxiv.org/abs/1010.5167",
@@ -6208,85 +6444,119 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/RATING.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/PRIORITY.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/verify/verify_all.sh"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/verify/verify_all.sh",
+        "https://aixiv.online/abs/2612.03938",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/borcea-p1-asymptotic-mean-deviation"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Zero-dependency Lean 4.33.1 formalization (lean/, 9 library modules / 11 .lean files, 7,710 lines, 357 theorems, 68 axiom-audited, 0 sorry, standard axioms only, CI-verified): covers concrete polynomial/derivative/F(t)/E7 bridge, exact algebraic Gauss-Lucas & Walsh two-circle majority-disk confinement, Malamud-Pereira L^1 majorization, Lemma 2.1(a-e), Thm 52, Thm 41/16c/27/49 local stability (Re(c mu) >= 0.413), Thm 53/54 Case 1a-B (Z1 >= 0.265 R^2) & Case 2, and 12-strip / 4-regime assembly; complex-analytic contour/logarithmic estimates and 12-strip C99 IEEE-754 FE_UPWARD interval replay remain in paper.tex and verify/."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Zero-dependency Lean 4.33.1 formalization (lean/, 9 library modules / 11 .lean files, 7,710 lines, 357 theorems, 68 axiom-audited, 0 sorry, standard axioms only, CI-verified): covers concrete polynomial/derivative/F(t)/E7 bridge, exact algebraic Gauss-Lucas & Walsh two-circle majority-disk confinement, Malamud-Pereira L^1 majorization, Lemma 2.1(a-e), Thm 52, Thm 41/16c/27/49 local stability (Re(c mu) >= 0.413), Thm 53/54 Case 1a-B (Z1 >= 0.265 R^2) & Case 2, and 12-strip / 4-regime assembly; complex-analytic contour/logarithmic estimates and 12-strip C99 IEEE-754 FE_UPWARD interval replay remain in paper.tex and verify/.",
+      "assessment": "provisional",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 95,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 18 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "A claimed unconditional sufficiently-large-degree proof at the strongest p=1 endpoint resolves the asymptotic form of the published Borcea hierarchy, analogous in scope to a major asymptotic polynomial-geometry theorem. Finite degrees below the explicit threshold remain open; no credit for previously established Sendov or quadratic results. Retain as borderline O subject to specialist audit.",
+        "independent_impact": "reach 13 / 15 reference; comparable-impact gate provisionally supported",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/two-qubit-ree-additivity": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 97,
       "dimensions": {
-        "difficulty": 23,
-        "originality": 25,
-        "importance": 19,
-        "reach": 16,
-        "history_attention": 9,
-        "method_innovation": 5
+        "difficulty": 22,
+        "originality": 23,
+        "importance": 18,
+        "reach": 13,
+        "history_attention": 8,
+        "method_innovation": 4
       },
-      "basis": "Exact heterogeneous SEP additivity criterion for arbitrary two-qubit ranks and a certified pure–mixed PPT/Rains separation; algebraic and nonsemialgebraic optimizer results.",
-      "total": 97,
+      "basis": "Exact heterogeneous two-qubit SEP additivity classification and PPT/Rains separations are substantial. They do not settle unrestricted REE additivity/regularization; importance and reach should be credited only for the precise two-qubit theorem.",
+      "total": 88,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: complete arbitrary-rank two-qubit SEP product-additivity classification with heterogeneous inputs"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://qiqc-op.com/problem/op_a381e2ccd80cec9c/",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/PRIORITY.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/RATING.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/RATING.md",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/two-qubit-ree-additivity"
       ],
-      "assessment_date": "2026-12-09",
-      "assessment_scope": "Scope of proved results only; analytic proof, exact rational replay, and standalone Lean 4.33.1 core formalization (lean/, 228 theorems, 67 audited headline theorems, 0 sorry, standard axioms only; operator-calculus, duality, and Hermite-Lindemann instantiations remain analytic interfaces). Mathematical priority provisional; not refereed or independently recognized."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Scope of proved results only; analytic proof, exact rational replay, and standalone Lean 4.33.1 core formalization (lean/, 228 theorems, 67 audited headline theorems, 0 sorry, standard axioms only; operator-calculus, duality, and Hermite-Lindemann instantiations remain analytic interfaces). Mathematical priority provisional; not refereed or independently recognized.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 97,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 18 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Exact heterogeneous two-qubit SEP additivity classification and PPT/Rains separations are substantial. They do not settle unrestricted REE additivity/regularization; importance and reach should be credited only for the precise two-qubit theorem.",
+        "independent_impact": "reach 13 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/ppt-bell-assistance": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 90,
       "dimensions": {
-        "difficulty": 21,
-        "originality": 23,
-        "importance": 17,
-        "reach": 15,
-        "history_attention": 9,
-        "method_innovation": 5
+        "difficulty": 20,
+        "originality": 20,
+        "importance": 14,
+        "reach": 12,
+        "history_attention": 6,
+        "method_innovation": 4
       },
-      "basis": "Exact Bell-ancilla rank formula, sharp dimension-free log(1+1/d) error, complete faithful-state convergence trichotomy, assisted Werner solution and certified four-value qutrit ladder.",
-      "total": 90,
+      "basis": "Exact fixed-input variable-Bell-rank formula and convergence rate are original and significant, but not a general additivity theorem or operational cost. The historical parent problem and known kappa gauge cannot be counted as resolved/new.",
+      "total": 76,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: exact one-copy Bell-ancilla characterization and sharp rate of a fundamental PPT entanglement distance"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://qiqc-op.com/problem/op_a381e2ccd80cec9c/",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/PRIORITY.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/RATING.md"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/RATING.md",
+        "https://arxiv.org/abs/quant-ph/0204143",
+        "https://arxiv.org/abs/2007.14270",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/ppt-bell-assistance"
       ],
-      "assessment_date": "2026-12-09",
-      "assessment_scope": "Scope of proved results only; zero-sorry Lean 4.33.1 core formalization (237 theorems, 42 audited headline theorems, standard axioms; finite-dimensional spectral/Slater/analytic log interfaces explicitly stated) plus exact rational replay. Mathematical priority provisional; not refereed or independently recognized."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Scope of proved results only; zero-sorry Lean 4.33.1 core formalization (237 theorems, 42 audited headline theorems, standard axioms; finite-dimensional spectral/Slater/analytic log interfaces explicitly stated) plus exact rational replay. Mathematical priority provisional; not refereed or independently recognized.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 90,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 14 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Exact fixed-input variable-Bell-rank formula and convergence rate are original and significant, but not a general additivity theorem or operational cost. The historical parent problem and known kappa gauge cannot be counted as resolved/new.",
+        "independent_impact": "reach 12 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/antisymmetric-locc-fidelity-gap": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 93,
       "dimensions": {
-        "difficulty": 23,
-        "originality": 24,
-        "importance": 17,
-        "reach": 15,
-        "history_attention": 9,
-        "method_innovation": 5
+        "difficulty": 20,
+        "originality": 21,
+        "importance": 15,
+        "reach": 12,
+        "history_attention": 7,
+        "method_innovation": 4
       },
-      "basis": "Round-uniform quantitative fidelity gap for the original Chitambar–Duan example and all star-supported sources; exact SEP/one-way curves, exact multi-copy PPT negativity saturation, and full two-copy heralded tradeoff, and a closed form for optimal expected pure entanglement over all CPP flags.",
-      "total": 93,
+      "basis": "Round-uniform quantitative separation and exact tradeoffs strengthen a historical example, but an existing SEP/LOCC separation is prior; this is not a general classification of LOCC closure or entanglement cost.",
+      "total": 79,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: robust closure separation in the historical mixed-to-pure benchmark with a general source criterion"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://arxiv.org/abs/0811.3739",
@@ -6296,29 +6566,39 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/RATING.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/lean/README.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/lean/lake_build.log"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-locc-fidelity-gap/lean/lake_build.log",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-locc-fidelity-gap"
       ],
-      "assessment_date": "2026-12-09",
-      "assessment_scope": "Analytic proof, exact rational replay, and standalone pure Lean 4.33.1 core formalization (184 theorems, 44 axiom-audited, 0 sorry; Hilbert-space operator reductions remain in manuscript). Mathematical priority provisional; not refereed or independently recognized."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Analytic proof, exact rational replay, and standalone pure Lean 4.33.1 core formalization (184 theorems, 44 axiom-audited, 0 sorry; Hilbert-space operator reductions remain in manuscript). Mathematical priority provisional; not refereed or independently recognized.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 93,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Round-uniform quantitative separation and exact tradeoffs strengthen a historical example, but an existing SEP/LOCC separation is prior; this is not a general classification of LOCC closure or entanglement cost.",
+        "independent_impact": "reach 12 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/antisymmetric-two-copy-sep": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 93,
       "dimensions": {
-        "difficulty": 24,
-        "originality": 24,
-        "importance": 16,
-        "reach": 15,
-        "history_attention": 9,
-        "method_innovation": 5
+        "difficulty": 21,
+        "originality": 21,
+        "importance": 15,
+        "reach": 11,
+        "history_attention": 7,
+        "method_innovation": 4
       },
-      "basis": "Exact separable two-copy pure-output yield and strict superadditivity, full pure-target success curve at equal dimensions, and unequal-dimension and one-way comparators.",
-      "total": 93,
+      "basis": "Exact finite two-copy SEP yield and strict superadditivity across dimensions are significant. The all-copy asymptotic E17/E1 problems remain open; distinguish finite-block novelty from the entire antisymmetric-family history.",
+      "total": 79,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: a complete finite-block SEP benchmark with strict pure-yield superadditivity in the historical antisymmetric family"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://arxiv.org/abs/0811.3739",
@@ -6327,29 +6607,40 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-two-copy-sep/RATING.md",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-two-copy-sep/lean"
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-two-copy-sep/lean",
+        "https://arxiv.org/abs/0412193",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-two-copy-sep"
       ],
-      "assessment_date": "2026-12-09",
-      "assessment_scope": "Pure Lean 4.33.1 core-backbone formalization (203 proved theorems, 52 axiom-audited headline theorems, 0 sorry; zero Mathlib) plus analytic Hilbert-space lifting and exact Python rational replay. Mathematical priority provisional; not refereed or independently recognized."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Pure Lean 4.33.1 core-backbone formalization (203 proved theorems, 52 axiom-audited headline theorems, 0 sorry; zero Mathlib) plus analytic Hilbert-space lifting and exact Python rational replay. Mathematical priority provisional; not refereed or independently recognized.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 93,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Exact finite two-copy SEP yield and strict superadditivity across dimensions are significant. The all-copy asymptotic E17/E1 problems remain open; distinguish finite-block novelty from the entire antisymmetric-family history.",
+        "independent_impact": "reach 11 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/werner-holevo-three-copy-all-dimensions": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
-      "preliminary_total": 95,
       "dimensions": {
-        "difficulty": 24,
-        "originality": 24,
-        "importance": 17,
-        "reach": 15,
-        "history_attention": 10,
-        "method_innovation": 5
+        "difficulty": 23,
+        "originality": 22,
+        "importance": 16,
+        "reach": 12,
+        "history_attention": 8,
+        "method_innovation": 4
       },
-      "basis": "Exact through ten and at twelve in all equal dimensions, and through twenty for sufficiently large equal dimensions. Exact unequal triples and quadruples; exact five/six profiles with three equal middle dimensions, including optimizer rigidity. Unrestricted all-copy problem open.",
-      "total": 95,
+      "basis": "Exact several finite tensor powers across dimensions and larger-power bounds are technically strong. General all-copy d>3 is unresolved and the separate qutrit all-copy result is prior within this repository; do not count it again.",
+      "total": 85,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes internally: exact all-dimension norms through ten and at twelve, and sharp higher-power bounds in the original 2002 counterexample family; no arbitrary-copy formula"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://arxiv.org/abs/quant-ph/0203003",
@@ -6363,10 +6654,21 @@
         "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.18.0",
         "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.21.0",
         "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.22.0",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-lean-v1.39.0"
+        "https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-lean-v1.39.0",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/werner-holevo-three-copy-all-dimensions"
       ],
-      "assessment_date": "2026-12-10",
-      "assessment_scope": "Verified mathematical proofs, exact rational replay, and CI-verified standalone Lean 4.33.1 formalization synced through v1.39.0 (24 library modules, 901 theorems, 402 axiom-audited, 0 sorry, including end-to-end finite-dimensional matrix/Choi/Bell/Werner-PT operator bridges). Mathematical priority is provisional; no external endorsement."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Verified mathematical proofs, exact rational replay, and CI-verified standalone Lean 4.33.1 formalization synced through v1.39.0 (24 library modules, 901 theorems, 402 axiom-audited, 0 sorry, including end-to-end finite-dimensional matrix/Choi/Bell/Werner-PT operator bridges). Mathematical priority is provisional; no external endorsement.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 95,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 16 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Exact several finite tensor powers across dimensions and larger-power bounds are technically strong. General all-copy d>3 is unresolved and the separate qutrit all-copy result is prior within this repository; do not count it again.",
+        "independent_impact": "reach 12 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/mo499500-one-variable-commutativity": {
       "grade": "A",
@@ -6808,21 +7110,20 @@
     "papers/antisymmetric-ququart-exact-cost": {
       "grade": "O",
       "assessment": "provisional",
-      "preliminary_total": 98,
       "dimensions": {
         "difficulty": 24,
         "originality": 24,
-        "importance": 20,
-        "reach": 15,
-        "history_attention": 10,
+        "importance": 19,
+        "reach": 14,
+        "history_attention": 9,
         "method_innovation": 5
       },
-      "basis": "Exact one-ebit LOCC cost in all dimensions for the normalized antisymmetric projector; sharp physical all-copy purity even on mixed-dimensional products; rank-sensitive swap and averaged exterior-square proof. Now also includes the exact pure-block mean-sector principle for Werner and isotropic costs, their endpoint reductions, and exact two-factor isotropic formation additivity. Higher-dimensional interior cost and distillation are not determined. The subsequent supplements prove sharp isotropic cost order at the separability boundary and exponential strong converses at the true costs of Werner, isotropic, Weyl Bell-diagonal, and all two-qubit states.",
-      "total": 98,
+      "basis": "A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. Mixed interior and distillation questions excluded. This is the strongest retained O candidate.",
+      "total": 95,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes provisionally: full solution of the published Christandl–Schuch–Winter exact antisymmetric LOCC-cost endpoint in every finite local dimension"
+        "E": true,
+        "O": "provisionally met, conditional on validity and priority"
       },
       "evidence": [
         "https://arxiv.org/abs/0910.4151v5",
@@ -6836,10 +7137,21 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/all-dimensions/exact-antisymmetric-entanglement-cost.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/lean/README.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/lean/lake_build.log",
-        "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-lean-v1.10.0"
+        "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-lean-v1.10.0",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Analytic mathematical proof, independently replayed supporting algebra, and standalone zero-Mathlib Lean 4.33.1 formalization synced through v1.10.0 (13 library modules, 15 files, 9,401 lines, 406 theorems, 161 axiom-audited, 0 sorry, standard axioms only, with end-to-end matrix/Abel/Clifford/6-wedge bridges and dedicated GitHub Actions Lean CI); priority provisional, no external endorsement."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Analytic mathematical proof, independently replayed supporting algebra, and standalone zero-Mathlib Lean 4.33.1 formalization synced through v1.10.0 (13 library modules, 15 files, 9,401 lines, 406 theorems, 161 axiom-audited, 0 sorry, standard axioms only, with end-to-end matrix/Abel/Clifford/6-wedge bridges and dedicated GitHub Actions Lean CI); priority provisional, no external endorsement.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 98,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 19 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. Mixed interior and distillation questions excluded. This is the strongest retained O candidate.",
+        "independent_impact": "reach 14 / 15 reference; comparable-impact gate provisionally supported",
+        "priority_status": "provisional; original priority record retained"
+      }
     },
     "papers/mo217457-bernoulli-geometric-determinants": {
       "grade": "D",
@@ -7296,22 +7608,22 @@
       "assessment_scope": "Provisional first complete mathematical classification for all r >= 1; Lean verifies the subgroup characterization but not the index and abelianization results."
     },
     "papers/tang-zhang-lambda1-asymptotic": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
       "dimensions": {
-        "difficulty": 24,
-        "originality": 24,
-        "importance": 19,
-        "reach": 14,
-        "history_attention": 8,
-        "method_innovation": 5
+        "difficulty": 22,
+        "originality": 17,
+        "importance": 15,
+        "reach": 12,
+        "history_attention": 5,
+        "method_innovation": 4
       },
-      "basis": "Provisional first purely analytic, zero-computer-aid asymptotic proof (n >= N_0) of the Tang-Zhang Conjecture at its strongest endpoint lambda = 1 (Tang-Zhang 2025 Conjecture 1.10; Tao Aug. 2026 Conjecture 19; Zhang Sep. 2026 Conjecture 1.2), simultaneously resolving all lambda >= 1 (closing lambda in [1, 2) asymptotically), implying Sendov's Conjecture, and establishing Tao's weak-majorization conjecture for n >= N_0. Introduces Theorem O (exact complex IBP identity cancelling MDOI boundary terms identically), 1-line Theorem I / Theorem I-Beta-Exp, Theorem P+ (universal phase-independent S_big excision), Theorem Q (universal-phase exact antiderivative identity, exact delta-cancellation, and exact monotonicity of R(x)e^{-x} on [-0.86, 1]), and a 3-term positive quadratic closing the near-positive cone. Credits Zhang (arXiv:2609.19126) for lambda >= 2; finite degrees 6 <= n < N_0 remain open for lambda in [1, 2). Not formalized in Lean 4 (未形式化); standalone Python/SymPy audit verify_tang_zhang_lambda1.py passes 7/7.",
-      "total": 94,
+      "basis": "Teng Zhang posted a prior claimed proof for all degrees and lambda>=1 on December 9, before the December 11 repository addition. Credit only the potentially novel computer-free asymptotic method, not first closure of the lambda=1 conjecture; comparison remains provisional.",
+      "total": 75,
       "gate_checks": {
-        "E": true,
         "A": true,
-        "O": "passes provisionally: purely analytic asymptotic resolution (n >= N_0) of the strongest endpoint lambda = 1 of the Tang-Zhang Conjecture, simultaneously closing all lambda >= 1 asymptotically"
+        "E": true,
+        "O": "not demonstrated in independent scope-based reassessment"
       },
       "evidence": [
         "https://arxiv.org/abs/2508.10341",
@@ -7321,10 +7633,23 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/paper.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/PRIORITY.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/RATING.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/verify_tang_zhang_lambda1.py"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/verify_tang_zhang_lambda1.py",
+        "https://hexagonmath.org/2612.00883v1",
+        "https://github.com/vexpaer/justsomepaper/commit/fc88a802ec8a1c3b37965b47736a3d4d4c182ee9",
+        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/tang-zhang-lambda1-asymptotic"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Purely analytic asymptotic proof for all n >= N_0 (plus endpoints a in {0, 1} and 2 <= n <= 5); finite degrees 6 <= n < N_0 remain open for lambda in [1, 2). Not formalized in Lean 4 (未形式化); standalone Python/SymPy audit passes 7/7."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Purely analytic asymptotic proof for all n >= N_0 (plus endpoints a in {0, 1} and 2 <= n <= 5); finite degrees 6 <= n < N_0 remain open for lambda in [1, 2). Not formalized in Lean 4 (未形式化); standalone Python/SymPy audit passes 7/7.",
+      "review": {
+        "type": "independent_scope_evidence_rerating",
+        "previous_grade": "O",
+        "previous_total": 94,
+        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "problem_significance": "importance 15 / 20 reference; assessed only for the exact claimed problem",
+        "breakthrough_significance": "Teng Zhang posted a prior claimed proof for all degrees and lambda>=1 on December 9, before the December 11 repository addition. Credit only the potentially novel computer-free asymptotic method, not first closure of the lambda=1 conjecture; comparison remains provisional.",
+        "independent_impact": "reach 12 / 15 reference; insufficient evidence for internationally significant breakthrough",
+        "priority_status": "earlier broader public claim identified; independent-method novelty unresolved"
+      }
     },
     "formalizations/mo266447-azumaya-derived-pushforward": {
       "grade": "P",

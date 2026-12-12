@@ -1,14 +1,36 @@
-# O.W.L. assessment (v1.3)
+# O.W.L. independent reassessment (v1.3)
 
-**Provisional O / 97 · 2026-12-09**
+**🐈 **E** / 88 — provisional · 2026-12-12**
 
-| Dimension | Score | Evidence |
-|---|---:|---|
-| Difficulty | 23 | Resolves necessity in the two-qubit tensor question without positive-polar tensor closure, which is unavailable for the separable/PPT sets. |
-| Originality | 25 | Exact iff for arbitrary-rank mixed SEP products and a certified pure-factor PPT/Rains separation, plus complete commuting locus and independent algebraicity and nonsemialgebraicity theorems. No credit for the older inverse map or named sufficient cases. |
-| Importance | 19 | Decides when regularization changes this entanglement measure in the smallest bipartite quantum system, with strict two-copy failure outside three explicit entangled classes. |
-| Reach | 16 | Full two-qubit SEP classification at every rank and finite product length; simultaneous separable, PPT, and Rains conclusions, with consequences for the algebraic scope of one-copy formulas. |
-| Historical depth and research attention | 9 | Additivity has been studied since the 2001 symmetry results, with commuting sufficiency in 2008 and new general criteria through 2026. |
-| Method | 5 | An explicit separable witness built from the PPT normal converts the two-copy derivative to strictly positive covariance of centered cosines. A circle-and-reciprocity argument handles singular rank-three optimizers; two totally positive covariance kernels and a PPT-normal rigidity step handle distinct inputs. |
+Previous: O / 97. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/two-qubit-ree-additivity).
 
-**O gate:** An exact classification of product additivity for arbitrary-rank two-qubit relative entropy of entanglement, including heterogeneous products, not merely a special example or the already-known higher-dimensional counterexample. Scope and priority: [PRIORITY.md](PRIORITY.md).
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 22 | 25 |
+| originality | 23 | 25 |
+| importance | 18 | 20 |
+| reach | 13 | 15 |
+| history attention | 8 | 10 |
+| method innovation | 4 | 5 |
+| **Total** | **88** | 100 (reference only) |
+
+## Independent judgment
+
+Exact heterogeneous two-qubit SEP additivity classification and PPT/Rains separations are substantial. They do not settle unrestricted REE additivity/regularization; importance and reach should be credited only for the precise two-qubit theorem.
+
+- **Problem significance:** 18 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 13 (reach reference 15); O gate not supported by current evidence.
+- **A gate:** pass; **E gate:** pass; **O gate:** not demonstrated.
+
+## Evidence and limits
+
+- https://qiqc-op.com/problem/op_a381e2ccd80cec9c/
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/PRIORITY.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/two-qubit-ree-additivity/RATING.md
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/two-qubit-ree-additivity
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

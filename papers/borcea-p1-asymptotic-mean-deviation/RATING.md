@@ -1,25 +1,42 @@
-# O.W.L. Research Rating (v1.3)
+# O.W.L. independent reassessment (v1.3)
 
-- **Project**: `papers/borcea-p1-asymptotic-mean-deviation`
-- **Grade**: **O** (Outstanding)
-- **Provisional Total**: **95** (open-ended scale under `RATING_POLICY.md` v1.3)
-- **Assessment Date**: 2026-12-08
-- **Formalization**: Not Lean-formalized (未形式化); verified via analytic proof + reproducible C99 IEEE-754 `FE_UPWARD` hardware-rounded interval arithmetic + Python audits.
+**🐦‍🔥 **O** / 90 — provisional · 2026-12-12**
 
-## Component Breakdown (Legacy Reference Anchors)
+Previous: O / 95. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/borcea-p1-asymptotic-mean-deviation).
 
-| Dimension | Legacy Anchor | Score | Justification |
-| --- | ---: | ---: | --- |
-| Difficulty | 25 | 24 | Overcomes complete failure of Hilbert-space centroid / Schoenberg $L^2$ bounds in $L^1$; handles dual extremal families ($z^n-1$ and $z(z-1)^{n-1}$) and four distinct boundary singularities ($r_1 \to 0^+$, $r_1=1$, $r_1=2^+$, $\varepsilon_b \to 0^+$). |
-| Originality | 25 | 24 | Introduces Malamud--Pereira $L^1$ convex majorization around the geometric median combined with Theorem 52 ($L^1$ second-moment bound), Theorem 53 (quadratic AM--GM), two-sided IBP near $r_1 \to 0^+$, Theorem 49 local stability, and zero-grid hardware-rounded C99 interval certification. |
-| Importance | 20 | 19 | First asymptotic resolution of Borcea's $p=1$ mean deviation conjecture (the strongest member of Borcea's $p$-variance family); simultaneously proves asymptotic Borcea for all $1 \le p \le \infty$ (closing all $p \in [1, 2)$ asymptotically) and tightens explicit asymptotic Sendov from $10^{200000}$ to $10^{3500}$. |
-| Reach | 15 | 14 | Connects complex polynomial geometry, Fermat--Weber / geometric median stability, majorization theory, and verified interval-arithmetic methods. |
-| History & attention | 10 | 9 | Borcea's variance conjectures (1996/2008; KPPSS 2011) are a flagship open family directly generalizing Sendov's conjecture (1958), with intense 2022–2026 activity (Tao, Mazur, Zhang, Bouthat--Fallat). |
-| Methodological innovation | 5 | 5 | Zero-grid, zero-LP axis-aligned 3D/4D IEEE-754 `FE_UPWARD` hardware-rounded interval certifiers paired with exact scale-invariant Path 1 / Path 2 dichotomy and two-sided IBP. |
-| **Total** | — | **95** | **Grade O (90+)** |
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 23 | 25 |
+| originality | 23 | 25 |
+| importance | 18 | 20 |
+| reach | 13 | 15 |
+| history attention | 8 | 10 |
+| method innovation | 5 | 5 |
+| **Total** | **90** | 100 (reference only) |
 
-## Gate Checks
+## Independent judgment
 
-- **E gate**: Passed.
-- **A gate**: Passed.
-- **O gate**: Passes internally — complete explicit asymptotic resolution ($n \ge 10^{3500}$) of Borcea's $p=1$ mean deviation conjecture (and simultaneously all $1 \le p \le \infty$), a flagship open subproblem whose finite range $4 \le n < 10^{3500}$ remains open.
+A claimed unconditional sufficiently-large-degree proof at the strongest p=1 endpoint resolves the asymptotic form of the published Borcea hierarchy, analogous in scope to a major asymptotic polynomial-geometry theorem. Finite degrees below the explicit threshold remain open; no credit for previously established Sendov or quadratic results. Retain as borderline O subject to specialist audit.
+
+- **Problem significance:** 18 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 13 (reach reference 15); O gate provisionally supported.
+- **A gate:** pass; **E gate:** pass; **O gate:** provisional pass.
+
+## Evidence and limits
+
+- https://arxiv.org/abs/1010.5167
+- https://arxiv.org/abs/2610.02035
+- https://arxiv.org/abs/2610.12499
+- https://arxiv.org/html/2609.19126v1
+- https://mathworld.wolfram.com/BorceaVarianceConjecture.html
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/RATING.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/PRIORITY.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/verify/verify_all.sh
+- https://aixiv.online/abs/2612.03938
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/borcea-p1-asymptotic-mean-deviation
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

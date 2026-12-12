@@ -1,5 +1,8 @@
 # Priority and Prior Work Assessment
 
+> **Priority correction (2026-12-12):** An earlier, broader public proof claim has been identified: https://arxiv.org/abs/2612.12173. The first-resolution claim below is historical and superseded; independent analytic-method novelty is unresolved. The original assessment is preserved for traceability. See [independent reassessment](RATING.md). No independent validity determination is made here.
+
+
 ## Status Summary
 
 - **Mathematical priority**: 🟡 **Provisional first** purely analytic proof and exact equality characterization of L. Fejes Tóth's Sausage Conjecture (1975) for **all dimensions $d \ge 8$**.

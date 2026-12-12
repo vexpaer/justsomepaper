@@ -1,18 +1,39 @@
-# O.W.L. assessment (v1.3)
+# O.W.L. independent reassessment (v1.3)
 
-**Provisional O / 93 · 2026-12-08**
+**🐈 **E** / 83 — provisional · 2026-12-12**
 
-| Dimension | Score | Evidence |
-|---|---:|---|
-| Difficulty | 23 | Simultaneously control private-neighbor witnesses, arbitrary part sizes, all small cases, and rank through a nonlinear compression; earlier weighted stability did not close the problem. |
-| Originality | 24 | Complete affirmative resolution of the unbalanced, balanced, and upper domination assertions, with strict quantitative replacement and a closed parameter formula. The earlier 37-case reduction is not credited as new. |
-| Importance | 18 | Resolves a published extremal graph-product conjecture governing three domination-chain parameters and gives exact extremizers or values in regimes connected to product-measure intersection and vertex isoperimetry. |
-| Reach | 15 | Uniform in the number and sizes of the factors; constructive from witnesses; includes unitary Cayley graph products and a Boolean biased-measure/vertex-boundary interpretation. |
-| History and attention | 8 | Documented origins in Defant–Iyer (2017 preprint), Burcroff (2018), and Alon–Defant (2019 preprint/2020 journal), including significant earlier partial work and a broader published conjecture. |
-| Method | 5 | Nondegenerate quotient rank charge, rank-monotone fiber compression, and matching support completion give a reusable constructive scheme beyond an averaged size or ordinary stability estimate. |
+Previous: O / 93. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/alon-defant-multipartite-irredundance).
 
-**O gate:** full solution of Alon–Defant’s published unbalanced conjecture along with its balanced and upper-domination specializations; no isolated finite-case, conditional, or Lean-only credit. Formal verification and external recognition are separate, and are not claimed. See [exact claims and priority evidence](PRIORITY.md) and the [proof](paper.tex).
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 22 | 25 |
+| originality | 22 | 25 |
+| importance | 16 | 20 |
+| reach | 13 | 15 |
+| history attention | 6 | 10 |
+| method innovation | 4 | 5 |
+| **Total** | **83** | 100 (reference only) |
 
-**v1.1.0 review:** the exact mixed profile and the deletion theorem substantively widen the existing paper. That scope is credited within the existing reach and method components, not counted again as a separate international breakthrough. At version 1.1.0 the provisional O / 90 total was retained under the uncapped policy. The new exact and additive algorithms address the profile question from [Alon–Defant §6](https://arxiv.org/abs/1904.02595); no external review or Lean verification is claimed.
+## Independent judgment
 
-**v1.2.0 scope review:** the independent-set stability question from Alon–Defant §6 now has an analogue for unbalanced light factors, with a sharp asymptotic constant and extension to irredundance. Mixed factors have a different extremal family and provable gap obstructions. The current O / 93 reflects that broader proved scope; it is not a separate O entry.
+Complete claimed published unbalanced conjecture, balanced cases and quantitative stability are important graph-product results; wider extremal graph theory significance comparable to an international landmark is not demonstrated.
+
+- **Problem significance:** 16 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 13 (reach reference 15); O gate not supported by current evidence.
+- **A gate:** pass; **E gate:** pass; **O gate:** not demonstrated.
+
+## Evidence and limits
+
+- https://arxiv.org/abs/1904.02595
+- https://arxiv.org/abs/1809.04769
+- https://arxiv.org/abs/1708.01305
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/RATING.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/alon-defant-multipartite-irredundance/stability.tex
+- https://doi.org/10.1007/s00493-008-2318-9
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/alon-defant-multipartite-irredundance
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

@@ -1,19 +1,41 @@
-# O.W.L. Research Rating (v1.3)
+# O.W.L. independent reassessment (v1.3)
 
-- **Project**: `papers/sniep-5x5-sharp-low-trace-bound/`
-- **Policy**: [`RATING_POLICY.md`](../../RATING_POLICY.md) v1.3 (effective 2026-12-08)
-- **Provisional Grade**: 🐦‍🔥 **O** (Outstanding)
-- **Provisional Total Score**: **93**
-- **Formalization Status**: Not Lean-formalized (未形式化); independent symbolic and numerical verification via `verify_sniep5.py`.
+**🐈 **E** / 82 — provisional · 2026-12-12**
 
-## Dimension Breakdown
+Previous: O / 93. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/sniep-5x5-sharp-low-trace-bound).
 
-| Dimension | Reference Scale | Score | Justification |
-| --- | ---: | ---: | --- |
-| `difficulty` | ref 25 | 23 | Solves the exact sharp low-trace extremal boundary of the $5 \times 5$ SNIEP (open since Kolmogorov 1937 / Suleimanova 1949; Jin–Ke–Sui Aug 2026 required 45 pages for a non-sharp linear bound). |
-| `originality` | ref 25 | 24 | Discovers the exact quadratic boundary $t^*(S)$, the unique 1-loop $C_5$ extremal family $A^*(S)$, and a brand-new proof coupling nonsmooth KKT complementary commuting matrices, Jacobi tridiagonal simplicity, and a self-polar pentagram strict-convexity argument. |
-| `importance` | ref 20 | 18 | Closes the exact $(\lambda_1, \lambda_3, \operatorname{tr})$ low-trace boundary for $5 \times 5$ SNIEP to 100% sharpness, continuously unifying Spector (2011) and Loewy–Spector (2017) and strictly superseding Jin–Ke–Sui (2026). |
-| `reach` | ref 15 | 14 | Direct impact across matrix analysis, spectral graph theory, inverse eigenvalue problems, and nonnegative matrix optimization; the KKT + self-polar polygon convexity framework generalizes naturally to higher-dimensional SNIEP / NIEP extremal problems. |
-| `history_attention` | ref 10 | 9 | Almost 90-year-old classic open problem with sustained landmark publications in *LAA* / *ELA* (Loewy–London 1978, Loewy–McDonald 2004, Spector 2011, Loewy–Spector 2017, Loewy 2021, Marijuán–Pisonero 2023, Jin–Ke–Sui 2026, Petkov 2026). |
-| `method_innovation` | ref 5 | 5 | Compresses an entire nonlinear spectral optimization boundary into a 5-page completely elementary proof via a 4-line Schur-complement joint convexity theorem on self-polar pentagrams. |
-| **Total** | **90+ = O** | **93** | Meets the O-tier gate (internationally significant breakthrough on a major classic open problem; 100% sharp and completely proved). |
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 22 | 25 |
+| originality | 21 | 25 |
+| importance | 15 | 20 |
+| reach | 12 | 15 |
+| history attention | 8 | 10 |
+| method innovation | 4 | 5 |
+| **Total** | **82** | 100 (reference only) |
+
+## Independent judgment
+
+Sharp low-trace boundary and rigidity are a substantial improvement over prior bounds; this is one spectral projection in dimension five, not a solution of the general SNIEP. Do not transfer the entire problem's historical significance to this slice.
+
+- **Problem significance:** 15 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 12 (reach reference 15); O gate not supported by current evidence.
+- **A gate:** pass; **E gate:** pass; **O gate:** not demonstrated.
+
+## Evidence and limits
+
+- https://arxiv.org/abs/2608.19435
+- https://hexagonmath.org/2611.00565v1
+- https://arxiv.org/abs/1602.05051
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/RATING.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/PRIORITY.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/verify_sniep5.py
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/lean/README.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/sniep-5x5-sharp-low-trace-bound/lean/lake_build.log
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/sniep-5x5-sharp-low-trace-bound
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

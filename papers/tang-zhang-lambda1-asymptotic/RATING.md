@@ -1,25 +1,44 @@
-# O.W.L. Research Rating (v1.3 — Provisional)
+# O.W.L. independent reassessment (v1.3)
 
-- **Project**: `papers/tang-zhang-lambda1-asymptotic`
-- **Grade**: 🐦‍🔥 **O** (**Outstanding**)
-- **Total**: **94** (provisional internal assessment under `RATING_POLICY.md` v1.3)
-- **Assessment Date**: 2026-12-11
-- **Formalization Status**: 未形式化 (Not formalized in Lean 4; 100% purely analytic proof + Python/SymPy audit `verify_tang_zhang_lambda1.py` 7/7 PASS)
+**🐈 **E** / 75 — provisional · 2026-12-12**
 
-## Dimension Breakdown
+Previous: O / 94. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/tang-zhang-lambda1-asymptotic).
 
-| Dimension | Score | Reference Weight | Rationale |
-| --- | ---: | ---: | --- |
-| Difficulty | 24 | 25 | Closes the sharpest $\ell^1$ endpoint ($\lambda = 1$) of the Tang–Zhang hierarchy asymptotically for all $n \ge N_0$ without computer interval arithmetic, overcoming the severe complex-phase cancellation and near-boundary ($a \to 1^-$) obstructions where quadratic ($\lambda = 2$) and Sendov ($\lambda = \infty$) methods fail. |
-| Originality | 24 | 25 | Introduces five original analytic mechanisms: Theorem O (exact complex IBP identity cancelling MDOI boundary terms identically), 1-line Theorem I / Theorem I-Beta-Exp, Theorem P+ (universal phase-independent $S_{\mathrm{big}}$ excision), Theorem Q (universal-phase exact antiderivative identity + exact $\delta$-cancellation + exact monotonicity of $R(x)e^{-x}$ on $[-0.86, 1]$), and the 3-term positive quadratic closing the near-positive cone. |
-| Importance | 19 | 20 | Resolves asymptotically Conjecture 1.10 of Tang–Zhang (2025) / Conjecture 19 of Tao (2026) / Conjecture 1.2 of Zhang (2026) at its strongest endpoint $\lambda = 1$, simultaneously proving the entire open interval $\lambda \in [1, 2)$ for $n \ge N_0$, implying Sendov's Conjecture asymptotically, and establishing Tao's weak-majorization conjecture for $n \ge N_0$. |
-| Reach | 14 | 15 | Connects complex polynomial geometry, critical-point distribution (Sendov/Schoenberg/Tang–Zhang), majorization theory, and exact complex integration-by-parts identities. |
-| History & Attention | 8 | 10 | Direct culmination of the 68-year Sendov Conjecture (1958) program, highlighted by Terence Tao (Aug. 2026) and Teng Zhang (Sep. 2026) as the flagship remaining open endpoint after the resolution of $\lambda = 2$. |
-| Method Innovation | 5 | 5 | Purely elementary, zero-computer-aid proof architecture centered on exact algebraic antiderivatives and phase-universal excision. |
-| **Total** | **94** | **100** | **Passes O-gate provisionally** |
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 22 | 25 |
+| originality | 17 | 25 |
+| importance | 15 | 20 |
+| reach | 12 | 15 |
+| history attention | 5 | 10 |
+| method innovation | 4 | 5 |
+| **Total** | **75** | 100 (reference only) |
 
-## Gate Checks
+## Independent judgment
 
-- **A-gate**: Pass.
-- **E-gate**: Pass.
-- **O-gate**: Passes provisionally — resolves an internationally recognized flagship open problem in polynomial geometry (the strongest endpoint $\lambda = 1$ of the Tang–Zhang Conjecture, highlighted by Tao 2026 and Zhang 2026) for all sufficiently large degrees $n \ge N_0$ via a purely analytic, zero-computer-aid proof. Calibrated directly against Tao (2022, Acta Math., asymptotic Sendov) and `papers/borcea-p1-asymptotic-mean-deviation` (O / 95, asymptotic Borcea $p=1$ with Lean formalization).
+Teng Zhang posted a prior claimed proof for all degrees and lambda>=1 on December 9, before the December 11 repository addition. Credit only the potentially novel computer-free asymptotic method, not first closure of the lambda=1 conjecture; comparison remains provisional.
+
+- **Problem significance:** 15 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Earlier broader public proof claim; only independent proof-method contribution is eligible.
+- **Independent theoretical impact:** 12 (reach reference 15); O gate not supported by current evidence.
+- **A gate:** pass; **E gate:** pass; **O gate:** not demonstrated.
+
+## Evidence and limits
+
+- https://arxiv.org/abs/2508.10341
+- https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/
+- https://arxiv.org/abs/2609.19126
+- https://arxiv.org/abs/2611.19084
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/PRIORITY.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/RATING.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/tang-zhang-lambda1-asymptotic/verify_tang_zhang_lambda1.py
+- https://hexagonmath.org/2612.00883v1
+- https://github.com/vexpaer/justsomepaper/commit/fc88a802ec8a1c3b37965b47736a3d4d4c182ee9
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/tang-zhang-lambda1-asymptotic
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+**Priority correction:** Do not describe this as the first resolution of the underlying conjecture; see the earlier broader public claim above. Relative novelty of the analytical method remains provisional.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

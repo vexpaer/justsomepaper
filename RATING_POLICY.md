@@ -34,6 +34,10 @@ Historical ratings retain their values until a substantive evidence-based reasse
 
 Do not infer difficulty from page count, lines of Lean, computation time or AI effort. Age alone does not establish importance. A problem's presence in a named catalog is insufficient for a high grade. Avoid double-counting novelty of a statement and novelty of its proof technique.
 
+### Independent O-gate review (2026-12-12)
+
+For every O assessment, independently justify (1) problem significance, (2) breakthrough significance compared with the closest prior results, and (3) theoretical impact of the actual supported contribution. The six existing dimensions and numeric thresholds remain unchanged; these three judgments are an explicit evidence gate, not extra points. A named public problem, historical parent conjecture, difficult technique, finite-copy optimum, CI success, or collection size is not by itself sufficient. Do not transfer a parent problem's full importance or history to a restricted case, or count overlapping contributions twice. Earlier equivalent or stronger public claims must trigger priority and grade reassessment; credit a distinct new proof only for its own independently demonstrated methodological contribution. Treat external preprints as claims until verified. Preserve the previous assessment and evidence via Git history and dated audit records. O may remain provisional where full mathematical or external validation is outstanding, but unsupported impact claims are not grounds for retaining it.
+
 ## Scope, evidence and verification
 
 - Evaluate the strongest actually supported original contribution; credit prior results explicitly. A complete proof of a meaningful subproblem may receive a grade while the parent problem remains open. Conditional results are evaluated with their assumptions stated.

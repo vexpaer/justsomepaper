@@ -1,5 +1,8 @@
 # Priority and Prior Work Assessment
 
+> **Priority correction (2026-12-12):** An earlier, broader public proof claim has been identified: https://hexagonmath.org/2612.00883v1. The first-resolution claim below is historical and superseded; independent analytic-method novelty is unresolved. The original assessment is preserved for traceability. See [independent reassessment](RATING.md). No independent validity determination is made here.
+
+
 - **Project**: `papers/tang-zhang-lambda1-asymptotic`
 - **Mathematical priority**: 🟡 **Provisional first** purely analytic asymptotic proof ($n \ge N_0$) of the Tang–Zhang Conjecture at the strongest endpoint $\lambda = 1$ (and hence all $\lambda \ge 1$, closing $\lambda \in [1, 2)$ asymptotically, and establishing Tao's weak-majorization conjecture for $n \ge N_0$).
 - **Lean formalization priority**: None (**未形式化** — not formalized in Lean 4; no Lean priority claim).

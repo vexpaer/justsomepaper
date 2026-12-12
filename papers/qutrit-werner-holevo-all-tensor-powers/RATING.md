@@ -1,14 +1,39 @@
-# O.W.L. assessment (v1.2)
+# O.W.L. independent reassessment (v1.3)
 
-Internal provisional assessment, 2026-12-07: 🐦‍🔥 **O**, 93/100. No peer-review or external recognition is asserted.
+**🐦‍🔥 **O** / 90 — provisional · 2026-12-12**
 
-| Dimension | Score | Evidence |
-| --- | --- | --- |
-| Difficulty | 23/25 | Unrestricted all-copy control from the alternating calibration, sharp adjoint cubic moment and no infinite sharing of an entangled marginal. |
-| Originality | 24/25 | Exact all-copy qutrit output norm and associated regularized measures; the first two copy counts are prior. |
-| Importance | 19/20 | All-copy endpoint of the original channel output-norm counterexample; exact nonadditive separable relative-entropy regularization. |
-| Reach | 13/15 | Every copy count, channel, grouped determinant and antisymmetric-state formulations; no higher-dimensional or distillability claim. |
-| History and attention | 9/10 | Original example from 2002, sustained independent work on regularized antisymmetric-state measures. |
-| Method | 5/5 | Calibrated invariant moments plus compactness across sites and supermultiplicativity upgrades an asymptotic constraint to every finite copy number. |
+Previous: O / 93. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/qutrit-werner-holevo-all-tensor-powers).
 
-**O gate:** exact all-copy resolution for the canonical example. [Prior work](PRIORITY.md) · [Proof](paper.pdf). Priority provisional; no Lean formalization.
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 23 | 25 |
+| originality | 23 | 25 |
+| importance | 18 | 20 |
+| reach | 13 | 15 |
+| history attention | 8 | 10 |
+| method innovation | 5 | 5 |
+| **Total** | **90** | 100 (reference only) |
+
+## Independent judgment
+
+A complete all-copy formula for the canonical qutrit example, if correct, closes an important longstanding regularization endpoint with consequences beyond fixed-copy certificates. Prior one/two-copy values excluded; no higher-dimensional all-copy claim.
+
+- **Problem significance:** 18 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 13 (reach reference 15); O gate provisionally supported.
+- **A gate:** pass; **E gate:** pass; **O gate:** provisional pass.
+
+## Evidence and limits
+
+- https://arxiv.org/abs/quant-ph/0203003
+- https://arxiv.org/abs/1002.2511
+- https://arxiv.org/abs/0910.4151
+- https://arxiv.org/abs/quant-ph/0308032
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/RATING.md
+- https://arxiv.org/abs/1112.5271
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/qutrit-werner-holevo-all-tensor-powers
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

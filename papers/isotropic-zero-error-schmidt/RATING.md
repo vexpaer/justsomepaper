@@ -1,20 +1,40 @@
-# O.W.L. assessment (v1.3)
+# O.W.L. independent reassessment (v1.3)
 
-**O/95, provisional, 2026-12-10.** Internal mathematical assessment, not peer review.
+**🐦‍🔥 **O** / 91 — provisional · 2026-12-12**
 
-| Dimension | Score | Evidence |
-| --- | ---: | --- |
-| Difficulty | 23 | Finds an exact finite-resource LOCC construction at every divisible budget, including composite dimensions, in addition to sharp rank-deficiency witnesses and the historical two-copy correction. |
-| Originality | 25 | A new general subgroup-balancing construction closes the regularized zero-error coherence and isotropic LOCC formulas over their full physical ranges. The PPT-preserving value is prior. |
-| Importance | 19 | Exact LOCC formation and zero-error channel simulation are fundamental resource-theory tasks. The result identifies when logarithmic negativity is an operational exact LOCC rate. |
-| Reach | 14 | Applies in every dimension, to heterogeneous products at divisible ranks, to all qubit whole-Bell-pair budgets, and to the corresponding coherence and teleportation-simulation problems, including correlated dephasing, all coherence-number-two states, finite exact PPT budgets for Schur and erasure channels, and projector channels approaching free dephasing. |
-| History and attention | 9 | Terhal–Horodecki (2000), Yue–Chitambar (2019), and subsequent exact-cost and full-rank studies document sustained interest and the relevant unsolved scopes. |
-| Method | 5 | An elementary size-biased monotone coupling, acyclic flow decomposition, and random quotient supports give a reusable analytic construction and replace the earlier case-by-case certificates. |
+Previous: O / 95. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/isotropic-zero-error-schmidt).
 
-O gate passes provisionally: the exact regularized LOCC and coherence costs for this canonical family and all qubit power-of-two thresholds are proved, in addition to earlier sharp Schmidt-number results. See [priority and scope](PRIORITY.md). The v2.5.0 addition resolves the non-power-of-two rank slice 3·2^(n−2) at every equal-qubit block length, with a two-sided quantum witness and rigid optimal spectrum. This enlarges the existing qualifying O project; it is not scored as a second O result and does not increase the project total. Version 2.6.0 adds a sharp all-orders penultimate-rank asymptotic and a heterogeneous parity threshold (including its exact sharpness criterion for three factors). This addresses finite nondivisible ranks of the same canonical problem and does not add a separate grade or inflate the existing total. Version 2.7.0 completes the rank-six threshold for arbitrary three-factor fidelities, not just selected rays, by matching quantum and constructive bounds. This is another substantive advance within the same O project, without counting a second grade. The new v2.5.0–v2.7.0 theorems are not Lean-formalized. See the separate Lean README for its precise earlier scope. This is not the ordinary vanishing-error cost or a classification of every intermediate rank.
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 23 | 25 |
+| originality | 23 | 25 |
+| importance | 18 | 20 |
+| reach | 14 | 15 |
+| history attention | 8 | 10 |
+| method innovation | 5 | 5 |
+| **Total** | **91** | 100 (reference only) |
 
-Version 2.8.0 gives the exact fixed-rank-five coherence threshold at every qubit block length, with a constructive length-by-length ensemble, a matching witness, a different exact three-copy endpoint, and the leading asymptotic departure from the global-fidelity limit. This gives exact rank-five boundary points after the isotropic twirl, but not an unrestricted quantum cutoff. It also gives strict improvements to the separate three-copy rank-three and rank-five quantum brackets. These additions are within the same O project rather than a separate O rating, and are not Lean-formalized.
+## Independent judgment
 
-Version 2.9.0 completes the fixed-rank-six quantum slice at every equal-qubit length, proves an explicit four-factor heterogeneous neighborhood and exact diagonal gap, and resolves the all-length factor-width-seven slice. These are substantive additions within the existing O project, not a new rating or a claim about all intermediate ranks. The new results use exact arithmetic certificates and are not Lean-formalized.
+The exact regularized zero-error isotropic LOCC and coherence-cost laws across all dimensions, together with structurally distinct finite-resource theorems, would close a major resource-theoretic endpoint. Credit only those exact results; unresolved rank slices and prior PPT results do not contribute to the gate.
 
-Version 2.10.0 proves exact unrestricted rank-three, rank-five and rank-seven joint Bell-bound cutoffs in explicit block-length ranges. A full-mask interior argument extends these and rank six locally to unequal fidelities and, in the diagonal model, extends three parity boundaries; compact quantum coefficients prove strict gaps at parity-saturated equal endpoints. This advances the same O project, not a separate rating. The new results are not Lean-formalized.
+- **Problem significance:** 18 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 14 (reach reference 15); O gate provisionally supported.
+- **A gate:** pass; **E gate:** pass; **O gate:** provisional pass.
+
+## Evidence and limits
+
+- https://arxiv.org/abs/quant-ph/9911117
+- https://repository.hkust.edu.hk/ir/bitstream/1783.1-152294/1/1783.1-152294.pdf#page=123
+- https://arxiv.org/abs/1808.10516
+- https://arxiv.org/abs/2311.17047
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/PRIORITY.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/RATING.md
+- https://arxiv.org/abs/1809.09592
+- https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v2.10.0
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/isotropic-zero-error-schmidt
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

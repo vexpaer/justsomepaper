@@ -1,14 +1,38 @@
-# O.W.L. assessment (v1.3)
+# O.W.L. independent reassessment (v1.3)
 
-**Provisional O / 90 · 2026-12-09**
+**🐈 **E** / 76 — provisional · 2026-12-12**
 
-| Dimension | Score | Evidence |
-| --- | ---: | --- |
-| Difficulty | 21 | Resolves the exact finite-ancilla comparison, and controls all limiting optimizer regimes covered by the theorem through sensitivity and boundary estimates. |
-| Originality | 23 | Identifies the one-shot variational family and proves a sharp error bound, exact stabilization test, rate trichotomy and a certified strict ladder; credits the pre-existing kappa gauge. |
-| Importance | 17 | Settles this concrete Bell-ancilla additivity/regularization mechanism for a standard entanglement quantity, distinguishing it from Rains, SEP-relative entropy, and operational formation. |
-| Reach | 15 | All finite local dimensions and ranks for the formula, all ranks of Bell ancilla, multiple Rényi families, and explicit Werner values plus local asymptotic regimes. |
-| History and research attention | 9 | The additivity and Rains/PPT comparison has repeatedly been studied since the 1999–2002 foundational work, continuing in current PPT hierarchy and catalytic research. |
-| Methodological innovation | 5 | A reference-set interpolation gives a sharp uniform comparison; dual-slope analysis and the absolute-value boundary estimate separate the finite, linear and quadratic regimes. |
+Previous: O / 90. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/ppt-bell-assistance).
 
-**O gate (provisional):** Exact finite-to-infinite characterization of Bell assistance for a major entanglement measure, including optimal dimension-independent constants and distinct optimizer regimes. This is a result about one-copy distances, not an operational or peer-review claim. See [priority audit](PRIORITY.md).
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 20 | 25 |
+| originality | 20 | 25 |
+| importance | 14 | 20 |
+| reach | 12 | 15 |
+| history attention | 6 | 10 |
+| method innovation | 4 | 5 |
+| **Total** | **76** | 100 (reference only) |
+
+## Independent judgment
+
+Exact fixed-input variable-Bell-rank formula and convergence rate are original and significant, but not a general additivity theorem or operational cost. The historical parent problem and known kappa gauge cannot be counted as resolved/new.
+
+- **Problem significance:** 14 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 12 (reach reference 15); O gate not supported by current evidence.
+- **A gate:** pass; **E gate:** pass; **O gate:** not demonstrated.
+
+## Evidence and limits
+
+- https://qiqc-op.com/problem/op_a381e2ccd80cec9c/
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/PRIORITY.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/ppt-bell-assistance/RATING.md
+- https://arxiv.org/abs/quant-ph/0204143
+- https://arxiv.org/abs/2007.14270
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/ppt-bell-assistance
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

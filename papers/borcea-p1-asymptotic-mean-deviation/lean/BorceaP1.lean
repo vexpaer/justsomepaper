@@ -9030,7 +9030,10 @@ theorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
   have hnum_le : ‖Z - W b0‖ * ‖F b0‖ + ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
       (4 / 1000 : ℝ) * ‖Z‖ := by
     have h1 : 4 * (10 : ℝ) ^ 62 ≤ (10 : ℝ) ^ 63 * R := by nlinarith [hR]
-    linarith [hZ, hWFb0_le, hint_le, h1]
+    have h2 : (4 : ℝ) * (10 : ℝ) ^ 63 * R ≤ (4 / 1000 : ℝ) * ‖Z‖ := by
+      have h3 : (4 : ℝ) * (10 : ℝ) ^ 63 = (4 / 1000 : ℝ) * (10 : ℝ) ^ 66 := by norm_num
+      nlinarith [hZ, h3]
+    linarith [hWFb0_le, hint_le, h1, h2]
   have hquot_le : (‖Z - W b0‖ * ‖F b0‖ +
       ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖) / ‖Z‖ ≤ (4 / 1000 : ℝ) := by
     rw [div_le_iff₀ hZpos]
@@ -9177,6 +9180,10 @@ theorem compact_smallA_mid_z_model {z γ : ℂ} {U : ℝ}
         _ ≤ Real.sqrt (Real.pi / a) / 2 + Real.sqrt (Real.pi / a) / (4 * a) := by
             linarith [hI0, hI2]
     dsimp [a] at hstep hsqrt_le
+    have hcoef : Real.sqrt (Real.pi / (48 / 100)) / 2 +
+        Real.sqrt (Real.pi / (48 / 100)) / (4 * (48 / 100)) =
+        (49 / 48 : ℝ) * Real.sqrt (Real.pi / (48 / 100)) := by ring
+    rw [hcoef] at hstep
     linarith
   have hU4_ge : (10 : ℝ) ^ 96 ≤ U ^ 4 := by
     calc (10 : ℝ) ^ 96 = ((10 : ℝ) ^ 24) ^ 4 := by norm_num
@@ -9268,6 +9275,7 @@ theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
       have hexp : HasDerivAt (fun s : ℝ => Real.exp (-c * s)) (-c * Real.exp (-c * t)) t := by
         have h1 := ((hasDerivAt_id t).const_mul (-c)).exp
         refine h1.congr_deriv ?_
+        simp only [id_eq]
         ring
       have hprod := (hlin.mul hexp).div_const (c ^ 2)
       refine hprod.congr_deriv ?_
@@ -9299,6 +9307,7 @@ theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
               have h := hFbound t ht
               have harg : -(m * A * t / 2) = -c * t := by dsimp [c]; ring
               rwa [harg] at h
+            have ht0 : 0 ≤ t := ht.1
             have hmul := mul_le_mul hw hf (norm_nonneg _) (by positivity)
             linarith
         _ = (2 * m * S) * ∫ t in (0 : ℝ)..τ, t * Real.exp (-c * t) :=
@@ -9308,17 +9317,17 @@ theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
       dsimp [c]
       field_simp [hm_pos.ne', hA_pos.ne']
       ring
-    linarith
+    exact (h1.trans hmul).trans_eq hsimp
   have hA2_ge : (1 / (10 : ℝ) ^ 60) ≤ A ^ 2 := by
     calc (1 / (10 : ℝ) ^ 60) = (1 / (10 : ℝ) ^ 30) ^ 2 := by norm_num
     _ ≤ A ^ 2 := pow_le_pow_left₀ (by positivity) hA 2
-  have hterm1 : 8 * S / (m * A ^ 2) ≤ (1 / (2 * (10 : ℝ) ^ 9)) := by
+  have hterm1 : 8 * S / (m * A ^ 2) ≤ (1 / (4 * (10 : ℝ) ^ 9)) := by
     rw [div_le_iff₀ (by positivity : 0 < m * A ^ 2)]
     have hmA2 : (10 : ℝ) ^ 140 ≤ m * A ^ 2 := by
       calc (10 : ℝ) ^ 140 = (10 : ℝ) ^ 200 * (1 / (10 : ℝ) ^ 60) := by norm_num
       _ ≤ m * A ^ 2 := mul_le_mul hm hA2_ge (by positivity) hm_pos.le
     nlinarith [hS, hmA2]
-  have hterm2 : ‖-F τ‖ ≤ (1 / (2 * (10 : ℝ) ^ 9)) := by
+  have hterm2 : ‖-F τ‖ ≤ (1 / (4 * (10 : ℝ) ^ 9)) := by
     rw [norm_neg]
     have h1 := hFbound τ ⟨hτ_pos.le, le_rfl⟩
     have harg : -(m * A * τ / 2) = -(c * τ) := by dsimp [c]; ring
@@ -9329,13 +9338,15 @@ theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
         _ ≤ m * A := mul_le_mul hm hA (by positivity) hm_pos.le
       dsimp [c, τ]
       linarith
-    have hexp_ge : 2 * (10 : ℝ) ^ 9 ≤ Real.exp (c * τ) := by
+    have hexp_ge : 4 * (10 : ℝ) ^ 9 ≤ Real.exp (c * τ) := by
       linarith [Real.add_one_le_exp (c * τ)]
-    have hinv : (Real.exp (c * τ))⁻¹ ≤ 1 / (2 * (10 : ℝ) ^ 9) := by
-      simpa [one_div] using inv_anti₀ (by positivity : (0 : ℝ) < 2 * (10 : ℝ) ^ 9) hexp_ge
+    have hinv : (Real.exp (c * τ))⁻¹ ≤ 1 / (4 * (10 : ℝ) ^ 9) := by
+      simpa [one_div] using inv_anti₀ (by positivity : (0 : ℝ) < 4 * (10 : ℝ) ^ 9) hexp_ge
     linarith
   have htri := norm_add_le (-F τ) (∫ t in (0 : ℝ)..τ, (Z - W t) * F t)
-  linarith
+  have hsum_lt : (1 / (4 * (10 : ℝ) ^ 9)) + (1 / (4 * (10 : ℝ) ^ 9)) < (1 / (10 : ℝ) ^ 9) := by
+    norm_num
+  linarith [htri, hint_le, hterm1, hterm2, hsum_lt]
 
 /-- Section 4 (`lem:compact-local`): final contradiction combining the finite centered
     integral approximation `eq:compact-centered` with the upper bound `n |p| |I| ≤ e^{-B}`. -/

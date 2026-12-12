@@ -10886,8 +10886,7 @@ private theorem charpoly_unitary_conj {m : ℕ} (M Q : Matrix (Fin m) (Fin m) �
     (Qᴴ * M * Q).charpoly = M.charpoly := by
   have hQ1C : (Qᴴ.map Polynomial.C) * (Q.map Polynomial.C) = 1 := by
     rw [← Matrix.map_mul, hQ1]
-    ext i j
-    by_cases h : i = j <;> simp [h]
+    exact Matrix.ext fun i j => by by_cases h : i = j <;> simp [h]
   have hcm : Matrix.charmatrix (Qᴴ * M * Q) =
       (Qᴴ.map Polynomial.C) * Matrix.charmatrix M * (Q.map Polynomial.C) := by
     have h1 : (Qᴴ.map Polynomial.C) * (Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ))) *

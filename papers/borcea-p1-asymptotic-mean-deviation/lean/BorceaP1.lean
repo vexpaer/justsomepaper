@@ -13619,14 +13619,16 @@ theorem compact_smallA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
   have hR2_gt : (10 : ℝ) ^ 3393 < R2 := by
     have hmul := mul_lt_mul_of_le_of_lt hm_ge hS_gt (by positivity) (by positivity)
     have heq : (10 : ℝ) ^ 3400 * (1 / (10 : ℝ) ^ 7) = (10 : ℝ) ^ 3393 := by
-      rw [mul_one_div, eq_div_iff (by positivity : (10 : ℝ) ^ 7 ≠ 0), ← pow_add]
+      rw [mul_one_div, eq_div_iff (by positivity : (10 : ℝ) ^ 7 ≠ 0), ← pow_add,
+        show (3393 : ℕ) + 7 = 3400 by norm_num]
     rwa [heq] at hmul
   have hR2_pos : 0 < R2 := lt_trans (by positivity) hR2_gt
   have hR_pos : 0 < R := Real.sqrt_pos.mpr hR2_pos
   have hR_sq : R ^ 2 = R2 := Real.sq_sqrt hR2_pos.le
   have hR_ge : (10 : ℝ) ^ 1696 ≤ R := by
     have hsq : ((10 : ℝ) ^ 1696) ^ 2 ≤ R2 := by
-      have h1 : ((10 : ℝ) ^ 1696) ^ 2 = (10 : ℝ) ^ 3392 := by rw [← pow_mul]
+      have h1 : ((10 : ℝ) ^ 1696) ^ 2 = (10 : ℝ) ^ 3392 := by
+        rw [← pow_mul, show (1696 : ℕ) * 2 = 3392 by norm_num]
       have h2 : (10 : ℝ) ^ 3392 ≤ (10 : ℝ) ^ 3393 :=
         pow_le_pow_right₀ (by norm_num) (by omega)
       linarith
@@ -13726,7 +13728,8 @@ theorem compact_smallA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         _ = Real.sqrt (m : ℝ) * Real.sqrt (r ^ 2) := Real.sqrt_mul hm_pos.le _
         _ = Real.sqrt (m : ℝ) * r := by rw [Real.sqrt_sq hr_pos.le]
     have hsqrt_m_ge : (10 : ℝ) ^ 1700 ≤ Real.sqrt (m : ℝ) := by
-      have h1 : ((10 : ℝ) ^ 1700) ^ 2 = (10 : ℝ) ^ 3400 := by rw [← pow_mul]
+      have h1 : ((10 : ℝ) ^ 1700) ^ 2 = (10 : ℝ) ^ 3400 := by
+        rw [← pow_mul, show (1700 : ℕ) * 2 = 3400 by norm_num]
       calc (10 : ℝ) ^ 1700 = Real.sqrt (((10 : ℝ) ^ 1700) ^ 2) :=
             (Real.sqrt_sq (by positivity)).symm
         _ ≤ Real.sqrt (m : ℝ) := Real.sqrt_le_sqrt (by linarith)
@@ -14014,7 +14017,8 @@ theorem compact_smallA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           pow_le_pow_left₀ (by norm_num) h1 1000
         rw [← Real.exp_nat_mul] at h2
         have h3 : (1000 : ℝ) ^ (1000 : ℕ) = (10 : ℝ) ^ 3000 := by
-          rw [show (1000 : ℝ) = (10 : ℝ) ^ 3 by norm_num, ← pow_mul]
+          rw [show (1000 : ℝ) = (10 : ℝ) ^ 3 by norm_num, ← pow_mul,
+            show (3 : ℕ) * 1000 = 3000 by norm_num]
         have h4 : ((1000 : ℕ) : ℝ) * (1000 : ℝ) = (10 : ℝ) ^ 6 := by norm_num
         rwa [h3, h4] at h2
       have hexp_inv : Real.exp (-((10 : ℝ) ^ 6)) ≤ 1 / (10 : ℝ) ^ 3000 := by
@@ -14022,7 +14026,8 @@ theorem compact_smallA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         exact inv_anti₀ (by positivity) hexp_big
       have hfinal : ((10 : ℝ) ^ 18 / 2) * (1 / (10 : ℝ) ^ 3000) ≤ 1 / (10 : ℝ) ^ 1000 := by
         rw [mul_one_div, div_le_div_iff₀ (by positivity) (by positivity)]
-        have h1 : (10 : ℝ) ^ 18 * (10 : ℝ) ^ 1000 = (10 : ℝ) ^ 1018 := by rw [← pow_add]
+        have h1 : (10 : ℝ) ^ 18 * (10 : ℝ) ^ 1000 = (10 : ℝ) ^ 1018 := by
+          rw [← pow_add, show (18 : ℕ) + 1000 = 1018 by norm_num]
         have h2 : (10 : ℝ) ^ 1018 ≤ (10 : ℝ) ^ 3000 :=
           pow_le_pow_right₀ (by norm_num) (by omega)
         linarith

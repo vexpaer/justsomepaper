@@ -7889,40 +7889,38 @@ theorem t54_tail_ibp_bound {F W : ℝ → ℂ} {W₁ : ℂ} {R : ℝ}
         _ = ((1002 / 1000 : ℝ) * R ^ 2) *
               ∫ t in (4 / 5 : ℝ)..1, (1 - t) * Real.exp (-c * (1 - t)) :=
             intervalIntegral.integral_const_mul _ _
-    have hsub : ∫ t in (4 / 5 : ℝ)..1, (1 - t) * Real.exp (-c * (1 - t)) =
-        ∫ v in (0 : ℝ)..(1 / 5 : ℝ), v * Real.exp (-c * v) := by
-      have hcomp := intervalIntegral.integral_comp_sub_left
-        (fun v : ℝ => v * Real.exp (-c * v)) (1 : ℝ) (a := (4 / 5 : ℝ)) (b := 1)
-      norm_num at hcomp
-      exact hcomp
-    have h2 : ∫ v in (0 : ℝ)..(1 / 5 : ℝ), v * Real.exp (-c * v) ≤ 1 / c ^ 2 := by
-      let G : ℝ → ℝ := fun v => -(c * v + 1) * Real.exp (-c * v) / c ^ 2
-      have hG : ∀ v ∈ Set.uIcc (0 : ℝ) (1 / 5 : ℝ),
-          HasDerivAt G (v * Real.exp (-c * v)) v := by
-        intro v _
-        have hlin : HasDerivAt (fun s : ℝ => -(c * s + 1)) (-c) v := by
-          have h1 := ((hasDerivAt_id v).const_mul c).add_const 1
-          have h2 := h1.neg
-          refine h2.congr_deriv ?_
+    have h2 : ∫ t in (4 / 5 : ℝ)..1, (1 - t) * Real.exp (-c * (1 - t)) ≤ 1 / c ^ 2 := by
+      let G : ℝ → ℝ := fun t => (c * (1 - t) + 1) * Real.exp (-c * (1 - t)) / c ^ 2
+      have hG : ∀ t ∈ Set.uIcc (4 / 5 : ℝ) 1,
+          HasDerivAt G ((1 - t) * Real.exp (-c * (1 - t))) t := by
+        intro t _
+        have h1mt : HasDerivAt (fun s : ℝ => 1 - s) (-1) t := by
+          simpa using (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)
+        have hlin : HasDerivAt (fun s : ℝ => c * (1 - s) + 1) (-c) t := by
+          have h := (h1mt.const_mul c).add_const 1
+          refine h.congr_deriv ?_
           ring
-        have hexp : HasDerivAt (fun s : ℝ => Real.exp (-c * s)) (-c * Real.exp (-c * v)) v := by
-          have h1 := ((hasDerivAt_id v).const_mul (-c)).exp
-          refine h1.congr_deriv ?_
+        have hexp : HasDerivAt (fun s : ℝ => Real.exp (-c * (1 - s)))
+            (c * Real.exp (-c * (1 - t))) t := by
+          have h := (h1mt.const_mul (-c)).exp
+          refine h.congr_deriv ?_
           ring
         have hprod := (hlin.mul hexp).div_const (c ^ 2)
         refine hprod.congr_deriv ?_
         field_simp [hc.ne']
         try ring
       have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hG
-        ((continuous_id.mul (Real.continuous_exp.comp
-          (continuous_const.mul continuous_id))).intervalIntegrable _ _)
+        (((continuous_const.sub continuous_id).mul (Real.continuous_exp.comp
+          (continuous_const.mul (continuous_const.sub continuous_id)))).intervalIntegrable _ _)
       rw [hftc]
       dsimp [G]
-      have hnonneg : 0 ≤ (c * (1 / 5 : ℝ) + 1) * Real.exp (-c * (1 / 5 : ℝ)) / c ^ 2 := by
+      have hpos_diff : (0 : ℝ) ≤ 1 - (4 / 5 : ℝ) := by norm_num
+      have hnonneg : 0 ≤ (c * (1 - (4 / 5 : ℝ)) + 1) *
+          Real.exp (-c * (1 - (4 / 5 : ℝ))) / c ^ 2 := by
         positivity
-      have h0 : -(c * 0 + 1) * Real.exp (-c * 0) / c ^ 2 = -(1 / c ^ 2) := by
-        rw [mul_zero, zero_add, mul_zero, Real.exp_zero, mul_one, neg_div]
-      rw [h0, neg_mul, neg_div]
+      have h1_val : (c * (1 - 1) + 1) * Real.exp (-c * (1 - 1)) / c ^ 2 = 1 / c ^ 2 := by
+        rw [sub_self, mul_zero, zero_add, mul_zero, Real.exp_zero, mul_one]
+      rw [h1_val]
       linarith
     have h3 : ((1002 / 1000 : ℝ) * R ^ 2) * (1 / c ^ 2) ≤ (653 / 100 : ℝ) / R ^ 2 := by
       have hc2 : c ^ 2 = (392 / 1000 : ℝ) ^ 2 * R ^ 4 := by dsimp [c]; ring
@@ -7934,7 +7932,6 @@ theorem t54_tail_ibp_bound {F W : ℝ → ℂ} {W₁ : ℂ} {R : ℝ}
       rw [hnum]
       exact div_le_div_of_nonneg_right (by norm_num) (sq_nonneg R)
     have hmul := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ (1002 / 1000 : ℝ) * R ^ 2)
-    rw [← hsub] at hmul
     linarith
   have htri1 := norm_add_le (F (4 / 5 : ℝ) - F 1) (∫ t in (4 / 5 : ℝ)..1, (W₁ - W t) * F t)
   have htri2 := norm_sub_le (F (4 / 5 : ℝ)) (F 1)

@@ -11,38 +11,93 @@ on:
       - 'papers/pn6-three-copy-sld/**'
       - '.github/workflows/pn6-three-copy-sld-lean.yml'
   workflow_dispatch:
+concurrency:
+  group: pn6-three-copy-sld-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: papers/pn6-three-copy-sld
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Check certificates and axioms
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          "$HOME/.elan/bin/lean" --version
+      - name: Restore Lean build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            papers/pn6-three-copy-sld/.lake/packages
+            papers/pn6-three-copy-sld/.lake/build
+          key: ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-${{ hashFiles('papers/pn6-three-copy-sld/lean-toolchain', 'papers/pn6-three-copy-sld/lakefile.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-
+      - name: Restore Mathlib dependencies
+        run: |
+          lake update
+          lake exe cache get
+      - name: Reject unfinished proofs and unsafe declarations
+        run: |
+          if grep -En '^[[:space:]]*(axiom|opaque|unsafe|sorry|admit|native_decide)([[:space:]]|$)|:=.*(sorry|admit)' PN6*.lean Audit.lean; then
+            exit 1
+          fi
+      - name: Check finite complex measurement necessity
+        run: lake env lean PN6_Necessity.lean
+      - name: Build all PN6 Lean modules
         run: |
           set -euo pipefail
-          cd papers/pn6-three-copy-sld
-          lean PN6_Three_Copy_SLD.lean | tee audit.log
-          if grep -E 'sorryAx|warning:|error:' audit.log; then exit 1; fi
+          lake build PN6
+          lake env lean Audit.lean | tee lean-axioms.txt
+          if grep -E 'sorryAx|warning:|error:' lean-axioms.txt; then exit 1; fi
+      - name: Replay exact rational and numerical checks
+        run: |
           python3 -m pip install numpy
           python3 verify_PN6_three_copy_sld.py
+      - name: Save Lean build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            papers/pn6-three-copy-sld/.lake/packages
+            papers/pn6-three-copy-sld/.lake/build
+          key: ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-${{ hashFiles('papers/pn6-three-copy-sld/lean-toolchain', 'papers/pn6-three-copy-sld/lakefile.toml') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pn6-lean-audit
+          path: papers/pn6-three-copy-sld/lean-axioms.txt
+          if-no-files-found: warn
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish release
+      - name: Publish versioned Lean supplement
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view pn6-three-copy-sld-v1.0.0 >/dev/null 2>&1; then
-            gh release create pn6-three-copy-sld-v1.0.0 --target "$GITHUB_SHA" --latest=false --title 'PN6 — Three-copy SLD attainability v1.0.0' --notes 'Provisional first affirmative resolution; exact algebraic Lean certificates and Python verification; physical bridge in manuscript. See README for corrections.' papers/pn6-three-copy-sld/manuscript.md papers/pn6-three-copy-sld/PN6_Three_Copy_SLD.lean papers/pn6-three-copy-sld/verify_PN6_three_copy_sld.py papers/pn6-three-copy-sld/README.md
+          set -euo pipefail
+          tag=pn6-three-copy-sld-v1.1.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
+              --title 'PN6 — End-to-end Lean bridge v1.1.0' \
+              --notes 'Adds a real-field Choi witness proof, a positive-definite Gram certificate for the concrete model matrix, and a formal Douglas-lift-to-local-unbiasedness/covariance bridge. The finite three-copy product-factor and concrete Douglas-lift existence remain separately scoped in the README.' \
+              papers/pn6-three-copy-sld/manuscript.md \
+              papers/pn6-three-copy-sld/PN6*.lean \
+              papers/pn6-three-copy-sld/Audit.lean \
+              papers/pn6-three-copy-sld/verify_PN6_three_copy_sld.py \
+              papers/pn6-three-copy-sld/README.md \
+              papers/pn6-three-copy-sld/lakefile.toml \
+              papers/pn6-three-copy-sld/lean-toolchain
           fi

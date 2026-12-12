@@ -1,0 +1,106 @@
+import PN6
+
+/-! Axiom audit for the PN6 certificate and end-to-end bridge. -/
+
+#print axioms PN6ThreeCopySLD.choi_four_square_identity
+#print axioms PN6ThreeCopySLD.choi_biquadratic_nonneg
+#print axioms PN6ThreeCopySLD.H20_strict_pos_def
+#print axioms PN6ThreeCopySLD.pn6_model_and_n1_n2_obstructions
+#print axioms PN6ThreeCopySLD.cert_pn6_sector_012_3_3
+#print axioms PN6ThreeCopySLD.cert_pn6_sector_012_012_3
+#print axioms PN6ThreeCopySLD.pn6_three_copy_sector_identity
+#print axioms PN6ThreeCopySLD.cert_pn6_sld_precision_saturation
+
+#print axioms PN6ThreeCopySLD.choi_four_square_identity_real
+#print axioms PN6ThreeCopySLD.choi_biquadratic_nonneg_real
+#print axioms PN6ThreeCopySLD.h20Explicit_eq_identity_add_gapGram
+#print axioms PN6ThreeCopySLD.h20GapGram_posSemidef
+#print axioms PN6ThreeCopySLD.h20Explicit_posDef
+#print axioms PN6ThreeCopySLD.MeasurementBridge.rawPositiveDerivative_eq
+#print axioms PN6ThreeCopySLD.MeasurementBridge.locally_unbiased
+#print axioms PN6ThreeCopySLD.MeasurementBridge.covariance_eq_bound
+#print axioms PN6ThreeCopySLD.MeasurementBridge.rescaling_preserves_lift
+#print axioms PN6ThreeCopySLD.MeasurementBridge.rescaling_preserves_gram_trace
+
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.lift_eq_and_contracts
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.lift_coordinate
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedEffect_posSemidef
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedEffect_sum
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.pairedPOVM_complete
+
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_positive_support_scale
+
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_scaled_support_residual
+#print axioms PN6ThreeCopySLD.FiniteMeasurement.exists_paired_POVM_from_complement_contraction
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.hasPN6GramTrace_of_factorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyH20_partialTrace
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_partialTrace
+#print axioms PN6ThreeCopySLD.MeasurementBridge.exists_saturating_paired_measurement_of_gram
+#print axioms PN6ThreeCopySLD.MeasurementBridge.aOrbitExpanded
+#print axioms PN6ThreeCopySLD.MeasurementBridge.aRealFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.bOrbitExpanded
+#print axioms PN6ThreeCopySLD.MeasurementBridge.bRealFactorization
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.copyIndex_injective
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_eq_sum_copyBlocks
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_posDef
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopy_sector_assembly
+#print axioms PN6ThreeCopySLD.MeasurementBridge.zeroSectorFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.embeddedAFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.embeddedBFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.fullSectorFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.exists_threeCopy_productFactorization
+#print axioms PN6ThreeCopySLD.MeasurementBridge.exists_baseSLDFactor
+#print axioms PN6ThreeCopySLD.MeasurementBridge.excitation_copy_gram
+#print axioms PN6ThreeCopySLD.MeasurementBridge.threeCopySLDBlock_gram
+#print axioms PN6ThreeCopySLD.MeasurementBridge.exists_concrete_threeCopy_saturation
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.witnessFunctional_realProduct
+#print axioms PN6ThreeCopySLD.MeasurementBridge.witnessFunctional_complexProduct_nonneg
+#print axioms PN6ThreeCopySLD.MeasurementBridge.compressed_witness_values
+#print axioms PN6ThreeCopySLD.MeasurementBridge.compressed_smaller_copy_not_separable
+
+#print axioms PN6ThreeCopySLD.Necessity.residual_energy_identity
+#print axioms PN6ThreeCopySLD.Necessity.zero_residual_energy_forces_product
+#print axioms PN6ThreeCopySLD.Necessity.frame_gram
+#print axioms PN6ThreeCopySLD.Necessity.matrixEnergy_eq_gramTrace
+#print axioms PN6ThreeCopySLD.Necessity.trace_saturation_forces_product_gram
+#print axioms PN6ThreeCopySLD.Necessity.gramDifference_posSemidef
+#print axioms PN6ThreeCopySLD.Necessity.trace_saturation_forces_product_gram_of_contraction
+#print axioms PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness_of_contraction
+#print axioms PN6ThreeCopySLD.Necessity.compressed_product_gram_realPart
+#print axioms PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.smallerCopy_rankOne_trace_saturation_impossible
+
+#print axioms PN6ThreeCopySLD.Model.exp_directional_derivative_at_zero
+#print axioms PN6ThreeCopySLD.Model.exp_fderiv_at_zero
+#print axioms PN6ThreeCopySLD.Model.conjugation_derivative_at_zero
+#print axioms PN6ThreeCopySLD.Model.conjugation_preserves_rank
+#print axioms PN6ThreeCopySLD.Model.exp_skewHermitian_unitary
+#print axioms PN6ThreeCopySLD.Refinement.exists_effect_factor
+#print axioms PN6ThreeCopySLD.Refinement.exists_rankOne_refinement
+#print axioms PN6ThreeCopySLD.Refinement.refinement_preserves_statistic
+#print axioms PN6ThreeCopySLD.Refinement.complement_frame_complete
+#print axioms PN6ThreeCopySLD.Refinement.finitePOVM_trace_saturation_excluded_by_witness
+#print axioms PN6ThreeCopySLD.MeasurementBridge.smallerCopy_finitePOVM_trace_saturation_impossible
+#print axioms PN6ThreeCopySLD.Model.blockSLD_hermitian
+#print axioms PN6ThreeCopySLD.Model.blockGenerator_skewHermitian
+#print axioms PN6ThreeCopySLD.Model.blockGenerator_commutator_eq_SLD
+#print axioms PN6ThreeCopySLD.Model.blockModel_hasSLD_derivative
+#print axioms PN6ThreeCopySLD.Model.supportState_bornProbability
+
+#print axioms PN6ThreeCopySLD.MeasurementBridge.oneCopyBlock_gram_re
+#print axioms PN6ThreeCopySLD.MeasurementBridge.twoCopyBlock_gram_re
+#print axioms PN6ThreeCopySLD.MeasurementBridge.oneCopyBlock_compression
+#print axioms PN6ThreeCopySLD.MeasurementBridge.twoCopyBlock_compression
+#print axioms PN6ThreeCopySLD.MeasurementBridge.oneCopy_finitePOVM_not_saturating
+#print axioms PN6ThreeCopySLD.MeasurementBridge.twoCopy_finitePOVM_not_saturating
+#print axioms PN6ThreeCopySLD.MeasurementBridge.all_copy_finite_measurement_assertions
+#print axioms PN6ThreeCopySLD.MeasurementBridge.pn6_common_factor_finite_measurement
+#print axioms PN6ThreeCopySLD.Model.supportState_positive
+#print axioms PN6ThreeCopySLD.Model.supportState_trace_one
+#print axioms PN6ThreeCopySLD.Model.blockSLD_fisher_eq_partialTrace
+#print axioms PN6ThreeCopySLD.Model.sldTangent_bornDerivative

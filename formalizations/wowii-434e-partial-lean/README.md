@@ -49,7 +49,7 @@ cd ..
 python verify_wowii_434e.py
 ```
 
-The repository workflow replays the Lean build, prints the axiom audit, runs the Python verifier, and publishes a release after a successful push to `main`.
+The repository workflow replays the Lean build, prints the axiom audit, and runs the Python verifier. [CI run #1 passed](https://github.com/vexpaer/justsomepaper/actions/runs/48974899988); [release v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/wowii-434e-partial-lean-v1.0.0) was published with the source artifacts.
 
 ## Preserved source artifacts
 

@@ -6001,11 +6001,12 @@ private theorem symMultiAffine_diag (c : ℕ → ℂ) (k : ℕ) (z : ℂ) :
     ext S
     simp only [Finset.mem_powerset, Finset.subset_univ, true_iff, Finset.mem_biUnion,
       Finset.mem_range, Finset.mem_powersetCard]
-    refine ⟨S.card, Nat.lt_succ_of_le ?_, Finset.subset_univ S, rfl⟩
+    refine ⟨S.card, Nat.lt_succ_of_le ?_, trivial, rfl⟩
     simpa using Finset.card_le_univ S
   have hdisj : Set.PairwiseDisjoint (↑(Finset.range (k + 1)) : Set ℕ)
       (fun j => (Finset.univ : Finset (Fin k)).powersetCard j) := by
     intro i _ j _ hij
+    dsimp only [Function.onFun]
     rw [Finset.disjoint_left]
     intro S hSi hSj
     rw [Finset.mem_powersetCard] at hSi hSj
@@ -6105,15 +6106,15 @@ private theorem linear_prod_deriv_eval {ι : Type*} (s : Finset ι) (r : ι → 
       Polynomial.eval_X, Polynomial.eval_C, ih hzs, Polynomial.eval_mul,
       Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, Finset.sum_insert hi]
     field_simp [hzi]
-    ring
 
 private theorem list_prod_eq_fin_prod {α : Type*} [CommMonoid α] (L : List α) :
     L.prod = ∏ i : Fin L.length, L.get i := by
   induction L with
   | nil => simp
   | cons a L ih =>
-    rw [List.prod_cons, ih, Fin.prod_univ_succ]
-    rfl
+    symm
+    rw [Fin.prod_univ_succ]
+    simp [ih]
 
 /-- Unconditional Grace–Walsh–Szegő single-variable disk polarization step over `ℂ`:
     if `f ∈ ℂ[X]` has `natDegree ≤ r` (`1 ≤ r`) and has no zeros on `‖z‖ ≤ β`, then for any
@@ -6134,17 +6135,23 @@ theorem poly_nonvanishing_polar_step {f : Polynomial ℂ} {r : ℕ} {β : ℝ} {
   have hf_prod : f = Polynomial.C c * ∏ i : Fin L.length, (Polynomial.X - Polynomial.C (roots i)) := by
     rw [hf_eq, list_prod_eq_fin_prod]
     congr 1
-    refine Finset.prod_bij (fun i _ => ⟨i.val, by simpa using i.isLt⟩)
+    refine Finset.prod_bij (fun i _ => ⟨i.val, by simp⟩)
       (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
-      (fun j _ => ⟨⟨j.val, by simpa using j.isLt⟩, Finset.mem_univ _, Fin.ext rfl⟩) ?_
+      (fun j _ => ⟨⟨j.val, by simp⟩, Finset.mem_univ _, Fin.ext rfl⟩) ?_
     intro i _
     simp [roots]
   have hroots_gt : ∀ i ∈ (Finset.univ : Finset (Fin L.length)), β < ‖roots i‖ := by
     intro i _
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have heval : f.eval (roots i) = 0 := by
-      rw [hf_prod, Polynomial.eval_mul, Polynomial.eval_finset_prod]
+      rw [hf_prod, Polynomial.eval_mul]
+      have hprod_eval : (∏ j : Fin L.length, (Polynomial.X - Polynomial.C (roots j))).eval (roots i) =
+          ∏ j : Fin L.length, (Polynomial.X - Polynomial.C (roots j)).eval (roots i) := by
+        change (Polynomial.evalRingHom (roots i)) (∏ j : Fin L.length, (Polynomial.X - Polynomial.C (roots j))) = _
+        rw [map_prod]
+        rfl
+      rw [hprod_eval]
       have hzero : ∏ j : Fin L.length, (Polynomial.X - Polynomial.C (roots j)).eval (roots i) = 0 := by
         refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
         simp
@@ -6185,7 +6192,14 @@ private noncomputable def binomPoly (c : ℕ → ℂ) (p r : ℕ) : Polynomial �
 private theorem binomPoly_coeff (c : ℕ → ℂ) (p r n : ℕ) :
     (binomPoly c p r).coeff n = c (p + n) * (Nat.choose r n : ℂ) := by
   unfold binomPoly
-  rw [Polynomial.finset_sum_coeff]
+  have hsum : (∑ q ∈ Finset.range (r + 1),
+      Polynomial.C (c (p + q) * (Nat.choose r q : ℂ)) * Polynomial.X ^ q).coeff n =
+      ∑ q ∈ Finset.range (r + 1),
+        (Polynomial.C (c (p + q) * (Nat.choose r q : ℂ)) * Polynomial.X ^ q).coeff n := by
+    change (Polynomial.lcoeff ℂ n) (∑ q ∈ Finset.range (r + 1), _) = _
+    rw [map_sum]
+    rfl
+  rw [hsum]
   simp only [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero]
   by_cases hn : n ∈ Finset.range (r + 1)
   · rw [Finset.sum_eq_single n]
@@ -6213,6 +6227,22 @@ private theorem binomPoly_natDegree_le (c : ℕ → ℂ) (p r : ℕ) :
   rw [binomPoly_coeff, Nat.choose_eq_zero_of_lt hn]
   simp
 
+private theorem succ_mul_choose_eq_choose_mul_succ (s m : ℕ) :
+    (s + 1) * Nat.choose s m = Nat.choose (s + 1) (m + 1) * (m + 1) := by
+  induction s generalizing m with
+  | zero =>
+    cases m with
+    | zero => simp
+    | succ m => simp
+  | succ s ih =>
+    cases m with
+    | zero => simp
+    | succ m =>
+      have h1 := ih m
+      have h2 := ih (m + 1)
+      rw [Nat.choose_succ_succ (s + 1) (m + 1), Nat.choose_succ_succ s m]
+      nlinarith
+
 private theorem binomPoly_polar_step (c : ℕ → ℂ) (p s : ℕ) (a : ℂ) :
     binomPoly c p s + Polynomial.C a * binomPoly c (p + 1) s =
       binomPoly c p (s + 1) + (Polynomial.C a - Polynomial.X) *
@@ -6223,26 +6253,28 @@ private theorem binomPoly_polar_step (c : ℕ → ℂ) (p s : ℕ) (a : ℂ) :
       (((s + 1 : ℕ) : ℂ)⁻¹) * ((m + 1 : ℕ) : ℂ) * (Nat.choose (s + 1) (m + 1) : ℂ) =
         (Nat.choose s m : ℂ) := by
     intro m
-    have hnat : (s + 1) * Nat.choose s m = Nat.choose (s + 1) (m + 1) * (m + 1) :=
-      Nat.succ_mul_choose_eq s m
+    have hnat := succ_mul_choose_eq_choose_mul_succ s m
     have hC : ((s + 1 : ℕ) : ℂ) * (Nat.choose s m : ℂ) =
         (Nat.choose (s + 1) (m + 1) : ℂ) * ((m + 1 : ℕ) : ℂ) := by
       exact_mod_cast hnat
     field_simp [hs0]
     linear_combination -hC
   simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul, sub_mul, Polynomial.coeff_sub,
-    Polynomial.coeff_X_mul, Polynomial.coeff_derivative, binomPoly_coeff]
+    Polynomial.coeff_derivative, binomPoly_coeff]
   cases n with
   | zero =>
+    rw [Polynomial.coeff_X_mul_zero]
     have h0 := hmul_choose 0
-    simp only [Nat.choose_zero_right, Nat.cast_one, mul_one, zero_add, add_zero] at h0 ⊢
+    simp only [Nat.choose_zero_right, Nat.cast_one, mul_one, zero_add, add_zero,
+      Nat.cast_zero] at h0 ⊢
     calc
       c p + a * c (p + 1)
-          = c p + a * (c (p + 1) * (((s + 1 : ℕ) : ℂ)⁻¹ * (1 : ℂ) * (Nat.choose (s + 1) 1 : ℂ))) := by
-              rw [h0]; simp
+          = c p + a * (c (p + 1) * (((s + 1 : ℕ) : ℂ)⁻¹ * (Nat.choose (s + 1) 1 : ℂ))) := by
+              rw [h0]; ring
       _ = c p + (a * (((s + 1 : ℕ) : ℂ)⁻¹ * (c (p + 1) * (Nat.choose (s + 1) 1 : ℂ) * 1)) - 0) := by
               ring
   | succ m =>
+    rw [Polynomial.coeff_X_mul, Polynomial.coeff_C_mul, Polynomial.coeff_derivative, binomPoly_coeff]
     have h1 := hmul_choose (m + 1)
     have h2 := hmul_choose m
     have hpascal : (Nat.choose (s + 1) (m + 1) : ℂ) =
@@ -6260,7 +6292,7 @@ private theorem binomPoly_polar_step (c : ℕ → ℂ) (p s : ℕ) (a : ℂ) :
               rw [h1, h2, hpascal]; ring
       _ = c (p + (m + 1)) * (Nat.choose (s + 1) (m + 1) : ℂ) +
             (a * (((s + 1 : ℕ) : ℂ)⁻¹ *
-              (c (p + (m + 1 + 1)) * (Nat.choose (s + 1) (m + 1 + 1) : ℂ) * ((m + 1 : ℂ) + 1))) -
+              (c (p + (m + 1 + 1)) * (Nat.choose (s + 1) (m + 1 + 1) : ℂ) * (((m + 1 : ℕ) : ℂ) + 1))) -
               ((s + 1 : ℕ) : ℂ)⁻¹ *
               (c (p + (m + 1)) * (Nat.choose (s + 1) (m + 1) : ℂ) * ((m : ℂ) + 1))) := by
               push_cast; ring
@@ -6359,9 +6391,12 @@ theorem symmetric_multiaffine_polydisk_nonvanishing (c : ℕ → ℂ) (k : ℕ) 
         have hF0 : (Finset.univ : Finset (Fin k)).filter (fun j => j.val < 0) = ∅ := by
           ext j; simp
         rw [hF0, Finset.powerset_empty, Finset.sum_singleton, symMultiAffine_diag]
-        simp only [Finset.prod_empty, map_one, one_mul, Finset.card_empty, zero_add, Nat.sub_zero,
-          Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow,
-          Polynomial.eval_X]
+        simp only [Finset.prod_empty, map_one, one_mul, Finset.card_empty, zero_add, Nat.sub_zero]
+        change (Polynomial.evalRingHom z) (∑ q ∈ Finset.range (k + 1), _) = _
+        rw [map_sum]
+        refine Finset.sum_congr rfl ?_
+        intro j _
+        simp
       rw [h0]
       exact hdiag z hz
     | succ m ih =>
@@ -6374,8 +6409,10 @@ theorem symmetric_multiaffine_polydisk_nonvanishing (c : ℕ → ℂ) (k : ℕ) 
   have hk_eval : (partialDiagPoly c k ℓ k).eval 0 = symMultiAffine c k ℓ := by
     unfold partialDiagPoly binomPoly symMultiAffine
     have hFk : (Finset.univ : Finset (Fin k)).filter (fun j => j.val < k) = Finset.univ := by
-      ext j; simp [j.isLt]
-    rw [hFk, Nat.sub_self, Polynomial.eval_finset_sum]
+      ext j; simp
+    rw [hFk, Nat.sub_self]
+    change (Polynomial.evalRingHom (0 : ℂ)) (∑ A ∈ (Finset.univ : Finset (Fin k)).powerset, _) = _
+    rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro A _
     simp [mul_comm]
@@ -6390,12 +6427,13 @@ theorem clusterPoly_polydisk_lower_bound {k : ℕ} (hk : 2 ≤ k) {β η : ℝ}
     (hkβ : (k : ℝ) * β ≤ 1 + η) (ℓ : Fin k → ℂ) (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β) :
     (1 : ℝ) / (32 * (k : ℝ) ^ 2) ≤ ‖clusterPoly k ℓ‖ := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   let A : ℂ := clusterPoly k ℓ
   let cA : ℕ → ℂ := fun m => if m = 0 then 1 - A else (-1 : ℂ) ^ m * (Nat.factorial m : ℂ)
   have hshift : ∀ v : Fin k → ℂ, symMultiAffine cA k v = clusterPoly k v - A := by
     intro v
-    unfold symMultiAffine clusterPoly
+    unfold clusterPoly
+    unfold symMultiAffine
     have hempty : (∅ : Finset (Fin k)) ∈ (Finset.univ : Finset (Fin k)).powerset :=
       Finset.mem_powerset.mpr (Finset.empty_subset _)
     rw [← Finset.add_sum_erase _ _ hempty, ← Finset.add_sum_erase _ _ hempty]
@@ -6436,8 +6474,8 @@ private theorem integral_Ioi_pow_mul_exp_neg (n : ℕ) :
       (fun u : ℝ => u ^ n * Real.exp (-u)) (Set.Ioi (0 : ℝ)) := by
     have hG := Real.GammaIntegral_convergent hs
     refine hG.congr_fun ?_ measurableSet_Ioi
-    intro u hu
-    have hu0 : 0 ≤ u := le_of_lt hu
+    intro u _
+    dsimp only
     have hexp : (n + 1 : ℝ) - 1 = (n : ℝ) := by ring
     rw [hexp, Real.rpow_natCast, mul_comm]
   have hvalR : ∫ u in Set.Ioi (0 : ℝ), u ^ n * Real.exp (-u) = (Nat.factorial n : ℝ) := by
@@ -6446,18 +6484,21 @@ private theorem integral_Ioi_pow_mul_exp_neg (n : ℕ) :
     have hfun : Set.EqOn (fun u : ℝ => u ^ n * Real.exp (-u))
         (fun u : ℝ => Real.exp (-u) * u ^ ((n + 1 : ℝ) - 1)) (Set.Ioi (0 : ℝ)) := by
       intro u _
+      dsimp only
       have hexp : (n + 1 : ℝ) - 1 = (n : ℝ) := by ring
       rw [hexp, Real.rpow_natCast, mul_comm]
     rw [MeasureTheory.setIntegral_congr_fun measurableSet_Ioi hfun, ← hG]
   have hofReal : (fun u : ℝ => ((u : ℂ) ^ n) * Complex.exp (-(u : ℂ))) =
-      (fun u : ℝ => ((u ^ n * Real.exp (-u) : ℝ) : ℂ)) := by
+      (fun u : ℝ => Complex.ofRealCLM (u ^ n * Real.exp (-u))) := by
     funext u
+    change ((u : ℂ) ^ n) * Complex.exp (-(u : ℂ)) = ((u ^ n * Real.exp (-u) : ℝ) : ℂ)
     push_cast [Complex.ofReal_exp]
     rfl
   refine ⟨?_, ?_⟩
   · rw [hofReal]
-    exact hintR.ofReal
-  · rw [hofReal, integral_ofReal, hvalR]
+    exact Complex.ofRealCLM.integrable_comp hintR
+  · rw [hofReal, ContinuousLinearMap.integral_comp_comm Complex.ofRealCLM hintR, hvalR]
+    change ((Nat.factorial n : ℝ) : ℂ) = (Nat.factorial n : ℂ)
     norm_cast
 
 /-- Exact Laplace-integral representation of the finite-cluster polynomial (Section 5.2):
@@ -6474,7 +6515,7 @@ theorem clusterIntegral_eq_clusterPoly (k : ℕ) (ℓ : Fin k → ℂ) :
         ∑ S ∈ (Finset.univ : Finset (Fin k)).powerset, ∏ j ∈ S, (-(u : ℂ) * ℓ j) := by
       have h1 : ∀ j : Fin k, (1 - (u : ℂ) * ℓ j) = 1 + (-(u : ℂ) * ℓ j) := fun j => by ring
       simp_rw [h1]
-      exact Finset.prod_one_add (Finset.univ : Finset (Fin k)) (fun j => -(u : ℂ) * ℓ j)
+      exact Finset.prod_one_add (Finset.univ : Finset (Fin k))
     rw [hprod, Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro S _

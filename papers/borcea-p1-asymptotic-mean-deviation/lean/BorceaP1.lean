@@ -7465,14 +7465,19 @@ theorem small_scale_branch2_large_z {G P₀ P₀' : ℝ → ℂ} {p : ℂ} {Q U�
           (((1003 / 1000 : ℝ) * Q) * Real.exp (-a * u ^ 2) +
             ((1002 / 1000 : ℝ) * Q) ^ 2 * (u ^ 2 * Real.exp (-a * u ^ 2))) :=
       intervalIntegral.integral_mono_on hU₁ hRnorm_int (hsum_cont.intervalIntegrable 0 U₁) hpt
+    have hi1 : IntervalIntegrable
+        (fun u : ℝ => ((1003 / 1000 : ℝ) * Q) * Real.exp (-a * u ^ 2)) MeasureTheory.volume 0 U₁ :=
+      (continuous_const.mul hcont0).intervalIntegrable 0 U₁
+    have hi2 : IntervalIntegrable
+        (fun u : ℝ => ((1002 / 1000 : ℝ) * Q) ^ 2 * (u ^ 2 * Real.exp (-a * u ^ 2)))
+        MeasureTheory.volume 0 U₁ :=
+      (continuous_const.mul hcont2).intervalIntegrable 0 U₁
     have hsplit : ∫ u in (0 : ℝ)..U₁,
         (((1003 / 1000 : ℝ) * Q) * Real.exp (-a * u ^ 2) +
           ((1002 / 1000 : ℝ) * Q) ^ 2 * (u ^ 2 * Real.exp (-a * u ^ 2))) =
         ((1003 / 1000 : ℝ) * Q) * (∫ u in (0 : ℝ)..U₁, Real.exp (-a * u ^ 2)) +
           ((1002 / 1000 : ℝ) * Q) ^ 2 * (∫ u in (0 : ℝ)..U₁, u ^ 2 * Real.exp (-a * u ^ 2)) := by
-      rw [intervalIntegral.integral_add
-        ((continuous_const.mul hcont0).intervalIntegrable 0 U₁)
-        ((continuous_const.mul hcont2).intervalIntegrable 0 U₁),
+      rw [intervalIntegral.integral_add hi1 hi2,
         intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
     have h0_le : ∫ u in (0 : ℝ)..U₁, Real.exp (-a * u ^ 2) ≤ Real.sqrt (Real.pi / a) / 2 := by
       rw [← integral_Ioi_exp_neg_mul_sq ha, intervalIntegral.integral_of_le hU₁]
@@ -7530,17 +7535,26 @@ theorem small_scale_branch2_large_z_numeric {G P₀ P₀' : ℝ → ℂ} {p : �
         (Real.sqrt (Real.pi / ((47 / 100 : ℝ) * Q)) / (4 * ((47 / 100 : ℝ) * Q))) ≤
       (27 / 10 : ℝ) * Real.sqrt Q := by
     rw [hsqrt_split]
-    have hsimp :
-        (1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / (47 / 100 : ℝ)) / Real.sqrt Q / 2) +
-          ((1002 / 1000 : ℝ) * Q) ^ 2 *
+    have hQ_div : Q / Real.sqrt Q = Real.sqrt Q := by
+      rw [div_eq_iff hsQ_pos.ne']
+      nlinarith [hsQ_sq]
+    have h1 : (1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / (47 / 100 : ℝ)) / Real.sqrt Q / 2) =
+        (1003 / 2000 : ℝ) * Real.sqrt Q * Real.sqrt (Real.pi / (47 / 100 : ℝ)) := by
+      have h : (1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / (47 / 100 : ℝ)) / Real.sqrt Q / 2) =
+          (1003 / 2000 : ℝ) * (Q / Real.sqrt Q) * Real.sqrt (Real.pi / (47 / 100 : ℝ)) := by ring
+      rw [h, hQ_div]
+    have h2 : ((1002 / 1000 : ℝ) * Q) ^ 2 *
+          (Real.sqrt (Real.pi / (47 / 100 : ℝ)) / Real.sqrt Q / (4 * ((47 / 100 : ℝ) * Q))) =
+        ((1002 / 1000 : ℝ) ^ 2 / (188 / 100 : ℝ)) * Real.sqrt Q *
+          Real.sqrt (Real.pi / (47 / 100 : ℝ)) := by
+      have h : ((1002 / 1000 : ℝ) * Q) ^ 2 *
             (Real.sqrt (Real.pi / (47 / 100 : ℝ)) / Real.sqrt Q / (4 * ((47 / 100 : ℝ) * Q))) =
-        ((1003 / 2000 : ℝ) + (1002 / 1000 : ℝ) ^ 2 / (188 / 100 : ℝ)) *
-          Real.sqrt Q * Real.sqrt (Real.pi / (47 / 100 : ℝ)) := by
-      have hQ_eq : Q = Real.sqrt Q * Real.sqrt Q := by nlinarith [hsQ_sq]
-      conv_lhs => rw [hQ_eq]
-      field_simp [hsQ_pos.ne']
-      ring
-    rw [hsimp]
+          ((1002 / 1000 : ℝ) ^ 2 / (188 / 100 : ℝ)) * (Q / Real.sqrt Q) *
+            Real.sqrt (Real.pi / (47 / 100 : ℝ)) := by
+        field_simp [hQ.ne']
+        ring
+      rw [h, hQ_div]
+    rw [h1, h2]
     nlinarith
   have hp_pos : 0 < ‖p‖ := norm_pos_iff.mpr hp
   have hdiv_le :
@@ -7603,7 +7617,7 @@ theorem small_scale_branch3_bounded_z {G E : ℝ → ℂ} {p γ : ℂ} {Q U₁ :
   have hcov : (s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), G₀ u) =
       ∫ y in (0 : ℝ)..6, Complex.exp (-z * (y : ℂ) - γ * (y : ℂ) ^ 2 / 2) := by
     have hcomp := intervalIntegral.integral_comp_div
-      (f := G₀) (a := (0 : ℝ)) (b := 6) s
+      (f := G₀) (a := (0 : ℝ)) (b := 6) hs.ne'
     rw [zero_div] at hcomp
     have hsmul : s • (∫ u in (0 : ℝ)..(6 / s), G₀ u) =
         (s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), G₀ u) := Complex.real_smul s _
@@ -7657,11 +7671,10 @@ theorem small_scale_branch3_bounded_z {G E : ℝ → ℂ} {p γ : ℂ} {Q U₁ :
             -p.re * u - γ.re * Q * u ^ 2 / 2 := by
           simp [Complex.sub_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
             Complex.neg_re, sq]
-          ring
         rw [hre]
         have hsu_sq : (s * u) ^ 2 = Q * u ^ 2 := by rw [mul_pow, hs_sq]
         rw [hsu_sq]
-        nlinarith [sq_nonneg u]
+        nlinarith [mul_nonneg hpre hu.1, mul_nonneg hQ.le (sq_nonneg u)]
       have hexp_diff : ‖Complex.exp (E u) - 1‖ ≤ (68 / 100000000 : ℝ) * (s * u) ^ 3 := by
         have h1 := complex_norm_exp_sub_one_le (E u)
         have h2 : ‖E u‖ * Real.exp ‖E u‖ ≤ ‖E u‖ * 2 :=
@@ -7688,7 +7701,7 @@ theorem small_scale_branch3_bounded_z {G E : ℝ → ℂ} {p γ : ℂ} {Q U₁ :
       have hcomp := intervalIntegral.integral_comp_div
         (f := fun u : ℝ =>
           (68 / 100000000 : ℝ) * (s * u) ^ 3 * Real.exp (-(47 / 100 : ℝ) * (s * u) ^ 2))
-        (a := (0 : ℝ)) (b := 6) s
+        (a := (0 : ℝ)) (b := 6) hs.ne'
       rw [zero_div, smul_eq_mul] at hcomp
       rw [← hcomp, ← intervalIntegral.integral_const_mul]
       refine intervalIntegral.integral_congr fun y _ => ?_

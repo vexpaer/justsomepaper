@@ -251,6 +251,8 @@ These projects had no separate priority column in the previous root index; the f
 
 ## Independent formalizations
 
+- [PST three-equal-vorticity kite — Hessian block reduction](formalizations/pst-kite-hessian-local-certificates/): Mathematics ❌ not first: the same Γ=(1,1,1,m) kite curve and circulation parameterization are already treated in [the Roberts four-vortex kite project](papers/roberts-kite-four-vortex-stability/); the Round68 curve polynomial is the negative of that project's polynomial. PST (2015) and Pérez-Chavela–Santoprete–Tamayo (2020) study equilibrium counts and bifurcations; Menezes–Roberts (2018) concerns collinear equilibria. Lean 🟡 provisional first formalization of the exact 8×8 augmented-Hessian reflection-block reduction and eight local interval certificates. It does not prove global continuation or stability across all eight arcs.
+
 - [Caro–Tuza–Zarb H-exact graphs](formalizations/caro-tuza-zarb-incomparable-graphs/): mathematics ❌ prior Theorem 5.1 and Fact 2.1(g); Lean 🟡 provisional first equivalent proof of scoped lower bound and refutations, not arbitrary-tree exact values.
 
 - [HMT p-adic subderivatives](formalizations/hmt-subderivative-padic/): mathematics ❌ prior (Emmons–Xiao 2024, [Corollary 5.10, Theorem 5.12](https://doi.org/10.7546/nntdm.2024.30.2.357-382)); Lean 🟡 provisional first equivalent finite-set formalization.

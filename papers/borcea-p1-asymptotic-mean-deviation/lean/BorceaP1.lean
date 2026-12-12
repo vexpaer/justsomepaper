@@ -9033,7 +9033,10 @@ theorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
     have h2 : (4 : ℝ) * (10 : ℝ) ^ 63 * R ≤ (4 / 1000 : ℝ) * ‖Z‖ := by
       have h3 : (4 : ℝ) * (10 : ℝ) ^ 63 = (4 / 1000 : ℝ) * (10 : ℝ) ^ 66 := by norm_num
       nlinarith [hZ, h3]
-    linarith [hWFb0_le, hint_le, h1, h2]
+    calc ‖Z - W b0‖ * ‖F b0‖ + ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖
+      ≤ (10 : ℝ) ^ 63 * R + 3 * (10 : ℝ) ^ 63 * R := add_le_add (hWFb0_le.trans h1) hint_le
+      _ = 4 * (10 : ℝ) ^ 63 * R := by ring
+      _ ≤ (4 / 1000 : ℝ) * ‖Z‖ := h2
   have hquot_le : (‖Z - W b0‖ * ‖F b0‖ +
       ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖) / ‖Z‖ ≤ (4 / 1000 : ℝ) := by
     rw [div_le_iff₀ hZpos]
@@ -9346,7 +9349,11 @@ theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
   have htri := norm_add_le (-F τ) (∫ t in (0 : ℝ)..τ, (Z - W t) * F t)
   have hsum_lt : (1 / (4 * (10 : ℝ) ^ 9)) + (1 / (4 * (10 : ℝ) ^ 9)) < (1 / (10 : ℝ) ^ 9) := by
     norm_num
-  linarith [htri, hint_le, hterm1, hterm2, hsum_lt]
+  calc ‖-F τ + ∫ t in (0 : ℝ)..τ, (Z - W t) * F t‖
+    ≤ ‖-F τ‖ + ‖∫ t in (0 : ℝ)..τ, (Z - W t) * F t‖ := htri
+    _ ≤ (1 / (4 * (10 : ℝ) ^ 9)) + (1 / (4 * (10 : ℝ) ^ 9)) :=
+        add_le_add hterm2 (hint_le.trans hterm1)
+    _ < (1 / (10 : ℝ) ^ 9) := hsum_lt
 
 /-- Section 4 (`lem:compact-local`): final contradiction combining the finite centered
     integral approximation `eq:compact-centered` with the upper bound `n |p| |I| ≤ e^{-B}`. -/

@@ -8867,7 +8867,8 @@ theorem t54_case2_bounded_z_main {F E : ℝ → ℂ} {Z γ : ℂ} {R : ℝ}
 
 /-- Section 4 (`lem:compact-smallA`), large-`|z|` branch (`|z| ≥ 10^{66}`):
     two-step integration by parts on `[0, 1/(2B)]` (`B = 10^{20}`) yields
-    `‖Z ∫₀^{1/(2B)} F(t) dt - 1‖ < 0.011`. -/\ntheorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
+    `‖Z ∫₀^{1/(2B)} F(t) dt - 1‖ < 0.011`. -/
+theorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
     (hR : (10 : ℝ) ^ 100 ≤ R) (hZ : (10 : ℝ) ^ 66 * R ≤ ‖Z‖)
     (hF0 : F 0 = 1) (hW0 : W 0 = Z)
     (hFderiv : ∀ t ∈ Set.uIcc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20)), HasDerivAt F (-W t * F t) t)
@@ -9030,7 +9031,8 @@ theorem t54_case2_bounded_z_main {F E : ℝ → ℂ} {Z γ : ℂ} {R : ℝ}
 /-- Section 4 (`lem:compact-smallA`), intermediate-`|z|` branch (`10 ≤ |z| ≤ 10^{66}`):
     two-step integration by parts on `[0, U]` (`U ≥ 10^{24}`) for the Gaussian model
     `e^{-zu - γ u²/2}` (`Re γ ≥ 0.96`, `|γ| ≤ 1`) gives
-    `‖z ∫₀^U e^{-zu - γ u²/2} du - 1‖ < 4 / ‖z‖`. -/\ntheorem compact_smallA_mid_z_model {z γ : ℂ} {U : ℝ}
+    `‖z ∫₀^U e^{-zu - γ u²/2} du - 1‖ < 4 / ‖z‖`. -/
+theorem compact_smallA_mid_z_model {z γ : ℂ} {U : ℝ}
     (hz_re : 0 ≤ z.re) (hz_lo : (10 : ℝ) ≤ ‖z‖) (hz_hi : ‖z‖ ≤ (10 : ℝ) ^ 66)
     (hγ_re : (96 / 100 : ℝ) ≤ γ.re) (hγ_norm : ‖γ‖ ≤ 1)
     (hU : (10 : ℝ) ^ 24 ≤ U) :
@@ -9211,7 +9213,8 @@ theorem t54_case2_bounded_z_main {F E : ℝ → ℂ} {Z γ : ℂ} {R : ℝ}
   linarith
 
 /-- Section 4 (`lem:compact-largeA`), main-interval first-order approximation on
-    `[0, τ]` (`τ = 10^{-23}`): `‖Z ∫₀^τ F(t) dt - 1‖ < 10^{-9}`. -/\ntheorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
+    `[0, τ]` (`τ = 10^{-23}`): `‖Z ∫₀^τ F(t) dt - 1‖ < 10^{-9}`. -/
+theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
     (hm : (10 : ℝ) ^ 200 ≤ m) (hA : (1 / (10 : ℝ) ^ 30) ≤ A)
     (hS0 : 0 ≤ S) (hS : S ≤ (10 : ℝ) ^ 40)
     (hF0 : F 0 = 1)
@@ -9321,7 +9324,8 @@ theorem t54_case2_bounded_z_main {F E : ℝ → ℂ} {Z γ : ℂ} {R : ℝ}
   linarith
 
 /-- Section 4 (`lem:compact-local`): final contradiction combining the finite centered
-    integral approximation `eq:compact-centered` with the upper bound `n |p| |I| ≤ e^{-B}`. -/\ntheorem compact_local_contradiction {p I : ℂ} {n : ℕ} {B ν : ℝ}
+    integral approximation `eq:compact-centered` with the upper bound `n |p| |I| ≤ e^{-B}`. -/
+theorem compact_local_contradiction {p I : ℂ} {n : ℕ} {B ν : ℝ}
     (hn : 10 ^ 6 ≤ n) (hBpos : 0 < B)
     (hν0 : 0 ≤ ν) (hν_le : ν ≤ 1 / 10000) (hν_B : ν ≤ 2 * B)
     (hcentered : ‖(n : ℂ) * p * I - (1 - (1 - p) ^ n)‖ ≤ 1000 * ν / ((n : ℝ) - 1))
@@ -9391,7 +9395,8 @@ theorem t54_case2_bounded_z_main {F E : ℝ → ℂ} {Z γ : ℂ} {R : ℝ}
 
 /-- Section 4 (`thm:compact`): outside the local box
     `(0.99 ≤ r ≤ 1.01, s ≥ 0.9999, ν ≤ 10^{-4}, ρ ≤ 0.001)`, the strengthened upper
-    bound factor is at most `1 - 10^{-6}`. -/\ntheorem thm_compact_outside_local_upper {n : ℕ} {r s ν ρ : ℝ}
+    bound factor is at most `1 - 10^{-6}`. -/
+theorem thm_compact_outside_local_upper {n : ℕ} {r s ν ρ : ℝ}
     (hn : 10 ^ 6 ≤ n) (hr : 0 < r) (hs0 : 0 < s) (hs1 : s ≤ 1)
     (hν0 : 0 ≤ ν) (hνs : ν ≤ s) (hρ : 0 ≤ ρ)
     (hout : ¬ ((99 / 100 : ℝ) ≤ r ∧ r ≤ (101 / 100 : ℝ) ∧

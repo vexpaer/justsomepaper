@@ -9910,7 +9910,6 @@ theorem large_offset_product_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10
     (hβ1 : r / (m : ℝ) ≤ 1)
     {u : ℝ} (hu0 : 0 ≤ u) (hum : u ≤ (m : ℝ)) :
     let good : Finset (Fin m) := Finset.univ.filter (fun k => Real.sqrt r ≤ d k)
-    let bad : Finset (Fin m) := Finset.univ.filter (fun k => d k < Real.sqrt r)
     let β : ℝ := r / (m : ℝ)
     let η : ℝ := 2 / Real.sqrt r
     ‖∏ k ∈ good, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)‖ ≤ Real.exp (-(1 - η) * u) ∧
@@ -10439,7 +10438,7 @@ theorem thm_large_small_scale_closure {G P₀ P₀' E : ℝ → ℂ} {p γ : ℂ
     verifies all numeric side conditions (`r > 10^{3388}`, `k₀ ≤ 2 · 10^{12}`, `U = 10^{17}`,
     `k₀ log(1 + U) ≤ U / 10`, `η ≤ 1 / (100 k₀⁴)`, and `‖J‖ + err < K_lower`) and applies
     `finite_cluster_scale_contradiction`. -/
-theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) ≤ (m : ℝ))
+theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 : ℝ) ^ 3400 ≤ (m : ℝ))
     {r : ℝ} (hβ_gt : (1 / 10 ^ 12 : ℝ) < r / (m : ℝ))
     (hβ_le : r / (m : ℝ) ≤ 501 / 1000)
     (v : Fin m → ℂ) (d e : Fin m → ℝ)
@@ -10455,27 +10454,25 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) �
   have hm : 0 < m := by exact_mod_cast hm_pos_r
   set β : ℝ := r / (m : ℝ)
   have hβ_pos : 0 < β := lt_trans (by positivity) hβ_gt
-  have hr_ge_3388 : (10 ^ 3388 : ℝ) ≤ r := by
+  have hr_ge_3388 : (10 : ℝ) ^ 3388 ≤ r := by
     have h1 : (1 / 10 ^ 12 : ℝ) * (m : ℝ) < r := (lt_div_iff₀ hm_pos_r).mp hβ_gt
     have h2 : (10 : ℝ) ^ 3388 ≤ (1 / 10 ^ 12 : ℝ) * (m : ℝ) := by
       rw [one_div, inv_mul_eq_div, le_div_iff₀ (by positivity : (0 : ℝ) < 10 ^ 12)]
-      have hpow : (10 : ℝ) ^ 3388 * (10 : ℝ) ^ 12 = (10 : ℝ) ^ 3400 := by
-        rw [← pow_add]; exact congrArg ((10 : ℝ) ^ ·) (by omega)
+      have hpow : (10 : ℝ) ^ 3388 * (10 : ℝ) ^ 12 = (10 : ℝ) ^ 3400 := by rw [← pow_add]
       calc (10 : ℝ) ^ 3388 * (10 : ℝ) ^ 12 = (10 : ℝ) ^ 3400 := hpow
         _ ≤ (m : ℝ) := hm_ge
-    exact le_of_lt (lt_of_le_of_lt h2 h1)
-  have hr20 : (10 ^ 20 : ℝ) ≤ r := le_trans (ten_pow_le_ten_pow (by omega)) hr_ge_3388
-  have hr90 : (10 ^ 90 : ℝ) ≤ r := le_trans (ten_pow_le_ten_pow (by omega)) hr_ge_3388
+    exact le_trans h2 h1.le
+  have hr20 : (10 : ℝ) ^ 20 ≤ r := le_trans (ten_pow_le_ten_pow (by omega)) hr_ge_3388
+  have hr90 : (10 : ℝ) ^ 90 ≤ r := le_trans (ten_pow_le_ten_pow (by omega)) hr_ge_3388
   have hr_pos : 0 < r := lt_of_lt_of_le (by positivity) hr20
-  have hsr_ge_1694 : (10 ^ 1694 : ℝ) ≤ Real.sqrt r := by
+  have hsr_ge_1694 : (10 : ℝ) ^ 1694 ≤ Real.sqrt r := by
     rw [Real.le_sqrt (by positivity) hr_pos.le]
-    have hsq : ((10 : ℝ) ^ 1694) ^ 2 = (10 : ℝ) ^ 3388 := by
-      rw [← pow_mul]; exact congrArg ((10 : ℝ) ^ ·) (by omega)
+    have hsq : ((10 : ℝ) ^ 1694) ^ 2 = (10 : ℝ) ^ 3388 := by rw [← pow_mul]
     rw [hsq]
     exact hr_ge_3388
-  have hsr_ge : (10 ^ 90 : ℝ) ≤ Real.sqrt r :=
+  have hsr_ge : (10 : ℝ) ^ 90 ≤ Real.sqrt r :=
     le_trans (ten_pow_le_ten_pow (by omega)) hsr_ge_1694
-  have hUm : (10 ^ 17 : ℝ) ≤ (m : ℝ) :=
+  have hUm : (10 : ℝ) ^ 17 ≤ (m : ℝ) :=
     le_trans (ten_pow_le_ten_pow (by omega)) hm_ge
   clear hm_ge hr_ge_3388 hsr_ge_1694
   have hsr_pos : 0 < Real.sqrt r := by positivity

@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**222 research paper directories · 45 independent formalizations · 267 indexed projects**
+**223 research paper directories · 45 independent formalizations · 268 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 150 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 53 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 8 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 9 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -54,6 +54,12 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Aliabadi — quotient-realizable multisets (Problems 5.5 & 5.6)](papers/aliabadi-quotient-realizable-multisets/) | 🟡 First complete proof of Problem 5.5: a sharp support-≤3 witness for every finite nonabelian group. Problem 5.6: exact criterion for class-2 groups only; arbitrary groups remain open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/aliabadi-quotient-realizable-multisets-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/aliabadi-quotient-realizable-multisets-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/aliabadi-quotient-realizable-multisets-lean.yml) | 🐇 **P** |
 
 | [MO 434128 — Derived subgroups of 2-adic congruence subgroups](papers/mo434128-derived-2adic-sl2/) | 🟡 Provisional first complete classification for every r≥1: exceptional K₁ at r=1 and Hᵣ for r≥2; exact indices and abelianization. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo434128-derived-2adic-sl2-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo434128-derived-2adic-sl2.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo434128-derived-2adic-sl2.yml) Lean 4.36.0 / Init only; 3 end-to-end subgroup-characterization theorems; index/abelianization not Lean-formalized. | 🥚 Pending |
+
+### Homological algebra (1)
+
+| Paper | Main result / scope | Release | Lean / verification | O.W.L. |
+| --- | --- | --- | --- | --- |
+| [MO 370016 — arbitrary triangle-compatible morphisms](papers/mo370016-arbitrary-triangle-morphisms/) | 🟡 Provisional first scoped counterexample to the arbitrary-h claim despite injective f,g; exact Δ(u,u') quotient and Ext¹ obstruction. The canonical h₀=(f,g) cone comparison remains true. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo370016-arbitrary-triangle-morphisms-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo370016-arbitrary-triangle-morphisms-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo370016-arbitrary-triangle-morphisms-lean.yml) Partial Init-only Lean 4.36.0: canonical cone H⁰/H¹, selected perturbation/liftability lemmas, and explicit Z / F₂[x]/(x²) counterexample invariants; full D(R) classification and Δ/Ext¹ bridge remain manuscript-only. Python 5/5 sanity checks. | 🥚 Pending |
 
 ### Semigroup theory (1)
 

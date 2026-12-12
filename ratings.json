@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "258 graded entries; 8 Pending. 266 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
+  "assessment_note": "258 graded entries; 9 Pending. 267 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -24,7 +24,7 @@
     "P": 150,
     "D": 53,
     "T": 11,
-    "Pending": 8
+    "Pending": 9
   },
   "projects": {
     "papers/cassano-lotoreichik-mit-bag-cone": {
@@ -7272,6 +7272,27 @@
       ],
       "assessment_date": "2026-12-12",
       "assessment_scope": "Pending; no six-dimension O.W.L. assessment."
+    },
+    "papers/mo370016-arbitrary-triangle-morphisms": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly indexed on 2026-12-12. Mathematical priority is provisional first for the arbitrary-triangle-morphism counterexample and obstruction classification; Lean priority is provisional first for a partial formalization of the explicit counterexample invariants. No six-component O.W.L. assessment has been performed.",
+      "evidence": [
+        "https://mathoverflow.net/questions/370016/cone-of-a-morphism-of-complexes-that-are-concentrated-in-degree-0-and-1",
+        "https://github.com/lefttosolve2/open-math-agents/blob/6c868106179bd61705ef1bdeb23e9090e268a4a0/statements/mo-370016.lean",
+        "https://github.com/lefttosolve2/open-math-agents/blob/6c868106179bd61705ef1bdeb23e9090e268a4a0/proofs/mo-370016.lean",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo370016-arbitrary-triangle-morphisms"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Pending; no six-component O.W.L. assessment."
     }
   }
 }

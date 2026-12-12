@@ -6821,6 +6821,378 @@ theorem finite_cluster_main_interval_error {ι : Type*} (S : Finset ι) (g : ι 
     ring
   exact hle.trans_eq hrhs
 
+/-- Elementary monotonicity: for `0 < U ≤ u`, `U * log (1 + u) ≤ u * log (1 + U)`,
+    i.e., `log (1 + u) / u` is antitone on `(0, ∞)`. -/
+theorem log_one_add_div_antitone {U u : ℝ} (hU : 0 < U) (hUu : U ≤ u) :
+    U * Real.log (1 + u) ≤ u * Real.log (1 + U) := by
+  have h1U : 0 < 1 + U := by linarith
+  have hlogU : U / (1 + U) ≤ Real.log (1 + U) := by
+    have hinv : 0 < (1 + U)⁻¹ := inv_pos.mpr h1U
+    have h := Real.log_le_sub_one_of_pos hinv
+    rw [Real.log_inv] at h
+    have hEq : 1 - (1 + U)⁻¹ = U / (1 + U) := by field_simp; ring
+    linarith
+  let f : ℝ → ℝ := fun x => x * Real.log (1 + U) - U * Real.log (1 + x)
+  have hderiv_at : ∀ x ∈ Set.Ioi U, HasDerivAt f (Real.log (1 + U) - U / (1 + x)) x := by
+    intro x hx
+    have h1x : 0 < 1 + x := by have : U < x := hx; linarith
+    have h1 : HasDerivAt (fun s : ℝ => s * Real.log (1 + U)) (Real.log (1 + U)) x := by
+      simpa using (hasDerivAt_id x).mul_const (Real.log (1 + U))
+    have h2 : HasDerivAt (fun s : ℝ => 1 + s) 1 x := by
+      simpa using (hasDerivAt_const x (1 : ℝ)).add (hasDerivAt_id x)
+    have h3 : HasDerivAt (fun s : ℝ => Real.log (1 + s)) (1 / (1 + x)) x :=
+      h2.log h1x.ne'
+    have h4 : HasDerivAt (fun s : ℝ => U * Real.log (1 + s)) (U / (1 + x)) x := by
+      simpa [mul_div_assoc] using h3.const_mul U
+    exact h1.sub h4
+  have hcont : ContinuousOn f (Set.Ici U) := by
+    refine (continuousOn_id.mul continuousOn_const).sub ?_
+    refine continuousOn_const.mul
+      (Real.continuousOn_log.comp (continuousOn_const.add continuousOn_id) ?_)
+    intro x hx
+    have : U ≤ x := hx
+    exact (by linarith : (0 : ℝ) < 1 + x).ne'
+  have hdiff : DifferentiableOn ℝ f (interior (Set.Ici U)) := by
+    rw [interior_Ici]
+    intro x hx
+    exact (hderiv_at x hx).differentiableAt.differentiableWithinAt
+  have hnonneg : ∀ x ∈ interior (Set.Ici U), 0 ≤ deriv f x := by
+    rw [interior_Ici]
+    intro x hx
+    rw [(hderiv_at x hx).deriv]
+    have hle : U / (1 + x) ≤ U / (1 + U) :=
+      div_le_div_of_nonneg_left hU.le h1U (by have : U < x := hx; linarith)
+    linarith
+  have hmono := monotoneOn_of_deriv_nonneg (convex_Ici U) hcont hdiff hnonneg
+  have hfu : f U ≤ f u := hmono Set.left_mem_Ici hUu hUu
+  dsimp [f] at hfu
+  linarith
+
+/-- Exact tail integral of `e^{-c u}` on `(U, ∞)` for `c > 0`. -/
+theorem integral_Ioi_exp_neg_mul_tail {c : ℝ} (hc : 0 < c) (U : ℝ) :
+    ∫ u in Set.Ioi U, Real.exp (-c * u) = Real.exp (-c * U) / c := by
+  let F : ℝ → ℝ := fun u => -Real.exp (-c * u) / c
+  have hderiv : ∀ u ∈ Set.Ici U, HasDerivAt F (Real.exp (-c * u)) u := by
+    intro u _
+    have h1 : HasDerivAt (fun s : ℝ => -c * s) (-c) u := by
+      simpa using (hasDerivAt_id u).const_mul (-c)
+    have h2 := ((h1.exp).neg).div_const c
+    refine h2.congr_deriv ?_
+    field_simp [hc.ne']
+  have hint : MeasureTheory.IntegrableOn (fun u : ℝ => Real.exp (-c * u)) (Set.Ioi U) :=
+    integrableOn_exp_mul_Ioi (by linarith) U
+  have htop : Filter.Tendsto F Filter.atTop (nhds 0) := by
+    have h0 : Filter.Tendsto (fun u : ℝ => Real.exp (-c * u)) Filter.atTop (nhds 0) :=
+      Real.tendsto_exp_atBot.comp
+        (Filter.Tendsto.const_mul_atTop_of_neg (by linarith : -c < 0) Filter.tendsto_id)
+    simpa [F] using (h0.neg).div_const c
+  have hftc := MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto' hderiv hint htop
+  rw [hftc]
+  dsimp [F]
+  ring
+
+private lemma bad_product_tail_envelope {k : ℕ} (ℓ : Fin k → ℂ) {U u β : ℝ}
+    (hU : 0 < U) (hUu : U ≤ u) (hβ : β ≤ 1)
+    (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β)
+    (hkU : (k : ℝ) * Real.log (1 + U) ≤ (1 / 10 : ℝ) * U) :
+    ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖ ≤ Real.exp ((1 / 10 : ℝ) * u) := by
+  have hu0 : 0 ≤ u := le_trans hU.le hUu
+  have h1u : 0 < 1 + u := by linarith
+  have hfac : ∀ j : Fin k, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ 1 + u := by
+    intro j
+    calc
+      ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ ‖(1 : ℂ)‖ + ‖(u : ℂ) * ℓ j‖ := norm_sub_le _ _
+      _ = 1 + u * ‖ℓ j‖ := by
+          rw [norm_one, norm_mul, Complex.norm_real, Real.norm_of_nonneg hu0]
+      _ ≤ 1 + u * 1 := by
+          linarith [mul_le_mul_of_nonneg_left ((hℓ j).trans hβ) hu0]
+      _ = 1 + u := by ring
+  have hprod_le : ∀ s : Finset (Fin k),
+      ∏ j ∈ s, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ ∏ _j ∈ s, (1 + u) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+      rw [Finset.prod_insert ha, Finset.prod_insert ha]
+      exact mul_le_mul (hfac a) ih (Finset.prod_nonneg (fun j _ => norm_nonneg _)) h1u.le
+  have hklog : (k : ℝ) * Real.log (1 + u) ≤ (1 / 10 : ℝ) * u := by
+    have hmono := log_one_add_div_antitone hU hUu
+    have hmul : U * ((k : ℝ) * Real.log (1 + u)) ≤ u * ((k : ℝ) * Real.log (1 + U)) := by
+      have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+      have h1 := mul_le_mul_of_nonneg_left hmono hk0
+      linarith
+    have h2 : u * ((k : ℝ) * Real.log (1 + U)) ≤ u * ((1 / 10 : ℝ) * U) :=
+      mul_le_mul_of_nonneg_left hkU hu0
+    have h3 : U * ((k : ℝ) * Real.log (1 + u)) ≤ U * ((1 / 10 : ℝ) * u) := by linarith
+    exact le_of_mul_le_mul_left h3 hU
+  calc
+    ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖
+      = ∏ j : Fin k, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ := by rw [norm_prod]
+    _ ≤ ∏ _j : Fin k, (1 + u) := hprod_le Finset.univ
+    _ = (1 + u) ^ k := by simp
+    _ = (Real.exp (Real.log (1 + u))) ^ k := by rw [Real.exp_log h1u]
+    _ = Real.exp ((k : ℝ) * Real.log (1 + u)) := (Real.exp_nat_mul (Real.log (1 + u)) k).symm
+    _ ≤ Real.exp ((1 / 10 : ℝ) * u) := Real.exp_le_exp.mpr hklog
+
+/-- Section 5.2 comparison-integrand tail bound on `(U, ∞)`:
+    if `0 < U`, `β ≤ 1`, `‖ℓ j‖ ≤ β`, and `k log (1 + U) ≤ (1 / 10) U`, then
+    `‖∫_{u > U} e^{-u} ∏_{j=1}^k (1 - u ℓ_j) du‖ ≤ (10 / 9) e^{-(9/10) U}`. -/
+theorem clusterIntegral_tail_bound {k : ℕ} (ℓ : Fin k → ℂ) {U β : ℝ}
+    (hU : 0 < U) (hβ : β ≤ 1)
+    (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β)
+    (hkU : (k : ℝ) * Real.log (1 + U) ≤ (1 / 10 : ℝ) * U) :
+    ‖∫ u in Set.Ioi U, Complex.exp (-(u : ℂ)) * ∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖ ≤
+      (10 / 9 : ℝ) * Real.exp (-(9 / 10 : ℝ) * U) := by
+  let f : ℝ → ℂ := fun u => Complex.exp (-(u : ℂ)) * ∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)
+  have hf_cont : Continuous f := by
+    refine (Complex.continuous_exp.comp Complex.continuous_ofReal.neg).mul ?_
+    exact continuous_finset_prod _ fun j _ =>
+      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
+  have hnorm_le : ∀ u ∈ Set.Ioi U, ‖f u‖ ≤ Real.exp (-(9 / 10 : ℝ) * u) := by
+    intro u hu
+    have hUu : U ≤ u := le_of_lt hu
+    have hbad := bad_product_tail_envelope ℓ hU hUu hβ hℓ hkU
+    have hexp_neg : ‖Complex.exp (-(u : ℂ))‖ = Real.exp (-u) := by
+      rw [Complex.norm_exp]; simp
+    dsimp [f]
+    rw [norm_mul, hexp_neg]
+    calc
+      Real.exp (-u) * ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖
+        ≤ Real.exp (-u) * Real.exp ((1 / 10 : ℝ) * u) :=
+          mul_le_mul_of_nonneg_left hbad (Real.exp_pos (-u)).le
+      _ = Real.exp (-u + (1 / 10 : ℝ) * u) := (Real.exp_add _ _).symm
+      _ = Real.exp (-(9 / 10 : ℝ) * u) := by ring_nf
+  have hdom_int : MeasureTheory.IntegrableOn (fun u : ℝ => Real.exp (-(9 / 10 : ℝ) * u))
+      (Set.Ioi U) :=
+    integrableOn_exp_mul_Ioi (by norm_num) U
+  have hint_norm : MeasureTheory.IntegrableOn (fun u : ℝ => ‖f u‖) (Set.Ioi U) := by
+    refine hdom_int.mono' (hf_cont.norm.aestronglyMeasurable) ?_
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u hu
+    rw [Real.norm_of_nonneg (norm_nonneg _)]
+    exact hnorm_le u hu
+  have htail := integral_Ioi_exp_neg_mul_tail (by norm_num : (0 : ℝ) < 9 / 10) U
+  calc
+    ‖∫ u in Set.Ioi U, f u‖
+      ≤ ∫ u in Set.Ioi U, ‖f u‖ := MeasureTheory.norm_integral_le_integral_norm _
+    _ ≤ ∫ u in Set.Ioi U, Real.exp (-(9 / 10 : ℝ) * u) :=
+        MeasureTheory.setIntegral_mono_on hint_norm hdom_int measurableSet_Ioi hnorm_le
+    _ = Real.exp (-(9 / 10 : ℝ) * U) / (9 / 10 : ℝ) := htail
+    _ = (10 / 9 : ℝ) * Real.exp (-(9 / 10 : ℝ) * U) := by ring
+
+/-- Section 5.2 actual-integrand tail bound on `[U, m]` (from Equation `eq:large-envelope`):
+    if `0 < U ≤ m`, `η ≤ 1 / 10`, `β ≤ 1`, the good product obeys the envelope
+    `‖∏_{good} (1 - u g_j)‖ ≤ e^{-(1 - η) u}` on `(U, m]`, `‖ℓ j‖ ≤ β`, and
+    `k log (1 + U) ≤ (1 / 10) U`, then
+    `‖∫_{U}^{m} (∏_{good}(1 - u g_j)) (∏_{bad}(1 - u ℓ_j)) du‖ ≤ (5 / 4) e^{-(4/5) U}`. -/
+theorem actual_integrand_tail_bound {ι : Type*} (S : Finset ι) (g : ι → ℂ)
+    {k : ℕ} (ℓ : Fin k → ℂ) {U m β η : ℝ}
+    (hU : 0 < U) (hUm : U ≤ m) (hη : η ≤ 1 / 10) (hβ : β ≤ 1)
+    (hgood : ∀ u ∈ Set.Ioc U m,
+      ‖∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)‖ ≤ Real.exp (-(1 - η) * u))
+    (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β)
+    (hkU : (k : ℝ) * Real.log (1 + U) ≤ (1 / 10 : ℝ) * U) :
+    ‖∫ u in U..m,
+        (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤
+      (5 / 4 : ℝ) * Real.exp (-(4 / 5 : ℝ) * U) := by
+  have hbound : ∀ u ∈ Set.Ioc U m,
+      ‖(∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤
+        Real.exp (-(4 / 5 : ℝ) * u) := by
+    intro u hu
+    have hUu : U ≤ u := le_of_lt hu.1
+    have hu0 : 0 ≤ u := le_trans hU.le hUu
+    have hbad := bad_product_tail_envelope ℓ hU hUu hβ hℓ hkU
+    rw [norm_mul]
+    calc
+      ‖∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)‖ *
+          ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖
+        ≤ Real.exp (-(1 - η) * u) * Real.exp ((1 / 10 : ℝ) * u) :=
+          mul_le_mul (hgood u hu) hbad (norm_nonneg _) (Real.exp_pos _).le
+      _ = Real.exp ((-(1 - η) + 1 / 10) * u) := by rw [← Real.exp_add]; ring_nf
+      _ ≤ Real.exp (-(4 / 5 : ℝ) * u) :=
+          Real.exp_le_exp.mpr (by nlinarith)
+  have hle : ‖∫ u in U..m,
+        (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤
+      ∫ u in U..m, Real.exp (-(4 / 5 : ℝ) * u) :=
+    intervalIntegral.norm_integral_le_of_norm_le hUm
+      (Filter.Eventually.of_forall hbound)
+      ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).intervalIntegrable U m)
+  let F : ℝ → ℝ := fun u => -(5 / 4 : ℝ) * Real.exp (-(4 / 5 : ℝ) * u)
+  have hderiv : ∀ u ∈ Set.uIcc U m, HasDerivAt F (Real.exp (-(4 / 5 : ℝ) * u)) u := by
+    intro u _
+    have h1 : HasDerivAt (fun s : ℝ => -(4 / 5 : ℝ) * s) (-(4 / 5 : ℝ)) u := by
+      simpa using (hasDerivAt_id u).const_mul (-(4 / 5 : ℝ))
+    have h2 := (h1.exp).const_mul (-(5 / 4 : ℝ))
+    refine h2.congr_deriv ?_
+    ring
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv
+    ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).intervalIntegrable U m)
+  rw [hftc] at hle
+  dsimp [F] at hle
+  linarith [Real.exp_pos (-(4 / 5 : ℝ) * m)]
+
+/-- Section 5.2 full comparison bound between the actual integral `J = ∫_0^m G(u) du`
+    and the finite-cluster Laplace integral `K = ∫_{u > 0} e^{-u} ∏_{bad}(1 - u ℓ_j) du`:
+    `‖J - K‖ ≤ 4 U (η U + U^2 C₂) + (5 / 4) e^{-(4/5) U} + (10 / 9) e^{-(9/10) U}`. -/
+theorem finite_cluster_integral_comparison {ι : Type*} (S : Finset ι) (g : ι → ℂ)
+    {k : ℕ} (ℓ : Fin k → ℂ) {U m β η C₂ : ℝ}
+    (hU : 0 < U) (hUm : U ≤ m) (hη0 : 0 ≤ η) (hη : η ≤ 1 / 10)
+    (hβ : β ≤ 1) (hC₂ : 0 ≤ C₂)
+    (hsum : ‖(∑ j ∈ S, g j) - 1‖ ≤ η)
+    (hsq : ∑ j ∈ S, ‖g j‖ ^ 2 ≤ C₂)
+    (hsmall : ∀ j ∈ S, U * ‖g j‖ ≤ 1 / 2)
+    (hgood : ∀ u ∈ Set.Ioc U m,
+      ‖∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)‖ ≤ Real.exp (-(1 - η) * u))
+    (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β)
+    (hkβ : (k : ℝ) * β ≤ 1 + η)
+    (hηU : η * U ≤ 1 / 2)
+    (hEU : η * U + U ^ 2 * C₂ ≤ 1 / 2)
+    (hkU : (k : ℝ) * Real.log (1 + U) ≤ (1 / 10 : ℝ) * U) :
+    ‖(∫ u in (0 : ℝ)..m,
+        (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))) -
+      (∫ u in Set.Ioi (0 : ℝ),
+        Complex.exp (-(u : ℂ)) * ∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤
+      4 * U * (η * U + U ^ 2 * C₂) +
+        (5 / 4 : ℝ) * Real.exp (-(4 / 5 : ℝ) * U) +
+        (10 / 9 : ℝ) * Real.exp (-(9 / 10 : ℝ) * U) := by
+  let fActual : ℝ → ℂ := fun u =>
+    (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) * (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))
+  let fComp : ℝ → ℂ := fun u =>
+    Complex.exp (-(u : ℂ)) * (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))
+  have hfActual_cont : Continuous fActual := by
+    refine (continuous_finset_prod _ fun j _ =>
+      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)).mul ?_
+    exact continuous_finset_prod _ fun j _ =>
+      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
+  have hfComp_cont : Continuous fComp := by
+    refine (Complex.continuous_exp.comp Complex.continuous_ofReal.neg).mul ?_
+    exact continuous_finset_prod _ fun j _ =>
+      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
+  have hJ_split : (∫ u in (0 : ℝ)..m, fActual u) =
+      (∫ u in (0 : ℝ)..U, fActual u) + (∫ u in U..m, fActual u) :=
+    (intervalIntegral.integral_add_adjacent_intervals
+      (hfActual_cont.intervalIntegrable 0 U) (hfActual_cont.intervalIntegrable U m)).symm
+  have hfComp_main_int : MeasureTheory.IntegrableOn fComp (Set.Ioc (0 : ℝ) U) :=
+    hfComp_cont.integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self
+  have hfComp_tail_int : MeasureTheory.IntegrableOn fComp (Set.Ioi U) := by
+    refine (integrableOn_exp_mul_Ioi (by norm_num : -(9 / 10 : ℝ) < 0) U).mono'
+      hfComp_cont.aestronglyMeasurable ?_
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u hu
+    have hbad := bad_product_tail_envelope ℓ hU (le_of_lt hu) hβ hℓ hkU
+    have hexp_neg : ‖Complex.exp (-(u : ℂ))‖ = Real.exp (-u) := by
+      rw [Complex.norm_exp]; simp
+    dsimp [fComp]
+    rw [norm_mul, hexp_neg]
+    calc
+      Real.exp (-u) * ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖
+        ≤ Real.exp (-u) * Real.exp ((1 / 10 : ℝ) * u) :=
+          mul_le_mul_of_nonneg_left hbad (Real.exp_pos (-u)).le
+      _ = Real.exp (-u + (1 / 10 : ℝ) * u) := (Real.exp_add _ _).symm
+      _ = Real.exp (-(9 / 10 : ℝ) * u) := by ring_nf
+  have hK_split : (∫ u in Set.Ioi (0 : ℝ), fComp u) =
+      (∫ u in (0 : ℝ)..U, fComp u) + (∫ u in Set.Ioi U, fComp u) := by
+    have hunion : Set.Ioc (0 : ℝ) U ∪ Set.Ioi U = Set.Ioi (0 : ℝ) :=
+      Set.Ioc_union_Ioi_eq_Ioi hU.le
+    rw [← hunion,
+      MeasureTheory.setIntegral_union (Set.Ioc_disjoint_Ioi le_rfl) measurableSet_Ioi
+        hfComp_main_int hfComp_tail_int,
+      intervalIntegral.integral_of_le hU.le]
+  have hmain_sub : (∫ u in (0 : ℝ)..U, fActual u) - (∫ u in (0 : ℝ)..U, fComp u) =
+      ∫ u in (0 : ℝ)..U,
+        ((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)) := by
+    rw [← intervalIntegral.integral_sub
+      (hfActual_cont.intervalIntegrable 0 U) (hfComp_cont.intervalIntegrable 0 U)]
+    refine intervalIntegral.integral_congr fun u _ => ?_
+    dsimp [fActual, fComp]
+    ring
+  have hdiff_eq : (∫ u in (0 : ℝ)..m, fActual u) - (∫ u in Set.Ioi (0 : ℝ), fComp u) =
+      ((∫ u in (0 : ℝ)..U,
+          ((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *
+            (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))) +
+        (∫ u in U..m, fActual u)) - (∫ u in Set.Ioi U, fComp u) := by
+    rw [hJ_split, hK_split, ← hmain_sub]
+    ring
+  have h1 := finite_cluster_main_interval_error S g ℓ hU.le hη0 hC₂ hsum hsq hsmall hℓ hkβ hηU hEU
+  have h2 := actual_integrand_tail_bound S g ℓ hU hUm hη hβ hgood hℓ hkU
+  have h3 := clusterIntegral_tail_bound ℓ hU hβ hℓ hkU
+  change ‖(∫ u in (0 : ℝ)..m, fActual u) - (∫ u in Set.Ioi (0 : ℝ), fComp u)‖ ≤ _
+  rw [hdiff_eq]
+  have htri1 := norm_sub_le
+    ((∫ u in (0 : ℝ)..U,
+        ((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))) +
+      (∫ u in U..m, fActual u))
+    (∫ u in Set.Ioi U, fComp u)
+  have htri2 := norm_add_le
+    (∫ u in (0 : ℝ)..U,
+      ((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *
+        (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)))
+    (∫ u in U..m, fActual u)
+  linarith
+
+/-- Section 5.2 unified finite-cluster contradiction (covering all `k : ℕ`, i.e.,
+    `k = 0`, `k = 1`, and `k ≥ 2`): combining the polydisk lower bound on `K` with
+    `finite_cluster_integral_comparison`, no configuration can satisfy `‖J‖` plus
+    the comparison/tail error strictly below the lower bound on `K`. -/
+theorem finite_cluster_scale_contradiction {ι : Type*} (S : Finset ι) (g : ι → ℂ)
+    {k : ℕ} (ℓ : Fin k → ℂ) {U m β η C₂ : ℝ}
+    (hU : 0 < U) (hUm : U ≤ m) (hβ0 : 0 < β) (hβ : β ≤ 501 / 1000)
+    (hη0 : 0 ≤ η) (hη : η ≤ 1 / 10) (hC₂ : 0 ≤ C₂)
+    (hηk : 2 ≤ k → η ≤ 1 / (100 * (k : ℝ) ^ 4))
+    (hsum : ‖(∑ j ∈ S, g j) - 1‖ ≤ η)
+    (hsq : ∑ j ∈ S, ‖g j‖ ^ 2 ≤ C₂)
+    (hsmall : ∀ j ∈ S, U * ‖g j‖ ≤ 1 / 2)
+    (hgood : ∀ u ∈ Set.Ioc U m,
+      ‖∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)‖ ≤ Real.exp (-(1 - η) * u))
+    (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β)
+    (hkβ : (k : ℝ) * β ≤ 1 + η)
+    (hηU : η * U ≤ 1 / 2)
+    (hEU : η * U + U ^ 2 * C₂ ≤ 1 / 2)
+    (hkU : (k : ℝ) * Real.log (1 + U) ≤ (1 / 10 : ℝ) * U)
+    (hJ : ‖∫ u in (0 : ℝ)..m,
+        (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ +
+      (4 * U * (η * U + U ^ 2 * C₂) +
+        (5 / 4 : ℝ) * Real.exp (-(4 / 5 : ℝ) * U) +
+        (10 / 9 : ℝ) * Real.exp (-(9 / 10 : ℝ) * U)) <
+      (if k = 0 then (1 : ℝ) else if k = 1 then 499 / 1000 else 1 / (32 * (k : ℝ) ^ 2))) :
+    False := by
+  have hcomp := finite_cluster_integral_comparison S g ℓ hU hUm hη0 hη (by linarith) hC₂
+    hsum hsq hsmall hgood hℓ hkβ hηU hEU hkU
+  set J : ℂ := ∫ u in (0 : ℝ)..m,
+    (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) *
+      (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))
+  set K : ℂ := ∫ u in Set.Ioi (0 : ℝ),
+    Complex.exp (-(u : ℂ)) * ∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)
+  have hK_le : ‖K‖ ≤ ‖J‖ + ‖J - K‖ := by
+    have hKeq : K = J - (J - K) := by ring
+    calc
+      ‖K‖ = ‖J - (J - K)‖ := by rw [hKeq]
+      _ ≤ ‖J‖ + ‖J - K‖ := norm_sub_le J (J - K)
+  have hK_lower :
+      (if k = 0 then (1 : ℝ) else if k = 1 then 499 / 1000 else 1 / (32 * (k : ℝ) ^ 2)) ≤ ‖K‖ := by
+    match k with
+    | 0 =>
+      simp only [↓reduceIte]
+      have hK0 : K = 1 := clusterIntegral_zero ℓ
+      rw [hK0, norm_one]
+    | 1 =>
+      simp only [Nat.one_ne_zero, ↓reduceIte]
+      have hK1 : K = 1 - ℓ 0 := clusterIntegral_one ℓ
+      rw [hK1]
+      have htri : ‖(1 : ℂ)‖ - ‖ℓ 0‖ ≤ ‖(1 : ℂ) - ℓ 0‖ := norm_sub_norm_le 1 (ℓ 0)
+      rw [norm_one] at htri
+      linarith [hℓ 0]
+    | n + 2 =>
+      simp only [Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ↓reduceIte,
+        Nat.reduceEqDiff]
+      exact clusterIntegral_polydisk_lower_bound (by omega) hβ0 hη0 (hηk (by omega)) hkβ ℓ hℓ
+  linarith
+
 #print axioms clusterPoly_diag_eq_clusterDiagPoly
 #print axioms poly_nonvanishing_polar_step
 #print axioms symmetric_multiaffine_polydisk_nonvanishing
@@ -6833,5 +7205,11 @@ theorem finite_cluster_main_interval_error {ι : Type*} (S : Finset ι) (g : ι 
 #print axioms good_product_exp_approx
 #print axioms bad_product_exp_envelope
 #print axioms finite_cluster_main_interval_error
+#print axioms log_one_add_div_antitone
+#print axioms integral_Ioi_exp_neg_mul_tail
+#print axioms clusterIntegral_tail_bound
+#print axioms actual_integrand_tail_bound
+#print axioms finite_cluster_integral_comparison
+#print axioms finite_cluster_scale_contradiction
 
 end BorceaP1

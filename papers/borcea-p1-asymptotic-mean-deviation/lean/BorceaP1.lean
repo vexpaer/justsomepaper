@@ -7217,4 +7217,616 @@ theorem finite_cluster_scale_contradiction {ι : Type*} (S : Finset ι) (g : ι 
 #print axioms finite_cluster_integral_comparison
 #print axioms finite_cluster_scale_contradiction
 
+/-! ## Section 5.1 (`Small scale: β ≤ 10⁻¹²`): Large-offset tail envelope and all three branches -/
+
+/-- Section 5.1 large-offset exponent decay (`eq:large-envelope`):
+    for `x ≥ 0.001` and `0 ≤ η ≤ 2e-10`,
+    `-(1 - η) x + (1 + η) log(1 + x) ≤ -0.00049 x`. -/
+theorem large_offset_exponent_bound {x η : ℝ} (hx : (1 / 1000 : ℝ) ≤ x)
+    (hη0 : 0 ≤ η) (hη : η ≤ (2 : ℝ) / 10 ^ 10) :
+    -(1 - η) * x + (1 + η) * Real.log (1 + x) ≤ -(49 / 100000 : ℝ) * x := by
+  have hx0 : (0 : ℝ) < 1 / 1000 := by norm_num
+  have hanti := log_one_add_div_antitone hx0 hx
+  have hlog_pt : Real.log (1 + (1 / 1000 : ℝ)) ≤ (999501 / 1000000000 : ℝ) := by
+    have hsum := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 999501 / 1000000000) 3
+    norm_num [Finset.sum_range_succ, Nat.factorial] at hsum
+    have hlt : (1 + (1 / 1000 : ℝ)) ≤ Real.exp (999501 / 1000000000 : ℝ) := by linarith
+    have h := Real.log_le_log (by norm_num) hlt
+    rwa [Real.log_exp] at h
+  have hlog_x : Real.log (1 + x) ≤ (999501 / 1000000 : ℝ) * x := by
+    have h1 : (1 / 1000 : ℝ) * Real.log (1 + x) ≤ x * (999501 / 1000000000 : ℝ) :=
+      le_trans hanti (mul_le_mul_of_nonneg_left hlog_pt (by linarith))
+    linarith
+  have hmul : (1 + η) * Real.log (1 + x) ≤ (1 + η) * ((999501 / 1000000 : ℝ) * x) :=
+    mul_le_mul_of_nonneg_left hlog_x (by linarith)
+  nlinarith
+
+/-- Section 5.1 tail integral bound on `[U₁, m]` from `eq:large-envelope`:
+    when `β U₁ ≥ 0.001` and `‖G u‖ ≤ exp((-(1-η) β u + (1+η) log(1 + β u)) / β)` on `[U₁, m]`,
+    `‖∫_{U₁}^m G(u) du‖ ≤ (100000 / 49) * exp(-0.00049 * U₁)`. -/
+theorem large_offset_tail_integral_bound {G : ℝ → ℂ} {β η U₁ m : ℝ}
+    (hβ : 0 < β) (hη0 : 0 ≤ η) (hη : η ≤ (2 : ℝ) / 10 ^ 10)
+    (hUm : U₁ ≤ m) (hβU : (1 / 1000 : ℝ) ≤ β * U₁)
+    (hGcont : ContinuousOn G (Set.Icc U₁ m))
+    (hGenv : ∀ u ∈ Set.Icc U₁ m,
+      ‖G u‖ ≤ Real.exp ((-(1 - η) * (β * u) + (1 + η) * Real.log (1 + β * u)) / β)) :
+    ‖∫ u in U₁..m, G u‖ ≤ (100000 / 49 : ℝ) * Real.exp (-(49 / 100000 : ℝ) * U₁) := by
+  have hc : (0 : ℝ) < 49 / 100000 := by norm_num
+  have hG_int : IntervalIntegrable G MeasureTheory.volume U₁ m :=
+    (hGcont.mono (by rw [Set.uIcc_of_le hUm])).intervalIntegrable
+  have hdom_cont : Continuous (fun u : ℝ => Real.exp (-(49 / 100000 : ℝ) * u)) :=
+    Real.continuous_exp.comp (continuous_const.mul continuous_id)
+  have hdom_Ioi : MeasureTheory.IntegrableOn
+      (fun u : ℝ => Real.exp (-(49 / 100000 : ℝ) * u)) (Set.Ioi U₁) :=
+    integrableOn_exp_mul_Ioi (by linarith) U₁
+  have hpt : ∀ u ∈ Set.Icc U₁ m, ‖G u‖ ≤ Real.exp (-(49 / 100000 : ℝ) * u) := by
+    intro u hu
+    have hβu : (1 / 1000 : ℝ) ≤ β * u := le_trans hβU (mul_le_mul_of_nonneg_left hu.1 hβ.le)
+    have hexp := large_offset_exponent_bound hβu hη0 hη
+    have hdiv : (-(1 - η) * (β * u) + (1 + η) * Real.log (1 + β * u)) / β ≤
+        -(49 / 100000 : ℝ) * u := by
+      rw [div_le_iff₀ hβ]
+      nlinarith
+    exact le_trans (hGenv u hu) (Real.exp_le_exp.mpr hdiv)
+  have hnorm_le : ‖∫ u in U₁..m, G u‖ ≤
+      ∫ u in U₁..m, Real.exp (-(49 / 100000 : ℝ) * u) := by
+    calc
+      ‖∫ u in U₁..m, G u‖ ≤ ∫ u in U₁..m, ‖G u‖ :=
+        intervalIntegral.norm_integral_le_integral_norm hUm
+      _ ≤ ∫ u in U₁..m, Real.exp (-(49 / 100000 : ℝ) * u) :=
+        intervalIntegral.integral_mono_on hUm hG_int.norm (hdom_cont.intervalIntegrable U₁ m) hpt
+  have hsub : ∫ u in U₁..m, Real.exp (-(49 / 100000 : ℝ) * u) ≤
+      ∫ u in Set.Ioi U₁, Real.exp (-(49 / 100000 : ℝ) * u) := by
+    rw [intervalIntegral.integral_of_le hUm]
+    exact MeasureTheory.setIntegral_mono_set hdom_Ioi
+      (Filter.Eventually.of_forall (fun u => (Real.exp_pos _).le))
+      (Filter.Eventually.of_forall (fun u hu => hu.1))
+  have htail := integral_Ioi_exp_neg_mul_tail hc U₁
+  have hval : Real.exp (-(49 / 100000 : ℝ) * U₁) / (49 / 100000 : ℝ) =
+      (100000 / 49 : ℝ) * Real.exp (-(49 / 100000 : ℝ) * U₁) := by ring
+  linarith
+
+/-- Section 5.1, Branch 1 (`A ≥ 0.01`, where `A = p.re > 0`):
+    one-step integration by parts gives
+    `‖p ∫₀^{U₁} G(u) du - 1‖ ≤ exp(-A U₁ / 2) + 4.008 Q / A²`. -/
+theorem small_scale_branch1_large_A {G P₀ : ℝ → ℂ} {p : ℂ} {Q U₁ : ℝ}
+    (hU₁ : 0 ≤ U₁) (hQ : 0 < Q) (hA : 0 < p.re)
+    (hG0 : G 0 = 1)
+    (hderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U₁, HasDerivAt G (-P₀ u * G u) u)
+    (hGcont : ContinuousOn G (Set.uIcc (0 : ℝ) U₁))
+    (hPcont : ContinuousOn P₀ (Set.uIcc (0 : ℝ) U₁))
+    (hPbound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀ u - p‖ ≤ (1002 / 1000 : ℝ) * Q * u)
+    (hGbound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖G u‖ ≤ Real.exp (-(p.re / 2) * u)) :
+    ‖p * (∫ u in (0 : ℝ)..U₁, G u) - 1‖ ≤
+      Real.exp (-(p.re / 2) * U₁) + (4008 / 1000 : ℝ) * Q / p.re ^ 2 := by
+  have hibp := ibp_one_step p hderiv hGcont hPcont
+  rw [hG0] at hibp
+  have heq : p * (∫ u in (0 : ℝ)..U₁, G u) - 1 =
+      -G U₁ + ∫ u in (0 : ℝ)..U₁, (p - P₀ u) * G u := by
+    rw [hibp]; ring
+  rw [heq]
+  have hGU₁ : ‖-G U₁‖ ≤ Real.exp (-(p.re / 2) * U₁) := by
+    rw [norm_neg]
+    exact hGbound U₁ ⟨hU₁, le_rfl⟩
+  have hf_int : IntervalIntegrable (fun u => (p - P₀ u) * G u) MeasureTheory.volume 0 U₁ :=
+    ((continuousOn_const.sub hPcont).mul hGcont).intervalIntegrable
+  have hdom_cont : Continuous (fun u : ℝ => ((1002 / 1000 : ℝ) * Q) * (u * Real.exp (-(p.re / 2) * u))) :=
+    continuous_const.mul (continuous_id.mul (Real.continuous_exp.comp (continuous_const.mul continuous_id)))
+  have ha : 0 < p.re / 2 := by linarith
+  have hint_Ioi : MeasureTheory.IntegrableOn
+      (fun u : ℝ => u * Real.exp (-(p.re / 2) * u)) (Set.Ioi 0) := by
+    have hdom : MeasureTheory.IntegrableOn
+        (fun u : ℝ => (4 / p.re) * Real.exp (-(p.re / 4) * u)) (Set.Ioi 0) :=
+      (integrableOn_exp_mul_Ioi (by linarith) 0).const_mul (4 / p.re)
+    refine hdom.mono' ?_ ?_
+    · exact (continuous_id.mul (Real.continuous_exp.comp
+        (continuous_const.mul continuous_id))).aestronglyMeasurable
+    · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u hu
+      have hu0 : 0 ≤ u := le_of_lt hu
+      rw [Real.norm_of_nonneg (mul_nonneg hu0 (Real.exp_pos _).le)]
+      have hle : (p.re / 4) * u ≤ Real.exp ((p.re / 4) * u) := by
+        linarith [Real.add_one_le_exp ((p.re / 4) * u)]
+      have hmul : (p.re / 4) * u * Real.exp (-(p.re / 2) * u) ≤
+          Real.exp ((p.re / 4) * u) * Real.exp (-(p.re / 2) * u) :=
+        mul_le_mul_of_nonneg_right hle (Real.exp_pos _).le
+      rw [← Real.exp_add] at hmul
+      have hexp_eq : (p.re / 4) * u + -(p.re / 2) * u = -(p.re / 4) * u := by ring
+      rw [hexp_eq] at hmul
+      have hpos4 : 0 < p.re / 4 := by linarith
+      have hdiv : u * Real.exp (-(p.re / 2) * u) ≤
+          Real.exp (-(p.re / 4) * u) / (p.re / 4) := by
+        rw [le_div_iff₀ hpos4]
+        linarith
+      have heq4 : Real.exp (-(p.re / 4) * u) / (p.re / 4) =
+          (4 / p.re) * Real.exp (-(p.re / 4) * u) := by
+        field_simp [hA.ne']
+      linarith
+  have hrem_le : ‖∫ u in (0 : ℝ)..U₁, (p - P₀ u) * G u‖ ≤
+      (4008 / 1000 : ℝ) * Q / p.re ^ 2 := by
+    calc
+      ‖∫ u in (0 : ℝ)..U₁, (p - P₀ u) * G u‖
+        ≤ ∫ u in (0 : ℝ)..U₁, ‖(p - P₀ u) * G u‖ :=
+          intervalIntegral.norm_integral_le_integral_norm hU₁
+      _ ≤ ∫ u in (0 : ℝ)..U₁, ((1002 / 1000 : ℝ) * Q) * (u * Real.exp (-(p.re / 2) * u)) := by
+          refine intervalIntegral.integral_mono_on hU₁ hf_int.norm
+            (hdom_cont.intervalIntegrable 0 U₁) fun u hu => ?_
+          rw [norm_mul, norm_sub_rev]
+          have h1 := hPbound u hu
+          have h2 := hGbound u hu
+          have hmul := mul_le_mul h1 h2 (norm_nonneg _) (by nlinarith [hu.1])
+          linarith
+      _ = ((1002 / 1000 : ℝ) * Q) * ∫ u in (0 : ℝ)..U₁, u * Real.exp (-(p.re / 2) * u) :=
+          intervalIntegral.integral_const_mul _ _
+      _ ≤ ((1002 / 1000 : ℝ) * Q) * ∫ u in Set.Ioi (0 : ℝ), u * Real.exp (-(p.re / 2) * u) := by
+          refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+          rw [intervalIntegral.integral_of_le hU₁]
+          refine MeasureTheory.setIntegral_mono_set hint_Ioi ?_
+            (Filter.Eventually.of_forall (fun u hu => hu.1))
+          filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u hu
+          exact mul_nonneg (le_of_lt hu) (Real.exp_pos _).le
+      _ = (4008 / 1000 : ℝ) * Q / p.re ^ 2 := by
+          rw [integral_Ioi_mul_exp_neg_mul ha]
+          field_simp [hA.ne']
+          ring
+  exact le_trans (norm_add_le _ _) (add_le_add hGU₁ hrem_le)
+
+/-- Section 5.1, Branch 2 (`A < 0.01`, `|z| ≥ 10`): exact two-step IBP Gaussian-moment bound
+    on `[0, U₁]`. -/
+theorem small_scale_branch2_large_z {G P₀ P₀' : ℝ → ℂ} {p : ℂ} {Q U₁ : ℝ}
+    (hU₁ : 0 ≤ U₁) (hQ : 0 < Q) (hp : p ≠ 0)
+    (hG0 : G 0 = 1) (hP0 : P₀ 0 = p)
+    (hGderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U₁, HasDerivAt G (-P₀ u * G u) u)
+    (hPderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U₁, HasDerivAt P₀ (P₀' u) u)
+    (hGcont : ContinuousOn G (Set.uIcc (0 : ℝ) U₁))
+    (hPcont : ContinuousOn P₀ (Set.uIcc (0 : ℝ) U₁))
+    (hP'cont : ContinuousOn P₀' (Set.uIcc (0 : ℝ) U₁))
+    (hPbound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀ u - p‖ ≤ (1002 / 1000 : ℝ) * Q * u)
+    (hP'bound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀' u‖ ≤ (1003 / 1000 : ℝ) * Q)
+    (hGbound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖G u‖ ≤ Real.exp (-(47 / 100 : ℝ) * Q * u ^ 2)) :
+    ‖p * (∫ u in (0 : ℝ)..U₁, G u) - 1‖ ≤
+      Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) +
+        ((1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) +
+          ((1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / ((47 / 100 : ℝ) * Q)) / 2) +
+            ((1002 / 1000 : ℝ) * Q) ^ 2 *
+              (Real.sqrt (Real.pi / ((47 / 100 : ℝ) * Q)) / (4 * ((47 / 100 : ℝ) * Q))))) / ‖p‖ := by
+  have hG_int : IntervalIntegrable G MeasureTheory.volume 0 U₁ := hGcont.intervalIntegrable
+  have hPG_int : IntervalIntegrable (fun u => P₀ u * G u) MeasureTheory.volume 0 U₁ :=
+    (hPcont.mul hGcont).intervalIntegrable
+  have hR_int : IntervalIntegrable (fun u => (-P₀' u + (p - P₀ u) ^ 2) * G u)
+      MeasureTheory.volume 0 U₁ :=
+    (((hP'cont.neg).add ((continuousOn_const.sub hPcont).pow 2)).mul hGcont).intervalIntegrable
+  have hRnorm_int : IntervalIntegrable (fun u => (‖P₀' u‖ + ‖p - P₀ u‖ ^ 2) * ‖G u‖)
+      MeasureTheory.volume 0 U₁ :=
+    (((hP'cont.norm).add ((continuousOn_const.sub hPcont).norm.pow 2)).mul hGcont.norm).intervalIntegrable
+  have hibp2 := ibp_two_step_norm_bound hU₁ hp hG0 hP0 hGderiv hPderiv
+    hG_int hPG_int hR_int hRnorm_int
+  have hGU₁ : ‖G U₁‖ ≤ Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) :=
+    hGbound U₁ ⟨hU₁, le_rfl⟩
+  have hPU₁ : ‖p - P₀ U₁‖ * ‖G U₁‖ ≤
+      (1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) := by
+    rw [norm_sub_rev]
+    exact mul_le_mul (hPbound U₁ ⟨hU₁, le_rfl⟩) hGU₁ (norm_nonneg _) (by positivity)
+  set a : ℝ := (47 / 100 : ℝ) * Q
+  have ha : 0 < a := by positivity
+  have hcont0 : Continuous (fun u : ℝ => Real.exp (-a * u ^ 2)) :=
+    Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2))
+  have hcont2 : Continuous (fun u : ℝ => u ^ 2 * Real.exp (-a * u ^ 2)) :=
+    (continuous_id.pow 2).mul hcont0
+  have hint0_Ioi : MeasureTheory.IntegrableOn (fun u : ℝ => Real.exp (-a * u ^ 2)) (Set.Ioi 0) :=
+    (integrable_exp_neg_mul_sq ha).integrableOn
+  have hint2_Ioi : MeasureTheory.IntegrableOn
+      (fun u : ℝ => u ^ 2 * Real.exp (-a * u ^ 2)) (Set.Ioi 0) := by
+    have hdom : MeasureTheory.IntegrableOn
+        (fun u : ℝ => (2 / a) * Real.exp (-(a / 2) * u ^ 2)) (Set.Ioi 0) :=
+      ((integrable_exp_neg_mul_sq (by linarith : 0 < a / 2)).const_mul (2 / a)).integrableOn
+    refine hdom.mono' hcont2.aestronglyMeasurable ?_
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u _
+    rw [Real.norm_of_nonneg (mul_nonneg (sq_nonneg u) (Real.exp_pos _).le)]
+    have hle : (a / 2) * u ^ 2 ≤ Real.exp ((a / 2) * u ^ 2) := by
+      linarith [Real.add_one_le_exp ((a / 2) * u ^ 2)]
+    have hmul : (a / 2) * u ^ 2 * Real.exp (-a * u ^ 2) ≤
+        Real.exp ((a / 2) * u ^ 2) * Real.exp (-a * u ^ 2) :=
+      mul_le_mul_of_nonneg_right hle (Real.exp_pos _).le
+    rw [← Real.exp_add] at hmul
+    have hexp_eq : (a / 2) * u ^ 2 + -a * u ^ 2 = -(a / 2) * u ^ 2 := by ring
+    rw [hexp_eq] at hmul
+    have hdiv : u ^ 2 * Real.exp (-a * u ^ 2) ≤ Real.exp (-(a / 2) * u ^ 2) / (a / 2) := by
+      rw [le_div_iff₀ (by linarith : 0 < a / 2)]
+      linarith
+    have heq2 : Real.exp (-(a / 2) * u ^ 2) / (a / 2) = (2 / a) * Real.exp (-(a / 2) * u ^ 2) := by
+      field_simp [ha.ne']
+    linarith
+  have hint_le : ∫ u in (0 : ℝ)..U₁, (‖P₀' u‖ + ‖p - P₀ u‖ ^ 2) * ‖G u‖ ≤
+      (1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / a) / 2) +
+        ((1002 / 1000 : ℝ) * Q) ^ 2 * (Real.sqrt (Real.pi / a) / (4 * a)) := by
+    have hsum_cont : Continuous (fun u : ℝ =>
+        ((1003 / 1000 : ℝ) * Q) * Real.exp (-a * u ^ 2) +
+          ((1002 / 1000 : ℝ) * Q) ^ 2 * (u ^ 2 * Real.exp (-a * u ^ 2))) :=
+      (continuous_const.mul hcont0).add (continuous_const.mul hcont2)
+    have hpt : ∀ u ∈ Set.Icc (0 : ℝ) U₁,
+        (‖P₀' u‖ + ‖p - P₀ u‖ ^ 2) * ‖G u‖ ≤
+          ((1003 / 1000 : ℝ) * Q) * Real.exp (-a * u ^ 2) +
+            ((1002 / 1000 : ℝ) * Q) ^ 2 * (u ^ 2 * Real.exp (-a * u ^ 2)) := by
+      intro u hu
+      have h1 := hP'bound u hu
+      have h2 : ‖p - P₀ u‖ ^ 2 ≤ ((1002 / 1000 : ℝ) * Q * u) ^ 2 := by
+        rw [norm_sub_rev]
+        exact pow_le_pow_left₀ (norm_nonneg _) (hPbound u hu) 2
+      have h3 : ‖G u‖ ≤ Real.exp (-a * u ^ 2) := by
+        simpa [a, mul_assoc] using hGbound u hu
+      have hsum_le : ‖P₀' u‖ + ‖p - P₀ u‖ ^ 2 ≤
+          (1003 / 1000 : ℝ) * Q + ((1002 / 1000 : ℝ) * Q) ^ 2 * u ^ 2 := by
+        have hsq : ((1002 / 1000 : ℝ) * Q * u) ^ 2 = ((1002 / 1000 : ℝ) * Q) ^ 2 * u ^ 2 := by ring
+        linarith
+      have hmul := mul_le_mul hsum_le h3 (norm_nonneg _) (by positivity)
+      linarith
+    have hstep1 : ∫ u in (0 : ℝ)..U₁, (‖P₀' u‖ + ‖p - P₀ u‖ ^ 2) * ‖G u‖ ≤
+        ∫ u in (0 : ℝ)..U₁,
+          (((1003 / 1000 : ℝ) * Q) * Real.exp (-a * u ^ 2) +
+            ((1002 / 1000 : ℝ) * Q) ^ 2 * (u ^ 2 * Real.exp (-a * u ^ 2))) :=
+      intervalIntegral.integral_mono_on hU₁ hRnorm_int (hsum_cont.intervalIntegrable 0 U₁) hpt
+    have hsplit : ∫ u in (0 : ℝ)..U₁,
+        (((1003 / 1000 : ℝ) * Q) * Real.exp (-a * u ^ 2) +
+          ((1002 / 1000 : ℝ) * Q) ^ 2 * (u ^ 2 * Real.exp (-a * u ^ 2))) =
+        ((1003 / 1000 : ℝ) * Q) * (∫ u in (0 : ℝ)..U₁, Real.exp (-a * u ^ 2)) +
+          ((1002 / 1000 : ℝ) * Q) ^ 2 * (∫ u in (0 : ℝ)..U₁, u ^ 2 * Real.exp (-a * u ^ 2)) := by
+      rw [intervalIntegral.integral_add
+        ((continuous_const.mul hcont0).intervalIntegrable 0 U₁)
+        ((continuous_const.mul hcont2).intervalIntegrable 0 U₁),
+        intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+    have h0_le : ∫ u in (0 : ℝ)..U₁, Real.exp (-a * u ^ 2) ≤ Real.sqrt (Real.pi / a) / 2 := by
+      rw [← integral_Ioi_exp_neg_mul_sq ha, intervalIntegral.integral_of_le hU₁]
+      exact MeasureTheory.setIntegral_mono_set hint0_Ioi
+        (Filter.Eventually.of_forall (fun u => (Real.exp_pos _).le))
+        (Filter.Eventually.of_forall (fun u hu => hu.1))
+    have h2_le : ∫ u in (0 : ℝ)..U₁, u ^ 2 * Real.exp (-a * u ^ 2) ≤
+        Real.sqrt (Real.pi / a) / (4 * a) := by
+      rw [← integral_Ioi_sq_exp_neg_mul_sq ha, intervalIntegral.integral_of_le hU₁]
+      exact MeasureTheory.setIntegral_mono_set hint2_Ioi
+        (Filter.Eventually.of_forall (fun u => mul_nonneg (sq_nonneg u) (Real.exp_pos _).le))
+        (Filter.Eventually.of_forall (fun u hu => hu.1))
+    have hc1 : 0 ≤ (1003 / 1000 : ℝ) * Q := by positivity
+    have hc2 : 0 ≤ ((1002 / 1000 : ℝ) * Q) ^ 2 := by positivity
+    nlinarith
+  have hp_pos : 0 < ‖p‖ := norm_pos_iff.mpr hp
+  have hdiv_le : (‖p - P₀ U₁‖ * ‖G U₁‖ + ∫ u in (0 : ℝ)..U₁, (‖P₀' u‖ + ‖p - P₀ u‖ ^ 2) * ‖G u‖) / ‖p‖ ≤
+      ((1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) +
+        ((1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / a) / 2) +
+          ((1002 / 1000 : ℝ) * Q) ^ 2 * (Real.sqrt (Real.pi / a) / (4 * a)))) / ‖p‖ := by
+    gcongr
+  linarith
+
+/-- Section 5.1, Branch 2 numeric simplification matching `2.7 √Q / |p|`. -/
+theorem small_scale_branch2_large_z_numeric {G P₀ P₀' : ℝ → ℂ} {p : ℂ} {Q U₁ : ℝ}
+    (hU₁ : 0 ≤ U₁) (hQ : 0 < Q) (hp : p ≠ 0)
+    (hG0 : G 0 = 1) (hP0 : P₀ 0 = p)
+    (hGderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U₁, HasDerivAt G (-P₀ u * G u) u)
+    (hPderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U₁, HasDerivAt P₀ (P₀' u) u)
+    (hGcont : ContinuousOn G (Set.uIcc (0 : ℝ) U₁))
+    (hPcont : ContinuousOn P₀ (Set.uIcc (0 : ℝ) U₁))
+    (hP'cont : ContinuousOn P₀' (Set.uIcc (0 : ℝ) U₁))
+    (hPbound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀ u - p‖ ≤ (1002 / 1000 : ℝ) * Q * u)
+    (hP'bound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀' u‖ ≤ (1003 / 1000 : ℝ) * Q)
+    (hGbound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖G u‖ ≤ Real.exp (-(47 / 100 : ℝ) * Q * u ^ 2)) :
+    ‖p * (∫ u in (0 : ℝ)..U₁, G u) - 1‖ ≤
+      Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) +
+        ((1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) +
+          (27 / 10 : ℝ) * Real.sqrt Q) / ‖p‖ := by
+  have hbase := small_scale_branch2_large_z hU₁ hQ hp hG0 hP0 hGderiv hPderiv
+    hGcont hPcont hP'cont hPbound hP'bound hGbound
+  have hsQ_pos : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hsQ_sq : Real.sqrt Q ^ 2 = Q := Real.sq_sqrt hQ.le
+  have hpi_lt : Real.pi < (315 / 100 : ℝ) := by linarith [Real.pi_lt_d6]
+  have hsqrt_c : Real.sqrt (Real.pi / (47 / 100 : ℝ)) ≤ (259 / 100 : ℝ) := by
+    rw [Real.sqrt_le_iff]
+    refine ⟨by norm_num, ?_⟩
+    linarith
+  have hsqrt_split : Real.sqrt (Real.pi / ((47 / 100 : ℝ) * Q)) =
+      Real.sqrt (Real.pi / (47 / 100 : ℝ)) / Real.sqrt Q := by
+    have hdiv : Real.pi / ((47 / 100 : ℝ) * Q) = (Real.pi / (47 / 100 : ℝ)) / Q := by ring
+    rw [hdiv, Real.sqrt_div (by positivity)]
+  have hnum : (1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / ((47 / 100 : ℝ) * Q)) / 2) +
+      ((1002 / 1000 : ℝ) * Q) ^ 2 *
+        (Real.sqrt (Real.pi / ((47 / 100 : ℝ) * Q)) / (4 * ((47 / 100 : ℝ) * Q))) ≤
+      (27 / 10 : ℝ) * Real.sqrt Q := by
+    rw [hsqrt_split]
+    have hsimp :
+        (1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / (47 / 100 : ℝ)) / Real.sqrt Q / 2) +
+          ((1002 / 1000 : ℝ) * Q) ^ 2 *
+            (Real.sqrt (Real.pi / (47 / 100 : ℝ)) / Real.sqrt Q / (4 * ((47 / 100 : ℝ) * Q))) =
+        ((1003 / 2000 : ℝ) + (1002 / 1000 : ℝ) ^ 2 / (188 / 100 : ℝ)) *
+          Real.sqrt Q * Real.sqrt (Real.pi / (47 / 100 : ℝ)) := by
+      have hQ_eq : Q = Real.sqrt Q * Real.sqrt Q := by nlinarith [hsQ_sq]
+      conv_lhs => rw [hQ_eq]
+      field_simp [hsQ_pos.ne']
+      ring
+    rw [hsimp]
+    nlinarith
+  have hp_pos : 0 < ‖p‖ := norm_pos_iff.mpr hp
+  have hdiv_le :
+      ((1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) +
+        ((1003 / 1000 : ℝ) * Q * (Real.sqrt (Real.pi / ((47 / 100 : ℝ) * Q)) / 2) +
+          ((1002 / 1000 : ℝ) * Q) ^ 2 *
+            (Real.sqrt (Real.pi / ((47 / 100 : ℝ) * Q)) / (4 * ((47 / 100 : ℝ) * Q))))) / ‖p‖ ≤
+      ((1002 / 1000 : ℝ) * Q * U₁ * Real.exp (-(47 / 100 : ℝ) * Q * U₁ ^ 2) +
+        (27 / 10 : ℝ) * Real.sqrt Q) / ‖p‖ := by
+    gcongr
+  linarith
+
+/-- Section 5.1, Branch 3 (`A < 0.01`, `|z| < 10`): Gaussian comparison on `[0, 6 / √Q]`
+    plus Gaussian tail bound on `[6 / √Q, U₁]` yields `10⁻⁴ < √Q ‖∫₀^{U₁} G(u) du‖`. -/
+theorem small_scale_branch3_bounded_z {G E : ℝ → ℂ} {p γ : ℂ} {Q U₁ : ℝ}
+    (hQ : 0 < Q) (hU₁ : 6 / Real.sqrt Q ≤ U₁)
+    (hpre : 0 ≤ p.re) (hpnorm : ‖p‖ ≤ 10 * Real.sqrt Q)
+    (hγre : (95 / 100 : ℝ) ≤ γ.re) (hγnorm : ‖γ‖ ≤ 1)
+    (hGcont : ContinuousOn G (Set.Icc (0 : ℝ) U₁))
+    (hGform : ∀ u ∈ Set.Icc (0 : ℝ) (6 / Real.sqrt Q),
+      G u = Complex.exp (-p * (u : ℂ) - γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2 + E u))
+    (hEbound : ∀ u ∈ Set.Icc (0 : ℝ) (6 / Real.sqrt Q),
+      ‖E u‖ ≤ (34 / 100000000 : ℝ) * (Real.sqrt Q * u) ^ 3)
+    (hGtail : ∀ u ∈ Set.Icc (6 / Real.sqrt Q) U₁,
+      ‖G u‖ ≤ Real.exp (-(47 / 100 : ℝ) * Q * u ^ 2)) :
+    (1 / 10000 : ℝ) < Real.sqrt Q * ‖∫ u in (0 : ℝ)..U₁, G u‖ := by
+  set s : ℝ := Real.sqrt Q
+  have hs : 0 < s := Real.sqrt_pos.mpr hQ
+  have hs_sq : s ^ 2 = Q := Real.sq_sqrt hQ.le
+  have h6s_nonneg : 0 ≤ 6 / s := by positivity
+  have hU₁_nonneg : 0 ≤ U₁ := le_trans h6s_nonneg hU₁
+  -- Scaled Gaussian parameter `z = p / √Q`
+  set z : ℂ := p / (s : ℂ)
+  have hzre : 0 ≤ z.re := by
+    dsimp [z]
+    rw [Complex.div_ofReal_re]
+    exact div_nonneg hpre hs.le
+  have hznorm : ‖z‖ ≤ 10 := by
+    dsimp [z]
+    rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hs.le, div_le_iff₀ hs]
+    exact hpnorm
+  have hgauss := lem_gaussian_complete hzre hznorm (by linarith : (599 / 1000 : ℝ) ≤ γ.re) hγnorm
+  -- Split `∫₀^{U₁} G = ∫₀^{6/s} G + ∫_{6/s}^{U₁} G`
+  have hG_int1 : IntervalIntegrable G MeasureTheory.volume 0 (6 / s) :=
+    (hGcont.mono (by
+      rw [Set.uIcc_of_le h6s_nonneg]
+      intro u hu; exact ⟨hu.1, le_trans hu.2 hU₁⟩)).intervalIntegrable
+  have hG_int2 : IntervalIntegrable G MeasureTheory.volume (6 / s) U₁ :=
+    (hGcont.mono (by
+      rw [Set.uIcc_of_le hU₁]
+      intro u hu; exact ⟨le_trans h6s_nonneg hu.1, hu.2⟩)).intervalIntegrable
+  have hsplit := intervalIntegral.integral_add_adjacent_intervals hG_int1 hG_int2
+  -- Model Gaussian integrand on `[0, 6/s]`
+  let G₀ : ℝ → ℂ := fun u => Complex.exp (-p * (u : ℂ) - γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2)
+  have hG₀_cont : Continuous G₀ :=
+    Complex.continuous_exp.comp
+      ((continuous_const.mul Complex.continuous_ofReal).sub
+        (((continuous_const.mul (Complex.continuous_ofReal.pow 2)).div_const 2)))
+  -- Change of variables: `s • ∫₀^{6/s} G₀ = ∫₀^6 exp(-z y - γ y² / 2)`
+  have hcov : (s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), G₀ u) =
+      ∫ y in (0 : ℝ)..6, Complex.exp (-z * (y : ℂ) - γ * (y : ℂ) ^ 2 / 2) := by
+    have hcomp := intervalIntegral.integral_comp_div
+      (f := G₀) (a := (0 : ℝ)) (b := 6) s
+    rw [zero_div] at hcomp
+    have hsmul : s • (∫ u in (0 : ℝ)..(6 / s), G₀ u) =
+        (s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), G₀ u) := Complex.real_smul s _
+    rw [← hsmul, ← hcomp]
+    refine intervalIntegral.integral_congr fun y _ => ?_
+    dsimp [G₀, z]
+    congr 1
+    have hsC : (s : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hs.ne'
+    have hQ_eq : (Q : ℂ) = (s : ℂ) ^ 2 := by exact_mod_cast hs_sq.symm
+    rw [hQ_eq, Complex.ofReal_div]
+    field_simp [hsC]
+  -- Approximation error on `[0, 6/s]`
+  have hdiff_int : IntervalIntegrable (fun u => G u - G₀ u) MeasureTheory.volume 0 (6 / s) :=
+    hG_int1.sub (hG₀_cont.intervalIntegrable 0 (6 / s))
+  have hdom_cont : Continuous (fun u : ℝ =>
+      (68 / 100000000 : ℝ) * (s * u) ^ 3 * Real.exp (-(47 / 100 : ℝ) * (s * u) ^ 2)) :=
+    (continuous_const.mul ((continuous_const.mul continuous_id).pow 3)).mul
+      (Real.continuous_exp.comp (continuous_const.mul ((continuous_const.mul continuous_id).pow 2)))
+  have hmain_err : s * ‖∫ u in (0 : ℝ)..(6 / s), (G u - G₀ u)‖ ≤ (2 / 1000000 : ℝ) := by
+    have hpt : ∀ u ∈ Set.Icc (0 : ℝ) (6 / s),
+        ‖G u - G₀ u‖ ≤
+          (68 / 100000000 : ℝ) * (s * u) ^ 3 * Real.exp (-(47 / 100 : ℝ) * (s * u) ^ 2) := by
+      intro u hu
+      have hGu := hGform u hu
+      have hsu0 : 0 ≤ s * u := mul_nonneg hs.le hu.1
+      have hsu6 : s * u ≤ 6 := by
+        have h := mul_le_mul_of_nonneg_left hu.2 hs.le
+        rwa [mul_div_cancel₀ 6 hs.ne'] at h
+      have hEu := hEbound u hu
+      have hEu_half : ‖E u‖ ≤ 1 / 2 := by
+        have hcube : (s * u) ^ 3 ≤ 6 ^ 3 := pow_le_pow_left₀ hsu0 hsu6 3
+        nlinarith
+      have hexpE_le2 : Real.exp ‖E u‖ ≤ 2 := by
+        have h1 : 1 - ‖E u‖ ≤ Real.exp (-‖E u‖) := by
+          linarith [Real.add_one_le_exp (-‖E u‖)]
+        have hmul : (1 - ‖E u‖) * Real.exp ‖E u‖ ≤ Real.exp (-‖E u‖) * Real.exp ‖E u‖ :=
+          mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
+        rw [← Real.exp_add, neg_add_cancel, Real.exp_zero] at hmul
+        nlinarith [Real.exp_pos ‖E u‖]
+      have hfactor : G u - G₀ u = G₀ u * (Complex.exp (E u) - 1) := by
+        rw [hGu]
+        dsimp [G₀]
+        rw [Complex.exp_add]
+        ring
+      rw [hfactor, norm_mul]
+      have hG₀_norm : ‖G₀ u‖ ≤ Real.exp (-(47 / 100 : ℝ) * (s * u) ^ 2) := by
+        dsimp [G₀]
+        rw [Complex.norm_exp]
+        apply Real.exp_le_exp.mpr
+        have hre : (-p * (u : ℂ) - γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2).re =
+            -p.re * u - γ.re * Q * u ^ 2 / 2 := by
+          simp [Complex.sub_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+            Complex.neg_re, sq]
+          ring
+        rw [hre]
+        have hsu_sq : (s * u) ^ 2 = Q * u ^ 2 := by rw [mul_pow, hs_sq]
+        rw [hsu_sq]
+        nlinarith [sq_nonneg u]
+      have hexp_diff : ‖Complex.exp (E u) - 1‖ ≤ (68 / 100000000 : ℝ) * (s * u) ^ 3 := by
+        have h1 := complex_norm_exp_sub_one_le (E u)
+        have h2 : ‖E u‖ * Real.exp ‖E u‖ ≤ ‖E u‖ * 2 :=
+          mul_le_mul_of_nonneg_left hexpE_le2 (norm_nonneg _)
+        linarith
+      have hmul := mul_le_mul hG₀_norm hexp_diff (norm_nonneg _) (Real.exp_pos _).le
+      linarith
+    have hnorm_int : ‖∫ u in (0 : ℝ)..(6 / s), (G u - G₀ u)‖ ≤
+        ∫ u in (0 : ℝ)..(6 / s),
+          (68 / 100000000 : ℝ) * (s * u) ^ 3 * Real.exp (-(47 / 100 : ℝ) * (s * u) ^ 2) := by
+      calc
+        ‖∫ u in (0 : ℝ)..(6 / s), (G u - G₀ u)‖
+          ≤ ∫ u in (0 : ℝ)..(6 / s), ‖G u - G₀ u‖ :=
+            intervalIntegral.norm_integral_le_integral_norm h6s_nonneg
+        _ ≤ ∫ u in (0 : ℝ)..(6 / s),
+              (68 / 100000000 : ℝ) * (s * u) ^ 3 * Real.exp (-(47 / 100 : ℝ) * (s * u) ^ 2) :=
+            intervalIntegral.integral_mono_on h6s_nonneg hdiff_int.norm
+              (hdom_cont.intervalIntegrable 0 (6 / s)) hpt
+    -- Change of variables `y = s * u` on the real upper bound
+    have hcov_real : s * (∫ u in (0 : ℝ)..(6 / s),
+        (68 / 100000000 : ℝ) * (s * u) ^ 3 * Real.exp (-(47 / 100 : ℝ) * (s * u) ^ 2)) =
+        (68 / 100000000 : ℝ) *
+          ∫ y in (0 : ℝ)..6, y ^ 3 * Real.exp (-(47 / 100 : ℝ) * y ^ 2) := by
+      have hcomp := intervalIntegral.integral_comp_div
+        (f := fun u : ℝ =>
+          (68 / 100000000 : ℝ) * (s * u) ^ 3 * Real.exp (-(47 / 100 : ℝ) * (s * u) ^ 2))
+        (a := (0 : ℝ)) (b := 6) s
+      rw [zero_div, smul_eq_mul] at hcomp
+      rw [← hcomp, ← intervalIntegral.integral_const_mul]
+      refine intervalIntegral.integral_congr fun y _ => ?_
+      rw [mul_div_cancel₀ y hs.ne']
+      ring
+    have hcube_Ioi : MeasureTheory.IntegrableOn
+        (fun y : ℝ => y ^ 3 * Real.exp (-(47 / 100 : ℝ) * y ^ 2)) (Set.Ioi 0) := by
+      have hdom : MeasureTheory.IntegrableOn
+          (fun y : ℝ => (100 : ℝ) * Real.exp (-(23 / 100 : ℝ) * y ^ 2)) (Set.Ioi 0) :=
+        ((integrable_exp_neg_mul_sq (by norm_num : (0 : ℝ) < 23 / 100)).const_mul 100).integrableOn
+      refine hdom.mono' ((continuous_id.pow 3).mul (Real.continuous_exp.comp
+        (continuous_const.mul (continuous_id.pow 2)))).aestronglyMeasurable ?_
+      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with y hy
+      have hy0 : 0 ≤ y := le_of_lt hy
+      rw [Real.norm_of_nonneg (mul_nonneg (pow_nonneg hy0 3) (Real.exp_pos _).le)]
+      have hsum := Real.sum_le_exp_of_nonneg (by positivity : (0 : ℝ) ≤ (24 / 100 : ℝ) * y ^ 2) 3
+      norm_num [Finset.sum_range_succ, Nat.factorial] at hsum
+      have hy3 : y ^ 3 ≤ 100 * Real.exp ((24 / 100 : ℝ) * y ^ 2) := by
+        have hsq : y ^ 3 ≤ 1 + y ^ 4 := by
+          by_cases h1 : y ≤ 1
+          · have : y ^ 3 ≤ 1 := by nlinarith [sq_nonneg y]
+            linarith [pow_nonneg hy0 4]
+          · push Not at h1
+            have : y ^ 3 ≤ y ^ 4 := by nlinarith [pow_nonneg hy0 3]
+            linarith
+        nlinarith [sq_nonneg y]
+      have hmul : y ^ 3 * Real.exp (-(47 / 100 : ℝ) * y ^ 2) ≤
+          (100 * Real.exp ((24 / 100 : ℝ) * y ^ 2)) * Real.exp (-(47 / 100 : ℝ) * y ^ 2) :=
+        mul_le_mul_of_nonneg_right hy3 (Real.exp_pos _).le
+      rw [mul_assoc, ← Real.exp_add] at hmul
+      have hexp_eq : (24 / 100 : ℝ) * y ^ 2 + -(47 / 100 : ℝ) * y ^ 2 = -(23 / 100 : ℝ) * y ^ 2 := by ring
+      rwa [hexp_eq] at hmul
+    have h06_le : ∫ y in (0 : ℝ)..6, y ^ 3 * Real.exp (-(47 / 100 : ℝ) * y ^ 2) ≤
+        1 / (2 * (47 / 100 : ℝ) ^ 2) := by
+      rw [← integral_Ioi_cube_exp_neg_mul_sq (by norm_num : (0 : ℝ) < 47 / 100),
+        intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 6)]
+      refine MeasureTheory.setIntegral_mono_set hcube_Ioi ?_
+        (Filter.Eventually.of_forall (fun y hy => hy.1))
+      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with y hy
+      exact mul_nonneg (pow_nonneg (le_of_lt hy) 3) (Real.exp_pos _).le
+    have hmul_s := mul_le_mul_of_nonneg_left hnorm_int hs.le
+    rw [hcov_real] at hmul_s
+    linarith
+  -- Tail bound on `[6/s, U₁]`
+  have htail_err : s * ‖∫ u in (6 / s)..U₁, G u‖ ≤ (2 / 100000 : ℝ) := by
+    have hdom_cont : Continuous (fun u : ℝ => Real.exp (-(282 / 100 : ℝ) * s * u)) :=
+      Real.continuous_exp.comp (continuous_const.mul continuous_id)
+    have hc : (0 : ℝ) < (282 / 100 : ℝ) * s := by positivity
+    have hdom_Ioi : MeasureTheory.IntegrableOn
+        (fun u : ℝ => Real.exp (-((282 / 100 : ℝ) * s) * u)) (Set.Ioi (6 / s)) :=
+      integrableOn_exp_mul_Ioi (by linarith) (6 / s)
+    have hpt : ∀ u ∈ Set.Icc (6 / s) U₁,
+        ‖G u‖ ≤ Real.exp (-((282 / 100 : ℝ) * s) * u) := by
+      intro u hu
+      have hsu6 : 6 ≤ s * u := by
+        have h := mul_le_mul_of_nonneg_left hu.1 hs.le
+        rwa [mul_div_cancel₀ 6 hs.ne'] at h
+      have hsu_sq : Q * u ^ 2 = (s * u) ^ 2 := by rw [mul_pow, hs_sq]
+      refine le_trans (hGtail u hu) (Real.exp_le_exp.mpr ?_)
+      have hquad : 6 * (s * u) ≤ (s * u) ^ 2 := by nlinarith
+      nlinarith
+    have hnorm_tail : ‖∫ u in (6 / s)..U₁, G u‖ ≤
+        Real.exp (-((282 / 100 : ℝ) * s) * (6 / s)) / ((282 / 100 : ℝ) * s) := by
+      calc
+        ‖∫ u in (6 / s)..U₁, G u‖ ≤ ∫ u in (6 / s)..U₁, ‖G u‖ :=
+          intervalIntegral.norm_integral_le_integral_norm hU₁
+        _ ≤ ∫ u in (6 / s)..U₁, Real.exp (-((282 / 100 : ℝ) * s) * u) :=
+          intervalIntegral.integral_mono_on hU₁ hG_int2.norm
+            (by
+              have : (fun u : ℝ => Real.exp (-((282 / 100 : ℝ) * s) * u)) =
+                  fun u : ℝ => Real.exp (-(282 / 100 : ℝ) * s * u) := by ext u; ring_nf
+              rw [this]
+              exact hdom_cont.intervalIntegrable (6 / s) U₁) hpt
+        _ ≤ ∫ u in Set.Ioi (6 / s), Real.exp (-((282 / 100 : ℝ) * s) * u) := by
+          rw [intervalIntegral.integral_of_le hU₁]
+          exact MeasureTheory.setIntegral_mono_set hdom_Ioi
+            (Filter.Eventually.of_forall (fun u => (Real.exp_pos _).le))
+            (Filter.Eventually.of_forall (fun u hu => hu.1))
+        _ = Real.exp (-((282 / 100 : ℝ) * s) * (6 / s)) / ((282 / 100 : ℝ) * s) :=
+          integral_Ioi_exp_neg_mul_tail hc (6 / s)
+    have hsimp_tail : s * (Real.exp (-((282 / 100 : ℝ) * s) * (6 / s)) / ((282 / 100 : ℝ) * s)) =
+        Real.exp (-(1692 / 100 : ℝ)) / (282 / 100 : ℝ) := by
+      have harg : -((282 / 100 : ℝ) * s) * (6 / s) = -(1692 / 100 : ℝ) := by
+        field_simp [hs.ne']
+        ring
+      rw [harg]
+      field_simp [hs.ne']
+    have hexp16 : (35000 : ℝ) ≤ Real.exp (1692 / 100 : ℝ) := by
+      have hsum := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 16) 7
+      norm_num [Finset.sum_range_succ, Nat.factorial] at hsum
+      have hmono : Real.exp (16 : ℝ) ≤ Real.exp (1692 / 100 : ℝ) :=
+        Real.exp_le_exp.mpr (by norm_num)
+      linarith
+    have hnum_tail : Real.exp (-(1692 / 100 : ℝ)) / (282 / 100 : ℝ) ≤ (2 / 100000 : ℝ) := by
+      rw [Real.exp_neg, div_le_iff₀ (by norm_num : (0 : ℝ) < 282 / 100)]
+      have hinv : (Real.exp (1692 / 100 : ℝ))⁻¹ ≤ (35000 : ℝ)⁻¹ :=
+        inv_anti₀ (by norm_num) hexp16
+      linarith
+    have hmul_s := mul_le_mul_of_nonneg_left hnorm_tail hs.le
+    rw [hsimp_tail] at hmul_s
+    linarith
+  -- Combine via triangle inequality
+  have hG1_eq : (∫ u in (0 : ℝ)..(6 / s), G u) =
+      (∫ u in (0 : ℝ)..(6 / s), G₀ u) + (∫ u in (0 : ℝ)..(6 / s), (G u - G₀ u)) := by
+    rw [← intervalIntegral.integral_add (hG₀_cont.intervalIntegrable 0 (6 / s)) hdiff_int]
+    refine intervalIntegral.integral_congr fun u _ => ?_
+    ring
+  have htot_eq : (s : ℂ) * (∫ u in (0 : ℝ)..U₁, G u) =
+      (∫ y in (0 : ℝ)..6, Complex.exp (-z * (y : ℂ) - γ * (y : ℂ) ^ 2 / 2)) +
+        ((s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), (G u - G₀ u)) +
+          (s : ℂ) * (∫ u in (6 / s)..U₁, G u)) := by
+    rw [← hsplit, hG1_eq, mul_add, mul_add, hcov]
+    ring
+  have hnorm_tot : ‖(s : ℂ) * (∫ u in (0 : ℝ)..U₁, G u)‖ = s * ‖∫ u in (0 : ℝ)..U₁, G u‖ := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hs.le]
+  have htri : ‖∫ y in (0 : ℝ)..6, Complex.exp (-z * (y : ℂ) - γ * (y : ℂ) ^ 2 / 2)‖ ≤
+      ‖(s : ℂ) * (∫ u in (0 : ℝ)..U₁, G u)‖ +
+        ‖(s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), (G u - G₀ u)) +
+          (s : ℂ) * (∫ u in (6 / s)..U₁, G u)‖ := by
+    have hsub : (∫ y in (0 : ℝ)..6, Complex.exp (-z * (y : ℂ) - γ * (y : ℂ) ^ 2 / 2)) =
+        (s : ℂ) * (∫ u in (0 : ℝ)..U₁, G u) -
+          ((s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), (G u - G₀ u)) +
+            (s : ℂ) * (∫ u in (6 / s)..U₁, G u)) := by
+      rw [htot_eq]; ring
+    rw [hsub]
+    exact norm_sub_le _ _
+  have herr_sum : ‖(s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), (G u - G₀ u)) +
+      (s : ℂ) * (∫ u in (6 / s)..U₁, G u)‖ ≤ (2 / 1000000 : ℝ) + (2 / 100000 : ℝ) := by
+    refine le_trans (norm_add_le _ _) ?_
+    rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hs.le]
+    linarith
+  linarith
+
+#print axioms large_offset_exponent_bound
+#print axioms large_offset_tail_integral_bound
+#print axioms small_scale_branch1_large_A
+#print axioms small_scale_branch2_large_z
+#print axioms small_scale_branch2_large_z_numeric
+#print axioms small_scale_branch3_bounded_z
+
 end BorceaP1

@@ -12,7 +12,7 @@
 
 ## Formalized scope
 
-The supplied Lean 4.36.0 package is Init-only and contains 9 Lean files, 3,399 lines, and 76 theorem/lemma declarations. AxiomAudit probes 36 main declarations.
+The supplied Lean 4.36.0 package is Init-only and contains 9 Lean files, 3,399 lines, and 76 theorem/lemma declarations. AxiomAudit probes 37 main declarations.
 
 - Raw force-balance equations and the PST kite-curve polynomial identity.
 - Reflection symmetry identities for R8, the augmented Hessian block decomposition, W+/W− orthogonality, and exact determinant/reduced-block identities.

@@ -50,7 +50,7 @@ jobs:
           import pathlib
           text = pathlib.Path('lean-axioms.txt').read_text()
           lines = [line for line in text.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(lines) == 36, f'Expected 36 audited declarations, got {len(lines)}'
+          assert len(lines) == 37, f'Expected 37 audited declarations, got {len(lines)}'
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for line in lines:
               if 'depends on axioms:' not in line:

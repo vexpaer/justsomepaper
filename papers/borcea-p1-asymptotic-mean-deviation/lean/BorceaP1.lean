@@ -10699,6 +10699,9 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 : ℝ) ^ 3400 �
 /-! ### Section 2: Unconditional Malamud–Pereira L¹ Majorization (Lemma 2.1(a))
     Via unitary compression characteristic polynomial and unitary Schur triangularization. -/
 
+section MalamudPereira
+open scoped Matrix
+
 /-- Extend any unit vector `v : Fin (m + 1) → ℂ` to a unitary matrix with `v` as column `idx`. -/
 private theorem exists_unitary_with_col {m : ℕ} (idx : Fin (m + 1)) (v : Fin (m + 1) → ℂ)
     (hv : ∑ j : Fin (m + 1), ‖v j‖ ^ 2 = 1) :
@@ -10743,16 +10746,16 @@ private theorem charpoly_eval_eq_det {m : ℕ} (M : Matrix (Fin m) (Fin m) ℂ) 
   ext i j
   by_cases h : i = j
   · subst h
-    simp [Matrix.charmatrix, Matrix.diagonal_apply]
-  · simp [Matrix.charmatrix, Matrix.diagonal_apply, h]
+    simp [Matrix.charmatrix]
+  · simp [Matrix.charmatrix, h]
 
 /-- Every `(m + 1) × (m + 1)` complex matrix admits a unit eigenvector. -/
 private theorem exists_unit_eigenvector {m : ℕ} (M : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) :
     ∃ (μ : ℂ) (v : Fin (m + 1) → ℂ),
       (∑ j : Fin (m + 1), ‖v j‖ ^ 2 = 1) ∧ M *ᵥ v = μ • v := by
   have hdeg : M.charpoly.degree ≠ 0 := by
-    rw [Matrix.charpoly_degree_eq_dim]
-    simp
+    rw [Matrix.charpoly_degree_eq_dim, Fintype.card_fin]
+    exact WithBot.coe_ne_zero.mpr (Nat.succ_ne_zero m)
   obtain ⟨μ, hμ⟩ := IsAlgClosed.exists_root M.charpoly hdeg
   have hdet : (μ • (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) - M).det = 0 := by
     rw [← charpoly_eval_eq_det]
@@ -10868,9 +10871,9 @@ private theorem upper_triangular_charpoly {m : ℕ} (T : Matrix (Fin m) (Fin m) 
   have hbt : (Matrix.charmatrix T).BlockTriangular id := by
     intro i j hij
     have hne : i ≠ j := ne_of_gt hij
-    simp [Matrix.charmatrix, Matrix.diagonal_apply, hne, hT i j hij]
+    simp [Matrix.charmatrix, hne, hT i j hij]
   change (Matrix.charmatrix T).det = _
-  rw [Matrix.det_of_upperTriangular hbt]
+  rw [Matrix.det_of_isUpperTriangular hbt]
   refine Finset.prod_congr rfl fun k _ => ?_
   simp [Matrix.charmatrix]
 
@@ -11034,7 +11037,8 @@ theorem malamud_pereira_l1_majorization {m : ℕ} (z : Fin (m + 1) → ℂ) (ζ 
       rw [Complex.norm_real, Real.norm_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)),
         inv_pow, Real.sq_sqrt hm1_pos.le]
     simp_rw [hterm]
-    simp [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ (ne_of_gt hm1_pos)]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    exact mul_inv_cancel₀ (ne_of_gt hm1_pos)
   obtain ⟨U, hU1, hU2, hUlast⟩ := exists_unitary_with_col (Fin.last m) e_vec he_norm
   let A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Uᴴ * Matrix.diagonal z * U
   let C : Matrix (Fin m) (Fin m) ℂ := A.submatrix Fin.castSucc Fin.castSucc
@@ -11198,6 +11202,8 @@ theorem median_norm_le_one {n : ℕ} (hn : 0 < n) (z : Fin n → ℂ) (b : ℂ)
       _ = ∑ j : Fin n, ‖z j - b‖ := Finset.sum_congr rfl fun j _ => norm_sub_rev b (z j)
       _ = (n : ℝ) := hsum
   nlinarith
+
+end MalamudPereira
 
 #print axioms matrix_unitary_schur
 #print axioms compression_charpoly

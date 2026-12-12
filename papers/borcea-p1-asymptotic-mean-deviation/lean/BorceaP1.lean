@@ -7620,7 +7620,7 @@ theorem small_scale_branch3_bounded_z {G E : ℝ → ℂ} {p γ : ℂ} {Q U₁ :
       (f := G₀) (a := (0 : ℝ)) (b := 6) hs.ne'
     rw [zero_div] at hcomp
     have hsmul : s • (∫ u in (0 : ℝ)..(6 / s), G₀ u) =
-        (s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), G₀ u) := Complex.real_smul s _
+        (s : ℂ) * (∫ u in (0 : ℝ)..(6 / s), G₀ u) := Complex.real_smul
     rw [← hsmul, ← hcomp]
     refine intervalIntegral.integral_congr fun y _ => ?_
     dsimp [G₀, z]

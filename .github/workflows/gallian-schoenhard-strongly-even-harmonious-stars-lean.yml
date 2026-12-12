@@ -34,7 +34,7 @@ jobs:
       - name: Install LaTeX and compile manuscript
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-latex-recommended poppler-utils
+          sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended poppler-utils
           cd papers/gallian-schoenhard-strongly-even-harmonious-stars
           mkdir -p build release-assets
           pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build gallian_schoenhard_star_forests.tex

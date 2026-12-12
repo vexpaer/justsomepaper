@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "261 graded entries; 10 Pending. 271 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
+  "assessment_note": "273 graded entries; 1 Pending. 274 projects represented in ratings.json. MO 475014 remains Pending pending proof-scope repair.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -20,11 +20,11 @@
   "counts": {
     "O": 23,
     "E": 4,
-    "A": 20,
-    "P": 150,
-    "D": 53,
+    "A": 24,
+    "P": 157,
+    "D": 54,
     "T": 11,
-    "Pending": 10
+    "Pending": 1
   },
   "projects": {
     "papers/exterior-robin-second-eigenvalue-perimeter": {
@@ -43,24 +43,30 @@
       "note": "Provisional first complete purely analytic, zero-computer-aid proof of Krejčiřík–Lotoreichik Conjecture 1.2(b) (Calc. Var. Partial Differ. Equ. 63 (2024), 223, arXiv:2307.14286; listed open in arXiv:2610.34320 Oct 2026 and arXiv:2611.28827 M17) for all centrally symmetric convex planar domains and all alpha in R (strict for non-disks when alpha < -1/R), plus all centrally symmetric simply connected Lipschitz domains without convexity in the near-critical regime alpha in [alpha_0/R, 0) (alpha_0 ~ -1.240976, giving alpha_*(Omega^c) >= -2pi/L). Combines exterior Riemann map + Carleman H^1 inequality (k in (0, 9/20]) with a new non-perturbative second-antiderivative exponential amplitude A(s)=exp(gamma*Psi(s)) in parallel coordinates (k >= 2/5), certified by exact rational Riccati and polynomial certificates. Not Lean-formalized (未形式化)."
     },
     "papers/erdos-949-pair-conditioned": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 18,
+        "originality": 16,
+        "importance": 12,
+        "reach": 9,
+        "history_attention": 5,
+        "method_innovation": 4
       },
-      "basis": "Newly indexed conditional criterion on Erdős Problem 949; the unrestricted ZFC question remains open. No six-component O.W.L. assessment has been performed.",
+      "total": 64,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 18: specialist singular-cardinal combinatorics and set-theoretic control of midpoint defects. Originality 16: a new scoped finite-rational-scale pair-difference criterion, while crediting the prior regular-cardinal and singular-case work of Dominik-O22. Importance 12: a substantive conditional advance on Erdős Problem 949, but the unrestricted ZFC problem remains open. Reach 9: applies to rational vector spaces of singular cardinality under the stated partition-style hypothesis. History 5: established open problem with recent public work. Method 4: single-centre averaging and a finite dilation obstruction. The proof has not received independent expert review or Lean/kernel verification.",
       "evidence": [
         "https://www.erdosproblems.com/949",
         "https://github.com/Dominik-O22/erdos949-regular/blob/main/docs/zfc.md",
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-949-pair-conditioned"
       ],
       "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending; scoped conditional mathematical result, no Lean formalization."
+      "assessment_scope": "Conditional mathematical advance only; no unrestricted resolution of Erdős Problem 949 and no Lean formalization. Mathematical priority remains provisional."
     },
     "papers/hilbert-schmidt-entanglement-locc-monotonicity": {
       "grade": "O",
@@ -7134,57 +7140,75 @@
       "assessment_scope": "Provisional six-component assessment based on project README and its recorded priority and verification evidence; no independent proof audit, Lean replay, or global priority certification."
     },
     "papers/mo232243-double-koszul-dual": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 15,
+        "originality": 18,
+        "importance": 12,
+        "reach": 11,
+        "history_attention": 5,
+        "method_innovation": 3
       },
-      "basis": "Newly indexed on 2026-12-11. Mathematical and Lean priority are both provisional; no six-component O.W.L. assessment has been performed.",
+      "total": 64,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 15: requires a careful double-cobar and filtered spectral-sequence calculation. Originality 18: identifies the outer double-cobar filtration with powers of the augmentation ideal, F^p A = m^p, in the stated class. Importance 12: directly answers a long-standing MathOverflow question in Koszul duality. Reach 11: applies to graded connected locally finite associative algebras. History 5: established question with relevant classical bar/cobar and double-duality literature. Method 3: explicit diagonal/subdiagonal filtered calculation. Lean formalizes the core H^0/filtration identity; spectral-sequence convergence and the degree-one-generation corollary remain manuscript-only.",
       "evidence": [
         "https://mathoverflow.net/questions/232243/associated-graded-of-double-koszul-dual",
         "https://arxiv.org/abs/0710.5492",
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo232243-double-koszul-dual"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Provisional first explicit mathematical identification; Lean coverage is partial and does not include the full spectral-sequence construction or strong-convergence proof."
     },
     "papers/nicholas-somasundaram-vilfred-knn2-antimagic": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "A",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 7,
+        "method_innovation": 4
       },
-      "basis": "Newly indexed on 2026-12-11. The proof and Lean priority claims are provisional; no six-component O.W.L. assessment has been performed.",
+      "total": 65,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 16: an infinite-family combinatorial construction with a nontrivial induction invariant. Originality 18: gives a general proof of the Nicholas–Somasundaram–Vilfred conjecture for every odd n >= 3, crediting the previously known n=3 and n=5 cases. Importance 10: resolves a documented specialist graph-labeling conjecture. Reach 10: covers an infinite family of complete bipartite graphs. History 7: the conjecture dates to 2004 and appears in later graph-labeling references. Method 4: centrosymmetric bordering induction with a zero-centred shifted-bijection invariant. The supplied Lean project reports a complete Init-only proof; CI and finite Python checks are supporting reproducibility evidence.",
       "evidence": [
         "https://combinatorialpress.com/article/ars/Volume%20070/volume-70-paper-19.pdf",
         "https://doi.org/10.1007/978-3-030-24582-5_5",
         "https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS6/pdf/0#page=251"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Complete odd-n mathematical theorem and reported end-to-end Lean formalization; proof and Lean priority remain provisional."
     },
     "formalizations/liu-zhang-mk3-harmonious": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "D",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 12,
+        "originality": 10,
+        "importance": 7,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 2
       },
-      "basis": "Newly indexed on 2026-12-11. The complete mathematical characterization is prior (Liu–Zhang 1993 odd case; Żak 2009 even case). Lean priority is provisional; repository CI passed build and axiom audit. No six-component O.W.L. assessment has been performed.",
+      "total": 42,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 12: formalizes an infinite family of graph-labeling statements with explicit graph and labeling semantics. Originality 10: the mathematical characterization is prior to Liu–Zhang (1993) and Żak (2009); credit is limited to the equivalent Lean formalization. Importance 7: a useful specialist formalization, not a new mathematical resolution. Reach 8: reusable representation of harmonious labeling for disjoint unions of triangles. History 3: prior mathematical result with a limited formalization-priority claim. Method 2: standard Lean formalization techniques. Repository CI reports a successful build and axiom audit.",
       "evidence": [
         "https://combinatorialpress.com/article/ars/Volume%20036/volume-36-paper-34.pdf",
         "https://doi.org/10.1016/j.disc.2009.05.010",
@@ -7193,21 +7217,27 @@
         "https://github.com/vexpaer/justsomepaper/actions/runs/48706739386",
         "https://github.com/vexpaer/justsomepaper/releases/tag/liu-zhang-mk3-harmonious-v1.0.0"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Lean-only contribution; the mathematics is prior. Provisional first equivalent formalization, with repository CI and axiom audit reported as passed."
     },
     "papers/javaid-2013-chordal-ring-antimagic": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "A",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 7,
+        "method_innovation": 4
       },
-      "basis": "Newly indexed on 2026-12-11. Gallian's 27th edition (2024), §6.2, explicitly records the general (a,d)-antimagic statement as a conjecture. The 29th edition (2026) instead records a distinct super vertex-magic-total conjecture for the same graph family. Searches of public literature and GitHub found no intervening general proof or public Lean formalization. Mathematical and Lean priority are provisional; no six-component O.W.L. assessment has been performed.",
+      "total": 65,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 16: requires a general arithmetic construction across the admissible chordal-ring parameters. Originality 18: supplies a general proof for n=4m >= 8 and odd 3 <= Delta <= n-3, with the vertex weights forming the claimed interval. Importance 10: resolves a documented specialist antimagic-labeling conjecture. Reach 10: covers an infinite two-parameter family. History 7: the conjecture is recorded in the 2024 survey; the distinct 2026 conjecture is not conflated with it. Method 4: uniform labeling construction. The supplied Init-only Lean project reports a full build and the manuscript includes independent finite checks.",
       "evidence": [
         "https://www.combinatorics.org/files/Surveys/ds6/ds6v20-2017.pdf#page=187",
         "https://www.combinatorics.org/files/Surveys/ds6/ds6v27-2024.pdf#page=237",
@@ -7217,21 +7247,27 @@
         "https://drive.google.com/file/d/1yQryoR8h7nrifer29B_FIbgpMj6AU49W/view",
         "https://docs.google.com/document/d/1tJyIgE-l6Hmjv9PA4SCCZkVqmDqLbwu6M3eLGzv_7AA/edit"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "General mathematical theorem on the stated parameter range with reported end-to-end Lean formalization; mathematical and Lean priority are provisional."
     },
     "papers/mo434128-derived-2adic-sl2": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "A",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 17,
+        "originality": 18,
+        "importance": 11,
+        "reach": 10,
+        "history_attention": 5,
+        "method_innovation": 4
       },
-      "basis": "Newly indexed on 2026-12-11. The MathOverflow detail page has no posted answer; targeted literature and exact GitHub code searches found no equivalent. Mathematical and Lean priority are provisional; no six-component O.W.L. assessment has been performed.",
+      "total": 65,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 17: classifies derived subgroups of 2-adic principal congruence subgroups, including the exceptional first level. Originality 18: gives the all-r classification and unified subgroup characterization for the unanswered MathOverflow question. Importance 11: a substantial specialist result in p-adic group theory. Reach 10: applies uniformly to every principal congruence level. History 5: a public question with targeted prior-work searches. Method 4: explicit congruence conditions and subgroup characterization. Lean formalizes the core subgroup equivalences; indices and abelianization structures remain manuscript-level.",
       "evidence": [
         "https://mathoverflow.net/questions/434128/derived-subgroups-of-2-adic-congruence-subgroups-of-mathrmsl-2",
         "https://mathoverflow.net/questions/434458/generators-of-of-p-adic-congruence-subgroups-of-operatornamesl-2",
@@ -7241,8 +7277,8 @@
         "https://github.com/vexpaer/justsomepaper/actions/workflows/mo434128-derived-2adic-sl2.yml",
         "https://github.com/vexpaer/justsomepaper/releases/tag/mo434128-derived-2adic-sl2-v1.0.0"
       ],
-      "assessment_date": "2026-12-11",
-      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Provisional first complete mathematical classification for all r >= 1; Lean verifies the subgroup characterization but not the index and abelianization results."
     },
     "papers/tang-zhang-lambda1-asymptotic": {
       "grade": "O",
@@ -7276,17 +7312,23 @@
       "assessment_scope": "Purely analytic asymptotic proof for all n >= N_0 (plus endpoints a in {0, 1} and 2 <= n <= 5); finite degrees 6 <= n < N_0 remain open for lambda in [1, 2). Not formalized in Lean 4 (未形式化); standalone Python/SymPy audit passes 7/7."
     },
     "formalizations/mo266447-azumaya-derived-pushforward": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "mathematical_novelty": null,
-        "technical_depth": null,
-        "formalization_completeness": null,
-        "reproducibility": null,
-        "research_impact": null,
-        "presentation_quality": null
+        "mathematical_novelty": 11,
+        "technical_depth": 14,
+        "formalization_completeness": 9,
+        "reproducibility": 3,
+        "research_impact": 8,
+        "presentation_quality": 3
       },
-      "basis": "Mathematical priority is not first: Elagin–Lunts (2020), Proposition 2.19, and Karmazyn–Kuznetsov–Shinder (2019), §4.4, predate the manuscript's principal perfectness claims; the separability direct-summand argument is also prior. Lean priority is provisional for the exact Init-only generic separability-retract/matrix/dual-number package; it is not a formalization of the full manuscript.",
+      "total": 48,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Mathematical novelty 11: the principal perfectness and separability-retract arguments have prior literature, so no new-mathematics credit is assigned. Technical depth 14: the Init-only package captures a nontrivial generic separability-retract, matrix, and dual-number core. Formalization completeness 9: the artifact is explicitly scoped and does not formalize the full derived-category/geometric manuscript. Reproducibility 3: a published Lean artifact and CI/release workflow are available. Research impact 8: useful as a formalization of a specialist categorical-algebra argument. Presentation quality 3: the scope and prior-work boundary are documented.",
       "evidence": [
         "https://mathoverflow.net/questions/266447/restriction-of-scalars-from-an-azumaya-algebra-and-preservation-of-perfect-compact-objects-of-the-derived-categories",
         "https://arxiv.org/abs/1901.09461",
@@ -7296,20 +7338,26 @@
         "https://github.com/search?q=MO266447&type=code"
       ],
       "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending — no six-dimension O.W.L. score assigned; Lean priority is provisional and the formalization is explicitly scope-limited."
+      "assessment_scope": "Lean-only, scope-limited formalization of the separability-retract/matrix/dual-number package; principal mathematical results are prior and the full manuscript is not formalized."
     },
     "papers/vlbm-hyperbolicity-entropy": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 15,
+        "originality": 17,
+        "importance": 11,
+        "reach": 10,
+        "history_attention": 4,
+        "method_innovation": 4
       },
-      "basis": "Newly indexed on 2026-12-12. Mathematical priority is provisional for the equilibrium forward-implication result and the D1Q2/D1Q3 one-dimensional counterexamples; D2Q3/D2Q4 are prior. Lean priority is provisional only for a partial component-level formalization; no end-to-end Lean verification claim. No six-component O.W.L. assessment has been performed.",
+      "total": 61,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 15: combines kinetic entropy conditions, symmetrizers, and discriminant analysis. Originality 17: gives the equilibrium forward implication and D1Q2/D1Q3 counterexamples, while crediting prior D2Q3/D2Q4 classifications. Importance 11: addresses a specific structural conjecture in lattice Boltzmann analysis. Reach 10: the result covers multiple lattice models and an equilibrium implication. History 4: related 2024 and 2025 literature provides context. Method 4: exact discriminant/SOS certificates and non-diagonal SPD witnesses. Lean formalization is component-level and omits the general matrix/spectral bridge.",
       "evidence": [
         "https://arxiv.org/abs/2402.09813",
         "https://doi.org/10.1051/proc/202477046",
@@ -7318,7 +7366,7 @@
         "https://github.com/vexpaer/justsomepaper/actions/workflows/vlbm-hyperbolicity-entropy.yml"
       ],
       "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+      "assessment_scope": "Provisional first scoped mathematical results; Lean is partial and must not be described as end-to-end verified."
     },
     "papers/mo475014-affine-isotropic-poset": {
       "grade": null,
@@ -7340,20 +7388,26 @@
         "https://github.com/vexpaer/justsomepaper/actions/workflows/mo475014-affine-isotropic-poset-lean.yml"
       ],
       "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending; no six-dimension O.W.L. assessment."
+      "assessment_scope": "Pending: retain until the general cyclic-subgroup theorem and the n=2 Loewy/endomorphism-ring claims are either proved and supported by the artifact or removed from the manuscript."
     },
     "papers/mo370016-arbitrary-triangle-morphisms": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 15,
+        "originality": 17,
+        "importance": 10,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 4
       },
-      "basis": "Newly indexed on 2026-12-12. Mathematical priority is provisional first for the arbitrary-triangle-morphism counterexample and obstruction classification; Lean priority is provisional first for a partial formalization of the explicit counterexample invariants. No six-component O.W.L. assessment has been performed.",
+      "total": 59,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 15: requires derived-category and triangulated-category analysis beyond the canonical cone construction. Originality 17: supplies injective-f,g counterexamples for arbitrary triangle-compatible h and an explicit ambiguity/Ext^1 obstruction description. Importance 10: answers a focused MathOverflow question with a sharper structural classification. Reach 9: applies to two-term complexes over general rings under the stated setup. History 4: related cone non-functoriality discussions are credited. Method 4: quotient description of the ambiguity group and an Ext^1 embedding. Lean formalizes selected explicit invariants and counterexample components, not the full D(R) classification or Ext^1 bridge.",
       "evidence": [
         "https://mathoverflow.net/questions/370016/cone-of-a-morphism-of-complexes-that-are-concentrated-in-degree-0-and-1",
         "https://github.com/lefttosolve2/open-math-agents/blob/6c868106179bd61705ef1bdeb23e9090e268a4a0/statements/mo-370016.lean",
@@ -7361,7 +7415,90 @@
         "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo370016-arbitrary-triangle-morphisms"
       ],
       "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending; no six-component O.W.L. assessment."
+      "assessment_scope": "Provisional first scoped mathematical counterexample/classification; Lean is partial and does not formalize the full derived-category argument."
+    },
+    "papers/mo50236-dg-bounded-cohomology": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 15,
+        "importance": 10,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 55,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 14: constructs and verifies an acyclic DG-submodule in a mixed-sign setting. Originality 15: the retained degree-one square-zero truncation theorem is scoped and prior one-sided truncations are credited; removed converse and degree-two claims receive no credit. Importance 10: a substantive partial answer to a long-standing DG-module question. Reach 9: applies to bounded-above modules under the stated DG-algebra hypotheses. History 4: related nonpositive and connected-DG truncation constructions are documented. Method 3: explicit K_p truncation. Lean verifies the core under an abstract interface that omits some conventional DG-algebra axioms.",
+      "evidence": [
+        "https://mathoverflow.net/questions/50236/for-which-dg-algebras-is-a-dg-module-with-bounded-cohomology-quasi-isomorphic-to",
+        "https://arxiv.org/abs/1312.6411",
+        "https://doi.org/10.1080/00927870802110870",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo50236-dg-bounded-cohomology",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/mo50236-dg-bounded-cohomology-lean.yml"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Scoped mixed-sign degree-one square-zero truncation theorem only; not a general solution to MO 50236. Lean interface does not encode the full conventional DG-algebra/module axiom bridge."
+    },
+    "papers/erickson-odd-zm-cordial": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 14,
+        "originality": 16,
+        "importance": 10,
+        "reach": 9,
+        "history_attention": 5,
+        "method_innovation": 3
+      },
+      "total": 57,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 14: uniform constructions and finite exceptional cases across all odd moduli. Originality 16: completes the odd-modulus branch of Erickson et al.'s conjecture while crediting prior divisibility, small-modulus, and congruence-class results. Importance 10: a substantial branch of a published graph-labeling conjecture. Reach 9: covers all friendship graphs and odd cyclic groups. History 5: the original conjecture and later survey coverage establish a documented research context. Method 3: two uniform closed-form construction families with finite witnesses. Lean reports a complete Init-only formalization and CI audit; the even-modulus branch remains open.",
+      "evidence": [
+        "https://arxiv.org/abs/2211.10044",
+        "https://doi.org/10.1016/j.disc.2023.113488",
+        "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/erickson-odd-zm-cordial",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/erickson-odd-zm-cordial-lean.yml"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Complete odd-modulus branch only; the even-modulus branch remains open. Provisional mathematical and Lean priority; reported end-to-end Lean build and axiom audit."
+    },
+    "papers/somashekara-veena-pentagonal-sum-cycles": {
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 11,
+        "reach": 10,
+        "history_attention": 7,
+        "method_innovation": 4
+      },
+      "total": 66,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Difficulty 16: proves both global obstructions and constructions across six residue classes. Originality 18: gives an iff classification of exactly which cycles admit pentagonal sum labelings, resolving the cycle case recorded as open in Gallian's 2025 survey. Importance 11: a complete resolution of a documented specialist graph-labeling problem. Reach 10: classifies the entire cycle family. History 7: the question dates to the 2012 introduction and remained in the 2025 survey. Method 4: universal block construction with finite witnesses and parity/subset-sum obstructions. Lean formalizes the all-n iff theorem; the corrected survey citation and block-gap erratum are included in the release.",
+      "evidence": [
+        "https://doi.org/10.37236/27",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/somashekara-veena-pentagonal-sum-cycles",
+        "https://github.com/vexpaer/justsomepaper/releases/tag/pentagonal-sum-cycles-v1.0.0",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/pentagonal-sum-cycles-lean.yml"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Complete classification for cycle graphs and reported end-to-end Lean theorem; the priority claim is provisional and does not extend to general graphs."
     }
   }
 }

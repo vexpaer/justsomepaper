@@ -10696,4 +10696,512 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 : ℝ) ^ 3400 �
 #print axioms thm_large_small_scale_closure
 #print axioms thm_large_finite_cluster_closure
 
+/-! ### Section 2: Unconditional Malamud–Pereira L¹ Majorization (Lemma 2.1(a))
+    Via unitary compression characteristic polynomial and unitary Schur triangularization. -/
+
+/-- Extend any unit vector `v : Fin (m + 1) → ℂ` to a unitary matrix with `v` as column `idx`. -/
+private theorem exists_unitary_with_col {m : ℕ} (idx : Fin (m + 1)) (v : Fin (m + 1) → ℂ)
+    (hv : ∑ j : Fin (m + 1), ‖v j‖ ^ 2 = 1) :
+    ∃ U : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ,
+      Uᴴ * U = 1 ∧ U * Uᴴ = 1 ∧ ∀ j : Fin (m + 1), U j idx = v j := by
+  let v_e : EuclideanSpace ℂ (Fin (m + 1)) := WithLp.toLp 2 v
+  have hnorm_sq : ‖v_e‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.norm_sq_eq]
+    simpa [v_e] using hv
+  have hinner : @inner ℂ _ _ v_e v_e = 1 := by
+    rw [inner_self_eq_norm_sq_to_K, hnorm_sq]
+    norm_num
+  let I : Set (Fin (m + 1)) := {idx}
+  let u : Fin (m + 1) → EuclideanSpace ℂ (Fin (m + 1)) := fun _ => v_e
+  have hu : Orthonormal ℂ (I.domRestrict u) := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    have hi : i.1 = idx := i.2
+    have hj : j.1 = idx := j.2
+    have hij : i = j := Subtype.ext (hi.trans hj.symm)
+    subst hij
+    simpa [u] using hinner
+  obtain ⟨B, hB⟩ := hu.exists_orthonormalBasis_extension_of_card_eq
+    (by simp : Module.finrank ℂ (EuclideanSpace ℂ (Fin (m + 1))) = Fintype.card (Fin (m + 1)))
+  let U : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ :=
+    (EuclideanSpace.basisFun (Fin (m + 1)) ℂ).toBasis.toMatrix B
+  refine ⟨U, ?_, ?_, ?_⟩
+  · exact (EuclideanSpace.basisFun (Fin (m + 1)) ℂ).toMatrix_orthonormalBasis_conjTranspose_mul_self B
+  · exact (EuclideanSpace.basisFun (Fin (m + 1)) ℂ).toMatrix_orthonormalBasis_self_mul_conjTranspose B
+  · intro j
+    have hBidx : B idx = v_e := hB idx rfl
+    change ((EuclideanSpace.basisFun (Fin (m + 1)) ℂ).toBasis.repr (B idx)) j = v j
+    rw [hBidx]
+    simp [EuclideanSpace.basisFun_repr, v_e]
+
+/-- Evaluating the characteristic polynomial of a complex matrix at `μ` yields `det (μ • 1 - M)`. -/
+private theorem charpoly_eval_eq_det {m : ℕ} (M : Matrix (Fin m) (Fin m) ℂ) (μ : ℂ) :
+    M.charpoly.eval μ = (μ • (1 : Matrix (Fin m) (Fin m) ℂ) - M).det := by
+  change (Polynomial.evalRingHom μ) (Matrix.charmatrix M).det = _
+  rw [RingHom.map_det]
+  congr 1
+  ext i j
+  by_cases h : i = j
+  · subst h
+    simp [Matrix.charmatrix, Matrix.diagonal_apply]
+  · simp [Matrix.charmatrix, Matrix.diagonal_apply, h]
+
+/-- Every `(m + 1) × (m + 1)` complex matrix admits a unit eigenvector. -/
+private theorem exists_unit_eigenvector {m : ℕ} (M : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) :
+    ∃ (μ : ℂ) (v : Fin (m + 1) → ℂ),
+      (∑ j : Fin (m + 1), ‖v j‖ ^ 2 = 1) ∧ M *ᵥ v = μ • v := by
+  have hdeg : M.charpoly.degree ≠ 0 := by
+    rw [Matrix.charpoly_degree_eq_dim]
+    simp
+  obtain ⟨μ, hμ⟩ := IsAlgClosed.exists_root M.charpoly hdeg
+  have hdet : (μ • (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) - M).det = 0 := by
+    rw [← charpoly_eval_eq_det]
+    exact hμ
+  obtain ⟨w, hw_ne, hw_mul⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+  have hMw : M *ᵥ w = μ • w := by
+    rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, sub_eq_zero] at hw_mul
+    exact hw_mul.symm
+  have hS_pos : 0 < ∑ j : Fin (m + 1), ‖w j‖ ^ 2 := by
+    have hex : ∃ j : Fin (m + 1), w j ≠ 0 := by
+      by_contra h
+      push_neg at h
+      exact hw_ne (funext h)
+    obtain ⟨j₀, hj₀⟩ := hex
+    exact Finset.sum_pos' (fun j _ => sq_nonneg _) ⟨j₀, Finset.mem_univ j₀, by positivity⟩
+  let s : ℝ := Real.sqrt (∑ j : Fin (m + 1), ‖w j‖ ^ 2)
+  have hs_pos : 0 < s := Real.sqrt_pos.mpr hS_pos
+  let v : Fin (m + 1) → ℂ := ((s⁻¹ : ℝ) : ℂ) • w
+  refine ⟨μ, v, ?_, ?_⟩
+  · have hterm : ∀ j : Fin (m + 1), ‖v j‖ ^ 2 = (s ^ 2)⁻¹ * ‖w j‖ ^ 2 := by
+      intro j
+      dsimp [v]
+      rw [Pi.smul_apply, smul_eq_mul, norm_mul, Complex.norm_real,
+        Real.norm_of_nonneg (inv_nonneg.mpr hs_pos.le), mul_pow, inv_pow]
+    simp_rw [hterm, ← Finset.mul_sum]
+    have hs2 : s ^ 2 = ∑ j : Fin (m + 1), ‖w j‖ ^ 2 := Real.sq_sqrt hS_pos.le
+    rw [hs2, inv_mul_cancel₀ (ne_of_gt hS_pos)]
+  · dsimp [v]
+    rw [Matrix.mulVec_smul, hMw, smul_comm]
+
+/-- Unitary Schur triangularization for complex square matrices. -/
+theorem matrix_unitary_schur :
+    ∀ (m : ℕ) (M : Matrix (Fin m) (Fin m) ℂ),
+      ∃ Q : Matrix (Fin m) (Fin m) ℂ,
+        Qᴴ * Q = 1 ∧ Q * Qᴴ = 1 ∧
+          ∀ i j : Fin m, j < i → (Qᴴ * M * Q) i j = 0
+  | 0, _ => ⟨1, by simp, by simp, fun i => Fin.elim0 i⟩
+  | m + 1, M => by
+    obtain ⟨μ, v, hv, hMv⟩ := exists_unit_eigenvector M
+    obtain ⟨Q₁, hQ₁1, hQ₁2, hQ₁col⟩ := exists_unitary_with_col 0 v hv
+    let M₁ : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Q₁ᴴ * M * Q₁
+    have hM₁_col0 : ∀ i : Fin m, M₁ i.succ 0 = 0 := by
+      intro i
+      have hMQ : ∀ k : Fin (m + 1), (M * Q₁) k 0 = μ * v k := by
+        intro k
+        have hk := congrFun hMv k
+        simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct, hQ₁col] using hk
+      have h1 : M₁ i.succ 0 = ∑ k : Fin (m + 1), star (Q₁ k i.succ) * (μ * v k) := by
+        dsimp [M₁]
+        rw [Matrix.mul_assoc]
+        simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, hMQ]
+      have h2 : (∑ k : Fin (m + 1), star (Q₁ k i.succ) * (μ * v k)) =
+          μ * (Q₁ᴴ * Q₁) i.succ 0 := by
+        rw [Matrix.mul_apply, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        simp only [Matrix.conjTranspose_apply, hQ₁col]
+        ring
+      rw [h1, h2, hQ₁1, Matrix.one_apply_ne (Fin.succ_ne_zero i), mul_zero]
+    let M₂ : Matrix (Fin m) (Fin m) ℂ := M₁.submatrix Fin.succ Fin.succ
+    obtain ⟨Q₂, hQ₂1, hQ₂2, hQ₂T⟩ := matrix_unitary_schur m M₂
+    let B : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ :=
+      Fin.cases (Fin.cases 1 (fun _ => 0)) (fun i => Fin.cases 0 (fun j => Q₂ i j))
+    have hB00 : B 0 0 = 1 := rfl
+    have hB0s : ∀ j : Fin m, B 0 j.succ = 0 := fun _ => rfl
+    have hBs0 : ∀ i : Fin m, B i.succ 0 = 0 := fun _ => rfl
+    have hBss : ∀ i j : Fin m, B i.succ j.succ = Q₂ i j := fun _ _ => rfl
+    have hB1 : Bᴴ * B = 1 := by
+      ext i j
+      refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
+      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hBs0]
+      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0, Matrix.one_apply]
+      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0, Matrix.one_apply]
+      · have h := congrFun (congrFun hQ₂1 i') j'
+        simpa [Matrix.mul_apply, Fin.sum_univ_succ, hB0s, hBss, Matrix.one_apply] using h
+    have hB2 : B * Bᴴ = 1 := by
+      ext i j
+      refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
+      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s]
+      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0, Matrix.one_apply]
+      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0, Matrix.one_apply]
+      · have h := congrFun (congrFun hQ₂2 i') j'
+        simpa [Matrix.mul_apply, Fin.sum_univ_succ, hBs0, hBss, Matrix.one_apply] using h
+    let Q : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Q₁ * B
+    refine ⟨Q, ?_, ?_, ?_⟩
+    · dsimp [Q]
+      rw [Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Q₁ᴴ Q₁ B,
+        hQ₁1, Matrix.one_mul, hB1]
+    · dsimp [Q]
+      rw [Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc B Bᴴ Q₁ᴴ,
+        hB2, Matrix.one_mul, hQ₁2]
+    · intro i j hji
+      have hsim : Qᴴ * M * Q = Bᴴ * M₁ * B := by
+        dsimp [Q, M₁]
+        rw [Matrix.conjTranspose_mul]
+        simp only [Matrix.mul_assoc]
+      rw [hsim]
+      refine Fin.cases (fun h => absurd h (Fin.not_lt_zero j)) (fun i' hji' => ?_) i hji
+      refine Fin.cases ?_ (fun j' hlt => ?_) j hji'
+      · simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_succ,
+          hB00, hB0s, hBs0, hBss, hM₁_col0, mul_zero, zero_mul, add_zero, Finset.sum_const_zero]
+      · have hlt' : j' < i' := Fin.succ_lt_succ_iff.mp hlt
+        have hstep : (Bᴴ * M₁ * B) i'.succ j'.succ = (Q₂ᴴ * M₂ * Q₂) i' j' := by
+          simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_succ,
+            hB0s, hBs0, hBss, star_zero, zero_mul, mul_zero, zero_add]
+          rfl
+        rw [hstep]
+        exact hQ₂T i' j' hlt'
+
+/-- The characteristic polynomial of an upper-triangular complex matrix factors along its diagonal. -/
+private theorem upper_triangular_charpoly {m : ℕ} (T : Matrix (Fin m) (Fin m) ℂ)
+    (hT : ∀ i j : Fin m, j < i → T i j = 0) :
+    T.charpoly = ∏ k : Fin m, (Polynomial.X - Polynomial.C (T k k)) := by
+  have hbt : (Matrix.charmatrix T).BlockTriangular id := by
+    intro i j hij
+    have hne : i ≠ j := ne_of_gt hij
+    simp [Matrix.charmatrix, Matrix.diagonal_apply, hne, hT i j hij]
+  change (Matrix.charmatrix T).det = _
+  rw [Matrix.det_of_upperTriangular hbt]
+  refine Finset.prod_congr rfl fun k _ => ?_
+  simp [Matrix.charmatrix]
+
+/-- Unitary similarity preserves the characteristic polynomial. -/
+private theorem charpoly_unitary_conj {m : ℕ} (M Q : Matrix (Fin m) (Fin m) ℂ)
+    (hQ1 : Qᴴ * Q = 1) :
+    (Qᴴ * M * Q).charpoly = M.charpoly := by
+  have hcm : Matrix.charmatrix (Qᴴ * M * Q) =
+      (Qᴴ.map Polynomial.C) * Matrix.charmatrix M * (Q.map Polynomial.C) := by
+    have hQ1C : (Qᴴ.map Polynomial.C) * (Q.map Polynomial.C) = 1 := by
+      rw [← Matrix.map_mul, hQ1, Matrix.map_one]
+    have h1 : (Qᴴ.map Polynomial.C) * (Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ))) *
+        (Q.map Polynomial.C) = Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ)) := by
+      rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hQ1C]
+    have h2 : (Qᴴ.map Polynomial.C) * (M.map Polynomial.C) * (Q.map Polynomial.C) =
+        (Qᴴ * M * Q).map Polynomial.C := by
+      rw [← Matrix.map_mul, ← Matrix.map_mul]
+    simp only [Matrix.charmatrix, Matrix.mul_sub, Matrix.sub_mul, h1, h2]
+  change (Matrix.charmatrix (Qᴴ * M * Q)).det = (Matrix.charmatrix M).det
+  rw [hcm, Matrix.det_mul, Matrix.det_mul, mul_comm _ (Matrix.charmatrix M).det,
+    ← mul_assoc, ← Matrix.det_mul, ← Matrix.map_mul, hQ1, Matrix.map_one, Matrix.det_one, one_mul]
+
+/-- Characteristic polynomial of the `(n - 1) × (n - 1)` compression of `diag(z)` onto `e⊥`
+    equals `n⁻¹ * P'(X)`. -/
+theorem compression_charpoly {m : ℕ} (z : Fin (m + 1) → ℂ)
+    (U : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ)
+    (hU1 : Uᴴ * U = 1) (hU2 : U * Uᴴ = 1)
+    (hUlast : ∀ j : Fin (m + 1),
+      U j (Fin.last m) = ((Real.sqrt ((m + 1 : ℕ) : ℝ))⁻¹ : ℂ)) :
+    let A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Uᴴ * Matrix.diagonal z * U
+    let C : Matrix (Fin m) (Fin m) ℂ := A.submatrix Fin.castSucc Fin.castSucc
+    C.charpoly =
+      Polynomial.C (((m + 1 : ℕ) : ℂ)⁻¹) *
+        (∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (z j))).derivative := by
+  dsimp only
+  let A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Uᴴ * Matrix.diagonal z * U
+  let C : Matrix (Fin m) (Fin m) ℂ := A.submatrix Fin.castSucc Fin.castSucc
+  let P : Polynomial ℂ := ∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (z j))
+  let RHS : Polynomial ℂ := Polynomial.C (((m + 1 : ℕ) : ℂ)⁻¹) * P.derivative
+  suffices hzero : C.charpoly - RHS = 0 from sub_eq_zero.mp hzero
+  have hroots : Set.Infinite {w : ℂ | (C.charpoly - RHS).IsRoot w} := by
+    have hsub : ((Finset.univ.image z : Finset ℂ) : Set ℂ)ᶜ ⊆
+        {w : ℂ | (C.charpoly - RHS).IsRoot w} := by
+      intro w hw
+      have hwz : ∀ j : Fin (m + 1), w ≠ z j := by
+        intro j heq
+        apply hw
+        exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨j, Finset.mem_univ j, heq.symm⟩)
+      show (C.charpoly - RHS).eval w = 0
+      rw [Polynomial.eval_sub, sub_eq_zero]
+      let M : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ :=
+        w • (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) - A
+      let N : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ :=
+        Uᴴ * Matrix.diagonal (fun j => (w - z j)⁻¹) * U
+      have hM_eq : M = Uᴴ * Matrix.diagonal (fun j => w - z j) * U := by
+        have hdiag : Matrix.diagonal (fun j : Fin (m + 1) => w - z j) =
+            w • (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) - Matrix.diagonal z := by
+          ext i j
+          by_cases h : i = j <;> simp [Matrix.diagonal_apply, Matrix.one_apply, h]
+        rw [hdiag, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
+          Matrix.mul_one, hU1]
+      have hMN : M * N = 1 := by
+        rw [hM_eq]
+        dsimp [N]
+        have h1 : (Uᴴ * Matrix.diagonal (fun j => w - z j) * U) *
+            (Uᴴ * Matrix.diagonal (fun j => (w - z j)⁻¹) * U) =
+            Uᴴ * (Matrix.diagonal (fun j => w - z j) * (U * Uᴴ) *
+              Matrix.diagonal (fun j => (w - z j)⁻¹)) * U := by
+          simp only [Matrix.mul_assoc]
+        rw [h1, hU2, Matrix.mul_one, Matrix.diagonal_mul_diagonal]
+        have hdiag1 : Matrix.diagonal (fun j : Fin (m + 1) => (w - z j) * (w - z j)⁻¹) = 1 := by
+          ext i j
+          by_cases h : i = j
+          · subst h
+            simp [Matrix.diagonal_apply, mul_inv_cancel₀ (sub_ne_zero.mpr (hwz i))]
+          · simp [Matrix.diagonal_apply, h]
+        rw [hdiag1, Matrix.mul_one, hU1]
+      have hadj : M.adjugate = M.det • N := by
+        calc M.adjugate = M.adjugate * (M * N) := by rw [hMN, Matrix.mul_one]
+          _ = (M.adjugate * M) * N := by rw [Matrix.mul_assoc]
+          _ = M.det • N := by rw [Matrix.adjugate_mul, Matrix.smul_mul, Matrix.one_mul]
+      have hadj_entry : M.adjugate (Fin.last m) (Fin.last m) =
+          M.det * N (Fin.last m) (Fin.last m) := by
+        have h := congrFun (congrFun hadj (Fin.last m)) (Fin.last m)
+        simpa [Matrix.smul_apply, smul_eq_mul] using h
+      have hM_sub : M.submatrix Fin.castSucc Fin.castSucc =
+          w • (1 : Matrix (Fin m) (Fin m) ℂ) - C := by
+        ext i j
+        by_cases h : i = j <;>
+          simp [M, C, Matrix.submatrix_apply, Matrix.one_apply, Fin.castSucc_inj, h]
+      have hadj_lhs : M.adjugate (Fin.last m) (Fin.last m) = C.charpoly.eval w := by
+        rw [Matrix.adjugate_apply, charpoly_eval_eq_det, ← hM_sub]
+        rw [Matrix.det_succ_row _ (Fin.last m)]
+        rw [Finset.sum_eq_single (Fin.last m)]
+        · have hsign : (-1 : ℂ) ^ ((Fin.last m : ℕ) + (Fin.last m : ℕ)) = 1 := by
+            rw [← two_mul, pow_mul]
+            norm_num
+          have hsub : (M.updateRow (Fin.last m) (Pi.single (Fin.last m) 1)).submatrix
+              (Fin.last m).succAbove (Fin.last m).succAbove =
+              M.submatrix Fin.castSucc Fin.castSucc := by
+            ext i j
+            have hi : (Fin.last m).succAbove i = i.castSucc := Fin.succAbove_last i
+            have hj : (Fin.last m).succAbove j = j.castSucc := Fin.succAbove_last j
+            have hne : i.castSucc ≠ Fin.last m := Fin.castSucc_ne_last i
+            simp [Matrix.submatrix_apply, hi, hj, Matrix.updateRow_apply, hne]
+          simp [Matrix.updateRow_self, Pi.single_eq_same, hsign, hsub]
+        · intro k _ hkne
+          simp [Matrix.updateRow_self, Pi.single_eq_of_ne hkne]
+        · intro hmem
+          exact absurd (Finset.mem_univ _) hmem
+      have hM_det : M.det = P.eval w := by
+        rw [hM_eq, Matrix.det_mul, Matrix.det_mul, mul_comm _ (Matrix.diagonal _).det,
+          ← mul_assoc, ← Matrix.det_mul, hU1, Matrix.det_one, one_mul, Matrix.det_diagonal]
+        simpa [P] using (eval_root_product (Finset.univ : Finset (Fin (m + 1))) z w).symm
+      have hN_last : N (Fin.last m) (Fin.last m) =
+          (((m + 1 : ℕ) : ℂ)⁻¹) * ∑ j : Fin (m + 1), (w - z j)⁻¹ := by
+        dsimp [N]
+        have h1 : (Uᴴ * Matrix.diagonal (fun j => (w - z j)⁻¹) * U) (Fin.last m) (Fin.last m) =
+            ∑ j : Fin (m + 1),
+              star (U j (Fin.last m)) * (w - z j)⁻¹ * U j (Fin.last m) := by
+          simp only [Matrix.mul_apply, Matrix.mul_diagonal, Matrix.conjTranspose_apply]
+          refine Finset.sum_congr rfl fun j _ => ?_
+          ring
+        rw [h1, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [hUlast j]
+        have hm_pos : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
+        have hsq : (((Real.sqrt ((m + 1 : ℕ) : ℝ))⁻¹ : ℝ) : ℂ) *
+            (((Real.sqrt ((m + 1 : ℕ) : ℝ))⁻¹ : ℝ) : ℂ) = (((m + 1 : ℕ) : ℂ)⁻¹) := by
+          rw [← Complex.ofReal_mul, ← inv_mul_rev, Real.mul_self_sqrt hm_pos.le,
+            Complex.ofReal_inv, Complex.ofReal_natCast]
+        have hstar : star (((Real.sqrt ((m + 1 : ℕ) : ℝ))⁻¹ : ℝ) : ℂ) =
+            (((Real.sqrt ((m + 1 : ℕ) : ℝ))⁻¹ : ℝ) : ℂ) := by
+          simp
+        rw [hstar]
+        linear_combination (w - z j)⁻¹ * hsq
+      have hderiv : P.derivative.eval w = P.eval w * ∑ j : Fin (m + 1), (w - z j)⁻¹ :=
+        poly_deriv_prod_eval Finset.univ z w (fun j _ => sub_ne_zero.mpr (hwz j))
+      rw [← hadj_lhs, hadj_entry, hM_det, hN_last]
+      dsimp [RHS]
+      rw [Polynomial.eval_mul, Polynomial.eval_C, hderiv]
+      ring
+    exact ((Finset.finite_toSet _).infinite_compl).mono hsub
+  exact Polynomial.eq_zero_of_infinite_isRoot _ hroots
+
+/-- **Lemma 2.1(a) (Unconditional Malamud–Pereira L¹ Majorization)**:
+    For any monic degree `n = m + 1 ≥ 2` complex polynomial `P(X) = ∏_{j=1}^n (X - z_j)`
+    with critical points `ζ_1, …, ζ_m` (`P'(X) = n ∏_{k=1}^m (X - ζ_k)`) and any center `b ∈ ℂ`,
+    `∑_{k=1}^m ‖ζ_k - b‖ ≤ (m / n) ∑_{j=1}^n ‖z_j - b‖`. -/
+theorem malamud_pereira_l1_majorization {m : ℕ} (z : Fin (m + 1) → ℂ) (ζ : Fin m → ℂ) (b : ℂ)
+    (hderiv : (∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (z j))).derivative =
+      Polynomial.C ((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (Polynomial.X - Polynomial.C (ζ k))) :
+    (∑ k : Fin m, ‖ζ k - b‖) ≤
+      ((m : ℝ) / ((m + 1 : ℕ) : ℝ)) * ∑ j : Fin (m + 1), ‖z j - b‖ := by
+  have hm1_pos : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
+  let e_vec : Fin (m + 1) → ℂ := fun _ => (((Real.sqrt ((m + 1 : ℕ) : ℝ))⁻¹ : ℝ) : ℂ)
+  have he_norm : ∑ j : Fin (m + 1), ‖e_vec j‖ ^ 2 = 1 := by
+    have hterm : ∀ j : Fin (m + 1), ‖e_vec j‖ ^ 2 = (((m + 1 : ℕ) : ℝ))⁻¹ := by
+      intro j
+      dsimp [e_vec]
+      rw [Complex.norm_real, Real.norm_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)),
+        inv_pow, Real.sq_sqrt hm1_pos.le]
+    simp_rw [hterm]
+    simp [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ (ne_of_gt hm1_pos)]
+  obtain ⟨U, hU1, hU2, hUlast⟩ := exists_unitary_with_col (Fin.last m) e_vec he_norm
+  let A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Uᴴ * Matrix.diagonal z * U
+  let C : Matrix (Fin m) (Fin m) ℂ := A.submatrix Fin.castSucc Fin.castSucc
+  have hC_char : C.charpoly =
+      Polynomial.C (((m + 1 : ℕ) : ℂ)⁻¹) *
+        (∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (z j))).derivative :=
+    compression_charpoly z U hU1 hU2 hUlast
+  obtain ⟨Q, hQ1, hQ2, hQT⟩ := matrix_unitary_schur m C
+  let T : Matrix (Fin m) (Fin m) ℂ := Qᴴ * C * Q
+  have hT_char : T.charpoly = ∏ k : Fin m, (Polynomial.X - Polynomial.C (T k k)) :=
+    upper_triangular_charpoly T hQT
+  have hprod_eq : (∏ k : Fin m, (Polynomial.X - Polynomial.C (ζ k))) =
+      ∏ k : Fin m, (Polynomial.X - Polynomial.C (T k k)) := by
+    rw [← hT_char, charpoly_unitary_conj C Q hQ1, hC_char, hderiv, ← mul_assoc,
+      ← Polynomial.C_mul, inv_mul_cancel₀ (by exact_mod_cast ne_of_gt hm1_pos),
+      Polynomial.C_1, one_mul]
+  -- Equal factored polynomials have equal root multisets, hence equal sums of `‖· - b‖`
+  have hroots_eq : (Finset.univ : Finset (Fin m)).val.map ζ =
+      (Finset.univ : Finset (Fin m)).val.map (fun k => T k k) := by
+    have hroots_prod : ∀ f : Fin m → ℂ,
+        (∏ k : Fin m, (Polynomial.X - Polynomial.C (f k))).roots =
+          (Finset.univ : Finset (Fin m)).val.map f := by
+      intro f
+      have hne : (∏ k : Fin m, (Polynomial.X - Polynomial.C (f k))) ≠ 0 :=
+        Finset.prod_ne_zero_iff.mpr (fun k _ => Polynomial.X_sub_C_ne_zero (f k))
+      rw [Polynomial.roots_prod _ _ hne]
+      simp [Polynomial.roots_X_sub_C]
+    rw [← hroots_prod ζ, ← hroots_prod (fun k => T k k), hprod_eq]
+  have hsum_eq : (∑ k : Fin m, ‖ζ k - b‖) = ∑ k : Fin m, ‖T k k - b‖ := by
+    change ((Finset.univ : Finset (Fin m)).val.map (fun k => ‖ζ k - b‖)).sum =
+      ((Finset.univ : Finset (Fin m)).val.map (fun k => ‖T k k - b‖)).sum
+    have h1 : (Finset.univ : Finset (Fin m)).val.map (fun k => ‖ζ k - b‖) =
+        ((Finset.univ : Finset (Fin m)).val.map ζ).map (fun w => ‖w - b‖) := by
+      rw [Multiset.map_map]; rfl
+    have h2 : (Finset.univ : Finset (Fin m)).val.map (fun k => ‖T k k - b‖) =
+        ((Finset.univ : Finset (Fin m)).val.map (fun k => T k k)).map (fun w => ‖w - b‖) := by
+      rw [Multiset.map_map]; rfl
+    rw [h1, h2, hroots_eq]
+  -- Embed `Q` into a `(m + 1) × (m + 1)` block-diagonal unitary matrix `B = diag(Q, 1)`
+  let B : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ :=
+    Fin.lastCases (Fin.lastCases 1 (fun _ => 0))
+      (fun i => Fin.lastCases 0 (fun j => Q i j))
+  have hBll : B (Fin.last m) (Fin.last m) = 1 := by simp [B]
+  have hBlc : ∀ j : Fin m, B (Fin.last m) j.castSucc = 0 := fun _ => by simp [B]
+  have hBcl : ∀ i : Fin m, B i.castSucc (Fin.last m) = 0 := fun _ => by simp [B]
+  have hBcc : ∀ i j : Fin m, B i.castSucc j.castSucc = Q i j := fun _ _ => by simp [B]
+  have hB1 : Bᴴ * B = 1 := by
+    ext i j
+    refine Fin.lastCases ?_ (fun i' => ?_) i <;> refine Fin.lastCases ?_ (fun j' => ?_) j
+    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBcl]
+    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl, Matrix.one_apply]
+    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl, Matrix.one_apply]
+    · have h := congrFun (congrFun hQ1 i') j'
+      simpa [Matrix.mul_apply, Fin.sum_univ_castSucc, hBlc, hBcc, Matrix.one_apply,
+        Fin.castSucc_inj] using h
+  have hB2 : B * Bᴴ = 1 := by
+    ext i j
+    refine Fin.lastCases ?_ (fun i' => ?_) i <;> refine Fin.lastCases ?_ (fun j' => ?_) j
+    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc]
+    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl, Matrix.one_apply]
+    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl, Matrix.one_apply]
+    · have h := congrFun (congrFun hQ2 i') j'
+      simpa [Matrix.mul_apply, Fin.sum_univ_castSucc, hBcl, hBcc, Matrix.one_apply,
+        Fin.castSucc_inj] using h
+  let W : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := U * B
+  have hW1 : Wᴴ * W = 1 := by
+    dsimp [W]
+    rw [Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U B,
+      hU1, Matrix.one_mul, hB1]
+  have hW2 : W * Wᴴ = 1 := by
+    dsimp [W]
+    rw [Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc B Bᴴ Uᴴ,
+      hB2, Matrix.one_mul, hU2]
+  have hWlast : ∀ j : Fin (m + 1), W j (Fin.last m) = e_vec j := by
+    intro j
+    dsimp [W]
+    rw [Matrix.mul_apply, Fin.sum_univ_castSucc]
+    simp [hBll, hBcl, hUlast j]
+  have hT_diag : ∀ k : Fin m,
+      T k k = ∑ j : Fin (m + 1), ((‖W j k.castSucc‖ ^ 2 : ℝ) : ℂ) * z j := by
+    intro k
+    have h1 : T k k = (Bᴴ * A * B) k.castSucc k.castSucc := by
+      dsimp [T, C]
+      simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_castSucc,
+        hBlc, hBcl, hBcc, star_zero, zero_mul, mul_zero, add_zero]
+      rfl
+    have h2 : Bᴴ * A * B = Wᴴ * Matrix.diagonal z * W := by
+      dsimp [W, A]
+      rw [Matrix.conjTranspose_mul]
+      simp only [Matrix.mul_assoc]
+    rw [h1, h2]
+    simp only [Matrix.mul_apply, Matrix.mul_diagonal, Matrix.conjTranspose_apply]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have hnorm : star (W j k.castSucc) * W j k.castSucc = ((‖W j k.castSucc‖ ^ 2 : ℝ) : ℂ) := by
+      rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.sq_norm]
+    linear_combination z j * hnorm
+  -- Construct rectangular compression weights `A_wt k j = ‖W j k.castSucc‖ ^ 2`
+  let A_wt : Fin m → Fin (m + 1) → ℝ := fun k j => ‖W j k.castSucc‖ ^ 2
+  have hA_nn : ∀ k ∈ (Finset.univ : Finset (Fin m)), ∀ j ∈ (Finset.univ : Finset (Fin (m + 1))),
+      0 ≤ A_wt k j := fun _ _ _ _ => sq_nonneg _
+  have hA_row : ∀ k ∈ (Finset.univ : Finset (Fin m)),
+      ∑ j : Fin (m + 1), A_wt k j = 1 := by
+    intro k _
+    have h := congrFun (congrFun hW1 k.castSucc) k.castSucc
+    simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply_eq] at h
+    have hre := congrArg Complex.re h
+    simp only [Complex.re_sum, Complex.one_re] at hre
+    rw [← hre]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have hmul : star (W j k.castSucc) * W j k.castSucc = ((‖W j k.castSucc‖ ^ 2 : ℝ) : ℂ) := by
+      rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.sq_norm]
+    rw [hmul, Complex.ofReal_re]
+  have hA_col : ∀ j ∈ (Finset.univ : Finset (Fin (m + 1))),
+      ∑ k : Fin m, A_wt k j = (m : ℝ) / ((m + 1 : ℕ) : ℝ) := by
+    intro j _
+    have h := congrFun (congrFun hW2 j) j
+    simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply_eq,
+      Fin.sum_univ_castSucc] at h
+    have hre := congrArg Complex.re h
+    simp only [Complex.add_re, Complex.re_sum, Complex.one_re] at hre
+    have hterm : ∀ k : Fin m, (W j k.castSucc * star (W j k.castSucc)).re = A_wt k j := by
+      intro k
+      have hmul : W j k.castSucc * star (W j k.castSucc) = ((‖W j k.castSucc‖ ^ 2 : ℝ) : ℂ) := by
+        rw [Complex.star_def, Complex.mul_conj, Complex.sq_norm]
+      rw [hmul, Complex.ofReal_re]
+    have hlast_re : (W j (Fin.last m) * star (W j (Fin.last m))).re =
+        (((m + 1 : ℕ) : ℝ))⁻¹ := by
+      have hmul : W j (Fin.last m) * star (W j (Fin.last m)) =
+          ((‖W j (Fin.last m)‖ ^ 2 : ℝ) : ℂ) := by
+        rw [Complex.star_def, Complex.mul_conj, Complex.sq_norm]
+      rw [hmul, Complex.ofReal_re, hWlast j]
+      dsimp [e_vec]
+      rw [Complex.norm_real, Real.norm_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)),
+        inv_pow, Real.sq_sqrt hm1_pos.le]
+    simp_rw [hterm] at hre
+    rw [hlast_re] at hre
+    have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
+    have hgoal : (1 : ℝ) - (((m + 1 : ℕ) : ℝ))⁻¹ = (m : ℝ) / ((m + 1 : ℕ) : ℝ) := by
+      rw [hcast]
+      field_simp [ne_of_gt (show (0 : ℝ) < (m : ℝ) + 1 by positivity)]
+      ring
+    linarith
+  rw [hsum_eq]
+  exact weighted_deviation_bound Finset.univ Finset.univ z (fun k => T k k) A_wt b
+    ((m : ℝ) / ((m + 1 : ℕ) : ℝ)) hA_nn hA_row hA_col (fun k _ => hT_diag k)
+
+/-- **Lemma 2.1(a), second part**: Root centroid `∑ z_j = 0` and mean deviation
+    `∑ ‖z_j - b‖ = n` imply `‖b‖ ≤ 1`. -/
+theorem median_norm_le_one {n : ℕ} (hn : 0 < n) (z : Fin n → ℂ) (b : ℂ)
+    (hcent : ∑ j : Fin n, z j = 0)
+    (hsum : ∑ j : Fin n, ‖z j - b‖ = (n : ℝ)) :
+    ‖b‖ ≤ 1 := by
+  have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+  have hnb : (n : ℂ) * b = ∑ j : Fin n, (b - z j) := by
+    rw [Finset.sum_sub_distrib, hcent, sub_zero, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul]
+  have hle : (n : ℝ) * ‖b‖ ≤ (n : ℝ) := by
+    calc (n : ℝ) * ‖b‖ = ‖(n : ℂ) * b‖ := by rw [norm_mul, Complex.norm_natCast]
+      _ = ‖∑ j : Fin n, (b - z j)‖ := by rw [hnb]
+      _ ≤ ∑ j : Fin n, ‖b - z j‖ := norm_sum_le _ _
+      _ = ∑ j : Fin n, ‖z j - b‖ := Finset.sum_congr rfl fun j _ => norm_sub_rev b (z j)
+      _ = (n : ℝ) := hsum
+  nlinarith
+
+#print axioms matrix_unitary_schur
+#print axioms compression_charpoly
+#print axioms malamud_pereira_l1_majorization
+#print axioms median_norm_le_one
+
 end BorceaP1

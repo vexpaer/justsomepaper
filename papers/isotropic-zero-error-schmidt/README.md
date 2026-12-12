@@ -27,3 +27,9 @@
 [Paper](isotropic-zero-error-schmidt.pdf) · [TeX](isotropic-zero-error-schmidt.tex) · [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
 
 The newest factor-width proof combines analytic bounds with exact rational finite checks. Supporting exact replays include `verify_finite_ppt.py`, `verify_qutrit.py`, `verify_correlated.py`, `verify_spectral.py`, `verify_projectors.py`. Run python3 verify_transport.py and compare its output to transport-replay.log. The SHA256SUMS manifest verifies the release source snapshot. Previous exact checks are retained for the independent rank-threshold results. A [standalone Lean 4.33.1 formalization](lean/README.md) (11 library modules / 13 `.lean` files, 7,114 lines, 261 formally proved theorems/lemmas, 97/97 axiom-audited main theorems, 0 `sorry`, 0 `native_decide`, 0 custom axioms; see [`lean/lake_build.log`](lean/lake_build.log)) machine-verifies the complete ordered-field algebraic, combinatorial, spectral-SOS, Sylvester-minor, semidefinite, and rational-certificate proofs through v2.4.0 (Theorems 1–17, Corollary 4, and §§5–6, §16.2) (while finite-dimensional operator-norm/Kraus-channel Hilbert-space steps, asymptotic log-density limits, and external Python numerical replay remain outside the Lean kernel).
+
+## Zenodo archive
+
+- Version 2.10.0: [10.5281/zenodo.25126037](https://doi.org/10.5281/zenodo.25126037) — Revised mathematical manuscript and exact replay. Earlier Zenodo v2.4.0: [10.5281/zenodo.25058529](https://doi.org/10.5281/zenodo.25058529). The separate Lean release is not included in this deposit.
+- Concept DOI: [10.5281/zenodo.25058528](https://doi.org/10.5281/zenodo.25058528).
+- Author: Ximing Wang.

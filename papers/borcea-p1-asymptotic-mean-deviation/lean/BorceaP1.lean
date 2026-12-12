@@ -6526,7 +6526,7 @@ theorem clusterIntegral_eq_clusterPoly (k : ℕ) (ℓ : Fin k → ℂ) :
     rw [hterm]
     ring
   simp_rw [hexpand]
-  rw [MeasureTheory.integral_finset_sum]
+  rw [MeasureTheory.integral_finset_sum _ (fun S _ => (integral_Ioi_pow_mul_exp_neg S.card).1.const_mul _)]
   · unfold clusterPoly symMultiAffine
     refine Finset.sum_congr rfl ?_
     intro S _

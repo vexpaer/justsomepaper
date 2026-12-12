@@ -51,12 +51,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.0 after successful verification
+      - name: Publish v1.0.1 after successful verification
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: mo133736-brunault-matrix-v1.0.0
+          tag_name: mo133736-brunault-matrix-v1.0.1
           target_commitish: ${{ github.sha }}
-          name: MO 133736 — Brunault matrix patterns v1.0.0
+          name: MO 133736 — Brunault matrix patterns v1.0.1
           body: |
             Provisional first structural arithmetic explanation of the principal patterns in MathOverflow 133736.
 

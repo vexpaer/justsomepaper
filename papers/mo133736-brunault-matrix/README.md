@@ -59,7 +59,7 @@ These are finite consistency checks, not proofs of the infinite theorems. The su
 - `source/paper_mo133736_original.pdf` — original PDF as received.
 - `source/MO133736Lean.zip` — original Lean package.
 - `verification/verify_mo133736.py` — independent Python verifier.
-- `.github/workflows/mo133736-brunault-matrix.yml` — Lean/Python CI and CI-gated v1.0.0 release.
+- `.github/workflows/mo133736-brunault-matrix.yml` — Lean/Python CI and CI-gated v1.0.1 release.
 
 ## References
 

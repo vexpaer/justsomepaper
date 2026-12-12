@@ -12640,10 +12640,10 @@ theorem prod_one_sub_linear_exp_bound {ι : Type*} (S : Finset ι) (w : ι → �
         rw [Finset.sum_add_distrib, Complex.re_sum, ← Finset.sum_mul, ← Finset.sum_neg_distrib,
           ← Finset.sum_div, ← Finset.sum_mul]
 
+set_option maxHeartbeats 800000 in
 /-- **Paper Theorem `thm:large` (Unconditional Large-Offset Closure)**:
     No `NormalizedCounterexample m` exists with `m ≥ 10^{3400}` (in particular `n ≥ 10^{3500}`)
     and offset radius `r₁ = ‖z 0 - b‖ ≥ 10^{20}`. -/
-set_option maxHeartbeats 800000 in
 theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     (hm_ge : (10 : ℝ) ^ 3400 ≤ (m : ℝ))
     (hr_ge : (10 : ℝ) ^ 20 ≤ ‖nc.z 0 - nc.b‖) :
@@ -12689,7 +12689,7 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       have h1 : (1000 : ℝ) = (10 : ℝ) ^ 3 := by norm_num
       rw [h1]
       exact le_trans (pow_le_pow_right₀ (by norm_num) (by omega)) hm_ge
-    linarith
+    linarith only [hr_half, hm_ge_1000]
   -- Integral upper bound `‖∫₀^m G(u) du‖ ≤ exp(1 - r)` via change of variables `u = m * t`
   have hJ_upper : ‖∫ u in (0 : ℝ)..(m : ℝ),
       ∏ k : Fin m, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)‖ ≤ Real.exp (1 - r) := by
@@ -12967,9 +12967,13 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           dsimp [w, Γ]
           simp_rw [div_pow]
           rw [← Finset.sum_div]
+        have hQ_c : (Q : ℂ) = (S : ℂ) / (m : ℂ) := by
+          dsimp only [Q]
+          rw [Complex.ofReal_div, Complex.ofReal_natCast]
         have h2 : γ * (Q : ℂ) = Γ / ((m : ℂ) ^ 2) := by
-          dsimp only [γ, Q]
-          rw [Complex.ofReal_div, Complex.ofReal_natCast, div_mul_div_comm]
+          rw [hQ_c]
+          dsimp only [γ]
+          rw [div_mul_div_comm]
           have hden : ((m : ℂ) * (S : ℂ)) * (m : ℂ) = (m : ℂ) ^ 2 * (S : ℂ) := by
             rw [sq, mul_right_comm]
           rw [hden]
@@ -13011,9 +13015,11 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
               have hterm := (complex_log_one_sub_cubic huw_lt).2
               have hnum : ‖(u : ℂ) * w k‖ ^ 3 ≤ β * u ^ 3 * ‖w k‖ ^ 2 := by
                 rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu0, mul_pow]
-                have h3 : ‖w k‖ ^ 3 = ‖w k‖ * ‖w k‖ ^ 2 := by ring
-                rw [h3]
-                nlinarith [hw_norm k, pow_nonneg hu0 3, sq_nonneg ‖w k‖]
+                have hmul := mul_le_mul_of_nonneg_right (hw_norm k)
+                  (mul_nonneg (pow_nonneg hu0 3) (sq_nonneg ‖w k‖))
+                linarith only [hmul,
+                  show u ^ 3 * ‖w k‖ ^ 3 = ‖w k‖ * (u ^ 3 * ‖w k‖ ^ 2) by ring,
+                  show β * u ^ 3 * ‖w k‖ ^ 2 = β * (u ^ 3 * ‖w k‖ ^ 2) by ring]
               have hden : 3 * (1 - β * u) ≤ 3 * (1 - ‖(u : ℂ) * w k‖) := by linarith
               calc ‖Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k +
                       ((u : ℂ) * w k) ^ 2 / 2‖
@@ -13053,9 +13059,14 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
             rw [div_le_div_iff₀ (by linarith) (by norm_num)]
             linarith
           have hmul := mul_le_mul_of_nonneg_right hfrac (mul_nonneg (sq_nonneg u) hQ_pos.le)
-          linarith
-        linarith
-      nlinarith [sq_nonneg u, hQ_pos, hu.1, hp_re, hγre]
+          convert hmul using 1 <;> ring
+        linarith only [h1, h2]
+      have hγ_term : (95 / 100 : ℝ) * (Q * u ^ 2 / 2) ≤ γ.re * (Q * u ^ 2 / 2) :=
+        mul_le_mul_of_nonneg_right hγre (by positivity)
+      have hp_term : 0 ≤ p.re * u := mul_nonneg hp_re hu.1
+      linarith only [hγ_term, hp_term, hEre,
+        show γ.re * Q * u ^ 2 / 2 = γ.re * (Q * u ^ 2 / 2) by ring,
+        show (95 / 100 : ℝ) * (Q * u ^ 2 / 2) = (95 / 200 : ℝ) * Q * u ^ 2 by ring]
     have hsmall_u : p.re < 1 / 100 → ∀ u ∈ Set.Icc (0 : ℝ) (6 / Real.sqrt Q),
         β * u ≤ 1 / 10 ^ 5 := by
       intro hpA u hu
@@ -13063,13 +13074,13 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       have hsqQ_pos : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ_pos
       have h1 : β * u ≤ 6 * β / Real.sqrt Q := by
         have h := mul_le_mul_of_nonneg_left hu.2 hβ_pos.le
-        linarith [show β * (6 / Real.sqrt Q) = 6 * β / Real.sqrt Q by ring]
+        linarith only [h, show β * (6 / Real.sqrt Q) = 6 * β / Real.sqrt Q by ring]
       have h2 : 6 * β / Real.sqrt Q ≤ 1 / 10 ^ 5 := by
         rw [div_le_iff₀ hsqQ_pos]
         have hsq : (6 * β) ^ 2 ≤ ((1 / 10 ^ 5 : ℝ) * Real.sqrt Q) ^ 2 := by
-          rw [mul_pow, Real.sq_sqrt hQ_pos.le]
+          rw [mul_pow, mul_pow, Real.sq_sqrt hQ_pos.le]
           have hβ2 : β ^ 2 ≤ (1 / 10 ^ 12 : ℝ) * β := by nlinarith [hβ_pos, hβ_gt]
-          nlinarith [hQlow, hβ_pos]
+          linarith only [hβ2, hQlow, hβ_pos]
         nlinarith [hβ_pos, hsqQ_pos]
       exact h1.trans h2
     have hGform : p.re < 1 / 100 → ∀ u ∈ Set.Icc (0 : ℝ) (6 / Real.sqrt Q),
@@ -13091,7 +13102,7 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
               ((34 / 100000000 : ℝ) * Real.sqrt Q) ^ 2 := by
             rw [mul_pow, Real.sq_sqrt hQ_pos.le, div_pow]
             have hβ2 : β ^ 2 ≤ (1 / 10 ^ 12 : ℝ) * β := by nlinarith [hβ_pos, hβ_gt]
-            nlinarith [hQlow, hβ_pos]
+            linarith only [hβ2, hQlow, hβ_pos]
           nlinarith [hβ_pos, hsqQ_pos]
         exact h1.trans h2
       have hcube_eq : (Real.sqrt Q * u) ^ 3 = Real.sqrt Q * (u ^ 3 * Q) := by

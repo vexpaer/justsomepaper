@@ -13296,8 +13296,7 @@ theorem lem_chord_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 ≤ r)
     | empty => simp
     | @insert a s ha ih =>
       rw [Finset.prod_insert ha, Finset.prod_insert ha]
-      exact mul_le_mul (hpt a (Finset.mem_insert_self a s))
-        (ih (fun k hk => hpt k (Finset.mem_insert_of_mem hk)))
+      exact mul_le_mul (hpt a (Finset.mem_univ a)) ih
         (Finset.prod_nonneg fun k _ => norm_nonneg _)
         (Real.exp_pos _).le
   calc ∏ k : Fin m, ‖(1 : ℂ) - (t : ℂ) * v k‖

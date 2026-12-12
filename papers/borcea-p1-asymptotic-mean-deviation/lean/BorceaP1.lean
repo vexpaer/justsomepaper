@@ -12643,6 +12643,7 @@ theorem prod_one_sub_linear_exp_bound {ι : Type*} (S : Finset ι) (w : ι → �
 /-- **Paper Theorem `thm:large` (Unconditional Large-Offset Closure)**:
     No `NormalizedCounterexample m` exists with `m ≥ 10^{3400}` (in particular `n ≥ 10^{3500}`)
     and offset radius `r₁ = ‖z 0 - b‖ ≥ 10^{20}`. -/
+set_option maxHeartbeats 800000 in
 theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     (hm_ge : (10 : ℝ) ^ 3400 ≤ (m : ℝ))
     (hr_ge : (10 : ℝ) ^ 20 ≤ ‖nc.z 0 - nc.b‖) :
@@ -12681,7 +12682,7 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
   have he_nn : ∀ k : Fin m, 0 ≤ e k := fun k => norm_nonneg _
   have he_sum : ∑ k : Fin m, e k ≤ (m : ℝ) := nc.majorization
   have hβ_le_half : β ≤ 501 / 1000 := by
-    have hr_half := nc.r_le_half
+    have hr_half : r ≤ ((m : ℝ) + 2) / 2 := nc.r_le_half
     dsimp [β]
     rw [div_le_iff₀ hm_pos_r]
     have hm_ge_1000 : (1000 : ℝ) ≤ (m : ℝ) := by
@@ -12967,11 +12968,12 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           simp_rw [div_pow]
           rw [← Finset.sum_div]
         have h2 : γ * (Q : ℂ) = Γ / ((m : ℂ) ^ 2) := by
-          dsimp [γ, Q]
-          rw [Complex.ofReal_div, Complex.ofReal_natCast]
-          calc Γ / ((m : ℂ) * (S : ℂ)) * ((S : ℂ) / (m : ℂ))
-              = (Γ * (S : ℂ)) / ((m : ℂ) ^ 2 * (S : ℂ)) := by ring
-            _ = Γ / ((m : ℂ) ^ 2) := mul_div_mul_right Γ ((m : ℂ) ^ 2) hSc_ne
+          dsimp only [γ, Q]
+          rw [Complex.ofReal_div, Complex.ofReal_natCast, div_mul_div_comm]
+          have hden : ((m : ℂ) * (S : ℂ)) * (m : ℂ) = (m : ℂ) ^ 2 * (S : ℂ) := by
+            rw [sq, mul_right_comm]
+          rw [hden]
+          exact mul_div_mul_right Γ ((m : ℂ) ^ 2) hSc_ne
         rw [h1, h2]
       constructor
       · rw [hG_eq_w u]

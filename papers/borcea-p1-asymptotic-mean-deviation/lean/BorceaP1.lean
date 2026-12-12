@@ -6715,10 +6715,18 @@ theorem bad_product_exp_envelope {k : ℕ} (ℓ : Fin k → ℂ) {u β η : ℝ}
       have hexp : 1 + u * β ≤ Real.exp (u * β) := by
         linarith [Real.add_one_le_exp (u * β)]
       exact htri.trans hexp
+    have hprod_le : ∀ s : Finset (Fin k),
+        ∏ j ∈ s, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ ∏ _j ∈ s, Real.exp (u * β) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty => simp
+      | @insert a s ha ih =>
+        rw [Finset.prod_insert ha, Finset.prod_insert ha]
+        exact mul_le_mul (hfac a) ih (Finset.prod_nonneg (fun j _ => norm_nonneg _))
+          (Real.exp_pos (u * β)).le
     calc
       ∏ j : Fin k, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖
-        ≤ ∏ _j : Fin k, Real.exp (u * β) :=
-          Finset.prod_le_prod (fun j _ => hfac j)
+        ≤ ∏ _j : Fin k, Real.exp (u * β) := hprod_le Finset.univ
       _ = (Real.exp (u * β)) ^ k := by simp
       _ = Real.exp ((k : ℝ) * (u * β)) := (Real.exp_nat_mul (u * β) k).symm
       _ = Real.exp (u * ((k : ℝ) * β)) := by ring_nf

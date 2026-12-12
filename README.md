@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**226 research paper directories · 46 independent formalizations · 272 indexed projects**
+**227 research paper directories · 46 independent formalizations · 273 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 150 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 53 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 10 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 11 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -331,10 +331,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Barry–Kevrekidis collinear vortex equilibria](papers/barry-kevrekidis-collinear-vortices/) | All-N existence, uniqueness and reflection symmetry (4.5); exact all-N spectral count of the physical block Jacobian (4.6) | [v3.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/barry-kevrekidis-collinear-vortices-v3.0.0) | [![B–K 4.5/4.6](https://img.shields.io/badge/Lean%20CI-passed-brightgreen?label=B%E2%80%93K%204.5%2F4.6)](https://github.com/vexpaer/justsomepaper/actions/runs/46933634034) | 🐈 **E** |
 | [Howard conjecture — General Taylor–Goldstein problem](papers/howard-taylor-goldstein/) | Full finite-interval high-wavenumber unstable growth-rate decay via local rotated real powers and compact finite cover; priority provisional | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/howard-taylor-goldstein-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/howard-continuum-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/howard-continuum-lean.yml) | 🐈 **E** |
 
-### Logic and foundations (1)
+### Logic and foundations (2)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Erdős #949 — A pair condition for sum-free complements](papers/erdos-949-pair-conditioned/) | Provisional conditional advance at singular cardinals using bounded midpoint defects along pair differences and finitely many rational scales. The unrestricted ZFC problem remains open. | Draft v0.1.0 | Paper proof; exact 512-pattern rational replay; no Lean formalization. | 🥚 Pending |
 | [MO 459636 — parafinite congruences](papers/mo459636-parafinite-congruences/) | Provisional first resolution: a universal Σ⁰₃ upper bound for finite-language algebras and a concrete two-operation witness with Π⁰₂-hard parafinite congruences, hence not Σ⁰₂. The underlying syntactic-congruence operation is prior. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo459636-parafinite-congruences-v1.0.0) (CI-gated) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo459636-parafinite-congruences-lean.yml) — Lean 4.36.0, 68 theorems; supplied 18/18 build report accepted; CI replays build and axiom audit. | 🐇 **P** |
 
 ### Differential geometry (2)

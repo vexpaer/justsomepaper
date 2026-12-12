@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal]{hyperref}
+\definecolor{ink}{rgb}{.06,.22,.32}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}ERD\H OS 949 \quad / \quad RESEARCH NOTE}
+\rhead{\small\sffamily\color{ink}12 DECEMBER 2026}
+\cfoot{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\K}{\kappa}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink}A pair condition for sum-free complements\par}
+\noindent{\large Ximing Wang\hfill Conditional result $\cdot$ working draft}\par
+\medskip
+\noindent\textbf{Abstract.}
+For a singular cardinal $\K$, we give a sufficient condition for a sum-free subset of a rational vector space of size $\K$ to miss both $A$ and $A+A$ for some $\card A=\K$. It suffices to control midpoint defects along pair differences at finitely many rational scales. We replace unrestricted midpoint formation by averaging with a single centre at each step. This keeps every difference proportional to an original pair difference. The unrestricted singular case of Erd\H os Problem 949 remains open in this argument.
+
+\sect{1. Statement and scope}
+Let $V$ be a $\Q$-vector space of singular cardinality $\K$, and let $S\subset V$ satisfy $(S+S)\cap S=\varnothing$. Call $A$ \emph{good} if $(A\cup(A+A))\cap S=\varnothing$. Sums include doubles. Define
+\[
+ E_d=\{b\in S:b+d\in S,\ b+d/2\notin S\}.
+\]
+Use the following finite sets of positive rationals:
+\[
+\begin{aligned}
+\R&=\{2,8,32\}\ \cup\ \{64/3,128/3\}
+       \ \cup\ \{64/15,128/15,256/15,512/15\},\\
+\U&=\{1,2\}\cup\{q,2q,4q:q\in\R\},\qquad
+\D=\{2^{-j}p:p\in\U,\ 0\le j\le 16\}.
+\end{aligned}
+\]
+\begin{theorem}\label{main}
+Suppose for every cardinal $\eta<\K$ there are $\Theta\subset V$ and $\rho<\K$ with $\eta<\card\Theta<\K$ such that
+\[
+ \card{E_{d(\theta-\theta')}}\le\rho
+ \qquad(d\in\D\cup 2\D,\ \theta,\theta'\in\Theta).
+ \tag{1}
+\]
+Then there exists a good set of size $\K$.
+\end{theorem}
+\noindent In particular it suffices that every map $[\K]^2\to\cf\K$ have range bounded strictly below $\cf\K$ when restricted to $[H]^2$ for some $H$ of arbitrarily large size below $\K$. Indeed, under the contrary assumption that every good set is small, $E_d+d/2$ is good for each $d$, since its pair sums belong to $S+S$. Colour each unordered pair by a common index bounding the finitely many defect sizes in both directions in a fixed increasing cofinal sequence of cardinals below $\K$. This gives (1).
+
+The question for $V=\mathbb R$ is due to Erd\H os \cite{bloom}. The regular case and a singular criterion involving up to $2^{27}$ indices appear in \cite{dom}. We use its defect idea and uniform bound below. Our comparison concerns the arity of the hypothesis. No strict separation between the partition principles is claimed.
+\newpage
+\sect{2. Uniform bounds and averaging with one centre}
+Assume throughout the proof that every good set has size less than $\K$. Write $\mu=\cf\K$. A family has \emph{unbounded sizes} if the supremum of its member sizes is $\K$, with each size below $\K$. We can pass to subsets of arbitrarily large regular sizes $\lambda$ with $\mu<\lambda<\K$, since $\K$ is a limit cardinal.
+
+\begin{lemma}\label{glue}
+If a family $\mathcal F$ of good sets has unbounded sizes, there is an $x\in\bigcup\mathcal F$ such that
+$\sup_{A\in\mathcal F}\card{A\cap(S-x)}=\K$.
+\end{lemma}
+\begin{proof}
+Otherwise assign to each $x$ its bound $\beta_x<\K$. Recursively select $\mu$ blocks, with sizes exceeding successive terms of a cofinal sequence in $\K$. At stage $i<\mu$ the union $Y$ of earlier blocks has size below $\K$. Arrange also that each earlier block has a uniform bound below $\K$ on the $\beta_x$ of its members. Thus $\sup_{x\in Y}\beta_x<\K$. Choose a regular $\lambda<\K$ larger than these two bounds, $\mu$ and the current cofinal term. From a member of $\mathcal F$ of size at least $\lambda$, discard $Y$ and all $S-x$ for $x\in Y$, losing fewer than $\lambda$ points. Among $\lambda$ remaining points thin to $\lambda$ whose bounds lie below one common cofinal term, using regularity and $\mu<\lambda$. Their union with the earlier blocks is good. The final union contradicts the assumption.
+\end{proof}
+
+\noindent For a dyadic $\delta\in(0,1]$ and $l\in V$ put
+\[
+ B(\delta,l)=\{b:b,2b\notin S,\ b+l\in S,\ \delta(b-l)\in S\}.
+\]
+For fixed $d$, outside a set of fewer than $\K$ starting points $s$, the conditions $s,s+d\in S$ imply $s+\delta d\in S$. Indeed, subdivide the segment by repeated bisection up to the denominator of $\delta$. The first failure puts $s$ in one of finitely many translates of $E_{d/2^j}$. Each such defect set is small by the argument after Theorem~\ref{main}.
+
+\begin{lemma}[Uniform bound, cf.\ {\cite[Sec.~4.2]{dom}}]\label{fine}
+The sizes of good subsets of $B(\delta,l)$ have a common bound below $\K$.
+\end{lemma}
+\begin{proof}
+For fixed $x\in B(\delta,l)$, if $b\in B(\delta,l)$ and $b+x\in S$, the segment from $b+l$ to $b+x$ has direction $x-l$. Its point at $\delta$ equals $(b+l)+\delta(x-l)\in S+S$, so is outside $S$. The preceding observation bounds the number of such $b$ below $\K$. Apply Lemma~\ref{glue}.
+\end{proof}
+
+\noindent We also use a graph dichotomy on $\lambda$ vertices for infinite regular $\lambda$. Either there is an independent set of size $\lambda$, or one vertex has $\lambda$ neighbours. If all degrees are smaller, greedily pick vertices for $\lambda$ steps. For a relation allowing loops, first keep $\lambda$ looped vertices if possible, and otherwise delete the fewer than $\lambda$ looped vertices before applying the dichotomy.
+\newpage
+\sect{3. Selecting blocks with controlled differences}
+Fix an arbitrarily large regular $\lambda$ as above. Take $\Theta$ of size $\lambda$ by thinning (1), and $W=\operatorname{span}_{\Q}(\Theta\cup F)$ for any prescribed finite $F\subset V$. Choose $e\notin W$ so that
+\[
+  (pe+W)\cap E_{d(\theta-\theta')}=\varnothing
+  \quad(p\in\U,\ d\in\D,\ \theta,\theta'\in\Theta).
+  \tag{2}
+\]
+Indeed at most $\max(\lambda,\rho)$ choices of $e$ are excluded by these constraints. We may additionally avoid any specified set of fewer than $\K$ values of $e$.
+
+Start with $Z=e+\Theta$. Allow thinning to size $\lambda$ and the operation
+\[
+ Z\ \longmapsto\ \{(z_0+z)/2:z\in Z'\},\quad z_0\in Z,\quad
+ Z'\subseteq Z,\quad\card{Z'}=\lambda. \tag{3}
+\]
+After $j$ such operations each difference is $2^{-j}(\theta-\theta')$ and $Z\subset e+W$. Thus (2) preserves every assertion $pZ+v\subset S$ for $p\in\U$, $v\in W$ through the next operation, for $j\le16$. Here $pZ$ always denotes scalar multiplication.
+
+\noindent\textbf{Decision.} Given a test $pz+v\in S$, one may obtain either $pZ+v\subset S$ or
+\[
+ p(z+z')/2+v\notin S\quad(z,z'\in Z). \tag{4}
+\]
+Use the graph dichotomy for the relation defined by membership of this midpoint in $S$. Many loops give the first outcome by thinning. A star gives it by (3). An independent set gives (4). At most one operation is spent, and (4) implies nonmembership on the diagonal. We only carry positive assertions through later operations. The choice of one centre in (3) cancels it from every subsequent difference, even after earlier centres have been used.
+
+\noindent\textbf{Initial membership.} We can arrange $Z\subset S$ at arbitrarily large regular sizes, allowing translations and independent rescaling of $e$ and $\Theta$ by factors in $\{1,2\}$. For clarity, use a sequence of configurations indexed by $i<\mu$, with regular sizes tending cofinally to $\K$. Include in $W_i$ the $i$-th member of a fixed increasing cover of $V$ by subspaces of size below $\K$, choosing $\lambda_i$ larger than that member. This still gives $\card{W_i}=\lambda_i$.
+
+Impose (2) also with $p,d$ replaced by $ap,bd$ for all $a,b\in\{1,2\}$, using (1). Thus $ae,b\Theta$ can serve as initial data. If the sets
+\[
+ (ae+b\Theta+v)\cap S\qquad(a,b\in\{1,2\},\ v\in W_i)
+\]
+have unbounded sizes across the configurations, take those intersections and thin to regular sizes. Translation by $v$ preserves (2) since $v\in W_i$. The ambient $W_i$ may now be larger than the retained block. All exclusions have already been imposed.
+\newpage
+Otherwise there is a common bound $\beta<\K$. For $\lambda_i>\beta$ discard the points of $Z$ in $S$ and those with $2z\in S$. In the graph $z+z'\in S$ on the remaining points every degree is at most $\beta$, using $z+Z=2e+\Theta+(z-e)$. Hence there is a good subset of size $\lambda_i$. For every fixed $x\in V$, the part of each such subset in $S-x$ has size at most $\beta$ eventually, since $x\in W_i$ eventually. The earlier sizes are bounded below $\K$ because their indices form a bounded subset of $\mu$. This contradicts Lemma~\ref{glue} and proves initial membership.
+
+\sect{4. A finite choice of dilations}
+Start with the resulting blocks $Z\subset S$. For each $q$ in increasing order within each of the three displayed groups of $\R$, taking the groups from left to right, if $\lambda$ points satisfy $qz\in S$, retain them. Otherwise discard the points satisfying it and decide $2qz\in S$ by Section~3. In the second outcome of that decision $qZ$ is good, and we stop. In the first outcome we continue with $2qZ\subset S$. Thus, if all nine tests are passed without stopping, for every remaining $z$ we have
+\[
+ z\in S,\qquad qz\in S\ \text{or}\ 2qz\in S\qquad(q\in\R).
+\]
+This is impossible. Write $u=64z$. The first three tests and exclusion of doubles give $4z,16z,u\in S$. For $v=u/3$ or $u/15$, the tests at $v,2v$ (as multiples of $z$) imply that $v\in S$ forces $4v\in S$. For $v=u/15$, the tests at $4v,8v$ then force $16v\in S$. These conclusions contradict $u+v=4v$ or $u+v=16v$, respectively. Thus $2u/3,2u/15\in S$. Since $4u/15\notin S$, we also get $8u/15\in S$, contradicting
+\[
+ 2u/15+8u/15=2u/3 .
+\]
+
+Equivalently, each of the $2^9$ sets obtained by adjoining one of $q,2q$ for each $q\in\R$ to $\{1\}$ contains a Schur triple. This finite check uses only rational arithmetic.
+
+One fixed $q\in\R$ therefore gives good $qZ$ at unbounded sizes. By Lemma~\ref{glue} some $qx$ in their union, with $x\in S$, has unboundedly many neighbours across these blocks. Write $h=qx$ and $\delta=1/q$, a dyadic in $(0,1/2]$. Restrict to the neighbours and thin again to arbitrarily large regular sizes. We now have, writing $a=qz$,
+\[
+ \delta a=z\in S,\qquad a+h\in S,\qquad \delta h=x\in S. \tag{5}
+\]
+We may require $x\in W_i$ since omitting any bounded initial segment leaves unbounded sizes. All retained positive tests therefore persist under (3).
+\newpage
+\sect{5. Three midpoint tests}
+Choose a block from (5) of regular size larger than all three bounds from Lemma~\ref{fine} for
+\[
+ (\delta,h/2),\qquad(\delta/2,h/2),\qquad(1/2,-h/2).
+\]
+Also require its size to exceed the sizes of the finitely many exceptional sets for dyadic interpolation at fraction $2\delta$ in direction $h/2$, and at fraction $1/2$ in direction $2h$. These sizes are below $\K$ and depend only on the fixed parameters. At any stage of the argument, if a nonconstant affine form $b$ in $z$ and $b+h/2$ both belong to $S$ throughout the block, interpolation gives $b+x\in S$ for some $z$, impossible. Discarding the exceptional points also lets us exclude one endpoint pointwise when the other holds throughout.
+
+We use the following implication. Suppose $b$ is an affine form with slope $q$ or $2q$, offset in $W_i$, and
+\[
+ b+l\in S,\qquad r(b-l)\in S,\qquad b\notin S
+\]
+throughout a block, for one of the three pairs $(r,l)$ above. Decide $2b\in S$. Outcome (4) would make the values of $b$ a good subset of $B(r,l)$ larger than its bound. Consequently, after thinning or one operation (3), $2b\in S$ holds throughout. Only the positive assertions with slopes in $\U$ are needed subsequently.
+
+First take $b=a+h/2$. Its upper endpoint $a+h$ lies in $S$, and $\delta a\in S$. The preceding exclusion and the first pair yield $2a+h\in S$. Next take $b=2a+h/2$. The endpoint $2a+h$ and $(\delta/2)2a\in S$ give $4a+h\in S$. Finally take $b=2a+3h/2$. Here the lower endpoint $2a+h$ lies in $S$ and $(2a+2h)/2=a+h\in S$, giving $4a+3h\in S$. Each exclusion removes fewer points than the block size. At most nine operations in Section~4 and three here have been used.
+
+The midpoint of $4a+h$ and $4a+3h$ therefore lies in $S$ for some $z$. It is $2(2a+h)$, a double of a member of $S$. This contradiction proves Theorem~\ref{main}.\hfill$\square$
+
+\noindent\textbf{Remaining question.} A counterexample would force the finite maximum of the defect sizes in (1), taken over both orientations, to be unbounded in $\K$ on every sufficiently large set of pairs induced by a vertex set. It remains to exclude this possibility for sum-free sets without a good set of size $\K$.
+
+{\small
+\begin{thebibliography}{2}\setlength{\itemsep}{1pt}
+\bibitem{bloom} T.~F. Bloom, \href{https://www.erdosproblems.com/949}{Erd\H os Problem 949}. See also the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/949.lean}{Formal Conjectures statement}.
+\bibitem{dom} Dominik-O22, \href{https://github.com/Dominik-O22/erdos949-regular/blob/main/docs/zfc.md}{Erd\H os 949, ZFC proofs of the regular case and of the singular-case criterion}, 2 December 2026, especially Sections 2--6. See the \href{https://erdosproblemaday.com/day/949-sum-free-reals-yes-under-ch-lean-proof-checked}{independent review} for the earlier regular-case result.
+\end{thebibliography}
+\noindent Draft developed with ChatGPT. No formal verification or external review of this note.
+}
+\end{document}

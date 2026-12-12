@@ -7894,8 +7894,8 @@ theorem t54_tail_ibp_bound {F W : ℝ → ℂ} {W₁ : ℂ} {R : ℝ}
       have hG : ∀ t ∈ Set.uIcc (4 / 5 : ℝ) 1,
           HasDerivAt G ((1 - t) * Real.exp (-c * (1 - t))) t := by
         intro t _
-        have h1mt : HasDerivAt (fun s : ℝ => 1 - s) (-1) t := by
-          simpa using (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)
+        have h1mt : HasDerivAt (fun s : ℝ => 1 - s) (-1) t :=
+          (hasDerivAt_id t).const_sub (1 : ℝ)
         have hlin : HasDerivAt (fun s : ℝ => c * (1 - s) + 1) (-c) t := by
           have h := (h1mt.const_mul c).add_const 1
           refine h.congr_deriv ?_

@@ -6526,14 +6526,28 @@ theorem clusterIntegral_eq_clusterPoly (k : ℕ) (ℓ : Fin k → ℂ) :
     rw [hterm]
     ring
   simp_rw [hexpand]
-  rw [MeasureTheory.integral_finset_sum _ (fun S _ => (integral_Ioi_pow_mul_exp_neg S.card).1.const_mul _)]
-  · unfold clusterPoly symMultiAffine
-    refine Finset.sum_congr rfl ?_
-    intro S _
-    rw [MeasureTheory.integral_const_mul, (integral_Ioi_pow_mul_exp_neg S.card).2]
-    ring
-  · intro S _
-    exact (integral_Ioi_pow_mul_exp_neg S.card).1.const_mul _
+  have hint_sum : ∀ (T : Finset (Finset (Fin k))),
+      MeasureTheory.IntegrableOn
+        (fun u : ℝ => ∑ S ∈ T, ((-1 : ℂ) ^ S.card * (∏ j ∈ S, ℓ j)) *
+          (((u : ℂ) ^ S.card) * Complex.exp (-(u : ℂ)))) (Set.Ioi (0 : ℝ)) ∧
+      ∫ u in Set.Ioi (0 : ℝ), ∑ S ∈ T, ((-1 : ℂ) ^ S.card * (∏ j ∈ S, ℓ j)) *
+          (((u : ℂ) ^ S.card) * Complex.exp (-(u : ℂ))) =
+        ∑ S ∈ T, (-1 : ℂ) ^ S.card * (Nat.factorial S.card : ℂ) * ∏ j ∈ S, ℓ j := by
+    intro T
+    induction T using Finset.induction_on with
+    | empty =>
+      simp
+    | insert S T hST ih =>
+      have hS_int : MeasureTheory.IntegrableOn
+          (fun u : ℝ => ((-1 : ℂ) ^ S.card * (∏ j ∈ S, ℓ j)) *
+            (((u : ℂ) ^ S.card) * Complex.exp (-(u : ℂ)))) (Set.Ioi (0 : ℝ)) :=
+        (integral_Ioi_pow_mul_exp_neg S.card).1.const_mul _
+      simp_rw [Finset.sum_insert hST]
+      refine ⟨hS_int.add ih.1, ?_⟩
+      rw [MeasureTheory.integral_add hS_int ih.1, ih.2,
+        MeasureTheory.integral_const_mul, (integral_Ioi_pow_mul_exp_neg S.card).2]
+      ring
+  exact (hint_sum (Finset.univ : Finset (Fin k)).powerset).2
 
 /-- Section 5.2 unconditional lower bound on the finite-cluster Laplace integral:
     `1 / (32 * k^2) ≤ ‖∫_{u > 0} e^{-u} ∏_{j=1}^k (1 - u ℓ_j) du‖`. -/

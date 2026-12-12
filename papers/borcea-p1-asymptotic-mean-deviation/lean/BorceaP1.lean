@@ -12491,4 +12491,570 @@ end NormalizationAndLemma21
 #print axioms NormalizedCounterexample.e7_integral_bound
 #print axioms NormalizedCounterexample.F1_bound
 
+/-! ## Section 5 End-to-End Closure (`thm:large`) on `NormalizedCounterexample`
+
+    Wires `NormalizedCounterexample` (Section 2) directly into the Section 5.1
+    small-scale (`thm_large_small_scale_closure`) and Section 5.2 finite-cluster
+    (`thm_large_finite_cluster_closure`) engines, unconditionally proving Paper
+    Theorem `thm:large`: no normalized counterexample exists with `10^20 ≤ r₁`
+    and `10^3400 ≤ m` (in particular, `n ≥ 10^3500`). -/
+
+section LargeOffsetClosureNormalized
+
+/-- Elementary algebraic second-moment bound for large-offset normalized counterexamples:
+    if `1 < d k`, `‖v k‖ = r / d k`, `r - d k ≤ e k`, `0 ≤ e k`, and `∑ e k ≤ m`,
+    then `(∑ ‖v k‖ ^ 2) / m ≤ r + 2`. -/
+theorem large_offset_second_moment_le {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 ≤ r)
+    (v : Fin m → ℂ) (d e : Fin m → ℝ)
+    (hd : ∀ k, 1 < d k)
+    (hv_norm : ∀ k, ‖v k‖ = r / d k)
+    (he_ge : ∀ k, r - d k ≤ e k)
+    (he_nn : ∀ k, 0 ≤ e k)
+    (he_sum : ∑ k : Fin m, e k ≤ (m : ℝ)) :
+    (∑ k : Fin m, ‖v k‖ ^ 2) / (m : ℝ) ≤ r + 2 := by
+  have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
+  have hpt : ∀ k : Fin m, ‖v k‖ ^ 2 ≤ (r + 1) * e k + 1 := by
+    intro k
+    have hdk_pos : 0 < d k := lt_trans zero_lt_one (hd k)
+    have hdk2_pos : 0 < d k ^ 2 := sq_pos_of_pos hdk_pos
+    rw [hv_norm k, div_pow, div_le_iff₀ hdk2_pos]
+    by_cases hrd : r ≤ d k
+    · have hr2 : r ^ 2 ≤ d k ^ 2 := sq_le_sq' (by linarith) hrd
+      have he_term : 0 ≤ (r + 1) * e k := mul_nonneg (by linarith) (he_nn k)
+      nlinarith
+    · push Not at hrd
+      have hfac : ((r + 1) * (r - d k) + 1) * d k ^ 2 - r ^ 2 =
+          (d k - 1) * (r - d k) * ((r + 1) * d k + r) := by ring
+      have hfac_nn : 0 ≤ (d k - 1) * (r - d k) * ((r + 1) * d k + r) := by
+        have h1 : 0 ≤ d k - 1 := by linarith [hd k]
+        have h2 : 0 ≤ r - d k := by linarith
+        have h3 : 0 ≤ (r + 1) * d k + r := by nlinarith
+        exact mul_nonneg (mul_nonneg h1 h2) h3
+      have hle1 : r ^ 2 ≤ ((r + 1) * (r - d k) + 1) * d k ^ 2 := by linarith
+      have hle2 : ((r + 1) * (r - d k) + 1) * d k ^ 2 ≤ ((r + 1) * e k + 1) * d k ^ 2 := by
+        have hsub : (r + 1) * (r - d k) + 1 ≤ (r + 1) * e k + 1 := by
+          nlinarith [he_ge k]
+        exact mul_le_mul_of_nonneg_right hsub hdk2_pos.le
+      exact hle1.trans hle2
+  have hsum : ∑ k : Fin m, ‖v k‖ ^ 2 ≤ (r + 1) * (∑ k : Fin m, e k) + (m : ℝ) := by
+    calc ∑ k : Fin m, ‖v k‖ ^ 2
+        ≤ ∑ k : Fin m, ((r + 1) * e k + 1) := Finset.sum_le_sum fun k _ => hpt k
+      _ = (r + 1) * (∑ k : Fin m, e k) + (m : ℝ) := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+            Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+  rw [div_le_iff₀ hm_pos]
+  nlinarith
+
+/-- Logarithmic derivative rule for finite products `t ↦ ∏ k ∈ S, (1 - t * w k)`. -/
+theorem hasDerivAt_prod_one_sub {ι : Type*} [DecidableEq ι] (S : Finset ι)
+    (w : ι → ℂ) (u : ℝ)
+    (hne : ∀ k ∈ S, (1 : ℂ) - (u : ℂ) * w k ≠ 0) :
+    HasDerivAt (fun t : ℝ => ∏ k ∈ S, ((1 : ℂ) - (t : ℂ) * w k))
+      (-(∑ k ∈ S, w k / ((1 : ℂ) - (u : ℂ) * w k)) *
+        ∏ k ∈ S, ((1 : ℂ) - (u : ℂ) * w k)) u := by
+  induction S using Finset.induction_on with
+  | empty =>
+    simp only [Finset.prod_empty, Finset.sum_empty, neg_zero, zero_mul]
+    exact hasDerivAt_const u (1 : ℂ)
+  | @insert a s ha ih =>
+    have hfa : (1 : ℂ) - (u : ℂ) * w a ≠ 0 := hne a (Finset.mem_insert_self a s)
+    have ih' := ih (fun k hk => hne k (Finset.mem_insert_of_mem hk))
+    have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) (1 : ℂ) u := by
+      change HasDerivAt (⇑Complex.ofRealCLM) (Complex.ofRealCLM 1) u
+      exact Complex.ofRealCLM.hasDerivAt
+    have hf : HasDerivAt (fun t : ℝ => (1 : ℂ) - (t : ℂ) * w a) (-w a) u := by
+      have hmul : HasDerivAt (fun t : ℝ => (t : ℂ) * w a) (1 * w a) u := h1.mul_const (w a)
+      have hsub := (hasDerivAt_const u (1 : ℂ)).fun_sub hmul
+      convert hsub using 1
+      ring
+    have hprod := hf.fun_mul ih'
+    have hfun : (fun t : ℝ => ∏ k ∈ insert a s, ((1 : ℂ) - (t : ℂ) * w k)) =
+        (fun t : ℝ => ((1 : ℂ) - (t : ℂ) * w a) * ∏ k ∈ s, ((1 : ℂ) - (t : ℂ) * w k)) := by
+      ext t
+      exact Finset.prod_insert ha
+    rw [hfun]
+    convert hprod using 1
+    rw [Finset.sum_insert ha, Finset.prod_insert ha]
+    field_simp [hfa]
+    ring
+
+/-- Unconditional quadratic-exponential upper envelope for `∏ k ∈ S, (1 - u * w k)`:
+    `‖∏ k ∈ S, (1 - u * w k)‖ ≤ exp(-Re(∑ w k) * u + (∑ ‖w k‖ ^ 2) * u ^ 2 / 2)`. -/
+theorem prod_one_sub_linear_exp_bound {ι : Type*} (S : Finset ι) (w : ι → ℂ) (u : ℝ) :
+    ‖∏ k ∈ S, ((1 : ℂ) - (u : ℂ) * w k)‖ ≤
+      Real.exp (-(∑ k ∈ S, w k).re * u + (∑ k ∈ S, ‖w k‖ ^ 2) * u ^ 2 / 2) := by
+  have hfac : ∀ k ∈ S,
+      ‖(1 : ℂ) - (u : ℂ) * w k‖ ≤ Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2) := by
+    intro k _
+    have hsq_eq : ‖(1 : ℂ) - (u : ℂ) * w k‖ ^ 2 =
+        1 - 2 * (w k).re * u + ‖w k‖ ^ 2 * u ^ 2 := by
+      rw [Complex.sq_norm, Complex.normSq_apply, Complex.sq_norm, Complex.normSq_apply]
+      simp only [Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.ofReal_re,
+        Complex.ofReal_im, zero_mul, sub_zero, Complex.sub_im, Complex.one_im,
+        Complex.mul_im, zero_sub]
+      ring
+    have hexp_le : 1 - 2 * (w k).re * u + ‖w k‖ ^ 2 * u ^ 2 ≤
+        Real.exp (-2 * (w k).re * u + ‖w k‖ ^ 2 * u ^ 2) := by
+      have h := Real.add_one_le_exp (-2 * (w k).re * u + ‖w k‖ ^ 2 * u ^ 2)
+      linarith
+    have hexp_sq : Real.exp (-2 * (w k).re * u + ‖w k‖ ^ 2 * u ^ 2) =
+        (Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2)) ^ 2 := by
+      rw [sq, ← Real.exp_add]
+      congr 1
+      ring
+    have hsq_le : ‖(1 : ℂ) - (u : ℂ) * w k‖ ^ 2 ≤
+        (Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2)) ^ 2 := by
+      linarith
+    nlinarith [norm_nonneg ((1 : ℂ) - (u : ℂ) * w k),
+      Real.exp_pos (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2)]
+  rw [norm_prod]
+  calc ∏ k ∈ S, ‖(1 : ℂ) - (u : ℂ) * w k‖
+      ≤ ∏ k ∈ S, Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2) :=
+        Finset.prod_le_prod (fun k _ => norm_nonneg _) hfac
+    _ = Real.exp (∑ k ∈ S, (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2)) :=
+        (Real.exp_sum S _).symm
+    _ = Real.exp (-(∑ k ∈ S, w k).re * u + (∑ k ∈ S, ‖w k‖ ^ 2) * u ^ 2 / 2) := by
+        congr 1
+        rw [Finset.sum_add_distrib, Complex.re_sum, ← Finset.sum_mul, ← Finset.sum_neg_distrib,
+          ← Finset.sum_div, ← Finset.sum_mul]
+        simp only [neg_mul]
+
+/-- **Paper Theorem `thm:large` (Unconditional Large-Offset Closure)**:
+    No `NormalizedCounterexample m` exists with `m ≥ 10^{3400}` (in particular `n ≥ 10^{3500}`)
+    and offset radius `r₁ = ‖z 0 - b‖ ≥ 10^{20}`. -/
+theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
+    (hm_ge : (10 : ℝ) ^ 3400 ≤ (m : ℝ))
+    (hr_ge : (10 : ℝ) ^ 20 ≤ ‖nc.z 0 - nc.b‖) :
+    False := by
+  have hm_pos_r : (0 : ℝ) < (m : ℝ) := lt_of_lt_of_le (by positivity) hm_ge
+  have hm_ne_c : (m : ℂ) ≠ 0 := by exact_mod_cast nc.hm.ne'
+  set c : ℂ := nc.z 0 - nc.b
+  set r : ℝ := ‖c‖
+  have hr_pos : 0 < r := lt_of_lt_of_le (by positivity) hr_ge
+  set v : Fin m → ℂ := fun k => c / (nc.z 0 - nc.ζ k)
+  set d : Fin m → ℝ := fun k => ‖nc.z 0 - nc.ζ k‖
+  set e : Fin m → ℝ := fun k => ‖nc.ζ k - nc.b‖
+  set β : ℝ := r / (m : ℝ)
+  have hβ_pos : 0 < β := div_pos hr_pos hm_pos_r
+  have hd : ∀ k : Fin m, 1 < d k := nc.hcrit
+  have hdk_pos : ∀ k : Fin m, 0 < d k := fun k => lt_trans zero_lt_one (hd k)
+  have hdk_ne : ∀ k : Fin m, nc.z 0 - nc.ζ k ≠ 0 := fun k => norm_pos_iff.mp (hdk_pos k)
+  have hv_norm : ∀ k : Fin m, ‖v k‖ = r / d k := fun k => norm_div c (nc.z 0 - nc.ζ k)
+  have hv_le : ∀ k : Fin m, ‖v k‖ ≤ r := fun k => by
+    rw [hv_norm k, div_le_iff₀ (hdk_pos k)]
+    nlinarith [hd k, hr_pos]
+  have he_eq : ∀ k : Fin m, e k = d k * ‖(1 : ℂ) - v k‖ := by
+    intro k
+    have hsub : (1 : ℂ) - v k = (nc.b - nc.ζ k) / (nc.z 0 - nc.ζ k) := by
+      dsimp [v, c]
+      field_simp [hdk_ne k]
+      ring
+    rw [hsub, norm_div, mul_div_cancel₀ _ (hdk_pos k).ne', norm_sub_rev]
+  have he_ge : ∀ k : Fin m, r - d k ≤ e k := by
+    intro k
+    have htri : ‖c‖ ≤ ‖nc.z 0 - nc.ζ k‖ + ‖nc.ζ k - nc.b‖ := by
+      have heq : c = (nc.z 0 - nc.ζ k) + (nc.ζ k - nc.b) := by dsimp [c]; ring
+      rw [heq]
+      exact norm_add_le _ _
+    linarith
+  have he_nn : ∀ k : Fin m, 0 ≤ e k := fun k => norm_nonneg _
+  have he_sum : ∑ k : Fin m, e k ≤ (m : ℝ) := nc.majorization
+  have hβ_le_half : β ≤ 501 / 1000 := by
+    have hr_half := nc.r_le_half
+    dsimp [β]
+    rw [div_le_iff₀ hm_pos_r]
+    have hm_ge_1000 : (1000 : ℝ) ≤ (m : ℝ) :=
+      le_trans (ten_pow_le_ten_pow (by omega)) hm_ge
+    linarith
+  -- Integral upper bound `‖∫₀^m G(u) du‖ ≤ exp(1 - r)` via change of variables `u = m * t`
+  have hJ_upper : ‖∫ u in (0 : ℝ)..(m : ℝ),
+      ∏ k : Fin m, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)‖ ≤ Real.exp (1 - r) := by
+    let f : ℝ → ℂ := fun t => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)
+    have hcomp := intervalIntegral.integral_comp_div
+      (f := f) (a := (0 : ℝ)) (b := (m : ℝ)) hm_pos_r.ne'
+    rw [zero_div, div_self hm_pos_r.ne'] at hcomp
+    have hcongr : (∫ u in (0 : ℝ)..(m : ℝ),
+        ∏ k : Fin m, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)) =
+        ∫ u in (0 : ℝ)..(m : ℝ), f (u / (m : ℝ)) := by
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      dsimp [f]
+      refine Finset.prod_congr rfl fun k _ => ?_
+      rw [Complex.ofReal_div, Complex.ofReal_natCast]
+    rw [hcongr, hcomp, norm_smul, Real.norm_of_nonneg hm_pos_r.le]
+    have he7 := nc.e7_integral_bound
+    have hs_le_one : ((∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2) ≤ 1 := by
+      refine Real.rpow_le_one (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hm_pos_r.le) ?_
+        (by positivity)
+      rw [div_le_one hm_pos_r]
+      calc ∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2
+          ≤ ∑ _k : Fin m, (1 : ℝ) := by
+            refine Finset.sum_le_sum fun k _ => ?_
+            rw [norm_inv, inv_pow]
+            exact inv_le_one_of_one_le₀ (by nlinarith [hd k])
+        _ = (m : ℝ) := by
+            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    have hexp_le : Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) ≤ Real.exp (1 - r) :=
+      Real.exp_le_exp.mpr (by nlinarith [sq_nonneg ‖nc.b‖])
+    have he7' : ‖∫ t in (0 : ℝ)..1, f t‖ ≤ (((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r) := by
+      have h1 : (((m + 1 : ℕ) : ℝ)⁻¹) *
+            Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
+            ((∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2) ≤
+          (((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r) * 1 := by
+        refine mul_le_mul (mul_le_mul_of_nonneg_left hexp_le (by positivity))
+          hs_le_one (Real.rpow_nonneg
+            (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hm_pos_r.le) _)
+          (by positivity)
+      rw [mul_one] at h1
+      exact he7.trans h1
+    have hm_ratio : (m : ℝ) * (((m + 1 : ℕ) : ℝ)⁻¹) ≤ 1 := by
+      rw [← div_eq_mul_inv, div_le_one (by positivity)]
+      push_cast
+      linarith
+    calc (m : ℝ) * ‖∫ t in (0 : ℝ)..1, f t‖
+        ≤ (m : ℝ) * ((((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r)) :=
+          mul_le_mul_of_nonneg_left he7' hm_pos_r.le
+      _ = ((m : ℝ) * (((m + 1 : ℕ) : ℝ)⁻¹)) * Real.exp (1 - r) := by ring
+      _ ≤ 1 * Real.exp (1 - r) := mul_le_mul_of_nonneg_right hm_ratio (Real.exp_pos _).le
+      _ = Real.exp (1 - r) := one_mul _
+  -- Split into finite-cluster (`β > 10⁻¹²`) vs small-scale (`β ≤ 10⁻¹²`)
+  by_cases hβ_gt : (1 / 10 ^ 12 : ℝ) < β
+  · exact thm_large_finite_cluster_closure hm_ge hβ_gt hβ_le_half v d e hd hv_norm
+      he_eq he_ge he_sum hJ_upper
+  · push Not at hβ_gt
+    set w : Fin m → ℂ := fun k => v k / (m : ℂ)
+    set S : ℝ := (∑ k : Fin m, ‖v k‖ ^ 2) / (m : ℝ)
+    set Q : ℝ := S / (m : ℝ)
+    set p : ℂ := (∑ k : Fin m, v k) / (m : ℂ)
+    set Γ : ℂ := ∑ k : Fin m, (v k) ^ 2
+    set γ : ℂ := Γ / ((m : ℂ) * (S : ℂ))
+    set U₁ : ℝ := (1 / 1000 : ℝ) / β
+    have hw_norm : ∀ k : Fin m, ‖w k‖ ≤ β := fun k => by
+      dsimp [w, β]
+      rw [norm_div, Complex.norm_natCast]
+      exact div_le_div_of_nonneg_right (hv_le k) hm_pos_r.le
+    have hw_sum : ∑ k : Fin m, w k = p := by
+      dsimp [w, p]
+      rw [← Finset.sum_div]
+    have hw_sq_sum : ∑ k : Fin m, ‖w k‖ ^ 2 = Q := by
+      dsimp [w, Q, S]
+      simp_rw [norm_div, Complex.norm_natCast, div_pow]
+      rw [← Finset.sum_div, div_div, sq]
+    have hS_pos : 0 < S := by
+      dsimp [S]
+      refine div_pos ?_ hm_pos_r
+      have h0 : (0 : ℝ) < ‖v ⟨0, nc.hm⟩‖ ^ 2 := by
+        rw [hv_norm ⟨0, nc.hm⟩]
+        positivity
+      exact lt_of_lt_of_le h0
+        (Finset.single_le_sum (fun k _ => sq_nonneg ‖v k‖) (Finset.mem_univ ⟨0, nc.hm⟩))
+    have hQ_pos : 0 < Q := div_pos hS_pos hm_pos_r
+    have hS_upper : S ≤ r + 2 :=
+      large_offset_second_moment_le nc.hm (by linarith) v d e hd hv_norm he_ge he_nn he_sum
+    have hQ_le : Q ≤ (1001 / 1000 : ℝ) * β := by
+      dsimp [Q, β]
+      rw [div_le_iff₀ hm_pos_r]
+      have hr2 : r + 2 ≤ (1001 / 1000 : ℝ) * r := by linarith
+      calc S ≤ r + 2 := hS_upper
+        _ ≤ (1001 / 1000 : ℝ) * r := hr2
+        _ = (1001 / 1000 : ℝ) * (r / (m : ℝ)) * (m : ℝ) := by
+            field_simp [hm_pos_r.ne']
+    -- `‖1 - p‖ ≤ 1`, hence `0 ≤ p.re` and `‖p‖ < 3`
+    have h1_sub_p : ‖(1 : ℂ) - p‖ ≤ 1 := by
+      have hdiff : (1 : ℂ) - p = (∑ k : Fin m, ((1 : ℂ) - v k)) / (m : ℂ) := by
+        dsimp [p]
+        rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+          nsmul_eq_mul, mul_one, sub_div, div_self hm_ne_c]
+      rw [hdiff, norm_div, Complex.norm_natCast, div_le_one hm_pos_r]
+      calc ‖∑ k : Fin m, ((1 : ℂ) - v k)‖
+          ≤ ∑ k : Fin m, ‖(1 : ℂ) - v k‖ := norm_sum_le _ _
+        _ ≤ ∑ k : Fin m, e k := by
+            refine Finset.sum_le_sum fun k _ => ?_
+            rw [he_eq k]
+            nlinarith [hd k, norm_nonneg ((1 : ℂ) - v k)]
+        _ ≤ (m : ℝ) := he_sum
+    have hp_re : 0 ≤ p.re := by
+      have hre : 1 - p.re ≤ ‖(1 : ℂ) - p‖ := by
+        calc 1 - p.re = ((1 : ℂ) - p).re := by simp
+          _ ≤ ‖(1 : ℂ) - p‖ := Complex.re_le_norm _
+      linarith
+    have hp_lt3 : ‖p‖ < 3 := by
+      have htri : ‖p‖ ≤ ‖(1 : ℂ)‖ + ‖(1 : ℂ) - p‖ := by
+        have heq : p = (1 : ℂ) - ((1 : ℂ) - p) := by ring
+        rw [heq]
+        exact norm_sub_le (1 : ℂ) ((1 : ℂ) - p)
+      rw [norm_one] at htri
+      linarith
+    let G : ℝ → ℂ := fun u => ∏ k : Fin m, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)
+    let P₀ : ℝ → ℂ := fun u => ∑ k : Fin m, w k / ((1 : ℂ) - (u : ℂ) * w k)
+    let P₀' : ℝ → ℂ := fun u => ∑ k : Fin m, w k ^ 2 / ((1 : ℂ) - (u : ℂ) * w k) ^ 2
+    let E : ℝ → ℂ := fun u => ∑ k : Fin m,
+      (Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k + ((u : ℂ) * w k) ^ 2 / 2)
+    have hG_eq_w : ∀ u : ℝ, G u = ∏ k : Fin m, ((1 : ℂ) - (u : ℂ) * w k) := fun u => by
+      dsimp [G, w]
+      refine Finset.prod_congr rfl fun k _ => ?_
+      ring
+    have hG0 : G 0 = 1 := by simp [G]
+    have hP0 : P₀ 0 = p := by simp [P₀, hw_sum]
+    have hGcont : ContinuousOn G (Set.Icc (0 : ℝ) (m : ℝ)) := by
+      have hcont : Continuous G := by
+        dsimp [G]
+        refine continuous_finset_prod _ fun k _ => ?_
+        exact continuous_const.sub ((Complex.continuous_ofReal.div_const _).mul continuous_const)
+      exact hcont.continuousOn
+    have hGenv : ∀ u ∈ Set.Icc U₁ (m : ℝ),
+        ‖G u‖ ≤ Real.exp ((-(1 - 2 / Real.sqrt r) * (β * u) +
+          (1 + 2 / Real.sqrt r) * Real.log (1 + β * u)) / β) := by
+      intro u hu
+      have hU₁_nn : 0 ≤ U₁ := by positivity
+      exact (large_offset_product_envelope nc.hm hr_ge v d e hd hv_norm he_eq he_ge he_sum
+        (by linarith) (le_trans hU₁_nn hu.1) hu.2).2
+    have hden_ge : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ∀ k : Fin m,
+        (999 / 1000 : ℝ) ≤ ‖(1 : ℂ) - (u : ℂ) * w k‖ := by
+      intro u hu k
+      have huw : ‖(u : ℂ) * w k‖ ≤ 1 / 1000 := by
+        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu.1]
+        have hβu : u * β ≤ 1 / 1000 := by
+          have h := mul_le_mul_of_nonneg_right hu.2 hβ_pos.le
+          dsimp [U₁] at h
+          rwa [div_mul_cancel₀ _ hβ_pos.ne'] at h
+        nlinarith [hw_norm k, hu.1]
+      have htri : (1 : ℝ) ≤ ‖(1 : ℂ) - (u : ℂ) * w k‖ + ‖(u : ℂ) * w k‖ := by
+        have h := norm_le_norm_sub_add (1 : ℂ) ((u : ℂ) * w k)
+        rwa [norm_one] at h
+      linarith
+    have hden_ne : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ∀ k : Fin m,
+        (1 : ℂ) - (u : ℂ) * w k ≠ 0 := fun u hu k h0 => by
+      have h := hden_ge u hu k
+      rw [h0, norm_zero] at h
+      linarith
+    have hU₁_nn : 0 ≤ U₁ := by positivity
+    have huIcc_eq : Set.uIcc (0 : ℝ) U₁ = Set.Icc (0 : ℝ) U₁ := Set.uIcc_of_le hU₁_nn
+    have hGderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U₁, HasDerivAt G (-P₀ u * G u) u := by
+      intro u hu
+      rw [huIcc_eq] at hu
+      have h := hasDerivAt_prod_one_sub Finset.univ w u (fun k _ => hden_ne u hu k)
+      have hfun : G = fun t : ℝ => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * w k) := funext hG_eq_w
+      rw [hfun]
+      exact h
+    have hPderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U₁, HasDerivAt P₀ (P₀' u) u := by
+      intro u hu
+      rw [huIcc_eq] at hu
+      have hβu : β * u ≤ 1 / 2 := by
+        have h := mul_le_mul_of_nonneg_left hu.2 hβ_pos.le
+        dsimp [U₁] at h
+        rw [mul_div_cancel₀ _ hβ_pos.ne'] at h
+        linarith
+      exact (rational_log_deriv_bounds Finset.univ w β u hβ_pos.le hu.1 hβu
+        (fun k _ => hw_norm k)).1
+    have hPcont : ContinuousOn P₀ (Set.uIcc (0 : ℝ) U₁) :=
+      fun u hu => (hPderiv u hu).continuousAt.continuousWithinAt
+    have hP'cont : ContinuousOn P₀' (Set.uIcc (0 : ℝ) U₁) := by
+      rw [huIcc_eq]
+      dsimp [P₀']
+      refine continuousOn_finset_sum _ fun k _ => ?_
+      refine ContinuousOn.div continuousOn_const ?_ (fun u hu => pow_ne_zero 2 (hden_ne u hu k))
+      exact ((continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)).pow 2).continuousOn
+    have hPbound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀ u - p‖ ≤ (1002 / 1000 : ℝ) * Q * u := by
+      intro u hu
+      dsimp [P₀]
+      rw [← hw_sum, ← Finset.sum_sub_distrib]
+      calc ‖∑ k : Fin m, (w k / ((1 : ℂ) - (u : ℂ) * w k) - w k)‖
+          ≤ ∑ k : Fin m, ‖w k / ((1 : ℂ) - (u : ℂ) * w k) - w k‖ := norm_sum_le _ _
+        _ ≤ ∑ k : Fin m, (1002 / 1000 : ℝ) * ‖w k‖ ^ 2 * u := by
+            refine Finset.sum_le_sum fun k _ => ?_
+            have hdne := hden_ne u hu k
+            have hdge := hden_ge u hu k
+            have heq : w k / ((1 : ℂ) - (u : ℂ) * w k) - w k =
+                (u : ℂ) * w k ^ 2 / ((1 : ℂ) - (u : ℂ) * w k) := by
+              field_simp [hdne]
+              ring
+            rw [heq, norm_div, norm_mul, Complex.norm_real, Real.norm_of_nonneg hu.1, norm_pow,
+              div_le_iff₀ (by linarith : 0 < ‖(1 : ℂ) - (u : ℂ) * w k‖)]
+            nlinarith [sq_nonneg ‖w k‖, hu.1]
+        _ = (1002 / 1000 : ℝ) * Q * u := by
+            rw [← Finset.sum_mul, ← Finset.mul_sum, hw_sq_sum]
+    have hP'bound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀' u‖ ≤ (1003 / 1000 : ℝ) * Q := by
+      intro u hu
+      dsimp [P₀']
+      calc ‖∑ k : Fin m, w k ^ 2 / ((1 : ℂ) - (u : ℂ) * w k) ^ 2‖
+          ≤ ∑ k : Fin m, ‖w k ^ 2 / ((1 : ℂ) - (u : ℂ) * w k) ^ 2‖ := norm_sum_le _ _
+        _ ≤ ∑ k : Fin m, (1003 / 1000 : ℝ) * ‖w k‖ ^ 2 := by
+            refine Finset.sum_le_sum fun k _ => ?_
+            have hdge := hden_ge u hu k
+            rw [norm_div, norm_pow, norm_pow,
+              div_le_iff₀ (sq_pos_of_pos (by linarith : 0 < ‖(1 : ℂ) - (u : ℂ) * w k‖))]
+            have hd2 : (999 / 1000 : ℝ) ^ 2 ≤ ‖(1 : ℂ) - (u : ℂ) * w k‖ ^ 2 :=
+              sq_le_sq' (by linarith) hdge
+            nlinarith [sq_nonneg ‖w k‖]
+        _ = (1003 / 1000 : ℝ) * Q := by
+            rw [← Finset.mul_sum, hw_sq_sum]
+    have hGlin : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖G u‖ ≤ Real.exp (-p.re * u + Q * u ^ 2 / 2) := by
+      intro u _
+      rw [hG_eq_w u]
+      have h := prod_one_sub_linear_exp_bound Finset.univ w u
+      rwa [hw_sum, hw_sq_sum] at h
+    -- Cubic log expansion identity + bound for `0 ≤ u` with `β * u < 1`
+    have hcubic : ∀ u : ℝ, 0 ≤ u → β * u < 1 →
+        G u = Complex.exp (-p * (u : ℂ) - γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2 + E u) ∧
+          ‖E u‖ ≤ β * u ^ 3 / (3 * (1 - β * u)) * Q := by
+      intro u hu0 hβu
+      have hfac : ∀ k : Fin m,
+          (1 : ℂ) - (u : ℂ) * w k =
+            Complex.exp (-(u : ℂ) * w k - ((u : ℂ) * w k) ^ 2 / 2 +
+              (Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k +
+                ((u : ℂ) * w k) ^ 2 / 2)) := by
+        intro k
+        have huw : ‖(u : ℂ) * w k‖ < 1 := by
+          rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu0]
+          nlinarith [hw_norm k]
+        have h := (complex_log_one_sub_cubic huw).1
+        convert h using 2
+        ring
+      have hγQ : ∑ k : Fin m, w k ^ 2 = γ * (Q : ℂ) := by
+        dsimp [w, γ, Γ, Q]
+        simp_rw [div_pow]
+        rw [← Finset.sum_div]
+        have hSc_ne : (S : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hS_pos.ne'
+        rw [Complex.ofReal_div, Complex.ofReal_natCast]
+        field_simp [hm_ne_c, hSc_ne]
+      constructor
+      · rw [hG_eq_w u]
+        calc ∏ k : Fin m, ((1 : ℂ) - (u : ℂ) * w k)
+            = ∏ k : Fin m, Complex.exp (-(u : ℂ) * w k - ((u : ℂ) * w k) ^ 2 / 2 +
+                (Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k +
+                  ((u : ℂ) * w k) ^ 2 / 2)) := Finset.prod_congr rfl fun k _ => hfac k
+          _ = Complex.exp (∑ k : Fin m, (-(u : ℂ) * w k - ((u : ℂ) * w k) ^ 2 / 2 +
+                (Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k +
+                  ((u : ℂ) * w k) ^ 2 / 2))) := (Complex.exp_sum _ _).symm
+          _ = Complex.exp (-p * (u : ℂ) - γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2 + E u) := by
+              congr 1
+              rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+              have hsum1 : ∑ k : Fin m, -(u : ℂ) * w k = -p * (u : ℂ) := by
+                rw [← Finset.mul_sum, hw_sum]; ring
+              have hsum2 : ∑ k : Fin m, ((u : ℂ) * w k) ^ 2 / 2 =
+                  γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2 := by
+                simp_rw [mul_pow]
+                rw [← Finset.sum_div, ← Finset.mul_sum, hγQ]
+                ring
+              rw [hsum1, hsum2]
+      · dsimp [E]
+        calc ‖∑ k : Fin m, (Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k +
+                ((u : ℂ) * w k) ^ 2 / 2)‖
+            ≤ ∑ k : Fin m, ‖Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k +
+                ((u : ℂ) * w k) ^ 2 / 2‖ := norm_sum_le _ _
+          _ ≤ ∑ k : Fin m, β * u ^ 3 / (3 * (1 - β * u)) * ‖w k‖ ^ 2 := by
+              refine Finset.sum_le_sum fun k _ => ?_
+              have huw_le : ‖(u : ℂ) * w k‖ ≤ β * u := by
+                rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu0]
+                nlinarith [hw_norm k]
+              have huw_lt : ‖(u : ℂ) * w k‖ < 1 := lt_of_le_of_lt huw_le hβu
+              have hterm := (complex_log_one_sub_cubic huw_lt).2
+              have hnum : ‖(u : ℂ) * w k‖ ^ 3 ≤ β * u ^ 3 * ‖w k‖ ^ 2 := by
+                rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu0, mul_pow]
+                have h3 : ‖w k‖ ^ 3 = ‖w k‖ * ‖w k‖ ^ 2 := by ring
+                rw [h3]
+                nlinarith [hw_norm k, pow_nonneg hu0 3, sq_nonneg ‖w k‖]
+              have hden : 3 * (1 - β * u) ≤ 3 * (1 - ‖(u : ℂ) * w k‖) := by linarith
+              calc ‖Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k +
+                      ((u : ℂ) * w k) ^ 2 / 2‖
+                  ≤ ‖(u : ℂ) * w k‖ ^ 3 / (3 * (1 - ‖(u : ℂ) * w k‖)) := hterm
+                _ ≤ (β * u ^ 3 * ‖w k‖ ^ 2) / (3 * (1 - β * u)) :=
+                    div_le_div₀ (by positivity) hnum (by linarith) hden
+                _ = β * u ^ 3 / (3 * (1 - β * u)) * ‖w k‖ ^ 2 := by ring
+          _ = β * u ^ 3 / (3 * (1 - β * u)) * Q := by
+              rw [← Finset.mul_sum, hw_sq_sum]
+    have hparams : p.re < 1 / 100 →
+        (97 / 100 : ℝ) * β < Q ∧ (95 / 100 : ℝ) ≤ γ.re ∧ ‖γ‖ ≤ 1 := by
+      intro hpA
+      have hp' := large_offset_small_A_params nc.hm hr_ge (by linarith) v d e hd hv_norm
+        he_eq he_ge he_sum hS_upper hpA
+      exact ⟨hp'.2.2.1, hp'.2.2.2.2.2.1.le, hp'.2.2.2.2.2.2⟩
+    have hGquad : p.re < 1 / 100 → ∀ u ∈ Set.Icc (0 : ℝ) U₁,
+        ‖G u‖ ≤ Real.exp (-(47 / 100 : ℝ) * Q * u ^ 2) := by
+      intro hpA u hu
+      have ⟨_, hγre, _⟩ := hparams hpA
+      have hβu : β * u ≤ 1 / 1000 := by
+        have h := mul_le_mul_of_nonneg_left hu.2 hβ_pos.le
+        dsimp [U₁] at h
+        rwa [mul_div_cancel₀ _ hβ_pos.ne'] at h
+      have ⟨hGf, hEb⟩ := hcubic u hu.1 (by linarith)
+      rw [hGf, Complex.norm_exp]
+      refine Real.exp_le_exp.mpr ?_
+      have hre_split : (-p * (u : ℂ) - γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2 + E u).re =
+          -p.re * u - γ.re * Q * u ^ 2 / 2 + (E u).re := by
+        simp [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, sq]
+      rw [hre_split]
+      have hEre : (E u).re ≤ (1 / 2997 : ℝ) * Q * u ^ 2 := by
+        have h1 : (E u).re ≤ ‖E u‖ := Complex.re_le_norm _
+        have h2 : β * u ^ 3 / (3 * (1 - β * u)) * Q ≤ (1 / 2997 : ℝ) * Q * u ^ 2 := by
+          have hnum : β * u ^ 3 = (β * u) * u ^ 2 := by ring
+          rw [hnum]
+          have hfrac : β * u / (3 * (1 - β * u)) ≤ 1 / 2997 := by
+            rw [div_le_div_iff₀ (by linarith) (by norm_num)]
+            linarith
+          have hmul := mul_le_mul_of_nonneg_right hfrac (mul_nonneg (sq_nonneg u) hQ_pos.le)
+          linarith
+        linarith
+      nlinarith [sq_nonneg u, hQ_pos, hu.1, hp_re, hγre]
+    have hsmall_u : p.re < 1 / 100 → ∀ u ∈ Set.Icc (0 : ℝ) (6 / Real.sqrt Q),
+        β * u ≤ 1 / 10 ^ 5 := by
+      intro hpA u hu
+      have ⟨hQlow, _, _⟩ := hparams hpA
+      have hsqQ_pos : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ_pos
+      have h1 : β * u ≤ 6 * β / Real.sqrt Q := by
+        have h := mul_le_mul_of_nonneg_left hu.2 hβ_pos.le
+        linarith [show β * (6 / Real.sqrt Q) = 6 * β / Real.sqrt Q by ring]
+      have h2 : 6 * β / Real.sqrt Q ≤ 1 / 10 ^ 5 := by
+        rw [div_le_iff₀ hsqQ_pos]
+        have hsq : (6 * β) ^ 2 ≤ ((1 / 10 ^ 5 : ℝ) * Real.sqrt Q) ^ 2 := by
+          rw [mul_pow, Real.sq_sqrt hQ_pos.le]
+          have hβ2 : β ^ 2 ≤ (1 / 10 ^ 12 : ℝ) * β := by nlinarith [hβ_pos, hβ_gt]
+          nlinarith [hQlow, hβ_pos]
+        nlinarith [hβ_pos, hsqQ_pos]
+      exact h1.trans h2
+    have hGform : p.re < 1 / 100 → ∀ u ∈ Set.Icc (0 : ℝ) (6 / Real.sqrt Q),
+        G u = Complex.exp (-p * (u : ℂ) - γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2 + E u) := by
+      intro hpA u hu
+      exact (hcubic u hu.1 (lt_of_le_of_lt (hsmall_u hpA u hu) (by norm_num))).1
+    have hEbound : p.re < 1 / 100 → ∀ u ∈ Set.Icc (0 : ℝ) (6 / Real.sqrt Q),
+        ‖E u‖ ≤ (34 / 100000000 : ℝ) * (Real.sqrt Q * u) ^ 3 := by
+      intro hpA u hu
+      have ⟨hQlow, _, _⟩ := hparams hpA
+      have hβu := hsmall_u hpA u hu
+      have hEb := (hcubic u hu.1 (lt_of_le_of_lt hβu (by norm_num))).2
+      have hsqQ_pos : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ_pos
+      have hcoef : β / (3 * (1 - β * u)) ≤ (34 / 100000000 : ℝ) * Real.sqrt Q := by
+        have h1 : β / (3 * (1 - β * u)) ≤ β / (3 * (99999 / 100000 : ℝ)) :=
+          div_le_div_of_nonneg_left hβ_pos.le (by norm_num) (by linarith)
+        have h2 : β / (3 * (99999 / 100000 : ℝ)) ≤ (34 / 100000000 : ℝ) * Real.sqrt Q := by
+          have hsq : (β / (3 * (99999 / 100000 : ℝ))) ^ 2 ≤
+              ((34 / 100000000 : ℝ) * Real.sqrt Q) ^ 2 := by
+            rw [mul_pow, Real.sq_sqrt hQ_pos.le, div_pow]
+            have hβ2 : β ^ 2 ≤ (1 / 10 ^ 12 : ℝ) * β := by nlinarith [hβ_pos, hβ_gt]
+            nlinarith [hQlow, hβ_pos]
+          nlinarith [hβ_pos, hsqQ_pos]
+        exact h1.trans h2
+      have hcube_eq : (Real.sqrt Q * u) ^ 3 = Real.sqrt Q * (u ^ 3 * Q) := by
+        have hsq : Real.sqrt Q ^ 2 = Q := Real.sq_sqrt hQ_pos.le
+        calc (Real.sqrt Q * u) ^ 3 = Real.sqrt Q * Real.sqrt Q ^ 2 * u ^ 3 := by ring
+          _ = Real.sqrt Q * Q * u ^ 3 := by rw [hsq]
+          _ = Real.sqrt Q * (u ^ 3 * Q) := by ring
+      rw [hcube_eq]
+      have hEb_eq : β * u ^ 3 / (3 * (1 - β * u)) * Q =
+          (β / (3 * (1 - β * u))) * (u ^ 3 * Q) := by ring
+      rw [hEb_eq] at hEb
+      have hmul := mul_le_mul_of_nonneg_right hcoef (mul_nonneg (pow_nonneg hu.1 3) hQ_pos.le)
+      linarith
+    exact thm_large_small_scale_closure hr_ge hm_ge hβ_gt hQ_pos hQ_le hp_re hp_lt3
+      hG0 hP0 hGcont hGenv hGderiv hPderiv hPcont hP'cont hPbound hP'bound hGlin
+      (fun hpA => (hparams hpA).1) (fun hpA => (hparams hpA).2.1) (fun hpA => (hparams hpA).2.2)
+      hGquad hGform hEbound hJ_upper
+
+end LargeOffsetClosureNormalized
+
+#print axioms large_offset_second_moment_le
+#print axioms hasDerivAt_prod_one_sub
+#print axioms prod_one_sub_linear_exp_bound
+#print axioms thm_large_normalized
+
 end BorceaP1

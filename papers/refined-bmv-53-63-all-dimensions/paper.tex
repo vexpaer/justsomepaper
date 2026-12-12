@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calD}{\mathcal{D}}
+
+\title{All-Dimensional $(5,3)$ and $(6,3)$ Refined Bessis--Moussa--Villani Lower Bounds, Strict Equality Characterization, and Concentric Shell Reductions}
+
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the $(5,3)$, $(3,5)$, $(6,3)$, and $(3,6)$ cases of the lower bound in H\"agele's refined Bessis--Moussa--Villani (BMV) conjecture (Open Quantum Problems, Problem~40 / M14) in \emph{all} finite dimensions $d \ge 1$. Prior to this work, the $(3,3)$ and $(4,3)$ cases were established in all dimensions (Ma--Zhang 2026; TruReTuring 2026), while $(5,3)$, $(3,5)$, $(6,3)$, and $(3,6)$ remained open even for $d = 3$. For all $d \ge 1$ and all positive semidefinite matrices $A, B \in \mathbb{C}^{d \times d}$, we prove the trace-power lower bounds
+\[
+  \calA_{5,3}(A,B) \ge \Tr\!\bigl((A^{5/3}B)^3\bigr), \qquad
+  \calA_{6,3}(A,B) \ge \Tr\!\bigl((A^2 B)^3\bigr),
+\]
+together with their $(3,5)$ and $(3,6)$ counterparts via letter-exchange symmetry and the Araki--Lieb--Thirring inequality, and the corresponding exponential lower bounds $\calA_{n,3}(e^\alpha, e^\beta) \ge \Tr(e^{n\alpha + 3\beta})$ and $\calA_{3,n}(e^\alpha, e^\beta) \ge \Tr(e^{3\alpha + n\beta})$ for all Hermitian $\alpha, \beta$ ($n \in \{5,6\}$). Our proofs are purely algebraic and completely elementary: for $(6,3)$ we exhibit a two-line integer rank-one and single-Cauchy-kernel identity over $\mathbb{Z}[u,v,w]$, and for $(5,3)$ we exhibit an exact four-block multi-pole Cauchy-kernel identity over $\mathbb{Z}[u,v,w]$ with four explicit strictly positive definite integer Gram matrices certified by exact Sylvester leading principal minors. Using the Laplace-integral representation of the Cauchy kernel, we further prove that equality in both the trace-power and exponential bounds holds for all $A, B \ge 0$ (including singular matrices) if and only if $AB = BA$ (respectively $[\alpha,\beta] = 0$). Finally, to organize the general $m=3$ problem for arbitrary $n$, we prove an all-dimension isosceles trace inequality $\Tr(X^{1-(m-1)s} B (X^s B)^{m-1}) \ge \Tr((X^{1/m}B)^m)$ ($m \ge 2, s \in \mathbb{R}$) and exact discrete and continuous concentric shell reductions for all $(n,3)$ and the continuous Duhamel integral $\calD_3(X,B)$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $A, B \in \mathbb{C}^{d \times d}$ be positive semidefinite matrices. In 1975, Bessis, Moussa, and Villani conjectured that $t \mapsto \Tr(e^{H - tV})$ is the Laplace transform of a positive measure for Hermitian $H$ and $V \ge 0$, which Lieb and Seiringer~\cite{LiebSeiringer2004} showed is equivalent to the nonnegativity of the coefficients $\Tr S_{p,m}(A,B) := [t^m]\Tr(A + tB)^p$ for all integers $p \ge m \ge 0$, subsequently proved in full generality by Stahl~\cite{Stahl2013}.
+
+H\"agele~\cite{OQP40,Hagele2026} proposed a quantitative refinement (Open Quantum Problems, Problem~40 / M14). Define the word mean of all $\binom{n+m}{m}$ words with $n$ letters $A$ and $m$ letters $B$:
+\[
+  \calA_{n,m}(A,B) := \binom{n+m}{m}^{-1} \Tr S_{n+m,m}(A,B)
+  = \binom{n+m}{m}^{-1} [t^m]\Tr\bigl((A + tB)^{n+m}\bigr).
+\]
+For Hermitian matrices $\alpha, \beta \in \mathbb{C}^{d \times d}$, the lower bound of H\"agele's refined BMV conjecture asserts
+\begin{equation}\label{eq:Lnm}
+  \Tr\bigl(e^{n\alpha + m\beta}\bigr) \le \calA_{n,m}(e^\alpha, e^\beta), \tag{$L_{n,m}$}
+\end{equation}
+which interpolates between the Golden--Thompson inequality ($n = m = 1$) and Stahl's theorem (the upper bound $\calA_{n,m}(e^\alpha, e^\beta) \le \Tr(e^{n\alpha}e^{m\beta})$ was disproved by Cha and Lee~\cite{ChaLee2026}). A stronger matrix-power lower bound for $A, B \ge 0$ is
+\begin{equation}\label{eq:Enm}
+  \Tr\bigl((A^{n/m} B)^m\bigr) \le \calA_{n,m}(A,B). \tag{$E_{n,m}$}
+\end{equation}
+By the Araki--Lieb--Thirring inequality~\cite{Araki1990,LiebThirring1976} and the Lie--Trotter product formula, setting $A = e^\alpha$ and $B = e^\beta$ gives $\Tr(e^{n\alpha+m\beta}) \le \Tr((e^{(n/m)\alpha}e^\beta)^m)$, so~\eqref{eq:Enm} implies~\eqref{eq:Lnm}; moreover, since $\calA_{m,n}(A,B) = \calA_{n,m}(B,A)$,~\eqref{eq:Enm} for $(n,m)$ with $n \ge m$ implies both $(L_{n,m})$ and $(L_{m,n})$, as well as the $(m,n)$ trace-power bound $\calA_{m,n}(A,B) \ge \Tr((B^{n/m}A)^m) \ge \Tr((A^{m/n}B)^n)$.
+
+\paragraph{State of the art.}
+The cases $\min(n,m) \le 2$ (all $d$) and $d \le 2$ (all $n,m$) follow from nonnegativity of path weights~\cite{Hagele2026}. In October 2026, H\"agele~\cite{Hagele2026} proved $(E_{3,3})$ and $(E_{4,3})$ (corresponding to $S_{6,3}$ and $S_{7,3}$) in dimension $d = 3$ via an AM--GM triangle pairing and Bernstein certificates, explicitly noting in \S7(ii)--(iii) that $(3,3)$ and $(4,3)$ remained open for $d \ge 4$ and that even for $d = 3$, the first cases not covered were $(4,4)$ and $(5,3), (3,5)$. In November 2026, Ma and Zhang~\cite{MaZhang2026} proved $(E_{3,3})$ and $(L_{3,3})$ in all dimensions $d \ge 1$ (with equality iff commutation) using a rank-one plus single Cauchy-kernel decomposition, noting that $(4,3), (3,4), (4,4), (5,3)$ were not covered by their cubic argument. Subsequently, $(E_{4,3})$ in all dimensions was proved by TruReTuring~\cite{TruReTuring2026}. Thus $(5,3)$, $(3,5)$, $(6,3)$, and $(3,6)$ remained open in all dimensions $d \ge 3$.
+
+\paragraph{Main results.}
+In this paper we resolve $(5,3)$, $(3,5)$, $(6,3)$, and $(3,6)$ completely in every dimension $d \ge 1$, characterize equality without invertibility assumptions, and establish two general structural theorems for arbitrary $m \ge 2$ and $n \ge 1$.
+
+\begin{theorem}[All-dimensional $(5,3)$ and $(3,5)$ lower bounds and equality]\label{thm:53}
+For every integer $d \ge 1$ and all positive semidefinite matrices $A, B \in \mathbb{C}^{d \times d}$,
+\begin{align}
+  \calA_{5,3}(A,B) &\ge \Tr\!\bigl((A^{5/3} B)^3\bigr), \label{eq:E53}\\
+  \calA_{3,5}(A,B) &\ge \Tr\!\bigl((B^{5/3} A)^3\bigr) \ge \Tr\!\bigl((A^{3/5} B)^5\bigr). \label{eq:E35}
+\end{align}
+Equality holds in~\eqref{eq:E53} if and only if $AB = BA$, and equality holds in $\calA_{3,5}(A,B) = \Tr((B^{5/3}A)^3)$ if and only if $AB = BA$. Consequently, for all Hermitian matrices $\alpha, \beta \in \mathbb{C}^{d \times d}$,
+\begin{equation}\label{eq:L53}
+  \calA_{5,3}(e^\alpha, e^\beta) \ge \Tr\!\bigl(e^{5\alpha + 3\beta}\bigr), \qquad
+  \calA_{3,5}(e^\alpha, e^\beta) \ge \Tr\!\bigl(e^{3\alpha + 5\beta}\bigr),
+\end{equation}
+with equality in either inequality if and only if $[\alpha, \beta] = 0$.
+\end{theorem}
+
+\begin{theorem}[All-dimensional $(6,3)$ and $(3,6)$ lower bounds and equality]\label{thm:63}
+For every integer $d \ge 1$ and all positive semidefinite matrices $A, B \in \mathbb{C}^{d \times d}$,
+\begin{align}
+  \calA_{6,3}(A,B) &\ge \Tr\!\bigl((A^2 B)^3\bigr), \label{eq:E63}\\
+  \calA_{3,6}(A,B) &\ge \Tr\!\bigl((B^2 A)^3\bigr) \ge \Tr\!\bigl((A^{1/2} B)^6\bigr). \label{eq:E36}
+\end{align}
+Equality holds in~\eqref{eq:E63} if and only if $AB = BA$, and equality holds in $\calA_{3,6}(A,B) = \Tr((B^2 A)^3)$ if and only if $AB = BA$. Consequently, for all Hermitian matrices $\alpha, \beta \in \mathbb{C}^{d \times d}$,
+\begin{equation}\label{eq:L63}
+  \calA_{6,3}(e^\alpha, e^\beta) \ge \Tr\!\bigl(e^{6\alpha + 3\beta}\bigr), \qquad
+  \calA_{3,6}(e^\alpha, e^\beta) \ge \Tr\!\bigl(e^{3\alpha + 6\beta}\bigr),
+\end{equation}
+with equality in either inequality if and only if $[\alpha, \beta] = 0$.
+\end{theorem}
+
+\begin{theorem}[All-dimension isosceles trace inequality]\label{thm:isosceles}
+For every integer $m \ge 2$, every real exponent $s \in \mathbb{R}$, every dimension $d \ge 1$, and all matrices $X > 0$ and $B \ge 0$ in $\mathbb{C}^{d \times d}$,
+\begin{equation}\label{eq:isosceles}
+  \Tr\!\bigl(X^{1 - (m-1)s} B (X^s B)^{m-1}\bigr) \ge \Tr\!\bigl((X^{1/m} B)^m\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Discrete and continuous concentric shell reductions for $m = 3$]\label{thm:shells}
+Let $d \ge 1$ and $A, X > 0$, $B \ge 0$ in $\mathbb{C}^{d \times d}$.
+\begin{enumerate}
+  \item[(i)] \emph{Discrete shell reduction.} For every integer $n \ge 3$, define $\widetilde{B} := A^{1/2} B A^{1/2}$ and let $T_n(x,y) := \frac{1}{n}\bigl(\frac{1}{2}x + \sum_{r=1}^{n-1} x^{r/n} y^{1-r/n} + \frac{1}{2}y\bigr)$ denote the $n$-panel trapezoidal mean kernel, acting by Schur (Hadamard) product $T_n \circ B$ in an eigenbasis of $X := A^n$. Then
+  \begin{equation}\label{eq:discrete-shell}
+    \binom{n+2}{2}\Bigl(\calA_{n,3}(A,B) - \Tr\bigl((A^{n/3}B)^3\bigr)\Bigr)
+    = 3n\Bigl(\Tr\bigl((T_n \circ B) B^2\bigr) - \Tr\bigl((A^{n/3}B)^3\bigr)\Bigr)
+    + \binom{n-1}{2}\Bigl(\calA_{n-3,3}(A,\widetilde{B}) - \Tr\bigl((A^{(n-3)/3}\widetilde{B})^3\bigr)\Bigr).
+  \end{equation}
+  The base cases $n \in \{0,1,2\}$ satisfy $\calA_{n,3}(A,B) \ge \Tr((A^{n/3}B)^3)$ in all dimensions $d \ge 1$ directly from Theorem~\ref{thm:isosceles}.
+  \item[(ii)] \emph{Continuous Duhamel shell reduction.} Let $\calD_3(X,B) := 2\iint_{\Delta_2} \Tr(X^{t_1} B X^{t_2} B X^{t_3} B)\,\mathrm{d}t_1\,\mathrm{d}t_2$ ($\Delta_2 = \{t_1,t_2,t_3 \ge 0 : t_1+t_2+t_3 = 1\}$) be the normalized third-order Duhamel trace integral, let $L(x,y) := \frac{x-y}{\ln x - \ln y} = \int_0^1 x^t y^{1-t}\,\mathrm{d}t$ be the logarithmic mean kernel, and set $X_s := X^{1-3s}$, $B_s := X^{s/2} B X^{s/2}$ for $s \in [0, 1/3]$. Then
+  \begin{equation}\label{eq:continuous-shell}
+    \calD_3(X,B) - \Tr\!\bigl((X^{1/3}B)^3\bigr)
+    = \int_0^{1/3} 6(1 - 3s)\Bigl[\Tr\!\bigl((L \circ B_s) B_s^2\bigr) - \Tr\!\bigl((X_s^{1/3} B_s)^3\bigr)\Bigr]\,\mathrm{d}s.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\section{Cyclic-PSD Kernel Framework and Equality Criterion}
+
+We first record the elementary spectral reformulation for $m = 3$ and the cyclic-PSD kernel criterion that underlies both Theorem~\ref{thm:53} and Theorem~\ref{thm:63}.
+
+\begin{lemma}[Spectral expansion for $m=3$]\label{lem:spectral}
+For every $n \ge 0$, every $d \ge 1$, and all $A, B \ge 0$ in $\mathbb{C}^{d \times d}$, let $A = \mathrm{diag}(a_1, \dots, a_d)$ in an orthonormal eigenbasis of $A$ (with $a_i \ge 0$). Then
+\begin{equation}\label{eq:spectral-gap}
+  \binom{n+2}{2}\Bigl(\calA_{n,3}(A,B) - \Tr\!\bigl((A^{n/3}B)^3\bigr)\Bigr)
+  = \sum_{i,j,k=1}^d \Bigl(h_n(a_i, a_j, a_k) - \binom{n+2}{2}(a_i a_j a_k)^{n/3}\Bigr) B_{ij} B_{jk} B_{ki},
+\end{equation}
+where $h_n(a,b,c) := \sum_{p+q+r=n} a^p b^q c^r$ is the complete homogeneous symmetric polynomial of degree $n$.
+\end{lemma}
+
+\begin{proof}
+Each of the $\binom{n+3}{3}$ words in $S_{n+3,3}(A,B)$ has the form $A^{c_0} B A^{c_1} B A^{c_2} B A^{c_3}$ with $c_0 + c_1 + c_2 + c_3 = n$. By cyclicity of the trace, its trace equals $\Tr(A^{c_0+c_3} B A^{c_1} B A^{c_2} B)$. For a fixed composition $(p,q,r)$ with $p+q+r = n$, there are $p+1$ choices of $(c_0, c_3)$ with $c_0 + c_3 = p$. Averaging over the three cyclic shifts $(p,q,r), (q,r,p), (r,p,q)$ replaces $p+1$ by $\frac{(p+1)+(q+1)+(r+1)}{3} = \frac{n+3}{3}$, which is independent of $(p,q,r)$. Hence
+\[
+  \Tr S_{n+3,3}(A,B) = \frac{n+3}{3}\sum_{p+q+r=n} \Tr\!\bigl(A^p B A^q B A^r B\bigr).
+\]
+Dividing by $\binom{n+3}{3} = \frac{n+3}{3}\binom{n+2}{2}$ and expanding in the eigenbasis $A = \mathrm{diag}(a_1,\dots,a_d)$ yields $\calA_{n,3}(A,B) = \binom{n+2}{2}^{-1}\sum_{i,j,k} h_n(a_i,a_j,a_k) B_{ij} B_{jk} B_{ki}$. Since $\Tr((A^{n/3}B)^3) = \sum_{i,j,k} (a_i a_j a_k)^{n/3} B_{ij} B_{jk} B_{ki}$,~\eqref{eq:spectral-gap} follows.
+\end{proof}
+
+\begin{lemma}[Cyclic-PSD sufficiency and multi-pole Cauchy kernels]\label{lem:cyclic-psd}
+Let $H : (0,\infty)^3 \to \mathbb{R}$ be a cyclically symmetric function satisfying
+\begin{equation}\label{eq:cyc-decomp}
+  H(u,v,w) = F(u,v,w) + F(v,w,u) + F(w,u,v) \qquad \forall u,v,w > 0,
+\end{equation}
+where for every fixed $v > 0$, the kernel $(u,w) \mapsto F(u,v,w)$ is positive semidefinite on $(0,\infty) \times (0,\infty)$. Then for every $d \ge 1$, all $u_1,\dots,u_d > 0$, and every positive semidefinite matrix $B \in \mathbb{C}^{d \times d}$,
+\begin{equation}\label{eq:cyclic-psd-ineq}
+  \sum_{i,j,k=1}^d H(u_i, u_j, u_k) B_{ij} B_{jk} B_{ki}
+  = 3 \sum_{j=1}^d \sum_{i,k=1}^d F(u_i, u_j, u_k) B_{ij} \overline{B_{kj}} B_{ki} \ge 0.
+\end{equation}
+In particular, if $F(u,v,w)$ is a nonnegative combination of terms of the form
+\[
+  \phi(u,v)\,\phi(w,v)\,K(u,w) \qquad\text{or}\qquad
+  \mathbf{b}(u,v)^\top G\, \mathbf{b}(w,v)\, K(u,w)
+\]
+with $G \succeq 0$ and $K \in \bigl\{1,\; \frac{1}{u+w},\; \frac{1}{u^2+w^2},\; \frac{1}{(u+w)(u^2+w^2)}\bigr\}$, then $(u,w) \mapsto F(u,v,w)$ is positive semidefinite for every $v > 0$, and~\eqref{eq:cyclic-psd-ineq} holds.
+\end{lemma}
+
+\begin{proof}
+Since $B_{ij} B_{jk} B_{ki}$ is invariant under cyclic permutations of $(i,j,k)$,~\eqref{eq:cyc-decomp} gives the equality in~\eqref{eq:cyclic-psd-ineq} (using $B_{jk} = \overline{B_{kj}}$). For each fixed $j \in \{1,\dots,d\}$, let $M^{(j)}_{ik} := F(u_i, u_j, u_k)$ and $N^{(j)}_{ik} := B_{ij} \overline{B_{kj}} B_{ki}$. Because $B \ge 0$, both the rank-one matrix $(B_{ij}\overline{B_{kj}})_{i,k}$ and $B^\top = (B_{ki})_{i,k}$ are positive semidefinite; hence their Schur product $N^{(j)}$ is positive semidefinite. Since $M^{(j)} \succeq 0$ by hypothesis, $\sum_{i,k} M^{(j)}_{ik} N^{(j)}_{ik} = \Tr(M^{(j)} (N^{(j)})^\top) \ge 0$.
+
+For the listed kernels $K(u,w)$ on $(0,\infty)^2$, the constant kernel $1$ is rank-one PSD, the Cauchy kernels satisfy the Laplace-integral representations
+\[
+  \frac{1}{u + w} = \int_0^\infty e^{-t u} e^{-t w}\,\mathrm{d}t, \qquad
+  \frac{1}{u^2 + w^2} = \int_0^\infty e^{-t u^2} e^{-t w^2}\,\mathrm{d}t,
+\]
+and are therefore PSD, and their Schur product $\frac{1}{(u+w)(u^2+w^2)}$ is PSD by the Schur product theorem. Multiplying by a PSD Gram kernel $\mathbf{b}(u,v)^\top G\,\mathbf{b}(w,v)$ preserves positive semidefiniteness.
+\end{proof}
+
+\begin{lemma}[Strict equality criterion via the Cauchy kernel]\label{lem:equality}
+Let $n \ge 3$ and suppose $H_n(u,v,w) := h_n(u^r, v^r, w^r) - \binom{n+2}{2}(uvw)^{nr/3}$ (with $r \in \{1,3\}$ so that $nr/3 \in \mathbb{Z}$) admits a cyclic-PSD decomposition~\eqref{eq:cyc-decomp} on $(0,\infty)^3$ whose kernel $F(u,v,w)$ dominates a Cauchy-kernel term
+\begin{equation}\label{eq:cauchy-floor}
+  F(u,v,w) = F_0(u,v,w) + c\,\frac{g(u,v)\,g(w,v)}{u + w}
+\end{equation}
+where $c > 0$, $(u,w) \mapsto F_0(u,v,w)$ is PSD for every $v > 0$, $g(\cdot, v)$ extends continuously to $[0,\infty)$ for every $v > 0$, and $g(u,v) \ne 0$ for all $u,v > 0$ with $u \ne v$. Then for all $d \ge 1$ and all positive semidefinite matrices $A, B \in \mathbb{C}^{d \times d}$ (not necessarily invertible),
+\[
+  \calA_{n,3}(A,B) = \Tr\!\bigl((A^{n/3} B)^3\bigr) \iff AB = BA.
+\]
+\end{lemma}
+
+\begin{proof}
+If $AB = BA$, equality is immediate. Conversely, suppose $\calA_{n,3}(A,B) = \Tr((A^{n/3}B)^3)$ with $A = \mathrm{diag}(a_1,\dots,a_d) \ge 0$ and $B \ge 0$. Set $u_i := a_i^{1/r} \ge 0$ and let $I_+ := \{i : u_i > 0\}$.
+
+For $\varepsilon > 0$, apply Lemma~\ref{lem:cyclic-psd} to $A_\varepsilon := A + \varepsilon I$ with $u_i(\varepsilon) := (a_i + \varepsilon)^{1/r} > 0$. By~\eqref{eq:cauchy-floor}, nonnegativity of the $F_0$ term and of all $j \notin I_+$ terms gives
+\[
+  3c \sum_{j \in I_+} \sum_{i,k=1}^d \frac{g(u_i(\varepsilon), u_j(\varepsilon))\,g(u_k(\varepsilon), u_j(\varepsilon))}{u_i(\varepsilon) + u_k(\varepsilon)}\, B_{ij}\overline{B_{kj}} B_{ki}
+  \le \binom{n+2}{2}\Bigl(\calA_{n,3}(A_\varepsilon, B) - \Tr\!\bigl((A_\varepsilon^{n/3}B)^3\bigr)\Bigr).
+\]
+Write $B = V^* V$ with columns $v_1,\dots,v_d \in \mathbb{C}^d$, so $B_{ki} = \langle v_i, v_k \rangle$. For any $t > 0$ and $\varepsilon > 0$,
+\[
+  0 \le \int_0^\infty \Bigl\| \sum_{i=1}^d e^{-t u_i(\varepsilon)}\, g(u_i(\varepsilon), u_j(\varepsilon)) B_{ij}\, v_i \Bigr\|_2^2\,\mathrm{d}t
+  = \sum_{i,k=1}^d \frac{g(u_i(\varepsilon), u_j(\varepsilon))\,g(u_k(\varepsilon), u_j(\varepsilon))}{u_i(\varepsilon) + u_k(\varepsilon)}\, B_{ij}\overline{B_{kj}} B_{ki}.
+\]
+Letting $\varepsilon \downarrow 0$, the right-hand side is bounded above by $\frac{1}{3c}\binom{n+2}{2}\bigl(\calA_{n,3}(A_\varepsilon, B) - \Tr((A_\varepsilon^{n/3}B)^3)\bigr) \to 0$. By Fatou's lemma (since the integrand is nonnegative and converges pointwise for every $t > 0$ as $\varepsilon \downarrow 0$, provided $g(u,v)$ extends continuously to $u = 0$ for fixed $v > 0$, which holds for both our $(6,3)$ and $(5,3)$ choices of $g$), we obtain for every $j \in I_+$:
+\[
+  \int_0^\infty \Bigl\| \sum_{i=1}^d e^{-t u_i}\, g(u_i, u_j) B_{ij}\, v_i \Bigr\|_2^2\,\mathrm{d}t = 0.
+\]
+By continuity of the integrand in $t > 0$, $\sum_{i=1}^d e^{-t u_i}\, g(u_i, u_j) B_{ij}\, v_i = 0$ for all $t > 0$. Grouping indices by the distinct values $u \in \{u_1,\dots,u_d\} \subset [0,\infty)$ and using the linear independence of $\{t \mapsto e^{-t u}\}$ on $(0,\infty)$, we deduce that for every $u \ge 0$:
+\[
+  g(u, u_j) \sum_{i:\, u_i = u} B_{ij}\, v_i = 0.
+\]
+Taking the inner product with $v_j$ (and using $\langle v_i, v_j \rangle = B_{ji} = \overline{B_{ij}}$) yields
+\[
+  g(u, u_j) \sum_{i:\, u_i = u} |B_{ij}|^2 = 0.
+\]
+Since $g(u, u_j) \ne 0$ whenever $u > 0$ and $u \ne u_j$, we conclude that $B_{ij} = 0$ for all $i,j \in I_+$ with $u_i \ne u_j$.
+
+Finally, let $Z := \{i : a_i = 0\}$ and let $P_a := \{i : a_i = a\}$ for each distinct positive eigenvalue $a > 0$ of $A$. Since $B_{ik} = 0$ whenever $i \in P_a$ and $k \in P_{a'}$ with $a \ne a'$, every nonzero triple $(i,j,k)$ in~\eqref{eq:spectral-gap} has all its indices from $I_+$ lying in a \emph{single} block $P_a$. Evaluating $h_n(a_i, a_j, a_k) - \binom{n+2}{2}(a_i a_j a_k)^{n/3}$ on such triples gives $0$ on $(a,a,a)$ and $(0,0,0)$, $(n+1)a^n > 0$ on permutations of $(a,a,0)$, and $a^n > 0$ on permutations of $(a,0,0)$. Therefore~\eqref{eq:spectral-gap} reduces to
+\[
+  0 = \sum_{a > 0} \Bigl[ 3(n+1) a^n \Tr\!\bigl(B_{P_a P_a} B_{P_a Z} B_{P_a Z}^*\bigr)
+       + 3 a^n \Tr\!\bigl(B_{Z Z} B_{P_a Z}^* B_{P_a Z}\bigr) \Bigr].
+\]
+Every trace on the right-hand side is nonnegative, so $\Tr(B_{P_a P_a} B_{P_a Z} B_{P_a Z}^*) = 0$, hence $B_{P_a P_a}^{1/2} B_{P_a Z} = 0$. Since $B \ge 0$, the Schur-complement range condition ensures $\range(B_{P_a Z}) \subseteq \range(B_{P_a P_a}) = \range(B_{P_a P_a}^{1/2})$, forcing $B_{P_a Z} = 0$ for every $a > 0$. Thus $B$ is block-diagonal with respect to all eigenspaces of $A$, i.e., $AB = BA$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:63}: The \texorpdfstring{$(6,3)$}{(6,3)} and \texorpdfstring{$(3,6)$}{(3,6)} Cases}
+
+We present $(6,3)$ first because its certificate is remarkably compact and completely verifiable by hand.
+
+\begin{proof}[Proof of Theorem~\ref{thm:63}]
+By Lemma~\ref{lem:spectral} with $n = 6$ and $u_i = a_i$ ($r = 1$),
+\[
+  28\Bigl(\calA_{6,3}(A,B) - \Tr\!\bigl((A^2 B)^3\bigr)\Bigr)
+  = \sum_{i,j,k=1}^d H_6(u_i, u_j, u_k)\, B_{ij} B_{jk} B_{ki},
+\]
+where $H_6(u,v,w) := h_6(u,v,w) - 28 u^2 v^2 w^2$. For $u,v,w > 0$, define
+\begin{align}
+  F_6(u,v,w) &:= \frac{(u-v)(w-v)}{(u+v)(w+v)} \Bigl[
+    R_6(u,v)\,R_6(w,v)
+    + 3 u^2 w^2 (2v + u)(2v + w)
+    + 4 u^2 w^2 v^2 \nonumber\\
+  &\qquad\qquad\qquad\qquad
+    + \frac{4 v u^2 w^2 (v + u)(v + w) + 16 v^3 u^2 w^2}{u + w}
+  \Bigr], \label{eq:F6}
+\end{align}
+where $R_6(u,v) := v^3 + 3 u v^2 + 5 u^2 v + 2 u^3$. Clearing the common denominator $D_6(u,v,w) := (u+v)(v+w)(w+u)$, direct polynomial expansion in $\mathbb{Z}[u,v,w]$ (independently verified in \texttt{verify\_all.py}) establishes the exact identity
+\begin{equation}\label{eq:H6-id}
+  H_6(u,v,w) = F_6(u,v,w) + F_6(v,w,u) + F_6(w,u,v).
+\end{equation}
+Every term inside the brackets of~\eqref{eq:F6} is a positive multiple of a rank-one product $\phi(u,v)\phi(w,v)$ or $\phi(u,v)\phi(w,v)/(u+w)$. By Lemma~\ref{lem:cyclic-psd}, this proves~\eqref{eq:E63} for all $A > 0, B \ge 0$, and hence for all $A, B \ge 0$ by continuity.
+
+For equality in~\eqref{eq:E63}, the final term of~\eqref{eq:F6} satisfies~\eqref{eq:cauchy-floor} with $c = 16$ and $g(u,v) = \frac{u - v}{u + v}\, v^{3/2} u^2$, which extends continuously to $u = 0$ for fixed $v > 0$ and is nonzero for all $u, v > 0$ with $u \ne v$. Hence Lemma~\ref{lem:equality} yields $\calA_{6,3}(A,B) = \Tr((A^2 B)^3) \iff AB = BA$ for all $A, B \ge 0$.
+
+For~\eqref{eq:E36}, letter-exchange symmetry $\calA_{3,6}(A,B) = \calA_{6,3}(B,A)$ combined with~\eqref{eq:E63} gives $\calA_{3,6}(A,B) \ge \Tr((B^2 A)^3)$ (with equality iff $AB = BA$). Applying the Araki--Lieb--Thirring inequality $\Tr((X^p Y^p)^r) \ge \Tr((XY)^{pr})$ with $X = A^{1/2}$, $Y = B$, $r = 3$, and $p = 2 > 1$ yields
+\[
+  \Tr\!\bigl((B^2 A)^3\bigr) = \Tr\!\bigl((A B^2)^3\bigr) \ge \Tr\!\bigl((A^{1/2} B)^6\bigr).
+\]
+Finally, setting $A = e^\alpha > 0$ and $B = e^\beta > 0$ in~\eqref{eq:E63}--\eqref{eq:E36} and applying the Lie--Trotter / Araki--Lieb--Thirring bound $\Tr((e^{2\alpha}e^\beta)^3) \ge \Tr(e^{6\alpha + 3\beta})$ proves~\eqref{eq:L63}. If equality holds in $\calA_{6,3}(e^\alpha, e^\beta) = \Tr(e^{6\alpha+3\beta})$, then necessarily $\calA_{6,3}(e^\alpha, e^\beta) = \Tr((e^{2\alpha}e^\beta)^3)$, so $e^\alpha e^\beta = e^\beta e^\alpha$, and taking matrix logarithms gives $[\alpha,\beta] = 0$. The $(3,6)$ exponential equality case follows identically by swapping $\alpha \leftrightarrow \beta$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:53}: The \texorpdfstring{$(5,3)$}{(5,3)} and \texorpdfstring{$(3,5)$}{(3,5)} Cases}
+
+For $(5,3)$, the exponent $5/3$ introduces cube roots, so we substitute $a_i = u_i^3$ ($r = 3$) and employ a four-block multi-pole Cauchy-kernel decomposition using the denominator $D_1(u,w) := (u+w)(u^2+w^2)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:53}]
+By Lemma~\ref{lem:spectral} with $n = 5$ and $a_i = u_i^3$ ($u_i \ge 0$),
+\[
+  21\Bigl(\calA_{5,3}(A,B) - \Tr\!\bigl((A^{5/3}B)^3\bigr)\Bigr)
+  = \sum_{i,j,k=1}^d H_5(u_i, u_j, u_k)\, B_{ij} B_{jk} B_{ki},
+\]
+where $H_5(u,v,w) := h_5(u^3, v^3, w^3) - 21 u^5 v^5 w^5$. Define the rank-one polynomial
+\[
+  R_0(u,v) := v^9 + 2u v^8 + 3u^2 v^7 + 5u^3 v^6 + 6u^4 v^5
+              + 7u^5 v^4 + 9u^6 v^3 + 10u^7 v^2 + 6u^8 v + 4u^9,
+\]
+the four homogeneous monomial basis vectors
+\begin{align*}
+  \mathbf{b}_P(u,v)     &:= (u^5 v^4,\, u^6 v^3,\, u^7 v^2,\, u^8 v,\, u^9)^\top, \\
+  \mathbf{b}_{Q_1}(u,v) &:= (u^5 v^5,\, u^6 v^4,\, u^7 v^3,\, u^8 v^2,\, u^9 v,\, u^{10})^\top, \\
+  \mathbf{b}_{Q_2}(u,v) &:= (u^5 v^5,\, u^6 v^4,\, u^7 v^3,\, u^8 v^2,\, u^9 v,\, u^{10})^\top, \\
+  \mathbf{b}_{Q_3}(u,v) &:= (u^6 v^5,\, u^7 v^4,\, u^8 v^3,\, u^9 v^2,\, u^{10} v,\, u^{11})^\top,
+\end{align*}
+and the four symmetric integer matrices $M_P \in \mathbb{Z}^{5 \times 5}$ and $M_{Q_1}, M_{Q_2}, M_{Q_3} \in \mathbb{Z}^{6 \times 6}$:
+\[
+  M_P = \begin{pmatrix}
+    152 & 119 & 88 & 40 & 16 \\
+    119 & 132 & 70 & 20 & 18 \\
+     88 &  70 & 72 & 10 &  0 \\
+     40 &  20 & 10 & 32 & -2 \\
+     16 &  18 &  0 & -2 & 20
+  \end{pmatrix}, \qquad
+  M_{Q_1} = \begin{pmatrix}
+    132 & 44 & 53 & 32 &   8 &   8 \\
+     44 & 68 & 28 & 24 &   4 &  14 \\
+     53 & 28 & 60 &  8 &   4 &   0 \\
+     32 & 24 &  8 & 36 &  -4 &  14 \\
+      8 &  4 &  4 & -4 &  20 & -12 \\
+      8 & 14 &  0 & 14 & -12 &  36
+  \end{pmatrix},
+\]
+\[
+  M_{Q_2} = \begin{pmatrix}
+    80 &  72 & 40 & 32 & 28 & 12 \\
+    72 & 100 & 48 & 36 & 28 & 12 \\
+    40 &  48 & 64 & 28 &  8 &  8 \\
+    32 &  36 & 28 & 52 & -4 & -8 \\
+    28 &  28 &  8 & -4 & 40 & 16 \\
+    12 &  12 &  8 & -8 & 16 & 44
+  \end{pmatrix}, \qquad
+  M_{Q_3} = \begin{pmatrix}
+    56 & 12 & 12 &  8 &  8 &  4 \\
+    12 & 52 &  8 &  4 & -4 &  8 \\
+    12 &  8 & 48 &  4 & -8 & -4 \\
+     8 &  4 &  4 & 32 & -4 & -8 \\
+     8 & -4 & -8 & -4 & 64 &  4 \\
+     4 &  8 & -4 & -8 &  4 & 24
+  \end{pmatrix}.
+\]
+For $u, v, w > 0$, define the kernel
+\begin{align}
+  4\,F_5(u,v,w) &:= \frac{(u-v)(w-v)}{(u+v)(w+v)(u^2+v^2)(w^2+v^2)} \Biggl[
+    v\bigl(4 R_0(u,v) R_0(w,v) + \mathbf{b}_P(u,v)^\top M_P\, \mathbf{b}_P(w,v)\bigr) \nonumber\\
+  &\qquad
+    + \frac{\mathbf{b}_{Q_1}(u,v)^\top M_{Q_1}\, \mathbf{b}_{Q_1}(w,v)}{u + w}
+    + \frac{v\,\mathbf{b}_{Q_2}(u,v)^\top M_{Q_2}\, \mathbf{b}_{Q_2}(w,v)}{u^2 + w^2}
+    + \frac{\mathbf{b}_{Q_3}(u,v)^\top M_{Q_3}\, \mathbf{b}_{Q_3}(w,v)}{(u+w)(u^2+w^2)}
+  \Biggr]. \label{eq:F5}
+\end{align}
+
+\emph{Step 1: Exact polynomial identity.}
+Multiplying~\eqref{eq:F5} by $D_5(u,v,w) := (u+v)(v+w)(w+u)(u^2+v^2)(v^2+w^2)(w^2+u^2)$, exact symbolic expansion in $\mathbb{Z}[u,v,w]$ (verified in \texttt{verify\_all.py} with zero remainder) establishes
+\begin{equation}\label{eq:H5-id}
+  4\,D_5(u,v,w)\,H_5(u,v,w) = D_5(u,v,w)\bigl(4 F_5(u,v,w) + 4 F_5(v,w,u) + 4 F_5(w,u,v)\bigr),
+\end{equation}
+and hence $H_5(u,v,w) = F_5(u,v,w) + F_5(v,w,u) + F_5(w,u,v)$ for all $u, v, w > 0$.
+
+\emph{Step 2: Exact positive definiteness.}
+By Sylvester's criterion, a symmetric matrix is strictly positive definite if and only if all of its leading principal minors are strictly positive. Direct integer determinant computation (verified in \texttt{verify\_all.py}) gives:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Matrix & Leading principal minors $\Delta_1, \dots, \Delta_k$ & $\lambda_{\min}$ \\
+\midrule
+$M_P$ ($5\times 5$)     & $152,\; 5903,\; 124088,\; 1282916,\; 3757296$ & $\approx 0.6007$ \\
+$M_{Q_1}$ ($6\times 6$) & $132,\; 7040,\; 258492,\; 6049968,\; 107991872,\; 2510978176$ & $\approx 10.7692$ \\
+$M_{Q_2}$ ($6\times 6$) & $80,\; 2816,\; 112384,\; 3983360,\; 92210176,\; 3237220352$ & $\approx 13.9605$ \\
+$M_{Q_3}$ ($6\times 6$) & $56,\; 2768,\; 124096,\; 3804672,\; 227154944,\; 4424228864$ & $\approx 15.5700$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every leading principal minor is strictly positive, so $M_P, M_{Q_1}, M_{Q_2}, M_{Q_3} \succ 0$. By Lemma~\ref{lem:cyclic-psd}, $(u,w) \mapsto F_5(u,v,w)$ is PSD for every $v > 0$, proving~\eqref{eq:E53} for all $A > 0, B \ge 0$, and hence for all $A, B \ge 0$ by continuity.
+
+\emph{Step 3: Strict equality, $(3,5)$, and exponential bounds.}
+Since $M_{Q_1} \succ 0$ has $\lambda_{\min}(M_{Q_1}) > 10 > 4$, we have $M_{Q_1} - 4 I_6 \succ 0$, so $F_5(u,v,w)$ satisfies~\eqref{eq:cauchy-floor} with $c = 1$ and $g(u,v) = \frac{u - v}{(u+v)(u^2+v^2)}\, u^5 v^5$, which extends continuously to $u = 0$ for fixed $v > 0$ and is nonzero for all $u,v > 0$ with $u \ne v$. Lemma~\ref{lem:equality} therefore gives $\calA_{5,3}(A,B) = \Tr((A^{5/3}B)^3) \iff AB = BA$ for all $A, B \ge 0$.
+
+For~\eqref{eq:E35}, $\calA_{3,5}(A,B) = \calA_{5,3}(B,A) \ge \Tr((B^{5/3}A)^3)$ (equality iff $AB = BA$), and Araki--Lieb--Thirring with $X = A^{3/5}$, $Y = B$, $r = 3$, $p = 5/3 > 1$ gives
+\[
+  \Tr\!\bigl((B^{5/3} A)^3\bigr) = \Tr\!\bigl((A B^{5/3})^3\bigr) \ge \Tr\!\bigl((A^{3/5} B)^5\bigr).
+\]
+Setting $A = e^\alpha, B = e^\beta$ and applying $\Tr((e^{(5/3)\alpha}e^\beta)^3) \ge \Tr(e^{5\alpha + 3\beta})$ (and its $\alpha \leftrightarrow \beta$ counterpart) yields~\eqref{eq:L53} with equality iff $[\alpha, \beta] = 0$.
+\end{proof}
+
+\section{General Structural Theorems: Isosceles Bound and Concentric Shell Reductions}
+
+We conclude with the proofs of Theorems~\ref{thm:isosceles} and~\ref{thm:shells}, which organize the arbitrary-$(n,3)$ and continuous Duhamel lower bounds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:isosceles}]
+Let $m \ge 2$, $s \in \mathbb{R}$, $X > 0$, and $B \ge 0$. By continuity it suffices to assume $B > 0$. Define the positive definite matrices
+\[
+  Q := B^{1/2} X^s B^{1/2}, \qquad
+  Y := B^{1/2} X^{1-(m-1)s} B^{1/2}, \qquad
+  W := Q^{-1/2} Y Q^{-1/2}.
+\]
+Recall the Kubo--Ando weighted geometric mean $U \#_t V := U^{1/2}(U^{-1/2} V U^{-1/2})^t U^{1/2}$ for $t \in [0,1]$, which satisfies congruence invariance $(C U C^*) \#_t (C V C^*) = C (U \#_t V) C^*$ for any invertible $C$. Applying this with $t = 1/m$, $C = B^{1/2}$, and the commuting powers $X^s$ and $X^{1-(m-1)s}$ yields
+\[
+  Q^{1/2} W^{1/m} Q^{1/2}
+  = Q \#_{1/m} Y
+  = B^{1/2}\bigl(X^s \#_{1/m} X^{1-(m-1)s}\bigr) B^{1/2}
+  = B^{1/2} X^{(1 - 1/m)s + (1/m)(1-(m-1)s)} B^{1/2}
+  = B^{1/2} X^{1/m} B^{1/2}.
+\]
+Finally, applying the Araki--Lieb--Thirring inequality $\Tr((C^{1/m} D^{1/m})^m) \le \Tr(C D)$ ($m \ge 1$) to $C = Q^m$ and $D = W$ gives
+\begin{align*}
+  \Tr\!\bigl((X^{1/m} B)^m\bigr)
+  &= \Tr\!\bigl((B^{1/2} X^{1/m} B^{1/2})^m\bigr)
+   = \Tr\!\bigl((Q^{1/2} W^{1/m} Q^{1/2})^m\bigr)
+   = \Tr\!\bigl((Q W^{1/m})^m\bigr) \\
+  &\le \Tr(Q^m W)
+   = \Tr(Q^{m-1} Y)
+   = \Tr\!\bigl(X^{1-(m-1)s} B (X^s B)^{m-1}\bigr). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shells}]
+\emph{(i) Discrete shell reduction.}
+In an eigenbasis $A = \mathrm{diag}(a_1,\dots,a_d)$, partition the index set $\{(p,q,r) \in \mathbb{Z}_{\ge 0}^3 : p+q+r = n\}$ into its boundary shell $\min(p,q,r) = 0$ and its interior $\min(p,q,r) \ge 1$. Shifting $(p,q,r) \mapsto (p-1,q-1,r-1)$ on the interior gives the exact polynomial identity
+\[
+  h_n(a,b,c) = \sum_{\text{cyc}}\Bigl(\tfrac{1}{2}a^n + \sum_{r=1}^{n-1} a^r b^{n-r} + \tfrac{1}{2}b^n\Bigr) + abc\,h_{n-3}(a,b,c),
+\]
+where each corner monomial $a^n, b^n, c^n$ is split as $\frac{1}{2}+\frac{1}{2}$ between its two adjacent boundary edges. Using $\binom{n+2}{2} = 3n + \binom{n-1}{2}$ and noting that $(abc) B_{ij} B_{jk} B_{ki} = \widetilde{B}_{ij} \widetilde{B}_{jk} \widetilde{B}_{ki}$ for $\widetilde{B} = A^{1/2} B A^{1/2}$ (since $(a_i a_j)^{1/2}(a_j a_k)^{1/2}(a_k a_i)^{1/2} = a_i a_j a_k$) and $(A^{(n-3)/3}\widetilde{B})^3$ has the same trace as $(A^{n/3}B)^3$, summing over $(i,j,k)$ against $B_{ij} B_{jk} B_{ki}$ yields~\eqref{eq:discrete-shell}. For the base cases: $n = 0$ is trivial ($\Tr(B^3) = \Tr(B^3)$); $n = 1$ reduces to $\Tr(A B^3) \ge \Tr((A^{1/3}B)^3)$ (Theorem~\ref{thm:isosceles} with $m=3, s=0$); and $n = 2$ averages $\Tr(A^2 B^3)$ ($s=0$) and $\Tr(A B A B^2)$ ($s=1/2$), both $\ge \Tr((A^{2/3}B)^3)$ by Theorem~\ref{thm:isosceles}.
+
+\emph{(ii) Continuous Duhamel shell reduction.}
+On the simplex $\Delta_2 = \{t_1, t_2, t_3 \ge 0 : t_1+t_2+t_3 = 1\}$, decompose by the concentric shell coordinate $s := \min(t_1, t_2, t_3) \in [0, 1/3]$. For fixed $s \in [0, 1/3)$, the remaining coordinates satisfy $(t_1-s, t_2-s, t_3-s) = (1-3s)(u_1, u_2, u_3)$ with $(u_1, u_2, u_3)$ lying on the boundary $\partial\Delta_2$ (a union of three segments of parameter $u \in [0,1]$). Computing the Jacobian on each of the three regions (e.g., $t_3 = s$, $t_1 = s + (1-3s)u$, $t_2 = s + (1-3s)(1-u)$, giving $|\det \frac{\partial(t_1,t_2)}{\partial(s,u)}| = 3(1-3s)$) and using $X^{t_1} B X^{t_2} B X^{t_3} B \mapsto X_s^u B_s X_s^{1-u} B_s^2$ under cyclicity of the trace with $X_s = X^{1-3s}$ and $B_s = X^{s/2} B X^{s/2}$, we obtain
+\[
+  \calD_3(X,B) = 2 \cdot 3 \int_0^{1/3} (1-3s) \int_0^1 \Tr\!\bigl(X_s^u B_s X_s^{1-u} B_s^2\bigr)\,\mathrm{d}u\,\mathrm{d}s
+  = \int_0^{1/3} 6(1-3s)\,\Tr\!\bigl((L \circ B_s) B_s^2\bigr)\,\mathrm{d}s.
+\]
+Since $\int_0^{1/3} 6(1-3s)\,\mathrm{d}s = 1$ and $\Tr((X_s^{1/3} B_s)^3) = \Tr((X^{1/3} B)^3)$ for every $s$, subtracting $\Tr((X^{1/3} B)^3)$ yields~\eqref{eq:continuous-shell}.
+\end{proof}
+
+\begin{remark}[Reduction to 1D shell kernels for arbitrary $n$]
+By Theorem~\ref{thm:shells}, proving the single one-dimensional logarithmic-mean shell inequality $\Tr((L \circ B) B^2) \ge \Tr(X^{1/2} B X^{1/2} B^2)$ in all dimensions $d \ge 1$ would immediately settle the continuous Duhamel lower bound $\calD_3(X,B) \ge \Tr((X^{1/3}B)^3)$ (via Theorem~\ref{thm:isosceles} at $m=3, s=1/2$), while additionally proving $\Tr((T_n \circ B) B^2) \ge \Tr((L \circ B) B^2)$ (or directly $\Tr((T_n \circ B) B^2) \ge \Tr((X^{1/3}B)^3)$) would settle $(E_{n,3})$ and $(L_{n,3})$ for all $n \ge 1$ and all $d \ge 1$ by 3-step induction.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{Araki1990}
+H.~Araki,
+\emph{On an inequality of Lieb and Thirring},
+Lett.\ Math.\ Phys.\ \textbf{19} (1990), 167--170.
+
+\bibitem{ChaLee2026}
+M.~Cha and H.~Lee,
+\emph{One-parameter counterexamples to the refined Bessis--Moussa--Villani conjecture},
+arXiv:2603.19927v6 (2026).
+
+\bibitem{Hagele2026}
+D.~H\"agele,
+\emph{On the lower bound of the refined Bessis--Moussa--Villani conjecture: proof of the cases $S_{6,3}$ and $S_{7,3}$ for $3 \times 3$ matrices},
+arXiv:2611.00129 (2026).
+
+\bibitem{OQP40}
+D.~H\"agele (communicated by R.~F.~Werner),
+\emph{Refinement of the Bessis--Moussa--Villani conjecture},
+Open Quantum Problems, Problem 40 (M14), \url{https://openquantumproblems.com/p/M14}.
+
+\bibitem{LiebSeiringer2004}
+E.~H.~Lieb and R.~Seiringer,
+\emph{Equivalent forms of the Bessis--Moussa--Villani conjecture},
+J.\ Stat.\ Phys.\ \textbf{115} (2004), 185--190.
+
+\bibitem{LiebThirring1976}
+E.~H.~Lieb and W.~E.~Thirring,
+\emph{Inequalities for the moments of the eigenvalues of the Schr\"odinger Hamiltonian and their relation to Sobolev inequalities},
+in \emph{Studies in Mathematical Physics}, Princeton Univ.\ Press (1976), 269--303.
+
+\bibitem{MaZhang2026}
+H.~Ma and W.~Zhang,
+\emph{H\"agele's $(3,3)$ refined BMV lower bound in all dimensions},
+Zenodo (26 Nov 2026), \url{https://zenodo.org/records/24578015}.
+
+\bibitem{Stahl2013}
+H.~R.~Stahl,
+\emph{Proof of the BMV conjecture},
+Acta Math.\ \textbf{211} (2013), 255--290.
+
+\bibitem{TruReTuring2026}
+TruReTuring,
+\emph{H\"agele's $(4,3)$ refined BMV lower bound in all dimensions},
+\url{https://www.trureturing.org/research/hagele-2026-refined-bmv-43-all-dimensions/} (2026).
+
+\end{thebibliography}
+\end{document}

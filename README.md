@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**228 research paper directories · 46 independent formalizations · 274 indexed projects**
+**229 research paper directories · 46 independent formalizations · 275 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | Meaning | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 23 |
+| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 24 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 4 |
 | 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 24 |
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 157 |
@@ -351,10 +351,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [A purely analytic proof of L. Fejes Tóth's Sausage Conjecture for all $d \ge 8$](papers/fejes-toth-sausage-conjecture-d-ge-8/) | 🟡 Provisional first purely analytic, zero-computer-aid proof and exact equality characterization of L. Fejes Tóth's 1975 Sausage Conjecture (CFG Problem D9) for all $d \ge 8$, lowering the general threshold from $d \ge 42$ (Betke–Henk 1998) and $d \ge 40$ (Chun–Henk 2026) to $d \ge 8$; $d \in \{5, 6, 7\}$ remain open | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/fejes-toth-sausage-conjecture-d-ge-8-lean-v1.1.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/fejes-toth-sausage-conjecture-d-ge-8-lean.yml?branch=main&label=Lean%20%2B%20CI)](https://github.com/vexpaer/justsomepaper/actions/workflows/fejes-toth-sausage-conjecture-d-ge-8-lean.yml) [Lean 4.33.1 verified v1.1.0 (7 files, 237 theorems, 48 axiom-audited, 0 sorry: Voronoi/Gabriel geometry, polar-ray/unimodal/endpoint regime bridges, all-$d\ge 8$ threshold & $d\in\{5,6,7\}$ sharpness, Moreau Theorem CD, telescoping star, cylinder bound, outer-wedge/$\theta_2\to\pi/2$/$\mathrm{TP}_2$-MLR Theorem E', Main Theorem 1.1 & full Euclidean equality rigidity)](papers/fejes-toth-sausage-conjecture-d-ge-8/lean/README.md); classical real-analytic interfaces explicit; `verify_sausage_d8.py` 5/5 suites passed. | 🐦‍🔥 **O** |
 
-### Linear algebra and matrix analysis (1)
+### Linear algebra and matrix analysis (2)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [All-dimensional $(5,3)$ and $(6,3)$ refined Bessis–Moussa–Villani lower bounds, strict equality characterization, and concentric shell reductions](papers/refined-bmv-53-63-all-dimensions/) | 🟡 Provisional first complete all-dimensional ($d \ge 1$) proof of the $(5,3)$, $(3,5)$, $(6,3)$, and $(3,6)$ lower bounds of Hägele's refined BMV conjecture (Open Quantum Problems #40 / M14) for all $A, B \ge 0$ and Hermitian $\alpha, \beta$, with full equality characterization ($AB = BA$ / $[\alpha,\beta]=0$, including singular matrices) via an exact 4-block multi-pole Cauchy-kernel certificate over $\mathbb{Z}[u,v,w]$ for $(5,3)$ and a 2-line integer Cauchy-kernel identity for $(6,3)$, plus an all-$m$ isosceles trace inequality and exact discrete/continuous concentric shell reductions for $m=3$ | — | 未形式化 (not Lean-formalized; no CI badge); exact algebraic proof (`paper.tex`, `pdflatex` 0 errors) + independent 4-suite SymPy/NumPy verification (`verify_all.py`, 4/4 PASS including exact Sylvester minors & 75 adversarial trials) | 🐦‍🔥 **O** |
 | [Sharp low-trace spectral bound for the $5 \times 5$ SNIEP](papers/sniep-5x5-sharp-low-trace-bound/) | 🟡 Provisional first exact sharp bound $4(\lambda_1 - S)\lambda_3^2 + 2\lambda_1(\lambda_1 - 2S)\lambda_3 - \lambda_1^2(\lambda_1 - S) \le 0$ for all $S = \operatorname{tr}(A) \in [0, \frac{1}{2}\lambda_1)$, attained by a unique 1-loop mirror-symmetric weighted $C_5$ family; strictly improves Jin–Ke–Sui (2026) to 100% sharpness and unifies Spector (2011) with Loewy–Spector (2017) | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/sniep-5x5-sharp-low-trace-bound-lean-v1.1.0) | [Lean 4.33.1 verified (65 audited theorems, 217 decls, 5,338 lines, 0 sorry, automated CI: Prop. 2.1, S=0 limit, full 5×5 KKT/irreducibility, kernel 1024-graph & C₅-subgraph classification, P₅/C₅ back-substitution rank-nullity, Lemmas 4.1–4.2, winding lock, diagonal rigidity & Thm. 1.1 closure)](papers/sniep-5x5-sharp-low-trace-bound/lean/README.md) + analytic proof (`paper.tex`) & SymPy/NumPy verification (`verify_sniep5.py`) | 🐦‍🔥 **O** |
 
 ### Probability and risk theory (1)

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "273 graded entries; 1 Pending. 274 projects represented in ratings.json. MO 475014 remains Pending pending proof-scope repair.",
+  "assessment_note": "274 graded entries; 1 Pending. 275 projects represented in ratings.json. MO 475014 remains Pending pending proof-scope repair.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 23,
+    "O": 24,
     "E": 4,
     "A": 24,
     "P": 157,
@@ -27,6 +27,21 @@
     "Pending": 1
   },
   "projects": {
+    "papers/refined-bmv-53-63-all-dimensions": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 93,
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 24,
+        "importance": 19,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "o_gate": "met",
+      "note": "Provisional first complete all-dimensional (d >= 1) proof of the (5,3), (3,5), (6,3), and (3,6) lower bounds of Hägele's refined Bessis-Moussa-Villani conjecture (Open Quantum Problems #40 / M14; explicitly listed open for d >= 3 in Hägele arXiv:2611.00129 §7 and Ma-Zhang zenodo.org/records/24578015) for all PSD A, B and Hermitian alpha, beta, with exact equality characterization (AB = BA / [alpha,beta] = 0, including singular matrices) via an exact 4-block multi-pole Cauchy-kernel identity over Z[u,v,w] certified by strictly positive Sylvester leading principal minors for (5,3) and a 2-line integer Cauchy-kernel identity for (6,3), plus an all-m isosceles trace inequality and exact discrete/continuous concentric shell reductions for m=3. Not Lean-formalized (未形式化)."
+    },
     "papers/exterior-robin-second-eigenvalue-perimeter": {
       "grade": "O",
       "assessment": "provisional",

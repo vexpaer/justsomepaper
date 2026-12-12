@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 4,
+    "O": 5,
     "E": 24,
     "A": 24,
     "P": 158,
@@ -27,6 +27,32 @@
     "Pending": 4
   },
   "projects": {
+    "papers/duchi-m4-frobenius-all-dimensions": {
+      "grade": "O",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 23,
+        "importance": 19,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "total": 92,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": true
+      },
+      "basis": "Provisional first complete all-dimensional (d >= 1), arbitrary-rank resolution of Duchi's 2012 m=4 norm-inside-expectation noncommutative AM-GM conjecture under the squared Frobenius norm for all n >= 4 (explicitly listed open in Israel-Krahmer-Ward 2016 and Georgiev-Gomez-Serrano-Tao-Wagner 2025 Sec. 28; Patel Oct 2026 handled only rank-1 n=4), including the stronger all-Hermitian theorem for all n >= 5 via exact n-parametric S_n-isotypic ncSOS + Sturm certification, the n=4 PSD resolution via 4-scalar PSD-sandwich ncSOS (max denom 576), and the sharp n=4, d=3 indefinite counterexample (-1/9). General Schatten p != 2, operator norm, and m >= 5 remain open; not Lean-formalized (未形式化).",
+      "evidence": [
+        "https://arxiv.org/abs/1411.0333",
+        "https://arxiv.org/abs/2511.02864",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/duchi-m4-frobenius-all-dimensions"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Provisional complete mathematical resolution for all n >= 4, all dimensions d >= 1, and arbitrary-rank PSD matrices (plus all Hermitian matrices for all n >= 5) under ||.||_F^2, independently verified by standalone SymPy/NumPy suite verify_all.py (3/3 suites PASS to <= 1.28e-15). Not Lean-formalized (未形式化); provisional pending external peer review."
+    },
     "papers/refined-bmv-53-63-all-dimensions": {
       "grade": "E",
       "assessment": "provisional",

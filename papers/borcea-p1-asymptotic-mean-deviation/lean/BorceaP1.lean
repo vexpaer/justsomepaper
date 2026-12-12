@@ -12575,8 +12575,19 @@ theorem hasDerivAt_prod_one_sub {ι : Type*} [DecidableEq ι] (S : Finset ι)
     rw [hfun]
     convert hprod using 1
     rw [Finset.sum_insert ha, Finset.prod_insert ha]
-    field_simp [hfa]
-    ring
+    have hmul_a : ((1 : ℂ) - (u : ℂ) * w a) * (w a / ((1 : ℂ) - (u : ℂ) * w a)) = w a :=
+      mul_div_cancel₀ _ hfa
+    calc -((w a / ((1 : ℂ) - (u : ℂ) * w a) + ∑ k ∈ s, w k / ((1 : ℂ) - (u : ℂ) * w k))) *
+            (((1 : ℂ) - (u : ℂ) * w a) * ∏ k ∈ s, ((1 : ℂ) - (u : ℂ) * w k))
+        = -(((1 : ℂ) - (u : ℂ) * w a) * (w a / ((1 : ℂ) - (u : ℂ) * w a))) *
+            ∏ k ∈ s, ((1 : ℂ) - (u : ℂ) * w k) +
+          ((1 : ℂ) - (u : ℂ) * w a) *
+            (-(∑ k ∈ s, w k / ((1 : ℂ) - (u : ℂ) * w k)) *
+              ∏ k ∈ s, ((1 : ℂ) - (u : ℂ) * w k)) := by ring
+      _ = -w a * ∏ k ∈ s, ((1 : ℂ) - (u : ℂ) * w k) +
+          ((1 : ℂ) - (u : ℂ) * w a) *
+            (-(∑ k ∈ s, w k / ((1 : ℂ) - (u : ℂ) * w k)) *
+              ∏ k ∈ s, ((1 : ℂ) - (u : ℂ) * w k)) := by rw [hmul_a]
 
 /-- Unconditional quadratic-exponential upper envelope for `∏ k ∈ S, (1 - u * w k)`:
     `‖∏ k ∈ S, (1 - u * w k)‖ ≤ exp(-Re(∑ w k) * u + (∑ ‖w k‖ ^ 2) * u ^ 2 / 2)`. -/
@@ -12599,25 +12610,35 @@ theorem prod_one_sub_linear_exp_bound {ι : Type*} (S : Finset ι) (w : ι → �
       linarith
     have hexp_sq : Real.exp (-2 * (w k).re * u + ‖w k‖ ^ 2 * u ^ 2) =
         (Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2)) ^ 2 := by
-      rw [sq, ← Real.exp_add]
+      rw [← Real.exp_nat_mul]
       congr 1
+      push_cast
       ring
     have hsq_le : ‖(1 : ℂ) - (u : ℂ) * w k‖ ^ 2 ≤
         (Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2)) ^ 2 := by
       linarith
     nlinarith [norm_nonneg ((1 : ℂ) - (u : ℂ) * w k),
       Real.exp_pos (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2)]
+  have hprod_le : ∏ k ∈ S, ‖(1 : ℂ) - (u : ℂ) * w k‖ ≤
+      ∏ k ∈ S, Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2) := by
+    classical
+    induction S using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+      rw [Finset.prod_insert ha, Finset.prod_insert ha]
+      exact mul_le_mul (hfac a (Finset.mem_insert_self a s))
+        (ih (fun k hk => hfac k (Finset.mem_insert_of_mem hk)))
+        (Finset.prod_nonneg fun k _ => norm_nonneg _)
+        (Real.exp_pos _).le
   rw [norm_prod]
   calc ∏ k ∈ S, ‖(1 : ℂ) - (u : ℂ) * w k‖
-      ≤ ∏ k ∈ S, Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2) :=
-        Finset.prod_le_prod (fun k _ => norm_nonneg _) hfac
+      ≤ ∏ k ∈ S, Real.exp (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2) := hprod_le
     _ = Real.exp (∑ k ∈ S, (-(w k).re * u + ‖w k‖ ^ 2 * u ^ 2 / 2)) :=
         (Real.exp_sum S _).symm
     _ = Real.exp (-(∑ k ∈ S, w k).re * u + (∑ k ∈ S, ‖w k‖ ^ 2) * u ^ 2 / 2) := by
         congr 1
         rw [Finset.sum_add_distrib, Complex.re_sum, ← Finset.sum_mul, ← Finset.sum_neg_distrib,
           ← Finset.sum_div, ← Finset.sum_mul]
-        simp only [neg_mul]
 
 /-- **Paper Theorem `thm:large` (Unconditional Large-Offset Closure)**:
     No `NormalizedCounterexample m` exists with `m ≥ 10^{3400}` (in particular `n ≥ 10^{3500}`)
@@ -12663,8 +12684,10 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     have hr_half := nc.r_le_half
     dsimp [β]
     rw [div_le_iff₀ hm_pos_r]
-    have hm_ge_1000 : (1000 : ℝ) ≤ (m : ℝ) :=
-      le_trans (ten_pow_le_ten_pow (by omega)) hm_ge
+    have hm_ge_1000 : (1000 : ℝ) ≤ (m : ℝ) := by
+      have h1 : (1000 : ℝ) = (10 : ℝ) ^ 3 := by norm_num
+      rw [h1]
+      exact le_trans (pow_le_pow_right₀ (by norm_num) (by omega)) hm_ge
     linarith
   -- Integral upper bound `‖∫₀^m G(u) du‖ ≤ exp(1 - r)` via change of variables `u = m * t`
   have hJ_upper : ‖∫ u in (0 : ℝ)..(m : ℝ),
@@ -12694,7 +12717,9 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         _ = (m : ℝ) := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
     have hexp_le : Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) ≤ Real.exp (1 - r) :=
-      Real.exp_le_exp.mpr (by nlinarith [sq_nonneg ‖nc.b‖])
+      Real.exp_le_exp.mpr (by
+        have hnn : (0 : ℝ) ≤ ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8 := by positivity
+        linarith)
     have he7' : ‖∫ t in (0 : ℝ)..1, f t‖ ≤ (((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r) := by
       have h1 : (((m + 1 : ℕ) : ℝ)⁻¹) *
             Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
@@ -12742,11 +12767,13 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     have hS_pos : 0 < S := by
       dsimp [S]
       refine div_pos ?_ hm_pos_r
-      have h0 : (0 : ℝ) < ‖v ⟨0, nc.hm⟩‖ ^ 2 := by
-        rw [hv_norm ⟨0, nc.hm⟩]
+      let k0 : Fin m := ⟨0, nc.hm⟩
+      have hd0 : 0 < d k0 := hdk_pos k0
+      have h0 : (0 : ℝ) < ‖v k0‖ ^ 2 := by
+        rw [hv_norm k0]
         positivity
       exact lt_of_lt_of_le h0
-        (Finset.single_le_sum (fun k _ => sq_nonneg ‖v k‖) (Finset.mem_univ ⟨0, nc.hm⟩))
+        (Finset.single_le_sum (fun k _ => sq_nonneg ‖v k‖) (Finset.mem_univ k0))
     have hQ_pos : 0 < Q := div_pos hS_pos hm_pos_r
     have hS_upper : S ≤ r + 2 :=
       large_offset_second_moment_le nc.hm (by linarith) v d e hd hv_norm he_ge he_nn he_sum
@@ -12779,9 +12806,8 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       linarith
     have hp_lt3 : ‖p‖ < 3 := by
       have htri : ‖p‖ ≤ ‖(1 : ℂ)‖ + ‖(1 : ℂ) - p‖ := by
-        have heq : p = (1 : ℂ) - ((1 : ℂ) - p) := by ring
-        rw [heq]
-        exact norm_sub_le (1 : ℂ) ((1 : ℂ) - p)
+        calc ‖p‖ = ‖(1 : ℂ) - ((1 : ℂ) - p)‖ := by congr 1; ring
+          _ ≤ ‖(1 : ℂ)‖ + ‖(1 : ℂ) - p‖ := norm_sub_le (1 : ℂ) ((1 : ℂ) - p)
       rw [norm_one] at htri
       linarith
     let G : ℝ → ℂ := fun u => ∏ k : Fin m, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)
@@ -12796,11 +12822,20 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     have hG0 : G 0 = 1 := by simp [G]
     have hP0 : P₀ 0 = p := by simp [P₀, hw_sum]
     have hGcont : ContinuousOn G (Set.Icc (0 : ℝ) (m : ℝ)) := by
-      have hcont : Continuous G := by
-        dsimp [G]
-        refine continuous_finset_prod _ fun k _ => ?_
-        exact continuous_const.sub ((Complex.continuous_ofReal.div_const _).mul continuous_const)
-      exact hcont.continuousOn
+      have hcont : ∀ S : Finset (Fin m),
+          Continuous (fun u : ℝ => ∏ k ∈ S, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)) := by
+        intro S
+        induction S using Finset.induction_on with
+        | empty => simp [continuous_const]
+        | @insert a s ha ih =>
+          have hfun : (fun u : ℝ => ∏ k ∈ insert a s, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k)) =
+              fun u : ℝ => ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v a) *
+                ∏ k ∈ s, ((1 : ℂ) - ((u : ℂ) / (m : ℂ)) * v k) := by
+            ext u; exact Finset.prod_insert ha
+          rw [hfun]
+          exact (continuous_const.sub
+            ((Complex.continuous_ofReal.div_const _).mul continuous_const)).mul ih
+      exact (hcont Finset.univ).continuousOn
     have hGenv : ∀ u ∈ Set.Icc U₁ (m : ℝ),
         ‖G u‖ ≤ Real.exp ((-(1 - 2 / Real.sqrt r) * (β * u) +
           (1 + 2 / Real.sqrt r) * Real.log (1 + β * u)) / β) := by
@@ -12850,10 +12885,23 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       fun u hu => (hPderiv u hu).continuousAt.continuousWithinAt
     have hP'cont : ContinuousOn P₀' (Set.uIcc (0 : ℝ) U₁) := by
       rw [huIcc_eq]
-      dsimp [P₀']
-      refine continuousOn_finset_sum _ fun k _ => ?_
-      refine ContinuousOn.div continuousOn_const ?_ (fun u hu => pow_ne_zero 2 (hden_ne u hu k))
-      exact ((continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)).pow 2).continuousOn
+      have hcont : ∀ S : Finset (Fin m),
+          ContinuousOn (fun u : ℝ => ∑ k ∈ S, w k ^ 2 / ((1 : ℂ) - (u : ℂ) * w k) ^ 2)
+            (Set.Icc (0 : ℝ) U₁) := by
+        intro S
+        induction S using Finset.induction_on with
+        | empty => simp [continuousOn_const]
+        | @insert a s ha ih =>
+          have hfun : (fun u : ℝ => ∑ k ∈ insert a s, w k ^ 2 / ((1 : ℂ) - (u : ℂ) * w k) ^ 2) =
+              fun u : ℝ => w a ^ 2 / ((1 : ℂ) - (u : ℂ) * w a) ^ 2 +
+                ∑ k ∈ s, w k ^ 2 / ((1 : ℂ) - (u : ℂ) * w k) ^ 2 := by
+            ext u; exact Finset.sum_insert ha
+          rw [hfun]
+          refine (ContinuousOn.div continuousOn_const ?_
+            (fun u hu => pow_ne_zero 2 (hden_ne u hu a))).add ih
+          exact ((continuous_const.sub
+            (Complex.continuous_ofReal.mul continuous_const)).pow 2).continuousOn
+      exact hcont Finset.univ
     have hPbound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀ u - p‖ ≤ (1002 / 1000 : ℝ) * Q * u := by
       intro u hu
       dsimp [P₀]
@@ -12866,11 +12914,13 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
             have hdge := hden_ge u hu k
             have heq : w k / ((1 : ℂ) - (u : ℂ) * w k) - w k =
                 (u : ℂ) * w k ^ 2 / ((1 : ℂ) - (u : ℂ) * w k) := by
-              field_simp [hdne]
+              rw [eq_div_iff hdne, sub_mul, div_mul_cancel₀ _ hdne]
               ring
             rw [heq, norm_div, norm_mul, Complex.norm_real, Real.norm_of_nonneg hu.1, norm_pow,
               div_le_iff₀ (by linarith : 0 < ‖(1 : ℂ) - (u : ℂ) * w k‖)]
-            nlinarith [sq_nonneg ‖w k‖, hu.1]
+            have hfac_ge : (1 : ℝ) ≤ (1002 / 1000 : ℝ) * ‖(1 : ℂ) - (u : ℂ) * w k‖ := by linarith
+            have hmul := mul_le_mul_of_nonneg_left hfac_ge (mul_nonneg hu.1 (sq_nonneg ‖w k‖))
+            linarith
         _ = (1002 / 1000 : ℝ) * Q * u := by
             rw [← Finset.sum_mul, ← Finset.mul_sum, hw_sq_sum]
     have hP'bound : ∀ u ∈ Set.Icc (0 : ℝ) U₁, ‖P₀' u‖ ≤ (1003 / 1000 : ℝ) * Q := by
@@ -12911,12 +12961,18 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         convert h using 2
         ring
       have hγQ : ∑ k : Fin m, w k ^ 2 = γ * (Q : ℂ) := by
-        dsimp [w, γ, Γ, Q]
-        simp_rw [div_pow]
-        rw [← Finset.sum_div]
         have hSc_ne : (S : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hS_pos.ne'
-        rw [Complex.ofReal_div, Complex.ofReal_natCast]
-        field_simp [hm_ne_c, hSc_ne]
+        have h1 : ∑ k : Fin m, w k ^ 2 = Γ / ((m : ℂ) ^ 2) := by
+          dsimp [w, Γ]
+          simp_rw [div_pow]
+          rw [← Finset.sum_div]
+        have h2 : γ * (Q : ℂ) = Γ / ((m : ℂ) ^ 2) := by
+          dsimp [γ, Q]
+          rw [Complex.ofReal_div, Complex.ofReal_natCast]
+          calc Γ / ((m : ℂ) * (S : ℂ)) * ((S : ℂ) / (m : ℂ))
+              = (Γ * (S : ℂ)) / ((m : ℂ) ^ 2 * (S : ℂ)) := by ring
+            _ = Γ / ((m : ℂ) ^ 2) := mul_div_mul_right Γ ((m : ℂ) ^ 2) hSc_ne
+        rw [h1, h2]
       constructor
       · rw [hG_eq_w u]
         calc ∏ k : Fin m, ((1 : ℂ) - (u : ℂ) * w k)
@@ -12936,6 +12992,8 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
                 simp_rw [mul_pow]
                 rw [← Finset.sum_div, ← Finset.mul_sum, hγQ]
                 ring
+              change (∑ k : Fin m, -(u : ℂ) * w k) - (∑ k : Fin m, ((u : ℂ) * w k) ^ 2 / 2) +
+                  E u = -p * (u : ℂ) - γ * (Q : ℂ) * (u : ℂ) ^ 2 / 2 + E u
               rw [hsum1, hsum2]
       · dsimp [E]
         calc ‖∑ k : Fin m, (Complex.log ((1 : ℂ) - (u : ℂ) * w k) + (u : ℂ) * w k +

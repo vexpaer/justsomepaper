@@ -1,0 +1,56 @@
+name: Gallian-Schoenhard star forests — Verify Lean and manuscript
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/gallian-schoenhard-strongly-even-harmonious-stars/**'
+      - '.github/workflows/gallian-schoenhard-strongly-even-harmonious-stars-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/gallian-schoenhard-strongly-even-harmonious-stars/**'
+      - '.github/workflows/gallian-schoenhard-strongly-even-harmonious-stars-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build standalone Lean project
+        working-directory: papers/gallian-schoenhard-strongly-even-harmonious-stars
+        run: |
+          unzip -q r115_source_bundle_original.zip -d source_bundle
+          cd source_bundle/lean
+          lake build
+          lake env lean R115/Main.lean
+      - name: Run independent finite verifier
+        run: python3 papers/gallian-schoenhard-strongly-even-harmonious-stars/verify_strongly_even_harmonious_stars.py
+      - name: Install LaTeX and compile manuscript
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-recommended poppler-utils
+          cd papers/gallian-schoenhard-strongly-even-harmonious-stars
+          mkdir -p build release-assets
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build gallian_schoenhard_star_forests.tex
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build gallian_schoenhard_star_forests.tex
+          pdftotext -layout build/gallian_schoenhard_star_forests.pdf build/generated.txt
+          grep -Fq "Universal Quadratic Excess Inequality" build/generated.txt
+          grep -Fq "Small-Parameter Characterizations" build/generated.txt
+          grep -Fq "no sufficiency claim" build/generated.txt
+          cp build/gallian_schoenhard_star_forests.pdf release-assets/
+          cp gallian_schoenhard_star_forests.tex release-assets/
+          cp r115_source_bundle_original.zip release-assets/
+          cp verify_strongly_even_harmonious_stars.py release-assets/
+      - name: Upload release assets for the release workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: r115-release-assets
+          path: papers/gallian-schoenhard-strongly-even-harmonious-stars/release-assets/*
+          if-no-files-found: error
+          retention-days: 7

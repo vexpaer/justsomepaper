@@ -1,0 +1,60 @@
+name: Publish Gallian-Schoenhard star forests v1.0.0
+on:
+  workflow_run:
+    workflows: ["Gallian-Schoenhard star forests — Verify Lean and manuscript"]
+    types: [completed]
+    branches: [main]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Download compiled manuscript and source assets
+        uses: actions/download-artifact@v4
+        with:
+          name: r115-release-assets
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: release-assets
+      - name: Create GitHub Release and upload assets
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const tag = 'gallian-schoenhard-strongly-even-harmonious-stars-v1.0.0';
+            const target = context.payload.workflow_run.head_sha;
+            let release;
+            try {
+              release = (await github.rest.repos.getReleaseByTag({owner, repo, tag})).data;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              release = (await github.rest.repos.createRelease({
+                owner, repo, tag_name: tag, target_commitish: target,
+                name: 'Gallian-Schoenhard Strongly Even Harmonious Star Forests v1.0.0',
+                draft: false, prerelease: false,
+                body: 'Provisional first refutation of Gallian–Schoenhard (2014), Conjecture 4.12. The universal quadratic excess inequality implies that S_n ∪ kP₂ is not strongly even harmonious for every n ≥ 3 and k ≥ n. Lean 4.36.0, Init-only; master theorem covers the general inequality, counterexample family, positive construction and exact n = 3, 4, 5 cases. Eight finite witnesses establish exact thresholds through n = 10. The general bound is necessary only; no all-n sufficiency claim is made. Gallian’s 29th-edition Dynamic Survey (2026), §4.6, p.145, still lists the conjecture. Henderson (2024) treats the related properly even harmonious property, not the additional strong edge-sum restriction. Repository CI passed before publication. See papers/gallian-schoenhard-strongly-even-harmonious-stars/README.md and SCOPE_AUDIT.md.'
+              })).data;
+            }
+            const assets = [
+              ['gallian_schoenhard_star_forests.pdf', 'application/pdf'],
+              ['gallian_schoenhard_star_forests.tex', 'text/x-tex'],
+              ['r115_source_bundle_original.zip', 'application/zip'],
+              ['verify_strongly_even_harmonious_stars.py', 'text/x-python']
+            ];
+            for (const [name, contentType] of assets) {
+              if (release.assets.some(asset => asset.name === name)) continue;
+              const data = fs.readFileSync('release-assets/' + name);
+              await github.rest.repos.uploadReleaseAsset({
+                owner, repo, release_id: release.id, name, data,
+                headers: {'content-type': contentType, 'content-length': data.length}
+              });
+            }
+            core.info('Release published: ' + release.html_url);

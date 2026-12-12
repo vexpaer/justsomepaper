@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "274 graded entries; 1 Pending. 275 projects represented in ratings.json. MO 475014 remains Pending pending proof-scope repair.",
+  "assessment_note": "274 graded entries; 2 Pending. 276 projects represented in ratings.json. MO 475014 and Gallian–Schoenhard remain Pending pending separate O.W.L. assessments.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -24,7 +24,7 @@
     "P": 157,
     "D": 54,
     "T": 11,
-    "Pending": 1
+    "Pending": 2
   },
   "projects": {
     "papers/refined-bmv-53-63-all-dimensions": {
@@ -7514,6 +7514,28 @@
       ],
       "assessment_date": "2026-12-12",
       "assessment_scope": "Complete classification for cycle graphs and reported end-to-end Lean theorem; the priority claim is provisional and does not extend to general graphs."
+    },
+    "papers/gallian-schoenhard-strongly-even-harmonious-stars": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly indexed on 2026-12-12. Mathematics 🟡 provisional first refutation of Gallian–Schoenhard (2014), Conjecture 4.12, via a universal quadratic excess inequality and the counterexample family S_n ∪ kP₂ for n ≥ 3, k ≥ n. Lean 🟡 provisional first end-to-end formalization of the general inequality, refutation family, positive construction and exact small cases. No O.W.L. score has been assigned.",
+      "evidence": [
+        "https://www.tandfonline.com/doi/pdf/10.1080/09728600.2014.12088761",
+        "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
+        "https://ejgta.org/index.php/ejgta/article/view/1375",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/gallian-schoenhard-strongly-even-harmonious-stars",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/gallian-schoenhard-strongly-even-harmonious-stars-lean.yml"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Pending O.W.L. assessment. Mathematical priority and Lean priority are each marked 🟡 provisional first; the quadratic bound is necessary in general, with exact threshold established through n = 10."
     }
   }
 }

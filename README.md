@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**229 research paper directories · 46 independent formalizations · 275 indexed projects**
+**230 research paper directories · 46 independent formalizations · 276 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 157 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 54 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 1 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 2 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json)
 
@@ -101,10 +101,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐕 **D** |
 
-### Graph theory (59)
+### Graph theory (60)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Gallian–Schoenhard Conjecture 4.12 — strongly even harmonious star forests](papers/gallian-schoenhard-strongly-even-harmonious-stars/) | Refutes the 2014 conjecture: for every n ≥ 3, S_n ∪ kP₂ is impossible when k ≥ n, via a universal quadratic excess inequality; exact thresholds through n = 10. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/gallian-schoenhard-strongly-even-harmonious-stars-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/gallian-schoenhard-strongly-even-harmonious-stars-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/gallian-schoenhard-strongly-even-harmonious-stars-lean.yml) Lean 4.36.0, Init-only; general inequality, infinite refutation family, positive construction and exact n = 3, 4, 5 cases; Python: 2,548 constructions + 8 witnesses. | 🥚 Pending |
 | [Erickson et al. — odd-modulus friendship cordiality](papers/erickson-odd-zm-cordial/) | 🟡 Provisional first proof of the odd-modulus branch of Conjecture 7.2: every F_n is Z_m-cordial for odd m ≥ 1 and n ≥ 1. Credits prior 3 ∣ m, m=5,7 and m ≡ 1 (mod 8) cases; the even-modulus branch remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/erickson-odd-zm-cordial-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/erickson-odd-zm-cordial-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/erickson-odd-zm-cordial-lean.yml) Lean 4.36.0, Init-only; 13 modules + root; 6,631 lines / 334 declarations; zero sorry/admit/native_decide/custom axioms; CI build and axiom audit; Python 5,886/5,886. | 🐇 **P** |
 | [Javaid–Ismail–Salman–Ahmad–Slamin (2013) — chordal-ring antimagic conjecture](papers/javaid-2013-chordal-ring-antimagic/) | Provisional first general proof for every n=4m≥8 and odd 3≤Δ≤n−3; vertex weights are exactly 7m+2,…,11m+1. The 2024 survey still lists the (a,d)-antimagic statement as a conjecture; the 2026 edition records a different super vertex-magic-total conjecture. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/javaid-2013-chordal-ring-antimagic-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/javaid-2013-chordal-ring-antimagic-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/javaid-2013-chordal-ring-antimagic-lean.yml) Lean 4.36.0, Init-only; 7 modules / 1,496 lines; 0 sorry/admit/native_decide/custom axioms; supplied 16/16 build; Python 595 partition pairs + 600 graph cases. | 🦌 **A** |
 | [Figueroa-Centeno–Ichishima–Muntaner-Batle — super edge-magic book graphs](papers/figueroa-centeno-book-super-edge-magic/) | Complete classification of \(B_n=K_{1,n}\square K_2\), resolving the residual \(n\equiv5\pmod8\) branch; even branch credited to 2001/2009 prior work. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/figueroa-centeno-book-super-edge-magic-v1.0.0) (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/figueroa-centeno-book-super-edge-magic.yml) — Lean 4.36.0, Init-only, 21 files / 4,352 lines; Gemini-reported 44-job build; 46 finite + 234 asymptotic Python checks. | 🦌 **A** |

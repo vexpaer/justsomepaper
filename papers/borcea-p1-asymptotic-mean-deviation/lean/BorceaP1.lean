@@ -5275,15 +5275,16 @@ theorem complex_log_one_sub_quadratic {w : ℂ} (hw : ‖w‖ < 1) :
     have hpos1 : 0 < 1 - ‖w‖ := by linarith
     have hpos2 : 0 < ‖(1 : ℂ) - (s : ℂ) * w‖ := by linarith
     rw [mul_div_assoc', div_le_div_iff₀ hpos2 hpos1]
-    nlinarith [le_of_lt hs.1, sq_nonneg ‖w‖]
-  have hle := intervalIntegral.norm_integral_le_of_norm_le (a := (0 : ℝ)) (b := 1)
-    (by norm_num) (Filter.Eventually.of_forall hbound)
-    ((continuous_id.mul continuous_const).intervalIntegrable 0 1)
+    exact mul_le_mul_of_nonneg_left hden (mul_nonneg (le_of_lt hs.1) (sq_nonneg ‖w‖))
+  have hle : ‖∫ s in (0 : ℝ)..1, g' s‖ ≤ ∫ s in (0 : ℝ)..1, s * (‖w‖ ^ 2 / (1 - ‖w‖)) :=
+    intervalIntegral.norm_integral_le_of_norm_le (by norm_num)
+      (Filter.Eventually.of_forall hbound)
+      ((continuous_id.mul continuous_const).intervalIntegrable 0 1)
   have hint_rhs : (∫ s in (0 : ℝ)..1, s * (‖w‖ ^ 2 / (1 - ‖w‖))) =
       ‖w‖ ^ 2 / (2 * (1 - ‖w‖)) := by
     rw [intervalIntegral.integral_mul_const, integral_id]
     ring
-  linarith
+  exact hle.trans_eq hint_rhs
 
 /-- Exact cubic remainder for `Complex.log (1 - w)` on the open unit disk `‖w‖ < 1`:
     `1 - w = exp(-w - w^2 / 2 + E)` with `‖E‖ ≤ ‖w‖^3 / (3 * (1 - ‖w‖))`. -/
@@ -5377,16 +5378,17 @@ theorem complex_log_one_sub_cubic {w : ℂ} (hw : ‖w‖ < 1) :
     have hpos1 : 0 < 1 - ‖w‖ := by linarith
     have hpos2 : 0 < ‖(1 : ℂ) - (s : ℂ) * w‖ := by linarith
     rw [mul_div_assoc', div_le_div_iff₀ hpos2 hpos1]
-    nlinarith [sq_nonneg s, pow_nonneg (norm_nonneg w) 3]
-  have hle := intervalIntegral.norm_integral_le_of_norm_le (a := (0 : ℝ)) (b := 1)
-    (by norm_num) (Filter.Eventually.of_forall hbound)
-    (((continuous_id.pow 2).mul continuous_const).intervalIntegrable 0 1)
+    exact mul_le_mul_of_nonneg_left hden (mul_nonneg (sq_nonneg s) (pow_nonneg (norm_nonneg w) 3))
+  have hle : ‖∫ s in (0 : ℝ)..1, g' s‖ ≤ ∫ s in (0 : ℝ)..1, s ^ 2 * (‖w‖ ^ 3 / (1 - ‖w‖)) :=
+    intervalIntegral.norm_integral_le_of_norm_le (by norm_num)
+      (Filter.Eventually.of_forall hbound)
+      (((continuous_id.pow 2).mul continuous_const).intervalIntegrable 0 1)
   have hint_rhs : (∫ s in (0 : ℝ)..1, s ^ 2 * (‖w‖ ^ 3 / (1 - ‖w‖))) =
       ‖w‖ ^ 3 / (3 * (1 - ‖w‖)) := by
     rw [intervalIntegral.integral_mul_const, integral_pow]
     norm_num
     ring
-  linarith
+  exact hle.trans_eq hint_rhs
 
 /-- Full Lemma `lem:small-proj` (part 3) and rescaled cubic exponential expansion:
     for `‖v k‖ ≤ r` and `0 ≤ r * t < 1`,
@@ -5639,8 +5641,7 @@ theorem centered_product_interpolation_bound {ι : Type*} [DecidableEq ι]
         rw [hstep]
         exact (hf x (Finset.mem_insert_self x s)).add
           (ih (fun y hy => hf y (Finset.mem_insert_of_mem hy)))
-    change Continuous (fun θ =>
-      ∑ j ∈ S, (-b j) * ∑ k ∈ S.erase j, (-b k) * ∏ i ∈ (S.erase j).erase k, (a - (θ : ℂ) * b i))
+    dsimp only [F'']
     refine hsum_cont S
       (fun j θ => (-b j) * ∑ k ∈ S.erase j, (-b k) * ∏ i ∈ (S.erase j).erase k, (a - (θ : ℂ) * b i))
       fun j _ => ?_
@@ -5781,7 +5782,7 @@ theorem centered_product_interpolation_bound {ι : Type*} [DecidableEq ι]
       (by linarith [hθ.2])
   have hint_rhs : (∫ θ in (0 : ℝ)..1, (1 - θ) * C) = (1 / 2 : ℝ) * C := by
     rw [intervalIntegral.integral_mul_const,
-      intervalIntegral.integral_sub intervalIntegrable_const continuous_id.intervalIntegrable,
+      intervalIntegral.integral_sub intervalIntegrable_const (continuous_id.intervalIntegrable 0 1),
       intervalIntegral.integral_const, integral_id]
     simp only [smul_eq_mul, sub_zero, one_mul]
     ring

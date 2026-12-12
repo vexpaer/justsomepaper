@@ -6574,12 +6574,244 @@ theorem clusterIntegral_polydisk_lower_bound {k : ℕ} (hk : 2 ≤ k) {β η : �
   rw [clusterIntegral_eq_clusterPoly]
   exact clusterPoly_polydisk_lower_bound hk hβ hη0 hη hkβ ℓ hℓ
 
-/-- Section 5.2 case `k = 0`: the empty-cluster Laplace integral equals `1`. -/\ntheorem clusterIntegral_zero (ℓ : Fin 0 → ℂ) :\n    ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-(u : ℂ)) * ∏ j : Fin 0, (1 - (u : ℂ) * ℓ j) = 1 := by\n  rw [clusterIntegral_eq_clusterPoly]\n  simp [clusterPoly]\n\n/-- Section 5.2 case `k = 1`: the single-cluster Laplace integral equals `1 - ℓ 0`. -/\ntheorem clusterIntegral_one (ℓ : Fin 1 → ℂ) :\n    ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-(u : ℂ)) * ∏ j : Fin 1, (1 - (u : ℂ) * ℓ j) =\n      1 - ℓ 0 := by\n  rw [clusterIntegral_eq_clusterPoly]\n  have hpow : (Finset.univ : Finset (Fin 1)).powerset = {∅, {(0 : Fin 1)}} := by decide\n  unfold clusterPoly\n  rw [hpow, Finset.sum_pair (by decide)]\n  simp [sub_eq_add_neg]\n\n/-- Elementary complex exponential Lipschitz bound: `‖exp z - 1‖ ≤ ‖z‖ * exp ‖z‖`. -/\ntheorem complex_norm_exp_sub_one_le (z : ℂ) :\n    ‖Complex.exp z - 1‖ ≤ ‖z‖ * Real.exp ‖z‖ := by\n  let f : ℝ → ℂ := fun s => Complex.exp ((s : ℂ) * z)\n  let f' : ℝ → ℂ := fun s => Complex.exp ((s : ℂ) * z) * z\n  have hderiv : ∀ s ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt f (f' s) s := by\n    intro s _\n    have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) (1 : ℂ) s := by\n      change HasDerivAt (⇑Complex.ofRealCLM) (Complex.ofRealCLM 1) s\n      exact Complex.ofRealCLM.hasDerivAt\n    have hmul : HasDerivAt (fun u : ℝ => (u : ℂ) * z) z s := by\n      simpa using h1.mul_const z\n    simpa [f, f'] using (Complex.hasDerivAt_exp ((s : ℂ) * z)).comp s hmul\n  have hcont : ContinuousOn f' (Set.uIcc (0 : ℝ) 1) := by\n    exact ((Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)).mul\n      continuous_const).continuousOn\n  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable\n  have hf0 : f 0 = 1 := by dsimp [f]; simp\n  have hf1 : f 1 = Complex.exp z := by dsimp [f]; simp\n  rw [hf0, hf1] at hftc\n  rw [← hftc]\n  have hbound : ∀ s ∈ Set.Ioc (0 : ℝ) 1, ‖f' s‖ ≤ ‖z‖ * Real.exp ‖z‖ := by\n    intro s hs\n    dsimp [f']\n    rw [norm_mul, Complex.norm_exp]\n    have hre : (((s : ℂ) * z).re) ≤ ‖z‖ := by\n      calc\n        (((s : ℂ) * z).re) ≤ ‖(s : ℂ) * z‖ := Complex.re_le_norm _\n        _ = s * ‖z‖ := by rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (le_of_lt hs.1)]\n        _ ≤ 1 * ‖z‖ := mul_le_mul_of_nonneg_right hs.2 (norm_nonneg z)\n        _ = ‖z‖ := one_mul _\n    have hexp : Real.exp (((s : ℂ) * z).re) ≤ Real.exp ‖z‖ := Real.exp_le_exp.mpr hre\n    calc\n      Real.exp (((s : ℂ) * z).re) * ‖z‖ ≤ Real.exp ‖z‖ * ‖z‖ :=
-        mul_le_mul_of_nonneg_right hexp (norm_nonneg z)\n      _ = ‖z‖ * Real.exp ‖z‖ := mul_comm _ _\n  have hle : ‖∫ s in (0 : ℝ)..1, f' s‖ ≤ ∫ _s in (0 : ℝ)..1, ‖z‖ * Real.exp ‖z‖ :=\n    intervalIntegral.norm_integral_le_of_norm_le (by norm_num)\n      (Filter.Eventually.of_forall hbound)\n      (continuous_const.intervalIntegrable 0 1)\n  simpa [intervalIntegral.integral_const] using hle\n\n/-- Section 5.2 good-factor exponential approximation:\n    if `‖(∑ g_j) - 1‖ ≤ η`, `∑ ‖g_j‖^2 ≤ C₂`, and `‖u g_j‖ ≤ 1/2`, then\n    `∏ (1 - u g_j) = exp(-u + E)` with `‖E‖ ≤ η u + u^2 C₂`. -/\ntheorem good_product_exp_approx {ι : Type*} (S : Finset ι) (g : ι → ℂ)\n    {u η C₂ : ℝ} (hu : 0 ≤ u)\n    (hsum : ‖(∑ j ∈ S, g j) - 1‖ ≤ η)\n    (hsq : ∑ j ∈ S, ‖g j‖ ^ 2 ≤ C₂)\n    (hsmall : ∀ j ∈ S, ‖(u : ℂ) * g j‖ ≤ 1 / 2) :\n    ∃ E : ℂ,\n      (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) = Complex.exp (-(u : ℂ) + E) ∧\n      ‖E‖ ≤ η * u + u ^ 2 * C₂ := by\n  let E : ℂ := (u : ℂ) * (1 - ∑ j ∈ S, g j) +\n    ∑ j ∈ S, (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)\n  refine ⟨E, ?_, ?_⟩\n  · have hfac : ∀ j ∈ S, (1 : ℂ) - (u : ℂ) * g j =\n        Complex.exp (-((u : ℂ) * g j) +\n          (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)) := by\n      intro j hj\n      have hlt : ‖(u : ℂ) * g j‖ < 1 := lt_of_le_of_lt (hsmall j hj) (by norm_num)\n      exact (complex_log_one_sub_quadratic hlt).1\n    calc\n      ∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)\n        = ∏ j ∈ S, Complex.exp (-((u : ℂ) * g j) +\n            (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)) :=\n          Finset.prod_congr rfl hfac\n      _ = Complex.exp (∑ j ∈ S, (-((u : ℂ) * g j) +\n            (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j))) :=\n          (Complex.exp_sum _ _).symm\n      _ = Complex.exp (-(u : ℂ) + E) := by\n          congr 1\n          dsimp [E]\n          rw [Finset.sum_add_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum]\n          ring\n  · have h1 : ‖(u : ℂ) * (1 - ∑ j ∈ S, g j)‖ ≤ η * u := by\n      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu, norm_sub_rev]\n      calc\n        u * ‖(∑ j ∈ S, g j) - 1‖ ≤ u * η := mul_le_mul_of_nonneg_left hsum hu\n        _ = η * u := mul_comm _ _\n    have h2 : ‖∑ j ∈ S, (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)‖ ≤\n        u ^ 2 * C₂ := by\n      calc\n        ‖∑ j ∈ S, (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)‖\n          ≤ ∑ j ∈ S, ‖Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j‖ :=\n            norm_sum_le _ _\n        _ ≤ ∑ j ∈ S, u ^ 2 * ‖g j‖ ^ 2 := by\n            apply Finset.sum_le_sum\n            intro j hj\n            have hle : ‖(u : ℂ) * g j‖ ≤ 1 / 2 := hsmall j hj\n            have hlt : ‖(u : ℂ) * g j‖ < 1 := lt_of_le_of_lt hle (by norm_num)\n            have hpt := (complex_log_one_sub_quadratic hlt).2\n            have hden : (1 : ℝ) ≤ 2 * (1 - ‖(u : ℂ) * g j‖) := by linarith\n            have hdiv : ‖(u : ℂ) * g j‖ ^ 2 / (2 * (1 - ‖(u : ℂ) * g j‖)) ≤\n                ‖(u : ℂ) * g j‖ ^ 2 := by\n              exact div_le_self (sq_nonneg _) hden\n            have hnorm_sq : ‖(u : ℂ) * g j‖ ^ 2 = u ^ 2 * ‖g j‖ ^ 2 := by\n              rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu, mul_pow]\n            exact hpt.trans (hnorm_sq ▸ hdiv)\n        _ = u ^ 2 * ∑ j ∈ S, ‖g j‖ ^ 2 := (Finset.mul_sum _ _ _).symm\n        _ ≤ u ^ 2 * C₂ := mul_le_mul_of_nonneg_left hsq (sq_nonneg u)\n    calc\n      ‖E‖ ≤ ‖(u : ℂ) * (1 - ∑ j ∈ S, g j)‖ +\n          ‖∑ j ∈ S, (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)‖ :=\n        norm_add_le _ _\n      _ ≤ η * u + u ^ 2 * C₂ := add_le_add h1 h2\n\n/-- Section 5.2 bad-factor envelope on `[0, ∞)`:\n    if `‖ℓ_j‖ ≤ β` and `k * β ≤ 1 + η`, then `e^{-u} ‖∏_{j=1}^k (1 - u ℓ_j)‖ ≤ e^{η u}`. -/\ntheorem bad_product_exp_envelope {k : ℕ} (ℓ : Fin k → ℂ) {u β η : ℝ}\n    (hu : 0 ≤ u) (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β) (hkβ : (k : ℝ) * β ≤ 1 + η) :\n    Real.exp (-u) * ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖ ≤ Real.exp (η * u) := by\n  have hprod : ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖ ≤ Real.exp (u * (1 + η)) := by\n    rw [norm_prod]\n    have hfac : ∀ j : Fin k, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ Real.exp (u * β) := by\n      intro j\n      have htri : ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ 1 + u * β := by\n        calc\n          ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ ‖(1 : ℂ)‖ + ‖(u : ℂ) * ℓ j‖ := norm_sub_le _ _\n          _ = 1 + u * ‖ℓ j‖ := by\n              rw [norm_one, norm_mul, Complex.norm_real, Real.norm_of_nonneg hu]\n          _ ≤ 1 + u * β := add_le_add_left (mul_le_mul_of_nonneg_left (hℓ j) hu) 1\n      have hexp : 1 + u * β ≤ Real.exp (u * β) := by\n        linarith [Real.add_one_le_exp (u * β)]\n      exact htri.trans hexp\n    calc\n      ∏ j : Fin k, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖\n        ≤ ∏ _j : Fin k, Real.exp (u * β) :=\n          Finset.prod_le_prod (fun j _ => norm_nonneg _) (fun j _ => hfac j)\n      _ = (Real.exp (u * β)) ^ k := by simp\n      _ = Real.exp ((k : ℝ) * (u * β)) := (Real.exp_nat_mul (u * β) k).symm\n      _ = Real.exp (u * ((k : ℝ) * β)) := by ring_nf\n      _ ≤ Real.exp (u * (1 + η)) := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hkβ hu)\n  calc\n    Real.exp (-u) * ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖\n      ≤ Real.exp (-u) * Real.exp (u * (1 + η)) :=\n        mul_le_mul_of_nonneg_left hprod (Real.exp_pos (-u)).le\n    _ = Real.exp (-u + u * (1 + η)) := (Real.exp_add _ _).symm\n    _ = Real.exp (η * u) := by ring_nf\n\n/-- Section 5.2 main-interval `[0, U]` comparison error between the actual integrand and the\n    finite-cluster comparison integrand:\n    `‖∫_{0}^{U} (∏_{good}(1 - u g_j) - e^{-u}) ∏_{bad}(1 - u ℓ_j) du‖ ≤ 4 U (η U + U^2 C₂)`. -/\ntheorem finite_cluster_main_interval_error {ι : Type*} (S : Finset ι) (g : ι → ℂ)\n    {k : ℕ} (ℓ : Fin k → ℂ) {U β η C₂ : ℝ}\n    (hU : 0 ≤ U) (hη : 0 ≤ η) (hC₂ : 0 ≤ C₂)\n    (hsum : ‖(∑ j ∈ S, g j) - 1‖ ≤ η)\n    (hsq : ∑ j ∈ S, ‖g j‖ ^ 2 ≤ C₂)\n    (hsmall : ∀ j ∈ S, U * ‖g j‖ ≤ 1 / 2)\n    (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β)\n    (hkβ : (k : ℝ) * β ≤ 1 + η)\n    (hηU : η * U ≤ 1 / 2)\n    (hEU : η * U + U ^ 2 * C₂ ≤ 1 / 2) :\n    ‖∫ u in (0 : ℝ)..U,\n        ((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *\n          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤\n      4 * U * (η * U + U ^ 2 * C₂) := by\n  have hexp_half : Real.exp (1 / 2 : ℝ) ≤ 2 := by\n    have hsq_e : (Real.exp (1 / 2 : ℝ)) ^ 2 = Real.exp 1 := by\n      rw [sq, ← Real.exp_add]\n      norm_num\n    have h1 := Real.exp_one_lt_d9\n    nlinarith [Real.exp_pos (1 / 2 : ℝ)]\n  have hbound : ∀ u ∈ Set.Ioc (0 : ℝ) U,\n      ‖((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *\n          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤\n        4 * (η * U + U ^ 2 * C₂) := by\n    intro u hu\n    have hu0 : 0 ≤ u := le_of_lt hu.1\n    have huU : u ≤ U := hu.2\n    have hsmall_u : ∀ j ∈ S, ‖(u : ℂ) * g j‖ ≤ 1 / 2 := by\n      intro j hj\n      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu0]\n      exact (mul_le_mul_of_nonneg_right huU (norm_nonneg (g j))).trans (hsmall j hj)\n    obtain ⟨E, hprod, hE⟩ := good_product_exp_approx S g hu0 hsum hsq hsmall_u\n    have hE_le : ‖E‖ ≤ η * U + U ^ 2 * C₂ := by\n      have h1 : η * u ≤ η * U := mul_le_mul_of_nonneg_left huU hη\n      have h2 : u ^ 2 * C₂ ≤ U ^ 2 * C₂ := by\n        have hsq_u : u ^ 2 ≤ U ^ 2 := by nlinarith\n        exact mul_le_mul_of_nonneg_right hsq_u hC₂\n      linarith\n    have hexpE : Real.exp ‖E‖ ≤ 2 :=
+/-- Section 5.2 case `k = 0`: the empty-cluster Laplace integral equals `1`. -/
+theorem clusterIntegral_zero (ℓ : Fin 0 → ℂ) :
+    ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-(u : ℂ)) * ∏ j : Fin 0, (1 - (u : ℂ) * ℓ j) = 1 := by
+  rw [clusterIntegral_eq_clusterPoly]
+  simp [clusterPoly]
+
+/-- Section 5.2 case `k = 1`: the single-cluster Laplace integral equals `1 - ℓ 0`. -/
+theorem clusterIntegral_one (ℓ : Fin 1 → ℂ) :
+    ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-(u : ℂ)) * ∏ j : Fin 1, (1 - (u : ℂ) * ℓ j) =
+      1 - ℓ 0 := by
+  rw [clusterIntegral_eq_clusterPoly]
+  have hpow : (Finset.univ : Finset (Fin 1)).powerset = {∅, {(0 : Fin 1)}} := by decide
+  unfold clusterPoly
+  rw [hpow, Finset.sum_pair (by decide)]
+  simp [sub_eq_add_neg]
+
+/-- Elementary complex exponential Lipschitz bound: `‖exp z - 1‖ ≤ ‖z‖ * exp ‖z‖`. -/
+theorem complex_norm_exp_sub_one_le (z : ℂ) :
+    ‖Complex.exp z - 1‖ ≤ ‖z‖ * Real.exp ‖z‖ := by
+  let f : ℝ → ℂ := fun s => Complex.exp ((s : ℂ) * z)
+  let f' : ℝ → ℂ := fun s => Complex.exp ((s : ℂ) * z) * z
+  have hderiv : ∀ s ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt f (f' s) s := by
+    intro s _
+    have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) (1 : ℂ) s := by
+      change HasDerivAt (⇑Complex.ofRealCLM) (Complex.ofRealCLM 1) s
+      exact Complex.ofRealCLM.hasDerivAt
+    have hmul : HasDerivAt (fun u : ℝ => (u : ℂ) * z) z s := by
+      simpa using h1.mul_const z
+    simpa [f, f'] using (Complex.hasDerivAt_exp ((s : ℂ) * z)).comp s hmul
+  have hcont : ContinuousOn f' (Set.uIcc (0 : ℝ) 1) := by
+    exact ((Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)).mul
+      continuous_const).continuousOn
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable
+  have hf0 : f 0 = 1 := by dsimp [f]; simp
+  have hf1 : f 1 = Complex.exp z := by dsimp [f]; simp
+  rw [hf0, hf1] at hftc
+  rw [← hftc]
+  have hbound : ∀ s ∈ Set.Ioc (0 : ℝ) 1, ‖f' s‖ ≤ ‖z‖ * Real.exp ‖z‖ := by
+    intro s hs
+    dsimp [f']
+    rw [norm_mul, Complex.norm_exp]
+    have hre : (((s : ℂ) * z).re) ≤ ‖z‖ := by
+      calc
+        (((s : ℂ) * z).re) ≤ ‖(s : ℂ) * z‖ := Complex.re_le_norm _
+        _ = s * ‖z‖ := by rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (le_of_lt hs.1)]
+        _ ≤ 1 * ‖z‖ := mul_le_mul_of_nonneg_right hs.2 (norm_nonneg z)
+        _ = ‖z‖ := one_mul _
+    have hexp : Real.exp (((s : ℂ) * z).re) ≤ Real.exp ‖z‖ := Real.exp_le_exp.mpr hre
+    calc
+      Real.exp (((s : ℂ) * z).re) * ‖z‖ ≤ Real.exp ‖z‖ * ‖z‖ :=
+        mul_le_mul_of_nonneg_right hexp (norm_nonneg z)
+      _ = ‖z‖ * Real.exp ‖z‖ := mul_comm _ _
+  have hle : ‖∫ s in (0 : ℝ)..1, f' s‖ ≤ ∫ _s in (0 : ℝ)..1, ‖z‖ * Real.exp ‖z‖ :=
+    intervalIntegral.norm_integral_le_of_norm_le (by norm_num)
+      (Filter.Eventually.of_forall hbound)
+      (continuous_const.intervalIntegrable 0 1)
+  simpa [intervalIntegral.integral_const] using hle
+
+/-- Section 5.2 good-factor exponential approximation:
+    if `‖(∑ g_j) - 1‖ ≤ η`, `∑ ‖g_j‖^2 ≤ C₂`, and `‖u g_j‖ ≤ 1/2`, then
+    `∏ (1 - u g_j) = exp(-u + E)` with `‖E‖ ≤ η u + u^2 C₂`. -/
+theorem good_product_exp_approx {ι : Type*} (S : Finset ι) (g : ι → ℂ)
+    {u η C₂ : ℝ} (hu : 0 ≤ u)
+    (hsum : ‖(∑ j ∈ S, g j) - 1‖ ≤ η)
+    (hsq : ∑ j ∈ S, ‖g j‖ ^ 2 ≤ C₂)
+    (hsmall : ∀ j ∈ S, ‖(u : ℂ) * g j‖ ≤ 1 / 2) :
+    ∃ E : ℂ,
+      (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) = Complex.exp (-(u : ℂ) + E) ∧
+      ‖E‖ ≤ η * u + u ^ 2 * C₂ := by
+  let E : ℂ := (u : ℂ) * (1 - ∑ j ∈ S, g j) +
+    ∑ j ∈ S, (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)
+  refine ⟨E, ?_, ?_⟩
+  · have hfac : ∀ j ∈ S, (1 : ℂ) - (u : ℂ) * g j =
+        Complex.exp (-((u : ℂ) * g j) +
+          (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)) := by
+      intro j hj
+      have hlt : ‖(u : ℂ) * g j‖ < 1 := lt_of_le_of_lt (hsmall j hj) (by norm_num)
+      exact (complex_log_one_sub_quadratic hlt).1
+    calc
+      ∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)
+        = ∏ j ∈ S, Complex.exp (-((u : ℂ) * g j) +
+            (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)) :=
+          Finset.prod_congr rfl hfac
+      _ = Complex.exp (∑ j ∈ S, (-((u : ℂ) * g j) +
+            (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j))) :=
+          (Complex.exp_sum _ _).symm
+      _ = Complex.exp (-(u : ℂ) + E) := by
+          congr 1
+          dsimp [E]
+          rw [Finset.sum_add_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum]
+          ring
+  · have h1 : ‖(u : ℂ) * (1 - ∑ j ∈ S, g j)‖ ≤ η * u := by
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu, norm_sub_rev]
+      calc
+        u * ‖(∑ j ∈ S, g j) - 1‖ ≤ u * η := mul_le_mul_of_nonneg_left hsum hu
+        _ = η * u := mul_comm _ _
+    have h2 : ‖∑ j ∈ S, (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)‖ ≤
+        u ^ 2 * C₂ := by
+      calc
+        ‖∑ j ∈ S, (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)‖
+          ≤ ∑ j ∈ S, ‖Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j‖ :=
+            norm_sum_le _ _
+        _ ≤ ∑ j ∈ S, u ^ 2 * ‖g j‖ ^ 2 := by
+            apply Finset.sum_le_sum
+            intro j hj
+            have hle : ‖(u : ℂ) * g j‖ ≤ 1 / 2 := hsmall j hj
+            have hlt : ‖(u : ℂ) * g j‖ < 1 := lt_of_le_of_lt hle (by norm_num)
+            have hpt := (complex_log_one_sub_quadratic hlt).2
+            have hden : (1 : ℝ) ≤ 2 * (1 - ‖(u : ℂ) * g j‖) := by linarith
+            have hdiv : ‖(u : ℂ) * g j‖ ^ 2 / (2 * (1 - ‖(u : ℂ) * g j‖)) ≤
+                ‖(u : ℂ) * g j‖ ^ 2 := by
+              exact div_le_self (sq_nonneg _) hden
+            have hnorm_sq : ‖(u : ℂ) * g j‖ ^ 2 = u ^ 2 * ‖g j‖ ^ 2 := by
+              rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu, mul_pow]
+            exact hpt.trans (hnorm_sq ▸ hdiv)
+        _ = u ^ 2 * ∑ j ∈ S, ‖g j‖ ^ 2 := (Finset.mul_sum _ _ _).symm
+        _ ≤ u ^ 2 * C₂ := mul_le_mul_of_nonneg_left hsq (sq_nonneg u)
+    calc
+      ‖E‖ ≤ ‖(u : ℂ) * (1 - ∑ j ∈ S, g j)‖ +
+          ‖∑ j ∈ S, (Complex.log ((1 : ℂ) - (u : ℂ) * g j) + (u : ℂ) * g j)‖ :=
+        norm_add_le _ _
+      _ ≤ η * u + u ^ 2 * C₂ := add_le_add h1 h2
+
+/-- Section 5.2 bad-factor envelope on `[0, ∞)`:
+    if `‖ℓ_j‖ ≤ β` and `k * β ≤ 1 + η`, then `e^{-u} ‖∏_{j=1}^k (1 - u ℓ_j)‖ ≤ e^{η u}`. -/
+theorem bad_product_exp_envelope {k : ℕ} (ℓ : Fin k → ℂ) {u β η : ℝ}
+    (hu : 0 ≤ u) (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β) (hkβ : (k : ℝ) * β ≤ 1 + η) :
+    Real.exp (-u) * ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖ ≤ Real.exp (η * u) := by
+  have hprod : ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖ ≤ Real.exp (u * (1 + η)) := by
+    rw [norm_prod]
+    have hfac : ∀ j : Fin k, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ Real.exp (u * β) := by
+      intro j
+      have htri : ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ 1 + u * β := by
+        calc
+          ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ ‖(1 : ℂ)‖ + ‖(u : ℂ) * ℓ j‖ := norm_sub_le _ _
+          _ = 1 + u * ‖ℓ j‖ := by
+              rw [norm_one, norm_mul, Complex.norm_real, Real.norm_of_nonneg hu]
+          _ ≤ 1 + u * β := add_le_add_left (mul_le_mul_of_nonneg_left (hℓ j) hu) 1
+      have hexp : 1 + u * β ≤ Real.exp (u * β) := by
+        linarith [Real.add_one_le_exp (u * β)]
+      exact htri.trans hexp
+    calc
+      ∏ j : Fin k, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖
+        ≤ ∏ _j : Fin k, Real.exp (u * β) :=
+          Finset.prod_le_prod (fun j _ => norm_nonneg _) (fun j _ => hfac j)
+      _ = (Real.exp (u * β)) ^ k := by simp
+      _ = Real.exp ((k : ℝ) * (u * β)) := (Real.exp_nat_mul (u * β) k).symm
+      _ = Real.exp (u * ((k : ℝ) * β)) := by ring_nf
+      _ ≤ Real.exp (u * (1 + η)) := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hkβ hu)
+  calc
+    Real.exp (-u) * ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖
+      ≤ Real.exp (-u) * Real.exp (u * (1 + η)) :=
+        mul_le_mul_of_nonneg_left hprod (Real.exp_pos (-u)).le
+    _ = Real.exp (-u + u * (1 + η)) := (Real.exp_add _ _).symm
+    _ = Real.exp (η * u) := by ring_nf
+
+/-- Section 5.2 main-interval `[0, U]` comparison error between the actual integrand and the
+    finite-cluster comparison integrand:
+    `‖∫_{0}^{U} (∏_{good}(1 - u g_j) - e^{-u}) ∏_{bad}(1 - u ℓ_j) du‖ ≤ 4 U (η U + U^2 C₂)`. -/
+theorem finite_cluster_main_interval_error {ι : Type*} (S : Finset ι) (g : ι → ℂ)
+    {k : ℕ} (ℓ : Fin k → ℂ) {U β η C₂ : ℝ}
+    (hU : 0 ≤ U) (hη : 0 ≤ η) (hC₂ : 0 ≤ C₂)
+    (hsum : ‖(∑ j ∈ S, g j) - 1‖ ≤ η)
+    (hsq : ∑ j ∈ S, ‖g j‖ ^ 2 ≤ C₂)
+    (hsmall : ∀ j ∈ S, U * ‖g j‖ ≤ 1 / 2)
+    (hℓ : ∀ j : Fin k, ‖ℓ j‖ ≤ β)
+    (hkβ : (k : ℝ) * β ≤ 1 + η)
+    (hηU : η * U ≤ 1 / 2)
+    (hEU : η * U + U ^ 2 * C₂ ≤ 1 / 2) :
+    ‖∫ u in (0 : ℝ)..U,
+        ((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤
+      4 * U * (η * U + U ^ 2 * C₂) := by
+  have hexp_half : Real.exp (1 / 2 : ℝ) ≤ 2 := by
+    have hsq_e : (Real.exp (1 / 2 : ℝ)) ^ 2 = Real.exp 1 := by
+      rw [sq, ← Real.exp_add]
+      norm_num
+    have h1 := Real.exp_one_lt_d9
+    nlinarith [Real.exp_pos (1 / 2 : ℝ)]
+  have hbound : ∀ u ∈ Set.Ioc (0 : ℝ) U,
+      ‖((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤
+        4 * (η * U + U ^ 2 * C₂) := by
+    intro u hu
+    have hu0 : 0 ≤ u := le_of_lt hu.1
+    have huU : u ≤ U := hu.2
+    have hsmall_u : ∀ j ∈ S, ‖(u : ℂ) * g j‖ ≤ 1 / 2 := by
+      intro j hj
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hu0]
+      exact (mul_le_mul_of_nonneg_right huU (norm_nonneg (g j))).trans (hsmall j hj)
+    obtain ⟨E, hprod, hE⟩ := good_product_exp_approx S g hu0 hsum hsq hsmall_u
+    have hE_le : ‖E‖ ≤ η * U + U ^ 2 * C₂ := by
+      have h1 : η * u ≤ η * U := mul_le_mul_of_nonneg_left huU hη
+      have h2 : u ^ 2 * C₂ ≤ U ^ 2 * C₂ := by
+        have hsq_u : u ^ 2 ≤ U ^ 2 := by nlinarith
+        exact mul_le_mul_of_nonneg_right hsq_u hC₂
+      linarith
+    have hexpE : Real.exp ‖E‖ ≤ 2 :=
       (Real.exp_le_exp.mpr (hE_le.trans hEU)).trans hexp_half
     have hηu : Real.exp (η * u) ≤ 2 :=
       (Real.exp_le_exp.mpr ((mul_le_mul_of_nonneg_left huU hη).trans hηU)).trans hexp_half
-    have hdiff : (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ)) =\n        Complex.exp (-(u : ℂ)) * (Complex.exp E - 1) := by\n      rw [hprod, Complex.exp_add]\n      ring\n    have hbad := bad_product_exp_envelope ℓ hu0 hℓ hkβ\n    have hexp_neg : ‖Complex.exp (-(u : ℂ))‖ = Real.exp (-u) := by\n      rw [Complex.norm_exp]\n      simp\n    have hE_nonneg : 0 ≤ η * U + U ^ 2 * C₂ := by positivity\n    calc\n      ‖((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *\n          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖\n        = ‖Complex.exp E - 1‖ *\n            (Real.exp (-u) * ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖) := by\n          rw [hdiff, norm_mul, norm_mul, hexp_neg]\n          ring\n      _ ≤ (‖E‖ * Real.exp ‖E‖) * Real.exp (η * u) :=\n          mul_le_mul (complex_norm_exp_sub_one_le E) hbad\n            (mul_nonneg (Real.exp_pos (-u)).le (norm_nonneg _))\n            (mul_nonneg (norm_nonneg E) (Real.exp_pos ‖E‖).le)\n      _ ≤ ((η * U + U ^ 2 * C₂) * 2) * 2 := by\n          have h1 : ‖E‖ * Real.exp ‖E‖ ≤ (η * U + U ^ 2 * C₂) * 2 :=\n            mul_le_mul hE_le hexpE (Real.exp_pos ‖E‖).le hE_nonneg\n          exact mul_le_mul h1 hηu (Real.exp_pos (η * u)).le (by positivity)\n      _ = 4 * (η * U + U ^ 2 * C₂) := by ring\n  have hle : ‖∫ u in (0 : ℝ)..U,\n        ((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *\n          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤\n      ∫ _u in (0 : ℝ)..U, 4 * (η * U + U ^ 2 * C₂) :=\n    intervalIntegral.norm_integral_le_of_norm_le hU\n      (Filter.Eventually.of_forall hbound)\n      (continuous_const.intervalIntegrable 0 U)\n  have hrhs : (∫ _u in (0 : ℝ)..U, 4 * (η * U + U ^ 2 * C₂)) =\n      4 * U * (η * U + U ^ 2 * C₂) := by\n    rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul]\n    ring\n  exact hle.trans_eq hrhs
+    have hdiff : (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ)) =
+        Complex.exp (-(u : ℂ)) * (Complex.exp E - 1) := by
+      rw [hprod, Complex.exp_add]
+      ring
+    have hbad := bad_product_exp_envelope ℓ hu0 hℓ hkβ
+    have hexp_neg : ‖Complex.exp (-(u : ℂ))‖ = Real.exp (-u) := by
+      rw [Complex.norm_exp]
+      simp
+    have hE_nonneg : 0 ≤ η * U + U ^ 2 * C₂ := by positivity
+    calc
+      ‖((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖
+        = ‖Complex.exp E - 1‖ *
+            (Real.exp (-u) * ‖∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖) := by
+          rw [hdiff, norm_mul, norm_mul, hexp_neg]
+          ring
+      _ ≤ (‖E‖ * Real.exp ‖E‖) * Real.exp (η * u) :=
+          mul_le_mul (complex_norm_exp_sub_one_le E) hbad
+            (mul_nonneg (Real.exp_pos (-u)).le (norm_nonneg _))
+            (mul_nonneg (norm_nonneg E) (Real.exp_pos ‖E‖).le)
+      _ ≤ ((η * U + U ^ 2 * C₂) * 2) * 2 := by
+          have h1 : ‖E‖ * Real.exp ‖E‖ ≤ (η * U + U ^ 2 * C₂) * 2 :=
+            mul_le_mul hE_le hexpE (Real.exp_pos ‖E‖).le hE_nonneg
+          exact mul_le_mul h1 hηu (Real.exp_pos (η * u)).le (by positivity)
+      _ = 4 * (η * U + U ^ 2 * C₂) := by ring
+  have hle : ‖∫ u in (0 : ℝ)..U,
+        ((∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) - Complex.exp (-(u : ℂ))) *
+          (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))‖ ≤
+      ∫ _u in (0 : ℝ)..U, 4 * (η * U + U ^ 2 * C₂) :=
+    intervalIntegral.norm_integral_le_of_norm_le hU
+      (Filter.Eventually.of_forall hbound)
+      (continuous_const.intervalIntegrable 0 U)
+  have hrhs : (∫ _u in (0 : ℝ)..U, 4 * (η * U + U ^ 2 * C₂)) =
+      4 * U * (η * U + U ^ 2 * C₂) := by
+    rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul]
+    ring
+  exact hle.trans_eq hrhs
 
 #print axioms clusterPoly_diag_eq_clusterDiagPoly
 #print axioms poly_nonvanishing_polar_step

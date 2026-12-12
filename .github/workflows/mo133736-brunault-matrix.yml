@@ -1,0 +1,69 @@
+name: MO 133736 — Brunault matrix (Lean, Python, release)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo133736-brunault-matrix/**'
+      - '.github/workflows/mo133736-brunault-matrix.yml'
+  pull_request:
+    paths:
+      - 'papers/mo133736-brunault-matrix/**'
+      - '.github/workflows/mo133736-brunault-matrix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build submitted Lean package
+        working-directory: papers/mo133736-brunault-matrix
+        run: |
+          mkdir -p "$RUNNER_TEMP/mo133736"
+          unzip -q source/MO133736Lean.zip -d "$RUNNER_TEMP/mo133736"
+          cd "$RUNNER_TEMP/mo133736/MO133736Lean"
+          lake build
+          if grep -RInE '^[[:space:]]*axiom[[:space:]]' . --include='*.lean'; then
+            echo "Custom axiom declaration found."
+            exit 1
+          fi
+
+      - name: Run independent finite verification
+        working-directory: papers/mo133736-brunault-matrix
+        run: python3 verification/verify_mo133736.py
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v1.0.0 after successful verification
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mo133736-brunault-matrix-v1.0.0
+          target_commitish: ${{ github.sha }}
+          name: MO 133736 — Brunault matrix patterns v1.0.0
+          body: |
+            Provisional first structural arithmetic explanation of the principal patterns in MathOverflow 133736.
+
+            Includes the corrected manuscript source, original submitted source artifacts, the submitted partial Lean package, and finite Python verification. The Lean formalization scope is explicitly limited in the README.
+          files: |
+            papers/mo133736-brunault-matrix/paper_mo133736.tex
+            papers/mo133736-brunault-matrix/source/paper_mo133736_submitted.tex
+            papers/mo133736-brunault-matrix/source/paper_mo133736_original.pdf
+            papers/mo133736-brunault-matrix/source/MO133736Lean.zip
+          fail_on_unmatched_files: true

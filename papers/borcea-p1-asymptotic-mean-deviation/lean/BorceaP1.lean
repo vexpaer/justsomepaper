@@ -10712,8 +10712,7 @@ private theorem exists_unitary_with_col {m : ℕ} (idx : Fin (m + 1)) (v : Fin (
     rw [EuclideanSpace.norm_sq_eq]
     simpa [v_e] using hv
   have hinner : @inner ℂ _ _ v_e v_e = 1 := by
-    rw [inner_self_eq_norm_sq_to_K]
-    exact_mod_cast hnorm_sq
+    rw [inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, hnorm_sq, Complex.ofReal_one]
   let I : Set (Fin (m + 1)) := {idx}
   let u : Fin (m + 1) → EuclideanSpace ℂ (Fin (m + 1)) := fun _ => v_e
   have hu : Orthonormal ℂ (I.domRestrict u) := by
@@ -10827,7 +10826,7 @@ theorem matrix_unitary_schur :
       ext i j
       refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
       · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hBs0]
-      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0, Matrix.one_apply, eq_comm]
+      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0, eq_comm]
       · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0]
       · have h := congrFun (congrFun hQ₂1 i') j'
         simpa [Matrix.mul_apply, Fin.sum_univ_succ, hB0s, hBss, Matrix.one_apply] using h
@@ -10835,7 +10834,7 @@ theorem matrix_unitary_schur :
       ext i j
       refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
       · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s]
-      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0, Matrix.one_apply, eq_comm]
+      · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0, eq_comm]
       · simp [Matrix.mul_apply, Fin.sum_univ_succ, hB00, hB0s, hBs0]
       · have h := congrFun (congrFun hQ₂2 i') j'
         simpa [Matrix.mul_apply, Fin.sum_univ_succ, hBs0, hBss, Matrix.one_apply] using h
@@ -10886,7 +10885,7 @@ private theorem charpoly_unitary_conj {m : ℕ} (M Q : Matrix (Fin m) (Fin m) �
   have hcm : Matrix.charmatrix (Qᴴ * M * Q) =
       (Qᴴ.map Polynomial.C) * Matrix.charmatrix M * (Q.map Polynomial.C) := by
     have hQ1C : (Qᴴ.map Polynomial.C) * (Q.map Polynomial.C) = 1 := by
-      rw [← Matrix.map_mul, hQ1, Matrix.map_one Polynomial.C (map_zero _) (map_one _)]
+      rw [← Matrix.map_mul, hQ1, Matrix.map_one (Polynomial.C (R := ℂ)) Polynomial.C_0 Polynomial.C_1]
     have h1 : (Qᴴ.map Polynomial.C) * (Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ))) *
         (Q.map Polynomial.C) = Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ)) := by
       rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hQ1C]
@@ -10897,7 +10896,7 @@ private theorem charpoly_unitary_conj {m : ℕ} (M Q : Matrix (Fin m) (Fin m) �
   change (Matrix.charmatrix (Qᴴ * M * Q)).det = (Matrix.charmatrix M).det
   have hQdet : (Qᴴ.map Polynomial.C).det * (Q.map Polynomial.C).det = 1 := by
     rw [← Matrix.det_mul, ← Matrix.map_mul, hQ1,
-      Matrix.map_one Polynomial.C (map_zero _) (map_one _), Matrix.det_one]
+      Matrix.map_one (Polynomial.C (R := ℂ)) Polynomial.C_0 Polynomial.C_1, Matrix.det_one]
   calc (Matrix.charmatrix (Qᴴ * M * Q)).det
       = (Qᴴ.map Polynomial.C).det * (Matrix.charmatrix M).det * (Q.map Polynomial.C).det := by
         rw [hcm, Matrix.det_mul, Matrix.det_mul]
@@ -11012,7 +11011,6 @@ theorem compression_charpoly {m : ℕ} (z : Fin (m + 1) → ℂ)
           rw [Matrix.mul_apply]
           refine Finset.sum_congr rfl fun j _ => ?_
           rw [Matrix.mul_diagonal, Matrix.conjTranspose_apply]
-          rfl
         rw [h1, Finset.mul_sum]
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hUlast j]
@@ -11105,7 +11103,7 @@ theorem malamud_pereira_l1_majorization {m : ℕ} (z : Fin (m + 1) → ℂ) (ζ 
     ext i j
     refine Fin.lastCases ?_ (fun i' => ?_) i <;> refine Fin.lastCases ?_ (fun j' => ?_) j
     · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBcl]
-    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl, Matrix.one_apply, eq_comm]
+    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl, eq_comm]
     · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl]
     · have h := congrFun (congrFun hQ1 i') j'
       simpa [Matrix.mul_apply, Fin.sum_univ_castSucc, hBlc, hBcc, Matrix.one_apply,
@@ -11114,7 +11112,7 @@ theorem malamud_pereira_l1_majorization {m : ℕ} (z : Fin (m + 1) → ℂ) (ζ 
     ext i j
     refine Fin.lastCases ?_ (fun i' => ?_) i <;> refine Fin.lastCases ?_ (fun j' => ?_) j
     · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc]
-    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl, Matrix.one_apply, eq_comm]
+    · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl, eq_comm]
     · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hBll, hBlc, hBcl]
     · have h := congrFun (congrFun hQ2 i') j'
       simpa [Matrix.mul_apply, Fin.sum_univ_castSucc, hBcl, hBcc, Matrix.one_apply,

@@ -7908,7 +7908,7 @@ theorem t54_tail_ibp_bound {F W : ℝ → ℂ} {W₁ : ℂ} {R : ℝ}
         have hprod := (hlin.mul hexp).div_const (c ^ 2)
         refine hprod.congr_deriv ?_
         field_simp [hc.ne']
-        try ring
+        ring
       have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hG
         (((continuous_const.sub continuous_id).mul (Real.continuous_exp.comp
           (continuous_const.mul (continuous_const.sub continuous_id)))).intervalIntegrable _ _)
@@ -7928,7 +7928,6 @@ theorem t54_tail_ibp_bound {F W : ℝ → ℂ} {W₁ : ℂ} {R : ℝ}
           ((1002 / 1000 : ℝ) / (392 / 1000 : ℝ) ^ 2) / R ^ 2 := by
         rw [hc2]
         field_simp [hRpos.ne']
-        try ring
       rw [hnum]
       exact div_le_div_of_nonneg_right (by norm_num) (sq_nonneg R)
     have hmul := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ (1002 / 1000 : ℝ) * R ^ 2)
@@ -8861,5 +8860,667 @@ theorem t54_case2_bounded_z_main {F E : ℝ → ℂ} {Z γ : ℂ} {R : ℝ}
 #print axioms t54_case1_large_A_main
 #print axioms t54_case2_large_z_main
 #print axioms t54_case2_bounded_z_main
+
+/-!
+## Section 4: Compact-range analytic closure (`lem:compact-smallA`, `lem:compact-largeA`, `lem:compact-local`, `thm:compact`)
+-/
+
+/-- Section 4 (`lem:compact-smallA`), large-`|z|` branch (`|z| ≥ 10^{66}`):
+    two-step integration by parts on `[0, 1/(2B)]` (`B = 10^{20}`) yields
+    `‖Z ∫₀^{1/(2B)} F(t) dt - 1‖ < 0.011`. -/\ntheorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
+    (hR : (10 : ℝ) ^ 100 ≤ R) (hZ : (10 : ℝ) ^ 66 * R ≤ ‖Z‖)
+    (hF0 : F 0 = 1) (hW0 : W 0 = Z)
+    (hFderiv : ∀ t ∈ Set.uIcc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20)), HasDerivAt F (-W t * F t) t)
+    (hWderiv : ∀ t ∈ Set.uIcc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20)), HasDerivAt W (W' t) t)
+    (hFcont : ContinuousOn F (Set.uIcc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20))))
+    (hWcont : ContinuousOn W (Set.uIcc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20))))
+    (hW'cont : ContinuousOn W' (Set.uIcc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20))))
+    (hWbound : ∀ t ∈ Set.Icc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20)), ‖W t - Z‖ ≤ 2 * R ^ 2 * t)
+    (hW'bound : ∀ t ∈ Set.Icc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20)), ‖W' t‖ ≤ 4 * R ^ 2)
+    (hFbound : ∀ t ∈ Set.Icc (0 : ℝ) (1 / (2 * (10 : ℝ) ^ 20)),
+      ‖F t‖ ≤ Real.exp (-(1 / (10 : ℝ) ^ 42) * R ^ 2 * t ^ 2)) :
+    ‖Z * (∫ t in (0 : ℝ)..(1 / (2 * (10 : ℝ) ^ 20)), F t) - 1‖ < (11 / 1000 : ℝ) := by
+  set b0 : ℝ := 1 / (2 * (10 : ℝ) ^ 20)
+  have hb0_pos : 0 < b0 := by positivity
+  have hRpos : 0 < R := lt_of_lt_of_le (by positivity) hR
+  have hZpos : 0 < ‖Z‖ := lt_of_lt_of_le (by positivity) hZ
+  have hZne : Z ≠ 0 := norm_ne_zero_iff.mp hZpos.ne'
+  have hibp := ibp_two_step_norm_bound hb0_pos.le hZne hF0 hW0 hFderiv hWderiv hFcont hWcont hW'cont
+  let a : ℝ := (1 / (10 : ℝ) ^ 42) * R ^ 2
+  have ha : 0 < a := by positivity
+  have hRn_int : IntervalIntegrable (fun t => (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖)
+      MeasureTheory.volume 0 b0 := by
+    refine (((hW'cont.norm.add ((continuousOn_const.sub hWcont).norm.pow 2)).mul
+      hFcont.norm)).intervalIntegrable
+  have hdom_cont : Continuous (fun t : ℝ =>
+      4 * R ^ 2 * Real.exp (-a * t ^ 2) + 4 * R ^ 4 * (t ^ 2 * Real.exp (-a * t ^ 2))) :=
+    (continuous_const.mul (Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2)))).add
+      (continuous_const.mul ((continuous_id.pow 2).mul
+        (Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2)))))
+  have hdom0 : Continuous (fun t : ℝ => Real.exp (-a * t ^ 2)) :=
+    Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2))
+  have hdom2 : Continuous (fun t : ℝ => t ^ 2 * Real.exp (-a * t ^ 2)) :=
+    (continuous_id.pow 2).mul hdom0
+  have hint_Ioi0 : MeasureTheory.IntegrableOn (fun t : ℝ => Real.exp (-a * t ^ 2)) (Set.Ioi 0) :=
+    (integrable_exp_neg_mul_sq ha).integrableOn
+  have hint_Ioi2 : MeasureTheory.IntegrableOn (fun t : ℝ => t ^ 2 * Real.exp (-a * t ^ 2)) (Set.Ioi 0) := by
+    have hdom_exp : MeasureTheory.IntegrableOn
+        (fun t : ℝ => (2 / a) * Real.exp (-(a / 2) * t ^ 2)) (Set.Ioi 0) :=
+      ((integrable_exp_neg_mul_sq (by linarith : 0 < a / 2)).const_mul (2 / a)).integrableOn
+    refine hdom_exp.mono' hdom2.aestronglyMeasurable ?_
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with t ht
+    rw [Real.norm_of_nonneg (mul_nonneg (sq_nonneg t) (Real.exp_pos _).le)]
+    have hle : (a / 2) * t ^ 2 ≤ Real.exp ((a / 2) * t ^ 2) := by
+      linarith [Real.add_one_le_exp ((a / 2) * t ^ 2)]
+    have hmul := mul_le_mul_of_nonneg_right hle (Real.exp_pos (-a * t ^ 2)).le
+    rw [← Real.exp_add] at hmul
+    have hexp_eq : (a / 2) * t ^ 2 + -a * t ^ 2 = -(a / 2) * t ^ 2 := by ring
+    rw [hexp_eq] at hmul
+    have hdiv : t ^ 2 * Real.exp (-a * t ^ 2) ≤ Real.exp (-(a / 2) * t ^ 2) / (a / 2) := by
+      rw [le_div_iff₀ (by linarith : 0 < a / 2)]
+      linarith
+    have heq2 : Real.exp (-(a / 2) * t ^ 2) / (a / 2) = (2 / a) * Real.exp (-(a / 2) * t ^ 2) := by
+      field_simp [ha.ne']
+    linarith
+  have hI0 : ∫ t in (0 : ℝ)..b0, Real.exp (-a * t ^ 2) ≤ Real.sqrt (Real.pi / a) / 2 := by
+    rw [← integral_Ioi_exp_neg_mul_sq ha, intervalIntegral.integral_of_le hb0_pos.le]
+    refine MeasureTheory.setIntegral_mono_set hint_Ioi0 ?_
+      (Filter.Eventually.of_forall (fun t ht => ht.1))
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with t _
+    exact (Real.exp_pos _).le
+  have hI2 : ∫ t in (0 : ℝ)..b0, t ^ 2 * Real.exp (-a * t ^ 2) ≤
+      Real.sqrt (Real.pi / a) / (4 * a) := by
+    rw [← integral_Ioi_sq_exp_neg_mul_sq ha, intervalIntegral.integral_of_le hb0_pos.le]
+    refine MeasureTheory.setIntegral_mono_set hint_Ioi2 ?_
+      (Filter.Eventually.of_forall (fun t ht => ht.1))
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with t _
+    exact mul_nonneg (sq_nonneg t) (Real.exp_pos _).le
+  have hsqrt_a : Real.sqrt (Real.pi / a) = Real.sqrt Real.pi * (10 : ℝ) ^ 21 / R := by
+    have ha_sq : a = (R / (10 : ℝ) ^ 21) ^ 2 := by dsimp [a]; ring
+    rw [ha_sq, Real.sqrt_div Real.pi_pos.le, Real.sqrt_sq (by positivity : 0 ≤ R / (10 : ℝ) ^ 21)]
+    field_simp [hRpos.ne']
+  have hsqrt_pi : Real.sqrt Real.pi < 2 := by
+    have h4 : (2 : ℝ) = Real.sqrt 4 := by norm_num
+    rw [h4]
+    exact Real.sqrt_lt_sqrt Real.pi_pos.le Real.pi_lt_four
+  have hint_le : ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
+      3 * (10 : ℝ) ^ 63 * R := by
+    have hstep : ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
+        4 * R ^ 2 * (Real.sqrt (Real.pi / a) / 2) +
+          4 * R ^ 4 * (Real.sqrt (Real.pi / a) / (4 * a)) := by
+      calc
+        ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖
+          ≤ ∫ t in (0 : ℝ)..b0,
+              (4 * R ^ 2 * Real.exp (-a * t ^ 2) +
+                4 * R ^ 4 * (t ^ 2 * Real.exp (-a * t ^ 2))) := by
+            refine intervalIntegral.integral_mono_on hb0_pos.le hRn_int
+              (hdom_cont.intervalIntegrable _ _) fun t ht => ?_
+            have hw' := hW'bound t ht
+            have hw : ‖Z - W t‖ ≤ 2 * R ^ 2 * t := by rw [norm_sub_rev]; exact hWbound t ht
+            have hw2 : ‖Z - W t‖ ^ 2 ≤ (2 * R ^ 2 * t) ^ 2 :=
+              pow_le_pow_left₀ (norm_nonneg _) hw 2
+            have hf : ‖F t‖ ≤ Real.exp (-a * t ^ 2) := by
+              simpa [a, mul_assoc] using hFbound t ht
+            have hsum_le : ‖W' t‖ + ‖Z - W t‖ ^ 2 ≤ 4 * R ^ 2 + 4 * R ^ 4 * t ^ 2 := by
+              nlinarith
+            have hmul := mul_le_mul hsum_le hf (norm_nonneg _) (by positivity)
+            linarith
+        _ = 4 * R ^ 2 * (∫ t in (0 : ℝ)..b0, Real.exp (-a * t ^ 2)) +
+              4 * R ^ 4 * (∫ t in (0 : ℝ)..b0, t ^ 2 * Real.exp (-a * t ^ 2)) := by
+            rw [intervalIntegral.integral_add
+              ((continuous_const.mul hdom0).intervalIntegrable _ _)
+              ((continuous_const.mul hdom2).intervalIntegrable _ _),
+              intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+        _ ≤ 4 * R ^ 2 * (Real.sqrt (Real.pi / a) / 2) +
+              4 * R ^ 4 * (Real.sqrt (Real.pi / a) / (4 * a)) := by
+            gcongr
+    have hsimp :
+        4 * R ^ 2 * (Real.sqrt (Real.pi / a) / 2) +
+          4 * R ^ 4 * (Real.sqrt (Real.pi / a) / (4 * a)) =
+        (2 * (10 : ℝ) ^ 21 + (10 : ℝ) ^ 63) * Real.sqrt Real.pi * R := by
+      rw [hsqrt_a]
+      dsimp [a]
+      field_simp [hRpos.ne']
+      ring
+    rw [hsimp] at hstep
+    nlinarith [hRpos, hsqrt_pi]
+  have hR2_ge : (10 : ℝ) ^ 200 ≤ R ^ 2 := by
+    calc (10 : ℝ) ^ 200 = ((10 : ℝ) ^ 100) ^ 2 := by norm_num
+    _ ≤ R ^ 2 := pow_le_pow_left₀ (by positivity) hR 2
+  have hexp_b0 : (1 / (4 * (10 : ℝ) ^ 82)) * R ^ 2 ≤ Real.exp (a * b0 ^ 2) := by
+    have harg : a * b0 ^ 2 = (1 / (4 * (10 : ℝ) ^ 82)) * R ^ 2 := by dsimp [a, b0]; ring
+    rw [harg]
+    linarith [Real.add_one_le_exp ((1 / (4 * (10 : ℝ) ^ 82)) * R ^ 2)]
+  have hFb0_le : ‖F b0‖ ≤ (4 * (10 : ℝ) ^ 82) / R ^ 2 := by
+    have h1 : ‖F b0‖ ≤ Real.exp (-(a * b0 ^ 2)) := by
+      have h := hFbound b0 ⟨hb0_pos.le, le_rfl⟩
+      have heq : -(1 / (10 : ℝ) ^ 42) * R ^ 2 * b0 ^ 2 = -(a * b0 ^ 2) := by dsimp [a]; ring
+      rwa [heq] at h
+    have h2 : Real.exp (-(a * b0 ^ 2)) ≤ (4 * (10 : ℝ) ^ 82) / R ^ 2 := by
+      rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by positivity)]
+      have hinv : ((4 * (10 : ℝ) ^ 82) / R ^ 2)⁻¹ = (1 / (4 * (10 : ℝ) ^ 82)) * R ^ 2 := by
+        field_simp [hRpos.ne']
+      rw [hinv]
+      exact hexp_b0
+    linarith
+  have hFb0_small : ‖F b0‖ ≤ (1 / 1000 : ℝ) := by
+    have hdiv : (4 * (10 : ℝ) ^ 82) / R ^ 2 ≤ (1 / 1000 : ℝ) := by
+      rw [div_le_iff₀ (sq_pos_of_pos hRpos)]
+      nlinarith [hR2_ge]
+    linarith
+  have hWFb0_le : ‖Z - W b0‖ * ‖F b0‖ ≤ 4 * (10 : ℝ) ^ 62 := by
+    have hw : ‖Z - W b0‖ ≤ 2 * R ^ 2 * b0 := by
+      rw [norm_sub_rev]
+      exact hWbound b0 ⟨hb0_pos.le, le_rfl⟩
+    have hmul := mul_le_mul hw hFb0_le (norm_nonneg _) (by positivity)
+    have heq : (2 * R ^ 2 * b0) * ((4 * (10 : ℝ) ^ 82) / R ^ 2) = 4 * (10 : ℝ) ^ 62 := by
+      dsimp [b0]
+      field_simp [hRpos.ne']
+      ring
+    linarith
+  have hnum_le : ‖Z - W b0‖ * ‖F b0‖ + ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
+      (4 / 1000 : ℝ) * ‖Z‖ := by
+    nlinarith [hZ, hR, hWFb0_le, hint_le]
+  have hquot_le : (‖Z - W b0‖ * ‖F b0‖ +
+      ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖) / ‖Z‖ ≤ (4 / 1000 : ℝ) := by
+    rw [div_le_iff₀ hZpos]
+    exact hnum_le
+  linarith
+
+/-- Section 4 (`lem:compact-smallA`), intermediate-`|z|` branch (`10 ≤ |z| ≤ 10^{66}`):
+    two-step integration by parts on `[0, U]` (`U ≥ 10^{24}`) for the Gaussian model
+    `e^{-zu - γ u²/2}` (`Re γ ≥ 0.96`, `|γ| ≤ 1`) gives
+    `‖z ∫₀^U e^{-zu - γ u²/2} du - 1‖ < 4 / ‖z‖`. -/\ntheorem compact_smallA_mid_z_model {z γ : ℂ} {U : ℝ}
+    (hz_re : 0 ≤ z.re) (hz_lo : (10 : ℝ) ≤ ‖z‖) (hz_hi : ‖z‖ ≤ (10 : ℝ) ^ 66)
+    (hγ_re : (96 / 100 : ℝ) ≤ γ.re) (hγ_norm : ‖γ‖ ≤ 1)
+    (hU : (10 : ℝ) ^ 24 ≤ U) :
+    ‖z * (∫ u in (0 : ℝ)..U, Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2)) - 1‖ <
+      4 / ‖z‖ := by
+  have hUpos : 0 < U := lt_of_lt_of_le (by positivity) hU
+  have hzpos : 0 < ‖z‖ := lt_of_lt_of_le (by norm_num) hz_lo
+  have hzne : z ≠ 0 := norm_ne_zero_iff.mp hzpos.ne'
+  let F : ℝ → ℂ := fun u => Complex.exp (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2)
+  let W : ℝ → ℂ := fun u => z + γ * (u : ℂ)
+  let W' : ℝ → ℂ := fun _ => γ
+  have hF0 : F 0 = 1 := by simp [F]
+  have hW0 : W 0 = z := by simp [W]
+  have hFderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U, HasDerivAt F (-W u * F u) u := by
+    intro u _
+    have h1 : HasDerivAt (fun s : ℝ => -z * (s : ℂ)) (-z) u := by
+      have h := (Complex.ofRealCLM.hasDerivAt (x := u)).const_mul (-z)
+      refine h.congr_deriv ?_
+      simp
+    have h2 : HasDerivAt (fun s : ℝ => γ * (s : ℂ) ^ 2 / 2) (γ * (u : ℂ)) u := by
+      have h := (((Complex.ofRealCLM.hasDerivAt (x := u)).pow 2).const_mul γ).div_const 2
+      refine h.congr_deriv ?_
+      simp
+      ring
+    have hexp := (h1.sub h2).cexp
+    refine hexp.congr_deriv ?_
+    dsimp [F, W]
+    ring
+  have hWderiv : ∀ u ∈ Set.uIcc (0 : ℝ) U, HasDerivAt W (W' u) u := by
+    intro u _
+    have h := ((Complex.ofRealCLM.hasDerivAt (x := u)).const_mul γ).const_add z
+    refine h.congr_deriv ?_
+    simp [W']
+  have hFcont : ContinuousOn F (Set.uIcc (0 : ℝ) U) := by
+    refine Continuous.continuousOn ?_
+    exact Complex.continuous_exp.comp
+      ((continuous_const.mul Complex.continuous_ofReal).sub
+        ((continuous_const.mul (Complex.continuous_ofReal.pow 2)).div_const 2))
+  have hWcont : ContinuousOn W (Set.uIcc (0 : ℝ) U) :=
+    (continuous_const.add (continuous_const.mul Complex.continuous_ofReal)).continuousOn
+  have hW'cont : ContinuousOn W' (Set.uIcc (0 : ℝ) U) := continuous_const.continuousOn
+  have hibp := ibp_two_step_norm_bound hUpos.le hzne hF0 hW0 hFderiv hWderiv hFcont hWcont hW'cont
+  let a : ℝ := 48 / 100
+  have ha : 0 < a := by norm_num [a]
+  have hFbound : ∀ u : ℝ, 0 ≤ u → ‖F u‖ ≤ Real.exp (-a * u ^ 2) := by
+    intro u hu
+    dsimp [F]
+    rw [Complex.norm_exp]
+    apply Real.exp_le_exp.mpr
+    have hre : (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2).re = -z.re * u - γ.re * u ^ 2 / 2 := by
+      simp [Complex.sub_re, Complex.mul_re, sq]
+      ring
+    rw [hre]
+    dsimp [a]
+    nlinarith [sq_nonneg u]
+  have hRn_int : IntervalIntegrable (fun u => (‖W' u‖ + ‖z - W u‖ ^ 2) * ‖F u‖)
+      MeasureTheory.volume 0 U :=
+    ((hW'cont.norm.add ((continuousOn_const.sub hWcont).norm.pow 2)).mul
+      hFcont.norm).intervalIntegrable
+  have hdom0 : Continuous (fun u : ℝ => Real.exp (-a * u ^ 2)) :=
+    Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2))
+  have hdom2 : Continuous (fun u : ℝ => u ^ 2 * Real.exp (-a * u ^ 2)) :=
+    (continuous_id.pow 2).mul hdom0
+  have hint_Ioi0 : MeasureTheory.IntegrableOn (fun u : ℝ => Real.exp (-a * u ^ 2)) (Set.Ioi 0) :=
+    (integrable_exp_neg_mul_sq ha).integrableOn
+  have hint_Ioi2 : MeasureTheory.IntegrableOn (fun u : ℝ => u ^ 2 * Real.exp (-a * u ^ 2)) (Set.Ioi 0) := by
+    have hdom_exp : MeasureTheory.IntegrableOn
+        (fun u : ℝ => (2 / a) * Real.exp (-(a / 2) * u ^ 2)) (Set.Ioi 0) :=
+      ((integrable_exp_neg_mul_sq (by linarith : 0 < a / 2)).const_mul (2 / a)).integrableOn
+    refine hdom_exp.mono' hdom2.aestronglyMeasurable ?_
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u hu
+    rw [Real.norm_of_nonneg (mul_nonneg (sq_nonneg u) (Real.exp_pos _).le)]
+    have hle : (a / 2) * u ^ 2 ≤ Real.exp ((a / 2) * u ^ 2) := by
+      linarith [Real.add_one_le_exp ((a / 2) * u ^ 2)]
+    have hmul := mul_le_mul_of_nonneg_right hle (Real.exp_pos (-a * u ^ 2)).le
+    rw [← Real.exp_add] at hmul
+    have hexp_eq : (a / 2) * u ^ 2 + -a * u ^ 2 = -(a / 2) * u ^ 2 := by ring
+    rw [hexp_eq] at hmul
+    have hdiv : u ^ 2 * Real.exp (-a * u ^ 2) ≤ Real.exp (-(a / 2) * u ^ 2) / (a / 2) := by
+      rw [le_div_iff₀ (by linarith : 0 < a / 2)]
+      linarith
+    have heq2 : Real.exp (-(a / 2) * u ^ 2) / (a / 2) = (2 / a) * Real.exp (-(a / 2) * u ^ 2) := by
+      field_simp [ha.ne']
+    linarith
+  have hI0 : ∫ u in (0 : ℝ)..U, Real.exp (-a * u ^ 2) ≤ Real.sqrt (Real.pi / a) / 2 := by
+    rw [← integral_Ioi_exp_neg_mul_sq ha, intervalIntegral.integral_of_le hUpos.le]
+    refine MeasureTheory.setIntegral_mono_set hint_Ioi0 ?_
+      (Filter.Eventually.of_forall (fun u hu => hu.1))
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u _
+    exact (Real.exp_pos _).le
+  have hI2 : ∫ u in (0 : ℝ)..U, u ^ 2 * Real.exp (-a * u ^ 2) ≤
+      Real.sqrt (Real.pi / a) / (4 * a) := by
+    rw [← integral_Ioi_sq_exp_neg_mul_sq ha, intervalIntegral.integral_of_le hUpos.le]
+    refine MeasureTheory.setIntegral_mono_set hint_Ioi2 ?_
+      (Filter.Eventually.of_forall (fun u hu => hu.1))
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with u _
+    exact mul_nonneg (sq_nonneg u) (Real.exp_pos _).le
+  have hsqrt_le : Real.sqrt (Real.pi / a) < 3 := by
+    have h9 : (3 : ℝ) = Real.sqrt 9 := by norm_num
+    rw [h9]
+    refine Real.sqrt_lt_sqrt (by positivity) ?_
+    have hpi := Real.pi_lt_four
+    dsimp [a]
+    linarith
+  have hint_le : ∫ u in (0 : ℝ)..U, (‖W' u‖ + ‖z - W u‖ ^ 2) * ‖F u‖ ≤ (32 / 10 : ℝ) := by
+    have hstep : ∫ u in (0 : ℝ)..U, (‖W' u‖ + ‖z - W u‖ ^ 2) * ‖F u‖ ≤
+        Real.sqrt (Real.pi / a) / 2 + Real.sqrt (Real.pi / a) / (4 * a) := by
+      calc
+        ∫ u in (0 : ℝ)..U, (‖W' u‖ + ‖z - W u‖ ^ 2) * ‖F u‖
+          ≤ ∫ u in (0 : ℝ)..U, (Real.exp (-a * u ^ 2) + u ^ 2 * Real.exp (-a * u ^ 2)) := by
+            refine intervalIntegral.integral_mono_on hUpos.le hRn_int
+              ((hdom0.add hdom2).intervalIntegrable _ _) fun u hu => ?_
+            have hw : ‖z - W u‖ ≤ u := by
+              have hsub : z - W u = -(γ * (u : ℂ)) := by dsimp [W]; ring
+              rw [hsub, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg hu.1]
+              nlinarith [hu.1, hγ_norm]
+            have hw2 : ‖z - W u‖ ^ 2 ≤ u ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hw 2
+            have hf := hFbound u hu.1
+            have hsum_le : ‖W' u‖ + ‖z - W u‖ ^ 2 ≤ 1 + u ^ 2 := by
+              dsimp [W']
+              linarith
+            have hmul := mul_le_mul hsum_le hf (norm_nonneg _) (by positivity)
+            linarith
+        _ = (∫ u in (0 : ℝ)..U, Real.exp (-a * u ^ 2)) +
+              (∫ u in (0 : ℝ)..U, u ^ 2 * Real.exp (-a * u ^ 2)) :=
+            intervalIntegral.integral_add (hdom0.intervalIntegrable _ _) (hdom2.intervalIntegrable _ _)
+        _ ≤ Real.sqrt (Real.pi / a) / 2 + Real.sqrt (Real.pi / a) / (4 * a) := by
+            linarith [hI0, hI2]
+    dsimp [a] at hstep
+    linarith
+  have hU4_ge : (10 : ℝ) ^ 96 ≤ U ^ 4 := by
+    calc (10 : ℝ) ^ 96 = ((10 : ℝ) ^ 24) ^ 4 := by norm_num
+    _ ≤ U ^ 4 := pow_le_pow_left₀ (by positivity) hU 4
+  have hexp_U : (1 / 10 : ℝ) * U ^ 4 ≤ Real.exp (a * U ^ 2) := by
+    have hsum := Real.sum_le_exp_of_nonneg (by positivity : (0 : ℝ) ≤ a * U ^ 2) 3
+    norm_num [Finset.sum_range_succ, Nat.factorial] at hsum
+    have hpow : (a * U ^ 2) ^ 2 / 2 = (a ^ 2 / 2) * U ^ 4 := by ring
+    dsimp [a] at hsum hpow ⊢
+    nlinarith [sq_nonneg U, pow_nonneg hUpos.le 4]
+  have hFU_le : ‖F U‖ ≤ 10 / U ^ 4 := by
+    have h1 := hFbound U hUpos.le
+    have hneg : -a * U ^ 2 = -(a * U ^ 2) := by ring
+    rw [hneg, Real.exp_neg] at h1
+    have h2 : (Real.exp (a * U ^ 2))⁻¹ ≤ 10 / U ^ 4 := by
+      rw [inv_le_comm₀ (Real.exp_pos _) (by positivity)]
+      have hinv : (10 / U ^ 4)⁻¹ = (1 / 10 : ℝ) * U ^ 4 := by field_simp [hUpos.ne']
+      rw [hinv]
+      exact hexp_U
+    linarith
+  have hFU_div : ‖F U‖ ≤ (1 / 10 : ℝ) / ‖z‖ := by
+    rw [le_div_iff₀ hzpos]
+    have hmul := mul_le_mul_of_nonneg_right hFU_le hzpos.le
+    have hle : (10 / U ^ 4) * ‖z‖ ≤ (1 / 10 : ℝ) := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ (pow_pos hUpos 4)]
+      nlinarith [hU4_ge, hz_hi]
+    linarith
+  have hWFU_le : ‖z - W U‖ * ‖F U‖ ≤ (1 / 10 : ℝ) := by
+    have hw : ‖z - W U‖ ≤ U := by
+      have hsub : z - W U = -(γ * (U : ℂ)) := by dsimp [W]; ring
+      rw [hsub, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg hUpos.le]
+      nlinarith [hUpos, hγ_norm]
+    have hmul := mul_le_mul hw hFU_le (norm_nonneg _) hUpos.le
+    have hle : U * (10 / U ^ 4) ≤ (1 / 10 : ℝ) := by
+      have heq : U * (10 / U ^ 4) = 10 / U ^ 3 := by field_simp [hUpos.ne']
+      rw [heq, div_le_iff₀ (pow_pos hUpos 3)]
+      have hU3 : (10 : ℝ) ^ 72 ≤ U ^ 3 := by
+        calc (10 : ℝ) ^ 72 = ((10 : ℝ) ^ 24) ^ 3 := by norm_num
+        _ ≤ U ^ 3 := pow_le_pow_left₀ (by positivity) hU 3
+      nlinarith
+    linarith
+  have hquot : (‖z - W U‖ * ‖F U‖ + ∫ u in (0 : ℝ)..U, (‖W' u‖ + ‖z - W u‖ ^ 2) * ‖F u‖) / ‖z‖ ≤
+      (33 / 10 : ℝ) / ‖z‖ :=
+    div_le_div_of_nonneg_right (by linarith) hzpos.le
+  have hfinal : (1 / 10 : ℝ) / ‖z‖ + (33 / 10 : ℝ) / ‖z‖ < 4 / ‖z‖ := by
+    have heq : (1 / 10 : ℝ) / ‖z‖ + (33 / 10 : ℝ) / ‖z‖ = (34 / 10 : ℝ) / ‖z‖ := by ring
+    rw [heq]
+    exact div_lt_div_of_pos_right (by norm_num) hzpos
+  linarith
+
+/-- Section 4 (`lem:compact-largeA`), main-interval first-order approximation on
+    `[0, τ]` (`τ = 10^{-23}`): `‖Z ∫₀^τ F(t) dt - 1‖ < 10^{-9}`. -/\ntheorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
+    (hm : (10 : ℝ) ^ 200 ≤ m) (hA : (1 / (10 : ℝ) ^ 30) ≤ A)
+    (hS0 : 0 ≤ S) (hS : S ≤ (10 : ℝ) ^ 40)
+    (hF0 : F 0 = 1)
+    (hderiv : ∀ t ∈ Set.uIcc (0 : ℝ) (1 / (10 : ℝ) ^ 23), HasDerivAt F (-W t * F t) t)
+    (hFcont : ContinuousOn F (Set.uIcc (0 : ℝ) (1 / (10 : ℝ) ^ 23)))
+    (hWcont : ContinuousOn W (Set.uIcc (0 : ℝ) (1 / (10 : ℝ) ^ 23)))
+    (hWbound : ∀ t ∈ Set.Icc (0 : ℝ) (1 / (10 : ℝ) ^ 23), ‖W t - Z‖ ≤ 2 * m * S * t)
+    (hFbound : ∀ t ∈ Set.Icc (0 : ℝ) (1 / (10 : ℝ) ^ 23),
+      ‖F t‖ ≤ Real.exp (-(m * A * t / 2))) :
+    ‖Z * (∫ t in (0 : ℝ)..(1 / (10 : ℝ) ^ 23), F t) - 1‖ < (1 / (10 : ℝ) ^ 9) := by
+  set τ : ℝ := 1 / (10 : ℝ) ^ 23
+  have hτ_pos : 0 < τ := by positivity
+  have hm_pos : 0 < m := lt_of_lt_of_le (by positivity) hm
+  have hA_pos : 0 < A := lt_of_lt_of_le (by positivity) hA
+  let c : ℝ := m * A / 2
+  have hc : 0 < c := by positivity
+  have hibp := ibp_one_step hFderiv hFcont hWcont
+  rw [hF0] at hibp
+  have heq : Z * (∫ t in (0 : ℝ)..τ, F t) - 1 =
+      -F τ + ∫ t in (0 : ℝ)..τ, (Z - W t) * F t := by
+    have h1 := hibp
+    linear_combination h1
+  rw [heq]
+  have hf_int : IntervalIntegrable (fun t => (Z - W t) * F t) MeasureTheory.volume 0 τ :=
+    ((continuousOn_const.sub hWcont).mul hFcont).intervalIntegrable
+  have hdom_cont : Continuous (fun t : ℝ => (2 * m * S) * (t * Real.exp (-c * t))) :=
+    continuous_const.mul (continuous_id.mul (Real.continuous_exp.comp
+      (continuous_const.mul continuous_id)))
+  have hftc_le : ∫ t in (0 : ℝ)..τ, t * Real.exp (-c * t) ≤ 1 / c ^ 2 := by
+    let G : ℝ → ℝ := fun t => -(c * t + 1) * Real.exp (-c * t) / c ^ 2
+    have hG : ∀ t ∈ Set.uIcc (0 : ℝ) τ, HasDerivAt G (t * Real.exp (-c * t)) t := by
+      intro t _
+      have hlin : HasDerivAt (fun s : ℝ => -(c * s + 1)) (-c) t := by
+        have h1 := (((hasDerivAt_id t).const_mul c).add_const 1).neg
+        refine h1.congr_deriv ?_
+        ring
+      have hexp : HasDerivAt (fun s : ℝ => Real.exp (-c * s)) (-c * Real.exp (-c * t)) t := by
+        have h1 := ((hasDerivAt_id t).const_mul (-c)).exp
+        refine h1.congr_deriv ?_
+        ring
+      have hprod := (hlin.mul hexp).div_const (c ^ 2)
+      refine hprod.congr_deriv ?_
+      field_simp [hc.ne']
+      ring
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hG
+      ((continuous_id.mul (Real.continuous_exp.comp
+        (continuous_const.mul continuous_id))).intervalIntegrable _ _)
+    rw [hftc]
+    dsimp [G]
+    have hnonneg : 0 ≤ (c * τ + 1) * Real.exp (-c * τ) / c ^ 2 := by positivity
+    have h0 : -(c * 0 + 1) * Real.exp (-c * 0) / c ^ 2 = -(1 / c ^ 2) := by
+      rw [mul_zero, zero_add, mul_zero, Real.exp_zero, mul_one, neg_div]
+    rw [h0, neg_mul, neg_div]
+    linarith
+  have hint_le : ‖∫ t in (0 : ℝ)..τ, (Z - W t) * F t‖ ≤ 8 * S / (m * A ^ 2) := by
+    have h1 : ‖∫ t in (0 : ℝ)..τ, (Z - W t) * F t‖ ≤
+        (2 * m * S) * ∫ t in (0 : ℝ)..τ, t * Real.exp (-c * t) := by
+      calc
+        ‖∫ t in (0 : ℝ)..τ, (Z - W t) * F t‖
+          ≤ ∫ t in (0 : ℝ)..τ, ‖(Z - W t) * F t‖ :=
+            intervalIntegral.norm_integral_le_integral_norm hτ_pos.le
+        _ ≤ ∫ t in (0 : ℝ)..τ, (2 * m * S) * (t * Real.exp (-c * t)) := by
+            refine intervalIntegral.integral_mono_on hτ_pos.le hf_int.norm
+              (hdom_cont.intervalIntegrable _ _) fun t ht => ?_
+            rw [norm_mul, norm_sub_rev]
+            have hw := hWbound t ht
+            have hf : ‖F t‖ ≤ Real.exp (-c * t) := by
+              have h := hFbound t ht
+              have harg : -(m * A * t / 2) = -c * t := by dsimp [c]; ring
+              rwa [harg] at h
+            have hmul := mul_le_mul hw hf (norm_nonneg _) (by positivity)
+            linarith
+        _ = (2 * m * S) * ∫ t in (0 : ℝ)..τ, t * Real.exp (-c * t) :=
+            intervalIntegral.integral_const_mul _ _
+    have hmul := mul_le_mul_of_nonneg_left hftc_le (by positivity : 0 ≤ 2 * m * S)
+    have hsimp : (2 * m * S) * (1 / c ^ 2) = 8 * S / (m * A ^ 2) := by
+      dsimp [c]
+      field_simp [hm_pos.ne', hA_pos.ne']
+      ring
+    linarith
+  have hA2_ge : (1 / (10 : ℝ) ^ 60) ≤ A ^ 2 := by
+    calc (1 / (10 : ℝ) ^ 60) = (1 / (10 : ℝ) ^ 30) ^ 2 := by norm_num
+    _ ≤ A ^ 2 := pow_le_pow_left₀ (by positivity) hA 2
+  have hterm1 : 8 * S / (m * A ^ 2) ≤ (1 / (2 * (10 : ℝ) ^ 9)) := by
+    rw [div_le_iff₀ (by positivity : 0 < m * A ^ 2)]
+    have hmA2 : (10 : ℝ) ^ 140 ≤ m * A ^ 2 := by
+      calc (10 : ℝ) ^ 140 = (10 : ℝ) ^ 200 * (1 / (10 : ℝ) ^ 60) := by norm_num
+      _ ≤ m * A ^ 2 := mul_le_mul hm hA2_ge (by positivity) hm_pos.le
+    nlinarith [hS, hmA2]
+  have hterm2 : ‖-F τ‖ ≤ (1 / (2 * (10 : ℝ) ^ 9)) := by
+    rw [norm_neg]
+    have h1 := hFbound τ ⟨hτ_pos.le, le_rfl⟩
+    have harg : -(m * A * τ / 2) = -(c * τ) := by dsimp [c]; ring
+    rw [harg, Real.exp_neg] at h1
+    have hct_ge : (10 : ℝ) ^ 146 ≤ c * τ := by
+      have hmA : (10 : ℝ) ^ 170 ≤ m * A := by
+        calc (10 : ℝ) ^ 170 = (10 : ℝ) ^ 200 * (1 / (10 : ℝ) ^ 30) := by norm_num
+        _ ≤ m * A := mul_le_mul hm hA (by positivity) hm_pos.le
+      dsimp [c, τ]
+      linarith
+    have hexp_ge : 2 * (10 : ℝ) ^ 9 ≤ Real.exp (c * τ) := by
+      linarith [Real.add_one_le_exp (c * τ)]
+    have hinv : (Real.exp (c * τ))⁻¹ ≤ 1 / (2 * (10 : ℝ) ^ 9) := by
+      simpa [one_div] using inv_anti₀ (by positivity : (0 : ℝ) < 2 * (10 : ℝ) ^ 9) hexp_ge
+    linarith
+  have htri := norm_add_le (-F τ) (∫ t in (0 : ℝ)..τ, (Z - W t) * F t)
+  linarith
+
+/-- Section 4 (`lem:compact-local`): final contradiction combining the finite centered
+    integral approximation `eq:compact-centered` with the upper bound `n |p| |I| ≤ e^{-B}`. -/\ntheorem compact_local_contradiction {p I : ℂ} {n : ℕ} {B ν : ℝ}
+    (hn : 10 ^ 6 ≤ n) (hBpos : 0 < B)
+    (hν0 : 0 ≤ ν) (hν_le : ν ≤ 1 / 10000) (hν_B : ν ≤ 2 * B)
+    (hcentered : ‖(n : ℂ) * p * I - (1 - (1 - p) ^ n)‖ ≤ 1000 * ν / ((n : ℝ) - 1))
+    (hupper : (n : ℝ) * ‖p‖ * ‖I‖ ≤ Real.exp (-B))
+    (hp : ‖1 - p‖ ≤ 52 / 100)
+    (hp_small : B < 1 / 1000 → ‖1 - p‖ ^ 2 ≤ 100 * B) : False := by
+  have hnR : (1000000 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  have hm_pos : (0 : ℝ) < (n : ℝ) - 1 := by linarith
+  have h1_le : (1 : ℝ) ≤ Real.exp (-B) + ‖1 - p‖ ^ n + 1000 * ν / ((n : ℝ) - 1) := by
+    have hsplit : (1 : ℂ) = ((n : ℂ) * p * I) + (1 - p) ^ n -
+        ((n : ℂ) * p * I - (1 - (1 - p) ^ n)) := by ring
+    have hnorm1 : (1 : ℝ) = ‖(1 : ℂ)‖ := by simp
+    have htri1 := norm_sub_le (((n : ℂ) * p * I) + (1 - p) ^ n)
+      ((n : ℂ) * p * I - (1 - (1 - p) ^ n))
+    have htri2 := norm_add_le ((n : ℂ) * p * I) ((1 - p) ^ n)
+    have hmul_norm : ‖(n : ℂ) * p * I‖ = (n : ℝ) * ‖p‖ * ‖I‖ := by
+      rw [norm_mul, norm_mul, Complex.norm_natCast]
+    have hpow_norm : ‖(1 - p) ^ n‖ = ‖1 - p‖ ^ n := norm_pow (1 - p) n
+    rw [hsplit] at hnorm1
+    rw [hmul_norm, hpow_norm] at htri2
+    linarith
+  by_cases hB : (1 / 1000 : ℝ) ≤ B
+  · have hexp_le : Real.exp (-B) ≤ 1000 / 1001 := by
+      rw [Real.exp_neg]
+      have hge : (1001 / 1000 : ℝ) ≤ Real.exp B := by
+        linarith [Real.add_one_le_exp B]
+      have hinv := inv_anti₀ (by norm_num : (0 : ℝ) < 1001 / 1000) hge
+      norm_num at hinv
+      exact hinv
+    have hp_pow : ‖1 - p‖ ^ n ≤ 1 / 10000 := by
+      have h1 : ‖1 - p‖ ^ n ≤ (52 / 100 : ℝ) ^ n := pow_le_pow_left₀ (norm_nonneg _) hp n
+      have h2 : (52 / 100 : ℝ) ^ n ≤ (52 / 100 : ℝ) ^ (20 : ℕ) :=
+        pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+      have h3 : (52 / 100 : ℝ) ^ (20 : ℕ) ≤ 1 / 10000 := by norm_num
+      linarith
+    have hrem : 1000 * ν / ((n : ℝ) - 1) ≤ 1 / 10000 := by
+      rw [div_le_iff₀ hm_pos]
+      nlinarith
+    linarith
+  · push_neg at hB
+    have hexp_gap : B / 2 ≤ 1 - Real.exp (-B) := by
+      rw [Real.exp_neg]
+      have h1 : 1 + B ≤ Real.exp B := by linarith [Real.add_one_le_exp B]
+      have h2 : (Real.exp B)⁻¹ ≤ (1 + B)⁻¹ := inv_anti₀ (by linarith) h1
+      have h3 : B / 2 ≤ 1 - (1 + B)⁻¹ := by
+        have hpos : 0 < 1 + B := by linarith
+        rw [le_sub_iff_add_le, inv_eq_one_div, ← le_sub_iff_add_le']
+        rw [div_le_iff₀ hpos]
+        nlinarith
+      linarith
+    have hp2 := hp_small hB
+    have hp_pow : ‖1 - p‖ ^ n ≤ B / 10 := by
+      have hn2 : n = 2 + (n - 2) := by omega
+      rw [hn2, pow_add]
+      have h1 : ‖1 - p‖ ^ (n - 2) ≤ (52 / 100 : ℝ) ^ (n - 2) :=
+        pow_le_pow_left₀ (norm_nonneg _) hp (n - 2)
+      have h2 : (52 / 100 : ℝ) ^ (n - 2) ≤ (52 / 100 : ℝ) ^ (20 : ℕ) :=
+        pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+      have h3 : (52 / 100 : ℝ) ^ (20 : ℕ) ≤ 1 / 1000 := by norm_num
+      have hmul := mul_le_mul hp2 (by linarith : ‖1 - p‖ ^ (n - 2) ≤ 1 / 1000)
+        (pow_nonneg (norm_nonneg _) _) (by positivity)
+      linarith
+    have hrem : 1000 * ν / ((n : ℝ) - 1) ≤ B / 10 := by
+      rw [div_le_iff₀ hm_pos]
+      nlinarith
+    linarith
+
+/-- Section 4 (`thm:compact`): outside the local box
+    `(0.99 ≤ r ≤ 1.01, s ≥ 0.9999, ν ≤ 10^{-4}, ρ ≤ 0.001)`, the strengthened upper
+    bound factor is at most `1 - 10^{-6}`. -/\ntheorem thm_compact_outside_local_upper {n : ℕ} {r s ν ρ : ℝ}
+    (hn : 10 ^ 6 ≤ n) (hr : 0 < r) (hs0 : 0 < s) (hs1 : s ≤ 1)
+    (hν0 : 0 ≤ ν) (hνs : ν ≤ s) (hρ : 0 ≤ ρ)
+    (hout : ¬ ((99 / 100 : ℝ) ≤ r ∧ r ≤ (101 / 100 : ℝ) ∧
+      (9999 / 10000 : ℝ) ≤ s ∧ ν ≤ (1 / 10000 : ℝ) ∧ ρ ≤ (1 / 1000 : ℝ))) :
+    r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) *
+      Real.exp (-((n : ℝ) * ρ ^ 2 / 8)) ≤ 1 - 1 / 1000000 := by
+  have hnR : (1000000 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  have hF1_nn : 0 ≤ r * Real.exp (1 - r) := by positivity
+  have hF1_le : r * Real.exp (1 - r) ≤ 1 := by
+    have h := Real.add_one_le_exp (r - 1)
+    have hmul := mul_le_mul_of_nonneg_right (by linarith : r ≤ Real.exp (r - 1))
+      (Real.exp_pos (1 - r)).le
+    rw [← Real.exp_add] at hmul
+    have h0 : (r - 1) + (1 - r) = 0 := by ring
+    rwa [h0, Real.exp_zero] at hmul
+  have hF2_nn : 0 ≤ s ^ (n / 2 : ℕ) := pow_nonneg hs0.le _
+  have hF2_le : s ^ (n / 2 : ℕ) ≤ 1 := pow_le_one₀ hs0.le hs1
+  have hdiv_le : ν / s ≤ 1 := (div_le_one hs0).mpr hνs
+  have hF3_nn : 0 ≤ Real.sqrt (1 - ν / s) := Real.sqrt_nonneg _
+  have hF3_le : Real.sqrt (1 - ν / s) ≤ 1 := by
+    rw [Real.sqrt_le_one]
+    have : 0 ≤ ν / s := div_nonneg hν0 hs0.le
+    linarith
+  have hF4_nn : 0 ≤ Real.exp (-((n : ℝ) * ρ ^ 2 / 8)) := (Real.exp_pos _).le
+  have hF4_le : Real.exp (-((n : ℝ) * ρ ^ 2 / 8)) ≤ 1 := by
+    rw [Real.exp_le_one_iff]
+    have : 0 ≤ (n : ℝ) * ρ ^ 2 / 8 := by positivity
+    linarith
+  have hprod_of_1 : r * Real.exp (1 - r) ≤ 1 - 1 / 1000000 →
+      r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) *
+        Real.exp (-((n : ℝ) * ρ ^ 2 / 8)) ≤ 1 - 1 / 1000000 := by
+    intro h
+    have h12 : r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) ≤ 1 - 1 / 1000000 := by nlinarith
+    have h123 : r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) ≤
+        1 - 1 / 1000000 := by nlinarith
+    nlinarith
+  have hprod_of_2 : s ^ (n / 2 : ℕ) ≤ 1 - 1 / 1000000 →
+      r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) *
+        Real.exp (-((n : ℝ) * ρ ^ 2 / 8)) ≤ 1 - 1 / 1000000 := by
+    intro h
+    have h12 : r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) ≤ 1 - 1 / 1000000 := by nlinarith
+    have h123 : r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) ≤
+        1 - 1 / 1000000 := by nlinarith
+    nlinarith
+  have hprod_of_3 : Real.sqrt (1 - ν / s) ≤ 1 - 1 / 1000000 →
+      r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) *
+        Real.exp (-((n : ℝ) * ρ ^ 2 / 8)) ≤ 1 - 1 / 1000000 := by
+    intro h
+    have h12 : r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) ≤ 1 := by nlinarith
+    have h123 : r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) ≤
+        1 - 1 / 1000000 := by nlinarith
+    nlinarith
+  have hprod_of_4 : Real.exp (-((n : ℝ) * ρ ^ 2 / 8)) ≤ 1 - 1 / 1000000 →
+      r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) *
+        Real.exp (-((n : ℝ) * ρ ^ 2 / 8)) ≤ 1 - 1 / 1000000 := by
+    intro h
+    have h12 : r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) ≤ 1 := by nlinarith
+    have h123 : r * Real.exp (1 - r) * s ^ (n / 2 : ℕ) * Real.sqrt (1 - ν / s) ≤ 1 := by
+      nlinarith
+    nlinarith
+  by_cases hr1 : r < 99 / 100
+  · apply hprod_of_1
+    have hent := entropy_below hr (by linarith)
+    have hlog_le : Real.log r + (1 - r) ≤ -(1 / 20000 : ℝ) := by nlinarith
+    have heq : r * Real.exp (1 - r) = Real.exp (Real.log r + (1 - r)) := by
+      rw [Real.exp_add, Real.exp_log hr]
+    rw [heq]
+    have h1 : Real.exp (Real.log r + (1 - r)) ≤ Real.exp (-(1 / 20000 : ℝ)) :=
+      Real.exp_le_exp.mpr hlog_le
+    have h2 : Real.exp (-(1 / 20000 : ℝ)) ≤ 1 - 1 / 1000000 := by
+      rw [Real.exp_neg]
+      have hge : (20001 / 20000 : ℝ) ≤ Real.exp (1 / 20000 : ℝ) := by
+        linarith [Real.add_one_le_exp (1 / 20000 : ℝ)]
+      have hinv := inv_anti₀ (by norm_num : (0 : ℝ) < 20001 / 20000) hge
+      norm_num at hinv ⊢
+      linarith
+    linarith
+  · push_neg at hr1
+    by_cases hr2 : 101 / 100 < r
+    · apply hprod_of_1
+      set y : ℝ := r - 1
+      have hy : (1 / 100 : ℝ) < y := by dsimp [y]; linarith
+      have hexp_ge : 1 + y + y ^ 2 / 2 ≤ Real.exp y := by
+        have hsum := Real.sum_le_exp_of_nonneg (by linarith : (0 : ℝ) ≤ y) 3
+        norm_num [Finset.sum_range_succ, Nat.factorial] at hsum
+        linarith
+      have harg : 1 - r = -y := by dsimp [y]; ring
+      rw [harg, Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
+      have hr_eq : r = 1 + y := by dsimp [y]; ring
+      rw [hr_eq]
+      nlinarith
+    · push_neg at hr2
+      by_cases hs_lt : s < 9999 / 10000
+      · apply hprod_of_2
+        have hpow : s ^ (n / 2 : ℕ) ≤ s ^ (1 : ℕ) :=
+          pow_le_pow_of_le_one hs0.le hs1 (by omega)
+        simp only [pow_one] at hpow
+        linarith
+      · push_neg at hs_lt
+        by_cases hν_gt : 1 / 10000 < ν
+        · apply hprod_of_3
+          have hdiv_ge : (1 / 10000 : ℝ) ≤ ν / s := by
+            rw [le_div_iff₀ hs0]
+            nlinarith
+          have hsq : 1 - ν / s ≤ (1 - 1 / 1000000 : ℝ) ^ 2 := by
+            nlinarith
+          calc Real.sqrt (1 - ν / s)
+            ≤ Real.sqrt ((1 - 1 / 1000000 : ℝ) ^ 2) := Real.sqrt_le_sqrt hsq
+            _ = 1 - 1 / 1000000 := Real.sqrt_sq (by norm_num)
+        · push_neg at hν_gt
+          have hρ_gt : (1 / 1000 : ℝ) < ρ := by
+            by_contra hle
+            push_neg at hle
+            exact hout ⟨hr1, hr2, hs_lt, hν_gt, hle⟩
+          apply hprod_of_4
+          have harg_ge : (1 / 8 : ℝ) ≤ (n : ℝ) * ρ ^ 2 / 8 := by
+            have hρ2 : (1 / 1000000 : ℝ) ≤ ρ ^ 2 := by nlinarith
+            nlinarith
+          rw [Real.exp_neg]
+          have hge : (9 / 8 : ℝ) ≤ Real.exp ((n : ℝ) * ρ ^ 2 / 8) := by
+            linarith [Real.add_one_le_exp ((n : ℝ) * ρ ^ 2 / 8)]
+          have hinv := inv_anti₀ (by norm_num : (0 : ℝ) < 9 / 8) hge
+          norm_num at hinv ⊢
+          linarith
+
+#print axioms compact_smallA_large_z
+#print axioms compact_smallA_mid_z_model
+#print axioms compact_largeA_main
+#print axioms compact_local_contradiction
+#print axioms thm_compact_outside_local_upper
 
 end BorceaP1

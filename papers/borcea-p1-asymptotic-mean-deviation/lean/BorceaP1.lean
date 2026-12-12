@@ -14464,10 +14464,11 @@ private lemma compact_largeA_rho_lower {m : ℕ} (nc : NormalizedCounterexample 
   have hdk_pos : ∀ k : Fin m, 0 < d k := fun k => lt_trans zero_lt_one (hdk_gt1 k)
   have hwk_ne : ∀ k : Fin m, w k ≠ 0 := fun k => norm_pos_iff.mp (hdk_pos k)
   have hdk_L_eq : ∀ k : Fin m, d k * L k = ‖nc.ζ k - nc.b‖ := fun k => by
+    have hne : nc.z 0 - nc.ζ k ≠ 0 := hwk_ne k
     have hsub : (1 : ℂ) - v k = (nc.b - nc.ζ k) / w k := by
-      dsimp [v, c, w]; field_simp [hwk_ne k]; ring
+      dsimp [v, c, w]; field_simp [hne]; ring
     dsimp [L, d]
-    rw [hsub, norm_div, norm_sub_rev, mul_div_cancel₀ _ (hdk_pos k).ne']
+    rw [hsub, norm_div, norm_sub_rev nc.b (nc.ζ k), mul_div_cancel₀ _ (hdk_pos k).ne']
   have hL_sum_le : ∑ k : Fin m, L k ≤ (m : ℝ) := by
     calc ∑ k : Fin m, L k
         ≤ ∑ k : Fin m, ‖nc.ζ k - nc.b‖ := by
@@ -14561,7 +14562,7 @@ private lemma compact_largeA_rho_lower {m : ℕ} (nc : NormalizedCounterexample 
               rw [Complex.sq_norm]
             field_simp [hwk_ne k]
             push_cast
-            rw [← hmul]; ring
+            rw [hmul, Complex.ofReal_pow]
           rw [hterm, norm_div, Complex.norm_real, Real.norm_eq_abs]
           have hneg : 1 - d k ^ 2 < 0 := by nlinarith [hdk_gt1 k]
           rw [abs_of_neg hneg]
@@ -14575,8 +14576,6 @@ private lemma compact_largeA_rho_lower {m : ℕ} (nc : NormalizedCounterexample 
       dsimp [p, μ, v]
       rw [mul_div_assoc', Finset.mul_sum]
       congr 1
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [div_eq_mul_inv]
     have hrα : r * α = (c * nc.z 0).re := mul_div_cancel₀ _ hr_pos.ne'
     have hsub : A - r * α = (c * (μ - nc.z 0)).re := by
       dsimp [A]; rw [hp_eq, hrα, mul_sub, Complex.sub_re]
@@ -14612,7 +14611,9 @@ private lemma compact_largeA_rho_lower {m : ℕ} (nc : NormalizedCounterexample 
           have hpos : 0 < d k ^ 2 := sq_pos_of_pos (hdk_pos k)
           have hmul : (1 - (d k ^ 2)⁻¹) * d k ^ 2 ≤ (2 * (d k - 1)) * d k ^ 2 := by
             rw [sub_mul, one_mul, inv_mul_cancel₀ hpos.ne']
-            nlinarith [hdk_gt1 k]
+            have hfac : 2 * (d k - 1) * d k ^ 2 - (d k ^ 2 - 1) =
+                (d k - 1) ^ 2 * (2 * d k + 1) := by ring
+            nlinarith [hdk_gt1 k, sq_nonneg (d k - 1)]
           exact le_of_mul_le_mul_right hmul hpos
       _ = 2 * ∑ k : Fin m, (d k - 1) := (Finset.mul_sum _ _ _).symm
   have hS_eq : S = r ^ 2 * s := by
@@ -14669,7 +14670,7 @@ private lemma compact_largeA_rho_lower {m : ℕ} (nc : NormalizedCounterexample 
         nlinarith [h1_sub_s, sq_nonneg r]
       have h3 : |D - V / 2| ≤ D + V / 2 := by
         have := abs_sub D (V / 2)
-        rw [abs_of_nonneg hD_nn, abs_of_nonneg (by linarith [hV_nn])] at this
+        rw [abs_of_nonneg hD_nn, abs_of_nonneg (div_nonneg hV_nn (by norm_num))] at this
         exact this
       calc |(r * α - A) + (S / 2 - r ^ 2 / 2) + (D - V / 2)|
           ≤ |(r * α - A) + (S / 2 - r ^ 2 / 2)| + |D - V / 2| := abs_add_le _ _
@@ -14679,18 +14680,23 @@ private lemma compact_largeA_rho_lower {m : ℕ} (nc : NormalizedCounterexample 
         _ = (2 * r + r ^ 2) * Bd + D + V / 2 := by ring
     have hα_le : r * α - r ^ 2 / 2 ≤ (2 * r + r ^ 2) * Bd + D + V / 2 :=
       (le_abs_self _).trans hdiff
-    have hsmall : (2 * r + r ^ 2) * Bd + D + V / 2 ≤ r ^ 2 / 6 := by
-      have h1 : (2 * r + r ^ 2) * Bd ≤ (2 * (10 : ℝ) ^ 20 + ((10 : ℝ) ^ 20) ^ 2) *
-          (1 / (10 : ℝ) ^ 38) := by
-        refine mul_le_mul ?_ hBd_small hBd_nn (by positivity)
-        have hr2 : r ^ 2 ≤ ((10 : ℝ) ^ 20) ^ 2 := pow_le_pow_left₀ hr_pos.le hr_hi 2
-        linarith
-      have hr2_lo : (1 / 2000 : ℝ) ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ (by norm_num) hr_lo 2
-      have hnum : (2 * (10 : ℝ) ^ 20 + ((10 : ℝ) ^ 20) ^ 2) * (1 / (10 : ℝ) ^ 38) +
-          (1 / (10 : ℝ) ^ 60) + (1 / (10 : ℝ) ^ 60) / 2 ≤ (1 / 2000 : ℝ) ^ 2 / 6 := by norm_num
+    have hsmall : (2 + r) * Bd + (D + V / 2) / r ≤ r / 6 := by
+      have h1 : (2 + r) * Bd ≤ (2 + (10 : ℝ) ^ 20) * (1 / (10 : ℝ) ^ 38) :=
+        mul_le_mul (by linarith) hBd_small hBd_nn (by positivity)
+      have h2 : (D + V / 2) / r ≤ (1 / (10 : ℝ) ^ 60 + (1 / (10 : ℝ) ^ 60) / 2) / (1 / 2000 : ℝ) :=
+        div_le_div₀ (by positivity) (by linarith) (by norm_num) hr_lo
+      have hnum : (2 + (10 : ℝ) ^ 20) * (1 / (10 : ℝ) ^ 38) +
+          (1 / (10 : ℝ) ^ 60 + (1 / (10 : ℝ) ^ 60) / 2) / (1 / 2000 : ℝ) ≤ (1 / 2000 : ℝ) / 6 := by
+        norm_num
       linarith
-    have hmul : r * α ≤ r * ((2 / 3 : ℝ) * r) := by linarith
-    exact le_of_mul_le_mul_left hmul hr_pos
+    have hdiv : α - r / 2 ≤ (2 + r) * Bd + (D + V / 2) / r := by
+      have hmul : r * (α - r / 2) ≤ r * ((2 + r) * Bd + (D + V / 2) / r) := by
+        have hrhs : r * ((2 + r) * Bd + (D + V / 2) / r) = (2 * r + r ^ 2) * Bd + D + V / 2 := by
+          field_simp [hr_pos.ne']; ring
+        rw [hrhs]
+        linarith
+      exact le_of_mul_le_mul_left hmul hr_pos
+    linarith
   -- Relate `r - α ≤ ‖nc.b‖` via `c * z 0` and `(nc.z 0).im = 0`
   have hρ_ge : r - α ≤ ‖nc.b‖ := by
     have hre_eq : (c * nc.z 0).re = (starRingEnd ℂ c * nc.z 0).re := by
@@ -14819,8 +14825,9 @@ private lemma compact_largeA_tail_right {m : ℕ} (nc : NormalizedCounterexample
       linarith
     have hprod : ((m : ℝ) * (10 : ℝ) ^ 20) * (2 / x ^ 2) ≤ 2 / (10 : ℝ) ^ 10 := by
       have heq : ((m : ℝ) * (10 : ℝ) ^ 20) * (2 / x ^ 2) = 2 * (10 : ℝ) ^ 226 / (m : ℝ) := by
-        dsimp [x]; field_simp [hm_pos.ne']; ring
+        dsimp [x]; field_simp [hm_pos.ne']
       rw [heq, div_le_div_iff₀ hm_pos (by positivity)]
+      have hnum : (2 : ℝ) * (10 : ℝ) ^ 226 * (10 : ℝ) ^ 10 ≤ 2 * (10 : ℝ) ^ 240 := by norm_num
       linarith
     calc ‖Z‖ * ‖∫ t in (1 / 2 : ℝ)..1, F t‖
         ≤ ((m : ℝ) * (10 : ℝ) ^ 20) * Real.exp (-x) :=
@@ -14908,7 +14915,7 @@ private lemma compact_largeA_tail_right {m : ℕ} (nc : NormalizedCounterexample
           ≤ ((m : ℝ) * (10 : ℝ) ^ 20) * ((1 / c1) * Real.exp (-5000)) :=
             mul_le_mul hZ_le_B hint_A (norm_nonneg _) (by positivity)
         _ = (2 * (10 : ℝ) ^ 70) * Real.exp (-5000) := by
-            dsimp [c1]; field_simp [hm_pos.ne']; ring
+            dsimp [c1]; field_simp [hm_pos.ne']
         _ ≤ (2 * (10 : ℝ) ^ 70) * (1 / (10 : ℝ) ^ 100) :=
             mul_le_mul_of_nonneg_left hexp5000 (by positivity)
         _ ≤ 1 / (10 : ℝ) ^ 10 := by norm_num
@@ -14951,12 +14958,12 @@ private lemma compact_largeA_tail_right {m : ℕ} (nc : NormalizedCounterexample
               _ ≤ ε + (H / (m : ℝ)) * (10 : ℝ) ^ 20 := by
                   have h1 : (1 - t) * ‖v j‖ ≤ (H / (m : ℝ)) * (10 : ℝ) ^ 20 :=
                     mul_le_mul hu_le ((hv_le j).trans hr_hi) (norm_nonneg _) hHm_pos.le
-                  linarith
+                  exact add_le_add hj h1
               _ = ε + (10 : ℝ) ^ 20 * (H / (m : ℝ)) := by ring
           have hother : ∏ k ∈ Finset.univ.erase j, ‖(1 : ℂ) - (t : ℂ) * v k‖ ≤ Real.exp 1 := by
             calc ∏ k ∈ Finset.univ.erase j, ‖(1 : ℂ) - (t : ℂ) * v k‖
                 ≤ ∏ k ∈ Finset.univ.erase j, Real.exp (‖(1 : ℂ) - (t : ℂ) * v k‖ - 1) := by
-                  refine Finset.prod_le_prod (fun k _ => norm_nonneg _) fun k _ => ?_
+                  refine Finset.prod_le_prod₀ (fun k _ => norm_nonneg _) fun k _ => ?_
                   linarith [Real.add_one_le_exp (‖(1 : ℂ) - (t : ℂ) * v k‖ - 1)]
               _ = Real.exp (∑ k ∈ Finset.univ.erase j, (‖(1 : ℂ) - (t : ℂ) * v k‖ - 1)) :=
                   (Real.exp_sum _ _).symm
@@ -15042,12 +15049,13 @@ private lemma compact_largeA_tail_right {m : ℕ} (nc : NormalizedCounterexample
           have hε_pos : 0 < ε := by positivity
           have hF_ratio : ‖F t‖ ≤ ‖F 1‖ * Real.exp ((10 : ℝ) ^ 20 * H / ε) := by
             have hF1_prod : ‖F 1‖ = ∏ k : Fin m, L k := by
-              dsimp [F, L]; simp [Complex.norm_prod]
+              dsimp [F, L]; simp
+            rw [hF1_prod]
             dsimp [F]
-            rw [Complex.norm_prod, hF1_prod]
+            rw [Complex.norm_prod]
             calc ∏ k : Fin m, ‖(1 : ℂ) - (t : ℂ) * v k‖
                 ≤ ∏ k : Fin m, (L k * Real.exp ((1 - t) * (10 : ℝ) ^ 20 / ε)) := by
-                  refine Finset.prod_le_prod (fun k _ => norm_nonneg _) fun k _ => ?_
+                  refine Finset.prod_le_prod₀ (fun k _ => norm_nonneg _) fun k _ => ?_
                   have hLk_pos : 0 < L k := lt_trans hε_pos (hex k)
                   have hlin : (1 : ℂ) - (t : ℂ) * v k =
                       ((1 : ℂ) - v k) + ((1 - t : ℝ) : ℂ) * v k := by push_cast; ring
@@ -15122,10 +15130,10 @@ private lemma compact_largeA_tail_right {m : ℕ} (nc : NormalizedCounterexample
       _ ≤ 1 / (10 : ℝ) ^ 10 + 1 / (10 : ℝ) ^ 10 := add_le_add hpartA hpartB
       _ = 2 / (10 : ℝ) ^ 10 := by ring
 
+set_option maxHeartbeats 400000 in
 /-- **Section 4 (`lem:compact-largeA`)**: in the compact range `1/2000 ≤ r ≤ 10^{20}`
     with `m ≥ 10^{3400}` and `A ≥ S / (100 (1 + r))`, the integral satisfies
     `‖(∑ k, v_k) * (∫ t in 0..1, ∏ k, (1 - t v_k)) - 1‖ < 2 / 10^9`. -/
-set_option maxHeartbeats 400000 in
 theorem compact_largeA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     (hm_ge : (10 : ℝ) ^ 3400 ≤ (m : ℝ))
     (hr_lo : (1 / 2000 : ℝ) ≤ ‖nc.z 0 - nc.b‖)
@@ -15232,7 +15240,7 @@ theorem compact_largeA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           Real.exp (∑ k : Fin m, (-2 * t * (v k).re + t ^ 2 * ‖v k‖ ^ 2)) := by
         dsimp [F]
         rw [Complex.norm_prod, ← Finset.prod_pow, Real.exp_sum]
-        refine Finset.prod_le_prod (fun k _ => sq_nonneg _) fun k _ => ?_
+        refine Finset.prod_le_prod₀ (fun k _ => sq_nonneg _) fun k _ => ?_
         have hid : ‖(1 : ℂ) - (t : ℂ) * v k‖ ^ 2 = 1 + (-2 * t * (v k).re + t ^ 2 * ‖v k‖ ^ 2) := by
           rw [Complex.sq_norm, Complex.normSq_apply, Complex.sq_norm, Complex.normSq_apply]
           simp [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im]
@@ -15240,7 +15248,7 @@ theorem compact_largeA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         rw [hid]
         linarith [Real.add_one_le_exp (-2 * t * (v k).re + t ^ 2 * ‖v k‖ ^ 2)]
       refine hprod.trans ?_
-      rw [sq, ← Real.exp_add]
+      rw [sq (Real.exp _), ← Real.exp_add]
       refine Real.exp_le_exp.mpr ?_
       have hre_sum : ∑ k : Fin m, (v k).re = (m : ℝ) * A := by
         have hA_eq : A = (∑ k : Fin m, (v k).re) / (m : ℝ) := by
@@ -15290,7 +15298,7 @@ theorem compact_largeA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       have hmin_ge : τ ^ 2 ≤ min (t ^ 2) (t * (1 - t)) := by
         refine le_min (pow_le_pow_left₀ hτ_pos.le ht.1 2) ?_
         have ht2 : τ ^ 2 ≤ t ^ 2 := pow_le_pow_left₀ hτ_pos.le ht.1 2
-        nlinarith [ht.2]
+        nlinarith [ht.2, hτ_pos.le.trans ht.1]
       have hmul := mul_le_mul_of_nonneg_left hmin_ge
         (by positivity : 0 ≤ (1 / (10 : ℝ) ^ 50) * (m : ℝ))
       have heq : (1 / (10 : ℝ) ^ 50) * (m : ℝ) * τ ^ 2 = x := by
@@ -15311,8 +15319,9 @@ theorem compact_largeA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       linarith
     have hprod : ((m : ℝ) * (10 : ℝ) ^ 20) * (2 / x ^ 2) ≤ 1 / (10 : ℝ) ^ 10 := by
       have heq : ((m : ℝ) * (10 : ℝ) ^ 20) * (2 / x ^ 2) = 2 * (10 : ℝ) ^ 212 / (m : ℝ) := by
-        dsimp [x]; field_simp [hm_pos.ne']; ring
+        dsimp [x]; field_simp [hm_pos.ne']
       rw [heq, div_le_div_iff₀ hm_pos (by positivity)]
+      have hnum : (2 : ℝ) * (10 : ℝ) ^ 212 * (10 : ℝ) ^ 10 ≤ (10 : ℝ) ^ 240 := by norm_num
       linarith
     calc ‖Z‖ * ‖∫ t in τ..(1 / 2 : ℝ), F t‖
         ≤ ((m : ℝ) * (10 : ℝ) ^ 20) * Real.exp (-x) :=

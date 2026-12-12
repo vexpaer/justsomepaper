@@ -1,0 +1,481 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Omc}{\Omega^{\mathrm{c}}}
+\newcommand{\Bc}{B^{\mathrm{c}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\caplog}{cap}
+\DeclareMathOperator{\Per}{Per}
+
+\title{Isoperimetric Optimization of the Second Robin Eigenvalue on Planar Exterior Domains with Central Symmetry}
+\author{Ximing Wang}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the fixed-perimeter isoperimetric conjecture of Krej\v{c}i\v{r}\'{i}k and Lotoreichik (\emph{Calc.\ Var.\ Partial Differ.\ Equ.} \textbf{63} (2024), 223, Conjecture~1.2(b)) for all centrally symmetric convex planar domains and all boundary coupling parameters $\alpha \in \R$. Specifically, if $\Om \subset \R^2$ is a bounded centrally symmetric convex domain with $C^2$ boundary and $B \subset \R^2$ is the disk of the same perimeter $L = 2\pi R$, then the second eigenvalue (below the essential spectrum $[0,\infty)$) of the exterior Robin Laplacian $-\Delta_\alpha^{\Omc}$ satisfies
+\[
+  \lambda_2^\alpha(\Omc) \le \lambda_2^\alpha(\Bc) \qquad \text{for every } \alpha \in \R,
+\]
+with strict inequality whenever $\Om$ is not a disk and $\alpha < -1/R$. Moreover, in the near-critical coupling regime $\alpha \in [\alpha_0/R, 0)$ with $\alpha_0 := \tfrac{9}{20} K_1'(\tfrac{9}{20})/K_1(\tfrac{9}{20}) \approx -1.2410$ (in particular, throughout the threshold neighborhood of $\alpha_\star(\Bc) = -1/R$), we remove convexity completely: the same sharp inequality holds for every bounded centrally symmetric simply connected Lipschitz domain $\Om$ of perimeter $2\pi R$, yielding the sharp isoperimetric critical-coupling bound $\alpha_\star(\Omc) \ge -2\pi/L$ without convexity.
+
+Our proof is completely elementary, self-contained, and computer-free. It combines two overlapping regimes:
+\begin{enumerate}
+  \item For $k := R\sqrt{-\lambda_2^\alpha(\Bc)} \in (0, \tfrac{9}{20}]$, we pull back the disk's second eigenfunctions via the exterior Riemann map $\Phi : \{|z|>1\} \to \Omc$ and control the weighted $L^2$-norm by Carleman's $H^1$-inequality (1921) together with a two-line Lommel--Bessel bound certified by a rational Riccati sub-solution for $K_0/K_1$.
+  \item For $k \ge \tfrac{2}{5}$, we introduce a non-perturbative \emph{second-antiderivative exponential amplitude} $A(s) = \exp(\gamma\Psi(s))$ ($\Psi' = -(\theta - s)$) into exterior parallel coordinates with distance-varying phase $\phi(s,t) = (s + t\theta(s))/(1+t)$. Two exact global integrations by parts yield a three-line universal upper bound on the shifted quadratic form, whose negativity reduces to a single explicit rational-polynomial certificate in $x = 2k \ge \tfrac{4}{5}$.
+\end{enumerate}
+The two regimes overlap on $k \in [\tfrac{2}{5}, \tfrac{9}{20}]$, closing the entire negative coupling axis without any gap.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $\Om \subset \R^2$ be a bounded simply connected Lipschitz domain with perimeter $L := |\partial\Om| = 2\pi R$, and let $\Omc := \R^2 \setminus \overline{\Om}$ denote its open exterior. For a real coupling parameter $\alpha \in \R$, the exterior Robin Laplacian $-\Delta_\alpha^{\Omc}$ is the self-adjoint operator in $L^2(\Omc)$ associated with the closed, semibounded, symmetric quadratic form
+\begin{equation}\label{eq:form}
+  Q_\alpha^{\Omc}[u] := \int_{\Omc} |\nabla u|^2 \dd x + \alpha \int_{\partial\Om} |u|^2 \dd\sigma, \qquad \operatorname{dom}(Q_\alpha^{\Omc}) = H^1(\Omc).
+\end{equation}
+By standard perturbation theory (see \cite{KL20,KL24}), the essential spectrum of $-\Delta_\alpha^{\Omc}$ is $[0,\infty)$ for every $\alpha \in \R$. For $\alpha < 0$, the discrete spectrum below $0$ is non-empty and finite; we denote by $\lambda_1^\alpha(\Omc) < \lambda_2^\alpha(\Omc) \le \dots \le 0$ the extended variational eigenvalues defined via the min--max principle
+\begin{equation}\label{eq:minmax}
+  \lambda_j^\alpha(\Omc) := \inf_{\substack{\mathcal{L} \subset H^1(\Omc)\\ \dim \mathcal{L} = j}} \sup_{u \in \mathcal{L}\setminus\{0\}} \frac{Q_\alpha^{\Omc}[u]}{\|u\|_{L^2(\Omc)}^2}, \qquad j \in \N.
+\end{equation}
+Equivalently, since the ground state $u_0 \in H^1(\Omc)$ corresponding to $\lambda_1^\alpha(\Omc)$ is simple and strictly positive on $\Omc$,
+\begin{equation}\label{eq:ortho}
+  \lambda_2^\alpha(\Omc) = \inf_{\substack{u \in H^1(\Omc)\setminus\{0\}\\ \langle u, u_0 \rangle_{L^2(\Omc)} = 0}} \frac{Q_\alpha^{\Omc}[u]}{\|u\|_{L^2(\Omc)}^2}.
+\end{equation}
+The \emph{second critical coupling constant} is defined by
+\[
+  \alpha_\star(\Omc) := \sup\bigl\{\alpha < 0 : \lambda_2^\alpha(\Omc) < 0\bigr\} \le 0,
+\]
+so that $-\Delta_\alpha^{\Omc}$ admits at least two negative discrete eigenvalues if and only if $\alpha < \alpha_\star(\Omc)$.
+
+When $\Om = B_R$ is a disk of radius $R > 0$, separation of variables in polar coordinates \cite[Section~2.2]{KL24} gives $\alpha_\star(B_R^{\mathrm{c}}) = -1/R$. For $\alpha < -1/R$, the second eigenvalue is doubly degenerate and equals $\lambda_2^\alpha(B_R^{\mathrm{c}}) = -k^2/R^2$, where $k > 0$ is the unique positive root of the transcendental equation
+\begin{equation}\label{eq:disk-ev}
+  \frac{k K_1'(k)}{K_1(k)} = \alpha R \iff -k\frac{K_0(k)}{K_1(k)} = \alpha R + 1,
+\end{equation}
+with $K_\nu$ the modified Bessel function of the second kind of order $\nu$. The corresponding two-dimensional eigenspace is spanned by $K_1(kr/R)\cos\theta$ and $K_1(kr/R)\sin\theta$.
+
+For the \emph{first} exterior Robin eigenvalue $\lambda_1^\alpha(\Omc)$, Krej\v{c}i\v{r}\'{i}k and Lotoreichik \cite{KL18,KL20} proved that the exterior of the disk maximizes $\lambda_1^\alpha(\Omc)$ under both fixed area and fixed perimeter constraints for every $\alpha \in \R$. Motivated by this, they formulated the following conjecture for the \emph{second} eigenvalue in \cite[Conjecture~1.2]{KL24}:
+
+\medskip
+\noindent\textbf{Conjecture (Krej\v{c}i\v{r}\'{i}k--Lotoreichik \cite[Conjecture~1.2]{KL24}).} \emph{If $\Om \subset \R^2$ is a bounded simply connected domain, then:}
+\begin{enumerate}
+  \item $\lambda_2^\alpha(\Omc) \le \lambda_2^\alpha(\Bc)$ \emph{where $B$ is the disk of the same area as $\Om$;}
+  \item $\lambda_2^\alpha(\Omc) \le \lambda_2^\alpha(\Bc)$ \emph{where $B$ is the disk of the same perimeter as $\Om$.}
+\end{enumerate}
+
+In \cite{KL24}, the authors established an isoelastic surrogate (fixing $\int_{\partial\Om} \kappa^2 \dd s$) for convex domains and a domain-inclusion monotonicity theorem for strictly star-shaped centrally symmetric domains, leaving both (a) and (b) open. Recently, Krej\v{c}i\v{r}\'{i}k and Lotoreichik \cite{KL26} resolved item~(a) (fixed area) for convex planar domains by introducing a distance-dependent phase in exterior parallel coordinates, explicitly noting that both relaxing convexity and resolving the fixed-perimeter constraint~(b) remain open problems.
+
+The fixed-perimeter constraint~(b) is fundamentally harder than fixed area in parallel coordinates: whereas a fixed-area non-circular convex domain enjoys a strictly positive perimeter surplus $L > 2\pi\sqrt{|\Om|/\pi}$ that generates a negative Robin boundary energy deficit, fixing the perimeter $L = 2\pi R$ eliminates this boundary deficit completely. Consequently, any constant-amplitude phase-modulated parallel-coordinate trial function produces a \emph{positive} energy excess and fails for every $\alpha < -1/R$. Conversely, exterior conformal mapping preserves both the Dirichlet energy and the fixed-perimeter Robin boundary integral, but fails at large $|\alpha|$ because the boundary $L^2$-mean of $|\Phi'|$ exceeds $1$ by Cauchy--Schwarz.
+
+In this paper we overcome both obstructions simultaneously for centrally symmetric domains ($\Om = -\Om$ up to translation) by combining conformal mapping with Carleman's $H^1$-inequality in the near-critical regime and introducing a non-perturbative \emph{second-antiderivative exponential amplitude modulation} in parallel coordinates for moderate and large couplings.
+
+\begin{theorem}[Fixed-perimeter optimization for centrally symmetric convex domains]\label{thm:main}
+Let $\Om \subset \R^2$ be a bounded centrally symmetric convex domain with $C^2$ boundary of perimeter $L = 2\pi R$, and let $B_R \subset \R^2$ be the disk of radius $R$ (same perimeter). Then
+\begin{equation}\label{eq:main-ineq}
+  \lambda_2^\alpha(\Omc) \le \lambda_2^\alpha(B_R^{\mathrm{c}}) \qquad \text{for every } \alpha \in \R,
+\end{equation}
+and the inequality is strict whenever $\Om$ is not a disk and $\alpha < -1/R$.
+\end{theorem}
+
+\begin{theorem}[Non-convex near-critical regime and critical coupling]\label{thm:nonconvex}
+Let $\Om \subset \R^2$ be a bounded centrally symmetric simply connected Lipschitz domain of perimeter $L = 2\pi R$, and let $B_R \subset \R^2$ be the disk of radius $R$. Set
+\[
+  \alpha_0 := \frac{\frac{9}{20} K_1'\!\left(\frac{9}{20}\right)}{K_1\!\left(\frac{9}{20}\right)} = -1 - \frac{\frac{9}{20} K_0\!\left(\frac{9}{20}\right)}{K_1\!\left(\frac{9}{20}\right)} \approx -1.240976.
+\]
+Then for every $\alpha \in [\alpha_0/R, 0)$,
+\[
+  \lambda_2^\alpha(\Omc) \le \lambda_2^\alpha(B_R^{\mathrm{c}}),
+\]
+with strict inequality whenever $\Om$ is not a disk and $\alpha \in [\alpha_0/R, -1/R)$. In particular, without any convexity assumption, the second critical coupling satisfies the sharp isoperimetric bound
+\begin{equation}\label{eq:crit}
+  \alpha_\star(\Omc) \ge -\frac{2\pi}{L} = \alpha_\star(B_R^{\mathrm{c}}).
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Extension to general convex centrally symmetric domains]
+By standard Hausdorff approximation of an arbitrary bounded centrally symmetric convex domain $\Om \subset \R^2$ (for instance, a centrally symmetric convex polygon) by $C^\infty$ centrally symmetric convex domains $\Om_j$ rescaled to the same perimeter $L$, Mosco convergence of exterior Robin forms yields the non-strict inequality \eqref{eq:main-ineq} for all bounded centrally symmetric convex domains without $C^2$ regularity.
+\end{remark}
+
+\begin{remark}[Scaling invariance and notation]
+By rescaling $x \mapsto x/R$ and $\alpha \mapsto \alpha R$, the Robin eigenvalue scales as $\lambda_2^\alpha((R\Om)^{\mathrm{c}}) = R^{-2} \lambda_2^{\alpha R}(\Omc)$. Hence, without loss of generality, we normalize throughout the proof to $R = 1$, i.e., perimeter $L = 2\pi$, and assume $\Om = -\Om$ is centered at the origin. For $\alpha \ge -1$, we have $\lambda_2^\alpha(B_1^{\mathrm{c}}) = 0 \ge \lambda_2^\alpha(\Omc)$ trivially, so we fix $\alpha < -1$ and let $k > 0$ be the unique root of \eqref{eq:disk-ev} with $R = 1$, so that $\lambda_2^\alpha(B_1^{\mathrm{c}}) = -k^2$. We define the shifted quadratic form on $H^1(\Omc)$ by
+\begin{equation}\label{eq:shifted}
+  q(u) := Q_\alpha^{\Omc}[u] + k^2 \|u\|_{L^2(\Omc)}^2 = \int_{\Omc} \bigl(|\nabla u|^2 + k^2 |u|^2\bigr) \dd x + \alpha \int_{\partial\Om} |u|^2 \dd\sigma.
+\end{equation}
+If $u_+ = u_1 + i u_2 \in H^1(\Omc; \C)$ is an \emph{odd} complex-valued trial function ($u_+(-x) = -u_+(x)$) with $u_+ \not\equiv 0$, then both real and imaginary parts $u_1, u_2 \in H^1(\Omc; \R)$ are odd. Since the ground state $u_0$ of $-\Delta_\alpha^{\Omc}$ is simple and strictly positive, it is \emph{even} ($u_0(-x) = u_0(x)$) by central symmetry \cite[Proposition~2.2]{KL24}, whence $\langle u_1, u_0 \rangle_{L^2(\Omc)} = \langle u_2, u_0 \rangle_{L^2(\Omc)} = 0$. Therefore, if $q(u_+) = q(u_1) + q(u_2) < 0$, then $\min\{q(u_1), q(u_2)\} < 0$, and \eqref{eq:ortho} immediately yields $\lambda_2^\alpha(\Omc) < -k^2 = \lambda_2^\alpha(B_1^{\mathrm{c}})$.
+\end{remark}
+
+\section{Elementary Riccati and Bessel Function Inequalities}
+
+Every analytic estimate in our proof reduces to elementary identities and two rational Riccati sub-solutions for the Bessel ratio $y(x) := K_0(x)/K_1(x)$. We collect these self-contained lemmas here.
+
+\begin{lemma}[Riccati sub-solutions for $K_0/K_1$]\label{lem:riccati}
+For every $x > 0$, the Bessel ratio $y(x) := K_0(x)/K_1(x)$ satisfies
+\begin{equation}\label{eq:riccati-bounds}
+  y(x) > L_2(x) := \frac{10x^2 + 3x}{10x^2 + 8x + 1} > L_1(x) := \frac{x}{x + \tfrac{1}{2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Using the standard identities $K_0'(x) = -K_1(x)$ and $K_1'(x) = -K_0(x) - x^{-1}K_1(x)$, direct differentiation yields the Riccati differential equation
+\begin{equation}\label{eq:riccati-ode}
+  y'(x) = y(x)^2 + \frac{1}{x} y(x) - 1, \qquad x > 0.
+\end{equation}
+For $L_1$ and $L_2$, direct rational algebra gives, for every $x > 0$,
+\begin{align}
+  L_1'(x) - \Bigl(L_1(x)^2 + \frac{1}{x}L_1(x) - 1\Bigr) &= \frac{1}{(2x+1)^2} > 0, \label{eq:ric1}\\
+  L_2'(x) - \Bigl(L_2(x)^2 + \frac{1}{x}L_2(x) - 1\Bigr) &= \frac{15x^2 + 2x + 1}{(10x^2 + 8x + 1)^2} > 0. \label{eq:ric2}
+\end{align}
+Moreover, from the large-argument asymptotic expansion \cite[10.40.2]{DLMF}
+\[
+  y(x) = \frac{K_0(x)}{K_1(x)} = 1 - \frac{1}{2x} + \frac{3}{8x^2} + O(x^{-3}) \qquad (x \to \infty),
+\]
+while
+\[
+  L_2(x) = 1 - \frac{1}{2x} + \frac{3}{10x^2} + O(x^{-3}), \qquad L_1(x) = 1 - \frac{1}{2x} + \frac{1}{4x^2} + O(x^{-3}),
+\]
+we have $y(x) > L_2(x)$ for all sufficiently large $x$ (since $\tfrac{3}{8} > \tfrac{3}{10}$). Suppose for contradiction that $y(x) \le L_2(x)$ for some $x > 0$, and set $x_0 := \sup\{x > 0 : y(x) \le L_2(x)\} \in (0,\infty)$. By continuity, $y(x_0) = L_2(x_0)$ and $y(x) > L_2(x)$ for all $x > x_0$, so $y'(x_0) \ge L_2'(x_0)$. On the other hand, \eqref{eq:riccati-ode} and \eqref{eq:ric2} give
+\[
+  y'(x_0) - L_2'(x_0) = \Bigl(L_2(x_0)^2 + \frac{1}{x_0}L_2(x_0) - 1\Bigr) - L_2'(x_0) = -\frac{15x_0^2 + 2x_0 + 1}{(10x_0^2 + 8x_0 + 1)^2} < 0,
+\]
+a contradiction. Thus $y(x) > L_2(x)$ for all $x > 0$. Finally, $L_2(x) - L_1(x) = \frac{x(2x+1)}{(10x^2+8x+1)(2x+1)} = \frac{x}{10x^2+8x+1} > 0$ for all $x > 0$.
+\end{proof}
+
+\begin{lemma}[Regime~1 Lommel--Bessel certificate]\label{lem:regime1-bessel}
+For every $k \in (0, \tfrac{9}{20}]$,
+\begin{equation}\label{eq:lommel-ineq}
+  \int_1^\infty K_1(kr)^2 r \dd r = \frac{1}{2}\bigl(K_0(k)K_2(k) - K_1(k)^2\bigr) > \frac{3}{4} K_1(k)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The closed-form Lommel integral $\int_1^\infty K_1(kr)^2 r \dd r = \frac{1}{2}(K_0(k)K_2(k) - K_1(k)^2)$ follows by differentiating $-\frac{1}{2}r^2(K_0(kr)K_2(kr) - K_1(kr)^2)$ and using $K_1'' + x^{-1}K_1' = (1 + x^{-2})K_1$ together with $K_2(x) = K_0(x) + \frac{2}{x}K_1(x)$. Dividing \eqref{eq:lommel-ineq} by $\frac{1}{2}K_1(k)^2$ and substituting $K_2(k)/K_1(k) = y(k) + 2/k$, the desired inequality is equivalent to
+\[
+  y(k)^2 + \frac{2}{k} y(k) > \frac{5}{2}.
+\]
+By Lemma~\ref{lem:riccati}, $y(k) > L_2(k) > 0$, so it suffices to check $L_2(k)^2 + \frac{2}{k}L_2(k) - \frac{5}{2} > 0$. Direct expansion gives
+\[
+  L_2(k)^2 + \frac{2}{k}L_2(k) - \frac{5}{2} = \frac{-300k^4 - 280k^3 + 38k^2 + 56k + 7}{2(10k^2 + 8k + 1)^2}.
+\]
+For $k \in (0, \tfrac{9}{20}]$, write $k = \frac{9}{20(1+t)}$ with $t \ge 0$. Then the numerator equals
+\[
+  \frac{11200\, t^4 + 85120\, t^3 + 200472\, t^2 + 149560\, t + 3325}{1600\,(1+t)^4} > 0
+\]
+for every $t \ge 0$, completing the proof.
+\end{proof}
+
+Next, for $k > 0$ and $p \ge 0$, define the weighted radial integrals
+\[
+  I_p(k) := \int_1^\infty \frac{K_1(kr)^2}{r^p} \dd r = \int_0^\infty \frac{g(t)^2}{(1+t)^p} \dd t, \qquad g(t) := K_1(k(1+t)),
+\]
+and the first radial energy moment
+\[
+  E_1(k) := \int_0^\infty \left(g'(t)^2 + k^2 g(t)^2 + \frac{g(t)^2}{(1+t)^2}\right) t \dd t.
+\]
+
+\begin{lemma}[Exact $E_1$ identity and Regime~2 rational certificate]\label{lem:regime2-bessel}
+For every $k > 0$,
+\begin{equation}\label{eq:E1-exact}
+  E_1(k) = \frac{1}{2}\bigl(K_1(k)^2 - I_2(k)\bigr).
+\end{equation}
+Moreover, for every $k \ge \tfrac{2}{5}$,
+\begin{equation}\label{eq:regime2-ineq}
+  E_1(k)^2 > I_0(k)\, I_3(k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $h(r) := K_1(kr)$ for $r \ge 1$. Since $h$ solves $h'' + r^{-1}h' = (k^2 + r^{-2})h$ on $[1,\infty)$ with exponential decay at $\infty$, we have the two exact derivative identities
+\begin{align*}
+  \bigl(r h h'\bigr)' &= r\left(h'^2 + \Bigl(k^2 + \frac{1}{r^2}\Bigr)h^2\right), \\
+  \bigl(h h'\bigr)' + \frac{1}{2r}\bigl(h^2\bigr)' &= h'^2 + \Bigl(k^2 + \frac{1}{r^2}\Bigr)h^2.
+\end{align*}
+Integrating both over $[1,\infty)$ (using $\int_1^\infty \frac{1}{2r}(h^2)'\dd r = -\frac{1}{2}h(1)^2 + \frac{1}{2}\int_1^\infty r^{-2}h(r)^2\dd r$) and subtracting the second from the first cancels the boundary term $-h(1)h'(1)$ identically, yielding
+\[
+  E_1(k) = \int_1^\infty (r-1)\left(h'^2 + \Bigl(k^2 + \frac{1}{r^2}\Bigr)h^2\right)\dd r = \frac{1}{2}h(1)^2 - \frac{1}{2}\int_1^\infty \frac{h(r)^2}{r^2}\dd r = \frac{1}{2}\bigl(K_1(k)^2 - I_2(k)\bigr).
+\]
+
+To prove \eqref{eq:regime2-ineq}, we apply Lemma~\ref{lem:riccati} ($y(x) > \frac{x}{x+1/2}$) to the logarithmic derivative of $K_1(x)$:
+\[
+  \frac{\mathrm{d}}{\mathrm{d}x}\log K_1(x) = -\frac{1}{x} - y(x) < -\frac{1}{x} - \frac{x}{x+\tfrac{1}{2}} = \frac{\mathrm{d}}{\mathrm{d}x}\log\left(\frac{\sqrt{x+\tfrac{1}{2}}}{x}\,e^{-x}\right).
+\]
+Integrating from $x = k$ to $x = kr$ ($r \ge 1$) and squaring gives the sharp pointwise kernel bound
+\begin{equation}\label{eq:pointwise-K1}
+  K_1(kr)^2 \le K_1(k)^2\,\frac{2kr + 1}{2k + 1}\,\frac{e^{-2k(r-1)}}{r^2} \qquad \forall r \ge 1,\; \forall k > 0.
+\end{equation}
+Set $x := 2k > 0$ and $f_n(x) := e^x E_n(x) = \int_0^\infty e^{-xs}(1+s)^{-n}\dd s$ for $n \in \N$. Substituting \eqref{eq:pointwise-K1} into $I_0(k)$ yields an exact derivative:
+\begin{equation}\label{eq:I0-bound}
+  \frac{I_0(k)}{K_1(k)^2} \le \frac{1}{x+1}\int_1^\infty \left(\frac{x}{r} + \frac{1}{r^2}\right) e^{-x(r-1)}\dd r = \frac{1}{x+1}\left[-\frac{e^{-x(r-1)}}{r}\right]_1^\infty = \frac{1}{x+1} =: u_0(x).
+\end{equation}
+Similarly, for any integer $p \ge 1$, the identity $\frac{\mathrm{d}}{\mathrm{d}r}\bigl(-r^{-(p+1)}e^{-x(r-1)}\bigr) = \bigl(\frac{x}{r^{p+1}} + \frac{p+1}{r^{p+2}}\bigr)e^{-x(r-1)}$ gives
+\begin{equation}\label{eq:Ip-bound}
+  \frac{I_p(k)}{K_1(k)^2} \le \frac{1}{x+1}\int_1^\infty \left(\frac{x}{r^{p+1}} + \frac{1}{r^{p+2}}\right) e^{-x(r-1)}\dd r = \frac{1 - p f_{p+2}(x)}{x+1}.
+\end{equation}
+Now observe that $f_n'(x) = -\int_0^\infty s e^{-xs}(1+s)^{-n}\dd s = f_n(x) - f_{n-1}(x)$, while integration by parts gives $x f_{n-1}(x) + (n-1)f_n(x) = 1$, hence
+\[
+  x f_n'(x) = (x + n - 1)f_n(x) - 1.
+\]
+Differentiating once more and using $f_n''(x) = \int_0^\infty s^2 e^{-xs}(1+s)^{-n}\dd s > 0$ gives
+\[
+  0 < x^2 f_n''(x) = \bigl((x+n-1)^2 - (n-1)\bigr) f_n(x) - (x+n-2),
+\]
+and therefore
+\begin{equation}\label{eq:fn-lb}
+  f_n(x) > \frac{x + n - 2}{(x + n - 1)^2 - (n - 1)} \qquad \forall x > 0,\; \forall n \ge 2.
+\end{equation}
+Combining \eqref{eq:Ip-bound} and \eqref{eq:fn-lb} for $p = 2$ ($n = 4$) and $p = 3$ ($n = 5$) yields
+\[
+  \frac{I_2(k)}{K_1(k)^2} < u_2(x) := \frac{1}{x+1}\left(1 - \frac{2(x+2)}{x^2 + 6x + 6}\right), \qquad \frac{I_3(k)}{K_1(k)^2} < u_3(x) := \frac{1}{x+1}\left(1 - \frac{3(x+3)}{(x+2)(x+6)}\right).
+\]
+Consequently, $E_1(k)/K_1(k)^2 > \frac{1}{2}(1 - u_2(x)) > 0$, and
+\[
+  \frac{E_1(k)^2 - I_0(k)I_3(k)}{K_1(k)^4} > \frac{1}{4}\bigl(1 - u_2(x)\bigr)^2 - u_0(x)u_3(x) = \frac{P(x)}{4(x+1)^2(x+2)(x+6)(x^2+6x+6)^2},
+\]
+where
+\[
+  P(x) := x^8 + 20x^7 + 156x^6 + 596x^5 + 1124x^4 + 816x^3 - 288x^2 - 688x - 240.
+\]
+Writing $x = \frac{4}{5} + t$ with $t \ge 0$ (corresponding to $k = x/2 \ge \frac{2}{5}$), direct Taylor expansion yields
+\begin{align*}
+  P\!\left(\frac{4}{5} + t\right)
+  &= t^8 + \frac{132}{5}t^7 + \frac{7148}{25}t^6 + \frac{205284}{125}t^5 + \frac{674084}{125}t^4 \\
+  &\quad + \frac{31655344}{3125}t^3 + \frac{158461088}{15625}t^2 + \frac{334809872}{78125}t + \frac{56256336}{390625} > 0
+\end{align*}
+for every $t \ge 0$. Hence $E_1(k)^2 > I_0(k)I_3(k)$ for all $k \ge \frac{2}{5}$.
+\end{proof}
+
+\section{Regime~1: Conformal Mapping and Carleman's Inequality ($k \in (0, \tfrac{9}{20}]$)}
+
+In this section we prove Theorem~\ref{thm:nonconvex}, which simultaneously covers the range $k \in (0, \tfrac{9}{20}]$ of Theorem~\ref{thm:main} without requiring convexity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonconvex}]
+Normalize to $R = 1$ ($L = 2\pi$) and $\Om = -\Om$. Since $\alpha \in [\alpha_0, -1)$ corresponds bijectively via \eqref{eq:disk-ev} to $k \in (0, \tfrac{9}{20}]$, fix $k \in (0, \tfrac{9}{20}]$.
+
+Let $\Phi : \{z \in \C : |z| > 1\} \to \Omc$ be the unique conformal mapping normalized by $\Phi(\infty) = \infty$ and $\Phi'(\infty) = c := \caplog(\Om) > 0$. Its Laurent expansion takes the form
+\[
+  \Phi(z) = cz + a_0 + \sum_{n=1}^\infty a_n z^{-n}, \qquad |z| > 1.
+\]
+By central symmetry $-\Omc = \Omc$, the map $z \mapsto -\Phi(-z)$ is also a conformal mapping from $\{|z| > 1\}$ onto $\Omc$ with derivative $c > 0$ at $\infty$; by uniqueness of the Riemann mapping,
+\begin{equation}\label{eq:odd-phi}
+  \Phi(-z) = -\Phi(z) \qquad \forall |z| > 1
+\end{equation}
+(in particular $a_n = 0$ for all even $n \ge 0$). Since $\partial\Om$ is a rectifiable Lipschitz Jordan curve, $\Phi$ extends homeomorphically to $\{|z| \ge 1\}$ and the holomorphic function
+\[
+  F(w) := \Phi'(1/w) = c - \sum_{n=1}^\infty n a_n w^{n+1}, \qquad w \in \D,
+\]
+belongs to the Hardy space $H^1(\D)$ with non-tangential boundary values satisfying $|\Phi'(e^{i\theta})|\dd\theta = \dd\sigma$ on $\partial\Om$ \cite[Theorem~3.12]{Duren}. Thus
+\begin{equation}\label{eq:H1-norm}
+  \|F\|_{H^1(\D)} = \frac{1}{2\pi}\int_0^{2\pi} |F(e^{i\theta})|\dd\theta = \frac{L}{2\pi} = 1.
+\end{equation}
+Because $\Phi$ is univalent, $F$ is nonvanishing on $\D$, so it admits a holomorphic square root $G(w) = \sum_{j=0}^\infty b_j w^j \in H^2(\D)$ with $G^2 = F$ and $\sum_{j=0}^\infty |b_j|^2 = \|G\|_{H^2(\D)}^2 = \|F\|_{H^1(\D)} = 1$. Writing $F(w) = \sum_{m=0}^\infty c_m w^m$ with $c_0 = c$, $c_1 = 0$, and $c_{n+1} = -n a_n$ ($n \ge 1$), Cauchy--Schwarz gives $|c_m|^2 = \bigl|\sum_{j=0}^m b_j b_{m-j}\bigr|^2 \le (m+1)\sum_{j=0}^m |b_j|^2 |b_{m-j}|^2$. Dividing by $m+1$ and summing over $m \ge 0$ yields Carleman's inequality \cite{Carleman21}:
+\begin{equation}\label{eq:carleman}
+  c^2 + \sum_{n=1}^\infty \frac{n^2 |a_n|^2}{n+2} = \sum_{m=0}^\infty \frac{|c_m|^2}{m+1} \le \left(\sum_{j=0}^\infty |b_j|^2\right)^2 = 1.
+\end{equation}
+
+Define the complex-valued trial function $v_+ \in H^1(\Omc; \C)$ by
+\[
+  v_+(\Phi(r e^{i\theta})) := K_1(kr)\, e^{i\theta}, \qquad r \ge 1,\; \theta \in [0, 2\pi).
+\]
+By \eqref{eq:odd-phi}, $v_+(-x) = -v_+(x)$ for all $x \in \Omc$. Let us compute the three terms of the shifted quadratic form $q(v_+)$ in \eqref{eq:shifted}:
+\begin{enumerate}
+  \item \emph{Dirichlet energy.} By conformal invariance of the Dirichlet integral,
+  \[
+    \int_{\Omc} |\nabla v_+|^2 \dd x = \int_{B_1^{\mathrm{c}}} \bigl|\nabla\bigl(K_1(kr)e^{i\theta}\bigr)\bigr|^2 \dd A.
+  \]
+  \item \emph{Boundary integral.} Since $|v_+(\Phi(e^{i\theta}))| = K_1(k)$ is constant on $\partial\Om$ and $|\partial\Om| = 2\pi$,
+  \[
+    \alpha \int_{\partial\Om} |v_+|^2 \dd\sigma = 2\pi \alpha K_1(k)^2 = \alpha \int_{\partial B_1} \bigl|K_1(k)e^{i\theta}\bigr|^2 \dd\sigma.
+  \]
+  \item \emph{$L^2$-norm.} By Parseval's identity on the circle $|z| = r$,
+  \[
+    M(r) := \frac{1}{2\pi}\int_0^{2\pi} |\Phi'(r e^{i\theta})|^2 \dd\theta = c^2 + \sum_{n=1}^\infty n^2 |a_n|^2 r^{-2n-2},
+  \]
+  so
+  \begin{equation}\label{eq:conf-L2}
+    \|v_+\|_{L^2(\Omc)}^2 = 2\pi \int_1^\infty K_1(kr)^2 M(r)\, r \dd r = 2\pi\left(c^2 \int_1^\infty K_1(kr)^2 r \dd r + \sum_{n=1}^\infty n^2 |a_n|^2 \int_1^\infty K_1(kr)^2 r^{-2n-1}\dd r\right).
+  \end{equation}
+\end{enumerate}
+Because $K_1(kr)e^{i\theta}$ is an eigenfunction of $-\Delta_\alpha^{B_1^{\mathrm{c}}}$ with eigenvalue $-k^2$, subtracting the disk identity $Q_\alpha^{B_1^{\mathrm{c}}}[K_1(kr)e^{i\theta}] + k^2 \|K_1(kr)e^{i\theta}\|_{L^2(B_1^{\mathrm{c}})}^2 = 0$ leaves
+\begin{equation}\label{eq:q-vplus}
+  q(v_+) = 2\pi k^2 \left(\int_1^\infty K_1(kr)^2 r \dd r\right)\left(c^2 - 1 + \sum_{n=1}^\infty n^2 |a_n|^2 R_n(k)\right),
+\end{equation}
+where $R_n(k) := \bigl(\int_1^\infty K_1(kr)^2 r^{-2n-1}\dd r\bigr) / \bigl(\int_1^\infty K_1(kr)^2 r \dd r\bigr)$.
+
+Since $\frac{\mathrm{d}}{\mathrm{d}r}\bigl(r K_1(kr)\bigr) = -kr K_0(kr) < 0$ for all $r \ge 1$, we have $K_1(kr) \le K_1(k)/r$ for all $r \ge 1$. Therefore, for every $n \ge 1$,
+\[
+  \int_1^\infty K_1(kr)^2 r^{-2n-1} \dd r \le K_1(k)^2 \int_1^\infty r^{-2n-3} \dd r = \frac{K_1(k)^2}{2(n+1)}.
+\]
+Multiplying by $n+2$ and using $\frac{n+2}{2(n+1)} \le \frac{3}{4}$ for all $n \ge 1$, Lemma~\ref{lem:regime1-bessel} yields
+\begin{equation}\label{eq:Rn-bound}
+  (n+2) R_n(k) \le \frac{3}{4}\,\frac{K_1(k)^2}{\int_1^\infty K_1(kr)^2 r \dd r} < 1 \qquad \forall n \ge 1,\; \forall k \in \Bigl(0, \frac{9}{20}\Bigr].
+\end{equation}
+Combining \eqref{eq:carleman}, \eqref{eq:q-vplus}, and \eqref{eq:Rn-bound} proves that $v_+ \in H^1(\Omc; \C)$ and
+\[
+  q(v_+) \le 2\pi k^2 \left(\int_1^\infty K_1(kr)^2 r \dd r\right) \sum_{n=1}^\infty n^2 |a_n|^2 \left(R_n(k) - \frac{1}{n+2}\right) \le 0,
+\]
+with strict inequality whenever $\sum_{n=1}^\infty n^2 |a_n|^2 > 0$, i.e., whenever $\Om$ is not a disk. By Remark~1.4, this implies $\lambda_2^\alpha(\Omc) < -k^2 = \lambda_2^\alpha(B_1^{\mathrm{c}})$ for every non-circular $\Om$ and every $\alpha \in [\alpha_0, -1)$. In particular, $\lambda_2^\alpha(\Omc) < 0$ for all $\alpha < -1$, proving $\alpha_\star(\Omc) \ge -1 = -2\pi/L$.
+\end{proof}
+
+\section{Regime~2: Parallel Coordinates with Exponential Amplitude Modulation ($k \ge \tfrac{2}{5}$)}
+
+We now resolve the complementary regime $k \ge \tfrac{2}{5}$ for all centrally symmetric $C^2$ convex domains via a non-perturbative amplitude-modulated parallel-coordinate construction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Normalize to $R = 1$ ($L = 2\pi$) and $\Om = -\Om$. For $\alpha \ge -1$ the inequality is trivial, and for $\alpha \in [\alpha_0, -1)$ (i.e., $k \in (0, \tfrac{9}{20}]$) Theorem~\ref{thm:nonconvex} already establishes the strict inequality. Hence it remains to prove strict inequality for every non-circular centrally symmetric $C^2$ convex domain $\Om$ whenever $k \ge \tfrac{2}{5}$ (note the overlap $[\tfrac{2}{5}, \tfrac{9}{20}]$).
+
+Let $\Gamma : \R/2\pi\mathbb{Z} \to \partial\Om$ be a counter-clockwise arc-length parametrization of $\partial\Om$, with outward unit normal $\nu(s)$ (pointing into $\Omc$) and nonnegative continuous curvature $\kappa(s) \ge 0$ satisfying $\int_0^{2\pi} \kappa(s)\dd s = 2\pi$. Since $\Om$ is convex, the exterior parallel-coordinate map
+\[
+  \mathcal{P} : (\R/2\pi\mathbb{Z}) \times (0,\infty) \to \Omc, \qquad \mathcal{P}(s, t) := \Gamma(s) + t\nu(s),
+\]
+is a global $C^1$-diffeomorphism with Jacobian $J(s,t) = 1 + t\kappa(s) \ge 1$ and metric tensor $\dd x^2 = \dd t^2 + (1+t\kappa(s))^2 \dd s^2$. By central symmetry $\Om = -\Om$, we have $\mathcal{P}(s+\pi, t) = -\mathcal{P}(s, t)$ and $\kappa(s+\pi) = \kappa(s)$ for all $s \in \R/2\pi\mathbb{Z}$.
+
+Let $\theta(s) := \theta_0 + \int_0^s \kappa(\sigma)\dd\sigma$ be the tangent angle ($\theta'(s) = \kappa(s)$), with the constant $\theta_0$ chosen so that the angular deviation
+\[
+  \psi(s) := \theta(s) - s
+\]
+is $2\pi$-periodic with zero mean: $\int_0^{2\pi} \psi(s)\dd s = 0$. Note that $\psi'(s) = \kappa(s) - 1$, and because $\kappa$ is $\pi$-periodic with mean $1$, $\theta(s+\pi) = \theta(s) + \pi$, so $\psi(s+\pi) = \psi(s)$ is $\pi$-periodic with zero mean over $[0,\pi]$. Let $\Psi \in C^2(\R/2\pi\mathbb{Z})$ be the unique $2\pi$-periodic zero-mean antiderivative of $-\psi$:
+\[
+  \Psi'(s) = -\psi(s), \qquad \Psi''(s) = 1 - \kappa(s), \qquad \int_0^{2\pi} \Psi(s)\dd s = 0.
+\]
+Since $\psi$ is $\pi$-periodic with zero mean over $[0,\pi]$, $\Psi$ is also $\pi$-periodic: $\Psi(s+\pi) = \Psi(s)$.
+
+For a constant $\gamma < 0$ to be chosen shortly, define the positive $\pi$-periodic amplitude $A(s) := e^{\gamma\Psi(s)}$ (so $A'(s) = -\gamma\psi(s)A(s)$ and $(A^2)' = -2\gamma\psi A^2$), the distance-varying phase
+\[
+  \phi(s, t) := \frac{s + t\theta(s)}{1 + t}, \qquad \phi_s(s,t) = \frac{1 + t\kappa(s)}{1 + t}, \qquad \phi_t(s,t) = \frac{\psi(s)}{(1 + t)^2},
+\]
+and the complex-valued trial function $u_+ \in H^1(\Omc; \C)$ in parallel coordinates by
+\begin{equation}\label{eq:trial-uplus}
+  u_+(\mathcal{P}(s,t)) := g(t)\, A(s)\, e^{i\phi(s,t)}, \qquad g(t) := K_1(k(1+t)).
+\end{equation}
+Because $A(s+\pi) = A(s)$ and $\phi(s+\pi, t) = \phi(s, t) + \pi$, we have
+\[
+  u_+(-x) = u_+(\mathcal{P}(s+\pi, t)) = -u_+(\mathcal{P}(s, t)) = -u_+(x) \qquad \forall x \in \Omc,
+\]
+so $u_+$ is odd. Since $A \in C^2(\R/2\pi\mathbb{Z})$ is bounded above and below and $g(t)$ decays exponentially as $t \to \infty$, $u_+ \in H^1(\Omc; \C)$.
+
+We now evaluate the shifted quadratic form \eqref{eq:shifted} on $u_+$ in parallel coordinates:
+\begin{align*}
+  q(u_+) &= \int_0^{2\pi} \int_0^\infty \left(|(u_+)_t|^2 + \frac{|(u_+)_s|^2}{(1+t\kappa)^2} + k^2 |u_+|^2\right)(1+t\kappa)\dd t \dd s + \alpha \int_0^{2\pi} |u_+(s,0)|^2 \dd s.
+\end{align*}
+Computing $|(u_+)_t|^2 = \bigl(g'^2 + g^2 \phi_t^2\bigr)A^2$ and $|(u_+)_s|^2 = g^2\bigl(A'^2 + A^2 \phi_s^2\bigr)$, and substituting $\phi_s^2/(1+t\kappa) = (1+t\kappa)/(1+t)^2$, we obtain the exact decomposition
+\begin{equation}\label{eq:q-decomp}
+  q(u_+) = \mathcal{T}_1 + \mathcal{T}_2 + \mathcal{T}_3,
+\end{equation}
+where:
+\begin{align*}
+  \mathcal{T}_1 &:= \int_0^{2\pi} A(s)^2 \left[\int_0^\infty \left(g'^2 + k^2 g^2 + \frac{g^2}{(1+t)^2}\right)(1+t\kappa(s))\dd t + \alpha g(0)^2\right]\dd s, \\
+  \mathcal{T}_2 &:= \int_0^{2\pi} A(s)^2 \psi(s)^2 \int_0^\infty \frac{g(t)^2}{(1+t)^4}(1+t\kappa(s))\dd t \dd s, \\
+  \mathcal{T}_3 &:= \gamma^2 \int_0^{2\pi} A(s)^2 \psi(s)^2 \left(\int_0^\infty \frac{g(t)^2}{1+t\kappa(s)}\dd t\right)\dd s.
+\end{align*}
+
+We evaluate each term cleanly:
+\begin{enumerate}
+  \item \emph{Exact evaluation of $\mathcal{T}_1$.} Write the bracketed radial integral as $E_0(k) + \kappa(s) E_1(k)$, where $E_0(k) := \int_0^\infty (g'^2 + k^2 g^2 + g^2/(1+t)^2)\dd t + \alpha g(0)^2$. Since $g(t)e^{is}$ is an eigenfunction on the exterior of the unit disk with eigenvalue $-k^2$, we have $E_0(k) + E_1(k) = 0$, so $E_0(k) + \kappa(s) E_1(k) = (\kappa(s) - 1) E_1(k) = \psi'(s) E_1(k)$. Integrating by parts on $\R/2\pi\mathbb{Z}$ using $(A^2)' = -2\gamma\psi A^2$ yields
+  \begin{equation}\label{eq:T1}
+    \mathcal{T}_1 = E_1(k)\int_0^{2\pi} A(s)^2 \psi'(s)\dd s = -E_1(k)\int_0^{2\pi} (A^2)'(s)\psi(s)\dd s = 2\gamma E_1(k)\int_0^{2\pi} A(s)^2 \psi(s)^2 \dd s.
+  \end{equation}
+  \item \emph{Upper bound for $\mathcal{T}_2$.} Write $1 + t\kappa(s) = (1+t) + t(\kappa(s)-1) = (1+t) + t\psi'(s)$, and set $J_4(k) := \int_0^\infty \frac{t g(t)^2}{(1+t)^4}\dd t > 0$. Integrating $A^2 \psi^2 \psi' = A^2 (\frac{1}{3}\psi^3)'$ by parts on $\R/2\pi\mathbb{Z}$ gives
+  \[
+    \int_0^{2\pi} A(s)^2 \psi(s)^2 \psi'(s)\dd s = -\frac{1}{3}\int_0^{2\pi} (A^2)'(s)\psi(s)^3\dd s = \frac{2\gamma}{3}\int_0^{2\pi} A(s)^2 \psi(s)^4 \dd s \le 0
+  \]
+  because $\gamma < 0$. Hence
+  \begin{equation}\label{eq:T2}
+    \mathcal{T}_2 = I_3(k)\int_0^{2\pi} A(s)^2 \psi(s)^2 \dd s + \frac{2\gamma}{3} J_4(k)\int_0^{2\pi} A(s)^2 \psi(s)^4 \dd s \le I_3(k)\int_0^{2\pi} A(s)^2 \psi(s)^2 \dd s.
+  \end{equation}
+  \item \emph{Upper bound for $\mathcal{T}_3$.} Since $\kappa(s) \ge 0$ (convexity), we have $(1 + t\kappa(s))^{-1} \le 1$ for all $t \ge 0$, so
+  \begin{equation}\label{eq:T3}
+    \mathcal{T}_3 \le \gamma^2 I_0(k)\int_0^{2\pi} A(s)^2 \psi(s)^2 \dd s.
+  \end{equation}
+\end{enumerate}
+
+Summing \eqref{eq:T1}, \eqref{eq:T2}, and \eqref{eq:T3} gives the universal non-perturbative bound
+\begin{equation}\label{eq:universal-bound}
+  q(u_+) \le \bigl(2\gamma E_1(k) + I_3(k) + \gamma^2 I_0(k)\bigr)\int_0^{2\pi} A(s)^2 \psi(s)^2 \dd s.
+\end{equation}
+Choosing the optimal negative parameter $\gamma := -E_1(k)/I_0(k) < 0$ in \eqref{eq:universal-bound} yields
+\[
+  q(u_+) \le \frac{I_0(k)I_3(k) - E_1(k)^2}{I_0(k)}\int_0^{2\pi} A(s)^2 \psi(s)^2 \dd s.
+\]
+If $\Om$ is not a disk, then $\kappa \not\equiv 1$, hence $\psi \not\equiv 0$ and $\int_0^{2\pi} A(s)^2 \psi(s)^2 \dd s > 0$. By Lemma~\ref{lem:regime2-bessel}, $E_1(k)^2 > I_0(k)I_3(k)$ for every $k \ge \frac{2}{5}$, so $q(u_+) < 0$. By Remark~1.4, $\lambda_2^\alpha(\Omc) < -k^2 = \lambda_2^\alpha(B_1^{\mathrm{c}})$, completing the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Discussion and Open Directions}
+
+The proof of Theorem~\ref{thm:main} reveals two sharp structural features of the fixed-perimeter exterior Robin problem:
+\begin{enumerate}
+  \item In Regime~2, the inequality \eqref{eq:universal-bound} holds for \emph{every} $C^2$ convex domain $\Om$ of perimeter $2\pi$ — central symmetry is never used in proving $q(u_+) < 0$, only in guaranteeing orthogonality of $u_1, u_2$ to the ground state $u_0$. Removing central symmetry in Theorem~\ref{thm:main} therefore reduces to controlling the off-diagonal coupling $q(v_0, u_+)$ on a two-dimensional trial space $\operatorname{span}\{v_0, u_\beta\}$ (for instance $v_0 = g(t)A(s)$) in the presence of non-constant amplitude $A(s)$.
+  \item In Regime~1, the Carleman--conformal bound actually holds up to $k \approx 0.71$ numerically (where $3R_1(k) = 1$), and $E_1(k)^2 > I_0(k)I_3(k)$ holds down to $k \approx 0.348$. Using elementary rational certificates yielded the clean overlap $[\tfrac{2}{5}, \tfrac{9}{20}]$ with zero numerical assistance.
+\end{enumerate}
+
+\section*{Reproducibility}
+All symbolic rational certificates (Lemmas~\ref{lem:riccati}, \ref{lem:regime1-bessel}, and \ref{lem:regime2-bessel}) and numerical checks of the global identities on ellipses, smoothed regular $2m$-gons, and non-convex centrally symmetric domains are independently verified by the accompanying script \texttt{verify\_all.py}. No Lean~4 formalization is included (not Lean-formalized).
+
+\begin{thebibliography}{9}
+
+\bibitem{Carleman21}
+T.~Carleman,
+\emph{Zur Theorie der Minimalfl\"achen},
+Math.\ Z.\ \textbf{9} (1921), 154--160.
+
+\bibitem{Duren}
+P.~L.~Duren,
+\emph{Theory of $H^p$ Spaces},
+Academic Press, New York, 1970.
+
+\bibitem{KL18}
+D.~Krej\v{c}i\v{r}\'{i}k and V.~Lotoreichik,
+\emph{Optimisation of the lowest Robin eigenvalue in the exterior of a compact set},
+J.\ Convex Anal.\ \textbf{25} (2018), 319--337.
+
+\bibitem{KL20}
+D.~Krej\v{c}i\v{r}\'{i}k and V.~Lotoreichik,
+\emph{Optimisation of the lowest Robin eigenvalue in the exterior of a compact set, II: non-convex domains and higher dimensions},
+Potential Anal.\ \textbf{52} (2020), 601--614.
+
+\bibitem{KL24}
+D.~Krej\v{c}i\v{r}\'{i}k and V.~Lotoreichik,
+\emph{Optimisation and monotonicity of the second Robin eigenvalue on a planar exterior domain},
+Calc.\ Var.\ Partial Differ.\ Equ.\ \textbf{63} (2024), Art.\ 223, \href{https://arxiv.org/abs/2307.14286}{\texttt{arXiv:2307.14286}}.
+
+\bibitem{KL26}
+D.~Krej\v{c}i\v{r}\'{i}k and V.~Lotoreichik,
+\emph{Optimization of the second Robin eigenvalue on a planar exterior domain under fixed area constraint},
+preprint (25 Oct 2026), \href{https://arxiv.org/abs/2610.34320}{\texttt{arXiv:2610.34320}}.
+
+\bibitem{DLMF}
+F.~W.~J.~Olver et al.\ (eds.),
+\emph{NIST Digital Library of Mathematical Functions},
+\url{https://dlmf.nist.gov/}.
+
+\end{thebibliography}
+
+\end{document}

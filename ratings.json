@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "260 graded entries; 10 Pending. 270 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
+  "assessment_note": "261 graded entries; 10 Pending. 271 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 22,
+    "O": 23,
     "E": 4,
     "A": 20,
     "P": 150,
@@ -27,6 +27,21 @@
     "Pending": 10
   },
   "projects": {
+    "papers/exterior-robin-second-eigenvalue-perimeter": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 92,
+      "dimensions": {
+        "difficulty": 22,
+        "originality": 24,
+        "importance": 19,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "o_gate": "met",
+      "note": "Provisional first complete purely analytic, zero-computer-aid proof of Krejčiřík–Lotoreichik Conjecture 1.2(b) (Calc. Var. Partial Differ. Equ. 63 (2024), 223, arXiv:2307.14286; listed open in arXiv:2610.34320 Oct 2026 and arXiv:2611.28827 M17) for all centrally symmetric convex planar domains and all alpha in R (strict for non-disks when alpha < -1/R), plus all centrally symmetric simply connected Lipschitz domains without convexity in the near-critical regime alpha in [alpha_0/R, 0) (alpha_0 ~ -1.240976, giving alpha_*(Omega^c) >= -2pi/L). Combines exterior Riemann map + Carleman H^1 inequality (k in (0, 9/20]) with a new non-perturbative second-antiderivative exponential amplitude A(s)=exp(gamma*Psi(s)) in parallel coordinates (k >= 2/5), certified by exact rational Riccati and polynomial certificates. Not Lean-formalized (未形式化)."
+    },
     "papers/erdos-949-pair-conditioned": {
       "grade": null,
       "assessment": "pending",

@@ -27,8 +27,10 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Extract source archive
+      - name: Reconstruct and verify source archive
         run: |
+          cat source.tar.xz.b64.part* | base64 --decode > source.tar.xz
+          sha256sum -c source.tar.xz.sha256
           mkdir -p lean
           tar -xJf source.tar.xz -C lean
       - name: Build Lean project
@@ -104,15 +106,17 @@ jobs:
         with:
           name: bellotti-paper-pdf
           path: papers/bellotti-lbm-stable-mode-extension
-      - name: Publish verified package
+      - name: Reconstruct source and publish verified package
         working-directory: papers/bellotti-lbm-stable-mode-extension
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          cat source.tar.xz.b64.part* | base64 --decode > source.tar.xz
+          sha256sum -c source.tar.xz.sha256
           tag=bellotti-lbm-stable-mode-extension-v1.0.0
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            zip -q -r bellotti-lbm-stable-mode-extension-source.zip README.md PRIORITY.md CITATION.cff source.tar.xz
+            zip -q -r bellotti-lbm-stable-mode-extension-source.zip README.md PRIORITY.md RATING.md CITATION.cff source.tar.xz
             gh release create "$tag" --target "$GITHUB_SHA" \
               --title 'A Rational D1Q3 Counterexample to Componentwise Stable-Mode Extension v1.0.0' \
               --notes 'Mathematical priority is provisional and scoped to the conserved-density-normalized stable-mode representative. The projective stable eigenline itself extends continuously. Lean formalization is partial; see README and PRIORITY.md.' \

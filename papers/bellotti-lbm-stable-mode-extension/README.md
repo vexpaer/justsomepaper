@@ -28,8 +28,8 @@ Lean does **not** formalize the analytic implicit-function branch, the meromorph
 
 ## Reproducibility
 
-- Source archive: **source.tar.xz** (paper.tex, verifier, Lean project, and toolchain).
-- PDF: attached to the GitHub release after CI passes.
+The source archive is stored as ordered base64 parts in this directory. CI reconstructs and SHA-256 checks **source.tar.xz**, then extracts the paper, verifier, Lean project, and toolchain. The GitHub release attaches the compiled PDF and reconstructed source archive.
+
 - CI: [bellotti-lbm-stable-mode.yml](../../.github/workflows/bellotti-lbm-stable-mode.yml).
 - Primary source: [Bellotti, arXiv:2507.13108](https://arxiv.org/abs/2507.13108), Section 5; [journal version](https://doi.org/10.1051/m2an/2025098).
 

@@ -10712,7 +10712,9 @@ private theorem exists_unitary_with_col {m : ℕ} (idx : Fin (m + 1)) (v : Fin (
     rw [EuclideanSpace.norm_sq_eq]
     simpa [v_e] using hv
   have hinner : @inner ℂ _ _ v_e v_e = 1 := by
-    rw [inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, hnorm_sq, Complex.ofReal_one]
+    rw [inner_self_eq_norm_sq_to_K]
+    change ((‖v_e‖ : ℂ) ^ 2) = 1
+    rw [← Complex.ofReal_pow, hnorm_sq, Complex.ofReal_one]
   let I : Set (Fin (m + 1)) := {idx}
   let u : Fin (m + 1) → EuclideanSpace ℂ (Fin (m + 1)) := fun _ => v_e
   have hu : Orthonormal ℂ (I.domRestrict u) := by
@@ -10882,10 +10884,12 @@ private theorem upper_triangular_charpoly {m : ℕ} (T : Matrix (Fin m) (Fin m) 
 private theorem charpoly_unitary_conj {m : ℕ} (M Q : Matrix (Fin m) (Fin m) ℂ)
     (hQ1 : Qᴴ * Q = 1) :
     (Qᴴ * M * Q).charpoly = M.charpoly := by
+  have hQ1C : (Qᴴ.map Polynomial.C) * (Q.map Polynomial.C) = 1 := by
+    rw [← Matrix.map_mul, hQ1]
+    ext i j
+    by_cases h : i = j <;> simp [h]
   have hcm : Matrix.charmatrix (Qᴴ * M * Q) =
       (Qᴴ.map Polynomial.C) * Matrix.charmatrix M * (Q.map Polynomial.C) := by
-    have hQ1C : (Qᴴ.map Polynomial.C) * (Q.map Polynomial.C) = 1 := by
-      rw [← Matrix.map_mul, hQ1, Matrix.map_one (Polynomial.C (R := ℂ)) Polynomial.C_0 Polynomial.C_1]
     have h1 : (Qᴴ.map Polynomial.C) * (Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ))) *
         (Q.map Polynomial.C) = Polynomial.X • (1 : Matrix (Fin m) (Fin m) (Polynomial ℂ)) := by
       rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hQ1C]
@@ -10895,8 +10899,7 @@ private theorem charpoly_unitary_conj {m : ℕ} (M Q : Matrix (Fin m) (Fin m) �
     simp only [Matrix.charmatrix, Matrix.mul_sub, Matrix.sub_mul, h1, h2]
   change (Matrix.charmatrix (Qᴴ * M * Q)).det = (Matrix.charmatrix M).det
   have hQdet : (Qᴴ.map Polynomial.C).det * (Q.map Polynomial.C).det = 1 := by
-    rw [← Matrix.det_mul, ← Matrix.map_mul, hQ1,
-      Matrix.map_one (Polynomial.C (R := ℂ)) Polynomial.C_0 Polynomial.C_1, Matrix.det_one]
+    rw [← Matrix.det_mul, hQ1C, Matrix.det_one]
   calc (Matrix.charmatrix (Qᴴ * M * Q)).det
       = (Qᴴ.map Polynomial.C).det * (Matrix.charmatrix M).det * (Q.map Polynomial.C).det := by
         rw [hcm, Matrix.det_mul, Matrix.det_mul]

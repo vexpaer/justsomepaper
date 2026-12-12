@@ -13060,11 +13060,12 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
             linarith
           have hmul := mul_le_mul_of_nonneg_right hfrac (mul_nonneg (sq_nonneg u) hQ_pos.le)
           convert hmul using 1 <;> ring
-        linarith only [h1, h2]
+        exact h1.trans (hEb.trans h2)
       have hγ_term : (95 / 100 : ℝ) * (Q * u ^ 2 / 2) ≤ γ.re * (Q * u ^ 2 / 2) :=
         mul_le_mul_of_nonneg_right hγre (by positivity)
       have hp_term : 0 ≤ p.re * u := mul_nonneg hp_re hu.1
-      linarith only [hγ_term, hp_term, hEre,
+      have hQu2_nn : 0 ≤ Q * u ^ 2 := mul_nonneg hQ_pos.le (sq_nonneg u)
+      linarith only [hγ_term, hp_term, hEre, hQu2_nn,
         show γ.re * Q * u ^ 2 / 2 = γ.re * (Q * u ^ 2 / 2) by ring,
         show (95 / 100 : ℝ) * (Q * u ^ 2 / 2) = (95 / 200 : ℝ) * Q * u ^ 2 by ring]
     have hsmall_u : p.re < 1 / 100 → ∀ u ∈ Set.Icc (0 : ℝ) (6 / Real.sqrt Q),
@@ -13102,7 +13103,17 @@ theorem thm_large_normalized {m : ℕ} (nc : NormalizedCounterexample m)
               ((34 / 100000000 : ℝ) * Real.sqrt Q) ^ 2 := by
             rw [mul_pow, Real.sq_sqrt hQ_pos.le, div_pow]
             have hβ2 : β ^ 2 ≤ (1 / 10 ^ 12 : ℝ) * β := by nlinarith [hβ_pos, hβ_gt]
-            linarith only [hβ2, hQlow, hβ_pos]
+            have hconst : (1 / 10 ^ 12 : ℝ) / (3 * (99999 / 100000 : ℝ)) ^ 2 ≤
+                (34 / 100000000 : ℝ) ^ 2 * (97 / 100 : ℝ) := by norm_num
+            calc β ^ 2 / (3 * (99999 / 100000 : ℝ)) ^ 2
+                ≤ ((1 / 10 ^ 12 : ℝ) * β) / (3 * (99999 / 100000 : ℝ)) ^ 2 :=
+                  div_le_div_of_nonneg_right hβ2 (by positivity)
+              _ = ((1 / 10 ^ 12 : ℝ) / (3 * (99999 / 100000 : ℝ)) ^ 2) * β := by ring
+              _ ≤ ((34 / 100000000 : ℝ) ^ 2 * (97 / 100 : ℝ)) * β :=
+                  mul_le_mul_of_nonneg_right hconst hβ_pos.le
+              _ = (34 / 100000000 : ℝ) ^ 2 * ((97 / 100 : ℝ) * β) := by ring
+              _ ≤ (34 / 100000000 : ℝ) ^ 2 * Q :=
+                  mul_le_mul_of_nonneg_left hQlow.le (by positivity)
           nlinarith [hβ_pos, hsqQ_pos]
         exact h1.trans h2
       have hcube_eq : (Real.sqrt Q * u) ^ 3 = Real.sqrt Q * (u ^ 3 * Q) := by

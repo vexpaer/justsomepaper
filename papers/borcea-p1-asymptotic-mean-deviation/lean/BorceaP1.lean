@@ -7869,28 +7869,6 @@ theorem t54_tail_ibp_bound {F W : ℝ → ℂ} {W₁ : ℂ} {R : ℝ}
       ((1002 / 1000 : ℝ) * R ^ 2) * ((1 - t) * Real.exp (-c * (1 - t)))) :=
     continuous_const.mul ((continuous_const.sub continuous_id).mul
       (Real.continuous_exp.comp (continuous_const.mul (continuous_const.sub continuous_id))))
-  have hint_Ioi : MeasureTheory.IntegrableOn (fun v : ℝ => v * Real.exp (-c * v)) (Set.Ioi 0) := by
-    have hdom : MeasureTheory.IntegrableOn
-        (fun v : ℝ => (2 / c) * Real.exp (-(c / 2) * v)) (Set.Ioi 0) :=
-      (integrableOn_exp_mul_Ioi (by linarith) 0).const_mul (2 / c)
-    refine hdom.mono' (continuous_id.mul (Real.continuous_exp.comp
-        (continuous_const.mul continuous_id))).aestronglyMeasurable ?_
-    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with v hv
-    have hv0 : 0 ≤ v := le_of_lt hv
-    rw [Real.norm_of_nonneg (mul_nonneg hv0 (Real.exp_pos _).le)]
-    have hle : (c / 2) * v ≤ Real.exp ((c / 2) * v) := by
-      linarith [Real.add_one_le_exp ((c / 2) * v)]
-    have hmul : (c / 2) * v * Real.exp (-c * v) ≤ Real.exp ((c / 2) * v) * Real.exp (-c * v) :=
-      mul_le_mul_of_nonneg_right hle (Real.exp_pos _).le
-    rw [← Real.exp_add] at hmul
-    have hexp_eq : (c / 2) * v + -c * v = -(c / 2) * v := by ring
-    rw [hexp_eq] at hmul
-    have hdiv : v * Real.exp (-c * v) ≤ Real.exp (-(c / 2) * v) / (c / 2) := by
-      rw [le_div_iff₀ (by linarith : 0 < c / 2)]
-      linarith
-    have heq2 : Real.exp (-(c / 2) * v) / (c / 2) = (2 / c) * Real.exp (-(c / 2) * v) := by
-      field_simp [hc.ne']
-    linarith
   have hrem_le : ‖∫ t in (4 / 5 : ℝ)..1, (W₁ - W t) * F t‖ ≤ (653 / 100 : ℝ) / R ^ 2 := by
     have h1 : ‖∫ t in (4 / 5 : ℝ)..1, (W₁ - W t) * F t‖ ≤
         ((1002 / 1000 : ℝ) * R ^ 2) * ∫ t in (4 / 5 : ℝ)..1, (1 - t) * Real.exp (-c * (1 - t)) := by
@@ -7918,11 +7896,34 @@ theorem t54_tail_ibp_bound {F W : ℝ → ℂ} {W₁ : ℂ} {R : ℝ}
       norm_num at hcomp
       exact hcomp
     have h2 : ∫ v in (0 : ℝ)..(1 / 5 : ℝ), v * Real.exp (-c * v) ≤ 1 / c ^ 2 := by
-      rw [← integral_Ioi_mul_exp_neg_mul hc, intervalIntegral.integral_of_le (by norm_num)]
-      refine MeasureTheory.setIntegral_mono_set hint_Ioi ?_
-        (Filter.Eventually.of_forall (fun v hv => hv.1))
-      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with v hv
-      exact mul_nonneg (le_of_lt hv) (Real.exp_pos _).le
+      let G : ℝ → ℝ := fun v => -(c * v + 1) * Real.exp (-c * v) / c ^ 2
+      have hG : ∀ v ∈ Set.uIcc (0 : ℝ) (1 / 5 : ℝ),
+          HasDerivAt G (v * Real.exp (-c * v)) v := by
+        intro v _
+        have hlin : HasDerivAt (fun s : ℝ => -(c * s + 1)) (-c) v := by
+          have h1 := ((hasDerivAt_id v).const_mul c).add_const 1
+          have h2 := h1.neg
+          refine h2.congr_deriv ?_
+          ring
+        have hexp : HasDerivAt (fun s : ℝ => Real.exp (-c * s)) (-c * Real.exp (-c * v)) v := by
+          have h1 := ((hasDerivAt_id v).const_mul (-c)).exp
+          refine h1.congr_deriv ?_
+          ring
+        have hprod := (hlin.mul hexp).div_const (c ^ 2)
+        refine hprod.congr_deriv ?_
+        field_simp [hc.ne']
+        try ring
+      have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hG
+        ((continuous_id.mul (Real.continuous_exp.comp
+          (continuous_const.mul continuous_id))).intervalIntegrable _ _)
+      rw [hftc]
+      dsimp [G]
+      have hnonneg : 0 ≤ (c * (1 / 5 : ℝ) + 1) * Real.exp (-c * (1 / 5 : ℝ)) / c ^ 2 := by
+        positivity
+      have h0 : -(c * 0 + 1) * Real.exp (-c * 0) / c ^ 2 = -(1 / c ^ 2) := by
+        rw [mul_zero, zero_add, mul_zero, Real.exp_zero, mul_one, neg_div]
+      rw [h0, neg_mul, neg_div]
+      linarith
     have h3 : ((1002 / 1000 : ℝ) * R ^ 2) * (1 / c ^ 2) ≤ (653 / 100 : ℝ) / R ^ 2 := by
       have hc2 : c ^ 2 = (392 / 1000 : ℝ) ^ 2 * R ^ 4 := by dsimp [c]; ring
       have hnum : ((1002 / 1000 : ℝ) * R ^ 2) * (1 / c ^ 2) =
@@ -8515,7 +8516,7 @@ theorem t54_case2_large_z_main {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
       calc (40960000 : ℝ) = 80 ^ 4 := by norm_num
       _ ≤ R ^ 4 := pow_le_pow_left₀ (by norm_num) hR 4
     have hR8 : R ^ 8 = R ^ 4 * R ^ 4 := by ring
-    nlinarith [pow_pos hRpos 4, hR4, hR8, hexp_tail]
+    nlinarith [pow_pos hRpos 4, hR4, hR8, hexp_deg4]
   have hpart2 : ∫ t in (1 / 2 : ℝ)..(4 / 5 : ℝ), (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤ (1 / 100 : ℝ) * R := by
     have hle : ∫ t in (1 / 2 : ℝ)..(4 / 5 : ℝ), (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
         (3 / 10 : ℝ) * (2 * R ^ 4 * Real.exp (-(784 / 10000 : ℝ) * R ^ 2)) := by

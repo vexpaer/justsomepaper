@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**220 research paper directories · 45 independent formalizations · 265 indexed projects**
+**221 research paper directories · 45 independent formalizations · 266 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | Meaning | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 18 |
+| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 19 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 4 |
 | 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 20 |
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 150 |
@@ -354,10 +354,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | --- | --- | --- | --- | --- |
 | [MO 217457 — Exact Bernoulli determinant laws](papers/mo217457-bernoulli-geometric-determinants/) | 🟡 Provisional first exact geometric law for the three-seasonal independent Bernoulli recurrence, including the companion determinant. The original unrestricted refutation and general independent weak monotonicity are prior (Left to Solve PR #28432); the 2022 homogeneous Bernoulli result is a different model. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo217457-bernoulli-geometric-determinants-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo217457-bernoulli-geometric-determinants-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo217457-bernoulli-geometric-determinants-lean.yml) Lean 4.36.0 formalizes the counterexamples and full Bernoulli theorem; generating functions and two low-order difference identities remain outside Lean. | 🐕 **D** |
 
-### Analysis and inequalities (6)
+### Analysis and inequalities (7)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Sharp dimensional dichotomy for negative Robin eigenvalues on locally deformed half-spaces](papers/lotoreichik-robin-halfspace-dichotomy/) | 🟡 Provisional first complete resolution of AIM Problem 1.4 (V. Lotoreichik, `aimpl.org/shapesurface/1/`): proves $\sigma_{\mathrm{ess}} = [-\alpha^2,\infty)$ and universal existence of discrete eigenvalues below $-\alpha^2$ for arbitrary nontrivial locally perturbed Lipschitz half-spaces (no graph assumption) in $d \in \{2,3\}$, and disproves universal existence in all $d \ge 4$ with explicit Hardy-coercivity threshold ($M \le 1/10$, $2|\alpha|RM/(d-3) \le 1/6 \Rightarrow \sigma_{\mathrm{disc}} = \emptyset$) and critical coupling phase transition | Preprint on `main` | 未形式化 (Not formalized in Lean 4); 100% purely analytic proof + Python/SymPy/FEM audit [`verify_lotoreichik_14.py`](papers/lotoreichik-robin-halfspace-dichotomy/verify_lotoreichik_14.py) | 🐦‍🔥 **O** |
 | [Disproof of Laugesen's Conjecture C on concavity of the second Robin eigenvalue](papers/laugesen-robin-concavity-disproof/) | 🟡 Provisional first complete purely analytic disproof of Laugesen (J. Math. Phys. 60, 121507 (2019), Conjecture C) in every dimension $n \ge 2$: thin convex tapered frustums (4-vertex right trapezoids for $n=2$) and $C^\infty$ strictly convex approximations have non-concave $\alpha \mapsto \lambda_2(\Omega;\alpha)$ on $(0,\infty)$, with exact universal 1D asymptotic $(n-1)^2(\pi^2+21)/(6\pi^4) > 0$ | Preprint on `main` | 未形式化 (Not formalized in Lean 4); 100% purely analytic proof + Python/SymPy/FEM audit [`verify_laugesen_conj_c.py`](papers/laugesen-robin-concavity-disproof/verify_laugesen_conj_c.py) | 🐦‍🔥 **O** |
 | [Asymptotic Tang–Zhang Conjecture at $\lambda = 1$](papers/tang-zhang-lambda1-asymptotic/) | 🟡 Provisional first purely analytic, zero-computer-aid asymptotic proof ($n \ge N_0$) of the Tang–Zhang Conjecture at the strongest endpoint $\lambda = 1$ (and hence all $\lambda \ge 1$, closing $\lambda \in [1, 2)$ asymptotically, implying Sendov's Conjecture, and establishing Tao's weak-majorization conjecture for $n \ge N_0$); finite degrees $6 \le n < N_0$ remain open for $\lambda \in [1, 2)$ | Preprint on `main` | 未形式化 (Not formalized in Lean 4); 100% purely analytic proof + Python/SymPy audit [`verify_tang_zhang_lambda1.py`](papers/tang-zhang-lambda1-asymptotic/verify_tang_zhang_lambda1.py) (7/7 PASS) | 🐦‍🔥 **O** |
 | [Asymptotic Borcea $p=1$ mean deviation conjecture](papers/borcea-p1-asymptotic-mean-deviation/) | Provisional first explicit asymptotic proof ($n \ge 10^{3500}$) of Borcea's $p=1$ mean deviation conjecture (and hence all $1 \le p \le \infty$, tightening explicit Sendov from $10^{200000}$ to $10^{3500}$); finite range $4 \le n < 10^{3500}$ remains open | [Lean v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/borcea-p1-asymptotic-mean-deviation-lean-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/borcea-p1-asymptotic-mean-deviation-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/borcea-p1-asymptotic-mean-deviation-lean.yml) — [Lean 4.33.1 end-to-end verified v1.0.0 (9 library modules / 11 `.lean` files, 7,710 lines, 357 theorems, 68 axiom-audited, 0 `sorry`, 12/12 build jobs: concrete polynomial/derivative/`F(t)`/E7 bridge, exact algebraic Gauss–Lucas & Walsh two-circle majority-disk confinement, Lemma 2.1(a–e), Thm 52, Thm 41/16c/27/49 local stability, Thm 53/54 Case 1a-B/Case 2, 12-strip & 4-regime assembly)](papers/borcea-p1-asymptotic-mean-deviation/lean/README.md) + analytic proof & C99 IEEE-754 `FE_UPWARD` replay (`verify/verify_all.sh`) | 🐦‍🔥 **O** |

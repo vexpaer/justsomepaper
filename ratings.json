@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "256 graded entries; 8 Pending. 264 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
+  "assessment_note": "257 graded entries; 8 Pending. 265 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 18,
+    "O": 19,
     "E": 4,
     "A": 20,
     "P": 150,
@@ -27,6 +27,25 @@
     "Pending": 8
   },
   "projects": {
+    "papers/lotoreichik-robin-halfspace-dichotomy": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 92,
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 25,
+        "importance": 18,
+        "reach": 15,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Provisional first complete resolution of AIM Open Problem 1.4 (V. Lotoreichik, http://aimpl.org/shapesurface/1/) establishing a sharp dimensional dichotomy at d = 3 vs d >= 4 for attractive Robin Laplacians on locally perturbed half-spaces. Proves sigma_ess(H_alpha^Omega) = [-alpha^2, infinity) for all d >= 2; proves universal existence of discrete eigenvalues below -alpha^2 in d = 2, 3 for arbitrary nontrivial locally perturbed Lipschitz half-spaces (allowing overhangs, cavities, and interior/attached obstacles, without graph or smoothness hypotheses) via an exact Gauss-Green (1 + nu_d) divergence identity and distributional tangential-gradient rigidity; and disproves universal existence in every dimension d >= 4 via volume-preserving boundary flattening, transverse psi_0^perp coercivity, and the (d-1)-dimensional Hardy inequality, obtaining the explicit sufficient condition ||nabla' f||_inf <= 1/10 and 2|alpha|R||nabla' f||_inf/(d-3) <= 1/6 => sigma_disc = empty, together with a strictly positive critical coupling phase transition beta_c(d,f) > 0. Prior planar smooth existence (Exner-Minakov 2014), strong-coupling curvature asymptotics (Exner-Minakov-Parnovski 2014; Pankrashkin-Popoff 2015), and partial graph-only d=2,3 triage note on UnsolvedMath are credited. Not Lean-formalized; independently audited by SymPy and axisymmetric Q1 FEM across d = 2, 3, 4, 5 (verify_lotoreichik_14.py).",
+      "total": 92,
+      "gate_checks": {
+        "E": true,
+        "O": true
+      }
+    },
     "papers/laugesen-robin-concavity-disproof": {
       "grade": "O",
       "assessment": "provisional",

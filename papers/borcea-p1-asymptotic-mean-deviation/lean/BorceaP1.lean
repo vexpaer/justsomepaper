@@ -5391,6 +5391,7 @@ theorem complex_log_one_sub_cubic {w : ℂ} (hw : ‖w‖ < 1) :
     have hne1 : 1 - ‖w‖ ≠ 0 := by linarith
     field_simp [hne1]
     norm_num
+    ring
   exact hle.trans_eq hint_rhs
 
 /-- Full Lemma `lem:small-proj` (part 3) and rescaled cubic exponential expansion:

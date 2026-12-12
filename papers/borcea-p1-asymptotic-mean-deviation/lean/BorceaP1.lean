@@ -11241,4 +11241,516 @@ end MalamudPereira
 #print axioms malamud_pereira_l1_majorization
 #print axioms median_norm_le_one
 
+/-! ### Section 2: Geometric Median Existence and Unconditional Lemma 2.1(b) Walsh Homotopy Bound
+
+    Closes the existence of a global geometric median `b ∈ ℂ` by coercivity/compactness,
+    and closes the full unconditional Walsh separated-root bound `r₁ ≤ (n + 1) / 2`
+    via a homotopy connectedness + compactness argument without Rouché or contour integration. -/
+
+section WalshHomotopyAndMedian
+
+/-- Every finite multiset of complex numbers admits a global geometric median `b ∈ ℂ`
+    minimizing `w ↦ ∑ j ∈ S, ‖z j - w‖`. -/
+theorem exists_geometric_median {ι : Type*} (S : Finset ι) (z : ι → ℂ) :
+    ∃ b : ℂ, ∀ w : ℂ, (∑ j ∈ S, ‖z j - b‖) ≤ ∑ j ∈ S, ‖z j - w‖ := by
+  by_cases hS : S.Nonempty
+  · let f : ℂ → ℝ := fun w => ∑ j ∈ S, ‖z j - w‖
+    have hf_cont : Continuous f :=
+      continuous_finset_sum S fun j _ => (continuous_const.sub continuous_id).norm
+    have hf0_nn : 0 ≤ f 0 := Finset.sum_nonneg fun _ _ => norm_nonneg _
+    let R : ℝ := 2 * f 0
+    have hR0 : 0 ≤ R := by dsimp [R]; linarith
+    have hcomp : IsCompact (Metric.closedBall (0 : ℂ) R) := isCompact_closedBall 0 R
+    have hne : (Metric.closedBall (0 : ℂ) R).Nonempty := ⟨0, Metric.mem_closedBall_self hR0⟩
+    obtain ⟨b, _, hb_min⟩ := hcomp.exists_isMinOn hne hf_cont.continuousOn
+    refine ⟨b, fun w => ?_⟩
+    by_cases hw : ‖w‖ ≤ R
+    · exact hb_min (by simpa [Metric.mem_closedBall, dist_zero_right] using hw)
+    · push Not at hw
+      have hfb0 : f b ≤ f 0 := hb_min (Metric.mem_closedBall_self hR0)
+      have htri : ∀ j ∈ S, ‖w‖ - ‖z j‖ ≤ ‖z j - w‖ := fun j _ => by
+        have h1 : ‖w‖ ≤ ‖w - z j‖ + ‖z j‖ := by
+          calc ‖w‖ = ‖(w - z j) + z j‖ := by abel_nf
+            _ ≤ ‖w - z j‖ + ‖z j‖ := norm_add_le _ _
+        rw [norm_sub_rev] at h1
+        linarith
+      have hsum : (S.card : ℝ) * ‖w‖ - f 0 ≤ f w := by
+        have h1 := Finset.sum_le_sum htri
+        rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul] at h1
+        have hf0_eq : ∑ j ∈ S, ‖z j‖ = f 0 := by
+          dsimp [f]
+          exact Finset.sum_congr rfl fun j _ => by simp
+        linarith
+      have hcard : (1 : ℝ) ≤ (S.card : ℝ) := by
+        exact_mod_cast Finset.one_le_card.mpr hS
+      have hmul : ‖w‖ ≤ (S.card : ℝ) * ‖w‖ := le_mul_of_one_le_left (norm_nonneg w) hcard
+      dsimp [R] at hw
+      linarith
+  · rw [Finset.not_nonempty_iff_eq_empty] at hS
+    subst hS
+    exact ⟨0, fun _ => by simp⟩
+
+/-- Every monic complex polynomial of degree `m` factors into `m` linear factors. -/
+private theorem exists_monic_prod_of_natDegree :
+    ∀ (m : ℕ) (q : Polynomial ℂ), q.Monic → q.natDegree = m →
+      ∃ ζ : Fin m → ℂ, q = ∏ k : Fin m, (Polynomial.X - Polynomial.C (ζ k))
+  | 0, q, hmon, hdeg => by
+    refine ⟨Fin.elim0, ?_⟩
+    rw [Finset.prod_empty]
+    have hc : q.coeff 0 = 1 := by
+      rw [← hdeg, ← Polynomial.coeff_natDegree, hmon.leadingCoeff]
+    rw [Polynomial.eq_C_of_natDegree_eq_zero hdeg, hc, map_one]
+  | m + 1, q, hmon, hdeg => by
+    have hdeg_ne : q.degree ≠ 0 := by
+      rw [Polynomial.degree_eq_natDegree hmon.ne_zero, hdeg]
+      exact fun h => Nat.succ_ne_zero m (WithBot.coe_inj.mp h)
+    obtain ⟨r, hr⟩ := IsAlgClosed.exists_root q hdeg_ne
+    obtain ⟨q', hq'⟩ := Polynomial.dvd_iff_isRoot.mpr hr
+    have hX : (Polynomial.X - Polynomial.C r).Monic := Polynomial.monic_X_sub_C r
+    have hq'_ne : q' ≠ 0 := by
+      intro h0
+      rw [h0, mul_zero] at hq'
+      exact hmon.ne_zero hq'
+    have hq'_mon : q'.Monic := by
+      have hlc := congrArg Polynomial.leadingCoeff hq'
+      rw [hmon.leadingCoeff, Polynomial.leadingCoeff_mul, hX.leadingCoeff, one_mul] at hlc
+      exact hlc.symm
+    have hq'_deg : q'.natDegree = m := by
+      have hnd := congrArg Polynomial.natDegree hq'
+      rw [hdeg, Polynomial.natDegree_mul hX.ne_zero hq'_ne, Polynomial.natDegree_X_sub_C] at hnd
+      omega
+    obtain ⟨ζ', hζ'⟩ := exists_monic_prod_of_natDegree m q' hq'_mon hq'_deg
+    refine ⟨Fin.cons r ζ', ?_⟩
+    rw [Fin.prod_univ_succ, hq', hζ']
+    simp only [Fin.cons_zero, Fin.cons_succ]
+
+private lemma natDegree_prod_X_sub_C {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → ℂ) :
+    (∏ j ∈ s, (Polynomial.X - Polynomial.C (f j))).natDegree = s.card := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    have hmon : (∏ j ∈ s, (Polynomial.X - Polynomial.C (f j))).Monic :=
+      Polynomial.monic_prod_of_monic s _ fun j _ => Polynomial.monic_X_sub_C (f j)
+    rw [Finset.prod_insert ha,
+      Polynomial.natDegree_mul (Polynomial.monic_X_sub_C (f a)).ne_zero hmon.ne_zero,
+      Polynomial.natDegree_X_sub_C, ih]
+    simp [ha]
+    omega
+
+private lemma continuous_coeff_X_sub_C {α : Type*} [TopologicalSpace α]
+    (g : α → ℂ) (hg : Continuous g) (k : ℕ) :
+    Continuous (fun x => (Polynomial.X - Polynomial.C (g x)).coeff k) := by
+  cases k with
+  | zero => simpa using hg.neg
+  | succ k =>
+    cases k with
+    | zero => simpa using (continuous_const : Continuous (fun _ : α => (1 : ℂ)))
+    | succ k => simpa using (continuous_const : Continuous (fun _ : α => (0 : ℂ)))
+
+private lemma continuous_coeff_mul {α : Type*} [TopologicalSpace α]
+    (p q : α → Polynomial ℂ)
+    (hp : ∀ k : ℕ, Continuous (fun x => (p x).coeff k))
+    (hq : ∀ k : ℕ, Continuous (fun x => (q x).coeff k)) (k : ℕ) :
+    Continuous (fun x => (p x * q x).coeff k) := by
+  simp_rw [Polynomial.coeff_mul]
+  exact continuous_finset_sum _ fun ab _ => (hp ab.1).mul (hq ab.2)
+
+private lemma continuous_coeff_prod {α ι : Type*} [TopologicalSpace α] [DecidableEq ι]
+    (s : Finset ι) (f : ι → α → Polynomial ℂ)
+    (hf : ∀ i ∈ s, ∀ k : ℕ, Continuous (fun x => (f i x).coeff k)) :
+    ∀ k : ℕ, Continuous (fun x => (∏ i ∈ s, f i x).coeff k) := by
+  induction s using Finset.induction_on with
+  | empty =>
+    intro k
+    simpa using (continuous_const : Continuous (fun _ : α => (1 : Polynomial ℂ).coeff k))
+  | @insert a s ha ih =>
+    intro k
+    have hprod : ∀ x, (∏ i ∈ insert a s, f i x) = f a x * ∏ i ∈ s, f i x :=
+      fun x => Finset.prod_insert ha
+    simp_rw [hprod]
+    exact continuous_coeff_mul (f a) (fun x => ∏ i ∈ s, f i x)
+      (hf a (Finset.mem_insert_self a s))
+      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi)) k
+
+/-- **Walsh Two-Disk Critical Point Existence**:
+    If `a` is separated from `m ≥ 1` roots `z₁, …, zₘ ∈ closedBall b R` by
+    `(m + 2) * R < m * ‖a - b‖`, then `(X - a) ∏ (X - z_j)` has a critical point `ζ`
+    inside the Walsh disk `‖(m + 1) * ζ - m * a - b‖ ≤ R`. -/
+theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
+    (a b : ℂ) (z : Fin m → ℂ) (R : ℝ)
+    (hR : 0 ≤ R) (hz : ∀ j : Fin m, ‖z j - b‖ ≤ R)
+    (hsep : ((m : ℝ) + 2) * R < (m : ℝ) * ‖a - b‖) :
+    ∃ ζ : ℂ,
+      ((Polynomial.X - Polynomial.C a) *
+        ∏ j : Fin m, (Polynomial.X - Polynomial.C (z j))).derivative.eval ζ = 0 ∧
+      ‖((m : ℂ) + 1) * ζ - (m : ℂ) * a - b‖ ≤ R := by
+  have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have hm1_pos : (0 : ℝ) < (m : ℝ) + 1 := by linarith
+  have hm1_ne : ((m : ℂ) + 1) ≠ 0 := by exact_mod_cast ne_of_gt hm1_pos
+  have ha_out : R < ‖a - b‖ := by nlinarith
+  let I : Set ℝ := Set.Icc (0 : ℝ) 1
+  let D₁ : Set ℂ := Metric.closedBall b R
+  let ζ₀ : ℂ := ((m : ℂ) * a + b) / ((m : ℂ) + 1)
+  let D₂ : Set ℂ := Metric.closedBall ζ₀ (R / ((m : ℝ) + 1))
+  have hD₂_iff : ∀ w : ℂ, w ∈ D₂ ↔ ‖((m : ℂ) + 1) * w - (m : ℂ) * a - b‖ ≤ R := by
+    intro w
+    rw [Metric.mem_closedBall, dist_eq_norm]
+    have hsub : w - ζ₀ = (((m : ℂ) + 1) * w - (m : ℂ) * a - b) / ((m : ℂ) + 1) := by
+      dsimp [ζ₀]
+      field_simp [hm1_ne]
+      ring
+    rw [hsub, norm_div]
+    have hnorm_m1 : ‖((m : ℂ) + 1)‖ = (m : ℝ) + 1 := by
+      have : ((m : ℂ) + 1) = (((m : ℝ) + 1 : ℝ) : ℂ) := by push_cast; rfl
+      rw [this, Complex.norm_real, Real.norm_of_nonneg hm1_pos.le]
+    rw [hnorm_m1, div_le_div_iff_of_pos_right hm1_pos]
+  have hD_disj : ∀ w : ℂ, w ∈ D₁ → w ∈ D₂ → False := by
+    intro w hw1 hw2
+    rw [Metric.mem_closedBall, dist_eq_norm] at hw1 hw2
+    have hdiff : ζ₀ - b = ((m : ℂ) * (a - b)) / ((m : ℂ) + 1) := by
+      dsimp [ζ₀]
+      field_simp [hm1_ne]
+      ring
+    have hnorm_diff : ‖ζ₀ - b‖ = (m : ℝ) * ‖a - b‖ / ((m : ℝ) + 1) := by
+      rw [hdiff, norm_div, norm_mul, Complex.norm_natCast]
+      have : ((m : ℂ) + 1) = (((m : ℝ) + 1 : ℝ) : ℂ) := by push_cast; rfl
+      rw [this, Complex.norm_real, Real.norm_of_nonneg hm1_pos.le]
+    have htri : ‖ζ₀ - b‖ ≤ ‖w - ζ₀‖ + ‖w - b‖ := by
+      calc ‖ζ₀ - b‖ = ‖(ζ₀ - w) + (w - b)‖ := by abel_nf
+        _ ≤ ‖ζ₀ - w‖ + ‖w - b‖ := norm_add_le _ _
+        _ = ‖w - ζ₀‖ + ‖w - b‖ := by rw [norm_sub_rev]
+    have hle : (m : ℝ) * ‖a - b‖ / ((m : ℝ) + 1) ≤ R / ((m : ℝ) + 1) + R := by linarith
+    have hle' : (m : ℝ) * ‖a - b‖ ≤ ((m : ℝ) + 2) * R := by
+      have hmul := mul_le_mul_of_nonneg_right hle hm1_pos.le
+      have hL : (m : ℝ) * ‖a - b‖ / ((m : ℝ) + 1) * ((m : ℝ) + 1) = (m : ℝ) * ‖a - b‖ :=
+        div_mul_cancel₀ _ (ne_of_gt hm1_pos)
+      have hR' : (R / ((m : ℝ) + 1) + R) * ((m : ℝ) + 1) = ((m : ℝ) + 2) * R := by
+        field_simp [ne_of_gt hm1_pos]
+        ring
+      linarith
+    linarith
+  -- Homotopy contracting the `m` cluster roots to `b`
+  let zt : ℝ → Fin m → ℂ := fun t j => b + (t : ℂ) * (z j - b)
+  let Pt : ℝ → Polynomial ℂ := fun t =>
+    (Polynomial.X - Polynomial.C a) * ∏ j : Fin m, (Polynomial.X - Polynomial.C (zt t j))
+  let Qt : ℝ → Polynomial ℂ := fun t =>
+    Polynomial.C (((m : ℂ) + 1)⁻¹) * (Pt t).derivative
+  have hzt_ball : ∀ t ∈ I, ∀ j : Fin m, ‖zt t j - b‖ ≤ R := by
+    intro t ht j
+    dsimp [zt]
+    rw [add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.1]
+    calc t * ‖z j - b‖ ≤ 1 * R := mul_le_mul ht.2 (hz j) (norm_nonneg _) zero_le_one
+      _ = R := one_mul R
+  have hPt_mon : ∀ t : ℝ, (Pt t).Monic := fun t =>
+    (Polynomial.monic_X_sub_C a).mul
+      (Polynomial.monic_prod_of_monic Finset.univ _ fun j _ => Polynomial.monic_X_sub_C (zt t j))
+  have hPt_deg : ∀ t : ℝ, (Pt t).natDegree = m + 1 := fun t => by
+    have hprod_mon : (∏ j : Fin m, (Polynomial.X - Polynomial.C (zt t j))).Monic :=
+      Polynomial.monic_prod_of_monic Finset.univ _ fun j _ => Polynomial.monic_X_sub_C (zt t j)
+    dsimp [Pt]
+    rw [Polynomial.natDegree_mul (Polynomial.monic_X_sub_C a).ne_zero hprod_mon.ne_zero,
+      Polynomial.natDegree_X_sub_C, natDegree_prod_X_sub_C, Fintype.card_fin]
+    omega
+  have hPt_deriv_deg : ∀ t : ℝ, (Pt t).derivative.natDegree = m := fun t => by
+    apply le_antisymm
+    · refine Polynomial.natDegree_le_of_coeff_eq_zero fun k hk => ?_
+      rw [Polynomial.coeff_derivative]
+      have hlt : (Pt t).natDegree < k + 1 := by rw [hPt_deg t]; omega
+      rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt, zero_mul]
+    · refine Polynomial.le_natDegree_of_ne_zero ?_
+      rw [Polynomial.coeff_derivative, ← hPt_deg t, Polynomial.coeff_natDegree,
+        (hPt_mon t).leadingCoeff, one_mul]
+      push_cast
+      exact hm1_ne
+  have hQt_deg : ∀ t : ℝ, (Qt t).natDegree = m := fun t => by
+    apply le_antisymm
+    · refine Polynomial.natDegree_le_of_coeff_eq_zero fun k hk => ?_
+      dsimp [Qt]
+      rw [Polynomial.coeff_C_mul]
+      have hlt : (Pt t).derivative.natDegree < k := by rw [hPt_deriv_deg t]; omega
+      rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt, mul_zero]
+    · refine Polynomial.le_natDegree_of_ne_zero ?_
+      dsimp [Qt]
+      rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative, ← hPt_deg t,
+        Polynomial.coeff_natDegree, (hPt_mon t).leadingCoeff, one_mul]
+      push_cast
+      rw [inv_mul_cancel₀ hm1_ne]
+      exact one_ne_zero
+  have hQt_mon : ∀ t : ℝ, (Qt t).Monic := fun t => by
+    change (Qt t).coeff (Qt t).natDegree = 1
+    rw [hQt_deg t]
+    dsimp [Qt]
+    rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative, ← hPt_deg t,
+      Polynomial.coeff_natDegree, (hPt_mon t).leadingCoeff, one_mul]
+    push_cast
+    exact inv_mul_cancel₀ hm1_ne
+  have hQt_eval_zero : ∀ t w, (Qt t).eval w = 0 ↔ (Pt t).derivative.eval w = 0 := by
+    intro t w
+    dsimp [Qt]
+    rw [Polynomial.eval_mul, Polynomial.eval_C, mul_eq_zero]
+    exact ⟨fun h => h.resolve_left (inv_ne_zero hm1_ne), fun h => Or.inr h⟩
+  -- Every critical point of `Pt t` (`t ∈ [0, 1]`) lies in `D₁ ∪ D₂`
+  have hcover_root : ∀ t ∈ I, ∀ w : ℂ, (Pt t).derivative.eval w = 0 → w ∈ D₁ ∨ w ∈ D₂ := by
+    intro t ht w hw
+    by_cases hw1 : w ∈ D₁
+    · exact Or.inl hw1
+    · right
+      rw [Metric.mem_closedBall, dist_eq_norm] at hw1
+      push Not at hw1
+      have hne_z : ∀ j : Fin m, w ≠ zt t j := by
+        intro j hEq
+        have := hzt_ball t ht j
+        rw [← hEq] at this
+        linarith
+      have hderiv_eval : (Pt t).derivative.eval w =
+          (∏ j : Fin m, (w - zt t j)) +
+          (w - a) * ∑ i : Fin m, ∏ j ∈ Finset.univ.erase i, (w - zt t j) := by
+        dsimp [Pt]
+        rw [Polynomial.derivative_mul, Polynomial.eval_add, Polynomial.eval_mul,
+          Polynomial.eval_mul, Polynomial.derivative_X_sub_C, Polynomial.eval_one, one_mul,
+          Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C,
+          eval_root_product, eval_derivative_root_product]
+      have hne_a : w ≠ a := by
+        intro hEq
+        rw [hEq] at hw hderiv_eval
+        rw [sub_self, zero_mul, add_zero] at hderiv_eval
+        rw [hderiv_eval, Finset.prod_eq_zero_iff] at hw
+        obtain ⟨j, _, hj⟩ := hw
+        have hEqj : a = zt t j := sub_eq_zero.mp hj
+        have hle := hzt_ball t ht j
+        rw [← hEqj] at hle
+        linarith
+      let q : Fin m → ℂ := fun j => (w - zt t j)⁻¹
+      have hq_disk : ∀ j ∈ (Finset.univ : Finset (Fin m)), ‖1 - (w - b) * q j‖ ≤ R * ‖q j‖ := by
+        intro j _
+        have hne : w - zt t j ≠ 0 := sub_ne_zero.mpr (hne_z j)
+        have hid : (1 : ℂ) - (w - b) * q j = (b - zt t j) * q j := by
+          dsimp [q]
+          field_simp [hne]
+          ring
+        rw [hid, norm_mul, norm_sub_rev]
+        exact mul_le_mul_of_nonneg_right (hzt_ball t ht j) (norm_nonneg _)
+      have hΠ_ne : (∏ j : Fin m, (w - zt t j)) ≠ 0 :=
+        Finset.prod_ne_zero_iff.mpr fun j _ => sub_ne_zero.mpr (hne_z j)
+      have hcrit_eq : ∑ j : Fin m, q j = -1 / (w - a) := by
+        have hterm : ∀ i : Fin m,
+            (∏ j ∈ Finset.univ.erase i, (w - zt t j)) =
+              (∏ j : Fin m, (w - zt t j)) * q i := by
+          intro i
+          have hmul := Finset.mul_prod_erase Finset.univ (fun j => w - zt t j) (Finset.mem_univ i)
+          have hne : w - zt t i ≠ 0 := sub_ne_zero.mpr (hne_z i)
+          dsimp [q]
+          rw [← hmul]
+          field_simp [hne]
+        simp_rw [hterm, ← Finset.mul_sum] at hderiv_eval
+        have hfac : (∏ j : Fin m, (w - zt t j)) * (1 + (w - a) * ∑ i : Fin m, q i) = 0 := by
+          linear_combination hw - hderiv_eval
+        have h0 : 1 + (w - a) * ∑ i : Fin m, q i = 0 :=
+          (mul_eq_zero.mp hfac).resolve_left hΠ_ne
+        have hwa : w - a ≠ 0 := sub_ne_zero.mpr hne_a
+        field_simp [hwa]
+        linear_combination h0
+      have hS_ne : (Finset.univ : Finset (Fin m)).Nonempty := by
+        exact ⟨⟨0, hm⟩, Finset.mem_univ _⟩
+      have hwalsh := walsh_disk_inclusion Finset.univ q a b w R hS_ne hR hw1 hne_a hq_disk hcrit_eq
+      rw [Finset.card_univ, Fintype.card_fin] at hwalsh
+      exact (hD₂_iff w).mpr hwalsh
+  -- Continuity of polynomial coefficients and derivative evaluation
+  have hPt_cont : ∀ k : ℕ, Continuous (fun t : ℝ => (Pt t).coeff k) := fun k => by
+    dsimp [Pt]
+    refine continuous_coeff_mul (fun _ => Polynomial.X - Polynomial.C a)
+      (fun t => ∏ j : Fin m, (Polynomial.X - Polynomial.C (zt t j)))
+      (continuous_coeff_X_sub_C (fun _ => a) continuous_const)
+      (continuous_coeff_prod Finset.univ
+        (fun j t => Polynomial.X - Polynomial.C (zt t j))
+        (fun j _ => continuous_coeff_X_sub_C (fun t => zt t j)
+          (continuous_const.add (Complex.continuous_ofReal.mul continuous_const)))) k
+  have hQt_cont : ∀ k : ℕ, Continuous (fun t : ℝ => (Qt t).coeff k) := fun k => by
+    dsimp [Qt]
+    simp_rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative]
+    exact continuous_const.mul ((hPt_cont (k + 1)).mul continuous_const)
+  have hroot_cont : ∀ k : ℕ,
+      Continuous (fun ζ : Fin m → ℂ =>
+        (∏ j : Fin m, (Polynomial.X - Polynomial.C (ζ j))).coeff k) :=
+    continuous_coeff_prod Finset.univ
+      (fun j ζ => Polynomial.X - Polynomial.C (ζ j))
+      (fun j _ => continuous_coeff_X_sub_C (fun ζ => ζ j) (continuous_apply j))
+  have hcont_eval : Continuous (fun p : ℝ × ℂ => (Pt p.1).derivative.eval p.2) := by
+    have heval : ∀ p : ℝ × ℂ,
+        (Pt p.1).derivative.eval p.2 =
+          ∑ k ∈ Finset.range (m + 1), (Pt p.1).derivative.coeff k * p.2 ^ k := fun p =>
+      Polynomial.eval_eq_sum_range' (lt_of_eq_of_lt (hPt_deriv_deg p.1) (Nat.lt_succ_self m))
+    simp_rw [heval, Polynomial.coeff_derivative]
+    exact continuous_finset_sum _ fun k _ =>
+      (((hPt_cont (k + 1)).comp continuous_fst).mul continuous_const).mul (continuous_snd.pow k)
+  -- Partition `I = [0, 1]` into two disjoint closed sets `S_in` and `S_out`
+  let S_in : Set ℝ := {t ∈ I | ∃ w ∈ D₂, (Pt t).derivative.eval w = 0}
+  let S_out : Set ℝ := {t ∈ I | ∀ w : ℂ, (Pt t).derivative.eval w = 0 → w ∈ D₁}
+  have hS_in_closed : IsClosed S_in := by
+    let K_in : Set (ℝ × ℂ) :=
+      (I ×ˢ D₂) ∩ {p : ℝ × ℂ | (Pt p.1).derivative.eval p.2 = 0}
+    have hK_closed : IsClosed K_in :=
+      (isClosed_Icc.prod Metric.isClosed_closedBall).inter (isClosed_eq hcont_eval continuous_const)
+    have hK_comp : IsCompact K_in :=
+      (isCompact_Icc.prod (isCompact_closedBall _ _)).of_isClosed_subset hK_closed
+        Set.inter_subset_left
+    have hEq : S_in = Prod.fst '' K_in := by
+      ext t
+      constructor
+      · rintro ⟨ht, w, hw2, hzero⟩
+        exact ⟨(t, w), ⟨⟨ht, hw2⟩, hzero⟩, rfl⟩
+      · rintro ⟨⟨t', w⟩, ⟨⟨ht', hw2⟩, hzero⟩, rfl⟩
+        exact ⟨ht', w, hw2, hzero⟩
+    rw [hEq]
+    exact (hK_comp.image continuous_fst).isClosed
+  have hS_out_closed : IsClosed S_out := by
+    let K_out : Set (ℝ × (Fin m → ℂ)) :=
+      (I ×ˢ (Set.univ.pi fun _ : Fin m => D₁)) ∩
+        ⋂ d : Fin m, {p : ℝ × (Fin m → ℂ) |
+          (Qt p.1).coeff d = (∏ j : Fin m, (Polynomial.X - Polynomial.C (p.2 j))).coeff d}
+    have hK_closed : IsClosed K_out :=
+      (isClosed_Icc.prod (isClosed_set_pi fun _ _ => Metric.isClosed_closedBall)).inter
+        (isClosed_iInter fun d =>
+          isClosed_eq ((hQt_cont d).comp continuous_fst) ((hroot_cont d).comp continuous_snd))
+    have hK_comp : IsCompact K_out :=
+      (isCompact_Icc.prod (isCompact_univ_pi fun _ => isCompact_closedBall _ _)).of_isClosed_subset
+        hK_closed Set.inter_subset_left
+    have hEq : S_out = Prod.fst '' K_out := by
+      ext t
+      constructor
+      · rintro ⟨ht, hall⟩
+        obtain ⟨ζ, hζ⟩ := exists_monic_prod_of_natDegree m (Qt t) (hQt_mon t) (hQt_deg t)
+        refine ⟨(t, ζ), ⟨⟨ht, fun j _ => ?_⟩, ?_⟩, rfl⟩
+        · apply hall (ζ j)
+          rw [← hQt_eval_zero, hζ, eval_root_product]
+          exact Finset.prod_eq_zero (Finset.mem_univ j) (sub_self _)
+        · rw [Set.mem_iInter]
+          intro d
+          exact congrArg (fun p : Polynomial ℂ => p.coeff d) hζ
+      · rintro ⟨⟨t', ζ⟩, ⟨⟨ht', hζ1⟩, hcoeff⟩, rfl⟩
+        refine ⟨ht', fun w hw => ?_⟩
+        let Rpoly : Polynomial ℂ := ∏ j : Fin m, (Polynomial.X - Polynomial.C (ζ j))
+        have hR_mon : Rpoly.Monic :=
+          Polynomial.monic_prod_of_monic Finset.univ _ fun j _ => Polynomial.monic_X_sub_C (ζ j)
+        have hR_deg : Rpoly.natDegree = m := by
+          dsimp [Rpoly]
+          rw [natDegree_prod_X_sub_C, Fintype.card_fin]
+        have hpoly_eq : Qt t' = Rpoly := by
+          ext k
+          by_cases hk : k < m
+          · exact (Set.mem_iInter.mp hcoeff ⟨k, hk⟩)
+          · by_cases hkm : k = m
+            · subst hkm
+              calc (Qt t').coeff m = (Qt t').coeff (Qt t').natDegree := by rw [hQt_deg t']
+                _ = 1 := (hQt_mon t').leadingCoeff
+                _ = Rpoly.coeff Rpoly.natDegree := hR_mon.leadingCoeff.symm
+                _ = Rpoly.coeff m := by rw [hR_deg]
+            · have hgt : m < k := by omega
+              rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hQt_deg t']; exact hgt),
+                Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hR_deg]; exact hgt)]
+        have hReval : Rpoly.eval w = 0 := by
+          rw [← hpoly_eq, hQt_eval_zero]
+          exact hw
+        rw [show Rpoly.eval w = ∏ j : Fin m, (w - ζ j) from eval_root_product _ _ _,
+          Finset.prod_eq_zero_iff] at hReval
+        obtain ⟨j, _, hj⟩ := hReval
+        rw [sub_eq_zero.mp hj]
+        exact hζ1 j (Set.mem_univ j)
+    rw [hEq]
+    exact (hK_comp.image continuous_fst).isClosed
+  -- `0 ∈ S_in` since `ζ₀ ∈ D₂` is a critical point of `Pt 0 = (X - a)(X - b)^m`
+  have h0_in : (0 : ℝ) ∈ S_in := by
+    refine ⟨⟨le_refl 0, zero_le_one⟩, ζ₀, Metric.mem_closedBall_self (by positivity), ?_⟩
+    have hP0 : Pt 0 = (Polynomial.X - Polynomial.C a) * (Polynomial.X - Polynomial.C b) ^ m := by
+      dsimp [Pt, zt]
+      simp [Finset.prod_const]
+    rw [hP0, Polynomial.derivative_mul, Polynomial.derivative_X_sub_C, one_mul,
+      Polynomial.derivative_pow, Polynomial.derivative_X_sub_C, mul_one,
+      Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_mul, Polynomial.eval_mul,
+      Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X,
+      Polynomial.eval_C]
+    have hpow : (ζ₀ - b) ^ m = (ζ₀ - b) ^ (m - 1) * (ζ₀ - b) := by
+      conv_lhs => rw [← Nat.sub_add_cancel (Nat.succ_le_of_lt hm), pow_succ]
+    rw [hpow]
+    have hlin : (ζ₀ - b) + (ζ₀ - a) * (m : ℂ) = 0 := by
+      dsimp [ζ₀]
+      field_simp [hm1_ne]
+      ring
+    linear_combination (ζ₀ - b) ^ (m - 1) * hlin
+  -- Connectedness of `I = [0, 1]` forces `1 ∈ S_in`
+  have h1_in : (1 : ℝ) ∈ S_in := by
+    by_contra h1_not
+    have hconn : IsPreconnected I := (isConnected_Icc (zero_le_one : (0 : ℝ) ≤ 1)).isPreconnected
+    have hdisj : ∀ t, t ∈ S_in → t ∈ S_out → False := fun t hin hout => by
+      obtain ⟨_, w, hw2, hzero⟩ := hin
+      exact hD_disj w (hout.2 w hzero) hw2
+    have hsub_compl : I ⊆ S_inᶜ ∪ S_outᶜ := by
+      intro t _
+      by_cases ht : t ∈ S_in
+      · exact Or.inr (fun hout => hdisj t ht hout)
+      · exact Or.inl ht
+    have hne1 : (I ∩ S_inᶜ).Nonempty := ⟨1, ⟨zero_le_one, le_refl 1⟩, h1_not⟩
+    have hne2 : (I ∩ S_outᶜ).Nonempty :=
+      ⟨0, ⟨le_refl 0, zero_le_one⟩, fun h0_out => hdisj 0 h0_in h0_out⟩
+    obtain ⟨t, htI, ht_not_in, ht_not_out⟩ :=
+      hconn S_inᶜ S_outᶜ hS_in_closed.isOpen_compl hS_out_closed.isOpen_compl
+        hsub_compl hne1 hne2
+    apply ht_not_out
+    refine ⟨htI, fun w hw => ?_⟩
+    rcases hcover_root t htI w hw with hw1 | hw2
+    · exact hw1
+    · exact False.elim (ht_not_in ⟨htI, w, hw2, hw⟩)
+  obtain ⟨_, ζ, hζ2, hζ_zero⟩ := h1_in
+  have hP1 : Pt 1 =
+      (Polynomial.X - Polynomial.C a) * ∏ j : Fin m, (Polynomial.X - Polynomial.C (z j)) := by
+    dsimp [Pt, zt]
+    simp
+  rw [hP1] at hζ_zero
+  exact ⟨ζ, hζ_zero, (hD₂_iff ζ).mp hζ2⟩
+
+/-- **Section 2 Lemma 2.1(b) (Unconditional Walsh Separated-Root Bound)**:
+    If `a` and `z₁, …, zₘ` (`m ≥ 1`, degree `n = m + 1`) satisfy
+    `‖a - b‖ + ∑ ‖z_j - b‖ = n` and every critical point `ζ` of
+    `P(X) = (X - a) ∏ (X - z_j)` satisfies `‖ζ - a‖ > 1`, then `‖a - b‖ ≤ (n + 1) / 2`. -/
+theorem walsh_separated_r_bound {m : ℕ} (hm : 0 < m)
+    (a b : ℂ) (z : Fin m → ℂ)
+    (hsum : ‖a - b‖ + ∑ j : Fin m, ‖z j - b‖ = (m : ℝ) + 1)
+    (hcrit : ∀ ζ : ℂ,
+      ((Polynomial.X - Polynomial.C a) *
+        ∏ j : Fin m, (Polynomial.X - Polynomial.C (z j))).derivative.eval ζ = 0 →
+      1 < ‖ζ - a‖) :
+    ‖a - b‖ ≤ ((m : ℝ) + 2) / 2 := by
+  by_contra! hgt
+  let R : ℝ := ∑ j : Fin m, ‖z j - b‖
+  have hR : 0 ≤ R := Finset.sum_nonneg fun _ _ => norm_nonneg _
+  have hz : ∀ j : Fin m, ‖z j - b‖ ≤ R := fun j =>
+    Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_univ j)
+  have hm1_pos : (0 : ℝ) < (m : ℝ) + 1 := by positivity
+  have hsep : ((m : ℝ) + 2) * R < (m : ℝ) * ‖a - b‖ := by
+    have hReq : R = (m : ℝ) + 1 - ‖a - b‖ := by dsimp [R]; linarith
+    rw [hReq]
+    nlinarith
+  obtain ⟨ζ, hζ_zero, hζ_disk⟩ := walsh_two_disk_critical_point hm a b z R hR hz hsep
+  have hnorm_m1 : ‖((m : ℂ) + 1)‖ = (m : ℝ) + 1 := by
+    have : ((m : ℂ) + 1) = (((m : ℝ) + 1 : ℝ) : ℂ) := by push_cast; rfl
+    rw [this, Complex.norm_real, Real.norm_of_nonneg hm1_pos.le]
+  have hdist : ((m : ℝ) + 1) * ‖ζ - a‖ ≤ (m : ℝ) + 1 := by
+    have hEq : ((m : ℂ) + 1) * (ζ - a) =
+        (((m : ℂ) + 1) * ζ - (m : ℂ) * a - b) + (b - a) := by ring
+    calc ((m : ℝ) + 1) * ‖ζ - a‖
+        = ‖((m : ℂ) + 1) * (ζ - a)‖ := by rw [norm_mul, hnorm_m1]
+      _ = ‖(((m : ℂ) + 1) * ζ - (m : ℂ) * a - b) + (b - a)‖ := by rw [hEq]
+      _ ≤ ‖((m : ℂ) + 1) * ζ - (m : ℂ) * a - b‖ + ‖b - a‖ := norm_add_le _ _
+      _ = ‖((m : ℂ) + 1) * ζ - (m : ℂ) * a - b‖ + ‖a - b‖ := by rw [norm_sub_rev]
+      _ ≤ R + ‖a - b‖ := by linarith
+      _ = (m : ℝ) + 1 := by dsimp [R]; linarith
+  have hle1 : ‖ζ - a‖ ≤ 1 := by nlinarith
+  linarith [hcrit ζ hζ_zero]
+
+end WalshHomotopyAndMedian
+
+#print axioms exists_geometric_median
+#print axioms walsh_two_disk_critical_point
+#print axioms walsh_separated_r_bound
+
 end BorceaP1

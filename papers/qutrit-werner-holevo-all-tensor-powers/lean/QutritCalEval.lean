@@ -11,23 +11,116 @@ def calVec (U : U3Matrix) (p : Coord) : ℂ := U p.1 p.2
 noncomputable def calEval (T : CubicCoeffs) (U : U3Matrix) : ℂ :=
   ∑ r : Coord,∑ s : Coord,∑ t : Coord,T r s t*calVec U r*calVec U s*calVec U t
 
+private lemma sum_eps_fin3 (f : Fin 3 → Fin 3 → Fin 3 → ℂ) :
+    (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, (eps i.val j.val k.val : ℂ) * f i j k) =
+      f 0 1 2 - f 0 2 1 - f 1 0 2 + f 1 2 0 + f 2 0 1 - f 2 1 0 := by
+  simp only [Fin.sum_univ_three]
+  norm_num [eps]
+  ring
+
+private lemma sum_eps_det (U : U3Matrix) (i j k : Fin 3) :
+    (∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
+      (eps a.val b.val c.val : ℂ) * (U i a * U j b * U k c)) =
+      (eps i.val j.val k.val : ℂ) * U.det := by
+  rw [sum_eps_fin3]
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    norm_num [eps, Matrix.det_fin_three] <;> ring
+
 theorem calEval_det (U : U3Matrix) : calEval detCoeffs U=U.det := by
-  simp only [calEval,calVec,detCoeffs,Fintype.sum_prod_type,Fin.sum_univ_three,
-    ePair,eps,Matrix.det_fin_three]
-  norm_num
+  have h1 : calEval detCoeffs U =
+      (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
+        (eps i.val j.val k.val : ℂ) *
+          (∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
+            (eps a.val b.val c.val : ℂ) * (U i a * U j b * U k c))) / 6 := by
+    unfold calEval detCoeffs calVec ePair
+    simp only [Fintype.sum_prod_type, Int.cast_mul, div_eq_mul_inv, Finset.sum_mul, Finset.mul_sum]
+    calc
+      _ = ∑ i : Fin 3, ∑ a : Fin 3, ∑ j : Fin 3, ∑ b : Fin 3, ∑ k : Fin 3, ∑ c : Fin 3,
+            (eps i.val j.val k.val : ℂ) * (eps a.val b.val c.val : ℂ) *
+              (U i a * U j b * U k c) * (6 : ℂ)⁻¹ := by
+        apply Finset.sum_congr rfl; intro i _
+        apply Finset.sum_congr rfl; intro a _
+        apply Finset.sum_congr rfl; intro j _
+        apply Finset.sum_congr rfl; intro b _
+        apply Finset.sum_congr rfl; intro k _
+        apply Finset.sum_congr rfl; intro c _
+        ring
+      _ = ∑ i : Fin 3, ∑ a : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
+            (eps i.val j.val k.val : ℂ) * (eps a.val b.val c.val : ℂ) *
+              (U i a * U j b * U k c) * (6 : ℂ)⁻¹ := by
+        apply Finset.sum_congr rfl; intro i _
+        apply Finset.sum_congr rfl; intro a _
+        apply Finset.sum_congr rfl; intro j _
+        exact Finset.sum_comm
+      _ = ∑ i : Fin 3, ∑ j : Fin 3, ∑ a : Fin 3, ∑ k : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
+            (eps i.val j.val k.val : ℂ) * (eps a.val b.val c.val : ℂ) *
+              (U i a * U j b * U k c) * (6 : ℂ)⁻¹ := by
+        apply Finset.sum_congr rfl; intro i _
+        exact Finset.sum_comm
+      _ = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
+            (eps i.val j.val k.val : ℂ) * (eps a.val b.val c.val : ℂ) *
+              (U i a * U j b * U k c) * (6 : ℂ)⁻¹ := by
+        apply Finset.sum_congr rfl; intro i _
+        apply Finset.sum_congr rfl; intro j _
+        exact Finset.sum_comm
+      _ = _ := by
+        apply Finset.sum_congr rfl; intro i _
+        apply Finset.sum_congr rfl; intro j _
+        apply Finset.sum_congr rfl; intro k _
+        apply Finset.sum_congr rfl; intro a _
+        apply Finset.sum_congr rfl; intro b _
+        apply Finset.sum_congr rfl; intro c _
+        ring
+  rw [h1]
+  simp_rw [sum_eps_det]
+  rw [sum_eps_fin3]
+  norm_num [eps]
   ring
 
 noncomputable def calAdjugate (U : U3Matrix) : U3Matrix :=
   fun a i => (∑ s : Coord,∑ t : Coord,
     (ePair (i,a) s t:ℂ)*calVec U s*calVec U t)/2
 
+private lemma sum_eps_pair_fin3 (i : Fin 3) (f : Fin 3 → Fin 3 → ℂ) :
+    (∑ j : Fin 3, ∑ k : Fin 3, (eps i.val j.val k.val : ℂ) * f j k) =
+      if i = 0 then f 1 2 - f 2 1
+      else if i = 1 then f 2 0 - f 0 2
+      else f 0 1 - f 1 0 := by
+  fin_cases i <;> simp only [Fin.sum_univ_three] <;> norm_num [eps] <;> ring
+
+private lemma calAdjugate_apply_sum (U : U3Matrix) (a i : Fin 3) :
+    calAdjugate U a i =
+      (∑ j : Fin 3, ∑ k : Fin 3, (eps i.val j.val k.val : ℂ) *
+        ∑ b : Fin 3, ∑ c : Fin 3, (eps a.val b.val c.val : ℂ) * (U j b * U k c)) / 2 := by
+  unfold calAdjugate calVec ePair
+  simp only [Fintype.sum_prod_type, Int.cast_mul, div_eq_mul_inv, Finset.sum_mul, Finset.mul_sum]
+  calc
+    _ = ∑ j : Fin 3, ∑ b : Fin 3, ∑ k : Fin 3, ∑ c : Fin 3,
+          (eps i.val j.val k.val : ℂ) * (eps a.val b.val c.val : ℂ) *
+            (U j b * U k c) * (2 : ℂ)⁻¹ := by
+      apply Finset.sum_congr rfl; intro j _
+      apply Finset.sum_congr rfl; intro b _
+      apply Finset.sum_congr rfl; intro k _
+      apply Finset.sum_congr rfl; intro c _
+      ring
+    _ = ∑ j : Fin 3, ∑ k : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
+          (eps i.val j.val k.val : ℂ) * (eps a.val b.val c.val : ℂ) *
+            (U j b * U k c) * (2 : ℂ)⁻¹ := by
+      apply Finset.sum_congr rfl; intro j _
+      exact Finset.sum_comm
+    _ = _ := by
+      apply Finset.sum_congr rfl; intro j _
+      apply Finset.sum_congr rfl; intro k _
+      apply Finset.sum_congr rfl; intro b _
+      apply Finset.sum_congr rfl; intro c _
+      ring
+
 theorem calAdjugate_mul (U : U3Matrix) :
     calAdjugate U*U=U.det • (1:U3Matrix) := by
   ext a b
-  fin_cases a <;> fin_cases b <;>
-    simp only [calAdjugate,calVec,Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,
-      Matrix.one_apply,Fintype.sum_prod_type,Fin.sum_univ_three,ePair,eps,Matrix.det_fin_three] <;>
-    norm_num <;> ring
+  simp only [Matrix.mul_apply, Fin.sum_univ_three, calAdjugate_apply_sum, sum_eps_pair_fin3,
+    Matrix.smul_apply, smul_eq_mul, Matrix.one_apply, Matrix.det_fin_three]
+  fin_cases a <;> fin_cases b <;> norm_num <;> ring
 
 theorem calAdjugate_unitary (U : U3) :
     calAdjugate U=(U:U3Matrix).det • (U:U3Matrix)ᴴ := by

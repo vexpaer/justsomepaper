@@ -170,23 +170,26 @@ theorem odd_rows_stationarity (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
   have hxx : B x x w=0 := determinantTri_odd_repeat m x w
   have hyy : B y y w=0 := determinantTri_odd_repeat m y w
   have hzz : B z z w=0 := determinantTri_odd_repeat m z w
-  fin_cases i <;> fin_cases j <;>
-    norm_num [Fin.sum_univ_three,eps,h0,h1,h2]
-  all_goals first
-    | exact hxx
-    | exact hyy
-    | exact hzz
-    | exact hxy
-    | simpa only [neg_mul] using hxz
-    | exact hyz
-    | exact hyx
-    | exact hzx
-    | exact hzy
+  fin_cases i <;> fin_cases j <;> simp only [h0,h1,h2]
+  · rw [hxx]; simp [Fin.sum_univ_three,eps]
+  · rw [hxy]; simp [Fin.sum_univ_three,eps]
+  · rw [hxz]; simp [Fin.sum_univ_three,eps]
+  · rw [hyx]; simp [Fin.sum_univ_three,eps]
+  · rw [hyy]; simp [Fin.sum_univ_three,eps]
+  · rw [hyz]; simp [Fin.sum_univ_three,eps]
+  · rw [hzx]; simp [Fin.sum_univ_three,eps]
+  · rw [hzy]; simp [Fin.sum_univ_three,eps]
+  · rw [hzz]; simp [Fin.sum_univ_three,eps]
 
 
 noncomputable def siteCubic {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
     (j : Fin n) : CubicCoeffs :=
   fun r s l => restTri j (siteMap U j r) (siteMap U j s) (siteMap U j l)
+
+private lemma sum_eps_contract_fin3 (i : Fin 3) (P : ℂ) (f : Fin 3 → ℂ) :
+    (∑ r : Fin 3, ∑ s : Fin 3, (eps r.val s.val i.val : ℂ) *
+      (P * ∑ k : Fin 3, (eps r.val s.val k.val : ℂ) * f k)) = 2 * P * f i := by
+  fin_cases i <;> simp only [Fin.sum_univ_three] <;> norm_num [eps] <;> ring
 
 /-- The paper's exact contraction M(T)=2 B(u1,u2,u3) G for the
 actual arbitrary physical site of an odd-copy norming triple. -/
@@ -233,8 +236,6 @@ theorem actual_cubic_stationary_contract (m : ℕ) (x y z : QWord (2*m+1) → �
     _ = ∑ r : Fin 3, ∑ s : Fin 3, (eps r.val s.val i.val:ℂ)*
         (P*∑ k : Fin 3, (eps r.val s.val k.val:ℂ)*actualSiteGram U j (k,a) l) := by
       simp_rw [he]
-    _ = _ := by
-      fin_cases i <;>
-        norm_num [Fin.sum_univ_three,eps] <;> ring
+    _ = _ := sum_eps_contract_fin3 i P (fun k => actualSiteGram U j (k,a) l)
 
 end QutritWernerHolevo

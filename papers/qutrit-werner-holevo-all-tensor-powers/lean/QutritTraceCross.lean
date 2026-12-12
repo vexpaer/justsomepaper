@@ -17,11 +17,11 @@ def imCrossRaw (a b : Fin 8) : ℤ :=
 
 theorem reCrossRaw_offdiag (a b : Fin 8) (h : a≠b) :
     reCrossRaw a b=0 := by
-  fin_cases a <;> fin_cases b <;> first | contradiction | norm_num [reCrossRaw,hTraceReZ,Fin.sum_univ_succ,Fin.sum_univ_zero,br,bi,g]
+  fin_cases a <;> fin_cases b <;> first | contradiction | decide
 
 theorem imCrossRaw_offdiag (a b : Fin 8) (h : a≠b) :
     imCrossRaw a b=0 := by
-  fin_cases a <;> fin_cases b <;> first | contradiction | norm_num [imCrossRaw,hTraceImZ,Fin.sum_univ_succ,Fin.sum_univ_zero,br,bi,g]
+  fin_cases a <;> fin_cases b <;> first | contradiction | decide
 
 theorem cross_weight_real (j : Fin 8) :
     ((6/g j.val:ℤ):ℝ)=6/(g j.val:ℝ) := by
@@ -33,7 +33,7 @@ theorem normTraceRe_cross_first (a b : Fin 8) :
   by_cases h : a=b
   · subst b
     simpa [pow_two] using normTraceRe_slice a
-  · rw [if_neg h]
+  · simp only [h, ↓reduceIte]
     have hz := congrArg (fun z : ℤ => (z:ℝ)) (reCrossRaw_offdiag a b h)
     unfold reCrossRaw at hz
     push_cast at hz
@@ -62,7 +62,7 @@ theorem normTraceIm_cross_first (a b : Fin 8) :
   by_cases h : a=b
   · subst b
     simpa [pow_two] using normTraceIm_slice a
-  · rw [if_neg h]
+  · simp only [h, ↓reduceIte]
     have hz := congrArg (fun z : ℤ => (z:ℝ)) (imCrossRaw_offdiag a b h)
     unfold imCrossRaw at hz
     push_cast at hz

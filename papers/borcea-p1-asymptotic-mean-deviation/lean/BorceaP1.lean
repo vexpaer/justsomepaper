@@ -10004,7 +10004,8 @@ theorem large_offset_product_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : (10
               rw [div_le_iff₀ (by linarith [hd k])]; nlinarith [hd k]
             dsimp [β]
             have hmul := mul_le_mul_of_nonneg_left hrv (div_nonneg hu0 hm_pos.le)
-            linarith
+            calc u / (m : ℝ) * (r / d k) ≤ u / (m : ℝ) * r := hmul
+              _ = r / (m : ℝ) * u := by ring
           linarith
       _ = (1 + β * u) ^ bad.card := Finset.prod_const _
   -- Combine good and bad products
@@ -10458,7 +10459,9 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) �
     have h1 : (1 / 10 ^ 12 : ℝ) * (m : ℝ) < r := (lt_div_iff₀ hm_pos_r).mp hβ_gt
     have h2 : (10 : ℝ) ^ 3388 ≤ (1 / 10 ^ 12 : ℝ) * (m : ℝ) := by
       rw [one_div, inv_mul_eq_div, le_div_iff₀ (by positivity : (0 : ℝ) < 10 ^ 12)]
-      calc (10 : ℝ) ^ 3388 * (10 : ℝ) ^ 12 = (10 : ℝ) ^ 3400 := (pow_add (10 : ℝ) 3388 12).symm
+      have hpow : (10 : ℝ) ^ 3388 * (10 : ℝ) ^ 12 = (10 : ℝ) ^ 3400 := by
+        rw [← pow_add]; exact congrArg ((10 : ℝ) ^ ·) (by omega)
+      calc (10 : ℝ) ^ 3388 * (10 : ℝ) ^ 12 = (10 : ℝ) ^ 3400 := hpow
         _ ≤ (m : ℝ) := hm_ge
     exact le_of_lt (lt_of_le_of_lt h2 h1)
   have hr20 : (10 ^ 20 : ℝ) ≤ r := le_trans (ten_pow_le_ten_pow (by omega)) hr_ge_3388
@@ -10466,7 +10469,8 @@ theorem thm_large_finite_cluster_closure {m : ℕ} (hm_ge : (10 ^ 3400 : ℝ) �
   have hr_pos : 0 < r := lt_of_lt_of_le (by positivity) hr20
   have hsr_ge_1694 : (10 ^ 1694 : ℝ) ≤ Real.sqrt r := by
     rw [Real.le_sqrt (by positivity) hr_pos.le]
-    have hsq : ((10 : ℝ) ^ 1694) ^ 2 = (10 : ℝ) ^ 3388 := by rw [← pow_mul]
+    have hsq : ((10 : ℝ) ^ 1694) ^ 2 = (10 : ℝ) ^ 3388 := by
+      rw [← pow_mul]; exact congrArg ((10 : ℝ) ^ ·) (by omega)
     rw [hsq]
     exact hr_ge_3388
   have hsr_ge : (10 ^ 90 : ℝ) ≤ Real.sqrt r :=

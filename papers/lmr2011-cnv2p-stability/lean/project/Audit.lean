@@ -1,0 +1,7 @@
+import Cnv2p
+
+#print axioms Cnv2p.theorem1_mode1_cubic_reduction
+#print axioms Cnv2p.theorem2_cubic_s3_pos_criterion
+#print axioms Cnv2p.large_K_elliptic_c0_threshold
+#print axioms Cnv2p.positive_vorticity_elliptic_counterexample
+#print axioms Cnv2p.theorem4_elliptic_kite_kam_end_to_end

@@ -1,0 +1,69 @@
+name: LMR 2011 Cnv2p Lean verification and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/lmr2011-cnv2p-stability/**'
+      - '.github/workflows/lmr2011-cnv2p-stability-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/lmr2011-cnv2p-stability/**'
+      - '.github/workflows/lmr2011-cnv2p-stability-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract Lean sources
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cnv2p-src papers/lmr2011-cnv2p-stability/lean/project/lean
+          unzip -q papers/lmr2011-cnv2p-stability/lean/round66_cnv2p_v3.zip -d /tmp/cnv2p-src
+          cp /tmp/cnv2p-src/lean-toolchain papers/lmr2011-cnv2p-stability/lean/project/
+          cp /tmp/cnv2p-src/Cnv2p.lean papers/lmr2011-cnv2p-stability/lean/project/lean/
+          cp -R /tmp/cnv2p-src/Cnv2p papers/lmr2011-cnv2p-stability/lean/project/lean/
+      - name: Build and audit principal theorems
+        working-directory: papers/lmr2011-cnv2p-stability/lean/project
+        run: |
+          set -euo pipefail
+          lake build
+          lake env lean Audit.lean | tee audit.log
+          if grep -Eq 'sorryAx|nativeDecide|Lean.ofReduceBool' audit.log; then
+            echo 'Unexpected axiom or native-decision dependency in audit output.'
+            exit 1
+          fi
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=lmr2011-cnv2p-stability-v0.1.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title 'LMR 2011 Section 9 — Cnv2p stability v0.1.0' \
+              --notes 'Provisional research snapshot. Lean 4.36.0 build and principal-declaration axiom audit passed in the preceding CI job. Mathematical and formalization priority remain provisional; see the paper README for scope qualifications.' \
+              papers/lmr2011-cnv2p-stability/paper.pdf \
+              papers/lmr2011-cnv2p-stability/paper.tex \
+              papers/lmr2011-cnv2p-stability/lean/round66_cnv2p_v3.zip \
+              papers/lmr2011-cnv2p-stability/verify_cnv2p.py
+          fi

@@ -13204,7 +13204,7 @@ theorem pointwise_chord_exp_bound {v : ℂ} {r t : ℝ} (hr : 0 ≤ r) (hv : ‖
     have hgap := log_chord_gap (by norm_num : (0 : ℝ) < 1) hXpos hQpos hQX
       (by linarith : (1 : ℝ) ≤ 1 + r) hXM
     simp only [div_one] at hgap
-    rw [hXsub, hX2Q2] at hgap
+    rw [hXsub, hX2Q2, mul_pow] at hgap
     have hexp := Real.exp_le_exp.mpr hgap
     rwa [Real.exp_log hQpos] at hexp
 
@@ -13279,16 +13279,31 @@ theorem lem_chord_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 ≤ r)
     have habs : |L k - 1| ≤ ‖v k‖ := by
       have h1 := abs_norm_sub_norm_le ((1 : ℂ) - v k) (1 : ℂ)
       simpa [L] using h1
-    have hsq := sq_le_sq.mpr (by simpa [abs_of_nonneg (norm_nonneg (v k))] using habs)
+    have hsq : |L k - 1| ^ 2 ≤ ‖v k‖ ^ 2 := pow_le_pow_left₀ (abs_nonneg _) habs 2
     simpa [sq_abs] using hsq
   refine ⟨hD_nn, hD_le_A, hV_eq, hV_nn, hV_le_S, fun t ht => ?_⟩
   rw [norm_prod]
+  have hprod_le : ∏ k : Fin m, ‖(1 : ℂ) - (t : ℂ) * v k‖ ≤
+      ∏ k : Fin m, Real.exp (t * (L k - 1) -
+        (t ^ 2 * (L k - 1) ^ 2 + t * (1 - t) * (‖v k‖ ^ 2 - (L k - 1) ^ 2)) /
+          (2 * (1 + r) ^ 2)) := by
+    have hpt : ∀ k ∈ (Finset.univ : Finset (Fin m)),
+        ‖(1 : ℂ) - (t : ℂ) * v k‖ ≤
+          Real.exp (t * (L k - 1) -
+            (t ^ 2 * (L k - 1) ^ 2 + t * (1 - t) * (‖v k‖ ^ 2 - (L k - 1) ^ 2)) /
+              (2 * (1 + r) ^ 2)) := fun k _ => pointwise_chord_exp_bound hr (hv k) ht.1 ht.2
+    induction (Finset.univ : Finset (Fin m)) using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+      rw [Finset.prod_insert ha, Finset.prod_insert ha]
+      exact mul_le_mul (hpt a (Finset.mem_insert_self a s))
+        (ih (fun k hk => hpt k (Finset.mem_insert_of_mem hk)))
+        (Finset.prod_nonneg fun k _ => norm_nonneg _)
+        (Real.exp_pos _).le
   calc ∏ k : Fin m, ‖(1 : ℂ) - (t : ℂ) * v k‖
       ≤ ∏ k : Fin m, Real.exp (t * (L k - 1) -
           (t ^ 2 * (L k - 1) ^ 2 + t * (1 - t) * (‖v k‖ ^ 2 - (L k - 1) ^ 2)) /
-            (2 * (1 + r) ^ 2)) :=
-        Finset.prod_le_prod (fun k _ => norm_nonneg _)
-          (fun k _ => pointwise_chord_exp_bound hr (hv k) ht.1 ht.2)
+            (2 * (1 + r) ^ 2)) := hprod_le
     _ = Real.exp (∑ k : Fin m, (t * (L k - 1) -
           (t ^ 2 * (L k - 1) ^ 2 + t * (1 - t) * (‖v k‖ ^ 2 - (L k - 1) ^ 2)) /
             (2 * (1 + r) ^ 2))) := (Real.exp_sum _ _).symm
@@ -13369,7 +13384,7 @@ theorem compact_second_moment_lower {m : ℕ} (nc : NormalizedCounterexample m)
       _ ≤ (1 + r) ^ 2 * ((∑ k : Fin m, ((d k)⁻¹) ^ 2) * (m : ℝ)) :=
           mul_le_mul_of_nonneg_left hcs2 (sq_nonneg _)
   have hs_lower : (1 + r)⁻¹ ^ 2 ≤ (∑ k : Fin m, ((d k)⁻¹) ^ 2) / (m : ℝ) := by
-    rw [inv_pow, inv_le_div_iff₀ (sq_pos_of_pos (by linarith : 0 < 1 + r)) hm_pos]
+    rw [inv_pow, inv_eq_one_div, div_le_div_iff₀ (sq_pos_of_pos (by linarith : 0 < 1 + r)) hm_pos]
     nlinarith [hm_pos]
   have hS_eq : S = r ^ 2 * ((∑ k : Fin m, ((d k)⁻¹) ^ 2) / (m : ℝ)) := by
     dsimp [S, v, d, r]

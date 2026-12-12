@@ -11437,7 +11437,7 @@ private lemma walshHomotopyPoly_coeff_continuous {m : ℕ} (a b : ℂ) (z : Fin 
     (fun t => ∏ j : Fin m, (Polynomial.X - Polynomial.C (b + (t : ℂ) * (z j - b))))
     (continuous_coeff_X_sub_C (fun _ => a) continuous_const)
     (continuous_coeff_prod Finset.univ
-      (fun j t => Polynomial.X - Polynomial.C (b + (t : ℂ) * (z j - b)))
+      (fun j (t : ℝ) => Polynomial.X - Polynomial.C (b + (t : ℂ) * (z j - b)))
       (fun j _ => continuous_coeff_X_sub_C (fun t : ℝ => b + (t : ℂ) * (z j - b))
         ((Complex.continuous_ofReal.mul_const (z j - b)).const_add b))) k
 
@@ -11584,8 +11584,22 @@ private lemma walshNormDeriv_monic {m : ℕ} (a b : ℂ) (z : Fin m → ℂ) (t 
     ← walshHomotopyPoly_natDegree a b z t, Polynomial.coeff_natDegree,
     (walshHomotopyPoly_monic a b z t).leadingCoeff, one_mul, inv_mul_cancel₀ hm1_ne]
 
-set_option maxHeartbeats 400000 in
-private lemma walshHomotopyPoly_S_out_closed {m : ℕ} (a b : ℂ) (z : Fin m → ℂ) (R : ℝ) :
+private lemma walshNormDeriv_coeff_continuous {m : ℕ} (a b : ℂ) (z : Fin m → ℂ) (k : ℕ) :
+    Continuous (fun t : ℝ => (walshNormDeriv a b z t).coeff k) := by
+  unfold walshNormDeriv
+  simp_rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative]
+  exact ((walshHomotopyPoly_coeff_continuous a b z (k + 1)).mul_const
+    ((k : ℂ) + 1)).const_mul (((m : ℂ) + 1)⁻¹)
+
+private lemma monic_prod_coeff_continuous (m : ℕ) (k : ℕ) :
+    Continuous (fun ζ : Fin m → ℂ =>
+      (∏ j : Fin m, (Polynomial.X - Polynomial.C (ζ j))).coeff k) :=
+  continuous_coeff_prod Finset.univ
+    (fun j (ζ : Fin m → ℂ) => Polynomial.X - Polynomial.C (ζ j))
+    (fun j _ => continuous_coeff_X_sub_C (fun ζ : Fin m → ℂ => ζ j) (continuous_apply j)) k
+
+private lemma walshHomotopyPoly_S_out_closed {m : ℕ} (a b : ℂ) (z : Fin m → ℂ) (R : ℝ)
+    (hR : 0 ≤ R) :
     IsClosed {t ∈ Set.Icc (0 : ℝ) 1 |
       ∀ w : ℂ, (walshHomotopyPoly a b z t).derivative.eval w = 0 →
         w ∈ Metric.closedBall b R} := by
@@ -11598,29 +11612,23 @@ private lemma walshHomotopyPoly_S_out_closed {m : ℕ} (a b : ℂ) (z : Fin m �
     unfold walshNormDeriv
     rw [Polynomial.eval_mul, Polynomial.eval_C, mul_eq_zero]
     exact ⟨fun h => h.resolve_left (inv_ne_zero hm1_ne), fun h => Or.inr h⟩
-  have hQt_cont : ∀ k : ℕ, Continuous (fun t : ℝ => (walshNormDeriv a b z t).coeff k) := fun k => by
-    unfold walshNormDeriv
-    simp_rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative]
-    exact ((walshHomotopyPoly_coeff_continuous a b z (k + 1)).mul_const
-      ((k : ℂ) + 1)).const_mul (((m : ℂ) + 1)⁻¹)
-  have hroot_cont : ∀ k : ℕ,
-      Continuous (fun ζ : Fin m → ℂ =>
-        (∏ j : Fin m, (Polynomial.X - Polynomial.C (ζ j))).coeff k) :=
-    continuous_coeff_prod Finset.univ
-      (fun j ζ => Polynomial.X - Polynomial.C (ζ j))
-      (fun j _ => continuous_coeff_X_sub_C (fun ζ => ζ j) (continuous_apply j))
+  have hball_iff : ∀ ζ : Fin m → ℂ,
+      ζ ∈ Metric.closedBall (fun _ : Fin m => b) R ↔ ∀ j : Fin m, ζ j ∈ Metric.closedBall b R := by
+    intro ζ
+    simp only [Metric.mem_closedBall, dist_eq_norm]
+    exact pi_norm_le_iff_of_nonneg hR
   let K_out : Set (ℝ × (Fin m → ℂ)) :=
-    (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ.pi fun _ : Fin m => Metric.closedBall b R)) ∩
+    (Set.Icc (0 : ℝ) 1 ×ˢ Metric.closedBall (fun _ : Fin m => b) R) ∩
       ⋂ d : Fin m, {p : ℝ × (Fin m → ℂ) |
         (walshNormDeriv a b z p.1).coeff d.val =
           (∏ j : Fin m, (Polynomial.X - Polynomial.C (p.2 j))).coeff d.val}
   have hK_closed : IsClosed K_out :=
-    (isClosed_Icc.prod (isClosed_set_pi fun _ _ => Metric.isClosed_closedBall)).inter
+    (isClosed_Icc.prod Metric.isClosed_closedBall).inter
       (isClosed_iInter fun d =>
-        isClosed_eq ((hQt_cont d.val).comp continuous_fst)
-          ((hroot_cont d.val).comp continuous_snd))
+        isClosed_eq ((walshNormDeriv_coeff_continuous a b z d.val).comp continuous_fst)
+          ((monic_prod_coeff_continuous m d.val).comp continuous_snd))
   have hK_comp : IsCompact K_out :=
-    (isCompact_Icc.prod (isCompact_univ_pi fun _ => isCompact_closedBall _ _)).of_isClosed_subset
+    (isCompact_Icc.prod (isCompact_closedBall (fun _ : Fin m => b) R)).of_isClosed_subset
       hK_closed Set.inter_subset_left
   have hEq : {t ∈ Set.Icc (0 : ℝ) 1 |
       ∀ w : ℂ, (walshHomotopyPoly a b z t).derivative.eval w = 0 →
@@ -11630,7 +11638,7 @@ private lemma walshHomotopyPoly_S_out_closed {m : ℕ} (a b : ℂ) (z : Fin m �
     · rintro ⟨ht, hall⟩
       obtain ⟨ζ, hζ⟩ := exists_monic_prod_of_natDegree m (walshNormDeriv a b z t)
         (hQt_mon t) (hQt_deg t)
-      refine ⟨(t, ζ), ⟨⟨ht, fun j _ => ?_⟩, ?_⟩, rfl⟩
+      refine ⟨(t, ζ), ⟨⟨ht, (hball_iff ζ).mpr fun j => ?_⟩, ?_⟩, rfl⟩
       · apply hall (ζ j)
         rw [← hQt_eval_zero, hζ, eval_root_product]
         exact Finset.prod_eq_zero (Finset.mem_univ j) (sub_self _)
@@ -11667,7 +11675,7 @@ private lemma walshHomotopyPoly_S_out_closed {m : ℕ} (a b : ℂ) (z : Fin m �
         Finset.prod_eq_zero_iff] at hReval
       obtain ⟨j, _, hj⟩ := hReval
       rw [sub_eq_zero.mp hj]
-      exact hζ1 j (Set.mem_univ j)
+      exact (hball_iff ζ).mp hζ1 j
   rw [hEq]
   exact (hK_comp.image continuous_fst).isClosed
 
@@ -11731,7 +11739,7 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
   let S_in : Set ℝ := {t ∈ I | ∃ w ∈ D₂, (walshHomotopyPoly a b z t).derivative.eval w = 0}
   let S_out : Set ℝ := {t ∈ I | ∀ w : ℂ, (walshHomotopyPoly a b z t).derivative.eval w = 0 → w ∈ D₁}
   have hS_in_closed : IsClosed S_in := walshHomotopyPoly_S_in_closed a b z ζ₀ (R / ((m : ℝ) + 1))
-  have hS_out_closed : IsClosed S_out := walshHomotopyPoly_S_out_closed a b z R
+  have hS_out_closed : IsClosed S_out := walshHomotopyPoly_S_out_closed a b z R hR
   have h0_in : (0 : ℝ) ∈ S_in := by
     refine ⟨⟨le_refl 0, zero_le_one⟩, ζ₀, Metric.mem_closedBall_self (by positivity), ?_⟩
     have hP0 : walshHomotopyPoly a b z 0 =

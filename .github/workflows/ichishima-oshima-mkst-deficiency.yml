@@ -1,0 +1,136 @@
+name: Ichishima–Oshima mKst deficiency — Lean CI and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ichishima-oshima-mkst-deficiency/**'
+      - '.github/workflows/ichishima-oshima-mkst-deficiency.yml'
+  pull_request:
+    paths:
+      - 'papers/ichishima-oshima-mkst-deficiency/**'
+      - '.github/workflows/ichishima-oshima-mkst-deficiency.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract the preserved Lean and Python source package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r118"
+          unzip -q papers/ichishima-oshima-mkst-deficiency/source/round118_mkst_deficiency_original.zip -d "$RUNNER_TEMP/r118"
+          echo "R118_ROOT=$RUNNER_TEMP/r118/round118_mkst_deficiency" >> "$GITHUB_ENV"
+
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check Lean source for proof placeholders and custom axioms
+        run: |
+          python3 - "$R118_ROOT" <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path(sys.argv[1])
+          for path in root.rglob("*.lean"):
+              source = path.read_text()
+              source = re.sub(r"/-.*?-/", "", source, flags=re.S)
+              source = re.sub(r"--.*$", "", source, flags=re.M)
+              if re.search(r"\b(sorry|admit|native_decide)\b", source):
+                  raise SystemExit(f"Forbidden proof placeholder in {path}")
+              if re.search(r"^\s*axiom\s+", source, flags=re.M):
+                  raise SystemExit(f"Custom axiom declaration in {path}")
+          print("Lean source placeholder scan passed.")
+          PY
+
+      - name: Build Lean project and audit theorem axioms
+        working-directory: ${{ runner.temp }}/r118/round118_mkst_deficiency
+        run: |
+          set -euo pipefail
+          lean --version
+          lake clean
+          lake build
+          lake env lean R118/Main.lean 2>&1 | tee "$RUNNER_TEMP/r118/lean-axioms.txt"
+          python3 - "$RUNNER_TEMP/r118/lean-axioms.txt" <<'PY'
+          import pathlib, sys
+          text = pathlib.Path(sys.argv[1]).read_text()
+          names = [
+              "R118.three_K23_deficiency_le_one",
+              "R118.two_K24_deficiency_le_two",
+              "R118.three_K2t_counterexamples",
+              "R118.two_K2_2r_counterexamples",
+              "R118.mK22_parity_obstruction",
+              "R118.ichishima_oshima_conjecture_false",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              rows = [line for line in text.splitlines() if f"'{name}'" in line]
+              assert len(rows) == 1, f"Missing or duplicate axiom audit for {name}:\n{text}"
+              row = rows[0]
+              if "does not depend on any axioms" in row:
+                  dependencies = set()
+              else:
+                  marker = "depends on axioms:"
+                  assert marker in row, row
+                  raw = row.split(marker, 1)[1].strip()
+                  assert raw.startswith("[") and raw.endswith("]"), row
+                  dependencies = {item.strip() for item in raw[1:-1].split(",") if item.strip()}
+              assert dependencies <= allowed, f"Unexpected axioms for {name}: {dependencies}"
+          print("All six theorem axiom audits passed.")
+          PY
+
+      - name: Run independent Python verification
+        working-directory: ${{ runner.temp }}/r118
+        run: python3 verify_mkst_deficiency.py
+
+      - name: Compile corrected manuscript
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: round118_mkst_deficiency.tex
+          working_directory: papers/ichishima-oshima-mkst-deficiency/paper
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Upload corrected manuscript PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: ichishima-oshima-mkst-deficiency-pdf
+          path: papers/ichishima-oshima-mkst-deficiency/paper/round118_mkst_deficiency.pdf
+          if-no-files-found: error
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ichishima-oshima-mkst-deficiency-pdf
+          path: dist
+      - name: Publish v1.0.0 after successful verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="ichishima-oshima-mkst-deficiency-v1.0.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+          else
+            gh release create "$tag" \
+              --target "$GITHUB_SHA" \
+              --title "Ichishima–Oshima mK_{s,t} deficiency conjecture refutation — v1.0.0" \
+              --notes-file papers/ichishima-oshima-mkst-deficiency/README.md \
+              dist/round118_mkst_deficiency.pdf \
+              papers/ichishima-oshima-mkst-deficiency/paper/round118_mkst_deficiency.tex \
+              papers/ichishima-oshima-mkst-deficiency/source/round118_mkst_deficiency_original.zip \
+              papers/ichishima-oshima-mkst-deficiency/verification/verify_mkst_deficiency.py
+          fi

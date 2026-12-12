@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "278 rating entries; 3 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
+  "assessment_note": "279 rating entries; 4 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -24,7 +24,7 @@
     "P": 158,
     "D": 54,
     "T": 11,
-    "Pending": 3
+    "Pending": 4
   },
   "projects": {
     "papers/refined-bmv-53-63-all-dimensions": {
@@ -7913,6 +7913,30 @@
       ],
       "assessment_date": "2026-12-12",
       "assessment_scope": "Provisional mathematical priority for the conserved-density-normalized componentwise stable-mode pole only; the projective stable eigenline extends. Lean is a partial first formalization of the exact algebraic core and does not encode the analytic branch, meromorphic limit, projective-line topology, or full boundary response."
+    },
+    "papers/ichishima-oshima-mkst-deficiency": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly indexed on 2026-12-12. Mathematics 🟡 provisional first public refutation of the Ichishima–Oshima (2011) universal conjecture through two infinite counterexample families. Lean 🟡 provisional first public formalization of both families and the mK_{2,2} parity lower-bound obstruction. The exact m=1 and (s,t)=(2,2) boundary results are prior; exact deficiencies for general parameters remain open. No O.W.L. score has been assigned.",
+      "evidence": [
+        "https://jims-a.org/index.php/jimsa/article/download/19/pdf_1",
+        "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
+        "https://doi.org/10.20429/tag.2024.110101",
+        "https://github.com/google-deepmind/formal-papers/tree/main/PaperLib/Combinatorics/SimpleGraph/EdgeMagic",
+        "https://github.com/google-deepmind/formal-conjectures",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/ichishima-oshima-mkst-deficiency",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/ichishima-oshima-mkst-deficiency.yml"
+      ],
+      "assessment_date": "2026-12-12",
+      "assessment_scope": "Pending O.W.L. assessment. Mathematical priority and Lean priority are each 🟡 provisional first; the manuscript scope is limited to the two counterexample families and the mK_{2,2} lower-bound obstruction."
     }
   }
 }

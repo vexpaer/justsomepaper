@@ -8886,13 +8886,20 @@ theorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
   have hRpos : 0 < R := lt_of_lt_of_le (by positivity) hR
   have hZpos : 0 < ‖Z‖ := lt_of_lt_of_le (by positivity) hZ
   have hZne : Z ≠ 0 := norm_ne_zero_iff.mp hZpos.ne'
-  have hibp := ibp_two_step_norm_bound hb0_pos.le hZne hF0 hW0 hFderiv hWderiv hFcont hWcont hW'cont
+  have hF_int : IntervalIntegrable F MeasureTheory.volume 0 b0 := hFcont.intervalIntegrable
+  have hWF_int : IntervalIntegrable (fun t => W t * F t) MeasureTheory.volume 0 b0 :=
+    (hWcont.mul hFcont).intervalIntegrable
+  have hR_int : IntervalIntegrable (fun t => (-W' t + (Z - W t) ^ 2) * F t)
+      MeasureTheory.volume 0 b0 :=
+    (((hW'cont.neg).add ((continuousOn_const.sub hWcont).pow 2)).mul hFcont).intervalIntegrable
+  have hRn_int : IntervalIntegrable (fun t => (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖)
+      MeasureTheory.volume 0 b0 :=
+    (((hW'cont.norm.add ((continuousOn_const.sub hWcont).norm.pow 2)).mul
+      hFcont.norm)).intervalIntegrable
+  have hibp := ibp_two_step_norm_bound hb0_pos.le hZne hF0 hW0 hFderiv hWderiv
+    hF_int hWF_int hR_int hRn_int
   let a : ℝ := (1 / (10 : ℝ) ^ 42) * R ^ 2
   have ha : 0 < a := by positivity
-  have hRn_int : IntervalIntegrable (fun t => (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖)
-      MeasureTheory.volume 0 b0 := by
-    refine (((hW'cont.norm.add ((continuousOn_const.sub hWcont).norm.pow 2)).mul
-      hFcont.norm)).intervalIntegrable
   have hdom_cont : Continuous (fun t : ℝ =>
       4 * R ^ 2 * Real.exp (-a * t ^ 2) + 4 * R ^ 4 * (t ^ 2 * Real.exp (-a * t ^ 2))) :=
     (continuous_const.mul (Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2)))).add
@@ -8946,6 +8953,10 @@ theorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
     exact Real.sqrt_lt_sqrt Real.pi_pos.le Real.pi_lt_four
   have hint_le : ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
       3 * (10 : ℝ) ^ 63 * R := by
+    have hi1 : IntervalIntegrable (fun t : ℝ => 4 * R ^ 2 * Real.exp (-a * t ^ 2))
+        MeasureTheory.volume 0 b0 := (continuous_const.mul hdom0).intervalIntegrable _ _
+    have hi2 : IntervalIntegrable (fun t : ℝ => 4 * R ^ 4 * (t ^ 2 * Real.exp (-a * t ^ 2)))
+        MeasureTheory.volume 0 b0 := (continuous_const.mul hdom2).intervalIntegrable _ _
     have hstep : ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
         4 * R ^ 2 * (Real.sqrt (Real.pi / a) / 2) +
           4 * R ^ 4 * (Real.sqrt (Real.pi / a) / (4 * a)) := by
@@ -8968,9 +8979,7 @@ theorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
             linarith
         _ = 4 * R ^ 2 * (∫ t in (0 : ℝ)..b0, Real.exp (-a * t ^ 2)) +
               4 * R ^ 4 * (∫ t in (0 : ℝ)..b0, t ^ 2 * Real.exp (-a * t ^ 2)) := by
-            rw [intervalIntegral.integral_add
-              ((continuous_const.mul hdom0).intervalIntegrable _ _)
-              ((continuous_const.mul hdom2).intervalIntegrable _ _),
+            rw [intervalIntegral.integral_add hi1 hi2,
               intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
         _ ≤ 4 * R ^ 2 * (Real.sqrt (Real.pi / a) / 2) +
               4 * R ^ 4 * (Real.sqrt (Real.pi / a) / (4 * a)) := by
@@ -9003,7 +9012,7 @@ theorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
         field_simp [hRpos.ne']
       rw [hinv]
       exact hexp_b0
-    linarith
+    exact h1.trans h2
   have hFb0_small : ‖F b0‖ ≤ (1 / 1000 : ℝ) := by
     have hdiv : (4 * (10 : ℝ) ^ 82) / R ^ 2 ≤ (1 / 1000 : ℝ) := by
       rw [div_le_iff₀ (sq_pos_of_pos hRpos)]
@@ -9017,16 +9026,16 @@ theorem compact_smallA_large_z {F W W' : ℝ → ℂ} {Z : ℂ} {R : ℝ}
     have heq : (2 * R ^ 2 * b0) * ((4 * (10 : ℝ) ^ 82) / R ^ 2) = 4 * (10 : ℝ) ^ 62 := by
       dsimp [b0]
       field_simp [hRpos.ne']
-      ring
-    linarith
+    exact hmul.trans_eq heq
   have hnum_le : ‖Z - W b0‖ * ‖F b0‖ + ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖ ≤
       (4 / 1000 : ℝ) * ‖Z‖ := by
-    nlinarith [hZ, hR, hWFb0_le, hint_le]
+    have h1 : 4 * (10 : ℝ) ^ 62 ≤ (10 : ℝ) ^ 63 * R := by nlinarith [hR]
+    linarith [hZ, hWFb0_le, hint_le, h1]
   have hquot_le : (‖Z - W b0‖ * ‖F b0‖ +
       ∫ t in (0 : ℝ)..b0, (‖W' t‖ + ‖Z - W t‖ ^ 2) * ‖F t‖) / ‖Z‖ ≤ (4 / 1000 : ℝ) := by
     rw [div_le_iff₀ hZpos]
     exact hnum_le
-  linarith
+  linarith [hibp, hFb0_small, hquot_le]
 
 /-- Section 4 (`lem:compact-smallA`), intermediate-`|z|` branch (`10 ≤ |z| ≤ 10^{66}`):
     two-step integration by parts on `[0, U]` (`U ≥ 10^{24}`) for the Gaussian model
@@ -9074,7 +9083,18 @@ theorem compact_smallA_mid_z_model {z γ : ℂ} {U : ℝ}
   have hWcont : ContinuousOn W (Set.uIcc (0 : ℝ) U) :=
     (continuous_const.add (continuous_const.mul Complex.continuous_ofReal)).continuousOn
   have hW'cont : ContinuousOn W' (Set.uIcc (0 : ℝ) U) := continuous_const.continuousOn
-  have hibp := ibp_two_step_norm_bound hUpos.le hzne hF0 hW0 hFderiv hWderiv hFcont hWcont hW'cont
+  have hF_int : IntervalIntegrable F MeasureTheory.volume 0 U := hFcont.intervalIntegrable
+  have hWF_int : IntervalIntegrable (fun u => W u * F u) MeasureTheory.volume 0 U :=
+    (hWcont.mul hFcont).intervalIntegrable
+  have hR_int : IntervalIntegrable (fun u => (-W' u + (z - W u) ^ 2) * F u)
+      MeasureTheory.volume 0 U :=
+    (((hW'cont.neg).add ((continuousOn_const.sub hWcont).pow 2)).mul hFcont).intervalIntegrable
+  have hRn_int : IntervalIntegrable (fun u => (‖W' u‖ + ‖z - W u‖ ^ 2) * ‖F u‖)
+      MeasureTheory.volume 0 U :=
+    ((hW'cont.norm.add ((continuousOn_const.sub hWcont).norm.pow 2)).mul
+      hFcont.norm).intervalIntegrable
+  have hibp := ibp_two_step_norm_bound hUpos.le hzne hF0 hW0 hFderiv hWderiv
+    hF_int hWF_int hR_int hRn_int
   let a : ℝ := 48 / 100
   have ha : 0 < a := by norm_num [a]
   have hFbound : ∀ u : ℝ, 0 ≤ u → ‖F u‖ ≤ Real.exp (-a * u ^ 2) := by
@@ -9084,14 +9104,9 @@ theorem compact_smallA_mid_z_model {z γ : ℂ} {U : ℝ}
     apply Real.exp_le_exp.mpr
     have hre : (-z * (u : ℂ) - γ * (u : ℂ) ^ 2 / 2).re = -z.re * u - γ.re * u ^ 2 / 2 := by
       simp [Complex.sub_re, Complex.mul_re, sq]
-      ring
     rw [hre]
     dsimp [a]
     nlinarith [sq_nonneg u]
-  have hRn_int : IntervalIntegrable (fun u => (‖W' u‖ + ‖z - W u‖ ^ 2) * ‖F u‖)
-      MeasureTheory.volume 0 U :=
-    ((hW'cont.norm.add ((continuousOn_const.sub hWcont).norm.pow 2)).mul
-      hFcont.norm).intervalIntegrable
   have hdom0 : Continuous (fun u : ℝ => Real.exp (-a * u ^ 2)) :=
     Real.continuous_exp.comp (continuous_const.mul (continuous_id.pow 2))
   have hdom2 : Continuous (fun u : ℝ => u ^ 2 * Real.exp (-a * u ^ 2)) :=
@@ -9161,7 +9176,7 @@ theorem compact_smallA_mid_z_model {z γ : ℂ} {U : ℝ}
             intervalIntegral.integral_add (hdom0.intervalIntegrable _ _) (hdom2.intervalIntegrable _ _)
         _ ≤ Real.sqrt (Real.pi / a) / 2 + Real.sqrt (Real.pi / a) / (4 * a) := by
             linarith [hI0, hI2]
-    dsimp [a] at hstep
+    dsimp [a] at hstep hsqrt_le
     linarith
   have hU4_ge : (10 : ℝ) ^ 96 ≤ U ^ 4 := by
     calc (10 : ℝ) ^ 96 = ((10 : ℝ) ^ 24) ^ 4 := by norm_num
@@ -9210,7 +9225,7 @@ theorem compact_smallA_mid_z_model {z γ : ℂ} {U : ℝ}
     have heq : (1 / 10 : ℝ) / ‖z‖ + (33 / 10 : ℝ) / ‖z‖ = (34 / 10 : ℝ) / ‖z‖ := by ring
     rw [heq]
     exact div_lt_div_of_pos_right (by norm_num) hzpos
-  linarith
+  linarith [hibp, hFU_div, hquot, hfinal]
 
 /-- Section 4 (`lem:compact-largeA`), main-interval first-order approximation on
     `[0, τ]` (`τ = 10^{-23}`): `‖Z ∫₀^τ F(t) dt - 1‖ < 10^{-9}`. -/
@@ -9231,12 +9246,11 @@ theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
   have hA_pos : 0 < A := lt_of_lt_of_le (by positivity) hA
   let c : ℝ := m * A / 2
   have hc : 0 < c := by positivity
-  have hibp := ibp_one_step hFderiv hFcont hWcont
+  have hibp := ibp_one_step Z hderiv hFcont hWcont
   rw [hF0] at hibp
   have heq : Z * (∫ t in (0 : ℝ)..τ, F t) - 1 =
       -F τ + ∫ t in (0 : ℝ)..τ, (Z - W t) * F t := by
-    have h1 := hibp
-    linear_combination h1
+    rw [hibp]; ring
   rw [heq]
   have hf_int : IntervalIntegrable (fun t => (Z - W t) * F t) MeasureTheory.volume 0 τ :=
     ((continuousOn_const.sub hWcont).mul hFcont).intervalIntegrable
@@ -9266,7 +9280,7 @@ theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
     dsimp [G]
     have hnonneg : 0 ≤ (c * τ + 1) * Real.exp (-c * τ) / c ^ 2 := by positivity
     have h0 : -(c * 0 + 1) * Real.exp (-c * 0) / c ^ 2 = -(1 / c ^ 2) := by
-      rw [mul_zero, zero_add, mul_zero, Real.exp_zero, mul_one, neg_div]
+      simp [neg_div]
     rw [h0, neg_mul, neg_div]
     linarith
   have hint_le : ‖∫ t in (0 : ℝ)..τ, (Z - W t) * F t‖ ≤ 8 * S / (m * A ^ 2) := by
@@ -9327,7 +9341,7 @@ theorem compact_largeA_main {F W : ℝ → ℂ} {Z : ℂ} {m A S : ℝ}
     integral approximation `eq:compact-centered` with the upper bound `n |p| |I| ≤ e^{-B}`. -/
 theorem compact_local_contradiction {p I : ℂ} {n : ℕ} {B ν : ℝ}
     (hn : 10 ^ 6 ≤ n) (hBpos : 0 < B)
-    (hν0 : 0 ≤ ν) (hν_le : ν ≤ 1 / 10000) (hν_B : ν ≤ 2 * B)
+    (_hν0 : 0 ≤ ν) (hν_le : ν ≤ 1 / 10000) (hν_B : ν ≤ 2 * B)
     (hcentered : ‖(n : ℂ) * p * I - (1 - (1 - p) ^ n)‖ ≤ 1000 * ν / ((n : ℝ) - 1))
     (hupper : (n : ℝ) * ‖p‖ * ‖I‖ ≤ Real.exp (-B))
     (hp : ‖1 - p‖ ≤ 52 / 100)
@@ -9365,7 +9379,7 @@ theorem compact_local_contradiction {p I : ℂ} {n : ℕ} {B ν : ℝ}
       rw [div_le_iff₀ hm_pos]
       nlinarith
     linarith
-  · push_neg at hB
+  · push Not at hB
     have hexp_gap : B / 2 ≤ 1 - Real.exp (-B) := by
       rw [Real.exp_neg]
       have h1 : 1 + B ≤ Real.exp B := by linarith [Real.add_one_le_exp B]
@@ -9474,7 +9488,7 @@ theorem thm_compact_outside_local_upper {n : ℕ} {r s ν ρ : ℝ}
       norm_num at hinv ⊢
       linarith
     linarith
-  · push_neg at hr1
+  · push Not at hr1
     by_cases hr2 : 101 / 100 < r
     · apply hprod_of_1
       set y : ℝ := r - 1
@@ -9488,14 +9502,14 @@ theorem thm_compact_outside_local_upper {n : ℕ} {r s ν ρ : ℝ}
       have hr_eq : r = 1 + y := by dsimp [y]; ring
       rw [hr_eq]
       nlinarith
-    · push_neg at hr2
+    · push Not at hr2
       by_cases hs_lt : s < 9999 / 10000
       · apply hprod_of_2
         have hpow : s ^ (n / 2 : ℕ) ≤ s ^ (1 : ℕ) :=
           pow_le_pow_of_le_one hs0.le hs1 (by omega)
         simp only [pow_one] at hpow
         linarith
-      · push_neg at hs_lt
+      · push Not at hs_lt
         by_cases hν_gt : 1 / 10000 < ν
         · apply hprod_of_3
           have hdiv_ge : (1 / 10000 : ℝ) ≤ ν / s := by
@@ -9506,10 +9520,10 @@ theorem thm_compact_outside_local_upper {n : ℕ} {r s ν ρ : ℝ}
           calc Real.sqrt (1 - ν / s)
             ≤ Real.sqrt ((1 - 1 / 1000000 : ℝ) ^ 2) := Real.sqrt_le_sqrt hsq
             _ = 1 - 1 / 1000000 := Real.sqrt_sq (by norm_num)
-        · push_neg at hν_gt
+        · push Not at hν_gt
           have hρ_gt : (1 / 1000 : ℝ) < ρ := by
             by_contra hle
-            push_neg at hle
+            push Not at hle
             exact hout ⟨hr1, hr2, hs_lt, hν_gt, hle⟩
           apply hprod_of_4
           have harg_ge : (1 / 8 : ℝ) ≤ (n : ℝ) * ρ ^ 2 / 8 := by

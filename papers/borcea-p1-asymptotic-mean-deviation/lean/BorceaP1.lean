@@ -11433,9 +11433,9 @@ private lemma walshHomotopyPoly_deriv_natDegree {m : ℕ} (a b : ℂ) (z : Fin m
 private lemma walshHomotopyPoly_coeff_continuous {m : ℕ} (a b : ℂ) (z : Fin m → ℂ) (k : ℕ) :
     Continuous (fun t : ℝ => (walshHomotopyPoly a b z t).coeff k) := by
   unfold walshHomotopyPoly
-  exact continuous_coeff_mul (fun _ => Polynomial.X - Polynomial.C a)
-    (fun t => ∏ j : Fin m, (Polynomial.X - Polynomial.C (b + (t : ℂ) * (z j - b))))
-    (continuous_coeff_X_sub_C (fun _ => a) continuous_const)
+  exact continuous_coeff_mul (fun _ : ℝ => Polynomial.X - Polynomial.C a)
+    (fun t : ℝ => ∏ j : Fin m, (Polynomial.X - Polynomial.C (b + (t : ℂ) * (z j - b))))
+    (continuous_coeff_X_sub_C (fun _ : ℝ => a) continuous_const)
     (continuous_coeff_prod Finset.univ
       (fun j (t : ℝ) => Polynomial.X - Polynomial.C (b + (t : ℂ) * (z j - b)))
       (fun j _ => continuous_coeff_X_sub_C (fun t : ℝ => b + (t : ℂ) * (z j - b))
@@ -11658,7 +11658,7 @@ private lemma walshHomotopyPoly_S_out_closed {m : ℕ} (a b : ℂ) (z : Fin m �
         by_cases hk : k < m
         · exact Set.mem_iInter.mp hcoeff ⟨k, hk⟩
         · by_cases hkm : k = m
-          · subst hkm
+          · rw [hkm]
             calc (walshNormDeriv a b z t').coeff m
                 = (walshNormDeriv a b z t').coeff (walshNormDeriv a b z t').natDegree := by
                   rw [hQt_deg t']

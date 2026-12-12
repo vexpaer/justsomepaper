@@ -6865,7 +6865,7 @@ theorem log_one_add_div_antitone {U u : ℝ} (hU : 0 < U) (hUu : U ≤ u) :
       div_le_div_of_nonneg_left hU.le h1U (by have : U < x := hx; linarith)
     linarith
   have hmono := monotoneOn_of_deriv_nonneg (convex_Ici U) hcont hdiff hnonneg
-  have hfu : f U ≤ f u := hmono le_rfl hUu hUu
+  have hfu : f U ≤ f u := hmono (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr hUu) hUu
   dsimp [f] at hfu
   linarith
 
@@ -6937,12 +6937,15 @@ private lemma bad_product_tail_envelope {k : ℕ} (ℓ : Fin k → ℂ) {U u β 
 
 private lemma continuous_finset_linear_prod {ι : Type*} (S : Finset ι) (a : ι → ℂ) :
     Continuous (fun u : ℝ => ∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * a j)) := by
+  classical
   induction S using Finset.induction_on with
   | empty => simpa using continuous_const
   | @insert i s hi ih =>
     have hfac : Continuous (fun u : ℝ => (1 : ℂ) - (u : ℂ) * a i) :=
       continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
-    simpa [Finset.prod_insert hi] using hfac.mul ih
+    convert hfac.mul ih using 1
+    ext u
+    exact Finset.prod_insert hi
 
 /-- Section 5.2 comparison-integrand tail bound on `(U, ∞)`:
     if `0 < U`, `β ≤ 1`, `‖ℓ j‖ ≤ β`, and `k log (1 + U) ≤ (1 / 10) U`, then

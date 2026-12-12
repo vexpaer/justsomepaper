@@ -11835,4 +11835,597 @@ end WalshHomotopyAndMedian
 #print axioms walsh_two_disk_critical_point
 #print axioms walsh_separated_r_bound
 
+/-! ### Section 2: Mean Deviation, Affine Normalization, and Complete Lemma 2.1(a)–(f)
+
+We define the $L^1$ mean deviation $\sigma_1(z)$ of a finite complex root tuple, prove
+$\sigma_1 \le \sigma_p$ for all $1 \le p \le \infty$, construct the normalized counterexample
+`NormalizedCounterexample` from any polynomial violating Borcea's $p = 1$ conjecture, and
+package all parts of Lemma 2.1(a)–(f) unconditionally on `NormalizedCounterexample`.
+-/
+
+section NormalizationAndLemma21
+
+/-- The $L^1$ mean deviation $\sigma_1$ of a root tuple `z : Fin n → ℂ`. -/
+noncomputable def meanDeviation {n : ℕ} (z : Fin n → ℂ) : ℝ :=
+  ⨅ w : ℂ, (∑ j : Fin n, ‖z j - w‖) / (n : ℝ)
+
+/-- At any geometric median `b`, `meanDeviation z` equals `(∑ j, ‖z j - b‖) / n`. -/
+theorem meanDeviation_eq_of_median {n : ℕ} (hn : 0 < n) (z : Fin n → ℂ) (b : ℂ)
+    (hb : ∀ w : ℂ, ∑ j : Fin n, ‖z j - b‖ ≤ ∑ j : Fin n, ‖z j - w‖) :
+    meanDeviation z = (∑ j : Fin n, ‖z j - b‖) / (n : ℝ) := by
+  have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+  apply le_antisymm
+  · refine ciInf_le ⟨0, ?_⟩ b
+    rintro _ ⟨w, rfl⟩
+    exact div_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) hn_pos.le
+  · refine le_ciInf fun w => div_le_div_of_nonneg_right (hb w) hn_pos.le
+
+/-- Monotonicity of normalized $\ell^p$ norms ($1 \le p < \infty$):
+    $\sigma_1(z) \le (\frac{1}{n} \sum_j \|z_j - w\|^p)^{1/p}$ for every $w \in \mathbb{C}$. -/
+theorem meanDeviation_le_p_variance {n : ℕ} (hn : 0 < n) (z : Fin n → ℂ)
+    (w : ℂ) {p : ℝ} (hp : 1 ≤ p) :
+    meanDeviation z ≤ ((∑ j : Fin n, ‖z j - w‖ ^ p) / (n : ℝ)) ^ (1 / p) := by
+  have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+  have hp_pos : (0 : ℝ) < p := by linarith
+  have hle_w : meanDeviation z ≤ (∑ j : Fin n, ‖z j - w‖) / (n : ℝ) := by
+    refine ciInf_le ⟨0, ?_⟩ w
+    rintro _ ⟨u, rfl⟩
+    exact div_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) hn_pos.le
+  refine hle_w.trans ?_
+  have hconv : ConvexOn ℝ (Set.Ici (0 : ℝ)) (fun x : ℝ => x ^ p) := Real.convexOn_rpow hp
+  have hw_nn : ∀ j ∈ (Finset.univ : Finset (Fin n)), (0 : ℝ) ≤ (n : ℝ)⁻¹ :=
+    fun _ _ => inv_nonneg.mpr hn_pos.le
+  have hw_sum : ∑ _j ∈ (Finset.univ : Finset (Fin n)), (n : ℝ)⁻¹ = 1 := by
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      mul_inv_cancel₀ hn_pos.ne']
+  have hjensen := hconv.map_sum_le hw_nn hw_sum (fun j _ => norm_nonneg (z j - w))
+  simp only [smul_eq_mul] at hjensen
+  have hLHS : ∑ j : Fin n, (n : ℝ)⁻¹ * ‖z j - w‖ = (∑ j : Fin n, ‖z j - w‖) / (n : ℝ) := by
+    rw [← Finset.mul_sum, inv_mul_eq_div]
+  have hRHS : ∑ j : Fin n, (n : ℝ)⁻¹ * ‖z j - w‖ ^ p =
+      (∑ j : Fin n, ‖z j - w‖ ^ p) / (n : ℝ) := by
+    rw [← Finset.mul_sum, inv_mul_eq_div]
+  rw [hLHS, hRHS] at hjensen
+  have havg_nn : 0 ≤ (∑ j : Fin n, ‖z j - w‖) / (n : ℝ) :=
+    div_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) hn_pos.le
+  have hrpow := Real.rpow_le_rpow (Real.rpow_nonneg havg_nn p) hjensen (by positivity : (0 : ℝ) ≤ 1 / p)
+  have hid : (((∑ j : Fin n, ‖z j - w‖) / (n : ℝ)) ^ p) ^ (1 / p) =
+      (∑ j : Fin n, ‖z j - w‖) / (n : ℝ) := by
+    rw [one_div, Real.rpow_rpow_inv havg_nn hp_pos.ne']
+  rwa [hid] at hrpow
+
+/-- Monotonicity for $p = \infty$ (Sendov radius):
+    if `∀ j, ‖z j - w‖ ≤ R`, then `meanDeviation z ≤ R`. -/
+theorem meanDeviation_le_inf_variance {n : ℕ} (hn : 0 < n) (z : Fin n → ℂ)
+    (w : ℂ) {R : ℝ} (hR : ∀ j : Fin n, ‖z j - w‖ ≤ R) :
+    meanDeviation z ≤ R := by
+  have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+  have hle_w : meanDeviation z ≤ (∑ j : Fin n, ‖z j - w‖) / (n : ℝ) := by
+    refine ciInf_le ⟨0, ?_⟩ w
+    rintro _ ⟨u, rfl⟩
+    exact div_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) hn_pos.le
+  refine hle_w.trans ?_
+  rw [div_le_iff₀ hn_pos]
+  calc ∑ j : Fin n, ‖z j - w‖ ≤ ∑ _j : Fin n, R := Finset.sum_le_sum fun j _ => hR j
+    _ = (n : ℝ) * R := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    _ = R * (n : ℝ) := mul_comm _ _
+
+/-- Vieta's formula for the second-highest coefficient of `∏ i ∈ s, (X - C (f i))`. -/
+private lemma coeff_sub_one_prod_X_sub_C {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (f : ι → ℂ) (hs : s.Nonempty) :
+    (∏ i ∈ s, (Polynomial.X - Polynomial.C (f i))).coeff (s.card - 1) = -∑ i ∈ s, f i := by
+  induction s using Finset.induction_on with
+  | empty => exact False.elim (Finset.not_nonempty_empty hs)
+  | @insert a s ha ih =>
+    rw [Finset.prod_insert ha, Finset.sum_insert ha, Finset.card_insert_of_notMem ha,
+      Nat.add_sub_cancel]
+    by_cases hs' : s.Nonempty
+    · set P : Polynomial ℂ := ∏ i ∈ s, (Polynomial.X - Polynomial.C (f i))
+      have hP_mon : P.Monic :=
+        Polynomial.monic_prod_of_monic s _ fun i _ => Polynomial.monic_X_sub_C (f i)
+      have hP_deg : P.natDegree = s.card := natDegree_prod_X_sub_C s f
+      have hP_lead : P.coeff s.card = 1 := by rw [← hP_deg]; exact hP_mon.leadingCoeff
+      have hP_prev : P.coeff (s.card - 1) = -∑ i ∈ s, f i := ih hs'
+      have hcard_pos : 0 < s.card := Finset.card_pos.mpr hs'
+      have hmul : (Polynomial.X - Polynomial.C (f a)) * P =
+          Polynomial.X * P - Polynomial.C (f a) * P := sub_mul _ _ _
+      rw [hmul, Polynomial.coeff_sub, Polynomial.coeff_C_mul, hP_lead, mul_one]
+      have hXcoeff : (Polynomial.X * P).coeff s.card = P.coeff (s.card - 1) := by
+        conv_lhs => rw [← Nat.sub_add_cancel hcard_pos]
+        exact Polynomial.coeff_X_mul P (s.card - 1)
+      rw [hXcoeff, hP_prev]
+      ring
+    · rw [Finset.not_nonempty_iff_eq_empty] at hs'
+      subst hs'
+      simp [Polynomial.coeff_X, Polynomial.coeff_C]
+
+/-- AM–GM product bound in squared-mean form:
+    `∏ k : Fin m, a k ≤ ((∑ k : Fin m, (a k) ^ 2) / m) ^ ((m : ℝ) / 2)`. -/
+private lemma prod_le_mean_sq_rpow {m : ℕ} (hm : 0 < m) (a : Fin m → ℝ)
+    (ha : ∀ k : Fin m, 0 ≤ a k) :
+    ∏ k : Fin m, a k ≤ ((∑ k : Fin m, (a k) ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2) := by
+  have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have hw_nn : ∀ k ∈ (Finset.univ : Finset (Fin m)), (0 : ℝ) ≤ (m : ℝ)⁻¹ :=
+    fun _ _ => inv_nonneg.mpr hm_pos.le
+  have hw_sum : ∑ _k ∈ (Finset.univ : Finset (Fin m)), (m : ℝ)⁻¹ = 1 := by
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      mul_inv_cancel₀ hm_pos.ne']
+  have hgm := Real.geom_mean_le_arith_mean_weighted Finset.univ (fun _ => (m : ℝ)⁻¹)
+    (fun k => (a k) ^ 2) hw_nn hw_sum (fun k _ => sq_nonneg (a k))
+  have hRHS : ∑ k : Fin m, (m : ℝ)⁻¹ * (a k) ^ 2 = (∑ k : Fin m, (a k) ^ 2) / (m : ℝ) := by
+    rw [← Finset.mul_sum, inv_mul_eq_div]
+  rw [hRHS] at hgm
+  have hgm_nn : 0 ≤ ∏ k : Fin m, ((a k) ^ 2) ^ ((m : ℝ)⁻¹) :=
+    Finset.prod_nonneg fun k _ => Real.rpow_nonneg (sq_nonneg (a k)) _
+  have hpow := pow_le_pow_left₀ hgm_nn hgm m
+  have hLHS_pow : (∏ k : Fin m, ((a k) ^ 2) ^ ((m : ℝ)⁻¹)) ^ m = (∏ k : Fin m, a k) ^ 2 := by
+    rw [← Finset.prod_pow, ← Finset.prod_pow]
+    refine Finset.prod_congr rfl fun k _ => ?_
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (sq_nonneg (a k)), inv_mul_cancel₀ hm_pos.ne',
+      Real.rpow_one]
+  rw [hLHS_pow] at hpow
+  have hsqrt := Real.sqrt_le_sqrt hpow
+  rw [Real.sqrt_sq (Finset.prod_nonneg fun k _ => ha k)] at hsqrt
+  have hs_nn : 0 ≤ (∑ k : Fin m, (a k) ^ 2) / (m : ℝ) :=
+    div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hm_pos.le
+  have hRHS_eq : Real.sqrt (((∑ k : Fin m, (a k) ^ 2) / (m : ℝ)) ^ m) =
+      ((∑ k : Fin m, (a k) ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2) := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hs_nn]
+    ring_nf
+  rwa [hRHS_eq] at hsqrt
+
+/-- A normalized counterexample to Borcea's $p = 1$ conjecture in degree $n = m + 1 \ge 2$,
+    matching Section 2 of the manuscript verbatim:
+    - centroid of zeros and critical points at $0$,
+    - geometric median $b$ with $\sum_{j} \|z_j - b\| = n$,
+    - offending zero $a = z_0 \in \mathbb{R}_{\ge 0}$,
+    - every critical point $\zeta_k$ satisfies $\|a - \zeta_k\| > 1$. -/
+structure NormalizedCounterexample (m : ℕ) where
+  hm : 0 < m
+  z : Fin (m + 1) → ℂ
+  ζ : Fin m → ℂ
+  b : ℂ
+  hP_deriv : (∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (z j))).derivative =
+    Polynomial.C ((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (Polynomial.X - Polynomial.C (ζ k))
+  hz_sum : ∑ j : Fin (m + 1), z j = 0
+  hζ_sum : ∑ k : Fin m, ζ k = 0
+  ha_im : (z 0).im = 0
+  ha_re_nonneg : 0 ≤ (z 0).re
+  hb_med : ∀ w : ℂ, ∑ j : Fin (m + 1), ‖z j - b‖ ≤ ∑ j : Fin (m + 1), ‖z j - w‖
+  hnorm : ∑ j : Fin (m + 1), ‖z j - b‖ = ((m + 1 : ℕ) : ℝ)
+  hcrit : ∀ k : Fin m, 1 < ‖z 0 - ζ k‖
+
+/-- **Section 2 Normalization Reduction**:
+    If a complex polynomial `P` of degree `m + 1` (`0 < m`) with root tuple `z` has a root
+    `z i₀` whose distance to every critical point of `P` strictly exceeds `meanDeviation z`,
+    then there exists a `NormalizedCounterexample m`. -/
+theorem exists_normalized_counterexample {m : ℕ} (hm : 0 < m)
+    (P : Polynomial ℂ) (z : Fin (m + 1) → ℂ) (hP_ne : P ≠ 0)
+    (hP_fac : P = Polynomial.C P.leadingCoeff *
+      ∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (z j)))
+    (i₀ : Fin (m + 1))
+    (hfail : ∀ ζ : ℂ, P.derivative.eval ζ = 0 → meanDeviation z < ‖z i₀ - ζ‖) :
+    Nonempty (NormalizedCounterexample m) := by
+  have hm1_pos : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
+  have hm1_ne_c : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by exact_mod_cast hm1_pos.ne'
+  obtain ⟨b₀, hb₀_med⟩ := exists_geometric_median (Nat.succ_pos m) z
+  let σ : ℝ := meanDeviation z
+  have hσ_eq : σ = (∑ j : Fin (m + 1), ‖z j - b₀‖) / ((m + 1 : ℕ) : ℝ) :=
+    meanDeviation_eq_of_median (Nat.succ_pos m) z b₀ hb₀_med
+  have hσ_nonneg : 0 ≤ σ := by
+    rw [hσ_eq]
+    exact div_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) hm1_pos.le
+  have hσ_pos : 0 < σ := by
+    by_contra hle
+    push Not at hle
+    have hσ0 : σ = 0 := le_antisymm hle hσ_nonneg
+    have hsum0 : ∑ j : Fin (m + 1), ‖z j - b₀‖ = 0 := by
+      have := hσ_eq.symm.trans hσ0
+      exact (div_eq_zero_iff.mp this).resolve_right hm1_pos.ne'
+    have hall_eq : ∀ j : Fin (m + 1), z j = b₀ := fun j => by
+      have h0 : ‖z j - b₀‖ = 0 :=
+        (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => norm_nonneg _).mp hsum0 j (Finset.mem_univ j)
+      exact sub_eq_zero.mp (norm_eq_zero.mp h0)
+    have hderiv0 : P.derivative.eval (z i₀) = 0 := by
+      rw [hP_fac, Polynomial.derivative_C_mul, Polynomial.eval_mul, Polynomial.eval_C,
+        eval_derivative_root_product]
+      have hsum_zero : ∑ i : Fin (m + 1), ∏ j ∈ Finset.univ.erase i, (z i₀ - z j) = 0 := by
+        refine Finset.sum_eq_zero fun i _ => ?_
+        have hcard_gt : 1 < (Finset.univ : Finset (Fin (m + 1))).card := by
+          rw [Finset.card_univ, Fintype.card_fin]; omega
+        obtain ⟨j, hj⟩ := Finset.exists_mem_ne hcard_gt i
+        refine Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hj.2, Finset.mem_univ j⟩) ?_
+        rw [hall_eq i₀, hall_eq j, sub_self]
+      rw [hsum_zero, mul_zero]
+    have hcontra := hfail (z i₀) hderiv0
+    rw [sub_self, norm_zero] at hcontra
+    linarith
+  let μ₀ : ℂ := (∑ j : Fin (m + 1), z j) / ((m + 1 : ℕ) : ℂ)
+  let a₁ : ℂ := (z i₀ - μ₀) / (σ : ℂ)
+  let u : ℂ := if a₁ = 0 then 1 else ((‖a₁‖ : ℝ) : ℂ) / a₁
+  have hu_norm : ‖u‖ = 1 := by
+    dsimp [u]
+    split_ifs with ha1
+    · exact norm_one
+    · rw [norm_div, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg a₁),
+        div_self (norm_ne_zero_iff.mpr ha1)]
+  have hu_ne : u ≠ 0 := norm_ne_zero_iff.mp (by rw [hu_norm]; exact one_ne_zero)
+  have hσc_ne : (σ : ℂ) ≠ 0 := by exact_mod_cast hσ_pos.ne'
+  let α : ℂ := u / (σ : ℂ)
+  have hα_ne : α ≠ 0 := div_ne_zero hu_ne hσc_ne
+  let φ : ℂ → ℂ := fun w => α * (w - μ₀)
+  have hφ_sub : ∀ w₁ w₂ : ℂ, φ w₁ - φ w₂ = α * (w₁ - w₂) := fun w₁ w₂ => by dsimp [φ]; ring
+  have hφ_dist : ∀ w₁ w₂ : ℂ, ‖φ w₁ - φ w₂‖ = ‖w₁ - w₂‖ / σ := fun w₁ w₂ => by
+    rw [hφ_sub, norm_mul]
+    dsimp [α]
+    rw [norm_div, hu_norm, Complex.norm_real, Real.norm_of_nonneg hσ_pos.le, one_div,
+      inv_mul_eq_div]
+  let e : Fin (m + 1) ≃ Fin (m + 1) := Equiv.swap 0 i₀
+  let z' : Fin (m + 1) → ℂ := fun j => φ (z (e j))
+  let b' : ℂ := φ b₀
+  have hz'_sum : ∑ j : Fin (m + 1), z' j = 0 := by
+    calc ∑ j : Fin (m + 1), z' j
+        = ∑ j : Fin (m + 1), φ (z j) := Equiv.sum_comp e (fun j => φ (z j))
+      _ = α * ∑ j : Fin (m + 1), (z j - μ₀) := by simp only [φ, Finset.mul_sum]
+      _ = α * ((∑ j : Fin (m + 1), z j) - ((m + 1 : ℕ) : ℂ) * μ₀) := by
+        rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+          nsmul_eq_mul]
+      _ = 0 := by
+        dsimp [μ₀]
+        rw [mul_div_cancel₀ _ hm1_ne_c, sub_self, mul_zero]
+  have hz'0_eq : z' 0 = u * a₁ := by
+    dsimp [z', e, φ, α, a₁]
+    rw [Equiv.swap_apply_left]
+    ring
+  have ha'_im : (z' 0).im = 0 := by
+    rw [hz'0_eq]
+    dsimp [u]
+    split_ifs with ha1
+    · simp [ha1]
+    · rw [div_mul_cancel₀ _ ha1, Complex.ofReal_im]
+  have ha'_re : 0 ≤ (z' 0).re := by
+    rw [hz'0_eq]
+    dsimp [u]
+    split_ifs with ha1
+    · simp [ha1]
+    · rw [div_mul_cancel₀ _ ha1, Complex.ofReal_re]
+      exact norm_nonneg a₁
+  have hb'_med : ∀ w : ℂ, ∑ j : Fin (m + 1), ‖z' j - b'‖ ≤ ∑ j : Fin (m + 1), ‖z' j - w‖ := by
+    intro w
+    let w₀ : ℂ := μ₀ + α⁻¹ * w
+    have hφw₀ : φ w₀ = w := by
+      dsimp [φ, w₀]
+      rw [add_sub_cancel_left, mul_inv_cancel_left₀ hα_ne]
+    rw [← hφw₀]
+    calc ∑ j : Fin (m + 1), ‖z' j - b'‖
+        = ∑ j : Fin (m + 1), ‖φ (z j) - φ b₀‖ := Equiv.sum_comp e (fun j => ‖φ (z j) - φ b₀‖)
+      _ = (∑ j : Fin (m + 1), ‖z j - b₀‖) / σ := by
+        simp_rw [hφ_dist, Finset.sum_div]
+      _ ≤ (∑ j : Fin (m + 1), ‖z j - w₀‖) / σ :=
+        div_le_div_of_nonneg_right (hb₀_med w₀) hσ_pos.le
+      _ = ∑ j : Fin (m + 1), ‖φ (z j) - φ w₀‖ := by
+        simp_rw [hφ_dist, Finset.sum_div]
+      _ = ∑ j : Fin (m + 1), ‖z' j - φ w₀‖ := (Equiv.sum_comp e (fun j => ‖φ (z j) - φ w₀‖)).symm
+  have hnorm' : ∑ j : Fin (m + 1), ‖z' j - b'‖ = ((m + 1 : ℕ) : ℝ) := by
+    calc ∑ j : Fin (m + 1), ‖z' j - b'‖
+        = ∑ j : Fin (m + 1), ‖φ (z j) - φ b₀‖ := Equiv.sum_comp e (fun j => ‖φ (z j) - φ b₀‖)
+      _ = (∑ j : Fin (m + 1), ‖z j - b₀‖) / σ := by simp_rw [hφ_dist, Finset.sum_div]
+      _ = ((m + 1 : ℕ) : ℝ) := by
+        have hsum_eq : ∑ j : Fin (m + 1), ‖z j - b₀‖ = σ * ((m + 1 : ℕ) : ℝ) := by
+          rw [hσ_eq, div_mul_cancel₀ _ hm1_pos.ne']
+        rw [hsum_eq, mul_div_cancel_left₀ _ hσ_pos.ne']
+  -- Factor the normalized derivative `P'.derivative = (m + 1) * ∏ (X - ζ' k)`
+  let P' : Polynomial ℂ := ∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (z' j))
+  have hP'_mon : P'.Monic :=
+    Polynomial.monic_prod_of_monic Finset.univ _ fun j _ => Polynomial.monic_X_sub_C (z' j)
+  have hP'_deg : P'.natDegree = m + 1 := by
+    dsimp [P']
+    rw [natDegree_prod_X_sub_C, Finset.card_univ, Fintype.card_fin]
+  let Q' : Polynomial ℂ := Polynomial.C (((m + 1 : ℕ) : ℂ)⁻¹) * P'.derivative
+  have hQ'_deg : Q'.natDegree = m := by
+    apply le_antisymm
+    · refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk => ?_
+      dsimp [Q']
+      rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative]
+      have hlt : P'.natDegree < k + 1 := by rw [hP'_deg]; omega
+      rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt, zero_mul, mul_zero]
+    · refine Polynomial.le_natDegree_of_ne_zero ?_
+      dsimp [Q']
+      rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative]
+      have hcast : ((m : ℂ) + 1) = ((m + 1 : ℕ) : ℂ) := by push_cast; rfl
+      rw [hcast, ← hP'_deg, Polynomial.coeff_natDegree, hP'_mon.leadingCoeff, one_mul,
+        inv_mul_cancel₀ hm1_ne_c]
+      exact one_ne_zero
+  have hQ'_mon : Q'.Monic := by
+    change Q'.coeff Q'.natDegree = 1
+    rw [hQ'_deg]
+    dsimp [Q']
+    rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative]
+    have hcast : ((m : ℂ) + 1) = ((m + 1 : ℕ) : ℂ) := by push_cast; rfl
+    rw [hcast, ← hP'_deg, Polynomial.coeff_natDegree, hP'_mon.leadingCoeff, one_mul,
+      inv_mul_cancel₀ hm1_ne_c]
+  obtain ⟨ζ', hζ'_fac⟩ := exists_monic_prod_of_natDegree m Q' hQ'_mon hQ'_deg
+  have hP'_deriv : P'.derivative =
+      Polynomial.C ((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (Polynomial.X - Polynomial.C (ζ' k)) := by
+    rw [← hζ'_fac]
+    dsimp [Q']
+    rw [← mul_assoc, ← Polynomial.C_mul, mul_inv_cancel₀ hm1_ne_c, Polynomial.C_1, one_mul]
+  -- Centroid of critical points `∑ k, ζ' k = 0` via Vieta on `coeff (m - 1)`
+  have hζ'_sum : ∑ k : Fin m, ζ' k = 0 := by
+    have hcoeff := congrArg (fun p : Polynomial ℂ => p.coeff (m - 1)) hP'_deriv
+    rw [Polynomial.coeff_derivative, Polynomial.coeff_C_mul] at hcoeff
+    have hm_sub : m - 1 + 1 = m := Nat.sub_add_cancel (Nat.succ_le_of_lt hm)
+    have hLHS_vieta : P'.coeff m = -∑ j : Fin (m + 1), z' j := by
+      have h := coeff_sub_one_prod_X_sub_C (Finset.univ : Finset (Fin (m + 1))) z'
+        ⟨0, Finset.mem_univ 0⟩
+      simpa [P'] using h
+    have hRHS_vieta : (∏ k : Fin m, (Polynomial.X - Polynomial.C (ζ' k))).coeff (m - 1) =
+        -∑ k : Fin m, ζ' k := by
+      have h := coeff_sub_one_prod_X_sub_C (Finset.univ : Finset (Fin m)) ζ'
+        ⟨⟨0, hm⟩, Finset.mem_univ _⟩
+      simpa using h
+    rw [hm_sub, hLHS_vieta, hz'_sum, neg_zero, zero_mul, hRHS_vieta] at hcoeff
+    have hneg : -∑ k : Fin m, ζ' k = 0 := (mul_eq_zero.mp hcoeff.symm).resolve_left hm1_ne_c
+    exact neg_eq_zero.mp hneg
+  -- Every critical point `ζ' k` satisfies `1 < ‖z' 0 - ζ' k‖`
+  have hcrit' : ∀ k : Fin m, 1 < ‖z' 0 - ζ' k‖ := by
+    intro k
+    have hP'_zero : P'.derivative.eval (ζ' k) = 0 := by
+      rw [hP'_deriv, Polynomial.eval_mul, Polynomial.eval_C, eval_root_product]
+      rw [Finset.prod_eq_zero (Finset.mem_univ k) (sub_self _), mul_zero]
+    let x : ℂ := μ₀ + α⁻¹ * ζ' k
+    have hφx : φ x = ζ' k := by
+      dsimp [φ, x]
+      rw [add_sub_cancel_left, mul_inv_cancel_left₀ hα_ne]
+    have hP_zero : P.derivative.eval x = 0 := by
+      rw [hP_fac, Polynomial.derivative_C_mul, Polynomial.eval_mul, Polynomial.eval_C,
+        eval_derivative_root_product]
+      have hscale : P'.derivative.eval (ζ' k) =
+          α ^ m * ∑ i : Fin (m + 1), ∏ j ∈ Finset.univ.erase i, (x - z j) := by
+        dsimp [P']
+        rw [eval_derivative_root_product]
+        have hterm : ∀ i : Fin (m + 1),
+            ∏ j ∈ Finset.univ.erase i, (ζ' k - z' j) =
+              α ^ m * ∏ j ∈ Finset.univ.erase (e i), (x - z j) := by
+          intro i
+          have h1 : ∀ j ∈ Finset.univ.erase i, ζ' k - z' j = α * (x - z (e j)) := fun j _ => by
+            rw [← hφx]; exact hφ_sub x (z (e j))
+          rw [Finset.prod_congr rfl h1, Finset.prod_mul_distrib, Finset.prod_const]
+          have hcard : (Finset.univ.erase i : Finset (Fin (m + 1))).card = m := by
+            rw [Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ, Fintype.card_fin]
+            omega
+          rw [hcard]
+          congr 1
+          refine Finset.prod_equiv e (fun j => ?_) (fun _ _ => rfl)
+          simp [Finset.mem_erase, e.apply_eq_iff_eq]
+        simp_rw [hterm, ← Finset.mul_sum]
+        congr 1
+        exact Equiv.sum_comp e (fun i => ∏ j ∈ Finset.univ.erase i, (x - z j))
+      rw [hscale] at hP'_zero
+      have hsum0 : ∑ i : Fin (m + 1), ∏ j ∈ Finset.univ.erase i, (x - z j) = 0 :=
+        (mul_eq_zero.mp hP'_zero).resolve_left (pow_ne_zero m hα_ne)
+      rw [hsum0, mul_zero]
+    have hgt := hfail x hP_zero
+    have hdist_eq : ‖z' 0 - ζ' k‖ = ‖z i₀ - x‖ / σ := by
+      rw [← hφx]
+      have hz0 : z' 0 = φ (z i₀) := by dsimp [z', e]; rw [Equiv.swap_apply_left]
+      rw [hz0, hφ_dist]
+    rw [hdist_eq, one_lt_div hσ_pos]
+    exact hgt
+  exact ⟨⟨hm, z', ζ', b', hP'_deriv, hz'_sum, hζ'_sum, ha'_im, ha'_re, hb'_med, hnorm', hcrit'⟩⟩
+
+namespace NormalizedCounterexample
+
+variable {m : ℕ} (nc : NormalizedCounterexample m)
+
+/-- **Lemma 2.1(a), part 1**: Malamud–Pereira $L^1$ majorization
+    `∑ k, ‖ζ k - b‖ ≤ m`. -/
+theorem majorization : ∑ k : Fin m, ‖nc.ζ k - nc.b‖ ≤ (m : ℝ) := by
+  have h := malamud_pereira_l1_majorization nc.hm nc.z nc.ζ nc.b nc.hP_deriv
+  rw [nc.hnorm] at h
+  have hcancel : ((m : ℝ) / ((m + 1 : ℕ) : ℝ)) * ((m + 1 : ℕ) : ℝ) = (m : ℝ) :=
+    div_mul_cancel₀ _ (by positivity)
+  linarith
+
+/-- **Lemma 2.1(a), part 2**: Geometric median norm bound `‖b‖ ≤ 1`. -/
+theorem rho_le_one : ‖nc.b‖ ≤ 1 :=
+  median_norm_le_one (Nat.succ_pos m) nc.z nc.b nc.hz_sum nc.hnorm
+
+/-- The offending zero `a = z 0` is distinct from the geometric median `b`. -/
+theorem c_ne_zero : nc.z 0 - nc.b ≠ 0 := by
+  intro hc
+  have hab : nc.z 0 = nc.b := sub_eq_zero.mp hc
+  have hgt : (m : ℝ) < ∑ k : Fin m, ‖nc.ζ k - nc.b‖ := by
+    calc (m : ℝ) = ∑ _k : Fin m, (1 : ℝ) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+      _ < ∑ k : Fin m, ‖nc.ζ k - nc.b‖ := by
+        refine Finset.sum_lt_sum_of_nonempty ⟨⟨0, nc.hm⟩, Finset.mem_univ _⟩ fun k _ => ?_
+        rw [← hab, norm_sub_rev]
+        exact nc.hcrit k
+  linarith [nc.majorization]
+
+/-- Positivity of the offset radius `r₁ = ‖a - b‖ > 0`. -/
+theorem r_pos : 0 < ‖nc.z 0 - nc.b‖ := norm_pos_iff.mpr nc.c_ne_zero
+
+/-- **Lemma 2.1(b)**: Separated Walsh two-circle upper bound `r₁ ≤ (n + 1) / 2`. -/
+theorem r_le_half : ‖nc.z 0 - nc.b‖ ≤ ((m : ℝ) + 2) / 2 := by
+  let z_rest : Fin m → ℂ := fun k => nc.z k.succ
+  have hsum : ‖nc.z 0 - nc.b‖ + ∑ k : Fin m, ‖z_rest k - nc.b‖ = (m : ℝ) + 1 := by
+    have h := nc.hnorm
+    rw [Fin.sum_univ_succ] at h
+    push_cast at h
+    exact h
+  have hP_split : (Polynomial.X - Polynomial.C (nc.z 0)) *
+      ∏ k : Fin m, (Polynomial.X - Polynomial.C (z_rest k)) =
+      ∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (nc.z j)) := by
+    rw [Fin.prod_univ_succ]
+  refine walsh_separated_r_bound nc.hm (nc.z 0) nc.b z_rest hsum fun w hw => ?_
+  rw [hP_split, nc.hP_deriv, Polynomial.eval_mul, Polynomial.eval_C, eval_root_product] at hw
+  have hm1_ne : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by positivity
+  have hprod0 : ∏ k : Fin m, (w - nc.ζ k) = 0 := (mul_eq_zero.mp hw).resolve_left hm1_ne
+  obtain ⟨k, _, hk⟩ := Finset.prod_eq_zero_iff.mp hprod0
+  have hwk : w = nc.ζ k := sub_eq_zero.mp hk
+  rw [hwk, norm_sub_rev]
+  exact nc.hcrit k
+
+/-- **Lemma 2.1(c)**: Exact mean reciprocal bound `‖μ - a‖ ≤ 2 * r₁`. -/
+theorem mean_reciprocal :
+    ‖(∑ k : Fin m, (nc.z 0 - nc.ζ k)⁻¹) / (m : ℂ) - nc.z 0‖ ≤ 2 * ‖nc.z 0 - nc.b‖ := by
+  have ha_star : starRingEnd ℂ (nc.z 0) = nc.z 0 := by
+    apply Complex.ext
+    · simp
+    · simp [nc.ha_im]
+  have h := mean_reciprocal_bound Finset.univ nc.ζ (nc.z 0) nc.b
+    ⟨⟨0, nc.hm⟩, Finset.mem_univ _⟩ ha_star nc.hζ_sum
+    (fun k _ => nc.hcrit k) (by simpa using nc.majorization)
+  simpa using h
+
+/-- **Lemma 2.1(e) Identity (E7)**:
+    `∫ t in 0..1, ∏ k, (1 - t * c / (a - ζ k)) = -P(b) / (c * P'(a))`. -/
+theorem e7_integral_identity :
+    (∫ t : ℝ in (0 : ℝ)..1,
+        ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * ((nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)))) =
+      -(∏ j : Fin (m + 1), (nc.b - nc.z j)) /
+        ((nc.z 0 - nc.b) * (((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (nc.z 0 - nc.ζ k))) := by
+  let P : Polynomial ℂ := ∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (nc.z j))
+  have ha : P.eval (nc.z 0) = 0 := by
+    dsimp [P]
+    rw [eval_root_product]
+    exact Finset.prod_eq_zero (Finset.mem_univ 0) (sub_self _)
+  have hne_crit : ∀ k ∈ (Finset.univ : Finset (Fin m)), nc.z 0 - nc.ζ k ≠ 0 := fun k _ =>
+    norm_pos_iff.mp (lt_trans zero_lt_one (nc.hcrit k))
+  have hm1_ne : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by positivity
+  have hd_eq : P.derivative.eval (nc.z 0) =
+      ((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (nc.z 0 - nc.ζ k) := by
+    dsimp [P]
+    rw [nc.hP_deriv, Polynomial.eval_mul, Polynomial.eval_C, eval_root_product]
+  have hd_ne : P.derivative.eval (nc.z 0) ≠ 0 := by
+    rw [hd_eq]
+    exact mul_ne_zero hm1_ne (Finset.prod_ne_zero_iff.mpr hne_crit)
+  have hcrit_int := critical_product_integral Finset.univ nc.ζ P (nc.z 0) (nc.z 0 - nc.b)
+    ((m + 1 : ℕ) : ℂ) ha nc.c_ne_zero hd_ne hm1_ne nc.hP_deriv hne_crit
+  have hsub : nc.z 0 - (nc.z 0 - nc.b) = nc.b := by ring
+  rw [hsub, hd_eq] at hcrit_int
+  have hPb : P.eval nc.b = ∏ j : Fin (m + 1), (nc.b - nc.z j) := eval_root_product _ _ _
+  rwa [hPb] at hcrit_int
+
+/-- **Lemma 2.1(e) & (f) Sharp Integral Bound**:
+    `‖∫₀¹ F(t) dt‖ ≤ n⁻¹ * exp(1 - r₁ - n * ρ² / 8) * s^(m/2)`. -/
+theorem e7_integral_bound :
+    ‖∫ t : ℝ in (0 : ℝ)..1,
+        ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * ((nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)))‖ ≤
+      (((m + 1 : ℕ) : ℝ)⁻¹) *
+        Real.exp (1 - ‖nc.z 0 - nc.b‖ - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
+        ((∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2) := by
+  rw [nc.e7_integral_identity, norm_div, norm_neg, norm_mul, norm_mul, Complex.norm_natCast]
+  have hprod_split : ∏ j : Fin (m + 1), (nc.b - nc.z j) =
+      (nc.b - nc.z 0) * ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), (nc.b - nc.z j) :=
+    (Finset.mul_prod_erase Finset.univ (fun j => nc.b - nc.z j) (Finset.mem_univ 0)).symm
+  rw [hprod_split, norm_mul, norm_sub_rev nc.b (nc.z 0), Complex.norm_prod, Complex.norm_prod]
+  have hr_ne : ‖nc.z 0 - nc.b‖ ≠ 0 := nc.r_pos.ne'
+  have hprod_crit_pos : 0 < ∏ k : Fin m, ‖nc.z 0 - nc.ζ k‖ :=
+    Finset.prod_pos fun k _ => lt_trans zero_lt_one (nc.hcrit k)
+  have hm1_pos : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
+  -- Cancel `‖z 0 - b‖` from numerator and denominator
+  have hcancel :
+      ‖nc.z 0 - nc.b‖ * (∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖nc.b - nc.z j‖) /
+        (‖nc.z 0 - nc.b‖ * (((m + 1 : ℕ) : ℝ) * ∏ k : Fin m, ‖nc.z 0 - nc.ζ k‖)) =
+      (((m + 1 : ℕ) : ℝ)⁻¹) *
+        (∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖nc.z j - nc.b‖) *
+        (∏ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖) := by
+    have hinv_prod : (∏ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖) =
+        (∏ k : Fin m, ‖nc.z 0 - nc.ζ k‖)⁻¹ := by
+      simp_rw [norm_inv, Finset.prod_inv_distrib]
+    have hrev : ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖nc.b - nc.z j‖ =
+        ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖nc.z j - nc.b‖ :=
+      Finset.prod_congr rfl fun j _ => norm_sub_rev nc.b (nc.z j)
+    rw [hinv_prod, hrev]
+    field_simp [hr_ne, hm1_pos.ne', hprod_crit_pos.ne']
+  rw [hcancel]
+  -- Bound the deleted root product via `median_root_deviation_bound` + `deletion_product_bound`
+  have hdev := median_root_deviation_bound Finset.univ nc.z nc.b nc.hz_sum nc.hb_med
+  have hdel := deletion_product_bound (Finset.univ : Finset (Fin (m + 1)))
+    (fun j => ‖nc.z j - nc.b‖) (Finset.mem_univ 0) (norm_nonneg nc.b)
+    (fun j _ => norm_nonneg _) (by simpa using nc.hnorm) hdev
+  simp only [Finset.card_univ, Fintype.card_fin] at hdel
+  -- Bound `∏ k, ‖q k‖` via AM–GM
+  have hgm := prod_le_mean_sq_rpow nc.hm (fun k => ‖(nc.z 0 - nc.ζ k)⁻¹‖)
+    (fun k => norm_nonneg _)
+  have hdel_nn : 0 ≤ ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖nc.z j - nc.b‖ :=
+    Finset.prod_nonneg fun _ _ => norm_nonneg _
+  have hgm_nn : 0 ≤ ∏ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ :=
+    Finset.prod_nonneg fun _ _ => norm_nonneg _
+  have hmul_le := mul_le_mul hdel hgm hgm_nn (Real.exp_pos _).le
+  have hstep := mul_le_mul_of_nonneg_left hmul_le (inv_nonneg.mpr hm1_pos.le)
+  linarith [mul_assoc (((m + 1 : ℕ) : ℝ)⁻¹)
+    (∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖nc.z j - nc.b‖)
+    (∏ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖),
+    mul_assoc (((m + 1 : ℕ) : ℝ)⁻¹)
+    (Real.exp (1 - ‖nc.z 0 - nc.b‖ - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8))
+    (((∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2))]
+
+/-- **Lemma 2.1(f) Endpoint Bound**:
+    `‖F(1)‖ ≤ exp(1 - n * ρ² / 8) * s^(m/2)`. -/
+theorem F1_bound :
+    ‖∏ k : Fin m, ((1 : ℂ) - (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k))‖ ≤
+      Real.exp (1 - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
+        ((∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2) / (m : ℝ)) ^ ((m : ℝ) / 2) := by
+  let P : Polynomial ℂ := ∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (nc.z j))
+  have hne_crit : ∀ k ∈ (Finset.univ : Finset (Fin m)), nc.z 0 - nc.ζ k ≠ 0 := fun k _ =>
+    norm_pos_iff.mp (lt_trans zero_lt_one (nc.hcrit k))
+  have hm1_pos : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
+  have hm1_ne : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by exact_mod_cast hm1_pos.ne'
+  have hprod_eq : ∏ k : Fin m, ((1 : ℂ) - (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)) =
+      P.derivative.eval nc.b / (((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (nc.z 0 - nc.ζ k)) := by
+    have hb_eq : P.derivative.eval nc.b =
+        ((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (nc.b - nc.ζ k) := by
+      dsimp [P]
+      rw [nc.hP_deriv, Polynomial.eval_mul, Polynomial.eval_C, eval_root_product]
+    have hnorm_prod := normalized_root_product Finset.univ nc.ζ (nc.z 0) (nc.z 0 - nc.b) 1 hne_crit
+    simp only [Complex.ofReal_one, mul_one, one_mul, sub_sub_cancel] at hnorm_prod
+    rw [hb_eq, ← hnorm_prod]
+    have hprod_ne : (∏ k : Fin m, (nc.z 0 - nc.ζ k)) ≠ 0 :=
+      Finset.prod_ne_zero_iff.mpr hne_crit
+    field_simp [hm1_ne, hprod_ne]
+  rw [hprod_eq, norm_div, norm_mul, Complex.norm_natCast, Complex.norm_prod]
+  obtain ⟨u, hu_sum, hvec, hun⟩ := median_subgradient_certificate Finset.univ nc.z nc.b nc.hb_med
+  have hderiv_bd := derivative_entropy_bound Finset.univ nc.z u nc.b nc.hz_sum hu_sum hvec hun
+    (by simpa using nc.hnorm)
+  simp only [Finset.card_univ, Fintype.card_fin] at hderiv_bd
+  have hgm := prod_le_mean_sq_rpow nc.hm (fun k => ‖(nc.z 0 - nc.ζ k)⁻¹‖)
+    (fun k => norm_nonneg _)
+  have hprod_crit_pos : 0 < ∏ k : Fin m, ‖nc.z 0 - nc.ζ k‖ :=
+    Finset.prod_pos fun k _ => lt_trans zero_lt_one (nc.hcrit k)
+  have hinv_prod : (∏ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖) =
+      (∏ k : Fin m, ‖nc.z 0 - nc.ζ k‖)⁻¹ := by
+    simp_rw [norm_inv, Finset.prod_inv_distrib]
+  have hrew : ‖P.derivative.eval nc.b‖ / (((m + 1 : ℕ) : ℝ) * ∏ k : Fin m, ‖nc.z 0 - nc.ζ k‖) =
+      (‖P.derivative.eval nc.b‖ / ((m + 1 : ℕ) : ℝ)) * (∏ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖) := by
+    rw [hinv_prod]
+    field_simp [hm1_pos.ne', hprod_crit_pos.ne']
+  rw [hrew]
+  have h1 : ‖P.derivative.eval nc.b‖ / ((m + 1 : ℕ) : ℝ) ≤
+      Real.exp (1 - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) := by
+    rw [div_le_iff₀ hm1_pos]
+    linarith [mul_comm (((m + 1 : ℕ) : ℝ)) (Real.exp (1 - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8))]
+  exact mul_le_mul h1 hgm (Finset.prod_nonneg fun _ _ => norm_nonneg _) (Real.exp_pos _).le
+
+end NormalizedCounterexample
+
+end NormalizationAndLemma21
+
+#print axioms meanDeviation_eq_of_median
+#print axioms meanDeviation_le_p_variance
+#print axioms meanDeviation_le_inf_variance
+#print axioms exists_normalized_counterexample
+#print axioms NormalizedCounterexample.majorization
+#print axioms NormalizedCounterexample.rho_le_one
+#print axioms NormalizedCounterexample.c_ne_zero
+#print axioms NormalizedCounterexample.r_pos
+#print axioms NormalizedCounterexample.r_le_half
+#print axioms NormalizedCounterexample.mean_reciprocal
+#print axioms NormalizedCounterexample.e7_integral_identity
+#print axioms NormalizedCounterexample.e7_integral_bound
+#print axioms NormalizedCounterexample.F1_bound
+
 end BorceaP1

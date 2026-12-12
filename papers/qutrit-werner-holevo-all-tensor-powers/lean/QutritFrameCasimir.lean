@@ -19,7 +19,7 @@ theorem frameF_raw_expand (E : HermFrame) (i j k : Fin 8) :
   apply Finset.sum_congr rfl
   intro b _
   simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, Complex.mul_im,
-    Complex.ofReal_re, Complex.ofReal_im, zero_mul, mul_zero, add_zero, zero_add]
+    Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
   ring
 
 noncomputable def framePairP (E : HermFrame) : MomMatrix :=
@@ -81,9 +81,10 @@ theorem framePairP_transport (E : HermFrame) (w : MomVec) :
         frameRawSym E w p.1 q.1*frameRawSym E w p.2 q.2*
           (J p.1 p.2 k*J q.1 q.2 k/(g k.val:ℝ)) := by
     unfold frameRawSym
-    simp only [Finset.sum_mul,Finset.mul_sum]
+    rw [Finset.sum_mul, Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro i _
+    rw [Finset.mul_sum, Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro j _
     dsimp [Q,A,J]

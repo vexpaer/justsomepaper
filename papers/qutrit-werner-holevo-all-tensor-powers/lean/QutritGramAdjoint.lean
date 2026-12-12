@@ -132,7 +132,17 @@ theorem calQuadratic_kronecker (A B V : H3) :
     calQuadratic (A ⊗ₖ Bᵀ) V=Matrix.trace (A*V*B*Vᴴ) := by
   simp only [calQuadratic,calVec,Matrix.kronecker_apply,Matrix.transpose_apply,
     Matrix.trace,Matrix.diag,Matrix.mul_apply,Matrix.conjTranspose_apply,
-    Fintype.sum_prod_type,Fin.sum_univ_three]
+    Fintype.sum_prod_type]
+  simp only [Finset.sum_mul,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro b _
+  apply Finset.sum_congr rfl
+  intro j _
   ring
 
 theorem calQuadratic_sum_basis (c : Fin 8 × Fin 8 → ℂ) (V : U3Matrix) :

@@ -6838,12 +6838,13 @@ theorem log_one_add_div_antitone {U u : ℝ} (hU : 0 < U) (hUu : U ≤ u) :
     have h1x : 0 < 1 + x := by have : U < x := hx; linarith
     have h1 : HasDerivAt (fun s : ℝ => s * Real.log (1 + U)) (Real.log (1 + U)) x := by
       simpa using (hasDerivAt_id x).mul_const (Real.log (1 + U))
-    have h2 : HasDerivAt (fun s : ℝ => 1 + s) 1 x := by
-      simpa using (hasDerivAt_const x (1 : ℝ)).add (hasDerivAt_id x)
+    have h2 : HasDerivAt (fun s : ℝ => 1 + s) 1 x :=
+      (hasDerivAt_id x).const_add (1 : ℝ)
     have h3 : HasDerivAt (fun s : ℝ => Real.log (1 + s)) (1 / (1 + x)) x :=
       h2.log h1x.ne'
     have h4 : HasDerivAt (fun s : ℝ => U * Real.log (1 + s)) (U / (1 + x)) x := by
-      simpa [mul_div_assoc] using h3.const_mul U
+      refine (h3.const_mul U).congr_deriv ?_
+      ring
     exact h1.sub h4
   have hcont : ContinuousOn f (Set.Ici U) := by
     refine (continuousOn_id.mul continuousOn_const).sub ?_
@@ -6864,7 +6865,7 @@ theorem log_one_add_div_antitone {U u : ℝ} (hU : 0 < U) (hUu : U ≤ u) :
       div_le_div_of_nonneg_left hU.le h1U (by have : U < x := hx; linarith)
     linarith
   have hmono := monotoneOn_of_deriv_nonneg (convex_Ici U) hcont hdiff hnonneg
-  have hfu : f U ≤ f u := hmono Set.left_mem_Ici hUu hUu
+  have hfu : f U ≤ f u := hmono le_rfl hUu hUu
   dsimp [f] at hfu
   linarith
 
@@ -6934,6 +6935,15 @@ private lemma bad_product_tail_envelope {k : ℕ} (ℓ : Fin k → ℂ) {U u β 
     _ = Real.exp ((k : ℝ) * Real.log (1 + u)) := (Real.exp_nat_mul (Real.log (1 + u)) k).symm
     _ ≤ Real.exp ((1 / 10 : ℝ) * u) := Real.exp_le_exp.mpr hklog
 
+private lemma continuous_finset_linear_prod {ι : Type*} (S : Finset ι) (a : ι → ℂ) :
+    Continuous (fun u : ℝ => ∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * a j)) := by
+  induction S using Finset.induction_on with
+  | empty => simpa using continuous_const
+  | @insert i s hi ih =>
+    have hfac : Continuous (fun u : ℝ => (1 : ℂ) - (u : ℂ) * a i) :=
+      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
+    simpa [Finset.prod_insert hi] using hfac.mul ih
+
 /-- Section 5.2 comparison-integrand tail bound on `(U, ∞)`:
     if `0 < U`, `β ≤ 1`, `‖ℓ j‖ ≤ β`, and `k log (1 + U) ≤ (1 / 10) U`, then
     `‖∫_{u > U} e^{-u} ∏_{j=1}^k (1 - u ℓ_j) du‖ ≤ (10 / 9) e^{-(9/10) U}`. -/
@@ -6944,10 +6954,9 @@ theorem clusterIntegral_tail_bound {k : ℕ} (ℓ : Fin k → ℂ) {U β : ℝ}
     ‖∫ u in Set.Ioi U, Complex.exp (-(u : ℂ)) * ∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖ ≤
       (10 / 9 : ℝ) * Real.exp (-(9 / 10 : ℝ) * U) := by
   let f : ℝ → ℂ := fun u => Complex.exp (-(u : ℂ)) * ∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)
-  have hf_cont : Continuous f := by
-    refine (Complex.continuous_exp.comp Complex.continuous_ofReal.neg).mul ?_
-    exact continuous_finset_prod _ fun j _ =>
-      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
+  have hf_cont : Continuous f :=
+    (Complex.continuous_exp.comp Complex.continuous_ofReal.neg).mul
+      (continuous_finset_linear_prod Finset.univ ℓ)
   have hnorm_le : ∀ u ∈ Set.Ioi U, ‖f u‖ ≤ Real.exp (-(9 / 10 : ℝ) * u) := by
     intro u hu
     have hUu : U ≤ u := le_of_lt hu
@@ -7062,15 +7071,11 @@ theorem finite_cluster_integral_comparison {ι : Type*} (S : Finset ι) (g : ι 
     (∏ j ∈ S, ((1 : ℂ) - (u : ℂ) * g j)) * (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))
   let fComp : ℝ → ℂ := fun u =>
     Complex.exp (-(u : ℂ)) * (∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j))
-  have hfActual_cont : Continuous fActual := by
-    refine (continuous_finset_prod _ fun j _ =>
-      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)).mul ?_
-    exact continuous_finset_prod _ fun j _ =>
-      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
-  have hfComp_cont : Continuous fComp := by
-    refine (Complex.continuous_exp.comp Complex.continuous_ofReal.neg).mul ?_
-    exact continuous_finset_prod _ fun j _ =>
-      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
+  have hfActual_cont : Continuous fActual :=
+    (continuous_finset_linear_prod S g).mul (continuous_finset_linear_prod Finset.univ ℓ)
+  have hfComp_cont : Continuous fComp :=
+    (Complex.continuous_exp.comp Complex.continuous_ofReal.neg).mul
+      (continuous_finset_linear_prod Finset.univ ℓ)
   have hJ_split : (∫ u in (0 : ℝ)..m, fActual u) =
       (∫ u in (0 : ℝ)..U, fActual u) + (∫ u in U..m, fActual u) :=
     (intervalIntegral.integral_add_adjacent_intervals
@@ -7161,6 +7166,24 @@ theorem finite_cluster_scale_contradiction {ι : Type*} (S : Finset ι) (g : ι 
         (10 / 9 : ℝ) * Real.exp (-(9 / 10 : ℝ) * U)) <
       (if k = 0 then (1 : ℝ) else if k = 1 then 499 / 1000 else 1 / (32 * (k : ℝ) ^ 2))) :
     False := by
+  have hK_lower :
+      (if k = 0 then (1 : ℝ) else if k = 1 then 499 / 1000 else 1 / (32 * (k : ℝ) ^ 2)) ≤
+        ‖∫ u in Set.Ioi (0 : ℝ),
+          Complex.exp (-(u : ℂ)) * ∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)‖ := by
+    match k with
+    | 0 =>
+      simp only [↓reduceIte]
+      rw [clusterIntegral_zero ℓ, norm_one]
+    | 1 =>
+      simp only [Nat.one_ne_zero, ↓reduceIte]
+      rw [clusterIntegral_one ℓ]
+      have htri : ‖(1 : ℂ)‖ - ‖ℓ 0‖ ≤ ‖(1 : ℂ) - ℓ 0‖ := norm_sub_norm_le 1 (ℓ 0)
+      rw [norm_one] at htri
+      linarith [hℓ 0]
+    | n + 2 =>
+      simp only [Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ↓reduceIte,
+        Nat.reduceEqDiff]
+      exact clusterIntegral_polydisk_lower_bound (by omega) hβ0 hη0 (hηk (by omega)) hkβ ℓ hℓ
   have hcomp := finite_cluster_integral_comparison S g ℓ hU hUm hη0 hη (by linarith) hC₂
     hsum hsq hsmall hgood hℓ hkβ hηU hEU hkU
   set J : ℂ := ∫ u in (0 : ℝ)..m,
@@ -7169,28 +7192,7 @@ theorem finite_cluster_scale_contradiction {ι : Type*} (S : Finset ι) (g : ι 
   set K : ℂ := ∫ u in Set.Ioi (0 : ℝ),
     Complex.exp (-(u : ℂ)) * ∏ j : Fin k, ((1 : ℂ) - (u : ℂ) * ℓ j)
   have hK_le : ‖K‖ ≤ ‖J‖ + ‖J - K‖ := by
-    have hKeq : K = J - (J - K) := by ring
-    calc
-      ‖K‖ = ‖J - (J - K)‖ := by rw [hKeq]
-      _ ≤ ‖J‖ + ‖J - K‖ := norm_sub_le J (J - K)
-  have hK_lower :
-      (if k = 0 then (1 : ℝ) else if k = 1 then 499 / 1000 else 1 / (32 * (k : ℝ) ^ 2)) ≤ ‖K‖ := by
-    match k with
-    | 0 =>
-      simp only [↓reduceIte]
-      have hK0 : K = 1 := clusterIntegral_zero ℓ
-      rw [hK0, norm_one]
-    | 1 =>
-      simp only [Nat.one_ne_zero, ↓reduceIte]
-      have hK1 : K = 1 - ℓ 0 := clusterIntegral_one ℓ
-      rw [hK1]
-      have htri : ‖(1 : ℂ)‖ - ‖ℓ 0‖ ≤ ‖(1 : ℂ) - ℓ 0‖ := norm_sub_norm_le 1 (ℓ 0)
-      rw [norm_one] at htri
-      linarith [hℓ 0]
-    | n + 2 =>
-      simp only [Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ↓reduceIte,
-        Nat.reduceEqDiff]
-      exact clusterIntegral_polydisk_lower_bound (by omega) hβ0 hη0 (hηk (by omega)) hkβ ℓ hℓ
+    simpa [sub_sub_cancel] using norm_sub_le J (J - K)
   linarith
 
 #print axioms clusterPoly_diag_eq_clusterDiagPoly

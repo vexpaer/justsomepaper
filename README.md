@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 54 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 4 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 5 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md)
 

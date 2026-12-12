@@ -22,3 +22,9 @@ bash verify_all.sh
 ```
 
 All 15 checks pass with `remaining=0` across every domain strip covering $r_1 \in (0, n/2]$ for all $n \ge 10^{3500}$. Note that because `FE_UPWARD` is active in `certify_3de_c.c`, `printf("%.2f", 0.0005)` displays the rounded label `0.01` in stdout even though the exact double-precision interval arguments (`0.0005`, `0.001`, etc.) are passed to the certifier.
+
+## Zenodo archive
+
+- [10.5281/zenodo.25126306](https://doi.org/10.5281/zenodo.25126306) — v1.0.0, LaTeX manuscript, compiled PDF, numerical certificates, and Lean source from the pinned release tag.
+- Concept DOI: [10.5281/zenodo.25126305](https://doi.org/10.5281/zenodo.25126305).
+- Author: Ximing Wang.

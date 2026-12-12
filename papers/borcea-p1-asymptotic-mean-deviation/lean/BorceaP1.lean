@@ -11872,27 +11872,86 @@ theorem meanDeviation_le_p_variance {n : ℕ} (hn : 0 < n) (z : Fin n → ℂ)
     rintro _ ⟨u, rfl⟩
     exact div_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) hn_pos.le
   refine hle_w.trans ?_
-  have hconv : ConvexOn ℝ (Set.Ici (0 : ℝ)) (fun x : ℝ => x ^ p) := Real.convexOn_rpow hp
-  have hw_nn : ∀ j ∈ (Finset.univ : Finset (Fin n)), (0 : ℝ) ≤ (n : ℝ)⁻¹ :=
-    fun _ _ => inv_nonneg.mpr hn_pos.le
-  have hw_sum : ∑ _j ∈ (Finset.univ : Finset (Fin n)), (n : ℝ)⁻¹ = 1 := by
-    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-      mul_inv_cancel₀ hn_pos.ne']
-  have hjensen := hconv.map_sum_le hw_nn hw_sum (fun j _ => norm_nonneg (z j - w))
-  simp only [smul_eq_mul] at hjensen
-  have hLHS : ∑ j : Fin n, (n : ℝ)⁻¹ * ‖z j - w‖ = (∑ j : Fin n, ‖z j - w‖) / (n : ℝ) := by
-    rw [← Finset.mul_sum, inv_mul_eq_div]
-  have hRHS : ∑ j : Fin n, (n : ℝ)⁻¹ * ‖z j - w‖ ^ p =
-      (∑ j : Fin n, ‖z j - w‖ ^ p) / (n : ℝ) := by
-    rw [← Finset.mul_sum, inv_mul_eq_div]
-  rw [hLHS, hRHS] at hjensen
-  have havg_nn : 0 ≤ (∑ j : Fin n, ‖z j - w‖) / (n : ℝ) :=
+  set c : ℝ := (∑ j : Fin n, ‖z j - w‖) / (n : ℝ)
+  have hc_nn : 0 ≤ c :=
     div_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) hn_pos.le
-  have hrpow := Real.rpow_le_rpow (Real.rpow_nonneg havg_nn p) hjensen (by positivity : (0 : ℝ) ≤ 1 / p)
-  have hid : (((∑ j : Fin n, ‖z j - w‖) / (n : ℝ)) ^ p) ^ (1 / p) =
-      (∑ j : Fin n, ‖z j - w‖) / (n : ℝ) := by
-    rw [one_div, Real.rpow_rpow_inv havg_nn hp_pos.ne']
-  rwa [hid] at hrpow
+  by_cases hc0 : c = 0
+  · rw [hc0]
+    exact Real.rpow_nonneg
+      (div_nonneg (Finset.sum_nonneg fun _ _ => Real.rpow_nonneg (norm_nonneg _) _) hn_pos.le) _
+  · have hc_pos : 0 < c := lt_of_le_of_ne hc_nn (Ne.symm hc0)
+    have hinv_le : 1 / p ≤ 1 := by
+      rw [div_le_one hp_pos]
+      exact hp
+    have hq_nn : 0 ≤ 1 - 1 / p := sub_nonneg.mpr hinv_le
+    have hpoint : ∀ j : Fin n,
+        ‖z j - w‖ / c ≤ (1 / p) * (‖z j - w‖ / c) ^ p + (1 - 1 / p) := by
+      intro j
+      set t : ℝ := ‖z j - w‖ / c
+      have ht_nn : 0 ≤ t := div_nonneg (norm_nonneg _) hc_pos.le
+      by_cases ht0 : t = 0
+      · rw [ht0, Real.zero_rpow hp_pos.ne', mul_zero, zero_add]
+        exact hq_nn
+      · have ht_pos : 0 < t := lt_of_le_of_ne ht_nn (Ne.symm ht0)
+        set A : ℝ := (1 / p) * t ^ p + (1 - 1 / p)
+        have htp_pos : 0 < t ^ p := Real.rpow_pos_of_pos ht_pos p
+        have hA_pos : 0 < A := by
+          have h1 : 0 < (1 / p) * t ^ p := mul_pos (div_pos one_pos hp_pos) htp_pos
+          linarith
+        have h1 : Real.log (t ^ p / A) ≤ t ^ p / A - 1 :=
+          Real.log_le_sub_one_of_pos (div_pos htp_pos hA_pos)
+        have h2 : Real.log (1 / A) ≤ 1 / A - 1 :=
+          Real.log_le_sub_one_of_pos (div_pos one_pos hA_pos)
+        have hcomb : (1 / p) * Real.log (t ^ p / A) + (1 - 1 / p) * Real.log (1 / A) ≤
+            (1 / p) * (t ^ p / A - 1) + (1 - 1 / p) * (1 / A - 1) :=
+          add_le_add (mul_le_mul_of_nonneg_left h1 (by positivity))
+            (mul_le_mul_of_nonneg_left h2 hq_nn)
+        have hLHS : (1 / p) * Real.log (t ^ p / A) + (1 - 1 / p) * Real.log (1 / A) =
+            Real.log (t / A) := by
+          rw [Real.log_div htp_pos.ne' hA_pos.ne', Real.log_div one_ne_zero hA_pos.ne',
+            Real.log_div ht_pos.ne' hA_pos.ne', Real.log_rpow ht_pos, Real.log_one]
+          field_simp [hp_pos.ne']
+          ring
+        have hRHS : (1 / p) * (t ^ p / A - 1) + (1 - 1 / p) * (1 / A - 1) = 0 := by
+          have hA_def : (1 / p) * t ^ p + (1 - 1 / p) = A := rfl
+          field_simp [hA_pos.ne', hp_pos.ne']
+          have hA_eq : t ^ p + (p - 1) = p * A := by
+            dsimp [A]
+            field_simp [hp_pos.ne']
+            ring
+          linarith
+        rw [hLHS, hRHS] at hcomb
+        have hexp := Real.exp_le_exp.mpr hcomb
+        rw [Real.exp_log (div_pos ht_pos hA_pos), Real.exp_zero] at hexp
+        exact (div_le_one hA_pos).mp hexp
+    have hsum_le := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => hpoint j
+    have hLHS_sum : ∑ j : Fin n, ‖z j - w‖ / c = (n : ℝ) := by
+      rw [← Finset.sum_div]
+      have hsc : ∑ j : Fin n, ‖z j - w‖ = (n : ℝ) * c := by
+        dsimp [c]
+        exact (mul_div_cancel₀ _ hn_pos.ne').symm
+      rw [hsc, mul_div_cancel_right₀ _ hc_pos.ne']
+    have hRHS_sum : ∑ j : Fin n, ((1 / p) * (‖z j - w‖ / c) ^ p + (1 - 1 / p)) =
+        (1 / p) * ((∑ j : Fin n, ‖z j - w‖ ^ p) / c ^ p) + (n : ℝ) * (1 - 1 / p) := by
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul]
+      congr 2
+      rw [Finset.sum_div]
+      refine Finset.sum_congr rfl fun j _ => Real.div_rpow (norm_nonneg _) hc_pos.le p
+    rw [hLHS_sum, hRHS_sum] at hsum_le
+    have hstep : (1 / p) * (n : ℝ) ≤
+        (1 / p) * ((∑ j : Fin n, ‖z j - w‖ ^ p) / c ^ p) := by linarith
+    have hstep2 : (n : ℝ) ≤ (∑ j : Fin n, ‖z j - w‖ ^ p) / c ^ p :=
+      le_of_mul_le_mul_left hstep (div_pos one_pos hp_pos)
+    have hcp_pos : 0 < c ^ p := Real.rpow_pos_of_pos hc_pos p
+    have hcp_le : c ^ p ≤ (∑ j : Fin n, ‖z j - w‖ ^ p) / (n : ℝ) := by
+      rw [le_div_iff₀ hn_pos]
+      have hmul := (le_div_iff₀ hcp_pos).mp hstep2
+      linarith
+    have hrpow := Real.rpow_le_rpow hcp_pos.le hcp_le (by positivity : (0 : ℝ) ≤ 1 / p)
+    have hid : (c ^ p) ^ (1 / p) = c := by
+      rw [one_div, Real.rpow_rpow_inv hc_nn hp_pos.ne']
+    rwa [hid] at hrpow
 
 /-- Monotonicity for $p = \infty$ (Sendov radius):
     if `∀ j, ‖z j - w‖ ≤ R`, then `meanDeviation z ≤ R`. -/
@@ -12008,7 +12067,7 @@ theorem exists_normalized_counterexample {m : ℕ} (hm : 0 < m)
     Nonempty (NormalizedCounterexample m) := by
   have hm1_pos : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
   have hm1_ne_c : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by exact_mod_cast hm1_pos.ne'
-  obtain ⟨b₀, hb₀_med⟩ := exists_geometric_median (Nat.succ_pos m) z
+  obtain ⟨b₀, hb₀_med⟩ := exists_geometric_median (Finset.univ : Finset (Fin (m + 1))) z
   let σ : ℝ := meanDeviation z
   have hσ_eq : σ = (∑ j : Fin (m + 1), ‖z j - b₀‖) / ((m + 1 : ℕ) : ℝ) :=
     meanDeviation_eq_of_median (Nat.succ_pos m) z b₀ hb₀_med
@@ -12134,7 +12193,7 @@ theorem exists_normalized_counterexample {m : ℕ} (hm : 0 < m)
       rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative]
       have hcast : ((m : ℂ) + 1) = ((m + 1 : ℕ) : ℂ) := by push_cast; rfl
       rw [hcast, ← hP'_deg, Polynomial.coeff_natDegree, hP'_mon.leadingCoeff, one_mul,
-        inv_mul_cancel₀ hm1_ne_c]
+        hP'_deg, inv_mul_cancel₀ hm1_ne_c]
       exact one_ne_zero
   have hQ'_mon : Q'.Monic := by
     change Q'.coeff Q'.natDegree = 1
@@ -12143,7 +12202,7 @@ theorem exists_normalized_counterexample {m : ℕ} (hm : 0 < m)
     rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative]
     have hcast : ((m : ℂ) + 1) = ((m + 1 : ℕ) : ℂ) := by push_cast; rfl
     rw [hcast, ← hP'_deg, Polynomial.coeff_natDegree, hP'_mon.leadingCoeff, one_mul,
-      inv_mul_cancel₀ hm1_ne_c]
+      hP'_deg, inv_mul_cancel₀ hm1_ne_c]
   obtain ⟨ζ', hζ'_fac⟩ := exists_monic_prod_of_natDegree m Q' hQ'_mon hQ'_deg
   have hP'_deriv : P'.derivative =
       Polynomial.C ((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (Polynomial.X - Polynomial.C (ζ' k)) := by
@@ -12221,7 +12280,7 @@ variable {m : ℕ} (nc : NormalizedCounterexample m)
 /-- **Lemma 2.1(a), part 1**: Malamud–Pereira $L^1$ majorization
     `∑ k, ‖ζ k - b‖ ≤ m`. -/
 theorem majorization : ∑ k : Fin m, ‖nc.ζ k - nc.b‖ ≤ (m : ℝ) := by
-  have h := malamud_pereira_l1_majorization nc.hm nc.z nc.ζ nc.b nc.hP_deriv
+  have h := malamud_pereira_l1_majorization nc.z nc.ζ nc.b nc.hP_deriv
   rw [nc.hnorm] at h
   have hcancel : ((m : ℝ) / ((m + 1 : ℕ) : ℝ)) * ((m + 1 : ℕ) : ℝ) = (m : ℝ) :=
     div_mul_cancel₀ _ (by positivity)
@@ -12261,7 +12320,7 @@ theorem r_le_half : ‖nc.z 0 - nc.b‖ ≤ ((m : ℝ) + 2) / 2 := by
     rw [Fin.prod_univ_succ]
   refine walsh_separated_r_bound nc.hm (nc.z 0) nc.b z_rest hsum fun w hw => ?_
   rw [hP_split, nc.hP_deriv, Polynomial.eval_mul, Polynomial.eval_C, eval_root_product] at hw
-  have hm1_ne : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by positivity
+  have hm1_ne : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
   have hprod0 : ∏ k : Fin m, (w - nc.ζ k) = 0 := (mul_eq_zero.mp hw).resolve_left hm1_ne
   obtain ⟨k, _, hk⟩ := Finset.prod_eq_zero_iff.mp hprod0
   have hwk : w = nc.ζ k := sub_eq_zero.mp hk
@@ -12275,9 +12334,15 @@ theorem mean_reciprocal :
     apply Complex.ext
     · simp
     · simp [nc.ha_im]
+  have havg : (∑ k ∈ (Finset.univ : Finset (Fin m)), (nc.z 0 - nc.ζ k)) /
+      ((Finset.univ : Finset (Fin m)).card : ℂ) = nc.z 0 := by
+    rw [Finset.sum_sub_distrib, nc.hζ_sum, sub_zero, Finset.sum_const, nsmul_eq_mul,
+      Finset.card_univ, Fintype.card_fin]
+    have hm_ne : (m : ℂ) ≠ 0 := by exact_mod_cast nc.hm.ne'
+    exact mul_div_cancel_left₀ (nc.z 0) hm_ne
   have h := mean_reciprocal_bound Finset.univ nc.ζ (nc.z 0) nc.b
-    ⟨⟨0, nc.hm⟩, Finset.mem_univ _⟩ ha_star nc.hζ_sum
-    (fun k _ => nc.hcrit k) (by simpa using nc.majorization)
+    ⟨⟨0, nc.hm⟩, Finset.mem_univ _⟩ ha_star (fun k _ => nc.hcrit k) havg
+    (by simpa using nc.majorization)
   simpa using h
 
 /-- **Lemma 2.1(e) Identity (E7)**:
@@ -12294,7 +12359,7 @@ theorem e7_integral_identity :
     exact Finset.prod_eq_zero (Finset.mem_univ 0) (sub_self _)
   have hne_crit : ∀ k ∈ (Finset.univ : Finset (Fin m)), nc.z 0 - nc.ζ k ≠ 0 := fun k _ =>
     norm_pos_iff.mp (lt_trans zero_lt_one (nc.hcrit k))
-  have hm1_ne : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by positivity
+  have hm1_ne : (((m + 1 : ℕ) : ℂ)) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
   have hd_eq : P.derivative.eval (nc.z 0) =
       ((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (nc.z 0 - nc.ζ k) := by
     dsimp [P]

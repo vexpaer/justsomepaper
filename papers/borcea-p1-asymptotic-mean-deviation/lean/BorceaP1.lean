@@ -6578,7 +6578,7 @@ theorem clusterIntegral_polydisk_lower_bound {k : ℕ} (hk : 2 ≤ k) {β η : �
 theorem clusterIntegral_zero (ℓ : Fin 0 → ℂ) :
     ∫ u in Set.Ioi (0 : ℝ), Complex.exp (-(u : ℂ)) * ∏ j : Fin 0, (1 - (u : ℂ) * ℓ j) = 1 := by
   rw [clusterIntegral_eq_clusterPoly]
-  simp [clusterPoly]
+  simp [clusterPoly, symMultiAffine]
 
 /-- Section 5.2 case `k = 1`: the single-cluster Laplace integral equals `1 - ℓ 0`. -/
 theorem clusterIntegral_one (ℓ : Fin 1 → ℂ) :
@@ -6586,7 +6586,7 @@ theorem clusterIntegral_one (ℓ : Fin 1 → ℂ) :
       1 - ℓ 0 := by
   rw [clusterIntegral_eq_clusterPoly]
   have hpow : (Finset.univ : Finset (Fin 1)).powerset = {∅, {(0 : Fin 1)}} := by decide
-  unfold clusterPoly
+  unfold clusterPoly symMultiAffine
   rw [hpow, Finset.sum_pair (by decide)]
   simp [sub_eq_add_neg]
 
@@ -6597,12 +6597,12 @@ theorem complex_norm_exp_sub_one_le (z : ℂ) :
   let f' : ℝ → ℂ := fun s => Complex.exp ((s : ℂ) * z) * z
   have hderiv : ∀ s ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt f (f' s) s := by
     intro s _
-    have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) (1 : ℂ) s := by
-      change HasDerivAt (⇑Complex.ofRealCLM) (Complex.ofRealCLM 1) s
-      exact Complex.ofRealCLM.hasDerivAt
-    have hmul : HasDerivAt (fun u : ℝ => (u : ℂ) * z) z s := by
-      simpa using h1.mul_const z
-    simpa [f, f'] using (Complex.hasDerivAt_exp ((s : ℂ) * z)).comp s hmul
+    have hlinC : HasDerivAt (fun w : ℂ => w * z) z (s : ℂ) := by
+      simpa using (hasDerivAt_id' (s : ℂ)).mul_const z
+    have hexpC : HasDerivAt (fun w : ℂ => Complex.exp (w * z))
+        (Complex.exp ((s : ℂ) * z) * z) (s : ℂ) := by
+      simpa [Function.comp_def] using (Complex.hasDerivAt_exp ((s : ℂ) * z)).comp (s : ℂ) hlinC
+    simpa [f, f'] using hexpC.comp_ofReal
   have hcont : ContinuousOn f' (Set.uIcc (0 : ℝ) 1) := by
     exact ((Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)).mul
       continuous_const).continuousOn
@@ -6711,14 +6711,14 @@ theorem bad_product_exp_envelope {k : ℕ} (ℓ : Fin k → ℂ) {u β η : ℝ}
           ‖(1 : ℂ) - (u : ℂ) * ℓ j‖ ≤ ‖(1 : ℂ)‖ + ‖(u : ℂ) * ℓ j‖ := norm_sub_le _ _
           _ = 1 + u * ‖ℓ j‖ := by
               rw [norm_one, norm_mul, Complex.norm_real, Real.norm_of_nonneg hu]
-          _ ≤ 1 + u * β := add_le_add_left (mul_le_mul_of_nonneg_left (hℓ j) hu) 1
+          _ ≤ 1 + u * β := by linarith [mul_le_mul_of_nonneg_left (hℓ j) hu]
       have hexp : 1 + u * β ≤ Real.exp (u * β) := by
         linarith [Real.add_one_le_exp (u * β)]
       exact htri.trans hexp
     calc
       ∏ j : Fin k, ‖(1 : ℂ) - (u : ℂ) * ℓ j‖
         ≤ ∏ _j : Fin k, Real.exp (u * β) :=
-          Finset.prod_le_prod (fun j _ => norm_nonneg _) (fun j _ => hfac j)
+          Finset.prod_le_prod (fun j _ => hfac j)
       _ = (Real.exp (u * β)) ^ k := by simp
       _ = Real.exp ((k : ℝ) * (u * β)) := (Real.exp_nat_mul (u * β) k).symm
       _ = Real.exp (u * ((k : ℝ) * β)) := by ring_nf

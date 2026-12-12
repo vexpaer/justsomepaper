@@ -7555,10 +7555,11 @@
         "https://combinatorialpress.com/article/jcmcc/Volume%20055/vol-055-paper%202.pdf",
         "https://github.com/google-deepmind/formal-papers-2023/blob/main/arxiv/2306.15986/Papers/arxiv_2306_15986/StarsSuper.lean",
         "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/two-stars-super-edge-magic",
-        "https://github.com/vexpaer/justsomepaper/actions/workflows/two-stars-super-edge-magic-lean.yml"
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/two-stars-super-edge-magic-lean.yml",
+        "https://github.com/vexpaer/justsomepaper/actions/runs/48975188974"
       ],
       "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending O.W.L. assessment. The Lean package covers the all-m,n iff characterization and μ_s(2K_{1,n})=1. Mathematical priority is not first; Lean priority remains provisional. Repository CI replay pending."
+      "assessment_scope": "Pending O.W.L. assessment. The Lean package covers the all-m,n iff characterization and μ_s(2K_{1,n})=1. Mathematical priority is not first; Lean priority remains provisional. GitHub Actions run #48975188974 passed; release v1.0.0 published."
     }
   }
 }

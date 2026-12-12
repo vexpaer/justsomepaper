@@ -59,16 +59,17 @@ jobs:
               'interior_kappa_amplifies_positive_velocity',
           }
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-          for line in Path('audit.log').read_text().splitlines():
-              m = re.fullmatch(r"'LbmBundle\.([^']+)' depends on axioms: \[(.*)\]", line)
-              no_axioms = re.fullmatch(r"'LbmBundle\.([^']+)' does not depend on any axioms", line)
-              if m:
-                  assert m[1] in expected, line
-                  assert set(filter(None, m[2].split(', '))) <= allowed, line
-                  expected.remove(m[1])
-              elif no_axioms:
-                  assert no_axioms[1] in expected, line
-                  expected.remove(no_axioms[1])
+          audit = Path('audit.log').read_text()
+          for m in re.finditer(r"'LbmBundle\.([^']+)' depends on axioms: \[(.*?)\]", audit, re.S):
+              name = m.group(1)
+              assert name in expected, name
+              axioms = set(re.findall(r"[A-Za-z_][A-Za-z0-9_.]*", m.group(2)))
+              assert axioms <= allowed, (name, axioms)
+              expected.remove(name)
+          for m in re.finditer(r"'LbmBundle\.([^']+)' does not depend on any axioms", audit):
+              name = m.group(1)
+              assert name in expected, name
+              expected.remove(name)
           assert not expected, expected
           PY
       - uses: actions/setup-python@v5

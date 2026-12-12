@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "258 graded entries; 9 Pending. 267 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
+  "assessment_note": "259 graded entries; 9 Pending. 268 projects represented in ratings.json. Pending entries have not received a six-dimension O.W.L. assessment.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 20,
+    "O": 21,
     "E": 4,
     "A": 20,
     "P": 150,
@@ -27,6 +27,25 @@
     "Pending": 9
   },
   "projects": {
+    "papers/hyperbolic-exterior-robin-critical": {
+      "grade": "O",
+      "assessment": "provisional",
+      "preliminary_total": 92,
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 25,
+        "importance": 18,
+        "reach": 15,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Provisional first complete analytic resolution of the Celentano-Krejcirik-Lotoreichik Conjecture (arXiv:2601.10280, Jan 2026, Section 1.3 and Remark 3.11) on positive critical Robin couplings alpha_*(Omega^ext) > 0 for non-convex simply-connected exterior domains in the hyperbolic plane H^2, generalized to all dimensions H^d (d >= 2) with the exact sharp universal circumradius ceiling. Proves alpha_*(Omega^ext) < w_d(R_out(Omega)) < ((d-1)/2) tanh(R_out(Omega)/2) < (d-1)/2 for every bounded Lipschitz domain Omega subset H^d with connected exterior, where w_d(r) = -phi_0'(r)/phi_0(r) for phi_0(r) = 2F1((d-1)/2,(d-1)/2;d/2;-sinh^2(r/2)) (closed forms w_2(r) = (K(tanh^2(r/2)) - E(tanh^2(r/2)))/(2 tanh(r/2) K(tanh^2(r/2))) in H^2 and w_3(r) = coth r - 1/r in H^3, plus elementary odd-d raising recurrence). Proof combines the Picone identity with a weighted transience trace inequality exploiting integrability of 1/(phi_0^2 sinh^{d-1} r) at infinity. Conversely, elementary C^infinity-smooth simply-connected C-shaped Helmholtz resonators prove sup_{R_out<=R_0} alpha_*(Omega^ext) = w_d(R_0) and sup_Omega alpha_*(Omega^ext) = (d-1)/2 (both unattained), arbitrary discrete multiplicity N below (d-1)^2/4 for any alpha < (d-1)/2, and sharp interior geodesic-ball rigidity at energy (d-1)^2/4. Not Lean-formalized; independently audited via SymPy and 50-digit mpmath (verify_hyperbolic_robin.py).",
+      "total": 92,
+      "gate_checks": {
+        "E": true,
+        "O": true
+      }
+    },
     "papers/cassano-lotoreichik-mit-bag-cone": {
       "grade": "O",
       "assessment": "provisional",

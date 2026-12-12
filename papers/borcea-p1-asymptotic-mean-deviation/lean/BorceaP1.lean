@@ -13139,4 +13139,424 @@ end LargeOffsetClosureNormalized
 #print axioms prod_one_sub_linear_exp_bound
 #print axioms thm_large_normalized
 
+/-! ## Section 4 End-to-End Closure (`thm:compact`) on `NormalizedCounterexample`
+
+    Builds the Section 4 uniform chord envelope (`lem:chord-all`), the universal
+    second-moment lower bound `S > 10^{-7}` on `0.0005 ≤ r`, the compact-range
+    envelope `|F(t)| ≤ exp(-10^{-50} m min(t^2, t(1-t)))`, and the small-`A`
+    parameter estimates. -/
+
+section CompactRangeNormalized
+
+/-- Pointwise chord exponential bound for `1 - t v`:
+    for `‖v‖ ≤ r` (`0 ≤ r`), `L = ‖1 - v‖`, and `0 ≤ t ≤ 1`,
+    `‖1 - t v‖ ≤ exp(t (L - 1) - (t² (L - 1)² + t (1 - t) (‖v‖² - (L - 1)²)) / (2 (1 + r)²))`. -/
+theorem pointwise_chord_exp_bound {v : ℂ} {r t : ℝ} (hr : 0 ≤ r) (hv : ‖v‖ ≤ r)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    let L : ℝ := ‖(1 : ℂ) - v‖
+    ‖(1 : ℂ) - (t : ℂ) * v‖ ≤
+      Real.exp (t * (L - 1) -
+        (t ^ 2 * (L - 1) ^ 2 + t * (1 - t) * (‖v‖ ^ 2 - (L - 1) ^ 2)) / (2 * (1 + r) ^ 2)) := by
+  intro L
+  set Q : ℝ := ‖(1 : ℂ) - (t : ℂ) * v‖
+  by_cases hQ0 : Q = 0
+  · rw [hQ0]
+    exact (Real.exp_pos _).le
+  · have hQpos : 0 < Q := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hQ0)
+    set X : ℝ := (1 - t) + t * L
+    have hQX : Q ≤ X := by
+      have hsplit : (1 : ℂ) - (t : ℂ) * v = ((1 - t : ℝ) : ℂ) * 1 + (t : ℂ) * ((1 : ℂ) - v) := by
+        push_cast; ring
+      calc Q = ‖((1 - t : ℝ) : ℂ) * 1 + (t : ℂ) * ((1 : ℂ) - v)‖ := by dsimp [Q]; rw [hsplit]
+        _ ≤ ‖((1 - t : ℝ) : ℂ) * 1‖ + ‖(t : ℂ) * ((1 : ℂ) - v)‖ := norm_add_le _ _
+        _ = (1 - t) + t * L := by
+            rw [norm_mul, norm_mul, norm_one, mul_one, Complex.norm_real, Complex.norm_real,
+              Real.norm_of_nonneg (by linarith : 0 ≤ 1 - t), Real.norm_of_nonneg ht0]
+    have hXpos : 0 < X := lt_of_lt_of_le hQpos hQX
+    have hL_le : L ≤ 1 + r := by
+      calc L = ‖(1 : ℂ) - v‖ := rfl
+        _ ≤ ‖(1 : ℂ)‖ + ‖v‖ := norm_sub_le _ _
+        _ = 1 + ‖v‖ := by rw [norm_one]
+        _ ≤ 1 + r := by linarith
+    have hXM : X ≤ 1 + r := by
+      dsimp [X]
+      nlinarith
+    have hQ2 : Q ^ 2 = (1 - t) + t * L ^ 2 - t * (1 - t) * ‖v‖ ^ 2 := by
+      have hQsq : Q ^ 2 = 1 - 2 * t * v.re + t ^ 2 * (v.re ^ 2 + v.im ^ 2) := by
+        dsimp [Q]
+        rw [Complex.sq_norm, Complex.normSq_apply]
+        simp only [Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.ofReal_re,
+          Complex.ofReal_im, zero_mul, sub_zero, Complex.sub_im, Complex.one_im,
+          Complex.mul_im, zero_sub]
+        ring
+      have hLsq : L ^ 2 = 1 - 2 * v.re + (v.re ^ 2 + v.im ^ 2) := by
+        dsimp [L]
+        rw [Complex.sq_norm, Complex.normSq_apply]
+        simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, zero_sub]
+        ring
+      have hvsq : ‖v‖ ^ 2 = v.re ^ 2 + v.im ^ 2 := by
+        rw [Complex.sq_norm, Complex.normSq_apply]; ring
+      rw [hQsq, hLsq, hvsq]
+      ring
+    have hXsub : X - 1 = t * (L - 1) := by dsimp [X]; ring
+    have hX2Q2 : X ^ 2 - Q ^ 2 = t * (1 - t) * (‖v‖ ^ 2 - (L - 1) ^ 2) := by
+      rw [hQ2]; dsimp [X]; ring
+    have hgap := log_chord_gap (by norm_num : (0 : ℝ) < 1) hXpos hQpos hQX
+      (by linarith : (1 : ℝ) ≤ 1 + r) hXM
+    simp only [div_one] at hgap
+    rw [hXsub, hX2Q2] at hgap
+    have hexp := Real.exp_le_exp.mpr hgap
+    rwa [Real.exp_log hQpos] at hexp
+
+/-- Section 4 (`lem:chord-all`): uniform chord envelope and moment relations
+    `0 ≤ D ≤ A`, `V = S - 2 A + 2 D`, `0 ≤ V ≤ S`, and
+    `‖∏ (1 - t v_k)‖ ≤ exp(-m D t - m / (2 (1 + r)²) * (t² V + t (1 - t) (S - V)))`. -/
+theorem lem_chord_envelope {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 ≤ r)
+    (v : Fin m → ℂ) (hv : ∀ k, ‖v k‖ ≤ r)
+    (hLsum : (∑ k : Fin m, ‖(1 : ℂ) - v k‖) ≤ (m : ℝ)) :
+    let L : Fin m → ℝ := fun k => ‖(1 : ℂ) - v k‖
+    let D : ℝ := 1 - (∑ k : Fin m, L k) / (m : ℝ)
+    let A : ℝ := ((∑ k : Fin m, v k) / (m : ℂ)).re
+    let S : ℝ := (∑ k : Fin m, ‖v k‖ ^ 2) / (m : ℝ)
+    let V : ℝ := (∑ k : Fin m, (L k - 1) ^ 2) / (m : ℝ)
+    0 ≤ D ∧ D ≤ A ∧ V = S - 2 * A + 2 * D ∧ 0 ≤ V ∧ V ≤ S ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        ‖∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)‖ ≤
+          Real.exp (-(m : ℝ) * D * t -
+            (m : ℝ) / (2 * (1 + r) ^ 2) * (t ^ 2 * V + t * (1 - t) * (S - V))) := by
+  intro L D A S V
+  have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
+  have hA_eq : A = (∑ k : Fin m, (v k).re) / (m : ℝ) := by
+    dsimp [A]
+    rw [show (m : ℂ) = ((m : ℝ) : ℂ) by simp, Complex.div_ofReal_re, Complex.re_sum]
+  have hD_nn : 0 ≤ D := by
+    dsimp [D]
+    have hdiv : (∑ k : Fin m, L k) / (m : ℝ) ≤ 1 := (div_le_one hm_pos).mpr hLsum
+    linarith
+  have hD_le_A : D ≤ A := by
+    rw [hA_eq]
+    dsimp [D]
+    have hsum : (m : ℝ) - ∑ k : Fin m, (v k).re ≤ ∑ k : Fin m, L k := by
+      calc (m : ℝ) - ∑ k : Fin m, (v k).re
+          = ∑ k : Fin m, (1 - (v k).re) := by
+            rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+              nsmul_eq_mul, mul_one]
+        _ ≤ ∑ k : Fin m, L k := Finset.sum_le_sum fun k _ => by
+            have hre : ((1 : ℂ) - v k).re = 1 - (v k).re := by simp
+            rw [← hre]
+            exact Complex.re_le_norm _
+    have hdiv : 1 - (∑ k : Fin m, (v k).re) / (m : ℝ) ≤ (∑ k : Fin m, L k) / (m : ℝ) := by
+      rw [one_sub_div hm_pos.ne']
+      exact div_le_div_of_nonneg_right hsum hm_pos.le
+    linarith
+  have hV_eq : V = S - 2 * A + 2 * D := by
+    rw [hA_eq]
+    dsimp [V, S, D]
+    have hpt : ∀ k : Fin m, (L k - 1) ^ 2 = ‖v k‖ ^ 2 - 2 * (v k).re + 2 * (1 - L k) := by
+      intro k
+      have hLsq : L k ^ 2 = 1 - 2 * (v k).re + ‖v k‖ ^ 2 := by
+        dsimp [L]
+        rw [Complex.sq_norm, Complex.normSq_apply, Complex.sq_norm, Complex.normSq_apply]
+        simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, zero_sub]
+        ring
+      linarith
+    have hsum : ∑ k : Fin m, (L k - 1) ^ 2 =
+        (∑ k : Fin m, ‖v k‖ ^ 2) - 2 * (∑ k : Fin m, (v k).re) +
+          2 * ((m : ℝ) - ∑ k : Fin m, L k) := by
+      calc ∑ k : Fin m, (L k - 1) ^ 2
+          = ∑ k : Fin m, (‖v k‖ ^ 2 - 2 * (v k).re + 2 * (1 - L k)) :=
+            Finset.sum_congr rfl fun k _ => hpt k
+        _ = (∑ k : Fin m, ‖v k‖ ^ 2) - 2 * (∑ k : Fin m, (v k).re) +
+              2 * ((m : ℝ) - ∑ k : Fin m, L k) := by
+            simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+              Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    rw [hsum]
+    field_simp [hm_pos.ne']
+  have hV_nn : 0 ≤ V := div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hm_pos.le
+  have hV_le_S : V ≤ S := by
+    dsimp [V, S]
+    refine div_le_div_of_nonneg_right (Finset.sum_le_sum fun k _ => ?_) hm_pos.le
+    have habs : |L k - 1| ≤ ‖v k‖ := by
+      have h1 := abs_norm_sub_norm_le ((1 : ℂ) - v k) (1 : ℂ)
+      simpa [L] using h1
+    have hsq := sq_le_sq.mpr (by simpa [abs_of_nonneg (norm_nonneg (v k))] using habs)
+    simpa [sq_abs] using hsq
+  refine ⟨hD_nn, hD_le_A, hV_eq, hV_nn, hV_le_S, fun t ht => ?_⟩
+  rw [norm_prod]
+  calc ∏ k : Fin m, ‖(1 : ℂ) - (t : ℂ) * v k‖
+      ≤ ∏ k : Fin m, Real.exp (t * (L k - 1) -
+          (t ^ 2 * (L k - 1) ^ 2 + t * (1 - t) * (‖v k‖ ^ 2 - (L k - 1) ^ 2)) /
+            (2 * (1 + r) ^ 2)) :=
+        Finset.prod_le_prod (fun k _ => norm_nonneg _)
+          (fun k _ => pointwise_chord_exp_bound hr (hv k) ht.1 ht.2)
+    _ = Real.exp (∑ k : Fin m, (t * (L k - 1) -
+          (t ^ 2 * (L k - 1) ^ 2 + t * (1 - t) * (‖v k‖ ^ 2 - (L k - 1) ^ 2)) /
+            (2 * (1 + r) ^ 2))) := (Real.exp_sum _ _).symm
+    _ = Real.exp (-(m : ℝ) * D * t -
+          (m : ℝ) / (2 * (1 + r) ^ 2) * (t ^ 2 * V + t * (1 - t) * (S - V))) := by
+        congr 1
+        have hsum1 : ∑ k : Fin m, t * (L k - 1) = -(m : ℝ) * D * t := by
+          rw [← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+            Fintype.card_fin, nsmul_eq_mul, mul_one]
+          dsimp [D]
+          field_simp [hm_pos.ne']
+          ring
+        have hsum2 : ∑ k : Fin m, (t ^ 2 * (L k - 1) ^ 2 +
+              t * (1 - t) * (‖v k‖ ^ 2 - (L k - 1) ^ 2)) / (2 * (1 + r) ^ 2) =
+            (m : ℝ) / (2 * (1 + r) ^ 2) * (t ^ 2 * V + t * (1 - t) * (S - V)) := by
+          rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+            Finset.sum_sub_distrib]
+          dsimp [V, S]
+          have h1r : (2 * (1 + r) ^ 2 : ℝ) ≠ 0 := by positivity
+          field_simp [hm_pos.ne', h1r]
+        rw [Finset.sum_sub_distrib, hsum1, hsum2]
+
+/-- Universal lower bound on the normalized second moment `S = r² s` for any
+    `NormalizedCounterexample m`: `S ≥ (r / (1 + r))²`, and in particular `S > 10^{-7}`
+    whenever `r ≥ 1/2000`. -/
+theorem compact_second_moment_lower {m : ℕ} (nc : NormalizedCounterexample m)
+    (hr_lo : (1 / 2000 : ℝ) ≤ ‖nc.z 0 - nc.b‖) :
+    let r : ℝ := ‖nc.z 0 - nc.b‖
+    let v : Fin m → ℂ := fun k => (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)
+    let S : ℝ := (∑ k : Fin m, ‖v k‖ ^ 2) / (m : ℝ)
+    (r / (1 + r)) ^ 2 ≤ S ∧ (1 / (10 : ℝ) ^ 7) < S := by
+  intro r v S
+  have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr nc.hm
+  have hr_pos : 0 < r := lt_of_lt_of_le (by norm_num) hr_lo
+  set d : Fin m → ℝ := fun k => ‖nc.z 0 - nc.ζ k‖
+  have hd_pos : ∀ k : Fin m, 0 < d k := fun k => lt_trans zero_lt_one (nc.hcrit k)
+  have hd_sum : ∑ k : Fin m, d k ≤ (1 + r) * (m : ℝ) := by
+    have hpt : ∀ k : Fin m, d k ≤ r + ‖nc.ζ k - nc.b‖ := fun k => by
+      have heq : nc.z 0 - nc.ζ k = (nc.z 0 - nc.b) - (nc.ζ k - nc.b) := by ring
+      calc d k = ‖(nc.z 0 - nc.b) - (nc.ζ k - nc.b)‖ := by dsimp [d]; rw [heq]
+        _ ≤ ‖nc.z 0 - nc.b‖ + ‖nc.ζ k - nc.b‖ := norm_sub_le _ _
+    calc ∑ k : Fin m, d k
+        ≤ ∑ k : Fin m, (r + ‖nc.ζ k - nc.b‖) := Finset.sum_le_sum fun k _ => hpt k
+      _ = (m : ℝ) * r + ∑ k : Fin m, ‖nc.ζ k - nc.b‖ := by
+          rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+            nsmul_eq_mul]
+      _ ≤ (m : ℝ) * r + (m : ℝ) := by linarith [nc.majorization]
+      _ = (1 + r) * (m : ℝ) := by ring
+  have hcs1 : (m : ℝ) ^ 2 ≤ (∑ k : Fin m, d k) * (∑ k : Fin m, (d k)⁻¹) := by
+    have h := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin m))
+      (fun k => Real.sqrt (d k)) (fun k => (Real.sqrt (d k))⁻¹)
+    have hlhs : ∑ k : Fin m, Real.sqrt (d k) * (Real.sqrt (d k))⁻¹ = (m : ℝ) := by
+      have h1 : ∀ k : Fin m, Real.sqrt (d k) * (Real.sqrt (d k))⁻¹ = 1 := fun k =>
+        mul_inv_cancel₀ (Real.sqrt_pos.mpr (hd_pos k)).ne'
+      simp [h1]
+    have hr1 : ∑ k : Fin m, Real.sqrt (d k) ^ 2 = ∑ k : Fin m, d k :=
+      Finset.sum_congr rfl fun k _ => Real.sq_sqrt (hd_pos k).le
+    have hr2 : ∑ k : Fin m, ((Real.sqrt (d k))⁻¹) ^ 2 = ∑ k : Fin m, (d k)⁻¹ :=
+      Finset.sum_congr rfl fun k _ => by rw [inv_pow, Real.sq_sqrt (hd_pos k).le]
+    rwa [hlhs, hr1, hr2] at h
+  have hcs2 : (∑ k : Fin m, (d k)⁻¹) ^ 2 ≤ (∑ k : Fin m, ((d k)⁻¹) ^ 2) * (m : ℝ) := by
+    have h := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin m))
+      (fun k => (d k)⁻¹) (fun _ => (1 : ℝ))
+    simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin] using h
+  have hsum_inv_nn : 0 ≤ ∑ k : Fin m, (d k)⁻¹ :=
+    Finset.sum_nonneg fun k _ => inv_nonneg.mpr (hd_pos k).le
+  have hsum_d_nn : 0 ≤ ∑ k : Fin m, d k := Finset.sum_nonneg fun k _ => (hd_pos k).le
+  have hstep1 : (m : ℝ) ^ 2 ≤ (1 + r) * (m : ℝ) * (∑ k : Fin m, (d k)⁻¹) := by
+    calc (m : ℝ) ^ 2 ≤ (∑ k : Fin m, d k) * (∑ k : Fin m, (d k)⁻¹) := hcs1
+      _ ≤ ((1 + r) * (m : ℝ)) * (∑ k : Fin m, (d k)⁻¹) :=
+          mul_le_mul_of_nonneg_right hd_sum hsum_inv_nn
+  have hstep2 : (m : ℝ) ≤ (1 + r) * (∑ k : Fin m, (d k)⁻¹) := by
+    nlinarith [hm_pos]
+  have hstep3 : (m : ℝ) ^ 2 ≤ (1 + r) ^ 2 * ((∑ k : Fin m, ((d k)⁻¹) ^ 2) * (m : ℝ)) := by
+    calc (m : ℝ) ^ 2 ≤ ((1 + r) * (∑ k : Fin m, (d k)⁻¹)) ^ 2 :=
+          pow_le_pow_left₀ hm_pos.le hstep2 2
+      _ = (1 + r) ^ 2 * (∑ k : Fin m, (d k)⁻¹) ^ 2 := by ring
+      _ ≤ (1 + r) ^ 2 * ((∑ k : Fin m, ((d k)⁻¹) ^ 2) * (m : ℝ)) :=
+          mul_le_mul_of_nonneg_left hcs2 (sq_nonneg _)
+  have hs_lower : (1 + r)⁻¹ ^ 2 ≤ (∑ k : Fin m, ((d k)⁻¹) ^ 2) / (m : ℝ) := by
+    rw [inv_pow, inv_le_div_iff₀ (sq_pos_of_pos (by linarith : 0 < 1 + r)) hm_pos]
+    nlinarith [hm_pos]
+  have hS_eq : S = r ^ 2 * ((∑ k : Fin m, ((d k)⁻¹) ^ 2) / (m : ℝ)) := by
+    dsimp [S, v, d, r]
+    rw [mul_div_assoc', Finset.mul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [norm_div, div_pow, div_eq_mul_inv, inv_pow]
+  have hS_ge : (r / (1 + r)) ^ 2 ≤ S := by
+    rw [hS_eq, div_pow, div_eq_mul_inv, ← inv_pow]
+    exact mul_le_mul_of_nonneg_left hs_lower (sq_nonneg r)
+  have hS_gt : (1 / (10 : ℝ) ^ 7) < S := by
+    have hfrac : (1 / 2001 : ℝ) ≤ r / (1 + r) := by
+      rw [div_le_div_iff₀ (by norm_num) (by linarith : 0 < 1 + r)]
+      linarith
+    have hsq : (1 / 2001 : ℝ) ^ 2 ≤ (r / (1 + r)) ^ 2 :=
+      pow_le_pow_left₀ (by norm_num) hfrac 2
+    have hnum : (1 / (10 : ℝ) ^ 7) < (1 / 2001 : ℝ) ^ 2 := by norm_num
+    linarith
+  exact ⟨hS_ge, hS_gt⟩
+
+/-- Section 4 (`eq:compact-envelope`): for `1/2000 ≤ r ≤ 10^{20}` and `t ∈ [0, 1]`,
+    `‖∏ k, (1 - t v_k)‖ ≤ exp(-10^{-50} * m * min(t², t (1 - t)))`. -/
+theorem compact_envelope_bound {m : ℕ} (nc : NormalizedCounterexample m)
+    (hr_lo : (1 / 2000 : ℝ) ≤ ‖nc.z 0 - nc.b‖)
+    (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (10 : ℝ) ^ 20)
+    {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+    ‖∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * ((nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)))‖ ≤
+      Real.exp (-(1 / (10 : ℝ) ^ 50) * (m : ℝ) * min (t ^ 2) (t * (1 - t))) := by
+  set r : ℝ := ‖nc.z 0 - nc.b‖
+  set v : Fin m → ℂ := fun k => (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)
+  have hr_pos : 0 < r := lt_of_lt_of_le (by norm_num) hr_lo
+  have hv_le : ∀ k : Fin m, ‖v k‖ ≤ r := fun k => by
+    dsimp [v, r]
+    rw [norm_div, div_le_iff₀ (lt_trans zero_lt_one (nc.hcrit k))]
+    nlinarith [nc.hcrit k, hr_pos]
+  have hLsum : (∑ k : Fin m, ‖(1 : ℂ) - v k‖) ≤ (m : ℝ) := by
+    calc ∑ k : Fin m, ‖(1 : ℂ) - v k‖
+        ≤ ∑ k : Fin m, ‖nc.ζ k - nc.b‖ := by
+          refine Finset.sum_le_sum fun k _ => ?_
+          have hdk : 1 < ‖nc.z 0 - nc.ζ k‖ := nc.hcrit k
+          have hdk_pos : 0 < ‖nc.z 0 - nc.ζ k‖ := lt_trans zero_lt_one hdk
+          have hdk_ne : nc.z 0 - nc.ζ k ≠ 0 := norm_pos_iff.mp hdk_pos
+          have hsub : (1 : ℂ) - v k = (nc.b - nc.ζ k) / (nc.z 0 - nc.ζ k) := by
+            dsimp [v]; field_simp [hdk_ne]; ring
+          rw [hsub, norm_div, norm_sub_rev, div_le_iff₀ hdk_pos]
+          nlinarith [norm_nonneg (nc.ζ k - nc.b)]
+      _ ≤ (m : ℝ) := nc.majorization
+  have henv := lem_chord_envelope nc.hm hr_pos.le v hv_le hLsum
+  obtain ⟨hD_nn, _, _, hV_nn, hV_le_S, hF_le⟩ := henv
+  have hS_gt := (compact_second_moment_lower nc hr_lo).2
+  set S : ℝ := (∑ k : Fin m, ‖v k‖ ^ 2) / (m : ℝ)
+  set V : ℝ := (∑ k : Fin m, (‖(1 : ℂ) - v k‖ - 1) ^ 2) / (m : ℝ)
+  set D : ℝ := 1 - (∑ k : Fin m, ‖(1 : ℂ) - v k‖) / (m : ℝ)
+  have hF_t := hF_le t ht
+  refine hF_t.trans (Real.exp_le_exp.mpr ?_)
+  have hmin_le : min (t ^ 2) (t * (1 - t)) * S ≤ t ^ 2 * V + t * (1 - t) * (S - V) := by
+    have h1 : min (t ^ 2) (t * (1 - t)) * V ≤ t ^ 2 * V :=
+      mul_le_mul_of_nonneg_right (min_le_left _ _) hV_nn
+    have h2 : min (t ^ 2) (t * (1 - t)) * (S - V) ≤ t * (1 - t) * (S - V) :=
+      mul_le_mul_of_nonneg_right (min_le_right _ _) (by linarith)
+    linarith
+  have hmin_nn : 0 ≤ min (t ^ 2) (t * (1 - t)) := le_min (sq_nonneg t) (mul_nonneg ht.1 (by linarith [ht.2]))
+  have hcoef : (1 / (10 : ℝ) ^ 50) ≤ S / (2 * (1 + r) ^ 2) := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    have h1r2 : (1 + r) ^ 2 ≤ (1 + (10 : ℝ) ^ 20) ^ 2 :=
+      pow_le_pow_left₀ (by linarith) (by linarith) 2
+    have hnum : (2 : ℝ) * (1 + (10 : ℝ) ^ 20) ^ 2 ≤ (10 : ℝ) ^ 50 * (1 / (10 : ℝ) ^ 7) := by
+      norm_num
+    have hS_mul : (10 : ℝ) ^ 50 * (1 / (10 : ℝ) ^ 7) ≤ (10 : ℝ) ^ 50 * S :=
+      mul_le_mul_of_nonneg_left hS_gt.le (by positivity)
+    linarith
+  have hm_nn : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
+  have hD_term : 0 ≤ (m : ℝ) * D * t := mul_nonneg (mul_nonneg hm_nn hD_nn) ht.1
+  have hpen : (1 / (10 : ℝ) ^ 50) * (m : ℝ) * min (t ^ 2) (t * (1 - t)) ≤
+      (m : ℝ) / (2 * (1 + r) ^ 2) * (t ^ 2 * V + t * (1 - t) * (S - V)) := by
+    calc (1 / (10 : ℝ) ^ 50) * (m : ℝ) * min (t ^ 2) (t * (1 - t))
+        ≤ (S / (2 * (1 + r) ^ 2)) * (m : ℝ) * min (t ^ 2) (t * (1 - t)) :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcoef hm_nn) hmin_nn
+      _ = (m : ℝ) / (2 * (1 + r) ^ 2) * (min (t ^ 2) (t * (1 - t)) * S) := by ring
+      _ ≤ (m : ℝ) / (2 * (1 + r) ^ 2) * (t ^ 2 * V + t * (1 - t) * (S - V)) :=
+          mul_le_mul_of_nonneg_left hmin_le (by positivity)
+  linarith
+
+/-- Section 4 (`lem:compact-smallA`) parameter bridge: when `A ≤ S / (100 (1 + r))`
+    and `0 < r ≤ 10^{20}`, one gets `V ≥ 0.98 S`, `Re Γ ≥ 0.96 R²`,
+    `‖p‖² ≤ 0.0201 S`, and the Gaussian envelope `‖F(t)‖ ≤ exp(-10^{-42} R² t²)`
+    for all `t ∈ [0, 1]`. -/
+theorem compact_smallA_params {m : ℕ} (hm : 0 < m) {r : ℝ} (hr0 : 0 ≤ r)
+    (hr_hi : r ≤ (10 : ℝ) ^ 20)
+    (v : Fin m → ℂ) (hv : ∀ k, ‖v k‖ ≤ r)
+    (hLsum : (∑ k : Fin m, ‖(1 : ℂ) - v k‖) ≤ (m : ℝ))
+    (hA_le : ((∑ k : Fin m, v k) / (m : ℂ)).re ≤
+      ((∑ k : Fin m, ‖v k‖ ^ 2) / (m : ℝ)) / (100 * (1 + r))) :
+    let p : ℂ := (∑ k : Fin m, v k) / (m : ℂ)
+    let S : ℝ := (∑ k : Fin m, ‖v k‖ ^ 2) / (m : ℝ)
+    let Γ : ℂ := ∑ k : Fin m, (v k) ^ 2
+    let R2 : ℝ := (m : ℝ) * S
+    (96 / 100 : ℝ) * R2 ≤ Γ.re ∧
+      ‖p‖ ^ 2 ≤ (201 / 10000 : ℝ) * S ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        ‖∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)‖ ≤
+          Real.exp (-(1 / (10 : ℝ) ^ 42) * R2 * t ^ 2) := by
+  intro p S Γ R2
+  have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
+  have h1r_ge1 : (1 : ℝ) ≤ 1 + r := by linarith
+  have hS_nn : 0 ≤ S := div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hm_pos.le
+  have hS_le_r2 : S ≤ r ^ 2 := by
+    dsimp [S]
+    rw [div_le_iff₀ hm_pos]
+    calc ∑ k : Fin m, ‖v k‖ ^ 2
+        ≤ ∑ _k : Fin m, r ^ 2 := Finset.sum_le_sum fun k _ => pow_le_pow_left₀ (norm_nonneg _) (hv k) 2
+      _ = r ^ 2 * (m : ℝ) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_comm]
+  have hchord := lem_chord_gamma_lower hm hr0 v hv hLsum
+  obtain ⟨hA_nn, him_le, hΓ_le⟩ := hchord
+  have henv := lem_chord_envelope hm hr0 v hv hLsum
+  obtain ⟨hD_nn, _, hV_eq, hV_nn, hV_le_S, hF_le⟩ := henv
+  have h1rA_le : (1 + r) * p.re ≤ S / 100 := by
+    have hmul := mul_le_mul_of_nonneg_left hA_le (by positivity : 0 ≤ 1 + r)
+    have heq : (1 + r) * (S / (100 * (1 + r))) = S / 100 := by
+      field_simp [(by positivity : (1 + r : ℝ) ≠ 0)]
+    linarith
+  have hΓ_re : (96 / 100 : ℝ) * R2 ≤ Γ.re := by
+    have hdiv : (Γ / (m : ℂ)).re = Γ.re / (m : ℝ) := by
+      rw [show (m : ℂ) = ((m : ℝ) : ℂ) by simp, Complex.div_ofReal_re]
+    rw [hdiv] at hΓ_le
+    have h1 : (96 / 100 : ℝ) * S ≤ Γ.re / (m : ℝ) := by linarith
+    rw [le_div_iff₀ hm_pos] at h1
+    dsimp [R2]; linarith
+  have hp_norm_sq : ‖p‖ ^ 2 ≤ (201 / 10000 : ℝ) * S := by
+    have hp_im_sq : p.im ^ 2 ≤ (2 / 100 : ℝ) * S := by
+      have hpim : p.im = (∑ k : Fin m, (v k).im) / (m : ℝ) := by
+        dsimp [p]
+        rw [show (m : ℂ) = ((m : ℝ) : ℂ) by simp, Complex.div_ofReal_im, Complex.im_sum]
+      have hcs : (∑ k : Fin m, (v k).im) ^ 2 ≤ (∑ k : Fin m, (v k).im ^ 2) * (m : ℝ) := by
+        have h := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin m))
+          (fun k => (v k).im) (fun _ => (1 : ℝ))
+        simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin] using h
+      have h1 : p.im ^ 2 ≤ (∑ k : Fin m, (v k).im ^ 2) / (m : ℝ) := by
+        rw [hpim, div_pow, div_le_div_iff₀ (sq_pos_of_pos hm_pos) hm_pos]
+        nlinarith [hcs, hm_pos]
+      linarith [him_le, h1rA_le]
+    have hp_re_sq : p.re ^ 2 ≤ (1 / 10000 : ℝ) * S := by
+      have h1 : p.re ^ 2 ≤ (S / (100 * (1 + r))) ^ 2 :=
+        pow_le_pow_left₀ hA_nn hA_le 2
+      have h2 : S ≤ (1 + r) ^ 2 := by nlinarith [hS_le_r2, hr0]
+      have h3 : (S / (100 * (1 + r))) ^ 2 ≤ (1 / 10000 : ℝ) * S := by
+        rw [div_pow, div_le_iff₀ (by positivity : (0 : ℝ) < (100 * (1 + r)) ^ 2)]
+        nlinarith [h2, hS_nn]
+      exact h1.trans h3
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    linarith
+  refine ⟨hΓ_re, hp_norm_sq, fun t ht => ?_⟩
+  set V : ℝ := (∑ k : Fin m, (‖(1 : ℂ) - v k‖ - 1) ^ 2) / (m : ℝ)
+  set D : ℝ := 1 - (∑ k : Fin m, ‖(1 : ℂ) - v k‖) / (m : ℝ)
+  have hV_ge : (98 / 100 : ℝ) * S ≤ V := by
+    have hA_le_S100 : p.re ≤ S / 100 := by nlinarith [h1rA_le, hA_nn, hr0]
+    linarith [hV_eq, hD_nn]
+  refine (hF_le t ht).trans (Real.exp_le_exp.mpr ?_)
+  have hD_term : 0 ≤ (m : ℝ) * D * t := mul_nonneg (mul_nonneg hm_pos.le hD_nn) ht.1
+  have hSV_term : 0 ≤ t * (1 - t) * (S - V) :=
+    mul_nonneg (mul_nonneg ht.1 (by linarith [ht.2])) (by linarith)
+  have hcoef : (1 / (10 : ℝ) ^ 42) ≤ (98 / 100 : ℝ) / (2 * (1 + r) ^ 2) := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    have h1r2 : (1 + r) ^ 2 ≤ (1 + (10 : ℝ) ^ 20) ^ 2 :=
+      pow_le_pow_left₀ (by linarith) (by linarith) 2
+    norm_num at h1r2 ⊢
+    linarith
+  have hpen : (1 / (10 : ℝ) ^ 42) * R2 * t ^ 2 ≤
+      (m : ℝ) / (2 * (1 + r) ^ 2) * (t ^ 2 * V + t * (1 - t) * (S - V)) := by
+    calc (1 / (10 : ℝ) ^ 42) * R2 * t ^ 2
+        ≤ ((98 / 100 : ℝ) / (2 * (1 + r) ^ 2)) * R2 * t ^ 2 :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcoef (mul_nonneg hm_pos.le hS_nn)) (sq_nonneg t)
+      _ = (m : ℝ) / (2 * (1 + r) ^ 2) * (t ^ 2 * ((98 / 100 : ℝ) * S)) := by dsimp [R2]; ring
+      _ ≤ (m : ℝ) / (2 * (1 + r) ^ 2) * (t ^ 2 * V + t * (1 - t) * (S - V)) := by
+          refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+          have htV : t ^ 2 * ((98 / 100 : ℝ) * S) ≤ t ^ 2 * V :=
+            mul_le_mul_of_nonneg_left hV_ge (sq_nonneg t)
+          linarith
+  linarith
+
+end CompactRangeNormalized
+
+#print axioms pointwise_chord_exp_bound
+#print axioms lem_chord_envelope
+#print axioms compact_second_moment_lower
+#print axioms compact_envelope_bound
+#print axioms compact_smallA_params
+
 end BorceaP1

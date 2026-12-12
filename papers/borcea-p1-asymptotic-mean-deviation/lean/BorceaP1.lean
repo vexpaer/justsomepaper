@@ -11438,7 +11438,7 @@ private lemma walshHomotopyPoly_coeff_continuous {m : ℕ} (a b : ℂ) (z : Fin 
     (continuous_coeff_X_sub_C (fun _ => a) continuous_const)
     (continuous_coeff_prod Finset.univ
       (fun j t => Polynomial.X - Polynomial.C (b + (t : ℂ) * (z j - b)))
-      (fun j _ => continuous_coeff_X_sub_C (fun t => b + (t : ℂ) * (z j - b))
+      (fun j _ => continuous_coeff_X_sub_C (fun t : ℝ => b + (t : ℂ) * (z j - b))
         ((Complex.continuous_ofReal.mul_const (z j - b)).const_add b))) k
 
 private lemma walshHomotopyPoly_root_dichotomy {m : ℕ} (hm : 0 < m)
@@ -11555,33 +11555,44 @@ private noncomputable def walshNormDeriv {m : ℕ} (a b : ℂ) (z : Fin m → �
     Polynomial ℂ :=
   Polynomial.C (((m : ℂ) + 1)⁻¹) * (walshHomotopyPoly a b z t).derivative
 
+private lemma walshNormDeriv_natDegree {m : ℕ} (a b : ℂ) (z : Fin m → ℂ) (t : ℝ) :
+    (walshNormDeriv a b z t).natDegree = m := by
+  have hm1_ne : ((m : ℂ) + 1) ≠ 0 := by
+    exact_mod_cast (show (0 : ℝ) < (m : ℝ) + 1 by positivity).ne'
+  apply le_antisymm
+  · refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk => ?_
+    unfold walshNormDeriv
+    rw [Polynomial.coeff_C_mul]
+    have hlt : (walshHomotopyPoly a b z t).derivative.natDegree < k := by
+      rw [walshHomotopyPoly_deriv_natDegree]; omega
+    rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt, mul_zero]
+  · refine Polynomial.le_natDegree_of_ne_zero ?_
+    unfold walshNormDeriv
+    rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative,
+      ← walshHomotopyPoly_natDegree a b z t, Polynomial.coeff_natDegree,
+      (walshHomotopyPoly_monic a b z t).leadingCoeff, one_mul, inv_mul_cancel₀ hm1_ne]
+    exact one_ne_zero
+
+private lemma walshNormDeriv_monic {m : ℕ} (a b : ℂ) (z : Fin m → ℂ) (t : ℝ) :
+    (walshNormDeriv a b z t).Monic := by
+  have hm1_ne : ((m : ℂ) + 1) ≠ 0 := by
+    exact_mod_cast (show (0 : ℝ) < (m : ℝ) + 1 by positivity).ne'
+  change (walshNormDeriv a b z t).coeff (walshNormDeriv a b z t).natDegree = 1
+  rw [walshNormDeriv_natDegree a b z t]
+  unfold walshNormDeriv
+  rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative,
+    ← walshHomotopyPoly_natDegree a b z t, Polynomial.coeff_natDegree,
+    (walshHomotopyPoly_monic a b z t).leadingCoeff, one_mul, inv_mul_cancel₀ hm1_ne]
+
+set_option maxHeartbeats 400000 in
 private lemma walshHomotopyPoly_S_out_closed {m : ℕ} (a b : ℂ) (z : Fin m → ℂ) (R : ℝ) :
     IsClosed {t ∈ Set.Icc (0 : ℝ) 1 |
       ∀ w : ℂ, (walshHomotopyPoly a b z t).derivative.eval w = 0 →
         w ∈ Metric.closedBall b R} := by
   have hm1_ne : ((m : ℂ) + 1) ≠ 0 := by
     exact_mod_cast (show (0 : ℝ) < (m : ℝ) + 1 by positivity).ne'
-  have hQt_deg : ∀ t : ℝ, (walshNormDeriv a b z t).natDegree = m := fun t => by
-    apply le_antisymm
-    · refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk => ?_
-      unfold walshNormDeriv
-      rw [Polynomial.coeff_C_mul]
-      have hlt : (walshHomotopyPoly a b z t).derivative.natDegree < k := by
-        rw [walshHomotopyPoly_deriv_natDegree]; omega
-      rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt, mul_zero]
-    · refine Polynomial.le_natDegree_of_ne_zero ?_
-      unfold walshNormDeriv
-      rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative,
-        ← walshHomotopyPoly_natDegree a b z t, Polynomial.coeff_natDegree,
-        (walshHomotopyPoly_monic a b z t).leadingCoeff, one_mul, inv_mul_cancel₀ hm1_ne]
-      exact one_ne_zero
-  have hQt_mon : ∀ t : ℝ, (walshNormDeriv a b z t).Monic := fun t => by
-    change (walshNormDeriv a b z t).coeff (walshNormDeriv a b z t).natDegree = 1
-    rw [hQt_deg t]
-    unfold walshNormDeriv
-    rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative,
-      ← walshHomotopyPoly_natDegree a b z t, Polynomial.coeff_natDegree,
-      (walshHomotopyPoly_monic a b z t).leadingCoeff, one_mul, inv_mul_cancel₀ hm1_ne]
+  have hQt_deg := walshNormDeriv_natDegree a b z
+  have hQt_mon := walshNormDeriv_monic a b z
   have hQt_eval_zero : ∀ t w, (walshNormDeriv a b z t).eval w = 0 ↔
       (walshHomotopyPoly a b z t).derivative.eval w = 0 := fun t w => by
     unfold walshNormDeriv
@@ -11730,7 +11741,7 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
     rw [hP0, Polynomial.derivative_mul, Polynomial.derivative_X_sub_C, one_mul,
       Polynomial.derivative_pow, Polynomial.derivative_X_sub_C, mul_one]
     simp only [Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_mul,
-      Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_natCast]
+      Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
     have hpow : (ζ₀ - b) ^ m = (ζ₀ - b) ^ (m - 1) * (ζ₀ - b) := by
       conv_lhs => rw [← Nat.sub_add_cancel (Nat.succ_le_of_lt hm), pow_succ]
     rw [hpow]

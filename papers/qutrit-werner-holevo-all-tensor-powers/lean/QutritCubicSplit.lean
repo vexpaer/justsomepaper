@@ -267,7 +267,8 @@ private lemma sum_coord_indicator (a1 a2 b1 b2 : Fin 3) (F : Coord → Coord →
   · intro h; exact absurd (Finset.mem_univ _) h
 
 /-- The double antisymmetrization of a symmetric cubic on a coordinate
-pair is determined by its double-epsilon contraction. -/\ntheorem cubicContract_recover_pair (T : CubicCoeffs)
+pair is determined by its double-epsilon contraction. -/
+theorem cubicContract_recover_pair (T : CubicCoeffs)
     (h12 : ∀ r s l, T r s l=T s r l) (r s l : Coord) :
     (∑ k : Coord, (ePair r s k:ℂ)*cubicContract T k l) =
       2*(T r s l-T (r.1,s.2) (s.1,r.2) l) := by

@@ -130,11 +130,10 @@ theorem calAdjugate_unitary (U : U3) :
     _ = _ := by rw [calAdjugate_mul,Matrix.smul_mul,Matrix.one_mul]
 
 theorem calPair_swap23 (r s t : Coord) : ePair r s t=ePair r t s := by
-  rcases r with ⟨i,a⟩
-  rcases s with ⟨j,b⟩
-  rcases t with ⟨k,c⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;>
-    fin_cases k <;> fin_cases c <;> decide
+  have h : ∀ a b c : Fin 3, eps a.val b.val c.val = -eps a.val c.val b.val := by decide
+  unfold ePair
+  rw [h r.1 s.1 t.1, h r.2 s.2 t.2]
+  ring
 
 noncomputable def calDerivativeFirst (H : CoordMatrix) (U : U3Matrix) : ℂ :=
   ∑ r : Coord,∑ s : Coord,∑ t : Coord,

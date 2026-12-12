@@ -170,16 +170,18 @@ theorem odd_rows_stationarity (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
   have hxx : B x x w=0 := determinantTri_odd_repeat m x w
   have hyy : B y y w=0 := determinantTri_odd_repeat m y w
   have hzz : B z z w=0 := determinantTri_odd_repeat m z w
-  fin_cases i <;> fin_cases j <;> simp only [h0,h1,h2]
-  · rw [hxx]; simp [Fin.sum_univ_three,eps]
-  · rw [hxy]; simp [Fin.sum_univ_three,eps]
-  · rw [hxz]; simp [Fin.sum_univ_three,eps]
-  · rw [hyx]; simp [Fin.sum_univ_three,eps]
-  · rw [hyy]; simp [Fin.sum_univ_three,eps]
-  · rw [hyz]; simp [Fin.sum_univ_three,eps]
-  · rw [hzx]; simp [Fin.sum_univ_three,eps]
-  · rw [hzy]; simp [Fin.sum_univ_three,eps]
-  · rw [hzz]; simp [Fin.sum_univ_three,eps]
+  rw [Fin.sum_univ_three]
+  simp only [h0, h1, h2]
+  fin_cases i <;> fin_cases j
+  · change B x x w = _; rw [hxx]; simp [eps]
+  · change B x y w = _; rw [hxy]; simp [eps]
+  · change B x z w = _; rw [hxz]; simp [eps, mul_neg, neg_mul]
+  · change B y x w = _; rw [hyx]; simp [eps, mul_neg]
+  · change B y y w = _; rw [hyy]; simp [eps]
+  · change B y z w = _; rw [hyz]; simp [eps]
+  · change B z x w = _; rw [hzx]; simp [eps]
+  · change B z y w = _; rw [hzy]; simp [eps, mul_neg]
+  · change B z z w = _; rw [hzz]; simp [eps]
 
 
 noncomputable def siteCubic {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)

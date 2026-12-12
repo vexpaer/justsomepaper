@@ -6107,14 +6107,14 @@ private theorem linear_prod_deriv_eval {ι : Type*} (s : Finset ι) (r : ι → 
       Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, Finset.sum_insert hi]
     field_simp [hzi]
 
-private theorem list_prod_eq_fin_prod {α : Type*} [CommMonoid α] (L : List α) :
-    L.prod = ∏ i : Fin L.length, L.get i := by
+private theorem list_map_prod_eq_fin_prod {α β : Type*} [CommMonoid β] (L : List α) (g : α → β) :
+    (L.map g).prod = ∏ i : Fin L.length, g (L.get i) := by
   induction L with
   | nil => simp
   | cons a L ih =>
-    symm
-    rw [Fin.prod_univ_succ]
-    simp [ih]
+    rw [List.map_cons, List.prod_cons, ih]
+    exact (Fin.prod_univ_succ (n := L.length)
+      (f := fun i : Fin (L.length + 1) => g ((a :: L).get i))).symm
 
 /-- Unconditional Grace–Walsh–Szegő single-variable disk polarization step over `ℂ`:
     if `f ∈ ℂ[X]` has `natDegree ≤ r` (`1 ≤ r`) and has no zeros on `‖z‖ ≤ β`, then for any
@@ -6133,13 +6133,7 @@ theorem poly_nonvanishing_polar_step {f : Polynomial ℂ} {r : ℕ} {β : ℝ} {
   obtain ⟨c, L, hc, hlen, hf_eq⟩ := poly_complex_factor f.natDegree f hf_ne le_rfl
   let roots : Fin L.length → ℂ := fun i => L.get i
   have hf_prod : f = Polynomial.C c * ∏ i : Fin L.length, (Polynomial.X - Polynomial.C (roots i)) := by
-    rw [hf_eq, list_prod_eq_fin_prod]
-    congr 1
-    refine Finset.prod_bij (fun i _ => ⟨i.val, by simp⟩)
-      (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
-      (fun j _ => ⟨⟨j.val, by simp⟩, Finset.mem_univ _, Fin.ext rfl⟩) ?_
-    intro i _
-    simp [roots]
+    rw [hf_eq, list_map_prod_eq_fin_prod]
   have hroots_gt : ∀ i ∈ (Finset.univ : Finset (Fin L.length)), β < ‖roots i‖ := by
     intro i _
     by_contra hle
@@ -6233,15 +6227,31 @@ private theorem succ_mul_choose_eq_choose_mul_succ (s m : ℕ) :
   | zero =>
     cases m with
     | zero => simp
-    | succ m => simp
+    | succ m =>
+      have hz : Nat.choose 1 (m + 2) = 0 := Nat.choose_eq_zero_of_lt (by omega)
+      simp [hz]
   | succ s ih =>
     cases m with
     | zero => simp
     | succ m =>
       have h1 := ih m
       have h2 := ih (m + 1)
-      rw [Nat.choose_succ_succ (s + 1) (m + 1), Nat.choose_succ_succ s m]
-      nlinarith
+      have hp1 : Nat.choose (s + 2) (m + 2) =
+          Nat.choose (s + 1) (m + 1) + Nat.choose (s + 1) (m + 2) :=
+        Nat.choose_succ_succ (s + 1) (m + 1)
+      have hp2 : Nat.choose (s + 1) (m + 1) =
+          Nat.choose s m + Nat.choose s (m + 1) :=
+        Nat.choose_succ_succ s m
+      calc
+        (s + 1 + 1) * Nat.choose (s + 1) (m + 1)
+            = (s + 1) * (Nat.choose s m + Nat.choose s (m + 1)) + Nat.choose (s + 1) (m + 1) := by
+                rw [hp2]; ring
+        _ = (s + 1) * Nat.choose s m + (s + 1) * Nat.choose s (m + 1) +
+              Nat.choose (s + 1) (m + 1) := by ring
+        _ = Nat.choose (s + 1) (m + 1) * (m + 1) + Nat.choose (s + 1) (m + 2) * (m + 2) +
+              Nat.choose (s + 1) (m + 1) := by rw [h1, h2]
+        _ = (Nat.choose (s + 1) (m + 1) + Nat.choose (s + 1) (m + 2)) * (m + 2) := by ring
+        _ = Nat.choose (s + 1 + 1) (m + 1 + 1) * (m + 1 + 1) := by rw [← hp1]
 
 private theorem binomPoly_polar_step (c : ℕ → ℂ) (p s : ℕ) (a : ℂ) :
     binomPoly c p s + Polynomial.C a * binomPoly c (p + 1) s =
@@ -6271,7 +6281,7 @@ private theorem binomPoly_polar_step (c : ℕ → ℂ) (p s : ℕ) (a : ℂ) :
       c p + a * c (p + 1)
           = c p + a * (c (p + 1) * (((s + 1 : ℕ) : ℂ)⁻¹ * (Nat.choose (s + 1) 1 : ℂ))) := by
               rw [h0]; ring
-      _ = c p + (a * (((s + 1 : ℕ) : ℂ)⁻¹ * (c (p + 1) * (Nat.choose (s + 1) 1 : ℂ) * 1)) - 0) := by
+      _ = c p + (a * (((s + 1 : ℕ) : ℂ)⁻¹ * (c (p + 1) * (Nat.choose (s + 1) 1 : ℂ))) - 0) := by
               ring
   | succ m =>
     rw [Polynomial.coeff_X_mul, Polynomial.coeff_C_mul, Polynomial.coeff_derivative, binomPoly_coeff]
@@ -6415,7 +6425,9 @@ theorem symmetric_multiaffine_polydisk_nonvanishing (c : ℕ → ℂ) (k : ℕ) 
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro A _
-    simp [mul_comm]
+    simp only [Polynomial.evalRingHom_apply, Polynomial.eval_mul, Polynomial.eval_C,
+      Finset.range_one, Finset.sum_singleton, add_zero, Nat.choose_zero_right, Nat.cast_one,
+      mul_one, pow_zero, mul_comm]
   rw [← hk_eval]
   exact hstep_all k le_rfl 0 (by simpa using hβ.le)
 
@@ -6444,11 +6456,10 @@ theorem clusterPoly_polydisk_lower_bound {k : ℕ} (hk : 2 ≤ k) {β η : ℝ}
       refine Finset.sum_congr rfl ?_
       intro S hS
       have hne : S ≠ ∅ := (Finset.mem_erase.mp hS).1
-      have hcard_ne : S.card ≠ 0 := Finset.card_ne_zero.mpr hne
+      have hcard_ne : S.card ≠ 0 := Finset.card_ne_zero.mpr (Finset.nonempty_iff_ne_empty.mpr hne)
       simp [cA, hcard_ne]
     rw [hrest]
     simp [cA]
-    ring
   have hdiag : ∀ z : ℂ, ‖z‖ ≤ β → symMultiAffine cA k (fun _ => z) ≠ 0 := by
     intro z hz hzero
     rw [hshift, clusterPoly_diag_eq_clusterDiagPoly (by omega)] at hzero

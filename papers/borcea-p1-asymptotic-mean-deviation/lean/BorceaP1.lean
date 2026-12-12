@@ -11249,14 +11249,30 @@ end MalamudPereira
 
 section WalshHomotopyAndMedian
 
+private lemma continuous_sum_finset {α ι M : Type*} [TopologicalSpace α]
+    [TopologicalSpace M] [AddCommMonoid M] [ContinuousAdd M] [DecidableEq ι]
+    (s : Finset ι) (f : ι → α → M) (hf : ∀ i ∈ s, Continuous (f i)) :
+    Continuous (fun x => ∑ i ∈ s, f i x) := by
+  induction s using Finset.induction_on with
+  | empty =>
+    simpa using (continuous_const : Continuous (fun _ : α => (0 : M)))
+  | @insert a s ha ih =>
+    have hsum : ∀ x, (∑ i ∈ insert a s, f i x) = f a x + ∑ i ∈ s, f i x :=
+      fun x => Finset.sum_insert ha
+    simp_rw [hsum]
+    exact (hf a (Finset.mem_insert_self a s)).add
+      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
+
 /-- Every finite multiset of complex numbers admits a global geometric median `b ∈ ℂ`
     minimizing `w ↦ ∑ j ∈ S, ‖z j - w‖`. -/
 theorem exists_geometric_median {ι : Type*} (S : Finset ι) (z : ι → ℂ) :
     ∃ b : ℂ, ∀ w : ℂ, (∑ j ∈ S, ‖z j - b‖) ≤ ∑ j ∈ S, ‖z j - w‖ := by
+  classical
   by_cases hS : S.Nonempty
   · let f : ℂ → ℝ := fun w => ∑ j ∈ S, ‖z j - w‖
     have hf_cont : Continuous f :=
-      continuous_finset_sum S fun j _ => (continuous_const.sub continuous_id).norm
+      continuous_sum_finset S (fun j w => ‖z j - w‖)
+        fun _ _ => (continuous_const.sub continuous_id).norm
     have hf0_nn : 0 ≤ f 0 := Finset.sum_nonneg fun _ _ => norm_nonneg _
     let R : ℝ := 2 * f 0
     have hR0 : 0 ≤ R := by dsimp [R]; linarith
@@ -11296,7 +11312,7 @@ private theorem exists_monic_prod_of_natDegree :
       ∃ ζ : Fin m → ℂ, q = ∏ k : Fin m, (Polynomial.X - Polynomial.C (ζ k))
   | 0, q, hmon, hdeg => by
     refine ⟨Fin.elim0, ?_⟩
-    rw [Finset.prod_empty]
+    rw [Finset.univ_eq_empty, Finset.prod_empty]
     have hc : q.coeff 0 = 1 := by
       rw [← hdeg, ← Polynomial.coeff_natDegree, hmon.leadingCoeff]
     rw [Polynomial.eq_C_of_natDegree_eq_zero hdeg, hc, map_one]
@@ -11345,7 +11361,12 @@ private lemma continuous_coeff_X_sub_C {α : Type*} [TopologicalSpace α]
   | succ k =>
     cases k with
     | zero => simpa using (continuous_const : Continuous (fun _ : α => (1 : ℂ)))
-    | succ k => simpa using (continuous_const : Continuous (fun _ : α => (0 : ℂ)))
+    | succ k =>
+      have hconst : ∀ x : α, (Polynomial.X - Polynomial.C (g x)).coeff (k + 2) = 0 := fun x => by
+        rw [Polynomial.coeff_sub, Polynomial.coeff_X, Polynomial.coeff_C]
+        simp
+      simp_rw [hconst]
+      exact continuous_const
 
 private lemma continuous_coeff_mul {α : Type*} [TopologicalSpace α]
     (p q : α → Polynomial ℂ)
@@ -11353,7 +11374,8 @@ private lemma continuous_coeff_mul {α : Type*} [TopologicalSpace α]
     (hq : ∀ k : ℕ, Continuous (fun x => (q x).coeff k)) (k : ℕ) :
     Continuous (fun x => (p x * q x).coeff k) := by
   simp_rw [Polynomial.coeff_mul]
-  exact continuous_finset_sum _ fun ab _ => (hp ab.1).mul (hq ab.2)
+  exact continuous_sum_finset _ (fun ab x => (p x).coeff ab.1 * (q x).coeff ab.2)
+    fun ab _ => (hp ab.1).mul (hq ab.2)
 
 private lemma continuous_coeff_prod {α ι : Type*} [TopologicalSpace α] [DecidableEq ι]
     (s : Finset ι) (f : ι → α → Polynomial ℂ)
@@ -11449,11 +11471,11 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
       Polynomial.monic_prod_of_monic Finset.univ _ fun j _ => Polynomial.monic_X_sub_C (zt t j)
     dsimp [Pt]
     rw [Polynomial.natDegree_mul (Polynomial.monic_X_sub_C a).ne_zero hprod_mon.ne_zero,
-      Polynomial.natDegree_X_sub_C, natDegree_prod_X_sub_C, Fintype.card_fin]
+      Polynomial.natDegree_X_sub_C, natDegree_prod_X_sub_C, Finset.card_univ, Fintype.card_fin]
     omega
   have hPt_deriv_deg : ∀ t : ℝ, (Pt t).derivative.natDegree = m := fun t => by
     apply le_antisymm
-    · refine Polynomial.natDegree_le_of_coeff_eq_zero fun k hk => ?_
+    · refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk => ?_
       rw [Polynomial.coeff_derivative]
       have hlt : (Pt t).natDegree < k + 1 := by rw [hPt_deg t]; omega
       rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt, zero_mul]
@@ -11464,7 +11486,7 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
       exact hm1_ne
   have hQt_deg : ∀ t : ℝ, (Qt t).natDegree = m := fun t => by
     apply le_antisymm
-    · refine Polynomial.natDegree_le_of_coeff_eq_zero fun k hk => ?_
+    · refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk => ?_
       dsimp [Qt]
       rw [Polynomial.coeff_C_mul]
       have hlt : (Pt t).derivative.natDegree < k := by rw [hPt_deriv_deg t]; omega
@@ -11530,7 +11552,7 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
           ring
         rw [hid, norm_mul, norm_sub_rev]
         exact mul_le_mul_of_nonneg_right (hzt_ball t ht j) (norm_nonneg _)
-      have hΠ_ne : (∏ j : Fin m, (w - zt t j)) ≠ 0 :=
+      have hP_ne : (∏ j : Fin m, (w - zt t j)) ≠ 0 :=
         Finset.prod_ne_zero_iff.mpr fun j _ => sub_ne_zero.mpr (hne_z j)
       have hcrit_eq : ∑ j : Fin m, q j = -1 / (w - a) := by
         have hterm : ∀ i : Fin m,
@@ -11546,7 +11568,7 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
         have hfac : (∏ j : Fin m, (w - zt t j)) * (1 + (w - a) * ∑ i : Fin m, q i) = 0 := by
           linear_combination hw - hderiv_eval
         have h0 : 1 + (w - a) * ∑ i : Fin m, q i = 0 :=
-          (mul_eq_zero.mp hfac).resolve_left hΠ_ne
+          (mul_eq_zero.mp hfac).resolve_left hP_ne
         have hwa : w - a ≠ 0 := sub_ne_zero.mpr hne_a
         field_simp [hwa]
         linear_combination h0
@@ -11581,8 +11603,10 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
           ∑ k ∈ Finset.range (m + 1), (Pt p.1).derivative.coeff k * p.2 ^ k := fun p =>
       Polynomial.eval_eq_sum_range' (lt_of_eq_of_lt (hPt_deriv_deg p.1) (Nat.lt_succ_self m))
     simp_rw [heval, Polynomial.coeff_derivative]
-    exact continuous_finset_sum _ fun k _ =>
-      (((hPt_cont (k + 1)).comp continuous_fst).mul continuous_const).mul (continuous_snd.pow k)
+    exact continuous_sum_finset _
+      (fun k (p : ℝ × ℂ) => (Pt p.1).coeff (k + 1) * ((k + 1 : ℕ) : ℂ) * p.2 ^ k)
+      fun k _ =>
+        (((hPt_cont (k + 1)).comp continuous_fst).mul continuous_const).mul (continuous_snd.pow k)
   -- Partition `I = [0, 1]` into two disjoint closed sets `S_in` and `S_out`
   let S_in : Set ℝ := {t ∈ I | ∃ w ∈ D₂, (Pt t).derivative.eval w = 0}
   let S_out : Set ℝ := {t ∈ I | ∀ w : ℂ, (Pt t).derivative.eval w = 0 → w ∈ D₁}
@@ -11607,11 +11631,12 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
     let K_out : Set (ℝ × (Fin m → ℂ)) :=
       (I ×ˢ (Set.univ.pi fun _ : Fin m => D₁)) ∩
         ⋂ d : Fin m, {p : ℝ × (Fin m → ℂ) |
-          (Qt p.1).coeff d = (∏ j : Fin m, (Polynomial.X - Polynomial.C (p.2 j))).coeff d}
+          (Qt p.1).coeff d.val = (∏ j : Fin m, (Polynomial.X - Polynomial.C (p.2 j))).coeff d.val}
     have hK_closed : IsClosed K_out :=
       (isClosed_Icc.prod (isClosed_set_pi fun _ _ => Metric.isClosed_closedBall)).inter
         (isClosed_iInter fun d =>
-          isClosed_eq ((hQt_cont d).comp continuous_fst) ((hroot_cont d).comp continuous_snd))
+          isClosed_eq ((hQt_cont d.val).comp continuous_fst)
+            ((hroot_cont d.val).comp continuous_snd))
     have hK_comp : IsCompact K_out :=
       (isCompact_Icc.prod (isCompact_univ_pi fun _ => isCompact_closedBall _ _)).of_isClosed_subset
         hK_closed Set.inter_subset_left
@@ -11626,7 +11651,7 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
           exact Finset.prod_eq_zero (Finset.mem_univ j) (sub_self _)
         · rw [Set.mem_iInter]
           intro d
-          exact congrArg (fun p : Polynomial ℂ => p.coeff d) hζ
+          exact congrArg (fun p : Polynomial ℂ => p.coeff d.val) hζ
       · rintro ⟨⟨t', ζ⟩, ⟨⟨ht', hζ1⟩, hcoeff⟩, rfl⟩
         refine ⟨ht', fun w hw => ?_⟩
         let Rpoly : Polynomial ℂ := ∏ j : Fin m, (Polynomial.X - Polynomial.C (ζ j))
@@ -11634,7 +11659,7 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
           Polynomial.monic_prod_of_monic Finset.univ _ fun j _ => Polynomial.monic_X_sub_C (ζ j)
         have hR_deg : Rpoly.natDegree = m := by
           dsimp [Rpoly]
-          rw [natDegree_prod_X_sub_C, Fintype.card_fin]
+          rw [natDegree_prod_X_sub_C, Finset.card_univ, Fintype.card_fin]
         have hpoly_eq : Qt t' = Rpoly := by
           ext k
           by_cases hk : k < m
@@ -11704,7 +11729,9 @@ theorem walsh_two_disk_critical_point {m : ℕ} (hm : 0 < m)
   have hP1 : Pt 1 =
       (Polynomial.X - Polynomial.C a) * ∏ j : Fin m, (Polynomial.X - Polynomial.C (z j)) := by
     dsimp [Pt, zt]
-    simp
+    congr 1
+    refine Finset.prod_congr rfl fun j _ => ?_
+    simp [add_sub_cancel]
   rw [hP1] at hζ_zero
   exact ⟨ζ, hζ_zero, (hD₂_iff ζ).mp hζ2⟩
 
@@ -11741,7 +11768,7 @@ theorem walsh_separated_r_bound {m : ℕ} (hm : 0 < m)
         = ‖((m : ℂ) + 1) * (ζ - a)‖ := by rw [norm_mul, hnorm_m1]
       _ = ‖(((m : ℂ) + 1) * ζ - (m : ℂ) * a - b) + (b - a)‖ := by rw [hEq]
       _ ≤ ‖((m : ℂ) + 1) * ζ - (m : ℂ) * a - b‖ + ‖b - a‖ := norm_add_le _ _
-      _ = ‖((m : ℂ) + 1) * ζ - (m : ℂ) * a - b‖ + ‖a - b‖ := by rw [norm_sub_rev]
+      _ = ‖((m : ℂ) + 1) * ζ - (m : ℂ) * a - b‖ + ‖a - b‖ := by rw [norm_sub_rev b a]
       _ ≤ R + ‖a - b‖ := by linarith
       _ = (m : ℝ) + 1 := by dsimp [R]; linarith
   have hle1 : ‖ζ - a‖ ≤ 1 := by nlinarith

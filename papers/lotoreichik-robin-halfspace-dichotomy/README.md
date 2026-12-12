@@ -3,7 +3,7 @@
 **Author:** Ximing Wang  
 **Status:** Provisional first complete resolution of AIM Open Problem 1.4 (V. Lotoreichik, `http://aimpl.org/shapesurface/1/`)  
 **Formalization Status:** 未形式化 (Not formalized in Lean 4; purely analytic proof + independent SymPy & axisymmetric FEM verification in `verify_lotoreichik_14.py`)  
-**O.W.L. Rating (v1.3):** 🐦‍🔥 **O** (Provisional, Total = 92; see [`RATING.md`](RATING.md))
+**O.W.L. Rating (v1.3):** 🐈 **E** (Provisional, Total = 81; see [`RATING.md`](RATING.md))
 
 ## Main Result
 

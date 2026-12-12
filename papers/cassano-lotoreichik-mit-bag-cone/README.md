@@ -2,7 +2,7 @@
 
 **Author:** Ximing Wang  
 **Date:** 2026-12-12  
-**O.W.L. Rating (v1.3):** 🐦‍🔥 **O** (Provisional, 92)  
+**O.W.L. Rating (v1.3):** 🐈 **E** (Provisional, 75)  
 **Formalization status:** 未形式化 (Not formalized in Lean 4; 100% purely analytic proof + independent symbolic & 50-digit numerical audit in [`verify_cassano_lotoreichik.py`](verify_cassano_lotoreichik.py)).
 
 ## Target Open Problem

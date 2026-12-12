@@ -1,6 +1,6 @@
 # Exact Injectivity Radius and Conjugate-Point Rigidity of the Canonical Stiefel Manifold
 
-**Status:** 🟡 Provisional first proof · **O.W.L. Rating:** 🐦‍🔥 **O** (92, v1.3) · **Lean 4:** 未形式化 (Not Lean-formalized; no CI badge)
+**Status:** 🟡 Provisional first proof · **O.W.L. Rating:** 🐈 **E** (84, v1.3) · **Lean 4:** 未形式化 (Not Lean-formalized; no CI badge)
 
 ## Summary
 

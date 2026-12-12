@@ -4,7 +4,7 @@
 **Date:** 2026-12-12  
 **Status:** Complete analytic proof (`paper.tex`, `pdflatex` 0 errors) + independent symbolic/numerical verification (`verify_all.py`, 4/4 suites PASS)  
 **Lean Formalization:** 未形式化 (not Lean-formalized; no CI badge)  
-**Provisional O.W.L. Rating:** `O` (`92`, v1.3 policy)
+**Provisional O.W.L. Rating:** `E` (`77`, v1.3 independent reassessment)
 
 ## Main Results
 

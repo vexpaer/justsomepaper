@@ -63,8 +63,8 @@ theorem real_svd_eight (H : R8Matrix) :
     have hi : s i.val≠0 := ne_of_gt (Real.sqrt_pos.2 i.property)
     have hj : s j.val≠0 := ne_of_gt (Real.sqrt_pos.2 j.property)
     change ⟪u i.val,u j.val⟫_ℝ=_
-    simp only [u,EuclideanSpace.inner_toLp_toLp,star_trivial,dotProduct_smul,
-      smul_dotProduct,smul_eq_mul,hdot]
+    simp only [u, EuclideanSpace.inner_eq_star_dotProduct, WithLp.ofLp_toLp, star_trivial,
+      dotProduct_smul, smul_dotProduct, smul_eq_mul, hdot]
     by_cases h : i=j
     · subst j
       have h1 : (if i.val = i.val then evals i.val else 0) = s i.val ^ 2 := by

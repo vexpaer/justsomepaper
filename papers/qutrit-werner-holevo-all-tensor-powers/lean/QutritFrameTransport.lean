@@ -192,7 +192,7 @@ theorem frameF_pair_raw (E : HermFrame) (i j : Fin 8) :
   unfold orthoHerm
   simp only [Matrix.smul_mul, Matrix.trace_smul, Complex.real_smul,
     Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
-  rw [mul_pow,normWeight_sq]
+  rw [mul_pow, inv_pow, Real.sq_sqrt (hermWeight_pos k).le, div_eq_mul_inv]
   ring
 
 end QutritWernerHolevo

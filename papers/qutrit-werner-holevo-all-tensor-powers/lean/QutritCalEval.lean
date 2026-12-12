@@ -101,9 +101,21 @@ theorem calEval_derivative_three (H : CoordMatrix) (U : U3Matrix) :
       (∑ r : Coord,∑ s : Coord,∑ t : Coord,
         (∑ a : Coord,(ePair r s a:ℂ)*H a t)*calVec U r*calVec U s*calVec U t))/6 := by
     unfold F calDerivativeFirst calEval detDerivativeCoeffs
-    simp only [div_eq_mul_inv,add_mul,Finset.sum_add_distrib,Finset.sum_mul]
-    simp only [← mul_assoc]
-    ring_nf
+    simp only [div_eq_mul_inv, add_mul, Finset.sum_add_distrib, Finset.sum_mul]
+    congr 1
+    · congr 1
+      · apply Finset.sum_congr rfl; intro r _
+        apply Finset.sum_congr rfl; intro s _
+        apply Finset.sum_congr rfl; intro t _
+        ring
+      · apply Finset.sum_congr rfl; intro r _
+        apply Finset.sum_congr rfl; intro s _
+        apply Finset.sum_congr rfl; intro t _
+        ring
+    · apply Finset.sum_congr rfl; intro r _
+      apply Finset.sum_congr rfl; intro s _
+      apply Finset.sum_congr rfl; intro t _
+      ring
   rw [he,h2,h3]
   ring
 

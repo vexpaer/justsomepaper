@@ -128,7 +128,7 @@ theorem rotated_frame_sharp_homogeneous (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*
   · have hz : s=0 := by
       funext i
       have hi := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg (s i))).mp h i (Finset.mem_univ i)
-      nlinarith only [hi, sq_nonneg (s i)]
+      exact sq_eq_zero_iff.mp hi
     simp [hz,momTri]
   · have hp : 0<d := lt_of_le_of_ne hd (Ne.symm h)
     let r := Real.sqrt d

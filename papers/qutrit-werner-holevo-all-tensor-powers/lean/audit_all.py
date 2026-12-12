@@ -72,5 +72,13 @@ summary = {"build_exit": build_rc, "libraries": len(libs),
 import json
 (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 print(json.dumps(summary, indent=2), flush=True)
+if build_rc:
+    build_lines = (out / "build.txt").read_text().splitlines()
+    err_idx = [i for i, l in enumerate(build_lines) if "error:" in l]
+    if err_idx:
+        print("=== BUILD ERROR SUMMARY ===", flush=True)
+        for idx in err_idx[:20]:
+            print("\n".join(build_lines[max(0, idx - 1):min(len(build_lines), idx + 5)]), flush=True)
+            print("---", flush=True)
 if build_rc or failures or final not in audited:
     sys.exit(1)

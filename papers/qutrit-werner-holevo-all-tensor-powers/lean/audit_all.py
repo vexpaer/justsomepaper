@@ -106,5 +106,10 @@ if build_rc:
         for idx in err_idx[:20]:
             print("\n".join(build_lines[max(0, idx - 1):min(len(build_lines), idx + 5)]), flush=True)
             print("---", flush=True)
+    else:
+        for lib, rc in failed_libs:
+            print(f"=== FAILED LIB TAIL: {lib} (rc={rc}) ===", flush=True)
+            tail_lines = (out / f"build_{lib}.txt").read_text().splitlines()[-30:]
+            print("\n".join(tail_lines), flush=True)
 if build_rc or failures or final not in audited:
     sys.exit(1)

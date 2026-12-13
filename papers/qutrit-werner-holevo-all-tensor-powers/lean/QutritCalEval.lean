@@ -4,7 +4,7 @@ import QutritUnitary
 open scoped BigOperators Matrix
 namespace QutritWernerHolevo
 set_option maxRecDepth 8192
-set_option maxHeartbeats 0
+set_option maxHeartbeats 2000000
 
 def calVec (U : U3Matrix) (p : Coord) : ℂ := U p.1 p.2
 

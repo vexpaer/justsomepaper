@@ -14418,8 +14418,11 @@ theorem compact_smallA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ) :=
         mul_le_mul_of_nonneg_left (h10.trans hsqrt_m_ge) (Real.sqrt_nonneg _)
       push_cast
-      rw [one_mul, hm_eq]
-      exact hmul.trans (le_add_of_nonneg_right zero_le_one)
+      rw [one_mul]
+      calc Real.sqrt (m : ℝ) * (10 : ℝ) ^ 1000
+          ≤ Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ) := hmul
+        _ = (m : ℝ) := Real.mul_self_sqrt hm_pos.le
+        _ ≤ (m : ℝ) + 1 := le_add_of_nonneg_right zero_le_one
     calc R * ‖I‖
         ≤ (Real.sqrt (m : ℝ) * r) * ((((m + 1 : ℕ) : ℝ)⁻¹) * Real.exp (1 - r)) :=
           mul_le_mul hR_le hI_le (norm_nonneg I) (by positivity)
@@ -15364,6 +15367,7 @@ theorem compact_largeA_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     _ < (1 / (10 : ℝ) ^ 9) + (1 / (10 : ℝ) ^ 10 + 2 / (10 : ℝ) ^ 10) := by linarith
     _ < 2 / (10 : ℝ) ^ 9 := by norm_num
 
+set_option maxHeartbeats 400000 in
 /-- **Section 4 (`thm:compact`, outside the local box)**: no `NormalizedCounterexample m`
     with `m ≥ 10^{3400}` and `1/2000 ≤ r ≤ 10^{20}` can lie outside the local box
     `(0.99 ≤ r ≤ 1.01, s ≥ 0.9999, ν ≤ 10^{-4}, ρ ≤ 0.001)`. -/
@@ -15427,27 +15431,37 @@ theorem compact_outside_local_normalized {m : ℕ} (nc : NormalizedCounterexampl
         _ = (m : ℝ) := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
     have hν0 : 0 ≤ ν := by
-      dsimp [ν, s, μ]
-      rw [norm_div, Complex.norm_natCast, div_pow, sub_nonneg,
-        div_le_div_iff₀ (sq_pos_of_pos hm_pos) hm_pos]
+      clear hm_ge hr_lo hr_hi hout hlarge hZI_lower hn_ge hA_le
+      have hμ_norm : ‖μ‖ = ‖∑ k : Fin m, q k‖ / (m : ℝ) := by
+        rw [show μ = (∑ k : Fin m, q k) / (m : ℂ) from rfl, norm_div, Complex.norm_natCast]
+      have hμ_sq : ‖μ‖ ^ 2 = ‖∑ k : Fin m, q k‖ ^ 2 / (m : ℝ) ^ 2 := by
+        rw [hμ_norm, div_pow]
       have hcs : (∑ k : Fin m, ‖q k‖) ^ 2 ≤ (∑ k : Fin m, ‖q k‖ ^ 2) * (m : ℝ) := by
         have h := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin m))
           (fun k => ‖q k‖) (fun _ => (1 : ℝ))
         simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin] using h
       have htri : ‖∑ k : Fin m, q k‖ ^ 2 ≤ (∑ k : Fin m, ‖q k‖) ^ 2 :=
         pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2
-      nlinarith [hm_pos]
-    have hνs : ν ≤ s := by dsimp [ν]; linarith [sq_nonneg ‖μ‖]
+      have hle : ‖μ‖ ^ 2 ≤ s := by
+        rw [hμ_sq, show s = (∑ k : Fin m, ‖q k‖ ^ 2) / (m : ℝ) from rfl,
+          div_le_div_iff₀ (sq_pos_of_pos hm_pos) hm_pos]
+        nlinarith only [hcs, htri, hm_pos]
+      exact sub_nonneg.mpr hle
+    have hνs : ν ≤ s := sub_le_self s (sq_nonneg ‖μ‖)
     have hupper := thm_compact_outside_local_upper hn_ge hr_pos hs0 hs1 hν0 hνs
       (norm_nonneg nc.b) hout
     have hZ_norm : ‖Z‖ = (m : ℝ) * r * (Real.sqrt s * Real.sqrt (1 - ν / s)) := by
+      clear hm_ge hr_lo hr_hi hout hlarge hZI_lower hn_ge hA_le hupper
       have hZ_eq : Z = (nc.z 0 - nc.b) * ((m : ℂ) * μ) := by
-        dsimp [Z, μ, v, q]
-        rw [mul_div_cancel₀ _ hm_ne_c, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun k _ => (div_eq_mul_inv _ _).symm
+        have hmμ : (m : ℂ) * μ = ∑ k : Fin m, q k := by
+          rw [show μ = (∑ k : Fin m, q k) / (m : ℂ) from rfl,
+            mul_comm (m : ℂ), div_mul_cancel₀ _ hm_ne_c]
+        rw [hmμ, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        exact div_eq_mul_inv (nc.z 0 - nc.b) (nc.z 0 - nc.ζ k)
       have hμ_eq : ‖μ‖ = Real.sqrt s * Real.sqrt (1 - ν / s) := by
         have h1 : ‖μ‖ = Real.sqrt (s - ν) := by
-          dsimp [ν]; rw [sub_sub_cancel, Real.sqrt_sq (norm_nonneg μ)]
+          rw [show s - ν = ‖μ‖ ^ 2 from by dsimp [ν]; ring, Real.sqrt_sq (norm_nonneg μ)]
         have h2 : s - ν = s * (1 - ν / s) := by field_simp [hs0.ne']
         rw [h1, h2, Real.sqrt_mul hs0.le]
       rw [hZ_eq, norm_mul, norm_mul, Complex.norm_natCast, hμ_eq]
